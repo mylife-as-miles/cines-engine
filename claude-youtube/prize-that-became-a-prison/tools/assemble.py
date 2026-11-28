@@ -300,7 +300,7 @@ def plan_move(s, dur, has_depth):
     # what shot_motion.py reads of each kind of move, measured on this film's plates (sampled frames, 28 Nov 2026): a
     # push on the depth layers reads faster than its frame's corners (the near layers lead), a pan or a truck slower
     gain = MOVE_GAIN.get((kind, has_depth), 1.0) * s.get("gain", 1.0)
-    D = speed / 100.0 * dur * gain                         # corner travel over the shot, in frame widths
+    D = max(speed * gain, 1.25) / 100.0 * dur              # corner travel over the shot, in frame widths: never under 1.25 %/s
     zb = max(1.10, s.get("z", 1.10))
     cx, cy = s.get("c", [0.5, 0.5])
     out = {"move": move, "speed": round(speed, 2), "ease": True}
