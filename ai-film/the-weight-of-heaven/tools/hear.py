@@ -8,7 +8,8 @@ The model (Whisper, through transformers) is fetched from huggingface.co on firs
 
 Use it for: are the lines there, word for word, once each; does anyone speak where nobody should. It does not know
 invented names (it has heard "Anvil Vale" as "Angul veiled"), it says nothing about whose voice it is or how it
-sounds, and over music alone it may print a stray phrase: read that against the no-speech probability.
+sounds, and over music alone it may print a stray phrase: read that against the no-speech probability. Where it hears
+a word differently in a mix than in the take, run it again with openai/whisper-small (about 1 GB) before believing it.
 """
 import subprocess, sys
 import numpy as np

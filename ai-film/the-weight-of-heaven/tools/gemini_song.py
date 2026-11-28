@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One song from Gemini's music model (Lyria), then the audio and a job record are saved. One request, no retry.
 
-    python3 tools/gemini_song.py NAME prompts/song/NAME_gemini_prompt.txt [--model lyria-3.5] [--wav]
+    python3 tools/gemini_song.py NAME prompts/song/NAME_gemini_prompt.txt [--model lyria-3.5] [--wav] [--dir audio/score]
 
 The author, 27 November, on the song demo package (Mureka on fal, $0.15): "Use gemini for this nah".
 The key is never read here: the session's network proxy adds it to requests to generativelanguage.googleapis.com.
@@ -20,12 +20,12 @@ LISTED = {'lyria-3.5': 0.08, 'lyria-3-pro-preview': 0.08, 'lyria-3-clip-preview'
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('name'); a.add_argument('prompt'); a.add_argument('--model', default='lyria-3.5'); a.add_argument('--wav', action='store_true')
+    a = argparse.ArgumentParser(); a.add_argument('name'); a.add_argument('prompt'); a.add_argument('--model', default='lyria-3.5'); a.add_argument('--wav', action='store_true'); a.add_argument('--dir', default='audio/song', help='where the audio is saved')
     a = a.parse_args()
     raw = P('out/jobs', a.name + '.response.json')
     if os.path.exists(raw):
         sys.exit(f'{raw} exists: this song was already asked for. Nothing sent.')
-    os.makedirs(P('out/jobs'), exist_ok=True); os.makedirs(P('audio/song'), exist_ok=True)
+    os.makedirs(P('out/jobs'), exist_ok=True); os.makedirs(P(a.dir), exist_ok=True)
     text = open(P(a.prompt)).read()
     cfg = {'responseModalities': ['AUDIO', 'TEXT']}
     if a.wav:
@@ -54,7 +54,7 @@ def main():
             if blob:
                 mime = blob.get('mimeType') or blob.get('mime_type') or ''
                 ext = {'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/flac': 'flac', 'audio/ogg': 'ogg'}.get(mime.split(';')[0], 'bin')
-                out = P('audio/song', f'{a.name}{"" if not rec["audio"] else "_" + str(len(rec["audio"]) + 1)}.{ext}')
+                out = P(a.dir, f'{a.name}{"" if not rec["audio"] else "_" + str(len(rec["audio"]) + 1)}.{ext}')
                 open(out, 'wb').write(base64.b64decode(blob['data']))
                 rec['audio'].append({'file': os.path.relpath(out, HERE), 'mime': mime, 'bytes': os.path.getsize(out)})
     if not rec['audio']:

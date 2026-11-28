@@ -1,6 +1,6 @@
 # The Weight of Heaven: the string theme
 
-**Package, v1. Nothing generated. Waiting for the author's Go.** Built on the author's words of 28 November: asked whether the film is Arrival's kind or Dune's, then "So do it mean we need a song like max Richter nature of daylight", then "Yes prepare the music package".
+**Package, v1, sent on the author's word (28 November): "Use gemini".** Shown with fal as its route, the author answered as for the song. The prompt is unchanged; the route is Gemini's own music model (`lyria-3.5`, `tools/gemini_song.py`, listed at $0.08 a piece), on the author's key, which had reported its monthly spending cap earlier the same day. Built on the author's words of 28 November: asked whether the film is Arrival's kind or Dune's, then "So do it mean we need a song like max Richter nature of daylight", then "Yes prepare the music package".
 
 ## What it is for
 
@@ -55,7 +55,7 @@ The song was asked for in D minor and came back in **E-flat minor** (measured on
 | Command | `python3 tools/fal_music.py --name THEME_demo1 --prompt prompts/score/THEME_demo1.txt` |
 | Comes back as | `audio/score/THEME_demo1.mp3` (MP3, 44.1 kHz, up to three minutes), with an inaudible maker's watermark (SynthID) |
 
-One take. Spend so far about $102.45; after it about $102.53.
+One take. Spend so far about $102.45 on fal; this piece was made on the Gemini key instead ($0.08 listed), so the fal figure does not move.
 
 If the model cannot make it (it sings, or drums come, or it is an orchestra and not five players), the next thing to try is ElevenLabs Music on fal, which has a switch for no vocals and takes a plan of timed sections: fal lists it at $0.60 to $0.80 a minute, so about $1.80 to $2.40 for three minutes. That would be a new package.
 
@@ -79,6 +79,23 @@ If the model cannot make it (it sings, or drums come, or it is an orchestra and 
 ## Not checked
 
 - The terms for commercial use of Lyria's output through fal, beyond fal's "Commercial use" badge. To be read before any release, with the song's.
+
+## Take 1 (28 November)
+
+Sent on the author's "Use gemini": `lyria-3.5` on the author's Gemini key (`tools/gemini_song.py THEME_demo1 prompts/score/THEME_demo1.txt --dir audio/score`), one request, 34 s to make, listed at $0.08. The key, which had reported its monthly cap that afternoon, took the request. `audio/score/THEME_demo1.mp3`, 2:54.7, MP3 at 192 kb/s; record `out/jobs/THEME_demo1.json`. **The author has not heard it yet.**
+
+| | Asked | Came back |
+| --- | --- | --- |
+| Length | about three minutes | 2:54.7 |
+| Nothing sung | no voice, choir, humming or words | none: the model returned four section marks and no words; the speech model finds no speech (0.87 to 0.94 "no speech") |
+| No drums | only bows | none: 1 % of the sound is struck, the rest sustained |
+| **Key** | **E-flat minor** | **E major.** The bass walks E, G-sharp, A, D, F-sharp, B; G-sharp is strong and G is not. It is a semitone above what was asked, as the song was, **and it is major, not minor**: warmer and more consoling than the piece the author named, which is in a minor key |
+| Shape | a minute of low strings; a violin at one minute; fullest from 1:50; thinning in the last half minute | low strings alone for about 20 s, not a minute; then the upper strings come in by degrees with no single entry; fullest from about 1:55 to 2:25; thinning from 2:30 to a quiet end. The upper line stays low (B3 to B4) |
+| Five players | two cellos, a viola, two violins, close and dry | not measurable here: for the author's ear |
+
+**In the film:** cut v30, two versions (`edit/film_v30.md`), with the theme played a semitone lower by speed alone, so that it stands on the song's key-note (E-flat major against the song's E-flat minor).
+
+**If the major key is wrong for the hall,** a second take costs the same 8 cents. Its prompt would say "minor" in more than one place and ask for the key a semitone lower than wanted, since both pieces from this model have come back a semitone up.
 
 ## Sources
 
