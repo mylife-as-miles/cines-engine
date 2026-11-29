@@ -828,7 +828,7 @@
      "id": "00-14b",
      "at": "00.T2@0.2",
      "card": true,
-     "plate": "inspection_room/two_shot",
+     "plate": "inspection_room/handbags_touch",
      "move": "drift",
      "speed": 5.5,
      "pace": "fast",
@@ -2546,7 +2546,7 @@
        "at": "04.01+0.05"
       }
      ],
-     "plate": "inspection_room/handbags_touch",
+     "plate": "inspection_room/two_shot",
      "move": "push_in",
      "speed": 3.2,
      "pace": "story",

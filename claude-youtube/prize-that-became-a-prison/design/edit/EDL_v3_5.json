@@ -1286,9 +1286,9 @@
    "start_frame": 528,
    "source": {
     "kind": "plate",
-    "plate": "frames/raw/inspection_room/two_shot.png",
+    "plate": "frames/raw/inspection_room/handbags_touch.png",
     "stage": "inspection_room",
-    "camera": "two_shot",
+    "camera": "handbags_touch",
     "zoom": [
      1.1,
      1.27511
@@ -9971,9 +9971,9 @@
    "start_frame": 6560,
    "source": {
     "kind": "plate",
-    "plate": "frames/raw/inspection_room/handbags_touch.png",
+    "plate": "frames/raw/inspection_room/two_shot.png",
     "stage": "inspection_room",
-    "camera": "handbags_touch",
+    "camera": "two_shot",
     "zoom": [
      1.1,
      1.32464

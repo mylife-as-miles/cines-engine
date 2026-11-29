@@ -53,7 +53,7 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | 00-12 | 0:17.54 | 1.00 s | 3d | `inspection_room` `dawn_close`, drift at 5.5 %/s | card 00.T1 | 00.T1 “She was asked if the luggage belonged to her, to which she r…” |
 | 00-13 | 0:18.54 | 1.75 s | text | graphics `yes` from 0.00 s (YES lands at 0 s; the second YES on a tighter frame at 3.0 s) |  | 00.T1 “She was asked if the luggage belonged to her, to which she r…” |
 | 00-14 | 0:20.29 | 1.71 s | 3d | `inspection_room` `two_shot_pre`, pan left at 5.5 %/s, framed 1.50x | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
-| 00-14b | 0:22.00 | 1.54 s | 3d | `inspection_room` `two_shot`, drift at 5.5 %/s | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
+| 00-14b | 0:22.00 | 1.54 s | 3d | `inspection_room` `handbags_touch`, drift at 5.5 %/s | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
 | 00-14c | 0:23.54 | 1.42 s | 3d | `inspection_room` `dawn_close`, drift at 5.5 %/s, framed 1.45x | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
 | 00-15 | 0:24.95 | 1.00 s | text | graphics `yes` from 3.00 s (YES lands at 0 s; the second YES on a tighter frame at 3.0 s) |  | 00.T2 “She stated that she was asked multiple times, and each time …” |
 | 00-16 | 0:25.95 | 1.38 s | 3d | `inspection_room` `handbags`, truck right at 5.5 %/s | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
@@ -148,7 +148,7 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | --- | --- | --- | --- | --- | --- | --- |
 | 04-00 | 4:24.66 | 6.00 s | 3d | GPU render `3-04-00` from 0.25 s, crop 1920.0 px wide | `chapter` (n=04&title=Yes&out=4.50) | (no voice) |
 | 04-01 | 4:30.66 | 2.67 s | 3d | `departure_gate` `seated_called`, pull out at 3.2 %/s | card 04.T1 | 04.T1 “that she was called by airport security.” |
-| 04-02 | 4:33.33 | 3.33 s | 3d | `inspection_room` `handbags_touch`, push in at 3.2 %/s |  | 04.01 “In the room, the officers ask whether the bags are hers.” |
+| 04-02 | 4:33.33 | 3.33 s | 3d | `inspection_room` `two_shot`, push in at 3.2 %/s |  | 04.01 “In the room, the officers ask whether the bags are hers.” |
 | 04-05 | 4:36.66 | 3.38 s | text | graphics `yes` from 0.00 s (YES lands at 0 s; the second YES on a tighter frame at 3.0 s) |  | 04.02 “They ask again.” |
 | 04-06 | 4:40.04 | 3.33 s | 3d | `inspection_room` `dawn_close`, drift at 3.2 %/s |  | 04.03 “She checked them herself. To her, they're her bags.” |
 | 04-08 | 4:43.37 | 3.12 s | 3d | GPU render `B6` from 0.90 s, crop 1920.0 px wide |  | 04.04 “Then they find what's inside the linings.” |

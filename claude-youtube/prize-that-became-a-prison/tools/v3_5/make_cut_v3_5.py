@@ -84,7 +84,7 @@ for sid in OPTION_B:
     render_stage[f"R-3-{sid}"] = stage
 
 # --- 2. a picture under every line of testimony (the eleven ground shots)
-G = {"00-14b": ("inspection_room/two_shot", "drift", 5.5, "fast"),
+G = {"00-14b": ("inspection_room/handbags_touch", "drift", 5.5, "fast"),   # 'the lining of the purses'
      "02-12": ("hotel_room/accept", "push_in", 3.2, "story"),
      "05-11": ("aircraft_cabin/aisle", "push_in", 2.0, "hold"),
      "06-04": ("void_stage/dawn", "push_in", 2.0, "hold"),
@@ -147,7 +147,8 @@ allshots["01-10"]["at"] = "01.03@0.6"
 # --- 5a. chapter 04 shows only what the cold open did not; YES three times in the film
 replace("00-06b", as_plate(allshots["00-06b"], "departure_gate/seated", "drift", 5.5, "fast"))
 replace("03-13", as_plate(allshots["03-13"], "inspection_room/dawn_close", "drift", 5.5, "fast"))
-replace("04-02", as_plate(allshots["04-02"], "inspection_room/handbags_touch", "push_in", 3.2, "story"))
+# the officers and Dawn (the handbag table is B6's camera, three shots later)
+replace("04-02", as_plate(allshots["04-02"], "inspection_room/two_shot", "push_in", 3.2, "story"))
 drop("04-04")
 allshots = {s["id"]: s for ch in cut["chapters"] for s in ch["shots"]}
 allshots["04-11"].pop("type", None)
