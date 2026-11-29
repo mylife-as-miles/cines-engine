@@ -13,6 +13,7 @@ Writes design/edit/cut_v3_3.json.
    running or entering under it. The chapter super leaves the shot it sat on.
 4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card
    rides on a picture instead), the renders given their full length where the voice allows.
+6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.
 5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk
    (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table
    laptop it was built on.
@@ -89,11 +90,35 @@ for ch in cut["chapters"]:
         ch["voice"].insert(0, {"id": f"{n}.h00", "hold": secs, "note": f"chapter card {n}: the number and title, no voice"})
     ch["shots"] = shots
 
+# --- 6. the family's photographs (archive/media/photos, the author's Drive folder "Photos and Case References"):
+# the real faces where the voice names the people. Photo 10 (Nelson Wells Jr.) stays out: a separate case. The man in
+# photo 05 is never named. Publication needs the family's permission (the standing rule); the animatic uses them.
+PHOTO = {  # id: (photo, zoom [z0, z1], centre) -- a slow push on the face, never a depth warp
+    "00-05": ("01_dawn_candid_portrait.jpg", [1.05, 1.15], [0.4, 0.42]),    # "Dawn Michelle Hunt, from Chicago"
+    "01-08": ("07_dawn_travel_photo.jpg", [1.0, 1.1], [0.5, 0.62]),          # "an artist who loved fashion, and travel"
+    "01-09b": ("02_dawn_indoor_portrait.jpg", [1.0, 1.08], [0.45, 0.3]),     # "intelligent, and trusting"
+    "01-14": ("05_dawn_family_outdoors.jpg", [1.0, 1.08], [0.55, 0.45]),     # the family
+    "08-02": ("08_gene_and_dawn_nbc_composite.png", [1.0, 1.08], [0.5, 0.4]),  # "Gene Hunt ... an American of Americans"
+    "08-05": ("03_dawn_outdoor_portrait_rfa.jpg", [1.0, 1.1], [0.55, 0.5]),  # "one person Gene could not bring home"
+}
+for ch in cut["chapters"]:
+    out = []
+    for s in ch["shots"]:
+        if s["id"] in PHOTO:
+            ph, z, c = PHOTO[s["id"]]
+            keep = {k: v for k, v in s.items() if k in ("id", "at", "card", "type", "sound", "sfx", "row", "note")}
+            s = {**keep, "photo": ph, "zoom": z, "c": c, "parallax": False, "was": s.get("plate") or s.get("clip")}
+        out.append(s)
+        if s["id"] == "09-16":                       # "Her family ... still calling for her release": the campaign
+            out.append({"id": "09-16b", "at": "09.10@0.55", "photo": "09_campaign_capitol_hill_group.jpg",
+                        "zoom": [1.0, 1.06], "c": [0.5, 0.35], "parallax": False})
+    ch["shots"] = out
+
 # --- 1. no depth warp anywhere
 cut["parallax"] = False
 for ch in cut["chapters"]:
     for s in ch["shots"]:
-        if "plate" in s:
+        if "plate" in s or "photo" in s:              # the photographs too: a warp on a real face is the worst of it
             s["parallax"] = False
 
 # --- 2. the title, its music and the breath after it

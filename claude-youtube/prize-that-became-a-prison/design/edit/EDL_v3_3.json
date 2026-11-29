@@ -130,7 +130,7 @@
    "words": 148,
    "speech_s": 87.51,
    "spoken_wpm": 101,
-   "shots": 20
+   "shots": 21
   }
  ],
  "shots": [
@@ -313,28 +313,18 @@
    "frames": 42,
    "start_frame": 131,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/checkin_hall/wide.png",
-    "stage": "checkin_hall",
-    "camera": "wide",
+    "kind": "photo",
+    "photo": "archive/media/photos/01_dawn_candid_portrait.jpg",
     "zoom": [
-     1.12778,
-     1.17173
+     1.05,
+     1.15
     ],
     "centre": [
-     0.4611,
-     0.5
+     0.4,
+     0.42
     ],
     "frames": 42,
-    "push": "pan_right at 5.5 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "centre1": [
-     0.5389,
-     0.5
-    ],
-    "ease": true,
-    "move": "pan_right",
-    "speed": 5.5,
+    "grade": "archive",
     "type": [
      {
       "mode": "place_2014",
@@ -350,7 +340,7 @@
      "text": "Dawn Michelle Hunt, from Chicago, on a trip she thinks she's won."
     }
    ],
-   "cat": "3d"
+   "cat": "real"
   },
   {
    "id": "00-06",
@@ -3379,28 +3369,18 @@
    "frames": 80,
    "start_frame": 2104,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/evidence_table/motifs.png",
-    "stage": "evidence_table",
-    "camera": "motifs",
+    "kind": "photo",
+    "photo": "archive/media/photos/07_dawn_travel_photo.jpg",
     "zoom": [
-     1.8,
-     1.93597
+     1.0,
+     1.1
     ],
     "centre": [
-     0.4064,
-     0.42
+     0.5,
+     0.62
     ],
     "frames": 80,
-    "push": "pan_left at 5.5 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "centre1": [
-     0.3136,
-     0.42
-    ],
-    "ease": true,
-    "move": "pan_left",
-    "speed": 5.5,
+    "grade": "archive",
     "type": []
    },
    "voice": [
@@ -3413,8 +3393,7 @@
      "text": "Her brother describes her as intelligent, and trusting. She loved entering sweepstakes with their mother, he told Reuters."
     }
    ],
-   "angle": "evidence_table motifs insert: the pencils and the fashion sketches, close",
-   "cat": "3d"
+   "cat": "real"
   },
   {
    "id": "01-09b",
@@ -3425,28 +3404,18 @@
    "frames": 43,
    "start_frame": 2184,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/tim_desk/window.png",
-    "stage": "tim_desk",
-    "camera": "window",
+    "kind": "photo",
+    "photo": "archive/media/photos/02_dawn_indoor_portrait.jpg",
     "zoom": [
-     1.12987,
-     1.17497
+     1.0,
+     1.08
     ],
     "centre": [
-     0.4602,
-     0.5
+     0.45,
+     0.3
     ],
     "frames": 43,
-    "push": "truck_right at 5.5 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "centre1": [
-     0.5398,
-     0.5
-    ],
-    "ease": true,
-    "move": "truck_right",
-    "speed": 5.5,
+    "grade": "archive",
     "type": []
    },
    "voice": [
@@ -3455,7 +3424,7 @@
      "text": "Her brother describes her as intelligent, and trusting. She loved entering sweepstakes with their mother, he told Reuters."
     }
    ],
-   "cat": "3d"
+   "cat": "real"
   },
   {
    "id": "01-10",
@@ -3579,28 +3548,18 @@
    "frames": 129,
    "start_frame": 2534,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/home/dining_family.png",
-    "stage": "home",
-    "camera": "dining_family",
+    "kind": "photo",
+    "photo": "archive/media/photos/05_dawn_family_outdoors.jpg",
     "zoom": [
-     1.7,
-     2.125
+     1.0,
+     1.08
     ],
     "centre": [
-     0.66,
+     0.55,
      0.45
     ],
     "frames": 129,
-    "push": "drift at 5.5 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "ease": true,
-    "drift": {
-     "amp": 0.0015,
-     "seed": 17131
-    },
-    "move": "drift",
-    "speed": 5.5,
+    "grade": "archive",
     "type": []
    },
    "voice": [
@@ -3609,8 +3568,7 @@
      "text": "She came from a family of Chicago police officers. Her father, Gene, served thirty-two years. Tim served twenty-eight. Their mother and three uncles had been officers too, the commission was told."
     }
    ],
-   "angle": "home dining_family: close on Gene at the head of the table (and a reverse on Tim)",
-   "cat": "3d"
+   "cat": "real"
   },
   {
    "id": "01-17",
@@ -14808,28 +14766,18 @@
    "frames": 115,
    "start_frame": 14564,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/home/blinds.png",
-    "stage": "home",
-    "camera": "blinds",
+    "kind": "photo",
+    "photo": "archive/media/photos/08_gene_and_dawn_nbc_composite.png",
     "zoom": [
-     1.24317,
-     1.3539
+     1.0,
+     1.08
     ],
     "centre": [
      0.5,
-     0.4183
+     0.4
     ],
     "frames": 115,
-    "push": "tilt_down at 3.2 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "centre1": [
-     0.5,
-     0.5817
-    ],
-    "ease": true,
-    "move": "tilt_down",
-    "speed": 3.2,
+    "grade": "archive",
     "type": []
    },
    "voice": [
@@ -14838,7 +14786,7 @@
      "text": "Gene Hunt was, in his son's words, an American of Americans. He had served in the Army, worked as a skimmer in the steel mills, and driven a Chicago bus, before thirty-two years in the police."
     }
    ],
-   "cat": "3d"
+   "cat": "real"
   },
   {
    "id": "08-03",
@@ -14918,28 +14866,18 @@
    "frames": 89,
    "start_frame": 14976,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/void_stage/dawn_high.png",
-    "stage": "void_stage",
-    "camera": "dawn_high",
+    "kind": "photo",
+    "photo": "archive/media/photos/03_dawn_outdoor_portrait_rfa.jpg",
     "zoom": [
-     1.18369,
-     1.25732
+     1.0,
+     1.1
     ],
     "centre": [
-     0.5,
-     0.4393
+     0.55,
+     0.5
     ],
     "frames": 89,
-    "push": "crane_down at 3.2 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "centre1": [
-     0.5,
-     0.5607
-    ],
-    "ease": true,
-    "move": "crane_down",
-    "speed": 3.2,
+    "grade": "archive",
     "type": []
    },
    "voice": [
@@ -14948,7 +14886,7 @@
      "text": "There was one person Gene could not bring home."
     }
    ],
-   "cat": "3d"
+   "cat": "real"
   },
   {
    "id": "08-06",
@@ -20915,8 +20853,8 @@
    "chapter": "09",
    "start": 782.5,
    "start_tc": "13:02.50",
-   "duration": 14.5833,
-   "frames": 350,
+   "duration": 7.8333,
+   "frames": 188,
    "start_frame": 18780,
    "source": {
     "kind": "photo",
@@ -20929,7 +20867,7 @@
      0.5,
      0.5
     ],
-    "frames": 350,
+    "frames": 188,
     "grade": "archive",
     "type": []
    },
@@ -20941,6 +20879,37 @@
    ],
    "note": "P03 is not in hand: its fallback P12, full frame, still; the second and last use.",
    "room": null,
+   "cat": "real"
+  },
+  {
+   "id": "09-16b",
+   "chapter": "09",
+   "start": 790.3333,
+   "start_tc": "13:10.33",
+   "duration": 6.75,
+   "frames": 162,
+   "start_frame": 18968,
+   "source": {
+    "kind": "photo",
+    "photo": "archive/media/photos/09_campaign_capitol_hill_group.jpg",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "centre": [
+     0.5,
+     0.35
+    ],
+    "frames": 162,
+    "grade": "archive",
+    "type": []
+   },
+   "voice": [
+    {
+     "id": "09.10",
+     "text": "As of November 2026, Dawn Michelle Hunt is still in prison in China. Her family, and the State Department, are still calling for her release on humanitarian grounds."
+    }
+   ],
    "cat": "real"
   },
   {
@@ -25767,21 +25736,21 @@
  },
  "measure": {
   "share": {
-   "3d": 63.8,
+   "3d": 61.3,
    "text": 10.0,
    "doc": 11.4,
-   "real": 14.8
+   "real": 17.3
   },
   "seconds": {
-   "3d": 525.5,
+   "3d": 504.8,
    "text": 82.2,
    "doc": 94.2,
-   "real": 122.2
+   "real": 143.0
   },
   "cuts_per_min_first3": 21.7,
   "shots_first3": 66,
-  "avg_shot_after3": 4.62,
-  "median_shot_after3": 4.42,
+  "avg_shot_after3": 4.59,
+  "median_shot_after3": 4.46,
   "card_s": 240.3,
   "card_pct": 29.2,
   "real_voice_s": 72.1,
