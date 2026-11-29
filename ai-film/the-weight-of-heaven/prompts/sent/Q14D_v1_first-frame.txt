@@ -1,0 +1,60 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q14D · THE PLAIN BEFORE THE WEIR, DUSK · THE ARMIES LOOK UP
+References: @Image 1 — first frame: five of the armies seen from behind with their spears, dark against the dusk, a huge ship hanging over them
+First-frame mode · 5 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
+
+## SCENE INTENT
+Dusk on a plain of black rock. Five of the armies of the ground stand with their spears, seen from behind, under a huge ship of a fleet that flies. The ship comes lower over them. One after another they tip their heads back and look up at it. One fixed camera.
+
+## GLOBAL LOCKS
+Character identity — the five exactly as @Image 1, all seen from behind, from the middle of the back up, dark against the sky. From left to right: a man in a round iron helmet with a brim, the nearest and largest; a man in a round iron helmet; a figure in a cloth hood; a bare-headed woman with one long braid down her back; a man in a round iron helmet at the right edge. Each wears a belted quilted coat and holds a tall spear upright in one hand. No face is turned to the camera: we see the backs of their heads.
+Vehicle identity — the ship exactly as @Image 1: a huge white planked hull seen from below, level, its bow to the left, a row of open gunports with a gun at each along its side, a white church on its deck cut by the top of the frame. Three small ships far off in the sky at the left.
+Wardrobe override — none.
+Location / environment continuity — exactly @Image 1: flat black ground; low at the left a long dark wall with a row of arches against a band of pale warm light on the horizon; heavy storm cloud over the whole sky.
+Props and temporal state — at the first frame everything is where @Image 1 has it. By the last frame the ship hangs lower and all five heads are tipped back, looking up at it. The five have not moved from where they stand and their hands have not left their spears. One ragged blank banner hangs from the second spear from the left.
+
+## MOVIE COLOR
+Exactly as @Image 1: the five and the ground near black against the sky, a thin warm edge on a helmet and a shoulder; the pale warm band low on the horizon, brightest at the left; grey storm cloud; the white hull grey in the cloud's shade and warm on its bow. The light does not change.
+Influences, each with its purpose — Denis Villeneuve, Arrival and Dune: small dark people under one huge plain shape; the camera still. James Cameron: cause, then effect: the ship comes down, and one by one they look up; real weight in the ship.
+Camera package — ARRI Alexa 65, large format, spherical 35 mm lens, fine grain. The camera is planted and does not move.
+
+## VOICE DNA (immutable)
+No voice.
+
+## AUDIO DESIGN
+Wind. A great timber creaking overhead. Cloth. Leather.
+
+## FIRST-FRAME ANCHOR
+The shot opens exactly on @Image 1, the same framing, and holds that framing to the end.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–5.0 s
+[CAM] the view of @Image 1: from close behind the five, at the height of their shoulders, tilted up; one fixed camera, planted. The horizon, the wall and its arches stay where they are in the frame from the first frame to the last.
+[BLOCK] Exactly as @Image 1: the five across the bottom of the frame, their backs to us, their spears upright; the wall and the pale band low at the left; the ship over the right two thirds of the sky; the three small ships far off at the left.
+[ACT] The ship comes lower, the whole time, slowly and straight down: by the last frame its keel hangs lower in the frame by a tenth of the frame's height, behind the heads of the spears. For the first second the five stand as they are, looking ahead. Then they look up at it, one after another, from the right to the left: first the man at the right edge, then the woman with the braid, then the one in the hood, then the two on the left. Each tips the head back, slowly, until the back of the head rests toward the collar and the face is turned up to the ship, and then is still. By four seconds all five are looking up, and for the last second nothing moves but the ship, the cloud and the banner. They stand where they are: their feet do not move, their hands stay on their spears, and we see only the backs of their heads, first frame to last. The spears sway a hand's breadth. The banner stirs. The cloud moves slowly from left to right. The three far ships hang a little lower.
+[DIALOGUE] / V.O. none.
+[SFX] wind; a great timber creaking overhead; cloth; leather.
+[STATE OUT] @Image 1, with the ship lower over them and all five heads tipped back, looking up at it.
+
+## PERFORMANCE ARC
+They stand; the ship comes down; one by one they look up; they are still.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The scene's last shot: the ground looks up at what is over it.
+
+## PHYSICS LOCKS
+Normal speed and real weight. The ship is as heavy and as steady as a building: it sinks straight down, slowly, level, and does not turn, rock or slide sideways. It stays far above the spears and touches nothing. A head tipping back: slow, one movement, then still. The spears are held and sway a hand's breadth. The cloud is heavy and slow.
+
+## AUDIO LOCKS
+No speech and no voice of any kind. No narration. No music or singing. No bell.
+
+## CONTINUITY LOCKS
+[POSITIVE] the frame of @Image 1: its five people, their spears, its wall, its ship · all five seen from behind throughout · the ship lower by the end, level, its bow to the left · each head tipped back by the end, one after another from right to left · the horizon and the wall fixed in the frame · the cloud moving from left to right
+[NEGATIVE] a cut · camera movement · anyone turning to the camera · anyone walking · a sixth person · the ship turning or tilting · captions or lettering · a voice
+
+## GENERATION PRIORITY ORDER
+1. The frame of @Image 1: its five people, its ship, its place, unchanged in design  2. All five seen from behind; one after another they tip their heads back to look up, and are still  3. The ship coming lower, slowly, level  4. One fixed camera: the horizon and the wall do not move in the frame  5. Sound: wind, timber, cloth; no voice, no music
+
+## FINAL STATE
+@Image 1, with the ship lower over them and all five heads tipped back, looking up at it.
