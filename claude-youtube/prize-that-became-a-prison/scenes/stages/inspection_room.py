@@ -182,8 +182,8 @@ CAMERAS.update({
                          beat="ch00", cheat={"OfficerB": (-0.02, 0.94)}),
     "dawn_close": dict(loc=(-0.96, 1.18, 1.64), aim=(0.38, -0.38, 1.46), lens=61,
                        focus="fx_dawn_close", fstop=2.8, beat="ch00", pose="case handle",
-                       cheat={"Dawn": (0.46, -0.63), "OfficerA": (-0.645, 0.426)},
-                       facing={"Dawn": (0.391, 0.400), "OfficerA": (0.16, -0.80)}),
+                       cheat={"Dawn": (0.452, -0.599), "OfficerA": (-0.645, 0.426)},
+                       facing={"Dawn": (0.383, 0.431), "OfficerA": (0.16, -0.80)}),
     "match": dict(loc=(-0.12, 4.0, TOP + 0.55), aim=(0, 0.02, TOP + 0.33), lens=50,
                   focus="fx_match", fstop=4, beat="ch11", layout="match", cast=False, shift=(0.0, 0.03),
                   final_res=(2560, 1440),
@@ -209,9 +209,14 @@ POSES["enter"] = {
     "OfficerB": {"chest": (3, -5), "l_arm": (-4, 7, 12), "fingers": 18, "look": "Dawn",
                  "r_arm": (-10, 24, 88), "roll_r": 111, "stride": -0.055},
 }
-POSES["case handle"] = dict(POSES["ch00"],
-                            Dawn=dict(POSES["ch00"]["Dawn"], carry_grip=True, close_thumb=True, fingers=36),
-                            OfficerA={"chest": (3, 0), "fingers": 32, "look": "Dawn", "behind": True})
+POSES["case handle"] = dict(POSES["ch00"], Dawn={
+    **POSES["ch00"]["Dawn"],
+    "trolley_grip": True, "close_thumb": True, "fingers": 36,
+    "grip_fingers": {"f_index": (30, 50, 30, -6), "f_middle": (30, 54, 32),
+                     "f_ring": (25, 51, 28, 6), "f_pinky": (18, 56, 31, 11),
+                     "thumb": (10, 52, 34)},
+    "thumb_bend": 10, "thumb_splay": 40,
+}, OfficerA={"chest": (3, 0), "fingers": 32, "look": "Dawn", "behind": True})
 
 WILD = ("wall_front", "cove_f", "rail_f", "wall_back", "cove_b", "rail_b")
 _STATE = {"props": {}, "cast": [], "holders": {}, "dressing": [], "pose_cache": {}}
@@ -646,20 +651,21 @@ def palm_normal(holder, side):
     return hand.to_3x3().col[0].normalized() * side, forearm.to_3x3().col[1].normalized()
 
 
-def hold_carry_strap(holder):
-    """Reach over the case lid with the elbow clear of the shell and the palm turned down."""
+def hold_trolley_handle(holder):
+    """Reach up to the extended bar with a bent elbow and a palm aligned to the grip."""
     rig = rigged.rig_of(holder)
     bones = rig.pose.bones
     arm_from_case = rig.matrix_world.inverted() @ _case_frame()
-    hand = (arm_from_case.to_3x3() @ Vector((-1, 0, -0.12))).normalized()
-    palm = arm_from_case @ Vector((-0.007, 0.010, 0.561))
+    # The handle runs along the case's local Y. The palm sits above its near edge.
+    hand = (arm_from_case.to_3x3() @ Vector((-1, 0.06, 0.48))).normalized()
+    palm = arm_from_case @ Vector((-0.062, 0.011, 0.669))
     wrist = palm - hand * bones["hand_fk.R"].length * 0.5
     shoulder = bones["upper_arm_fk.R"].head.copy()
     axis = (wrist - shoulder).normalized()
     upper, fore = bones["upper_arm_fk.R"].length, bones["forearm_fk.R"].length
     distance = min((wrist - shoulder).length, 0.999 * (upper + fore))
     along = (upper ** 2 - fore ** 2 + distance ** 2) / (2 * distance)
-    pole = arm_from_case.to_3x3() @ Vector((0.2, -1.0, 0.0))
+    pole = arm_from_case.to_3x3() @ Vector((0.10, -0.48, -1.0))
     outward = (pole - axis * pole.dot(axis)).normalized()
     elbow = shoulder + axis * along + outward * math.sqrt(max(0, upper ** 2 - along ** 2))
     rigged._aim(rig, "upper_arm_fk.R", elbow - shoulder)
@@ -668,6 +674,10 @@ def hold_carry_strap(holder):
     finger_axis = (rig.matrix_world.to_3x3() @ hand).normalized()
     normal = palm_normal(holder, -1)[0]
     down = Vector((0, 0, -1))
+    pronation = math.degrees(math.atan2(finger_axis.dot(normal.cross(down)), normal.dot(down)))
+    _roll(holder, "forearm_fk.R", pronation)
+    rigged._aim(rig, "hand_fk.R", hand)
+    normal = palm_normal(holder, -1)[0]
     _roll(holder, "hand_fk.R", math.degrees(math.atan2(finger_axis.dot(normal.cross(down)), normal.dot(down))))
 
 
@@ -686,6 +696,8 @@ def apply_pose(holder, p):
         _behind(holder, -1)
     elif p.get("behind_l"):
         _behind(holder, 1)
+    if p.get("trolley_grip"):
+        hold_trolley_handle(holder)
     if p.get("close_thumb"):
         rig = rigged.rig_of(holder)
         grip = p.get("grip_fingers", {"f_index": (44, 62, 39), "f_middle": (50, 67, 42), "f_ring": (54, 69, 44),
@@ -698,8 +710,6 @@ def apply_pose(holder, p):
         bpy.context.view_layer.update()
     if p.get("roll_r"):
         _roll(holder, "forearm_fk.R", p["roll_r"])
-    if p.get("carry_grip"):
-        hold_carry_strap(holder)
 
 
 def _target(name, holders):
