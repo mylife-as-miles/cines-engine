@@ -59,6 +59,17 @@ LIMITS_CHAPTER = dict(yaw=28.0, pitch=12.0, dolly=0.25, truck=0.8, ped=0.6)
 OVERRIDES = {}
 
 
+# the shots to build: selection_B.txt (option B, the author's 30) unless M3_SELECTION names another file or "all"
+def selection():
+    sel = os.environ.get("M3_SELECTION", os.path.join(HERE, "selection_B.txt"))
+    if sel == "all" or not os.path.exists(sel):
+        return None
+    ids = []
+    for line in open(sel):
+        ids.extend(line.split("#", 1)[0].split())
+    return set(ids)
+
+
 def load_overrides():
     path = os.path.join(HERE, "overrides.json")
     if os.path.exists(path):
@@ -73,6 +84,7 @@ def edl():
 def shots(only=None):
     """The plate shots, in cut order, each a dict the builder and the packager use."""
     load_overrides()
+    sel = selection()
     out = []
     for s in edl()["shots"]:
         src = s.get("source", {})
@@ -80,6 +92,8 @@ def shots(only=None):
             continue
         sid = s["id"]
         if only and sid not in only:
+            continue
+        if sel is not None and sid not in sel:
             continue
         move = src.get("move") or "hold"
         chapter = sid.endswith("-00")

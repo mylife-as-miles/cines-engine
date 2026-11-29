@@ -1,15 +1,15 @@
 """One render worker on the GPU box: renders the frames of every shot in the given .list files, claiming one frame
 at a time so any number of workers share the work and none idles at the end of a shot. Needs only Blender 5.3.
 
-    blender -b --factory-startup -P render_queue3.py -- --worker 0 --lists moves3.list --out out_128_OIDN
-                     [--device OPTIX] [--spp 128] [--denoiser OIDN|OPTIX] [--only 00-02,..] [--skip ..] [--res WxH]
+    blender -b --factory-startup -P render_queue3.py -- --worker 0 --lists moves3.list --out out_32_OPTIX
+                     [--device OPTIX] [--spp 32] [--denoiser OPTIX|OIDN] [--only 00-02,..] [--skip ..] [--res WxH]
 
 A .list file has one shot per line: `<id> <blend path relative to the list's folder> <first frame> <last frame>`;
 blank lines and anything after # are skipped. Shots are taken in the order of the files and their lines.
 
 - One blend holds every shot of one stage camera, each on its own camera `cam_<id>`; the worker selects it. (A blend
   with no such camera renders its scene camera.)
-- --spp: the one sample-count setting (128 = package 2's quality; 32 with --denoiser OPTIX is the cheap test). The
+- --spp: the one sample-count setting (32 with the OptiX denoiser: option B; 128 with OIDN: package 2's quality). The
   blend's adaptive threshold and its minimum-sample ratio (scene["min_k"]) are kept.
 - Resume-safe: a frame is done when <out>/frames/<id>/<nnnn>.png exists (written to a temporary name, then renamed).
   A worker claims a frame with an atomic mkdir of <out>/frames/<id>/.claim/<nnnn>; the runner clears stale claims
@@ -39,9 +39,9 @@ def parse():
     p.add_argument("--worker", type=int, default=0)
     p.add_argument("--device", default="OPTIX", type=str.upper)
     p.add_argument("--lists", default=os.path.join(HERE, "moves3.list"), help="file or glob")
-    p.add_argument("--out", default=os.path.join(HERE, "out_128_OIDN"))
-    p.add_argument("--spp", type=int, default=128)
-    p.add_argument("--denoiser", default="OIDN", type=str.upper, choices=("OIDN", "OPTIX"))
+    p.add_argument("--out", default=os.path.join(HERE, "out_32_OPTIX"))
+    p.add_argument("--spp", type=int, default=32)
+    p.add_argument("--denoiser", default="OPTIX", type=str.upper, choices=("OIDN", "OPTIX"))
     p.add_argument("--res", default=None, help="WxH, default the file's (1920x1080)")
     p.add_argument("--only", default=None, help="comma-separated shot ids")
     p.add_argument("--skip", default=None, help="comma-separated shot ids to leave out")

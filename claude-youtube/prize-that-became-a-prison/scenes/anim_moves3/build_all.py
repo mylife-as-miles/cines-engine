@@ -3,8 +3,8 @@
     python3 scenes/anim_moves3/build_all.py [--stage void_stage] [--camera bags] [--force] [--no-check]
                                             [--check-only] [--spp 12]
 
-Resumable: a stage camera whose blend and check timing exist (and are newer than plan.py / overrides.json) is
-skipped unless --force. Logs: out/anim_moves3/logs/{build,check}_<stage>__<camera>.log.
+Resumable: a stage camera whose blend, record and check timing exist is skipped unless --force (use --stage and
+--camera with --force to rebuild one after changing its overrides). Logs: out/anim_moves3/logs/{build,check}_<stage>__<camera>.log.
 """
 import argparse
 import os
@@ -40,8 +40,6 @@ def main():
     logs = os.path.join(PL.OUT, "logs")
     os.makedirs(logs, exist_ok=True)
     os.makedirs(os.path.join(PL.OUT, "tmp"), exist_ok=True)
-    stamp = max(os.path.getmtime(os.path.join(HERE, n)) for n in ("plan.py", "build3.py", "overrides.json")
-                if os.path.exists(os.path.join(HERE, n)))
     todo = [(s, c) for (s, c) in PL.combos() if (not a.stage or s == a.stage) and (not a.camera or c == a.camera)]
     print(f"ALL {len(todo)} stage cameras", flush=True)
     for stage, cam in todo:
@@ -49,7 +47,7 @@ def main():
         blend = os.path.join(PL.OUT, "pkg", PL.blend_rel(stage, cam))
         rec = os.path.join(PL.OUT, "moves", f"{tag}.json")
         timing = os.path.join(PL.OUT, "check", "timing", f"{tag}.json")
-        fresh = os.path.exists(blend) and os.path.exists(rec) and os.path.getmtime(rec) > stamp
+        fresh = os.path.exists(blend) and os.path.exists(rec)
         if not a.check_only and (a.force or not fresh):
             code, dt = run([os.path.join(HERE, "build3.py"), "--", stage, cam], os.path.join(logs, f"build_{tag}.log"))
             print(f"ALL build {tag}: exit {code} in {dt:.0f} s", flush=True)

@@ -1,6 +1,6 @@
 """Forecast the full run from what the box has measured (the probe, or a run in progress). Needs only Python 3.
 
-    python3 forecast.py --out out_128_OIDN [--list moves3.list] [--per-gpu 2] [--ngpu 1] [--rate 98]
+    python3 forecast.py --out out_32_OPTIX [--list moves3.list] [--per-gpu 2] [--ngpu 1] [--rate 98]
 
 Reads every FRAME and WARM line under <out>/logs. A process's frame time with PER_GPU processes sharing one card is
 about PER_GPU times the card's time per frame, so box seconds per frame = median frame time / PER_GPU. Shots with no

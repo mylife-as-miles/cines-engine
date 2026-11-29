@@ -1,0 +1,4 @@
+{
+ "01-00": {"shape": {"dolly": 0.14, "pitch": -3.0, "yaw": 1.5}, "anchor": "start",
+           "why": "the camera stands against the room's back wall: an orbit swings it through the wall, so the card pushes into the room with a slight crane down"}
+}

@@ -11,8 +11,8 @@
 #   ./run_gpu.sh encode      (re)encode every complete shot whose MP4 is missing or older than its frames
 #
 # Settings (environment):
-#   SPP=128 DENOISER=OIDN   the quality: 128 samples with OpenImageDenoise is package 2's. SPP=32 DENOISER=OPTIX is
-#                           the cheap alternative to test. Each setting writes to its own folder OUT=out_<SPP>_<DENOISER>
+#   SPP=32 DENOISER=OPTIX   the quality: 32 samples with the OptiX denoiser (option B, approved). SPP=128
+#                           DENOISER=OIDN is package 2's quality. Each setting writes to its own folder OUT=out_<SPP>_<DENOISER>
 #                           so the two never mix; a probe and a run at the same setting share frames (the probe's
 #                           frames are not rendered again).
 #   BLENDER (default /workspace/blender/blender-5.3.0-linux-x64/blender), PER_GPU (2), NGPU (all cards),
@@ -26,8 +26,8 @@ PER_GPU=${PER_GPU:-2}
 CRF=${CRF:-14}
 ONLY=${ONLY:-}
 SKIP=${SKIP:-}
-SPP=${SPP:-128}
-DENOISER=${DENOISER:-OIDN}
+SPP=${SPP:-32}
+DENOISER=${DENOISER:-OPTIX}
 OUT=${OUT:-out_${SPP}_${DENOISER}}
 mkdir -p "$OUT/logs" "$OUT/frames" "$OUT/mp4"
 
