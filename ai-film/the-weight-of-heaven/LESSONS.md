@@ -436,6 +436,26 @@ The author sent, without comment, a 58-second reel by the Instagram account @70m
 
 **What it is not for.** Like the critics' standard: it is for designing what is made next. It is no reason to re-frame, crop or re-cut a shot the film already has.
 
+## Composition, a second reference: *The Art of Composition* (the author's reference, 29 November 2026)
+
+The author sent, without comment, a 30-second AI-made reel, straight after saying of Q14A's take: "You just feel like pictures and this moving." Nine moving shots, each with its guide drawn over it; music only. Study sheet: `out/review/Q14_composition_reel_study.jpg` (kept out of the repository). What follows is what its frames show and my reading of why it was sent, not the author's words.
+
+| Its heading | What the frame does | Where this film can use it |
+|---|---|---|
+| **01 Symmetry** | A figure centred on the axis of a mirrored space (a vaulted hall, chandeliers either side) | Orison's own way of standing. The fleet over the plain, as the bible's colour script draws it: the Weir's arcade centred on the horizon, ranks of ships either side of the axis |
+| **02 Leading Lines** | Lines run to one point (rails to a lamp); the subject stands on them | A hull's planks and its row of ports running to the stern; a rank of spears; the one road |
+| **03 Depth** | A large, sharp near subject tied to a small far one; the rest soft | A signalman's head near, the flagship's lamp far; a spear near, the fleet far |
+| **04 Rule of Thirds** | Figure on a vertical third, horizon on a third | As in the first reference |
+| **05 Negative Space** | The subject at one side; a wide, quiet, empty field beside it | One ship and a great deal of sky; Serath alone on the bridge |
+| **06 Frame within a Frame** | An opening (a round window) frames a figure **seen from behind**, and what that figure looks at | A gunport from inside: the gunners' backs, and through it the ground they have never seen |
+| **07 Over the Shoulder** | A dark soft shoulder at the edge, the face beyond in the light | As in the first reference |
+| **08 Silhouette** | One black shape against one bright opening, one colour | The armies black against the last of the day; the bridge at dusk (the bible's scene 9) |
+| **09 The Spiral** | A curl that ends on the figure, from straight above | The Weir's wheel from above; the bowl |
+
+Three things every one of its nine shots has, and Q14A's take did not: **a person in the frame; one composition chosen and carried through; and the whole frame alive** (dust, cloth, light, a crowd), not a still picture with one moving part.
+
+**How to use it.** With the first reference: every package's shot table names each shot's composition from these fourteen headings. Every shot has a person in it or a reason written down for having none. Every prompt says what else in the frame is alive besides the action.
+
 ## From *My Name Is Oren*, applied here
 
 | Oren # | Lesson, short | How it is applied |
