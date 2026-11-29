@@ -27,9 +27,9 @@ GOLD, PAPER, DIM = (214, 170, 96), (236, 236, 236), (130, 134, 142)
 ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 WARM, COLD = np.array([1.04, 0.76, 0.50], np.float32), np.array([0.56, 0.64, 0.75], np.float32)
 SHOTS = [('SHOT 1 · THE AMBER', 6.0, 'The underside of the cloud, amber. It breaks, and keels come down through it. The armies are the thin line on the plain.'),
-         ('SHOT 2 · THE PORTS · take A, the test', 5.0, 'One hull, long across the frame: warm belly, cold back, ranks beyond. Its gunports open one after another, bow to stern.'),
+         ('SHOT 2 · THE PORTS · the test', 5.0, 'One hull, long across the frame: warm belly, cold back. Its gunports open as one slow wave, bow to stern.'),
          ('SHOT 3 · IN CLEAR', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
-         ('SHOT 4 · NEVER SEEN THE GROUND', 4.0, 'An open port. Young gunners crowd it and look down.'),
+         ('SHOT 4 · NEVER SEEN THE GROUND', 4.0, 'An open port. Young gunners lean into it and look down. (In the shot: from the side, in profile.)'),
          ('SHOT 5 · THE ARMIES LOOK UP', 5.0, 'From behind the spears: there is more ship than sky.')]
 
 
@@ -143,7 +143,7 @@ def shot2(u):
     rgb = rs.copy(); boxes = ports_of(rgb, als); t = u * 5.0; sc = 1.42
     shown = [b for b in boxes if b[0] * sc - 70 < CW]                         # the ports that are in the frame
     for i, (x, y, w, h) in enumerate(shown):
-        if t < 0.75 + i * (3.25 / max(1, len(shown) - 1)):                   # still shut: a lid flush with the planking
+        if t < 0.75 + i * (2.6 / max(1, len(shown) - 1)) + 0.5:             # still shut: a lid flush with the planking (each takes about a second; the wave ends at about 4 s)
             hull = np.median(rgb[y + h + 5:y + h + 10, x:x + w].reshape(-1, 3), 0)
             cv2.rectangle(rgb, (x - 2, y - 3), (x + w + 2, y + h + 3), tuple(float(v) for v in hull), -1); cv2.rectangle(rgb, (x - 2, y - 3), (x + w + 2, y + h + 3), tuple(float(v * 0.80) for v in hull), 1)
     row = float(np.median([b[1] + b[3] / 2 for b in boxes]))
