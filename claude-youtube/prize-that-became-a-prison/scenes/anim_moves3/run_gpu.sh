@@ -15,6 +15,9 @@
 #                           DENOISER=OIDN is package 2's quality. Each setting writes to its own folder OUT=out_<SPP>_<DENOISER>
 #                           so the two never mix; a probe and a run at the same setting share frames (the probe's
 #                           frames are not rendered again).
+#   CEILING=<credits>       stop the render workers when this run's box time reaches it (RATE credits per GPU-hour,
+#                           default 98; SPENT=<credits> already spent on this box, e.g. setup and probe, counts toward it).
+#                           Shots render in list order, so what a ceiling cuts is the end of moves3.list.
 #   BLENDER (default /workspace/blender/blender-5.3.0-linux-x64/blender), PER_GPU (2), NGPU (all cards),
 #   ONLY / SKIP (comma-separated shot ids), CRF (14), LIST (moves3.list for run, probe.list for probe).
 #
@@ -26,6 +29,9 @@ PER_GPU=${PER_GPU:-2}
 CRF=${CRF:-14}
 ONLY=${ONLY:-}
 SKIP=${SKIP:-}
+CEILING=${CEILING:-}
+SPENT=${SPENT:-0}
+RATE=${RATE:-98}
 SPP=${SPP:-32}
 DENOISER=${DENOISER:-OPTIX}
 OUT=${OUT:-out_${SPP}_${DENOISER}}
@@ -86,10 +92,28 @@ render_list() {   # list -> render it with NGPU x PER_GPU workers; exit 3 on a f
     sleep 15      # stagger the starts: each worker's first frame loads kernels and builds the scene
   done
   alive() { local q; for q in "${pids[@]}"; do kill -0 "$q" 2> /dev/null && return 0; done; return 1; }
+  stopped=0
   while alive; do
     [ "$list" = moves3.list ] && encode_ready
+    if [ -n "$CEILING" ]; then
+      spent=$(awk -v s="$SPENT" -v t="$(( $(date +%s) - t0 ))" -v n="$NGPU" -v r="$RATE" 'BEGIN {printf "%.1f", s + t * n * r / 3600}')
+      echo "SPENT about $spent of $CEILING credits"
+      if awk -v a="$spent" -v c="$CEILING" 'BEGIN {exit !(a >= c)}'; then
+        echo "CEILING reached: stopping the workers (frames on disk are kept; run again to resume)"
+        kill "${pids[@]}" 2> /dev/null || true
+        stopped=1
+        break
+      fi
+    fi
     sleep 60
   done
+  if [ "$stopped" = 1 ]; then
+    for p in "${pids[@]}"; do wait "$p" 2> /dev/null || true; done
+    find "$OUT/frames" -name '.*.part.png' -delete 2> /dev/null || true
+    [ "$list" = moves3.list ] && encode_ready
+    "$0" status
+    exit 0
+  fi
   fail=0; for p in "${pids[@]}"; do wait "$p" || fail=1; done
   if [ "$fail" = 1 ] || grep -l "RENDER error\|Traceback" "$L"/worker_*.log; then echo "FAILED: see $L/worker_*.log"; exit 3; fi
   echo "WALL $(( $(date +%s) - t0 )) s for $list on $NGPU GPU(s) x $PER_GPU workers"
