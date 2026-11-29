@@ -8,6 +8,7 @@ gpu_pkg3/ holds:
   tex/                           the shared textures, each stored once (content-hash names), used by every blend
   moves3.list                    every shot: <id> <blend> <first> <last>, grouped by blend, the reuse candidates last
   probe.list                     one middle frame per shot, to measure the real per-frame times before the run
+  probe_mini.list                one middle frame of one shot per stage (the cheapest probe)
   run_gpu.sh, render_queue3.py   the runner (render and encode only) and its worker; render.py (device selection)
   encode.py, grade_A.txt         grade A and the BT.709 encode;  check_gpu.py, forecast.py, estimate.json
   RUN_ON_GPU.md, SHOTS.md        how to run it; the shot table;  source/  the code that built the blends
@@ -82,7 +83,7 @@ def lists(recs):
     order = []
     for (stage, cam), shots in PL.combos().items():
         order.append(((stage, cam), shots))
-    main_lines, reuse_lines, probe = [], [], []
+    main_lines, reuse_lines, probe, mini, seen = [], [], [], [], set()
     for (stage, cam), shots in order:
         blend = PL.blend_rel(stage, cam)
         for s in shots:
@@ -90,6 +91,9 @@ def lists(recs):
             (reuse_lines if s["id"] in REUSE else main_lines).append(line)
             mid = (s["first"] + s["last"]) // 2
             probe.append(f"{s['id']} {blend} {mid} {mid}")
+            if stage not in seen and s["id"] not in REUSE:
+                seen.add(stage)
+                mini.append(f"{s['id']} {blend} {mid} {mid}")
     head = ["# plate shots as real camera moves (scenes/anim_moves3): <id> <blend> <first> <last>",
             f"# each file is the shot plus a {PL.HANDLE}-frame handle at each end; the cut uses first+{PL.HANDLE}.."
             f"last-{PL.HANDLE}", "# grouped by blend (one stage camera per blend) so a worker opens each file once"]
@@ -98,7 +102,9 @@ def lists(recs):
     moves = "\n".join(head + main_lines + tail + reuse_lines) + "\n"
     probe_s = "\n".join(["# one middle frame per shot: measures the real per-frame times (the frames count toward the run)"]
                         + probe) + "\n"
-    return moves, probe_s
+    mini_s = "\n".join(["# one middle frame of one shot per stage: the cheapest look at real times and quality"]
+                       + mini) + "\n"
+    return moves, probe_s, mini_s
 
 
 def shots_md(recs, est):
@@ -167,8 +173,9 @@ def main():
         print(f"PACKAGE removed {len(extra)} unreferenced textures")
     est_path = os.path.join(PL.OUT, "estimate.json")
     est = json.load(open(est_path)) if os.path.exists(est_path) else None
-    moves, probe = lists(recs)
-    for n, b in (("moves3.list", moves), ("probe.list", probe), ("SHOTS.md", shots_md(recs, est))):
+    moves, probe, mini = lists(recs)
+    for n, b in (("moves3.list", moves), ("probe.list", probe), ("probe_mini.list", mini),
+                 ("SHOTS.md", shots_md(recs, est))):
         with open(os.path.join(PKG, n), "w") as f:
             f.write(b)
     files = []
@@ -177,7 +184,7 @@ def main():
         files.append((rel, os.path.join(PKG, rel)))
     for t in tex:
         files.append((f"tex/{t}", os.path.join(tex_dir, t)))
-    for n in ("moves3.list", "probe.list", "SHOTS.md"):
+    for n in ("moves3.list", "probe.list", "probe_mini.list", "SHOTS.md"):
         files.append((n, os.path.join(PKG, n)))
     if est is not None:
         files.append(("estimate.json", est_path))

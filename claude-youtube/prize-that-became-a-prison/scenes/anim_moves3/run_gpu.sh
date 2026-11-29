@@ -101,7 +101,7 @@ case "${1:-}" in
     "$BLENDER" -b --factory-startup -P check_gpu.py
     command -v ffmpeg > /dev/null && echo "ffmpeg OK" || echo "ffmpeg MISSING: apt-get install -y ffmpeg"
     [ -d tex ] && echo "tex/: $(ls tex | wc -l) textures" || { echo "tex/ MISSING"; exit 2; }
-    for l in probe.list moves3.list; do
+    for l in probe_mini.list probe.list moves3.list; do
       shots "$l" | awk -v l="$l" '{n += $4 - $3 + 1; b[$2] = 1} END {print l ":", NR, "shots,", length(b), "blends,", n, "frames"}'
     done
     shots moves3.list | awk '{print $2}' | sort -u | while read -r b; do [ -s "$b" ] || echo "MISSING $b"; done ;;
