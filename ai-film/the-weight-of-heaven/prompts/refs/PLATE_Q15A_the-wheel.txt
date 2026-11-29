@@ -1,0 +1,313 @@
+# THE WEIGHT OF HEAVEN — ENVIRONMENT REFERENCE PROMPT
+
+## THE WHEEL OF THE WEIR AT DUSK, SQUARE ON: FORTY FEET OF WORN TIMBER AGAINST A WALL OF BLACK STONE, PEOPLE SMALL AT ITS FOOT (shot plate)
+
+Create one photorealistic frame of a feature film: dusk, at the foot of an immense wall of black stone. Against the wall stands a wooden wheel forty feet across, upright, seen square on, like a ship's wheel made for giants. At its foot, small, a few fighters stand with their hands on its lowest spokes, and one man stands apart beside an iron pin. Low warm light comes along the wall from the left.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+---
+
+# REFERENCE IMAGES
+
+@Image 1 — the wall, from this film's location sheet: fused black stone in great blocks, a hundred feet high, with a row of tall round-headed arches through it, and black basalt ground at its foot. Use it for what the wall, its arches and the ground are made of. It shows the wall at an angle and in grey daylight: in the new picture the wall is seen square on, and it is dusk.
+
+@Image 2 — the wheel, from this film's prop sheet, its front view: an upright wooden wheel with twenty spokes, an iron hub, a thick wooden rim bound in iron, pale worn handles standing out all round the rim like the handles of a ship's wheel, and a timber frame in the shape of an A that carries its axle. Use it for the wheel's design, every part. In the new picture the wheel is forty feet across and stands against the wall, and the grey backdrop is not there.
+
+@Image 3 — the same wall at this dusk, far off, from a frame of this film: the wall dark, its arches full of pale light, an army standing before it. Use it for the colour of the dusk, for the pale light in the arches, and for how the fighters are dressed: quilted coats, old iron, spears.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+The Weir, at its wheel: the foot of the wall on the side of the basalt plain
+
+COUNTRY / REGION:
+The ground of an invented world, built from real northern volcanic country: fused basalt, heavy cloud.
+
+SETTING:
+the foot of a wall a hundred feet high and a mile long, at the wheel that works its nine gates, at dusk
+
+TIME PERIOD:
+Year 800 of the Ascension. Pre-industrial: stone, timber, iron, cloth. No electricity, no engines.
+
+SOCIAL / ECONOMIC CHARACTER:
+The people of the ground: farmers and fighters with old iron, at a machine their ancestors built and eight hundred years of hands have worn bright.
+
+OVERALL FEEL:
+A machine too big for the people at it, and they have their hands on it.
+
+The location should feel like a place that existed before the camera arrived.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+A photograph taken from far back on the plain, low, square on to the wall. The wall fills the whole frame behind everything, from the left edge to the right and out of the top: no sky is seen. The ground is level.
+
+- across the bottom tenth of the frame: the ground, black basalt, level
+- the wheel of @Image 2, in the middle of the frame, upright against the wall, seen square on, its frame standing on the ground. It is four fifths of the frame's height: its lowest handles almost touch the ground and its topmost handles reach the top of the frame. Its hub is on the centre line, a little above the middle of the frame
+- left of the wheel and right of it, near each edge of the frame: one arch of the wall, tall, round-headed, full of pale light, as @Image 3 has them. Each arch is as wide as a quarter of the wheel, stands on the ground, and runs out of the top of the frame
+- at the wheel's foot, right of its centre line: six fighters of the ground, small, standing in a row along the bottom of the wheel, seen from the side, all facing left. Each stands upright with both hands on one of the wheel's lowest spokes, at the height of the shoulder. A standing fighter is one sixth of the wheel's height. The one at the head of the row, nearest the centre line, is a woman in a white breastplate stained with rust, a dark braid down her back
+- at the wheel's foot, just left of its centre line: one man standing apart, seen from the side, facing right toward the fighters: a long pale patched coat, grey-black hair and beard. At the height of his chest an iron pin as thick as a wrist goes through the wheel's rim into the timber frame. His left hand rests on the pin
+- the long shadows of the wheel's frame and of the people lie to the right, along the ground and the foot of the wall
+
+There are seven people and no more. Nobody faces the camera.
+
+The geography must be easy to understand and remain reproducible from different camera angles.
+
+Do not create impossible architecture.
+
+Do not create a room that changes scale from one side to another.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- country
+- building age
+- social class
+- function
+- climate
+
+Specify:
+
+WALLS:
+The Weir: fused black stone in great blocks, their joints fine, a hundred feet high; its face fills the frame.
+
+CEILING:
+Open-air; out of frame.
+
+FLOOR:
+Black basalt, level, worn pale in a path along the wall's foot.
+
+WINDOWS:
+None.
+
+DOORS:
+Two of the Weir's nine gates: tall round-headed arches full of pale light, one near each edge of the frame.
+
+TRIM / MOULDING:
+None.
+
+FIXTURES:
+The wheel and its timber frame; the iron pin through its rim.
+
+Architectural details should feel ordinary and regionally credible.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, photorealistic materials.
+
+For this location:
+
+- fused black basalt, matt, in great blocks: the wall
+- old oak, grey-brown, split and weathered: the wheel's spokes, rim and frame; black iron bands and bolts
+- pale ash handles worn smooth and bright by hands
+- an iron pin, black, a ring at its head
+- quilted and patched wool and linen, leather, dull iron: the fighters
+- a white breastplate stained with rust; a long pale coat, patched
+- dust
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- the wheel
+- the iron pin, and the hand on it
+- the six fighters at the spokes
+
+SECONDARY LIVED-IN DETAILS:
+
+- two spears leaning against the wheel's frame
+- the two arches of pale light
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props unless specifically requested.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+LIGHT ABOVE, HEAVY BELOW — COOL, MUTED.
+
+Permanent THE WEIGHT OF HEAVEN palette:
+
+- marble #E9E6DE (never pure white)
+- cloud #AEB4B8
+- slate #4B5258
+- rock dust #8A857B
+- basalt #141517 (dark, never pure black)
+
+Accent, belonging to this dusk only: dusk amber #D98A3D, on the left side of every spoke, handle and person, along the ground, and pale in the two arches.
+
+For this environment specifically:
+
+DOMINANT:
+basalt #141517: the wall and the ground
+
+SECONDARY:
+rock dust #8A857B and old oak: the wheel
+
+ACCENT:
+dusk amber #D98A3D: the lit edges; the worn handles pale and bright where the light finds them
+
+NEUTRALS:
+dull iron; grey wool; the rusted white of one breastplate; one pale coat
+
+The palette should be FELT rather than displayed: muted, whites holding their detail.
+
+Never neon.
+
+Never saturated.
+
+Never generic teal-and-orange cinema grading: the cold side is slate grey, not blue.
+
+---
+
+# LIGHTING DESIGN
+
+A LOW SUN THAT IS NOT SEEN, ALONG A BLACK WALL.
+
+The light of this dusk, the same in every frame of the scene: the dusk is in the west, which is the left of the frame, coming in level under heavy cloud. Warm amber from the west; cold slate grey from the cloud above.
+
+Primary motivated source:
+
+the last daylight, low and level from the left, raking along the face of the wall. It lights the left side of every spoke, every handle and every person, and leaves their right sides dark.
+
+Secondary motivated source:
+
+the grey of the storm cloud above, out of frame: cold, soft, shadowless. And the pale light standing in the two arches.
+
+Maintain:
+
+- the wall dark, its blocks and joints just readable where the low light rakes them
+- the wheel's worn handles the brightest wood in the frame
+- the people small and mostly dark, each with one warm edge on the left; the white breastplate grey, not white
+- long soft shadows to the right
+- gentle highlight roll-off; blacks that are neither empty nor grey; believable exposure, as a large-format film camera exposed for the lit timber
+
+No sun disc. No sky. No beams or shafts of light.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+ARRI Alexa 65, large format, on a tripod far back on the plain, low, at the height of a man's waist, square on to the wall, level
+
+ASPECT RATIO:
+21:9
+
+ANAMORPHIC CHARACTER:
+none: spherical
+
+LENS CHARACTER:
+65 mm, no distortion: the wheel's rim a true circle, the wall's joints straight and level. Deep focus: everything sharp
+
+A frame from a feature film photographed with restraint: exposed for the highlights, deep quiet shadow, fine grain. Not a matte painting, not concept art, not a game render.
+
+---
+
+# COMPOSITION
+
+One frame of a film, made to be held on screen: not a master reference.
+
+- radial: every spoke runs to the hub, and the hub is on the centre line of the frame
+- symmetry: one arch of pale light near each edge, the wheel between them
+- size: the wall runs out of the top of the frame; the people are a sixth of the wheel's height
+- the fighters to the right of the centre line, the one man to the left of it, the pin between them
+
+Scale: the wheel is forty feet across; the wall is a hundred feet high and a mile long; a person is six feet.
+
+---
+
+# ATMOSPHERE
+
+Cold still air at the end of a day. Dust hangs low along the wall's foot in the light. It is quiet.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Regionally credible.
+
+Lived-in.
+
+Understated.
+
+No impossible reflections.
+
+No floating props.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- the wall, its arches and its ground, as @Image 1, at the dusk of @Image 3
+- the wheel's design, as @Image 2: its twenty spokes, its handles, its iron hub, its timber frame; forty feet across
+- the iron pin through its rim, at the height of a man's chest, and the man beside it
+- the six fighters at its lowest spokes, right of the centre line, facing left
+- the camera: far back, low, square on, level
+
+Future generations should be able to reproduce this exact frame.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- a face turned to the camera, anyone looking at the camera
+- water, a river, a mill race, buckets or paddles on the wheel
+- a small wheel, a cart wheel, a ship's deck
+- the wheel seen at an angle
+- sky
+- green hills, trees, grass
+- a lamp, a torch, a fire
+- a grey studio backdrop
+- a model or miniature look, a toy look
+- glossy architectural visualization
+- extreme HDR
+- oversaturation
+- neon
+- fisheye or wide-angle distortion
+- glow, beams, god rays, visible light shafts
+- lens flare, bloom, halation
+- a sun disc
+- readable text, lettering, numbers
+- electric light, modern objects
+- fantasy-game styling, magic effects
+- teal-and-orange grading
