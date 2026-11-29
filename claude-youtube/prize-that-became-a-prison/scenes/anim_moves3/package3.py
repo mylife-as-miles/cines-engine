@@ -219,7 +219,7 @@ def main():
         files.append((n, os.path.join(SCENES, "anim_tests", n)))
     files.append(("grade_A.txt", (grade_a() + "\n").encode()))
     for n in sorted(os.listdir(HERE)):
-        if n.endswith((".py", ".md", ".sh", ".json")):
+        if n.endswith((".py", ".md", ".sh", ".json", ".txt")):
             files.append((f"source/scenes/anim_moves3/{n}", os.path.join(HERE, n)))
     for n in ("moves.py", "rain.py"):
         files.append((f"source/scenes/anim_moves/{n}", os.path.join(SCENES, "anim_moves", n)))
