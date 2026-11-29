@@ -119,7 +119,9 @@ CLIPS = {
     # NTD's 1080p replay of the September 2026 hearing (the author's Drive upload of 29 Nov): Tim's whole spoken
     # statement, 81-599 s, from his right, Nelson Wells Sr. beside him; NTD's LIVE bug (x 1540-1880, y 860-1050) is
     # never in frame. Recorded hot (peaks about +2 dBFS in the AAC stream, not clipped): the mixer decodes it in float.
-    "IN-23": ("archive/media/ntd2026_cecc_tim_full_statement.mp4", "archive/media_ntd2026_tim_statement_transcript.json"),
+    # repaired copy (tools/v3_4/ntd_repair/): NTD's live stream damaged the last frames of many of its 8.3 s groups
+    # (purple blocks); those runs are rebuilt as blends of the good frames either side; the sound is the source's own
+    "IN-23": ("archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4", "archive/media_ntd2026_tim_statement_transcript.json"),
 }
 # v3.2: the GPU renders of package 2 (design/GPU_PACKAGE_2.md), played as clips: real 3D camera moves (M) and animated
 # beats (B), already graded (grade A, its grain, BT.709), so they take grade "none". They count as 3D, never as real media.

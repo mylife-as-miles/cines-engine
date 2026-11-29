@@ -23509,15 +23509,7 @@
     "ease": true,
     "move": "push_in",
     "speed": 3.2,
-    "type": [
-     {
-      "mode": "place",
-      "look": "B",
-      "hash": "a=2025&pre=MAY",
-      "t0": 0.2,
-      "tin": 0.0
-     }
-    ],
+    "type": [],
     "cards": [
      {
       "seg": "08.04",
@@ -27611,7 +27603,7 @@
    "source": {
     "kind": "clip",
     "clip": "IN-23",
-    "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
     "src_in": 111.431,
     "frames": 111,
     "crop": [
@@ -28033,7 +28025,7 @@
         -35.5,
         -41.8,
         -45.8,
-        -37.3,
+        -37.2,
         -24.3,
         -14.8,
         -13.8,
@@ -28597,7 +28589,7 @@
         -55.9,
         -56.6,
         -55.3,
-        -53.8,
+        -53.7,
         -20.6,
         -14.6,
         -15.0,
@@ -29087,7 +29079,7 @@
         -35.5,
         -41.8,
         -45.8,
-        -37.3,
+        -37.2,
         -24.3,
         -14.8,
         -13.8,
@@ -29651,7 +29643,7 @@
         -55.9,
         -56.6,
         -55.3,
-        -53.8,
+        -53.7,
         -20.6,
         -14.6,
         -15.0,
@@ -29719,7 +29711,7 @@
    "source": {
     "kind": "clip",
     "clip": "IN-23",
-    "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
     "src_in": 121.765,
     "frames": 146,
     "crop": [
@@ -30141,7 +30133,7 @@
         -35.5,
         -41.8,
         -45.8,
-        -37.3,
+        -37.2,
         -24.3,
         -14.8,
         -13.8,
@@ -30705,7 +30697,7 @@
         -55.9,
         -56.6,
         -55.3,
-        -53.8,
+        -53.7,
         -20.6,
         -14.6,
         -15.0,
@@ -34889,7 +34881,7 @@
    "source": {
     "kind": "clip",
     "clip": "IN-23",
-    "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
     "src_in": 148.09,
     "frames": 96,
     "crop": [
@@ -41059,7 +41051,7 @@
    "source": {
     "kind": "clip",
     "clip": "IN-23",
-    "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
     "src_in": 163.506,
     "frames": 153,
     "crop": [
@@ -44827,7 +44819,7 @@
    "source": {
     "kind": "clip",
     "clip": "IN-23",
-    "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
     "src_in": 202.282,
     "frames": 130,
     "crop": [
@@ -48070,15 +48062,15 @@
    "chapter": "09",
    "start": 794.8333,
    "start_tc": "13:14.83",
-   "duration": 3.125,
-   "frames": 75,
+   "duration": 2.75,
+   "frames": 66,
    "start_frame": 19076,
    "source": {
     "kind": "clip",
     "clip": "IN-23",
-    "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
     "src_in": 213.782,
-    "frames": 75,
+    "frames": 66,
     "crop": [
      140,
      0,
@@ -49676,7 +49668,7 @@
       },
       "a": 14.782,
       "t0": 0.0,
-      "secs": 3.125
+      "secs": 2.75
      }
     ]
    },
@@ -49693,11 +49685,11 @@
   {
    "id": "09-11",
    "chapter": "09",
-   "start": 797.9583,
-   "start_tc": "13:17.95",
-   "duration": 7.9583,
-   "frames": 191,
-   "start_frame": 19151,
+   "start": 797.5833,
+   "start_tc": "13:17.58",
+   "duration": 8.3333,
+   "frames": 200,
+   "start_frame": 19142,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/empty.png",
@@ -49711,7 +49703,7 @@
      0.8,
      0.45
     ],
-    "frames": 191,
+    "frames": 200,
     "push": "push_in at 3.2 % of the frame a second (eased)",
     "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
     "ease": true,
@@ -51301,9 +51293,9 @@
         -54.4
        ]
       },
-      "a": 17.907,
+      "a": 17.532,
       "t0": 0.0,
-      "secs": 6.393
+      "secs": 6.768
      }
     ]
    },
@@ -56767,7 +56759,7 @@
    "speech": 3.3,
    "end": 60.382,
    "real": "IN-23",
-   "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+   "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 199.0,
    "out": 202.3,
    "say": "She keeps asking me the same question.",
@@ -57812,7 +57804,7 @@
    "speech": 8.5,
    "end": 651.393,
    "real": "IN-23",
-   "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+   "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 473.95,
    "out": 482.45,
    "say": "Our government has requested a humanitarian release for Dawn in May of 2025. For that, Dawn and my family are grateful.",
@@ -57941,7 +57933,7 @@
    "speech": 15.9,
    "end": 740.127,
    "real": "IN-23",
-   "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+   "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 111.45,
    "out": 127.35,
    "say": "Dawn has received more visits. Those visits have lifted her spirits. She is now able to have a few books. To some people, those things may seem small, but to Dawn, they are huge. They matter.",
@@ -57964,7 +57956,7 @@
    "speech": 31.75,
    "end": 772.727,
    "real": "IN-23",
-   "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+   "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 137.8,
    "out": 169.55,
    "say": "Dawn has deteriorated. There is really no other way to say it. I visited her in July of this year and I did not recognize her. Not the sister I remember from my visit in 2024. She has aged dramatically. Her posture is that of someone much older. She is slumped over. She is frail. Her teeth have yellowed and shifted. Her hair is much grayer than it was two years ago.",
@@ -57987,7 +57979,7 @@
    "speech": 24.3,
    "end": 804.351,
    "real": "IN-23",
-   "file": "archive/media/ntd2026_cecc_tim_full_statement.mp4",
+   "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 199.0,
    "out": 223.3,
    "say": "She keeps asking me the same question. When? She wants a date. A date when she will be released. And I have to tell her, I don't know. I don't have a date. I can't give you a date. And when I tell her that, she becomes angry. She tells me that all this has done is fill her head with false hopes.",
@@ -58302,10 +58294,10 @@
    "real": 22.2
   },
   "seconds": {
-   "3d": 520.7,
+   "3d": 521.0,
    "text": 84.1,
    "doc": 91.3,
-   "real": 198.8
+   "real": 198.4
   },
   "cuts_per_min_first3": 21.3,
   "shots_first3": 65,
