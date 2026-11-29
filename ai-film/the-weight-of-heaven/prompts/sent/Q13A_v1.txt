@@ -1,0 +1,77 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q13A · THE TREATY HOUSE, THE HALL · THE NEW SHEET
+References: @Image 1 — character sheet: KARST · @Image 2 — a frame of this film: Karst's shot: the framing and the light of shots 1 and 3 · @Image 3 — prop sheet: the new sheet of paper with its row of grey seals, seen in shot 2 · @Image 4 — environment: the floor of the hall, under the sheet in shot 2
+Reference mode · 20 s · 3 shots · 2.35:1 · photoreal live action · spoken English: one speaker, each phrase said once · no music
+
+## SCENE INTENT
+Karst, an engineer who went over to the people of the ground long ago, stands in an old hall of dark masonry facing a woman who is out of the frame, low on the floor in front of him. He has put one new sheet of paper on the floor before her, on top of older sheets: an offer of safe passage, sealed in grey wax by every people of the ground but one. He tells her what it promises and for how long; we see the sheet and its row of seals; then he tells her where the missing one is. It plays quiet and unhurried: a man stating terms he did not have to offer.
+
+## GLOBAL LOCKS
+Character identity — KARST exactly as @Image 1 and as he is in @Image 2: a man of fifty-six, grey in his dark hair and short beard, a long pale stained engineer's coat, the same coat in both his shots. From the sheet take face, hair and clothes only. He is the only person seen and the only one who speaks.
+Wardrobe override — none. No fingers and no arms are in any frame.
+Location / environment continuity — an old hall of dark masonry. Behind Karst only its dark wall, out of focus, as @Image 2. Its floor is dark paving with older sheets of pale paper lying on it, as @Image 4.
+Light — Karst is lit exactly as @Image 2, the same in both his shots: the daylight is behind him, on his hair, his ear and his shoulder at the left of the frame; his face is in soft shade. In shot 2 soft cool daylight lies across the paper from the left, and from the right, close, comes the small warm light of an oil lamp that is out of the frame.
+Where each is — Karst stands; he looks toward the right of the frame and a little downward, at the woman, who is never seen. The new sheet lies on the floor between them.
+Props and temporal state — one object, in shot 2 only: the new sheet, as @Image 3: pale new paper, a few lines of small handwriting, and along its near edge a row of round seals of grey wax, followed at the end of the row by one empty round place pressed into the paper where one more seal would go. It lies flat and still. Nobody touches it.
+
+## MOVIE COLOR
+Dark masonry, pale cloth, pale paper, grey wax, grey daylight. All three shots are low key. In shot 2 the new sheet is the palest thing in the frame; the older sheets under and around it are dimmer, and a red seal on one of them is soft in the background.
+Influences, each with its purpose — Denis Villeneuve, Arrival: a face dim against the dark; a small object looked at closely and held. James Cameron: every look is answered by what it looks at.
+Camera package — ARRI Alexa 65, large format, spherical primes, fine grain. Every shot is on a steady, planted camera and does not move.
+
+## VOICE DNA (immutable)
+KARST: The grammar of the court spoken with the vowels of the ground: an educated Received Pronunciation flattened toward a northern English plainness by nineteen years below. A man of fifty-six with a dry, tired baritone, a slight rasp, low energy. He is unhurried. His sentences end flat. He is never angry. When something matters most he gets quieter, not louder. His voice is the same voice in shot 1 and in shot 3.
+Only he speaks.
+
+## AUDIO DESIGN
+The sound of a bare room of masonry, recorded as it is: close, dry and very quiet, with a little of the room on the voice. His voice is close and clear. In shot 2 only the room. Nothing else sounds.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–9.2 s
+[CAM] the view of @Image 2: medium close-up, 65 mm, at the height of his chest, level; shallow focus on his face; the camera is planted and holds still. Behind him the dark wall, out of focus.
+[BLOCK] Exactly as @Image 2: Karst alone in the frame, on its left third, from the chest up, standing, in three-quarter face toward the right of the frame, his head bowed a little, the daylight behind him on his hair, ear and shoulder, his face in soft shade. The right two thirds of the frame are the dark wall. His eyes are lowered toward the bottom right corner of the frame.
+[ACT] His head is still from the first frame to the last and his eyes stay lowered to the right; they are never on the lens. For the first second nothing moves and his mouth is closed. Then he says the first phrase. One slow breath. Then the second, evenly, as one sentence with a small rest at its comma. His mouth is closed whenever he is not speaking. After it he is still.
+[DIALOGUE] / V.O. KARST (1.3 to 2.1 s): "A truce." — flat, quiet. Then, after one breath (3.5 to 8.3 s): "No hand raised against anyone who comes down unarmed, until the harvest is in." — the same flat voice, even, each part given its weight; flat at the end.
+[SFX] his voice, close; his breath.
+[STATE OUT] Karst, his eyes lowered, his mouth closed.
+
+### SHOT 2
+[TIME] 9.2–12.8 s
+[CAM] very close and low, 100 mm, a hand's height above the floor, looking along the near edge of the sheet at the end of its row of seals; shallow focus on the empty place and the seals beside it; the camera is planted and holds still.
+[BLOCK] The new sheet of @Image 3 lies flat on the floor of @Image 4, on top of older sheets. We are close on the end of its row of seals. The round grey seals run in from the left edge of the frame, where the first of them are cut off by the frame and soft; the last four are sharp, each with a different small sign pressed into it. After the last of them, just right of the centre of the frame, is the one empty round place: a clean ring pressed into bare paper. The handwriting on the sheet is above the seals, small and out of focus. Beyond the sheet the dark floor and the older sheets are soft; the warm lamp light touches the right end of the sheet.
+[ACT] Nothing moves. The sheet lies still; only the lamp's light breathes a little on the paper. No hand and no person enters the frame.
+[DIALOGUE] / V.O. none in this shot.
+[SFX] the room.
+[STATE OUT] The sheet, still.
+
+### SHOT 3
+[TIME] 12.8–20.0 s
+[CAM] the same set-up as shot 1, the view of @Image 2; the camera holds still.
+[BLOCK] Karst exactly as in shot 1: on the left third of the frame, from the chest up, in three-quarter face toward the right of the frame, the daylight behind him, his face in soft shade, his eyes lowered to the right.
+[ACT] His head is still and his eyes stay lowered; they are never on the lens. For a second his mouth is closed. Then he says the one word. One slow breath. Then the sentence, dry, without anger. His mouth closes and he holds so, still, to the last frame.
+[DIALOGUE] / V.O. KARST, the same voice as in shot 1 (13.8 to 14.2 s): "Ten." — flat. Then, after one breath (15.6 to 18.7 s): "The eleventh is in the courtyard, handing out spears." — dry and level, a fact he does not like; flat at the end.
+[SFX] his voice, close; his breath.
+[STATE OUT] Karst, his eyes lowered, his mouth closed.
+
+## PERFORMANCE ARC
+KARST: names the offer → says what it promises and for how long → waits while it is looked at → says what is missing from it.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+Three shots: his face, the thing he is speaking of, his face.
+
+## PHYSICS LOCKS
+Normal speed and real weight throughout. He stays where he is from the first frame of the take to the last. Cloth hangs. The paper lies flat and does not stir.
+
+## AUDIO LOCKS
+Each quoted phrase is spoken once, word for word, by Karst, in the order written: two phrases in shot 1, two in shot 3. Nothing else is said by anyone. No narration. Nobody speaks in shot 2. His mouth moves only during his own phrases. His voice in shot 3 is the voice of shot 1. Speech is unhurried in every phrase. No music, no singing, no score.
+
+## CONTINUITY LOCKS
+[POSITIVE] shots 1 and 3 are the view of @Image 2, one set-up · Karst lit as @Image 2 · the same pale coat in both his shots · in shot 2 the sheet of @Image 3 on the floor of @Image 4: the end of its row of round grey seals, and the one empty place after them, near the centre of the frame · the last seals sharp, the handwriting soft
+[NEGATIVE] fingers or arms in the frame · the sheet moved or lifted · a second person · captions, subtitles or lettering that can be read · a look into the lens · narration · camera movement or shake · warm firelight on his face · a grey studio backdrop · a bright red seal in the foreground of shot 2
+
+## GENERATION PRIORITY ORDER
+1. Every quoted phrase, word for word, once, in his one voice, unhurried  2. Karst's identity from his sheet and his frame  3. Three shots in order, each with its own framing and length, each on a still camera  4. Shots 1 and 3 as @Image 2  5. Shot 2: the end of the row of grey seals, sharp, and the one empty place after them  6. Low key  7. Sound: a quiet bare room, no music
+
+## FINAL STATE
+Shot 3 as written.

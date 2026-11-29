@@ -1,0 +1,79 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q13B · THE TREATY HOUSE, THE HALL · THE ANSWER
+References: @Image 1 — character sheet: SERATH · @Image 2 — character sheet: KARST · @Image 3 — a frame of this film: Serath's close shot: the framing and the light of shots 1 and 3 · @Image 4 — a frame of this film: Karst's shot: the framing and the light of shot 2
+Reference mode · 13 s · 3 shots · 2.35:1 · photoreal live action · spoken English: two speakers, each phrase said once · no music
+
+## SCENE INTENT
+Serath, Grand Admiral of a kingdom of cities held up in the sky, and Karst, an engineer of her own people who went over to the people of the ground long ago, are in an old hall of dark masonry. He has laid an offer before her and she has read every line of it. She asks him for the one thing she has always been given; he refuses it before she has finished asking, without raising his voice. Then she is silent. It plays quiet and close: two faces, each framed alone.
+
+## GLOBAL LOCKS
+Character identity — SERATH exactly as @Image 1 and as she is in @Image 3: a woman of fifty-five, short tightly curled black hair going grey, a long white coat, a heavy gold collar at her throat. KARST exactly as @Image 2 and as he is in @Image 4: a man of fifty-six, grey in his dark hair and short beard, a long pale stained engineer's coat. From the sheets take face, hair and clothes only. Each face, costume, voice and line stays with its one person.
+Wardrobe override — none: both exactly as their sheets. No fingers and no arms are in any frame.
+Location / environment continuity — an old hall of dark masonry: behind each face only its dark wall, out of focus, as @Image 3 and @Image 4.
+Light — each is lit exactly as their frame, the same in every shot. Serath, as @Image 3: the daylight is on her temple, her cheek and the side of her neck at the right of the frame; the side of her face toward the left of the frame is in soft shade. Karst, as @Image 4: the daylight is behind him, on his hair, his ear and his shoulder at the left of the frame; his face is in soft shade. A small oil lamp stands on the floor below the frame; it adds only a faint warm touch from below and is never seen.
+Where each is — Karst stands; Serath is a few steps from him, low beside a rock on the floor, her eyes raised to him. Each is framed alone, in every shot. Serath is on the right and looks toward the left of the frame; Karst is on the left and looks toward the right of the frame.
+Props and temporal state — no object is in any frame.
+
+## MOVIE COLOR
+Dark masonry, pale cloth, grey daylight; the gold of Serath's collar is the only strong colour. All three shots are low key, as @Image 3 and @Image 4: the faces dim, the room dark around them, the background near black.
+Influences, each with its purpose — Denis Villeneuve, Arrival and Blade Runner 2049: a face close and dim against the dark; stillness. James Cameron: every look is answered by what it looks at.
+Camera package — ARRI Alexa 65, large format, spherical primes, fine grain. Shallow focus on the eyes. Every shot is on a steady, planted camera and does not move.
+
+## VOICE DNA (immutable)
+SERATH: The high speech of Orison: a soft, unplaced Received Pronunciation, older and gentler than a modern one, with no regional mark. A woman of fifty-five with a low alto, warm but closed, a little grain at the bottom of the range. She speaks at a measured pace; she never hurries, and her voice stays low but fully voiced, never a whisper.
+KARST: The grammar of the court spoken with the vowels of the ground: an educated Received Pronunciation flattened toward a northern English plainness by nineteen years below. A man of fifty-six with a dry, tired baritone, a slight rasp, low energy. He is unhurried. His sentences end flat. He is never angry. When something matters most he gets quieter, not louder.
+Only these two are in the hall.
+
+## AUDIO DESIGN
+The sound of a bare room of masonry, recorded as it is: close, dry and very quiet, with a little of the room on the voices. Both voices are close and clear. Nothing else sounds.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–5.1 s
+[CAM] the view of @Image 3: close-up, 85 mm, at the height of her collar, level; shallow focus on her nearer eye; the camera is planted and holds still.
+[BLOCK] Exactly as @Image 3: Serath alone in the frame, head and shoulders, her head right of the centre of the frame, in three-quarter face toward the left of the frame, her head a little bowed, the gold collar at the bottom of the frame, the dark behind her. Her eyes are raised to the left, on Karst; her eyes go past the left side of the camera and never meet it.
+[ACT] At the first frame she is still, her eyes on him, her mouth closed. For a second she only looks. Then she says the two phrases, low and level, with one breath between them: her lips part only a little and her brow does not move. The shot ends on the last word of her second phrase.
+[DIALOGUE] / V.O. SERATH (1.2 to 2.1 s): "Give me time." — quiet but fully voiced, her own low alto; level, the voice of one used to being granted it. Then, after one breath (3.3 to 4.9 s): "I will put it to the Council" — the same level voice; she has more to say and the cut takes it.
+[SFX] her breath; her voice, close.
+[STATE OUT] Serath, mid-thought, her eyes on him.
+
+### SHOT 2
+[TIME] 5.1–10.6 s
+[CAM] the view of @Image 4: medium close-up, 65 mm, at the height of his chest, level; shallow focus on his face; the camera is planted and holds still. Behind him the dark wall, out of focus.
+[BLOCK] Exactly as @Image 4: Karst alone in the frame, on its left third, from the chest up, standing, in three-quarter face toward the right of the frame, his head bowed a little, the daylight behind him, his face in soft shade. His eyes are lowered toward the bottom right corner of the frame, on Serath.
+[ACT] His head is still and his eyes stay lowered to the right, on her; they are never on the lens. He speaks almost at once, across what she was saying: the first phrase quiet and flat. One slow breath. Then the second, quieter still. His mouth closes and he holds so to the cut.
+[DIALOGUE] / V.O. KARST (5.5 to 6.7 s): "We gave you time once." — quiet, flat, without heat. Then, after one breath (8.1 to 9.5 s): "You are still spending it." — quieter; flat at the end.
+[SFX] his voice, close; his breath.
+[STATE OUT] Karst, his eyes lowered to her, his mouth closed.
+
+### SHOT 3
+[TIME] 10.6–13.0 s
+[CAM] the same set-up as shot 1, the view of @Image 3; the camera holds still.
+[BLOCK] Serath as in shot 1: her head right of the centre, in three-quarter face toward the left of the frame, her eyes raised to the left, on Karst, past the left side of the camera.
+[ACT] hold: her eyes on him, her mouth closed, her face still.
+[DIALOGUE] / V.O. none in this shot.
+[SFX] her breath.
+[STATE OUT] Serath looking at him, still.
+
+## PERFORMANCE ARC
+SERATH: asks, as one who is always given → is refused → says nothing.
+KARST: refuses before she has finished → adds the reason, more quietly → waits.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+Three plain shots: her face, his face, her face.
+
+## PHYSICS LOCKS
+Normal speed and real weight throughout. Each stays where they are from the first frame of the take to the last. Cloth hangs. Eyes move at a living pace, never snapping.
+
+## AUDIO LOCKS
+Each quoted phrase is spoken once, word for word, by the one named, in the order written: Serath's two phrases, then Karst's two. Nothing else is said by anyone. No narration. Serath's mouth moves only during her two phrases in shot 1; Karst's mouth moves only during his two phrases in shot 2. Nobody speaks in shot 3. Speech is unhurried in every phrase. No music, no singing, no score.
+
+## CONTINUITY LOCKS
+[POSITIVE] shots 1 and 3 are the view of @Image 3, one set-up · shot 2 is the view of @Image 4 · each lit as their frame · the gold collar on Serath alone · only the two of them · Serath on the right looking left, Karst on the left looking right
+[NEGATIVE] fingers or arms in the frame · objects held · other people · captions, subtitles or legible lettering · a look into the lens · narration · camera movement or shake · anyone changing their place · warm firelight on the faces · a grey studio backdrop
+
+## GENERATION PRIORITY ORDER
+1. Every quoted phrase, word for word, once, each in its speaker's one voice, unhurried  2. Character identity from the sheets  3. Three shots in order, each with its own framing and length, each on a still camera  4. Shots 1 and 3 as @Image 3; shot 2 as @Image 4  5. Low key: the faces dim, the room dark  6. Sound: a quiet bare room, no music
+
+## FINAL STATE
+Shot 3 as written.
