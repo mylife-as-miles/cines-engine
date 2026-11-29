@@ -107,6 +107,10 @@ CLIPS = {
     "IN-16": ("archive/media/reuters2026_families.mp4", "archive/media_reuters2026_transcript.json"),
     # Tim's video message after the September 2026 hearing, 720x1280 with burned-in captions (the author's upload)
     "IN-17": ("archive/media/tim2026_cecc_after_hearing_vertical.mp4", "archive/media_tim2026_appeal_transcript.json"),
+    # Nelson Wells Sr. at the September 2026 hearing (C-SPAN): his last line names Dawn (the Wells beat, 09.RW)
+    "IN-18": ("archive/media/wells_sr_cecc2026_cspan.mp4", "archive/media_wells_sr_cecc2026_transcript.json"),
+    # NewsNation, May 2026 (vertical): the families before the Beijing visit; family photos, Tim, the Wells parents
+    "IN-20": ("archive/media/newsnation2026_families_vertical.mp4", None),
     # the commission's own feed of the September 2026 hearing: the wide of the room (0-8 s), then Smith's opening
     "IN-19": ("archive/media/cecc2026_smith_opening.mp4", None),
 }
@@ -975,7 +979,8 @@ def write_md_v3(edl, cut):
         if k == "clip":
             what = {"IN-1": "CECC 2026 official feed", "IN-13": "C-SPAN 2026", "IN-14": "NBC 5 Chicago 2024", "IN-15": "NBC 5 Chicago 2026",
                     "IN-16": "Reuters 2026", "IN-17": "Tim's message after the 2026 hearing",
-                    "IN-19": "CECC feed, the 2026 hearing room"}[src["clip"]]
+                    "IN-18": "C-SPAN 2026, Nelson Wells Sr.", "IN-19": "CECC feed, the 2026 hearing room",
+                    "IN-20": "NewsNation 2026, the families"}[src["clip"]]
             how = "still" if src.get("freeze_frame") == 0 else f"from {src['src_in']:.2f} s" + (" (freezes)" if src.get("freeze_frame") else "")
             return f"REAL {src['clip']} ({what}) {how}, crop {src['crop'][2]} px wide, grade {src['grade']}"
         if k == "photo":

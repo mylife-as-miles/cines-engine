@@ -13,6 +13,7 @@ Writes design/edit/cut_v3_3.json.
    running or entering under it. The chapter super leaves the shot it sat on.
 4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card
    rides on a picture instead), the renders given their full length where the voice allows.
+9. The Wells family: the narrator over his parents' photograph, then his father's own last line, before Tim's appeal.
 8. Chapter 09 opens in the real hearing room (the commission's wide shot).
 7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.
 6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.
@@ -142,6 +143,35 @@ for ch in cut["chapters"]:
             ch["shots"][k] = {"id": "09-01", "at": s["at"], "clip": "IN-19", "src": 0.3, "crop": [0, 0, 1280],
                               "crop1": [48, 27, 1184], "grade": "archive", "was": "IN-1 (Tim, close)",
                               "row": "the real hearing room, wide (CECC feed), a slow push"}
+
+# --- 9. the Wells family (the author, 29 Nov: "Yes, add the Wells family beat"): before Tim's appeal, the narrator
+# over the photograph of Nelson Wells Jr.'s parents holding his picture (P11; the LSU pillow is cropped out), then his
+# father's own last line at the same hearing (IN-18, C-SPAN, cropped above the bug and the name plate). The narration's
+# facts are his testimony's ("Nelson has been in prison for more than 12 years", "father to father") and Tim's message
+# (IN-17: "Myself and Mr. Wells were able to tell our stories").
+for ch in cut["chapters"]:
+    if ch["n"] != "09":
+        continue
+    vi = [v["id"] for v in ch["voice"]].index("09.R3")
+    ch["voice"][vi:vi] = [
+        {"id": "09.11", "text": "At the same hearing sat another father. His son, Nelson Wells Junior, has been in a "
+                                "Chinese prison for more than twelve years."},
+        {"id": "09.RW", "real": "IN-18", "in": 87.5, "out": 98.4,
+         "say": "Our deepest hope is simply: bring Nelson home, bring Dawn home, bring them home alive, and bring them "
+                "home this year.",
+         "who": "Nelson Wells Sr., CECC hearing, September 2026, C-SPAN (IN-18 87.5-98.4)",
+         "card": {"keys": ["bring Dawn home,", "this year."]}}]
+    si = [s["id"] for s in ch["shots"]].index("09-19c")
+    ch["shots"][si:si] = [
+        {"id": "09-19w1", "at": "09.11", "photo": "11_wells_parents_phone_372209.jpg", "zoom": [1.3, 1.38],
+         "c": [0.42, 0.38], "parallax": False, "row": "the Wells parents with their son's picture (P11)"},
+        {"id": "09-19w1b", "at": "09.11@0.42", "clip": "IN-20", "src": 14.5, "crop": [0, 300, 720],
+         "crop1": [24, 314, 672], "grade": "archive",
+         "row": "'His son, Nelson Wells Junior': his photograph, then the family's, from NewsNation's report (IN-20, "
+                "14.35-21.23 s), framed under the credit and the logo"},
+        {"id": "09-19w2", "at": "09.RW", "clip": "IN-18", "sync": "09.RW", "crop": [180, 20, 780],
+         "crop1": [200, 30, 740], "grade": "archive", "card": {"maxw": 720},
+         "row": "Nelson Wells Sr. at the hearing (C-SPAN), cropped above the bug and the name plate"}]
 
 # --- 1. no depth warp anywhere
 cut["parallax"] = False

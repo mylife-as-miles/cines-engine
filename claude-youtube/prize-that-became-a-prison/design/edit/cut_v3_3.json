@@ -5484,6 +5484,24 @@
      "after": 0.0
     },
     {
+     "id": "09.11",
+     "text": "At the same hearing sat another father. His son, Nelson Wells Junior, has been in a Chinese prison for more than twelve years."
+    },
+    {
+     "id": "09.RW",
+     "real": "IN-18",
+     "in": 87.5,
+     "out": 98.4,
+     "say": "Our deepest hope is simply: bring Nelson home, bring Dawn home, bring them home alive, and bring them home this year.",
+     "who": "Nelson Wells Sr., CECC hearing, September 2026, C-SPAN (IN-18 87.5-98.4)",
+     "card": {
+      "keys": [
+       "bring Dawn home,",
+       "this year."
+      ]
+     }
+    },
+    {
      "id": "09.R3",
      "real": "IN-17",
      "in": 35.66,
@@ -5880,6 +5898,60 @@
      }
     },
     {
+     "id": "09-19w1",
+     "at": "09.11",
+     "photo": "11_wells_parents_phone_372209.jpg",
+     "zoom": [
+      1.3,
+      1.38
+     ],
+     "c": [
+      0.42,
+      0.38
+     ],
+     "parallax": false,
+     "row": "the Wells parents with their son's picture (P11)"
+    },
+    {
+     "id": "09-19w1b",
+     "at": "09.11@0.42",
+     "clip": "IN-20",
+     "src": 14.5,
+     "crop": [
+      0,
+      300,
+      720
+     ],
+     "crop1": [
+      24,
+      314,
+      672
+     ],
+     "grade": "archive",
+     "row": "'His son, Nelson Wells Junior': his photograph, then the family's, from NewsNation's report (IN-20, 14.35-21.23 s), framed under the credit and the logo"
+    },
+    {
+     "id": "09-19w2",
+     "at": "09.RW",
+     "clip": "IN-18",
+     "sync": "09.RW",
+     "crop": [
+      180,
+      20,
+      780
+     ],
+     "crop1": [
+      200,
+      30,
+      740
+     ],
+     "grade": "archive",
+     "card": {
+      "maxw": 720
+     },
+     "row": "Nelson Wells Sr. at the hearing (C-SPAN), cropped above the bug and the name plate"
+    },
+    {
      "id": "09-19c",
      "at": "09.R3",
      "clip": "IN-17",
@@ -6133,5 +6205,5 @@
   "H.R. 5491's first page and the S7 release are not in hand (10:35): Tim's desk stands in, logged as an asset wanted."
  ],
  "note_v3_2": "Animatic v3.2: cut_v3.json with the 16 GPU renders of package 2 in place of the 2.5D plate moves they were made for\n(design/GPU_PACKAGE_2.md). Writes design/edit/cut_v3_2.json; the voice clock, the type, the cards and the sound stay.\n\nRules: a render replaces a shot only at the render's own framing or a mild crop of it (z <= 1.3); close inserts (z >= 1.6),\nboth sides of a \"continue\" match cut, 07-01 (M6 cannot play backwards) and the chapter 5 pool shots (the letter must not\nappear before 07-14) keep their plates. A render is never stretched or held: where a shot is longer than its render,\nthe neighbouring cut moves (05-06 starts 1.1 s sooner, 08-17 0.4 s later) or the shot is split (07-14b, the testimony\ncard on the dark ground).",
- "note_v3_3": "Animatic v3.3, from design/edit/cut_v3_2.json, on the author's notes of 29 Nov 2026 (\"the visuals feel rushed\",\n\"stop stretching the Blender scenes\", \"give each chapter a title card\", \"let the title music fit the title\").\nWrites design/edit/cut_v3_3.json.\n\n1. No depth warp: every plate shot is a plain push or drift of the still (the 2.5D parallax stretched faces and doubled\n   edges). Real camera moves stay only where a GPU render exists (the R-* clips).\n2. The title: the freeze after his line is cut to 1.5 s, the title holds 6.5 s, and the title music (G2) enters on the\n   cut to the title and resolves over chapter 01's card, so the picture and its music begin and end together and Tim\n   comes in after a breath.\n3. Chapter cards, as fern and the other films about this case do it: every chapter opens on its own picture with its\n   number and title and no voice (6.0 s; chapter 01's is 4.5 s and is also the breath after the title), with the score\n   running or entering under it. The chapter super leaves the shot it sat on.\n4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card\n   rides on a picture instead), the renders given their full length where the voice allows.\n8. Chapter 09 opens in the real hearing room (the commission's wide shot).\n7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.\n6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.\n5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk\n   (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table\n   laptop it was built on.\n"
+ "note_v3_3": "Animatic v3.3, from design/edit/cut_v3_2.json, on the author's notes of 29 Nov 2026 (\"the visuals feel rushed\",\n\"stop stretching the Blender scenes\", \"give each chapter a title card\", \"let the title music fit the title\").\nWrites design/edit/cut_v3_3.json.\n\n1. No depth warp: every plate shot is a plain push or drift of the still (the 2.5D parallax stretched faces and doubled\n   edges). Real camera moves stay only where a GPU render exists (the R-* clips).\n2. The title: the freeze after his line is cut to 1.5 s, the title holds 6.5 s, and the title music (G2) enters on the\n   cut to the title and resolves over chapter 01's card, so the picture and its music begin and end together and Tim\n   comes in after a breath.\n3. Chapter cards, as fern and the other films about this case do it: every chapter opens on its own picture with its\n   number and title and no voice (6.0 s; chapter 01's is 4.5 s and is also the breath after the title), with the score\n   running or entering under it. The chapter super leaves the shot it sat on.\n4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card\n   rides on a picture instead), the renders given their full length where the voice allows.\n9. The Wells family: the narrator over his parents' photograph, then his father's own last line, before Tim's appeal.\n8. Chapter 09 opens in the real hearing room (the commission's wide shot).\n7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.\n6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.\n5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk\n   (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table\n   laptop it was built on.\n"
 }

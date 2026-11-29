@@ -955,5 +955,17 @@
   "phonemes": "ˌæz ʌv nOvˈɛmbəɹ twˈɛnti twˈɛnti sˈɪks, dˈɔn mɪʃˈɛl hˈʌnt ɪz stˈɪl ɪn pɹˈɪzᵊn ɪn ʧˈInə. hˌɜɹ fˈæmᵊli, ænd ðə stˈAt dəpˈɑɹtmənt, ɑɹ stˈɪl kˈɔlɪŋ fɔɹ hɜɹ ɹəlˈis ˌɔn hjumˌænətˈɛɹiən ɡɹˈWndz.",
   "note": "v3.1: new wording from new sources. duration_s is its slot: the take rounded up so that every later cut moves by whole frames (+48 frames)",
   "duration_s": 14.264
+ },
+ {
+  "chapter": "09",
+  "index": 11,
+  "text": "At the same hearing sat another father. His son, Nelson Wells Junior, has been in a Chinese prison for more than twelve years.",
+  "file": "09_11.wav",
+  "duration": 10.258,
+  "pause_after": 0.35,
+  "words": 23,
+  "speed": 0.81,
+  "voice": "am_michael",
+  "phonemes": "ˌæt ðə sˈAm hˈɪɹɪŋ sˈæt ənˈʌðəɹ fˈɑðəɹ. hˌɪz sˈʌn, nˈɛlsᵊn wˈɛlz ʤˈunjəɹ, hæz bɪn ɪn ɐ ʧˌInˈiz pɹˈɪzᵊn fɔɹ mˈɔɹ ðən twˈɛlv jˈɪɹz."
  }
 ]
