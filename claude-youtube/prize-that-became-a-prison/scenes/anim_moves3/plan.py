@@ -22,7 +22,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(os.path.dirname(HERE))
-EDL = os.path.join(PROD, "design", "edit", "EDL_v3_3.json")
+EDL = os.path.join(PROD, "design", "edit", "EDL_v3_4.json")
 OUT = os.path.join(PROD, "out", "anim_moves3")
 FPS = 24
 HANDLE = 6

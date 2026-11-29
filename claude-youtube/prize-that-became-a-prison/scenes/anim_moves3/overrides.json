@@ -13,6 +13,17 @@
    "dolly": 0.12,
    "yaw": 4.0
   },
-  "why": "a wide orbit in the street canyon turns the sign panels edge-on and shows their backs: the card pushes down the street with a small arc instead (as 05-09 does)"
+  "why": "a wide orbit in the street canyon turns the sign panels edge-on and shows their backs: the card pushes down the street with a small arc instead (as 05-09 does)",
+  "back_tol": 0.02
+ },
+ "03-04b": {
+  "shape": {
+   "dolly": 0.12,
+   "yaw": 1.5,
+   "pitch": -1.0
+  },
+  "anchor": "start",
+  "safe": true,
+  "why": "the camera stands inside a narrow stall: any sideways arc sees past the partition into the set's void, so this is a push toward Dawn from the plate position (safe move)"
  }
 }

@@ -91,6 +91,11 @@ def main():
         sc.camera = bpy.data.objects[was_scene_cam]
     else:
         sc.camera = bpy.data.objects[f"cam_{shots[0]['id']}"]
+    table = json.loads(sc["anim3"])
+    for shot in shots:
+        table[shot["id"]] = dict(cam=f"cam_{shot['id']}", first=1, last=shot["last"], cut=shot["cut"])
+    sc["anim3"] = json.dumps(table)
+    sc.frame_start, sc.frame_end = 1, max(v["last"] for v in table.values())
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True, relative_remap=False)
     rec["removed"] = time.strftime("%Y-%m-%d %H:%M:%S")

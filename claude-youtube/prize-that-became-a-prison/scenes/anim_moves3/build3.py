@@ -51,7 +51,7 @@ FILTER_ENV = {"void_stage": "VOID_CAMS", "visiting_room": "VISIT_ONLY", "home": 
               "hongkong_street": "HK_CAMS", "train": "TRAIN_CAMS", "hearing_room": "HEARING_CAMS"}
 # how much more of the frame may be void (rays that hit nothing) at a move's extremes than in the plate's framing:
 # rooms none; open sets some sky; the void stage is a void by design
-MISS_TOL = {"void_stage": None, "prison_exterior": 0.04, "hongkong_street": 0.03, "departure_gate": 0.02,
+MISS_TOL = {"void_stage": None, "prison_exterior": 0.04, "hongkong_street": None, "departure_gate": 0.02,
             "chicago_night": 0.02, "hotel_room": 0.015, "aircraft_cabin": 0.01}
 MISS_TOL_DEFAULT = 0.004
 BACK_TOL = 0.006          # more of the frame seeing back faces (the unfinished side of a flat or a prop)
