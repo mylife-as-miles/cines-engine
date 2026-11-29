@@ -25,6 +25,10 @@ Seven more sources, folded into `score-and-sound-design.md` (and `sound.md` §5 
 | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills) (`skills/production/audio-craft/sound-design-foley`) | Sound design and Foley direction for generated media: spotting lists, sound families, materials and perspective, stems and M&E, captions for non-speech sound, rights ledger, repairs, QA | AI Film, Claude Game, Motion Graphics | MIT (generative-media-skills contributors) |
 | [MTG/freesound](https://github.com/MTG/freesound) | The server behind freesound.org | Finding recorded sounds through its API | AGPL-3.0 server code (not vendored); each recording has its own CC licence |
 
+### Composition (added November 2026, from the author)
+
+Two short "The Art of Composition" reels, music only, each composition rule shown on one generated frame (the second credits its frames to ElevenLabs). Their rules are classic cinematography vocabulary: symmetry, leading lines, the diagonal, depth, rule of thirds, negative space, frame within a frame, over the shoulder, the triangle, silhouette, radial balance, the spiral. They are folded into `composition.md` in this handbook's own words, with what each rule does to the viewer and how to write it in a video prompt. Nothing is copied, and the reels themselves are not kept in the repo.
+
 ## Where each idea landed
 
 | Idea | Source | In this handbook |

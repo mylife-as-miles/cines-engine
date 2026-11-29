@@ -1,0 +1,23 @@
+{
+ "_about": "Oren's frames read through the composition rules of the two 'The Art of Composition' reels the author shared (2026-11-29): what each composition says about Helena, so regenerations and Q14-Q22 can choose it on purpose. Frames from the graded v8 cut.",
+ "video": "out/edits/Oren_Q01_Q13_v8_graded.mp4",
+ "cols": 2,
+ "frames": [
+  {"t": 13.6, "title": "0:13  SYMMETRY + FRAMES WITHIN A FRAME", "note": "The city's offers, framed, ordered and even. She isn't in it.",
+   "marks": [{"axis": 0.48}, {"rect": [0.035, 0.09, 0.31, 0.985]}, {"rect": [0.345, 0.09, 0.635, 0.985]}, {"rect": [0.65, 0.09, 0.935, 0.985]}]},
+  {"t": 27.8, "title": "0:27  RULE OF THIRDS: THE BAG ON THE POWER POINT", "note": "Her POV: a man is only legs and a bag. Hunger chooses the frame.",
+   "marks": [{"thirds": true}, {"dot": [0.6, 0.42], "r": 0.09, "label": "the bag"}]},
+  {"t": 45.5, "title": "0:45  OVER THE SHOULDER + A FRAME BEHIND HER", "note": "His shoulder holds her apart; the laundrette window frames her small.",
+   "marks": [{"thirds": true}, {"shade": [0.0, 0.0, 0.3, 1.0], "label": "his shoulder"}, {"dot": [0.71, 0.28], "r": 0.05}]},
+  {"t": 97.0, "title": "1:37  LEADING LINES + DEPTH", "note": "The street runs off between them to where he has to be; the city passes in front.",
+   "marks": [{"vp": [0.52, 0.43], "from": [[0.40, 1.0], [0.0, 0.62], [0.98, 0.1]]}, {"rect": [0.86, 0.1, 1.0, 1.0], "label": "the city"}]},
+  {"t": 170.0, "title": "2:50  THE TRIANGLE: HIM, HER, THE BAG", "note": "The third thing is the bag, held level with her face. She turns from it.",
+   "marks": [{"tri": [[0.39, 0.06], [0.70, 0.15], [0.58, 0.33]]}]},
+  {"t": 228.0, "title": "3:48  SYMMETRY, SEEN FROM HER HEIGHT", "note": "Oren centred and even, the sky over him; her shoulder in front: we're with her.",
+   "marks": [{"axis": 0.40}, {"shade": [0.78, 0.0, 1.0, 1.0], "label": "her"}]},
+  {"t": 241.0, "title": "4:01  RULE OF THIRDS + LOOKING ROOM", "note": "Her eyes on the upper third, the soft space she looks into: after her rank.",
+   "marks": [{"thirds": true}, {"dot": [0.6, 0.36], "r": 0.07}, {"shade": [0.0, 0.0, 0.42, 1.0], "label": "where she looks"}]},
+  {"t": 286.5, "title": "4:46  FRAME WITHIN A FRAME + TRIANGLE + THE DOOR", "note": "The window holds them together; the closed door beside them: the one she hasn't walked through.",
+   "marks": [{"rect": [0.0, 0.0, 0.665, 0.52]}, {"tri": [[0.45, 0.24], [0.57, 0.26], [0.45, 0.7]]}, {"shade": [0.67, 0.0, 1.0, 0.83], "label": "the door"}]}
+ ]
+}

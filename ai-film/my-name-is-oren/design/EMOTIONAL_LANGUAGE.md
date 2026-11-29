@@ -65,6 +65,22 @@ As in the reference, the **grade stays one look** (look C, 250D Daylight, on eve
 
 The current Q01–Q13 takes partly follow this. Regenerations (and Q14–Q22) should push it: the Q13 wide pickup first, then any sequence the author picks. A package (board, refs, prompt, cost) comes before each generation, and nothing is generated without the author's go.
 
+**Composition** (from the author's "Art of Composition" reels; the rules are in the skill's `references/composition.md`). The board `design/edit/composition_board.jpg` reads eight frames of the cut this way. These are the compositions each movement uses on purpose:
+
+| Movement | Compositions | What they say |
+| --- | --- | --- |
+| **Unseen** | **Negative space** around her; **depth**, with passers-by crossing the foreground; **frames within a frame** (the window's ordered panes, the glass behind her). **Over his shoulder** onto her, his back holding her apart. The bag on a **power point** in her POV. | The city is ordered and full, and she is small and outside it. Hunger chooses the frame. |
+| **Seen** | Her eyes on the **upper third** with **looking room**. Oren **symmetrical**, seen from her height. Over **her** shoulder onto him: we change sides. **The triangle** of him, her and the bag. | She becomes the frame's subject, and we stand with her. |
+| **Together** | **Leading lines** to the corner: kerb, wall and street converge on where they are going. Both of them inside **one frame** (the window behind them), sharing its centre. The **door** in the frame is what they will walk through. | A destination they share, at her pace. |
+
+For Q14–Q22:
+- **Q14 (her boot touches the bag):** the triangle tightens, the bag between his feet at her boot's level.
+- **Q18 (the doors):** said, never shown (event off-screen). Hold her in **negative space** against the shut green door beside the laundrette.
+- **Q20–Q21 (the arm):** a **diagonal** as she rises, her hand climbing his sleeve.
+- **Q22 (the corner):** **leading lines** of the kerb to the corner, the two of them breaking Oren's symmetry by walking off-centre together. The bag's swing is the frame's rhythm.
+
+The spiral, radial balance and silhouette are left out: they belong to myth (Crownfall), not to this grey afternoon.
+
 ## 5. Performance: gestures instead of explanations
 
 DIRECTION.md already holds this. Her hand stays on his shoulder and she looks at her palm. Her head comes up at her rank. The laugh breaks through her trying to stop it. Oren is still: the light is his only expression. Generations keep to wordless gestures; nothing new is said.
