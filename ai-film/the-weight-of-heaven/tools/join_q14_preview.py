@@ -2,8 +2,10 @@
 """A preview of how Q14 joins the hall, in the film's own format: the end of cut v31, then the two shots of Q14 that
 exist (the fleet comes down; the ports). Editing only. Not a cut of the film: three of the scene's five shots are not made.
 
-    /root/leonxlnx/earshot/.venv/bin/python tools/join_q14_preview.py
-        ->  out/review/Q14_join_preview.mp4
+    /root/leonxlnx/earshot/.venv/bin/python tools/join_q14_preview.py [--take | --haze]
+        ->  out/review/Q14_join_preview_clear.mp4   the fleet shot with the two small ships painted out (tools/paint_out_q14b.py)
+        --take  ->  out/review/Q14_join_preview.mp4        the fleet shot as the take came
+        --haze  ->  out/review/Q14_join_preview_haze.mp4   painted out, and haze through the ranks (tools/haze_q14b.py)
 
   picture   cut v31a from her silence (4:39.7) to its end, copied frame for frame; then take Q14B (154 frames) and take
             Q14A with its sky moved (130 frames). MAGI-2's takes are 25 frames a second: every frame is shown, at the
@@ -43,9 +45,12 @@ def sound(path, ss=None, slow=False):
 
 
 def main():
+    fleet, name = ('out/takes/Q14B_t1.mp4', 'Q14_join_preview.mp4') if '--take' in sys.argv else \
+                  ('out/edits/Q14B_t1_clear_haze.mp4', 'Q14_join_preview_haze.mp4') if '--haze' in sys.argv else \
+                  ('out/edits/Q14B_t1_clear.mp4', 'Q14_join_preview_clear.mp4')
     hall = frames('out/review/film_v31a.mp4', W, H, ss=T0)
-    b = [fit(f) for f in frames('out/takes/Q14B_t1.mp4', 2206, 946)]; a = [fit(f) for f in frames('out/edits/Q14A_t1_cloud.mp4', 2206, 946)]
-    seq = list(hall) + b + a; n = len(seq); tmp = P('out/edits/_q14_join_v.mp4'); wav = P('out/edits/_q14_join.wav'); out = P('out/review/Q14_join_preview.mp4')
+    b = [fit(f) for f in frames(fleet, 2206, 946)]; a = [fit(f) for f in frames('out/edits/Q14A_t1_cloud.mp4', 2206, 946)]
+    seq = list(hall) + b + a; n = len(seq); tmp = P('out/edits/_q14_join_v.mp4'); wav = P('out/edits/_q14_join.wav'); out = P('out/review/' + name)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an',
                             '-c:v', 'libx264', '-crf', '15', '-preset', 'slow', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for f in seq:
