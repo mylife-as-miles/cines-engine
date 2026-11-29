@@ -54,6 +54,8 @@ def describe(r):
         parts.append(f"dolly {mv['dolly'] * r['pivot_dist']:+.2f} m")
     if mv.get("truck"):
         parts.append(f"truck {mv['truck']:+.2f} m")
+    if mv.get("tilt"):
+        parts.append(f"tilt {mv['tilt']:+.1f} deg")
     if mv.get("ped"):
         parts.append(f"ped {mv['ped']:+.2f} m")
     s = ", ".join(parts) or "hold"

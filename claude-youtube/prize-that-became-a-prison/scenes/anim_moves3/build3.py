@@ -210,6 +210,10 @@ def rig(M0, P, move, k):
     t, h = move.get("truck", 0.0) * k, move.get("ped", 0.0) * k
     if t or h:
         M.translation = M.translation + right * t + Vector((0.0, 0.0, h))
+    tl = move.get("tilt", 0.0) * k
+    if tl:                             # the camera turning about its own horizontal axis (+ = looking further down)
+        C1 = M.translation.copy()
+        M = T(C1) @ Matrix.Rotation(-math.radians(tl), 4, right) @ T(-C1) @ M
     return M
 
 

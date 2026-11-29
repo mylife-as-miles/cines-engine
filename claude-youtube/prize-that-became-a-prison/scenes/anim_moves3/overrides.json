@@ -25,5 +25,13 @@
   "anchor": "start",
   "safe": true,
   "why": "the camera stands inside a narrow stall: any sideways arc sees past the partition into the set's void, so this is a push toward Dawn from the plate position (safe move)"
+ },
+ "05-04": {
+  "shape": {
+   "ped": 0.45,
+   "tilt": 5.0,
+   "yaw": 1.5
+  },
+  "why": "the edit tilts from the beam down to the pool: the camera rises and tilts down into the empty pool (no letter: that belongs to package 2's M5 only)"
  }
 }

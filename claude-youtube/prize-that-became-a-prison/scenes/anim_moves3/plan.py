@@ -12,6 +12,7 @@ The move is a rig around a pivot (the point the plate frames at the edit's crop 
   pitch  degrees of arc round the horizontal axis through the pivot (+ = the camera rises, looking down more)
   dolly  fraction of the camera-to-pivot distance travelled toward the pivot (+ = closer)
   truck  metres along the camera's right (orientation fixed)      ped  metres up (orientation fixed)
+  tilt   degrees the camera turns about its own horizontal axis (+ = looks further down)
 Each component runs linearly from -0.5 to +0.5 of its value (`centre`: the plate framing is the middle of the shot)
 or from 0 to 1 (`start`: the plate framing opens the shot), eased only inside the handles. The builder scales the
 whole move so the film's speed measure lands on the shot's target (%/s of frame width), caps it at the limits below
@@ -50,8 +51,8 @@ SHAPES = {
 
 # caps on the solved move (degrees, fractions, metres): what an arc may reach before it starts to show the set's
 # limits; the builder's edge check can only shrink a move further
-LIMITS = dict(yaw=20.0, pitch=10.0, dolly=0.30, truck=0.6, ped=0.5)
-LIMITS_CHAPTER = dict(yaw=28.0, pitch=12.0, dolly=0.25, truck=0.8, ped=0.6)
+LIMITS = dict(yaw=20.0, pitch=10.0, dolly=0.30, truck=0.6, ped=0.5, tilt=10.0)
+LIMITS_CHAPTER = dict(yaw=28.0, pitch=12.0, dolly=0.25, truck=0.8, ped=0.6, tilt=10.0)
 
 # per-shot choices (merged over the defaults): shape (a dict replacing the EDL shape), target (%/s), limits, anchor
 # ("centre" or "start"), pivot ("focus", "ray", or (x, y, z)), lens_k (lens multiplier on top of the crop's zoom),

@@ -134,6 +134,8 @@ def describe(m):
         parts.append(f"dolly {mv['dolly'] * m['pivot_dist']:+.2f} m")
     if mv.get("truck"):
         parts.append(f"truck {mv['truck']:+.2f} m")
+    if mv.get("tilt"):
+        parts.append(f"tilt {mv['tilt']:+.1f} deg")
     if mv.get("ped"):
         parts.append(f"pedestal {mv['ped']:+.2f} m")
     return (", ".join(parts) or "hold") + f" about {m['pivot_how']} at {m['pivot_dist']:.1f} m ({m['lens']:.0f} mm, " \
