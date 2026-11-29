@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Q14, the fleet comes down: moving sketches of its five shots, for the author's approval. Nothing generated.
+
+    /root/leonxlnx/earshot/.venv/bin/python tools/animatic_q14.py
+        ->  out/review/Q14_animatic.mp4 (25 s, 1280x720)
+
+The five shots in the order of the film, each at its planned length. Every picture is a sketch made here from the
+approved sheets (the ship of the line, the fleet's crew, the armies) laid on a painted dusk: it places things and shows
+what moves and when. It is not how a take will look, and no sketch is ever attached to a take.
+
+Shot names are in the band above the picture and what happens in the band below, never on the picture. The music is the
+string theme, low, as a stand-in. tools/board_q14.py makes the storyboard sheet from the same sketches.
+"""
+import os, subprocess, sys
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(HERE, *a)
+sys.path.insert(0, P('tools'))
+
+FPS, CW, CH, PH = 24, 1280, 720, 544                                        # the canvas, and the picture's height on it (2.35:1)
+TOP = (CH - PH) // 2
+BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; REG = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+GOLD, PAPER, DIM = (214, 170, 96), (236, 236, 236), (130, 134, 142)
+ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+WARM, COLD = np.array([1.04, 0.76, 0.50], np.float32), np.array([0.56, 0.64, 0.75], np.float32)
+SHOTS = [('SHOT 1 · THE AMBER', 6.0, 'The underside of the cloud, amber. It breaks, and keels come down through it. The armies are the thin line on the plain.'),
+         ('SHOT 2 · THE PORTS · take A, the test', 5.0, 'One hull, long across the frame: warm belly, cold back, ranks beyond. Its gunports open one after another, bow to stern.'),
+         ('SHOT 3 · IN CLEAR', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
+         ('SHOT 4 · NEVER SEEN THE GROUND', 4.0, 'An open port. Young gunners crowd it and look down.'),
+         ('SHOT 5 · THE ARMIES LOOK UP', 5.0, 'From behind the spears: there is more ship than sky.')]
+
+
+def cut(path, box, people=False):
+    """one thing cut from its grey sheet: (rgb, alpha), trimmed to what was found"""
+    a = np.asarray(Image.open(P(path)).convert('RGB'))[box[1]:box[3], box[0]:box[2]].astype(np.float32); L = a.mean(2)
+    g = cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    sd = np.sqrt(np.maximum(cv2.blur(g * g, (7, 7)) - cv2.blur(g, (7, 7)) ** 2, 0))
+    if people:
+        bg = np.median(np.concatenate([L[:, :6].ravel(), L[:, -6:].ravel()])); m = (np.abs(L - bg) > 20) | (sd > 5.5)
+    else:
+        m = (L > 158) | (sd > 5.5) | ((a[..., 2] - a[..., 0]) > 7)
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, ell(15)); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, ell(5))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8); m = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+    ff = m.copy(); cv2.floodFill(ff, np.zeros((m.shape[0] + 2, m.shape[1] + 2), np.uint8), (0, 0), 1); m = m | (1 - ff)
+    ys, xs = np.where(m.any(1))[0], np.where(m.any(0))[0]
+    return a[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], cv2.GaussianBlur(m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1].astype(np.float32), (0, 0), 1.0)
+
+
+def dusk(rgb, alpha, haze=0.0, sky=(205, 140, 80)):
+    """a white hull at dusk: warm on its belly, cold on its back; haze takes it toward the sky"""
+    h = rgb.shape[0]; ys = np.where(alpha.sum(1) > 0)[0]; y = (np.arange(h, dtype=np.float32) - ys[0]) / max(1, ys[-1] - ys[0])
+    w = np.clip((y - 0.62) / 0.30 + 0.5, 0, 1)[:, None, None]
+    out = rgb * (COLD * (1 - w) + WARM * w) * 0.92
+    return out * (1 - haze) + np.array(sky, np.float32) * haze
+
+
+def paste(canvas, rgb, alpha, x, y, scale=1.0, opacity=1.0, mask=None):
+    """lay (rgb, alpha) on the canvas with its top-left at (x, y); mask, if given, is a canvas-sized alpha multiplier"""
+    if scale != 1.0:
+        w, h = max(2, int(round(rgb.shape[1] * scale))), max(2, int(round(rgb.shape[0] * scale)))
+        it = cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC
+        rgb = cv2.resize(rgb, (w, h), interpolation=it); alpha = cv2.resize(alpha, (w, h), interpolation=it)
+    x, y = int(round(x)), int(round(y)); H, W = canvas.shape[:2]; h, w = alpha.shape
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0:
+        return
+    a = alpha[y0 - y:y1 - y, x0 - x:x1 - x, None] * opacity
+    if mask is not None:
+        a = a * mask[y0:y1, x0:x1, None]
+    canvas[y0:y1, x0:x1] = canvas[y0:y1, x0:x1] * (1 - a) + rgb[y0 - y:y1 - y, x0 - x:x1 - x] * a
+
+
+def noise(seed, shift=0.0, coarse=(7, 16), fine=(19, 44)):
+    r = np.random.default_rng(seed); out = np.zeros((PH, CW + 200), np.float32)
+    for k, (gh, gw) in enumerate((coarse, fine)):
+        out += cv2.resize(r.standard_normal((gh, gw)).astype(np.float32), (CW + 200, PH), interpolation=cv2.INTER_CUBIC) * (1.0, 0.45)[k]
+    s = int(shift) % 200; return out[:, s:s + CW]
+
+
+def sky(u, horizon=0.88, seed=1, low=0.0):
+    """the underside of the cloud at dusk: cold at the top of the frame, amber toward the horizon, a pale band on it"""
+    y = np.linspace(0, 1, PH, dtype=np.float32) / horizon
+    stops = [(0.0, (46, 52, 62)), (0.30, (104, 84, 70)), (0.60, (190, 122, 60)), (0.84, (226, 160, 88)), (0.96, (246, 206, 150)), (1.0, (252, 224, 176))]
+    col = np.stack([np.interp(np.clip(y + low, 0, 1), [s[0] for s in stops], [s[1][c] for s in stops]) for c in range(3)], 1).astype(np.float32)[:, None, :]
+    img = np.repeat(col, CW, 1) * (1 + 0.16 * noise(seed, u * 26)[..., None])
+    hy = int(PH * horizon)
+    if hy < PH:
+        img[hy:] = np.array([15, 14, 15], np.float32); img[hy:hy + 3] = np.array([70, 48, 30], np.float32)      # the plain: black basalt, the dusk along its edge
+    return img
+
+
+SHIP_SIDE = SHIP_HERO = CREW = ARMY = None
+
+
+def load():
+    global SHIP_SIDE, SHIP_HERO, CREW, ARMY
+    SHIP_HERO = cut('refs/SHIP_V02_ship-of-the-line.jpg', (120, 20, 1320, 820)); SHIP_SIDE = cut('refs/SHIP_V02_ship-of-the-line.jpg', (640, 760, 2040, 1440))
+    k = 3168 / 1400
+    CREW = [cut('refs/CROWD_K05_fleet-crew.jpg', (int((c - 92) * k), 60, int((c + 92) * k), 1290), people=True) for c in (120, 305, 475, 632, 797, 962, 1130, 1297)]
+    ARMY = [cut('refs/CROWD_K04_armies.jpg', (int((c - 62) * k), 30, int((c + 62) * k), 1300), people=True) for c in (88, 240, 372, 502, 612, 735, 852, 962, 1090, 1200, 1322)]
+
+
+def shot1(u):
+    """the amber: the cloud breaks and keels come down through it; the armies a thin line on the plain"""
+    c = sky(u, horizon=0.87, seed=3, low=0.10)
+    r = np.random.default_rng(14); rgb, al = SHIP_SIDE
+    yy = np.arange(PH, dtype=np.float32)[:, None]; rents = np.zeros((PH, CW), np.float32)
+    for k in range(17):
+        sc = r.uniform(0.07, 0.19); x = r.uniform(-40, CW - 120); base = r.uniform(0.08, 0.50) * PH; start = r.uniform(0.0, 0.55)
+        prog = np.clip((u - start * 0.6) / 0.75, 0, 1); h = rgb.shape[0] * sc
+        y = base - h + prog * h * 1.25                                        # it comes down out of the cloud by its own height and a little more
+        veil = np.repeat(np.clip((yy - (base - 6)) / (10 + 60 * sc), 0, 1), CW, 1)            # above its own place in the cloud it is not seen yet
+        paste(c, dusk(rgb, al, haze=0.55 - 1.8 * sc), al, x, y, sc, mask=veil)
+        if 0.02 < prog < 0.6:                                                 # where it breaks the cloud, the cloud is paler for a moment
+            cv2.ellipse(rents, (int(x + rgb.shape[1] * sc / 2), int(base)), (int(rgb.shape[1] * sc * 0.6), 7), 0, 0, 360, float(1 - abs(prog - 0.3) / 0.3), -1)
+    c += cv2.GaussianBlur(rents, (0, 0), 9)[..., None] * np.array([60, 48, 30], np.float32)
+    r2 = np.random.default_rng(5); hy = int(PH * 0.87)
+    for x in np.sort(r2.uniform(330, 960, 150)):                              # the armies: spears on the horizon
+        h = r2.uniform(5, 13); cv2.line(c, (int(x), hy + 1), (int(x + r2.uniform(-1, 1)), int(hy - h)), (12, 10, 10), 1)
+    cv2.rectangle(c, (330, hy - 4), (960, hy + 1), (13, 11, 11), -1)
+    return np.clip(c, 0, 255).astype(np.uint8)
+
+
+def ports_of(rgb, al):
+    """the open ports in the side view: the dark boxes in one row along the hull"""
+    L = rgb.mean(2); h = L.shape[0]; band = np.zeros(L.shape, np.uint8); band[int(h * 0.70):int(h * 0.86)] = 1
+    m = cv2.morphologyEx(((L < 92) & (band > 0) & (al > 0.9)).astype(np.uint8), cv2.MORPH_OPEN, ell(5))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m, 8)
+    boxes = sorted(tuple(int(v) for v in st[i, :4]) for i in range(1, n) if 12 <= st[i, 2] <= 36 and 14 <= st[i, 3] <= 42)
+    row = np.median([b[1] for b in boxes]); return [b for b in boxes if abs(b[1] - row) < 10]
+
+
+def shot2(u):
+    """the ports: one hull long across the frame, ranks beyond; the lids open one after another, bow to stern
+    (sketched from the sheet's side view: the take looks up at the hull from a little below)"""
+    c = sky(u, horizon=0.93, seed=7, low=0.04)
+    rs, als = SHIP_SIDE
+    for sc, x, y, hz in ((0.12, 60, 40, 0.64), (0.12, 380, 74, 0.64), (0.12, 900, 30, 0.64), (0.19, 620, 150, 0.50), (0.19, 1030, 178, 0.50), (0.23, -70, 196, 0.42)):
+        paste(c, dusk(rs, als, haze=hz), als, x, y + 10 * u, sc)
+    rgb = rs.copy(); boxes = ports_of(rgb, als); t = u * 5.0; sc = 1.42
+    shown = [b for b in boxes if b[0] * sc - 70 < CW]                         # the ports that are in the frame
+    for i, (x, y, w, h) in enumerate(shown):
+        if t < 0.75 + i * (3.25 / max(1, len(shown) - 1)):                   # still shut: a lid flush with the planking
+            hull = np.median(rgb[y + h + 5:y + h + 10, x:x + w].reshape(-1, 3), 0)
+            cv2.rectangle(rgb, (x - 2, y - 3), (x + w + 2, y + h + 3), tuple(float(v) for v in hull), -1); cv2.rectangle(rgb, (x - 2, y - 3), (x + w + 2, y + h + 3), tuple(float(v * 0.80) for v in hull), 1)
+    row = float(np.median([b[1] + b[3] / 2 for b in boxes]))
+    paste(c, dusk(rgb, als), als, -70, PH * 0.50 - row * sc + 8 * u, sc)
+    return np.clip(c, 0, 255).astype(np.uint8)
+
+
+def shot3(u):
+    """in clear: the far lamp; the signalman and the officer at his shoulder (sketched from the crew sheet, dark)"""
+    c = sky(u, horizon=2.0, seed=11, low=0.30)
+    rs, als = SHIP_SIDE
+    for sc, x, y, hz in ((0.10, 760, 150, 0.62), (0.10, 1060, 120, 0.62), (0.16, 880, 250, 0.45)):
+        paste(c, dusk(rs, als, haze=hz), als, x, y, sc)
+    t = u * 5.0; on = any(a <= t < b for a, b in ((0.5, 0.75), (1.0, 1.7), (2.1, 2.35), (2.6, 2.85), (3.3, 4.0), (4.4, 4.65)))
+    if on:                                                                   # the flagship's lamp, clipped to white
+        lamp = np.zeros((PH, CW), np.float32); cv2.circle(lamp, (886, 318), 5, 1.0, -1); glow = cv2.GaussianBlur(lamp, (0, 0), 16) * 34 + cv2.GaussianBlur(lamp, (0, 0), 3) * 6
+        c += np.clip(glow, 0, 1)[..., None] * 255
+    dark = np.array([0.14, 0.115, 0.10], np.float32)                         # dark shapes against the dusk: in the take they are seen from behind his shoulder
+    for idx, x, y, sc in ((1, 250, 70, 0.62), (3, 60, 150, 0.70)):           # the officer behind, the signalman nearer
+        rgb, al = CREW[idx]; paste(c, rgb * dark, al, x, y, sc)
+    c[PH - 96:] = np.array([20, 17, 16], np.float32); c[PH - 96:PH - 90] = np.array([120, 84, 52], np.float32)   # the rail
+    return np.clip(c, 0, 255).astype(np.uint8)
+
+
+def shot4(u):
+    """never seen the ground: a port, its lid up, and young faces crowding it, the dusk on them from below"""
+    y = np.linspace(0, 1, PH, dtype=np.float32)[:, None, None]
+    c = np.repeat(np.array([198, 196, 190], np.float32)[None, None, :] * (COLD * (1 - y) + WARM * y) * 1.02, CW, 1)
+    c *= (1 + 0.035 * noise(21)[..., None])
+    for yy in range(18, PH, 36):
+        c[yy:yy + 2] *= 0.80
+    x0, y0, x1, y1 = 470, 150, 830, 420
+    c[y0:y1, x0:x1] = np.array([13, 11, 11], np.float32)
+    lid = np.array([[x0 - 6, y0 - 4], [x1 + 6, y0 - 4], [x1 + 34, y0 - 92], [x0 - 34, y0 - 92]], np.int32); cv2.fillPoly(c, [lid], (120, 108, 96)); cv2.polylines(c, [lid], True, (70, 60, 52), 2)
+    inside = np.zeros((PH, CW), np.float32); inside[y0:y1, x0:x1] = 1
+    a_in = float(np.clip((u * 4.0 - 0.6) / 1.4, 0, 1))
+    for idx, x, yq, sc, dim in ((2, 478, 250, 0.60, 0.62), (5, 690, 236, 0.62, 0.66), (4, 572, 196, 0.68, 0.95)):
+        rgb, al = CREW[idx]; h = int(rgb.shape[0] * 0.33)
+        paste(c, rgb[:h] * WARM * dim, al[:h], x, yq + (1 - a_in) * 30, sc, opacity=a_in, mask=inside)
+    c[y1:y1 + 4, x0:x1] *= 0.6
+    return np.clip(c, 0, 255).astype(np.uint8)
+
+
+def shot5(u):
+    """the armies look up: from behind the spears there is more ship than sky"""
+    c = sky(u, horizon=2.0, seed=17, low=0.22)
+    rs, als = SHIP_SIDE
+    for sc, x, y, hz in ((0.15, 30, 14, 0.60), (0.15, 300, 40, 0.60), (0.15, 560, 10, 0.60), (0.15, 820, 44, 0.60), (0.15, 1080, 16, 0.60),
+                         (0.27, -120, 120, 0.42), (0.27, 330, 150, 0.42), (0.27, 800, 126, 0.42), (0.46, -260, 206, 0.22), (0.46, 520, 236, 0.20)):
+        paste(c, dusk(rs, als, haze=hz), als, x, y + (18 * sc / 0.46) * u, sc)
+    dark = np.array([0.15, 0.125, 0.11], np.float32)
+    for k, (idx, x, sc) in enumerate(((1, -30, 0.50), (3, 150, 0.46), (5, 330, 0.52), (8, 520, 0.47), (2, 700, 0.50), (9, 880, 0.46), (6, 1060, 0.52), (10, 1200, 0.48))):
+        rgb, al = ARMY[idx]; paste(c, rgb * dark, al, x, PH - 250 * sc / 0.5 + (k % 3) * 9, sc)
+    return np.clip(c, 0, 255).astype(np.uint8)
+
+
+MAKE = [shot1, shot2, shot3, shot4, shot5]
+
+
+def main():
+    load()
+    T = lambda s: int(round(s * FPS)); total = sum(s[1] for s in SHOTS)
+    f0, f2, f3 = ImageFont.truetype(BOLD, 19), ImageFont.truetype(REG, 22), ImageFont.truetype(REG, 17)
+    vid = P('out/edits/_q14_animatic_v.mp4'); wav = P('out/edits/_q14_animatic.wav'); out = P('out/review/Q14_animatic.mp4')
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{CW}x{CH}', '-r', str(FPS), '-i', '-', '-an',
+                            '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', vid], stdin=subprocess.PIPE)
+    i = 0
+    for (name, secs, what), make in zip(SHOTS, MAKE):
+        n = T(secs)
+        for k in range(n):
+            t = i / FPS; pic = make(k / max(1, n - 1))
+            c = Image.new('RGB', (CW, CH), (0, 0, 0)); c.paste(Image.fromarray(pic), (0, TOP)); d = ImageDraw.Draw(c)
+            d.text((24, 18), 'Q14 · THE FLEET COMES DOWN · animatic (sketches from the design sheets)', fill=DIM, font=f3); d.text((24, 44), name, fill=GOLD, font=f0)
+            clock = f'{int(t // 60)}:{t % 60:04.1f} / 0:{total:.0f}'; d.text((CW - 24 - d.textlength(clock, font=f3), 18), clock, fill=DIM, font=f3)
+            rows, row = [], ''
+            for wd in what.split():
+                if d.textlength(row + wd, font=f2) > CW - 120:
+                    rows.append(row.rstrip()); row = wd + ' '
+                else:
+                    row += wd + ' '
+            rows.append(row.rstrip()); y0 = TOP + PH + (30 if len(rows) == 1 else 14)
+            for r, txt in enumerate(rows):
+                d.text(((CW - d.textlength(txt, font=f2)) / 2, y0 + r * 30), txt, fill=PAPER, font=f2)
+            enc.stdin.write(np.asarray(c).tobytes()); i += 1
+    enc.stdin.close(); assert enc.wait() == 0
+    # the stand-in music: the string theme a semitone down, from where cut v31a leaves it, low
+    from stretch import tape
+    import soundfile as sf
+    SR = 48000; raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', P('audio/score/THEME_demo1.mp3'), '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    th = tape(np.frombuffer(raw, np.float32).reshape(-1, 2), -1.0); a0 = int(87.0 * SR); L = int(total * SR); m = th[a0:a0 + L] * 10 ** (-13 / 20)
+    k = int(1.5 * SR); m[:k] *= np.linspace(0, 1, k)[:, None]; m[-k:] *= np.linspace(1, 0, k)[:, None]
+    sf.write(wav, m, SR, subtype='PCM_16')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], check=True)
+    os.remove(vid); os.remove(wav)
+    print('wrote', os.path.relpath(out, HERE), f'{total:.1f} s, {i} frames')
+
+
+if __name__ == '__main__':
+    main()
