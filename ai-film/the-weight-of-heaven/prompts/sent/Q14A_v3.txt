@@ -1,0 +1,60 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q14A · THE SKY ABOVE THE PLAIN, DUSK · THE PORTS
+References: @Image 1 — first frame: the ship hanging in the air under storm cloud, every gunport shut · @Image 2 — last frame: the same frame, every gunport open
+First frame and last frame · 5 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
+
+## SCENE INTENT
+A huge white wooden ship hangs in the air under heavy cloud at dusk. Along its side the gunports open, one after another, from the bow toward the stern. One held shot.
+
+## GLOBAL LOCKS
+Character identity — no person is in the frame.
+Vehicle identity — the ship exactly as @Image 1 and @Image 2, which are the same frame: its white planked hull, its bowsprit, its signal post with the brass arm and the dark lantern, its church, its tower with the slate spire and the two white banners. Nothing on it changes but its gunports.
+Wardrobe override — none.
+Location / environment continuity — exactly @Image 1: open air under heavy grey cloud, pale warm light low on the left; the two far ships small at the lower left. Nothing changes place.
+Props and temporal state — ten gunports run along the ship's side, from the middle of the frame to its right edge. At the first frame every one is shut, as @Image 1 has them: a square lid of dark wood, flush with the white planks. At the last frame every one is open, as @Image 2 has them: the lid propped up and out on its top hinge, the opening dark, a dark iron gun in it.
+
+## MOVIE COLOR
+Exactly as @Image 1: white planking grey in the shade of the cloud, warm where the low light from the left reaches the bow; slate, brass, dark wood; heavy grey cloud. The light does not change.
+Influences, each with its purpose — Denis Villeneuve, Arrival and Dune: a huge plain shape hanging in the air, the camera still. James Cameron: cause, then effect: one lid lifts, then the next; real timber, real weight.
+Camera package — ARRI Alexa 65, large format, spherical long lens, fine grain. The camera is planted and does not move.
+
+## VOICE DNA (immutable)
+No voice.
+
+## AUDIO DESIGN
+Wind, high and low. One timber creak. Iron latches; heavy wooden lids knocking open, one after another.
+
+## FIRST-FRAME ANCHOR
+The shot opens exactly on @Image 1 and ends exactly on @Image 2, the same framing throughout.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–5.0 s
+[CAM] the view of @Image 1: from off the ship's bow and a little below its rail, looking up along its near side; the camera is planted and holds still.
+[BLOCK] Exactly as @Image 1: the bow and bowsprit on the left, the hull running away to the right and out of the right edge, the tower and its banners rising out of the top, the row of ten gunport lids along the side.
+[ACT] For the first three quarters of a second only the cloud and the banners move, slowly. Then the lid nearest the bow lifts: it swings up and outward on its top hinge, slowly, and stops, propped; in the dark behind it a gun comes forward into the opening. Each lid takes about a second to lift, and the next begins before the one before it has stopped: the opening runs along the hull from left to right as one slow wave and reaches the right edge of the frame at about 4 s. In the last second every port stands open and still, as @Image 2.
+[DIALOGUE] / V.O. none.
+[SFX] wind; a timber creak; latches and heavy lids, one after another.
+[STATE OUT] @Image 2.
+
+## PERFORMANCE ARC
+Shut, then opening in order, then open and still.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+One shot, one action.
+
+## PHYSICS LOCKS
+Normal speed and real weight. The ship is as large as a cathedral and as steady: it hangs exactly where @Image 1 has it. Each lid is thick wood on iron hinges: it swings up once, on its top edge, and stays up. The cloud drifts slowly; the banners hardly stir.
+
+## AUDIO LOCKS
+No speech and no voice of any kind. No narration. No music or singing.
+
+## CONTINUITY LOCKS
+[POSITIVE] the first frame is @Image 1 · the last frame is @Image 2 · the ship, the far ships and the cloud where @Image 1 has them · the lids open in order from the bow, each on its top hinge · the camera still
+[NEGATIVE] a cut · camera movement · the ship turning or drifting · captions or lettering · a voice
+
+## GENERATION PRIORITY ORDER
+1. The first frame is @Image 1, the last is @Image 2, and the ship stays as it is  2. The gunports open one after another from the bow, slowly, as one wave, and only that  3. A still camera  4. Sound: wind, timber, latches and lids; no voice, no music
+
+## FINAL STATE
+@Image 2.
