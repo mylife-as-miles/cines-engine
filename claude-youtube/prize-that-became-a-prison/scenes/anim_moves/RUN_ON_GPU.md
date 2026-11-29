@@ -20,7 +20,7 @@ The other agent's beats package unpacks into the same `gpu_pkg2/` folder, adding
 | M3 | home / chair_gene | 1-140 | very slow push on Gene in his chair |
 | M4 | void_stage / chair | 1-260 | slow push toward the empty chair |
 | M5 | void_stage / pool | 1-212 | crane and tilt down the cone of light, through haze and drifting dust, to the letter |
-| M6 | prison_exterior / gate | 1-260 | crane down from 6.1 m to eye level (the plate position), in falling rain |
+| M6 | prison_exterior / gate | 1-260 | crane down from 8 m to eye level (the plate position), in falling rain |
 | M7 | void_stage / cell_dawn | 1-140 | push in on Dawn on her bunk |
 | M8 | void_stage / bags | 1-140 | slow push with a slight arc on the two bags |
 | (M6U) | prison_exterior / gate | 1-164 | optional crane up for 07-01; commented out in `moves.list` (not approved) |
@@ -82,4 +82,24 @@ frames, remove the `#` in front of the M6U line in `moves.list` and run `ONLY=M6
 
 ## Cost
 
-(filled in from the local measurements: see the table in scenes/anim_moves/README or the final report)
+Estimated from each blend measured on this project's CPU at the final settings, scaled by the ratio that the
+calibration shots gave between the same CPU measurement and their real RTX PRO 6000 frames, with two Cycles
+processes per card (`scenes/anim_moves/estimate.py`; the high column uses the hazy corridor's and the walk's ratio,
+the low column the typing close-up's). The cost is 98 credits per GPU-hour.
+
+| Id | Frames | CPU sampling per 1080p frame | Box seconds per frame | Credits | Low |
+| --- | --- | --- | --- | --- | --- |
+| M1 | 212 | 5,893 cpu-s | 7.7 | 45.0 | 31.4 |
+| M2 | 188 | 3,639 | 4.7 | 25.0 | 17.6 |
+| M3 | 140 | 2,714 | 3.5 | 14.3 | 10.1 |
+| M4 | 260 | 931 | 1.2 | 9.4 | 6.7 |
+| M5 | 212 | 1,229 | 1.6 | 10.0 | 7.2 |
+| M6 | 260 | 3,525 | 4.6 | 33.3 | 23.3 |
+| M7 | 140 | 1,768 | 2.3 | 9.6 | 6.9 |
+| M8 | 140 | 861 | 1.1 | 5.1 | 3.8 |
+| **All eight** | **1,552** | | | **158** | **113** |
+| (M6U, optional) | 164 | 3,984 | 5.2 | 24 | 17 |
+
+These totals include about 6 credits for building kernels. Starting the box, setting it up and copying the results
+home are extra: the calibration spent 8.4 credits on box setup. The CPU sync per frame is 3-6 cpu-s for every shot,
+so no shot is held back by the CPU while the GPU waits.

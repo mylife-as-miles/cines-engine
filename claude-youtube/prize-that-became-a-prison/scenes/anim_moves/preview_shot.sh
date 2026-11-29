@@ -11,7 +11,7 @@ mkdir -p "$OUT" "$FR"
 read -r F1 C0 C1 < <(python3 - "$ID" <<'PY'
 import sys
 sys.path.insert(0, "scenes/anim_moves")
-secs = {"M1": 8, "M2": 7, "M3": 5, "M4": 10, "M5": 8, "M6": 10, "M7": 5, "M8": 5}[sys.argv[1]]
+secs = {"M6U": 6, "M1": 8, "M2": 7, "M3": 5, "M4": 10, "M5": 8, "M6": 10, "M7": 5, "M8": 5}[sys.argv[1]]
 body = round(secs * 24)
 print(body + 20, 11, 10 + body)
 PY

@@ -25,15 +25,15 @@ import common as C
 
 # every move's parameters; MOVE_<id>='{"b": [..]}' in the environment overrides any of them (tuning only)
 P = {
-    "M1": dict(a=(-0.92, -1.64, 1.26), b=(-0.46, -1.24, 1.27), aim_a=(-0.42, 0.5, 1.15), aim_b=(-0.37, 0.5, 1.15),
+    "M1": dict(a=(-0.92, -1.64, 1.26), b=(-0.36, -1.16, 1.27), aim_a=(-0.42, 0.5, 1.15), aim_b=(-0.34, 0.5, 1.15),
                lens=38.0, fstop=2.8),
-    "M2": dict(a=(1.15, -1.92, 1.45), b=(2.01, -1.963, 1.45), aim_a=(3.9, 0.5, 0.62), aim_b=(4.69, 0.442, 0.62),
+    "M2": dict(a=(1.15, -1.92, 1.45), b=(2.15, -1.97, 1.45), aim_a=(3.9, 0.5, 0.62), aim_b=(4.82, 0.433, 0.62),
                lens=32.0, fstop=4.0),
     "M3": dict(push=0.42, aim_rise=0.11),
-    "M4": dict(push=0.48),
+    "M4": dict(push=0.70, aim_drop=0.10),
     "M5": dict(a=(0.0, -4.675, 1.79), aim_a=(0.0, 0.054, 1.094), b=(0.0, -3.925, 1.41), aim_b=(0.0, 0.016, 0.156),
                lens=50.0, fstop=4.0),
-    "M6": dict(a=(-24.0, 0.0, 6.1), b=(-24.0, 0.0, 1.45), aim_a=(0.0, 0.0, 6.1), aim_b=(0.0, 0.0, 1.45),
+    "M6": dict(a=(-24.0, 0.0, 8.0), b=(-24.0, 0.0, 1.45), aim_a=(0.0, 0.0, 8.0), aim_b=(0.0, 0.0, 1.45),
                lens=35.0, fstop=5.6),
     "M7": dict(push=1.15),
     "M8": dict(arc=4.5, push=0.34),
@@ -110,7 +110,8 @@ def m4_move(clock, spec):
     loc, aim = Vector(spec["loc"]), Vector(spec["aim"])
     d = (aim - loc).normalized()
     b = loc + d * P["M4"]["push"]
-    locs, aims = _path(clock, tuple(loc), tuple(b), tuple(aim), tuple(aim))
+    # the aim sinks a little as the lens closes in, so the chair's feet stay in the frame
+    locs, aims = _path(clock, tuple(loc), tuple(b), tuple(aim), tuple(aim - Vector((0, 0, P["M4"]["aim_drop"]))))
     fx = bpy.data.objects["fx_chair"].location.copy()
     return dict(locs=locs, aims=aims, lens=spec.get("lens", 29), fstop=spec.get("fstop", 2.8),
                 focus=MV.focus_on(locs, fx))
