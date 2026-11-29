@@ -105,6 +105,8 @@ CLIPS = {
     "IN-14": ("archive/media/nbc2024_gene.mp4", "archive/media_nbc2024_gene_transcript.json"),
     "IN-15": ("archive/media/nbc2026_tim.mp4", "archive/media_nbc2026_tim_transcript.json"),
     "IN-16": ("archive/media/reuters2026_families.mp4", "archive/media_reuters2026_transcript.json"),
+    # Tim's video message after the September 2026 hearing, 720x1280 with burned-in captions (the author's upload)
+    "IN-17": ("archive/media/tim2026_cecc_after_hearing_vertical.mp4", "archive/media_tim2026_appeal_transcript.json"),
 }
 # v3.2: the GPU renders of package 2 (design/GPU_PACKAGE_2.md), played as clips: real 3D camera moves (M) and animated
 # beats (B), already graded (grade A, its grain, BT.709), so they take grade "none". They count as 3D, never as real media.
@@ -970,7 +972,7 @@ def write_md_v3(edl, cut):
             return f"GPU render `{src['clip'][2:]}` from {src['src_in']:.2f} s, crop {src['crop'][2]} px wide"
         if k == "clip":
             what = {"IN-1": "CECC 2026 official feed", "IN-13": "C-SPAN 2026", "IN-14": "NBC 5 Chicago 2024", "IN-15": "NBC 5 Chicago 2026",
-                    "IN-16": "Reuters 2026"}[src["clip"]]
+                    "IN-16": "Reuters 2026", "IN-17": "Tim's message after the 2026 hearing"}[src["clip"]]
             how = "still" if src.get("freeze_frame") == 0 else f"from {src['src_in']:.2f} s" + (" (freezes)" if src.get("freeze_frame") else "")
             return f"REAL {src['clip']} ({what}) {how}, crop {src['crop'][2]} px wide, grade {src['grade']}"
         if k == "photo":

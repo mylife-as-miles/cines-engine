@@ -13,6 +13,7 @@ Writes design/edit/cut_v3_3.json.
    running or entering under it. The chapter super leaves the shot it sat on.
 4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card
    rides on a picture instead), the renders given their full length where the voice allows.
+7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.
 6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.
 5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk
    (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table
@@ -113,6 +114,24 @@ for ch in cut["chapters"]:
             out.append({"id": "09-16b", "at": "09.10@0.55", "photo": "09_campaign_capitol_hill_group.jpg",
                         "zoom": [1.0, 1.06], "c": [0.5, 0.35], "parallax": False})
     ch["shots"] = out
+
+# --- 7. the ending: Tim's own appeal (IN-17, his video message after the September 2026 hearing, the author's
+# upload of 29 Nov), after "It has been 12 years" and before WHEN?. The picture is a 16:9 window under the clip's
+# burned-in captions (they sit above y 200 of its 1280); the words are our card, timed to his voice.
+for ch in cut["chapters"]:
+    if ch["n"] != "09":
+        continue
+    vi = [v["id"] for v in ch["voice"]].index("09.R2") + 1
+    ch["voice"].insert(vi, {"id": "09.R3", "real": "IN-17", "in": 35.66, "out": 46.25,
+                            "say": "I would like to ask everyone to continue your support, continue your prayers, and please "
+                                   "write letters, write everyone, push for President Trump to ask President Xi to bring "
+                                   "both Dawn and Nelson home.",
+                            "who": "Tim Hunt, video message after the CECC hearing, September 2026 (IN-17 35.66-46.25)",
+                            "card": {"keys": ["write letters,", "bring both Dawn and Nelson home."]}})
+    si = [s["id"] for s in ch["shots"]].index("09-19") + 1
+    ch["shots"].insert(si, {"id": "09-19c", "at": "09.R3", "clip": "IN-17", "sync": "09.R3", "crop": [0, 250, 720],
+                            "crop1": [40, 268, 640], "grade": "archive", "card": {"maxw": 720},
+                            "row": "his appeal after the 2026 hearing, framed under the clip's own captions"})
 
 # --- 1. no depth warp anywhere
 cut["parallax"] = False
