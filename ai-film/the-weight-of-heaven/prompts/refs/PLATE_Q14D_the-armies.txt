@@ -2,7 +2,7 @@
 
 ## THE ARMIES LOOK UP: FROM AMONG THE LAST RANK, HELMETS AND SPEARS BLACK AGAINST THE LAST OF THE DAY, THE FLEET OVERHEAD (shot plate)
 
-Create one photorealistic frame of a feature film: dusk on a plain of black rock. The camera stands low among an army, close behind a rank of men and women seen from behind, their helmets, shoulders and upright spears black against one pale band of light on the horizon. They are looking up. Over them, filling the sky, hang huge white wooden ships that fly, seen from below.
+Create one photorealistic frame of a feature film: dusk on a plain of black rock. The camera stands among an army, close behind five men and women seen from behind, their helmets and shoulders black against one pale band of light on the horizon. Over them, filling most of the sky, hangs one huge white wooden ship that flies, seen from below.
 
 This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
 
@@ -12,9 +12,9 @@ The environment must feel physically real, inhabited, spatially coherent, and su
 
 # REFERENCE IMAGES
 
-@Image 1 — the armies, in a frame of this film: ranks of men and women seen from behind on a plain of black six-sided basalt, in round iron helmets and belted coats, each with a tall spear; an old cannon on a carriage; ragged blank banners; beyond them the Weir, a long dark wall with a row of round-headed arches, and over it a band of pale light. Use it for who the armies are from behind, what they wear and carry, what the Weir is, and the light of this dusk. Do not copy its viewpoint: in the new picture the camera is among them, lower and much closer, looking up, and the Weir is far off and small.
+@Image 1 — a few of the armies, seen from behind, from their helmets to their belts, enlarged from a frame of this film: round iron helmets with a narrow brim, belted quilted coats, tall spears. Use it for who the armies are from behind and what they wear and carry. In the new picture such people are nearer still and are black shapes against the sky.
 
-@Image 2 — one ship of the fleet, in a frame of this film: a white planked hull seen from below and from its side, a row of square gunports with their dark lids swung up and a gun at each, a church on its deck, a tower with a slate spire, under heavy storm cloud with warm low light. Use it for what each ship overhead is, how a hull looks from below, and the sky and the light. Do not copy its framing: in the new picture there are several such ships, over the armies.
+@Image 2 — one ship of the fleet, in a frame of this film: a white planked hull seen from below and from its side, hanging level, its bow to the left; a row of square gunports with their dark lids swung up and a gun at each; a church on its deck; a tower with a slate spire; two small ships far off at the left; heavy storm cloud with warm low light. Use it for the ship that hangs over the armies, for how it sits in the frame, and for the sky and the light.
 
 ---
 
@@ -48,16 +48,16 @@ It must not feel production-designed for symbolism.
 
 Establish clear, believable geography.
 
-A photograph taken from among the last rank of the armies. The camera is at the height of a man's chest, close behind the rank in front of it, looking toward the Weir and tilted up at the sky, the horizon level.
+A photograph taken from among the last rank of the armies. The camera is at the height of their shoulders, close behind them, a little to the right of the line to the Weir, tilted up, the horizon level.
 
 From the bottom of the frame to the top:
 
-- across the bottom third of the frame: the rank in front of the camera, seen from behind, near and large, from the shoulder blades up. About seven people, the armies of @Image 1, standing a pace apart and not in a straight line, some a step nearer than others. Four wear round iron helmets with a narrow brim; one wears a cloth hood; one a headscarf; one is bare-headed with a long braid down her back. Shoulders in belted quilted coats. Every head is tipped back a little: they are all looking up at the ships. Each of them is a black shape against the sky
-- among them: five tall spears, held upright, black lines that run up out of the top of the frame. A ragged blank banner hangs from one
-- between and beyond their shoulders, low in the frame, a fifth of the way up: the horizon. The Weir of @Image 1, far off and small, a thin dark wall with its row of arches at the centre; and lying on it one level band of pale warm light, the brightest thing in the frame. The helmets and shoulders stand up across this band
-- above the band, the upper two thirds of the frame: the sky, and there is more ship in it than sky. Three huge hulls of @Image 2 hang over the armies, seen from below. The nearest fills the top left of the frame: the long curve of its belly and its keel coming down toward us, the row of open gunports along its side. The second fills the top right, a little higher and farther. The third hangs between and beyond them, smaller. Beyond these, smaller still and lower, a few more, down toward the pale band. Every bow points to the left
-- the upper parts of the two nearest ships run out of the top of the frame
-- between the hulls: heavy grey storm cloud
+- across the bottom of the frame: five people of the armies of @Image 1, seen from behind, near and large, from the shoulder blades up. They stand a pace apart and not in a line: two are a step nearer the camera than the others, and the backs of those two are two fifths of the frame's height. Three wear round iron helmets with a narrow brim; one wears a cloth hood; one is bare-headed with a long braid down her back. Nobody stands on the centre line of the frame. They hold their heads level and look ahead, toward the Weir. Each of them is black against the sky and is told from the next by outline only: a brim, a hood, a braid
+- beyond them: the spears of the rank ahead, four of them, upright, black, their iron heads inside the frame against the sky. A ragged blank banner hangs from one
+- behind their necks and heads, a quarter of the way up the frame: the horizon, with one level band of pale warm light lying on it, brightest toward the left, the brightest thing in the frame. The helmets and shoulders stand up across this band
+- on the horizon, in the left third of the frame only: the Weir, far off and small, a thin dark wall with a row of small arches full of pale light. No arch is on the centre line
+- above the band: the sky, and there is more ship in it than sky. One huge hull of @Image 2 hangs level over the armies, seen from below, as @Image 2 frames it: it reaches from the right edge of the frame to past the centre, its keel horizontal, its bow to the left, its row of open gunports along its side, its upper parts out of the top of the frame. Far off at the left of the sky, two small ships. No ship is under another, and there is clear air under every keel
+- the rest of the sky is heavy grey storm cloud
 
 Nobody faces the camera. There is no lamp and no fire.
 
@@ -82,10 +82,10 @@ Preserve believable architecture appropriate to:
 Specify:
 
 WALLS:
-The Weir on the horizon: fused dark stone, a row of round-headed arches at its middle, as @Image 1.
+The Weir on the horizon, far off: fused dark stone, a row of round-headed arches.
 
 CEILING:
-Open-air: the hulls of the fleet, and storm cloud between them.
+Open-air: the hull of the ship overhead, and storm cloud.
 
 FLOOR:
 Black basalt, out of sight below the frame.
@@ -130,9 +130,9 @@ Include only story-relevant objects.
 
 PRIMARY OBJECTS:
 
-- the rank of the armies, from behind
-- their spears
-- the hulls overhead
+- five of the armies, from behind
+- the spears of the rank ahead
+- the hull overhead
 
 SECONDARY LIVED-IN DETAILS:
 
@@ -161,7 +161,7 @@ Permanent THE WEIGHT OF HEAVEN palette:
 - rock dust #8A857B
 - basalt #141517 (dark, never pure black)
 
-Accent, belonging to this dusk only: dusk amber #D98A3D, in the pale band on the horizon, on the bellies and bows of the ships, and in a thin edge on the left of each helmet and shoulder.
+Accent, belonging to this dusk only: dusk amber #D98A3D, in the pale band on the horizon, on the bow of the ship and the side it turns to the band, and in a thin edge on the left of each helmet and shoulder.
 
 For this environment specifically:
 
@@ -169,10 +169,10 @@ DOMINANT:
 basalt #141517: the armies, black against the sky; slate #4B5258: the cloud
 
 SECONDARY:
-marble #E9E6DE gone grey in the cloud's shade: the hulls
+marble #E9E6DE gone grey in the cloud's shade: the hull
 
 ACCENT:
-dusk amber #D98A3D, pale: the band on the horizon, the hulls' bellies, the lit edges of the helmets
+dusk amber #D98A3D, pale: the band on the horizon, the ship's bow, the lit edges of the helmets
 
 NEUTRALS:
 rock dust; dark wool
@@ -203,10 +203,10 @@ the grey of the storm cloud: cold, soft, shadowless.
 
 Maintain:
 
-- the rank black against the band and the sky, with detail still in the black: the weave of a coat, the rim of a helmet
+- the five black against the band and the sky: black, not lit, told apart by outline only
 - a thin warm edge on the left side of each helmet, each shoulder and each spear, where the low light from the left touches it; nothing else on them is lit
-- every hull warm on its belly and its bow, cold slate grey on the side turned from the light, as @Image 2
-- the nearest hulls clear and heavy; the far ones pale and soft with haze
+- the hull grey in the cloud's shade, warm on its bow and on the side it turns to the band, as @Image 2
+- the hull clear and heavy; the two far ships pale and soft with haze
 - gentle highlight roll-off; blacks that are neither empty nor grey; believable exposure, as a large-format film camera exposed for the band
 
 No sun disc. No blue sky. No beams or shafts of light. No glow.
@@ -216,7 +216,7 @@ No sun disc. No blue sky. No beams or shafts of light. No glow.
 # CAMERA / OPTICAL LANGUAGE
 
 CAMERA:
-ARRI Alexa 65, large format, on a tripod among the armies, at the height of a man's chest, tilted up, the horizon level
+ARRI Alexa 65, large format, on a tripod among the armies, at the height of their shoulders, tilted up, the horizon level
 
 ASPECT RATIO:
 21:9
@@ -225,7 +225,7 @@ ANAMORPHIC CHARACTER:
 none: spherical
 
 LENS CHARACTER:
-35 mm: wide, no distortion. The rank and the hulls sharp; the Weir and the far ships softened only by distance and haze
+35 mm: wide, no distortion. The five and the hull sharp; the Weir and the far ships softened only by distance and haze
 
 A frame from a feature film photographed with restraint: exposed for the highlights, deep quiet shadow, fine grain. Not a matte painting, not concept art, not a game render.
 
@@ -235,19 +235,19 @@ A frame from a feature film photographed with restraint: exposed for the highlig
 
 One frame of a film, made to be held on screen: not a master reference.
 
-- a silhouette: the rank is a black frieze across the bottom third, cut out against the pale band
-- the horizon a fifth of the way up; the band behind their heads
-- the spears: black uprights from the bottom of the frame out of its top
-- above them the hulls, the two nearest each wider than a third of the frame; more ship than sky
-- people large and near: each of the nearest backs a quarter of the frame's height
+- a silhouette: five black backs across the bottom of the frame, cut out against the pale band
+- off the axis: nobody and no arch on the centre line; the Weir low in the left third; the hull over the right two thirds
+- the horizon a quarter of the way up, the band behind their heads
+- the spears: black uprights with their heads in the frame
+- people large and near: the two nearest backs two fifths of the frame's height
 
-Scale: each ship is as long as a cathedral; the Weir is a mile long and far away; a spear is twice the height of a man.
+Scale: the ship is as long as a cathedral; the Weir is a mile long and far away; a spear is twice the height of a man.
 
 ---
 
 # ATMOSPHERE
 
-Cold, still air at the end of a day; the sky closing. Depth is told in layers: the black rank near, the thin wall far, the hulls huge overhead, the far ships pale. It is silent.
+Cold, still air at the end of a day; the sky closing. Depth is told in layers: the black backs near, the thin wall far, the hull huge overhead, the far ships pale. It is silent.
 
 ---
 
@@ -276,9 +276,8 @@ No floating props.
 The final environment must establish a stable reference for:
 
 - the armies from behind, their helmets, coats and spears, as @Image 1
-- the Weir and the pale band, as @Image 1
-- the ships' design, their open gunports, the sky and the light, as @Image 2
-- the camera: low among the last rank, tilted up, the horizon level
+- the ship's design, its open gunports, how it hangs in the frame, the sky and the light, as @Image 2
+- the camera: among the last rank at shoulder height, off the axis, tilted up, the horizon level
 
 Future generations should be able to reproduce this exact frame.
 

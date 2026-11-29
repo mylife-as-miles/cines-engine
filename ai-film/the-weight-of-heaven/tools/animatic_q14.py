@@ -30,7 +30,7 @@ SHOTS = [('SHOT 1 · THE FLEET COMES DOWN · symmetry', 6.0, 'From among the arm
          ('SHOT 2 · THE PORTS · leading lines (made: the Magi 2 take)', 5.0, 'One hull, its lines running to the stern. Its gunports open one after another, bow to stern.'),
          ('SHOT 3 · IN CLEAR · depth, over the shoulder', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
          ('SHOT 4 · NEVER SEEN THE GROUND · a frame within a frame', 4.0, 'Inside the gun deck: two young gunners at an open port, a third pushing in; through it the ground far below and the fleet under them.'),
-         ('SHOT 5 · THE ARMIES LOOK UP · silhouette', 5.0, 'From among the last rank: helmets and spears black against the last of the day, and over them more ship than sky. The hulls come lower; the heads tip back.')]
+         ('SHOT 5 · THE ARMIES LOOK UP · silhouette', 5.0, 'From among the last rank: backs and spears black against the last of the day, and over them one huge hull. It comes lower; the heads tip back.')]
 
 
 def cut(path, box, people=False):
@@ -235,14 +235,14 @@ def shot5(u):
     hz = int(PH * 0.79)
     c[hz - 16:hz] = np.array([230, 194, 152], np.float32)                      # the pale band on the horizon
     c[hz:hz + 10] = np.array([26, 27, 31], np.float32); c[hz + 10:] = np.array([16, 16, 19], np.float32)   # the Weir, and the plain under it
-    for xx in range(590, 700, 14):
-        c[hz + 2:hz + 8, xx:xx + 7] = np.array([190, 166, 138], np.float32)   # its arches
+    for xx in range(250, 350, 13):
+        c[hz + 2:hz + 8, xx:xx + 7] = np.array([190, 166, 138], np.float32)   # its arches, low on the left, off the centre line
     rs, als = SHIP_SIDE
-    for sc, x, y, hzz in ((0.20, 520, 300, 0.50), (0.20, 960, 316, 0.50), (0.34, 250, 196, 0.36), (0.62, -150, -34, 0.16), (0.58, 640, -70, 0.18)):
-        paste(c, dusk(rs, als, haze=hzz, sky=(96, 98, 104)), als, x, y + (60 * sc / 0.6) * u, sc)   # the fleet, the nearest two huge: lower by the end
+    for sc, x, y, hzz in ((0.10, 70, 250, 0.55), (0.07, 300, 322, 0.62), (0.86, 380, -150, 0.12)):
+        paste(c, dusk(rs, als, haze=hzz, sky=(96, 98, 104)), als, x, y + (70 * sc / 0.86) * u, sc)   # one huge hull, level, over the right; two small ships far off at the left
     dark, rim = (13, 13, 16), (150, 106, 62)
     tip = float(np.clip((u - 0.15) / 0.6, 0, 1)); tip = tip * tip * (3 - 2 * tip)
-    for k, (hx, hy, w, helm) in enumerate(((110, 392, 1.25, 1), (300, 418, 1.0, 0), (470, 380, 1.3, 1), (690, 426, 0.95, 2), (850, 396, 1.2, 1), (1040, 420, 1.0, 1), (1200, 388, 1.25, 0))):
+    for k, (hx, hy, w, helm) in enumerate(((150, 372, 1.55, 1), (430, 404, 1.25, 2), (760, 350, 1.75, 1), (1010, 410, 1.2, 0), (1210, 366, 1.6, 1))):
         hy = int(hy - 7 * tip); sh = hy + int(46 * w)
         t = np.array([(hx - int(74 * w), sh), (hx + int(74 * w), sh), (hx + int(92 * w), PH), (hx - int(92 * w), PH)], np.int32)
         cv2.fillPoly(c, [t], dark, cv2.LINE_AA); cv2.ellipse(c, (hx, hy), (int(30 * w), int(36 * w)), 0, 0, 360, dark, -1, cv2.LINE_AA)   # a back and a head
@@ -251,8 +251,9 @@ def shot5(u):
         if helm == 2:
             cv2.fillPoly(c, [np.array([(hx - int(34 * w), hy - int(20 * w)), (hx + int(34 * w), hy - int(20 * w)), (hx + int(50 * w), sh + 6), (hx - int(50 * w), sh + 6)], np.int32)], dark, cv2.LINE_AA)   # a hood
         cv2.ellipse(c, (hx, hy), (int(30 * w), int(36 * w)), 0, 150, 250, rim, 2, cv2.LINE_AA)       # the dusk on the left of each head
-    for k, (sx_, lean) in enumerate(((205, -3), (395, 2), (585, -2), (770, 3), (950, -2), (1125, 2))):
-        top = int(sx_ + lean + 6 * np.sin(u * 3.1 + k)); cv2.line(c, (sx_, PH), (top, 0), dark, 4, cv2.LINE_AA)   # spears, upright, swaying a hand's breadth
+    for k, (sx_, lean) in enumerate(((290, -3), (575, 2), (905, -2), (1110, 3))):
+        top = int(sx_ + lean + 6 * np.sin(u * 3.1 + k)); cv2.line(c, (sx_, PH), (top, 46), dark, 4, cv2.LINE_AA)   # spears of the rank ahead, swaying a hand's breadth
+        cv2.fillPoly(c, [np.array([(top - 7, 50), (top, 6), (top + 7, 50)], np.int32)], dark, cv2.LINE_AA)        # their iron heads, in the frame
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
