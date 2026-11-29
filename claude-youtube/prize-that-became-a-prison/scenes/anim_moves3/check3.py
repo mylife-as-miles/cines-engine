@@ -107,6 +107,11 @@ if os.path.exists(tmp):
 name = os.path.splitext(os.path.basename(a.blend))[0]
 stage = os.path.basename(os.path.dirname(os.path.abspath(a.blend)))
 tag = a.cam_free or f"{stage}__{name}"
-with open(os.path.join(OUT, "timing", f"{tag}.json"), "w") as f:
+tpath = os.path.join(OUT, "timing", f"{tag}.json")
+if a.only and os.path.exists(tpath):          # a re-check of some shots keeps the others' records
+    old = json.load(open(tpath))
+    old["shots"].update(timing["shots"])
+    timing["shots"] = old["shots"]
+with open(tpath, "w") as f:
     json.dump(timing, f, indent=1)
 print(f"CHECK done {a.blend} in {time.time() - t_open:.0f} s", flush=True)

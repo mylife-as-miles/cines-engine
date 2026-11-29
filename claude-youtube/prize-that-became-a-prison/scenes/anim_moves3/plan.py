@@ -121,7 +121,7 @@ def shots(only=None):
             safe=o.get("safe", False), why=o.get("why", ""), is_chapter=chapter,
             voice=" / ".join(v["text"] for v in s.get("voice", []))[:200],
             type=[t.get("mode") for t in (src.get("type") or [])],
-            edge_tol=o.get("edge_tol"), scale=o.get("scale"),
+            edge_tol=o.get("edge_tol"), back_tol=o.get("back_tol"), scale=o.get("scale"),
         )
         out.append(d)
     return out

@@ -1,4 +1,18 @@
 {
- "01-00": {"shape": {"dolly": 0.14, "pitch": -3.0, "yaw": 1.5}, "anchor": "start",
-           "why": "the camera stands against the room's back wall: an orbit swings it through the wall, so the card pushes into the room with a slight crane down"}
+ "01-00": {
+  "shape": {
+   "dolly": 0.14,
+   "pitch": -3.0,
+   "yaw": 1.5
+  },
+  "anchor": "start",
+  "why": "the camera stands against the room's back wall: an orbit swings it through the wall, so the card pushes into the room with a slight crane down"
+ },
+ "02-00": {
+  "shape": {
+   "dolly": 0.12,
+   "yaw": 4.0
+  },
+  "why": "a wide orbit in the street canyon turns the sign panels edge-on and shows their backs: the card pushes down the street with a small arc instead (as 05-09 does)"
+ }
 }

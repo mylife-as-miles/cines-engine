@@ -332,7 +332,7 @@ def solve(sc, dg, shot, M0, cam, stage, focus_pt):
             dn = st["near"] - base["near"]
             if tol_miss is not None and (dm > tol_miss or de > tol_miss * 3):
                 bad.append(f"void +{dm:.3f} (edge +{de:.3f}) at k {k:+.2f}")
-            if db > BACK_TOL:
+            if db > (shot.get("back_tol") or BACK_TOL):
                 bad.append(f"back faces +{db:.3f} at k {k:+.2f}")
             if dn > 0.0:
                 bad.append(f"near +{dn:.3f} at k {k:+.2f}")
@@ -534,6 +534,9 @@ def finish(mod, stage, camera, shots, spec, out_blend, t0):
         bpy.data.objects.remove(aim, do_unlink=True)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
+    plate = dict(matrix=[list(r) for r in M0], lens=cam.data.lens, shift=[cam.data.shift_x, cam.data.shift_y],
+                 fstop=cam.data.dof.aperture_fstop, dof=cam.data.dof.use_dof,
+                 focus=focus_ob.name if focus_ob is not None else None, clip=[cam.data.clip_start, cam.data.clip_end])
     recs, cams = [], []
     path = []
     lenses = []
@@ -573,7 +576,8 @@ def finish(mod, stage, camera, shots, spec, out_blend, t0):
         json.dump(dict(stage=stage, camera=camera, blend=os.path.relpath(out_blend, PKG), blend_mb=round(size / 1e6, 2),
                        captured=captured, spec={k: (list(v) if isinstance(v, tuple) else v) for k, v in spec.items()
                                                 if isinstance(v, (int, float, str, tuple, list, bool))},
-                       shots=recs, textures=tex_names, built=time.strftime("%Y-%m-%d %H:%M:%S")), f, indent=1)
+                       plate=plate, shots=recs, textures=tex_names, built=time.strftime("%Y-%m-%d %H:%M:%S")), f,
+                  indent=1)
     DONE["saved"] = True
 
 
