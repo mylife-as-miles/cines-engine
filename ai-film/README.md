@@ -5,3 +5,5 @@ Films made with video generation models (Seedance and others): the entire workfl
 Each film gets its own folder: `ai-film/<slug>/` with a `README.md`, `design/` (treatment, `DECISIONS.md`, `SHOTS.md`), `prompts/` (one file per shot, with every generation's model, settings, seed and result), `refs/` (reference stills, if they may be committed), `edit/` (the edit list), `tools/`, `audio/` and an ignored `out/` for the generated clips.
 
 How to make one: `.claude/skills/cines-engine/references/ai-film.md`.
+
+How MAGI-2 is used here (a still first, then one take that moves it; written for another model to pick up): `MAGI2.md`.
