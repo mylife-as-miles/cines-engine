@@ -144,16 +144,16 @@
    "peak_dbfs": -31.0
   },
   {
-   "what": "chalk, stroke 1",
-   "at_s": 13.19,
-   "seconds": 0.4,
-   "peak_dbfs": -17.0
+   "what": "chalk, stroke 1 (the take's own sound)",
+   "at_s": 13.83,
+   "seconds": 0.58,
+   "peak_dbfs": -12.4
   },
   {
-   "what": "chalk, stroke 2",
-   "at_s": 15.83,
-   "seconds": 0.35,
-   "peak_dbfs": -18.3
+   "what": "chalk, stroke 2 (the take's own sound)",
+   "at_s": 15.71,
+   "seconds": 0.62,
+   "peak_dbfs": -15.3
   },
   {
    "what": "the wind, heard through the port",

@@ -30,8 +30,8 @@ MAGI-2's takes are 25 frames a second: every frame is shown, at the film's 24 a 
 ## Sound
 
 - Before 4:46.5 each version is cut v31's own sound (A or B), to the sample.
-- **None of the takes' own sound is used.** Everything heard in the scene but the strings is made here: the film's own sounds (`audio/sfx`: the two winds, cloth, rope, the cutter's timber) and five made for this scene with local Stable Audio (`tools/sfx_q14.py` -> `audio/sfx/q14`, record `made.json`): three takes of a gunport lid, the hull's timber, a rank's gear; and a chalk stroke that no local model would give (below).
-- The plain (shots 1 and 5): the vale's wind; the armies' gear; the fleet's timber, far and low in shot 1, close overhead in shot 5. The ports: the wind at altitude, the hull's timber, and one lid for each of the ten ports at the moment it opens in the take (measured), bow to stern, left to right, three different lids in turn. The signal: the wind, cloth as his hand rises, one stroke of chalk at each stroke he makes. The gun deck: the wind heard through the port, timber and rope, cloth as he leans. Each shot's sound stops at its cut.
+- **The takes' own sound is not used, with one exception, the chalk.** Everything else heard in the scene but the strings is made here: the film's own sounds (`audio/sfx`: the two winds, cloth, rope, the cutter's timber) and five made for this scene with local Stable Audio (`tools/sfx_q14.py` -> `audio/sfx/q14`, record `made.json`): three takes of a gunport lid, the hull's timber, a rank's gear. **The chalk is the take's own sound, on the author's word** (29 November: "Use the take's own chalk sound"): half a second of take Q14E's sound at each stroke, where the take has it, 9 dB down.
+- The plain (shots 1 and 5): the vale's wind; the armies' gear; the fleet's timber, far and low in shot 1, close overhead in shot 5. The ports: the wind at altitude, the hull's timber, and one lid for each of the ten ports at the moment it opens in the take (measured), bow to stern, left to right, three different lids in turn. The signal: the wind, cloth as his hand rises, the take's own chalk at each stroke he makes. The gun deck: the wind heard through the port, timber and rope, cloth as he leans. Each shot's sound stops at its cut.
 - The strings do not go out where cut v31 ended. They carry on at the level they have where nobody speaks and something is seen, come up 3 dB as the fleet comes down, and go out over the last second and a half of the film as it stands.
 
 ## Checked
@@ -47,14 +47,14 @@ MAGI-2's takes are 25 frames a second: every frame is shown, at the film's 24 a 
 | The gun deck | "a wooden ship creaking" (96 %) | pass |
 | The armies under the hull | "a large wooden ship creaking in the wind" (97 %) | pass |
 | The two winds, each alone | its own first words for both: "a gust of wind rushing past" | read as wind |
-| The chalk stroke | "sandpaper on wood" (85 %) before "chalk scraping on a blackboard" (14 %) | **fail**: see below |
+| The chalk, the take's own, at the second stroke | "chalk scraping on a blackboard" (86 to 94 % of the choice, by how the stretch is cut) | pass |
+| The chalk, the take's own, at the first stroke | chalk ahead (34 %) of "a zipper" (25 %), without a clear margin; its own first words: "a quick swipe", "a metal scrape" | **fail**, narrowly |
 
-- **The chalk.** Four Stable Audio takes of one stroke were each heard as a zipper; two takes of "writing on a chalkboard" stood high as chalk among everything the ear model knows but lost to a pencil on paper or to sandpaper; four computed scrapes were heard as a match or a zipper. What is in the cut is earshot's own design from the words "one short stroke of chalk on a slate blackboard, a dry scrape" (computed, no model): a short dry scrape, which the ear model cannot tell from sandpaper. For comparison only: the video take's own sound at its second stroke passes as chalk (94 %). It is not used, because the author prefers effects made here; it is there if the author would rather have it.
+- **The chalk.** No local source gave a stroke of chalk that the ear model could tell from other dry scrapes (four Stable Audio takes heard as a zipper; two more, of "writing on a chalkboard", lost to a pencil or to sandpaper; four computed scrapes heard as a match or a zipper; earshot's own design heard as sandpaper). The first build of this cut used that last one, and **laid its first stroke 0.7 s early**: I had timed the first stroke by the first white seen on the slate, which was the chalk stick itself, not the stroke. The take's own sound shows where the strokes are drawn (2.0 to 2.3 s and 3.8 to 4.1 s of the take), and the frames agree (the first stroke is drawn in frames 51 to 56). The cut as it stands has the take's own sound at both, in time by construction.
 - Not done: I have not heard the cut (I cannot), and no listener other than the ear model has.
 
 ## Open, for the author
 
 - The takes of shots 3, 4 and 5, and this cut.
-- The chalk: the made scrape, or the take's own.
 - Shot 5: from about 3 s the hull's keel is behind the spear points; it can be mended in the take's frames, free.
 - Which of the two ways the strings are laid in the hall (A or B).

@@ -11,8 +11,8 @@ glow, and a video model cannot be trusted to time a flash to a stroke). It is pu
 one round clipped point of white on the far ship's foredeck, in front of its glass house, lit for most of a second
 before each stroke the take gives and dark while the chalk moves; dark from the second stroke to the end.
 
-  FLASHES   are set from the take as measured: the hand is still until frame 26 and marks the first stroke from
-            frame 34; it has drawn back by frame 57 and rises again from about frame 77 to mark the second at 97.
+  FLASHES   are set from the take as measured: the hand is still until frame 26, rises, and draws the first stroke
+            at frames 51 to 56; it rises again from about frame 77 and draws the second at frames 97 to 103.
   the place is the lamp's place in the first frame that was sent (tools/first_frame_q14e.py), and it follows the far
             ship frame by frame (the ship is found by its edges; in this take it stays within a pixel).
 

@@ -21,17 +21,19 @@ PICTURE
   slowed further, re-framed or graded.
 
 SOUND
-  Cut v31's sound, to the sample, to where its strings begin to leave (1.6 s before its end). None of the takes' own
-  sound is used: the author prefers effects made here. The scene's sound is built from the film's own made sounds
-  (audio/sfx) and four made for this scene with local Stable Audio (tools/sfx_q14.py -> audio/sfx/q14):
+  Cut v31's sound, to the sample, to where its strings begin to leave (1.6 s before its end). The takes' own sound is
+  not used, with one exception: the author prefers effects made here, and the scene's sound is built from the film's
+  own made sounds (audio/sfx) and those made for this scene with local Stable Audio (tools/sfx_q14.py ->
+  audio/sfx/q14). The exception is the chalk. No local source gave a stroke of chalk that could be told from other
+  dry scrapes, the take's own passed, and the author (29 November): "Use the take's own chalk sound".
     the plain (shots 1, 5)    the vale's wind; the armies' gear, a rank shifting; the fleet's timber, far and low in
                               shot 1, close overhead in shot 5
     the ports (shot 2)        the wind at altitude; the hull's timber; one lid for each of the ten ports, at the
                               moment each opens in the take (measured), bow to stern, left to right: three
                               different lids in turn, each a little higher or lower. (A creak of the hinge
                               into each was tried: heard alone, the row became a balloon squeaking)
-    the signal (shot 3)       the wind at altitude; cloth as his hand rises; one stroke of chalk for each stroke he
-                              makes, at the frames where the chalk draws (measured)
+    the signal (shot 3)       the wind at altitude; cloth as his hand rises; at each stroke of the chalk, the take's
+                              own sound of it, half a second each, where the take has it
     the gun deck (shot 4)     the wind heard through the port; timber and rope; cloth as he leans
   The strings do not go out at cut v31's end: they carry on at the level they have where nobody speaks and something
   is seen, come up 3 dB as the fleet comes down, and go out over the last second and a half of the film as it stands.
@@ -56,7 +58,8 @@ SHOTS = [('the fleet comes down', 'out/edits/Q14B_t1_clear.mp4', 154), ('the por
          ('the signal', 'out/edits/Q14E_t1_lamp.mp4', 130), ('the gunners at the port', 'out/takes/Q14C_t1.mp4', 106),
          ('the armies look up', 'out/takes/Q14D_t1.mp4', 130)]
 LIDS = (0.96, 1.36, 1.80, 2.16, 2.44, 2.80, 3.12, 3.44, 3.88, 4.28)        # take Q14A: when each lid is half open, in the take's seconds (measured)
-CHALK = ((1.30, 0.50), (3.84, 0.34))                                       # take Q14E: when the chalk draws each stroke and for how long (measured)
+CHALK = ((1.92, 2.48), (3.72, 4.32))                                       # take Q14E: the stretch of its own sound that holds each chalk stroke, in the take's seconds (the strokes are drawn at 2.04-2.24 s and 3.88-4.12 s)
+CHALK_DB = -9.0                                                            # the take's sound is laid this far down: its strokes then stand with the lids
 HAND_UP = (1.04, 3.10)                                                     # take Q14E: when his hand rises
 RISE_DB = 3.0                                                              # how far the strings come up as the fleet comes down
 
@@ -95,7 +98,7 @@ def effects(n_scene):
     N = S(n_scene); out = np.zeros((N, 2), np.float32); buf = np.zeros((N, 2), np.float32); log = []
     starts = np.cumsum([0] + [n for _, _, n in SHOTS]); t = [T(int(s)) for s in starts]   # each shot's start and the scene's end, in seconds
     wind_hi, wind_lo = flac('audio/sfx/wind_altitude.flac'), flac('audio/sfx/wind_vale.flac')
-    hull, chalk, gear = flac('audio/sfx/q14/hull.flac'), flac('audio/sfx/q14/chalk.flac'), flac('audio/sfx/q14/gear.flac')
+    hull, gear = flac('audio/sfx/q14/hull.flac'), flac('audio/sfx/q14/gear.flac')
     lids = [flac(f'audio/sfx/q14/{n}.flac') for n in ('lid', 'lid_b', 'lid_c')]
     cloth, rope, timber = flac('audio/sfx/cloth_move.flac'), flac('audio/sfx/rope_creak.flac'), flac('audio/sfx/q07/timber.flac')
 
@@ -142,9 +145,11 @@ def effects(n_scene):
     bed(wind_hi, t[2], t[3], -34.0, 17.0, 'the wind at altitude, on deck')
     for up in HAND_UP:
         lay(cloth, t[2] + up * K, peak=-31.0, pan=-0.1, what='cloth, his hand rising')
-    for k, (at, dur) in enumerate(CHALK):
-        x = speed(chalk, 1.0 + 0.06 * k)[:int(dur * K * SR)]
-        lay(x, t[2] + at * K, peak=-17.0, pan=0.05, fin=0.004, fout=0.08, what=f'chalk, stroke {k + 1}')
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', P('out/takes/Q14E_t1.mp4'), '-vn', '-ac', '2', '-ar', str(SR), '-f', 'wav', '-'], capture_output=True, check=True).stdout
+    own, _ = sf.read(io.BytesIO(raw), always_2d=True); own = own.astype(np.float32)
+    for k, (a, b) in enumerate(CHALK):                                       # the chalk: the take's own sound, at the author's word, where the take has it
+        x = tape(own[int(a * SR):int(b * SR)], 12 * np.log2(24 / 25)) * db(CHALK_DB)   # played at the film's 24 frames a second, as the picture is
+        lay(x, t[2] + a * K, fin=0.04, fout=0.08, what=f"chalk, stroke {k + 1} (the take's own sound)")
     close(t[2], t[3])
     # shot 4: inside the gun deck
     bed(wind_hi, t[3], t[4], -39.0, 27.0, 'the wind, heard through the port', lp=900)
