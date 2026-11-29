@@ -115,6 +115,8 @@ ch["voice"] = voice
 for s in ch["shots"]:
     if s["id"] in ("08-01", "08-02", "08-09"):
         s["card"] = True
+    if s["id"] == "08-09":                    # his caption carries "May of 2025": the MAY 2025 super would say it twice
+        s.pop("type", None)
     if s["id"] == "08-01":                    # M2 is 7.8 s; the shot is now 7.5
         s["src"] = 0.3
     if s["id"] == "08-03":                    # M3 is 5.8 s: it takes the police years, not the whole second half
