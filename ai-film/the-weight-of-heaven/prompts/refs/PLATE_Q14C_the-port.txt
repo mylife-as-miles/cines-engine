@@ -12,11 +12,11 @@ The environment must feel physically real, inhabited, spatially coherent, and su
 
 # REFERENCE IMAGES
 
-@Image 1 — the gun deck, two parts of the same deck side by side: on the left its black iron guns on wooden carriages, their heavy ropes, a wooden bucket, a rammer, the worn planks of the deck; on the right its low white-painted beams, posts and boarded wall. Use it for what the deck is made of: the timber, the guns, the carriages, the ropes, the planks, and how dark and quiet the place is. Do not copy the framing of either part, and do not copy the split in two: the new picture is one view, with the camera facing the ship's side squarely and looking out through one gunport.
+@Image 1 — the gun deck, two parts of the same deck laid side by side: on the left one black iron gun on its wooden carriage, with its heavy ropes, a wooden bucket, a rammer and the worn planks of the deck; on the right a stretch of the deck's white-painted boarded wall. Use it for what the deck is made of: the timber, the gun, its carriage, the ropes, the planks, and how dark and quiet the place is. Do not copy the framing of either part, and do not copy the split in two: the new picture is one view, with the camera facing the ship's side squarely.
 
-@Image 2 — two of the gun crew, photographed on grey. On the left a young gunner seen from behind: dark brown skin, close-cropped black hair, a white smock with the sleeves rolled, a dark leather belt, white trousers, soft white shoes, a short piece of rope in his hand. On the right a young woman of the same crew: dark brown skin, her black hair drawn tightly back, the same white smock and dark belt, a rope lanyard worn across her body. Use it for who the two gunners are and what they wear. Do not copy the grey backdrop, the even studio light or the standing poses. In the new picture both are seen from behind and both are kneeling; no face is turned to the camera.
+@Image 2 — two of the gun crew, photographed on grey. On the left a young gunner seen from behind: dark brown skin, close-cropped black hair, a white smock with the sleeves rolled, a dark leather belt, white trousers, soft white shoes. On the right a young woman of the same crew, shown from the collar down: dark brown skin, the same white smock and dark belt, a pale rope lanyard worn across her body. Her hair, which the picture does not show, is black and drawn tightly back into a small knot. Use it for who the two gunners are and what they wear. Do not copy the grey backdrop, the even studio light or the standing poses. In the new picture both are seen from behind and both are kneeling.
 
-@Image 3 — one ship of the fleet, in a frame of this film: a white planked hull, a row of square gunports with their dark wooden lids swung up and a gun at each, a church on its deck, a tower with a slate spire, under heavy storm cloud with warm low light. Use it for three things: the ships seen small and far below through the port; the gunport itself, which is one of these square ports now seen from inside; and the look of the sky and the light. Do not copy its framing.
+@Image 3 — what lies under the ship, two pictures laid side by side. On the left the plain seen from the air: black six-sided basalt, stacks of broken columns, mist lying in streaks, and far off the Weir, a long dark wall with a row of arches. On the right two ships of the fleet far off in the air at dusk: white hulls, each with a church and a spire on its deck. Use the left for what the plain and the Weir are, seen from high up; use the right for what a far ship of the fleet looks like, and for the colour of this dusk. Do not copy the left picture's grey daylight or the green seen through its arches: in the new picture it is dusk and the arches hold only pale light. Do not copy the split in two.
 
 ---
 
@@ -50,21 +50,22 @@ It must not feel production-designed for symbolism.
 
 Establish clear, believable geography.
 
-A photograph taken on the gun deck. The camera faces the ship's side squarely, on the centre line of one gunport, two and a half metres back from it, a little higher than the gun, level.
+A photograph taken on the gun deck, from behind the gun, at the height of a kneeling man's head. The camera faces the ship's side squarely, on the centre line of one gunport, tilted down a little, the horizon level.
 
 From the centre of the frame outward:
 
-- at the centre of the frame: the gunport. One square opening, about a metre wide and a metre high, cut through the white timber of the ship's side, which is as thick as a hand is long. In the frame it is about half as tall as the frame and stands at its middle. Its lid is swung up outside the ship and is not seen. It is the only opening in the picture and the only bright thing in it
-- through the port, from its top edge to its bottom edge: first a narrow strip of heavy grey storm cloud; under it, a fifth of the way down the opening, the horizon, level, with one thin band of pale warm light lying along it; below the horizon, filling all the rest of the opening, the plain of black rock, very far below, pale grey with haze where it is far off and darker beneath us. On the plain, small and far: one long straight dark wall with a row of tiny arches in it, and nearer than the wall three long thin dark lines of men. In the air between us and the plain, well below us: two white ships of @Image 3, small, seen from above and behind, their bows to the left, one lower and nearer than the other
-- on the centre line, under the port: one gun of @Image 1, seen from behind and a little above. Its round black breech is at the bottom of the frame; its barrel runs straight away from the camera and out through the bottom of the port; its muzzle is outside. Its wooden carriage is under it, and a heavy rope runs from each side of the carriage to an iron ring in the ship's side
-- at the left of the gun: the first gunner, the young woman of @Image 2. She kneels on the deck close against the ship's side with both forearms on the port's sill. Her head and shoulders are inside the left part of the opening. She is looking down through it at the ground. She is seen from behind
-- at the right of the gun: the second gunner, the young man of @Image 2, exactly as he is seen from behind there. He kneels upright at the right edge of the port, his left hand flat on the timber beside it, his head just inside the opening's right edge and bowed a little toward the ground. He has not yet leaned in. He is seen from behind
-- between the two heads the middle of the port is clear, and the plain and the two ships are seen through it
-- left and right of the port: the inside of the ship's side, white-painted timber in deep shadow: heavy upright ribs with boards between them, an iron ring, a coil of rope on a peg. A rammer leans in the corner at the far left. A wooden bucket stands at the far right
+- at the centre of the frame: the gunport. One square opening cut through the white timber of the ship's side, with a plain heavy timber frame as thick as a hand is long. It is two thirds as tall as the frame and three tenths as wide, and stands on the frame's centre line with a little dark timber above it and more below. It is the only opening in the picture and the only bright thing in it
+- through the port, from its top edge to its bottom edge: the top quarter of the opening is heavy grey storm cloud. Under the cloud the horizon runs level across the opening, with one thin band of pale warm light lying along it. Below the horizon, filling the other three quarters of the opening, is the plain of @Image 3, very far below: black rock, pale grey with haze where it is far off and darker beneath us. On the plain, small and far, a little under the horizon: the Weir of @Image 3, one long straight dark line with a row of tiny arches full of pale light. Nearer than the Weir, lower in the opening: three long thin dark lines of men, far too small for any one man to be seen
+- in the air between us and the plain, well below us and all to the left of the port's centre line: two white ships of @Image 3, seen from above, side on, their bows to the left. The nearer one is a quarter as wide as the port and hangs in the lower left of the opening; the farther one is half that size, higher and further left
+- on the centre line, under the port: one gun of @Image 1, seen from behind and above. Its round black breech is at the bottom of the frame; its barrel runs straight away from the camera, up the frame, to the port's sill and out over it. The barrel covers only the bottom centre of the opening. Its wooden carriage is under it, and a heavy rope runs from each side of the carriage to an iron ring in the ship's side
+- at the left of the gun: the first gunner, the young woman of @Image 2. She kneels on the deck close against the ship's side, bent forward, both forearms on the port's sill, her head in the lower left corner of the opening, bowed, looking down through it at the ground. She is seen from behind: her black hair drawn back into a small knot, her rope lanyard a pale line slanting across her back
+- at the right of the gun: the second gunner, the young man seen from behind in @Image 2. He kneels with his back straight, a head taller than she is. His shoulders are outside the opening, against the dark timber to the right of it. His left hand rests on the port's right-hand edge, in the warm light. His head is level with the pale band on the horizon and overlaps the opening's right edge. He is seen from behind
+- between the two heads the whole middle of the port is clear, and the plain and the two ships are seen through it
+- left and right of the port: the inside of the ship's side, the white-painted boards and heavy upright ribs of @Image 1 in deep shadow, an iron ring, a coil of rope on a peg. A rammer leans at the far left. A wooden bucket stands at the far right
 - across the top of the frame: one low white-painted beam, in shadow
-- across the bottom of the frame: the worn planks of the deck
+- across the bottom of the frame: the worn planks of the deck, and the gun's carriage
 
-There are two people in the picture and no more. There is one opening and no more.
+There are two people in the picture and no more. There is one opening and no more: no door, no hatch, no ladder, no second port.
 
 The geography must be easy to understand and remain reproducible from different camera angles.
 
@@ -96,7 +97,7 @@ FLOOR:
 Bare worn deck planks, grey-brown, as @Image 1.
 
 WINDOWS:
-None. The gunport is a square hole with a plain heavy timber frame, a square sill, square corners.
+None. The gunport is a square hole with a plain heavy timber frame, a flat sill, square corners.
 
 DOORS:
 None in frame.
@@ -177,7 +178,7 @@ SECONDARY:
 cloud #AEB4B8 and rock dust #8A857B in the view through the port: the haze over the plain
 
 ACCENT:
-dusk amber #D98A3D, small: the band on the horizon, the port's right-hand inner face, the lit edges of the gun and of the gunner on the right. The two far ships are marble white #E9E6DE.
+dusk amber #D98A3D, small: the band on the horizon, the port's right-hand inner face, the lit edges of the gun and of the gunner on the right, the hulls of the two far ships. Their upper works are marble #E9E6DE gone slate grey in the cloud's light.
 
 NEUTRALS:
 worn wood; hemp
@@ -196,21 +197,25 @@ Never generic teal-and-orange cinema grading: the cold side is slate grey, not b
 
 ONE SQUARE OF DUSK IN A DARK DECK.
 
+The light of this dusk, the same in every frame of the scene: the dusk is in the west, which is the left of the frame, coming in level under the cloud. Warm amber from the west and from below; cold slate grey from the cloud above. Every hull is warm underneath and cold on top.
+
 Primary motivated source:
 
-the dusk outside, coming in through the one gunport. It is the only light on the deck. The picture is exposed for the view through the port, and the deck is about five stops under it: dark, with detail still readable in the dark.
+that dusk, coming in through the one gunport. It is the only light on the deck. The picture is exposed for the view through the port, and the deck is about five stops under it: dark, with detail still readable in the dark.
 
-- the low sun is out of sight, to the left of the port and under the cloud. Its warm light comes in level from the left: it lies on the port's right-hand inner face (the thickness of the timber), along the left side of the gun's barrel, on the left shoulder, the edge of the cheek and the left hand of the gunner on the right, and in one narrow warm bar on the deck to the right of the gun
+- the warm light comes in level from the left: it lies on the port's right-hand inner face (the thickness of the timber), on the left hand and forearm of the gunner on the right where they rest on that edge, on his left shoulder and along the rim of his ear and the side of his neck, and along the left side of the gun's barrel
 - the cold grey light of the cloud comes in from above the horizon: it lies on the sill, on the forearms and the tops of the shoulders of the gunner on the left, and along the top of the barrel
+- from below, the pale plain sends up a faint warm light: it lies on the underside of the port's top timber
+- outside, each of the two far ships is cold slate grey on its roofs and upper works and warm on its hull
 
 Secondary motivated source:
 
-none. No lamp, no lantern, no candle, no fire.
+none.
 
 Maintain:
 
 - both gunners as dark shapes against the port: their backs are to the camera and away from the light, their white smocks a deep slate grey, and only those thin edges lit
-- the white timber of the ship's side falling off to near black within an arm's length of the port, its grain and its ribs still just readable
+- the white timber of the ship's side falling off to near black within an arm's length of the port, its boards and its ribs still just readable
 - the view through the port holding all its detail: the band on the horizon the brightest thing in the frame and not burnt out
 - gentle highlight roll-off; blacks that are neither empty nor grey; believable exposure, as a large-format film camera exposed for the view outside
 
@@ -221,7 +226,7 @@ No sun disc. No blue sky. No beams or shafts of light through the port. No glow 
 # CAMERA / OPTICAL LANGUAGE
 
 CAMERA:
-ARRI Alexa 65, large format, on a tripod on the deck, the lens 1.3 metres above the planks, level, square to the ship's side
+ARRI Alexa 65, large format, on a tripod on the deck behind the gun, at the height of a kneeling man's head, square to the ship's side, tilted down a little, the horizon level
 
 ASPECT RATIO:
 21:9
@@ -240,13 +245,14 @@ A frame from a feature film photographed with restraint: exposed for the highlig
 
 One frame of a film, made to be held on screen: not a master reference.
 
-- a frame within a frame: the gunport is the inner frame, at the centre of the picture, about half its height and a little under a quarter of its width
-- the gun's barrel is a dark line from the bottom centre of the picture into the port
-- one gunner at each side of that line, their heads inside the port's lower corners, the centre of the port clear between them
+- a frame within a frame: the gunport is the inner frame, on the centre line of the picture, two thirds of its height and three tenths of its width
+- what the port shows is the subject: three quarters of it is the ground, far below
+- the gun's barrel is a dark line from the bottom centre of the picture up to the port's sill
+- one gunner at each side of that line, both beside the opening and neither in the middle of it: her head low in its left corner, his head higher at its right edge, level with the horizon
 - the left third and the right third of the picture are dark timber
-- people large and near: each kneeling figure about two thirds of the picture's height, seen from behind from the hips up
+- people large and near, seen from behind from the hips up
 
-Scale: the port is a metre square; the plain is a mile below it; each far ship is as long as a cathedral and smaller in the frame than a gunner's hand.
+Scale: the port is as wide as a man's arm is long; the plain is a mile below it; each far ship is as long as a cathedral.
 
 ---
 
@@ -281,9 +287,10 @@ No floating props.
 The final environment must establish a stable reference for:
 
 - the deck's timber, planks, gun, carriage and ropes, exactly as @Image 1
-- the two gunners, exactly as @Image 2: their skin, hair, smocks and belts
-- the square gunport, the ships' design, the sky and the light, exactly as @Image 3
-- the camera: on the port's centre line, square to the ship's side, level
+- the two gunners as @Image 2: their skin, their smocks and belts, his cropped hair, her rope lanyard
+- the plain, the Weir and the far ships as @Image 3; the dusk as its right-hand picture
+- the gunport: square, plain, heavy timber
+- the camera: on the port's centre line, square to the ship's side, tilted down a little, the horizon level
 
 Future generations should be able to reproduce this exact frame.
 
@@ -295,10 +302,9 @@ Avoid:
 
 - a face turned to the camera, anyone looking at the camera
 - a third person, a crowd
-- a pointed, arched or tall opening; a window; a second gunport; a doorway
-- a lid, shutter or flap seen inside the deck
+- a pointed, arched or tall opening; a window; a second gunport; a doorway; a ladder
 - a split picture, two panels, a border
-- a lamp, a lantern, a candle, fire
+- a lamp, a lantern, a candle
 - the ground close below, the ship on the ground
 - sails, masts with sails, wings, balloons, propellers, engines
 - water, sea, waves, a shoreline
@@ -315,6 +321,5 @@ Avoid:
 - a sun disc, open blue sky
 - readable text, lettering, numbers
 - electric light, modern objects
-- smoke, explosions, gunfire
 - fantasy-game styling, magic effects
 - teal-and-orange grading
