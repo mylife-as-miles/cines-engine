@@ -30,7 +30,7 @@ SHOTS = [('SHOT 1 · THE FLEET COMES DOWN · symmetry', 6.0, 'From among the arm
          ('SHOT 2 · THE PORTS · leading lines (made: the Magi 2 take)', 5.0, 'One hull, its lines running to the stern. Its gunports open one after another, bow to stern.'),
          ('SHOT 3 · IN CLEAR · depth, over the shoulder', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
          ('SHOT 4 · NEVER SEEN THE GROUND · a frame within a frame', 4.0, 'Inside the gun deck: two young gunners at an open port, a third pushing in; through it the ground far below and the fleet under them.'),
-         ('SHOT 5 · THE ARMIES LOOK UP · silhouette', 5.0, 'From behind the spears, black against the last of the day: there is more ship than sky.')]
+         ('SHOT 5 · THE ARMIES LOOK UP · silhouette', 5.0, 'From among the last rank: helmets and spears black against the last of the day, and over them more ship than sky. The hulls come lower; the heads tip back.')]
 
 
 def cut(path, box, people=False):
@@ -226,15 +226,33 @@ def shot4(u):
 
 
 def shot5(u):
-    """the armies look up: from behind the spears there is more ship than sky"""
-    c = sky(u, horizon=2.0, seed=17, low=0.22)
+    """the armies look up: a silhouette. From among the last rank, low, looking over the shoulders of the rank in front
+    and up: their helmets and spears black against the pale band on the horizon, the Weir a thin line between their
+    shoulders, and over them more ship than sky. The hulls come lower; the heads tip back. (Shapes only: a take is made
+    from its references and its prompt, never from this)"""
+    g = np.linspace(0, 1, PH, dtype=np.float32)[:, None, None]
+    c = np.array([54, 58, 66], np.float32) * (1 - g) + np.array([104, 106, 112], np.float32) * g + np.zeros((PH, CW, 3), np.float32)   # storm cloud, paler low down
+    hz = int(PH * 0.79)
+    c[hz - 16:hz] = np.array([230, 194, 152], np.float32)                      # the pale band on the horizon
+    c[hz:hz + 10] = np.array([26, 27, 31], np.float32); c[hz + 10:] = np.array([16, 16, 19], np.float32)   # the Weir, and the plain under it
+    for xx in range(590, 700, 14):
+        c[hz + 2:hz + 8, xx:xx + 7] = np.array([190, 166, 138], np.float32)   # its arches
     rs, als = SHIP_SIDE
-    for sc, x, y, hz in ((0.15, 30, 14, 0.60), (0.15, 300, 40, 0.60), (0.15, 560, 10, 0.60), (0.15, 820, 44, 0.60), (0.15, 1080, 16, 0.60),
-                         (0.27, -120, 120, 0.42), (0.27, 330, 150, 0.42), (0.27, 800, 126, 0.42), (0.46, -260, 206, 0.22), (0.46, 520, 236, 0.20)):
-        paste(c, dusk(rs, als, haze=hz), als, x, y + (18 * sc / 0.46) * u, sc)
-    dark = np.array([0.15, 0.125, 0.11], np.float32)
-    for k, (idx, x, sc) in enumerate(((1, -30, 0.50), (3, 150, 0.46), (5, 330, 0.52), (8, 520, 0.47), (2, 700, 0.50), (9, 880, 0.46), (6, 1060, 0.52), (10, 1200, 0.48))):
-        rgb, al = ARMY[idx]; paste(c, rgb * dark, al, x, PH - 250 * sc / 0.5 + (k % 3) * 9, sc)
+    for sc, x, y, hzz in ((0.20, 520, 300, 0.50), (0.20, 960, 316, 0.50), (0.34, 250, 196, 0.36), (0.62, -150, -34, 0.16), (0.58, 640, -70, 0.18)):
+        paste(c, dusk(rs, als, haze=hzz, sky=(96, 98, 104)), als, x, y + (60 * sc / 0.6) * u, sc)   # the fleet, the nearest two huge: lower by the end
+    dark, rim = (13, 13, 16), (150, 106, 62)
+    tip = float(np.clip((u - 0.15) / 0.6, 0, 1)); tip = tip * tip * (3 - 2 * tip)
+    for k, (hx, hy, w, helm) in enumerate(((110, 392, 1.25, 1), (300, 418, 1.0, 0), (470, 380, 1.3, 1), (690, 426, 0.95, 2), (850, 396, 1.2, 1), (1040, 420, 1.0, 1), (1200, 388, 1.25, 0))):
+        hy = int(hy - 7 * tip); sh = hy + int(46 * w)
+        t = np.array([(hx - int(74 * w), sh), (hx + int(74 * w), sh), (hx + int(92 * w), PH), (hx - int(92 * w), PH)], np.int32)
+        cv2.fillPoly(c, [t], dark, cv2.LINE_AA); cv2.ellipse(c, (hx, hy), (int(30 * w), int(36 * w)), 0, 0, 360, dark, -1, cv2.LINE_AA)   # a back and a head
+        if helm == 1:
+            cv2.ellipse(c, (hx, hy - int(4 * w)), (int(40 * w), int(12 * w)), 0, 0, 360, dark, -1, cv2.LINE_AA)   # a helmet's brim
+        if helm == 2:
+            cv2.fillPoly(c, [np.array([(hx - int(34 * w), hy - int(20 * w)), (hx + int(34 * w), hy - int(20 * w)), (hx + int(50 * w), sh + 6), (hx - int(50 * w), sh + 6)], np.int32)], dark, cv2.LINE_AA)   # a hood
+        cv2.ellipse(c, (hx, hy), (int(30 * w), int(36 * w)), 0, 150, 250, rim, 2, cv2.LINE_AA)       # the dusk on the left of each head
+    for k, (sx_, lean) in enumerate(((205, -3), (395, 2), (585, -2), (770, 3), (950, -2), (1125, 2))):
+        top = int(sx_ + lean + 6 * np.sin(u * 3.1 + k)); cv2.line(c, (sx_, PH), (top, 0), dark, 4, cv2.LINE_AA)   # spears, upright, swaying a hand's breadth
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
