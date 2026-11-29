@@ -9,6 +9,9 @@ exist (the fleet comes down; the ports). Editing only. Not a cut of the film: th
         --shot4 ->  out/review/Q14_join_preview_shot4.mp4  the cleared fleet shot, the ports, then shot 4 (the gunners
                                                            at the port, take Q14C). Shot 3 is not made: this shows how
                                                            shot 4 sits after the ports, not the scene's final order
+        --four  ->  out/review/Q14_join_preview_four.mp4   the four shots that exist, in the scene's order: the fleet
+                                                           (cleared), the ports, the gunners (Q14C), the armies look up
+                                                           (Q14D). Shot 3 (the signalman) is still to be made
 
   picture   cut v31a from her silence (4:39.7) to its end, copied frame for frame; then take Q14B (154 frames) and take
             Q14A with its sky moved (130 frames). MAGI-2's takes are 25 frames a second: every frame is shown, at the
@@ -53,9 +56,11 @@ def main():
                   ('out/edits/Q14B_t1_clear.mp4', 'Q14_join_preview_clear.mp4')
     hall = frames('out/review/film_v31a.mp4', W, H, ss=T0)
     b = [fit(f) for f in frames(fleet, 2206, 946)]; a = [fit(f) for f in frames('out/edits/Q14A_t1_cloud.mp4', 2206, 946)]
-    c = [fit(f) for f in frames('out/takes/Q14C_t1.mp4', 2206, 946)] if '--shot4' in sys.argv else []
-    if c: name = 'Q14_join_preview_shot4.mp4'
-    seq = list(hall) + b + a + c; n = len(seq); tmp = P('out/edits/_q14_join_v.mp4'); wav = P('out/edits/_q14_join.wav'); out = P('out/review/' + name)
+    four = '--four' in sys.argv
+    c = [fit(f) for f in frames('out/takes/Q14C_t1.mp4', 2206, 946)] if ('--shot4' in sys.argv or four) else []
+    e = [fit(f) for f in frames('out/takes/Q14D_t1.mp4', 2206, 946)] if four else []
+    if c: name = 'Q14_join_preview_four.mp4' if four else 'Q14_join_preview_shot4.mp4'
+    seq = list(hall) + b + a + c + e; n = len(seq); tmp = P('out/edits/_q14_join_v.mp4'); wav = P('out/edits/_q14_join.wav'); out = P('out/review/' + name)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an',
                             '-c:v', 'libx264', '-crf', '15', '-preset', 'slow', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for f in seq:
@@ -63,7 +68,7 @@ def main():
     enc.stdin.close(); assert enc.wait() == 0
     N = int(n / FPS * SR); mix = np.zeros((N, 2), np.float32); nh = len(hall)
     x = sound('out/review/film_v31a.mp4', ss=T0); L = min(len(x), int(nh / FPS * SR)); mix[:L] += x[:L]
-    for path, at in (('out/takes/Q14B_t1.mp4', nh), ('out/takes/Q14A_t1.mp4', nh + len(b))) + ((('out/takes/Q14C_t1.mp4', nh + len(b) + len(a)),) if c else ()):
+    for path, at in (('out/takes/Q14B_t1.mp4', nh), ('out/takes/Q14A_t1.mp4', nh + len(b))) + ((('out/takes/Q14C_t1.mp4', nh + len(b) + len(a)),) if c else ()) + ((('out/takes/Q14D_t1.mp4', nh + len(b) + len(a) + len(c)),) if e else ()):
         t = sound(path, slow=True) * 10 ** (-6 / 20); i = int(at / FPS * SR); t = t[:N - i]; k = int(0.04 * SR); t[:k] *= np.linspace(0, 1, k)[:, None]; t[-k:] *= np.linspace(1, 0, k)[:, None]; mix[i:i + len(t)] += t
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', P('audio/score/THEME_demo1.mp3'), '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     th = tape(np.frombuffer(raw, np.float32).reshape(-1, 2), -1.0); i0 = int((nh / FPS - 1.4) * SR); m = th[int(86.0 * SR):int(86.0 * SR) + N - i0] * 10 ** (-12 / 20)
@@ -71,7 +76,7 @@ def main():
     sf.write(wav, np.clip(mix, -0.98, 0.98), SR, subtype='PCM_16')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
     os.remove(tmp); os.remove(wav)
-    print('wrote', os.path.relpath(out, HERE), n, 'frames,', round(n / FPS, 2), 's: the hall', nh, '· the fleet', len(b), '· the ports', len(a), '· the gunners', len(c), '| peak', round(float(np.abs(mix).max()), 3))
+    print('wrote', os.path.relpath(out, HERE), n, 'frames,', round(n / FPS, 2), 's: the hall', nh, '· the fleet', len(b), '· the ports', len(a), '· the gunners', len(c), '· the armies', len(e), '| peak', round(float(np.abs(mix).max()), 3))
 
 
 if __name__ == '__main__':
