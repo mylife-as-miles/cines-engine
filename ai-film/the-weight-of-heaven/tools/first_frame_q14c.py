@@ -98,8 +98,9 @@ def main():
     plain = cv2.GaussianBlur(out, (0, 0), 1.1)                                                    # distance softens
     hazed = plain * (1 - amount[..., None]) + HAZE * amount[..., None]
     strip = ((rows >= HORIZON) & (rows < WEIR_TOP + 4)).astype(np.float32) * np.ones((1, wd), np.float32)   # to just over the wall's top edge
-    strip = cv2.GaussianBlur(strip, (0, 0), sigmaX=0.01, sigmaY=2.0)[..., None]
-    far_land = out * 0.30 + (HAZE * 0.92) * 0.70                                                  # dark haze, not water
+    strip = cv2.GaussianBlur(strip, (0, 0), sigmaX=0.01, sigmaY=3.5)[..., None]                   # a land horizon in haze is soft; a sea's is ruled
+    lumps = cv2.resize(np.random.RandomState(8).rand(6, 40).astype(np.float32), (wd, h), interpolation=cv2.INTER_CUBIC)[..., None]
+    far_land = (out * 0.12 + (HAZE * 0.80) * 0.88) * (0.93 + 0.14 * lumps)                        # as dark as the plain under it, and uneven: ground, not water
     below = (rows >= WEIR_TOP).astype(np.float32)[..., None] * np.ones((1, wd, 1), np.float32)
     new = out * (1 - below) + hazed * below
     new = new * (1 - strip) + far_land * strip
@@ -107,7 +108,14 @@ def main():
     lum = new.mean(2, keepdims=True); pale = (lum > 105).astype(np.float32) * arch[..., None]
     dusk = lum * np.array([1.06, 0.99, 0.90], np.float32)                                         # the band's own pale warmth
     new = new * (1 - pale) + dusk * pale
+    # the haze and the softening took the film grain off the view; put back as much as the sky beside it has
+    fine = a.astype(np.float32) - cv2.GaussianBlur(a.astype(np.float32), (0, 0), 1.1)
+    sky_grain = float(fine[70:230, 200:1100].std())
+    noise = cv2.GaussianBlur(np.random.RandomState(14).normal(0, 1, (h, wd, 3)).astype(np.float32), (0, 0), 0.6)
+    lower = (rows >= HORIZON).astype(np.float32)[..., None] * np.ones((1, wd, 1), np.float32)
+    new = new + noise / noise.std() * sky_grain * lower
     out = out * (1 - soft) + new * soft
+    print('grain put back on the view: %.1f levels, the sky\'s own' % sky_grain)
 
     res = A.copy(); res[y0:y1, x0:x1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
     os.makedirs(P('refs/frames'), exist_ok=True)
@@ -117,17 +125,6 @@ def main():
     print('changed pixels lie in x %d-%d, y %d-%d of 3120 x 1328; everything else is the still' % (xs.min(), xs.max(), ys.min(), ys.max()))
     np.save(P('out/refs/Q14C_view_matte.npy'), view)
     print('wrote refs/frames/Q14C_first_mended.jpg')
-
-    # a second version, for the author to choose between: the same picture with the deck, the gun and the gunners taken
-    # down about two thirds of a stop, sparing what the dusk lights directly. The plan has the deck five stops under the
-    # view; the still came back about four under
-    full = np.zeros(res.shape[:2], np.float32); full[y0:y1, x0:x1] = view
-    inside = (1 - cv2.GaussianBlur(full, (0, 0), 1.5))[..., None]
-    M = res.astype(np.float32); L = M.mean(2, keepdims=True)
-    gain = 0.62 + 0.38 * np.clip((L - 150) / 70, 0, 1)
-    dark = M * (1 - inside) + M * gain * inside
-    Image.fromarray(np.clip(dark + 0.5, 0, 255).astype(np.uint8)).save(P('refs/frames/Q14C_first_mended_dark.jpg'), quality=96)
-    print('wrote refs/frames/Q14C_first_mended_dark.jpg')
 
 
 if __name__ == '__main__':
