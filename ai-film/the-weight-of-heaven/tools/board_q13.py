@@ -24,11 +24,11 @@ def load(name):
 b12 = load('board_q12')
 b11, W, H, still, thirds, dash, note, arrow = b12.b11, b12.W, b12.H, b12.still, b12.thirds, b12.dash, b12.note, b12.arrow
 GOLD, INK, PAPER, BOLD, REG = b12.GOLD, b12.INK, b12.PAPER, b12.BOLD, b12.REG
-S_CLOSE, K_CLOSE, SHARD, TRUCE, FLOOR = 'refs/frames/Q12_setup_serath.jpg', 'refs/frames/Q12_setup_karst.jpg', 'refs/frames/Q11_setup_shard.jpg', 'refs/PROP_P08_the-truce.jpg', 'refs/crops/Q13_hall_floor.jpg'
+S_CLOSE, K_CLOSE, SHARD, TRUCE, FLOOR = 'refs/frames/Q12_setup_serath.jpg', 'refs/frames/Q12_setup_karst.jpg', 'refs/frames/Q11_setup_shard.jpg', 'refs/crops/Q13_truce_seals.jpg', 'refs/crops/Q13_hall_floor.jpg'
 REFS_A = [('refs/CHAR_C02_karst.jpg', '@Image 1 · KARST', 'Approved sheet'),
           (K_CLOSE, '@Image 2 · his shot', 'A frame of Q11 take 1: the view of shots 1 and 3'),
-          (TRUCE, '@Image 3 · the new sheet', 'Approved prop sheet: grey seals and one empty place'),
-          (FLOOR, '@Image 4 · the floor', 'A piece of the approved hall: under the sheet in shot 2')]
+          (TRUCE, '@Image 3 · the new sheet', 'One view cut from its approved prop sheet: the framing of shot 2'),
+          (FLOOR, '@Image 4 · the floor', 'A piece of the approved hall: the paving under the sheet')]
 REFS_B = [('refs/CHAR_C01_serath.jpg', '@Image 1 · SERATH', 'Approved sheet'),
           ('refs/CHAR_C02_karst.jpg', '@Image 2 · KARST', 'Approved sheet'),
           (S_CLOSE, '@Image 3 · her close shot', 'A frame of Q11 take 1: the view of shots 1 and 3'),
@@ -37,11 +37,10 @@ REFS_C = [(SHARD, '@Image 1 · first frame', 'A frame of Q10 take 2: the shard o
 
 
 def new_sheet():
-    """the one frame the film has not returned, sketched from its approved prop sheet: the end of the row of seals and the empty place"""
-    pr = Image.open(P(TRUCE)).convert('RGB'); w, h = pr.size
-    c = pr.crop((int(0.27 * w), int(0.325 * h), int(0.60 * w), int(0.585 * h))).resize((W, H), Image.LANCZOS).point(lambda v: int(v * 0.78))   # the frame never shows the whole row
+    """the one frame the film has not returned: the view cut from the approved prop sheet, which the take is given as the shot's framing"""
+    c = Image.open(P(TRUCE)).convert('RGB').resize((W, H), Image.LANCZOS).point(lambda v: int(v * 0.80))
     d = ImageDraw.Draw(c); dash(d, (W / 2, 0), (W / 2, H))
-    note(d, (36, 22), 'sketch: a piece of its approved prop sheet. In the take it lies on the hall\'s floor, by the lamp')
+    note(d, (36, 22), 'the reference itself: one view of its approved prop sheet. In the take the grey is the hall\'s paving')
     return c
 
 
@@ -49,7 +48,7 @@ def sheet(cells, path):
     f1 = ImageFont.truetype(BOLD, 20); f2 = ImageFont.truetype(REG, 17); f0 = ImageFont.truetype(BOLD, 24)
     pad, cap, gap, hd = 16, 134, 14, 86; cols = 3; rows = (len(cells) + cols - 1) // cols
     S = Image.new('RGB', (pad * 2 + W * cols + gap * (cols - 1), hd + rows * (H + cap) + pad), INK); d = ImageDraw.Draw(S)
-    d.text((pad, 14), 'THE WEIGHT OF HEAVEN  ·  Q13  ·  the hall: the truce  ·  storyboard  ·  three takes: 20 s, 13 s and 5 s', fill=GOLD, font=f0)
+    d.text((pad, 14), 'THE WEIGHT OF HEAVEN  ·  Q13  ·  the hall: the truce  ·  storyboard  ·  three takes: 5 s, 20 s and 14 s', fill=GOLD, font=f0)
     d.text((pad, 48), 'It follows "We would have you come down." and ends the hall. Every line is spoken on camera. Dashed lines: the composition of each shot.', fill=PAPER, font=f2)
     for k, (im, title, text) in enumerate(cells):
         x = pad + (k % cols) * (W + gap); y = hd + (k // cols) * (H + cap)
@@ -75,18 +74,18 @@ def main():
     cells = [
         (a1, 'TAKE A · SHOT 1 · 0–9.2 s · Karst, on the left third',
          'He has laid one new sheet before her. "A truce." A breath. "No hand raised against anyone who comes down unarmed, until the harvest is in."'),
-        (new_sheet(), 'TAKE A · SHOT 2 · 9.2–12.8 s · the new sheet: an insert, low across the paper',
+        (new_sheet(), 'TAKE A · SHOT 2 · 9.2–12.4 s · the new sheet: an insert, close across the paper',
          'The end of the row of grey seals, and the one empty place. No hand, no words: she is counting. It answers the red seal she pressed at 0:28, framed the same way.'),
-        (a3, 'TAKE A · SHOT 3 · 12.8–20 s · Karst',
+        (a3, 'TAKE A · SHOT 3 · 12.4–20 s · Karst',
          '"Ten." A breath. "The eleventh is in the courtyard, handing out spears." Then he is still.'),
-        (b1, 'TAKE B · SHOT 1 · 0–5.1 s · Serath, right of centre',
-         'Low and level: "Give me time." A breath. "I will put it to the Council" and the cut takes the rest.'),
-        (b2, 'TAKE B · SHOT 2 · 5.1–10.6 s · Karst',
-         'Almost at once, without heat: "We gave you time once." A breath. Quieter: "You are still spending it."'),
-        (b3, 'TAKE B · SHOT 3 · 10.6–13 s · Serath',
+        (b1, 'TAKE B · SHOT 1 · 0–6 s · Serath, right of centre',
+         'Low and level: "Give me time." A breath. "I will put it to the Council."'),
+        (b2, 'TAKE B · SHOT 2 · 6–11.4 s · Karst',
+         'Without heat: "We gave you time once." A breath. More quietly: "You are still spending it." In the cut his answer can be brought closer on her last word.'),
+        (b3, 'TAKE B · SHOT 3 · 11.4–14 s · Serath',
          'She says nothing.'),
-        (c1, 'TAKE C · one shot, 5 s · no words · the gloved hand',
-         'The hall\'s last picture. Her glove is back on: the hand that lay bare on the shard now closes on it and carries it out of the frame. The sheet and the lamp are left. Bought alone: a hand taking a thing away is new.'),
+        (c1, 'TAKE C, FIRST · one shot, 5 s · no words · the gloved hand',
+         'The hall\'s last picture. Her glove is back on: the hand that lay bare on the shard now closes on it and carries it out of the frame. Bought alone and first: a hand taking a thing away is new, and how it comes back decides how long take B\'s last shot should be.'),
     ]
     sheet(cells, P('design/boards/Q13_board.jpg'))
     b11.refs_sheet(REFS_A, 'design/boards/Q13A_refs.jpg'); b11.refs_sheet(REFS_B, 'design/boards/Q13B_refs.jpg'); b11.refs_sheet(REFS_C, 'design/boards/Q13C_refs.jpg')
