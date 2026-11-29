@@ -128,6 +128,11 @@ CLIPS = {
 RENDERS = "out/gpu_pkg2_results/mp4"
 for _r in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "B1", "B2", "B3", "B4", "B5a", "B5b", "B5b_rev", "B6", "B7"):
     CLIPS["R-" + _r] = (f"{RENDERS}/{_r}.mp4", None)
+# v3.5: package 3 (option B), real Cycles camera moves on 17 plate shots, each with a 6-frame handle at both ends
+# (src 0.25 is the shot's first frame), graded A at encode: clips R-3-<shot id>
+RENDERS3 = "out/gpu_pkg3_results/mp4"
+for _p in sorted((ROOT / RENDERS3).glob("*.mp4")) if (ROOT / RENDERS3).exists() else []:
+    CLIPS["R-3-" + _p.stem] = (f"{RENDERS3}/{_p.name}", None)
 ASR_FIX = {"don": "Dawn", "don.": "Dawn."}      # the C-SPAN transcript's speech recogniser spells Dawn "Don"
 PHOTOS = "archive/media/photos"
 

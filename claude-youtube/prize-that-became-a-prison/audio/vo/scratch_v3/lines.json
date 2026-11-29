@@ -979,5 +979,17 @@
   "speed": 0.81,
   "voice": "am_michael",
   "phonemes": "ˌæt ðə sˈAm hˈɪɹɪŋ sˈæt ənˈʌðəɹ fˈɑðəɹ. hˌɪz sˈʌn, nˈɛlsᵊn wˈɛlz ʤˈunjəɹ, hæz bɪn ɪn ɐ ʧˌInˈiz pɹˈɪzᵊn fɔɹ mˈɔɹ ðən twˈɛlv jˈɪɹz."
+ },
+ {
+  "chapter": "09",
+  "index": 12,
+  "text": "At the same hearing sat another father.",
+  "file": "09_12.wav",
+  "duration": 2.781,
+  "pause_after": 0.35,
+  "words": 7,
+  "speed": 0.81,
+  "voice": "am_michael",
+  "phonemes": "ˌæt ðə sˈAm hˈɪɹɪŋ sˈæt ənˈʌðəɹ fˈɑðəɹ."
  }
 ]

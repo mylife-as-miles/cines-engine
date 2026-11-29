@@ -137,6 +137,9 @@ class Clock:
         return t
 
 
+V35 = {}           # cut["sound"]["v35"]: the v3.5 bed rules (set in main)
+
+
 def room_of(shot):
     if "room" in shot:                                     # the cut plan's own choice (None: no room, the score or the tick alone)
         return (shot["room"] or None), "set"
@@ -145,10 +148,17 @@ def room_of(shot):
     if k == "plate":
         return ROOM.get(src["stage"]), src["stage"]
     if k == "photo":
+        if V35.get("photo_room"):                          # v3.5: a quiet room under the family's photographs
+            return V35["photo_room"], "photo"
         return None, "photo"
     if k == "clip":
         if src["clip"] == "IN-14" and src["src_in"] > 95 and src["src_in"] < 106:
             return "amb_hearing_room", "hearing_room"     # NBC's frame of the 2024 hearing, muted: the hearing's room
+        if src["clip"] in V35.get("render_stage", {}):      # v3.5: a GPU render takes the room of its stage
+            st = V35["render_stage"][src["clip"]]
+            return ROOM.get(st, "amb_void_air"), st
+        if V35.get("clip_rooms"):                          # v3.5: the room it was recorded in, so a hold after it is no hole
+            return V35["clip_rooms"].get(src["clip"], V35.get("clip_room_default")), "clip"
         return None, "clip"                                # a real clip in sync: its own room is in the voice
     if k == "ground":
         return "amb_void_air", "ground"
@@ -177,6 +187,7 @@ def main():
         REP = OUT.replace(".wav", ".json")
     edl, cut = json.load(open(EDL)), json.load(open(CUT))
     snd = cut.get("sound", {})
+    V35.clear(); V35.update(snd.get("v35", {}))
     N = int(round(edl["total_frames"] / edl["fps"] * SR))
     clk = Clock(edl)
     rep = {"placements": [], "warnings": []}
@@ -337,12 +348,26 @@ def main():
         g[b_ - lo:] = np.linspace(0, 1, hi - b_)
         score[lo:hi] *= g[:, None]
         fx[lo:hi] *= g
-        if sil == "digital":
+        if sil == "digital" and not V35.get("no_digital"):
             beds[lo:hi] *= g
             voice_n[lo:hi] *= g   # nothing speaks in a hold; this only guards a line's tail
         else:
             beds[lo:hi] *= 0.5 + 0.5 * g
         rep["placements"].append({"silence": v["id"], "kind": sil, "from": round(v["start"], 3), "to": round(v["end"], 3)})
+    if V35.get("card_boost_db"):            # v3.5: the score carries each chapter card instead of sitting at its bed level
+        k = db2(V35["card_boost_db"]) - 1.0
+        for v in edl["voice"]:
+            if not re.match(r"^\d\d\.h00$", v["id"]):
+                continue
+            a_, b_ = int(v["start"] * SR), min(N, int(v["end"] * SR))
+            r = int(0.5 * SR)
+            lo, hi = max(0, a_ - r), min(N, b_ + r)
+            g = np.zeros(hi - lo, np.float32)
+            g[a_ - lo:b_ - lo] = 1.0
+            g[:a_ - lo] = np.linspace(0, 1, a_ - lo)
+            g[b_ - lo:] = np.linspace(1, 0, hi - b_)
+            score[lo:hi] *= (1.0 + k * g)[:, None]
+            rep["placements"].append({"card_boost": v["id"], "db": V35["card_boost_db"]})
 
     # 7. sum, master (in place, the stems freed as they are summed: the machine is shared)
     if a.stems:                              # the narration alone, and everything else (pre-master, gained below)
