@@ -198,7 +198,7 @@ for s in ch["shots"]:
         shots.append({**s, "at": "09.Q+8.7", "src": 2.7, "card": True})       # M1 is 8.8 s
         shots.append(ntd("09-11b", "09.Q+14.8", "09.Q", W, W1, "'And when I tell her that, she becomes angry'"))
     elif sid == "09-11":
-        shots.append({**s, "at": "09.Q+17.9", "card": True})
+        shots.append({**s, "at": "09.Q+17.55", "card": True})   # 09-11b ends before NTD's damaged group at 216.63 s
     else:
         shots.append(s)
 ch["shots"] = shots
