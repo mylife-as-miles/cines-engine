@@ -63,6 +63,9 @@ def log(msg):
     print(f"M3 {msg}", flush=True)
 
 
+DONE = {"saved": False}
+
+
 class CaptureDone(BaseException):
     """Raised from the intercepted render operator once the scene is saved (BaseException: no stage hook's
     `except Exception` swallows it; their `finally` blocks run after the file is written)."""
@@ -464,6 +467,7 @@ def externalize_images(blend_path):
     os.makedirs(TEX, exist_ok=True)
     rel = os.path.relpath(TEX, os.path.dirname(blend_path))
     n = new = nbytes = 0
+    names = set()
     for img in list(bpy.data.images):
         if img.name in ("Render Result", "Viewer Node") or img.users == 0:
             continue
@@ -476,6 +480,7 @@ def externalize_images(blend_path):
                 data = open(fp, "rb").read()
             elif fp.startswith(TEX + os.sep):
                 img.filepath = "//" + os.path.join(rel, os.path.basename(fp))
+                names.add(os.path.basename(fp))
                 n += 1
                 continue
             else:
@@ -496,8 +501,9 @@ def externalize_images(blend_path):
             img.unpack(method="REMOVE")
         img.source = "FILE"
         img.filepath = "//" + os.path.join(rel, name)
+        names.add(name)
         n += 1
-    return n, new, nbytes
+    return n, new, nbytes, sorted(names)
 
 
 # ---------------------------------------------------------------------------------------------- the capture
@@ -554,7 +560,7 @@ def finish(mod, stage, camera, shots, spec, out_blend, t0):
                               for s in shots})
     bpy.data.orphans_purge(do_recursive=True)
     os.makedirs(os.path.dirname(out_blend), exist_ok=True)
-    n_img, n_new, b_new = externalize_images(out_blend)
+    n_img, n_new, b_new, tex_names = externalize_images(out_blend)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=out_blend, compress=True, relative_remap=False)
     missing = [i.name for i in bpy.data.images if i.users and i.source == "FILE"
@@ -567,7 +573,8 @@ def finish(mod, stage, camera, shots, spec, out_blend, t0):
         json.dump(dict(stage=stage, camera=camera, blend=os.path.relpath(out_blend, PKG), blend_mb=round(size / 1e6, 2),
                        captured=captured, spec={k: (list(v) if isinstance(v, tuple) else v) for k, v in spec.items()
                                                 if isinstance(v, (int, float, str, tuple, list, bool))},
-                       shots=recs, built=time.strftime("%Y-%m-%d %H:%M:%S")), f, indent=1)
+                       shots=recs, textures=tex_names, built=time.strftime("%Y-%m-%d %H:%M:%S")), f, indent=1)
+    DONE["saved"] = True
 
 
 def main():
@@ -619,6 +626,13 @@ def main():
     except CaptureDone:
         log(f"{stage}/{camera} done in {time.time() - t0:.0f} s")
         return
+    except BaseException as e:
+        # the stage hook's own `finally` restores what it changed for the render, and can trip over an object this
+        # script deleted after saving: once the file is saved that is harmless
+        if DONE["saved"]:
+            log(f"{stage}/{camera} done in {time.time() - t0:.0f} s (the stage hook's clean-up after the save: {e!r})")
+            return
+        raise
     finally:
         bpy.ops.render = real_ops_render
     raise SystemExit(f"{stage}/{camera}: the stage's render path never reached bpy.ops.render.render")
