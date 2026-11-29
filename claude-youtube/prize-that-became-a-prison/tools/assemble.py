@@ -1599,18 +1599,24 @@ def join_cmd(args):
     if missing:
         raise SystemExit(f"shots not rendered or out of date: {missing}")
     v1 = VERSION == "animatic_v1"
-    lst = FILM_DIR / ("concat.txt" if v1 else f"concat_{VERSION}.txt")
+    review = getattr(args, "cmd", "") == "review"
+    # scratch files named by the film, so two cuts of one version (v3.3, v3.4) can never share them
+    lst = FILM_DIR / ("concat.txt" if v1 else f"concat_{FILM.stem}.txt")
     lst.write_text("".join(f"file '{SHOTS / (e['id'] + '.mp4')}'\n" for e in edl["shots"]))
-    tmp = FILM_DIR / f"{VERSION}.tmp.mp4"
+    tmp = FILM_DIR / (f"{VERSION}.tmp.mp4" if v1 else f"{FILM.stem}{'_review' if review else ''}.tmp.mp4")
     crf, mx = ("18", "14M") if v1 else ("19", "9M")
+    # `review`: the 720p copy the author watches, straight from the shots (a fast encode; the master comes from `join`)
+    vf, preset = ("setsar=1,scale=1280:720:flags=lanczos,format=yuv420p", "veryfast") if review else ("setsar=1,format=yuv420p", "fast")
+    if review:
+        crf, mx = "21", "5M"
     # v3: the mix (audio/tools/mix_v3.py) goes in during the same encode when it exists, so the film is written once
     mix = None if v1 else ROOT / json.load(open(CUT))["paths"]["mix"]
-    aud = (["-i", mix, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "256k", "-ar", "48000"] if mix and mix.exists() else ["-an"])
-    thr = [] if v1 else ["-threads", "2"]
+    aud = (["-i", mix, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k" if review else "256k", "-ar", "48000"] if mix and mix.exists() else ["-an"])
+    thr = [] if v1 else ["-threads", "4" if review else "2"]
     # a join of BT.709 shots (every one rendered at this RENDER_VERSION): the YUV passes through untouched
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *aud[:2], "-vf", "setsar=1,format=yuv420p", *aud[2:],
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *aud[:2], "-vf", vf, *aud[2:],
          "-r", str(FPS), "-frames:v", str(edl["total_frames"]), "-c:v", "libx264", "-profile:v", "high", "-crf", crf, "-maxrate", mx,
-         "-bufsize", "28M", "-preset", "fast", "-pix_fmt", "yuv420p", *thr, "-colorspace", "bt709", "-color_primaries", "bt709",
+         "-bufsize", "28M", "-preset", preset, "-pix_fmt", "yuv420p", *thr, "-colorspace", "bt709", "-color_primaries", "bt709",
          "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", tmp])
     got = probe_frames(tmp)
     if got != edl["total_frames"]:
@@ -1621,6 +1627,11 @@ def join_cmd(args):
     if changed:
         tmp.unlink(missing_ok=True)
         raise SystemExit(f"shots changed while joining (another render writing to {SHOTS}?): {changed}")
+    if review:
+        out = FILM.with_name(FILM.stem + "_review_720p.mp4")
+        tmp.rename(out)
+        print(f"wrote {out}: {got} frames, {tc(got / FPS)}, 720p" + (", with the mix" if mix and mix.exists() else ", no sound"))
+        return
     if v1:
         tmp.rename(FILM)
         print(f"wrote {FILM}: {got} frames, {tc(got / FPS)}")
@@ -1718,7 +1729,7 @@ def sheets_cmd(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["time", "render", "join", "mux", "sheets", "all", "_shot"])
+    ap.add_argument("cmd", choices=["time", "render", "join", "review", "mux", "sheets", "all", "_shot"])
     ap.add_argument("id", nargs="?")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--only")
@@ -1733,7 +1744,7 @@ def main():
         time_cmd(a)
     if a.cmd in ("render", "all"):
         render_cmd(a)
-    if a.cmd in ("join", "all"):
+    if a.cmd in ("join", "review", "all"):
         join_cmd(a)
     if a.cmd == "mux":
         mux_cmd(a)
