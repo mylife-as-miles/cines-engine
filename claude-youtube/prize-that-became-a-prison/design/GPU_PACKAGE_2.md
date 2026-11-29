@@ -1,6 +1,6 @@
 # GPU package 2: real camera moves and animated beats (29 Nov 2026)
 
-Status: **built, previewed and dry-run here; waiting for the author's go.** No GPU has been rented for it.
+Status: **rendered, 29 Nov 2026.** The author approved all 16 shots with a 315-credit ceiling. The run spent **257.52 credits**. All 16 shots are in `out/gpu_pkg2_results/mp4/` (1080p, BT.709, grade A, CRF 14) and each has been checked. See "Run report" at the end.
 
 Two tars unpack into one folder, `gpu_pkg2/`, and render in one run on one RTX PRO 6000 (98 credits per GPU-hour, two Cycles processes per card):
 
@@ -105,3 +105,36 @@ The previews are every third frame at 640x360 and 8-12 samples, so the moves loo
   | 08-17 | 11.2 s | M6, 10 s |
 
   The edit takes up the difference with a straight cut to another angle, inside the existing rules. The moves are not stretched.
+
+## Run report (29 Nov 2026)
+
+**Spend: 257.52 credits, against the 315 ceiling.** The film's GPU total is now 377.93 (120.41 before this run).
+
+| Box | When (UTC) | Credits | How it ended |
+| --- | --- | --- | --- |
+| e69f7106 | 06:16-06:38 | 35.60 | `runtime_failed`, with no cause in the platform log. Its frames survived on /workspace. |
+| 55d070ef | 09:23-11:39 | 221.92 | Stopped by me after all 16 shots were uploaded. |
+| Five start attempts | 02:28-09:07 | 0 | No RTX PRO 6000 was free, so each start failed. |
+
+**What went wrong, and what to do next time:**
+
+- **The first box crashed.** Its frame times rose from 5.4 to 6.9 s per worker just before it died, and the resumed box rendered the same shot at 3.4 s. A local test of 25 M6 frames held steady at about 670 MB. The memory log on the second box peaked at 4.2 GB per Blender process, with ample RAM. So the crash was on the platform's side, not in the scenes.
+- **`run_gpu.sh` exited at 09:42.** It is likely `set -e` with pipefail in `encode_ready`, where `ls -t | head` can take a SIGPIPE. The render workers kept going, but nothing was encoded or uploaded until `finisher.sh` replaced the loop at 11:00. Fix before reusing it: drop `pipefail`, or take the newest frame without a pipe.
+- **Upload links expired early.** Higgsfield's presigned upload links say 24 h, but their temporary credentials expired after one to two hours, and the lifetime varies from link to link. Issue links in small batches just before each upload. Never pre-issue them at package time.
+
+**Measured GPU seconds per frame** (two workers on one RTX PRO 6000), against the estimate:
+
+| Shot | M5 | M6 | M2 | B7 | B4 | B1 | M4 | M7 | M8 | B5a | B5b | B2 | M1 | B3 | B6 | M3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Measured | 1.57 | 3.37 | 4.46 | 3.42 | 8.24 | 2.66 | 1.33 | 2.98 | 1.27 | 2.84 | 3.00 | 2.77 | 6.10 | 8.45 | 4.02 | 2.70 |
+| Estimated | 1.6 | 4.6 | 4.7 | 5.8 | 8.9 | 2.5 | 1.2 | 2.3 | 1.1 | 3.3 | 3.6 | 2.8 | 7.7 | 7.8 | 3.5 | 3.5 |
+
+**Checks on every MP4** (`scratchpad check_clip.py`):
+
+- **Camera steps:** even from frame to frame. The largest change in camera step on any camera move is 0.40 px at 480 px wide.
+- **Flicker:** none.
+- **Intended spikes:** the brightness jump in B5b is the curtain strips parting. The step at B2's end is the camera turning to the counter.
+- **B7:** the door slam settles with no ghost of the open door.
+- **M5:** the letter's handwriting stays illegible.
+
+**Next:** cut the clips into the animatic in place of the 2.5D plate moves listed per shot above, and measure the film again.
