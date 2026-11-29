@@ -106,6 +106,11 @@ CLIPS = {
     "IN-15": ("archive/media/nbc2026_tim.mp4", "archive/media_nbc2026_tim_transcript.json"),
     "IN-16": ("archive/media/reuters2026_families.mp4", "archive/media_reuters2026_transcript.json"),
 }
+# v3.2: the GPU renders of package 2 (design/GPU_PACKAGE_2.md), played as clips: real 3D camera moves (M) and animated
+# beats (B), already graded (grade A, its grain, BT.709), so they take grade "none". They count as 3D, never as real media.
+RENDERS = "out/gpu_pkg2_results/mp4"
+for _r in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "B1", "B2", "B3", "B4", "B5a", "B5b", "B5b_rev", "B6", "B7"):
+    CLIPS["R-" + _r] = (f"{RENDERS}/{_r}.mp4", None)
 ASR_FIX = {"don": "Dawn", "don.": "Dawn."}      # the C-SPAN transcript's speech recogniser spells Dawn "Don"
 PHOTOS = "archive/media/photos"
 
@@ -792,6 +797,8 @@ def category(src):
     k = src["kind"]
     if k == "plate":
         return "3d"
+    if k == "clip" and src["clip"].startswith("R-"):
+        return "3d"
     if k in ("clip", "photo"):
         return "real"
     if k == "ground":
@@ -959,6 +966,8 @@ def write_md_v3(edl, cut):
                   else f"push {src['push'].split(' (')[0]}")
             return (f"`{src['stage']}` `{src['camera']}`, {mv}"
                     + (f", framed {min(src['zoom']):.2f}x" if min(src["zoom"]) > 1.12 else ""))
+        if k == "clip" and src["clip"].startswith("R-"):
+            return f"GPU render `{src['clip'][2:]}` from {src['src_in']:.2f} s, crop {src['crop'][2]} px wide"
         if k == "clip":
             what = {"IN-1": "CECC 2026 official feed", "IN-13": "C-SPAN 2026", "IN-14": "NBC 5 Chicago 2024", "IN-15": "NBC 5 Chicago 2026",
                     "IN-16": "Reuters 2026"}[src["clip"]]
@@ -1633,7 +1642,8 @@ def sheets_cmd(args):
     cap = cv2.VideoCapture(str(FILM))
     grabs, lum, prev, frozen, run_len, red = {}, [], None, [], 0, []
     red_ok = {s["id"] for s in edl["shots"] if s["source"]["kind"] == "piece" and s["source"]["name"] in ("flash", "trace", "cutaway", "split", "split_r7", "montage")}
-    real = {s["id"] for s in edl["shots"] if s["source"]["kind"] in ("clip", "photo", "screen")}   # real media: its own reds
+    real = {s["id"] for s in edl["shots"] if s["source"]["kind"] in ("clip", "photo", "screen")
+            and not str(s["source"].get("clip") or "").startswith("R-")}   # real media: its own reds (the renders are ours)
     red_ok |= real
     i = 0
     while True:
