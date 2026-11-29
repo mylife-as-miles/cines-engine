@@ -16,7 +16,7 @@ The environment must feel physically real, inhabited, spatially coherent, and su
 
 @Image 2 — the flagship of the fleet, seen from its side, its bow to the left: a long white planked hull; on its deck one long white hall with a row of pointed windows and a grey slate roof; one tall thin white spire at the middle of the hall, a long white pennant flying from it; a small house of glass and brass at the bow; two thin bare masts. Use it for the design of the far ship. In the new picture this ship is far off and small, in the air, and the grey backdrop is not there.
 
-@Image 3 — the view from this ship, from a frame of this film: heavy grey storm cloud; one pale warm band of light on the horizon; under it the plain far below, dark rock under slate haze, with one long dark wall across it and a row of small arches in the wall. Use it for the sky, the band, the plain and the wall, and for the colour of the light.
+@Image 3 — the sky of this scene: heavy grey storm cloud and one pale warm band of light on the horizon; under it the plain as the film has shown it from the air: black rock, small stacks of broken columns, pale mist. Not its grey daylight. Use it for the sky, the band and the colour of the light, and for what the plain far below is made of.
 
 ---
 
@@ -57,17 +57,17 @@ The two men stand at the ship's side: a bulwark of white-painted oak, chest high
 From the left of the frame to the right:
 
 - the left fifth of the frame, from its top to its bottom: the officer, nearest the lens, cut off by the left edge of the frame. We see the back of his head with cropped grey hair, the standing collar of his white wool coat and his right shoulder. He is so near the lens that he is soft, out of focus, and he is a dark shape
-- to the right of him and a pace farther from the lens: the sailor, seen from behind and a little from his right side, from the waist up. His head is a little left of the middle of the frame and a quarter of the frame's height tall. We see the back of his soft flat cap, short black hair under it, his right ear, and the line of his brown cheek and jaw; his canvas jacket's collar, his shoulders, his back. He looks out toward the far ship
-- on the bulwark's flat top, right of his body, in the middle of the frame: a writing slate, a small chalkboard of dark grey stone in a thin white wooden frame, as tall as his head and neck. It stands on its long edge, leaning back a little, its face toward us. The fingers of his left hand lie over its top edge. Its top stands well above the horizon
+- to the right of him and a pace farther from the lens: the sailor, seen from behind and a little from his right side, from the waist up. His head is a third of the way across the frame and a quarter of the frame's height tall. We see the back of his soft flat cap, short black hair under it, his right ear, and the line of his brown cheek and jaw; his canvas jacket's collar, his shoulders, his back. He looks out toward the far ship
+- on the bulwark's flat top, right of his body, just right of the middle of the frame, its left edge clear of his right arm: a slate, a small chalkboard of dark grey stone in a thin white wooden frame, as tall as his head and neck. It stands on its long edge, leaning back a little, its face toward us. The fingers of his left hand hold its left edge. Its top stands well above the horizon
 - on the slate's upper half: two rows of chalk strokes, short dashes and long dashes side by side, level. The lower half of the slate is clean
 - his right elbow is bent out to the right of his body, his forearm level; his right hand holds a short stick of white chalk, its tip on the slate at the left end of the empty lower half
 - to the right of the slate: clear sky, a slate's width wide, between the slate and the far ship's bow
-- then the flagship of @Image 2, far off and small, hanging level in the air, seen from its side, its bow to the left. Its whole length is one seventh of the frame's width: it is smaller than the sailor's head and shoulders together. Its keel is above the horizon. It is unlit: every window dark
+- then the flagship of @Image 2, far off and small, hanging level in the air, seen from its side, its bow to the left. Its whole length is one seventh of the frame's width: it is smaller than the sailor's head and shoulders together. Its keel is above the horizon. Every window is dark, and its glass house is dark
 
 From the bottom of the frame to the top, behind the two men:
 
 - from the bottom of the frame to a little more than a third of the way up: the bulwark, white-painted oak planks, weathered, with a flat wooden rail along its top
-- between the bulwark's top and the horizon, a narrow strip: the plain far below, as @Image 3 has it: dark rock under slate haze, one thin dark wall with a row of small arches far off on it
+- between the bulwark's top and the horizon, a narrow strip: the plain far below, as @Image 3 has it: dark rock under slate haze; small dark stacks of broken rock stand on it, pale mist between them; one thin dark wall with a row of small arches far off on it
 - a little below the middle of the frame: the horizon, with one level band of pale warm light lying on it, brightest at the left, behind the two men
 - above the band, to the top of the frame: heavy grey storm cloud
 
@@ -290,8 +290,8 @@ No floating props.
 The final environment must establish a stable reference for:
 
 - the two men from behind and what they wear, as @Image 1
-- the far flagship's design, as @Image 2: level, its bow to the left, unlit
-- the sky, the band, the plain and its wall, and the light, as @Image 3
+- the far flagship's design, as @Image 2: level, its bow to the left, its windows dark
+- the sky, the band, the plain and the light, as @Image 3
 - the slate standing on the bulwark, its two rows of chalk strokes, the chalk at the start of a third
 - the camera: close behind the two men at shoulder height, the horizon level
 
@@ -306,7 +306,7 @@ Avoid:
 - a face turned to the camera, anyone looking at the camera
 - a third person
 - letters, numbers, words or readable writing on the slate or anywhere
-- a lamp, a lantern, a torch, a fire, a lit window
+- a lamp, a torch, a fire
 - sails, masts with sails, wings, balloons, propellers, engines
 - water, sea, waves, a shoreline
 - green hills, trees, a town

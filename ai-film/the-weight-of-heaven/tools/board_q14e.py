@@ -11,9 +11,12 @@
                                                 drawn as a whole man
             refs/crops/Q14_flagship_side.jpg    the flagship from its side, bow to the left (SHIP_V01, its side view; the
                                                 sheet's printed label, which falls in the crop's corner, is greyed over)
-            refs/crops/Q14_view.jpg             the view from the ship in this scene: the strip of the next shot's first
-                                                frame (refs/frames/Q14C_first_mended.jpg) that holds the storm cloud, the
-                                                pale band, the far land, the Weir and the top of the plain, and no ship
+            refs/crops/Q14_view.jpg             the view from the ship, in two parts, one above the other: the sky of the
+                                                next shot's first frame (refs/frames/Q14C_first_mended.jpg: storm cloud
+                                                and the pale band, nothing under the horizon), and under it the film's
+                                                own plain from the air (refs/candidates/E05A_t2a.jpg: black rock, stacks
+                                                of broken columns, mist). The strip of the next shot's frame under its
+                                                horizon was tried first and read as a dark sea with a causeway
             design/boards/Q14E_refs.jpg         the three references in the order they are attached
             design/boards/Q14E_board.jpg        the shot at its first, middle and last moments (the animatic's sketch)
 """
@@ -34,10 +37,11 @@ JACKET = (1250, 340, 1620, 560)                    # the same man's jacket: its 
 COAT = (1150, 238, 1640, 520)                      # of CHAR_C07 (2752 x 1536): the rear view, its collar and shoulders
 SIDE = (40, 872, 1560, 1460)                       # of SHIP_V01 (2752 x 1536): the side view
 LABEL = (0, 0, 366, 84)                             # the sheet's label in that crop's corner
-VIEW = (1010, 172, 1990, 520)                      # of the gunners' first frame (3120 x 1328): cloud, band, far land, the Weir, the top of the plain; no ship
+SKY = (1010, 172, 1990, 400)                       # of the gunners' first frame (3120 x 1328): storm cloud and the pale band, down to the horizon
+PLAIN = (0, 100, 600, 300)                         # of the plain's still (refs/candidates/E05A_t2a.jpg, 2048 x 878): rock, stacks, mist; no arches, no pale channel
 REFS = [('refs/crops/Q14_signal_crew.jpg', '@Image 1 · what the two men wear, without a face', 'The sailor\'s cap and his jacket\'s collar and shoulders (CROWD_K05, the fourth of the line-up); an officer\'s coat from behind, its collar and shoulders (the rear view on CHAR_C07)'),
         ('refs/crops/Q14_flagship_side.jpg', '@Image 2 · the flagship from its side', 'SHIP_V01, the side view: bow to the left, the glass bridge house at the bow, the long hall, the spire and its pennant'),
-        ('refs/crops/Q14_view.jpg', '@Image 3 · the view from the ship', 'A strip of the next shot\'s first frame: storm cloud, the pale band, the far land, the Weir, the top of the plain. No ship in it')]
+        ('refs/crops/Q14_view.jpg', '@Image 3 · the view from the ship', 'Two parts: the sky of the next shot\'s first frame (storm cloud, the pale band), and under it the film\'s own plain from the air (rock, stacks, mist)')]
 
 
 def crops():
@@ -57,7 +61,9 @@ def crops():
     v[y0:y1, x0:x1] = np.clip(fill + 0.5, 0, 255).astype(np.uint8)
     v[y1 - 4:y1 + 6, x0:x1 + 6] = cv2.GaussianBlur(v[y1 - 4:y1 + 6, x0:x1 + 6], (0, 0), 2); v[y0:y1 + 6, x1 - 5:x1 + 6] = cv2.GaussianBlur(v[y0:y1 + 6, x1 - 5:x1 + 6], (0, 0), 2)
     Image.fromarray(v).save(P('refs/crops/Q14_flagship_side.jpg'), quality=95); print('wrote refs/crops/Q14_flagship_side.jpg', v.shape[1], v.shape[0])
-    view = Image.open(P('refs/frames/Q14C_first_mended.jpg')).convert('RGB').crop(VIEW); view.save(P('refs/crops/Q14_view.jpg'), quality=95)
+    sky = Image.open(P('refs/frames/Q14C_first_mended.jpg')).convert('RGB').crop(SKY); pl = Image.open(P('refs/candidates/E05A_t2a.jpg')).convert('RGB').crop(PLAIN)
+    pl = pl.resize((sky.width, int(round(pl.height * sky.width / pl.width))), Image.LANCZOS)
+    view = Image.new('RGB', (sky.width, sky.height + pl.height)); view.paste(sky, (0, 0)); view.paste(pl, (0, sky.height)); view.save(P('refs/crops/Q14_view.jpg'), quality=95)
     print('wrote refs/crops/Q14_view.jpg', view.size)
 
 
