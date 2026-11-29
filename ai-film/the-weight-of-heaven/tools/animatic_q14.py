@@ -28,14 +28,18 @@ ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 WARM, COLD = np.array([1.04, 0.76, 0.50], np.float32), np.array([0.56, 0.64, 0.75], np.float32)
 SHOTS = [('SHOT 1 · THE FLEET COMES DOWN · symmetry', 6.0, 'From among the armies: the Weir centred on the horizon, and above it the fleet coming down out of the cloud, rank above rank.'),
          ('SHOT 2 · THE PORTS · leading lines (made: the Magi 2 take)', 5.0, 'One hull, its lines running to the stern. Its gunports open one after another, bow to stern.'),
-         ('SHOT 3 · IN CLEAR · depth, over the shoulder', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
+         ('SHOT 3 · IN CLEAR · depth, over the shoulder', 5.0, 'Over an officer\'s dark shoulder: a signalman holds up a slate and chalks down the flagship\'s lamp, far off, flash by flash. The lamp goes dark; the chalk stops.'),
          ('SHOT 4 · NEVER SEEN THE GROUND · a frame within a frame', 4.0, 'Inside the gun deck: two young gunners at an open port, a third pushing in; through it the ground far below and the fleet under them.'),
          ('SHOT 5 · THE ARMIES LOOK UP · silhouette', 5.0, 'From among the last rank: backs and spears black against the last of the day, and over them one huge hull. It comes lower; the heads tip back.')]
 
 
-def cut(path, box, people=False):
-    """one thing cut from its grey sheet: (rgb, alpha), trimmed to what was found"""
-    a = np.asarray(Image.open(P(path)).convert('RGB'))[box[1]:box[3], box[0]:box[2]].astype(np.float32); L = a.mean(2)
+def cut(path, box, people=False, blank=None):
+    """one thing cut from its grey sheet: (rgb, alpha), trimmed to what was found. blank: a rectangle inside the box
+    that holds a label printed on the sheet; it is filled with the grey beside it first"""
+    a = np.asarray(Image.open(P(path)).convert('RGB'))[box[1]:box[3], box[0]:box[2]].astype(np.float32)
+    if blank:
+        a[blank[1]:blank[3], blank[0]:blank[2]] = np.median(a[blank[1]:blank[3], blank[2]:blank[2] + 12].reshape(-1, 3), 0)
+    L = a.mean(2)
     g = cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
     sd = np.sqrt(np.maximum(cv2.blur(g * g, (7, 7)) - cv2.blur(g, (7, 7)) ** 2, 0))
     if people:
@@ -92,11 +96,12 @@ def sky(u, horizon=0.88, seed=1, low=0.0):
     return img
 
 
-SHIP_SIDE = SHIP_HERO = CREW = ARMY = None
+SHIP_SIDE = SHIP_HERO = CREW = ARMY = FLAG = None
 
 
 def load():
-    global SHIP_SIDE, SHIP_HERO, CREW, ARMY
+    global SHIP_SIDE, SHIP_HERO, CREW, ARMY, FLAG
+    FLAG = cut('refs/SHIP_V01_flagship.jpg', (40, 872, 1560, 1460), blank=(0, 0, 366, 84))        # the flagship, from its side, bow to the left
     SHIP_HERO = cut('refs/SHIP_V02_ship-of-the-line.jpg', (120, 20, 1320, 820)); SHIP_SIDE = cut('refs/SHIP_V02_ship-of-the-line.jpg', (640, 760, 2040, 1440))
     k = 3168 / 1400
     CREW = [cut('refs/CROWD_K05_fleet-crew.jpg', (int((c - 92) * k), 60, int((c + 92) * k), 1290), people=True) for c in (120, 305, 475, 632, 797, 962, 1130, 1297)]
@@ -164,20 +169,77 @@ def shot2(u):
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
+FLASHES = ((0.0, 0.55), (0.95, 1.15), (1.5, 1.7), (2.1, 2.75), (3.15, 3.35))     # shot 3: when the lamp is lit, in seconds: long, short, short, long, short; then dark
+
+
 def shot3(u):
-    """in clear: the far lamp; the signalman and the officer at his shoulder (sketched from the crew sheet, dark)"""
-    c = sky(u, horizon=2.0, seed=11, low=0.30)
+    """in clear: depth, over the shoulder. We read over the signalman's shoulder with an officer. At the left edge the
+    officer's shoulder and the back of his head, nearest, dark and soft; beyond him the signalman's head and shoulders
+    from behind, a slate held up beside his line of sight, his chalk on it; far off at the right the flagship, small,
+    its lamp flashing at its bow. For every flash the chalk makes a stroke: long for long, short for short. The lamp
+    goes dark and stays dark; the chalk lifts. (Shapes only: a take is made from its references and its prompt, never
+    from this)"""
+    t = u * 5.0
+    g = np.linspace(0, 1, PH, dtype=np.float32)[:, None, None]
+    c = np.array([52, 56, 64], np.float32) * (1 - g) + np.array([112, 110, 112], np.float32) * g + np.zeros((PH, CW, 3), np.float32)   # storm cloud, paler low down
+    c *= (1 + 0.10 * noise(11, u * 26)[..., None])                              # the cloud, moving from left to right
+    hz, rail = int(PH * 0.60), int(PH * 0.80)
+    fall = np.linspace(1.0, 0.55, CW, dtype=np.float32)[None, :, None]         # the band is brightest at the left
+    c[hz - 14:hz] = c[hz - 14:hz] * (1 - fall) + np.array([232, 196, 152], np.float32) * fall
+    gh = np.linspace(0, 1, rail - hz, dtype=np.float32)[:, None, None]
+    c[hz:rail] = np.array([150, 134, 120], np.float32) * (1 - gh) + np.array([104, 102, 104], np.float32) * gh   # under the band: warm haze, no ground seen
     rs, als = SHIP_SIDE
-    for sc, x, y, hz in ((0.10, 760, 150, 0.62), (0.10, 1060, 120, 0.62), (0.16, 880, 250, 0.45)):
-        paste(c, dusk(rs, als, haze=hz), als, x, y, sc)
-    t = u * 5.0; on = any(a <= t < b for a, b in ((0.5, 0.75), (1.0, 1.7), (2.1, 2.35), (2.6, 2.85), (3.3, 4.0), (4.4, 4.65)))
-    if on:                                                                   # the flagship's lamp, clipped to white
-        lamp = np.zeros((PH, CW), np.float32); cv2.circle(lamp, (886, 318), 5, 1.0, -1); glow = cv2.GaussianBlur(lamp, (0, 0), 16) * 34 + cv2.GaussianBlur(lamp, (0, 0), 3) * 6
-        c += np.clip(glow, 0, 1)[..., None] * 255
-    dark = np.array([0.14, 0.115, 0.10], np.float32)                         # dark shapes against the dusk: in the take they are seen from behind his shoulder
-    for idx, x, y, sc in ((1, 250, 70, 0.62), (3, 60, 150, 0.70)):           # the officer behind, the signalman nearer
-        rgb, al = CREW[idx]; paste(c, rgb * dark, al, x, y, sc)
-    c[PH - 96:] = np.array([20, 17, 16], np.float32); c[PH - 96:PH - 90] = np.array([120, 84, 52], np.float32)   # the rail
+    for sc, x, y, hzz in ((0.050, 1150, 262, 0.62), (0.034, 1040, 300, 0.72)):
+        paste(c, dusk(rs, als, haze=hzz, sky=(110, 108, 110)), als, x, y, sc)   # two more of the fleet, far off, pale
+    fr, fa = FLAG; sc = 190.0 / fr.shape[1]; fx, fy = 850, int(PH * 0.47 - fr.shape[0] * sc)
+    paste(c, dusk(fr, fa, haze=0.45, sky=(120, 118, 120)), fa, fx, fy, sc)       # the flagship: far off and small, level, its bow to the left
+    lx, ly = int(fx + 0.105 * fr.shape[1] * sc), int(fy + 0.70 * fr.shape[0] * sc)
+    if any(a <= t < b for a, b in FLASHES):                                     # its lamp, at the bow: clipped to white
+        lamp = np.zeros((PH, CW), np.float32); cv2.circle(lamp, (lx, ly), 3, 1.0, -1)
+        c += np.clip(cv2.GaussianBlur(lamp, (0, 0), 9) * 30 + cv2.GaussianBlur(lamp, (0, 0), 2) * 6, 0, 1)[..., None] * 255
+    c[rail:] = np.array([84, 82, 84], np.float32)                               # our own ship: the top of its bulwark across the bottom of the frame, white timber in shade
+    for yy in range(rail + 26, PH, 24):
+        c[yy:yy + 2] = np.array([62, 60, 62], np.float32)
+    c[rail:rail + 9] = np.array([178, 146, 110], np.float32) * fall + np.array([120, 110, 104], np.float32) * (1 - fall)   # its rail cap, the dusk along it
+    dark, rim, skin = (15, 15, 18), (150, 106, 62), (104, 72, 50)
+    # the signalman: his back, his head in its soft cap, seen from behind and a little from his right
+    cv2.fillPoly(c, [np.array([(296, PH), (318, 352), (396, 300), (548, 300), (636, 356), (672, PH)], np.int32)], dark, cv2.LINE_AA)
+    cv2.rectangle(c, (436, 250), (508, 310), dark, -1); cv2.ellipse(c, (470, 196), (58, 74), 0, 0, 360, dark, -1, cv2.LINE_AA)
+    cv2.ellipse(c, (470, 152), (72, 40), 0, 180, 360, (24, 24, 27), -1, cv2.LINE_AA); cv2.ellipse(c, (470, 152), (72, 14), 0, 0, 180, (24, 24, 27), -1, cv2.LINE_AA)   # the cap
+    cv2.ellipse(c, (527, 206), (8, 15), 0, 0, 360, (58, 42, 32), -1, cv2.LINE_AA)                 # his right ear
+    cv2.ellipse(c, (470, 152), (72, 40), 0, 180, 250, rim, 2, cv2.LINE_AA); cv2.line(c, (318, 352), (396, 300), rim, 2, cv2.LINE_AA)   # the dusk on the left of his cap and shoulder
+    # the slate, held up in his left hand beside his line of sight to the lamp
+    q = np.array([(646, 168), (794, 158), (802, 330), (654, 342)], np.int32)
+    cv2.fillPoly(c, [q], (134, 120, 102), cv2.LINE_AA); cv2.fillPoly(c, [np.array([(655, 177), (785, 168), (792, 321), (662, 332)], np.int32)], (33, 35, 39), cv2.LINE_AA)
+    rows = ((1, 0, 0, 1, 0), (0, 1, 1, 0), (1, 0, 0, 1, 0))                    # long and short strokes: two rows written before the shot, the third written in it
+    chalk = None
+    for r, row in enumerate(rows):
+        x = 672
+        for k, long_ in enumerate(row):
+            ln = 20 if long_ else 8; y = 198 + r * 38 - (x - 672) * 0.06
+            if r < 2:
+                done = 1.0
+            else:
+                a, b = FLASHES[k]; done = float(np.clip((t - a - 0.12) / (b - a + 0.10), 0, 1))
+            if done > 0:
+                cv2.line(c, (int(x), int(y)), (int(x + ln * done), int(y - ln * done * 0.06)), (214, 210, 200), 3, cv2.LINE_AA)
+            if r == 2 and (done < 1 or k == len(row) - 1) and chalk is None:
+                chalk = (x + ln * done, y - ln * done * 0.06)
+            x += ln + 10
+    for k in range(4):
+        cv2.ellipse(c, (656, 262 + k * 17), (11, 7), 0, 0, 360, skin, -1, cv2.LINE_AA)            # the fingers of his left hand on its edge
+    lift = 12 * float(np.clip((t - 3.9) / 0.5, 0, 1))                                              # the lamp stays dark: the chalk lifts
+    hx, hy = chalk[0] + 10 + lift * 0.6, chalk[1] + 16 + lift
+    cv2.fillPoly(c, [np.array([(566, PH), (650, PH), (hx + 26, hy + 30), (hx - 14, hy + 16)], np.int32)], (22, 22, 25), cv2.LINE_AA)   # his right forearm, from the bottom of the frame
+    cv2.ellipse(c, (int(hx + 4), int(hy + 8)), (19, 15), -30, 0, 360, skin, -1, cv2.LINE_AA)       # his right hand
+    cv2.line(c, (int(chalk[0] + lift * 0.4), int(chalk[1] + lift * 0.8)), (int(hx - 2), int(hy + 2)), (232, 228, 218), 4, cv2.LINE_AA)   # the chalk
+    # the officer: nearest the lens, at the left edge: the back of his head, his coat's standing collar, his shoulder. Dark and soft
+    lay = np.zeros((PH, CW, 3), np.float32); al = np.zeros((PH, CW), np.float32)
+    for pts, col in ((np.array([(0, 318), (150, 318), (236, 372), (262, PH), (0, PH)], np.int32), (40, 40, 44)), (np.array([(0, 262), (132, 268), (150, 322), (0, 322)], np.int32), (58, 57, 60))):
+        cv2.fillPoly(lay, [pts], col, cv2.LINE_AA); cv2.fillPoly(al, [pts], 1.0, cv2.LINE_AA)
+    cv2.ellipse(lay, (44, 150), (104, 132), 0, 0, 360, (17, 17, 20), -1, cv2.LINE_AA); cv2.ellipse(al, (44, 150), (104, 132), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+    lay = cv2.GaussianBlur(lay, (0, 0), 5); al = cv2.GaussianBlur(al, (0, 0), 5)[..., None]
+    c = c * (1 - al) + lay
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
