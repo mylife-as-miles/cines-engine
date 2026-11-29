@@ -28,7 +28,7 @@ CROP = (900, 120, 2240, 960)                       # the port and its surround, 
 PORT = [(86, 46), (1250, 52), (1247, 756), (98, 754), (105, 470), (95, 290)]          # the opening, in the crop
 GUN = [(548, 758), (566, 690), (572, 650), (590, 615), (625, 598), (662, 593), (700, 598), (730, 613), (747, 640), (752, 685), (762, 758)]
 PEOPLE = (756, 650, 876, 726)                      # the six people
-BESIDE = [(1000, 240, 1260, 760), (90, 440, 250, 760), (200, 690, 330, 760), (860, 700, 1010, 760)]   # round him; round her; their hands
+BESIDE = [(1000, 315, 1260, 760), (90, 440, 250, 760), (200, 690, 330, 760), (860, 700, 1010, 760)]   # round him; round her; their hands
 HORIZON, WEIR_TOP, WEIR_FOOT = 283, 308, 352       # rows in the crop
 HAZE = np.array([74, 80, 90], np.float32)          # slate: the cloud's light in the air over the plain
 FAR, NEAR = 0.58, 0.34                             # how much haze at the Weir's foot, and under us
@@ -97,7 +97,7 @@ def main():
     amount = np.where(rows < WEIR_TOP, 0.0, amount) * np.ones((1, wd), np.float32)
     plain = cv2.GaussianBlur(out, (0, 0), 1.1)                                                    # distance softens
     hazed = plain * (1 - amount[..., None]) + HAZE * amount[..., None]
-    strip = ((rows >= HORIZON) & (rows < WEIR_TOP)).astype(np.float32) * np.ones((1, wd), np.float32)
+    strip = ((rows >= HORIZON) & (rows < WEIR_TOP + 4)).astype(np.float32) * np.ones((1, wd), np.float32)   # to just over the wall's top edge
     strip = cv2.GaussianBlur(strip, (0, 0), sigmaX=0.01, sigmaY=2.0)[..., None]
     far_land = out * 0.30 + (HAZE * 0.92) * 0.70                                                  # dark haze, not water
     below = (rows >= WEIR_TOP).astype(np.float32)[..., None] * np.ones((1, wd, 1), np.float32)
@@ -117,6 +117,17 @@ def main():
     print('changed pixels lie in x %d-%d, y %d-%d of 3120 x 1328; everything else is the still' % (xs.min(), xs.max(), ys.min(), ys.max()))
     np.save(P('out/refs/Q14C_view_matte.npy'), view)
     print('wrote refs/frames/Q14C_first_mended.jpg')
+
+    # a second version, for the author to choose between: the same picture with the deck, the gun and the gunners taken
+    # down about two thirds of a stop, sparing what the dusk lights directly. The plan has the deck five stops under the
+    # view; the still came back about four under
+    full = np.zeros(res.shape[:2], np.float32); full[y0:y1, x0:x1] = view
+    inside = (1 - cv2.GaussianBlur(full, (0, 0), 1.5))[..., None]
+    M = res.astype(np.float32); L = M.mean(2, keepdims=True)
+    gain = 0.62 + 0.38 * np.clip((L - 150) / 70, 0, 1)
+    dark = M * (1 - inside) + M * gain * inside
+    Image.fromarray(np.clip(dark + 0.5, 0, 255).astype(np.uint8)).save(P('refs/frames/Q14C_first_mended_dark.jpg'), quality=96)
+    print('wrote refs/frames/Q14C_first_mended_dark.jpg')
 
 
 if __name__ == '__main__':

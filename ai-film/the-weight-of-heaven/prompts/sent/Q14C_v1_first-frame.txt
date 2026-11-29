@@ -1,0 +1,60 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q14C · A GUN DECK OF THE FLEET, DUSK · NEVER SEEN THE GROUND
+References: @Image 1 — first frame: two young gunners kneeling at an open gunport, a gun between them, the ground far below
+First-frame mode · 4 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
+
+## SCENE INTENT
+Dusk. Inside a ship of a fleet that flies, two young gunners kneel at an open gunport and look down at the ground, which they have never seen. The one on the right leans in to see. One fixed camera.
+
+## GLOBAL LOCKS
+Character identity — the two gunners exactly as @Image 1, both seen from behind. On the left a young woman, kneeling, bent over the sill on her forearms, her head bowed, her black hair drawn back in a knot, a rope lanyard across her back. On the right a young man, kneeling, his back straight, close-cropped black hair, a rope lanyard across his back, his left hand on the sill. No face is seen: of him only the back of his head, his ear and the line of his cheek.
+Vehicle identity — the three ships far below exactly as @Image 1: small white hulls, each with a church and a spire on its deck, hanging in the haze at the left of the opening, each keeping the tilt it has.
+Wardrobe override — none.
+Location / environment continuity — exactly @Image 1: the dark gun deck of white-painted timber, a beam overhead, one wide gunport in the ship's side, a black iron gun on its carriage on the centre line with its muzzle at the sill, iron rings and rope either side. Through the port: heavy storm cloud, one pale band on the horizon, a long dark wall with a row of arches, and under it the black plain in haze, very far below.
+Props and temporal state — at the first frame everything is where @Image 1 has it. By the last frame the young man has leaned forward over the sill and is looking down; the three ships hang a little lower; the cloud has moved on to the right. The gun, the deck and the young woman have not changed place.
+
+## MOVIE COLOR
+Exactly as @Image 1: the deck dark, lit only by the dusk through the port; the white timber and the white smocks slate grey in shadow, warm where the low light from the left touches the port's right-hand face and his left side; outside, grey storm cloud, a pale warm band on the horizon, the plain dark under slate haze. The light does not change.
+Influences, each with its purpose — Denis Villeneuve, Arrival and Dune: dark figures from behind before one bright opening; the camera still. James Cameron: cause, then effect: the ground is there, and he leans to see it; real weight in a body leaning on its arms.
+Camera package — ARRI Alexa 65, large format, spherical 40 mm lens, fine grain. The camera is planted and does not move.
+
+## VOICE DNA (immutable)
+No voice.
+
+## AUDIO DESIGN
+Wind at the port. Timber creak. A rope straining. Cloth.
+
+## FIRST-FRAME ANCHOR
+The shot opens exactly on @Image 1, the same framing, and holds that framing to the end.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–4.0 s
+[CAM] the view of @Image 1: from the deck behind the gun, square to the ship's side, the gunport in the middle of the frame; one fixed camera, planted. The port's frame, the gun and the deck stay where they are in the frame from the first frame to the last.
+[BLOCK] Exactly as @Image 1: the gun on the centre line; the young woman kneeling at its left, bent over the sill; the young man kneeling at its right, upright, his left hand on the sill; the ground and the three small ships seen through the port between them.
+[ACT] For the first second he is still, looking out. Then he leans in: over two seconds his weight goes forward onto his left hand, his shoulders come forward and a little to the left over the sill, and his head lowers until he is looking straight down at the ground. In the last second he is still, looking down. He stays on his knees and his left hand stays where it is on the sill. He does not turn round; we see the back of his head throughout. The young woman does not look up or turn: she breathes, and her head sinks a little lower. Outside, slowly: the three ships hang lower by a tenth of the port's height, each keeping its tilt; the cloud moves from left to right; the haze drifts over the plain. Inside, the air from the port stirs the loose cloth of their sleeves and the ends of the rope lanyards.
+[DIALOGUE] / V.O. none.
+[SFX] wind at the port; timber creak; a rope straining; cloth.
+[STATE OUT] @Image 1, with the young man leaned forward over the sill looking down, the three ships a little lower and the cloud moved on.
+
+## PERFORMANCE ARC
+He looks; he leans in to see; he is still.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The scene's near shot: the first people of the fleet, and what they look at.
+
+## PHYSICS LOCKS
+Normal speed and real weight. A body leaning on one arm: slow, steady, no jerk. Each ship is as large as a cathedral and very far away: it sinks straight down, slowly, and does not turn, rock or slide sideways. The gun is iron and does not move. The cloud is heavy and slow. Cloth stirs a finger's breadth.
+
+## AUDIO LOCKS
+No speech and no voice of any kind. No narration. No music or singing. No bell. No gunfire.
+
+## CONTINUITY LOCKS
+[POSITIVE] the frame of @Image 1: its deck, its port, its gun, its two gunners, its three ships · both gunners seen from behind throughout · he leans forward over the sill and looks down · the ships a little lower by the end, their tilt unchanged · the cloud moving from left to right · the port, the gun and the deck fixed in the frame
+[NEGATIVE] a cut · camera movement · anyone turning to the camera · a third person · the gun moving or firing · a ship turning · captions or lettering · a voice
+
+## GENERATION PRIORITY ORDER
+1. The frame of @Image 1: its place, its two people and its ships, unchanged in design  2. Both gunners seen from behind; he leans in over the sill, looks down, and is still  3. One fixed camera: the port, the gun and the deck do not move in the frame  4. Outside: the ships sinking slowly, the cloud moving, the haze drifting  5. Sound: wind, timber, rope, cloth; no voice, no music
+
+## FINAL STATE
+@Image 1, with the young man leaned forward over the sill looking down, the three ships a little lower and the cloud moved on.
