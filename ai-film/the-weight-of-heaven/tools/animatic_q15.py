@@ -23,9 +23,9 @@ import animatic_q14 as an
 FPS, CW, CH, PH, TOP = an.FPS, an.CW, an.CH, an.PH, an.TOP
 BOLD, REG, GOLD, PAPER, DIM = an.BOLD, an.REG, an.GOLD, an.PAPER, an.DIM
 WALL, WALL_LIT, RIM, DARK, WOOD, WOOD_LIT, IRON = (26, 27, 31), (58, 50, 44), (196, 146, 96), (13, 13, 16), (70, 56, 44), (176, 138, 98), (34, 34, 38)
-SHOTS = [('SHOT 1 · THE WHEEL · radial balance, the frame with size', 6.0, 'The Weir at dusk, square on: the wheel that works its nine gates, forty feet across. Fighters set their shoulders to its lower spokes. One man stands at the lock-pin.', None),
+SHOTS = [('SHOT 1 · THE WHEEL · radial balance, the frame with size', 6.0, 'The Weir at dusk, square on: the wheel that works its nine gates, forty feet across. Fighters at its two lowest handles lean in, one knot and then the other. One man stands at the lock-pin.', None),
          ('SHOT 2 · MARL · rule of thirds', 7.5, 'Marl at the spoke, the dusk on her face.', ((0.6, 2.9, 'MARL: "My seal is not on your truce."'), (3.9, 7.0, 'MARL: "All nine gates. All at once, before she fires."'))),
-         ('SHOT 3 · KARST · rule of thirds, a silhouette against the dusk', 3.5, 'Karst at the pin, his back to the dusk and the fleet, his hand on the iron.', ((0.9, 2.4, 'KARST: "She has not fired."'),))]
+         ('SHOT 3 · KARST · rule of thirds, dark against an arch of light', 3.5, 'Karst at the pin, his back to the dusk, an arch of pale light behind him, his hand on the iron.', ((0.9, 2.4, 'KARST: "She has not fired."'),))]
 
 
 def wall(c, lit=0.0):
@@ -49,11 +49,11 @@ def shot1(u):
     """the wheel, square on, low and far: the wall runs out of the top; an arch of pale light either side; the fighters
     small at the wheel's lower right, Karst at the pin under its hub"""
     c = np.zeros((PH, CW, 3), np.float32); wall(c)
-    for ax in (150, 1130):                                                    # two of the nine gates, their arches full of pale light, cut by the top of the frame
-        cv2.rectangle(c, (ax - 70, 150), (ax + 70, PH - 46), (196, 178, 150), -1); cv2.ellipse(c, (ax, 150), (70, 150), 0, 180, 360, (196, 178, 150), -1, cv2.LINE_AA)
+    for ax in (140, 1140):                                                    # two of the arches, full of pale light: about as tall as the wheel, a third as wide, their round heads inside the frame
+        cv2.rectangle(c, (ax - 84, 118), (ax + 84, PH - 46), (176, 160, 136), -1); cv2.ellipse(c, (ax, 118), (84, 84), 0, 180, 360, (176, 160, 136), -1, cv2.LINE_AA)
     c[PH - 46:] = np.array([17, 16, 17], np.float32); c[PH - 46:PH - 43] = np.array([92, 68, 46], np.float32)   # the ground: black basalt, the dusk along its edge
     cx, cy, R = 640, 262, 236                                                 # the wheel: its top out of the frame
-    turn = 0.012 * np.sin(np.clip((u - 0.35) / 0.4, 0, 1) * np.pi)            # it strains a hand's breadth against the pin, and holds
+    turn = 0.0                                                                # the wheel does not turn: the pin holds it
     cv2.circle(c, (cx, cy), R, WOOD, 16, cv2.LINE_AA); cv2.circle(c, (cx, cy), R + 9, IRON, 4, cv2.LINE_AA)
     for k in range(20):
         a = turn + k * np.pi / 10; p = (int(cx + R * np.cos(a)), int(cy + R * np.sin(a)))
@@ -64,10 +64,16 @@ def shot1(u):
         cv2.line(c, (cx, cy), (cx + sx * 150, PH - 46), (52, 42, 34), 12, cv2.LINE_AA)
     cv2.line(c, (cx - 190, PH - 50), (cx + 190, PH - 50), (52, 42, 34), 12, cv2.LINE_AA)
     lean = float(np.clip((u - 0.1) / 0.5, 0, 1)); lean = lean * lean * (3 - 2 * lean)
-    for k, x in enumerate((790, 826, 858, 894, 932, 968)):                    # the fighters at the lower spokes, on the right, facing the dusk; Marl at their head
-        person(c, x, PH - 46, 62 if k else 66, lean=lean * (0.9 if k else 1.0), facing=-1)
-    person(c, 610, PH - 46, 66, facing=1)                                     # Karst at the pin, under the hub
-    cv2.line(c, (628, PH - 86), (642, PH - 86), (150, 150, 156), 3, cv2.LINE_AA)   # the pin
+    lean2 = float(np.clip((u - 0.35) / 0.5, 0, 1)); lean2 = lean2 * lean2 * (3 - 2 * lean2)
+    for k, x in enumerate((700, 724, 748, 812, 836, 860)):                    # six fighters in two knots at the two lowest handles on the right, facing the dusk; Marl nearest the middle
+        person(c, x, PH - 46, 66 if k == 0 else 62, lean=(lean if k < 3 else lean2) * 0.9, facing=-1)      # one knot leans in, then the other; the wheel does not turn
+    person(c, 520, PH - 46, 66, facing=1)                                     # Karst at the pin, left of the middle, clear ground between him and her
+    cv2.line(c, (538, PH - 86), (556, PH - 86), (150, 150, 156), 3, cv2.LINE_AA)   # the pin
+    rng = np.random.default_rng(4)
+    for _ in range(int(60 * lean2)):                                          # dust shaken from the rim, drifting right in the low light
+        a = rng.uniform(-0.3, 1.2); px = cx + R * np.sin(a) + rng.uniform(0, 60) * lean2; py = cy + R * np.cos(a) + rng.uniform(0, 80) * lean2
+        if py < PH - 46:
+            cv2.circle(c, (int(px), int(py)), 1, (150, 120, 90), -1)
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
@@ -88,22 +94,22 @@ def shot2(u):
 
 
 def shot3(u):
-    """Karst, chest up, on the left third, his back to the dusk: dark against the pale band and the hulls over the plain,
-    looking right at her; his hand on the pin at the bottom of the frame. On his line his eyes do not leave her"""
-    g = np.linspace(0, 1, PH, dtype=np.float32)[:, None, None]
-    c = np.array([52, 56, 64], np.float32) * (1 - g) + np.array([116, 112, 112], np.float32) * g + np.zeros((PH, CW, 3), np.float32)
-    c *= (1 + 0.10 * an.noise(15, u * 20)[..., None]); hz = int(PH * 0.70)
-    c[hz - 16:hz] = np.array([232, 196, 152], np.float32); c[hz:] = np.array([16, 16, 18], np.float32)
-    rs, als = an.SHIP_SIDE
-    for sc, x, y in ((0.42, 520, 40), (0.16, 380, 250), (0.10, 1080, 290)):
-        an.paste(c, an.dusk(rs, als, haze=0.35, sky=(100, 100, 106)), als, x, y + 6 * u, sc)     # the fleet over the plain, behind him
-    c[:] = cv2.GaussianBlur(c, (0, 0), 5)
-    x = 400
-    cv2.fillPoly(c, [np.array([(x - 250, PH), (x - 190, 340), (x - 60, 296), (x + 70, 296), (x + 200, 344), (x + 250, PH)], np.int32)], (24, 23, 24), cv2.LINE_AA)   # his coat
-    cv2.rectangle(c, (x - 34, 250), (x + 40, 304), (30, 24, 20), -1); cv2.ellipse(c, (x + 6, 192), (68, 86), 0, 0, 360, (34, 27, 22), -1, cv2.LINE_AA)
+    """Karst, chest up, on the left third, three-quarter to us, his eyes to the right, on her. The camera has stayed on
+    the plain's side and looks north-west: behind him the dark wall, the wheel's left spokes, and the left arch full of
+    pale light, against which he is dark. His back is to the dusk, so his face is in the cloud's cold light, readable,
+    not black; the dusk is a warm edge on the back of his head. His hand on the pin at the bottom of the frame"""
+    c = np.zeros((PH, CW, 3), np.float32); wall(c, lit=-0.25)
+    cv2.rectangle(c, (150, 60), (560, PH), (170, 154, 130), -1); cv2.ellipse(c, (355, 60), (205, 150), 0, 180, 360, (170, 154, 130), -1, cv2.LINE_AA)   # the arch of pale light
+    for x0, y0, x1, y1 in ((640, -40, 1280, 300), (700, 544, 1280, 120)):
+        cv2.line(c, (x0, y0), (x1, y1), WOOD, 40, cv2.LINE_AA)               # spokes, soft
+    c[:] = cv2.GaussianBlur(c, (0, 0), 7)
+    x = 400; breath = 2 * np.sin(u * 3.5 * 2.2)
+    cv2.fillPoly(c, [np.array([(x - 250, PH), (x - 190, 340 + breath), (x - 60, 296 + breath), (x + 70, 296 + breath), (x + 200, 344 + breath), (x + 250, PH)], np.int32)], (30, 29, 30), cv2.LINE_AA)   # his coat
+    cv2.rectangle(c, (x - 34, 250), (x + 40, 304), (40, 33, 28), -1); cv2.ellipse(c, (x + 6, 192), (68, 86), 0, 0, 360, (46, 38, 32), -1, cv2.LINE_AA)
+    cv2.ellipse(c, (x + 30, 196), (44, 80), 0, 270, 450, (84, 86, 92), -1, cv2.LINE_AA)        # his face, turned to the right, in the cloud's cold light
     cv2.ellipse(c, (x + 6, 192), (68, 86), 0, 120, 250, RIM, 2, cv2.LINE_AA)                   # the dusk on the back of his head
-    cv2.rectangle(c, (760, PH - 70), (800, PH), IRON, -1); cv2.ellipse(c, (770, PH - 78), (34, 20), -10, 0, 360, (40, 30, 24), -1, cv2.LINE_AA)   # the pin, his hand on it
-    cv2.line(c, (x + 180, 400), (742, PH - 76), (24, 23, 24), 34, cv2.LINE_AA)
+    cv2.rectangle(c, (760, PH - 70), (800, PH), IRON, -1); cv2.ellipse(c, (770, PH - 78), (34, 20), -10, 0, 360, (56, 44, 36), -1, cv2.LINE_AA)   # the pin, his hand on it
+    cv2.line(c, (x + 180, 400), (742, PH - 76), (30, 29, 30), 34, cv2.LINE_AA)
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
