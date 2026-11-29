@@ -29723,14 +29723,14 @@
     "src_in": 121.765,
     "frames": 146,
     "crop": [
-     500,
-     10,
-     900
+     220,
+     0,
+     1220
     ],
     "crop1": [
-     530,
-     22,
-     840
+     260,
+     12,
+     1140
     ],
     "grade": "archive",
     "type": [],
@@ -34893,14 +34893,14 @@
     "src_in": 148.09,
     "frames": 96,
     "crop": [
-     500,
-     10,
-     900
+     220,
+     0,
+     1220
     ],
     "crop1": [
-     530,
-     22,
-     840
+     260,
+     12,
+     1140
     ],
     "grade": "archive",
     "type": [],
@@ -44831,14 +44831,14 @@
     "src_in": 202.282,
     "frames": 130,
     "crop": [
-     500,
-     10,
-     900
+     220,
+     0,
+     1220
     ],
     "crop1": [
-     540,
-     25,
-     820
+     260,
+     12,
+     1140
     ],
     "grade": "archive",
     "type": [],
@@ -46438,7 +46438,7 @@
      "who": "Tim Hunt, CECC hearing, September 2026, NTD's replay (IN-23 199.00-223.30)"
     }
    ],
-   "row": "'When?' His face as he says it",
+   "row": "'When?' His face as he says it; Wells Sr. beside him wipes his eyes",
    "cat": "real"
   },
   {

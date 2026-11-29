@@ -142,7 +142,7 @@ def shots_md(recs, est):
             x = e.get(s["id"], {})
             rows.append(f"| {s['id']} | {stage}/{cam} | {describe(m)} | {m['frames'][1]} | "
                         f"{x.get('box_s_per_frame_128', '')} | {x.get('credits_128', '')} | {x.get('credits_32', '')} | "
-                        f"{note(m)} |")
+                        f"{note(dict(m, why=s.get('why') or m.get('why', ''), safe=s.get('safe') or m.get('safe')))} |")
     return "\n".join(rows) + "\n"
 
 

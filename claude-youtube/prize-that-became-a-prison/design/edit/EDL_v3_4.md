@@ -270,17 +270,17 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | 09-01 | 12:00.16 | 4.04 s | real | REAL IN-19 (CECC feed, the 2026 hearing room) from 0.30 s, crop 1280 px wide, grade archive |  | 09.01 “In September, he sat before the commission again.” |
 | 09-02a | 12:04.20 | 4.62 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 111.43 s, crop 1340 px wide, grade archive | card 09.02 | 09.02 “Dawn has received more visits. Those visits have lifted her …” |
 | 09-02b | 12:08.83 | 5.71 s | 3d | GPU render `M7` from 0.00 s, crop 1920.0 px wide | card 09.02 | 09.02 “Dawn has received more visits. Those visits have lifted her …” |
-| 09-02c | 12:14.54 | 6.08 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 121.77 s, crop 900 px wide, grade archive | card 09.02 | 09.02 “Dawn has received more visits. Those visits have lifted her …” |
+| 09-02c | 12:14.54 | 6.08 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 121.77 s, crop 1220 px wide, grade archive | card 09.02 | 09.02 “Dawn has received more visits. Those visits have lifted her …” |
 | 09-03a | 12:20.62 | 5.08 s | 3d | `visiting_room` `glass`, push in at 2 %/s | card 09.03 | 09.03 “Dawn has deteriorated. There is really no other way to say i…” |
 | 09-03 | 12:25.70 | 5.21 s | 3d | `visiting_room` `reverse`, drift at 3.2 %/s | card 09.03 | 09.03 “Dawn has deteriorated. There is really no other way to say i…” |
-| 09-03b | 12:30.91 | 4.00 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 148.09 s, crop 900 px wide, grade archive | card 09.03 | 09.03 “Dawn has deteriorated. There is really no other way to say i…” |
+| 09-03b | 12:30.91 | 4.00 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 148.09 s, crop 1220 px wide, grade archive | card 09.03 | 09.03 “Dawn has deteriorated. There is really no other way to say i…” |
 | 09-04 | 12:34.91 | 6.29 s | 3d | `void_stage` `dawn_close`, drift at 2 %/s | card 09.03 | 09.03 “Dawn has deteriorated. There is really no other way to say i…” |
 | 09-04a | 12:41.20 | 5.12 s | 3d | `void_stage` `dawn_high`, push in at 2 %/s | card 09.03 | 09.03 “Dawn has deteriorated. There is really no other way to say i…” |
 | 09-04b | 12:46.33 | 6.38 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 163.51 s, crop 1340 px wide, grade archive | card 09.03 | 09.03 “Dawn has deteriorated. There is really no other way to say i…” |
 | 09-05 | 12:52.70 | 3.88 s | 3d | `home` `dining`, pan left at 3.2 %/s, framed 1.13x |  | 09.04 “Two years earlier, he had spared his father some of the deta…” |
 | 09-06 | 12:56.58 | 3.46 s | doc | REAL IN-1 from 20.70 s on the screen of `home/tv` |  | 09.04 “Two years earlier, he had spared his father some of the deta…” |
 | 09-07 | 13:00.04 | 3.29 s | 3d | `visiting_room` `glass`, drift at 3.2 %/s | card 09.Q | 09.Q “She keeps asking me the same question. When? She wants a dat…” |
-| 09-08 | 13:03.33 | 5.42 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 202.28 s, crop 900 px wide, grade archive | card 09.Q | 09.Q “She keeps asking me the same question. When? She wants a dat…” |
+| 09-08 | 13:03.33 | 5.42 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 202.28 s, crop 1220 px wide, grade archive | card 09.Q | 09.Q “She keeps asking me the same question. When? She wants a dat…” |
 | 09-10 | 13:08.75 | 6.08 s | 3d | GPU render `M1` from 2.70 s, crop 1920.0 px wide | card 09.Q | 09.Q “She keeps asking me the same question. When? She wants a dat…” |
 | 09-11b | 13:14.83 | 3.12 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 213.78 s, crop 1340 px wide, grade archive | card 09.Q | 09.Q “She keeps asking me the same question. When? She wants a dat…” |
 | 09-11 | 13:17.95 | 7.96 s | 3d | `visiting_room` `empty`, push in at 3.2 %/s, framed 1.90x | card 09.Q | 09.Q “She keeps asking me the same question. When? She wants a dat…” |

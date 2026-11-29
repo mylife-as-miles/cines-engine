@@ -59,10 +59,14 @@
  },
  "09-00": {
   "shape": {
-   "yaw": 12.0,
+   "yaw": -12.0,
    "dolly": 0.05
   },
   "anchor": "end",
   "why": "centred, the arc slid the booth partition across Dawn at both ends; anchored on the plate framing at the end it becomes one reveal: she comes out from behind the partition"
+ },
+ "06-08": {
+  "safe": true,
+  "why": "any arc along the 100 m wall shows the backs of its far end and the yard flats: a 2.4 m push down the road in the rain instead (safe move)"
  }
 }

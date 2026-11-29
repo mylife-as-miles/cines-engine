@@ -1546,7 +1546,10 @@ def render_shot(e):
         if got != n:
             raise RuntimeError(f"{e['id']}: rendered {got} frames, expected {n}")
         tmp.rename(out)
-        side.write_text(json.dumps({"hash": h, "frames": n, "source": src}, indent=1, ensure_ascii=False))
+        # written to a new file and renamed, never in place: a cut's shot folder may be hard-linked from another's
+        side_tmp = side.with_suffix(".json.tmp")
+        side_tmp.write_text(json.dumps({"hash": h, "frames": n, "source": src}, indent=1, ensure_ascii=False))
+        side_tmp.rename(side)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return e["id"]
