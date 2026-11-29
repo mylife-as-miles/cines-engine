@@ -218,7 +218,7 @@ def rig(M0, P, move, k):
 
 
 def ks(shot, clock):
-    off = 0.5 if shot["anchor"] == "centre" else 0.0
+    off = {"centre": 0.5, "start": 0.0, "end": 1.0}[shot["anchor"]]
     return [clock.progress(f) - off for f in clock.frames]
 
 
@@ -317,7 +317,7 @@ def solve(sc, dg, shot, M0, cam, stage, focus_pt):
             capped.append("dolly-reach")
     # edge check: the plate's own framing is the reference; the extremes of the file (handles included) and its
     # quarter points must not show more void, back faces or near hits
-    base_k = 0.0
+    base_k = 0.0                       # the plate's framing: k = 0 for every anchor
     base = view_stats(sc, dg, rig(M0, P, scaled(shape, s), base_k), lens, sx, sy)
     tol_miss = shot.get("edge_tol") if shot.get("edge_tol") is not None else MISS_TOL.get(stage, MISS_TOL_DEFAULT)
     probe_ks = sorted({kk[0], kk[len(kk) // 4], kk[3 * len(kk) // 4], kk[-1]})
@@ -403,6 +403,8 @@ def prison_rain(mod, camera, cams_path, lens):
     import prison_exterior_mats as mt
     import rain
     cfg = dict(mod.RAIN[camera])
+    for k, v in (("max_radiance", 1.5), ("ambient_density", 0.0), ("ambient_radiance", 0.0)):
+        cfg.setdefault(k, v)           # prison_exterior.make_rain's own defaults (the tower's entry leaves them out)
     cfg["cover"] *= 1.25         # as M6: side by side with the still rain ours read sparser
     ob = rain.build(st, mt, cams_path, lens, cfg, mod.FALL, seed=5)
     for n in ("rain_gate", "rain_wall", "rain_tower"):

@@ -33,5 +33,26 @@
    "yaw": 1.5
   },
   "why": "the edit tilts from the beam down to the pool: the camera rises and tilts down into the empty pool (no letter: that belongs to package 2's M5 only)"
+ },
+ "07-01": {
+  "shape": {
+   "ped": 1.0
+  },
+  "anchor": "start",
+  "limits": {
+   "ped": 4.0
+  },
+  "why": "the plate camera stands at eye level: the crane up rises straight from it (as package 2's M6U), in falling rain"
+ },
+ "06-09": {
+  "shape": {
+   "pitch": -6.0,
+   "dolly": 0.08
+  },
+  "anchor": "end",
+  "limits": {
+   "pitch": 12.0
+  },
+  "why": "the tower camera stands 0.55 m off the road looking up: the crane down starts higher and settles onto the plate framing, in falling rain"
  }
 }

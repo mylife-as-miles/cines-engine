@@ -13,8 +13,9 @@ The move is a rig around a pivot (the point the plate frames at the edit's crop 
   dolly  fraction of the camera-to-pivot distance travelled toward the pivot (+ = closer)
   truck  metres along the camera's right (orientation fixed)      ped  metres up (orientation fixed)
   tilt   degrees the camera turns about its own horizontal axis (+ = looks further down)
-Each component runs linearly from -0.5 to +0.5 of its value (`centre`: the plate framing is the middle of the shot)
-or from 0 to 1 (`start`: the plate framing opens the shot), eased only inside the handles. The builder scales the
+Each component runs linearly from -0.5 to +0.5 of its value (`centre`: the plate framing is the middle of the shot),
+from 0 to 1 (`start`: the plate framing opens the shot) or from -1 to 0 (`end`: it closes the shot), eased only inside
+the handles. The builder scales the
 whole move so the film's speed measure lands on the shot's target (%/s of frame width), caps it at the limits below
 and shrinks it further until no frame of the file shows more void, back faces or set edge than the plate does.
 """
