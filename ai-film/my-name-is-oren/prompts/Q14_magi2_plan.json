@@ -1,0 +1,101 @@
+{
+ "model": "magi_2",
+ "settings": "1080p 16:9, enhance_prompt false, count 2",
+ "shots": [
+  {
+   "id": "s1",
+   "dur": 4,
+   "audio": false,
+   "start": "Q14_start_Q13f672.jpg",
+   "refs": [],
+   "aud": [],
+   "prompt": "prompts/sent/Q14_magi2_s1.txt"
+  },
+  {
+   "id": "s2",
+   "dur": 4,
+   "audio": false,
+   "start": null,
+   "refs": [
+    "PROP_carrier-bag_Q13w.jpg",
+    "PROP_helena-boots_t1.jpg",
+    "Q13w_f110_wall.jpg",
+    "frame_wall_Q13t1_1.7s.jpg"
+   ],
+   "aud": [],
+   "prompt": "prompts/sent/Q14_magi2_s2.txt"
+  },
+  {
+   "id": "s3",
+   "dur": 10,
+   "audio": true,
+   "start": null,
+   "refs": [
+    "CAST_oren_t1.jpg",
+    "CHAR_oren_detail_t1_off.jpg",
+    "frame_seam_Q03t1_6.6s.jpg",
+    "frame_oren_Q06_14.6s.jpg",
+    "Q14_start_Q13f672.jpg",
+    "Q13w_f110_wall.jpg"
+   ],
+   "aud": [
+    "VOICE_oren_v12_2m56.wav"
+   ],
+   "prompt": "prompts/sent/Q14_magi2_s3.txt"
+  },
+  {
+   "id": "s4",
+   "dur": 8,
+   "audio": true,
+   "start": null,
+   "refs": [
+    "CAST_helena_t1.jpg",
+    "CAST_helena_t1_face.jpg",
+    "frame_helena_Q01t1_13.5s.jpg",
+    "frame_helena_Q06_9.3s.jpg",
+    "Q14_start_Q13f672.jpg",
+    "Q13w_f110_wall.jpg"
+   ],
+   "aud": [
+    "VOICE_helena_v12_4m24.wav"
+   ],
+   "prompt": "prompts/sent/Q14_magi2_s4.txt"
+  },
+  {
+   "id": "s5",
+   "dur": 5,
+   "audio": true,
+   "start": null,
+   "refs": [
+    "CAST_oren_t1.jpg",
+    "CHAR_oren_detail_t1_off.jpg",
+    "frame_seam_Q03t1_6.6s.jpg",
+    "frame_oren_Q06_14.6s.jpg",
+    "Q14_start_Q13f672.jpg",
+    "Q13w_f110_wall.jpg"
+   ],
+   "aud": [
+    "VOICE_oren_v12_2m56.wav"
+   ],
+   "prompt": "prompts/sent/Q14_magi2_s5.txt"
+  },
+  {
+   "id": "s6",
+   "dur": 7,
+   "audio": true,
+   "start": null,
+   "refs": [
+    "CAST_helena_t1.jpg",
+    "CAST_helena_t1_face.jpg",
+    "frame_helena_Q01t1_13.5s.jpg",
+    "frame_helena_Q06_9.3s.jpg",
+    "Q14_start_Q13f672.jpg",
+    "Q13w_f110_wall.jpg"
+   ],
+   "aud": [
+    "VOICE_helena_v12_4m24.wav"
+   ],
+   "prompt": "prompts/sent/Q14_magi2_s6.txt"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "out": "out/edits/Q14_v1.mp4",
+ "lufs": -18,
+ "segments": [
+  {
+   "file": "out/takes/Q14_s1_t2.mp4",
+   "from": 1,
+   "to": 72,
+   "join": "cut",
+   "gain": 0,
+   "note": "A40: opens on Q13's last frame (frame 0 is that frame, so it starts at 1). The green-coat passer-by keeps walking left to right across them, as he enters at the end of Q13; her smile fades and she looks down. MAGI-2, start frame. Silent: the mix's street bed and laundrette hum carry it."
+  },
+  {
+   "file": "out/takes/Q14_s2_t1.mp4",
+   "from": 10,
+   "to": 69,
+   "join": "cut",
+   "gain": 0,
+   "note": "A40: the insert at pavement height, her worn boot (the sole coming away at the toe) against the carrier bag's stained corner; framed on her side, his slippers out of frame (Q15's reveal)."
+  },
+  {
+   "file": "out/takes/Q14_s3_t1.mp4",
+   "from": 5,
+   "to": 105,
+   "join": "cut",
+   "note": "L47, first half: Oren's right profile, the seam below his right ear, the laundrette window behind. Cut in the pause after 'It needs a person to open it.'"
+  },
+  {
+   "file": "out/takes/Q14_s4_t1_vo.mp4",
+   "from": 0,
+   "to": 191,
+   "join": "cut",
+   "note": "L47's second half off-screen over her close-up (the rest of shot 3's own sound, laid under it: 'The clinic has a benefits adviser today. May I ask them?'), her lips pressed on the hope, then L48 'You can ask. No promise?'"
+  },
+  {
+   "file": "out/takes/Q14_s5_t2.mp4",
+   "from": 22,
+   "to": 105,
+   "join": "cut",
+   "note": "L49 'No. I cannot approve the appeal.': over her shoulder onto him, the pavement receding behind him; a beat, then at once."
+  },
+  {
+   "file": "out/takes/Q14_s6_t1.mp4",
+   "from": 29,
+   "to": 167,
+   "join": "cut",
+   "note": "L50 'Good. I don't need another congratulations before anything's happened.': her left profile, the one-sided bitter smile at 'Good.', eyes on him; held after the line (Q15 opens on the light at his temple)."
+  }
+ ],
+ "about": "Q14 (B19, A40, L47-L50) generated with MAGI-2 on Higgsfield, shot by shot (prompts/Q14.md, prompts/Q14_magi2_plan.json). The voices take the film's own voices as audio references."
+}
