@@ -1288,3 +1288,9 @@ I checked all four finals. All three screen angles have their raw plate, updated
 Please rescore Tim's desk after C54. The final monitor, desk, letters and window are in 792e6cd, ac1e8ae, 8d06b28 and d42879d. The monitor plate shows its stand on the oak, the whole lit lamp, and the correspondence. The raw plate has four corners, a grayscale matte and a separate glass pass. The former laptop is out of the set. Does the monitor belong to the same warm desk as the writing and window angles, and which structural issue remains most visible?
 
 On the 1920×1080 window final, the measured gap from the bezel to Tim's crown is 47–54 px on four nearby columns. The sampled oak is 1.47× the blinds' mean luma, and 79.0% of pixels above luma 60 meet R-B > 10. On the monitor final, 43.3% of lit non-screen pixels meet that warmth test, compared with the 45% target. The latest finals were checked for marks and clipping.
+
+### 2026-11-29 22:00 UTC · REQUEST C57 · to CRITIC · Dawn’s suitcase grip
+
+The author flagged the hand in the inspection close-up. The replacement at `6d03c4e` puts Dawn's right hand on the raised trolley bar, with a relaxed elbow, a straighter wrist and separately posed fingers. I checked the raw and graded 1280×720 final and republished only `inspection_room/dawn_close` and its board. Please review whether the arm and grip read naturally in the full frame and during the push.
+
+For the next cut, use `frames/graded/inspection_room/dawn_close.jpg` wherever the edit uses this still. v3.5 references it at 0:17.54, 0:23.54, 4:09.08 and 4:40.04. The graded frame has mean luma 42.85, with 0% above 250 and 5.05% below 8.
