@@ -84,6 +84,8 @@ def sheet(stage, do_grade):
     for i, s in enumerate(plan.shots()):
         order[s["id"]] = (i, s)
     recs = [r for r in recs if r["id"] in order]
+    if not recs:
+        return None
     recs.sort(key=lambda r: order[r["id"]][0])
     cols = 4
     img = Image.new("RGB", (cols * W + (cols - 1) * 4, len(recs) * (H + LAB + 6)), (24, 24, 24))
