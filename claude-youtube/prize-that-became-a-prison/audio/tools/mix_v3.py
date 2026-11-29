@@ -167,7 +167,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stems", action="store_true", help="also write the narration and everything else as two stems (FLAC)")
     ap.add_argument("--voice", default=VO, help="a folder of narration takes, <ch>_<nn>.wav (another narrator drops in here)")
+    ap.add_argument("--cut", help="another cut plan (v3.3: design/edit/cut_v3_3.json): its EDL and its mix from its \"paths\"")
     a = ap.parse_args()
+    global EDL, CUT, OUT, REP
+    if a.cut:                                  # a later cut names its own EDL and mix
+        CUT = os.path.join(ROOT, a.cut)
+        paths = json.load(open(CUT))["paths"]
+        EDL, OUT = os.path.join(ROOT, paths["edl_json"]), os.path.join(ROOT, paths["mix"])
+        REP = OUT.replace(".wav", ".json")
     edl, cut = json.load(open(EDL)), json.load(open(CUT))
     snd = cut.get("sound", {})
     N = int(round(edl["total_frames"] / edl["fps"] * SR))
