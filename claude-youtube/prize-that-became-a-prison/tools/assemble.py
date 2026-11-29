@@ -116,6 +116,10 @@ CLIPS = {
     "IN-21": ("archive/media/fox2026_summit_families.mp4", "archive/media_fox2026_summit_transcript.json"),
     # the commission's own feed of the September 2026 hearing: the wide of the room (0-8 s), then Smith's opening
     "IN-19": ("archive/media/cecc2026_smith_opening.mp4", None),
+    # NTD's 1080p replay of the September 2026 hearing (the author's Drive upload of 29 Nov): Tim's whole spoken
+    # statement, 81-599 s, from his right, Nelson Wells Sr. beside him; NTD's LIVE bug (x 1540-1880, y 860-1050) is
+    # never in frame. Recorded hot (peaks about +2 dBFS in the AAC stream, not clipped): the mixer decodes it in float.
+    "IN-23": ("archive/media/ntd2026_cecc_tim_full_statement.mp4", "archive/media_ntd2026_tim_statement_transcript.json"),
 }
 # v3.2: the GPU renders of package 2 (design/GPU_PACKAGE_2.md), played as clips: real 3D camera moves (M) and animated
 # beats (B), already graded (grade A, its grain, BT.709), so they take grade "none". They count as 3D, never as real media.
@@ -984,7 +988,7 @@ def write_md_v3(edl, cut):
                     "IN-16": "Reuters 2026", "IN-17": "Tim's message after the 2026 hearing",
                     "IN-18": "C-SPAN 2026, Nelson Wells Sr.", "IN-19": "CECC feed, the 2026 hearing room",
                     "IN-20": "NewsNation 2026, the families",
-                    "IN-21": "Fox & Friends First 2026, Tim"}[src["clip"]]
+                    "IN-21": "Fox & Friends First 2026, Tim", "IN-23": "NTD's replay of the 2026 hearing"}[src["clip"]]
             how = "still" if src.get("freeze_frame") == 0 else f"from {src['src_in']:.2f} s" + (" (freezes)" if src.get("freeze_frame") else "")
             return f"REAL {src['clip']} ({what}) {how}, crop {src['crop'][2]} px wide, grade {src['grade']}"
         if k == "photo":
