@@ -26,11 +26,11 @@ BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; REG = '/usr/share
 GOLD, PAPER, DIM = (214, 170, 96), (236, 236, 236), (130, 134, 142)
 ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 WARM, COLD = np.array([1.04, 0.76, 0.50], np.float32), np.array([0.56, 0.64, 0.75], np.float32)
-SHOTS = [('SHOT 1 · THE AMBER', 6.0, 'The underside of the cloud, amber. It breaks, and keels come down through it. The armies are the thin line on the plain.'),
-         ('SHOT 2 · THE PORTS · the test', 5.0, 'One hull, long across the frame: warm belly, cold back. Its gunports open as one slow wave, bow to stern.'),
-         ('SHOT 3 · IN CLEAR', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
-         ('SHOT 4 · NEVER SEEN THE GROUND', 4.0, 'An open port. Young gunners lean into it and look down. (In the shot: from the side, in profile.)'),
-         ('SHOT 5 · THE ARMIES LOOK UP', 5.0, 'From behind the spears: there is more ship than sky.')]
+SHOTS = [('SHOT 1 · THE FLEET COMES DOWN · symmetry', 6.0, 'From among the armies: the Weir centred on the horizon, and above it the fleet coming down out of the cloud, rank above rank.'),
+         ('SHOT 2 · THE PORTS · leading lines (made: the Magi 2 take)', 5.0, 'One hull, its lines running to the stern. Its gunports open one after another, bow to stern.'),
+         ('SHOT 3 · IN CLEAR · depth, over the shoulder', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
+         ('SHOT 4 · NEVER SEEN THE GROUND · a frame within a frame', 4.0, 'From inside the gun deck: the gunners\' backs at the open port, and through it the ground far below.'),
+         ('SHOT 5 · THE ARMIES LOOK UP · silhouette', 5.0, 'From behind the spears, black against the last of the day: there is more ship than sky.')]
 
 
 def cut(path, box, people=False):
@@ -103,24 +103,37 @@ def load():
     ARMY = [cut('refs/CROWD_K04_armies.jpg', (int((c - 62) * k), 30, int((c + 62) * k), 1300), people=True) for c in (88, 240, 372, 502, 612, 735, 852, 962, 1090, 1200, 1322)]
 
 
+GROUND = None
+
+
 def shot1(u):
-    """the amber: the cloud breaks and keels come down through it; the armies a thin line on the plain"""
-    c = sky(u, horizon=0.87, seed=3, low=0.10)
-    r = np.random.default_rng(14); rgb, al = SHIP_SIDE
-    yy = np.arange(PH, dtype=np.float32)[:, None]; rents = np.zeros((PH, CW), np.float32)
-    for k in range(17):
-        sc = r.uniform(0.07, 0.19); x = r.uniform(-40, CW - 120); base = r.uniform(0.08, 0.50) * PH; start = r.uniform(0.0, 0.55)
-        prog = np.clip((u - start * 0.6) / 0.75, 0, 1); h = rgb.shape[0] * sc
-        y = base - h + prog * h * 1.25                                        # it comes down out of the cloud by its own height and a little more
-        veil = np.repeat(np.clip((yy - (base - 6)) / (10 + 60 * sc), 0, 1), CW, 1)            # above its own place in the cloud it is not seen yet
-        paste(c, dusk(rgb, al, haze=0.55 - 1.8 * sc), al, x, y, sc, mask=veil)
-        if 0.02 < prog < 0.6:                                                 # where it breaks the cloud, the cloud is paler for a moment
-            cv2.ellipse(rents, (int(x + rgb.shape[1] * sc / 2), int(base)), (int(rgb.shape[1] * sc * 0.6), 7), 0, 0, 360, float(1 - abs(prog - 0.3) / 0.3), -1)
-    c += cv2.GaussianBlur(rents, (0, 0), 9)[..., None] * np.array([60, 48, 30], np.float32)
-    r2 = np.random.default_rng(5); hy = int(PH * 0.87)
-    for x in np.sort(r2.uniform(330, 960, 150)):                              # the armies: spears on the horizon
-        h = r2.uniform(5, 13); cv2.line(c, (int(x), hy + 1), (int(x + r2.uniform(-1, 1)), int(hy - h)), (12, 10, 10), 1)
-    cv2.rectangle(c, (330, hy - 4), (960, hy + 1), (13, 11, 11), -1)
+    """the fleet comes down: symmetry. The film's own plain and Weir (the approved sheet, darkened to dusk), the Weir's
+    arcade centred on the horizon, the armies black across the plain, and ranks of ships either side of the axis,
+    coming down out of the cloud"""
+    global GROUND
+    if GROUND is None:
+        g = np.asarray(Image.open(P('refs/crops/Q14_plain_weir.jpg')).convert('RGB').resize((CW, 290), Image.LANCZOS)).astype(np.float32)
+        GROUND = g * np.array([0.34, 0.27, 0.22], np.float32)                 # the plain and the Weir, black against the last of the day
+    hy = PH - 290 + 20                                                       # the Weir's top
+    c = sky(u, horizon=2.0, seed=3, low=0.12)
+    glow = np.exp(-((np.arange(PH, dtype=np.float32) - (hy - 6)) / 46.0) ** 2)[:, None, None] * 0.55                # the last of the day, along the horizon
+    c = c * (1 - glow) + np.array([250, 214, 160], np.float32) * glow
+    rgb, al = SHIP_SIDE; w0 = rgb.shape[1]; yy = np.arange(PH, dtype=np.float32)[:, None]
+    for r, (sc, n, yb) in enumerate(((0.21, 2, 96), (0.150, 3, 150), (0.105, 4, 190), (0.075, 5, 220), (0.052, 6, 240))):
+        prog = float(np.clip((u - 0.10 * r) / 0.70, 0, 1)); h = rgb.shape[0] * sc; span = CW * (0.86 - 0.05 * r)
+        y = yb - h * (1.9 - 0.9 * prog)                                      # each rank comes down out of the cloud to its place
+        veil = np.repeat(np.clip((yy - (yb - h * 2.0 + 10)) / (14 + 50 * sc), 0, 1), CW, 1)
+        for k in range(n):
+            x = CW / 2 + (k - (n - 1) / 2) * span / max(1, n - 0.3) - w0 * sc / 2
+            paste(c, dusk(rgb, al, haze=0.50 - 1.4 * sc), al, x, y, sc, mask=veil)
+    c[PH - 290 + 24:] = GROUND[24:]; blend = np.linspace(0, 1, 24, dtype=np.float32)[:, None, None]
+    c[PH - 290:PH - 290 + 24] = c[PH - 290:PH - 290 + 24] * (1 - blend) + GROUND[:24] * blend
+    r2 = np.random.default_rng(5)
+    for row, (yb, hh) in enumerate(((hy + 34, 9), (hy + 46, 12), (hy + 62, 16))):                               # the armies, their backs to us: three ranks of spears
+        for x in np.sort(r2.uniform(150, CW - 150, 120 - 20 * row)):
+            cv2.line(c, (int(x), yb), (int(x + r2.uniform(-1, 1)), int(yb - hh * r2.uniform(1.4, 2.2))), (9, 8, 8), 1)
+            cv2.circle(c, (int(x), yb - int(hh * 0.5)), max(1, hh // 5), (9, 8, 8), -1)
+        cv2.rectangle(c, (150, yb - hh // 2), (CW - 150, yb + 2), (10, 9, 9), -1)
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
@@ -169,21 +182,21 @@ def shot3(u):
 
 
 def shot4(u):
-    """never seen the ground: a port, its lid up, and young faces crowding it, the dusk on them from below"""
-    y = np.linspace(0, 1, PH, dtype=np.float32)[:, None, None]
-    c = np.repeat(np.array([198, 196, 190], np.float32)[None, None, :] * (COLD * (1 - y) + WARM * y) * 1.02, CW, 1)
-    c *= (1 + 0.035 * noise(21)[..., None])
-    for yy in range(18, PH, 36):
-        c[yy:yy + 2] *= 0.80
-    x0, y0, x1, y1 = 470, 150, 830, 420
-    c[y0:y1, x0:x1] = np.array([13, 11, 11], np.float32)
-    lid = np.array([[x0 - 6, y0 - 4], [x1 + 6, y0 - 4], [x1 + 34, y0 - 92], [x0 - 34, y0 - 92]], np.int32); cv2.fillPoly(c, [lid], (120, 108, 96)); cv2.polylines(c, [lid], True, (70, 60, 52), 2)
-    inside = np.zeros((PH, CW), np.float32); inside[y0:y1, x0:x1] = 1
-    a_in = float(np.clip((u * 4.0 - 0.6) / 1.4, 0, 1))
-    for idx, x, yq, sc, dim in ((2, 478, 250, 0.60, 0.62), (5, 690, 236, 0.62, 0.66), (4, 572, 196, 0.68, 0.95)):
-        rgb, al = CREW[idx]; h = int(rgb.shape[0] * 0.33)
-        paste(c, rgb[:h] * WARM * dim, al[:h], x, yq + (1 - a_in) * 30, sc, opacity=a_in, mask=inside)
-    c[y1:y1 + 4, x0:x1] *= 0.6
+    """never seen the ground: a frame within a frame. From inside the gun deck: the open port, the gunners' backs dark
+    against it, and through it what they are looking at: the plain far below, the armies on it"""
+    c = np.zeros((PH, CW, 3), np.float32) + np.array([12, 10, 9], np.float32)
+    for yy in range(0, PH, 44):
+        c[yy:yy + 2] = np.array([24, 20, 17], np.float32)                     # the deck's planking, hardly seen
+    x0, y0, x1, y1 = 420, 120, 860, 400
+    view = sky(u, horizon=0.60, seed=23, low=0.18)[60:60 + (y1 - y0), 300:300 + (x1 - x0)].copy()
+    hy = int((y1 - y0) * 0.60) - 36; r2 = np.random.default_rng(9)
+    for x in np.sort(r2.uniform(40, x1 - x0 - 40, 60)):                      # the armies, very small, far below
+        cv2.line(view, (int(x), hy + 60), (int(x), hy + 54), (10, 9, 9), 1)
+    c[y0:y1, x0:x1] = view
+    cv2.rectangle(c, (x0 - 10, y0 - 10), (x1 + 10, y1 + 10), (46, 38, 30), 10)                                  # the port's frame, the dusk on its inner edge
+    a_in = float(np.clip((u * 4.0 - 0.4) / 1.6, 0, 1)); black = np.array([0.045, 0.04, 0.035], np.float32)
+    for idx, x, yq, sc in ((2, 330, 150 + 40 * (1 - a_in), 0.95), (4, 700, 120 + 50 * (1 - a_in), 1.05), (5, 520, 250 + 30 * (1 - a_in), 0.80)):
+        rgb, al = CREW[idx]; h = int(rgb.shape[0] * 0.42); paste(c, rgb[:h] * black, al[:h], x, yq, sc)        # backs, dark against the port
     return np.clip(c, 0, 255).astype(np.uint8)
 
 

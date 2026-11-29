@@ -397,6 +397,7 @@ The author, 28 November 2026: "And pls learn all of this critics cause we will u
 | 218 | **A take run between two frames with the same sky has a dead sky, and the author saw it at once.** "The cloud is not moving. You just feel like pictures and this moving." The prompt had told the cloud to hold, because the two frames gave it nowhere to go. Mended by editing, free: the ship drawn as a matte, the sky made a plate and moved behind it (left to right, 88 px at the top of the frame, 47 at the bottom, billowing), only the change added to the take. | Q14A, take 1; `tools/cloud_drift_q14a.py` | When a shot is made between a first and a last frame, the sky's movement is planned as an edit from the start and said in the package; or the last frame is made with its cloud already moved on |
 | 219 | **Thin things left in a moving plate leave a sliding ghost.** The post's stays and the anchor's stock stood in the sky outside the drawn matte; blurred into the plate, a faint dark copy of each slid with the cloud. Painted out of the plate (anything a few pixels wide that differs from the cloud round it), they stay where the take has them. | The same; seen in a close crop of the first build | Before moving a plate, take out of it everything that is not the thing being moved, down to rigging |
 | 220 | **Measure a cloud's travel by finding its shapes again, not by phase correlation or optical flow.** Both reported 0 px for a sky whose shapes had moved 78 px: soft cloud has too little fine structure for them, and the take's still grain held them. A band-passed patch of the first frame, searched for in the last, found every shape where the flow put it. | The same | For soft, low-contrast movement: band-pass (5 px minus 28 px), then template search |
+| 221 | **"Reference mode" does not mean the raw sheets.** Asked why MAGI-2 was not given references, I wrote its opening shot in reference mode from the approved plain and the ship's sheet as they are. The reviewer looked at them: the plain is a daylit strip whose Weir sits at its top with green hills through the arches, the sheet's ship has its guns out and is seen from above, and each would have come back as itself (lessons 115, 118, 213). | Q14B, first draft; not sent | The reference a video model gets for a shot is a still made for that shot's camera from the approved sheets and the film's own frames, seen and approved first. That is still reference mode, and unlike a first and a last frame it leaves the whole picture free to move |
 
 ## Sound: from *The Sounds of Dune* (the author's reference, 28 November 2026)
 
@@ -452,9 +453,24 @@ The author sent, without comment, a 30-second AI-made reel, straight after sayin
 | **08 Silhouette** | One black shape against one bright opening, one colour | The armies black against the last of the day; the bridge at dusk (the bible's scene 9) |
 | **09 The Spiral** | A curl that ends on the figure, from straight above | The Weir's wheel from above; the bowl |
 
-Three things every one of its nine shots has, and Q14A's take did not: **a person in the frame; one composition chosen and carried through; and the whole frame alive** (dust, cloth, light, a crowd), not a still picture with one moving part.
+**A second reel under the same title, sent an hour later** ("8 rules behind every cinematic frame"; its end card says its frames were made in ElevenLabs; study sheet `out/review/Q14_composition_reel2_study.jpg`). It repeats symmetry, leading lines, thirds, negative space and the frame within a frame with fuller guides, and adds three:
 
-**How to use it.** With the first reference: every package's shot table names each shot's composition from these fourteen headings. Every shot has a person in it or a reason written down for having none. Every prompt says what else in the frame is alive besides the action.
+| Its heading | What its guide marks | Where this film can use it |
+|---|---|---|
+| **Symmetry** | An axis down the middle, pairs matched either side ("A" and "A′"), "mirror image"; the figure walks on the axis | The fleet either side of the Weir's arches; Serath on the bridge's centre line |
+| **Leading Lines** | Every line runs to one vanishing point, and the figure stands on it | Ranks of spears and ranks of hulls both running to the arches |
+| **The Diagonal** | One line at about 25 degrees; "momentum" | An anchor's chain; the road out of the vale; a hull coming down |
+| **Rule of Thirds** | The figure on a "power point" where two thirds lines cross | As before |
+| **Negative Space** | "Subject: 2 %"; "the emptiness tells the story" | One ship climbing alone into cloud; the lone white ship of the last beat |
+| **Frame within a Frame** | "Frame 1: camera. Frame 2: doorway." The figure stands in the second, seen from behind | The gunport from inside |
+| **The Triangle** | Apex "power", base "loyalty": one figure high, two low | Serath and the two who answer to her; the Council |
+| **Radial Balance** | Rings, "every ring points to one man" | The Weir's wheel; the bell |
+
+In both reels the subject is a single small figure, usually seen from behind or as a dark shape, placed exactly by the guide, in a very large designed space.
+
+Three things every one of the first reel's nine shots has, and Q14A's take did not: **a person in the frame; one composition chosen and carried through; and the whole frame alive** (dust, cloth, light, a crowd), not a still picture with one moving part.
+
+**How to use it.** With the first reference: every package's shot table names each shot's composition from these headings. Every shot has a person in it or a reason written down for having none. Every prompt says what else in the frame is alive besides the action.
 
 ## From *My Name Is Oren*, applied here
 

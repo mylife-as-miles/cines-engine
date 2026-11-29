@@ -21,11 +21,11 @@ import animatic_q14 as an
 
 BOLD, REG, GOLD, PAPER, INK = an.BOLD, an.REG, an.GOLD, an.PAPER, (16, 17, 20)
 CROPS = [('refs/crops/Q14_ship_hero.jpg', (120, 20, 1320, 820), '@Image 1 · a ship of the line', 'The hero view of the approved sheet SHIP_V02, untouched. Its ports are open; the still is asked for them shut')]
-CELLS = [(0.75, 'SHOT 1 · THE AMBER · 6 s · horizon, low', 'From the plain. The whole frame is the underside of the cloud, amber. It breaks in a dozen places, then in a hundred: white keels come down through it. The armies are the thin dark line on the horizon. The frame with size, held.'),
-         (0.55, 'SHOT 2 · THE PORTS · 5 s · THE TEST: a still, then MAGI-2', 'One hull long across the frame, seen from far below; warm on its belly, cold on its back; a few far hulls in the haze. Its gunports open as one slow wave, bow to stern. (Sketch from the sheet\'s side view, which is not the ship\'s true design: the still is made from its hero view.)'),
-         (0.30, 'SHOT 3 · IN CLEAR · 5 s · over the shoulder', 'On a deck. Far off, the flagship\'s lamp flashes, clipped to white. A signalman takes it down on a slate; an officer reads over his shoulder. (Sketch from the crew sheet, dark: in the take they are seen from behind his shoulder.)'),
-         (0.90, 'SHOT 4 · NEVER SEEN THE GROUND · 4 s · off centre', 'Along the hull, from the side: an open port, its lid up. Young gunners lean into it in profile and look down, the dusk on their faces from below. (Sketch: faces from the crew sheet, frontal and centred; the shot is from the side.)'),
-         (0.60, 'SHOT 5 · THE ARMIES LOOK UP · 5 s · over the shoulder', 'From behind the spears, dark and near: beyond them there is more ship than sky. The scene ends here; the film goes to the Weir.')]
+CELLS = [(0.85, 'SHOT 1 · THE FLEET COMES DOWN · 6 s · SYMMETRY', 'NEXT, in reference mode. From among the armies, on the film\'s own plain: the Weir\'s arcade centred on the horizon, the armies black across the plain, and the fleet coming down out of the amber cloud in ranks either side of the axis. The frame with size; held. Cloud, spears and ships all move.'),
+         (0.55, 'SHOT 2 · THE PORTS · 5 s · LEADING LINES · made', 'One hull, its planks and its row of ports running to the stern. The gunports open one after another, bow to stern. (Sketch; the take is made, its sky now moving.)'),
+         (0.30, 'SHOT 3 · IN CLEAR · 5 s · DEPTH, OVER THE SHOULDER', 'On a deck: a signalman\'s head and shoulder near and dark; far off, small, the flagship\'s lamp flashing white. He takes it down on a slate; an officer reads over his shoulder.'),
+         (0.90, 'SHOT 4 · NEVER SEEN THE GROUND · 4 s · FRAME IN A FRAME', 'From inside the gun deck: the open port, the young gunners\' backs dark against it, and through it what they look at: the plain far below, the armies on it.'),
+         (0.60, 'SHOT 5 · THE ARMIES LOOK UP · 5 s · SILHOUETTE', 'From behind the spears, black against the last of the day: beyond them there is more ship than sky. The scene ends here; the film goes to the Weir.')]
 
 
 def main():
@@ -37,7 +37,7 @@ def main():
     pad, cap, gap, hd, cols = 16, 132, 14, 86, 3; rows = 2
     S = Image.new('RGB', (pad * 2 + W * cols + gap * (cols - 1), hd + rows * (H + cap) + pad), INK); d = ImageDraw.Draw(S)
     d.text((pad, 14), 'THE WEIGHT OF HEAVEN  ·  Q14  ·  the fleet comes down  ·  storyboard  ·  five shots, 25 s, no words', fill=GOLD, font=f0)
-    d.text((pad, 50), 'It follows the gloved hand and the lamp: the lamp\'s amber becomes the amber of the cloud. Sketches from the design sheets; a take makes the picture.', fill=PAPER, font=f2)
+    d.text((pad, 50), 'It follows the gloved hand and the lamp: the lamp\'s amber becomes the amber of the cloud. Sketches from the design sheets and the approved plain; a take makes the picture.', fill=PAPER, font=f2)
     for k, ((u, title, text), make) in enumerate(zip(CELLS, an.MAKE)):
         x = pad + (k % cols) * (W + gap); y = hd + (k // cols) * (H + cap)
         S.paste(Image.fromarray(make(u)).resize((W, H), Image.LANCZOS), (x, y)); d.text((x, y + H + 8), title, fill=GOLD, font=f1)
@@ -49,8 +49,8 @@ def main():
                 line = (line + ' ' + wd).strip()
         d.text((x, yl), line, fill=PAPER, font=f2)
     x = pad + 2 * (W + gap); y = hd + (H + cap)
-    for r, t in enumerate(('The light plan, the same in all five:', 'the dusk is in the west, level under the cloud:', 'amber from the west and from below,', 'cold grey from the cloud above.', '', 'The fleet heads west: bows to the left.', 'No camera moves. No gun fires.', '', 'The test is shot 2: a still first,', 'then five seconds of MAGI-2 moving it.')):
-        d.text((x + 10, y + 20 + r * 24), t, fill=GOLD if r in (0, 8, 9) else PAPER, font=f2)
+    for r, t in enumerate(('One composition to a shot, from the', 'author\'s two reels. A person in every frame', 'but shot 2. Every frame alive: cloud,', 'cloth, spears.', '', 'Light: the dusk is in the west, level under', 'the cloud: amber from below, cold from above.', 'The fleet heads west: bows to the left.', '', 'The film\'s own plain and Weir are in shot 1.')):
+        d.text((x + 10, y + 20 + r * 24), t, fill=GOLD if r in (0, 9) else PAPER, font=f2)
     S.save(P('design/boards/Q14_board.jpg'), quality=90); print('wrote design/boards/Q14_board.jpg', S.size)
     w, h, pad, cap = 900, 430, 14, 52
     R = Image.new('RGB', (pad + len(CROPS) * (w + pad), pad + h + cap + pad), INK); d = ImageDraw.Draw(R); g1 = ImageFont.truetype(BOLD, 18); g2 = ImageFont.truetype(REG, 15)
