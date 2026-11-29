@@ -27,7 +27,9 @@ SOUND
     the plain (shots 1, 5)    the vale's wind; the armies' gear, a rank shifting; the fleet's timber, far and low in
                               shot 1, close overhead in shot 5
     the ports (shot 2)        the wind at altitude; the hull's timber; one lid for each of the ten ports, at the
-                              moment each opens in the take (measured), bow to stern, left to right
+                              moment each opens in the take (measured), bow to stern, left to right: three
+                              different lids in turn, each a little higher or lower. (A creak of the hinge
+                              into each was tried: heard alone, the row became a balloon squeaking)
     the signal (shot 3)       the wind at altitude; cloth as his hand rises; one stroke of chalk for each stroke he
                               makes, at the frames where the chalk draws (measured)
     the gun deck (shot 4)     the wind heard through the port; timber and rope; cloth as he leans
@@ -82,12 +84,19 @@ def stereo(x, pan=0.0):
     return (np.stack([m * np.cos(a), m * np.sin(a)], 1) * np.sqrt(2)).astype(np.float32)
 
 
+def tame(x, crest_db=13.0):
+    """a sound that is a few sharp knocks over a quiet body, with its knocks held to crest_db above its own level, softly,
+    so that it can be laid by level without its peaks standing far out of the mix"""
+    thr = rms(x) * db(crest_db); return (thr * np.tanh(x / thr)).astype(np.float32)
+
+
 def effects(n_scene):
     """the scene's made sound alone, from its first frame: (stereo float32, what was laid where)"""
-    N = S(n_scene); out = np.zeros((N, 2), np.float32); log = []
+    N = S(n_scene); out = np.zeros((N, 2), np.float32); buf = np.zeros((N, 2), np.float32); log = []
     starts = np.cumsum([0] + [n for _, _, n in SHOTS]); t = [T(int(s)) for s in starts]   # each shot's start and the scene's end, in seconds
     wind_hi, wind_lo = flac('audio/sfx/wind_altitude.flac'), flac('audio/sfx/wind_vale.flac')
-    hull, lid, chalk, gear = flac('audio/sfx/q14/hull.flac'), flac('audio/sfx/q14/lid.flac'), flac('audio/sfx/q14/chalk.flac'), flac('audio/sfx/q14/gear.flac')
+    hull, chalk, gear = flac('audio/sfx/q14/hull.flac'), flac('audio/sfx/q14/chalk.flac'), flac('audio/sfx/q14/gear.flac')
+    lids = [flac(f'audio/sfx/q14/{n}.flac') for n in ('lid', 'lid_b', 'lid_c')]
     cloth, rope, timber = flac('audio/sfx/cloth_move.flac'), flac('audio/sfx/rope_creak.flac'), flac('audio/sfx/q07/timber.flac')
 
     def lay(x, at, peak=None, level=None, pan=0.0, fin=0.01, fout=0.05, what=None):
@@ -99,9 +108,15 @@ def effects(n_scene):
         i0, i1 = int(fin * SR), int(fout * SR)
         if i0: x[:i0] *= np.linspace(0, 1, i0)[:, None]
         if i1: x[-i1:] *= np.linspace(1, 0, i1)[:, None]
-        i = int(round(at * SR)); x = x[:max(0, N - i)]; out[i:i + len(x)] += x
+        i = int(round(at * SR)); x = x[:max(0, N - i)]; buf[i:i + len(x)] += x
         if what:
             log.append({'what': what, 'at_s': round(at, 2), 'seconds': round(len(x) / SR, 2), 'peak_dbfs': round(float(20 * np.log10(np.abs(x).max() + 1e-9)), 1)})
+
+    def close(a, b):
+        """the shot from a to b seconds is done: nothing of its sound crosses the cut into the next place"""
+        ia, ib = int(round(a * SR)), int(round(b * SR)); k = int(0.04 * SR)
+        buf[:ia] = 0; buf[ib:] = 0; buf[ib - k:ib] *= np.linspace(1, 0, k)[:, None]; buf[ia:ia + k // 2] *= np.linspace(0, 1, k // 2)[:, None]
+        out[:] += buf; buf[:] = 0
 
     def bed(src, a, b, level, off, what, lp=None):
         """a stretch of a loop-safe bed from a to b seconds of the scene, starting `off` seconds into the bed"""
@@ -112,15 +127,17 @@ def effects(n_scene):
 
     # shot 1: the plain, among the armies; the fleet far overhead
     bed(wind_lo, t[0], t[1], -34.0, 2.0, 'the wind on the plain')
-    bed(gear, t[0], t[1], -41.0, 0.0, 'the armies, a mass of gear, far', lp=2500)
+    bed(tame(gear), t[0], t[1], -41.0, 0.0, 'the armies, a mass of gear, far', lp=2500)
     lay(filt(speed(hull, 0.8), 'lowpass', 420, 4), t[0] + 0.9, peak=-25.0, fin=0.4, fout=0.8, what='the fleet\'s timber, far and low')
+    close(t[0], t[1])
     # shot 2: beside the hull, in the air
     bed(wind_hi, t[1], t[2], -35.0, 5.0, 'the wind at altitude')
     lay(hull[:int(5.2 * SR)], t[1] + 0.15, peak=-21.0, pan=0.25, fin=0.2, fout=0.6, what='the hull\'s timber, close')
     rng = np.random.default_rng(14)
     for k, half in enumerate(LIDS):
-        at = t[1] + (half - 0.15) * K
-        lay(speed(lid, float(1.0 + rng.uniform(-0.06, 0.06))), at, peak=-11.0 - 0.9 * k, pan=-0.55 + 1.15 * k / (len(LIDS) - 1), fout=0.2, what=f'lid {k + 1}')
+        at = t[1] + (half - 0.15) * K; pan = -0.55 + 1.15 * k / (len(LIDS) - 1); pk = -11.0 - 0.9 * k
+        lay(speed(lids[(k * 2) % 3], float(1.0 + rng.uniform(-0.09, 0.09))), at, peak=pk, pan=pan, fout=0.2, what=f'lid {k + 1}')
+    close(t[1], t[2])
     # shot 3: on deck, at the ship's side
     bed(wind_hi, t[2], t[3], -34.0, 17.0, 'the wind at altitude, on deck')
     for up in HAND_UP:
@@ -128,18 +145,21 @@ def effects(n_scene):
     for k, (at, dur) in enumerate(CHALK):
         x = speed(chalk, 1.0 + 0.06 * k)[:int(dur * K * SR)]
         lay(x, t[2] + at * K, peak=-17.0, pan=0.05, fin=0.004, fout=0.08, what=f'chalk, stroke {k + 1}')
+    close(t[2], t[3])
     # shot 4: inside the gun deck
     bed(wind_hi, t[3], t[4], -39.0, 27.0, 'the wind, heard through the port', lp=900)
-    lay(timber, t[3] + 0.35, peak=-24.0, pan=-0.3, what='timber, the deck')
+    lay(timber[:int(1.9 * SR)], t[3] + 0.35, peak=-24.0, pan=-0.3, fout=0.35, what='timber, the deck')
     lay(cloth, t[3] + 0.64 * K, peak=-28.0, pan=0.3, what='cloth, he leans')
     lay(rope, t[3] + 1.7 * K, peak=-24.0, pan=0.45, what='rope, straining')
-    lay(speed(timber, 0.85), t[3] + 3.0 * K, peak=-27.0, pan=0.1, what='timber, the deck')
+    lay(speed(timber, 0.85)[int(2.0 * SR):int(3.3 * SR)], t[3] + 3.0 * K, peak=-27.0, pan=0.1, fin=0.05, fout=0.3, what='timber, the deck')
+    close(t[3], t[4])
     # shot 5: the plain again, close among the last rank; the hull overhead
     bed(wind_lo, t[4], t[5], -34.0, 9.0, 'the wind on the plain')
     lay(filt(speed(hull, 0.72), 'lowpass', 1400), t[4] + 0.25, peak=-19.0, fin=0.3, fout=1.0, what='the hull overhead, deep')
-    g = gear[:int(3.6 * SR)]
+    g = tame(gear[:int(3.6 * SR)])
     lay(g, t[4] + 0.9 * K, level=-31.0, fin=0.5, fout=0.9, what='the rank\'s gear as they look up')
     lay(speed(cloth, 0.7), t[4] + 2.3, peak=-30.0, pan=-0.6, what='the banner')
+    close(t[4], t[5])
     return out, log, t
 
 

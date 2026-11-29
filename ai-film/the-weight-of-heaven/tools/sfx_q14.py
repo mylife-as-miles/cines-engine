@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Q14's own sounds, made here with local Stable Audio and judged by earshot's ear model. Nothing paid.
 
-    /root/leonxlnx/earshot/.venv/bin/python tools/sfx_q14.py
+    /root/leonxlnx/earshot/.venv/bin/python tools/sfx_q14.py [NAME ...]
         ->  audio/sfx/q14/lid.flac, hull.flac, chalk.flac, gear.flac and made.json
             (raw takes are cached in audio/gen/, which is not in the repository)
 
@@ -9,10 +9,12 @@ The author prefers effects made here to the sound a video model gives with a tak
 does not have yet:
 
   lid     one gunport lid: a latch thrown and a heavy wooden lid swung up to its stop. Ten of them open one after
-          another in the ports shot ("a sound like a city unlocking its doors")
+          another in the ports shot ("a sound like a city unlocking its doors"). Three takes are kept (lid, lid_b,
+          lid_c): one take ten times over is one man hammering
   hull    the timber of a ship as long as a cathedral, working: slow deep creaks. Over the armies, and inside the
           gun deck
-  chalk   one stroke of chalk on slate: the signal being taken down
+  chalk   one stroke of chalk on slate: the signal being taken down. No local source gave one that the ear model
+          tells from other dry scrapes (see PLAN['chalk']['tried']); the closest, a computed scrape, is kept, as failed
   gear    a rank of the armies shifting where they stand: leather, iron, cloth; nobody speaks
 
 For each, a few takes are made (one seed each) and earshot is asked to choose between what the sound should be and
@@ -33,12 +35,22 @@ PLAN = {
     'lid': dict(prompt="Close-up foley: a heavy wooden hatch on iron hinges swung open, an iron latch thrown and one deep wooden thump as "
                        "the lid stops. A single hit, dry, outdoors.", dur=2.0, seeds=(201, 202, 203, 204), length=1.2, fout=0.25,
                 check=('a heavy wooden hatch or door thudding open', ['a gunshot', 'a metal clang', 'a footstep', 'a drum hit'])),
+    'lid_b': dict(prompt="Close-up foley: a heavy wooden hatch on iron hinges swung open, an iron latch thrown and one deep wooden thump as "
+                         "the lid stops. A single hit, dry, outdoors.", dur=2.0, seeds=(202,), length=1.2, fout=0.25,
+                  check=('a heavy wooden hatch or door thudding open', ['a gunshot', 'a metal clang', 'a footstep', 'a drum hit'])),
+    'lid_c': dict(prompt="Close-up foley: a heavy wooden hatch on iron hinges swung open, an iron latch thrown and one deep wooden thump as "
+                         "the lid stops. A single hit, dry, outdoors.", dur=2.0, seeds=(204,), length=1.2, fout=0.25,
+                  check=('a heavy wooden hatch or door thudding open', ['a gunshot', 'a metal clang', 'a footstep', 'a drum hit'])),
     'hull': dict(prompt="A huge old wooden ship's hull under strain: slow, deep, long creaks and groans of massive oak timbers, low and "
                         "heavy, close, no water, no voices.", dur=8.0, seeds=(211, 212, 213), length=7.0, fout=0.6,
                  check=('a large wooden ship creaking', ['a door creaking', 'wind blowing', 'thunder', 'an engine'])),
-    'chalk': dict(prompt="Close-up foley: one short firm stroke of chalk drawn across a slate blackboard, a dry scrape, quiet, dry.",
-                  dur=1.5, seeds=(221, 222, 223, 224), length=0.6, fout=0.12,
-                  check=('chalk scraping on a blackboard', ['a pencil writing on paper', 'a zipper', 'a match being struck', 'sandpaper on wood'])),
+    'chalk': dict(want="one short stroke of chalk on a slate blackboard, a dry scrape", seed=1, length=0.4, fout=0.08,
+                  check=('chalk scraping on a blackboard', ['a pencil writing on paper', 'a zipper', 'a match being struck', 'sandpaper on wood']),
+                  tried=["Stable Audio, 'one short firm stroke of chalk drawn across a slate blackboard', four seeds: each heard as a zipper (78 to 98 % of the choice)",
+                         "Stable Audio, 'writing on a chalkboard with a piece of chalk', two seeds: as a whole, chalk stands high among everything the ear model knows (z +4.0, +3.8) but loses to 'a pencil writing on paper' or 'sandpaper on wood'; single strokes cut from it lose to sandpaper (z +1.6 to +2.3)",
+                         "computed here, band-limited noise with a catch-and-slip roughness, four settings: each heard as a match being struck or a zipper",
+                         "earshot's own design from the words above, three seeds: each heard as sandpaper on wood (80 to 96 %), chalk second (4 to 18 %, z +2.8 to +2.9). The best of these is kept",
+                         "for comparison only, the video take's own sound at its second stroke: passes as chalk (94 % of the choice). Not used: the author prefers effects made here"]),
     'gear': dict(prompt="A rank of soldiers shifting their weight where they stand: leather straps creaking, iron buckles and wooden spear "
                         "shafts knocking softly, cloth, many men, outdoors, quiet, no voices.", dur=6.0, seeds=(231, 232, 233), length=5.0, fout=0.5,
                  check=('people shifting in leather and metal gear', ['footsteps on gravel', 'coins jingling', 'wind blowing', 'horses walking'])),
@@ -47,7 +59,23 @@ PLAN = {
 
 def main():
     os.makedirs(OUT, exist_ok=True); made = {}
+    only = sys.argv[1:]
+    if only and os.path.exists(os.path.join(OUT, 'made.json')):
+        made = json.load(open(os.path.join(OUT, 'made.json')))
     for name, pl in PLAN.items():
+        if only and name not in only:
+            continue
+        if 'want' in pl:                                                     # no local model gave this sound: earshot designs it from words (computed, no model)
+            import subprocess
+            raw = os.path.join(fm.GEN, f"earshot_q14_{name}_s{pl['seed']}.wav"); os.makedirs(fm.GEN, exist_ok=True)
+            subprocess.run(['/root/leonxlnx/earshot/.venv/bin/earshot', 'make', pl['want'], '-o', raw, '--seed', str(pl['seed']), '--mono'], check=True, capture_output=True)
+            m = fm.mono(fm.read(raw)); on = max(0, fm.onset(m) - int(0.003 * fm.SR)); y, fin = fm.finish(m[on:on + int(pl['length'] * fm.SR)], trim=False, fout=pl['fout'])
+            path = os.path.join(OUT, f'{name}.flac'); fm.write_flac(path, y); L = fm.listen(path, pl['check'][0], pl['check'][1])
+            made[name] = {'made_by': "earshot's design from words (computed, no model; MIT)", 'words': pl['want'], 'seed': pl['seed'], 'kept_seconds': pl['length'], 'gain_db': fin['gain_db'],
+                          'ear_model': {'asked': pl['check'][0], 'against': pl['check'][1], 'pass': L['pass'], 'result': L['result'], 'sounds_like': L['sounds_like'], 'describe': L['describe']},
+                          'also_tried': pl['tried']}
+            print(f"{name}: earshot's design, seed {pl['seed']} ({'pass' if L['pass'] else 'FAIL'}: {L['result']})", flush=True)
+            continue
         best = None; tried = []
         for seed in pl['seeds']:
             x, rec = fm.sa('sfx', pl['prompt'], pl['dur'], seed, quiet=True)
