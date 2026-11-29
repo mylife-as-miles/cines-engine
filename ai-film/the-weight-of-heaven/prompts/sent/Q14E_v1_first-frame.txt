@@ -1,0 +1,60 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q14E · THE DECK OF A SHIP OF THE FLEET, DUSK · THREE STROKES OF CHALK
+References: @Image 1 — first frame: past an officer's shoulder, a sailor at the ship's side with a stick of chalk at a slate; far off, a white ship hanging in the air
+First-frame mode · 5 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
+
+## SCENE INTENT
+Dusk. On the deck of a ship of a fleet that flies, a sailor stands at the ship's side with a slate and watches another ship far off across the air. He is keeping a count of what he sees there: three times he makes one chalk stroke on the slate, waiting before each, never looking away from the far ship. Then he is still. An officer watches over his shoulder. One fixed camera.
+
+## GLOBAL LOCKS
+Character identity — the two men exactly as @Image 1, both seen from behind. At the left edge of the frame, nearest the camera and soft: an officer, the back of his head with cropped grey hair, his ear, the standing collar and the shoulder of his pale wool coat. Beyond him: a sailor, seen from behind and from his right: a soft flat cap of pale canvas with a short peak, short black hair, his right ear and the line of his cheek, a pale canvas jacket. No face is turned to the camera: of the sailor we see only his ear and the line of his cheek, first frame to last.
+Vehicle identity — the far ship exactly as @Image 1: a long white hull hanging level in the air above the horizon, its bow to the left; on its deck a long white hall with a row of dark pointed windows; a tall thin spire with a long white pennant; a small glass house at its bow; two thin bare masts.
+Wardrobe override — none.
+Location / environment continuity — exactly @Image 1: the white-painted wooden side of the ship across the bottom of the frame; on its flat top a large slate in a white wooden frame, leaning back, the sailor's left hand holding its left edge; beyond and far below, a plain of black rock with mist on it and a long dark wall with a row of small pale arches; the horizon, a band of pale warm light on it; heavy storm cloud above.
+Props and temporal state — at the first frame everything is where @Image 1 has it: two rows of slanted chalk strokes on the slate's upper half, its lower half clean, a short stick of white chalk in the sailor's right hand at the slate's lower left. By the last frame there are three new chalk strokes side by side at the left of the slate's lower half, and nothing else on the slate has changed. The slate has not moved. The far ship has not moved.
+
+## MOVIE COLOR
+Exactly as @Image 1: slate-grey storm cloud; a pale warm band on the horizon, brightest at the left behind the two men; the men's pale wool and canvas grey in the cloud's cold light, a thin warm edge on the cap and the cheek; the white timber of the ship's side grey, its flat top catching the last warm light; the plain black under mist; the far ship grey-white, dark underneath. The light does not change.
+Influences, each with its purpose — Denis Villeneuve, Arrival and Dune: a soft near shoulder at the edge of the frame, one small far thing in a great sky; the camera still. James Cameron: cause, then effect: he watches, then he marks; a working hand, exact and unhurried.
+Camera package — ARRI Alexa 65, large format, spherical 50 mm lens, fine grain. The camera is planted and does not move.
+
+## VOICE DNA (immutable)
+No voice.
+
+## AUDIO DESIGN
+Wind. A short dry scrape of chalk on stone with each stroke. Cloth. A timber creaking.
+
+## FIRST-FRAME ANCHOR
+The shot opens exactly on @Image 1, the same framing, and holds that framing to the end.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–5.0 s
+[CAM] the view of @Image 1: from close behind the two men, at the height of their shoulders, looking out over the ship's side; one fixed camera, planted. The ship's side, the slate, the horizon and the far ship stay where they are in the frame from the first frame to the last.
+[BLOCK] Exactly as @Image 1: the officer's head and shoulder at the left edge; the sailor beyond him, left of the middle; the slate on the ship's side, right of him; the far ship in the sky at the right; the plain and the wall far below.
+[ACT] For the first second and a half nobody moves: the sailor looks out at the far ship, his chalk held still just off the slate. Then, three times, the same small thing. He makes one chalk stroke on the slate's lower half, slanted like the strokes above it and the same size; he lifts the chalk just off the stone; he waits, still, looking at the far ship. The first stroke at the left of the empty lower half; the second just to the right of it; the third just to the right of that. Close to a second of stillness between one stroke and the next. After the third stroke he lowers the chalk a hand's breadth from the slate and is still to the end. Only his right hand and forearm move, and only a little. His head stays turned to the far ship: it does not turn, and it does not nod down to the slate. His left hand keeps the slate where it is. The officer does not move. The two rows of strokes already on the slate stay exactly as they are; nothing is rubbed out, and nothing is written but the three strokes. Around them, slowly: the cloud moves from left to right; the far ship's pennant streams out to the right; the mist drifts over the plain; the wind stirs the cloth of the sailor's sleeve a finger's breadth.
+[DIALOGUE] / V.O. none.
+[SFX] wind; a short dry scrape of chalk on stone with each of the three strokes; cloth; a timber creaking.
+[STATE OUT] @Image 1, with three new chalk strokes side by side at the left of the slate's lower half and the chalk lowered a hand's breadth from it.
+
+## PERFORMANCE ARC
+He watches; he marks; he watches; he marks; he watches; he marks; he is still.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The scene's close shot: a signal from the far ship being taken down, a stroke at a time.
+
+## PHYSICS LOCKS
+Normal speed and real weight. A hand marking with chalk: small, exact, unhurried; each stroke is one short pull of the chalk, and the stroke stays on the stone where it was made. The slate is stone in a wooden frame and stands still on the ship's side. The far ship is as heavy and as steady as a building: it hangs where it is, level, and does not turn, rock, rise, sink or slide. The plain is rock and does not move; only the mist over it drifts. The cloud is heavy and slow. Cloth stirs a finger's breadth.
+
+## AUDIO LOCKS
+No speech and no voice of any kind. No narration. No music or singing. No bell.
+
+## CONTINUITY LOCKS
+[POSITIVE] the frame of @Image 1: its two men, its slate, its far ship, its place · both men seen from behind throughout · three chalk strokes, one after another, each after a wait, the sailor's eyes on the far ship · the two rows of strokes above unchanged · the slate, the ship's side, the horizon and the far ship fixed in the frame · the cloud moving from left to right · the pennant streaming to the right
+[NEGATIVE] a cut · camera movement · anyone turning to the camera · the sailor looking down at the slate · the officer moving · a third person · letters, numbers or words on the slate · a stroke rubbed out · the slate moving · the far ship moving · a second ship · captions or lettering · a voice
+
+## GENERATION PRIORITY ORDER
+1. The frame of @Image 1: its two men, its slate, its far ship and its place, unchanged in design  2. Three chalk strokes, one after another, with stillness before the first, between them and after the last; only his right hand moves  3. Both men seen from behind; nobody turns; the officer still  4. One fixed camera: the slate, the ship's side, the horizon and the far ship do not move in the frame  5. Around them: the cloud, the pennant and the mist, slowly  6. Sound: wind, chalk, cloth, timber; no voice, no music
+
+## FINAL STATE
+@Image 1, with three new chalk strokes side by side at the left of the slate's lower half and the chalk lowered a hand's breadth from it.
