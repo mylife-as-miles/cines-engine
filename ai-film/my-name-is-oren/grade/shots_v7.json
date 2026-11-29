@@ -369,7 +369,8 @@
      1.0
     ],
     "sat": 1.1408
-   }
+   },
+   "note": "v11: the MAGI-2 package shot (Q02x); same exposure and chroma as before, white higher by the package's glow; its correction stands"
   },
   {
    "exposure": 0.3267750144004822,
@@ -2451,7 +2452,7 @@
     "sat": 0.9895
    },
    "cdl_from": "S073",
-   "note": "the cover two-shot (Q12's seated wide, pushed in) takes the correction of the wide it comes from"
+   "note": "v11: the MAGI-2 wide on the wall (Q13w), measured within 0.01 of S073 in exposure, range and chroma, so it keeps S073's correction"
   },
   {
    "exposure": 0.33332499861717224,

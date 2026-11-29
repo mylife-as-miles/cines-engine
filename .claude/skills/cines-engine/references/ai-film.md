@@ -99,6 +99,7 @@ Cut by `editing.md`: emotion and story before continuity; join re-rendered start
 
 - Keep an edit list (`edit/edit.json`: clip path, in, out, transition, notes) and build the cut with ffmpeg from it, so the edit is repeatable: conform every clip first (`fps=24,scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p`), then trim/concat or `xfade`.
 - Cut on action and on sound; generated clips often start and end slow, so trim the first and last half second.
+- **Fix a glitch with a first-and-last-frame generation.** MAGI-2 (Sand AI) is on Higgsfield (MCP: `models_explore`, `estimate_video_cost`, `generate_video`, `jobs_wait`). Give it the shot's own first frame (paint the wrong object out) and its own last frame, so the new shot cuts in and out invisibly. A glitch can become a beat this way: Oren's package re-forms into the bag in his light (Oren lesson 65). Quote before generating, and generate only on the author's go.
 - **Cover a broken shot with the film's own footage before paying for a pickup.** Use a still stretch of the right angle, pushed in, played back then forward, with the broken shot's own sound (`tools/cover_shot.py`; the assembler's `audio` + `audio_from`). Oren's Q13 wide put the pair inside another laundrette (lesson 57).
 - Vertical versions: re-generate with `aspect_ratio: "9:16"` for hero shots, or use the Reframe model, or crop with a keyed pan (`crop=ih*9/16:ih:x='…'`) — never letterbox a 16:9 into a Short.
 
