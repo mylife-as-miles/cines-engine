@@ -268,7 +268,7 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | Shot | Starts | Length | Kind | Picture (source) | Type and cards | Voice it covers |
 | --- | --- | --- | --- | --- | --- | --- |
 | 09-00 | 11:47.25 | 6.00 s | 3d | `visiting_room` `wide`, push in at 1.6 %/s | `chapter` (n=09&title=When%3F&out=4.50) | (no voice) |
-| 09-01 | 11:53.25 | 4.04 s | real | REAL IN-1 (CECC 2026 official feed) from 20.70 s, crop 980 px wide, grade archive | `place` (a=2026&pre=SEPTEMBER) | 09.01 “In September, he sat before the commission again.” |
+| 09-01 | 11:53.25 | 4.04 s | real | REAL IN-19 (CECC feed, the 2026 hearing room) from 0.30 s, crop 1280 px wide, grade archive |  | 09.01 “In September, he sat before the commission again.” |
 | 09-02 | 11:57.29 | 5.17 s | doc | REAL IN-1 from 9.15 s on the screen of `home/tv` |  | 09.02 “Some things had improved, he told them. More visits. A few b…” |
 | 09-03 | 12:02.45 | 5.33 s | 3d | `visiting_room` `reverse`, drift at 3.2 %/s |  | 09.03 “He described a sister who had aged dramatically: slumped ove…” |
 | 09-04 | 12:07.79 | 4.71 s | 3d | `visiting_room` `reverse`, drift at 3.2 %/s, framed 1.55x |  | 09.03 “He described a sister who had aged dramatically: slumped ove…” |
@@ -391,7 +391,6 @@ The official 2024 stream (V01) is not in hand. Each line sits where his voice wi
 - **08-01** (10:00.41): Gene's photograph (P07) is not in hand: its fallback, home dining_gene.
 - **08-08** (10:35.50): NBC's report cuts to the photograph of Dawn with an unidentified man (photo 05) at 143.7 s, under 'to me': the film cuts away to Gene's statue at 143.55 s, so that man is never shown as anyone.
 - **08-16b** (11:13.79): Tim's promise begins while Reuters shows family photographs (one of them photo 05): his voice plays over the empty chair until Reuters cuts to him.
-- **09-01** (11:53.25): The 2026 hearing muted under the narrator, in a pause where he reads (IN-1 9.15-10.8).
 - **09-16** (13:02.50): P03 is not in hand: its fallback P12, full frame, still; the second and last use.
 - v3.1 camera (28 Nov 2026, the author: 'the blender scene is still an image without the camera tilting'): every 3D shot has a `move` chosen by its content (push_in, pull_out, pan, tilt, truck, pedestal, crane, drift) and a `speed` in % of the frame's width a second as shot_motion.py measures it (`pace`: fast 5.5 in the first three minutes and the fast montages, story 3.2, hold 2.0 on the verdict, Gene's death and the empty chair), planned by tools/assemble.py plan_move on the depth parallax, eased with no stall; neighbouring shots go opposite ways. The match-cut sources keep a plain push carried over the cut.
 - v3.1 narration (28 Nov 2026, new sources): 1:24 'She loved entering sweepstakes with their mother, he told Reuters.'; 5:17 'What her brother and the authorities both say: ...'; 13:13 'As of November 2026, Dawn Michelle Hunt is still in prison in China. Her family, and the State Department, are still calling for her release on humanitarian grounds.' Re-voiced with Kokoro am_michael at their chapters' speeds and ASR-checked.

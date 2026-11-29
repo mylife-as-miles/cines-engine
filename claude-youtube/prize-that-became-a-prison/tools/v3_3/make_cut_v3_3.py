@@ -13,6 +13,7 @@ Writes design/edit/cut_v3_3.json.
    running or entering under it. The chapter super leaves the shot it sat on.
 4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card
    rides on a picture instead), the renders given their full length where the voice allows.
+8. Chapter 09 opens in the real hearing room (the commission's wide shot).
 7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.
 6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.
 5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk
@@ -132,6 +133,15 @@ for ch in cut["chapters"]:
     ch["shots"].insert(si, {"id": "09-19c", "at": "09.R3", "clip": "IN-17", "sync": "09.R3", "crop": [0, 250, 720],
                             "crop1": [40, 268, 640], "grade": "archive", "card": {"maxw": 720},
                             "row": "his appeal after the 2026 hearing, framed under the clip's own captions"})
+
+# --- 8. "In September, he sat before the commission again." over the real room: the wide of the September 2026
+# hearing from the commission's feed (IN-19, the author's upload), in place of Tim's close shot (he follows at 09-08)
+for ch in cut["chapters"]:
+    for k, s in enumerate(ch["shots"]):
+        if s["id"] == "09-01":
+            ch["shots"][k] = {"id": "09-01", "at": s["at"], "clip": "IN-19", "src": 0.3, "crop": [0, 0, 1280],
+                              "crop1": [48, 27, 1184], "grade": "archive", "was": "IN-1 (Tim, close)",
+                              "row": "the real hearing room, wide (CECC feed), a slow push"}
 
 # --- 1. no depth warp anywhere
 cut["parallax"] = False

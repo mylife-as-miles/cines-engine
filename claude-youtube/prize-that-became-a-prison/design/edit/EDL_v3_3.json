@@ -19917,30 +19917,22 @@
    "start_frame": 17118,
    "source": {
     "kind": "clip",
-    "clip": "IN-1",
-    "file": "archive/media/cecc2026_tim_gene_passage.mp4",
-    "src_in": 20.7,
+    "clip": "IN-19",
+    "file": "archive/media/cecc2026_smith_opening.mp4",
+    "src_in": 0.3,
     "frames": 97,
     "crop": [
-     150,
      0,
-     980
+     0,
+     1280
     ],
     "crop1": [
-     190,
-     20,
-     920
+     48,
+     27,
+     1184
     ],
     "grade": "archive",
-    "type": [
-     {
-      "mode": "place",
-      "look": "B",
-      "hash": "a=2026&pre=SEPTEMBER",
-      "t0": 1.462,
-      "tin": 0.0
-     }
-    ]
+    "type": []
    },
    "voice": [
     {
@@ -19948,7 +19940,7 @@
      "text": "In September, he sat before the commission again."
     }
    ],
-   "note": "The 2026 hearing muted under the narrator, in a pause where he reads (IN-1 9.15-10.8).",
+   "row": "the real hearing room, wide (CECC feed), a slow push",
    "cat": "real"
   },
   {

@@ -5524,27 +5524,21 @@
     {
      "id": "09-01",
      "at": "09.01",
-     "clip": "IN-1",
-     "src": 20.7,
+     "clip": "IN-19",
+     "src": 0.3,
      "crop": [
-      150,
       0,
-      980
+      0,
+      1280
      ],
      "crop1": [
-      190,
-      20,
-      920
+      48,
+      27,
+      1184
      ],
      "grade": "archive",
-     "type": [
-      {
-       "mode": "place",
-       "hash": "a=2026&pre=SEPTEMBER",
-       "at": "09.01@0.4"
-      }
-     ],
-     "note": "The 2026 hearing muted under the narrator, in a pause where he reads (IN-1 9.15-10.8)."
+     "was": "IN-1 (Tim, close)",
+     "row": "the real hearing room, wide (CECC feed), a slow push"
     },
     {
      "id": "09-02",
@@ -6139,5 +6133,5 @@
   "H.R. 5491's first page and the S7 release are not in hand (10:35): Tim's desk stands in, logged as an asset wanted."
  ],
  "note_v3_2": "Animatic v3.2: cut_v3.json with the 16 GPU renders of package 2 in place of the 2.5D plate moves they were made for\n(design/GPU_PACKAGE_2.md). Writes design/edit/cut_v3_2.json; the voice clock, the type, the cards and the sound stay.\n\nRules: a render replaces a shot only at the render's own framing or a mild crop of it (z <= 1.3); close inserts (z >= 1.6),\nboth sides of a \"continue\" match cut, 07-01 (M6 cannot play backwards) and the chapter 5 pool shots (the letter must not\nappear before 07-14) keep their plates. A render is never stretched or held: where a shot is longer than its render,\nthe neighbouring cut moves (05-06 starts 1.1 s sooner, 08-17 0.4 s later) or the shot is split (07-14b, the testimony\ncard on the dark ground).",
- "note_v3_3": "Animatic v3.3, from design/edit/cut_v3_2.json, on the author's notes of 29 Nov 2026 (\"the visuals feel rushed\",\n\"stop stretching the Blender scenes\", \"give each chapter a title card\", \"let the title music fit the title\").\nWrites design/edit/cut_v3_3.json.\n\n1. No depth warp: every plate shot is a plain push or drift of the still (the 2.5D parallax stretched faces and doubled\n   edges). Real camera moves stay only where a GPU render exists (the R-* clips).\n2. The title: the freeze after his line is cut to 1.5 s, the title holds 6.5 s, and the title music (G2) enters on the\n   cut to the title and resolves over chapter 01's card, so the picture and its music begin and end together and Tim\n   comes in after a breath.\n3. Chapter cards, as fern and the other films about this case do it: every chapter opens on its own picture with its\n   number and title and no voice (6.0 s; chapter 01's is 4.5 s and is also the breath after the title), with the score\n   running or entering under it. The chapter super leaves the shot it sat on.\n4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card\n   rides on a picture instead), the renders given their full length where the voice allows.\n7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.\n6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.\n5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk\n   (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table\n   laptop it was built on.\n"
+ "note_v3_3": "Animatic v3.3, from design/edit/cut_v3_2.json, on the author's notes of 29 Nov 2026 (\"the visuals feel rushed\",\n\"stop stretching the Blender scenes\", \"give each chapter a title card\", \"let the title music fit the title\").\nWrites design/edit/cut_v3_3.json.\n\n1. No depth warp: every plate shot is a plain push or drift of the still (the 2.5D parallax stretched faces and doubled\n   edges). Real camera moves stay only where a GPU render exists (the R-* clips).\n2. The title: the freeze after his line is cut to 1.5 s, the title holds 6.5 s, and the title music (G2) enters on the\n   cut to the title and resolves over chapter 01's card, so the picture and its music begin and end together and Tim\n   comes in after a breath.\n3. Chapter cards, as fern and the other films about this case do it: every chapter opens on its own picture with its\n   number and title and no voice (6.0 s; chapter 01's is 4.5 s and is also the breath after the title), with the score\n   running or entering under it. The chapter super leaves the shot it sat on.\n4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card\n   rides on a picture instead), the renders given their full length where the voice allows.\n8. Chapter 09 opens in the real hearing room (the commission's wide shot).\n7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.\n6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.\n5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk\n   (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table\n   laptop it was built on.\n"
 }
