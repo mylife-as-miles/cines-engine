@@ -1166,150 +1166,31 @@
     },
     {
      "id": "01.T2",
-     "t24": true,
-     "say": "She received an email stating that she had won an all-expenses-paid trip to Hong Kong. She didn't believe it at first, but checked on the company and believed they were legitimate.",
-     "dur": 12.6,
-     "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.648-651",
+     "real": "IN-21",
+     "in": 105.85,
+     "out": 117.6,
+     "say": "She thought she won an all-expenses paid trip and a cash prize. She was really excited about it. She researched the company because, you know, she thought that it was a fake.",
+     "who": "Tim Hunt, Fox & Friends First, May 2026 (IN-21 105.85-117.6)",
      "card": {
       "keys": [
-       "all-expenses-paid trip"
+       "a cash prize.",
+       "a fake."
       ]
      },
-     "read_speed": 1.0,
-     "read_lead": "He said:",
-     "read": "audio/vo/scratch_v3/t24/01_T2.wav",
-     "read_dur": 11.58,
-     "dur_read": 11.641667,
-     "words_t": [
-      [
-       "She",
-       0.9
-      ],
-      [
-       "received",
-       1.1
-      ],
-      [
-       "an",
-       1.48
-      ],
-      [
-       "email",
-       1.72
-      ],
-      [
-       "stating",
-       2.14
-      ],
-      [
-       "that",
-       2.6
-      ],
-      [
-       "she",
-       2.92
-      ],
-      [
-       "had",
-       3.1
-      ],
-      [
-       "won",
-       3.24
-      ],
-      [
-       "an",
-       3.46
-      ],
-      [
-       "all-expenses-paid",
-       4.18
-      ],
-      [
-       "trip",
-       4.9
-      ],
-      [
-       "to",
-       5.26
-      ],
-      [
-       "Hong",
-       5.46
-      ],
-      [
-       "Kong.",
-       5.68
-      ],
-      [
-       "She",
-       6.84
-      ],
-      [
-       "didn't",
-       6.98
-      ],
-      [
-       "believe",
-       7.22
-      ],
-      [
-       "it",
-       7.48
-      ],
-      [
-       "at",
-       7.64
-      ],
-      [
-       "first,",
-       7.78
-      ],
-      [
-       "but",
-       8.26
-      ],
-      [
-       "checked",
-       8.58
-      ],
-      [
-       "on",
-       8.86
-      ],
-      [
-       "the",
-       9.06
-      ],
-      [
-       "company",
-       9.18
-      ],
-      [
-       "and",
-       9.52
-      ],
-      [
-       "believed",
-       9.9
-      ],
-      [
-       "they",
-       10.26
-      ],
-      [
-       "were",
-       10.62
-      ],
-      [
-       "legitimate.",
-       10.78
-      ]
-     ]
+     "was": "t24 read: She received an email stating that she had won an all-expens"
     },
     {
-     "id": "01.06",
-     "text": "His written statement calls the prize cash."
+     "id": "01.T2b",
+     "real": "IN-21",
+     "in": 119.05,
+     "out": 127.25,
+     "say": "But when she researched the company, the scammers, they put all the information online that she needed to, you know, set her mind at ease.",
+     "who": "Tim Hunt, Fox & Friends First, May 2026 (IN-21 119.05-127.25)",
+     "card": {
+      "keys": [
+       "set her mind at ease."
+      ]
+     }
     },
     {
      "id": "01.07",
@@ -1338,93 +1219,17 @@
     },
     {
      "id": "01.T3",
-     "t24": true,
-     "say": "She was in Hong Kong for 9 days and she told me that the organizers treated her well.",
-     "dur": 7.0,
-     "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.652-653",
+     "real": "IN-21",
+     "in": 127.5,
+     "out": 135.7,
+     "say": "She went and she was treated very well, she said, and she was in Hong Kong first. She was there for nine days.",
+     "who": "Tim Hunt, Fox & Friends First, May 2026 (IN-21 127.5-135.7)",
      "card": {
-      "keys": [],
-      "hold": "treated her well"
-     },
-     "read_speed": 1.0,
-     "read_lead": "He told them:",
-     "read": "audio/vo/scratch_v3/t24/01_T3.wav",
-     "read_dur": 6.478,
-     "dur_read": 6.541667,
-     "words_t": [
-      [
-       "She",
-       1.18
-      ],
-      [
-       "was",
-       1.36
-      ],
-      [
-       "in",
-       1.5
-      ],
-      [
-       "Hong",
-       1.72
-      ],
-      [
-       "Kong",
-       1.98
-      ],
-      [
-       "for",
-       2.38
-      ],
-      [
-       "9",
-       2.65
-      ],
-      [
-       "days",
-       2.92
-      ],
-      [
-       "and",
-       3.76
-      ],
-      [
-       "she",
-       3.84
-      ],
-      [
-       "told",
-       4.0
-      ],
-      [
-       "me",
-       4.24
-      ],
-      [
-       "that",
-       4.46
-      ],
-      [
-       "the",
-       4.64
-      ],
-      [
-       "organizers",
-       4.76
-      ],
-      [
-       "treated",
-       5.28
-      ],
-      [
-       "her",
-       5.78
-      ],
-      [
-       "well.",
-       5.98
+      "keys": [
+       "nine days."
       ]
-     ]
+     },
+     "was": "t24 read: She was in Hong Kong for 9 days and she told me that the org"
     },
     {
      "id": "01.h1",
@@ -1625,8 +1430,33 @@
      "parallax": false
     },
     {
+     "id": "01-18t",
+     "at": "01.T2@0.6",
+     "screen": "home/tv",
+     "tex": {
+      "clip": "IN-21",
+      "sync": "01.T2",
+      "crop": [
+       40,
+       140,
+       340,
+       191
+      ]
+     },
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "focus_uv": [
+      0.62,
+      0.4
+     ],
+     "sound": "the domestic tick",
+     "row": "Tim on Fox (May 2026), his box of the split screen, on the TV in the family home"
+    },
+    {
      "id": "01-20",
-     "at": "01.06-4.6",
+     "at": "01.T2b",
      "card": true,
      "anim": "ANIMATED BEAT: the hand typing (Cycles close-up)",
      "clip": "R-B1",
@@ -1640,9 +1470,14 @@
      "was": "home/kitchen_over drift"
     },
     {
-     "id": "01-21",
-     "at": "01.06",
-     "piece": "doc_cash"
+     "id": "01-20k",
+     "at": "01.T2b@0.55",
+     "plate": "home/kitchen",
+     "move": "push_in",
+     "speed": 2.0,
+     "pace": "hold",
+     "card": true,
+     "parallax": false
     },
     {
      "id": "01-24",
@@ -1726,7 +1561,7 @@
     },
     {
      "id": "01-30b",
-     "at": "01.T3+3.74",
+     "at": "01.T3@0.68",
      "card": true,
      "anim": "ANIMATED BEAT: Dawn walking in the Hong Kong rain (hongkong_street)",
      "clip": "R-B4",
@@ -1753,192 +1588,32 @@
     },
     {
      "id": "02.T1",
-     "t24": true,
-     "say": "She went sightseeing, shopping, and started to trust the organizers who put together her trip.",
-     "dur": 6.0,
-     "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.653-654",
+     "real": "IN-21",
+     "in": 135.95,
+     "out": 140.6,
+     "say": "And then, you know, she went around and she, you know, went on sightseeing trips.",
+     "who": "Tim Hunt, Fox & Friends First, May 2026 (IN-21 135.95-140.6)",
      "card": {
       "keys": [
-       "trust"
+       "sightseeing"
       ]
      },
-     "read_speed": 1.0,
-     "read_lead": "He went on:",
-     "read": "audio/vo/scratch_v3/t24/02_T1.wav",
-     "read_dur": 6.286,
-     "dur_read": 6.375,
-     "words_t": [
-      [
-       "She",
-       1.16
-      ],
-      [
-       "went",
-       1.3
-      ],
-      [
-       "sightseeing,",
-       1.48
-      ],
-      [
-       "shopping,",
-       2.32
-      ],
-      [
-       "and",
-       3.08
-      ],
-      [
-       "started",
-       3.12
-      ],
-      [
-       "to",
-       3.44
-      ],
-      [
-       "trust",
-       3.7
-      ],
-      [
-       "the",
-       3.92
-      ],
-      [
-       "organizers",
-       4.12
-      ],
-      [
-       "who",
-       4.62
-      ],
-      [
-       "put",
-       5.02
-      ],
-      [
-       "together",
-       5.22
-      ],
-      [
-       "her",
-       5.6
-      ],
-      [
-       "trip.",
-       5.8
-      ]
-     ]
+     "was": "t24 read: She went sightseeing, shopping, and started to trust the org"
     },
     {
      "id": "02.T2",
-     "t24": true,
-     "say": "After exploring Hong Kong, she was asked if she wanted to visit mainland China. After her positive experience in Hong Kong, she agreed.",
-     "dur": 9.0,
-     "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.655-657",
+     "real": "IN-21",
+     "in": 140.85,
+     "out": 147.2,
+     "say": "And then the scammers told her, hey, look, do you want to fly to mainland China? And she did.",
+     "who": "Tim Hunt, Fox & Friends First, May 2026 (IN-21 140.85-147.2)",
      "card": {
       "keys": [
-       "she agreed."
+       "mainland China?",
+       "And she did."
       ]
      },
-     "read_speed": 1.0,
-     "read": "audio/vo/scratch_v3/t24/02_T2.wav",
-     "read_dur": 9.31,
-     "dur_read": 9.375,
-     "words_t": [
-      [
-       "After",
-       0.0
-      ],
-      [
-       "exploring",
-       0.34
-      ],
-      [
-       "Hong",
-       0.92
-      ],
-      [
-       "Kong,",
-       1.24
-      ],
-      [
-       "she",
-       2.22
-      ],
-      [
-       "was",
-       2.32
-      ],
-      [
-       "asked",
-       2.46
-      ],
-      [
-       "if",
-       2.82
-      ],
-      [
-       "she",
-       3.06
-      ],
-      [
-       "wanted",
-       3.22
-      ],
-      [
-       "to",
-       3.44
-      ],
-      [
-       "visit",
-       3.64
-      ],
-      [
-       "mainland",
-       3.88
-      ],
-      [
-       "China.",
-       4.34
-      ],
-      [
-       "After",
-       5.68
-      ],
-      [
-       "her",
-       5.86
-      ],
-      [
-       "positive",
-       6.08
-      ],
-      [
-       "experience",
-       6.46
-      ],
-      [
-       "in",
-       7.0
-      ],
-      [
-       "Hong",
-       7.42
-      ],
-      [
-       "Kong,",
-       7.72
-      ],
-      [
-       "she",
-       8.5
-      ],
-      [
-       "agreed.",
-       8.68
-      ]
-     ]
+     "was": "t24 read: After exploring Hong Kong, she was asked if she wanted to vi"
     },
     {
      "id": "02.T3",
@@ -2095,91 +1770,17 @@
     },
     {
      "id": "02.T5",
-     "t24": true,
-     "say": "Before she left for her Australia trip, she was told that she also won some designer purses.",
-     "dur": 7.0,
-     "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.660-661",
+     "real": "IN-21",
+     "in": 147.45,
+     "out": 154.3,
+     "say": "And they're like, oh, yeah, you also want some purses and we're going to fly you to Australia for the next part of the trip.",
+     "who": "Tim Hunt, Fox & Friends First, May 2026 (IN-21 147.45-154.3)",
      "card": {
       "keys": [
-       "designer purses."
-      ],
-      "hold": "some designer purses"
-     },
-     "read_speed": 1.0,
-     "read_lead": "He told them:",
-     "read": "audio/vo/scratch_v3/t24/02_T5.wav",
-     "read_dur": 6.784,
-     "dur_read": 6.875,
-     "words_t": [
-      [
-       "Before",
-       1.12
-      ],
-      [
-       "she",
-       1.48
-      ],
-      [
-       "left",
-       1.68
-      ],
-      [
-       "for",
-       1.9
-      ],
-      [
-       "her",
-       2.12
-      ],
-      [
-       "Australia",
-       2.22
-      ],
-      [
-       "trip,",
-       2.74
-      ],
-      [
-       "she",
-       3.74
-      ],
-      [
-       "was",
-       3.76
-      ],
-      [
-       "told",
-       3.92
-      ],
-      [
-       "that",
-       4.28
-      ],
-      [
-       "she",
-       4.54
-      ],
-      [
-       "also",
-       4.7
-      ],
-      [
-       "won",
-       5.06
-      ],
-      [
-       "some",
-       5.3
-      ],
-      [
-       "designer",
-       5.56
-      ],
-      [
-       "purses.",
-       6.0
+       "some purses"
       ]
-     ]
+     },
+     "was": "t24 read: Before she left for her Australia trip, she was told that sh"
     },
     {
      "id": "02.h1",
@@ -2225,16 +1826,6 @@
      "speed": 5.5,
      "pace": "fast",
      "gain": 0.833,
-     "parallax": false
-    },
-    {
-     "id": "02-04",
-     "at": "02.T2+5.58",
-     "card": true,
-     "plate": "hotel_room/overhead",
-     "move": "push_in",
-     "speed": 2.0,
-     "pace": "hold",
      "parallax": false
     },
     {
@@ -6205,5 +5796,5 @@
   "H.R. 5491's first page and the S7 release are not in hand (10:35): Tim's desk stands in, logged as an asset wanted."
  ],
  "note_v3_2": "Animatic v3.2: cut_v3.json with the 16 GPU renders of package 2 in place of the 2.5D plate moves they were made for\n(design/GPU_PACKAGE_2.md). Writes design/edit/cut_v3_2.json; the voice clock, the type, the cards and the sound stay.\n\nRules: a render replaces a shot only at the render's own framing or a mild crop of it (z <= 1.3); close inserts (z >= 1.6),\nboth sides of a \"continue\" match cut, 07-01 (M6 cannot play backwards) and the chapter 5 pool shots (the letter must not\nappear before 07-14) keep their plates. A render is never stretched or held: where a shot is longer than its render,\nthe neighbouring cut moves (05-06 starts 1.1 s sooner, 08-17 0.4 s later) or the shot is split (07-14b, the testimony\ncard on the dark ground).",
- "note_v3_3": "Animatic v3.3, from design/edit/cut_v3_2.json, on the author's notes of 29 Nov 2026 (\"the visuals feel rushed\",\n\"stop stretching the Blender scenes\", \"give each chapter a title card\", \"let the title music fit the title\").\nWrites design/edit/cut_v3_3.json.\n\n1. No depth warp: every plate shot is a plain push or drift of the still (the 2.5D parallax stretched faces and doubled\n   edges). Real camera moves stay only where a GPU render exists (the R-* clips).\n2. The title: the freeze after his line is cut to 1.5 s, the title holds 6.5 s, and the title music (G2) enters on the\n   cut to the title and resolves over chapter 01's card, so the picture and its music begin and end together and Tim\n   comes in after a breath.\n3. Chapter cards, as fern and the other films about this case do it: every chapter opens on its own picture with its\n   number and title and no voice (6.0 s; chapter 01's is 4.5 s and is also the breath after the title), with the score\n   running or entering under it. The chapter super leaves the shot it sat on.\n4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card\n   rides on a picture instead), the renders given their full length where the voice allows.\n9. The Wells family: the narrator over his parents' photograph, then his father's own last line, before Tim's appeal.\n8. Chapter 09 opens in the real hearing room (the commission's wide shot).\n7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.\n6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.\n5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk\n   (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table\n   laptop it was built on.\n"
+ "note_v3_3": "Animatic v3.3, from design/edit/cut_v3_2.json, on the author's notes of 29 Nov 2026 (\"the visuals feel rushed\",\n\"stop stretching the Blender scenes\", \"give each chapter a title card\", \"let the title music fit the title\").\nWrites design/edit/cut_v3_3.json.\n\n1. No depth warp: every plate shot is a plain push or drift of the still (the 2.5D parallax stretched faces and doubled\n   edges). Real camera moves stay only where a GPU render exists (the R-* clips).\n2. The title: the freeze after his line is cut to 1.5 s, the title holds 6.5 s, and the title music (G2) enters on the\n   cut to the title and resolves over chapter 01's card, so the picture and its music begin and end together and Tim\n   comes in after a breath.\n3. Chapter cards, as fern and the other films about this case do it: every chapter opens on its own picture with its\n   number and title and no voice (6.0 s; chapter 01's is 4.5 s and is also the breath after the title), with the score\n   running or entering under it. The chapter super leaves the shot it sat on.\n4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card\n   rides on a picture instead), the renders given their full length where the voice allows.\n10. Tim's own voice (Fox, May 2026) in place of the narrator's stand-in reads of his story in chapters 01-02.\n9. The Wells family: the narrator over his parents' photograph, then his father's own last line, before Tim's appeal.\n8. Chapter 09 opens in the real hearing room (the commission's wide shot).\n7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.\n6. The family's photographs where the voice names the people (see PHOTO below); no photo is ever warped.\n5. Fixes: the cold open's 1.2 s slice of the check-in walk goes back to the scale; the walk plays at the check-in desk\n   (03.03). The reversed belt (03-18) goes back to the plate. The typing close-up (B1) now follows the evidence-table\n   laptop it was built on.\n"
 }

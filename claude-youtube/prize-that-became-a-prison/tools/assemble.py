@@ -111,6 +111,9 @@ CLIPS = {
     "IN-18": ("archive/media/wells_sr_cecc2026_cspan.mp4", "archive/media_wells_sr_cecc2026_transcript.json"),
     # NewsNation, May 2026 (vertical): the families before the Beijing visit; family photos, Tim, the Wells parents
     "IN-20": ("archive/media/newsnation2026_families_vertical.mp4", None),
+    # Fox & Friends First, May 2026: only the Dawn parts (the author: "pick only Michelle Hunt part, no one else"):
+    # Tim telling her story, 105.85-154.3 s; Tim's box is the left of a split screen from about 111 s
+    "IN-21": ("archive/media/fox2026_summit_families.mp4", "archive/media_fox2026_summit_transcript.json"),
     # the commission's own feed of the September 2026 hearing: the wide of the room (0-8 s), then Smith's opening
     "IN-19": ("archive/media/cecc2026_smith_opening.mp4", None),
 }
@@ -980,7 +983,8 @@ def write_md_v3(edl, cut):
             what = {"IN-1": "CECC 2026 official feed", "IN-13": "C-SPAN 2026", "IN-14": "NBC 5 Chicago 2024", "IN-15": "NBC 5 Chicago 2026",
                     "IN-16": "Reuters 2026", "IN-17": "Tim's message after the 2026 hearing",
                     "IN-18": "C-SPAN 2026, Nelson Wells Sr.", "IN-19": "CECC feed, the 2026 hearing room",
-                    "IN-20": "NewsNation 2026, the families"}[src["clip"]]
+                    "IN-20": "NewsNation 2026, the families",
+                    "IN-21": "Fox & Friends First 2026, Tim"}[src["clip"]]
             how = "still" if src.get("freeze_frame") == 0 else f"from {src['src_in']:.2f} s" + (" (freezes)" if src.get("freeze_frame") else "")
             return f"REAL {src['clip']} ({what}) {how}, crop {src['crop'][2]} px wide, grade {src['grade']}"
         if k == "photo":

@@ -13,6 +13,7 @@ Writes design/edit/cut_v3_3.json.
    running or entering under it. The chapter super leaves the shot it sat on.
 4. Minutes 1 to 5 re-cut to the voice: repeated angles out, near-empty testimony cards on the dark ground out (the card
    rides on a picture instead), the renders given their full length where the voice allows.
+10. Tim's own voice (Fox, May 2026) in place of the narrator's stand-in reads of his story in chapters 01-02.
 9. The Wells family: the narrator over his parents' photograph, then his father's own last line, before Tim's appeal.
 8. Chapter 09 opens in the real hearing room (the commission's wide shot).
 7. The ending: Tim's own appeal from his video after the 2026 hearing, before WHEN?.
@@ -172,6 +173,65 @@ for ch in cut["chapters"]:
         {"id": "09-19w2", "at": "09.RW", "clip": "IN-18", "sync": "09.RW", "crop": [180, 20, 780],
          "crop1": [200, 30, 740], "grade": "archive", "card": {"maxw": 720},
          "row": "Nelson Wells Sr. at the hearing (C-SPAN), cropped above the bug and the name plate"}]
+
+# --- 10. Tim's own voice for his story (IN-21, Fox & Friends First, May 2026; the author: "pick only Michelle Hunt
+# part"): the narrator's stand-in reads of his 2024 written testimony give way to Tim telling the same beats himself,
+# where he says them on Fox. 01.T1 (the 2024 hearing line), 02.T3 (the nine days on the mainland) and 02.T4 ("Once
+# again, she agreed") he does not say there: they stay as read. "His written statement calls the prize cash" (01.06)
+# goes: he says "a cash prize" himself. His face plays on the family's TV (the Fox split screen's left box, framed
+# under its banners), real media inside the set.
+FOX = "Tim Hunt, Fox & Friends First, May 2026 (IN-21 %s)"
+REAL = {
+    "01.T2": (105.85, 117.6, "She thought she won an all-expenses paid trip and a cash prize. She was really excited about "
+                             "it. She researched the company because, you know, she thought that it was a fake.",
+              {"keys": ["a cash prize.", "a fake."]}),
+    "01.T2b": (119.05, 127.25, "But when she researched the company, the scammers, they put all the information online "
+                               "that she needed to, you know, set her mind at ease.", {"keys": ["set her mind at ease."]}),
+    "01.T3": (127.5, 135.7, "She went and she was treated very well, she said, and she was in Hong Kong first. She was "
+                            "there for nine days.", {"keys": ["nine days."]}),
+    "02.T1": (135.95, 140.6, "And then, you know, she went around and she, you know, went on sightseeing trips.",
+              {"keys": ["sightseeing"]}),
+    "02.T2": (140.85, 147.2, "And then the scammers told her, hey, look, do you want to fly to mainland China? And she did.",
+              {"keys": ["mainland China?", "And she did."]}),
+    "02.T5": (147.45, 154.3, "And they're like, oh, yeah, you also want some purses and we're going to fly you to "
+                             "Australia for the next part of the trip.", {"keys": ["some purses"]}),
+}
+for ch in cut["chapters"]:
+    if ch["n"] not in ("01", "02"):
+        continue
+    voice = []
+    for v in ch["voice"]:
+        if v["id"] == "01.06":
+            continue
+        if v["id"] in REAL:
+            a, b, say, card = REAL[v["id"]]
+            voice.append({"id": v["id"], "real": "IN-21", "in": a, "out": b, "say": say, "who": FOX % f"{a}-{b}",
+                          "card": card, "was": "t24 read: " + v.get("say", "")[:60]})
+            if v["id"] == "01.T2":
+                a, b, say, card = REAL["01.T2b"]
+                voice.append({"id": "01.T2b", "real": "IN-21", "in": a, "out": b, "say": say,
+                              "who": FOX % f"{a}-{b}", "card": card})
+            continue
+        voice.append(v)
+    ch["voice"] = voice
+    shots = []
+    for s in ch["shots"]:
+        if s["id"] in ("01-21", "02-04"):              # the cash document (he says it); the overhead now 0.2 s long
+            continue
+        if s["id"] == "01-20":                         # the typing, on "when she researched the company"
+            s = {**s, "at": "01.T2b", "src": 0.1}
+        if s["id"] == "01-30b":                        # the rain walk inside its 4.0 s render
+            s = {**s, "at": "01.T3@0.68"}
+        shots.append(s)
+        if s["id"] == "01-18b":                        # Tim himself, on the family's TV, as he says it
+            shots.append({"id": "01-18t", "at": "01.T2@0.6", "screen": "home/tv",
+                          "tex": {"clip": "IN-21", "sync": "01.T2", "crop": [40, 140, 340, 191]},
+                          "zoom": [1.0, 1.12], "focus_uv": [0.62, 0.4], "sound": "the domestic tick",
+                          "row": "Tim on Fox (May 2026), his box of the split screen, on the TV in the family home"})
+        if s["id"] == "01-20":                         # after the typing: the kitchen, where the email came
+            shots.append({"id": "01-20k", "at": "01.T2b@0.55", "plate": "home/kitchen", "move": "push_in",
+                          "speed": 2.0, "pace": "hold", "card": True})
+    ch["shots"] = shots
 
 # --- 1. no depth warp anywhere
 cut["parallax"] = False
