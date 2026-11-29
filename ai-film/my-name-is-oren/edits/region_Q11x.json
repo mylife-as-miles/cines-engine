@@ -1,0 +1,9 @@
+{
+ "_about": "4:12.83-4:14.58 (S067's opening, Q11 take frames 428-469): the folded lunch parcel Oren has carried all film glows with his warm-white light and re-forms into the carrier bag with rope handles that the takes show from here on (the author's direction). MAGI-2 on Higgsfield, take 1 (job 68ea8ac7), first frame = take frame 428 with the parcel composited into his hand, last frame = take frame 470 as it is. Only the parcel's corner of the frame is replaced, so Helena, his face and the street keep their own motion.",
+ "take": "out/takes/Q11_t1.mp4",
+ "out": "out/takes/Q11_t1_bag.mp4",
+ "frames": [428, 469],
+ "clip": "out/takes/higgsfield/68ea8ac7-be4d-49ff-8804-f7396e2871dd/clip.mp4",
+ "rect": [30, 345, 290, 480],
+ "feather": 10
+}

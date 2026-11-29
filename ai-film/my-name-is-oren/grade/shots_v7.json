@@ -369,8 +369,7 @@
      1.0
     ],
     "sat": 1.1408
-   },
-   "note": "v11: the MAGI-2 package shot (Q02x); same exposure and chroma as before, white higher by the package's glow; its correction stands"
+   }
   },
   {
    "exposure": 0.3267750144004822,
@@ -2130,7 +2129,8 @@
      1.0
     ],
     "sat": 1.15
-   }
+   },
+   "note": "v12: its first 1.75 s carry the MAGI-2 parcel-to-bag change in the lower-left corner only (tools/region_insert.py); the rest is the take's own picture"
   },
   {
    "exposure": 0.3493460416793823,
