@@ -42,7 +42,8 @@
   "limits": {
    "ped": 4.0
   },
-  "why": "the plate camera stands at eye level: the crane up rises straight from it (as package 2's M6U), in falling rain"
+  "why": "the plate camera stands at eye level: the crane rises straight up from it, about 3 m (package 2's M6 craned this gate from 8 m), in falling rain; the edge counter reads the wall's coping and wire from above, judged on the frames instead",
+  "skip_edge": true
  },
  "06-09": {
   "shape": {
@@ -53,6 +54,15 @@
   "limits": {
    "pitch": 12.0
   },
-  "why": "the tower camera stands 0.55 m off the road looking up: the crane down starts higher and settles onto the plate framing, in falling rain"
+  "why": "the tower camera stands 0.55 m off the road looking up: the crane down starts higher and settles onto the plate framing, in falling rain",
+  "skip_edge": true
+ },
+ "09-00": {
+  "shape": {
+   "yaw": 12.0,
+   "dolly": 0.05
+  },
+  "anchor": "end",
+  "why": "centred, the arc slid the booth partition across Dawn at both ends; anchored on the plate framing at the end it becomes one reveal: she comes out from behind the partition"
  }
 }

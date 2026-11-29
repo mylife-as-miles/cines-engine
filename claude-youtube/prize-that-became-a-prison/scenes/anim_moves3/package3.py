@@ -79,27 +79,50 @@ def records():
     return out
 
 
+def drop_order():
+    """drop_order.txt: the shots to leave out first if the run must stay under a ceiling (first line dropped first)."""
+    p = os.path.join(HERE, "drop_order.txt")
+    if not os.path.exists(p):
+        return []
+    out = []
+    for line in open(p):
+        out.extend(line.split("#", 1)[0].split())
+    return out
+
+
 def lists(recs):
     order = []
     for (stage, cam), shots in PL.combos().items():
         order.append(((stage, cam), shots))
+    reuse = REUSE if PL.selection() is None else {}          # option B: the author chose these shots explicitly
+    drops = drop_order()
     main_lines, reuse_lines, probe, mini, seen = [], [], [], [], set()
+    drop_lines = {}
     for (stage, cam), shots in order:
         blend = PL.blend_rel(stage, cam)
         for s in shots:
             line = f"{s['id']} {blend} {s['first']} {s['last']}"
-            (reuse_lines if s["id"] in REUSE else main_lines).append(line)
+            if s["id"] in drops:
+                drop_lines[s["id"]] = line
+            else:
+                (reuse_lines if s["id"] in reuse else main_lines).append(line)
             mid = (s["first"] + s["last"]) // 2
             probe.append(f"{s['id']} {blend} {mid} {mid}")
-            if stage not in seen and s["id"] not in REUSE:
+            if stage not in seen and s["id"] not in reuse:
                 seen.add(stage)
                 mini.append(f"{s['id']} {blend} {mid} {mid}")
     head = ["# plate shots as real camera moves (scenes/anim_moves3): <id> <blend> <first> <last>",
             f"# each file is the shot plus a {PL.HANDLE}-frame handle at each end; the cut uses first+{PL.HANDLE}.."
             f"last-{PL.HANDLE}", "# grouped by blend (one stage camera per blend) so a worker opens each file once"]
-    tail = ["", "# these stage cameras already have a rendered package-2 move in the cut (out/gpu_pkg2_results/mp4):",
-            "# render them last, or SKIP them to save credits"]
-    moves = "\n".join(head + main_lines + tail + reuse_lines) + "\n"
+    tail = []
+    if reuse_lines:
+        tail += ["", "# these stage cameras already have a rendered package-2 move in the cut (out/gpu_pkg2_results/mp4):",
+                 "# render them last, or SKIP them to save credits"] + reuse_lines
+    if drop_lines:
+        tail += ["", "# to stay at or under the credit ceiling these are left for last, the most dispensable at the bottom",
+                 "# (SKIP them, or stop the run when the ceiling is reached; see RUN_ON_GPU.md)"]
+        tail += [drop_lines[i] for i in reversed(drops) if i in drop_lines]
+    moves = "\n".join(head + main_lines + tail) + "\n"
     probe_s = "\n".join(["# one middle frame per shot: measures the real per-frame times (the frames count toward the run)"]
                         + probe) + "\n"
     mini_s = "\n".join(["# one middle frame of one shot per stage: the cheapest look at real times and quality"]
@@ -150,7 +173,7 @@ def note(m):
         n.append("safe move")
     if m.get("shrinks"):
         n.append(f"shrunk {m['shrinks']}x by the edge check")
-    if m["id"] in REUSE:
+    if m["id"] in REUSE and PL.selection() is None:
         n.append(f"package-2 {REUSE[m['id']]} covers this camera")
     if m.get("why"):
         n.append(m["why"])

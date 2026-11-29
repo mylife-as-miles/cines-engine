@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 cut = json.load(open(ROOT / "design/edit/cut_v3_3.json"))
 cut["paths"] = {"edl_json": "design/edit/EDL_v3_4.json", "edl_md": "design/edit/EDL_v3_4.md",
-                "film": "out/film/animatic_v3_4.mp4", "srt": "out/film/animatic_v3_4.srt", "shots": "out/film/shots_v3",
+                "film": "out/film/animatic_v3_4.mp4", "srt": "out/film/animatic_v3_4.srt", "shots": "out/film/shots_v3_4",
                 "sheets": "out/film/sheets_v3_4", "lines": "audio/vo/scratch_v3/lines.json", "mix": "out/audio/mix_v3_4.wav"}
 cut["note_v3_4"] = __doc__
 
@@ -46,9 +46,11 @@ def real(sid, clip, a, b, say, keys, was):
     return {"id": sid, "real": clip, "in": a, "out": b, "say": say, "who": who, "card": {"keys": keys}, "was": was}
 
 
-# NTD crops, 1920x1080 source: W = Tim with Wells Sr. beside him, T = Tim alone (x 1.5 apart: a clean size change)
+# NTD crops, 1920x1080 source: W = Tim with Wells Sr. beside him; T = a little closer on the two of them. NTD's camera
+# is behind his right shoulder, so a crop on Tim alone shows the back of his head (checked on the first render): his
+# face reads only with Wells Sr. in frame. NTD shots are never cut next to each other, so the rule still holds.
 W, W1 = [140, 0, 1340], [180, 10, 1280]
-T, T1 = [500, 10, 900], [530, 22, 840]
+T, T1 = [220, 0, 1220], [260, 12, 1140]
 
 
 def ntd(sid, at, sync, crop, crop1, row):
@@ -186,7 +188,8 @@ for s in ch["shots"]:
     elif sid == "09-07":
         shots.append({**s, "at": "09.Q", "card": True})
     elif sid == "09-08":
-        shots.append(ntd("09-08", "09.Q+3.3", "09.Q", T, [540, 25, 820], "'When?' His face as he says it"))
+        shots.append(ntd("09-08", "09.Q+3.3", "09.Q", T, T1, "'When?' His face as he says it; Wells Sr. beside him "
+                                                             "wipes his eyes"))
     elif sid == "09-09":
         continue
     elif sid == "09-10":

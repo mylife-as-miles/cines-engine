@@ -6,7 +6,7 @@
   "edl_md": "design/edit/EDL_v3_4.md",
   "film": "out/film/animatic_v3_4.mp4",
   "srt": "out/film/animatic_v3_4.srt",
-  "shots": "out/film/shots_v3",
+  "shots": "out/film/shots_v3_4",
   "sheets": "out/film/sheets_v3_4",
   "lines": "audio/vo/scratch_v3/lines.json",
   "mix": "out/audio/mix_v3_4.wav"

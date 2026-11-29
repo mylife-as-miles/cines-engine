@@ -1615,6 +1615,12 @@ def join_cmd(args):
     got = probe_frames(tmp)
     if got != edl["total_frames"]:
         raise SystemExit(f"joined {got} frames, the EDL has {edl['total_frames']}")
+    # the concat demuxer opens each shot only when it reaches it, minutes after the check above: a shot re-rendered
+    # meanwhile (another cut's render sharing this shot folder) would go in unnoticed, out of step with the mix
+    changed = [e["id"] for e in edl["shots"] if not is_current(e)]
+    if changed:
+        tmp.unlink(missing_ok=True)
+        raise SystemExit(f"shots changed while joining (another render writing to {SHOTS}?): {changed}")
     if v1:
         tmp.rename(FILM)
         print(f"wrote {FILM}: {got} frames, {tc(got / FPS)}")

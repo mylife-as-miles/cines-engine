@@ -124,6 +124,7 @@ def shots(only=None):
             voice=" / ".join(v["text"] for v in s.get("voice", []))[:200],
             type=[t.get("mode") for t in (src.get("type") or [])],
             edge_tol=o.get("edge_tol"), back_tol=o.get("back_tol"), scale=o.get("scale"),
+            skip_edge=o.get("skip_edge", False),
         )
         out.append(d)
     return out

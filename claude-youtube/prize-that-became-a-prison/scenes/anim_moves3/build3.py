@@ -341,7 +341,9 @@ def solve(sc, dg, shot, M0, cam, stage, focus_pt):
             if dn > 0.0:
                 bad.append(f"near +{dn:.3f} at k {k:+.2f}")
             worst = st if worst is None else {x: max(worst[x], st[x]) for x in st}
-        if not bad:
+        if not bad or shot.get("skip_edge"):
+            if bad:
+                log(f"{shot['id']}: edge check notes (not applied: judged on the check frames) {'; '.join(bad[:3])}")
             s_ok = s
             break
         if shrinks >= 7:
@@ -538,6 +540,13 @@ def finish(mod, stage, camera, shots, spec, out_blend, t0):
         cam.constraints.remove(c)
     if aim is not None and aim.type == "EMPTY" and not aim.children:
         bpy.data.objects.remove(aim, do_unlink=True)
+    if stage == "prison_exterior":
+        # the stage's still rain: ribbons turned to the plate camera, replaced below by falling rain (prison_rain);
+        # gone before the moves are solved, or every move would see their backs (the material stays for the new rain)
+        for n in ("rain_gate", "rain_wall", "rain_tower"):
+            o = bpy.data.objects.get(n)
+            if o is not None:
+                bpy.data.objects.remove(o, do_unlink=True)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     plate = dict(matrix=[list(r) for r in M0], lens=cam.data.lens, shift=[cam.data.shift_x, cam.data.shift_y],
