@@ -29,7 +29,7 @@ WARM, COLD = np.array([1.04, 0.76, 0.50], np.float32), np.array([0.56, 0.64, 0.7
 SHOTS = [('SHOT 1 · THE FLEET COMES DOWN · symmetry', 6.0, 'From among the armies: the Weir centred on the horizon, and above it the fleet coming down out of the cloud, rank above rank.'),
          ('SHOT 2 · THE PORTS · leading lines (made: the Magi 2 take)', 5.0, 'One hull, its lines running to the stern. Its gunports open one after another, bow to stern.'),
          ('SHOT 3 · IN CLEAR · depth, over the shoulder', 5.0, 'Far off the flagship\'s lamp flashes. A signalman takes it down; an officer reads over his shoulder.'),
-         ('SHOT 4 · NEVER SEEN THE GROUND · a frame within a frame', 4.0, 'From inside the gun deck: the gunners\' backs at the open port, and through it the ground far below.'),
+         ('SHOT 4 · NEVER SEEN THE GROUND · a frame within a frame', 4.0, 'Inside the gun deck: two young gunners at an open port, a third pushing in; through it the ground far below and the fleet under them.'),
          ('SHOT 5 · THE ARMIES LOOK UP · silhouette', 5.0, 'From behind the spears, black against the last of the day: there is more ship than sky.')]
 
 
@@ -182,21 +182,46 @@ def shot3(u):
 
 
 def shot4(u):
-    """never seen the ground: a frame within a frame. From inside the gun deck: the open port, the gunners' backs dark
-    against it, and through it what they are looking at: the plain far below, the armies on it"""
-    c = np.zeros((PH, CW, 3), np.float32) + np.array([12, 10, 9], np.float32)
-    for yy in range(0, PH, 44):
-        c[yy:yy + 2] = np.array([24, 20, 17], np.float32)                     # the deck's planking, hardly seen
-    x0, y0, x1, y1 = 420, 120, 860, 400
-    view = sky(u, horizon=0.60, seed=23, low=0.18)[60:60 + (y1 - y0), 300:300 + (x1 - x0)].copy()
-    hy = int((y1 - y0) * 0.60) - 36; r2 = np.random.default_rng(9)
-    for x in np.sort(r2.uniform(40, x1 - x0 - 40, 60)):                      # the armies, very small, far below
-        cv2.line(view, (int(x), hy + 60), (int(x), hy + 54), (10, 9, 9), 1)
+    """never seen the ground: a frame within a frame. From inside the gun deck, square to the ship's side, on the axis of
+    one gunport: the port a square of dusk in a dark wall, the gun running out through it, a young gunner kneeling at
+    each side of the barrel, dark against it. The one on the right leans in to look. Through the port: the horizon high,
+    the plain far below, and ships of the lower ranks hanging under us. (Shapes only: a take is made from the approved
+    references and its prompt, never from this)"""
+    c = np.zeros((PH, CW, 3), np.float32) + np.array([13, 14, 16], np.float32)
+    for xx in range(40, CW, 150):
+        c[58:, xx:xx + 16] = np.array([23, 25, 29], np.float32)                 # the ship's ribs: white timber in the dark
+    c[:52] = np.array([20, 21, 24], np.float32); c[52:58] = np.array([34, 34, 36], np.float32)  # a beam overhead
+    for yy in range(470, PH, 26):
+        c[yy:yy + 2] = np.array([30, 27, 24], np.float32)                       # the deck's planks
+    x0, y0, x1, y1 = 490, 110, 790, 410; w, h = x1 - x0, y1 - y0
+    g = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    view = np.array([112, 113, 118], np.float32) * (1 - g) + np.array([46, 48, 54], np.float32) * g + np.zeros((h, w, 3), np.float32)   # the plain: pale with haze far off, darker under us
+    view[:46] = np.array([74, 78, 86], np.float32); view[46:60] = np.array([228, 192, 150], np.float32)       # storm cloud, and under it the pale band on the horizon
+    cv2.line(view, (0, 78), (w, 80), (34, 35, 39), 3, cv2.LINE_AA)              # the Weir, far off
+    for xx in range(116, 190, 10):
+        cv2.line(view, (xx, 78), (xx, 80), (176, 156, 132), 2)                  # its arches
+    for k, yy in enumerate((112, 128, 146)):
+        cv2.line(view, (18 + 16 * k, yy), (w - 40 + 8 * k, yy + 3), (28, 28, 31), 2, cv2.LINE_AA)   # the armies: three thin dark lines
+    rs, als = SHIP_SIDE
+    for sc, sx, sy, hz in ((0.050, 40, 160, 0.34), (0.085, 150, 208, 0.20)):
+        paste(view, dusk(rs, als, haze=hz, sky=(100, 102, 108)), als, sx + 12 * u, sy + 10 * u, sc)   # ships of the lower ranks, under us, sinking
     c[y0:y1, x0:x1] = view
-    cv2.rectangle(c, (x0 - 10, y0 - 10), (x1 + 10, y1 + 10), (46, 38, 30), 10)                                  # the port's frame, the dusk on its inner edge
-    a_in = float(np.clip((u * 4.0 - 0.4) / 1.6, 0, 1)); black = np.array([0.045, 0.04, 0.035], np.float32)
-    for idx, x, yq, sc in ((2, 330, 150 + 40 * (1 - a_in), 0.95), (4, 700, 120 + 50 * (1 - a_in), 1.05), (5, 520, 250 + 30 * (1 - a_in), 0.80)):
-        rgb, al = CREW[idx]; h = int(rgb.shape[0] * 0.42); paste(c, rgb[:h] * black, al[:h], x, yq, sc)        # backs, dark against the port
+    c[y0 - 14:y0, x0 - 14:x1 + 14] = np.array([40, 40, 44], np.float32); c[y1:y1 + 14, x0 - 14:x1 + 14] = np.array([60, 54, 48], np.float32)   # the port's timber
+    c[y0 - 14:y1 + 14, x0 - 14:x0] = np.array([36, 37, 41], np.float32); c[y0 - 14:y1 + 14, x1:x1 + 14] = np.array([156, 112, 68], np.float32)  # the dusk on its right-hand inner face
+    iron, dark, rim = (19, 19, 22), (15, 16, 19), (150, 106, 62)
+    cv2.fillPoly(c, [np.array([(640 - 22, y1 - 30), (640 + 22, y1 - 30), (640 + 70, PH), (640 - 70, PH)], np.int32)], iron, cv2.LINE_AA)   # the gun, seen from above and behind
+    cv2.line(c, (640 - 24, y1 - 28), (640 - 70, PH - 4), rim, 2, cv2.LINE_AA)   # the dusk along its left flank
+    cv2.rectangle(c, (640 - 118, PH - 60), (640 - 78, PH), (38, 32, 27), -1); cv2.rectangle(c, (640 + 78, PH - 60), (640 + 118, PH), (38, 32, 27), -1)   # its carriage
+
+    def kneeler(hx, hy, lean, side):
+        """a back and a head: flat, dark, the light of the port along the edge turned to it"""
+        hx, hy = int(round(hx)), int(round(hy)); sh = hy + 44; t = np.array([(hx - 62, sh), (hx + 62, sh), (hx + 78 - 30 * lean * side, PH), (hx - 78 - 30 * lean * side, PH)], np.int32)
+        cv2.fillPoly(c, [t], dark, cv2.LINE_AA); cv2.ellipse(c, (int(hx), int(hy)), (27, 34), 0, 0, 360, dark, -1, cv2.LINE_AA)
+        cv2.ellipse(c, (int(hx), int(hy)), (27, 34), 0, 180 if side > 0 else 270, 270 if side > 0 else 360, rim, 2, cv2.LINE_AA)
+        cv2.line(c, (int(hx - 62 * side), sh), (int(hx - 4 * side), sh - 6), rim, 2, cv2.LINE_AA)
+    kneeler(548, 292, 0.6, 1)                                                   # the one at the left of the gun: already looking down
+    e = float(np.clip((u - 0.12) / 0.6, 0, 1)); e = e * e * (3 - 2 * e)
+    kneeler(782 - 52 * e, 262 + 26 * e, e, -1)                                  # the one at the right: leans in to look
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
