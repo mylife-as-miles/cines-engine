@@ -8,9 +8,9 @@ A huge white wooden ship hangs in the air under heavy cloud at dusk. Along its s
 
 ## GLOBAL LOCKS
 Character identity — no person is in the frame.
-Vehicle identity — the ship exactly as @Image 1 and @Image 2, which are the same frame: its white planked hull, its bowsprit, its signal post with the brass arm and the dark lantern, its church, its tower with the slate spire and the two white banners. Nothing on it changes but its gunports.
+Vehicle identity — the ship exactly as @Image 1 and @Image 2, which are the same frame: its white planked hull, its bowsprit, its signal post with the brass arm and the unlit brass lantern, its church, its tower with the slate spire and the two white banners. Nothing on it changes but its gunports.
 Wardrobe override — none.
-Location / environment continuity — exactly @Image 1: open air under heavy grey cloud, pale warm light low on the left; the two far ships small at the lower left. Nothing changes place.
+Location / environment continuity — exactly @Image 1: open air under heavy grey cloud, pale warm light low on the left; the two far ships small at the lower left. Nothing changes place: the cloud holds its place and its shape.
 Props and temporal state — ten gunports run along the ship's side, from the middle of the frame to its right edge. At the first frame every one is shut, as @Image 1 has them: a square lid of dark wood, flush with the white planks. At the last frame every one is open, as @Image 2 has them: the lid propped up and out on its top hinge, the opening dark, a dark iron gun in it.
 
 ## MOVIE COLOR
@@ -22,7 +22,7 @@ Camera package — ARRI Alexa 65, large format, spherical long lens, fine grain.
 No voice.
 
 ## AUDIO DESIGN
-Wind, high and low. One timber creak. Iron latches; heavy wooden lids knocking open, one after another.
+Wind. Timber creak. Iron latches. Wooden lids knocking.
 
 ## FIRST-FRAME ANCHOR
 The shot opens exactly on @Image 1 and ends exactly on @Image 2, the same framing throughout.
@@ -30,11 +30,11 @@ The shot opens exactly on @Image 1 and ends exactly on @Image 2, the same framin
 ## SHOT-BY-SHOT BREAKDOWN
 ### SHOT 1
 [TIME] 0.0–5.0 s
-[CAM] the view of @Image 1: from off the ship's bow and a little below its rail, looking up along its near side; the camera is planted and holds still.
-[BLOCK] Exactly as @Image 1: the bow and bowsprit on the left, the hull running away to the right and out of the right edge, the tower and its banners rising out of the top, the row of ten gunport lids along the side.
-[ACT] For the first three quarters of a second only the cloud and the banners move, slowly. Then the lid nearest the bow lifts: it swings up and outward on its top hinge, slowly, and stops, propped; in the dark behind it a gun comes forward into the opening. Each lid takes about a second to lift, and the next begins before the one before it has stopped: the opening runs along the hull from left to right as one slow wave and reaches the right edge of the frame at about 4 s. In the last second every port stands open and still, as @Image 2.
+[CAM] the view of @Image 1: from off the ship's bow and below its hull, level with the keel, looking up at its near side; the camera is planted and holds still.
+[BLOCK] Exactly as @Image 1: the bow and bowsprit on the left, the hull receding to the right and out of the right edge, the tower and its banners rising out of the top, the row of ten gunport lids along the side.
+[ACT] For the first three quarters of a second nothing moves but the banners, which hardly stir. Then the lid nearest the bow lifts: it swings up and outward on its top hinge and stops, propped. Each lid takes one second to lift, its gun coming forward in that same second to where @Image 2 has it. Each next lid begins a quarter of a second after the one before, from left to right, so four move at once. The first begins at 0.75 s; the tenth begins at 3 s and has stopped at 4 s. In the last second every port stands open and still, as @Image 2.
 [DIALOGUE] / V.O. none.
-[SFX] wind; a timber creak; latches and heavy lids, one after another.
+[SFX] wind; timber creak; iron latches; wooden lids knocking.
 [STATE OUT] @Image 2.
 
 ## PERFORMANCE ARC
@@ -44,7 +44,7 @@ Shut, then opening in order, then open and still.
 One shot, one action.
 
 ## PHYSICS LOCKS
-Normal speed and real weight. The ship is as large as a cathedral and as steady: it hangs exactly where @Image 1 has it. Each lid is thick wood on iron hinges: it swings up once, on its top edge, and stays up. The cloud drifts slowly; the banners hardly stir.
+Normal speed and real weight. The ship is as heavy and as steady as a building: it hangs exactly where @Image 1 has it. Each lid is thick wood on iron hinges: it swings up once, on its top edge, and stays up. The cloud holds its place and shape; the banners hardly stir.
 
 ## AUDIO LOCKS
 No speech and no voice of any kind. No narration. No music or singing.
@@ -54,7 +54,7 @@ No speech and no voice of any kind. No narration. No music or singing.
 [NEGATIVE] a cut · camera movement · the ship turning or drifting · captions or lettering · a voice
 
 ## GENERATION PRIORITY ORDER
-1. The first frame is @Image 1, the last is @Image 2, and the ship stays as it is  2. The gunports open one after another from the bow, slowly, as one wave, and only that  3. A still camera  4. Sound: wind, timber, latches and lids; no voice, no music
+1. The first frame is @Image 1, the last is @Image 2, and the ship stays as it is  2. The gunports open one after another from the bow, a quarter of a second apart, each taking one second, and only that  3. A still camera  4. Sound: wind, timber, latches, lids; no voice, no music
 
 ## FINAL STATE
 @Image 2.
