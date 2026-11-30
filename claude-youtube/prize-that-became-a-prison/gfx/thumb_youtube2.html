@@ -9,24 +9,29 @@ html,body{margin:0;background:#000}canvas{display:block}
    white statue crowds, Hoog's pale-grey dioramas; even LEMMiNO's dark frames light their one object hard), one hero
    thing big in frame, red on the key element only, and one huge word or none. The film's grey statues already speak
    that language; here they are lit like it. Red stays on the seam alone.
-     a  YES.      the inspection room as a pale diorama: Dawn, the two officers, her three bags, the tote's lining seam
-                  lit red (frames/raw/inspection_room/two_shot.png)   title: "One Answer at the Airport. Now She's Serving Life"
+     a  YES.      the inspection room as a pale diorama: an officer reaching toward Dawn, her suitcase between them, the
+                  question being asked (frames/raw/inspection_room/two_shot_pre.png)   title: "One Answer at the Airport. Now She's Serving Life"
      b  WHEN?     two pools of light on a grey stage: her luggage in one, Dawn alone in the other (LEMMiNO's spotlight)
                   (frames/raw/void_stage/divide.png)                  title: "From Prison, She Keeps Asking Her Brother One Question"
-     c  YOU WON.  her cell, lit pale: the bunk, the barred window's shaft, Dawn on the bunk (frames/raw/void_stage/
-                  cell_dawn.png)                                      title: "The Free Trip That Became a Life Sentence"
+     c  YOU WON.  her cell, dark, the barred window's shaft beside her on the bunk (the GPU render M7 at 3.4 s,
+                  out/thumbs/src/m7_cell.png)                         title: "Twelve Years Later, She's Still Waiting to Come Home"
+   Round 2 of set 2 (an independent read: B 47, A 41, C 41): A on the plate where the officer asks her, light on her; B
+   pushed in on her, the empty floor cut, bars' shadow across her light; C on the render where she sits clear of the
+   bunk, the cell dark, a title that no longer restates the twist.
    node <skill>/scripts/canvas_render.js gfx/thumb_youtube2.html stills out/thumbs2 a:0 b:0 c:0, then 1280x720 JPG (q 2). */
 const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
-const IMG = { a: '../frames/raw/inspection_room/two_shot.png', b: '../frames/raw/void_stage/divide.png', c: '../frames/raw/void_stage/cell_dawn.png' };
+const IMG = { a: '../frames/raw/inspection_room/two_shot_pre.png', b: '../frames/raw/void_stage/divide.png', c: '../out/thumbs/src/m7_cell.png' };
 // lift: [gamma (<1 brightens the mids), black floor 0-255, white point 0-255]; ink: the word's colour
 const V = {
-  a: { crop: [0.04, 0.02, 0.92], lift: [0.6, 30, 252], sat: 0.85, tint: [196, 204, 214, 0.10],
-       seam: [[0.541, 0.6096], [0.560, 0.607], [0.584, 0.6036], [0.610, 0.5975], [0.630, 0.599]],
-       ink: '#15171b', shadow: 'rgba(255,255,255,0.0)', words: [['YES.', 330, 1880, 300, 900, 640, 'right']] },
-  b: { crop: [0.14, 0.26, 0.72], lift: [0.62, 52, 255], sat: 1.0, tint: [150, 160, 175, 0.10],
-       ink: '#f4f6f8', shadow: 'rgba(0,0,0,0.6)', words: [['WHEN?', 300, 960, 300, 900, 900, 'center']] },
-  c: { crop: [0.15, 0.06, 0.50], lift: [0.55, 46, 252], sat: 1.0, tint: [190, 200, 214, 0.08],
-       ink: '#15171b', shadow: 'rgba(255,255,255,0.0)', words: [['YOU WON.', 300, 80, 300, 900, 1250]] },
+  a: { crop: [0.16, 0.12, 0.70], lift: [0.6, 30, 252], sat: 0.9, tint: [196, 204, 214, 0.10],
+       light: [[0.15, 0.55, 0.09, 'rgba(255,236,214,0.42)']],
+       ink: '#15171b', shadow: 'rgba(255,255,255,0.0)', words: [['YES.', 360, 70, 330, 900, 700]] },
+  b: { crop: [0.24, 0.20, 0.58], lift: [0.62, 52, 255], sat: 1.0, tint: [150, 160, 175, 0.10],
+       bars: { box: [0.60, 0.0, 0.84, 0.78], n: 6, w: 0.018, a: 0.38, slant: 0.06 },
+       ink: '#f4f6f8', shadow: 'rgba(0,0,0,0.6)', words: [['WHEN?', 300, 80, 300, 900, 900]] },
+  c: { crop: [0.10, 0.12, 0.64], lift: [0.85, 26, 255], sat: 1.0, tint: [150, 160, 175, 0.06],
+       light: [[0.505, 0.42, 0.05, 'rgba(200,215,240,0.28)']],
+       ink: '#f4f6f8', shadow: 'rgba(0,0,0,0.7)', words: [['YOU WON.', 300, 80, 290, 900, 1180]] },
 };
 const imgs = {};
 function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
@@ -55,6 +60,22 @@ window.draw = (mode) => {
   const s = src.getContext('2d'); s.drawImage(im, 0, 0);
   levels(s, IW, IH, v.lift, v.sat);
   if (v.tint) { s.save(); s.globalCompositeOperation = 'soft-light'; s.fillStyle = `rgba(${v.tint.slice(0, 3)},${v.tint[3]})`; s.fillRect(0, 0, IW, IH); s.restore(); }
+  for (const [fx, fy, r, col] of v.light || []) {            // light on her, to lift her off the wall
+    s.save(); s.globalCompositeOperation = 'screen';
+    const gr = s.createRadialGradient(fx * IW, fy * IH, 0, fx * IW, fy * IH, r * IW); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    s.fillStyle = gr; s.fillRect(0, 0, IW, IH); s.restore();
+  }
+  if (v.bars) {                                              // the shadow of bars across her light: a cell, not a stage
+    const { box: [x0, y0, x1, y1], n, w, a, slant } = v.bars;
+    s.save(); s.beginPath(); s.rect(x0 * IW, y0 * IH, (x1 - x0) * IW, (y1 - y0) * IH); s.clip();
+    s.fillStyle = `rgba(8,9,12,${a})`; s.filter = 'blur(3px)';
+    for (let k = 0; k < n; k++) {
+      const cx = x0 + (k + 0.5) * (x1 - x0) / n;
+      s.beginPath(); s.moveTo((cx - w / 2) * IW, y0 * IH); s.lineTo((cx + w / 2) * IW, y0 * IH);
+      s.lineTo((cx + w / 2 + slant) * IW, y1 * IH); s.lineTo((cx - w / 2 + slant) * IW, y1 * IH); s.closePath(); s.fill();
+    }
+    s.restore();
+  }
   if (v.seam) {                                              // the tote's lining seam, lit red: the one red in the frame
     const pts = v.seam.map(([x, y]) => [x * IW, y * IH]);
     const path = () => { s.beginPath(); pts.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); };
