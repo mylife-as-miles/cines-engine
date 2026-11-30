@@ -44,16 +44,20 @@ not committed: this repository is public and the photos are the family's. Publis
 
 | Variant | Picture | Paired title |
 | --- | --- | --- |
-| A `out/thumbs3/thumb_a.jpg` | LIFE. Her laugh (photo 01) behind a cell's steel bars | She Won a Free Trip. She Never Came Home |
-| B `out/thumbs3/thumb_b.jpg` | 12 YEARS. The flight attendant, wings pin in frame (photo 04) \| a cell wall under its barred window's cold light, joined by the tote's lining seam | The Free Trip That Became a Life Sentence |
-| C `out/thumbs3/thumb_c.jpg` | "YOU WON." Her smile (photo 03), the cell's barred window gold under the words, its light across her | One Answer at the Airport. Now She's Serving Life |
+| A `out/thumbs3/thumb_a.jpg` | YES. Her holiday snapshot (photo 03) as a print, beside the tote whose lining seam glows red | She Won a Free Trip. She Never Came Home |
+| B `out/thumbs3/thumb_b.jpg` | YEAR 12. The flight attendant, wings pin in frame (photo 04), on warm amber \| a cell wall under its barred window's cold light, joined by the lining seam pulled open on plain packets | The Free Trip That Became a Life Sentence |
+| C `out/thumbs3/thumb_c.jpg` | "YOU WON." Her laugh (photo 01) in a cold cell, the window behind her head, its bars' shadows on the wall | One Answer at the Airport. Now She's Serving Life |
 
-Independent reads, bar 42/60: round 1 C 39, B 37, A 34 (none pass: flat dark grounds lost in the dark feed; clip-art
-bars; C's window read as a house window; the seam as an LED strip; B's crop hid the uniform). Round 2 then: lit concrete
-walls (A cool, C warm); thick scuffed bars, one over her jaw's edge, no crossbar; her lipstick eased 20 % and the flash
-hotspot on her forehead graded back to skin (A); B wider to the wings pin (no mark on it), the seam a navy lining band
-with one red running stitch pulled open on a white sliver, the cell side the render's barred window in cold light; C's
-window the render's single row of five bars, its beam striped across her scarf, her ear run off the edge, the words on
-two lines.
+Independent reads, bar 42/60 (a new reader each round):
+- Round 1: C 39, B 37, A 34 (then A was her laugh behind steel bars, LIFE.; C her photo 03 under a gold window). None
+  passed: flat dark grounds lost in the dark feed; clip-art bars; C's window a house window; the seam an LED strip;
+  B's crop hid the uniform. Fixed: lit walls, scuffed bars, B wider to the wings pin (no mark on it), the seam a navy
+  lining band with one red running stitch, the render's real barred windows, words on two lines, the lipstick eased
+  and the forehead's flash hotspot graded back to skin.
+- Round 2: C 41, B 40, A 32. A's grin beside LIFE. read as a smug convict, a stock template; C's warm brown wall and big
+  smile read as a giveaway video; B's seam was a fleck at 160 px, its cream ground melted into the light feed, and
+  12 YEARS beside "Life Sentence" read as a contradiction. So: A became the snapshot-and-tote idea (YES.); C moved to
+  her laugh (photo 01, which suits "YOU WON.") in a cold slate cell; B went to warm amber, YEAR 12, and a seam pulled
+  open on what was sewn in.
 
 **Winner:** to be filled in from YouTube's Test & Compare.

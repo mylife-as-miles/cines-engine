@@ -10,19 +10,23 @@ html,body{margin:0;background:#000}canvas{display:block}
    Here: her family's photographs, cut out locally (BiRefNet lite, MIT, on the CPU; the photos never leave the
    machine), against the film's own prison renders. Red stays on the seam alone. The photos are the family's: the
    thumbnails need their OK before they are published, and the photos and cut-outs stay out of git (out/ is ignored).
-     a  LIFE.      her laugh behind a cell's bars (photo 01, IN-2)
-     b  12 YEARS   before | after: the flight attendant in warm light (photo 04, P04) | her empty cell (the plate
-                   void_stage/cell_close), split by the tote's red seam
-     c  "YOU WON." her smile (photo 03, IN-4), the cell's barred window behind her out of focus, its light the prize's
-                   gold (the GPU render M7's window, mirrored)
+     a  YES.       her holiday snapshot (photo 03, IN-4) as a print, beside the tote whose lining seam glows red (the
+                   trace piece's last frame, out/thumbs/src/trace_end.png)
+     b  YEAR 12    before | after: the flight attendant, wings pin in frame (photo 04, P04), on warm amber | a cell wall
+                   under its barred window's cold light (render M7's window), joined by the tote's lining seam, pulled
+                   open on the plain packets sewn into it
+     c  "YOU WON." her laugh (photo 01, IN-2) in a cold cell: the window behind her head, its bars' shadows on the wall
+   Round 1 had A as her laugh behind steel bars under LIFE. (read as a smug convict, a stock template; replaced).
    Titles and the independent reads: thumbs/README.md. Photo 03 is an enlarged web copy (RFA's 800 px), so it is shown
-   no bigger than 1.22x and softened 0.6 px; 02 (the mannequin beside her) and 07 (she is small) are not used.
+   small, as a print; 02 (the mannequin beside her) and 07 (she is small) are not used. Grading only on the faces: 01's
+   lipstick eased 20 % inside the mouth's box (red is the seam's) and its flash hotspot burned back to skin.
    Build: tools/thumbs/build_set3.sh (cut-outs into out/thumbs/src, the stills, 1280x720 JPGs and 160 px copies into
    out/thumbs3); the sheet is gfx/thumb_sheet3.html. */
 const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
 const SRC = {
   d01: '../out/thumbs/src/dawn01_cut.png', d03: '../out/thumbs/src/dawn03_cut.png', d04: '../out/thumbs/src/dawn04_cut.png',
-  m7: '../out/thumbs/src/m7_cell.png', cell: '../frames/raw/void_stage/cell_close.png',
+  m7: '../out/thumbs/src/m7_cell.png', trace: '../out/thumbs/src/trace_end.png',
+  p03: '../archive/media/photos/03_dawn_outdoor_portrait_rfa.jpg', cell: '../frames/raw/void_stage/cell_close.png',
 };
 const I = {};
 function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
@@ -112,23 +116,41 @@ function grain(a) {   // a film grain over the whole frame, 2 px, seeded: the ph
   g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = a; g.imageSmoothingEnabled = false; g.drawImage(NOISE, 0, 0, W, H); g.restore();
 }
 const V = {};
-V.a = () => {   // LIFE.  her laugh behind a cell's bars, in the cell's own light (photo 01)
-  wall(g, 1250, 400, 1200, '#6b717b', '#3d4249', 11);
-  g.save(); const dv = g.createRadialGradient(760, 1180, 0, 760, 1180, 760);              // the floor's dark, where her coat runs out
-  dv.addColorStop(0, 'rgba(14,15,18,0.75)'); dv.addColorStop(1, 'rgba(14,15,18,0)'); g.fillStyle = dv; g.fillRect(0, 0, W, H); g.restore();
-  const [L, l] = layer();
-  place(l, graded(I.d01, [0.2, 0.15, 0.46, 0.44, 0.60], [0.298, 0.318, 0.07, 0.15]), 0.30, 0.44, 1240, 560, 1.34, 'contrast(1.06) saturate(1.02) brightness(1.02)');
-  l.save(); l.globalCompositeOperation = 'source-atop'; l.filter = 'blur(30px)'; l.fillStyle = 'rgba(8,10,14,0.45)';   // the near bar's shadow on her
-  l.fillRect(1110, 0, 60, H); l.restore();
-  g.drawImage(L, 0, 0);
-  g.save(); g.globalCompositeOperation = 'screen'; g.filter = 'blur(10px)';                 // one hard shaft of window light from the upper left
-  const sh = g.createLinearGradient(150, 0, 1150, 760); sh.addColorStop(0, 'rgba(200,214,232,0.30)'); sh.addColorStop(1, 'rgba(200,214,232,0.14)');
-  g.fillStyle = sh; g.beginPath(); g.moveTo(240, -40); g.lineTo(560, -40); g.lineTo(1215, 760); g.lineTo(1045, 860); g.closePath(); g.fill(); g.restore();
-  steelBar(g, 770, 92, 3); steelBar(g, 1062, 96, 5);
-  shade(g, 0, 0, 700, 0, 0.3, 0);
-  grain(0.14); floor(30);
-  word('LIFE.', 320, 60, 600, { maxw: 660 });
+V.a = () => {   // YES.  her holiday snapshot, printed, beside the tote whose lining seam glows red (photo 03; the trace piece's last frame)
+  const im = I.trace, IW = im.width, IH = im.height, src = document.createElement('canvas'); src.width = IW; src.height = IH;
+  const s2 = src.getContext('2d'); s2.drawImage(im, 0, 0);
+  seamGlow(s2, IW, IH);
+  g.save(); g.filter = 'brightness(1.9) contrast(1.12) saturate(1.05)'; const cw = IW * 0.72, ch = cw * 9 / 16;
+  g.drawImage(src, IW * 0.30, IH * 0.08, cw, ch, 0, 0, W, H); g.restore();
+  glow(g, 1300, 520, 680, 'rgba(120,80,40,0.34)');                       // warm light on the tote
+  g.save(); const v = g.createRadialGradient(W * 0.55, H * 0.5, H * 0.3, W * 0.55, H * 0.5, H * 1.1);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = v; g.fillRect(0, 0, W, H); g.restore();
+  shade(g, 0, H, 0, H - 200, 0.9, 0, '8,8,10');                         // the table's front edge falls away (a stray page there)
+  print(g, I.p03, [0.22, 0.0, 0.56, 1.0], 400, 690, 520, -5);
+  grain(0.12); floor(34);
+  word('YES.', 330, 58, 300, { maxw: 640 });
 };
+function seamGlow(s, IW, IH) {   // the seam's red, thickened and glowing so it holds at 160 px (red only on the seam)
+  const d = s.getImageData(0, 0, IW, IH), m = document.createElement('canvas'); m.width = IW; m.height = IH;
+  const mc = m.getContext('2d'), md = mc.createImageData(IW, IH);
+  for (let i = 0; i < d.data.length; i += 4) { const r = d.data[i], gg = d.data[i + 1], b = d.data[i + 2];
+    if (r > 110 && r > 2.2 * gg && r > 2.2 * b) { md.data[i] = 255; md.data[i + 1] = 58; md.data[i + 2] = 36; md.data[i + 3] = 255; } }
+  mc.putImageData(md, 0, 0);
+  s.save(); s.shadowColor = 'rgba(255,60,30,0.95)'; s.shadowBlur = 10;
+  for (const dy of [-2, -1, 0, 1, 2]) s.drawImage(m, 0, dy);
+  s.shadowBlur = 22; s.globalAlpha = 0.55; s.drawImage(m, 0, 0);
+  s.shadowBlur = 0; s.globalAlpha = 1; s.globalCompositeOperation = 'lighter'; s.filter = 'brightness(0.55) saturate(0.35)'; s.drawImage(m, 0, 0); s.restore();
+}
+function print(ctx, im, [fx, fy, fw, fh], cx, cy, w, deg) {   // a photograph as a print: white border, paper, a soft shadow, tilted
+  const sw = im.width * fw, sh = im.height * fh, h = w * sh / sw, bd = w * 0.045;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(deg * Math.PI / 180);
+  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  ctx.fillStyle = '#efeae0'; ctx.fillRect(-w / 2 - bd, -h / 2 - bd, w + 2 * bd, h + 2 * bd); ctx.shadowColor = 'transparent';
+  ctx.filter = 'contrast(1.06) saturate(0.95) sepia(0.08)'; ctx.drawImage(im, im.width * fx, im.height * fy, sw, sh, -w / 2, -h / 2, w, h); ctx.filter = 'none';
+  const gl = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);   // the gloss
+  gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.4, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,0.10)');
+  ctx.fillStyle = gl; ctx.fillRect(-w / 2 - bd, -h / 2 - bd, w + 2 * bd, h + 2 * bd); ctx.restore();
+}
 V.b = () => {   // 12 YEARS  before | after, joined by the tote's seam (photo 04 | a cell wall in barred light)
   const X = 985;                                                         // the seam, true vertical
   const wr = g.createLinearGradient(0, 0, 0, H); wr.addColorStop(0, '#46494f'); wr.addColorStop(1, '#383b42');
@@ -136,16 +158,17 @@ V.b = () => {   // 12 YEARS  before | after, joined by the tote's seam (photo 04
   coldShaft(g, [1200, 300, 1700, 300], [[1420, 1080], [1980, 1080]], 5);
   m7Window(g, [1190, 60, 1710, 307], true);
   g.save(); g.beginPath(); g.rect(0, 0, X, H); g.clip();
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#f4e8d2'); gr.addColorStop(1, '#cfb48b');
+  const gr = g.createRadialGradient(480, 760, 0, 480, 760, 900); gr.addColorStop(0, '#b07a42'); gr.addColorStop(1, '#5a3a22');
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  glow(g, 430, 300, 720, 'rgba(255,246,226,0.7)');
+  glow(g, 470, 420, 520, 'rgba(255,214,160,0.35)');
+  shade(g, 0, 0, 200, 0, 0.35, 0);
   place(g, I.d04, 0.575, 0.02, 480, 10, 0.85, 'contrast(1.16) saturate(1.12) brightness(0.96)');
   g.restore();
   grain(0.13);
-  seam(X, [520, 690]);
+  seam(X, [370, 770]);
   floor(28);
-  word('12', 400, 1056, 735, { maxw: 760 });
-  word('YEARS', 168, 1062, 912, { maxw: 640, spacing: 0.0 });
+  word('YEAR', 190, 1084, 600, { spacing: 0.0 });
+  word('12', 420, 1066, 925, { maxw: 640 });
 };
 function coldShaft(ctx, [x0, y0, x1, y1], [[p0x, p0y], [p1x, p1y]], n) {   // the window's cold daylight, falling, striped by its bars
   const [B, b] = layer(), bg = b.createLinearGradient(0, y0, 0, p0y);
@@ -166,18 +189,24 @@ function barLight(ctx, quad, n) {   // sunlight through a barred window, fallen 
     q.beginPath(); q.moveTo(x0, ay); q.lineTo(x1, ay); q.lineTo(x2, cy); q.lineTo(x3, cy); q.closePath(); q.fill(); }
   ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(7px)'; ctx.drawImage(Q, 0, 0); ctx.restore();
 }
-function seam(X, [o0, o1]) {   // the tote's lining: a band of navy cloth, one red running stitch, pulled open on a white sliver
-  const bw = 46, f = rng(5);
-  g.save(); g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 18; g.fillStyle = '#1a2131'; g.fillRect(X - bw / 2, 0, bw, H); g.restore();
-  g.save(); for (let k = 0; k < 90; k++) { g.fillStyle = f() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.18)'; g.fillRect(X - bw / 2 + f() * bw, 0, 1, H); } g.restore();
-  const m = (o0 + o1) / 2, half = 15;                                     // the opening: a lens, white inside, its lips dark
-  g.save(); g.beginPath(); g.moveTo(X, o0); g.quadraticCurveTo(X - half * 2, m, X, o1); g.quadraticCurveTo(X + half * 2, m, X, o0); g.closePath();
-  g.fillStyle = '#f2efe7'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#0d1018'; g.stroke(); g.restore();
-  g.save(); g.lineWidth = 9; g.strokeStyle = '#dc2a1c'; g.setLineDash([16, 9]); g.lineCap = 'butt';
-  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 3;
-  g.beginPath(); g.moveTo(X, -6); g.lineTo(X, o0 - 6); g.moveTo(X, o1 + 6); g.lineTo(X, H + 6); g.stroke();
-  g.setLineDash([]); g.lineWidth = 3; g.lineCap = 'round';                // the cut thread's two loose ends
-  g.beginPath(); g.moveTo(X, o0 - 6); g.quadraticCurveTo(X + 10, o0 + 6, X + 6, o0 + 20); g.moveTo(X, o1 + 6); g.quadraticCurveTo(X - 10, o1 - 6, X - 6, o1 - 20); g.stroke();
+function seam(X, [o0, o1]) {   // the tote's lining: a band of navy cloth, one red running stitch, pulled open on what was sewn in
+  const bw = 84, f = rng(5), m = (o0 + o1) / 2, half = 74;
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 22; g.fillStyle = '#1a2131'; g.fillRect(X - bw / 2, 0, bw, H); g.restore();
+  g.save(); for (let k = 0; k < 160; k++) { g.fillStyle = f() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.18)'; g.fillRect(X - bw / 2 + f() * bw, 0, 1, H); } g.restore();
+  const lens = (hw) => { g.beginPath(); g.moveTo(X, o0); g.bezierCurveTo(X - hw * 1.3, o0 + (o1 - o0) * 0.25, X - hw * 1.3, o0 + (o1 - o0) * 0.75, X, o1);
+    g.bezierCurveTo(X + hw * 1.3, o0 + (o1 - o0) * 0.75, X + hw * 1.3, o0 + (o1 - o0) * 0.25, X, o0); g.closePath(); };
+  g.save(); lens(half + 8); g.fillStyle = '#141a27'; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 12; g.fill(); g.restore();   // the pulled lips
+  g.save(); lens(half); g.clip(); g.fillStyle = '#07080b'; g.fillRect(X - 100, o0, 200, o1 - o0);
+  const pk = [[o0 + 112, 92], [o0 + 204, 96], [o0 + 296, 90]];          // plain white packets inside, no marks
+  for (const [y, h] of pk) { const pg = g.createLinearGradient(X - 50, 0, X + 50, 0);
+    pg.addColorStop(0, '#bdbab2'); pg.addColorStop(0.35, '#f4f2ec'); pg.addColorStop(1, '#a9a69e');
+    g.fillStyle = pg; g.beginPath(); g.roundRect(X - 58, y - h / 2, 116, h - 14, 12); g.fill();
+    g.strokeStyle = 'rgba(120,118,110,0.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(X - 30, y - h / 2 + 18); g.lineTo(X + 20, y + h / 2 - 30); g.stroke(); }
+  g.restore();
+  g.save(); g.lineWidth = 9; g.strokeStyle = '#dc2a1c'; g.setLineDash([24, 12]); g.lineCap = 'butt'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 3;
+  g.beginPath(); g.moveTo(X, -6); g.lineTo(X, o0 - 8); g.moveTo(X, o1 + 8); g.lineTo(X, H + 6); g.stroke();
+  g.setLineDash([]); g.lineWidth = 5; g.lineCap = 'round';                // the cut thread's loose ends
+  g.beginPath(); g.moveTo(X, o0 - 8); g.quadraticCurveTo(X + 26, o0 + 10, X + 18, o0 + 40); g.moveTo(X, o1 + 8); g.quadraticCurveTo(X - 26, o1 - 10, X - 18, o1 - 40); g.stroke();
   g.restore();
 }
 function m7Window(ctx, [x0, y0, x1, y1], cold) {   // render M7's window, its upper row only (five bars, no crossbar), gold, out of focus
@@ -204,17 +233,22 @@ function cellWindow(ctx, [x0, y0, x1, y1], n, beam) {   // the cell's window, go
   ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(12px)'; ctx.drawImage(B, 0, 0); ctx.restore();
   m7Window(ctx, [x0 - 40, y0 - 30, x1 + 40, y1 + 30]);
 }
-V.c = () => {   // "YOU WON."  her smile, the cell's gold window under the words, its light falling across her (photo 03)
-  wall(g, 560, 600, 1250, '#3a3029', '#26211d', 23);
-  cellWindow(g, [150, 600, 450, 780], 5, [[1180, 1180], [1900, 1000]]);
+V.c = () => {   // "YOU WON."  her laugh in a cold cell: the window behind her head, its bars' shadows across the wall (photo 01)
+  wall(g, 1300, 260, 1300, '#3b4757', '#22282e', 23);
+  const [Q, q] = layer();                                                 // the window's light on the wall, striped by its bars
+  q.fillStyle = 'rgba(200,214,232,0.20)'; q.beginPath(); q.moveTo(1300, 0); q.lineTo(1900, 0); q.lineTo(700, H); q.lineTo(-300, H); q.closePath(); q.fill();
+  q.globalCompositeOperation = 'source-over'; q.fillStyle = 'rgba(8,10,14,0.40)';
+  for (let k = 0; k < 5; k++) { const x = 1340 + k * 112; q.beginPath(); q.moveTo(x, 0); q.lineTo(x + 40, 0); q.lineTo(x + 40 - 1180, H); q.lineTo(x - 1180, H); q.closePath(); q.fill(); }
+  g.save(); g.filter = 'blur(6px)'; g.drawImage(Q, 0, 0); g.restore();
+  m7Window(g, [1190, 40, 1790, 325], true);
   const [L, l] = layer();
-  place(l, I.d03, 0.485, 0.60, 1560, 600, 1.34, 'contrast(1.1) saturate(1.06) brightness(0.93) blur(0.6px)');
-  l.save(); l.globalCompositeOperation = 'source-atop';                  // the window's gold on her near edge
-  const sp = l.createLinearGradient(1180, 0, 1420, 0); sp.addColorStop(0, 'rgba(255,170,80,0.32)'); sp.addColorStop(1, 'rgba(255,170,80,0)');
-  l.fillStyle = sp; l.fillRect(0, 0, W, H); l.restore();
+  place(l, graded(I.d01, [0.2, 0.15, 0.46, 0.44, 0.60], [0.298, 0.318, 0.07, 0.15]), 0.30, 0.44, 1330, 600, 1.45, 'contrast(1.06) saturate(0.85) brightness(1.0)');
+  l.save(); l.globalCompositeOperation = 'source-atop';                  // the window's cool rim on her edge
+  const rim = l.createLinearGradient(1700, 0, 1500, 0); rim.addColorStop(0, 'rgba(190,210,235,0.22)'); rim.addColorStop(1, 'rgba(190,210,235,0)');
+  l.fillStyle = rim; l.fillRect(0, 0, W, H); l.restore();
   g.drawImage(L, 0, 0);
-  beamOnHer(g, [150, 600, 450, 780], 5, [[1180, 1180], [1900, 1000]]);
-  grain(0.16); floor(30);
+  shade(g, 0, H, 0, H - 300, 0.85, 0, '10,12,15');                       // the floor's dark: her coat runs out into it
+  grain(0.15); floor(30);
   word('“YOU', 260, 52, 250, { spacing: 0.0 });
   word('WON.”', 260, 52, 470, { spacing: 0.0 });
 };
