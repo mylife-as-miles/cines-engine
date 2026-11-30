@@ -1,0 +1,108 @@
+# AUTEUR VIDEO PROMPT
+
+## MY NAME IS OREN — Q14 · SHOT 5 · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON · "NO."
+
+References: @Image 1 — first frame: Oren, frontal and centred on the low wall, the laundrette's dryers behind him through the window, the edge of Helena's olive shoulder at the right
+
+First-frame mode · 5 s · 1 shot · 16:9 · photoreal live action · one line of dialogue · no music
+
+---
+
+## SCENE INTENT
+
+Helena has asked whether he can promise anything about her appeal. Oren answers at once and plainly that he cannot approve it. He does not soften it and does not apologise; it is simply true. One fixed camera on his face.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — Oren exactly as @Image 1: a man who passes for forty, clean-shaven, short black hair, a calm symmetrical face, dark eyes.
+**Wardrobe override** — none: exactly as @Image 1, a navy collarless shirt buttoned to the neck, a small plain grey name badge on his left chest.
+
+**Location / environment continuity** — exactly @Image 1: Oren sits on the low red-brick wall outside the laundrette, the big window behind him; through the glass, two rows of round-doored dryers in cream metal, lit by the laundrette's warm white strip lights; a dark green painted window post at the left of the frame; at the right edge, the soft olive shoulder of Helena's field jacket. Overcast early afternoon, cool grey daylight on his face from in front.
+
+**Props and temporal state** — exactly @Image 1. Nothing in the frame changes: the window post, the dryers and her shoulder stay where they are.
+
+---
+
+## MOVIE COLOR
+
+Exactly as @Image 1: overcast England, 2041, never sci-fi; muted greys, clean and sharp, fine detail. The navy of his shirt deep and soft, the cream dryers warm behind the glass, the green window post dark. The light does not change.
+
+**Influences, each with its purpose** — the film's own frames, as @Image 1: plain daylight on an ordinary face, nothing made beautiful.
+
+**Camera package** — Alexa XT, 1.5x anamorphic, as the whole film; 65 mm. The camera is planted and does not move.
+
+---
+
+## VOICE DNA (immutable)
+
+OREN: A man's voice of no fixed age (he passes for forty), neutral southern English. Mid-low pitch, warm but even: the same calm at every line. Unhurried, with precise consonants and every sentence finished; questions rise only slightly. He takes no audible breaths between phrases and makes no filler sounds ("um", "er"). He says time exactly ("one thirty-one"). "The benefits office appears to have fucked you" is said in exactly the same calm, factual tone as everything else. Never robotic, never a vocoder, no metallic or synthetic processing. The only tell is that every line has the same slow, even tempo; he finishes every sentence and never laughs. He says his name OR-en, the first syllable stressed, like "foreign" without the F.
+
+---
+
+## AUDIO DESIGN
+
+A low overcast street: distant traffic, footsteps passing on the damp pavement, the dryers' soft hum behind the glass. Close and clear over it, Oren's one line. Nobody else speaks. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+The shot opens exactly on @Image 1, the same framing, and holds that framing to the end.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–5.0 s
+**[CAM]** the view of @Image 1: a frontal medium close-up, 65 mm, at his eye height; one fixed camera, planted. The window post, the dryers and Helena's shoulder stay where they are in the frame from the first frame to the last.
+**[BLOCK]** Exactly as @Image 1: Oren centred, his face on the vertical middle of the frame, the window post at the left, her shoulder at the right edge.
+**[ACT]** For the first second nobody moves: Oren looks at Helena, his eyes exactly where they are in @Image 1, his face calm and symmetrical. At about 1.2 s he answers, and only his mouth moves as he speaks. After the line his face stays exactly as calm as before. At about 4 s he blinks once, slowly. His head keeps the angle it has in the first frame, first frame to last; his shoulders stay still; his chest stays still. Behind the glass, slowly: one dryer drum turns.
+**[DIALOGUE] / V.O.** OREN: "No. I cannot approve the appeal." — at once, plainly, in the same calm, even tempo as everything he says; the sentence finished.
+**[SFX]** the street bed; footsteps passing behind the camera; the dryers' hum.
+**[STATE OUT]** @Image 1: Oren calm and still, his eyes on Helena, his mouth closed.
+
+---
+
+## PERFORMANCE ARC
+
+Oren: listening → a plain answer → listening again. Nothing on his face changes but his mouth and one blink.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+His symmetry holds: he is centred and still, as in every frontal shot of him; the truth comes without decoration.
+
+---
+
+## PHYSICS LOCKS
+
+Normal speed and real weight. A still man sitting; only his lips and eyelids move. The dryer drum turns slowly behind the glass. Daylight steady.
+
+---
+
+## AUDIO LOCKS
+
+Lip-sync to the exact words only, once: "No. I cannot approve the appeal." No other words, no other voice, no breath sounds, no music, no laughter.
+
+---
+
+## CONTINUITY LOCKS
+
+[POSITIVE] the frame of @Image 1: Oren centred, calm and symmetrical; the window post, the dryers and her shoulder fixed in the frame · his one line, at about 1.2 s · one slow blink near 4 s
+[NEGATIVE] a cut · camera movement · a smile · a nod · a second line · captions or lettering · music
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The frame of @Image 1: Oren's face and place unchanged  2. His one line, word for word, in his calm, even voice  3. Nothing on him moves but his mouth and one blink  4. One fixed camera  5. The dryer turning behind the glass  6. Sound: the street, footsteps, the dryers; no music
+
+---
+
+## FINAL STATE
+
+@Image 1, Oren calm and still, his eyes on Helena, his mouth closed.
