@@ -6,9 +6,9 @@
   1920,
   1080
  ],
- "total_frames": 21304,
- "duration": 887.667,
- "duration_tc": "14:47.66",
+ "total_frames": 21340,
+ "duration": 889.167,
+ "duration_tc": "14:49.16",
  "timing": "measured from the scratch narration, audio/vo/scratch_v3/lines.json (66 of 66 voice segments matched)",
  "gap_s": 0.35,
  "chapters": [
@@ -29,7 +29,7 @@
    "title": "It all started",
    "start": 42.43,
    "start_tc": "0:42.43",
-   "duration": 77.717,
+   "duration": 79.217,
    "rate_wpm": 155,
    "words": 84,
    "speech_s": 66.92,
@@ -39,8 +39,8 @@
   {
    "n": "02",
    "title": "The itinerary",
-   "start": 120.148,
-   "start_tc": "2:00.14",
+   "start": 121.648,
+   "start_tc": "2:01.64",
    "duration": 65.076,
    "rate_wpm": 155,
    "words": 52,
@@ -51,8 +51,8 @@
   {
    "n": "03",
    "title": "Two bags",
-   "start": 185.223,
-   "start_tc": "3:05.22",
+   "start": 186.723,
+   "start_tc": "3:06.72",
    "duration": 48.344,
    "rate_wpm": 155,
    "words": 95,
@@ -63,8 +63,8 @@
   {
    "n": "04",
    "title": "Yes",
-   "start": 233.567,
-   "start_tc": "3:53.56",
+   "start": 235.067,
+   "start_tc": "3:55.06",
    "duration": 78.564,
    "rate_wpm": 155,
    "words": 152,
@@ -75,8 +75,8 @@
   {
    "n": "05",
    "title": "It wasn't enough",
-   "start": 312.131,
-   "start_tc": "5:12.13",
+   "start": 313.631,
+   "start_tc": "5:13.63",
    "duration": 50.165,
    "rate_wpm": 150,
    "words": 83,
@@ -87,32 +87,32 @@
   {
    "n": "06",
    "title": "Found guilty",
-   "start": 362.297,
-   "start_tc": "6:02.29",
+   "start": 363.797,
+   "start_tc": "6:03.79",
    "duration": 72.61,
    "rate_wpm": 150,
    "words": 113,
    "speech_s": 61.91,
    "spoken_wpm": 110,
-   "shots": 16
+   "shots": 15
   },
   {
    "n": "07",
    "title": "Locked up as well",
-   "start": 434.907,
-   "start_tc": "7:14.90",
+   "start": 436.407,
+   "start_tc": "7:16.40",
    "duration": 136.395,
    "rate_wpm": 145,
    "words": 113,
    "speech_s": 123.54,
    "spoken_wpm": 55,
-   "shots": 25
+   "shots": 24
   },
   {
    "n": "08",
    "title": "An American of Americans",
-   "start": 571.301,
-   "start_tc": "9:31.30",
+   "start": 572.801,
+   "start_tc": "9:32.80",
    "duration": 140.003,
    "rate_wpm": 135,
    "words": 117,
@@ -123,8 +123,8 @@
   {
    "n": "09",
    "title": "When?",
-   "start": 711.304,
-   "start_tc": "11:51.30",
+   "start": 712.804,
+   "start_tc": "11:52.80",
    "duration": 176.362,
    "rate_wpm": 128,
    "words": 88,
@@ -1388,15 +1388,15 @@
    "chapter": "01",
    "start": 42.4167,
    "start_tc": "0:42.41",
-   "duration": 4.5,
-   "frames": 108,
+   "duration": 6.0,
+   "frames": 144,
    "start_frame": 1018,
    "source": {
     "kind": "clip",
     "clip": "R-3-01-00",
     "file": "out/gpu_pkg3_results/mp4/01-00.mp4",
     "src_in": 0.25,
-    "frames": 108,
+    "frames": 144,
     "crop": [
      0.0,
      0.0,
@@ -1412,7 +1412,7 @@
      {
       "mode": "chapter",
       "look": "B",
-      "hash": "n=01&title=It+all+started&layout=c&out=3.00",
+      "hash": "n=01&title=It+all+started&layout=c&out=4.50",
       "t0": 0.6,
       "tin": 0.0
      }
@@ -1425,11 +1425,11 @@
   {
    "id": "01-01",
    "chapter": "01",
-   "start": 46.9167,
-   "start_tc": "0:46.91",
+   "start": 48.4167,
+   "start_tc": "0:48.41",
    "duration": 7.2917,
    "frames": 175,
-   "start_frame": 1126,
+   "start_frame": 1162,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hearing_room/wide.png",
@@ -1595,11 +1595,11 @@
   {
    "id": "01-03",
    "chapter": "01",
-   "start": 54.2083,
-   "start_tc": "0:54.20",
+   "start": 55.7083,
+   "start_tc": "0:55.70",
    "duration": 2.375,
    "frames": 57,
-   "start_frame": 1301,
+   "start_frame": 1337,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/chicago_night/window.png",
@@ -1636,11 +1636,11 @@
   {
    "id": "01-05",
    "chapter": "01",
-   "start": 56.5833,
-   "start_tc": "0:56.58",
+   "start": 58.0833,
+   "start_tc": "0:58.08",
    "duration": 2.5833,
    "frames": 62,
-   "start_frame": 1358,
+   "start_frame": 1394,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/06_dawn_family_holiday.jpg",
@@ -1668,11 +1668,11 @@
   {
    "id": "01-06",
    "chapter": "01",
-   "start": 59.1667,
-   "start_tc": "0:59.16",
+   "start": 60.6667,
+   "start_tc": "1:00.66",
    "duration": 2.625,
    "frames": 63,
-   "start_frame": 1420,
+   "start_frame": 1456,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/04_dawn_flight_attendant_uniform.jpg",
@@ -1700,11 +1700,11 @@
   {
    "id": "01-08",
    "chapter": "01",
-   "start": 61.7917,
-   "start_tc": "1:01.79",
+   "start": 63.2917,
+   "start_tc": "1:03.29",
    "duration": 5.0,
    "frames": 120,
-   "start_frame": 1483,
+   "start_frame": 1519,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/07_dawn_travel_photo.jpg",
@@ -1735,11 +1735,11 @@
   {
    "id": "01-09b",
    "chapter": "01",
-   "start": 66.7917,
-   "start_tc": "1:06.79",
+   "start": 68.2917,
+   "start_tc": "1:08.29",
    "duration": 2.9167,
    "frames": 70,
-   "start_frame": 1603,
+   "start_frame": 1639,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/02_dawn_indoor_portrait.jpg",
@@ -1766,11 +1766,11 @@
   {
    "id": "01-10",
    "chapter": "01",
-   "start": 69.7083,
-   "start_tc": "1:09.70",
+   "start": 71.2083,
+   "start_tc": "1:11.20",
    "duration": 4.5833,
    "frames": 110,
-   "start_frame": 1673,
+   "start_frame": 1709,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/evidence_table/entries.png",
@@ -1803,11 +1803,11 @@
   {
    "id": "01-12",
    "chapter": "01",
-   "start": 74.2917,
-   "start_tc": "1:14.29",
+   "start": 75.7917,
+   "start_tc": "1:15.79",
    "duration": 3.9583,
    "frames": 95,
-   "start_frame": 1783,
+   "start_frame": 1819,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/dining_family.png",
@@ -1845,11 +1845,11 @@
   {
    "id": "01-13",
    "chapter": "01",
-   "start": 78.25,
-   "start_tc": "1:18.25",
+   "start": 79.75,
+   "start_tc": "1:19.75",
    "duration": 4.25,
    "frames": 102,
-   "start_frame": 1878,
+   "start_frame": 1914,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/chair_gene.png",
@@ -1882,11 +1882,11 @@
   {
    "id": "01-14",
    "chapter": "01",
-   "start": 82.5,
-   "start_tc": "1:22.50",
+   "start": 84.0,
+   "start_tc": "1:24.00",
    "duration": 5.4167,
    "frames": 130,
-   "start_frame": 1980,
+   "start_frame": 2016,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/05_dawn_family_outdoors.jpg",
@@ -1913,11 +1913,11 @@
   {
    "id": "01-17",
    "chapter": "01",
-   "start": 87.9167,
-   "start_tc": "1:27.91",
+   "start": 89.4167,
+   "start_tc": "1:29.41",
    "duration": 2.1667,
    "frames": 52,
-   "start_frame": 2110,
+   "start_frame": 2146,
    "source": {
     "kind": "screen",
     "plate": "frames/raw/home/kitchen_over.png",
@@ -1962,11 +1962,11 @@
   {
    "id": "01-18b",
    "chapter": "01",
-   "start": 90.0833,
-   "start_tc": "1:30.08",
+   "start": 91.5833,
+   "start_tc": "1:31.58",
    "duration": 7.0833,
    "frames": 170,
-   "start_frame": 2162,
+   "start_frame": 2198,
    "source": {
     "kind": "screen",
     "plate": "frames/raw/evidence_table/screen.png",
@@ -2005,11 +2005,11 @@
   {
    "id": "01-18t",
    "chapter": "01",
-   "start": 97.1667,
-   "start_tc": "1:37.16",
+   "start": 98.6667,
+   "start_tc": "1:38.66",
    "duration": 5.0417,
    "frames": 121,
-   "start_frame": 2332,
+   "start_frame": 2368,
    "source": {
     "kind": "screen",
     "plate": "frames/raw/home/tv.png",
@@ -2050,11 +2050,11 @@
   {
    "id": "01-20",
    "chapter": "01",
-   "start": 102.2083,
-   "start_tc": "1:42.20",
+   "start": 103.7083,
+   "start_tc": "1:43.70",
    "duration": 4.5,
    "frames": 108,
-   "start_frame": 2453,
+   "start_frame": 2489,
    "source": {
     "kind": "clip",
     "clip": "R-B1",
@@ -2666,11 +2666,11 @@
   {
    "id": "01-20k",
    "chapter": "01",
-   "start": 106.7083,
-   "start_tc": "1:46.70",
+   "start": 108.2083,
+   "start_tc": "1:48.20",
    "duration": 4.0417,
    "frames": 97,
-   "start_frame": 2561,
+   "start_frame": 2597,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/kitchen.png",
@@ -3283,11 +3283,11 @@
   {
    "id": "01-24",
    "chapter": "01",
-   "start": 110.75,
-   "start_tc": "1:50.75",
+   "start": 112.25,
+   "start_tc": "1:52.25",
    "duration": 1.8333,
    "frames": 44,
-   "start_frame": 2658,
+   "start_frame": 2694,
    "source": {
     "kind": "screen",
     "plate": "frames/raw/home/tv.png",
@@ -3327,11 +3327,11 @@
   {
    "id": "01-25",
    "chapter": "01",
-   "start": 112.5833,
-   "start_tc": "1:52.58",
+   "start": 114.0833,
+   "start_tc": "1:54.08",
    "duration": 7.5833,
    "frames": 182,
-   "start_frame": 2702,
+   "start_frame": 2738,
    "source": {
     "kind": "clip",
     "clip": "IN-14",
@@ -3838,11 +3838,11 @@
   {
    "id": "02-00",
    "chapter": "02",
-   "start": 120.1667,
-   "start_tc": "2:00.16",
+   "start": 121.6667,
+   "start_tc": "2:01.66",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 2884,
+   "start_frame": 2920,
    "source": {
     "kind": "clip",
     "clip": "R-3-02-00",
@@ -3877,11 +3877,11 @@
   {
    "id": "01-26b",
    "chapter": "02",
-   "start": 126.1667,
-   "start_tc": "2:06.16",
+   "start": 127.6667,
+   "start_tc": "2:07.66",
    "duration": 2.2917,
    "frames": 55,
-   "start_frame": 3028,
+   "start_frame": 3064,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/evidence_table/passport.png",
@@ -3914,11 +3914,11 @@
   {
    "id": "01-27",
    "chapter": "02",
-   "start": 128.4583,
-   "start_tc": "2:08.45",
+   "start": 129.9583,
+   "start_tc": "2:09.95",
    "duration": 2.25,
    "frames": 54,
-   "start_frame": 3083,
+   "start_frame": 3119,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/evidence_table/tickets.png",
@@ -3961,11 +3961,11 @@
   {
    "id": "01-28",
    "chapter": "02",
-   "start": 130.7083,
-   "start_tc": "2:10.70",
+   "start": 132.2083,
+   "start_tc": "2:12.20",
    "duration": 2.4167,
    "frames": 58,
-   "start_frame": 3137,
+   "start_frame": 3173,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/aircraft_cabin/window.png",
@@ -4002,11 +4002,11 @@
   {
    "id": "01-30",
    "chapter": "02",
-   "start": 133.125,
-   "start_tc": "2:13.12",
+   "start": 134.625,
+   "start_tc": "2:14.62",
    "duration": 5.5833,
    "frames": 134,
-   "start_frame": 3195,
+   "start_frame": 3231,
    "source": {
     "kind": "piece",
     "name": "route_leg1",
@@ -4038,11 +4038,11 @@
   {
    "id": "01-30b",
    "chapter": "02",
-   "start": 138.7083,
-   "start_tc": "2:18.70",
+   "start": 140.2083,
+   "start_tc": "2:20.20",
    "duration": 3.8333,
    "frames": 92,
-   "start_frame": 3329,
+   "start_frame": 3365,
    "source": {
     "kind": "clip",
     "clip": "R-B4",
@@ -4629,11 +4629,11 @@
   {
    "id": "02-01",
    "chapter": "02",
-   "start": 142.5417,
-   "start_tc": "2:22.54",
+   "start": 144.0417,
+   "start_tc": "2:24.04",
    "duration": 5.0,
    "frames": 120,
-   "start_frame": 3421,
+   "start_frame": 3457,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hongkong_street/window.png",
@@ -5007,11 +5007,11 @@
   {
    "id": "02-03",
    "chapter": "02",
-   "start": 147.5417,
-   "start_tc": "2:27.54",
+   "start": 149.0417,
+   "start_tc": "2:29.04",
    "duration": 6.7083,
    "frames": 161,
-   "start_frame": 3541,
+   "start_frame": 3577,
    "source": {
     "kind": "clip",
     "clip": "R-3-02-03",
@@ -5495,11 +5495,11 @@
   {
    "id": "02-05",
    "chapter": "02",
-   "start": 154.25,
-   "start_tc": "2:34.25",
+   "start": 155.75,
+   "start_tc": "2:35.75",
    "duration": 1.875,
    "frames": 45,
-   "start_frame": 3702,
+   "start_frame": 3738,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/aircraft_cabin/window.png",
@@ -5636,11 +5636,11 @@
   {
    "id": "02-06",
    "chapter": "02",
-   "start": 156.125,
-   "start_tc": "2:36.12",
+   "start": 157.625,
+   "start_tc": "2:37.62",
    "duration": 2.8333,
    "frames": 68,
-   "start_frame": 3747,
+   "start_frame": 3783,
    "source": {
     "kind": "piece",
     "name": "route_mainland",
@@ -5672,11 +5672,11 @@
   {
    "id": "02-07",
    "chapter": "02",
-   "start": 158.9583,
-   "start_tc": "2:38.95",
+   "start": 160.4583,
+   "start_tc": "2:40.45",
    "duration": 3.125,
    "frames": 75,
-   "start_frame": 3815,
+   "start_frame": 3851,
    "source": {
     "kind": "piece",
     "name": "email",
@@ -5705,11 +5705,11 @@
   {
    "id": "02-09",
    "chapter": "02",
-   "start": 162.0833,
-   "start_tc": "2:42.08",
+   "start": 163.5833,
+   "start_tc": "2:43.58",
    "duration": 1.1667,
    "frames": 28,
-   "start_frame": 3890,
+   "start_frame": 3926,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hongkong_street/wide.png",
@@ -5746,11 +5746,11 @@
   {
    "id": "02-10",
    "chapter": "02",
-   "start": 163.25,
-   "start_tc": "2:43.25",
+   "start": 164.75,
+   "start_tc": "2:44.75",
    "duration": 1.2917,
    "frames": 31,
-   "start_frame": 3918,
+   "start_frame": 3954,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hongkong_street/dawn.png",
@@ -5787,11 +5787,11 @@
   {
    "id": "02-11",
    "chapter": "02",
-   "start": 164.5417,
-   "start_tc": "2:44.54",
+   "start": 166.0417,
+   "start_tc": "2:46.04",
    "duration": 4.4167,
    "frames": 106,
-   "start_frame": 3949,
+   "start_frame": 3985,
    "source": {
     "kind": "piece",
     "name": "route_mainland",
@@ -5823,11 +5823,11 @@
   {
    "id": "02-12",
    "chapter": "02",
-   "start": 168.9583,
-   "start_tc": "2:48.95",
+   "start": 170.4583,
+   "start_tc": "2:50.45",
    "duration": 2.625,
    "frames": 63,
-   "start_frame": 4055,
+   "start_frame": 4091,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hotel_room/accept.png",
@@ -5980,11 +5980,11 @@
   {
    "id": "02-13",
    "chapter": "02",
-   "start": 171.5833,
-   "start_tc": "2:51.58",
+   "start": 173.0833,
+   "start_tc": "2:53.08",
    "duration": 3.75,
    "frames": 90,
-   "start_frame": 4118,
+   "start_frame": 4154,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/train/rack.png",
@@ -6021,11 +6021,11 @@
   {
    "id": "02-15",
    "chapter": "02",
-   "start": 175.3333,
-   "start_tc": "2:55.33",
+   "start": 176.8333,
+   "start_tc": "2:56.83",
    "duration": 1.8333,
    "frames": 44,
-   "start_frame": 4208,
+   "start_frame": 4244,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/empty.png",
@@ -6058,11 +6058,11 @@
   {
    "id": "02-16b",
    "chapter": "02",
-   "start": 177.1667,
-   "start_tc": "2:57.16",
+   "start": 178.6667,
+   "start_tc": "2:58.66",
    "duration": 3.6667,
    "frames": 88,
-   "start_frame": 4252,
+   "start_frame": 4288,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hotel_room/overhead.png",
@@ -6593,11 +6593,11 @@
   {
    "id": "02-17",
    "chapter": "02",
-   "start": 180.8333,
-   "start_tc": "3:00.83",
+   "start": 182.3333,
+   "start_tc": "3:02.33",
    "duration": 4.375,
    "frames": 105,
-   "start_frame": 4340,
+   "start_frame": 4376,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/evidence_table/purses.png",
@@ -7132,11 +7132,11 @@
   {
    "id": "03-00",
    "chapter": "03",
-   "start": 185.2083,
-   "start_tc": "3:05.20",
+   "start": 186.7083,
+   "start_tc": "3:06.70",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 4445,
+   "start_frame": 4481,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hotel_room/overhead_pre.png",
@@ -7173,11 +7173,11 @@
   {
    "id": "03-01",
    "chapter": "03",
-   "start": 191.2083,
-   "start_tc": "3:11.20",
+   "start": 192.7083,
+   "start_tc": "3:12.70",
    "duration": 8.125,
    "frames": 195,
-   "start_frame": 4589,
+   "start_frame": 4625,
    "source": {
     "kind": "clip",
     "clip": "R-3-03-01",
@@ -7351,11 +7351,11 @@
   {
    "id": "03-04",
    "chapter": "03",
-   "start": 199.3333,
-   "start_tc": "3:19.33",
+   "start": 200.8333,
+   "start_tc": "3:20.83",
    "duration": 5.4167,
    "frames": 130,
-   "start_frame": 4784,
+   "start_frame": 4820,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/leather_market/wide.png",
@@ -7388,11 +7388,11 @@
   {
    "id": "03-04b",
    "chapter": "03",
-   "start": 204.75,
-   "start_tc": "3:24.75",
+   "start": 206.25,
+   "start_tc": "3:26.25",
    "duration": 5.75,
    "frames": 138,
-   "start_frame": 4914,
+   "start_frame": 4950,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/leather_market/stall.png",
@@ -7429,11 +7429,11 @@
   {
    "id": "03-07",
    "chapter": "03",
-   "start": 210.5,
-   "start_tc": "3:30.50",
+   "start": 212.0,
+   "start_tc": "3:32.00",
    "duration": 2.75,
    "frames": 66,
-   "start_frame": 5052,
+   "start_frame": 5088,
    "source": {
     "kind": "clip",
     "clip": "R-B5a",
@@ -7471,11 +7471,11 @@
   {
    "id": "03-08",
    "chapter": "03",
-   "start": 213.25,
-   "start_tc": "3:33.25",
+   "start": 214.75,
+   "start_tc": "3:34.75",
    "duration": 2.125,
    "frames": 51,
-   "start_frame": 5118,
+   "start_frame": 5154,
    "source": {
     "kind": "clip",
     "clip": "R-B2",
@@ -7506,11 +7506,11 @@
   {
    "id": "03-09",
    "chapter": "03",
-   "start": 215.375,
-   "start_tc": "3:35.37",
+   "start": 216.875,
+   "start_tc": "3:36.87",
    "duration": 3.7083,
    "frames": 89,
-   "start_frame": 5169,
+   "start_frame": 5205,
    "source": {
     "kind": "piece",
     "name": "scale",
@@ -7550,11 +7550,11 @@
   {
    "id": "03-11",
    "chapter": "03",
-   "start": 219.0833,
-   "start_tc": "3:39.08",
+   "start": 220.5833,
+   "start_tc": "3:40.58",
    "duration": 4.5417,
    "frames": 109,
-   "start_frame": 5258,
+   "start_frame": 5294,
    "source": {
     "kind": "piece",
     "name": "doc_fee",
@@ -7584,11 +7584,11 @@
   {
    "id": "03-12",
    "chapter": "03",
-   "start": 223.625,
-   "start_tc": "3:43.62",
+   "start": 225.125,
+   "start_tc": "3:45.12",
    "duration": 0.75,
    "frames": 18,
-   "start_frame": 5367,
+   "start_frame": 5403,
    "source": {
     "kind": "piece",
     "name": "scale",
@@ -7617,11 +7617,11 @@
   {
    "id": "03-13",
    "chapter": "03",
-   "start": 224.375,
-   "start_tc": "3:44.37",
+   "start": 225.875,
+   "start_tc": "3:45.87",
    "duration": 0.875,
    "frames": 21,
-   "start_frame": 5385,
+   "start_frame": 5421,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/dawn_close.png",
@@ -7658,11 +7658,11 @@
   {
    "id": "03-14",
    "chapter": "03",
-   "start": 225.25,
-   "start_tc": "3:45.25",
+   "start": 226.75,
+   "start_tc": "3:46.75",
    "duration": 0.9583,
    "frames": 23,
-   "start_frame": 5406,
+   "start_frame": 5442,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hotel_room/pack.png",
@@ -7699,11 +7699,11 @@
   {
    "id": "03-15",
    "chapter": "03",
-   "start": 226.2083,
-   "start_tc": "3:46.20",
+   "start": 227.7083,
+   "start_tc": "3:47.70",
    "duration": 3.2083,
    "frames": 77,
-   "start_frame": 5429,
+   "start_frame": 5465,
    "source": {
     "kind": "screen",
     "plate": "frames/raw/tim_desk/monitor.png",
@@ -7742,11 +7742,11 @@
   {
    "id": "03-16",
    "chapter": "03",
-   "start": 229.4167,
-   "start_tc": "3:49.41",
+   "start": 230.9167,
+   "start_tc": "3:50.91",
    "duration": 2.0833,
    "frames": 50,
-   "start_frame": 5506,
+   "start_frame": 5542,
    "source": {
     "kind": "piece",
     "name": "trace",
@@ -7783,11 +7783,11 @@
   {
    "id": "03-17",
    "chapter": "03",
-   "start": 231.5,
-   "start_tc": "3:51.50",
+   "start": 233.0,
+   "start_tc": "3:53.00",
    "duration": 2.0833,
    "frames": 50,
-   "start_frame": 5556,
+   "start_frame": 5592,
    "source": {
     "kind": "piece",
     "name": "cutaway",
@@ -7817,11 +7817,11 @@
   {
    "id": "04-00",
    "chapter": "04",
-   "start": 233.5833,
-   "start_tc": "3:53.58",
+   "start": 235.0833,
+   "start_tc": "3:55.08",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 5606,
+   "start_frame": 5642,
    "source": {
     "kind": "clip",
     "clip": "R-3-04-00",
@@ -7856,11 +7856,11 @@
   {
    "id": "03-18",
    "chapter": "04",
-   "start": 239.5833,
-   "start_tc": "3:59.58",
+   "start": 241.0833,
+   "start_tc": "4:01.08",
    "duration": 6.5,
    "frames": 156,
-   "start_frame": 5750,
+   "start_frame": 5786,
    "source": {
     "kind": "clip",
     "clip": "R-3-03-18",
@@ -7981,11 +7981,11 @@
   {
    "id": "04-01",
    "chapter": "04",
-   "start": 246.0833,
-   "start_tc": "4:06.08",
+   "start": 247.5833,
+   "start_tc": "4:07.58",
    "duration": 2.6667,
    "frames": 64,
-   "start_frame": 5906,
+   "start_frame": 5942,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/departure_gate/seated_called.png",
@@ -8088,11 +8088,11 @@
   {
    "id": "04-02",
    "chapter": "04",
-   "start": 248.75,
-   "start_tc": "4:08.75",
+   "start": 250.25,
+   "start_tc": "4:10.25",
    "duration": 3.3333,
    "frames": 80,
-   "start_frame": 5970,
+   "start_frame": 6006,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/two_shot.png",
@@ -8131,11 +8131,11 @@
   {
    "id": "04-05",
    "chapter": "04",
-   "start": 252.0833,
-   "start_tc": "4:12.08",
+   "start": 253.5833,
+   "start_tc": "4:13.58",
    "duration": 3.375,
    "frames": 81,
-   "start_frame": 6050,
+   "start_frame": 6086,
    "source": {
     "kind": "piece",
     "name": "yes",
@@ -8166,11 +8166,11 @@
   {
    "id": "04-06",
    "chapter": "04",
-   "start": 255.4583,
-   "start_tc": "4:15.45",
+   "start": 256.9583,
+   "start_tc": "4:16.95",
    "duration": 3.375,
    "frames": 81,
-   "start_frame": 6131,
+   "start_frame": 6167,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/dawn_close.png",
@@ -8207,29 +8207,34 @@
   {
    "id": "04-08",
    "chapter": "04",
-   "start": 258.8333,
-   "start_tc": "4:18.83",
+   "start": 260.3333,
+   "start_tc": "4:20.33",
    "duration": 4.5833,
    "frames": 110,
-   "start_frame": 6212,
+   "start_frame": 6248,
    "source": {
-    "kind": "clip",
-    "clip": "R-B6",
-    "file": "out/gpu_pkg2_results/mp4/B6.mp4",
-    "src_in": 0.9,
+    "kind": "plate",
+    "plate": "frames/raw/inspection_room/handbags_touch.png",
+    "stage": "inspection_room",
+    "camera": "handbags_touch",
+    "zoom": [
+     1.1,
+     1.34304
+    ],
+    "centre": [
+     0.545,
+     0.47
+    ],
     "frames": 110,
-    "crop": [
-     0.0,
-     0.0,
-     1920.0
-    ],
-    "crop1": [
-     0.0,
-     0.0,
-     1920.0
-    ],
-    "grade": "none",
-    "freeze_frame": 103,
+    "push": "drift at 2.5 % of the frame a second (eased)",
+    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
+    "ease": true,
+    "drift": {
+     "amp": 0.0015,
+     "seed": 8915
+    },
+    "move": "drift",
+    "speed": 2.5,
     "type": []
    },
    "voice": [
@@ -8238,17 +8243,17 @@
      "text": "Then they find what's inside the linings."
     }
    ],
-   "anim": "ANIMATED BEAT: the officer lifting the tote (Cycles close-up)",
+   "row": "the officer's hand on the tote's handles, his arm in from the edge (was R-B6's levitating lift)",
    "cat": "3d"
   },
   {
    "id": "04-09",
    "chapter": "04",
-   "start": 263.4167,
-   "start_tc": "4:23.41",
+   "start": 264.9167,
+   "start_tc": "4:24.91",
    "duration": 9.0,
    "frames": 216,
-   "start_frame": 6322,
+   "start_frame": 6358,
    "source": {
     "kind": "piece",
     "name": "split_r7",
@@ -8278,11 +8283,11 @@
   {
    "id": "04-10",
    "chapter": "04",
-   "start": 272.4167,
-   "start_tc": "4:32.41",
+   "start": 273.9167,
+   "start_tc": "4:33.91",
    "duration": 1.625,
    "frames": 39,
-   "start_frame": 6538,
+   "start_frame": 6574,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/empty_ch05.png",
@@ -8319,11 +8324,11 @@
   {
    "id": "04-11",
    "chapter": "04",
-   "start": 274.0417,
-   "start_tc": "4:34.04",
+   "start": 275.5417,
+   "start_tc": "4:35.54",
    "duration": 2.875,
    "frames": 69,
-   "start_frame": 6577,
+   "start_frame": 6613,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/match.png",
@@ -8356,11 +8361,11 @@
   {
    "id": "04-13",
    "chapter": "04",
-   "start": 276.9167,
-   "start_tc": "4:36.91",
+   "start": 278.4167,
+   "start_tc": "4:38.41",
    "duration": 5.5833,
    "frames": 134,
-   "start_frame": 6646,
+   "start_frame": 6682,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/evidence_table/overhead.png",
@@ -8393,11 +8398,11 @@
   {
    "id": "04-14",
    "chapter": "04",
-   "start": 282.5,
-   "start_tc": "4:42.50",
+   "start": 284.0,
+   "start_tc": "4:44.00",
    "duration": 2.875,
    "frames": 69,
-   "start_frame": 6780,
+   "start_frame": 6816,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/detention_corridor/envelope_high.png",
@@ -8435,11 +8440,11 @@
   {
    "id": "04-16",
    "chapter": "04",
-   "start": 285.375,
-   "start_tc": "4:45.37",
+   "start": 286.875,
+   "start_tc": "4:46.87",
    "duration": 8.625,
    "frames": 207,
-   "start_frame": 6849,
+   "start_frame": 6885,
    "source": {
     "kind": "piece",
     "name": "doc_foot",
@@ -8469,11 +8474,11 @@
   {
    "id": "04-17",
    "chapter": "04",
-   "start": 294.0,
-   "start_tc": "4:54.00",
+   "start": 295.5,
+   "start_tc": "4:55.50",
    "duration": 2.5,
    "frames": 60,
-   "start_frame": 7056,
+   "start_frame": 7092,
    "source": {
     "kind": "piece",
     "name": "route_split",
@@ -8504,11 +8509,11 @@
   {
    "id": "04-18",
    "chapter": "04",
-   "start": 296.5,
-   "start_tc": "4:56.50",
+   "start": 298.0,
+   "start_tc": "4:58.00",
    "duration": 3.625,
    "frames": 87,
-   "start_frame": 7116,
+   "start_frame": 7152,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/empty_ch05.png",
@@ -8541,11 +8546,11 @@
   {
    "id": "04-18b",
    "chapter": "04",
-   "start": 300.125,
-   "start_tc": "5:00.12",
+   "start": 301.625,
+   "start_tc": "5:01.62",
    "duration": 2.7083,
    "frames": 65,
-   "start_frame": 7203,
+   "start_frame": 7239,
    "source": {
     "kind": "clip",
     "clip": "R-B3",
@@ -8585,11 +8590,11 @@
   {
    "id": "04-19",
    "chapter": "04",
-   "start": 302.8333,
-   "start_tc": "5:02.83",
+   "start": 304.3333,
+   "start_tc": "5:04.33",
    "duration": 5.3333,
    "frames": 128,
-   "start_frame": 7268,
+   "start_frame": 7304,
    "source": {
     "kind": "piece",
     "name": "doc_denies",
@@ -8619,11 +8624,11 @@
   {
    "id": "04-20",
    "chapter": "04",
-   "start": 308.1667,
-   "start_tc": "5:08.16",
+   "start": 309.6667,
+   "start_tc": "5:09.66",
    "duration": 1.7917,
    "frames": 43,
-   "start_frame": 7396,
+   "start_frame": 7432,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/empty.png",
@@ -8656,11 +8661,11 @@
   {
    "id": "04-21",
    "chapter": "04",
-   "start": 309.9583,
-   "start_tc": "5:09.95",
+   "start": 311.4583,
+   "start_tc": "5:11.45",
    "duration": 2.1667,
    "frames": 52,
-   "start_frame": 7439,
+   "start_frame": 7475,
    "source": {
     "kind": "clip",
     "clip": "R-B7",
@@ -8698,11 +8703,11 @@
   {
    "id": "05-00",
    "chapter": "05",
-   "start": 312.125,
-   "start_tc": "5:12.12",
+   "start": 313.625,
+   "start_tc": "5:13.62",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 7491,
+   "start_frame": 7527,
    "source": {
     "kind": "clip",
     "clip": "R-3-05-00",
@@ -8737,11 +8742,11 @@
   {
    "id": "05-07",
    "chapter": "05",
-   "start": 318.125,
-   "start_tc": "5:18.12",
+   "start": 319.625,
+   "start_tc": "5:19.62",
    "duration": 6.5833,
    "frames": 158,
-   "start_frame": 7635,
+   "start_frame": 7671,
    "source": {
     "kind": "piece",
     "name": "calendar",
@@ -8772,11 +8777,11 @@
   {
    "id": "05-01",
    "chapter": "05",
-   "start": 324.7083,
-   "start_tc": "5:24.70",
+   "start": 326.2083,
+   "start_tc": "5:26.20",
    "duration": 1.4583,
    "frames": 35,
-   "start_frame": 7793,
+   "start_frame": 7829,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/detention_corridor/door.png",
@@ -8809,11 +8814,11 @@
   {
    "id": "05-03",
    "chapter": "05",
-   "start": 326.1667,
-   "start_tc": "5:26.16",
+   "start": 327.6667,
+   "start_tc": "5:27.66",
    "duration": 8.0833,
    "frames": 194,
-   "start_frame": 7828,
+   "start_frame": 7864,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/detention_corridor/chair.png",
@@ -8846,11 +8851,11 @@
   {
    "id": "05-04",
    "chapter": "05",
-   "start": 334.25,
-   "start_tc": "5:34.25",
+   "start": 335.75,
+   "start_tc": "5:35.75",
    "duration": 7.75,
    "frames": 186,
-   "start_frame": 8022,
+   "start_frame": 8058,
    "source": {
     "kind": "piece",
     "name": "rec_hearing2024",
@@ -8881,11 +8886,11 @@
   {
    "id": "05-05",
    "chapter": "05",
-   "start": 342.0,
-   "start_tc": "5:42.00",
+   "start": 343.5,
+   "start_tc": "5:43.50",
    "duration": 8.8333,
    "frames": 212,
-   "start_frame": 8208,
+   "start_frame": 8244,
    "source": {
     "kind": "clip",
     "clip": "R-M1",
@@ -8916,11 +8921,11 @@
   {
    "id": "05-06",
    "chapter": "05",
-   "start": 350.8333,
-   "start_tc": "5:50.83",
+   "start": 352.3333,
+   "start_tc": "5:52.33",
    "duration": 4.625,
    "frames": 111,
-   "start_frame": 8420,
+   "start_frame": 8456,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/void_stage/pool.png",
@@ -8957,11 +8962,11 @@
   {
    "id": "05-10",
    "chapter": "05",
-   "start": 355.4583,
-   "start_tc": "5:55.45",
+   "start": 356.9583,
+   "start_tc": "5:56.95",
    "duration": 2.5417,
    "frames": 61,
-   "start_frame": 8531,
+   "start_frame": 8567,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hearing_room/dais.png",
@@ -9119,11 +9124,11 @@
   {
    "id": "05-11",
    "chapter": "05",
-   "start": 358.0,
-   "start_tc": "5:58.00",
+   "start": 359.5,
+   "start_tc": "5:59.50",
    "duration": 4.2917,
    "frames": 103,
-   "start_frame": 8592,
+   "start_frame": 8628,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/aircraft_cabin/aisle.png",
@@ -9280,11 +9285,11 @@
   {
    "id": "06-00",
    "chapter": "06",
-   "start": 362.2917,
-   "start_tc": "6:02.29",
+   "start": 363.7917,
+   "start_tc": "6:03.79",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 8695,
+   "start_frame": 8731,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/courtroom/bench.png",
@@ -9321,11 +9326,11 @@
   {
    "id": "06-01",
    "chapter": "06",
-   "start": 368.2917,
-   "start_tc": "6:08.29",
+   "start": 369.7917,
+   "start_tc": "6:09.79",
    "duration": 4.25,
    "frames": 102,
-   "start_frame": 8839,
+   "start_frame": 8875,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/courtroom/wide.png",
@@ -9482,11 +9487,11 @@
   {
    "id": "06-02",
    "chapter": "06",
-   "start": 372.5417,
-   "start_tc": "6:12.54",
+   "start": 374.0417,
+   "start_tc": "6:14.04",
    "duration": 3.1667,
    "frames": 76,
-   "start_frame": 8941,
+   "start_frame": 8977,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/void_stage/dawn_close.png",
@@ -9530,11 +9535,11 @@
   {
    "id": "06-03",
    "chapter": "06",
-   "start": 375.7083,
-   "start_tc": "6:15.70",
+   "start": 377.2083,
+   "start_tc": "6:17.20",
    "duration": 2.9167,
    "frames": 70,
-   "start_frame": 9017,
+   "start_frame": 9053,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hearing_room/witness.png",
@@ -9791,11 +9796,11 @@
   {
    "id": "06-04",
    "chapter": "06",
-   "start": 378.625,
-   "start_tc": "6:18.62",
+   "start": 380.125,
+   "start_tc": "6:20.12",
    "duration": 3.0833,
    "frames": 74,
-   "start_frame": 9087,
+   "start_frame": 9123,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/void_stage/dawn.png",
@@ -10051,11 +10056,11 @@
   {
    "id": "06-05",
    "chapter": "06",
-   "start": 381.7083,
-   "start_tc": "6:21.70",
-   "duration": 3.2083,
-   "frames": 77,
-   "start_frame": 9161,
+   "start": 383.2083,
+   "start_tc": "6:23.20",
+   "duration": 5.125,
+   "frames": 123,
+   "start_frame": 9197,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hearing_room/hands.png",
@@ -10063,13 +10068,13 @@
     "camera": "hands",
     "zoom": [
      1.1,
-     1.2301
+     1.31506
     ],
     "centre": [
      0.5,
      0.5
     ],
-    "frames": 77,
+    "frames": 123,
     "push": "push_in at 2.0 % of the frame a second (eased)",
     "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
     "ease": true,
@@ -10295,7 +10300,11 @@
       },
       "a": 6.02,
       "t0": 0.0,
-      "secs": 3.208
+      "secs": 3.213,
+      "fade": [
+       0.0,
+       0.3
+      ]
      }
     ]
    },
@@ -10304,60 +10313,23 @@
      "id": "06.T2",
      "text": "She was duped. She was scammed! She trusted the wrong people! She doesn't deserve this! My sister is trusting and believes that people are good.",
      "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.676-678"
+    },
+    {
+     "id": "06.01",
+     "text": "The words matter. It was a suspended death sentence, not an order for her immediate execution. It was later reduced to life in prison."
     }
    ],
    "note": "Stand-in for V01 (the official 2024 stream): NBC's frame of the hearing, muted; his words as a card.",
    "cat": "3d"
   },
   {
-   "id": "06-05b",
-   "chapter": "06",
-   "start": 384.9167,
-   "start_tc": "6:24.91",
-   "duration": 1.9167,
-   "frames": 46,
-   "start_frame": 9238,
-   "source": {
-    "kind": "plate",
-    "plate": "frames/raw/void_stage/dawn_close.png",
-    "stage": "void_stage",
-    "camera": "dawn_close",
-    "zoom": [
-     1.1,
-     1.15264
-    ],
-    "centre": [
-     0.5,
-     0.5
-    ],
-    "frames": 46,
-    "push": "drift at 2.0 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "ease": true,
-    "drift": {
-     "amp": 0.0015,
-     "seed": 21209
-    },
-    "move": "drift",
-    "speed": 2.0,
-    "type": []
-   },
-   "voice": [
-    {
-     "id": "06.01",
-     "text": "The words matter. It was a suspended death sentence, not an order for her immediate execution. It was later reduced to life in prison."
-    }
-   ],
-   "cat": "3d"
-  },
-  {
    "id": "06-06",
    "chapter": "06",
-   "start": 386.8333,
-   "start_tc": "6:26.83",
+   "start": 388.3333,
+   "start_tc": "6:28.33",
    "duration": 6.4167,
    "frames": 154,
-   "start_frame": 9284,
+   "start_frame": 9320,
    "source": {
     "kind": "piece",
     "name": "casefile",
@@ -10389,11 +10361,11 @@
   {
    "id": "06-07",
    "chapter": "06",
-   "start": 393.25,
-   "start_tc": "6:33.25",
+   "start": 394.75,
+   "start_tc": "6:34.75",
    "duration": 1.0833,
    "frames": 26,
-   "start_frame": 9438,
+   "start_frame": 9474,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/courtroom/dock.png",
@@ -10426,11 +10398,11 @@
   {
    "id": "06-08",
    "chapter": "06",
-   "start": 394.3333,
-   "start_tc": "6:34.33",
+   "start": 395.8333,
+   "start_tc": "6:35.83",
    "duration": 8.5,
    "frames": 204,
-   "start_frame": 9464,
+   "start_frame": 9500,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/prison_exterior/wall.png",
@@ -10467,11 +10439,11 @@
   {
    "id": "06-09",
    "chapter": "06",
-   "start": 402.8333,
-   "start_tc": "6:42.83",
+   "start": 404.3333,
+   "start_tc": "6:44.33",
    "duration": 8.875,
    "frames": 213,
-   "start_frame": 9668,
+   "start_frame": 9704,
    "source": {
     "kind": "clip",
     "clip": "R-3-06-09",
@@ -10502,11 +10474,11 @@
   {
    "id": "06-10",
    "chapter": "06",
-   "start": 411.7083,
-   "start_tc": "6:51.70",
+   "start": 413.2083,
+   "start_tc": "6:53.20",
    "duration": 4.4167,
    "frames": 106,
-   "start_frame": 9881,
+   "start_frame": 9917,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/baggage_belt/belt.png",
@@ -10539,11 +10511,11 @@
   {
    "id": "06-10b",
    "chapter": "06",
-   "start": 416.125,
-   "start_tc": "6:56.12",
+   "start": 417.625,
+   "start_tc": "6:57.62",
    "duration": 4.0,
    "frames": 96,
-   "start_frame": 9987,
+   "start_frame": 10023,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/baggage_belt/overhead.png",
@@ -10580,11 +10552,11 @@
   {
    "id": "06-11",
    "chapter": "06",
-   "start": 420.125,
-   "start_tc": "7:00.12",
+   "start": 421.625,
+   "start_tc": "7:01.62",
    "duration": 5.25,
    "frames": 126,
-   "start_frame": 10083,
+   "start_frame": 10119,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/courtroom/bench.png",
@@ -10621,11 +10593,11 @@
   {
    "id": "06-12",
    "chapter": "06",
-   "start": 425.375,
-   "start_tc": "7:05.37",
+   "start": 426.875,
+   "start_tc": "7:06.87",
    "duration": 4.625,
    "frames": 111,
-   "start_frame": 10209,
+   "start_frame": 10245,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/detention_corridor/envelope_high.png",
@@ -10663,11 +10635,11 @@
   {
    "id": "06-13",
    "chapter": "06",
-   "start": 430.0,
-   "start_tc": "7:10.00",
+   "start": 431.5,
+   "start_tc": "7:11.50",
    "duration": 4.9167,
    "frames": 118,
-   "start_frame": 10320,
+   "start_frame": 10356,
    "source": {
     "kind": "clip",
     "clip": "R-3-06-13",
@@ -10702,11 +10674,11 @@
   {
    "id": "07-00",
    "chapter": "07",
-   "start": 434.9167,
-   "start_tc": "7:14.91",
+   "start": 436.4167,
+   "start_tc": "7:16.41",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 10438,
+   "start_frame": 10474,
    "source": {
     "kind": "clip",
     "clip": "R-3-07-00",
@@ -10741,11 +10713,11 @@
   {
    "id": "06-14",
    "chapter": "07",
-   "start": 440.9167,
-   "start_tc": "7:20.91",
+   "start": 442.4167,
+   "start_tc": "7:22.41",
    "duration": 4.125,
    "frames": 99,
-   "start_frame": 10582,
+   "start_frame": 10618,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/wide.png",
@@ -10778,11 +10750,11 @@
   {
    "id": "07-01",
    "chapter": "07",
-   "start": 445.0417,
-   "start_tc": "7:25.04",
+   "start": 446.5417,
+   "start_tc": "7:26.54",
    "duration": 5.625,
    "frames": 135,
-   "start_frame": 10681,
+   "start_frame": 10717,
    "source": {
     "kind": "clip",
     "clip": "R-3-07-01",
@@ -10811,55 +10783,13 @@
    "cat": "3d"
   },
   {
-   "id": "07-02",
-   "chapter": "07",
-   "start": 450.6667,
-   "start_tc": "7:30.66",
-   "duration": 1.875,
-   "frames": 45,
-   "start_frame": 10816,
-   "source": {
-    "kind": "plate",
-    "plate": "frames/raw/visiting_room/wide.png",
-    "stage": "visiting_room",
-    "camera": "wide",
-    "zoom": [
-     1.1,
-     1.12653
-    ],
-    "centre": [
-     0.4751,
-     0.5
-    ],
-    "frames": 45,
-    "push": "pan_right at 3.2 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "centre1": [
-     0.5249,
-     0.5
-    ],
-    "ease": true,
-    "move": "pan_right",
-    "speed": 3.2,
-    "type": []
-   },
-   "voice": [
-    {
-     "id": "07.02",
-     "text": "He found a sister who had lost weight, and was very pale."
-    }
-   ],
-   "note": "Known problem: the visiting room plates still have the short-sleeved top.",
-   "cat": "3d"
-  },
-  {
    "id": "07-03",
    "chapter": "07",
-   "start": 452.5417,
-   "start_tc": "7:32.54",
-   "duration": 2.25,
-   "frames": 54,
-   "start_frame": 10861,
+   "start": 452.1667,
+   "start_tc": "7:32.16",
+   "duration": 4.125,
+   "frames": 99,
+   "start_frame": 10852,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/glass.png",
@@ -10867,13 +10797,13 @@
     "camera": "glass",
     "zoom": [
      1.1,
-     1.22714
+     1.34425
     ],
     "centre": [
      0.5,
      0.5
     ],
-    "frames": 54,
+    "frames": 99,
     "push": "drift at 3.2 % of the frame a second (eased)",
     "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
     "ease": true,
@@ -10896,11 +10826,11 @@
   {
    "id": "07-04",
    "chapter": "07",
-   "start": 454.7917,
-   "start_tc": "7:34.79",
+   "start": 456.2917,
+   "start_tc": "7:36.29",
    "duration": 3.875,
    "frames": 93,
-   "start_frame": 10915,
+   "start_frame": 10951,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/void_stage/cell_floor.png",
@@ -10937,11 +10867,11 @@
   {
    "id": "07-05",
    "chapter": "07",
-   "start": 458.6667,
-   "start_tc": "7:38.66",
+   "start": 460.1667,
+   "start_tc": "7:40.16",
    "duration": 5.875,
    "frames": 141,
-   "start_frame": 11008,
+   "start_frame": 11044,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/detention_corridor/corridor.png",
@@ -10974,11 +10904,11 @@
   {
    "id": "07-05b",
    "chapter": "07",
-   "start": 464.5417,
-   "start_tc": "7:44.54",
+   "start": 466.0417,
+   "start_tc": "7:46.04",
    "duration": 5.5,
    "frames": 132,
-   "start_frame": 11149,
+   "start_frame": 11185,
    "source": {
     "kind": "clip",
     "clip": "R-M7",
@@ -11009,11 +10939,11 @@
   {
    "id": "07-06",
    "chapter": "07",
-   "start": 470.0417,
-   "start_tc": "7:50.04",
+   "start": 471.5417,
+   "start_tc": "7:51.54",
    "duration": 4.625,
    "frames": 111,
-   "start_frame": 11281,
+   "start_frame": 11317,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/detention_corridor/door.png",
@@ -11046,11 +10976,11 @@
   {
    "id": "07-07",
    "chapter": "07",
-   "start": 474.6667,
-   "start_tc": "7:54.66",
+   "start": 476.1667,
+   "start_tc": "7:56.16",
    "duration": 4.125,
    "frames": 99,
-   "start_frame": 11392,
+   "start_frame": 11428,
    "source": {
     "kind": "piece",
     "name": "doc_work",
@@ -11080,11 +11010,11 @@
   {
    "id": "07-07b",
    "chapter": "07",
-   "start": 478.7917,
-   "start_tc": "7:58.79",
+   "start": 480.2917,
+   "start_tc": "8:00.29",
    "duration": 4.75,
    "frames": 114,
-   "start_frame": 11491,
+   "start_frame": 11527,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/reverse.png",
@@ -11281,11 +11211,11 @@
   {
    "id": "07-08",
    "chapter": "07",
-   "start": 483.5417,
-   "start_tc": "8:03.54",
+   "start": 485.0417,
+   "start_tc": "8:05.04",
    "duration": 7.0417,
    "frames": 169,
-   "start_frame": 11605,
+   "start_frame": 11641,
    "source": {
     "kind": "clip",
     "clip": "R-M2",
@@ -11477,11 +11407,11 @@
   {
    "id": "07-09",
    "chapter": "07",
-   "start": 490.5833,
-   "start_tc": "8:10.58",
+   "start": 492.0833,
+   "start_tc": "8:12.08",
    "duration": 4.5417,
    "frames": 109,
-   "start_frame": 11774,
+   "start_frame": 11810,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/12_gene_nbc2024_close_77s.jpg",
@@ -11664,11 +11594,11 @@
   {
    "id": "07-10",
    "chapter": "07",
-   "start": 495.125,
-   "start_tc": "8:15.12",
+   "start": 496.625,
+   "start_tc": "8:16.62",
    "duration": 4.875,
    "frames": 117,
-   "start_frame": 11883,
+   "start_frame": 11919,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/dining_gene.png",
@@ -11861,11 +11791,11 @@
   {
    "id": "07-11",
    "chapter": "07",
-   "start": 500.0,
-   "start_tc": "8:20.00",
+   "start": 501.5,
+   "start_tc": "8:21.50",
    "duration": 3.5,
    "frames": 84,
-   "start_frame": 12000,
+   "start_frame": 12036,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/blinds.png",
@@ -12111,11 +12041,11 @@
   {
    "id": "07-11b",
    "chapter": "07",
-   "start": 503.5,
-   "start_tc": "8:23.50",
+   "start": 505.0,
+   "start_tc": "8:25.00",
    "duration": 2.3333,
    "frames": 56,
-   "start_frame": 12084,
+   "start_frame": 12120,
    "source": {
     "kind": "clip",
     "clip": "R-M3",
@@ -12359,11 +12289,11 @@
   {
    "id": "07-12",
    "chapter": "07",
-   "start": 505.8333,
-   "start_tc": "8:25.83",
+   "start": 507.3333,
+   "start_tc": "8:27.33",
    "duration": 6.2083,
    "frames": 149,
-   "start_frame": 12140,
+   "start_frame": 12176,
    "source": {
     "kind": "piece",
     "name": "father",
@@ -12394,382 +12324,28 @@
   {
    "id": "07-13b",
    "chapter": "07",
-   "start": 512.0417,
-   "start_tc": "8:32.04",
+   "start": 513.5417,
+   "start_tc": "8:33.54",
    "duration": 9.0417,
    "frames": 217,
-   "start_frame": 12289,
+   "start_frame": 12325,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/evidence_table/page.png",
-    "stage": "evidence_table",
-    "camera": "page",
-    "zoom": [
-     1.1,
-     1.50735
-    ],
-    "centre": [
-     0.5,
-     0.5
-    ],
+    "kind": "piece",
+    "name": "rec_s5_letter_a",
+    "in": 0.0,
     "frames": 217,
-    "push": "push_in at 2.0 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "ease": true,
-    "move": "push_in",
-    "speed": 2.0,
-    "type": [],
-    "cards": [
-     {
-      "seg": "07.T4",
-      "plan": {
-       "lines": [
-        {
-         "seg": 0,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "“And",
-           2.48
-          ],
-          [
-           "in",
-           2.6
-          ],
-          [
-           "this",
-           2.72
-          ],
-          [
-           "handwritten",
-           2.92
-          ]
-         ]
-        },
-        {
-         "seg": 0,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "letter,",
-           3.4
-          ],
-          [
-           "she",
-           4.14
-          ],
-          [
-           "refused",
-           4.3
-          ],
-          [
-           "the",
-           4.84
-          ]
-         ]
-        },
-        {
-         "seg": 0,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "surgery.",
-           5.1
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "And",
-           6.2
-          ],
-          [
-           "she",
-           6.4
-          ],
-          [
-           "said,",
-           6.6
-          ],
-          [
-           "and",
-           7.5
-          ],
-          [
-           "I'm",
-           7.64
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "going",
-           7.84
-          ],
-          [
-           "to",
-           7.98
-          ],
-          [
-           "quote",
-           8.14
-          ],
-          [
-           "this",
-           8.34
-          ],
-          [
-           "to",
-           8.6
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "bring",
-           8.8
-          ],
-          [
-           "some",
-           8.98
-          ],
-          [
-           "of",
-           9.24
-          ],
-          [
-           "her",
-           9.36
-          ],
-          [
-           "own",
-           9.48
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "words",
-           9.82
-          ],
-          [
-           "to",
-           10.16
-          ],
-          [
-           "this",
-           10.44
-          ],
-          [
-           "hearing:",
-           10.62
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "'I,",
-           11.82
-          ],
-          [
-           "Dawn",
-           12.52
-          ],
-          [
-           "Michelle,",
-           12.7
-          ],
-          [
-           "refuse",
-           13.42
-          ],
-          [
-           "to",
-           14.14
-          ],
-          [
-           "take",
-           14.46
-          ],
-          [
-           "the",
-           14.64
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "surgery",
-           14.86
-          ],
-          [
-           "and",
-           15.3
-          ],
-          [
-           "will",
-           15.5
-          ],
-          [
-           "hold",
-           15.66
-          ],
-          [
-           "China",
-           15.96
-          ],
-          [
-           "liable",
-           16.4
-          ],
-          [
-           "for",
-           16.86
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "all",
-           17.2
-          ],
-          [
-           "the",
-           17.5
-          ],
-          [
-           "consequences",
-           17.7
-          ],
-          [
-           "from",
-           18.36
-          ],
-          [
-           "August",
-           18.78,
-           {
-            "acc": 1
-           }
-          ],
-          [
-           "11,",
-           19.2,
-           {
-            "acc": 1
-           }
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "2021,",
-           20.3,
-           {
-            "acc": 1
-           }
-          ],
-          [
-           "in",
-           21.9
-          ],
-          [
-           "regard",
-           22.06
-          ],
-          [
-           "to",
-           22.46
-          ],
-          [
-           "my",
-           22.7
-          ],
-          [
-           "tumor",
-           22.9
-          ],
-          [
-           "and",
-           23.34
-          ],
-          [
-           "safety",
-           23.66
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "of",
-           24.04
-          ],
-          [
-           "my",
-           24.32
-          ],
-          [
-           "life.'”",
-           24.52
-          ]
-         ]
-        }
-       ],
-       "segEnd": [
-        5.817,
-        11.437,
-        1000000000.0
-       ],
-       "x": 140,
-       "ya": 700,
-       "maxw": 980,
-       "column": true,
-       "scale": 1.0
-      },
-      "a": 0.0,
-      "t0": 0.0,
-      "secs": 9.029
-     }
-    ]
+    "file": null,
+    "gen": {
+     "tool": "doc",
+     "shot": "design/edit/shots/rec_s5_letter_a.json"
+    },
+    "fixed": false,
+    "len": 9.5,
+    "note_piece": "Animatic v3.7, 8:32: the 2024 hearing's transcript (GPO, CHRG-118jhrg56796; archive/text/S5 lines 698-726), Tim telling them of her letter, lit as he is heard to; in place of the blank sheet.",
+    "render_secs": 9.292,
+    "clip": "out/film/pieces/rec_s5_letter_a-2d674bc40a3d.mp4",
+    "command": "<gfx python> gfx/doc_composite.py --shot out/film/pieces/rec_s5_letter_a-2d674bc40a3d.json --out out/film/pieces/rec_s5_letter_a-2d674bc40a3d.mp4",
+    "clip_from": "re-rendered"
    },
    "voice": [
     {
@@ -12778,385 +12354,34 @@
      "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.717-722"
     }
    ],
-   "cat": "3d"
+   "row": "'He told them about her letter': the transcript, his words lit as he says them",
+   "cat": "doc"
   },
   {
    "id": "07-14",
    "chapter": "07",
-   "start": 521.0833,
-   "start_tc": "8:41.08",
+   "start": 522.5833,
+   "start_tc": "8:42.58",
    "duration": 8.75,
    "frames": 210,
-   "start_frame": 12506,
+   "start_frame": 12542,
    "source": {
-    "kind": "clip",
-    "clip": "R-M5",
-    "file": "out/gpu_pkg2_results/mp4/M5.mp4",
-    "src_in": 0.0,
+    "kind": "piece",
+    "name": "rec_s5_letter_b",
+    "in": 0.0,
     "frames": 210,
-    "crop": [
-     0.0,
-     0.0,
-     1920.0
-    ],
-    "crop1": [
-     0.0,
-     0.0,
-     1920.0
-    ],
-    "grade": "none",
-    "type": [],
-    "cards": [
-     {
-      "seg": "07.T4",
-      "plan": {
-       "lines": [
-        {
-         "seg": 0,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "“And",
-           2.48
-          ],
-          [
-           "in",
-           2.6
-          ],
-          [
-           "this",
-           2.72
-          ],
-          [
-           "handwritten",
-           2.92
-          ]
-         ]
-        },
-        {
-         "seg": 0,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "letter,",
-           3.4
-          ],
-          [
-           "she",
-           4.14
-          ],
-          [
-           "refused",
-           4.3
-          ],
-          [
-           "the",
-           4.84
-          ]
-         ]
-        },
-        {
-         "seg": 0,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "surgery.",
-           5.1
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "And",
-           6.2
-          ],
-          [
-           "she",
-           6.4
-          ],
-          [
-           "said,",
-           6.6
-          ],
-          [
-           "and",
-           7.5
-          ],
-          [
-           "I'm",
-           7.64
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "going",
-           7.84
-          ],
-          [
-           "to",
-           7.98
-          ],
-          [
-           "quote",
-           8.14
-          ],
-          [
-           "this",
-           8.34
-          ],
-          [
-           "to",
-           8.6
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "bring",
-           8.8
-          ],
-          [
-           "some",
-           8.98
-          ],
-          [
-           "of",
-           9.24
-          ],
-          [
-           "her",
-           9.36
-          ],
-          [
-           "own",
-           9.48
-          ]
-         ]
-        },
-        {
-         "seg": 1,
-         "key": 0,
-         "rec": 0,
-         "words": [
-          [
-           "words",
-           9.82
-          ],
-          [
-           "to",
-           10.16
-          ],
-          [
-           "this",
-           10.44
-          ],
-          [
-           "hearing:",
-           10.62
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "'I,",
-           11.82
-          ],
-          [
-           "Dawn",
-           12.52
-          ],
-          [
-           "Michelle,",
-           12.7
-          ],
-          [
-           "refuse",
-           13.42
-          ],
-          [
-           "to",
-           14.14
-          ],
-          [
-           "take",
-           14.46
-          ],
-          [
-           "the",
-           14.64
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "surgery",
-           14.86
-          ],
-          [
-           "and",
-           15.3
-          ],
-          [
-           "will",
-           15.5
-          ],
-          [
-           "hold",
-           15.66
-          ],
-          [
-           "China",
-           15.96
-          ],
-          [
-           "liable",
-           16.4
-          ],
-          [
-           "for",
-           16.86
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "all",
-           17.2
-          ],
-          [
-           "the",
-           17.5
-          ],
-          [
-           "consequences",
-           17.7
-          ],
-          [
-           "from",
-           18.36
-          ],
-          [
-           "August",
-           18.78,
-           {
-            "acc": 1
-           }
-          ],
-          [
-           "11,",
-           19.2,
-           {
-            "acc": 1
-           }
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "2021,",
-           20.3,
-           {
-            "acc": 1
-           }
-          ],
-          [
-           "in",
-           21.9
-          ],
-          [
-           "regard",
-           22.06
-          ],
-          [
-           "to",
-           22.46
-          ],
-          [
-           "my",
-           22.7
-          ],
-          [
-           "tumor",
-           22.9
-          ],
-          [
-           "and",
-           23.34
-          ],
-          [
-           "safety",
-           23.66
-          ]
-         ]
-        },
-        {
-         "seg": 2,
-         "key": 0,
-         "rec": 1,
-         "words": [
-          [
-           "of",
-           24.04
-          ],
-          [
-           "my",
-           24.32
-          ],
-          [
-           "life.'”",
-           24.52
-          ]
-         ]
-        }
-       ],
-       "segEnd": [
-        5.817,
-        11.437,
-        1000000000.0
-       ],
-       "x": 140,
-       "ya": 760,
-       "maxw": 980,
-       "column": true,
-       "scale": 1.0
-      },
-      "a": 9.029,
-      "t0": 0.0,
-      "secs": 8.75
-     }
-    ]
+    "file": null,
+    "gen": {
+     "tool": "doc",
+     "shot": "design/edit/shots/rec_s5_letter_b.json"
+    },
+    "fixed": false,
+    "len": 9.5,
+    "note_piece": "Animatic v3.7, 8:41: the same page closer, the letter's words as he reads them out (in place of the spotlight's blank card).",
+    "render_secs": 9.0,
+    "clip": "out/film/pieces/rec_s5_letter_b-a54374d764c0.mp4",
+    "command": "<gfx python> gfx/doc_composite.py --shot out/film/pieces/rec_s5_letter_b-a54374d764c0.json --out out/film/pieces/rec_s5_letter_b-a54374d764c0.mp4",
+    "clip_from": "re-rendered"
    },
    "voice": [
     {
@@ -13165,16 +12390,17 @@
      "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.717-722"
     }
    ],
-   "cat": "3d"
+   "row": "the letter's own words in the transcript, closer, lit as they are read",
+   "cat": "doc"
   },
   {
    "id": "07-14b",
    "chapter": "07",
-   "start": 529.8333,
-   "start_tc": "8:49.83",
+   "start": 531.3333,
+   "start_tc": "8:51.33",
    "duration": 7.875,
    "frames": 189,
-   "start_frame": 12716,
+   "start_frame": 12752,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hearing_room/hands.png",
@@ -13559,11 +12785,11 @@
   {
    "id": "07-15",
    "chapter": "07",
-   "start": 537.7083,
-   "start_tc": "8:57.70",
+   "start": 539.2083,
+   "start_tc": "8:59.20",
    "duration": 7.9583,
    "frames": 191,
-   "start_frame": 12905,
+   "start_frame": 12941,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hearing_room/wide.png",
@@ -13817,11 +13043,11 @@
   {
    "id": "07-17",
    "chapter": "07",
-   "start": 545.6667,
-   "start_tc": "9:05.66",
+   "start": 547.1667,
+   "start_tc": "9:07.16",
    "duration": 5.875,
    "frames": 141,
-   "start_frame": 13096,
+   "start_frame": 13132,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/hearing_room/dais.png",
@@ -14074,11 +13300,11 @@
   {
    "id": "07-18",
    "chapter": "07",
-   "start": 551.5417,
-   "start_tc": "9:11.54",
+   "start": 553.0417,
+   "start_tc": "9:13.04",
    "duration": 5.875,
    "frames": 141,
-   "start_frame": 13237,
+   "start_frame": 13273,
    "source": {
     "kind": "clip",
     "clip": "R-M6",
@@ -14109,11 +13335,11 @@
   {
    "id": "07-19",
    "chapter": "07",
-   "start": 557.4167,
-   "start_tc": "9:17.41",
+   "start": 558.9167,
+   "start_tc": "9:18.91",
    "duration": 4.2917,
    "frames": 103,
-   "start_frame": 13378,
+   "start_frame": 13414,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/evidence_table/passport.png",
@@ -14146,11 +13372,11 @@
   {
    "id": "07-20",
    "chapter": "07",
-   "start": 561.7083,
-   "start_tc": "9:21.70",
+   "start": 563.2083,
+   "start_tc": "9:23.20",
    "duration": 9.5833,
    "frames": 230,
-   "start_frame": 13481,
+   "start_frame": 13517,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/empty.png",
@@ -14319,11 +13545,11 @@
   {
    "id": "08-00",
    "chapter": "08",
-   "start": 571.2917,
-   "start_tc": "9:31.29",
+   "start": 572.7917,
+   "start_tc": "9:32.79",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 13711,
+   "start_frame": 13747,
    "source": {
     "kind": "clip",
     "clip": "R-3-08-00",
@@ -14358,11 +13584,11 @@
   {
    "id": "08-01",
    "chapter": "08",
-   "start": 577.2917,
-   "start_tc": "9:37.29",
+   "start": 578.7917,
+   "start_tc": "9:38.79",
    "duration": 7.5,
    "frames": 180,
-   "start_frame": 13855,
+   "start_frame": 13891,
    "source": {
     "kind": "clip",
     "clip": "R-M2",
@@ -15673,11 +14899,11 @@
   {
    "id": "08-02",
    "chapter": "08",
-   "start": 584.7917,
-   "start_tc": "9:44.79",
+   "start": 586.2917,
+   "start_tc": "9:46.29",
    "duration": 5.7917,
    "frames": 139,
-   "start_frame": 14035,
+   "start_frame": 14071,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/08_gene_and_dawn_nbc_composite.png",
@@ -15705,11 +14931,11 @@
   {
    "id": "08-03",
    "chapter": "08",
-   "start": 590.5833,
-   "start_tc": "9:50.58",
+   "start": 592.0833,
+   "start_tc": "9:52.08",
    "duration": 5.75,
    "frames": 138,
-   "start_frame": 14174,
+   "start_frame": 14210,
    "source": {
     "kind": "clip",
     "clip": "R-M3",
@@ -17019,11 +16245,11 @@
   {
    "id": "08-04",
    "chapter": "08",
-   "start": 596.3333,
-   "start_tc": "9:56.33",
+   "start": 597.8333,
+   "start_tc": "9:57.83",
    "duration": 7.25,
    "frames": 174,
-   "start_frame": 14312,
+   "start_frame": 14348,
    "source": {
     "kind": "piece",
     "name": "doc_fire",
@@ -17053,11 +16279,11 @@
   {
    "id": "08-05",
    "chapter": "08",
-   "start": 603.5833,
-   "start_tc": "10:03.58",
+   "start": 605.0833,
+   "start_tc": "10:05.08",
    "duration": 3.7083,
    "frames": 89,
-   "start_frame": 14486,
+   "start_frame": 14522,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/03_dawn_outdoor_portrait_rfa.jpg",
@@ -17084,11 +16310,11 @@
   {
    "id": "08-06",
    "chapter": "08",
-   "start": 607.2917,
-   "start_tc": "10:07.29",
+   "start": 608.7917,
+   "start_tc": "10:08.79",
    "duration": 3.7083,
    "frames": 89,
-   "start_frame": 14575,
+   "start_frame": 14611,
    "source": {
     "kind": "clip",
     "clip": "R-M3",
@@ -17671,11 +16897,11 @@
   {
    "id": "08-07",
    "chapter": "08",
-   "start": 611.0,
-   "start_tc": "10:11.00",
+   "start": 612.5,
+   "start_tc": "10:12.50",
    "duration": 4.0417,
    "frames": 97,
-   "start_frame": 14664,
+   "start_frame": 14700,
    "source": {
     "kind": "clip",
     "clip": "IN-14",
@@ -18258,11 +17484,11 @@
   {
    "id": "08-08",
    "chapter": "08",
-   "start": 615.0417,
-   "start_tc": "10:15.04",
+   "start": 616.5417,
+   "start_tc": "10:16.54",
    "duration": 1.5,
    "frames": 36,
-   "start_frame": 14761,
+   "start_frame": 14797,
    "source": {
     "kind": "clip",
     "clip": "R-M2",
@@ -18845,11 +18071,11 @@
   {
    "id": "08-09",
    "chapter": "08",
-   "start": 616.5417,
-   "start_tc": "10:16.54",
+   "start": 618.0417,
+   "start_tc": "10:18.04",
    "duration": 8.875,
    "frames": 213,
-   "start_frame": 14797,
+   "start_frame": 14833,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/tim_desk/letters.png",
@@ -19456,11 +18682,11 @@
   {
    "id": "08-10",
    "chapter": "08",
-   "start": 625.4167,
-   "start_tc": "10:25.41",
+   "start": 626.9167,
+   "start_tc": "10:26.91",
    "duration": 6.1667,
    "frames": 148,
-   "start_frame": 15010,
+   "start_frame": 15046,
    "source": {
     "kind": "clip",
     "clip": "R-3-08-10",
@@ -19491,11 +18717,11 @@
   {
    "id": "08-11",
    "chapter": "08",
-   "start": 631.5833,
-   "start_tc": "10:31.58",
+   "start": 633.0833,
+   "start_tc": "10:33.08",
    "duration": 6.5,
    "frames": 156,
-   "start_frame": 15158,
+   "start_frame": 15194,
    "source": {
     "kind": "piece",
     "name": "rec_bill_title",
@@ -19526,11 +18752,11 @@
   {
    "id": "08-11b",
    "chapter": "08",
-   "start": 638.0833,
-   "start_tc": "10:38.08",
+   "start": 639.5833,
+   "start_tc": "10:39.58",
    "duration": 6.4583,
    "frames": 155,
-   "start_frame": 15314,
+   "start_frame": 15350,
    "source": {
     "kind": "piece",
     "name": "rec_letter2024",
@@ -19561,11 +18787,11 @@
   {
    "id": "08-12",
    "chapter": "08",
-   "start": 644.5417,
-   "start_tc": "10:44.54",
+   "start": 646.0417,
+   "start_tc": "10:46.04",
    "duration": 2.1667,
    "frames": 52,
-   "start_frame": 15469,
+   "start_frame": 15505,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/detention_corridor/door.png",
@@ -19598,11 +18824,11 @@
   {
    "id": "08-13",
    "chapter": "08",
-   "start": 646.7083,
-   "start_tc": "10:46.70",
+   "start": 648.2083,
+   "start_tc": "10:48.20",
    "duration": 1.7083,
    "frames": 41,
-   "start_frame": 15521,
+   "start_frame": 15557,
    "source": {
     "kind": "clip",
     "clip": "R-M2",
@@ -19633,11 +18859,11 @@
   {
    "id": "08-14",
    "chapter": "08",
-   "start": 648.4167,
-   "start_tc": "10:48.41",
+   "start": 649.9167,
+   "start_tc": "10:49.91",
    "duration": 2.5417,
    "frames": 61,
-   "start_frame": 15562,
+   "start_frame": 15598,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/chair_gene.png",
@@ -19667,11 +18893,11 @@
   {
    "id": "08-15",
    "chapter": "08",
-   "start": 650.9583,
-   "start_tc": "10:50.95",
+   "start": 652.4583,
+   "start_tc": "10:52.45",
    "duration": 5.5833,
    "frames": 134,
-   "start_frame": 15623,
+   "start_frame": 15659,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/chair.png",
@@ -19709,11 +18935,11 @@
   {
    "id": "08-16",
    "chapter": "08",
-   "start": 656.5417,
-   "start_tc": "10:56.54",
+   "start": 658.0417,
+   "start_tc": "10:58.04",
    "duration": 4.7917,
    "frames": 115,
-   "start_frame": 15757,
+   "start_frame": 15793,
    "source": {
     "kind": "clip",
     "clip": "IN-1",
@@ -20006,11 +19232,11 @@
   {
    "id": "08-16b",
    "chapter": "08",
-   "start": 661.3333,
-   "start_tc": "11:01.33",
+   "start": 662.8333,
+   "start_tc": "11:02.83",
    "duration": 9.9583,
    "frames": 239,
-   "start_frame": 15872,
+   "start_frame": 15908,
    "source": {
     "kind": "clip",
     "clip": "R-M4",
@@ -21123,11 +20349,11 @@
   {
    "id": "08-16c",
    "chapter": "08",
-   "start": 671.2917,
-   "start_tc": "11:11.29",
+   "start": 672.7917,
+   "start_tc": "11:12.79",
    "duration": 8.2083,
    "frames": 197,
-   "start_frame": 16111,
+   "start_frame": 16147,
    "source": {
     "kind": "clip",
     "clip": "IN-16",
@@ -22240,11 +21466,11 @@
   {
    "id": "08-16d",
    "chapter": "08",
-   "start": 679.5,
-   "start_tc": "11:19.50",
+   "start": 681.0,
+   "start_tc": "11:21.00",
    "duration": 5.875,
    "frames": 141,
-   "start_frame": 16308,
+   "start_frame": 16344,
    "source": {
     "kind": "piece",
     "name": "rec_crec2026",
@@ -22275,11 +21501,11 @@
   {
    "id": "08-17",
    "chapter": "08",
-   "start": 685.375,
-   "start_tc": "11:25.37",
+   "start": 686.875,
+   "start_tc": "11:26.87",
    "duration": 11.3333,
    "frames": 272,
-   "start_frame": 16449,
+   "start_frame": 16485,
    "source": {
     "kind": "clip",
     "clip": "R-M6",
@@ -22324,11 +21550,11 @@
   {
    "id": "08-18",
    "chapter": "08",
-   "start": 696.7083,
-   "start_tc": "11:36.70",
+   "start": 698.2083,
+   "start_tc": "11:38.20",
    "duration": 4.0417,
    "frames": 97,
-   "start_frame": 16721,
+   "start_frame": 16757,
    "source": {
     "kind": "clip",
     "clip": "IN-15",
@@ -22936,11 +22162,11 @@
   {
    "id": "08-18b",
    "chapter": "08",
-   "start": 700.75,
-   "start_tc": "11:40.75",
+   "start": 702.25,
+   "start_tc": "11:42.25",
    "duration": 10.5417,
    "frames": 253,
-   "start_frame": 16818,
+   "start_frame": 16854,
    "source": {
     "kind": "piece",
     "name": "rec_dcpd2026",
@@ -22953,7 +22179,7 @@
     },
     "fixed": false,
     "len": 11.0,
-    "note_piece": "Animatic v3.7, end of ch. 8: the Compilation of Presidential Documents, DCPD202600568, 31 Aug 2026 (gfx/records/dcpd_2026, govinfo's words): the reporter's question naming her lit on 'about her by name', then the President's answer.",
+    "note_piece": "Animatic v3.7, end of ch. 8: the Compilation of Presidential Documents, DCPD202600568, 31 Aug 2026 (gfx/records/dcpd_2026, govinfo's words): the exchange lit line by line as it was said: the reporter's question naming her, the President's 'Who is it? Who?', the reporter's answer, the President's reply.",
     "render_secs": 10.792,
     "clip": "out/film/pieces/rec_dcpd2026-d29d554c7da5.mp4",
     "command": "<gfx python> gfx/doc_composite.py --shot out/film/pieces/rec_dcpd2026-d29d554c7da5.json --out out/film/pieces/rec_dcpd2026-d29d554c7da5.mp4",
@@ -22971,11 +22197,11 @@
   {
    "id": "09-00",
    "chapter": "09",
-   "start": 711.2917,
-   "start_tc": "11:51.29",
+   "start": 712.7917,
+   "start_tc": "11:52.79",
    "duration": 6.0,
    "frames": 144,
-   "start_frame": 17071,
+   "start_frame": 17107,
    "source": {
     "kind": "clip",
     "clip": "R-3-09-00",
@@ -23010,11 +22236,11 @@
   {
    "id": "09-01",
    "chapter": "09",
-   "start": 717.2917,
-   "start_tc": "11:57.29",
+   "start": 718.7917,
+   "start_tc": "11:58.79",
    "duration": 4.0833,
    "frames": 98,
-   "start_frame": 17215,
+   "start_frame": 17251,
    "source": {
     "kind": "clip",
     "clip": "IN-19",
@@ -23046,11 +22272,11 @@
   {
    "id": "09-02a",
    "chapter": "09",
-   "start": 721.375,
-   "start_tc": "12:01.37",
+   "start": 722.875,
+   "start_tc": "12:02.87",
    "duration": 4.5833,
    "frames": 110,
-   "start_frame": 17313,
+   "start_frame": 17349,
    "source": {
     "kind": "clip",
     "clip": "IN-23",
@@ -24100,11 +23326,11 @@
   {
    "id": "09-02b",
    "chapter": "09",
-   "start": 725.9583,
-   "start_tc": "12:05.95",
+   "start": 727.4583,
+   "start_tc": "12:07.45",
    "duration": 5.7083,
    "frames": 137,
-   "start_frame": 17423,
+   "start_frame": 17459,
    "source": {
     "kind": "clip",
     "clip": "R-M7",
@@ -25154,11 +24380,11 @@
   {
    "id": "09-02c",
    "chapter": "09",
-   "start": 731.6667,
-   "start_tc": "12:11.66",
+   "start": 733.1667,
+   "start_tc": "12:13.16",
    "duration": 3.1667,
    "frames": 76,
-   "start_frame": 17560,
+   "start_frame": 17596,
    "source": {
     "kind": "clip",
     "clip": "IN-23",
@@ -26208,11 +25434,11 @@
   {
    "id": "09-03a",
    "chapter": "09",
-   "start": 734.8333,
-   "start_tc": "12:14.83",
+   "start": 736.3333,
+   "start_tc": "12:16.33",
    "duration": 8.0417,
    "frames": 193,
-   "start_frame": 17636,
+   "start_frame": 17672,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/glass.png",
@@ -29292,11 +28518,11 @@
   {
    "id": "09-03",
    "chapter": "09",
-   "start": 742.875,
-   "start_tc": "12:22.87",
+   "start": 744.375,
+   "start_tc": "12:24.37",
    "duration": 5.1667,
    "frames": 124,
-   "start_frame": 17829,
+   "start_frame": 17865,
    "source": {
     "kind": "clip",
     "clip": "R-3-09-03",
@@ -31346,11 +30572,11 @@
   {
    "id": "09-03b",
    "chapter": "09",
-   "start": 748.0417,
-   "start_tc": "12:28.04",
+   "start": 749.5417,
+   "start_tc": "12:29.54",
    "duration": 1.8333,
    "frames": 44,
-   "start_frame": 17953,
+   "start_frame": 17989,
    "source": {
     "kind": "clip",
     "clip": "IN-23",
@@ -33400,11 +32626,11 @@
   {
    "id": "09-04",
    "chapter": "09",
-   "start": 749.875,
-   "start_tc": "12:29.87",
+   "start": 751.375,
+   "start_tc": "12:31.37",
    "duration": 8.5,
    "frames": 204,
-   "start_frame": 17997,
+   "start_frame": 18033,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/void_stage/dawn_close.png",
@@ -35460,11 +34686,11 @@
   {
    "id": "09-04a",
    "chapter": "09",
-   "start": 758.375,
-   "start_tc": "12:38.37",
+   "start": 759.875,
+   "start_tc": "12:39.87",
    "duration": 5.0833,
    "frames": 122,
-   "start_frame": 18201,
+   "start_frame": 18237,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/void_stage/dawn_high.png",
@@ -37516,11 +36742,11 @@
   {
    "id": "09-04b",
    "chapter": "09",
-   "start": 763.4583,
-   "start_tc": "12:43.45",
+   "start": 764.9583,
+   "start_tc": "12:44.95",
    "duration": 3.125,
    "frames": 75,
-   "start_frame": 18323,
+   "start_frame": 18359,
    "source": {
     "kind": "clip",
     "clip": "IN-23",
@@ -39570,11 +38796,11 @@
   {
    "id": "09-04c",
    "chapter": "09",
-   "start": 766.5833,
-   "start_tc": "12:46.58",
+   "start": 768.0833,
+   "start_tc": "12:48.08",
    "duration": 3.2917,
    "frames": 79,
-   "start_frame": 18398,
+   "start_frame": 18434,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/02_dawn_indoor_portrait.jpg",
@@ -41620,11 +40846,11 @@
   {
    "id": "09-05",
    "chapter": "09",
-   "start": 769.875,
-   "start_tc": "12:49.87",
+   "start": 771.375,
+   "start_tc": "12:51.37",
    "duration": 3.8333,
    "frames": 92,
-   "start_frame": 18477,
+   "start_frame": 18513,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/home/dining.png",
@@ -41661,11 +40887,11 @@
   {
    "id": "09-06",
    "chapter": "09",
-   "start": 773.7083,
-   "start_tc": "12:53.70",
+   "start": 775.2083,
+   "start_tc": "12:55.20",
    "duration": 3.4583,
    "frames": 83,
-   "start_frame": 18569,
+   "start_frame": 18605,
    "source": {
     "kind": "screen",
     "plate": "frames/raw/home/tv.png",
@@ -41704,11 +40930,11 @@
   {
    "id": "09-07",
    "chapter": "09",
-   "start": 777.1667,
-   "start_tc": "12:57.16",
+   "start": 778.6667,
+   "start_tc": "12:58.66",
    "duration": 3.3333,
    "frames": 80,
-   "start_frame": 18652,
+   "start_frame": 18688,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/glass.png",
@@ -43334,11 +42560,11 @@
   {
    "id": "09-08",
    "chapter": "09",
-   "start": 780.5,
-   "start_tc": "13:00.50",
+   "start": 782.0,
+   "start_tc": "13:02.00",
    "duration": 5.375,
    "frames": 129,
-   "start_frame": 18732,
+   "start_frame": 18768,
    "source": {
     "kind": "clip",
     "clip": "IN-23",
@@ -44959,11 +44185,11 @@
   {
    "id": "09-10",
    "chapter": "09",
-   "start": 785.875,
-   "start_tc": "13:05.87",
+   "start": 787.375,
+   "start_tc": "13:07.37",
    "duration": 6.125,
    "frames": 147,
-   "start_frame": 18861,
+   "start_frame": 18897,
    "source": {
     "kind": "clip",
     "clip": "R-M1",
@@ -46583,11 +45809,11 @@
   {
    "id": "09-11b",
    "chapter": "09",
-   "start": 792.0,
-   "start_tc": "13:12.00",
+   "start": 793.5,
+   "start_tc": "13:13.50",
    "duration": 2.75,
    "frames": 66,
-   "start_frame": 19008,
+   "start_frame": 19044,
    "source": {
     "kind": "clip",
     "clip": "IN-23",
@@ -48208,11 +47434,11 @@
   {
    "id": "09-11",
    "chapter": "09",
-   "start": 794.75,
-   "start_tc": "13:14.75",
+   "start": 796.25,
+   "start_tc": "13:16.25",
    "duration": 8.625,
    "frames": 207,
-   "start_frame": 19074,
+   "start_frame": 19110,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/visiting_room/empty.png",
@@ -49839,11 +49065,11 @@
   {
    "id": "09-12",
    "chapter": "09",
-   "start": 803.375,
-   "start_tc": "13:23.37",
+   "start": 804.875,
+   "start_tc": "13:24.87",
    "duration": 4.7083,
    "frames": 113,
-   "start_frame": 19281,
+   "start_frame": 19317,
    "source": {
     "kind": "clip",
     "clip": "IN-1",
@@ -50217,11 +49443,11 @@
   {
    "id": "09-13",
    "chapter": "09",
-   "start": 808.0833,
-   "start_tc": "13:28.08",
+   "start": 809.5833,
+   "start_tc": "13:29.58",
    "duration": 5.125,
    "frames": 123,
-   "start_frame": 19394,
+   "start_frame": 19430,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/inspection_room/match.png",
@@ -50258,11 +49484,11 @@
   {
    "id": "09-14",
    "chapter": "09",
-   "start": 813.2083,
-   "start_tc": "13:33.20",
+   "start": 814.7083,
+   "start_tc": "13:34.70",
    "duration": 4.6667,
    "frames": 112,
-   "start_frame": 19517,
+   "start_frame": 19553,
    "source": {
     "kind": "plate",
     "plate": "frames/raw/void_stage/bags.png",
@@ -50299,11 +49525,11 @@
   {
    "id": "09-16",
    "chapter": "09",
-   "start": 817.875,
-   "start_tc": "13:37.87",
+   "start": 819.375,
+   "start_tc": "13:39.37",
    "duration": 7.875,
    "frames": 189,
-   "start_frame": 19629,
+   "start_frame": 19665,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/06_dawn_family_holiday.jpg",
@@ -50332,11 +49558,11 @@
   {
    "id": "09-16b",
    "chapter": "09",
-   "start": 825.75,
-   "start_tc": "13:45.75",
+   "start": 827.25,
+   "start_tc": "13:47.25",
    "duration": 6.75,
    "frames": 162,
-   "start_frame": 19818,
+   "start_frame": 19854,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/09_campaign_capitol_hill_group.jpg",
@@ -50363,11 +49589,11 @@
   {
    "id": "09-17",
    "chapter": "09",
-   "start": 832.5,
-   "start_tc": "13:52.50",
+   "start": 834.0,
+   "start_tc": "13:54.00",
    "duration": 3.75,
    "frames": 90,
-   "start_frame": 19980,
+   "start_frame": 20016,
    "source": {
     "kind": "clip",
     "clip": "IN-13",
@@ -51890,11 +51116,11 @@
   {
    "id": "09-18",
    "chapter": "09",
-   "start": 836.25,
-   "start_tc": "13:56.25",
+   "start": 837.75,
+   "start_tc": "13:57.75",
    "duration": 4.9167,
    "frames": 118,
-   "start_frame": 20070,
+   "start_frame": 20106,
    "source": {
     "kind": "screen",
     "plate": "frames/raw/home/tv.png",
@@ -51935,11 +51161,11 @@
   {
    "id": "09-19",
    "chapter": "09",
-   "start": 841.1667,
-   "start_tc": "14:01.16",
+   "start": 842.6667,
+   "start_tc": "14:02.66",
    "duration": 13.375,
    "frames": 321,
-   "start_frame": 20188,
+   "start_frame": 20224,
    "source": {
     "kind": "clip",
     "clip": "IN-13",
@@ -53461,11 +52687,11 @@
   {
    "id": "09-19w1",
    "chapter": "09",
-   "start": 854.5417,
-   "start_tc": "14:14.54",
+   "start": 856.0417,
+   "start_tc": "14:16.04",
    "duration": 4.2917,
    "frames": 103,
-   "start_frame": 20509,
+   "start_frame": 20545,
    "source": {
     "kind": "photo",
     "photo": "archive/media/photos/11_wells_parents_phone_372209.jpg",
@@ -53493,11 +52719,11 @@
   {
    "id": "09-19w2",
    "chapter": "09",
-   "start": 858.8333,
-   "start_tc": "14:18.83",
+   "start": 860.3333,
+   "start_tc": "14:20.33",
    "duration": 11.25,
    "frames": 270,
-   "start_frame": 20612,
+   "start_frame": 20648,
    "source": {
     "kind": "clip",
     "clip": "IN-18",
@@ -54216,11 +53442,11 @@
   {
    "id": "09-19c",
    "chapter": "09",
-   "start": 870.0833,
-   "start_tc": "14:30.08",
+   "start": 871.5833,
+   "start_tc": "14:31.58",
    "duration": 12.5833,
    "frames": 302,
-   "start_frame": 20882,
+   "start_frame": 20918,
    "source": {
     "kind": "clip",
     "clip": "IN-17",
@@ -55017,11 +54243,11 @@
   {
    "id": "09-20",
    "chapter": "09",
-   "start": 882.6667,
-   "start_tc": "14:42.66",
+   "start": 884.1667,
+   "start_tc": "14:44.16",
    "duration": 5.0,
    "frames": 120,
-   "start_frame": 21184,
+   "start_frame": 21220,
    "source": {
     "kind": "clip",
     "clip": "R-M8",
@@ -55211,16 +54437,16 @@
    "chapter": "01",
    "start": 42.43,
    "speech": 0.0,
-   "end": 46.93,
-   "hold": 4.5,
+   "end": 48.43,
+   "hold": 6.0,
    "note": "chapter card 01: the number and title, no voice"
   },
   {
    "id": "01.T1",
    "chapter": "01",
-   "start": 46.93,
+   "start": 48.43,
    "speech": 6.917,
-   "end": 54.197,
+   "end": 55.697,
    "t24": true,
    "say": "It all started when my sister was tricked into believing she had won a contest.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.647-648",
@@ -55232,72 +54458,72 @@
   {
    "id": "01.01",
    "chapter": "01",
-   "start": 54.197,
+   "start": 55.697,
    "speech": 2.022,
-   "end": 56.569,
+   "end": 58.069,
    "text": "Before China, there was Chicago.",
    "timing": "measured"
   },
   {
    "id": "01.02",
    "chapter": "01",
-   "start": 56.569,
+   "start": 58.069,
    "speech": 6.523,
-   "end": 63.092,
+   "end": 64.592,
    "text": "Dawn was a daughter and a sister. A former flight attendant. An artist who loved fashion, and travel.",
    "timing": "measured"
   },
   {
    "id": "01.h2a",
    "chapter": "01",
-   "start": 63.092,
+   "start": 64.592,
    "speech": 0.0,
-   "end": 65.092,
+   "end": 66.592,
    "hold": 2.0,
    "note": "her photographs hold"
   },
   {
    "id": "01.03",
    "chapter": "01",
-   "start": 65.092,
+   "start": 66.592,
    "speech": 7.689,
-   "end": 72.781,
+   "end": 74.281,
    "text": "Her brother describes her as intelligent, and trusting. She loved entering sweepstakes with their mother, he told Reuters.",
    "timing": "measured"
   },
   {
    "id": "01.h3a",
    "chapter": "01",
-   "start": 72.781,
+   "start": 74.281,
    "speech": 0.0,
-   "end": 74.281,
+   "end": 75.781,
    "hold": 1.5,
    "note": "her photographs hold"
   },
   {
    "id": "01.04",
    "chapter": "01",
-   "start": 74.281,
+   "start": 75.781,
    "speech": 13.269,
-   "end": 87.9,
+   "end": 89.4,
    "text": "She came from a family of Chicago police officers. Her father, Gene, served thirty-two years. Tim served twenty-eight. Their mother and three uncles had been officers too, the commission was told.",
    "timing": "measured"
   },
   {
    "id": "01.05",
    "chapter": "01",
-   "start": 87.9,
+   "start": 89.4,
    "speech": 1.848,
-   "end": 90.098,
+   "end": 91.598,
    "text": "Then an email told her she'd won.",
    "timing": "measured"
   },
   {
    "id": "01.T2",
    "chapter": "01",
-   "start": 90.098,
+   "start": 91.598,
    "speech": 11.75,
-   "end": 102.198,
+   "end": 103.698,
    "real": "IN-21",
    "file": "archive/media/fox2026_summit_families.mp4",
    "in": 105.85,
@@ -55309,9 +54535,9 @@
   {
    "id": "01.T2b",
    "chapter": "01",
-   "start": 102.198,
+   "start": 103.698,
    "speech": 8.2,
-   "end": 110.748,
+   "end": 112.248,
    "real": "IN-21",
    "file": "archive/media/fox2026_summit_families.mp4",
    "in": 119.05,
@@ -55323,18 +54549,18 @@
   {
    "id": "01.07",
    "chapter": "01",
-   "start": 110.748,
+   "start": 112.248,
    "speech": 1.5,
-   "end": 112.598,
+   "end": 114.098,
    "text": "She told her father, too.",
    "timing": "measured"
   },
   {
    "id": "01.R1",
    "chapter": "01",
-   "start": 112.598,
+   "start": 114.098,
    "speech": 7.2,
-   "end": 120.148,
+   "end": 121.648,
    "real": "IN-14",
    "file": "archive/media/nbc2024_gene.mp4",
    "in": 50.22,
@@ -55346,36 +54572,36 @@
   {
    "id": "02.h00",
    "chapter": "02",
-   "start": 120.148,
+   "start": 121.648,
    "speech": 0.0,
-   "end": 126.148,
+   "end": 127.648,
    "hold": 6.0,
    "note": "chapter card 02: the number and title, no voice"
   },
   {
    "id": "01.08",
    "chapter": "02",
-   "start": 126.148,
+   "start": 127.648,
    "speech": 4.206,
-   "end": 130.704,
+   "end": 132.204,
    "text": "She sent them her passport details, Tim wrote. They sent her a ticket.",
    "timing": "measured"
   },
   {
    "id": "01.09",
    "chapter": "02",
-   "start": 130.704,
+   "start": 132.204,
    "speech": 2.083,
-   "end": 133.137,
+   "end": 134.637,
    "text": "The first part of the promise was true.",
    "timing": "measured"
   },
   {
    "id": "01.T3",
    "chapter": "02",
-   "start": 133.137,
+   "start": 134.637,
    "speech": 8.2,
-   "end": 141.337,
+   "end": 142.837,
    "real": "IN-21",
    "file": "archive/media/fox2026_summit_families.mp4",
    "in": 127.5,
@@ -55387,9 +54613,9 @@
   {
    "id": "01.h1",
    "chapter": "02",
-   "start": 141.337,
+   "start": 142.837,
    "speech": 0.0,
-   "end": 142.537,
+   "end": 144.037,
    "hold": 1.2,
    "note": "his held words alone: 1.2 s of digital silence",
    "silence": "digital"
@@ -55397,9 +54623,9 @@
   {
    "id": "02.T1",
    "chapter": "02",
-   "start": 142.537,
+   "start": 144.037,
    "speech": 4.65,
-   "end": 147.537,
+   "end": 149.037,
    "real": "IN-21",
    "file": "archive/media/fox2026_summit_families.mp4",
    "in": 135.95,
@@ -55411,9 +54637,9 @@
   {
    "id": "02.T2",
    "chapter": "02",
-   "start": 147.537,
+   "start": 149.037,
    "speech": 6.35,
-   "end": 154.237,
+   "end": 155.737,
    "real": "IN-21",
    "file": "archive/media/fox2026_summit_families.mp4",
    "in": 140.85,
@@ -55425,9 +54651,9 @@
   {
    "id": "02.T3",
    "chapter": "02",
-   "start": 154.237,
+   "start": 155.737,
    "speech": 4.383,
-   "end": 158.97,
+   "end": 160.47,
    "t24": true,
    "say": "She went to mainland China and traveled around for another 9 days.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.657-658",
@@ -55439,18 +54665,18 @@
   {
    "id": "02.01",
    "chapter": "02",
-   "start": 158.97,
+   "start": 160.47,
    "speech": 5.218,
-   "end": 164.538,
+   "end": 166.038,
    "text": "The email became a ticket. The ticket became a city. And the city became trust.",
    "timing": "measured"
   },
   {
    "id": "02.T4",
    "chapter": "02",
-   "start": 164.538,
+   "start": 166.038,
    "speech": 6.683,
-   "end": 171.571,
+   "end": 173.071,
    "t24": true,
    "say": "The organizers then asked if she wanted to visit Australia. Once again, she agreed.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.659-660",
@@ -55462,27 +54688,27 @@
   {
    "id": "02.02",
    "chapter": "02",
-   "start": 171.571,
+   "start": 173.071,
    "speech": 4.602,
-   "end": 176.173,
+   "end": 177.673,
    "text": "Each time, she said yes. And each yes took her a step closer to that room.",
    "timing": "measured"
   },
   {
    "id": "02.h0",
    "chapter": "02",
-   "start": 176.173,
+   "start": 177.673,
    "speech": 0.0,
-   "end": 177.173,
+   "end": 178.673,
    "hold": 1.0,
    "note": "inspection_room empty, 1.2 s with the end of the line"
   },
   {
    "id": "02.T5",
    "chapter": "02",
-   "start": 177.173,
+   "start": 178.673,
    "speech": 6.85,
-   "end": 184.023,
+   "end": 185.523,
    "real": "IN-21",
    "file": "archive/media/fox2026_summit_families.mp4",
    "in": 147.45,
@@ -55494,9 +54720,9 @@
   {
    "id": "02.h1",
    "chapter": "02",
-   "start": 184.023,
+   "start": 185.523,
    "speech": 0.0,
-   "end": 185.223,
+   "end": 186.723,
    "hold": 1.2,
    "note": "his held words alone: 1.2 s of digital silence",
    "silence": "digital"
@@ -55504,18 +54730,18 @@
   {
    "id": "03.h00",
    "chapter": "03",
-   "start": 185.223,
+   "start": 186.723,
    "speech": 0.0,
-   "end": 191.223,
+   "end": 192.723,
    "hold": 6.0,
    "note": "chapter card 03: the number and title, no voice"
   },
   {
    "id": "03.T1",
    "chapter": "03",
-   "start": 191.223,
+   "start": 192.723,
    "speech": 7.775,
-   "end": 199.348,
+   "end": 200.848,
    "t24": true,
    "say": "Trusting the organizers, she took the purses and packed them in luggage given to her by the organizers.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.661-663",
@@ -55527,90 +54753,90 @@
   {
    "id": "03.01",
    "chapter": "03",
-   "start": 199.348,
+   "start": 200.848,
    "speech": 10.8,
-   "end": 210.498,
+   "end": 211.998,
    "text": "Her luggage was already full, Tim wrote. So she went with some of the people who organized her trip to the Baiyun Leather Market, and the organizers bought her an extra bag.",
    "timing": "measured"
   },
   {
    "id": "03.02",
    "chapter": "03",
-   "start": 210.498,
+   "start": 211.998,
    "speech": 2.414,
-   "end": 213.262,
+   "end": 214.762,
    "text": "Two pieces of luggage. She checked both.",
    "timing": "measured"
   },
   {
    "id": "03.03",
    "chapter": "03",
-   "start": 213.262,
+   "start": 214.762,
    "speech": 3.422,
-   "end": 217.034,
+   "end": 218.534,
    "text": "At the check-in desk, the scale said what you already know.",
    "timing": "measured"
   },
   {
    "id": "03.04",
    "chapter": "03",
-   "start": 217.034,
+   "start": 218.534,
    "speech": 1.685,
-   "end": 219.069,
+   "end": 220.569,
    "text": "Overweight. She paid the fee.",
    "timing": "measured"
   },
   {
    "id": "03.05",
    "chapter": "03",
-   "start": 219.069,
+   "start": 220.569,
    "speech": 2.941,
-   "end": 222.01,
+   "end": 223.51,
    "text": "\"...she even paid a small excess weight fee,\" he wrote.",
    "timing": "measured"
   },
   {
    "id": "03.h1",
    "chapter": "03",
-   "start": 222.01,
+   "start": 223.51,
    "speech": 0.0,
-   "end": 223.61,
+   "end": 225.11,
    "hold": 1.6,
    "note": "the highlighted word does the work (third pass: the spoken 'Even.' is cut)"
   },
   {
    "id": "03.06",
    "chapter": "03",
-   "start": 223.61,
+   "start": 225.11,
    "speech": 5.447,
-   "end": 229.407,
+   "end": 230.907,
    "text": "The fee. The yes. The bags she packed. Every one of those details, we have from her brother.",
    "timing": "measured"
   },
   {
    "id": "03.07",
    "chapter": "03",
-   "start": 229.407,
+   "start": 230.907,
    "speech": 3.81,
-   "end": 233.567,
+   "end": 235.067,
    "text": "Whatever was sewn into those linings was now checked in her name.",
    "timing": "measured"
   },
   {
    "id": "04.h00",
    "chapter": "04",
-   "start": 233.567,
+   "start": 235.067,
    "speech": 0.0,
-   "end": 239.567,
+   "end": 241.067,
    "hold": 6.0,
    "note": "chapter card 04: the number and title, no voice"
   },
   {
    "id": "03.T2",
    "chapter": "04",
-   "start": 239.567,
+   "start": 241.067,
    "speech": 5.308,
-   "end": 244.876,
+   "end": 246.376,
    "t24": true,
    "say": "It was at the airport, waiting to board her Australia flight,",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.663-664",
@@ -55622,9 +54848,9 @@
   {
    "id": "03.h2",
    "chapter": "04",
-   "start": 244.876,
+   "start": 246.376,
    "speech": 0.0,
-   "end": 246.076,
+   "end": 247.576,
    "hold": 1.2,
    "note": "his held words alone: 1.2 s of digital silence",
    "silence": "digital"
@@ -55632,9 +54858,9 @@
   {
    "id": "04.T1",
    "chapter": "04",
-   "start": 246.076,
+   "start": 247.576,
    "speech": 2.342,
-   "end": 248.767,
+   "end": 250.267,
    "t24": true,
    "say": "that she was called by airport security.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.664-665",
@@ -55646,18 +54872,18 @@
   {
    "id": "04.01",
    "chapter": "04",
-   "start": 248.767,
+   "start": 250.267,
    "speech": 3.311,
-   "end": 252.078,
+   "end": 253.578,
    "text": "In the room, the officers ask whether the bags are hers.",
    "timing": "measured"
   },
   {
    "id": "04.h1",
    "chapter": "04",
-   "start": 252.078,
+   "start": 253.578,
    "speech": 0.0,
-   "end": 253.278,
+   "end": 254.778,
    "hold": 1.2,
    "note": "YES in silence",
    "silence": "room"
@@ -55665,18 +54891,18 @@
   {
    "id": "04.02",
    "chapter": "04",
-   "start": 253.278,
+   "start": 254.778,
    "speech": 1.178,
-   "end": 254.456,
+   "end": 255.956,
    "text": "They ask again.",
    "timing": "measured"
   },
   {
    "id": "04.h2",
    "chapter": "04",
-   "start": 254.456,
+   "start": 255.956,
    "speech": 0.0,
-   "end": 255.456,
+   "end": 256.956,
    "hold": 1.0,
    "note": "YES again, harder, in silence",
    "silence": "room"
@@ -55684,27 +54910,27 @@
   {
    "id": "04.03",
    "chapter": "04",
-   "start": 255.456,
+   "start": 256.956,
    "speech": 3.008,
-   "end": 258.814,
+   "end": 260.314,
    "text": "She checked them herself. To her, they're her bags.",
    "timing": "measured"
   },
   {
    "id": "04.04",
    "chapter": "04",
-   "start": 258.814,
+   "start": 260.314,
    "speech": 2.121,
-   "end": 260.935,
+   "end": 262.435,
    "text": "Then they find what's inside the linings.",
    "timing": "measured"
   },
   {
    "id": "04.h3",
    "chapter": "04",
-   "start": 260.935,
+   "start": 262.435,
    "speech": 0.0,
-   "end": 263.435,
+   "end": 264.935,
    "hold": 2.5,
    "note": "silence",
    "silence": "room"
@@ -55712,135 +54938,135 @@
   {
    "id": "04.05",
    "chapter": "04",
-   "start": 263.435,
+   "start": 264.935,
    "speech": 8.613,
-   "end": 272.398,
+   "end": 273.898,
    "text": "Two conversations, in one room. In her account, she is identifying her luggage. The officers are investigating drug smuggling.",
    "timing": "measured"
   },
   {
    "id": "04.06",
    "chapter": "04",
-   "start": 272.398,
+   "start": 273.898,
    "speech": 4.156,
-   "end": 276.904,
+   "end": 278.404,
    "text": "The same room. The same bags. The same word. Two different meanings.",
    "timing": "measured"
   },
   {
    "id": "04.07",
    "chapter": "04",
-   "start": 276.904,
+   "start": 278.404,
    "speech": 5.61,
-   "end": 282.514,
+   "end": 284.014,
    "text": "More than two kilograms of methamphetamine, about four and a half pounds, authorities say.",
    "timing": "measured"
   },
   {
    "id": "04.h4",
    "chapter": "04",
-   "start": 282.514,
+   "start": 284.014,
    "speech": 0.0,
-   "end": 283.114,
+   "end": 284.614,
    "hold": 0.6,
    "note": "a beat on the closed folder (third pass)"
   },
   {
    "id": "04.08",
    "chapter": "04",
-   "start": 283.114,
+   "start": 284.614,
    "speech": 1.907,
-   "end": 285.371,
+   "end": 286.871,
    "text": "One detail is unresolved.",
    "timing": "measured"
   },
   {
    "id": "04.09",
    "chapter": "04",
-   "start": 285.371,
+   "start": 286.871,
    "speech": 8.264,
-   "end": 293.985,
+   "end": 295.485,
    "text": "Dawn told him she was flying to Australia. A journalist, he wrote, said a court record has her on an internal flight, to Qingdao.",
    "timing": "measured"
   },
   {
    "id": "04.10",
    "chapter": "04",
-   "start": 293.985,
+   "start": 295.485,
    "speech": 2.159,
-   "end": 296.494,
+   "end": 297.994,
    "text": "He doesn't know why. Neither do we.",
    "timing": "measured"
   },
   {
    "id": "04.11",
    "chapter": "04",
-   "start": 296.494,
+   "start": 297.994,
    "speech": 11.31,
-   "end": 308.154,
+   "end": 309.654,
    "text": "What her brother and the authorities both say: drugs were found in luggage she had checked. She was arrested and charged with smuggling, a charge her brother says she vehemently denies.",
    "timing": "measured"
   },
   {
    "id": "04.12",
    "chapter": "04",
-   "start": 308.154,
+   "start": 309.654,
    "speech": 3.627,
-   "end": 312.131,
+   "end": 313.631,
    "text": "The trip ended in that room. The case was only beginning.",
    "timing": "measured"
   },
   {
    "id": "05.h00",
    "chapter": "05",
-   "start": 312.131,
+   "start": 313.631,
    "speech": 0.0,
-   "end": 318.131,
+   "end": 319.631,
    "hold": 6.0,
    "note": "chapter card 05: the number and title, no voice"
   },
   {
    "id": "05.01",
    "chapter": "05",
-   "start": 318.131,
+   "start": 319.631,
    "speech": 3.587,
-   "end": 321.718,
+   "end": 323.218,
    "text": "She would spend about three years in detention before any verdict.",
    "timing": "measured"
   },
   {
    "id": "05.h3",
    "chapter": "05",
-   "start": 321.718,
+   "start": 323.218,
    "speech": 0.0,
-   "end": 324.718,
+   "end": 326.218,
    "hold": 3.0,
    "note": "the calendar runs 2014 to 2017 under 'three years in detention', the institutional tick alone"
   },
   {
    "id": "05.02",
    "chapter": "05",
-   "start": 324.718,
+   "start": 326.218,
    "speech": 7.331,
-   "end": 332.049,
+   "end": 333.549,
    "text": "She cooperated, he wrote. She answered all their questions, and handed over the emails the organizers had sent her.",
    "timing": "measured"
   },
   {
    "id": "05.h1",
    "chapter": "05",
-   "start": 332.049,
+   "start": 333.549,
    "speech": 0.0,
-   "end": 334.249,
+   "end": 335.749,
    "hold": 2.2,
    "note": "the marker reaches 'it wasn't enough'"
   },
   {
    "id": "05.h2",
    "chapter": "05",
-   "start": 334.249,
+   "start": 335.749,
    "speech": 0.0,
-   "end": 335.249,
+   "end": 336.749,
    "hold": 1.0,
    "note": "the empty pool: a sound drop",
    "silence": "room"
@@ -55848,18 +55074,18 @@
   {
    "id": "05.03",
    "chapter": "05",
-   "start": 335.249,
+   "start": 336.749,
    "speech": 19.839,
-   "end": 355.438,
+   "end": 356.938,
    "text": "In 2024, Tim told the commission that Dawn had told their father she was sexually assaulted in the detention facility. When he asked her about it on a prison visit, with someone beside her listening, she said no. He said he knew she was under duress. The allegation has not been independently established.",
    "timing": "measured"
   },
   {
    "id": "05.T1",
    "chapter": "05",
-   "start": 355.438,
+   "start": 356.938,
    "speech": 5.658,
-   "end": 361.097,
+   "end": 362.597,
    "t24": true,
    "say": "I hope you can see that something like this could happen to a lot of people.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.670-671",
@@ -55871,9 +55097,9 @@
   {
    "id": "05.h4",
    "chapter": "05",
-   "start": 361.097,
+   "start": 362.597,
    "speech": 0.0,
-   "end": 362.297,
+   "end": 363.797,
    "hold": 1.2,
    "note": "his held words: 1.2 s of digital silence",
    "silence": "digital"
@@ -55881,18 +55107,18 @@
   {
    "id": "06.h00",
    "chapter": "06",
-   "start": 362.297,
+   "start": 363.797,
    "speech": 0.0,
-   "end": 368.297,
+   "end": 369.797,
    "hold": 6.0,
    "note": "chapter card 06: the number and title, no voice"
   },
   {
    "id": "06.T1",
    "chapter": "06",
-   "start": 368.297,
+   "start": 369.797,
    "speech": 7.042,
-   "end": 375.688,
+   "end": 377.188,
    "t24": true,
    "say": "After her trial she was found guilty and received the 'death penalty with 2-year reprieve.'",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.675-676",
@@ -55904,9 +55130,9 @@
   {
    "id": "06.T2",
    "chapter": "06",
-   "start": 375.688,
+   "start": 377.188,
    "speech": 8.883,
-   "end": 384.922,
+   "end": 386.422,
    "t24": true,
    "say": "She was duped. She was scammed! She trusted the wrong people! She doesn't deserve this! My sister is trusting and believes that people are good.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.676-678",
@@ -55918,72 +55144,72 @@
   {
    "id": "06.01",
    "chapter": "06",
-   "start": 384.922,
+   "start": 386.422,
    "speech": 9.044,
-   "end": 394.316,
+   "end": 395.816,
    "text": "The words matter. It was a suspended death sentence, not an order for her immediate execution. It was later reduced to life in prison.",
    "timing": "measured"
   },
   {
    "id": "06.02",
    "chapter": "06",
-   "start": 394.316,
+   "start": 395.816,
    "speech": 17.024,
-   "end": 411.69,
+   "end": 413.19,
    "text": "China sees a serious crime. In 2026, its foreign ministry told Reuters that she and another American are serving sentences for serious drug-related crimes, handled according to the rule of law, with their health and legitimate rights protected.",
    "timing": "measured"
   },
   {
    "id": "06.03",
    "chapter": "06",
-   "start": 411.69,
+   "start": 413.19,
    "speech": 8.089,
-   "end": 420.129,
+   "end": 421.629,
    "text": "Her family insists she was what investigators call a blind mule: someone who carries drugs for traffickers without knowing it.",
    "timing": "measured"
   },
   {
    "id": "06.04",
    "chapter": "06",
-   "start": 420.129,
+   "start": 421.629,
    "speech": 9.52,
-   "end": 429.999,
+   "end": 431.499,
    "text": "According to her family, and to reporting on the court's reasoning, the judge recognised that she had been deceived, and concluded that she should have known anyway.",
    "timing": "measured"
   },
   {
    "id": "06.05",
    "chapter": "06",
-   "start": 429.999,
+   "start": 431.499,
    "speech": 0.863,
-   "end": 430.862,
+   "end": 432.362,
    "text": "Deceived.",
    "timing": "measured"
   },
   {
    "id": "06.h1",
    "chapter": "06",
-   "start": 430.862,
+   "start": 432.362,
    "speech": 0.0,
-   "end": 431.462,
+   "end": 432.962,
    "hold": 0.6,
    "note": "(beat)"
   },
   {
    "id": "06.06",
    "chapter": "06",
-   "start": 431.462,
+   "start": 432.962,
    "speech": 1.445,
-   "end": 432.907,
+   "end": 434.407,
    "text": "And guilty anyway.",
    "timing": "measured"
   },
   {
    "id": "06.h2",
    "chapter": "06",
-   "start": 432.907,
+   "start": 434.407,
    "speech": 0.0,
-   "end": 434.907,
+   "end": 436.407,
    "hold": 2.0,
    "note": "total silence",
    "silence": "digital"
@@ -55991,63 +55217,63 @@
   {
    "id": "07.h00",
    "chapter": "07",
-   "start": 434.907,
+   "start": 436.407,
    "speech": 0.0,
-   "end": 440.907,
+   "end": 442.407,
    "hold": 6.0,
    "note": "chapter card 07: the number and title, no voice"
   },
   {
    "id": "06.07",
    "chapter": "07",
-   "start": 440.907,
+   "start": 442.407,
    "speech": 3.8,
-   "end": 445.057,
+   "end": 446.557,
    "text": "In June 2024, her brother was let in to see her.",
    "timing": "measured"
   },
   {
    "id": "07.01",
    "chapter": "07",
-   "start": 445.057,
+   "start": 446.557,
    "speech": 5.255,
-   "end": 450.662,
+   "end": 452.162,
    "text": "Guangdong Women's Prison. It had taken him six to eight months to get permission.",
    "timing": "measured"
   },
   {
    "id": "07.02",
    "chapter": "07",
-   "start": 450.662,
+   "start": 452.162,
    "speech": 3.761,
-   "end": 454.773,
+   "end": 456.273,
    "text": "He found a sister who had lost weight, and was very pale.",
    "timing": "measured"
   },
   {
    "id": "07.03",
    "chapter": "07",
-   "start": 454.773,
+   "start": 456.273,
    "speech": 19.558,
-   "end": 474.681,
+   "end": 476.181,
    "text": "Doctors who examined her in prison, he said, had found uterine fibroids, and possibly ovarian cancer: not a confirmed diagnosis. She had needed numerous transfusions for heavy bleeding, and had been advised to have a hysterectomy. She refused, out of distrust.",
    "timing": "measured"
   },
   {
    "id": "07.04",
    "chapter": "07",
-   "start": 474.681,
+   "start": 476.181,
    "speech": 3.765,
-   "end": 478.796,
+   "end": 480.296,
    "text": "She still had to work, he said, making lithium batteries.",
    "timing": "measured"
   },
   {
    "id": "07.T1",
    "chapter": "07",
-   "start": 478.796,
+   "start": 480.296,
    "speech": 10.583,
-   "end": 489.379,
+   "end": 490.879,
    "t24": true,
    "say": "After my visit to her, I updated my father on her condition. I had to leave out some details of her physical appearance",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.694-696",
@@ -56059,9 +55285,9 @@
   {
    "id": "07.h1",
    "chapter": "07",
-   "start": 489.379,
+   "start": 490.879,
    "speech": 0.0,
-   "end": 490.579,
+   "end": 492.079,
    "hold": 1.2,
    "note": "his held words alone: 1.2 s of digital silence",
    "silence": "digital"
@@ -56069,9 +55295,9 @@
   {
    "id": "07.T2",
    "chapter": "07",
-   "start": 490.579,
+   "start": 492.079,
    "speech": 9.058,
-   "end": 499.987,
+   "end": 501.487,
    "t24": true,
    "say": "because my dad is 91 and has recently been diagnosed with cancer. I wanted to avoid giving him an additional shock.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.696-697",
@@ -56083,9 +55309,9 @@
   {
    "id": "07.T3",
    "chapter": "07",
-   "start": 499.987,
+   "start": 501.487,
    "speech": 11.717,
-   "end": 512.054,
+   "end": 513.554,
    "t24": true,
    "say": "In a strange way, my dad is locked up as well. He is worried that with all this, he's not going to live long enough to see his daughter free and safe.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.704-706",
@@ -56097,9 +55323,9 @@
   {
    "id": "07.T4",
    "chapter": "07",
-   "start": 512.054,
+   "start": 513.554,
    "speech": 25.292,
-   "end": 537.696,
+   "end": 539.196,
    "t24": true,
    "say": "And in this handwritten letter, she refused the surgery. And she said, and I'm going to quote this to bring some of her own words to this hearing: 'I, Dawn Michelle, refuse to take the surgery and will hold China liable for all the consequences from August 11, 2021, in regard to my tumor and safety of my life.'",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.717-722",
@@ -56111,9 +55337,9 @@
   {
    "id": "07.T5",
    "chapter": "07",
-   "start": 537.696,
+   "start": 539.196,
    "speech": 12.833,
-   "end": 550.529,
+   "end": 552.029,
    "t24": true,
    "say": "Gentlemen, this isn't political for me and my family. I'm just asking you, as a brother, just bring my sister home. Do whatever it takes; just bring her home.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.732-734",
@@ -56125,9 +55351,9 @@
   {
    "id": "07.h2",
    "chapter": "07",
-   "start": 550.529,
+   "start": 552.029,
    "speech": 0.0,
-   "end": 551.529,
+   "end": 553.029,
    "hold": 1.0,
    "note": "held on him after the last word: a sound drop",
    "silence": "room"
@@ -56135,18 +55361,18 @@
   {
    "id": "07.05",
    "chapter": "07",
-   "start": 551.529,
+   "start": 553.029,
    "speech": 9.814,
-   "end": 561.693,
+   "end": 563.193,
    "text": "Later, a senator asked him about that visit. Armed guards with long guns had escorted him, he said. They held his passport during the visit.",
    "timing": "measured"
   },
   {
    "id": "07.T6",
    "chapter": "07",
-   "start": 561.693,
+   "start": 563.193,
    "speech": 8.108,
-   "end": 569.801,
+   "end": 571.301,
    "t24": true,
    "say": "After this hearing I don't believe it would be advisable for me to go and visit my sister again.",
    "who": "Tim Hunt, CECC hearing of 18 Sep 2024 (V01 not in hand: GPO transcript S5, shown as words, never voiced), l.1273-1274",
@@ -56158,27 +55384,27 @@
   {
    "id": "07.h3",
    "chapter": "07",
-   "start": 569.801,
+   "start": 571.301,
    "speech": 0.0,
-   "end": 571.301,
+   "end": 572.801,
    "hold": 1.5,
    "note": "room tone"
   },
   {
    "id": "08.h00",
    "chapter": "08",
-   "start": 571.301,
+   "start": 572.801,
    "speech": 0.0,
-   "end": 577.301,
+   "end": 578.801,
    "hold": 6.0,
    "note": "chapter card 08: the number and title, no voice"
   },
   {
    "id": "08.01",
    "chapter": "08",
-   "start": 577.301,
+   "start": 578.801,
    "speech": 18.7,
-   "end": 596.351,
+   "end": 597.851,
    "real": "IN-1",
    "file": "archive/media/cecc2026_tim_gene_passage.mp4",
    "in": 76.75,
@@ -56190,27 +55416,27 @@
   {
    "id": "08.02",
    "chapter": "08",
-   "start": 596.351,
+   "start": 597.851,
    "speech": 6.873,
-   "end": 603.574,
+   "end": 605.074,
    "text": "As a boy, Tim wrote, he watched his father save the next-door neighbours from a house fire.",
    "timing": "measured"
   },
   {
    "id": "08.03",
    "chapter": "08",
-   "start": 603.574,
+   "start": 605.074,
    "speech": 3.355,
-   "end": 607.279,
+   "end": 608.779,
    "text": "There was one person Gene could not bring home.",
    "timing": "measured"
   },
   {
    "id": "08.R1",
    "chapter": "08",
-   "start": 607.279,
+   "start": 608.779,
    "speech": 8.78,
-   "end": 616.559,
+   "end": 618.059,
    "real": "IN-14",
    "file": "archive/media/nbc2024_gene.mp4",
    "in": 135.76,
@@ -56222,9 +55448,9 @@
   {
    "id": "08.04",
    "chapter": "08",
-   "start": 616.559,
+   "start": 618.059,
    "speech": 8.5,
-   "end": 625.409,
+   "end": 626.909,
    "real": "IN-23",
    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 473.95,
@@ -56236,54 +55462,54 @@
   {
    "id": "08.09",
    "chapter": "08",
-   "start": 625.409,
+   "start": 626.909,
    "speech": 12.308,
-   "end": 638.067,
+   "end": 639.567,
    "text": "That September, a bipartisan bill was introduced in Congress, named for her and for Nelson Wells Junior, another American held in China.",
    "timing": "measured"
   },
   {
    "id": "08.10",
    "chapter": "08",
-   "start": 638.067,
+   "start": 639.567,
    "speech": 4.984,
-   "end": 643.051,
+   "end": 644.551,
    "text": "Lawmakers wrote to two presidents, asking them to bring her home.",
    "timing": "measured"
   },
   {
    "id": "08.h3",
    "chapter": "08",
-   "start": 643.051,
+   "start": 644.551,
    "speech": 0.0,
-   "end": 644.551,
+   "end": 646.051,
    "hold": 1.5,
    "note": "the letter's last line read"
   },
   {
    "id": "08.05",
    "chapter": "08",
-   "start": 644.551,
+   "start": 646.051,
    "speech": 1.811,
-   "end": 646.712,
+   "end": 648.212,
    "text": "None of it brought her home.",
    "timing": "measured"
   },
   {
    "id": "08.06",
    "chapter": "08",
-   "start": 646.712,
+   "start": 648.212,
    "speech": 6.818,
-   "end": 653.53,
+   "end": 655.03,
    "text": "On January 25th, 2026, Gene Hunt died. He was ninety-two.",
    "timing": "measured"
   },
   {
    "id": "08.h1",
    "chapter": "08",
-   "start": 653.53,
+   "start": 655.03,
    "speech": 0.0,
-   "end": 656.53,
+   "end": 658.03,
    "hold": 3.0,
    "note": "total silence: no score, no room tone",
    "silence": "digital"
@@ -56291,9 +55517,9 @@
   {
    "id": "08.07",
    "chapter": "08",
-   "start": 656.53,
+   "start": 658.03,
    "speech": 3.3,
-   "end": 659.83,
+   "end": 661.33,
    "real": "IN-1",
    "file": "archive/media/cecc2026_tim_gene_passage.mp4",
    "in": 36.2,
@@ -56305,18 +55531,18 @@
   {
    "id": "08.h2",
    "chapter": "08",
-   "start": 659.83,
+   "start": 661.33,
    "speech": 0.0,
-   "end": 661.33,
+   "end": 662.83,
    "hold": 1.5,
    "note": "room tone returns"
   },
   {
    "id": "08.R3",
    "chapter": "08",
-   "start": 661.33,
+   "start": 662.83,
    "speech": 17.817,
-   "end": 679.497,
+   "end": 680.997,
    "real": "IN-16",
    "file": "archive/media/reuters2026_families.mp4",
    "in": 177.8,
@@ -56328,36 +55554,36 @@
   {
    "id": "08.11",
    "chapter": "08",
-   "start": 679.497,
+   "start": 680.997,
    "speech": 4.502,
-   "end": 683.999,
+   "end": 685.499,
    "text": "In May, on the House floor, Congressman Chris Smith named her.",
    "timing": "measured"
   },
   {
    "id": "08.h4",
    "chapter": "08",
-   "start": 683.999,
+   "start": 685.499,
    "speech": 0.0,
-   "end": 685.499,
+   "end": 686.999,
    "hold": 1.5,
    "note": "the Record's line read"
   },
   {
    "id": "08.08",
    "chapter": "08",
-   "start": 685.499,
+   "start": 686.999,
    "speech": 6.383,
-   "end": 692.232,
+   "end": 693.732,
    "text": "That July, though he had told the commission it wouldn't be advisable, Tim went back.",
    "timing": "measured"
   },
   {
    "id": "08.R2",
    "chapter": "08",
-   "start": 692.232,
+   "start": 693.732,
    "speech": 8.18,
-   "end": 700.762,
+   "end": 702.262,
    "real": "IN-15",
    "file": "archive/media/nbc2026_tim.mp4",
    "in": 63.44,
@@ -56369,45 +55595,45 @@
   {
    "id": "08.12",
    "chapter": "08",
-   "start": 700.762,
+   "start": 702.262,
    "speech": 7.542,
-   "end": 708.304,
+   "end": 709.804,
    "text": "On August 31st, in the Oval Office, a reporter asked the President about her by name.",
    "timing": "measured"
   },
   {
    "id": "08.h5",
    "chapter": "08",
-   "start": 708.304,
+   "start": 709.804,
    "speech": 0.0,
-   "end": 711.304,
+   "end": 712.804,
    "hold": 3.0,
    "note": "the exchange read, to the President's answer"
   },
   {
    "id": "09.h00",
    "chapter": "09",
-   "start": 711.304,
+   "start": 712.804,
    "speech": 0.0,
-   "end": 717.304,
+   "end": 718.804,
    "hold": 6.0,
    "note": "chapter card 09: the number and title, no voice"
   },
   {
    "id": "09.01",
    "chapter": "09",
-   "start": 717.304,
+   "start": 718.804,
    "speech": 3.706,
-   "end": 721.36,
+   "end": 722.86,
    "text": "In September, he sat before the commission again.",
    "timing": "measured"
   },
   {
    "id": "09.02",
    "chapter": "09",
-   "start": 721.36,
+   "start": 722.86,
    "speech": 15.9,
-   "end": 737.26,
+   "end": 738.76,
    "real": "IN-23",
    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 111.45,
@@ -56419,18 +55645,18 @@
   {
    "id": "09.h2a",
    "chapter": "09",
-   "start": 737.26,
+   "start": 738.76,
    "speech": 0.0,
-   "end": 737.76,
+   "end": 739.26,
    "hold": 0.5,
    "note": "a breath between his two passages"
   },
   {
    "id": "09.03",
    "chapter": "09",
-   "start": 737.76,
+   "start": 739.26,
    "speech": 31.75,
-   "end": 769.86,
+   "end": 771.36,
    "real": "IN-23",
    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 137.8,
@@ -56442,18 +55668,18 @@
   {
    "id": "09.04",
    "chapter": "09",
-   "start": 769.86,
+   "start": 771.36,
    "speech": 6.974,
-   "end": 777.184,
+   "end": 778.684,
    "text": "Two years earlier, he had spared his father some of the details. Now there was no father to spare.",
    "timing": "measured"
   },
   {
    "id": "09.Q",
    "chapter": "09",
-   "start": 777.184,
+   "start": 778.684,
    "speech": 24.3,
-   "end": 801.484,
+   "end": 802.984,
    "real": "IN-23",
    "file": "archive/media/ntd2026_cecc_tim_full_statement_repaired2.mp4",
    "in": 199.0,
@@ -56465,9 +55691,9 @@
   {
    "id": "09.h3",
    "chapter": "09",
-   "start": 801.484,
+   "start": 802.984,
    "speech": 0.0,
-   "end": 803.484,
+   "end": 804.984,
    "hold": 2.0,
    "note": "the handset on its hook: a sound drop",
    "silence": "room"
@@ -56475,9 +55701,9 @@
   {
    "id": "09.R1",
    "chapter": "09",
-   "start": 803.484,
+   "start": 804.984,
    "speech": 4.26,
-   "end": 808.094,
+   "end": 809.594,
    "real": "IN-1",
    "file": "archive/media/cecc2026_tim_gene_passage.mp4",
    "in": 4.8,
@@ -56489,36 +55715,36 @@
   {
    "id": "09.08",
    "chapter": "09",
-   "start": 808.094,
+   "start": 809.594,
    "speech": 4.751,
-   "end": 813.195,
+   "end": 814.695,
    "text": "Twelve years ago, officers asked Dawn a question. She answered it.",
    "timing": "measured"
   },
   {
    "id": "09.09",
    "chapter": "09",
-   "start": 813.195,
+   "start": 814.695,
    "speech": 4.347,
-   "end": 817.892,
+   "end": 819.392,
    "text": "Now she's the one asking. And no one has given her a date.",
    "timing": "measured"
   },
   {
    "id": "09.10",
    "chapter": "09",
-   "start": 817.892,
+   "start": 819.392,
    "speech": 14.264,
-   "end": 832.506,
+   "end": 834.006,
    "text": "As of November 2026, Dawn Michelle Hunt is still in prison in China. Her family, and the State Department, are still calling for her release on humanitarian grounds.",
    "timing": "measured"
   },
   {
    "id": "09.R2",
    "chapter": "09",
-   "start": 832.506,
+   "start": 834.006,
    "speech": 22.04,
-   "end": 854.546,
+   "end": 856.046,
    "real": "IN-13",
    "file": "archive/media/cecc2026_tim_cspan_long.mp4",
    "in": 160.42,
@@ -56530,18 +55756,18 @@
   {
    "id": "09.13",
    "chapter": "09",
-   "start": 854.546,
+   "start": 856.046,
    "speech": 3.93,
-   "end": 858.826,
+   "end": 860.326,
    "text": "At the same hearing sat Nelson Wells Junior's parents.",
    "timing": "measured"
   },
   {
    "id": "09.RW",
    "chapter": "09",
-   "start": 858.826,
+   "start": 860.326,
    "speech": 10.9,
-   "end": 870.076,
+   "end": 871.576,
    "real": "IN-18",
    "file": "archive/media/wells_sr_cecc2026_cspan.mp4",
    "in": 87.5,
@@ -56553,9 +55779,9 @@
   {
    "id": "09.R3",
    "chapter": "09",
-   "start": 870.076,
+   "start": 871.576,
    "speech": 10.59,
-   "end": 880.666,
+   "end": 882.166,
    "real": "IN-17",
    "file": "archive/media/tim2026_cecc_after_hearing_vertical.mp4",
    "in": 35.66,
@@ -56567,18 +55793,18 @@
   {
    "id": "09.h3c",
    "chapter": "09",
-   "start": 880.666,
+   "start": 882.166,
    "speech": 0.0,
-   "end": 882.666,
+   "end": 884.166,
    "hold": 2.0,
    "note": "a breath after his last word, his last frame held"
   },
   {
    "id": "09.h4",
    "chapter": "09",
-   "start": 882.666,
+   "start": 884.166,
    "speech": 0.0,
-   "end": 887.666,
+   "end": 889.166,
    "hold": 5.0,
    "note": "no voice after his: WHEN? held, the drone resolves on one warm note; 2 s of silence at the very end"
   }
@@ -56751,7 +55977,7 @@
   ],
   "v35": {
    "no_digital": true,
-   "card_boost_db": 17.0,
+   "card_boost_db": 12.5,
    "photo_room": "amb_home_room",
    "clip_room_default": "amb_void_air",
    "clip_rooms": {
@@ -56812,28 +56038,31 @@
     "07.h00": 4.5,
     "08.h00": 3.0
    },
-   "real_eq": "equalizer=f=3500:t=q:w=1.2:g=3"
+   "real_eq": "equalizer=f=3500:t=q:w=1.2:g=3",
+   "score_gain_db": 4.5,
+   "duck_db": 12.5,
+   "duck_down_s": 0.8
   }
  },
  "measure": {
   "share": {
-   "3d": 64.2,
+   "3d": 62.2,
    "text": 4.5,
-   "doc": 12.4,
+   "doc": 14.4,
    "real": 18.9
   },
   "seconds": {
-   "3d": 569.5,
+   "3d": 553.2,
    "text": 40.0,
-   "doc": 110.5,
+   "doc": 128.2,
    "real": 167.8
   },
   "cuts_per_min_first3": 16.0,
   "shots_first3": 49,
-  "avg_shot_after3": 5.09,
-  "median_shot_after3": 4.71,
-  "card_s": 357.0,
-  "card_pct": 40.2,
+  "avg_shot_after3": 5.16,
+  "median_shot_after3": 4.79,
+  "card_s": 341.1,
+  "card_pct": 38.4,
   "real_voice_s": 245.3,
   "t24_s": 137.0,
   "narration_s": 367.4

@@ -1,0 +1,38 @@
+{
+ "plate": "frames/raw/evidence_table/page.png",
+ "corners": "frames/raw/evidence_table/page.corners.json",
+ "dpi": 400,
+ "soft": [],
+ "roll_deg": -9,
+ "pdf": "gfx/records/s5_2024_letter.pdf",
+ "page": 1,
+ "about": "Animatic v3.7, 8:41: the same page closer, the letter's words as he reads them out (in place of the spotlight's blank card).",
+ "marks": [
+  {
+   "phrase": "I, Dawn Michelle,",
+   "t": 2.9,
+   "dur": 0.8
+  },
+  {
+   "phrase": "refuse to take the surgery and will hold China liable for all",
+   "t": 5.4,
+   "dur": 1.0
+  }
+ ],
+ "focus": "refuse to take the surgery and will hold China liable for all the",
+ "zoom": [
+  3.5,
+  3.75
+ ],
+ "end_offset": [
+  20,
+  30
+ ],
+ "focus_band": {
+  "sharp_lines": 2.6,
+  "ramp_lines": 5.0,
+  "blur_px": 3.2
+ },
+ "duration": 6.0,
+ "length": 9.5
+}

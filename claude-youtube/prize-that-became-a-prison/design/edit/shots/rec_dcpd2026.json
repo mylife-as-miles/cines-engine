@@ -5,23 +5,33 @@
  "soft": [],
  "roll_deg": -9,
  "focus_band": {
-  "sharp_lines": 1.8,
-  "ramp_lines": 5.0,
-  "blur_px": 3.0
+  "sharp_lines": 4.5,
+  "ramp_lines": 7.0,
+  "blur_px": 2.6
  },
  "duration": 9.0,
- "about": "Animatic v3.7, end of ch. 8: the Compilation of Presidential Documents, DCPD202600568, 31 Aug 2026 (gfx/records/dcpd_2026, govinfo's words): the reporter's question naming her lit on 'about her by name', then the President's answer.",
+ "about": "Animatic v3.7, end of ch. 8: the Compilation of Presidential Documents, DCPD202600568, 31 Aug 2026 (gfx/records/dcpd_2026, govinfo's words): the exchange lit line by line as it was said: the reporter's question naming her, the President's 'Who is it? Who?', the reporter's answer, the President's reply.",
  "pdf": "gfx/records/dcpd_2026.pdf",
  "page": 1,
  "marks": [
   {
    "phrase": "Nelson Wells, Jr. and Dawn Michelle Hunt, who have been held in China for well over a decade?",
    "t": 5.6,
-   "dur": 0.8
+   "dur": 0.75
   },
   {
-   "phrase": "Well, I'll speak to him about a lot.",
-   "t": 8.6,
+   "phrase": "The President. Who is it? Who?",
+   "t": 7.2,
+   "dur": 0.7
+  },
+  {
+   "phrase": "Q. One is Nelson Wells, Jr., and Dawn Michelle Hunt.",
+   "t": 8.1,
+   "dur": 0.7
+  },
+  {
+   "phrase": "The President. Well, I'll speak to him about a lot.",
+   "t": 9.0,
    "dur": 0.8
   }
  ],

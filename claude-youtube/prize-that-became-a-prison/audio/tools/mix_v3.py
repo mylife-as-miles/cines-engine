@@ -341,7 +341,9 @@ def main():
         rep["placements"].append({"score": q["id"], "take": q.get("take", q.get("file")), "from": q.get("from", 0.0), "at": round(t0, 3), "to": round(t1, 3), "lufs": q.get("lufs", -30.0)})
 
     # 6. ducks and silences
-    duck = env(spk, 0.4, 1.2, 8.0)
+    duck = env(spk, V35.get("duck_down_s", 0.4), 1.2, V35.get("duck_db", 8.0))
+    if V35.get("score_gain_db"):          # v3.7: the score a little up between lines, as low as before under a voice
+        score *= db2(V35["score_gain_db"])
     score *= duck[:, None]
     beds *= env(spk, 0.3, 0.9, 3.0)
     for v in edl["voice"]:

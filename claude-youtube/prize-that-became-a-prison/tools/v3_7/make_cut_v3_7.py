@@ -15,6 +15,9 @@ On the author's answers to the third fresh review of v3.6 (30 Nov 2026):
    2024 hearing (Tim's line lit) for the void's empty pool at 5:34, H.R. 5491's short title for the window at 10:31.
 4. Three narrated beats for the records no line introduced: the chairs' letter to two presidents (ch. 8, after the
    bill), Rep. Smith on the House floor in May 2026, the reporter's question in the Oval Office on 31 Aug 2026.
+5. The fourth fresh review: the letter shown as the 2024 transcript of Tim reading it; the Oval Office exchange lit line by
+   line; the prize email one line; spoken caption words brighter; B6's levitating lift replaced by the plate's grip;
+   two repeats dropped; card 01 held 6 s; the score up between lines and deeper under the voices.
 Nine chapters kept.
 """
 import json
@@ -104,6 +107,38 @@ after(c8["shots"], "08-16c", {"id": "08-16d", "at": "08.11", "piece": "rec_crec2
                               "row": "the Congressional Record, 12 May 2026, H3372: Smith names her on the House floor"})
 after(c8["shots"], "08-18", {"id": "08-18b", "at": "08.12", "piece": "rec_dcpd2026",
                              "row": "the White House transcript, 31 Aug 2026: the reporter's question naming her, the President's answer"})
+
+# --- 5. the fourth fresh review (of v3.7's first build, 6.5/10)
+# the letter: the 2024 hearing's transcript, where Tim reads her words out (GPO; archive/text/S5 lines 698-726), in place
+# of the blank sheet and the spotlight's blank card; never a hand imitating hers
+for n in ("rec_s5_letter_a", "rec_s5_letter_b"):
+    cut["pieces"][n] = {"file": None, "len": 9.5, "gen": {"tool": "doc", "shot": f"design/edit/shots/{n}.json"},
+                        "about": json.load(open(ROOT / f"design/edit/shots/{n}.json"))["about"]}
+for ch in cut["chapters"]:
+    for i, s in enumerate(ch["shots"]):
+        if s["id"] == "07-13b":
+            ch["shots"][i] = {"id": "07-13b", "at": s["at"], "piece": "rec_s5_letter_a",
+                              "row": "'He told them about her letter': the transcript, his words lit as he says them"}
+        if s["id"] == "07-14":
+            ch["shots"][i] = {"id": "07-14", "at": s["at"], "piece": "rec_s5_letter_b",
+                              "row": "the letter's own words in the transcript, closer, lit as they are read"}
+        if s["id"] == "04-08":                # B6's tote leaves the table and hangs, its shadow detached: the plate's grip
+            ch["shots"][i] = {"id": "04-08", "at": s["at"], "plate": "inspection_room/handbags_touch", "c": [0.545, 0.47],
+                              "move": "drift", "speed": 2.5, "pace": "fast", "parallax": False,
+                              "row": "the officer's hand on the tote's handles, his arm in from the edge (was R-B6's levitating lift)"}
+# repeats: the visiting room's wide twice in nine seconds, her bowed head three times in a minute
+S = shots()
+S["07-03"]["at"] = S["07-02"]["at"]
+drop_ids = {"07-02", "06-05b"}
+for ch in cut["chapters"]:
+    ch["shots"] = [s for s in ch["shots"] if s["id"] not in drop_ids]
+# card 01 held as long as the others
+for v in chs["01"]["voice"]:
+    if v["id"] == "01.h00":
+        v["hold"] = 6.0
+# the score: a little up between lines, as low as before under the voices, slow moves (the author's rule for music
+# under talk); the cards' lift lowered by the same 4.5 dB so they stay where they were
+cut["sound"]["v35"].update(score_gain_db=4.5, duck_db=12.5, duck_down_s=0.8, card_boost_db=12.5)
 
 # --- anchors that still point at removed lines (shots, effects, type, cues)
 def walk(o):

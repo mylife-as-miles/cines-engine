@@ -55,7 +55,8 @@ function inboxRows(ctx, t, hi) {
 // its own bitmap (so its weight can never change), the bitmaps move, and a window with soft top and bottom edges fades
 // them only as they cross its edges. Nothing changes the glyphs themselves (an alpha fade on the whole phrase read as a
 // change of weight: thin while faint, bold once solid).
-const PRIZE = ['a cash prize.', 'an international trip.', 'a travel package with cash.'];
+const PRIZE = ['an all-expenses-paid trip and a cash prize.'];   // v3.7: one line, as Tim put it (three rolling versions
+                                                                  // read to two fresh reviewers as a mistake)
 const PRIZE_PER = 2.2, ROLL = 0.45, ROLL_D = 52;        // a version every 2.2 s; the roll takes 0.45 s and travels 52 px (clear of the window)
 const PIMG = {};
 function phraseBitmap(s) {                              // the phrase at full opacity, baseline at 44, ink from x = 4

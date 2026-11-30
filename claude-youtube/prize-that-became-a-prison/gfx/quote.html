@@ -76,7 +76,7 @@ function stack(pl, t, seg) {
     const L = lines[i], st = styleOf(L, pl);
     const next = i + 1 < lines.length ? act[i + 1] : 1e9;
     const dim = ramp(t, next, next + .3);
-    const alpha = L.key ? lerp(1, .9, dim) : lerp(1, L.rec ? .62 : .46, dim);
+    const alpha = L.key ? lerp(1, .9, dim) : lerp(1, L.rec ? .72 : .64, dim);   // v3.7: .46/.62 read as 40 % grey over mid-grey plates
     // a line wider than the column is set smaller, never wrapped
     setFont(st.w, st.s, st.fam, st.ls);
     let full = 0; for (const [w] of L.words) full += tw(w) + st.s * .26;

@@ -1384,3 +1384,23 @@ the edit is in `tools/v3_6/make_cut_v3_6.py` (section 11). These are in the stag
    sense of weight. If B6 is ever rendered again, give the lift a dip and a lean.
 
 Everything here is for plates. No paid render is asked for (item 6 only notes it for the future).
+- **L6 addendum (the fourth fresh review, of v3.7, 6.5/10).** What the edit can fix is done in
+  `tools/v3_7/make_cut_v3_7.py` (section 5). These need the stages:
+  1. **Second cameras for the most repeated plates.** The reviewer counts the prison chapters as a loop. I will cut a
+     new angle into the second and third uses. In order of harm:
+     - `void_stage/dawn_close` (her bowed head, 6:12, 7:10, 12:30);
+     - `detention_corridor/door` (the cell-door window, 5:10, 5:24, 7:50, 10:44);
+     - `visiting_room/glass` (her at the phone, 7:32, 12:14, 12:22, 12:57);
+     - the father at his table (`home/chair_gene`, `home/dining_gene` and renders M2/M3; seven uses, 1:18 to 10:46):
+       a window-side or over-the-shoulder camera;
+     - `detention_corridor/corridor` (5:00, 5:12, 7:38);
+     - the prison gate (7:25, 9:11, 11:27).
+     A change of angle of 30 degrees or more, or a shot size 1.4x different, is enough.
+  2. **`hearing_room/hands`** (6:21, 8:49): the lower hand's wrist hides under the upper one and its sleeve ends with no
+     cuff, so it reads as tucked under. Please show the left cuff.
+  3. **The passport prop** (`evidence_table/passport`, 2:06 and 9:17) is a blank navy book, so "they held his passport"
+     doesn't land. A debossed generic crest and the word PASSPORT would do; not the real U.S. eagle (no real emblems).
+  4. **The figure writing at the desk in R-3-08-10** (10:25) reads as neither Tim nor Dawn (warm skin, unlike the grey
+     figures). For a later render: the standard grey figure.
+  5. **`checkin_hall/scale`** (0:01-0:03): the scale's display is blank, so OVERWEIGHT from the first shot disappears
+     across the cut. If the stage can light the display with the same text, the cut matches.
