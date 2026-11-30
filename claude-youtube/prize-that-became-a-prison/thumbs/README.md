@@ -18,4 +18,20 @@ WHEN? clear of her head and of the hover icons, and swapped A's and C's titles.
 Open: B's figure reads as a man (the visiting-room Dawn; Codex L4 "one Dawn"); C's towel hangs over her head (stage).
 A real photograph of Dawn would likely beat all three, but needs the family's permission for publicity use.
 
+## Set 2 (`set2/`): the genre's idiom
+
+From the author's screenshots of fern, LEMMiNO, Hoog and Simplicissimus (30 Nov 2026): light, one hero thing big in
+frame, red or one warm note on the key element only, one huge word. Drawn by `gfx/thumb_youtube2.html`, sheet
+`gfx/thumb_sheet2.html`.
+
+| Variant | Picture | Paired title |
+| --- | --- | --- |
+| A `set2/thumb_a.jpg` | YES. The inspection room, pale: an officer reaching toward Dawn, her suitcase between them | One Answer at the Airport. Now She's Serving Life |
+| B `set2/thumb_b.jpg` | WHEN? Her luggage in one pool of light, Dawn alone in the other, the shadow of bars across her light | From Prison, She Keeps Asking Her Brother One Question |
+| C `set2/thumb_c.jpg` | "YOU WON." Dawn bowed on her bunk, the barred window's light gold (the prize's colour) | Twelve Years Later, She's Still Waiting to Come Home |
+
+Independent reads, bar 42/60: round 1 B 47, A 41, C 41; round 2 C 49, B 42, A 41 (C the expected winner by a clear
+margin). Round 3 then pushed C in on her, turned the window's light gold and quoted the words (what she was told).
+Set 2's C is the lead; A misses the bar in both rounds (the room reads evenly lit, no focal point).
+
 **Winner:** to be filled in from YouTube's Test & Compare.

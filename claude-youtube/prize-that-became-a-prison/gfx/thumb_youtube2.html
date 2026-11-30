@@ -18,6 +18,8 @@ html,body{margin:0;background:#000}canvas{display:block}
    Round 2 of set 2 (an independent read: B 47, A 41, C 41): A on the plate where the officer asks her, light on her; B
    pushed in on her, the empty floor cut, bars' shadow across her light; C on the render where she sits clear of the
    bunk, the cell dark, a title that no longer restates the twist.
+   Round 3 (a confirming read: C 49, B 42, A 41): C pushed in on her, warm light on her face and in the window (the one
+   warm note, the prize), the words in quotes (what she was told) with their gap opened.
    node <skill>/scripts/canvas_render.js gfx/thumb_youtube2.html stills out/thumbs2 a:0 b:0 c:0, then 1280x720 JPG (q 2). */
 const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
 const IMG = { a: '../frames/raw/inspection_room/two_shot_pre.png', b: '../frames/raw/void_stage/divide.png', c: '../out/thumbs/src/m7_cell.png' };
@@ -29,9 +31,10 @@ const V = {
   b: { crop: [0.24, 0.20, 0.58], lift: [0.62, 52, 255], sat: 1.0, tint: [150, 160, 175, 0.10],
        bars: { box: [0.60, 0.0, 0.84, 0.78], n: 6, w: 0.018, a: 0.38, slant: 0.06 },
        ink: '#f4f6f8', shadow: 'rgba(0,0,0,0.6)', words: [['WHEN?', 300, 80, 300, 900, 900]] },
-  c: { crop: [0.10, 0.12, 0.64], lift: [0.85, 26, 255], sat: 1.0, tint: [150, 160, 175, 0.06],
-       light: [[0.505, 0.42, 0.05, 'rgba(200,215,240,0.28)']],
-       ink: '#f4f6f8', shadow: 'rgba(0,0,0,0.7)', words: [['YOU WON.', 300, 80, 290, 900, 1180]] },
+  c: { crop: [0.28, 0.15, 0.46], lift: [0.85, 30, 255], sat: 1.0, tint: [150, 160, 175, 0.06],
+       light: [[0.50, 0.42, 0.075, 'rgba(255,222,176,0.22)']],
+       gold: { poly: [[0.585, 0.09], [0.71, 0.09], [0.635, 0.80], [0.455, 0.80]], col: 'rgb(255,170,60)', a: 0.62 },
+       ink: '#f4f6f8', shadow: 'rgba(0,0,0,0.75)', spacing: 0.0, words: [['\u201cYOU WON.\u201d', 300, 70, 280, 900, 1150]] },
 };
 const imgs = {};
 function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
@@ -45,9 +48,9 @@ function levels(ctx, w, h, [gam, lo, hi], sat) {   // a pale, even light: mids l
   }
   ctx.putImageData(d, 0, 0);
 }
-function word(text, size, x, y, weight, maxw, align, ink, shadow) {
+function word(text, size, x, y, weight, maxw, align, ink, shadow, spacing) {
   g.save(); g.font = `${weight} ${size}px Archivo`;
-  if ('letterSpacing' in g) g.letterSpacing = Math.round(-size * 0.03) + 'px';
+  if ('letterSpacing' in g) g.letterSpacing = Math.round(-size * (spacing == null ? 0.03 : spacing)) + 'px';
   const w0 = g.measureText(text).width;
   if (maxw && w0 > maxw) { size = size * maxw / w0; g.font = `${weight} ${size}px Archivo`; }
   g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
@@ -64,6 +67,12 @@ window.draw = (mode) => {
     s.save(); s.globalCompositeOperation = 'screen';
     const gr = s.createRadialGradient(fx * IW, fy * IH, 0, fx * IW, fy * IH, r * IW); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
     s.fillStyle = gr; s.fillRect(0, 0, IW, IH); s.restore();
+  }
+  if (v.gold) {                                              // the window and its shaft turned gold: the prize's colour
+    const q = document.createElement('canvas'); q.width = IW; q.height = IH; const qc = q.getContext('2d');
+    qc.filter = `blur(${Math.round(IW * 0.018)}px)`; qc.fillStyle = v.gold.col; qc.beginPath();
+    v.gold.poly.forEach(([x, y], i) => i ? qc.lineTo(x * IW, y * IH) : qc.moveTo(x * IW, y * IH)); qc.closePath(); qc.fill();
+    s.save(); s.globalCompositeOperation = 'overlay'; s.globalAlpha = v.gold.a; s.drawImage(q, 0, 0); s.restore();   // warms the light, not the dark
   }
   if (v.bars) {                                              // the shadow of bars across her light: a cell, not a stage
     const { box: [x0, y0, x1, y1], n, w, a, slant } = v.bars;
@@ -87,7 +96,7 @@ window.draw = (mode) => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   const sw = IW * v.crop[2], sh = sw * 9 / 16, sx = IW * v.crop[0], sy = IH * v.crop[1];
   g.imageSmoothingQuality = 'high'; g.drawImage(src, sx, sy, sw, sh, 0, 0, W, H);
-  for (const [t, sz, x, y, w, mw, al] of v.words) word(t, sz, x, y, w, mw, al, v.ink, v.shadow);
+  for (const [t, sz, x, y, w, mw, al] of v.words) word(t, sz, x, y, w, mw, al, v.ink, v.shadow, v.spacing);
 };
 Promise.all([document.fonts.load('900 100px Archivo'),
   ...Object.entries(IMG).map(([k, src]) => load(src).then(i => { imgs[k] = i; }))]).then(() => {
