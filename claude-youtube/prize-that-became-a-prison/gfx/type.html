@@ -449,6 +449,29 @@ const MOMENTS = {
   chapter: (ctx, t) => {
     const P = new URLSearchParams(location.hash.slice(1));
     const n = P.get('n') || '01', title = P.get('title') || 'The winner', right = P.get('side') === 'r', out = +(P.get('out') || 0);
+    if (P.get('layout') === 'c') {
+      // v3.6, the chapter as a title card (fern's): the number typed small above the frame's centre, a hairline
+      // opening from the centre, then the title large and centred under it, rising letter by letter. With `out`, it
+      // leaves in reverse. A soft shade under the whole block keeps it on any plate.
+      const sN = 40, sT = 132, gap = 34;
+      const yT = H / 2 + sT * CAP / 2 + 18, yN = yT - sT * CAP - gap - 22;
+      const wN = wid(ctx, n, REC, sN), wT = wid(ctx, title, KEY, sT);
+      const xN = W / 2 - wN / 2, xT = W / 2 - wT / 2;
+      const lu = out && t >= out ? t - out : -1, env = sm(t / 0.6) * (lu < 0 ? 1 : 1 - sm((lu - 0.25) / 0.45));
+      shade(ctx, W / 2, H / 2, Math.max(wT, 420) * 0.62 + 220, 250, 0.52 * env);
+      ctx.textBaseline = 'alphabetic';
+      font(ctx, REC, sN); typed(ctx, n, xN, yN, sN, t, 0.0, 14, INK(0.86), out ? out + 0.35 : Infinity, 0.2);
+      const hl = oExpo(ramp(t, 0.15, 0.7)) * (lu < 0 ? 1 : 1 - ioCubic(ramp(lu, 0.12, 0.38))), len = 120 * hl;
+      if (len > 0.5) { ctx.fillStyle = INK(0.42); ctx.fillRect(W / 2 - len / 2, yN + 22, len, 1.5); }
+      font(ctx, KEY, sT); ctx.fillStyle = COL.ink;
+      for (let i = 0; i < title.length; i++) {
+        if (title[i] === ' ') continue;
+        const x = xT + ctx.measureText(title.slice(0, i)).width;
+        if (lu < 0) rise(ctx, title[i], x, yT, sT, ramp(t, 0.3 + i * 0.03, 0.3 + i * 0.03 + 0.42));
+        else { const s0 = (title.length - 1 - i) * 0.014; sink(ctx, title[i], x, yT, sT, ramp(lu, s0, s0 + 0.2)); }
+      }
+      return;
+    }
     const sN = 32, sT = 84, yT = +(P.get('y') || 104) + 86, yN = yT - sT * CAP / 2 + sN * CAP / 2;   // the number's capitals centred on the title's
     const wN = wid(ctx, n, REC, sN), wT = wid(ctx, title, KEY, sT), HL = 56, gap = 18;
     const xr = W - MARGIN, xN = right ? xr - wN : inkX(ctx, n, REC, sN);

@@ -245,6 +245,7 @@ def align_measured(segs, lines):
                 if k >= 0.8 * len(ws):
                     got[s["id"]] = t * len(ws) / k; pos = j
                 break
+    got.update(direct)            # a line that names its segment, with the same words, always wins
     return got
 
 

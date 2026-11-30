@@ -1,0 +1,87 @@
+{
+ "03.T1": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24b/03_T1.wav",
+  "duration": 7.332,
+  "lead": "Tim went on:",
+  "say": "Trusting the organizers, she took the purses and packed them in luggage given to her by the organizers.",
+  "speed": 1.0,
+  "quote_start": 1.4,
+  "words": [
+   [
+    "Trusting",
+    1.4
+   ],
+   [
+    "the",
+    1.74
+   ],
+   [
+    "organizers,",
+    1.86
+   ],
+   [
+    "she",
+    3.0
+   ],
+   [
+    "took",
+    3.08
+   ],
+   [
+    "the",
+    3.26
+   ],
+   [
+    "purses",
+    3.48
+   ],
+   [
+    "and",
+    3.98
+   ],
+   [
+    "packed",
+    4.24
+   ],
+   [
+    "them",
+    4.52
+   ],
+   [
+    "in",
+    4.8
+   ],
+   [
+    "luggage",
+    4.98
+   ],
+   [
+    "given",
+    5.32
+   ],
+   [
+    "to",
+    5.64
+   ],
+   [
+    "her",
+    5.92
+   ],
+   [
+    "by",
+    6.06
+   ],
+   [
+    "the",
+    6.24
+   ],
+   [
+    "organizers.",
+    6.38
+   ]
+  ],
+  "heard": "Tim went on. Trusting the organizers, she took the purses and packed them in luggage given to her by the organizers.",
+  "wer": 0.0,
+  "diffs": []
+ }
+}

@@ -266,7 +266,13 @@ def main():
         if room not in cache:
             x = ff_read(os.path.join(SFX, room + ".flac"))
             xi, _, _ = measure(x)
-            cache[room] = x * db2(-40.0 - xi)
+            x = x * db2(-40.0 - xi)
+            xf = int(V35.get("loop_xfade", 0) * SR)
+            if xf and len(x) > 4 * xf:             # v3.6: the file's end crossfades into its start, so a loop never dips
+                y = x[:-xf].copy()
+                y[:xf] = x[:xf] * np.linspace(0, 1, xf, dtype=np.float32) + x[-xf:] * np.linspace(1, 0, xf, dtype=np.float32)
+                x = y
+            cache[room] = x
         src = cache[room]
         n = int(round((t1 - t0 + 0.15) * SR))
         off = zlib.crc32(f"{room}{round(t0, 1)}".encode()) % max(1, len(src) - 1)
@@ -351,7 +357,7 @@ def main():
         if sil == "digital" and not V35.get("no_digital"):
             beds[lo:hi] *= g
             voice_n[lo:hi] *= g   # nothing speaks in a hold; this only guards a line's tail
-        else:
+        elif not V35.get("silence_keep_room"):
             beds[lo:hi] *= 0.5 + 0.5 * g
         rep["placements"].append({"silence": v["id"], "kind": sil, "from": round(v["start"], 3), "to": round(v["end"], 3)})
     if V35.get("card_boost_db"):            # v3.5: the score carries each chapter card instead of sitting at its bed level
@@ -376,14 +382,22 @@ def main():
         rest += (voice_r + beds + fx)[:, None]
         rest.astype(np.float32).tofile(OUT + ".rest.f32")
         del rest
+    hz = int(V35.get("bed_haas_ms", 0) * SR / 1000)
     mono = voice_n
     mono += voice_r
-    mono += beds
+    if hz:                                    # v3.6: the rooms a little wide (one side 12 ms late); the voices stay centred
+        score[:, 0] += beds
+        score[hz:, 1] += beds[:-hz]
+    else:
+        mono += beds
     mono += fx
     del voice_r, beds, fx
     score += mono[:, None]
     mix = score
     del mono
+    ef = int(V35.get("end_fade", 0) * SR)
+    if ef:                                    # v3.6: everything resolves to silence over the last seconds
+        mix[-ef:] *= (np.linspace(1, 0, ef, dtype=np.float32) ** 2)[:, None]
     tmp = OUT + ".pre.f32"
     mix.astype(np.float32, copy=False).tofile(tmp)
     del mix, score
@@ -400,13 +414,14 @@ def main():
                         f"alimiter=limit={lim}:attack=1:release=30:level=false,aresample={SR}",
                         "-c:a", "pcm_s24le", OUT], check=True)
         i, lra, tp = measure_file(OUT)
-        ok_i, ok_tp = abs(i + 14.0) <= 0.3, tp < -1.05
+        tp_max = V35.get("tp_max", -1.0)
+        ok_i, ok_tp = abs(i + 14.0) <= 0.3, tp < tp_max - 0.05
         if ok_i and ok_tp:
             break
         if not ok_i:
             gain += -14.0 - i
         if not ok_tp:
-            lim *= db2(-(tp + 1.25))
+            lim *= db2(-(tp - tp_max + 0.25))
     os.remove(tmp)
     rep.update({"integrated_lufs": round(i, 1), "true_peak_dbtp": round(tp, 2), "lra": round(lra, 1), "limit": round(lim, 3),
                 "gain_db": round(gain, 2), "pre_master_lufs": round(mi, 1), "duration_s": round(N / SR, 3)})

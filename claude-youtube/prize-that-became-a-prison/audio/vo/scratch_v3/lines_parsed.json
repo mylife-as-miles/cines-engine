@@ -84,6 +84,12 @@
   "pause_after": 0.35
  },
  {
+  "chapter": "00",
+  "index": 15,
+  "text": "Her brother, Tim, told lawmakers what she told him.",
+  "pause_after": 0.35
+ },
+ {
   "chapter": "01",
   "index": 1,
   "text": "Before China, there was Chicago.",
@@ -489,6 +495,12 @@
   "chapter": "09",
   "index": 12,
   "text": "At the same hearing sat another father.",
+  "pause_after": 0.35
+ },
+ {
+  "chapter": "09",
+  "index": 13,
+  "text": "At the same hearing sat Nelson Wells Junior's parents.",
   "pause_after": 0.35
  }
 ]
