@@ -4,12 +4,13 @@ Film time 2:25 to 2:37 · 12 seconds.
 Mode: reference (no first frame). The four-rings picture is attached as the picture the clip ends on.
 Attach, in this order: 1. `refs/E05_the-house.jpg` (the house, its gate and lamp). 2. `refs/P05_daniels-shopping.jpg` (the bags, the wrapping paper, the batteries). 3. `refs/P06_daniels-phone.jpg` (his phone). 4. `refs/S5_four-rings.jpg` (the open box and the four rings: the author's "This is okay").
 Video Studio: Seedance 2.5 · Draft · 21:9 · 12 s · sound on.
+Voices: as design/VOICE_BIBLE.md (proposed 30 November; waits for the author's approval).
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP K · BACK TO THE GATE · THE OPEN BOX
 References: @Image 1 — the place: the house from the street at night, its gate, gateposts, street lamp, garden and snowman · @Image 2 — prop reference: DANIEL'S SHOPPING · @Image 3 — prop reference: DANIEL'S PHONE · @Image 4 — the picture this clip ends on: straight down on the red box lying open in the snow, four rings
-Reference mode · 12 s · 1 shot · 2.35:1 · photoreal live action · nobody speaks · no music
+Reference mode · 12 s · 1 shot · 2.35:1 · photoreal live action · spoken English: one voice, from a phone, said a single time · no music
 
 ## SCENE INTENT
 The camera has turned from the window, in no hurry, and goes back the way it came. At the gate there is nobody. Only what a man was carrying lies in the snow under the lamp: his shopping, his phone lit and face up, and the red box, fallen open. The camera sinks to the box until it is straight above it: black velvet, five slots, four old rings, one slot empty.
@@ -23,14 +24,15 @@ Props and temporal state — on the snow of the pavement beside the nearer gatep
 
 ## MOVIE COLOR
 Blue snow, the gold lamp ahead; then, close, the deep red of the box, black velvet, old gold, the blue-white of the phone's glow. The box is the only red in the frame. Low key; the snow in the lamp's pool holds its detail. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners and Sicario: the dread of an ordinary place in cold weather; a face lit by one source; nothing shown that can be heard instead. James Cameron: the story told by where a look goes; an object (a ring, a box) carries the plot without a word. Alfonso Cuarón, Children of Men: one unbroken shot that changes whom it follows. Grammar, never imitation.
+Influences, each with its purpose — Denis Villeneuve, Prisoners: dread in an ordinary place. James Cameron: an object carries the plot. Alfonso Cuarón, Children of Men: one unbroken shot.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 28 mm, at chest height, a stabilised head that glides without shake, deep focus; every move is one slow move with an end.
 
 ## VOICE DNA (immutable)
-Nobody speaks in this clip. From the phone lying in the snow comes a tiny voice with no clear words.
+ANNA: Plain British English with no strong regional colour. A woman in her late thirties with a light, warm voice, soft and amused, speaking low so as not to disturb a child in the next room. She is only ever heard through a telephone: small and thin, close to the ear.
+Hers is the only voice.
 
 ## AUDIO DESIGN
-Deep snow quiet: the camera makes no sound in the snow. Behind it the last of a television's murmur, gone within two seconds. At the gate, from the speaker of the phone in the snow, a tiny, thin voice, no word of it clear. A child's whisper and a woman's words are laid in the edit. No music.
+Deep snow quiet: the camera makes no sound in the snow. Behind it the last of a television's murmur, gone within two seconds. At the gate, from the speaker of the phone in the snow, Anna's voice: tiny, thin, from the ground. A child's whisper is laid in the edit. No music.
 
 ## FIRST-FRAME ANCHOR
 The first frame is dark: the unlit brick of the house wall, close to the lens and out of focus, fills the frame. Within the first second it slides off the frame to the right as the camera finishes a slow turn to the left, and the garden is there, seen from the house: the snowman from behind, the gateposts and the gold street lamp, the blue street beyond.
@@ -41,28 +43,28 @@ The first frame is dark: the unlit brick of the house wall, close to the lens an
 [CAM] 28 mm, chest height, stabilised, deep focus, weightless, one unbroken move. 0–1 s: finishing its turn to the left; the dark wall slides off to the right. 1–7 s: it glides back across the front garden, past the snowman, and out over the low gate to the pavement under the gold street lamp. 7–10 s: beside the nearer gatepost it tilts down and sinks slowly toward the open red box, and settles straight above it, close, on the framing of @Image 4. 10–12 s: it holds perfectly still on that framing.
 [BLOCK] Composition: depth, then straight down and centred. Going back: near, the snowman passes close to the lens on the left, seen from behind now, facing the street as we do; ahead, the gateposts dark against the lamp's warm pool, the low iron gate, and beyond and beside the nearer gatepost the things lying in the snow; further, the blue empty street. At the end, as @Image 4: the open box level across the middle of the frame, its long side running left to right, the row of five slots across its centre; its lid in the snow at the upper right corner of the frame, turned at an angle and cut by the frame's edges; fresh snow to every edge.
 [ACT] 0–7 s: only the camera moves; it leaves no mark in the snow. Nobody is at the gate. Nothing lying in the snow moves; the phone's screen is lit. 7–10 s: the camera comes down over the box; the bags, the paper and the phone leave the frame, and the phone's glow stays, from the left. 10–12 s: nothing moves but the snow, falling on the velvet and on the four rings.
-[DIALOGUE] / V.O. (no dialogue)
-[SFX] deep snow quiet; from about 6 s a tiny voice from the phone's speaker, no clear words.
+[DIALOGUE] / V.O. ANNA, from the phone lying face up in the snow (about 6.0 to 9.5 s): "Listen to what? ... Daniel? ... Daniel." — tiny, small and unsure; each row of dots is a wait of about a second. Said a single time. No mouth is seen: nobody is in the picture.
+[SFX] deep snow quiet; from about 6 s Anna's tiny voice from the phone's speaker, and nothing else.
 [STATE OUT] the picture of @Image 4, still: four plain worn gold rings standing in the first four slots, the fifth slot at the right end empty, a few snowflakes on the velvet and the rings, the gold light from above and the blue-white glow from the left.
 
 ## PERFORMANCE ARC
 No one is here to perform. The camera's unhurried pace is the performance: it already knows what it will find.
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
-An empty place where a man stood, told only by what he was carrying. Then the count, as his daughter counts on her fingers: four, and room for one more.
+An empty place where a man stood, told by what he was carrying. Then the count: four, and room for one more.
 
 ## PHYSICS LOCKS
 Natural real-time speed. The camera glides at one height, then sinks; it leaves no mark. The phone's screen glows steadily. The rings stand upright in their slots. Snow falls slowly and straight, and settles white on the velvet and on the four rings.
 
 ## AUDIO LOCKS
-Nobody speaks a clear word. The phone's voice is tiny and wordless. No child's voice, no singing. No narration. No footsteps. No music, no score, no carol.
+Anna's one line only, a single time, word for word, tiny, from the phone in the snow. No other voice: no child's voice, no whisper, no singing. No narration. No footsteps. No music, no score, no carol.
 
 ## CONTINUITY LOCKS
 [POSITIVE] the same garden, snowman, gate, gateposts and lamp throughout · nobody at the gate · the bags, the batteries, the wrapping paper, the lit phone and the open red box in the snow by the gatepost · exactly four plain gold rings, the fifth slot at the right end empty · two lights on the box at the end · the last two seconds perfectly still on the picture of @Image 4 · the frame black at its first moment (the house wall)
-[NEGATIVE] any person: a figure, a hand, a glove, a foot, a shadow of someone · five rings; three rings; a ring lying loose · a square box, a second box · anything red other than the box and its lid · a card, writing or a letter anywhere · the house window or the room in the frame · footprints or a track made by the camera · a clear spoken word, singing, music · handheld shake, a cut, a zoom
+[NEGATIVE] any person: a figure, a hand, a glove, a foot, a shadow of someone · five rings; three rings; a ring lying loose · a square box, a second box · anything red other than the box and its lid · a card, writing or a letter anywhere · the house window or the room in the frame · footprints or a track made by the camera · any voice but Anna's from the phone; her line said twice; singing, music · handheld shake, a cut, a zoom
 
 ## GENERATION PRIORITY ORDER
-1. The end: the picture of @Image 4, exactly four plain gold rings and one empty slot at the right end, held perfectly still for the last two seconds  2. Nobody at the gate: only the things in the snow, the phone's screen lit  3. One unbroken move out of black: the wall sliding off, the glide back past the snowman, the slow sinking to straight above the box  4. The box, its lid and the rings as @Image 4  5. The two lights on the box  6. Sound: snow quiet, a tiny wordless voice from the phone; no music
+1. The end: the picture of @Image 4, exactly four plain gold rings and one empty slot at the right end, held perfectly still for the last two seconds  2. Nobody at the gate: only the things in the snow, the phone's screen lit  3. One unbroken move out of black: the wall sliding off, the glide back past the snowman, the slow sinking to straight above the box  4. The box, its lid and the rings as @Image 4  5. The two lights on the box  6. Sound: snow quiet; Anna's one line, tiny, from the phone in the snow, word for word, once; no music
 
 ## FINAL STATE
 The quiet shock of an empty place where a man was standing. Then the cold arithmetic of the box: four, and a space kept for one more.
@@ -72,7 +74,6 @@ The quiet shock of an empty place where a man was standing. Then the cold arithm
 
 - The join from J is a dark shape (the house wall): cut where both sides are darkest. In J the wall comes in from the left edge; here it slides off to the right, the same turn carried on.
 - Her whisper, close and dry, as if beside us, counting back to her place, a finger for each: "A partridge... two turtle doves..." from 2:25; "...three French hens..." at 2:30; "...four calling birds..." at 2:35 (to 2:36).
-- Anna, tiny, from the phone in the snow, at 2:31: "Listen to what? ... Daniel? ... Daniel."
 - The low tone goes on rising.
 - The join into L: L opens on the four-rings picture itself (`refs/S5_four-rings.jpg`), so dissolve over 6 to 8 frames inside K's last two still seconds, never on a frozen frame; the snow layer runs over it.
 - If Video Studio lets a last frame be set together with reference images, set `S5_four-rings.jpg` as the last frame as well: the dissolve into L is then between two identical pictures.

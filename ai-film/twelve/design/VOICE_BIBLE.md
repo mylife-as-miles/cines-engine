@@ -13,7 +13,7 @@ Why this file exists: the author, 30 November, when I asked whether the voices t
 1. **Few words.** The film has 114 spoken words in 2 minutes 55. No voice explains what the picture shows.
 2. **No music.** The only tunes in the film are a brass band on a cheap radio at the top, and a small child singing a carol alone.
 3. **Every voice but two comes through something.** A crowd, a loudspeaker, a telephone, a window, a television. Only the Mother and Daniel are heard from their own mouths. The thing a voice comes through is part of its sound and is written in every prompt (section 6).
-4. **Both sides of a conversation are in the same take.** When Daniel speaks to Anna, her words are in that clip's prompt, at their times, in her voice. A take is never given half a conversation.
+4. **Both sides of a conversation are in the same take.** Where the script gives Anna words, they are in that clip's prompt, at their times, in her voice. In clip F the script gives her none: there Daniel answers a voice we do not hear, and the prompt says so.
 5. **Read the line as written.** No added words, no ad-libs, no names that are not in the script. The dashes are cut-offs: a corner, a camera turning away.
 6. **Each phrase is said once.** Every prompt says so in its own words.
 7. **Nobody performs.** The Mother's grief is not theatre; the Detective does not orate; the child is not a singer.
