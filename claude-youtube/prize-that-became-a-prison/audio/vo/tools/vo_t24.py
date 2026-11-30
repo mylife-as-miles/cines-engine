@@ -40,11 +40,17 @@ def main():
                 continue
             lead = v.get('read_lead', '')
             text = (lead + ' ' if lead else '') + v['say']
-            say = text
-            for w, r in {**SAY[voice[0]], **HINT}.items():
-                say = re.sub(r'\b%s\b' % re.escape(w), r, say)
-            a = trim(np.concatenate([r.audio.numpy() for r in pipe(say, voice=voice, speed=v.get('read_speed', 1.0), split_pattern=None)
-                                     if r.audio is not None]))
+            def voiced(txt):
+                for w, r in {**SAY[voice[0]], **HINT}.items():
+                    txt = re.sub(r'\b%s\b' % re.escape(w), r, txt)
+                return trim(np.concatenate([r.audio.numpy() for r in pipe(txt, voice=voice, speed=v.get('read_speed', 1.0),
+                                                                          split_pattern=None) if r.audio is not None]))
+            gap = v.get('read_gap', 0.0)
+            if lead and gap:    # v3.7: the lead as its own sentence, a pause, then his words (read in one breath, the
+                                # narrator sounded like Tim: the third fresh review of v3.6)
+                a = np.concatenate([voiced(lead), np.zeros(int(gap * SR), np.float32), voiced(v['say'])])
+            else:
+                a = voiced(text)
             f = os.path.join(out, v['id'].replace('.', '_') + '.wav')
             sf.write(f, a, SR, subtype='PCM_16')
             a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
@@ -82,7 +88,7 @@ def main():
             wer = round(1 - sum(b.size for b in sm.get_matching_blocks()) / max(1, len(nt)), 3)
             diffs = [(op, ' '.join(toks[i1:i2]), ' '.join(h[0] for h in heard[j1:j2])) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
             rep[v['id']] = {'file': os.path.relpath(f, os.path.dirname(os.path.dirname(os.path.dirname(out)))) if False else f,
-                            'duration': round(len(a) / SR, 3), 'lead': lead, 'say': v['say'], 'speed': v.get('read_speed', 1.0),
+                            'duration': round(len(a) / SR, 3), 'lead': lead, 'say': v['say'], 'speed': v.get('read_speed', 1.0), 'gap': v.get('read_gap', 0.0),
                             'quote_start': round(times[nlead] if nlead < len(times) else 0.0, 3),
                             'words': [[w, round(t, 3)] for w, t in zip(toks[nlead:], times[nlead:])],
                             'heard': ' '.join(h[0] for h in heard), 'wer': wer, 'diffs': diffs}

@@ -725,6 +725,13 @@ def card_plan(v, opts):
         words = [list(w) for w in v["words_t"]]
     else:
         words = spread_words(v["say"], v["speech"])
+    if "t24" in v and c.get("q", "both") != "none" and words:   # v3.7: his words read by the narrator are set as a quote
+        q = c.get("q", "both")                                   # ("open"/"close" where a sentence runs on to the next line)
+        words = [list(w) for w in words]
+        if q in ("both", "open"):
+            words[0][0] = "“" + words[0][0]
+        if q in ("both", "close"):
+            words[-1][0] = words[-1][0] + "”"
     rec_at = None
     if c.get("rec_from"):
         toks = [norm(w) for w, _ in words]

@@ -1,0 +1,1177 @@
+{
+ "01.T1": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/01_T1.wav",
+  "duration": 6.85,
+  "lead": "Her brother told the commission:",
+  "say": "It all started when my sister was tricked into believing she had won a contest.",
+  "speed": 1.0,
+  "gap": 0.5,
+  "quote_start": 2.1,
+  "words": [
+   [
+    "It",
+    2.1
+   ],
+   [
+    "all",
+    2.22
+   ],
+   [
+    "started",
+    2.44
+   ],
+   [
+    "when",
+    2.84
+   ],
+   [
+    "my",
+    3.14
+   ],
+   [
+    "sister",
+    3.32
+   ],
+   [
+    "was",
+    3.68
+   ],
+   [
+    "tricked",
+    3.96
+   ],
+   [
+    "into",
+    4.28
+   ],
+   [
+    "believing",
+    4.78
+   ],
+   [
+    "she",
+    5.2
+   ],
+   [
+    "had",
+    5.54
+   ],
+   [
+    "won",
+    5.66
+   ],
+   [
+    "a",
+    5.84
+   ],
+   [
+    "contest.",
+    6.0
+   ]
+  ],
+  "heard": "Her brother told the commission, it all started when my sister was tricked into believing she had won a contest.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "02.T4": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/02_T4.wav",
+  "duration": 6.597,
+  "lead": "He said:",
+  "say": "The organizers then asked if she wanted to visit Australia. Once again, she agreed.",
+  "speed": 1.0,
+  "gap": 0.5,
+  "quote_start": 1.18,
+  "words": [
+   [
+    "The",
+    1.18
+   ],
+   [
+    "organizers",
+    1.36
+   ],
+   [
+    "then",
+    1.86
+   ],
+   [
+    "asked",
+    2.26
+   ],
+   [
+    "if",
+    2.68
+   ],
+   [
+    "she",
+    2.94
+   ],
+   [
+    "wanted",
+    3.1
+   ],
+   [
+    "to",
+    3.3
+   ],
+   [
+    "visit",
+    3.5
+   ],
+   [
+    "Australia.",
+    3.76
+   ],
+   [
+    "Once",
+    5.08
+   ],
+   [
+    "again,",
+    5.22
+   ],
+   [
+    "she",
+    5.8
+   ],
+   [
+    "agreed.",
+    5.98
+   ]
+  ],
+  "heard": "He said, the organizers then asked if she wanted to visit Australia. Once again, she agreed.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "03.T1": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/03_T1.wav",
+  "duration": 7.708,
+  "lead": "Tim went on:",
+  "say": "Trusting the organizers, she took the purses and packed them in luggage given to her by the organizers.",
+  "speed": 1.0,
+  "gap": 0.5,
+  "quote_start": 1.46,
+  "words": [
+   [
+    "Trusting",
+    1.46
+   ],
+   [
+    "the",
+    1.74
+   ],
+   [
+    "organizers,",
+    2.0
+   ],
+   [
+    "she",
+    3.22
+   ],
+   [
+    "took",
+    3.4
+   ],
+   [
+    "the",
+    3.58
+   ],
+   [
+    "purses",
+    3.78
+   ],
+   [
+    "and",
+    4.28
+   ],
+   [
+    "packed",
+    4.58
+   ],
+   [
+    "them",
+    4.86
+   ],
+   [
+    "in",
+    5.16
+   ],
+   [
+    "luggage",
+    5.32
+   ],
+   [
+    "given",
+    5.68
+   ],
+   [
+    "to",
+    6.02
+   ],
+   [
+    "her",
+    6.3
+   ],
+   [
+    "by",
+    6.44
+   ],
+   [
+    "the",
+    6.62
+   ],
+   [
+    "organizers.",
+    6.76
+   ]
+  ],
+  "heard": "Tim went on, trusting the organizers. She took the purses and packed them in luggage given to her by the organizers.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "03.T2": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/03_T2.wav",
+  "duration": 5.222,
+  "lead": "He told the commission:",
+  "say": "It was at the airport, waiting to board her Australia flight,",
+  "speed": 1.0,
+  "gap": 0.5,
+  "quote_start": 1.6,
+  "words": [
+   [
+    "It",
+    1.6
+   ],
+   [
+    "was",
+    1.82
+   ],
+   [
+    "at",
+    1.92
+   ],
+   [
+    "the",
+    2.08
+   ],
+   [
+    "airport,",
+    2.2
+   ],
+   [
+    "waiting",
+    2.64
+   ],
+   [
+    "to",
+    3.32
+   ],
+   [
+    "board",
+    3.6
+   ],
+   [
+    "her",
+    3.88
+   ],
+   [
+    "Australia",
+    4.08
+   ],
+   [
+    "flight,",
+    4.6
+   ]
+  ],
+  "heard": "He told the commission, it was at the airport waiting to board her Australia flight.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "05.T1": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/05_T1.wav",
+  "duration": 5.582,
+  "lead": "He told the commission:",
+  "say": "I hope you can see that something like this could happen to a lot of people.",
+  "speed": 1.0,
+  "gap": 0.5,
+  "quote_start": 1.72,
+  "words": [
+   [
+    "I",
+    1.72
+   ],
+   [
+    "hope",
+    1.92
+   ],
+   [
+    "you",
+    2.1
+   ],
+   [
+    "can",
+    2.3
+   ],
+   [
+    "see",
+    2.46
+   ],
+   [
+    "that",
+    2.72
+   ],
+   [
+    "something",
+    2.94
+   ],
+   [
+    "like",
+    3.28
+   ],
+   [
+    "this",
+    3.54
+   ],
+   [
+    "could",
+    3.82
+   ],
+   [
+    "happen",
+    4.14
+   ],
+   [
+    "to",
+    4.48
+   ],
+   [
+    "a",
+    4.7
+   ],
+   [
+    "lot",
+    4.8
+   ],
+   [
+    "of",
+    4.98
+   ],
+   [
+    "people.",
+    5.1
+   ]
+  ],
+  "heard": "He told the commission, I hope you can see that something like this could happen to a lot of people.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "06.T1": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/06_T1.wav",
+  "duration": 6.99,
+  "lead": "He told them:",
+  "say": "After her trial she was found guilty and received the 'death penalty with 2-year reprieve.'",
+  "speed": 1.0,
+  "gap": 0.5,
+  "quote_start": 1.46,
+  "words": [
+   [
+    "After",
+    1.46
+   ],
+   [
+    "her",
+    1.8
+   ],
+   [
+    "trial",
+    1.98
+   ],
+   [
+    "she",
+    2.52
+   ],
+   [
+    "was",
+    2.6
+   ],
+   [
+    "found",
+    2.76
+   ],
+   [
+    "guilty",
+    3.06
+   ],
+   [
+    "and",
+    3.91
+   ],
+   [
+    "received",
+    4.2
+   ],
+   [
+    "the",
+    4.56
+   ],
+   [
+    "'death",
+    4.82
+   ],
+   [
+    "penalty",
+    5.06
+   ],
+   [
+    "with",
+    5.5
+   ],
+   [
+    "2-year",
+    5.84
+   ],
+   [
+    "reprieve.'",
+    6.18
+   ]
+  ],
+  "heard": "He told them, after her trial, she was found guilty and received the death penalty with two -year reprieve.",
+  "wer": 0.056,
+  "diffs": [
+   [
+    "replace",
+    "2-year",
+    "two -year"
+   ]
+  ]
+ },
+ "07.T1": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/07_T1.wav",
+  "duration": 10.501,
+  "lead": "He told the commission:",
+  "say": "After my visit to her, I updated my father on her condition. I had to leave out some details of her physical appearance",
+  "speed": 0.88,
+  "gap": 0.5,
+  "quote_start": 1.94,
+  "words": [
+   [
+    "After",
+    1.94
+   ],
+   [
+    "my",
+    2.28
+   ],
+   [
+    "visit",
+    2.52
+   ],
+   [
+    "to",
+    2.78
+   ],
+   [
+    "her,",
+    3.02
+   ],
+   [
+    "I",
+    3.76
+   ],
+   [
+    "updated",
+    3.82
+   ],
+   [
+    "my",
+    4.34
+   ],
+   [
+    "father",
+    4.62
+   ],
+   [
+    "on",
+    5.04
+   ],
+   [
+    "her",
+    5.3
+   ],
+   [
+    "condition.",
+    5.44
+   ],
+   [
+    "I",
+    6.74
+   ],
+   [
+    "had",
+    6.92
+   ],
+   [
+    "to",
+    7.1
+   ],
+   [
+    "leave",
+    7.26
+   ],
+   [
+    "out",
+    7.46
+   ],
+   [
+    "some",
+    7.7
+   ],
+   [
+    "details",
+    7.98
+   ],
+   [
+    "of",
+    8.66
+   ],
+   [
+    "her",
+    8.96
+   ],
+   [
+    "physical",
+    9.1
+   ],
+   [
+    "appearance",
+    9.56
+   ]
+  ],
+  "heard": "He told the commission, after my visit to her, I updated my father on her condition. I had to leave out some details of her physical appearance.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "07.T3": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/07_T3.wav",
+  "duration": 11.645,
+  "lead": "He went on:",
+  "say": "In a strange way, my dad is locked up as well. He is worried that with all this, he's not going to live long enough to see his daughter free and safe.",
+  "speed": 0.88,
+  "gap": 0.5,
+  "quote_start": 1.64,
+  "words": [
+   [
+    "In",
+    1.64
+   ],
+   [
+    "a",
+    1.72
+   ],
+   [
+    "strange",
+    1.9
+   ],
+   [
+    "way,",
+    2.28
+   ],
+   [
+    "my",
+    3.12
+   ],
+   [
+    "dad",
+    3.24
+   ],
+   [
+    "is",
+    3.58
+   ],
+   [
+    "locked",
+    3.86
+   ],
+   [
+    "up",
+    4.16
+   ],
+   [
+    "as",
+    4.42
+   ],
+   [
+    "well.",
+    4.6
+   ],
+   [
+    "He",
+    5.64
+   ],
+   [
+    "is",
+    5.78
+   ],
+   [
+    "worried",
+    5.9
+   ],
+   [
+    "that",
+    6.32
+   ],
+   [
+    "with",
+    6.6
+   ],
+   [
+    "all",
+    6.76
+   ],
+   [
+    "this,",
+    7.08
+   ],
+   [
+    "he's",
+    7.74
+   ],
+   [
+    "not",
+    8.0
+   ],
+   [
+    "going",
+    8.2
+   ],
+   [
+    "to",
+    8.42
+   ],
+   [
+    "live",
+    8.58
+   ],
+   [
+    "long",
+    8.78
+   ],
+   [
+    "enough",
+    9.04
+   ],
+   [
+    "to",
+    9.28
+   ],
+   [
+    "see",
+    9.48
+   ],
+   [
+    "his",
+    9.72
+   ],
+   [
+    "daughter",
+    9.92
+   ],
+   [
+    "free",
+    10.26
+   ],
+   [
+    "and",
+    10.7
+   ],
+   [
+    "safe.",
+    11.04
+   ]
+  ],
+  "heard": "He went on. In a strange way, my dad is locked up as well. He is worried that with all this, he's not going to live long enough to see his daughter free and safe.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "07.T4": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/07_T4.wav",
+  "duration": 25.22,
+  "lead": "He told them about her letter:",
+  "say": "And in this handwritten letter, she refused the surgery. And she said, and I'm going to quote this to bring some of her own words to this hearing: 'I, Dawn Michelle, refuse to take the surgery and will hold China liable for all the consequences from August 11, 2021, in regard to my tumor and safety of my life.'",
+  "speed": 0.88,
+  "gap": 0.5,
+  "quote_start": 2.48,
+  "words": [
+   [
+    "And",
+    2.48
+   ],
+   [
+    "in",
+    2.6
+   ],
+   [
+    "this",
+    2.72
+   ],
+   [
+    "handwritten",
+    2.92
+   ],
+   [
+    "letter,",
+    3.4
+   ],
+   [
+    "she",
+    4.14
+   ],
+   [
+    "refused",
+    4.3
+   ],
+   [
+    "the",
+    4.84
+   ],
+   [
+    "surgery.",
+    5.1
+   ],
+   [
+    "And",
+    6.2
+   ],
+   [
+    "she",
+    6.4
+   ],
+   [
+    "said,",
+    6.6
+   ],
+   [
+    "and",
+    7.5
+   ],
+   [
+    "I'm",
+    7.64
+   ],
+   [
+    "going",
+    7.84
+   ],
+   [
+    "to",
+    7.98
+   ],
+   [
+    "quote",
+    8.14
+   ],
+   [
+    "this",
+    8.34
+   ],
+   [
+    "to",
+    8.6
+   ],
+   [
+    "bring",
+    8.8
+   ],
+   [
+    "some",
+    8.98
+   ],
+   [
+    "of",
+    9.24
+   ],
+   [
+    "her",
+    9.36
+   ],
+   [
+    "own",
+    9.48
+   ],
+   [
+    "words",
+    9.82
+   ],
+   [
+    "to",
+    10.16
+   ],
+   [
+    "this",
+    10.44
+   ],
+   [
+    "hearing:",
+    10.62
+   ],
+   [
+    "'I,",
+    11.82
+   ],
+   [
+    "Dawn",
+    12.52
+   ],
+   [
+    "Michelle,",
+    12.7
+   ],
+   [
+    "refuse",
+    13.42
+   ],
+   [
+    "to",
+    14.14
+   ],
+   [
+    "take",
+    14.46
+   ],
+   [
+    "the",
+    14.64
+   ],
+   [
+    "surgery",
+    14.86
+   ],
+   [
+    "and",
+    15.3
+   ],
+   [
+    "will",
+    15.5
+   ],
+   [
+    "hold",
+    15.66
+   ],
+   [
+    "China",
+    15.96
+   ],
+   [
+    "liable",
+    16.4
+   ],
+   [
+    "for",
+    16.86
+   ],
+   [
+    "all",
+    17.2
+   ],
+   [
+    "the",
+    17.5
+   ],
+   [
+    "consequences",
+    17.7
+   ],
+   [
+    "from",
+    18.36
+   ],
+   [
+    "August",
+    18.78
+   ],
+   [
+    "11,",
+    19.2
+   ],
+   [
+    "2021,",
+    20.3
+   ],
+   [
+    "in",
+    21.9
+   ],
+   [
+    "regard",
+    22.06
+   ],
+   [
+    "to",
+    22.46
+   ],
+   [
+    "my",
+    22.7
+   ],
+   [
+    "tumor",
+    22.9
+   ],
+   [
+    "and",
+    23.34
+   ],
+   [
+    "safety",
+    23.66
+   ],
+   [
+    "of",
+    24.04
+   ],
+   [
+    "my",
+    24.32
+   ],
+   [
+    "life.'",
+    24.52
+   ]
+  ],
+  "heard": "He told them about her letter. And in this handwritten letter, she refused the surgery. And she said, and I'm going to quote this to bring some of her own words to this hearing. I, Dawn Michelle, refused to take the surgery and will hold China liable for all the consequences from August 11, 2021, in regard to my tumor and safety of my life. ...",
+  "wer": 0.015,
+  "diffs": [
+   [
+    "replace",
+    "refuse",
+    "refused"
+   ],
+   [
+    "insert",
+    "",
+    "..."
+   ]
+  ]
+ },
+ "07.T5": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/07_T5.wav",
+  "duration": 12.744,
+  "lead": "He asked them:",
+  "say": "Gentlemen, this isn't political for me and my family. I'm just asking you, as a brother, just bring my sister home. Do whatever it takes; just bring her home.",
+  "speed": 0.88,
+  "gap": 0.5,
+  "quote_start": 1.78,
+  "words": [
+   [
+    "Gentlemen,",
+    1.78
+   ],
+   [
+    "this",
+    2.5
+   ],
+   [
+    "isn't",
+    2.54
+   ],
+   [
+    "political",
+    2.98
+   ],
+   [
+    "for",
+    3.34
+   ],
+   [
+    "me",
+    3.7
+   ],
+   [
+    "and",
+    3.94
+   ],
+   [
+    "my",
+    4.14
+   ],
+   [
+    "family.",
+    4.32
+   ],
+   [
+    "I'm",
+    5.6
+   ],
+   [
+    "just",
+    5.74
+   ],
+   [
+    "asking",
+    5.92
+   ],
+   [
+    "you,",
+    6.42
+   ],
+   [
+    "as",
+    6.84
+   ],
+   [
+    "a",
+    7.1
+   ],
+   [
+    "brother,",
+    7.26
+   ],
+   [
+    "just",
+    7.74
+   ],
+   [
+    "bring",
+    7.88
+   ],
+   [
+    "my",
+    8.26
+   ],
+   [
+    "sister",
+    8.5
+   ],
+   [
+    "home.",
+    8.86
+   ],
+   [
+    "Do",
+    10.12
+   ],
+   [
+    "whatever",
+    10.28
+   ],
+   [
+    "it",
+    10.5
+   ],
+   [
+    "takes;",
+    10.84
+   ],
+   [
+    "just",
+    11.52
+   ],
+   [
+    "bring",
+    11.6
+   ],
+   [
+    "her",
+    11.92
+   ],
+   [
+    "home.",
+    12.16
+   ]
+  ],
+  "heard": "He asked them, gentlemen, this isn't political for me and my family. I'm just asking you as a brother, just bring my sister home. Do whatever it takes, just bring her home.",
+  "wer": 0.0,
+  "diffs": []
+ },
+ "07.T6": {
+  "file": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/audio/vo/scratch_v3/t24c/07_T6.wav",
+  "duration": 8.052,
+  "lead": "He answered:",
+  "say": "After this hearing I don't believe it would be advisable for me to go and visit my sister again.",
+  "speed": 0.88,
+  "gap": 0.5,
+  "quote_start": 1.56,
+  "words": [
+   [
+    "After",
+    1.56
+   ],
+   [
+    "this",
+    1.92
+   ],
+   [
+    "hearing",
+    2.18
+   ],
+   [
+    "I",
+    3.18
+   ],
+   [
+    "don't",
+    3.3
+   ],
+   [
+    "believe",
+    3.6
+   ],
+   [
+    "it",
+    3.92
+   ],
+   [
+    "would",
+    4.14
+   ],
+   [
+    "be",
+    4.28
+   ],
+   [
+    "advisable",
+    4.4
+   ],
+   [
+    "for",
+    4.94
+   ],
+   [
+    "me",
+    5.28
+   ],
+   [
+    "to",
+    5.48
+   ],
+   [
+    "go",
+    5.82
+   ],
+   [
+    "and",
+    6.1
+   ],
+   [
+    "visit",
+    6.46
+   ],
+   [
+    "my",
+    6.72
+   ],
+   [
+    "sister",
+    7.0
+   ],
+   [
+    "again.",
+    7.3
+   ]
+  ],
+  "heard": "He answered, After this hearing, I don't believe it would be advisable for me to go and visit my sister again.",
+  "wer": 0.0,
+  "diffs": []
+ }
+}
