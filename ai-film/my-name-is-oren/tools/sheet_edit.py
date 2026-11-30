@@ -9,6 +9,8 @@
                the eye whites are left alone (low chroma, bright).
 --style        push the drawing toward the author's style references: shadows cooled toward violet, a violet-blue
                rim light on the frame-right edges of each figure, and a halftone dot screen in the shadows.
+--scene        with --style, for a location with no plain backdrop: the whole frame is the subject, so no rim light;
+               the violet shadows and the halftone only.
 """
 import argparse, cv2, numpy as np
 
@@ -21,11 +23,27 @@ def to_bgr(L, a, b):
     return cv2.cvtColor(x, cv2.COLOR_LAB2BGR)
 
 def figure_mask(img):
-    bg = np.median(np.concatenate([img[10:80, 10:80].reshape(-1, 3), img[-80:-10, 900:980].reshape(-1, 3)]), 0)
-    d = np.abs(img.astype(np.int32) - bg).sum(2)
-    m = (d > 24).astype(np.uint8)
-    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    return m
+    """What is drawn, against a plain backdrop that may be a soft gradient with painted grain.
+    The backdrop is every smooth, colourless area that reaches the frame's edge (each panel's backdrop touches it,
+    whatever divides the panels); everything else is the figure, so grey cloth enclosed by ink stays figure."""
+    L, a, b = lab(img)
+    Ls = cv2.GaussianBlur(L, (0, 0), 1.5)
+    mu = cv2.blur(Ls, (13, 13)); sd = np.sqrt(np.maximum(cv2.blur(Ls * Ls, (13, 13)) - mu * mu, 0))
+    chroma = np.hypot(cv2.GaussianBlur(a, (0, 0), 2), cv2.GaussianBlur(b, (0, 0), 2))
+    edge = np.concatenate([sd[:30].ravel(), sd[-30:].ravel(), sd[:, :30].ravel(), sd[:, -30:].ravel()])
+    tsd = max(2.5, 2.5 * np.median(edge))                                 # the backdrop's own grain, with room
+    bglike = ((chroma < 9) & (sd < tsd)).astype(np.uint8)
+    bglike = cv2.morphologyEx(bglike, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lbl = cv2.connectedComponents(bglike)
+    border = np.unique(np.concatenate([lbl[0], lbl[-1], lbl[:, 0], lbl[:, -1]]))
+    border = border[border > 0]
+    bg = np.isin(lbl, border)
+    bg = cv2.morphologyEx(bg.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    m = (1 - bg).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))   # panel dividers are not figures
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(m)
+    keep = np.zeros(n, bool); keep[1:] = st[1:, cv2.CC_STAT_AREA] > m.size * 0.001
+    return keep[lbl].astype(np.uint8)
 
 def skin_mask(img, fig):
     L, a, b = lab(img)
@@ -82,8 +100,8 @@ def recolour_skin(img, photo):
     Lo = L * (1 - w) + newL * w; ao = a * (1 - w) + na * w; bo = b * (1 - w) + nb * w
     return to_bgr(Lo, ao, bo), reg
 
-def style_push(img):
-    fig = figure_mask(img)
+def style_push(img, scene=False):
+    fig = np.ones(img.shape[:2], np.uint8) if scene else figure_mask(img)
     out = img.astype(np.float32)
     L, a, b = lab(img)
     figf = cv2.GaussianBlur(fig.astype(np.float32), (0, 0), 1.0)
@@ -92,14 +110,15 @@ def style_push(img):
     shade = np.clip((local - L) / 18.0, 0, 1) * (L > 12) * figf
     violet = np.array([150, 60, 90], np.float32)                           # BGR, a muted violet
     out = out * (1 - 0.28 * shade[..., None]) + violet * (0.28 * shade[..., None])
-    # 2. a violet-blue rim on the frame-right edge of each figure
-    dist = cv2.distanceTransform(fig, cv2.DIST_L2, 5)
-    gx = cv2.Sobel(cv2.GaussianBlur(dist, (0, 0), 3), cv2.CV_32F, 1, 0, ksize=5)
-    right = np.clip(-gx / (np.abs(gx).max() * 0.15 + 1e-6), 0, 1)        # distance falls toward the right edge
-    rim = np.clip(1 - dist / 22.0, 0, 1) ** 0.8 * right * (fig > 0)
-    rim = cv2.GaussianBlur(rim, (0, 0), 2.0)
-    rimc = np.array([255, 120, 140], np.float32)                           # BGR violet-blue
-    out = 255 - (255 - out) * (1 - 0.85 * rim[..., None] * (1 - (255 - rimc) / 255))   # screen
+    # 2. a violet-blue rim on the frame-right edge of each figure (not for a scene)
+    if not scene:
+        dist = cv2.distanceTransform(fig, cv2.DIST_L2, 5)
+        gx = cv2.Sobel(cv2.GaussianBlur(dist, (0, 0), 3), cv2.CV_32F, 1, 0, ksize=5)
+        right = np.clip(-gx / (np.abs(gx).max() * 0.15 + 1e-6), 0, 1)    # distance falls toward the right edge
+        rim = np.clip(1 - dist / 22.0, 0, 1) ** 0.8 * right * (fig > 0)
+        rim = cv2.GaussianBlur(rim, (0, 0), 2.0)
+        rimc = np.array([255, 120, 140], np.float32)                       # BGR violet-blue
+        out = 255 - (255 - out) * (1 - 0.85 * rim[..., None] * (1 - (255 - rimc) / 255))   # screen
     # 3. a halftone dot screen in the shadows, 45 degrees
     h, w = L.shape
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -115,13 +134,14 @@ def style_push(img):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('inp'); ap.add_argument('out')
     ap.add_argument('--skin'); ap.add_argument('--style', action='store_true'); ap.add_argument('--mask')
+    ap.add_argument('--scene', action='store_true')
     o = ap.parse_args()
     img = cv2.imread(o.inp)
     if o.skin:
         img, reg = recolour_skin(img, cv2.imread(o.skin))
         if o.mask: cv2.imwrite(o.mask, reg * 255)
     if o.style:
-        img = style_push(img)
+        img = style_push(img, scene=o.scene)
     cv2.imwrite(o.out, img, [cv2.IMWRITE_JPEG_QUALITY, 95] if o.out.endswith('.jpg') else [])
     print('wrote', o.out)
 
