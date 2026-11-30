@@ -1,0 +1,102 @@
+# AUTEUR VIDEO PROMPT
+
+## MY NAME IS OREN — ILLUSTRATED TEST · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, LATE-AUTUMN AFTERNOON · SHE LOOKS DOWN
+
+References: @Image 1 — first frame: a hand-drawn illustrated wide shot of Oren (navy shirt, left) and Helena (olive jacket, right) sitting side by side on the low red-brick wall under the laundrette's glowing window, a brown paper carrier bag on the pavement between his feet
+
+First-frame mode · 4 s · 1 shot · 16:9 · hand-drawn illustrated animation · no dialogue · no music
+
+---
+
+## SCENE INTENT
+
+A quiet beat. Helena has been looking at Oren; she lowers her eyes to the bag at his feet. Oren stays still, looking down. One fixed camera across the pavement.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — Oren and Helena exactly as drawn in @Image 1: the same faces, hair, proportions, ink outlines and colours in every frame. Oren: short black hair, navy collarless shirt with a small blank grey badge, grey trousers, grey felt slippers. Helena: dark hair in a short ponytail, olive cropped field jacket, dark roll-neck, dark trousers, black lace-up boots.
+**Wardrobe override** — none: exactly as @Image 1.
+
+**Location / environment continuity** — exactly @Image 1: the laundrette's big window across the upper frame, rows of round cream dryer doors behind the glass, glowing warm; blank paper notices along its top; the dark green window frame; the low red-brick wall they sit on; the tall dark green door at the right; the paving and kerb across the bottom, with long warm stripes of sun lying across it.
+
+**Props and temporal state** — exactly @Image 1: the carrier bag stands between Oren's feet, its handles up, the grease stain at its bottom right corner.
+
+---
+
+## MOVIE COLOR
+
+Exactly as @Image 1: a hand-drawn illustration, not a photograph and not a 3D render. Confident black ink outlines on every contour, flat painted planes with hard-edged shadow shapes, halftone dots in the shadows, a violet-blue edge on the figures. Violet-blue shade over the wall, the two of them and the pavement; the window glowing warm cream-gold behind them; warm sun stripes on the paving. The drawing style, the colours and the light do not change from the first frame to the last.
+
+**Influences, each with its purpose** — the film's own illustrated frame, as @Image 1: every frame looks like @Image 1 drawn again, with only the small movements below.
+
+**Camera package** — a locked-off camera, as @Image 1. The camera does not move.
+
+---
+
+## AUDIO DESIGN
+
+A quiet street: distant traffic, the dryers' soft hum behind the glass, one set of footsteps passing somewhere off-screen. Nobody speaks. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+The shot opens exactly on @Image 1, the same framing and the same drawing, and holds that framing to the end.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–4.0 s
+**[CAM]** the view of @Image 1: a wide shot, square-on across the pavement; one fixed camera, locked off. The window, the wall, the green door, the bag and the kerb stay exactly where they are in the frame.
+**[BLOCK]** Exactly as @Image 1: Oren on the wall left of centre, Helena right of centre turned toward him, the bag between his feet.
+**[ACT]** For the first second nobody moves. At about 1.5 s Helena lowers her eyes from Oren to the bag at his feet; her head tips down only a little, and her clasped hands stay in her lap. By about 2.5 s she is still again, looking down at the bag. Oren stays as he is in @Image 1 the whole time, looking down, his hands on his knees; he blinks once, slowly, at about 3 s. Behind the glass, a dryer drum at the left turns slowly. The sun stripes on the paving stay still.
+**[DIALOGUE] / V.O.** none
+**[SFX]** the street bed; the dryers' hum; distant footsteps.
+**[STATE OUT]** @Image 1, with Helena's eyes and head lowered toward the bag.
+
+---
+
+## PERFORMANCE ARC
+
+Helena: looking at him → looking down at the bag. Oren: still. Small movements only; nothing else in the frame changes.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+A test of the film in its illustrated look: the same moment, drawn, breathing.
+
+---
+
+## PHYSICS LOCKS
+
+Normal speed and real weight. Two people sitting still; only Helena's eyes and head, and one blink of Oren's, move. A dryer drum turns slowly behind the glass. The light is steady.
+
+---
+
+## AUDIO LOCKS
+
+No speech, no voices, no breathing sounds, no music. Only the street, the dryers and distant footsteps.
+
+---
+
+## CONTINUITY LOCKS
+
+[POSITIVE] the drawing of @Image 1 in every frame: ink outlines, flat painted planes, halftone shadows, the same faces and colours · the framing fixed · Helena lowering her eyes at about 1.5 s · Oren's one slow blink at about 3 s · a dryer drum turning
+[NEGATIVE] a photograph, live action or 3D render · a change of drawing style · a cut · camera movement · anyone speaking · captions or lettering · music · anyone walking into the frame
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The drawing of @Image 1 kept in every frame: same style, faces, colours and light  2. The framing fixed  3. Helena lowers her eyes to the bag; Oren still, one blink  4. A dryer turning behind the glass  5. Sound: the street and the dryers; no voices, no music
+
+---
+
+## FINAL STATE
+
+@Image 1, Helena looking down at the bag, Oren still.
