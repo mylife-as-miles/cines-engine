@@ -1,0 +1,559 @@
+REFERENCE IMAGES — @Image 1 is the carrier bag in a frame of this film, standing on the pavement: the single source of truth for its shape, proportions, handles, paper and grease stain. @Image 2 is the same bag in a frame of this film, held by its handles. @Image 3 is this film's lunch-bag prop sheet in the illustrated style: use it only for the sheet's layout and how it is drawn, never for the bag's design (that bag has no handles and its top is rolled). @Image 4 to @Image 9 are style references only: other people, drawn in the style to use; take from them only how things are drawn.
+
+# MY NAME IS OREN — PROP REFERENCE PROMPT
+
+## THE CARRIER BAG
+
+Create an illustrated film-production prop reference image for:
+
+THE CARRIER BAG: a tall brown paper carrier bag with two twisted paper handles, holding a warm boxed takeaway meal
+
+This is an EXACT CONTINUITY REFERENCE for the short film MY NAME IS OREN.
+
+This is not advertising photography.
+This is not a product commercial.
+This is not concept art: it is drawn in the film's illustrated style, as exactly as a photograph.
+
+The primary goal is to establish one specific physical object that can remain visually identical across multiple scenes, camera angles, lighting conditions, and generated video clips.
+
+---
+
+# PROP IDENTITY
+
+PROP:
+a tall brown paper carrier bag with two twisted paper handles, holding a warm boxed takeaway meal
+
+OWNER / USER:
+Oren's client ("This belongs to the person I support"); Oren carries it
+
+STORY PERIOD:
+about 2041, a grounded near future: an ordinary, lived-in world where things are kept, repaired and rented rather than replaced. Never sci-fi
+
+COUNTRY / REGION:
+England, an unnamed northern English city
+
+FUNCTION:
+carries a hot lunch from a takeaway to Oren's client at the clinic
+
+STORY FUNCTION:
+the same lunch Oren has carried all film; at 4:13 his light changes its folded parcel into this bag with handles, and from then on it sits between his feet on the low wall, where Helena's boot touches it
+
+The object should feel like a real physical item that existed before the camera arrived.
+
+It must not look artificially designed to communicate symbolism.
+
+---
+
+# CORE DESIGN
+
+Establish one exact design.
+
+OBJECT TYPE:
+a tall, flat-bottomed brown kraft-paper carrier bag with side gussets and two twisted paper rope handles
+
+OVERALL SHAPE:
+an upright rectangular bag, open at the top, the top edge turned in as a narrow cuff; the two handles stand up from the top edge in arched loops
+
+PROPORTIONS:
+a little taller than it is wide, about 1.15 : 1 : 0.5 (height : width : depth) without the handles
+
+DIMENSIONS / SCALE:
+about 30 cm tall to the top edge, 26 cm wide, 13 cm deep; the handles rise about 10 cm above the top edge
+
+PRIMARY COLOR:
+natural unbleached kraft brown
+
+SECONDARY COLOR:
+a darker, translucent amber-brown grease stain at the bottom right corner of the front face
+
+CONSTRUCTION:
+folded and glued kraft paper: a glued seam down the back, a turned-in top cuff, pleated side gussets, a folded rectangular base; each handle a twisted paper cord glued inside the top cuff, one on the front, one on the back
+
+DISTINCTIVE GEOMETRY:
+the two arched twisted-paper handles; the open, square top with its cuff; the flat base
+
+The silhouette must be immediately recognizable from multiple angles.
+
+Do not redesign the object between views.
+
+---
+
+# MATERIAL LOCK
+
+PRIMARY MATERIAL:
+kraft paper
+
+SECONDARY MATERIAL:
+the same paper, soaked through with oil where the grease shows
+
+SURFACE FINISH:
+matte, slightly fibrous paper
+
+TEXTURE:
+visible paper fibres, soft creases, small crumples at the base corners
+
+TRANSPARENCY / OPACITY:
+opaque, except where the grease makes the paper translucent
+
+REFLECTIVITY:
+none: matte paper, with a faint sheen only on the grease stain
+
+EDGE CHARACTER:
+crisp folded edges, the top cuff slightly softened where the bag has been handled
+
+Materials must behave physically correctly.
+
+Examples:
+
+- clear polycarbonate
+- scratched black plastic
+- brushed aluminium
+- worn cotton
+- painted steel
+- aged leather
+- translucent medical plastic
+- rubber
+- glass
+
+Do not substitute materials.
+
+---
+
+# COLOR LOCK
+
+Exact object color:
+
+warm mid-brown natural kraft; the grease stain a darker translucent amber-brown
+
+Maintain the same color across all views.
+
+Color response should remain physically believable under neutral reference lighting.
+
+If the prop belongs naturally within MY NAME IS OREN's palette, favor:
+
+- slate grey
+- wet-concrete grey
+- faded red brick
+- warm cream
+- muted olive
+- muted navy
+- charcoal
+- warm-neutral black
+- hi-vis yellow (the city's machines only)
+
+However:
+
+DO NOT force MY NAME IS OREN's palette onto an object that should naturally be another color.
+
+Object credibility comes first.
+
+---
+
+# AGE + CONDITION
+
+The prop is:
+
+freshly packed today, then carried by its handles for twenty minutes
+
+Specify physical history:
+
+- the handles slightly flattened where a hand grips them
+- the grease spreading through one bottom corner
+- small crumples at the base corners from being set down
+
+Examples:
+
+- fine scratches from normal handling
+- slightly polished edges from repeated use
+- minor fabric creasing
+- worn paint near contact points
+- subtle fingerprints on glass
+- tiny surface scuffs
+- softened corners
+
+Wear must be subtle and physically plausible.
+
+The object must not appear artificially distressed.
+
+---
+
+# UNIQUE IDENTITY MARKERS
+
+Preserve these exact identifying features:
+
+1. the grease stain through the bottom right corner of the front face, palm-sized, soft-edged, darker and translucent
+2. two twisted paper rope handles of the same kraft, arched, one glued inside the front of the top cuff and one inside the back
+3. plain, unprinted paper: no logo, no text, no stamp, no sticker
+4. the open top with its narrow turned-in cuff, the takeaway box inside just below the rim
+
+These details distinguish this specific prop from generic versions of the same object.
+
+These markers must survive every later generation.
+
+---
+
+# COMPONENT GEOMETRY
+
+Define important components individually.
+
+## COMPONENT 1 — THE HANDLES
+
+Shape:
+two arched loops of twisted paper cord, each about 1 cm thick
+
+Position:
+one on the front and one on the back of the top edge, each with both ends glued inside the cuff
+
+Material:
+twisted kraft paper
+
+Color:
+the same kraft brown, a shade darker in the twist
+
+Scale:
+each loop about 10 cm high above the top edge, its ends about 9 cm apart
+
+## COMPONENT 2 — THE GREASE STAIN
+
+Shape: an irregular, soft-edged blot. Position: front face, bottom right corner. Material: oil soaked through the paper. Color: darker translucent amber-brown. Scale: about 7 cm across.
+
+## COMPONENT 3 — THE BASE
+
+Shape: a flat rectangle, 26 × 13 cm. Position: the bottom. Material: folded kraft paper. Color: kraft brown. Scale: the full footprint.
+
+Maintain the exact spatial relationship between components.
+
+No component may move, disappear, duplicate, or change design between views.
+
+---
+
+# SCALE REFERENCE
+
+The object must maintain believable real-world scale.
+
+APPROXIMATE DIMENSIONS:
+
+HEIGHT:
+about 30 cm to the top edge, about 40 cm to the top of the handles
+
+WIDTH:
+about 26 cm
+
+DEPTH:
+about 13 cm
+
+WEIGHT / PHYSICAL FEEL:
+about 600 g: the weight of a warm boxed meal; it hangs straight from its handles when carried
+
+If relevant, communicate scale through neutral visual presentation rather than adding random objects.
+
+Do not accidentally enlarge or miniaturize the prop.
+
+---
+
+# FUNCTIONAL STATE
+
+Default reference state:
+
+standing upright on its base, open at the top, both handles standing up in their arches
+
+The reference establishes the object's DEFAULT physical state.
+
+---
+
+# MOVING / FUNCTIONAL PARTS
+
+If the object has moving components, preserve their mechanical logic.
+
+Examples:
+
+- hinge
+- zipper
+- button
+- screen
+- wheel
+- clasp
+- lid
+- cable
+- folding joint
+
+Define:
+
+RESTING POSITION:
+the handles standing up in arches
+
+RANGE OF MOVEMENT:
+the handles fold down flat against the rim; the paper flexes and creases
+
+HINGE / PIVOT LOCATION:
+where each handle is glued inside the cuff
+
+Nothing should articulate in an impossible way.
+
+---
+
+# REFERENCE-SHEET COMPOSITION
+
+Create a clean multi-view production reference showing the SAME EXACT PROP.
+
+## VIEW 1 — HERO 3/4
+
+Primary identifying view.
+
+Show the complete object.
+
+Natural three-quarter angle.
+
+Clearly establish:
+
+- silhouette
+- proportions
+- primary materials
+- major identifying features
+
+---
+
+## VIEW 2 — FRONT
+
+Straight-on view.
+
+Minimal perspective distortion.
+
+Clearly show the object's face/front geometry.
+
+---
+
+## VIEW 3 — SIDE
+
+Exact same object.
+
+Clear profile.
+
+Show:
+
+- thickness
+- depth
+- side controls
+- seams
+- structural geometry
+
+---
+
+## VIEW 4 — BACK
+
+Exact same object.
+
+Show rear construction and identifying details.
+
+---
+
+# OPTIONAL DETAIL VIEW
+
+If useful, include a close detail showing the prop's most important continuity marker:
+
+the grease stain at the bottom right corner of the front face, with the paper fibres visible
+
+Examples:
+
+- phone camera cluster
+- coat fastening
+- watch face
+- car key buttons
+- headphone hinge
+- hospital wristband clasp
+
+The detail must belong to the exact same object.
+
+---
+
+# BACKGROUND LOCK
+
+Use a plain neutral mid-grey seamless background.
+
+Approximately:
+
+#808080
+
+No environmental context.
+
+No table unless structurally necessary.
+
+No hands.
+
+No character holding the object.
+
+No unrelated accessories.
+
+No decorative background.
+
+The prop must be easy to isolate and reference later.
+
+---
+
+# LIGHTING LOCK
+
+Neutral soft studio reference lighting.
+
+LOW CONTRAST.
+
+Use:
+
+- broad diffused source
+- gentle fill
+- soft contact shadow
+- realistic material response
+- readable dark surfaces
+- controlled highlights
+
+The purpose is to reveal physical construction.
+
+No dramatic cinematic lighting.
+
+No colored light, except the style's cool violet-blue edge on one side.
+
+No hard spotlight.
+
+No glossy commercial beauty lighting.
+
+---
+
+# CAMERA / OPTICAL REFERENCE
+
+Natural perspective.
+
+Approximately 50–85mm equivalent perspective depending on prop size.
+
+Keep geometry accurate.
+
+Moderate depth of field.
+
+Entire object readable.
+
+Avoid extreme shallow focus.
+
+Avoid wide-angle distortion.
+
+Avoid exaggerated perspective.
+
+This is primarily an IDENTITY REFERENCE.
+
+---
+
+# ILLUSTRATION LOCK
+
+Not a photograph: a hand-drawn digital illustration in one combined style taken from the style references, drawn as exactly as a photograph would show it. Confident black ink linework on every contour, thicker at the outer silhouette. Surfaces built from flat painterly planes with hard-edged shadow shapes. Halftone dot screens and fine stipple inside the shadows. A cool violet-blue light along one side against warm midtones. A light printed-comic grain.
+
+Maintain:
+
+- realistic materials
+- real manufacturing seams
+- realistic edge thickness
+- believable construction
+- correct contact shadows
+- appropriate surface imperfections
+
+It must look physically manufacturable and usable.
+
+---
+
+# IDENTITY CONSISTENCY — ABSOLUTE LOCK
+
+EVERY VIEW DEPICTS THE EXACT SAME PHYSICAL OBJECT.
+
+Maintain exactly:
+
+- shape
+- proportions
+- dimensions
+- materials
+- colors
+- seams
+- controls
+- logos if specifically required
+- wear
+- scratches
+- attachments
+- openings
+- hardware
+
+Think of the prop as one object being rotated in front of the camera.
+
+Not several similar objects.
+
+---
+
+# PHYSICS LOCK
+
+Maintain:
+
+- realistic gravity
+- realistic material thickness
+- physically plausible hinges
+- believable cable behavior
+- correct fabric weight
+- correct transparency
+- correct reflections
+- correct structural rigidity or flexibility
+
+The object's physical behavior must match its real material.
+
+---
+
+# CONTINUITY LOCK
+
+This image becomes the authoritative reference for the prop's:
+
+- identity
+- silhouette
+- dimensions
+- proportions
+- construction
+- color
+- materials
+- hardware
+- wear
+- unique identifying details
+
+Every future MY NAME IS OREN scene containing this prop should preserve these properties.
+
+Lighting and physical orientation may change later.
+
+THE OBJECT ITSELF DOES NOT.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- alternate designs between views
+- different colors between views
+- different proportions
+- material changes
+- duplicated components
+- missing components
+- floating pieces
+- impossible construction
+- oversized object
+- miniature object
+- glossy advertising aesthetic
+- luxury product photography
+- dramatic reflections
+- extreme depth of field
+- dramatic cinematic background
+- readable text, logos or brand marks
+- sci-fi or futuristic redesign
+- glowing lights, LEDs or screens that are on
+- environmental scene
+- random hands
+- random characters
+- random accessories
+- random labels
+- random logos
+- unnecessary typography
+- generic AI redesign
+- photographic rendering
+- 3D render
+- anime
+- cartoon caricature
+- signatures, watermarks, usernames or artist names
