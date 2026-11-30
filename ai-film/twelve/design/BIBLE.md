@@ -4,9 +4,9 @@ The facts every prompt of this film is filled from. The people, things, places, 
 
 ## The film
 
-One continuous shot of about 2 minutes 55: Christmas Eve, night, snow. A detective walks out of a police station to face the press and the families of four dead, and cannot answer; the camera leaves him for a man at the edge of the crowd who is only going home, and follows that man to his own gate, where the fifth box is waiting. Photoreal live action. Thirteen generated clips (A to L) joined inside whips, flashes, dark shapes crossing the lens and three held stills, so that it plays as one shot. No music anywhere.
+One continuous shot of about 2 minutes 55: Christmas Eve, night, snow. A detective walks out of a police station to face the press and the families of four dead, and cannot answer; the camera leaves him for a man at the edge of the crowd who is only going home, and follows that man to his own gate, where the fifth box is waiting. Photoreal live action. Twelve generated clips (A to L) joined inside whips, flashes and dark shapes crossing the lens, with one dissolve onto the picture of the rings, so that it plays as one shot. No music anywhere.
 
-Shape: generated at 21:9, matted to 2.35:1 in the finish (the author, 30 November: "21:9"). If Video Studio's 4K final does not offer 21:9, the film falls back to 16:9 and every still is made again at 16:9.
+Shape: generated at 21:9, matted to 2.35:1 in the finish (the author, 30 November: "21:9"). If Video Studio's 4K final does not offer 21:9, the film falls back to 16:9 and the two ring pictures are made again at 16:9.
 
 Nothing violent is ever in the frame: a man, a gate, a box, a glove. No prompt of this film uses a violent word.
 
@@ -71,7 +71,7 @@ Composition, named for each clip in its prompt: over the shoulder (the gate), fr
 
 ## Voices
 
-Who speaks inside a clip (the mouth is seen): the MOTHER in E; DANIEL in F, G, H1, H2 and I. Everyone else is laid in the edit and never has a visible mouth: the Detective, Anna, the reporters, the child.
+Who speaks inside a clip (the mouth is seen): the MOTHER in E; DANIEL in F, G, H and I. Everyone else is laid in the edit and never has a visible mouth: the Detective, Anna, the reporters, the child.
 
 VOICE DNA (immutable; copied unchanged into every prompt where the person speaks):
 
@@ -89,39 +89,36 @@ No music. The station: telephones behind glass, low urgent voices, shoes on a ha
 
 The model's own sound is kept on in every generation and is a guide: the soundtrack is built in the edit.
 
-## The thirteen clips
+## The twelve clips
 
 | Clip | Film time | Seconds | Mode | Images, in the order attached | Starts | Ends |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 0:02 to 0:12 | 10 | reference | R1 Detective sheet | his face | whip right |
-| B | 0:12 to 0:18 | 6 | first frame | S1 evidence table | still S1 | whip left |
-| C | 0:18 to 0:26 | 8 | reference | R1 Detective sheet | out of blur | white |
-| D | 0:26 to 0:43 | 17 | reference | R1 Detective sheet (and the steps, if made) | out of white | whip left |
-| E | 0:43 to 0:58 | 15 | reference | (the steps, if made) | out of blur | a dark coat |
-| F | 0:58 to 1:16 | 18 | reference | R2 Daniel sheet (and the steps, if made) | a dark coat | a brick corner |
-| G | 1:16 to 1:38 | 22 | reference | R2 Daniel sheet | a brick corner | a tree trunk |
-| H1 | 1:38 to 1:50 | 12 | first and last frame | S2 the gate, S2b the card | still S2 | still S2b |
-| H2 | 1:50 to 1:57 | 7 | first frame | S2b the card (and R3 the box, if the tool takes both) | still S2b | his coat |
-| I | 1:57 to 2:12 | 15 | reference | R2 Daniel sheet, R3 the box | his coat | the gatepost |
-| J | 2:12 to 2:25 | 13 | first and last frame | S3 the house, S4 the window | still S3 | still S4 |
-| K | 2:25 to 2:37 | 12 | first and last frame | S4 the window, S5 four rings | still S4 | still S5 |
-| L | 2:37 to 2:48 | 11 | first and last frame | S5 four rings, S6 five rings | still S5 | still S6, then black |
+| A | 0:02 to 0:12 | 10 | reference | C01 Detective sheet, E01 corridor | his face | whip right |
+| B | 0:12 to 0:18 | 6 | first frame | S1 evidence table (waits for the author's word) | still S1 | whip left |
+| C | 0:18 to 0:26 | 8 | reference | C01 Detective sheet, E01 corridor | out of blur | white |
+| D | 0:26 to 0:43 | 17 | reference | C01 Detective sheet, E03 steps | out of white | whip left |
+| E | 0:43 to 0:58 | 15 | reference | C03 Mother sheet, C04 Father sheet, E03 steps | out of blur | a dark coat |
+| F | 0:58 to 1:16 | 18 | reference | C02 Daniel sheet, C02 left hand, E03 steps | a dark coat | a brick corner |
+| G | 1:16 to 1:38 | 22 | reference | C02 Daniel sheet, E04 street | a brick corner | a tree trunk |
+| H | 1:38 to 1:57 | 19 | reference | C02 Daniel sheet, C02 left hand, P01 red box, E05 house | a tree trunk | his coat |
+| I | 1:57 to 2:12 | 15 | reference | C02 Daniel sheet, C02 left hand, P01 red box, E04 street | his coat | the gatepost |
+| J | 2:12 to 2:25 | 13 | reference | E05 house, E06 room, C05 Girl sheet, C06 Anna sheet | the gatepost | the house wall |
+| K | 2:25 to 2:37 | 12 | reference | E05 house, P05 shopping, P06 phone, S5 four rings (the picture it ends on) | the house wall | the four rings, held still |
+| L | 2:37 to 2:48 | 11 | first and last frame | S5 four rings, S6 five rings (laid-in copy) | still S5 | still S6, then black |
+
+On 30 November the author asked "Did I ask for stills": they had not. So every clip but two runs from the character sheets, props and places, as the author's method is. H1 and H2 became one clip, H, because their join was a held still. L alone opens and ends on stills, the two ring pictures the author approved ("This is okay"); B opens on the evidence table only if the author says so.
 
 The film opens on 2 seconds of black and ends on 7 seconds of black and the title.
 
-## The ten images
+## The stills
 
-| Image | Used by | What must be exact |
+| Image | Used by | State |
 | --- | --- | --- |
-| R1 Detective sheet | A, C, D, and the television in S4 | One face in every view |
-| R2 Daniel sheet | F, G, I, and S2, S2b | One face; the coat, scarf and bags; the hammered ring |
-| R3 Box reference | H2, I, and S1, S2, S2b, S5 | The red, the ribbon, the white card |
-| S1 Evidence table | First frame of B | Four boxes; I, II, III, IV from left to right |
-| S2 The gate | First frame of H1 | One box on the gatepost; his shoulder at the left |
-| S2b The card | Last frame of H1, first frame of H2 | His hand, the hammered ring, the V |
-| S3 The house | First frame of J | The gatepost, the snowman, the window |
-| S4 The window | Last frame of J, first frame of K | The television, the girl's back |
-| S5 Four rings | Last frame of K, first frame of L | Exactly four plain rings and one empty slot; two lights |
-| S6 Five rings | Last frame of L | S5 with the hammered ring added and nothing else changed |
+| S5 Four rings | Last picture of K, first frame of L | Approved by the author: "This is okay" |
+| S6 Five rings | Last frame of L | Approved by the author: "This is okay". L uses the laid-in copy, where only the fifth ring differs from S5 |
+| S1 Evidence table | First frame of B | Made; waits for the author's word |
+| S2 The gate | none | Came back wrong; stopped |
+| S4 The window | none | Stopped |
+| S2b The card, S3 The house | none | Never made |
 
-S6 is made by editing S5, so that only the fifth ring differs. S4 is made after R1, and S2b and S3 after S2, with the earlier image attached.
+Every reference (people, props, crowds, places) is listed in `design/REFERENCES.md`.

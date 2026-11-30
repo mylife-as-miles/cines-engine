@@ -75,7 +75,7 @@ Ease: a man walking home down the safest street in the world. Under it, the unea
 - One far bell at about 1:18 and again at about 1:34.
 - Anna, on the phone at his ear: "She won't sleep. She's singing the whole song to the tree." at 1:21; "She's on three. Listen." at 1:27.
 - The child comes in at 1:29, tiny, through his phone: "...three French hens, two turtle doves, and a partridge in a pear tree." to 1:36.
-- The join into H1 is a dark shape (the tree trunk): cut where both sides are darkest; H1 starts sharp on its still, so overlap four frames.
+- The join into H is a dark shape (the tree trunk): cut where both sides are darkest; H begins inside the same trunk, so overlap four frames if one side never goes fully dark.
 
 ## Takes
 

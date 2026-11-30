@@ -58,6 +58,8 @@ Five images (E02 is S1), 10 credits at 2K.
 
 ## 5. Shot stills (the frames clips start and end on; 21:9, 4K, because the 4K finals are rendered from them)
 
+**Stopped on 30 November.** The author, on seeing them: "Did I ask for stills". They had not: this section was the generation pack's plan, carried over by me. Only the two ring pictures are in use (S5 and S6, of which the author said "This is okay"); S1 waits for the author's word; S2 and S4 are not used; S2b and S3 were never made. The clips now run from sections 1 to 4. The table below is kept as the record of what was planned; the state of each still is in `design/BIBLE.md`, "The stills".
+
 | Code | Frame | Used as | Made from |
 | --- | --- | --- | --- |
 | S1 | The evidence table: four boxes, I II III IV | first frame of B | P01 |

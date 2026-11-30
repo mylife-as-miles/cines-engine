@@ -2,7 +2,7 @@
 
 Film time 2:37 to 2:48 · 11 seconds. Do not shorten it.
 Mode: first and last frame.
-Attach, in this order: S5 four rings (@Image 1, first frame) · S6 five rings (@Image 2, last frame).
+Attach, in this order: 1. `refs/S5_four-rings.jpg` as the first frame. 2. `refs/S6_five-rings_laid-in.jpg` as the last frame (the five-rings picture with only the fifth ring changed; `refs/S6_five-rings.jpg` is the same picture as the image model returned it).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 11 s · sound on.
 
 ```text
@@ -19,7 +19,7 @@ Character identity — THE GLOVE: one hand in a plain black leather glove, a dar
 Wardrobe override — none.
 Location / environment continuity — the snow of the pavement at Daniel's gate, exactly as in @Image 1: fresh snow filling the frame round the box. The lamp and the phone are out of the frame.
 Light — two lights and no others: the gold street lamp from straight above, and a cool blue-white glow from a phone's screen lying just out of frame at the left. Both stay exactly as in @Image 1 from the first frame to the last.
-Props and temporal state — THE RED BOX exactly as in @Image 1, lying open in the snow, its lid with the flat gold ribbon bow in the snow beside it: small square gift box in matte deep red, lift-off lid, flat gold ribbon bow on the lid, a white card with one black hand-inked Roman numeral, V; 12 cm across, with a black velvet insert of five ring slots. THE RINGS: four plain gold wedding bands, each a different width, old and worn smooth, standing in the first four slots; the fifth slot empty at the first frame. The fifth ring, brought by the glove, is broad and hammered, its surface dimpled, catching both lights; it is warmer than the snow. At the end: exactly five rings, as in @Image 2, and nothing else changed.
+Props and temporal state — THE RED BOX exactly as in @Image 1, lying open in the snow: a shallow box in matte deep red, its long side across the frame, with a black velvet insert of five ring slots in one row. Its lid, matte deep red with a flat gold ribbon and bow, lies in the snow at the upper right and runs out of the frame. No card is in the frame. THE RINGS: four plain gold wedding bands, each a different width, old and worn smooth, standing in the first four slots; the fifth slot empty at the first frame. The fifth ring, brought by the glove, is broad and hammered, its surface dimpled, catching both lights; it is warmer than the snow. At the end: exactly five rings, as in @Image 2, and nothing else changed.
 
 ## MOVIE COLOR
 Deep red, black velvet, old gold, white snow; warm gold light from above and a cool blue-white glow from the left. The box is the only red. The glove is black, matte, with one soft gold highlight from the lamp. Low key; the snow holds its detail; the gold of the rings is the brightest thing. Fine grain over everything.
@@ -33,13 +33,13 @@ Nobody speaks in this clip.
 Deep snow quiet. The faint creak of a leather glove. One small click as the ring seats in its slot. Then nothing but snow falling. A child's voice is laid in the edit over the last three seconds. No music.
 
 ## FIRST-FRAME ANCHOR
-The first frame is @Image 1 exactly: straight down, close, on the small red gift box lying open in fresh snow; black velvet, five ring slots in one row across the centre of the frame, four plain worn gold wedding bands standing in the first four, the fifth slot empty; warm gold light from above, a cool blue-white glow from the left; a few snowflakes on the velvet and the rings. The last frame is @Image 2 exactly: the same picture, with the broad hammered ring standing in the fifth slot.
+The first frame is @Image 1 exactly: straight down, close, on the small red gift box lying open in fresh snow; black velvet, five ring slots in one row across the centre of the frame, four plain worn gold wedding bands standing in the first four, the fifth slot empty; warm gold light from above, a cool blue-white glow from the left; a few snowflakes on the velvet and the rings; the lid at the upper right. The last frame is @Image 2 exactly: the same picture, with the broad hammered ring standing in the fifth slot and one bead of clear water on it.
 
 ## SHOT-BY-SHOT BREAKDOWN
 ### SHOT 1
 [TIME] 0.0–11.0 s
 [CAM] macro, straight down, locked. No movement of any kind: no drift, no push, no shake, no change of focus. The framing of @Image 1 is the framing of every frame.
-[BLOCK] Composition: straight down, centred. The open box in the middle of the frame, the row of five slots running left to right across its centre; its lid in the snow beside it; snow to every edge. The gloved hand enters from the top edge of the frame, above the empty slot, and leaves by the same edge.
+[BLOCK] Composition: straight down, centred. The open box in the middle of the frame, the row of five slots running left to right across its centre; its lid in the snow beside it; snow to every edge. The gloved hand enters from the top edge of the frame, above the empty slot and to the left of the lid, and leaves by the same edge.
 [ACT] 0–4 s: a hand in a plain black leather glove comes down into the frame from the top, unhurried, holding a broad hammered gold ring between thumb and forefinger. It sets the ring upright into the empty fifth slot and presses it down once with one fingertip until it seats. Then the hand withdraws the way it came, without haste, and is completely out of the frame by 4 s. 4–11 s: only the five rings. Light snow goes on falling. Flakes land on all of them: on the four worn rings and on the velvet each flake settles and stays white; on the fifth, hammered ring every flake melts at once into a small bead of water. Nothing else moves.
 [DIALOGUE] / V.O. (no dialogue)
 [SFX] the faint creak of leather at about 1 s; one small click as the ring seats at about 2.5 s; then deep snow quiet to the end.

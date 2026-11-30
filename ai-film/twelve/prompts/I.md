@@ -2,13 +2,13 @@
 
 Film time 1:57 to 2:12 · 15 seconds.
 Mode: reference.
-Attach, in this order: R2 Daniel sheet (@Image 1) · R3 the box (@Image 2).
+Attach, in this order: 1. `refs/C02_daniel_sheet.jpg` (Daniel). 2. `refs/C02_daniel_left-hand.jpg` (his left hand and ring). 3. `refs/P01_red-box.jpg` (the red box). 4. `refs/E04_the-street.jpg` (the street behind him).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 15 s · sound on.
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP I · DANIEL'S GATE · THE FIFTH DAY: HIS FACE
-References: @Image 1 — character sheet: DANIEL · @Image 2 — prop reference: THE RED BOX
+References: @Image 1 — character sheet: DANIEL · @Image 2 — his left hand and the ring on it · @Image 3 — prop reference: THE RED BOX · @Image 4 — the place behind him: the residential street at night in light snow
 Reference mode · 15 s · 1 shot · 2.35:1 · photoreal live action · spoken English: one speaker, one phrase said a single time · no music
 
 ## SCENE INTENT
@@ -17,9 +17,9 @@ The camera comes round Daniel's shoulder to his face, for the first time since h
 ## GLOBAL LOCKS
 Character identity — DANIEL exactly as @Image 1: man of forty, kind open face, short dark hair, light stubble, charcoal wool coat, grey-blue knitted scarf, no hat, no gloves, a broad hammered gold wedding band on his left hand; two brown paper shopping bags on his right arm, a roll of blue-and-silver wrapping paper sticking out of one. From the sheet take the man, his face, his hair and his clothes only: its grey backdrop is not in the picture.
 Wardrobe override — none: exactly as his sheet. Snow on his shoulders and in his hair. The phone is at his right ear, in his right hand; the bags hang from his right arm.
-Location / environment continuity — the HOUSE: low iron gate between brick gateposts under a gold street lamp, small front garden, a snowman with coal eyes and a blue scarf facing the street, one large lit window with a tree in gold lights, a wreath on the door. He stands on the pavement at his gate, facing the house. The camera comes round to his front: behind him is the street he came down, dark and empty, its gold windows and string lights small in the distance. The gate and the lit window are behind the camera, a little to its right.
+Location / environment continuity — the HOUSE: low iron gate between brick gateposts under a gold street lamp, small front garden, a snowman with coal eyes and a blue scarf facing the street, one large lit window with a tree in gold lights, a wreath on the door. He stands on the pavement at his gate, facing the house. The camera comes round to his front: behind him is the street he came down, dark and empty, its gold windows and string lights small in the distance: the street of @Image 4; take the place and its light from it, not its framing. The gate and the lit window are behind the camera, a little to its right. His left hand and the broad hammered gold band on it are those of @Image 2.
 Light — one gold street lamp above the nearer gatepost: a warm pool from straight above on the gatepost, the red box and the hands at it; his shoulder and the back of his head a dark shape against it. Beyond, the garden's snow in blue shade and the one large window gold, with a blue-white flicker inside from a television. On his face: the lamp from straight above, warm on his brow and cheekbones, his eyes in soft shade; the gold of the window, weak, on the cheek he turns to it; the side toward the street in blue shade.
-Props and temporal state — THE RED BOX exactly as @Image 2: small square gift box in matte deep red, lift-off lid, flat gold ribbon bow on the lid, a white card with one black hand-inked Roman numeral, V; 12 cm across, with a black velvet insert of five ring slots. It is closed, in his bare left hand, held at the height of his chest, the white card with its single black V toward him. It is not opened in this clip.
+Props and temporal state — THE RED BOX exactly as @Image 3 (its grey backdrop is not in the picture): small square gift box in matte deep red, lift-off lid, flat gold ribbon bow on the lid, a white card with one black hand-inked Roman numeral, V; 12 cm across, with a black velvet insert of five ring slots. It is closed, in his bare left hand, held at the height of his chest, the white card with its single black V toward him. It is not opened in this clip.
 
 ## MOVIE COLOR
 The box is the only red in the frame. Low key: his face a little under a normal exposure and fully readable; the street behind him deep blue, never black and never grey. Fine grain.

@@ -2,7 +2,7 @@
 
 Film time 0:12 to 0:18 · 6 seconds.
 Mode: first frame.
-Attach, in this order: 1. S1 Evidence table, as the first frame.
+Attach, in this order: 1. `refs/S1_evidence-table.jpg` as the first frame. (This still was made on the author's "Go, all sixteen". The author did not ask for stills in their own words, so this clip waits for their word on that picture.)
 Video Studio: Seedance 2.5 · Draft · 21:9 · 6 s · sound on.
 
 ```text
@@ -19,7 +19,7 @@ Character identity — no person is in this clip.
 Wardrobe override — none.
 Location / environment continuity — exactly as @Image 1: a small windowless police evidence room at night, seen from the corridor through its open doorway; the dark edges of the door frame stand at the two sides of the frame; a steel table under one hanging lamp. The corridor is behind the camera.
 Light — one hanging lamp over a steel table: a warm pool on the four red boxes; everything round the table in shadow; a cold green-white spill from the corridor at the doorway.
-Props and temporal state — exactly as @Image 1 and unchanged from the first frame to the last: four identical small square gift boxes in matte deep red, 20 cm across, in a row on the steel, their lift-off lids lying beside them with flat gold ribbon bows; propped against the front of each box a white card with one black hand-inked Roman numeral, from left to right I, II, III, IV; one grey feather on the steel in front of them. The boxes are open and empty.
+Props and temporal state — exactly as @Image 1 and unchanged from the first frame to the last: four identical square gift boxes in matte deep red, in a row on the steel, their lids off and lying on the steel behind them with flat gold ribbon across them; propped against the front of each box a white card with one black hand-inked Roman numeral, from left to right I, II, III, IV; one grey feather on the steel in front of them. The boxes are open and empty.
 
 ## MOVIE COLOR
 The only red in the film is here: four matte deep reds in a warm pool of lamplight, gold ribbon, white cards, grey steel, deep shadow; a cold green-white edge at the doorway. Low key: the four cards are the brightest things in the frame and hold their detail; the shadow is deep and not empty. Fine grain.
@@ -72,7 +72,7 @@ A cold count: four have been sent already, something small is still calling in t
 
 If the birds are not clear in the clip, lay them in: they are the only sign of what the first four boxes held. A to B and B to C are whips: cut inside the blur. B starts sharp on its still, so lay two or three frames of blur over its head.
 
-Before sending: read the prompt's description of the first frame against S1 as it came back, and change the words to match the still (where the feather lies, how the lids sit).
+Read against S1 as it came back (30 November): the lids lie behind the boxes, the feather on the steel in front of the second and third; the words above now say so.
 
 ## Takes
 

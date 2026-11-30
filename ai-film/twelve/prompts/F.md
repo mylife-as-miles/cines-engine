@@ -74,7 +74,7 @@ Warmth with a cold thread through it: he is kind, he is going home to someone wh
 
 The Detective on a loudspeaker behind us: "Please." at 1:09 (11 s of the clip), under Daniel's last words. Then "Listen to me. If a present comes to your door tonight" from 1:10, cut off at the wall at 1:15. Duck the crowd and his footsteps under it so that "present" is heard. E to F and F to G are dark shapes: cut where both sides are darkest.
 
-Daniel speaks in F, G, H1, H2 and I: five generations have to sound like one man. If Video Studio takes an audio reference, give G, H1, H2 and I his voice from this clip.
+Daniel speaks in F, G, H and I: four generations have to sound like one man. If Video Studio takes an audio reference, give G, H and I his voice from this clip.
 
 ## Takes
 
