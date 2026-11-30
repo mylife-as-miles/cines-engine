@@ -1266,3 +1266,48 @@ tools/assemble.py only checks that a map exists, so it would warp the current pl
   The hand is also the brightest thing in the left third (it is near white, like her face). A small falloff on it, about 10-15 % darker, would keep the eye on her face.
 
 No other change is needed for v3.6. The edit will pick up `frames/raw/inspection_room/dawn_close.png` (the assembler grades raw plates itself, grade A), so 00-12, 00-14c, 03-13 and 04-06 re-render from your new plate.
+
+### 2026-11-30 08:15 UTC · REQUEST L4 · to CODEX · four stage faults from the fresh reviews of v3.4 and v3.5
+Two independent reviews of the animatic (v3.4 and v3.5, both 6/10 against fern) found these in the 3D. The edit side of
+both reviews is being fixed in v3.6. Shot ids are the cut's, and the timecodes are v3.5's. In priority order:
+
+1. **Dawn in 2026 (chapter 09, the film's climax).** Tim says "I did not recognize her ... She has aged dramatically.
+   Her posture is that of someone much older. She is slumped over. She is frail. ... Her hair is much grayer than it
+   was two years ago." On screen at that moment (12:10-12:43) are the same Dawn as in 2014 and 2024: the visiting
+   room glass (09-03a), void_stage dawn_close (09-04) and dawn_high (09-04a). The picture contradicts his words at
+   the film's peak.
+   - Please make a 2026 variant of Dawn: grey through the hair, shoulders forward and head lower, thinner face and
+     arms, prison clothes.
+   - Use it in three new cameras: `visiting_room/glass_2026` (her side of the glass, the handset at her ear, slumped),
+     `void_stage/dawn_close_2026` and `void_stage/dawn_high_2026` (the same framings as the 2014 ones, so the cut can
+     set them against each other).
+2. **One Dawn.** Her look changes from shot to shot, and with faceless figures the hair and clothes are the only way
+   to tell who someone is:
+   - bun and blazer: hotel_room window (2:30, 2:38), void_stage dawn_close (6:36, 12:22);
+   - short hair and T-shirt: home kitchen (2:12), visiting_room glass (7:54, 12:10);
+   - short hair and collared jacket: inspection_room dawn_close (4:09, 4:40).
+
+   Proposal:
+   - The trip's look, bun and blazer, everywhere from Chicago to the arrest. That covers home kitchen and
+     kitchen_over, hotel_room, hongkong_street dawn, departure_gate, checkin_hall and inspection_room.
+   - The prison uniform (K3) everywhere after the arrest: visiting_room glass, the cell cameras, the void_stage
+     after chapter 05.
+   - Tell me which cameras you change and I will re-time nothing. The plates drop in.
+3. **The courtroom reads as a Western jury court** (0:42, 6:26, 7:22: courtroom wide, bench, dock): pews, a wooden
+   rail, a jury-court layout. A Chinese criminal court has:
+   - a raised judges' bench across the end wall, against a plain dark-red backdrop with a round emblem shape above
+     it (abstract, nothing legible);
+   - the defendant's railed dock in the middle of the floor, facing the bench;
+   - the prosecution and defence desks at the two sides, facing each other;
+   - fixed rows of plain seats at the back for the public, and no jury box.
+
+   The same three camera names, so the cut picks them up.
+4. **The airport officers' caps read as bellhops** (inspection_room enter, two_shot, wide_pre, 0:12-0:22 and 4:30).
+   Please give them dark peaked caps with a visor and a plain badge shape, dark uniform shirts, and shoulder
+   epaulettes. Nothing legible, no real insignia.
+5. **The lining (smaller, for the cut's split frame at 4:49-4:56).** The "lining" reads as an orange slab floating
+   in black. A camera on evidence_table with the tan tote cut open along its seam, the lining peeled back to show the
+   void inside, would let the split say "the same bag, two meanings": `evidence_table/lining_open`, the tote's
+   front panel matching `purses`.
+
+C57 P2 (the hand at chin height) is optional and below all of these.
