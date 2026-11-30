@@ -52,7 +52,7 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | 00-12 | 0:17.91 | 1.04 s | 3d | `inspection_room` `dawn_close`, drift at 5.5 %/s | card 00.T1 | 00.T1 “She was asked if the luggage belonged to her, to which she r…” |
 | 00-13 | 0:18.95 | 1.75 s | text | graphics `yes` from 0.00 s (YES lands at 0 s; the second YES on a tighter frame at 3.0 s) |  | 00.T1 “She was asked if the luggage belonged to her, to which she r…” |
 | 00-14 | 0:20.70 | 1.71 s | 3d | `inspection_room` `two_shot_pre`, pan left at 5.5 %/s, framed 1.50x | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
-| 00-14b | 0:22.41 | 1.54 s | 3d | `inspection_room` `handbags_touch`, drift at 5.5 %/s | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
+| 00-14b | 0:22.41 | 1.54 s | 3d | `inspection_room` `handbags_touch`, drift at 2.5 %/s | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
 | 00-14c | 0:23.95 | 1.42 s | 3d | `inspection_room` `dawn_close`, drift at 5.5 %/s, framed 1.45x | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
 | 00-15 | 0:25.37 | 1.00 s | text | graphics `yes` from 3.00 s (YES lands at 0 s; the second YES on a tighter frame at 3.0 s) |  | 00.T2 “She stated that she was asked multiple times, and each time …” |
 | 00-16 | 0:26.37 | 1.38 s | 3d | `inspection_room` `handbags`, truck right at 5.5 %/s | card 00.T2 | 00.T2 “She stated that she was asked multiple times, and each time …” |
@@ -135,7 +135,7 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | 03-11 | 4:04.37 | 4.54 s | doc | graphics `doc_fee` from 0.00 s (S1 p. 1, the excess-weight fee line lit) |  | 03.05 “"...she even paid a small excess weight fee," he wrote.” |
 | 03-12 | 4:08.91 | 0.79 s | doc | graphics `scale` from 2.00 s (the scale display: the bar fills, OVERWEIGHT from 1.25 s) |  | 03.06 “The fee. The yes. The bags she packed. Every one of those de…” |
 | 03-13 | 4:09.70 | 0.88 s | 3d | `inspection_room` `dawn_close`, drift at 5.5 %/s |  | 03.06 “The fee. The yes. The bags she packed. Every one of those de…” |
-| 03-14 | 4:10.58 | 0.96 s | 3d | `hotel_room` `pack`, drift at 5.5 %/s, framed 1.40x |  | 03.06 “The fee. The yes. The bags she packed. Every one of those de…” |
+| 03-14 | 4:10.58 | 0.96 s | 3d | `hotel_room` `pack`, drift at 5.5 %/s, framed 1.60x |  | 03.06 “The fee. The yes. The bags she packed. Every one of those de…” |
 | 03-15 | 4:11.54 | 3.17 s | doc | `s1_p1-1.png` on the screen of `tim_desk/monitor` |  | 03.06 “The fee. The yes. The bags she packed. Every one of those de…” |
 | 03-16 | 4:14.70 | 2.12 s | 3d | graphics `trace` from 0.00 s (the red trace along the tote's seam, drawn over 1.8 s) |  | 03.07 “Whatever was sewn into those linings was now checked in her …” |
 | 03-17 | 4:16.83 | 2.04 s | 3d | graphics `cutaway` from 0.00 s (the section opens 1.3-2.1 s, closes 3.6-4.05 s) |  | 03.07 “Whatever was sewn into those linings was now checked in her …” |

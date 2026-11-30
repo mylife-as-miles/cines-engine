@@ -1249,14 +1249,14 @@
     "camera": "handbags_touch",
     "zoom": [
      1.1,
-     1.27511
+     1.1764
     ],
     "centre": [
-     0.5,
-     0.5
+     0.545,
+     0.47
     ],
     "frames": 37,
-    "push": "drift at 5.5 % of the frame a second (eased)",
+    "push": "drift at 2.5 % of the frame a second (eased)",
     "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
     "ease": true,
     "drift": {
@@ -1264,7 +1264,7 @@
      "seed": 49167
     },
     "move": "drift",
-    "speed": 5.5,
+    "speed": 2.5,
     "type": [],
     "cards": [
      {
@@ -9512,12 +9512,12 @@
     "stage": "hotel_room",
     "camera": "pack",
     "zoom": [
-     1.4,
-     1.53464
+     1.6,
+     1.75388
     ],
     "centre": [
-     0.45,
-     0.5
+     0.6,
+     0.685
     ],
     "frames": 23,
     "push": "drift at 5.5 % of the frame a second (eased)",

@@ -190,7 +190,12 @@ S["03-14"].update(c=[0.6, 0.685], z=1.6)
 
 # --- 8. sound
 cut["sound"]["v35"].update({"card_boost_db": 14.0, "loop_xfade": 1.0, "silence_keep_room": True, "bed_haas_ms": 12,
-                            "end_fade": 2.5, "tp_max": -2.0})
+                            "end_fade": 2.5, "tp_max": -2.0,
+                            # measured on the first v3.6 build: a de-esser on the archive clips (the Reuters clip's "s"
+                            # sounds sent the AAC copy to +2 dBTP), and cards 05, 07 and 08 lifted to the others' level
+                            # (they measured -22 to -27 LUFS short-term against -17 to -21)
+                            "real_deess": "i=0.6:m=0.5:f=0.5",
+                            "card_boost_extra": {"05.h00": 3.0, "07.h00": 4.5, "08.h00": 3.0}})
 
 # anchors that still point at renamed or removed lines
 gone = {"00.05", "09.12"}

@@ -219,7 +219,10 @@ def main():
     # 2. real voices, each to -18 LUFS
     for v in edl["voice"]:
         if v.get("timing") == "real":
-            x = edges(ff_read(os.path.join(ROOT, v["file"]), v["in"] - 0.03, v["out"] - v["in"] + 0.09, af="highpass=f=80"))
+            # v3.6: a de-esser on the archive clips (sound.v35.real_deess): raised to dialogue level, their "s" sounds came
+            # within 4 dB of the speech peaks, and the AAC copy overshot them to +2 dBTP (Reuters, 11:17)
+            de = ",deesser=" + V35["real_deess"] if V35.get("real_deess") else ""
+            x = edges(ff_read(os.path.join(ROOT, v["file"]), v["in"] - 0.03, v["out"] - v["in"] + 0.09, af="highpass=f=80" + de))
             xi, _, _ = measure(x)
             x *= db2(-18.0 - xi)
             put(voice_r, x, v["start"] - 0.03)
@@ -361,10 +364,11 @@ def main():
             beds[lo:hi] *= 0.5 + 0.5 * g
         rep["placements"].append({"silence": v["id"], "kind": sil, "from": round(v["start"], 3), "to": round(v["end"], 3)})
     if V35.get("card_boost_db"):            # v3.5: the score carries each chapter card instead of sitting at its bed level
-        k = db2(V35["card_boost_db"]) - 1.0
+        extra = V35.get("card_boost_extra", {})  # v3.6: dB more on the cards whose cue sits lower, so every card carries alike
         for v in edl["voice"]:
             if not re.match(r"^\d\d\.h00$", v["id"]):
                 continue
+            k = db2(V35["card_boost_db"] + extra.get(v["id"], 0.0)) - 1.0
             a_, b_ = int(v["start"] * SR), min(N, int(v["end"] * SR))
             r = int(0.5 * SR)
             lo, hi = max(0, a_ - r), min(N, b_ + r)
@@ -373,7 +377,7 @@ def main():
             g[:a_ - lo] = np.linspace(0, 1, a_ - lo)
             g[b_ - lo:] = np.linspace(1, 0, hi - b_)
             score[lo:hi] *= (1.0 + k * g)[:, None]
-            rep["placements"].append({"card_boost": v["id"], "db": V35["card_boost_db"]})
+            rep["placements"].append({"card_boost": v["id"], "db": V35["card_boost_db"] + extra.get(v["id"], 0.0)})
 
     # 7. sum, master (in place, the stems freed as they are summed: the machine is shared)
     if a.stems:                              # the narration alone, and everything else (pre-master, gained below)

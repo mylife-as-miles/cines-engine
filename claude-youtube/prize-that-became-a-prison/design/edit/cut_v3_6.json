@@ -815,9 +815,13 @@
      "card": true,
      "plate": "inspection_room/handbags_touch",
      "move": "drift",
-     "speed": 5.5,
+     "speed": 2.5,
      "pace": "fast",
-     "parallax": false
+     "parallax": false,
+     "c": [
+      0.545,
+      0.47
+     ]
     },
     {
      "id": "00-14c",
@@ -2239,10 +2243,10 @@
      "at": "03.06@0.3",
      "plate": "hotel_room/pack",
      "c": [
-      0.45,
-      0.5
+      0.6,
+      0.685
      ],
-     "z": 1.4,
+     "z": 1.6,
      "move": "drift",
      "speed": 5.5,
      "pace": "fast",
@@ -5967,7 +5971,13 @@
    "silence_keep_room": true,
    "bed_haas_ms": 12,
    "end_fade": 2.5,
-   "tp_max": -2.0
+   "tp_max": -2.0,
+   "real_deess": "i=0.6:m=0.5:f=0.5",
+   "card_boost_extra": {
+    "05.h00": 3.0,
+    "07.h00": 4.5,
+    "08.h00": 3.0
+   }
   }
  },
  "changes": [
