@@ -1,0 +1,179 @@
+# MY NAME IS OREN — ENVIRONMENT REFERENCE PROMPT
+
+## Q13, THE WIDE TWO-SHOT ON THE LOW WALL, REDRAWN IN THE FILM'S ILLUSTRATED STYLE (one frame)
+
+Draw @Image 1 again as one frame of the illustrated version of this film: the same moment, the same two people in the same poses and places, the same framing, drawn in the illustrated style of @Image 2 to @Image 8.
+
+This is a FILM PRODUCTION FRAME, not concept art, not a poster.
+
+The frame must stay exactly the frame of @Image 1: same composition, same poses, same objects in the same places. Only the way it is drawn and lit changes.
+
+---
+
+# REFERENCE IMAGES
+
+@Image 1 — the frame of this film to redraw: a wide shot, square-on from across the pavement. Oren (navy collarless shirt, grey trousers, grey felt slippers) and Helena (olive cropped field jacket, dark trousers, black boots) sit side by side on the low red-brick wall under the laundrette's big window. He sits on the left, upright, looking down; she sits on his left, turned toward him, looking at him, her hands clasped in her lap. A brown paper carrier bag stands on the pavement between his feet. It is the single source of truth for the composition, the poses, where everyone and everything is, and the moment. Do not copy its flat grey light or its photographic finish.
+
+@Image 2 — Oren's character sheet, illustrated: the source of truth for how he is drawn: his face, hair, build, navy shirt with the small blank grey badge, grey trousers, and the fine seam below his right ear.
+
+@Image 3 — Helena's character sheet, illustrated: the source of truth for how she is drawn: her face, hair pulled back in a short ponytail, olive cropped field jacket with its elbow patch, grey roll-neck, dark trousers.
+
+@Image 4 — the laundrette, illustrated, in the film's chosen look: use it for how the laundrette window, the dryers, the dark green woodwork, the red brick, the pavement, the light and the colour are drawn.
+
+@Image 5 — the low wall beside the laundrette, illustrated, in the same look: use it for how the low wall, the pavement, the shade and the light are drawn.
+
+@Image 6 — the carrier bag prop sheet, illustrated: the bag's exact design: plain kraft paper, two twisted paper handles, the grease stain at the bottom right of the front.
+
+@Image 7 — Helena's boots prop sheet, illustrated: black lace-up boots, worn, the sole coming away at one toe.
+
+@Image 8 — Oren's slippers prop sheet, illustrated: grey felt slippers with a strap, one mended across the toe with blue tape.
+
+Take from @Image 2 to @Image 8 only what each is named for. Their grey backgrounds, layouts and multiple views are not part of the frame.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+the low red-brick wall under the laundrette's window, on a high street
+
+COUNTRY / REGION:
+a northern English town
+
+SETTING:
+outdoors, on the pavement in front of the laundrette
+
+TIME PERIOD:
+2041, which looks like today: ordinary clothes, ordinary street
+
+SOCIAL / ECONOMIC CHARACTER:
+a worn, lived-in high street; a laundrette with its machines inside
+
+OVERALL FEEL:
+two people sitting on a wall in the shade, the laundrette glowing warm behind them, a quiet moment between them
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Exactly as @Image 1. The laundrette's big window fills the upper two thirds of the frame from the left edge to about two thirds across, in a dark green painted frame, with rows of round-doored cream dryers inside. Under it, the low red-brick wall runs across the frame. To the right of the window, a tall dark green painted door or panel reaches the right edge. Oren sits on the wall left of centre; Helena sits close on his left, right of centre. The carrier bag stands on the pavement between his feet. The pavement runs across the lower third to the kerb at the bottom edge.
+
+---
+
+# ARCHITECTURE
+
+WALLS:
+the laundrette's shopfront: a large plate-glass window in a dark green painted frame; below it the low red-brick wall they sit on; at the right, the tall dark green painted door
+
+CEILING:
+not in frame
+
+FLOOR:
+damp paving slabs and the kerb
+
+WINDOWS:
+the laundrette window behind them: round cream dryer doors in rows, lit warm from inside; a few blank paper notices along its top edge
+
+DOORS:
+the tall dark green door at the right
+
+TRIM / MOULDING:
+the green window frame and its mullions
+
+FIXTURES:
+none added
+
+---
+
+# MATERIALS + TEXTURE
+
+Brick laid in with broken painted strokes; the green paint worn at the edges; the glass with a faint reflection; damp paving with a soft sheen. Oren's navy cotton shirt, Helena's worn olive canvas jacket, the kraft paper of the bag, the scuffed leather of her boots and the grey felt of his slippers, each drawn as in its sheet.
+
+---
+
+# PRODUCTION DESIGN
+
+PRIMARY OBJECTS:
+Oren and Helena on the wall; the carrier bag between his feet
+
+SECONDARY LIVED-IN DETAILS:
+the dryers behind the glass; the blank paper notices at the top of the window; a few fallen leaves on the paving
+
+---
+
+# COLOR IDENTITY
+
+DOMINANT:
+cool violet-blue shade over the shopfront, the wall, the two of them and the pavement
+
+SECONDARY:
+the warm cream-gold glow of the laundrette window behind them
+
+ACCENT:
+one long warm stripe of low sun lying across the pavement in the foreground, catching the corner of the carrier bag
+
+NEUTRALS:
+the deep navy of his shirt, the olive of her jacket, the red-brown brick, the dark green woodwork
+
+---
+
+# LIGHTING DESIGN
+
+Half past one on a late-autumn afternoon, as in @Image 4 and @Image 5. The low sun is behind the camera, hidden by the terrace across the road, so the shopfront, the wall and the two of them sit in its cool violet-blue shade. The laundrette window glows warm cream-gold behind them and lays a soft warm edge along their hair and shoulders. One shaft of sun through a gap across the road lays a single long warm stripe diagonally across the pavement in front of them, touching the bottom of the carrier bag. Their faces are lit softly by the shade and the window's glow.
+
+Maintain:
+
+- coloured shadows (violet and deep blue, never grey and never flat black)
+- the warm window behind them as the brightest area
+- believable light on the faces
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+Exactly the framing of @Image 1: a wide shot, square-on, at about their seated eye height, the camera on the far side of the pavement. 16:9.
+
+---
+
+# COMPOSITION
+
+Exactly as @Image 1: the window across the upper frame, the wall across the middle, the green door at the right, Oren left of centre looking down, Helena right of centre turned to him, the carrier bag between his feet, the pavement and kerb across the bottom.
+
+---
+
+# ATMOSPHERE
+
+A clear, cool late-autumn afternoon in the shade, the laundrette warm behind them; a little haze in the sun stripe.
+
+---
+
+# ILLUSTRATION LOCK
+
+Not a photograph: a hand-drawn digital illustration in the style of @Image 2 to @Image 8. Confident black ink linework on every contour, heavier on the figures and near objects. Surfaces built from flat painterly planes with hard-edged shadow shapes. Halftone dot screens inside the shadows. Faces drawn as in the character sheets, with the same features, proportions and skin. A clean image with no grain.
+
+---
+
+# CONTINUITY LOCK
+
+The frame must keep:
+
+- the composition, poses and places of @Image 1
+- Oren exactly as @Image 2: his face, hair, navy shirt with its blank badge, grey trousers, and the seam below his right ear
+- Helena exactly as @Image 3: her face, hair, olive jacket, roll-neck, dark trousers
+- the carrier bag exactly as @Image 6, between his feet
+- her boots exactly as @Image 7 and his slippers exactly as @Image 8
+- the laundrette, the wall and the light as @Image 4 and @Image 5
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- any text, lettering, numbers or logos on the notices, the badge, the window or the bag
+- grey reference backgrounds, sheet layouts, duplicated people or extra views from the reference sheets
+- a different pose, a different framing, or anyone added in front of them
+- photographic rendering, 3D render, anime, cartoon caricature
+- neon, glowing screens, sci-fi
+- film grain, scratches or ageing
+- distorted anatomy, extra fingers, merged legs
