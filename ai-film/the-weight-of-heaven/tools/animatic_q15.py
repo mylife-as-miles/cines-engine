@@ -24,7 +24,7 @@ FPS, CW, CH, PH, TOP = an.FPS, an.CW, an.CH, an.PH, an.TOP
 BOLD, REG, GOLD, PAPER, DIM = an.BOLD, an.REG, an.GOLD, an.PAPER, an.DIM
 WALL, WALL_LIT, RIM, DARK, WOOD, WOOD_LIT, IRON = (26, 27, 31), (58, 50, 44), (196, 146, 96), (13, 13, 16), (70, 56, 44), (176, 138, 98), (34, 34, 38)
 SHOTS = [('SHOT 1 · THE WHEEL · radial balance · take 1 as it came', 154 / 24, 'Five drive once against the wheel; it holds: Karst has the iron bar that locks it. Then Marl turns her head and looks at him.', None),
-         ('SHOT 2 · MARL · rule of thirds', 7.5, 'Marl at the wheel, her head turned back to him, the dusk on her face.', ((0.6, 2.9, 'MARL: "My seal is not on your truce."'), (3.9, 7.0, 'MARL: "All nine gates. All at once, before she fires."'))),
+         ('SHOT 2 · MARL · rule of thirds · take 1 as it came', 241 / 24, 'Marl at the wheel, her head turned to him, the dusk on her face.', ((1.35, 2.75, 'MARL: "My seal is not on your truce."'), (4.4, 5.25, 'MARL: "All nine gates."'), (6.35, 8.25, 'MARL: "All at once, before she fires."'))),
          ('SHOT 3 · KARST · rule of thirds, dark against an arch of light', 3.5, 'Karst at the bar, an arch of pale light behind him, his hands on the iron.', ((0.9, 2.4, 'KARST: "She has not fired."'),))]
 
 
@@ -96,9 +96,23 @@ def shot1(u):
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
+TAKE2 = None
+
+
 def shot2(u):
-    """Marl, chest up, on the right third, looking left into the empty two thirds, toward the pin and the dusk: the
-    low light on her face from the side her eyes go to; behind her the wheel's spokes and the dark wall"""
+    """Marl's line. Once her take exists it is shown as it came, every frame. Before that, the sketch below: Marl,
+    chest up, on the right third, looking left into the empty two thirds, toward the pin and the dusk: the low light
+    on her face from the side her eyes go to; behind her the wheel's spokes and the dark wall"""
+    global TAKE2
+    if TAKE2 is None and os.path.exists(P('out/takes/Q15B_t1.mp4')):
+        cap = cv2.VideoCapture(P('out/takes/Q15B_t1.mp4')); TAKE2 = []
+        while True:
+            ok, f = cap.read()
+            if not ok:
+                break
+            TAKE2.append(cv2.cvtColor(cv2.resize(f, (CW, PH), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2RGB))
+    if TAKE2:
+        return TAKE2[min(len(TAKE2) - 1, int(round(u * (len(TAKE2) - 1))))]
     c = np.zeros((PH, CW, 3), np.float32); wall(c, lit=-0.2)
     for k, (x0, y0, x1, y1) in enumerate(((1280, 40, 420, 544), (1280, 300, 760, 544), (980, -20, 1220, 544))):
         cv2.line(c, (x0, y0), (x1, y1), WOOD_LIT if k == 0 else WOOD, 46, cv2.LINE_AA)        # spokes, soft behind her
@@ -148,7 +162,7 @@ def main():
         for k in range(n):
             t = i / FPS; ts = k / FPS; pic = make(k / max(1, n - 1))
             c = Image.new('RGB', (CW, CH), (0, 0, 0)); c.paste(Image.fromarray(pic), (0, TOP)); d = ImageDraw.Draw(c)
-            d.text((24, 18), 'Q15 · THE WEIR · animatic (shot 1: the take; shots 2 and 3: sketches in flat shapes)', fill=DIM, font=f3); d.text((24, 44), name, fill=GOLD, font=f0)
+            d.text((24, 18), 'Q15 · THE WEIR · animatic (the takes as they came, with their own sound; a sketch where there is no take yet)', fill=DIM, font=f3); d.text((24, 44), name, fill=GOLD, font=f0)
             clock = f'{int(t // 60)}:{t % 60:04.1f} / 0:{total:.0f}'; d.text((CW - 24 - d.textlength(clock, font=f3), 18), clock, fill=DIM, font=f3)
             said = next((txt for a, b, txt in (lines or ()) if a <= ts < b), None)
             txt = said or what; col = PAPER if said else DIM; rows, row = [], ''
@@ -164,9 +178,22 @@ def main():
     enc.stdin.close(); assert enc.wait() == 0
     from stretch import tape
     import soundfile as sf
-    SR = 48000; raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', P('audio/score/THEME_demo1.mp3'), '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    th = tape(np.frombuffer(raw, np.float32).reshape(-1, 2), -1.0); a0 = int(118.0 * SR); L = int(total * SR); m = th[a0:a0 + L] * 10 ** (-16 / 20)
-    k = int(1.5 * SR); m[:k] *= np.linspace(0, 1, k)[:, None]; m[-k:] *= np.linspace(1, 0, k)[:, None]
+    SR = 48000; L = int(total * SR); m = np.zeros((L, 2), np.float32)
+
+    def sound(path):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    takes = [(P('out/takes/Q15A_t1.mp4'), 12 * np.log2(24 / 25)), (P('out/takes/Q15B_t1.mp4'), None), (P('out/takes/Q15C_t1.mp4'), None)]
+    at = 0.0; own = False
+    for (name, secs, what, lines), (path, semis) in zip(SHOTS, takes):
+        if os.path.exists(path):                                              # the take's own sound, under its own picture
+            x = sound(path); x = tape(x, semis) if semis else x; n = min(len(x), int(secs * SR)); k = int(0.02 * SR)
+            x = x[:n].copy(); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]
+            a = int(at * SR); m[a:a + n] += x[:max(0, min(n, L - a))]; own = True
+        at += secs
+    if not own:                                                               # no take yet: the string theme, low, as a stand-in
+        th = tape(sound(P('audio/score/THEME_demo1.mp3')), -1.0); a0 = int(118.0 * SR); m = th[a0:a0 + L] * 10 ** (-16 / 20)
+        k = int(1.5 * SR); m[:k] *= np.linspace(0, 1, k)[:, None]; m[-k:] *= np.linspace(1, 0, k)[:, None]
     sf.write(wav, m, SR, subtype='PCM_16')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], check=True)
     os.remove(vid); os.remove(wav)

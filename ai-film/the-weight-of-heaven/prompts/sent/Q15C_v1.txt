@@ -1,0 +1,59 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q15C · THE FOOT OF THE GREAT WALL, DUSK · KARST AT THE IRON BAR
+References: @Image 1 — character sheet: KARST · @Image 2 — what stands behind him: a tall arch through the wall of black stone, full of pale light, and the black wall beside it, in this dusk
+Reference mode · 4 s · 1 shot · 2.35:1 · photoreal live action · spoken English: one speaker, one phrase said a single time · no music
+
+## SCENE INTENT
+Dusk, at the foot of an immense wall of black stone. Karst, an old engineer, stands at a great wooden wheel and holds the iron bar that locks it. A woman a few steps to his right, braced against the wheel, has just spoken to him, hard. He answers her quietly, and goes on holding. It plays close and still: one face.
+
+## GLOBAL LOCKS
+Character identity — KARST exactly as @Image 1: a man of fifty-six, grey in his dark cropped hair and short beard, a long pale stained engineer's coat over a pale shirt. From the sheet take face, hair and clothes only: its grey backdrop is not in the picture.
+Wardrobe override — none: exactly as his sheet.
+Location / environment continuity — out of doors, at the foot of the wall. Behind him, out of focus: the wall of fused black stone and, behind his head and shoulder at the left of the frame, the tall round-headed arch of @Image 2, full of pale light and haze. No sky is in the frame but the pale light in the arch.
+Light — the last light of a dusk, low and level, warm, from behind him at the left of the frame: a warm edge on the back of his head, his ear and his shoulder. His face, turned to the right of the frame, is in soft cool shade, a stop and a half under a normal exposure and fully readable: his eyes are seen. The pale arch behind him is the brightest thing in the frame.
+Where he is — he stands, in three-quarter view toward the right of the frame. His arms go down out of the bottom of the frame to the bar. The woman he looks at is out of the frame at the right, a few steps from him, lower than he is. He is alone in the frame.
+Props and temporal state — nothing is held in the frame. He stays where he is.
+
+## MOVIE COLOR
+Black stone, the pale warm grey of the light in the arch, his pale stained coat grey in the shade; the one warm thing is the edge of low light on his hair and shoulder. Low key: his face dim and readable against the dark wall; the arch pale, holding its detail. The shade is cool slate grey, never blue.
+Influences, each with its purpose — Denis Villeneuve, Dune and Blade Runner 2049: a head dark against a doorway of light, the stone around it still readable; stillness. James Cameron: the look goes to the one it is said to; a plain fact said plainly.
+Camera package — ARRI Alexa 65, large format, spherical 85 mm lens, fine grain. Shallow focus on his nearer eye. The camera is locked on a tripod: the arch and the wall stay where they are in the frame from the first frame to the last.
+
+## VOICE DNA (immutable)
+KARST: The grammar of the court spoken with the vowels of the ground: an educated Received Pronunciation flattened toward a northern English plainness by nineteen years below. A man of fifty-six with a dry, tired baritone, a slight rasp, low energy. He is unhurried. His sentences end flat. He is never angry. When something matters most he gets quieter, not louder.
+He is the only one who speaks.
+
+## AUDIO DESIGN
+Open air at dusk under heavy cloud: a low wind; old timber creaking under strain, off to the right. His voice is close, dry and clear over it. Nothing else sounds.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–4.0 s
+[CAM] medium close-up, 85 mm, at the height of his chest, level; shallow focus on his nearer eye; the camera is locked and does not move.
+[BLOCK] Karst alone in the frame, from the chest up, on the left third of the frame, in three-quarter view toward the right of the frame. Behind his head and shoulder, out of focus, the pale arch; across the right two thirds of the frame, the black wall. His eyes are lowered a little toward the right of the frame, on the woman: they go past the right side of the camera and never meet it.
+[ACT] At the first frame his eyes are on her and his mouth is closed. For a second he only looks at her. Then he says the phrase, quietly, flat. His mouth closes and he goes on looking at her to the end. His head keeps the angle it has in the first frame, from the first frame to the last; his shoulders are still.
+[DIALOGUE] / V.O. KARST (1.0 to 2.4 s): "She has not fired." — quiet, flat, without heat; fully voiced; flat at the end. His mouth is closed from then to the end.
+[SFX] his voice, close; his breath; low wind.
+[STATE OUT] Karst, his eyes on her, his mouth closed.
+
+## PERFORMANCE ARC
+KARST: listens → answers with a plain fact → waits.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The scene's last shot: the one who holds the lock, quieter than the one who pushes.
+
+## PHYSICS LOCKS
+Normal speed and real weight. He stays where he is from the first frame to the last. Hair and cloth barely stir. Eyes move at a living pace, never snapping. The haze in the arch drifts slowly.
+
+## AUDIO LOCKS
+The quoted phrase is spoken a single time, word for word, by Karst. Nothing else is said by anyone. No narration. His mouth moves only during the phrase. Speech is unhurried. No music, no singing, no score.
+
+## CONTINUITY LOCKS
+[POSITIVE] Karst as his sheet · alone in the frame, on the left third, his face toward the right of the frame · the pale arch of @Image 2 behind his head and shoulder, the black wall across the rest · a warm edge of low light on the back of his head and his shoulder, his face in soft cool shade, readable · his one phrase, a single time · a locked camera
+[NEGATIVE] hands or fingers in the frame · other people · a look into the lens · captions, subtitles or legible lettering · narration · camera movement or shake · a grey studio backdrop
+
+## GENERATION PRIORITY ORDER
+1. The quoted phrase, word for word, a single time, in Karst's one voice, unhurried  2. Character identity from the sheet  3. One shot on a locked camera: a medium close-up, his head on the left third, his eyes to the right of the frame  4. The light: a warm edge from behind him, his face in soft cool shade and readable; the pale arch behind him  5. The black wall across the rest of the frame  6. Sound: low wind, his breath; no music
+
+## FINAL STATE
+Karst, his eyes on her, his mouth closed.
