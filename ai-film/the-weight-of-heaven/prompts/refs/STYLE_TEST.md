@@ -17,4 +17,22 @@ On the author's "Go (Recommended)". Seedream 5.0 Pro, 16:9, 2K, one candidate; t
 
 Why it stopped half way, as I read it: her source is a photograph, and the prompt told the model to keep her "exactly as she is" and "not reinterpret". The style in the author's pictures is a reinterpretation: it simplifies a face. The two instructions pull against each other and the photograph won.
 
+
+## Take 1, edited here, free (30 November)
+
+The author, on take 1, with seven pictures (five of the first set and two new ones): "You can use your edit to make it match.... The combination of these..." I took "your edit" for the image model's edit mode, wrote an edit instruction (`prompts/refs/STYLE_C01_serath_edit.txt`), uploaded the pictures and went to send it at the quoted 2.5 credits. The author stopped the call: **"No I mean free edit"**. Nothing was generated and nothing charged (the balance read 1,968.88 before and after). That instruction was never sent.
+
+So the take is restyled here, by arithmetic on its own pixels: `tools/style_edit_c01.py` -> `refs/candidates/STYLE_C01_t1_edit.jpg` (full size `out/refs/STYLE_C01_t1_edit.png`); the take stays untouched beside it. Side by side with two of the author's pictures: `out/review/style_test/STYLE_C01_compare.jpg`.
+
+| What the author's pictures have | What the free edit does | How far it gets |
+| --- | --- | --- |
+| Flat, hard-edged planes of colour | each material's tones cut into a few flat steps and laid over the smoothed painting | part way: the coat and the hair are flat planes now; the face keeps most of its modelling, because flattening it destroyed her eyes |
+| A dark ink line | the take's own ink made heavier, and an outline round the whole figure | there |
+| Halftone dots and hatching in the shadows | a dot screen in one middle shadow step of the skin and the cloth, hatching in the deepest | there, kept off her eyes and lips |
+| Violet light on the shadow side, a lilac edge | the shadow tones turned toward violet-blue, lit skin warmer and fuller, a lilac band inside the left-facing outline | there |
+| Simplified, graphic faces: larger eyes, a nose and lips drawn as planes, heavy shaped brows | nothing | **not there, and no filter gets there**: those are drawing decisions. Her face is still a realistic portrait |
+
+Four builds. The first cut everything into hard steps and drew a line wherever tone changed: a woodcut, her eyes black, the grey gone from her hair. The second was clean and flat and read as a poster filter, with a white speck on her nose. The third laid the flat steps over the painting; the fourth keeps the take's own drawing where it is small and exact (eyes, lips, the collar's catch) and removes two stray patches. Each was looked at beside the take and beside one of the author's pictures before the next.
+
 Not judged by the author yet.
+
