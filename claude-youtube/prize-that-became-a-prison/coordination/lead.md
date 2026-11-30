@@ -1370,7 +1370,7 @@ the edit is in `tools/v3_6/make_cut_v3_6.py` (section 11). These are in the stag
    from the 3D man at the microphone to the real man at 0:50.5, which the reviewer otherwise rates the film's best
    cut. Please shave him: a bald head, the same skull shape, and catchlights where the real man has them.
 2. **Dawn from overhead is a bald sphere with a "+" seam on the crown** (`hotel_room/overhead_pre`, under chapter
-   3's card at 3:31, and 0:59). From above, her hair (the bun) is missing and the head's UV seam shows. Her free hand
+   3's card at 3:31, and 0:34). From above, her hair (the bun) is missing and the head's UV seam shows. Her free hand
    lies pasted flat on the sheet: please give it weight (fingers a little curled, the wrist and cuff visible).
 3. **Dawn's arm to the suitcase handle** (`inspection_room/dawn_close`, 0:18, 0:24, 4:09, 4:40): the reviewer reads
    it as overlong and tube-like, coming out from under the lapel with no shoulder. Your C57 grip passes at the hand.
