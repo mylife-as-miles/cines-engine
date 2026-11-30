@@ -30,7 +30,7 @@ Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.
 Nobody speaks in this clip. The television only murmurs: a man's voice behind glass, no word of it clear.
 
 ## AUDIO DESIGN
-Deep snow quiet: the camera makes no sound in the snow. Ahead, growing a little as the glass nears, a television murmuring behind a window, a man's low voice with no clear words. Nothing from the street behind. The Detective's words and one soft sound from the gate are laid in the edit. No music.
+Deep snow quiet: the camera makes no sound in the snow. Ahead, growing a little as the glass nears, a television murmuring behind a window, a man's low voice with no clear words. The Detective's words and one soft sound from the gate are laid in the edit. No music.
 
 ## FIRST-FRAME ANCHOR
 The first frame is dark: the brick of a gatepost, close to the lens and out of focus, fills the frame. Within the first second it goes on sliding off the frame to the left, and the garden is there: the snowman, the house front and its lit window.
@@ -58,8 +58,8 @@ Natural real-time speed. The camera glides at one height and leaves no mark. Sno
 Nobody speaks a clear word. No voice from the gate or the street. No child's voice, no singing. No narration. No music, no score, no carol. The television is a murmur behind glass and nothing more.
 
 ## CONTINUITY LOCKS
-[POSITIVE] the same house, garden, snowman and window throughout · the snowman's coal eyes toward the street · the girl from behind, her right hand raised, fingers spread, not moving · the woman far back, small and out of focus · the room gold, the television blue-white with the man's moving picture · a perfectly still camera from 6 s to 11.5 s · the frame black at its first and last moment (the gatepost, the house wall)
-[NEGATIVE] the girl turning round, her face · the woman sharp, near, or with a face that can be made out · anyone outside, a shadow or a figure in the garden · footprints or a track in the garden's snow · anything red: curtains, baubles, ribbons, cushions · writing, a caption, a ticker, a clock or a logo on the television or anywhere · a blank television · a clear spoken word · singing, music · handheld shake, a cut, a zoom
+[POSITIVE] the snowman's coal eyes toward the street · the girl from behind, her right hand raised, fingers spread, not moving · the woman far back, small and out of focus · the room gold, the television blue-white with the man's moving picture · a perfectly still camera from 6 s to 11.5 s · the frame black at its first and last moment (the gatepost, the house wall)
+[NEGATIVE] the girl turning round, her face · the woman sharp, near, or with a face that can be made out · anyone, or anyone's shadow, outside · footprints or a track in the garden's snow · anything red · writing, a caption, a ticker, a clock or a logo on the television or anywhere · a blank television · a clear spoken word · singing, music · handheld shake, a cut, a zoom
 
 ## GENERATION PRIORITY ORDER
 1. One continuous shot that begins and ends black: the gatepost, the house wall  2. The window held perfectly still from 6 s to 11.5 s: the girl's back and raised hand, the tree, the television, the woman soft behind  3. The girl never turns; the woman is never sharp  4. The glide across the garden: smooth, no mark in the snow, the snowman passing close  5. No red; no writing on the television  6. Sound: snow quiet, a television's murmur; no music
