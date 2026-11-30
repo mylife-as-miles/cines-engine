@@ -34,4 +34,14 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 ## Takes
 
-None yet.
+All on 30 November, sent as model `nano_banana_pro` (the account's job record names it `nano_banana_2`; the same job is echoed as `nano_banana_pro` when it is submitted, so the two names are one model), 16:9, 2K (2752 x 1536), quoted 2 credits each. The prompt was read by the service from one file whose fingerprint matches this one (sha256 9bd534d4...ae20). Kept with the film as `refs/<code>_<name>_sheet.jpg`.
+
+| Sheet | Job | Attached | How it came back |
+| --- | --- | --- | --- |
+| C01 THE DETECTIVE | `da1cf180-7907-49f6-a928-29040846961d` | his casting still (job ff3a1895) | Three panels as the template asks; the same man in the close-up; a pale mannequin-like neck in the headless panel; a thin dark line beside the close-up |
+| C02 DANIEL | `7edbf4ff-c4dc-403d-b348-ea92356165bd` | his casting still, mended (left hand) | Three panels; coat, scarf, boots; the same man |
+| C03 THE MOTHER | `9cb8b648-f6cc-45cf-acc7-8d5f416a5f12` | her casting still | Three panels; the same woman. In the close-up she wears a plain black neckline, not the coat and scarf: her clothes are taken from panels 1 and 2 and from the words of clip E |
+| C04 THE FATHER | `03ffbeca-c7d6-4f92-ad2b-8769b012658a` | his casting still | Three panels; the same man; thin white lines between the panels |
+| C05 THE GIRL | `a1f1ead7-b64a-4681-967a-d184c51b55f2` | her remade casting still (job 154f5bde) | Three panels; the rear view, the one the film uses, shows the two plaits and the pale yellow pyjamas; thin white lines between the panels |
+| C06 ANNA | `d0a9226d-7e2f-42b5-bef6-df7b0655ff9a` | her casting still | Three panels; the same woman |
+| C07 THE YOUNG OFFICER | `1e42ea5c-d31f-4ac8-bda4-2e7158a0d630` | his casting still | Three panels; the same man; his hair darker from behind than from the front |
