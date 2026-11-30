@@ -1,0 +1,20 @@
+{
+ "out": "out/review/Q14v3_s5_test_after_Q13.mp4",
+ "lufs": -18,
+ "segments": [
+  {
+   "file": "out/takes/Q13_t1.mp4",
+   "from": 138,
+   "to": 238,
+   "join": "cut",
+   "note": "Q13's own frontal shot of Oren (his voice in the film): 'The benefits office appears to have fucked you.'"
+  },
+  {
+   "file": "out/takes/Q14v3_s5_t1.mp4",
+   "from": 0,
+   "to": null,
+   "join": "cut",
+   "note": "Q14 v3 shot 5 test take, the same setup: 'No. I cannot approve the appeal.'"
+  }
+ ]
+}
