@@ -1,0 +1,104 @@
+# AUTEUR VIDEO PROMPT
+
+## MY NAME IS OREN — THE FIRST 30 SECONDS OF THE FILM, REDRAWN IN ITS ILLUSTRATED STYLE
+
+References: @Video 1 — the first 30 seconds of the film's picture, ten shots: the source of truth for every shot, every cut and its time, every camera move, every action and its timing. @Image 1 — a frame of the film already redrawn in its illustrated style (Oren and Helena on the low wall under the laundrette window): the source of truth for how everything is drawn and coloured. @Image 2 — Helena's illustrated character sheet. @Image 3 — Oren's illustrated character sheet. @Image 4 — the city unit's illustrated sheet (hi-vis vest, grey uniform, grey gloves). @Image 5 — the laundrette, illustrated. @Image 6 — the yellow pavement sweeper, illustrated. @Image 7 — Oren's lunch parcel, illustrated: brown paper, the top folded down, no handles. @Image 8 — Helena's handset, illustrated. @Image 9 — Helena's worn black boots, illustrated. @Image 10 — Oren's grey felt slippers, one taped blue across the toe, illustrated.
+
+30 s · 10 shots, cut exactly as @Video 1 · 16:9 · hand-drawn illustrated animation · no dialogue
+
+---
+
+## SCENE INTENT
+
+The film's opening, the same shots, the same cuts, the same movement, drawn: a northern English high street in the early afternoon, the city's yellow machines and hi-vis units at work, Helena outside the laundrette looking at her handset, Oren walking toward her with a lunch parcel in his slippers.
+
+---
+
+## GLOBAL LOCKS
+
+**Edit and timing** — exactly @Video 1: the same ten shots in the same order, each cut at the same moment, each camera framing and move the same, every person and object moving as in @Video 1 at the same speed. Only the way the picture is drawn and coloured changes.
+
+**Character identity** — Helena exactly as @Image 2: dark hair pulled back in a short ponytail, olive cropped field jacket, dark roll-neck, dark trousers, her worn black boots (@Image 9). Oren exactly as @Image 3: short black hair, navy collarless shirt with a small blank grey badge, grey trousers, grey felt slippers (@Image 10). City units exactly as @Image 4 and, as in @Video 1, never seen above the chest.
+
+**Props** — the yellow sweepers as @Image 6; Oren's lunch parcel as @Image 7 (folded top, no handles); Helena's handset as @Image 8, its screen pale and blank; the laundrette as @Image 5.
+
+---
+
+## MOVIE COLOR
+
+Exactly the drawing and colour of @Image 1, in every frame of every shot: not a photograph, not live action, not a 3D render. Confident black ink outlines on every contour, heavier on near objects. Flat painted planes with hard-edged shadow shapes. Halftone dots inside the shadows. A violet-blue edge along the figures. Shadows coloured violet and deep blue, never grey and never flat black. The laundrette's window glowing warm cream-gold; red-brown brick; dark green woodwork; the hi-vis yellow of the city's machines and vests as the one loud colour. The drawing style stays the same from the first frame to the last and across every cut.
+
+**Camera package** — exactly the cameras of @Video 1: where @Video 1 holds still, hold still; where it moves, move the same way.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.00–3.92 s
+**[CAM]** as @Video 1: low at the kerb, looking along the gutter of a terraced street.
+**[ACT]** Small yellow city sweepers (@Image 6) brush along the gutter toward the camera, more of them further down the street; the hi-vis legs of city units walk behind them.
+
+### SHOT 2
+**[TIME]** 3.92–6.71 s
+**[CAM]** as @Video 1: at waist height by a red-brick wall.
+**[ACT]** Two city units (@Image 4), seen from the chest down, empty a dark litter bin with grey gloved hands.
+
+### SHOT 3
+**[TIME]** 6.71–9.46 s
+**[CAM]** as @Video 1: square-on to the laundrette's window from across the pavement, still.
+**[ACT]** The laundrette (@Image 5) glowing inside, rows of dryers; three blank pale panels on the glass.
+
+### SHOT 4
+**[TIME]** 9.46–14.42 s
+**[CAM]** as @Video 1: low on the pavement by the laundrette's tiled base, rising as in @Video 1.
+**[ACT]** Helena's worn black boot (@Image 9) on the paving; then Helena standing at the laundrette's green door frame, looking down at her handset in her hand.
+
+### SHOT 5
+**[TIME]** 14.42–16.88 s
+**[CAM]** as @Video 1: close, over her shoulder, on her hands.
+**[ACT]** Her hands hold the handset (@Image 8); her thumb moves on its pale, blank screen.
+
+### SHOT 6
+**[TIME]** 16.88–19.96 s
+**[CAM]** as @Video 1: close on her jacket, then her face.
+**[ACT]** Her hand goes to her jacket pocket; her face, looking down.
+
+### SHOT 7
+**[TIME]** 19.96–23.42 s
+**[CAM]** as @Video 1: low, on the pavement.
+**[ACT]** Oren walks toward the camera, seen from the waist down: grey trousers, the brown paper lunch parcel (@Image 7) in his hand.
+
+### SHOT 8
+**[TIME]** 23.42–25.75 s
+**[CAM]** as @Video 1: Helena's close-up against the laundrette window.
+**[ACT]** Helena (@Image 2) looks up and off, as in @Video 1.
+
+### SHOT 9
+**[TIME]** 25.75–28.38 s
+**[CAM]** as @Video 1: low and close on the paving.
+**[ACT]** Oren's feet walking in grey felt slippers (@Image 10), one taped blue across the toe.
+
+### SHOT 10
+**[TIME]** 28.38–30.00 s
+**[CAM]** as @Video 1: at the laundrette.
+**[ACT]** Oren (@Image 3) walks past close in the foreground; Helena stands at the laundrette behind him, turning, as in @Video 1.
+
+---
+
+## AUDIO
+
+Picture only: the film's own sound will be laid under it.
+
+---
+
+## CONTINUITY LOCKS
+
+[POSITIVE] the ten shots, cuts, framings, moves and timing of @Video 1 · the drawing and colour of @Image 1 in every frame · Helena, Oren, the city units and every prop as in their sheets
+[NEGATIVE] a photograph, live action or 3D render · the photographic look of @Video 1 · a change of drawing style between shots · extra shots, missing shots or cuts at other times · readable text, letters, numbers or logos anywhere (the window panels and the handset screen stay blank) · a city unit's face or head · neon, glowing screens, sci-fi · film grain, scratches or ageing
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. Every frame drawn and coloured as @Image 1  2. The ten shots and their cut times exactly as @Video 1  3. The movement of each shot as @Video 1  4. Helena, Oren and the props as their sheets  5. No lettering anywhere
