@@ -759,7 +759,17 @@ def card_layers(s, segs, t0, dur, warnings):
         lo, hi = max(a0, t0), min(a1, t0 + dur)
         if hi - lo < 0.05:
             continue
-        out.append({"seg": v["id"], "plan": card_plan(v, opts), "a": round(lo - a0, 3), "t0": round(lo - t0, 3), "secs": round(hi - lo, 3)})
+        off = lo - t0
+        if off < 1.0 / FPS:                    # under a frame: from the head of the shot (an offset of 0.021 s padded one bare
+            off = 0.0                          # frame, v3.6 04-01: the plate without the card's shade, a one-frame flash)
+        c = {"seg": v["id"], "plan": card_plan(v, opts), "a": round(lo - a0, 3), "t0": round(off, 3), "secs": round(hi - lo, 3)}
+        # v3.6: a card that starts or ends inside the shot fades its dark column and words in (0.25 s) or out (0.3 s);
+        # switched on and off in one frame, the column's step read as a jump cut in the hearing footage (0:56, 11:11)
+        fi = 0.25 if off > 0 and hi - lo > 1.0 else 0.0
+        fo = 0.3 if t0 + dur - hi > 1.0 / FPS and hi - lo > 1.0 else 0.0
+        if fi or fo:
+            c["fade"] = [fi, fo]
+        out.append(c)
     if not out:
         warnings.append(f"{s['id']}: asks for a card but covers no segment that has one")
     return out
@@ -1342,14 +1352,19 @@ def overlay_movs(src, work, n):
         plan.write_text(json.dumps(cd["plan"]))
         run(["node", CANVAS, "gfx/quote.html", "seq", "card", f"{cd['a']:.4f}", f"{cd['a'] + cd['secs'] + 0.05:.4f}", mov,
              "--plan", plan, "--fps", str(FPS)], env=node_env())
-        layers.append((mov, 0.0, cd["t0"]))
+        layers.append((mov, 0.0, cd["t0"], cd.get("fade"), cd["secs"]))
     return layers
 
 
 def overlay_chain(layers, fc, last, ins):
-    for i, (mov, tin, t0) in enumerate(layers):
+    for i, (mov, tin, t0, *fade) in enumerate(layers):
         ins = ins + ["-i", str(mov)]
-        fc += (f"[{i + 1}:v]format=rgba,trim=start={tin:.4f},setpts=PTS-STARTPTS,"
+        fd = ""
+        if fade and fade[0]:                    # a card's fade in and out, on its alpha (its own clock, after the trim)
+            (fi, fo), secs = fade[0], fade[1]
+            fd = (f"fade=t=in:st=0:d={fi:.3f}:alpha=1," if fi else "") + \
+                 (f"fade=t=out:st={max(0.0, secs - fo):.3f}:d={fo:.3f}:alpha=1," if fo else "")
+        fc += (f"[{i + 1}:v]format=rgba,trim=start={tin:.4f},setpts=PTS-STARTPTS,{fd}"
                f"tpad=start_duration={t0:.4f}:color=0x00000000[t{i}];{last}[t{i}]overlay=eof_action=pass:format=auto[o{i}];")
         last = f"[o{i}]"
     return fc, last, ins

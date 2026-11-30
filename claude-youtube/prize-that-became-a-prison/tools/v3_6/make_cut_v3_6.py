@@ -188,6 +188,30 @@ S["00-14b"].update(c=[0.545, 0.47], speed=2.5)
 # forearm (L5 addendum to Codex); framed low on the purse going into the duffel, no hand in frame start to end
 S["03-14"].update(c=[0.6, 0.685], z=1.6)
 
+# --- 11. the third fresh review (6/10, of the first v3.6 build)
+S = shots()
+# the father's line at 10:26: NBC's report comes back to his face at 139.46 s (a family photograph before it), so the
+# real man carries "as I'm talking to you. She will return", not one word; the cut away before "to me" stays (photo 05)
+S["08-07"]["at"] = "08.R1+3.74"
+# NTD's stream damage on Tim's face (blocks from 125.00 s and 166.67 s, about a second each with their recovery): cut
+# to Dawn at the glass on "huge" (src 124.93), and to her photograph, before, on "much grayer than it was two years ago"
+S["09-03a"]["at"] = "09.02+13.47"
+for ch in cut["chapters"]:
+    for i, s in enumerate(ch["shots"]):
+        if s["id"] == "09-04b":
+            ch["shots"].insert(i + 1, {"id": "09-04c", "at": "09.03+28.83", "photo": "02_dawn_indoor_portrait.jpg",
+                                        "zoom": [1.0, 1.06], "c": [0.5, 0.38], "parallax": False, "card": {"maxw": 520},
+                                        "row": "'Her hair is much grayer than it was two years ago': her photograph, before (src 166.63 on)"})
+            break
+# "because my dad is 91": the wide two-shot enlarged 2.5x showed NBC's sharpening as halos, and his lips moving under
+# the narrator; a still from the close-up at 77.2 s (silent, mouth closed), the framing of his own line at 10:30
+S = shots()
+replace("07-09", {"id": "07-09", "at": "07.T2", "photo": "12_gene_nbc2024_close_77s.jpg", "zoom": [1.0, 1.07],
+                  "c": [0.55, 0.45], "parallax": False, "card": {"maxw": 520},
+                  "row": "'because my dad is 91': Gene, a still from NBC 5 Chicago's close-up (IN-14 77.2 s, above the banner)"})
+# the letter's typed quote ran across Tim's hands and cuff: framed so the hands sit right, the column narrower
+S["07-14b"].update(c=[0.41, 0.5], z=1.25, card={"x": 140, "ya": 760, "maxw": 700})
+
 # --- 8. sound
 cut["sound"]["v35"].update({"card_boost_db": 14.0, "loop_xfade": 1.0, "silence_keep_room": True, "bed_haas_ms": 12,
                             "end_fade": 2.5, "tp_max": -2.0,
@@ -195,7 +219,15 @@ cut["sound"]["v35"].update({"card_boost_db": 14.0, "loop_xfade": 1.0, "silence_k
                             # sounds sent the AAC copy to +2 dBTP), and cards 05, 07 and 08 lifted to the others' level
                             # (they measured -22 to -27 LUFS short-term against -17 to -21)
                             "real_deess": "i=0.6:m=0.5:f=0.5",
-                            "card_boost_extra": {"05.h00": 3.0, "07.h00": 4.5, "08.h00": 3.0}})
+                            "card_boost_extra": {"05.h00": 3.0, "07.h00": 4.5, "08.h00": 3.0},
+                            # the third review: the archive voices 10-20 dB duller than the narrator above 4 kHz
+                            "real_eq": "equalizer=f=3500:t=q:w=1.2:g=3"})
+cut["sound"]["v35"]["card_boost_db"] = 17.0      # the third review: the cards still read as dips (-19 to -22 LUFS)
+for q in cut["sound"]["score"]:                  # the last WHEN?: its one warm note is heard, then the silence
+    if q["id"] == "SC09c":
+        q["lufs"] = -28
+    if q["id"] == "SC09c_drone":
+        q["lufs"] = -35
 
 # anchors that still point at renamed or removed lines
 gone = {"00.05", "09.12"}

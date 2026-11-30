@@ -221,7 +221,7 @@ def main():
         if v.get("timing") == "real":
             # v3.6: a de-esser on the archive clips (sound.v35.real_deess): raised to dialogue level, their "s" sounds came
             # within 4 dB of the speech peaks, and the AAC copy overshot them to +2 dBTP (Reuters, 11:17)
-            de = ",deesser=" + V35["real_deess"] if V35.get("real_deess") else ""
+            de = ("," + V35["real_eq"] if V35.get("real_eq") else "") + (",deesser=" + V35["real_deess"] if V35.get("real_deess") else "")
             x = edges(ff_read(os.path.join(ROOT, v["file"]), v["in"] - 0.03, v["out"] - v["in"] + 0.09, af="highpass=f=80" + de))
             xi, _, _ = measure(x)
             x *= db2(-18.0 - xi)
