@@ -13,6 +13,8 @@ On the author's answers to the third fresh review of v3.6 (30 Nov 2026):
    chapter 4's room, her face at the suitcase and the seated call are no longer shown twice.
 3. Public records in place of repeats, only where the narration says what they show: the commission's page for the
    2024 hearing (Tim's line lit) for the void's empty pool at 5:34, H.R. 5491's short title for the window at 10:31.
+4. Three narrated beats for the records no line introduced: the chairs' letter to two presidents (ch. 8, after the
+   bill), Rep. Smith on the House floor in May 2026, the reporter's question in the Oval Office on 31 Aug 2026.
 Nine chapters kept.
 """
 import json
@@ -79,6 +81,29 @@ for ch in cut["chapters"]:
         if s["id"] == "08-11":                # was tim_desk/window
             ch["shots"][i] = {"id": "08-11", "at": s["at"], "piece": "rec_bill_title",
                               "row": "'named for her and for Nelson Wells Junior': H.R. 5491's short title lit"}
+
+# --- 4. three narrated beats for the records that no line introduced (the author's choice, 30 Nov 2026): the chairs'
+# letter to two presidents, Smith on the House floor, the reporter's question in the Oval Office. Each line voiced by
+# the narrator (audio/vo/scratch_v3/08_10..12, chapter 8's 0.8 speed), each record typeset from its verified words.
+for n, z in (("rec_letter2024", 8.0), ("rec_crec2026", 8.0), ("rec_dcpd2026", 11.0)):
+    cut["pieces"][n] = {"file": None, "len": z, "gen": {"tool": "doc", "shot": f"design/edit/shots/{n}.json"},
+                        "about": json.load(open(ROOT / f"design/edit/shots/{n}.json"))["about"]}
+c8 = chs["08"]
+def after(lst, key, *new):
+    k = next(i for i, x in enumerate(lst) if x["id"] == key) + 1
+    lst[k:k] = list(new)
+after(c8["voice"], "08.09", {"id": "08.10", "text": "Lawmakers wrote to two presidents, asking them to bring her home."},
+      {"id": "08.h3", "hold": 1.5, "note": "the letter's last line read"})
+after(c8["voice"], "08.R3", {"id": "08.11", "text": "In May, on the House floor, Congressman Chris Smith named her."},
+      {"id": "08.h4", "hold": 1.5, "note": "the Record's line read"})
+after(c8["voice"], "08.R2", {"id": "08.12", "text": "On August 31st, in the Oval Office, a reporter asked the President about her by name."},
+      {"id": "08.h5", "hold": 3.0, "note": "the exchange read, to the President's answer"})
+after(c8["shots"], "08-11", {"id": "08-11b", "at": "08.10", "piece": "rec_letter2024",
+                             "row": "the CECC chairs' letter to President Biden, 3 Oct 2024: 'They have suffered enough and it is time they come home.'"})
+after(c8["shots"], "08-16c", {"id": "08-16d", "at": "08.11", "piece": "rec_crec2026",
+                              "row": "the Congressional Record, 12 May 2026, H3372: Smith names her on the House floor"})
+after(c8["shots"], "08-18", {"id": "08-18b", "at": "08.12", "piece": "rec_dcpd2026",
+                             "row": "the White House transcript, 31 Aug 2026: the reporter's question naming her, the President's answer"})
 
 # --- anchors that still point at removed lines (shots, effects, type, cues)
 def walk(o):

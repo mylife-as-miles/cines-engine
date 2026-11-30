@@ -1,0 +1,33 @@
+{
+ "plate": "frames/raw/evidence_table/page.png",
+ "corners": "frames/raw/evidence_table/page.corners.json",
+ "dpi": 400,
+ "soft": [],
+ "roll_deg": -9,
+ "focus_band": {
+  "sharp_lines": 1.8,
+  "ramp_lines": 5.0,
+  "blur_px": 3.0
+ },
+ "duration": 6.0,
+ "about": "Animatic v3.7, ch. 8: the Congressional Record, 12 May 2026, H3372 (gfx/records/crec_2026, govinfo's text), Rep. Smith's 'including Nelson Wells of New Orleans and Dawn Michelle Hunt from Chicago' lit on 'named her'.",
+ "pdf": "gfx/records/crec_2026.pdf",
+ "page": 1,
+ "marks": [
+  {
+   "phrase": "including Nelson Wells of New Orleans and Dawn Michelle Hunt from Chicago.",
+   "t": 3.0,
+   "dur": 0.7
+  }
+ ],
+ "focus": "including Nelson Wells of New Orleans and Dawn Michelle Hunt from Chicago.",
+ "zoom": [
+  2.75,
+  2.95
+ ],
+ "end_offset": [
+  20,
+  -10
+ ],
+ "length": 8.0
+}

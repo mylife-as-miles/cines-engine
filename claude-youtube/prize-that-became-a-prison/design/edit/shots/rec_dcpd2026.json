@@ -1,0 +1,38 @@
+{
+ "plate": "frames/raw/evidence_table/page.png",
+ "corners": "frames/raw/evidence_table/page.corners.json",
+ "dpi": 400,
+ "soft": [],
+ "roll_deg": -9,
+ "focus_band": {
+  "sharp_lines": 1.8,
+  "ramp_lines": 5.0,
+  "blur_px": 3.0
+ },
+ "duration": 9.0,
+ "about": "Animatic v3.7, end of ch. 8: the Compilation of Presidential Documents, DCPD202600568, 31 Aug 2026 (gfx/records/dcpd_2026, govinfo's words): the reporter's question naming her lit on 'about her by name', then the President's answer.",
+ "pdf": "gfx/records/dcpd_2026.pdf",
+ "page": 1,
+ "marks": [
+  {
+   "phrase": "Nelson Wells, Jr. and Dawn Michelle Hunt, who have been held in China for well over a decade?",
+   "t": 5.6,
+   "dur": 0.8
+  },
+  {
+   "phrase": "Well, I'll speak to him about a lot.",
+   "t": 8.6,
+   "dur": 0.8
+  }
+ ],
+ "focus": "The President. Who is it? Who?",
+ "zoom": [
+  2.2,
+  2.38
+ ],
+ "end_offset": [
+  20,
+  0
+ ],
+ "length": 11.0
+}

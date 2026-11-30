@@ -32,6 +32,7 @@ panel) and `focus_band.zoom_scaled` (the band's blur grows with the push, reachi
 blur does when it moves in: the email).
 """
 import argparse
+from html import unescape as html_unescape   # pdftotext -bbox writes ' & < > as entities ("I&apos;ll")
 import atexit
 import json
 import os
@@ -167,7 +168,7 @@ class Page:
         html = subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-bbox", pdf, "-"],
                               capture_output=True, text=True, check=True).stdout
         s = dpi / 72.0
-        self.words = [(m.group(5), float(m.group(1)) * s, float(m.group(2)) * s, float(m.group(3)) * s, float(m.group(4)) * s)
+        self.words = [(html_unescape(m.group(5)), float(m.group(1)) * s, float(m.group(2)) * s, float(m.group(3)) * s, float(m.group(4)) * s)
                       for m in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', html)]
         # Privacy: a real person's contact details never reach the screen. Every word that is an email address or a
         # phone number (S1's letter ends with Tim Hunt's) is erased from the ink and from the word list, on every page

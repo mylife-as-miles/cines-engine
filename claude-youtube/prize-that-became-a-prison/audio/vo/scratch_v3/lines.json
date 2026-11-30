@@ -1015,5 +1015,41 @@
   "speed": 0.81,
   "voice": "am_michael",
   "phonemes": "ˌæt ðə sˈAm hˈɪɹɪŋ sˈæt nˈɛlsᵊn wˈɛlz ʤˈunjəɹz pˈɛɹᵊnts."
+ },
+ {
+  "chapter": "08",
+  "index": 10,
+  "text": "Lawmakers wrote to two presidents, asking them to bring her home.",
+  "file": "08_10.wav",
+  "duration": 4.984,
+  "pause_after": 0.35,
+  "words": 11,
+  "speed": 0.8,
+  "voice": "am_michael",
+  "phonemes": "lˈɔmˌAkəɹz ɹˈOt tə tˈu pɹˈɛzədˌɛnts, ˈæskɪŋ ðˌɛm tə bɹˈɪŋ hɜɹ hˈOm."
+ },
+ {
+  "chapter": "08",
+  "index": 11,
+  "text": "In May, on the House floor, Congressman Chris Smith named her.",
+  "file": "08_11.wav",
+  "duration": 4.502,
+  "pause_after": 0.35,
+  "words": 11,
+  "speed": 0.8,
+  "voice": "am_michael",
+  "phonemes": "ɪn mˈA, ˌɔn ðə hˈWs flˈɔɹ, kˈɑŋɡɹəsmən kɹˈɪs smˈɪθ nˈAmd hˌɜɹ."
+ },
+ {
+  "chapter": "08",
+  "index": 12,
+  "text": "On August 31st, in the Oval Office, a reporter asked the President about her by name.",
+  "file": "08_12.wav",
+  "duration": 7.542,
+  "pause_after": 0.35,
+  "words": 16,
+  "speed": 0.8,
+  "voice": "am_michael",
+  "phonemes": "ˌɔn ˈɔɡəst θˈɜɹTi fˈɜɹst, ɪn ði ˈOvᵊl ˈɔfəs, ɐ ɹəpˈɔɹTəɹ ˈæskt ðə pɹˈɛzədˌɛnt əbˈWt hɜɹ bI nˈAm."
  }
 ]
