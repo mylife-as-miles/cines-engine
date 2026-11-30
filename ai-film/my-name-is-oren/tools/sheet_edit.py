@@ -100,7 +100,7 @@ def recolour_skin(img, photo):
     Lo = L * (1 - w) + newL * w; ao = a * (1 - w) + na * w; bo = b * (1 - w) + nb * w
     return to_bgr(Lo, ao, bo), reg
 
-def style_push(img, scene=False):
+def style_push(img, scene=False, scene_rim=False):
     fig = np.ones(img.shape[:2], np.uint8) if scene else figure_mask(img)
     out = img.astype(np.float32)
     L, a, b = lab(img)
@@ -110,6 +110,19 @@ def style_push(img, scene=False):
     shade = np.clip((local - L) / 18.0, 0, 1) * (L > 12) * figf
     violet = np.array([150, 60, 90], np.float32)                           # BGR, a muted violet
     out = out * (1 - 0.28 * shade[..., None]) + violet * (0.28 * shade[..., None])
+    # 2b. the character rim, for a scene: a violet-blue edge on the frame-right side of
+    #     dark shapes (where it gets brighter to the right), on the shape's own side
+    if scene and scene_rim:
+        Lb = cv2.GaussianBlur(L, (0, 0), 1.5)
+        gx = cv2.Sobel(Lb, cv2.CV_32F, 1, 0, ksize=3)
+        e = np.clip((gx - 6.0) / 30.0, 0, 1)                               # a clear step up to the right
+        rim = np.zeros_like(e)
+        for k in range(1, 9):                                              # carry it a few pixels into the shape
+            rim = np.maximum(rim, np.roll(e, -k, axis=1) * (1 - (k - 1) / 8.0))
+        rim *= np.clip(1.0 - Lb / 70.0, 0, 1)                              # only on the darker side of the step
+        rim = cv2.GaussianBlur(rim, (0, 0), 1.2)
+        rimc = np.array([255, 120, 140], np.float32)                       # BGR violet-blue, as the characters
+        out = 255 - (255 - out) * (1 - 0.75 * rim[..., None] * (1 - (255 - rimc) / 255))
     # 2. a violet-blue rim on the frame-right edge of each figure (not for a scene)
     if not scene:
         dist = cv2.distanceTransform(fig, cv2.DIST_L2, 5)
@@ -135,13 +148,14 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('inp'); ap.add_argument('out')
     ap.add_argument('--skin'); ap.add_argument('--style', action='store_true'); ap.add_argument('--mask')
     ap.add_argument('--scene', action='store_true')
+    ap.add_argument('--rim', action='store_true', help='with --scene: the characters\' violet-blue rim on dark shapes')
     o = ap.parse_args()
     img = cv2.imread(o.inp)
     if o.skin:
         img, reg = recolour_skin(img, cv2.imread(o.skin))
         if o.mask: cv2.imwrite(o.mask, reg * 255)
     if o.style:
-        img = style_push(img, scene=o.scene)
+        img = style_push(img, scene=o.scene, scene_rim=o.rim)
     cv2.imwrite(o.out, img, [cv2.IMWRITE_JPEG_QUALITY, 95] if o.out.endswith('.jpg') else [])
     print('wrote', o.out)
 
