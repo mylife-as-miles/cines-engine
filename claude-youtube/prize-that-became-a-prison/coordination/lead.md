@@ -1311,3 +1311,35 @@ both reviews is being fixed in v3.6. Shot ids are the cut's, and the timecodes a
    front panel matching `purses`.
 
 C57 P2 (the hand at chin height) is optional and below all of these.
+
+### 2026-11-30 08:17 UTC · REQUEST L5 · to CODEX · Dawn's hand on the check-in ledge (the author: "fix the hand of timestamp 00:04")
+The author asked for this one by name. It is the film's fourth second: `checkin_hall/shoulder`, used as an insert at
+zoom 1.75-1.95, centre (0.43, 0.74), so the hand fills the frame. The line is "There's a small fee. She pays it." She is
+sliding her passport and boarding pass to the agent: the `rest_hand(... passing=True)` call at line 1563 of
+`scenes/stages/checkin_hall.py`.
+
+**What reads wrong.** I looked at the raw plate cropped on the hand at 3x, and at the film frames.
+- The four fingers are splayed wide and dead straight, about a finger's width apart, with no visible knuckle bends.
+  It reads as an empty rubber glove.
+- The thumb sticks out sideways and up off the desk, pointing back along the ledge. It does not lie along the booklet
+  edge.
+- Only the fingertips touch the booklet. The palm and the heel of the hand hover above the ledge, with no contact
+  shadow under them.
+- The hand looks oversized: it is about as wide as her face across the knuckles (about 130 px against her face's
+  120 px in the 1280 plate). A hand should be about 0.85 of the face's height in length, and narrower than the face.
+
+**The pose wanted: a woman sliding her documents across a counter.**
+- **Fingers:** together and gently curved. Spread at most 2 degrees each, so the fingers touch or nearly touch. Bend
+  about 20-25 degrees at the knuckle and 10-15 at the middle joint.
+- **Contact:** the pads of the index, middle and ring fingers rest on the booklet's trailing half, pushing it. The
+  pinky follows the ring finger, just lifted.
+- **Thumb:** tucked along the index side, bent about 15 degrees, its tip on the booklet's near edge. Not lifted, and
+  not pointing away.
+- **Palm:** the heel of the hand on the ledge, about 1-2 mm contact, with a soft contact shadow. The wrist slightly
+  extended, so the knuckles sit a little above the fingertips.
+- **Scale and cuff:** about 0.85 of the face height from wrist crease to the tip of the middle finger. The jacket cuff
+  covers the wrist joint.
+
+Please check the same hand in `profile` (0:03) and `wide` so the three cameras agree. I have taken the insert out of
+v3.6 until your plate lands: the profile carries the line alone. When you push, tell me the commit and I will put
+the insert back, at the same framing, and check it at its first and last zoom, as with C57.

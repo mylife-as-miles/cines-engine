@@ -22,7 +22,7 @@
    "words": 96,
    "speech_s": 51.64,
    "spoken_wpm": 112,
-   "shots": 37
+   "shots": 36
   },
   {
    "n": "01",
@@ -227,8 +227,8 @@
    "chapter": "00",
    "start": 3.125,
    "start_tc": "0:03.12",
-   "duration": 1.2083,
-   "frames": 29,
+   "duration": 2.3333,
+   "frames": 56,
    "start_frame": 75,
    "source": {
     "kind": "plate",
@@ -237,13 +237,13 @@
     "camera": "profile",
     "zoom": [
      1.1,
-     1.23503
+     1.3756
     ],
     "centre": [
      0.5,
      0.5
     ],
-    "frames": 29,
+    "frames": 56,
     "push": "drift at 5.5 % of the frame a second (eased)",
     "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
     "ease": true,
@@ -267,48 +267,6 @@
      "at": "00.02@0.5"
     }
    ],
-   "cat": "3d"
-  },
-  {
-   "id": "00-04",
-   "chapter": "00",
-   "start": 4.3333,
-   "start_tc": "0:04.33",
-   "duration": 1.125,
-   "frames": 27,
-   "start_frame": 104,
-   "source": {
-    "kind": "plate",
-    "plate": "frames/raw/checkin_hall/shoulder.png",
-    "stage": "checkin_hall",
-    "camera": "shoulder",
-    "zoom": [
-     1.75,
-     1.94919
-    ],
-    "centre": [
-     0.43,
-     0.74
-    ],
-    "frames": 27,
-    "push": "drift at 5.5 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "ease": true,
-    "drift": {
-     "amp": 0.0015,
-     "seed": 90735
-    },
-    "move": "drift",
-    "speed": 5.5,
-    "type": []
-   },
-   "voice": [
-    {
-     "id": "00.02",
-     "text": "There's a small fee. She pays it."
-    }
-   ],
-   "angle": "checkin_hall insert: her hand sliding the booklet across the desk (fern's prop insert)",
    "cat": "3d"
   },
   {
@@ -55559,8 +55517,8 @@
    "doc": 72.4,
    "real": 166.7
   },
-  "cuts_per_min_first3": 20.7,
-  "shots_first3": 63,
+  "cuts_per_min_first3": 20.3,
+  "shots_first3": 62,
   "avg_shot_after3": 4.84,
   "median_shot_after3": 4.62,
   "card_s": 356.5,

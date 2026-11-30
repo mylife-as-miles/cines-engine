@@ -672,21 +672,6 @@
      "parallax": false
     },
     {
-     "id": "00-04",
-     "at": "00.02@0.6",
-     "plate": "checkin_hall/shoulder",
-     "c": [
-      0.43,
-      0.74
-     ],
-     "angle": "checkin_hall insert: her hand sliding the booklet across the desk (fern's prop insert)",
-     "z": 1.75,
-     "move": "drift",
-     "speed": 5.5,
-     "pace": "fast",
-     "parallax": false
-    },
-    {
      "id": "00-05",
      "at": "00.03",
      "photo": "01_dawn_candid_portrait.jpg",

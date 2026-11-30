@@ -171,6 +171,11 @@ S = shots()
 S["04-08"]["freeze"] = plus(S["04-08"]["at"], 5.33 - S["04-08"].get("src", 0.0) - 0.1)    # R-B6 is 5.33 s
 S["08-17"]["freeze"] = plus(S["08-17"]["at"], 10.83 - S["08-17"].get("src", 0.0) - 0.1)   # R-M6 is 10.83 s
 
+# the author, 30 Nov: "fix the hand of timestamp 00:04". The insert (00-04) enlarges Dawn's hand on the check-in ledge
+# 1.75-1.95x, and its pose is a splayed, lifted glove: out until Codex's re-posed plate lands (L5); the profile (00-03)
+# carries "There's a small fee. She pays it." on its own
+drop("00-04")
+
 # --- 9. Codex's new grip in full
 shots()["00-14c"]["c"] = [0.45, 0.38]
 
