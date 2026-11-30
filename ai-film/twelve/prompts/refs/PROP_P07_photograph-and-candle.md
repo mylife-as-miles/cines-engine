@@ -516,4 +516,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `0c57ed76-4a77-4a24-a78c-01b44026ab8e`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/P07_photograph-and-candle_t1.png`; kept with the film as `refs/P07_photograph-and-candle.jpg`. A black frame with an invented young woman, a candle in a white paper cup, no captions. As asked.

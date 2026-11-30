@@ -316,4 +316,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `4181432d-335f-40df-b353-6d7e859f5964`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/S1_evidence-table_t1.png`; kept with the film as `refs/S1_evidence-table.jpg`. At 4K (6336 x 2688). Through the doorway: the steel table under one lamp, exactly four red boxes, four cards reading I, II, III, IV from left to right, the feather, shelving in shadow. The boxes came out as open cubes, taller than the design of P01, their lids with gold ribbon lying behind them.

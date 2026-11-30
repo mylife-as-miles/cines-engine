@@ -528,4 +528,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `9516d0ee-bd79-4092-870c-23268e481795`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/P06_daniels-phone_t1.png`; kept with the film as `refs/P06_daniels-phone.jpg`. A plain black phone, a blue-white screen with a blank disc, no lettering. As asked.

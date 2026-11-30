@@ -496,4 +496,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `1548a5a0-b63e-40af-9cc0-269bf8dceac1`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/P04_the-glove_t1.png`; kept with the film as `refs/P04_the-glove.jpg`. The gloved hand and sleeve are right. Captions under every view and black lines between them, against the prompt. Kept: the hero view alone, cut out (`refs/P04_the-glove.jpg`).

@@ -2,13 +2,13 @@
 
 Film time 1:16 to 1:38 · 22 seconds.
 Mode: reference.
-Attach, in this order: R2 Daniel sheet (@Image 1).
+Attach, in this order: 1. `refs/C02_daniel_sheet.jpg` (Daniel). 2. `refs/E04_the-street.jpg` (the street).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 22 s · sound on.
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP G · THE STREET, CHRISTMAS EVE · BEHIND HIM
-References: @Image 1 — character sheet: DANIEL
+References: @Image 1 — character sheet: DANIEL · @Image 2 — the place: the residential street at night in light snow
 Reference mode · 22 s · 1 shot · 2.35:1 · photoreal live action · spoken English: one speaker, each phrase said a single time · no music
 
 ## SCENE INTENT
@@ -17,7 +17,7 @@ Christmas Eve, night. Daniel has turned his back on the crowd outside the police
 ## GLOBAL LOCKS
 Character identity — DANIEL exactly as @Image 1: man of forty, kind open face, short dark hair, light stubble, charcoal wool coat, grey-blue knitted scarf, no hat, no gloves, a broad hammered gold wedding band on his left hand; two brown paper shopping bags on his right arm, a roll of blue-and-silver wrapping paper sticking out of one. From the sheet take the man, his hair and his clothes only: its grey backdrop is not in the picture. In this clip he is seen only from behind: we never see his face.
 Wardrobe override — none: exactly as his sheet. Snow on his shoulders and in his hair. The phone is at his right ear, in his right hand; the two paper bags hang from his right forearm; his left hand is bare and empty at his side.
-Location / environment continuity — the STREET: quiet residential street, fresh unmarked snow, warm gold windows, white string lights on every roofline, a wreath on every door, bare trees, nobody outside. Houses with low front walls and hedges on the left of the pavement; the road on the right; bare trees along the kerb.
+Location / environment continuity — the STREET: quiet residential street, fresh unmarked snow, warm gold windows, white string lights on every roofline, a wreath on every door, bare trees, nobody outside. Houses with low front walls and hedges on the left of the pavement; the road on the right; bare trees along the kerb. The street, its brick houses, its lit windows, the white lights along the roofs, the low walls and the bare trees are those of @Image 2; take the place and its light from it; where the camera stands and how it moves are as written below.
 Light — night, light snow, no wind. Deep blue; the snow on the ground holds a soft blue light. Gold from every window and white from the string lights along the roofs, small and warm. No street lamps until the gate. The man walking is a dark shape with a gold edge when he passes a window.
 Props and temporal state — the phone stays at his ear for the whole clip, its screen hidden against his head. There is no box yet. Nothing in the frame is red.
 

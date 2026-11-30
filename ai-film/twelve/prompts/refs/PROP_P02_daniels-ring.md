@@ -486,4 +486,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `d2508a30-a19d-457e-a84e-3a28329f7f70`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/P02_daniels-ring_t1.png`; kept with the film as `refs/P02_daniels-ring.jpg`. Six views of one broad hammered gold band, no captions. As asked.

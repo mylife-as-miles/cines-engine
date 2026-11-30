@@ -48,4 +48,4 @@ No text, lettering, names, placards, banners or numbers anywhere. No readable fa
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `5575c355-1c0c-4f4d-b69f-2a5c51d9ece6`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/K02_families_t1.png`; kept with the film as `refs/K02_families.jpg`. Six: three candles in paper cups, two framed photographs, a mitten. As asked.

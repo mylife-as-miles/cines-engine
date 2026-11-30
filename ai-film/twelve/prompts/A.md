@@ -2,13 +2,13 @@
 
 Film time 0:02 to 0:12 · 10 seconds.
 Mode: reference (no first frame).
-Attach, in this order: 1. R1 Detective sheet.
+Attach, in this order: 1. `refs/C01_detective_sheet.jpg` (the Detective). 2. `refs/E01_station-corridor.jpg` (the corridor).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 10 s · sound on.
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP A · POLICE STATION, CORRIDOR, NIGHT · HIS FACE
-References: @Image 1 — character sheet: THE DETECTIVE
+References: @Image 1 — character sheet: THE DETECTIVE · @Image 2 — the place: the station corridor at night
 Reference mode · 10 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
 
 ## SCENE INTENT
@@ -17,7 +17,7 @@ Christmas Eve, night, inside a police station. A detective who has not slept for
 ## GLOBAL LOCKS
 Character identity — THE DETECTIVE exactly as @Image 1: heavyset man in his mid-fifties, short grey hair, three days of grey stubble, tired deep-set eyes. From the sheet take face, hair, build and clothes only: its grey backdrop is not in the picture.
 Wardrobe override — none: dark grey wool overcoat, crumpled white shirt, loosened charcoal tie, plain gold wedding band on his left hand, exactly as his sheet.
-Location / environment continuity — narrow police-station corridor at night, cold green-white strip lights, glass-walled offices down one side, silver tinsel sagging on a noticeboard, a small plastic Christmas tree on the duty desk. The glass-walled offices run down the left of the frame. The noticeboard and the duty desk are behind him. An open doorway is ahead at the right of the frame, reached in the last two seconds.
+Location / environment continuity — narrow police-station corridor at night, cold green-white strip lights, glass-walled offices down one side, silver tinsel sagging on a noticeboard, a small plastic Christmas tree on the duty desk. The glass-walled offices run down the left of the frame. The noticeboard and the duty desk are behind him. An open doorway is ahead at the right of the frame, reached in the last two seconds. The corridor, its strip lights, its glass-walled offices, the noticeboard with its tinsel and the small tree on the desk are those of @Image 2, seen from the other end; take the place and its light from it, not its framing: this clip stays close on his face.
 Light — overhead strip lights, cold green-white, from straight above: a face is top-lit, the brow and cheekbones pale, the eye sockets and the underside of the jaw in shade. Glass-walled offices at one side, lit the same. No warm light except the fairy lights of the small plastic tree, far behind and out of focus.
 Props and temporal state — an old radio on a desk behind the glass; a young officer's hand switches it off at about 7 s. Telephones at ears behind the glass. Nothing is in the Detective's hands.
 

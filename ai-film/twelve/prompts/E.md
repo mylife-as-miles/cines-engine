@@ -1,23 +1,23 @@
 # TWELVE — clip E · Mother, the camera, the rope
 
 Film time 0:43 to 0:58 · 15 seconds.
-Mode: text only (no image). Both of her lines are spoken in the clip.
-Attach: nothing. (1. the steps reference, if it is made: see under the prompt.)
+Mode: reference (no first frame). Both of her lines are spoken in the clip.
+Attach, in this order: 1. `refs/C03_mother_sheet.jpg` (the Mother). 2. `refs/C04_father_sheet.jpg` (the Father). 3. `refs/E03_station-steps.jpg` (the steps).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 15 s · sound on.
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP E · THE STEPS, BEHIND THE PRESS, NIGHT, SNOW · THE ROPE
-References: none
-Text only · 15 s · 1 shot · 2.35:1 · photoreal live action · spoken English: one speaker, each phrase said a single time · no music
+References: @Image 1 — character sheet: THE MOTHER · @Image 2 — character sheet: THE FATHER · @Image 3 — the place: the station steps at night in heavy snow
+Reference mode · 15 s · 1 shot · 2.35:1 · photoreal live action · spoken English: one speaker, each phrase said a single time · no music
 
 ## SCENE INTENT
 What stopped the Detective: behind the press, behind a rope, stand the families, with candles in paper cups and framed photographs held against their chests. A grey-haired mother at the front is looking straight back at him, and she tells him to answer. A news camera goes for her face and the man beside her puts it aside. Then the film's own camera has had enough and slides away down the rope, past hands. It is grief with nowhere to go.
 
 ## GLOBAL LOCKS
-Character identity — THE MOTHER: woman in her sixties, grey hair, black wool coat, a framed photograph of a young woman held against her chest. A lined, strong, tired face; no hat; snow in her hair. THE FATHER, beside her: a man in his sixties, grey-haired, in a dark navy coat, holding another framed photograph against his chest.
+Character identity — THE MOTHER exactly as @Image 1: woman in her sixties, grey hair, black wool coat, a framed photograph of a young woman held against her chest. A lined, strong, tired face; no hat; snow in her hair. THE FATHER, beside her, exactly as @Image 2: a man in his late sixties, white-haired, in a dark navy coat, holding another framed photograph against his chest. From the two sheets take faces, hair, build and clothes only: their grey backdrop is not in the picture.
 Wardrobe override — none. Everyone at the rope wears dark winter coats: black, charcoal, navy, grey; scarves grey or cream. Nobody wears red.
-Location / environment continuity — outside a police station at night, behind the press: one thick rope at waist height between low posts runs across the frame. Behind it, a small group of families, eight or ten people, close together. The station's steps, its microphones and the hard white light are behind the camera, where they are all looking.
+Location / environment continuity — outside a police station at night, behind the press: one thick rope at waist height between low posts runs across the frame. Behind it, a small group of families, eight or ten people, close together. The station's steps, its microphones and the hard white light are behind the camera, where they are all looking. The square, the snow and the light are those of @Image 3, seen from among the families: take the weather and the light from it, not its framing.
 Light — night, heavy snow. Behind the press, away from the lights, the families at the rope are lit from below by their own candles in paper cups, warm and weak, and by the white spill at their backs. The night round them is deep blue.
 Props and temporal state — candles in white paper cups, small steady flames. Four framed photographs, each held against a chest, the pictures soft and small.
 
@@ -74,7 +74,7 @@ Grief with nowhere to go: we are ashamed to keep looking at these people, and gu
 
 The pack's first thing to give up is the business with the news camera, seconds 8 to 11. E becomes 12 seconds. Change these lines and nothing else:
 
-- Mode line: `Text only · 12 s · 1 shot · ...`
+- Mode line: `Reference mode · 12 s · 1 shot · ...`
 - SCENE INTENT: delete the sentence "A news camera goes for her face and the man beside her puts it aside."
 - [TIME] `0.0–12.0 s`
 - [CAM] `0–3 s: out of the blur, landing on her. 3–8 s: it holds on her, breathing. 8–12 s: it sinks to the height of hands and slides to the right along the rope, steadily. At about 11 s a dark coat crosses close in front of the lens from the right and the frame goes black. The last half second is nothing but black.`
@@ -84,9 +84,6 @@ The pack's first thing to give up is the business with the news camera, seconds 
 - CONTINUITY [NEGATIVE]: "readable writing, signs, badges or lettering on the news camera" becomes "readable writing, signs or badges · a news camera in the frame".
 - GENERATION PRIORITY ORDER: delete item 4.
 
-## If the steps reference is made
-
-Attach it first and alone. The mode line becomes `Reference mode · 15 s · ...`. The References line becomes: `@Image 1 — the place: the station steps at night in heavy snow`. In the location lock add at the end: `The square, the snow and the light are those of @Image 1, seen from the other side: take the weather and the light from it, not its framing.`
 
 ## In the edit
 

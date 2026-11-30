@@ -48,4 +48,4 @@ No text, lettering, logos, emblems, station names or numbers anywhere: not on a 
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `6f18652e-18be-4334-ad08-9d20d4627d3f`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/K01_press_t1.png`; kept with the film as `refs/K01_press.jpg`. Six: two reporters with plain microphones, two photographers, two camera operators; blank passes. A red camera strap drained of colour here.

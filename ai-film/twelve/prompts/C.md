@@ -2,13 +2,13 @@
 
 Film time 0:18 to 0:26 · 8 seconds.
 Mode: reference (no first frame).
-Attach, in this order: 1. R1 Detective sheet.
+Attach, in this order: 1. `refs/C01_detective_sheet.jpg` (the Detective). 2. `refs/E01_station-corridor.jpg` (the corridor).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 8 s · sound on.
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP C · POLICE STATION, THE STREET DOORS · THE RING
-References: @Image 1 — character sheet: THE DETECTIVE
+References: @Image 1 — character sheet: THE DETECTIVE · @Image 2 — the place: the station corridor and its frosted street doors
 Reference mode · 8 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
 
 ## SCENE INTENT
@@ -17,7 +17,7 @@ The Detective reaches the frosted-glass street doors at the end of the corridor 
 ## GLOBAL LOCKS
 Character identity — THE DETECTIVE exactly as @Image 1: heavyset man in his mid-fifties, short grey hair, three days of grey stubble, tired deep-set eyes. Here he is seen from behind, and then his left hand. From the sheet take build, hair and clothes only: its grey backdrop is not in the picture.
 Wardrobe override — none: dark grey wool overcoat, crumpled white shirt, loosened charcoal tie, plain gold wedding band on his left hand, exactly as his sheet.
-Location / environment continuity — the end of the same narrow police-station corridor at night, cold green-white strip lights overhead. In front of him, filling the frame beyond his shoulders: double street doors of frosted glass. Beyond the glass it is night, and white flashes go off there, one after another, with no sound.
+Location / environment continuity — the end of the same narrow police-station corridor at night, cold green-white strip lights overhead. In front of him, filling the frame beyond his shoulders: double street doors of frosted glass. Beyond the glass it is night, and white flashes go off there, one after another, with no sound. The corridor and the frosted-glass street doors at its end are those of @Image 2; take the place and its light from it, not its framing: this clip stays close behind him.
 Light — overhead strip lights, cold green-white, from straight above: a face is top-lit, the brow and cheekbones pale, the eye sockets and the underside of the jaw in shade. Here the frosted glass is a pale grey wall that flares white with each flash and puts a white edge on his shoulders, his sleeve and his hand.
 Props and temporal state — a plain, smooth, narrow gold wedding band on the ring finger of his left hand. A phone in his coat pocket, never seen. His hands are empty.
 

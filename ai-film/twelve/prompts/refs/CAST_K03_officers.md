@@ -48,4 +48,4 @@ No text, lettering, numbers, crest, badge, name tag or insignia anywhere on any 
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `f9f39add-1618-478b-a8d2-1df16686b8b1`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/K03_officers_t1.png`; kept with the film as `refs/K03_officers.jpg`. Six in white shirts and black ties, two with handsets; some shirts carry faint stains.

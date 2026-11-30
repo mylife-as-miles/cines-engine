@@ -2,13 +2,13 @@
 
 Film time 0:58 to 1:16 · 18 seconds.
 Mode: reference (no first frame).
-Attach, in this order: 1. R2 Daniel sheet. (2. the steps reference, if it is made: see under the prompt.)
+Attach, in this order: 1. `refs/C02_daniel_sheet.jpg` (Daniel). 2. `refs/C02_daniel_left-hand.jpg` (his hand and ring). 3. `refs/E03_station-steps.jpg` (the steps).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 18 s · sound on.
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP F · THE EDGE OF THE CROWD, NIGHT, SNOW · DANIEL, THE PHONE, THE CORNER
-References: @Image 1 — character sheet: DANIEL
+References: @Image 1 — character sheet: DANIEL · @Image 2 — his left hand and the ring on it · @Image 3 — the place: the station steps at night in heavy snow
 Reference mode · 18 s · 1 shot · 2.35:1 · photoreal live action · spoken English: one speaker, each phrase said a single time · no music
 
 ## SCENE INTENT
@@ -17,7 +17,7 @@ The film changes whom it follows. At the back edge of the crowd a bare hand digs
 ## GLOBAL LOCKS
 Character identity — DANIEL exactly as @Image 1: man of forty, kind open face, short dark hair, light stubble. From the sheet take face, hair, build, clothes and the ring only: its grey backdrop is not in the picture.
 Wardrobe override — none: charcoal wool coat, grey-blue knitted scarf, no hat, no gloves, a broad hammered gold wedding band on his left hand; two brown paper shopping bags on his right arm, a roll of blue-and-silver wrapping paper sticking out of one. Snow on his shoulders and in his hair.
-Location / environment continuity — the back edge of a crowd on the pavement outside a police station at night, in heavy snow. The station's steps and its hard white light are out of the frame to the left; the crowd's backs are between him and them. To the right the pavement runs along a dark brick building to its corner.
+Location / environment continuity — the back edge of a crowd on the pavement outside a police station at night, in heavy snow. The station's steps and its hard white light are out of the frame to the left; the crowd's backs are between him and them. To the right the pavement runs along a dark brick building to its corner. His left hand and the broad hammered gold band on it are those of @Image 2. The square, the snow and the light are those of @Image 3, seen from the back of the crowd: take the weather and the light from it, not its framing.
 Light — night, heavy snow. Hard white television lights from the press's side; flashbulbs burst white and are gone. Here, at the edge of it, the white spill and the flashes come from the left of the frame: on the left side of his face, his raised hand and the ring; the right side of his face is in the deep blue of the night.
 Props and temporal state — a dark phone, buzzing in his left coat pocket at the first frame; nothing readable on its screen. The bags are plain brown paper, no printing. The ring's dimpled surface throws back each flash as small white points.
 
@@ -69,9 +69,6 @@ Each quoted phrase is spoken a single time, word for word, by Daniel, in the ord
 Warmth with a cold thread through it: he is kind, he is going home to someone who loves him, and we noticed his ring.
 ```
 
-## If the steps reference is made
-
-Attach it second. In the References line add: `· @Image 2 — the place: the station steps at night in heavy snow`. In the location lock add at the end: `The square, the snow and the light are those of @Image 2, seen from the back of the crowd: take the weather and the light from it, not its framing.`
 
 ## In the edit
 

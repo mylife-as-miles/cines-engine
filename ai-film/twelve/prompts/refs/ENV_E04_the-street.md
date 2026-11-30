@@ -258,4 +258,4 @@ Do not print any caption, label, title, letter or number anywhere in the image.
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `b1119b86-8197-404c-b9da-77d715caf745`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/E04_the-street_t1.png`; kept with the film as `refs/E04_the-street.jpg`. Terraced brick houses, gold windows, white lights along the roofs, wreaths, bare trees, unmarked snow. As asked; no red.

@@ -513,4 +513,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `35095e58-ef11-4fd3-8571-068ba4c19157`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/P03_four-worn-rings_t1.png`; kept with the film as `refs/P03_four-worn-rings.jpg`. Exactly four plain bands of four widths in every view, no captions. As asked.

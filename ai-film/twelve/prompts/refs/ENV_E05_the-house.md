@@ -258,4 +258,4 @@ Do not print any caption, label, title, letter or number anywhere in the image.
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `4a3a6906-be67-433e-a03d-c97dd191e8fc`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/E05_the-house_t1.png`; kept with the film as `refs/E05_the-house.jpg`. The low iron gate between brick gateposts under the gold lamp, the garden, the snowman with a blue scarf (its nose is an orange carrot), the house with its wreath and one lit window with the tree and a blue-white screen. As asked; no red.

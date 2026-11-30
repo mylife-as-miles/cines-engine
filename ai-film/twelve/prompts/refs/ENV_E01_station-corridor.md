@@ -258,4 +258,4 @@ Do not print any caption, label, title, letter or number anywhere in the image.
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `f27bba75-9980-4f39-b624-e79339a1cf53`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/E01_station-corridor_t1.png`; kept with the film as `refs/E01_station-corridor.jpg`. The corridor toward the frosted street doors: strip lights, tinsel on the noticeboard, the small tree, the radio, the advent calendar, officers behind glass. Depth and light as asked. The calendar was printed in red: drained here.

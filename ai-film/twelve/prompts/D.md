@@ -2,13 +2,13 @@
 
 Film time 0:26 to 0:43 · 17 seconds.
 Mode: reference (no first frame).
-Attach, in this order: 1. R1 Detective sheet. (2. the steps reference, if it is made: see under the prompt.)
+Attach, in this order: 1. `refs/C01_detective_sheet.jpg` (the Detective). 2. `refs/E03_station-steps.jpg` (the steps).
 Video Studio: Seedance 2.5 · Draft · 21:9 · 17 s · sound on.
 
 ```text
 # AUTEUR VIDEO PROMPT
 ## TWELVE — CLIP D · POLICE STATION, THE STEPS, NIGHT, SNOW · THE QUESTION
-References: @Image 1 — character sheet: THE DETECTIVE
+References: @Image 1 — character sheet: THE DETECTIVE · @Image 2 — the place: the station steps at night in heavy snow
 Reference mode · 17 s · 1 shot · 2.35:1 · photoreal live action · no word spoken that can be made out · no music
 
 ## SCENE INTENT
@@ -17,7 +17,7 @@ Christmas Eve, night, heavy snow. The Detective comes out of the station to face
 ## GLOBAL LOCKS
 Character identity — THE DETECTIVE exactly as @Image 1: heavyset man in his mid-fifties, short grey hair, three days of grey stubble, tired deep-set eyes. From the sheet take face, hair, build and clothes only: its grey backdrop is not in the picture.
 Wardrobe override — none: dark grey wool overcoat, crumpled white shirt, loosened charcoal tie, plain gold wedding band on his left hand, exactly as his sheet. Snow gathers on his shoulders and in his hair.
-Location / environment continuity — broad stone steps and double doors with a wreath, a cluster of microphones on stands, hard white television lights, flashbulbs, heavy snow, a rope line, a tall Christmas tree in gold lights far across the square. He comes out of the doors at the top of the steps; the microphones stand at the front edge of the top step; the press is below him; far across the square, beyond the press, the tree, nobody near it. The wreath is plain green.
+Location / environment continuity — broad stone steps and double doors with a wreath, a cluster of microphones on stands, hard white television lights, flashbulbs, heavy snow, a rope line, a tall Christmas tree in gold lights far across the square. He comes out of the doors at the top of the steps; the microphones stand at the front edge of the top step; the press is below him; far across the square, beyond the press, the tree, nobody near it. The wreath is plain green. The steps, the doors, the wreath, the microphones and the snow are those of @Image 2; take the place and its light from it, not its framing: this clip stays close.
 Light — night, heavy snow. Hard white television lights from the press's side, low and in front: on the Detective they light the front of his face and coat, and the far side of his face falls off into the blue night; flashbulbs burst white and are gone. Far across the square the city's tree is gold and out of focus.
 Props and temporal state — the microphones are plain black and grey, with no badges or lettering; snow settles on them. His hands are empty.
 
@@ -68,9 +68,6 @@ The Detective makes no speech sound at any time. No word from the press can be m
 Shame in public: the silence of a man asked the one thing he cannot answer, in front of the people it matters to most. We have to see what stopped him.
 ```
 
-## If the steps reference is made
-
-Attach it second. In the References line add: `· @Image 2 — the place: the station steps at night in heavy snow`. In the location lock, after "nobody near it." add: `The steps, the doors, the wreath, the microphones and the snow are those of @Image 2; take the place and its light from it, not its framing: this clip stays close.`
 
 ## In the edit
 

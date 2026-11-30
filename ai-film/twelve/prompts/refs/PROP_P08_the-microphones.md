@@ -512,4 +512,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `a7403a5e-62cd-49ac-83e6-bdec2c266a10`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/P08_the-microphones_t1.png`; kept with the film as `refs/P08_the-microphones.jpg`. A cluster of black, grey and blue windshields on three stands, no lettering; the stands have odd cross-bars with empty clips.

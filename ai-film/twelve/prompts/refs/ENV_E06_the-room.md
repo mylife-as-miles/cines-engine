@@ -259,4 +259,4 @@ Do not print any caption, label, title, letter or number anywhere in the image.
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `70cb4e04-ce07-4912-a7e8-448e08e1cc88`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/E06_the-room_t1.png`; kept with the film as `refs/E06_the-room.jpg`. The frosted pane, the tree, the kitchen doorway: right. **The television stands with its back to the window**, so its screen cannot be seen from outside: the still of the window needs it turned. To be made again.

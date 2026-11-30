@@ -260,4 +260,4 @@ Do not print any caption, label, title, letter or number anywhere in the image.
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `7a252b40-228e-4afd-ac07-081183ae2d41`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/E03_station-steps_t1.png`; kept with the film as `refs/E03_station-steps.jpg`. From the flank of the press: the steps, doors and wreath, the microphones, the press under two white lights, the families at the rope with candles, the gold tree far across the square, a photographer large in the corner. A wide with depth. One small red coat among the families drained here.

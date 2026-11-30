@@ -498,4 +498,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, all sixteen": job `96e9dc8d-d026-4b9c-83cb-a9a42828773b`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/P05_daniels-shopping_t1.png`; kept with the film as `refs/P05_daniels-shopping.jpg`. Two brown paper bags, the blue-and-silver roll, the batteries. Measurements printed beside the bags ("41 cm" ...), against the prompt: the figures painted out here, their thin rules left.
