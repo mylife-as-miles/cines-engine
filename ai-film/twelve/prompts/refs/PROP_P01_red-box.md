@@ -533,4 +533,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `167a95cd-565d-4005-a9eb-9becdc0fbd1b`, sent as model `nano_banana_pro` (the account's record names `nano_banana_2`), 16:9, 2K. Quoted 2 credits. `out/refs/PROP_P01_red-box_t1.png`. The four closed views are right: matte deep red, the lid a third of the height, the gold ribbon cross and flat bow, the white card at the front right quarter with one black V. Two faults: a caption printed under every view, and the open view's insert has three slots, not five. Mended here, free (`tools/mend_refs.py`): the captions and the open view painted out to the backdrop; the reference kept with the film is `refs/P01_red-box.jpg`, four closed views. The V is a clean drawn letter, not visibly hand-inked.

@@ -48,4 +48,4 @@ No text, labels, captions, names, numbers or typography anywhere. No props. No r
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `d7e4662c-e565-4762-8639-8906e745d107`, sent as model `nano_banana_pro` (the account's record of the job names the model `nano_banana_2`), 16:9, 2K (2752 x 1536). Quoted 2 credits. `out/refs/CAST_C03_mother_t1.png`; kept with the film as `refs/C03_mother_cast.jpg`. As asked: sixties, slight, grey hair to the jaw, black coat buttoned to the neck, grey scarf, eyes red at the rims.

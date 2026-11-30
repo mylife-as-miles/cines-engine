@@ -48,4 +48,4 @@ No text, lettering, numbers, crest, badge, name tag or insignia anywhere on the 
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `fbb68f90-2b95-4757-aa25-2c8d867313d6`, sent as model `nano_banana_pro` (the account's record of the job names the model `nano_banana_2`), 16:9, 2K (2752 x 1536). Quoted 2 credits. `out/refs/CAST_C07_young-officer_t1.png`; kept with the film as `refs/C07_young-officer_cast.jpg`. As asked: twenty-four, slim, white short-sleeved uniform shirt, black tie, plain black shoulder straps, no lettering or badge.

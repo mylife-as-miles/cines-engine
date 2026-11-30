@@ -48,4 +48,4 @@ No text, labels, captions, names, numbers or typography anywhere. No props. No r
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `f4d8f3e3-84d6-4576-96db-65cace792d1f`, sent as model `nano_banana_pro` (the account's record of the job names the model `nano_banana_2`), 16:9, 2K (2752 x 1536). Quoted 2 credits. `out/refs/CAST_C06_anna_t1.png`; kept with the film as `refs/C06_anna_cast.jpg`. As asked: thirty-eight, dark hair tied back, cream cable-knit jumper, blue-grey jeans, grey socks. A thin white line between the two panels.

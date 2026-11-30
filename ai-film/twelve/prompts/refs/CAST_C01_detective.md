@@ -48,4 +48,4 @@ No text, labels, captions, names, numbers or typography anywhere. No props. No b
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `ff3a1895-9d39-482c-85c3-ec35e53454bf`, sent as model `nano_banana_pro` (the account's record of the job names the model `nano_banana_2`), 16:9, 2K (2752 x 1536). Quoted 2 credits. `out/refs/CAST_C01_detective_t1.png`; kept with the film as `refs/C01_detective_cast.jpg`. As asked: heavyset, mid-fifties, grey hair and stubble, tired deep-set eyes, the creased dark grey overcoat, white shirt, loosened charcoal tie.

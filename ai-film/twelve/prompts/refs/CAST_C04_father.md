@@ -48,4 +48,4 @@ No text, labels, captions, names, numbers or typography anywhere. No props. No r
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `73954849-34cf-4882-9084-195aa08adcbb`, sent as model `nano_banana_pro` (the account's record of the job names the model `nano_banana_2`), 16:9, 2K (2752 x 1536). Quoted 2 credits. `out/refs/CAST_C04_father_t1.png`; kept with the film as `refs/C04_father_cast.jpg`. As asked: tall, spare, late sixties, white hair, navy overcoat, grey scarf. A thin white line between the two panels.

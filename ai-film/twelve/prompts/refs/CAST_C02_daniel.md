@@ -48,4 +48,4 @@ No text, labels, captions, names, numbers or typography anywhere. No props, no b
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `78b3f5bf-524c-41b7-9b77-210b3be4b9c3`, sent as model `nano_banana_pro` (the account's record of the job names the model `nano_banana_2`), 16:9, 2K (2752 x 1536). Quoted 2 credits. `out/refs/CAST_C02_daniel_t1.png`; kept with the film as `refs/C02_daniel_cast.jpg`. As asked: forty, a kind open face, charcoal coat, grey-blue scarf, brown boots; the ring broad and hammered. One fault: the hand panel is a right hand. Mended here, free: the panel mirrored (`refs/C02_daniel_cast.jpg`, `refs/C02_daniel_left-hand.jpg`).

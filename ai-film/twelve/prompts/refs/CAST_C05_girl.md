@@ -48,4 +48,4 @@ No text, labels, captions, names, numbers, pictures or patterns on the pyjamas o
 
 ## Takes
 
-None yet.
+- t1, 30 November: job `f3b06e86-a16e-4fc8-b403-de3dbd3f851f`, sent as model `nano_banana_pro` (the account's record of the job names the model `nano_banana_2`), 16:9, 2K (2752 x 1536). Quoted 2 credits. `out/refs/CAST_C05_girl_t1.png`; kept with the film as `refs/C05_girl_cast.jpg`. As asked in clothes and hair (pale yellow pyjamas, two dark plaits, bare feet); the plaits longer than asked. She came out East Asian in appearance; Daniel and Anna as cast are white Europeans. In the film she is only seen from behind. Told to the author.
