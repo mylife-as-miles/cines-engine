@@ -113,3 +113,11 @@ What it is, looked at as a picture beside the film:
 - The colour is the style's, not the film's: violet in every shadow, cream where the film is cool grey.
 
 Not judged by the author yet.
+
+## The author's verdict; on hold (30 November)
+
+On the council scene, sent last: **"No not like this...."** Then: **"Let's hold on this for now. We have another movie to work on... We will continue weight of Heaven later."**
+
+Not approved, and stopped here. What exactly was wrong was not said, and is not guessed at in this record: when the film is taken up again, ask before building anything on this test. The drawn cathedral was sent one message earlier and has no verdict of its own.
+
+Spent on the whole experiment: 2.5 credits, the one still of Serath. Everything after it was made here, free.
