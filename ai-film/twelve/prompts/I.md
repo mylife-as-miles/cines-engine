@@ -73,7 +73,7 @@ Dread arriving in a kind face. And the helplessness of being turned away from hi
 
 - The child, clear, still behind glass: "On the fifth day of Christmas my true love sent to me" from 1:57 to 2:02, and then nothing. Her silence is what he hears: she is silent from 2:02 to 2:25.
 - The low tone goes on rising under it.
-- The join into J is a dark shape (the gatepost): cut where both sides are darkest. J starts on its still, where the gatepost fills the left two thirds of the frame, so the gatepost goes on sliding off to the left.
+- The join into J is a dark shape (the gatepost): cut where both sides are darkest. J begins inside the same gatepost, dark and filling the frame, and the gatepost goes on sliding off to the left; overlap four frames if one side never goes fully dark.
 
 ## Takes
 
