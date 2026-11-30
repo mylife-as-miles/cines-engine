@@ -179,6 +179,15 @@ drop("00-04")
 # --- 9. Codex's new grip in full
 shots()["00-14c"]["c"] = [0.45, 0.38]
 
+# --- 10. hands that read as appearing from nowhere at the cut's framing (hands audit after the author's note on 00:04)
+S = shots()
+# the officer's fist on the tote's handles: the centred push (1.10-1.28) cropped his sleeve off the right edge, leaving a
+# fist in the corner; framed right and pushed slower (1.10-1.18), his arm runs in from the edge to the handles
+S["00-14b"].update(c=[0.545, 0.47], speed=2.5)
+# Dawn packing: in hotel_room/pack her hands render white against her skin-toned arm and the hand on the duffel has no
+# forearm (L5 addendum to Codex); framed low on the purse going into the duffel, no hand in frame start to end
+S["03-14"].update(c=[0.6, 0.685], z=1.6)
+
 # --- 8. sound
 cut["sound"]["v35"].update({"card_boost_db": 14.0, "loop_xfade": 1.0, "silence_keep_room": True, "bed_haas_ms": 12,
                             "end_fade": 2.5, "tp_max": -2.0})

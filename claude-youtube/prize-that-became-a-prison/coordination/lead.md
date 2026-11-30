@@ -1349,3 +1349,14 @@ the insert back, at the same framing, and check it at its first and last zoom, a
   third inside the insert's crop (centre 0.43, 0.74 at zoom 1.75-1.95), running from the cuff back toward her body
   at a believable angle, with the sleeve's fold and a soft shadow under the wrist. When the plate is in, I will check
   it at that crop, enlarged, before it goes into a cut.
+- **Addendum 2 (hands audit of v3.6, every hand at the framing the cut uses).** Two more plates have hands that read as
+  placed rather than attached. In the cut I have framed around both for now.
+  1. `hotel_room/pack`: Dawn's hands render white, like gloves, against her skin-toned arm (the hand material is missing
+     on this camera's figure). The hand pressing on the duffel has no forearm leading to it: the near arm hides it, so
+     it reads as a loose white shape. Please give the hands her skin material and either show the far forearm or pose
+     that hand so it is clearly hers (wrist and cuff visible). The cut holds on the purse going into the duffel until then.
+  2. `inspection_room/handbags_touch` (optional): the officer's hand is a closed lump over both tote handles. Fingers
+     wrapped round the handles, the thumb over them, would read as a grip. The cut now keeps his sleeve in frame, so
+     the arm is connected; this is polish.
+  Everything else checked at its tightest framing passes: the check-in profile, Dawn's suitcase grip (C57), the family
+  table, the kitchen typing, both phone grips at the glass, and Tim's hands on the statement.
