@@ -1343,3 +1343,9 @@ sliding her passport and boarding pass to the agent: the `rest_hand(... passing=
 Please check the same hand in `profile` (0:03) and `wide` so the three cameras agree. I have taken the insert out of
 v3.6 until your plate lands: the profile carries the line alone. When you push, tell me the commit and I will put
 the insert back, at the same framing, and check it at its first and last zoom, as with C57.
+- **Addendum (the author, on the same shot: "I just feel like it appeared there").** In the insert framing the hand reads
+  as placed on the ledge, not as part of her, because no forearm leads into it. The cuff ends in a hard black ring at
+  the frame's edge, and the palm carries no weight. Please make the forearm visible in the shoulder camera's lower
+  third inside the insert's crop (centre 0.43, 0.74 at zoom 1.75-1.95), running from the cuff back toward her body
+  at a believable angle, with the sleeve's fold and a soft shadow under the wrist. When the plate is in, I will check
+  it at that crop, enlarged, before it goes into a cut.
