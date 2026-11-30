@@ -1,0 +1,81 @@
+# TWELVE — clip D · Steps, the question, silence
+
+Film time 0:26 to 0:43 · 17 seconds.
+Mode: reference (no first frame).
+Attach, in this order: 1. R1 Detective sheet. (2. the steps reference, if it is made: see under the prompt.)
+Video Studio: Seedance 2.5 · Draft · 21:9 · 17 s · sound on.
+
+```text
+# AUTEUR VIDEO PROMPT
+## TWELVE — CLIP D · POLICE STATION, THE STEPS, NIGHT, SNOW · THE QUESTION
+References: @Image 1 — character sheet: THE DETECTIVE
+Reference mode · 17 s · 1 shot · 2.35:1 · photoreal live action · no word spoken that can be made out · no music
+
+## SCENE INTENT
+Christmas Eve, night, heavy snow. The Detective comes out of the station to face a shouting press. At the microphones he lifts a hand and they go quiet. One question is put to him. He opens his mouth to answer, sees who is standing beyond the cameras, and nothing comes. The camera goes where he is looking. A man fails in public before a word of his is heard.
+
+## GLOBAL LOCKS
+Character identity — THE DETECTIVE exactly as @Image 1: heavyset man in his mid-fifties, short grey hair, three days of grey stubble, tired deep-set eyes. From the sheet take face, hair, build and clothes only: its grey backdrop is not in the picture.
+Wardrobe override — none: dark grey wool overcoat, crumpled white shirt, loosened charcoal tie, plain gold wedding band on his left hand, exactly as his sheet. Snow gathers on his shoulders and in his hair.
+Location / environment continuity — broad stone steps and double doors with a wreath, a cluster of microphones on stands, hard white television lights, flashbulbs, heavy snow, a rope line, a tall Christmas tree in gold lights far across the square. He comes out of the doors at the top of the steps; the microphones stand at the front edge of the top step; the press is below him; far across the square, beyond the press, the tree, nobody near it. The wreath is plain green.
+Light — night, heavy snow. Hard white television lights from the press's side, low and in front: on the Detective they light the front of his face and coat, and the far side of his face falls off into the blue night; flashbulbs burst white and are gone. Far across the square the city's tree is gold and out of focus.
+Props and temporal state — the microphones are plain black and grey, with no badges or lettering; snow settles on them. His hands are empty.
+
+## MOVIE COLOR
+Deep blue night, hard white light, snow brighter than any face, his grey coat; far off one soft gold shape, the tree. No red anywhere. Low key: the lit side of his face a little under a normal exposure and fully readable; the night behind is deep blue, never black, never grey. Fine grain.
+Influences, each with its purpose — Denis Villeneuve, Prisoners and Sicario: dread in cold weather; a face lit hard from one side. James Cameron: where a look goes. Alfonso Cuarón, Children of Men: one unbroken shot that comes round a man and leaves him.
+Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
+
+## VOICE DNA (immutable)
+The Detective does not speak in this clip: his mouth opens once and no sound comes. The press is a wall of voices in which no word can be made out.
+
+## AUDIO DESIGN
+0–8 s: flashbulbs going off; a wall of voices shouting over one another, no word clear, falling away to nothing by 8 s. 8–17 s: quiet: snow falling, camera shutters, his breath. No music.
+
+## FIRST-FRAME ANCHOR
+The clip begins in pure white. Within the first second the white breaks up into single flashes and falling snow, and the dark shape of his head and right shoulder is there, close, at the left of the frame, seen from behind.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–17.0 s
+[CAM] close, 85 mm, handheld at the height of his head; shallow focus. 0–4 s: over his right shoulder, moving forward with him. 4–9 s: the camera comes round his right side in one steady arc to his face and settles on a close-up, his face on the right third of the frame, turned three-quarters toward the left of the frame. 9–16 s: it holds on his face, breathing. At 16 s it whips hard to the left, the way he is looking, into pure sideways motion blur. The last half second is nothing but blur.
+[BLOCK] 0–4 s, over the shoulder: the back of his grey head and his dark shoulder at the left of the frame; beyond him, out of focus, flashes, lifted cameras and the heads of the press below, snow driving through white light, and far off the soft gold tree. 4–17 s, his face: the microphones at the bottom edge of the frame, soft; behind him, soft, the station doors and the wreath. His eyes are on people to the left of the lens and never meet it.
+[ACT] 0–4 s: he steps out onto the top step into the flashes and walks forward to the microphones. 4–9 s: he reaches them as the camera comes round. He lifts one hand, palm out, no higher than his chest, and holds it there; the shouting falls away; the hand comes down. 9–12 s: quiet. He listens to a question from someone below him, a little to the left of the lens: his head tips a fraction, his eyes on that person. 12–17 s: he draws breath and opens his mouth to answer. His eyes move off the questioner, further to the left of the frame and further away, to something beyond the cameras, and stay there. The breath goes out of him. No word comes. His mouth closes slowly. Snow settles on the microphones and on his shoulders.
+[DIALOGUE] / V.O. (no dialogue: he never speaks; no reporter's words are clear)
+[SFX] flashbulbs, in front; a wall of voices from in front and below, falling away by 8 s; then snow, camera shutters, his breath, close.
+[STATE OUT] pure sideways motion blur, deep blue and white, travelling left.
+
+## PERFORMANCE ARC
+THE DETECTIVE: he walks out holding himself together → the raised hand is the last authority he has → he means to answer → he sees who is watching, and the answer leaves him.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The film's question is asked here and not answered. The camera follows his look and never comes back to him.
+
+## PHYSICS LOCKS
+Natural real-time speed. One continuous take, no cuts. Heavy snow falls straight and steadily, bright where the white light catches it; flakes gather and stay on wool, hair and the microphones. Breath shows in the cold. Eyes move at a living pace.
+
+## AUDIO LOCKS
+The Detective makes no speech sound at any time. No word from the press can be made out. No narration, no announcer. No music, no score.
+
+## CONTINUITY LOCKS
+[POSITIVE] the Detective as his sheet, one face throughout · snow on his shoulders · hard white light on the front of his face from the press's side, the far side in blue shade · heavy snow · the doors and a plain green wreath behind him, soft · out of pure white at the start, a whip to the left at the end
+[NEGATIVE] a look into the lens · the Detective speaking · any clear spoken word · anything red, on the wreath, the microphones or the press · lettering or badges on microphones, cameras or clothing · sharp faces in the crowd · a cut · slow motion · captions or subtitles
+
+## GENERATION PRIORITY ORDER
+1. The Detective's identity from the sheet, one face throughout  2. The performance from 9 s to 16 s: he listens, opens his mouth, his eyes go past the cameras to the left, and no word comes  3. One continuous handheld shot out of pure white: over his shoulder, round to his face, held, then a hard whip left into blur  4. Nobody's face sharp but his  5. Hard white light from the press's side, blue night, heavy snow, the far gold tree  6. Sound: voices falling away by 8 s, then snow, shutters, breath; no clear words; no music
+
+## FINAL STATE
+Shame in public: the silence of a man asked the one thing he cannot answer, in front of the people it matters to most. We have to see what stopped him.
+```
+
+## If the steps reference is made
+
+Attach it second. In the References line add: `· @Image 2 — the place: the station steps at night in heavy snow`. In the location lock, after "nobody near it." add: `The steps, the doors, the wreath, the microphones and the snow are those of @Image 2; take the place and its light from it, not its framing: this clip stays close.`
+
+## In the edit
+
+Three reporters between 0:27 and 0:31, shouted over each other, the last one clear: "Detective!", "Four nights, four dead!", "What about the presents?" Then one voice alone in the quiet at 0:35 (9 s of the clip): "Is it true he's promised twelve?" C to D is a flash: cut on the white. D to E is a whip: cut inside the blur.
+
+## Takes
+
+None yet.
