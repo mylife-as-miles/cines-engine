@@ -69,5 +69,11 @@ Independent reads, bar 42/60 (a new reader each round):
   stitch, parted on its dark inside, the halo pulled in, the skin out of magenta, 12 YEARS again (clear of the
   timestamp); C's highlights rolled off (forehead, chin), lips eased 25 %, shadow side cooled, the spike opened out,
   the window moved clear of her hair with its light falling from it; the sheet's feeds now carry the timestamp badge.
+- Round 4: B 38, C 38, A 37 (still under the bar; the four readers' totals sit between 29 and 41). What the reader
+  held against all three: soft, upscaled family snapshots; flat drawn props (windows, seam, beams); pieces side by side
+  rather than one picture; the lining's secret not legible at 160 px. Its leads: C rebuilt on the sharper uniform
+  portrait (photo 04), lit into the cell, the window dimmed and set behind her head; B's words not repeating its
+  title (LIFE., or another title); A's YES. in quotes as her answer, the bag on an inspection counter. Not yet done:
+  the author has the set (30 Nov 2026).
 
 **Winner:** to be filled in from YouTube's Test & Compare.
