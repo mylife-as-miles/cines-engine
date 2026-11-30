@@ -71,23 +71,13 @@ Composition, named for each clip in its prompt: over the shoulder (the gate), fr
 
 ## Voices
 
-Who speaks inside a clip (the mouth is seen): the MOTHER in E; DANIEL in F, G, H and I. Everyone else is laid in the edit and never has a visible mouth: the Detective, Anna, the reporters, the child.
-
-VOICE DNA (immutable; copied unchanged into every prompt where the person speaks):
-
-- **DANIEL**: Plain modern British English with no strong regional colour. A man of forty with a warm mid-range voice, unhurried, close to the phone: he speaks quietly because he is speaking to his wife, with a smile that can be heard. He never projects. When he is afraid the voice drops lower and flatter and loses all its breath of laughter; it does not rise.
-- **MOTHER**: Plain British English. A woman in her sixties, a low voice that has not been used for days: it starts quiet and shaking, held in; when it breaks it is hoarse and torn, pushed out on one breath, cracking on the last word. Never shrill, never theatrical.
-- **DETECTIVE** (laid in the edit): Plain British English, mid-fifties, a low heavy voice worn by four nights without sleep. Through a loudspeaker he is asking, not ordering. On the television he is too firm: a man who needs what he says to be true.
-- **ANNA** (laid in the edit): Plain British English, late thirties, light and amused, half whispering so as not to disturb the child; at the end, small and unsure.
-- **THE CHILD** (laid in the edit): a girl of five, singing with great care, a little flat, breathing in the wrong places; then a whisper, counting; then the top of her voice.
-
-The accent is my reading of the script's own words ("pavement", "jumper", "pyjamas", "duty desk"); the pack says only "in English, neutral accent". One word here changes it everywhere.
+The voices are in `design/VOICE_BIBLE.md` (the Voice DNA paragraphs, the line book, what each voice comes through) and `audio/lines.json`. Every voice is spoken in the take from its Voice DNA, mouths seen or not (the author, 30 November: "We work with voice Bible"). Daniel's and the Mother's paragraphs are unchanged from the ones first written here.
 
 ## Sound world
 
 No music. The station: telephones behind glass, low urgent voices, shoes on a hard floor, a thin brass-band carol on a cheap radio until a hand switches it off. The steps: flashbulbs, a wall of voices that dies to snow, shutters and breath. From the corner on, the hush of snow: every sound loses its top; his boots are the loudest thing on the street; one church bell a long way off. From the gate, a low tone felt more than heard, rising very slowly to the cut. After the cut, nothing.
 
-The model's own sound is kept on in every generation and is a guide: the soundtrack is built in the edit.
+The model's own sound is kept on in every generation; the voices are the takes' own.
 
 ## The twelve clips
 
