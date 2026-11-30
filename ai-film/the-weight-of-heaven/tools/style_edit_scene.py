@@ -72,6 +72,7 @@ def shot(args):
         b = cv2.resize(f, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC)
         sm = to_lab(cv2.bilateralFilter(cv2.pyrMeanShiftFiltering(b, sp=max(4, int(18 * s)), sr=28, maxLevel=1), 7, 28, 7))
         e_sm = hold(e_sm, sm); sm = e_sm.copy()
+        raw = to_lab(cv2.bilateralFilter(b, 5, 20, 5)); e_g = hold(e_g, raw, thr=5.0, keep=0.35); raw = e_g.copy()
         L0 = sm[..., 0].copy()
         # skin is found by its colour and treated as skin: it keeps its own tone (a face is darker than the white cloth
         # round it and must stay so), its colour is made fuller and warmer, and only its real shadow turns violet.
@@ -85,6 +86,9 @@ def shot(args):
         # the edge of what counts as a face is made wide and soft: a hard edge across a cheek in shadow showed as a patch
         skin = cv2.GaussianBlur(skin0.astype(np.float32), (0, 0), 6.0 * UP / 2)
         face = np.clip(cv2.GaussianBlur(cv2.dilate(closed, np.ones((int(11 * UP / 2) | 1, int(11 * UP / 2) | 1), np.uint8)).astype(np.float32), (0, 0), 12.0 * UP / 2), 0, 1)
+        # on a face the smoothed picture is the film's own, softly blurred, and not the patch-making smoothing used for
+        # walls and cloth: on a freckled cheek in close-up that smoothing left brown and pale blotches with wavy edges
+        f3 = face[..., None]; sm = sm * (1 - f3) + cv2.GaussianBlur(raw, (0, 0), 2.2 * UP / 2) * f3; L0 = sm[..., 0].copy()
         Lsp = np.interp(L0, q, tgt).astype(np.float32); Lsk = np.clip((L0 - 50.0) * 1.22 + 55.0, 0, 100)
         L = Lsp * (1 - face) + Lsk * face; sm[..., 0] = L
         depth = np.clip((95.0 - L) / 62.0, 0, 1)
@@ -99,9 +103,8 @@ def shot(args):
             sel = lev == i
             if sel.any():
                 flat[sel] = col[sel].mean(0)
-        fl = (FLAT - 0.50 * face)[..., None]; o = flat * fl + col * (1 - fl)      # a face keeps most of its modelling: flat steps on a cheek in close-up read as blotches on the skin
+        fl = (FLAT - 0.56 * face)[..., None]; o = flat * fl + col * (1 - fl)      # a face keeps most of its modelling: flat steps on a cheek in close-up read as blotches on the skin
         # where the film's picture is small and exact, its own drawing is kept, in the new colours
-        raw = to_lab(cv2.bilateralFilter(b, 5, 20, 5)); e_g = hold(e_g, raw, thr=5.0, keep=0.35); raw = e_g.copy()
         g = np.interp(raw[..., 0], q, tgt).astype(np.float32)
         det = np.abs(cv2.Laplacian(cv2.GaussianBlur(g, (0, 0), 1.3), cv2.CV_32F, ksize=3)); det = cv2.GaussianBlur(det, (0, 0), 5.0)
         det = np.maximum(np.clip((det - 0.5) / 1.0, 0, 1) * 0.7, np.clip(hole * 1.6, 0, 0.92))[..., None]
