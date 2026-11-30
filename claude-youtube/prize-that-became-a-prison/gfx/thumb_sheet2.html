@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Prize thumbnails: Test &amp; Compare</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+/* The Test & Compare sheet (the Claude YouTube way): each thumbnail at full width beside its 160 px phone size, and that
+   160 px picture blown up 2x so its legibility can be judged. Shot to thumbs/SHEET_thumbs.jpg. */
+body{margin:0;background:#f2ede6;color:#1b1c1e;font-family:Archivo,sans-serif;width:880px;padding:26px 30px 30px}
+h1{font-size:21px;font-weight:800;margin:0 0 18px}
+.row{display:flex;gap:22px;margin:0 0 26px}
+.lab{font-size:15px;font-weight:800;letter-spacing:.3px;margin:0 0 8px;display:flex;gap:26px;align-items:baseline}
+.lab span{font-weight:400;font-size:12.5px;color:#55585c;letter-spacing:0}
+.main img{width:620px;height:349px;display:block}
+.side{padding-top:28px}.side div{font-size:11px;color:#55585c;margin:0 0 3px}
+.side img.s1{width:160px;height:90px;display:block;margin:0 0 12px}
+.side img.s2{width:160px;height:90px;display:block;image-rendering:pixelated;transform:scale(1);}
+.side img.s2x{width:160px;height:90px;image-rendering:pixelated}
+</style></head><body>
+<h1>The Prize That Became a Prison · YouTube thumbnails, set 2: the genre's idiom (Test &amp; Compare)</h1>
+<div class="row"><div class="main"><div class="lab">A · YES.<span>with title 1 · One Answer at the Airport. Now She's Serving Life</span></div>
+<img src="../thumbs/set2/thumb_a.jpg"></div><div class="side"><div>160 px</div><img class="s1" src="../out/thumbs2/a_160.png">
+<div>160 px, shown 2x</div><img class="s2x" style="width:160px;height:90px" src="../out/thumbs2/a_160.png"></div></div>
+<div class="row"><div class="main"><div class="lab">B · WHEN?<span>with title 2 · From Prison, She Keeps Asking Her Brother One Question</span></div>
+<img src="../thumbs/set2/thumb_b.jpg"></div><div class="side"><div>160 px</div><img class="s1" src="../out/thumbs2/b_160.png">
+<div>160 px, shown 2x</div><img class="s2x" src="../out/thumbs2/b_160.png"></div></div>
+<div class="row"><div class="main"><div class="lab">C · YOU WON.<span>with title 3 · The Free Trip That Became a Life Sentence</span></div>
+<img src="../thumbs/set2/thumb_c.jpg"></div><div class="side"><div>160 px</div><img class="s1" src="../out/thumbs2/c_160.png">
+<div>160 px, shown 2x</div><img class="s2x" src="../out/thumbs2/c_160.png"></div></div>
+<script>
+// the 2x previews: 160 px pictures drawn at 320 px, pixel for pixel
+document.querySelectorAll('img.s2x').forEach(i => { i.style.width = '160px'; i.style.height = '90px'; i.style.transform = 'scale(2)'; i.style.transformOrigin = '0 0'; i.parentElement.style.minWidth = '330px'; });
+</script>
+</body></html>

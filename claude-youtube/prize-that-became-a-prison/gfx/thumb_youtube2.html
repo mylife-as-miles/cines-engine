@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Prize thumbnails v2</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* THE PRIZE THAT BECAME A PRISON · thumbnails, set 2: in the idiom of the genre's leading channels, from the author's
+   screenshots (30 Nov 2026) of fern, LEMMiNO, Hoog and Simplicissimus. What they share, and set 1 lacked: light (fern's
+   white statue crowds, Hoog's pale-grey dioramas; even LEMMiNO's dark frames light their one object hard), one hero
+   thing big in frame, red on the key element only, and one huge word or none. The film's grey statues already speak
+   that language; here they are lit like it. Red stays on the seam alone.
+     a  YES.      the inspection room as a pale diorama: Dawn, the two officers, her three bags, the tote's lining seam
+                  lit red (frames/raw/inspection_room/two_shot.png)   title: "One Answer at the Airport. Now She's Serving Life"
+     b  WHEN?     two pools of light on a grey stage: her luggage in one, Dawn alone in the other (LEMMiNO's spotlight)
+                  (frames/raw/void_stage/divide.png)                  title: "From Prison, She Keeps Asking Her Brother One Question"
+     c  YOU WON.  her cell, lit pale: the bunk, the barred window's shaft, Dawn on the bunk (frames/raw/void_stage/
+                  cell_dawn.png)                                      title: "The Free Trip That Became a Life Sentence"
+   node <skill>/scripts/canvas_render.js gfx/thumb_youtube2.html stills out/thumbs2 a:0 b:0 c:0, then 1280x720 JPG (q 2). */
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
+const IMG = { a: '../frames/raw/inspection_room/two_shot.png', b: '../frames/raw/void_stage/divide.png', c: '../frames/raw/void_stage/cell_dawn.png' };
+// lift: [gamma (<1 brightens the mids), black floor 0-255, white point 0-255]; ink: the word's colour
+const V = {
+  a: { crop: [0.04, 0.02, 0.92], lift: [0.6, 30, 252], sat: 0.85, tint: [196, 204, 214, 0.10],
+       seam: [[0.541, 0.6096], [0.560, 0.607], [0.584, 0.6036], [0.610, 0.5975], [0.630, 0.599]],
+       ink: '#15171b', shadow: 'rgba(255,255,255,0.0)', words: [['YES.', 330, 1880, 300, 900, 640, 'right']] },
+  b: { crop: [0.14, 0.26, 0.72], lift: [0.62, 52, 255], sat: 1.0, tint: [150, 160, 175, 0.10],
+       ink: '#f4f6f8', shadow: 'rgba(0,0,0,0.6)', words: [['WHEN?', 300, 960, 300, 900, 900, 'center']] },
+  c: { crop: [0.15, 0.06, 0.50], lift: [0.55, 46, 252], sat: 1.0, tint: [190, 200, 214, 0.08],
+       ink: '#15171b', shadow: 'rgba(255,255,255,0.0)', words: [['YOU WON.', 300, 80, 300, 900, 1250]] },
+};
+const imgs = {};
+function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+function levels(ctx, w, h, [gam, lo, hi], sat) {   // a pale, even light: mids lifted, blacks to a grey floor, saturation held
+  const d = ctx.getImageData(0, 0, w, h), p = d.data, lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++) lut[i] = lo + (hi - lo) * Math.pow(i / 255, gam);
+  for (let i = 0; i < p.length; i += 4) {
+    let r = lut[p[i]], gg = lut[p[i + 1]], b = lut[p[i + 2]];
+    if (sat !== 1) { const l = 0.2126 * r + 0.7152 * gg + 0.0722 * b; r = l + (r - l) * sat; gg = l + (gg - l) * sat; b = l + (b - l) * sat; }
+    p[i] = r; p[i + 1] = gg; p[i + 2] = b;
+  }
+  ctx.putImageData(d, 0, 0);
+}
+function word(text, size, x, y, weight, maxw, align, ink, shadow) {
+  g.save(); g.font = `${weight} ${size}px Archivo`;
+  if ('letterSpacing' in g) g.letterSpacing = Math.round(-size * 0.03) + 'px';
+  const w0 = g.measureText(text).width;
+  if (maxw && w0 > maxw) { size = size * maxw / w0; g.font = `${weight} ${size}px Archivo`; }
+  g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  g.shadowColor = shadow; g.shadowBlur = size * 0.1; g.shadowOffsetY = size * 0.025;
+  g.fillStyle = ink; g.fillText(text, x, y); g.restore();
+}
+window.draw = (mode) => {
+  const v = V[mode], im = imgs[mode], IW = im.width, IH = im.height;
+  const src = document.createElement('canvas'); src.width = IW; src.height = IH;
+  const s = src.getContext('2d'); s.drawImage(im, 0, 0);
+  levels(s, IW, IH, v.lift, v.sat);
+  if (v.tint) { s.save(); s.globalCompositeOperation = 'soft-light'; s.fillStyle = `rgba(${v.tint.slice(0, 3)},${v.tint[3]})`; s.fillRect(0, 0, IW, IH); s.restore(); }
+  if (v.seam) {                                              // the tote's lining seam, lit red: the one red in the frame
+    const pts = v.seam.map(([x, y]) => [x * IW, y * IH]);
+    const path = () => { s.beginPath(); pts.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); };
+    s.save(); s.lineCap = 'round'; s.lineJoin = 'round';
+    s.shadowColor = 'rgba(255,40,20,1)'; s.shadowBlur = 10; s.strokeStyle = '#ff2a17'; s.lineWidth = 3.2; path(); s.stroke();
+    s.shadowBlur = 22; s.globalAlpha = 0.7; path(); s.stroke();
+    s.shadowBlur = 0; s.globalAlpha = 1; s.strokeStyle = '#ffd2c4'; s.lineWidth = 1.0; path(); s.stroke(); s.restore();
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  const sw = IW * v.crop[2], sh = sw * 9 / 16, sx = IW * v.crop[0], sy = IH * v.crop[1];
+  g.imageSmoothingQuality = 'high'; g.drawImage(src, sx, sy, sw, sh, 0, 0, W, H);
+  for (const [t, sz, x, y, w, mw, al] of v.words) word(t, sz, x, y, w, mw, al, v.ink, v.shadow);
+};
+Promise.all([document.fonts.load('900 100px Archivo'),
+  ...Object.entries(IMG).map(([k, src]) => load(src).then(i => { imgs[k] = i; }))]).then(() => {
+  const m = new URLSearchParams(location.search).get('v'); if (m) window.draw(m);
+  window.READY = true;
+});
+</script></body></html>
