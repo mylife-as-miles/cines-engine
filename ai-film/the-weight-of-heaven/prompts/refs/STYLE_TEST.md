@@ -52,3 +52,33 @@ What to know:
 
 Not judged by the author yet.
 
+
+## The cathedral, drawn on, free (30 November)
+
+The author, quoting the caveat above back: "It is a filter, not a drawing. The tone shapes in the haze and clouds are soft blots that nobody chose, and the petals are small inked ovals... **But can you draw on it!?**"
+
+Yes, with code: not a hand moving, but every shape built on purpose instead of left by the arithmetic. `tools/style_draw_env.py` -> `refs/candidates/STYLE_E01_cathedral_drawn.jpg` (full size `out/refs/STYLE_E01_cathedral_drawn.png`). The filter-only picture stays untouched beside it. The two one above the other, then three close views side by side: `out/review/style_test/STYLE_E01_cathedral_drawn_sheet.jpg`. No model, no credits.
+
+| The three things named | What is drawn in their place |
+| --- | --- |
+| Clouds: soft blots | The sky and cloud seen through the arches and the far opening are painted out (found by colour: the marble is warm, the air is cool; the nave shut out by a hand-drawn outline) and **one cloud sea** is drawn behind every opening, to one horizon: nine banks of cloud, each a single shape heaped from round heads of different sizes, lit along its top, in pale violet shade below, halftone in the deepest shade; inked along its silhouette only, heavy on the side away from the light and thin toward it, the line lifted here and there where the light is full on it. Far banks are smaller, paler and thinner in line. The banks are kept low behind the bell so that it hangs against clear sky |
+| Haze: soft blots | A flat step of tone is kept only where the reference has a form to hang it on (a change of more than 0.16 L a pixel close by). Where it has none (under the vault, down the nave, the floor) the tone is one clean fall, with no steps and no screens. Dark soffits keep their steps and hatching |
+| Petals: small inked ovals | The reference's own petals are painted out first (each hole filled straight down, column by column, so a pier's edge runs on through it). Then a petal is drawn at each place, in the shape the reference's own have: a leaf pointed at both ends, one edge arched and the other nearly straight, cream, a crescent of shadow along the under edge, a short crease from the base, a line heavy underneath and light on top. **62 petals**: 46 found by rule (small, bright, compact, brighter than everything round them) and 16 placed by hand from the reference, four of them in shade because they are seen against the sky |
+
+How it was got to, each build looked at beside the filter-only picture and at two to three times size beside the reference:
+
+- **The first cloud sea was a pile of scales.** Hundreds of same-sized heads, each outlined: a ball pit, not clouds. Redrawn as a few large banks, each one shape, with line on the silhouette only. A drawing needs fewer, larger, chosen shapes.
+- Long thin lines inside the banks read as scratches: now short, and in the lit plane only. The shade was a sky blue; it is the building's own violet, paler. A straight edge across the shade at the right of the frame came from the canvas's own border: the sea is drawn with a margin and cut down.
+- The first cloud behind the bell touched the bell's clapper: a tangent. The banks stay low there now. One petal sat on a cloud head's line: moved 12 px.
+- **The petal finder took 19 things for petals that are not**: drape ends, column bases, a baluster, the sky through the loops of the bell's crown. Each find was looked at in the reference (`out/review/style_test/_petal_found.jpg`) and those are listed in the tool and left out. A first try with a plain "small bright thing" rule had marked 613.
+- The first petals read as beans: a seam down the whole length and half the petal in shade. The reference's petals, looked at close, are pointed leaves; they are drawn so now.
+- Painting the largest petal out with a general fill pinched the pier under it into a waist. Filling straight down fixed it.
+- I had the second largest petal 100 px off (2762 for 2664: an addition slip reading a ruled crop). Found when the finder marked a "petal" where I had none.
+
+What it still is not:
+
+- **The building itself is the filter's**: its planes and its line. The mottled patches on the piers and the far wall are still shapes nobody chose, and the line is an edge detector's, of one weight, doubled along the flutes. A step that merged unsupported patches was tried and changed half a per cent of the building; it was taken out.
+- The clouds and petals are designed shapes placed by rule and by a random seed, not composed by an eye: no head was put where it is because it looks best there, except behind the bell.
+- This is one still. In a moving shot the sea would have to hold still and the petals travel; neither is built.
+
+Not judged by the author yet.
