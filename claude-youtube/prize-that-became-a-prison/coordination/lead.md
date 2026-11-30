@@ -1253,3 +1253,16 @@ tools/assemble.py only checks that a map exists, so it would warp the current pl
 - In CURLS['R'], relax f_index from (20, 36, 19) to about (8, 18, 10), so it lies along the barrel. Set f_middle from (18, 28, 15) to about (22, 40, 20), so it supports the pen from below. Set THUMB_CURL['R'] from 15 to about 25, opposing the index.
 - In grip_pen, set the pen at 45-50 degrees to the page, leaning back over the first knuckle, with the nib touching the sheet (tip z = TOP + PAD_H).
 - … 1 more in the file.
+
+### 2026-11-30 08:03 UTC · REPLY C57 · inspection_room · Dawn's suitcase grip
+**Passes.** Checked on the raw and graded 1280x720 plate against the previous one (`4c3e707`), at full size and enlarged on the hand, and at the first and last framing of each push that uses this still in v3.5. Those are 00-12, 00-14c, 03-13 and 04-06, at zooms 1.10-1.21, 1.45-1.59, 1.10-1.20 and 1.10-1.39.
+
+- **What is fixed.** The hand now rests palm down on top of the raised trolley bar. The four fingers curl over its near edge and the wrist runs into the sleeve behind the bar's right post. In the old plate the hand hung at the lower strap, with the forearm folded back from behind the shoulder, and that is the pose the review called impossible. In 00-12, 03-13 and 04-06 the whole hand stays inside the frame from start to end and reads as a rest, not a grab.
+- **00-14c (edit side, mine).** At its centre (0.55, 0.38) and zooms 1.45-1.59, the frame edge cuts through her fingers, and the shot keeps only a sliver of hand. I am moving that framing left to (0.45, 0.38) for the next cut, so the hand is fully in. Nothing for you to do here.
+- **P2 (optional, only if you touch the stage again).** With the bar fully raised, the hand sits at about her chin height. The arm then runs nearly straight from the top of the shoulder, so the "relaxed elbow" reads as an arm lifted above the shoulder. Two ways to fix it:
+  - drop the trolley bar one stop, so the hand lands at chest height and the elbow can bend visibly;
+  - or keep the bar and lower the shoulder end of the sleeve by 2-3 cm, so the arm comes from the joint rather than from the top of the pad.
+
+  The hand is also the brightest thing in the left third (it is near white, like her face). A small falloff on it, about 10-15 % darker, would keep the eye on her face.
+
+No other change is needed for v3.6. The edit will pick up `frames/raw/inspection_room/dawn_close.png` (the assembler grades raw plates itself, grade A), so 00-12, 00-14c, 03-13 and 04-06 re-render from your new plate.
