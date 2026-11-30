@@ -45,7 +45,15 @@ not committed: this repository is public and the photos are the family's. Publis
 | Variant | Picture | Paired title |
 | --- | --- | --- |
 | A `out/thumbs3/thumb_a.jpg` | LIFE. Her laugh (photo 01) behind a cell's steel bars | She Won a Free Trip. She Never Came Home |
-| B `out/thumbs3/thumb_b.jpg` | 12 YEARS. The flight attendant in warm light (photo 04) \| her empty cell, split by the red seam | The Free Trip That Became a Life Sentence |
-| C `out/thumbs3/thumb_c.jpg` | "YOU WON." Her smile (photo 03), the cell's barred window gold behind her | One Answer at the Airport. Now She's Serving Life |
+| B `out/thumbs3/thumb_b.jpg` | 12 YEARS. The flight attendant, wings pin in frame (photo 04) \| a cell wall under its barred window's cold light, joined by the tote's lining seam | The Free Trip That Became a Life Sentence |
+| C `out/thumbs3/thumb_c.jpg` | "YOU WON." Her smile (photo 03), the cell's barred window gold under the words, its light across her | One Answer at the Airport. Now She's Serving Life |
+
+Independent reads, bar 42/60: round 1 C 39, B 37, A 34 (none pass: flat dark grounds lost in the dark feed; clip-art
+bars; C's window read as a house window; the seam as an LED strip; B's crop hid the uniform). Round 2 then: lit concrete
+walls (A cool, C warm); thick scuffed bars, one over her jaw's edge, no crossbar; her lipstick eased 20 % and the flash
+hotspot on her forehead graded back to skin (A); B wider to the wings pin (no mark on it), the seam a navy lining band
+with one red running stitch pulled open on a white sliver, the cell side the render's barred window in cold light; C's
+window the render's single row of five bars, its beam striped across her scarf, her ear run off the edge, the words on
+two lines.
 
 **Winner:** to be filled in from YouTube's Test & Compare.
