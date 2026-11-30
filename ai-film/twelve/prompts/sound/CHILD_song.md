@@ -34,4 +34,9 @@ Five... gold... rings!
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's "Go, one take": job `daa4e62d-57e8-4a3b-a469-8e90e413821e`, ElevenLabs Music v2.5, 40 s, quoted 5.82 credits. `out/audio/CHILD_song_t1.mp3` (40.05 s, stereo). **Incomplete: three of the five parts.** Measured here and heard by a local speech model, not by ear:
+  - 0.5 to 6.3 s: the end of the third day ("three French hens, two turtle doves, and a partridge in a pear tree").
+  - 7.7 to 21.8 s: the whole fourth day.
+  - 27.0 to 34.2 s: the count ("a partridge, two turtle doves, three French hens, four calling birds"), voiced at her singing pitch, so sung or spoken, not whispered.
+  - **Missing: "On the fifth day of Christmas my true love sent to me", and "Five... gold... rings!"** After 34.2 s the take is silent.
+  - One voice at a median of 329 Hz, a child's range; nothing under 180 Hz and digital silence between the phrases, so no instrument plays under her. Whether she sounds five and whether the tune is the carol's own cannot be measured here: the author's ear decides.

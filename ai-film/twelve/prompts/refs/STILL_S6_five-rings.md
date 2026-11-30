@@ -1,0 +1,27 @@
+# S6 — FIVE RINGS (the last frame of clip L)
+
+This one is an edit of S5, not a new picture, so that only the fifth ring differs between the frame clip L opens on and the frame it ends on. Its prompt is a plain edit instruction, not the environment template. Generate: Nano Banana Pro, 21:9, 4K, one candidate. Images attached, in this order: @Image 1 = `refs/S5_four-rings.jpg` (S5 as it was made), @Image 2 = `refs/P02_daniels-ring.jpg`.
+
+What must be exact: S5 with the hammered ring added in the fifth slot and nothing else changed; exactly five rings.
+
+How it is checked: the result is laid over S5 and compared pixel by pixel outside the fifth slot. If the model has changed anything else (a ring's width, a snowflake, the light, the framing, the colour of the red), its picture is not used as it stands: the new ring alone is cut from it and laid into the untouched S5 here, free, and both are shown.
+
+```text
+Edit @Image 1 and change one thing only.
+
+@Image 1 is a frame of the film TWELVE: a small open red gift box in fresh snow, seen from straight above, with a black velvet insert of five ring slots in one row. Four plain worn gold wedding bands stand in the first four slots. The fifth slot, at the right end of the row, is empty.
+
+@Image 2 is one more ring, from this film's prop sheet: a broad gold wedding band, about 8 mm wide, its whole surface hammered into small flat dimples.
+
+The one change: the ring of @Image 2 now stands upright in the empty fifth slot, half sunk in the velvet like the other four, seen edge-on from above as they are. It is broader than any of the four beside it. Its hammered surface catches both lights of the picture: gold from above on its top, cool blue-white from the left on its left side, a different small glint in each dimple. There is one bead of clear water on it and no snow: no snowflake lies on this ring.
+
+Keep everything else exactly as it is in @Image 1, to the pixel: the box and its red, the velvet, the other four rings and their four widths, every snowflake on them and on the velvet, the lid and its gold bow at the right edge, the snow, both lights and their directions, the framing, the focus and the grain. Do not move, resize, brighten or redraw anything else.
+
+Count: exactly five slots, exactly five rings, one in each slot. Four are plain and worn smooth; the fifth, at the right end, is broad and hammered.
+
+Do not add: a hand, a glove, a sleeve, a shadow, a sixth ring, a stone or engraving, the white card, any writing, any caption, label, title, letter or number, a third light, or anything red beyond what is already red in @Image 1.
+```
+
+## Takes
+
+None yet.
