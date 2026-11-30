@@ -33,7 +33,7 @@ ANNA: Plain British English with no strong regional colour. A woman in her late 
 Only these two are heard.
 
 ## AUDIO DESIGN
-Deep snow quiet. His two phrases, quiet and close. As the box is lifted, something small and hard chinks once inside it: a light, dry sound, metal on card. After each, Anna's answer from the phone at his ear: small, thin, no bass, very close. Between the voices only the quiet: a child's singing is laid in the edit. No music.
+Deep snow quiet. His two phrases, quiet and close; after each, Anna's answer from the phone at his ear: small, thin, no bass, very close. As the box is lifted, something small and hard chinks once inside it: a light, dry sound, metal on card. Between the voices only the quiet: a child's singing is laid in the edit. No music.
 
 ## FIRST-FRAME ANCHOR
 The first frame is dark: a tree trunk, close to the lens and out of focus, fills the frame. Within the first second it slides off the frame to the left and the gate is there, over Daniel's shoulder.
