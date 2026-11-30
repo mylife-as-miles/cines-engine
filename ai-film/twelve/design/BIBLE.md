@@ -76,7 +76,7 @@ Who speaks inside a clip (the mouth is seen): the MOTHER in E; DANIEL in F, G, H
 VOICE DNA (immutable; copied unchanged into every prompt where the person speaks):
 
 - **DANIEL**: Plain modern British English with no strong regional colour. A man of forty with a warm mid-range voice, unhurried, close to the phone: he speaks quietly because he is speaking to his wife, with a smile that can be heard. He never projects. When he is afraid the voice drops lower and flatter and loses all its breath of laughter; it does not rise.
-- **MOTHER**: Plain British English. A woman in her sixties, a low voice that has not been used for days: it starts quiet and shaking, held in; when it breaks it is hoarse and torn, pushed out on one breath, cracking on the last word. Never a scream, never theatrical.
+- **MOTHER**: Plain British English. A woman in her sixties, a low voice that has not been used for days: it starts quiet and shaking, held in; when it breaks it is hoarse and torn, pushed out on one breath, cracking on the last word. Never shrill, never theatrical.
 - **DETECTIVE** (laid in the edit): Plain British English, mid-fifties, a low heavy voice worn by four nights without sleep. Through a loudspeaker he is asking, not ordering. On the television he is too firm: a man who needs what he says to be true.
 - **ANNA** (laid in the edit): Plain British English, late thirties, light and amused, half whispering so as not to disturb the child; at the end, small and unsure.
 - **THE CHILD** (laid in the edit): a girl of five, singing with great care, a little flat, breathing in the wrong places; then a whisper, counting; then the top of her voice.

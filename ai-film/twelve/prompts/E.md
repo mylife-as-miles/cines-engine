@@ -27,7 +27,7 @@ Influences, each with its purpose — Denis Villeneuve, Prisoners: grief in cold
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 
 ## VOICE DNA (immutable)
-MOTHER: Plain British English. A woman in her sixties, a low voice that has not been used for days: it starts quiet and shaking, held in; when it breaks it is hoarse and torn, pushed out on one breath, cracking on the last word. Never a scream, never theatrical.
+MOTHER: Plain British English. A woman in her sixties, a low voice that has not been used for days: it starts quiet and shaking, held in; when it breaks it is hoarse and torn, pushed out on one breath, cracking on the last word. Never shrill, never theatrical.
 She is the only one who speaks.
 
 ## AUDIO DESIGN
