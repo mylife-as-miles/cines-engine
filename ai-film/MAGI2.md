@@ -1,6 +1,6 @@
 # MAGI-2: how this studio uses it
 
-A handover for another model. It is written from one production, *The Weight of Heaven* (scene Q14, five shots, 29 November 2026). Everything here was observed on that film; where something was tried once, it says so. The full record is in `ai-film/the-weight-of-heaven/prompts/Q14.md` and `LESSONS.md` (lessons 215 to 256).
+A handover for another model. It is written from one production, *The Weight of Heaven* (scene Q14, five shots, 29 November 2026, and the wide of scene Q15, 30 November). Everything here was observed on that film; where something was tried once, it says so. The full record is in `ai-film/the-weight-of-heaven/prompts/Q14.md` and `prompts/Q15.md` and `LESSONS.md` (lessons 215 to 262).
 
 ## 1. What it is, as it stands on the author's account
 
@@ -14,8 +14,8 @@ A handover for another model. It is written from one production, *The Weight of 
 | Sound | on by default; keep it on |
 | Prompt rewriting | `enhance_prompt`: keep it off |
 | Seed | optional; none was set on this film |
-| Price | quoted 2.5 credits a second (4 s is 10, 5 s is 12.5, 6 s is 15). Across four of the five takes the balance fell by exactly the quote. Across the fifth (quoted 10) it fell by 21.43, on a day when it was also falling with nothing sent: another session spends on the same account (section 2) |
-| Time | a take renders in two to six minutes |
+| Price | quoted 2.5 credits a second (4 s is 10, 5 s is 12.5, 6 s is 15). Across five of the six takes the balance fell by exactly the quote. Across the other (quoted 10) it fell by 21.43, on a day when it was also falling with nothing sent: another session spends on the same account (section 2) |
+| Time | a take renders in a few minutes (two to six, timed on Q14) |
 
 ## 2. The rule that comes before any call
 
@@ -76,11 +76,13 @@ Upload the first frame (`media_upload`, a `PUT` of the file to the address it re
 
 Read the balance just before the call. If the session's worker restarts, check the account's job list before sending: a repeated message is not a second Go, and nothing must be sent twice. Save a record of the job (id, parameters, files, quote, balance before and after).
 
+After the call, read the job back from the account's list (`show_generations`, `size: 1`, `only_completed: false`) before you say how it was sent. The service's answer to a first-frame submission has listed the frame under `reference_images`; the job itself had it as `start_image`, and the take opened on it.
+
 **The three ways in, and what is known of each here.**
 
 | Way in | Used here | What it did |
 | --- | --- | --- |
-| First frame, no last frame | four takes | Holds the picture the author approved and leaves everything in it free to move. This is the one the method rests on |
+| First frame, no last frame | five takes | Holds the picture the author approved and leaves everything in it free to move. This is the one the method rests on |
 | First and last frame | one take | Given two frames that differed in one thing (ten gunports shut, then open), it did that thing in order, bow to stern, close to the written times. But whatever is the same in both frames does not move: the sky was the same pixels in both, and the author said it felt like "pictures" |
 | Reference images, no first frame | **never sent** | Packaged once beside a first-frame version of the same shot (`prompts/sent/Q14B_v3_reference.txt`); the author chose the first frame. Untried: only the words would hold the approved picture. If it is ever used, the reference must be a still made for the shot, not the raw sheets |
 
@@ -88,7 +90,8 @@ Read the balance just before the call. If the session's worker restarts, check t
 
 Measure, then look, then say what came back beside what was asked.
 
-- Frame count, size and rate. Frame 0 against the frame that was sent.
+- Frame count, size and rate.
+- **Where the still sits in frame 0.** Match features between the still and frame 0 before you measure anything. In two of four first-frame takes the still sat a little smaller in the frame (about 0.699 across and 0.687 down, where a plain fit is 0.707 and 0.712), from the top left corner, with a strip of the model's own along the right edge and the bottom. Boxes scaled plainly from the still were 17 px off their targets. Anything laid into a take afterwards is placed by the take's own frame 0.
 - **Is the camera fixed?** Follow a few hard-edged things through the take by their edges (a wall, a rail, a far ship) and report how far each moves.
 - **When does the action happen?** Time it by the frames in which it happens, laid side by side and looked at, not by the first pixels that change. (A chalk stroke was first timed by the chalk stick's own white on the slate, 0.7 s before the stroke was drawn.)
 - Hands and faces in close crops, at several frames.
@@ -109,7 +112,9 @@ Measure, then look, then say what came back beside what was asked.
 | One small action by a near figure | Done, in the order asked and near the times asked: a lean, five heads rising one after another, two chalk strokes |
 | A set amount of movement, near the camera | About twice as much, early, then a hold |
 | Small far things asked to move | Less than asked: two far ships sank a third of what was asked |
-| Clock times | Kept in order, not to the second: strokes asked at 1.5 s and 3.5 s came at 2.0 s and 3.9 s |
+| Clock times | Kept in order, not to the second: strokes asked at 1.5 s and 3.5 s came at 2.0 s and 3.9 s; a drive asked at 1.0 s came at 0.9 to 1.2 s and a look asked at 4.0 s at 3.9 to 4.5 s |
+| People straining at a thing that must stay still (five at a locked wheel) | The thing stood: a shudder of half a degree at the drive, then within 0.01 degree of its place to the end. The prompt said where the hands and boots stay, and gave the wheel one anchor in the picture ("the pale handle at the very top of the wheel points straight up, on the centre line, from the first frame to the last") |
+| A head turned "a little" by someone seen from behind | A three-quarter face, twice the turn asked, and a face of the model's own: design a turn so that double is still right, and expect a face that is turned into view to differ from its sheet |
 | Stillness between two actions | A slow settling, not a stillness |
 | A far crowd reacting | Hardly stirred. Give a crowd's reaction to a few near people from behind: they do react |
 | A far ship holding its place | Within half a pixel over five seconds |
@@ -126,7 +131,9 @@ Measure, then look, then say what came back beside what was asked.
 | A reference crop that was mostly an army, when only a wall was wanted | Crop to the one thing; put the rest in words |
 | "Signal", "count", "weir", "gates" in a prompt | Words draw things: a count draws numerals, a weir with gates draws a water mill |
 | A balance that fell with nothing sent, treated as a mystery | Look at the account's newest jobs: another session was spending |
+| A push against a fixed thing written as "their arms lock straight" and "their boots slide back" (caught in review, not sent) | The first pushes the thing; the second comes back as walking in place. Write what stays planted: "their backs sink a hand's breadth and their heads go down between their arms; their hands stay exactly where they are on the timber, and their boots stay where they are in the grit" |
+| A still asked for a forty-foot wheel with hands on its handles | People who hold a thing set its size: it came back twenty feet, with the action begun. Take the size the hands give, or keep the hands off it in the still |
 
 ## Where the records are
 
-`ai-film/the-weight-of-heaven/prompts/Q14.md` (every package, review and take of the five shots) · `prompts/sent/Q14A_v4.txt` (first and last frame), `Q14B_v3_first-frame.txt`, `Q14C_v2_first-frame.txt`, `Q14D_v2_first-frame.txt`, `Q14E_v2_first-frame.txt` (take prompts as sent) · `prompts/refs/PLATE_Q14*.txt` (still prompts as sent) · `tools/first_frame_q14a.py`, `first_frame_q14c.py`, `first_frame_q14d.py`, `first_frame_q14e.py` (the free mends) · `tools/cloud_drift_q14a.py`, `paint_out_q14b.py` (mends of takes) · `tools/lamp_q14e.py` · `edit/film_v32.md` (the scene in the film) · `LESSONS.md`, lessons 215 to 256.
+`ai-film/the-weight-of-heaven/prompts/Q14.md` (every package, review and take of the five shots) · `prompts/Q15.md`, `prompts/sent/Q15A_v2_first-frame.txt` (the wide of Q15: the locked wheel) · `prompts/sent/Q14A_v4.txt` (first and last frame), `Q14B_v3_first-frame.txt`, `Q14C_v2_first-frame.txt`, `Q14D_v2_first-frame.txt`, `Q14E_v2_first-frame.txt` (take prompts as sent) · `prompts/refs/PLATE_Q14*.txt` (still prompts as sent) · `tools/first_frame_q14a.py`, `first_frame_q14c.py`, `first_frame_q14d.py`, `first_frame_q14e.py` (the free mends) · `tools/cloud_drift_q14a.py`, `paint_out_q14b.py` (mends of takes) · `tools/lamp_q14e.py` · `edit/film_v32.md` (the scene in the film) · `LESSONS.md`, lessons 215 to 262.
