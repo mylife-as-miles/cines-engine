@@ -24,4 +24,4 @@ Do not add: a hand, a glove, a sleeve, a shadow, a sixth ring, a stone or engrav
 
 ## Takes
 
-None yet.
+- t1, 30 November, same tap: job `27657c5e-7a7d-4384-93c7-b6a053e0e4af`, an edit of S5 with P02 attached, Nano Banana Pro, 21:9, 4K, quoted 4 credits. `out/refs/S6_five-rings_t1.png`. Five rings, the fifth broad and hammered in the fifth slot; the rest of the picture is S5 to the eye. Faults: the fifth ring has a round stud on its face that Daniel's ring (P02) does not have; the scratches on the fourth ring are redrawn a little differently from S5. **The author (30 November), sending this picture and its pair back: "This is okay".** Kept with the film as `refs/S6_five-rings.jpg`.

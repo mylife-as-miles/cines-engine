@@ -212,4 +212,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, on the author's tap "Go, all seven in order": job `b81e0494-7023-417f-a49d-c682639428e7`, Nano Banana Pro, 21:9, 4K, quoted 4 credits. `out/refs/S2_the-gate_t1.png`. **Wrong.** Daniel wears a black leather glove (he is bare-handed in the film; a black glove belongs to the person who is never seen); his face shows in profile; no phone at his ear; the wreath has red berries; the box is a cube with its card leaning beside it, not the low square box of P01 with the card under the ribbon. Not kept in `refs/`. S2b and S3, which were to be made from it, were never sent. **Held, not in use:** on seeing the stills the author asked "Why this" and "Did I ask for stills" (30 November). Nothing is built on this picture until they say.

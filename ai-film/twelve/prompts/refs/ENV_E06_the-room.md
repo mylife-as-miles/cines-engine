@@ -48,7 +48,7 @@ The camera stands outside in the garden, half a metre from the window glass, at 
 From front to back:
 
 - nearest, the window pane itself: frost round its edges in a soft uneven border, the middle clear
-- just inside the glass at the left: a television on a low wooden stand, turned a little toward the room so that its screen is seen at a slight angle; the screen is a plain blue-white glow, with no picture and no writing
+- just inside the glass at the left: a television on a low wooden stand against the room's left wall, its back to that wall and its screen turned toward the window, so that from outside we look onto the screen itself at a slight angle and see the whole of it; the screen is a plain blue-white glow, with no picture and no writing
 - in the centre of the room, three metres in: a Christmas tree as tall as the ceiling allows, in warm gold lights, with gold, white and wooden decorations; a rug on a wooden floor in front of it, clear and empty
 - at the left wall beyond the television: the end of a sofa with a folded blanket
 - at the right, far back and out of focus: an open kitchen doorway, warm light inside, the edge of a table
@@ -250,6 +250,7 @@ Avoid:
 - readable writing of any kind
 - people or pets
 - a picture, faces, captions or writing on the television screen
+- the back or the side of the television toward the window: its screen faces us
 - red baubles, red ribbon, red stockings, red wrapping paper
 - coloured or flashing fairy lights
 - the photographer's reflection in the glass
@@ -260,3 +261,4 @@ Do not print any caption, label, title, letter or number anywhere in the image.
 ## Takes
 
 - t1, 30 November, on the author's "Go, all sixteen": job `70cb4e04-ce07-4912-a7e8-448e08e1cc88`, sent as `nano_banana_pro`, prompt read by the service word for word from this file's text. `out/refs/E06_the-room_t1.png`; kept with the film as `refs/E06_the-room.jpg`. The frosted pane, the tree, the kitchen doorway: right. **The television stands with its back to the window**, so its screen cannot be seen from outside: the still of the window needs it turned. To be made again.
+- t2, 30 November, on the author's tap "Go, all seven in order" (the room again, with the television sentence rewritten): job `f6a59b58-5622-46c0-8e59-098c5d6f6c76`, Nano Banana Pro, 21:9, 2K, quoted 2 credits. `out/refs/E06_the-room_t2.png`. The television now stands at the left with its screen toward the window, a plain blue-white glow; sofa, tree, kitchen doorway as before. This is a place reference, not a shot still.

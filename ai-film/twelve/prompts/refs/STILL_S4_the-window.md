@@ -215,4 +215,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, same tap: job `1826b096-3930-446c-9d06-fe8c545acdef` (a first submission answered HTTP 500 and was not charged; this is the one resubmission), Nano Banana Pro, 21:9, 4K, quoted 4 credits. `out/refs/S4_the-window_t1.png`. Through the frosted pane: the television at the left showing the Detective at microphones in snow, the Girl from behind in pale yellow pyjamas and two plaits with one hand lifted, the tree, and a woman in a cream jumper in the kitchen doorway with a phone at her ear. Faults: the woman is sharp and her face can be made out (Anna is only ever a soft shape); the curtains at the edges of the window are a dark red check (red belongs to the boxes). **Held, not in use:** on seeing the stills the author asked "Why this" and "Did I ask for stills" (30 November). Nothing is built on this picture until they say.

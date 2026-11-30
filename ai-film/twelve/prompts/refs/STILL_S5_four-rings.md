@@ -223,4 +223,4 @@ Avoid:
 
 ## Takes
 
-None yet.
+- t1, 30 November, same tap: job `4c66c481-a1f1-495a-8e86-b8d5e13c1d51`, Nano Banana Pro, 21:9, 4K, quoted 4 credits. `out/refs/S5_four-rings_t1.png`. As asked in what must be exact: a red box open on snow, black velvet, five slots, exactly four plain gold rings, the empty slot at the right end, the lid with its gold ribbon at the right. Faults: the snowflakes on the velvet are drawn like ornaments, large and perfect; the fourth ring carries scratch marks that read almost as a pattern. **The author (30 November), sending this picture and its pair back: "This is okay".** Kept with the film as `refs/S5_four-rings.jpg`.

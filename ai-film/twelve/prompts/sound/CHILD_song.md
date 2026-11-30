@@ -40,3 +40,18 @@ Five... gold... rings!
   - 27.0 to 34.2 s: the count ("a partridge, two turtle doves, three French hens, four calling birds"), voiced at her singing pitch, so sung or spoken, not whispered.
   - **Missing: "On the fifth day of Christmas my true love sent to me", and "Five... gold... rings!"** After 34.2 s the take is silent.
   - One voice at a median of 329 Hz, a child's range; nothing under 180 Hz and digital silence between the phrases, so no instrument plays under her. Whether she sounds five and whether the tune is the carol's own cannot be measured here: the author's ear decides.
+
+- Lyria, 30 November, on the author's "Use lyria for the song and it should be a small child with no background music": one request to `lyria-3.5` with `prompts/sound/CHILD_song_lyria_prompt.txt`. **Refused in one second**: finish reason RECITATION, "The generated content was filtered because it may contain material that resembles existing copyrighted works." No audio came and nothing was saved. Not reworded and not asked again: a filter's answer is not something to get round. Told to the author, who chose ElevenLabs again.
+- t2, 30 November, on the author's "ElevenLabs again, 60 s": job `0a12a656-c643-45a5-9e5d-55eee926a5d1`, ElevenLabs Music v2.5, 60 s, quoted 8.72 credits. The style prompt as t1 with "No background music" and "Every line of the lyrics is sung, in order, none left out" added; the lyrics with plainer stage marks. `out/audio/CHILD_song_t2.mp3` (60.03 s). **All five parts, in order**, by measurement and the local speech model:
+
+  | Part | Seconds in the take | Heard |
+  | --- | --- | --- |
+  | 1 | 0.8 to 9.7 | "three French hens, two turtle doves, and a partridge in a pear tree" |
+  | 2 | 11.2 to 17.6 | "On the fourth day of Christmas my true love sent to me" |
+  | 3 | 19.2 to 29.7 | "four calling birds, three French hens, two turtle doves, and a partridge in a pear tree" |
+  | 4 | 33.2 to 38.6 | "On the fifth day of Christmas my true love sent to me" |
+  | 5 | 40.5 to 49.6 | the count, in three breaths, about 15 dB quieter than the singing and partly unvoiced: "a partridge, two turtle doves", "three French hens", "four calling birds" |
+  | 6 | 53.5 to 57.1 | "Five gold rings", the loudest thing in the take (6 dB over the rest), at 391 Hz |
+
+  One voice, a median of about 300 Hz in the sung parts; under 1 % of the energy below 180 Hz and 81 dB of quiet between the parts, so nothing plays under her. Whether she sounds five, and whether the tune is the carol's, are for the author's ear. Tool: `tools/song_check.py`.
+
