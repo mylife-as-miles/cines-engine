@@ -17,9 +17,9 @@ Helena has just looked down at her feet. Oren turns to her and tells her, plainl
 ## GLOBAL LOCKS
 
 **Character identity** — Oren exactly as @Image 1: a man who passes for forty, clean-shaven, short black hair, a calm face, seen in right profile; his right ear; one fine skin-coloured line running down his neck from below his right ear to his collar; his right temple plain skin.
-**Wardrobe override** — none: exactly as @Image 1, a navy collarless shirt buttoned to the neck, the top edge of a small plain grey badge at the bottom of the frame.
+**Wardrobe override** — none: exactly as @Image 1, a navy band-collar shirt, its top button open, the top edge of a small plain grey badge at the bottom of the frame.
 
-**Location / environment continuity** — exactly @Image 1: outdoors, Oren sits on the low wall with the laundrette's big window behind him, far out of focus: at the left, the round doors of cream dryers; to the right of his face, the glass holding a soft reflection of the street; a dark green window post right of the middle of the frame; at the right edge, soft, Helena's olive jacket and her dark hair, her head bowed. Overcast early afternoon, soft grey daylight on the right side of his face.
+**Location / environment continuity** — exactly @Image 1: outdoors, Oren sits on the low wall with the laundrette's big window behind him; behind him, far out of focus, round cream dryer doors from the left edge to just in front of his face, the street's soft reflection over the glass to their right, and a dark green window post right of the middle of the frame. Beside him, nearer than the window, at the right edge: Helena's olive jacket, her dark hair falling over her cheek, her head bowed. Overcast early afternoon, soft grey daylight on the right side of his face.
 
 **Props and temporal state** — exactly @Image 1. The dryers, the window post and Helena's jacket and hair stay where they are.
 
@@ -58,8 +58,8 @@ The shot opens exactly on @Image 1, the same framing, and holds that framing to 
 ### SHOT 1
 **[TIME]** 0.0–10.2 s
 **[CAM]** the view of @Image 1: a close-up in right profile, 85 mm, at his eye height; one fixed camera, planted. The dryers, the window post and Helena's jacket and hair stay where they are in the frame from the first frame to the last.
-**[BLOCK]** Exactly as @Image 1: Oren's head on the left of the frame, his face turned to frame right; the space in front of his face open; Helena's bowed head at the right edge, below his eyeline.
-**[ACT]** For the first second nobody moves: Oren looks down toward Helena's bowed head, his eyes exactly where they are in @Image 1. At about 1.2 s he speaks, and only his mouth moves. He says the first two sentences, then pauses for about half a second, and at about 4.5 s blinks once, slowly. Then he says the last two sentences, the last one a question that rises only slightly. After it he is still, his eyes on her, to the end. His head keeps the angle it has in the first frame, first frame to last; his shoulders stay still; his chest stays still. Helena's head at the edge stays bowed. Around them, slowly: soft shapes of passers-by slide through the reflection in the glass behind him, from left to right; a dryer drum turns behind the glass at the left.
+**[BLOCK]** Exactly as @Image 1: Oren's head on the left of the frame, his face turned to frame right; in front of his face, soft dryer doors and the street's reflection; Helena's bowed head at the right edge, below his eyeline.
+**[ACT]** For the first second Oren is still: he looks down toward Helena's bowed head, his eyes exactly where they are in @Image 1. At about 1.2 s he speaks, and only his mouth moves. He says the first two sentences, then is silent for about one second, his eyes open and on her. Then he says the last two sentences, the last one a question that rises only slightly. He blinks slowly at about 3 s and again at about 7 s. After the question he is still, his eyes on her, his mouth closed and level; only the street is heard to the end. His head keeps the angle it has in the first frame, first frame to last; his shoulders stay still; his chest stays still. Helena's head at the edge stays bowed. Around them, slowly: soft shapes of passers-by slide through the reflection in the glass behind him, from left to right; a dryer drum turns behind the glass at the left.
 **[DIALOGUE] / V.O.** OREN: "I can't add to the appeal. It needs a person to open it. The clinic has a benefits adviser today. May I ask them?" — plainly, in the same calm, even tempo throughout; every sentence finished.
 **[SFX]** the street bed; footsteps passing; the dryers' hum.
 **[STATE OUT]** @Image 1: Oren still, his eyes on her bowed head, his mouth closed.
@@ -68,7 +68,7 @@ The shot opens exactly on @Image 1, the same framing, and holds that framing to 
 
 ## PERFORMANCE ARC
 
-Oren: he looks at her → he tells her what he can't do and what he can → he waits for her answer. Nothing on his face changes but his mouth and one blink.
+Oren: he looks at her → he tells her what he can't do and what he can → he waits for her answer. Nothing on his face changes but his mouth and two slow blinks.
 
 ---
 
@@ -92,14 +92,14 @@ Lip-sync to the exact words only, each sentence once and in this order: "I can't
 
 ## CONTINUITY LOCKS
 
-[POSITIVE] the frame of @Image 1: Oren in right profile, calm; the line on his neck; the dryers, the post and Helena's bowed head fixed in the frame · his four sentences, from about 1.2 s · one slow blink at about 4.5 s · passers-by moving soft in the reflection
-[NEGATIVE] anything not in @Image 1 · a cut · camera movement · a second speaker · captions or lettering · music
+[POSITIVE] the frame of @Image 1: Oren in right profile, calm; the line on his neck; the dryers, the post and Helena's bowed head fixed in the frame · his four sentences, from about 1.2 s, with a silence of about one second after the second · two slow blinks, at about 3 s and 7 s · passers-by moving soft in the reflection
+[NEGATIVE] a cut · camera movement · a second speaker · captions or lettering · music
 
 ---
 
 ## GENERATION PRIORITY ORDER
 
-1. The frame of @Image 1: Oren's face, profile and place unchanged  2. His four sentences, word for word, once each, in his calm, even voice  3. Nothing on him moves but his mouth and one blink; Helena stays bowed  4. One fixed camera  5. Passers-by moving soft in the reflection; a dryer turning  6. Sound: the street, footsteps, the dryers; no music
+1. The frame of @Image 1: Oren's face, profile and place unchanged  2. His four sentences, word for word, once each, in his calm, even voice  3. Nothing on him moves but his mouth and two slow blinks; Helena stays bowed  4. One fixed camera  5. Passers-by moving soft in the reflection; a dryer turning  6. Sound: the street, footsteps, the dryers; no music
 
 ---
 
