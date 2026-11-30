@@ -8852,23 +8852,22 @@
    "frames": 186,
    "start_frame": 8022,
    "source": {
-    "kind": "clip",
-    "clip": "R-3-05-04",
-    "file": "out/gpu_pkg3_results/mp4/05-04.mp4",
-    "src_in": 0.25,
+    "kind": "piece",
+    "name": "rec_hearing2024",
+    "in": 0.0,
     "frames": 186,
-    "crop": [
-     0.0,
-     0.0,
-     1920.0
-    ],
-    "crop1": [
-     0.0,
-     0.0,
-     1920.0
-    ],
-    "grade": "none",
-    "type": []
+    "file": null,
+    "gen": {
+     "tool": "doc",
+     "shot": "design/edit/shots/rec_hearing2024.json"
+    },
+    "fixed": false,
+    "len": 8.0,
+    "note_piece": "the CECC's page for the 18 Sep 2024 hearing, Tim's line in its witness list lit",
+    "render_secs": 8.0,
+    "clip": "out/film/pieces/rec_hearing2024-472eb47005da.mp4",
+    "command": "<gfx python> gfx/doc_composite.py --shot out/film/pieces/rec_hearing2024-472eb47005da.json --out out/film/pieces/rec_hearing2024-472eb47005da.mp4",
+    "clip_from": "re-rendered"
    },
    "voice": [
     {
@@ -8876,7 +8875,8 @@
      "text": "In 2024, Tim told the commission that Dawn had told their father she was sexually assaulted in the detention facility. When he asked her about it on a prison visit, with someone beside her listening, she said no. He said he knew she was under duress. The allegation has not been independently established."
     }
    ],
-   "cat": "3d"
+   "row": "'In 2024, Tim told the commission': the commission's hearing page, his line lit",
+   "cat": "doc"
   },
   {
    "id": "05-05",
@@ -19497,29 +19497,22 @@
    "frames": 156,
    "start_frame": 15158,
    "source": {
-    "kind": "plate",
-    "plate": "frames/raw/tim_desk/window.png",
-    "stage": "tim_desk",
-    "camera": "window",
-    "zoom": [
-     1.2297,
-     1.33561
-    ],
-    "centre": [
-     0.4229,
-     0.5
-    ],
+    "kind": "piece",
+    "name": "rec_bill_title",
+    "in": 0.0,
     "frames": 156,
-    "push": "truck_right at 3.2 % of the frame a second (eased)",
-    "grade": "scenes/shoot.py GRADE (A fixed), grain fresh each frame",
-    "centre1": [
-     0.5771,
-     0.5
-    ],
-    "ease": true,
-    "move": "truck_right",
-    "speed": 3.2,
-    "type": []
+    "file": null,
+    "gen": {
+     "tool": "doc",
+     "shot": "design/edit/shots/rec_bill_title.json"
+    },
+    "fixed": false,
+    "len": 7.0,
+    "note_piece": "H.R. 5491 as introduced (18 Sep 2025), its short title lit",
+    "render_secs": 6.75,
+    "clip": "out/film/pieces/rec_bill_title-ea529165deff.mp4",
+    "command": "<gfx python> gfx/doc_composite.py --shot out/film/pieces/rec_bill_title-ea529165deff.json --out out/film/pieces/rec_bill_title-ea529165deff.mp4",
+    "clip_from": "re-rendered"
    },
    "voice": [
     {
@@ -19527,7 +19520,8 @@
      "text": "That September, a bipartisan bill was introduced in Congress, named for her and for Nelson Wells Junior, another American held in China."
     }
    ],
-   "cat": "3d"
+   "row": "'named for her and for Nelson Wells Junior': H.R. 5491's short title lit",
+   "cat": "doc"
   },
   {
    "id": "08-12",
@@ -56664,15 +56658,15 @@
  },
  "measure": {
   "share": {
-   "3d": 67.5,
+   "3d": 65.9,
    "text": 4.6,
-   "doc": 8.5,
+   "doc": 10.1,
    "real": 19.4
   },
   "seconds": {
-   "3d": 583.7,
+   "3d": 569.4,
    "text": 40.0,
-   "doc": 73.3,
+   "doc": 87.6,
    "real": 167.7
   },
   "cuts_per_min_first3": 16.0,

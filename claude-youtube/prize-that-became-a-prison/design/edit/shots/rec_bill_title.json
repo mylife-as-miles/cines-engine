@@ -1,0 +1,17 @@
+{
+ "about": "Animatic v3.7, 10:31: H.R. 5491 as introduced, 18 Sep 2025 (gfx/records/bill_hr5491, govinfo's text), its short title lit on 'named for her and for Nelson Wells Junior'.",
+ "plate": "frames/raw/evidence_table/page.png",
+ "corners": "frames/raw/evidence_table/page.corners.json",
+ "pdf": "gfx/records/bill_hr5491.pdf",
+ "page": 1,
+ "dpi": 400,
+ "marks": [{"phrase": "Nelson Wells Jr. and Dawn Michelle Hunt Unjustly Detained in Communist China Act", "t": 0.5, "dur": 0.9}],
+ "focus": "Nelson Wells Jr. and Dawn Michelle Hunt Unjustly Detained in Communist China Act",
+ "soft": [],
+ "zoom": [2.2, 2.4],
+ "end_offset": [20, -10],
+ "roll_deg": -9,
+ "focus_band": {"sharp_lines": 1.8, "ramp_lines": 3.5, "blur_px": 3.6},
+ "duration": 6.0,
+ "length": 7.0
+}

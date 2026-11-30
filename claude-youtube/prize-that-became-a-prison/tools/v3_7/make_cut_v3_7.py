@@ -11,7 +11,8 @@ On the author's answers to the third fresh review of v3.6 (30 Nov 2026):
    her photograph, called aside at the gate, the room and the tag, one YES, the cell, the 3D Tim and the match cut to
    the real man). The second yes, the purses, the linings, the meth and the death sentence wait for their chapters;
    chapter 4's room, her face at the suitcase and the seated call are no longer shown twice.
-3. (to come) public records in place of repeats from 5:40 to 11:00.
+3. Public records in place of repeats, only where the narration says what they show: the commission's page for the
+   2024 hearing (Tim's line lit) for the void's empty pool at 5:34, H.R. 5491's short title for the window at 10:31.
 Nine chapters kept.
 """
 import json
@@ -62,6 +63,22 @@ S0["00-07"]["row"] = "'Waiting to board, she's called aside.' (the gate window; 
 S0["00-11b"]["row"] = "the tag: 'if the luggage belonged to her' (her face at the suitcase is chapter 3's and 4's)"
 S0["00-26"]["at"] = "00.12"
 cut["sound"]["score"] = [q for q in cut["sound"]["score"] if q["id"] not in ("SC00c", "SC00c_drone")]
+
+# --- 3. public records in place of repeats (gfx/records: U.S. federal records' own words, typeset; the records found and
+# checked on 30 Nov 2026 are in archive/media/records). Only where the narration already says what the record shows.
+cut["pieces"]["rec_hearing2024"] = {"file": None, "len": 8.0, "gen": {"tool": "doc", "shot": "design/edit/shots/rec_hearing2024.json"},
+                                    "about": "the CECC's page for the 18 Sep 2024 hearing, Tim's line in its witness list lit"}
+cut["pieces"]["rec_bill_title"] = {"file": None, "len": 7.0, "gen": {"tool": "doc", "shot": "design/edit/shots/rec_bill_title.json"},
+                                   "about": "H.R. 5491 as introduced (18 Sep 2025), its short title lit"}
+S = shots()
+for ch in cut["chapters"]:
+    for i, s in enumerate(ch["shots"]):
+        if s["id"] == "05-04":                # was R-3-05-04, the void's empty pool (the plate of the same pool follows at 05-06)
+            ch["shots"][i] = {"id": "05-04", "at": s["at"], "piece": "rec_hearing2024",
+                              "row": "'In 2024, Tim told the commission': the commission's hearing page, his line lit"}
+        if s["id"] == "08-11":                # was tim_desk/window
+            ch["shots"][i] = {"id": "08-11", "at": s["at"], "piece": "rec_bill_title",
+                              "row": "'named for her and for Nelson Wells Junior': H.R. 5491's short title lit"}
 
 # --- anchors that still point at removed lines (shots, effects, type, cues)
 def walk(o):

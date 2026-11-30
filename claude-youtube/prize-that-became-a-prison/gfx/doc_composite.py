@@ -156,7 +156,8 @@ def norm(w):
 class Page:
     def __init__(self, pdf, page, dpi):
         self.dpi = dpi
-        stem = f"/tmp/docpage_{os.path.basename(pdf)}_{page}_{dpi}"
+        st = os.stat(pdf)                     # the PDF's size and time in the key: a re-printed page is rasterised anew
+        stem = f"/tmp/docpage_{os.path.basename(pdf)}_{st.st_size}_{int(st.st_mtime)}_{page}_{dpi}"
         if not os.path.exists(stem + ".png"):
             subprocess.run(["pdftoppm", "-r", str(dpi), "-f", str(page), "-l", str(page), "-gray", "-png",
                             "-singlefile", pdf, stem], check=True)

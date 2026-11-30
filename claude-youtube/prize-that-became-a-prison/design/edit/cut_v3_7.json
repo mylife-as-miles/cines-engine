@@ -317,6 +317,24 @@
     "shot": "design/edit/shots/s1_fire.json"
    },
    "len": 9.0
+  },
+  "rec_hearing2024": {
+   "file": null,
+   "len": 8.0,
+   "gen": {
+    "tool": "doc",
+    "shot": "design/edit/shots/rec_hearing2024.json"
+   },
+   "about": "the CECC's page for the 18 Sep 2024 hearing, Tim's line in its witness list lit"
+  },
+  "rec_bill_title": {
+   "file": null,
+   "len": 7.0,
+   "gen": {
+    "tool": "doc",
+    "shot": "design/edit/shots/rec_bill_title.json"
+   },
+   "about": "H.R. 5491 as introduced (18 Sep 2025), its short title lit"
   }
  },
  "chapters": [
@@ -2503,15 +2521,8 @@
     {
      "id": "05-04",
      "at": "05.h2",
-     "clip": "R-3-05-04",
-     "src": 0.25,
-     "crop": [
-      0.0,
-      0.0,
-      1920.0
-     ],
-     "grade": "none",
-     "was": "void_stage/pool tilt_down"
+     "piece": "rec_hearing2024",
+     "row": "'In 2024, Tim told the commission': the commission's hearing page, his line lit"
     },
     {
      "id": "05-05",
@@ -4515,11 +4526,8 @@
     {
      "id": "08-11",
      "at": "08.09@0.5",
-     "plate": "tim_desk/window",
-     "move": "truck_right",
-     "speed": 3.2,
-     "pace": "story",
-     "parallax": false
+     "piece": "rec_bill_title",
+     "row": "'named for her and for Nelson Wells Junior': H.R. 5491's short title lit"
     },
     {
      "id": "08-12",
@@ -5630,5 +5638,5 @@
  "note_v3_4": "Animatic v3.4, from design/edit/cut_v3_3.json. Writes design/edit/cut_v3_4.json.\n\n1. Tim's own voice for his September 2026 statement. The author recovered the whole statement (NTD's 1080p replay of\n   the hearing, IN-23, 29 Nov 2026), so the narrator's stand-ins for his written statement give way to him saying it:\n   - the cold open: \"She keeps asking me the same question.\" over the frozen frame, before the title (was the narrator:\n     \"His written statement says she keeps asking him the same question\");\n   - chapter 08: \"I want to tell you about my father ... He served there for 32 years\" (the commission's own feed,\n     IN-1, clean sound); \"Our government has requested a humanitarian release for Dawn in May of 2025\" (IN-23), the\n     narrator keeping only the bill; \"Our father died knowing that his little girl was incarcerated\" (IN-1) in place\n     of \"He never saw Dawn come home\";\n   - chapter 09: the visits and the books, \"Dawn has deteriorated ... I did not recognize her ... Her hair is much\n     grayer than it was two years ago\", and the whole \"When?\" passage (\"She keeps asking me the same question. When?\n     She wants a date ... false hopes\"), which the film had typed on as his written lines.\n   The hearing now has two real cameras: the commission's feed (IN-1, his front left, wider) and NTD's (IN-23, his\n   right, Nelson Wells Sr. beside him). NTD's LIVE bug (x 1540-1880, y 860-1050) is never in frame: every crop ends left\n   of x 1480 and above y 760.\n2. The 30-degree rule (the author's references of 29 Nov: 60 Second Film School, ep. 6, \"every cut = a new angle, or\n   change the shot size\"; tools/v3_4/angle_audit.py). v3.3 had six cuts between two shots of the same camera at about\n   the same size; each now changes the camera:\n   00-03 the check-in in profile (was the shoulder shot the insert is cut from); 06-09 the tower (was the wall again);\n   06-14 the visiting room (was the tower, which the chapter 07 card holds next); 07-16 out (NBC's frame twice: 07-15\n   plays on in one shot); 08-16 Tim at the hearing (was the void-stage chair, which its own render follows); 09-04 the\n   void stage (was the visiting-room reverse twice).\n3. The Kuleshov effect (the same references, ep. 2: \"a shot is a word, the cut makes the sentence\"): his face is cut\n   against what he describes: \"to Dawn, they are huge\" on her bunk; \"I did not recognize her\" on him at the glass;\n   \"she is slumped over, she is frail\" on her alone in the light; \"she becomes angry\" on him, Wells Sr. beside him.\n",
  "note_v3_5": "Animatic v3.5, from design/edit/cut_v3_4.json. Writes design/edit/cut_v3_5.json.\n\nOn the fresh review of v3.4 (6/10 against fern) and the author's choices of 29 Nov 2026 (\"trim chapter 4's replay\",\n\"shorten the ending\", \"fix chapter 6's timeline\", \"retitle chapters 2-3\"), with the GPU camera moves of package 3.\n\n1. Real camera moves: the 17 option-B shots play their Cycles renders (out/gpu_pkg3_results/mp4, 6-frame handles each\n   end), clips R-3-<id>, graded A at encode.\n2. No caption on an empty frame: the eleven \"ground\" shots (Tim's 2024 testimony as words on the dark board, 43 s,\n   36 of them in chapter 07) get a picture each, cut against the line (the Kuleshov rule): the hands at the witness\n   table read her letter; \"Gentlemen\" is the dais; \"my dad is 91\" is Gene himself (NBC, 2024); \"locked up as well\" the\n   blinds' bars; \"advisable to visit my sister again\" the empty booth; \"could happen to a lot of people\" a cabin aisle.\n3. Sound: no hole of digital silence (a hold keeps its room, 6 dB down); photographs, real clips and renders each\n   carry a room; the score lifts 8 dB under each chapter card (audio/tools/mix_v3.py, sound.v35).\n4. Fixes: 09-03b ends before NTD's damaged group at 150 s; captions on face shots kept to a narrow column; 09-12 starts\n   on his sentence (the darkening caption ground no longer reads as a jump); the death sentence said once (06-02's\n   super out); the laptop shows its email (01-18b); captions off the white bear (08-02); the date inside title-safe\n   (01-01); Dawn's photographs held longer and less enlarged (chapter 01); Dawn no longer vanishes from her bunk (07-06).\n5. The author's structure choices: chapter 04 shows only what the cold open did not (one YES there, one at the start,\n   one at the end); the ending is one Wells beat and Tim's plea, which he now finishes (\"Thank you so much\"), a breath,\n   then WHEN?; chapter 05 moves forward only (the calendar under \"three years in detention\"; the State Department advice\n   and the trip recap out); chapters 02 and 03 are retitled so their cards are not the next line.\n",
  "note_v3_6": "Animatic v3.6, from design/edit/cut_v3_5.json. Writes design/edit/cut_v3_6.json.\n\nOn the second fresh review (of v3.5, 6/10 against fern) and Codex's C57 (Dawn's corrected suitcase grip, 6d03c4e).\n\n1. Chapters as title cards: the number and title centred and large over the held establishing shot (gfx/type.html\n   chapter, layout=c), the score lifted under every card to carry it (sound.v35.card_boost_db 14).\n2. Chapter breaks between thoughts, never inside one: chapter 02 now starts at \"She sent them her passport details\"\n   (the trip), chapter 04 at \"It was at the airport\" (which used to be split from \"that she was called by airport\n   security\" by the card), chapter 07 at \"In June 2024, her brother was let in to see her\".\n3. Tim's 2024 words, read by the narrator, never over Tim's still or silent face (it read as lost sync): the 3D hearing\n   room carries them (wide, witness table, dais, his hands); his face is shown only where his own voice plays.\n4. The ends of real clips cut before their source's own transitions: NBC's statement slate (gone with 07-15), the jump\n   in the Reuters interview (08-16c ends 0.5 s sooner), the burned-in thanks in Tim's message (09.R3 ends on \"home\").\n5. Room to breathe after the turns: \"what's inside the linings\" (2.5 s), \"He was ninety-two\" (3.0 s), Tim's last\n   words (2.0 s on his last frame).\n6. Fewer repeats: five of Tim's statement pages give way to the places they describe (the passport, the Baiyun market,\n   the detention chair, the corridor, the family's chair); no near-black void cut straight against a white page.\n7. Captions and clarity: narrower columns on the faces at the glass and in Tim's message; \"Trusting the organizers\"\n   set lower; \"2014 / CHINA\" off Dawn's photograph onto the check-in; Gene framed closer; \"Her brother, Tim,\" at the\n   first mention; \"Tim went on\"; \"At the same hearing sat Nelson Wells Junior's parents.\"\n8. Sound (audio/tools/mix_v3.py, sound.v35): room loops crossfaded at their seam (the 13:37 dip), the room kept at full\n   level under the designed silences (the 7:35 hole), the rooms 12 ms wide, a 2.5 s fade to silence at the end, the true\n   peak under -2 dBTP (the AAC copy stays under -1).\n9. 00-14c reframed so Dawn's hand is fully in frame (Codex's new grip, C57).\n",
- "note_v3_7": "Animatic v3.7, from design/edit/cut_v3_6.json. Writes design/edit/cut_v3_7.json.\n\nOn the author's answers to the third fresh review of v3.6 (30 Nov 2026):\n1. Tim's 2024 words, read by the narrator: each passage opens with a spoken lead voiced as its own sentence, then half\n   a second, then his words exactly (audio/vo/scratch_v3/t24c, audio/vo/tools/vo_t24.py `read_gap`). Read in one\n   breath, \"He told the commission, it all started when my sister...\" sounded like the narrator was Tim. Three new\n   leads where his first person resumes after a break: \"He went on:\", \"He told them about her letter:\", \"He asked\n   them:\". His read words are set in quotation marks on screen (tools/assemble.py card_plan, `q`).\n2. A shorter cold open: about 36 s before the title instead of 62, 13 shots instead of 34 (the scale, the check-in,\n   her photograph, called aside at the gate, the room and the tag, one YES, the cell, the 3D Tim and the match cut to\n   the real man). The second yes, the purses, the linings, the meth and the death sentence wait for their chapters;\n   chapter 4's room, her face at the suitcase and the seated call are no longer shown twice.\n3. (to come) public records in place of repeats from 5:40 to 11:00.\nNine chapters kept.\n"
+ "note_v3_7": "Animatic v3.7, from design/edit/cut_v3_6.json. Writes design/edit/cut_v3_7.json.\n\nOn the author's answers to the third fresh review of v3.6 (30 Nov 2026):\n1. Tim's 2024 words, read by the narrator: each passage opens with a spoken lead voiced as its own sentence, then half\n   a second, then his words exactly (audio/vo/scratch_v3/t24c, audio/vo/tools/vo_t24.py `read_gap`). Read in one\n   breath, \"He told the commission, it all started when my sister...\" sounded like the narrator was Tim. Three new\n   leads where his first person resumes after a break: \"He went on:\", \"He told them about her letter:\", \"He asked\n   them:\". His read words are set in quotation marks on screen (tools/assemble.py card_plan, `q`).\n2. A shorter cold open: about 36 s before the title instead of 62, 13 shots instead of 34 (the scale, the check-in,\n   her photograph, called aside at the gate, the room and the tag, one YES, the cell, the 3D Tim and the match cut to\n   the real man). The second yes, the purses, the linings, the meth and the death sentence wait for their chapters;\n   chapter 4's room, her face at the suitcase and the seated call are no longer shown twice.\n3. Public records in place of repeats, only where the narration says what they show: the commission's page for the\n   2024 hearing (Tim's line lit) for the void's empty pool at 5:34, H.R. 5491's short title for the window at 10:31.\nNine chapters kept.\n"
 }

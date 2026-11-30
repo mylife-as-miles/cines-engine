@@ -1,0 +1,37 @@
+{
+ "about": "Animatic v3.7, 5:34: the commission's own page for the 18 Sep 2024 hearing (gfx/records/hearing_2024, the CECC page's words), Tim's line in the witness list lit on 'In 2024, Tim told the commission'. The other witnesses stay soft.",
+ "plate": "frames/raw/evidence_table/page.png",
+ "corners": "frames/raw/evidence_table/page.corners.json",
+ "pdf": "gfx/records/hearing_2024.pdf",
+ "page": 1,
+ "dpi": 400,
+ "marks": [
+  {
+   "phrase": "Tim Hunt: Brother of detained American citizen Dawn Michelle Hunt",
+   "t": 1.6,
+   "dur": 0.9
+  }
+ ],
+ "focus": "Tim Hunt: Brother of detained American citizen Dawn Michelle Hunt",
+ "soft": [],
+ "zoom": [
+  1.55,
+  1.72
+ ],
+ "end_offset": [
+  0,
+  -95
+ ],
+ "roll_deg": -9,
+ "focus_band": {
+  "sharp_lines": 1.8,
+  "ramp_lines": 7.0,
+  "blur_px": 2.6
+ },
+ "duration": 6.0,
+ "length": 8.0,
+ "start_center": [
+  1114.6,
+  560.0
+ ]
+}
