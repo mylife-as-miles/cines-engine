@@ -25,7 +25,7 @@ BOLD, REG, GOLD, PAPER, DIM = an.BOLD, an.REG, an.GOLD, an.PAPER, an.DIM
 WALL, WALL_LIT, RIM, DARK, WOOD, WOOD_LIT, IRON = (26, 27, 31), (58, 50, 44), (196, 146, 96), (13, 13, 16), (70, 56, 44), (176, 138, 98), (34, 34, 38)
 SHOTS = [('SHOT 1 · THE WHEEL · radial balance · take 1 as it came', 154 / 24, 'Five drive once against the wheel; it holds: Karst has the iron bar that locks it. Then Marl turns her head and looks at him.', None),
          ('SHOT 2 · MARL · rule of thirds · take 1 as it came', 241 / 24, 'Marl at the wheel, her head turned to him, the dusk on her face.', ((1.35, 2.75, 'MARL: "My seal is not on your truce."'), (4.4, 5.25, 'MARL: "All nine gates."'), (6.35, 8.25, 'MARL: "All at once, before she fires."'))),
-         ('SHOT 3 · KARST · rule of thirds, dark against an arch of light', 3.5, 'Karst at the bar, an arch of pale light behind him, his hands on the iron.', ((0.9, 2.4, 'KARST: "She has not fired."'),))]
+         ('SHOT 3 · KARST · rule of thirds · take 1 as it came', 121 / 24, 'Karst at the bar, the pale opening behind him, his eyes on her.', ((1.45, 2.4, 'KARST: "She has not fired."'),))]
 
 
 def wall(c, lit=0.0):
@@ -126,11 +126,23 @@ def shot2(u):
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
+TAKE3 = None
+
+
 def shot3(u):
-    """Karst, chest up, on the left third, three-quarter to us, his eyes to the right, on her. The camera has stayed on
-    the plain's side and looks north-west: behind him the dark wall, the wheel's left spokes, and the left arch full of
-    pale light, against which he is dark. His back is to the dusk, so his face is in the cloud's cold light, readable,
-    not black; the dusk is a warm edge on the back of his head. His hand on the pin at the bottom of the frame"""
+    """Karst's answer. Once his take exists it is shown as it came, every frame. Before that, the sketch below: Karst,
+    chest up, on the left third, three-quarter to us, his eyes to the right, on her; behind him the dark wall and the
+    left arch full of pale light; his back to the dusk, his face in the cloud's cold light, readable"""
+    global TAKE3
+    if TAKE3 is None and os.path.exists(P('out/takes/Q15C_t1.mp4')):
+        cap = cv2.VideoCapture(P('out/takes/Q15C_t1.mp4')); TAKE3 = []
+        while True:
+            ok, f = cap.read()
+            if not ok:
+                break
+            TAKE3.append(cv2.cvtColor(cv2.resize(f, (CW, PH), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2RGB))
+    if TAKE3:
+        return TAKE3[min(len(TAKE3) - 1, int(round(u * (len(TAKE3) - 1))))]
     c = np.zeros((PH, CW, 3), np.float32); wall(c, lit=-0.25)
     cv2.rectangle(c, (150, 60), (560, PH), (170, 154, 130), -1); cv2.ellipse(c, (355, 60), (205, 150), 0, 180, 360, (170, 154, 130), -1, cv2.LINE_AA)   # the arch of pale light
     for x0, y0, x1, y1 in ((640, -40, 1280, 300), (700, 544, 1280, 120)):
@@ -162,7 +174,7 @@ def main():
         for k in range(n):
             t = i / FPS; ts = k / FPS; pic = make(k / max(1, n - 1))
             c = Image.new('RGB', (CW, CH), (0, 0, 0)); c.paste(Image.fromarray(pic), (0, TOP)); d = ImageDraw.Draw(c)
-            d.text((24, 18), 'Q15 · THE WEIR · animatic (the takes as they came, with their own sound; a sketch where there is no take yet)', fill=DIM, font=f3); d.text((24, 44), name, fill=GOLD, font=f0)
+            d.text((24, 18), 'Q15 · THE WEIR · the scene as its takes came: straight cuts, each take whole, its own sound, nothing mixed', fill=DIM, font=f3); d.text((24, 44), name, fill=GOLD, font=f0)
             clock = f'{int(t // 60)}:{t % 60:04.1f} / 0:{total:.0f}'; d.text((CW - 24 - d.textlength(clock, font=f3), 18), clock, fill=DIM, font=f3)
             said = next((txt for a, b, txt in (lines or ()) if a <= ts < b), None)
             txt = said or what; col = PAPER if said else DIM; rows, row = [], ''
