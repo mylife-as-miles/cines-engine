@@ -82,3 +82,34 @@ What it still is not:
 - This is one still. In a moving shot the sea would have to hold still and the petals travel; neither is built.
 
 Not judged by the author yet.
+
+## A scene, edited here, free (30 November)
+
+The author: "I want to test something... Pick one of the scene in the film". Picked: the council scene (Q04, the film's frames 1443 to 2065, 25.9 s, six shots: the chalice, the freckled woman, the wide of the rotunda, the Hierophant, the bald man, Serath at the balustrade). It has every kind of picture in it: an object, three close faces, a wide, a figure against sky.
+
+`tools/style_edit_scene.py 1443 2066 Q04` -> `out/review/style_test/STYLE_Q04_scene.mp4` (the restyle alone) and `STYLE_Q04_scene_beside.mp4` (the film above, the restyle below), drawn at twice the film's size, the film's own sound under both. Lighter copies of each for a phone: `..._light.mp4`. This is the filter only, shot by shot; nothing is drawn on it. No model, no credits.
+
+Checked in motion and at full size:
+
+| | |
+| --- | --- |
+| Cuts | the restyle's five cuts fall on the film's own (frames 84, 137, 276, 339, 487) |
+| Steady | each shot changes less from frame to frame than the film itself (ratios 0.24 to 0.62), except the wide, which equals it (1.06). Inside each close face the same: 3.5 against the film's 4.7, 1.9 against 2.3, 2.0 against 2.9. Nothing boils |
+| Serath's turn | her head changes more than the film's (3.8 against 3.1): hard edges moving, not flicker. The two follow each other (correlation 0.98), and three neighbouring frames at the worst moment are the same picture |
+| Length | 622 frames; the range asked for was 623. One frame short at the end |
+
+**Four renders.** Each fault was found by looking at full size, not by the measurements, which were good every time:
+
+1. Hatching over every eye socket; a pale face turned dark red. Not sent.
+2. Eyes kept, skin evenly treated. But **the freckled woman's cheek broke into brown and pale blotches with wavy edges**: the patch-making smoothing used for walls and cloth, on freckled skin in close-up. On a face the smoothed picture is now the film's own, softly blurred. Not sent.
+3. Her cheek clean. But **Serath's face in the last shot came out violet**: the rule "only the dark side of a face turns violet" judged dark on the picture's scale, and a dark-skinned face in shade was all shadow. The Hierophant's was dulled by the same rule. Dark now means darker than that face's own tone, taken from the skin round it. Not sent.
+4. Her face its own dark brown through the whole turn (the b of it stays between +8 and +10 once she shows it). Sent.
+
+What it is, looked at as a picture beside the film:
+
+- **Places and things take it; faces do not become drawings.** The chalice, the rotunda and the figures at a distance read as inked and flat. The three close faces are photographed people under soft paint with a scratchy line round the eyes and the folds: an edge detector's line, not a drawn one.
+- Black hair comes out violet-blue and hatched: the style's shadow rule on anything dark that is not skin.
+- The far city and the cloud behind Serath break into the same soft blots the cathedral's clouds did before they were drawn. The bell tower is nearly lost.
+- The colour is the style's, not the film's: violet in every shadow, cream where the film is cool grey.
+
+Not judged by the author yet.
