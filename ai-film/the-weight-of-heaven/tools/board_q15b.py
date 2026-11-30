@@ -2,11 +2,13 @@
 """Q15 shot 2, Marl's line: the place reference and the reference sheet. Nothing generated.
 
     /root/leonxlnx/earshot/.venv/bin/python tools/board_q15b.py
-        ->  refs/crops/Q15_behind_marl.jpg   what stands behind her in her close shot, and nothing else: a piece of the
-                                             wide's still (refs/candidates/Q15A_plate_t1.jpg), the wheel's lower right:
-                                             spokes, the iron-bound rim, a pale handle, the wall of black stone, in this
-                                             dusk's light. Cut above the fighters' heads and hands: no person is in it
-                                             (a reference with people in it brings the people). Enlarged twice.
+        ->  refs/crops/Q15_behind_marl.jpg   what stands behind her head in her close shot, at that shot's size, and
+                                             nothing else: a small piece of the wide's still
+                                             (refs/candidates/Q15A_plate_t1.jpg): three spoke ends meeting the rim's
+                                             iron-bound arc, the wall of black stone between them, in this dusk's light.
+                                             No handle, no hub, no person. Enlarged four times. (The first crop was a
+                                             whole quadrant with the hub and three handles in a row: behind a head and
+                                             shoulders that is a ship's helm five feet across.)
             design/boards/Q15B_refs.jpg      the two references in the order they are attached
 
 The take is made from the approved character sheet, as the film's other talks were; this crop gives it the place and
@@ -21,14 +23,14 @@ sys.path.insert(0, P('tools'))
 import animatic_q15 as q
 
 an = q.an; BOLD, REG, GOLD, PAPER, INK = an.BOLD, an.REG, an.GOLD, an.PAPER, (16, 17, 20)
-BEHIND = (1600, 300, 2330, 860)                     # of the wide's still (3120 x 1328): the wheel's lower right, above every head and hand
+BEHIND = (1690, 700, 1958, 890)                     # of the wide's still (3120 x 1328): what is behind her head at this shot's size, and no more: three spoke ends meeting the rim's iron-bound arc, the wall between them. No handle, no hub, no person (the heads and hands begin at y 915)
 REFS = [('refs/CHAR_C03_marl.jpg', '@Image 1 · character sheet: MARL', 'The approved sheet CHAR_C03, whole'),
-        ('refs/crops/Q15_behind_marl.jpg', '@Image 2 · what is behind her', "From the wide's still: spokes, rim, handles, the black wall; no person")]
+        ('refs/crops/Q15_behind_marl.jpg', '@Image 2 · what is behind her', "From the wide's still: three spoke ends, the rim's arc, the black wall")]
 
 
 def main():
     c = Image.open(P('refs/candidates/Q15A_plate_t1.jpg')).convert('RGB').crop(BEHIND)
-    c = c.resize((c.width * 2, c.height * 2), Image.LANCZOS); c.save(P('refs/crops/Q15_behind_marl.jpg'), quality=95)
+    c = c.resize((c.width * 4, c.height * 4), Image.LANCZOS); c.save(P('refs/crops/Q15_behind_marl.jpg'), quality=95)
     print('wrote refs/crops/Q15_behind_marl.jpg', c.size)
     f1, f2 = ImageFont.truetype(BOLD, 26), ImageFont.truetype(REG, 20)
     H = 560; tiles = []
