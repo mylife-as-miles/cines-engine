@@ -1,0 +1,60 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q15A · THE FOOT OF THE GREAT WALL, DUSK · FIVE AT THE WHEEL, ONE AT THE IRON BAR
+References: @Image 1 — first frame: a great wooden wheel upright against a wall of black stone; five fighters braced against it at the right; a man in a long pale coat holding an iron bar at the left; an arch of pale light near each edge
+First-frame mode · 6 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
+
+## SCENE INTENT
+Dusk, at the foot of an immense wall of black stone. Five fighters are braced against a great wooden wheel and push at it with all their weight. It is locked: a man in a long pale coat holds the iron bar that locks it, and the wheel stands where it stands. They drive against it once more, together; it holds. Then the woman among them turns her head and looks along the foot of the wheel at the man with the bar. One fixed camera.
+
+## GLOBAL LOCKS
+Character identity — the six people exactly as @Image 1, each where @Image 1 has them. Left of the wheel's centre post: a man in a long pale patched coat, grey-black hair and beard, seen from the side, facing right, both hands on the ringed end of a long iron bar. Right of the centre post, five fighters braced against the wheel, leaning into it, their boots set back in the grit: nearest the post a woman seen from behind, a dark braid down her back, a white breastplate stained with rust, her hands on the wheel's timber; beside her a bearded man in a dark quilted coat, his hair tied back, both hands on the wheel's rim; beyond them three men in quilted coats and old iron, one behind another, their hands on the end of one great pale handle above their heads. The men are seen from the side; of the woman we see the back of her head, her braid and the edge of her left cheek.
+Vehicle identity — none.
+Wardrobe override — none.
+Location / environment continuity — exactly @Image 1: a wall of fused black stone in great blocks fills the frame behind everything and runs out of its top; through it, near each edge of the frame, a tall round-headed arch full of pale light and haze; across the bottom of the frame, black gravel ground with pale dust low over it. In the middle, upright against the wall and square to the camera: the great wheel of old grey-brown oak, its spokes, its iron hub, its iron-bound rim, the pale worn handles standing out all round the rim, and the timber frame that carries it.
+Props and temporal state — at the first frame everything is where @Image 1 has it. The long iron bar runs from the man's hands down to an iron fitting at the foot of the wheel's centre post: it locks the wheel. By the last frame the five are still braced against the wheel, a little lower and harder against it, and the woman's head is turned a little to her left, toward the man with the bar. The wheel, its frame, the bar and the man holding it are exactly where they were at the first frame.
+
+## MOVIE COLOR
+Exactly as @Image 1: the wall blue-black; the two arches pale and warm; low warm light from behind the camera on the timber, the coats, the rusted white breastplate and the ground at the wall's foot; a band of shadow across the nearest ground; everything else dark. The light does not change.
+Influences, each with its purpose — Denis Villeneuve, Dune: one great plain shape and people small under it; a wall that is dark but not empty; the camera still. James Cameron: cause, then effect: they push, it holds, she looks at the one who holds it.
+Camera package — ARRI Alexa 65, large format, spherical 65 mm lens, fine grain. The camera is planted and does not move.
+
+## VOICE DNA (immutable)
+No voice.
+
+## AUDIO DESIGN
+Low wind. Old timber groaning under a load. Leather and iron creaking. Hard breathing.
+
+## FIRST-FRAME ANCHOR
+The shot opens exactly on @Image 1, the same framing, and holds that framing to the end.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–6.0 s
+[CAM] the view of @Image 1: far back and low, square on to the wall; one fixed camera, planted. The wall, the two arches, the wheel, its hub, every spoke and every handle stay where they are in the frame from the first frame to the last.
+[BLOCK] Exactly as @Image 1: the wheel in the middle; the man with the bar at its foot, left of the centre post; the five at its foot, right of the centre post; an arch of pale light near each edge; the wall behind everything.
+[ACT] For the first second everyone is as @Image 1 has them: the five braced against the wheel, the man holding the bar. At 1.0 s the five drive against the wheel together, once: their backs sink a hand's breadth and their heads go down between their arms; their hands stay exactly where they are on the timber, and their boots stay where they are in the grit; they stay like that, hard against it. A little grit and dust shakes from the rim above them and falls. The wheel stands exactly as it stood: its spokes, its handles and its hub in the places @Image 1 has them, and the pale handle at the very top of the wheel points straight up, on the centre line, from the first frame to the last. At 4.0 s the woman in the white breastplate, her hands still on the wheel, turns her head a little to her left to look along the foot of the wheel at the man with the bar: we see the line of her cheek, her brow and her nose from the side, and no more than that; her shoulders and both her hands stay as they are. She is still to the end, looking at him. The four men stay braced against the wheel, their heads down. The man with the bar stays as he is from the first frame to the last: both hands on the bar, the bar keeps its slant, his feet where they are, his eyes on the five. Around them, slowly: pale dust drifts low over the ground from left to right; the haze in the two arches drifts; the hem of the man's long coat stirs a finger's breadth.
+[DIALOGUE] / V.O. none.
+[SFX] low wind; old timber groaning as they drive against it; leather and iron creaking; hard breathing.
+[STATE OUT] @Image 1, with the five a little lower and harder against the wheel, the woman looking to her left at the man with the bar, and the wheel, the bar and the man where they were.
+
+## PERFORMANCE ARC
+They push; they drive; it holds; she looks at him; he stays as he is.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The scene's wide: a machine bigger than the people at it, five who lean on it, and the one man who holds it locked.
+
+## PHYSICS LOCKS
+Normal speed and real weight. The wheel is oak and iron and weighs many tons, and it is locked: it stands exactly where it stands in @Image 1, as fixed as the wall behind it, whatever weight is put against it; the pale handle at its very top points straight up, on the centre line, from the first frame to the last. The strain is seen in the people: backs sunk, heads down between their arms, hands and boots planted where they are. The iron bar is rigid and stays where it is. Grit and dust fall straight down from the rim. The dust over the ground is light and slow. Cloth stirs a finger's breadth.
+
+## AUDIO LOCKS
+No speech and no words of any kind. No narration. No music or singing. No bell.
+
+## CONTINUITY LOCKS
+[POSITIVE] the frame of @Image 1: its six people, its wheel, its wall, its two arches · the wall, the arches, the wheel, its spokes, its handles and its hub fixed in the frame · five braced against the wheel throughout, their hands and their boots where they are; one drive, together · the pale handle at the top of the wheel pointing straight up · the woman's head turned a little to her left by the end, her hands on the wheel · the man with the bar as he is throughout · dust low over the ground, drifting from left to right · the light as @Image 1
+[NEGATIVE] a cut · camera movement · anyone turning to the camera · a seventh person · captions or lettering · a voice
+
+## GENERATION PRIORITY ORDER
+1. The frame of @Image 1: its six people, its wheel, its wall and its arches, unchanged in design  2. One fixed camera: the wall, the arches, the wheel, its spokes, its handles and its hub in their places from the first frame to the last, the top handle pointing straight up  3. At 1.0 s the five drive against the wheel once, together, their hands and boots where they are, and stay hard against it  4. At 4.0 s the woman turns her head a little to her left, toward the man with the bar, and is still  5. The man with the bar stays as he is, the bar keeping its slant  6. Grit falling from the rim; dust and haze drifting, slowly  7. Sound: wind, timber, leather, breath; no words, no music
+
+## FINAL STATE
+@Image 1, with the five a little lower and harder against the wheel, the woman looking to her left at the man with the bar, and the wheel, the bar and the man where they were.

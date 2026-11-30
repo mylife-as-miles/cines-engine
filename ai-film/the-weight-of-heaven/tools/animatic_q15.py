@@ -2,7 +2,7 @@
 """Q15, the Weir: moving sketches of its three shots, for the author's approval. Nothing generated.
 
     /root/leonxlnx/earshot/.venv/bin/python tools/animatic_q15.py
-        ->  out/review/Q15_animatic.mp4 (17 s, 1280x720)
+        ->  out/review/Q15_animatic.mp4 (17.4 s, 1280x720)
 
 The three shots in the order of the film, each at its planned length, each line shown under the picture for the seconds
 it would be spoken. Every picture is a sketch made here in flat shapes: it places things and shows what moves and when.
@@ -23,9 +23,9 @@ import animatic_q14 as an
 FPS, CW, CH, PH, TOP = an.FPS, an.CW, an.CH, an.PH, an.TOP
 BOLD, REG, GOLD, PAPER, DIM = an.BOLD, an.REG, an.GOLD, an.PAPER, an.DIM
 WALL, WALL_LIT, RIM, DARK, WOOD, WOOD_LIT, IRON = (26, 27, 31), (58, 50, 44), (196, 146, 96), (13, 13, 16), (70, 56, 44), (176, 138, 98), (34, 34, 38)
-SHOTS = [('SHOT 1 · THE WHEEL · radial balance, the frame with size', 6.0, 'The Weir at dusk, square on: the wheel that works its nine gates, forty feet across. Fighters at its two lowest handles lean in, one knot and then the other. One man stands at the lock-pin.', None),
+SHOTS = [('SHOT 1 · THE WHEEL · radial balance · the still as it came back: the take\'s first frame', 6.4, 'Five drive once against the wheel; it holds: Karst has the iron bar that locks it. Then Marl turns her head and looks at him.', None),
          ('SHOT 2 · MARL · rule of thirds', 7.5, 'Marl at the spoke, the dusk on her face.', ((0.6, 2.9, 'MARL: "My seal is not on your truce."'), (3.9, 7.0, 'MARL: "All nine gates. All at once, before she fires."'))),
-         ('SHOT 3 · KARST · rule of thirds, dark against an arch of light', 3.5, 'Karst at the pin, his back to the dusk, an arch of pale light behind him, his hand on the iron.', ((0.9, 2.4, 'KARST: "She has not fired."'),))]
+         ('SHOT 3 · KARST · rule of thirds, dark against an arch of light', 3.5, 'Karst at the bar, an arch of pale light behind him, his hands on the iron.', ((0.9, 2.4, 'KARST: "She has not fired."'),))]
 
 
 def wall(c, lit=0.0):
@@ -45,9 +45,18 @@ def person(c, x, foot, h, lean=0.0, facing=-1, col=DARK, rim=True):
         cv2.line(c, (int(x - hw), int(foot)), (int(x - hw * 0.9 + dx), int(top + h * 0.2)), RIM, 2, cv2.LINE_AA)
 
 
+STILL = None
+
+
 def shot1(u):
-    """the wheel, square on, low and far: the wall runs out of the top; an arch of pale light either side; the fighters
-    small at the wheel's lower right, Karst at the pin under its hub"""
+    """the wheel, square on, low and far. Once the still of the wide exists it is shown as it came back, held: it is
+    the take's first frame. Before that, the sketch below: the wall runs out of the top; an arch of pale light either
+    side; the fighters small at the wheel's lower right, Karst at the pin under its hub"""
+    global STILL
+    if STILL is None and os.path.exists(P('refs/candidates/Q15A_plate_t1.jpg')):
+        STILL = cv2.cvtColor(cv2.resize(cv2.imread(P('refs/candidates/Q15A_plate_t1.jpg')), (CW, PH), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
+    if STILL is not None:
+        return STILL
     c = np.zeros((PH, CW, 3), np.float32); wall(c)
     for ax in (140, 1140):                                                    # two of the arches, full of pale light: about as tall as the wheel, a third as wide, their round heads inside the frame
         cv2.rectangle(c, (ax - 84, 118), (ax + 84, PH - 46), (176, 160, 136), -1); cv2.ellipse(c, (ax, 118), (84, 84), 0, 180, 360, (176, 160, 136), -1, cv2.LINE_AA)
@@ -129,7 +138,7 @@ def main():
         for k in range(n):
             t = i / FPS; ts = k / FPS; pic = make(k / max(1, n - 1))
             c = Image.new('RGB', (CW, CH), (0, 0, 0)); c.paste(Image.fromarray(pic), (0, TOP)); d = ImageDraw.Draw(c)
-            d.text((24, 18), 'Q15 · THE WEIR · animatic (sketches in flat shapes)', fill=DIM, font=f3); d.text((24, 44), name, fill=GOLD, font=f0)
+            d.text((24, 18), 'Q15 · THE WEIR · animatic (shot 1: the still; shots 2 and 3: sketches in flat shapes)', fill=DIM, font=f3); d.text((24, 44), name, fill=GOLD, font=f0)
             clock = f'{int(t // 60)}:{t % 60:04.1f} / 0:{total:.0f}'; d.text((CW - 24 - d.textlength(clock, font=f3), 18), clock, fill=DIM, font=f3)
             said = next((txt for a, b, txt in (lines or ()) if a <= ts < b), None)
             txt = said or what; col = PAPER if said else DIM; rows, row = [], ''
