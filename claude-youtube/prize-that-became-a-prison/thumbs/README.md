@@ -44,9 +44,12 @@ not committed: this repository is public and the photos are the family's. Publis
 
 | Variant | Picture | Paired title |
 | --- | --- | --- |
-| A `out/thumbs3/thumb_a.jpg` | YES. Her holiday snapshot (photo 03) as a print, beside the tote whose lining seam glows red | She Won a Free Trip. She Never Came Home |
-| B `out/thumbs3/thumb_b.jpg` | YEAR 12. The flight attendant, wings pin in frame (photo 04), on warm amber \| a cell wall under its barred window's cold light, joined by the lining seam pulled open on plain packets | The Free Trip That Became a Life Sentence |
-| C `out/thumbs3/thumb_c.jpg` | "YOU WON." Her laugh (photo 01) in a cold cell, the window behind her head, its bars' shadows on the wall | One Answer at the Airport. Now She's Serving Life |
+| A `out/thumbs3/thumb_a.jpg` | YES. Her holiday snapshot (photo 03) as a big print, beside the tote (cut out of our render) with one red stitched lining seam, slit open | One Answer at the Airport. Now She's Serving Life |
+| B `out/thumbs3/thumb_b.jpg` | 12 YEARS. The flight attendant, wings pin in frame (photo 04), on warm amber \| a cell wall under its barred window's cold light, joined by a navy lining strip with one red stitch, parted on its dark inside | She Won a Free Trip. Twelve Years Later, She's Still There |
+| C `out/thumbs3/thumb_c.jpg` | "YOU WON." Her laugh (photo 01) in a cold slate cell, the window beside her head, its bars' light falling down-left across the words | The Free Trip That Became a Life Sentence |
+
+If only one title can run during a thumbnail-only test, use "One Answer at the Airport. Now She's Serving Life": it
+works with all three (round 3's reader).
 
 Independent reads, bar 42/60 (a new reader each round):
 - Round 1: C 39, B 37, A 34 (then A was her laugh behind steel bars, LIFE.; C her photo 03 under a gold window). None
@@ -59,5 +62,12 @@ Independent reads, bar 42/60 (a new reader each round):
   12 YEARS beside "Life Sentence" read as a contradiction. So: A became the snapshot-and-tote idea (YES.); C moved to
   her laugh (photo 01, which suits "YOU WON.") in a cold slate cell; B went to warm amber, YEAR 12, and a seam pulled
   open on what was sewn in.
+- Round 3: B 39, C 39, A 29. A's face small, the bag murky, its seam neon bars; B's packets clip-art (a battery at
+  160 px), a halo round its cut-out, YEAR 12 a school year abroad; C's grin and blown highlights, a spike of the old
+  chair at her neck, the window half hidden. Fixed: A's print big, YES. over the tote, the tote cut out of our render
+  whole (handles and all) in a slate pool with one stitched seam and a slit; B's divider a woven lining strip with one
+  stitch, parted on its dark inside, the halo pulled in, the skin out of magenta, 12 YEARS again (clear of the
+  timestamp); C's highlights rolled off (forehead, chin), lips eased 25 %, shadow side cooled, the spike opened out,
+  the window moved clear of her hair with its light falling from it; the sheet's feeds now carry the timestamp badge.
 
 **Winner:** to be filled in from YouTube's Test & Compare.

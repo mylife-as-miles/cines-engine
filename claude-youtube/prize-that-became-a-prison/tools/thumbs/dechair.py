@@ -18,3 +18,10 @@ op = np.asarray(al.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter
 bx = Image.fromarray((box*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)); bk = np.asarray(bx).astype(np.float32)/255
 a[...,3] = a[...,3]*(1-bk) + np.minimum(a[...,3], op)*bk
 Image.fromarray(a.clip(0,255).astype(np.uint8)).save(sys.argv[2])
+# and a dark spike left of her neck (the chair's rim, x .46-.53, y .44-.53): a wider opening there, 15 px
+b2 = (xx > 0.455) & (xx < 0.535) & (yy > 0.435) & (yy < 0.535)
+al = Image.fromarray(a[...,3].clip(0,255).astype(np.uint8))
+op = np.asarray(al.filter(ImageFilter.MinFilter(15)).filter(ImageFilter.MaxFilter(15))).astype(np.float32)
+bk = np.asarray(Image.fromarray((b2*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32)/255
+a[...,3] = a[...,3]*(1-bk) + np.minimum(a[...,3], op)*bk
+Image.fromarray(a.clip(0,255).astype(np.uint8)).save(sys.argv[2])
