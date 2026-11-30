@@ -327,6 +327,17 @@ def main():
         x = ff_read(f, q.get("from", 0.0), t1 - t0 + 0.05, ch=2)
         if len(x) < 10:
             continue
+        need = int((t1 - t0 + 0.05) * SR)
+        if V35.get("score_loop") and len(x) < need - SR // 2:
+            # v3.7: a cue longer than its take ran out early (SC06, SC08, SC09a stopped 18-30 s short of their spans,
+            # leaving the bed to the room); the take goes round again from its start, crossfaded over 2 s
+            y = ff_read(f, q.get("loop_from", q.get("from", 0.0)), 600.0, ch=2)
+            xf = int(2.0 * SR)
+            ramp = np.linspace(0, 1, xf, dtype=np.float32)[:, None]
+            while len(x) < need and len(y) > 2 * xf:
+                x = np.concatenate([x[:-xf], x[-xf:] * (1 - ramp) + y[:xf] * ramp, y[xf:]])
+            x = x[:need]
+            rep.setdefault("score_looped", []).append(q["id"])
         xi, _, _ = measure(x)
         x *= db2(q.get("lufs", -30.0) - xi)
         n = len(x)

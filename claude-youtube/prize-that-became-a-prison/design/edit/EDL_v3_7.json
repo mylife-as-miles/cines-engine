@@ -55892,10 +55892,10 @@
     "take": "G7",
     "from": 3.6,
     "at": "04.06",
-    "to": "05.h00$",
+    "to": "05.h2$",
     "lufs": -38,
     "fade_in": 3,
-    "fade_out": 3.0,
+    "fade_out": 3.5,
     "why": "two meanings, the disputed word: cold and still"
    },
    {
@@ -55945,10 +55945,10 @@
    {
     "id": "SC09b_drone",
     "file": "audio/sfx/sd_void_drone.flac",
-    "at": "09.08",
+    "at": "09.R1",
     "to": "09.09$",
     "lufs": -40,
-    "fade_in": 2,
+    "fade_in": 3.0,
     "fade_out": 2,
     "why": "the opening drone returns, quiet, under the question turned"
    },
@@ -55973,11 +55973,53 @@
     "fade_in": 0.05,
     "fade_out": 1.5,
     "why": "one warm note over the drone; gone before the last 2 s of silence"
+   },
+   {
+    "id": "SC05",
+    "take": "G8",
+    "from": 0.0,
+    "at": "05.h1",
+    "to": "05.h4$",
+    "lufs": -38,
+    "fade_in": 4.0,
+    "fade_out": 2.5,
+    "why": "the detention and its allegation: G8's opening, low and cold; chapter 6 carries on in the same take"
+   },
+   {
+    "id": "SC07b_drone",
+    "file": "audio/sfx/sd_void_drone.flac",
+    "at": "07.T4",
+    "to": "07.h3$",
+    "lufs": -40,
+    "fade_in": 3.0,
+    "fade_out": 3.0,
+    "why": "under the letter and the plea: no melody under his words, but no hole"
+   },
+   {
+    "id": "SC08b_drone",
+    "file": "audio/sfx/sd_void_drone.flac",
+    "at": "08.07",
+    "to": "08.08",
+    "lufs": -40,
+    "fade_in": 3.0,
+    "fade_out": 3.0,
+    "why": "after the silence for Gene: Tim's words, the Reuters promise, the House floor"
+   },
+   {
+    "id": "SC09d_drone",
+    "file": "audio/sfx/sd_void_drone.flac",
+    "from": 4.0,
+    "at": "09.10",
+    "to": "09.h3c$",
+    "lufs": -40,
+    "fade_in": 3.0,
+    "fade_out": 2.0,
+    "why": "under the closing testimony, into the last WHEN?"
    }
   ],
   "v35": {
    "no_digital": true,
-   "card_boost_db": 12.5,
+   "card_boost_db": 8.5,
    "photo_room": "amb_home_room",
    "clip_room_default": "amb_void_air",
    "clip_rooms": {
@@ -56039,9 +56081,10 @@
     "08.h00": 3.0
    },
    "real_eq": "equalizer=f=3500:t=q:w=1.2:g=3",
-   "score_gain_db": 4.5,
-   "duck_db": 12.5,
-   "duck_down_s": 0.8
+   "score_gain_db": 8.5,
+   "duck_db": 16.5,
+   "duck_down_s": 0.8,
+   "score_loop": true
   }
  },
  "measure": {

@@ -18,6 +18,9 @@ On the author's answers to the third fresh review of v3.6 (30 Nov 2026):
 5. The fourth fresh review: the letter shown as the 2024 transcript of Tim reading it; the Oval Office exchange lit line by
    line; the prize email one line; spoken caption words brighter; B6's levitating lift replaced by the plate's grip;
    two repeats dropped; card 01 held 6 s; the score up between lines and deeper under the voices.
+6. The bed: cues that outlast their take loop; chapter 5 scored (G7's tail, G8's opening); the drone under the letter
+   and plea, after Gene's death, and under the closing testimony. The silences after his death and under 'She keeps
+   asking me the same question' stay.
 Nine chapters kept.
 """
 import json
@@ -138,7 +141,31 @@ for v in chs["01"]["voice"]:
         v["hold"] = 6.0
 # the score: a little up between lines, as low as before under the voices, slow moves (the author's rule for music
 # under talk); the cards' lift lowered by the same 4.5 dB so they stay where they were
-cut["sound"]["v35"].update(score_gain_db=4.5, duck_db=12.5, duck_down_s=0.8, card_boost_db=12.5)
+cut["sound"]["v35"].update(score_gain_db=8.5, duck_db=16.5, duck_down_s=0.8, card_boost_db=8.5)   # +8.5 between lines
+# (the author's rule for music under talk: about 17 dB under its full level between lines, 25 dB under a voice)
+
+# --- 6. the bed (the fourth review: the mix fell to near silence between lines, 10th-percentile momentary -34.7 LUFS
+# against fern's -24.8 and -28.3). Cues that outlast their take go round again (mix_v3 score_loop); the stretches that
+# had no cue get one, low: chapter 5 on G7's tail and G8's opening (which leads into chapter 6's G8), the film's drone
+# under the letter and the plea, after Gene's death, and under the closing testimony. Two silences stay: the three
+# seconds after "Gene Hunt died" and "She keeps asking me the same question".
+D = "audio/sfx/sd_void_drone.flac"
+cut["sound"]["v35"]["score_loop"] = True
+for q in cut["sound"]["score"]:
+    if q["id"] == "SC04b":
+        q.update(to="05.h2$", fade_out=3.5)      # through the two holds, crossfading into SC05
+    if q["id"] == "SC09b_drone":
+        q.update(at="09.R1", fade_in=3.0)
+cut["sound"]["score"] += [
+    {"id": "SC05", "take": "G8", "from": 0.0, "at": "05.h1", "to": "05.h4$", "lufs": -38, "fade_in": 4.0, "fade_out": 2.5,
+     "why": "the detention and its allegation: G8's opening, low and cold; chapter 6 carries on in the same take"},
+    {"id": "SC07b_drone", "file": D, "at": "07.T4", "to": "07.h3$", "lufs": -40, "fade_in": 3.0, "fade_out": 3.0,
+     "why": "under the letter and the plea: no melody under his words, but no hole"},
+    {"id": "SC08b_drone", "file": D, "at": "08.07", "to": "08.08", "lufs": -40, "fade_in": 3.0, "fade_out": 3.0,
+     "why": "after the silence for Gene: Tim's words, the Reuters promise, the House floor"},
+    {"id": "SC09d_drone", "file": D, "from": 4.0, "at": "09.10", "to": "09.h3c$", "lufs": -40, "fade_in": 3.0,
+     "fade_out": 2.0, "why": "under the closing testimony, into the last WHEN?"},
+]
 
 # --- anchors that still point at removed lines (shots, effects, type, cues)
 def walk(o):
