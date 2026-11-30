@@ -1,6 +1,6 @@
-# R2, step 1 — DANIEL, casting still
+# C02 — DANIEL, casting still (step 1 of his sheet, R2)
 
-The face is seen and agreed here before his sheet is made from it. Its third panel, his left hand and ring, is kept as a reference of its own for the still of the card. Generate: Seedream 5.0 Pro, 16:9, 2K, one candidate. Images attached: none.
+The face is seen and agreed here before his sheet is made from it. Its third panel, his left hand and ring, is kept as a reference of its own for the still of the card. Generate: Nano Banana Pro (the author, 30 November: "use nano banana pro"), 16:9, 2K, one candidate. Images attached: none.
 
 ```text
 # TWELVE — CASTING REFERENCE

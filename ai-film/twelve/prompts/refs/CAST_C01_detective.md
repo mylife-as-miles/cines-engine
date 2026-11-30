@@ -1,6 +1,6 @@
-# R1, step 1 — THE DETECTIVE, casting still
+# C01 — THE DETECTIVE, casting still (step 1 of his sheet, R1)
 
-The face is seen and agreed here before his sheet is made from it. Generate: Seedream 5.0 Pro, 16:9, 2K, one candidate. Images attached: none.
+The face is seen and agreed here before his sheet is made from it. Generate: Nano Banana Pro (the author, 30 November: "use nano banana pro"), 16:9, 2K, one candidate. Images attached: none.
 
 ```text
 # TWELVE — CASTING REFERENCE

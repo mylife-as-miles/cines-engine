@@ -1,6 +1,6 @@
-# R3 — THE RED BOX (box V)
+# P01 — THE RED BOX (box V; "R3" in the pack)
 
-The author's prop reference template, filled for this film. Used by clips H2 and I and by the stills S1, S2, S2b and S5. Generate: Seedream 5.0 Pro, 16:9, 2K, one candidate. Images attached: none.
+The author's prop reference template, filled for this film. Used by clips H2 and I and by the stills S1, S2, S2b and S5. Generate: Nano Banana Pro, 16:9, 2K, one candidate. Images attached: none.
 
 ```text
 # TWELVE — PROP REFERENCE PROMPT
