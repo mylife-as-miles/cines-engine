@@ -78,7 +78,7 @@ def shot(args):
         # round it and must stay so), its colour is made fuller and warmer, and only its real shadow turns violet.
         # The first test spread a pale, greyish face up into the cream of the marble: a ghost with violet patches
         hue = np.degrees(np.arctan2(sm[..., 2], sm[..., 1])); C = np.hypot(sm[..., 1], sm[..., 2])
-        skin0 = cv2.morphologyEx(((hue > 15) & (hue < 82) & (C > 7.0) & (sm[..., 1] > 2.5) & (L0 > 14) & (L0 < 84)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        skin0 = cv2.morphologyEx(((hue > 15) & (hue < 82) & (C > 7.0) & (sm[..., 1] > 2.5) & (L0 > 8) & (L0 < 84)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         # what skin encloses (eyes, brows, nostrils, the line of the mouth) belongs to the face: there the film's own picture
         # is kept. The first whole render hatched over every eye socket and the man's eyes were gone
         kc = int(89 * UP / 2) | 1; closed = cv2.morphologyEx(skin0, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kc, kc)))
@@ -95,7 +95,11 @@ def shot(args):
         Lq = L * (1 - face) + cv2.GaussianBlur(L, (0, 0), 7.0 * UP / 2) * face        # on a face the steps follow the broad light, not every freckle
         k = int(2 * round(8 * s) + 1); lev = cv2.medianBlur(cv2.medianBlur(np.searchsorted(STEPS_AT, Lq).astype(np.uint8), k), k)
         col = sm.copy(); col[..., 1:] *= (1.12 + 0.30 * face)[..., None]
-        sk3 = np.maximum(skin, face * 0.85)[..., None]; dsk = np.clip((58.0 - L) / 40.0, 0, 1)        # on a face, only the dark side turns violet
+        # on a face, only the dark side turns violet, and dark means darker than that face's own tone (the skin round it,
+        # taken wide), not dark on the picture's scale. Judged on the picture's scale, a dark-skinned face in shade was
+        # all 'shadow': Serath's face in the scene's last shot came out violet, and the Hierophant's dull
+        sg = 28.0 * UP / 2; Lref = cv2.GaussianBlur(L * skin, (0, 0), sg) / (cv2.GaussianBlur(skin, (0, 0), sg) + 1e-3)
+        sk3 = np.maximum(skin, face * 0.85)[..., None]; dsk = np.clip((Lref - 6.0 - L) / 26.0, 0, 1)
         col += ((depth ** 1.5 * SHADE)[..., None] * VIOLET) * (1 - sk3) + ((dsk ** 1.6 * 0.45)[..., None] * VIOLET) * sk3
         col += ((1 - depth) ** 1.5)[..., None] * WARM * (1 - sk3) + np.array([1.5, 3.0, 4.0], np.float32) * sk3
         flat = np.zeros_like(col)
@@ -110,7 +114,7 @@ def shot(args):
         det = np.maximum(np.clip((det - 0.5) / 1.0, 0, 1) * 0.7, np.clip(hole * 1.6, 0, 0.92))[..., None]
         gk = g * (1 - face) + np.clip((raw[..., 0] - 50.0) * 1.22 + 55.0, 0, 100) * face
         keepd = raw.copy(); keepd[..., 0] = gk; dp = np.clip((95.0 - gk) / 62.0, 0, 1); keepd[..., 1:] *= (1.12 + 0.30 * face)[..., None]
-        dk = np.clip((58.0 - gk) / 40.0, 0, 1)
+        dk = np.clip((Lref - 6.0 - gk) / 26.0, 0, 1)
         keepd += ((dp ** 1.5 * SHADE)[..., None] * VIOLET) * (1 - sk3) + ((dk ** 1.6 * 0.25)[..., None] * VIOLET) * sk3
         keepd += ((1 - dp) ** 1.5)[..., None] * WARM * (1 - sk3) + np.array([1.5, 3.0, 4.0], np.float32) * sk3
         o = o * (1 - det) + keepd * det
