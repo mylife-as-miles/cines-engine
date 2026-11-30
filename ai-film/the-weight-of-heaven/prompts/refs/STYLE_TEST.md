@@ -36,3 +36,19 @@ Four builds. The first cut everything into hard steps and drew a line wherever t
 
 Not judged by the author yet.
 
+## An environment, edited here, free (30 November)
+
+The author: "Let's try for an environment". The film's first, the cathedral (`refs/ENV_E01_cathedral.jpg`), restyled here by arithmetic on its own pixels, with no model and no credits: `tools/style_edit_env.py` -> `refs/candidates/STYLE_E01_cathedral_edit.jpg` (full size `out/refs/STYLE_E01_cathedral_edit.png`); the reference itself is not changed. The two one above the other: `out/review/style_test/STYLE_E01_cathedral_before_after.jpg`.
+
+What it does: the tones are spread (the reference is photographed in soft even light: lit marble L 71, shaded marble L 68, hardly apart) so that lit stone goes to a cream white; the tones are cut into seven flat steps laid over the smoothed picture; shadow steps turn lilac, then violet-blue; an ink line is drawn where the picture's own forms have an edge, heavier at the strong edges; halftone dots in the middle shadow step and hatching in the deepest (the bell).
+
+**It takes the look far better than her face did.** A place has no eyes to lose: the arches, columns, banners and the bell read as drawn, in ink, with flat washes of cream, lilac and violet.
+
+What to know:
+
+- It is a filter: the tone shapes in the haze and the clouds are soft blots, not shapes someone chose, and the petals are small inked ovals.
+- It changes the film's colour. The bible's palette is cool and muted (marble, cloud, slate, basalt); this puts violet in every shadow.
+- Four builds. The first two turned the whole white hall violet (the shadow rule was set by the picture's own darkest and lightest tones, and most of this picture is a middle grey). A rule to keep the petals as white flecks also whitened every highlight and broke the line beside them, and was taken out.
+
+Not judged by the author yet.
+
