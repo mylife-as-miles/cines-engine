@@ -34,4 +34,18 @@ Independent reads, bar 42/60: round 1 B 47, A 41, C 41; round 2 C 49, B 42, A 41
 margin). Round 3 then pushed C in on her, turned the window's light gold and quoted the words (what she was told).
 Set 2's C is the lead; A misses the bar in both rounds (the room reads evenly lit, no focal point).
 
+## Set 3: Dawn's own photographs (not in git)
+
+The author judged sets 1 and 2 bad (30 Nov 2026): animatic frames, a grey figure with no face, grey on grey. Set 3 uses
+the family's photographs of Dawn, cut out locally (BiRefNet lite, MIT; the photos never leave the machine) and set hard
+against the film's prison: the fern / Simplicissimus approach. Drawn by `gfx/thumb_youtube3.html`, built by
+`tools/thumbs/build_set3.sh`, sheet `gfx/thumb_sheet3.html`. **The JPGs stay in `out/thumbs3/` (git-ignored) and are
+not committed: this repository is public and the photos are the family's. Publishing them needs the family's OK.**
+
+| Variant | Picture | Paired title |
+| --- | --- | --- |
+| A `out/thumbs3/thumb_a.jpg` | LIFE. Her laugh (photo 01) behind a cell's steel bars | She Won a Free Trip. She Never Came Home |
+| B `out/thumbs3/thumb_b.jpg` | 12 YEARS. The flight attendant in warm light (photo 04) \| her empty cell, split by the red seam | The Free Trip That Became a Life Sentence |
+| C `out/thumbs3/thumb_c.jpg` | "YOU WON." Her smile (photo 03), the cell's barred window gold behind her | One Answer at the Airport. Now She's Serving Life |
+
 **Winner:** to be filled in from YouTube's Test & Compare.

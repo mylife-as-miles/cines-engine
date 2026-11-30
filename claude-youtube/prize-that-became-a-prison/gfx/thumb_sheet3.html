@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Prize thumbnails: Test &amp; Compare, set 3</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+/* The Test & Compare sheet for set 3 (Dawn's own photographs): each thumbnail at full width beside its 160 px phone size
+   and that picture blown up 2x, then all three at feed size on YouTube's dark and light grounds. It reads the JPGs from
+   out/thumbs3 (git-ignored: the photos are the family's, not published until they agree). */
+body{margin:0;background:#f2ede6;color:#1b1c1e;font-family:Archivo,sans-serif;width:880px;padding:26px 30px 30px}
+h1{font-size:21px;font-weight:800;margin:0 0 18px}
+.row{display:flex;gap:22px;margin:0 0 26px}
+.lab{font-size:15px;font-weight:800;letter-spacing:.3px;margin:0 0 8px;display:flex;gap:26px;align-items:baseline}
+.lab span{font-weight:400;font-size:12.5px;color:#55585c;letter-spacing:0}
+.main img{width:620px;height:349px;display:block}
+.side{padding-top:28px;min-width:330px}.side div{font-size:11px;color:#55585c;margin:0 0 3px}
+.side img.s1{width:160px;height:90px;display:block;margin:0 0 12px}
+.side img.s2x{width:160px;height:90px;image-rendering:pixelated;transform:scale(2);transform-origin:0 0}
+.feed{padding:16px 16px 6px;margin:0 0 14px;display:flex;gap:14px}.feed div{width:270px}
+.feed img{width:270px;height:152px;display:block;border-radius:10px}
+.feed p{margin:7px 0 10px;font-size:13px;font-weight:600;line-height:1.3}
+.dark{background:#0f0f0f;color:#f1f1f1}.light{background:#fff;color:#0f0f0f}
+h2{font-size:14px;font-weight:800;margin:6px 0 8px}
+</style></head><body>
+<h1>The Prize That Became a Prison · YouTube thumbnails, set 3: Dawn's own photographs (Test &amp; Compare)</h1>
+<div class="row"><div class="main"><div class="lab">A · LIFE.<span>with title 1 · She Won a Free Trip. She Never Came Home</span></div>
+<img src="../out/thumbs3/thumb_a.jpg"></div><div class="side"><div>160 px</div><img class="s1" src="../out/thumbs3/a_160.png">
+<div>160 px, shown 2x</div><img class="s2x" src="../out/thumbs3/a_160.png"></div></div>
+<div class="row"><div class="main"><div class="lab">B · 12 YEARS<span>with title 2 · The Free Trip That Became a Life Sentence</span></div>
+<img src="../out/thumbs3/thumb_b.jpg"></div><div class="side"><div>160 px</div><img class="s1" src="../out/thumbs3/b_160.png">
+<div>160 px, shown 2x</div><img class="s2x" src="../out/thumbs3/b_160.png"></div></div>
+<div class="row"><div class="main"><div class="lab">C · “YOU WON.”<span>with title 3 · One Answer at the Airport. Now She's Serving Life</span></div>
+<img src="../out/thumbs3/thumb_c.jpg"></div><div class="side"><div>160 px</div><img class="s1" src="../out/thumbs3/c_160.png">
+<div>160 px, shown 2x</div><img class="s2x" src="../out/thumbs3/c_160.png"></div></div>
+<h2>In the feed (dark, then light)</h2>
+<div class="feed dark"><div><img src="../out/thumbs3/thumb_a.jpg"><p>She Won a Free Trip. She Never Came Home</p></div>
+<div><img src="../out/thumbs3/thumb_b.jpg"><p>The Free Trip That Became a Life Sentence</p></div>
+<div><img src="../out/thumbs3/thumb_c.jpg"><p>One Answer at the Airport. Now She's Serving Life</p></div></div>
+<div class="feed light"><div><img src="../out/thumbs3/thumb_a.jpg"><p>She Won a Free Trip. She Never Came Home</p></div>
+<div><img src="../out/thumbs3/thumb_b.jpg"><p>The Free Trip That Became a Life Sentence</p></div>
+<div><img src="../out/thumbs3/thumb_c.jpg"><p>One Answer at the Airport. Now She's Serving Life</p></div></div>
+</body></html>
