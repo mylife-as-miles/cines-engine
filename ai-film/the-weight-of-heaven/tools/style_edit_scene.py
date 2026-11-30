@@ -77,35 +77,42 @@ def shot(args):
         # round it and must stay so), its colour is made fuller and warmer, and only its real shadow turns violet.
         # The first test spread a pale, greyish face up into the cream of the marble: a ghost with violet patches
         hue = np.degrees(np.arctan2(sm[..., 2], sm[..., 1])); C = np.hypot(sm[..., 1], sm[..., 2])
-        skin = ((hue > 15) & (hue < 82) & (C > 6.5) & (L0 > 14) & (L0 < 84)).astype(np.float32)
-        skin = cv2.GaussianBlur(cv2.morphologyEx(skin, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), (0, 0), 3.0)
-        Lsp = np.interp(L0, q, tgt).astype(np.float32); Lsk = np.clip((L0 - 50.0) * 1.12 + 50.0, 0, 100)
-        L = Lsp * (1 - skin) + Lsk * skin; sm[..., 0] = L
+        skin0 = cv2.morphologyEx(((hue > 15) & (hue < 82) & (C > 7.0) & (sm[..., 1] > 2.5) & (L0 > 14) & (L0 < 84)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        # what skin encloses (eyes, brows, nostrils, the line of the mouth) belongs to the face: there the film's own picture
+        # is kept. The first whole render hatched over every eye socket and the man's eyes were gone
+        kc = int(89 * UP / 2) | 1; closed = cv2.morphologyEx(skin0, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kc, kc)))
+        hole = cv2.GaussianBlur(((closed > 0) & (skin0 == 0)).astype(np.float32), (0, 0), 2.5)
+        # the edge of what counts as a face is made wide and soft: a hard edge across a cheek in shadow showed as a patch
+        skin = cv2.GaussianBlur(skin0.astype(np.float32), (0, 0), 6.0 * UP / 2)
+        face = np.clip(cv2.GaussianBlur(cv2.dilate(closed, np.ones((int(11 * UP / 2) | 1, int(11 * UP / 2) | 1), np.uint8)).astype(np.float32), (0, 0), 12.0 * UP / 2), 0, 1)
+        Lsp = np.interp(L0, q, tgt).astype(np.float32); Lsk = np.clip((L0 - 50.0) * 1.22 + 55.0, 0, 100)
+        L = Lsp * (1 - face) + Lsk * face; sm[..., 0] = L
         depth = np.clip((95.0 - L) / 62.0, 0, 1)
-        k = int(2 * round(8 * s) + 1); lev = cv2.medianBlur(cv2.medianBlur(np.searchsorted(STEPS_AT, L).astype(np.uint8), k), k)
-        col = sm.copy(); col[..., 1:] *= (1.12 + 0.55 * skin)[..., None]
-        sk3 = skin[..., None]; dsk = np.clip((62.0 - L) / 40.0, 0, 1)        # on skin, only the dark side turns violet
-        col += ((depth ** 1.5 * SHADE)[..., None] * VIOLET) * (1 - sk3) + ((dsk ** 1.6 * 0.55)[..., None] * VIOLET) * sk3
+        Lq = L * (1 - face) + cv2.GaussianBlur(L, (0, 0), 7.0 * UP / 2) * face        # on a face the steps follow the broad light, not every freckle
+        k = int(2 * round(8 * s) + 1); lev = cv2.medianBlur(cv2.medianBlur(np.searchsorted(STEPS_AT, Lq).astype(np.uint8), k), k)
+        col = sm.copy(); col[..., 1:] *= (1.12 + 0.30 * face)[..., None]
+        sk3 = np.maximum(skin, face * 0.85)[..., None]; dsk = np.clip((58.0 - L) / 40.0, 0, 1)        # on a face, only the dark side turns violet
+        col += ((depth ** 1.5 * SHADE)[..., None] * VIOLET) * (1 - sk3) + ((dsk ** 1.6 * 0.45)[..., None] * VIOLET) * sk3
         col += ((1 - depth) ** 1.5)[..., None] * WARM * (1 - sk3) + np.array([1.5, 3.0, 4.0], np.float32) * sk3
         flat = np.zeros_like(col)
         for i in range(len(STEPS_AT) + 1):
             sel = lev == i
             if sel.any():
                 flat[sel] = col[sel].mean(0)
-        fl = (FLAT - 0.22 * skin)[..., None]; o = flat * fl + col * (1 - fl)      # a face keeps more of its modelling
+        fl = (FLAT - 0.50 * face)[..., None]; o = flat * fl + col * (1 - fl)      # a face keeps most of its modelling: flat steps on a cheek in close-up read as blotches on the skin
         # where the film's picture is small and exact, its own drawing is kept, in the new colours
         raw = to_lab(cv2.bilateralFilter(b, 5, 20, 5)); e_g = hold(e_g, raw, thr=5.0, keep=0.35); raw = e_g.copy()
         g = np.interp(raw[..., 0], q, tgt).astype(np.float32)
         det = np.abs(cv2.Laplacian(cv2.GaussianBlur(g, (0, 0), 1.3), cv2.CV_32F, ksize=3)); det = cv2.GaussianBlur(det, (0, 0), 5.0)
-        det = (np.clip((det - 0.5) / 1.0, 0, 1) * 0.7)[..., None]
-        gk = g * (1 - skin) + np.clip((raw[..., 0] - 50.0) * 1.12 + 50.0, 0, 100) * skin
-        keepd = raw.copy(); keepd[..., 0] = gk; dp = np.clip((95.0 - gk) / 62.0, 0, 1); keepd[..., 1:] *= (1.12 + 0.55 * skin)[..., None]
-        dk = np.clip((62.0 - gk) / 40.0, 0, 1)
-        keepd += ((dp ** 1.5 * SHADE)[..., None] * VIOLET) * (1 - sk3) + ((dk ** 1.6 * 0.55)[..., None] * VIOLET) * sk3
+        det = np.maximum(np.clip((det - 0.5) / 1.0, 0, 1) * 0.7, np.clip(hole * 1.6, 0, 0.92))[..., None]
+        gk = g * (1 - face) + np.clip((raw[..., 0] - 50.0) * 1.22 + 55.0, 0, 100) * face
+        keepd = raw.copy(); keepd[..., 0] = gk; dp = np.clip((95.0 - gk) / 62.0, 0, 1); keepd[..., 1:] *= (1.12 + 0.30 * face)[..., None]
+        dk = np.clip((58.0 - gk) / 40.0, 0, 1)
+        keepd += ((dp ** 1.5 * SHADE)[..., None] * VIOLET) * (1 - sk3) + ((dk ** 1.6 * 0.25)[..., None] * VIOLET) * sk3
         keepd += ((1 - dp) ** 1.5)[..., None] * WARM * (1 - sk3) + np.array([1.5, 3.0, 4.0], np.float32) * sk3
         o = o * (1 - det) + keepd * det
-        m = (lev == 2) & (d < 0.27) & (det[..., 0] < 0.15); o[m, 0] -= 7.0; o[m, 1] += 2.0; o[m, 2] -= 5.0
-        m = (lev == 0) & hatch & (skin < 0.25); o[m, 0] += 7.0; o[m, 2] -= 4.0          # no hatching across a face
+        m = (lev == 2) & (d < 0.27) & (det[..., 0] < 0.15) & (face < 0.3); o[m, 0] -= 7.0; o[m, 1] += 2.0; o[m, 2] -= 5.0
+        m = (lev == 0) & hatch & (face < 0.2); o[m, 0] += 7.0; o[m, 2] -= 4.0          # no dots and no hatching across a face
         gs = cv2.GaussianBlur(g, (0, 0), 1.2); g8 = np.clip(gs * 2.55, 0, 255).astype(np.uint8)
         fine = cv2.Canny(g8, 26, 60) > 0; strong = cv2.dilate((cv2.Canny(g8, 60, 130) > 0).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))).astype(bool)
         ink = np.maximum(fine.astype(np.float32) * 0.6, strong.astype(np.float32))
