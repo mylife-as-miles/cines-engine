@@ -77,4 +77,11 @@ Staged on Higgsfield, free, 30 November: the text in its sandbox at `/home/user/
 
 ## Takes
 
-None yet: waits for the author's Go.
+- t1, 30 November, on the author's "Proceed" (their answer to the package and its quote): job `aa0bc49d-6094-4be9-be2f-1c33ac18b0a3`, read back from the account's list: `magi_2`, 21:9, 4 s, 1080p, sound on, the prompt not rewritten, the two images attached, the text read by the service word for word (sha256 as above). Quoted 10 credits. The balance read 1,700.34 before and 1,615.34 after: 85 lower, of which 75 is not this film's (a 30-second MAGI-2 job of another project, `d8a64b5c`, stands in the list at 17:49 UTC). `out/takes/T01_girl-sings_t1.mp4`: 2206 x 946, 25 frames a second, 4.24 s.
+  - **Picture:** as asked. The Girl from behind as her sheet (two plaits, pale pyjamas), an arm's length from the tree, the room of the reference, the camera still. Her face is never seen.
+  - **Words:** "And a partridge in a pear tree", once. Whisper small heard exactly that; Whisper base heard "portrait" for "partridge". Nothing added.
+  - **Sung or spoken:** sung. Seven held notes between 0.73 and 3.8 s, each a steady pitch (`tools/sung_take_check.py`; spectrum in `out/review/look/T01_spectrum.png`).
+  - **Alone:** one voice and nothing else: a single set of harmonics, and between the notes the sound falls to the room's quiet (about 20 dB under her). A faint room hum near 140 Hz lies about 25 dB under her before and after she sings. 0.18 % of the energy is under 180 Hz.
+  - **Pitch:** 263 to 400 Hz (middle C to the G above it), median 323 Hz. Pitch alone does not say how old a voice is.
+  - **The tune:** in key and ending on its home note, but by measurement not the carol's own. She sings mi, fa, sol, sol, fa, re, do (a rise of a third, then down by step). The carol's ending goes sol, la, fa, mi, do, re, do.
+  - **Not judged here:** whether she sounds five, and whether it reads as the carol to a listener. The author's ear.
