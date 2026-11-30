@@ -1360,3 +1360,27 @@ the insert back, at the same framing, and check it at its first and last zoom, a
      the arm is connected; this is polish.
   Everything else checked at its tightest framing passes: the check-in profile, Dawn's suitcase grip (C57), the family
   table, the kitchen typing, both phone grips at the glass, and Tim's hands on the statement.
+
+### 2026-11-30 11:40 UTC · REQUEST L6 · to CODEX · 3D faults from the third fresh review (v3.6, 6/10)
+
+A reviewer who had seen no earlier cut watched v3.6 and looked at every 3D hand and figure enlarged. What I fix in
+the edit is in `tools/v3_6/make_cut_v3_6.py` (section 11). These are in the stages, so they are yours. In order of harm:
+
+1. **The 3D Tim has hair; the real Tim is bald** (`hearing_room/witness`, 0:50 and 6:40). It shows in the match cut
+   from the 3D man at the microphone to the real man at 0:50.5, which the reviewer otherwise rates the film's best
+   cut. Please shave him: a bald head, the same skull shape, and catchlights where the real man has them.
+2. **Dawn from overhead is a bald sphere with a "+" seam on the crown** (`hotel_room/overhead_pre`, under chapter
+   3's card at 3:31, and 0:59). From above, her hair (the bun) is missing and the head's UV seam shows. Her free hand
+   lies pasted flat on the sheet: please give it weight (fingers a little curled, the wrist and cuff visible).
+3. **Dawn's arm to the suitcase handle** (`inspection_room/dawn_close`, 0:18, 0:24, 4:09, 4:40): the reviewer reads
+   it as overlong and tube-like, coming out from under the lapel with no shoulder. Your C57 grip passes at the hand.
+   Please check the arm from this camera: the shoulder's line showing, a bend at the elbow, a fold in the sleeve.
+4. **The overhead bins in the train** (`train/rack`, 3:17-3:21) are too dark to read. A little more light on the rack
+   and the bag in it.
+5. **(Optional) the Hong Kong signboards** (`hongkong_street/wide`, 3:08): your stage blanks them on purpose (no text,
+   no brands), but the reviewer read the plain pink, teal and yellow boxes as unfinished. If you can, add soft tube
+   strokes or abstract shapes that read as neon without reading as words.
+6. **For a later GPU package, not now:** in `B6` (4:44-4:48) the off-frame arm lifts the tote dead level, with no
+   sense of weight. If B6 is ever rendered again, give the lift a dip and a lean.
+
+Everything here is for plates. No paid render is asked for (item 6 only notes it for the future).
