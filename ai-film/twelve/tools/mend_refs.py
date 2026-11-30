@@ -118,8 +118,11 @@ def main():
     x0 = 1835; d2 = d.copy(); d2[:, x0:] = d[:, x0:][:, ::-1]
     cv2.imwrite(P('refs/C02_daniel_cast.jpg'), d2, [cv2.IMWRITE_JPEG_QUALITY, 95]); print('wrote refs/C02_daniel_cast.jpg', d2.shape)
     hand = d2[:, x0:]; cv2.imwrite(P('refs/C02_daniel_left-hand.jpg'), hand, [cv2.IMWRITE_JPEG_QUALITY, 95]); print('wrote refs/C02_daniel_left-hand.jpg', hand.shape)
-    for code, name in (('C01', 'detective'), ('C03', 'mother'), ('C04', 'father'), ('C05', 'girl'), ('C06', 'anna'), ('C07', 'young-officer')):
-        im = cv2.imread(P('out/refs/CAST_%s_%s_t1.png' % (code, name))); cv2.imwrite(P('refs/%s_%s_cast.jpg' % (code, name)), im, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    # The Girl's kept still is her second take: the first was remade at the author's word. (Until 30 November this
+    # loop copied take 1 for everyone, so a later run put her first take back over the remake.)
+    for code, name, take in (('C01', 'detective', 1), ('C03', 'mother', 1), ('C04', 'father', 1), ('C05', 'girl', 2), ('C06', 'anna', 1), ('C07', 'young-officer', 1)):
+        im = cv2.imread(P('out/refs/CAST_%s_%s_t%d.png' % (code, name, take))); assert im is not None, (code, take)
+        cv2.imwrite(P('refs/%s_%s_cast.jpg' % (code, name)), im, [cv2.IMWRITE_JPEG_QUALITY, 95])
 
 
 if __name__ == '__main__':
