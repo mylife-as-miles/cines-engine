@@ -1,0 +1,1058 @@
+TWELVE — generation pack
+
+
+
+
+  TWELVE — generation pack
+    Nov 29, 2026 · ​@Peace Oluchi
+
+  Three reference sheets, seven stills and thirteen clips make the 2 minute 55 film of the
+  production draft. No join needs two renders to match, so the clips can be drafted in any
+  order and finalised one at a time.
+
+  Entries close ​Nov 30, 2026 at 11:59 pm PST, which is 8:59 am on Tuesday 1 December in
+  West Africa Time (guidelines). Plan to post on Monday night.
+
+
+  Order of work
+  Sound first, then stills, then the hardest clips. 4K only for takes that already work in the
+  rough cut.
+
+     1. Record the child. One unbroken take of the lines under Sound. Everything from the
+        street to the end is cut to her.
+     2. Make the other voices (Detective, Anna, reporters) and lay everything on an empty
+        2:55 timeline. If the film works as sound alone, it will work.
+     3. Make the ten images under Stills. Check the numerals and the ring counts before
+        anything else.
+     4. Draft D, E and F at 480p. The steps are the hardest thing in the film. If they hold, the
+        rest will.
+     5. Draft the other ten in any order. H1 and H2 go together, and so do J, K and L, because
+        they share stills.
+     6. Assemble the 480p rough cut on the sound timeline. Trim the clips to the child's
+        track, check every join, re-draft what fails.
+     7. Generate the 4K final of each approved draft, once, and swap it in. The final renders
+        the take again rather than enlarging it (Dreamina), so look at every join a second time.
+     8. Mix, add the title, export in 4K, post.
+
+  Today: steps 1 to 4. Monday morning: 5 and 6. Monday afternoon: 7. Monday evening: 8. Do
+  not plan to use the night.
+
+  Before step 7, check what one 4K final costs per second and multiply by 166. Finals are
+  where the credits go.
+
+
+
+
+                                                                                             Page 1 of 23
+TWELVE — generation pack
+
+
+
+
+  Locks
+  These descriptions go into the images and the prompts word for word. Change one here
+  first, then everywhere it is used.
+
+
+    Lock                   Description
+
+    Detective              Heavyset man in his mid-fifties, short grey hair,
+                           three days of grey stubble, tired deep-set eyes,
+                           dark grey wool overcoat, crumpled white shirt,
+                           loosened charcoal tie, plain gold wedding band on
+                           his left hand
+
+    Daniel                 Man of forty, kind open face, short dark hair, light
+                           stubble, charcoal wool coat, grey-blue knitted
+                           scarf, no hat, no gloves, a broad hammered gold
+                           wedding band on his left hand; two brown paper
+                           shopping bags on his right arm, a roll of blue-and-
+                           silver wrapping paper sticking out of one
+
+    Mother                 Woman in her sixties, grey hair, black wool coat, a
+                           framed photograph of a young woman held against
+                           her chest
+
+    Girl                   Five years old, dark hair in two short plaits, pale
+                           yellow pyjamas; only ever seen from behind
+
+    Anna                   A soft shape: a woman in a cream jumper in a
+                           kitchen doorway, phone at her ear; never in focus
+
+    The glove              One hand in a plain black leather glove, a dark
+                           sleeve; nothing else of that person is ever in frame
+
+    The red box            Small square gift box in matte deep red, lift-off lid,
+                           flat gold ribbon bow on the lid, a white card with
+                           one black hand-inked Roman numeral. Box V is 12
+                           cm across, with a black velvet insert of five ring
+                           slots. Boxes I to IV are the same design at 20 cm
+
+    The rings              Four plain gold wedding bands, each a different
+                           width, old and worn smooth. The fifth, Daniel's, is
+                           broad and hammered
+
+
+
+
+                                                                                    Page 2 of 23
+TWELVE — generation pack
+
+
+
+
+    Lock                   Description
+
+    Corridor               Narrow police-station corridor at night, cold green-
+                           white strip lights, glass-walled offices down one
+                           side, silver tinsel sagging on a noticeboard, a small
+                           plastic Christmas tree on the duty desk
+
+    Steps                  Broad stone steps and double doors with a wreath,
+                           a cluster of microphones on stands, hard white
+                           television lights, flashbulbs, heavy snow, a rope
+                           line, a tall Christmas tree in gold lights far across
+                           the square
+
+    Street                 Quiet residential street, fresh unmarked snow,
+                           warm gold windows, white string lights on every
+                           roofline, a wreath on every door, bare trees,
+                           nobody outside
+
+    House                  Low iron gate between brick gateposts under a
+                           gold street lamp, small front garden, a snowman
+                           with coal eyes and a blue scarf facing the street,
+                           one large lit window with a tree in gold lights, a
+                           wreath on the door
+
+
+  Colour. The station is cold green-white, the night deep blue, the windows and lamps gold,
+  the television blue-white. Red belongs to the boxes and to nothing else: no red scarf, car,
+  door, bauble or coat anywhere in the film.
+
+  Camera. Clips A to F are close, handheld and long-lensed: an 85mm look, shallow focus,
+  only the front row sharp. Clips G to L are wide, low and weightless: a 28mm look, chest
+  height, one slow smooth glide, deep focus. The change happens at the corner and
+  nowhere else.
+
+  Prompts. No prompt uses a violent word, because nothing violent is ever in frame: a man,
+  a gate, a box, a glove.
+
+
+  Stills
+  Ten images come before any clip: three reference sheets for identity, and seven stills that
+  clips start or end on. Make them at 16:9 and at the highest resolution your image model
+  gives, because the 4K finals are rendered from them.
+
+
+
+
+                                                                                        Page 3 of 23
+TWELVE — generation pack
+
+
+
+
+    Image                  Used by                          What must be exact
+
+    R1 Detective           A, C, D, and the television in   One face in every view
+    sheet                  S4
+
+    R2 Daniel sheet        F, G, I, and S2, S2b             One face; the coat, scarf and bags; the
+                                                            hammered ring
+
+    R3 Box sheet           H2, I, and S1, S2, S2b, S5       The red, the ribbon, the white card
+
+    S1 Evidence            First frame of B                 Four boxes; I, II, III, IV from left to right
+    table
+
+    S2 The gate            First frame of H1                One box on the gatepost; his shoulder at
+                                                            the left
+
+    S2b The card           Last frame of H1, first frame    His hand, the hammered ring, the V
+                           of H2
+
+    S3 The house           First frame of J                 The gatepost, the snowman, the window
+
+    S4 The window          Last frame of J, first frame     The television, the girl's back
+                           of K
+
+    S5 Four rings          Last frame of K, first frame     Exactly four plain rings and one empty
+                           of L                             slot; two lights
+
+    S6 Five rings          Last frame of L                  S5 with the hammered ring added and
+                                                            nothing else changed
+
+
+  Make S6 by editing S5, not by generating again, so that only the fifth ring differs. Make S4
+  after R1, and S2b and S3 after S2, with the earlier image attached as a reference.
+
+  R1 Detective sheet
+
+     Character reference sheet on a plain grey background, photoreal. A heavyset
+     man in his mid-fifties: short grey hair, three days of grey stubble, tired
+     deep-set eyes, dark grey wool overcoat, crumpled white shirt, loosened
+     charcoal tie, plain gold wedding band on his left hand. Three views side by
+     side: head and shoulders from the front, three-quarter view, full figure.
+     Neutral expression, cold even light. No text.
+
+
+  R2 Daniel sheet
+
+
+
+
+                                                                                                            Page 4 of 23
+TWELVE — generation pack
+
+
+
+
+     Character reference sheet on a plain grey background, photoreal. A man of
+     forty with a kind, open face: short dark hair, light stubble, charcoal wool
+     coat, grey-blue knitted scarf, no hat, no gloves, a broad hammered gold
+     wedding band on his left hand; two brown paper shopping bags on his right
+     arm, a roll of blue-and-silver wrapping paper sticking out of one. Four views
+     side by side: head and shoulders from the front, three-quarter view, full
+     figure from behind, and his left hand close up, showing the broad gold band
+     with its hammered, dimpled surface. Neutral expression, even light. No text.
+
+
+  R3 Box sheet
+
+     Product reference on a plain grey background, photoreal. A small square gift
+     box, 12 cm across, in matte deep red, with a lift-off lid, a flat gold satin
+     ribbon tied in a simple bow on the lid, and a plain white card the size of a
+     playing card tucked under the ribbon; on the card one black hand-inked
+     capital letter V and nothing else. Three views side by side: closed, three-
+     quarter view; closed, from above; open, with the lid beside it, showing a
+     black velvet insert with five empty ring slots in one row.
+
+
+  S1 Evidence table (attach R3)
+
+     Photoreal film still, 16:9, 85mm look. Seen through an open doorway from a
+     corridor: a small windowless police evidence room at night. A steel table
+     under one hanging lamp. On it, four identical matte deep-red gift boxes in a
+     row, the same design as the box in the reference image but 20 cm across (take
+     the box design only, not the letter on its card), their lids off and lying
+     beside them with flat gold ribbon bows. Propped against the front of each
+     box, a white card with one black hand-inked Roman numeral, from left to
+     right: I, II, III, IV. One grey feather on the steel in front of them. The
+     numerals are large, legible and centred in the frame; everything round the
+     table falls into shadow. Warm pool from the lamp, cold green-white spill from
+     the corridor. No people. No other text.
+
+
+  S2 The gate (attach R2 and R3)
+
+
+
+
+                                                                               Page 5 of 23
+TWELVE — generation pack
+
+
+
+
+     Photoreal film still, 16:9, 28mm look, chest height. Night, light snow
+     falling. Over the left shoulder of the man in the first reference image, seen
+     from behind: short dark hair, charcoal wool coat, grey-blue scarf, a phone
+     held to his right ear, brown paper shopping bags on his right arm. His dark
+     shoulder fills the left third of the frame. In front of him, a low iron
+     garden gate between two brick gateposts under a gold street lamp. On the
+     nearer gatepost, the small red gift box from the second reference image, with
+     a cap of fresh snow on its lid and its white card showing one black hand-
+     inked capital letter V. Beyond the gate, a small front garden of untouched
+     snow, a snowman with coal eyes and a blue scarf facing the street, and a
+     brick house with a wreath on the door and one large lit window showing a
+     Christmas tree in warm gold lights. Deep blue night, gold light. The box is
+     the only red in the frame. No other text.
+
+
+  S2b The card (attach S2, then R3)
+
+     Photoreal film still, 16:9, 28mm look. Night, light snow falling. The same
+     gate, gatepost and man as in the first reference image, seen closer over his
+     left shoulder; his dark shoulder stays at the left edge of the frame. On the
+     brick gatepost under the gold street lamp sits the small red gift box from
+     the second reference image, the snow brushed from its lid. His bare left hand
+     rests on the box, a broad gold wedding band with a hammered, dimpled surface
+     on the ring finger, and one finger steadies the white card. On the card, one
+     black hand-inked capital letter V, large, sharp and centred in the frame.
+     Behind, soft, the snowy front garden and the lit window. The box is the only
+     red in the frame. No other text.
+
+
+  S3 The house (attach S2)
+
+     Photoreal film still, 16:9, 28mm look, chest height. Night, light snow
+     falling. The same house and garden as in the reference image, seen from just
+     inside the open garden gate while passing a brick gatepost: the gatepost,
+     dark and out of focus, fills the left two thirds of the frame. In the right
+     third: a small front garden of untouched snow, a snowman with coal eyes and a
+     blue scarf facing the street, and the brick house front with a wreath on the
+     door and one large lit window, frost round its edges, a Christmas tree in
+     warm gold lights and the blue-white flicker of a television inside. Nobody
+     outside. No red anywhere. No text.
+
+
+  S4 The window (attach R1)
+
+
+
+
+                                                                               Page 6 of 23
+TWELVE — generation pack
+
+
+
+
+     Photoreal film still, 16:9, 28mm look. Night. Looking in through the front
+     window of a house from close outside: frost round the edges of the pane, the
+     middle clear. Just inside the glass on the left, a television seen at a
+     slight angle; on its screen the man in the reference image, heavyset, grey-
+     haired, in a dark grey overcoat, speaking at a cluster of microphones on
+     stone steps at night in falling snow, the picture blue-white. In the centre,
+     a Christmas tree in warm gold lights and, in front of it, a five-year-old
+     girl in pale yellow pyjamas with dark hair in two short plaits, standing with
+     her back to us, her right hand raised with the fingers spread. Far behind her
+     on the right, out of focus, a woman in a cream jumper in a kitchen doorway
+     with a phone at her ear. Warm gold room, blue-white television. No red
+     anywhere. No text or captions on the television.
+
+
+  S5 Four rings (attach R3)
+
+     Photoreal macro film still, 16:9, straight down. The small red gift box from
+     the reference image lies open in fresh snow, its lid with the gold ribbon bow
+     in the snow beside it. Two lights: warm gold street-lamp light from above,
+     and a cool blue-white glow from a phone screen lying just out of frame on the
+     left. Inside, a black velvet insert with five ring slots in one row. Four
+     plain gold wedding bands stand in the first four slots, each a different
+     width, all old and worn smooth. The fifth slot is empty. A few snowflakes lie
+     on the velvet and on the four rings. Exactly four rings. No text.
+
+
+  S6 Five rings (edit S5)
+
+     Edit this image and change one thing only: a fifth gold wedding band now
+     stands in the empty fifth slot. It is broader than the others, with a
+     hammered, dimpled surface that catches both lights, one bead of water on it
+     and no snow. Keep everything else identical: the box, the velvet, the other
+     four rings, every snowflake, both lights and the framing. Exactly five rings.
+
+
+
+
+  Clips A to F: the station and the steps
+  Thirteen clips, each ending in a mask or on a still, so no clip waits for another. The film
+  opens on 2 seconds of black and ends on 7 seconds of black and title.
+
+
+    Clip       Film time      Seconds   Starts        Ends
+
+    A          0:02 to 0:12   10        his face      whip right
+
+
+
+
+                                                                                                Page 7 of 23
+TWELVE — generation pack
+
+
+
+
+    Clip       Film time      Seconds   Starts           Ends
+
+    B          0:12 to 0:18   6         still S1         whip left
+
+    C          0:18 to 0:26   8         out of blur      white
+
+    D          0:26 to 0:43   17        out of white     whip left
+
+    E          0:43 to 0:58   15        out of blur      a dark coat
+
+    F          0:58 to 1:16   18        a dark coat      a brick corner
+
+    G          1:16 to 1:38   22        a brick corner   a tree trunk
+
+    H1         1:38 to 1:50   12        still S2         still S2b
+
+    H2         1:50 to 1:57   7         still S2b        his coat
+
+    I          1:57 to 2:12   15        his coat         the gatepost
+
+    J          2:12 to 2:25   13        still S3         still S4
+
+    K          2:25 to 2:37   12        still S4         still S5
+
+    L          2:37 to 2:48   11        still S5         still S6, then black
+
+
+  Each prompt pastes whole. Set Seedance 2.5 Draft, 16:9, the clip's seconds and sound on
+  in the settings. @Image numbers follow the order you attach the images. Lines in braces
+  are spoken inside the clip; every other voice is laid in the edit at the film times under
+  Sound. Seconds in a prompt are pacing, not frame counts (prompt guide).
+
+
+  A · Corridor, his face
+  Attach R1.
+
+
+
+
+                                                                                              Page 8 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is the detective: keep this exact face, grey stubble, dark grey
+     overcoat and loosened tie.
+     10-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film.
+     A worn-out detective in his mid-fifties walks straight toward the camera down
+     a narrow police-station corridor at night. The camera backs away ahead of him
+     at his pace: handheld, 85mm look, tight on his face, shallow focus.
+     0-4 seconds: his face, eyes fixed past the lens. He has not slept.
+     4-8 seconds: behind him, soft, silver tinsel sagging on a noticeboard and a
+     small plastic Christmas tree on a desk; behind glass, officers on telephones
+     look up at him and quickly down again; a young officer leans over a desk and
+     switches off an old radio.
+     8-10 seconds: the camera whips hard to the right toward an open doorway until
+     the frame is pure motion blur.
+     Cold green-white strip light. Sound: <telephones ringing behind glass>, <low
+     urgent voices>, <his shoes on a hard floor>. Nobody speaks to him. No music.
+     No readable text anywhere.
+
+
+  In the edit: two seconds of black come first. The radio carol runs from 0:00 and is cut dead
+  when the officer's hand reaches the radio, at about 0:10.
+
+
+  B · The open door: I to IV
+  Attach S1.
+
+     @Image 1 is the first frame.
+     6-second single continuous take, no cuts. Photoreal live-action film.
+     Through an open doorway into a small police evidence room at night. A steel
+     table under one hanging lamp; on it four identical red gift boxes in a row
+     with their lids off, a white card with a black Roman numeral propped against
+     each, and one grey feather on the steel, exactly as in @Image 1.
+     0-4.5 seconds: the camera holds almost still and drifts forward very slowly.
+     Nothing moves but dust in the lamplight.
+     4.5-6 seconds: the camera whips hard to the left, back toward the corridor,
+     until the frame is pure motion blur.
+     Sound: <doves murmuring somewhere out of sight>, <a hen clucks once>, <a
+     small bird calling over and over>, <telephones far off>. No people. No music.
+     The four numerals I, II, III, IV stay exactly as in @Image 1. No other text.
+
+
+  In the edit: if the birds are not clear in the clip, lay them in. They are the only sign of what
+  the first four boxes held.
+
+
+
+
+                                                                                              Page 9 of 23
+TWELVE — generation pack
+
+
+
+
+  C · The street doors, the ring
+  Attach R1.
+
+     @Image 1 is the detective: same dark grey overcoat, short grey hair, plain
+     gold wedding band on his left hand.
+     8-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film.
+     0-2 seconds: out of motion blur the camera finds the detective from behind,
+     close on his shoulders, as he reaches frosted-glass street doors at the end
+     of a police-station corridor. Beyond the glass, white flashes burst without
+     sound.
+     2-7 seconds: he stops. The camera tilts down to his left hand hanging at his
+     side: his thumb turns the gold wedding band slowly round and round. A phone
+     is vibrating in his coat pocket and he does not reach for it. The vibrating
+     stops.
+     7-8 seconds: the camera tilts up as he pushes both doors open, and the frame
+     floods to pure white.
+     Handheld, 85mm look, shallow focus. Sound: <a phone vibrating in a coat
+     pocket from 2 to 6 seconds, then stopping>, <a muffled crowd beyond the
+     doors>. He does not speak. No music. No text.
+
+
+
+  D · Steps, the question, silence
+  Attach R1.
+
+
+
+
+                                                                               Page 10 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is the detective: keep this exact face, grey stubble, dark grey
+     overcoat.
+     17-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, heavy snow.
+     0-4 seconds: out of pure white, over the detective's shoulder: he steps out
+     onto the stone steps of a police station into a storm of flashbulbs and hard
+     white television lights; a press pack below him; far across the square, soft,
+     a tall Christmas tree in gold lights with nobody near it.
+     4-9 seconds: the camera circles round to his face as he reaches a cluster of
+     microphones on stands; behind him, soft, the station doors with a wreath. He
+     raises one hand and the shouting dies away.
+     9-12 seconds: quiet. He listens to a question from somewhere in front of him.
+     12-17 seconds: he opens his mouth to answer, his eyes move past the cameras
+     to something beyond them, and no words come. Snow settles on the microphones.
+     At 16 seconds the camera whips hard to the left, following his look, into
+     pure motion blur.
+     Handheld, 85mm look, tight on his face; nobody behind the front row is in
+     focus. Sound: <flashbulbs popping>, <reporters shouting over one another,
+     dying away by 8 seconds>, then <snow, camera shutters, his breath>. The
+     detective never speaks. No music. No text.
+
+
+  In the edit: three reporters between 0:27 and 0:31, the last one clear: "Detective!", "Four
+  nights, four dead!", "What about the presents?" Then one voice in the quiet at 0:35: "Is it
+  true he's promised twelve?"
+
+
+  E · Mother, the shove, the rope
+  No images. Both of her lines are spoken in the clip.
+
+
+
+
+                                                                                         Page 11 of 23
+TWELVE — generation pack
+
+
+
+
+     15-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, heavy snow, outside a police station.
+     0-3 seconds: out of motion blur the camera lands on a rope line behind the
+     press. Behind the rope, a small group of grieving families in winter coats:
+     candles in paper cups, four framed photographs held against four chests. At
+     the front a grey-haired woman in her sixties in a black wool coat, a framed
+     photograph of a young woman held against her chest, looks straight past the
+     camera toward the steps.
+     3-8 seconds: she says, in English, neutral accent, low and shaking: {Answer
+     her.} Then louder, hoarse, breaking: {Mine was the second. Answer her!}
+     8-11 seconds: a news cameraman pushes his lens toward her face; the older man
+     beside her, holding another photograph, knocks the camera aside with his
+     forearm; one shove back, hands raised, no blows.
+     11-15 seconds: the camera loses interest and slides right along the rope at
+     hand height: a candle shaking in a gloved hand, a child's mitten held in a
+     man's fist, a framed photograph, another. Then a dark coat crosses close in
+     front of the lens and blacks out the frame.
+     Handheld, 85mm look, shallow focus; only the front row is sharp. Sound: <a
+     crowd's murmur rising>, <snow>, <camera shutters>. No music. No readable
+     text.
+
+
+
+  F · Daniel, the phone, the corner
+  Attach R2.
+
+
+
+
+                                                                                Page 12 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is Daniel: keep this exact face, charcoal wool coat, grey-blue
+     scarf, paper shopping bags.
+     18-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, heavy snow, the back edge of a crowd outside a
+     police station.
+     0-3 seconds: a dark coat slides off the lens. Close on a man's bare left hand
+     pulling a ringing phone out of the pocket of a charcoal coat; on the hand, a
+     broad hammered gold wedding band that catches the camera flashes.
+     3-6 seconds: the camera rises up his arm to his face as he lifts the phone to
+     his left ear: Daniel, forty, kind and ordinary, snow on his shoulders, two
+     brown paper shopping bags on his right arm, a roll of blue-and-silver
+     wrapping paper sticking out of one. His eyes stay on something off-screen to
+     the left.
+     6-13 seconds: he listens, then says into the phone, in English, neutral
+     accent, warm, half smiling: {I know. I know it's Christmas Eve. Yeah, I'm
+     coming home. I'll be there soon.}
+     13-18 seconds: with a last look off-screen left he turns and walks away to
+     the right along the pavement, still listening to the phone. The camera
+     follows close at his shoulder until a dark brick corner slides across the
+     lens and blacks out the frame.
+     Handheld, 85mm look, shallow focus. Sound: <a crowd behind him, fading as he
+     walks>, <snow>, <his footsteps>. No music. No text.
+
+
+  In the edit: the Detective on a loudspeaker behind us. "Please." at 1:09, under Daniel's last
+  words. Then "Listen to me. If a present comes to your door tonight" from 1:10, cut dead at
+  the wall at 1:15.
+
+
+  Clips G to L: the street, the gate, the window, the box
+  From the corner on, the camera is wide, low and weightless, and every clip is cut to the
+  child's track.
+
+
+  G · The street, behind him
+  Attach R2.
+
+
+
+
+                                                                                          Page 13 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is Daniel, seen here only from behind: charcoal wool coat, grey-blue
+     scarf, short dark hair, brown paper shopping bags on his right arm.
+     22-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, light snow falling.
+     0-3 seconds: a dark brick corner slides off the lens and a quiet residential
+     street opens up: fresh unmarked snow, warm gold windows, white string lights
+     along every roofline, a wreath on every door, bare trees, nobody outside.
+     Daniel walks away from us along the pavement with a phone at his ear.
+     3-20 seconds: the camera lets him get three paces ahead, sinks to chest
+     height, and follows in one slow, perfectly smooth glide. He walks at an easy
+     pace, listening. At about 10 seconds he says into the phone, in English,
+     neutral accent, amused: {All twelve days?} At about 17 seconds he slows for a
+     step, head tilted to the phone, listening, and says, softer: {I can hear
+     her.}
+     20-22 seconds: a dark tree trunk close to the lens slides across the frame
+     and blacks it out.
+     28mm look, deep focus, weightless gimbal movement, no handheld shake. Sound:
+     <boots squeaking in new snow>, <one church bell a long way off>, <deep
+     quiet>. We never see his face. No music. No text.
+
+
+  In the edit: Anna on the phone at 1:21, "She won't sleep. She's singing the whole song to
+  the tree.", and at 1:27, "She's on three. Listen." The child comes in at 1:29, tiny, through his
+  phone.
+
+
+  H1 · The gate, to the card
+  Attach S2, then S2b.
+
+
+
+
+                                                                                              Page 14 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is the first frame. @Image 2 is the last frame.
+     12-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, light snow.
+     Over Daniel's left shoulder, as in @Image 1: a low garden gate under a gold
+     street lamp and, on the brick gatepost, a small red gift box with a gold
+     ribbon, a white card and a cap of snow on its lid. He holds a phone to his
+     right ear; paper shopping bags hang on his right arm. We do not see his face.
+     0-4 seconds: he slows and stops at the gate, looking at the box.
+     4-8 seconds: he says into the phone, in English, neutral accent, pleased and
+     puzzled: {Somebody's left us a present.} He listens.
+     8-12 seconds: the camera pushes in slowly over his shoulder as his bare left
+     hand, a broad hammered gold wedding band on it, brushes the snow from the lid
+     and steadies the white card with one finger. The camera settles on the view
+     in @Image 2: the hand, the ring, and on the card one black hand-inked letter,
+     V.
+     28mm look, chest height, slow weightless glide. Sound: <snow brushed off a
+     cardboard lid>, <deep snow quiet>. No music. The card shows the single letter
+     V and nothing else.
+
+
+  In the edit: the child sings the whole fourth day from 1:41, in the air now and no longer
+  through the phone. Anna: "Who?" at 1:45.
+
+
+  H2 · The V, the box
+  Attach S2b, then R3.
+
+     @Image 1 is the first frame. @Image 2 is the red gift box: same red, gold
+     ribbon and white card.
+     7-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, light snow.
+     Close over Daniel's left shoulder, as in @Image 1: his bare left hand, a
+     broad hammered gold wedding band on it, rests on a small red gift box on a
+     brick gatepost; the white card on the box shows one black hand-inked letter,
+     V. He holds a phone to his right ear. We do not see his face.
+     0-4 seconds: he says into the phone, in English, neutral accent, amused:
+     {Doesn't say. There's just a V.} He listens.
+     4-7 seconds: he lifts the box off the gatepost in his left hand; something
+     small slides inside it. The camera drifts slowly right behind his shoulder
+     until his dark coat fills the frame and blacks it out.
+     28mm look, slow weightless glide. Sound: <something small sliding and
+     chinking inside the box at 5 seconds>, <deep snow quiet>. No music. The card
+     shows the single letter V and nothing else.
+
+
+
+
+                                                                                          Page 15 of 23
+TWELVE — generation pack
+
+
+
+
+  In the edit: Anna at 1:53, "We don't know a V." The child reaches the end of the fourth day
+  at 1:54.
+
+
+  I · The fifth day: his face
+  Attach R2, then R3.
+
+     @Image 1 is Daniel: keep this exact face, charcoal wool coat, grey-blue
+     scarf. @Image 2 is the small red gift box he holds.
+     15-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, light snow, a gold street lamp overhead.
+     0-5 seconds: a dark coat slides off the lens as the camera comes round
+     Daniel's shoulder to his face. He holds a phone to his right ear and the red
+     gift box in his left hand. He is half smiling, listening to a child singing
+     far off.
+     5-8 seconds: the camera pushes in on his face, slowly and very smoothly. The
+     smile goes. Then the colour goes.
+     8-10 seconds: his eyes drop to the white card on the box.
+     10-13 seconds: he looks up toward a lit window off-screen right. Then,
+     slowly, he turns his head and looks back over his shoulder, up the dark empty
+     street behind him.
+     13-15 seconds: still looking behind him, he says into the phone, in English,
+     neutral accent, very low and urgent: {Anna. Listen to me.} As he speaks the
+     camera turns away from him to the right, and a brick gatepost slides across
+     the lens and blacks out the frame.
+     28mm look, slow weightless glide. Sound: <deep snow quiet>, <his breath>. No
+     music. No text.
+
+
+  In the edit: the child at 1:57, "On the fifth day of Christmas my true love sent to me", and
+  then nothing. Her silence is what he hears.
+
+
+  J · Garden, snowman, window
+  Attach S3, then S4.
+
+
+
+
+                                                                                           Page 16 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is the first frame. @Image 2 is the last frame.
+     13-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, light snow.
+     0-6 seconds: the camera glides forward past the brick gatepost, low over a
+     small front garden of untouched snow, past a snowman with coal eyes and a
+     blue scarf that faces the street, toward the lit front window of the house.
+     It leaves no mark in the snow.
+     6-13 seconds: the camera settles close to the glass and holds perfectly still
+     on the view in @Image 2: frost round the edges of the pane, the middle clear;
+     just inside, a television showing a grey-haired man in a dark overcoat
+     speaking at microphones in falling snow, blue-white; beyond it a Christmas
+     tree in warm gold lights and a five-year-old girl in pale yellow pyjamas with
+     her back to us, one hand raised with the fingers spread, not moving; far
+     behind her, out of focus, a woman in a doorway with a phone at her ear.
+     28mm look, deep focus, weightless movement. Sound: <deep snow quiet>, <a
+     television murmuring behind glass, no clear words>. The girl never turns
+     round. No music. No text on the television.
+
+
+  In the edit: the Detective on the television from 2:15, muffled by the glass and clearing as
+  the camera arrives: "He can promise what he likes. I promise you this: there will not be a
+  fifth." At 2:22, behind us, one soft sound of something dropped in snow. Then nothing.
+
+
+  K · Back to the gate, the box
+  Attach S4, then S5.
+
+
+
+
+                                                                                         Page 17 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is the first frame. @Image 2 is the last frame.
+     12-second single continuous take, no cuts, natural real-time speed. Photoreal
+     live-action film. Night, light snow.
+     0-2 seconds: the camera holds on the window in @Image 1, then turns away from
+     it, unhurried.
+     2-7 seconds: it glides back across the snowy front garden, past the snowman,
+     to the garden gate under the gold street lamp. Nobody is there. On the snow
+     beside the gatepost lie two brown paper shopping bags on their sides, a pack
+     of batteries, a roll of blue-and-silver wrapping paper half unrolled, a phone
+     lying face up with its screen lit, and a small red gift box on its side with
+     the lid off.
+     7-12 seconds: the camera sinks slowly toward the open red box and settles
+     straight above it on the view in @Image 2: black velvet, five ring slots in a
+     row, four plain gold wedding rings standing in four of them, the fifth slot
+     empty.
+     28mm look, slow weightless glide, deep focus. Sound: <deep snow quiet>, <a
+     tiny voice from the phone's speaker, no clear words>. No people anywhere. No
+     music. Exactly four rings.
+
+
+  In the edit: her whisper, close, counting back to her place. "A partridge... two turtle
+  doves..." from 2:25, "...three French hens..." at 2:30, "...four calling birds..." at 2:35. Anna, tiny,
+  from the phone in the snow at 2:31: "Listen to what? ... Daniel? ... Daniel."
+
+
+  L · The glove
+  Attach S5, then S6.
+
+
+
+
+                                                                                                  Page 18 of 23
+TWELVE — generation pack
+
+
+
+
+     @Image 1 is the first frame. @Image 2 is the last frame.
+     11-second single locked shot, no cuts, natural real-time speed. Photoreal
+     live-action film. Night.
+     Straight down, close, on a small open red gift box lying in snow: black
+     velvet, five ring slots in a row, four plain worn gold wedding rings, the
+     fifth slot empty. Warm gold lamplight from above; a cool blue-white glow from
+     a phone screen just out of frame on the left. Light snow falls throughout.
+     0-4 seconds: a hand in a plain black leather glove comes into frame from the
+     top, unhurried, presses a fifth gold ring, broad and hammered, down into the
+     empty slot, and withdraws completely out of frame.
+     4-11 seconds: only the five rings. Snowflakes land on all of them. On the
+     first four the flakes settle and stay white. On the fifth, hammered ring
+     every flake melts at once into a bead of water.
+     The camera does not move. Sound: <deep snow quiet>, <one small click as the
+     ring seats>. No music. Exactly five rings at the end, as in @Image 2. No
+     face, no second hand.
+
+
+  In the edit: "Five... gold... rings!" from 2:45, at the top of her voice. Cut the picture and
+  every sound together on her last note, at 2:48.
+
+
+  Sound
+  The child's take is the film's clock. Record it first and cut clips G to L to her, not her to the
+  clips.
+
+  The child. One sitting, one voice, in this order. The gaps are set in the edit. Use your own
+  recording, of a real child if you can.
+
+
+    Film time              She                                         How it sits
+
+    1:29 to                sings the end of the third day: "...three   Tiny, through his phone
+    1:36                   French hens, two turtle doves, and a
+                           partridge in a pear tree."
+
+    1:41 to                sings the whole fourth day, from "On        In the air now, thin, from the window
+    1:54                   the fourth day of Christmas" to "a
+                           partridge in a pear tree."
+
+    1:57 to                sings "On the fifth day of Christmas my     Clear, still behind glass
+    2:02                   true love sent to me" and stops
+
+
+
+
+                                                                                                        Page 19 of 23
+TWELVE — generation pack
+
+
+
+
+    Film time              She                                           How it sits
+
+    2:02 to                is silent. She has lost her place
+    2:25
+
+    2:25 to                whispers, a finger for each: "A               Close and dry, as if beside us
+    2:36                   partridge... two turtle doves... three
+                           French hens... four calling birds..."
+
+    2:45 to                shouts "Five... gold... rings!"               Full and bright. Everything cuts on
+    2:48                                                                 the last note
+
+
+  The other voices. None of these has a visible mouth, so each is made once and laid in the
+  edit. The Detective's two lines are one voice; so are Anna's five.
+
+
+    Film              Voice                Line                               How it sits
+    time
+
+    0:00 to           Radio                A brass-band carol                 Small and tinny; cut dead
+    0:10
+
+    0:27 to           Three                "Detective!" "Four nights, four    Shouted over each other, the
+    0:31              reporters            dead!" "What about the             last one clear
+                                           presents?"
+
+    0:35              One                  "Is it true he's promised          Alone in the quiet
+                      reporter             twelve?"
+
+    1:09 to           Detective            "Please." Then "Listen to me. If   A loudspeaker falling behind
+    1:15                                   a present comes to your door       us; cut at the wall. Duck the
+                                           tonight"                           crowd and his footsteps under
+                                                                              it, so that "present" is heard
+
+    1:21 and          Anna                 "She won't sleep. She's singing    A phone at his ear
+    1:27                                   the whole song to the tree."
+                                           Then "She's on three. Listen."
+
+    1:45 and          Anna                 "Who?" Then "We don't know a       A phone at his ear
+    1:53                                   V."
+
+    2:15 to           Detective            "He can promise what he likes.     A television behind glass. A
+    2:21                                   I promise you this: there will     man who needs it to be true,
+                                           not be a fifth."                   not a confident one
+
+
+
+
+                                                                                                          Page 20 of 23
+TWELVE — generation pack
+
+
+
+
+    Film              Voice               Line                                 How it sits
+    time
+
+    2:22              No voice            Something dropped in snow            One soft sound behind us,
+                                                                               then nothing
+
+    2:31              Anna                "Listen to what? ... Daniel? ...     Tiny, from a phone lying in
+                                          Daniel."                             snow
+
+
+  Daniel is spoken inside clips F, G, H1, H2 and I, so five generations have to sound like one
+  man. If Video Studio takes an audio reference, give G, H1, H2 and I his voice from clip F. If it
+  does not, the same voice words are already in each prompt, and the phone and the snow
+  hide the rest.
+
+  Under the film. No music. Three things instead:
+
+        The hush. From the corner at 1:16 every sound loses its top, the way snow takes it. His
+        boots should be the loudest thing on the street.
+        One far bell, twice: at about 1:18 and 1:34.
+        A low tone, felt more than heard, from the gate at 1:38, rising very slowly until 2:48. It
+        stops with the picture.
+
+  After 2:48 there is nothing at all for the full seven seconds, title included.
+
+  Send me the export before you post and I will check the sound for clipping and level.
+
+
+  Edit, 4K and submit
+  Cut every join inside its mask, finalise only what the rough cut has approved, and keep the
+  last eleven seconds whole.
+
+
+    Join                   Where                                        How to cut it
+
+    Whip                   A to B, B to C, D to E                       Cut inside the blur. B starts sharp on
+                                                                        its still, so lay two or three frames of
+                                                                        blur over its head
+
+    Flash                  C to D                                       Cut on the white. If the white is short,
+                                                                        add two white frames
+
+
+
+
+                                                                                                             Page 21 of 23
+TWELVE — generation pack
+
+
+
+
+    Join                   Where                                      How to cut it
+
+    Dark                   E to F, F to G, G to H1, H2 to I, I to J   Cut where both sides are darkest. If
+    shape                                                             one side never goes fully dark, overlap
+                                                                      four frames
+
+    Held still             H1 to H2 at the card, J to K at the        Cross with a dissolve of 6 to 8 frames,
+                           window, K to L at the box                  placed while the camera is still
+                                                                      settling or just starting to move, never
+                                                                      on a frozen frame
+
+
+  Snow. Lay one continuous layer of light falling snow over the picture from the corner at
+  1:16 to the cut at 2:48. It keeps the snow moving through the three held joins, where a
+  shared still would otherwise freeze it, and it evens out the snow from clip to clip.
+
+  The television. If the screen in J does not read as the Detective, lay a shot of him from clip
+  D into the screen during the hold, 2:18 to 2:25. The camera is still there, so the inlay needs
+  no tracking.
+
+  The title. TWELVE, white on black, centred, no movement, no sound.
+
+  Finals. The final takes no new prompt and no new images. If a take is wrong, draft it again.
+  Finalise the thirteen one at a time and check each against its neighbours before the next.
+
+  The post. Other entries describe how they were made. Say that this is thirteen Seedance
+  2.5 generations joined as one shot in CapCut Video Studio.
+
+  If the clock wins, give things up in this order:
+
+     1. The shove in E, seconds 8 to 11. E becomes 12 seconds.
+     2. The garden crossing in J and K. Use a slow pan from the gate to the window and back
+        instead.
+     3. Clip B. The presents are still spoken twice, but the V loses its echo.
+
+  Do not shorten L, and do not cut the child.
+
+
+  To confirm
+        16:9. If the 4K final offers 21:9 it suits the film, but all ten images would have to be
+        made at 21:9, so decide before the stills.
+        A first frame and a reference together. Clip H2 asks for both. If Video Studio refuses,
+        keep the frame and drop the reference: the frame already carries the box.
+
+
+
+                                                                                                         Page 22 of 23
+TWELVE — generation pack
+
+
+
+
+        Credits. The guidelines offer 8,000 free credits on application. Check that what you
+        have covers 166 seconds of 4K finals before step 7.
+        The card. V, as written, or his name as in the first plan.
+        Daniel and Anna. The names can change without touching anything else.
+
+
+  Sources
+        Contra: 4K for Seedance 2.5 Challenge guidelines: the deadline, Video Studio on
+        CapCut Web, the 480p draft and the "Generate 1080p/4K final" step, the free credits.
+        Dreamina: Seedance 2.5, Flash and Draft: the final is a fresh render of the chosen
+        draft, not an enlargement, and takes no new prompt.
+        Seedance 2.5 Prompt Guide, a copy of ByteDance's guide: image labels, first and last
+        frames, timed beats, the dialogue format.
+        CapCut AI Video Generator: models, credits and limits: up to 30 seconds per
+        generation.
+
+
+
+
+                                                                                          Page 23 of 23
+
