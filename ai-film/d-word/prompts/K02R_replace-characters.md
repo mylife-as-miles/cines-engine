@@ -1,0 +1,243 @@
+# D-Word · Take 2 · replace the off-model characters (MAGI-2) · package
+
+The author, 1 December 2026, sending their CapCut take 2 (`out/takes/K02_capcut_take1.mp4`): "Replace all the wrong
+characters here... With the right characters with Magi 2".
+
+## What is right and what is wrong in the take (checked here against the sheets)
+
+- **Dialogue: right.** All five lines word for word, in order, each once (Whisper small): CHAZ "Morning, sunshine."
+  0.0–2.5 s · STAN "I hope your children disappoint you." 2.5–4.9 s · CHAZ "I don't have children." 4.9–6.3 s · STAN
+  "Plenty of time, then." 6.3–8.7 s · CHAZ "Congratulations, dude. You're officially better than us at being miserable."
+  about 18.0–21.4 s.
+- **Stan: on model.** Green skin, brown hair, dark horns, white shirt, red tie.
+- **Chaz: off model.** Dark red hair (sheet: reddish-brown), yellow eyes, headphones on his head (sheet: round his
+  neck), a hoodie with one white X (sheet: an X-eyed dripping smile), a devil's tail (sheet: none).
+- **Ron: off model.** An animal muzzle and brown hair (sheet: a man's face, grey hair and goatee), tan trousers (sheet:
+  black), a devil's arrow tail (sheet: a brown fluffy tail with a cream tip).
+- **Gary: off model.** A bald goat's head (sheet: brown hair, a thin man's face, round glasses), a tail (sheet: none).
+- **Piper: off model.** Short curly pink hair and pink-and-white striped stockings (sheet: long wavy peach hair, pink
+  leggings with cream stripes, white crop top, white boots).
+- **Karen: off model.** Long white-blonde hair and no horns, a pink tail (sheet: a blonde bob, short black horns, a
+  black arrow-tipped tail).
+- Kept as the take has them, because the author asked for the characters only: the cuts, layouts, backgrounds, props
+  (the real skull on the desk included), acting and timing.
+
+## The route
+
+MAGI-2 takes the take itself as a **video reference** (`video_references`, up to 30 s) together with the character
+sheets as image references, so it can keep the take's cuts, layouts and timing and redraw the characters. The take is
+sent with CapCut's watermark taken out first (`tools/remove_watermark.py`, free), so the mark is not copied.
+
+Two things are new on this production and untried: a video reference (until now image references only, by the
+author's rule, made for previs block-outs), and MAGI-2 asked to keep another video's drawing while changing who is in
+it. By the method (try untried things short and cheap first), a **5 s test on the busiest cut** comes first: cut 4,
+9.5–14.5 s of the take, four wrong characters in one layout (Chaz, Ron, Gary, Piper) and Stan beside them, no dialogue.
+If it holds, the whole take.
+
+| Run | Video reference | Image references | Length | Quote |
+| --- | --- | --- | --- | --- |
+| A. Test | `K02_test_group_9.5-14.5.mp4` (media 3b80551d…) | C01 Stan, C03 Chaz, C02 Ron, C06 Gary, C04 Piper | 5 s | 12.5 credits |
+| B. Whole take | `K02_capcut_clean.mp4` (media b0648bbc…) | C01 Stan, C03 Chaz, C02 Ron, C04 Piper, C05 Karen, C06 Gary, P07 trophy | 30 s | 75 credits |
+
+Settings for both: MAGI-2 · 16:9 · 1080p (the only size) · sound on · one take. Balance now 935.34.
+
+Sound: MAGI-2's own sound stays on. Afterwards, free: if the redrawn mouths keep the take's timing, the take's own
+dialogue track (already right, word for word) can be laid back under the new picture; the author chooses between the
+two by ear. Then the cel pass on strict twos (`cel_look.py --full`).
+
+## Prompt A · the 5 s test
+
+```text
+# AUTEUR VIDEO PROMPT
+## THE D-WORD — TAKE 2, CUT 4 · TALK AROUND HIM (characters redrawn on model)
+References: @Video 1 — the cut to redraw (layout, staging, acting, timing) · @Image 1 — model sheet: STAN · @Image 2 — model sheet: CHAZ · @Image 3 — model sheet: RON · @Image 4 — model sheet: GARY · @Image 5 — model sheet: PIPER
+Video-reference mode · 5 s · 1 cut · 16:9 · 2D cel animation
+
+## SCENE INTENT
+The same cut as @Video 1, drawing for drawing, with every character drawn correctly from their model sheet. Stan keeps typing while his team stands around his desk; Gary lays an intake report in front of him, and the moment work is mentioned Stan's eyes come up, he initials it, and he goes straight back to typing. The audience should see the real cast of the office for the first time, exactly as designed.
+
+## GLOBAL LOCKS
+Style — 2D cel animation exactly in the style of @Video 1 and the sheets: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, painted backgrounds in warm mauves, browns and reds. 2D cel animation only: not 3D, not CG, not photoreal, not anime.
+Keep from @Video 1, unchanged — the layout, the painted background, the desk, keyboard, skull and papers, where every character stands, every pose and gesture, the timing of every movement, Gary's entrance from the right, the report laid on the desk, Stan's glance and initials, Chaz's wink.
+Change from @Video 1 — only how each character is drawn: each one on model as their sheet, replacing the drawing in @Video 1 in the same place and pose.
+Character model — STAN on model as @Image 1: tall and thin, olive-green skin, messy brown hair, dark curved horns, pointed ears with red-pink insides, heavy-lidded red-brown eyes, a small chin beard; white shirt with rolled sleeves, loose dark-red tie; no tail. CHAZ on model as @Image 2: lanky, pale pink skin, wild reddish-brown hair, short cream horns, ear piercings, small fangs, a stubbly chin, blue headphones round his neck (not on his head), black hoodie printed with a cream X-eyed dripping smile, tattooed forearms; no tail. RON on model as @Image 3: huge and broad, orange skin, a man's face with a grey goatee (not an animal muzzle), grey hair, cream ram horns curling round his ears, hairy forearms, navy polo with a pale stripe at collar and cuffs, black trousers, a brown fluffy tail with a cream tip (not an arrow tail). GARY on model as @Image 4: thin, grey-beige skin, a thin man's face, brown side-parted hair, small black horns tipped teal, pointed ears, round wire glasses, cream shirt, argyle sweater vest in plum and brown, brown tie, lanyard ID, tan shorts; no tail. PIPER on model as @Image 5: brown skin, long wavy peach-pink hair, cream horns fading to violet, gold hoops, white crop top under an off-the-shoulder cream jacket, pink leggings with cream stripes. Each character appears once, never twice.
+Costume override — none: everyone wears exactly what their sheet shows.
+Background continuity — exactly @Video 1's: Stan's dark swivel chair at the left, the desk running across the bottom of the frame, the glass partition and the floor's red glow behind, the plant at the right.
+Props and their state — as @Video 1: the keyboard, the skull on the desk, Gary's intake report.
+
+## COLOUR KEY
+Exactly @Video 1's palette: warm mauves, browns and brick reds, the cream ceiling tone, the red-orange glow behind the partition. Stan's olive green and white shirt, Chaz's pink and black, Ron's orange and navy, Gary's plum argyle, Piper's peach and white stand out against the browns.
+Influences, each with its purpose — Fantastic Mr. Fox: square-on deadpan staging; Inside Job and Smiling Friends: Gary's fussy delivery; BoJack Horseman and Archer: Stan's minimal, dry movement. Grammar, never imitation: everything stays in the sheets' 2D style.
+Layout and timing — @Video 1's layout held exactly; the painted background still; animation on twos with clean holds; Stan moves least of anyone. No camera moves, no depth of field, no lens effects.
+
+## VOICE DNA (immutable)
+No one says a word in this cut. STAN: Flat, dry London English, unglamorous, the vowels of a man who stopped caring how he sounds; a man who sounds about forty, low, dry, flat baritone. CHAZ: Laid-back Southern California American; a young man in his twenties with a light, loose tenor and a slacker's drawl. Everyone else's talk is indistinct chatter with no clear words.
+
+## AUDIO DESIGN
+The office morning: fluorescent hum, keyboards clacking, distant phones; the colleagues' chatter as indistinct sound; paper on the desk; a pen scratch as Stan initials. No music.
+
+## OPENING LAYOUT
+@Video 1's first drawing: Stan from the chest up at the left in his chair, typing; Chaz leaning behind him; Ron with arms crossed in the middle; Piper standing at the right; the desk and skull across the bottom.
+
+## CUT-BY-CUT BREAKDOWN
+### CUT 1 — talk around him
+[TIME] 0.0–5.0 s
+[LAYOUT] as @Video 1: square-on to the desk, horizon line at the characters' chests, the painted background held.
+[STAGING] as @Video 1: Stan left in his chair; Chaz behind him; Ron centre; Gary enters from the right at 0.4 s and stands in front of Piper.
+[ACTING] as @Video 1: Stan types; Gary lays the report on the desk (1.6–2.0 s); Stan's eyes come up to it at once (2.5 s), he reaches over and initials it (3.0–4.0 s), then goes straight back to typing (4.5 s); Chaz winks; Ron and Piper idle.
+[DIALOGUE] (no dialogue: indistinct chatter only)
+[SFX] keys, paper, pen, chatter.
+[STATE OUT] Stan typing again, the report initialled, the four standing round him.
+
+## PERFORMANCE ARC
+Stan: absent → alert for one beat at the word work → absent again. The team: idle, chatting, around him but not with him.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+Social separation: they share the space and the chat; Stan shares only the work.
+
+## ANIMATION LOCKS
+On model in every drawing. Timing on twos; Stan's holds long and still. Hands with four fingers and a thumb, as on the sheets. Horns, ears, tails and hair keep their drawn shapes. No morphing between drawings, no motion blur.
+
+## AUDIO LOCKS
+No spoken words. No music.
+
+## CONTINUITY LOCKS
+[POSITIVE] every character on model as their sheet, each once · @Video 1's layout, background, props, poses and timing
+[NEGATIVE] 3D, CG, photoreal or live-action rendering · lens effects · a camera move · Chaz with headphones on his head, a single-X hoodie or a tail · Ron with an animal muzzle or an arrow tail · Gary bald or goat-faced · Piper with short hair or striped stockings · a character drawn twice · any writing · music
+
+## GENERATION PRIORITY ORDER
+1. Every character on model as their sheet  2. @Video 1's layout, staging and timing kept  3. The 2D cel style unchanged  4. Stan's glance and initials on the beat
+
+## FINAL STATE
+The office's real faces at last, chatting around a man who only looks up for paperwork.
+```
+
+## Prompt B · the whole take (30 s), if the test holds
+
+```text
+# AUTEUR VIDEO PROMPT
+## THE D-WORD — TAKE 2 · "MORNING, SUNSHINE" (characters redrawn on model)
+References: @Video 1 — the take to redraw (cuts, layouts, staging, acting, timing, dialogue) · @Image 1 — model sheet: STAN · @Image 2 — model sheet: CHAZ · @Image 3 — model sheet: RON · @Image 4 — model sheet: PIPER · @Image 5 — model sheet: KAREN · @Image 6 — model sheet: GARY · @Image 7 — prop sheet: THE TROPHY
+Video-reference mode · 30 s · 10 cuts · 16:9 · 2D cel animation
+
+## SCENE INTENT
+The same take as @Video 1, cut for cut and drawing for drawing, with every character drawn correctly from their model sheet. Chaz needles Stan, Stan insults him back without looking up, the team chats around him, Karen drops off his Employee of Eternity award, Chaz congratulates him, Stan gives him the finger, everyone laughs, and the award goes into the drawer. The audience should meet the real cast exactly as designed, and laugh with them.
+
+## GLOBAL LOCKS
+Style — 2D cel animation exactly in the style of @Video 1 and the sheets: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, painted backgrounds in warm mauves, browns and reds. 2D cel animation only: not 3D, not CG, not photoreal, not anime.
+Keep from @Video 1, unchanged — the ten cuts at the same times, every layout, painted background and prop (the lava lamp, the mug, the skull on the desk, the STAN / MANAGER nameplate, the monitor, the drawer), where every character stands, every pose and gesture, the timing of every movement and every mouth.
+Change from @Video 1 — only how each character is drawn: each one on model as their sheet, replacing the drawing in @Video 1 in the same place and pose.
+Character model — STAN on model as @Image 1: tall and thin, olive-green skin, messy brown hair, dark curved horns, pointed ears with red-pink insides, heavy-lidded red-brown eyes, a small chin beard; white shirt with rolled sleeves, loose dark-red tie; no tail. CHAZ on model as @Image 2: lanky, pale pink skin, wild reddish-brown hair, short cream horns, ear piercings, small fangs, a stubbly chin, blue headphones round his neck (not on his head), black hoodie printed with a cream X-eyed dripping smile, tattooed forearms; no tail. RON on model as @Image 3: huge and broad, orange skin, a man's face with a grey goatee (not an animal muzzle), grey hair, cream ram horns curling round his ears, hairy forearms, navy polo with a pale stripe at collar and cuffs, black trousers, a brown fluffy tail with a cream tip (not an arrow tail). PIPER on model as @Image 4: brown skin, long wavy peach-pink hair, cream horns fading to violet, gold hoops and bangles, white crop top under an off-the-shoulder cream jacket, pink leggings with cream stripes, white boots. KAREN on model as @Image 5: a blonde chin-length bob, short black horns, pointed ears, gold earrings, dark lipstick, black trouser suit, white blouse, a thin black devil's tail with an arrow tip. GARY on model as @Image 6: thin, grey-beige skin, a thin man's face, brown side-parted hair, small black horns tipped teal, pointed ears, round wire glasses, cream shirt, argyle sweater vest in plum and brown, brown tie, lanyard ID, tan shorts; no tail. Each character appears once in a layout, never twice.
+Costume override — none: everyone wears exactly what their sheet shows.
+Background continuity — exactly @Video 1's: Stan's Corner with the dark swivel chair, the desk, the lava lamp, the nameplate, the glass partition and the red-lit floor beyond; the monitor and pinboard in the trophy cut; the drawer.
+Props and their state — as @Video 1; THE TROPHY as @Image 7: the gold horned-skull cup, arriving in cut 5 and going into the drawer in cuts 9–10.
+
+## COLOUR KEY
+Exactly @Video 1's palette: warm mauves, browns and brick reds, the cream ceiling tone, the red-orange glow beyond the partition, the lava lamp's orange. Stan's olive green and white shirt, Chaz's pink and black, Ron's orange and navy, Piper's peach and white, Karen's black and blonde, Gary's plum argyle stand out against the browns; the trophy's gold catches the light.
+Influences, each with its purpose — Fantastic Mr. Fox: workplace banter, square-on deadpan staging. Family Guy and The Office (UK): deadpan, cut away right after the joke. Stan as BoJack Horseman and Archer, minimal and dry; Chaz as Helluva Boss and Smiling Friends, loose and bouncy; Ron as Hotel Transylvania's big warm movement (movement only); Karen as Archer and Inside Job, fast and sharp; Gary as Inside Job and Smiling Friends, fussy; Piper as Helluva Boss, big gestures. Grammar, never imitation: everything stays in the sheets' 2D style.
+Layout and timing — @Video 1's layouts held exactly; painted backgrounds still; animation on twos with clean holds; Stan moves least of anyone. No camera moves, no depth of field, no lens effects.
+
+## VOICE DNA (immutable)
+STAN: Flat, dry London English, unglamorous, the vowels of a man who stopped caring how he sounds. A man who sounds about forty, with a low, dry, flat baritone; unhurried, deadpan, every insult delivered at the same level as a weather report. He never raises his voice. When he forces a laugh it is a little too loud and a little too long, and audibly performed. Tired, not sad: the sadness is never in the voice.
+CHAZ: Laid-back Southern California American. A young man in his twenties with a light, loose tenor and a slacker's drawl, a giggle always close; says "dude" and "brother" as punctuation. Fast when excited, lazy otherwise.
+Only Stan and Chaz speak words. Everyone else's talk is indistinct chatter with no clear words.
+
+## AUDIO DESIGN
+As @Video 1: the office morning, fluorescent hum, keyboards, distant phones; the colleagues' chatter and laughter as indistinct sound; the trophy set on the desk; the drawer sliding shut. The two voices close and clear. No music.
+
+## OPENING LAYOUT
+@Video 1's first drawing: Stan square-on at his desk in the dark swivel chair, the lava lamp and mug at the left, the nameplate on the desk front, the skull at the right; Chaz leaning in at the right behind the partition, waving.
+
+## CUT-BY-CUT BREAKDOWN
+### CUT 1 — the exchange
+[TIME] 0.0–5.0 s
+[LAYOUT] as @Video 1: Stan's Corner square-on, Stan centre, Chaz at the right.
+[STAGING] as @Video 1.
+[ACTING] as @Video 1: Chaz waves and grins; Stan answers without moving.
+[DIALOGUE] CHAZ: "Morning, sunshine." (0.0–2.5 s) — bright, teasing. STAN: "I hope your children disappoint you." (2.5–4.9 s) — flat, not looking up.
+[SFX] office room tone.
+[STATE OUT] Chaz grinning; Stan unmoved.
+
+### CUT 2 — Chaz
+[TIME] 5.0–7.0 s
+[LAYOUT] as @Video 1: Chaz from the chest up, filling the right of the frame, waving.
+[DIALOGUE] CHAZ: "I don't have children." (4.9–6.3 s) — amused, unbothered.
+[STATE OUT] Chaz's grin.
+
+### CUT 3 — Stan
+[TIME] 7.0–9.1 s
+[LAYOUT] as @Video 1: Stan in his chair, three-quarter, the monitor edge at the left.
+[DIALOGUE] STAN: "Plenty of time, then." (7.0–8.7 s) — dead flat.
+[STATE OUT] Stan's tired eyes.
+
+### CUT 4 — talk around him
+[TIME] 9.1–14.8 s
+[LAYOUT] as @Video 1: Stan typing at the left; Chaz, Ron, Gary and Piper around the desk.
+[ACTING] as @Video 1: Gary lays a report on the desk; Stan's eyes come up at once, he initials it and goes back to typing.
+[DIALOGUE] (indistinct chatter only)
+[STATE OUT] Stan typing again.
+
+### CUT 5 — the trophy arrives
+[TIME] 14.8–18.0 s
+[LAYOUT] as @Video 1: the desk and monitor, the pinboard behind.
+[ACTING] as @Video 1: Karen sets the trophy on the desk and leaves; her tail is the last thing out.
+[DIALOGUE] (none)
+[STATE OUT] the trophy on the desk.
+
+### CUT 6 — congratulations
+[TIME] 18.0–21.75 s
+[LAYOUT] as @Video 1: Stan's Corner square-on, the trophy on the desk, Chaz at the right.
+[DIALOGUE] CHAZ: "Congratulations, dude. You're officially better than us at being miserable." (about 18.0–21.4 s) — delighted.
+[STATE OUT] Chaz grinning at the trophy.
+
+### CUT 7 — the finger
+[TIME] 21.75–25.0 s
+[LAYOUT] as @Video 1: Stan from the chest up in his chair, the trophy at the right.
+[ACTING] as @Video 1: Stan raises his middle finger without changing his face.
+[DIALOGUE] (none)
+[STATE OUT] the finger held.
+
+### CUT 8 — everyone laughs
+[TIME] 25.0–27.7 s
+[LAYOUT] as @Video 1: Stan at the left; Chaz, Ron, Piper and Gary behind the desk laughing; the trophy and skull on the desk.
+[ACTING] as @Video 1: their whole bodies laugh; Stan almost smiles.
+[DIALOGUE] (laughter only)
+[STATE OUT] the team still laughing.
+
+### CUT 9 — the drawer
+[TIME] 27.7–29.0 s
+[LAYOUT] as @Video 1: the desk's drawers.
+[ACTING] as @Video 1: Stan's hand pulls the drawer open.
+
+### CUT 10 — into the drawer
+[TIME] 29.0–30.0 s
+[LAYOUT] as @Video 1.
+[ACTING] as @Video 1: the trophy in the open drawer, Stan's hand on the handle.
+[STATE OUT] the award in the drawer.
+
+## PERFORMANCE ARC
+Stan: flat and absent → one beat of attention for paperwork → the finger → almost a smile. Chaz: teasing → delighted. The team: idle chatter → whole-body laughter.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The award begins as a joke and goes into a drawer; it ends the film as evidence.
+
+## ANIMATION LOCKS
+On model in every drawing. Timing on twos; Stan's holds long and still. Mouths move only on their own lines, in sync, exactly where @Video 1's mouths move. Hands with four fingers and a thumb, as on the sheets; Stan's raised finger clear. Horns, ears, tails and hair keep their drawn shapes. No morphing between drawings, no motion blur.
+
+## AUDIO LOCKS
+Five lines in order, each said a single time, word for word, at @Video 1's times: CHAZ "Morning, sunshine." · STAN "I hope your children disappoint you." · CHAZ "I don't have children." · STAN "Plenty of time, then." · CHAZ "Congratulations, dude. You're officially better than us at being miserable." Only Stan and Chaz speak words. No music.
+
+## CONTINUITY LOCKS
+[POSITIVE] every character on model as their sheet, each once per layout · @Video 1's cuts, layouts, backgrounds, props, poses and timing · the trophy as @Image 7
+[NEGATIVE] 3D, CG, photoreal or live-action rendering · lens effects · a camera move · Chaz with headphones on his head, a single-X hoodie or a tail · Ron with an animal muzzle or an arrow tail · Gary bald or goat-faced · Piper with short hair or striped stockings · Karen with long white hair or no horns · a character drawn twice in one layout · any line other than the five · any writing other than the nameplate · music
+
+## GENERATION PRIORITY ORDER
+1. Every character on model as their sheet  2. @Video 1's cuts, layouts and timing kept  3. The five lines word for word, in order, each once, in sync  4. The 2D cel style unchanged  5. The trophy as @Image 7
+
+## FINAL STATE
+Everyone laughing at the office's most miserable man, including him, almost; and the award, already forgotten in a drawer.
+```
+
+## Take log
+
+- Package written 1 December 2026; clips uploaded (free); quotes A 12.5, B 75. Waiting for the author's go.
