@@ -112,3 +112,12 @@ The easy, slightly mean comfort of colleagues who have done this every morning f
   the characters only. Checked here: no seams or doubled outlines at four moments (2× crops); Stan's close-up holds
   still until he speaks, then a new drawing every three frames while he talks. Output
   `out/tests/T01_magi2_take1_cel_v2.mp4`; side by side with the original: `out/tests/T01_compare_side_by_side.mp4`.
+- **Painted backgrounds (free, 1 December).** The author: "improve on the background to make it more hand drawn".
+  `tools/cel_look.py --layers tools/T01_layers.json --paint-bg`: the characters are cut out along their closed ink
+  outlines (no model needed); each cut's background, with the characters taken out, is painted once: its black lines
+  turned into darker shades of the colours around them, fills smoothed like poster paint, gouache mottling, brush
+  strokes and a little paper tooth, a touch softer than the cels, and a fixed slight waver in its straight lines. The
+  painted background never moves inside a cut (checked: zero change between frames outside the characters); character
+  edges checked at about 2× at four places, no halo or seam. Output `out/tests/T01_magi2_take1_cel_v3.mp4`, side by
+  side with the original: `out/tests/T01_compare_painted.mp4`. (A ready-made character cut-out model would have needed
+  a download this session's safety check refused.)

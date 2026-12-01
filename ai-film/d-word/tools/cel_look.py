@@ -111,12 +111,112 @@ def draw(img, centers, rng, quant=0.0, boil=0.8, ink_alpha=0.9, flatten="light")
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+# ---- painted backgrounds -------------------------------------------------------------------------------------------
+# Cel backgrounds were paintings on board (gouache, poster colour, watercolour): no black ink lines, soft edges, the
+# brush and the paper showing, a touch softer than the cels so the inked characters sit on top of them.
+
+def zone_mask(shape, polys):
+    h, w = shape[:2]
+    m = np.zeros((h, w), np.uint8)
+    for poly in polys:
+        cv2.fillPoly(m, [np.array([(int(x * w), int(y * h)) for x, y in poly], np.int32)], 255)
+    return m
+
+
+def character_mask(img, plate, polys, min_share=0.25):
+    """A cartoon character is wrapped in closed ink: flood the picture from outside the character zones through
+    everything that is not ink; what the flood cannot reach inside a zone is character. Anything that moved against
+    the cut's plate is added; per zone only the big pieces are kept (not a trophy or a drawer enclosed by its own
+    lines)."""
+    h, w = img.shape[:2]
+    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
+    L = lab[:, :, 0]
+    ink = ((cv2.adaptiveThreshold(L, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 11, 12) > 0) & (L < 80))
+    seal = cv2.dilate(ink.astype(np.uint8) * 255, np.ones((5, 5), np.uint8))
+    out = np.zeros((h, w), np.uint8)
+    moved = (np.abs(lab.astype(np.float32) - cv2.cvtColor(plate, cv2.COLOR_BGR2LAB).astype(np.float32)).max(2) > 16)
+    for poly in polys:
+        z = zone_mask(img.shape, [poly])
+        free = (seal == 0).astype(np.uint8)
+        _, lbl = cv2.connectedComponents(free, connectivity=4)
+        reach = np.isin(lbl, np.unique(lbl[(z == 0) & (free > 0)]))
+        ch = (((~reach) | moved) & (z > 0)).astype(np.uint8) * 255
+        ch = cv2.morphologyEx(ch, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        n, l2, st, _ = cv2.connectedComponentsWithStats(ch, 8)
+        if n > 1:
+            a = st[1:, cv2.CC_STAT_AREA]
+            keep = np.zeros(n, bool)
+            keep[1:] = a >= min_share * a.max()
+            ch = keep[l2].astype(np.uint8) * 255
+        out |= cv2.morphologyEx(ch, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    return out
+
+
+def background_only(frames, plate, polys):
+    """The cut's background with the characters taken out: each pixel from the frames where no character covers
+    it; where a character covers it for the whole cut, filled in (it stays under that character)."""
+    h, w = plate.shape[:2]
+    acc = np.zeros((h, w, 3), np.float64)
+    cnt = np.zeros((h, w), np.float64)
+    for f in frames:
+        m = cv2.dilate(character_mask(f, plate, polys), np.ones((5, 5), np.uint8))
+        b = m == 0
+        acc[b] += f[b]
+        cnt[b] += 1
+    bg = (acc / np.maximum(cnt, 1)[:, :, None]).astype(np.uint8)
+    return cv2.inpaint(bg, (cnt == 0).astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA)
+
+
+def _noise(rng, h, w, scale):
+    n = rng.standard_normal((h // scale + 2, w // scale + 2)).astype(np.float32)
+    return cv2.resize(n, (w, h), interpolation=cv2.INTER_CUBIC)
+
+
+def paint_background(bg, seed=3):
+    rng = np.random.default_rng(seed)
+    h, w = bg.shape[:2]
+    L = cv2.cvtColor(bg, cv2.COLOR_BGR2LAB)[:, :, 0]
+    lines = (((cv2.adaptiveThreshold(L, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 11, 10) > 0)
+              & (L < 90)).astype(np.uint8) * 255)
+    base = cv2.inpaint(bg, cv2.dilate(lines, np.ones((3, 3), np.uint8)), 3, cv2.INPAINT_TELEA)
+    base = cv2.edgePreservingFilter(base, flags=1, sigma_s=30, sigma_r=0.22)
+    # lines painted in a darker, warmer shade of the colour around them, not black ink
+    shade = base.astype(np.float32) * np.array([0.50, 0.52, 0.60], np.float32)
+    a = (cv2.GaussianBlur(lines, (0, 0), 0.9).astype(np.float32) / 255 * 0.85)[:, :, None]
+    out = base.astype(np.float32) * (1 - a) + shade * a
+    # gouache: uneven paint (low-frequency mottling), brush strokes in a few directions, a little paper tooth
+    mott = _noise(rng, h, w, 48) * 0.035
+    raw = rng.standard_normal((h, w)).astype(np.float32)
+    pick = _noise(rng, h, w, 160)
+    strokes = np.zeros((h, w), np.float32)
+    for k, deg in enumerate([0, 45, 90, 135]):
+        ker = np.zeros((21, 21), np.float32)
+        t = np.deg2rad(deg)
+        for s_ in range(-10, 11):
+            ker[int(round(10 + s_ * np.sin(t))), int(round(10 + s_ * np.cos(t)))] = 1
+        strokes += cv2.filter2D(raw, -1, ker / ker.sum()) * np.exp(-((pick - (k - 1.5)) ** 2) * 1.5)
+    strokes = cv2.GaussianBlur(strokes, (0, 0), 1.0)
+    strokes = strokes / (np.abs(strokes).max() + 1e-6) * 0.07
+    tooth = cv2.GaussianBlur(rng.standard_normal((h, w)).astype(np.float32), (0, 0), 1.2) * 0.012
+    out = out * (1 + mott + strokes + tooth)[:, :, None]
+    hsv = cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+    hsv[:, :, 1] *= 0.92
+    out = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+    out = 128 + (out - 128) * 0.94
+    # the hand's waver in ruler-straight lines; a painting does not move, so this never changes within a cut
+    xx, yy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    dx, dy = _noise(rng, h, w, 90) * 1.3, _noise(rng, h, w, 90) * 1.3
+    return cv2.remap(np.clip(out, 0, 255).astype(np.uint8), xx + dx, yy + dy, cv2.INTER_LINEAR,
+                     borderMode=cv2.BORDER_REFLECT)
+
+
 def clean_and_ink(img, rng, boil, ink_alpha=0.9):
     """One drawing: fills cleaned, lines inked again; boil > 0 shifts this drawing's ink slightly."""
     return draw(img, None, rng, 0.0, boil, ink_alpha)
 
 
-def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_thr=6.0, diff_thr=14, feather=9):
+def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_thr=6.0, diff_thr=14, feather=9,
+                  paint=False):
     """The cel way: per cut, one painted background plate that never changes (the temporal median of the cut, inked
     once, no boil), and each character region as a cel layer over it, re-drawn on its own timing:
     step 2 (twos), 3 (threes), or "adaptive" (threes, but twos while the region moves fast). A new drawing that hardly
@@ -125,23 +225,34 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
     n_out = int(round(duration * out_fps))
     cut_t = [c / src_fps for c in cuts]
     h, w = frames[0].shape[:2]
-    plates, plate_lab = {}, {}
+    plates, plate_lab, raw_plates = {}, {}, {}
     for ci in range(len(cuts) - 1):
         seg = np.stack(frames[cuts[ci]:cuts[ci + 1]])
         plate = np.median(seg, 0).astype(np.uint8)
         plate_lab[ci] = cv2.cvtColor(plate, cv2.COLOR_BGR2LAB).astype(np.float32)
-        plates[ci] = clean_and_ink(plate, rng, 0.0)
+        raw_plates[ci] = plate
+        if paint:
+            polys = [r["zone"] for r in spec[ci]]
+            bg = background_only(frames[cuts[ci]:cuts[ci + 1]:2], plate, polys)
+            plates[ci] = paint_background(bg, seed=ci + 3)
+        else:
+            plates[ci] = clean_and_ink(plate, rng, 0.0)
     cel_cache = {}
 
     def cel(src, ci):
         if src not in cel_cache:
             if len(cel_cache) > 12:
                 cel_cache.pop(next(iter(cel_cache)))
-            lab = cv2.cvtColor(frames[src], cv2.COLOR_BGR2LAB).astype(np.float32)
-            m = (np.abs(lab - plate_lab[ci]).max(2) > diff_thr).astype(np.uint8) * 255
-            m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
-            m = cv2.dilate(m, np.ones((7, 7), np.uint8))
-            m = cv2.GaussianBlur(m, (feather * 2 + 1, feather * 2 + 1), 0).astype(np.float32) / 255.0
+            if paint:  # the character exactly, so no unpainted background rides along with it
+                m = character_mask(frames[src], raw_plates[ci], [r["zone"] for r in spec[ci]])
+                m = cv2.dilate(m, np.ones((3, 3), np.uint8))
+                m = cv2.GaussianBlur(m, (5, 5), 0).astype(np.float32) / 255.0
+            else:
+                lab = cv2.cvtColor(frames[src], cv2.COLOR_BGR2LAB).astype(np.float32)
+                m = (np.abs(lab - plate_lab[ci]).max(2) > diff_thr).astype(np.uint8) * 255
+                m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+                m = cv2.dilate(m, np.ones((7, 7), np.uint8))
+                m = cv2.GaussianBlur(m, (feather * 2 + 1, feather * 2 + 1), 0).astype(np.float32) / 255.0
             cel_cache[src] = (clean_and_ink(frames[src], np.random.default_rng(src), 0.8), m[:, :, None])
         return cel_cache[src]
 
@@ -196,6 +307,7 @@ def main():
     ap.add_argument("--boil", type=float, default=0.8)
     ap.add_argument("--fps", type=float, default=24.0)
     ap.add_argument("--step", type=int, default=2)
+    ap.add_argument("--paint-bg", action="store_true", help="paint the backgrounds (needs a zone per region)")
     ap.add_argument("--layers", default=None, help="JSON: per cut, a list of regions {x0, x1, step: 2|3|adaptive}")
     a = ap.parse_args()
 
@@ -232,7 +344,7 @@ def main():
                                 "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
                                 "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
         log = []
-        for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng):
+        for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng, paint=a.paint_bg):
             enc.stdin.write(img.tobytes())
         enc.stdin.close()
         enc.wait()
