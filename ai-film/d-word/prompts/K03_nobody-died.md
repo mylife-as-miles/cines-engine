@@ -199,4 +199,23 @@ The silly, stunned stillness of an office that has just been told there is no wo
 
 ## Take log
 
-- Package written 1 December 2026. Waiting for the author's CapCut take.
+- Package written 1 December 2026.
+- **CapCut take 1 (1 December):** `out/takes/K03_capcut_take1.mp4`, 1280×720, 24 fps, 30.04 s.
+  - Dialogue: the five lines word for word, in order, each once (Whisper small): Gary 6.7–8.3 s, Chaz 9.3–10.0 s, Gary
+    11.1–12.9 s, the Announcer 15.4–21.6 s, a real pause, the Announcer 26.4–29.9 s (the apology runs on over the last
+    cut, Chaz and Ron, from 28.1 s). No other words.
+  - Cuts: 0–3.3 the alarm on the floor (the beacons drawn as a big translucent red beam sweeping the ceiling) · 3.3–5.5
+    the terminal · 5.5–8.8 Gary · 8.8–10.5 Chaz over the partition · 10.5–13.1 Gary and Chaz · 13.1–14.9 the PA horn on
+    a column · 14.9–21.8 the floor during the announcement · 21.8–24.75 Ron, Piper and Karen looking up · 24.75–28.1
+    Stan at his desk, 000 on his screen, his eyes rolling up (the horned skull mug, as designed) · 28.1–30.0 Chaz and
+    Ron.
+  - On model: Gary, Chaz (headphones round his neck), Ron, Piper, Karen in the close cuts; Stan in his own cut.
+  - Wrong: (1) **Karen twice** in the announcement wide (14.9–21.8 s): one beside Piper, one at the right on her phone.
+    (2) **The figure at Stan's corner** in both wides (0–3.3 and 14.9–21.8 s) mixes Stan and Gary: green skin and
+    Stan's shirt and tie, but Gary's round glasses and a teal horn tip, and a black devil's tail on the floor.
+    (3) The counter garbled and counting up between 024 and 000 (025, 028, 051, 094...).
+  - Free fixes here: the counter redrawn in code, 024 held, down on twos to 001, 000 from the model's own flash
+    (`tools/fix_counter.py`, checked at 2× frame by frame); watermark out (`--grow 2`; at 3× a smudge where it crossed
+    ceiling lines); the cel pass `--full --no-grade`, original colours (L −0.9, a −0.1, b +0.2 against the take), twos
+    checked. `out/takes/K03_cel.mp4`; last frame `out/frames/K03_last_frame.png`.
+  - Not fixed: the double Karen and the mixed figure at Stan's corner; the author's choice asked.
