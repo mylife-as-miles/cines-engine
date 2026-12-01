@@ -172,3 +172,5 @@ A busy, bright, funny workplace everyone seems to love, and one tired man in the
   (`tools/toon_shade.py`) was tried on all six character cuts and on T01, and dropped: at 2× it broke faces into patchy
   islands, turned eye whites blue, shifted hair colour and posterised the wall round Ron's tail. Recommendation: put the
   flat shading into the reference frame the model is given, as the author's note says.
+  Rebuilt on strict twos: `out/intro/D-WORD_intro_v2.mp4` (30.0 s, −15.3 LUFS, peak −1.5 dBFS; no second frame of a
+  pair differs, 0 of 239). T01 on strict twos: `out/tests/T01_magi2_take1_cel_v6.mp4` (0 of 94).
