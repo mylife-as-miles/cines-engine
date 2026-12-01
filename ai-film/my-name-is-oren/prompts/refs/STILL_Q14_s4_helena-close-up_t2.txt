@@ -1,0 +1,239 @@
+# MY NAME IS OREN — ENVIRONMENT REFERENCE PROMPT
+
+## Q14 SHOT 4: HELENA'S CLOSE-UP ON THE LOW WALL, AS SHOT 3 ENDS (shot still)
+
+Create one photorealistic frame of a feature film: a close-up of Helena over Oren's shoulder, sitting on the low brick wall under the laundrette window, her head bowed, looking down at the lunch bag at his feet, listening to him.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+---
+
+# REFERENCE IMAGES
+
+@Image 1 — the moment, in a frame of this film: Oren (navy collarless shirt, left) and Helena (olive field jacket, right) sitting side by side on the low red-brick wall under the laundrette window, her head bowed, looking down at the paper bag between his feet. Use it for where they sit, what they wear, the light and this moment. Do not copy its wide framing: the new picture is a close-up of Helena.
+
+@Image 2 — Helena in a frame of this film: her close-up over Oren's shoulder on the same wall, the soft edge of his head and shoulder at the left. Use it for her face, her hair, her skin, her jacket, the framing and the lens. Do not copy her sideways look: in the new picture her head is bowed and she looks down.
+
+@Image 3 — the shot that comes just before, in a frame of this film: Oren's close-up on the same wall, the laundrette window behind him, her bowed head at the right edge. Use it for the light, the colour and the look of the window behind them.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+The low red-brick wall under the laundrette's window, on a high street
+
+COUNTRY / REGION:
+A northern English town
+
+SETTING:
+outdoors on the pavement, sitting against the laundrette's big window
+
+TIME PERIOD:
+2041, which looks like today: ordinary clothes, ordinary street
+
+SOCIAL / ECONOMIC CHARACTER:
+A worn, busy high street; a laundrette with machines turning inside
+
+OVERALL FEEL:
+Grey, ordinary, close and quiet: two people sitting on a wall, one of them listening
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Helena sits on the wall with the laundrette window behind her back. Oren sits on her right, close beside her. The camera is behind and a little to the side of Oren's left shoulder, at their seated eye height, looking at Helena's face in three-quarter. The soft, out-of-focus edge of his head and his navy shoulder fills the left edge of the frame. Her head is bowed; she looks down, past the bottom left of the frame, at the bag at his feet. The bag is not in this frame: it stands on the pavement between Oren's feet, below the bottom left of the picture.
+
+---
+
+# ARCHITECTURE
+
+WALLS:
+the laundrette's shopfront behind her: a large plate-glass window in a dark green painted frame
+
+CEILING:
+open overcast sky (not in frame)
+
+FLOOR:
+not in frame
+
+WINDOWS:
+the laundrette window behind her, far out of focus: pale, the round doors of cream dryers soft inside, lit warm
+
+DOORS:
+none in frame
+
+TRIM / MOULDING:
+the dark green window frame, soft, at the right
+
+FIXTURES:
+none in focus
+
+---
+
+# MATERIALS + TEXTURE
+
+Her skin: real skin, fine pores, a few freckles, tired, no make-up, matte. Her hair: dark, pulled back in a short ponytail, loose strands at her temple and cheek. Her olive field jacket: worn canvas, the collar up. His navy shirt at the left edge: soft washed cotton, out of focus.
+
+---
+
+# PRODUCTION DESIGN
+
+PRIMARY OBJECTS:
+Helena's face, bowed, from the shoulders up; her eyes lowered
+
+SECONDARY LIVED-IN DETAILS:
+the soft dryers behind the glass; the soft edge of Oren's head and navy shoulder at the left
+
+---
+
+# COLOR IDENTITY
+
+DOMINANT:
+muted overcast greys and the olive of her jacket
+
+SECONDARY:
+the warm cream of the dryers behind the glass, out of focus
+
+ACCENT:
+the deep navy of his shoulder at the left edge
+
+NEUTRALS:
+her skin in soft grey daylight; the dark green window frame
+
+---
+
+# LIGHTING DESIGN
+
+SOFT LIGHT.
+LOW CONTRAST.
+
+Primary motivated source:
+
+the overcast sky, soft grey daylight falling on her face from the street in front of them
+
+Secondary motivated source:
+
+the laundrette's warm interior light behind the glass, a soft warm glow behind her head
+
+Maintain:
+
+- broad soft illumination
+- gentle highlight roll-off
+- retained shadow information
+- natural falloff
+- realistic practical-light behavior
+- believable exposure
+
+No beauty lighting.
+
+No hard artificial key unless story requires it.
+
+No exaggerated rim light.
+
+No glossy commercial lighting.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+ARRI Alexa XT
+
+ASPECT RATIO:
+16:9
+
+ANAMORPHIC CHARACTER:
+restrained 1.5× anamorphic
+
+LENS CHARACTER:
+Cooke Speed Panchro-inspired vintage rendering, 85 mm
+
+Maintain:
+
+- gentle optical softness
+- moderate microcontrast
+- dimensional space
+- organic focus falloff
+- restrained oval bokeh
+- smooth highlight roll-off
+- subtle vintage imperfection
+- natural textures
+
+The frame should look like a frame from MY NAME IS OREN: overcast England, 2041, never sci-fi; muted greys, clean and sharp, fine detail.
+
+---
+
+# COMPOSITION
+
+A close-up of Helena in three-quarter, from her shoulders up, over Oren's left shoulder. Her face is right of centre and turned toward frame left, toward him, so we see more of her face than of her ear; her head is bowed and her eyes are lowered toward the bottom left corner of the frame, where the bag is at his feet. Nothing stands beside her on the wall. Her mouth is closed, her lips pressed together a little; her face is tired and guarded. The soft, out-of-focus edge of Oren's head and navy shoulder fills the left edge of the frame. The laundrette window behind her, far out of focus.
+
+---
+
+# ATMOSPHERE
+
+Atmosphere:
+
+a grey English afternoon, cool and damp, the laundrette warm behind the glass
+
+Atmosphere must emerge from physical conditions, not digital effects.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Regionally credible.
+
+Lived-in.
+
+Understated.
+
+No fantasy architecture unless explicitly required.
+
+No impossible reflections.
+
+No floating props.
+
+No warped furniture.
+
+No excessive depth-of-field blur that hides the location.
+
+---
+
+# CONTINUITY LOCK
+
+The frame must keep from the film:
+
+- Helena's face, hair, skin and jacket exactly as @Image 2
+- the framing and lens of @Image 2: her close-up over his shoulder
+- her bowed head and lowered eyes, as in @Image 1
+- Oren's navy shoulder and dark hair, soft at the left edge, as @Image 1 and @Image 3
+- the laundrette window behind them and the grey overcast light of @Image 3
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- generic AI faces
+- glossy commercial portrait lighting
+- extreme HDR
+- oversaturation
+- neon
+- cyberpunk lighting
+- random signage or lettering
+- duplicated people
+- distorted anatomy
+- fisheye
+- dramatic concept-art composition
+- the paper bag beside her, on the wall, or anywhere in the frame
+- her face turned away from him, toward frame right
