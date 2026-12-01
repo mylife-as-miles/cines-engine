@@ -1,0 +1,10 @@
+{
+ "source": "D-WORD_theme_lyria_take1.mp3",
+ "why": "Lyria sang the stage direction 'Group shout!' (21.66-22.90 s, Whisper small, word timing) and ran to 57 s. 120 bpm, a bar = 1.997 s; every jump is a whole number of bars. One bar is taken out just before 'Group shout!', so 'The D-Word!' follows '...eternity goes!' and lands at about 20.9 s, as the animated title lands; then eleven bars on into the song's own ending, its final hit at 52.48 s (about 28.5 s in the intro), ringing out to 30 s.",
+ "segments": [
+  [0.000, 20.903, "the verse, through '...that's how eternity goes!' and its band bar"],
+  [22.900, 24.160, "'The D-Word!' as sung (one bar, 1.997 s, taken out before it: the sung 'Group shout!')"],
+  [46.130, 53.970, "eleven bars on: the song's own ending and final hit"]
+ ],
+ "crossfade_s": 0.025
+}

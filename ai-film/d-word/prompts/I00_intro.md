@@ -174,3 +174,13 @@ A busy, bright, funny workplace everyone seems to love, and one tired man in the
   flat shading into the reference frame the model is given, as the author's note says.
   Rebuilt on strict twos: `out/intro/D-WORD_intro_v2.mp4` (30.0 s, −15.3 LUFS, peak −1.5 dBFS; no second frame of a
   pair differs, 0 of 239). T01 on strict twos: `out/tests/T01_magi2_take1_cel_v6.mp4` (0 of 94).
+- **New theme on Gemini Lyria 3.5 (1 December).** The author: "Generate new song with gemini lyria"; the lyrics and
+  style shown first and approved ("Go with these lyrics"). One request (`tools/lyria_theme.py`, about USD 0.08 on the
+  author's Gemini key, not Higgsfield credits): `audio/theme/D-WORD_theme_lyria_take1.mp3` (57 s, 120 bpm, big-band).
+  Whisper (small, word timing) hears every line on its cut ("Ron's on the phone" 0 s, "Chaz is laughing" 2.8 s, "Stan's
+  the boss with a heart of stone" 5.3 s, "Karen's on the case" 9.0 s, "Gary pulls a face" 11.2 s, "Piper strikes a pose"
+  13.1 s, "Nine to five forever, that's how eternity goes" 15.2–18.7 s), but the singer also sang my stage direction
+  "Group shout!" before "The D-Word!", and the song ran to 57 s. Cut free, bar-exact (`audio/theme/take1_edit.json`):
+  one bar out before "Group shout!", so "The D-Word!" lands at 20.9 s as the animated title lands; then eleven bars on
+  into the song's own ending, its final hit at about 28.5 s. Checked: no "Group shout" left; beat even through both
+  joins. Intro with it: `out/intro/D-WORD_intro_v4.mp4` (30.0 s, −15.6 LUFS, peak −4.1 dBFS).

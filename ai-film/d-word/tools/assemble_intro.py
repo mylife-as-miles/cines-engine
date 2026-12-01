@@ -10,7 +10,7 @@ the rhythm lines up best, found by matching the beat pattern, with a short cross
 The picture's own office sound stays under the song, low; its first 2.6 s (Ron's cut) are muted because the model put a
 stray voice there. Mixed to -16 LUFS integrated, true peak under -1 dBTP.
 
-Usage: assemble_intro.py PICTURE.mp4 TEASER.mp4 TITLE.png OUT.mp4
+Usage: assemble_intro.py PICTURE.mp4 TEASER.mp4 TITLE.png|TITLE.mp4 OUT.mp4 [THEME.mp3 EDIT.json]
 """
 import os
 import subprocess
@@ -71,6 +71,32 @@ def as_wav(path, tmp, name):
     return out
 
 
+def build_edited_song(song_path, edit_path, tmp):
+    """A song cut to the intro by an edit list of [start, end] spans in the song, joined with short equal-power
+    crossfades (used for the Lyria theme; see audio/theme/*_edit.json)."""
+    import json
+    edit = json.load(open(edit_path))
+    y, _ = librosa.load(as_wav(song_path, tmp, "theme.wav"), sr=SR, mono=False)
+    y = np.atleast_2d(y)
+    xf = int(edit.get("crossfade_s", 0.025) * SR)
+    out = np.zeros((y.shape[0], 0), np.float32)
+    for a, b, *_ in edit["segments"]:
+        seg = y[:, int(a * SR): int(b * SR)].astype(np.float32)
+        if out.shape[1] == 0:
+            out = seg
+            continue
+        ramp = np.linspace(0, np.pi / 2, xf)
+        mixed = out[:, -xf:] * np.cos(ramp) + seg[:, :xf] * np.sin(ramp)
+        out = np.concatenate([out[:, :-xf], mixed, seg[:, xf:]], axis=1)
+    total = int(END * SR)
+    out = out[:, :total]
+    if out.shape[1] < total:
+        out = np.concatenate([out, np.zeros((y.shape[0], total - out.shape[1]), np.float32)], axis=1)
+    fo = int(0.3 * SR)
+    out[:, -fo:] *= np.linspace(1, 0, fo)
+    return out
+
+
 def build_song(teaser):
     """The teaser song played through untouched (verse, then its closing chord on Piper's wink), then again from the
     top as the chord dies away; the second verse runs over the floor, the title and the credits, and its own closing
@@ -99,7 +125,11 @@ def build_song(teaser):
 def main():
     pic, teaser, title, outp = sys.argv[1:5]
     tmp = tempfile.mkdtemp()
-    song, verse2, chord1, chord2 = build_song(as_wav(teaser, tmp, "teaser.wav"))
+    if len(sys.argv) > 6:  # a new theme, cut to the intro by its edit list
+        song = build_edited_song(sys.argv[5], sys.argv[6], tmp)
+        verse2 = chord1 = chord2 = float("nan")
+    else:
+        song, verse2, chord1, chord2 = build_song(as_wav(teaser, tmp, "teaser.wav"))
     global CARDS
     CARDS = [("Created by", "Osita Miles", 24.0, 27.0), ("Written and Directed by", "Osita Miles", 27.0, END)]
     # picture 0-20, title 20-24, cards 24-30
