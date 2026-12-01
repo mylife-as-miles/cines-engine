@@ -24,7 +24,7 @@ Props and temporal state — a dark phone, buzzing in his left coat pocket at th
 
 ## MOVIE COLOR
 Deep blue night, white snow; one warm thing, the gold of the band, glittering white under a flash. No red anywhere. Low key: the lit side of his face a little under a normal exposure, fully readable. Fine grain.
-Influences, each with its purpose — James Cameron: a ring carries the plot without a word. Denis Villeneuve, Prisoners: a decent man in cold weather, lit from one side. Alfonso Cuarón, Children of Men: one shot that changes whom it follows.
+Influences, each with its purpose — Romain Gavras, Athena, its opening: one unbroken shot that travels with one tense face through a blur of people, then hands itself over to the people it hurts. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (television lamps, camera flashes, the families' candles); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 
 ## VOICE DNA (immutable)

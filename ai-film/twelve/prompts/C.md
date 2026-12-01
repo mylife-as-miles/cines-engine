@@ -23,7 +23,7 @@ Props and temporal state — a plain, smooth, narrow gold wedding band on the ri
 
 ## MOVIE COLOR
 Cold green-white and grey: the grey wool of his back, pale glass, the one small warm thing the gold of the band. Each flash beyond the glass is white and gone. No red anywhere. Low key until the last second, when the frame goes to pure white. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners and Sicario: dread in an ordinary place; a man seen from behind before a threshold. James Cameron: an object, a ring, carries the plot without a word. Alfonso Cuarón, Children of Men: one unbroken shot that stays with a man through a door.
+Influences, each with its purpose — Romain Gavras, Athena, its opening: one unbroken shot that travels with one tense face through a blur of people, then hands itself over to the people it hurts. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (tired strip lights, flashes beyond frosted glass); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 
 ## VOICE DNA (immutable)

@@ -24,7 +24,7 @@ Props and temporal state — on the snow of the pavement beside the nearer gatep
 
 ## MOVIE COLOR
 Blue snow, the gold lamp ahead; then, close, the deep red of the box, black velvet, old gold, the blue-white of the phone's glow. The box is the only red in the frame. Low key; the snow in the lamp's pool holds its detail. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners: dread in an ordinary place. James Cameron: an object carries the plot. Alfonso Cuarón, Children of Men: one unbroken shot.
+Influences, each with its purpose — Jordan Peele, Get Out, its opening: one unbroken night walk down an ordinary street, a man on the phone going home; we see what waits before he does. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (the street lamp above the gate, a phone's glow in the snow); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 28 mm, at chest height, a stabilised head that glides without shake, deep focus; every move is one slow move with an end.
 
 ## VOICE DNA (immutable)

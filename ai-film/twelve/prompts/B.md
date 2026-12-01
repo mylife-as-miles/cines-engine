@@ -23,7 +23,7 @@ Props and temporal state — exactly as @Image 1 and unchanged from the first fr
 
 ## MOVIE COLOR
 The only red in the film is here: four matte deep reds in a warm pool of lamplight, gold ribbon, white cards, grey steel, deep shadow; a cold green-white edge at the doorway. Low key: the four cards are the brightest things in the frame and hold their detail; the shadow is deep and not empty. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners: an ordinary room made dreadful by what is laid out in it; nothing shown that can be heard instead. James Cameron: an object carries the plot without a word. Alfonso Cuarón, Children of Men: the unbroken shot that glances aside and moves on.
+Influences, each with its purpose — Romain Gavras, Athena, its opening: one unbroken shot that travels with one tense face through a blur of people, then hands itself over to the people it hurts. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (one hanging lamp over a steel table); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the boxes, breathing with the operator, shallow focus held on the four cards.
 
 ## VOICE DNA (immutable)

@@ -24,7 +24,7 @@ Props and temporal state — the microphones are plain black and grey, with no b
 
 ## MOVIE COLOR
 Deep blue night, hard white light, snow brighter than any face, his grey coat; far off one soft gold shape, the tree. No red anywhere. Low key: the lit side of his face a little under a normal exposure and fully readable; the night behind is deep blue, never black, never grey. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners and Sicario: dread in cold weather; a face lit hard from one side. James Cameron: where a look goes. Alfonso Cuarón, Children of Men: one unbroken shot that comes round a man and leaves him.
+Influences, each with its purpose — Romain Gavras, Athena, its opening: one unbroken shot that travels with one tense face through a blur of people, then hands itself over to the people it hurts. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (television lamps, camera flashes, the families' candles); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 
 ## VOICE DNA (immutable)

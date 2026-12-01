@@ -23,7 +23,7 @@ Props and temporal state — candles in white paper cups, small steady flames. F
 
 ## MOVIE COLOR
 Deep blue night, dark wool, white snow; small warm candlelight on chins, hands and the glass of the photographs; a cold white edge on shoulders and hair. No red anywhere. Low key: her face lit warm from below by her candle, a little under a normal exposure and fully readable. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners: grief in cold weather, faces lit by one small source. James Cameron: where a look goes. Alfonso Cuarón, Children of Men: one unbroken shot that cannot keep looking and moves on.
+Influences, each with its purpose — Romain Gavras, Athena, its opening: one unbroken shot that travels with one tense face through a blur of people, then hands itself over to the people it hurts. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (television lamps, camera flashes, the families' candles); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 
 ## VOICE DNA (immutable)

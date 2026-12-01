@@ -50,9 +50,18 @@ Exposure, as decisions: low key throughout. In the station a face is a little un
 - **CORRIDOR** — overhead strip lights, cold green-white, from straight above: a face is top-lit, the brow and cheekbones pale, the eye sockets and the underside of the jaw in shade. Glass-walled offices at one side, lit the same. No warm light except the fairy lights of the small plastic tree, far behind and out of focus.
 - **EVIDENCE ROOM** — one hanging lamp over a steel table: a warm pool on the four red boxes; everything round the table in shadow; a cold green-white spill from the corridor at the doorway.
 - **STEPS** — night, heavy snow. Hard white television lights from the press's side, low and in front: on the Detective they light the front of his face and coat, and the far side of his face falls off into the blue night; flashbulbs burst white and are gone. Behind the press, away from the lights, the families at the rope are lit from below by their own candles in paper cups, warm and weak, and by the white spill at their backs. Far across the square the city's tree is gold and out of focus.
-- **STREET** — night, light snow, no wind. Deep blue; the snow on the ground holds a soft blue light. Gold from every window and white from the string lights along the roofs, small and warm. No street lamps until the gate. The man walking is a dark shape with a gold edge when he passes a window.
+- **STREET** — night, light snow, no wind. Deep blue; the snow on the ground holds a soft blue light. The light is the street's own: a street lamp here and there with a pool of gold under it, a porch light over a door, gold from every window and white from the string lights along the roofs. Between the pools it is dark. The man walking is a dark shape that takes the gold of a lamp or a window as he passes it.
 - **GATE** — one gold street lamp above the nearer gatepost: a warm pool from straight above on the gatepost, the red box and the hands at it; his shoulder and the back of his head a dark shape against it. Beyond, the garden's snow in blue shade and the one large window gold, with a blue-white flicker inside from a television.
 - **THE RINGS** — two lights and no others: the gold street lamp from straight above, and a cool blue-white glow from a phone's screen lying just out of frame at the left.
+
+## The look (the author, 1 December: "I want you to learn and understand this...")
+
+From the text the author gave on *Prisoners*, kept as rules for every prompt of this film:
+
+1. **Light belongs to the location.** Every light has a source the audience can understand: the corridor's tired overhead strip lights; at the press conference the television lamps, the camera flashes and the families' candles; on the street its lamps, porch lights and lit windows; at the house the warm Christmas lights and the cooler glow of the television; at the last box the same street lamp already established above the gate. As the one shot travels, the light changes because the camera has entered a different place.
+2. **The world must be believable before Daniel disappears.** The ending depends on ordinary things becoming unbearable: shopping bags in the snow, an unanswered phone, a wedding ring, a child singing inside her house. They are photographed with the same seriousness as the Detective and the investigation.
+3. **The house must feel worth reaching.** The cold street against the warmth of his home: snow in the street lamp, his coat and the street in subdued colours, and beyond him the window glowing, his daughter by the tree. Home is right there. The room stays welcoming for the whole scene; it does not change when he is gone. The family's continuing normality is part of the horror.
+4. **Darkness must preserve the information.** Three things must be seen clearly, with careful light and time to register: the V on the card (clip H), Daniel's expression as he understands it (clip I), the hammered texture of the fifth ring (clip L: one small highlight travels across the band; the other rings stay quieter). Everything round them may stay uncertain. No explanatory insert, no flashback.
 
 ## Camera
 
@@ -62,10 +71,10 @@ Camera package, the same line in every prompt: ARRI Alexa 65, large format, sphe
 - A to F: 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 - G to L: 28 mm, at chest height, a stabilised head that glides without shake, deep focus; every move is one slow move with an end.
 
-Influences, each with its purpose (grammar, never imitation):
-- Denis Villeneuve, *Prisoners* and *Sicario*: the dread of an ordinary place in cold weather; a face lit by one source; nothing shown that can be heard instead.
-- James Cameron: the story told by where a look goes; an object (a ring, a box) carries the plot without a word.
-- Alfonso Cuarón, *Children of Men*: one unbroken shot that changes whom it follows.
+Influences, each with its purpose (grammar, never imitation). The author, 1 December: **"Athena for the police part / Get out for Daniel's part / These are your inspiration for the movie... Then use prisoner"**, with two breakdown videos of the openings of Athena and Get Out and a text on Prisoners.
+- **Romain Gavras, *Athena*, its opening: clips A to F.** One unbroken shot that begins on a single tense face and travels with it; everyone behind him is a blur; the crowd and the news are heard before they are seen; then the shot is handed over to the people it hurts, and it turns into disorder without a cut.
+- **Jordan Peele, *Get Out*, its opening: clips G to L.** One unbroken night walk down an ordinary street: a man on the phone on his way home, heard as much as seen, in shadow, his face never fully given. The audience sees what is waiting before he does. The camera turns round him without a cut, and a song goes on playing over what happens.
+- **Denis Villeneuve and Roger Deakins, *Prisoners*: the light, everywhere.** See "The look" below.
 
 Composition, named for each clip in its prompt: over the shoulder (the gate), frame within a frame (the open door, the window), depth (a near dark shape tied to a small far light), negative space (the street).
 

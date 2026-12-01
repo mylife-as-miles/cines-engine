@@ -23,7 +23,7 @@ Props and temporal state — an old radio on a desk behind the glass; a young of
 
 ## MOVIE COLOR
 Cold green-white: pale walls, grey glass, his grey coat and grey stubble. The only warmth is the small tree's lights, far off and soft. No red anywhere in the frame. Low key: his face a little under a normal exposure and fully readable, the eye sockets in shade. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners and Sicario: the dread of an ordinary place in cold weather; a face lit by one source. James Cameron: the story told by where a look goes. Alfonso Cuarón, Children of Men: one unbroken shot that changes whom it follows.
+Influences, each with its purpose — Romain Gavras, Athena, its opening: one unbroken shot that travels with one tense face through a blur of people, then hands itself over to the people it hurts. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (tired overhead strip lights); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 
 ## VOICE DNA (immutable)

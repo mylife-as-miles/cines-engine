@@ -24,7 +24,7 @@ Props and temporal state — nothing is carried. No box is in the frame. The roo
 
 ## MOVIE COLOR
 Blue snow outside; the room warm gold; the television blue-white. No red anywhere: no red or plum bauble, ribbon, cushion, blanket or curtain; the snowman's nose is a small orange carrot. The window is the brightest thing. Fine grain.
-Influences, each with its purpose — Denis Villeneuve, Prisoners: dread in an ordinary place. James Cameron: the story told by where a look goes. Alfonso Cuarón, Children of Men: one unbroken shot.
+Influences, each with its purpose — Jordan Peele, Get Out, its opening: one unbroken night walk down an ordinary street, a man on the phone going home; we see what waits before he does. Denis Villeneuve and Roger Deakins, Prisoners: light that belongs to the place (warm Christmas lights, the cooler glow of a television); darkness that keeps what must be read. Grammar, never imitation.
 Camera package — ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1. 28 mm, at chest height, a stabilised head that glides without shake, deep focus; every move is one slow move with an end.
 
 ## VOICE DNA (immutable)
