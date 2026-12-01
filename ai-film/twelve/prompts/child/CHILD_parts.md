@@ -345,4 +345,10 @@ The private concentration of a child counting her way back to where she was.
 
 ## Takes
 
-None yet: waits for the author's Go on this package.
+- C5 t1, 1 December (00:00 UTC): sent after the author's "This was great... So now let's proceed..." and, to my asking for a Go on this package, "you need my permission for everything!?", which I took as the Go. Job `4d7c72c1-d2d2-423e-b8c3-7e829db9f979`, `magi_2`, 21:9, 4 s, 1080p, sound on, the text read by the service word for word. Quoted 10 credits; the balance read 1,615.34 before and 1,605.34 after. `out/takes/CHILD_C5_t1.mp4`.
+  - **Words:** "Five gold rings!", once (two speech models agree). The words of the voice reference were not repeated.
+  - **Sung:** three held notes of about 0.9 s each, stepping down (mi, re, do), 351 to 447 Hz. Not the carol's own turn for these words.
+  - **Alone:** one voice, nothing under it (0.21 % of the energy under 180 Hz).
+  - **Her voice:** by `tools/voice_compare.py` its likeness to the test's voice is 0.96 (the earlier music-model take scores 0.83 against the test). A pointer for the ear, not a verdict.
+  - Not checked: how the service filed the voice reference (its answer lists it among the reference images).
+- C1 to C4: **not sent.** I sent all four when C5 held; the author stopped the four calls before they ran. They wait for the author's word.
