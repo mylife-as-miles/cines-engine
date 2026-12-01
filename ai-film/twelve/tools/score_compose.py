@@ -30,15 +30,16 @@ if args:
 
 # ---- the beats (film time, seconds). Takes 4 to 6 are planned: re-time these to the real takes. ---------------------
 BEAT = dict(
-    radio_off=11.0,            # the young officer's hand on the switch (snap to the click)
+    radio_off=10.87,           # the young officer's hand on the switch: the click in take 1 at 8.87 s
     evidence_in=13.6, evidence_out=21.8,
     buzz1=25.4, buzz2=28.4,    # the phone in his coat: under 250 Hz, keep clear
-    white=31.3,                # pure white at the street doors
+    white=31.71,               # the white at the street doors: take 1 frame 713
     press_quiet=38.0,          # the flashbulbs and shouts are over
     swing=49.5,                # the camera swings to the families
-    coat_black=61.3,
-    hand=68.5,                 # Daniel's bare hand, the hammered band
-    corner=83.0,               # the brick corner cuts the loudspeaker off
+    coat_black=61.46,          # take 2 frame 706 (edit/JOINS.md)
+   
+    hand=67.75,                # Daniel's bare hand: take 3 about 6.5 s (take 3 enters at frame 7, film 61.54)
+    corner=82.92,              # the brick corner cuts the loudspeaker off: take 3 frame 520, its darkest
     gate=104.0,                # the red box on the gatepost
     card_v=110.5,              # the V on the card (111 to 116)
     chink=119.0,               # something chinks in the box
@@ -56,8 +57,8 @@ B = BEAT
 # Spoken and sung lines, for the checks and the ducking (start, end, who).
 VOICES = [
     (2.0, 10.6, 'TV bulletin'), (32.0, 38.0, 'press shouts'), (40.0, 42.0, 'the question'),
-    (51.8, 59.2, 'the Mother'), (73.0, 78.0, 'Daniel, phone'), (78.0, 82.6, 'loudspeaker warning'),
-    (85.0, 89.0, 'Anna'), (93.0, 94.2, '"All twelve days?"'), (95.0, 96.6, '"She\'s on three. Listen."'),
+    (51.8, 59.2, 'the Mother'), (70.75, 76.75, 'Daniel, phone'), (78.5, 82.9, 'loudspeaker warning'),
+    (86.25, 91.25, 'Anna'), (93.0, 94.2, '"All twelve days?"'), (95.0, 96.6, '"She\'s on three. Listen."'),
     (97.0, 103.0, 'CHILD sings, phone'), (103.0, 104.0, '"I can hear her."'), (106.0, 119.0, 'CHILD sings, window'),
     (108.0, 109.6, '"Somebody\'s left us a present."'), (110.0, 110.6, '"Who?"'), (114.0, 116.0, '"...just a V."'),
     (116.5, 117.8, '"We don\'t know a V."'), (123.0, 127.5, 'CHILD sings, fifth day'), (135.0, 136.8, '"Anna. Listen to me"'),
@@ -119,7 +120,7 @@ for t, d, note in [(38.5, 9.5, 'G1'), (47.3, 9.1, 'A1'), (55.7, 9.1, 'F1'), (64.
 for t, d, note in [(40.5, 9.5, 'E3'), (48.5, 9.0, 'D3'), (56.5, 8.5, 'F#3'), (63.5, 10.5, 'G3')]:
     ev(t, d, 'cello', note, 0.30, 3.5, 3.5, -7, -0.25, 0.6)
 # along the rope: a child's voice, half speed, from nowhere; gone before Daniel speaks
-bed('child_ghost_partridge', 61.5, 72.6, -26, 3.5, 4.0, reverse=False, rate=0.5)
+bed('child_ghost_partridge', 61.5, 70.6, -26, 3.5, 3.0, reverse=False, rate=0.5)
 # Daniel's bare hand, his hammered band: RINGS the right way up, fi to sol
 ev(B['hand'] + 0.2, 2.5, 'piano', 'F#4', 0.20, 0.005, 2.0, -10, 0.15, 0.6)
 ev(B['hand'] + 1.6, 2.5, 'piano', 'G4', 0.18, 0.005, 2.5, -10, 0.15, 0.6)
@@ -179,16 +180,16 @@ for t, d, note, v in [(B['glove'], 0.9, 'G5', 0.30), (B['glove'] + 0.75, 0.95, '
 
 # ---- slow moves under the voices (whole score), and the cuts -------------------------------------------------------
 ALL = [[0.0, -5], [10.6, -5], [11.8, 0],                                   # under the TV bulletin
-       [31.15, 0], [31.35, -120], [37.9, -120], [38.0, -6],                # the white: silence through the flashbulbs
+       [B['white'] - 0.16, 0], [B['white'], -120], [37.9, -120], [38.0, -6],                # the white: silence through the flashbulbs
        [42.4, -6], [43.6, 0],                                              # his silence is the score's
        [50.4, 0], [51.6, -7], [59.4, -7], [60.8, 0],                       # the Mother
-       [71.6, 0], [72.8, -7], [82.9, -7], [83.05, -120], [83.25, -120], [83.3, -7],   # Daniel, the warning, the corner
+       [69.6, 0], [70.6, -7], [B['corner'] - 0.15, -7], [B['corner'], -120], [B['corner'] + 0.2, -120], [B['corner'] + 0.25, -7],   # Daniel, the warning, the corner
        [118.9, -7], [119.4, 0],                                            # the street and the gate are all voices
        [122.6, 0], [123.0, -5], [127.6, -5], [128.4, 0],                   # her fifth day
        [133.9, 0], [134.9, -7], [136.9, -7], [137.9, 0],                   # "Anna. Listen to me"
        [141.3, 0], [142.4, -6], [148.0, -6], [148.3, -120], [150.95, -120], [151.0, -4],   # the promise; the cut
        [166.6, -4], [166.9, 0], [175.0, 0], [176.0, -120], [190.0, -120]]
-HUM = [[0.0, 0], [25.0, 0], [25.3, -8], [26.4, -8], [26.8, 0], [28.0, 0], [28.3, -8], [29.4, -8], [29.8, 0], [31.3, 0]]
+HUM = [[0.0, 0], [25.0, 0], [25.3, -8], [26.4, -8], [26.8, 0], [28.0, 0], [28.3, -8], [29.4, -8], [29.8, 0], [B['white'], 0]]
 
 for k, (b_t, _) in enumerate(ALL[:-1]):
     assert ALL[k + 1][0] >= b_t, 'automation out of order at %s' % b_t
