@@ -88,3 +88,16 @@ Four lines in order, each said a single time, word for word. Only Stan and Chaz 
 ## FINAL STATE
 The easy, slightly mean comfort of colleagues who have done this every morning for a thousand years, and a laugh at Stan.
 ```
+
+## Take log
+
+- **Take 1, MAGI-2** (the author: test with MAGI-2, "T01 only first: 20"), 1 December 2026. Job
+  `ae39c095-0f91-4ab6-be00-5a28807b86ae`. 1080p, 16:9, 8 s, sound on, one take; image references in the order above
+  (Higgsfield media 11f912cf… Stan, 97db4186… Chaz, 3bfb3cab… cubicle). Quote 20 credits; balance before 1,015.34.
+  Balance after 995.34 (20 charged). Saved as `out/tests/T01_magi2_take1.mp4` (1920×1080, 25 fps, 8.08 s).
+  **Verdict (checked here):** all four lines word for word, once each, in order (Whisper: 0–2 s "Morning, sunshine.",
+  2–4 "I hope your children disappoint you.", 4–6 "I don't have children.", 6–8 "Plenty of time then."). Both
+  characters on model in all three cuts; 2D cel style held; the cubicle as `E02` (lava lamp, skull mug, trophy,
+  monitor, pinboard, lava window). Differences from the prompt: cut 1 is a high three-quarter layout with Stan's back
+  to us, not square-on; Stan shows a fang on "Plenty", which his sheet doesn't have. The accents are for the author to
+  judge by ear.
