@@ -5,7 +5,7 @@ pixels there (hue, saturation, brightness of the model's horn cream) are taken a
 top of the box, so his skin and the papers on the wall are never touched. The cream is mapped to the sheet's dark horn
 colour, keeping the drawing's own shading, and the dark outlines stay as drawn.
 
-Usage: recolour_horns.py IN.mp4 OUT.mp4 T0 T1 X0 Y0 X1 Y1 [--check DIR]   (times in seconds, box as frame fractions)
+Usage: recolour_horns.py IN.mp4 OUT.mp4 T0 T1 X0 Y0 X1 Y1 [--pix-fmt yuv444p] [--check DIR]   (times in seconds, box as frame fractions)
 """
 import subprocess
 import sys
@@ -61,12 +61,14 @@ def main():
     t0, t1 = float(sys.argv[3]), float(sys.argv[4])
     box = [float(x) for x in sys.argv[5:9]]
     check = sys.argv[sys.argv.index("--check") + 1] if "--check" in sys.argv else None
+    pix = sys.argv[sys.argv.index("--pix-fmt") + 1] if "--pix-fmt" in sys.argv else "yuv420p"  # yuv444p between steps
     cap = cv2.VideoCapture(inp)
     fps = cap.get(cv2.CAP_PROP_FPS)
     w, h = int(cap.get(3)), int(cap.get(4))
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                             "-r", str(fps), "-i", "-", "-i", inp, "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
-                            "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "copy", out],
+                            "-crf", "12", "-preset", "slow", "-sws_flags", "bicubic+accurate_rnd+full_chroma_int",
+                            "-pix_fmt", pix, "-c:a", "copy", out],
                            stdin=subprocess.PIPE)
     i, done = 0, 0
     while True:

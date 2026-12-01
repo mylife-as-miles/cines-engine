@@ -214,3 +214,8 @@ The easy comedy of a workplace in full swing, and its manager, the most tired ma
     frame except inside Ron's fast pass at 2.7–3.6 s, which the cut finder splits into one-frame pieces (ones for fast
     action); still areas change less between drawings than in the source (0.080 against 0.085). Compared at 2× with the
     clean take on Gary, the corridor run, Chaz and Ron, and Stan's Corner: no blotches, no ghosting.
+- **Original colour (1 December):** the author, after take 2: "Now do the same thing to K01". Rebuilt without the
+  "now" grade: watermark out into a yuv444p file (no colour shift), then `cel_look.py --full --no-grade` (strict twos,
+  each cut matched back to the take's own colour). Against the CapCut take: L −0.8, a −0.2, b +0.1; no drawing held for
+  one frame outside the cuts. `out/takes/K01_cel.mp4` is now this version; the graded one is
+  `out/takes/K01_cel_now-grade.mp4`.

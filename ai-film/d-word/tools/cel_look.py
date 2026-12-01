@@ -320,11 +320,12 @@ def clean_and_ink(img, rng, boil, ink_alpha=0.9):
 
 
 def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_thr=6.0, diff_thr=14, feather=9,
-                  paint=False, look="paint", toon=False):
+                  paint=False, look="paint", toon=False, grade=True):
     """The cel way: per cut, one painted background plate that never changes (the temporal median of the cut, inked
     once, no boil), and each character region as a cel layer over it, re-drawn on its own timing:
     step 2 (twos), 3 (threes), or "adaptive" (threes, but twos while the region moves fast). A new drawing that hardly
     differs from the one on screen is not used, so holds are dead still instead of shimmering."""
+    _grade = tv_grade if grade else (lambda img: img)  # --no-grade: the source's own colours
     duration = len(frames) / src_fps
     n_out = int(round(duration * out_fps))
     cut_t = [c / src_fps for c in cuts]
@@ -344,7 +345,7 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
                 for r in spec[ci]:
                     for box in r.get("screens", []):
                         plates[ci] = code_screen(plates[ci], box)
-                plates[ci] = tv_grade(plates[ci])
+                plates[ci] = _grade(plates[ci])
             else:
                 plates[ci] = paint_background(bg, seed=ci + 3)
             # one fixed character shape for the cut: character in most drawings. Per drawing, only what truly moved
@@ -357,7 +358,7 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
         else:
             plates[ci] = clean_and_ink(plate, rng, 0.0)
             if look == "tv":
-                plates[ci] = tv_grade(plates[ci])
+                plates[ci] = _grade(plates[ci])
     cel_cache = {}
     palettes = {}
     if toon:  # flat two-tone shading on the characters: one palette per cut, so the tones never change mid-cut
@@ -374,7 +375,7 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
             if not paint:  # the still plate holds the characters' still parts: shade them there too
                 plates[ci] = clean_and_ink(shaded, rng, 0.0)
                 if look == "tv":
-                    plates[ci] = tv_grade(plates[ci])
+                    plates[ci] = _grade(plates[ci])
 
     def cel(src, ci):
         if src not in cel_cache:
@@ -404,7 +405,7 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
             cel_cache[src] = (clean_and_ink(base, np.random.default_rng(src), 0.0 if (paint or toon) else 0.8),
                               m[:, :, None])
             if look == "tv":
-                cel_cache[src] = (tv_grade(cel_cache[src][0]), cel_cache[src][1])
+                cel_cache[src] = (_grade(cel_cache[src][0]), cel_cache[src][1])
         return cel_cache[src]
 
     def region_motion(a, b, x0, x1):
@@ -530,7 +531,7 @@ def main():
     ap.add_argument("--look", default="paint", choices=["paint", "tv"], help="background style with --paint-bg")
     ap.add_argument("--layers", default=None, help="JSON: per cut, a list of regions {x0, x1, step: 2|3|adaptive}")
     ap.add_argument("--full", action="store_true", help="whole-frame redraw on strict twos, tv look, no still plate")
-    ap.add_argument("--no-grade", action="store_true", help="with --full: keep the source colours (no tv grade)")
+    ap.add_argument("--no-grade", action="store_true", help="keep the source colours: no tv grade, each cut matched back to the source")
     ap.add_argument("--pix-fmt", default="yuv420p", help="yuv444p for an in-between file (no colour shift)")
     a = ap.parse_args()
 
@@ -578,19 +579,58 @@ def main():
         spec = json.loads(open(a.layers).read() if os.path.exists(a.layers) else a.layers)
         tmp = a.out + ".video.mp4"
         h, w = frames[0].shape[:2]
+        first_pix = "yuv444p" if a.no_grade else a.pix_fmt  # no-grade: matched afterwards, so keep full colour first
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                                 "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
-                                *SWS, "-pix_fmt", a.pix_fmt, tmp], stdin=subprocess.PIPE)
+                                *SWS, "-pix_fmt", first_pix, tmp], stdin=subprocess.PIPE)
         log = []
         if a.twos:
             for cut in spec:
                 for r in cut:
                     r["step"] = 2
         for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng, paint=a.paint_bg, look=a.look,
-                                          toon=a.toon, hold_thr=0.0 if a.twos else 5.0):
+                                          toon=a.toon, hold_thr=0.0 if a.twos else 5.0, grade=not a.no_grade):
             enc.stdin.write(img.tobytes())
         enc.stdin.close()
         enc.wait()
+        if a.no_grade:  # each cut's colour matched back to the source (what clean-up, ink and the encode take away)
+            cut_t = [c / src_fps for c in cuts]
+            ci_of = lambda k: max(i for i in range(len(cut_t) - 1) if cut_t[i] <= k / a.fps + 1e-6)
+            cap2 = cv2.VideoCapture(tmp)
+            outs, k = [], 0
+            while True:
+                ok, f = cap2.read()
+                if not ok:
+                    break
+                outs.append((ci_of(k), cv2.resize(f, (w // 2, h // 2), interpolation=cv2.INTER_AREA)))
+                k += 1
+            gains = {}
+            for ci in range(len(cuts) - 1):
+                ks = [i for i, (c, _) in enumerate(outs) if c == ci]
+                if not ks:
+                    continue
+                pick = ks[::max(1, len(ks) // 4)][:4]
+                src = [cv2.resize(frames[min(len(frames) - 1, int(round(i / a.fps * src_fps)))], (w // 2, h // 2),
+                                  interpolation=cv2.INTER_AREA) for i in pick]
+                gains[ci] = colour_match(src, [outs[i][1] for i in pick], a.pix_fmt)
+            print("colour gains per cut (B, G, R):", {c: [round(float(x), 3) for x in g] for c, g in gains.items()},
+                  file=sys.stderr)
+            tmp2 = a.out + ".matched.mp4"
+            enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s",
+                                    f"{w}x{h}", "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14",
+                                    "-preset", "slow", *SWS, "-pix_fmt", a.pix_fmt, tmp2], stdin=subprocess.PIPE)
+            cap2 = cv2.VideoCapture(tmp)
+            k = 0
+            while True:
+                ok, f = cap2.read()
+                if not ok:
+                    break
+                g = gains.get(ci_of(k), np.ones(3, np.float32))
+                enc.stdin.write(np.clip(f.astype(np.float32) * g[None, None, :], 0, 255).astype(np.uint8).tobytes())
+                k += 1
+            enc.stdin.close()
+            enc.wait()
+            os.replace(tmp2, tmp)
         with open(a.out + ".timing.txt", "w") as f:
             for row in log:
                 f.write("frame %d region %d drawing %d local-change %.2f step %s\n" % row)
