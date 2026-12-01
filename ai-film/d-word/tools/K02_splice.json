@@ -1,0 +1,3 @@
+{"base": "out/takes/K02_clean.mp4", "fps": 24, "segments": [
+  {"from": "out/takes/K02_capcut_clean.mp4", "at": 664, "src": 664, "frames": 57, "sound": "source", "base_tail": 0.6}
+]}

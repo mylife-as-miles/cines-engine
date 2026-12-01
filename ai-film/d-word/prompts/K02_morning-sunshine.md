@@ -209,3 +209,14 @@ Everyone laughing at the office's most miserable man, including him, almost; and
     "now" grade, 721 frames, 30.04 s, no drawing held one frame, still areas steadier than the source (0.048 against
     0.088). Checked at 2× on Ron, Chaz and Gary: no blotches or ghosts. `out/takes/K02_cel.mp4`; last frame
     `out/frames/K02_last_frame.png`.
+- **The author's edit (1 December):** "I prefer the drawer... Of the first". Take 1's drawer cut (frames 664–720,
+  27.67–30.0 s: the drawer slides open, the trophy goes in, it shuts) laid into take 2 in place of take 2's (which began at
+  28.12 s, so the laughing cut is 0.46 s shorter), with take 1's sound for it and take 2's laughter dying away under it
+  over 0.6 s (without that, the laugh stopped dead at the cut). `tools/splice_takes.py tools/K02_splice.json`, then the
+  cel pass: `out/takes/K02_cel.mp4`, 721 frames, twos checked. Two things in take 1's drawer, raised with the author:
+  its trophy is a two-handled gold cup, not `P07`'s horned skull on a base that take 2 shows on the desk; and the
+  drawer's inside is seen, books and no other awards, where the treatment's take 12 has "He opens his drawer. All the
+  awards are there" and `P07`/`E06` draw the drawer full of trophies.
+- **Take 2's chatting cut (9.1–14.6 s):** the author: "This is wrong unlike the other that got the characters wrong".
+  Run C of `K02R_replace-characters.md` (take 1's staging redrawn on model, 6 s, 15 credits) approved by the author;
+  the call was held for approval in the app, nothing charged (935.34).
