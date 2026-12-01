@@ -56,9 +56,10 @@ def main():
             p = '%s/take%d.mp4' % (td, k)
             pad = int(t.get('pad_frames', 0))
             n = t['last'] - t['first'] + 1 + pad
-            vf = ('fps=%d,trim=start_frame=%d:end_frame=%d,setpts=PTS-STARTPTS,' + ('tpad=stop_mode=clone:stop=%d,' % pad if pad else '') +
-                  'scale=%d:-2:flags=lanczos,crop=%d:min(ih\\,%d),pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black,setsar=1,format=yuv420p'
-                  % (FPS, t['first'], t['last'] + 1, W, W, H, W, H))
+            vf = ('fps=%d,trim=start_frame=%d:end_frame=%d,setpts=PTS-STARTPTS,' % (FPS, t['first'], t['last'] + 1)
+                  + ('tpad=stop_mode=clone:stop=%d,' % pad if pad else '')
+                  + 'scale=%d:-2:flags=lanczos,crop=%d:min(ih\\,%d),pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black,setsar=1,format=yuv420p'
+                  % (W, W, H, W, H))
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', t['video'], '-vf', vf, '-an', '-c:v', 'libx264', '-crf', crf,
                             '-preset', 'medium', '-r', str(FPS), p], check=True)
             got = int(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
