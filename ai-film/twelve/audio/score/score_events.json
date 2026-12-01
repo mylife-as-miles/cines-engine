@@ -1,0 +1,1040 @@
+{
+ "sr": 48000,
+ "length_s": 190.0,
+ "events": [
+  {
+   "t": 4.0,
+   "dur": 14.2,
+   "inst": "contrabass",
+   "midi": 33,
+   "vel": 0.25,
+   "attack": 4.5,
+   "release": 0.6,
+   "gain_db": -6,
+   "pan": -0.1,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 6.5,
+   "dur": 7.0,
+   "inst": "cello",
+   "midi": 52,
+   "vel": 0.22,
+   "attack": 3.5,
+   "release": 2.5,
+   "gain_db": -8,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 12.6,
+   "dur": 5.6,
+   "inst": "cello",
+   "midi": 47,
+   "vel": 0.22,
+   "attack": 3.0,
+   "release": 0.6,
+   "gain_db": -8,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 14.6,
+   "dur": 1.6,
+   "inst": "music_box",
+   "midi": 79,
+   "vel": 0.3,
+   "attack": 0.005,
+   "release": 1.0,
+   "gain_db": -14,
+   "pan": 0.35,
+   "reverb_send": 0.9
+  },
+  {
+   "t": 15.5,
+   "dur": 1.6,
+   "inst": "music_box",
+   "midi": 81,
+   "vel": 0.3,
+   "attack": 0.005,
+   "release": 1.0,
+   "gain_db": -14,
+   "pan": 0.35,
+   "reverb_send": 0.9
+  },
+  {
+   "t": 16.4,
+   "dur": 1.6,
+   "inst": "music_box",
+   "midi": 77,
+   "vel": 0.3,
+   "attack": 0.005,
+   "release": 1.0,
+   "gain_db": -14,
+   "pan": 0.35,
+   "reverb_send": 0.9
+  },
+  {
+   "t": 17.3,
+   "dur": 1.2,
+   "inst": "music_box",
+   "midi": 76,
+   "vel": 0.3,
+   "attack": 0.005,
+   "release": 1.0,
+   "gain_db": -14,
+   "pan": 0.35,
+   "reverb_send": 0.9
+  },
+  {
+   "t": 19.8,
+   "dur": 4.2,
+   "inst": "contrabass",
+   "midi": 31,
+   "vel": 0.25,
+   "attack": 2.5,
+   "release": 0.6,
+   "gain_db": -6,
+   "pan": -0.1,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 22.4,
+   "dur": 2.0,
+   "inst": "piano",
+   "midi": 67,
+   "vel": 0.22,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -9,
+   "pan": 0.15,
+   "reverb_send": 0.55
+  },
+  {
+   "t": 23.5,
+   "dur": 2.0,
+   "inst": "piano",
+   "midi": 66,
+   "vel": 0.21,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -9,
+   "pan": 0.15,
+   "reverb_send": 0.55
+  },
+  {
+   "t": 24.5,
+   "dur": 2.0,
+   "inst": "piano",
+   "midi": 67,
+   "vel": 0.22,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -9,
+   "pan": 0.15,
+   "reverb_send": 0.55
+  },
+  {
+   "t": 26.0,
+   "dur": 5.3,
+   "inst": "bowed_metal",
+   "midi": 81,
+   "vel": 0.2,
+   "attack": 4.5,
+   "release": 0.05,
+   "gain_db": -18,
+   "pan": 0.4,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 26.7,
+   "dur": 2.0,
+   "inst": "piano",
+   "midi": 66,
+   "vel": 0.2,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -9,
+   "pan": 0.15,
+   "reverb_send": 0.55
+  },
+  {
+   "t": 27.6,
+   "dur": 2.0,
+   "inst": "piano",
+   "midi": 67,
+   "vel": 0.21,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -9,
+   "pan": 0.15,
+   "reverb_send": 0.55
+  },
+  {
+   "t": 29.7,
+   "dur": 1.5,
+   "inst": "piano",
+   "midi": 66,
+   "vel": 0.19,
+   "attack": 0.005,
+   "release": 0.1,
+   "gain_db": -9,
+   "pan": 0.15,
+   "reverb_send": 0.55
+  },
+  {
+   "t": 38.0,
+   "dur": 10.0,
+   "inst": "contrabass",
+   "midi": 31,
+   "vel": 0.3,
+   "attack": 3.0,
+   "release": 3.0,
+   "gain_db": -4,
+   "pan": -0.1,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 38.5,
+   "dur": 9.5,
+   "inst": "organ",
+   "midi": 31,
+   "vel": 0.3,
+   "attack": 4.0,
+   "release": 3.0,
+   "gain_db": -16,
+   "pan": 0.0,
+   "reverb_send": 0.8
+  },
+  {
+   "t": 40.5,
+   "dur": 9.5,
+   "inst": "cello",
+   "midi": 52,
+   "vel": 0.3,
+   "attack": 3.5,
+   "release": 3.5,
+   "gain_db": -7,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 46.8,
+   "dur": 9.6,
+   "inst": "contrabass",
+   "midi": 33,
+   "vel": 0.3,
+   "attack": 3.0,
+   "release": 3.0,
+   "gain_db": -4,
+   "pan": -0.1,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 47.3,
+   "dur": 9.1,
+   "inst": "organ",
+   "midi": 33,
+   "vel": 0.3,
+   "attack": 4.0,
+   "release": 3.0,
+   "gain_db": -16,
+   "pan": 0.0,
+   "reverb_send": 0.8
+  },
+  {
+   "t": 48.5,
+   "dur": 9.0,
+   "inst": "cello",
+   "midi": 50,
+   "vel": 0.3,
+   "attack": 3.5,
+   "release": 3.5,
+   "gain_db": -7,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 55.2,
+   "dur": 9.6,
+   "inst": "contrabass",
+   "midi": 29,
+   "vel": 0.3,
+   "attack": 3.0,
+   "release": 3.0,
+   "gain_db": -4,
+   "pan": -0.1,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 55.7,
+   "dur": 9.1,
+   "inst": "organ",
+   "midi": 29,
+   "vel": 0.3,
+   "attack": 4.0,
+   "release": 3.0,
+   "gain_db": -16,
+   "pan": 0.0,
+   "reverb_send": 0.8
+  },
+  {
+   "t": 56.5,
+   "dur": 8.5,
+   "inst": "cello",
+   "midi": 54,
+   "vel": 0.3,
+   "attack": 3.5,
+   "release": 3.5,
+   "gain_db": -7,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 63.5,
+   "dur": 10.5,
+   "inst": "cello",
+   "midi": 55,
+   "vel": 0.3,
+   "attack": 3.5,
+   "release": 3.5,
+   "gain_db": -7,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 63.6,
+   "dur": 19.4,
+   "inst": "contrabass",
+   "midi": 28,
+   "vel": 0.3,
+   "attack": 3.0,
+   "release": 0.15,
+   "gain_db": -4,
+   "pan": -0.1,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 64.1,
+   "dur": 9.0,
+   "inst": "organ",
+   "midi": 28,
+   "vel": 0.3,
+   "attack": 4.0,
+   "release": 3.0,
+   "gain_db": -16,
+   "pan": 0.0,
+   "reverb_send": 0.8
+  },
+  {
+   "t": 68.7,
+   "dur": 2.5,
+   "inst": "piano",
+   "midi": 66,
+   "vel": 0.2,
+   "attack": 0.005,
+   "release": 2.0,
+   "gain_db": -10,
+   "pan": 0.15,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 70.1,
+   "dur": 2.5,
+   "inst": "piano",
+   "midi": 67,
+   "vel": 0.18,
+   "attack": 0.005,
+   "release": 2.5,
+   "gain_db": -10,
+   "pan": 0.15,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 86.0,
+   "dur": 9.0,
+   "inst": "organ",
+   "midi": 43,
+   "vel": 0.25,
+   "attack": 3.5,
+   "release": 2.0,
+   "gain_db": -20,
+   "pan": 0.4,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 86.0,
+   "dur": 9.0,
+   "inst": "organ",
+   "midi": 50,
+   "vel": 0.25,
+   "attack": 3.5,
+   "release": 2.0,
+   "gain_db": -20,
+   "pan": 0.3,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 86.0,
+   "dur": 9.0,
+   "inst": "organ",
+   "midi": 59,
+   "vel": 0.25,
+   "attack": 3.5,
+   "release": 2.0,
+   "gain_db": -20,
+   "pan": 0.45,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 86.5,
+   "dur": 2.6,
+   "inst": "organ",
+   "midi": 67,
+   "vel": 0.22,
+   "attack": 1.0,
+   "release": 2.0,
+   "gain_db": -21,
+   "pan": 0.35,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 88.9,
+   "dur": 2.2,
+   "inst": "organ",
+   "midi": 69,
+   "vel": 0.22,
+   "attack": 1.0,
+   "release": 2.0,
+   "gain_db": -21,
+   "pan": 0.35,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 90.9,
+   "dur": 2.0,
+   "inst": "organ",
+   "midi": 65,
+   "vel": 0.22,
+   "attack": 1.0,
+   "release": 2.0,
+   "gain_db": -21,
+   "pan": 0.35,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 92.7,
+   "dur": 2.3,
+   "inst": "organ",
+   "midi": 64,
+   "vel": 0.22,
+   "attack": 1.0,
+   "release": 2.0,
+   "gain_db": -21,
+   "pan": 0.35,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 110.5,
+   "dur": 9.0,
+   "inst": "bowed_metal",
+   "midi": 90,
+   "vel": 0.18,
+   "attack": 4.5,
+   "release": 2.0,
+   "gain_db": -20,
+   "pan": -0.35,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 119.5,
+   "dur": 0.9,
+   "inst": "music_box",
+   "midi": 79,
+   "vel": 0.32,
+   "attack": 0.005,
+   "release": 0.8,
+   "gain_db": -10,
+   "pan": 0.1,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 120.15,
+   "dur": 0.9,
+   "inst": "music_box",
+   "midi": 81,
+   "vel": 0.32,
+   "attack": 0.005,
+   "release": 0.8,
+   "gain_db": -10,
+   "pan": 0.1,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 120.85,
+   "dur": 1.0,
+   "inst": "music_box",
+   "midi": 77,
+   "vel": 0.32,
+   "attack": 0.005,
+   "release": 0.8,
+   "gain_db": -10,
+   "pan": 0.1,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 121.65,
+   "dur": 0.9,
+   "inst": "music_box",
+   "midi": 76,
+   "vel": 0.32,
+   "attack": 0.005,
+   "release": 0.8,
+   "gain_db": -10,
+   "pan": 0.1,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 128.0,
+   "dur": 4.5,
+   "inst": "cello",
+   "midi": 43,
+   "vel": 0.3,
+   "attack": 2.5,
+   "release": 2.0,
+   "gain_db": -6,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 128.6,
+   "dur": 1.8,
+   "inst": "piano",
+   "midi": 55,
+   "vel": 0.25,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -8,
+   "pan": 0.15,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 130.3,
+   "dur": 1.8,
+   "inst": "piano",
+   "midi": 54,
+   "vel": 0.24,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -8,
+   "pan": 0.15,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 131.5,
+   "dur": 1.8,
+   "inst": "piano",
+   "midi": 55,
+   "vel": 0.26,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -8,
+   "pan": 0.15,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 131.6,
+   "dur": 6.0,
+   "inst": "cello",
+   "midi": 42,
+   "vel": 0.3,
+   "attack": 2.0,
+   "release": 3.0,
+   "gain_db": -6,
+   "pan": -0.25,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 132.4,
+   "dur": 1.8,
+   "inst": "piano",
+   "midi": 54,
+   "vel": 0.27,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -8,
+   "pan": 0.15,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 133.1,
+   "dur": 1.8,
+   "inst": "piano",
+   "midi": 54,
+   "vel": 0.22,
+   "attack": 0.005,
+   "release": 1.5,
+   "gain_db": -8,
+   "pan": 0.15,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 136.5,
+   "dur": 11.8,
+   "inst": "organ",
+   "midi": 43,
+   "vel": 0.28,
+   "attack": 4.5,
+   "release": 0.05,
+   "gain_db": -16,
+   "pan": 0.4,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 136.5,
+   "dur": 11.8,
+   "inst": "organ",
+   "midi": 50,
+   "vel": 0.28,
+   "attack": 4.5,
+   "release": 0.05,
+   "gain_db": -16,
+   "pan": 0.3,
+   "reverb_send": 1.0
+  },
+  {
+   "t": 137.0,
+   "dur": 11.3,
+   "inst": "contrabass",
+   "midi": 31,
+   "vel": 0.3,
+   "attack": 4.5,
+   "release": 0.05,
+   "gain_db": -5,
+   "pan": -0.1,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 139.5,
+   "dur": 8.8,
+   "inst": "bowed_metal",
+   "midi": 91,
+   "vel": 0.18,
+   "attack": 5.0,
+   "release": 0.05,
+   "gain_db": -20,
+   "pan": 0.35,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 141.0,
+   "dur": 7.3,
+   "inst": "cello",
+   "midi": 53,
+   "vel": 0.28,
+   "attack": 4.0,
+   "release": 0.05,
+   "gain_db": -8,
+   "pan": -0.3,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 141.5,
+   "dur": 6.8,
+   "inst": "bowed_metal",
+   "midi": 90,
+   "vel": 0.17,
+   "attack": 4.0,
+   "release": 0.05,
+   "gain_db": -21,
+   "pan": -0.35,
+   "reverb_send": 0.5
+  },
+  {
+   "t": 142.5,
+   "dur": 5.8,
+   "inst": "cello",
+   "midi": 54,
+   "vel": 0.26,
+   "attack": 3.5,
+   "release": 0.05,
+   "gain_db": -9,
+   "pan": -0.15,
+   "reverb_send": 0.6
+  },
+  {
+   "t": 167.0,
+   "dur": 0.9,
+   "inst": "music_box",
+   "midi": 79,
+   "vel": 0.3,
+   "attack": 0.005,
+   "release": 1.2,
+   "gain_db": -10,
+   "pan": 0.05,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 167.75,
+   "dur": 0.95,
+   "inst": "music_box",
+   "midi": 81,
+   "vel": 0.3,
+   "attack": 0.005,
+   "release": 1.2,
+   "gain_db": -10,
+   "pan": 0.05,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 168.6,
+   "dur": 1.0,
+   "inst": "music_box",
+   "midi": 77,
+   "vel": 0.3,
+   "attack": 0.005,
+   "release": 1.2,
+   "gain_db": -10,
+   "pan": 0.05,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 169.5,
+   "dur": 1.2,
+   "inst": "music_box",
+   "midi": 76,
+   "vel": 0.29,
+   "attack": 0.005,
+   "release": 1.2,
+   "gain_db": -10,
+   "pan": 0.05,
+   "reverb_send": 0.15
+  },
+  {
+   "t": 170.6,
+   "dur": 3.5,
+   "inst": "music_box",
+   "midi": 72,
+   "vel": 0.34,
+   "attack": 0.005,
+   "release": 1.2,
+   "gain_db": -10,
+   "pan": 0.05,
+   "reverb_send": 0.15
+  }
+ ],
+ "beds": [
+  {
+   "inst": "radio_band",
+   "t0": 0.0,
+   "t1": 11.0,
+   "gain_db": -20,
+   "fade_in": 1.2,
+   "fade_out": 0.03
+  },
+  {
+   "inst": "fluorescent_hum",
+   "t0": 1.5,
+   "t1": 31.3,
+   "gain_db": -34,
+   "fade_in": 2.5,
+   "fade_out": 0.12
+  },
+  {
+   "inst": "sub",
+   "midi": 33,
+   "t0": 3.0,
+   "t1": 24.6,
+   "gain_db": -24,
+   "fade_in": 7.0,
+   "fade_out": 2.0
+  },
+  {
+   "inst": "child_reverse_rings",
+   "t0": 13.9,
+   "t1": 18.3,
+   "gain_db": -36,
+   "fade_in": 2.5,
+   "fade_out": 0.5,
+   "reverse": false,
+   "rate": 0.5
+  },
+  {
+   "inst": "child_ghost_partridge",
+   "t0": 61.5,
+   "t1": 72.6,
+   "gain_db": -26,
+   "fade_in": 3.5,
+   "fade_out": 4.0,
+   "reverse": false,
+   "rate": 0.5
+  },
+  {
+   "inst": "winter_wind",
+   "t0": 83.3,
+   "t1": 104.5,
+   "gain_db": -30,
+   "fade_in": 3.0,
+   "fade_out": 4.0
+  },
+  {
+   "inst": "sub",
+   "midi": 30,
+   "t0": 104.0,
+   "t1": 148.3,
+   "gain_db": -16,
+   "fade_in": 10.0,
+   "fade_out": 0.3
+  },
+  {
+   "inst": "child_reverse_rings",
+   "t0": 128.2,
+   "t1": 134.9,
+   "gain_db": -24,
+   "fade_in": 2.0,
+   "fade_out": 0.8,
+   "reverse": false,
+   "rate": 0.75
+  },
+  {
+   "inst": "child_ghost_partridge",
+   "t0": 136.9,
+   "t1": 142.3,
+   "gain_db": -27,
+   "fade_in": 2.5,
+   "fade_out": 1.2,
+   "reverse": true,
+   "rate": 0.5
+  },
+  {
+   "inst": "sub",
+   "midi": 30,
+   "t0": 151.0,
+   "t1": 176.0,
+   "gain_db": -18,
+   "fade_in": 12.0,
+   "fade_out": 4.0
+  }
+ ],
+ "automation": [
+  {
+   "inst": "ALL",
+   "points": [
+    [
+     0.0,
+     -5
+    ],
+    [
+     10.6,
+     -5
+    ],
+    [
+     11.8,
+     0
+    ],
+    [
+     31.15,
+     0
+    ],
+    [
+     31.35,
+     -120
+    ],
+    [
+     37.9,
+     -120
+    ],
+    [
+     38.0,
+     -6
+    ],
+    [
+     42.4,
+     -6
+    ],
+    [
+     43.6,
+     0
+    ],
+    [
+     50.4,
+     0
+    ],
+    [
+     51.6,
+     -7
+    ],
+    [
+     59.4,
+     -7
+    ],
+    [
+     60.8,
+     0
+    ],
+    [
+     71.6,
+     0
+    ],
+    [
+     72.8,
+     -7
+    ],
+    [
+     82.9,
+     -7
+    ],
+    [
+     83.05,
+     -120
+    ],
+    [
+     83.25,
+     -120
+    ],
+    [
+     83.3,
+     -7
+    ],
+    [
+     118.9,
+     -7
+    ],
+    [
+     119.4,
+     0
+    ],
+    [
+     122.6,
+     0
+    ],
+    [
+     123.0,
+     -5
+    ],
+    [
+     127.6,
+     -5
+    ],
+    [
+     128.4,
+     0
+    ],
+    [
+     133.9,
+     0
+    ],
+    [
+     134.9,
+     -7
+    ],
+    [
+     136.9,
+     -7
+    ],
+    [
+     137.9,
+     0
+    ],
+    [
+     141.3,
+     0
+    ],
+    [
+     142.4,
+     -6
+    ],
+    [
+     148.0,
+     -6
+    ],
+    [
+     148.3,
+     -120
+    ],
+    [
+     150.95,
+     -120
+    ],
+    [
+     151.0,
+     -4
+    ],
+    [
+     166.6,
+     -4
+    ],
+    [
+     166.9,
+     0
+    ],
+    [
+     175.0,
+     0
+    ],
+    [
+     176.0,
+     -120
+    ],
+    [
+     190.0,
+     -120
+    ]
+   ]
+  },
+  {
+   "inst": "fluorescent_hum",
+   "points": [
+    [
+     0.0,
+     0
+    ],
+    [
+     25.0,
+     0
+    ],
+    [
+     25.3,
+     -8
+    ],
+    [
+     26.4,
+     -8
+    ],
+    [
+     26.8,
+     0
+    ],
+    [
+     28.0,
+     0
+    ],
+    [
+     28.3,
+     -8
+    ],
+    [
+     29.4,
+     -8
+    ],
+    [
+     29.8,
+     0
+    ],
+    [
+     31.3,
+     0
+    ]
+   ]
+  }
+ ],
+ "reverb": {
+  "default": "church",
+  "dry_insts": [
+   "radio_band",
+   "fluorescent_hum",
+   "winter_wind",
+   "sub"
+  ]
+ }
+}
