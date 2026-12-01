@@ -39,7 +39,7 @@ BEAT = dict(
     coat_black=61.46,          # take 2 frame 706 (edit/JOINS.md)
    
     hand=67.75,                # Daniel's bare hand: take 3 about 6.5 s (take 3 enters at frame 7, film 61.54)
-    corner=82.92,              # the brick corner cuts the loudspeaker off: take 3 frame 520, its darkest
+    corner=82.71,              # the cut at the corner: take 3 ends on frame 514 inside the wall's dark (the author: cut where he walks into the wall)
     gate=104.0,                # the red box on the gatepost
     card_v=110.5,              # the V on the card (111 to 116)
     chink=119.0,               # something chinks in the box
@@ -57,8 +57,8 @@ B = BEAT
 # Spoken and sung lines, for the checks and the ducking (start, end, who).
 VOICES = [
     (2.0, 10.6, 'TV bulletin'), (32.0, 38.0, 'press shouts'), (40.0, 42.0, 'the question'),
-    (51.8, 59.2, 'the Mother'), (70.75, 76.75, 'Daniel, phone'), (78.5, 82.9, 'loudspeaker warning'),
-    (86.25, 91.25, 'Anna'), (93.0, 94.2, '"All twelve days?"'), (95.0, 96.6, '"She\'s on three. Listen."'),
+    (51.8, 59.2, 'the Mother'), (70.75, 76.75, 'Daniel, phone'), (78.5, 82.7, 'loudspeaker warning'),
+    (82.8, 87.0, 'Anna, from the phone: moved to the start of take 4 (planned)'), (93.0, 94.2, '"All twelve days?"'), (95.0, 96.6, '"She\'s on three. Listen."'),
     (97.0, 103.0, 'CHILD sings, phone'), (103.0, 104.0, '"I can hear her."'), (106.0, 119.0, 'CHILD sings, window'),
     (108.0, 109.6, '"Somebody\'s left us a present."'), (110.0, 110.6, '"Who?"'), (114.0, 116.0, '"...just a V."'),
     (116.5, 117.8, '"We don\'t know a V."'), (123.0, 127.5, 'CHILD sings, fifth day'), (135.0, 136.8, '"Anna. Listen to me"'),
