@@ -1,13 +1,46 @@
-{"lead_black_s": 0.0,
+{
+ "lead_black_s": 0.0,
  "takes": [
-  {"video": "out/takes/drafts/TAKE5_graded.mp4", "sound": "out/takes/drafts/TAKE5_sound.wav", "first": 8, "last": 703},
-  {"video": "out/takes/drafts/TAKE6_graded.mp4", "sound": "out/takes/drafts/TAKE6_sound.wav", "first": 0, "last": 720}
+  {
+   "video": "out/takes/drafts/TAKE5_graded.mp4",
+   "sound": "out/takes/drafts/TAKE5_sound.wav",
+   "first": 8,
+   "last": 703
+  },
+  {
+   "video": "out/takes/drafts/TAKE6_graded.mp4",
+   "sound": "out/takes/drafts/TAKE6_sound.wav",
+   "first": 0,
+   "last": 720,
+   "cards": [
+    {
+     "text": "CapCut presents",
+     "t0": 19.8,
+     "t1": 21.1
+    },
+    {
+     "text": "A Cines Production",
+     "t0": 21.2,
+     "t1": 22.5
+    },
+    {
+     "text": "In association with Contra",
+     "t0": 22.6,
+     "t1": 23.9
+    },
+    {
+     "text": "A Osita Miles Film",
+     "t0": 24.0,
+     "t1": 25.3
+    },
+    {
+     "text": "TWELVE",
+     "t0": 25.4,
+     "t1": 27.0,
+     "size": 0.1
+    }
+   ]
+  }
  ],
- "tail_black_s": 7.0,
- "tail_cards": [
-  {"text": "CapCut presents", "t0": 0.3, "t1": 1.5},
-  {"text": "A Cines Production", "t0": 1.6, "t1": 2.8},
-  {"text": "In association with Contra", "t0": 2.9, "t1": 4.1},
-  {"text": "A Osita Miles Film", "t0": 4.2, "t1": 5.4},
-  {"text": "TWELVE", "t0": 5.5, "t1": 7.0, "size": 0.12}
- ]}
+ "tail_black_s": 7.0
+}

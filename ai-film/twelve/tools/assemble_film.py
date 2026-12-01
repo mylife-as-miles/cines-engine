@@ -71,6 +71,14 @@ def main():
                   + ('tpad=stop_mode=clone:stop=%d,' % pad if pad else '')
                   + 'scale=%d:-2:flags=lanczos,crop=%d:min(ih\\,%d),pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black,setsar=1,format=yuv420p'
                   % (W, W, H, W, H))
+            for c in t.get('cards', []):
+                # a credit over the picture, take-local seconds after the trim, faded in and out over 0.3 s
+                t0, t1, size = float(c['t0']), float(c['t1']), int(H * float(c.get('size', 0.05)))
+                font = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
+                al = ("if(lt(t,%.3f),0,if(lt(t,%.3f),(t-%.3f)/0.3,if(lt(t,%.3f),1,if(lt(t,%.3f),(%.3f-t)/0.3,0))))"
+                      % (t0, t0 + 0.3, t0, t1 - 0.3, t1, t1))
+                vf += (",drawtext=fontfile=%s:text='%s':fontcolor=white:fontsize=%d:x=(w-text_w)/2:y=h*%.3f-text_h/2:"
+                       "shadowcolor=black@0.6:shadowx=2:shadowy=2:alpha='%s'" % (font, c['text'], size, float(c.get('y', 0.86)), al))
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', t['video'], '-vf', vf, '-an', '-c:v', 'libx264', '-crf', crf,
                             '-preset', 'medium', '-r', str(FPS), p], check=True)
             got = int(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
