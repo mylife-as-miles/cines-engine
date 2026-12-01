@@ -1,0 +1,5 @@
+[
+  [{"who": "Stan", "x0": 0.0, "x1": 0.55, "step": "adaptive"}, {"who": "Chaz", "x0": 0.55, "x1": 1.0, "step": 2}],
+  [{"who": "Chaz", "x0": 0.0, "x1": 1.0, "step": 2}],
+  [{"who": "Stan", "x0": 0.0, "x1": 1.0, "step": "adaptive"}]
+]

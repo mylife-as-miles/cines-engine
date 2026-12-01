@@ -15,7 +15,15 @@ What it does, in order:
 4. Line boil. Each new drawing's ink is shifted by a small, smooth random warp (well under a pixel to about one), the
    way hand-traced lines shift between drawings. Held frames share the same drawing, so they do not boil.
 
-Usage: cel_look.py IN.mp4 OUT.mp4 [--stills DIR] (stills writes before/after crops for checking instead of a video).
+Layered mode (--layers SPEC.json), the way cels were shot: per cut one painted background plate that never changes
+(the cut's median, inked once, no boil) and each character region as a cel over it on its own timing: twos, threes, or
+"adaptive" (threes, twos while moving fast). A new drawing that hardly changes the busiest patch of the region is not
+used, so holds are dead still; each drawing is taken from the middle of its hold so mouths keep up with the voice.
+Grounding (1 Dec 2026): twos are the hand-drawn default, ones for fast action, threes for slow scenes and limited
+animation, mixed within a scene; characters on cels over a single reused painted background; smooth generated
+in-betweens erase the holds and snap that make drawn animation read as drawn.
+
+Usage: cel_look.py IN.mp4 OUT.mp4 [--layers SPEC.json] [--stills DIR] (stills writes before/after crops instead).
 """
 import argparse
 import os
@@ -103,6 +111,81 @@ def draw(img, centers, rng, quant=0.0, boil=0.8, ink_alpha=0.9, flatten="light")
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def clean_and_ink(img, rng, boil, ink_alpha=0.9):
+    """One drawing: fills cleaned, lines inked again; boil > 0 shifts this drawing's ink slightly."""
+    return draw(img, None, rng, 0.0, boil, ink_alpha)
+
+
+def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_thr=6.0, diff_thr=14, feather=9):
+    """The cel way: per cut, one painted background plate that never changes (the temporal median of the cut, inked
+    once, no boil), and each character region as a cel layer over it, re-drawn on its own timing:
+    step 2 (twos), 3 (threes), or "adaptive" (threes, but twos while the region moves fast). A new drawing that hardly
+    differs from the one on screen is not used, so holds are dead still instead of shimmering."""
+    duration = len(frames) / src_fps
+    n_out = int(round(duration * out_fps))
+    cut_t = [c / src_fps for c in cuts]
+    h, w = frames[0].shape[:2]
+    plates, plate_lab = {}, {}
+    for ci in range(len(cuts) - 1):
+        seg = np.stack(frames[cuts[ci]:cuts[ci + 1]])
+        plate = np.median(seg, 0).astype(np.uint8)
+        plate_lab[ci] = cv2.cvtColor(plate, cv2.COLOR_BGR2LAB).astype(np.float32)
+        plates[ci] = clean_and_ink(plate, rng, 0.0)
+    cel_cache = {}
+
+    def cel(src, ci):
+        if src not in cel_cache:
+            if len(cel_cache) > 12:
+                cel_cache.pop(next(iter(cel_cache)))
+            lab = cv2.cvtColor(frames[src], cv2.COLOR_BGR2LAB).astype(np.float32)
+            m = (np.abs(lab - plate_lab[ci]).max(2) > diff_thr).astype(np.uint8) * 255
+            m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+            m = cv2.dilate(m, np.ones((7, 7), np.uint8))
+            m = cv2.GaussianBlur(m, (feather * 2 + 1, feather * 2 + 1), 0).astype(np.float32) / 255.0
+            cel_cache[src] = (clean_and_ink(frames[src], np.random.default_rng(src), 0.8), m[:, :, None])
+        return cel_cache[src]
+
+    def region_motion(a, b, x0, x1):
+        """(overall, local): the mean change, and the change in the busiest small patch (a mouth, a blink), so a
+        talking mouth is never held while the rest of the face is still."""
+        xa, xb = int(x0 * w), int(x1 * w)
+        da = cv2.resize(frames[a][:, xa:xb], None, fx=0.25, fy=0.25).astype(np.float32)
+        db = cv2.resize(frames[b][:, xa:xb], None, fx=0.25, fy=0.25).astype(np.float32)
+        d = np.abs(da - db).mean(2)
+        blocks = cv2.resize(d, (max(1, d.shape[1] // 8), max(1, d.shape[0] // 8)), interpolation=cv2.INTER_AREA)
+        return float(d.mean()), float(blocks.max())
+
+    state = {}  # (cut, region) -> [shown_src, next_change_k]
+    log = []
+    for k in range(n_out):
+        t = k / out_fps
+        ci = max(i for i in range(len(cut_t) - 1) if cut_t[i] <= t + 1e-6)
+        out = plates[ci].astype(np.float32)
+        for ri, r in enumerate(spec[ci]):
+            key = (ci, ri)
+            look = 2 if r["step"] == 2 else 3  # take each drawing from the middle of the frames it will be held for,
+            src_now = min(cuts[ci + 1] - 1, max(cuts[ci], int(round((t + (look - 1) / 2 / out_fps) * src_fps))))  # so
+            # a held mouth is never behind the voice
+            if key not in state:
+                state[key] = [src_now, k]
+            shown, due = state[key]
+            if k >= due:
+                motion, local = region_motion(shown, src_now, r["x0"], r["x1"])
+                if local >= hold_thr:
+                    shown = src_now  # a new drawing
+                step = r["step"]
+                if step == "adaptive":
+                    step = 2 if motion >= fast_thr else 3
+                state[key] = [shown, k + int(step)]
+                log.append((k, ri, shown, round(local, 2), step))
+            img, m = cel(shown, ci)
+            xa, xb = int(r["x0"] * w), int(r["x1"] * w)
+            mm = np.zeros((h, w, 1), np.float32)
+            mm[:, xa:xb] = m[:, xa:xb]
+            out = out * (1 - mm) + img.astype(np.float32) * mm
+        yield np.clip(out, 0, 255).astype(np.uint8), ci, log
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("inp")
@@ -113,6 +196,7 @@ def main():
     ap.add_argument("--boil", type=float, default=0.8)
     ap.add_argument("--fps", type=float, default=24.0)
     ap.add_argument("--step", type=int, default=2)
+    ap.add_argument("--layers", default=None, help="JSON: per cut, a list of regions {x0, x1, step: 2|3|adaptive}")
     a = ap.parse_args()
 
     cap = cv2.VideoCapture(a.inp)
@@ -139,6 +223,27 @@ def main():
 
     duration = len(frames) / src_fps
     n_out = int(round(duration * a.fps))
+    if a.layers:
+        import json
+        spec = json.loads(open(a.layers).read() if os.path.exists(a.layers) else a.layers)
+        tmp = a.out + ".video.mp4"
+        h, w = frames[0].shape[:2]
+        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
+                                "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
+                                "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+        log = []
+        for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng):
+            enc.stdin.write(img.tobytes())
+        enc.stdin.close()
+        enc.wait()
+        with open(a.out + ".timing.txt", "w") as f:
+            for row in log:
+                f.write("frame %d region %d drawing %d local-change %.2f step %s\n" % row)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", a.inp, "-map", "0:v", "-map", "1:a", "-c:v",
+                        "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", a.out], check=True)
+        os.remove(tmp)
+        print("wrote", a.out, file=sys.stderr)
+        return
     cut_times = [c / src_fps for c in cuts]
     tmp = a.out + ".video.mp4"
     h, w = frames[0].shape[:2]

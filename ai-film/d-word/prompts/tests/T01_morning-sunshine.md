@@ -106,3 +106,9 @@ The easy, slightly mean comfort of colleagues who have done this every morning f
   fills cleaned, linework inked again in the sheets' dark brown, a slight line boil between drawings. Checked here:
   96 held pairs out of 192 frames, no drawing held across a cut, colours and detail kept (2× crops of both faces and the
   desk beside the original). Output `out/tests/T01_magi2_take1_cel.mp4`.
+- **Cel pass, layered (free, 1 December).** The author: "Let's see how [Stan on threes] will look... research how hand
+  drawn or 2d animations are made to improve this". `tools/cel_look.py --layers tools/T01_layers.json`: one still
+  painted background per cut; Stan on threes (twos while he moves fast), Chaz on twos; holds dead still; line boil on
+  the characters only. Checked here: no seams or doubled outlines at four moments (2× crops); Stan's close-up holds
+  still until he speaks, then a new drawing every three frames while he talks. Output
+  `out/tests/T01_magi2_take1_cel_v2.mp4`; side by side with the original: `out/tests/T01_compare_side_by_side.mp4`.
