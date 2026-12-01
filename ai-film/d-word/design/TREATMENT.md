@@ -305,6 +305,20 @@ Animation and movement: Inside Job, Helluva Boss, BoJack Horseman, Archer, Smili
 Hotel Transylvania (movement only, not its 3D look). Recommended blend: Inside Job's character animation, Helluva Boss's
 expressiveness, Archer's visual maturity, BoJack Horseman's emotional restraint.
 
+**Animation reference libraries** (the author, 1 December: "dont forget this"; FrameThrower is connected to this
+session). StillsLab is for static frames; for movement, timing and character performance:
+
+| Platform | Best for |
+| --- | --- |
+| [FrameThrower Animation](https://framethrower.ai/animation-reference) | Searchable animated clips and frame-by-frame analysis |
+| [Animation Reference](https://animationreference.org/resources/character-acting-animation-reference) | Facial expressions, posing and character acting |
+| [Sakugabooru](https://www.sakugabooru.com/) | Hand-drawn animation techniques |
+| [Kisto 2D Animation](https://kisto.app/inspiration/2d-animation) | Professional 2D animation and independent shorts |
+| [StillsLab](https://stillslab.com/) | Composition, lighting and background references |
+
+The author's research could not verify dedicated StillsLab galleries for the seven animation titles above; they are
+general animation references, not confirmed StillsLab entries.
+
 | Character | Animation reference |
 | --- | --- |
 | Stan | BoJack Horseman + Archer |

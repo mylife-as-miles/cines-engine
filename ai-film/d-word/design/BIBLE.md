@@ -1,6 +1,6 @@
 # THE D-WORD: EMPLOYEE OF ETERNITY — the bible
 
-The author's treatment, screenplay and references: `design/TREATMENT.md`. The voices: `design/VOICE_BIBLE.md`. The takes:
+The author's treatment, screenplay and references: `design/TREATMENT.md` (including the animation reference libraries). Movement references found on FrameThrower: `design/REFERENCES_FRAMETHROWER.md`. The voices: `design/VOICE_BIBLE.md`. The takes:
 `design/TAKES.md`. Every image named here is in `refs/` (cleaned of sheet titles and captions; the sheets as sent are in
 `refs/sheets_as_sent/`).
 

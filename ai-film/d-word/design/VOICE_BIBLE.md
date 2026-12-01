@@ -1,31 +1,31 @@
 # THE D-WORD — voice bible
 
 Every voice is spoken in the take, from its Voice DNA, word for word as written. The Voice DNA goes into every prompt the
-character speaks in, unchanged. **Accent: provisional, plain American English** (the author's references are American
-shows: Archer, BoJack Horseman, Inside Job); the author decides.
+character speaks in, unchanged. **Accents: mixed, one per character** (the author, 1 December: "Mixed"; the choice of
+each is mine, for contrast: Stan's flat English deadpan stands apart from a mostly American office).
 
 ## Voice DNA
 
-**STAN.** Plain American English. A man who sounds about forty, with a low, dry, flat baritone; unhurried, deadpan,
+**STAN.** Flat, dry London English, unglamorous, the vowels of a man who stopped caring how he sounds. A man who sounds about forty, with a low, dry, flat baritone; unhurried, deadpan,
 every insult delivered at the same level as a weather report. He never raises his voice. When he forces a laugh it is a
 little too loud and a little too long, and audibly performed. Tired, not sad: the sadness is never in the voice.
 
-**CHAZ.** Plain American English. A young man in his twenties with a light, loose tenor and a slacker's drawl, a giggle
+**CHAZ.** Laid-back Southern California American. A young man in his twenties with a light, loose tenor and a slacker's drawl, a giggle
 always close; says "dude" and "brother" as punctuation. Fast when excited, lazy otherwise.
 
-**RON.** Plain American English. A huge man with a warm, booming bass and a big belly laugh that fills the room. Slow,
+**RON.** Warm Texan American, slow and drawling. A huge man with a warm, booming bass and a big belly laugh that fills the room. Slow,
 friendly, a little simple; everything he says sounds like good news.
 
-**KAREN.** Plain American English. A woman in her forties with a brisk, clipped alto; impatient, efficient, dry. She
+**KAREN.** Fast New York American. A woman in her forties with a brisk, clipped alto; impatient, efficient, dry. She
 talks while doing something else and never finishes a pause for anyone.
 
-**GARY.** Plain American English. A thin, nasal tenor with precise diction, every consonant pronounced; pedantic and
+**GARY.** Precise, plummy upper-class English (Received Pronunciation). A thin, nasal tenor with precise diction, every consonant pronounced; pedantic and
 quick to bristle, his voice climbing when offended.
 
-**PIPER.** Plain American English. A woman in her twenties with a bright, bubbly voice, fast, rising at the ends of
+**PIPER.** Bright Australian English. A woman in her twenties with a bright, bubbly voice, fast, rising at the ends of
 sentences, a little vocal fry; always mid-story.
 
-**ANNOUNCER.** A calm, cheerful, hollow corporate voice from the ceiling's PA speakers: small, slightly echoing down the
+**ANNOUNCER.** Smooth, neutral mid-Atlantic broadcast English. A calm, cheerful, hollow corporate voice from the ceiling's PA speakers: small, slightly echoing down the
 floor, perfectly polite about terrible news.
 
 ## Line book
