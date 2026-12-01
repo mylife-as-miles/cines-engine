@@ -217,7 +217,7 @@ def paint_background(bg, seed=3):
 
 # ---- the bright TV look (the author: "more vibrant and bright... like something Family Guy") ------------------------
 
-def tv_grade(img, sat=1.28, gamma=0.86, neutral=0.25):
+def tv_grade(img, sat=1.28, gamma=0.86, neutral=0.25, clarity=0.0):  # the author chose this ("now") over brighter ones
     """Bright, clean, saturated: lifts the mid-tones, strengthens colour, and takes a quarter of the overall mauve cast
     out so whites read white."""
     f = img.astype(np.float32)
@@ -227,7 +227,9 @@ def tv_grade(img, sat=1.28, gamma=0.86, neutral=0.25):
     hsv = cv2.cvtColor(f.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     hsv[:, :, 1] = np.clip(hsv[:, :, 1] * sat, 0, 255)
     hsv[:, :, 2] = 255.0 * (hsv[:, :, 2] / 255.0) ** gamma
-    return cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
+    out = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+    big = cv2.GaussianBlur(out, (0, 0), 12)  # a little local contrast, so shapes read crisp and clean
+    return np.clip(out + clarity * (out - big), 0, 255).astype(np.uint8)
 
 
 def clean_background(bg):

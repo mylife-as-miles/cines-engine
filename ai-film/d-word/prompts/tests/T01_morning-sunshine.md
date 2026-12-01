@@ -129,3 +129,10 @@ The easy, slightly mean comfort of colleagues who have done this every morning f
   0.0095/0.0271/0.0052, now 0.0063/0.0217/0.0026, steadier than the original. The start of the wide shot checked
   against the original: no ghosting or leftover patches. Output `out/tests/T01_magi2_take1_cel_v4.mp4`; side by side
   `out/tests/T01_compare_v4.mp4`.
+- **Bright TV look (free, 1 December).** The author: the screen, computer and keyboard still flickered, and the look was
+  dull and blurry, "not... like something Family Guy". Monitor, keyboard and trophy now stay in the still background
+  (taken whole from the cut's median), the monitor's screen redrawn in code as a crisp still layer, the background in
+  clean flat colour with crisp outlines, and a brighter, more saturated grade. Monitor-and-keyboard box flicker 0.0027
+  (still); whole-cut flicker 0.0062/0.0216/0.0026. Of four grades shown on stills (original, "now", brighter,
+  brightest) the author chose "now" (saturation ×1.28, mid-tones lifted, a quarter of the mauve cast taken out), which
+  is the one in `out/tests/T01_magi2_take1_cel_v5.mp4`; side by side `out/tests/T01_compare_v5.mp4`.

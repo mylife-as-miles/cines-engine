@@ -144,3 +144,10 @@ A busy, bright, funny workplace everyone seems to love, and one tired man in the
   (Higgsfield media: Stan 11f912cf…, Ron f6d58128…, Chaz 97db4186…, Piper 7f4a6b07…, Karen a6bc2f41…, Gary 83fb086f…,
   floor eb7abebb…, Stan's cubicle 3bfb3cab…, Karen's office 6ffe2f80…, clerks 56369617…). Quote 50 credits; balance
   before 995.34. (A first send of the same call was declined by the author; nothing was charged.)
+  Done: balance after 945.34 (50 charged). Saved as `out/intro/I00_magi2_take1.mp4` (1920×1080, 25 fps, 20.24 s).
+  **Checked here:** seven cuts at 2.64, 5.12, 8.88, 10.56, 12.32, 14.56 s, almost exactly as written; each character
+  doing their one thing (Ron's phone and thumbs up, Chaz laughing feet up, Stan chewing a pen, Karen stamping, Gary's
+  coffee grimace, Piper's selfie and wink, the floor with all six). Faults: in his own cut Stan's horns are cream, not
+  his sheet's dark horns, and he wears a lanyard; Gary is at a coffee counter rather than the cart; the floor layout is
+  almost still (median change 0.35 per frame). Whisper hears a voice in the first 4 s ("I just hope you enjoy it"), to
+  be kept under the song or cut.
