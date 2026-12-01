@@ -1,3 +1,5 @@
 {"base": "out/takes/K02_clean.mp4", "fps": 24, "segments": [
-  {"from": "out/takes/K02_capcut_clean.mp4", "at": 664, "src": 664, "frames": 57, "sound": "source", "base_tail": 0.6}
+  {"from": "out/takes/K02_magi_cut4_notail.mp4", "at": 219, "src": 0, "frames": 132, "src_fps": 25, "sound": "base"},
+  {"from": "out/takes/K02_magi_drawer.mp4", "at": 664, "src": 0, "frames": 57, "src_fps": 25,
+   "sound": "source", "sound_from": "out/takes/K02_capcut_clean.mp4", "sound_src": 664, "base_tail": 0.6}
 ]}

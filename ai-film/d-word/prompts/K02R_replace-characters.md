@@ -396,3 +396,18 @@ No words. No music.
 ## FINAL STATE
 A laugh that catches slightly: one more award on a pile nobody has ever counted.
 ```
+- **Run C result:** done, 15 charged (935.34 → 920.34 after both runs' first). `out/takes/K02_magi_cut4.mp4`, 1920×1080,
+  25 fps, 6.16 s. Checked here: take 1's staging and timing kept (Gary in at 0.8 s, the report down at 2.0–2.4, Stan's
+  eyes up at 2.8, initials 3.2–4.2, back to typing 4.8); every character on model (Chaz's hair, horns, hoodie and
+  headphones round his neck; Ron's own face, grey hair and goatee, fluffy tail; Gary's hair and glasses; Piper's long
+  hair). Left over: a thin orange devil's tail with a cream tip behind Chaz (take 1's Chaz had one; his sheet has none),
+  painted out here for free (`tools/paint_out_tail.py`, checked at 2–3.2× on frames 0–140: gone, hand and pen
+  untouched; a faint thin blur stays low down where it met Ron's tail). Stan's hands carry long black nails here, as in
+  take 1. Its own sound has a voice (Whisper: "He didn't even need to turn here, did he?"), so take 2's chatter stays
+  under it.
+- **Run D:** sent after the author's "Go: 10", job `e1156be3-c92d-47c1-9ee7-833e4be4258c`. Done, 10 charged; balance
+  910.34. `out/takes/K02_magi_drawer.mp4`, 25 fps, 4.24 s. Checked: the drawer packed with `P07` awards on their bases
+  with "EMPLOYEE OF ETERNITY" plaques (a few letters garbled), the new award bright gold among the dull old ones, the
+  hand's timing as take 1's (open 0–0.33 s, in 1.33–1.67, shut 2.0–2.17); Stan's long black nails again. Its sound reads
+  to Whisper as "Thank you for watching! Don't forget to like and subscribe!" (Whisper's usual invention on noise),
+  so take 1's drawer sound, timed to the same action, is kept.

@@ -220,3 +220,9 @@ Everyone laughing at the office's most miserable man, including him, almost; and
 - **Take 2's chatting cut (9.1–14.6 s):** the author: "This is wrong unlike the other that got the characters wrong".
   Run C of `K02R_replace-characters.md` (take 1's staging redrawn on model, 6 s, 15 credits) approved by the author;
   the call was held for approval in the app, nothing charged (935.34).
+- **Take 2 assembled (1 December):** take 2 with MAGI-2's redraw of take 1's chatting cut at 9.125–14.625 s (the stray
+  tail painted out, take 2's chatter under it) and MAGI-2's redraw of take 1's drawer at 27.67–30.0 s (take 1's drawer
+  sound, take 2's laughter dying away over 0.6 s). `tools/K02_splice.json` → `out/takes/K02_spliced.mp4` → cel pass →
+  `out/takes/K02_cel.mp4`, 721 frames, 30.04 s, twos checked. Whisper on the result: the five lines word for word, then
+  laughter. Spent on take 2: 25 credits (Runs C and D); balance 910.34. Still in take 2's own layout: the laughing cut
+  (25.3–27.7 s) at the same cubicle as the chatting cut, without Stan.

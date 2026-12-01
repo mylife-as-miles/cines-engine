@@ -8,9 +8,11 @@ SPEC.json: {"base": "take2.mp4", "fps": 24, "segments": [
     {"from": "take1.mp4", "at": 664, "src": 664, "frames": 57, "sound": "source"},   # sound from the inserted take
     {"from": "magi.mp4",  "at": 219, "src": 0,   "frames": 132, "sound": "base"}     # base take's sound kept
 ]}
-"at" is the first base frame replaced, "src" the first frame used from the source, "frames" how many. Sources are scaled
+"at" is the first base frame replaced, "src" the first frame used from the source, "frames" how many; "src_fps" when
+the source runs at another rate (frames picked by time). Sources are scaled
 to the base frame size. A segment's sound crossfades over 0.06 s at each end;
-"base_tail": seconds lets the base take's sound die away under the new cut instead (take 2's laughter into the drawer).
+"base_tail": seconds lets the base take's sound die away under the new cut instead (take 2's laughter into the drawer);
+"sound_from" and "sound_src" take the segment's sound from a third file (the redrawn drawer keeps take 1's drawer sound).
 
 Usage: splice_takes.py SPEC.json OUT.mp4
 """
@@ -60,13 +62,15 @@ def main():
     for i, seg in enumerate(spec["segments"]):
         src = read_frames(seg["from"], (w, h))
         n = seg["frames"]
-        assert seg["src"] + n <= len(src), f"segment {i}: source has {len(src)} frames"
+        assert seg["src"] + (n - 1) / fps * seg.get("src_fps", fps) < len(src), f"segment {i}: source too short"
         assert seg["at"] + n <= len(base), f"segment {i}: base has {len(base)} frames"
-        base[seg["at"]:seg["at"] + n] = src[seg["src"]:seg["src"] + n]
+        sfps = seg.get("src_fps", fps)  # a generated cut at another rate (MAGI-2: 25 fps): each base frame takes the
+        picks = [min(len(src) - 1, seg["src"] + int(round(k / fps * sfps))) for k in range(n)]  # source frame at its time
+        base[seg["at"]:seg["at"] + n] = [src[j] for j in picks]
         if seg.get("sound", "base") == "source":
-            s_snd = read_sound(seg["from"], tmp, f"seg{i}")
+            s_snd = read_sound(seg.get("sound_from", seg["from"]), tmp, f"seg{i}")
             a0, a1 = int(seg["at"] / fps * SR), min(len(sound), int((seg["at"] + n) / fps * SR))
-            b0 = int(seg["src"] / fps * SR)
+            b0 = int(seg.get("sound_src", seg["src"]) / fps * SR)  # sound_src in base frames when sound_from is set
             piece = s_snd[b0:b0 + (a1 - a0)]
             if len(piece) < a1 - a0:
                 piece = np.concatenate([piece, np.zeros((a1 - a0 - len(piece), 2), np.float32)])
