@@ -39,6 +39,8 @@ BEAT = dict(
     coat_black=61.46,          # take 2 frame 706 (edit/JOINS.md)
    
     hand=67.75,                # Daniel's bare hand: take 3 about 6.5 s (take 3 enters at frame 7, film 61.54)
+    call_end=76.75,            # Daniel's call ends
+    warning=78.5,              # the loudspeaker warning begins
     corner=82.71,              # the cut at the corner: take 3 ends on frame 514 inside the wall's dark (the author: cut where he walks into the wall)
     # ---- takes 4 to 6: PLANNED, not measured. Every event and line below hangs off these keys; re-time them here. ----
     t4=82.75,                  # take 4's first frame: the snowy street, on the phone (take 4 runs about 30 s)
@@ -74,7 +76,7 @@ B = BEAT
 # Spoken and sung lines, for the checks and the ducking (start, end, who).
 VOICES = [
     (2.0, 10.6, 'TV bulletin'), (32.0, 38.0, 'press shouts'), (40.0, 42.0, 'the question'),
-    (51.8, 59.2, 'the Mother'), (70.75, 76.75, 'Daniel, phone'), (78.5, 82.7, 'loudspeaker warning'),
+    (51.8, 59.2, 'the Mother'), (70.75, B['call_end'], 'Daniel, phone'), (B['warning'], 82.7, 'loudspeaker warning'),
 ]
 for key, dur, who in [('anna_street', 4.2, 'Anna, from the phone (take 4 opening)'), ('twelve_days', 1.2, '"All twelve days?"'),
                       ('on_three', 1.6, '"She\'s on three. Listen."'), ('phone_song', 6.0, 'CHILD sings, phone'),
@@ -133,19 +135,33 @@ ev(26.0, B['white'] - 26.0, 'bowed_metal', 'A5', 0.20, 4.5, 0.05, -18, 0.40, 0.5
 # The lament bass IS the partridge cell, one note every 8.6 s: G A F E. It stops on mi; do never comes. The low E1
 # leaves before Daniel speaks: E1 under the sub's F#1 beat five times a second, a propeller's throb (earshot heard "an
 # airplane overhead"); the bass takes the same mi an octave up, E2, a bowed string you can hear as one.
-for t, d, note, rel in [(38.0, 10.0, 'G1', 3.0), (46.8, 9.6, 'A1', 3.0), (55.2, 9.6, 'F1', 3.0), (63.6, 5.4, 'E1', 3.0)]:
-    ev(t, d, 'contrabass', note, 0.30, 3.0, rel, -4, -0.10, 0.5)
-ev(67.4, B['corner'] - 67.4, 'contrabass', 'E2', 0.30, 3.5, 0.15, -6, -0.15, 0.4)
+# Bowed, not faded: 1.2 s attacks and the recorded bow lift (1.0 s), a dry-ish send (0.3), so each change is a bow
+# stroke you can place, not a wash (earshot heard the old 3 s fades and 0.5 sends as "ambient synth pad").
+for t, d, note in [(38.0, 8.3, 'G1'), (46.8, 8.0, 'A1'), (55.2, 8.0, 'F1'), (63.6, 3.4, 'E1')]:
+    ev(t, d, 'contrabass', note, 0.30, 1.2, 1.0, -4, -0.10, 0.3)
+# Under Daniel's call the mi is BOWED, in two strokes with a bow change between (a held, fading drone under the sub
+# read as "an airplane overhead"); the second stroke is softer, the bow nearly stopped.
+ev(67.4, 4.8, 'contrabass', 'E2', 0.30, 1.2, 0.8, -6, -0.15, 0.3)
+ev(72.9, B['corner'] - 72.9, 'contrabass', 'E2', 0.24, 0.7, 0.15, -8, -0.15, 0.3)
+# in the breath between his call and the loudspeaker, the bottom of a piano: F#1 and G1 together (RINGS, the semitone,
+# at the floor of the instrument), una corda, struck once and damped before the warning speaks
+for note in ['F#1', 'G1']:
+    ev(B['call_end'] + 0.2, B['warning'] - B['call_end'] - 0.75, 'piano', note, 0.16, 0.005, 0.35, -13, -0.05, 0.3)
 # the organ under the basses: a church organ's pedal, registered 16' + 8' + a soft 4' (the renderer adds the 16' an
 # octave under each note), that SPEAKS at each change like an organist moving his foot (attack 0.25 s, lifted 0.9 s,
 # less church). The old 4 s swells under a 0.8 send read as a synth pad; an organ never swells.
-for t, d, note in [(38.5, 8.6, 'G'), (47.3, 8.2, 'A'), (55.7, 8.2, 'F'), (64.1, 5.6, 'E')]:
-    ev(t, d, 'organ', note + '2', 0.30, 0.25, 0.9, -17, -0.05, 0.5, dry=0.55)     # 8' (and the 16' under it)
-    ev(t, d, 'organ', note + '3', 0.22, 0.25, 0.9, -28, 0.10, 0.5, dry=0.5)       # 4'
+# Second pass (earshot still heard a pad): the organ now SPEAKS an octave over the bass (8' on G3, its 16' on G2), not
+# at the unison where it fused with the double bass into a beating drone; pipe speech 0.1 s, the key lifted 0.3 s, and
+# the organist's foot leaves a breath of 0.6 s before each new note. Less church (send 0.3, dry 0.8).
+org = [(38.5, 'G'), (47.3, 'A'), (55.7, 'F'), (64.1, 'E')]
+for k, (t, note) in enumerate(org):
+    d = (org[k + 1][0] if k + 1 < len(org) else 69.9) - t - 0.9
+    ev(t, d, 'organ', note + '3', 0.30, 0.10, 0.3, -18, -0.05, 0.3, dry=0.8)     # 8' (and the 16' under it)
+    ev(t + 0.02, d, 'organ', note + '4', 0.20, 0.10, 0.3, -31, 0.10, 0.3, dry=0.8)  # a soft 4': the pipe's edge
 # the cello above in contrary motion: the cell INVERTED (E D F# G). F#3 over F1 under "Mine was the second". Full-bow
 # samples, darkened: the soft-bow ones swell 12 dB by themselves in their first 2 s (earshot heard an "orchestral stab").
 for t, d, note in [(40.5, 9.5, 'E3'), (48.5, 9.0, 'D3'), (56.5, 8.5, 'F#3'), (63.5, 10.5, 'G3')]:
-    ev(t, d, 'cello', note, 0.62, 3.0, 3.5, -19, -0.25, 0.45, lp_hz=2400)
+    ev(t, d, 'cello', note, 0.62, 1.5, 1.1, -19, -0.25, 0.3, lp_hz=2400)
 # along the rope: a child's voice, half speed, from nowhere; gone before Daniel speaks
 bed('child_ghost_partridge', 61.5, 70.6, -26, 3.5, 3.0, reverse=False, rate=0.5)
 # Daniel's bare hand, his hammered band: RINGS the right way up, fi to sol
@@ -155,7 +171,7 @@ ev(B['hand'] + 1.6, 2.5, 'piano', 'G4', 0.18, 0.005, 2.5, -10, 0.15, 0.6)
 # a high bowed F#6 (fi, the film's dissonance) creep in while he smiles into the phone; the corner cuts all three dead
 APPROVED_OVER_LINES = {('child_smear_partridge', round(B['hand'] + 1.25, 3))}
 bed('child_smear_partridge', B['hand'] + 1.25, B['corner'], -28, 5.0, 0.03)
-bed('sub', 70.5, B['corner'], -25, 6.0, 0.03, note='F#1')
+bed('sub', 70.5, B['corner'], -27, 4.0, 0.03, note='F#1')
 ev(72.5, B['corner'] - 72.5, 'bowed_metal', 'F#6', 0.25, 5.0, 0.03, -24, 0.30, 0.6)
 
 # ======================================================================================================================
@@ -170,19 +186,25 @@ bed('sub', B['t4'] + 1.0, B['twelve_days'] - 0.6, -29, 4.5, 4.0, note='C#1')
 # as its top line, G A F E, stopping on mi. Organ speech (0.3 s), far: almost all church, no dry sound.
 g0, g1 = end('anna_street') + 0.15, B['twelve_days'] - 0.15
 for note, pan in [('G2', 0.40), ('D3', 0.30), ('B3', 0.45)]:
-    ev(g0, g1 - g0 - 0.9, 'organ', note, 0.25, 0.3, 0.9, -19, pan, 1.0, dry=0.12)
+    ev(g0, g1 - g0 - 0.9, 'organ', note, 0.25, 0.1, 0.4, -19, pan, 0.75, dry=0.22)
 step = (g1 - 0.8 - 1.0 - (g0 + 0.3)) / 3
 for k, note in enumerate(['G4', 'A4', 'F4', 'E4']):
-    ev(g0 + 0.3 + k * step, step - 0.12 if k < 3 else 1.0, 'organ', note, 0.22, 0.15, 0.8, -21, 0.35, 1.0, dry=0.1)
+    ev(g0 + 0.3 + k * step, step - 0.25 if k < 3 else 1.0, 'organ', note, 0.22, 0.08, 0.4, -21, 0.35, 0.75, dry=0.2)
 # her phrase as breath only, far off, under the church: the partridge she is about to sing
 bed('child_whisper_partridge', g0 + 0.4, g1 - 0.2, -33, 1.5, 1.2, reverb_send=0.8, dry=0.4, hp_hz=300)
+# a second felt swell, C#1 again, from "She's on three" through her phone song to the gate: under her C major a
+# tritone nobody hears and everybody feels; it hands over to the gate's F#1
+bed('sub', B['on_three'], B['gate'] + 2.0, -31, 3.5, 3.5, note='C#1')
+# in the two short breaths after "All twelve days?" and after "She's on three. Listen.", a bowed F#6 so high and far
+# it is more the cold than a note (Get Out's suburb: the quiet is wrong before anything happens)
+ev(end('twelve_days') + 0.05, B['on_three'] - end('twelve_days') - 0.45, 'bowed_metal', 'F#6', 0.16, 0.25, 0.3, -27, 0.45, 0.8)
 # the gate, between "I can hear her." and her singing at the window: a bowed cymbal breathes once, far
 bed('bowed_metal', end('hear_her') + 0.05, B['window_song'] - 0.05, -26, 0.9, 0.8, reverb_send=0.7, dry=0.6)
 
 # ======================================================================================================================
 # 4  RECOGNITION  the gate, the box, the card, the chink, his face
 # ======================================================================================================================
-bed('sub', B['gate'], B['soft_sound'] - 0.2, -16, 10.0, 0.3, note='F#1')   # felt more than heard; fi under her C major
+bed('sub', B['gate'], B['soft_sound'] - 0.2, -21, 10.0, 0.3, note='F#1')   # -21, not -16: louder read as trailer   # felt more than heard; fi under her C major
 # the V: a needle far above her voice, in the breath between "Who?" and "...just a V."
 ev(end('who') + 0.05, B['just_v'] - end('who') - 1.05, 'bowed_metal', 'F#6', 0.20, 1.0, 0.9, -21, -0.35, 0.35)
 # THE HINGE: she ends the fourth day, the box chinks, and the box plays her turn back, winding down, close and dry;

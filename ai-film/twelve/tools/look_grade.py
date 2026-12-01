@@ -3,6 +3,7 @@
 
     python tools/look_grade.py <in.mp4> <out.mp4> [--push t0,t1,scale,cx,cy] [--hold_until t2,cx2,cy2]
                                [--from S --to S] [--strength 1.0] [--preset corridor|press|street|house]
+                               [--festive K]
 
 The look (design/BIBLE.md, "The look", point 5): muted and desaturated, colour only where a real lamp puts it; night
 nearly black and read by its lights; one source at a time. Per frame:
@@ -47,6 +48,14 @@ Presets (measured on frames of takes 1-3, numbers are after the preset; compare 
             neutral shadows (b* -1), black floor 2.
   house     the gate, garden and lit house: as street but the window keeps more of its level and warmth (welcoming
             against the cold garden; never rolled off before 0.76) while the garden goes as dark as the street.
+--festive K (default 0 = off, every existing call unchanged). The author, 1 Dec: "Use Prisoners as your base grade,
+  but preserve slightly more saturation in the Christmas reds and golden lights." After the preset grade, in Lab:
+  pixels that were Christmas red in the take (hue 35 deg +-25, chroma over 28, not dark: L over 18, so dark coats and
+  skin are left alone) and golden lights (hue 76 deg +-22, chroma over 22, bright: L over 45, so lit faces barely
+  count) keep K more chroma (chroma x (1 + K)); reds are held to their own hue (the preset's gold push must not turn
+  a red box orange) and golds are held between 62 and 82 deg (never yellow-green). Plus, for the Eterna-RDI 4511
+  film-out of Prisoners: a soft print shoulder (nothing clips: white tops out at code 251) and fine, mid-weighted
+  monochrome grain (about 1.3 codes; it also dithers the dark gradients against banding). The final grade is K 0.30.
 """
 import subprocess, sys, tempfile
 import cv2
@@ -57,9 +66,9 @@ def opt(name, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
 
-def grade(bgr, k=1.0, preset=None):
+def grade(bgr, k=1.0, preset=None, festive=0.0, seed=0):
     if preset:
-        return grade_preset(bgr, PRESETS[preset], k)
+        return grade_preset(bgr, PRESETS[preset], k, festive, seed)
     x = bgr.astype(np.float32) / 255.0
     y = (0.0722 * x[..., 0] + 0.7152 * x[..., 1] + 0.2126 * x[..., 2])[..., None]
     warm = np.clip((x[..., 2] - x[..., 0]) * 4, 0, 1)[..., None]
@@ -108,11 +117,49 @@ PRESETS = {
 }
 
 
-def grade_preset(bgr, P, k=1.0):
+_VIG = {}
+
+
+def festive_weight(L, a, b):
+    """0..1: how much a pixel of the ungraded take is a Christmas red or a golden light (see the docstring)."""
+    C = np.sqrt(a * a + b * b)
+    h = np.degrees(np.arctan2(b, a))
+    red = np.clip((25 - np.abs(h - 35)) / 12, 0, 1) * np.clip((C - 28) / 18, 0, 1) * np.clip((L - 18) / 14, 0, 1)
+    gold = np.clip((22 - np.abs(h - 76)) / 10, 0, 1) * np.clip((C - 22) / 18, 0, 1) * np.clip((L - 45) / 20, 0, 1)
+    return red, gold, h
+
+
+def festive_pass(x, red, gold, h0, K, seed):
+    lab = cv2.cvtColor(x, cv2.COLOR_BGR2LAB)
+    L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
+    C = np.sqrt(a * a + b * b)
+    h = np.degrees(np.arctan2(b, a))
+    m = np.maximum(red, gold)
+    C2 = C * (1 + K * m)
+    hr = h + red * (h0 - h)                                  # reds back to their own hue (no orange drift)
+    hg = np.clip(h, 62, 82)                                   # golds kept gold, never yellow-green
+    h2 = np.where(red >= gold, hr, h + gold * (hg - h))
+    r = np.radians(h2)
+    x = cv2.cvtColor(np.dstack([L, C2 * np.cos(r), C2 * np.sin(r)]).astype(np.float32), cv2.COLOR_LAB2BGR)
+    # Eterna-RDI print shoulder: from 0.90 roll smoothly to 0.985 (code 251), no channel clips
+    sh = 0.90 + (1 - np.exp(-(x - 0.90) / 0.085)) * 0.085
+    x = np.where(x > 0.90, sh, x)
+    # fine monochrome grain, strongest in the mids, gentle in deep black and near white
+    y = 0.0722 * x[..., 0] + 0.7152 * x[..., 1] + 0.2126 * x[..., 2]
+    amp = (0.6 + 0.9 * np.clip(np.sin(np.clip(y, 0, 1) * np.pi) * 1.4, 0, 1)) / 255.0
+    g = np.random.default_rng(seed).standard_normal(y.shape, dtype=np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 0.6) * 1.55
+    amp = amp.astype(np.float32)
+    return x + (amp * g)[..., None]
+
+
+def grade_preset(bgr, P, k=1.0, festive=0.0, seed=0):
     x = bgr.astype(np.float32) / 255.0
     H, W = x.shape[:2]
     lab = cv2.cvtColor(x, cv2.COLOR_BGR2LAB)
     L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
+    if festive:
+        f_red, f_gold, f_h = festive_weight(L, a, b)
     t0 = 0.0722 * x[..., 0] + 0.7152 * x[..., 1] + 0.2126 * x[..., 2]
     warm = np.clip((b - 4) / 16, 0, 1) * np.clip((x[..., 2] - x[..., 0]) * 5, 0, 1)
     cold = np.clip(-b / 12, 0, 1)
@@ -144,9 +191,12 @@ def grade_preset(bgr, P, k=1.0):
         y = 0.0722 * x[..., 0] + 0.7152 * x[..., 1] + 0.2126 * x[..., 2]
         w = k * np.clip(1 - y / 0.15, 0, 1) * P['sh_b'] / 255.0 * 2.0
         x[..., 2] += w; x[..., 0] -= w
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    rad = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
-    x *= (1 - k * P['vig'] * np.clip(rad - 0.55, 0, 1) ** 1.5)[..., None]
+    if (H, W) not in _VIG:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        _VIG[(H, W)] = np.clip(np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) - 0.55, 0, 1) ** 1.5
+    x *= (1 - k * P['vig'] * _VIG[(H, W)])[..., None]
+    if festive:
+        x = festive_pass(np.clip(x, 0, 1).astype(np.float32), f_red, f_gold, f_h, festive, seed)
     fl = k * P['floor'] / 255.0
     x = fl + np.clip(x, 0, 1) * (1 - fl)
     return np.clip(x * 255 + 0.5, 0, 255).astype(np.uint8)
@@ -165,8 +215,16 @@ def main():
     push = [float(v) for v in opt('--push').split(',')] if opt('--push') else None
     hold = [float(v) for v in opt('--hold_until').split(',')] if opt('--hold_until') else None
     t_from, t_to = float(opt('--from', 0)), float(opt('--to', 1e9))
+    festive = float(opt('--festive', 0.0))
     cap = cv2.VideoCapture(src); fps = cap.get(cv2.CAP_PROP_FPS)
+    W0, H0 = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    # frames go straight to the encoder as raw BGR (same pixels as the old PNG route, much faster on 2206-wide takes);
+    # the sound is muxed afterwards from the take, cut to the graded range
     with tempfile.TemporaryDirectory() as td:
+        vid = '%s/v.mp4' % td
+        enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W0, H0),
+                                '-framerate', '%g' % fps, '-i', '-', '-c:v', 'libx264', '-crf', '14', '-preset', 'slow',
+                                '-pix_fmt', 'yuv420p', vid], stdin=subprocess.PIPE)
         i = n = 0
         while True:
             ok, f = cap.read()
@@ -187,13 +245,14 @@ def main():
                 x0 = min(max(ccx * W - w / 2, 0), W - w); y0 = min(max(ccy * H - h / 2, 0), H - h)
                 M = np.array([[s, 0, -x0 * s], [0, s, -y0 * s]], np.float32)
                 f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
-            f = grade(f, k, preset)
-            cv2.imwrite('%s/f_%05d.png' % (td, n), f); n += 1
-        cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', '%g' % fps, '-i', '%s/f_%%05d.png' % td]
-        cmd += ['-ss', '%.4f' % t_from, '-t', '%.4f' % (n / fps), '-i', src, '-map', '0:v', '-map', '1:a?', '-c:a', 'aac', '-b:a', '256k']
-        cmd += ['-c:v', 'libx264', '-crf', '14', '-preset', 'slow', '-pix_fmt', 'yuv420p', dst]
+            f = grade(f, k, preset, festive, seed=i)
+            enc.stdin.write(np.ascontiguousarray(f).tobytes()); n += 1
+        enc.stdin.close()
+        if enc.wait(): sys.exit('encoder failed')
+        cmd = ['ffmpeg', '-v', 'error', '-y', '-i', vid]
+        cmd += ['-ss', '%.4f' % t_from, '-t', '%.4f' % (n / fps), '-i', src, '-map', '0:v', '-map', '1:a?', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', dst]
         subprocess.run(cmd, check=True)
-    print('wrote %s: %d frames from %.2f s, grade %.2f (%s), push %s' % (dst, n, t_from, k, preset or 'default', push))
+    print('wrote %s: %d frames from %.2f s, grade %.2f (%s), festive %.2f, push %s' % (dst, n, t_from, k, preset or 'default', festive, push))
 
 
 if __name__ == '__main__':
