@@ -165,3 +165,10 @@ A busy, bright, funny workplace everyone seems to love, and one tired man in the
      the title and the credits, its chord at 27.9 s, faded out at 30 s. The model's office sound under it at −16 dB,
      muted under Ron's cut where the model put a stray voice. Whisper hears both verses whole and no other voice.
      −15.3 LUFS, peak −1.5 dBFS. Output `out/intro/D-WORD_intro_v1.mp4`, 30.0 s.
+- **Strict twos, and flat shading tried (free, 1 December).** The author: keep 24 fps and hold each image for two frames
+  (12 a second, dialogue in sync), and for the flat illustrated look paint each shape as one solid colour with one
+  hard-edged shadow, then use such a finished frame as the image-to-video reference. Strict twos: `--twos` holds every
+  image exactly two frames (checked: no second frame of a pair differs, in every cut). Flat shading done afterwards
+  (`tools/toon_shade.py`) was tried on all six character cuts and on T01, and dropped: at 2× it broke faces into patchy
+  islands, turned eye whites blue, shifted hair colour and posterised the wall round Ron's tail. Recommendation: put the
+  flat shading into the reference frame the model is given, as the author's note says.
