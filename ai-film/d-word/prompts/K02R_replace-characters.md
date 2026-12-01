@@ -493,3 +493,76 @@ Everyone laughing at the office's most miserable man, including him, almost.
   hair, headphones on his head, the single-X hoodie and a tail; Ron with the animal muzzle and brown hair; Gary
   goat-faced; Piper with short hair (her clothes came right). Same route and the same kind of prompt as Run C, which
   held: the video reference can win over the sheets. Not laid in; take 2's own laugh stays until the author decides.
+
+## Run F · the laugh animated from an on-model first drawing (1 December)
+
+The author, after Run E failed: "From the good redraw: 10". First drawing, made here for free
+(`out/frames/K02_laugh_first_frame.png`, media cc8e4aa1…): the last drawing of Run C (the team on model round Stan's
+desk, the stray tail painted out), with `P07`'s trophy cut from Run E's drawing and set on the desk on Gary's report,
+a flat cel shadow under its base. MAGI-2 in first-frame mode (`start_image`; no reference images allowed with it, so
+the faces come from that drawing alone). Settings: 4 s · 16:9 · 1080p · sound on · one take. **Quote 10 credits**;
+balance 900.34. Afterwards, free: the first 2.33 s into take 2 at 25.33–27.67 s under take 2's laughter, then the cel
+pass. Untried: first-frame mode with this cast.
+
+```text
+# AUTEUR VIDEO PROMPT
+## THE D-WORD — TAKE 2, CUT 8 · EVERYONE LAUGHS
+References: first frame — the cut's opening drawing (the picture to start from, exactly)
+First-frame mode · 4 s · 1 cut · 16:9 · 2D cel animation
+
+## SCENE INTENT
+Stan has just given Chaz the finger. The whole team round his desk bursts out laughing, and Stan keeps typing, very nearly smiling. The audience laughs with them at the office's most miserable man, who is almost in on it.
+
+## GLOBAL LOCKS
+Style — exactly the first frame's 2D cel style: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, painted backgrounds in warm mauves, browns and reds. 2D cel animation only: not 3D, not CG, not photoreal, not anime.
+Character model — every character stays exactly as drawn in the first frame, in every drawing: STAN at the left in his dark chair (olive-green skin, messy brown hair, dark curved horns, pointed ears, white shirt, dark-red tie); CHAZ behind him (pale pink skin, reddish-brown hair, short cream horns, blue headphones round his neck, black hoodie with the X-eyed dripping smile, tattooed forearm); RON in the middle (orange skin, a man's face with grey hair and a grey goatee, cream ram horns, navy polo); GARY at the right (grey-beige skin, brown hair, black horns tipped teal, round glasses, argyle vest, lanyard); PIPER behind Gary (long wavy peach-pink hair, cream-to-violet horns, white jacket, pink leggings). No one changes face, hair, horns, colours or clothes; no one is added; no tails appear.
+Costume override — none.
+Background continuity — exactly the first frame's: the glass partition, the floor's red glow beyond, the plant at the right, the desk across the bottom.
+Props and their state — on the desk, exactly as in the first frame: the keyboard, the initialled report, the gold horned-skull award on its dark base with its plaque, the skull. Nothing on the desk moves.
+
+## COLOUR KEY
+Exactly the first frame's colours: warm mauves and brick reds, the cream ceiling tone, the red-orange glow behind the glass; Stan's olive green, Chaz's pink and black, Ron's orange and navy, Gary's plum argyle, Piper's peach, the award's gold.
+Influences, each with its purpose — Hotel Transylvania (movement only): Ron's big warm laugh with his whole body; Helluva Boss: Chaz's and Piper's loose, bouncy laughs; BoJack Horseman and Archer: Stan's minimal, dry near-smile; Inside Job: Gary's fussy deadpan. Grammar, never imitation.
+Layout and timing — the first frame's layout held exactly: no camera moves, no zoom. Animation on twos; when Chaz and Ron laugh their whole bodies join in; Stan moves least of anyone.
+
+## VOICE DNA (immutable)
+No one speaks; only laughter. STAN does not laugh aloud. CHAZ: a young man's light, loose tenor, a giggle always close.
+
+## AUDIO DESIGN
+The team's laughter, big and warm, Ron's deepest; Stan's keys clacking under it; the office hum. No music.
+
+## OPENING LAYOUT
+The first frame exactly.
+
+## CUT-BY-CUT BREAKDOWN
+### CUT 1 — everyone laughs
+[TIME] 0.0–4.0 s
+[LAYOUT] the first frame's layout, held.
+[STAGING] everyone stays where they are.
+[ACTING] at once (by 0.3 s) Chaz throws his head back laughing, fangs showing, shoulders shaking; Ron uncrosses his arms and booms with laughter, his whole big body bouncing; Piper laughs with her hand to her mouth; Gary stays deadpan, a tiny disapproving tilt; Stan keeps typing, eyes half-closed, the corner of his mouth curling into the barest smile (1.0–1.6 s), then flat again. Hold the laughter to the end.
+[DIALOGUE] (no words: laughter only)
+[SFX] laughter, keys.
+[STATE OUT] the team laughing, Stan typing, the award on the desk.
+
+## PERFORMANCE ARC
+Stan: deadpan → almost a smile → deadpan. The team: whole-body laughter at him, warm, not cruel.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The award begins as a joke on his desk; the next cut files it in the drawer with all the others.
+
+## ANIMATION LOCKS
+Every character on model as the first frame in every drawing. Hands with four fingers and a thumb. Horns, ears and hair keep their drawn shapes. No morphing between drawings, no motion blur.
+
+## AUDIO LOCKS
+No spoken words. No music.
+
+## CONTINUITY LOCKS
+[POSITIVE] every character, the award and the desk exactly as the first frame
+[NEGATIVE] 3D, CG or photoreal rendering · a camera move or zoom · a face, hair or costume that changes · headphones on Chaz's head · an animal muzzle on Ron · a tail on anyone but Ron · a new character · any new writing · music
+
+## GENERATION PRIORITY ORDER
+1. Every character exactly as the first frame  2. The laugh at once and with whole bodies  3. Stan's near-smile  4. The 2D cel style unchanged
+
+## FINAL STATE
+Everyone laughing at the office's most miserable man, including him, almost.
+```
