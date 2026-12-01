@@ -101,3 +101,8 @@ The easy, slightly mean comfort of colleagues who have done this every morning f
   monitor, pinboard, lava window). Differences from the prompt: cut 1 is a high three-quarter layout with Stan's back
   to us, not square-on; Stan shows a fang on "Plenty", which his sheet doesn't have. The accents are for the author to
   judge by ear.
+- **Cel pass (free, 1 December).** The author: "make T01 more hand drawing like cel... remove some frames etc and draw
+  on it". `tools/cel_look.py`: re-timed to 24 fps on twos (a new drawing every second frame, restarting at each cut),
+  fills cleaned, linework inked again in the sheets' dark brown, a slight line boil between drawings. Checked here:
+  96 held pairs out of 192 frames, no drawing held across a cut, colours and detail kept (2× crops of both faces and the
+  desk beside the original). Output `out/tests/T01_magi2_take1_cel.mp4`.

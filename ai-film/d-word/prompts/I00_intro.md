@@ -19,9 +19,9 @@ sung 0–12.2 s, a hit at 12.2 s):
 | 14.6–20.0 | the music runs on | the whole floor at work, held |
 | 20.0–24.0 | | the author's title art (THE D-WORD · Employee of Eternity), laid in |
 | 24.0–27.0 | | "Created by Osita Miles" |
-| 27.0–30.0 | | "Written and Storyboarded by Osita Miles" |
+| 27.0–30.0 | | "Written and Directed by Osita Miles" |
 
-Cards as in the teaser (its wording); "Welcome to Level 9-B" from the teaser is left out unless the author wants it.
+Cards as in the teaser, with the author's change ("Storyboarded change that to directed"); "Welcome to Level 9-B" from the teaser is left out unless the author wants it.
 The song's sung part covers the cuts; its last section is lengthened on the beat to carry the cards to 30 s, in the edit.
 The only looks out at the viewer in the film are here (Ron's thumbs up, Piper's wink), because the teaser's title
 sequence has them; everywhere else nobody looks out.
