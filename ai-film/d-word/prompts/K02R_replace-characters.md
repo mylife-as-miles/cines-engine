@@ -322,3 +322,77 @@ No spoken words. No music.
 ## FINAL STATE
 The office's real faces at last, chatting around a man who only looks up for paperwork.
 ```
+- Run C sent 1 December after the author's "Send it now": job `e9d46fdf-12df-419c-b857-0c7afcca2c65`, quote 15,
+  balance before 935.34.
+
+## Run D · take 1's drawer, redrawn with the sheet's trophy and the drawer full (1 December)
+
+The author: "I prefer the drawer... Of the first", then, asked about its gold cup and the books inside: "Redraw, drawer
+full: 10". Reference: take 1's drawer cut, frames 664–720 (2.375 s), its last drawing held to make 4.0 s
+(`out/takes/K02_take1_drawer_ref4s.mp4`, media a4d64d42…). Image references: `P07` (the trophy, and the drawer full of
+them), `C01` (Stan's hand and cuff). Settings: MAGI-2 · 16:9 · 1080p · 4 s (the first 2.375 s are used) · sound on ·
+one take. **Quote 10 credits.** Afterwards, free: laid into take 2 at 27.67–30.0 s in place of take 1's drawer.
+
+```text
+# AUTEUR VIDEO PROMPT
+## THE D-WORD — TAKE 2, THE LAST CUT · INTO THE DRAWER
+References: @Video 1 — the cut to redraw (layout, the hand's action, timing) · @Image 1 — prop sheet: THE TROPHY (and the drawer full of them) · @Image 2 — model sheet: STAN (his hand and cuff)
+Video-reference mode · 4 s · 1 cut · 16:9 · 2D cel animation
+
+## SCENE INTENT
+The same cut as @Video 1, drawing for drawing: Stan's hand slides his desk drawer open, drops this year's Employee of Eternity award in, and shuts it. Only the trophy and what is in the drawer change: the drawer is already full of identical awards. The audience laughs at a man who has won so often he files the prize with the others without looking.
+
+## GLOBAL LOCKS
+Style — 2D cel animation exactly in the style of @Video 1: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, warm painted browns and the orange lamp glow on the desk top. 2D cel animation only: not 3D, not CG, not photoreal.
+Keep from @Video 1, unchanged — the layout (the desk's front and its drawers filling the frame, the desk top across the top edge with the lamp's base and red button), the hand's path and every movement's timing: the drawer pulled open, the award put in, the drawer pushed shut.
+Change from @Video 1 — the award and the drawer's contents only.
+Character model — STAN's hand as @Image 2: olive-green skin, four fingers and a thumb, short plain nails, the white shirt cuff rolled at the forearm.
+Props and their state — THE TROPHY as @Image 1: a gold horned bull skull on a dark wooden base with a small gold plaque; not a cup, no handles. THE DRAWER as @Image 1's open drawer: packed with identical gold horned-skull awards on dark bases, lying every which way, a heap of them; no books.
+Background continuity — exactly @Video 1's desk: dark reddish-brown wood, two drawers, the metal handles.
+
+## COLOUR KEY
+Exactly @Video 1's palette: warm reddish browns, the orange lamp glow on the desk top, the gold of the awards catching it. The heap of gold in the dark drawer is the brightest thing in the frame.
+Influences, each with its purpose — Family Guy and The Office (UK): the deadpan button, cut away right after the joke; BoJack Horseman: the sadness under it, never played. Grammar, never imitation.
+Layout and timing — @Video 1's layout held exactly; the painted background still; animation on twos. No camera moves, no depth of field, no lens effects.
+
+## VOICE DNA (immutable)
+No one speaks. (STAN, were he to: flat, dry London English, a low, dry, flat baritone.)
+
+## AUDIO DESIGN
+The drawer sliding out on worn runners; the award landing on the others with a hollow metal clunk and a rattle of the pile; the drawer shoved shut. The colleagues' laughter fading away behind. No music.
+
+## OPENING LAYOUT
+@Video 1's first drawing: the shut drawer, Stan's hand on its handle from the left.
+
+## CUT-BY-CUT BREAKDOWN
+### CUT 1 — into the drawer
+[TIME] 0.0–4.0 s
+[LAYOUT] as @Video 1: the desk's drawers fill the frame, the desk top along the top edge with the lamp base.
+[STAGING] Stan's hand from the left of frame.
+[ACTING] as @Video 1: the hand pulls the drawer open (0.0–0.4 s), revealing it packed with awards; the hand leaves and comes back with the new award (1.1 s), drops it on the heap (1.3–1.8 s), and shoves the drawer shut (2.0–2.2 s); the hand rests on the handle (2.3 s); from 2.4 s, a still hold on the shut drawer.
+[DIALOGUE] (none)
+[SFX] drawer out, the clunk and rattle on the heap, drawer shut.
+[STATE OUT] the drawer shut, the hand on its handle.
+
+## PERFORMANCE ARC
+Stan's hand: automatic, practised, unbothered.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The drawer full of awards is the film's evidence: here a joke, at the end the proof of how long he has been here.
+
+## ANIMATION LOCKS
+Timing on twos. The hand with four fingers and a thumb, on model. The awards keep their shape from drawing to drawing; no morphing; no motion blur.
+
+## AUDIO LOCKS
+No words. No music.
+
+## CONTINUITY LOCKS
+[POSITIVE] the award as @Image 1 · the drawer packed with identical awards as @Image 1 · @Video 1's layout, hand path and timing
+[NEGATIVE] a cup or a trophy with handles · books or papers in the drawer · 3D, CG or photoreal rendering · a camera move · long black claws · any writing other than the plaque · music
+
+## GENERATION PRIORITY ORDER
+1. The award as @Image 1 and the drawer full of them  2. @Video 1's layout, hand action and timing  3. The 2D cel style unchanged
+
+## FINAL STATE
+A laugh that catches slightly: one more award on a pile nobody has ever counted.
+```
