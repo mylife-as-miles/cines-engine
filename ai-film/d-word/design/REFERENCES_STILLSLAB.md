@@ -140,6 +140,61 @@ backgrounds; we take the stillness, the empty frame held, and ordinary gestures 
 | 98 | Close at the desk: pen in hand, an open book, crumpled paper, scissors, a cup | Take 11, the inserts of hands at ordinary tasks: alphabetising, cleaning the desk, filling in the report |
 | 45 | Mei alone in a bare attic room, small at the right of frame, light from an open window | Take 12, Stan small in a room bigger than he is, nothing in it but the light, held still |
 
+## Perfect Blue: the frames chosen (88 looked at, 1 December)
+
+Gallery frames are `https://cdn.stillslab.com/movies/perfect-blue_frames/perfect_blue_frame_ID.webp`, where the ID is a
+timestamp, not a frame number; the numbers below are the frames' places in the gallery page's order (1 to 88), with the
+ID beside each. Cel animation, mostly night interiors in a dark grade; we take the isolation by composition and the
+subjective framing, never the darkness (the D-Word's Hell stays bright). Of the search phrases, 59 answers 3 and 6, and 52
+answers 11.
+
+| Frame | What it shows | For |
+| --- | --- | --- |
+| 59 (`1749599435.1089208`) | Two men talking at the far end of a corridor, seen through a doorway past the soft blur of a shoulder that fills the left third of the frame | Takes 6 to 9, Stan excluded: the conversation he is not in, small and far inside the door frame, his own shoulder the foreground obstruction |
+| 71 (`1749599437.519985`) | Mima in the foreground, half turned away, still, eyes sideways; behind her a man claps and talks with enthusiasm, a crowd soft behind him | Take 5's exit and the last shot of take 14: Stan in front not joining in while the fun (Chaz and Ron laughing) carries on behind him; two depths, two worlds |
+| 14 (`1749599426.3996825`) | Mima on the floor of her flat on the phone, her body turned away from the lens towards the call, the room's things in the foreground | Take 6, Piper turning back to her call: the body turning away does the rejecting, nobody says anything unkind |
+| 18 (`1749599427.368218`) | A woman leans in from the left, looking down at a man absorbed in writing; dark empty space between and behind them | Take 7, Stan leaning in on Gary's Siege of Heaven: the absorbed one does not look up |
+| 72 (`1749599437.783741`) | A flat two-shot against a bare green wall: one woman leaning in, eyes half shut, talking; the other turned to her, still, a gap of empty wall between them | Take 8, "Jesus Christ. That's depressing.": one face delivering it to the other across a bare background, the listener held |
+| 48 (`1749599433.1844213`) | An empty corridor in one-point perspective, lift doors at the far end under the floor number, nobody in it | Take 9, Karen gone into the elevator and the corridor held empty after her: the first time the camera stays |
+| 12 (`1749599426.0016644`) | Mima from behind, sitting on the floor of her cluttered room, the TV on in front of her, her face unseen | Takes 10 and 11, concealed depression from behind: Stan at his desk with his back to us, his things round him, the face withheld |
+| 52 (`1749599433.8451004`) | Mima's face reflected faintly in a TV screen, eyes down, laid over the pop group performing on it ("REC" in the corner) | Takes 10 and 12, Stan's face reflected in the phone or the monitor over SOUL INTAKE 000 or the desktop photo: the private face over the public picture |
+
+## Arcane: the frames chosen (890 looked at, 1 December)
+
+The series page links to two seasons and those to 18 episode pages (1,825 frames). Every fourth frame of all 18 episodes was
+looked at to find Viktor's scenes, then every frame of S1E4, S1E6, S1E7 and S1E8, the first sixty of S1E9, S2E1, the
+second half of S2E2 and the start of S2E3. Gallery frames are `https://cdn.stillslab.com/series/arcane_frames/sS/eE/arcane_sSeE_frame_N.webp`
+(S1E6 60 is `.../s1/e6/arcane_s1e6_frame_60.webp`). Painted CG in a dark, high-contrast grade; we take the blocking and the
+restraint of the faces, not the grade or the brushwork.
+
+| Frame | What it shows | For |
+| --- | --- | --- |
+| S1E6 60 | Viktor pushed to the right edge of a dark frame, head bowed almost onto the chalkboard, the left half empty | Take 12, "Then he stops": Stan at the edge of his own shot, the empty floor taking the rest; the stillness of someone who has run out of work |
+| S1E8 80 | Insert: two hands turning a small medallion at the fingertips, the face out of frame | Take 12, the award out of the drawer: the hands do the acting (out, turned, looked at, back), no face needed |
+| S1E7 54 | Viktor in close profile, head bowed, eyes down, the background soft | Take 12, looking at the award: no tears, no speech, the face lowered and held |
+| S1E7 52 | Viktor centred in a medium, hunched forward on a railing, eyes raised from under heavy brows, mouth flat | Take 12, the badge; and the last hold of take 14, the frontal frame the camera stays on a little longer than usual |
+| S1E4 48 | Viktor seated at his workbench in a dark workshop, looking up, wary, at a visitor whose blurred shoulder fills the left foreground | Take 14, one at work and one who asks, split by depth and focus; for us Stan at his desk turning towards Karen ("Karen?") |
+| S2E2 78 | A man bent into a microscope in the foreground, absorbed; Ekko beside and behind him, watching, waiting | Take 14, Karen typing in the foreground who never looks up ("Why would anyone do that?"), Stan the quieter figure behind her: the author's "one absorbed in work, the other quietly asks" |
+| S1E4 55 | Two faces in depth: Viktor in front, troubled, looking down; Jayce behind him | Take 14's closing frame: Stan in front at his monitor, the others (Chaz and Ron laughing) behind him in the same frame; for us the faces behind never look at Stan |
+| S1E6 75 | Over a shoulder in the soft foreground: Viktor close, eyes lowered, lips just parted, about to answer | Take 14, "Stan thinks for a moment." "I don't know.": the micro-expression before the line, small enough to miss |
+
+## Your Name: the frames chosen (359 looked at, 1 December)
+
+The author's link with its trailing dot (`https://stillslab.com/gallery/your-name.`) is the one that works; without the dot
+the page is a 404. Gallery frames are `https://cdn.stillslab.com/movies/your-name._frames/your-name_frame_N.webp` (the dot
+is in the folder name too). The phones' screens are in Japanese; we take the framing of the inserts and the acting round
+the phone, and our screens are laid in from `P03`. Of the search phrases, 167 and 101 answer 9.
+
+| Frame | What it shows | For |
+| --- | --- | --- |
+| 167 | Taki alone at night on a stairway, looking down at the phone in his hand, a big empty sky over him | Take 10's wide: Stan small with his phone in the emptied floor, the space round him empty |
+| 101 | Taki at his desk, books and drawings behind him, looking down at the phone in his hand with a small involuntary smile | Take 10, "His face lights up for a fraction of a second": the smile before he reads the notification |
+| 99 | Insert from his eyeline: the phone in both hands, a thumb scrolling a dated list (Entries, Calendar, Diary tabs; days 31, 20, 18, 12, 5) | Take 10, the calendars: the work one full of rows, then the personal one in the same layout with nothing in it, the thumb going back through months and years |
+| 171 | Macro insert of a search field: two typed words, the caret after them, the time (01:36) at the top of the screen | Take 10, "Types something. Deletes it.": the text field and caret close enough to read |
+| 113 | Taki at his desk, phone in both hands, thumbs typing, face pinched with worry, pencil pot and books in the foreground | Take 10, typing to Chaz: the hesitation in the thumbs and the face, the desk clutter in front |
+| 361 | Insert: a phone held at a steep angle in one hand, the thumb over the screen, warm light | Take 10, the screen-time notification dismissed with a thumb; "He locks his phone" |
+| 353 | Grown-up Taki in a suit, seated, head down, a hand on the back of his neck, the city white and blurred behind | Take 10's end, after "Never mind": a tired man alone at work, no tears; take 12 too |
+
 ## Search phrases: not reached (1 December)
 
 `https://stillslab.com/filter` takes the query as a URL parameter (the site's own search template is
