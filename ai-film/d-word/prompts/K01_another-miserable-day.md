@@ -32,6 +32,26 @@ in words; if the poster's writing comes out garbled it is laid in afterwards fro
 before running). In CapCut/Seedance: the same ten images in the same order, 16:9, 30 s, sound on. Afterwards, free: the
 cel pass on strict twos in the author's "now" grade, and any writing laid in.
 
+## The film's references for this take (the author's, `design/TREATMENT.md`)
+
+- **Primary reference for the opening corporate montage:** Paperman (the author's scene table).
+- **Writing and tone:** Family Guy (deadpan, cutaways), The Office (UK) (workplace deadpan), Severance (the corporate
+  world played straight), BoJack Horseman (the psychology under the jokes).
+- **Animation and movement (the author's blend):** Inside Job's character animation, Helluva Boss's expressiveness,
+  Archer's visual maturity, BoJack Horseman's emotional restraint. Per character: Stan — BoJack Horseman + Archer; Chaz —
+  Helluva Boss + Smiling Friends; Ron — Hotel Transylvania (movement only, not its 3D look); Karen — Archer + Inside Job;
+  Gary — Inside Job + Smiling Friends; Piper — Helluva Boss.
+- **The author's visual rules used here:** corporate symmetry (repetitive architecture, motivational posters,
+  unnaturally organized workspaces; Hell bureaucratic rather than demonic); "Early on, cut away immediately after a
+  punchline" (so Stan's line is the take's button and it ends on it); Stan animated with less energy than everyone else.
+- **The look to match:** the approved intro (`out/intro/D-WORD_intro_v4.mp4`) and the author's own D Word teaser. Not
+  attached: the author's rule is image references only.
+- **Movement libraries** (the author's list; for study): [FrameThrower Animation](https://framethrower.ai/animation-reference)
+  (searched below), [Animation Reference](https://animationreference.org/resources/character-acting-animation-reference)
+  (a glance-up and a small nod; a tired walk), [Sakugabooru](https://www.sakugabooru.com/) (hand-drawn comic takes,
+  walk cycles), [Kisto 2D Animation](https://kisto.app/inspiration/2d-animation) (professional 2D shorts),
+  [StillsLab](https://stillslab.com/) (composition, below).
+
 ## Inspiration for each cut (study only, never attached)
 
 | Cut | StillsLab | FrameThrower (animation library) |
@@ -64,7 +84,7 @@ Props and their state — a corporate poster on the corridor wall reading YOUR E
 
 ## COLOUR KEY
 Warm mauves, browns and brick reds; a cream tone from the fluorescent ceiling panels; orange-red lava glow from every back window. Each character's own colour stands out against the browns: Stan's olive green and white shirt, Ron's orange, Chaz's pink and black, Piper's peach and white, Karen's black and blonde, Gary's plum argyle. Painted light, the office's own: the ceiling panels as a warm, even top tone; the lava as a red-orange rim tone on shoulders and hair; monitor glow as a cool tone on faces at screens. Bright and lively.
-Influences, each with its purpose — Paperman: the office floor's repeated rows and its symmetry from above. Fantastic Mr. Fox: square-on deadpan staging, one action per layout. Hozuki's Coolheadedness: Hell run as an ordinary bureaucracy, played straight. Into the Spider-Verse: Chaz and Ron's loose comic timing. Archer and BoJack Horseman: Stan's restrained, minimal acting. Grammar, never imitation.
+Influences, each with its purpose — Paperman: the corporate montage, the floor's repeated rows and its symmetry from above. Fantastic Mr. Fox: square-on deadpan staging, one action per layout. Severance and Hozuki's Coolheadedness: the corporate world played perfectly straight, Hell as an ordinary bureaucracy. Family Guy and The Office (UK): deadpan, cut away right after the joke. Character animation: Inside Job's acting, Helluva Boss's expressiveness, Archer's visual maturity, BoJack Horseman's restraint; Stan as BoJack Horseman and Archer; Chaz as Helluva Boss and Smiling Friends; Ron as Hotel Transylvania's big warm movement (movement only, not its 3D look); Karen as Archer and Inside Job; Gary as Inside Job and Smiling Friends; Piper as Helluva Boss. Into the Spider-Verse: Chaz and Ron's loose comic timing. Grammar, never imitation: everything stays in the references' 2D style.
 Layout and timing — square-on layouts, horizon line at desk height; the corridor and the floor each get one wide layout held long enough to read; painted backgrounds held still; character animation on twos, snappy poses, clean holds; Stan moves least of anyone. No camera moves, no depth of field, no lens effects.
 
 ## VOICE DNA (immutable)
@@ -130,11 +150,11 @@ The corridor as @Image 7, square-on down the red runner toward the window of fir
 ### CUT 8 — Stan's Corner
 [TIME] 21.0–30.0 s
 [LAYOUT] Stan's Corner as @Image 9, square-on from the aisle: his desk and chair, the brass STAN / MANAGER nameplate on the partition in frame; the busy floor behind; background held.
-[STAGING] Stan arrives at his corner and sits at his desk; the aisle in front of him; one clerk as @Image 10 coming down the aisle with a file.
-[ACTING] Stan arrives, looks out at the busy floor, not at the viewer, and says his line, flat. He sits and starts typing. A clerk stops at the corner with a file; Stan glances up and gives one small nod; the clerk carries on down the aisle. Stan goes back to his screen. Hold.
-[DIALOGUE] / V.O. STAN (about 22.0 to 25.0 s), looking out at the floor: "Another beautiful day in the worst place imaginable." — flat, unhurried, like a weather report.
-[SFX] his chair creaks; keyboard; the floor's hum.
-[STATE OUT] Stan typing at his corner, the floor busy behind him.
+[STAGING] Stan arrives at his corner and sits at his desk, the clerk as @Image 10 coming down the aisle with a file.
+[ACTING] Stan arrives and drops into his chair. A clerk coming down the aisle stops at the corner with a file; Stan glances up and gives one small nod; the clerk carries on. Stan looks out at the busy floor, not at the viewer, and says his line, flat. The take ends on it.
+[DIALOGUE] / V.O. STAN (about 26.5 to 29.5 s), looking out at the floor: "Another beautiful day in the worst place imaginable." — flat, unhurried, like a weather report.
+[SFX] his chair creaks; the floor's hum.
+[STATE OUT] Stan at his corner, the line said, looking out at the floor.
 
 ## PERFORMANCE ARC
 STAN: tired, flat, in charge; the stillest thing on the floor; a nod is all the clerk gets. RON and CHAZ: delighted with a phone. GARY: losing a war with a printer. PIPER: sparkling, mid-story. KAREN: sharp, fast, holding it together.
