@@ -107,8 +107,14 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pic, "-t", str(PIC_END), "-an", "-vf", f"fps={FPS},scale={W}:{H}",
                     "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", p0], check=True)
     t0 = os.path.join(tmp, "title.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", title, "-t", str(TITLE_END - PIC_END), "-r", str(FPS),
-                    "-vf", f"scale={W}:{H}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "14", t0], check=True)
+    if title.lower().endswith((".mp4", ".mov")):  # an animated title card: its first seconds, on twos like the film
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", title, "-t", str(TITLE_END - PIC_END), "-an",
+                        "-vf", f"scale={W}:{H}:flags=lanczos,fps=12,fps={FPS},format=yuv420p", "-c:v", "libx264",
+                        "-crf", "14", t0], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", title, "-t", str(TITLE_END - PIC_END), "-r",
+                        str(FPS), "-vf", f"scale={W}:{H}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "14",
+                        t0], check=True)
     cards = render_cards(tmp)
     lst = os.path.join(tmp, "list.txt")
     with open(lst, "w") as f:

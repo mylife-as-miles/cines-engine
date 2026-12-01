@@ -79,3 +79,9 @@ The name of the film, bold and settled, over a Hell that never stops.
 - **Take 1, MAGI-2, version B** (the author: "Title lands, then still: 10"), 1 December 2026. Job
   `5491bf67-5e42-4822-bf91-fdb28630f3c0`; first frame Higgsfield media 90be599e… (the title art); 1080p, 16:9, 4 s, one
   take. Quote 10 credits; balance before 945.34.
+  Done: balance after 935.34 (10 charged). Saved as `out/intro/I01_title_magi2_take1.mp4` (1920×1080, 25 fps, 4.24 s).
+  **Checked here:** the title drops in from above, lands with a bounce and is settled by about 0.8 s, then holds still
+  (no change in the title box from 1.0 to 3.5 s); the smoke and lava move behind it. Against the author's art at full
+  size: the same lettering letter for letter (the horned D, the tail-arrow, "Employee of Eternity"), sitting slightly
+  higher and smaller; no warping, so the art's lettering was not laid back. Used as the intro's 20–24 s, on twos:
+  `out/intro/D-WORD_intro_v3.mp4` (30.0 s, −15.3 LUFS, peak −1.5 dBFS).
