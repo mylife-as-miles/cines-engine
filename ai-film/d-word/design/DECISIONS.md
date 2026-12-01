@@ -37,3 +37,11 @@
   - Corrections: Karen keeps her office as departmental supervisor; Stan gets his own managerial workspace (no sheet
     yet); the final conversation can still happen at Karen's desk, "because she understands corporate procedures". The
     other assets need not be regenerated. The intro stands as made (Karen in her own office; Stan at his desk).
+- **Stan's Corner (the author, 1 December).** "Keep Stan's current cubicle as his corner of the floor." The author's
+  sheet `refs/E06_stans-corner.png`: a small STAN / MANAGER nameplate where people approach from the aisle; his desktop
+  monitor, worn chair and the right-hand drawer of gold horned-skull trophies anchor the seated shots. The same layout
+  used twice: in take 1 a clerk stops at the corner with a file, Stan glances up and nods, the clerk carries on ("we know
+  who runs the floor before Stan says a word"); in take 9 Chaz and Ron come down the same aisle with their noodles, Stan
+  looks up at the same point, they walk past still arguing about something on Chaz's phone, and the cut holds on Stan
+  one beat after they leave. The author: "He's used to people stopping at his desk. This is the first afternoon he's
+  had to wonder how often they were stopping to see him."

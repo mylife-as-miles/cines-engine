@@ -81,7 +81,9 @@ time with him. See `design/DECISIONS.md`.
 
 Proposed seating (mine, not the author's): Chaz and Ron share the cubicle across the aisle from Stan; Piper the next one
 along; Gary's desk is beside the printer; Karen has her own glass office as departmental supervisor (`E05`). Stan's
-managerial workspace is still to be designed (until then, his desk is `E02`). During the break the ensemble is in the
+managerial workspace is **Stan's Corner** (`E06`, the author's sheet, 1 December): his cubicle at the front of the floor,
+with a small STAN / MANAGER nameplate where people approach from the aisle; his monitor, worn chair and the right-hand
+drawer of gold horned-skull trophies anchor his seated shots. During the break the ensemble is in the
 break room (the author's "Extended Break" props sheet sets it there: Chaz's phone, Ron's noodles, Piper's pink phone,
 Gary's model case, Karen's handbag and lunch box, the shared table).
 
