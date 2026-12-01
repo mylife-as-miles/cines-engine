@@ -136,3 +136,11 @@ No dialogue, no singing, no music. Office sounds only, each with its visible sou
 ## FINAL STATE
 A busy, bright, funny workplace everyone seems to love, and one tired man in the corner of it.
 ```
+
+## Take log
+
+- **Take 1, MAGI-2** (the author: "Proceed", after the package and the 50-credit quote), 1 December 2026. Job
+  `40a4ceaa-a7a4-467a-9392-ce9ef1becff0`. 1080p, 16:9, 20 s, sound on, one take; the ten references in the order above
+  (Higgsfield media: Stan 11f912cf…, Ron f6d58128…, Chaz 97db4186…, Piper 7f4a6b07…, Karen a6bc2f41…, Gary 83fb086f…,
+  floor eb7abebb…, Stan's cubicle 3bfb3cab…, Karen's office 6ffe2f80…, clerks 56369617…). Quote 50 credits; balance
+  before 995.34. (A first send of the same call was declined by the author; nothing was charged.)

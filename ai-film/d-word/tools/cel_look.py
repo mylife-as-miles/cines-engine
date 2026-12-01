@@ -152,7 +152,7 @@ def character_mask(img, plate, polys, min_share=0.25):
     return out
 
 
-def background_only(frames, plate, polys):
+def background_only(frames, plate, polys, exclude=()):
     """The cut's background with the characters taken out: each pixel from the frames where no character covers
     it; where a character covers it for the whole cut, filled in (it stays under that character)."""
     h, w = plate.shape[:2]
@@ -164,7 +164,12 @@ def background_only(frames, plate, polys):
         acc[b] += f[b]
         cnt[b] += 1
     bg = (acc / np.maximum(cnt, 1)[:, :, None]).astype(np.uint8)
-    return cv2.inpaint(bg, (cnt == 0).astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA)
+    hole = (cnt == 0).astype(np.uint8) * 255
+    for x0, y0, x1, y1 in exclude:  # props that are never character: the cut's median shows them whole
+        ys, xs = slice(int(y0 * h), int(y1 * h)), slice(int(x0 * w), int(x1 * w))
+        bg[ys, xs] = plate[ys, xs]
+        hole[ys, xs] = 0
+    return cv2.inpaint(bg, hole, 5, cv2.INPAINT_TELEA)
 
 
 def _noise(rng, h, w, scale):
@@ -210,13 +215,86 @@ def paint_background(bg, seed=3):
                      borderMode=cv2.BORDER_REFLECT)
 
 
+# ---- the bright TV look (the author: "more vibrant and bright... like something Family Guy") ------------------------
+
+def tv_grade(img, sat=1.28, gamma=0.86, neutral=0.25):
+    """Bright, clean, saturated: lifts the mid-tones, strengthens colour, and takes a quarter of the overall mauve cast
+    out so whites read white."""
+    f = img.astype(np.float32)
+    mean = f.reshape(-1, 3).mean(0)
+    f = f * (1 - neutral + neutral * mean.mean() / np.maximum(mean, 1))[None, None, :]
+    f = np.clip((f - 6) * 1.05, 0, 255)
+    hsv = cv2.cvtColor(f.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+    hsv[:, :, 1] = np.clip(hsv[:, :, 1] * sat, 0, 255)
+    hsv[:, :, 2] = 255.0 * (hsv[:, :, 2] / 255.0) ** gamma
+    return cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
+
+
+def clean_background(bg):
+    """A TV-cartoon background: flat clean colour areas, crisp dark outlines, sharp; no paper, no brush."""
+    flat = cv2.pyrMeanShiftFiltering(bg, 5, 12)
+    lines = ink_mask(bg, dark_l=85, contrast=12, min_area=30)
+    shade = flat.astype(np.float32) * 0.42
+    a = (lines.astype(np.float32) / 255.0 * 0.9)[:, :, None]
+    out = flat.astype(np.float32) * (1 - a) + shade * a
+    blur = cv2.GaussianBlur(out, (0, 0), 1.2)
+    out = np.clip(out + 0.6 * (out - blur), 0, 255)
+    return out.astype(np.uint8)
+
+
+def code_screen(plate, search, seed=0):
+    """Redraw a monitor's screen in code, crisp and still: find the light-blue screen inside the search box, and lay a
+    flat interface drawing (title bar, red banner, rows) over it in its own perspective."""
+    h, w = plate.shape[:2]
+    x0, y0, x1, y1 = int(search[0] * w), int(search[1] * h), int(search[2] * w), int(search[3] * h)
+    hsv = cv2.cvtColor(plate[y0:y1, x0:x1], cv2.COLOR_BGR2HSV)
+    m = ((hsv[:, :, 0] > 80) & (hsv[:, :, 0] < 130) & (hsv[:, :, 1] > 35) & (hsv[:, :, 2] > 140)).astype(np.uint8) * 255
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    if n <= 1:
+        return plate
+    big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    cnt, _ = cv2.findContours((lbl == big).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    hull = cv2.convexHull(cnt[0])
+    quad = cv2.approxPolyDP(hull, 0.02 * cv2.arcLength(hull, True), True).reshape(-1, 2)
+    if len(quad) != 4:
+        r = cv2.minAreaRect(hull)
+        quad = cv2.boxPoints(r)
+    quad = quad.astype(np.float32) + np.array([x0, y0], np.float32)
+    s_ = quad.sum(1); d_ = np.diff(quad, axis=1).ravel()
+    tl, br, tr, bl = quad[np.argmin(s_)], quad[np.argmax(s_)], quad[np.argmin(d_)], quad[np.argmax(d_)]
+    inset = 0.03
+    c = (tl + tr + br + bl) / 4
+    tl, tr, br, bl = [p + (c - p) * inset for p in (tl, tr, br, bl)]
+    W, H = 800, 520
+    ui = np.full((H, W, 3), (240, 205, 150), np.uint8)  # screen blue (BGR)
+    cv2.rectangle(ui, (0, 0), (W, 46), (170, 110, 55), -1)  # title bar
+    for i in range(3):
+        cv2.rectangle(ui, (16 + i * 70, 14), (70 + i * 70, 32), (245, 240, 235), -1)
+    cv2.rectangle(ui, (300, 70), (W - 24, 140), (70, 70, 215), -1)  # red banner
+    cv2.rectangle(ui, (330, 96), (W - 60, 112), (235, 235, 250), -1)
+    for i in range(6):  # list rows, left
+        y = 80 + i * 66
+        cv2.rectangle(ui, (24, y), (270, y + 44), (250, 248, 244), -1)
+        cv2.rectangle(ui, (36, y + 16), (36 + 120 + (i * 37) % 90, y + 26), (190, 170, 150), -1)
+    for i in range(4):  # detail rows, right
+        y = 170 + i * 76
+        cv2.rectangle(ui, (300, y), (W - 24, y + 50), (250, 248, 244), -1)
+        cv2.rectangle(ui, (316, y + 20), (316 + 200 + (i * 53) % 160, y + 30), (190, 170, 150), -1)
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [W, 0], [W, H], [0, H]]), np.float32([tl, tr, br, bl]))
+    warped = cv2.warpPerspective(ui, M, (w, h), flags=cv2.INTER_AREA)
+    mask = cv2.warpPerspective(np.full((H, W), 255, np.uint8), M, (w, h))
+    mask = cv2.GaussianBlur(mask, (3, 3), 0).astype(np.float32)[:, :, None] / 255.0
+    return (plate.astype(np.float32) * (1 - mask) + warped.astype(np.float32) * mask).astype(np.uint8)
+
+
 def clean_and_ink(img, rng, boil, ink_alpha=0.9):
     """One drawing: fills cleaned, lines inked again; boil > 0 shifts this drawing's ink slightly."""
     return draw(img, None, rng, 0.0, boil, ink_alpha)
 
 
 def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_thr=6.0, diff_thr=14, feather=9,
-                  paint=False):
+                  paint=False, look="paint"):
     """The cel way: per cut, one painted background plate that never changes (the temporal median of the cut, inked
     once, no boil), and each character region as a cel layer over it, re-drawn on its own timing:
     step 2 (twos), 3 (threes), or "adaptive" (threes, but twos while the region moves fast). A new drawing that hardly
@@ -233,12 +311,23 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
         raw_plates[ci] = plate
         if paint:
             polys = [r["zone"] for r in spec[ci]]
-            bg = background_only(frames[cuts[ci]:cuts[ci + 1]:2], plate, polys)
-            plates[ci] = paint_background(bg, seed=ci + 3)
+            excl = [b for r in spec[ci] for b in r.get("exclude", [])]
+            bg = background_only(frames[cuts[ci]:cuts[ci + 1]:2], plate, polys, excl)
+            if look == "tv":
+                plates[ci] = clean_background(bg)
+                for r in spec[ci]:
+                    for box in r.get("screens", []):
+                        plates[ci] = code_screen(plates[ci], box)
+                plates[ci] = tv_grade(plates[ci])
+            else:
+                plates[ci] = paint_background(bg, seed=ci + 3)
             # one fixed character shape for the cut: character in most drawings. Per drawing, only what truly moved
             # is added, so nothing near a character flips between cel and painting from one drawing to the next.
             votes = np.mean([character_mask(f, plate, polys) > 0 for f in frames[cuts[ci]:cuts[ci + 1]:2]], 0)
             steady[ci] = cv2.morphologyEx((votes > 0.5).astype(np.uint8) * 255, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+            for r in spec[ci]:  # props that are never character (a monitor, a keyboard) stay in the still background
+                for x0, y0, x1, y1 in r.get("exclude", []):
+                    steady[ci][int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 0
         else:
             plates[ci] = clean_and_ink(plate, rng, 0.0)
     cel_cache = {}
@@ -252,6 +341,10 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
                 moved = (np.abs(cv2.cvtColor(frames[src], cv2.COLOR_BGR2LAB).astype(np.float32) - plate_lab[ci]).max(2)
                          > 16).astype(np.uint8) * 255
                 moved = cv2.dilate(moved, np.ones((7, 7), np.uint8))
+                n_, l_, st_, _ = cv2.connectedComponentsWithStats(moved, 8)  # a body moving, not text shimmering
+                keep_ = np.zeros(n_, bool)
+                keep_[1:] = st_[1:, cv2.CC_STAT_AREA] >= 0.0015 * h * w
+                moved = keep_[l_].astype(np.uint8) * 255
                 m = cv2.bitwise_or(steady[ci], cv2.bitwise_and(m, moved))
                 m = cv2.dilate(m, np.ones((3, 3), np.uint8))
                 m = cv2.GaussianBlur(m, (5, 5), 0).astype(np.float32) / 255.0
@@ -262,6 +355,8 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
                 m = cv2.dilate(m, np.ones((7, 7), np.uint8))
                 m = cv2.GaussianBlur(m, (feather * 2 + 1, feather * 2 + 1), 0).astype(np.float32) / 255.0
             cel_cache[src] = (clean_and_ink(frames[src], np.random.default_rng(src), 0.0 if paint else 0.8), m[:, :, None])
+            if look == "tv":
+                cel_cache[src] = (tv_grade(cel_cache[src][0]), cel_cache[src][1])
         return cel_cache[src]
 
     def region_motion(a, b, x0, x1):
@@ -316,6 +411,7 @@ def main():
     ap.add_argument("--fps", type=float, default=24.0)
     ap.add_argument("--step", type=int, default=2)
     ap.add_argument("--paint-bg", action="store_true", help="paint the backgrounds (needs a zone per region)")
+    ap.add_argument("--look", default="paint", choices=["paint", "tv"], help="background style with --paint-bg")
     ap.add_argument("--layers", default=None, help="JSON: per cut, a list of regions {x0, x1, step: 2|3|adaptive}")
     a = ap.parse_args()
 
@@ -352,7 +448,7 @@ def main():
                                 "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
                                 "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
         log = []
-        for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng, paint=a.paint_bg):
+        for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng, paint=a.paint_bg, look=a.look):
             enc.stdin.write(img.tobytes())
         enc.stdin.close()
         enc.wait()
