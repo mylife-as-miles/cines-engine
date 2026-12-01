@@ -121,3 +121,11 @@ The easy, slightly mean comfort of colleagues who have done this every morning f
   edges checked at about 2× at four places, no halo or seam. Output `out/tests/T01_magi2_take1_cel_v3.mp4`, side by
   side with the original: `out/tests/T01_compare_painted.mp4`. (A ready-made character cut-out model would have needed
   a download this session's safety check refused.)
+- **Flicker fixed (free, 1 December).** The author on the painted version: "it's flicking... Not smooth". Two causes, both
+  mine: line boil re-wobbled still parts (Chaz's legs and shoes) at every new drawing, and props near the characters
+  flipped between cel and painting as the cut-out wavered. Boil is off in the painted mode (a held cel does not
+  boil); each cut has one steady character shape, and per drawing only what truly moved is added. Measured (share of
+  pixels changing sharply between frames, cuts 1/2/3): original 0.0068/0.0276/0.0036, flickering version
+  0.0095/0.0271/0.0052, now 0.0063/0.0217/0.0026, steadier than the original. The start of the wide shot checked
+  against the original: no ghosting or leftover patches. Output `out/tests/T01_magi2_take1_cel_v4.mp4`; side by side
+  `out/tests/T01_compare_v4.mp4`.
