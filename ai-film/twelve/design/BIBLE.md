@@ -63,11 +63,13 @@ From the text the author gave on *Prisoners*, kept as rules for every prompt of 
 3. **The house must feel worth reaching.** The cold street against the warmth of his home: snow in the street lamp, his coat and the street in subdued colours, and beyond him the window glowing, his daughter by the tree. Home is right there. The room stays welcoming for the whole scene; it does not change when he is gone. The family's continuing normality is part of the horror.
 4. **Darkness must preserve the information.** Three things must be seen clearly, with careful light and time to register: the V on the card (clip H), Daniel's expression as he understands it (clip I), the hammered texture of the fifth ring (clip L: one small highlight travels across the band; the other rings stay quieter). Everything round them may stay uncertain. No explanatory insert, no flashback.
 
+5. **How *Prisoners* is photographed** (sixteen stills looked at on the page the author gave for "Denis cinematography", 1 December): muted and desaturated, greys, browns and dirty creams, with colour only where a real lamp or a painted door puts it; one source at a time, so a face is lit from one side and falls into shadow on the other; dark rooms held by a single warm lamp or a lit doorway far down a corridor (a frame within a frame); night exteriors almost black and read by one light; the candlelight vigil lit by its candles alone, warm from below, with dark backs in the foreground; a foreground mass (a tree trunk, a door frame, a shoulder) keeping part of the frame dark; composed, patient frames with the person small or seen from behind.
+
 ## Camera
 
 Clips A to F are close, handheld and long-lensed: an 85mm look, shallow focus, only the front row sharp. Clips G to L are wide, low and weightless: a 28mm look, chest height, one slow smooth glide, deep focus. The change happens at the corner and nowhere else.
 
-Camera package, the same line in every prompt: ARRI Alexa 65, large format, spherical lenses, fine grain; 2.35:1.
+Camera package, the same line in every prompt of the six takes: ARRI Alexa, spherical Zeiss Master Primes, the Prisoners package: clean, sharp, unflared, blacks deep but never empty, fine grain; 2.35:1. (The twelve-clip prompts carry the earlier line: ARRI Alexa 65, large format, spherical lenses.)
 - A to F: 85 mm, handheld at the height of the face it is on, breathing with the operator, shallow focus; nobody behind the front row is in focus.
 - G to L: 28 mm, at chest height, a stabilised head that glides without shake, deep focus; every move is one slow move with an end.
 
