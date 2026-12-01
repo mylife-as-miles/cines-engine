@@ -41,10 +41,21 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         # ---- picture: one segment per piece, all the same size and rate, then joined
         segs = []
-        def black(sec, name, title=None):
+        def black(sec, name, title=None, cards=None):
             p = '%s/%s.mp4' % (td, name)
             vf = 'format=yuv420p'
-            if title:
+            if cards:
+                # the end cards in the silent tail, one at a time, each faded in and out over 0.25 s
+                parts = []
+                for c in cards:
+                    t0, t1, size = float(c['t0']), float(c['t1']), int(H * float(c.get('size', 0.055)))
+                    font = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
+                    al = ("if(lt(t,%.3f),0,if(lt(t,%.3f),(t-%.3f)/0.25,if(lt(t,%.3f),1,if(lt(t,%.3f),(%.3f-t)/0.25,0))))"
+                          % (t0, t0 + 0.25, t0, t1 - 0.25, t1, t1))
+                    parts.append("drawtext=fontfile=%s:text='%s':fontcolor=white:fontsize=%d:x=(w-text_w)/2:y=(h-text_h)/2:alpha='%s'"
+                                 % (font, c['text'], size, al))
+                vf = ','.join(parts) + ',format=yuv420p'
+            elif title:
                 font = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
                 vf = ("drawtext=fontfile=%s:text='%s':fontcolor=white:fontsize=%d:x=(w-text_w)/2:y=(h-text_h)/2:"
                       "enable='gte(t,%.3f)',format=yuv420p" % (font, title, H // 9, float(cut.get('title_at_s', 0.0))))
@@ -66,7 +77,7 @@ def main():
                                       'stream=nb_read_frames', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip())
             print('take %d: %s frames %d-%d -> %d frames (wanted %d)' % (k + 1, os.path.basename(t['video']), t['first'], t['last'], got, n))
             segs.append(p)
-        if tail > 0: segs.append(black(tail, 'tail', cut.get('title')))
+        if tail > 0: segs.append(black(tail, 'tail', cut.get('title'), cut.get('tail_cards')))
         lst = '%s/list.txt' % td
         open(lst, 'w').write(''.join("file '%s'\n" % s for s in segs))
         pic = '%s/picture.mp4' % td
