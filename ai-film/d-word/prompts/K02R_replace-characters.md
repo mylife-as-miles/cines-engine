@@ -411,3 +411,79 @@ A laugh that catches slightly: one more award on a pile nobody has ever counted.
   hand's timing as take 1's (open 0–0.33 s, in 1.33–1.67, shut 2.0–2.17); Stan's long black nails again. Its sound reads
   to Whisper as "Thank you for watching! Don't forget to like and subscribe!" (Whisper's usual invention on noise),
   so take 1's drawer sound, timed to the same action, is kept.
+
+## Run E · take 1's laughing cut, redrawn on model, for take 2 (1 December, waiting for the author's go)
+
+Take 2's laughing cut (25.33–27.67 s) stands at the same empty cubicle as its rejected chatting cut, without Stan. Take 1
+staged the laugh at Stan's desk: Stan typing in front, almost smiling; Chaz, Ron and Piper laughing with their whole
+bodies behind the desk, Gary deadpan at the right, the trophy and the skull on the desk. Reference: take 1's frames
+600–663 (25.0–27.67 s), the last drawing held to 4.0 s (`out/takes/K02_take1_laugh_ref4s.mp4`, media a472ebbf…).
+Image references: C01 Stan, C03 Chaz, C02 Ron, C04 Piper, C06 Gary, P07 the trophy (take 1 drew a two-handled cup;
+take 2's desk has `P07`'s horned skull on its base). Settings: MAGI-2 · 16:9 · 1080p · 4 s · sound on · one take.
+**Quote 10 credits**; balance 910.34. Afterwards, free: the first 2.33 s laid into take 2 at 25.33–27.67 s under take
+2's own laughter, then the cel pass.
+
+```text
+# AUTEUR VIDEO PROMPT
+## THE D-WORD — TAKE 2, CUT 8 · EVERYONE LAUGHS (characters redrawn on model)
+References: @Video 1 — the cut to redraw (layout, staging, acting, timing) · @Image 1 — model sheet: STAN · @Image 2 — model sheet: CHAZ · @Image 3 — model sheet: RON · @Image 4 — model sheet: PIPER · @Image 5 — model sheet: GARY · @Image 6 — prop sheet: THE TROPHY
+Video-reference mode · 4 s · 1 cut · 16:9 · 2D cel animation
+
+## SCENE INTENT
+The same cut as @Video 1, drawing for drawing, with every character drawn correctly from their model sheet and the award drawn as its prop sheet. Stan has just given Chaz the finger; the whole team behind his desk laughs, and Stan keeps typing, very nearly smiling. The audience laughs with them at the office's most miserable man, who is almost in on it.
+
+## GLOBAL LOCKS
+Style — 2D cel animation exactly in the style of @Video 1 and the sheets: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, painted backgrounds in warm mauves, browns and reds. 2D cel animation only: not 3D, not CG, not photoreal, not anime.
+Keep from @Video 1, unchanged — the layout, the painted background, the desk, keyboard and skull, where every character stands, every pose and gesture, the timing of every laugh and of Stan's near-smile.
+Change from @Video 1 — only how each character is drawn, each one on model as their sheet in the same place and pose; and the award on the desk, drawn as @Image 6.
+Character model — STAN on model as @Image 1: tall and thin, olive-green skin, messy brown hair, dark curved horns, pointed ears with red-pink insides, heavy-lidded red-brown eyes, a small chin beard; white shirt with rolled sleeves, loose dark-red tie; hands with short plain nails; no tail. CHAZ on model as @Image 2: lanky, pale pink skin, wild reddish-brown hair, short cream horns, ear piercings, small fangs, a stubbly chin, blue headphones round his neck (not on his head), black hoodie printed with a cream X-eyed dripping smile, tattooed forearms; no tail. RON on model as @Image 3: huge and broad, orange skin, a man's face with a grey goatee (not an animal muzzle), grey hair, cream ram horns curling round his ears, hairy forearms, navy polo with a pale stripe at collar and cuffs, black trousers, a brown fluffy tail with a cream tip. PIPER on model as @Image 4: brown skin, long wavy peach-pink hair, cream horns fading to violet, gold hoops and bangles, white crop top under an off-the-shoulder cream jacket, pink leggings with cream stripes, white boots. GARY on model as @Image 5: thin, grey-beige skin, a thin man's face, brown side-parted hair, small black horns tipped teal, pointed ears, round wire glasses, cream shirt, argyle sweater vest in plum and brown, brown tie, lanyard ID, tan shorts; no tail. Each character appears once, never twice.
+Costume override — none: everyone wears exactly what their sheet shows.
+Background continuity — exactly @Video 1's: Stan's dark swivel chair at the left, the desk across the bottom of the frame, the glass partition and the floor's red glow behind.
+Props and their state — THE TROPHY as @Image 6, standing on the desk where @Video 1 has its cup: a gold horned bull skull on a dark wooden base with a small gold plaque; not a cup, no handles. The skull on the desk and the keyboard as @Video 1.
+
+## COLOUR KEY
+Exactly @Video 1's palette: warm mauves, browns and brick reds, the cream ceiling tone, the red-orange glow behind the partition. Stan's olive green and white shirt, Chaz's pink and black, Ron's orange and navy, Piper's peach and white, Gary's plum argyle stand out against the browns; the trophy's gold catches the light.
+Influences, each with its purpose — Hotel Transylvania (movement only): Ron's big warm laugh with his whole body; Helluva Boss: Chaz's and Piper's loose, bouncy laughs; BoJack Horseman and Archer: Stan's minimal, dry near-smile; Inside Job: Gary's fussy deadpan. Grammar, never imitation: everything stays in the sheets' 2D style.
+Layout and timing — @Video 1's layout held exactly; the painted background still; animation on twos; when Chaz and Ron laugh their whole bodies join in; Stan moves least of anyone. No camera moves, no depth of field, no lens effects.
+
+## VOICE DNA (immutable)
+No one says a word in this cut; only laughter. STAN: Flat, dry London English, a low, dry, flat baritone; he does not laugh aloud here. CHAZ: Laid-back Southern California American; a young man in his twenties with a light, loose tenor, a giggle always close.
+
+## AUDIO DESIGN
+The team's laughter, big and warm, Ron's deepest; Stan's keys clacking under it; the office hum. No music.
+
+## OPENING LAYOUT
+@Video 1's first drawing: Stan from the chest up at the left in his chair, typing; Chaz leaning in behind him; Ron behind the desk in the middle; Piper and Gary at the right; the trophy and the skull on the desk.
+
+## CUT-BY-CUT BREAKDOWN
+### CUT 1 — everyone laughs
+[TIME] 0.0–4.0 s
+[LAYOUT] as @Video 1: square-on to the desk, horizon line at the characters' chests, the painted background held.
+[STAGING] as @Video 1.
+[ACTING] as @Video 1: Chaz, Ron and Piper laugh with their whole bodies; Gary stays deadpan; Stan keeps typing, his mouth curling into the barest smile and his eyes closing for a moment (1.3 s); after 2.7 s, a still hold on the same layout.
+[DIALOGUE] (no words: laughter only)
+[SFX] laughter, keys.
+[STATE OUT] the team still laughing, Stan typing, the trophy on the desk.
+
+## PERFORMANCE ARC
+Stan: deadpan → almost a smile → deadpan. The team: whole-body laughter at him, warm, not cruel.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+The award begins as a joke on his desk; the next cut files it in the drawer with all the others.
+
+## ANIMATION LOCKS
+On model in every drawing. Timing on twos; Stan's holds long and still. Hands with four fingers and a thumb, as on the sheets. Horns, ears, tails and hair keep their drawn shapes. No morphing between drawings, no motion blur.
+
+## AUDIO LOCKS
+No spoken words. No music.
+
+## CONTINUITY LOCKS
+[POSITIVE] every character on model as their sheet, each once · the trophy as @Image 6 · @Video 1's layout, background, props, poses and timing
+[NEGATIVE] 3D, CG, photoreal or live-action rendering · lens effects · a camera move · a cup or a trophy with handles · Chaz with headphones on his head, a single-X hoodie or a tail · Ron with an animal muzzle or an arrow tail · Gary bald or goat-faced · Piper with short hair or striped stockings · Stan with long black nails · a character drawn twice · any writing other than the plaque · music
+
+## GENERATION PRIORITY ORDER
+1. Every character on model as their sheet  2. The trophy as @Image 6  3. @Video 1's layout, staging and timing kept  4. The 2D cel style unchanged
+
+## FINAL STATE
+Everyone laughing at the office's most miserable man, including him, almost.
+```
