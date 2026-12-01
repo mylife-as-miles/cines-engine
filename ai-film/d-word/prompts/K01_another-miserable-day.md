@@ -178,3 +178,10 @@ One line, word for word, said once, by Stan only: "Another beautiful day in the 
 ## FINAL STATE
 The easy comedy of a workplace in full swing, and its manager, the most tired man in Hell, at the centre of it without being part of it.
 ```
+
+## Take log
+
+- **Route (1 December):** the author generates take 1 in CapCut with this prompt and the ten references in order, and
+  sends the video. When it arrives, checked here: Stan's line word for word and once (Whisper), no other clear words,
+  every character against the sheets, the eight cuts, the nameplate and the clerk's nod; then the free cel pass on
+  strict twos in the author's "now" grade, with the poster's writing laid in from `P08` if needed.
