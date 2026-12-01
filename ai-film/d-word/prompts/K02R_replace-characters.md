@@ -566,3 +566,9 @@ No spoken words. No music.
 ## FINAL STATE
 Everyone laughing at the office's most miserable man, including him, almost.
 ```
+- **Run F:** sent after the author's "Go: 10", job `631abc8d-5ccf-4ee4-bac6-f4680e11026f`. Done, 10 charged; balance
+  890.34. `out/takes/K02_magi_laugh_f.mp4`, 25 fps, 4.24 s. **Held**: every character stays as the first drawing (on
+  model) the whole way; Chaz, Ron and Piper burst out laughing by 0.5 s (Piper with her hand to her mouth), Gary stays
+  deadpan, Stan keeps typing with the barest smile; the trophy and desk do not move. Laid into take 2 at 608–663 from
+  0.4 s in (where the laughter has started, to meet take 2's laughter on the cut), take 2's laughter kept under it.
+  First-frame mode holds faces where a video reference can lose them (Run E).

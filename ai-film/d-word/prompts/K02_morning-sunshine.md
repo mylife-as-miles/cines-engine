@@ -226,3 +226,8 @@ Everyone laughing at the office's most miserable man, including him, almost; and
   `out/takes/K02_cel.mp4`, 721 frames, 30.04 s, twos checked. Whisper on the result: the five lines word for word, then
   laughter. Spent on take 2: 25 credits (Runs C and D); balance 910.34. Still in take 2's own layout: the laughing cut
   (25.3–27.7 s) at the same cubicle as the chatting cut, without Stan.
+- **The laugh redrawn (1 December):** the author asked for take 1's staging of the laugh at Stan's desk. Run E (take 1
+  as a video reference) kept take 1's off-model cast; Run F (MAGI-2 from a first drawing made here from Run C's
+  on-model team plus `P07`'s trophy) held and is laid in at 25.33–27.67 s. Take 2 now: `out/takes/K02_cel.mp4`, 721
+  frames, 30.04 s, twos checked, the five lines word for word (Whisper). Spent on take 2: 45 credits (Runs C, D, E, F);
+  balance 890.34.
