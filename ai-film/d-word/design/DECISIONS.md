@@ -45,3 +45,9 @@
   looks up at the same point, they walk past still arguing about something on Chaz's phone, and the cut holds on Stan
   one beat after they leave. The author: "He's used to people stopping at his desk. This is the first afternoon he's
   had to wonder how often they were stopping to see him."
+  - **Order kept (1 December).** Asked which is better, I recommended keeping the treatment's order: in take 9 Chaz and
+    Ron pass on their way out (no noodles); in take 11 they come back with the noodles and stop, as the treatment has
+    it ("Are you seriously working?" … "We got noodles." "Fascinating."), then move on. Reason: the noodles are a
+    punchline in take 11 and would be spent early in take 9; and the corner builds over three uses: a clerk stops for
+    work (take 1), with no work they walk past (take 9), they stop only to tease him and the noodles are not for him
+    (take 11). Staging take 11 in the same aisle layout is my proposal, not yet confirmed.
