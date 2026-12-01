@@ -8,7 +8,7 @@ outline that still read as the word; the plain fill leaves only a short blur whe
 mask too; left out, each was a small island that the fill turned into a dark dot.
 Sound is kept as it is.
 
-Usage: remove_watermark.py IN.mp4 OUT.mp4 X0 Y0 X1 Y1 [--check DIR]   (search box as frame fractions)
+Usage: remove_watermark.py IN.mp4 OUT.mp4 X0 Y0 X1 Y1 [--grow PX] [--check DIR]   (search box as frame fractions)
 """
 import subprocess
 import sys
@@ -17,7 +17,7 @@ import cv2
 import numpy as np
 
 
-def find_mask(path, box):
+def find_mask(path, box, grow=0):
     cap = cv2.VideoCapture(path)
     w, h = int(cap.get(3)), int(cap.get(4))
     x0, y0, x1, y1 = int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)
@@ -39,6 +39,8 @@ def find_mask(path, box):
     ff = inv.copy()
     cv2.floodFill(ff, np.zeros((m.shape[0] + 2, m.shape[1] + 2), np.uint8), (0, 0), 0)
     m = cv2.bitwise_or(m, ff)
+    if grow:  # a mark with a soft halo (take 2's outlined lettering): its edge pixels, left outside, were spread
+        m = cv2.dilate(m, np.ones((2 * grow + 1, 2 * grow + 1), np.uint8))  # into light spots by the fill
     full = np.zeros((h, w), np.uint8)
     full[y0:y1, x0:x1] = m
     return full
@@ -48,7 +50,8 @@ def main():
     inp, out = sys.argv[1], sys.argv[2]
     box = [float(v) for v in sys.argv[3:7]]
     check = sys.argv[sys.argv.index("--check") + 1] if "--check" in sys.argv else None
-    mask = find_mask(inp, box)
+    grow = int(sys.argv[sys.argv.index("--grow") + 1]) if "--grow" in sys.argv else 0
+    mask = find_mask(inp, box, grow)
     print("mask pixels:", int((mask > 0).sum()))
     cap = cv2.VideoCapture(inp)
     fps = cap.get(cv2.CAP_PROP_FPS)

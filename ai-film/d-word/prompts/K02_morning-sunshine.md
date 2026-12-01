@@ -182,3 +182,30 @@ Five lines in order, each said a single time, word for word: CHAZ "Morning, suns
 ## FINAL STATE
 Everyone laughing at the office's most miserable man, including him, almost; and the award, already forgotten in a drawer.
 ```
+
+## Take log
+
+- **CapCut take 1 (1 December):** `out/takes/K02_capcut_take1.mp4`, 30.04 s. Dialogue right, word for word (Whisper
+  small); Stan on model; Chaz, Ron, Gary, Piper and Karen off their sheets. A MAGI-2 package to redraw them was written
+  (`K02R_replace-characters.md`, test 12.5 / whole 75 credits) and not run: the author sent take 2.
+- **CapCut take 2 (1 December):** `out/takes/K02_capcut_take2.mp4`, 1280×720, 24 fps, 30.04 s. **Chosen.**
+  - Dialogue: the five lines word for word, in order, each once (Whisper small: "Morning sunshine. I hope your children
+    disappoint you. I don't have children. Plenty of time then. Congratulations dude, you're officially better than us
+    at being miserable."), then the team's laughter; no other words.
+  - Every character on model against the sheets: Chaz (brown hair, cream horns, piercings, headphones round his neck,
+    the X-eyed hoodie, tattoos), Ron (grey hair and goatee, ram horns, navy polo, fluffy tail), Gary (brown hair,
+    teal-tipped horns, round glasses, argyle vest, shorts, lanyard), Piper (long peach hair, crop top, jacket, pink and
+    cream leggings, white boots), Karen (blonde bob, black horns, black suit); Stan as ever. The trophy as `P07`, with
+    "EMPLOYEE OF ETERNITY" on its plaque.
+  - Cuts: 0–4.7 the exchange · 4.7–6.6 Chaz · 6.6–9.1 Stan · 9.1–14.6 the team chatting in the aisle (Gary reads a
+    report and drops it on a cubicle desk) · 14.6–18.2 Karen sets the trophy by the lava lamp · 18.2–21.7 Chaz's
+    congratulations · 21.7–25.3 the finger (clear; not refused) · 25.3–28.1 everyone laughs · 28.1–30.0 Stan lifts the
+    trophy into a drawer at the desk's right and it shuts.
+  - Differences from the package, for the author: Stan is not in the chatting cut, so my "head comes up at the word
+    work" beat is not there (it was my own proposal); the drawer pops open between two drawings rather than sliding;
+    the real skull and the plain mug stay, as in take 1, so the two takes match.
+  - Free fixes here: the watermark taken out (`remove_watermark.py --grow 2`: this take's outlined lettering needed the
+    mask two pixels wider, or the fill left two light spots); the cel pass `cel_look.py --full`: strict twos, the
+    "now" grade, 721 frames, 30.04 s, no drawing held one frame, still areas steadier than the source (0.048 against
+    0.088). Checked at 2× on Ron, Chaz and Gary: no blotches or ghosts. `out/takes/K02_cel.mp4`; last frame
+    `out/frames/K02_last_frame.png`.

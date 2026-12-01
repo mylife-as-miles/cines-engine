@@ -241,3 +241,5 @@ Everyone laughing at the office's most miserable man, including him, almost; and
 ## Take log
 
 - Package written 1 December 2026; clips uploaded (free); quotes A 12.5, B 75. Waiting for the author's go.
+- Not run: the author sent CapCut take 2 the same evening with every character on model (see the K02 take log). Nothing
+  spent; the uploads stay on Higgsfield unused.
