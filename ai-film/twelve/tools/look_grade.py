@@ -107,7 +107,7 @@ PRESETS = {
                      sh_b=1.0, vig=0.18),
     'press': dict(sat=0.52, sat_warm=1.00, warm_gold=16.0, neutral_blue=0.85, neutral_green=0.4, knee=0.70, mid=0.90,
                   gamma=1.20, snow=0.35, pool=0.0, pool_r=0.0, warm_keep=0.5, shoulder=0.68, ceil=0.86, floor=2.5,
-                  sh_b=1.0, vig=0.24),
+                  sh_b=1.0, vig=0.24, skin_guard=1.0, blue_a=0.85),
     'street': dict(sat=0.50, sat_warm=0.45, warm_gold=6.0, neutral_blue=0.75, neutral_green=0.4, knee=0.75, mid=0.85,
                    gamma=1.55, snow=0.55, pool=0.55, pool_r=0.07, warm_keep=0.6, shoulder=0.70, ceil=0.82, floor=2.0,
                    sh_b=-1.5, vig=0.25),
@@ -162,11 +162,23 @@ def grade_preset(bgr, P, k=1.0, festive=0.0, seed=0):
         f_red, f_gold, f_h = festive_weight(L, a, b)
     t0 = 0.0722 * x[..., 0] + 0.7152 * x[..., 1] + 0.2126 * x[..., 2]
     warm = np.clip((b - 4) / 16, 0, 1) * np.clip((x[..., 2] - x[..., 0]) * 5, 0, 1)
+    if P.get('skin_guard'):
+        # skin is warm but soft (low chroma, not a light): without this it took the warm saturation and gold push in
+        # blotches (rust-orange patches on the faces in the press takes). Only strong colour (red boxes, ribbons,
+        # tree) or bright lights (candles, lamps, windows) count as warm.
+        C0 = np.sqrt(a * a + b * b)
+        h0 = np.degrees(np.arctan2(b, a))
+        keep = np.maximum(np.maximum(np.clip((C0 - 22) / 12, 0, 1), np.clip((L - 70) / 12, 0, 1)), np.clip((h0 - 52) / 10, 0, 1))
+        warm = warm * (1 - P['skin_guard'] * (1 - keep))
     cold = np.clip(-b / 12, 0, 1)
     green = np.clip(-a / 8, 0, 1)
     s = P['sat'] + P['sat_warm'] * warm
     s = 1 + k * (s - 1)
     a2 = a * s * (1 - k * P['neutral_green'] * green)
+    if P.get('blue_a'):
+        # a saturated blue carries +a* (violet); taking out only its b* left it magenta / maroon (blue wrapping paper,
+        # blue window): take the +a* of cold pixels down with it, so blue goes to slate grey
+        a2 = np.where(a2 > 0, a2 * (1 - k * P['blue_a'] * cold), a2)
     b2 = b * s * (1 - k * P['neutral_blue'] * cold) + k * P['warm_gold'] * warm * np.clip((t0 - 0.15) * 3, 0, 1)
     x = cv2.cvtColor(np.dstack([L, a2, b2]).astype(np.float32), cv2.COLOR_LAB2BGR)
     t = np.clip(0.0722 * x[..., 0] + 0.7152 * x[..., 1] + 0.2126 * x[..., 2], 1e-4, 1)

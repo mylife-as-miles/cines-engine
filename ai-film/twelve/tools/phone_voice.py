@@ -205,7 +205,7 @@ def drop_frames(x, sr, n, rng, protect=None):
 
 
 # ---------------------------------------------------------------------------------------------- 5. earpiece
-def earpiece(x, sr, drive=1.0):
+def earpiece(x, sr, drive=1.0, hp=450.0, hp_out=700.0):
     """x is the phone's output at near full volume (peak about 0.9). drive 0 is a perfect (linear) receiver."""
     # the receiver's travel: its low end is driven hardest and squashes first
     lo = signal.sosfilt(signal.butter(2, 900, btype='lowpass', fs=sr, output='sos'), x)
@@ -217,12 +217,12 @@ def earpiece(x, sr, drive=1.0):
     y = y + drive * (0.09 * y ** 2 - 0.07 * y ** 3)
     y = signal.sosfilt(signal.butter(1, 30, btype='highpass', fs=sr, output='sos'), y)   # the DC it makes
     # the receiver's response: no bass, a hump near 1.1 kHz, a firmer one near 2.8 kHz, little above 4.5k
-    y = signal.sosfilt(signal.butter(3, 450, btype='highpass', fs=sr, output='sos'), y)
+    y = signal.sosfilt(signal.butter(3, hp, btype='highpass', fs=sr, output='sos'), y)
     for f, g, q in [(1100, 3.0, 1.1), (2800, 3.5, 2.0), (3900, -3.0, 2.0)]:
         b, a = peaking(f, g, q, sr); y = signal.lfilter(b, a, y)
     y = signal.sosfilt(signal.butter(4, 5200, btype='lowpass', fs=sr, output='sos'), y)
     # heard from outside, not sealed to an ear: the bottom goes further
-    y = signal.sosfilt(signal.butter(1, 700, btype='highpass', fs=sr, output='sos'), y)
+    y = signal.sosfilt(signal.butter(1, hp_out, btype='highpass', fs=sr, output='sos'), y)
     return y
 
 
@@ -264,6 +264,9 @@ def main():
     ap.add_argument('--line-noise', type=float, default=-52.0, help='the line\'s own faint noise, dB under her speech')
     ap.add_argument('--air', type=float, default=-30.0, help='the street\'s far reflections, dB under the direct sound')
     ap.add_argument('--drive', type=float, default=0.8, help='the earpiece\'s distortion: 0 clean, 0.8 slight (about 4 %%), 1.5 rough')
+    ap.add_argument('--receiver-hp', type=float, default=450.0, help='where the earpiece loses its bass (Hz)')
+    ap.add_argument('--outside-hp', type=float, default=700.0,
+                    help='how much more bass goes because we hear the phone from outside the ear (Hz; lower keeps more)')
     ap.add_argument('--no-clean', action='store_true', help='skip stage 1 (the input is already a clean voice)')
     ap.add_argument('--json', help='where to write the phrase times (default: beside the output)')
     ap.add_argument('--seed', type=int, default=8)
@@ -336,7 +339,7 @@ def main():
     v48 = signal.resample_poly(v8, 6, 1)
     # 5. the earpiece   6. the street
     v48 = v48 / (np.max(np.abs(v48)) + 1e-9) * 0.9
-    v48 = earpiece(v48, OUT_SR, a.drive)
+    v48 = earpiece(v48, OUT_SR, a.drive, a.receiver_hp, a.outside_hp)
     v48 = street(v48, OUT_SR, a.air, rng)
     # 7. out: trimmed to the pad, peak at --peak
     t0 = lead / WORK_SR
