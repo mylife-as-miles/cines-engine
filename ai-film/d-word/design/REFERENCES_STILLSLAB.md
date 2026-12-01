@@ -78,3 +78,77 @@ white; we take its composition and staging, not its grade (the D-Word stays in c
 | 27, 31 | A tiny figure in one window of a huge façade | Takes 9–12, Stan made small by the architecture (isolated by composition) |
 | 26 | The boss large in the foreground, the hero small in a far window | Take 8, Karen large, Stan small |
 | 41, 50 | The hero alone in a wide street, hands on his head; bent over, looking down | Take 9 and 12, the body language of the realisation (kept small, no breakdown) |
+
+## Fantastic Mr. Fox: the frames chosen (263 looked at, 1 December)
+
+Gallery frames are `https://cdn.stillslab.com/movies/fantastic-mr-fox_frames/fantastic-mr-fox_frame_N.webp`. Stop-motion in
+a warm amber grade; we take the square-on staging, who is centred and who is cut by the edge, and the deadpan, not the grade
+or the puppet look.
+
+| Frame | What it shows | For |
+| --- | --- | --- |
+| 169 | Bean on the phone at his desk, square-on and centred, a narrow office walled with colour-coded files on both sides | Take 2 and 14, Stan's desk square-on with the cubicle as a symmetrical box round him; take 13, Stan answering the phone without leaving the centre |
+| 32 | Badger at his desk square-on behind lamp, phone and papers; Mr. Fox's shoulder and ear cut by the left edge in the foreground | Take 2, the arrival exchange: Stan centred and working, Chaz cut by the frame edge, leaning on the partition |
+| 17 | Mr. Fox in close-up, square-on, a wide toothy grin held, bars behind him | Take 5, Stan's forced laugh in close-up: the smile as a performed shape, held too long, the eyes not joining in |
+| 11 | Mr. Fox grinning broadly beside Felicity, who gives him a flat sidelong look; a frontal two-shot | Take 5, the laugh that lands wrong: one face performing, the face beside it not buying it ("Dude.") |
+| 296 | Two foxes at the left and right edges in the foreground, both looking at Kylie, who stands small and centred in the depth of a white aisle | Take 5, "Both of them stop": Chaz and Ron as the frame's edges, Stan alone in the middle being stared at |
+| 252 | Three masked faces in a row against a flat yellow wall, square-on, looking into the lens, blank | Take 5 and 11, the deadpan group reaction ("Are we in trouble?", "We got noodles"): the faces still, the joke in the stillness, flat bright colour behind |
+| 303 | Square-on end of a supermarket aisle, symmetrical shelves both sides, the animals dancing small in the middle of the floor | Take 4, the celebration: the ensemble small inside a symmetrical set that does not change while they cut loose |
+| 236 | Insert: a shop clock square-on on a flat façade, centred between two windows | Take 4, the clock: five seconds, framed flat and dead centre, nothing else to look at |
+
+## Spider-Man: Into the Spider-Verse: the frames chosen (385 looked at, 1 December)
+
+Gallery frames are `https://cdn.stillslab.com/movies/spider-man-into-the-spider-verse_frames/spider-man-into-the-spider-verse_frame_N.webp`.
+CG with a printed-comic finish; we take the comic timing, the crowded frames and Peter B.'s body language, not the halftone
+and colour offset.
+
+| Frame | What it shows | For |
+| --- | --- | --- |
+| 267 | Aunt May's front room: Peter B. lunging into the lens in the foreground, Spider-Ham and Gwen crammed behind him, May on the stairs | Take 5 and 11, Chaz and Ron's chaos: whole bodies in the frame, one of them pushing into the lens, the room crowded by two people |
+| 290 | Three heads in one frame: Miles in the foreground, Peter B. leaning in from the right edge with a weary look, Gwen between them | Take 5, "Chaz and Ron exchange a look" past Stan's head; take 11, the two leaning into Stan's cubicle from the edge ("Are you seriously working?") |
+| 169 | Peter B. in the diner, eyes half shut, a whole doughnut going into his mouth | Take 11 and 13, Ron and the noodles: eating as contentment, played big; for Stan, the schlub at ease that hides the rest |
+| 220 | A train carriage: Gwen at the left edge, eyes down; Miles at the right edge glancing at her; a stranger's feet up on the seats between them | Take 6, "Did you need something?" "No." "Okay.": the awkward pause with the two at opposite edges and a background joke still going in the middle |
+| 170 | A diner booth side-on: Peter B. slumped back at one end, Miles upright at the other, fries and cups between them | Take 7, Stan and Gary at the round table: two energies across one table; Peter B.'s slump for Stan's posture |
+| 182 | The back of a monitor centred on a cluttered desk, Peter B.'s red elbows poking out either side, "CLACKITY CLACKITY" across the window | Take 11, Stan hiding in the pointless report, the monitor a wall in the middle of the frame; take 14, Stan turning back to his monitor |
+| 295 | Peter B., unmasked, in profile at a sunlit window, alone, quiet, mouth set | Take 12 and 14, Stan's private face: no breakdown, a man looking at nothing while no one watches; the camera stays |
+| 158 | Peter B. close, bruised and unshaven, heavy eyelids, a tired worried look down | Take 10 and 12, the tired eyes (search phrase 10): the face of the man who makes the jokes, between jokes |
+
+## Spider-Man: Across the Spider-Verse: the frames chosen (478 looked at, 1 December)
+
+Gallery frames are `https://cdn.stillslab.com/movies/spider-man-across-the-spider-verse_frames/spider-man-across-the-spider-verse_frame_N.webp`.
+The film's colour follows its characters' feelings; the D-Word's does not (Hell stays bright whatever Stan feels), so these
+three are for their framing only.
+
+| Frame | What it shows | For |
+| --- | --- | --- |
+| 164 | Miles at a rooftop party, half hidden between two out-of-focus shoulders in the foreground, the crowd behind him laughing in warm evening light; he looks off to one side | Takes 6 to 9, the film's visual device: Stan lonely inside a world that is still having fun, the isolation done by the framing (foreground bodies cutting him off), the party left warm and bright |
+| 467 | Miles in the foreground of a dark hall, looking back; through a doorway behind him, his mother in a bright yellow kitchen | Take 9, the others' lives lit beyond a doorway or the elevator doors, Stan in the foreground; take the frame within the frame, not the dark side of it |
+| 104 | A school counsellor at her desk, square-on: filing cabinets, a wall clock, a pinboard, papers; she looks sideways at someone off screen with tired patience, the monitor at the right edge | Take 14, Karen answering Stan without stopping work ("Why would anyone do that?"); take 8, the acting of her flat "No." |
+
+## My Neighbor Totoro: the frames chosen (244 looked at, 1 December)
+
+Gallery frames are `https://cdn.stillslab.com/movies/my-neighbor-totoro_frames/my-neighbor-totoro_frame_N.webp`. Hand-painted
+backgrounds; we take the stillness, the empty frame held, and ordinary gestures done with care.
+
+| Frame | What it shows | For |
+| --- | --- | --- |
+| 70 | An empty corridor at dusk, windows down one side, a box at the far end, no one in it | Take 9, the first hold after everyone has gone: the aisle of the floor empty, held as if someone might still walk through |
+| 222 | Still life: a chair on a veranda with a sketchbook and an open paint box, a glass with a brush, sun striped through the blinds; whoever was here has gone | Take 9, the empty chairs with their owners' things left on them; take 12, the award and the badge on Stan's desk held as a still life |
+| 220 | From a dark interior through an open door: a bright green field with stepping stones, the children tiny in the distance | Take 9, the others' lives happening somewhere else: the door or the elevator held after they have gone through |
+| 97 | Father at his desk, back to us, books stacked round him; the wall is open onto a bright summer garden where a child runs past, small | Take 11, Stan comfortable at work while life goes on beyond the cubicle; take 14, the camera staying on his back as he types |
+| 216, 217 | Father buried in books at his desk at night under a lamp, head down; the same frame as he looks up and off with a half-smile | Take 11, absorbed in the work; takes 13 and 14, the same frame with one change, the head coming up ("Karen?"), held so the small move counts |
+| 98 | Close at the desk: pen in hand, an open book, crumpled paper, scissors, a cup | Take 11, the inserts of hands at ordinary tasks: alphabetising, cleaning the desk, filling in the report |
+| 45 | Mei alone in a bare attic room, small at the right of frame, light from an open window | Take 12, Stan small in a room bigger than he is, nothing in it but the light, held still |
+
+## Search phrases: not reached (1 December)
+
+`https://stillslab.com/filter` takes the query as a URL parameter (the site's own search template is
+`https://stillslab.com/filter?search={search_term_string}`), but the page carries no results itself: its script loads them
+afterwards from `stillslab.com/data/frames`, and that address answers 403 from Cloudflare to any request that is not a
+browser, with or without a search term. That is the site's protection, so it was not worked around and the twelve phrases
+were not run; whether text search needs an account was not reached either. In a browser the phrases open as, for example,
+`https://stillslab.com/filter?search=Symmetrical+office+cubicles`. Meanwhile the galleries above answer several of them:
+2 (lonely character surrounded by people), Across the Spider-Verse 164; 4 (awkward smile medium close-up), Fantastic Mr. Fox
+17 and 11; 5 (deadpan reaction shot), Fantastic Mr. Fox 252 and 296; 6 (character framed through doorway), Across the
+Spider-Verse 467; 8 (empty office wide shot, negative space), Totoro 70; 10 (tired eyes), Into the
+Spider-Verse 158; 12 (static symmetrical office interior), Fantastic Mr. Fox 169.
