@@ -19,3 +19,10 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
   author's word on the proposed lines.
 - Next: check the tests (words, faces against the sheets, style, the filter), then the 2D AUTEUR prompts for the
   fourteen takes with the StillsLab and FrameThrower references per take.
+- **Takes 1 and 2 are made** (the author's CapCut takes; take 2's chatting cut, laugh and drawer redrawn on MAGI-2,
+  45 credits; balance 890.34) and, with the intro, all three are in the takes' own colours (the author: "I prefer the
+  original color"; no "now" grade; a darkening on every re-encode in the tools found and fixed).
+- **First cut, 1 December:** `out/cuts/D-WORD_intro_take1_take2_v1.mp4`: intro (v5), take 1, take 2, straight cuts,
+  1920x1080 at 24 fps, 90.08 s, -16.2 LUFS, peak -1.3 dBFS (`tools/merge_parts.py`).
+- **Take 3 package written:** `prompts/K03_nobody-died.md` (L11–L15, ten cuts, 30 s). Waiting for the author's CapCut
+  take.

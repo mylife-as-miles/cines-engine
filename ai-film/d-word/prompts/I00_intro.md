@@ -186,3 +186,9 @@ A busy, bright, funny workplace everyone seems to love, and one tired man in the
   joins. Intro with it: `out/intro/D-WORD_intro_v4.mp4` (30.0 s, −15.6 LUFS, peak −4.1 dBFS).
 - **Approved (1 December).** The author on the singer's voice and the jump to the ending: "Yes it was awesome..".
   The intro is `out/intro/D-WORD_intro_v4.mp4`.
+- **Original colour (1 December).** The author: "Now do the same thing to K01 and the intro". Rebuilt from the same
+  MAGI-2 picture without the "now" grade: the horns recoloured into a yuv444p file, the same layered cel pass on strict
+  twos with `--no-grade` (rendered in full colour, then each cut matched back to the generated picture: gains +2 to +4%),
+  and the same assembly (title animation, cards, the Lyria theme cut). Picture 0–20 s against the generated picture:
+  L +1.5, a +0.1, b −0.6 (v4 with the grade: L −4.9, a +1.6, b +1.5); twos checked.
+  `out/intro/D-WORD_intro_v5_original.mp4`; v4 stays as it was.
