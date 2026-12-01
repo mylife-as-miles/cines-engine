@@ -51,3 +51,8 @@
     punchline in take 11 and would be spent early in take 9; and the corner builds over three uses: a clerk stops for
     work (take 1), with no work they walk past (take 9), they stop only to tease him and the noodles are not for him
     (take 11). Staging take 11 in the same aisle layout is my proposal, not yet confirmed.
+- **Colour (1 December, on take 2):** the author: "I prefer the original color". The takes keep their own colours: the
+  cel pass runs with `--no-grade` (strict twos and the clean ink only), matched back to the take cut by cut. Found
+  while doing it: every re-encode in the tools (OpenCV frames to yuv420p) darkened the picture about 2 L, three times
+  over on take 2; in-between files are now yuv444p and the final encode uses accurate conversion. The "now" grade
+  (chosen on T01) stays on the intro and take 1 until the author says otherwise.

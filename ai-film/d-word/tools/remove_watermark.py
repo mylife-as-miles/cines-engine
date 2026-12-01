@@ -8,13 +8,19 @@ outline that still read as the word; the plain fill leaves only a short blur whe
 mask too; left out, each was a small island that the fill turned into a dark dot.
 Sound is kept as it is.
 
-Usage: remove_watermark.py IN.mp4 OUT.mp4 X0 Y0 X1 Y1 [--grow PX] [--check DIR]   (search box as frame fractions)
+Usage: remove_watermark.py IN.mp4 OUT.mp4 X0 Y0 X1 Y1 [--grow PX] [--pix-fmt yuv444p] [--check DIR]   (search box as frame fractions)
 """
 import subprocess
 import sys
 
 import cv2
 import numpy as np
+
+# Colour: every re-encode to yuv420p shifted the picture (1 Dec 2026, take 2: about -2 L each time, three times
+# over: the author saw it, "I prefer the original color"). In-between files can be yuv444p (--pix-fmt yuv444p:
+# no shift); the conversion uses accurate rounding and full chroma, which halves the shift on the one final 420.
+SWS = ["-sws_flags", "bicubic+accurate_rnd+full_chroma_int"]
+
 
 
 def find_mask(path, box, grow=0):
@@ -51,6 +57,7 @@ def main():
     box = [float(v) for v in sys.argv[3:7]]
     check = sys.argv[sys.argv.index("--check") + 1] if "--check" in sys.argv else None
     grow = int(sys.argv[sys.argv.index("--grow") + 1]) if "--grow" in sys.argv else 0
+    pix = sys.argv[sys.argv.index("--pix-fmt") + 1] if "--pix-fmt" in sys.argv else "yuv420p"
     mask = find_mask(inp, box, grow)
     print("mask pixels:", int((mask > 0).sum()))
     cap = cv2.VideoCapture(inp)
@@ -60,7 +67,7 @@ def main():
         cv2.imwrite(f"{check}/wm_mask.png", mask)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                             "-r", str(fps), "-i", "-", "-i", inp, "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
-                            "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "copy", out],
+                            "-crf", "12", "-preset", "slow", *SWS, "-pix_fmt", pix, "-c:a", "copy", out],
                            stdin=subprocess.PIPE)
     i = 0
     while True:

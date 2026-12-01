@@ -15,7 +15,7 @@ too (a light streak, a dark wedge); a row fill for the line (boxy smears); the w
 only what moved (left pieces of the tip where it swings in the first frames); the whole zone in the frames before the
 hand (the fill's smudges beside the line showed, and the paper arrives sooner).
 
-Usage: paint_out_tail.py IN.mp4 OUT.mp4 [--check DIR]   (box and colours below are for that clip, at 1920x1080)
+Usage: paint_out_tail.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]   (box and colours below are for that clip, at 1920x1080)
 """
 import subprocess
 import sys
@@ -26,6 +26,12 @@ import numpy as np
 BOX = (960, 640, 1110, 915)     # x0, y0, x1, y1
 TIP_MAX_Y = 780                 # the cream tip lies above this; the cream paper Stan signs lies below
 STILL_FRAMES = 60               # 0-2.4 s at 25 fps: before Stan's hand reaches the zone
+
+# Colour: every re-encode to yuv420p shifted the picture (1 Dec 2026, take 2: about -2 L each time, three times
+# over: the author saw it, "I prefer the original color"). In-between files can be yuv444p (--pix-fmt yuv444p:
+# no shift); the conversion uses accurate rounding and full chroma, which halves the shift on the one final 420.
+SWS = ["-sws_flags", "bicubic+accurate_rnd+full_chroma_int"]
+
 
 
 def colour_mask(f):
@@ -82,6 +88,7 @@ def column_fill(img, mask):
 def main():
     inp, out = sys.argv[1], sys.argv[2]
     check = sys.argv[sys.argv.index("--check") + 1] if "--check" in sys.argv else None
+    pix = sys.argv[sys.argv.index("--pix-fmt") + 1] if "--pix-fmt" in sys.argv else "yuv420p"
     cap = cv2.VideoCapture(inp)
     fps = cap.get(cv2.CAP_PROP_FPS)
     frames = []
@@ -113,7 +120,7 @@ def main():
 
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                             "-r", str(fps), "-i", "-", "-i", inp, "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
-                            "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "copy", out],
+                            "-crf", "12", "-preset", "slow", *SWS, "-pix_fmt", pix, "-c:a", "copy", out],
                            stdin=subprocess.PIPE)
     tip_zone = zone.copy()  # the tip's part of the zone: only the blue pen ever crosses it, so the plate covers it
     tip_zone[TIP_MAX_Y - 35:] = 0  # all, every frame (the tip swings at the start and its edges escaped the colours)

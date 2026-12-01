@@ -14,7 +14,7 @@ to the base frame size. A segment's sound crossfades over 0.06 s at each end;
 "base_tail": seconds lets the base take's sound die away under the new cut instead (take 2's laughter into the drawer);
 "sound_from" and "sound_src" take the segment's sound from a third file (the redrawn drawer keeps take 1's drawer sound).
 
-Usage: splice_takes.py SPEC.json OUT.mp4
+Usage: splice_takes.py SPEC.json OUT.mp4 [--pix-fmt yuv444p]
 """
 import json
 import os
@@ -28,6 +28,12 @@ import soundfile as sf
 
 SR = 48000
 XF = 0.06
+
+# Colour: every re-encode to yuv420p shifted the picture (1 Dec 2026, take 2: about -2 L each time, three times
+# over: the author saw it, "I prefer the original color"). In-between files can be yuv444p (--pix-fmt yuv444p:
+# no shift); the conversion uses accurate rounding and full chroma, which halves the shift on the one final 420.
+SWS = ["-sws_flags", "bicubic+accurate_rnd+full_chroma_int"]
+
 
 
 def read_frames(path, size=None):
@@ -53,6 +59,7 @@ def read_sound(path, tmp, name):
 def main():
     spec = json.load(open(sys.argv[1]))
     out = sys.argv[2]
+    pix = sys.argv[sys.argv.index("--pix-fmt") + 1] if "--pix-fmt" in sys.argv else "yuv420p"
     fps = spec.get("fps", 24)
     tmp = tempfile.mkdtemp()
     base = read_frames(spec["base"])
@@ -94,7 +101,7 @@ def main():
     sf.write(wav, sound, SR)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                             "-r", str(fps), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
-                            "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
+                            "-crf", "12", "-preset", "slow", *SWS, "-pix_fmt", pix, "-c:a", "aac", "-b:a", "256k",
                             "-t", f"{len(base) / fps + 0.05:.3f}", out], stdin=subprocess.PIPE)
     for f in base:
         enc.stdin.write(f.tobytes())

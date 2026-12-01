@@ -40,6 +40,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # its sibling to
 
 INK_BGR = np.array([28, 24, 38], np.float32)  # the sheets' dark brown line
 
+# Colour: every re-encode to yuv420p shifted the picture (1 Dec 2026, take 2: about -2 L each time, three times
+# over: the author saw it, "I prefer the original color"). In-between files can be yuv444p (--pix-fmt yuv444p:
+# no shift); the conversion uses accurate rounding and full chroma, which halves the shift on the one final 420.
+SWS = ["-sws_flags", "bicubic+accurate_rnd+full_chroma_int"]
+
+
 
 def find_cuts(frames, thresh=20.0):
     cuts, prev = [0], None
@@ -442,7 +448,29 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
         yield np.clip(out, 0, 255).astype(np.uint8), ci, log
 
 
-def render_full(frames, src_fps, cuts, out_fps, rng, gate_thr=8.0):
+def colour_match(src_samples, drawn_samples, pix="yuv420p"):
+    """Per-channel gains that bring drawings back to the source's own colour: what the re-inking (thicker dark lines)
+    and the one final encode take away, measured on sample drawings sent through that same encode and decoded."""
+    import tempfile
+    h, w = drawn_samples[0].shape[:2]
+    tmp = tempfile.mktemp(suffix=".mp4")
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
+                            "-r", "24", "-i", "-", "-c:v", "libx264", "-crf", "14", *SWS, "-pix_fmt", pix, tmp],
+                           stdin=subprocess.PIPE)
+    for f in drawn_samples:
+        enc.stdin.write(np.ascontiguousarray(f).tobytes())
+    enc.stdin.close()
+    enc.wait()
+    dec = subprocess.run(["ffmpeg", "-v", "error", "-i", tmp, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                         capture_output=True, check=True).stdout
+    os.remove(tmp)
+    back = np.frombuffer(dec, np.uint8).reshape(-1, h, w, 3)
+    want = np.mean([f.reshape(-1, 3).astype(np.float64).mean(0) for f in src_samples], 0)
+    got = np.mean([f.reshape(-1, 3).astype(np.float64).mean(0) for f in back], 0)
+    return np.clip(want / np.maximum(got, 1), 0.9, 1.1).astype(np.float32)
+
+
+def render_full(frames, src_fps, cuts, out_fps, rng, gate_thr=8.0, grade=True, pix="yuv420p"):
     """Whole-frame redraw on strict twos (the --full mode), for takes where no clean still background can be had: the
     camera moves, or a character stays in one place the whole cut, so a median plate would mix his poses into the wall
     (take 1, Gary's cut: wall colour showed through his face). Each drawing is the source frame cleaned, inked and
@@ -450,7 +478,7 @@ def render_full(frames, src_fps, cuts, out_fps, rng, gate_thr=8.0):
     kept, so still areas stay dead still instead of shimmering from one drawing to the next."""
     n_out = int(round(len(frames) / src_fps * out_fps))
     cut_t = [c / src_fps for c in cuts]
-    cut_mean, shown, ref, cur = {}, None, None, None
+    cut_mean, cut_gain, shown, ref, cur = {}, {}, None, None, None
     lab = lambda f: cv2.cvtColor(f, cv2.COLOR_BGR2LAB).astype(np.float32)
     for k in range(n_out):
         t = k / out_fps
@@ -462,7 +490,16 @@ def render_full(frames, src_fps, cuts, out_fps, rng, gate_thr=8.0):
             if ci not in cut_mean:
                 cut_mean[ci] = np.mean([f.reshape(-1, 3).astype(np.float32).mean(0)
                                         for f in frames[cuts[ci]:cuts[ci + 1]:3]], 0)
-            img = tv_grade(clean_and_ink(frames[src], rng, 0.0), mean=cut_mean[ci]).astype(np.float32)
+            img = clean_and_ink(frames[src], rng, 0.0)
+            if grade:  # off: the generated colours kept (the author on take 2, 1 Dec: "I prefer the original color")
+                img = tv_grade(img, mean=cut_mean[ci])
+                img = img.astype(np.float32)
+            else:  # and matched back to them, cut by cut (see colour_match)
+                if ci not in cut_gain:
+                    samp = frames[cuts[ci]:cuts[ci + 1]][::max(1, (cuts[ci + 1] - cuts[ci]) // 4)][:4]
+                    cut_gain[ci] = colour_match(samp, [clean_and_ink(f, np.random.default_rng(0), 0.0) for f in samp],
+                                                pix)
+                img = np.clip(img.astype(np.float32) * cut_gain[ci][None, None, :], 0, 255)
             L = lab(frames[src])
             if kd == k0 or shown is None:
                 shown, ref = img, L
@@ -493,6 +530,8 @@ def main():
     ap.add_argument("--look", default="paint", choices=["paint", "tv"], help="background style with --paint-bg")
     ap.add_argument("--layers", default=None, help="JSON: per cut, a list of regions {x0, x1, step: 2|3|adaptive}")
     ap.add_argument("--full", action="store_true", help="whole-frame redraw on strict twos, tv look, no still plate")
+    ap.add_argument("--no-grade", action="store_true", help="with --full: keep the source colours (no tv grade)")
+    ap.add_argument("--pix-fmt", default="yuv420p", help="yuv444p for an in-between file (no colour shift)")
     a = ap.parse_args()
 
     cap = cv2.VideoCapture(a.inp)
@@ -524,8 +563,8 @@ def main():
         h, w = frames[0].shape[:2]
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                                 "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
-                                "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
-        for img in render_full(frames, src_fps, cuts, a.fps, rng):
+                                *SWS, "-pix_fmt", a.pix_fmt, tmp], stdin=subprocess.PIPE)
+        for img in render_full(frames, src_fps, cuts, a.fps, rng, grade=not a.no_grade, pix=a.pix_fmt):
             enc.stdin.write(img.tobytes())
         enc.stdin.close()
         enc.wait()
@@ -541,7 +580,7 @@ def main():
         h, w = frames[0].shape[:2]
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                                 "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
-                                "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+                                *SWS, "-pix_fmt", a.pix_fmt, tmp], stdin=subprocess.PIPE)
         log = []
         if a.twos:
             for cut in spec:
@@ -565,7 +604,7 @@ def main():
     h, w = frames[0].shape[:2]
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                             "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
-                            "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+                            *SWS, "-pix_fmt", a.pix_fmt, tmp], stdin=subprocess.PIPE)
     cache = {}
     for k in range(n_out):
         t = k / a.fps

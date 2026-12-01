@@ -231,3 +231,9 @@ Everyone laughing at the office's most miserable man, including him, almost; and
   on-model team plus `P07`'s trophy) held and is laid in at 25.33–27.67 s. Take 2 now: `out/takes/K02_cel.mp4`, 721
   frames, 30.04 s, twos checked, the five lines word for word (Whisper). Spent on take 2: 45 credits (Runs C, D, E, F);
   balance 890.34.
+- **Original colour (1 December):** the author: "I prefer the original color". Rebuilt without the "now" grade
+  (`cel_look.py --full --no-grade`), with in-between files in yuv444p (`--pix-fmt yuv444p` on the watermark, tail and
+  splice steps) because each yuv420p re-encode had darkened the picture about 2 L, and each cut's colour matched back
+  to the take (`colour_match`). Measured against the CapCut take on its own cuts: L −0.9, a −0.2, b +0.2 (the graded
+  version was L −7.2, a +1.6, b +3.0). `out/takes/K02_cel.mp4` is now this version; the graded one is kept as
+  `out/takes/K02_cel_now-grade.mp4`. Twos checked.
