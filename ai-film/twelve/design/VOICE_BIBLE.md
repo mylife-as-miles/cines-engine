@@ -2,7 +2,7 @@
 
 How the film sounds when people speak and sing, and when they do not. Built on the production draft of the screenplay (29 November 2026). Everything here is a proposal until the author approves it; once approved, each speaker's **Voice DNA** paragraph is copied unchanged into every auteur video prompt in which that voice is heard (the template's VOICE DNA block).
 
-The line book, every spoken and sung line with its clip, speaker, film time and delivery, is `audio/lines.json` (23 lines, 7 voices).
+The line book, every spoken and sung line with its clip, speaker, film time and delivery, is `audio/lines.json` (24 lines, 8 voices).
 
 Why this file exists: the author, 30 November, when I asked whether the voices that are never seen should be made here or in CapCut: **"Have you forgotten the workflow... We work with voice Bible"**. I had written those voices as "laid in the edit". That was not the author's workflow, and a take that hears only half a telephone call tends to fill the other half with words of its own.
 
@@ -10,7 +10,7 @@ Why this file exists: the author, 30 November, when I asked whether the voices t
 
 ## 1. Principles
 
-1. **Few words.** The film has 114 spoken words in 2 minutes 55. No voice explains what the picture shows.
+1. **Few words.** The screenplay has 114 spoken words in 2 minutes 55; the news voice added on 1 December brings it to 140. No voice explains what the picture shows.
 2. **No music.** The only tunes in the film are a brass band on a cheap radio at the top, and a small child singing a carol alone.
 3. **Every voice but two comes through something.** A crowd, a loudspeaker, a telephone, a window, a television. Only the Mother and Daniel are heard from their own mouths. The thing a voice comes through is part of its sound and is written in every prompt (section 6).
 4. **Both sides of a conversation are in the same take.** Where the script gives Anna words, they are in that clip's prompt, at their times, in her voice. In clip F the script gives her none: there Daniel answers a voice we do not hear, and the prompt says so.
@@ -32,6 +32,7 @@ Why this file exists: the author, 30 November, when I asked whether the voices t
 | C06 | ANNA | 5 | Only ever through a telephone: at his ear (G, H), from the snow (K) |
 | V01 | THE REPORTER | 1 | One clear voice out of the crowd below the steps (D) |
 | V02 | THE PRESS | 1 (three shouts) | A wall of voices in front of the steps (D) |
+| V03 | THE NEWSREADER | 1 | A television that is never seen, in the corridor, over the Detective's face (take 1). Added on 1 December at the author's word; not in the screenplay |
 
 The Father, the Young Officer, the officers behind glass and the families never speak a word that can be made out.
 
@@ -55,6 +56,8 @@ Each paragraph describes a sound: accent, age, pitch, pace and manner. What a vo
 
 **THE PRESS (V02).** Proposed. Three different reporters shouting across a crowd in British English, each cut off by the next: a man, a woman, a second man. Urgent and competing; none of them is the Reporter.
 
+**THE NEWSREADER (V03).** Proposed. Plain British English, a broadcaster's received pronunciation. A man in his fifties with an even, measured baritone, unhurried and without feeling, as a bulletin is read. Heard only from a television that is never seen: small, boxed, a little thin.
+
 The accent is my reading of the script's own words ("pavement", "jumper", "pyjamas"); the generation pack says only "in English, neutral accent". One word here changes it everywhere.
 
 ---
@@ -65,6 +68,7 @@ Full text and direction for each line are in `audio/lines.json`. Film times are 
 
 | Line | Clip, film time | Who | Words | How |
 | --- | --- | --- | --- | --- |
+| L00 | A (take 1), 0:03 to 0:10 | The Newsreader | "The fourth in four nights, and police say they are no closer to an arrest. The detective leading the inquiry is expected to speak within minutes." | From a television out of sight, over the Detective's face as he walks, as the news plays over the face in Athena's opening. Not in the screenplay: the author, 1 December, to my offer of a news voice: "You can add it"; the words are mine, for the author to change |
 | L01 | D, 0:27 to 0:31 | The Press | "Detective!" / "Four nights, four dead!" / "What about the presents?" | Three voices over each other out of the wall of voices; the last one the clearest |
 | L02 | D, 0:35 | The Reporter | "Is it true he's promised twelve?" | Alone, in the quiet his raised hand has made. Level; she wants an answer |
 | L03 | E | The Mother | "Answer her." | Quiet, shaking, held in |

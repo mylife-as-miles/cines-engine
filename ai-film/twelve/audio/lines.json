@@ -4,6 +4,19 @@
  "note": "Every spoken and sung line, exactly as written. Clips and film times are the plan's (design/BIBLE.md). Voice DNA: design/VOICE_BIBLE.md.",
  "lines": [
   {
+   "id": "L00",
+   "scene": 1,
+   "speaker": "V03",
+   "name": "The Newsreader",
+   "clip": "A (take 1)",
+   "film_time": "0:03-0:10",
+   "say": "The fourth in four nights, and police say they are no closer to an arrest. The detective leading the inquiry is expected to speak within minutes.",
+   "kind": "spoken",
+   "comes_through": "a television that is never seen, in the corridor",
+   "direction": "Even and measured, a bulletin; heard over the Detective's face. Not in the screenplay: added at the author's word on 1 December (\"You can add it\"); the words are mine.",
+   "takes": []
+  },
+  {
    "id": "L01",
    "scene": 2,
    "speaker": "V02",

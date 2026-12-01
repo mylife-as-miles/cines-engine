@@ -10,8 +10,8 @@ is photographed (design/BIBLE.md, "The look", point 5), the same words in all si
 """
 import os, re
 
-LOOK = ("Photographed as Prisoners is: muted and desaturated, colour only where a real lamp puts it; one source at a "
-        "time, so a face is lit from one side and falls into shadow on the other; night nearly black and read by a single light. ")
+LOOK = ("Photographed as Prisoners is: muted and desaturated; one source at a time, a face lit from one side and falling "
+        "into shadow on the other; night nearly black, read by a single light. ")
 DRIVE = "https://drive.google.com/drive/folders/1lIwub0V_jAucUVfEM2Rw6YWdwxXBOlLn"
 
 
