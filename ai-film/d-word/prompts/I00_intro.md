@@ -184,3 +184,5 @@ A busy, bright, funny workplace everyone seems to love, and one tired man in the
   one bar out before "Group shout!", so "The D-Word!" lands at 20.9 s as the animated title lands; then eleven bars on
   into the song's own ending, its final hit at about 28.5 s. Checked: no "Group shout" left; beat even through both
   joins. Intro with it: `out/intro/D-WORD_intro_v4.mp4` (30.0 s, −15.6 LUFS, peak −4.1 dBFS).
+- **Approved (1 December).** The author on the singer's voice and the jump to the ending: "Yes it was awesome..".
+  The intro is `out/intro/D-WORD_intro_v4.mp4`.
