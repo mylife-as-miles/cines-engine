@@ -104,7 +104,7 @@ def grade(bgr, k=1.0, preset=None, festive=0.0, seed=0):
 PRESETS = {
     'corridor': dict(sat=0.70, sat_warm=0.30, warm_gold=3.0, neutral_blue=0.65, neutral_green=0.75, knee=0.70, mid=0.92,
                      gamma=1.18, snow=0.0, pool=0.0, pool_r=0.0, warm_keep=0.0, shoulder=0.62, ceil=0.78, floor=5.0,
-                     sh_b=1.0, vig=0.18),
+                     sh_b=1.0, vig=0.18, blue_a=0.65),
     'press': dict(sat=0.52, sat_warm=1.00, warm_gold=16.0, neutral_blue=0.85, neutral_green=0.4, knee=0.70, mid=0.90,
                   gamma=1.20, snow=0.35, pool=0.0, pool_r=0.0, warm_keep=0.5, shoulder=0.68, ceil=0.86, floor=2.5,
                   sh_b=1.0, vig=0.24, skin_guard=1.0, blue_a=0.85),

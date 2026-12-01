@@ -71,6 +71,31 @@ BEAT = dict(
     music_end=176.0,           # nothing at all from here
     five_rings=179.0,          # the CHILD: "Five... gold... rings!" (about 2.8 s), then 7 s of silence and the title
 )
+# ---- the real takes: edit/beats.json gives each take's first film second (t4, t5, t6), from the cut; every beat of
+# takes 4 to 6 is placed at its time inside its take (from the take prompts, checked against the takes) ----------------
+import os as _os
+if _os.path.exists('edit/beats.json'):
+    _T = json.load(open('edit/beats.json'))
+    if 't4' in _T:
+        _a = _T['t4']; _o = _T.get('t4_anna', 0.0)   # seconds Anna's laid-in line adds before the take's own first line
+        BEAT.update(t4=_a, anna_street=_a + 0.3, twelve_days=_a + _o + 1.0, on_three=_a + _o + 3.0, phone_song=_a + _o + 5.0,
+                    hear_her=_a + _o + 11.2, gate=_a + 13.0, window_song=_a + 14.0, present=_a + 16.0, who=_a + 18.0,
+                    card_v=_a + 19.5, just_v=_a + 22.0, dont_know_v=_a + 24.5, chink=_a + 27.5)
+    if _T.get('no_t4') and 't5' in _T:
+        # no take 4 in the cut (the fallback: take 3 runs on through its street to the tree trunk): the street's
+        # events sit in take 3's street, the hinge (the chink) just before take 5's dark
+        _z = _T['t5']
+        BEAT.update(anna_street=_z - 6.0, twelve_days=_z - 3.0, on_three=_z - 2.8, phone_song=_z - 2.6, hear_her=_z - 2.4,
+                    gate=_z - 6.5, window_song=_z - 2.2, present=_z - 2.0, who=_z - 1.9, card_v=_z - 4.5, just_v=_z - 1.8,
+                    dont_know_v=_z - 1.7, chink=_z - 1.0)
+    if 't5' in _T:
+        _b = _T['t5']
+        BEAT.update(fifth_day=_b + 1.0, face=_b + 6.0, listen_anna=_b + 13.0, garden=_b + 15.0, promise=_b + 20.5,
+                    soft_sound=_b + 26.5, wall_black=_b + 28.9)
+    if 't6' in _T:
+        _c = _T['t6']
+        BEAT.update(count=_c + 1.0, anna_snow=_c + 9.0, glove=_c + 15.0, ring_seated=_c + 17.5, music_end=_c + 24.0,
+                    five_rings=_c + 27.0)
 B = BEAT
 
 # Spoken and sung lines, for the checks and the ducking (start, end, who).
@@ -111,7 +136,7 @@ def bed(inst, t0, t1, gain_db, fade_in, fade_out, note=None, reverse=None, rate=
 # ======================================================================================================================
 # 1  INSTITUTIONAL DREAD  0:00-0:31.3  the corridor, the evidence room, the street doors
 # ======================================================================================================================
-bed('radio_band', 0.0, B['radio_off'], -20, 1.2, 0.03)              # the carol on a cheap radio, stopped mid-line
+bed('radio_band', 0.0, B['radio_off'], -31, 0.4, 0.03)   # far under the bulletin: it masked the words at -20              # the carol on a cheap radio, stopped mid-line
 bed('fluorescent_hum', 1.5, B['white'], -34, 2.5, 0.12)               # the strip lights, gone in the white
 bed('sub', 3.0, 24.6, -24, 7.0, 2.0, note='A1')                       # felt, not heard; clear of the phone by 24.6
 ev(4.0, 14.2, 'contrabass', 'A1', 0.25, 4.5, 0.6, -6, -0.10, 0.5)     # barely audible low strings
@@ -243,7 +268,7 @@ for t, d, note, v in [(B['glove'], 0.9, 'G5', 0.30), (B['glove'] + 0.75, 0.95, '
 # music_end to the end: nothing. Her "Five... gold... rings!" is alone; the black and the title are silent.
 
 # ---- slow moves under the voices (whole score), and the cuts -------------------------------------------------------
-ALL = [[0.0, -5], [10.6, -5], [11.8, 0],                                   # under the TV bulletin
+ALL = [[0.0, -10], [10.6, -10], [11.8, 0],                                   # under the TV bulletin
        [B['white'] - 0.16, 0], [B['white'], -120], [37.9, -120], [38.0, -6],                # the white: silence through the flashbulbs
        [42.4, -6], [44.6, 0],                                              # his silence is the score's (a slow rise)
        [50.4, 0], [51.6, -7], [59.4, -7], [60.8, 0],                       # the Mother

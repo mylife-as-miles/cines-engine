@@ -1,0 +1,9 @@
+{"lead_black_s": 2.0,
+ "takes": [
+  {"video": "out/takes/drafts/TAKE1_final.mp4", "sound": "out/takes/drafts/take1_nomusic.wav", "first": 0, "last": 717, "pad_frames": 3},
+  {"video": "out/takes/drafts/TAKE2_final.mp4", "sound": "out/takes/drafts/take2_nomusic.wav", "first": 0, "last": 707},
+  {"video": "out/takes/drafts/TAKE3_final.mp4", "sound": "out/takes/drafts/take3_nomusic.wav", "first": 7, "last": 720},
+  {"video": "out/takes/drafts/TAKE5_graded.mp4", "sound": "out/takes/drafts/TAKE5_sound.wav", "first": 8, "last": 703},
+  {"video": "out/takes/drafts/TAKE6_graded.mp4", "sound": "out/takes/drafts/TAKE6_sound.wav", "first": 0, "last": 720}
+ ],
+ "tail_black_s": 7.0, "title": "TWELVE", "title_at_s": 1.5}
