@@ -156,12 +156,12 @@ for note in ['F#1', 'G1']:
 org = [(38.5, 'G'), (47.3, 'A'), (55.7, 'F'), (64.1, 'E')]
 for k, (t, note) in enumerate(org):
     d = (org[k + 1][0] if k + 1 < len(org) else 69.9) - t - 0.9
-    ev(t, d, 'organ', note + '3', 0.30, 0.10, 0.3, -18, -0.05, 0.3, dry=0.8)     # 8' (and the 16' under it)
+    ev(t, d, 'organ', note + '3', 0.30, 0.10, 0.3, -16, -0.05, 0.3, dry=0.8)     # 8' (and the 16' under it)
     ev(t + 0.02, d, 'organ', note + '4', 0.20, 0.10, 0.3, -31, 0.10, 0.3, dry=0.8)  # a soft 4': the pipe's edge
 # the cello above in contrary motion: the cell INVERTED (E D F# G). F#3 over F1 under "Mine was the second". Full-bow
 # samples, darkened: the soft-bow ones swell 12 dB by themselves in their first 2 s (earshot heard an "orchestral stab").
 for t, d, note in [(40.5, 9.5, 'E3'), (48.5, 9.0, 'D3'), (56.5, 8.5, 'F#3'), (63.5, 10.5, 'G3')]:
-    ev(t, d, 'cello', note, 0.62, 1.5, 1.1, -19, -0.25, 0.3, lp_hz=2400)
+    ev(t, d, 'cello', note, 0.62, 1.5, 1.1, -21, -0.25, 0.3, lp_hz=2400)
 # along the rope: a child's voice, half speed, from nowhere; gone before Daniel speaks
 bed('child_ghost_partridge', 61.5, 70.6, -26, 3.5, 3.0, reverse=False, rate=0.5)
 # Daniel's bare hand, his hammered band: RINGS the right way up, fi to sol

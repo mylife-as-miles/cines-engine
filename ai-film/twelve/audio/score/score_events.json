@@ -202,7 +202,7 @@
    "vel": 0.3,
    "attack": 0.1,
    "release": 0.3,
-   "gain_db": -18,
+   "gain_db": -16,
    "pan": -0.05,
    "reverb_send": 0.3,
    "dry": 0.8
@@ -228,7 +228,7 @@
    "vel": 0.62,
    "attack": 1.5,
    "release": 1.1,
-   "gain_db": -19,
+   "gain_db": -21,
    "pan": -0.25,
    "reverb_send": 0.3,
    "lp_hz": 2400
@@ -253,7 +253,7 @@
    "vel": 0.3,
    "attack": 0.1,
    "release": 0.3,
-   "gain_db": -18,
+   "gain_db": -16,
    "pan": -0.05,
    "reverb_send": 0.3,
    "dry": 0.8
@@ -279,7 +279,7 @@
    "vel": 0.62,
    "attack": 1.5,
    "release": 1.1,
-   "gain_db": -19,
+   "gain_db": -21,
    "pan": -0.25,
    "reverb_send": 0.3,
    "lp_hz": 2400
@@ -304,7 +304,7 @@
    "vel": 0.3,
    "attack": 0.1,
    "release": 0.3,
-   "gain_db": -18,
+   "gain_db": -16,
    "pan": -0.05,
    "reverb_send": 0.3,
    "dry": 0.8
@@ -330,7 +330,7 @@
    "vel": 0.62,
    "attack": 1.5,
    "release": 1.1,
-   "gain_db": -19,
+   "gain_db": -21,
    "pan": -0.25,
    "reverb_send": 0.3,
    "lp_hz": 2400
@@ -343,7 +343,7 @@
    "vel": 0.62,
    "attack": 1.5,
    "release": 1.1,
-   "gain_db": -19,
+   "gain_db": -21,
    "pan": -0.25,
    "reverb_send": 0.3,
    "lp_hz": 2400
@@ -368,7 +368,7 @@
    "vel": 0.3,
    "attack": 0.1,
    "release": 0.3,
-   "gain_db": -18,
+   "gain_db": -16,
    "pan": -0.05,
    "reverb_send": 0.3,
    "dry": 0.8
