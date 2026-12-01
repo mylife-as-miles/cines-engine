@@ -487,3 +487,9 @@ No spoken words. No music.
 ## FINAL STATE
 Everyone laughing at the office's most miserable man, including him, almost.
 ```
+- **Run E:** sent after the author's "Go: 10", job `d8e8944f-455f-4406-8bbc-4c4a2e4d31a1`. Done, 10 charged; balance
+  900.34. `out/takes/K02_magi_laugh.mp4`. **Failed on the characters**: only the trophy changed (`P07`'s skull on its
+  base, "EMPLOYEE OF ETERNITY" on the plaque). MAGI-2 kept take 1's off-model drawings this time: Chaz with dark red
+  hair, headphones on his head, the single-X hoodie and a tail; Ron with the animal muzzle and brown hair; Gary
+  goat-faced; Piper with short hair (her clothes came right). Same route and the same kind of prompt as Run C, which
+  held: the video reference can win over the sheets. Not laid in; take 2's own laugh stays until the author decides.
