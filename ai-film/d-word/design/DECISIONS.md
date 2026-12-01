@@ -15,3 +15,9 @@
 - **Animation reference libraries kept** (the author: "dont forget this??"): FrameThrower, Animation Reference,
   Sakugabooru, Kisto, StillsLab, in `design/TREATMENT.md`; FrameThrower searched for the film's beats,
   `design/REFERENCES_FRAMETHROWER.md`.
+- **2D terms only (1 December).** The author: the AUTEUR prompts were written for live action; this film is 2D cel
+  animation, so "we will use 2D terms, not 3D terms, not 3D or camera and film terms". A 2D version of the template
+  (same sections, same order, 2D words) is in the skill: `.claude/skills/cines-engine/assets/ai-film/auteur-video-prompt-2d.md`.
+  T01–T03 rewritten with it; camera and lens words appear only in the "not this" lists.
+- **References on Google Drive (1 December).** The 19 cleaned references, at their names here, in the Drive folder
+  "THE D-WORD — Employee of Eternity · references": https://drive.google.com/drive/folders/13k5DlLHwjMTr3FNn5NmjG4EO0xj8SngH

@@ -1,7 +1,7 @@
 # THE D-WORD — the takes
 
 Fourteen takes, 6:10 before trimming to about 6:00. Each take is one generation of 20 to 30 seconds with its own cuts
-inside it (written shot by shot in the AUTEUR prompt), so a scene plays whole, lines on camera, at its own pace. Each take
+inside it (written cut by cut in the 2D AUTEUR prompt, in 2D animation terms only), so a scene plays whole, lines on screen, at its own pace. Each take
 uses three to six reference images (the number that held on TWELVE); `C00_lineup` stands in for the whole ensemble when
 everyone is in the room. Line numbers are the voice bible's.
 
@@ -15,12 +15,12 @@ everyone is in the room. Line numbers are the voice bible's.
 | 6 | 2:20–2:40 | break room | B. Piper on her video call; "Classic"; she covers the mic; he walks off pretending to look for something. | L27–L31 | C01, C04, E03, P05 |
 | 7 | 2:40–3:05 | break room, the round table | C. Gary's Siege of Heaven; Stan picks up the angel; Gary takes it back; "Don't." Gary happily back at work. | L32–L38 | C01, C06, E03, P02 |
 | 8 | 3:05–3:30 | break room door | D. Karen with her handbag; the five questions; "Jesus Christ. That's depressing."; she leaves. | L39–L46 | C01, C05, E03, P05 |
-| 9 | 3:30–3:55 | corridor, the floor | Act IV. Chaz and Ron off for food; Piper out with friends; Karen into the elevator on her phone; Gary absorbed. Stan walks back to his desk past the empty chairs. The first time the camera stays after everyone has gone. | L47 | C00, C01, E04, E01 |
+| 9 | 3:30–3:55 | corridor, the floor | Act IV. Chaz and Ron off for food; Piper out with friends; Karen into the elevator on her phone; Gary absorbed. Stan walks back to his desk past the empty chairs. The first time the cut holds on Stan after everyone has gone. | L47 | C00, C01, E04, E01 |
 | 10 | 3:55–4:25 | Stan's cubicle | The phone: messages, the work calendar full, the personal calendar empty, months, years; the screen-time notification; types to Chaz, deletes, types; "Never mind"; locks it. | L48 | C01, E02, P03 |
 | 11 | 4:25–4:55 | Stan's cubicle | Act V. Old paperwork; alphabetizing the alphabetized; cleaning; refresh: 000, refresh: 000; the pointless report; comfortable. Chaz and Ron come back with noodles. | L49–L53 | C01, C03, C02, E02, P04, P06 |
 | 12 | 4:55–5:20 | Stan's cubicle | He stops; closes the report; his company desktop photo; the drawer: every award; he takes one out, looks, puts it back; the badge. No words. | — | C01, E02, P06, P07 |
 | 13 | 5:20–5:45 | the floor | Act VI. Alarm; mortality resumes; groans; Ron finishes his noodles; Karen issues orders; Gary and the printer; Piper ends her call; SOUL INTAKE 001; Stan back at work, answers the phone, visibly relieved; then sees that he is relieved. | L54–L57 | C00, C01, E01, P06, P08 |
-| 14 | 5:45–6:10 | the floor, Stan's cubicle | "Karen?" … "I don't know." Karen keeps typing; Chaz and Ron laughing in the background; the camera stays on Stan a little longer than usual. Cut to black. The title is laid in, in the edit. | L58–L62 | C01, C05, E01, E02 |
+| 14 | 5:45–6:10 | the floor, Stan's cubicle | "Karen?" … "I don't know." Karen keeps typing; Chaz and Ron laughing in the background; the last cut holds on Stan a little longer than usual. Cut to black. The title is laid in, in the edit. | L58–L62 | C01, C05, E01, E02 |
 
 ## Before the first take: a short test
 

@@ -8,17 +8,17 @@ The author's treatment, screenplay and references: `design/TREATMENT.md` (includ
 perpetually disgruntled employee attempts to enjoy his newfound freedom, only to discover that everyone around him has a
 life beyond work except him.
 
-**Form.** About 6 minutes. 2D adult animation in the author's designs: clean dark-brown linework, flat colour with soft
+**Form.** About 6 minutes. 2D cel animation for adults, in the author's designs: clean dark-brown linework, flat colour with soft
 cel shading, painted backgrounds in warm mauves, browns and reds. Existential dark comedy that is genuinely funny first and
 reveals it was a tragedy all along.
 
 ## The look
 
 Hell is an office, not a dungeon. The comedy needs light: **keep the colours bright and the room lively to the last
-frame**; Stan's loneliness comes from where he stands in the frame and how long we stay, never from a darker grade (the
+frame**; Stan's loneliness comes from where he stands in the frame and how long we stay, never from darker colours (the
 author: "Don't suddenly desaturate everything").
 
-**One light plan, the same in every take** (written before any prompt):
+**One painted light plan, the same in every take** (written before any prompt; in the prompts it lives in the COLOUR KEY as flat tones and glows, never as photographic light):
 
 1. **The ceiling.** Rows of flat fluorescent panels, warm cream, a soft even top light on every face and desk. This is the
    key everywhere indoors.
@@ -37,7 +37,7 @@ than anyone: heavy lids, economical gestures, slouched posture, every laugh visi
 
 **Influences, as grammar, never imitation** (the author's list; the designs and the world are the author's own):
 - Paperman, for the corporate framing and repetitive office architecture;
-- Fantastic Mr. Fox, for deadpan comedy, square-on staging, ensemble blocking and awkward reaction shots;
+- Fantastic Mr. Fox, for deadpan comedy, square-on staging, ensemble staging and awkward reaction cuts;
 - Into the Spider-Verse, for Chaz and Ron's comic timing;
 - Perfect Blue, for the isolated figure in a crowded frame;
 - Your Name, for the phone inserts and routine;
@@ -46,12 +46,12 @@ than anyone: heavy lids, economical gestures, slouched posture, every laugh visi
   restraint.
 
 **Composition rules** (the author's, plus the critics' standard I keep for every film):
-- Chaz and Ron share two-shots and natural closeness; Stan enters their frames awkwardly, at the edge.
+- Chaz and Ron share layouts and natural closeness; Stan enters their frames awkwardly, at the edge.
 - Early, cut away on the punchline. From Act IV on, hold on Stan two or three seconds after everyone has moved on.
 - Repeat compositions from the beginning with a changed meaning: the drawer, the badge, the terminal, the clock.
 - One frame with size per location, held five seconds or more: the floor (`E01`) from its front, architecture running
   out of the top.
-- Nobody looks into the lens. Listeners in profile or past a shoulder. Every shot one action with an end.
+- Nobody looks out at the viewer. Listeners in profile or past a shoulder. Every cut one action with an end.
 - No writing in the picture but the diegetic text the author designed: the poster (YOUR ETERNITY. OUR PRODUCTIVITY.), the
   PRODUCTIVITY dispenser and advert, the trophy plaques, Stan's badge, the terminal (SOUL INTAKE and its count), Stan's phone
   screens. Anything the model garbles there is laid in afterwards from the author's own sheet art (free).
