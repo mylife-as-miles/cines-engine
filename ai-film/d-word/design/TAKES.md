@@ -1,5 +1,8 @@
 # THE D-WORD — the takes
 
+Stan is the boss, Level 9-B Manager (the author, 1 December; `design/DECISIONS.md`): wherever Karen gives an order
+below, she gives it to her own department; take 5 uses the author's new lines (L20, L23, L24 in the voice bible).
+
 Fourteen takes, 6:10 before trimming to about 6:00. Each take is one generation of 20 to 30 seconds with its own cuts
 inside it (written cut by cut in the 2D AUTEUR prompt, in 2D animation terms only), so a scene plays whole, lines on screen, at its own pace. Each take
 uses three to six reference images (the number that held on TWELVE); `C00_lineup` stands in for the whole ensemble when

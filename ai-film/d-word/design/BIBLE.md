@@ -74,8 +74,14 @@ than anyone: heavy lids, economical gestures, slouched posture, every laugh visi
   the waiting bench, a glass-walled office, volcanic paintings, sconces; at the right two elevators under horn arches, the
   wall clock between them, the noticeboard, the side table with tissues and a planter.
 
+**Who answers to whom (the author, 1 December):** Upper Management (Hell's corporate executives) › **Stan, Level 9-B
+Manager** (the author's proposed title) › Karen (supervisor of the Damned Complaints Department, not Stan's superior),
+Gary, Chaz, Piper, Ron. Stan is the boss: surrounded by people who answer to him, with nobody who would choose to spend
+time with him. See `design/DECISIONS.md`.
+
 Proposed seating (mine, not the author's): Chaz and Ron share the cubicle across the aisle from Stan; Piper the next one
-along; Gary's desk is beside the printer; Karen's office is the glass mezzanine. During the break the ensemble is in the
+along; Gary's desk is beside the printer; Karen has her own glass office as departmental supervisor (`E05`). Stan's
+managerial workspace is still to be designed (until then, his desk is `E02`). During the break the ensemble is in the
 break room (the author's "Extended Break" props sheet sets it there: Chaz's phone, Ron's noodles, Piper's pink phone,
 Gary's model case, Karen's handbag and lunch box, the shared table).
 

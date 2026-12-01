@@ -54,11 +54,11 @@ treatment describes speech without giving its words; the author approves or repl
 | L17 | 4 | STAN | "Finally. Some fucking peace." |
 | L18 | 5 | STAN | "What's funny?" |
 | L19 | 5 | CHAZ | "Nothing. Just this idiot." |
-| L20 | 5 | CHAZ | "Dude." |
+| L20 | 5 | CHAZ | "Dude, you're scaring me." (the author, 1 Dec) |
 | L21 | 5 | STAN | "What?" |
-| L22 | 5 | CHAZ | "You're scaring me." |
-| L23 | 5 | RON | "Are we in trouble?" |
-| L24 | 5 | STAN | "Why would you be in trouble?" |
+| L22 | 5 | — | (merged into L20 by the author's new wording) |
+| L23 | 5 | RON | "Are we getting fired?" (the author, 1 Dec: Stan is their boss) |
+| L24 | 5 | STAN | "Why would you be getting fired?" (the author, 1 Dec) |
 | L25 | 5 | RON | "You're laughing." |
 | L26 | 5 | STAN | "Fuck you both." |
 | L27 | 6 | PIPER | "Oh my God, she actually said that?" |

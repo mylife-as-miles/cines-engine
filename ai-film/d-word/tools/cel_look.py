@@ -33,6 +33,8 @@ import sys
 import cv2
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # its sibling tools (toon_shade)
+
 INK_BGR = np.array([28, 24, 38], np.float32)  # the sheets' dark brown line
 
 
@@ -290,13 +292,24 @@ def code_screen(plate, search, seed=0):
     return (plate.astype(np.float32) * (1 - mask) + warped.astype(np.float32) * mask).astype(np.uint8)
 
 
+def toon_mask(img, plate, regions):
+    """The characters to shade flat: their outline cut-out inside the zones, less any prop boxes to leave alone."""
+    polys = [r["zone"] for r in regions if "zone" in r]
+    m = character_mask(img, plate, polys)
+    h, w = m.shape
+    for r in regions:
+        for x0, y0, x1, y1 in r.get("toon_exclude", []):
+            m[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 0
+    return m
+
+
 def clean_and_ink(img, rng, boil, ink_alpha=0.9):
     """One drawing: fills cleaned, lines inked again; boil > 0 shifts this drawing's ink slightly."""
     return draw(img, None, rng, 0.0, boil, ink_alpha)
 
 
 def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_thr=6.0, diff_thr=14, feather=9,
-                  paint=False, look="paint"):
+                  paint=False, look="paint", toon=False):
     """The cel way: per cut, one painted background plate that never changes (the temporal median of the cut, inked
     once, no boil), and each character region as a cel layer over it, re-drawn on its own timing:
     step 2 (twos), 3 (threes), or "adaptive" (threes, but twos while the region moves fast). A new drawing that hardly
@@ -335,6 +348,22 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
             if look == "tv":
                 plates[ci] = tv_grade(plates[ci])
     cel_cache = {}
+    palettes = {}
+    if toon:  # flat two-tone shading on the characters: one palette per cut, so the tones never change mid-cut
+        import toon_shade
+        for ci in range(len(cuts) - 1):
+            polys = [r["zone"] for r in spec[ci] if "zone" in r]
+            if not polys:
+                continue
+            seg = frames[cuts[ci]:cuts[ci + 1]:4]
+            masks = [toon_mask(f, raw_plates[ci], spec[ci]) for f in seg]
+            palettes[ci] = toon_shade.build_palette(seg, masks)
+            plate_mask = toon_mask(raw_plates[ci], raw_plates[ci], spec[ci])
+            shaded = toon_shade.shade(raw_plates[ci], plate_mask, palettes[ci], ink_mask(raw_plates[ci]))
+            if not paint:  # the still plate holds the characters' still parts: shade them there too
+                plates[ci] = clean_and_ink(shaded, rng, 0.0)
+                if look == "tv":
+                    plates[ci] = tv_grade(plates[ci])
 
     def cel(src, ci):
         if src not in cel_cache:
@@ -358,7 +387,11 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
                 m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
                 m = cv2.dilate(m, np.ones((7, 7), np.uint8))
                 m = cv2.GaussianBlur(m, (feather * 2 + 1, feather * 2 + 1), 0).astype(np.float32) / 255.0
-            cel_cache[src] = (clean_and_ink(frames[src], np.random.default_rng(src), 0.0 if paint else 0.8), m[:, :, None])
+            base = frames[src]
+            if ci in palettes:
+                base = toon_shade.shade(base, toon_mask(base, raw_plates[ci], spec[ci]), palettes[ci], ink_mask(base))
+            cel_cache[src] = (clean_and_ink(base, np.random.default_rng(src), 0.0 if (paint or toon) else 0.8),
+                              m[:, :, None])
             if look == "tv":
                 cel_cache[src] = (tv_grade(cel_cache[src][0]), cel_cache[src][1])
         return cel_cache[src]
@@ -415,6 +448,8 @@ def main():
     ap.add_argument("--fps", type=float, default=24.0)
     ap.add_argument("--step", type=int, default=2)
     ap.add_argument("--paint-bg", action="store_true", help="paint the backgrounds (needs a zone per region)")
+    ap.add_argument("--toon", action="store_true", help="flat two-tone shading on the characters (needs zones)")
+    ap.add_argument("--twos", action="store_true", help="every image held exactly two frames: 12 a second, no longer holds")
     ap.add_argument("--look", default="paint", choices=["paint", "tv"], help="background style with --paint-bg")
     ap.add_argument("--layers", default=None, help="JSON: per cut, a list of regions {x0, x1, step: 2|3|adaptive}")
     a = ap.parse_args()
@@ -452,7 +487,12 @@ def main():
                                 "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
                                 "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
         log = []
-        for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng, paint=a.paint_bg, look=a.look):
+        if a.twos:
+            for cut in spec:
+                for r in cut:
+                    r["step"] = 2
+        for img, ci, log in render_layers(frames, src_fps, cuts, spec, a.fps, rng, paint=a.paint_bg, look=a.look,
+                                          toon=a.toon, hold_thr=0.0 if a.twos else 5.0):
             enc.stdin.write(img.tobytes())
         enc.stdin.close()
         enc.wait()
