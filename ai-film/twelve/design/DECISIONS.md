@@ -31,3 +31,4 @@ Settled with the author. Started 2026-11-30.
 - **The same model here.** Higgsfield's Seedance 2.5 takes 4 to 30 s, 16:9 or 21:9, first and last frames, image and audio references, a 480p draft that can be finalised within seven days, and finals at 720p, 1080p or 4K. Quoted for 10 s at 21:9 with sound: draft 30 credits, 1080p 160, 4K 280. For the film's 166 s: drafts about 500 (on the other film the balance fell by about 4.7 a second, so allow up to 780), 1080p finals about 2,660, 4K finals about 4,650. The balance read 1,886.38. So drafts fit here; finals do not.
 - **Voices.** No ElevenLabs key is in this session's environment.
 
+- **Completed and parked (1 December).** The author: "So we are done... With this... Note completed and left for modification in future let's move to another film before we continue weight of Heaven". What exists and what is left open: `STATUS.md`.
