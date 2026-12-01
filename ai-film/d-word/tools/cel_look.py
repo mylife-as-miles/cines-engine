@@ -332,6 +332,8 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
                     steady[ci][int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 0
         else:
             plates[ci] = clean_and_ink(plate, rng, 0.0)
+            if look == "tv":
+                plates[ci] = tv_grade(plates[ci])
     cel_cache = {}
 
     def cel(src, ci):

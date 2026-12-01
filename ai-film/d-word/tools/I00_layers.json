@@ -1,0 +1,9 @@
+[
+  [{"who": "Ron", "x0": 0.0, "x1": 1.0, "step": 2}],
+  [{"who": "Chaz", "x0": 0.0, "x1": 1.0, "step": 2}],
+  [{"who": "Stan", "x0": 0.0, "x1": 1.0, "step": "adaptive"}],
+  [{"who": "Karen", "x0": 0.0, "x1": 1.0, "step": 2}],
+  [{"who": "Gary", "x0": 0.0, "x1": 1.0, "step": 2}],
+  [{"who": "Piper", "x0": 0.0, "x1": 1.0, "step": 2}],
+  [{"who": "the floor", "x0": 0.0, "x1": 1.0, "step": 2}]
+]

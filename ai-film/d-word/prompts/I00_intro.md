@@ -151,3 +151,17 @@ A busy, bright, funny workplace everyone seems to love, and one tired man in the
   his sheet's dark horns, and he wears a lanyard; Gary is at a coffee counter rather than the cart; the floor layout is
   almost still (median change 0.35 per frame). Whisper hears a voice in the first 4 s ("I just hope you enjoy it"), to
   be kept under the song or cut.
+- **The intro completed (free, 1 December).** The author: "Complete the Intro", then "do this" (the horns, the cel pass,
+  the song and cards). In order:
+  1. Stan's horns, cream in his own cut, recoloured to his sheet's dark horns frame by frame
+     (`tools/recolour_horns.py`; only cream pieces reaching the top of the frame above his head, so skin, wall and
+     papers are untouched; checked at three moments). His lanyard is left as the model drew it.
+  2. The cel pass in the author's "now" grade (`tools/cel_look.py --layers tools/I00_layers.json --look tv`): a still
+     background per cut, Stan on threes (twos when he moves fast), everyone else on twos, holds dead still; 56% of the
+     picture's frames are held drawings. Character edges checked at about 2× in four cuts against the source.
+  3. `tools/assemble_intro.py`: picture 0–20 s, the author's title art 20–24 s, "Created by / Osita Miles" 24–27 s,
+     "Written and Directed by / Osita Miles" 27–30 s (cream on a dark red card like the teaser's). The teaser's theme
+     song played through untouched (its closing chord at 12.2 s on Piper's wink), then again from 15.7 s over the floor,
+     the title and the credits, its chord at 27.9 s, faded out at 30 s. The model's office sound under it at −16 dB,
+     muted under Ron's cut where the model put a stray voice. Whisper hears both verses whole and no other voice.
+     −15.3 LUFS, peak −1.5 dBFS. Output `out/intro/D-WORD_intro_v1.mp4`, 30.0 s.
