@@ -225,7 +225,7 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
     n_out = int(round(duration * out_fps))
     cut_t = [c / src_fps for c in cuts]
     h, w = frames[0].shape[:2]
-    plates, plate_lab, raw_plates = {}, {}, {}
+    plates, plate_lab, raw_plates, steady = {}, {}, {}, {}
     for ci in range(len(cuts) - 1):
         seg = np.stack(frames[cuts[ci]:cuts[ci + 1]])
         plate = np.median(seg, 0).astype(np.uint8)
@@ -235,6 +235,10 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
             polys = [r["zone"] for r in spec[ci]]
             bg = background_only(frames[cuts[ci]:cuts[ci + 1]:2], plate, polys)
             plates[ci] = paint_background(bg, seed=ci + 3)
+            # one fixed character shape for the cut: character in most drawings. Per drawing, only what truly moved
+            # is added, so nothing near a character flips between cel and painting from one drawing to the next.
+            votes = np.mean([character_mask(f, plate, polys) > 0 for f in frames[cuts[ci]:cuts[ci + 1]:2]], 0)
+            steady[ci] = cv2.morphologyEx((votes > 0.5).astype(np.uint8) * 255, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         else:
             plates[ci] = clean_and_ink(plate, rng, 0.0)
     cel_cache = {}
@@ -245,6 +249,10 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
                 cel_cache.pop(next(iter(cel_cache)))
             if paint:  # the character exactly, so no unpainted background rides along with it
                 m = character_mask(frames[src], raw_plates[ci], [r["zone"] for r in spec[ci]])
+                moved = (np.abs(cv2.cvtColor(frames[src], cv2.COLOR_BGR2LAB).astype(np.float32) - plate_lab[ci]).max(2)
+                         > 16).astype(np.uint8) * 255
+                moved = cv2.dilate(moved, np.ones((7, 7), np.uint8))
+                m = cv2.bitwise_or(steady[ci], cv2.bitwise_and(m, moved))
                 m = cv2.dilate(m, np.ones((3, 3), np.uint8))
                 m = cv2.GaussianBlur(m, (5, 5), 0).astype(np.float32) / 255.0
             else:
@@ -253,7 +261,7 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
                 m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
                 m = cv2.dilate(m, np.ones((7, 7), np.uint8))
                 m = cv2.GaussianBlur(m, (feather * 2 + 1, feather * 2 + 1), 0).astype(np.float32) / 255.0
-            cel_cache[src] = (clean_and_ink(frames[src], np.random.default_rng(src), 0.8), m[:, :, None])
+            cel_cache[src] = (clean_and_ink(frames[src], np.random.default_rng(src), 0.0 if paint else 0.8), m[:, :, None])
         return cel_cache[src]
 
     def region_motion(a, b, x0, x1):
