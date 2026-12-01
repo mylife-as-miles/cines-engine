@@ -190,3 +190,27 @@ The easy comedy of a workplace in full swing, and its manager, the most tired ma
   the plan. To look at closely: Karen seems drawn twice in her aisle cut (about 16–18 s); a green-skinned clerk in the
   corridor (about 2–3 s) reads like Stan; the nameplate is on the desk front, not the partition; a real skull sits on the
   desk beside the skull mug.
+- **Full review (1 December), every cut against the plan and the sheets:**
+  - Dialogue: Stan's line word for word and once, as the button; nothing else is said. Kept.
+  - Cuts: close to the plan (corridor rush, the floor, Gary and the printer, Chaz and Ron, Piper, Karen, the elevator,
+    Stan's Corner). The two Karens at 16–18 s were one Karen crossing the frame: retracted.
+  - Missing: the clerk's stop with a file and Stan's nod. A clerk only passes behind Stan's chair.
+  - Stan's Corner: drawn front-on from across the desk, with the STAN / MANAGER nameplate on the desk front rather than
+    the partition, and Stan facing us almost square; the aisle layout of the sheet is not there.
+  - Props: a real skull sits on the desk, and the mug is plain (the sheet's skull mug is not drawn).
+  - A green-skinned clerk in the corridor (about 2–3 s) reads like Stan.
+  - A "CapCut AI" watermark sits in the top-left corner of every frame.
+- **Free fixes here (1 December):**
+  - Watermark: `tools/remove_watermark.py` finds the mark from the frames' median edges and fills it in on every frame
+    (OpenCV inpainting), with the letters' counters filled into the mask (left out, each became a dark dot). Result:
+    `out/takes/K01_clean.mp4`. At 3× a faint smudge stays where the mark crossed a hard line (the corridor duct, a
+    ceiling edge, at about 1, 5 and 8 s); at full size it does not read. Un-blending the semi-transparent mark was
+    tried again and left ghost letters, so it is not used. A CapCut export without the mark is the clean fix.
+  - Cel pass: `tools/cel_look.py out/takes/K01_clean.mp4 out/takes/K01_cel.mp4 --full`. The layered pass (a still
+    background plate per cut) was tried first and dropped for this take: Gary never leaves his place at the printer,
+    so the plate mixed his poses into the wall and wall colour showed through his face. The new full mode redraws the
+    whole frame on strict twos in the "now" grade (one grade per cut) and keeps the drawing on screen wherever the
+    source has hardly changed, so still areas do not shimmer. Checked: 721 frames, 30.04 s; no drawing held for one
+    frame except inside Ron's fast pass at 2.7–3.6 s, which the cut finder splits into one-frame pieces (ones for fast
+    action); still areas change less between drawings than in the source (0.080 against 0.085). Compared at 2× with the
+    clean take on Gary, the corridor run, Chaz and Ron, and Stan's Corner: no blotches, no ghosting.

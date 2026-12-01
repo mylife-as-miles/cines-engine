@@ -23,7 +23,10 @@ Grounding (1 Dec 2026): twos are the hand-drawn default, ones for fast action, t
 animation, mixed within a scene; characters on cels over a single reused painted background; smooth generated
 in-betweens erase the holds and snap that make drawn animation read as drawn.
 
-Usage: cel_look.py IN.mp4 OUT.mp4 [--layers SPEC.json] [--stills DIR] (stills writes before/after crops instead).
+Full mode (--full): the whole frame redrawn on strict twos in the tv look, with no still plate, for takes where a
+clean background cannot be had (see render_full).
+
+Usage: cel_look.py IN.mp4 OUT.mp4 [--layers SPEC.json | --full] [--stills DIR] (stills writes before/after crops instead).
 """
 import argparse
 import os
@@ -219,11 +222,13 @@ def paint_background(bg, seed=3):
 
 # ---- the bright TV look (the author: "more vibrant and bright... like something Family Guy") ------------------------
 
-def tv_grade(img, sat=1.28, gamma=0.86, neutral=0.25, clarity=0.0):  # the author chose this ("now") over brighter ones
+def tv_grade(img, sat=1.28, gamma=0.86, neutral=0.25, clarity=0.0, mean=None):  # the author chose this ("now")
     """Bright, clean, saturated: lifts the mid-tones, strengthens colour, and takes a quarter of the overall mauve cast
-    out so whites read white."""
+    out so whites read white. mean: the colour cast to take out (default: this image's own; pass one per cut so the
+    grade cannot shift between drawings when, say, a sheet of paper fills the frame)."""
     f = img.astype(np.float32)
-    mean = f.reshape(-1, 3).mean(0)
+    if mean is None:
+        mean = f.reshape(-1, 3).mean(0)
     f = f * (1 - neutral + neutral * mean.mean() / np.maximum(mean, 1))[None, None, :]
     f = np.clip((f - 6) * 1.05, 0, 255)
     hsv = cv2.cvtColor(f.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
@@ -412,7 +417,7 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
         t = k / out_fps
         ci = max(i for i in range(len(cut_t) - 1) if cut_t[i] <= t + 1e-6)
         out = plates[ci].astype(np.float32)
-        for ri, r in enumerate(spec[ci]):
+        for ri, r in enumerate(spec[ci] if ci < len(spec) else [{"x0": 0.0, "x1": 1.0, "step": 2}]):
             key = (ci, ri)
             look = 2 if r["step"] == 2 else 3  # take each drawing from the middle of the frames it will be held for,
             src_now = min(cuts[ci + 1] - 1, max(cuts[ci], int(round((t + (look - 1) / 2 / out_fps) * src_fps))))  # so
@@ -437,6 +442,41 @@ def render_layers(frames, src_fps, cuts, spec, out_fps, rng, hold_thr=5.0, fast_
         yield np.clip(out, 0, 255).astype(np.uint8), ci, log
 
 
+def render_full(frames, src_fps, cuts, out_fps, rng, gate_thr=8.0):
+    """Whole-frame redraw on strict twos (the --full mode), for takes where no clean still background can be had: the
+    camera moves, or a character stays in one place the whole cut, so a median plate would mix his poses into the wall
+    (take 1, Gary's cut: wall colour showed through his face). Each drawing is the source frame cleaned, inked and
+    graded (one grade per cut). Where the source has hardly changed since what is on screen, the drawing on screen is
+    kept, so still areas stay dead still instead of shimmering from one drawing to the next."""
+    n_out = int(round(len(frames) / src_fps * out_fps))
+    cut_t = [c / src_fps for c in cuts]
+    cut_mean, shown, ref, cur = {}, None, None, None
+    lab = lambda f: cv2.cvtColor(f, cv2.COLOR_BGR2LAB).astype(np.float32)
+    for k in range(n_out):
+        t = k / out_fps
+        ci = max(i for i in range(len(cut_t) - 1) if cut_t[i] <= t + 1e-6)
+        k0 = int(np.ceil(cut_t[ci] * out_fps - 1e-6))  # the cut's first output frame: every cut starts a new drawing
+        kd = k0 + ((k - k0) // 2) * 2
+        if kd != cur:
+            src = min(cuts[ci + 1] - 1, max(cuts[ci], int(round((kd + 0.5) / out_fps * src_fps))))  # middle of the hold
+            if ci not in cut_mean:
+                cut_mean[ci] = np.mean([f.reshape(-1, 3).astype(np.float32).mean(0)
+                                        for f in frames[cuts[ci]:cuts[ci + 1]:3]], 0)
+            img = tv_grade(clean_and_ink(frames[src], rng, 0.0), mean=cut_mean[ci]).astype(np.float32)
+            L = lab(frames[src])
+            if kd == k0 or shown is None:
+                shown, ref = img, L
+            else:
+                m = (np.abs(L - ref).max(2) > gate_thr).astype(np.uint8) * 255
+                m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))  # not compression speckle
+                m = cv2.dilate(m, np.ones((7, 7), np.uint8))
+                a = (cv2.GaussianBlur(m, (9, 9), 0).astype(np.float32) / 255.0)[:, :, None]
+                shown = shown * (1 - a) + img * a
+                ref = ref * (1 - a) + L * a
+            cur = kd
+        yield np.clip(shown, 0, 255).astype(np.uint8)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("inp")
@@ -452,6 +492,7 @@ def main():
     ap.add_argument("--twos", action="store_true", help="every image held exactly two frames: 12 a second, no longer holds")
     ap.add_argument("--look", default="paint", choices=["paint", "tv"], help="background style with --paint-bg")
     ap.add_argument("--layers", default=None, help="JSON: per cut, a list of regions {x0, x1, step: 2|3|adaptive}")
+    ap.add_argument("--full", action="store_true", help="whole-frame redraw on strict twos, tv look, no still plate")
     a = ap.parse_args()
 
     cap = cv2.VideoCapture(a.inp)
@@ -478,6 +519,21 @@ def main():
 
     duration = len(frames) / src_fps
     n_out = int(round(duration * a.fps))
+    if a.full:
+        tmp = a.out + ".video.mp4"
+        h, w = frames[0].shape[:2]
+        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
+                                "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
+                                "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+        for img in render_full(frames, src_fps, cuts, a.fps, rng):
+            enc.stdin.write(img.tobytes())
+        enc.stdin.close()
+        enc.wait()
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", a.inp, "-map", "0:v", "-map", "1:a", "-c:v",
+                        "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", a.out], check=True)
+        os.remove(tmp)
+        print("wrote", a.out, file=sys.stderr)
+        return
     if a.layers:
         import json
         spec = json.loads(open(a.layers).read() if os.path.exists(a.layers) else a.layers)
