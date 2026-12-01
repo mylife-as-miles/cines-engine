@@ -185,3 +185,8 @@ The easy comedy of a workplace in full swing, and its manager, the most tired ma
   sends the video. When it arrives, checked here: Stan's line word for word and once (Whisper), no other clear words,
   every character against the sheets, the eight cuts, the nameplate and the clerk's nod; then the free cel pass on
   strict twos in the author's "now" grade, with the poster's writing laid in from `P08` if needed.
+- **Take 1 received (1 December):** `out/takes/K01_capcut_take1.mp4`, 1280×720, 24 fps, 30.08 s. First check: Stan's
+  line word for word, once (Whisper small; nothing else said); cuts at 3.6, 6.5, 10.9, 13.5, 16.1, 18.0, 21.3 s, close to
+  the plan. To look at closely: Karen seems drawn twice in her aisle cut (about 16–18 s); a green-skinned clerk in the
+  corridor (about 2–3 s) reads like Stan; the nameplate is on the desk front, not the partition; a real skull sits on the
+  desk beside the skull mug.
