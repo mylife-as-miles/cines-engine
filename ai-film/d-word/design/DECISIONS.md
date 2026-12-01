@@ -21,3 +21,19 @@
   T01–T03 rewritten with it; camera and lens words appear only in the "not this" lists.
 - **References on Google Drive (1 December).** The 19 cleaned references, at their names here, in the Drive folder
   "THE D-WORD — Employee of Eternity · references": https://drive.google.com/drive/folders/13k5DlLHwjMTr3FNn5NmjG4EO0xj8SngH
+- **Stan is the boss (the author, 1 December).** "Yes, Stan is supposed to be the boss. I mistakenly positioned Karen
+  above him while developing Employee of Eternity." The original pitch bible called the protagonist "The Tragic Boss";
+  in the earlier maintenance-crew scene Stan supervised Chaz and Ron. The author's proposed hierarchy: Upper Management
+  (Hell's corporate executives) › **Stan, Level 9-B Manager** (the title is the author's proposed clarification, not
+  confirmed by the original bible) › Karen (supervisor of the Damned Complaints Department, not Stan's superior), Gary,
+  Chaz, Piper, Ron. Why it is stronger, in the author's words: his employees laugh at his sarcasm and he mistakes that
+  familiarity for friendship; his attempts to socialise make them uncomfortable because they are not used to their boss
+  behaving that way; his authority gives him an importance that disappears when operations stop; nobody suspects he is
+  depressed because he still does his job competently; when work resumes he becomes somebody important again. "Stan
+  spends eternity being surrounded by people who answer to him, but has nobody who would voluntarily choose to spend
+  time with him. He has authority, recognition, responsibility and job security. But he has no life."
+  - New lines for the Chaz and Ron scene (take 5): CHAZ: "Dude, you're scaring me." STAN: "What?" RON: "Are we getting
+    fired?" STAN: "Why would you be getting fired?" RON: "You're laughing."
+  - Corrections: Karen keeps her office as departmental supervisor; Stan gets his own managerial workspace (no sheet
+    yet); the final conversation can still happen at Karen's desk, "because she understands corporate procedures". The
+    other assets need not be regenerated. The intro stands as made (Karen in her own office; Stan at his desk).
