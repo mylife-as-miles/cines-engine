@@ -291,3 +291,8 @@ The first quiet that isn't a joke: everyone has somewhere to be, the office is a
     each place, so the picture under the mark can be recovered by un-blending it); the empty corridor's vent box first.
   - Needs a redraw, only reported: Piper's pink phone on a video call; the tail popping free inside; Karen stepping in
     and pressing the button; Stan looking up at the two as they pass down an aisle past his nameplate.
+  - Second check (2 December), missed above: (1) the watermark fill also smears Stan's collar and tie knot as he walks
+    in under the mark, frames 9–18 (0.38–0.75 s): the collar points lose their outline and a brown blot sits on the
+    knot, so the opening cut is not clean; (2) Karen's black phone floats at her ear for her whole cut, with her right
+    hand at the button or her side and her left on the bag strap. Whisper small and base, per cut on the cel, hear
+    Karen's line word for word, once, in her cut only (−0.09 and −0.04).
