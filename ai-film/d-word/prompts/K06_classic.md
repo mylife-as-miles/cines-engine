@@ -18,18 +18,20 @@ Piper. Made by the author in CapCut. Written with the 2D AUTEUR template.
 > something.)*
 
 **No proposed lines in this take.** L27–L31 are all the author's; none is marked proposed in the voice bible. The
-friends on the call and Piper's chatter before her line are indistinct (tinny voices and laughter, no words), so nothing
-here waits on the author's approval. If CapCut puts clear words in the friends' mouths, they are not kept without the
-author.
+friends on the call are indistinct (tinny voices and laughter, no words); before her first line Piper only laughs,
+giggles and gasps, so nothing here waits on the author's approval. If CapCut puts clear words in the friends' mouths,
+they are not kept without the author.
 
 Choices of mine, for the author to overrule:
 - Piper stands in front of the kitchen counter, under the mug rail, between the coffee machine and the sink. She holds
   her phone up at arm's length with its screen turned to her, so no faces on the call are drawn: her friends are heard
   (tinny, indistinct), never seen. If the screen does show, it is the prop sheet's own (`P05`: the call, a friend's
   cat, the three buttons).
+- The treatment's "discussing plans" is played in mime: Piper counts off on her fingers, points at the screen and nods,
+  laughing, so she says no words before her first line.
 - Stan comes in from the right (from the couch, carrying on his leftward walk out of take 5) and stops a step behind
-  her right shoulder, where she can't see him. While he waits he looks at the mugs, the ceiling and the back of her
-  phone, rocks once on his heels, and leans one elbow on the counter to look casual.
+  her, at her back on the right, where she can't see him. While he waits he looks at the mugs, the ceiling and the
+  back of her phone, rocks once on his heels, and leans one elbow on the counter to look casual.
 - "Classic." is said leaning in a fraction toward her phone, as if he were in on the story.
 - After "Classic." comes a dead beat: Piper frozen mid-laugh, the call gone quiet too, before she turns. The treatment
   has her cover the mic; the silence before it is mine.
@@ -38,9 +40,9 @@ Choices of mine, for the author to overrule:
 - On "Okay." she spins straight back to the call, already mid-laugh. She turns her back on him and doesn't look round
   again (Perfect Blue 14).
 - His pretend search: he opens the drawer under the counter beside him, peers in and shuts it. Then he walks off left
-  behind her, patting his shirt pocket and glancing round the floor, past the coffee machine and the fridge, and out at
-  the left, toward the round table where Gary is in take 7. The cut ends on Piper alone, laughing at her call: a cut
-  away, no holding on Stan yet.
+  behind her, patting his trouser pockets and glancing round the floor, past the coffee machine and the fridge, and
+  out at the left, toward the round table where Gary is in take 7. The cut ends on Piper alone, laughing at her call: a
+  cut away, no holding on Stan yet.
 - No one else appears in these layouts (Chaz and Ron are on the couch off the layout, Gary and Karen elsewhere), so
   nobody can be drawn off model or twice. If the join from take 5 needs it, Chaz and Ron's laughter can be laid faintly
   under cut 1 for free in the edit.
@@ -50,7 +52,8 @@ Choices of mine, for the author to overrule:
 1. `refs/C01_stan_sheet.png` — STAN
 2. `refs/C04_piper_sheet.png` — PIPER
 3. `refs/E03_break-room.png` — the break room
-4. `refs/P01_break-room-dressing.png` — the fridge, wall cupboards, coffee machine, mug rail, couch and dressing
+4. `refs/P01_break-room-dressing.png` — the break room's kitchen dressing (fridge, microwave, coffee machine and paper
+   cups, jar shelf with mug rail and pothos, dish rack, soap, tea towel, horn lava lamp); only these from the sheet
 5. `refs/P05_the-extended-break.png` — Piper's pink phone on a video call (only this prop from the sheet)
 
 **Settings:** CapCut · 16:9 · 30 s · sound on. Afterwards, free: watermark out, the cel pass on strict twos in the
@@ -58,9 +61,9 @@ take's own colours (`cel_look.py --full --no-grade`), and the phone's screen lai
 garbled.
 
 **What CapCut got wrong before, named in the prompt:** Piper off model (short hair, striped stockings), characters drawn
-twice (Karen twice in take 3's wide), a Stan–Gary mix (glasses, teal horn tips, a tail), long black nails on Stan, a
-green-skinned clerk who reads as Stan (take 1), real skulls (takes 1 and 2). Each one is in the negatives, and the room
-is kept empty of anyone else.
+twice (Karen twice in take 3's whole-floor layout), a Stan–Gary mix (glasses, teal horn tips, a tail), long black nails
+on Stan, a green-skinned clerk who reads as Stan (take 1), real skulls (takes 1 and 2). Each one is in the negatives, and
+the room is kept empty of anyone else.
 
 **Filter risk:** none expected. No strong language in this take.
 
@@ -94,22 +97,22 @@ so the stills could not be opened here; open the links before relying on any one
 ```text
 # AUTEUR VIDEO PROMPT
 ## THE D-WORD — TAKE 6 · CLASSIC · THE BREAK ROOM, THE KITCHEN COUNTER
-References: @Image 1 — model sheet: STAN · @Image 2 — model sheet: PIPER · @Image 3 — background design: the break room of Hell's office · @Image 4 — prop sheet: the break room's dressing (fridge, wall cupboards, coffee machine, mug rail, couch) · @Image 5 — prop sheet: THE EXTENDED BREAK (Piper's pink phone on a video call; only this prop from the sheet)
+References: @Image 1 — model sheet: STAN · @Image 2 — model sheet: PIPER · @Image 3 — background design: the break room of Hell's office · @Image 4 — prop sheet: the break room's kitchen dressing (fridge, microwave, coffee machine and paper cups, jar shelf with mug rail and pothos, dish rack, soap, tea towel, horn lava lamp); only these from the sheet · @Image 5 — prop sheet: THE EXTENDED BREAK (Piper's pink phone on a video call; only this prop from the sheet)
 Reference mode · 30 s · 10 cuts · 16:9 · 2D cel animation, adult comedy · spoken English: two voices, each line said a single time · no music
 
 ## SCENE INTENT
-With nothing to do, Stan, the boss, drifts over to Piper, who is laughing on a video call with her friends. He waits beside her for a way in, then drops one knowing word into a conversation he is not part of. She stops, covers the microphone and politely asks if he needs anything. He says no, she says okay, and she is back laughing with her friends at once. He pretends he came over to look for something and wanders off. Genuinely funny, quick and dry: the joke is the gap between the boss and somebody else's fun. No sad music, no lingering on his face yet.
+With nothing to do, Stan, the boss, drifts over to Piper, who is on a video call with her friends, making plans and laughing. He waits beside her for a way in, then drops one knowing word into a conversation he is not part of. She stops, covers the microphone and politely asks if he needs anything. He says no, she says okay, and she is back laughing with her friends at once. He pretends he came over to look for something and wanders off. Genuinely funny, quick and dry: the joke is the gap between the boss and somebody else's fun. No sad music, no lingering on his face yet.
 
 ## GLOBAL LOCKS
-Style — 2D cel animation exactly in the style of the references: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, painted backgrounds in warm mauves, browns and reds. Every character on model in every drawing, with their sheet proportions. 2D cel animation only: not 3D, not CG, not photoreal, not anime.
-Character model — STAN on model as @Image 1: tall and thin, olive-green skin, messy brown hair, dark curved horns dark all the way to the tips, pointed ears with red-pink insides, heavy-lidded red-brown eyes, a small chin beard; white shirt with rolled sleeves, loose dark-red tie, black belt, grey-brown trousers, black shoes; hands with short plain nails; no glasses, no tail, no lanyard. PIPER on model as @Image 2: slim, brown skin, long wavy peach-pink hair falling past her waist, cream horns fading to violet at the tips, pointed ears, heavy-lidded eyes with long lashes, mauve lips; gold hoop earrings, a gold chain with a round gold pendant, gold bangles on both wrists; a white crop top under a puffy off-the-shoulder cream-white jacket; pink leggings with a cream stripe down the outside of each leg and a cream band across the thigh; white knee-high boots with high heels; no tail. Only these two, each once in a layout, never twice. No one else in the room in these layouts: no clerks, no other demons. No sheet backdrops, no names or captions.
+Style — 2D cel animation exactly in the style of the references: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, painted backgrounds in warm mauves, browns and reds. Every character on model in every drawing, with their sheet proportions. 2D cel animation only: not 3D, not CG, not photoreal, not live action, not anime.
+Character model — STAN on model as @Image 1: tall and thin, olive-green skin, messy brown hair, dark curved horns dark all the way to the tips, pointed ears with red-pink insides, heavy-lidded red-brown eyes, a small chin beard; white shirt with rolled sleeves, loose dark-red tie, black belt, grey-brown trousers, black shoes; hands with short plain nails; no glasses, no tail, no lanyard. PIPER on model as @Image 2: slim, brown skin, long wavy peach-pink hair falling past her waist, cream horns fading to violet at the tips, pointed ears, heavy-lidded eyes with long lashes, mauve lips; gold hoop earrings, a gold chain with a round gold pendant, gold bangles on both wrists; a white crop top under a puffy off-the-shoulder cream-white jacket; pink leggings, asymmetric as on @Image 2: a wide cream stripe down the outside of her right leg, a diagonal cream band across her left thigh; white knee-high boots with high heels; no tail. Only these two, each once in a layout, never twice. No one else in the room in these layouts: no clerks, no other demons. No sheet backdrops, no names or captions.
 Costume override — none: both wear exactly what their sheet shows.
-Background continuity — the break room as @Image 3 and @Image 4, the layouts facing the kitchen wall: from the left, the steel fridge with its sticky notes, the grey wall cupboards over the microwave, the coffee machine with its glass pot and stacks of paper cups, the shelf of jars with the mug rail of five mugs and a hanging pothos, the sink with its tall tap, dish rack, soap and a striped tea towel, the cork noticeboard and the red glowing vent at the right; grey cupboards and drawers under the counter; the cream fluorescent panels above. In the wide layouts, the back of the red couch and the horn lava lamp at the lower right edge.
-Props and their state — PIPER'S PINK PHONE as @Image 5: rose pink with gold edges and corners, a gold horn emblem on the back; on a video call, its screen turned to her; if the screen is seen, it is @Image 5's own: the call, a friend's cat, the mic, video and red end-call buttons. Only this prop from @Image 5; the sheet's other props are not in this take. The mugs on the rail and the drawer under the counter as @Image 3. The horn mug and the horn lava lamp are horns, not skulls. No laptop, no cup or trophy in anyone's hands.
+Background continuity — the break room as @Image 3 and @Image 4, the layouts facing the kitchen wall: from the left, the steel fridge with its sticky notes, the grey wall cupboards over the microwave, the coffee machine with its glass pot and stacks of paper cups, the shelf of jars with the mug rail of five mugs and a hanging pothos, the sink with its tall tap, dish rack, soap and a striped tea towel, the cork noticeboard and the red glowing vent at the right; grey cupboards and drawers under the counter; the cream fluorescent panels above. The layouts are drawn from between the couch and the counter, so the red couch is behind the viewpoint and out of every layout; at most, in the full-figure layouts (cuts 1 and 10), the horn lava lamp on its side table at the lower right edge.
+Props and their state — PIPER'S PINK PHONE as @Image 5: rose pink with gold edges and corners, a gold horn emblem on the back; on a video call, its screen turned to her; if the screen is seen, it is @Image 5's own: the call, a friend's cat, the mic, video and red end-call buttons. Only this prop from @Image 5; the sheet's other props are not in this take. @Image 4's refreshment cart, filing cabinet, cubicle partition, waiting bench and tissue side table are not in the break room. Since take 5: Chaz's phone and its video, the chips and the remote stay on the couch side, off these layouts. The mugs on the rail and the drawer under the counter as @Image 3. The horn mug and the horn lava lamp are horns, not skulls. No laptop, no cup or trophy in anyone's hands.
 
 ## COLOUR KEY
 The break room's own warm mauves and browns; the cream ceiling panels' even top light; the warm strip of light under the wall cupboards over the counter; the lava lamp's orange glow at the lower right; the red vent at the right. Piper's peach-pink hair, cream jacket and pink leggings bright against the grey cupboards; her rose-pink phone with gold; the phone's cool glow on her face drawn as a flat shape. Stan's olive green and white shirt. Bright and lively, a sitcom room.
-Influences, each with its purpose — Perfect Blue: the conversation he is not part of; the body turning away does the rejecting, with nothing unkind said. Into the Spider-Verse: the awkward pause with the two at opposite edges while a joke goes on between them (the call's chatter). Across the Spider-Verse: one figure alone inside a world still having fun, the room left warm and bright. The Office (UK): the boss inviting himself into a conversation that isn't his. Family Guy: cut away right after the joke. Character animation: Piper as Helluva Boss, bubbly, big gestures, always mid-story; Stan as BoJack Horseman and Archer, minimal, the waiting itself the comedy. Grammar, never imitation: everything stays in the references' 2D style.
+Influences, each with its purpose — Perfect Blue: the conversation he is not part of; the body turning away does the rejecting, with nothing unkind said. Into the Spider-Verse (staging only, not its 3D look): the awkward pause with the two at opposite edges while a joke goes on between them (the call's chatter). Across the Spider-Verse (staging only, not its 3D look): one figure alone inside a world still having fun, the room left warm and bright. The Office (UK) (its writing only; nothing of its live-action look): the boss inviting himself into a conversation that isn't his. Family Guy: cut away right after the joke. Character animation: Piper as Helluva Boss, bubbly, big gestures, always mid-story; Stan as BoJack Horseman and Archer, minimal, the waiting itself the comedy. Grammar, never imitation: everything stays in the references' 2D style.
 Layout and timing — flat layouts square-on to the kitchen counter, horizon line at about the standing figures' shoulder height; painted backgrounds held still; character animation on twos, snappy poses, clean holds; Piper's whole body joins in when she laughs; Stan moves least of anyone. No camera moves, no depth of field, no lens effects.
 
 ## VOICE DNA (immutable)
@@ -121,70 +124,87 @@ Only Stan and Piper speak.
 The break room: the vending machine's hum, the fridge, the coffee machine's drip. From the phone's speaker, the friends on the call: tinny, indistinct chatter and shrieks of laughter, no words that can be made out. Piper's laughter, squeals and gasps. After "Classic.", a dead silence, the call gone quiet too; then the friends' tinny voices muffled under her palm. On "Okay." the call's chatter rushes back with her laugh. The drawer sliding open and shut; Stan's footsteps going. No music.
 
 ## OPENING LAYOUT
-The kitchen wall square-on as @Image 3 and @Image 4: Piper full figure at the centre-left in front of the counter, under the mug rail, in three-quarter view facing left, her pink phone held up at arm's length to the left, its screen to her, laughing; the coffee machine behind her at the left, the sink and the noticeboard at the right; nobody else in the layout.
+The kitchen wall square-on as @Image 3 and @Image 4: Piper full figure at the centre-left in front of the counter, under the mug rail, in three-quarter view facing left, her pink phone held up at arm's length to the left, its screen to her, laughing; the coffee machine behind her at the left, the sink and the noticeboard at the right; nobody else in the layout; horizon line at about the standing figures' shoulder height.
 
 ## CUT-BY-CUT BREAKDOWN
 ### CUT 1 — the call
 [TIME] 0.0–4.0 s
 [LAYOUT] the opening layout: the kitchen wall square-on, Piper full figure at the centre-left; background held.
-[STAGING] At 2.0 s Stan walks in from the right edge, hands in his pockets, and stops by the sink, a step behind Piper's right shoulder, out of her sight.
-[ACTING] Piper laughs at her call, nodding, waving her free hand, bangles sliding, hair swinging; she never looks round. Stan slow and slouched.
+[STAGING] At 2.0 s Stan walks in from the right edge, hands in his pockets, and stops by the sink, a step behind her at the right, out of her sight.
+[ACTING] Piper laughs at her call, no words, making plans with her friends in mime: counting off on her fingers, pointing at the screen, nodding; bangles sliding, hair swinging; she never looks round. Stan slow and slouched.
+[DIALOGUE] / V.O. (no dialogue)
 [SFX] the friends' tinny, indistinct chatter and laughter; Piper's laughter; Stan's footsteps stopping.
 [STATE OUT] Stan standing a step behind her, hands in his pockets; Piper absorbed in her call.
 ### CUT 2 — waiting
 [TIME] 4.0–8.5 s
 [LAYOUT] the two from the waist up, square-on: Piper at the left facing left toward her phone, Stan at the right, a gap of counter and mug rail between them; background held.
+[STAGING] Piper at the left in front of the counter under the mug rail, facing left to her phone; Stan at the right by the sink, a step behind her, out of her sight.
 [ACTING] Piper giggles and nods at the call, no words. Stan waits: looks at the mugs on the rail, at the ceiling, at the back of her phone; rocks once on his heels; puts one elbow on the counter to look casual and leaves it there. A long, still, comic wait; she never looks round.
+[DIALOGUE] / V.O. (no dialogue)
 [SFX] the tinny chatter; a shriek of laughter from the phone; Piper's giggle.
 [STATE OUT] Stan leaning on one elbow, looking at her phone.
 ### CUT 3 — she actually said that
 [TIME] 8.5–11.0 s
 [LAYOUT] Piper from the chest up, three-quarter facing left, the phone held up in front of her; background held.
+[STAGING] Piper alone; Stan out of the layout at the right.
 [ACTING] A gasp of delight, eyes wide, her free hand flat on her chest.
 [DIALOGUE] / V.O. PIPER (about 8.8 to 10.6 s): "Oh my God, she actually said that?" — bright, rising, scandalised and thrilled.
+[SFX] the friends' tinny chatter under her line.
 [STATE OUT] Piper delighted, mouth open, hand on her chest.
 ### CUT 4 — classic
-[TIME] 11.0–13.0 s
+[TIME] 11.0–12.4 s
 [LAYOUT] Stan from the chest up, three-quarter facing left, behind her shoulder; the back of Piper's head, her peach hair and one cream-and-violet horn cut by the left edge in front as an overlay; background held.
+[STAGING] Stan at the right, elbow on the counter; Piper's head the overlay at the left edge.
 [ACTING] Stan leans in a fraction toward her phone, as if he were in on the story. His face does not change.
-[DIALOGUE] / V.O. STAN (about 11.4 to 12.0 s): "Classic." — flat, knowing, a weather report.
+[DIALOGUE] / V.O. STAN (about 11.5 to 12.1 s): "Classic." — flat, knowing, a weather report.
+[SFX] the call's tinny chatter, low, under the word.
 [STATE OUT] Stan leaning in, deadpan. Cut away right on the word.
 ### CUT 5 — the silence
-[TIME] 13.0–16.5 s
+[TIME] 12.4–16.5 s
 [LAYOUT] as cut 2, the two from the waist up; background held.
-[ACTING] Piper freezes mid-laugh, hand still on her chest. A dead beat: nobody moves. Her eyes slide sideways; then she turns her head slowly back over her right shoulder to Stan with a fixed, polite smile, and claps her free palm over the bottom edge of the phone, covering its microphone, lowering it to her shoulder. Stan does not move.
+[STAGING] as cut 2.
+[ACTING] Piper freezes mid-laugh, hand still on her chest. A dead beat: nobody moves. Her eyes slide sideways; then she turns her head slowly back to the right, over her left shoulder, to Stan with a fixed, polite smile, and claps her free palm over the bottom edge of the phone, covering its microphone, lowering it to her shoulder. Stan does not move.
+[DIALOGUE] / V.O. (no dialogue; nobody speaks through the silence)
 [SFX] silence, the call gone quiet too; then the friends' tinny voices again, muffled under her palm.
 [STATE OUT] Piper turned to Stan, her palm over the phone's microphone.
 ### CUT 6 — need something
-[TIME] 16.5–19.0 s
+[TIME] 16.5–18.5 s
 [LAYOUT] Piper from the chest up, three-quarter, turned to the right toward Stan out of the layout at the right; the covered phone at her shoulder; background held.
+[STAGING] Piper alone, turned to the right; Stan out of the layout at the right.
 [ACTING] Eyebrows up, smile fixed, bright and polite.
 [DIALOGUE] / V.O. PIPER (about 16.8 to 18.2 s): "Did you need something?" — bright, polite, a little puzzled, rising at the end.
+[SFX] the friends' voices muffled under her palm.
 [STATE OUT] Piper waiting for his answer, smile fixed.
 ### CUT 7 — no
-[TIME] 19.0–21.0 s
+[TIME] 18.5–21.0 s
 [LAYOUT] Stan from the chest up, three-quarter facing left toward her, alone in the layout; background held.
+[STAGING] Stan alone, facing left toward Piper out of the layout at the left; the counter behind him.
 [ACTING] Stan takes his elbow off the counter, hands back in his pockets. Flat. Held.
-[DIALOGUE] / V.O. STAN (about 19.4 to 19.9 s): "No." — flat, instant.
+[DIALOGUE] / V.O. STAN (about 18.7 to 19.2 s): "No." — flat, instant.
+[SFX] the call, faint and muffled under her palm.
 [STATE OUT] Stan, deadpan, still.
 ### CUT 8 — okay
-[TIME] 21.0–24.0 s
+[TIME] 21.0–23.5 s
 [LAYOUT] as cut 6, Piper from the chest up; background held.
+[STAGING] Piper alone; Stan out of the layout at the right.
 [ACTING] A beat; a bright little nod. Then she swivels straight back to her phone, lifts her palm off it and is instantly mid-laugh with her friends again.
 [DIALOGUE] / V.O. PIPER (about 21.3 to 21.8 s): "Okay." — bright, perfectly happy, rising.
 [SFX] the call's chatter rushing back; her squeal of laughter.
 [STATE OUT] Piper facing left again, her back to Stan, laughing into her call.
 ### CUT 9 — another second
-[TIME] 24.0–27.0 s
+[TIME] 23.5–26.5 s
 [LAYOUT] as cut 2: Piper at the left, her back three-quarter to Stan, laughing at her call; Stan at the right; background held.
+[STAGING] as cut 2; the drawer under the counter at Stan's side.
 [ACTING] Stan stands there one more second, hands in his pockets, looking at the back of her head. Then he turns to the counter, pulls open the drawer under it beside him, peers in as if looking for something, and pushes it shut. Piper never turns.
+[DIALOGUE] / V.O. (no dialogue)
 [SFX] the call's chatter and Piper's laughter; the drawer sliding open and shut.
 [STATE OUT] Stan turned away from her, glancing round as if still searching.
 ### CUT 10 — looking for something
-[TIME] 27.0–30.0 s
+[TIME] 26.5–30.0 s
 [LAYOUT] as cut 1, the kitchen wall square-on, full figures; background held.
-[STAGING] Stan walks left along the counter behind Piper, past the coffee machine and the fridge, and out of the layout at the left.
-[ACTING] He pats his shirt pocket and glances round the floor and the counter as if he has mislaid something; he never looks back. Piper laughs into her call, gesturing, and never turns.
+[STAGING] Stan walks left along the counter behind Piper, past the coffee machine and the fridge, and out of the layout at the left by about 29.2 s.
+[ACTING] He pats his trouser pockets and glances round the floor and the counter as if he has mislaid something; he never looks back. Piper laughs into her call, gesturing, and never turns.
+[DIALOGUE] / V.O. (no dialogue)
 [SFX] the call's chatter and Piper's laughter; Stan's footsteps going.
 [STATE OUT] Piper alone in the layout, laughing at her call; Stan gone.
 
@@ -195,20 +215,20 @@ Stan: waiting, trying to look casual → joining in ("Classic.") → caught → 
 Social separation: Piper's call holds a whole world of friends, heard but never seen, and Stan is outside it; a gap of counter between them; she turns her back and the call takes her back. Stan crosses the break room take by take, the couch, then the counter, then on toward the round table.
 
 ## ANIMATION LOCKS
-On model in every drawing. Timing on twos; Stan's holds long and still, his moves small and economical; Piper's gestures broad, hair swinging, bangles sliding. Mouths move only on their own lines and laughs, in sync. Hands with four fingers and a thumb, as on the sheets; Stan's nails short and plain. Horns, ears and hair keep their drawn shapes; Piper's hair long in every drawing. The same pink phone in the same hand in every drawing. No morphing between drawings, no motion blur.
+On model in every drawing. Timing on twos; Stan's holds long and still, his moves small and economical; Piper's gestures broad, hair swinging, bangles sliding. Mouths move only on their own lines and laughs, in sync. Hands with four fingers and a thumb, as on the sheets; Stan's nails short and plain. Horns, ears and hair keep their drawn shapes; Piper's hair long in every drawing. The same pink phone in the same hand in every drawing. No morphing between drawings, no motion blur. Turns are drawn as key poses on twos (front, three-quarter, profile), never a smooth 3D rotation; flat characters never turn like 3D models. Squash and stretch only within the style. No lens flare, no depth of field.
 
 ## AUDIO LOCKS
-Five lines in order, each said a single time, word for word: PIPER "Oh my God, she actually said that?" · STAN "Classic." · PIPER "Did you need something?" · STAN "No." · PIPER "Okay." Only Stan and Piper speak; the friends on the call are tinny and indistinct, with no words that can be made out. No music.
+Five lines in order, each said a single time, word for word: PIPER "Oh my God, she actually said that?" · STAN "Classic." · PIPER "Did you need something?" · STAN "No." · PIPER "Okay." Before "Oh my God, she actually said that?" Piper says no words: only laughs, giggles and gasps. Only Stan and Piper speak; the friends on the call are tinny and indistinct, with no words that can be made out. No music.
 
 ## CONTINUITY LOCKS
 [POSITIVE] Stan and Piper on model, each once per layout · the break room and its kitchen wall as @Image 3 and @Image 4 · Piper's pink phone as @Image 5, screen turned to her · Stan enters at the right and leaves at the left
-[NEGATIVE] 3D, CG, photoreal or live-action rendering · lens effects · a camera move · a look out at the viewer · any line other than the five · words from the call that can be made out · a character drawn twice · anyone else in the room, including a green-skinned clerk · Stan with glasses, teal horn tips, a tail, a lanyard or long black nails · Piper with short hair, striped stockings, a tail or a different phone · a real skull · a laptop, a cup or a trophy in anyone's hands · writing anywhere but on the phone · music
+[NEGATIVE] 3D, CG, photoreal or live-action rendering · lens effects · a camera move · a look out at the viewer · any line other than the five · words from the call that can be made out · a character drawn twice · anyone else in the room, including a green-skinned clerk · Stan with glasses, teal horn tips, a tail, a lanyard or long black nails · Piper with short hair, striped stockings, a tail or a different phone · a real skull · a laptop, a cup or a trophy in anyone's hands · writing other than what @Image 3 and @Image 5 already show · music
 
 ## GENERATION PRIORITY ORDER
-1. The 2D cel style and Stan and Piper on model  2. The five lines word for word, in order, each once, in sync  3. The wait, and the dead beat after "Classic." with the covered microphone  4. "Okay.", her turn back to the call, his pretend search and exit  5. The break room as @Image 3
+1. The 2D cel style and Stan and Piper on model  2. The five lines word for word, in order, each once, in sync  3. The wait, and the dead beat after "Classic." with the covered microphone  4. "Okay.", her turn back to the call, his pretend search and exit  5. The break room and its kitchen wall as @Image 3 and @Image 4  6. The colour key and the held, square-on layouts
 
 ## FINAL STATE
-He offered one word to a conversation that was never his, and it was politely handed back; the call laughs on as if he had never been there.
+A quick, dry laugh at a boss who tried to buy into somebody else's fun with one word and was politely handed it back; the loneliness under it is felt for a second, never played.
 ```
 
 ## Take log
