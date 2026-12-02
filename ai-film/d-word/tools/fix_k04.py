@@ -166,7 +166,7 @@ def recolour_clerk(frame, box=CLERK, hue_lo=15):
 
 def falling_papers(f, moved, zone, figure, clerk_figure):
     """The papers falling through Stan's zone: paper-white patches (warm white, as his shirt is) that changed from
-    frame 0, kept where most of the ring round them (4-6 px out, past the paper's own outline) is unchanged floor or
+    frame 0, kept where most of the ring round them (3-6 px out, past the paper's own outline) is unchanged floor or
     wall and most of the patch is off Stan's frame-0 figure. Measured over the wide: papers 0.66 and up, Stan's shirt
     and cuffs 0.54 at most. In the clerk's box, above his desk, every such patch is a paper. Papers Stan's arm or the
     cheering clerk crossed come in pieces: pieces within 20 px are joined, and where their hull is no more than 1.8

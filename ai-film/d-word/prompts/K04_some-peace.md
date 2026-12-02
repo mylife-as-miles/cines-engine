@@ -242,3 +242,23 @@ The deflating little joke of eternity: the peace he waited thousands of years fo
     vertical there, which brings it back to the face's own L 73. (d) Stan's breath in the silence, 22.45–23.0 and
     23.5–23.9 s, about −39 dB, unvoiced and in sync with his shoulders. It crosses the fix's −34 dB tick threshold, so it
     was kept at full level. The prompt asks for complete silence, but the drawing breathes; this is the author's choice.
+  - **Second round of free fixes (2 December):** (a), (b) and (c) fixed in `tools/fix_k04.py`; (d) left for the author.
+    New files beside the first round's, which are kept: `out/takes/K04_fixed_v2.mp4` → `K04_clean_v2.mp4` (watermark,
+    same settings) → `K04_cel_v2.mp4` (`--full --no-grade`), 721 frames, 30.04 s.
+    (a) The clerk behind Stan's corner is held whole from frame 0, one still seated clerk, his green skin recoloured to
+    the pale clerk tone (hue 11, saturation ×0.62, as Piper's clerk). Green skin pixels in his box (x 356–474,
+    y 284–446; paper white excluded), frames 24–80: take 653 on average, `K04_cel` 153, v2 16. Changed non-paper
+    pixels above y 335 in his box (the blonde clerk's arms and hair): 625 on average in `K04_cel`, 62 in v2 (paper
+    outlines). (b) Falling papers pass through Stan's zone: a paper-white patch that changed is shown when most of
+    the ring round it is unchanged floor or wall (papers 0.66 and up, Stan's shirt and cuffs 0.54 at most) and it lies
+    mostly off Stan's frame-0 figure; in the clerk's box every paper-white patch above his desk is a paper. Where Stan's
+    arm crossed in front of a paper (frame 48), its pieces are joined and the gap filled with its own colour. Frame 60:
+    the paper at x 530–610 whole, and the papers by the trolley and at the left edge back. Stan stays held: at most
+    0.01 % of his frame-0 figure changes in any frame. (c) Near the hub the clock's plate is the clean face mirrored
+    across the hub's vertical axis (x 644.3). The darkest 7 px strip along the old hand's line 30–45 px out went from
+    7.2 L below the face (73.3) to 0.8; the hub, its dark ring, the hands and the ticks are untouched (0 pixels changed).
+    The hand still shows 3 s for 8 frames, 4 s for 24 from frame 669 and 5 s for 28 from frame 693. Checked at 2–4×
+    beside the take and `K04_cel` at frames 10, 30, 45, 48, 60, 64, 78, 661, 680 and 700. Twos as before: no drawing
+    held one frame except frame 80 at the wide's cut. Colour: the wide is L −0.35, a −0.06, b +0.02 from the take
+    (was −0.41, −0.05, 0.00); every other cut is the same as `K04_cel` (within L −0.41, Piper's cut b −0.76). The
+    sound is bit-identical to `K04_cel`: the silence's median −71.4 dB, −24.0 LUFS.

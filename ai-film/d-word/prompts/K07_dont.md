@@ -198,3 +198,80 @@ The pure, absurd contentment of a man whose whole world fits on a table, and a b
 ## Take log
 
 - Package written 2 December 2026. Waiting for the author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K07_capcut_take1.mp4` (the file the author sent as "Take 7"), 1280×720,
+  24 fps, 30.04 s (721 frames).
+  - Dialogue: the seven lines in order, each once (Whisper small per cut with word times, Whisper base as a check; the
+    times from the voicing): Stan "What's that?" 4.24–4.69 s · Gary "A historically accurate reconstruction of the
+    Siege of Heaven." 5.83–9.03 s · Stan "People do that for fun?" 12.71–13.81 s · Gary "People also watch reality
+    television, Stan. Civilization has a broad spectrum." 14.28–18.88 s · Gary "Don't." 21.73–22.13 s, off screen as his
+    hand snatches the angel · Stan "I wasn't going to—" 23.09–24.04 s, cut off at the cut · Gary "Don't." 24.98–25.28 s,
+    off screen as his hand sets the angel back. Mouths move only on their own lines. **One word doubtful:** Whisper
+    small, base and small.en all write "historically *actual*", and with the text forced on the cut "actual" scores
+    1.0–1.5 nats likelier than "accurate" in all three. The sound fits a quick "acc'rate" at least as well: after "ac-"
+    a closure and a release that is a burst rather than a held "ch" (20 ms strong, 70 ms in all, centroid 3–5 kHz, where
+    Gary's own "s" runs 110 ms), then a stop at 7.08 s before "reconstruction" where "actual" would run its "l" into the
+    "r". Not settled by measurement: one listen at 6.4–7.1 s settles it. "Stan" is Stan: Whisper writes "stand", but
+    with the author's comma "Stan." scores −3.9 against −8.9 for "stand." (Whisper's habit on a word before a pause).
+    What Whisper adds that nobody says: "Thank you" over cut 1 (Stan's footsteps, unvoiced taps up to −28.5 dB) and
+    "Thank you very much for watching" over cut 4 (nothing there above −34 dB): its usual invention on near-silence, in
+    both sizes. "Uh-huh" in cut 10 (28.17–28.72 s) is Gary's pleased two-note hum through his nose (voiced, gliding
+    from 195 to 150 Hz, his mouth closed in a smile), the hum the audio design asks for; no word. Other sounds: the
+    angel's click off its peg at 20.8 s and back on at 24.7 s, each on its drawing; an unvoiced burst at 22.44–22.54 s
+    as Stan's hands fly up. **Music:** a soft bed under cut 10 from 26.2 s to the end, a C major chord (peaks at 131,
+    196, 262, 327, 392, 523 and 1047 Hz; G and D on top from 28.8 s), 10–25 dB above the bands beside each note and
+    absent from every earlier quiet stretch; about −31 to −36 dBFS, some 15–20 dB under the lines. The package says no
+    music. The rest is the room's hum (100, 120, 200, 240 Hz), as in every cut. −18.3 LUFS, true peak −1.0 dBFS.
+  - Cuts (64×36 thumbnails, mean change over 22): 0–3.04 the round table square-on as `E03`, Gary painting at the
+    left, Stan walking in from the right (in by 0.4 s) and stopping beside the table, in front of the couch ·
+    3.04–5.08 Stan from the chest up by the kitchen, flat · 5.08–9.21 Gary over the diorama, eyes on the model, painting
+    a red soldier · 9.21–12.21 the angel on its brass peg in close-up, Gary's brush coming in from the top left (the
+    package had the whole diorama) · 12.21–14.13 Stan as cut 2 · 14.13–19.33 Gary as cut 3, a small superior smile ·
+    19.33–22.29 the diorama from the table's edge: Stan's olive hand comes in from the right (19.5 s) and lifts the
+    angel off (20.8 s); Gary's grey hand plucks it out of his fingers (21.7 s); both gone by 22.2 s · 22.29–24.08 Stan
+    close, wide-eyed, both hands up · 24.08–25.67 Gary's hand lowers the angel back onto its peg (seated at 24.7 s) ·
+    25.67–30.04 the round table again: Stan turns and walks out at the right (gone at 27.0 s), Gary watches him go with
+    a smile, reaches over to the angel and goes back to painting; the last drawing is the opening layout again (frame
+    720 against frame 0: mean change 2.6). One more jump, inside cut 8 and under the threshold (change 12.6 at frame
+    539): its first four frames (535–538, 22.29–22.46 s) are another layout, Stan smaller and further left, calm,
+    the mug shelf behind him, before the cut's own close layout appears.
+  - On model, checked at full size and at 2–3× in every cut against `C06`, `C01` and `P02`: Gary (a thin man's face,
+    brown side-parted hair, black horns tipped teal, round wire glasses, the plum-and-brown argyle vest, brown tie, the
+    teal lanyard with a blank card, cream shirt with rolled sleeves, tan shorts and hairy legs; his skin a shade greyer
+    than the sheet's grey-beige); Stan (olive green, horns dark to the tips, no glasses, no tail, no lanyard; his hands
+    plain in the wides). The Siege of Heaven is `P02`'s piece for piece: the maroon base with its chipped edge, the grey
+    crag with its yellow tufts, the steps, two white towers with gold stars and pointed red doors, the golden gates with
+    the winged sun under the broken arch, the teal flag on the right tower, three red soldiers (spear, shield, sword),
+    the white angel with gold halo, gold trumpet and mauve sash on its brass peg, even the white splash on the base. The
+    angel leaves its peg in cut 7 and is back on it in cut 9. Gary's olive case lies open beside it (three unpainted
+    grey horned miniatures and a pot; the package said painted figures), a paint palette at the left. Nobody drawn
+    twice, nobody else in the room or through the glass wall, no real skull, no green figure but Stan, no writing (the
+    cans, snack bags, notes and lanyard card are blank; the neon horns are `E03`'s).
+  - Wrong: (1) **Stan's nails:** in cut 7 his reaching hand has black claw tips and a long dark-brown thumbnail
+    (19.5–21.9 s); in cut 8 both raised hands have dark grey pointed nails (22.3–24.1 s). `C01` and the negatives:
+    short plain nails, never long black ones. (2) The flash at the head of cut 8 (above). (3) Stan in cut 8 is
+    startled, eyes wide, hands up in a fright; the package has him flat, looking at his empty fingers, then at Gary,
+    moving least of anyone. (4) **The peg is drawn twice:** the angel lifts away with a brass peg under it while the
+    base keeps a brass peg standing where it was, and the angel's shadow stays beside it (20.8–22.3 and 24.1–24.7 s);
+    `P02` has the angel's peg and an empty hole in the base. (5) The music under cut 10 (above). Differences, not
+    faults: Stan stops beside the table, not across it; cut 4 shows the angel alone, which sets up the snatch.
+  - Free fix here (`tools/fix_k07.py`, `out/takes/K07_fixed.mp4`): the four-frame flash at the head of cut 8 replaced
+    by the cut's first drawing in its own layout (frame 539, Stan glancing down at his empty fingers), so the cut opens
+    on its own layout at its own cut point; checked at 2× beside the take: frames 535–538 are frame 539 (mean
+    difference 0.5, the encode), every other frame as the take (0.5–0.8). Then the watermark taken out
+    (`remove_watermark.py --grow 2 --pix-fmt yuv444p`, a mask of 3,147 px, `out/takes/K07_clean.mp4`): gone at 3× in
+    every cut, with soft smudges where it crossed a drawn edge: the left horn of the neon sign in the wides (cuts 1 and
+    10, about x 30–80, y 10–45), the tops of the left tower's merlons in cuts 7 and 9 (x 20–135, y 30–45, the plainest
+    of them), the top edge of the vending machine's glass in cuts 3 and 6, the clouds behind the gate in cut 4 and a
+    ceiling seam behind Stan in cuts 2, 5 and 8. Then the cel pass `--full --no-grade`: `out/takes/K07_cel.mp4`, 721
+    frames, 30.04 s. Twos checked: 294 drawings, held frames repeat exactly (largest change 0.049), and no drawing is
+    held for a single frame except the last frame of cut 1 (frame 72) and the take's last frame (720), each at its cut.
+    The original colours are kept: every cut is within L −0.5, a −0.5, b ±0.2 of the take (on average L −0.3, a −0.2,
+    b +0.1). The sound is the take's, in sync (0 ms), −18.3 LUFS; Whisper small on the result hears the seven lines as
+    on the take. Last frame `out/frames/K07_last_frame.png` (Gary alone at the round table, painting, the angel on its
+    peg).
+  - Proposed, free, not done: (a) the music under cut 10 notched out at its own notes, or the bed from 26.2 s taken
+    20 dB lower outside Gary's hum (to try in scratch: the hum and the room tone must stay, and a drop in the room tone
+    would be heard); (b) the standing peg turned into `P02`'s empty hole while the angel is away (cuts 7 and 9 hold
+    their layouts, so one patch each, kept off the hands and the angel as they pass); (c) the merlon tops in cuts 7 and
+    9 and the horn's inner line in cuts 1 and 10 drawn through from their own lines. Needs a redraw (paid, not done):
+    Stan's nails in cuts 7 and 8, and his startled performance in cut 8.

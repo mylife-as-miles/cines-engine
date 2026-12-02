@@ -234,3 +234,74 @@ A quick, dry laugh at a boss who tried to buy into somebody else's fun with one 
 ## Take log
 
 - Package written 2 December 2026. Waiting for the author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K06_capcut_take1.mp4`, 1280×720, 24 fps, 30.04 s (721 frames). Made from
+  the package's first version (`500a7e4`), before the checkers' revision, and checked against that version.
+  - Dialogue: the five lines word for word, in order, each once (Whisper small per cut, Whisper base as a check; the
+    times come from the levels and the mouths, and every mouth moves on its own line): Piper "Oh my God, she actually
+    said that?" 8.4–10.95 s (her "that?" runs 70 ms over the cut into Stan's) · Stan "Classic." 11.8–12.35 s · Piper
+    "Did you need something?" 17.8–18.7 s · Stan "No." 20.7–21.0 s · Piper "Okay." 22.0–22.4 s. Piper's laughter at
+    0–1.5 s and 4.25–7.75 s, and from 23.9 s to the end; a short squeal at 23.2 s as she turns back to the call
+    (Piper's, or a shriek from the call: it has no sound below 300 Hz).
+    After "Classic." the take is silent for 5.3 s (12.4–17.75 s, a flat bed at about −44 dB). There is no muffled call
+    under her hand. No music. −18.3 LUFS, peak −2.0 dBFS.
+    Words Whisper adds, none of them a line: (1) **The call speaks a half-clear sentence** at 1.0–4.2 s, under
+    Piper's laugh. Small hears "I know, as Archie say her, we'd never call you for chainies"; base hears "I know it's
+    hard to say her, we never call you for tainees". It is the phone's voice, not Piper's. Its pitch is about 180 Hz,
+    but almost none of its sound is below 300 Hz (2%: a telephone band), where Piper's own "Did you need something?"
+    at the same pitch has 50%. Her mouth also holds one open laugh through the whole cut. The two models agree on
+    most of it ("I know … say her, we('d) never call you for …"), so some words can be made out, which the package
+    rules out. (2) Small's "That." at the start of cut 4 is the tail of Piper's "that?" over the cut plus a breathy
+    sound at 11.15–11.65 s (−29 to −38 dB, mostly unvoiced); base hears only "Classic.". (3) "And…" (small) and
+    "Eh?" (base) at the start of cut 5 are a 0.1 s blip at 12.80 s (−30 dB): Piper's little gasp as her eyes go wide.
+    The models disagree, and it is not a word. Whisper's "thank you for watching" does not appear.
+  - Cuts: 0–4.25 the kitchen wall square-on, full figures as `E03`: Piper at the centre-left laughing, phone to her
+    ear, turned three-quarter to the right; Stan walks in from the right at 1.8 s, hands in his pockets, stops by the
+    noticeboard, then steps nearer · 4.25–7.75 the two from the waist up, the mug rail between them: Piper laughing;
+    Stan looks at the mugs and at her phone, then leans one elbow on the counter · 7.75–10.875 Piper from the nose
+    down to her chest, phone at her ear, a gasp and her hand flat on her chest: "Oh my God…" · 10.875–12.708 Stan
+    from the chest up, sliding in from the right, three-quarter facing left. Piper's hand, phone and hair are in front
+    at the left, soft and out of focus: "Classic." · 12.708–15.875 as cut 2: Piper gasps, eyes wide, her eyes slide
+    to him, she turns her head with a fixed smile and brings the phone down to her chin in both hands; Stan does not
+    move · 15.875–19.125 Piper from the chest up, phone at her chin in both hands, past the back of Stan's head (soft,
+    out of focus, at the right): "Did you need something?" · 19.125–21.292 Stan alone from the chest up, square-on,
+    in front of `E03`'s pillar with its horn emblem and red vents, and the horn lava lamp: "No." · 21.292–23.875
+    Piper from the chest up: "Okay.", then the phone back to her ear and straight into the laugh · 23.875–26.958 as
+    cut 2: Piper laughing; Stan stands, then opens the drawer under the counter (25.4 s), looks down into it and
+    shuts it (26.7 s) · 26.958–30.04 the kitchen wall wide again: Stan walks left, patting his shirt and looking at
+    the floor. He passes **in front of** Piper (27.8–28.3 s), then goes past the fridge and out at the left.
+  - On model, checked at full size in every cut and at 2–3× (faces, hands, phone) against `C01`, `C04` and `P05`:
+    Stan (olive green, horns dark to the tips, no glasses, no tail, no lanyard, short plain nails, four fingers and a
+    thumb); Piper (long wavy peach-pink hair, cream horns fading to violet, gold hoops, chain and pendant, bangles on
+    both wrists, white crop top, off-the-shoulder cream jacket, pink leggings with the cream stripe and thigh band,
+    white heeled boots). Nobody is drawn twice and nobody else is in the room. There is no writing: the sticky notes
+    and papers are blank or scribbled, and the microwave display is plain green. There are no skulls: the horn lava
+    lamp and the pillar's horn emblem are `E03`'s own. The phone is `P05`'s: rose pink with gold corners, two
+    lenses, and the gold horn emblem on its back (cuts 4, 6 and 8).
+  - Against the package: (1) **Not a video call:** the phone is held to her ear all through, never up at arm's length,
+    and its screen is never seen, so there is nothing to lay in. (2) **The call's words** at 1.0–4.2 s (above).
+    (3) **Soft focus** like a lens's depth of field on the foreground in cuts 4 and 6 (her hand, phone and hair; the
+    back of his head). The package asked for no depth of field and no lens effects. (4) Cut 3 cuts her face off at the
+    nose, so her line is played on her mouth with no eyes. (5) The covered mic: she does not clap her palm over the
+    phone. She brings it down to her chin in both hands, her fingers over its lower half, and the call stays silent.
+    Piper gasps rather than freezing mid-laugh. The silence runs 5.3 s against the 3.5 asked, and her line comes at
+    17.8 s, not 16.8 s. (6) **Stan's exit:** he walks out in front of her, hiding her for about half a second
+    (frames 668–680), not behind her along the counter. On the last frame his back leg and shoe are still in at the
+    left edge (x 0–80), so the cut does not end on Piper alone. As asked: the wait, the elbow on the counter, the
+    deadpan "No." alone, her turn straight back to the call, and the drawer.
+  - Free fixes here: no `tools/fix_k06.py`. Nothing in the picture was a small free fix (no stray mark, no wrong figure,
+    no writing). The watermark was taken out (`remove_watermark.py --grow 2 --pix-fmt yuv444p`, a mask of 3,147 px).
+    At 3× it is gone in all ten cuts. Where it crossed a drawn edge it leaves soft smudges: the top of the wall
+    cupboards in the wides (cuts 1 and 10), the lower edge of the under-cupboard light (cut 3), the ends of the
+    cupboard handles (cut 7), and the fridge door's edge (cuts 6 and 8). Then the cel pass `--full --no-grade`:
+    `out/takes/K06_cel.mp4`, 721 frames, 30.04 s. Twos checked: held frames repeat (mean change 0.02), and no two
+    frames in a row change anywhere. One three-frame hold (246–248) sits where `cel_look` restarts its count on a big
+    jump in her drawing at frame 249; that is not a cut, and no drawing is held for a single frame. The original
+    colours are kept: every cut is within L −0.5, a −0.6, b −0.3/+0.2 of the take (on average L −0.3, a −0.35, b −0.1).
+    Whisper small on the result hears the five lines word for word. The sound is the take's, in sync (0 ms),
+    −18.4 LUFS and a peak of −2.0 dBFS. Last frame: `out/frames/K06_last_frame.png`.
+  - Open for the author: (a) The call's half-clear sentence (1.0–4.2 s): keep it as the call's chatter, or, free,
+    lay the take's own laughter from cut 2 over it (her mouth holds an open laugh through cut 1, so laughter fits
+    it), or muffle it further. (b) The soft-focus foregrounds in cuts 4 and 6, and the voice call instead of a video
+    call: accept them, or redo, which is paid. (c) Stan's leg in the last frame and his walk in front of her: a free
+    fix would only hide the leg for the last few frames, so he would vanish at the edge; better judged against
+    take 7's first layout.

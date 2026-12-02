@@ -4,10 +4,11 @@ The last cut (frames 622-720) is the wide: Karen walks out at the left behind th
 left of the doorway (its right edge at x 220) hides her as she passes behind it; from frame 680 her front is cut off
 there. But from frame 682 the model also fades her out as she goes: her legs go first (682-683), her jacket and bag go
 see-through (684-685), and in frames 686-687 only her blonde bob is left, opaque, floating against the doorway with no
-body under it; frame 688 is empty. Her hair and jacket keep their full colour up to drawing 682 (hair B 112, G 154,
-R 219-220 and the jacket L 47-49 in every drawing 660-682), so drawing 680 is her last whole drawing.
+body under it; frame 688 is empty. Her hair and jacket keep their full colour up to drawing 682 (hair B 111-114,
+G 153-154, R 219-221 and the jacket L 46.5-49.5 in every drawing 660-682), so drawing 680 is her last whole drawing.
 
-The take is already drawn on twos (every drawing held for two frames), so the fade is three drawings: 682, 684 and 686.
+The last cut is already drawn on twos (every drawing held for two frames from the cut's first frame, 622; the repeats
+differ by 0.26 at most, the new drawings by 0.66 on the median), so the fade is three drawings: 682, 684 and 686.
 Each is replaced by her drawing 680 slid left at her own pace, over the empty room, so she walks on behind the wall end
 instead of dissolving:
   - her pace from her face's leading edge over drawings 664-678 (350, 342, 334, 316, 289, 270, 248, 234): about 21 px
@@ -16,14 +17,20 @@ instead of dissolving:
   - the empty room is the median of frames 700-720 (Stan stands still there: a mean change of 0.2-0.5 in his box);
     it is laid in only where the take's own frame shows her ghost (a change of more than 10 from the room), so the rest
     of each frame is the take's own.
-  - her figure in drawing 680 is what differs from the room by more than 22 (closed, holes filled), with a 1 px soft
-    edge.
+  - her figure in drawing 680 is what differs from the room by a Lab colour difference of more than 7 (the room's
+    noise is 2-3), and more than 3.5 for her legs between the bag and the chair back (x 220-278, y 384-434: her navy
+    trousers are close to the dark floor beyond the doorway); closed, holes filled, with a 1 px soft edge. It takes in
+    her head, bob and horns, jacket, bag, legs, tail and the heel that shows under the table.
   - what hides her: the wall end (everything left of x 220, as in the take) and, below y 425, the red chair backs and
     the round table in front of her (their colours in the room, widened 2 px for their outlines); she shows only where
     the room behind is the doorway, the floor beyond or the wall.
-One drawing slid for three drawings is a held drawing moving (0.25 s, mostly hidden by the wall end); her legs are
-behind the chair and the table there.
+One drawing slid for three drawings is a held drawing moving (0.25 s, mostly hidden by the wall end); below the bag
+her legs are mostly behind the chair and the table there.
 Sound is copied as it is (her heels stop at 28.35 s in the take).
+Checked at 2x and 3x beside the take, in K08_fixed.mp4 and again in K08_cel.mp4: drawings 682-686 show her whole
+(legs, tail, jacket, bag, bob) and cut off cleanly at the wall end; in 686 the bob's back edge has her bag's back
+edge under it; the room behind matches its neighbours (frames 681 and 688 are the take's own). Not touched here: the
+watermark's smudges where its fill crossed drawn edges (remove_watermark.py's plain fill; see the take log).
 
 Order:
   fix_k08.py out/takes/K08_capcut_take1.mp4 out/takes/K08_fixed.mp4 --pix-fmt yuv444p
@@ -46,20 +53,26 @@ ROOM = range(700, 721)             # the empty room (she has gone; Stan still)
 BOX = (150, 160, 345, 645)         # x0, y0, x1, y1: round her path (Stan starts at x 520)
 WALL_X = 220                       # the wall end's right edge: left of it she is hidden
 OCCLUDE_Y = 425                    # below it, the chair backs and the table stand in front of her
-FIG_THRESH, GHOST_THRESH = 22, 10
+FIG_THRESH, LEG_THRESH = 7, 3.5   # Lab colour difference from the room (its noise: 2-3)
+LEGS = (220, 384, 278, 434)        # x0, y0, x1, y1: her trousers between the bag and the chair back in drawing 680
+GHOST_THRESH = 10
 
 
 def figure_mask(src, room):
     x0, y0, x1, y1 = BOX
-    d = np.abs(src.astype(np.float32) - room).max(2)
-    m = np.zeros(d.shape, np.uint8)
-    m[y0:y1, WALL_X:x1] = (d[y0:y1, WALL_X:x1] > FIG_THRESH).astype(np.uint8) * 255
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    a = cv2.cvtColor(src, cv2.COLOR_BGR2LAB).astype(np.float32)
+    b = cv2.cvtColor(np.clip(room, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32)
+    de = np.sqrt(((a - b) ** 2).sum(2))
+    m = np.zeros(de.shape, np.uint8)
+    m[y0:y1, WALL_X:x1] = de[y0:y1, WALL_X:x1] > FIG_THRESH
+    lx0, ly0, lx1, ly1 = LEGS                     # her navy trousers are close to the dark floor beyond the doorway
+    m[ly0:ly1, lx0:lx1] |= de[ly0:ly1, lx0:lx1] > LEG_THRESH
+    m = cv2.morphologyEx(m * 255, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
     n, lab, stats, _ = cv2.connectedComponentsWithStats(m)
     keep = np.zeros_like(m)
     for k in range(1, n):
-        if stats[k, cv2.CC_STAT_AREA] > 150:       # her, not the compression specks
+        if stats[k, cv2.CC_STAT_AREA] > 60:        # her, not the compression specks
             keep[lab == k] = 255
     inv = cv2.bitwise_not(keep)                    # fill the holes inside her
     ff = inv.copy()
