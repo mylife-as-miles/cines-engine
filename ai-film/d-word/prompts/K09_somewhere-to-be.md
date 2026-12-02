@@ -198,3 +198,96 @@ The first quiet that isn't a joke: everyone has somewhere to be, the office is a
 
 - Package written 2 December 2026. Karen's line (L47) approved by the author ("Yes"). Waiting for the author's CapCut
   take.
+- **CapCut take 1 (2 December):** `out/takes/K09_capcut_take1.mp4`, 1280×720, 24 fps, 30.04 s (721 frames; the sound
+  runs to 30.08 s). Made by the author from the package as sent, with take 1's corner frame
+  (`out/frames/stans_corner/take1_21.3s_empty-corner.png`) attached for Stan's corner.
+  - Dialogue: Karen's line word for word, said once, in her elevator cut: "No, I said the blue one." 15.2–16.7 s
+    (Whisper small and base alike, a mean log-probability of −0.09 and −0.04, no-speech 0.10 and 0.08), her mouth
+    moving on it, 15.17–16.42 s (frames 364–394). Stan says nothing. Chaz and Ron's bickering as they pass (4.1–7.1 s,
+    two voices at about 110–160 and 230–240 Hz) stays indistinct: Whisper makes different words of it every run ("I can
+    live with your insurance unless he's here to write you", "… your computer …", and base "I can live with your
+    compassion. Let's go ahead right here", "I can literally hear from Chris"), at −0.6 to −0.8. One phrase may carry:
+    in the elevator cut, as Chaz and Ron run in (11.5–12.3 s), both sizes write "Hey, (hey,) guy, do it!" (small −0.84,
+    base −0.46; Karen's line −0.09), over Piper's laughter and a high voice at 270–390 Hz. One listen at 11.5 s settles
+    whether it reads as words. Gary's cut is his hum, 18.0–20.3 s (Whisper: "Mm-hmm"). Whisper adds its usual
+    inventions on near-silence: "Thank you, thank you" over Stan's close-up (7.7–10.0 s, about −47 dBFS, no voiced
+    frame, no-speech 0.65 and 0.74) and "Thank you for watching" over the empty corridor and the last cut (no-speech
+    0.55–0.70); nobody says them. The sound otherwise: his footsteps and the chair as he sits (2.9–3.3 s), the
+    elevator's chime (13.7–14.3 s), the corridor's hum (about −41 dBFS), and in the last cut the faint hum (about −49)
+    with three soft ticks as he turns his head (25.5, 26.4 and 27.5 s). No music.
+  - Cuts: seven, not eight (the package's cuts 1 and 2 are one): 0–7.71 Stan's corner as take 1's frame (the lava lamp,
+    the plain mug, the keyboard, the brass STAN / MANAGER nameplate on the desk front, the skull at the right, the
+    glass partition and the floor behind): Stan comes in from the left behind his desk (0.3 s), crosses in front of
+    his chair and swings into it from its right (3.0–3.25 s); Chaz and Ron come in behind the glass at the right
+    (4.0 s), Ron's arm round Chaz, heads together over Chaz's phone, pass behind Stan's chair and are gone at the left
+    by 7.6 s; Stan's eyes follow them sideways, his head still · 7.71–10.0 Stan from the chest up, square-on, still
+    looking off after them, a blink (8.9–9.1 s), then his flat look straight ahead · 10.0–13.67 the corridor at an
+    angle, the elevators on the left wall: Piper laughing on her phone by the noticeboard; the near elevator opens
+    (11.0–11.25 s), Chaz (his phone in hand) and Ron run in from the right (from 11.1 s) and the three pile in; the
+    door slides shut on Ron's tail (13.2–13.5 s), which is left sticking out between the doors, flicking, at the cut ·
+    13.67–17.58 the reverse angle (the window of fire at the left, the nearer elevator at the right): the doors open
+    (14.3 s) on Karen inside, her black phone at her ear, her plum handbag on her arm; she leans out and jabs a finger
+    at the call button beside the doors while she says the line, steps back, and the doors close (17.0–17.3 s); the
+    corridor empty for the last 0.3 s · 17.58–20.75 the break room wide as `E03`: Gary alone at the round table,
+    painting a figure from his olive model case, humming; the couch and the room empty · 20.75–24.25 the corridor
+    square-on down its length as `E04` (the bench and plant at the left, both elevators shut under their horns at the
+    right, the clock, the noticeboard, the window of fire at the end): empty and dead still for 3.5 s (a mean change
+    of 0.07 from frame to frame) · 24.25–30.04 Stan's corner as the first cut, Stan alone, hands on the keyboard, not
+    typing: a look straight ahead, his head turning to look off to our right (25.5–27.5 s, a half blink at 26.3 s),
+    back to the front (27.7 s), one slow blink (28.8–29.3 s), still to the end. Only Stan moves.
+  - On model, checked at full size and at 2–4× against the sheets: Stan (olive green, horns dark to the tips, no
+    glasses, no tail, no lanyard, short plain nails, four fingers and a thumb; his horns leave the top of the frame for
+    a moment as he leans in, 2.7–2.9 s); Chaz (headphones round his neck, the dripping-smile hoodie, ripped jeans,
+    high-tops, no tail, his dark phone in its grey case); Ron (a man's face with a grey goatee, ram horns, the navy
+    polo, the brown fluffy tail with its cream tip); Piper (long peach-pink hair, horns fading to violet, the white
+    jacket and crop top, pink leggings with cream panels, white boots); Karen (the blonde bob, short black horns, the
+    black suit, pink pumps, the black arrow-tipped tail, the plum handbag with its pale tag, her black phone); Gary
+    (round glasses, teal-tipped horns, the argyle vest, brown tie). Nobody in the cast drawn twice. The corridor is
+    `E04`'s, the break room `E03`'s. Phones keep their colours: Chaz's dark, Karen's black; Piper's shows only its dark
+    screen in a pale rim (below). No writing but the nameplate: the terminals read 000, and the notices in the
+    corridor and the break room carry scribble lines. Doors close on Ron's tail: yes (13.2 s). Karen's line in sync:
+    yes. The empty corridor held: 3.5 s. Stan alone at the end: 5.8 s.
+  - Wrong: (1) **Two green clerks in the opening cut.** Behind the glass at the left, two background clerks walk off
+    past the lava lamp (0–4.6 s, frames 0–110), grinning, in dark vests with lanyards, drawn alike and green-skinned
+    with green horns: small green figures right by Stan's desk that read as Stan (the negatives: "a green-skinned
+    clerk"). (2) Not a fault of the cast, a difference: Piper's call is a voice call at her ear, the phone's dark
+    screen and pale rim toward us, so its pink back never shows; the package has a video call on her pink phone.
+  - Differences from the package, not changed: the corner and the pass are one cut, so the package's "one beat" is the
+    2.3 s close-up; Chaz and Ron pass behind the glass partition behind Stan's chair, not down an aisle past the
+    nameplate (the corner is shot from the monitor's side, as take 1's frame is), and Stan's eyes follow them rather
+    than his looking up; Ron's tail is left caught in the doors at the cut rather than popping free inside; Karen is
+    already in her elevator when its doors open and leans out to jab at the call button, rather than stepping in and
+    pressing it; her cut mirrors the elevator cut's wall (the window of fire now at the left), so which elevator is
+    which is loose, and no tail shows in the other's doors; Gary is seen in the wide, not from the waist up, painting
+    from his olive model case (`P05`) rather than the Siege of Heaven. The corner layout faces Stan square-on, so in
+    the close-up (from 9.1 s) and the last cut his flat look is straight out at us, which the negatives forbid; it comes
+    from take 1's layout and is the author's call, as in take 8.
+  - Free fix here (`tools/fix_k09.py`, `out/takes/K09_fixed.mp4`): the two clerks' green turned to the warm tan of the
+    other clerks on this floor (hue 9; the small blonde clerk behind Stan's chair and the clerk at the corner in take
+    1's frame sit at hue 8), only the hue moved, their shading and lines kept, inside the box x 0–440, y 290–490, frames
+    0–110. Green pixels in the box went from 3,747 a frame on average to 128 (the vests' dark olive and edge pixels).
+    Stan, who walks in through the same box, is not touched: his olive is under the range (at most 14 Stan-coloured
+    pixels a frame changed, the clerks' own edges). Take 4's pale tone was tried first and dropped: grey-faced, in dark
+    vests, ties and lanyards, they read as Gary. Their dark green vests are kept, and their small horns and the lamp-lit
+    edge of the face beside the lamp (frames 78–90) stay a pale khaki. Checked at 2–4× beside the take at frames 0, 6,
+    24, 36, 48, 84, 96 and 106, and again in the cel pass. Then the watermark taken out (`remove_watermark.py --grow 2
+    --pix-fmt yuv444p`, the box as given, a mask of 3,166 px): gone at 3× in every cut, with smudges where its fill
+    crossed a drawn edge: the wall seam in the elevator cut (x 98, y 20–43, a soft gap), a dark blob on the left end of
+    the ceiling light in Karen's cut (x 20–85, y 30–47), the ceiling light's left corner in the break room (x 100–140,
+    y 15–35), and the vent box's lower-left edge in the empty corridor (x 20–115, y 25–47), which shows most there
+    because the cut is a 3.5 s still; the corner cuts and the close-up are clean. Then the cel pass `--full
+    --no-grade`: `out/takes/K09_cel.mp4`, 721 frames, 30.04 s. Twos checked by the pixels each frame changes: every new
+    drawing falls on an even place in its cut, and no drawing is held for a single frame except the last frame of the
+    opening cut (frame 184) and the take's last frame (720), each at a cut; the close-up (55 frames) ends on a 7-frame
+    hold. The original colours are kept: every cut is within L −0.6, a −0.4, b +0.5 of the take (on average L −0.4,
+    a −0.2, b +0.2). Whisper small on the result hears Karen's line word for word (−0.09). The sound is the take's, in
+    sync (0 ms), −27.7 LUFS and a peak of −7.5 dBFS (the take −27.6 and −7.5). Last frame
+    `out/frames/K09_last_frame.png`: Stan alone at his desk, hands on the keyboard, looking straight ahead.
+  - Noted, not changed: the real skull at the right of Stan's desk, on screen in the corner cuts, kept for continuity
+    (it is in takes 1 and 2 and in the author's corner frame). A small blonde clerk sits still at a desk far behind
+    Stan's chair (x 840–865, y 395–445) in the corner cuts and the close-up, as in take 1's frame: set dressing, so the
+    floor behind Stan at the end is all but empty.
+  - Proposed, free, not done: the watermark's smudges mended as `fix_k05.py clean` does (the background is held in
+    each place, so the picture under the mark can be recovered by un-blending it); the empty corridor's vent box first.
+  - Needs a redraw, only reported: Piper's pink phone on a video call; the tail popping free inside; Karen stepping in
+    and pressing the button; Stan looking up at the two as they pass down an aisle past his nameplate.
