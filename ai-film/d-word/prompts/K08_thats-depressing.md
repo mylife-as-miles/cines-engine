@@ -297,3 +297,15 @@ A laugh that comes out a little thinner than the ones before it: she meant it as
   ring, no trace at the old place. 721 frames, sound packets identical (same MD5); outside the fixed places the
   picture differs by a mean of 1.6 (a cel-pass re-run plus one more encode; the largest single differences are ink
   edge pixels). Not touched: the heel over the chair in the exit (second check above).
+- **Second check's fixes (2 December):** `tools/fix_k08_v2.py` re-run on the same cel pass with a fifth part, giving a
+  new `out/takes/K08_cel_v2.mp4`. Cut 1's ceiling seam, which the un-blend had left almost gone across x 53–96 (ink
+  L 26–29 against 10, the gap greyed), and the short light nick in cut 10's seam (x 29–41) are rebuilt from the seam's
+  own columns either side along its fitted line. The ink across the gap is now L 11–13 and the ceiling round it
+  Lab a 18–20. The paper's lumpy top edge behind Karen in cut 8 is rebuilt as the wall above going over to the paper
+  below along the edge's own step, measured on the clean paper past the letters. It is straight at 5×. The faint
+  lighter band across Stan's jacket in cut 5's moving frames (226–233, 256–266) is brought down to the jacket's own
+  colour below it: 17.3–18.4 L against 18.8–20.8 before, as in `K08_cel.mp4`. Checked at 3–5× beside `K08_cel.mp4`
+  and the previous v2. Only cuts 1, 5, 8 and 10 change. The other cuts decode bit-identical to the previous v2, and
+  outside the mark's corner the changed cuts differ by encode noise only (mean 0.05–0.29). 721 frames; the sound and
+  its packet timings are identical (audio MD5 f1a53f2a8135950e31cbea1d3758259d). Small leftover: the wall inside the
+  letters' box in cut 8 is about 1 Lab a less red than beside it, with no letter shapes.

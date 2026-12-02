@@ -37,3 +37,13 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
 - **Running cut, 2 December:** `out/cuts/D-WORD_intro_takes1-6_v5.mp4`: intro, takes 1–6 (takes 4 and 5 with their
   second round of free fixes; the first-round files kept as `K04_cel_v1.mp4` and `K05_cel_v1.mp4`), straight cuts,
   1920x1080 at 24 fps, 210.25 s (5046 frames), -16.1 LUFS, peak -1.3 dBFS (each part -16.4 to -16.0 LUFS).
+- **Music preview, 2 December:** `out/cuts/D-WORD_preview_takes1-12_music.mp4` (`tools/assemble_film.py edit/cut_final.json`): intro, takes 1-12, 4 s of black, the title card and the 74 s credits, straight cuts, 1920x1080 at 24 fps, 468.54 s (11245 frames, the sum of the parts), -16.2 LUFS, true peak -1.6 dBTP; five stings (takes 2, 3, 5, 6, 7), cue A from K08 + 26 s to the end of take 12, cue B over the black and credits (from its 7.0 s, faded in, because take 14 is not in yet), ducked about 25 dB under lines and 17 dB between them. Takes 13 and 14 are marked pending in the cut file: set them to ready and run the same command for the full film.
+- **The final film, 2 December:** `out/cuts/D-WORD_final_v1.mp4`, 524.4 s (8:44), 1920x1080 at 24 fps, -16.4 LUFS,
+  peak -1.3 dBFS: the intro and takes 1-12 (the merge `D-WORD_intro_takes1-12_v6.mp4`), takes 13 and 14 (watermark out,
+  the announcer through `pa_voice.py`, the cel pass), the title card and the 70 s end credits (`tools/make_end_credits.py`:
+  every credit Osita Miles, "In association with Fairground AI TV", "Made with free credits from @CapCut.", ending on
+  "A Cines Production"). Sound by `tools/final_fast.py --audio-only` (stings after the last lines of takes 2, 3, 5, 6,
+  7; score cue A from K08 + 26 s to the end of K12; cue B from K14 + 18.4 s through the credits; the music ducked
+  under the dialogue's speech band), the picture joined by stream copy from parts encoded at the merge's x264 settings
+  (identical extradata). All lines in takes 8-14 checked by Whisper over the music. Still to fold in for a v2: take 1's
+  chatter fix, take 4 v3, take 6 v2, take 7/8/9 fixes.

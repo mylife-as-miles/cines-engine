@@ -20,13 +20,16 @@ gives the same mask as before. fix_k05.py itself is not changed.
    (fix_k05 chose flat ceilings by hand; take 9 has no such cut, and every mask pixel is flat in at least two cuts).
 4. Where the frame still matches its cut's held background (everywhere but Stan walking in): fix_k05's way. The held
    background is un-blended once per cut and tidied (a median over the letters' footprint only, 5 x 5 on flat paint,
-   3 x 3 on drawn edges) and laid in, feathered. Two things measured on take 9 and added: (a) the mark's amount in the
-   colour is fitted on the held backgrounds' flat parts (a blurred and scaled; fix_k05 takes a at the take's 4:2:0
-   resolution, which here left the pink wall of the elevator cut a touch less red under "Ai"); (b) the held background
-   follows the frame's light: the elevator cut opens up to 1.8 darker round the mark than its median, and cel_look.py
-   holds a cut's first drawing wherever the picture stays still, so a fixed median showed there as a lighter patch.
-   The smooth difference between the frame's fill and the held background's (a 4 px blur, only where the frame still
-   matches) is added to the patch.
+   3 x 3 on drawn edges) and laid in, feathered. Three things measured on take 9 and added, all for the elevator
+   cut's pink wall, which showed a faint pale, less red patch under "Ai" at 4x in the cel pass: (a) the mark's amount
+   in the colour is fitted on the held backgrounds' flat parts (a blurred by 2 px and x 1.35; fix_k05 takes a at the
+   take's 4:2:0 resolution, which fits worse: mean square error 1.37 against 1.20); (b) the colour is tidied too: on
+   flat paint the colour is the fill's (remove_watermark.py's, which matches the paint round the mark), the
+   un-blended colour kept within 5 px of drawn edges (the seam, the lights, the vent box); (c) the held background
+   follows the frame's light: the elevator cut opens up to 1.8 darker round the mark than its median, and
+   cel_look.py holds a cut's first drawing wherever the picture stays still, so a fixed median showed there as a
+   lighter patch. The smooth difference between the frame's fill and the held background's (a 4 px blur, only where
+   the frame still matches) is added to the patch.
 5. Where it does not (Stan's shoulder, collar and tie, frames 9-18): the frame itself is un-blended, with two
    differences, both measured on those frames. The take's encode kept the mark out of the moving drawing's colour (on
    Stan's shirt in frame 12 the colour does not dip under the letters: Cr 147, Cb 113 across them and beside them),
@@ -62,6 +65,7 @@ FLAT_GRAD = 3.0                          # the fill's gradient under which a cut
 MOVING_TIDY = 9                          # the tidy's median on flat paint over a moving drawing
 COLOUR_SIGMAS = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0)  # blurs of a tried for the mark's amount in the colour
 DRIFT_SIGMA = 4.0                        # how smooth the held background's following of the frame's light is
+EDGE_REACH = 5                           # px round drawn edges where the held background keeps its un-blended colour
 MATCH_TOL, MATCH_PX = 16, 30             # a frame matches the held background: under 30 px of the mark region off
                                          # by 16 or more (the key's tolerance, fix_k05.KEY_TOL)
 
@@ -160,6 +164,20 @@ def unblend(img, a, ac):
     return cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2BGR)
 
 
+def colour_tidy(u, fill):
+    """The held background's colour on flat paint taken from the fill (remove_watermark.py's, whose colour matches
+    the paint round the mark), the un-blended colour kept within EDGE_REACH px of drawn edges (Sobel over 60 on the
+    5 x 5 median's brightness, as fix_k05.tidy finds them), feathered."""
+    U = cv2.cvtColor(u, cv2.COLOR_BGR2YCrCb).astype(np.float32)
+    F = cv2.cvtColor(fill, cv2.COLOR_BGR2YCrCb).astype(np.float32)
+    g = cv2.cvtColor(cv2.medianBlur(u, 5), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    edge = (np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)) > 60).astype(np.uint8)
+    e = cv2.dilate(edge, np.ones((2 * EDGE_REACH + 1, 2 * EDGE_REACH + 1), np.uint8)).astype(np.float32)
+    e = cv2.GaussianBlur(e, (0, 0), 2)[:, :, None]
+    U[:, :, 1:] = U[:, :, 1:] * e + F[:, :, 1:] * (1 - e)
+    return cv2.cvtColor(np.clip(U, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2BGR)
+
+
 def unblend_brightness(img, a):
     """fix_k05.unblend's brightness only; the colour kept as seen (a moving drawing: see 5 above)."""
     ycc = cv2.cvtColor(img, cv2.COLOR_BGR2YCrCb).astype(np.float32)
@@ -223,8 +241,9 @@ def main():
     ac, (res, sig, scale), res05, res0 = colour_alpha(helds, [p[1] for p in picks], m, a)
     print("mark's amount in the colour: a blurred by %.1f px, x %.3f (mean square error %.2f; fix_k05's 4:2:0 model "
           "%.2f; none %.2f)" % (sig, scale, res, res05, res0))
-    plates = [fix_k05.tidy(unblend(h, a, ac), a).astype(np.float32) for h in helds]
-    held_fills = [cv2.inpaint(h, m, 4, cv2.INPAINT_TELEA).astype(np.float32) for h in helds]
+    held_fills = [cv2.inpaint(h, m, 4, cv2.INPAINT_TELEA) for h in helds]
+    plates = [colour_tidy(fix_k05.tidy(unblend(h, a, ac), a), hf).astype(np.float32) for h, hf in zip(helds, held_fills)]
+    held_fills = [hf.astype(np.float32) for hf in held_fills]
 
     checks_at = [int(v) for v in arg("--check-frames", "").split(",") if v] or \
         [10, 12, 14, 16] + [(cuts[c] + cuts[c + 1]) // 2 for c in range(len(cuts) - 1)]

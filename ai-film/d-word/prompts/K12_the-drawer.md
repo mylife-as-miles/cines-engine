@@ -181,3 +181,112 @@ Stan at his corner, his badge in his hand, looking at it; the title no longer fe
 ## Take log
 
 - Package written 2 December 2026. Waiting for the author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K12_capcut_take1.mp4` (the file the author sent as "Take 12"), 1280×720,
+  24 fps, 30.04 s (721 frames; the sound runs to 30.08 s).
+  - Sound: no words and no music, as the package asks. Whisper small and base in 12 s windows make up different words
+    every time, all at low confidence: "I'm going to use the same tool." (small, 0–12 s, a mean log-probability of
+    −2.0) and "I'm going to put the other one in the middle." (base, −1.7) over the typing, which is unvoiced taps
+    only; "I'm going to make a salad." (base, 12–30 s, −1.8) over the drawer and the clinks; "I'm going to have to go
+    to bed." (base, 24–30 s, −1.6) over near-silence. Two short sounds get a word from both sizes, and neither is
+    speech: "Hmm" / "Mmm" (6–24 s) is the window's close at 12.60–12.99 s, a soft tone gliding 230 → 278 → 250 Hz
+    whose second harmonic is 31 dB down and third 48 dB down (a sine, not a voice; Stan speaks at about 95–125 Hz);
+    "Sigh" (small, 18–30 s) is a low puff at 29.01–29.35 s, 89 % of it under 60 Hz with no voice in it, as Stan
+    shifts the badge (28.8–29.2 s): his breath, which the audio design allows. The rest: typing 0–1.7 s (taps at
+    1.2–2.9 kHz; his hands move to frame 43, then hold); five soft taps over the report insert (4.0–6.25 s); the mouse
+    click, two clicks at 12.23 and 12.33 s; a knock as his hand takes the handle (16.65 s); the drawer sliding
+    (17.7–18.4 s) and stopping (18.45–18.57 s, −9.7 dBFS); clinks as the award comes up (20.2–20.6 s) and as it goes
+    back (23.94–24.10 s, −13.5 dBFS); the reel clip (24.68–24.94 s); under it all the room's hum at 97, 121 and 238 Hz,
+    about −43 dBFS. No tonal line, chord or beat anywhere. −31.9 LUFS, true peak −3.8 dBFS.
+  - Cuts (64×36 thumbnails, mean change over 22): eight layouts, not nine; the package's cuts 7 and 8 are one.
+    0–3.96 Stan's corner as `E08` (the lamp, the cream mug, the keyboard, the STAN / MANAGER plate, the folders at the
+    right of the keyboard, the skull, the chair, the glass wall, the emptied floor): typing to 1.8 s, then still, his
+    hands on the keys · 3.96–7.13 his monitor square-on: the blue SOUL INTAKE window, its red bar reading only "000",
+    with a white "Inactivity Report" dialog over it, "Stan" as the label of an empty field and the text cursor
+    blinking in it; notes on the bezel, the lamp at the left edge · 7.13–10.17 Stan's face close, square-on, eyes
+    lowered; one slow blink (closing 7.5 s, shut 7.9–9.0 s, open 9.3 s); the chair's back behind him · 10.17–14.5 the
+    monitor as before: the pointer goes up to the window's close box (11.0–12.2 s) and clicks (12.23 s), and the blue
+    window dissolves away (12.46–12.8 s) onto the Employee of Eternity desktop as `P06`, his photograph at the right
+    with the same flat face, the report dialog still open over it (below) · 14.5–16.17 the face again, the same
+    drawing as cut 3 (mean change 1.4), dead still · 16.17–19.88 the drawer as `E09`, the lamp's silver base on the
+    desk top above: his hand takes the handle (16.6 s) and pulls it open (17.7–18.6 s, frames 424–447) onto gold horned
+    skulls on dark bases, the badge on top at the left · 19.88–27.04 looking down into the drawer: his two hands lift
+    one award (20.4 s), hold it with its plaque to him (21–23.8 s), set it back (23.8–24.1 s) and leave; the drawer
+    goes soft (24.4 s) and the badge rises into the frame from below in his hand (24.6–25.0 s) and is held to the cut ·
+    27.04–30.04 Stan at his corner from the waist up, closer than cut 1: the badge at his chest, its back to us, its
+    strap hanging to the desk; he looks down at it and does not move.
+  - On model, checked at full size and at 2–4× in every cut against `C01`, `E08`, `P06`, `P07` and `E09`: Stan (olive
+    green, horns dark to the tips, no glasses, no tail, nothing round his neck, his mouth shut throughout: no fangs, no
+    tears). His hands: typing, four fingers and a thumb each with short plain nails; on the drawer's handle, the thumb on
+    top with a short rounded nail a shade darker olive than the finger, the fingers curled under the handle in one
+    mass; lifting the award, both thumbs in front with short plain nails and three or four fingers behind; holding its
+    base (21–23 s), large wrapped hands whose fingers are behind it; on the badge, the thumb in front with a short plain
+    olive nail; at the end, a fist pinching the badge. No nail is dark, long or pointed. Nobody else: no green figure,
+    nobody behind the glass but the small pale clerk sitting far back in both corner layouts (set dressing, as in take
+    9). No look at the viewer: in the face cuts his irises sit on his lower lids, looking down just under the lens; at
+    the end he looks down at the badge. The desktop is `P06`'s: the horned emblem and "Employee of Eternity" at the
+    left over the lava valley, his photograph on model at the right. The award is `P07`'s, its plaque reading EMPLOYEE
+    OF ETERNITY whenever he holds it; every award in the drawer is the same skull, seen from different sides. The badge
+    is `P07`'s: the lava strip, his photo, STAN, EMPLOYEE OF ETERNITY, the barcode, a plum reel clip; readable in the
+    drawer and in his hand. The skull on the desk is kept.
+  - Wrong: (1) **The report is not closed.** The click closes the blue SOUL INTAKE window and leaves an Inactivity
+    Report dialog open over the desktop to the end of the cut. `P06`'s own desktop has that dialog drawn on it, and the
+    package asked for "the desktop exactly as @Image 3": the package's fault, not the model's. A desktop with the report
+    really gone needs a redraw (no clean wallpaper under it can be had for free). (2) **The report is not take 11's
+    window.** Take 11 drew the report as the blue window itself, its red bar reading "Inactivity Report" and "Stan"
+    typed into its third row; here the bar reads "000" and the report is a separate white dialog with "Stan" as a
+    field label. (3) **A second badge.** The badge he holds up rises into the frame from below while the badge that lay
+    on the awards stays in the drawer, soft at the lower left behind his hand, to the cut (24.6–27.0 s, frames 590–648).
+    (4) **Depth of field:** the drawer goes soft as the badge comes up, a focus pull the package rules out (from 24.4 s).
+    (5) **Writing:** the drawer's plaques are `E09`'s, garbled and mirrored ("ALNYEE OF / SOETERNITY", "DAWDIZE OF
+    ETERNITY" upside down, a mirrored upright one, "EMPLIYES OF"), and the upright plaque at the back of the award cut
+    is mirrored ("CINNIBGE 08 / LIYNIELI"); the monitor's bezel reads "BCLC"; the desktop dialog's four field labels are
+    garbled ("woyris:", "Sci", "Eock", "Reavorr:") and its title is `P06`'s "Inactivıty", the second i without its
+    dot; in the drawer's slide the badge's in-betweens smear STAN to "CIAN" (426–435). (6) A red shape at the right
+    edge of the opening wide (x 1250–1279, y 597–719: two rounded red tips, a stalk and a red mass, outlined in dark
+    red), beyond the glass wall's last mullion; not in `E08` or take 11's last frame.
+  - Differences from the package, not changed: the face cuts have the chair's back behind him, not the floor through the
+    glass; cut 5 is cut 3's drawing; the award and the badge share one layout; the last layout is closer than the
+    opening one, and the badge's strap hangs from his hand (held, not worn).
+  - Free fixes here (`tools/fix_k12.py`, `out/takes/K12_fixed.mp4`): (1) the red shape filled away in every frame of
+    the opening wide: the mullion's columns from their own colour above it, the glass right of it from the glass left
+    of the mullion (its downward lightening and the floor line at y 699–700), shifted to each column's own level; red
+    pixels at the edge 1,516–1,547 a frame in the take, 0–7 after, 0 in the cel pass. (2) "BCLC" on the bezel replaced
+    by take 11's linked-rings mark (`P06`'s), in this badge's own light and halo colours, in both monitor cuts.
+    (3) The desktop dialog's garbled labels taken out (four empty fields under the title) and the second i given the
+    first one's dot; through the window's dissolve (299–307) the correction is laid in at the dissolve's own weight,
+    fitted on the corrected pixels (0.12 at frame 299 to 0.98 at 307; the screen's average weight left the labels'
+    fill 4 levels lighter than the paper). (4) The four drawer plaques' letters taken out and `P07`'s EMPLOYEE OF /
+    ETERNITY laid on each plate in perspective, in each plaque's own ink, keeping its way up; the top-left one runs
+    under the badge, which stays on top. While the drawer slides (428–447) the corrected plates ride on the drawer's
+    own motion (SIFT, 50–800 inliers) and are laid in whole where the plate shows (the in-betweens draw their garbled
+    letters differently each time); 424–427 are left, the plaques still under the desk. (5) The mirrored plaque in the
+    award cut likewise, laid in where it shows: whole to 487, the visible part while the horns and his hands pass
+    (488–572; nothing in 524–550, where 2 % or less shows), whole again from 574, softened with the rack focus (a
+    2.5–6 px blur from 585), covered by the badge from 597. Old letters are left in a 1–3 px band along a passing horn's
+    edge in the two-frame drawings at 488–490 and 570–573. Every fix checked at 2–4× beside the take on frames 0, 60,
+    96, 300–307, 320, 347, 424–447, 460, 476–500, 520, 560–596. Then the watermark taken out (`remove_watermark.py
+    --grow 2 --pix-fmt yuv444p`, a mask of 3,172 px): gone at 3× in every cut, with soft smudges where its fill crossed
+    a drawn edge: the glass wall's left mullion in the corner wide (x 47–55, y 30–45), the chair's seam in the face
+    cuts (x 35–55, y 8–17), the left note's edge (x 18–26) and the bezel's corner (x 98–105) in the monitor cuts, and
+    a dark blob (x 21–55, y 32–47) and a lighter gap (x 105–138) in the desk top's edge line in the drawer cut; the
+    award cut and the last corner are clean. Then the cel pass `--full --no-grade` (`out/takes/K12_cel_v1.mp4`, kept for comparison). It
+    left pieces of the closed window on the desktop: cel_look keeps the drawing on screen where the source changed by
+    less than 8 since the last drawing, and the dissolve changes much of the screen by less than that per drawing, so
+    the blue window's rows and the first dialog's field edges were never redrawn and stayed on the desktop's dialog to
+    the end of the cut (300–347), faint light lines and patches. `fix_k12.py cel` runs the same pass (cel_look's own
+    `render_full`, cuts and colour match; in `--full` mode a drawing has no boil) and draws the monitor's glass whole
+    from frame 300, the dissolve's drawings from their own frames and the still desktop from 308 on frame 320's
+    drawing; everywhere else it is `K12_cel_v1` again (a mean difference of 0.14 at most outside the glass in 300–347,
+    0.03 in every other frame: the encode): `out/takes/K12_cel.mp4`, 721 frames, 30.04 s. Twos checked by the pixels each frame changes: every new
+    drawing starts on an even place in its cut, nothing changes inside a hold (2 px at most), and the only drawing held
+    one frame is the opening wide's last (frame 94, at its cut; the cut is 95 frames). The cel pass added no marks to
+    the flat areas (the glass and floor, the dialog's paper, the drawer's front, the lava window, at 2×). The original
+    colours are kept: every cut is within L −0.7, a −0.6, b ±0.3 of the take (on average L −0.3, a −0.2, b 0.0). The
+    sound is the take's, in sync (0 ms), −31.9 LUFS, true peak −3.8 dBFS, cut at the picture's end (30.02 s) as in
+    every cel pass. Last frame `out/frames/K12_last_frame_cel.png`: Stan at his desk, the badge at his chest, looking
+    down at it.
+  - Noted, not changed: the skull on Stan's desk (continuity). The face cuts look down just under the lens; one look
+    settles whether it reads as at the viewer.
+  - Needs a redraw, only reported: the report window closed for real (the desktop clear of it) and drawn as take 11's;
+    one badge only (the drawer's badge picked up off the awards, or gone from the drawer when he holds it), with the
+    drawer kept sharp; the badge's smear in the drawer's slide.

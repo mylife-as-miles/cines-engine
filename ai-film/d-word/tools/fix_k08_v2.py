@@ -46,11 +46,30 @@ viewer.
    fix's plain fill had left clean) the un-blend leaves a faint haze, so there the mark region of K08_cel.mp4 itself
    is kept (the cel pass's held background, feathered over 3 px).
 
+5. The verifier's second round, on the same cel pass (all deterministic per frame, so held frames stay held):
+   - The ceiling seam (cut 1, frames 0-121: where the inpaint's dark blob was, x 53-96, the un-blend left the ink
+     almost gone, L 26-29 against 10, and the gap greyed, Lab a 11-13 against 18-19; cut 10, frames 622-720: a short
+     light nick at x 29-41). The seam is straight: its centre is fitted (a line, on the clean columns either side) and
+     each column of the gap is rebuilt from the two columns just outside it (3 averaged on each side), moved along the
+     line onto it and mixed by distance; 6 px either side of the centre, feathered out to 9 px and over 2 px past the
+     gap's ends (fix_seam). The ink across the gap comes out L 11-13, the ceiling round it a 18-20.
+   - The paper's top edge behind Karen (cut 8: lumpy, with dark bumps above it, x 40-140, y 28-36). The wall and the
+     paper there are out of focus and held: each column of the band (rows 25-47, x 24-146) is the wall just above it
+     going over to the paper just below it along the edge's own step, measured on the clean paper past the letters
+     (columns 146-163); wall and paper per column (a 5-column median), so the wall's lighter band and the paper's
+     left edge stay as sharp as above and below, and the left corner comes out of the same model as the clean right
+     one (fix_paper_edge).
+   - The faint lighter band the letters left across Stan's dark jacket in cut 5 where it moves under the mark
+     (frames 226-233 and 256-266, the frames clean_mark.py un-blends as moving; 1.5-3 L brighter, rows 32-42): on the
+     jacket, 2 px inside its outline and within rows 28-46, the jacket's smooth colour is brought to its own colour
+     just below the band where it is brighter, each pixel's detail kept (fix_jacket_band). The band's rows now read
+     17.3-18.4 against 17.6-18.4 below, as in K08_cel.mp4.
+
 Order:
   fix_k08.py out/takes/K08_capcut_take1.mp4 out/takes/K08_fixed.mp4 --pix-fmt yuv444p        (Karen's exit)
   clean_mark.py out/takes/K08_fixed.mp4 out/takes/K08_clean_v2.mp4 --pix-fmt yuv444p         (fix 1)
   cel_look.py out/takes/K08_clean_v2.mp4 CEL_BASE.mp4 --full --no-grade
-  fix_k08_v2.py CEL_BASE.mp4 out/takes/K08_cel_v2.mp4 out/takes/K08_cel.mp4 [--check DIR]      (fixes 2 to 4)
+  fix_k08_v2.py CEL_BASE.mp4 out/takes/K08_cel_v2.mp4 out/takes/K08_cel.mp4 [--check DIR]      (fixes 2 to 5)
   K08_cel.mp4 (the first fix's cel pass) is kept as it is.
 
 Usage: fix_k08_v2.py CEL_BASE.mp4 OUT.mp4 [K08_cel.mp4] [--check DIR]   (--check writes before/after crops of every fixed drawing)
@@ -367,6 +386,128 @@ def cut7_region():
     return np.maximum(cv2.GaussianBlur(m, (7, 7), 0), cv2.erode(m, np.ones((3, 3), np.uint8)))[:, :, None]
 
 
+# ---- 5. the verifier's second round: the seam's gaps, the paper's top edge, the jacket's band ----------------------
+SEAMS = [dict(frames=(0, 122), fit=((2, 50), (98, 196)), gap=(53, 96), rows=(15, 75)),     # cut 1: the blob's gap
+         dict(frames=(622, 721), fit=((2, 26), (44, 180)), gap=(29, 41), rows=(15, 85))]   # cut 10: the nick
+SEAM_FULL, SEAM_REACH = 6.0, 9.0     # px from the line's centre: rebuilt as it is / feathered out to
+PAPER = dict(frames=(416, 519), cols=(24, 146), full_cols=(30, 140), rows=(25, 47), full_rows=(27, 44),
+             wall=(17, 26), paper=(46, 53), ref_cols=(146, 164))
+JACKET = dict(frames=list(range(226, 234)) + list(range(256, 267)), box=(30, 24, 150, 50), band=(28, 46),
+              ref_rows=(48, 64), dark_L=26)
+
+
+def seam_centres(L, cols, rows):
+    """The seam's centre per column, subpixel: the darkness-weighted centroid within 3 rows of the column's darkest."""
+    y0, y1 = rows
+    out = []
+    for c in cols:
+        col = L[y0:y1, c]
+        m = int(np.argmin(col))
+        bg = float(np.median(col))
+        lo, hi = max(m - 3, 0), min(m + 4, len(col))
+        w = np.maximum(bg - col[lo:hi], 0)
+        out.append(y0 + float((w * np.arange(lo, hi)).sum() / max(w.sum(), 1e-3)))
+    return np.array(out)
+
+
+def fix_seam(frame, cfg):
+    """The ceiling seam rebuilt across a gap the un-blend left (cut 1: the inpaint's dark blob, where the ink almost
+    disappears and the gap's colour is greyed; cut 10: a short light nick). The seam is straight: its centre is fitted
+    (a line, least squares, one pass dropping columns over 1 px off) on the clean columns either side, and each column
+    of the gap is the two columns just outside it (3 averaged on each side), moved along the line onto this column and
+    mixed by distance, within SEAM_FULL px of the centre, feathered out to SEAM_REACH and over 2 px past the gap's ends.
+    Only the take's own seam and ceiling are used; deterministic, so held frames stay held."""
+    f = frame.astype(np.float32)
+    L = lab(frame)[:, :, 0]
+    cols = np.concatenate([np.arange(a, b + 1) for a, b in cfg["fit"]])
+    yc = seam_centres(L, cols, cfg["rows"])
+    p = np.polyfit(cols, yc, 1)
+    ok = np.abs(yc - np.polyval(p, cols)) < 1.0
+    p = np.polyfit(cols[ok], yc[ok], 1)
+    g0, g1 = cfg["gap"]
+    xl, xr = g0 - 3, g1 + 3
+    out = f.copy()
+    for x in range(g0 - 2, g1 + 3):
+        t = (x - xl) / (xr - xl)
+        cy = np.polyval(p, x)
+        ys = np.arange(int(np.floor(cy - SEAM_REACH)), int(np.ceil(cy + SEAM_REACH)) + 1)
+        src = []
+        for xs in (xl, xr):
+            acc = 0
+            for j in (-1, 0, 1):
+                acc = acc + fix_k06.sample_col(f, xs + j, ys + np.polyval(p, xs + j) - cy)
+            src.append(acc / 3)
+        reb = (1 - t) * src[0] + t * src[1]
+        wy = np.clip((SEAM_REACH - np.abs(ys - cy)) / (SEAM_REACH - SEAM_FULL), 0, 1)
+        wx = 1.0 if g0 <= x <= g1 else (1.0 / 3 if x in (g0 - 2, g1 + 2) else 2.0 / 3)
+        w = (wy * wx)[:, None]
+        out[ys, x] = f[ys, x] * (1 - w) + reb * w
+    return np.clip(np.round(out), 0, 255).astype(np.uint8), round(float(p[0]), 3)
+
+
+def fix_paper_edge(frame):
+    """The paper's top edge behind Karen (cut 8) rebuilt where the letters crossed it (the un-blend left it lumpy,
+    with dark bumps above it). The wall and the paper are out of focus and held: each column of the band is the wall
+    just above it (rows 17-25, the column's median) going over to the paper just below it (rows 46-52) along the
+    edge's own step, measured on the clean paper past the letters (columns 146-163, normalised). Wall and paper are
+    per column (a 5-column median, so the wall's own light band and the paper's left edge stay as sharp as above and
+    below), so the paper's left corner comes out of the same model as its clean right one. Feathered 2 px."""
+    c = PAPER
+    x0, x1 = c["cols"]
+    y0, y1 = c["rows"]
+    f = frame.astype(np.float32)
+    W = np.median(f[c["wall"][0]:c["wall"][1], x0 - 2:x1 + 3], axis=0)
+    P = np.median(f[c["paper"][0]:c["paper"][1], x0 - 2:x1 + 3], axis=0)
+    W = np.stack([np.median(W[i:i + 5], axis=0) for i in range(x1 - x0 + 1)])
+    P = np.stack([np.median(P[i:i + 5], axis=0) for i in range(x1 - x0 + 1)])
+    L = lab(frame)[:, :, 0]
+    r0, r1 = c["ref_cols"]
+    Wl = np.median(L[c["wall"][0]:c["wall"][1], r0:r1], axis=0)
+    Pl = np.median(L[c["paper"][0]:c["paper"][1], r0:r1], axis=0)
+    e = np.clip(((L[y0:y1 + 1, r0:r1] - Wl) / np.maximum(Pl - Wl, 1.0)).mean(1), 0, 1)
+    e[: c["full_rows"][0] - y0] = np.minimum(e[: c["full_rows"][0] - y0], 0)
+    reb = W[None] + (P - W)[None] * e[:, None, None]
+    yy = np.arange(y0, y1 + 1)[:, None]
+    xx = np.arange(x0, x1 + 1)[None, :]
+    fy = np.clip(np.minimum(yy - y0, y1 - yy) / (c["full_rows"][0] - y0), 0, 1)
+    fx = np.clip(np.minimum(xx - x0, x1 - xx) / (c["full_cols"][0] - x0), 0, 1)
+    w = (fy * fx)[:, :, None]
+    out = frame.copy()
+    out[y0:y1 + 1, x0:x1 + 1] = np.clip(np.round(f[y0:y1 + 1, x0:x1 + 1] * (1 - w) + reb * w), 0, 255)
+    return out, np.round(e, 2)
+
+
+def fix_jacket_band(frame):
+    """The faint lighter band the letters left across Stan's dark jacket in cut 5's frames where it moves under the
+    mark (clean_mark.py un-blends the moving drawing itself there; the band is 1.5-3 L brighter than the jacket below
+    it). On the jacket (dark, 2 px inside its outline), inside the band's rows, the jacket's smooth colour (a 2 px
+    blur over jacket pixels only) is brought to the jacket's own colour just below the band (its median there) where
+    it is brighter, the pixel's own detail kept; feathered at the band's ends and at the jacket's outline."""
+    c = JACKET
+    x0, y0, x1, y1 = c["box"]
+    crop = frame[y0:y1 + 20, x0:x1].astype(np.float32)
+    L = lab(frame[y0:y1 + 20, x0:x1])[:, :, 0]
+    jac = (L < c["dark_L"] * 2.55).astype(np.uint8)
+    inner = cv2.erode(jac, np.ones((5, 5), np.uint8)).astype(np.float32)
+    if inner.sum() < 50:
+        return frame, 0.0
+    sm = fix_k06.norm_blur(crop, inner, 2)
+    ref_rows = slice(c["ref_rows"][0] - y0, c["ref_rows"][1] - y0)
+    ref = inner[ref_rows] > 0
+    if ref.sum() < 30:
+        return frame, 0.0
+    refc = np.median(crop[ref_rows][ref], axis=0)
+    excess = (sm - refc[None, None]).mean(2)
+    b0, b1 = c["band"][0] - y0, c["band"][1] - y0
+    yy = np.arange(crop.shape[0])[:, None]
+    band = np.clip(np.minimum(yy - b0, b1 - yy) / 3.0, 0, 1)
+    w = band * cv2.GaussianBlur(inner, (5, 5), 0) * (excess > 0)
+    w = w[:, :, None]
+    out = frame.copy()
+    out[y0:y1 + 20, x0:x1] = np.clip(np.round(crop - w * (sm - refc[None, None])), 0, 255)
+    return out, round(float((excess * (w[:, :, 0] > 0.5)).max()), 2)
+
+
 # ---- the run -------------------------------------------------------------------------------------------------------
 
 def main():
@@ -402,7 +543,7 @@ def main():
                            stdin=subprocess.PIPE)
     looks = {name: fix_k06.Held(cfg["box"], (lambda c: (lambda fr: fix_look(fr, c)))(cfg)) for name, cfg in LOOKS.items()}
     k = 0
-    specks, dots = [], []
+    specks, dots, jackets = [], [], []
     keep7 = cut7_region()
     first = cv2.VideoCapture(first_p)
     while True:
@@ -426,6 +567,14 @@ def main():
         else:
             g, npx = fix_dots(g)
             dots.append(npx)
+        for cfg in SEAMS:
+            if cfg["frames"][0] <= k < cfg["frames"][1]:
+                g, _ = fix_seam(g, cfg)
+        if PAPER["frames"][0] <= k < PAPER["frames"][1]:
+            g, _ = fix_paper_edge(g)
+        if k in JACKET["frames"]:
+            g, ex = fix_jacket_band(g)
+            jackets.append(ex)
         for name, cfg in LOOKS.items():
             f0, f1 = cfg["frames"]
             if not f0 <= k < f1:
@@ -444,7 +593,7 @@ def main():
     enc.stdin.close()
     enc.wait()
     print("frames", k, "; light specks taken out: per frame", min(specks), "to", max(specks), "px; ceiling dots:",
-          min(dots), "to", max(dots), "px")
+          min(dots), "to", max(dots), "px; jacket band's largest excess taken out:", max(jackets))
 
 
 if __name__ == "__main__":

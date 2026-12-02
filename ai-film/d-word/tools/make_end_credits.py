@@ -159,7 +159,11 @@ def build():
         y += 440 if name != "THE ANNOUNCER" else 460
     credit("Produced by", "Osita Miles", 240)
     credit("Story", "Osita Miles", 240)
-    credit("Editing, Sound and Music", "Osita Miles", 420)
+    credit("Editing, Sound and Music", "Osita Miles", 300)
+    credit("Animation", "Osita Miles", 360)
+    credit("In association with", "Fairground AI TV", 420)
+    items.append(("t", "Made with free credits from @CapCut.", F_NAME, 56, CREAM, y))
+    y += 330
     items.append(("t", "No souls were harmed in the making of this film.", F_HEAD, 46, CREAM * 0.92, y))
     items.append(("t", "Several were processed.", F_HEAD, 46, CREAM * 0.92, y + 70))
     y += 480
@@ -168,11 +172,13 @@ def build():
     fr = framed(small)
     art_cy = y
     items.append(("i", fr, art_cy))
-    copy_cy = art_cy + fr[1].shape[0] / 2 - 40 + 70
-    items.append(("t", "© 2026 Osita Miles", F_HEAD, 40, CREAM * 0.9, copy_cy))
-    end_centre = (art_cy - fr[1].shape[0] / 2 + 40 + copy_cy + 25) / 2
+    copy_cy = art_cy + fr[1].shape[0] / 2 - 40 + 60
+    items.append(("t", "© 2026 Osita Miles", F_HEAD, 36, CREAM * 0.9, copy_cy))
+    cines_cy = copy_cy + 110
+    items.append(("t", "A Cines Production", F_NAME, 64, BRASS, cines_cy))
+    end_centre = (art_cy - fr[1].shape[0] / 2 + 40 + cines_cy + 35) / 2
     top = 200
-    st = Strip(int(copy_cy + 400 + top))
+    st = Strip(int(cines_cy + 400 + top))
     for it in items:
         if it[0] == "t":
             st.text(it[1], it[2], it[3], it[4], it[5] + top)
@@ -267,7 +273,7 @@ def main():
         return
     nT = int(round(TITLE_S * FPS))
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-tune", "animation",
+                          "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-tune", "animation",
                           "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     keep = {48: "01_title_card.png", nT + int(26.5 * FPS): "02_roll_characters.png", nT + int(67 * FPS): "03_roll_end.png"}
     for i in range(nT + nR):

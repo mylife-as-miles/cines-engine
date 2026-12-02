@@ -1,5 +1,5 @@
-"""Take 12's free fixes (the author's CapCut take 1, "The drawer", 2 December 2026): five picture fixes; the sound is
-copied as it is.
+"""Take 12's free fixes (the author's CapCut take 1, "The drawer", 2 December 2026): five picture fixes on the take and
+a sixth after the cel pass; the sound is copied as it is.
 
 1. A red shape at the right edge of the opening wide (cut 1, frames 0-94). Beyond the glass wall's right-hand mullion
    (x 1242-1261) the model draws a red shape cut off by the frame's edge (x 1250-1279, y 597-719: two rounded red
@@ -50,9 +50,13 @@ copied as it is.
    front of it (488-572), and the horns are the plate's own gold, so where it shows is found by neighbourhood (7 x 7
    mean within 9 levels of frame 478, grown over pixels within 22, pieces under 150 px dropped, eroded 1 px), not pixel
    by pixel (a per-pixel test laid letters on the horn). From 585 the background goes soft (the take racks focus to
-   the badge), so the plate is softened by the same blur (the Gaussian that best turns frame 478 into the frame: 2.5
-   to 3 px); from 597 the badge covers it. Old letters are left in a 1-3 px band along a passing horn's edge in the
-   2-frame drawings where it crosses the plaque (488-490, 570-573).
+   the badge), so the plate is softened by the same blur (the Gaussian that best turns frame 478 into the frame: 0.6
+   px at 584, 2.5-3 px to 595, 6 px at 596); from 597 the badge covers it. Old letters are left in a 1-3 px band along
+   a passing horn's edge in the 2-frame drawings where it crosses the plaque (488-490, 570-573).
+   Checked at 2-4x beside the take: frames 0, 60, 96, 300-307, 320, 347, 424-447, 460, 476-500, 520, 560-596.
+6. After the cel pass (fix_k12.py cel): cel_look keeps the drawing on screen where the source changed by less than 8
+   since the last drawing, and the window's slow dissolve left pieces of the closed window on the desktop's dialog to
+   the end of cut 4. The cel stage runs the same pass with the monitor's glass drawn whole from frame 300 (see cel()).
 
 Sound is copied as it is.
 
@@ -64,9 +68,11 @@ rack focus, the skull on Stan's desk (kept for continuity).
 Order:
   fix_k12.py out/takes/K12_capcut_take1.mp4 out/takes/K12_fixed.mp4 --pix-fmt yuv444p
   remove_watermark.py out/takes/K12_fixed.mp4 out/takes/K12_clean.mp4 0.0 0.0 0.16 0.07 --grow 2 --pix-fmt yuv444p
-  cel_look.py out/takes/K12_clean.mp4 out/takes/K12_cel.mp4 --full --no-grade
+  cel_look.py out/takes/K12_clean.mp4 out/takes/K12_cel_v1.mp4 --full --no-grade   (the plain pass, for comparison)
+  fix_k12.py cel out/takes/K12_clean.mp4 out/takes/K12_cel.mp4                   (the same pass, the screen redrawn)
 
 Usage: fix_k12.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]
+       fix_k12.py cel CLEAN.mp4 OUT.mp4
 """
 import os
 import subprocess
@@ -572,5 +578,74 @@ def main():
     print("award plaque (frame, blur, matched share):", log["award"])
 
 
+# ---------------------------------------------------------------------------------------------- 6. after the cel pass
+SCREEN_RECT = (158, 60, 1122, 662)          # the monitor's glass in cut 4, inside the bezel
+DISSOLVE_DRAWINGS = (300, 308)              # cut 4's drawings that start inside the dissolve (on twos from frame 244)
+HELD_FROM, HELD_SRC = 308, 320              # the screen is still from frame 308: one drawing, of frame 320
+
+
+def cel(inp, outp):
+    """cel_look.py --full --no-grade, the same pass, with the closed window's leftovers kept off the desktop.
+
+    cel_look keeps the drawing on screen wherever the source has changed by less than 8 (LAB) since the last drawing,
+    so still areas stay dead still. The window's dissolve (frames 299-307) changes much of the screen by less than that
+    from one drawing to the next, so pieces of the closed SOUL INTAKE window and of the first dialog (its rows, the
+    field's edges, light patches where the first dialog's paper was) were never redrawn and stayed on the desktop's
+    dialog to the end of the cut (frames 300-347; 3.4 % of the frame off the clean source by more than 15 levels, against
+    1.0-1.5 % for the ink alone in the other still cuts). Here the pass is run the same way (cel_look's own render_full,
+    its cuts and its colour match; in --full mode a drawing has no boil, so the same source frame gives the same
+    drawing) and, inside the monitor's glass only, cut 4's drawings from frame 300 are drawn whole from their own
+    source frame (300, 302, 304, 306), and from frame 308, where the screen is still, held on the drawing of frame 320.
+    The bezel, the lamp and the notes on the bezel are the pass's own. One encode, as cel_look's; sound as cel_look's.
+
+    Usage: fix_k12.py cel out/takes/K12_clean.mp4 out/takes/K12_cel.mp4"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cel_look as C
+    cap = cv2.VideoCapture(inp)
+    src_fps = cap.get(cv2.CAP_PROP_FPS)
+    frames = []
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        frames.append(f)
+    cuts = C.find_cuts(frames) + [len(frames)]
+    print("source", len(frames), "frames, cuts at", cuts[:-1])
+    ci = max(i for i in range(len(cuts) - 1) if cuts[i] <= HELD_SRC)
+    samp = frames[cuts[ci]:cuts[ci + 1]][::max(1, (cuts[ci + 1] - cuts[ci]) // 4)][:4]
+    gain = C.colour_match(samp, [C.clean_and_ink(f, np.random.default_rng(0), 0.0) for f in samp], "yuv420p")
+    x0, y0, x1, y1 = SCREEN_RECT
+    m = np.zeros(frames[0].shape[:2], np.float32)
+    m[y0:y1, x0:x1] = 1.0
+    m = cv2.GaussianBlur(m, (7, 7), 0)[:, :, None]
+    drawn = {}
+
+    def drawing(src):
+        if src not in drawn:
+            drawn[src] = np.clip(C.clean_and_ink(frames[src], np.random.default_rng(0), 0.0).astype(np.float32)
+                                 * gain[None, None, :], 0, 255)
+        return drawn[src]
+    tmp = outp + ".video.mp4"
+    h, w = frames[0].shape[:2]
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
+                            "-r", "24.0", "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow",
+                            *C.SWS, "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+    for k, img in enumerate(C.render_full(frames, src_fps, cuts, 24.0, np.random.default_rng(11), grade=False,
+                                          pix="yuv420p")):
+        if DISSOLVE_DRAWINGS[0] <= k < cuts[ci + 1]:
+            src = HELD_SRC if k >= HELD_FROM else k - (k - cuts[ci]) % 2
+            img = np.clip(img.astype(np.float32) * (1 - m) + drawing(src) * m + 0.5, 0, 255).astype(np.uint8)
+        enc.stdin.write(np.ascontiguousarray(img).tobytes())
+    enc.stdin.close()
+    enc.wait()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", inp, "-map", "0:v", "-map", "1:a", "-c:v",
+                    "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", outp], check=True)
+    os.remove(tmp)
+    print("wrote", outp, "; cut 4 gain (B, G, R):", [round(float(v), 3) for v in gain])
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1] == "cel":
+        cel(sys.argv[2], sys.argv[3])
+    else:
+        main()

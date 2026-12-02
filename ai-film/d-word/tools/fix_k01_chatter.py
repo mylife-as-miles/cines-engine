@@ -33,14 +33,16 @@ WHAT IS DONE. Each edit splits the sound at a knee with a zero-phase low-pass an
 knee the original runs on untouched; above it, over the word plus 60 ms each side, the original is crossfaded out
 with equal-power fades and the take's own bed, taken from a stretch where Whisper hears nothing, is crossfaded in,
 level-matched (RMS above the knee) to the bed it stands in for.
-  * MUFFLE (Ron and Chaz's "Yeah!", Piper's phrase): knee 450 Hz, fades 50 ms (40 ms at Piper's end: her laugh starts
-    90 ms after her last word). What stays of the voice is its fundamental, a murmur that moves with the mouths (Piper
-    10 dB down, 5 dB over the room tone; the "Yeah!" 17 dB down); the band above is the floor's room tone from Stan's
-    Corner (23.44-25.54 s for Piper, 25.60-26.12 s for the "Yeah!", before Stan speaks), matched to the floor's bed in
-    Ron and Chaz's cut before the laugh (10.95-11.35 s; Piper's gaps sit at the same level), so the room does not drop
-    out. A 15-20 dB cut of the 300-3500 Hz band was tried first and was not enough: at 18 dB both models still read
-    "Yeah!" and "I'm sorry, we're teachers"; at 30 dB above 300 Hz Whisper small still read "I'm sorry"; with the band
-    above the knee replaced by room tone, neither model hears a word (only "ha ha", "hmm hmm", "Thank you").
+  * MUFFLE (Ron and Chaz's "Yeah!", Piper's phrase): knee 380 Hz, fades 50 ms (40 ms at Piper's end: her laugh starts
+    90 ms after her last word). What stays of the voice is the bottom of it, a murmur that moves with the mouths:
+    Piper's phrase from -29.3 to -41.8 dBFS, still 2.6 dB over the room tone (-44.4); the "Yeah!" from -24.7 to
+    -44.8, a breath before the laugh. Above the knee the floor's room tone from Stan's Corner goes in (23.44-25.54 s
+    for Piper, 25.60-26.12 s for the "Yeah!", before Stan speaks), matched to the floor's bed in Ron and Chaz's cut
+    before the laugh (10.95-11.35 s; the gaps in Piper's phrase sit at the same level), so the room does not drop out.
+    Why so deep: the brief's 15-20 dB cut of the 300-3500 Hz band left the words readable. At 18 dB both models still
+    read "Yeah!" and "I'm sorry, we're teachers"; at 30 dB above 300 Hz Whisper small still read "I'm sorry". With the
+    band above the knee replaced by room tone, at a 450 Hz knee base still called Piper's murmur "yeah, yeah, yeah"
+    and the 0.8 s window "Yeah."; at 380 Hz neither model hears a word ("ha ha", "Thank you").
   * REPLACE (the elevator shout): knee 250 Hz (the shout has nothing below it; the footsteps and rumble stay), fades
     60 ms; above the knee, chatter bed from the floor cut, 4.35-5.43 s: Whisper hears nothing there, a steady murmur
     with no voice or transient standing out (peak 4.9 dB over its median), its spectrum above 250 Hz within 1.4 dB of
@@ -48,8 +50,10 @@ level-matched (RMS above the knee) to the bed it stands in for.
     (18.84-19.34 and 20.42-20.92 s).
 
 OUTPUTS: the fixed take, picture stream copied bit for bit (-c:v copy), the sound encoded as the original's (AAC-LC,
-32 kHz stereo, ~196 kb/s), same length, in sync; and a before/after clip for the author: for each fix the original
-stretch (2 s, 2.4 s for Piper's phrase) then the same stretch fixed, with the take's own picture, no labels.
+32 kHz stereo, 196 kb/s asked; ffmpeg's encoder spends about 184 kb/s on it and tops out near 190 however high it is
+asked), the same 960512 samples with the same 1024-sample priming skip, so the same length and in sync; and a
+before/after clip for the author: for each fix the original stretch (2 s, 2.4 s for Piper's phrase) then the same
+stretch fixed, with the take's own picture, no labels.
 
 Usage:
   fix_k01_chatter.py IN.mp4 OUT.mp4 [--before-after CLIP.mp4] [--wav-dir DIR] [--pcm-dir DIR]
@@ -73,9 +77,9 @@ FLOOR_BED = ((10.95, 11.35),)   # the floor's bed in Ron and Chaz's cut, before 
 
 # t0-t1: the word as heard and measured; margins and fades in seconds; src: where the laid-in bed starts
 EDITS = [
-    dict(name="ron_chaz_yeah", heard='"Yeah!"', t0=11.50, t1=11.80, mode="muffle", knee=450.0,
+    dict(name="ron_chaz_yeah", heard='"Yeah!"', t0=11.50, t1=11.80, mode="muffle", knee=380.0,
          margin=(0.06, 0.06), fade=(0.05, 0.05), src=25.60, level_ref=FLOOR_BED),
-    dict(name="piper_im_sorry", heard='"I\'m sorry, we\'re chachers"', t0=13.54, t1=15.44, mode="muffle", knee=450.0,
+    dict(name="piper_im_sorry", heard='"I\'m sorry, we\'re chachers"', t0=13.54, t1=15.44, mode="muffle", knee=380.0,
          margin=(0.06, 0.05), fade=(0.05, 0.04), src=23.44, level_ref=FLOOR_BED),
     dict(name="elevator_quiet", heard='"Quiet!" / "Why?" / "Bye!", "yeah"', t0=19.46, t1=20.30, mode="replace",
          knee=250.0, margin=(0.06, 0.06), fade=(0.06, 0.06), src=4.35,
