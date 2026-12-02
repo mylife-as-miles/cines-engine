@@ -35,11 +35,12 @@ pixels are laid on every frame that holds that drawing, so no held frame changes
 3. Stan's look (cut 7, "No.", drawings 475-509, frames 475-510). His pupils sit converged (the frame-left eye's iris
    at 0.53-0.63 of the eye's width, the frame-right eye's at 0.28-0.37) all through the cut, so square-on to camera he
    looks out at the viewer. Piper is off to the frame's left (cuts 6 and 8: she stands at the left looking right, at
-   him). Both irises are moved to the frame-left side of the eyes, at about 0.19 of each eye's width (the frame-left
-   eye's into its outer corner, the frame-right eye's to its inner side), a side look at her. The offsets are the
-   same in every drawing, 19 px left for the frame-left eye and 6 px for the frame-right eye, so nothing jitters; the
-   camera's push (the face moves 60 px right and 45 px up over drawings 475-489) is followed by finding the eyes in
-   each drawing. From drawing 475: it is the drawing on screen at frame 476, where the check placed the start.
+   him). Both irises are moved to the frame-left side of the eyes, at about 0.2 of each eye's width (0.17-0.23; the
+   frame-left eye's into its outer corner, the frame-right eye's to its inner side), a side look at her. The offsets
+   are the same in every drawing, 19 px left for the frame-left eye and 6 px for the frame-right eye, so nothing
+   jitters; the camera's push (the face moves 60 px right and 45 px up over drawings 475-489) is followed by finding
+   the eyes in each drawing. From drawing 475: it is the drawing on screen at frame 476, where the check placed the
+   start.
    How, per eye: the eye white is found (L above 185, its cream colour), the lid's lower edge is fitted (quadratic,
    subpixel) on the columns the iris does not cut, and the iris is the run of columns where the white starts lower
    (the iris under the lid) widened to every column still darker than the white under the lid. The eye without the
@@ -50,12 +51,31 @@ pixels are laid on every frame that holds that drawing, so no held frame changes
    the lid, above the white's lower edge). Same size, colour, ring and dark centre as drawn, as the take draws it: no
    highlight shows in these drawings.
 
+Checked (2 December) on the encoded K06_cel_v2.mp4 against K06_cel.mp4, at 2x and 4x side by side for every fixed
+drawing: no dash is left on the cork and Stan, the papers, the pins and the frame are as drawn (drawings 58-100: 42 to
+461 dash pixels found a drawing, 112 to 1,239 pixels changed, all inside x 999-1233, y 177-203); the teeth read as one
+plain even row in all six drawings, the line meeting the mouth's corner (227 to 382 pixels a drawing, inside x 946-971,
+y 429-458); the irises keep their size, ring and dark centre and sit at the same place in each eye from drawing to
+drawing, with no trace at their old place (926 to 1,044 pixels a drawing, inside x 658-821, y 201-268). Outside those
+places the output differs from K06_cel.mp4 exactly as much as a plain re-encode of K06_cel.mp4 through the same
+pipeline does (max 29, 99.9th percentile at most 12, mean 1.553 in both); against that re-encode it differs by a mean
+of 0.033 (x264's rate control and motion search spreading the changed blocks a little, also into frames before them).
+Held frames change from their drawing as little as in K06_cel.mp4 (mean 0.006 / 0.016 / 0.007 in the three places,
+against 0.004 / 0.017 / 0.007). 721 frames at 24 fps; the sound stream is K06_cel.mp4's, copied (identical packets).
+
 Not fixed here: Piper's freckles (cuts 2, 3, 6 and 8: a redraw of her face in four layouts), the soft-focus foregrounds
-of cuts 4 and 6, and the phone's voice at 1.0-4.2 s (see the take log in prompts/K06_classic.md).
+of cuts 4 and 6, and the phone's voice at 1.0-4.2 s (see the take log in prompts/K06_classic.md). Stan's pupils are as
+converged in drawings 459-473 too (the cut's first 0.7 s, while he steps into the centre); they are left as the check
+asked, so his eyes go to her as the push-in starts.
+
+Order:
+  remove_watermark.py out/takes/K06_capcut_take1.mp4 out/takes/K06_clean.mp4 ... --grow 2 --pix-fmt yuv444p
+  cel_look.py out/takes/K06_clean.mp4 out/takes/K06_cel.mp4 --full --no-grade
+  fix_k06.py out/takes/K06_cel.mp4 out/takes/K06_clean.mp4 out/takes/K06_cel_v2.mp4
 
 Usage: fix_k06.py [CEL.mp4 CLEAN.mp4 OUT.mp4] [--check DIR]
-  (defaults out/takes/K06_cel.mp4 out/takes/K06_clean.mp4 out/takes/K06_cel_v2.mp4; --check writes 2x and 4x
-  before/after crops of every fixed drawing)
+  (defaults out/takes/K06_cel.mp4 out/takes/K06_clean.mp4 out/takes/K06_cel_v2.mp4; --check writes before/after crops
+  of every fixed drawing: the cork at 3x, the mouth at 4x, the eyes at 2x)
 """
 import os
 import subprocess

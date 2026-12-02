@@ -316,3 +316,27 @@ A quick, dry laugh at a boss who tried to buy into somebody else's fun with one 
     (the voice 2.0%), so only her held open-laugh mouth says it is not her. Holds: ten cuts, strict twos, colour within
     L −0.5 per cut, sound in sync, the last-frame PNG is frame 720, and Whisper (small per cut, base on the line cuts)
     hears the five lines word for word, in order, once each.
+  - **Free fixes (2 December):** `tools/fix_k06.py` on `K06_cel.mp4` gives `out/takes/K06_cel_v2.mp4` (721 frames,
+    24 fps, yuv420p; the sound stream copied, identical packets; `K06_cel.mp4` kept). This replaces the "no
+    `tools/fix_k06.py`" above. Each fix is worked out on a drawing's first frame and laid unchanged on its hold, so the
+    twos stand (held frames change from their drawing by a mean of 0.006-0.016 in the three places, as in
+    `K06_cel.mp4`). (1) **Corkboard dashes** (cut 1): the ink pass's dashes and scribbles on the cork's top band are
+    replaced by the same cork from the clean take's source frame of each drawing, cleaned with the cel pass's own
+    filter, colour-matched to the cel frame round them and feathered. They start faint beside Stan's head at frame 58
+    as he crosses the board (the check saw them from 78), so frames 58-101 are fixed: 42-461 dash pixels a drawing,
+    all inside x 999-1233, y 177-203; on plain cork the cel and the matched source agree within 2 L in frames 0-56,
+    and Stan passing in front, the papers, pins and frame are as drawn. (2) **Stan's fangs** (cut 4, drawings 283-293,
+    held to 298): the zigzag in his upper teeth's bottom line (x 948-969, 4.4-5.5 px off the line) is repainted as a
+    plain even row, the line's top edge carried straight from its plain part to the mouth's corner and drawn again in
+    the drawing's own ink at the plain part's thickness, cream above, and below it the mouth's inside (open mouths
+    283, 285, 291) or the lower teeth (287, 289, 293). (3) **Stan's look** (cut 7, drawings 475-509, frames 475-510,
+    "No." included): both irises moved to the frame-left side of the eyes, toward Piper (off left in cuts 6 and 8):
+    19 px for the frame-left eye (into its outer corner) and 6 px for the frame-right eye, the same in every drawing,
+    from about 0.58 and 0.31 of each eye's width to about 0.2 in both; the eye whites rebuilt where they were, each
+    iris (size, red ring, dark centre as drawn) laid again under the lid. Checked at 2x and 4x beside `K06_cel.mp4`:
+    no dash left, the teeth one plain row, the irises clean and steady with no trace at their old place. Outside the
+    fixed places the file differs from `K06_cel.mp4` exactly as much as a plain re-encode of it (max 29, mean 1.553 in
+    both). Not fixed: Piper's freckles (a redraw in four layouts), the soft-focus foregrounds, the call's half-clear
+    sentence. His pupils are just as converged in drawings 459-473 (the cut's first 0.7 s, as he steps into the
+    centre); left as the check asked, so his eyes go to her as the push-in starts. Extending the fix to the whole cut
+    is free if the author wants it.

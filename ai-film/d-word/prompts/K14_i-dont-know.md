@@ -114,14 +114,14 @@ Stan's corner exactly as @Image 5: Stan in his chair typing, the desk phone at t
 [ACTING] Stan typing at his steady pace, eyes lowered to his screen. Then he stops. A beat. He looks off to the left, across the room, toward Karen's office.
 [SFX] the floor's hum; typing, then nothing from him.
 [STATE OUT] Stan looking off to the left.
-### CUT 2 — "Karen?"
+### CUT 2 — he asks for her
 [TIME] 4.0–6.5 s
 [LAYOUT] Stan from the chest up at his corner, square-on, the busy floor behind the glass; background held.
 [ACTING] Looking off to the left across the room, not at the viewer.
 [DIALOGUE] STAN (about 4.5 to 5.0 s), plain: "Karen?"
 [SFX] the floor's hum.
 [STATE OUT] Stan looking off left, waiting.
-### CUT 3 — "Hmm?"
+### CUT 3 — she does not look up
 [TIME] 6.5–9.5 s
 [LAYOUT] Karen from the chest up at her desk in her glass office as @Image 6, square-on, her monitor at the right edge, the open glass door and the floor behind her; background held.
 [ACTING] Karen typing fast, eyes on her monitor. She does not look up.
@@ -135,14 +135,14 @@ Stan's corner exactly as @Image 5: Stan in his chair typing, the desk phone at t
 [DIALOGUE] STAN (about 9.8 to 12.2 s), quiet and plain: "Has anyone ever retired from here?"
 [SFX] the floor's hum.
 [STATE OUT] Stan waiting for the answer.
-### CUT 5 — "Why would anyone do that?"
+### CUT 5 — her answer
 [TIME] 13.0–17.0 s
 [LAYOUT] as cut 3.
 [ACTING] Karen keeps typing; a beat; she answers without looking up or slowing down, as if he had asked something odd.
 [DIALOGUE] KAREN (about 14.2 to 15.6 s), flat, still typing: "Why would anyone do that?"
 [SFX] her fast typing, never stopping.
 [STATE OUT] Karen typing.
-### CUT 6 — "I don't know."
+### CUT 6 — he thinks
 [TIME] 17.0–22.0 s
 [LAYOUT] Stan's face close, square-on, the floor soft behind the glass; background held.
 [ACTING] Stan thinks for a moment: his eyes lower, his lips just part, nothing else moves. Then, quietly, he answers.
@@ -163,7 +163,7 @@ Stan's corner exactly as @Image 5: Stan in his chair typing, the desk phone at t
 [STATE OUT] Stan typing at his corner, alone in the busy office.
 
 ## PERFORMANCE ARC
-Stan: back at work → stops → a real question, asked plainly → an answer that is no answer → he thinks → "I don't know." → back to work, and the shot stays with him. Karen: never stops typing, never looks up. Chaz and Ron: laughing in their own world.
+Stan: back at work → stops → a real question, asked plainly → an answer that is no answer → he thinks → his quiet answer → back to work, and the shot stays with him. Karen: never stops typing, never looks up. Chaz and Ron: laughing in their own world.
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
 Nothing has changed outside him: the same office, the same work, the same laughter he is not part of. Something has changed inside, and the only sign is a question nobody else would ask.

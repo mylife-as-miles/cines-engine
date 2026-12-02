@@ -1,7 +1,8 @@
 """Take 10's free fixes (the author's CapCut take 1, 2 December 2026): the phone's screens.
 
 The take's inserts hold the phone square-on and still, so its screens can be mended from the take itself. Four fixes,
-all inside the screens; nothing else in the picture is touched, and the sound is copied as it is.
+all in the phone inserts: whole frames swapped in 1, writing mended inside the screens in 2-4; the other cuts are not
+touched, and the sound is copied as it is.
 
 1. Ghost thumbs and morphing rows: whole drawings swapped for the nearest clean drawing of the take.
    - The personal calendar (frames 205-309): the model draws the swipe as a thumb flicking between a low pose (on the
@@ -17,18 +18,18 @@ all inside the screens; nothing else in the picture is touched, and the sound is
      the clean frame of the same pose 4 frames away. The swipe is kept as the take times it, a flick between two clean
      poses on twos; the month still never changes (see the take log).
    - The inbox (frames 106-113): as the list scrolls, rows morph: 106 and 108 show "Intake Desk" twice, 107 "Intake
-     Derage", 112 "Intake Desk" twice under a cut-off "Intake Derage", 113 a doubled "Shift Coverage". They show 105
+     Derage", 112 "Intake Desk" twice under a cut-off "Intake Derage", 113 a smeared "Shift Coverage". They show 105
      (106-108), 111 (112) and 114 (113) instead.
-   Whole frames are swapped: the left hand, the phone and the keyboard behind are still in these cuts (the change
-   outside the screen and the right hand between the frames swapped is compression noise), so nothing tears.
+   Whole frames are swapped, so the right hand comes with its thumb and nothing tears: left of the phone the frames
+   swapped differ by 0.29 on average (0.66 at most), the take's own compression noise.
 2. The clock at the top of the screens, 10:24 on the sheet (P03):
    - The inbox (frames 79-137) reads "1#:2#": white blobs over the 0 and the 4 (the sheet's own inbox screen has the
      same blob over its 0). The clock is laid in as "10:24": the glyphs' coverage (alpha) taken from frame 215 (the
      personal calendar's 10:24, same font and size), scaled 1.022 and placed so that its "1" and "2" sit on the inbox's
      own (measured: the inbox's "1" 2.5 px and "2" 1.65 px left of frame 215's), in the inbox's own text and status-bar
      colours, over the bar filled smoothly from its edges. Tracked per frame (frame 137 has slid 10 px left).
-   - The personal calendar (frames 218-309) reads 10:20 and 10:22 (the contact sheet's suspicion); frames 203-217
-     read 10:24. The last digit is laid in as frame 215's "4" (alpha, in the frame's own colours) wherever the digit
+   - The personal calendar reads 10:20 in frames 218-236 and 282-309 and 10:22 in 237-281 (the contact sheet's
+     suspicion); frames 203-217 read 10:24. The last digit is laid in as frame 215's "4" (alpha, in the frame's own colours) wherever the digit
      reads 0 or 2. The work calendar and the Chaz screen read 10:24 already; the lock screen has its big 10:24.
 3. The weekday row: the WORK calendar reads "Sun Men", the PERSONAL calendar "Sen Men" (the sheet: "Sun Mon").
    "Sen" gets the work calendar's own "u" (frame 160, which has "Sun"). "Men" gets an "o" made from the take's own
