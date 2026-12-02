@@ -89,12 +89,18 @@ NEVER_MIND = (436, 216, 646, 272)  # the conversation's "Never mind" and caret (
 
 
 def harmonic_fill(img, mask, iters=1500):
-    out = img.astype(np.float32).copy()
-    m = mask > 0
-    out[m] = cv2.blur(img.astype(np.float32), (31, 31))[m]
+    """A smooth (Laplace) fill of the masked area from its edges, worked on a crop round the mask."""
+    ys, xs = np.where(mask > 0)
+    y0, y1 = max(0, ys.min() - 20), min(img.shape[0], ys.max() + 21)
+    x0, x1 = max(0, xs.min() - 20), min(img.shape[1], xs.max() + 21)
+    out = img.astype(np.float32)
+    crop = out[y0:y1, x0:x1].copy()
+    m = mask[y0:y1, x0:x1] > 0
+    crop[m] = cv2.blur(crop, (31, 31))[m]
     for _ in range(iters):
-        avg = cv2.blur(out, (3, 3))
-        out[m] = avg[m]
+        avg = cv2.blur(crop, (3, 3))
+        crop[m] = avg[m]
+    out[y0:y1, x0:x1] = crop
     return out
 
 
@@ -177,9 +183,10 @@ class Refs:
         self.sen_tpl = lum(ref[sy0:sy1, sx0:sx1])
         self.men_tpl = lum(ref[my0:my1, mx0:mx1])
         _, wdx, wdy = match(work, lum(ref[sy0:sy1, sx0:sx1]), SEN, 8, 8)     # "Sun" against "Sen": S and n agree
-        wpatch = cv2.warpAffine(work.astype(np.float32), np.float32([[1, 0, wdx], [0, 1, wdy]]),
+        wpatch = cv2.warpAffine(work.astype(np.float32), np.float32([[1, 0, -wdx], [0, 1, -wdy]]),
                                 (work.shape[1], work.shape[0]), flags=cv2.INTER_CUBIC)[sy0:sy1, sx0:sx1]
         sun_a = alpha_of(wpatch, light_text=False)
+        self.sun_tpl = lum(wpatch)
         self.u_a = np.zeros_like(sun_a)
         self.u_a[:, E_SEN[0] - sx0:E_SEN[1] + 1 - sx0] = sun_a[:, E_SEN[0] - sx0:E_SEN[1] + 1 - sx0]
         bx0, bx1, by0, by1 = D_BOWL
@@ -232,9 +239,7 @@ def fix_clock_personal(g, R):
         return g, None
     x0, y0, x1, y1 = DIGIT
     box = (x0 + dx, y0 + dy, x1 + dx, y1 + dy)
-    region = g[box[1]:box[3], box[0]:box[2]].astype(np.float32)
-    a_old = alpha_of(region)
-    bg, fg = colours(g[y0 + dy:y1 + dy, CLOCK[0] + dx:x1 + dx].astype(np.float32),
+    _, fg = colours(g[y0 + dy:y1 + dy, CLOCK[0] + dx:x1 + dx].astype(np.float32),
                      alpha_of(g[y0 + dy:y1 + dy, CLOCK[0] + dx:x1 + dx]))
     mask = np.zeros(g.shape[:2], np.uint8)
     mask[box[1] + 1:box[3] - 1, box[0] + 1:box[2] - 1] = 255
@@ -263,14 +268,19 @@ def peaks(g, tpl, box, pad_x, pad_y, thr=MATCH_MIN):
     return out
 
 
-def fix_word(g, tpl, box, new_a, e_cols, pad_x=60):
-    """Replace the e's columns of a word by new_a (alpha in the word's own colours), wherever the word is."""
+def fix_word(g, tpl, box, new_a, e_cols, pad_x=60, right_tpl=None):
+    """Replace the e's columns of a word by new_a (alpha in the word's own colours), wherever the word is. With
+    right_tpl (the word as it should read), a place that matches it better is left alone."""
     x0, y0, x1, y1 = box
     out, done = g, []
     for s, dx, dy in peaks(g, tpl, box, pad_x, 8):
         bx0, by0 = x0 + dx, y0 + dy
         if bx0 < 0 or bx0 + (x1 - x0) > g.shape[1]:
             continue
+        if right_tpl is not None:
+            here = lum(g[by0:by0 + (y1 - y0), bx0:bx0 + (x1 - x0)])
+            if cv2.matchTemplate(here, right_tpl, cv2.TM_CCOEFF_NORMED)[0, 0] >= s:
+                continue
         region = out[by0:by0 + (y1 - y0), bx0:bx0 + (x1 - x0)].astype(np.float32)
         a = alpha_of(region, light_text=False)
         bg, fg = colours(region, a)
@@ -328,7 +338,7 @@ def main():
             g, b = fix_clock_personal(g, R)
             log["digit"] += b is not None
         if 137 <= i < 310:
-            g, d1 = fix_word(g, R.sen_tpl, SEN, R.u_a, E_SEN)
+            g, d1 = fix_word(g, R.sen_tpl, SEN, R.u_a, E_SEN, right_tpl=R.sun_tpl)
             g, d2 = fix_word(g, R.men_tpl, MEN, R.o_a, E_MEN)
             log["sun"] += len(d1)
             log["mon"] += len(d2)
