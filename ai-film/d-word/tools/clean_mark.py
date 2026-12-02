@@ -30,7 +30,18 @@ find_mask gives the same mask as before. fix_k05.py itself is not changed.
    follows the frame's light: the elevator cut opens up to 1.8 darker round the mark than its median, and
    cel_look.py holds a cut's first drawing wherever the picture stays still, so a fixed median showed there as a
    lighter patch. The smooth difference between the frame's fill and the held background's (a 4 px blur, only where
-   the frame still matches) is added to the patch.
+   the frame still matches) is added to the patch. (d) The tidy is held to what the mark could have left (keep_to_mark,
+   added after the first verification, 2 December): its 5 x 5 median (and the 3 x 3 on drawn edges, which a 1 px
+   diagonal does not survive) also wiped thin drawn lines too faint for the edge test to save, so the break room's
+   ceiling light's lip read as a dotted line, the thin dark line along the top of the light in Karen's cut had two
+   gaps, and the fill's colour put a small red spot on the vent box's junction in the empty corridor (Cr 141 against
+   134-138). Now a pixel's brightness may move from the un-blended value only by 0.25 x how far the un-blending
+   moved it or a neighbour, + 3 (in the flat parts of the seven held backgrounds that already takes in 98 % of the
+   tidy's moves, the rest by 6 levels at most), and not at all on a drawn line: 30 or more off its 5 x 5 median, or
+   4 or more along a straight 21 px segment measured on the pixels where the mark's amount is flat (no ghost can be
+   there: in the flat parts of six cuts 99.9 % of pixels read 3.4 or less along every segment). The colour may move by the colour
+   un-blending's own move nearby, + 1. The letters' ghost stays out: the plates' fine detail inside the footprint
+   follows the letters' shape no more than before the change (correlation within 0.06 of it in every cut).
 5. Where it does not (Stan's shoulder, collar and tie, frames 9-18): the frame itself is un-blended, with two
    differences, both measured on those frames. The take's encode kept the mark out of the moving drawing's colour (on
    Stan's shirt in frame 12 the colour does not dip under the letters: Cr 147, Cb 113 across them and beside them),
@@ -69,6 +80,14 @@ DRIFT_SIGMA = 4.0                        # how smooth the held background's foll
 EDGE_REACH = 5                           # px round drawn edges where the held background keeps its un-blended colour
 MATCH_TOL, MATCH_PX = 16, 30             # a frame matches the held background: under 30 px of the mark region off
                                          # by 16 or more (the key's tolerance, fix_k05.KEY_TOL)
+KEEP_Y = (0.25, 3.0)                     # the held background's tidy may move a pixel's brightness at most 0.25 x the
+                                         # un-blending's own move there or beside it, + 3 (see 4 (d))
+KEEP_C = (1.0, 1.0)                      # and its colour at most 1 x the colour un-blending's move nearby, + 1
+LINE_HALF, LINE_ANGLES = 10, 24          # drawn lines are looked for along straight 21 px segments, 24 directions
+TRUST_GRAD, TRUST_SHARE = 0.2, 0.2       # ... measured only on pixels where the mark's amount is flat (its gradient
+                                         # under 0.2 within 2 px: no ghost there), at least a fifth of the segment
+LINE_MIN, LINE_PEAK = 4.0, 0.6           # a line: 4 levels or more along the segment, the strongest across it (60 %)
+LINE_STRONG = 30.0                       # or a pixel 30 or more off its 5 x 5 median (no ghost reached 22)
 
 
 def crops_and_cuts(path, box):
@@ -179,6 +198,64 @@ def colour_tidy(u, fill):
     return cv2.cvtColor(np.clip(U, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2BGR)
 
 
+def line_kernels(half=LINE_HALF, n=LINE_ANGLES):
+    """Straight segments, 2 x half + 1 px long, in n directions (bilinear weights, summing to 1)."""
+    ks = []
+    for i in range(n):
+        th = np.pi * i / n
+        k = np.zeros((2 * half + 1, 2 * half + 1), np.float32)
+        for t in np.linspace(-half, half, 8 * half + 1):
+            x, y = half + t * np.cos(th), half + t * np.sin(th)
+            x0, y0 = int(np.floor(x)), int(np.floor(y))
+            fx, fy = x - x0, y - y0
+            for dx, dy, w in ((0, 0, (1 - fx) * (1 - fy)), (1, 0, fx * (1 - fy)), (0, 1, (1 - fx) * fy), (1, 1, fx * fy)):
+                if 0 <= x0 + dx <= 2 * half and 0 <= y0 + dy <= 2 * half:
+                    k[y0 + dy, x0 + dx] += w
+        ks.append(k / k.sum())
+    return ks
+
+
+def drawn_lines(u, a):
+    """Where the un-blended held background has a drawn line that the tidy's medians would break (take 9's
+    verifier, 2 December: the ceiling light's lip in the break room dotted, the thin dark line along the top of the
+    light in Karen's cut gapped, the vent box's thin upright weakened). A pixel is on such a line if it sits LINE_STRONG
+    or more off its 5 x 5 median (no letters' ghost comes near that), or if, along some straight segment through it,
+    the pixels where the mark can leave no ghost (its amount flat there) sit LINE_MIN or more off their medians on the
+    same side as the pixel (and the pixel is the strongest across the line, so its neighbours are not thickened in)."""
+    y = cv2.cvtColor(u, cv2.COLOR_BGR2YCrCb)[:, :, 0].astype(np.float32)
+    r = y - cv2.cvtColor(cv2.medianBlur(u, 5), cv2.COLOR_BGR2YCrCb)[:, :, 0].astype(np.float32)
+    ga = np.hypot(cv2.Sobel(a, cv2.CV_32F, 1, 0), cv2.Sobel(a, cv2.CV_32F, 0, 1))
+    w = (cv2.dilate(ga, np.ones((5, 5), np.uint8)) < TRUST_GRAD).astype(np.float32)
+    best = np.zeros_like(r)
+    for k in line_kernels():
+        den = cv2.filter2D(w, -1, k, borderType=cv2.BORDER_REPLICATE)
+        L = np.where(den >= TRUST_SHARE,
+                     cv2.filter2D(r * w, -1, k, borderType=cv2.BORDER_REPLICATE) / np.maximum(den, 1e-3), 0)
+        best = np.where(np.abs(L) > np.abs(best), L, best)
+    peak = np.abs(best) >= LINE_PEAK * cv2.dilate(np.abs(best), np.ones((3, 3), np.uint8))
+    along = (np.abs(best) >= LINE_MIN) & (np.sign(best) == np.sign(r)) & (np.abs(r) >= LINE_MIN) & peak
+    return (np.abs(r) >= LINE_STRONG) | along
+
+
+def keep_to_mark(plate, u, held, a):
+    """The tidied held background, its every move from the un-blended picture u held to what the mark could have left
+    there: the brightness to KEEP_Y of how far the un-blending moved the pixel or a neighbour (so 3 levels where the
+    mark's amount is about 0, up to some 20 at the letters' edges, where their faint outline is), none on a drawn line
+    (drawn_lines); the colour to KEEP_C of the colour un-blending's move nearby (so the fill's colour cannot carry a
+    tint across a dark line where the mark was faint). Returns the plate and how many pixels sit on drawn lines."""
+    P = cv2.cvtColor(plate, cv2.COLOR_BGR2YCrCb).astype(np.float32)
+    U = cv2.cvtColor(u, cv2.COLOR_BGR2YCrCb).astype(np.float32)
+    S = cv2.cvtColor(held, cv2.COLOR_BGR2YCrCb).astype(np.float32)
+    k3 = np.ones((3, 3), np.uint8)
+    ty = KEEP_Y[0] * cv2.dilate(np.abs(U[:, :, 0] - S[:, :, 0]), k3) + KEEP_Y[1]
+    line = drawn_lines(u, a)
+    ty[line] = 0
+    tc = KEEP_C[0] * cv2.dilate(np.abs(U[:, :, 1:] - S[:, :, 1:]).max(2), k3) + KEEP_C[1]
+    T = np.stack([ty, tc, tc], 2)
+    out = U + np.clip(P - U, -T, T)
+    return cv2.cvtColor(np.clip(out + 0.5, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2BGR), int(line.sum())
+
+
 def unblend_brightness(img, a):
     """fix_k05.unblend's brightness only; the colour kept as seen (a moving drawing: see 5 above)."""
     ycc = cv2.cvtColor(img, cv2.COLOR_BGR2YCrCb).astype(np.float32)
@@ -243,7 +320,12 @@ def main():
     print("mark's amount in the colour: a blurred by %.1f px, x %.3f (mean square error %.2f; fix_k05's 4:2:0 model "
           "%.2f; none %.2f)" % (sig, scale, res, res05, res0))
     held_fills = [cv2.inpaint(h, m, 4, cv2.INPAINT_TELEA) for h in helds]
-    plates = [colour_tidy(fix_k05.tidy(unblend(h, a, ac), a), hf).astype(np.float32) for h, hf in zip(helds, held_fills)]
+    plates = []
+    for c, (h, hf) in enumerate(zip(helds, held_fills)):
+        u = unblend(h, a, ac)
+        p, on_lines = keep_to_mark(colour_tidy(fix_k05.tidy(u, a), hf), u, h, a)
+        plates.append(p.astype(np.float32))
+        print(f"cut {c + 1}: held background tidied; {on_lines} px on drawn lines kept as un-blended")
     held_fills = [hf.astype(np.float32) for hf in held_fills]
 
     checks_at = [int(v) for v in arg("--check-frames", "").split(",") if v] or \
