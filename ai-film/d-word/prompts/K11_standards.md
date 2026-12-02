@@ -304,3 +304,18 @@ Stan alone at his corner, typing a report nobody asked for, comfortable; the noo
     the ghost smile at 576–577 (one patch from 578 would do, but it means another pass over the final file); the small
     pale shape beyond the glass. Needs a redraw (paid, not done): the teasing at Stan's corner rather than in the aisle,
     and the beats folded together (two refreshes, the report as its own insert, the sleeve on the skull, the shrug).
+  - **Second check (2 December), on `K11_cel.mp4`, what the first check missed:** (1) **Stan shows fangs** in his close-up
+    (cut 7, "…I have standards."): pointed upper canines in every open-mouth drawing and a zigzag in the teeth's line
+    when bared, frames 523–533 and 547–573 (21.8–23.9 s); `C01` has plain teeth (take 6's fault, fixed there for free).
+    (2) **Looks into the lens beyond cuts 5, 7, 9:** Chaz, pupils centred, while he says his line in the aisle (486–512)
+    and in cut 8 (576, 612–656); Stan in cut 1 (0–3, 76–90), cut 3 (166–171) and from cut 5's first frame (377–387; his
+    eyes close only at 389–399). (3) **Depth of field:** the aisle behind them is out of focus in cut 8 (the partition a
+    quarter as sharp as in cut 6) and the floor beyond the glass half as sharp in cut 5 as in cut 1. (4) **Cel-pass marks
+    the ink check could not see** (it counted only sources lighter than 110): an underscore at the foot of the plate's
+    slash, "STAN /_ MANAGER", 222–280 (not in the take); faint hatching over Ron's plain navy polo through cut 6 (460,
+    490); faint warm dashes on the emptied SOUL INTAKE list (309–326). (5) The screens are not quite `P06`'s: 000 over a
+    full list of eight rows, then one row still at 000; the "Inactivity Report" is that list retitled, not `P06`'s
+    Employee/Start/End/Reason dialog. (6) Designed, not faults: the pale shape beyond the glass is `E07`'s own small
+    figure in red; the dark shape over the mug's steam (a dark-haired green-and-white figure at 2× in cut 5) is `E07`'s
+    too. Holds: nine cuts, twos, the three fixes, the watermark gone, the last-frame PNG, and Whisper small per cut
+    hears the five lines word for word (plus "Ah" in cut 5).

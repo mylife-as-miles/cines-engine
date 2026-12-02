@@ -281,3 +281,19 @@ A laugh that comes out a little thinner than the ones before it: she meant it as
     y 503–536), where the chair should hide it: a shoe with no leg, 0.25 s. `fix_k08.py`'s chair test (red above 95)
     misses the chair back's shaded part (BGR about 45, 40, 88). Corrected: the tail in the look does not sway all
     through it; it swings twice (frames 423–438 and 464–484) and holds still in between.
+- **Second free fix (2 December): `out/takes/K08_cel_v2.mp4`** (`K08_cel.mp4` kept as it is). `clean_mark.py` (the
+  un-blend) on `K08_fixed.mp4` → `K08_clean_v2.mp4` → `cel_look --full --no-grade` → `tools/fix_k08_v2.py`, which works
+  on the cel pass's twos (one fix per drawing, laid on both frames): (1) the smudges: the ceiling seam in cuts 1 and 10
+  runs through again (no dark blob), the light's lower edge in cuts 2, 4, 6 and 9 and the note's in cuts 3 and 5 are
+  straight; the un-blend's own leftovers are taken out there too (bright specks on the light's clipped-white panel in
+  cuts 6 and 9; faint letter-shaped specks on the ceiling elsewhere), and in cut 7, clean before, `K08_cel.mp4`'s own
+  pixels are kept. The paper's top edge behind Karen (cut 8) is much less ragged but still a little soft and lumpy at
+  3×. (2) Her tail in the look is **held**, not painted out: drawing 416's tail stands still for the whole cut (it never
+  comes near her body, and the wall behind it is identical in every drawing, so no seam). (3) The looks: Stan (cut 7)
+  now looks frame-right and Karen (cut 8) frame-left, at each other (in the two-shots he stands left, she right):
+  both irises in each eye moved the same amount in every drawing (Stan +6 and +10 px, Karen −18 and −10 px), in the
+  lid's coordinates, the white rebuilt where they were; it follows her narrowing (drawings 470–518, where the iris
+  reaches the lower lid). No drawing skipped. Checked at 2–8× beside `K08_cel.mp4`: same iris size, colour, pupil and
+  ring, no trace at the old place. 721 frames, sound packets identical (same MD5); outside the fixed places the
+  picture differs by a mean of 1.6 (a cel-pass re-run plus one more encode; the largest single differences are ink
+  edge pixels). Not touched: the heel over the chair in the exit (second check above).

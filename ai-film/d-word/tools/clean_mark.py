@@ -18,9 +18,15 @@ gives the same mask as before. fix_k05.py itself is not changed.
    white, or towards black in the halo), on 10 frames from each cut, but each pixel taken only from the cuts where the
    picture round it is flat (the blurred fill's gradient under 3), so no cut's drawn edges are read as part of the mark
    (fix_k05 chose flat ceilings by hand; take 9 has no such cut, and every mask pixel is flat in at least two cuts).
-4. Where the frame still matches its cut's held background (everywhere but Stan walking in): fix_k05 exactly. The held
-   background is un-blended once per cut (brightness at full resolution, colour at the take's 4:2:0 resolution) and
-   tidied (a median over the letters' footprint only, 5 x 5 on flat paint, 3 x 3 on drawn edges) and laid in, feathered.
+4. Where the frame still matches its cut's held background (everywhere but Stan walking in): fix_k05's way. The held
+   background is un-blended once per cut and tidied (a median over the letters' footprint only, 5 x 5 on flat paint,
+   3 x 3 on drawn edges) and laid in, feathered. Two things measured on take 9 and added: (a) the mark's amount in the
+   colour is fitted on the held backgrounds' flat parts (a blurred and scaled; fix_k05 takes a at the take's 4:2:0
+   resolution, which here left the pink wall of the elevator cut a touch less red under "Ai"); (b) the held background
+   follows the frame's light: the elevator cut opens up to 1.8 darker round the mark than its median, and cel_look.py
+   holds a cut's first drawing wherever the picture stays still, so a fixed median showed there as a lighter patch.
+   The smooth difference between the frame's fill and the held background's (a 4 px blur, only where the frame still
+   matches) is added to the patch.
 5. Where it does not (Stan's shoulder, collar and tie, frames 9-18): the frame itself is un-blended, with two
    differences, both measured on those frames. The take's encode kept the mark out of the moving drawing's colour (on
    Stan's shirt in frame 12 the colour does not dip under the letters: Cr 147, Cb 113 across them and beside them),
@@ -54,6 +60,8 @@ CUT_THRESH = 20.0                        # cel_look.find_cuts' threshold
 ALPHA_PER_CUT = 10                       # frames per cut for the mark's amount
 FLAT_GRAD = 3.0                          # the fill's gradient under which a cut's picture counts as flat there
 MOVING_TIDY = 9                          # the tidy's median on flat paint over a moving drawing
+COLOUR_SIGMAS = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0)  # blurs of a tried for the mark's amount in the colour
+DRIFT_SIGMA = 4.0                        # how smooth the held background's following of the frame's light is
 MATCH_TOL, MATCH_PX = 16, 30             # a frame matches the held background: under 30 px of the mark region off
                                          # by 16 or more (the key's tolerance, fix_k05.KEY_TOL)
 
@@ -111,6 +119,45 @@ def mark_alpha(crops, m, picks):
     a[seen] = np.nanmedian(est[:, seen], 0)
     a[m == 0] = 0
     return np.clip(a, -0.6, 0.95), int(((m > 0) & ~seen).sum())
+
+
+def colour_alpha(helds, flats, m, a):
+    """The mark's amount in the colour: a blurred and scaled, fitted by least squares on the held backgrounds' flat
+    parts round the mark (seen colour - fill = amount x (128 - fill), Cr and Cb together)."""
+    foot = cv2.dilate(m, np.ones((9, 9), np.uint8)) > 0
+    D, X = [], []
+    for held, flat in zip(helds, flats):
+        s = cv2.cvtColor(held, cv2.COLOR_BGR2YCrCb)[:, :, 1:].astype(np.float32)
+        ref = cv2.cvtColor(cv2.inpaint(held, m, 4, cv2.INPAINT_TELEA), cv2.COLOR_BGR2YCrCb)[:, :, 1:]
+        ref = cv2.GaussianBlur(ref.astype(np.float32), (0, 0), 1.5)
+        z = flat & foot
+        D.append((s - ref)[z])
+        X.append((128 - ref)[z])
+    D, X = np.concatenate(D), np.concatenate(X)
+    best = None
+    for sig in COLOUR_SIGMAS:
+        b = cv2.GaussianBlur(a, (0, 0), sig)
+        P = np.concatenate([b[flat & foot] for flat in flats])[:, None] * X
+        scale = float((D * P).sum() / (P * P).sum())
+        res = float(((D - scale * P) ** 2).mean())
+        if best is None or res < best[0]:
+            best = (res, sig, scale)
+    h, w = a.shape  # fix_k05's own colour model (a at 4:2:0), for the record
+    ac05 = cv2.resize(cv2.resize(a, (w // 2, h // 2), interpolation=cv2.INTER_AREA), (w, h), interpolation=cv2.INTER_LINEAR)
+    P = np.concatenate([ac05[flat & foot] for flat in flats])[:, None] * X
+    return best[2] * cv2.GaussianBlur(a, (0, 0), best[1]), best, float(((D - P) ** 2).mean()), float((D ** 2).mean())
+
+
+def unblend(img, a, ac):
+    """fix_k05.unblend with the colour's amount given (fix_k05 takes a at the take's 4:2:0 resolution)."""
+    ycc = cv2.cvtColor(img, cv2.COLOR_BGR2YCrCb).astype(np.float32)
+    out = ycc.copy()
+    ap, an = np.maximum(a, 0), np.maximum(-a, 0)
+    out[:, :, 0] = (ycc[:, :, 0] - 255 * ap) / (1 - ap - an)
+    cp, cn = np.maximum(ac, 0), np.maximum(-ac, 0)
+    for c in (1, 2):
+        out[:, :, c] = (ycc[:, :, c] - 128 * (cp + cn)) / (1 - cp - cn)
+    return cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2BGR)
 
 
 def unblend_brightness(img, a):
@@ -173,7 +220,11 @@ def main():
     core = a[a > 0.3]
     print("mark's amount: letters' cores median %.3f, max %.3f; halo min %.3f; mask px flat in no cut: %d"
           % (np.median(core), a.max(), a.min(), unflat))
-    plates = [fix_k05.tidy(fix_k05.unblend(h, a), a).astype(np.float32) for h in helds]
+    ac, (res, sig, scale), res05, res0 = colour_alpha(helds, [p[1] for p in picks], m, a)
+    print("mark's amount in the colour: a blurred by %.1f px, x %.3f (mean square error %.2f; fix_k05's 4:2:0 model "
+          "%.2f; none %.2f)" % (sig, scale, res, res05, res0))
+    plates = [fix_k05.tidy(unblend(h, a, ac), a).astype(np.float32) for h in helds]
+    held_fills = [cv2.inpaint(h, m, 4, cv2.INPAINT_TELEA).astype(np.float32) for h in helds]
 
     checks_at = [int(v) for v in arg("--check-frames", "").split(",") if v] or \
         [10, 12, 14, 16] + [(cuts[c] + cuts[c + 1]) // 2 for c in range(len(cuts) - 1)]
@@ -188,12 +239,17 @@ def main():
         g = cv2.inpaint(f, mask, 4, cv2.INPAINT_TELEA)  # remove_watermark.py's fill, kept only outside the mask
         crop = f[y0:y1, x0:x1]
         k = fix_k05.key(crop, helds[c])[:, :, None]
-        patch = plates[c]
+        fill = g[y0:y1, x0:x1].astype(np.float32)
+        # the held background follows the frame's light (cut 3 opens up to 1.8 darker than its median, and cel_look
+        # holds a cut's first drawing wherever the picture stays still): the smooth difference between the frame's
+        # fill and the held background's, taken only where the frame still shows the held background
+        wsum = cv2.GaussianBlur(k[:, :, 0], (0, 0), DRIFT_SIGMA)
+        drift = cv2.GaussianBlur((fill - held_fills[c]) * k, (0, 0), DRIFT_SIGMA) / np.maximum(wsum, 1e-3)[:, :, None]
+        patch = plates[c] + np.clip(drift, -MATCH_TOL, MATCH_TOL)
         if (k[region[:, :, 0] > 0] < 0.999).any():
             own = tidy(unblend_brightness(crop, a), a, MOVING_TIDY).astype(np.float32)
-            patch = k * plates[c] + (1 - k) * own
+            patch = k * patch + (1 - k) * own
             own_frames += 1
-        fill = g[y0:y1, x0:x1].astype(np.float32)
         g[y0:y1, x0:x1] = np.clip(fill * (1 - region) + patch * region + 0.5, 0, 255).astype(np.uint8)
         if check and i in checks_at:
             plain = cv2.inpaint(f, mask, 4, cv2.INPAINT_TELEA)[y0:y1, x0:x1]
