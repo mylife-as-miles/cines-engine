@@ -11,11 +11,13 @@ w is 1 over start-end with 30 ms raised-cosine ramps just outside each edge, so 
 `fill` is the room tone the line's window loses with the voice stem. While someone speaks, Demucs hands the room's
 steady sound under the words (the hiss and hum that come with the CapCut voices, a corridor's air) to the voice stem
 along with the words, so the background stem alone is 13-26 dB quieter under a line than the room beside it (K09,
-K11). The fill is the take's own room tone: grains of the steadiest 0.2 s of the take's sound (voice + bg) within
-1.5 s of the line (outside every line, in the line's own shot where there is such a stretch), laid end to end with
-sine crossfades, then shaped band by band so that it only adds what the background stem lacks under the line (the
-room's spectrum minus the background stem's median spectrum in the window; nothing where the background stem already
-holds the room). Effects in the background stem under the line (keys, thumps, chimes) stay as they are.
+K11). The fill is the take's own room tone: grains of the quietest steady 0.2 s of the take's sound (voice + bg)
+within 1.5 s before the line and of the same after it (outside every line, in the line's own shot where there is such
+a stretch; see fill_span), each laid end to end with sine crossfades, the one crossfading into the other across the
+line, then shaped band by band so that it only adds what the background stem lacks
+under the line (the room's spectrum minus the background stem's median spectrum in the window; nothing where the
+background stem already holds the room). Effects in the background stem under the line (keys, thumps, chimes) stay
+as they are.
 
 `cap` holds down what is left of the old voice in the background stem (30-46 dB under it on K11, but 19-22 dB on a
 few short loud words such as K06's "No."): in the window, in the time-frequency bins where the old voice is 10 dB or
@@ -24,7 +26,8 @@ are untouched.
 
 The new line is then added on top of the bed over start-end. Several lines in one take: pass all their ids at once.
 
-Usage: voice_bed.py K11 L50[,L51...] OUT.wav [--no-fill] [--no-cap]
+Usage: voice_bed.py K11 L50[,L51...] OUT.wav [--no-fill] [--no-cap] [--fill-from L50=21.49-21.69,...]
+                   [--span L39=5.84-6.56,...]
 (writes the whole take's sound, 48 kHz float WAV, with those lines taken out)
 """
 import argparse
@@ -92,10 +95,14 @@ def unsteadiness(x):
     return float(np.std(lv))
 
 
-def fill_span(mix, lines, s0, s1, cuts=(), reach=1.5, length=0.2, max_std=3.5):
-    """The steadiest `length` s of the take's sound within `reach` s of the line (wider, up to 4 s, if none),
+def fill_span(mix, lines, s0, s1, side, cuts=(), reach=1.5, length=0.2, max_std=3.5):
+    """The room tone on one side of the line (side "before" or "after"): the quietest steady `length` s of the take's
+    sound (20 ms levels within max_std dB) within `reach` s of the line on that side (wider, up to 4 s, if none),
     outside every line padded by 0.1 s, at least 10 dB under the line, in the line's own shot (between the cuts
-    around its middle) if there is one there; None if nothing is steady enough."""
+    around its middle) if there is one there, unless one outside the shot is 6 dB quieter; None if nothing is steady
+    enough. The quietest, not the nearest: the room is what is left when nothing else sounds (a breath or a laugh's
+    tail can be steady too: K06's L28, where the only steady sound left before "Classic." in Stan's close-up is
+    Piper's breath, 10 dB over the room)."""
     free = np.ones(len(mix), bool)
     for ln in lines:
         free[max(0, int((ln["start"] - 0.1) * SR)):int((ln["end"] + 0.1) * SR)] = False
@@ -104,29 +111,39 @@ def fill_span(mix, lines, s0, s1, cuts=(), reach=1.5, length=0.2, max_std=3.5):
     z = min([len(mix) / SR] + [c for c in cuts if c > mid])
     shot = np.zeros(len(mix), bool)
     shot[int(a * SR):int(z * SR)] = True
-    for f in (free & shot, free):
-        span = _steadiest(mix, f, s0, s1, reach, length, max_std)
-        if span is not None:
-            return span
-    return None
+    inside = _quietest_steady(mix, free & shot, s0, s1, side, reach, length, max_std)
+    anywhere = _quietest_steady(mix, free, s0, s1, side, reach, length, max_std)
+    if inside is None or anywhere is None:
+        return inside or anywhere
+    lev = lambda sp: 10 * np.log10(np.mean(mix[int(sp[0] * SR):int(sp[1] * SR)] ** 2) + 1e-20)  # noqa: E731
+    return anywhere if lev(anywhere) < lev(inside) - 6 else inside
 
 
-def _steadiest(mix, free, s0, s1, reach, length, max_std):
-    """The steadiest `length` s inside `free` near s0-s1 (see fill_span)."""
+def fill_spans(mix, lines, s0, s1, cuts=()):
+    """(room tone before the line, room tone after it); either may be None."""
+    return fill_span(mix, lines, s0, s1, "before", cuts), fill_span(mix, lines, s0, s1, "after", cuts)
+
+
+def _quietest_steady(mix, free, s0, s1, side, reach, length, max_std):
+    """See fill_span."""
     n, step = int(length * SR), int(0.025 * SR)
     seg_line = mix[int(s0 * SR):int(s1 * SR)]
     cap = 10 * np.log10(np.mean(seg_line ** 2) + 1e-20) - 10
     for r in (reach, 3.0, 4.0):
+        if side == "before":
+            lo, hi = max(0, int((s0 - r) * SR)), int(s0 * SR) - n
+        else:
+            lo, hi = int(s1 * SR), min(len(mix), int((s1 + r) * SR)) - n
         best = None
-        for i in range(max(0, int((s0 - r) * SR)), min(len(mix) - n, int((s1 + r) * SR)), step):
+        for i in range(lo, hi + 1, step):
             if not free[i:i + n].all():
                 continue
             seg = mix[i:i + n]
-            if 10 * np.log10(np.mean(seg ** 2) + 1e-20) > cap:
+            lev = 10 * np.log10(np.mean(seg ** 2) + 1e-20)
+            if lev > cap or unsteadiness(seg) > max_std:
                 continue
-            u = unsteadiness(seg)
-            if u <= max_std and (best is None or u < best[0]):
-                best = (u, i)
+            if best is None or lev < best[0]:
+                best = (lev, i)
         if best is not None:
             return best[1] / SR, (best[1] + n) / SR
     return None
@@ -163,15 +180,31 @@ def shaped_fill(src, bg_win, n, seed=0):
     return out
 
 
-def cap_leak(bg_seg, v_seg, src, over=10.0):
+def spectrum(src):
+    """Mean power spectrum of src per channel, (freqs, channels)."""
+    return np.stack([np.mean(np.abs(stft(src[:, c], fs=SR, nperseg=NFFT, noverlap=NFFT - HOP)[2]) ** 2, axis=1)
+                     for c in range(src.shape[1])], axis=1)
+
+
+def room_spectrum(spans_src, n_frames, x0, x1):
+    """The room's power spectrum per STFT frame of a segment, (freqs, frames, channels): the room before the line
+    crossfading (in power) into the room after it between frames x0 and x1; one room if only one is known."""
+    sb, sa = [spectrum(s) if s is not None else None for s in spans_src]
+    sb = sa if sb is None else sb
+    sa = sb if sa is None else sa
+    x = np.clip((np.arange(n_frames) - x0) / max(x1 - x0, 1), 0, 1)[None, :, None]
+    return sb[:, None, :] * (1 - x) + sa[:, None, :] * x
+
+
+def cap_leak(bg_seg, v_seg, spans_src, i0, i1, over=10.0):
     """bg_seg with the old voice's leak held down: in the STFT bins where the voice stem is `over` times (10 dB) or
-    more above the room's spectrum (src's), the background stem may be no louder than the room there."""
+    more above the room's spectrum (room_spectrum; the line runs from sample i0 to i1 of the segment), the background
+    stem may be no louder than the room there."""
     out = np.zeros_like(bg_seg)
     for c in range(bg_seg.shape[1]):
-        _, _, S = stft(src[:, c], fs=SR, nperseg=NFFT, noverlap=NFFT - HOP)
-        ps = np.mean(np.abs(S) ** 2, axis=1)[:, None] + 1e-20
         _, _, B = stft(bg_seg[:, c], fs=SR, nperseg=NFFT, noverlap=NFFT - HOP)
         _, _, V = stft(v_seg[:, c], fs=SR, nperseg=NFFT, noverlap=NFFT - HOP)
+        ps = room_spectrum(spans_src, B.shape[1], i0 / HOP, i1 / HOP)[:, :, c] + 1e-20
         pb = np.abs(B) ** 2
         g = np.where((np.abs(V) ** 2 > over * ps) & (pb > ps), np.sqrt(ps / (pb + 1e-20)), 1.0)
         _, y = istft(B * g, fs=SR, nperseg=NFFT, noverlap=NFFT - HOP)
@@ -180,34 +213,55 @@ def cap_leak(bg_seg, v_seg, src, over=10.0):
     return out
 
 
-def make_bed(v, b, lines, ids, fill=True, cuts=(), cap=True):
-    """The take's sound (voice + bg) with the lines `ids` taken out of the voice stem and, with fill, the room tone
-    the background stem lacks laid in under each (from the line's own shot where it can: cuts = cuts_of(take));
-    with cap, what is left of the old voice in the background stem held down to the room (cap_leak).
-    Returns (bed, [(id, s0, s1, room-tone span or None)])."""
+def make_bed(v, b, lines, ids, fill=True, cuts=(), cap=True, fill_from=None, span_of=None):
+    """The take's sound (voice + bg) with the lines `ids` taken out of the voice stem; with cap, what is left of the
+    old voice in the background stem held down to the room (cap_leak); with fill, the room tone the background stem
+    lacks laid in under each line, crossfading from the room just before the line to the room just after it (from the
+    line's own shot where it can: cuts = cuts_of(take)), so a room that changes across the line (K04's cheer fading
+    to silence under L17) changes in the bed too. fill_from: {line id: (t0, t1)} to take a line's room tone from one
+    span chosen by ear instead. span_of: {line id: (s0, s1)} to take a line out over other times than lines.json's
+    (e.g. L39 to 6.56 s, where the "s" of "updates" runs on past the measured end).
+    Returns (bed, [(id, s0, s1, (span before, span after))])."""
     mix = v + b
     keep_v = v.copy()
     bg = b.copy()
     fills = np.zeros_like(v)
     info = []
+    cut = lambda sp: mix[int(round(sp[0] * SR)):int(round(sp[1] * SR))]  # noqa: E731
     for k, lid in enumerate(ids):
         ln = next(x for x in lines if x["id"] == lid)
-        s0, s1 = ln["start"], ln["end"]
+        s0, s1 = span_of[lid] if span_of and lid in span_of else (ln["start"], ln["end"])
         w = ramp_window(len(b), s0, s1)[:, None]
         keep_v = keep_v * (1 - w)
-        span = fill_span(mix, lines, s0, s1, cuts) if (fill or cap) else None
-        if span is not None:
-            src = mix[int(round(span[0] * SR)):int(round(span[1] * SR))]
+        if fill_from and lid in fill_from:
+            spans = (tuple(fill_from[lid]), tuple(fill_from[lid]))
+        elif fill or cap:
+            spans = fill_spans(mix, lines, s0, s1, cuts)
+        else:
+            spans = (None, None)
+        have = [sp for sp in spans if sp is not None]
+        if have:
             nz = np.flatnonzero(w[:, 0] > 0)
             i0, i1 = nz[0], nz[-1] + 1
             if cap:
                 j0, j1 = max(0, i0 - NFFT), min(len(b), i1 + NFFT)
-                capped = cap_leak(bg[j0:j1], v[j0:j1], src)
+                srcs = [cut(sp) if sp is not None else None for sp in spans]
+                capped = cap_leak(bg[j0:j1], v[j0:j1], srcs, i0 - j0, i1 - j0)
                 bg[j0:j1] = bg[j0:j1] * (1 - w[j0:j1]) + capped * w[j0:j1]
             if fill:
+                bw = bg[int(s0 * SR):int(s1 * SR)]
+                parts = [shaped_fill(cut(sp), bw, i1 - i0, seed=2 * k + j) if sp is not None else None
+                         for j, sp in enumerate(spans)]
+                x = np.linspace(0, 1, i1 - i0)[:, None]
+                if parts[0] is None:
+                    f = parts[1]
+                elif parts[1] is None:
+                    f = parts[0]
+                else:
+                    f = parts[0] * np.sqrt(1 - x) + parts[1] * np.sqrt(x)
                 fills = fills * (1 - w)
-                fills[i0:i1] += shaped_fill(src, bg[int(s0 * SR):int(s1 * SR)], i1 - i0, seed=k) * w[i0:i1]
-        info.append((lid, s0, s1, span))
+                fills[i0:i1] += f * w[i0:i1]
+        info.append((lid, s0, s1, spans))
     return keep_v + bg + fills, info
 
 
@@ -218,13 +272,20 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--no-fill", action="store_true")
     ap.add_argument("--no-cap", action="store_true")
+    ap.add_argument("--fill-from", default="", help="room tone spans chosen by ear: L28=13.16-13.36[,L30=...]")
+    ap.add_argument("--span", default="", help="other spans to take out: L39=5.84-6.56[,L21=17.77-18.22]")
     a = ap.parse_args()
+
+    def spans_arg(arg):
+        return {k: tuple(map(float, x.split("-"))) for k, x in (e.split("=") for e in arg.split(",") if e)}
+
+    ff, so = spans_arg(a.fill_from), spans_arg(a.span)
     v, b = load(a.take)
     bed, info = make_bed(v, b, lines_of(a.take), a.ids.split(","), fill=not a.no_fill, cuts=cuts_of(a.take),
-                         cap=not a.no_cap)
-    for lid, s0, s1, span in info:
-        print(f"{lid} {s0:.2f}-{s1:.2f}: old line out" + (f", room tone from the take at {span[0]:.2f}-"
-                                                           f"{span[1]:.2f} s" if span else ", no fill"))
+                         cap=not a.no_cap, fill_from=ff, span_of=so)
+    for lid, s0, s1, spans in info:
+        rt = " and ".join(f"{sp[0]:.2f}-{sp[1]:.2f} s" for sp in spans if sp is not None) or "none found"
+        print(f"{lid} {s0:.2f}-{s1:.2f}: old line out; room tone from the take at {rt}")
     sf.write(a.out, bed.astype(np.float32), SR, subtype="FLOAT")
 
 

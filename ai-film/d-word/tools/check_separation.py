@@ -17,13 +17,17 @@ line window in the take padded by 0.15 s left out; widened to 4 s if less than 0
                      there (tf_over_room: about 0 dB or less means no voice left in it above the room)
   around / dip       the take's sound (mix) in R, and bg in W minus that: how much quieter the window is once the old
                      line is taken out than the take right around it, before the new line goes in
-  fill               tools/voice_bed.py's room-tone source for the line (the steadiest 0.2 s of the take within
-                     1.5 s, outside every line, in the line's shot where it can) and its level; dip_filled: the dip
-                     once the fill is laid in under W; room_match (and _unfilled): the median 20 ms level under W
-                     of the bed with the fill (of the background stem alone) minus that of the room-tone source:
-                     about 0 dB = the room carries on
-  bed_tf_leak        the same as tf_leak for the bed (old line out, leak held down, room tone in): what is left of
-                     the old voice in the voice's bins, and against the room's spectrum there (bed_tf_over_room)
+  fill               tools/voice_bed.py's room-tone sources for the line (the quietest steady 0.2 s of the take
+                     within 1.5 s before it and after it, outside every line, in the line's shot where it can) and
+                     their levels; dip_filled: the dip once the fill is laid in under W; room_match (and
+                     _unfilled): the median 20 ms level of the bed with the fill (of the background stem alone) over
+                     the first and the last third of W, minus that of the room before and after: 0 dB = the room
+                     carries on
+  bed_tf_leak        the same as tf_leak for the bed (old line out, leak held down, room tone in): what is left in
+                     the old voice's bins against the voice, and (bed_tf_over_room) against the spectrum of the room
+                     tone the bed is filled from (about 0 dB: nothing there but the room)
+  edge               the loudest 20 ms of the voice stem 0.03-0.3 s before and after the span (outside other
+                     lines), against the room tone; flagged 10 dB over it (a breath, a word's tail past the span)
   removed            (with --whisper) the bed from tools/voice_bed.py (the old line taken out of the voice stem over
                      W, 30 ms ramps outside its edges, the room tone laid in), W +-0.8 s with whatever is around it,
                      through Whisper small: the share of the line's words (those not in a neighbouring line) it still
@@ -48,7 +52,7 @@ from scipy.signal import butter, resample_poly, sosfiltfilt
 warnings.filterwarnings("ignore")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from voice_bed import cuts_of, fill_span, make_bed  # noqa: E402
+from voice_bed import cuts_of, fill_spans, make_bed, room_spectrum  # noqa: E402
 SR = 48000
 BANDS = [63, 125, 250, 500, 1000, 2000, 4000, 8000]
 
@@ -188,7 +192,8 @@ def main():
             fr = (tt >= s0 - reach) & (tt <= s1 + reach) & ~inl
             room_spec = np.median(PB[:, fr], axis=1)[band][:, None] + 1e-14 if fr.sum() >= 3 else None
             # take the old line out: the bed (tools/voice_bed.py: leak held down, room tone laid in)
-            span = fill_span(mix, tl, s0, s1, cuts)
+            spans = fill_spans(mix, tl, s0, s1, cuts)
+            have = [sp for sp in spans if sp is not None]
             bed_f, _ = make_bed(v, b, tl, [ln["id"]], fill=True, cuts=cuts)
             _, _, PBED = stft_pow(bed_f)
             tf = dict(strong=None, leak=None, over_room=None, bed_leak=None, bed_over_room=None)
@@ -199,17 +204,27 @@ def main():
                 if st.any():
                     tf = dict(strong=round(float(st.mean()), 2), leak=round(db(pbw[st].sum() / pvw[st].sum()), 1),
                               over_room=round(db(pbw[st].mean() / rm[st].mean()), 1),
-                              bed_leak=round(db(pdw[st].sum() / pvw[st].sum()), 1),
-                              bed_over_room=round(db(pdw[st].mean() / rm[st].mean()), 1))
+                              bed_leak=round(db(pdw[st].sum() / pvw[st].sum()), 1))
+                    if have:
+                        srcs = [mix[sl(*sp)].mean(axis=1, keepdims=True) if sp is not None else None for sp in spans]
+                        fi = np.flatnonzero(fw)
+                        rs = room_spectrum(srcs, len(tt), fi[0], fi[-1])[:, :, 0][band][:, fw] + 1e-14
+                        tf["bed_over_room"] = round(db(pdw[st].mean() / rs[st].mean()), 1)
             around = db(p(mix[R]))
             fill = None
-            if span is not None:
-                src_db = db(p(mix[sl(*span)]))
-                fill = dict(span=[round(span[0], 3), round(span[1], 3)], level=round(src_db, 1),
+            if have:
+                sb, sa = (sp if sp is not None else have[0] for sp in spans)
+                third = (s1 - s0) / 3
+                Wa, Wz = sl(s0, s0 + third), sl(s1 - third, s1)
+                fill = dict(before=None if spans[0] is None else [round(x, 3) for x in spans[0]],
+                            after=None if spans[1] is None else [round(x, 3) for x in spans[1]],
+                            level=[round(db(p(mix[sl(*sp)])), 1) for sp in (sb, sa)],
                             dip_filled=round(db(p(bed_f[W])) - around, 1),
-                            room_match=round(med20(bed_f[W]) - med20(mix[sl(*span)]), 1),
-                            room_match_unfilled=round(med20(b[W]) - med20(mix[sl(*span)]), 1),
-                            voiced_bed=round(voiced_frames(bed_f[W], src_db + 6), 2))
+                            room_match=[round(med20(bed_f[Wa]) - med20(mix[sl(*sb)]), 1),
+                                        round(med20(bed_f[Wz]) - med20(mix[sl(*sa)]), 1)],
+                            room_match_unfilled=[round(med20(b[Wa]) - med20(mix[sl(*sb)]), 1),
+                                                 round(med20(b[Wz]) - med20(mix[sl(*sa)]), 1)],
+                            voiced_bed=round(voiced_frames(bed_f[W], max(db(p(mix[sl(*sp)])) for sp in have) + 6), 2))
             row = dict(id=ln["id"], take=take, who=ln["speaker"], start=s0, end=s1,
                        respeak=ln["respeak"], text=ln["text"],
                        mix=round(db(p(mix[W])), 1), voice=round(db(p(v[W])), 1), bg=round(db(p(b[W])), 1),
@@ -238,6 +253,21 @@ def main():
                         others |= set(words(o["text"]))
                 uniq = " ".join(w for w in words(ln["text"]) if w not in others)
                 row["removed_words"] = round(hit_rate(row["whisper_removed"], uniq), 2) if uniq else None
+            # the loudest 20 ms of the voice stem just outside the span (0.03-0.3 s, not inside another line)
+            edge = {}
+            n20 = int(0.02 * SR)
+            for side, (e0, e1) in (("before", (s0 - 0.3, s0 - 0.03)), ("after", (s1 + 0.03, s1 + 0.3))):
+                best = None
+                for t in np.arange(max(0.0, e0), min(e1, len(v) / SR - 0.021) - 0.02 + 1e-9, 0.01):
+                    if any(o["start"] - 0.03 < t + 0.02 and o["end"] + 0.03 > t for o in tl if o is not ln):
+                        continue
+                    lev = db(p(v[int(t * SR):int(t * SR) + n20]))
+                    if best is None or lev > best[0]:
+                        best = (lev, t)
+                edge[side] = None if best is None else [round(best[0], 1), round(float(best[1]), 2)]
+            edge["room"] = max(fill["level"]) if fill else None
+            edge["flag"] = [k for k in ("before", "after") if edge[k] and fill and edge[k][0] > edge["room"] + 10]
+            row["edge"] = edge
             rows.append(row)
             le = "<room" if row["leak_est"] is None else f"{row['leak_est']:+.1f}"
             msg = (f"{row['id']} {take} {row['who']:9s} {s0:6.2f}-{s1:6.2f} mix {row['mix']:6.1f} voice "

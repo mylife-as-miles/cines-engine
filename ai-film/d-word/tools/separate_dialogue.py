@@ -1,7 +1,8 @@
 """Split each take's sound into voice and background, for free, here (Demucs, run locally on the CPU).
 
 For the voice pass (edit/voice/LINES.md): every line to be re-spoken is later laid back over exactly its span, so the
-old line has to come out without taking the take's own background (room hum, keys, chimes, footsteps, chatter) with it.
+old line has to come out without taking the take's own background (room tone, keys, chimes, footsteps) with it.
+Every voice counts as voice: the floor's chatter, laughs and breaths go to the voice stem with the lines.
 
 Method: Hybrid Transformer Demucs (Meta's htdemucs family, MIT licence; weights from the Hugging Face repo
 adefossez/HTDemucs-ft, fetched once into ~/.cache/huggingface). Only the vocals specialist of the fine-tuned bag
@@ -13,6 +14,8 @@ input normalised as Demucs's own separate does), the vocals brought to 48 kHz, a
     K0N_voice.wav + K0N_bg.wav == the take's sound at 48 kHz (ffmpeg, soxr resampler)
 
 and nothing that is not voice is lost anywhere. Both are 48 kHz stereo 32-bit float WAV, the take's full length.
+Taking a line out (and putting back the room under it): tools/voice_bed.py. Measures: tools/check_separation.py.
+Write-up: audio/voices/SEPARATION.md.
 
 Usage:
     separate_dialogue.py [--model htdemucs_ft|htdemucs] [--takes K01,K11,...] [--out DIR]
