@@ -1,0 +1,7 @@
+[
+ {"take": "K02", "source": "out/takes/K02_cel.mp4", "file": "sting_button_brass_hits_Eb.wav", "at": 28.40, "gain_db": -6, "play_s": 3.2, "fade_out": 0.8, "why": "the finger, the laugh, the trophy into the drawer: band button, held Eb chord rings over the cut into the quiet head of K03"},
+ {"take": "K03", "source": "out/takes/K03_cel.mp4", "file": "sting_theme_brass_stab_short.wav", "at": 29.40, "gain_db": -8, "play_s": 1.62, "fade_out": 0.5, "why": "the shutdown and the apology: one short theme stab, gone 1 s into K04 before its first line"},
+ {"take": "K05", "source": "out/takes/K05_cel.mp4", "file": "sting_muted_trumpet_cheeky_tag_Eb.wav", "at": 28.20, "gain_db": -9, "play_s": 2.81, "fade_out": 0.6, "why": "after 'Fuck you both.', over the second laugh as Stan walks off"},
+ {"take": "K06", "source": "out/takes/K06_cel.mp4", "file": "sting_swing_transition_Eb_to_Ab.wav", "at": 28.60, "gain_db": -10, "play_s": 3.0, "fade_out": 0.8, "why": "Stan walks off pretending to look for something; the swing walk carries into Gary's table (K07 head is quiet)"},
+ {"take": "K07", "source": "out/takes/K07_cel.mp4", "file": "sting_wahwah_trombone_deflate.wav", "at": 28.90, "gain_db": -10, "play_s": 2.3, "fade_out": 0.6, "why": "after 'Don't.', Gary happily back at work: the deflation; cut short 1.2 s into K08 before Karen speaks"}
+]

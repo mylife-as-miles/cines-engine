@@ -6,7 +6,7 @@ fix_k07.py is not changed.
 1. The sound. A faint C-major music bed plays under cut 10 from 26.2 s to the end (131, 196, 262, 327, 392, 523 Hz and
    their harmonics up to about 5 kHz, G and D added from 28.8 s; about -31 to -36 dBFS), and the package says "no
    music". It is taken out where it is, in the take's own sound (the CapCut take's AAC, decoded at its 32 kHz; the cel
-   pass's 256k re-encode is a second generation), and only from 26.208 s on:
+   pass's 256k re-encode is a second generation), and only from 26.24 s on:
    - Short-time spectra in two sizes: 4096 points (128 ms, 7.8 Hz bins) for the whole band and 16384 points (512 ms,
      2 Hz bins) below 420 Hz, where the bed's G (196.1 Hz) sits 4 Hz from the room's own 200.1 Hz hum line; the two
      are joined by a zero-phase low-pass at 420 Hz.
@@ -25,11 +25,14 @@ fix_k07.py is not changed.
      thuds at about 26.3, 26.95 and 27.6 s) lie mostly outside the bed's narrow bins and are not touched there; the
      room's own hum lines (100, 120, 200, 240 Hz) stay where the bed is not on them. A 100 Hz line that swells 7 dB
      with the bed's first chord (26.2-28.1 s) is brought back to the room's level.
-   - Everything before 26.208 s is the take's own AAC, packet for packet: the new sound is encoded (AAC, 192k) and
-     spliced in from the AAC frame that starts at 26.208 s (frame 820 of 941), with a 20 ms crossfade from the take
-     into the cleaned sound there; the take's 1024-sample priming and its edit list are kept, so the sound is sample-
-     aligned with the picture as before and runs to the take's own end at 30.08 s (the cel pass's -shortest cut its
-     last 64 ms).
+   - Everything before 26.208 s is the take's own AAC, packet for packet, so it decodes bit for bit as the take: the
+     new sound is encoded (AAC, 192k) and spliced in from the AAC frame whose sound starts at 26.208 s (frame 820 of
+     941). That frame overlaps the take's last kept frame over 26.208-26.240 s, and the two cancel each other's
+     aliasing only if both carry the same sound there, so the cleaned sound starts at 26.240 s with a 20 ms crossfade
+     (begun at 26.208 s, the splice left an error up to -39 dBFS; now it is the codec's own, -70 to -80 dBFS). The
+     bed's first 40 ms (26.20-26.24 s, its onset, under a scuff) stay. The take's 1024-sample priming and edit list
+     are kept, so the sound is sample-aligned with the picture as before (0 samples' lag) and runs to the take's own
+     end at 30.08 s (the cel pass's -shortest had cut its last 64 ms).
 2. The doubled peg (cuts 7 and 9). While the angel is lifted away (frames 500-534 in cut 7 and 578-591 in cut 9; it
    sits on its peg in 464-499 and from 592), a brass peg stays standing on the base, with the angel's shadow beside
    it, though the angel carries its own peg. P02 shows an empty hole. Per cut, on a frame where nothing passes (520,
@@ -46,11 +49,14 @@ fix_k07.py is not changed.
    and the left neon horn in cuts 1 and 10 (its inner line and its outer contour lost and the horn's colour spread out
    over the red glow). The edges' true places were read off the take itself, under the mark (fix_k05's un-blending,
    with the mark's strength measured on the flat ceilings of cuts 2, 5 and 8), and redrawn through from the lines
-   either side: inside the fill's own footprint (the mask remove_watermark.py made on K07_fixed.mp4, widened 1 px),
-   within a few pixels of each edge, every region (sky, front face, side face; wall, horn, glow) is filled smoothly
-   from its own unblurred pixels only, and the ink lines and the light edge lines are drawn over it, anti-aliased, in
-   colours and widths taken from their own visible parts. The layouts are held in these cuts (the crops repeat
-   exactly), so one patch per cut is laid over every frame of the cut.
+   either side: inside the fill's own footprint (the mask remove_watermark.py made on K07_fixed.mp4, 3,147 px,
+   widened 2 px), within 3-18 px of each edge, every region (sky, front face, side face, middle merlon, corner block;
+   wall, horn) is filled smoothly from its own unblurred pixels round it only, and the ink lines and the light edge
+   lines are drawn over it, anti-aliased, in colours and widths taken from their own visible parts (the horn's inner
+   line from 1.8 px at its top to 3 px where it runs out along the glow, as drawn). The layouts are held in these
+   cuts (the crops repeat exactly), so one patch per cut, made on the cut's median crop, is laid over every frame of
+   the cut (keyed in case anything passed; nothing does). The vending machine glass, the clouds and the ceiling seam
+   are left as the clean pass left them.
 
 Usage: fix_k07_v2.py CEL.mp4 TAKE.mp4 FIXED.mp4 OUT.mp4 [--check DIR]
   (CEL out/takes/K07_cel.mp4, TAKE out/takes/K07_capcut_take1.mp4, FIXED out/takes/K07_fixed.mp4 for the mark's mask)

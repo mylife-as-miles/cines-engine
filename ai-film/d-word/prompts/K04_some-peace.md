@@ -263,3 +263,17 @@ The deflating little joke of eternity: the peace he waited thousands of years fo
     (was −0.41, −0.05, 0.00); every other cut is the same as `K04_cel` (within L −0.41, Piper's cut b −0.76). The
     sound is bit-identical to `K04_cel`: the silence's median −71.4 dB, −24.0 LUFS. Whisper small on v2 hears
     "Extended break, everyone. Stay reachable." (12.6–16.6 s) and "Finally, some fucking peace." (16.0–21.0 s).
+  - **Third round (2 December): the clerk behind Stan's corner no longer reads as Gary.** In v2 he had Gary's colours
+    (grey-beige skin, brown hair, black horns with teal tips), with Gary at the right of the same wide.
+    `recolour_wide_clerk` in `tools/fix_k04.py` turns his skin a muted red-brown, as the small clerks on the floor
+    (L 33–44, a 11–26, b 7–24): his face from L 51, a 7, b 13 to L 40, a 19, b 15 (Gary L 64, a 8, b 13); the teal on
+    his horn tips becomes the horns' own dark brown (L 46, a −16 to L 23, a +13; teal pixels on his horns 27 a frame to
+    0). Only his own pixels on his frame-0 figure, feathered, one still in every frame (face colour steady to 0.02);
+    his hair, suit, chair, desk, the papers and Stan are unchanged. Rebuilt `K04_fixed_v3` → `K04_clean_v3` →
+    `K04_cel_v3_full.mp4`: before encoding nothing outside his box changed, but the cel pass, fed input that differs by
+    encode noise, flipped ink lines across the wide (about 1,800 px a frame by over 20 levels). So `K04_cel_v3.mp4` is
+    `K04_cel.mp4` with only his pixels (x 409–444, y 318–376) laid in from the rebuild in YUV (`fix_k04.py
+    --splice-clerk`); frames 0–80 re-encoded as the cel pass encodes; frames 81–720 and the sound copied packet for
+    packet (same SPS/PPS and timestamps, decoded frames identical). Outside his box in frames 0–80: encode noise only
+    (mean 0.31 levels, 64 px a frame over 10). Twos as before. Checked at 3× beside `K04_cel` and Gary at frames 0, 30,
+    46, 48 (a paper falls across his face), 60 and 78. 721 frames, 30.04 s.

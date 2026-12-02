@@ -2,13 +2,14 @@
 copied as it is.
 
 1. A red shape at the right edge of the opening wide (cut 1, frames 0-94). Beyond the glass wall's right-hand mullion
-   (x 1250-1260) the model draws a red shape cut off by the frame's edge (x 1250-1279, y 597-719: two rounded red
+   (x 1242-1261) the model draws a red shape cut off by the frame's edge (x 1250-1279, y 597-719: two rounded red
    tips like fingers, a stalk and a red mass at the bottom, outlined in dark red), which is not in E08 or in take 11's
-   last frame and reads as something red standing behind the glass. The strip right of the mullion is flat pale glass
-   from y 540 down, and the mullion is a plain vertical bar, so each column under the shape is filled with its own
-   colour from just above it (the mean of rows 560-594, with the take's own grain added), in every frame of the cut.
-   What is filled: the red (hue 0-12 or 170-180, saturation 90 and up, value 60 and up) in x 1246-1279, y 590-719,
-   grown 3 px over its dark outline.
+   last frame and reads as something red standing behind the glass. It is filled in every frame of the cut: the
+   mullion's columns (a plain vertical bar) with their own colour from rows 610-679; the glass right of it (x 1262-1279)
+   with the rows of the glass left of the mullion (x 1222-1240, which carries the glass's downward lightening and the
+   floor line at y 699-700), shifted by each column's offset measured just above the shape (rows 582-594), with a
+   little grain (1.2 levels). What is filled: the red (hue 0-12 or 170-180, saturation 90 and up, value 60 and up) in
+   x 1246-1279, y 590-719, grown 3 px over its dark outline, with a 1 px soft edge outward.
 2. The monitor's bezel badge (cuts 2 and 4, frames 95-170 and 244-347): it reads "BCLC" (light x 622-664,
    y 684-695, in a dark halo), writing that is not designed. Take 11's free fix put P06's linked-rings mark there
    (tools/fix_k11.py, badge_patch); the same mark is drawn here in this badge's own colours (its light letters and
@@ -32,16 +33,26 @@ copied as it is.
    "EMPLOYEE OF / ETERNITY" is laid on its plate in perspective (the plate's four corners placed by hand on frame 460,
    P07's front plaque mapped onto them), in each plaque's own ink colour, keeping each plaque's way up (the line nearer
    the plate's top edge as the take has it, never mirrored). The top-left plaque runs under the badge, which is left
-   on top (the lettering is cut by it). The drawer is held still from frame 448; while it slides out (424-447, a new
-   drawing every 2 frames) the correction is carried on the drawer's own motion (a homography from SIFT matches between
-   each frame and frame 460, 300-830 inliers from frame 432) and laid only where the frame matches the moved plate
-   (within 16 levels, after a gain for the shadow under the desk), so the desk's edge that still hides the back of the
-   drawer stays on top.
+   on top (the lettering is cut by it). The drawer is held still from frame 448, and there the correction (corrected
+   plate minus frame 460) is added where the frame matches frame 460. While it slides out (424-447, a new drawing every
+   2 frames) each plaque's corrected plate is carried on the drawer's own motion (a homography from SIFT matches
+   between each frame and frame 460: 9-14 inliers in 424-427, when the drawer is still under the desk, and those
+   frames are left as they are; 50-800 from 428) with a gain per channel for the shadow under the desk (the three
+   gains within 20 % of each other, or nothing is laid: the first try let the desk top's orange take a moved plate
+   where the plate itself was still hidden), and laid in whole wherever the plate shows: where the
+   frame and the moved plate agree within 16 levels after a 7 x 7 maximum (which takes the letters out of the
+   comparison), opened, pieces under 150 px dropped, eroded 1 px. The model's in-betweens draw their garbled letters
+   differently from frame 460, so adding a difference there left both sets of letters. The desk's edge that still
+   hides the back of the drawer stays on top.
 5. The upright plaque at the back of the drawer in the award cut (cut 7, frames 477-596): it is mirrored ("CINNIBGE 08
-   / LIYNIELI"). It gets the same lay-in (corners placed on frame 478), carried to each frame where the plaque shows:
-   the award and Stan's hands pass in front of it (488-572), laid only where the frame matches frame 478 (within 14
-   levels); from 586 the background goes soft (the take racks focus to the badge), so the correction is softened by
-   the same blur (the Gaussian that best turns frame 478 into the frame); from 597 the badge covers it.
+   / LIYNIELI"). It gets the same lay-in (corners placed on frame 478, a horn tip over its lower end left out), and
+   its corrected plate is laid in wherever the plaque shows (carry_award): the award's horns and Stan's hands pass in
+   front of it (488-572), and the horns are the plate's own gold, so where it shows is found by neighbourhood (7 x 7
+   mean within 9 levels of frame 478, grown over pixels within 22, pieces under 150 px dropped, eroded 1 px), not pixel
+   by pixel (a per-pixel test laid letters on the horn). From 585 the background goes soft (the take racks focus to
+   the badge), so the plate is softened by the same blur (the Gaussian that best turns frame 478 into the frame: 2.5
+   to 3 px); from 597 the badge covers it. Old letters are left in a 1-3 px band along a passing horn's edge in the
+   2-frame drawings where it crosses the plaque (488-490, 570-573).
 
 Sound is copied as it is.
 
@@ -97,13 +108,15 @@ DRAWER_PLAQUES = [
 BADGE_IN_DRAWER = [(238, 243), (375, 268), (362, 372), (183, 340)]   # frame 460: the badge lying over plaque 1's end
 DRAWER_SIFT_MASK = [(200, 190), (1050, 240), (1040, 440), (180, 420)]
 DRAWER_MATCH = 16
+MIN_INLIERS = 40                            # below this (424-427: 9-14) the drawer is still under the desk
 # 5. the award cut's upright plaque
 AWARD = (477, 597)
 AWARD_REF = 478
 AWARD_PLAQUE = ([(517.5, 281), (566, 271), (605, 410), (557.5, 422.5)], "rot180")
 AWARD_HORN = [(604, 383), (592, 382), (565, 405), (540, 445), (585, 445), (610, 400)]  # a horn tip over its lower end
 AWARD_BOX = (500, 255, 625, 440)
-AWARD_MATCH = 16
+AWARD_MATCH = 22
+PLATE_ALWAYS = True
 CHECK = (0, 60, 96, 300, 303, 306, 320, 347, 426, 430, 432, 436, 440, 446, 460, 476, 477, 486, 490, 500, 570, 574,
          580, 588, 592, 596)
 
@@ -340,7 +353,8 @@ class DrawerTracker:
         s = np.float32([self.kr[a.queryIdx].pt for a in good])
         d = np.float32([kf[a.trainIdx].pt for a in good])
         H, inl = cv2.findHomography(s, d, cv2.RANSAC, 2.0)
-        return H, int(inl.sum()) if inl is not None else 0
+        n = int(inl.sum()) if inl is not None else 0
+        return (H if n >= MIN_INLIERS else None), n
 
 
 def carry(g, ref, fixed, zone, H, thr, blur=0.0, replace=False):
@@ -368,6 +382,8 @@ def carry(g, ref, fixed, zone, H, thr, blur=0.0, replace=False):
     if ok.sum() < 20:
         return 0.0
     gain = np.median(ratio[ok], axis=0)
+    if gain.max() / max(gain.min(), 1e-3) > 1.2:               # a shadow darkens all three alike; a different colour
+        return 0.0                                              # (the desk top's orange where the plate is hidden) not
     if replace:
         k = np.ones((7, 7), np.uint8)                           # a max filter takes the letters out of the comparison
         vis = (np.abs(cv2.dilate(gf, k) - cv2.dilate(wref * gain, k)).mean(2) < thr) & wz
@@ -390,6 +406,43 @@ def carry(g, ref, fixed, zone, H, thr, blur=0.0, replace=False):
         out = gf + a * (wfix - wref) * gain
     g[:] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
     return float(frac)
+
+
+def carry_award(g, ref, fixed, zone, thr, blur=0.0):
+    """The award cut's plaque: held, but the award's horns and Stan's hands pass in front of it, and from 585 the
+    background goes soft. Where it shows is found by its neighbourhood, not pixel by pixel (the horns are the plate's
+    gold, and single pixels of a horn matched the plate: the first try laid letters on the horn): pixels whose 7 x 7
+    neighbourhood matches frame 478 on average within 9 levels, grown over pixels within thr, pieces under 150 px
+    dropped. Where the plaque shows whole (90 % or more) the corrected plate is laid in (frames 574-584 redraw the old
+    letters slightly differently, and a difference left both); where something covers part of it, the correction
+    (fixed - ref) is added to the part that shows, so the frame's own pixels stay under the cover's edge."""
+    wref, wfix = ref.astype(np.float32), fixed.astype(np.float32)
+    if blur > 0:
+        wref = cv2.GaussianBlur(wref, (0, 0), blur)
+        wfix = cv2.GaussianBlur(wfix, (0, 0), blur)
+    gf = g.astype(np.float32)
+    ratio = gf[zone] / np.maximum(wref[zone], 1.0)
+    ok = np.all((ratio > 0.8) & (ratio < 1.25), axis=1)
+    gain = np.median(ratio[ok], axis=0) if ok.sum() >= 50 else np.ones(3, np.float32)
+    d = np.abs(gf - wref * gain).mean(2)
+    seed = (cv2.blur(d, (7, 7)) < 9) & zone
+    cand = (d < thr) & zone
+    vis = seed.astype(np.uint8)
+    for _ in range(4):
+        vis = cv2.dilate(vis, np.ones((3, 3), np.uint8)) & cand.astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(vis)
+    vis = np.isin(lab, [k for k in range(1, n) if st[k, cv2.CC_STAT_AREA] >= 150]).astype(np.uint8)
+    vis = cv2.erode(vis, np.ones((3, 3), np.uint8)) > 0
+    frac = vis.sum() / max(zone.sum(), 1)
+    if frac < 0.02:
+        return float(frac), "none"
+    a = (feather(vis.astype(np.uint8), 1) * vis)[:, :, None]
+    if PLATE_ALWAYS or frac >= 0.9:
+        out, mode = gf * (1 - a) + wfix * gain * a, "plate"
+    else:
+        out, mode = gf + a * (wfix - wref) * gain, "diff"
+    g[:] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
+    return float(frac), mode
 
 
 def best_blur(g, ref, box):
@@ -497,12 +550,15 @@ def main():
                 H, n = None, -1
             else:
                 H, n = tracker.H(f)
-            fr = [carry(g, dref, dfixed, z, H, DRAWER_MATCH, replace=H is not None) for z in dzones]
+            if i >= DRAWER_STILL or H is not None:
+                fr = [carry(g, dref, dfixed, z, H, DRAWER_MATCH, replace=H is not None) for z in dzones]
+            else:
+                fr = []
             log["drawer"].append((i, n, [round(v, 2) for v in fr]))
         if AWARD[0] <= i < AWARD[1]:
             s = best_blur(f, aref, AWARD_BOX) if i >= 584 else 0.0
-            frac = carry(g, aref, afixed, azone, None, AWARD_MATCH, blur=s, replace=True)
-            log["award"].append((i, s, round(frac, 2)))
+            frac, mode = carry_award(g, aref, afixed, azone, AWARD_MATCH, blur=s)
+            log["award"].append((i, s, round(frac, 2), mode))
         if check and i in CHECK:
             cv2.imwrite(f"{check}/fix_{i:03d}.jpg", np.hstack([f, g]), [cv2.IMWRITE_JPEG_QUALITY, 92])
         enc.stdin.write(np.ascontiguousarray(g).tobytes())

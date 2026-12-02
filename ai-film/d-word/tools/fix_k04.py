@@ -37,7 +37,8 @@ Second round (2 December, after the check of K04_cel.mp4): the clerk behind Stan
 falling papers let through Stan's zone (both in 1), and the clock's grey tongue taken out (in 4). Fixes 2, 3 and 5 are
 unchanged.
 Third round (2 December): the held clerk behind Stan's corner red-brown with dark horn tips, not Gary's colours (in 1).
-Nothing else changed.
+Nothing else changed. Rebuilt end to end, then only his own pixels spliced into the delivered cel pass (splice_clerk),
+since the rebuilt cel pass also flips ink lines elsewhere in the wide.
 
 Usage: fix_k04.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]
        fix_k04.py --splice-clerk TAKE.mp4 OLD_CEL.mp4 NEW_CEL.mp4 OUT.mp4   (the third round's last step: splice_clerk)

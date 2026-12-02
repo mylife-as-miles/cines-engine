@@ -76,7 +76,7 @@ also into frames before them). Held frames change from their drawing as little a
 / 0.009 in the three places, against 0.004 / 0.017 / 0.008). 721 frames at 24 fps; the sound stream is K06_cel.mp4's,
 copied (identical packets).
 
-Third round (2 December, after the check of the first K06_cel_v2.mp4): the look now covers the whole cut (drawings
+Second round (2 December, after the check of the first K06_cel_v2.mp4): the look now covers the whole cut (drawings
 459-473 still looked at the viewer); the moved iris is laid at full opacity (it had been laid at part opacity over the
 rebuilt white with that white already in it, so its ring came out paler: L up 8-15, a down 2-3); it is placed in the
 lid's coordinates from the lid's measured edge (a whole-pixel move from a poor lid fit had left a dark tail along the
