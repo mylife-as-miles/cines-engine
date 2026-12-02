@@ -305,3 +305,14 @@ A quick, dry laugh at a boss who tried to buy into somebody else's fun with one 
     call: accept them, or redo, which is paid. (c) Stan's leg in the last frame and his walk in front of her: a free
     fix would only hide the leg for the last few frames, so he would vanish at the edge; better judged against
     take 7's first layout.
+  - **Second check (2 December), on `K06_cel.mp4`, what the first check missed:** (1) **Stan looks straight out at the
+    viewer** in cut 7, square-on with both pupils centred, from about 19.8 s (frame 476) to the cut, his "No."
+    included; the package rules that out and asked for three-quarter toward her. (2) **Stan shows two small fangs** on
+    "Classic." (cut 4, frames 285–297, 11.9–12.4 s); `C01` has plain teeth (the T01 log named the same fault).
+    (3) Piper has **freckles** on her cheeks in the near layouts (cuts 2, 3, 6, 8); `C04` has none. (4) **The cel pass
+    added a mark:** a row of dark ink dashes along the top of the corkboard in cut 1 from about 3.25 s to the cut
+    (frames 78–101), not in the CapCut take; it reads like a scribble. (5) The band does not show that the 1.0–4.2 s
+    voice is the phone: Piper's own "Oh my God, she actually said that?" also has only 1.5% of its sound below 300 Hz
+    (the voice 2.0%), so only her held open-laugh mouth says it is not her. Holds: ten cuts, strict twos, colour within
+    L −0.5 per cut, sound in sync, the last-frame PNG is frame 720, and Whisper (small per cut, base on the line cuts)
+    hears the five lines word for word, in order, once each.
