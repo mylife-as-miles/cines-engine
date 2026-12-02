@@ -190,3 +190,104 @@ Stan at his corner, hands on the keyboard, as if nothing happened; nobody has se
 
 - Package written 2 December 2026. Waiting for the author's call on whether Stan also says "Never mind" under his
   breath (this package has him say it once), and for the author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K10_capcut_take1.mp4`, 1280×720, 24 fps, 30.04 s (721 frames); the sound
+  30.08 s, 32 kHz stereo, −34.3 LUFS, peak −11.5 dBFS (a quiet take: room tone and the phone's small sounds).
+  - Dialogue: the one line, word for word, once: Stan "Never mind." 24.65–25.35 s, over the Chaz screen, under his
+    breath: mostly breath, voiced in only 5 of its 70 10 ms frames, at 90–101 Hz (Stan's range); his mouth is not on
+    screen. Whisper small hears "Never mind." in the cut (23.58–26.13 s) and once in a 6 s window round it (22.5–28.5
+    s); Whisper base the same ("Never mind." at 24.58–25.58 s, and once in the 6 s window). No other words. Whisper adds
+    its usual inventions where nobody speaks; small: "I'll see you in a minute." over cut 1, "Thank you so much for
+    watching, and I'll see you in the next video!" over the insert, "Buh buh buh..." on the buzz (13.2–13.9 s), "Thank
+    you for watching." over the lock screen and "Thank you very much." over cut 5 (both cuts at −45 dB), "you" over the
+    black screen and "Thank you." over the last cut; base: "Thank you very much. Bye.", "Thank you so much for watching,
+    see you in the next video, bye!", "Bye bye, bye, bye." on the buzz's three pulses (his mouth stays shut), "Thank you
+    so much for watching." over the lock screen, "Thank you very much." over cut 5, "Thank you." and "Thank you very
+    much." over the last two cuts. None has a voice under it: outside the line the only voiced sounds are the phone's
+    chimes (262 Hz at 2.75 s, a two-note chime at 3.28–3.6 s on the cut into the insert, 262–267 Hz at 14.5 s), its buzz
+    (three 140 Hz pulses, 13.2–13.9 s), a low hum after the two lock clicks (108–112 Hz with no formants, 26.15–26.5 s)
+    and a chair creak at the end (a tone falling from 381 to 286 Hz, 29.42–29.7 s). Also: taps and flicks at −37 to −45
+    dB through the insert, a click at 25.35 s just after the line, the lock clicks at 26.04 and 26.14 s, the pocket at
+    27.25–27.5 s. No music.
+  - Cuts (7 hard cuts at 3.29, 12.92, 16.75, 19.21, 23.58, 26.13 and 26.75 s; 8 layouts against the package's 9): 0–3.29
+    the corner as `E07`: Stan reaches to his trouser pocket (0.8–1.5 s), brings the phone up in both hands, its back to
+    us (1.9 s), and the screen comes on with its light on his face at 2.7 s (the wake chime) · 3.29–12.92 one insert
+    from his eyeline for the package's cuts 2–4, the screens changing by sliding: the inbox to 5.7 s (a tap at 3.9 s,
+    the list scrolls 4.4–5.1 s), the WORK calendar 5.9–8.3 s, the PERSONAL calendar 8.5–12.9 s (his thumb holds at the
+    top right to 9.0 s, then swipes to the cut) · 12.92–16.75 Stan's face close, lit from below, the phone's back at the
+    bottom: still to 14.3 s; the buzz at 13.2 s; his face lights up at 14.33–14.67 s (brows up, eyes open, a smile) with
+    the chime at 14.5 s, and the smile holds to the cut, with one blink at 15.5 s · 16.75–19.21 the lock screen, 10:24
+    and Weekly Screen Time over the lava valley; his thumb swipes the notification away at 18.3–18.6 s · 19.21–23.58
+    Stan from the waist up at his corner, closer than cut 1 (the lava lamp and the mug at the left, the skull in the
+    right corner), the phone's back to us, typing with both thumbs 19.3–22.7 s, then still · 23.58–26.13 the Chaz
+    screen, a held still, "Never mind" in the field with the caret · 26.13–26.75 the screen black, his face reflected in
+    it (clear rather than faint), 0.6 s · 26.75–30.04 the corner as cut 1: the phone back into his pocket (26.9–27.3 s),
+    hands on the keyboard by 28.0 s, a still hold to the end.
+  - On model, checked at full size and at 2–4× in every cut against `C01`, `E07` and `P03`: Stan (olive green, horns
+    dark to the tips, no glasses, no tail, no lanyard, four fingers and a thumb on the keyboard and round the phone,
+    short plain nails; the thumbs in the inserts too); the reflection is his face. The corner is `E07`'s: the lava lamp,
+    the plain mug, the STAN / MANAGER plate on the front of the desk, the keyboard, the chair, the 000 terminals, the
+    lava window; the skull at the right of the desk is kept for continuity. Nobody else at the corner and no
+    green-skinned figure behind the glass; the one figure there, blonde in red at a cubicle (right of Stan), is in `E07`
+    itself. The phone is the same worn dark phone with copper edges in every cut: the cracked back and the lens at the
+    top left in cuts 1, 3, 5 and 8, the same body round every screen. The screens are `P03`'s: Inbox (Shift Coverage,
+    Intake Desk, HR), the WORK calendar's May with its six orange blocks where the sheet has them, the empty PERSONAL
+    May, the lock screen, Chaz; no drawn smudges or extra writing apart from what is listed below.
+  - Wrong: (1) **The clock:** the inbox reads "1■:2■", white blobs over the 0 and the 4 (frames 79–137; the sheet's own
+    inbox screen has the blob over its 0); the PERSONAL calendar reads 10:20 (frames 218–236 and 282–309) and 10:22
+    (237–281) after 10:24 in 203–217. The WORK calendar, the lock screen and Chaz read 10:24. (2) **The weekday row:**
+    "Sun Men" on the WORK calendar and "Sen Men" on the PERSONAL one (the sheet: "Sun Mon"). (3) **Ghost thumbs:** the
+    personal calendar's swipe is drawn as a thumb flicking between a low pose (on rows 3–4) and a high one (at the top
+    right), with see-through thumbs and smears in between (e.g. frames 218, 224 and 234 a translucent thumb with the
+    grid through it; 222, 231 and 239 only a smear; 240 and 298 a grey streak under the thumb). (4) **The inbox rows
+    morph as the list scrolls:** "Intake Desk" twice (106, 108, 112), "Intake Derage" (107, 112). (5) **"Never mind"
+    twice:** typed in the field and again, with its own caret, at the top of the conversation (frames 566–626); the
+    sheet has the conversation empty. (6) Not fixable here: the month never changes as he swipes: the same May grid all
+    the way, and from 10.3 s the thumb loops low–high six times a second to the cut and never stops, where the package
+    has the empty months and years sliding past, faster, and the thumb stopping. (7) Differences from the package, not
+    faults: the inbox list moves as it scrolls; the smile holds 2.4 s to the cut rather than a fraction of a second; the
+    typing in cut 5 reads as one stretch, with no clear stop–delete–retype; the side-button press is not shown (the
+    screen cuts to black); the face in the black screen is clear rather than faint; the calendars are one insert with
+    slides, and the black screen is its own 0.6 s cut.
+  - Free fixes here (`tools/fix_k10.py`, documented at its top; `out/takes/K10_fixed.mp4`, yuv444p): (1) The clock: the
+    inbox's laid in as "10:24" from frame 215's glyphs (the personal calendar's own 10:24), scaled 1.022 and placed on
+    the inbox's own "1" and "2", in the inbox's text and bar colours over the bar filled from its edges, tracked per
+    frame (59 frames, frame 137 slid 10 px left); the personal calendar's last digit laid in as frame 215's "4" wherever
+    it reads 0 or 2 (91 frames). (2) The weekday row: "Sen" given the WORK calendar's own "u" (frame 160's "Sun"), "Men"
+    an "o" made from the take's own glyphs (the left half of the bowl of the "d" in "Wed", mirrored), both as alpha in
+    each frame's own ink and paper, found per frame along the row, so the calendars sliding in are caught where the word
+    is whole: "Sun" in 108 frames, "Mon" in 168. (3) The ghost thumbs: whole frames swapped for clean frames of the take
+    (a frame is clean when, against a plate of the empty screen, nothing but the solid thumb differs): 54 frames of the
+    personal calendar (205–309) show the nearest clean frame, from 248 every odd frame the even frame before it (on
+    twos, as the cel pass shows it) and the four even frames with a streak or a ghost (266, 270, 288, 298) the clean
+    frame of the same pose 4 frames away; 13 of the drawings the cel pass shows had a ghost or a streak. The swipe stays
+    the take's, a flick between two clean poses. (4) The inbox rows: 106–108 show 105, 112 shows 111 and 113 shows 114.
+    (5) The conversation's "Never mind" and caret taken out, the conversation filled from its own edges (one patch for
+    the held still, 61 frames). Left of the phone the frames swapped differ by 0.29 on average (0.66 at most), the
+    take's own noise, so nothing tears. Checked at 2–4× beside the take in `K10_fixed`, `K10_clean` and `K10_cel` at
+    frames 80, 106, 112, 137, 140, 160, 199, 200, 202, 218, 240, 250, 290, 309 and 586–590, and every second frame of
+    200–309 and every frame of 100–125 on contact sheets: the clocks read 10:24 in the same place, size and colour as
+    the take's own, the rows read "Sun Mon Tue Wed Thu Fri Sat", no ghost thumb or streak is left, the inbox reads Shift
+    Coverage, Intake Desk, HR in every frame, and the conversation is empty with no edge to the patch. Then the
+    watermark taken out (`remove_watermark.py --grow 2 --pix-fmt yuv444p`, a mask of 3,164 px,
+    `out/takes/K10_clean.mp4`): gone at 3× in all eight layouts; in the inserts it lay on the wall behind the phone, not
+    on a screen; one smudge where it crossed the glass wall's post in cut 5 (x 25–45, y 20–40: the post's lit edge
+    blurred over about 15 rows). Then the cel pass `--full --no-grade`. The plain run (`cel_look.py`, kept as
+    `out/takes/K10_cel_plain.mp4`) left pale, letter-shaped smears in the WORK calendar's lower rows (frames 141–198)
+    and pale bars in the PERSONAL calendar's cells, visible at 1×: the insert is one cut to cel_look, which keeps what
+    is on screen wherever the source changes by less than 8 (Lab), so the faint, motion-blurred remains of the inbox's
+    rows in the slides stayed. `fix_k10.py cel` runs the same pass (cel_look's own render_full, untouched) with two more
+    fresh drawings, at frames 141 and 203, each calendar at rest after its slide: `out/takes/K10_cel.mp4`, 721 frames,
+    30.04 s, clean at 1× and at 3× through frames 120–309. Both fall on cel_look's own drawing boundaries, so every
+    drawing is the same source frame as on the plain run, and cuts 3–8 are identical to it frame for frame. Twos
+    checked: every hold repeats its drawing (largest change 0.024), and no drawing is held for a single frame except the
+    last frame of each odd-length cut (78, 309, 460, 565, 626, 641, 720). The original colours are kept: every cut is
+    within L −0.6 to −0.25, a −0.37 to −0.15 and b +0.07 to +0.30 of the take (the insert L −0.27, a −0.16, b +0.18; the
+    plain run's smears had it at b +0.41). The sound is the take's, in sync (0 ms), −34.2 LUFS and a peak of −11.5 dBFS
+    as the take. Whisper small on the result hears "Never mind." (23.58–26.75 s). Last frame
+    `out/frames/K10_last_frame_cel.png` (`K10_last_frame.png`, from the CapCut take, kept).
+  - Proposed, free, not done: the post's smudge in cut 5 mended as `fix_k05.py clean` does for take 5 (the background is
+    held there), or the post's two edges drawn straight down through the 15 rows; it shows at 3×, at 1× it is a soft
+    spot on a dark post in the corner.
+  - Needs a redraw, only reported: the months sliding past and the thumb stopping (the take never changes the month);
+    the fraction-of-a-second smile, if the author wants it shorter than 2.4 s (the cut could also be trimmed, but that
+    is a timing change for the author).
