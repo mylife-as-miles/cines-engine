@@ -7,8 +7,10 @@
    The clerk behind Stan's corner (x 356-474, y 284-446): in frame 0 he sits typing, green-skinned with teal-tipped
    horns, Stan's colouring; from frame 24 the model turns him into a blonde clerk cheering, whose arms and hair rose
    above the first round's zone (y 335) on a still head. He is held whole from frame 0 (one still, seated clerk) and
-   his green skin recoloured to the pale clerk tone of 3 (hue 11, saturation x0.62), so no green figure but Stan reads
-   as Stan.
+   recoloured as a plain background clerk (recolour_wide_clerk): his green skin to a muted red-brown, as the small
+   clerks on the floor, and the teal tips of his horns to the horns' own dark brown. (The second round gave him the
+   pale clerk tone of 3, hue 11, saturation x0.62: grey-beige skin, brown hair and black teal-tipped horns, Gary's
+   colours, with Gary at the right of the same wide.)
    Falling papers: the first round held every changed pixel in the zone, so papers falling there vanished or were cut
    along its straight edges (frame 60: a paper at x 530-610 cut to a sliver at x 600). Now a paper-white patch that
    changed is let through when its surroundings are mostly unchanged floor or wall and it lies mostly outside Stan's
@@ -34,6 +36,8 @@
 Second round (2 December, after the check of K04_cel.mp4): the clerk behind Stan's corner held and recoloured, the
 falling papers let through Stan's zone (both in 1), and the clock's grey tongue taken out (in 4). Fixes 2, 3 and 5 are
 unchanged.
+Third round (2 December): the held clerk behind Stan's corner red-brown with dark horn tips, not Gary's colours (in 1).
+Nothing else changed.
 
 Usage: fix_k04.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]
 """
@@ -59,6 +63,9 @@ STAN_FIGURE = np.array([[195, 358], [287, 358], [292, 440], [297, 488], [320, 49
                        np.int32)       # Stan in frame 0: horns, back, chair, legs, the hand on the keyboard
 CLERK_FIGURE = np.array([[415, 318], [442, 318], [444, 345], [440, 372], [420, 374], [418, 440], [396, 440], [398, 370],
                          [402, 340]], np.int32)  # the clerk in frame 0: horns, head, body down to his chair
+CLERK_HORNS_Y, CLERK_FACE_Y = 342, 344  # on his figure: his horns above y 342 (tips at y 323-334), his face from y 344
+WIDE_SKIN = (37.0, 19.0, 14.0)         # his skin (CIE L, a, b): a muted red-brown, as the small clerks on the floor
+                                       # (L 33-44, a 11-26, b 7-24); Gary's grey-beige in the same wide is L 63, a 7, b 15
 PAPER_STATIC = 0.6                     # share of unchanged floor or wall round a paper (Stan's shirt: 0.54 at most)
 # 2. the nameplate
 PLATE = (352, 612, 756, 716)           # x0, y0, x1, y1 around the nameplate and its shadow
@@ -146,8 +153,8 @@ def kb_bottom(x):
 
 
 def recolour_clerk(frame, box=CLERK, hue_lo=15):
-    """A clerk's green skin to the pale clerk tone (hue 11, saturation x0.62), the drawing's shading kept. The clerk
-    behind Stan's corner takes hue_lo 12: his face's shaded side is a yellower green."""
+    """A clerk's green skin to the pale clerk tone (hue 11, saturation x0.62), the drawing's shading kept (Piper's
+    cut)."""
     x0, y0, x1, y1 = box
     reg = frame[y0:y1, x0:x1]
     hsv = cv2.cvtColor(reg, cv2.COLOR_BGR2HSV).astype(np.float32)
@@ -162,6 +169,58 @@ def recolour_clerk(frame, box=CLERK, hue_lo=15):
     out = frame.astype(np.float32)
     out[y0:y1, x0:x1] = reg.astype(np.float32) * (1 - a) + new * a
     return out
+
+
+def recolour_wide_clerk(frame, figure, box=WIDE_CLERK, skin=WIDE_SKIN):
+    """The clerk behind Stan's corner in the opening wide, so he reads as a plain background clerk and not as Gary (grey-
+    beige skin, brown hair, black horns with teal tips, sitting at the right of the same wide) or Stan (green skin).
+    Only his own pixels on his frame-0 figure change; his hair, suit, chair, the desk and the papers are kept.
+    Skin: his green skin pixels (hue 12-38, as recolour_clerk with hue_lo 12; his face's shaded side is a yellower
+    green) on his face, from y 344, to a muted red-brown (WIDE_SKIN): each pixel keeps its own lightness offset from the
+    face's mean (the drawing's shading) and its chroma relative to the face's mean (0.7-1.3), feathered 5 px.
+    Horn tips: the teal (CIE a below 6, down to the tip's own a, about -30) turned to the horns' own dark brown (the
+    median of their dark pixels, L about 22), a soft weight from 0 to 1 over the tip and its anti-aliased edge; the
+    tip's own light and shade kept at 0.15, and no pixel it touches left greener or bluer than 0.8 of the horn's a and
+    b, so no teal or grey-green fringe is left on the pink wall behind. Returns the frame as float32 BGR."""
+    x0, y0, x1, y1 = box
+    reg = frame[y0:y1, x0:x1]
+    fg = figure[y0:y1, x0:x1] > 0
+    yy = np.arange(y0, y1, dtype=np.float32)[:, None] * np.ones((1, x1 - x0), np.float32)
+    hsv = cv2.cvtColor(reg, cv2.COLOR_BGR2HSV).astype(np.float32)
+    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    lab = cv2.cvtColor(reg.astype(np.float32) / 255.0, cv2.COLOR_BGR2Lab)  # L 0-100, a and b signed
+    L, a, b = lab[:, :, 0], lab[:, :, 1], lab[:, :, 2]
+    out = lab.copy()
+    green = ((h >= 12) & (h <= 38) & (s >= 45) & (v >= 45) & fg & (yy >= CLERK_FACE_Y)).astype(np.uint8) * 255
+    green = cv2.morphologyEx(green, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    m = green > 0
+    sa = cv2.GaussianBlur(green, (5, 5), 0).astype(np.float32) / 255.0
+    c = np.hypot(a, b)
+    w = np.clip(c / c[m].mean(), 0.7, 1.3)
+    tl, ta, tb = skin
+    new = np.dstack([L + (tl - L[m].mean()), ta * w, tb * w])
+    out = out * (1 - sa[:, :, None]) + new * sa[:, :, None]
+    horn = fg & (yy < CLERK_HORNS_Y)
+    a_lo = 6.0
+    a_tip = np.percentile(a[horn & (a < 0)], 10)
+    t = (np.clip((a_lo - a) / (a_lo - a_tip), 0, 1) ** 0.5) * horn
+    t = np.clip(1.4 * cv2.GaussianBlur(t.astype(np.float32), (3, 3), 0.8), 0, 1)
+    t[~(cv2.dilate(horn.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)] = 0
+    dark = horn & (L < 26) & (a > 3)
+    lh, ah, bh = np.median(L[dark]), np.median(a[dark]), np.median(b[dark])
+    l_tip = np.median(L[horn & (t >= 0.8)])
+    nl = out[:, :, 0] * (1 - t) + (lh + 0.15 * (L - l_tip)) * t
+    na = out[:, :, 1] * (1 - t) + ah * t
+    nb = out[:, :, 2] * (1 - t) + bh * t
+    tip = t > 0.02
+    out[:, :, 0] = nl
+    out[:, :, 1] = np.where(tip, np.maximum(na, 0.8 * ah), na)
+    out[:, :, 2] = np.where(tip, np.maximum(nb, 0.8 * bh), nb)
+    bgr = cv2.cvtColor(out.astype(np.float32), cv2.COLOR_Lab2BGR) * 255.0
+    touched = ((sa > 0) | (t > 0))[:, :, None]
+    res = frame.astype(np.float32)
+    res[y0:y1, x0:x1] = np.where(touched, bgr, reg.astype(np.float32))
+    return res
 
 
 def falling_papers(f, moved, zone, figure, clerk_figure):
@@ -343,7 +402,7 @@ def main():
     clerk_figure = np.zeros((h, w), np.uint8)
     cv2.fillPoly(clerk_figure, [CLERK_FIGURE], 1)
     stan = frames[WIDE[0]].astype(np.int16)
-    still = recolour_clerk(frames[WIDE[0]], WIDE_CLERK, hue_lo=12)
+    still = recolour_wide_clerk(frames[WIDE[0]], clerk_figure)
     plate_patch = clean_nameplate(frames[PIPER[0]])
     pm = np.zeros((h, w), np.uint8)
     x0, y0, x1, y1 = PLATE

@@ -207,3 +207,100 @@ Stan alone at his corner, typing a report nobody asked for, comfortable; the noo
 
 - Package written 2 December 2026. The staging (Chaz and Ron stopping at the corner, the third use of the layout) is
   my proposal, not yet confirmed. Waiting for the author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K11_capcut_take1.mp4` (the file the author sent as "Take 11"), 1280×720,
+  24 fps, 30.04 s (721 frames; its sound runs to 30.08 s).
+  - Dialogue: the five lines word for word, in order, each once (Whisper small per cut with word times, Whisper base as
+    a check; the times from the levels and the voicing): Chaz "Are you seriously working?" 20.2–21.15 s · Stan "Unlike
+    some people, I have standards." 21.8–23.65 s · Chaz "Brother, we're in Hell. The standard is pretty low."
+    24.0–25.95 s · Ron "We got noodles." 26.1–26.85 s · Stan "Fascinating." 27.65–28.25 s. Every mouth moves on its own
+    line (Ron's closed in a smile while Chaz talks, Chaz's closed while Ron does; Stan's on his two). One extra voice:
+    **Stan's "ah"** at 16.75–16.95 s in cut 5 (voiced, 145 Hz falling to 105, −21 dB), as his eyes and mouth open
+    (frame 402): a contented sigh, not one of the five lines; both Whisper sizes write it ("ah"). What Whisper adds that
+    nobody says: "I'll see you in a minute" (cut 1), "Thanks for watching!" (cut 2), "Thank you very much for watching,
+    and I'll see you in the next video!" (cut 3), "Thank you for watching!" (cut 4), and Whisper base "I'm sorry" ×16 on
+    the "ah": its usual invention on noise. Those cuts are 0–3 % voiced against 23–41 % in the dialogue cuts: cut 1 holds
+    a soft 0.1 s hum (0.89–0.99 s, 205–230 Hz, −34 dB) while Stan's head is down and his mouth shut, and the thumps of the
+    drawer and the folders (1.7 and 2.45 s); cut 4 holds the refresh chime (12.85–13.4 s, 523 and 1046 Hz, 27–31 dB over
+    the bands beside them) and the keystrokes. **No music:** besides the chime the only steady tone is the room's 121 Hz
+    hum. −22.0 LUFS, true peak −5.1 dBFS.
+  - Cuts (64×36 thumbnails, mean change over 22), **nine, not the package's ten:** 0–3.79 Stan's corner as `E07`, Stan
+    leans down and comes up with the folders and sets them down at the right of the keyboard, beside the skull (the
+    package: at the left) · 3.79–6.88 the folder insert, his olive hands riffling the tabs; at 5.29 s (frames 127–132)
+    the fanned folders snap into a squared stack in one frame and the hands jump with them, then fan again at 133 (a
+    jump inside the cut, change 17–19) · 6.88–11.71 the corner: the grey cloth over the desk, the nameplate slid back to
+    the middle, the mug, then the cloth (not his sleeve) over the skull's dome · 11.71–15.71 the monitor insert, the
+    package's cuts 4 and 5 in one: SOUL INTAKE 000 with its list; one refresh at 12.88 s (frame 309: the list empties
+    to one row, the chime) while the pointer slides along it (the package: two blinks back to the same 000); the
+    Inactivity Report from 13.63 s (327); Stan's hands come up past the bezel at 13.8–14.1 s; the name typed letter by
+    letter from 14.21 s · 15.71–18.21 Stan from the chest up, square-on, typing with his eyes closed, then opening them
+    at 16.75 s · 18.21–21.38 **Chaz and Ron walking up a cubicle aisle** toward us (dark partitions, plants, the lava
+    window at the far end), Ron with the bag and a box, Chaz eating from his: the package had them come along the
+    walkway behind Stan's desk and stop at his corner · 21.38–23.92 Stan close, head and shoulders against his chair ·
+    23.92–27.38 Chaz and Ron from the chest up **in the same aisle** (the package: beside Stan's desk); Chaz waves his
+    chopsticks, Ron lifts his box and the bag at 26.2 s · 27.38–30.04 **the corner from further back** (the whole desk
+    front, the floor beyond the glass wider; this is the layout `E08` was made from): Stan typing, Chaz and Ron at the
+    right of his desk with their noodles; after "Fascinating." they turn and walk off at the right, Ron gone by 29.0 s,
+    Chaz at 30.0 s (frame 720 empty); no look between them, no shrug. So Chaz and Ron are at Stan's corner only in the
+    last cut, and the teasing plays in the aisle.
+  - On model, checked at full size and at 2–4× in every cut against `C01`, `C03` and `C02`: Stan (olive green, horns
+    dark to the tips, no glasses, no tail, no lanyard; his hands four fingers and a thumb; in the big folder insert his
+    thumbnails are short and square, a darker olive, not long, pointed or black); Chaz (headphones round his neck in
+    every cut, the X-eyed dripping-smile hoodie, the eye and flame tattoos, piercings, ripped jeans with pink knees);
+    Ron (a man's face with a grey goatee, ram horns, the navy polo, a brown fluffy tail, its cream tip below the frame
+    whenever it shows). The takeaway is `P05`'s: the kraft bag with the red horn logo and stripe, two noodle boxes with
+    logo, stripe and chopsticks, Ron with the bag and a box, Chaz with a box, and they leave with them. The corner is
+    `E07`'s (lava lamp, mug, keyboard, the STAN / MANAGER plate on the desk front, the skull kept, the chair, the glass
+    wall, the emptied floor with its 000 terminals). The screens are `P06`'s two windows: SOUL INTAKE with 000 in its red
+    bar and the Inactivity Report, filling the screen with no picture behind it. Nobody drawn twice, no green figure but
+    Stan, nobody else in any layout. Doubtful, left: in the last cut a small pale shape on a far partition beyond the
+    glass (x 785–800, y 385–405, about 20 px) that could read as a head; at 1× it reads as an object on a desk.
+  - Wrong: (1) **Chaz has a tail:** a thin crimson devil's tail hangs behind his legs as he walks up the aisle (cut 6,
+    frames 465–482) and while he stands at Stan's desk and walks off (cut 9, frames 657–718). `C03` has none and the
+    negatives forbid it. (2) **The typed name** never settles on "Stan": the model's in-betweens morph the next letter
+    in and run on past it: "Str" (frames 357–358), "Stal" ("Stai" at 1×, 364–367), "Stanr" (373–374) and "Stanni"
+    (375–376). (3) **The monitor's badge** under the screen reads "GOↄ" (letters; "GOO" at 1×); `P06` has a small
+    linked-rings mark there. (4) **Every folder tab reads "A-F"**, not A, B, C, D, E, F. (5) Stan's "ah" (above), an
+    extra vocal. (6) Differences from the package, not faults: nine cuts; the teasing in an aisle; the folders at the
+    right; one refresh; the cloth on the skull; the jump inside the folder insert. In the square-on layouts (cuts 5, 7
+    and 9) Stan's eyes, once open, sit in the middle and look out at the viewer, which the negatives forbid; that comes
+    from the layout, as in take 8, and is the author's call.
+  - Free fixes here (`tools/fix_k11.py`, documented at its top; `out/takes/K11_fixed.mp4`, yuv444p): (1) Chaz's tail
+    painted out over each cut's own clean plate (cut 6: the median of frames 495–512, Chaz gone on; cut 9: the median
+    of 712–720, from x 1160 frame 720 alone), laid only on the tail's own crimson, its root under his hem, its outline
+    and its ink fringe; his jeans, his hem, his knees and Ron's brown tail are kept, and where the tail crossed the edge
+    of his leg the leg's ink line is drawn again in its own colour. Crimson tail pixels in the boxes: 59,428 in the take,
+    2,924 after (the bag's and boxes' red stripes, the wall's flecks and the edge of a hem; the tail detector run on
+    `K11_fixed.mp4` finds no tail in any frame). Checked at 2–6× beside the take at frames 465, 467, 471, 477, 479, 481,
+    660, 673, 679, 681, 683, 685, 687, 689, 693, 699, 703–718: the floor and partitions run through clean, the legs
+    keep their outlines. In 675–678 the take itself hides the tail behind his legs. (2) The typed name: the row is held
+    still, so its text area takes the take's own clean drawings: 357–358 show frame 360's "Sta", 364–367 and 373–376
+    frame 370's "Stan". It now types S, St, Sta, Stan on the take's own keystroke frames (345, 351, 357, 364) and holds
+    "Stan" to the cut; checked at 2× (the row's lines and the hands untouched). (3) The badge filled away from the
+    bezel and `P06`'s two linked rings drawn in its place, in the badge's own beige and dark halo, 34×12 px, softened to
+    the take's edge; one patch for the held monitor, kept off Stan's thumb where it crosses the box (frames 337–338).
+    Checked at 4× at 282, 336, 338 and 376 and again on the cel pass. Outside the three fix areas the fixed file is the
+    take re-encoded (mean change 1.1 per frame). Then the watermark taken out (`remove_watermark.py --grow 2 --pix-fmt
+    yuv444p`, a mask of 3,670 px, `out/takes/K11_clean.mp4`): gone at 3× in every cut, with soft smudges where it crossed
+    a drawn edge: the sticky note's right edge and the monitor's top-left corner in the screen insert, the tops of Ron's
+    and Chaz's horns and a ceiling light in the aisle (cut 6), the outline of Stan's horn in his close-up, a ceiling
+    light's edge in cut 8, and the top of the glass wall's mullion in the last cut; the corner (cuts 1 and 3) and the
+    folder insert are clean. Then the cel pass `--full --no-grade`: `out/takes/K11_cel.mp4`, 721 frames, 30.04 s. Twos
+    checked: held frames repeat exactly (largest change 0.021), and no drawing is held a single frame except the last
+    frames of cuts 1, 7 and 8 (frames 90, 573, 656), each at its cut. The original colours are kept: every cut is within
+    L −0.41 to −0.23, a −0.26 to 0, b −0.05 to +0.21 of the take. The sound is the take's, in sync (0 samples), −22.0
+    LUFS and true peak −5.1 dBFS as the take (it ends at 30.02 s with the picture, as takes 7 and 8). Whisper small on
+    the result hears the five lines word for word. The watermark is gone at 3× on the cel too (frames 0, 129, 300, 600).
+    Last frame `out/frames/K11_last_frame_cel.png` (Stan alone at his corner, typing); `out/frames/K11_last_frame.png`
+    is left as it was.
+  - The cel pass checked for new ink (each new drawing against its own source frame: cel pixels 45 levels or more darker
+    than the source's darkest within 2 px, on a source lighter than 110): 3 of 362 drawings. Frames 576–577 (24.0 s,
+    1/12 s): a thin dark smile line on Chaz's cheek above his open "O" mouth, left from the cut's first drawing (574, a
+    smile) where the source changed too little for the pass to redraw it; gone from 578. Frames 473–474 and 701–702: a
+    short dash on Chaz's cheek where the source has a faint crease. Ron's horn ridges come out a little heavier, broken
+    into dashes in places (the pass inks the source's faint ridge lines). No mark on a flat wall or floor.
+  - Not fixed, the author's call: Stan's "ah" (a 0.2 s dip at 16.75 s would take it out for free; it is in sync with his
+    mouth and reads as him settling in); the tabs (the take has only "A", "-" and "F" in its hand, so B to E would have to
+    be lettered from nothing, on tabs that move through the riffle; "A-F" on every folder can also stand as the joke);
+    the ghost smile at 576–577 (one patch from 578 would do, but it means another pass over the final file); the small
+    pale shape beyond the glass. Needs a redraw (paid, not done): the teasing at Stan's corner rather than in the aisle,
+    and the beats folded together (two refreshes, the report as its own insert, the sleeve on the skull, the shrug).

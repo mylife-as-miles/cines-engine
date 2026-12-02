@@ -44,13 +44,27 @@ touched, and the sound is copied as it is.
 Not changed here: the watermark (remove_watermark.py), the skull (kept for continuity), and what needs a redraw (the
 months never change as he swipes; see the take log).
 
+5. The cel pass (mode "cel"): cel_look.py --full --no-grade, run through its own render_full, untouched, with two more
+   places where it starts a fresh drawing: frames 141 and 203, the WORK and the PERSONAL calendar at rest after each
+   slide. cel_look keeps the drawing on screen wherever the source changes by less than 8 (Lab) since it was drawn,
+   and the insert (frames 79-309) is one cut to it, so the slides' faint motion-blurred remains of the inbox's rows
+   stayed on screen as pale letter-shaped smears in the WORK calendar's lower rows (frames 141-198) and pale bars in the
+   PERSONAL one: visible at 1x on the plain cel_look.py run (kept as out/takes/K10_cel_plain.mp4). Both new starts fall
+   on cel_look's own drawing boundaries (each part before them has an even number of frames), so every drawing is the
+   same source frame with the same line boil as on the plain run, still on strict twos; only what is carried over
+   from drawing to drawing changes. Each part's colour is matched back to the source on its own, as cel_look does per
+   cut.
+
 Order:
   fix_k10.py out/takes/K10_capcut_take1.mp4 out/takes/K10_fixed.mp4 --pix-fmt yuv444p
   remove_watermark.py out/takes/K10_fixed.mp4 out/takes/K10_clean.mp4 0.0 0.0 0.16 0.07 --grow 2 --pix-fmt yuv444p
-  cel_look.py out/takes/K10_clean.mp4 out/takes/K10_cel.mp4 --full --no-grade
+  fix_k10.py cel out/takes/K10_clean.mp4 out/takes/K10_cel.mp4
+  (the plain run: cel_look.py out/takes/K10_clean.mp4 out/takes/K10_cel_plain.mp4 --full --no-grade)
 
 Usage: fix_k10.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]
+       fix_k10.py cel IN.mp4 OUT.mp4
 """
+import os
 import subprocess
 import sys
 
@@ -84,6 +98,8 @@ E_SEN = (447, 459)               # the e's columns in "Sen", within REF
 E_MEN = (513, 524)               # the e's columns in "Men"
 D_BOWL = (650, 657, 272, 293)    # the left half of the d's bowl in "Wed" (x0, x1 exclusive, y0, y1), REF
 MATCH_MIN = 0.85
+# 5. the cel pass: fresh drawings where each calendar is at rest after its slide
+SCREEN_STARTS = (141, 203)
 # 4. the Chaz screen
 CHAZ = (566, 627)
 NEVER_MIND = (436, 216, 646, 272)  # the conversation's "Never mind" and caret (x0, y0, x1, y1)
@@ -301,7 +317,41 @@ def chaz_patch(f):
     return harmonic_fill(f, mask, 2500)[y0:y1, x0:x1]
 
 
+def run_cel(inp, outp):
+    """cel_look.py --full --no-grade, with SCREEN_STARTS added to the places where it starts a fresh drawing."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cel_look
+    cap = cv2.VideoCapture(inp)
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    frames = []
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        frames.append(f)
+    cuts = cel_look.find_cuts(frames)
+    starts = sorted(set(cuts) | set(SCREEN_STARTS)) + [len(frames)]
+    print("source", len(frames), "frames; cuts at", cuts, "; drawing starts at", starts[:-1], file=sys.stderr)
+    rng = np.random.default_rng(11)                 # as cel_look's own run
+    tmp = outp + ".video.mp4"
+    h, w = frames[0].shape[:2]
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
+                            "-r", "24.0", "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow", *SWS,
+                            "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+    for img in cel_look.render_full(frames, fps, starts, 24.0, rng, grade=False, pix="yuv420p"):
+        enc.stdin.write(img.tobytes())
+    enc.stdin.close()
+    enc.wait()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", inp, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "256k", "-shortest", outp], check=True)
+    os.remove(tmp)
+    print("wrote", outp, file=sys.stderr)
+
+
 def main():
+    if sys.argv[1] == "cel":
+        run_cel(sys.argv[2], sys.argv[3])
+        return
     inp, outp = sys.argv[1], sys.argv[2]
     pix = sys.argv[sys.argv.index("--pix-fmt") + 1] if "--pix-fmt" in sys.argv else "yuv420p"
     check = sys.argv[sys.argv.index("--check") + 1] if "--check" in sys.argv else None

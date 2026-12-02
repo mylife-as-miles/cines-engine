@@ -102,7 +102,7 @@ XA, XR = 948, 969                      # the zigzag's columns, repainted (the pl
 FIT = (936, 949)                       # the plain line's columns its top edge is fitted on
 OPEN_THICK, OPEN_SOFT = 4.4, 1.5       # the line on the open mouths, and its soft dark edge towards the inside
 # 3. the look
-EYE_FRAMES = (475, 511)                # cut 7, drawings 475-509
+EYE_FRAMES = (459, 511)                # cut 7, all its drawings 459-509
 EYE_BOX = (560, 120, 1000, 400)        # where his eyes are looked for
 EYE_OFFSETS = (-19, -6)                # px: the frame-left eye's iris, the frame-right eye's iris (left is negative)
 
@@ -335,6 +335,20 @@ def sample_col(img, x, ys):
     return img[y0, x] * (1 - t) + img[y0 + 1, x] * t
 
 
+def lid_edge(L, x, guess):
+    """The lid's lower edge in column x, subpixel: where L rises through 118 going down out of the lid's ink (looked
+    for from inside the ink, a few rows above guess)."""
+    y = int(round(guess)) - 3
+    n = 0
+    while L[y, x] >= 118 and n < 5:
+        y -= 1
+        n += 1
+    while L[y + 1, x] < 118 and y < guess + 6:
+        y += 1
+    a0, a1 = L[y, x], L[y + 1, x]
+    return y + (118 - a0) / max(a1 - a0, 1e-3)
+
+
 def fix_look(full):
     """The eye box with both irises moved by EYE_OFFSETS; and what was measured (None when the eyes are not found as
     expected, and then nothing is changed)."""
@@ -343,41 +357,90 @@ def fix_look(full):
     if len(eyes) != 2 or not all(45 <= e["x1"] - e["x0"] <= 62 and 8 <= e["ix1"] - e["ix0"] <= 20 for e in eyes):
         return full[by0:by1, bx0:bx1].copy(), None
     f = full.astype(np.float32)
-    L = lab(full)[:, :, 0]
+    lb = lab(full)
+    L = lb[:, :, 0]
     clean = f.copy()
-    layers = []
-    for e in eyes:  # the eye rebuilt without its iris, column by column from the columns either side
+    reg = np.zeros(L.shape, bool)  # the pixels rebuilt
+    regs = []
+    for e in eyes:  # the eye without its iris: columns from the two either side, aligned on the lid's measured edge
         p = e["lid"]
+        lastmap = dict(zip(e["cols"].tolist(), e["last"].tolist()))
+
+        def strip(c):  # the white just under the lid in column c: mean L and a
+            y0 = int(np.ceil(lid_edge(L, c, np.polyval(p, c)) + 1.5))
+            return lb[y0:y0 + 6, c, 0].mean(), lb[y0:y0 + 6, c, 1].mean()
+
+        far = [c for c in range(e["x0"] + 6, e["x1"] - 5) if c < e["ix0"] - 8 or c > e["ix1"] + 8]
+        ref = np.median(np.array([strip(c) for c in far]), 0)
+
+        def tinted(c):  # still touched by the iris's soft edge (darker or redder than the white away from it)
+            v = strip(c)
+            return v[0] < ref[0] - 3 or v[1] > ref[1] + 1.5
+
         xl, xr = e["ix0"] - 3, e["ix1"] + 3
+        for _ in range(4):
+            if tinted(xl) and xl - 1 > e["x0"] + 1:
+                xl -= 1
+        for _ in range(4):
+            if tinted(xr) and xr + 1 < e["x1"] - 1:
+                xr += 1
+        el, er = lid_edge(L, xl, np.polyval(p, xl)), lid_edge(L, xr, np.polyval(p, xr))
         ybot = int(max(e["first"][(e["cols"] >= e["ix0"]) & (e["cols"] <= e["ix1"])])) + 4
-        ytop = int(np.floor(np.polyval(p, (xl + xr) / 2))) - 7
-        rows = np.arange(ytop, ybot + 1, dtype=np.float32)
+        liml, limr = lastmap[xl] - 2, lastmap[xr] - 2  # the source columns are read above the eye's lower outline
         for x in range(xl + 1, xr):
             t = (x - xl) / (xr - xl)
-            dl = np.polyval(p, xl) - np.polyval(p, x)
-            dr = np.polyval(p, xr) - np.polyval(p, x)
-            clean[ytop:ybot + 1, x] = (1 - t) * sample_col(f, xl, rows + dl) + t * sample_col(f, xr, rows + dr)
-        layers.append((e, (slice(ytop, ybot + 1), slice(xl + 1, xr))))
+            ex = el + t * (er - el)  # the lid's edge here, carried straight between the two
+            y0 = int(np.floor(ex)) - 3  # from inside the lid's ink: its top edge stays as drawn
+            rows = np.arange(y0, ybot + 1, dtype=np.float32)
+            clean[y0:ybot + 1, x] = ((1 - t) * sample_col(f, xl, np.minimum(rows + (el - ex), liml)) +
+                                     t * sample_col(f, xr, np.minimum(rows + (er - ex), limr)))
+            reg[y0:ybot + 1, x] = True
+        regs.append((xl, xr, int(np.floor(min(el, er))) - 4, ybot))
     Lc = lab(clean)[:, :, 0]
+    D = f - clean  # the iris as drawn over the eye without it (0 outside the rebuilt pixels)
+    # its opacity: 1 in its body (much darker than the white), unmixed at its soft edge against the iris colour nearby
+    core = ((Lc - L) > 50) & (Lc > 150) & reg
+    cw = core.astype(np.float32)
+    den = cv2.GaussianBlur(cw, (0, 0), 2.0)
+    LI = cv2.GaussianBlur(L * cw, (0, 0), 2.0) / np.maximum(den, 1e-4)
+    alpha = np.where(Lc - LI > 15, np.clip((Lc - L) / np.maximum(Lc - LI, 1e-3), 0, 1), 1.0)
+    alpha[den < 1e-3] = 0
+    alpha[core] = 1
+    alpha[~reg] = 0
     out = clean.copy()
     info = []
-    for (e, box), dx in zip(layers, EYE_OFFSETS):  # each iris as a layer over the rebuilt eye, laid down dx along
-        alpha = np.clip((Lc[box] - L[box]) / np.maximum(Lc[box] - 100.0, 30.0), 0, 1)
-        pix = f[box]
+    for e, (xl, xr, ytop, ybot), dx in zip(eyes, regs, EYE_OFFSETS):
+        # the lid's lower edge on the eye without irises, every column, smoothed: the iris is laid in lid coordinates
         p = e["lid"]
-        xc = (e["ix0"] + e["ix1"]) / 2
-        dy = int(round(np.polyval(p, xc + dx) - np.polyval(p, xc)))
-        ys, xs = box
-        dst = (slice(ys.start + dy, ys.stop + dy), slice(xs.start + dx, xs.stop + dx))
-        yy, xx = np.mgrid[dst[0], dst[1]]
+        cols = np.arange(e["x0"], e["x1"] + 1)
+        ec = np.array([lid_edge(Lc, x, np.polyval(p, x)) for x in cols])
+        ec = np.convolve(np.pad(ec, 2, mode="edge"), np.array([1, 2, 3, 2, 1]) / 9.0, mode="valid")
+        edge_at = lambda x: ec[min(max(x, e["x0"]), e["x1"]) - e["x0"]]
+        nx0, nx1 = xl + 1 + dx, xr - 1 + dx
+        oy0, oy1 = ytop - 4, ybot + 4
+        mx = np.zeros((oy1 - oy0 + 1, nx1 - nx0 + 1), np.float32)
+        my = np.zeros_like(mx)
+        shifts = []
+        for j, x in enumerate(range(nx0, nx1 + 1)):
+            s = edge_at(x) - edge_at(x - dx)  # down (+) or up with the lid
+            shifts.append(s)
+            mx[:, j] = x - dx
+            my[:, j] = np.arange(oy0, oy1 + 1) - s
+        Ds = cv2.remap(D, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        As = np.clip(cv2.remap(alpha, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0), 0, 1)
+        Cs = cv2.remap(clean, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        Cn = clean[oy0:oy1 + 1, nx0:nx1 + 1]
         lastmap = dict(zip(e["cols"].tolist(), e["last"].tolist()))
+        yy, xx = np.mgrid[oy0:oy1 + 1, nx0:nx1 + 1]
         lower = np.array([[lastmap.get(int(c), -99) for c in row] for row in xx], np.float32)
-        inside = np.clip(lower - yy + 0.5, 0, 1) * (yy >= np.polyval(p, xx) - 6)
-        a = (alpha * inside)[:, :, None]
-        out[dst] = out[dst] * (1 - a) + pix * a
+        inside = np.clip(lower - yy + 0.5, 0, 1)[:, :, None]  # kept above the eye's lower outline
+        # the iris as drawn, at full opacity in its body: out = drawn + (1 - alpha) (white here - white there)
+        out[oy0:oy1 + 1, nx0:nx1 + 1] = Cn + inside * (Ds + As[:, :, None] * (Cs - Cn))
         w = e["x1"] - e["x0"]
-        info.append(dict(eye=(e["x0"], e["x1"]), iris=(e["ix0"], e["ix1"]), rel=round((xc - e["x0"]) / w, 3),
-                         rel_new=round((xc + dx - e["x0"]) / w, 3), dy=dy))
+        xc = (e["ix0"] + e["ix1"]) / 2
+        info.append(dict(eye=(e["x0"], e["x1"]), iris=(e["ix0"], e["ix1"]), rebuilt=(xl + 1, xr - 1),
+                         rel=round((xc - e["x0"]) / w, 3), rel_new=round((xc + dx - e["x0"]) / w, 3),
+                         dy=(round(min(shifts), 2), round(max(shifts), 2))))
     res = np.clip(np.round(out), 0, 255).astype(np.uint8)
     return res[by0:by1, bx0:bx1], info
 
@@ -424,7 +487,7 @@ class Held:
         return out, info
 
 
-CHECK_CROPS = {"cork": ((985, 160, 1262, 212), 3), "fang": ((900, 420, 995, 465), 4), "look": ((640, 190, 880, 300), 2)}
+CHECK_CROPS = {"cork": ((985, 160, 1262, 212), 3), "fang": ((900, 420, 995, 465), 4), "look": ((570, 190, 880, 335), 2)}
 
 
 def main():
