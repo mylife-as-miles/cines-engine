@@ -2,7 +2,20 @@
 
 1. The opening wide (frames 0-80): the figure at Stan's corner (Stan) throws his arms up and kicks back cheering; the
    prompt has the floor erupt while Stan stays unmoved. His typing drawing (frame 0) is held over everything he does,
-   inside his zone only (where the frame differs from frame 0); the cheering clerks behind stay as drawn.
+   inside his zone only (where the frame differs from frame 0); the cheering clerks behind stay as drawn, except the
+   one right behind his corner (below). Papers falling through the zone are let through (below).
+   The clerk behind Stan's corner (x 356-474, y 284-446): in frame 0 he sits typing, green-skinned with teal-tipped
+   horns, Stan's colouring; from frame 24 the model turns him into a blonde clerk cheering, whose arms and hair rose
+   above the first round's zone (y 335) on a still head. He is held whole from frame 0 (one still, seated clerk) and
+   his green skin recoloured to the pale clerk tone of 3 (hue 11, saturation x0.62), so no green figure but Stan reads
+   as Stan.
+   Falling papers: the first round held every changed pixel in the zone, so papers falling there vanished or were cut
+   along its straight edges (frame 60: a paper at x 530-610 cut to a sliver at x 600). Now a paper-white patch that
+   changed is let through when its surroundings are mostly unchanged floor or wall and it lies mostly outside Stan's
+   frame-0 figure (Stan's shirt and cuffs have his moving body round them, or lie on his frame-0 figure, and stay
+   held); inside the clerk's box every paper-white patch above his desk is a paper (his and Stan's arms there are not
+   paper-white). Where Stan's arm or the cheering clerk crossed in front of a paper, its pieces are joined and the gap
+   filled with the paper's own colour.
 2. Piper's cut (frames 191-250): her desk carries Stan's brass STAN / MANAGER nameplate. Removed: the desk under it
    filled by a smooth (harmonic) fill from the plate's border, and the keyboard's hidden lower part rebuilt by copying
    its visible cross-section along its slope (key pitch repeats). The layout is held, so one clean patch serves every
@@ -11,9 +24,16 @@
    pale clerk tone of the two beside him (hue and saturation only, the drawing's shading kept).
 4. The clock (frames 661-720): the model's second hand drifts at about 35 s. Redrawn: the red hand painted out of a clean
    plate and drawn again at 3 s, stepping to 4 s and 5 s exactly on the take's own ticks (27.87 and 28.89 s); its third
-   tick (29.99 s) lands on the cut.
+   tick (29.99 s) lands on the cut. Near the hub (within 80 px) the plate is the clean face mirrored across the hub's
+   vertical axis: the inpainting there pulled the hub's dark ring out along the old hand's line, a faint grey tongue
+   about 9 L darker than the face 26-45 px from the centre. The hub, the hands and the tick marks are not touched.
 5. The silence (20.4-30.04 s, after Stan's line): the take's faint hiss bed (about -51 dB) taken 20 dB lower, the clock's
-   ticks kept, so the first true quiet in the film is quiet.
+   ticks kept, so the first true quiet in the film is quiet. Stan's breath in it (22.45-23.9 s, about -39 dB) crosses
+   the tick threshold and stays at full level: whether it stays is the author's call.
+
+Second round (2 December, after the check of K04_cel.mp4): the clerk behind Stan's corner held and recoloured, the
+falling papers let through Stan's zone (both in 1), and the clock's grey tongue taken out (in 4). Fixes 2, 3 and 5 are
+unchanged.
 
 Usage: fix_k04.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]
 """
@@ -31,8 +51,15 @@ SR = 48000
 
 # 1. the opening wide
 WIDE = (0, 81)
-STAN_ZONE = np.array([[100, 335], [470, 335], [470, 540], [600, 540], [600, 720], [0, 720], [0, 400], [100, 400]],
-                     np.int32)  # his kick reaches x 600 at floor level
+WIDE_CLERK = (356, 284, 474, 446)      # the clerk behind Stan's corner (his raised hands reach x 362 and y 300)
+STAN_ZONE = np.array([[100, 335], [356, 335], [356, 284], [474, 284], [474, 540], [600, 540], [600, 720], [0, 720],
+                      [0, 400], [100, 400]], np.int32)  # his kick reaches x 600 at floor level; the clerk's box added
+STAN_FIGURE = np.array([[195, 358], [287, 358], [292, 440], [297, 488], [320, 492], [320, 600], [304, 700], [332, 720],
+                        [148, 720], [158, 640], [163, 582], [118, 562], [118, 516], [173, 508], [193, 452]],
+                       np.int32)       # Stan in frame 0: horns, back, chair, legs, the hand on the keyboard
+CLERK_FIGURE = np.array([[415, 318], [442, 318], [444, 345], [440, 372], [420, 374], [418, 440], [396, 440], [398, 370],
+                         [402, 340]], np.int32)  # the clerk in frame 0: horns, head, body down to his chair
+PAPER_STATIC = 0.6                     # share of unchanged floor or wall round a paper (Stan's shirt: 0.54 at most)
 # 2. the nameplate
 PLATE = (352, 612, 756, 716)           # x0, y0, x1, y1 around the nameplate and its shadow
 PIPER = (191, 251)
@@ -43,6 +70,7 @@ CLERK = (895, 0, 1165, 148)
 # 4. the clock
 CLOCK = (661, 721)
 CENTRE, HAND_LEN, HAND_W = (643, 357), 200, 4.6   # measured on the model's hand (207 px to its tip, 4.7 wide)
+HUB_AXIS = 644.3                       # the hub's vertical axis: its dark ring spans x 625-663.5 (rows 352-366)
 TICKS = [(661, 3), (669, 4), (693, 5)]   # (first frame, seconds shown)
 
 
@@ -117,12 +145,14 @@ def kb_bottom(x):
     return 646 + 0.136 * (x - 240) if x <= 350 else 661 + 0.095 * (x - 350)
 
 
-def recolour_clerk(frame):
-    x0, y0, x1, y1 = CLERK
+def recolour_clerk(frame, box=CLERK, hue_lo=15):
+    """A clerk's green skin to the pale clerk tone (hue 11, saturation x0.62), the drawing's shading kept. The clerk
+    behind Stan's corner takes hue_lo 12: his face's shaded side is a yellower green."""
+    x0, y0, x1, y1 = box
     reg = frame[y0:y1, x0:x1]
     hsv = cv2.cvtColor(reg, cv2.COLOR_BGR2HSV).astype(np.float32)
     h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
-    green = ((h >= 15) & (h <= 38) & (s >= 45) & (v >= 45)).astype(np.uint8) * 255
+    green = ((h >= hue_lo) & (h <= 38) & (s >= 45) & (v >= 45)).astype(np.uint8) * 255
     green = cv2.morphologyEx(green, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     a = cv2.GaussianBlur(green, (5, 5), 0).astype(np.float32)[:, :, None] / 255.0
     new = hsv.copy()
@@ -134,9 +164,88 @@ def recolour_clerk(frame):
     return out
 
 
+def falling_papers(f, moved, zone, figure, clerk_figure):
+    """The papers falling through Stan's zone: paper-white patches (warm white, as his shirt is) that changed from
+    frame 0, kept where most of the ring round them (4-6 px out, past the paper's own outline) is unchanged floor or
+    wall and most of the patch is off Stan's frame-0 figure. Measured over the wide: papers 0.66 and up, Stan's shirt
+    and cuffs 0.54 at most. In the clerk's box, above his desk, every such patch is a paper. Papers Stan's arm or the
+    cheering clerk crossed come in pieces: pieces within 20 px are joined, and where their hull is no more than 1.8
+    times the pieces, the part of the hull a wide changed figure covered (an arm: what survives a 5 px opening, so not
+    the papers' own outlines or the floor between two papers; and over the clerk's frame-0 figure all of it, since
+    Stan's green hand over the green clerk's face hardly differs from frame 0) is filled with the paper's own colour;
+    hold_wide uses that fill only where it holds frame 0.
+    Returns the paper mask, the gap mask and the gap's fill colours."""
+    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+    h, s, v = hsv[:, :, 0].astype(int), hsv[:, :, 1].astype(int), hsv[:, :, 2].astype(int)
+    paperish = (v >= 200) & (s <= 100) & ((h <= 22) | (h >= 170))
+    near_zone = cv2.dilate(zone, np.ones((15, 15), np.uint8)) > 0
+    figures = cv2.morphologyEx((moved & ~paperish).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    figures = cv2.morphologyEx(figures, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    figures = cv2.dilate(figures, np.ones((3, 3), np.uint8))  # and their own ink outline
+    figures |= clerk_figure
+    n, lab, st, _ = cv2.connectedComponentsWithStats((paperish & moved).astype(np.uint8), connectivity=8)
+    H, W = moved.shape
+    keep = np.zeros((H, W), np.uint8)
+    cx0, _, cx1, _ = WIDE_CLERK
+    for k in range(1, n):
+        x, y, w, hh, area = st[k]
+        if area < 12:
+            continue
+        ys, xs = slice(max(0, y - 8), min(H, y + hh + 8)), slice(max(0, x - 8), min(W, x + w + 8))
+        c = (lab[ys, xs] == k).astype(np.uint8)
+        if not (c.astype(bool) & near_zone[ys, xs]).any():
+            continue
+        ring = (cv2.dilate(c, np.ones((13, 13), np.uint8)) > 0) & (cv2.dilate(c, np.ones((5, 5), np.uint8)) == 0)
+        static = (ring & ~moved[ys, xs]).sum() / max(1, ring.sum())
+        on_stan = (c.astype(bool) & figure[ys, xs]).sum() / area
+        in_box = x >= cx0 - 4 and x + w <= cx1 + 40 and y + hh <= 425
+        if (static >= PAPER_STATIC and on_stan < 0.5) or in_box:
+            keep[ys, xs] |= c
+    gap = np.zeros((H, W), bool)
+    fill = np.zeros(f.shape, np.float32)
+    ng, glab, gst, _ = cv2.connectedComponentsWithStats(cv2.dilate(keep, np.ones((21, 21), np.uint8)), connectivity=8)
+    for k in range(1, ng):
+        x, y, w, hh, _ = gst[k]
+        ys, xs = slice(y, y + hh), slice(x, x + w)
+        p = (keep[ys, xs] > 0) & (glab[ys, xs] == k)
+        if p.sum() < 12:
+            continue
+        hull = np.zeros(p.shape, np.uint8)
+        cv2.fillConvexPoly(hull, cv2.convexHull(np.argwhere(p)[:, ::-1].astype(np.int32)), 1)
+        if hull.sum() > 1.8 * p.sum():
+            continue
+        g = (cv2.erode(hull, np.ones((5, 5), np.uint8)) > 0) & ~p & (figures[ys, xs] > 0)
+        if not g.any():
+            continue
+        inner = cv2.erode(p.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        gap[ys, xs] |= g
+        fill[ys, xs][g] = np.median(f[ys, xs][inner if inner.sum() >= 8 else p], 0)
+    return keep, gap, fill
+
+
+def hold_wide(f, stan, still, zone, figure, clerk_box, clerk_figure):
+    """The opening wide: Stan's frame-0 drawing held where the frame changed in his zone, the clerk behind his corner
+    held whole (recoloured, in still), the falling papers let through."""
+    moved = np.abs(f.astype(np.int16) - stan).max(2) > 22
+    hold = cv2.bitwise_and(cv2.dilate(moved.astype(np.uint8) * 255, np.ones((9, 9), np.uint8)), zone)
+    hold = cv2.bitwise_or(hold, clerk_box)
+    paper, gap, fill = falling_papers(f, moved, zone, figure, clerk_figure)
+    gap &= hold > 0
+    g = np.where(gap[:, :, None], fill, f.astype(np.float32))
+    through = cv2.bitwise_or(cv2.dilate(paper * 255, np.ones((7, 7), np.uint8)), gap.astype(np.uint8) * 255)
+    a = cv2.GaussianBlur(hold, (7, 7), 0).astype(np.float32) / 255.0
+    a *= 1 - cv2.GaussianBlur(through, (3, 3), 0).astype(np.float32) / 255.0
+    a = a[:, :, None]
+    return g * (1 - a) + still * a
+
+
 def clock_plate(frame):
     """The model's second hand taken out as a band along its own line (found from its red pixels), so its pale
-    anti-aliased edges go too; the face filled in (OpenCV inpainting)."""
+    anti-aliased edges go too; the face filled in (OpenCV inpainting). Within 80 px of the centre the inpainting pulled
+    the hub's dark ring out along the band (a grey tongue, L 60-64 on the face's 73, 26-45 px out), so there the band
+    and 4 px round it (the hand's soft shadow) take the clean face mirrored across the hub's vertical axis, the hub's
+    own drop shadow included; below the hub only its left half (the old hand's side; the right half's mirror would be
+    the old hand). The hub, the dark ring, the hands and the ticks are kept exactly."""
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
     h, s, v = hsv[:, :, 0].astype(int), hsv[:, :, 1].astype(int), hsv[:, :, 2].astype(int)
     red = ((h <= 6) | (h >= 172)) & (s >= 110) & (v >= 110)
@@ -161,6 +270,14 @@ def clock_plate(frame):
     band[(r > 175) & (v < 120)] = 0  # the dark tick marks near the rim stay as drawn (the hand never covers them)
     colour = np.median(frame[sel & (s >= 140)], 0)
     plate = cv2.inpaint(frame, band, 4, cv2.INPAINT_TELEA)
+    side = ~((yy > CENTRE[1]) & (xx >= HUB_AXIS - 0.5))
+    near = (cv2.dilate(band, np.ones((9, 9), np.uint8)) > 0) & (r > 17) & (r < 80) & side & ((band > 0) | (v >= 120))
+    mirror = cv2.remap(frame, (2 * HUB_AXIS - xx).astype(np.float32), yy.astype(np.float32), cv2.INTER_LINEAR)
+    a = cv2.GaussianBlur(near.astype(np.float32), (5, 5), 0)
+    a[~(cv2.dilate(near.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0)] = 0
+    a[hub | ((band == 0) & (v < 120))] = 0  # dark pixels outside the band (ring, hands, ticks) exactly as drawn
+    a = a[:, :, None]
+    plate = np.clip(np.round(plate * (1 - a) + mirror * a), 0, 255).astype(np.uint8)
     return plate, hub, colour
 
 
@@ -218,7 +335,15 @@ def main():
     h, w = frames[0].shape[:2]
     zone = np.zeros((h, w), np.uint8)
     cv2.fillPoly(zone, [STAN_ZONE], 255)
+    figure = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(figure, [STAN_FIGURE], 255)
+    clerk_box = np.zeros((h, w), np.uint8)
+    x0, y0, x1, y1 = WIDE_CLERK
+    clerk_box[y0:y1, x0:x1] = 255
+    clerk_figure = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(clerk_figure, [CLERK_FIGURE], 1)
     stan = frames[WIDE[0]].astype(np.int16)
+    still = recolour_clerk(frames[WIDE[0]], WIDE_CLERK, hue_lo=12)
     plate_patch = clean_nameplate(frames[PIPER[0]])
     pm = np.zeros((h, w), np.uint8)
     x0, y0, x1, y1 = PLATE
@@ -234,10 +359,7 @@ def main():
     for i, f in enumerate(frames):
         g = f.astype(np.float32)
         if WIDE[0] <= i < WIDE[1]:
-            moved = (np.abs(f.astype(np.int16) - stan).max(2) > 22).astype(np.uint8) * 255
-            moved = cv2.bitwise_and(cv2.dilate(moved, np.ones((9, 9), np.uint8)), zone)
-            a = cv2.GaussianBlur(moved, (7, 7), 0).astype(np.float32)[:, :, None] / 255.0
-            g = g * (1 - a) + stan.astype(np.float32) * a
+            g = hold_wide(f, stan, still, zone, figure > 0, clerk_box, clerk_figure)
         if PIPER[0] <= i < PIPER[1]:
             g = g * (1 - pa) + plate_patch * pa
             g = recolour_clerk(np.clip(g, 0, 255).astype(np.uint8))
@@ -245,7 +367,7 @@ def main():
             secs = [s for f0, s in TICKS if i >= f0][-1]
             g = draw_hand(cplate, f.astype(np.float32), hub, hand_colour, secs)
         g = np.clip(g, 0, 255).astype(np.uint8)
-        if check and i in (40, 60, 220, 665, 680, 700):
+        if check and i in (10, 30, 45, 60, 78, 220, 665, 680, 700):
             checks[i] = (f, g)
         enc.stdin.write(g.tobytes())
     enc.stdin.close()
