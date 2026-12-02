@@ -5,10 +5,8 @@ take 3 (the apology; Chaz and Ron's slow grin). Made by the author in CapCut. Wr
 
 **Dialogue, each said once:**
 
-> KAREN: "Extended break, everyone. Stay reachable." — **L16, my proposal, not yet approved.** The treatment has
-> "Karen tells everyone they may take an extended break, but must remain available" without her words. If the author
-> does not approve it: change cut 5's [DIALOGUE] to "(her words drowned by the cheering)" and drop her line from the
-> AUDIO LOCKS, and her Voice DNA.
+> KAREN: "Extended break, everyone. Stay reachable." — **L16, approved by the author on 2 December** ("Use my line";
+> the treatment gives her order without words).
 > STAN: "Finally. Some fucking peace." — **L17, the author's, word for word.**
 
 No other words: the cheering, the handshake, Piper's plans and the laughter are indistinct. The treatment's beats in
@@ -193,5 +191,5 @@ The deflating little joke of eternity: the peace he waited thousands of years fo
 
 ## Take log
 
-- Package written 2 December 2026. Karen's line (L16) waiting for the author's approval. Waiting for the author's
-  CapCut take.
+- Package written 2 December 2026. Karen's line (L16) approved by the author ("Use my line"). Waiting for the
+  author's CapCut take.

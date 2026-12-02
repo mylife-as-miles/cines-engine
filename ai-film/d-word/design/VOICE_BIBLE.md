@@ -50,7 +50,7 @@ treatment describes speech without giving its words; the author approves or repl
 | L13 | 3 | GARY | "The mortality rate, Chaz." |
 | L14 | 3 | ANNOUNCER | "Due to an unprecedented decline in human fatalities, soul-processing operations have been temporarily suspended." |
 | L15 | 3 | ANNOUNCER | "We sincerely apologize for the continued survival of humanity." |
-| L16 | 4 | KAREN (proposed) | "Extended break, everyone. Stay reachable." |
+| L16 | 4 | KAREN (proposed; approved 2 December) | "Extended break, everyone. Stay reachable." |
 | L17 | 4 | STAN | "Finally. Some fucking peace." |
 | L18 | 5 | STAN | "What's funny?" |
 | L19 | 5 | CHAZ | "Nothing. Just this idiot." |
