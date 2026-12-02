@@ -274,3 +274,10 @@ A laugh that comes out a little thinner than the ones before it: she meant it as
     background (a chest-up layout need not show it). It is in her design, so which (or neither) is the author's call.
   - Needs a redraw, only reported: the brush-past in the last cut and Stan facing the wall, not the doorway, if the
     author wants the package's staging (she leaves through the doorway, he watches it); a free edit cannot restage them.
+  - Second check (2 December, independent): Whisper small per cut on `K08_cel.mp4` hears the eight lines as logged
+    (base's "Nope." for the first "No." is a mishearing: nothing after 7.21 s but the room's floor); cuts, twos,
+    colour, loudness, sync, the watermark smudges and the last frame hold. Missed: in the exit fix (frames 682–687)
+    her pink heel, with specks of her trouser hem, is laid over the far red chair back under the table (x 232–319,
+    y 503–536), where the chair should hide it: a shoe with no leg, 0.25 s. `fix_k08.py`'s chair test (red above 95)
+    misses the chair back's shaded part (BGR about 45, 40, 88). Corrected: the tail in the look does not sway all
+    through it; it swings twice (frames 423–438 and 464–484) and holds still in between.

@@ -339,6 +339,10 @@ MERLON_LINES = [
     # the corner block's light front-to-side edge (light down to y 31; below it the faces simply meet)
     dict(pts=[(136.3, 7.5), (136.0, 31.0)], w=1.6, reach=18, light=True, sample=[(136, y) for y in range(8, 15)]),
     dict(pts=[(136.0, 31.0), (135.7, 43.0)], w=0.0, reach=18),
+    # the joint between the middle merlon and the corner block (a faint step; its short dark seam only at the foot,
+    # which the fill had smeared up the face as a dark streak)
+    dict(pts=[(115.5, 12.0), (115.5, 41.0)], w=0.0, reach=7),
+    dict(pts=[(112.2, 42.0), (111.8, 48.5)], w=1.3, reach=7, sample=[(112, 46), (112, 47), (112, 48)]),
 ]
 MERLON_REGIONS = [  # polygons; what is in none of them is the sky
     [(16.3, 46.6), (47.2, 36.0), (44.6, 52), (44.5, 80), (16.3, 80)],                       # left merlon, front

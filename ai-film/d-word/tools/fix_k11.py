@@ -24,17 +24,26 @@ sound is copied as it is.
    of the same cut: cut 6's from the median of frames 495-512 (Chaz has walked on to the right; inside x 0-330, y 540-720
    nothing else moves there), cut 9's from the median of frames 712-720 (both have left; x 760-1280, y 520-720; from
    x 1160 frame 720 alone, as Chaz is still leaving at the right edge until frame 719).
-   The tail is found by its own crimson (hue 168-180 or 0-2, saturation 110 and up, value 85-150, at least 30 levels off
-   the plate): its pieces that reach the bottom of the frame, and pieces within 30 px of those (where his leg hides the
-   middle of it). That is widened by 4 px to take in its dark-crimson outline, and inside it the plate is laid over
-   every pixel that is crimson-ish (hue 160-180 or 0-8, saturation 60 and up) or already background (within 40 levels
-   of the plate); anything else there (his jeans, the leg's ink line, the pink of his torn knees) is kept. Edges
-   feathered over 1 px. Ron's tail (brown, hue 9 and up) and the noodle boxes' and bag's red stripes (higher in the
-   frame) are not caught. In 675-678 the tail is hidden behind his legs in the take itself.
+   The tail is found by its own bright crimson (hue 168-180 or 0-2, saturation 110 and up, value 85-150, at least 30
+   levels off the plate): its pieces of 40 px or more that reach the bottom of the frame, and pieces within 30 px of
+   those (where his leg hides the middle of it). Grown from there over its outline and root: pixels red over green and
+   blue by a half or more (R/max(G,B) 1.55 and up: the tail's ink 2.3, its fill 2.0, a half blend with the wall 1.6;
+   his jeans and the wall are 1.2-1.4), with blue at least green less 4 (Ron's brown tail and the desk's wood have green
+   well over blue), value 170 or less and at least 12 levels off the plate, in pieces joined to the core or within
+   40 px of it with some bright crimson in them (the root under his hem is cut off from the rest by the hem's ink);
+   dark pixels within 6 px of his cream hem (its own ink and shadow) are left out of the growing. Then a 2 px fringe of
+   the tail's dark ink edge (value 120 or less), except within 3 px of his jeans' fill or his hem, whose own ink lines
+   run there and are kept. The plate is laid on that mask at full strength, no feather (round it the frame already is
+   the plate or his leg), and where the mask lies within 2 px of the jeans' fill (the tail crossed the edge of his leg
+   and the plate left a light seam there, frames 479-481 and 687-705) it is the leg's ink colour (BGR 33/30/47, measured
+   on his outline) instead. His jeans, hem and knees, Ron's brown tail and the bag's and boxes' red stripes are not
+   caught. In 675-678 the tail is hidden behind his legs in the take itself.
+   Crimson tail pixels in the two boxes over these frames: 59,428 in the take, 2,924 after (stripes, flecks of the
+   wall, a hem's edge); the detector above finds no tail in any frame of the output.
 
 Not fixed here (reported in prompts/K11_standards.md): every folder tab reads "A-F" (the package: A, B, C, D, E, F;
-the take's own lettering and P06 have no B, C or D to lay in, and the tabs move under his hands through the riffle);
-the skull is kept for continuity; looks into the lens in the square-on layouts.
+the take's own lettering and P06 have no B, C, D or E to lay in, and the tabs move under his hands through the riffle);
+Stan's "ah" at 16.75 s; the skull is kept for continuity; looks into the lens in the square-on layouts.
 
 Order:
   fix_k11.py out/takes/K11_capcut_take1.mp4 out/takes/K11_fixed.mp4 --pix-fmt yuv444p
