@@ -105,6 +105,7 @@ OPEN_THICK, OPEN_SOFT = 4.4, 1.5       # the line on the open mouths, and its so
 EYE_FRAMES = (459, 511)                # cut 7, all its drawings 459-509
 EYE_BOX = (560, 120, 1000, 400)        # where his eyes are looked for
 EYE_OFFSETS = (-19, -6)                # px: the frame-left eye's iris, the frame-right eye's iris (left is negative)
+IRIS_MARGIN = 4                        # px: the eye is rebuilt from the columns this far either side of the iris
 
 
 def lab(img):
@@ -357,8 +358,7 @@ def fix_look(full):
     if len(eyes) != 2 or not all(45 <= e["x1"] - e["x0"] <= 62 and 8 <= e["ix1"] - e["ix0"] <= 20 for e in eyes):
         return full[by0:by1, bx0:bx1].copy(), None
     f = full.astype(np.float32)
-    lb = lab(full)
-    L = lb[:, :, 0]
+    L = lab(full)[:, :, 0]
     clean = f.copy()
     reg = np.zeros(L.shape, bool)  # the pixels rebuilt
     regs = []
@@ -366,24 +366,9 @@ def fix_look(full):
         p = e["lid"]
         lastmap = dict(zip(e["cols"].tolist(), e["last"].tolist()))
 
-        def strip(c):  # the white just under the lid in column c: mean L and a
-            y0 = int(np.ceil(lid_edge(L, c, np.polyval(p, c)) + 1.5))
-            return lb[y0:y0 + 6, c, 0].mean(), lb[y0:y0 + 6, c, 1].mean()
-
-        far = [c for c in range(e["x0"] + 6, e["x1"] - 5) if c < e["ix0"] - 8 or c > e["ix1"] + 8]
-        ref = np.median(np.array([strip(c) for c in far]), 0)
-
-        def tinted(c):  # still touched by the iris's soft edge (darker or redder than the white away from it)
-            v = strip(c)
-            return v[0] < ref[0] - 3 or v[1] > ref[1] + 1.5
-
-        xl, xr = e["ix0"] - 3, e["ix1"] + 3
-        for _ in range(4):
-            if tinted(xl) and xl - 1 > e["x0"] + 1:
-                xl -= 1
-        for _ in range(4):
-            if tinted(xr) and xr + 1 < e["x1"] - 1:
-                xr += 1
+        # the two source columns: 4 px clear of the iris, past its soft edge (at most 1-3 px wide in these drawings);
+        # a fixed margin, so near-identical drawings get the same rebuild
+        xl, xr = max(e["ix0"] - IRIS_MARGIN, e["x0"] + 2), min(e["ix1"] + IRIS_MARGIN, e["x1"] - 2)
         el, er = lid_edge(L, xl, np.polyval(p, xl)), lid_edge(L, xr, np.polyval(p, xr))
         ybot = int(max(e["first"][(e["cols"] >= e["ix0"]) & (e["cols"] <= e["ix1"])])) + 4
         liml, limr = lastmap[xl] - 2, lastmap[xr] - 2  # the source columns are read above the eye's lower outline

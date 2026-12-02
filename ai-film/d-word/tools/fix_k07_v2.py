@@ -70,7 +70,7 @@ from scipy.ndimage import median_filter, uniform_filter1d
 from scipy.signal import fftconvolve, firwin
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import fix_k05            # noqa: E402  the mark's strength and un-blending (for reading the true edges)
+
 import remove_watermark   # noqa: E402  the mark's mask, as the clean pass made it
 
 cv2.setNumThreads(2)
@@ -81,6 +81,9 @@ W, H = 1280, 720
 SR = 32000
 SPLICE = 820                       # the first AAC frame replaced; its sound starts at 26.208 s
 T0 = (SPLICE - 1) * 1024 / SR      # 838656 / 32000 = 26.208 s: where that frame's sound starts (after the priming)
+CF0 = SPLICE * 1024 / SR           # 26.240 s: the cleaned sound starts here, after the frame's overlap with the take's
+#                                    last frame (26.208-26.240 s), where both frames must carry the same sound or
+#                                    their aliasing does not cancel (tried from 26.208 s: an error up to -39 dBFS)
 ADJ = (25.55, 26.08)               # the room just before the bed
 HUM = (28.05, 28.87)               # round Gary's hum: the short spectra alone
 XO = 420.0                         # long spectra below, short above
@@ -188,7 +191,7 @@ def remove_bed(a):
     wgt[n0 - xf:n0] = np.linspace(0, 1, xf)
     wgt[n1:n1 + xf] = np.linspace(1, 0, xf)
     y = y * (1 - wgt[:, None]) + ys * wgt[:, None]
-    i0, xf = int(round(T0 * SR)), int(0.02 * SR)
+    i0, xf = int(round(CF0 * SR)), int(0.02 * SR)
     out = a.copy()
     ramp = np.linspace(0, 1, xf)[:, None]
     out[i0:i0 + xf] = a[i0:i0 + xf] * (1 - ramp) + y[i0:i0 + xf] * ramp
@@ -337,7 +340,10 @@ MERLON_LINES = [
     dict(pts=[(87.5, 20.0), (86.0, 24.0), (84.5, 30.0), (84.0, 36.0), (84.0, 46.0), (82.3, 50.2)], w=2.0, reach=12,
          sample=[(88, 20), (84, 47), (82, 49), (82, 50)]),
     # the corner block's light front-to-side edge (light down to y 31; below it the faces simply meet)
-    dict(pts=[(136.3, 7.5), (136.0, 31.0)], w=1.6, reach=18, light=True, sample=[(136, y) for y in range(8, 15)]),
+    dict(pts=[(136.3, 7.5), (136.0, 31.0)], w=1.6, reach=18, light=True, fade=0.45,
+         sample=[(136, y) for y in range(8, 15)]),
+    # the block's foot, where its front face meets the wall top (the wedge had darkened the face above it)
+    dict(pts=[(135.7, 43.8), (124.5, 46.2), (118.5, 48.0)], w=1.6, reach=4, sample=[(124, 46), (125, 46), (126, 46)]),
     dict(pts=[(136.0, 31.0), (135.7, 43.0)], w=0.0, reach=18),
     # the joint between the middle merlon and the corner block (a faint step; its short dark seam only at the foot,
     # which the fill had smeared up the face as a dark streak)
@@ -385,12 +391,17 @@ def seg_dist(px, py, pts):
 
 
 def region_fill(img, unknown, labels, known_ok, iters=2500):
-    """Each region's unknown pixels filled smoothly (harmonic) from that region's own known pixels only."""
+    """Each region's unknown pixels filled smoothly (harmonic) from that region's own known pixels round them (within
+    6 px); a known pixel more than 18 L from their median (a remnant of the smudge just outside the footprint) is not
+    used."""
     out = img.astype(np.float32).copy()
+    lum = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)[:, :, 0].astype(np.float32)
     for lab in np.unique(labels[unknown]):
         reg = labels == lab
         u = unknown & reg
-        k = reg & known_ok & ~unknown
+        k = reg & known_ok & ~unknown & (cv2.dilate(u.astype(np.uint8), np.ones((13, 13), np.uint8)) > 0)
+        if k.any():
+            k &= np.abs(lum - np.median(lum[k])) <= 18
         if not k.any():
             continue
         valid = (u | k).astype(np.float32)
@@ -417,7 +428,7 @@ def redraw(crop, mask, lines, regions):
         d, _ = seg_dist(xx, yy, ln["pts"])
         near |= d <= ln["reach"]
         on_line = np.minimum(on_line, d)
-    region = (cv2.dilate(mask, np.ones((3, 3), np.uint8)) > 0) & near
+    region = (cv2.dilate(mask, np.ones((5, 5), np.uint8)) > 0) & near
     out = region_fill(crop, region, labels, on_line > 2.0)
     for ln in lines:
         w0, w1 = ln["w"] if isinstance(ln["w"], tuple) else (ln["w"], ln["w"])
@@ -428,7 +439,10 @@ def redraw(crop, mask, lines, regions):
         col0 = line_colour(crop, ln["sample"], ln.get("light", False))
         col1 = line_colour(crop, ln.get("sample_end", ln["sample"]), ln.get("light", False))
         col = col0[None, None, :] * (1 - pos[:, :, None]) + col1[None, None, :] * pos[:, :, None]
-        a = np.clip(width / 2 - d + 0.6, 0, 1)[:, :, None] * region[:, :, None]
+        a = np.clip(width / 2 - d + 0.6, 0, 1)
+        if ln.get("fade"):                             # a light edge that dies away towards its end, as drawn
+            a = a * np.clip((1 - pos) / ln["fade"], 0, 1)
+        a = a[:, :, None] * region[:, :, None]
         out = out * (1 - a) + col * a
     soft = cv2.GaussianBlur(region.astype(np.float32), (3, 3), 0)[:, :, None]
     return crop.astype(np.float32) * (1 - soft) + out * soft, region
@@ -443,3 +457,114 @@ def line_colour(crop, places, light):
         patch, pl = crop[ys, xs].reshape(-1, 3), lum[ys, xs].reshape(-1)
         vals.append(patch[np.argmax(pl) if light else np.argmin(pl)])
     return np.median(np.array(vals, np.float32), 0)
+
+
+def smudge_patch(crop, mask, lines, regions):
+    patch, region = redraw(crop, mask, lines, regions)
+    return patch, region.astype(np.uint8)
+
+
+# ---------------------------------------------------------------- the passes
+MARK_BOX, MARK_GROW = (0.0, 0.0, 0.16, 0.07), 2    # remove_watermark.py's settings for take 7
+
+
+def stream(path):
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "2", "-i", path, *SWS, "-f", "rawvideo", "-pix_fmt",
+                          "bgr24", "-"], stdout=subprocess.PIPE)
+    n = W * H * 3
+    while True:
+        b = p.stdout.read(n)
+        if len(b) < n:
+            break
+        yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
+    p.wait()
+
+
+def crop_of(f, box):
+    x0, y0, x1, y1 = box
+    return f[y0:y1, x0:x1]
+
+
+def key_alpha(f, held, region, tol=16):
+    """The patch's own area, except where the frame no longer matches the cut's held crop (nothing passes here in
+    take 7; the key is there in case)."""
+    ok = (np.abs(f.astype(np.int16) - held.astype(np.int16)).max(2) <= tol).astype(np.float32)
+    a = cv2.GaussianBlur(cv2.dilate(region, np.ones((3, 3), np.uint8)).astype(np.float32), (3, 3), 0) * ok
+    return a[:, :, None]
+
+
+def main():
+    cel, take, fixed, outp = sys.argv[1:5]
+    check = sys.argv[sys.argv.index("--check") + 1] if "--check" in sys.argv else None
+    tmp = tempfile.mkdtemp()
+    m4a, clean_wav, events, (tt, f0) = fix_sound(take, tmp)
+    print("sound: taps kept at", [round(float(e), 3) for e in events], "s; hum followed in", int((f0 > 0).sum()),
+          "frames,", f"{f0[f0 > 0].min():.0f}-{f0.max():.0f} Hz")
+    mask = remove_watermark.find_mask(fixed, MARK_BOX, MARK_GROW)
+    print("the mark's mask:", int((mask > 0).sum()), "px")
+
+    # pass 1: the held crops of each cut (their median, so the twos' encoding noise averages out)
+    want = {}
+    for c0, c1, plate in PEG_CUTS:
+        want.setdefault(("peg", c0), list(range(plate - 6, plate + 7)))
+    for c0, c1 in MERLON_CUTS:
+        want[("merlon", c0)] = list(range(c0 + 2, c1 - 2, 3))
+    for c0, c1 in HORN_CUTS:
+        want[("horn", c0)] = list(range(c0 + 2, c1 - 2, 3))
+    boxes = {"peg": PEG_BOX, "merlon": MERLON_BOX, "horn": HORN_BOX}
+    got = {k: [] for k in want}
+    for i, f in enumerate(stream(cel)):
+        for k, idx in want.items():
+            if i in idx:
+                got[k].append(crop_of(f, boxes[k[0]]).copy())
+    held = {k: np.median(np.stack(v), 0).astype(np.uint8) for k, v in got.items()}
+    patches = []   # (first, end, box, held crop, patch, area, kind)
+    for c0, c1, plate in PEG_CUTS:
+        h = held[("peg", c0)]
+        p, area = peg_plate(h)
+        patches.append((c0, c1, PEG_BOX, h, p, area, "peg"))
+    for c0, c1 in MERLON_CUTS:
+        h = held[("merlon", c0)]
+        p, area = smudge_patch(h, crop_of(mask, MERLON_BOX), MERLON_LINES, MERLON_REGIONS)
+        patches.append((c0, c1, MERLON_BOX, h, p, area, "smudge"))
+    for c0, c1 in HORN_CUTS:
+        h = held[("horn", c0)]
+        p, area = smudge_patch(h, crop_of(mask, HORN_BOX), HORN_LINES, HORN_REGIONS)
+        patches.append((c0, c1, HORN_BOX, h, p, area, "smudge"))
+
+    # pass 2: lay them in and encode, with the cleaned sound
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+                            "-r", "24", "-i", "-", "-i", m4a, "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
+                            "-crf", "12", "-preset", "slow", "-threads", "3", *SWS, "-pix_fmt", "yuv420p",
+                            "-c:a", "copy", outp], stdin=subprocess.PIPE)
+    n = 0
+    shown = {500, 510, 534, 578, 586, 590, 30, 700, 520, 600}
+    for i, f in enumerate(stream(cel)):
+        g = f.copy()
+        for c0, c1, box, h, p, area, kind in patches:
+            if c0 <= i < c1:
+                x0, y0, x1, y1 = box
+                cr = g[y0:y1, x0:x1]
+                if kind == "peg":
+                    out = lay_in(cr, h, p, area)
+                else:
+                    a = key_alpha(cr, h, area)
+                    out = cr.astype(np.float32) * (1 - a) + p * a
+                g[y0:y1, x0:x1] = np.clip(np.round(out), 0, 255).astype(np.uint8)
+        if check and i in shown:
+            for c0, c1, box, *_ in patches:
+                if c0 <= i < c1:
+                    a_, b_ = crop_of(f, box), crop_of(g, box)
+                    for z in (2, 4):
+                        big = [cv2.resize(v, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC if z == 2 else
+                                          cv2.INTER_NEAREST) for v in (a_, b_)]
+                        cv2.imwrite(f"{check}/v2_{i:03d}_{box[0]}_{z}x.png", np.vstack(big))
+        enc.stdin.write(g.tobytes())
+        n += 1
+    enc.stdin.close()
+    enc.wait()
+    print("wrote", outp, n, "frames")
+
+
+if __name__ == "__main__":
+    main()

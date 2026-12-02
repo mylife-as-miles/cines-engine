@@ -40,6 +40,7 @@ Third round (2 December): the held clerk behind Stan's corner red-brown with dar
 Nothing else changed.
 
 Usage: fix_k04.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]
+       fix_k04.py --splice-clerk TAKE.mp4 OLD_CEL.mp4 NEW_CEL.mp4 OUT.mp4   (the third round's last step: splice_clerk)
 """
 import os
 import subprocess
@@ -378,7 +379,76 @@ def fix_audio(inp, tmp):
     return out
 
 
+def splice_clerk(take, old_cel, new_cel, outp):
+    """The third round on the delivered cel pass. Rebuilt end to end (this script, remove_watermark, cel_look --full
+    --no-grade), the cel pass redraws the whole wide from an input that differs by encode noise, and that flips some
+    ink lines (about 1,800 px a frame by more than 20 levels, on papers, Gary and the cabinets). So only the clerk's own
+    pixels are taken from the rebuilt pass (NEW_CEL): those recolour_wide_clerk changes on frame 0, grown 2 px (the ink
+    round them) and feathered 5 px, the same mask in every frame of the wide (0-80). They are laid into the delivered
+    pass (OLD_CEL) in YUV 4:2:0 as decoded (no colour conversion; the mask averaged 2x2 for the chroma), those 81 frames
+    encoded as cel_look encodes (x264 crf 14, preset slow, yuv420p), and frames 81-720 (from the IDR at the wide's cut)
+    and the sound copied packet for packet."""
+    cap = cv2.VideoCapture(take)
+    ok, f0 = cap.read()
+    h, w = f0.shape[:2]
+    figure = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(figure, [CLERK_FIGURE], 1)
+    touched = (np.abs(recolour_wide_clerk(f0, figure) - f0.astype(np.float32)).max(2) > 0).astype(np.uint8)
+    m = cv2.GaussianBlur(cv2.dilate(touched, np.ones((5, 5), np.uint8)).astype(np.float32), (5, 5), 0)
+    box = np.zeros((h, w), np.float32)
+    x0, y0, x1, y1 = WIDE_CLERK
+    box[y0:y1, x0:x1] = 1
+    m *= box
+    mc = cv2.resize(m, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+    n = WIDE[1]
+    fsize = w * h * 3 // 2
+
+    def yuv(path):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt",
+                              "yuv420p", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.uint8).reshape(n, fsize)
+
+    old, new = yuv(old_cel), yuv(new_cel)
+    tmp = tempfile.mkdtemp()
+    seg_a, seg_b, vid = (os.path.join(tmp, p) for p in ("a.mp4", "b.mp4", "v.mp4"))
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{w}x{h}",
+                            "-r", "24", "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt",
+                            "yuv420p", seg_a], stdin=subprocess.PIPE)
+    for i in range(n):
+        o, q = old[i].astype(np.float32), new[i].astype(np.float32)
+        planes = []
+        for sl, mm, shp in ((slice(0, w * h), m, (h, w)), (slice(w * h, w * h * 5 // 4), mc, (h // 2, w // 2)),
+                            (slice(w * h * 5 // 4, fsize), mc, (h // 2, w // 2))):
+            po, pq = o[sl].reshape(shp), q[sl].reshape(shp)
+            planes.append(np.round(po * (1 - mm) + pq * mm).astype(np.uint8).ravel())
+        enc.stdin.write(np.concatenate(planes).tobytes())
+    enc.stdin.close()
+    enc.wait()
+    t_cut = n / 24.0
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t_cut:.6f}", "-i", old_cel, "-map", "0:v", "-c", "copy",
+                    "-avoid_negative_ts", "make_zero", seg_b], check=True)
+    extradata = lambda p: subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_streams", "-show_data",
+                                          p], capture_output=True, text=True, check=True).stdout.split("extradata=")[1]
+    if extradata(seg_a).split("extradata_size")[0] != extradata(seg_b).split("extradata_size")[0]:  # same SPS/PPS
+        raise SystemExit("the new frames' SPS/PPS differ from the old pass's: not spliced")
+    lst = os.path.join(tmp, "list.txt")
+    with open(lst, "w") as fh:
+        fh.write(f"file '{seg_a}'\nfile '{seg_b}'\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-auto_convert", "0", "-i", lst, "-c",
+                    "copy", vid], check=True)  # no auto_convert: the old packets stay byte for byte, no SPS/PPS added
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", old_cel, "-map", "0:v", "-map", "1:a", "-c", "copy",
+                    outp], check=True)
+    for p in (seg_a, seg_b, vid, lst):
+        os.remove(p)
+    os.rmdir(tmp)
+    print("spliced the clerk into frames 0-%d:" % (n - 1), int((m > 0).sum()), "px in the mask")
+
+
 def main():
+    if "--splice-clerk" in sys.argv:
+        k = sys.argv.index("--splice-clerk")
+        splice_clerk(*sys.argv[k + 1:k + 5])
+        return
     inp, outp = sys.argv[1], sys.argv[2]
     pix = sys.argv[sys.argv.index("--pix-fmt") + 1] if "--pix-fmt" in sys.argv else "yuv420p"
     check = sys.argv[sys.argv.index("--check") + 1] if "--check" in sys.argv else None
