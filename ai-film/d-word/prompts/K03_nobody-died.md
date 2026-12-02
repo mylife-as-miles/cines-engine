@@ -234,3 +234,10 @@ The silly, stunned stillness of an office that has just been told there is no wo
   take's own sound (`tools/K03_splice.json`), then the cel pass: `out/takes/K03_cel.mp4`, 721 frames, twos checked,
   the take's own cuts within L −0.9 of the CapCut take (the wides redder only by the alarm's red wash). Whisper on the
   result: the five lines word for word.
+- **The Announcer over the PA (2 December):** the author: "Make the announcer voice seem like it's from a broadcast".
+  Free, on the two lines only (15.35–21.75 and 26.30–30.04 s; `tools/pa_voice.py`): a small horn speaker's band
+  (380 Hz–3.6 kHz, an upper-mid lift), a little speaker drive, the line again from speakers further down the floor
+  (echoes at 95, 190 and 310 ms, alternating sides) and the floor's reverb, whose tail carries on into the pause; level
+  matched, 60 ms crossfades. Measured on line 1: energy below 300 Hz 21% → 0%, inside the PA band 78% → 99%. Whisper
+  still hears every word. `out/takes/K03_cel.mp4` (the version before is `K03_cel_before-pa.mp4`); running cut
+  `out/cuts/D-WORD_intro_takes1-3_v3.mp4` (120.1 s, -16.1 LUFS, peak -1.3 dBFS).
