@@ -32,6 +32,9 @@ Order:
   fix_k09.py out/takes/K09_capcut_take1.mp4 out/takes/K09_fixed.mp4 --pix-fmt yuv444p
   remove_watermark.py out/takes/K09_fixed.mp4 out/takes/K09_clean.mp4 0.0 0.0 0.16 0.07 --grow 2 --pix-fmt yuv444p
   cel_look.py out/takes/K09_clean.mp4 out/takes/K09_cel.mp4 --full --no-grade
+The watermark's smudges mended (v2, the mark un-blended instead of filled, tools/clean_mark.py):
+  clean_mark.py out/takes/K09_fixed.mp4 out/takes/K09_clean_v2.mp4 --pix-fmt yuv444p
+  cel_look.py out/takes/K09_clean_v2.mp4 out/takes/K09_cel_v2.mp4 --full --no-grade
 
 Usage: fix_k09.py IN.mp4 OUT.mp4 [--pix-fmt yuv444p] [--check DIR]
 """

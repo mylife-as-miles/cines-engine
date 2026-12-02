@@ -296,3 +296,21 @@ The first quiet that isn't a joke: everyone has somewhere to be, the office is a
     knot, so the opening cut is not clean; (2) Karen's black phone floats at her ear for her whole cut, with her right
     hand at the button or her side and her left on the bag strap. Whisper small and base, per cut on the cel, hear
     Karen's line word for word, once, in her cut only (−0.09 and −0.04).
+  - **Watermark v2 (2 December, free):** the mark un-blended instead of filled, as `fix_k05.py clean` does take 5:
+    `tools/clean_mark.py` (fix_k05's unblend, tidy and key imported; fix_k05 unchanged) on `K09_fixed.mp4` →
+    `out/takes/K09_clean_v2.mp4` → `cel_look.py --full --no-grade` → `out/takes/K09_cel_v2.mp4`. The mark's amount
+    measured on the take (the letters' cores 0.40, a faint dark halo), each pixel only from the cuts flat there; every
+    cut's background under the mark is held, so it is un-blended once per cut and laid in where the frame matches.
+    Where Stan walks in under it (frames 9–18) his own drawing is un-blended: the brightness only (the take's encode
+    kept the mark out of the moving drawing's colour; un-blending it drew the letters in orange on his shirt), tidied
+    with a 9×9 median on flat paint. For the elevator cut's pink wall, where a faint pale, less red patch showed under
+    "Ai" at 4×, the held background also follows the frame's light (the cut opens up to 1.8 darker, and the cel pass
+    holds a cut's first drawing) and keeps the fill's colour on flat paint (the un-blended colour within 5 px of drawn
+    edges). Checked at 4× beside `K09_cel.mp4` and the CapCut take: Stan's collar points and tie knot drawn and inked
+    at frames 10, 12, 14 and 16 (the brown blot gone); the wall seam whole in cut 3; the ceiling light's left end in
+    cut 4 and its corner in cut 5; the vent box's lower-left edge in cut 6; no letters' ghost in any cut (cut 3's
+    letters' band within L −0.7, a −0.6, b +0.9 of the wall round it). Outside the mark and a 12 px ring the cel
+    pass's filters reach into, `K09_cel_v2.mp4` differs from `K09_cel.mp4` no more than `K09_clean.mp4` re-encoded
+    once and put through the cel pass again does (mean 0.56 against 0.65; over 8 levels on 0.30 % of pixels against
+    0.29 %). 721 frames, 30.04 s; the same twos (the same 185 drawings, all on even places in their cuts); colour
+    within 0.02 of `K09_cel.mp4` in every cut; the sound bit-identical to `K09_cel.mp4`'s (−27.7 LUFS, peak −7.5 dBFS).

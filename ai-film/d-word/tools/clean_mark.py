@@ -6,8 +6,9 @@ the light's corner in the break room and the vent box's lower-left edge in the e
 
 The mark is semi-transparent white with a faint dark halo: seen = picture x (1 - a) + white x a, and in the halo
 (a < 0) seen = picture x (1 + a). So the drawing under it can be recovered rather than filled over. fix_k05.py's own
-functions are imported and used as they are (stream, encoder, key, unblend, tidy); remove_watermark.py's find_mask
-gives the same mask as before. fix_k05.py itself is not changed.
+functions are imported and used as they are (stream, encoder, key, tidy); its unblend and mark_alpha are restated
+here with what take 9 needs added (the colour's amount given; the cuts flat at each pixel); remove_watermark.py's
+find_mask gives the same mask as before. fix_k05.py itself is not changed.
 
 1. The mask: remove_watermark.find_mask with take 1's settings (box 0 0 0.16 0.07 of the frame, grow 2), as in
    K09_clean.mp4 (3,166 px on K09_fixed.mp4).
@@ -54,7 +55,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import fix_k05           # noqa: E402  (take 5's clean pass: stream, encoder, key, unblend, tidy)
+import fix_k05           # noqa: E402  (take 5's clean pass: stream, encoder, key, tidy)
 import remove_watermark  # noqa: E402  (the mask)
 
 BOX, GROW = (0.0, 0.0, 0.16, 0.07), 2   # take 1's settings, as K09_clean.mp4 and fix_k05.py
