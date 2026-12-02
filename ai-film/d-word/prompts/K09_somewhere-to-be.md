@@ -314,3 +314,19 @@ The first quiet that isn't a joke: everyone has somewhere to be, the office is a
     once and put through the cel pass again does (mean 0.56 against 0.65; over 8 levels on 0.30 % of pixels against
     0.29 %). 721 frames, 30.04 s; the same twos (the same 185 drawings, all on even places in their cuts); colour
     within 0.02 of `K09_cel.mp4` in every cut; the sound bit-identical to `K09_cel.mp4`'s (−27.7 LUFS, peak −7.5 dBFS).
+  - **Watermark v2, second round (2 December, free):** a fresh check found the tidy's medians had broken thin drawn
+    lines too faint for its edge test: the break room's ceiling-light lip dotted (80–106 against the take's 119–167),
+    two gaps in the thin dark line along the top of the light in Karen's cut, and a small red spot (Cr 141 against
+    134–138) with a weaker upright where the empty corridor's beam meets the vent box. `clean_mark.py` now holds the
+    tidy to what the mark could have left: a pixel's brightness moves at most 0.25× the un-blending's own move there or
+    beside it, + 3, and not at all on a drawn line (30 off its 5×5 median, or 4 along a straight 21 px segment measured
+    only where the mark's amount is flat); its colour moves at most the colour un-blending's move nearby, + 1. Also
+    found and fixed: in frames 17–18 the fill carried Stan's dark shoulder into the mark and darkened the wall under
+    "Ai", which the cel pass then held to the end of the opening cut (about 6 darker for 7 s); the light-following
+    term now reads only fill that came from matching pixels. Rebuilt `K09_clean_v2.mp4` → `K09_cel_v2.mp4`. Checked at
+    3–8× beside `K09_cel.mp4` and the CapCut take: the lip whole through cut 5 (frames 424–496); the light's top line
+    whole, so the cel pass now inks it like the other long lines; the vent junction's red gone (Cr 137–139); Stan's
+    collar points and knot drawn at frames 10–16; the seam whole; no letters' ghost (letters against the paint round
+    them within 0.5 ΔE at frames 100–650; per-cut averages high-passed show no letters). Outside the mark box the
+    picture matches `K09_cel.mp4` to encode noise (mean 0.53; over 8 levels on 0.30 % of pixels); 721 frames, 30.04 s,
+    the same twos; colour within 0.01 of `K09_cel.mp4` in every cut; the sound bit-identical.

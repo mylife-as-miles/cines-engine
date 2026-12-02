@@ -30,7 +30,9 @@ find_mask gives the same mask as before. fix_k05.py itself is not changed.
    follows the frame's light: the elevator cut opens up to 1.8 darker round the mark than its median, and
    cel_look.py holds a cut's first drawing wherever the picture stays still, so a fixed median showed there as a
    lighter patch. The smooth difference between the frame's fill and the held background's (a 4 px blur, only where
-   the frame still matches) is added to the patch. (d) The tidy is held to what the mark could have left (keep_to_mark,
+   the frame still matches, and inside the mask only where the fill came from such pixels: added in the second round,
+   after Stan's dark shoulder, carried into the mask by the fill in frames 17-18, darkened the wall under "Ai" there
+   and the cel pass held it to the end of the cut) is added to the patch. (d) The tidy is held to what the mark could have left (keep_to_mark,
    added after the first verification, 2 December): its 5 x 5 median (and the 3 x 3 on drawn edges, which a 1 px
    diagonal does not survive) also wiped thin drawn lines too faint for the edge test to save, so the break room's
    ceiling light's lip read as a dotted line, the thin dark line along the top of the light in Karen's cut had two
@@ -88,6 +90,8 @@ TRUST_GRAD, TRUST_SHARE = 0.2, 0.2       # ... measured only on pixels where the
                                          # under 0.2 within 2 px: no ghost there), at least a fifth of the segment
 LINE_MIN, LINE_PEAK = 4.0, 0.6           # a line: 4 levels or more along the segment, the strongest across it (60 %)
 LINE_STRONG = 30.0                       # or a pixel 30 or more off its 5 x 5 median (no ghost reached 22)
+LINE_TOL = 4.0                           # a pixel along a line kept within 4 (or half the line's strength) of its
+                                         # median + the line's strength
 
 
 def crops_and_cuts(path, box):
@@ -221,9 +225,12 @@ def drawn_lines(u, a):
     light in Karen's cut gapped, the vent box's thin upright weakened). A pixel is on such a line if it sits LINE_STRONG
     or more off its 5 x 5 median (no letters' ghost comes near that), or if, along some straight segment through it,
     the pixels where the mark can leave no ghost (its amount flat there) sit LINE_MIN or more off their medians on the
-    same side as the pixel (and the pixel is the strongest across the line, so its neighbours are not thickened in)."""
+    same side as the pixel (and the pixel is the strongest across the line, so its neighbours are not thickened in).
+    Returns the two kinds (strong, along), the line's own strength along the segment, and the brightness's 5 x 5
+    median."""
     y = cv2.cvtColor(u, cv2.COLOR_BGR2YCrCb)[:, :, 0].astype(np.float32)
-    r = y - cv2.cvtColor(cv2.medianBlur(u, 5), cv2.COLOR_BGR2YCrCb)[:, :, 0].astype(np.float32)
+    med = cv2.cvtColor(cv2.medianBlur(u, 5), cv2.COLOR_BGR2YCrCb)[:, :, 0].astype(np.float32)
+    r = y - med
     ga = np.hypot(cv2.Sobel(a, cv2.CV_32F, 1, 0), cv2.Sobel(a, cv2.CV_32F, 0, 1))
     w = (cv2.dilate(ga, np.ones((5, 5), np.uint8)) < TRUST_GRAD).astype(np.float32)
     best = np.zeros_like(r)
@@ -234,25 +241,32 @@ def drawn_lines(u, a):
         best = np.where(np.abs(L) > np.abs(best), L, best)
     peak = np.abs(best) >= LINE_PEAK * cv2.dilate(np.abs(best), np.ones((3, 3), np.uint8))
     along = (np.abs(best) >= LINE_MIN) & (np.sign(best) == np.sign(r)) & (np.abs(r) >= LINE_MIN) & peak
-    return (np.abs(r) >= LINE_STRONG) | along
+    return np.abs(r) >= LINE_STRONG, along, best, med
 
 
 def keep_to_mark(plate, u, held, a):
     """The tidied held background, its every move from the un-blended picture u held to what the mark could have left
     there: the brightness to KEEP_Y of how far the un-blending moved the pixel or a neighbour (so 3 levels where the
     mark's amount is about 0, up to some 20 at the letters' edges, where their faint outline is), none on a drawn line
-    (drawn_lines); the colour to KEEP_C of the colour un-blending's move nearby (so the fill's colour cannot carry a
-    tint across a dark line where the mark was faint). Returns the plate and how many pixels sit on drawn lines."""
+    (drawn_lines: kept as un-blended, but a pixel found along a line held within LINE_TOL, or half the line's strength
+    if more, of its median plus that strength, so a letter's edge row that the un-blending left too dark where a faint
+    seam passes under it, the "p"'s foot in the break room, is not kept as a dark speck); the colour to KEEP_C of the
+    colour un-blending's move nearby (so the fill's colour cannot carry a tint across a dark line where the mark was
+    faint). Returns the plate and how many pixels sit on drawn lines."""
     P = cv2.cvtColor(plate, cv2.COLOR_BGR2YCrCb).astype(np.float32)
     U = cv2.cvtColor(u, cv2.COLOR_BGR2YCrCb).astype(np.float32)
     S = cv2.cvtColor(held, cv2.COLOR_BGR2YCrCb).astype(np.float32)
     k3 = np.ones((3, 3), np.uint8)
     ty = KEEP_Y[0] * cv2.dilate(np.abs(U[:, :, 0] - S[:, :, 0]), k3) + KEEP_Y[1]
-    line = drawn_lines(u, a)
+    strong, along, L, med = drawn_lines(u, a)
+    line = strong | along
     ty[line] = 0
     tc = KEEP_C[0] * cv2.dilate(np.abs(U[:, :, 1:] - S[:, :, 1:]).max(2), k3) + KEEP_C[1]
     T = np.stack([ty, tc, tc], 2)
     out = U + np.clip(P - U, -T, T)
+    tol = np.maximum(LINE_TOL, 0.5 * np.abs(L))
+    held_to = along & ~strong
+    out[:, :, 0][held_to] = np.clip(U[:, :, 0], med + L - tol, med + L + tol)[held_to]
     return cv2.cvtColor(np.clip(out + 0.5, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2BGR), int(line.sum())
 
 
@@ -325,7 +339,7 @@ def main():
         u = unblend(h, a, ac)
         p, on_lines = keep_to_mark(colour_tidy(fix_k05.tidy(u, a), hf), u, h, a)
         plates.append(p.astype(np.float32))
-        print(f"cut {c + 1}: held background tidied; {on_lines} px on drawn lines kept as un-blended")
+        print(f"cut {c + 1}: held background tidied; {on_lines} px on drawn lines kept from the tidy")
     held_fills = [hf.astype(np.float32) for hf in held_fills]
 
     checks_at = [int(v) for v in arg("--check-frames", "").split(",") if v] or \
@@ -344,9 +358,16 @@ def main():
         fill = g[y0:y1, x0:x1].astype(np.float32)
         # the held background follows the frame's light (cut 3 opens up to 1.8 darker than its median, and cel_look
         # holds a cut's first drawing wherever the picture stays still): the smooth difference between the frame's
-        # fill and the held background's, taken only where the frame still shows the held background
-        wsum = cv2.GaussianBlur(k[:, :, 0], (0, 0), DRIFT_SIGMA)
-        drift = cv2.GaussianBlur((fill - held_fills[c]) * k, (0, 0), DRIFT_SIGMA) / np.maximum(wsum, 1e-3)[:, :, None]
+        # fill and the held background's, taken only where the frame still shows the held background and, inside the
+        # mask, only where the frame's fill was filled from such pixels (the key, narrowed by the fill's 4 px reach,
+        # filled in the same way as the picture): Stan's dark shoulder beside the mask, carried into it by the fill,
+        # darkened the wall under "Ai" by up to 10 in frames 17-18, and cel_look held that for the rest of the opening
+        # cut (7 s, about 6 darker); now 1-3, as the cut's own light round it
+        kin = cv2.inpaint(cv2.erode(np.round(k[:, :, 0] * 255).astype(np.uint8), np.ones((9, 9), np.uint8)), m, 4,
+                          cv2.INPAINT_TELEA).astype(np.float32) / 255
+        wk = (k[:, :, 0] * np.where(m > 0, kin, 1.0))[:, :, None]
+        wsum = cv2.GaussianBlur(wk[:, :, 0], (0, 0), DRIFT_SIGMA)
+        drift = cv2.GaussianBlur((fill - held_fills[c]) * wk, (0, 0), DRIFT_SIGMA) / np.maximum(wsum, 1e-3)[:, :, None]
         patch = plates[c] + np.clip(drift, -MATCH_TOL, MATCH_TOL)
         if (k[region[:, :, 0] > 0] < 0.999).any():
             own = tidy(unblend_brightness(crop, a), a, MOVING_TIDY).astype(np.float32)
