@@ -275,3 +275,13 @@ The pure, absurd contentment of a man whose whole world fits on a table, and a b
     their layouts, so one patch each, kept off the hands and the angel as they pass); (c) the merlon tops in cuts 7 and
     9 and the horn's inner line in cuts 1 and 10 drawn through from their own lines. Needs a redraw (paid, not done):
     Stan's nails in cuts 7 and 8, and his startled performance in cut 8.
+  - **Second check (2 December):** the snatch does not read, and the cut list above is wrong about it. In cut 7
+    Gary's grey hand comes down onto Stan's at 21.6 s, and the two hands' fingers are drawn through each other
+    (frames 522–529). Then the grey hand lifts out first, and the angel leaves at the top right still pinched by Stan's
+    olive, dark-nailed thumb (frames 529–531, 22.04–22.13 s), under Gary's first "Don't.". Gary never takes it on
+    screen; the angel next appears in his hand in cut 9. Also missed: the wides (cuts 1 and 10) show two round tables:
+    `E03`'s own, with its napkin holder and shakers, stands behind Gary, and Gary's larger table is new, set in front
+    of the couch and coffee table. The rest holds: the fix is in `K07_cel.mp4` (frames 535–538 show the cut's own
+    layout), and the music is a C-major bed from 26.2 s. Whisper small on the cel output hears the seven lines in order
+    ("historically-actuar", so the word is still open), and its "I'm sorry" at 25.7–27.7 s is the bed's 131/262 Hz C,
+    not a voice.
