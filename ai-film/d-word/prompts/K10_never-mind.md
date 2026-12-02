@@ -292,3 +292,11 @@ Stan at his corner, hands on the keyboard, as if nothing happened; nobody has se
   - Needs a redraw, only reported: the months sliding past and the thumb stopping (the take never changes the month);
     the fraction-of-a-second smile, if the author wants it shorter than 2.4 s (the cut could also be trimmed, but that
     is a timing change for the author).
+  - Second check (2 December), missed above, `K10_cel.mp4` and `K10_cel_plain.mp4` alike: (1) the lock screen after
+    the swipe, frames 448–460 (from 446 in part), keeps the dismissed notification's top edge as a faint dark line
+    across the screen (y ≈ 274, x ≈ 415–865) and a short upright line under it (x ≈ 608, y 284–377): cel_look carrying
+    old lines over again, as in the calendars; seen at 1×; not in `K10_clean`. Free mend: a fresh drawing at 448 (a
+    drawing boundary) in `SCREEN_STARTS`. (2) The PERSONAL calendar's "Sat" reads "Set" in 203–205 (the same vowel
+    fault as Sen/Men; elsewhere a borderline "Sat"). (3) A second, smaller watermark smudge: the chair's dark edge in
+    the face close-up (x ≈ 50–60, y 25–40, a 3–4 px bump), dark on dark, shows at 4×. (4) Inbox 113–120: the row rules under and over
+    "HR" break into dashes (carry-over), 2× only. The rest checked and holds.

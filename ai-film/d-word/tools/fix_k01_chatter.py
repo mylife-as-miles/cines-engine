@@ -92,8 +92,9 @@ FLOOR_BED = ((10.95, 11.35),)   # the floor's bed in Ron and Chaz's cut, before 
 
 # t0-t1: the word as heard; fade_in / fade_out: the equal-power crossfades (s); src: where the laid-in bed starts
 # (it lines up with fade_in[0]); detick: dB over its own median at which an event in the laid-in bed is replaced;
-# match: ("bed", windows) = shaped and set to that bed; ("edges", before, after) = matched to the original in the
-# given lengths of time just before the edit and just after it, the gain running in a line in dB between them
+# match: ("bed", windows) = shaped and set to that bed; ("edges", before, after, inner) = the laid-in bed over each fade
+# and `inner` s inside it matched to the original over `before` s just before the edit and `after` s just after it,
+# the gain running in a line in dB between the two
 EDITS = [
     dict(name="ron_chaz_yeah", heard='"Yeah!"', t0=11.50, t1=11.80, mode="muffle", knee=380.0,
          fade_in=(11.39, 11.44), fade_out=(11.795, 11.835), src=25.68, detick=4.5, flatten=True,
@@ -102,8 +103,8 @@ EDITS = [
          knee=380.0, fade_in=(13.507, 13.547), fade_out=(15.526, 15.566), src=23.62, detick=4.5, flatten=True,
          match=("bed", FLOOR_BED)),
     dict(name="elevator_quiet", heard='"Quiet!" / "Why?" / "Bye!", "yeah"', t0=19.46, t1=20.30, mode="replace",
-         knee=250.0, fade_in=(19.34, 19.40), fade_out=(20.36, 20.42), src=4.35, detick=8.0, flatten=False,
-         match=("edges", 0.20, 0.15)),
+         knee=250.0, fade_in=(19.34, 19.40), fade_out=(20.36, 20.42), src=5.13, detick=8.0, flatten=False,
+         match=("edges", 0.30, 0.15, 0.15)),
 ]
 
 # every candidate looked at, for --wav-dir (name, t0, t1)
@@ -301,10 +302,10 @@ def lay_in(x, e, report):
                       f" dB, then {20 * np.log10(scale):+.2f} dB); RMS above the knee between the fades "
                       f"{20 * np.log10(rms(patch[core]) / rms(bed_hi)):+.2f} dB against the bed")
     else:
-        before, after = e["match"][1], e["match"][2]
+        before, after, inner = e["match"][1:]
         hi_full = above(x, knee)
         w_in_orig, w_out_orig = [(a0 - before, a0)], [(b1, b1 + after)]
-        w_in_new, w_out_new = [(a0, a1 + before)], [(b0 - after, b1)]
+        w_in_new, w_out_new = [(a0, a1 + inner)], [(b0 - inner, b1)]
         ref_in = band_medians(hi_full, 0.0, w_in_orig, edges)
         ref_out = band_medians(hi_full, 0.0, w_out_orig, edges)
         g_in = ref_in - band_medians(src_hi, e["src"] - PAD, windows_src(w_in_new), edges)
