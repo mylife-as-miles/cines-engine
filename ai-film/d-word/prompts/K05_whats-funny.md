@@ -198,3 +198,59 @@ A laugh that should have been easy, made impossible: the boss tried to join in a
 ## Take log
 
 - Package written 2 December 2026. Waiting for the author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K05_capcut_take1.mp4`, 1280×720, 24 fps, 30.04 s (721 frames).
+  - Dialogue: the eight lines word for word, in order, each once (Whisper small per cut, Whisper base as a check; the
+    times from the voicing and the mouths): Stan "What's funny?" 4.2–4.7 s · Chaz "Nothing. Just this idiot." 6.1–7.9 s,
+    after a closed-mouth giggle at 5.4 s · Chaz "Dude, you're scaring me." 16.3–17.4 s · Stan "What?" 17.8–18.1 s · Ron
+    "Are we getting fired?" 18.8–20.0 s · Stan "Why would you be getting fired?" 20.5–21.8 s, through the grin · Ron
+    "You're laughing." 22.4–23.2 s · Stan "Fuck you both." 25.5–26.1 s (not bleeped). Every mouth moves on its own line.
+    Their laughter 0–3.3 s; Ron's laugh from 9.6 s, then Stan's forced "HA. HA. HA." from about 12 s, rhythmic, running
+    on under the two stares and dying out at 15.8 s; a dead pause; their laughter again from 26.6 s. No music.
+    Two things Whisper adds that nobody says: (1) "Thank you very much" over the phone insert (8.0–9.6 s). The sound
+    there is the video's tinny cheering: a flat bed at −32 to −39 dBFS with no syllables, 2% of it voiced (Chaz's line
+    33%); no-speech probability 0.47 (small) and 0.56 (base) against 0.08 and 0.14 on "What's funny?"; the phrase scores
+    a mean log-probability of −1.9 against −0.2 for a real line. Whisper's usual invention on noise. (2) "Yeah!" at the
+    start of the last cut (26.6 s): a breathy burst with only a 60 ms flicker of voice (a spoken "yeah" is voiced for
+    about 0.3 s), as the two grins break open into the laugh (26.6–26.75 s). By every measure here it is the laugh's
+    first burst, but both Whisper sizes write it fairly confidently (−0.5), so one listen at 26.6 s settles it.
+  - Cuts: 0–3.3 the couch square-on, Chaz and Ron laughing at the phone, Ron's tail wagging; Stan's legs and hand come
+    in at the left at 1.6–1.8 s · 3.3–4.9 Stan from the waist up, flat, past the backs of Ron's and Chaz's heads ·
+    4.9–8.0 Chaz and Ron from the chest up, Chaz tilting the phone toward Stan (his hand and trousers at the left edge)
+    · 8.0–9.6 the phone's screen as `P05`, in its grey rugged case: the office chair, fists pumping, breaks the finish
+    ribbon past a man flat on the track · 9.6–14.4 the three-shot wide as `E03`: Stan looks at Ron, then at Chaz
+    (9.6–11.8 s), then the forced laugh in `C08`'s pose from 12.0 s, a hand on his chest and the other held out; the two
+    stop dead and stare up · 14.4–17.5 Chaz and Ron staring, Chaz spooked · 17.5–22.0 Stan from the waist up, grinning,
+    his hand still on his chest, Ron's head in profile in the foreground · 22.0–24.5 Chaz and Ron; after the line they
+    exchange a look (from 23.75 s) · 24.5–26.5 Stan alone, the grin dropping at 25.3 s to his flat look · 26.5–30.0 the
+    wide again: they burst out laughing and roll back, Chaz's feet kicking; Stan turns and walks out at the left, gone
+    by 29.2 s.
+  - On model, checked at full size and at 2–3× in every cut against `C01`, `C03` and `C02`: Stan (no glasses, horns dark
+    to the tips, short plain nails, four fingers and a thumb, no tail, no lanyard); Chaz (headphones round his neck in
+    every cut, the X-eyed dripping-smile hoodie, clear in the wides and partly behind his arm on the couch, the eye and
+    flame tattoos, piercings, no tail); Ron (a man's face with a grey goatee, ram horns, the navy polo, the brown fluffy
+    tail with its cream tip). Nobody drawn twice, nobody else in the room. The phone's screen is clean (`P05`'s own
+    video and controls): nothing to lay in. The break room is `E03`'s.
+  - Wrong: (1) **The phone changes between cuts 3 and 4.** On the couch (cuts 1, 3, 5, 10) Chaz holds Piper's phone
+    (`P05`'s rose-gold one with the gold horn logo, Piper's pink phone in `design/BIBLE.md`); the insert shows his own,
+    in its grey rugged case, as `P05`. Take 6 is built on Piper's pink phone. (2) **Writing on a wall sign:** a red sign
+    at the left edge of cuts 2, 7 and 9 glows with letters ("SAT", "AT"). It is not in `E03`, and the prompt allows
+    writing only on the phone. (3) Not a fault, a difference from the package: Stan forces the laugh with his eyes
+    squeezed shut (cuts 5, 7, 9), so `C08`'s eyes "not joining in" (open, sliding sideways) are not there; the sound
+    carries the forcing.
+  - Free fixes here: the watermark taken out (`remove_watermark.py --grow 2 --pix-fmt yuv444p`, a mask of 3,153 px):
+    gone at 3× in twelve frames across all ten cuts, with soft smudges where it crossed a drawn edge: the left end of
+    the front ceiling light in the wide (cuts 5 and 10, about x 100–145, y 20–45), a ceiling seam behind Stan (cut 9)
+    and the plant's leaves at the noticeboard (cut 1). Then the cel pass `--full --no-grade`: `out/takes/K05_cel.mp4`,
+    721 frames, 30.04 s. Twos checked: held frames repeat exactly (largest change 0.015), and no drawing is held for a
+    single frame except the last frames of cut 1 (Chaz's kick, frame 78) and cut 5 (frame 344), each at its cut; the
+    other odd-length cuts end on a hold. The chair's fists still pump in the insert. The original colours are kept:
+    every cut is within L −0.6, a −0.4, b +0.3 of the take (on average L −0.3, a −0.2, b +0.2). Whisper small on the
+    result hears the eight lines word for word. The sound is the take's, in sync (0 ms), −22.9 LUFS and a peak of −6.1
+    dBFS, as the take. Last frame `out/frames/K05_last_frame.png`.
+  - Proposed, free, not done: (a) the sign's letters filled with the sign's own red in cuts 2, 7 and 9 (the sign is
+    still within each cut, so one mask per cut; tried in scratch on one frame of each cut: the letters go, with a faint
+    trace where they touch the frame's edge, to be tidied); (b) the light's left end in the wide rebuilt from the
+    fixture's own lines (one patch for each of cuts 5 and 10, whose background is held) and the seam in cut 9 drawn
+    through; (c) for the phone, the rose-gold back recoloured to the case's dark grey in the couch cuts, the gold logo
+    and corners painted out: delicate, because Chaz's pale pink hands overlap it in nearly the same hue, and at full
+    frame it reads simply as a phone. The author's call.

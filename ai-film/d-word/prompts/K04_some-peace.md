@@ -193,3 +193,52 @@ The deflating little joke of eternity: the peace he waited thousands of years fo
 
 - Package written 2 December 2026. Karen's line (L16) approved by the author ("Use my line"). Waiting for the
   author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K04_capcut_take1.mp4`, 1280×720, 24 fps, 30.04 s (721 frames).
+  - Dialogue: the two lines word for word, each once (Whisper small): Karen 13.2–15.5 s, in her own cut, "Extended
+    break, everyone. Stay reachable."; Stan 17.6–20.25 s, "Finally. Some fucking peace." (not bleeped). Piper's
+    chatter (8.0–10.5 s) stays indistinct: Whisper makes different words of it each run. Over the laughter and the
+    silence Whisper adds its usual "thank you for watching"; nobody says it. Silence from 20.4 s; the take's own
+    clock ticks at 27.87, 28.89 and 29.99 s. No music.
+  - Cuts: 0–3.4 the floor (still to 0.95 s, then it erupts, papers flying) · 3.4–8.0 Chaz and Ron's handshake, to the
+    bear hug with Chaz's legs kicking · 8.0–10.5 Piper on her pink phone · 10.5–13.1 Gary hugging his olive model case ·
+    13.1–15.5 Karen at the top of the mezzanine stair, phone to her ear, pointing down · 15.5–20.7 Stan's corner, the
+    floor streaming away behind him, Stan leaning back, hands behind his head · 20.7–27.5 Stan head and shoulders, eyes
+    closed, one breath (22.3–23.7 s), his eyes opening to the clock · 27.5–30.0 the clock.
+  - On model: Chaz, Ron (handshake, bear hug), Piper, Gary (with his olive model case), Karen (on the mezzanine
+    stair), Stan.
+  - Wrong: (1) Stan cheers in the opening wide, arms up, kicking back; the prompt has him unmoved. (2) Stan's STAN /
+    MANAGER nameplate on Piper's desk. (3) A green-skinned clerk in a white shirt cheering behind Piper reads as Stan.
+    (4) The clock's second hand stands at about 33 s and drifts, not at 3 to 5 s. (5) A faint hiss bed under the
+    silence (about −51 dB).
+  - Free fixes here (`tools/fix_k04.py`, `out/takes/K04_fixed.mp4`): (1) Stan's typing drawing (frame 0) held over
+    everything he does, inside his zone only; the mean change in his corner from frame 0 is now 0.6, from 33.1.
+    (2) The nameplate taken out: the desk filled between its own colours on either side, and the hidden lower part of
+    the keyboard rebuilt along its slope from its visible keys. One clean patch serves the whole cut; brass pixels in the
+    plate's box went from 23,381 to 100. (3) The clerk's skin recoloured to the pale tone of the two clerks beside him,
+    his shading kept; green pixels in his box went from 2,864 to 65. (4) The red hand painted out and drawn again at 3 s,
+    stepping to 4 s at frame 669 and to 5 s at frame 693, on the take's own ticks (27.867 and 28.890 s; the third,
+    29.991 s, lands on the cut). Checked frame by frame on the cel pass: 3 s for 8 frames, 4 s for 24, 5 s for 28,
+    pointing at the 1 o'clock mark; the 6 and 7 o'clock marks are intact. (5) The bed from 20.4 s taken 20 dB lower: the
+    median of the 50 ms windows went from −51.8 to −71.5 dB. The ticks stay at full level, peaking at −18.7, −23.1 and
+    −23.0 dBFS as in the take. Then the watermark taken out (`remove_watermark.py --grow 2 --pix-fmt yuv444p`; clean at
+    3× in every cut, with a soft smudge where it crossed a ceiling light and the edge of a picture frame) and the cel
+    pass `--full --no-grade`: `out/takes/K04_cel.mp4`, 721 frames, 30.04 s. Twos checked: no drawing is held for a
+    single frame except the last frame of the 81-frame opening wide, at its cut. The original colours are kept: every cut
+    is within L −0.4, a −0.2, b +0.3 of the take, and Piper's cut is b −0.8 with the brass plate gone. Whisper on the
+    result hears both lines word for word. −24.0 LUFS, the same as the take. Last frame
+    `out/frames/K04_last_frame.png`, the hand on 5 s.
+  - Noted, not changed: a horned-skull trophy stands on Stan's desk in his corner (the Employee of Eternity trophy,
+    the set's own dressing per `design/BIBLE.md`), hidden behind his head until he leans back.
+  - Found in the check of `K04_cel.mp4` and not fixed yet; free fixes for (a) and (c) tested in scratch:
+    (a) **The opening wide:** behind Stan's corner (x 366–474, y 284–446) sits a clerk with brown hair, teal-tipped
+    horns and Stan's green skin in frame 0. From frame 26 the model turns him into a blonde clerk who cheers. Fix (1)
+    holds the green clerk's head below its zone's edge (y 335), while the blonde clerk's raised arms and a tuft of his
+    hair show above it in frames 26–80 (1.1–3.4 s): pumping arms with no body leading into them, on a still head.
+    Tested: hold the whole figure from frame 0 and recolour his skin to the pale clerk tone, which leaves one still,
+    seated clerk. (b) Papers falling onto the floor inside the hold zone (up to x 600, below y 540) vanish or are cut
+    along its straight edges; at frame 60 a paper at x 530–610 is cut down to a sliver at x 600. (c) **The clock:** a
+    faint grey tongue under the hub along the old hand's line, about 9 L darker than the face and 26–45 px from the
+    centre. The fill pulled the hub's dark ring along the old hand's band. Tested: mirror the face across the hub's
+    vertical there, which brings it back to the face's own L 73. (d) Stan's breath in the silence, 22.45–23.0 and
+    23.5–23.9 s, about −39 dB, unvoiced and in sync with his shoulders. It crosses the fix's −34 dB tick threshold, so it
+    was kept at full level. The prompt asks for complete silence, but the drawing breathes; this is the author's choice.
