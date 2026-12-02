@@ -62,3 +62,9 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
   writes "Chas"); the speaker match to the references rose (median 0.86 to 0.90); two independent checks (voice
   consistency; words, timing and joins) and their fixes. Nobody has listened. Before/after of 13 lines:
   `out/cuts/D-WORD_voices_before_after.mp4` (each line from v2, then from v3).
+
+- **Final v4, the old voices (2 December), the current film:** `out/cuts/D-WORD_final_v4_old-voices.mp4`, 524.4 s,
+  -15.3 LUFS, peak -1.3 dBFS. The author on v3: "This new voices are bad... Pls I prefer the old". Every take keeps its
+  own CapCut voices (the sound at each line matches final v2 exactly); the picture fixes stay (K01_cel_v2, K04_cel_v3,
+  K06_cel_v3, K07_cel_v2 with its music-bed fix, K08_cel_v2, K09_cel_v3, K12_cel); the v2 mix. The re-voiced lines
+  are kept in `audio/voices/new/` but not used.
