@@ -26,3 +26,6 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
   1920x1080 at 24 fps, 90.08 s, -16.2 LUFS, peak -1.3 dBFS (`tools/merge_parts.py`).
 - **Take 3 package written:** `prompts/K03_nobody-died.md` (L11–L15, ten cuts, 30 s). Waiting for the author's CapCut
   take.
+- **Take 3 is made** (the author's CapCut take; the counter redrawn in code; both floor wides redrawn from edited first
+  frames on MAGI-2, 31.5 credits; balance 858.84). **Running cut, 2 December:**
+  `out/cuts/D-WORD_intro_takes1-3_v2.mp4`: intro, takes 1–3, 1920x1080 at 24 fps, 120.1 s, -16.2 LUFS, peak -1.3 dBFS.

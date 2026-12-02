@@ -1,0 +1,4 @@
+{"base": "out/takes/K03_clean.mp4", "fps": 24, "segments": [
+  {"from": "out/takes/K03_magi_wide1.mp4", "at": 0, "src": 0, "frames": 79, "src_fps": 25, "sound": "base"},
+  {"from": "out/takes/K03_magi_wide2.mp4", "at": 357, "src": 0, "frames": 166, "src_fps": 25, "sound": "base"}
+]}

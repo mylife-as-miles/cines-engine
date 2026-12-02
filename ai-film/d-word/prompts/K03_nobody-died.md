@@ -219,3 +219,18 @@ The silly, stunned stillness of an office that has just been told there is no wo
     ceiling lines); the cel pass `--full --no-grade`, original colours (L −0.9, a −0.1, b +0.2 against the take), twos
     checked. `out/takes/K03_cel.mp4`; last frame `out/frames/K03_last_frame.png`.
   - Not fixed: the double Karen and the mixed figure at Stan's corner; the author's choice asked.
+- **The wides redrawn (2 December):** the author: "Redraw both wides: 31.5". For each wide one frame fixed by an image
+  edit (GPT Image 2.6, high, 2k; 2 credits each): frame 0 of the alarm wide (Stan without glasses, horns dark to the
+  tips, the tail gone) and frame 357 of the announcement wide (the same, and the Karen beside Piper removed; the Karen on
+  her phone in the aisle kept). Checked against the originals: everything else in place; colour matched back to the
+  take (L −1.1 and −0.7 after). Saved as `out/frames/K03_wide1_first.png` and `K03_wide2_first.png`. Then MAGI-2 in
+  first-frame mode from each: the alarm 4 s (10 credits, job `b69b38e5-5877-443a-a1b7-8865426358e1`), the announcement
+  7 s (17.5 credits, job `2502da14-a983-4c3a-afba-39feeccc7aa6`). Balance before 890.34.
+  **Result:** both edits and both runs held; 31.5 credits charged in all (balance 890.34 → 858.84). The alarm wide
+  (`out/takes/K03_magi_wide1.mp4`): Stan on model the whole way (no glasses, no tail, dark horns), the red pulse a flat
+  wash over the floor, heads popping up down the rows. The announcement wide (`out/takes/K03_magi_wide2.mp4`): one
+  Karen (she lowers her phone), Chaz's jaw hanging, Ron's tail drooping, Piper looking up, Stan typing with his eyes
+  on his screen and on model throughout (checked at five moments). Laid into the take at 0–78 and 357–522 under the
+  take's own sound (`tools/K03_splice.json`), then the cel pass: `out/takes/K03_cel.mp4`, 721 frames, twos checked,
+  the take's own cuts within L −0.9 of the CapCut take (the wides redder only by the alarm's red wash). Whisper on the
+  result: the five lines word for word.
