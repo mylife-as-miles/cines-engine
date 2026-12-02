@@ -254,3 +254,32 @@ A laugh that should have been easy, made impossible: the boss tried to join in a
     through; (c) for the phone, the rose-gold back recoloured to the case's dark grey in the couch cuts, the gold logo
     and corners painted out: delicate, because Chaz's pale pink hands overlap it in nearly the same hue, and at full
     frame it reads simply as a phone. The author's call.
+  - **Second round of free fixes (2 December):** `tools/fix_k05.py` (documented at its top), two passes and then the
+    cel pass. `take` on the CapCut take gives `out/takes/K05_fixed.mp4` (the sign fixed, the watermark still on).
+    `clean` gives `out/takes/K05_clean_v2.mp4`: it takes the watermark out with `remove_watermark.py`'s own mask and fill
+    (imported; box 0 0 0.16 0.07, grow 2, 3,159 px on this file), then patches the smudges on the watermark-free frames
+    in the same pass. `cel_look.py --full --no-grade` then gives `out/takes/K05_cel_v2.mp4`. All in-between files are
+    yuv444p. (a) The sign's letters are filled with the sign's own red: one mask per cut, made on the cut's median frame
+    and widened over the letters' glow (1,772, 1,181 and 1,509 px). The fill is smooth and uses the frame's edge as a
+    mirror. The result is a plain red sign in cuts 2, 7 and 9, with no trace at the frame's edge at 3×. (b) The smudges:
+    there are four places with a held background (cut 1 until Stan walks in at frame 39, and cuts 5, 9 and 10). In each,
+    the picture under the mark is recovered from the cut's median frame by dividing the mark out. Its strength is
+    measured per pixel from the take, including its faint dark halo, with colour at 4:2:0 resolution. A median then
+    takes out the leftover letter edges (5×5 on flat paint, 3×3 on drawn edges), and the result is laid in only where the
+    frame still matches the held background, so Stan's horns and body keep the plain fill. At 3–4× beside the take and
+    `K05_cel.mp4`: the light's left end is whole again (its end face, corner, lip line and the panel's end); the tile
+    seams under "CapCut" run through in the wide; the seam behind Stan in cut 9 is drawn through; the leaves have their
+    outlines back and the noticeboard post is straight. No letters read at 1×, and the corner and the sign hold dead
+    still within each cut. Not patched: two small smears where the mark crosses Stan's shirt fold and arm outline while
+    he stands in the corner (cut 1, frames 39–78). He is a moving figure, so there is no held background to take from,
+    and at 1× they read as a crease. (c) The phone was tried and left unchanged. Its back, Chaz's fingers and Ron's hand
+    are the same paint (Lab: back L 152–173, a 144–154, b 138–157; Chaz's fingers L 164–190, a 146–152, b 137–142; Ron's
+    hand L 147–197, a 145–161, b 154–167). A key on the back's colour greys Chaz's fingers in every couch cut tried
+    (frames 20, 130, 175 and 260) and Ron's hand and forearm in cuts 1 and 3. In cut 1 the outline between the phone and
+    Ron's hand is open, so a region grown from inside the phone runs up his arm. Only a matte drawn on every drawing
+    would separate them. Checked: 721 frames, 30.04 s. The twos are as before: every second frame repeats its drawing
+    (largest mean change 0.0001), and the only single-frame drawings are frames 78 and 344, each the last frame of its
+    cut. Colours are as before: outside the fixed corners each cut is within L −0.6 to −0.1, a −0.4 to 0 and b 0 to +0.3
+    of the take, and within 0.02 of `K05_cel.mp4`. The sound is `K05_cel.mp4`'s, sample for sample (−22.9 LUFS, peak
+    −6.2 dBFS). Whisper small per cut hears the eight lines word for word, plus the two known extras (the insert's
+    cheering, here "MUSIC", and the "Yeah!" laugh burst at 26.6 s).

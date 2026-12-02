@@ -7,7 +7,8 @@ Order (two passes of this tool, then the cel pass):
   cel_look.py out/takes/K05_clean_v2.mp4 out/takes/K05_cel_v2.mp4 --full --no-grade
 `take` fixes the picture itself; K05_fixed.mp4 still carries the watermark, as K04_fixed.mp4 does. `clean` takes the
 watermark out exactly as remove_watermark.py does (its own find_mask and fill, imported, with take 1's settings: box
-0 0 0.16 0.07, grow 2, a mask of 3,153 px) and then, in the same pass, patches the places where that fill smudged a
+0 0 0.16 0.07, grow 2; a mask of 3,153 px on the CapCut take, 3,159 on K05_fixed.mp4) and then, in the same pass,
+patches the places where that fill smudged a
 drawn edge. So the patches sit on the watermark-free frames, and nothing fills over them afterwards.
 
 (a) The wall sign (take pass). A red sign at the left edge of cuts 2, 7 and 9 glows with letters ("SAT", "AT"). E03 has
