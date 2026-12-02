@@ -103,7 +103,7 @@ AWARD_REF = 478
 AWARD_PLAQUE = ([(517.5, 281), (566, 271), (605, 410), (557.5, 422.5)], "rot180")
 AWARD_HORN = [(604, 383), (592, 382), (565, 405), (540, 445), (585, 445), (610, 400)]  # a horn tip over its lower end
 AWARD_BOX = (500, 255, 625, 440)
-AWARD_MATCH = 14
+AWARD_MATCH = 16
 CHECK = (0, 60, 96, 300, 303, 306, 320, 347, 426, 430, 432, 436, 440, 446, 460, 476, 477, 486, 490, 500, 570, 574,
          580, 588, 592, 596)
 
@@ -371,7 +371,9 @@ def carry(g, ref, fixed, zone, H, thr, blur=0.0, replace=False):
     if replace:
         k = np.ones((7, 7), np.uint8)                           # a max filter takes the letters out of the comparison
         vis = (np.abs(cv2.dilate(gf, k) - cv2.dilate(wref * gain, k)).mean(2) < thr) & wz
-        vis = cv2.morphologyEx(vis.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        vis = cv2.morphologyEx(vis.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(vis)  # stray matches on a horn or a hand are small: dropped
+        vis = np.isin(lab, [k for k in range(1, n) if st[k, cv2.CC_STAT_AREA] >= 150]).astype(np.uint8)
         vis = cv2.erode(vis, np.ones((3, 3), np.uint8)) > 0
         frac = vis.sum() / max(wz.sum(), 1)
         if frac < 0.05:
@@ -499,7 +501,7 @@ def main():
             log["drawer"].append((i, n, [round(v, 2) for v in fr]))
         if AWARD[0] <= i < AWARD[1]:
             s = best_blur(f, aref, AWARD_BOX) if i >= 584 else 0.0
-            frac = carry(g, aref, afixed, azone, None, AWARD_MATCH, blur=s)
+            frac = carry(g, aref, afixed, azone, None, AWARD_MATCH, blur=s, replace=True)
             log["award"].append((i, s, round(frac, 2)))
         if check and i in CHECK:
             cv2.imwrite(f"{check}/fix_{i:03d}.jpg", np.hstack([f, g]), [cv2.IMWRITE_JPEG_QUALITY, 92])

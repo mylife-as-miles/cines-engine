@@ -32,41 +32,59 @@ pixels are laid on every frame that holds that drawing, so no held frame changes
    cel's own ink (the median of the line's darkest pixels in that drawing) with exact anti-aliased coverage, as thick
    as the plain part beside it (4.4 px on the open mouths, with the 1.5 px soft dark edge the plain part has towards
    the inside; 3.1-3.8 px measured on the closed ones), and feathered into the drawing over 2 px at both ends.
-3. Stan's look (cut 7, "No.", drawings 475-509, frames 475-510). His pupils sit converged (the frame-left eye's iris
-   at 0.53-0.63 of the eye's width, the frame-right eye's at 0.28-0.37) all through the cut, so square-on to camera he
-   looks out at the viewer. Piper is off to the frame's left (cuts 6 and 8: she stands at the left looking right, at
-   him). Both irises are moved to the frame-left side of the eyes, at about 0.2 of each eye's width (0.17-0.23; the
-   frame-left eye's into its outer corner, the frame-right eye's to its inner side), a side look at her. The offsets
-   are the same in every drawing, 19 px left for the frame-left eye and 6 px for the frame-right eye, so nothing
-   jitters; the camera's push (the face moves 60 px right and 45 px up over drawings 475-489) is followed by finding
-   the eyes in each drawing. From drawing 475: it is the drawing on screen at frame 476, where the check placed the
-   start.
+3. Stan's look (cut 7, "No.", all its drawings 459-509, frames 459-510). His pupils sit converged (the frame-left eye's
+   iris at 0.52-0.62 of the eye's width, the frame-right eye's at 0.25-0.37) all through the cut, from his step into the
+   centre to the end of "No.", so square-on to camera he looks out at the viewer. Piper is off to the frame's left
+   (cuts 6 and 8: she stands at the left looking right, at him). Both irises are moved to the frame-left side of the
+   eyes, a side look at her: the frame-left eye's into its outer corner (0.18-0.27 of the eye's width), the frame-right
+   eye's to its inner side (0.15-0.26). The offsets are the same in every drawing, 19 px left for the frame-left eye
+   and 6 px for the frame-right eye, so nothing jitters (the iris keeps the drawing's own small drift); his step in and
+   the camera's push (the eyes move 131 px right and 104 px up over the cut) are followed by finding the eyes in each
+   drawing.
    How, per eye: the eye white is found (L above 185, its cream colour), the lid's lower edge is fitted (quadratic,
    subpixel) on the columns the iris does not cut, and the iris is the run of columns where the white starts lower
    (the iris under the lid) widened to every column still darker than the white under the lid. The eye without the
-   iris is rebuilt column by column from the two columns 3 px either side of it, aligned on the lid's edge (so the
-   lid keeps its own thickness and edge, and the white its own shade). The iris is lifted as a layer (its opacity
-   from how much darker than that rebuilt eye each pixel is: the pupil, the red ring and the dark top where it meets
-   the lid) and laid down again at the new place, moved down or up with the lid's slope, kept inside the eye (under
-   the lid, above the white's lower edge). Same size, colour, ring and dark centre as drawn, as the take draws it: no
-   highlight shows in these drawings.
+   iris is rebuilt column by column from the two columns IRIS_MARGIN (4) px either side of it, past the iris's soft
+   edge, aligned on the lid's lower edge as measured in those two columns (subpixel) and carried straight between
+   them; rebuilt from 3 px inside the lid's ink downward, so the lid's top edge stays as drawn, and the source columns
+   read above the eye's lower outline. The iris is what the drawing has over that rebuilt eye (the pupil, the red
+   ring, its soft edge and the dark top where it meets the lid), with its opacity 1 in its body (more than 50 L darker
+   than the white) and unmixed at its edge against the iris colour beside it. It is laid down at the new place in the
+   lid's coordinates: each column moved down or up by the difference of the lid's edge (measured on the rebuilt eye,
+   every column, smoothed) between the new and the old place, subpixel (cubic), so its top stays under the lid with no
+   gap and no step; and at full opacity, nothing of the old white mixed in: out = the iris as drawn + (1 - opacity) x
+   (the white here - the white there). It is clipped at the eye's lower outline. Same size, colour, ring and dark
+   centre as drawn, as the take draws it: no highlight shows in these drawings.
 
 Checked (2 December) on the encoded K06_cel_v2.mp4 against K06_cel.mp4, at 2x and 4x side by side for every fixed
-drawing: no dash is left on the cork and Stan, the papers, the pins and the frame are as drawn (drawings 58-100: 42 to
-461 dash pixels found a drawing, 112 to 1,239 pixels changed, all inside x 999-1233, y 177-203); the teeth read as one
-plain even row in all six drawings, the line meeting the mouth's corner (227 to 382 pixels a drawing, inside x 946-971,
-y 429-458); the irises keep their size, ring and dark centre and sit at the same place in each eye from drawing to
-drawing, with no trace at their old place (926 to 1,044 pixels a drawing, inside x 658-821, y 201-268). Outside those
-places the output differs from K06_cel.mp4 exactly as much as a plain re-encode of K06_cel.mp4 through the same
-pipeline does (max 29, 99.9th percentile at most 12, mean 1.553 in both); against that re-encode it differs by a mean
-of 0.033 (x264's rate control and motion search spreading the changed blocks a little, also into frames before them).
-Held frames change from their drawing as little as in K06_cel.mp4 (mean 0.006 / 0.016 / 0.007 in the three places,
-against 0.004 / 0.017 / 0.007). 721 frames at 24 fps; the sound stream is K06_cel.mp4's, copied (identical packets).
+drawing (the eyes also at 5x and 6x): no dash is left on the cork and Stan, the papers, the pins and the frame are as
+drawn (drawings 58-100: 42 to 461 dash pixels found a drawing, 112 to 1,239 pixels changed, all inside x 999-1233,
+y 177-203); the teeth read as one plain even row in all six drawings, the line meeting the mouth's corner (227 to 382
+pixels a drawing, inside x 946-971, y 429-458); both irises look frame-left in every drawing of cut 7, keep their size,
+ring and dark centre and sit at the same place in each eye from drawing to drawing, with no trace at their old place
+(1,029 to 1,192 pixels a drawing, inside x 585-822, y 203-332). The moved irises against the cel's, in 8-bit Lab: the
+red ring's mean L within 5 (decoded 112-126 against 110-123; a plain re-encode of K06_cel.mp4 alone moves it by up to
+4) and its a within 0.5 before the encode, -2.2 to +0.3 decoded (the re-encode alone: -0.6 to +0.8); as many ring
+pixels (44-79 against 45-78); the dark centre L 15-29 (16-30 in the cel). At the old place the lid's edge is within
+0.3 px of the line through the white either side (frame 491: 211.8-211.9 to the right of the moved iris, against
+211.7-211.8 plain).
+Before the encode, no pixel outside those three places changes in any of the 721 frames, and every held frame gets its
+drawing's patch exactly. Encoded, the output differs from K06_cel.mp4 outside them exactly as much as a plain re-encode
+of K06_cel.mp4 through the same pipeline does (max 29, 99.9th percentile at most 12, mean 1.553 in both); against that
+re-encode it differs by a mean of 0.049 (x264's rate control and motion search spreading the changed blocks a little,
+also into frames before them). Held frames change from their drawing as little as in K06_cel.mp4 (mean 0.006 / 0.016
+/ 0.009 in the three places, against 0.004 / 0.017 / 0.008). 721 frames at 24 fps; the sound stream is K06_cel.mp4's,
+copied (identical packets).
+
+Third round (2 December, after the check of the first K06_cel_v2.mp4): the look now covers the whole cut (drawings
+459-473 still looked at the viewer); the moved iris is laid at full opacity (it had been laid at part opacity over the
+rebuilt white with that white already in it, so its ring came out paler: L up 8-15, a down 2-3); it is placed in the
+lid's coordinates from the lid's measured edge (a whole-pixel move from a poor lid fit had left a dark tail along the
+lid at the old place in the frame-right eye, drawings 481-509); and the eye is rebuilt 4 px either side of the iris,
+from inside the lid's ink down, so the iris's soft edge goes with it. Fixes 1 and 2 are unchanged.
 
 Not fixed here: Piper's freckles (cuts 2, 3, 6 and 8: a redraw of her face in four layouts), the soft-focus foregrounds
-of cuts 4 and 6, and the phone's voice at 1.0-4.2 s (see the take log in prompts/K06_classic.md). Stan's pupils are as
-converged in drawings 459-473 too (the cut's first 0.7 s, while he steps into the centre); they are left as the check
-asked, so his eyes go to her as the push-in starts.
+of cuts 4 and 6, and the phone's voice at 1.0-4.2 s (see the take log in prompts/K06_classic.md).
 
 Order:
   remove_watermark.py out/takes/K06_capcut_take1.mp4 out/takes/K06_clean.mp4 ... --grow 2 --pix-fmt yuv444p

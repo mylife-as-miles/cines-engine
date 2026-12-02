@@ -329,14 +329,23 @@ A quick, dry laugh at a boss who tried to buy into somebody else's fun with one 
     held to 298): the zigzag in his upper teeth's bottom line (x 948-969, 4.4-5.5 px off the line) is repainted as a
     plain even row, the line's top edge carried straight from its plain part to the mouth's corner and drawn again in
     the drawing's own ink at the plain part's thickness, cream above, and below it the mouth's inside (open mouths
-    283, 285, 291) or the lower teeth (287, 289, 293). (3) **Stan's look** (cut 7, drawings 475-509, frames 475-510,
-    "No." included): both irises moved to the frame-left side of the eyes, toward Piper (off left in cuts 6 and 8):
-    19 px for the frame-left eye (into its outer corner) and 6 px for the frame-right eye, the same in every drawing,
-    from about 0.58 and 0.31 of each eye's width to about 0.2 in both; the eye whites rebuilt where they were, each
-    iris (size, red ring, dark centre as drawn) laid again under the lid. Checked at 2x and 4x beside `K06_cel.mp4`:
-    no dash left, the teeth one plain row, the irises clean and steady with no trace at their old place. Outside the
-    fixed places the file differs from `K06_cel.mp4` exactly as much as a plain re-encode of it (max 29, mean 1.553 in
-    both). Not fixed: Piper's freckles (a redraw in four layouts), the soft-focus foregrounds, the call's half-clear
-    sentence. His pupils are just as converged in drawings 459-473 (the cut's first 0.7 s, as he steps into the
-    centre); left as the check asked, so his eyes go to her as the push-in starts. Extending the fix to the whole cut
-    is free if the author wants it.
+    283, 285, 291) or the lower teeth (287, 289, 293). (3) **Stan's look** (all of cut 7, drawings 459-509, frames
+    459-510, his step in and "No."): both irises moved to the frame-left side of the eyes, toward Piper (off left in
+    cuts 6 and 8): 19 px for the frame-left eye (into its outer corner) and 6 px for the frame-right eye, the same in
+    every drawing, from 0.52-0.62 and 0.25-0.37 of each eye's width to 0.18-0.27 and 0.15-0.26. Each eye is rebuilt
+    without its iris from the columns 4 px either side, aligned on the lid's measured edge and from inside the lid's
+    ink down (the lid's top edge stays as drawn); the iris (size, red ring, dark centre, soft edge as drawn) is laid
+    again at full opacity in the lid's coordinates, each column moved with the lid's edge, subpixel, so its top stays
+    under the lid. Second round, after a check of the first `K06_cel_v2.mp4`: drawings 459-473 looked at the viewer
+    (now moved too); the moved iris was laid at part opacity over the white with that white already in it, so its
+    ring came out paler (L up 8-15, a down 2-3), now at full opacity; a whole-pixel move from a poor lid fit left a
+    dark tail along the lid at the old place in the frame-right eye (drawings 481-509), now gone. Checked on the
+    decoded file at 2x and 4x beside `K06_cel.mp4` (the eyes also at 5x and 6x): no dash left, the teeth one plain row,
+    both irises look frame-left in every drawing of cut 7 with no trace at their old place (1,029-1,192 pixels a
+    drawing, inside x 585-822, y 203-332). The moved ring's mean L is within 5 of the cel's (a plain re-encode alone
+    moves it by up to 4), its a within 0.5 before the encode and -2.2 to +0.3 decoded; as many ring pixels (44-79
+    against 45-78); the dark centre L 15-29 (16-30 in the cel); the lid's edge at the old place within 0.3 px of the
+    line through the white either side. Before the encode no pixel outside the three places changes in any frame;
+    encoded, the file differs from `K06_cel.mp4` outside them exactly as much as a plain re-encode of it (max 29, mean
+    1.553 in both). Not fixed: Piper's freckles (a redraw in four layouts), the soft-focus foregrounds, the call's
+    half-clear sentence.
