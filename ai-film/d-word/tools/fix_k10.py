@@ -34,8 +34,8 @@ all inside the screens; nothing else in the picture is touched, and the sound is
    "Sen" gets the work calendar's own "u" (frame 160, which has "Sun"). "Men" gets an "o" made from the take's own
    glyphs: the left half of the bowl of the "d" in "Wed" (frame 215), mirrored about the counter's centre, which gives
    an "o" of the same weight, height and softness, 14 px wide where the "e" was 12. Both laid in as alpha in each
-   frame's own text and paper colours, found per frame by matching the word (so the slide-ins are caught where the word
-   is whole and sharp).
+   frame's own text and paper colours, found per frame by matching the word along the row (so the calendars sliding in
+   are caught wherever the word is whole and sharp; a word that already reads "Sun" is left alone).
 4. The Chaz screen (frames 566-626, a held still): "Never mind" with its caret is typed twice, once at the top of the
    conversation and once in the field. The sheet has the conversation empty and the words only in the field, so the
    top one is taken out: the conversation filled smoothly from its own edges (it is plain cream).
@@ -268,7 +268,7 @@ def peaks(g, tpl, box, pad_x, pad_y, thr=MATCH_MIN):
     return out
 
 
-def fix_word(g, tpl, box, new_a, e_cols, pad_x=60, right_tpl=None):
+def fix_word(g, tpl, box, new_a, e_cols, pad_x=440, right_tpl=None):
     """Replace the e's columns of a word by new_a (alpha in the word's own colours), wherever the word is. With
     right_tpl (the word as it should read), a place that matches it better is left alone."""
     x0, y0, x1, y1 = box

@@ -34,5 +34,6 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
 - **Take 5 is made** (`prompts/K05_whats-funny.md`; the author's CapCut take, free fixes only, no credits: the CapCut
   mark painted out, then the cel pass): `out/takes/K05_cel.mp4`, 30.04 s.
 - **Take 6 package written:** `prompts/K06_classic.md` (L27–L31, all the author's; 30 s).
-- **Running cut, 2 December:** `out/cuts/D-WORD_intro_takes1-5_v4.mp4`: intro, takes 1–5, straight cuts, 1920x1080 at
-  24 fps, 180.2 s (4325 frames), -16.2 LUFS, peak -1.3 dBFS (each part -16.4 to -16.0 LUFS).
+- **Running cut, 2 December:** `out/cuts/D-WORD_intro_takes1-6_v5.mp4`: intro, takes 1–6 (takes 4 and 5 with their
+  second round of free fixes; the first-round files kept as `K04_cel_v1.mp4` and `K05_cel_v1.mp4`), straight cuts,
+  1920x1080 at 24 fps, 210.25 s (5046 frames), -16.1 LUFS, peak -1.3 dBFS (each part -16.4 to -16.0 LUFS).

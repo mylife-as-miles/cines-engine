@@ -14,11 +14,19 @@
    200 and 600), so Stan, who walks in through the same box in frames 10-60, is not touched. Nothing else in the box
    is that green: the lava lamp, the mug, the terminals and Chaz and Ron (who pass there from frame 150) are all
    outside the range, and the fix stops at frame 111 anyway.
-   Green pixels (hue 21-45) in the box: 1,800-5,700 a frame before, 55-205 after (the vests' dark olive and edge pixels).
+   Green pixels (hue 21-45) in the box, frames 0-110: 3,747 a frame on average before (144-5,943; the low end the
+   last frames, with one clerk half out at the left edge), 128 after (2-306: the vests' dark olive and edge pixels).
+   Left as they are: the clerks' dark green vests (clothes, not skin); their small horns and, on the clerk beside the
+   lamp in frames 78-90, the lamp-lit edge of his face stay a pale khaki (hue 16-20, under the range, kept so as never
+   to touch Stan's olive). Of the 310,124 changed pixels in frames 0-110, at most 14 a frame are Stan-coloured (hue
+   12-20, saturation 90+, value 120+): the clerks' own edges. Checked at 2-4x beside the take at frames 0, 6, 24, 36,
+   48, 84, 96 and 106, here and again in K09_cel.mp4.
+
+Sound is copied as it is.
 
 Not touched here (reported in prompts/K09_somewhere-to-be.md): the real skull on Stan's desk (kept for continuity with
 takes 1 and 2, as the author's corner frame shows it), Ron's tail still caught in the doors at the end of the elevator
-cut, Piper's phone at her ear (its dark screen side toward us), Karen's elevator business.
+cut, Piper's phone at her ear (its dark screen side toward us), Karen's elevator business, the watermark's smudges.
 
 Order:
   fix_k09.py out/takes/K09_capcut_take1.mp4 out/takes/K09_fixed.mp4 --pix-fmt yuv444p
