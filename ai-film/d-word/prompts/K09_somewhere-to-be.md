@@ -4,12 +4,11 @@ Act IV opens, film time 4:00–4:30 (`design/TAKES.md` gives 25 s; written at 30
 take 8 (Karen left the break room; Stan alone by the counter): Stan goes back to his corner while everyone leaves for
 their break. Made by the author in CapCut. Written with the 2D AUTEUR template.
 
-**Dialogue:** one line, **my proposal, not yet approved** (`design/VOICE_BIBLE.md` L47):
+**Dialogue:** one line (`design/VOICE_BIBLE.md` L47):
 
-> KAREN (on her phone, stepping into the elevator): "No, I said the blue one." — **proposed (L47).** The treatment has
-> "Karen disappears into the elevator while speaking to someone on the phone" without her words. If the author does
-> not approve it: change cut 5's [DIALOGUE] to "(her phone talk indistinct, no words)", drop the line from the AUDIO
-> LOCKS, and drop her Voice DNA.
+> KAREN (on her phone, stepping into the elevator): "No, I said the blue one." — **L47, approved by the author on 2
+> December** ("Yes"; the treatment has "Karen disappears into the elevator while speaking to someone on the phone"
+> without her words).
 
 Stan says nothing in this take. Everyone else's talk is indistinct chatter and laughter.
 
@@ -197,5 +196,5 @@ The first quiet that isn't a joke: everyone has somewhere to be, the office is a
 
 ## Take log
 
-- Package written 2 December 2026. Karen's line (L47) waiting for the author's approval. Waiting for the author's
-  CapCut take.
+- Package written 2 December 2026. Karen's line (L47) approved by the author ("Yes"). Waiting for the author's CapCut
+  take.

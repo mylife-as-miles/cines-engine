@@ -81,7 +81,7 @@ treatment describes speech without giving its words; the author approves or repl
 | L44 | 8 | KAREN | "Stan. Go enjoy yourself." |
 | L45 | 8 | STAN | "I am enjoying myself." |
 | L46 | 8 | KAREN | "Jesus Christ. That's depressing." |
-| L47 | 9 | KAREN (proposed, on her phone) | "No, I said the blue one." |
+| L47 | 9 | KAREN (proposed, on her phone; approved 2 December) | "No, I said the blue one." |
 | L48 | 10 | STAN | "Never mind." (typed; whether he also says it under his breath is the author's call) |
 | L49 | 11 | CHAZ | "Are you seriously working?" |
 | L50 | 11 | STAN | "Unlike some people, I have standards." |
