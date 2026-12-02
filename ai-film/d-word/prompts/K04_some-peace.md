@@ -261,4 +261,5 @@ The deflating little joke of eternity: the peace he waited thousands of years fo
     beside the take and `K04_cel` at frames 10, 30, 45, 48, 60, 64, 78, 661, 680 and 700. Twos as before: no drawing
     held one frame except frame 80 at the wide's cut. Colour: the wide is L −0.35, a −0.06, b +0.02 from the take
     (was −0.41, −0.05, 0.00); every other cut is the same as `K04_cel` (within L −0.41, Piper's cut b −0.76). The
-    sound is bit-identical to `K04_cel`: the silence's median −71.4 dB, −24.0 LUFS.
+    sound is bit-identical to `K04_cel`: the silence's median −71.4 dB, −24.0 LUFS. Whisper small on v2 hears
+    "Extended break, everyone. Stay reachable." (12.6–16.6 s) and "Finally, some fucking peace." (16.0–21.0 s).

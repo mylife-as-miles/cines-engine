@@ -199,3 +199,78 @@ A laugh that comes out a little thinner than the ones before it: she meant it as
 ## Take log
 
 - Package written 2 December 2026. Waiting for the author's CapCut take.
+- **CapCut take 1 (2 December):** `out/takes/K08_capcut_take1.mp4`, 1280×720, 24 fps, 30.04 s (721 frames).
+  - Dialogue: the eight lines word for word, in order, each once (Whisper small per cut, Whisper base as a check; the
+    times from the voicing, the two voices' pitch, Stan about 95–125 Hz and Karen 130–260 Hz, and the mouths): Stan
+    "Any updates?" 5.9–6.4 s · Karen "No." 6.94–7.17 s, off her face (an insert of her back) · Stan "Anything that needs
+    doing?" 8.15–9.1 s · Karen "No." 10.2–10.5 s, off her face · Stan "Any outstanding—" 11.36–12.17 s, cut off by
+    Karen's "Stan." 12.22–12.53 s · Karen "Go enjoy yourself." 13.47–14.29 s · Stan "I am enjoying myself."
+    15.75–16.85 s · Karen "Jesus Christ. That's depressing." 23.38–25.7 s (not bleeped, not changed). Every mouth moves
+    on its own line. The silence before the last line runs 6.5 s (16.85–23.38 s): the look's cut holds 4.3 s of it, the
+    two-shot 1.75 s more. No music. Whisper base writes "Any outstanding is Stan."; the "is" (11.93–12.19 s) is Stan's
+    own voice at 104–125 Hz, the end of his cut-off "outstanding", before Karen's "Stan." comes in at 264 Hz at 12.22 s.
+    Both sizes add "Thank you (very much) for watching" over cuts 1, 8 and 10, Whisper's usual invention on noise;
+    nobody says it. Cut 1 holds the fridge door (0.53–0.73 s), its thud as it shuts (2.38–2.51 s, −12 dBFS) and the
+    lunch box and steps (4.25–4.85 s), with 3 to 5 voiced 10 ms frames in each against about half in a line; cut 8 stays
+    under −37 dBFS with no voiced frame; cut 10 is her heels every half second, 26.35–28.35 s, no voiced frame.
+  - Cuts: 0–5.08 the kitchen corner square-on (the fridge, the counter, the doorway onto the floor at the left): Karen
+    at the counter, then at the fridge for her lunch box (0.5–2.4 s); Stan comes in from the left at about 1.4 s and
+    stops by the doorway; she packs the box into her plum handbag · 5.08–6.67 Stan from the chest up, three-quarter,
+    facing right · 6.67–7.96 an insert: Karen's back from the waist, her hand on the bag's strap, the lunch box in the
+    bag · 7.96–9.42 Stan as before · 9.42–11.13 the insert again: she takes out her black phone, glances at it and slides
+    it into her trouser pocket · 11.13–14.58 the two-shot: Stan at the left, Karen by the fridge at the right, her bag on
+    the counter; she turns to him and raises a flat palm · 14.58–17.33 Stan square-on from the waist up, alone ·
+    17.33–21.63 Karen square-on from the chest up: the look, her eyes narrowing and a brow lifting · 21.63–25.92 the
+    two-shot again; she lifts her bag at the end · 25.92–30.04 a new wide from further back (the round table, the couch
+    at the right): Karen, the bag on her shoulder, walks left past Stan, behind the table and behind the wall end at
+    the left of the doorway, gone at 28.67 s; Stan turns his back to us (26.1–26.75 s) and stands facing the picture on
+    the wall, alone for 1.4 s.
+  - On model, checked at full size and at 2–3× in every cut against `C01`, `C05` and `P05`: Stan (olive green, horns
+    dark to the tips, no glasses, no tail, no lanyard, short plain nails, four fingers and a thumb); Karen (the sleek
+    blonde chin-length bob, short black horns, gold earrings, the beauty mark, dark plum lipstick, the black trouser suit
+    over a white blouse, pink pumps, the thin black arrow-tipped tail, the dark nails of her sheet). Her handbag is
+    `P05`'s: the plum tote with gold buckles and the pale horn-logo tag, the clear-lidded salad box in it. The break room
+    is `E03`'s (the steel fridge and its notes, the grey cupboards, the mugs, the coffee machine and cups, the round
+    table and red chairs, the couch, the vending machine, the horn emblem). Nobody drawn twice, nobody else in the room or
+    on the floor beyond the doorway, no green figure but Stan, no skulls. No writing: the notes on the fridge (cuts 6, 9,
+    10) and the paper pinned behind Karen (cut 8) carry scribble lines, as `E03`'s own noticeboard notes do; the snack
+    packets, the microwave and the vending machine show logos and blank displays only.
+  - Wrong: (1) **Karen fades out as she leaves (28.42–28.67 s, frames 682–687).** She is passing behind the wall end
+    (from frame 680 her front is cut off there), but the model also dissolves her: her legs go first, then her jacket and
+    bag go see-through, and for two frames only her blonde bob is left, floating at the wall end with no body under it.
+    (2) **Her tail does not go still in the look** (cut 8): it sways at the frame's left edge through the whole hold,
+    coming up from the bottom edge some 250 px from her shoulder with nothing leading back to her. (3) Not faults,
+    differences from the package: her two "No."s are said over inserts of her back and the bag, not over her face; Stan
+    stops two arm's lengths from her, by the doorway; in the last cut she brushes past him with her face against his
+    shoulder (26.9–27.3 s), squeezing between him and the wall, and he turns his back to us to face the picture on the
+    wall rather than the doorway; the silence before the last line is 6.5 s, not about 4; the phone goes into her
+    trouser pocket, not her jacket. Cuts 7 and 8 are square-on as the package's layout asks, so Stan and then Karen each
+    look straight out of the frame, which the negatives forbid: that comes from the layout, and is the author's call.
+  - Free fixes here (`tools/fix_k08.py`, `out/takes/K08_fixed.mp4`): (1) Karen's exit. The last cut is drawn on twos,
+    so the fade is three drawings (682, 684, 686); each is now her last whole drawing (680) slid left at her own pace
+    (21, 42 and 63 px; her face's leading edge moved about 21 px a drawing over drawings 664–678), over the empty room
+    (the median of frames 700–720), hidden by the wall end (left of x 220, as in the take) and, below the table top, by
+    the chair backs and the table. She walks on behind the wall end whole and is gone at frame 688 as in the take.
+    Checked at 2× and 3× beside the take in `K08_fixed.mp4` and again in `K08_cel.mp4`: legs, tail, jacket, bag and bob
+    solid in every drawing; in 686 the last sliver of her bob has her bag's back edge under it; her heel under the table
+    moves with her; the room round her matches frames 681 and 688. Then the watermark taken out
+    (`remove_watermark.py --grow 2 --pix-fmt yuv444p`, a mask of 3,165 px): gone at 3× in every cut, with smudges where
+    its fill crossed a drawn edge: the ceiling seam in the wides (cuts 1 and 10, broken off at about x 110 with a dark
+    blob), the ceiling light's lower edge behind Stan (cuts 2 and 4, stepped) and in the two-shots (cuts 6 and 9, ragged
+    across x 20–135), the yellow note's lower edge in the inserts (cuts 3 and 5) and the top edge of the paper behind
+    Karen in the look (cut 8), both ragged; cut 7 is clean. Then the cel pass `--full --no-grade`:
+    `out/takes/K08_cel.mp4`, 721 frames, 30.04 s. Twos checked by each frame's place in its cut: every frame in a
+    repeat place shows the same drawing as the one before (largest change 0.018), and no drawing is held for a single
+    frame except the last frames of cuts 3 and 5 (frames 190 and 266), each at its cut; the other odd-length cuts end on
+    a hold. The original colours are kept: every cut is within L −0.7, a ±0.3, b +0.5 of the take (on average L −0.4,
+    a −0.1, b +0.2). Whisper small on the result hears the eight lines word for word. The sound is the take's, in sync
+    (0 ms), −16.6 LUFS and a peak of −1.1 dBFS, as the take. Last frame `out/frames/K08_last_frame.png`: Stan alone, his
+    back to us.
+  - Proposed, free, not done: (a) the watermark's smudges mended as `fix_k05.py clean` does for take 5: the background
+    is held in each of these places, so the picture under the mark can be recovered from the take itself by un-blending
+    the mark, and laid in where the frame still matches; the two-shots' light (7.3 s on screen) and the note in the
+    inserts show it most. (b) The tail in the look: it moves over a held background apart from Karen, so one drawing
+    of it can be held through the hold (still, as the package asks), or it can be painted out from the cut's median
+    background (a chest-up layout need not show it). It is in her design, so which (or neither) is the author's call.
+  - Needs a redraw, only reported: the brush-past in the last cut and Stan facing the wall, not the doorway, if the
+    author wants the package's staging (she leaves through the doorway, he watches it); a free edit cannot restage them.
