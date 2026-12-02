@@ -27,5 +27,12 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
 - **Take 3 package written:** `prompts/K03_nobody-died.md` (L11–L15, ten cuts, 30 s). Waiting for the author's CapCut
   take.
 - **Take 3 is made** (the author's CapCut take; the counter redrawn in code; both floor wides redrawn from edited first
-  frames on MAGI-2, 31.5 credits; balance 858.84). **Running cut, 2 December:**
-  `out/cuts/D-WORD_intro_takes1-3_v3.mp4` (v3: the Announcer over the PA): intro, takes 1–3, 1920x1080 at 24 fps, 120.1 s, -16.2 LUFS, peak -1.3 dBFS.
+  frames on MAGI-2, 31.5 credits; balance 858.84).
+- **Take 4 is made** (`prompts/K04_some-peace.md`; the author's CapCut take, free fixes only, no credits: the CapCut mark
+  painted out, Stan's corner held while he types, the nameplate removed, the clerk behind Piper recoloured, the clock's
+  red hand redrawn, the hum under the silence lowered; then the cel pass): `out/takes/K04_cel.mp4`, 30.04 s.
+- **Take 5 is made** (`prompts/K05_whats-funny.md`; the author's CapCut take, free fixes only, no credits: the CapCut
+  mark painted out, then the cel pass): `out/takes/K05_cel.mp4`, 30.04 s.
+- **Take 6 package written:** `prompts/K06_classic.md` (L27–L31, all the author's; 30 s).
+- **Running cut, 2 December:** `out/cuts/D-WORD_intro_takes1-5_v4.mp4`: intro, takes 1–5, straight cuts, 1920x1080 at
+  24 fps, 180.2 s (4325 frames), -16.2 LUFS, peak -1.3 dBFS (each part -16.4 to -16.0 LUFS).
