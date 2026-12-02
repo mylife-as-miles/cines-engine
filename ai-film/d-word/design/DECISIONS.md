@@ -56,3 +56,15 @@
   while doing it: every re-encode in the tools (OpenCV frames to yuv420p) darkened the picture about 2 L, three times
   over on take 2; in-between files are now yuv444p and the final encode uses accurate conversion. The "now" grade
   (chosen on T01) stays on the intro and take 1 until the author says otherwise.
+- **Take 7's paid-only faults accepted (2 December).** Offered: the snatch (Gary's and Stan's hands pass through each
+  other and Stan's hand leaves with the angel), Stan's dark pointed nails in cuts 7–8, his startled hands-up reaction
+  and the second round table in the wides, with my advice to accept them rather than pay for a redo of cuts 7–8. The
+  author: "Proceed". Read as accepting them; no paid redo. The free fixes go ahead (the music bed, the doubled peg,
+  the watermark smudges). Still open: Gary's "historically accurate" or "actual" (a listen).
+- **The skull at Stan's corner (2 December).** Takes 1 and 2 drew a real skull on Stan's desk; the author attached take
+  1's corner frame for take 9, which kept it. With it on screen in takes 1, 2, 9 and 10, it stays at his corner for
+  continuity (takes 10–12 keep it and ban any other skull). The paint-out was stopped and the take 9 package left as
+  the author used it.
+- **The corner's references (2 December).** `E07_stans-corner.png` is take 9's last frame and `E08_stans-corner-wide.png`
+  take 11's last frame (both watermark out); `E09_stans-drawer.png` is take 2's drawer insert. They replace `E06` for
+  the corner as the film has drawn it.
