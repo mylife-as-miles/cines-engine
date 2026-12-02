@@ -129,21 +129,21 @@ Stan's corner exactly as @Image 8, as the last take left it: Stan in his chair h
 [ACTING] Stan holding his badge, still. Silence. Then the alarm whoops; the red beacon light sweeps across him and the floor behind the glass. He looks up, and lays the badge face down on the desk.
 [SFX] silence; the alarm's first whoop.
 [STATE OUT] Stan looking up, the badge face down on the desk, red light sweeping.
-### CUT 2 — mortality has resumed
+### CUT 2 — the announcement
 [TIME] 2.5–9.0 s
 [LAYOUT] the floor as @Image 7, square-on down the central aisle, the beacons on the columns lit and turning red, the PA speakers on the columns; background held.
 [ACTING] Small clerks all over the floor stop and look up at the speakers. The announcement plays. On its last words the whole floor groans at once, shoulders dropping, heads hitting desks.
 [DIALOGUE] / V.O. ANNOUNCER (about 3.0 to 8.8 s), from the PA, cheerful and polite: "Mortality has officially resumed. Thank you for your patience during this unfortunate period of human prosperity."
 [SFX] the PA chime; the alarm under it; the floor-wide groan.
 [STATE OUT] the floor groaning, the beacons pulsing.
-### CUT 3 — oh, come on
+### CUT 3 — Chaz complains
 [TIME] 9.0–11.5 s
 [LAYOUT] Chaz and Ron from the waist up together in their cubicle, square-on, as at the start of the film; background held.
 [ACTING] Chaz throws his head back and slumps in his chair. Ron tips his noodle box up and slurps the last noodles, cheeks full, content.
 [DIALOGUE] CHAZ (about 9.3 to 10.1 s), whining: "Oh, come on."
 [SFX] a long slurp.
 [STATE OUT] Chaz slumped, Ron's box empty.
-### CUT 4 — back to it
+### CUT 4 — Karen is back
 [TIME] 11.5–14.5 s
 [LAYOUT] the aisle square-on, Karen from the knees up striding toward us down it, as at the start of the film; background held.
 [ACTING] Karen back from her break, phone in one hand, claps twice and points clerks back to their desks without slowing down, her tail flicking.
