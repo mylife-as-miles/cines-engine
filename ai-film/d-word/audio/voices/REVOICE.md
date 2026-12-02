@@ -10,8 +10,9 @@ Seed Audio 1.5 (`seed_audio_1_5`, generate mode) on Higgsfield, one line per cal
 delivery>: "<the line, word for word>"`. 48 kHz WAV. The price follows the prompt's length: 0.32-0.88 credits a line with a
 short prompt (a long delivery note cost 1.19 for one line, so the notes were kept to a few words).
 
-- 1 test line (L07), 41 lines, then 10 retakes: **16.56 credits** in all (balance 858.84 before, 842.28 after), inside the
-  20 approved.
+- 1 test line (L07), 41 lines, then 10 retakes, then 4 remakes after the independent check (L11 Gary, nearly an octave
+  high; L26 Stan, nearer Chaz's voice; L46 Karen, off her voice; L60 Stan, high for the quiet ending): **17.76 credits** in
+  all (balance 858.84 before, 841.08 after), inside the 20 approved.
 - Retakes were made only where a check found a fault: the voice drifted from the reference (WavLM speaker match), the line
   ran far longer than its slot, or the pitch fell outside the character's range. The better of the two takes is used.
 - The chosen takes are kept here as FLAC: `audio/voices/new/LNN.flac` (42 files).
@@ -20,7 +21,7 @@ short prompt (a long delivery note cost 1.19 for one line, so the notes were kep
 
 `tools/lay_in_voices.py` (read its docstring): each old line taken out of the take's Demucs voice stem with room tone laid
 under (`tools/voice_bed.py`), the new line fitted to the old slot (rubberband, formants kept, x0.87-x1.30), tone matched
-(+-4 dB), level matched to the old line, peaks held to the old line's, placed from 40 ms before the old start. Take 13's
+(+-4 dB), level matched to the old line, peaks held to the old line's, placed from 40 ms before the old start; peaks at most 3 dB over the old line's; L17 lifted 2 dB (the floor's cheer under it). Take 13's
 announcer line went back through `tools/pa_voice.py` (4.40-11.04 s). New take sound: `out/voice/revoiced/K0N.wav`;
 under its picture: `out/takes/v3/K0N.mov`.
 

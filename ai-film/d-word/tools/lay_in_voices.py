@@ -42,6 +42,8 @@ ROOM_MAX, FAST_MAX, SLOW_MAX = 0.3, 1.30, 1 / 0.87
 # runs 0.6 s past the old end, over the cut to Gary at the copier (Karen off screen). L21 slowed read "One."
 TEMPO = {"L56": 1.12, "L21": 1.0}
 POST = {"L21": 0.15}
+# The independent check: L17 sat 1.5-2.7 dB under the old line in the take (the floor's cheer under it).
+GAIN = {"L17": 2.0}
 
 
 def decode(path, n=None):
@@ -165,7 +167,10 @@ def main():
             old_v = v[i0:i1]
             m = tone_match(m, old_v.mean(1))
             m *= np.clip(band_rms(old_v.mean(1)) / band_rms(m), 10 ** (-12 / 20), 10 ** (12 / 20))
-            m = limit(m, max(np.abs(old_v).max(), 10 ** (-6 / 20)))   # no louder peaks than the old line's
+            m *= 10 ** (GAIN.get(lid, 0.0) / 20)
+            m = limit(m, min(max(np.abs(old_v).max() * 10 ** (3 / 20), 10 ** (-6 / 20)), 10 ** (-1 / 20)))
+            # peaks at most 3 dB over the old line's (held to the old peak, short loud words such as L28, L30
+            # lost 2.8 dB of level), never over -1 dBFS
             fade = int(0.01 * SR)
             m[:fade] *= np.linspace(0, 1, fade)
             m[-fade:] *= np.linspace(1, 0, fade)
@@ -186,7 +191,10 @@ def main():
             print(f"  {take}: peak {20 * np.log10(pk):.1f} dBFS, scaled to -0.1 dBFS")
             out *= 0.989 / pk
         sf.write(os.path.join(ROOT, f"out/voice/revoiced/{take}.wav"), out.astype(np.float32), SR, subtype="FLOAT")
-    json.dump(report, open(os.path.join(ROOT, "out/voice/revoiced/placements.json"), "w"), indent=1)
+    pj = os.path.join(ROOT, "out/voice/revoiced/placements.json")
+    keep = [r for r in (json.load(open(pj)) if os.path.exists(pj) else []) if r["take"] not in takes]
+    report = sorted(keep + report, key=lambda r: r["id"])         # a run on some takes keeps the others' entries
+    json.dump(report, open(pj, "w"), indent=1)
 
 
 if __name__ == "__main__":
