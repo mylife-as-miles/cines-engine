@@ -102,15 +102,23 @@ def room_fill(src, n, seed=0, grain=0.1):
     return out[h:h + n]
 
 
-def remove(bed_voice, bg, s0, s1, fill_src=None, seed=0):
-    """Returns (voice part kept, bed) with the line s0-s1 taken out of the voice stem and, if fill_src is given,
-    the room tone laid in under the window."""
-    w = ramp_window(len(bg), s0, s1)[:, None]
-    kept = bed_voice * (1 - w)
-    fill = 0
-    if fill_src is not None:
-        fill = room_fill(fill_src, len(bg), seed=seed) * w
-    return kept, kept + bg + fill
+def make_bed(v, b, lines, ids, fill=True):
+    """The take's sound (voice + bg) with the lines `ids` taken out of the voice stem and, with fill, the dialogue's
+    room tone laid in under each. Returns (bed, [(id, s0, s1, fill span or None)])."""
+    keep_v = v.copy()
+    fills = np.zeros_like(v)
+    info = []
+    for k, lid in enumerate(ids):
+        ln = next(x for x in lines if x["id"] == lid)
+        s0, s1 = ln["start"], ln["end"]
+        w = ramp_window(len(b), s0, s1)[:, None]
+        keep_v = keep_v * (1 - w)
+        span = fill_span(v, lines, s0, s1) if fill else None
+        if span is not None:
+            src = v[int(round(span[0] * SR)):int(round(span[1] * SR))]
+            fills = fills * (1 - w) + room_fill(src, len(b), seed=k) * w
+        info.append((lid, s0, s1, span))
+    return keep_v + b + fills, info
 
 
 def main():
@@ -121,21 +129,11 @@ def main():
     ap.add_argument("--no-fill", action="store_true")
     a = ap.parse_args()
     v, b = load(a.take)
-    lines = lines_of(a.take)
-    keep_v = v.copy()
-    fills = np.zeros_like(v)
-    for k, lid in enumerate(a.ids.split(",")):
-        ln = next(x for x in lines if x["id"] == lid)
-        s0, s1 = ln["start"], ln["end"]
-        w = ramp_window(len(b), s0, s1)[:, None]
-        keep_v = keep_v * (1 - w)
-        span = None if a.no_fill else fill_span(v, lines, s0, s1)
-        if span is not None:
-            src = v[int(span[0] * SR):int(span[1] * SR)]
-            fills = fills * (1 - w) + room_fill(src, len(b), seed=k) * w
+    bed, info = make_bed(v, b, lines_of(a.take), a.ids.split(","), fill=not a.no_fill)
+    for lid, s0, s1, span in info:
         print(f"{lid} {s0:.2f}-{s1:.2f}: old line out" + (f", room tone from the voice stem at {span[0]:.2f}-"
                                                            f"{span[1]:.2f} s" if span else ", no fill"))
-    sf.write(a.out, (keep_v + b + fills).astype(np.float32), SR, subtype="FLOAT")
+    sf.write(a.out, bed.astype(np.float32), SR, subtype="FLOAT")
 
 
 if __name__ == "__main__":

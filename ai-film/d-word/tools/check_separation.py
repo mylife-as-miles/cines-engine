@@ -17,11 +17,11 @@ line window in the take padded by 0.15 s left out; widened to 4 s if less than 0
                      there (tf_over_room: about 0 dB or less means no voice left in it above the room)
   around / dip       the take's sound (mix) in R, and bg in W minus that: how much quieter the window is once the old
                      line is taken out than the take right around it, before the new line goes in
-  fill               the nearest 0.3 s outside every line (padded 0.1 s), within 6 s, with no pitched frame: where to
-                     take the dialogue's own room tone from if the dip is to be filled (see audio/voices/SEPARATION.md)
-  removed            (with --whisper) the take with the old line taken out (mix minus voice over W, 30 ms ramps
-                     outside its edges), W +-0.8 s with whatever is around it, through Whisper small: the line's words
-                     that are not in a neighbouring line and that Whisper still hears (0.00: none)
+  fill               tools/voice_bed.py's room-tone source for the line (the voice stem's nearest unpitched 0.2 s
+                     outside every line), its level, and dip_filled: the dip once that room tone is laid in under W
+  removed            (with --whisper) the bed from tools/voice_bed.py (the old line taken out of the voice stem over W,
+                     30 ms ramps outside its edges, the room tone laid in), W +-0.8 s with whatever is around it, through
+                     Whisper small: the share of the line's words (those not in a neighbouring line) it still hears
   whisper            (with --whisper) Whisper small on the voice stem and on the background stem in W +-0.25 s;
                      Whisper scales every clip to its own loudest part, so the background test is a harsh one:
                      it hears a leak at any level.
@@ -40,6 +40,8 @@ from scipy.signal import butter, resample_poly, sosfiltfilt
 
 warnings.filterwarnings("ignore")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from voice_bed import fill_span, make_bed  # noqa: E402
 SR = 48000
 BANDS = [63, 125, 250, 500, 1000, 2000, 4000, 8000]
 
@@ -94,18 +96,6 @@ def stft_pow(x):
     from scipy.signal import stft
     f, t, Z = stft(x.mean(axis=1), fs=SR, nperseg=2048, noverlap=2048 - 480)
     return f, t, np.abs(Z) ** 2
-
-
-def ramp_window(n, s0, s1, r=0.03):
-    """1 over s0-s1, raised-cosine ramps of r s outside each edge, 0 elsewhere."""
-    t = np.arange(n) / SR
-    w = np.zeros(n)
-    w[(t >= s0) & (t <= s1)] = 1
-    a = (t > s0 - r) & (t < s0)
-    w[a] = 0.5 - 0.5 * np.cos(np.pi * (t[a] - (s0 - r)) / r)
-    c = (t > s1) & (t < s1 + r)
-    w[c] = 0.5 + 0.5 * np.cos(np.pi * (t[c] - s1) / r)
-    return w
 
 
 def words(s):
@@ -195,24 +185,12 @@ def main():
                     tf = dict(strong=round(float(st.mean()), 2), leak=round(db(pbw[st].sum() / pvw[st].sum()), 1),
                               over_room=round(db(pbw[st].mean() / rm[st].mean()), 1))
             around = db(p(mix[R]))
-            # nearest unpitched 0.3 s of the take outside every line, within 6 s
-            fill = None
-            step, ln03 = int(0.05 * SR), int(0.3 * SR)
-            best = None
-            for i in range(max(0, int((s0 - 6) * SR)), min(len(b) - ln03, int((s1 + 6) * SR)), step):
-                if not free[i:i + ln03].all():
-                    continue
-                c = (i + ln03 / 2) / SR
-                d = s0 - c if c < s0 else c - s1
-                if best is not None and d >= best[0]:
-                    continue
-                if voiced_frames(mix[i:i + ln03], room + 6) > 0:
-                    continue
-                best = (d, i)
-            if best is not None:
-                i = best[1]
-                fill = dict(span=[round(i / SR, 2), round((i + ln03) / SR, 2)],
-                            voice=round(db(p(v[i:i + ln03])), 1), mix=round(db(p(mix[i:i + ln03])), 1))
+            # take the old line out, with and without the dialogue's room tone laid in under it
+            span = fill_span(v, tl, s0, s1)
+            bed_f, _ = make_bed(v, b, tl, [ln["id"]], fill=True)
+            fill = None if span is None else dict(span=[round(span[0], 3), round(span[1], 3)],
+                                                  voice=round(db(p(v[sl(*span)])), 1),
+                                                  dip_filled=round(db(p(bed_f[W])) - around, 1))
             row = dict(id=ln["id"], take=take, who=ln["speaker"], start=s0, end=s1,
                        respeak=ln["respeak"], text=ln["text"],
                        mix=round(db(p(mix[W])), 1), voice=round(db(p(v[W])), 1), bg=round(db(p(b[W])), 1),
@@ -231,8 +209,7 @@ def main():
                 row["voice_words"] = round(hit_rate(row["whisper_voice"], ln["text"]), 2)
                 row["bg_words"] = round(hit_rate(row["whisper_bg"], ln["text"]), 2)
                 c0, c1 = max(0.0, s0 - 0.8), min(len(b) / SR, s1 + 0.8)
-                rem = mix - v * ramp_window(len(b), s0, s1)[:, None]
-                row["whisper_removed"] = whisper(rem[sl(c0, c1)])
+                row["whisper_removed"] = whisper(bed_f[sl(c0, c1)])
                 others = set()
                 for o in tl:
                     if o is not ln and o["start"] < c1 and o["end"] > c0:
