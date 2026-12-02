@@ -8,12 +8,12 @@ and the line spans of edit/voice/lines.json. For a line spoken over start-end:
 w is 1 over start-end with 30 ms raised-cosine ramps just outside each edge, so outside the line nothing changes
 (sample for sample the take's own sound) and inside it only the voice stem goes. `fill` puts back the dialogue's own
 room tone, which the separation leaves in the VOICE stem (the hiss and air that come with the CapCut voices between
-their words): it is grains of the voice stem from the nearest unpitched stretch next to the line (see the `fill` column
-in audio/voices/separation_check.json), laid end to end with sine crossfades. Without it the window is 9-22 dB quieter
-than the take around it once the old words are gone (K11's lines), which shows in the new line's pauses.
+their words): grains of the voice stem from the nearest steady stretch next to the line (the `fill` column in
+audio/voices/separation_check.json), laid end to end with sine crossfades. Without it the window is 9-22 dB quieter
+than the take around it once the old words are gone (K11's five lines), which would show in any pause of the new line.
 
-The new line is then added on top of the bed at the line's start (fitted to start-end). Several lines in one take:
-call remove() for each, in turn, on the same bed.
+The new line is then added on top of the bed over start-end. Several lines in one take: pass all their ids at once
+(make_bed(v, b, lines, ["L49", "L50", ...])).
 
 Usage: voice_bed.py K11 L50[,L51...] OUT.wav [--no-fill]   (writes the whole take's sound with those lines taken out)
 """
@@ -52,25 +52,18 @@ def ramp_window(n, s0, s1, r=0.03):
     return w
 
 
-def pitched(x, floor_db=-50.0):
-    """True if any 40 ms frame (10 ms hop) of x is pitched 70-450 Hz and louder than floor_db."""
-    from scipy.signal import butter, sosfiltfilt
-    m = sosfiltfilt(butter(4, [70, 1000], btype="band", fs=SR, output="sos"), x.mean(axis=1))
-    n, hop, lo, hi = int(0.04 * SR), int(0.01 * SR), int(SR / 450), int(SR / 70)
-    for i in range(0, len(m) - n, hop):
-        f = m[i:i + n] - m[i:i + n].mean()
-        e = np.mean(f ** 2)
-        if 10 * np.log10(e + 1e-20) < floor_db:
-            continue
-        ac = np.correlate(f, f, "full")[n - 1:]
-        if ac[0] > 0 and (ac[lo:hi] / ac[0]).max() > 0.5:
-            return True
-    return False
+def steady(x, max_std=3.0):
+    """True if x is steady like room tone: its 20 ms levels vary by no more than max_std dB (speech, breaths and
+    knocks swing far more)."""
+    n = int(0.02 * SR)
+    lv = [10 * np.log10(np.mean(x[i:i + n] ** 2) + 1e-20) for i in range(0, len(x) - n + 1, n)]
+    return float(np.std(lv)) <= max_std
 
 
 def fill_span(v, lines, s0, s1, reach=6.0, length=0.2):
-    """The nearest `length` s of the voice stem outside every line (padded 0.1 s), within `reach` s, with no pitched
-    frame over -50 dBFS and below -35 dBFS: the dialogue's room tone between words."""
+    """The nearest `length` s of the voice stem outside every line (padded 0.1 s), within `reach` s, that is steady
+    (see steady()) and below -35 dBFS: the dialogue's room tone between words (in K11, a hiss with the room's 121 Hz
+    hum in it, about -43 dBFS)."""
     free = np.ones(len(v), bool)
     for ln in lines:
         free[max(0, int((ln["start"] - 0.1) * SR)):int((ln["end"] + 0.1) * SR)] = False
@@ -82,7 +75,7 @@ def fill_span(v, lines, s0, s1, reach=6.0, length=0.2):
             cands.append((s0 - c if c < s0 else c - s1, i))
     for _, i in sorted(cands):
         seg = v[i:i + n]
-        if 10 * np.log10(np.mean(seg ** 2) + 1e-20) > -35 or pitched(seg):
+        if 10 * np.log10(np.mean(seg ** 2) + 1e-20) > -35 or not steady(seg):
             continue
         return i / SR, (i + n) / SR
     return None
@@ -95,7 +88,7 @@ def room_fill(src, n, seed=0, grain=0.1):
     g = min(int(grain * SR), len(src)) // 2 * 2
     h = g // 2
     win = np.sin(np.pi * (np.arange(g) + 0.5) / g)[:, None]
-    out = np.zeros((n + g, src.shape[1]))
+    out = np.zeros((n + 2 * g, src.shape[1]))
     for k in range(0, n + h, h):
         j = rng.integers(0, len(src) - g + 1)
         out[k:k + g] += src[j:j + g] * win
@@ -116,7 +109,10 @@ def make_bed(v, b, lines, ids, fill=True):
         span = fill_span(v, lines, s0, s1) if fill else None
         if span is not None:
             src = v[int(round(span[0] * SR)):int(round(span[1] * SR))]
-            fills = fills * (1 - w) + room_fill(src, len(b), seed=k) * w
+            nz = np.flatnonzero(w[:, 0] > 0)
+            i0, i1 = nz[0], nz[-1] + 1
+            fills = fills * (1 - w)
+            fills[i0:i1] += room_fill(src, i1 - i0, seed=k) * w[i0:i1]
         info.append((lid, s0, s1, span))
     return keep_v + b + fills, info
 

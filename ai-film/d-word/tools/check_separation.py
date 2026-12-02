@@ -17,7 +17,7 @@ line window in the take padded by 0.15 s left out; widened to 4 s if less than 0
                      there (tf_over_room: about 0 dB or less means no voice left in it above the room)
   around / dip       the take's sound (mix) in R, and bg in W minus that: how much quieter the window is once the old
                      line is taken out than the take right around it, before the new line goes in
-  fill               tools/voice_bed.py's room-tone source for the line (the voice stem's nearest unpitched 0.2 s
+  fill               tools/voice_bed.py's room-tone source for the line (the voice stem's nearest steady 0.2 s
                      outside every line), its level, and dip_filled: the dip once that room tone is laid in under W
   removed            (with --whisper) the bed from tools/voice_bed.py (the old line taken out of the voice stem over W,
                      30 ms ramps outside its edges, the room tone laid in), W +-0.8 s with whatever is around it, through
@@ -159,9 +159,6 @@ def main():
         for w0, w1 in wins:
             inl |= (tt >= w0 - 0.15) & (tt <= w1 + 0.15)
         band = (fq >= 100) & (fq <= 8000)
-        free = np.ones(len(b), bool)
-        for w0, w1 in wins:
-            free[sl(w0 - 0.1, w1 + 0.1)] = False
         for ln in tl:
             s0, s1 = ln["start"], ln["end"]
             W = sl(s0, s1)

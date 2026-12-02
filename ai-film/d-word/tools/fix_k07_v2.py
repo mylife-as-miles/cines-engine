@@ -21,7 +21,8 @@ fix_k07.py is not changed.
      at 2.09 kHz under the nudge), so there the bed's lines above 600 Hz are notched out instead (notch_in: a 1 s
      spectrum round the gap, every bin 10 dB over its +-25 Hz median, +-2 Hz and the window's main lobe): the event
      keeps all but its own content in those narrow bands. The same, from 100 Hz and against the bed's spectrum just
-     after (26.48-27.25 s), over its onset (26.26-26.50 s), which rises under Stan's steps.
+     after (26.48-27.25 s), over its onset (26.26-26.50 s), which rises under Stan's steps; and from 55 Hz, on the
+     take itself, over the last 0.18 s (29.85 s to the cut), where the brush's stroke leaves the frames too little.
    - Gary's two-note hum (28.17-28.75 s, 195 gliding to 171 Hz, then about 150 Hz) is no event and no line of the
      bed: wherever its fundamental stands 15 x over the room, no line within its harmonics' reach is fitted, so the
      hum stays as the take has it. The room's own hum lines stay where they are no louder than in the room.
@@ -105,6 +106,7 @@ T_START, T_END = 26.15, 30.029     # the frames' span; the take's sound is cut o
 ROOM = (25.30, 26.12)              # the room just before the bed
 HUM = (28.10, 28.82)               # round Gary's hum (no event masks; its harmonics are kept out of the fits)
 ONSET, ONSET_REF = (26.26, 26.50), (26.48, 27.25)
+END = (29.85, T_END)               # the last 0.18 s: the brush's stroke masks the frames, and the take is cut at T_END
 PASSES = [  # (low, high Hz, frame s, step s, one line per this x 1/frame Hz)
     (55, 620, 0.30, 0.030, 1.2), (55, 620, 0.20, 0.020, 1.2), (55, 620, 0.30, 0.030, 1.2),
     (580, 1650, 0.30, 0.020, 0.8), (580, 1650, 0.16, 0.016, 1.2), (580, 1650, 0.10, 0.010, 1.2),
@@ -249,21 +251,26 @@ def sin_pass(xc, flo, fhi, L, hop_s, nms, wmask, hum, thr=3.0, shrink=0.5, gap=4
     return out
 
 
-def notch_in(x, clean, spans, flo, thr_db, halfw, ref_span=None, side=0.5, fhi=9000, xf=0.008):
+def notch_in(x, clean, spans, flo, thr_db, halfw, ref_span=None, side=0.5, fhi=9000, xf=0.008, on_take=False):
     """Within each span, the cleaned sound with the bed's lines notched out above flo: a Hann-windowed spectrum of
     the span and 0.5 s each side; every bin standing thr_db over its +-25 Hz median (in the take round the span, or
     in ref_span), widened by the window's main lobe and halfw Hz, set to zero with soft edges. The lines hold steady
     over that second, so the notch takes them out whatever their beating; whatever else sounds there loses only its
-    own content in those narrow bands. Crossfaded in over 8 ms at the span's edges."""
+    own content in those narrow bands. Crossfaded in over 8 ms at the span's edges. With on_take, the take itself is
+    notched there instead of the cleaned sound (where the frames had too little to fit, at the very end)."""
     out = clean.copy()
     for a, b in spans:
         a, b = int(a * SR), int(b * SR)
-        s0, s1 = max(0, a - int(side * SR)), min(int(T_END * SR), b + int(side * SR))
+        s0, s1 = max(0, a - int(side * SR)), b + int(side * SR)
         n = s1 - s0
+        pad = max(0, s1 - len(x))                         # past the file's end: silence, so the span stays centred
+        xs = np.concatenate([x[s0:s1], np.zeros((pad, x.shape[1]))])
+        cs = np.concatenate([out[s0:s1], np.zeros((pad, x.shape[1]))])
+        src = xs if on_take else cs
         win = np.hanning(n)
         f = np.fft.rfftfreq(n, 1 / SR)
         if ref_span is None:
-            mag = np.abs(np.fft.rfft(x[s0:s1].mean(1) * win))
+            mag = np.abs(np.fft.rfft(xs.mean(1) * win))
         else:
             r0, r1 = int(ref_span[0] * SR), int(ref_span[1] * SR)
             mag = np.abs(np.fft.rfft(x[r0:r1].mean(1) * np.hanning(r1 - r0), n))
@@ -272,13 +279,14 @@ def notch_in(x, clean, spans, flo, thr_db, halfw, ref_span=None, side=0.5, fhi=9
         wide = maximum_filter1d(pk.astype(np.uint8), int(2 * (2 + halfw / f[1])) + 1) > 0
         gain = 1 - uniform_filter1d(wide.astype(float), 3)
         hi = np.clip((f - (flo - 40)) / 80, 0, 1)
-        y = np.fft.irfft(np.fft.rfft(out[s0:s1] * win[:, None], axis=0) * (1 - hi + gain * hi)[:, None], n, axis=0)
+        y = np.fft.irfft(np.fft.rfft(src * win[:, None], axis=0) * (1 - hi + gain * hi)[:, None], n, axis=0)
         g = ((np.arange(s0, s1) >= a) & (np.arange(s0, s1) < b)).astype(float)
         k = int(xf * SR)
         g = np.clip(uniform_filter1d(np.minimum(1, uniform_filter1d(g, 2 * k + 1) * 3), k + 1), 0, 1)
         g[np.arange(s0, s1) >= int(T_END * SR)] = 0
-        rec = np.where((win > 0.5)[:, None], y / np.maximum(win, 1e-3)[:, None], out[s0:s1])
-        out[s0:s1] = out[s0:s1] * (1 - g[:, None]) + rec * g[:, None]
+        rec = np.where((win > 0.5)[:, None], y / np.maximum(win, 1e-3)[:, None], cs)
+        e = s1 - pad
+        out[s0:e] = (cs * (1 - g[:, None]) + rec * g[:, None])[:e - s0]
     return out
 
 
@@ -294,6 +302,7 @@ def remove_bed(a):
     gaps = [(s / SR, e / SR) for s, e in zip(np.where(d == 1)[0], np.where(d == -1)[0]) if T_START < s / SR < T_END]
     cur = notch_in(a, cur, gaps, 600, 10.0, 2.0)                       # under the events, above 600 Hz
     cur = notch_in(a, cur, [ONSET], 100, 10.0, 1.5, ref_span=ONSET_REF)  # the bed's onset, under Stan's steps
+    cur = notch_in(a, cur, [END], 55, 10.0, 2.0, on_take=True)         # the brush's last stroke up to the cut
     gate = np.clip((np.arange(len(a)) / SR - CF0) / 0.005, 0, 1)
     gate[int(T_END * SR):] = 0
     return a - (a - cur) * gate[:, None], gaps, hum
