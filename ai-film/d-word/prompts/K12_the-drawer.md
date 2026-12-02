@@ -290,3 +290,13 @@ Stan at his corner, his badge in his hand, looking at it; the title no longer fe
   - Needs a redraw, only reported: the report window closed for real (the desktop clear of it) and drawn as take 11's;
     one badge only (the drawer's badge picked up off the awards, or gone from the drawer when he holds it), with the
     drawer kept sharp; the badge's smear in the drawer's slide.
+  - **Second check (2 December):** (1) The face cuts look at the viewer: in cuts 3 and 5 the irises hang from the upper
+    lids, centred, with white below, in a square-on face (a level look into the lens; the last shot shows his lowered
+    eyes, irises on the lower lids). They are not "on his lower lids" as written above. Free fix: repaint the irises onto
+    the lower lids (cut 5 is one drawing). (2) The text cursor never blinks. It stays on and creeps right and back
+    (frames 115–147) with the taps at 4.8 and 5.3 s: typing that leaves no letters, after he has stopped. (3) The click
+    is on the white report dialog's own × (frames 286–298), not the blue window's. The report then comes back as a
+    different, larger dialog while the window behind it goes, so it reads as a report that will not close. (4) The badge
+    reads as worn: in the last shot its plum reel sits on his tie knot, and in the badge insert a strap runs from the
+    reel up out of frame. (5) Garbled upside-down letters on a plaque fragment between his right fingers as the award
+    comes up (frames 477–480). The rest holds.
