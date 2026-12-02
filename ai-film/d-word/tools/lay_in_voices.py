@@ -42,8 +42,17 @@ ROOM_MAX, FAST_MAX, SLOW_MAX = 0.3, 1.30, 1 / 0.87
 # runs 0.6 s past the old end, over the cut to Gary at the copier (Karen off screen). L21 slowed read "One."
 TEMPO = {"L56": 1.12, "L21": 1.0}
 POST = {"L21": 0.15}
-# The independent check: L17 sat 1.5-2.7 dB under the old line in the take (the floor's cheer under it).
-GAIN = {"L17": 2.0}
+# Hand-set gains (dB) after calibration; none needed since the level is calibrated as heard (the independent check
+# had found L17 1.5-2.7 dB under and L59 4 dB over the old line with the first, voice-stem match).
+GAIN = {}
+# Karen's two-sentence lines in take 8 (on screen): the new line is split at its pause and the second sentence starts
+# where the old one did (old voice stem: L44 "Go enjoy yourself." from 13.23 s, L46 "That's depressing." from 24.91 s).
+SPLIT = {"L44": 13.23, "L46": 24.91}
+# L21 "What?": the room under the old word is taken from just before it (the default fill was 15 dB louder than the
+# room there, and with it Whisper read the word as "One."; with this room it reads "What?" in every window tried).
+# The new word ends without a released "t"; laying the old take's own "t" after it was tried and read as "was".
+FILL_FROM = {"L21": (17.50, 17.70)}
+BORROW = {}                                         # {line: (old voice stem t0, t1, laid at)}; none used
 
 
 def decode(path, n=None):
@@ -86,6 +95,16 @@ def band_rms(m):
     return np.sqrt(np.mean(fr ** 2)) if len(fr) else 1e-9
 
 
+def heard(x):
+    """Speech-band (300-3400 Hz) level in dB over the frames within 30 dB of the loudest 10 ms frame."""
+    from scipy.signal import butter, sosfiltfilt
+    y = sosfiltfilt(butter(4, [300, 3400], btype="band", fs=SR, output="sos"), x)
+    hop = SR // 100
+    fr = np.array([np.sqrt(np.mean(y[i:i + hop] ** 2)) for i in range(0, len(y) - hop, hop)])
+    fr = fr[fr > fr.max() * 10 ** (-30 / 20)]
+    return 20 * np.log10(np.sqrt(np.mean(fr ** 2)) + 1e-12)
+
+
 def ltas(m, nfft=4096):
     f = np.fft.rfftfreq(nfft, 1 / SR)
     if len(m) < nfft:
@@ -115,6 +134,35 @@ def tone_match(new, old, limit=4.0):
     return fftconvolve(new, h, mode="same")
 
 
+def split_place(m, s0, s1, second_at):
+    """Split a two-sentence line at its longest inner pause and space the parts so the second sentence's speech starts
+    at second_at (absolute time in the take), the first at s0 (the line is laid from 40 ms before s0). Each part is
+    sped up only if it would not fit its old span (at most FAST_MAX), never slowed."""
+    hop = SR // 100
+    fr = np.array([np.sqrt(np.mean(m[i:i + hop] ** 2)) for i in range(0, len(m) - hop, hop)])
+    on = 20 * np.log10(fr + 1e-9) > 20 * np.log10(fr.max()) - 35
+    gaps, i = [], 0
+    while i < len(on):
+        if not on[i]:
+            j = i
+            while j < len(on) and not on[j]:
+                j += 1
+            if i > 0 and j < len(on):
+                gaps.append((j - i, i, j))
+            i = j
+        else:
+            i += 1
+    _, g0, g1 = max(gaps)
+    a = m[:min(len(m), (g0 + 8) * hop)]                        # first sentence + 80 ms
+    b = m[max(0, (g1 - 4) * hop):]                             # 40 ms before the second sentence
+    ta = max(1.0, min(FAST_MAX, len(a) / SR / (second_at - 0.04 - (s0 - 0.04))))
+    tb = max(1.0, min(FAST_MAX, len(b) / SR / (s1 + ROOM_MAX - (second_at - 0.04))))
+    a, b = rubberband(a, ta), rubberband(b, tb)
+    gap = int(round((second_at - s0) * SR)) - len(a)           # b starts 40 ms before second_at, a 40 ms before s0
+    out = np.concatenate([a, np.zeros(max(0, gap)), b]) if gap >= 0 else np.concatenate([a[:len(a) + gap], b])
+    return out, max(ta, tb)
+
+
 def limit(x, thr, look=0.003, rel=0.04):
     """A plain look-ahead peak limiter: gain is the running minimum of thr/|x| over `look`, smoothed (release `rel`)."""
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
@@ -138,7 +186,8 @@ def main():
         n = len(v)
         ids = [x["id"] for x in lines if x["take"] == take and x.get("respeak")]
         bed, info = voice_bed.make_bed(v, b, voice_bed.lines_of(take), ids, fill=True,
-                                       cuts=voice_bed.cuts_of(stem), cap=True)
+                                       cuts=voice_bed.cuts_of(stem), cap=True,
+                                       fill_from={k: x for k, x in FILL_FROM.items() if k in ids})
         base = decode(os.path.join(ROOT, BASE[take]), n)
         out = base + (bed - (v + b))
         tl = [x for x in lines if x["take"] == take]
@@ -162,23 +211,40 @@ def main():
             else:
                 tempo = 1.0
             tempo = TEMPO.get(lid, tempo)
-            m = rubberband(m, tempo)
+            if lid in SPLIT:
+                m, tempo = split_place(m, s0, s1, SPLIT[lid])
+            else:
+                m = rubberband(m, tempo)
             i0, i1 = int(s0 * SR), int(s1 * SR)
             old_v = v[i0:i1]
             m = tone_match(m, old_v.mean(1))
             m *= np.clip(band_rms(old_v.mean(1)) / band_rms(m), 10 ** (-12 / 20), 10 ** (12 / 20))
+            # calibrate as heard: the new line over the bed against the old take over the old line, speech band
+            # (300-3400 Hz), speech frames only (a first pass matched voice stems and left lines ~3 dB under)
+            j0 = max(0, i0 - int(0.04 * SR))
+            seg = bed[j0:j0 + len(m)].mean(1)
+            seg = np.pad(seg, (0, len(m) - len(seg)))
+            fix = heard(v[i0:i1].mean(1) + b[i0:i1].mean(1)) - heard(seg + m)
+            m *= 10 ** (np.clip(fix, -6, 6) / 20)
             m *= 10 ** (GAIN.get(lid, 0.0) / 20)
-            m = limit(m, min(max(np.abs(old_v).max() * 10 ** (3 / 20), 10 ** (-6 / 20)), 10 ** (-1 / 20)))
-            # peaks at most 3 dB over the old line's (held to the old peak, short loud words such as L28, L30
-            # lost 2.8 dB of level), never over -1 dBFS
+            m = limit(m, min(max(np.abs(old_v).max() * 10 ** (6 / 20), 10 ** (-6 / 20)), 10 ** (-1 / 20)))
+            # peaks at most 6 dB over the old line's, never over -1 dBFS (held to the old peak, short loud words
+            # such as L28 "Classic." and L30 "No." lost 3-6 dB of level; the merge's own limiter holds the take)
             fade = int(0.01 * SR)
             m[:fade] *= np.linspace(0, 1, fade)
             m[-fade:] *= np.linspace(1, 0, fade)
             lr = np.sqrt(np.mean(old_v ** 2, axis=0))
             pan = lr / np.sqrt(np.mean(lr ** 2))
-            j0 = max(0, i0 - int(0.04 * SR))                           # the cut kept 40 ms before the speech
+            # (j0, set above: the cut kept 40 ms before the speech)
             j1 = min(n, j0 + len(m))
             out[j0:j1] += m[:j1 - j0, None] * pan[None, :]
+            if lid in BORROW:
+                b0, b1, at = BORROW[lid]
+                burst = v[int(b0 * SR):int(b1 * SR)].copy()
+                f5 = int(0.005 * SR)
+                burst[:f5] *= np.linspace(0, 1, f5)[:, None]
+                burst[-f5:] *= np.linspace(1, 0, f5)[:, None]
+                out[int(at * SR):int(at * SR) + len(burst)] += burst
             end = (j0 + len(m)) / SR
             over = end - (min(nxt) if nxt else n / SR)
             report.append(dict(id=lid, take=take, speaker=ln["speaker"], start=round(j0 / SR, 3), end=round(end, 3),

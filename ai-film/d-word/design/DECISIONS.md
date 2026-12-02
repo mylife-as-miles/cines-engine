@@ -68,3 +68,8 @@
 - **The corner's references (2 December).** `E07_stans-corner.png` is take 9's last frame and `E08_stans-corner-wide.png`
   take 11's last frame (both watermark out); `E09_stans-drawer.png` is take 2's drawer insert. They replace `E06` for
   the corner as the film has drawn it.
+- **One voice per character (2 December).** The author approved one reference voice per character (Stan from take 1,
+  Karen take 4, Chaz and Ron take 5, Piper take 6, Gary take 7, the announcer take 3) and "Go, 20 credits". The 42
+  lines outside their character's reference take are re-spoken on Seed Audio 1.5 and laid into the takes; the 15 in
+  the reference takes keep their own sound. Stan's forced laugh in take 5 (X01) keeps take 5's voice. Karen's two
+  lines in take 8 keep the old pause between their sentences (she is on screen).

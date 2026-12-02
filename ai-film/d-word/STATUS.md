@@ -53,3 +53,12 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
   "That's depressing." to the alarm (K08-K12), by 12 dB over K14's last hold, and by 6 dB under each comedy sting; every
   line stays at full level. Then `tools/final_fast.py --dlg-wav ... --music-db 4 --sting-db 4 --duck-thr 0.04`. Every
   line in K08-K14 transcribes word for word (Whisper small); -15.3 LUFS, peak -1.3 dBFS.
+- **Final v3, one voice per character (2 December):** `out/cuts/D-WORD_final_v3.mp4`, 524.4 s (8:44), 1920x1080 at 24
+  fps, -15.4 LUFS, peak -1.4 dBFS; the v2 mix (`shape_bed.py`, `final_fast.py --music-db 4 --sting-db 4 --duck-thr
+  0.04`). 42 lines re-spoken in each character's reference voice (Seed Audio 1.5, 17.76 credits of the approved 20) and
+  laid in for free (`tools/lay_in_voices.py`; `audio/voices/REVOICE.md`). The fixed takes are folded in: K01_cel_v2
+  (chatter), K04_cel_v3 (clerk), K06_cel_v3 (v2's three fixes without its darkening, `tools/unbias_k06.py`),
+  K07_cel_v2, K08_cel_v2, K09_cel_v3, K12_cel. Checks: every placed line read back word for word (Whisper small; L13
+  writes "Chas"); the speaker match to the references rose (median 0.86 to 0.90); two independent checks (voice
+  consistency; words, timing and joins) and their fixes. Nobody has listened. Before/after of 13 lines:
+  `out/cuts/D-WORD_voices_before_after.mp4` (each line from v2, then from v3).
