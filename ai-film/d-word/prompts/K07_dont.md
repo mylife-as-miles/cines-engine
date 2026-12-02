@@ -286,27 +286,39 @@ The pure, absurd contentment of a man whose whole world fits on a table, and a b
     ("historically-actuar", so the word is still open), and its "I'm sorry" at 25.7–27.7 s is the bed's 131/262 Hz C,
     not a voice.
   - **Free fixes, second round (2 December):** `tools/fix_k07_v2.py` on `K07_cel.mp4` (kept) →
-    `out/takes/K07_cel_v2.mp4`, 721 frames, 24 fps; the three proposals above. (1) **The bed under cut 10 is out**, in
-    the take's own sound: where a bin's steady part stands 1.5× above the room (128 ms spectra; 512 ms below 420 Hz, so
-    the bed's 196.1 Hz G is told from the room's 200.1 Hz line) it becomes room-like noise at the level of the room just
-    before the bed (25.55–26.08 s). Kept: Gary's hum (its harmonics followed 195→171 Hz, then about 150 Hz; within
-    1 dB of the take through both notes), the taps at 26.45, 27.59, 27.78 and 27.90 s and Stan's low steps. The
-    AudioSet tagger's "Music" over 26.25–30.08 s: 0.73 on the take, 0.005 now (0.02–0.08 in half-second windows, the
-    room-only stretches of the take 0.03–0.05); Whisper small on 25.5–30 s hears "Mm-hmm" (the hum) and nothing
-    else, no "I'm sorry". The room after the bed sits within about 1.5 dB per band of the room before it (160–300 Hz
-    2 dB under: the take's own 200 Hz line is lower there). Up to 26.208 s the sound is the take's own AAC, frame for
-    frame, and decodes bit-identical to it; the cleaned sound starts at 26.24 s (where the spliced AAC frame stops
-    overlapping the take's last one), so the bed's first 40 ms, its onset under a scuff, stay. In sync (0 samples'
-    lag), to the take's own end at 30.08 s (the cel pass had cut the last 64 ms); −18.0 LUFS (the quieter tail falls
-    under the gate), true peak −1.0 dBFS. (2) **The doubled peg:** while the angel is away (cut 7 frames 500–534, cut
-    9 frames 578–591) the standing peg and the angel's shadow are filled from the base and an empty hole is drawn
-    where the peg stood, as on `P02` (ink outline, brass sleeve ring, dark inside; 31 × 7 px); the angel lowered over
-    it in 588–591 keeps its own drawing, and the frames with the angel on its peg (464–499, 592–615) are untouched.
-    (3) **The smudges redrawn:** the left tower's merlon tops in cuts 7 and 9 (the left merlon's top and side edges,
-    the middle merlon's left edge, the corner block's light edge and the dark wedge the fill spread over its front)
-    and the left neon horn in cuts 1 and 10 (its inner line, its outer contour, the horn colour spread over the glow),
-    on the edges' true places as the take shows them under the mark; one patch per cut, the layouts being held. The
-    vending machine glass, the clouds and the ceiling seam are left (not clearly better). Checked at 2× and 4× beside
-    `K07_cel.mp4` and the CapCut take; outside the patches every frame is `K07_cel.mp4`'s within the re-encode (mean
-    difference 0.34, at most 0.74 in a frame), and the twos are unchanged (the same 450 held frames). Still open:
-    Stan's nails (cuts 7–8), his startled cut 8, the snatch that does not read, the two round tables in the wides.
+    `out/takes/K07_cel_v2.mp4`, 721 frames, 24 fps; the three proposals above, rebuilt the same day after a check of
+    its first version (which turned Stan's steps and the taps down 3–13 dB, left the bed's onset at the splice, a
+    2.1 kHz "ting" under the angel's nudge and made-up noise in the take's last 50 ms, and set the horn's left edge
+    2 px in). (1) **The bed under cut 10 is out**, in the take's own sound, as lines: its lines (several of them close
+    pairs and triplets that beat, a chorus) are fitted as sinusoids frame by frame and subtracted, with every
+    transient weighted out of the fits (Stan's scuff and steps, the taps, the nudge, the brush), so no event is taken
+    out with them; under those events, over the bed's onset (26.26–26.50 s, under Stan's steps) and over the last
+    0.18 s its lines are notched instead. Nothing else is touched. Event energy above the steady sound, take → now,
+    outside the bed's bins: 26.25 s −0.9, 26.30 −0.9, 26.40 +0.4, 26.45 +3.0, 26.95 +0.5, 27.59 −0.1, 27.78 +0.1,
+    27.90 +1.1 dB (the first version −1.4 to −9.8); over all bins −1.6 to +1.3 dB, except 26.45 s (−2.4: its energy
+    in the bed's bins is the bed's own onset, 15.7 dB there against 6.9 elsewhere). The bed's lines stand 6–29 dB
+    over the bands beside them on the take and −5 to +4 dB now (medians); the 2.07–2.12 kHz band under the nudge is
+    level with its neighbours (−59 dBFS against −59 and −64; the take's line stood 17–20 dB over them). AudioSet
+    "Music" over 26.25–30.08 s: 0.73 on the take, 0.03 now. Gary's hum as the take has it (harmonics 1–10 within
+    0.1–2.3 dB, medians; the take's readings there carry the bed). Between the bed's lines nothing changes, so the
+    room after the bed is the take's own (at 5–12 kHz 2–3 dB under the room before it, as on the take). Bit for bit
+    the take up to 26.208 s (its own AAC packets); the cleaned sound starts at 26.240 s, where the spliced AAC frame
+    stops overlapping the take's (26.208–26.240 s: the codec's −73 dBFS); there the bed is no line yet, only a faint
+    rise under Stan's scuff. In sync (0 samples' lag; the take's priming and edit list), 962,560 samples to the
+    take's own end, its last 50 ms its own near-silence (−74 dBFS). −18.0 LUFS, true peak −1.0 dBFS.
+    Whisper small on 25.5–30 s and on 26.24–30.08 s hears "Mm-hmm" (the hum) and nothing else; on the whole take
+    the seven lines in order, as before. The AudioSet tagger's "Walk, footsteps" on 26.2–27.0 s reads 0.007 (the take
+    0.026 under its music, the first version 0.002); the steps' own energy is the take's, as above.
+    (2) **The doubled peg:** while the angel is away (cut 7 frames 500–534, cut 9 frames 578–591) the standing peg
+    and the angel's shadow are filled from the base, with the base's own fine paint grain laid over the fill, and an
+    empty hole is drawn where the peg stood, as on `P02` (ink outline, brass sleeve ring, dark inside; 31 × 7 px);
+    the angel lowered over it in 588–591 keeps its own drawing, and the frames with the angel on its peg (464–499,
+    592–615) are untouched. (3) **The smudges redrawn:** the left tower's merlon tops in cuts 7 and 9 (the light edges
+    drawn first and the outline's ink over them, so the peak's outline is whole) and the left neon horn in cuts 1 and
+    10: its inner line, and its outer contour with the art's own falloff (wall, a soft glow band 4–5 px wide, ink) on
+    the ink's centre read off the take, only on the rows the fill damaged (y 23–41); the left edge now lies within
+    about 0.5 px of the take's. The vending machine glass, the clouds and the ceiling seam are left (not clearly
+    better). Checked at 2× and 4× beside `K07_cel.mp4` and the take; outside the patches every frame is
+    `K07_cel.mp4`'s within the re-encode (mean difference 0.37, at most 0.74 in a frame), and the twos are unchanged.
+    Still open: Stan's nails (cuts 7–8), his startled cut 8, the snatch that does not read, the two round tables in
+    the wides.

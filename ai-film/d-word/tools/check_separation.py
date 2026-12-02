@@ -17,12 +17,19 @@ line window in the take padded by 0.15 s left out; widened to 4 s if less than 0
                      there (tf_over_room: about 0 dB or less means no voice left in it above the room)
   around / dip       the take's sound (mix) in R, and bg in W minus that: how much quieter the window is once the old
                      line is taken out than the take right around it, before the new line goes in
-  fill               tools/voice_bed.py's room-tone source for the line (the voice stem's nearest steady 0.2 s
-                     outside every line), its level, and dip_filled: the dip once that room tone is laid in under W
-  removed            (with --whisper) the bed from tools/voice_bed.py (the old line taken out of the voice stem over W,
-                     30 ms ramps outside its edges, the room tone laid in), W +-0.8 s with whatever is around it, through
-                     Whisper small: the share of the line's words (those not in a neighbouring line) it still hears
-  whisper            (with --whisper) Whisper small on the voice stem and on the background stem in W +-0.25 s;
+  fill               tools/voice_bed.py's room-tone source for the line (the steadiest 0.2 s of the take within
+                     1.5 s, outside every line, in the line's shot where it can) and its level; dip_filled: the dip
+                     once the fill is laid in under W; room_match (and _unfilled): the median 20 ms level under W
+                     of the bed with the fill (of the background stem alone) minus that of the room-tone source:
+                     about 0 dB = the room carries on
+  bed_tf_leak        the same as tf_leak for the bed (old line out, leak held down, room tone in): what is left of
+                     the old voice in the voice's bins, and against the room's spectrum there (bed_tf_over_room)
+  removed            (with --whisper) the bed from tools/voice_bed.py (the old line taken out of the voice stem over
+                     W, 30 ms ramps outside its edges, the room tone laid in), W +-0.8 s with whatever is around it,
+                     through Whisper small: the share of the line's words (those not in a neighbouring line) it still
+                     hears
+  whisper            (with --whisper) Whisper small on the voice stem, on the background stem and on the bed alone,
+                     in W +-0.25 s;
                      Whisper scales every clip to its own loudest part, so the background test is a harsh one:
                      it hears a leak at any level.
 Usage: check_separation.py DIR [--suffix S] [--takes K11,...] [--whisper] [--json OUT]
@@ -41,7 +48,7 @@ from scipy.signal import butter, resample_poly, sosfiltfilt
 warnings.filterwarnings("ignore")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from voice_bed import fill_span, make_bed  # noqa: E402
+from voice_bed import cuts_of, fill_span, make_bed  # noqa: E402
 SR = 48000
 BANDS = [63, 125, 250, 500, 1000, 2000, 4000, 8000]
 
@@ -98,6 +105,12 @@ def stft_pow(x):
     return f, t, np.abs(Z) ** 2
 
 
+def med20(x):
+    """Median of x's 20 ms levels (dBFS): the steady level under passing sounds."""
+    n = int(0.02 * SR)
+    return float(np.median([db(p(x[i:i + n])) for i in range(0, len(x) - n + 1, n)]))
+
+
 def words(s):
     return re.findall(r"[a-z']+", s.lower().replace("’", "'"))
 
@@ -151,6 +164,7 @@ def main():
         tk = take.split("_")[0]
         tl = [ln for ln in lines if ln["take"] == tk]
         wins = [(ln["start"], ln["end"]) for ln in tl]
+        cuts = cuts_of(take)
         vs, bs = bandpass(v, 250, 4000), bandpass(b, 250, 4000)
         bb = {f: bandpass(b, f / np.sqrt(2), f * np.sqrt(2)) for f in BANDS}
         fq, tt, PV = stft_pow(v)
@@ -173,21 +187,29 @@ def main():
             fw = (tt >= s0) & (tt <= s1)
             fr = (tt >= s0 - reach) & (tt <= s1 + reach) & ~inl
             room_spec = np.median(PB[:, fr], axis=1)[band][:, None] + 1e-14 if fr.sum() >= 3 else None
-            tf = dict(strong=None, leak=None, over_room=None)
+            # take the old line out: the bed (tools/voice_bed.py: leak held down, room tone laid in)
+            span = fill_span(mix, tl, s0, s1, cuts)
+            bed_f, _ = make_bed(v, b, tl, [ln["id"]], fill=True, cuts=cuts)
+            _, _, PBED = stft_pow(bed_f)
+            tf = dict(strong=None, leak=None, over_room=None, bed_leak=None, bed_over_room=None)
             if room_spec is not None:
-                pvw, pbw = PV[band][:, fw], PB[band][:, fw]
+                pvw, pbw, pdw = PV[band][:, fw], PB[band][:, fw], PBED[band][:, fw]
                 rm = np.broadcast_to(room_spec, pvw.shape)
                 st = pvw > rm * 100
                 if st.any():
                     tf = dict(strong=round(float(st.mean()), 2), leak=round(db(pbw[st].sum() / pvw[st].sum()), 1),
-                              over_room=round(db(pbw[st].mean() / rm[st].mean()), 1))
+                              over_room=round(db(pbw[st].mean() / rm[st].mean()), 1),
+                              bed_leak=round(db(pdw[st].sum() / pvw[st].sum()), 1),
+                              bed_over_room=round(db(pdw[st].mean() / rm[st].mean()), 1))
             around = db(p(mix[R]))
-            # take the old line out, with and without the dialogue's room tone laid in under it
-            span = fill_span(v, tl, s0, s1)
-            bed_f, _ = make_bed(v, b, tl, [ln["id"]], fill=True)
-            fill = None if span is None else dict(span=[round(span[0], 3), round(span[1], 3)],
-                                                  voice=round(db(p(v[sl(*span)])), 1),
-                                                  dip_filled=round(db(p(bed_f[W])) - around, 1))
+            fill = None
+            if span is not None:
+                src_db = db(p(mix[sl(*span)]))
+                fill = dict(span=[round(span[0], 3), round(span[1], 3)], level=round(src_db, 1),
+                            dip_filled=round(db(p(bed_f[W])) - around, 1),
+                            room_match=round(med20(bed_f[W]) - med20(mix[sl(*span)]), 1),
+                            room_match_unfilled=round(med20(b[W]) - med20(mix[sl(*span)]), 1),
+                            voiced_bed=round(voiced_frames(bed_f[W], src_db + 6), 2))
             row = dict(id=ln["id"], take=take, who=ln["speaker"], start=s0, end=s1,
                        respeak=ln["respeak"], text=ln["text"],
                        mix=round(db(p(mix[W])), 1), voice=round(db(p(v[W])), 1), bg=round(db(p(b[W])), 1),
@@ -198,6 +220,7 @@ def main():
                        voiced_bg=round(voiced_frames(b[W], room + 6), 2),
                        bands={f: round(db(p(bb[f][W])) - db(p(bb[f][R])), 1) for f in BANDS},
                        tf_strong=tf["strong"], tf_leak=tf["leak"], tf_over_room=tf["over_room"],
+                       bed_tf_leak=tf["bed_leak"], bed_tf_over_room=tf["bed_over_room"],
                        around=round(around, 1), dip=round(db(p(b[W])) - around, 1), fill=fill)
             if a.whisper:
                 P = sl(s0 - 0.25, s1 + 0.25)
@@ -205,6 +228,8 @@ def main():
                 row["whisper_bg"] = whisper(b[P])
                 row["voice_words"] = round(hit_rate(row["whisper_voice"], ln["text"]), 2)
                 row["bg_words"] = round(hit_rate(row["whisper_bg"], ln["text"]), 2)
+                row["whisper_bed"] = whisper(bed_f[P])
+                row["bed_words"] = round(hit_rate(row["whisper_bed"], ln["text"]), 2)
                 c0, c1 = max(0.0, s0 - 0.8), min(len(b) / SR, s1 + 0.8)
                 row["whisper_removed"] = whisper(bed_f[sl(c0, c1)])
                 others = set()
@@ -219,11 +244,13 @@ def main():
                    f"{row['voice']:6.1f} bg {row['bg']:6.1f} room {row['bg_room']:6.1f} rise {row['bg_rise']:+5.1f} "
                    f"res<line {row['res_under_line']:5.1f} leak {le:>6s} voiced {row['voiced_mix']:.2f}/"
                    f"{row['voiced_bg']:.2f} bands " + " ".join(f"{row['bands'][f]:+.0f}" for f in BANDS)
-                   + f"\n      tf strong {row['tf_strong']} leak {row['tf_leak']} over room {row['tf_over_room']} | "
+                   + f"\n      tf strong {row['tf_strong']} leak {row['tf_leak']} over room {row['tf_over_room']} "
+                   f"(bed: {row['bed_tf_leak']} / {row['bed_tf_over_room']}) | "
                    f"around {row['around']:.1f} dip {row['dip']:+.1f} | fill {fill}")
             if a.whisper:
                 msg += (f"\n      voice[{row['voice_words']:.2f}]: {row['whisper_voice']!r}"
                         f"\n      bg   [{row['bg_words']:.2f}]: {row['whisper_bg']!r}"
+                        f"\n      bed  [{row['bed_words']:.2f}]: {row['whisper_bed']!r}"
                         f"\n      removed[{row['removed_words']}]: {row['whisper_removed']!r}")
             print(msg, flush=True)
         # how much of the take outside the lines the voice stem holds
