@@ -255,7 +255,8 @@ Stan at his corner, hands on the keyboard, as if nothing happened; nobody has se
     it reads 0 or 2 (91 frames). (2) The weekday row: "Sen" given the WORK calendar's own "u" (frame 160's "Sun"), "Men"
     an "o" made from the take's own glyphs (the left half of the bowl of the "d" in "Wed", mirrored), both as alpha in
     each frame's own ink and paper, found per frame along the row, so the calendars sliding in are caught where the word
-    is whole: "Sun" in 108 frames, "Mon" in 168. (3) The ghost thumbs: whole frames swapped for clean frames of the take
+    is whole: "Sun" in 109 frames (200–309), "Mon" in 168 (140–309; not 200–201, where it is cut off by the slide).
+    (3) The ghost thumbs: whole frames swapped for clean frames of the take
     (a frame is clean when, against a plate of the empty screen, nothing but the solid thumb differs): 54 frames of the
     personal calendar (205–309) show the nearest clean frame, from 248 every odd frame the even frame before it (on
     twos, as the cel pass shows it) and the four even frames with a streak or a ghost (266, 270, 288, 298) the clean

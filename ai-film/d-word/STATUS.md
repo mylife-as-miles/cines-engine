@@ -47,3 +47,9 @@ Started 1 December 2026. Bible, voice bible, take plan and cleaned references wr
   under the dialogue's speech band), the picture joined by stream copy from parts encoded at the merge's x264 settings
   (identical extradata). All lines in takes 8-14 checked by Whisper over the music. Still to fold in for a v2: take 1's
   chatter fix, take 4 v3, take 6 v2, take 7/8/9 fixes.
+- **Final v2, the music leads (2 December):** `out/cuts/D-WORD_final_v2_music-leads.mp4`, the same picture as v1 with
+  the sound remixed after the author's note that the takes' effects and background voices fought the music, "especially
+  the part whereby Stan is lonely". `tools/shape_bed.py` lowers the takes' own sound by 14 dB between lines from after
+  "That's depressing." to the alarm (K08-K12), by 12 dB over K14's last hold, and by 6 dB under each comedy sting; every
+  line stays at full level. Then `tools/final_fast.py --dlg-wav ... --music-db 4 --sting-db 4 --duck-thr 0.04`. Every
+  line in K08-K14 transcribes word for word (Whisper small); -15.3 LUFS, peak -1.3 dBFS.

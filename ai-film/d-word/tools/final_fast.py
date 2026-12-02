@@ -51,7 +51,12 @@ def main():
     music_db = float(a[a.index("--music-db") + 1]) if "--music-db" in a else -6.0
     audio_only = "--audio-only" in a
     duck_thr = float(a[a.index("--duck-thr") + 1]) if "--duck-thr" in a else 0.06
-    out, merged, k13, k14, cred = [x for x in a if not x.startswith("--") and not re.match(r"^-?[\d.]+$", x)][:5]
+    dlg_only = "--dlg-only" in a                     # write only the dialogue/effects bus (WAV) and stop
+    dlg_wav = a[a.index("--dlg-wav") + 1] if "--dlg-wav" in a else None   # use a pre-shaped dialogue bus
+    sting_db = float(a[a.index("--sting-db") + 1]) if "--sting-db" in a else 0.0
+    skip = {a.index(k) + 1 for k in ("--dlg-wav",) if k in a}
+    out, merged, k13, k14, cred = [x for i, x in enumerate(a) if i not in skip and not x.startswith("--")
+                                   and not re.match(r"^-?[\d.]+$", x)][:5]
     dm, d13, d14 = dur(merged), dur(k13), dur(k14)
     try:
         dc = dur(cred)
@@ -77,17 +82,28 @@ def main():
         f.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={d:.4f},asetpts=PTS-STARTPTS,"
                  f"apad=whole_dur={d:.4f},{level(p)},afade=t=in:st=0:d=0.015,afade=t=out:st={d - 0.015:.4f}:d=0.015[d{i}]")
     f.append(f"anullsrc=r=48000:cl=stereo,atrim=duration={dc:.4f}[d3]")
-    f.append("[d0][d1][d2][d3]concat=n=4:v=0:a=1,asplit=2[dlg][dk]")
+    if dlg_wav:
+        inputs += ["-i", dlg_wav]
+        f.append(f"[{inputs.count('-i') - 1}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={total:.4f},"
+                 f"asplit=2[dlg][dk]")
+        f.append("[d0]anullsink"); f.append("[d1]anullsink"); f.append("[d2]anullsink"); f.append("[d3]anullsink")
+    elif dlg_only:
+        f.append("[d0][d1][d2][d3]concat=n=4:v=0:a=1[dlgout]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(f), "-map", "[dlgout]",
+                        "-c:a", "pcm_s24le", "-ar", "48000", out], check=True)
+        print("wrote dialogue bus", out, f"{total:.2f} s"); return
+    else:
+        f.append("[d0][d1][d2][d3]concat=n=4:v=0:a=1,asplit=2[dlg][dk]")
     f.append("[dk]highpass=f=300,lowpass=f=3400[key]")
     # music bus
-    n = 4
+    n = inputs.count("-i")
     mus = []
     for s in json.load(open(f"{HERE}/audio/stings/placements.json")):
         at = take_at(s["take"]) + s["at"]
         inputs += ["-i", f"{HERE}/audio/stings/{s['file']}"]
         f.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={s['play_s']:.3f},"
                  f"afade=t=out:st={max(0.0, s['play_s'] - s['fade_out']):.3f}:d={s['fade_out']:.3f},"
-                 f"volume={s['gain_db']:.1f}dB,adelay={int(at * 1000)}:all=1[m{n}]")
+                 f"volume={s['gain_db'] + sting_db:.1f}dB,adelay={int(at * 1000)}:all=1[m{n}]")
         mus.append(f"[m{n}]"); n += 1
     cue_a_at = take_at("K08") + 26.0
     cue_a_len = k13_at - cue_a_at
