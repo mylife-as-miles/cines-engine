@@ -1,0 +1,201 @@
+# D-Word · Take 9 · "Everyone has somewhere to be" · 30 s
+
+Act IV opens, film time 4:00–4:30 (`design/TAKES.md` gives 25 s; written at 30 s like takes 1–8). Straight on from
+take 8 (Karen left the break room; Stan alone by the counter): Stan goes back to his corner while everyone leaves for
+their break. Made by the author in CapCut. Written with the 2D AUTEUR template.
+
+**Dialogue:** one line, **my proposal, not yet approved** (`design/VOICE_BIBLE.md` L47):
+
+> KAREN (on her phone, stepping into the elevator): "No, I said the blue one." — **proposed (L47).** The treatment has
+> "Karen disappears into the elevator while speaking to someone on the phone" without her words. If the author does
+> not approve it: change cut 5's [DIALOGUE] to "(her phone talk indistinct, no words)", drop the line from the AUDIO
+> LOCKS, and drop her Voice DNA.
+
+Stan says nothing in this take. Everyone else's talk is indistinct chatter and laughter.
+
+The treatment (Act IV): "The office is still lively, but our perspective has changed. Chaz and Ron leave together to buy
+food. Piper has plans with friends. Gary continues working on his model. Karen disappears into the elevator while
+speaking to someone on the phone. We stay with them briefly as they carry on; their lives continue even when Stan isn't
+watching." The visual device: "Stan is isolated by composition, even while surrounded by colleagues. Don't desaturate
+or turn Hell depressing. Keep the colours bright, the others energetic, the background jokes happening. Stan is lonely
+inside a world that is still having fun." The author's aisle layout (`design/DECISIONS.md`, 1 December): "in take 9
+Chaz and Ron come down the same aisle ..., Stan looks up at the same point, they walk past still arguing about
+something on Chaz's phone, and the cut holds on Stan one beat after they leave." The noodles are kept for take 11 (the
+order the author kept). "The first time the cut holds on Stan after everyone has gone." Stan's phone is take 10.
+
+Choices of mine, for the author to overrule:
+- Stan's corner and the aisle drawn exactly as take 1's layout (`E06`): the same nameplate, the same spot where he looks
+  up.
+- Piper's "plans with friends": she walks to the elevators on her pink phone's video call, laughing; Chaz and Ron dive
+  into the same elevator at the last second and the doors close on Ron's fluffy tail, which wriggles free (a background
+  joke; the others stay energetic).
+- Karen takes the other elevator alone, on her phone, with her plum handbag.
+- Gary stays at the break room's round table with his siege, absorbed, the room empty around him.
+- The empty corridor is held after both elevators have closed (the first time the picture stays with an empty place).
+- The last cut holds on Stan alone at his corner, the aisle empty behind him, for about six seconds; take 10 opens on
+  his phone from here.
+
+## References, in this order (10)
+
+1. `refs/C01_stan_sheet.png` — STAN
+2. `refs/C03_chaz_sheet.png` — CHAZ
+3. `refs/C02_ron_sheet.png` — RON
+4. `refs/C04_piper_sheet.png` — PIPER
+5. `refs/C05_karen_sheet.png` — KAREN
+6. `refs/C06_gary_sheet.png` — GARY
+7. `refs/E06_stans-corner.png` — Stan's Corner from the aisle, the STAN / MANAGER nameplate
+8. `refs/E04_corridor-elevators.png` — the corridor and the two elevators
+9. `refs/E03_break-room.png` — the break room (Gary's round table)
+10. `refs/P05_the-extended-break.png` — Piper's pink phone, Karen's plum handbag and phone (only these props)
+
+**Settings:** CapCut · 16:9 · 30 s · sound on. Afterwards, free: watermark out, the cel pass on strict twos in the
+take's own colours (`cel_look.py --full --no-grade`).
+
+**What CapCut got wrong before, named in the prompt:** characters drawn twice (Karen in take 3), off-model Chaz, Ron,
+Gary, Piper and Karen (take 2's first run), a Stan–Gary mix (glasses, teal horn tips, a tail), long black nails on
+Stan, real skulls, a nameplate on the wrong desk (take 4), wall signs with writing (take 5), green-skinned clerks who
+read as Stan (takes 1, 3, 4), a phone that changes between cuts (take 5). Each is in the negatives.
+
+**Filter risk:** none expected.
+
+## The film's references for this take (the author's)
+
+- **Primary reference for concealed depression:** Perfect Blue (the author's scene table, takes 9–12): the empty place
+  held after the others have gone; Stan isolated by composition.
+- **The floor:** Paperman (takes 1 and 13: the floor at desk height; the figure made small by the architecture).
+- **Writing and tone:** Family Guy and The Office (UK) for the background jokes; BoJack Horseman for what is under them
+  ("Stan is lonely inside a world that is still having fun").
+- **Movement:** Chaz — Helluva Boss + Smiling Friends; Ron — Hotel Transylvania (movement only); Piper — Helluva Boss;
+  Karen — Archer + Inside Job; Gary — Inside Job + Smiling Friends; Stan — BoJack Horseman + Archer.
+- **The author's visual rules here:** "From Act IV on, hold on Stan two or three seconds after everyone has moved on";
+  "Don't desaturate or turn Hell depressing. Keep the colours bright"; repeat compositions from the beginning with a
+  changed meaning (the aisle layout of take 1); nobody looks out at the viewer; no writing except the designed text.
+- **The look to match:** takes 1–8 as delivered. Not attached (image references only).
+
+## Inspiration for each cut (study only, never attached)
+
+| Cut | StillsLab | FrameThrower (animation library) |
+| --- | --- | --- |
+| 1–3 Stan back at his corner; Chaz and Ron pass | Paperman 34 (the floor emptying at desk height); Totoro 222 (the empty chairs with their owners' things left on them) | A Good Librarian Like a Good Shepherd ep 11: a man in a white shirt and red tie alone at a desk in an open-plan office ([view](https://framethrower.ai/animation/a-good-librarian-like-a-good-shepherd-2014?clip=0970)); Erased ep 3: a man at a desk among empty desks ([view](https://framethrower.ai/animation/erased-2016?clip=0254)) |
+| 4–5 The elevators | Across the Spider-Verse 467 (the others' lives lit beyond a doorway, the frame within the frame); Totoro 220 (others' lives happening somewhere else) | You Are Ms. Servant ep 10: hands reaching for closing elevator doors ([view](https://framethrower.ai/animation/you-are-ms-servant-2024?clip=0791)) |
+| 6 Gary | — | Gintama ep 18: absorbed in painting a figurine ([view](https://framethrower.ai/animation/gintama-2006?clip=1872)) |
+| 7 The empty corridor | Perfect Blue 48 (an empty corridor, lift doors at the far end: the first time the picture stays); Totoro 70 (an empty corridor held as if someone might still walk through) | BARTENDER Glass of God ep 6: a long, empty office hallway ([view](https://framethrower.ai/animation/bartender-glass-of-god-2024?clip=0433)); Classroom of the Elite ep 4: an empty hallway leading to an elevator ([view](https://framethrower.ai/animation/classroom-of-the-elite-2017?clip=0222)) |
+| 8 Stan alone | Paperman 27, 31 (a tiny figure made small by the architecture); Paperman 41, 50 (the body language of the realisation, kept small) | World Trigger S2 ep 9: a man in a suit alone at his desk ([view](https://framethrower.ai/animation/world-trigger-season-2-2021?clip=0995)); [all results](https://framethrower.ai/animation?q=a%20lonely%20man%20sitting%20alone%20at%20his%20desk%20in%20an%20empty%20open-plan%20office%2C%20everyone%20else%20gone) |
+
+## The prompt
+
+```text
+# AUTEUR VIDEO PROMPT
+## THE D-WORD — TAKE 9 · EVERYONE HAS SOMEWHERE TO BE · STAN'S CORNER, THE CORRIDOR, THE BREAK ROOM
+References: @Image 1 — model sheet: STAN · @Image 2 — model sheet: CHAZ · @Image 3 — model sheet: RON · @Image 4 — model sheet: PIPER · @Image 5 — model sheet: KAREN · @Image 6 — model sheet: GARY · @Image 7 — background design: Stan's Corner from the aisle, the STAN / MANAGER nameplate · @Image 8 — background design: the corridor and its two elevators · @Image 9 — background design: the break room · @Image 10 — prop sheet: THE EXTENDED BREAK (Piper's pink phone, Karen's plum handbag and black phone; only these props from the sheet)
+Reference mode · 30 s · 8 cuts · 16:9 · 2D cel animation, adult comedy · spoken English: one voice, one line · no music
+
+## SCENE INTENT
+Everyone has somewhere to be. Stan goes back to his corner and sits; his two slackers come down the aisle on their way out for food, still bickering over Chaz's phone, and walk straight past without a glance. Piper, Chaz and Ron pile into one elevator, laughing; Karen takes the other on her phone; Gary is happy alone with his siege. Their lives carry on bright and busy without Stan watching. Then the corridor stands empty, and Stan sits alone at his corner with the aisle empty behind him. Hell stays bright and fun; Stan is lonely inside it. The audience should feel, for the first time, the quiet around him.
+
+## GLOBAL LOCKS
+Style — 2D cel animation exactly in the style of the references: clean dark-brown line of even weight, flat fill with one soft cel-shade tone, painted backgrounds in warm mauves, browns and reds. Every character on model in every drawing, with their sheet proportions. 2D cel animation only: not 3D, not CG, not photoreal, not anime.
+Character model — STAN on model as @Image 1: tall and thin, olive-green skin, messy brown hair, dark curved horns dark all the way to the tips, pointed ears with red-pink insides, heavy-lidded red-brown eyes, a small chin beard; white shirt with rolled sleeves, loose dark-red tie, grey-brown trousers, black shoes; hands with short plain nails; no glasses, no tail, no lanyard. CHAZ on model as @Image 2: lanky, pale pink skin, wild reddish-brown hair, short cream horns, ear piercings, small fangs, blue headphones round his neck (never on his head), black hoodie printed with a cream X-eyed dripping smile, tattooed forearms, ripped dark jeans, black high-tops; no tail. RON on model as @Image 3: huge and broad, orange skin, a man's face with a grey goatee (not an animal muzzle), grey hair, cream ram horns curling round his ears, navy polo with a pale stripe at collar and cuffs, black trousers, a brown fluffy tail with a cream tip. PIPER on model as @Image 4: brown skin, long wavy peach-pink hair, cream horns fading to violet, gold hoops and bangles, white crop top under an off-the-shoulder white jacket, pink leggings with cream stripes, white heeled boots. KAREN on model as @Image 5: a sleek blonde chin-length bob, short black horns, gold earrings, dark lipstick, black trouser suit, white blouse, pink pumps, a thin black devil's tail with an arrow tip. GARY on model as @Image 6: thin, grey-beige skin, a thin man's face, brown side-parted hair, small black horns tipped teal, round wire glasses, argyle sweater vest in plum and brown, brown tie, lanyard ID, tan shorts, white socks. Each character appears once in a layout, never twice. Background clerks only small and far off, none of them green-skinned. No sheet backdrops, no names or captions.
+Costume override — none: everyone wears exactly what their sheet shows.
+Background continuity — Stan's Corner from the aisle as @Image 7, exactly the layout of the film's opening: his L-shaped desk, monitor, lava lamp, the horned skull mug, the worn swivel chair, the brass STAN / MANAGER nameplate on the partition by the aisle; the aisle running back through the cubicles to the long window of lava. The corridor as @Image 8: the red runner, the two elevators under their horn emblems at the right, the wall clock, the noticeboard, the bench and the plant at the left, the window of fire at the far end. The break room as @Image 9: the round table with its red chairs, the empty red couch, the lava lamp.
+Props and their state — PIPER'S PINK PHONE as @Image 10 (rose pink with gold edges and a gold horn logo), on a video call. KAREN'S PLUM HANDBAG and black phone as @Image 10. Chaz's own phone in his hand (a dark phone in a grey case). Gary's Siege of Heaven on the round table. The terminals still read SOUL INTAKE 000. No real skulls, no laptop, no cup or trophy in anyone's hands, no noodles yet.
+
+## COLOUR KEY
+The office's own warm mauves, browns and brick reds; the cream ceiling tone; the orange-red lava glow from the back window and the corridor's window of fire. Bright and lively all the way through, never desaturated: Chaz's pink and black, Ron's orange and navy, Piper's peach and white, Karen's black and blonde, Gary's plum argyle, Stan's olive green and white shirt. The empty corridor and the empty aisle keep exactly the same bright colours as when they were full.
+Influences, each with its purpose — Perfect Blue: the empty place held after the others have gone; isolation by composition. Paperman: the floor at desk height, the figure made small by the architecture. My Neighbor Totoro: the others' lives happening somewhere else; the empty corridor held as if someone might still walk through. Family Guy and The Office (UK): the background jokes. Character animation: Chaz as Helluva Boss and Smiling Friends, loose; Ron as Hotel Transylvania's big warm movement (movement only, not its 3D look); Piper as Helluva Boss, big gestures; Karen as Archer and Inside Job, sharp; Gary as Inside Job, fussy; Stan as BoJack Horseman and Archer, minimal. Grammar, never imitation: everything stays in the references' 2D style.
+Layout and timing — flat layouts; Stan's Corner from the aisle exactly as the opening's layout, horizon line at desk height; the corridor square-on down its length; painted backgrounds held still; character animation on twos, snappy poses, clean holds; the others energetic; Stan moves least of anyone; cuts 7 and 8 long, still holds. No camera moves, no depth of field, no lens effects.
+
+## VOICE DNA (immutable)
+KAREN: Fast New York American. A woman in her forties with a brisk, clipped alto; impatient, efficient, dry. She talks while doing something else and never finishes a pause for anyone.
+Only Karen speaks a line. Everyone else's talk is indistinct chatter and laughter with no clear words. Stan says nothing.
+
+## AUDIO DESIGN
+The floor emptying: chatter and laughter moving away, footsteps, a far-off cheer; Chaz and Ron's indistinct bickering; the elevator's chime and its doors; Piper's laughter and the tinny call; Karen's heels and voice; Gary's contented hum in the empty break room. In the empty corridor: the elevator hum fading to nothing. On Stan alone: only the faint fluorescent hum; nothing else. No music.
+
+## OPENING LAYOUT
+Stan's Corner from the aisle as @Image 7, exactly the opening's layout: the desk and worn chair in the left half, the brass nameplate on the partition by the aisle, the aisle running back to the lava window; a few clerks far off down the aisle, leaving in small groups.
+
+## CUT-BY-CUT BREAKDOWN
+### CUT 1 — back to his corner
+[TIME] 0.0–4.0 s
+[LAYOUT] the opening layout; Stan's Corner from the aisle; background held.
+[STAGING] Stan walks in along the aisle from the left, past empty chairs with jackets and mugs left on them, and sits down in his worn chair facing his monitor.
+[ACTING] Slow, unhurried; the chair creaks as he sits. Far down the aisle, small clerks head out laughing, one doing a little dance.
+[SFX] his footsteps; the chair's creak; far-off chatter and laughter.
+[STATE OUT] Stan seated at his desk, facing his monitor.
+### CUT 2 — they walk past
+[TIME] 4.0–8.5 s
+[LAYOUT] as cut 1; background held.
+[STAGING] Chaz and Ron come down the aisle from the back toward the front, side by side, heads together over Chaz's phone; they pass Stan's nameplate and walk out of the layout at the left.
+[ACTING] They bicker happily over something on the phone, Ron pointing at it, Chaz shaking his head and laughing. As they reach the nameplate, Stan looks up at them, the same look and the same spot as the opening; they do not look at him and walk straight past.
+[DIALOGUE] (Chaz and Ron's talk indistinct, no words)
+[SFX] their bickering and laughter going by.
+[STATE OUT] Stan looking up at the empty aisle where they passed.
+### CUT 3 — one beat
+[TIME] 8.5–10.0 s
+[LAYOUT] Stan from the chest up at his desk, three-quarter, the aisle behind him; background held.
+[ACTING] Stan still looking where they went. One beat. Then his eyes drop back to his monitor.
+[SFX] their voices fading away.
+[STATE OUT] Stan looking at his monitor.
+### CUT 4 — the elevator
+[TIME] 10.0–14.0 s
+[LAYOUT] the corridor as @Image 8, square-on down its length, the left elevator at the right side; background held.
+[STAGING] Piper walks to the left elevator holding her pink phone up on a video call, laughing, and steps in; at the last second Chaz and Ron run in from the near end and squeeze in after her; the doors slide shut on Ron's fluffy tail, which wriggles and pops free inside.
+[ACTING] Piper waving to her call; Chaz and Ron laughing, Ron's tail flailing in the doors.
+[DIALOGUE] (their chatter and laughter indistinct, no words)
+[SFX] the chime; the doors; laughter muffled behind them.
+[STATE OUT] the left elevator's doors shut.
+### CUT 5 — the other elevator
+[TIME] 14.0–18.0 s
+[LAYOUT] Karen at the right elevator's open doors, from the knees up; background held.
+[STAGING] Karen alone, her plum handbag on her shoulder, her black phone at her ear.
+[ACTING] She steps in without looking up, presses the button with a pink-nailed finger, turns, and the doors close in front of her while she talks.
+[DIALOGUE] / V.O. KAREN (about 14.6 to 16.0 s): "No, I said the blue one." — brisk, on the phone.
+[SFX] the chime; the doors closing.
+[STATE OUT] the right elevator's doors shut.
+### CUT 6 — Gary
+[TIME] 18.0–21.0 s
+[LAYOUT] the break room as @Image 9, the round table square-on, Gary from the waist up at it, the empty couch behind; background held.
+[ACTING] Gary alone, absorbed in his siege, painting a tiny soldier, humming; the whole room empty and bright around him.
+[SFX] his contented hum; the brush tapping.
+[STATE OUT] Gary happily painting.
+### CUT 7 — the empty corridor
+[TIME] 21.0–24.0 s
+[LAYOUT] the corridor as @Image 8, square-on down its length, both elevators shut; background held.
+[ACTING] Nothing moves. The corridor is empty, bright and still, held.
+[SFX] the elevator hum fading to nothing.
+[STATE OUT] the empty corridor.
+### CUT 8 — Stan alone
+[TIME] 24.0–30.0 s
+[LAYOUT] as cut 1, Stan's Corner from the aisle, the aisle empty behind him all the way to the lava window; background held.
+[ACTING] Stan alone at his desk, hands on the keyboard but not typing. He looks once down the empty aisle, then back at his monitor. A long, still hold; one slow blink. Nothing else moves.
+[SFX] the faint fluorescent hum only.
+[STATE OUT] Stan alone at his corner, the floor empty behind him.
+
+## PERFORMANCE ARC
+Stan: back to his desk → looks up as they pass (the same look as the opening) → they don't stop → a beat → alone, still. The others: bright, busy, laughing, gone to their own lives.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+A composition repeated from the beginning with a changed meaning: the aisle layout where, in the film's opening, a clerk stopped at the corner for Stan; now they walk past. The first hold on Stan after everyone has gone.
+
+## ANIMATION LOCKS
+On model in every drawing. Timing on twos; the others' movement lively; Stan's holds long and still. Mouths move only on their own lines and laughs; only Karen's mouth speaks a line, in sync. Hands with four fingers and a thumb, as on the sheets; Stan's nails short and plain. Horns, ears, tails and hair keep their drawn shapes. Each phone keeps its own colour in every drawing. No morphing between drawings, no motion blur.
+
+## AUDIO LOCKS
+One line, said a single time, word for word: KAREN "No, I said the blue one." Only Karen speaks a line; everyone else's talk is indistinct. Stan says nothing. No music.
+
+## CONTINUITY LOCKS
+[POSITIVE] every character on model, each once per layout · Stan's Corner from the aisle exactly as the opening's layout, @Image 7 · the corridor and its two elevators as @Image 8 · the break room as @Image 9 · Piper's pink phone, Karen's plum handbag as @Image 10 · bright colours all the way through
+[NEGATIVE] 3D, CG, photoreal or live-action rendering · lens effects · a camera move · a look out at the viewer · any spoken line other than Karen's · a character drawn twice · Stan with glasses, teal horn tips, a tail, a lanyard or long black nails · Chaz with headphones on his head or a tail · Ron with an animal muzzle or an arrow tail · Gary bald or goat-faced · Piper with short hair or striped stockings · Karen with long hair or no horns · a green-skinned clerk · a real skull · noodles · a phone that changes colour · a nameplate anywhere but on Stan's partition · signs or writing other than the nameplate · desaturated or gloomy colour · music
+
+## GENERATION PRIORITY ORDER
+1. The 2D cel style and every character on model  2. Chaz and Ron walking past Stan's nameplate without stopping, Stan looking up  3. The others' bright, busy exits (the elevators), Karen's one line in sync  4. The empty corridor held, then Stan held alone  5. Stan's Corner exactly as the opening's layout
+
+## FINAL STATE
+The first quiet that isn't a joke: everyone has somewhere to be, the office is as bright as ever, and the man at the corner is the only one left in it.
+```
+
+## Take log
+
+- Package written 2 December 2026. Karen's line (L47) waiting for the author's approval. Waiting for the author's
+  CapCut take.
