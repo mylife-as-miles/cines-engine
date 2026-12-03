@@ -35,10 +35,16 @@
    "min_return_s": 2.5,
    "fade_in_s": 0.15
   },
-  "clip_fade_s": 0.01,
+  "clip_fade_s": 0.025,
   "end_screen_s": 8.0,
   "clip_boost_cap_db": 6.0,
-  "silence_fade_out_s": 0.12
+  "silence_fade_out_s": 0.12,
+  "never_play_audio_from": [
+   "crownfall",
+   "claude-game/",
+   "claude-blender/"
+  ],
+  "never_play_audio_why": "Crownfall's music is never played (rights unconfirmed): no clip from claude-game/ plays its sound. The Blender film's clips are silent (claude-blender/). A clip from these sources marked audio true is played picture only and listed in report.json clip_audio_refused."
  },
  "beds": {
   "music": {

@@ -26,7 +26,7 @@ the mix settings), audio/vo/words.json and lines.json (the narration clock). Not
    segment with src starts its bed there; otherwise the bed carries on from where it last stopped. Either way it starts
    on the downbeat that lands on the segment's first word. Segments that meet crossfade (crossfade_s, centred on the
    turn); a gap is a stop-down. The closing bed is aligned so the take's end lands on the last frame.
-3. Film clips: each insert with audio true is cut from its source at srcIn for t1 - t0, with 10 ms fades, on its own
+3. Film clips: each insert with audio true is cut from its source at srcIn for t1 - t0, with 25 ms fades, on its own
    stem. Its level: the clip's own gated loudness (the BS.1770 relative gate leaves out its pauses, so a line of
    dialogue reads as the line) is brought to the narration's loudness as it plays in the mix (Lv + 3 dB, the voice being
    in both channels), plus the insert's gain dB. A clip with no line in it (room tone, a held look) is not pushed up to
@@ -381,6 +381,9 @@ def main():
     if nofx: cs['cues'] = []
     ip = os.path.abspath(A[A.index('--inserts') + 1]) if '--inserts' in A else os.path.join(ROOT, 'out', 'inserts.json')
     inserts = json.load(open(ip))['inserts'] if os.path.exists(ip) else []
+    for it in inserts:                                              # sources whose sound is never played
+        if it.get('audio') and any(k in it['src'] for k in MX.get('never_play_audio_from', [])):
+            it['audio'] = False; it['audio_refused'] = True
     N = int(round(T * SR)); nc = N // HOP + 1; tt = np.arange(nc) / RATE
     report = {'cuesheet': os.path.relpath(cs_path, ROOT) if os.path.exists(cs_path) else None, 'effects_included': not nofx,
               'inserts': os.path.relpath(ip, ROOT) if os.path.exists(ip) else None, 'total': T}
@@ -454,8 +457,10 @@ def main():
 
     # ---------------- 3. film clips' own sound ----------------
     clips = np.zeros((N, 2), np.float32); cliplog = []
+    never = MX.get('never_play_audio_from', [])
     for it in inserts:
         made = None
+        if it.get('audio_refused'): report.setdefault('clip_audio_refused', []).append({'name': it['name'], 'src': it['src'], 't0': it['t0']})
         if not it.get('audio'):
             # a picture-only clip may carry the film's own made sound instead (its effects alone, never its music):
             # the sound map's made_sound entries, by source, source seconds and video seconds

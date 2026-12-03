@@ -13,7 +13,8 @@
    energy above 7 kHz in 2 ms frames against the median there (a click is a step and a burst of top end at once).
    Then a scan of the whole music stem for isolated sample jumps (a second difference 25 times its local level).
 3. Film clips: for each insert with its own sound, its loudness on the clips stem, the music stem under it (only the
-   air floor should be there) and the narration under it.
+   air floor should be there), and whether it clears the voice: the narration's speaking time inside it (10 ms frames
+   over -45 dBFS), any word overlapping it, and the gaps to the words either side.
 4. The voice/music gap by chapter and by bed, the effects by class, from report.json.
 """
 import json, os, subprocess, sys
@@ -113,10 +114,20 @@ def main():
     print(f'music stem: {len(jumps)} isolated sample jumps, {len(near)} of them at a join', flush=True)
     # clips
     cl = []
+    W = json.load(open(os.path.join(ROOT, 'audio', 'vo', 'words.json')))['words']
+    nar = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
     for c in R.get('clips', []):
         a, b = c['t0'], c['t1']
-        cl.append({'name': c['name'], 't0': a, 't1': b, 'clip_lufs': round(loud(seg(st['clips'], a, b)), 1), 'music_under_lufs': round(loud(seg(st['music'], a + 0.05, b - 0.05)), 1),
-                   'voice_under_lufs': round(loud(seg(st['voice'], a + 0.05, b - 0.05)), 1), 'mix_lufs': round(loud(seg(wav, a, b)), 1)})
+        v = seg(nar, a, b); v = v if v.ndim == 1 else v.mean(axis=1); h = SR // 100; nv = len(v) // h
+        talk = (10 * np.log10((v[: nv * h] ** 2).reshape(nv, h).mean(axis=1) + 1e-12) > -45).sum() * 0.01 if nv else 0.0
+        before = max([w['t1'] for w in W if w['t1'] <= a + 0.3] or [0.0]); after = min([w['t0'] for w in W if w['t0'] >= b - 0.3] or [R['total']])
+        inside = [w['w'] for w in W if w['t0'] < b and w['t1'] > a]
+        cl.append({'name': c['name'], 'seq': c.get('seq'), 'made_sound': bool(c.get('made_sound')), 't0': a, 't1': b, 'clip_lufs': round(loud(seg(st['clips'], a, b)), 1),
+                   'level_re_voice_in_mix_db': c.get('level_re_voice_in_mix_db'),
+                   'music_under_lufs': round(loud(seg(st['music'], a + 0.05, b - 0.05)), 1),
+                   'narration_speaking_s': round(float(talk), 2), 'words_overlapping': inside,
+                   'gap_after_last_word_s': round(a - before, 2), 'gap_before_next_word_s': round(after - b, 2),
+                   'clears_the_voice': bool(talk <= 0.05 and not inside), 'mix_lufs': round(loud(seg(wav, a, b)), 1)})
     out['clips'] = cl
     for c in cl: print('clip', c)
     out['voice_music_gap'] = {'median': R['master']['music_minus_voice_in_speech_db'], 'by_chapter': R['master']['music_minus_voice_by_chapter_db'],
