@@ -944,14 +944,17 @@ def mum(W):
         under 128 would be read as MIDI)"""
         return phrase.play(list(ns), voice, np.random.default_rng(seed), vel=vel).mean(axis=1)
 
-    # the MESSAGE n card (five times, and it must stay pleasant): a soft double buzz under a two-note marimba ping rising a
-    # fourth (B-flat5 -> E-flat6, real marimba, VCSL CC0) with a faint glass E-flat7 on top. Not the library's receive
-    # (G6 -> E-flat6 glass, the messages arriving in the chat) or notify (the group pings)
-    bz = np.zeros(int(0.3 * SR)); place(bz, buzz_pulse(0.08, f=175, seed=3), 0.0); place(bz, buzz_pulse(0.08, f=175, seed=4), 0.12, 0.9)
-    x = np.zeros(int(1.3 * SR)); place(x, norm(hp(bz, 120)) * 0.3, 0.02); place(x, norm(notes('marimba', [(0, 'Bb5', 0.8), (0.085, 'Eb6', 1.0)])), 0.0)
-    place(x, glass(hz('Eb7'), 0.5, 10) * 0.1, 0.085)
-    W('msg_card', ring_to(x, 1.2), "a two-note marimba ping B-flat5 -> E-flat6 (earshot's marimba, VCSL CC0) over a soft double vibration "
-      "buzz (two 80 ms motor pulses), a faint glass E-flat7 on top: the MESSAGE n card", ES_SRC, ES_LIC)
+    # the MESSAGE n card (five times, and it must stay pleasant): two round sine pops rising a fourth (B-flat5, E-flat6,
+    # 90 ms apart) with a short damped marimba E-flat6 on the second (real marimba, VCSL CC0). It reads >99 % 'a message
+    # notification pop' and 62 % 'a pleasant notification ding' against an error sound (20 %); the first version, a marimba
+    # pair over a vibration buzz, read 80 % a doorbell, and pairs on FM bell, kalimba, glockenspiel, music box and earshot's
+    # notify designs read as a doorbell or an error sound. Not the library's receive (the messages arriving in the chat) or notify
+    def bloop(f0, f1, d=0.09, k=38):
+        y, ph2 = glide(f0, f1, d, 0.03, k); return fade(y + 0.15 * np.sin(2 * ph2) * np.exp(-50 * T(d)), 0.001, 0.02)
+    x = np.zeros(int(0.5 * SR)); place(x, bloop(hz('Bb5') * 0.6, hz('Bb5')), 0.0); place(x, bloop(hz('Eb6') * 0.6, hz('Eb6')), 0.09)
+    mb = notes('marimba', [(0, 'Eb6', 1.0)], vel=0.5)[: int(0.35 * SR)]; place(x, fade(mb, 0.0005, 0.175) * 0.5, 0.09)
+    W('msg_card', fade(x, 0.0005, 0.05), "two round sine pops gliding up to B-flat5 and E-flat6, 90 ms apart, with a short damped marimba E-flat6 "
+      "(earshot's marimba, VCSL CC0) on the second: the MESSAGE n card", ES_SRC, ES_LIC)
 
     # the phone buzzing on the table (the coffee table in Q01, the bedside table at 6 a.m.): earshot phone/vibrate, two
     # bursts 0.75 s apart
@@ -981,11 +984,10 @@ def mum(W):
     W('glitter', glitter(), '26 tiny bell pings (partials 1, 2.76, 5.4) in E-flat major pentatonic falling from B-flat7 to E-flat6 over 2 s, '
       'over soft 5-14 kHz air: glitter falling')
 
-    # the forward: a rising swish (600 Hz -> 5.2 kHz) with a small tonal flick up to E-flat7 as it leaves
-    x = np.zeros(int(0.6 * SR)); place(x, swept_air(0.42, [600, 1500, 3200, 5200], 1.6, 71, 0.65), 0.0)
-    gl, _ = glide(hz('Bb5'), hz('Eb7'), 0.22, 0.18, 14); place(x, gl * 0.18, 0.18)
-    W('forward_whoosh', fade(x, 0.002, 0.08), 'air through a band-pass rising 600 Hz -> 5.2 kHz in 0.42 s, with a sine flicking up B-flat5 -> '
-      'E-flat7 at -15 dB as it leaves: a message forwarded, sent flying')
+    # the forward: earshot send/swoosh (a short thin swoosh), >99 % 'a fast whoosh of something sent flying away'; a band-
+    # passed air sweep with a tonal flick read 72 % a laser
+    W('forward_whoosh', fade(one('send/swoosh'), 0.002, 0.05), 'earshot send/swoosh (a thin stick swung fast through the air, a short swoosh): '
+      'a message forwarded, sent flying', ES_SRC, ES_LIC)
 
     # "Your heart rate is now a sport": a monitor beep on B-flat5 speeding up, ten beeps in 1.3 s (gaps 0.24 -> 0.06 s)
     gaps = np.geomspace(0.24, 0.06, 9); ts = np.concatenate([[0], np.cumsum(gaps)]); x = np.zeros(int((ts[-1] + 0.3) * SR))
@@ -998,41 +1000,39 @@ def mum(W):
     W('kettle', fade(lp(varispeed(kt[int(3.3 * SR): int(5.5 * SR)], -4), 9000), 0.05, 0.3),
       'earshot kettle/whistle (a kettle whistling on the stove), 3.3-5.5 s, lowered 4 semitones by varispeed, low-passed at 9 kHz', ES_SRC, ES_LIC)
 
-    # the voice-note play/pause button and the record button: a soft tactile tap (earshot tap/tone) with a tiny blip
-    tap = one('tap/tone')
-    def blip(a, b):
-        y, _ = glide(hz(a), hz(b), 0.12, 0.05, 22); return fade(y, 0.002, 0.03)
-    for name, (a, b, g, what) in {'play_click': ('Bb5', 'Eb6', 0.25, 'the voice-note play or pause button'),
-                                  'rec_start': ('Bb5', 'Eb6', 0.4, 'recording a voice note: the record button pressed'),
-                                  'rec_stop': ('Eb6', 'Bb5', 0.4, 'the recording stopped')}.items():
-        x = np.zeros(int(0.35 * SR)); place(x, norm(tap) * 0.9, 0.0); place(x, blip(a, b) * g, 0.03 if name == 'play_click' else 0.04)
-        W(name, fade(x, 0.0005, 0.03), f'earshot tap/tone (a soft tactile tap) with a small sine blip {a} -> {b}: {what}', ES_SRC, ES_LIC)
+    # the voice-note play/pause button and the record buttons: earshot's clicks (a soft tap with a tonal blip read as a
+    # water drop, 87-94 %)
+    W('play_click', fade(one('click/mouse'), 0.0005, 0.03), 'earshot click/mouse (a mouse button clicked): the voice-note play or pause button', ES_SRC, ES_LIC)
+    W('rec_start', fade(one('success/click'), 0.0005, 0.03), 'earshot success/click (a small click and a brighter click after it): the record button', ES_SRC, ES_LIC)
+    W('rec_stop', fade(one('click/trackpad'), 0.0005, 0.03), 'earshot click/trackpad (a trackpad clicked): the recording stopped', ES_SRC, ES_LIC)
 
-    # typing on a phone screen (soft glass taps), the typing dots, a single screen tap
-    ht = lp(one('hover/tone'), 7000)
+    # typing on a phone screen (soft light key taps; fingertip and tone taps read as popcorn), the typing dots, one screen tap
+    tl = lp(one('type/light'), 8000)
     def taps(n, seed, src, gmin=0.08, gmax=0.15):
         r = rng(seed); t0 = 0.0; y = np.zeros(int((n * gmax + 0.3) * SR))
         for _ in range(n): place(y, norm(src) * r.uniform(0.6, 1.0), t0); t0 += r.uniform(gmin, gmax)
         return y[: int((t0 + 0.15) * SR)]
-    W('typing_taps', fade(taps(10, 3, ht), 0.0005, 0.05), 'ten soft fingertip taps on glass (earshot hover/tone, low-passed at 7 kHz), '
-      '80-150 ms apart: a thumb typing on a phone', ES_SRC, ES_LIC)
-    W('screen_tap', fade(ht, 0.0003, 0.02), 'one soft fingertip tap on a phone screen (earshot hover/tone, low-passed at 7 kHz)', ES_SRC, ES_LIC)
+    W('typing_taps', fade(taps(10, 3, tl), 0.0005, 0.05), 'ten light key taps (earshot type/light, low-passed at 8 kHz), 80-150 ms apart: '
+      'a thumb typing on a phone', ES_SRC, ES_LIC)
+    W('screen_tap', fade(one('click/trackpad'), 0.0003, 0.02), 'earshot click/trackpad: a tap on a phone screen button', ES_SRC, ES_LIC)
     x = np.zeros(int(1.7 * SR))
     for k in range(2):
         for i, nm in enumerate(('Eb6', 'G6', 'Bb6')):
             tt = T(0.09); place(x, np.sin(2 * np.pi * hz(nm) * tt) * np.exp(-tt / 0.025) * np.minimum(1, tt / 0.004), k * 0.75 + i * 0.16, 0.7 + 0.15 * i)
     W('typing_dots', fade(x, 0.0005, 0.05), 'the typing dots: three soft sine blips rising E-flat6 G6 B-flat6, 0.16 s apart, twice')
-
-    # the delete key held: soft key clicks (earshot type/soft) speeding up from 0.13 to 0.04 s apart over 1.6 s
-    ty = one('type/soft'); r = rng(8); x = np.zeros(int(1.8 * SR)); t0 = 0.0
+    # the delete key held: a light key tap repeated faster and faster, 0.16 -> 0.075 s apart over 1.6 s (faster read as a
+    # machine gun or a drum roll)
+    r = rng(8); x = np.zeros(int(1.9 * SR)); t0 = 0.0; tk = one('type/light')[: int(0.15 * SR)]
     while t0 < 1.6:
-        place(x, norm(ty) * (0.75 + 0.25 * r.random()), t0); t0 += 0.13 * (0.04 / 0.13) ** (t0 / 1.6)
-    W('delete_run', fade(lp(x, 7500), 0.0005, 0.08), 'one soft key press (earshot type/soft) repeated faster and faster, 0.13 -> 0.04 s apart, '
+        place(x, norm(tk) * (0.75 + 0.25 * r.random()), t0); t0 += 0.16 * (0.075 / 0.16) ** (t0 / 1.6)
+    W('delete_run', fade(lp(x, 8000), 0.0005, 0.08), 'one light key tap (earshot type/light) repeated faster and faster, 0.16 -> 0.075 s apart, '
       '1.6 s: the delete key held down, the paragraph deleting itself', ES_SRC, ES_LIC)
 
     # the scoreboard: a referee's whistle and a sports crowd cheering (2 s of earshot crowd/cheer)
     W('referee_whistle', fade(one('whistle/referee'), 0.001, 0.05), 'earshot whistle/referee (a referee whistle, a short shrill blast)', ES_SRC, ES_LIC)
-    W('crowd_cheer', fade(one('crowd/cheer', 1.4, 3.4), 0.08, 0.6), 'earshot crowd/cheer (a crowd cheering and whooping), 1.4-3.4 s', ES_SRC, ES_LIC)
+    c3 = norm(es('crowd/cheer', 3, 3)[int(0.3 * SR): int(2.3 * SR)]); c1 = norm(es('crowd/cheer', 1, 3)[int(2.5 * SR): int(4.5 * SR)]); n_ = min(len(c1), len(c3))
+    W('crowd_cheer', fade(c3[:n_] + 0.7 * c1[:n_], 0.05, 0.6), 'earshot crowd/cheer (seed 11), take 3 at 0.3-2.3 s with take 1 at 2.5-4.5 s (-3 dB): '
+      'a crowd cheering and whooping (one window alone read as applause)', ES_SRC, ES_LIC)
 
     # "the final boss is coming": an 8-bit slam (a square wave diving 420 -> 60 Hz with chip noise), a quick falling
     # arpeggio C5 G4 E-flat4 C4, "dun, dun" on C3, then a held A-flat2 + E-flat3 sagging with vibrato
@@ -1051,12 +1051,12 @@ def mum(W):
     W('boss_sting', fade(x, 0.0005, 0.2), 'a game boss sting in 8-bit square waves: the slam, a quick fall C5 G4 E-flat4 C4, "dun, dun" on C3, '
       'then A-flat2 and E-flat3 held 0.9 s, sagging with vibrato')
 
-    # SUBSCRIBE pressed: a chunky push button (earshot switch/push), a round bubble pop and a glockenspiel-like E-flat7
-    x = np.zeros(int(0.9 * SR)); place(x, norm(one('switch/push')) * 0.9, 0.0)
-    pp, _ = glide(hz('Bb4'), hz('Bb5'), 0.09, 0.035, 38); place(x, fade(pp, 0.001, 0.02) * 0.5, 0.05)
-    place(x, bell(hz('Eb7'), 0.8, 4.0, ((1, 1, 1), (2.76, 0.3, 2.2), (5.4, 0.1, 3.5))) * 0.45, 0.09)
-    W('subscribe_press', fade(x, 0.0005, 0.2), 'earshot switch/push (a push button pressed and released), a round pop B-flat4 -> B-flat5 and a '
-      'bell-like E-flat7: the SUBSCRIBE sticker pressed', ES_SRC, ES_LIC)
+    # SUBSCRIBE pressed: a chunky push button (earshot switch/push), a round bubble pop and the library's bulb sparkle at
+    # -10 dB (a bell on top read 70 % a doorbell)
+    x = np.zeros(int(1.6 * SR)); place(x, norm(one('switch/push')) * 0.9, 0.0)
+    pp, _ = glide(hz('Bb4'), hz('Bb5'), 0.08, 0.03, 40); place(x, fade(pp, 0.001, 0.02) * 0.6, 0.05); place(x, lib('bulb') * 0.3, 0.1)
+    W('subscribe_press', fade(x, 0.0005, 0.2), "earshot switch/push (a push button pressed and released), a round pop B-flat4 -> B-flat5 and the library's "
+      'bulb sparkle at -10 dB: the SUBSCRIBE sticker pressed', ES_SRC, ES_LIC)
 
     # the heart under the rose: a round pop rising 260 -> 820 Hz and a little celesta G6 B-flat6
     pp, ph_ = glide(260, 820, 0.12, 0.05, 26); pp = pp + 0.2 * np.sin(2 * ph_) * np.exp(-40 * T(0.12))
@@ -1087,10 +1087,13 @@ def mum(W):
     W('sad_trombone', fade(x, 0.002, 0.2), 'a synthesised muted brass (17 harmonics, a plunger "wah" opening 600 Hz -> 2.2 kHz and closing on each note) '
       'falling B-flat3 A3 A-flat3 G3, the last held with vibrato: wah-wah-wah-waaah')
 
-    # Mum shouting into the phone held flat like a sandwich: a muffled mic bump (a low thump and a little crackle, saturated)
-    t2 = T(0.3); th = np.sin(2 * np.pi * np.cumsum(70 + 90 * np.exp(-t2 / 0.02)) / SR) * np.exp(-12 * t2)
-    W('mic_bump', fade(np.tanh(2.5 * (th + bp(rng(9).standard_normal(len(t2)), 800, 4000) * np.exp(-t2 / 0.03) * 0.4)), 0.0005, 0.05),
-      'a phone microphone knocked: a 160 -> 70 Hz thump with a 0.8-4 kHz crackle, softly saturated, 0.3 s')
+    # Mum shouting into the phone held flat like a sandwich: the phone's microphone crackling (14 short saturated noise
+    # bursts, 0.5-6 kHz, in 0.3 s); every thump tried read as a kick drum
+    r = rng(4); cr = np.zeros(int(0.35 * SR))
+    for _ in range(14):
+        s0 = int(r.uniform(0, 0.3) * SR); L = int(r.uniform(0.002, 0.012) * SR); cr[s0:s0 + L] += r.standard_normal(len(cr[s0:s0 + L])) * r.uniform(0.3, 1)
+    W('mic_bump', fade(np.tanh(4 * bp(cr, 500, 6000)), 0.0005, 0.05), "a phone microphone crackling: 14 short noise bursts (2-12 ms) band-passed "
+      '0.5-6 kHz and saturated, 0.35 s')
 
     # calling: three soft keypad beeps (generic dual tones), and the ringback (two soft 400 + 450 Hz "brr" bursts)
     x = np.zeros(int(0.55 * SR))
@@ -1102,14 +1105,21 @@ def mum(W):
     W('ringback', lp(x, 3000), 'the ringing tone heard while calling: two soft 0.4 s bursts of 400 + 450 Hz, 0.2 s apart')
 
     # earshot's designs as they come
-    W('meow', fade(one('cat/meow'), 0.002, 0.1), 'earshot cat/meow (a cat meowing up close): the waving cat', ES_SRC, ES_LIC)
+    W('meow', fade(es('cat/meow', 2, 3), 0.002, 0.1), 'earshot cat/meow (seed 11, take 2 of 3; take 1 read as a dog whining): the waving cat', ES_SRC, ES_LIC)
     W('cat_hiss', fade(one('cat/hiss'), 0.002, 0.1), "earshot cat/hiss: the chain letter's little black cat", ES_SRC, ES_LIC)
     W('thunder_small', fade(lp(one('thunder/roll', 0, 2.2), 3000), 0.05, 0.6), 'earshot thunder/roll, its first 2.2 s, low-passed at 3 kHz: '
       'a small storm over last week\'s forward', ES_SRC, ES_LIC)
     W('hug_rustle', fade(one('cloth/rustle'), 0.005, 0.1), 'earshot cloth/rustle (clothing rustling): hugging the phone', ES_SRC, ES_LIC)
     W('retro_pop', fade(one('pickup/chip'), 0.0005, 0.05), 'earshot pickup/chip (an 8-bit item pickup): the 1998 word art popping in', ES_SRC, ES_LIC)
-    W('dawn_birds', fade(lp(one('chirp/robin'), 5000), 0.2, 0.4), 'earshot chirp/robin (a robin chirping), low-passed at 5 kHz: dawn outside the bedroom window',
-      ES_SRC, ES_LIC)
+    from scipy.signal import fftconvolve
+    def room(y, rt, wet, seed=4):
+        rr = np.random.default_rng(seed); n = int(rt * 1.2 * SR); tt = np.arange(n) / SR
+        ir = lp(hp(rr.standard_normal(n) * np.exp(-6.91 * tt / rt), 200), 6000)
+        tail = fftconvolve(y, ir)[: len(y) + n]; z = np.zeros(len(y) + n); z[: len(y)] += y
+        z[: len(tail)] += wet * tail / (np.max(np.abs(tail)) + 1e-12) * np.max(np.abs(y)); return z
+    W('dawn_birds', fade(room(lp(es('chirp/robin', 1, 3), 3500), 1.4, 1.0)[: int(2.8 * SR)], 0.2, 0.4),
+      'earshot chirp/robin (seed 11, take 1 of 3), low-passed at 3.5 kHz, in a 1.4 s room (wet 0 dB): a robin outside the bedroom window at dawn '
+      '(dry, it read as a record scratch)', ES_SRC, ES_LIC)
     W('soft_chimes', ring_to(notes('celesta', [(0, 'Bb6', 0.8), (0.1, 'G6', 0.8), (0.2, 'Eb6', 0.85), (0.3, 'Bb5', 0.9)], vel=0.45), 1.8),
       "celesta B-flat6 G6 E-flat6 B-flat5, 0.1 s apart (earshot's modelled celesta): a second language hiding in the messages")
     W('glow', ring_to(one('heal/glow'), 1.6), 'earshot heal/glow (a soft rising magical shimmer): a soft glow', ES_SRC, ES_LIC)

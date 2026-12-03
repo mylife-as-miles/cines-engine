@@ -12,7 +12,7 @@ bed (the Engine's sheet has none under Q02 and a 0.2 s gap at the end screen); a
 its first step to its last) sets the gap between its p.n steps, so the street's twelve windows fill the span the picture
 gives them; the output is out/mix/told_mix.wav.)
 
-  uv run tools/build_mix.py [--sheet audio/cues_draft.json]
+  uv run tools/build_mix.py [--sheet audio/cues_draft.json] [--out out/mix_test]
       -> out/mix/mum_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
 
 Reads the cue sheet the engine writes (out/cuesheet.json: named beds and cues on the clock), or audio/cues_draft.json
@@ -306,6 +306,8 @@ def music_spans(cs, M, T, missing, report):
 
 
 def main():
+    global OUT
+    if '--out' in sys.argv: OUT = os.path.abspath(sys.argv[sys.argv.index('--out') + 1])     # a test mix, beside the real one
     cs_path = os.path.join(ROOT, 'out', 'cuesheet.json')
     if '--sheet' in sys.argv: cs_path = os.path.abspath(sys.argv[sys.argv.index('--sheet') + 1])
     draft = not os.path.exists(cs_path)
@@ -619,7 +621,7 @@ def main():
           f"end screen {meas['end_screen_music_lufs']} LUFS; voice in mix {meas['voice_lufs_in_mix']} LUFS")
     if missing: print('MISSING:', ', '.join(sorted(missing)))
     print('effects as heard re voice: ' + ', '.join(f"{k} median {v['median']} dB ({v['min']} to {v['max']}, n {v['n']})" for k, v in heard_sum.items()))
-    print('wrote out/mix/mum_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json')
+    print(f'wrote {os.path.relpath(OUT, ROOT)}/mum_mix.wav, stems/{{voice,music,fx}}.flac, report.json')
 
 
 if __name__ == '__main__':

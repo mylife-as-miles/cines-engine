@@ -1034,8 +1034,8 @@
  "msg_card": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "a two-note marimba ping B-flat5 -> E-flat6 (earshot's marimba, VCSL CC0) over a soft double vibration buzz (two 80 ms motor pulses), a faint glass E-flat7 on top: the MESSAGE n card",
-  "dur_s": 1.2
+  "how": "two round sine pops gliding up to B-flat5 and E-flat6, 90 ms apart, with a short damped marimba E-flat6 (earshot's marimba, VCSL CC0) on the second: the MESSAGE n card",
+  "dur_s": 0.5
  },
  "buzz_table": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
@@ -1056,10 +1056,10 @@
   "dur_s": 2.8
  },
  "forward_whoosh": {
-  "source": "synth (tools/synth_sfx.py)",
-  "licence": "made for this video (no licence needed)",
-  "how": "air through a band-pass rising 600 Hz -> 5.2 kHz in 0.42 s, with a sine flicking up B-flat5 -> E-flat7 at -15 dB as it leaves: a message forwarded, sent flying",
-  "dur_s": 0.6
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot send/swoosh (a thin stick swung fast through the air, a short swoosh): a message forwarded, sent flying",
+  "dur_s": 0.325
  },
  "heart_monitor": {
   "source": "synth (tools/synth_sfx.py)",
@@ -1076,32 +1076,32 @@
  "play_click": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot tap/tone (a soft tactile tap) with a small sine blip Bb5 -> Eb6: the voice-note play or pause button",
-  "dur_s": 0.35
+  "how": "earshot click/mouse (a mouse button clicked): the voice-note play or pause button",
+  "dur_s": 0.403
  },
  "rec_start": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot tap/tone (a soft tactile tap) with a small sine blip Bb5 -> Eb6: recording a voice note: the record button pressed",
-  "dur_s": 0.35
+  "how": "earshot success/click (a small click and a brighter click after it): the record button",
+  "dur_s": 0.307
  },
  "rec_stop": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot tap/tone (a soft tactile tap) with a small sine blip Eb6 -> Bb5: the recording stopped",
-  "dur_s": 0.35
+  "how": "earshot click/trackpad (a trackpad clicked): the recording stopped",
+  "dur_s": 0.245
  },
  "typing_taps": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "ten soft fingertip taps on glass (earshot hover/tone, low-passed at 7 kHz), 80-150 ms apart: a thumb typing on a phone",
+  "how": "ten light key taps (earshot type/light, low-passed at 8 kHz), 80-150 ms apart: a thumb typing on a phone",
   "dur_s": 1.267
  },
  "screen_tap": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "one soft fingertip tap on a phone screen (earshot hover/tone, low-passed at 7 kHz)",
-  "dur_s": 0.19
+  "how": "earshot click/trackpad: a tap on a phone screen button",
+  "dur_s": 0.245
  },
  "typing_dots": {
   "source": "synth (tools/synth_sfx.py)",
@@ -1112,8 +1112,8 @@
  "delete_run": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "one soft key press (earshot type/soft) repeated faster and faster, 0.13 -> 0.04 s apart, 1.6 s: the delete key held down, the paragraph deleting itself",
-  "dur_s": 1.8
+  "how": "one light key tap (earshot type/light) repeated faster and faster, 0.16 -> 0.075 s apart, 1.6 s: the delete key held down, the paragraph deleting itself",
+  "dur_s": 1.9
  },
  "referee_whistle": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
@@ -1124,7 +1124,7 @@
  "crowd_cheer": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot crowd/cheer (a crowd cheering and whooping), 1.4-3.4 s",
+  "how": "earshot crowd/cheer (seed 11), take 3 at 0.3-2.3 s with take 1 at 2.5-4.5 s (-3 dB): a crowd cheering and whooping (one window alone read as applause)",
   "dur_s": 2.0
  },
  "boss_hit": {
@@ -1142,8 +1142,8 @@
  "subscribe_press": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot switch/push (a push button pressed and released), a round pop B-flat4 -> B-flat5 and a bell-like E-flat7: the SUBSCRIBE sticker pressed",
-  "dur_s": 0.9
+  "how": "earshot switch/push (a push button pressed and released), a round pop B-flat4 -> B-flat5 and the library's bulb sparkle at -10 dB: the SUBSCRIBE sticker pressed",
+  "dur_s": 1.6
  },
  "heart_pop": {
   "source": "synth (tools/synth_sfx.py)",
@@ -1172,8 +1172,8 @@
  "mic_bump": {
   "source": "synth (tools/synth_sfx.py)",
   "licence": "made for this video (no licence needed)",
-  "how": "a phone microphone knocked: a 160 -> 70 Hz thump with a 0.8-4 kHz crackle, softly saturated, 0.3 s",
-  "dur_s": 0.3
+  "how": "a phone microphone crackling: 14 short noise bursts (2-12 ms) band-passed 0.5-6 kHz and saturated, 0.35 s",
+  "dur_s": 0.35
  },
  "dial": {
   "source": "synth (tools/synth_sfx.py)",
@@ -1190,8 +1190,8 @@
  "meow": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot cat/meow (a cat meowing up close): the waving cat",
-  "dur_s": 1.642
+  "how": "earshot cat/meow (seed 11, take 2 of 3; take 1 read as a dog whining): the waving cat",
+  "dur_s": 0.997
  },
  "cat_hiss": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
@@ -1220,8 +1220,8 @@
  "dawn_birds": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot chirp/robin (a robin chirping), low-passed at 5 kHz: dawn outside the bedroom window",
-  "dur_s": 2.402
+  "how": "earshot chirp/robin (seed 11, take 1 of 3), low-passed at 3.5 kHz, in a 1.4 s room (wet 0 dB): a robin outside the bedroom window at dawn (dry, it read as a record scratch)",
+  "dur_s": 2.8
  },
  "soft_chimes": {
   "source": "synth (tools/synth_sfx.py)",
