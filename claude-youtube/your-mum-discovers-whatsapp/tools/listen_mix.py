@@ -21,7 +21,7 @@ MIX = os.path.abspath(sys.argv[sys.argv.index('--mix') + 1]) if '--mix' in sys.a
 EARSHOT_PY = os.environ.get('EARSHOT_PY', '/home/user/leonxlnx/earshot/.venv/bin/python')
 LIGHT = 'warm, playful, light background music with ukulele, pizzicato strings, acoustic guitar and a cheeky clarinet'
 BED_WANT = {'main_a': LIGHT, 'main_b': LIGHT,
-            'hold': 'a held suspenseful note on tremolo strings, building anticipation',
+            'hold': 'comedic suspense music',
             'tender': 'tender, gentle, heartfelt music with a soft nylon guitar, a felt piano and soft strings',
             'end': 'warm, gentle, content music with guitar, ukulele and pizzicato that ends on a final chord'}
 BED_NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a choir singing', 'a heavy drum beat', 'a horror movie score']

@@ -19,7 +19,7 @@ PLAN = json.load(open(os.path.join(ROOT, 'audio', 'score_plan.json')))
 ROLE = {t['id']: t.get('role', 'main') for t in PLAN['takes']}
 WANT = {
     'main': 'warm, playful, light background music with ukulele, pizzicato strings, acoustic guitar and a cheeky clarinet',
-    'suspense': 'a held suspenseful note on tremolo strings, building anticipation',
+    'suspense': 'comedic suspense music',
     'tender': 'tender, gentle, heartfelt music with a soft nylon guitar, a felt piano and soft strings',
     'end': 'warm, gentle, content music with guitar, ukulele and pizzicato that ends on a final chord',
 }

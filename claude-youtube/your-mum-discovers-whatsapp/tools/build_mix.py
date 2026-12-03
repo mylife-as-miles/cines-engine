@@ -524,10 +524,10 @@ def main():
         m = uniform_filter1d(y ** 2, size=int(0.002 * SR)); pk = int(np.argmax(m))
         t_at = c['t']
         asp = p.get('after_speech', e.get('after_speech'))                     # the cue's own (a draft cue's) or the sound's
-        if asp:                                                                 # into the pause after the current word
-            i = int(t_at * 100)
-            while i < len(talking) and talking[i] and (i - int(t_at * 100)) < float(asp) * 100: i += 1
-            if i < len(talking) and not talking[i]: t_at = i / 100
+        if asp:                                                                 # into the pause after the current word:
+            i0 = int(t_at * 100); i = i0                                        # the first run of 80 ms without speech
+            while i < len(talking) - 8 and (i - i0) < float(asp) * 100 and talking[i:i + 8].any(): i += 1
+            if i < len(talking) - 8 and not talking[i:i + 8].any(): t_at = max(t_at, i / 100)
         t_at += float(e.get('offset_s', 0.0))
         s = int(round(t_at * SR)) - (pk if e.get('align', 'start') == 'peak' else 0)
         if e.get('class') == 'impact' and MX.get('impact_nudge_s'):             # off a stressed syllable, a few frames
