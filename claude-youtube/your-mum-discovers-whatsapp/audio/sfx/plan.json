@@ -1250,7 +1250,7 @@
  "kettle_swell": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "the kettle (earshot kettle/whistle, 3.3-5.5 s, lowered 4 semitones), 0.95 s of it swelling to a peak at 0.55 s and gone by 0.95 s: placed in the pause before \"a door\"",
-  "dur_s": 0.95
+  "how": "earshot kettle/whistle from 2.6 s (the breath turning into the whistle), lowered 2 semitones, 1.2 s, low-passed at 9 kHz, 0.35 s fade: placed in the pause before \"a door\"",
+  "dur_s": 1.2
  }
 }
