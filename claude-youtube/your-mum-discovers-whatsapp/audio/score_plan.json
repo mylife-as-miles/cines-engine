@@ -117,9 +117,9 @@
    "method": "rubberband",
    "align": "end",
    "end_s": 63.0,
-   "level_db": -10.0,
+   "level_db": 2.0,
    "under_voice_db": 12.5,
-   "why": "D major up 1 semitone (less its +3.0 c). Keep one (Q10) into the end screen: aligned so the take's final chord (59.14 s) lands at 247.74 s, 4.1 s into the end screen, and dies away by the last frame (251.6 s)"
+   "why": "D major up 1 semitone (less its +3.0 c). Keep one (Q10) into the end screen: aligned so the take's final chord (59.14 s) lands at 247.74 s, 4.1 s into the end screen, and dies away by the last frame (251.6 s); level_db +2 (about 5 LU under the speech on the end screen) because the take is quiet as it ends"
   }
  },
  "takes_heard": {
