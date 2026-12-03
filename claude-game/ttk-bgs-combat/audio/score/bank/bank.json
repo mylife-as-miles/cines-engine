@@ -1,0 +1,777 @@
+{
+ "sr": 48000,
+ "made_by": "tools/score/score_bank.py",
+ "level": "a sustained note's loop region at -20 dBFS RMS; a struck or short note's loudest 50 ms at -14 dBFS RMS",
+ "instruments": {
+  "timp": {
+   "kind": "sampled",
+   "sustain": false,
+   "layers": [
+    [
+     "p",
+     0.45
+    ],
+    [
+     "mf",
+     0.8
+    ],
+    [
+     "f",
+     1.01
+    ]
+   ],
+   "samples": {
+    "41": {
+     "layers": {
+      "p": [
+       {
+        "file": "timp/41_p_1.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "len_s": 1.96,
+        "source": "Timpani1_Hit_v1_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "a43d60795e9eab80"
+       },
+       {
+        "file": "timp/41_p_2.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "len_s": 2.22,
+        "source": "Timpani1_Hit_v1_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "8f0e0367321f1bfa"
+       }
+      ],
+      "mf": [
+       {
+        "file": "timp/41_mf_1.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "len_s": 3.82,
+        "source": "Timpani1_Hit_v3_rr1_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "8b39a785901d08de"
+       },
+       {
+        "file": "timp/41_mf_2.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "len_s": 3.86,
+        "source": "Timpani1_Hit_v3_rr2_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "ac6ae66048e16202"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp/41_mf_1.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "len_s": 3.82,
+        "source": "Timpani1_Hit_v3_rr1_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "8b39a785901d08de"
+       },
+       {
+        "file": "timp/41_mf_2.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "len_s": 3.86,
+        "source": "Timpani1_Hit_v3_rr2_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "ac6ae66048e16202"
+       }
+      ]
+     }
+    },
+    "47": {
+     "layers": {
+      "p": [
+       {
+        "file": "timp/47_p_1.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "len_s": 3.74,
+        "source": "Timpani2_Hit_v1_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "19b6e335811edd38"
+       },
+       {
+        "file": "timp/47_p_2.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "len_s": 3.84,
+        "source": "Timpani2_Hit_v1_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "702eb08bffe0a802"
+       }
+      ],
+      "mf": [
+       {
+        "file": "timp/47_mf_1.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "len_s": 3.88,
+        "source": "Timpani2_Hit_v3_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "69e5d604effd3f29"
+       },
+       {
+        "file": "timp/47_mf_2.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "len_s": 3.86,
+        "source": "Timpani2_Hit_v3_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "828019517a0475cb"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp/47_f_1.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "len_s": 3.26,
+        "source": "Timpani2_Hit_v4_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "b737b4bde0c2f54f"
+       },
+       {
+        "file": "timp/47_f_2.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "len_s": 3.76,
+        "source": "Timpani2_Hit_v4_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "d2a6e02a97f48414"
+       }
+      ]
+     }
+    },
+    "49": {
+     "layers": {
+      "p": [
+       {
+        "file": "timp/49_p_1.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "len_s": 3.66,
+        "source": "Timpani3_Hit_v1_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "00319863ade67b49"
+       },
+       {
+        "file": "timp/49_p_2.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "len_s": 3.84,
+        "source": "Timpani3_Hit_v1_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "cee412e52e189f4b"
+       }
+      ],
+      "mf": [
+       {
+        "file": "timp/49_mf_1.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "len_s": 3.84,
+        "source": "Timpani3_Hit_v3_rr1_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "46cd2ba3798f9e3a"
+       },
+       {
+        "file": "timp/49_mf_2.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "len_s": 3.82,
+        "source": "Timpani3_Hit_v3_rr2_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "8eb961265ed1e072"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp/49_f_1.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "len_s": 3.8,
+        "source": "Timpani3_Hit_v4_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "59a58eb828dc109e"
+       },
+       {
+        "file": "timp/49_f_2.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "len_s": 3.78,
+        "source": "Timpani3_Hit_v4_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "cd85951fa4e74ce9"
+       }
+      ]
+     }
+    },
+    "52": {
+     "layers": {
+      "p": [
+       {
+        "file": "timp/52_p_1.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "len_s": 3.44,
+        "source": "Timpani4_Hit_v1_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "0c2929ae4fa59e0c"
+       },
+       {
+        "file": "timp/52_p_2.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "len_s": 2.88,
+        "source": "Timpani4_Hit_v1_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "a9e2679b5fad104b"
+       }
+      ],
+      "mf": [
+       {
+        "file": "timp/52_mf_1.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "len_s": 3.66,
+        "source": "Timpani4_Hit_v3_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "05170757d30297aa"
+       },
+       {
+        "file": "timp/52_mf_2.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "len_s": 3.7,
+        "source": "Timpani4_Hit_v3_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "ff4a34bdf6c98489"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp/52_f_1.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "len_s": 3.28,
+        "source": "Timpani4_Hit_v4_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "7116116906245891"
+       },
+       {
+        "file": "timp/52_f_2.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "len_s": 3.62,
+        "source": "Timpani4_Hit_v4_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "fa78ee249f1011bf"
+       }
+      ]
+     }
+    },
+    "55": {
+     "layers": {
+      "p": [
+       {
+        "file": "timp/55_p_1.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "len_s": 1.04,
+        "source": "Timpani5_Hit_v1_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "c6fc35883ec63df8"
+       },
+       {
+        "file": "timp/55_p_2.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "len_s": 1.18,
+        "source": "Timpani5_Hit_v1_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "612b09a6c13aaa3e"
+       }
+      ],
+      "mf": [
+       {
+        "file": "timp/55_mf_1.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "len_s": 3.58,
+        "source": "Timpani5_Hit_v3_rr1_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "da8212316bb05e3c"
+       },
+       {
+        "file": "timp/55_mf_2.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "len_s": 3.36,
+        "source": "Timpani5_Hit_v3_rr2_Sum.wav",
+        "from": "npm @minicut/music-samples-2 1.0.0",
+        "source_sha256_16": "e1195b4733494124"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp/55_f_1.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "len_s": 3.54,
+        "source": "Timpani5_Hit_v4_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "520bcf3b2f5d9740"
+       },
+       {
+        "file": "timp/55_f_2.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "len_s": 3.58,
+        "source": "Timpani5_Hit_v4_rr2_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "1f34a78ec7d5ce9f"
+       }
+      ]
+     }
+    }
+   },
+   "licence": "CC0 1.0 (VSCO-2-CE, Versilian Studios: recorded by Sam Gossner and Simon Dalzell; cutting by Elan Hickler)",
+   "pitched": true,
+   "max_shift": 4,
+   "what": "VSCO-2-CE timpani, five drums (pitches measured: 41.5, 46.8, 49.5, 52.4, 54.6), hits at three dynamics, two round robins; a note is played on the nearest drum, retuned",
+   "defaults": {
+    "send": 0.28,
+    "dry": 1.0,
+    "width": 0.7
+   }
+  },
+  "timp_roll": {
+   "kind": "sampled",
+   "sustain": true,
+   "layers": [
+    [
+     "mf",
+     0.6
+    ],
+    [
+     "f",
+     1.01
+    ]
+   ],
+   "samples": {
+    "41": {
+     "layers": {
+      "mf": [
+       {
+        "file": "timp_roll/41_mf.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "loop_s": [
+         0.3,
+         7.8
+        ],
+        "release_at_s": 8.05,
+        "len_s": 9.0,
+        "source": "Timpani1_Roll_v3_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "834f3fcf28a546d8"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp_roll/41_f.flac",
+        "root_midi": 41,
+        "tune_cents": 47.2,
+        "loop_s": [
+         0.3,
+         8.15
+        ],
+        "release_at_s": 8.4,
+        "len_s": 9.0,
+        "source": "Timpani1_Roll_v5_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "9a4b61ae283d607c"
+       }
+      ]
+     }
+    },
+    "47": {
+     "layers": {
+      "mf": [
+       {
+        "file": "timp_roll/47_mf.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "loop_s": [
+         0.3,
+         8.2
+        ],
+        "release_at_s": 8.45,
+        "len_s": 9.0,
+        "source": "Timpani2_Roll_v3_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "3f78dc5077ed03ea"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp_roll/47_f.flac",
+        "root_midi": 47,
+        "tune_cents": -16.3,
+        "loop_s": [
+         0.3,
+         8.4
+        ],
+        "release_at_s": 8.65,
+        "len_s": 9.0,
+        "source": "Timpani2_Roll_v5_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "f05404c85a8512f2"
+       }
+      ]
+     }
+    },
+    "49": {
+     "layers": {
+      "mf": [
+       {
+        "file": "timp_roll/49_mf.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "loop_s": [
+         0.3,
+         8.3
+        ],
+        "release_at_s": 8.55,
+        "len_s": 9.0,
+        "source": "Timpani3_Roll_v3_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "5d41045533f0163b"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp_roll/49_f.flac",
+        "root_midi": 49,
+        "tune_cents": 49.8,
+        "loop_s": [
+         0.3,
+         8.2
+        ],
+        "release_at_s": 8.45,
+        "len_s": 9.0,
+        "source": "Timpani3_Roll_v5_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "423a57aaab07fe6e"
+       }
+      ]
+     }
+    },
+    "52": {
+     "layers": {
+      "mf": [
+       {
+        "file": "timp_roll/52_mf.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "loop_s": [
+         0.3,
+         8.25
+        ],
+        "release_at_s": 8.5,
+        "len_s": 9.0,
+        "source": "Timpani4_Roll_v3_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "c9ce7599c5f5612a"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp_roll/52_f.flac",
+        "root_midi": 52,
+        "tune_cents": 43.5,
+        "loop_s": [
+         0.3,
+         8.05
+        ],
+        "release_at_s": 8.3,
+        "len_s": 9.0,
+        "source": "Timpani4_Roll_v5_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "1e3c6c8231c668e1"
+       }
+      ]
+     }
+    },
+    "55": {
+     "layers": {
+      "mf": [
+       {
+        "file": "timp_roll/55_mf.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "loop_s": [
+         0.3,
+         8.3
+        ],
+        "release_at_s": 8.55,
+        "len_s": 9.0,
+        "source": "Timpani5_Roll_v3_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "1b18f7b552be1f9e"
+       }
+      ],
+      "f": [
+       {
+        "file": "timp_roll/55_f.flac",
+        "root_midi": 55,
+        "tune_cents": -44.9,
+        "loop_s": [
+         0.3,
+         7.05
+        ],
+        "release_at_s": 7.3,
+        "len_s": 9.0,
+        "source": "Timpani5_Roll_v4_rr1_Sum.wav",
+        "from": "github sgossner/VSCO-2-CE master 4403009",
+        "source_sha256_16": "794123bbe4625ab4"
+       }
+      ]
+     }
+    }
+   },
+   "licence": "CC0 1.0 (VSCO-2-CE, Versilian Studios: recorded by Sam Gossner and Simon Dalzell; cutting by Elan Hickler)",
+   "max_shift": 4,
+   "what": "VSCO-2-CE timpani rolls on the same five drums, two dynamics, sustained by looping their steady part; shape a crescendo with attack and gain",
+   "defaults": {
+    "send": 0.3,
+    "dry": 1.0,
+    "width": 0.7
+   }
+  },
+  "taiko": {
+   "kind": "sampled",
+   "sustain": false,
+   "pitched": false,
+   "layers": [
+    [
+     "p",
+     0.35
+    ],
+    [
+     "mf",
+     0.6
+    ],
+    [
+     "f",
+     0.85
+    ],
+    [
+     "ff",
+     1.01
+    ]
+   ],
+   "samples": {
+    "60": {
+     "layers": {
+      "p": [
+       {
+        "file": "taiko/60_p_1.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 1.6,
+        "source": "EthnicLargeMallet_hit_pp_1.wav+EthnicLargeSticks_hit_p_1.wav+BDrumNewhit_v2_rr1_Sum.wav+tenor_pp_1.wav"
+       },
+       {
+        "file": "taiko/60_p_2.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 1.34,
+        "source": "EthnicLargeMallet_hit_pp_1.wav+EthnicLargeSticks_hit_p_1.wav+BDrumNewhit_v2_rr2_Sum.wav+tenor_pp_2.wav"
+       },
+       {
+        "file": "taiko/60_p_3.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 1.38,
+        "source": "EthnicLargeMallet_hit_mf_1.wav+EthnicLargeSticks_hit_p_1.wav+BDrumNewhit_v2_rr1_Sum.wav+tenor_pp_2.wav"
+       },
+       {
+        "file": "taiko/60_p_4.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 1.62,
+        "source": "EthnicLargeMallet_hit_pp_1.wav+EthnicLargeSticks_hit_mf_1.wav+BDrumNewhit_v2_rr2_Sum.wav+tenor_pp_1.wav"
+       }
+      ],
+      "mf": [
+       {
+        "file": "taiko/60_mf_1.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.18,
+        "source": "EthnicLargeMallet_hit_mf_1.wav+EthnicLargeSticks_hit_mf_1.wav+BDrumNewhit_v4_rr1_Sum.wav+tenor_mf_1.wav"
+       },
+       {
+        "file": "taiko/60_mf_2.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.16,
+        "source": "EthnicLargeMallet_hit_mf_1.wav+EthnicLargeSticks_hit_mf_2.wav+BDrumNewhit_v4_rr2_Sum.wav+tenor_mf_2.wav"
+       },
+       {
+        "file": "taiko/60_mf_3.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.38,
+        "source": "EthnicLargeMallet_hit_f_1.wav+EthnicLargeSticks_hit_mf_1.wav+BDrumNewhit_v4_rr2_Sum.wav+tenor_mf_3.wav"
+       },
+       {
+        "file": "taiko/60_mf_4.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.22,
+        "source": "EthnicLargeMallet_hit_f_1.wav+EthnicLargeSticks_hit_mf_2.wav+BDrumNewhit_v4_rr1_Sum.wav+tenor_mf_4.wav"
+       }
+      ],
+      "f": [
+       {
+        "file": "taiko/60_f_1.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.84,
+        "source": "EthnicLargeMallet_hit_f_1.wav+EthnicLargeSticks_hit_f_1.wav+BDrumNewhit_v6_rr1_Sum.wav+tenor_ff_1.wav"
+       },
+       {
+        "file": "taiko/60_f_2.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.8,
+        "source": "EthnicLargeMallet_hit_ff_1.wav+EthnicLargeSticks_hit_f_2.wav+BDrumNewhit_v6_rr2_Sum.wav+tenor_ff_2.wav"
+       },
+       {
+        "file": "taiko/60_f_3.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.78,
+        "source": "EthnicLargeMallet_hit_ff_2.wav+EthnicLargeSticks_hit_f_1.wav+BDrumNewhit_v6_rr2_Sum.wav+tenor_ff_3.wav"
+       },
+       {
+        "file": "taiko/60_f_4.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.82,
+        "source": "EthnicLargeMallet_hit_f_1.wav+EthnicLargeSticks_hit_f_2.wav+BDrumNewhit_v6_rr1_Sum.wav+tenor_ff_2.wav"
+       }
+      ],
+      "ff": [
+       {
+        "file": "taiko/60_ff_1.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.8,
+        "source": "EthnicLargeMallet_hit_ff_1.wav+EthnicLargeSticks_hit_fff_1.wav+BDrumNewhit_v7_rr1_Sum.wav+tenor_fff_1.wav"
+       },
+       {
+        "file": "taiko/60_ff_2.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.76,
+        "source": "EthnicLargeMallet_hit_ff_2.wav+EthnicLargeSticks_hit_f_2.wav+BDrumNewhit_v7_rr2_Sum.wav+tenor_fff_2.wav"
+       },
+       {
+        "file": "taiko/60_ff_3.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.82,
+        "source": "EthnicLargeMallet_hit_ff_1.wav+EthnicLargeSticks_hit_f_1.wav+BDrumNewhit_v7_rr2_Sum.wav+tenor_ff_1.wav"
+       },
+       {
+        "file": "taiko/60_ff_4.flac",
+        "root_midi": 60,
+        "tune_cents": 0.0,
+        "len_s": 2.78,
+        "source": "EthnicLargeMallet_hit_ff_2.wav+EthnicLargeSticks_hit_fff_1.wav+BDrumNewhit_v7_rr1_Sum.wav+tenor_fff_2.wav"
+       }
+      ]
+     }
+    }
+   },
+   "licence": "the production's own (synthesised in code, or layered here from the CC0 recordings named); the drums CC0 1.0 (VSCO-2-CE, Versilian Studios: recorded by Sam Gossner and Simon Dalzell; cutting by Elan Hickler)",
+   "what": "ensemble \"taiko\" layered here: VSCO 1 giant hand drum (mallet and sticks), the VSCO-2-CE concert bass drum and the lower tenor drum, 2 to 12 ms apart and a few cents off; four dynamics, four round robins",
+   "made_from": [
+    "BDrumNewhit_v2_rr1_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 56827fe9b55f282a)",
+    "BDrumNewhit_v2_rr2_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 f1f8979de26f8efe)",
+    "BDrumNewhit_v4_rr1_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 7d8603e6802b51bc)",
+    "BDrumNewhit_v4_rr2_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 ddc1495aed34b595)",
+    "BDrumNewhit_v6_rr1_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 bb8966b0478cf77e)",
+    "BDrumNewhit_v6_rr2_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 7d82f466e07e586d)",
+    "BDrumNewhit_v7_rr1_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 7024054e68261d2c)",
+    "BDrumNewhit_v7_rr2_Sum.wav (github sgossner/VSCO-2-CE master 4403009, sha256 fa4374b9ffdc3b9a)",
+    "EthnicLargeMallet_hit_f_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 c86d5c878870529a)",
+    "EthnicLargeMallet_hit_ff_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 6c31f340ef3da62b)",
+    "EthnicLargeMallet_hit_ff_2.wav (github sgossner/VSCO-2-CE master 4403009, sha256 85217736cdb32f31)",
+    "EthnicLargeMallet_hit_mf_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 11fbb9f2ba0df0a8)",
+    "EthnicLargeMallet_hit_pp_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 118b1a8af1cdcdc6)",
+    "EthnicLargeSticks_hit_f_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 da41a4551e00858c)",
+    "EthnicLargeSticks_hit_f_2.wav (github sgossner/VSCO-2-CE master 4403009, sha256 ce01e1d47f44f6cb)",
+    "EthnicLargeSticks_hit_fff_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 01d846d8c41744e6)",
+    "EthnicLargeSticks_hit_mf_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 bddc2af400cf4d44)",
+    "EthnicLargeSticks_hit_mf_2.wav (github sgossner/VSCO-2-CE master 4403009, sha256 00180c46c38eaee6)",
+    "EthnicLargeSticks_hit_p_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 33528e5a98ee8321)",
+    "tenor_ff_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 ab78cf8f871847d9)",
+    "tenor_ff_2.wav (github sgossner/VSCO-2-CE master 4403009, sha256 7c1aba497b851ba2)",
+    "tenor_ff_3.wav (github sgossner/VSCO-2-CE master 4403009, sha256 9b7a1a70f476356e)",
+    "tenor_fff_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 d090357aa17513d2)",
+    "tenor_fff_2.wav (github sgossner/VSCO-2-CE master 4403009, sha256 9c308d844e6cbefa)",
+    "tenor_mf_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 f8ed6a25a467ef46)",
+    "tenor_mf_2.wav (github sgossner/VSCO-2-CE master 4403009, sha256 98fe949f90fed50c)",
+    "tenor_mf_3.wav (github sgossner/VSCO-2-CE master 4403009, sha256 d13e1c25f9597833)",
+    "tenor_mf_4.wav (github sgossner/VSCO-2-CE master 4403009, sha256 4474db5e24530821)",
+    "tenor_pp_1.wav (github sgossner/VSCO-2-CE master 4403009, sha256 e9d160644f284bf7)",
+    "tenor_pp_2.wav (github sgossner/VSCO-2-CE master 4403009, sha256 86a74d972a6bdcb3)"
+   ],
+   "defaults": {
+    "send": 0.16,
+    "dry": 1.0,
+    "width": 0.8
+   }
+  },
+  "sub_hit": {
+   "kind": "synth",
+   "licence": "the production's own (synthesised in code, or layered here from the CC0 recordings named)",
+   "what": "sub hit (score_dsp.sub_hit): a sine falling an octave onto its note in 60 ms, a trace of the octave, a 2 ms click; about 1 s",
+   "defaults": {
+    "send": 0.0,
+    "dry": 1.0
+   }
+  },
+  "riser": {
+   "kind": "synth",
+   "licence": "the production's own (synthesised in code, or layered here from the CC0 recordings named)",
+   "what": "riser (score_dsp.riser): a climbing noise band and gliding saw voices, an exponential swell that ends on `t + dur` (put that on the hit)",
+   "defaults": {
+    "send": 0.15,
+    "dry": 1.0
+   }
+  },
+  "sub": {
+   "kind": "synth",
+   "licence": "the production's own (synthesised in code, or layered here from the CC0 recordings named)",
+   "what": "sub-bass drone (score_dsp.sub_drone)",
+   "defaults": {
+    "send": 0.0,
+    "dry": 1.0,
+    "attack": 1.0,
+    "release": 1.0
+   }
+  }
+ }
+}
