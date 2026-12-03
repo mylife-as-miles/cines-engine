@@ -455,6 +455,8 @@
     MUM.image(g, o.img || 'rose', 10, 230, SW - 20, 690, { t: o.t, text: o.imgText == null ? 1 : o.imgText });
   };
   MUM.SCREEN = SCREEN;
+  // one of her pictures filling the whole frame (screen space): the picture is the point
+  MUM.picFull = function (c, kind, o) { c.screen(); const g = c.g; g.save(); MUM.image(g, kind, -6, -6, 1932, 1092, o); g.restore(); c.reset(); };
   // the SENT TO list beside Mum's phone: rows popping in with a tick or a question mark (k per row)
   MUM.sentList = function (g, x, y, s, items, ks) {
     g.save(); g.translate(x, y); g.scale(s, s); const w = 640, h = 140 + items.length * 130;
