@@ -50,6 +50,13 @@
    "role": "suspense",
    "model": "code (tools/score_hold.py)",
    "why": "the typing hold, a game-show thinking hold: Lyria would not hold one note"
+  },
+  {
+   "id": "T7",
+   "role": "woodwind",
+   "model": "lyria-3.5",
+   "prompt": "Solo woodwind duet for a gentle comedy, about 40 seconds: only a clarinet and a bassoon, playing short, staccato, tiptoeing phrases in turn, sneaky and cheeky, like a cartoon character creeping along on tiptoe, with short rests between the phrases. Around 100 BPM. Light and playful, never dark. Only the clarinet and the bassoon: no other instruments, no strings, no piano, no drums, no vocals. In E-flat major, in tune at A = 440.",
+   "why": "the review of preview 2: a cheeky clarinet or bassoon answer over the typing hold (synthesised reeds read as an organ; the clarinet in T1 and T2 is buried under the ukulele)"
   }
  ],
  "beds": {

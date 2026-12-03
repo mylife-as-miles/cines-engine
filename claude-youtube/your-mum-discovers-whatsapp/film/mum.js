@@ -337,6 +337,7 @@
       if (L) { k.top = L[0].slice(0, Math.round(L[0].length * clamp(tx * 2, 0, 1))) || ' '; k.bottom = L[1] ? (L[1].slice(0, Math.round(L[1].length * clamp(tx * 2 - 1, 0, 1))) || ' ') : undefined; } }
     if (mode === 'deleting') { k.t = clamp(o.del || 0, 0, 1) + (o.sent ? clamp(o.sentK == null ? 1 : o.sentK, 0, 1) : 0); k.then = o.sent || 'OK'; delete k.time; }
     if (mode === 'record' && o.k != null && o.k <= 0) k.secs = 0;
+    if (mode === 'contact') { if (o.contact) k.name = o.contact; if (o.pressT != null) { k.press = 'call'; k.t = clamp(o.pressT, 0, 1); } else delete k.press; }
     k._star = star; return k;
   }
   const SW = 576, SH = 1006;
@@ -373,7 +374,7 @@
     const out = m.who === 'me', t = o.t || 0, fill = out ? C.tealPale : '#FFFFFF';
     rr(g, x, y, b.w, b.h, 30); inked(g, fill, 3.5);
     let yy = y + 14;
-    if (m.forwarded) { forwardGlyph(g, x + 40, yy + 26, 0.8); text(g, 'Forwarded ×999', x + 70, yy + 26, { size: 40, weight: 800, align: 'left', color: C.grey, maxW: b.w - 90 }); yy += 64; }
+    if (m.forwarded) { forwardGlyph(g, x + 40, yy + 26, 0.8); text(g, 'Shared ×999', x + 70, yy + 26, { size: 40, weight: 800, align: 'left', color: C.grey, maxW: b.w - 90 }); yy += 64; }
     if (m.who && m.who !== 'mum' && m.who !== 'me' && o.group) { const NC = { Dad: '#3E6FA6', Sis: '#C0364A', Aunt: '#7B4E9E', Cousin: '#3E8A5A', Mum: '#D9733B' }; text(g, m.who, x + 26, yy + 22, { size: 42, weight: 900, align: 'left', color: NC[m.who] || C.teal }); yy += 54; }
     if (m.img) { const iw = b.w - 28, ih = iw * 0.86; MUM.image(g, m.img, x + 14, yy, iw, ih, { t, text: m.imgText == null ? 1 : m.imgText }); yy += ih + 14; }
     if (m.voice) { const vy = yy + 62; ell(g, x + 70, vy, 44, 44); inked(g, C.teal, 3.5); g.beginPath(); g.moveTo(x + 58, vy - 22); g.lineTo(x + 92, vy); g.lineTo(x + 58, vy + 22); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill(); wave(g, x + 130, vy, b.w - 290, 70, 18, m.lit || 0, 4); text(g, m.voice, x + b.w - 26, vy, { size: 52, weight: 900, align: 'right', color: INK }); yy += 130; }
@@ -453,6 +454,14 @@
     line(g, 40, 140, 22, 122, 6, '#FFFFFF'); line(g, 22, 122, 40, 104, 6, '#FFFFFF');
     text(g, o.contact || 'Mum', 80, 122, { size: 56, weight: 900, align: 'left', color: '#FFFFFF' }); text(g, o.when || 'today, 6:00', 80, 174, { size: 40, weight: 700, align: 'left', color: 'rgba(255,255,255,0.75)' });
     MUM.image(g, o.img || 'rose', 10, 230, SW - 20, 690, { t: o.t, text: o.imgText == null ? 1 : o.imgText });
+  };
+  SCREEN.contact = function (g, o) {
+    g.fillStyle = '#FBF4E8'; g.fillRect(0, 0, SW, SH); statusBar(g, o);
+    ell(g, SW / 2, 300, 120, 120); inked(g, '#EC9547', 5); const S = SK('portrait'); if (S) { try { g.save(); ell(g, SW / 2, 300, 116, 116); g.clip(); S(g, 'mum', SW / 2, 300, 116, {}); g.restore(); } catch (e) { g.restore(); } } ell(g, SW / 2, 300, 120, 120); inked(g, null, 5);
+    text(g, o.contact || 'Mum', SW / 2, 490, { size: 84, weight: 900 }); text(g, 'mobile', SW / 2, 560, { size: 44, weight: 700, color: C.grey });
+    const press = clamp(o.press || 0, 0, 1); ell(g, SW / 2, 760, 96 - 8 * press, 96 - 8 * press); inked(g, press > 0.5 ? '#4676C0' : '#5B8FD9', 5);
+    g.save(); g.translate(SW / 2, 760); g.rotate(-0.6); GFX.rr(g, -16, -46, 32, 92, 14); g.fillStyle = '#FFFFFF'; g.fill(); GFX.rr(g, -30, -50, 60, 26, 12); g.fill(); GFX.rr(g, -30, 24, 60, 26, 12); g.fill(); g.restore();
+    text(g, 'Call', SW / 2, 900, { size: 52, weight: 900, color: '#4676C0' });
   };
   MUM.SCREEN = SCREEN;
   // one of her pictures filling the whole frame (screen space): the picture is the point

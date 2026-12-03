@@ -21,7 +21,8 @@
     MUM.kitchenFront(c, { night: o.night || 0 }); c.reset();
     const sp = p => [(p[0] - cam.x) * cam.zoom + 960, (p[1] - cam.y) * cam.zoom + 540]; const mouth = m.A ? sp(m.A.mouth) : [500, 400];
     const bx = L ? 590 : 1330, by = 400, st = FILM.pop(t, c.shot.at + 0.15, 0.36);
-    GFX.at(c.g, bx, by, { s: st.s, a: st.a, on: st.on }, g => GFX.flipBubble(g, 0, 0, 900, 400, o.a, o.b, seg(t, o.tf, o.tf + 0.3), { size: o.size || 64, tailTo: [mouth[0] - bx, mouth[1] - by], fromFill: '#FFFFFF', toFill: '#FFE3E8', hearts: true }));
+    const hd = m.A ? MUM.head(m) : null, side = bx > mouth[0] ? 1 : -1, tip = hd ? [(hd.x - cam.x) * cam.zoom + 960 + side * hd.r * cam.zoom * 1.55, (hd.y - cam.y) * cam.zoom + 540 + hd.r * cam.zoom * 0.35] : mouth;
+    GFX.at(c.g, bx, by, { s: st.s, a: st.a, on: st.on }, g => GFX.flipBubble(g, 0, 0, 900, 400, o.a, o.b, seg(t, o.tf, o.tf + 0.3), { size: o.size || 64, tailTo: [tip[0] - bx, tip[1] - by], fromFill: '#FFFFFF', toFill: '#FFE3E8', hearts: true }));
   }
 
   FILM.seq({

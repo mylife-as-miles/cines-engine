@@ -136,6 +136,8 @@
      never green (a green bg is ignored): the earlier rounded-bubble-with-a-handset was a real app's logo motif. holding phone_read (the phone up
      in both hands at chest height, its back toward us (POV.phoneBack), head down, eyes on it; standing, walking, sit_sofa with or without lean).
      expr amused, puzzled, touched. A pose or holding may set look (opts.look and lookAt win). lemon_water's sip is tied to the head.
+   Review 2: brows under the stranger's bucket-hat brim (clipped: raised, they go under it). phone_sandwich + opts.vn 'shout' | 'wave' | 'turn' |
+     'lean' | 'bye' (phase drives the wave and the bye; the phone stays flat at mouth height, tied to the head). expr shout.
    Props (world space; (g, x, y, scale, opts) or (g, x, y, {s, ...}) like POV.parcel; t is in seconds; deterministic):
      POV.rose(g, x, y, s, {t, glitter (true = 60 or a count), area {w, h}, stem, sparkle}): the sparkly pink morning rose; (x, y) = the bloom.
      POV.wavingCat(g, x, y, s, {t, wave, shadow}): the lucky waving cat, its paw cycling every 0.9 s; (x, y) = the ground under it.
@@ -532,6 +534,8 @@
       g.restore();
     }
   }
+  let brimBelow = null;   // head space: everything under the bucket hat brim's lower edge (the brim is drawn at translate(0, -16))
+  function BRIM_BELOW() { if (!brimBelow) { const p = new Path2D(); p.moveTo(-160, -9); p.lineTo(-124, -9); p.quadraticCurveTo(0, -43, 124, -9); p.lineTo(160, -9); p.lineTo(160, 300); p.lineTo(-160, 300); p.closePath(); brimBelow = p; } return brimBelow; }
   function glasses(g, F, G) {
     const y = G.eyeY, r = 25, lw = F.lw * 0.85, rx = s => r * G.kx(s);
     [-1, 1].forEach(s => { const p = ell(G.ex(s), y, rx(s), r); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fill(p); strokeP(g, p, lw); const ox = G.ex(s) + s * rx(s); if (s * (s * 97 - ox) > 2) polyline(g, [[ox, y - 4], [s * 97, y - 8]], lw * 0.8); });
@@ -556,7 +560,7 @@
     if (ch.earrings) earrings(g, ch.earrings, F);
     if (ch.hoops) hoops(g, ch.hoops, F);
     if (ch.studs) studs(g, ch.studs, F);
-    brows(g, 100, o, F, E, G);
+    if (ch.hair && ch.hair.k === 'bucket') { g.save(); g.clip(BRIM_BELOW()); brows(g, 100, o, F, E, G); g.restore(); } else brows(g, 100, o, F, E, G);   // under a brim, never over it
     if (ch.glasses === 'cat') catGlasses(g, F, G, ch.glassesC); else if (ch.glasses) { if (o.glassesDown) glassesLow(g, F, G, o.glassesDown); else glasses(g, F, G); }
     if (o.headset) headset(g, F, G);
     if (o.zip != null) zipper(g, F, G, o.zip);
@@ -3500,9 +3504,22 @@
     phone_far: p => ({ head: Object.assign({}, p.head, { tilt: -0.06, nod: -0.18, turn: 0.3 }), expr: 'squint', glassesDown: true,
       armR: { ik: [262, -258], bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: -0.2 }, prop: { k: 'phone', hand: 'R', along: 36, off: [6, -6], a: 0.12, s: 1.05, screen: 1, over: true } }),
     // a voice note: the phone held flat in both hands just under the mouth, like a sandwich, talking into it
-    phone_sandwich: p => ({ head: Object.assign({}, p.head, { nod: 0.04 }),
-      armL: { hik: [-74, 98], bend: -1, ul: 0.35, fl: 0.88, hand: 'hold', flip: -1, hang: PI - 0.45 }, armR: { hik: [74, 98], bend: 1, ul: 0.35, fl: 0.88, hand: 'hold', flip: 1, hang: PI + 0.45 },   // short upper arms: the elbows come toward us
-      prop: { k: 'phoneFlatHeld', headAt: [0, 96], s: 1, under: 'LR' } }),
+    // opts.vn: 'shout' (leaning in, mouth wide: "Hello?"), 'wave' (the free hand gesturing; phase), 'turn' (looking back over her shoulder),
+    // 'lean' (the phone pulled close, confidential), 'bye' (waving bye-bye at it; phase). The phone stays flat at mouth height, tied to the head.
+    phone_sandwich: (p, o) => {
+      const vn = o && o.vn, sw = Math.sin(TAU * ((o && o.phase) || 0));
+      const h = { head: Object.assign({}, p.head, { nod: 0.04 }),
+        armL: { hik: [-74, 98], hface: true, bend: -1, ul: 0.35, fl: 0.88, hand: 'hold', flip: -1, hang: PI - 0.45 }, armR: { hik: [74, 98], hface: true, bend: 1, ul: 0.35, fl: 0.88, hand: 'hold', flip: 1, hang: PI + 0.45 },   // short upper arms: the elbows come toward us
+        prop: { k: 'phoneFlatHeld', headAt: [0, 96], hface: true, s: 1, under: 'LR' } };
+      const oneHand = () => { h.armR = { hik: [70, 100], hface: true, bend: 1, ul: 0.35, fl: 0.88, hand: 'hold', flip: 1, hang: PI + 0.5 }; h.prop = Object.assign({}, h.prop, { headAt: [6, 96], under: 'R' }); };
+      if (vn === 'shout') { h.lean = Math.max(p.lean || 0, 0.1); h.head = Object.assign({}, p.head, { nod: -0.06, tilt: -0.03 }); h.expr = 'shout'; }
+      else if (vn === 'wave') { oneHand(); h.armL = { ik: [-178, -150 - 12 * sw], bend: -1, ul: 0.95, fl: 0.95, hand: 'open', flip: -1, hrot: 1.25 + 0.15 * sw }; }
+      else if (vn === 'turn') { h.head = Object.assign({}, p.head, { turn: -0.72, tilt: 0.05, nod: 0.02 }); h.look = [-0.95, -0.05]; h.lean = (p.lean || 0) - 0.03; }
+      else if (vn === 'lean') { h.head = Object.assign({}, p.head, { tilt: 0.12, nod: 0.22 }); h.shoulders = 10; h.expr = 'gossip';
+        h.armL = Object.assign({}, h.armL, { hik: [-62, 94] }); h.armR = Object.assign({}, h.armR, { hik: [62, 94] }); h.prop = Object.assign({}, h.prop, { headAt: [2, 90], s: 0.9 }); }
+      else if (vn === 'bye') { oneHand(); h.expr = 'happy'; h.armL = { hik: [-118, 66], hface: true, bend: -1, ul: 0.85, fl: 0.9, hand: 'open', flip: -1, hang: PI - 0.2 + 0.4 * sw }; }
+      return h;
+    },
     // one finger typing: the phone low in the far hand, the near index finger poking at it; phase 0..1 lifts it and brings it down on the glass (at 0.5)
     one_finger_type: (p, o) => { const ph = o && o.phase != null ? o.phase : 0.5, k = 0.5 + 0.5 * cosA(TAU * ph);
       return { head: Object.assign({}, p.head, { nod: 0.55, tilt: 0.04 }),
@@ -3542,6 +3559,7 @@
     g.restore();
   };
   Object.assign(EXPR, {
+    shout: { brows: { lift: 0.13, tilt: 0.02, arch: 0.36 }, eyes: { r: 1.1, pupil: 0.95 }, mouth: { k: 'o', w: 0.15, h: 0.17 } },   // "Hello?" into a voice note
     amused: { brows: { lift: 0.07, tilt: 0, arch: 0.32 }, eyes: { lid: 0.2, lower: 0.18, pupil: 1 }, mouth: { k: 'smile', w: 0.24, c: 0.13 }, cheeks: 1 },   // a smile at what she sent
     puzzled: { browL: { lift: -0.02, tilt: -0.03, arch: 0.12 }, browR: { lift: 0.14, tilt: 0.02, arch: 0.38 }, eyes: { r: 1.04, pupil: 1 }, mouth: { k: 'wavy', w: 0.12 } },   // one brow up, no frown
     touched: { brows: { lift: 0.07, tilt: 0.16, arch: 0.2 }, eyes: { r: 1.02, pupil: 1.3, gloss: 1, pool: 1, lower: 0.12 }, mouth: { k: 'smile', w: 0.2, c: 0.1 }, rosy: 1 },   // moved, eyes wet, a small smile
@@ -3596,7 +3614,7 @@
       'babyLook', 'babyMouth', 'babyFists', 'fists', 'rot', 'headRot',
       'sweat', 'sweatPhase', 'arms', 'silhouette', 'silhouetteMix', 'alpha', 'dip', 'phoneGlow', 'fling', 'hands', 'side', 'pile', 'zip',
       'variant', 'number', 'boardText', 'boardScale', 'heavy', 'parcel', 'parcelExpr', 'oneFinger', 'contents',
-      'glassesDown', 'frameX', 'phoneScreen', 'sip', 'steps', 'lean', 'leanPhone'],
+      'glassesDown', 'frameX', 'phoneScreen', 'sip', 'steps', 'lean', 'leanPhone', 'vn'],
     variants: { heroine: Object.keys(CAST.heroine.variants) },
     parcelExpr: Object.keys(PARCEL_EXPR), parcelBits: PARCEL_BITS.map(b => b[0]),
     parcelOpts: ['expr', 'look', 'blink', 'mouth', 'facing', 'legs', 'phase', 'suitcase', 'badge', 'badgeSize', 'grow', 'bits', 'shopText', 'label', 'wave', 'thumb', 'open', 'squash', 'rot', 'shadow', 'tint', 'lw', 'anchor', 'face'],

@@ -30,10 +30,10 @@
     id: 'Q06', title: 'Message four: the voice note', chapter: 'Message four: the voice note', from: T.okay,
     sound(S) {
       S.bed('music_comedy_b', T.okay, T.next, { mood: 'the second comedy bed; a mock-epic boss sting, then back to bouncy' }); S.duck(T.then, T.then2, -8);
-      S.cue('cushion_creak', T.okay + 0.2, { x: 840 }); S.cue('boss_slam', T.final, { x: 960 }); S.cue('boss_rumble', T.boss + 0.2, { x: 960 }); S.cue('boss_sting', T.coming, { x: 960 });
+      S.cue('cushion_creak', T.okay + 0.2, { x: 840 }); S.cue('boss_slam', T.final, { x: 960 }); S.cue('boss_rumble', T.boss + 0.2, { x: 960 }); S.cue('boss_sting', T.coming, { x: 960 }); S.cue('gulp', T.coming + 0.5, { x: 840 });
       S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.nine, { x: 1400 });
       S.cue('mic_bump', T.hello - 0.1, { x: 960 }); S.cue('mic_bump', T.hello2 - 0.1, { x: 960 }); S.cue('progress_tick', T.forty, { x: 960 });
-      S.bed('kitchen_room', T.then, T.then2, { level: -28 }); S.cue('kettle_whistle', T.kettle + 0.15, { x: 400 }); S.cue('door_slam', T.door + 0.12, { x: 1700 }); S.cue('door_creak', T.someone - 0.2, { x: 1700 }); S.cue('rice_bubble', T.asking + 0.2, { x: 1500 });
+      S.bed('kitchen_room', T.then, T.then2, { level: -28 }); S.cue('kettle_whistle', T.kettle + 0.15, { x: 400 }); S.cue('door_slam', T.door + 0.12, { x: 1700 }); S.cue('door_creak', T.someone - 0.2, { x: 1700 }); S.cue('rice_bubble', T.rice, { x: 1500 });
       TOPICS.forEach(([ic, l, tt]) => S.cue('card_whoosh', tt, { x: 1300 })); S.cue('sparkle', T.still, { x: 1300 });
       S.cue('meter_hold', T.six, { x: 1250 }); S.cue('tick', T.six + 0.1, { x: 1250 });
       T.bye.forEach(tb => S.cue('bye_pop', tb, { x: 1200 })); S.cue('chat_flurry', T.byeEnd + 0.1, { x: 960 });
@@ -44,9 +44,9 @@
         draw(c) { const t = c.t; c.camera({ x: 840, y: 470, zoom: 1.7 }); MUM.sofa(c, { tod: 'evening' }, { expr: 'firm', hold: 'phone_front', dy: -14 * seg(t, T.okay, T.okay + 0.3), turn: 0.05, look: [0.2, 0.5], nod: FILM.nod(t, [T.okay + 0.4]) * 0.5 }); } },
       { at: T.because, name: '"the final boss is coming": the boss bar slams in, VOICE NOTE, 9:00', in: { type: 'wipe', dir: 'down', color: '#E5534B' }, push: { from: 1.0, to: 1.08 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'night'); const g = c.g; g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 2; i++) { const gr = g.createRadialGradient(960, 1100, 50, 960, 1100, 900); gr.addColorStop(0, `rgba(229,83,75,${0.35 + 0.15 * Math.sin(t * 5)})`); gr.addColorStop(1, 'rgba(229,83,75,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); } g.restore();
+          const t = c.t; c.camera({ x: 840, y: 520, zoom: 1.35 }); MUM.sofa(c, { tod: 'night' }, { hold: 'phone_front', expr: t > T.boss ? 'scared' : 'worried', turn: 0.1, look: [0.2, -0.9], tremble: t > T.coming ? 2.5 : 0, sweat: seg(t, T.boss, T.coming) }); c.reset(); const g = c.g; g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 2; i++) { const gr = g.createRadialGradient(960, 1100, 50, 960, 1100, 900); gr.addColorStop(0, `rgba(229,83,75,${0.35 + 0.15 * Math.sin(t * 5)})`); gr.addColorStop(1, 'rgba(229,83,75,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); } g.restore();
           if (t > T.final) c.impact(T.final + 0.05, 0.35, 14); if (t > T.coming) c.impact(T.coming, 0.5, 8);
-          MUM.card(c, 'bossBar', { x: 960, y: 500 + FILM.slide(t, T.final - 0.2, -700, 0.3, 'outBack'), scale: 1.05, label: 'VOICE NOTE', right: '9:00', hp: seg(t, T.final, T.coming + 0.4), k: t > T.final - 0.2 ? 1 : 0, time: t });
+          MUM.card(c, 'bossBar', { x: 960, y: 170 + FILM.slide(t, T.final - 0.2, -500, 0.3, 'outBack'), scale: 0.92, label: 'VOICE NOTE', right: '9:00', hp: seg(t, T.final, T.coming + 0.4), k: t > T.final - 0.2 ? 1 : 0, time: t });
         } },
       { at: T.msg, name: 'MESSAGE 4: a 9:00 voice note lands in the thread', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { MUM.msgShot(c, 4, { arrive: T.nine, clock: '7:30' }); } },
@@ -76,7 +76,7 @@
             dad = MUM.fig(c, 'dad', Object.assign({ x: jamb - fe + 120 * (1 - lean), frameX: jamb }, DO)); }
           else { g.save(); g.beginPath(); g.rect(1600, 100, 280 * (1 - 0.68 * DOOR(t)) + 2, 800); g.clip(); dad = MUM.fig(c, 'dad', { x: d.x + 60 - 90 * lean, y: d.y, s: d.s || 0.95, face: -1, pose: 'stand', rot: -0.16 * lean, expr: 'confused', turn: 0.4, look: [1, 0.1], talk: [T.asking, T.riceEnd] }); g.restore(); }
           MUM.fig(c, 'mum', { x: 1000, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_sandwich', expr: 'happy', turn: 0.3, look: [0.3, 0.4], talk: [[T.someone, T.riceEnd + 0.3]] }); MUM.kitchenFront(c, {});
-          const st = FILM.pop(t, T.asking, 0.3); if (st.on && dad.A) { const hd = MUM.head(dad); GFX.at(g, hd.x + hd.r * 2.3, hd.y - hd.r * 1.0, { sx: st.sx * 0.75, sy: st.sy * 0.75, a: st.a, on: st.on }, q => { q.beginPath(); q.moveTo(-70, 50); q.lineTo(-hd.r * 1.7, hd.r * 0.8); q.lineTo(-110, 10); q.closePath(); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -150, -110, 300, 220, 100); GFX.inked(q, '#FFFFFF', 6); GFX.ricePot ? (q.save(), q.translate(0, 20), q.beginPath(), q.ellipse(0, 10, 90, 54, 0, 0, Math.PI), q.closePath(), GFX.inked(q, '#E37F78', 5), q.beginPath(), q.ellipse(0, 6, 92, 26, 0, 0, Math.PI * 2), GFX.inked(q, '#FFFFFF', 5), [[-40, -10], [0, -18], [36, -8], [-14, -26], [20, -30]].forEach(p => { q.beginPath(); q.ellipse(p[0], p[1] + 10, 12, 8, 0.4, 0, Math.PI * 2); GFX.inked(q, '#FFFDF5', 3); }), q.restore()) : 0; GFX.text(q, '?', 110, -60, { size: 64, weight: 900, color: '#D9443B' }); }); }
+          const st = FILM.pop(t, T.rice, 0.3); if (st.on && dad.A) { const hd = MUM.head(dad); GFX.at(g, hd.x + hd.r * 2.3, hd.y - hd.r * 1.0, { sx: st.sx * 0.75, sy: st.sy * 0.75, a: st.a, on: st.on }, q => { q.beginPath(); q.moveTo(-70, 50); q.lineTo(-hd.r * 1.7, hd.r * 0.8); q.lineTo(-110, 10); q.closePath(); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -150, -110, 300, 220, 100); GFX.inked(q, '#FFFFFF', 6); GFX.ricePot ? (q.save(), q.translate(0, 20), q.beginPath(), q.ellipse(0, 10, 90, 54, 0, 0, Math.PI), q.closePath(), GFX.inked(q, '#E37F78', 5), q.beginPath(), q.ellipse(0, 6, 92, 26, 0, 0, Math.PI * 2), GFX.inked(q, '#FFFFFF', 5), [[-40, -10], [0, -18], [36, -8], [-14, -26], [20, -30]].forEach(p => { q.beginPath(); q.ellipse(p[0], p[1] + 10, 12, 8, 0.4, 0, Math.PI * 2); GFX.inked(q, '#FFFDF5', 3); }), q.restore()) : 0; GFX.text(q, '?', 110, -60, { size: 64, weight: 900, color: '#D9443B' }); }); }
         } },
       { at: T.then2, name: '"Then she talks": topic cards fly past her one by one: a wedding cake, a new car, a jacket, a sparkling tomato', in: { type: 'wipe', dir: 'right' },
         draw(c) {

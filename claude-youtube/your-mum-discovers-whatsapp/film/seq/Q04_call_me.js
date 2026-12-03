@@ -39,7 +39,7 @@
       { at: T.two, name: '"Two words, call me": one bubble; "no question mark, no reason, no hi": three chips struck out', in: { type: 'wipe', dir: 'right' },
         draw(c) {
           const t = c.t; const pul = t > T.just ? 1 + 0.04 * Math.sin((t - T.just) * 14) * Math.exp(-(t - T.just) * 1.5) : 1;
-          c.camera({ x: 760, y: 470, zoom: 1.5 }); c.set('office', { clock: '11:04' });
+          c.camera({ x: 760, y: 525, zoom: 1.5 }); c.set('office', { clock: '11:04' });
           MUM.you(c, Object.assign(MUM.read('puzzled'), { x: 373, y: 962, s: 1, face: 1, pose: 'stand', expr: t > T.hi ? 'worried' : 'confused', sweat: seg(t, T.just, T.just + 0.6) }));
           c.reset(); const g = c.g; g.save(); g.fillStyle = 'rgba(255,236,214,0.35)'; g.fillRect(700, 0, 1220, 1080); g.restore();
           MUM.phone(c, 'thread', { x: 1090, y: 540, scale: pul, bg: false, contact: 'Mum', time: '11:04', t, size: 96, messages: [{ who: 'mum', text: 'Call me', k: seg(t, T.call - 0.1, T.call + 0.3) }] });
@@ -74,11 +74,11 @@
         } },
       { at: T.that, name: '"That was it. That was the emergency.": you slump down in your office chair', in: 'cut', push: { from: 1.0, to: 1.05, x: 1300, y: 560 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1300, y: 540, zoom: 1.3 }); c.set('office', { clock: '11:07' });
+          const t = c.t; c.camera({ x: 1280, y: 545, zoom: 1.2 }); c.set('office', { clock: '11:07', chair: true });
           const st = STAGE.sitAt(c, 'office', 'chair'), sl = ease.inOutCubic(seg(t, T.emergency - 0.1, T.emergency + 0.35));
           const ch = c.anchor('office', 'chair'), slump = sl > 0.5 && MUM.povHas('pose', 'slump_chair');
-          MUM.you(c, slump ? { x: ch.x - 40, y: 962, s: 1, face: -1, seatAt: { x: ch.x - 40, y: ch.y }, pose: 'slump_chair', expr: 'tired_closed' } : Object.assign({}, st, { face: -1, pose: 'sit', expr: sl > 0.5 ? 'tired_closed' : 'deadpan', hold: 'phone_front', turn: 0.1, look: [0, 0.4], blinks: [T.that + 0.5] }));
-          c.setFront('office', {});
+          MUM.you(c, slump ? { x: ch.x - 40, y: 962, s: 1, face: -1, seatAt: { x: ch.x - 40, y: ch.y }, pose: 'slump_chair', hold: 'phone_front', expr: 'tired_closed' } : Object.assign({}, st, { face: -1, pose: 'sit', expr: sl > 0.5 ? 'tired_closed' : 'deadpan', hold: 'phone_front', turn: 0.1, look: [0, 0.4], blinks: [T.that + 0.5] }));
+          c.setFront('office', { chair: true });
           if (t > T.emergency + 0.25) c.impact(T.emergency + 0.25, 0.25, 8);
         } },
     ],

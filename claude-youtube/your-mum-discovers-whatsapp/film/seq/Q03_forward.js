@@ -51,12 +51,12 @@
         draw(c) { const t = c.t; c.camera({ x: 960, y: 420, zoom: 1.9 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: -1, pose: 'stand', hold: 'lemon_water', expr: 'firm', turn: 0.05, look: [0, 0], talk: [T.ev3, T.ev3End], nod: FILM.nod(t, [T.ev3 + 0.1, T.ev3 + 0.5]) }); MUM.kitchenFront(c, {}); } },
       { at: T.last, name: 'last week\'s forward (a stormy lemon) beside this week\'s (the haloed lemon); last week\'s is struck out', in: { type: 'wipe', dir: 'left' },
         draw(c) {
-          const t = c.t; YC.ground(c, 'cream');
+          const t = c.t; c.camera({ x: 1240, y: 520, zoom: 1.3 }); MUM.sofa(c, { tod: 'evening' }, MUM.read(t > T.thisWeek ? 'puzzled' : 'amused', { blinks: [T.last + 1.0, T.thisWeek + 0.4] })); c.reset();
           const mv = ease.inOutCubic(seg(t, T.thisWeek - 0.1, T.thisWeek + 0.4)), angry = t > T.destroys && t < T.thisWeek ? 1 : 0;
           const jx = angry * 7 * Math.sin(t * 47), jr = angry * 0.025 * Math.sin(t * 31) + (t > T.destroys ? 0 : 0);
-          if (t > T.stomach) { const st = FILM.pop(t, T.stomach, 0.3); GFX.at(c.g, lerp(1240, 900, mv), 330, st, g => { GFX.text(g, '!', 0, 0, { size: 150, weight: 900, color: '#D9443B', stroke: 14, strokeColor: '#FFFFFF' }); }); }
-          MUM.card(c, 'forwardCard', { x: lerp(960, 520, mv) + jx, y: 590, scale: lerp(0.62, 0.56, mv), rot: jr, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
-          MUM.card(c, 'forwardCard', { x: lerp(1700, 1400, mv), y: 590, scale: 0.56, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
+          if (t > T.stomach) { const st = FILM.pop(t, T.stomach, 0.3); GFX.at(c.g, lerp(1500, 1180, mv), 330, st, g => { GFX.text(g, '!', 0, 0, { size: 150, weight: 900, color: '#D9443B', stroke: 14, strokeColor: '#FFFFFF' }); }); }
+          MUM.card(c, 'forwardCard', { x: lerp(1300, 1080, mv) + jx, y: 590, minText: 34, scale: lerp(0.56, 0.48, mv), rot: jr, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
+          MUM.card(c, 'forwardCard', { x: lerp(2100, 1580, mv), y: 590, minText: 34, scale: 0.48, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
         } },
       { at: T.same, name: '"Same mum, same phone, different forward": Mum serene, sipping lemon water; a punch-in on each beat', in: { type: 'wipe', dir: 'right' },
         draw(c) {
@@ -65,8 +65,9 @@
         } },
       { at: T.bottom, name: '"And at the bottom": the chain letter slides up, SEND THIS TO 10 PEOPLE or BAD LUCK, a black cat opens its eyes', in: { type: 'wipe', dir: 'up' }, push: { from: 1.0, to: 1.07 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'night'); const dy = FILM.slide(t, T.bottom, 900, 0.6, 'outCubic');
-          MUM.card(c, 'chainCard', { x: 960, y: 560 + dy, scale: 1.25, k: 1, luck: seg(t, T.bad, T.bad + 0.3), sent: 10 * seg(t, T.ten, T.ten + 0.6), time: t });
+          const t = c.t; c.camera({ x: 1240, y: 520, zoom: 1.3 }); MUM.sofa(c, { tod: 'night' }, MUM.read(t > T.bad ? 'puzzled' : 'amused', { expr: t > T.bad ? 'scared' : 'neutral', tremble: t > T.bad ? 2 : 0 })); c.reset();
+          const dy = FILM.slide(t, T.bottom, 900, 0.6, 'outCubic');
+          MUM.card(c, 'chainCard', { x: 1250, y: 520 + dy, scale: 0.85, k: 1, luck: seg(t, T.bad, T.bad + 0.3), sent: 10 * seg(t, T.ten, T.ten + 0.6), time: t });
           if (t > T.bad) c.impact(T.bad, 0.3, 10);
         } },
       { at: T.mumI, name: '"Mum, I am not scared of bad luck. I am scared of 10 people": you shrink as ten contact bubbles pop up round you', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 960, y: 480 },

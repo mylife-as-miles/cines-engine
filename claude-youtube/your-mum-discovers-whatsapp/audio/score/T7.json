@@ -1,0 +1,8 @@
+{
+ "id": "T7",
+ "role": "woodwind",
+ "model": "lyria-3.5",
+ "prompt": "Solo woodwind duet for a gentle comedy, about 40 seconds: only a clarinet and a bassoon, playing short, staccato, tiptoeing phrases in turn, sneaky and cheeky, like a cartoon character creeping along on tiptoe, with short rests between the phrases. Around 100 BPM. Light and playful, never dark. Only the clarinet and the bassoon: no other instruments, no strings, no piano, no drums, no vocals. In E-flat major, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]"
+}

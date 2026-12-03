@@ -20,15 +20,15 @@
       S.cue('hug_rustle', T.and + 0.2, { x: 840 }); [0, 1, 2, 3, 4, 5].forEach(i => S.cue('card_flick', T.funniest + 0.3 + i * 0.62, { x: 700 + i * 120 })); S.cue('whoosh_soft', T.see, { x: 700 });
     },
     shots: [
-      { at: T.so, name: 'held on her 9:00 note and its star (the Keep one push-in, continued)', in: 'cut',
-        draw(c) { MUM.keepOne(c, MUM.KEEP); } },
+      { at: T.so, name: 'held on your face, quiet and touched (the "Keep one" push-in, continued)', in: 'cut',
+        draw(c) { MUM.keepFace(c, MUM.KEEP); } },
       { at: T.discovered, name: 'back to you on the sofa in the evening, a soft smile at your phone', in: 'cut', push: { from: 1.0, to: 1.06, x: 840, y: 400 },
         draw(c) { const t = c.t; c.camera({ x: 840, y: 480, zoom: 1.45 }); MUM.sofa(c, { tod: 'evening' }, MUM.read('touched', { blinks: [T.discovered + 0.6] })); } },
       { at: T.your, name: '"full of roses, lemons, and call me": a gallery of her messages over the softened room', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) {
           const t = c.t, g = c.g; c.camera({ x: 1180, y: 500, zoom: 1.4 }); MUM.sofa(c, { tod: 'evening' }, MUM.read('amused', { expr: t > T.roses - 0.1 ? 'happy' : 'amused', nod: 0.4 + 0.1 * Math.sin(t * 9) * seg(t, T.roses, T.roses + 0.2) }));
-          c.reset(); g.save(); g.fillStyle = 'rgba(255,240,222,0.55)'; GFX.rr(g, 1010, 110, 880, 860, 40); g.fill(); g.restore();
-          TILES.forEach(([kind, v, tt], i) => { const st0 = FILM.pop(t, tt, 0.34), st = Object.assign({}, st0, { sx: st0.sx * 0.8, sy: st0.sy * 0.8 }); const x = 1235 + (i % 2) * 420, y = 250 + Math.floor(i / 2) * 290; GFX.at(g, x, y + Math.sin(t * 1.2 + i) * 6, Object.assign({}, st, { rot: ((i * 37) % 7 - 3) * 0.02 }), q => {
+          c.reset();
+          TILES.forEach(([kind, v, tt], i) => { const st0 = FILM.pop(t, tt, 0.34), st = Object.assign({}, st0, { sx: st0.sx * 0.8, sy: st0.sy * 0.8 }); const x = 1200 + (i % 2) * 400, y = 250 + Math.floor(i / 2) * 290; GFX.at(g, x, y + Math.sin(t * 1.2 + i) * 6, Object.assign({}, st, { rot: ((i * 37) % 7 - 3) * 0.02 }), q => {
             GFX.rr(q, -215, -170, 430, 340, 28); q.fillStyle = 'rgba(70,32,16,0.2)'; q.translate(10, 12); q.fill(); q.translate(-10, -12); GFX.rr(q, -215, -170, 430, 340, 28); GFX.inked(q, '#FFFFFF', 6);
             if (kind === 'img') MUM.image(q, v, -195, -150, 390, 300, { t, text: 1 });
             else if (kind === 'voice') { q.beginPath(); q.ellipse(-120, 0, 50, 50, 0, 0, Math.PI * 2); GFX.inked(q, '#3A8594', 5); q.beginPath(); q.moveTo(-136, -26); q.lineTo(-96, 0); q.lineTo(-136, 26); q.closePath(); q.fillStyle = '#FFFFFF'; q.fill(); MUM.wave(q, -50, 0, 160, 80, 10, 0, 4); GFX.text(q, v, 130, 0, { size: 64, weight: 900 }); }

@@ -99,7 +99,7 @@
         } },
       { at: T.man, name: '"That man is now very blessed": the stranger on the street beaming at his phone, glitter falling on him', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.07, x: 990, y: 420 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1010, y: 560, zoom: 1.35 }); c.set('street', {});
+          const t = c.t; c.camera({ x: 1010, y: 480, zoom: 1.3 }); c.set('street', {});
           const bk = seg(t, T.very - 0.2, T.blessed2 + 0.3);
           if (bk > 0) { const g = c.g; g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = bk; const gr = g.createLinearGradient(990, 0, 990, 960); gr.addColorStop(0, 'rgba(255,236,170,0.75)'); gr.addColorStop(1, 'rgba(255,236,170,0.1)'); g.fillStyle = gr; g.beginPath(); g.moveTo(860, -100); g.lineTo(1120, -100); g.lineTo(1260, 970); g.lineTo(720, 970); g.closePath(); g.fill(); g.restore(); }
           const s = MUM.fig(c, 'stranger', { x: 990, y: 962, s: 1, face: -1, pose: 'stand', hold: 'phone_front', expr: t > T.very ? 'delighted' : 'happy', turn: 0.1, look: [0.6, 0.7], phoneGlow: 1, nod: FILM.nod(t, [T.blessed2]) * 0.4 });

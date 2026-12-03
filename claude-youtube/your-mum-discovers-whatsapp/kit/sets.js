@@ -99,7 +99,7 @@
      'thread'  o.name ('Mum'), o.status ('online'), the avatar slot o.avatar(g, x, y, r) (else o.who: a cast id's portrait, else an initial),
                o.messages [{from 'them'|'me', kind 'text'|'image'|'voice'|'forward', k (pops in), ...}] newest at the bottom: text {text};
                image {img: a SETS.mumPic kind ('rose' default) or draw(g, x, y, w, h), aspect (h/w, 1), text (a caption)}; voice {dur '9:00',
-               progress 0..1 (the head moves; the label shows the elapsed time), playing}; forward {label ('Forwarded'), count ('×999', a comic counter pill; '' none), text, img |
+               progress 0..1 (the head moves; the label shows the elapsed time), playing}; forward {label ('Shared'), count ('×999'): an upright pill tag 'Shared ×999' in cream on soft blue, no arrow; text, img |
                draw, aspect}; and on any: read (me), react 'heart' (+ reactK), star 0..1 (a gold star: kept), who (group sender). o.typing,
                o.draft, o.scroll (px, smooth: scrolled back through the history, clamped at the oldest message, a thumb shows; also in
                'typing' and 'group'). Text 64 px, labels 46: a 9:00 note and a short line, or one picture, fill the screen.
@@ -107,10 +107,13 @@
                filling the width (o.aspect h/w, 1; o.top/o.bottom), o.k 0..1 (opens from small), o.react 0..1 (the heart fills and pops).
      'typing'  the thread with 'typing' and bouncing dots under the name, a typing bubble (o.bubble false: none), o.timer ('3:12': a
                stopwatch pill under the header).
-     'voiceNote' the big player: o.name/o.who, o.dur ('9:00'), o.progress 0..1 (waveform fills, play head), o.elapsed/o.total (text
-               overrides), o.speed ('2x' badge; o.speedK pops it), o.playing (pause icon; false: play), o.mark [a, b] 0..1 (a span ringed
-               by hand, drawn as o.markK runs 0..1) with o.markLabel (a red pill over it, e.g. 'bye × 5'); with a mark
-               the sender's picture sits at the left: pass o.mark for the whole shot (markK 0 hides the ring).
+     'voiceNote' our own big player (no sender picture with a mic, no speed pill): o.name/o.who in the header, o.dur ('9:00'),
+               o.progress 0..1 (the waveform fills, the head moves), o.elapsed/o.total (text overrides), o.playing (the round button shows
+               pause; false: play), o.mark [a, b] 0..1 (a span ringed by hand, drawn as o.markK runs 0..1) with o.markLabel (a red pill over
+               it, e.g. 'bye × 5'). o.speed is no longer drawn.
+     'contact' Mum's contact card: her portrait (o.who 'mum', o.avatar), o.name, o.sub ('mobile'), three round soft-blue keys (message,
+               call, video), a Favourite row (o.fav). o.press 'call' | 'message' | 'video' with o.t 0..1: a finger (the hero's) comes in,
+               taps at 0.45 (the key sinks, a ring spreads), lifts by 1. Returns keys {message, call, video: {x, y, r}} and finger {x, y}.
      'group'   o.name ('Family'), o.members [{name, who, color, avatar(g, x, y, r), k, lit}] in a row (default Mum, Dad, Sis, Auntie, Cousin,
                You; false: none; o.membersK pops them in; o.memberAvatar(g, x, y, r, member, i)), messages with sender names.
      'welcome' Mum's new phone: the app's own icon, 'Welcome!' (o.title), o.sub, a 'Get started' button (o.button, o.press 0..1), confetti
@@ -133,7 +136,7 @@
    Cards (SETS.<card>(g, x, y, scale, o); titles >= 64 px, lines >= 48 px on screen, the card grows instead of shrinking):
      messageCard {n, alarm (red, pulsing: message 3), glow 0..1 (message 5), thump 0..1, icon, label ('MESSAGE'), compact (icon and number
                only: the fan of five)}: the running gag; the badge pops a beat after the card, the same every time, at one fixed width.
-     forwardCard {label ('Forwarded': one curved arrow, never the real app's wording or double arrow), count ('×999'), text, sub, img | draw, image false, crossed 0..1 (greyed, struck, crossed out), tag ('LAST WEEK'), tagK}.
+     forwardCard {label ('Shared'), count ('×999') (the same upright pill tag: never the real app's wording, italic or arrows), text, sub, img | draw, image false, crossed 0..1 (greyed, struck, crossed out), tag ('LAST WEEK'), tagK}.
      chainCard {title ('Send this to 10 people'), sub, label, count (the forward label as forwardCard), sent 0..10 (contact circles fill), contacts false, time (the black cat's tail, blink)}.
      heartMonitor {bpm, time, label ('HEART RATE'), scoreboard (or variant 'scoreboard': amber bulbs, LIVE, chasing lights), record 0..1}.
      thoughtBubble {icon (a mumIcon kind or a function), label, tail [dx, dy] (to the thinker's head), time}.
@@ -7025,17 +7028,17 @@
     g.beginPath(); g.moveTo(-18, 14); g.quadraticCurveTo(-16, -7, 10, -7); g.stroke(); g.beginPath(); g.moveTo(0, -17); g.lineTo(12, -7); g.lineTo(0, 3); g.stroke();
     g.restore();
   }
-  // the forward label: the arrow, "Forwarded", and a comic counter pill ('×999'); returns its width. (x, y) = the arrow's centre
+  // the forward tag: an upright pill, "Shared ×999", cream on the app's soft blue, no arrow (never the real app's wording, italic or arrows).
+  // (x, y) = its left edge and middle; returns its width
   const FWD_COUNT = '\u00d7999';
-  function fwdLabel(g, x, y, px, col, label, count, s) {
-    fwdIcon(g, x, y, s || px / 37, col); g.font = font('italic 800', px); g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle';
-    const lw = g.measureText(label).width; g.fillText(label, x + px * 0.98, y + 2);
-    if (!count) return px * 0.98 + lw;
-    const cpx = Math.round(px * 0.88), cw = ycMeasure(g, count, cpx, 1000) + cpx * 0.7, ch = cpx * 1.2, cx = x + px * 0.98 + lw + px * 0.3 + cw / 2;
-    g.save(); g.translate(cx, y + 1); g.rotate(-0.07); rrP(g, -cw / 2, -ch / 2 + 4, cw, ch, ch / 2); paint(g, '#B93A33', 3); rrP(g, -cw / 2, -ch / 2, cw, ch, ch / 2); paint(g, '#E5534B', 3); ycText(g, count, 0, 2, cpx, 1000, '#FFFFFF'); g.restore();
-    return px * 0.98 + lw + px * 0.3 + cw;
+  function fwdText(label, count) { return String(label) + (count ? ' ' + count : ''); }
+  function fwdWidth(g, px, label, count) { return ycMeasure(g, fwdText(label, count), px, 1000) + px * 0.9; }
+  function fwdLabel(g, x, y, px, label, count) {
+    const txt = fwdText(label, count), w = fwdWidth(g, px, label, count), h = Math.round(px * 1.4);
+    g.save(); rrP(g, x, y - h / 2 + 5, w, h, h / 2); paint(g, CHAT.accentSh, 3); rrP(g, x, y - h / 2, w, h, h / 2); paint(g, CHAT.accent, 3);
+    ycText(g, txt, x + w / 2, y + 2, px, 1000, '#FFF6E2'); g.restore();
+    return w;
   }
-  function fwdWidth(g, px, label, count) { return px * 0.98 + ycMeasure(g, label, px, 800) + (count ? px * 0.3 + ycMeasure(g, count, Math.round(px * 0.88), 1000) + Math.round(px * 0.88) * 0.7 : 0); }
   function chMsg(m) {
     if (typeof m === 'string') return { from: 'them', kind: 'text', text: m };
     m = Object.assign({}, m || {}); if (m.from == null) m.from = m.who === 'me' ? 'me' : 'them';
@@ -7054,7 +7057,7 @@
       if (m.kind === 'voice') return Object.assign(L, { w: cap, h: nameH + 184 });
       let h = nameH + padY, w = named ? ycMeasure(g, m.who, 52, 900) + padX * 2 : 0;
       const img = m.kind === 'image' || ((m.kind === 'forward') && (m.img || m.draw));
-      if (m.kind === 'forward') { L.label = m.label == null ? 'Forwarded' : String(m.label); L.count = m.count == null ? FWD_COUNT : String(m.count || ''); L.labelY = h; h += 72; w = Math.max(w, fwdWidth(g, LBL, L.label, L.count) + 18 + padX * 2); }
+      if (m.kind === 'forward') { L.label = m.label == null ? 'Shared' : String(m.label); L.count = m.count == null ? FWD_COUNT : String(m.count || ''); L.labelY = h; h += 74; w = Math.max(w, fwdWidth(g, LBL, L.label, L.count) + padX * 2); }
       if (img) { L.imgY = h - padY + 14; L.iw = cap - 28; L.ih = Math.round(L.iw * (m.aspect || 1)); h = L.imgY + L.ih + 14 + (m.text ? padY - 6 : 0); w = cap; }
       if (m.text || (!img && m.kind !== 'forward')) { g.font = font(700, TS); L.lines = ycWrap(g, m.text || '', cap - padX * 2 - dotsW, m.maxLines || 5); L.textY = h; h += L.lines.length * LH; w = Math.max(w, Math.max(0, ...L.lines.map(l => g.measureText(l).width)) + padX * 2 + dotsW); }
       else L.lines = [];
@@ -7089,7 +7092,7 @@
         const tot = chSecs(m.dur), lab = m.label != null ? m.label : (p > 0 && tot ? chTime(Math.round(tot * p)) : String(m.dur));
         g.fillStyle = '#3B4760'; g.font = font(900, 60); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, wx0, by + L.nameH + 142);
       } else {
-        if (L.label != null) fwdLabel(g, bx + padX + 18, by + L.labelY + 28, LBL, CHAT.fwd, L.label, L.count);
+        if (L.label != null) fwdLabel(g, bx + padX - 6, by + L.labelY + 30, LBL, L.label, L.count);
         if (L.iw) {
           const ix = bx + 14, iy = by + L.imgY;
           g.save(); rrP(g, ix, iy, L.iw, L.ih, 24); g.clip();
@@ -7176,39 +7179,31 @@
     const top = chHeader(g, o, name, o.status == null ? 'voice message' : o.status, chContact(o, name));
     const inTop = chInput(g, o), x0 = sx + 22, cw = sw - 44, y0 = top + 34, ch = inTop - top - 64;
     rrP(g, x0, y0 + 9, cw, ch, 40); paint(g, CHAT.themSh, 3.5); rrP(g, x0, y0, cw, ch, 40); paint(g, CHAT.them, 3.5);
-    // the sender, a mic badge
-    const avx = o.mark ? x0 + 96 : 0;   // with a mark the sender moves to the left, leaving the label room
-    chAvatar(g, avx, y0 + 96, 62, { fn: o.avatar, who: o.who, name, color: o.avatarColor });
-    ellP(g, avx + 46, y0 + 140, 26, 26); paint(g, CHAT.accent, 3.5); micGlyph(g, avx + 46, y0 + 142, 0.9, '#FFFFFF');
-    // the waveform and the play head
-    const tot = chSecs(o.dur == null ? '9:00' : o.dur), p = clamp(o.progress == null ? 0 : o.progress), wx0 = x0 + 34, wx1 = x0 + cw - 34, wy = y0 + 268, nb = Math.floor((wx1 - wx0) / 15), r = rng(77);
-    for (let b = 0; b < nb; b++) { const hh = 16 + r() * 110 * (0.35 + 0.65 * Math.abs(Math.sin(b * 0.37))); rrP(g, wx0 + b * 15 + 2, wy - hh / 2, 9, hh, 4.5); g.fillStyle = (b + 0.5) / nb < p ? CHAT.accent : '#AAB4C3'; g.fill(); }
-    const hx = wx0 + (wx1 - wx0) * p; line(g, hx, wy - 84, hx, wy + 84, 5, CHAT.navy); ellP(g, hx, wy - 84, 16, 16); paint(g, CHAT.accent, 3.5);
+    // our own player (no sender picture with a mic, no speed pill): a big waveform with a moving head, the times, one round button
+    const tot = chSecs(o.dur == null ? '9:00' : o.dur), p = clamp(o.progress == null ? 0 : o.progress), wx0 = x0 + 34, wx1 = x0 + cw - 34, wy = y0 + 236, nb = Math.floor((wx1 - wx0) / 15), r = rng(77);
+    for (let b = 0; b < nb; b++) { const hh = 18 + r() * 150 * (0.35 + 0.65 * Math.abs(Math.sin(b * 0.37))); rrP(g, wx0 + b * 15 + 2, wy - hh / 2, 9, hh, 4.5); g.fillStyle = (b + 0.5) / nb < p ? CHAT.accent : '#AAB4C3'; g.fill(); }
+    const hx = wx0 + (wx1 - wx0) * p; line(g, hx, wy - 106, hx, wy + 106, 5, CHAT.navy); ellP(g, hx, wy - 106, 16, 16); paint(g, CHAT.accent, 3.5);
     if (o.mark) {   // a span ringed by hand (o.mark [a, b] 0..1), drawn as o.markK runs, with o.markLabel in a pill over it
       const a = clamp(Math.min(o.mark[0], o.mark[1])), b = clamp(Math.max(o.mark[0], o.mark[1])), mk = o.markK == null ? 1 : clamp(o.markK);
-      const mx0 = wx0 + (wx1 - wx0) * a - 14, mx1 = wx0 + (wx1 - wx0) * b + 14, mcx = (mx0 + mx1) / 2, rxm = (mx1 - mx0) / 2 + 8, rym = 100, pts = [];
+      const mx0 = wx0 + (wx1 - wx0) * a - 14, mx1 = wx0 + (wx1 - wx0) * b + 14, mcx = (mx0 + mx1) / 2, rxm = (mx1 - mx0) / 2 + 8, rym = 122, pts = [];
       for (let i = 0; i <= 64; i++) { const u = i / 64, an = -Math.PI * 0.55 + u * TAU * 1.06, c = Math.cos(an), s2 = Math.sin(an); pts.push(mcx + rxm * Math.sign(c) * Math.pow(Math.abs(c), 0.45) + Math.sin(u * 11) * 2.5, wy + rym * Math.sign(s2) * Math.pow(Math.abs(s2), 0.45) + Math.cos(u * 9) * 3); }
       if (mk > 0) { partialLine(g, pts, mk); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8; g.strokeStyle = '#E5534B'; g.stroke(); }
       const lk = clamp((mk - 0.55) / 0.45);
       if (o.markLabel && lk > 0) {
         const txt = String(o.markLabel), pw = ycMeasure(g, txt, 52, 1000) + 48, ph = 76, e = easeOutBack(lk);
-        const lx2 = clamp(mcx, x0 + 190 + pw / 2, x0 + cw - pw / 2 - 12);
+        const lx2 = clamp(mcx, x0 + pw / 2 + 12, x0 + cw - pw / 2 - 12);
         g.save(); g.translate(lx2, wy - rym - 30); g.rotate(-0.04); g.scale(e, e); rrP(g, -pw / 2, -ph / 2 + 6, pw, ph, ph / 2); paint(g, '#B93A33', 3.5); rrP(g, -pw / 2, -ph / 2, pw, ph, ph / 2); paint(g, '#E5534B', 3.5); ycText(g, txt, 0, 3, 52, 1000, '#FFFFFF'); g.restore();
       }
     }
     // elapsed / total
     const el = o.elapsed != null ? String(o.elapsed) : chTime(Math.round(tot * p)), tt = o.total != null ? String(o.total) : (o.dur == null ? '9:00' : String(o.dur));
-    g.textBaseline = 'middle'; g.font = font(1000, 68); g.textAlign = 'left'; g.fillStyle = CHAT.navy; g.fillText(el, wx0, y0 + 410);
-    g.textAlign = 'right'; g.fillStyle = '#7C879B'; g.fillText(tt, wx1, y0 + 410);
-    // play/pause and the speed badge
+    g.textBaseline = 'middle'; g.font = font(1000, 68); g.textAlign = 'left'; g.fillStyle = CHAT.navy; g.fillText(el, wx0, y0 + 414);
+    g.textAlign = 'right'; g.fillStyle = '#7C879B'; g.fillText(tt, wx1, y0 + 414);
+    // play/pause
     const by = y0 + ch - 92, playing = o.playing !== false, pulse = playing ? 1 + 0.04 * Math.sin(t * TAU * 1.5) : 1;
     g.save(); g.translate(0, by); g.scale(pulse, pulse); ellP(g, 0, 6, 64, 64); paint(g, CHAT.accentSh, 3.5); ellP(g, 0, 0, 64, 64); paint(g, CHAT.accent, 3.5);
     if (playing) { rrP(g, -22, -26, 15, 52, 4); paint(g, '#FFFFFF', 0); rrP(g, 7, -26, 15, 52, 4); paint(g, '#FFFFFF', 0); } else { polyP(g, [-18, -30, 30, 0, -18, 30]); paint(g, '#FFFFFF', 0); }
     g.restore();
-    const spd = o.speed == null ? '1x' : (typeof o.speed === 'number' ? o.speed + 'x' : String(o.speed)), sk = o.speedK == null ? 1 : clamp(o.speedK);
-    if (sk > 0) { const e = easeOutBack(sk), bw = ycMeasure(g, spd, 56, 1000) + 44; g.save(); g.translate(wx1 - bw / 2, by); g.scale(e, e); rrP(g, -bw / 2, -40, bw, 80, 40); paint(g, '#FFFFFF', 3.5); ycText(g, spd, 0, 2, 56, 1000, CHAT.accentSh); g.restore(); }
-    // ten seconds back (icon only)
-    g.save(); g.translate(wx0 + 44, by); g.lineWidth = 6; g.strokeStyle = CHAT.navy; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 30, -Math.PI * 0.6, Math.PI * 1.2); g.stroke(); polyP(g, [-22, -34, -6, -30, -18, -16]); paint(g, CHAT.navy, 0); g.restore();
     return [];
   }
   // mode 'welcome': the first screen of Mum's new phone
@@ -7315,7 +7310,57 @@
     g.save(); g.translate(170, by); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#FFFFFF'; g.lineWidth = 6; g.beginPath(); g.moveTo(26, 24); g.quadraticCurveTo(24, -8, -16, -8); g.stroke(); g.beginPath(); g.moveTo(-4, -26); g.lineTo(-24, -8); g.lineTo(-4, 10); g.stroke(); g.restore();
     return [];
   }
-  const CH_MODES = { image: chImage, thread: chThread, typing: chThread, voiceNote: chVoiceNote, group: chGroup, welcome: chWelcome, deleting: chDeleting, record: chRecord };
+  // mode 'contact': Mum's contact card: her portrait, name, o.sub ('mobile'), three round keys in soft blue (message, call, video), a
+  // favourite row. o.press 'call' | 'message' | 'video' with o.t 0..1: a finger comes in, taps the key at 0.45 (it sinks, a ring spreads),
+  // lifts by 1. Returns keys {message, call, video: {x, y, r}} and finger {x, y} (the tip) in caller coordinates.
+  const CONTACT_KEYS = ['message', 'call', 'video'];
+  function keyGlyph(g, kind, x, y) {
+    g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (kind === 'call') handset(g, 2, 0, 1.25, '#FFFFFF');
+    else if (kind === 'video') { rrP(g, -30, -20, 42, 40, 9); paint(g, '#FFFFFF', 0); polyP(g, [14, -4, 32, -16, 32, 16, 14, 4]); paint(g, '#FFFFFF', 0); }
+    else { rrP(g, -30, -24, 60, 42, 14); paint(g, '#FFFFFF', 0); for (let i = -1; i <= 1; i++) { ellP(g, i * 15, -3, 5, 5); paint(g, CHAT.accent, 0); } }
+    g.restore();
+  }
+  function tapFinger(g, x, y, ang) {   // the hero's pointing hand: its fingertip at (x, y), the hand and teal cuff trailing behind
+    g.save(); g.translate(x, y); g.rotate(ang);
+    shape(g, () => rrP(g, -78, 330, 160, 160, 22), '#3A8594', LW.small, '#2F7280', () => rectP(g, 34, 330, 60, 170));
+    shape(g, () => rrP(g, -84, 166, 170, 196, 64), C.skin, LW.small, dark(C.skin, 0.93), () => rectP(g, 34, 166, 60, 210));
+    shape(g, () => rrP(g, -112, 196, 54, 112, 27), C.skin, LW.small);
+    for (let i = 0; i < 3; i++) line(g, -40 + i * 30, 214, -40 + i * 30, 250, LW.detail, rgba(INK, 0.6));
+    shape(g, () => rrP(g, -31, 0, 62, 236, 31), C.skin, LW.small, dark(C.skin, 0.93), () => rectP(g, 12, 0, 22, 236));
+    rrP(g, -17, 10, 34, 42, 15); paint(g, '#FFF4E6', LW.detail); line(g, -14, 128, 14, 128, LW.detail, rgba(INK, 0.5));
+    g.restore();
+  }
+  function chContactCard(g, o) {
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, name = o.name == null ? 'Mum' : String(o.name), t = o.t || 0;
+    chBg(g);
+    rectP(g, sx, sy, sw, 580); paint(g, CHAT.head, 0); line(g, sx, sy + 580, sx + sw, sy + 580, 3.5);
+    statusBar(g, Object.assign({}, o, { mode: 'chat' }), false);
+    g.save(); g.strokeStyle = CHAT.accent; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(sx + 50, sy + 112); g.lineTo(sx + 30, sy + 136); g.lineTo(sx + 50, sy + 160); g.stroke(); g.restore();
+    chAvatar(g, 0, sy + 270, 128, { fn: o.avatar, who: o.who == null ? 'mum' : o.who, name, color: o.avatarColor || '#F6D9B0' });
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = CHAT.navy; fitFont(g, name, 1000, 88, sw - 60, 64); g.fillText(name, 0, sy + 462);
+    const sub = o.sub == null ? 'mobile' : String(o.sub); if (sub) { g.fillStyle = CHAT.sub; g.font = font(800, 48); g.fillText(sub, 0, sy + 530); }
+    const ky = sy + 700, u = o.press ? clamp(t) : 0, keys = {};
+    CONTACT_KEYS.forEach((kind, i) => {
+      const kx = (i - 1) * 186, hit = o.press === kind, down = hit && u > 0.42 && u < 0.64 ? 1 : 0, dy = down * 6;
+      keys[kind] = { x: kx, y: ky, r: 66 };
+      if (hit && u > 0.45) { const q = clamp((u - 0.45) / 0.55); ellP(g, kx, ky, 66 + q * 130, 66 + q * 130); g.lineWidth = 6; g.strokeStyle = 'rgba(91,143,217,' + (0.6 * (1 - q)).toFixed(3) + ')'; g.stroke(); }
+      ellP(g, kx, ky + 7, 66, 66); paint(g, CHAT.accentSh, 3.5);
+      ellP(g, kx, ky + dy, 66, 66); paint(g, down ? CHAT.accentSh : CHAT.accent, 3.5); keyGlyph(g, kind, kx, ky + dy);
+      g.fillStyle = CHAT.sub; g.font = font(800, 44); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(kind, kx, ky + 112);
+    });
+    // a favourite row
+    const fy = sy + 912; rrP(g, sx + 28, fy - 52, sw - 56, 104, 30); paint(g, CHAT.them, 3.5);
+    heartIcon(g, sx + 90, fy + 2, 0.62, '#E5534B'); g.fillStyle = CHAT.navy; g.font = font(900, 52); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(o.fav == null ? 'Favourite' : String(o.fav), sx + 140, fy + 4);
+    let finger = null;
+    if (o.press && keys[o.press] && u > 0 && u < 1) {
+      const K = keys[o.press], tin = easeOutCubic(clamp(u / 0.45)), tout = easeInCubic(clamp((u - 0.62) / 0.38)), push = u > 0.42 && u < 0.64 ? 6 : 0;
+      const fx = K.x + 6 + (1 - tin) * 300 + tout * 260, fy2 = K.y + 10 + push + (1 - tin) * 520 + tout * 460;
+      finger = { x: fx, y: fy2 };
+    }
+    return { bubbles: [], keys, after: finger ? (g2) => tapFinger(g2, finger.x, finger.y, -0.42) : null, finger };
+  }
+  const CH_MODES = { contact: chContactCard, image: chImage, thread: chThread, typing: chThread, voiceNote: chVoiceNote, group: chGroup, welcome: chWelcome, deleting: chDeleting, record: chRecord };
   { const prevPhone3 = SETS.phoneScreen;
     SETS.phoneScreen = function (g, o) {
       o = o || {};
@@ -7337,15 +7382,19 @@
       rrP(g, -PH.w / 2 + 18, -PH.h / 2 + 24, PH.w, PH.h, PH.r); g.fillStyle = 'rgba(100,48,22,0.22)'; g.fill();
       phoneBody(g);
       g.save(); rrP(g, PH.sx, PH.sy, PH.sw, PH.sh, PH.sr); g.clip();
-      const local = CH_MODES[o.mode](g, o) || [];
+      const res = CH_MODES[o.mode](g, o) || [], local = Array.isArray(res) ? res : (res.bubbles || []);
       if (o.banner) phoneBanner(g, o.banner);
       g.restore();
       rrP(g, PH.sx, PH.sy, PH.sw, PH.sh, PH.sr); paint(g, null, 3.5);
+      if (res.after) res.after(g);   // in front of the glass (the tapping finger)
       if (buzz > 0.05) { g.strokeStyle = INK; g.lineWidth = 6; g.globalAlpha = buzz; for (const sxn of [-1, 1]) for (const dy of [-70, 0, 70]) { g.beginPath(); g.moveTo(sxn * (PH.w / 2 + 36), dy - 22); g.quadraticCurveTo(sxn * (PH.w / 2 + 56), dy, sxn * (PH.w / 2 + 36), dy + 22); g.stroke(); } g.globalAlpha = 1; }
       g.restore();
       const ca = Math.cos(rot) * sc, sa = Math.sin(rot) * sc, map = (x, y) => ({ x: cx + jx + ca * x - sa * y, y: cy + sa * x + ca * y });
       const bubbles = local.map(r => { if (!r) return null; const p = map(r.x, r.y); return { x: p.x, y: p.y, w: r.w * sc, h: r.h * sc, cx: map(r.x + r.w / 2, r.y + r.h / 2).x, cy: map(r.x + r.w / 2, r.y + r.h / 2).y }; });
-      return { screen: { x: cx + PH.sx * sc, y: cy + PH.sy * sc, w: PH.sw * sc, h: PH.sh * sc }, bubbles };
+      const out = { screen: { x: cx + PH.sx * sc, y: cy + PH.sy * sc, w: PH.sw * sc, h: PH.sh * sc }, bubbles };
+      if (res.keys) { out.keys = {}; for (const k in res.keys) { const K = res.keys[k], p = map(K.x, K.y); out.keys[k] = { x: p.x, y: p.y, r: K.r * sc }; } }
+      if (res.finger) out.finger = map(res.finger.x, res.finger.y);
+      return out;
     }; }
   SETS.chatAvatar = (g, x, y, r, o) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; chAvatar(g, x, y, r, o); g.restore(); };
   SETS.chatIcon = (g, x, y, s, o) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; chAppIcon(g, x, y, s || 1, (o && o.t) || 0); g.restore(); };
@@ -7435,12 +7484,12 @@
     }
     return cardDone(g, st, w, h);
   };
-  // forwarded health tip: o.label ('Forwarded') and o.count ('×999', a red counter pill; '' none), o.text ('Warm lemon water cures everything!', 64 px), o.sub ('Share with
+  // forwarded health tip: o.label ('Shared') and o.count ('×999'; '' none): an upright cream-on-blue pill tag, o.text ('Warm lemon water cures everything!', 64 px), o.sub ('Share with
   // everyone you love', 50 px; '' none), o.img ('lemon' | 'lemonBad' | any SETS.mumPic kind) or o.draw(g, x, y, w, h) for the picture
   // (o.image: false: none), o.crossed 0..1 (greys it and two red strokes cross it out: last week's), o.tag (a pill on top, e.g. 'LAST WEEK')
   SETS.forwardCard = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const label = o.label == null ? 'Forwarded' : String(o.label), count = o.count == null ? FWD_COUNT : String(o.count || ''), text = o.text == null ? 'Warm lemon water cures everything!' : String(o.text), sub = o.sub == null ? 'Share with everyone you love' : String(o.sub);
+    const label = o.label == null ? 'Shared' : String(o.label), count = o.count == null ? FWD_COUNT : String(o.count || ''), text = o.text == null ? 'Warm lemon water cures everything!' : String(o.text), sub = o.sub == null ? 'Share with everyone you love' : String(o.sub);
     const TF = 64, SF = 50, LBF = 52, w = 900, pic = o.image !== false, imgH = pic ? 430 : 0, padX = 52;
     g.save(); g.font = font(900, TF); const tl = ycWrap(g, text, w - padX * 2, 3); g.font = font(800, SF); const sl = sub ? ycWrap(g, sub, w - padX * 2, 2) : []; g.restore();
     const h = 44 + 64 + 20 + (pic ? imgH + 34 : 0) + tl.length * 76 + (sl.length ? 14 + sl.length * 60 : 0) + 40;
@@ -7448,7 +7497,7 @@
     const x0 = -w / 2, y0 = -h / 2, c = clamp(o.crossed || 0), time = o.time || 0;
     bubbleCard(g, w, h, CHAT.them, CHAT.themSh, -1, 56);
     let yy = y0 + 44 + 32;
-    fwdLabel(g, x0 + padX + 24, yy, LBF, CHAT.fwd, label, count);
+    fwdLabel(g, x0 + padX - 8, yy, LBF, label, count);
     yy += 32 + 20;
     if (pic) { const ix = x0 + 34, iw = w - 68; g.save(); rrP(g, ix, yy, iw, imgH, 28); g.clip(); if (typeof o.draw === 'function') o.draw(g, ix, yy, iw, imgH); else mumPic(g, o.img || 'lemon', ix, yy, iw, imgH, { t: time }); g.restore(); rrP(g, ix, yy, iw, imgH, 28); paint(g, null, LW.small); yy += imgH + 34; }
     g.font = font(900, TF); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle';
@@ -7474,7 +7523,7 @@
     bubbleCard(g, w, h, '#4A3466', '#33244A', 1, 56);
     for (let i = 0; i < 5; i++) { const a = time * 0.8 + i * 1.3; sparkle(g, x0 + 80 + i * 200 + Math.sin(a) * 10, y0 + h - 40 - (i % 2) * 20, 10 + 4 * Math.sin(a * 2), 'rgba(255,214,110,0.7)', 0); }
     let yy = y0 + 44 + 32;
-    fwdLabel(g, x0 + padX + 24, yy, 52, '#C9B8E6', o.label == null ? 'Forwarded' : String(o.label), o.count == null ? FWD_COUNT : String(o.count || ''));
+    fwdLabel(g, x0 + padX - 8, yy, 52, o.label == null ? 'Shared' : String(o.label), o.count == null ? FWD_COUNT : String(o.count || ''));
     yy += 32 + 30;
     g.font = font(1000, TF); g.fillStyle = '#FFE7A3'; tl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 40 + i * 86)); yy += tl.length * 86;
     if (sl.length) { yy += 10; g.font = font('italic 800', SF); g.fillStyle = '#E9DDF7'; sl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 30 + i * 62)); yy += sl.length * 62; }

@@ -53,24 +53,23 @@
           c.camera({ x: 820, y: 520, zoom: 1.55 });
           MUM.sofa(c, { tod: 'morning' }, { expr: t > T.stay + 0.4 ? 'happy' : 'surprised', dy: drop, turn: 0.15, look: [0.1, 0], nod: FILM.nod(t, [T.four]) * 0.4, hold: 'mug' });
         } },
-      { at: T.see, name: 'the five MESSAGE cards fan out; card 3 thumps red ("stops your heart"); card 5 glows ("gets you")', in: { type: 'wipe', dir: 'left' },
+      { at: T.see, name: 'you on the sofa at the left while the five MESSAGE cards fan out across the room; card 3 thumps ("stops your heart": you clutch your chest), card 5 blooms ("gets you": you soften)', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 700, y: 520 },
         draw(c) {
-          const t = c.t; MUM.softLiving(c, 'morning', 0.4, 12);
-          const zoom = 1 + 0.05 * seg(t, T.see, T.next, 'inOutSine');
-          const fx = 960;
-          const g = c.g; g.save(); g.translate(960, 540); g.scale(zoom, zoom); g.translate(-fx, -540);
+          const t = c.t, g = c.g; c.camera({ x: 1240, y: 520, zoom: 1.3 });
+          const scared = t > T.stops && t < T.and, soft = t > T.end - 0.1;
+          MUM.sofa(c, { tod: 'morning' }, { hold: t > T.stops ? 'phone_heart' : 'mug', expr: soft ? 'touched' : scared ? 'scared' : 'happy', turn: 0.35, look: [1, -0.35], tremble: scared && t < T.stops + 0.9 ? 2 : 0 });
+          c.reset();
           for (let i = 0; i < 5; i++) {
             const k = seg(t, T.five + i * 0.16, T.five + i * 0.16 + 0.45), e = ease.outCubic(k), a = (i % 2 ? 0.035 : -0.035) * e;
-            const x = lerp(560, 540 + i * 215, e), y = lerp(240, 235 + i * 168, e);
-            const thump = i === 2 ? 1 + 0.1 * Math.max(Math.exp(-Math.max(0, t - T.stops - 0.08) * 7) * (t > T.stops + 0.08 ? 1 : 0), Math.exp(-Math.max(0, t - T.stops - 0.62) * 7) * (t > T.stops + 0.62 ? 1 : 0)) : 1;
-            const glow = i === 4 ? seg(t, T.end - 0.1, T.end + 0.6) : 0;
-            if (glow > 0) { g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y - 20, 30, x, y - 20, 330); gr.addColorStop(0, `rgba(255,226,150,${0.8 * glow})`); gr.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = gr; g.fillRect(x - 400, y - 420, 800, 800); g.restore(); }
-            g.save(); g.translate(x, y); g.rotate(a); g.scale(thump, thump);
-            MUM.raw(g, 'messageCard', { x: 0, y: 0, scale: 0.5, n: i + 1, alarm: i === 2 && t > T.stops, k, badgeK: 1, time: t }, t);
+            const glow = i === 4 ? seg(t, T.end - 0.1, T.end + 0.5) : 0, lift = -46 * ease.outBack(glow, 1.6);
+            const x = lerp(1100, 900 + i * 195, e), y = lerp(300, 250 + i * 150, e) + lift;
+            const th = i === 2 ? Math.max(t > T.stops + 0.08 ? Math.exp(-(t - T.stops - 0.08) * 7) : 0, t > T.stops + 0.62 ? Math.exp(-(t - T.stops - 0.62) * 7) : 0) : 0;
+            if (glow > 0) { g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y, 30, x, y, 380); gr.addColorStop(0, `rgba(255,214,120,${0.95 * glow})`); gr.addColorStop(0.45, `rgba(255,200,120,${0.45 * glow})`); gr.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = gr; g.fillRect(x - 400, y - 400, 800, 800); g.restore(); }
+            g.save(); g.translate(x, y); g.rotate(a); g.scale(1 + 0.1 * th + 0.06 * glow, 1 + 0.1 * th + 0.06 * glow);
+            MUM.raw(g, 'messageCard', { x: 0, y: 0, scale: 0.7, compact: true, n: i + 1, alarm: i === 2 && t > T.stops && t < T.stops + 1.3, thump: th, glow: i === 4 ? glow : 0, k, badgeK: 1, time: t }, t);
             g.restore();
-            if (glow > 0) GFX.sparkles(g, x, y - 20, 210, t, 7, '#FFFFFF');
+            if (glow > 0) GFX.sparkles(g, x, y, 260, t, 9, '#FFFFFF');
           }
-          g.restore();
         } },
     ],
   });

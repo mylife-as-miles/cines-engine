@@ -1,14 +1,14 @@
 <!doctype html><meta charset="utf-8"><title>Mum and family · test sheet</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* YOUR MUM DISCOVERS WHATSAPP · TEST SHEET (reference, labels allowed). 1920 x 11400.
-   Every addition to kit/pov.js for this video: Mum's new holdings and pose, the seated lean-in and the chair slump, review 1's fixes (the call notification, the sip, reading the phone), close-ups of everything near her face (the phone at the ear
+/* YOUR MUM DISCOVERS WHATSAPP · TEST SHEET (reference, labels allowed). 1920 x 12640.
+   Every addition to kit/pov.js for this video: Mum's new holdings and pose, the seated lean-in and the chair slump, review 1's fixes (the call notification, the sip, reading the phone), review 2's (brows under the brim, voice-note variants), close-ups of everything near her face (the phone at the ear
    and the call pose clear of her eye and glasses), the new expressions, Mum in every pose and expression the kit has, the new family
    (dad, sis, aunt, cousin) front, back, walking, seated and as chat avatars, Dad's 'lean_in' round a door frame, and the props.
    Red dots: anchors.phone; red lines: anchors.frameEdge.
-   Rendered with: node tools/shoot.js src/SHEET_mum.html frames/SHEET_mum.png 1920 11400 900 */
+   Rendered with: node tools/shoot.js src/SHEET_mum.html frames/SHEET_mum.png 1920 12640 900 */
 window.addEventListener('load', async () => {
-  const W = 1920, H = 11400;
+  const W = 1920, H = 12640;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* fallback fonts */ }
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
@@ -160,6 +160,15 @@ window.addEventListener('load', async () => {
       if (o.pose === 'sit_sofa') { g.fillStyle = '#B57456'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.roundRect(x - 66, fy - 126, 176, 92, 8); g.fill(); g.stroke(); oo.seatAt = [x - 10, fy - 126]; }
       POV.figure(g, o.who || 'hero', oo); txt(name, x + 10, fy + 40, 17, TEAL, 800); }); }
   y += 1300;
+
+  // ---- 12. review 2: the stranger's brows under his brim; the voice-note variants (opts.vn)
+  band(y, 1240, "12  REVIEW 2: BROWS UNDER THE BRIM · phone_sandwich + opts.vn", '#FBF4E8', 'the phone stays flat at mouth height');
+  { const y0 = y + 70, ex = [['happy', 1], ['delighted', 1], ['surprised', 1], ['angry', 1], ['happy', -1], ['delighted', -1], ['surprised', -1], ['scared', -1]];
+    ex.forEach(([e, f], i) => { const x = 120 + i * 240; bust('stranger', { expr: e, facing: f }, x, y0, 236, 300, 0.85); txt('stranger · ' + e + (f < 0 ? ' · facing -1' : ''), x, y0 + 330, 16, TEAL, 800); });
+    const vns = [['phone_sandwich', {}], ["vn:'shout'", { vn: 'shout' }], ["vn:'wave' · phase .25", { vn: 'wave', phase: 0.25 }], ["vn:'wave' · phase .75", { vn: 'wave', phase: 0.75 }],
+      ["vn:'turn'", { vn: 'turn' }], ["vn:'lean'", { vn: 'lean' }], ["vn:'bye' · phase 0", { vn: 'bye', phase: 0 }], ["vn:'bye' · phase .5", { vn: 'bye', phase: 0.5 }]];
+    vns.forEach(([name, o], i) => { const x = 120 + i * 240; bust('mum', Object.assign({ holding: 'phone_sandwich', mouth: 0.6 }, o), x, y0 + 360, 236, 740, 0.78); txt(name, x, y0 + 1140, 17, TEAL, 800); }); }
+  y += 1240;
 
   if (y > H) console.error('sheet overflow', y); window.SHEET_Y = y;
   window.FRAME_READY = true;

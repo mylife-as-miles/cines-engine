@@ -22,7 +22,7 @@
   const L = PARA.length, KEEP2 = PARA.indexOf(' I love you'), KEEP1 = PARA.indexOf(' I miss');
   MUM.deleteShot = function (c, Td) {
     const t = c.t, del0 = Td.del0, rem = FILM.key(t, [[del0, L], [del0 + 0.4, KEEP2, 'linear'], [del0 + 0.8, KEEP2], [del0 + 1.2, KEEP1, 'linear'], [del0 + 1.6, KEEP1], [del0 + 2.1, 0, 'linear']]);
-    const typed = seg(t, Td.ok, Td.ok + 0.3), z = lerp(1.05, 1.75, ease.inOutCubic(seg(t, Td.cut, Td.cut + 0.7)));
+    const typed = seg(t, Td.ok, Td.ok + 0.3), z = lerp(1.05, 1.5, ease.inOutCubic(seg(t, Td.cut, Td.cut + 0.7)));
     YC.ground(c, 'lilac');
     MUM.phone(c, 'deleting', { x: 960, y: 540 + 66 * z * (z - 1) / 0.75, scale: z, bg: false, contact: 'My Son', avatar: 'son', t, text: PARA, del: 1 - rem / L, sent: t > Td.ok ? 'OK' : null, sentK: typed });
   };
