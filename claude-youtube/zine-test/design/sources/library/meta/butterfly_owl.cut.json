@@ -1,8 +1,8 @@
 {
  "id": "butterfly_owl",
  "kind": "cutout",
- "w": 678,
- "h": 853,
+ "w": 677,
+ "h": 854,
  "method": "grabcut",
  "note": ""
 }

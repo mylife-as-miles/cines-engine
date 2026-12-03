@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo library sheet</title>
+<!-- Contact sheet of the zine photo library: every cut-out over a grey checker with its id.
+     Data: ../design/sources/library/index.js (global ZLIB, written by build/make_index.py).
+     Render: frames/SHEET_library.jpg at 1920 px wide.  ?bw=1 shows the high-contrast bw versions. -->
+<style>
+  :root { --ink: #111; --paper: #e9e6df; --c1: #9a9a9a; --c2: #7c7c7c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body { width: 1920px; padding: 28px 28px 32px; font-family: "Courier New", Courier, monospace; }
+  header { display: flex; align-items: baseline; gap: 24px; margin: 0 4px 20px; }
+  header h1 { font: 700 44px/1 Helvetica, Arial, sans-serif; letter-spacing: -1px; text-transform: lowercase; }
+  header p { font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+  .cell { background: #fff; padding: 8px 8px 0; box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+  .well { height: 236px; display: flex; align-items: center; justify-content: center;
+          background-color: var(--c1);
+          background-image: conic-gradient(var(--c2) 25%, transparent 0 50%, var(--c2) 0 75%, transparent 0);
+          background-size: 24px 24px; }
+  .well img { max-width: 94%; max-height: 94%; display: block; }
+  .label { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 2px 7px; font-size: 15px; }
+  .label b { font-weight: 700; }
+  .label i { font-style: normal; font-size: 12px; background: var(--ink); color: #fff; padding: 1px 5px; text-transform: lowercase; }
+</style>
+</head>
+<body>
+<header>
+  <h1>photo library</h1>
+  <p id="sum"></p>
+</header>
+<div class="grid" id="grid"></div>
+<script src="../design/sources/library/index.js"></script>
+<script>
+  const bw = new URLSearchParams(location.search).get('bw') === '1';
+  const lib = window.ZLIB || [];
+  const grid = document.getElementById('grid');
+  let pending = lib.length;
+  const done = () => { if (--pending <= 0) window.READY = true; };
+  for (const it of lib) {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    const well = document.createElement('div'); well.className = 'well';
+    const img = new Image(); img.alt = it.id;
+    img.onload = done; img.onerror = done;
+    img.src = '../' + (bw ? it.bw : it.cut);
+    well.appendChild(img);
+    const lab = document.createElement('div'); lab.className = 'label';
+    lab.innerHTML = `<b>${it.id}</b>` + (it.kind === 'frame' ? '<i>frame</i>' : '');
+    cell.append(well, lab); grid.appendChild(cell);
+  }
+  const nf = lib.filter(x => x.kind === 'frame').length;
+  document.getElementById('sum').textContent =
+    `${lib.length} public-domain photos (NASA, Library of Congress): ${lib.length - nf} cut-outs, ${nf} frames` + (bw ? ' (bw versions)' : '');
+  if (!lib.length) window.READY = true;
+</script>
+</body>
+</html>

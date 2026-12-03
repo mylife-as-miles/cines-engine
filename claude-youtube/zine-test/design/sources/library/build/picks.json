@@ -225,7 +225,8 @@
    "animal",
    "bird",
    "hawk"
-  ]
+  ],
+  "desc": "immature red-shouldered hawk on the roadside at Kennedy Space Center"
  },
  {
   "id": "owl_in_hand",
@@ -236,7 +237,8 @@
    "bird",
    "owl",
    "hand"
-  ]
+  ],
+  "desc": "an owl held just before its release, Merritt Island National Wildlife Refuge"
  },
  {
   "id": "woodpecker",
@@ -246,7 +248,8 @@
    "animal",
    "bird",
    "woodpecker"
-  ]
+  ],
+  "desc": "a female red-bellied woodpecker on a utility pole, Merritt Island Wildlife Refuge"
  },
  {
   "id": "moth_polyphemus",
@@ -256,7 +259,8 @@
    "animal",
    "insect",
    "moth"
-  ]
+  ],
+  "desc": "a moth with unusual markings on the ground at Kennedy Space Center"
  },
  {
   "id": "butterfly_owl",
@@ -343,7 +347,8 @@
    "space",
    "rocket",
    "model"
-  ]
+  ],
+  "desc": "models of the Redstone Mercury, Atlas Mercury and Saturn C-1"
  },
  {
   "id": "vanguard_satellite",
@@ -353,7 +358,8 @@
    "space",
    "satellite",
    "antenna"
-  ]
+  ],
+  "desc": "the Vanguard III satellite"
  },
  {
   "id": "gemini_capsule",
@@ -374,6 +380,7 @@
    "gloves",
    "hands",
    "object"
-  ]
+  ],
+  "desc": "spacesuit inner and outer gloves"
  }
 ]

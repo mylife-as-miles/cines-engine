@@ -255,7 +255,10 @@ def levels(gray, alpha, r):
         cl = cv2.createCLAHE(clipLimit=r['clahe'], tileGridSize=(8, 8))
         g = cl.apply(g)
     sel = g[alpha > 128] if (alpha > 128).sum() > 100 else g.ravel()
-    lo, hi = np.percentile(sel, r.get('lo', 1.5)), np.percentile(sel, r.get('hi', 98.5))
+    if r.get('fixed'):  # absolute levels, for near-uniform pictures such as silhouettes
+        lo, hi = r['fixed']
+    else:
+        lo, hi = np.percentile(sel, r.get('lo', 1.5)), np.percentile(sel, r.get('hi', 98.5))
     f = np.clip((g.astype(np.float32) - lo) / max(1.0, hi - lo), 0, 1)
     f = f ** r.get('gamma', 1.0)
     # gentle S curve for photocopy punch
@@ -291,7 +294,7 @@ def run(i):
         size = (int(round(crop.shape[1] * sc)), int(round(crop.shape[0] * sc)))
         crop = cv2.resize(crop, size, interpolation=cv2.INTER_AREA)
         a = cv2.resize(a, size, interpolation=cv2.INTER_AREA)
-    grey = is_grey(crop)
+    grey = r.get('grey') or is_grey(crop)  # 'grey': store toned (sepia) prints as plain grey
     gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
     if grey:
         Image.fromarray(np.dstack([gray, a]), 'LA').save(f'{LIB}/cut/{i}.png', optimize=True)

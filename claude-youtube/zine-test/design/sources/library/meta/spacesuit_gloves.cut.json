@@ -1,8 +1,8 @@
 {
  "id": "spacesuit_gloves",
  "kind": "cutout",
- "w": 1233,
- "h": 571,
+ "w": 1234,
+ "h": 569,
  "method": "grabcut",
  "note": ""
 }
