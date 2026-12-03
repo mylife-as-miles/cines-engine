@@ -3487,7 +3487,7 @@
     // frame above his head, the near hand palm up (a question). anchors.frameEdge: where the frame's edge goes (pass it as opts.frameX to hide the rest)
     lean_in: o => ({ stance: 'front', ground: true, lean: 0.36, expr: 'hopeful', head: { tilt: -0.12, turn: 0.42 },
       legL: { a: -0.3, k: 0.02 }, legR: { a: -0.04, k: 0.12 },
-      armL: { ik: [70, -448], bend: -1, ul: 1, fl: 1.04, hand: 'hold', flip: 1, hrot: 0.2, z: 'back' }, armR: { ik: [206, -186], bend: 1, ul: 0.95, fl: 0.95, hand: 'open', flip: 1, hrot: -1.2 },   // the far hand on the frame above his head
+      armL: { ik: [88, -452], bend: -1, ul: 1, fl: 1.06, hand: 'hold', flip: 1, hrot: 0.3 }, armR: { ik: [206, -186], bend: 1, ul: 0.95, fl: 0.95, hand: 'open', flip: 1, hrot: -1.2 },   // the far hand on the frame above his head
       frameEdge: [56, -300] }),
   });
 

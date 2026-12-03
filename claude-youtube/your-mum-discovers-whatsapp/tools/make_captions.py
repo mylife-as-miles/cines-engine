@@ -61,10 +61,23 @@ FIXES = [(r'^neighbor', 'neighbour'),
 # words must occur exactly once. Checked by ear with Whisper medium.en: on the whole take (28 s windows, as
 # small.en was run) and on a clip around each doubtful word, and scored against candidate wordings (the
 # model's log-probability of each text given the clip).
+#
+# Checked and left as Whisper wrote them (medium.en on the whole take agrees with small.en word for word, apart
+# from its spellings "mom", "6", "10", "4", "9"; and on clips, the wording scored first): "It is a picture"
+# (not "It's": -0.37 against -4.28), "That is the first 40 seconds" (-0.30 against -3.82), "it is going to be
+# big" (-0.54 against -4.56), "maths" (-1.98 against "math" -2.45), "Everything? Everything." (a question, then
+# an answer), "That was it. That was the emergency." (statements, -0.30 against -11.07 as questions), and
+# "Okay, bye, bye, bye, bye, bye": five byes, as spoken (medium.en writes "bye-bye-bye-bye-bye"; five scores
+# -4.89, four -5.83, six -11.04). "Mum" is the title's spelling; both models write "Mom", their prior.
 SPOKEN = [
     ('no high, just', 'no hi, just', None,
-     'small.en hears the greeting as "high"; it is the third thing the message lacks ("no question mark, no '
-     'reason, no hi"). Same sound, so the times carry over'),
+     'both small.en and medium.en write "no high", and on the clip 78.2-82.6 medium.en scores "no high" (-3.45) '
+     'over "no hi" (-5.74): the same sound, and the models\' prior for the spelling. Far behind are "no hey" '
+     '(-13.0) and "no hello" (-14.7), so the word is that sound. It is the third thing the message lacks ("no '
+     'question mark, no reason, no hi"): the greeting. The times carry over'),
+    ('One word. Okay. Four minutes.', 'One word. OK. Four minutes.', None,
+     'spelling: the message Mum sends after four minutes of typing is "two letters", as the narrator says next, '
+     'so it is captioned as she typed it, "OK". The word spoken is the same'),
 ]
 
 # (title, words the chapter starts on; searched after the previous chapter's start). First is always 0:00.

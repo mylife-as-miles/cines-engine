@@ -15,7 +15,7 @@ Copy it exactly, capitals, typos, emojis and all. I am collecting them.
 To start you off, three the Mum in this video would definitely send:
 • A glitter rose at 6 a.m. that says "Happy Monday". It is Thursday.
 • "Call me." (It was about lunch.)
-• Four minutes of typing… then "Ok".
+• Four minutes of typing… then "OK".
 
 Your turn. And then reply to her rose. Just a heart.
 ```

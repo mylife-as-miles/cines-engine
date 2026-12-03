@@ -965,7 +965,7 @@
       for (let i = 0; i < n; i++) { const kx = x + w * (i + 0.5) / n + (i % 2 ? -w / n * 0.36 : w / n * 0.36); ellP(g, kx, 360, 8, 8); paint(g, '#F4E3C3', LW.detail); }
     };
     upper(90, 640); if (!door) upper(1290, 270);
-    if (door) kitchenDoorway(g, o);
+    if (door) kitDoorway(g);
     // utensil rail with ladle, spatula, whisk
     line(g, 160, 470, 640, 470, 5);
     const hook = (x, len, kind) => {
@@ -5123,6 +5123,7 @@
     else if (kind === 'news') { g.rotate(-0.06); shape(g, () => rrP(g, -78, -54, 156, 108, 8), '#FAF6EC', 5); rectP(g, -62, -40, 124, 18); paint(g, '#2B2B2B', 0); rectP(g, -62, -12, 56, 48); paint(g, '#C9C2B5', 3); for (let i = 0; i < 4; i++) { rrP(g, 6, -10 + i * 13, 56, 6, 3); g.fillStyle = '#B8B0A2'; g.fill(); } }
     else if (kind === 'moon') { g.beginPath(); g.arc(0, 0, 54, 0.9, TAU - 0.9 + 0.001, false); g.quadraticCurveTo(-10, 0, 54 * Math.cos(0.9), 54 * Math.sin(0.9)); g.closePath(); paint(g, '#F4BF54', 5); for (const [sx, sy, r] of [[62, -40, 9], [76, 14, 6], [40, 44, 5]]) { g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * 0.4 : r; g.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); } g.closePath(); paint(g, '#F4BF54', 2.5); } }
     else if (kind === 'scales') { line(g, 0, -50, 0, 44, 9); line(g, 0, -50, 0, 44, 5, '#E9B949'); line(g, -70, -40, 70, -40, 9); line(g, -70, -40, 70, -40, 5, '#E9B949'); for (const sx of [-1, 1]) { line(g, sx * 70, -40, sx * 52, 6, 3); line(g, sx * 70, -40, sx * 88, 6, 3); g.beginPath(); g.moveTo(sx * 70 - 30, 6); g.lineTo(sx * 70 + 30, 6); g.quadraticCurveTo(sx * 70, 34, sx * 70 - 30, 6); g.closePath(); paint(g, '#E9B949', 4); } rrP(g, -34, 40, 68, 14, 6); paint(g, '#C98A3E', 4); }
+    else if (kind === 'phone' || kind === 'mic' || kind === 'rose' || kind === 'typing' || kind === 'forward') mumIcon(g, kind, 0, 0, kind === 'rose' ? 84 : 76);   // (Your Mum Discovers WhatsApp)
     else if (kind === 'speech') { rrP(g, -70, -48, 140, 84, 30); paint(g, '#FFFFFF', 5); polyP(g, [-34, 34, -50, 62, -10, 36]); paint(g, '#FFFFFF', 5); rrP(g, -66, -44, 132, 76, 26); paint(g, '#FFFFFF', 0); for (const dx of [-32, 0, 32]) { ellP(g, dx, -6, 9, 9); paint(g, INK, 0); } }
     else { rrP(g, -80, -30, 160, 60, 30); paint(g, '#E37F78', 5); line(g, -70, 0, 70, 0, 4); for (let i = -6; i <= 6; i++) line(g, i * 10, -8, i * 10, 8, 3); shape(g, () => rrP(g, 62, -10, 34, 46, 8), '#C9CED3', 4); }
     g.restore();
@@ -6613,6 +6614,921 @@
     return cardDone(g, st, w, h);
   };
 
+
+  // ================================================================ YOUR MUM DISCOVERS WHATSAPP: the fifth video's sets, screens and cards
+  // The API is listed in the header at the top of this file. Everything here is new, or a wrapper that only changes behaviour when a new
+  // option (or a new option value: bedroom tod 'dawn', living tod 'night', sky 'dawn') is passed; nothing older draws differently.
+
+  // ---------------------------------------------------------------- MUM'S KITCHEN, extended (Q01, Q04 "at her stove", Q06 the kettle, the
+  // door and Dad, Q08 "at her kitchen table at night"). kitchenStatic above takes the new options; these are its pieces and the wrapper.
+  const KD = { x0: 1286, x1: 1576, top: 168, ix0: 1310, ix1: 1552, itop: 192, cEnd: 1262, bowlDx: -140 };
+  const KIT_NIGHT = [[0, '#FFF2DA'], [0.2, '#EBCBB4'], [0.52, '#9D90B6'], [1, '#5E6192']];
+  const KIT_TOD = { morning: { sky: 'morning' }, evening: { sky: 'evening', grade: true, tint: '#EFD5C4' }, night: { sky: 'night', dark: true, grade: true, tint: '#C9B3C3' } };
+  const KT2 = { pot: 740, potY: 612, cook: [590, 890], table: { x0: 520, x1: 1400, back: 606, front: 660, apron: 708 }, seat: { x: 960, y: 772 } };
+  function kitDoorOn(o) { return !!(o && (o.door || o.doorOpen != null)); }
+  function kitKettleLive(o) { return !!(o && o.whistle != null); }
+  function kitNew(o) { return !!(o && (o.stove || kitDoorOn(o) || o.table || KIT_TOD[o.tod] || o.whistle != null || o.steam != null)); }
+  // the doorway between the counter's end and the fridge: a cream casing, the hallway beyond (the leaf is drawn live)
+  function kitDoorway(g) {
+    const D = KD, FY = 880, iw = D.ix1 - D.ix0, ih = FY - D.itop;
+    clipDo(g, () => rectP(g, D.ix0, D.itop, iw, ih), () => {
+      g.fillStyle = '#E9CFA6'; g.fillRect(D.ix0, D.itop, iw, ih);
+      rectP(g, D.ix0 + 116, 318, 156, 196); paint(g, '#C98A3E', LW.small);          // a picture in the hall, half seen
+      rectP(g, D.ix0 + 132, 334, 124, 164); paint(g, '#9DCFC6', LW.detail);
+      ellP(g, D.ix0 + 220, 372, 16, 16); paint(g, '#F4BF54', 0);
+      rectP(g, D.ix0, 786, iw, 22); paint(g, '#D7B486', LW.detail);
+      rectP(g, D.ix0, 808, iw, 80); paint(g, '#B98455', 0);
+      polyP(g, [D.ix0, D.itop, D.ix1, D.itop, D.ix1, D.itop + 60, D.ix0, D.itop + 100]); g.fillStyle = 'rgba(110,70,40,0.16)'; g.fill();
+      polyP(g, [D.ix0, D.itop, D.ix0 + 24, D.itop + 18, D.ix0 + 24, FY, D.ix0, FY]); paint(g, '#C9A47A', 0);   // the left jamb's inner face
+      line(g, D.ix0 + 24, D.itop + 18, D.ix0 + 24, FY, LW.detail);
+    });
+    g.save(); g.beginPath(); g.rect(D.x0, D.top, D.x1 - D.x0, FY - D.top); g.rect(D.ix0, D.itop, iw, ih); g.fillStyle = '#F6E3BE'; g.fill('evenodd');
+    g.clip('evenodd'); rectP(g, D.ix1, D.top, D.x1 - D.ix1, FY - D.top); g.fillStyle = '#E3CBA0'; g.fill(); rectP(g, D.x0, D.top, D.x1 - D.x0, 10); g.fill(); g.restore();
+    rectP(g, D.x0, D.top, D.x1 - D.x0, FY - D.top); paint(g, null, LW.small, X.inkSoft); rectP(g, D.ix0, D.itop, iw, ih); paint(g, null, LW.small, X.inkSoft);
+  }
+  // the door leaf, hinged on the left, swinging away into the hall: open 0 (shut) .. 1 (wide; a little more overshoots for a bang)
+  function kitchenLeaf(g, open) {
+    const D = KD, FY = 880, Wd = D.ix1 - D.ix0, a = clamp(open, 0, 1.25) * 1.15, d = Wd * Math.sin(a), f = 1 / (1 + d / 1100), vx = 960, vy = 470;
+    const fx = vx + (D.ix0 + Wd * Math.cos(a) - vx) * f, ft = vy + (D.itop - vy) * f, fb = vy + (FY - vy) * f;
+    const q = [D.ix0, D.itop, fx, ft, fx, fb, D.ix0, FY], col = mix('#C98A55', '#9E6844', clamp(Math.sin(a) * 0.7)), sh = dark(col, 0.86);
+    const lq = (u, v) => { const tx = D.ix0 + (fx - D.ix0) * u, ty = D.itop + (ft - D.itop) * u, by = FY + (fb - FY) * u; return [tx, ty + (by - ty) * v]; };
+    const path = () => polyP(g, q);
+    clipDo(g, () => rectP(g, D.ix0, D.itop - 2, Wd + 2, FY - D.itop + 4), () => {
+      if (a > 0.03) { g.fillStyle = 'rgba(80,50,30,' + (0.22 * Math.sin(a)).toFixed(3) + ')'; polyP(g, [D.ix0, FY, fx, fb, fx + 60 * Math.sin(a), FY + 4, D.ix0 + 20, FY + 4]); g.fill(); }
+      shape(g, path, col, LW.small, sh, () => polyP(g, [D.ix0, D.itop, D.ix0 + 22, D.itop, D.ix0 + 22, FY, D.ix0, FY]));
+      for (const [u0, u1] of [[0.16, 0.47], [0.55, 0.86]]) for (const [v0, v1] of [[0.07, 0.42], [0.5, 0.92]]) { const A = lq(u0, v0), B = lq(u1, v0), Cc = lq(u1, v1), Dd = lq(u0, v1); polyP(g, [A[0], A[1], B[0], B[1], Cc[0], Cc[1], Dd[0], Dd[1]]); paint(g, sh, LW.detail); }
+      const k = lq(0.9, 0.52); if (fx - D.ix0 > 40) { ellP(g, k[0], k[1], 13 * f, 13); paint(g, '#F4BF54', LW.detail); }
+    });
+    return path;
+  }
+  // the cooker in the base run under the pot: four knobs, the oven door with its window
+  function kitchenCooker(g) {
+    const [x0, x1] = KT2.cook;
+    shape(g, () => rectP(g, x0, 652, x1 - x0, 230), '#F4EEE3', LW.big, '#DDD3C3', () => rectP(g, x1 - 44, 652, 44, 230));
+    shape(g, () => rectP(g, x0, 656, x1 - x0, 46), '#E6DED1', LW.small);
+    for (let i = 0; i < 4; i++) { const kx = x0 + 56 + i * 58; ellP(g, kx, 679, 14, 14); paint(g, '#3D3F48', LW.detail); line(g, kx, 679, kx + 7, 669, 3, '#F4EEE3'); }
+    ellP(g, x1 - 38, 679, 7, 7); paint(g, '#F5A454', LW.detail);
+    shape(g, () => rrP(g, x0 + 30, 722, x1 - x0 - 60, 20, 10), '#C9CED3', LW.small);
+    shape(g, () => rrP(g, x0 + 50, 760, x1 - x0 - 100, 88, 14), '#3D3F48', LW.small, '#33353D', () => rectP(g, x0 + 50, 826, x1 - x0, 30));
+    clipDo(g, () => rrP(g, x0 + 50, 760, x1 - x0 - 100, 88, 14), () => { polyP(g, [x0 + 90, 760, x0 + 130, 760, x0 + 90, 848, x0 + 50, 848]); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fill(); });
+  }
+  // the stockpot on the hob (lid, handles), on a dark grate
+  function kitchenPot(g) {
+    const cx = KT2.pot, by = KT2.potY, w = 200, h = 112;
+    shape(g, () => rrP(g, cx - 124, by - 2, 248, 9, 4), '#3D3F48', LW.detail);
+    for (const sx of [-1, 1]) shape(g, () => rrP(g, cx + sx * (w / 2 + 10) - 20, by - h + 18, 40, 16, 8), '#3D3F48', LW.small);
+    shape(g, () => rrP(g, cx - w / 2, by - h, w, h, [6, 6, 18, 18]), '#C9CED3', LW.small, '#A9B0B8', () => rectP(g, cx + w * 0.16, by - h, w * 0.4, h + 4));
+    line(g, cx - w / 2 + 6, by - h + 30, cx + w / 2 - 6, by - h + 30, LW.detail, rgba(INK, 0.5));
+    shape(g, () => { g.beginPath(); g.ellipse(cx, by - h + 2, w / 2 + 8, 26, 0, Math.PI, TAU); g.closePath(); }, '#B7BEC5', LW.small, '#9AA2AA', () => rectP(g, cx + w * 0.16, by - h - 30, w * 0.4, 34));
+    shape(g, () => rrP(g, cx - 18, by - h - 40, 36, 18, 8), '#3D3F48', LW.small);
+  }
+  function kitchenChair(g) {   // the chair behind whoever sits at the table (its back shows either side of her)
+    const x = KT2.seat.x, c = '#C98F58', sh = '#B07A48';
+    for (const sx of [-1, 1]) shape(g, () => rrP(g, x + sx * 126 - 13, 500, 26, 300, 8), c, LW.small, sh, () => rectP(g, x + sx * 126 + 2, 500, 12, 300));
+    shape(g, () => rrP(g, x - 150, 486, 300, 46, 14), c, LW.small, sh, () => rectP(g, x - 150, 514, 300, 20));
+    shape(g, () => rrP(g, x - 128, 586, 256, 22, 8), c, LW.small, sh, () => rectP(g, x - 128, 598, 256, 12));
+  }
+  // the kitchen table in the foreground: oak top seen a little from above, apron, legs, a striped runner hanging over the front
+  function kitchenTable(g) {
+    const T = KT2.table, top = '#E4B078', side = '#C98F58', sh = '#B47C4A';
+    floorShadow(g, 960, 1060, 520, 26, 'rgba(150,90,50,0.4)', 10);
+    for (const lx of [T.x0 + 80, T.x1 - 80]) shape(g, () => rectP(g, lx - 15, T.apron, 30, 300), sh, LW.small);
+    for (const lx of [T.x0 + 40, T.x1 - 40]) shape(g, () => polyP(g, [lx - 22, T.apron, lx + 22, T.apron, lx + 18, H + 20, lx - 18, H + 20]), side, LW.big, sh, () => rectP(g, lx + 4, T.apron, 20, H));
+    shape(g, () => rectP(g, T.x0 + 6, T.front, T.x1 - T.x0 - 12, T.apron - T.front), side, LW.big, sh, () => rectP(g, T.x0, T.apron - 16, T.x1 - T.x0, 16));
+    shape(g, () => polyP(g, [T.x0 + 30, T.back, T.x1 - 30, T.back, T.x1, T.front, T.x0, T.front]), top, LW.big, '#D9A06A', () => polyP(g, [T.x0, T.front - 14, T.x1, T.front - 14, T.x1, T.front + 2, T.x0, T.front + 2]));
+    // the runner: cream with two teal stripes, over the top and down the front
+    const rx0 = 880, rx1 = 1040;
+    shape(g, () => polyP(g, [rx0 + 6, T.back, rx1 - 6, T.back, rx1, T.front, rx1, T.apron + 34, rx0, T.apron + 34, rx0, T.front]), '#FFF4E3', LW.small, '#EFE2CC', () => rectP(g, rx0, T.front, rx1 - rx0, 60));
+    for (const sx of [0.24, 0.7]) { const a = rx0 + (rx1 - rx0) * sx; polyP(g, [a + 4, T.back, a + 22, T.back, a + 24, T.apron + 34, a, T.apron + 34]); g.fillStyle = '#7FC4C9'; g.fill(); }
+    line(g, rx0, T.front, rx1, T.front, LW.detail);
+    g.fillStyle = '#E3CBA0'; for (let i = 0; i < 8; i++) { rectP(g, rx0 + 8 + i * 20, T.apron + 34, 6, 16); g.fill(); }
+  }
+  function kitchenGrade(g, o) {
+    const T = KIT_TOD[o.tod]; if (!T || !T.grade) return;
+    if (T.dark) grade(g, 960, 330, 60, 1450, KIT_NIGHT); else grade(g, 1000, 285, 80, 1500, EVE);
+  }
+  function kitchenLight(g, o) {
+    kitchenGrade(g, o);
+    if (KIT_TOD[o.tod].dark) {   // the pendant lamp, lit, and its warm pool
+      softFill(g, 50, 'rgba(255,206,140,0.3)', () => ellP(g, 960, 470, 560, 360), 'screen');
+      line(g, 960, -10, 960, 232, 4);
+      shape(g, () => polyP(g, [918, 232, 1002, 232, 1066, 302, 854, 302]), '#F4BF54', LW.small, '#DCA640', () => polyP(g, [978, 232, 1002, 232, 1066, 302, 1014, 302]));
+      softFill(g, 8, 'rgba(255,248,220,0.95)', () => ellP(g, 960, 304, 92, 12), 'screen');
+    }
+  }
+  function kettleWhistle(g, o) {
+    const w = clamp(o.whistle || 0), t = o.t || 0, jig = Math.sin(t * TAU * 13) * 0.04 * w, hop = Math.abs(Math.sin(t * TAU * 6.5)) * 5 * w;
+    g.save(); g.translate(495, 618 - hop); g.rotate(jig); g.translate(-495, -618); kitchenKettle(g); g.restore();
+    if (w <= 0.02) return;
+    for (let i = 0; i < 7; i++) {   // the jet from the spout: puffs that grow and fade as they leave
+      const ph = (t * 1.7 + i / 7) % 1, x = 386 - ph * 190, y = 528 - ph * 110 + Math.sin(ph * 6 + i) * 8, r = (12 + ph * 34) * (0.5 + 0.5 * w);
+      softEll(g, x, y, r, r * 0.8, 'rgba(255,255,255,' + (0.85 * (1 - ph) * w).toFixed(3) + ')');
+    }
+    g.save(); g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 5;   // the whistle: three sound lines over the spout
+    for (let i = 0; i < 3; i++) { const p = (t * 3 + i / 3) % 1, rr2 = 30 + p * 40; g.globalAlpha = w * (1 - p); g.beginPath(); g.arc(392, 520, rr2, -2.5, -1.7); g.stroke(); }
+    g.restore();
+  }
+  function potSteam(g, o) {
+    const s = clamp(o.steam), t = o.t || 0;
+    g.save(); g.lineCap = 'round'; g.lineWidth = 8;
+    for (let i = 0; i < 4; i++) {
+      const ph = (t * 0.55 + i / 4) % 1, x = KT2.pot - 54 + i * 36, y = 446 - ph * 130, a = Math.sin(ph * Math.PI) * s;
+      g.strokeStyle = 'rgba(255,255,255,' + (0.85 * a).toFixed(3) + ')'; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x - 18, y - 22, x + 18, y - 38, x, y - 60); g.stroke();
+    }
+    g.restore();
+  }
+  function kitAnchors(o) {
+    const A = Object.assign(kitchenAnchors(), { kettle: { x: 495, y: 618, s: 1 }, kettleSpout: { x: 392, y: 532, s: 1 } });
+    if (o.stove) Object.assign(A, { stove: { x: 1000, y: 985, s: 1, facing: -1 }, pot: { x: KT2.pot, y: 460, s: 1 } });
+    if (kitDoorOn(o)) Object.assign(A, { door: { x: (KD.ix0 + KD.ix1) / 2, y: 880, s: 0.82 }, doorPeek: { x: KD.ix1 - 40, y: 880, s: 0.82, facing: -1 } });
+    if (o.table) Object.assign(A, { table: { x: 960, y: 632, s: 1 }, tableL: { x: 690, y: 634, s: 1 }, tableR: { x: 1230, y: 634, s: 1 }, tableSeat: { x: KT2.seat.x, y: KT2.seat.y, s: 1 }, tableFront: { x: 960, y: KT2.table.front, s: 1 } });
+    return A;
+  }
+  { const kitOld = SETS.mumKitchen, kitFrontOld = SETS.mumKitchenFront;
+    SETS.mumKitchen = function (g, o) {
+      o = o || {}; if (!kitNew(o)) return kitOld(g, o);
+      const xf = camXf(o.cam), T = KIT_TOD[o.tod], door = kitDoorOn(o);
+      const key = 'kitchen2|' + (o.sky || '') + '|' + (T ? o.tod : '') + '|' + (o.island ? 1 : 0) + (o.stove ? 1 : 0) + (door ? 1 : 0) + (o.table ? 1 : 0) + (kitKettleLive(o) ? 1 : 0);
+      blit(g, xf, layer(key, devRes(g, xf), (lg) => kitchenStatic(lg, o)));
+      live(g, xf, (g2) => {
+        if (door) { const path = kitchenLeaf(g2, o.doorOpen || 0); if (T && T.grade) { g2.save(); rectP(g2, KD.ix0, KD.itop, KD.ix1 - KD.ix0, 880 - KD.itop); g2.clip(); path(); g2.clip(); kitchenGrade(g2, o); g2.restore(); } }
+        if (kitKettleLive(o)) kettleWhistle(g2, o);
+        if (o.stove && o.steam > 0) potSteam(g2, o);
+      });
+      const R = result(xf, kitAnchors(o), 985, 880, { tint: (T && T.tint) || null });
+      if (door) { const r = xfRect(xf, { x: KD.ix0, y: KD.itop, w: KD.ix1 - KD.ix0, h: 880 - KD.itop }); R.anchors.door.clip = r; R.clipDoor = (g2) => { g2.beginPath(); g2.rect(r.x, r.y, r.w, r.h); g2.clip(); }; }
+      return R;
+    };
+    SETS.mumKitchenFront = function (g, o) {
+      o = o || {}; if (!kitNew(o)) return kitFrontOld(g, o);
+      const xf = camXf(o.cam), T = KIT_TOD[o.tod], gr = !!(T && T.grade);
+      if (o.table) blit(g, xf, layer('kitchen2Front|table|' + (gr ? o.tod : ''), devRes(g, xf), (lg) => { kitchenTable(lg); if (gr) maskedPass(lg, (g2) => kitchenGrade(g2, o)); }), null, { x: 470, y: 580, w: 980, h: 500 });
+      else if (o.island !== false) blit(g, xf, layer('kitchen2Front|island|' + (gr ? o.tod : ''), devRes(g, xf), (lg) => { kitchenIsland(lg); if (gr) maskedPass(lg, (g2) => kitchenGrade(g2, o)); }), null, { x: 420, y: 720, w: 1080, h: 360 });
+      const R = result(xf, kitAnchors(o), 985, 880);
+      return R;
+    }; }
+
+  // ---------------------------------------------------------------- GLITTER and MUM'S PICTURES (the rose, the waving cat, the lemon)
+  const GLIT_COLS = ['#FFD84D', '#FF8FC8', '#FFFFFF', '#B9E6FF', '#FFB35C'];
+  function sparkle(g, x, y, r, col, rot) {   // a four-point star
+    g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.beginPath();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * 0.3 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    g.closePath(); g.fillStyle = col; g.fill(); g.restore();
+  }
+  // glitter falling through a rect: o.t (s), o.n (60), o.seed, o.size (1), o.speed (1), o.colors, o.alpha
+  function glitter(g, x, y, w, h, o) {
+    o = o || {}; const t = o.t || 0, n = o.n == null ? 60 : o.n, r = rng(o.seed || 41), sz = o.size || 1, sp = o.speed || 1, cols = o.colors || GLIT_COLS;
+    g.save(); if (o.alpha != null) g.globalAlpha *= o.alpha;
+    for (let i = 0; i < n; i++) {
+      const bx = r(), by = r(), v = 0.12 + r() * 0.18, s = (4 + r() * 9) * sz, kind = r(), ph = r() * TAU, c = cols[Math.floor(r() * cols.length) % cols.length];
+      const u = (by + t * v * sp) % 1, px = x + bx * w + Math.sin(t * 1.6 + ph) * 10 * sz, py = y - 20 * sz + u * (h + 40 * sz), tw = 0.55 + 0.45 * Math.sin(t * 7 + ph);
+      g.globalAlpha = (o.alpha == null ? 1 : o.alpha) * tw;
+      if (kind < 0.45) sparkle(g, px, py, s, c, t * 2 + ph);
+      else if (kind < 0.8) { g.save(); g.translate(px, py); g.rotate(t * 3 + ph); polyP(g, [0, -s * 0.7, s * 0.45, 0, 0, s * 0.7, -s * 0.45, 0]); g.fillStyle = c; g.fill(); g.restore(); }
+      else { ellP(g, px, py, s * 0.32, s * 0.32); g.fillStyle = c; g.fill(); }
+    }
+    g.restore();
+  }
+  // wordart in a font from 1998: a rainbow fill, a fat white outline, a purple drop, each letter bobbing on a wave (t)
+  function wordArt(g, text, cx, cy, px, maxW, o) {
+    o = o || {}; text = String(text); g.save(); g.font = font(o.weight || 1000, px); spaced(g, 0);
+    let wid = g.measureText(text).width; if (maxW && wid > maxW) { px = Math.floor(px * maxW / wid); g.font = font(o.weight || 1000, px); wid = g.measureText(text).width; }
+    const x0 = cx - wid / 2, t = o.t || 0;
+    const gr = g.createLinearGradient(x0, 0, x0 + wid, 0); (o.stops || ['#FF4D6D', '#FF9F1C', '#FFE14D', '#5FD068', '#4DA8FF', '#9B5DE5']).forEach((c, i, a) => gr.addColorStop(i / (a.length - 1), c));
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const pos = []; let x = x0; for (const ch of text) { const cw = g.measureText(ch).width; pos.push([ch, x, cy + Math.sin(pos.length * 0.75 + t * 3) * px * 0.07]); x += cw; }
+    for (const [ch, lx, ly] of pos) { g.lineWidth = px * 0.26; g.strokeStyle = o.drop || '#5B2A86'; g.strokeText(ch, lx + px * 0.05, ly + px * 0.08); }
+    for (const [ch, lx, ly] of pos) { g.lineWidth = px * 0.2; g.strokeStyle = '#FFFFFF'; g.strokeText(ch, lx, ly); }
+    for (const [ch, lx, ly] of pos) { g.fillStyle = o.fill || gr; g.fillText(ch, lx, ly); g.lineWidth = Math.max(2, px * 0.035); g.strokeStyle = 'rgba(60,20,80,0.55)'; g.strokeText(ch, lx, ly); }
+    g.restore(); return px;
+  }
+  function roseHead(g, cx, cy, R, o) {
+    o = o || {}; const c1 = o.c1 || '#E8507F', c2 = o.c2 || '#C8386A', c3 = o.c3 || '#F682A6';
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + 0.3; g.save(); g.translate(cx + Math.cos(a) * R * 0.48, cy + Math.sin(a) * R * 0.42); g.rotate(a + Math.PI / 2); shape(g, () => ellP(g, 0, 0, R * 0.52, R * 0.42), c1, LW.small, c2, () => rectP(g, -R, R * 0.06, 2 * R, R)); g.restore(); }
+    shape(g, () => ellP(g, cx, cy, R * 0.62, R * 0.56), c3, LW.small, c1, () => ellP(g, cx + R * 0.18, cy + R * 0.3, R * 0.6, R * 0.4));
+    g.lineCap = 'round'; g.strokeStyle = c2; g.lineWidth = Math.max(3, R * 0.06);
+    g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU * 1.7, rr = R * 0.08 + R * 0.42 * i / 40; i ? g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.9) : g.moveTo(cx + Math.cos(a) * rr, cy); } g.stroke();
+  }
+  function bokeh(g, x, y, w, h, seed, col) { const r = rng(seed); for (let i = 0; i < 9; i++) { ellP(g, x + r() * w, y + r() * h, (0.05 + r() * 0.08) * w, (0.05 + r() * 0.08) * w); g.fillStyle = col; g.fill(); } }
+  function lemonShape(g, cx, cy, R, rot, face) {
+    g.save(); g.translate(cx, cy); g.rotate(rot || 0);
+    const path = () => { g.beginPath(); g.moveTo(-R * 1.3, 0); g.bezierCurveTo(-R * 1.1, -R * 0.95, R * 1.1, -R * 0.95, R * 1.3, 0); g.bezierCurveTo(R * 1.1, R * 0.95, -R * 1.1, R * 0.95, -R * 1.3, 0); g.closePath(); };
+    shape(g, path, '#F7D63A', LW.small, '#E3B925', () => ellP(g, R * 0.3, R * 0.55, R * 1.2, R * 0.5));
+    ellP(g, -R * 0.45, -R * 0.4, R * 0.28, R * 0.12); g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill();
+    leaf(g, R * 1.1, -R * 0.2, -0.9, R * 0.9, R * 0.22, '#7DB05A', '#689A49', LW.detail);
+    if (face) {
+      g.strokeStyle = INK; g.lineWidth = Math.max(3, R * 0.07); g.lineCap = 'round';
+      if (face === 'happy') { for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * R * 0.32, -R * 0.02, R * 0.13, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); } g.beginPath(); g.arc(0, R * 0.16, R * 0.2, 0.2, Math.PI - 0.2); g.stroke(); softEll(g, -R * 0.62, R * 0.2, R * 0.16, R * 0.09, 'rgba(240,130,110,0.6)'); softEll(g, R * 0.62, R * 0.2, R * 0.16, R * 0.09, 'rgba(240,130,110,0.6)'); }
+      else { for (const sx of [-1, 1]) { ellP(g, sx * R * 0.32, 0, R * 0.08, R * 0.1); g.fillStyle = INK; g.fill(); line(g, sx * R * 0.48, -R * 0.24, sx * R * 0.16, -R * 0.14, Math.max(3, R * 0.07)); } g.beginPath(); g.moveTo(-R * 0.22, R * 0.36); g.quadraticCurveTo(0, R * 0.18, R * 0.22, R * 0.36); g.stroke(); }
+    }
+    g.restore();
+  }
+  function wavingCat(g, cx, by, s, t) {
+    g.save(); g.translate(cx, by); g.scale(s, s);
+    const body = '#FFF8EC', sh = '#EADFCB', wave = Math.sin(t * TAU * 1.6) * 0.45;
+    shape(g, () => { g.beginPath(); g.moveTo(-110, 0); g.quadraticCurveTo(-130, -150, -70, -190); g.lineTo(70, -190); g.quadraticCurveTo(130, -150, 110, 0); g.closePath(); }, body, LW.small, sh, () => rectP(g, 40, -200, 90, 210));
+    g.save(); g.translate(80, -170); g.rotate(-0.4 + wave); shape(g, () => rrP(g, -26, -150, 52, 160, 26), body, LW.small, sh, () => rectP(g, 8, -150, 22, 160)); for (const dx of [-12, 0, 12]) line(g, dx, -148, dx, -132, 3); g.restore();
+    shape(g, () => rrP(g, -96, -60, 70, 54, 26), body, LW.small);
+    for (const sx of [-1, 1]) shape(g, () => polyP(g, [sx * 40, -330, sx * 92, -390, sx * 104, -300]), body, LW.small, '#F6A9B8', () => polyP(g, [sx * 60, -332, sx * 90, -370, sx * 96, -318]));
+    shape(g, () => ellP(g, 0, -270, 118, 96), body, LW.small, sh, () => ellP(g, 40, -220, 110, 50));
+    shape(g, () => rrP(g, -82, -200, 164, 24, 12), '#E5534B', LW.small);
+    ellP(g, 0, -170, 20, 20); paint(g, '#F4BF54', LW.detail);
+    g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round';
+    for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 40, -276, 14, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); for (const dy of [-8, 6]) line(g, sx * 80, -250 + dy, sx * 128, -256 + dy * 1.6, 3); }
+    g.beginPath(); g.arc(0, -246, 12, 0.3, Math.PI - 0.3); g.stroke(); ellP(g, 0, -256, 7, 5); paint(g, '#F08A8A', 0);
+    softEll(g, -62, -240, 18, 10, 'rgba(240,130,140,0.55)'); softEll(g, 62, -240, 18, 10, 'rgba(240,130,140,0.55)');
+    g.restore();
+  }
+  function videoThumb(g, x, y, w, h, t) {
+    g.fillStyle = '#C19280'; g.fillRect(x, y, w, h); g.fillStyle = '#A9684C'; g.fillRect(x, y + h * 0.62, w, h * 0.38);
+    shape(g, () => rrP(g, x + w * 0.12, y + h * 0.46, w * 0.5, h * 0.28, 12), '#915647', LW.detail);
+    ellP(g, x + w * 0.37, y + h * 0.36, h * 0.13, h * 0.13); paint(g, '#FCEBCB', LW.detail); rrP(g, x + w * 0.3, y + h * 0.48, w * 0.14, h * 0.22, 10); paint(g, '#3A8594', LW.detail);
+    const r = Math.min(w, h) * 0.17, px = x + w * 0.62, py = y + h * 0.42, p = 1 + 0.06 * Math.sin(t * TAU * 1.2);
+    ellP(g, px, py, r * p, r * p); paint(g, 'rgba(255,255,255,0.95)', LW.small); polyP(g, [px - r * 0.32, py - r * 0.48, px + r * 0.52, py, px - r * 0.32, py + r * 0.48]); paint(g, '#E5534B', 0);
+  }
+  // SETS.mumPic(g, kind, x, y, w, h, o): Mum's pictures, filling the rect (clip it yourself). kind 'rose' | 'cat' | 'lemon' | 'lemonBad' |
+  // 'video'; o.t (s: glitter falls, letters bob, the cat waves), o.top / o.bottom (the wordart lines), o.glitter (false: none)
+  function mumPic(g, kind, x, y, w, h, o) {
+    o = o || {}; const t = o.t || 0, cx = x + w / 2;
+    g.save(); rectP(g, x, y, w, h); g.clip(); g.lineJoin = 'round'; g.lineCap = 'round';
+    if (kind === 'cat') {
+      const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#FFB65C'); gr.addColorStop(1, '#FF7FA8'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+      for (let i = 0; i < 12; i++) { g.save(); g.translate(cx, y + h * 0.62); g.rotate(i / 12 * TAU + t * 0.3); polyP(g, [0, 0, w, -w * 0.13, w, w * 0.13]); g.fillStyle = 'rgba(255,240,200,0.22)'; g.fill(); g.restore(); }
+      wavingCat(g, cx, y + h * 0.95, w / 560, t);
+      if (o.glitter !== false) glitter(g, x, y, w, h, { t, n: 34, seed: 52, size: w / 420 });
+      wordArt(g, o.top == null ? 'Good Morning!' : o.top, cx, y + h * 0.13, w * 0.15, w * 0.92, { t });
+      if (o.bottom !== '') wordArt(g, o.bottom == null ? 'Have a lovely day' : o.bottom, cx, y + h * 0.9, w * 0.095, w * 0.9, { t: t + 1, stops: ['#FFF6B0', '#FFD84D', '#FFB000'], drop: '#B0306E', weight: 900 });
+    } else if (kind === 'lemon' || kind === 'lemonBad') {
+      const bad = kind === 'lemonBad', gr = g.createLinearGradient(0, y, 0, y + h);
+      gr.addColorStop(0, bad ? '#8C8FA3' : '#8FD3F5'); gr.addColorStop(1, bad ? '#E0A5A0' : '#E6F7FF'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+      const R = w * 0.2, ly = y + h * 0.58;
+      if (!bad) { softEll(g, cx, ly, R * 2.4, R * 2, 'rgba(255,244,170,0.75)'); g.save(); g.lineWidth = R * 0.16; g.strokeStyle = '#FFD84D'; ellP(g, cx, ly - R * 1.25, R * 0.95, R * 0.24); g.stroke(); g.lineWidth = R * 0.05; g.strokeStyle = '#E9A93A'; g.stroke(); g.restore(); }
+      else { g.save(); g.translate(x + w * 0.78, y + h * 0.26); const r2 = w * 0.12; polyP(g, [0, -r2, r2 * 0.95, r2 * 0.7, -r2 * 0.95, r2 * 0.7]); paint(g, '#F4BF54', LW.small); ycText(g, '!', 0, r2 * 0.18, r2 * 1.1, 1000, INK); g.restore(); }
+      // a glass of water with a slice
+      const gx = x + w * 0.2, gy = y + h * 0.88; shape(g, () => polyP(g, [gx - w * 0.08, gy - h * 0.3, gx + w * 0.08, gy - h * 0.3, gx + w * 0.065, gy, gx - w * 0.065, gy]), 'rgba(230,246,255,0.85)', LW.small, 'rgba(180,220,240,0.9)', () => rectP(g, gx - w * 0.1, gy - h * 0.18, w * 0.2, h * 0.2));
+      ellP(g, gx + w * 0.02, gy - h * 0.29, w * 0.05, w * 0.05); paint(g, '#F7D63A', LW.detail);
+      lemonShape(g, cx + w * 0.05, ly, R, bad ? 0.2 : -0.15, bad ? 'cross' : 'happy');
+      if (!bad) for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + t * 0.6, tw = 0.6 + 0.4 * Math.sin(t * 5 + i); sparkle(g, cx + w * 0.05 + Math.cos(a) * R * 2, ly + Math.sin(a) * R * 1.5, w * 0.035 * tw, '#FFFFFF', 0); }
+      if (o.top) wordArt(g, o.top, cx, y + h * 0.12, w * 0.12, w * 0.92, { t, stops: bad ? ['#FF6B5E', '#C0392B'] : ['#FFE14D', '#FF9F1C'], drop: bad ? '#4A2030' : '#2F7280' });
+    } else if (kind === 'video') {
+      videoThumb(g, x, y, w, h, t);
+    } else {   // the rose
+      const gr = g.createRadialGradient(cx, y + h * 0.55, w * 0.1, cx, y + h * 0.5, w * 0.85); gr.addColorStop(0, '#FFB3D1'); gr.addColorStop(0.55, '#E35A9A'); gr.addColorStop(1, '#8E2A72'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+      bokeh(g, x, y, w, h, 17, 'rgba(255,220,240,0.25)');
+      const rx = cx, ry = y + h * 0.52, R = w * 0.2;
+      g.save(); g.lineWidth = w * 0.03 + LW.small * 2; g.strokeStyle = INK; g.beginPath(); g.moveTo(rx, ry + R * 0.4); g.quadraticCurveTo(rx - R * 0.3, ry + R * 1.6, rx + R * 0.1, y + h + 10); g.stroke(); g.lineWidth = w * 0.03; g.strokeStyle = '#4F8E4A'; g.stroke(); g.restore();
+      leaf(g, rx - R * 0.12, ry + R * 1.2, Math.PI + 0.5, R * 0.95, R * 0.24, '#6FAF5E', '#5A9A4C', LW.detail);
+      leaf(g, rx - R * 0.05, ry + R * 1.65, -0.45, R * 0.85, R * 0.22, '#6FAF5E', '#5A9A4C', LW.detail);
+      roseHead(g, rx, ry, R);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + 0.4, tw = 0.5 + 0.5 * Math.sin(t * 4 + i * 1.3); sparkle(g, rx + Math.cos(a) * R * 1.55, ry + Math.sin(a) * R * 1.3, w * 0.03 * (0.6 + tw), '#FFFFFF', t); }
+      if (o.glitter !== false) glitter(g, x, y, w, h, { t, n: 46, seed: 11, size: w / 420 });
+      wordArt(g, o.top == null ? 'Good Morning' : o.top, cx, y + h * 0.13, w * 0.155, w * 0.92, { t });
+      if (o.bottom !== '') wordArt(g, o.bottom == null ? 'Have a blessed day' : o.bottom, cx, y + h * 0.9, w * 0.095, w * 0.92, { t: t + 1, stops: ['#FFF6B0', '#FFD84D', '#FFB000'], drop: '#7A1F5A', weight: 900 });
+    }
+    g.restore();
+  }
+  SETS.mumPic = (g, kind, x, y, w, h, o) => { refresh(); mumPic(g, kind, x, y, w, h, o); };
+  SETS.glitter = (g, x, y, w, h, o) => { refresh(); glitter(g, x, y, w, h, o); };
+  SETS.wordArt = (g, text, x, y, px, maxW, o) => { refresh(); return wordArt(g, text, x, y, px, maxW, o); };
+
+  // ---------------------------------------------------------------- PHONE SCREENS: "Chat", the series' own messaging app
+  // Warm cream bubbles from them, soft blue ones from you, a soft blue accent, two read dots (grey, blue when read); a cream paper ground
+  // with a faint dot pattern; no ticks, no green, no real app's mark. Text at scale 1 (the phone 1050 px tall): messages 64 px, names 52,
+  // header 60/44, labels 46-48.
+  const CHAT = { bg: '#FBF4E8', dot: '#F0E2CB', head: '#E1EDFB', navy: '#1F2A44', accent: '#5B8FD9', accentSh: '#4676C0', them: '#FFF3D9', themSh: '#EBD8B0', me: '#D2E4FA', meSh: '#ADC8EA', sub: '#56627A', grey: '#B3BDCB', fwd: '#5F6E8A' };
+  const CH_FAMILY = [{ name: 'Mum', who: 'mum' }, { name: 'Dad', color: '#7BAFE1' }, { name: 'Sis', color: '#E37F78' }, { name: 'Auntie', color: '#B7A9C9' }, { name: 'Cousin', color: '#F4BF54' }, { name: 'You', who: 'hero' }];
+  function chBg(g) {
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh;
+    g.fillStyle = CHAT.bg; g.fillRect(sx, sy, sw, sh); g.fillStyle = CHAT.dot;
+    for (let r = 0; r < 26; r++) for (let c = 0; c < 9; c++) { ellP(g, sx + 30 + c * 66 + (r % 2) * 33, sy + 24 + r * 40, 4, 4); g.fill(); }
+  }
+  function chAvatar(g, x, y, r, sp) {
+    sp = sp || {};
+    if (typeof sp.fn === 'function') { g.save(); sp.fn(g, x, y, r); g.restore(); return; }
+    if (sp.who && global.POV && typeof global.POV.figure === 'function') {
+      ellP(g, x, y, r, r); paint(g, sp.color || '#CFE4F6', 0);
+      if (portrait(g, sp.who, x, y, r - 2)) { ellP(g, x, y, r, r); paint(g, null, 3.5); return; }
+    }
+    letterAvatar(g, x, y, r, sp.name, sp.color || nameCol(sp.name || '?'));
+  }
+  function chHeader(g, o, title, sub, avatar) {
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, R = sx + sw, headH = 204, hy = sy + 136;
+    rectP(g, sx, sy, sw, headH); paint(g, CHAT.head, 0); line(g, sx, sy + headH, R, sy + headH, 3.5);
+    statusBar(g, Object.assign({}, o, { mode: 'chat' }), false);
+    g.save(); g.strokeStyle = CHAT.accent; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(sx + 50, hy - 24); g.lineTo(sx + 30, hy); g.lineTo(sx + 50, hy + 24); g.stroke(); g.restore();
+    avatar(sx + 116, hy, 48);
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = CHAT.navy; g.font = font(900, 60);
+    g.fillText(ycWrap(g, title, sw - 200, 1)[0] || '', sx + 180, sub ? hy - 18 : hy + 2);
+    if (typeof sub === 'function') sub(g, sx + 180, hy + 34);
+    else if (sub) { g.fillStyle = CHAT.sub; g.font = font(800, 44); g.fillText(ycWrap(g, sub, sw - 200, 1)[0] || '', sx + 180, hy + 34); }
+    return sy + headH;
+  }
+  function chInput(g, o) {
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, R = sx + sw, inTop = sy + sh - 136;
+    rectP(g, sx, inTop, sw, sy + sh - inTop); paint(g, '#FFFFFF', 0); line(g, sx, inTop, R, inTop, 3);
+    const fx = sx + 22, fy = inTop + 22, fw = sw - 140, fh = 80;
+    rrP(g, fx, fy, fw, fh, 40); paint(g, '#F5F2EC', 3.5);
+    g.font = font(700, 42); g.textBaseline = 'middle'; g.textAlign = 'left';
+    if (o.draft) { g.save(); rrP(g, fx + 4, fy + 2, fw - 8, fh - 4, 38); g.clip(); const tw = g.measureText(o.draft).width, x0 = Math.min(fx + 28, fx + fw - 30 - tw); g.fillStyle = INK; g.fillText(o.draft, x0, fy + fh / 2 + 2); g.restore(); }
+    else { g.fillStyle = '#A7A29B'; g.fillText(o.placeholder || 'Message', fx + 28, fy + fh / 2 + 2); }
+    const bx = R - 62, by = fy + fh / 2; ellP(g, bx, by, 42, 42); paint(g, CHAT.accent, 3.5);
+    if (o.draft) { polyP(g, [bx - 16, by - 20, bx + 22, by, bx - 16, by + 20, bx - 8, by]); paint(g, '#FFFFFF', 0); } else micGlyph(g, bx, by + 2, 1.3, '#FFFFFF');
+    return inTop;
+  }
+  function chTime(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+  function chSecs(s) { if (typeof s === 'number') return s; const m = /(\d+):(\d+)/.exec(String(s || '')); return m ? +m[1] * 60 + +m[2] : 0; }
+  function fwdIcon(g, x, y, s, col) {   // two curved arrows: "forwarded"
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = 5;
+    for (const dx of [-9, 9]) { g.beginPath(); g.moveTo(dx - 14, 12); g.quadraticCurveTo(dx - 12, -6, dx + 8, -6); g.stroke(); g.beginPath(); g.moveTo(dx + 1, -14); g.lineTo(dx + 10, -6); g.lineTo(dx + 1, 2); g.stroke(); }
+    g.restore();
+  }
+  function chMsg(m) {
+    if (typeof m === 'string') return { from: 'them', kind: 'text', text: m };
+    m = Object.assign({}, m || {}); if (m.from == null) m.from = m.who === 'me' ? 'me' : 'them';
+    if (!m.kind) m.kind = m.typing ? 'typing' : (m.voice || m.dur) ? 'voice' : (m.img || m.draw) ? 'image' : 'text';
+    if (m.kind === 'voice' && m.dur == null) m.dur = m.voice || '0:30';
+    return m;
+  }
+  function chBubblePath(g, x, y, w, h, me) { rrP(g, x, y, w, h, me ? [34, 34, 8, 34] : [34, 34, 34, 8]); }
+  // lay out and draw messages from the bottom of area up; returns their rects (phone coordinates) by index
+  function chBubbles(g, msgs, area, o) {
+    o = o || {}; const TS = o.size || 64, LH = Math.round(TS * 1.18), padX = 28, padY = 20, cap = Math.min(area.w - 60, 520), LBL = 46;
+    const lay = msgs.map((m0, idx) => {
+      const m = chMsg(m0), k = m.k == null ? 1 : clamp(m.k), me = m.from === 'me', named = !me && o.names && m.who && m.who !== 'them';
+      const nameH = named ? 62 : 0, dotsW = me && m.dots !== false && m.kind !== 'typing' ? 48 : 0, L = { m, k, me, idx, nameH, dotsW };
+      if (m.kind === 'typing') return Object.assign(L, { w: 190, h: 104 });
+      if (m.kind === 'voice') return Object.assign(L, { w: cap, h: nameH + 184 });
+      let h = nameH + padY, w = named ? ycMeasure(g, m.who, 52, 900) + padX * 2 : 0;
+      const img = m.kind === 'image' || ((m.kind === 'forward') && (m.img || m.draw));
+      if (m.kind === 'forward') { g.font = font('italic 800', LBL); L.label = ycWrap(g, m.label || 'Forwarded many times', cap - padX * 2 - 50, 2); L.labelY = h; h += L.label.length * 54 + 6; w = Math.max(w, Math.max(...L.label.map(l => g.measureText(l).width)) + 50 + padX * 2); }
+      if (img) { L.imgY = h - padY + 14; L.iw = cap - 28; L.ih = Math.round(L.iw * (m.aspect || 1)); h = L.imgY + L.ih + 14 + (m.text ? padY - 6 : 0); w = cap; }
+      if (m.text || (!img && m.kind !== 'forward')) { g.font = font(700, TS); L.lines = ycWrap(g, m.text || '', cap - padX * 2 - dotsW, m.maxLines || 5); L.textY = h; h += L.lines.length * LH; w = Math.max(w, Math.max(0, ...L.lines.map(l => g.measureText(l).width)) + padX * 2 + dotsW); }
+      else L.lines = [];
+      h += img && !m.text ? (dotsW ? 40 : 0) : padY;
+      return Object.assign(L, { w: Math.min(cap, Math.max(w, 120)), h });
+    });
+    const rects = [];
+    g.save(); rectP(g, area.x, area.y, area.w, area.h); g.clip();
+    let y = area.y + area.h - 26; const lx = area.x + 24, rx = area.x + area.w - 24;
+    for (let i = lay.length - 1; i >= 0; i--) {
+      const L = lay[i], m = L.m; if (L.k <= 0) { rects[L.idx] = null; continue; }
+      const ek = easeOutCubic(L.k), e = easeOutBack(L.k), sc = 0.3 + 0.7 * e, me = L.me, bx = me ? rx - L.w : lx, by = y - L.h - (m.react ? 30 : 0);
+      rects[L.idx] = { x: bx, y: by, w: L.w, h: L.h };
+      const fill = me ? CHAT.me : CHAT.them, lip = me ? CHAT.meSh : CHAT.themSh;
+      g.save(); g.globalAlpha *= clamp(L.k * 3);
+      const ox = me ? bx + L.w : bx, oy = by + L.h; g.translate(ox, oy); g.scale(sc, sc); g.translate(-ox, -oy);
+      chBubblePath(g, bx, by + 7, L.w, L.h, me); paint(g, lip, 3.5);
+      chBubblePath(g, bx, by, L.w, L.h, me); paint(g, fill, 3.5);
+      if (L.nameH) { g.fillStyle = m.color || nameCol(m.who); g.font = font(900, 52); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(m.who, bx + padX, by + padY + 24); }
+      if (m.kind === 'typing') { for (let d = 0; d < 3; d++) { const bb = Math.sin(((o.t || 0) * 2.2 - d * 0.18) * TAU) * 0.5 + 0.5; ellP(g, bx + 58 + d * 37, by + L.h / 2 - bb * 10, 12, 12); g.fillStyle = mix('#9AA5B8', CHAT.accent, bb); g.fill(); } }
+      else if (m.kind === 'voice') {
+        const cy = by + L.nameH + 66, pcx = bx + 70, p = clamp(m.progress || 0), wx0 = bx + 128, wx1 = bx + L.w - 36, nb = Math.floor((wx1 - wx0) / 12), r = rng(31 + (m.seed || L.idx) * 7);
+        ellP(g, pcx, cy, 40, 40); paint(g, CHAT.accent, 3.5);
+        if (m.playing) { rectP(g, pcx - 14, cy - 16, 10, 32); paint(g, '#FFFFFF', 0); rectP(g, pcx + 4, cy - 16, 10, 32); paint(g, '#FFFFFF', 0); }
+        else { polyP(g, [pcx - 11, cy - 19, pcx + 20, cy, pcx - 11, cy + 19]); paint(g, '#FFFFFF', 0); }
+        for (let b = 0; b < nb; b++) { const hh = 12 + r() * 46 * (0.4 + 0.6 * Math.abs(Math.sin(b * 0.55 + L.idx))); rrP(g, wx0 + b * 12, cy - hh / 2, 6, hh, 3); g.fillStyle = (b + 0.5) / nb < p ? CHAT.accent : '#AAB4C3'; g.fill(); }
+        const hx = wx0 + (wx1 - wx0) * p; ellP(g, hx, cy, 13, 13); paint(g, CHAT.accent, 3.5);
+        const tot = chSecs(m.dur), lab = m.label != null ? m.label : (p > 0 && tot ? chTime(tot * p) : String(m.dur));
+        g.fillStyle = '#3B4760'; g.font = font(900, 60); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, wx0, by + L.nameH + 142);
+      } else {
+        if (L.label) { fwdIcon(g, bx + padX + 18, by + L.labelY + 26, 1.25, CHAT.fwd); g.fillStyle = CHAT.fwd; g.font = font('italic 800', LBL); g.textAlign = 'left'; g.textBaseline = 'middle'; L.label.forEach((l, j) => g.fillText(l, bx + padX + 50, by + L.labelY + 26 + j * 54)); }
+        if (L.iw) {
+          const ix = bx + 14, iy = by + L.imgY;
+          g.save(); rrP(g, ix, iy, L.iw, L.ih, 24); g.clip();
+          if (typeof m.draw === 'function') m.draw(g, ix, iy, L.iw, L.ih); else mumPic(g, m.img || 'rose', ix, iy, L.iw, L.ih, { t: o.t, top: m.top, bottom: m.bottom });
+          g.restore(); rrP(g, ix, iy, L.iw, L.ih, 24); paint(g, null, 3);
+        }
+        g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = font(700, TS);
+        (L.lines || []).forEach((l, j) => g.fillText(l, bx + padX, by + L.textY + TS * 0.8 + j * LH));
+      }
+      if (L.dotsW) { const rd = !!m.read; for (let j = 0; j < 2; j++) { ellP(g, bx + L.w - 48 + j * 20, by + L.h - 28, 7, 7); paint(g, rd ? CHAT.accent : CHAT.grey, 0); } }
+      if (m.react) {   // a reaction badge (a heart) on the bubble's lower edge
+        const rk = m.reactK == null ? 1 : clamp(m.reactK), re = easeOutBack(rk);
+        if (rk > 0) { g.save(); g.translate(me ? bx + 60 : bx + L.w - 60, by + L.h + 18); g.scale(re, re); rrP(g, -44, -30, 88, 60, 30); paint(g, '#FFFFFF', 3.5); heartIcon(g, 0, 2, 0.56, C.badgeRed); g.restore(); }
+      }
+      g.restore();
+      y -= (L.h + (m.react ? 30 : 0)) * sc + 24 * ek;
+    }
+    g.restore();
+    return rects;
+  }
+  function chTypingSub(o) {
+    return (g, x, y) => {
+      g.fillStyle = CHAT.accent; g.font = font(800, 44); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('typing', x, y);
+      const w = g.measureText('typing').width;
+      for (let d = 0; d < 3; d++) { const bb = Math.sin(((o.t || 0) * 2.4 - d * 0.2) * TAU) * 0.5 + 0.5; ellP(g, x + w + 14 + d * 20, y + 10 - bb * 9, 6, 6); g.fillStyle = CHAT.accent; g.fill(); }
+    };
+  }
+  function chContact(o, name) { return (x, y, r) => chAvatar(o._g, x, y, r, { fn: o.avatar, who: o.who, name, color: o.avatarColor }); }
+  // mode 'thread' and 'typing'
+  function chThread(g, o) {
+    chBg(g); o._g = g;
+    const sx = PH.sx, sw = PH.sw, name = o.name == null ? (o.contact == null ? 'Mum' : String(o.contact)) : String(o.name), typing = o.mode === 'typing';
+    let top = chHeader(g, o, name, typing ? chTypingSub(o) : (o.status == null ? 'online' : o.status), chContact(o, name));
+    if (typing && o.timer != null) {   // a stopwatch pill: how long she has been typing
+      const txt = String(o.timer); g.font = font(900, 60); const pw = g.measureText(txt).width + 130, py = top + 64;
+      rrP(g, -pw / 2, py - 44, pw, 88, 44); paint(g, '#FFFFFF', 3.5);
+      ellP(g, -pw / 2 + 52, py + 2, 22, 22); paint(g, '#FFFFFF', 4); rrP(g, -pw / 2 + 46, py - 34, 12, 10, 3); paint(g, INK, 0);
+      const a = ((o.t || 0) * TAU) - Math.PI / 2; line(g, -pw / 2 + 52, py + 2, -pw / 2 + 52 + Math.cos(a) * 15, py + 2 + Math.sin(a) * 15, 4);
+      g.fillStyle = CHAT.navy; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, -pw / 2 + 92, py + 4);
+      top += 128;
+    }
+    const inTop = chInput(g, o);
+    const msgs = (o.messages || []).slice(); if (typing ? o.bubble !== false : o.typing) msgs.push({ from: 'them', kind: 'typing', k: o.typingK == null ? 1 : o.typingK });
+    return chBubbles(g, msgs, { x: sx, y: top + 2, w: sw, h: inTop - top - 2 }, { t: o.t });
+  }
+  // mode 'group'
+  function chGroup(g, o) {
+    chBg(g); o._g = g;
+    const sx = PH.sx, sw = PH.sw, name = o.name == null ? 'Family' : String(o.name), members = o.members === false ? [] : (o.members || CH_FAMILY);
+    let top = chHeader(g, o, name, o.status == null ? (members.length ? members.length + ' people' : '') : o.status, (x, y, r) => {
+      if (typeof o.avatar === 'function') { g.save(); o.avatar(g, x, y, r); g.restore(); return; }
+      ellP(g, x, y, r, r); paint(g, '#CFE4F6', 3.5); g.save(); ellP(g, x, y, r - 2, r - 2); g.clip();
+      for (const [dx, dy, c, b] of [[-20, 6, '#C08A63', '#E37F78'], [20, 6, '#FCEBCB', '#3A8594'], [0, -4, '#E9C29A', '#F5A454']]) { ellP(g, x + dx, y + dy + 42, 22, 22); paint(g, b, 2.5); ellP(g, x + dx, y + dy, 14, 14); paint(g, c, 2.5); }
+      g.restore();
+    });
+    if (members.length) {
+      const rh = 118, n = members.length, r = 42, gap = Math.min(96, (sw - 60) / n), x0 = -gap * (n - 1) / 2;
+      rectP(g, sx, top, sw, rh); paint(g, '#F2F7FD', 0); line(g, sx, top + rh, sx + sw, top + rh, 3);
+      members.forEach((mb, i) => {
+        const kk = mb.k == null ? (o.membersK == null ? 1 : clamp(o.membersK * n - i)) : clamp(mb.k); if (kk <= 0) return;
+        const e = easeOutBack(kk); g.save(); g.translate(x0 + i * gap, top + rh / 2); g.scale(e, e);
+        chAvatar(g, 0, 0, r, { fn: mb.avatar || (typeof o.memberAvatar === 'function' ? (gg, ax, ay, ar) => o.memberAvatar(gg, ax, ay, ar, mb, i) : null), who: mb.who, name: mb.name, color: mb.color });
+        if (mb.lit) { ellP(g, 0, 0, r + 8, r + 8); g.lineWidth = 6; g.strokeStyle = CHAT.accent; g.stroke(); }
+        g.restore();
+      });
+      top += rh;
+    }
+    const inTop = chInput(g, o);
+    const msgs = (o.messages || []).slice(); if (o.typing) msgs.push({ from: 'them', kind: 'typing', who: typeof o.typing === 'string' ? o.typing : null, k: o.typingK == null ? 1 : o.typingK });
+    return chBubbles(g, msgs, { x: sx, y: top + 2, w: sw, h: inTop - top - 2 }, { t: o.t, names: true });
+  }
+  // mode 'voiceNote': the big player
+  function chVoiceNote(g, o) {
+    chBg(g); o._g = g;
+    const sx = PH.sx, sw = PH.sw, name = o.name == null ? 'Mum' : String(o.name), t = o.t || 0;
+    const top = chHeader(g, o, name, o.status == null ? 'voice message' : o.status, chContact(o, name));
+    const inTop = chInput(g, o), x0 = sx + 22, cw = sw - 44, y0 = top + 34, ch = inTop - top - 64;
+    rrP(g, x0, y0 + 9, cw, ch, 40); paint(g, CHAT.themSh, 3.5); rrP(g, x0, y0, cw, ch, 40); paint(g, CHAT.them, 3.5);
+    // the sender, a mic badge
+    chAvatar(g, 0, y0 + 96, 62, { fn: o.avatar, who: o.who, name, color: o.avatarColor });
+    ellP(g, 46, y0 + 140, 26, 26); paint(g, CHAT.accent, 3.5); micGlyph(g, 46, y0 + 142, 0.9, '#FFFFFF');
+    // the waveform and the play head
+    const tot = chSecs(o.dur == null ? '9:00' : o.dur), p = clamp(o.progress == null ? 0 : o.progress), wx0 = x0 + 34, wx1 = x0 + cw - 34, wy = y0 + 268, nb = Math.floor((wx1 - wx0) / 15), r = rng(77);
+    for (let b = 0; b < nb; b++) { const hh = 16 + r() * 110 * (0.35 + 0.65 * Math.abs(Math.sin(b * 0.37))); rrP(g, wx0 + b * 15 + 2, wy - hh / 2, 9, hh, 4.5); g.fillStyle = (b + 0.5) / nb < p ? CHAT.accent : '#AAB4C3'; g.fill(); }
+    const hx = wx0 + (wx1 - wx0) * p; line(g, hx, wy - 84, hx, wy + 84, 5, CHAT.navy); ellP(g, hx, wy - 84, 16, 16); paint(g, CHAT.accent, 3.5);
+    // elapsed / total
+    const el = o.elapsed != null ? String(o.elapsed) : chTime(tot * p), tt = o.total != null ? String(o.total) : (o.dur == null ? '9:00' : String(o.dur));
+    g.textBaseline = 'middle'; g.font = font(1000, 68); g.textAlign = 'left'; g.fillStyle = CHAT.navy; g.fillText(el, wx0, y0 + 410);
+    g.textAlign = 'right'; g.fillStyle = '#7C879B'; g.fillText(tt, wx1, y0 + 410);
+    // play/pause and the speed badge
+    const by = y0 + ch - 92, playing = o.playing !== false, pulse = playing ? 1 + 0.04 * Math.sin(t * TAU * 1.5) : 1;
+    g.save(); g.translate(0, by); g.scale(pulse, pulse); ellP(g, 0, 6, 64, 64); paint(g, CHAT.accentSh, 3.5); ellP(g, 0, 0, 64, 64); paint(g, CHAT.accent, 3.5);
+    if (playing) { rrP(g, -22, -26, 15, 52, 4); paint(g, '#FFFFFF', 0); rrP(g, 7, -26, 15, 52, 4); paint(g, '#FFFFFF', 0); } else { polyP(g, [-18, -30, 30, 0, -18, 30]); paint(g, '#FFFFFF', 0); }
+    g.restore();
+    const spd = o.speed == null ? '1x' : (typeof o.speed === 'number' ? o.speed + 'x' : String(o.speed)), sk = o.speedK == null ? 1 : clamp(o.speedK);
+    if (sk > 0) { const e = easeOutBack(sk), bw = ycMeasure(g, spd, 56, 1000) + 44; g.save(); g.translate(wx1 - bw / 2, by); g.scale(e, e); rrP(g, -bw / 2, -40, bw, 80, 40); paint(g, '#FFFFFF', 3.5); ycText(g, spd, 0, 2, 56, 1000, CHAT.accentSh); g.restore(); }
+    // ten seconds back (icon only)
+    g.save(); g.translate(wx0 + 44, by); g.lineWidth = 6; g.strokeStyle = CHAT.navy; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 30, -Math.PI * 0.6, Math.PI * 1.2); g.stroke(); polyP(g, [-22, -34, -6, -30, -18, -16]); paint(g, CHAT.navy, 0); g.restore();
+    return [];
+  }
+  // mode 'welcome': the first screen of Mum's new phone
+  function chAppIcon(g, x, y, s, k) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    rrP(g, -100, -92, 200, 200, 52); paint(g, CHAT.accentSh, LW.frame); rrP(g, -100, -100, 200, 200, 52); paint(g, CHAT.accent, LW.frame);
+    g.beginPath(); g.moveTo(-58, 42); g.quadraticCurveTo(-74, -54, 0, -58); g.quadraticCurveTo(74, -54, 62, 4); g.quadraticCurveTo(52, 48, -14, 46); g.lineTo(-58, 70); g.closePath(); paint(g, '#FFFFFF', 5);
+    heartIcon(g, 2, -6, 0.8 * (1 + 0.08 * Math.sin((k || 0) * TAU * 1.4)), '#E5534B');
+    g.restore();
+  }
+  function chWelcome(g, o) {
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, t = o.t || 0, k = o.k == null ? 1 : clamp(o.k);
+    const gr = g.createLinearGradient(0, sy, 0, sy + sh); gr.addColorStop(0, '#CFE2FA'); gr.addColorStop(0.6, '#FBF4E8'); gr.addColorStop(1, '#FFE9C9'); g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
+    const r = rng(5), cols = [CHAT.accent, '#F4BF54', '#E37F78', '#7FC4C9', '#B7A9C9'];
+    for (let i = 0; i < 34; i++) { const px = sx + r() * sw, v = 0.08 + r() * 0.1, ph = r(), c = cols[i % cols.length], yy = sy + ((ph + t * v) % 1) * sh; g.save(); g.translate(px + Math.sin(t * 2 + i) * 10, yy); g.rotate(t * 2 + i); rrP(g, -6, -11, 12, 22, 3); paint(g, c, 0); g.restore(); }
+    statusBar(g, Object.assign({}, o, { mode: 'chat' }), false);
+    const e = easeOutBack(clamp(k / 0.6)); if (e > 0.01) chAppIcon(g, 0, sy + 280 + Math.sin(t * TAU * 0.7) * 6, e * 1.05, t);
+    const te = easeOutBack(clamp((k - 0.25) / 0.6));
+    if (te > 0.01) { g.save(); g.translate(0, sy + 530); g.scale(te, te); g.rotate(-0.04 + Math.sin(t * 2) * 0.015); const title = o.title == null ? 'Welcome!' : String(o.title); g.font = font(1000, 112); const tw = g.measureText(title).width, px = tw > sw - 50 ? Math.floor(112 * (sw - 50) / tw) : 112;
+      g.font = font(1000, px); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#FFFFFF'; g.strokeText(title, 0, 0); g.fillStyle = CHAT.navy; g.fillText(title, 0, 0); g.restore(); }
+    const se = clamp((k - 0.45) / 0.3);
+    if (se > 0 && o.sub !== '') { g.save(); g.globalAlpha *= se; g.font = font(800, 52); g.fillStyle = CHAT.sub; g.textAlign = 'center'; g.textBaseline = 'middle'; ycWrap(g, o.sub == null ? "Let's say hello!" : String(o.sub), sw - 70, 2).forEach((l, i) => g.fillText(l, 0, sy + 640 + i * 62)); g.restore(); }
+    const be = easeOutBack(clamp((k - 0.55) / 0.45));
+    if (be > 0.01) {
+      const press = clamp(o.press || 0), label = o.button == null ? 'Get started' : String(o.button), bw = Math.max(400, ycMeasure(g, label, 60, 1000) + 100), bh = 120, byy = sy + sh - 200;
+      g.save(); g.translate(0, byy); g.scale(be, be);
+      rrP(g, -bw / 2, -bh / 2 + 14, bw, bh, bh / 2); paint(g, CHAT.accentSh, LW.frame); g.translate(0, 14 * press);
+      rrP(g, -bw / 2, -bh / 2, bw, bh, bh / 2); paint(g, CHAT.accent, LW.frame); ycText(g, label, 0, 4, 60, 1000, '#FFFFFF');
+      if (press > 0 && press < 1) { ellP(g, 0, 0, 60 + press * 260, 60 + press * 120); g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - press)).toFixed(3) + ')'; g.stroke(); }
+      g.restore();
+      for (let i = 0; i < 3; i++) { ellP(g, -30 + i * 30, sy + sh - 92, 9, 9); paint(g, i === 0 ? CHAT.accent : '#C9D3E0', 0); }
+    }
+    return [];
+  }
+  // mode 'deleting': Mum's own screen, a long paragraph rubbed out letter by letter (t 0..1), then o.then typed in (t 1..2)
+  const DELETE_TEXT = 'My darling, I am so proud of you. I think of you every morning when I make my tea. I know you are busy and I do not want to bother you, but I miss your voice, and I just wanted to say that I love you very much.';
+  function chDeleting(g, o) {
+    chBg(g); o._g = g;
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, t = clamp(o.t == null ? 0 : o.t, 0, 2), time = o.time != null ? o.time : t * 8;
+    const name = o.name == null ? 'My Son' : String(o.name);
+    const top = chHeader(g, o, name, o.status == null ? 'online' : o.status, chContact(o, name));
+    // the keyboard
+    const kbTop = sy + sh - 336, deleting = t > 0 && t < 1, typingIn = t > 1 && t < 2;
+    rectP(g, sx, kbTop, sw, sy + sh - kbTop); paint(g, '#E3E7EE', 0); line(g, sx, kbTop, sx + sw, kbTop, 3);
+    const rows = [10, 9, 7], kw = (sw - 24) / 10;
+    rows.forEach((n, ri) => { const y = kbTop + 18 + ri * 74, x0 = sx + 12 + (10 - n) * kw / 2; for (let i = 0; i < n; i++) { const tap = typingIn && ((Math.floor(time * 6) + i * 3 + ri) % 11 === 0); rrP(g, x0 + i * kw + 3, y, kw - 6, 62, 10); paint(g, tap ? '#CFE2FA' : '#FFFFFF', 2.5); } });
+    const dx = sx + sw - 12 - kw * 1.5, dy = kbTop + 18 + 2 * 74, push = deleting ? 0.5 + 0.5 * Math.sin(time * TAU * 2.4) : 0;
+    if (deleting) softEll(g, dx + kw * 0.7, dy + 31, kw * 1.4, 70, 'rgba(91,143,217,' + (0.35 + 0.25 * push).toFixed(3) + ')');
+    rrP(g, dx, dy + 3 * push, kw * 1.4, 62, 10); paint(g, deleting ? CHAT.accent : '#C9D0DB', 3);
+    g.save(); g.translate(dx + kw * 0.7, dy + 31 + 3 * push); polyP(g, [-26, 0, -12, -16, 22, -16, 22, 16, -12, 16]); paint(g, null, 4, deleting ? '#FFFFFF' : INK); line(g, -2, -7, 12, 7, 4, deleting ? '#FFFFFF' : INK); line(g, 12, -7, -2, 7, 4, deleting ? '#FFFFFF' : INK); g.restore();
+    rrP(g, sx + 12 + kw * 2.5, kbTop + 18 + 3 * 74, kw * 5, 62, 10); paint(g, '#FFFFFF', 2.5);
+    // the message being written: a big box above the keyboard, scrolled to its end
+    const text = o.text == null ? DELETE_TEXT : String(o.text), then = o.then == null ? '' : String(o.then);
+    const shown = t <= 1 ? text.slice(0, Math.round(text.length * (1 - t))) : then.slice(0, Math.round(then.length * (t - 1)));
+    const bx = sx + 20, bw = sw - 40, byy = top + 30, bh = kbTop - 30 - byy, TS = 54, LH = 64;
+    rrP(g, bx, byy, bw, bh, 34); paint(g, '#FFFFFF', 3.5);
+    g.font = font(700, TS); const lines = ycWrap(g, shown, bw - 64), fit = Math.max(1, Math.floor((bh - 40) / LH)), vis = lines.slice(Math.max(0, lines.length - fit));
+    g.save(); rrP(g, bx, byy, bw, bh, 34); g.clip(); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    vis.forEach((l, i) => g.fillText(l, bx + 32, byy + 32 + TS * 0.82 + i * LH));
+    const last = vis.length ? vis[vis.length - 1] : '', cx = bx + 32 + g.measureText(last).width + 4, cyy = byy + 32 + Math.max(0, vis.length - 1) * LH;
+    if (Math.floor(time * 2.4) % 2 === 0 || deleting) { rectP(g, cx, cyy + 4, 5, TS + 6); paint(g, CHAT.accent, 0); }
+    g.restore();
+    return [];
+  }
+  // mode 'record': you recording a voice note (o.secs, or o.t in seconds, grows the timer)
+  function chRecord(g, o) {
+    chBg(g); o._g = g;
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, R = sx + sw, name = o.name == null ? 'Mum' : String(o.name), t = o.t || 0, secs = o.secs != null ? o.secs : t;
+    const top = chHeader(g, o, name, o.status == null ? 'online' : o.status, chContact(o, name));
+    const barTop = sy + sh - 150;
+    const rects = chBubbles(g, o.messages || [], { x: sx, y: top + 2, w: sw, h: barTop - top - 70 }, { t });
+    rectP(g, sx, barTop, sw, sy + sh - barTop); paint(g, '#FFFFFF', 0); line(g, sx, barTop, R, barTop, 3);
+    const pulse = 0.5 + 0.5 * Math.sin(t * TAU * 1.6), cy = barTop + 75;
+    ellP(g, sx + 46, cy, 16 + 3 * pulse, 16 + 3 * pulse); paint(g, '#E5534B', 0);
+    g.fillStyle = CHAT.navy; g.font = font(1000, 64); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(o.label != null ? String(o.label) : chTime(secs), sx + 76, cy + 3);
+    const wx0 = sx + 240, wx1 = R - 190, n = Math.floor((wx1 - wx0) / 11), have = Math.min(n, Math.floor(secs * 7));
+    for (let b = 0; b < have; b++) { const idx = Math.floor(secs * 7) - have + b, hh = 8 + 40 * Math.abs(Math.sin(idx * 1.91) * Math.cos(idx * 0.53)); rrP(g, wx0 + b * 11, cy - hh / 2, 6, hh, 3); g.fillStyle = CHAT.accent; g.fill(); }
+    // the big mic button, held: rings pulse out of it
+    const mx = R - 92, my = barTop - 10;
+    for (let i = 0; i < 3; i++) { const ph = (t * 0.9 + i / 3) % 1; ellP(g, mx, my, 86 + ph * 90, 86 + ph * 90); g.fillStyle = 'rgba(91,143,217,' + (0.32 * (1 - ph)).toFixed(3) + ')'; g.fill(); }
+    ellP(g, mx, my + 8, 86, 86); paint(g, CHAT.accentSh, 3.5); ellP(g, mx, my, 86, 86); paint(g, CHAT.accent, 3.5); micGlyph(g, mx, my + 4, 2.4, '#FFFFFF');
+    return rects;
+  }
+  const CH_MODES = { thread: chThread, typing: chThread, voiceNote: chVoiceNote, group: chGroup, welcome: chWelcome, deleting: chDeleting, record: chRecord };
+  { const prevPhone3 = SETS.phoneScreen;
+    SETS.phoneScreen = function (g, o) {
+      o = o || {};
+      if (!CH_MODES[o.mode]) return prevPhone3(g, o);
+      refresh(); o = Object.assign({}, o);
+      if (o.bg !== false) {
+        const bg = o.bg || '#F2B587';
+        blit(g, camXf(null), layer('phonebg|' + bg, 1, (lg) => {
+          lg.fillStyle = bg; lg.fillRect(0, 0, W, H);
+          softFill(lg, 60, 'rgba(255,236,200,0.45)', () => ellP(lg, 960, 540, 600, 520));
+          softFill(lg, 14, 'rgba(255,236,200,0.3)', () => polyP(lg, [240, -20, 500, -20, 100, H + 20, -160, H + 20]));
+          softFill(lg, 14, 'rgba(255,236,200,0.25)', () => polyP(lg, [1520, -20, 1660, -20, 1260, H + 20, 1120, H + 20]));
+        }));
+      }
+      const buzz = o.buzz || 0, t = o.t || 0, sc = o.scale || 1, cx = o.x == null ? 960 : o.x, cy = o.y == null ? 540 : o.y;
+      const jx = buzz ? Math.sin(t * TAU * 22) * 7 * buzz : 0, jr = buzz ? Math.sin(t * TAU * 17) * 0.012 * buzz : 0, rot = (o.rot || 0) + jr;
+      g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+      g.translate(cx + jx, cy); g.rotate(rot); g.scale(sc, sc);
+      rrP(g, -PH.w / 2 + 18, -PH.h / 2 + 24, PH.w, PH.h, PH.r); g.fillStyle = 'rgba(100,48,22,0.22)'; g.fill();
+      phoneBody(g);
+      g.save(); rrP(g, PH.sx, PH.sy, PH.sw, PH.sh, PH.sr); g.clip();
+      const local = CH_MODES[o.mode](g, o) || [];
+      if (o.banner) phoneBanner(g, o.banner);
+      g.restore();
+      rrP(g, PH.sx, PH.sy, PH.sw, PH.sh, PH.sr); paint(g, null, 3.5);
+      if (buzz > 0.05) { g.strokeStyle = INK; g.lineWidth = 6; g.globalAlpha = buzz; for (const sxn of [-1, 1]) for (const dy of [-70, 0, 70]) { g.beginPath(); g.moveTo(sxn * (PH.w / 2 + 36), dy - 22); g.quadraticCurveTo(sxn * (PH.w / 2 + 56), dy, sxn * (PH.w / 2 + 36), dy + 22); g.stroke(); } g.globalAlpha = 1; }
+      g.restore();
+      const ca = Math.cos(rot) * sc, sa = Math.sin(rot) * sc, map = (x, y) => ({ x: cx + jx + ca * x - sa * y, y: cy + sa * x + ca * y });
+      const bubbles = local.map(r => { if (!r) return null; const p = map(r.x, r.y); return { x: p.x, y: p.y, w: r.w * sc, h: r.h * sc, cx: map(r.x + r.w / 2, r.y + r.h / 2).x, cy: map(r.x + r.w / 2, r.y + r.h / 2).y }; });
+      return { screen: { x: cx + PH.sx * sc, y: cy + PH.sy * sc, w: PH.sw * sc, h: PH.sh * sc }, bubbles };
+    }; }
+  SETS.chatIcon = (g, x, y, s, o) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; chAppIcon(g, x, y, s || 1, (o && o.t) || 0); g.restore(); };
+  SETS.CHAT = CHAT;
+
+  // ---------------------------------------------------------------- CARDS for this video: SETS.<card>(g, x, y, scale, o) (or (g, o) with o.x, o.y, o.scale)
+  // As the earlier cards: o.k 0..1 pops in (1..2 out), o.rot, o.t the card's action, o.time (s) idle motion, and the card grows so titles
+  // stay >= 64 px and lines >= 48 px on screen (o.minText: 0 / o.prop: true turns that off). Each returns its rect {x, y, w, h}.
+  // a chat bubble card: the lip under it, a tail at the lower left (side -1) or right (1), the root re-covered so it reads as one shape
+  function bubbleCard(g, w, h, fill, lip, side, r) {
+    r = r == null ? Math.min(70, h * 0.3) : r; const sd = side || -1, tx = sd * (w / 2 - 110);
+    const tail = (dy) => { g.beginPath(); g.moveTo(tx - 40 * sd, h / 2 - 8 + dy); g.quadraticCurveTo(tx + 10 * sd, h / 2 + 60 + dy, tx - 30 * sd, h / 2 + 96 + dy); g.quadraticCurveTo(tx + 70 * sd, h / 2 + 70 + dy, tx + 60 * sd, h / 2 - 8 + dy); g.closePath(); };
+    cardShadow(g, () => rrP(g, -w / 2, -h / 2, w, h, r), 12, 20, 0.2);
+    tail(12); paint(g, lip, LW.frame); rrP(g, -w / 2, -h / 2 + 12, w, h, r); paint(g, lip, LW.frame);
+    tail(0); paint(g, fill, LW.frame); rrP(g, -w / 2, -h / 2, w, h, r); paint(g, fill, LW.frame);
+    polyP(g, [tx - 46 * sd, h / 2 - 12, tx + 66 * sd, h / 2 - 12, tx + 60 * sd, h / 2 + 4, tx - 40 * sd, h / 2 + 4]); g.fillStyle = fill; g.fill();
+  }
+  // icons drawn in a circle of radius r at (x, y): rose forward call voice typing thermometer fire calendar gossip equations cake car jacket
+  // tomato rice kettle door heart phone mic lungs (or a function(g, x, y, r))
+  function mumIcon(g, kind, x, y, r, t) {
+    if (typeof kind === 'function') { g.save(); kind(g, x, y, r); g.restore(); return; }
+    const s = r / 100; t = t || 0; g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'round'; g.lineCap = 'round';
+    switch (kind) {
+      case 'rose': { g.lineWidth = 14; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, 10); g.quadraticCurveTo(-14, 50, 6, 92); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#4F8E4A'; g.stroke(); leaf(g, -2, 56, Math.PI + 0.5, 46, 12, '#6FAF5E', '#5A9A4C', 4); roseHead(g, 0, -18, 56); break; }
+      case 'forward': { fwdIcon(g, 0, 0, 3.6, CHAT.accent); break; }
+      case 'call': { handset(g, 4, 0, 2.6, CHAT.navy); break; }
+      case 'voice': { for (let i = 0; i < 9; i++) { const hh = [24, 50, 80, 56, 96, 62, 40, 70, 30][i]; rrP(g, -78 + i * 18, -hh / 2, 11, hh, 5); g.fillStyle = CHAT.accent; g.fill(); } break; }
+      case 'typing': { rrP(g, -78, -46, 156, 92, 46); paint(g, '#FFFFFF', 5); for (let d = 0; d < 3; d++) { const bb = Math.sin((t * 2.2 - d * 0.18) * TAU) * 0.5 + 0.5; ellP(g, -40 + d * 40, -bb * 10, 14, 14); g.fillStyle = CHAT.accent; g.fill(); } break; }
+      case 'thermometer': { rrP(g, -18, -82, 36, 130, 18); paint(g, '#FFFFFF', 6); ellP(g, 0, 56, 32, 32); paint(g, '#E5534B', 6); rrP(g, -8, -40, 16, 90, 8); paint(g, '#E5534B', 0); for (let i = 0; i < 4; i++) line(g, 18, -62 + i * 22, 34, -62 + i * 22, 5); break; }
+      case 'fire': { shape(g, () => polyP(g, [-70, 80, -70, -6, 0, -66, 70, -6, 70, 80]), '#F2E0C2', 6, '#E3CBA0', () => rectP(g, 30, -70, 50, 160)); rectP(g, -20, 30, 40, 50); paint(g, '#B07446', 5); rectP(g, -56, 0, 30, 28); paint(g, '#FFE08A', 4);
+        for (const [fx, fy, fs] of [[-40, -60, 1], [20, -78, 1.3], [62, -40, 0.9]]) { const fl = 1 + 0.1 * Math.sin(t * 14 + fx); g.save(); g.translate(fx, fy); g.scale(fs * fl, fs); g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(-34, 22, -26, -16, 0, -48); g.bezierCurveTo(8, -20, 30, -6, 22, 18); g.quadraticCurveTo(14, 30, 0, 30); g.closePath(); paint(g, '#FF8A3D', 5); g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-14, 18, -10, -2, 2, -18); g.bezierCurveTo(10, 0, 16, 10, 0, 26); g.fillStyle = '#FFD84D'; g.fill(); g.restore(); } break; }
+      case 'calendar': { shape(g, () => rrP(g, -72, -64, 144, 140, 16), '#FFFFFF', 6, '#EEF0F2', () => rectP(g, -72, 50, 144, 30)); shape(g, () => rrP(g, -72, -64, 144, 44, [16, 16, 0, 0]), '#E5534B', 6); for (const dx of [-36, 36]) { rrP(g, dx - 7, -84, 14, 34, 7); paint(g, '#C9CED3', 5); } ycText(g, '?', 0, 32, 84, 1000, '#E5534B'); break; }
+      case 'gossip': { for (const sd of [-1, 1]) { ellP(g, sd * 46, -10, 40, 40); paint(g, sd < 0 ? '#E9C29A' : '#C08A63', 6); rrP(g, sd * 46 - 46, 34, 92, 60, 26); paint(g, sd < 0 ? '#E37F78' : '#7BAFE1', 6); } g.save(); g.translate(-18, -26); g.rotate(0.3); ellP(g, 0, 0, 14, 20); paint(g, '#E9C29A', 4); g.restore(); for (let i = 0; i < 3; i++) { ellP(g, -6 + i * 14, -74 - i * 10, 5 + i, 5 + i); g.fillStyle = INK; g.fill(); } break; }
+      case 'equations': { g.save(); g.rotate(-0.12); ycText(g, 'x+?', 0, -30, 64, 1000, CHAT.navy); ycText(g, '=!!', 8, 42, 64, 1000, '#E5534B'); g.restore(); break; }
+      case 'cake': { shape(g, () => rrP(g, -76, 30, 152, 56, 10), '#FFF4E3', 6, '#EFE2CC', () => rectP(g, -76, 66, 152, 20)); shape(g, () => rrP(g, -54, -16, 108, 50, 10), '#FFF4E3', 6, '#EFE2CC', () => rectP(g, -54, 18, 108, 16)); shape(g, () => rrP(g, -34, -56, 68, 44, 10), '#FFF4E3', 6, '#EFE2CC', () => rectP(g, -34, -24, 68, 12));
+        for (const [yy, ww] of [[30, 152], [-16, 108], [-56, 68]]) { g.save(); g.beginPath(); for (let i = 0; i <= 8; i++) g.lineTo(-ww / 2 + ww * i / 8, yy + (i % 2 ? 10 : 2)); g.lineWidth = 5; g.strokeStyle = '#F6A9B8'; g.stroke(); g.restore(); }
+        heartIcon(g, 0, -78, 0.42, '#E5534B'); break; }
+      case 'car': { carIcon(g, 0, 10, 0.68); break; }
+      case 'jacket': { shape(g, () => polyP(g, [-30, -72, -78, -50, -88, 70, -52, 70, -50, 10, -40, 84, 40, 84, 50, 10, 52, 70, 88, 70, 78, -50, 30, -72, 0, -40]), '#3A8594', 6, '#2F7280', () => rectP(g, 0, -80, 100, 180)); line(g, 0, -40, 0, 84, 5); for (let i = 0; i < 3; i++) { ellP(g, -12, -10 + i * 30, 5, 5); paint(g, '#F4BF54', 2.5); } polyP(g, [-30, -72, 0, -40, -14, -30, -40, -66]); paint(g, '#BFE3E0', 4); polyP(g, [30, -72, 0, -40, 14, -30, 40, -66]); paint(g, '#BFE3E0', 4); break; }
+      case 'tomato': { shape(g, () => ellP(g, 0, 14, 74, 64), '#E5534B', 6, '#C9433C', () => ellP(g, 26, 40, 60, 40)); ellP(g, -30, -8, 16, 10); g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill(); g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 10 : 34; g.lineTo(Math.cos(a) * rr, -46 + Math.sin(a) * rr * 0.5); } g.closePath(); paint(g, '#5FA05A', 5);
+        for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + t, tw = 0.6 + 0.4 * Math.sin(t * 6 + i * 2); sparkle(g, Math.cos(a) * 100, 10 + Math.sin(a) * 84, 22 * tw, '#FFD84D', 0); } break; }
+      case 'rice': { shape(g, () => { g.beginPath(); g.moveTo(-84, 0); g.lineTo(84, 0); g.quadraticCurveTo(80, 80, 0, 84); g.quadraticCurveTo(-80, 80, -84, 0); g.closePath(); }, '#7BAFE1', 6, '#6497C9', () => rectP(g, 20, 0, 80, 90)); shape(g, () => { g.beginPath(); g.ellipse(0, 0, 80, 46, 0, Math.PI, TAU); g.closePath(); }, '#FFFFFF', 6); for (let i = 0; i < 9; i++) { ellP(g, -50 + (i * 37) % 100, -18 - (i % 3) * 8, 7, 4); g.fillStyle = '#E3DCCF'; g.fill(); } break; }
+      case 'kettle': { g.save(); g.translate(-495, -560); kitchenKettle(g); g.restore(); break; }
+      case 'door': { shape(g, () => rrP(g, -50, -84, 100, 168, 6), '#C98A55', 6, '#B07446', () => rectP(g, 26, -84, 24, 168)); ellP(g, 30, 6, 8, 8); paint(g, '#F4BF54', 3); break; }
+      case 'heart': { heartIcon(g, 0, 4, 1.6, '#E5534B'); break; }
+      case 'phone': { rrP(g, -46, -82, 92, 164, 18); paint(g, '#3D3F48', 6); rrP(g, -36, -66, 72, 124, 8); paint(g, CHAT.head, 3); handset(g, 2, -6, 1.4, CHAT.accent); break; }
+      case 'mic': { micGlyph(g, 0, 0, 3.4, CHAT.accent); break; }
+      case 'lungs': { for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * 10, -40); g.bezierCurveTo(sd * 80, -70, sd * 90, 60, sd * 60, 76); g.quadraticCurveTo(sd * 20, 84, sd * 12, 40); g.closePath(); paint(g, '#F6A9B8', 6); } line(g, 0, -86, 0, -30, 12); line(g, 0, -30, -16, -10, 8); line(g, 0, -30, 16, -10, 8); break; }
+      default: break;
+    }
+    g.restore();
+  }
+  SETS.mumIcon = (g, kind, x, y, r, t) => { refresh(); mumIcon(g, kind, x, y, r || 60, t); };
+  const MSG_ICONS = ['rose', 'forward', 'call', 'voice', 'typing'];
+  // message card (the running gag): a chat bubble, an icon, MESSAGE and a big round number badge that pops on a beat after the card,
+  // the same way every time. o.n (1-5), o.alarm (red, with pulsing alarm light: message 3), o.glow 0..1 (a soft warm glow: message 5),
+  // o.thump 0..1 (one heartbeat-sized thump), o.icon (default by n), o.label ('MESSAGE'). A fixed width, so it never jumps between chapters.
+  SETS.messageCard = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const n = Math.max(1, Math.round(o.n || 1)), alarm = !!o.alarm, label = o.label == null ? 'MESSAGE' : String(o.label), LF = 96;
+    const w = Math.max(1080, ycMeasure(g, label, LF, 1000) + LF * 0.08 * label.length + 560), h = 330;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.03 : o.rot }), 960, 500, LF, LF); if (!st) return null;
+    const time = o.time || 0, kin = clamp(o.k == null ? 1 : o.k), th = clamp(o.thump || 0), ts = 1 + 0.13 * Math.sin(th * Math.PI);
+    g.scale(ts, ts);
+    if (o.glow) { const p = 0.85 + 0.15 * Math.sin(time * TAU * 0.6); softEll(g, 0, 0, w * 0.74 * p, h * 1.25 * p, rgba('#FFD27A', 0.7 * clamp(o.glow))); }
+    if (alarm) { const p = 0.5 + 0.5 * Math.sin(time * TAU * 2.2); softEll(g, 0, 0, w * 0.78, h * 1.35, 'rgba(255,72,60,' + (0.28 + 0.34 * p).toFixed(3) + ')'); }
+    const fill = alarm ? '#E5534B' : CHAT.them, lip = alarm ? '#B93A33' : CHAT.themSh, txt = alarm ? '#FFFFFF' : CHAT.navy;
+    bubbleCard(g, w, h, fill, lip, -1, 80);
+    // the icon in a white disc, the word
+    const ix = -w / 2 + 160; ellP(g, ix, 0, 104, 104); paint(g, alarm ? '#FFF1EE' : '#FFFFFF', LW.frame);
+    mumIcon(g, o.icon || MSG_ICONS[(n - 1) % 5], ix, 0, 86, time);
+    spaced(g, LF * 0.08); g.font = font(1000, LF); g.textAlign = 'left'; g.textBaseline = 'middle';
+    if (alarm) { g.lineWidth = 10; g.strokeStyle = '#9E2E28'; g.strokeText(label, ix + 140, 10); }
+    g.fillStyle = txt; g.fillText(label, ix + 140, 6); spaced(g, 0);
+    // the number badge: a beat after the card, it pops with a small spin
+    const kb = clamp((kin - 0.32) / 0.6), be = easeOutBack(kb);
+    if (be > 0.01) {
+      const bx = w / 2 - 92, by = -h / 2 + 36, R = 126, bf = alarm ? '#FFD23F' : '#E5534B', bl = alarm ? '#D9A92A' : '#B93A33', nc = alarm ? '#C0392B' : '#FFFFFF';
+      g.save(); g.translate(bx, by); g.rotate(-0.5 * (1 - be) + 0.06); g.scale(be, be);
+      if (alarm) { const p = 0.5 + 0.5 * Math.sin(time * TAU * 2.2); softEll(g, 0, 0, R * 1.7, R * 1.7, 'rgba(255,220,80,' + (0.5 * p).toFixed(3) + ')'); }
+      ellP(g, 0, 12, R, R); paint(g, bl, LW.frame); ellP(g, 0, 0, R, R); paint(g, bf, LW.frame);
+      ellP(g, -R * 0.32, -R * 0.4, R * 0.3, R * 0.16); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill();
+      g.font = font(1000, 172); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = INK; g.strokeText(String(n), 0, 12); g.fillStyle = nc; g.fillText(String(n), 0, 12);
+      g.restore();
+    }
+    return cardDone(g, st, w, h);
+  };
+  // forwarded health tip: o.label ('Forwarded many times'), o.text ('Warm lemon water cures everything!', 64 px), o.sub ('Share with
+  // everyone you love', 50 px; '' none), o.img ('lemon' | 'lemonBad' | any SETS.mumPic kind) or o.draw(g, x, y, w, h) for the picture
+  // (o.image: false: none), o.crossed 0..1 (greys it and two red strokes cross it out: last week's), o.tag (a pill on top, e.g. 'LAST WEEK')
+  SETS.forwardCard = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'Forwarded many times' : String(o.label), text = o.text == null ? 'Warm lemon water cures everything!' : String(o.text), sub = o.sub == null ? 'Share with everyone you love' : String(o.sub);
+    const TF = 64, SF = 50, LBF = 52, w = 900, pic = o.image !== false, imgH = pic ? 430 : 0, padX = 52;
+    g.save(); g.font = font(900, TF); const tl = ycWrap(g, text, w - padX * 2, 3); g.font = font(800, SF); const sl = sub ? ycWrap(g, sub, w - padX * 2, 2) : []; g.restore();
+    const h = 44 + 64 + 20 + (pic ? imgH + 34 : 0) + tl.length * 76 + (sl.length ? 14 + sl.length * 60 : 0) + 40;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0.02 : o.rot }), 960, 540, SF, TF); if (!st) return null;
+    const x0 = -w / 2, y0 = -h / 2, c = clamp(o.crossed || 0), time = o.time || 0;
+    bubbleCard(g, w, h, CHAT.them, CHAT.themSh, -1, 56);
+    let yy = y0 + 44 + 32;
+    fwdIcon(g, x0 + padX + 24, yy, 1.7, CHAT.fwd); g.font = font('italic 800', LBF); g.fillStyle = CHAT.fwd; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(label, x0 + padX + 70, yy + 2);
+    yy += 32 + 20;
+    if (pic) { const ix = x0 + 34, iw = w - 68; g.save(); rrP(g, ix, yy, iw, imgH, 28); g.clip(); if (typeof o.draw === 'function') o.draw(g, ix, yy, iw, imgH); else mumPic(g, o.img || 'lemon', ix, yy, iw, imgH, { t: time }); g.restore(); rrP(g, ix, yy, iw, imgH, 28); paint(g, null, LW.small); yy += imgH + 34; }
+    g.font = font(900, TF); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const textTop = yy; tl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 34 + i * 76)); yy += tl.length * 76;
+    if (sl.length) { yy += 14; g.font = font(800, SF); g.fillStyle = '#6A5E50'; sl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 30 + i * 60)); yy += sl.length * 60; }
+    if (c > 0) {
+      g.save(); rrP(g, x0, y0, w, h, 56); g.fillStyle = 'rgba(214,208,200,' + (0.55 * c).toFixed(3) + ')'; g.fill(); g.restore();
+      g.save(); g.font = font(900, TF); tl.forEach((l, i) => strikeLine(g, x0 + padX, x0 + padX + g.measureText(l).width, textTop + 34 + i * 76, clamp(c * 2 - i * 0.3), '#E5534B')); g.restore();
+      for (let i = 0; i < 2; i++) { const u = clamp(c * 2.2 - 0.6 - i * 0.5); if (u <= 0) continue; const sd = i ? -1 : 1; partialLine(g, [-sd * (w / 2 - 70), y0 + 90, sd * (w / 2 - 70), y0 + h - 70], u); g.lineCap = 'round'; g.lineWidth = 40; g.strokeStyle = INK; g.stroke(); g.lineWidth = 28; g.strokeStyle = '#E5534B'; g.stroke(); }
+    }
+    if (o.tag) { const tg = String(o.tag), tw = ycMeasure(g, tg, 60, 1000) + 70, te = easeOutBack(o.tagK == null ? 1 : clamp(o.tagK)); if (te > 0.01) { g.save(); g.translate(x0 + 60 + tw / 2, y0 - 10); g.rotate(-0.06); g.scale(te, te); rrP(g, -tw / 2, -46, tw, 92, 46); paint(g, c > 0.5 ? '#9AA0A6' : CHAT.accent, LW.frame); ycText(g, tg, 0, 3, 60, 1000, '#FFFFFF'); g.restore(); } }
+    return cardDone(g, st, w, h);
+  };
+  // chain message: o.title ('Send this to 10 people', 72 px), o.sub ('or you will have bad luck...', 52 px), o.sent 0..10 (the ten little
+  // contact circles fill; o.contacts false: none), a little black cat on the card's edge (tail swishing, blinking with o.time)
+  SETS.chainCard = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const title = o.title == null ? 'Send this to 10 people' : String(o.title), sub = o.sub == null ? 'or you will have bad luck...' : String(o.sub), TF = 72, SF = 52, w = 1000, padX = 60;
+    g.save(); g.font = font(1000, TF); const tl = ycWrap(g, title, w - padX * 2, 2); g.font = font('italic 800', SF); const sl = sub ? ycWrap(g, sub, w - padX * 2 - 120, 2) : []; g.restore();
+    const contacts = o.contacts !== false, h = 44 + 64 + 30 + tl.length * 86 + (sl.length ? 10 + sl.length * 62 : 0) + (contacts ? 150 : 30) + 30;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.02 : o.rot }), 960, 540, SF, TF); if (!st) return null;
+    const x0 = -w / 2, y0 = -h / 2, time = o.time || 0;
+    bubbleCard(g, w, h, '#4A3466', '#33244A', 1, 56);
+    for (let i = 0; i < 5; i++) { const a = time * 0.8 + i * 1.3; sparkle(g, x0 + 80 + i * 200 + Math.sin(a) * 10, y0 + h - 40 - (i % 2) * 20, 10 + 4 * Math.sin(a * 2), 'rgba(255,214,110,0.7)', 0); }
+    let yy = y0 + 44 + 32;
+    fwdIcon(g, x0 + padX + 24, yy, 1.7, '#C9B8E6'); g.font = font('italic 800', 52); g.fillStyle = '#C9B8E6'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(o.label == null ? 'Forwarded many times' : String(o.label), x0 + padX + 70, yy + 2);
+    yy += 32 + 30;
+    g.font = font(1000, TF); g.fillStyle = '#FFE7A3'; tl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 40 + i * 86)); yy += tl.length * 86;
+    if (sl.length) { yy += 10; g.font = font('italic 800', SF); g.fillStyle = '#E9DDF7'; sl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 30 + i * 62)); yy += sl.length * 62; }
+    if (contacts) { const sent = clamp(o.sent || 0, 0, 10), cy = yy + 80; for (let i = 0; i < 10; i++) { const cx = x0 + padX + 40 + i * 78, f = clamp(sent - i); ellP(g, cx, cy, 30, 30); paint(g, f > 0 ? mix('#5B4A78', CHAT.accent, f) : '#5B4A78', 4, '#C9B8E6'); if (f > 0.5) { ellP(g, cx, cy - 8, 10, 10); paint(g, '#FFFFFF', 0); rrP(g, cx - 16, cy + 6, 32, 16, 8); paint(g, '#FFFFFF', 0); } } }
+    // the cat, sitting on the card's top right corner
+    const kx = w / 2 - 150, ky = y0 + 4, bl = Math.floor(time * 0.7 % 4) === 0 && (time * 0.7 % 1) < 0.12;
+    g.save(); g.translate(kx, ky);
+    g.beginPath(); g.moveTo(54, -20); g.bezierCurveTo(110, -10, 104 + Math.sin(time * 2.4) * 30, -90, 80 + Math.sin(time * 2.4) * 40, -120); g.lineWidth = 22; g.strokeStyle = INK; g.stroke(); g.lineWidth = 14; g.strokeStyle = '#2B2B33'; g.stroke();
+    shape(g, () => { g.beginPath(); g.moveTo(-62, 6); g.quadraticCurveTo(-70, -96, 0, -104); g.quadraticCurveTo(70, -96, 62, 6); g.closePath(); }, '#2B2B33', LW.small);
+    for (const sd of [-1, 1]) shape(g, () => polyP(g, [sd * 18, -150, sd * 58, -200, sd * 66, -136]), '#2B2B33', LW.small);
+    shape(g, () => ellP(g, 0, -140, 62, 52), '#2B2B33', LW.small);
+    for (const sd of [-1, 1]) { if (bl) line(g, sd * 24 - 12, -144, sd * 24 + 12, -144, 4, '#FFD23F'); else { ellP(g, sd * 24, -146, 12, 15); paint(g, '#FFD23F', 0); ellP(g, sd * 24, -146, 4, 12); paint(g, INK, 0); } }
+    polyP(g, [-7, -126, 7, -126, 0, -118]); paint(g, '#F6A9B8', 0);
+    g.restore();
+    return cardDone(g, st, w, h);
+  };
+  // heart monitor: o.bpm (beats a minute, 72 default), o.time (s: the trace runs, the heart pumps); o.scoreboard: true (or o.variant
+  // 'scoreboard') turns it into a sports scoreboard: HEART RATE, the number in amber bulbs, LIVE, bulbs chasing round the border, o.record
+  // 0..1 pops a NEW RECORD! ribbon. o.label ('HEART RATE')
+  function ecgAt(tau, period) {
+    const sc = Math.min(1, period / 0.62), ph = ((tau % period) + period) % period, u = ph / sc;
+    const bump = (c, w2, a) => a * Math.exp(-((u - c) * (u - c)) / (2 * w2 * w2));
+    return bump(0.1, 0.025, 0.14) - bump(0.2, 0.008, 0.12) + bump(0.23, 0.012, 1) - bump(0.265, 0.01, 0.3) + bump(0.43, 0.04, 0.26);
+  }
+  SETS.heartMonitor = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const board = !!(o.scoreboard || o.variant === 'scoreboard'), bpm = Math.max(30, o.bpm == null ? 72 : o.bpm), time = o.time || 0, period = 60 / bpm, label = o.label == null ? 'HEART RATE' : String(o.label);
+    const w = board ? 1160 : 1100, h = board ? 700 : 560;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, 64, 64); if (!st) return null;
+    const x0 = -w / 2, y0 = -h / 2, beat = Math.exp(-(((time % period) + period) % period) / 0.12), num = String(Math.round(bpm));
+    const trace = (sx0, sx1, cy, amp, col, lw) => {
+      const v = 380, pts = []; for (let px = sx0; px <= sx1; px += 3) pts.push(px, cy - ecgAt(time - (sx1 - px) / v, period) * amp);
+      g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; polyP(g, pts, true); g.lineWidth = lw * 3; g.strokeStyle = rgba(col, 0.25); g.stroke(); g.lineWidth = lw; g.strokeStyle = col; g.stroke(); g.restore();
+      const hy = pts[pts.length - 1]; softEll(g, sx1, hy, 26, 26, rgba('#FFFFFF', 0.8)); ellP(g, sx1, hy, 8, 8); g.fillStyle = '#FFFFFF'; g.fill();
+    };
+    if (!board) {
+      cardShadow(g, () => rrP(g, x0, y0, w, h, 44), 14, 18);
+      shape(g, () => rrP(g, x0, y0, w, h, 44), '#4A4E57', LW.frame, '#3D3F48', () => rectP(g, x0, y0 + h - 40, w, 40));
+      spaced(g, 5); ycText(g, label, x0 + 60, y0 + 62, 64, 1000, '#FFF1D0', 'left'); spaced(g, 0);
+      ellP(g, x0 + w - 70, y0 + 62, 14, 14); paint(g, Math.sin(time * TAU * 1.5) > 0 ? '#FF6B5E' : '#6E3A3A', 3);
+      const sx0 = x0 + 40, sy0 = y0 + 120, sw2 = w - 80, sh2 = h - 170;
+      rrP(g, sx0, sy0, sw2, sh2, 22); paint(g, '#13202A', LW.small);
+      g.save(); rrP(g, sx0, sy0, sw2, sh2, 22); g.clip(); g.strokeStyle = '#1E3442'; g.lineWidth = 2; for (let gx = sx0 + 40; gx < sx0 + sw2; gx += 40) line(g, gx, sy0, gx, sy0 + sh2, 2, '#1E3442'); for (let gy = sy0 + 30; gy < sy0 + sh2; gy += 40) line(g, sx0, gy, sx0 + sw2, gy, 2, '#1E3442');
+      trace(sx0 + 20, sx0 + sw2 - 360, sy0 + sh2 * 0.62, sh2 * 0.48, '#FF6B6B', 7); g.restore();
+      const hx = x0 + w - 220, hs = 1.3 * (1 + 0.16 * beat); heartIcon(g, hx, sy0 + 100, hs, '#FF6B6B');
+      ycText(g, num, hx, sy0 + 236, 150, 1000, '#FF6B6B'); ycText(g, 'BPM', hx, sy0 + 330, 56, 1000, '#9FB3C2');
+    } else {
+      cardShadow(g, () => rrP(g, x0, y0, w, h, 30), 14, 18);
+      shape(g, () => rrP(g, x0, y0, w, h, 30), '#1A2433', LW.frame, '#141C28', () => rectP(g, x0, y0 + h - 50, w, 50));
+      const nb = 22, per = 2 * (w + h - 120); for (let i = 0; i < 2 * nb + 12; i++) { const d = i / (2 * nb + 12) * per; let bx, by; const a = w - 60, b = h - 60; if (d < a) { bx = x0 + 30 + d; by = y0 + 30; } else if (d < a + b) { bx = x0 + w - 30; by = y0 + 30 + d - a; } else if (d < 2 * a + b) { bx = x0 + w - 30 - (d - a - b); by = y0 + h - 30; } else { bx = x0 + 30; by = y0 + h - 30 - (d - 2 * a - b); } const on = (i + Math.floor(time * 10)) % 3 === 0; ellP(g, bx, by, 9, 9); paint(g, on ? '#FFE08A' : '#5E5130', 2); }
+      shape(g, () => rrP(g, x0 + 80, y0 + 62, w - 160, 110, 18), '#C0392B', LW.small, '#A5302A', () => rectP(g, x0 + 80, y0 + 150, w - 160, 22));
+      spaced(g, 8); ycText(g, label, 0, y0 + 118, 72, 1000, '#FFFFFF'); spaced(g, 0);
+      const dy = y0 + 370; rrP(g, x0 + 110, dy - 150, w - 220, 300, 20); paint(g, '#0E141C', LW.small);
+      g.save(); g.font = font(1000, 230); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,194,61,0.12)'; g.fillText('888', -60, dy + 10); g.shadowColor = 'rgba(255,190,60,0.8)'; g.shadowBlur = 24; g.fillStyle = '#FFC23D'; g.fillText(num, -60, dy + 10); g.restore();
+      ycText(g, 'BPM', x0 + w - 230, dy + 60, 64, 1000, '#FFC23D');
+      heartIcon(g, x0 + w - 230, dy - 50, 1.1 * (1 + 0.16 * beat), '#FF6B5E');
+      if (Math.sin(time * TAU * 1.2) > -0.3) { rrP(g, x0 + 110, y0 + h - 140, 190, 84, 42); paint(g, '#E5534B', LW.small); ellP(g, x0 + 150, y0 + h - 98, 10, 10); paint(g, '#FFFFFF', 0); ycText(g, 'LIVE', x0 + 225, y0 + h - 96, 52, 1000, '#FFFFFF'); }
+      g.save(); rectP(g, x0 + 330, y0 + h - 160, w - 440, 110); g.clip(); trace(x0 + 330, x0 + w - 120, y0 + h - 90, 60, '#FF6B5E', 5); g.restore();
+      const rk = o.record == null ? 0 : clamp(o.record); if (rk > 0) { const e = easeOutBack(rk), rt = 'NEW RECORD!', rw = ycMeasure(g, rt, 72, 1000) + 120; g.save(); g.translate(0, y0 + h - 10); g.rotate(-0.05); g.scale(e, e); shape(g, () => rrP(g, -rw / 2, -56, rw, 112, 20), '#F4BF54', LW.frame, '#DCA640', () => rectP(g, -rw / 2, 30, rw, 26)); ycText(g, rt, 0, 4, 72, 1000, INK); g.restore(); }
+    }
+    return cardDone(g, st, w, h);
+  };
+  // thought bubble: a cloud with an icon (o.icon: a mumIcon kind or function(g, x, y, r)), o.label (64 px under the icon, optional),
+  // o.tail [dx, dy] (card px from the centre to the thinker's head: three puffs trail that way; default down-left), o.time (it breathes)
+  SETS.thoughtBubble = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label ? String(o.label) : '', lw2 = label ? ycMeasure(g, label, 64, 1000) : 0, rx = Math.max(230, lw2 / 2 + 80), ry = label ? 200 : 170;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 400, label ? 64 : 0, label ? 64 : 0); if (!st) return null;
+    const time = o.time || 0, br = 1 + 0.02 * Math.sin(time * TAU * 0.7), tail = o.tail || [-rx * 0.9, ry * 1.6];
+    for (let i = 3; i >= 1; i--) { const u = 0.55 + i * 0.16, r = 18 + (3 - i) * 12; const px = tail[0] * u, py = tail[1] * u; ellP(g, px + 6, py + 8, r, r); g.fillStyle = 'rgba(70,32,16,0.18)'; g.fill(); ellP(g, px, py, r, r); paint(g, '#FFFFFF', LW.frame); }
+    g.save(); g.scale(br, br);
+    g.save(); g.translate(10, 16); cloudPath(g, 0, 0, rx, ry); g.fillStyle = 'rgba(70,32,16,0.2)'; g.fill(); g.restore();
+    cloudPath(g, 0, 0, rx, ry); paint(g, '#FFFFFF', LW.frame);
+    mumIcon(g, o.icon || 'thermometer', 0, label ? -50 : 0, label ? 92 : 110, time);
+    if (label) ycText(g, label, 0, 110, 64, 1000, CHAT.navy);
+    g.restore();
+    return cardDone(g, st, rx * 2.4, ry * 2.4);
+  };
+  // boss bar: a video-game boss's health bar across the top of the frame (default centre (960, 150)). o.label ('VOICE NOTE', 72 px),
+  // o.sub (a tag at the right, e.g. '9:00', 56 px), o.hp 0..1 (the red bar, default 1), o.ghost (a pale bar trailing behind the red, >= hp),
+  // o.hit 0..1 (a white flash), o.time (the bar's shine moves)
+  SETS.bossBar = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'VOICE NOTE' : String(o.label), sub = o.sub == null ? '' : String(o.sub), w = Math.max(1500, ycMeasure(g, label, 72, 1000) + 900), h = 236;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 150, 56, 72); if (!st) return null;
+    const x0 = -w / 2, y0 = -h / 2, hp = clamp(o.hp == null ? 1 : o.hp), ghost = Math.max(hp, clamp(o.ghost == null ? hp : o.ghost)), time = o.time || 0;
+    cardShadow(g, () => rrP(g, x0, y0, w, h, 30), 10, 14, 0.3);
+    shape(g, () => rrP(g, x0, y0, w, h, 30), '#2A2235', LW.frame, '#221B2C', () => rectP(g, x0, y0 + h - 40, w, 40));
+    rrP(g, x0 + 12, y0 + 12, w - 24, h - 24, 22); paint(g, null, 4, '#E9B949');
+    // emblem: a shield with a microphone
+    const ex = x0 + 120; g.save(); g.translate(ex, 0); g.beginPath(); g.moveTo(-70, -84); g.lineTo(70, -84); g.lineTo(70, 6); g.quadraticCurveTo(60, 66, 0, 94); g.quadraticCurveTo(-60, 66, -70, 6); g.closePath(); paint(g, '#C0392B', LW.frame); g.lineWidth = 5; g.strokeStyle = '#E9B949'; g.stroke(); micGlyph(g, 0, 0, 2.3, '#FFF1D0'); g.restore();
+    spaced(g, 8); ycText(g, label, x0 + 220, y0 + 66, 72, 1000, '#FFF1D0', 'left'); spaced(g, 0);
+    if (sub) ycText(g, sub, x0 + w - 60, y0 + 66, 56, 1000, '#E9B949', 'right');
+    const bx0 = x0 + 220, bx1 = x0 + w - 60, bh = 60, by = y0 + 128, bw = bx1 - bx0;
+    rrP(g, bx0, by, bw, bh, 12); paint(g, '#140F1C', LW.small);
+    g.save(); rrP(g, bx0 + 5, by + 5, bw - 10, bh - 10, 8); g.clip();
+    if (ghost > hp) { rectP(g, bx0, by, bw * ghost, bh); paint(g, '#FFE08A', 0); }
+    const gr = g.createLinearGradient(0, by, 0, by + bh); gr.addColorStop(0, '#FF7A6E'); gr.addColorStop(0.5, '#E5392E'); gr.addColorStop(1, '#A8241C'); rectP(g, bx0, by, bw * hp, bh); g.fillStyle = gr; g.fill();
+    const shx = bx0 + ((time * 0.35) % 1) * bw * 1.3 - 100; polyP(g, [shx, by, shx + 60, by, shx + 20, by + bh, shx - 40, by + bh]); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fill();
+    rectP(g, bx0, by + 6, bw * hp, 8); g.fillStyle = 'rgba(255,255,255,0.3)'; g.fill();
+    for (let i = 1; i < 10; i++) line(g, bx0 + bw * i / 10, by, bx0 + bw * i / 10, by + bh, 3, 'rgba(20,15,28,0.6)');
+    g.restore();
+    if (o.hit) { rrP(g, x0, y0, w, h, 30); g.fillStyle = 'rgba(255,255,255,' + (0.7 * clamp(o.hit)).toFixed(3) + ')'; g.fill(); }
+    return cardDone(g, st, w, h);
+  };
+  // breath meter: a gauge that stays full (one breath, never dipping): o.label ('BREATH', 72 px), o.level (1), o.sub (a line under it,
+  // e.g. 'BREATHS TAKEN: 0', 52 px), o.time (bubbles rise in the fill, it shimmers but never drops)
+  SETS.breathMeter = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'BREATH' : String(o.label), sub = o.sub ? String(o.sub) : '', w = 1080, h = sub ? 500 : 430;
+    const st = cardIn(g, o, 960, 540, sub ? 52 : 64, 72); if (!st) return null;
+    const x0 = -w / 2, y0 = -h / 2, time = o.time || 0, lv = clamp((o.level == null ? 1 : o.level) - 0.006 * (0.5 + 0.5 * Math.sin(time * 9)));
+    paperCard(g, x0, y0, w, h, { band: '#2F4F5E', bandH: 140 });
+    mumIcon(g, 'lungs', x0 + 100, y0 + 70, 46); spaced(g, 8); ycText(g, label, x0 + 170, y0 + 72, 72, 1000, '#FFF8EC', 'left'); spaced(g, 0);
+    const mx0 = x0 + 70, mx1 = x0 + w - 270, my = y0 + 270, mh = 120;
+    rrP(g, mx0, my - mh / 2, mx1 - mx0, mh, mh / 2); paint(g, '#E3E8EE', LW.frame);
+    g.save(); rrP(g, mx0 + 6, my - mh / 2 + 6, mx1 - mx0 - 12, mh - 12, mh / 2 - 6); g.clip();
+    const gr = g.createLinearGradient(mx0, 0, mx1, 0); gr.addColorStop(0, '#7FC4C9'); gr.addColorStop(1, CHAT.accent); rectP(g, mx0, my - mh / 2, (mx1 - mx0) * lv, mh); g.fillStyle = gr; g.fill();
+    for (let i = 0; i < 9; i++) { const ph = (time * 0.6 + i / 9) % 1, bx = mx0 + 40 + ((i * 137) % (mx1 - mx0 - 80)), byy = my + mh / 2 - ph * mh; ellP(g, bx, byy, 8 + (i % 3) * 3, 8 + (i % 3) * 3); g.fillStyle = 'rgba(255,255,255,' + (0.5 * Math.sin(ph * Math.PI)).toFixed(3) + ')'; g.fill(); }
+    rectP(g, mx0, my - mh / 2 + 12, (mx1 - mx0) * lv, 14); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill();
+    g.restore();
+    for (let i = 1; i < 10; i++) line(g, mx0 + (mx1 - mx0) * i / 10, my + mh / 2 + 6, mx0 + (mx1 - mx0) * i / 10, my + mh / 2 + (i % 5 ? 20 : 30), 4);
+    ycText(g, Math.round(lv * 100) + '%', x0 + w - 140, my + 4, 80, 1000, CHAT.accentSh);
+    if (sub) ycText(g, sub, 0, y0 + h - 64, 52, 900, '#5A6670');
+    return cardDone(g, st, w, h);
+  };
+  // subscribe sticker: a red rounded button on a white die-cut sticker, no logo. o.press 0..1 (pushed in, a ripple), o.done (grey,
+  // 'SUBSCRIBED' with a bell), o.label ('SUBSCRIBE', 96 px), o.time (it sways a little)
+  SETS.subscribeButton = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const done = !!o.done, label = o.label == null ? (done ? 'SUBSCRIBED' : 'SUBSCRIBE') : String(o.label), LF = 96;
+    const bw = ycMeasure(g, label, LF, 1000) + LF * 0.06 * label.length + (done ? 260 : 170), bh = 190, w = bw + 60, h = bh + 80;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.05 + Math.sin((o.time || 0) * 1.8) * 0.015 : o.rot }), 960, 540, LF, LF); if (!st) return null;
+    const p = clamp(o.press || 0), depth = 24, face = done ? '#9AA0A6' : '#E5392E', side = done ? '#7A8088' : '#A8261F';
+    cardShadow(g, () => rrP(g, -w / 2, -h / 2, w, h + depth, 66), 14, 18 - 8 * p, 0.25);
+    rrP(g, -w / 2, -h / 2, w, h + depth, 66); paint(g, '#FFFFFF', LW.frame);
+    rrP(g, -bw / 2, -bh / 2 + depth, bw, bh, 50); paint(g, side, LW.frame);
+    g.save(); g.translate(0, depth * p);
+    shape(g, () => rrP(g, -bw / 2, -bh / 2, bw, bh, 50), face, LW.frame, dark(face, 0.9), () => rectP(g, -bw / 2, bh * 0.18, bw, bh));
+    rrP(g, -bw / 2 + 24, -bh / 2 + 18, bw - 48, 22, 11); g.fillStyle = 'rgba(255,255,255,0.28)'; g.fill();
+    spaced(g, LF * 0.06); g.font = font(1000, LF); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.fillText(label, done ? 50 : 0, 8); spaced(g, 0);
+    if (done) bellIcon(g, -bw / 2 + 90, 4, 0.9, '#FFFFFF');
+    if (p > 0 && p < 1) { ellP(g, 0, 0, bw * 0.3 + p * bw * 0.5, bh * 0.3 + p * bh * 0.6); g.lineWidth = 8; g.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - p)).toFixed(3) + ')'; g.stroke(); }
+    g.restore();
+    return cardDone(g, st, w, h + depth);
+  };
+  // topic card (the voice note's six topics flying past): o.icon (a mumIcon kind: cake car jacket tomato rice kettle door...),
+  // o.label (72 px, wraps to two lines), o.color (the icon disc), o.time (the tomato sparkles)
+  SETS.topicCard = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? '' : String(o.label), LF = 72;
+    g.save(); g.font = font(1000, LF); const rows = ycWrap(g, label, 820, 2); g.restore();
+    const lw2 = Math.max(0, ...rows.map(r => ycMeasure(g, r, LF, 1000))), w = Math.max(760, lw2 + 330), h = Math.max(260, 120 + rows.length * 88);
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.02 : o.rot }), 960, 540, LF, LF); if (!st) return null;
+    const x0 = -w / 2, y0 = -h / 2;
+    paperCard(g, x0, y0, w, h, { r: 44 });
+    const ix = x0 + 140; ellP(g, ix, 0, 100, 100); paint(g, o.color || '#FFE3A6', LW.frame);
+    mumIcon(g, o.icon || 'tomato', ix, 0, 80, o.time || 0);
+    rows.forEach((r, i) => ycText(g, r, x0 + 270, (i - (rows.length - 1) / 2) * 88 + 4, LF, 1000, INK, 'left'));
+    return cardDone(g, st, w, h);
+  };
+  // notebook: Mum's hand-written phone steps on a spiral pad. o.title ('PHONE STEPS'), o.steps (default four), o.t 0..1 (written in, line by
+  // line, letter by letter; default 1), o.time (the pencil). Blue ink, 58 px lines, a doodled phone and heart in the margin.
+  const NOTE_STEPS = ['1. Tap the blue bubble', '2. Hold the mic, talk', '3. Let go = it sends!', '4. Heart = I love you'];
+  SETS.notebook = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const title = o.title == null ? 'PHONE STEPS' : String(o.title), steps = o.steps || NOTE_STEPS, LF = 58, lh = 104;
+    const lw2 = Math.max(ycMeasure(g, title, 72, 900), ...steps.map(st2 => ycMeasure(g, st2, LF, 700))), w = Math.max(940, lw2 + 260), h = 230 + steps.length * lh + 70;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0.03 : o.rot }), 960, 540, LF, 72); if (!st) return null;
+    const x0 = -w / 2, y0 = -h / 2, t = clamp(o.t == null ? 1 : o.t), time = o.time || 0, ink = '#2D4E9A';
+    cardShadow(g, () => rrP(g, x0, y0, w, h, 16), 14, 18);
+    shape(g, () => rrP(g, x0, y0, w, h, 16), '#FFFDF4', LW.frame, '#F3EEDD', () => polyP(g, [x0, y0 + h - 50, x0 + w, y0 + h - 90, x0 + w, y0 + h, x0, y0 + h]));
+    g.save(); rrP(g, x0, y0, w, h, 16); g.clip(); for (let ly = y0 + 200; ly < y0 + h - 20; ly += lh / 2) line(g, x0, ly, x0 + w, ly, 2.5, '#BFD8EE'); line(g, x0 + 130, y0 + 60, x0 + 130, y0 + h, 3, '#F2A7A7'); g.restore();
+    rrP(g, x0, y0, w, h, 16); paint(g, null, LW.frame);
+    for (let i = 0; i < Math.floor((w - 80) / 64); i++) { const rx2 = x0 + 60 + i * 64; ellP(g, rx2, y0 + 30, 12, 12); paint(g, '#E9E2D2', 3); g.beginPath(); g.arc(rx2, y0 + 12, 18, Math.PI * 0.2, Math.PI * 1.1, true); g.lineWidth = 6; g.strokeStyle = '#9AA0A6'; g.stroke(); }
+    // the title, underlined with a squiggle
+    g.save(); g.translate(x0 + 170, y0 + 128); g.rotate(-0.02); g.font = font('italic 900', 72); g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(title, 0, 0);
+    const tw = g.measureText(title).width; g.beginPath(); for (let i = 0; i <= 24; i++) { const u = i / 24; g.lineTo(u * tw, 44 + Math.sin(u * 18) * 5); } g.lineWidth = 5; g.strokeStyle = ink; g.lineCap = 'round'; g.stroke(); g.restore();
+    // the steps, written in one after another
+    const total = steps.reduce((a, b) => a + b.length, 0); let budget = Math.round(total * t), lastX = null, lastY = null;
+    steps.forEach((txt, i) => {
+      if (budget <= 0) return; const n = Math.min(txt.length, budget); budget -= n;
+      const ly = y0 + 200 + (i + 0.5) * lh, rot = [-0.012, 0.01, -0.006, 0.014][i % 4];
+      g.save(); g.translate(x0 + 160 + (i % 2) * 8, ly); g.rotate(rot); g.font = font('italic 700', LF); g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt.slice(0, n), 0, 0);
+      if (n < txt.length || i === steps.length - 1) { lastX = x0 + 160 + g.measureText(txt.slice(0, n)).width; lastY = ly; }
+      g.restore();
+    });
+    // doodles in the margin: a little phone, a heart; a star by the last line
+    g.save(); g.strokeStyle = ink; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.save(); g.translate(x0 + 66, y0 + 220); g.rotate(-0.15); rrP(g, -22, -38, 44, 76, 10); g.stroke(); line(g, -8, 28, 8, 28, 4, ink); g.restore();
+    if (t > 0.6) { g.save(); g.translate(x0 + 66, y0 + h - 150); g.scale(0.5, 0.5); g.beginPath(); g.moveTo(0, 34); g.bezierCurveTo(-62, -6, -40, -62, 0, -28); g.bezierCurveTo(40, -62, 62, -6, 0, 34); g.closePath(); g.lineWidth = 8; g.strokeStyle = '#D9534A'; g.stroke(); g.restore(); }
+    g.restore();
+    if (t < 1 && lastX != null) {   // the pencil writing
+      g.save(); g.translate(lastX + 10, lastY + 10 + Math.sin(time * 18) * 3); g.rotate(-0.9);
+      shape(g, () => rrP(g, -10, -150, 20, 120, 4), '#F4BF54', LW.small, '#DCA640', () => rectP(g, 2, -150, 8, 120)); shape(g, () => polyP(g, [-10, -30, 10, -30, 0, 0]), '#F3D9B1', LW.small); polyP(g, [-3, -9, 3, -9, 0, 0]); paint(g, '#3D3F48', 0); shape(g, () => rrP(g, -10, -168, 20, 20, 4), '#F6A9B8', LW.small);
+      g.restore();
+    }
+    return cardDone(g, st, w, h);
+  };
 
   // ================================================================ exports
   SETS.W = W; SETS.H = H;

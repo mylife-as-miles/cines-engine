@@ -59,8 +59,13 @@ your mum discovers whatsapp, mum on whatsapp, mom on whatsapp, mum messages, fun
 
 - **Title and thumbnail:** see `publish/titles.md`. Run the three thumbnails in Test & Compare under title 1.
 - **Captions:** upload `publish/your_mum_discovers_whatsapp.en.srt` as English. The `.vtt` has the same text and
-  timing, for players that want WebVTT. CAPTION_STATS `publish/captions.txt` is the plain transcript, one caption a
-  line (" / " marks the line break), and the source the tool builds the captions from.
+  timing, for players that want WebVTT. There are 94 captions, phrase by phrase:
+  - at most two rows of at most 42 characters (the longest is 41), each held at least 1.2 s;
+  - Mum's lines and messages, and "your" lines, in quotation marks;
+  - British spelling (Mum, neighbour, maths), and numbers to ten in words ("Message three", "nine-minute").
+
+  `publish/captions.txt` is the plain transcript, one caption a line (" / " marks a line break), and the source
+  the tool builds the captions from.
 - **Audience:** not made for kids. "Made for kids" turns off comments, which this video asks for.
 - **Category:** Comedy (Film & Animation also fits).
 - **Language:** English, for the video and the captions.
@@ -68,10 +73,17 @@ your mum discovers whatsapp, mum on whatsapp, mom on whatsapp, mum messages, fun
   animated, and the description says how it was made and that the music is generated. Switch it on only if the
   voice is a synthetic copy of a real person.
 - **The app's name:** it is in the title, the narration, the captions and the tags, because it is what the video
-  is about. It is never on screen, and the thumbnails must not show its logo, icon or green. The last line of the
-  description says the video is not affiliated with or endorsed by its maker.
-- **Chapters:** YouTube reads them from the description. CHAPTER_STATS
-- **End screen:** END_STATS Link the series' latest video, *I Told One Person*, or its first, "What If You Said
-  No to Everyone for 7 Days?", and add a subscribe button.
+  is about. It is never on screen, and the thumbnails must not show its logo, icon or green. The line before the
+  hashtags says the video is not affiliated with or endorsed by its maker.
+- **Chapters:** YouTube reads them from the description.
+  - The first is at 0:00, and each lasts at least 10 s. The shortest, "A quick pause", is exactly 10 s (1:40 to
+    1:50).
+  - Each starts on the second in which its first word's voice begins, so no word is cut when a viewer jumps to it.
+  - "Message five: typing" starts at 2:32 on "Message five", not at 2:30 as `design/SEQUENCES.md` lists. The words
+    at 2:30, "Anyway, call me", are the voice note's last line and stay in the chapter before.
+  - "Keep one" starts on those words (3:47), as SEQUENCES lists.
+- **End screen:** 4:03.6 to 4:11.6 is the clean end-screen ground: the narration ends at 4:03.6, and the video
+  runs 4:11.6. The last caption ends at 4:04.0. Link the series' latest video, *I Told One Person*, or its first,
+  "What If You Said No to Everyone for 7 Days?", and add a subscribe button.
 - **Playlist:** add it to the series playlist after *I Told One Person*.
 - **Pinned comment:** `publish/pinned_comment.md`.

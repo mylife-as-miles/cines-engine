@@ -1,72 +1,106 @@
-<!doctype html><meta charset="utf-8"><title>Cameo casting · I Told One Person</title>
-<script src="../kit/pov.js"></script>
+<!doctype html><meta charset="utf-8"><title>Casting · Your Mum Discovers WhatsApp</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* I TOLD ONE PERSON · CAMEO CASTING PROPOSAL (reference, labels allowed). 1920 x 1500.
-   The roles the narration needs, cast from the series' recurring faces, drawn with the poses the kit already has.
-   NEW = to be drawn (the secret as a parcel, the tracking card, the bird).
-   Rendered with: node tools/shoot.js src/SHEET_cameos.html frames/SHEET_cameos.png 1920 1500 600 */
-window.addEventListener('load', () => {
-  const W = 1920, H = 1500;
+/* YOUR MUM DISCOVERS WHATSAPP · CASTING SHEET (reference, labels allowed). 1920 x 2380.
+   The roles the narration needs: "you" is the series hero, Mum the Seven Days mum, "that man" the Seven Days stranger; Dad, your sister,
+   your aunt and your cousin are NEW, drawn for this video in the same international, everyday style. Their chat avatars, then the props.
+   (I Told One Person's casting sheet is kept as src/SHEET_cameos_i_told_one_person.html.)
+   Rendered with: node tools/shoot.js src/SHEET_cameos.html frames/SHEET_cameos.png 1920 2380 900 */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 2380;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
   const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
-  const SH = '#E6E1D8', INK = '#1c1c1c';
-  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px "Nunito", "Inter", Arial, sans-serif`; g.textAlign = align || 'center'; g.fillText(s, x, y); };
-  const cols = 6, cellW = W / cols, rowH = 700;
-  const cell = (i, n, role, who, note) => {
-    const c = i % cols, r = Math.floor(i / cols), x0 = c * cellW, y0 = 100 + r * rowH;
-    g.fillStyle = (i + r) % 2 ? '#FBF6EE' : '#FFFFFF'; g.fillRect(x0, y0, cellW, rowH);
-    g.strokeStyle = '#E3DCCF'; g.lineWidth = 2; g.strokeRect(x0, y0, cellW, rowH);
-    txt(n + '  ' + role, x0 + cellW / 2, y0 + 44, 24);
-    txt(who, x0 + cellW / 2, y0 + rowH - 62, 19, '#3A8594', 800);
-    if (note) txt(note, x0 + cellW / 2, y0 + rowH - 32, 17, '#C0504D', 700);
-    return { x: x0 + cellW / 2, y: y0 + rowH - 110 };
+  const SH = '#E6E1D8', INK = '#1c1c1c', TEAL = '#3A8594', RED = '#C0504D', FONT = '"Nunito", "Inter", Arial, sans-serif';
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const tag = (s, x, y) => {   // a red NEW tag
+    g.font = `900 22px ${FONT}`; const w = g.measureText(s).width + 22;
+    g.fillStyle = RED; g.beginPath(); g.roundRect(x - w / 2, y - 24, w, 32, 16); g.fill(); txt(s, x, y, 22, '#FFFFFF', 900);
   };
-  const parcel = (x, y, s) => {   // the secret as a little parcel with a face (placeholder)
-    g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = INK; g.lineWidth = 5;
-    g.fillStyle = '#D9A066'; g.beginPath(); g.roundRect(-70, -110, 140, 110, 10); g.fill(); g.stroke();
-    g.fillStyle = '#C48A52'; g.fillRect(-12, -110, 24, 110); g.strokeRect(-12, -110, 24, 110);
-    g.fillStyle = '#FFFFFF'; g.beginPath(); g.roundRect(18, -95, 44, 30, 4); g.fill(); g.stroke();
-    g.fillStyle = INK; for (let i = 0; i < 5; i++) g.fillRect(23 + i * 7, -88, 3, 16);
-    g.beginPath(); g.arc(-38, -55, 6, 0, 7); g.arc(-8 - 0, -55, 0, 0, 0); g.fill();
-    g.beginPath(); g.arc(-38, -55, 6, 0, 7); g.fill(); g.beginPath(); g.arc(-22 + 30, -55, 6, 0, 7); g.fill();
-    g.beginPath(); g.arc(-15, -38, 9, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke();
+  const box = (x0, y0, w, h, fill) => { g.fillStyle = fill; g.fillRect(x0, y0, w, h); g.strokeStyle = '#E3DCCF'; g.lineWidth = 2; g.strokeRect(x0, y0, w, h); };
+
+  // ---- header
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 110);
+  txt('YOUR MUM DISCOVERS WHATSAPP  ·  CASTING', 40, 70, 46, INK, 900, 'left');
+  txt('an international family · NEW = drawn for this video', W - 40, 68, 26, '#6B6B6B', 700, 'right');
+
+  // ---- row 1: you, and Mum in five of her new poses
+  const r1 = 110, rh = 720, cw = 320, fy1 = r1 + rh - 100, s = 0.6;
+  box(0, r1, cw, rh, '#FFFFFF');
+  txt('YOU', cw / 2, r1 + 56, 44, INK, 900); txt('hero · as he is', cw / 2, r1 + rh - 34, 24, TEAL);
+  POV.figure(g, 'hero', { x: cw / 2, y: fy1, scale: s, shadow: SH, holding: 'phone_front', expr: 'tired' });
+  box(cw, r1, W - cw, rh, '#FBF4E8');
+  txt('MUM  ·  the star', cw + (W - cw) / 2, r1 + 56, 44, INK, 900);
+  txt('the Seven Days mum: bun, round glasses, orange cardigan, brown skirt', cw + (W - cw) / 2, r1 + 96, 24, '#6B6B6B', 700);
+  const mums = [
+    ['phone at arm\'s length', { holding: 'phone_far' }, 'glasses down her nose'],
+    ['voice note', { holding: 'phone_sandwich', expr: 'delighted', mouth: 0.75 }, 'the phone like a sandwich'],
+    ['one-finger typing', { pose: 'one_finger_type', phase: 0.15 }, 'tongue out'],
+    ['lemon water', { holding: 'lemon_water', sip: 1, expr: 'serene' }, 'serene'],
+    ['the phone to her heart', { holding: 'phone_heart', expr: 'proud' }, 'Keep one'],
+  ];
+  mums.forEach(([name, o, note], i) => {
+    const x = cw + cw * i + cw / 2;
+    if (i) { g.strokeStyle = '#EADFCB'; g.lineWidth = 2; g.beginPath(); g.moveTo(cw + cw * i, r1 + 120); g.lineTo(cw + cw * i, r1 + rh - 10); g.stroke(); }
+    POV.figure(g, 'mum', Object.assign({ x: x - (o.holding === 'phone_far' ? 50 : 0), y: fy1, scale: s, shadow: SH }, o));
+    txt(name, x, r1 + rh - 56, 25, TEAL, 900); txt(note, x, r1 + rh - 24, 21, '#8A8A8A', 700);
+  });
+
+  // ---- row 2: that man, Dad (standing, and leaning in through a door), sister, aunt, cousin
+  const r2 = r1 + rh, fy2 = r2 + rh - 100, tags = [];
+  const cell = (i, n, role, id, isNew, fill) => { const x0 = i * cw, cx = x0 + cw * n / 2, lx = isNew ? cx - 46 : cx; box(x0, r2, cw * n, rh, fill); txt(role, lx, r2 + 56, 44, INK, 900); txt(id, cx, r2 + rh - 34, 24, TEAL); if (isNew) { g.font = `900 44px ${FONT}`; tags.push([lx, g.measureText(role).width]); } return cx; };
+  let x = cell(0, 1, 'THAT MAN', 'stranger · "very blessed"', false, '#FFFFFF');
+  POV.glitter(g, x, r2 + 120, { w: 280, h: 470, t: 0.7, n: 46, seed: 'thatMan', size: 1.3 });
+  POV.figure(g, 'stranger', { x, y: fy2, scale: s, shadow: SH, holding: 'phone_front', expr: 'happy' });
+  x = cell(1, 2, 'DAD', "dad · standing, and pose 'lean_in' round a door", true, '#FBF4E8');
+  POV.figure(g, 'dad', { x: x - 150, y: fy2, scale: s, shadow: SH, pose: 'explain', expr: 'neutral', mouth: 0.45 });
+  { // leaning in through a door: a wall, the frame's edge, the doorway lit beyond
+    const dx0 = x + 20, dx1 = x + 300, fx = x + 70, dt = r2 + 96, db = fy2 + 10;
+    g.save(); g.beginPath(); g.rect(dx0, dt, dx1 - dx0, db - dt); g.clip();
+    g.fillStyle = '#F7E3C4'; g.fillRect(dx0, dt, dx1 - dx0, db - dt);
+    const m = POV.figure(g, 'dad', { x: 0, y: 0, scale: s, pose: 'lean_in', alpha: 0 });
+    POV.figure(g, 'dad', { x: fx - m.frameEdge[0], y: fy2 + 70, scale: s, pose: 'lean_in', mouth: 0.5, frameX: fx });
+    g.fillStyle = '#C19280'; g.fillRect(dx0, dt, fx - dx0, db - dt);
+    g.fillStyle = '#AE7156'; g.fillRect(fx - 26, dt, 26, db - dt); g.strokeStyle = INK; g.lineWidth = 3.4; g.strokeRect(fx - 26, dt - 4, 26, db - dt + 8);
+    g.restore(); g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(dx0, dt, dx1 - dx0, db - dt);
+  }
+  x = cell(3, 1, 'SISTER', 'sis · in her twenties', true, '#FFFFFF');
+  POV.figure(g, 'sis', { x, y: fy2, scale: s, shadow: SH, holding: 'phone_front', expr: 'smug' });
+  x = cell(4, 1, 'AUNT', 'aunt · on the phone', true, '#FBF4E8');
+  POV.figure(g, 'aunt', { x, y: fy2, scale: s, shadow: SH, holding: 'phone_ear', expr: 'gossip', mouth: 0.5 });
+  x = cell(5, 1, 'COUSIN', 'cousin · the wedding', true, '#FFFFFF');
+  POV.figure(g, 'cousin', { x, y: fy2, scale: s, shadow: SH, pose: 'thumbs_up', expr: 'happy' });
+  tags.forEach(([tx, w]) => tag('NEW', tx + w / 2 + 52, r2 + 50));   // beside the role's name
+
+  // ---- row 3: chat avatars (head and shoulders in a circle, as the chat shows them)
+  const r3 = r2 + rh, ah = 340;
+  box(0, r3, W, ah, '#F4EFE6');
+  txt('AS CHAT AVATARS', 40, r3 + 50, 30, INK, 900, 'left');
+  const avs = [['MUM', 'mum', '#F6D7B0'], ['YOU', 'hero', '#CFE7EA'], ['DAD', 'dad', '#D6E0EE'], ['SISTER', 'sis', '#FBE7B2'], ['AUNT', 'aunt', '#F6D2E0'], ['COUSIN', 'cousin', '#DDE3C8'], ['UNKNOWN NUMBER', 'stranger', '#E4DDEE']];
+  avs.forEach(([name, who, bg], i) => {
+    const cx = 170 + i * 263, cy = r3 + 168, R = 98;
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = bg; g.fill(); g.clip();
+    const k = 0.62, ch = POV.CAST[who], hk = (ch && ch.h) || 1, yHead = cy + 10;
+    POV.figure(g, who, { x: cx, y: yHead + (800 - 100 - 4) * k * hk - 370 * k * hk + 370 * k * hk - 30, scale: k, expr: 'neutral' });
     g.restore();
-  };
-  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 100);
-  txt('I TOLD ONE PERSON  ·  CAMEO CASTING FROM THE SERIES\' FACES', 40, 62, 34, INK, 900, 'left');
-  txt('proposal: drawn with the kits as they are; NEW = to be drawn', W - 40, 62, 22, '#6B6B6B', 700, 'right');
-  const s = 0.5;
-  let p = cell(0, '1', 'YOU', 'hero · the secret in his hands');
-  POV.figure(g, 'hero', { x: p.x, y: p.y, scale: s, shadow: SH, expr: 'worried', holding: 'box' });
-  p = cell(1, '2', 'THE BEST FRIEND', 'friend · "I am a vault"');
-  POV.figure(g, 'friend', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'hand_chest', fling: 0, expr: 'proud' });
-  p = cell(2, '3', "FRIEND'S SPOUSE", 'fb_auntie2 · whispers in bed');
-  POV.figure(g, 'fb_auntie2', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'hand_mouth', expr: 'smug' });
-  p = cell(3, '4', "SPOUSE'S SISTER", 'fb_cousin2 · phone to ear');
-  POV.figure(g, 'fb_cousin2', { x: p.x, y: p.y, scale: s, shadow: SH, holding: 'phone_ear', expr: 'surprised', mouth: 0.5 });
-  p = cell(4, '5', "PASTOR'S WIFE", 'fb_auntie · leads the prayer');
-  POV.figure(g, 'fb_auntie', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'praise', expr: 'serene' });
-  p = cell(5, '6', 'PRAYER GROUP', 'fb_auntie3 · fb_uncle2 · coworker');
-  POV.figure(g, 'fb_uncle2', { x: p.x - 70, y: p.y, scale: 0.36, shadow: SH, pose: 'pray', expr: 'serene' });
-  POV.figure(g, 'coworker', { x: p.x + 70, y: p.y, scale: 0.36, shadow: SH, pose: 'pray', expr: 'serene' });
-  POV.figure(g, 'fb_auntie3', { x: p.x, y: p.y + 10, scale: 0.38, shadow: SH, pose: 'pray', expr: 'serene' });
-  p = cell(6, '7', 'YOUR MOTHER', 'fb_mum · "My dear, I heard..."');
-  POV.figure(g, 'fb_mum', { x: p.x, y: p.y, scale: s, shadow: SH, holding: 'phone_ear', expr: 'sweet', mouth: 0.4 });
-  p = cell(7, '8', 'YOUR UNCLE', 'fb_uncle1 · "how\'s the business?"');
-  POV.figure(g, 'fb_uncle1', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'point', expr: 'happy', mouth: 0.5 });
-  p = cell(8, '9', 'FIRST CUSTOMER', 'stranger · six months later');
-  POV.figure(g, 'stranger', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'wave', expr: 'happy' });
-  p = cell(9, '10', 'THE SECRET', 'a parcel with a face', 'NEW: the parcel');
-  parcel(p.x, p.y - 120, 1.4);
-  p = cell(10, '11', 'TRACKING UPDATE', 'a delivery card, each stop', 'NEW: the tracking card');
-  { const x = p.x - 130, y = p.y - 330; g.fillStyle = '#FFFFFF'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.roundRect(x, y, 260, 300, 16); g.fill(); g.stroke();
-    g.fillStyle = '#3A8594'; g.beginPath(); g.roundRect(x, y, 260, 56, [16, 16, 0, 0]); g.fill(); txt('TRACKING', x + 130, y + 38, 26, '#fff', 900);
-    const stops = ['ACCEPTED', 'BEDROOM', 'SISTER', 'CHURCH', 'MUM']; stops.forEach((st, i) => { const yy = y + 90 + i * 44; g.fillStyle = i < 4 ? '#3A8594' : '#C0504D'; g.beginPath(); g.arc(x + 32, yy - 8, 10, 0, 7); g.fill(); txt(st, x + 56, yy, 22, INK, 800, 'left'); }); }
-  p = cell(11, '12', 'A BIRD', '"Nobody. A bird."', 'NEW: the bird');
-  { const x = p.x, y = p.y - 160; g.fillStyle = '#7FB3D5'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 70, 52, 0, 0, 7); g.fill(); g.stroke();
-    g.beginPath(); g.arc(x + 55, y - 40, 34, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#F2B134'; g.beginPath(); g.moveTo(x + 86, y - 44); g.lineTo(x + 112, y - 36); g.lineTo(x + 86, y - 28); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = INK; g.beginPath(); g.arc(x + 64, y - 46, 5, 0, 7); g.fill(); }
+    g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+    txt(name, cx, r3 + 312, 26, INK, 900);
+  });
+
+  // ---- row 4: props
+  const r4 = r3 + ah + 64, ph = H - r4, pw = W / 5;
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, r4 - 64, W, 64); txt('PROPS', 40, r4 - 18, 30, INK, 900, 'left'); tag('NEW', 190, r4 - 20);
+  const props = [['THE MORNING ROSE', 'glitter falling', (cx, cy) => POV.rose(g, cx, cy - 40, 0.82, { t: 0.6, glitter: 70, area: { w: 460, h: 520 } })],
+    ['THE WAVING CAT', 'tomorrow, 6 a.m.', (cx, cy) => POV.wavingCat(g, cx, cy + 130, 1.0, { t: 0.15, shadow: true })],
+    ['THE LEMON', 'cures everything', (cx, cy) => POV.lemon(g, cx, cy + 30, 1.0, { halo: true, t: 0.4 })],
+    ['THE TOMATO', 'she saw today', (cx, cy) => POV.tomato(g, cx, cy + 20, 1.1, { sparkle: true, t: 0.2 })],
+    ['THE KETTLE', 'in the voice note', (cx, cy) => POV.kettle(g, cx - 50, cy + 120, 0.82, { steam: 1, whistle: 1, t: 0.5 })]];
+  props.forEach(([name, note, draw], i) => {
+    const x0 = i * pw; box(x0, r4, pw, ph, i % 2 ? '#FBF4E8' : '#FFFFFF');
+    g.save(); g.beginPath(); g.rect(x0, r4 + 66, pw, ph - 112); g.clip(); draw(x0 + pw / 2, r4 + ph / 2 - 10); g.restore();
+    txt(name, x0 + pw / 2, r4 + 48, 30, INK, 900); txt(note, x0 + pw / 2, r4 + ph - 24, 22, '#8A8A8A', 700);
+  });
   window.FRAME_READY = true;
 });
 </script>

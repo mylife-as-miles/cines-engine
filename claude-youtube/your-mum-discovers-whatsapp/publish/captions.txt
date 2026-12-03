@@ -8,7 +8,7 @@
 #
 # Style: one voice speaks everything, so there are no speaker names. The lines the narrator voices for a
 # character are in quotation marks: Mum's messages and words (the rose's greeting, the forwards, "Call me",
-# "Have you eaten?", the voice note, "Okay", and what each message means in her own words), and "your" lines
+# "Have you eaten?", the voice note, "OK", and what each message means in her own words), and "your" lines
 # and thoughts ("Everything?", "Mum, I am not scared of bad luck", the four panicked questions). Typographic
 # quotes and apostrophes are applied on output. British spelling, as the title "Your Mum": Mum, neighbour,
 # maths. Numbers one to ten in words ("Message three", "ten people", "nine-minute"); "40 seconds" and "1998"
@@ -17,7 +17,8 @@
 #
 # Corrected (see SPOKEN and FIXES in the tool): "no hi" (small.en writes "no high"); "Message three" and the
 # step "Three." (written "3."); "nine-minute" (written "9 -minute" and "9 minute"); "ten people" (written "10"
-# twice and "ten" once); "neighbour's". The "Okay, bye, bye, bye, bye, bye" run is five byes, as spoken.
+# twice and "ten" once); "neighbour's"; "OK", the two letters Mum types after four minutes
+# (spoken "okay"). The "Okay, bye, bye, bye, bye, bye" run is five byes, as spoken.
 
 Your mum has just discovered WhatsApp.
 Your phone will never be the same again.
@@ -37,7 +38,7 @@ and she sent it to a number / she is not sure about.
 That man is now very blessed.
 And tomorrow it comes again, / with a waving cat.
 Message two, a forwarded health tip.
-"Drinking warm lemon water cures everything.
+"Drinking warm lemon water / cures everything.
 Share with everyone you love."
 "Everything?"
 "Everything."
@@ -84,7 +85,7 @@ It says typing for four minutes.
 You wait. You sit up.
 Whatever it is, / it is going to be big.
 And finally, it arrives.
-One word. "Okay."
+One word. "OK."
 Four minutes. / For two letters.
 "Mum, what did you type and delete?"
 But now, let me translate.
