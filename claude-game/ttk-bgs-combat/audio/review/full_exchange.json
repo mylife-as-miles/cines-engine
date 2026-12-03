@@ -1,0 +1,17 @@
+{
+ "t_tome": 6.809,
+ "voice": [
+  [
+   6.809,
+   8.209
+  ],
+  [
+   10.222,
+   10.916
+  ]
+ ],
+ "music_bus_db": -9,
+ "duck_db": -9,
+ "peak_dbfs_before_trim": -4.598495968148375,
+ "note": "proxy: effects pre-mastered; stage theme then the Tome cue; ducked under voice"
+}

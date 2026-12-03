@@ -69,13 +69,27 @@ theme fell back to staccato) and `score_compose.py` now refuses any instrument o
   finishes after the FIGHT hit its tail rings into the round; a skip cuts it.
 - `storm/score.mjs` (`createScore(window)`, one `update(ctx)` a frame from the viewer) starts the stage theme on the
   intro's beat (or the FIGHT button then the theme after a skip), stops it for an ultimate and plays the ultimate's
-  cue from the scene's frame (kept on the scene's clock until just before the impact, never moved after it), fades a
+  cue from the scene's frame (put back on the scene's clock after a stall of 8 frames or more, at most twice, never within 12 frames of the impact), fades a
   whiffed ultimate, brings the theme back at the start of its next section on the ultimate's grid, cuts it on the
   knockout (an ultimate's impact is left to ring), plays victory (from the act's frame) or defeat, fades out on pause
   and resumes on the bar. All from the round gate, the sparring phase, the cinema scene and the victory act; no wall
   clock.
 - `storm/score-manifest.mjs` is generated: files, lengths, the loop's sample count (the decoded buffer is trimmed to
   it, so the loop point is sample-exact), the MP3 twin's encoder delay, each cue's clock.
+
+## Checked in Chromium (the runtime, not the renders)
+
+`tools/score/score_browser.cjs OUT` (headless Chromium, no renderer, through the game's viewer server) decodes every
+installed file with the browser's own decoders and drives `createScore()` and `createIntroSound()` through a round on
+the real mixer, recording the music bus. Run of 3 Dec, 11:05 UTC (a 44.1 kHz context): every FLAC, the Opus and the MP3
+decode (the loop comes back 2,634,239 samples for 2,634,240: the last one is held); intro from its first frame; a skip
+at 3.2 s cuts it and the FIGHT button starts 30 ms later; bar 1 of the theme lands two beats after the button; the
+Final Examination's cue replaces the theme, a 0.25 s stall of the picture at frame 60 puts it back on the picture once;
+the theme returns at bar 9 on the cue's grid (moved by the stall's 0.25 s); the knockout leaves digital silence; the
+victory plays. Every segment of the recording matches its review render (correlation 0.99 to 1.00 on windows with one
+cue in them) at the scheduled time, within the recorder's own 17 ms latency (the recorder drops silent stretches, so the
+victory, after the knockout's silence, was placed from the recording's timestamps: within 7 ms). The full viewer (picture and score together) was not run
+in this round.
 
 ## Re-scoring after a re-timed intro or ultimate
 

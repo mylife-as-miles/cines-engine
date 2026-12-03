@@ -84,7 +84,7 @@ Everything shares D so that any cue can hand back to the stage theme without a c
 | `the-final-examination` | to frame 162 + a tail | frame 0 | an exam bell, a ticking clock that speeds up, G minor tutti on 132, the lecture tag |
 | `the-theory-of-everything` | to frame 192 + a tail | frame 0 | Lydian arpeggios, the equation in spiccato, a breath at 148, D major tutti on 154 |
 | `victory` | about 6 s | the round's end when BGS wins (the victory act's frame 0) | a pickup, a hit on his landing (frame 28), the motif in brass, D major held |
-| `defeat` | about 6 s | the round's end when the rival wins (or a draw) | the rival's motif, then BGS's, slow, stopping on E, a low D minor |
+| `defeat` | about 8.6 s | the round's end when the rival wins (or a draw) | the rival's motif, quiet, in the low strings; BGS's on a tired solo horn over a lament bass (D C Bb A), stopping on E; a low D minor, soft throughout |
 
 ## The orchestra and the room
 
