@@ -79,7 +79,8 @@ def speak():
             with wave.open(dst, 'wb') as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(raw)
         print(cid, f'{sf.info(dst).duration:.1f} s, {len(text.split())} words')
-    parts, t, rows = [], 0.0, []
+    lead = float(arg('--lead', S.get('lead_s', 0)))        # silence before the first word (the cold open plays there)
+    parts, t, rows = [np.zeros(int(lead * SR_OUT))], lead, []
     for cid, lines in C.items():
         p = os.path.join(ROOT, 'out/vo/chapters', cid + '.wav')
         if not os.path.exists(p):

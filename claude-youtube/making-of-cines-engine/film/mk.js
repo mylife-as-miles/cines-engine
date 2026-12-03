@@ -32,20 +32,44 @@
   };
   MK.img = {};
   MK.add = function (map) { Object.assign(MK.MEDIA, map); };   // a sequence registers its own media at load time
-  // Real video plays where a sequence calls MK.clip: the engine draws the screen's frame and records the insert; the
-  // video itself is laid in afterwards by tools/inserts.py (ffmpeg), so the picture stays deterministic and fast.
-  MK.CLIPS = {};          // name -> {src: path, in: seconds into the source}
-  MK.inserts = [];        // filled by tools/inserts.js: [{name, t0, t1, rect:[x,y,w,h], srcIn, audio}]
-  MK.clipAt = {};         // per frame: what was drawn where (read by tools/inserts.js)
+  // Real video (a clip from one of the films) plays inside a shot: declare it on the shot,
+  //   { at, name, clips: [{ name: 'dw_finger', rect: [x, y, w, h], srcIn: 83.0, audio: true, gain: -6, from: 0, to: null }], draw(c) {...} }
+  // and draw its frame in draw() with MK.clipFrame(c, c.shot.clips[0]) (bezel and a dark placeholder). The video itself is laid
+  // in after the render by tools/inserts.js + tools/inserts.py (ffmpeg), on top of everything, for the shot's span (from/to
+  // trim it, in seconds from the shot's start). So: no camera push and no transition on a shot that plays a clip, and keep
+  // other graphics clear of its rect. Sources are named in MK.addClips({name: {src: 'path from the production folder'}}).
+  MK.CLIPS = {};
   MK.addClips = function (map) { Object.assign(MK.CLIPS, map); };
-  MK.clip = function (c, name, x, y, w, h, o) {
-    o = o || {};   // a clip window: o.t0 (when the clip starts, global s), o.srcIn (s into the source), o.audio (play its sound), o.bezel
-    const b = o.bezel === 'none' ? 0 : 18;
-    const g = c.g;
-    if (b) { rr(g, x - b, y - b, w + 2 * b, h + 2 * b, 22); fillStroke(g, '#2E323A', 4.6); }
+  MK.clipFrame = function (c, clip, o) {
+    o = o || {}; const g = c.g, [x, y, w, h] = clip.rect, b = o.bezel === 'none' ? 0 : (o.bezel === 'frame' ? 14 : 20);
+    g.save(); if (c.screen) c.screen();
+    if (b) { rr(g, x - b, y - b, w + 2 * b, h + 2 * b, o.bezel === 'frame' ? 8 : 24); fillStroke(g, o.bezel === 'frame' ? '#F3E3C8' : '#2E323A', 4.6); }
     g.fillStyle = '#0D0F13'; g.fillRect(x, y, w, h);
     if (o.label) MK.chip(g, o.label, x + w / 2, y + h + b + 44, { color: o.labelColor || TEAL, px: o.labelPx || 34 });
-    MK.clipAt[name + '@' + (o.t0 || 0).toFixed(3)] = { name, t0: o.t0 || 0, srcIn: o.srcIn || 0, audio: !!o.audio, gain: o.gain == null ? 0 : o.gain, rect: [x, y, w, h], t: c.t };
+    g.restore();
+  };
+
+  // The recurring "Copy this" card that ends most chapters: an orange card with a star, the words COPY THIS and the one
+  // takeaway. Slides up from below at t0 and stays until t1 (global seconds); the same look and motion every time.
+  MK.copyCard = function (c, text, t0, t1, o) {
+    o = o || {}; const g = c.g, t = c.t; if (t < t0 || (t1 != null && t > t1)) return;
+    const k = FILM.clamp((t - t0) / 0.45, 0, 1), e = 1 - Math.pow(1 - k, 3), out = t1 != null ? FILM.clamp((t1 - t) / 0.3, 0, 1) : 1;
+    const w = o.w || 1180, x = (o.x == null ? 960 : o.x) - w / 2, y = (o.y == null ? 830 : o.y) + (1 - e) * 260;
+    g.save(); if (c.screen) c.screen(); g.globalAlpha *= Math.min(e * 1.6, 1) * out;
+    g.font = '800 46px ' + FONT; const lines = []; let cur = '';
+    for (const wd of text.split(' ')) { const tr = cur ? cur + ' ' + wd : wd; if (g.measureText(tr).width > w - 230) { lines.push(cur); cur = wd; } else cur = tr; }
+    if (cur) lines.push(cur);
+    const h = 92 + lines.length * 58;
+    rr(g, x + 10, y + 12, w, h, 26); g.fillStyle = 'rgba(28,28,28,0.22)'; g.fill();
+    rr(g, x, y, w, h, 26); fillStroke(g, '#FFF3E2', 4.6);
+    rr(g, x, y, 170, h, 26); g.save(); g.clip(); g.fillStyle = ORANGE; g.fillRect(x, y, 170, h); g.restore();
+    g.beginPath(); g.moveTo(x + 170, y); g.lineTo(x + 170, y + h); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke();
+    const cx = x + 85, cy = y + h / 2, R = 44, r = 19; g.beginPath();   // a five-point star
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; g.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a)); }
+    g.closePath(); fillStroke(g, '#FFE08A', 3.4);
+    g.font = '900 34px ' + FONT; g.fillStyle = ORANGE; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('COPY THIS', x + 206, y + 26);
+    g.font = '800 46px ' + FONT; g.fillStyle = INK; lines.forEach((ln, i) => g.fillText(ln, x + 206, y + 70 + i * 58));
+    g.restore();
   };
   MK.load = function (base) {
     base = base || '';

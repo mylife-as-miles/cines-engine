@@ -5,7 +5,9 @@
    Sequences register with FILM.seq({...}); see film/FILM.md for the contract. Never use Math.random or Date in a sequence. */
 (function (global) {
   'use strict';
-  const W = 1920, H = 1080, FPS = 24, TOTAL = 214.5;   // the 206.5 s narration and the 8 s end screen
+  // the narration (film/vo_env.js, 48 values a second) and an end screen of END_S after it; 214.5 s without the envelope
+  const END_S = 8, W = 1920, H = 1080, FPS = 24;
+  const TOTAL = global.FILM_VOENV ? Math.round((global.FILM_VOENV.data.length / global.FILM_VOENV.hz + END_S) * FPS) / FPS : 214.5;
   const FILM = global.FILM = { WIDTH: W, HEIGHT: H, FPS, TOTAL, total: TOTAL, seqs: [], lib: {}, shots: [], _cache: new Map(), _warned: {}, warnings: [] };
 
   // ---------------------------------------------------------------- maths
