@@ -1,0 +1,32 @@
+Zine Test fonts, loaded by kit/zine_type.js (ZTYPE) through the FontFace API.
+All are free: SIL Open Font License 1.1 (OFL) or Apache License 2.0.
+Source: the Google Fonts repository, https://github.com/google/fonts (main branch), downloaded 2026-12-03.
+Each OFL font sits next to its own licence (<file>.OFL.txt, which carries its copyright line);
+the Apache fonts share LICENSE-Apache-2.0.txt, with their copyright notices listed here.
+
+File                          Family (ZTYPE key)           Licence   Copyright / source dir
+SpecialElite-Regular.ttf      Special Elite (elite)        Apache    (c) 2010 Brian J. Bonislawsky DBA Astigmatic (AOETI); apache/specialelite
+PermanentMarker-Regular.ttf   Permanent Marker (marker)    Apache    (c) 2010 Font Diner, Inc.; apache/permanentmarker
+RockSalt-Regular.ttf          Rock Salt (scrawl)           Apache    (c) 2010 Font Diner, Inc DBA Sideshow; apache/rocksalt
+Ultra-Regular.ttf             Ultra (ultra)                Apache    (c) 2010 Brian J. Bonislawsky DBA Astigmatic (AOETI); apache/ultra
+CutiveMono-Regular.ttf        Cutive Mono (cutive)         OFL       ofl/cutivemono
+CourierPrime-Regular.ttf      Courier Prime (courier)      OFL       ofl/courierprime
+CoveredByYourGrace.ttf        Covered By Your Grace (pen)  OFL       ofl/coveredbyyourgrace
+AbrilFatface-Regular.ttf      Abril Fatface (abril)        OFL       ofl/abrilfatface
+AlfaSlabOne-Regular.ttf       Alfa Slab One (alfa)         OFL       ofl/alfaslabone
+Anton-Regular.ttf             Anton (anton)                OFL       ofl/anton
+ArchivoBlack-Regular.ttf      Archivo Black (archivo)      OFL       ofl/archivoblack
+BebasNeue-Regular.ttf         Bebas Neue (bebas)           OFL       ofl/bebasneue
+BowlbyOneSC-Regular.ttf       Bowlby One SC (bowlby)       OFL       ofl/bowlbyonesc
+Coustard-Black.ttf            Coustard Black (coustard)    OFL       ofl/coustard
+DMSerifDisplay-Regular.ttf    DM Serif Display (dmserif)   OFL       ofl/dmserifdisplay
+OldStandard-Bold.ttf          Old Standard TT Bold (oldstd) OFL      ofl/oldstandardtt
+Rye-Regular.ttf               Rye (rye)                    OFL       ofl/rye
+Shrikhand-Regular.ttf         Shrikhand (shrikhand)        OFL       ofl/shrikhand
+Staatliches-Regular.ttf       Staatliches (staat)          OFL       ofl/staatliches
+StardosStencil-Bold.ttf       Stardos Stencil Bold (stencil) OFL     ofl/stardosstencil
+RubikMonoOne-Regular.ttf      Rubik Mono One (rubik)       OFL       ofl/rubikmonoone
+
+ZTYPE also uses these installed system fonts by name (not copied here): Inter (OFL), DejaVu Serif/Sans
+(Bitstream Vera licence, free), FreeSerif/FreeSans/FreeMono (GPL with font exception), Caladea and
+Carlito (OFL), JetBrains Mono (OFL).

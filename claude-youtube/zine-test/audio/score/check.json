@@ -1,0 +1,1406 @@
+{
+ "T1": {
+  "measure": {
+   "duration": 75.912,
+   "peak_dbfs": 0.2,
+   "true_peak_dbtp": 0.2,
+   "rms_dbfs": -14.3,
+   "lufs": -11.5,
+   "short_term_max_lufs": -10.5,
+   "lra_lu": 3.1,
+   "clipped_samples": 19,
+   "dc": 0.00435,
+   "noise_floor_dbfs": -33.1,
+   "dynamic_range_db": 26.5,
+   "digital_silence_frac": 0.0047,
+   "side_to_mid_db": -13.1,
+   "correlation": 0.906,
+   "attack_at": 4.649,
+   "peak_at": 20.582,
+   "attack_ms": 103.0,
+   "decay_ms": 17748.0,
+   "centroid_hz": 579,
+   "rolloff95_hz": 3123,
+   "bands_db": {
+    "sub": -8.4,
+    "low": -2.2,
+    "lowmid": -9.9,
+    "mid": -9.4,
+    "presence": -16.0,
+    "air": -23.3,
+    "top": -59.8
+   },
+   "bandwidth_hz": 16254,
+   "flatness": 0.0001,
+   "brightness_hz": 2905,
+   "tonal_peak_ratio_db": 46.1
+  },
+  "describe": "75.91 s long recording, loudness range 3 LU. Music (AudioSet Music 0.89). Unvalidated hints - genre: funk music (z +4.1), rock music with electric guitars (z +3.1); mood (wrong for ~1 in 5 tracks in a test): aggressive music (z +2.9), playful and quirky music (z +2.1). Sounds most like: a rubber stretch (z +2.4), a snare hit (z +2.2), a match being struck (z +2.2) [weak reading]. Other readings: digging in soil (nature, z +1.9). AudioSet: Music 0.89, Drum 0.68, Bass drum 0.68. peak 0.2 dBFS, -11.5 LUFS, brightness 2.9 kHz, bandwidth 16.3 kHz, side/mid -13 dB. Windows that read differently: 0:00.00-0:10.00 a snare hit (z +3.4; AudioSet Drum 0.68); 0:30.00-0:40.00 digging in soil (z +2.8; AudioSet Drum kit 0.58); 0:40.00-0:50.00 a rubber stretch (z +2.4; AudioSet Music 0.88).",
+  "audioset": [
+   {
+    "label": "Music",
+    "p": 0.887
+   },
+   {
+    "label": "Drum",
+    "p": 0.684
+   },
+   {
+    "label": "Bass drum",
+    "p": 0.679
+   },
+   {
+    "label": "Drum kit",
+    "p": 0.675
+   },
+   {
+    "label": "Snare drum",
+    "p": 0.59
+   }
+  ],
+  "vocal_windows": [
+   0.0
+  ],
+  "windows": [
+   {
+    "t": 0.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.127,
+     "z": -0.73,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.028
+      ],
+      [
+       "a rock band with a singer singing",
+       0.758
+      ],
+      [
+       "a man speaking",
+       0.087
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Rain on surface",
+      0.114
+     ],
+     [
+      "Static",
+      0.08
+     ],
+     [
+      "Sound effect",
+      0.071
+     ],
+     [
+      "Rain",
+      0.05
+     ]
+    ]
+   },
+   {
+    "t": 2.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.966,
+     "z": 3.89,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.033
+      ],
+      [
+       "a rock band with a singer singing",
+       0.001
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.72
+     ],
+     [
+      "Rock music",
+      0.111
+     ],
+     [
+      "Drum",
+      0.108
+     ],
+     [
+      "Drum kit",
+      0.094
+     ],
+     [
+      "Bass drum",
+      0.082
+     ]
+    ]
+   },
+   {
+    "t": 5.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 4.59,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.004
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Drum kit",
+      0.493
+     ],
+     [
+      "Drum",
+      0.492
+     ],
+     [
+      "Music",
+      0.462
+     ],
+     [
+      "Snare drum",
+      0.378
+     ],
+     [
+      "Bass drum",
+      0.342
+     ]
+    ]
+   },
+   {
+    "t": 7.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 5.63,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.0
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Drum",
+      0.493
+     ],
+     [
+      "Bass drum",
+      0.492
+     ],
+     [
+      "Drum kit",
+      0.489
+     ],
+     [
+      "Music",
+      0.448
+     ],
+     [
+      "Drum roll",
+      0.373
+     ]
+    ]
+   },
+   {
+    "t": 10.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 5.43,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.809
+     ],
+     [
+      "Heavy metal",
+      0.076
+     ]
+    ]
+   },
+   {
+    "t": 12.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 6.12,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.835
+     ],
+     [
+      "Heavy metal",
+      0.094
+     ],
+     [
+      "Rock and roll",
+      0.064
+     ],
+     [
+      "Progressive rock",
+      0.055
+     ]
+    ]
+   },
+   {
+    "t": 15.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 5.76,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.834
+     ],
+     [
+      "Heavy metal",
+      0.107
+     ],
+     [
+      "Progressive rock",
+      0.063
+     ],
+     [
+      "Punk rock",
+      0.053
+     ]
+    ]
+   },
+   {
+    "t": 17.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 5.85,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.816
+     ],
+     [
+      "Heavy metal",
+      0.104
+     ],
+     [
+      "Rock and roll",
+      0.054
+     ],
+     [
+      "Progressive rock",
+      0.05
+     ]
+    ]
+   },
+   {
+    "t": 20.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.991,
+     "z": 5.32,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.008
+      ],
+      [
+       "a rock band with a singer singing",
+       0.002
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.789
+     ],
+     [
+      "Heavy metal",
+      0.076
+     ],
+     [
+      "Progressive rock",
+      0.056
+     ]
+    ]
+   },
+   {
+    "t": 22.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 5.22,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.003
+      ],
+      [
+       "a rock band with a singer singing",
+       0.002
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.781
+     ],
+     [
+      "Heavy metal",
+      0.076
+     ],
+     [
+      "Progressive rock",
+      0.07
+     ],
+     [
+      "Punk rock",
+      0.061
+     ],
+     [
+      "Rock and roll",
+      0.056
+     ]
+    ]
+   },
+   {
+    "t": 25.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.996,
+     "z": 5.21,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.002
+      ],
+      [
+       "a rock band with a singer singing",
+       0.002
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.73
+     ],
+     [
+      "Heavy metal",
+      0.06
+     ],
+     [
+      "Progressive rock",
+      0.053
+     ]
+    ]
+   },
+   {
+    "t": 27.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 5.81,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.753
+     ],
+     [
+      "Heavy metal",
+      0.066
+     ],
+     [
+      "Progressive rock",
+      0.054
+     ]
+    ]
+   },
+   {
+    "t": 30.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.985,
+     "z": 5.0,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.011
+      ],
+      [
+       "a rock band with a singer singing",
+       0.004
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.662
+     ],
+     [
+      "Drum",
+      0.272
+     ],
+     [
+      "Drum kit",
+      0.258
+     ],
+     [
+      "Bass drum",
+      0.207
+     ],
+     [
+      "Musical instrument",
+      0.132
+     ]
+    ]
+   },
+   {
+    "t": 32.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 5.48,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.002
+      ],
+      [
+       "a rock band with a singer singing",
+       0.003
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Drum kit",
+      0.431
+     ],
+     [
+      "Music",
+      0.397
+     ],
+     [
+      "Drum",
+      0.369
+     ],
+     [
+      "Bass drum",
+      0.294
+     ],
+     [
+      "Snare drum",
+      0.206
+     ]
+    ]
+   },
+   {
+    "t": 35.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 6.19,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.528
+     ],
+     [
+      "Drum kit",
+      0.387
+     ],
+     [
+      "Drum",
+      0.34
+     ],
+     [
+      "Bass drum",
+      0.28
+     ],
+     [
+      "Snare drum",
+      0.196
+     ]
+    ]
+   },
+   {
+    "t": 37.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 5.63,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.0
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.43
+     ],
+     [
+      "Drum kit",
+      0.382
+     ],
+     [
+      "Drum",
+      0.38
+     ],
+     [
+      "Bass drum",
+      0.366
+     ],
+     [
+      "Snare drum",
+      0.323
+     ]
+    ]
+   },
+   {
+    "t": 40.0,
+    "vocal_label": 0.076,
+    "vocal_top": [
+     [
+      "Speech",
+      0.076
+     ]
+    ],
+    "match": {
+     "p_instrumental": 0.959,
+     "z": 4.89,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.028
+      ],
+      [
+       "a rock band with a singer singing",
+       0.013
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.819
+     ],
+     [
+      "Heavy metal",
+      0.083
+     ],
+     [
+      "Speech",
+      0.076
+     ],
+     [
+      "Rock music",
+      0.071
+     ]
+    ]
+   },
+   {
+    "t": 42.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 6.04,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.002
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.823
+     ],
+     [
+      "Heavy metal",
+      0.11
+     ],
+     [
+      "Rock and roll",
+      0.063
+     ],
+     [
+      "Progressive rock",
+      0.057
+     ]
+    ]
+   },
+   {
+    "t": 45.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 5.95,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.785
+     ],
+     [
+      "Heavy metal",
+      0.072
+     ]
+    ]
+   },
+   {
+    "t": 47.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 5.73,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.0
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.808
+     ],
+     [
+      "Heavy metal",
+      0.094
+     ],
+     [
+      "Rock and roll",
+      0.057
+     ]
+    ]
+   },
+   {
+    "t": 50.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 5.32,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.0
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.784
+     ],
+     [
+      "Heavy metal",
+      0.204
+     ],
+     [
+      "Progressive rock",
+      0.084
+     ],
+     [
+      "Punk rock",
+      0.055
+     ],
+     [
+      "Rock and roll",
+      0.053
+     ]
+    ]
+   },
+   {
+    "t": 52.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 6.24,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.001
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.715
+     ],
+     [
+      "Heavy metal",
+      0.062
+     ],
+     [
+      "Progressive rock",
+      0.05
+     ]
+    ]
+   },
+   {
+    "t": 55.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.987,
+     "z": 5.62,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.011
+      ],
+      [
+       "a rock band with a singer singing",
+       0.002
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.755
+     ],
+     [
+      "Heavy metal",
+      0.069
+     ],
+     [
+      "Progressive rock",
+      0.06
+     ],
+     [
+      "Grunge",
+      0.054
+     ],
+     [
+      "Punk rock",
+      0.053
+     ]
+    ]
+   },
+   {
+    "t": 57.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.997,
+     "z": 5.55,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.002
+      ],
+      [
+       "a rock band with a singer singing",
+       0.001
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.779
+     ],
+     [
+      "Heavy metal",
+      0.076
+     ],
+     [
+      "Progressive rock",
+      0.053
+     ]
+    ]
+   },
+   {
+    "t": 60.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.982,
+     "z": 5.09,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.012
+      ],
+      [
+       "a rock band with a singer singing",
+       0.006
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.742
+     ],
+     [
+      "Heavy metal",
+      0.123
+     ],
+     [
+      "Punk rock",
+      0.074
+     ],
+     [
+      "Progressive rock",
+      0.067
+     ],
+     [
+      "Drum",
+      0.058
+     ]
+    ]
+   },
+   {
+    "t": 62.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 5.66,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.002
+      ],
+      [
+       "a rock band with a singer singing",
+       0.001
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.794
+     ],
+     [
+      "Heavy metal",
+      0.123
+     ],
+     [
+      "Progressive rock",
+      0.072
+     ],
+     [
+      "Punk rock",
+      0.055
+     ]
+    ]
+   },
+   {
+    "t": 65.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.993,
+     "z": 5.74,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.005
+      ],
+      [
+       "a rock band with a singer singing",
+       0.001
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.761
+     ],
+     [
+      "Drum",
+      0.078
+     ],
+     [
+      "Heavy metal",
+      0.078
+     ],
+     [
+      "Progressive rock",
+      0.069
+     ],
+     [
+      "Grunge",
+      0.063
+     ]
+    ]
+   },
+   {
+    "t": 67.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 5.88,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.002
+      ],
+      [
+       "a rock band with a singer singing",
+       0.001
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.648
+     ],
+     [
+      "Drum kit",
+      0.252
+     ],
+     [
+      "Drum",
+      0.247
+     ],
+     [
+      "Bass drum",
+      0.166
+     ],
+     [
+      "Musical instrument",
+      0.145
+     ]
+    ]
+   },
+   {
+    "t": 70.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 5.64,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.001
+      ],
+      [
+       "a rock band with a singer singing",
+       0.0
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.647
+     ],
+     [
+      "Drum kit",
+      0.277
+     ],
+     [
+      "Drum",
+      0.245
+     ],
+     [
+      "Bass drum",
+      0.18
+     ],
+     [
+      "Heavy metal",
+      0.147
+     ]
+    ]
+   },
+   {
+    "t": 72.5,
+    "vocal_label": 0.051,
+    "vocal_top": [
+     [
+      "Speech",
+      0.051
+     ]
+    ],
+    "match": {
+     "p_instrumental": 0.99,
+     "z": 3.08,
+     "alts": [
+      [
+       "punk rock with a man shouting vocals",
+       0.009
+      ],
+      [
+       "a rock band with a singer singing",
+       0.001
+      ],
+      [
+       "a man speaking",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.689
+     ],
+     [
+      "Sound effect",
+      0.084
+     ],
+     [
+      "Musical instrument",
+      0.061
+     ],
+     [
+      "Speech",
+      0.051
+     ]
+    ]
+   }
+  ],
+  "find_10s": {
+   "summary": "Best moments for 'fast loud hardcore punk rock, frantic drums and a distorted guitar riff' in T1.mp3 (read as either a one-shot or a continuous sound; searched all 75.9 s: 15 windows of ~10.0 s + 48 onset-based candidates (two stages: events inside the 6 best windows)): 0:45.61-0:46.37 (0.75 s event, z +6.7 strong, tail cut); 0:15.60-0:16.40 (0.80 s event, z +6.2 strong, head cut, tail cut); 0:53.17-0:53.83 (0.66 s event, z +6.0 strong, head cut, tail cut); 0:43.98-0:44.31 (0.34 s stroke, z +5.8 strong, head cut, tail cut); 0:24.17-0:24.86 (0.69 s event, z +5.8 strong, head cut, tail cut). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are plain stretches: crossfade them; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-zine/claude-youtube/zine-test/audio/score/T1.mp3",
+   "query": "fast loud hardcore punk rock, frantic drums and a distorted guitar riff",
+   "query_kind": "either",
+   "query_kind_score": -0.202,
+   "duration": 75.912,
+   "n_candidates": 63,
+   "n_windows": 15,
+   "n_events": 48,
+   "segments": [
+    {
+     "start": 45.614,
+     "end": 46.368,
+     "duration": 0.754,
+     "score": 6.27,
+     "z": 6.77,
+     "cosine": 0.449,
+     "verdict": "strong",
+     "kind": "event",
+     "peak_dbfs": -0.1,
+     "head_db": -15.2,
+     "tail_db": -4.1,
+     "cut": "tail cut"
+    },
+    {
+     "start": 15.602,
+     "end": 16.403,
+     "duration": 0.801,
+     "score": 5.72,
+     "z": 6.22,
+     "cosine": 0.415,
+     "verdict": "strong",
+     "kind": "event",
+     "peak_dbfs": 0.1,
+     "head_db": -12.5,
+     "tail_db": -5.3,
+     "cut": "head cut, tail cut"
+    },
+    {
+     "start": 53.172,
+     "end": 53.833,
+     "duration": 0.661,
+     "score": 5.55,
+     "z": 6.05,
+     "cosine": 0.414,
+     "verdict": "strong",
+     "kind": "event",
+     "peak_dbfs": -0.3,
+     "head_db": -9.3,
+     "tail_db": -8.7,
+     "cut": "head cut, tail cut"
+    },
+    {
+     "start": 43.977,
+     "end": 44.313,
+     "duration": 0.336,
+     "score": 5.37,
+     "z": 5.87,
+     "cosine": 0.407,
+     "verdict": "strong",
+     "kind": "stroke",
+     "peak_dbfs": -0.0,
+     "head_db": -2.0,
+     "tail_db": -3.7,
+     "cut": "head cut, tail cut"
+    },
+    {
+     "start": 24.17,
+     "end": 24.855,
+     "duration": 0.685,
+     "score": 5.36,
+     "z": 5.86,
+     "cosine": 0.372,
+     "verdict": "strong",
+     "kind": "event",
+     "peak_dbfs": -0.1,
+     "head_db": -14.4,
+     "tail_db": -5.4,
+     "cut": "head cut, tail cut"
+    }
+   ]
+  }
+ }
+}
