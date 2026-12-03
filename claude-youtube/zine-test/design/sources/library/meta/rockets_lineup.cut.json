@@ -1,8 +1,8 @@
 {
  "id": "rockets_lineup",
  "kind": "cutout",
- "w": 1178,
- "h": 1298,
+ "w": 897,
+ "h": 1400,
  "method": "grabcut",
  "note": ""
 }

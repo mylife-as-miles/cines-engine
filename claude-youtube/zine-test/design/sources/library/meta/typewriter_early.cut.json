@@ -1,8 +1,8 @@
 {
  "id": "typewriter_early",
- "kind": "cutout",
- "w": 853,
- "h": 725,
- "method": "grabcut",
- "note": ""
+ "kind": "frame",
+ "w": 1120,
+ "h": 1000,
+ "method": "rectangle crop for a rounded-corner frame",
+ "note": "strings and open frame show the wall through them"
 }
