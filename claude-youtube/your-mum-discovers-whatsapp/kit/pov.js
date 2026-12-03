@@ -121,7 +121,9 @@
      one_finger_type (the phone low in the far hand, the near index finger pecking at it; phase 0..1, on the glass at 0.5), phone_heart (the
        phone pressed to the chest under both hands; default expr 'serene'), lemon_water (a glass of water with a lemon slice at the chest;
        opts.sip 0..1 raises it to the lips), notebook (a little notebook of hand-written phone steps and a pen; opts.steps: up to 6 lines).
-   poses: one_finger_type (default expr 'concentrate'), lean_in (head and shoulders round a door frame: tipped toward the facing side, the far
+   poses: slump_chair (slid down an office chair, reclined, head back, arms hanging, legs out; seated like 'sit'; any cast id),
+     sit_sofa + opts.lean 0..1 (leaning in: elbows to the knees, head forward, the phone in both hands between the knees; leanPhone: false),
+     one_finger_type (default expr 'concentrate'), lean_in (head and shoulders round a door frame: tipped toward the facing side, the far
      hand on the frame above the head, the near hand palm up asking; any cast id; anchors.frameEdge = where the frame's edge goes).
    opts: glassesDown (true or 0..1.6: round glasses pushed down the nose, the eyes over them; phone_far sets it, false turns it off),
      frameX (a world x: only the part of the figure on its facing side shows, e.g. Dad behind a door frame: pass anchors.frameEdge[0]),
@@ -3520,7 +3522,29 @@
       legL: { a: -0.3, k: 0.02 }, legR: { a: -0.04, k: 0.12 },
       armL: { ik: [88, -452], bend: -1, ul: 1, fl: 1.06, hand: 'hold', flip: 1, hrot: 0.3 }, armR: { ik: [206, -186], bend: 1, ul: 0.95, fl: 0.95, hand: 'open', flip: 1, hrot: -1.2 },   // the far hand on the frame above his head
       frameEdge: [56, -300] }),
+    // slumped in an office chair: slid down to the front of the seat, the back reclined, the head tipped back, the arms hanging over the sides,
+    // the legs out. Seated like 'sit' (seat, seatAt: where the hips meet the front of the seat); any cast id; default expr 'tired_closed'
+    slump_chair: o => {
+      const seat = o.seat == null ? 200 : o.seat, py = -(seat + 12), floorY = -54 - py, kx = 118, ky = 44, reach = Math.max(40, Math.sqrt(Math.max(0, 150 * 150 - (floorY - ky) * (floorY - ky))));
+      return { stance: 'side', ground: false, pelvis: { y: py }, seatH: seat, sit: 'side', lean: -0.52, expr: 'tired_closed', head: { tilt: -0.24, nod: -0.2, turn: 0.2 },
+        legL: { pts: [[-8, 4], [kx, ky], [kx + reach, floorY]], foot: 0.32 }, legR: { pts: [[12, -4], [kx + 16, ky - 10], [kx + 16 + reach, floorY - 6]], z: 'back', foot: 0.32 },
+        armL: { a: 0.08, e: 0.04, hand: 'relax', hs: 1.1, z: 'back' }, armR: { a: 0.14, e: 0.06, hand: 'relax', hs: 1.1 } };
+    },
   });
+  // sit_sofa with opts.lean 0..1 (true = 1): leaning in, elbows toward the knees, the head pushed forward, the phone in both hands between the
+  // knees (opts.leanPhone: false for empty hands). lean 0 or unset draws exactly the old sit_sofa.
+  const sitSofa0 = POSES.sit_sofa;
+  POSES.sit_sofa = o => {
+    const p = sitSofa0(o), k = o.lean === true ? 1 : clamp(+o.lean || 0, 0, 1);
+    if (!k) return p;
+    const e = k * k * (3 - 2 * k), th = o.thigh || 150;
+    p.lean = lerp(p.lean, 0.58, e); p.shoulders = 6 * e; p.torso3q = (p.torso3q || 0) * (1 - 0.4 * e);
+    p.head = Object.assign({}, p.head, { tilt: -0.16 * e, nod: 0.5 * e, turn: lerp(p.head.turn || 0, 0.3, e) });
+    p.armR = { ik: lerp2([th + 6, -40], [th + 26, 4], e), bend: -1, ul: lerp(0.9, 1, e), fl: lerp(1, 0.82, e), hand: e > 0.4 ? 'hold' : 'flat', flip: -1, hrot: lerp(0.5, 0.2, e) };
+    p.armL = { ik: lerp2([96, -12], [th + 20, 0], e), bend: 1, ul: lerp(0.95, 1, e), fl: lerp(1, 0.84, e), hand: e > 0.4 ? 'hold' : 'flat', flip: -1, hrot: lerp(0.75, 0.3, e), z: 'back' };
+    if (o.leanPhone !== false) p.prop = { k: 'phone', hand: 'R', along: 28, off: [4, -10], a: -0.35, s: 1.1, screen: 1 };
+    return p;
+  };
 
   // ================================================================ export
   const POV = global.POV || {};
@@ -3540,7 +3564,7 @@
       'babyLook', 'babyMouth', 'babyFists', 'fists', 'rot', 'headRot',
       'sweat', 'sweatPhase', 'arms', 'silhouette', 'silhouetteMix', 'alpha', 'dip', 'phoneGlow', 'fling', 'hands', 'side', 'pile', 'zip',
       'variant', 'number', 'boardText', 'boardScale', 'heavy', 'parcel', 'parcelExpr', 'oneFinger', 'contents',
-      'glassesDown', 'frameX', 'phoneScreen', 'sip', 'steps'],
+      'glassesDown', 'frameX', 'phoneScreen', 'sip', 'steps', 'lean', 'leanPhone'],
     variants: { heroine: Object.keys(CAST.heroine.variants) },
     parcelExpr: Object.keys(PARCEL_EXPR), parcelBits: PARCEL_BITS.map(b => b[0]),
     parcelOpts: ['expr', 'look', 'blink', 'mouth', 'facing', 'legs', 'phase', 'suitcase', 'badge', 'badgeSize', 'grow', 'bits', 'shopText', 'label', 'wave', 'thumb', 'open', 'squash', 'rot', 'shadow', 'tint', 'lw', 'anchor', 'face'],

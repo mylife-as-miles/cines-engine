@@ -1,14 +1,14 @@
 <!doctype html><meta charset="utf-8"><title>Mum and family · test sheet</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* YOUR MUM DISCOVERS WHATSAPP · TEST SHEET (reference, labels allowed). 1920 x 8820.
-   Every addition to kit/pov.js for this video: Mum's new holdings and pose, close-ups of everything near her face (the phone at the ear
+/* YOUR MUM DISCOVERS WHATSAPP · TEST SHEET (reference, labels allowed). 1920 x 9880.
+   Every addition to kit/pov.js for this video: Mum's new holdings and pose, the seated lean-in and the chair slump, close-ups of everything near her face (the phone at the ear
    and the call pose clear of her eye and glasses), the new expressions, Mum in every pose and expression the kit has, the new family
    (dad, sis, aunt, cousin) front, back, walking, seated and as chat avatars, Dad's 'lean_in' round a door frame, and the props.
    Red dots: anchors.phone; red lines: anchors.frameEdge.
-   Rendered with: node tools/shoot.js src/SHEET_mum.html frames/SHEET_mum.png 1920 8820 900 */
+   Rendered with: node tools/shoot.js src/SHEET_mum.html frames/SHEET_mum.png 1920 9880 900 */
 window.addEventListener('load', async () => {
-  const W = 1920, H = 8820;
+  const W = 1920, H = 9880;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* fallback fonts */ }
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
@@ -132,6 +132,18 @@ window.addEventListener('load', async () => {
     g.save(); g.beginPath(); g.rect(1230, y2 - 20, 300, 230); g.clip(); g.fillStyle = '#F6E0C0'; g.fillRect(1230, y2 - 20, 300, 230); POV.glitter(g, 1380, y2 - 20, { w: 300, h: 230, t: 0.8, n: 40, size: 1.4 }); g.restore(); lab('glitter (falls with t)', 1380, y2 + 230);
     POV.phone(g, 1700, y2 + 100, { s: 2.2, screenDraw: welcome }); lab('phone · screenDraw', 1700, y2 + 230); }
   y += 1200;
+
+  // ---- 10. seated: leaning in on the sofa, slumped in an office chair (Engine requests)
+  band(y, 1060, "10  SEATED: sit_sofa + opts.lean 0..1 · pose:'slump_chair'", '#FBF4E8', 'red dots: anchors.seat (seatAt)');
+  { const fy = y + 500, sofa = x => { g.fillStyle = '#B57456'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.roundRect(x - 60, fy - 112, 170, 82, 8); g.fill(); g.stroke(); g.beginPath(); g.roundRect(x - 74, fy - 214, 26, 110, 10); g.fill(); g.stroke(); };
+    [[0, 'hero'], [0.25, 'hero'], [0.5, 'hero'], [0.75, 'hero'], [1, 'hero'], [1, 'mum'], [1, 'sis'], [1, 'dad']].forEach(([l, w], i) => { const x = 140 + i * 228; sofa(x);
+      const a = POV.figure(g, w, { pose: 'sit_sofa', seatAt: [x, fy - 112], y: fy, scale: 0.5, lean: l, expr: l > 0.5 ? 'surprised' : 'deadpan', shadow: SH }); dot(a.seat); dot(a.phone);
+      txt(w + ' · lean ' + l, x + 10, fy + 40, 19, TEAL, 900); });
+    const fy2 = y + 1000, chair = x => { g.fillStyle = '#DE875B'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.roundRect(x - 96, fy2 - 112, 120, 16, 5); g.fill(); g.stroke();
+      g.beginPath(); g.roundRect(x - 112, fy2 - 250, 22, 140, 8); g.fill(); g.stroke(); g.fillStyle = '#9AA0A6'; g.fillRect(x - 40, fy2 - 96, 8, 70); g.strokeRect(x - 40, fy2 - 96, 8, 70); g.beginPath(); g.roundRect(x - 90, fy2 - 30, 108, 10, 5); g.fill(); g.stroke(); };
+    ['hero', 'mum', 'dad', 'sis', 'aunt', 'cousin', 'stranger'].forEach((w, i) => { const x = 196 + i * 260; chair(x);
+      const a = POV.figure(g, w, { pose: 'slump_chair', seatAt: [x - 20, fy2 - 112], y: fy2, scale: 0.5, shadow: SH }); dot(a.seat); txt(w, x + 30, fy2 + 40, 19, TEAL, 900); }); }
+  y += 1060;
 
   if (y > H) console.error('sheet overflow', y); window.SHEET_Y = y;
   window.FRAME_READY = true;

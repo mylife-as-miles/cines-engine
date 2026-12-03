@@ -101,11 +101,16 @@
                image {img: a SETS.mumPic kind ('rose' default) or draw(g, x, y, w, h), aspect (h/w, 1), text (a caption)}; voice {dur '9:00',
                progress 0..1 (the head moves; the label shows the elapsed time), playing}; forward {label ('Forwarded many times'), text, img |
                draw, aspect}; and on any: read (me), react 'heart' (+ reactK), star 0..1 (a gold star: kept), who (group sender). o.typing,
-               o.draft. Text 64 px, labels 46: a 9:00 note and a short line, or one picture, fill the screen.
+               o.draft, o.scroll (px, smooth: scrolled back through the history, clamped at the oldest message, a thumb shows; also in
+               'typing' and 'group'). Text 64 px, labels 46: a 9:00 note and a short line, or one picture, fill the screen.
+     'image'   a picture opened full screen: o.name/o.who/o.avatar and o.sub ('today, 6:00') at the top, o.img (a mumPic kind) or o.draw
+               filling the width (o.aspect h/w, 1; o.top/o.bottom), o.k 0..1 (opens from small), o.react 0..1 (the heart fills and pops).
      'typing'  the thread with 'typing' and bouncing dots under the name, a typing bubble (o.bubble false: none), o.timer ('3:12': a
                stopwatch pill under the header).
      'voiceNote' the big player: o.name/o.who, o.dur ('9:00'), o.progress 0..1 (waveform fills, play head), o.elapsed/o.total (text
-               overrides), o.speed ('2x' badge; o.speedK pops it), o.playing (pause icon; false: play).
+               overrides), o.speed ('2x' badge; o.speedK pops it), o.playing (pause icon; false: play), o.mark [a, b] 0..1 (a span ringed
+               by hand, drawn as o.markK runs 0..1) with o.markLabel (a red pill over it, e.g. 'bye × 5'); with a mark
+               the sender's picture sits at the left: pass o.mark for the whole shot (markK 0 hides the ring).
      'group'   o.name ('Family'), o.members [{name, who, color, avatar(g, x, y, r), k, lit}] in a row (default Mum, Dad, Sis, Auntie, Cousin,
                You; false: none; o.membersK pops them in; o.memberAvatar(g, x, y, r, member, i)), messages with sender names.
      'welcome' Mum's new phone: the app's own icon, 'Welcome!' (o.title), o.sub, a 'Get started' button (o.button, o.press 0..1), confetti
@@ -7025,13 +7030,17 @@
       h += img && !m.text ? (dotsW ? 40 : 0) : padY;
       return Object.assign(L, { w: Math.min(cap, Math.max(w, 120)), h });
     });
-    const rects = [];
+    const rects = [], stepOf = (L) => { const ek = easeOutCubic(L.k), sc = 0.3 + 0.7 * easeOutBack(L.k); return (L.h + (L.m.react ? 30 : 0)) * sc + 24 * ek; };
+    // o.scroll (px): scrolled back through the history (older messages come down into view), never past the oldest
+    let total = 26; for (const L of lay) if (L.k > 0) total += stepOf(L);
+    const maxScroll = Math.max(0, total - area.h + 56), scroll = clamp(o.scroll || 0, 0, maxScroll);
     g.save(); rectP(g, area.x, area.y, area.w, area.h); g.clip();
-    let y = area.y + area.h - 26; const lx = area.x + 24, rx = area.x + area.w - 24;
+    let y = area.y + area.h - 26 + scroll; const lx = area.x + 24, rx = area.x + area.w - 24;
     for (let i = lay.length - 1; i >= 0; i--) {
       const L = lay[i], m = L.m; if (L.k <= 0) { rects[L.idx] = null; continue; }
       const ek = easeOutCubic(L.k), e = easeOutBack(L.k), sc = 0.3 + 0.7 * e, me = L.me, bx = me ? rx - L.w : lx, by = y - L.h - (m.react ? 30 : 0);
       rects[L.idx] = { x: bx, y: by, w: L.w, h: L.h };
+      if (by > area.y + area.h + 40 || by + L.h + 60 < area.y) { y -= stepOf(L); continue; }   // scrolled out of view
       const fill = me ? CHAT.me : CHAT.them, lip = me ? CHAT.meSh : CHAT.themSh;
       g.save(); g.globalAlpha *= clamp(L.k * 3);
       const ox = me ? bx + L.w : bx, oy = by + L.h; g.translate(ox, oy); g.scale(sc, sc); g.translate(-ox, -oy);
@@ -7071,6 +7080,10 @@
       g.restore();
       y -= (L.h + (m.react ? 30 : 0)) * sc + 24 * ek;
     }
+    if (scroll > 0.5 && maxScroll > 0) {   // the scroll thumb
+      const th = Math.max(70, area.h * area.h / total), ty = area.y + (area.h - th) * (1 - scroll / maxScroll);
+      rrP(g, area.x + area.w - 16, ty, 9, th, 4.5); g.fillStyle = 'rgba(31,42,68,0.35)'; g.fill();
+    }
     g.restore();
     return rects;
   }
@@ -7097,7 +7110,7 @@
     }
     const inTop = chInput(g, o);
     const msgs = (o.messages || []).slice(); if (typing ? o.bubble !== false : o.typing) msgs.push({ from: 'them', kind: 'typing', k: o.typingK == null ? 1 : o.typingK });
-    return chBubbles(g, msgs, { x: sx, y: top + 2, w: sw, h: inTop - top - 2 }, { t: o.t });
+    return chBubbles(g, msgs, { x: sx, y: top + 2, w: sw, h: inTop - top - 2 }, { t: o.t, scroll: o.scroll });
   }
   // mode 'group'
   function chGroup(g, o) {
@@ -7123,7 +7136,7 @@
     }
     const inTop = chInput(g, o);
     const msgs = (o.messages || []).slice(); if (o.typing) msgs.push({ from: 'them', kind: 'typing', who: typeof o.typing === 'string' ? o.typing : null, k: o.typingK == null ? 1 : o.typingK });
-    return chBubbles(g, msgs, { x: sx, y: top + 2, w: sw, h: inTop - top - 2 }, { t: o.t, names: true });
+    return chBubbles(g, msgs, { x: sx, y: top + 2, w: sw, h: inTop - top - 2 }, { t: o.t, names: true, scroll: o.scroll });
   }
   // mode 'voiceNote': the big player
   function chVoiceNote(g, o) {
@@ -7133,12 +7146,25 @@
     const inTop = chInput(g, o), x0 = sx + 22, cw = sw - 44, y0 = top + 34, ch = inTop - top - 64;
     rrP(g, x0, y0 + 9, cw, ch, 40); paint(g, CHAT.themSh, 3.5); rrP(g, x0, y0, cw, ch, 40); paint(g, CHAT.them, 3.5);
     // the sender, a mic badge
-    chAvatar(g, 0, y0 + 96, 62, { fn: o.avatar, who: o.who, name, color: o.avatarColor });
-    ellP(g, 46, y0 + 140, 26, 26); paint(g, CHAT.accent, 3.5); micGlyph(g, 46, y0 + 142, 0.9, '#FFFFFF');
+    const avx = o.mark ? x0 + 96 : 0;   // with a mark the sender moves to the left, leaving the label room
+    chAvatar(g, avx, y0 + 96, 62, { fn: o.avatar, who: o.who, name, color: o.avatarColor });
+    ellP(g, avx + 46, y0 + 140, 26, 26); paint(g, CHAT.accent, 3.5); micGlyph(g, avx + 46, y0 + 142, 0.9, '#FFFFFF');
     // the waveform and the play head
     const tot = chSecs(o.dur == null ? '9:00' : o.dur), p = clamp(o.progress == null ? 0 : o.progress), wx0 = x0 + 34, wx1 = x0 + cw - 34, wy = y0 + 268, nb = Math.floor((wx1 - wx0) / 15), r = rng(77);
     for (let b = 0; b < nb; b++) { const hh = 16 + r() * 110 * (0.35 + 0.65 * Math.abs(Math.sin(b * 0.37))); rrP(g, wx0 + b * 15 + 2, wy - hh / 2, 9, hh, 4.5); g.fillStyle = (b + 0.5) / nb < p ? CHAT.accent : '#AAB4C3'; g.fill(); }
     const hx = wx0 + (wx1 - wx0) * p; line(g, hx, wy - 84, hx, wy + 84, 5, CHAT.navy); ellP(g, hx, wy - 84, 16, 16); paint(g, CHAT.accent, 3.5);
+    if (o.mark) {   // a span ringed by hand (o.mark [a, b] 0..1), drawn as o.markK runs, with o.markLabel in a pill over it
+      const a = clamp(Math.min(o.mark[0], o.mark[1])), b = clamp(Math.max(o.mark[0], o.mark[1])), mk = o.markK == null ? 1 : clamp(o.markK);
+      const mx0 = wx0 + (wx1 - wx0) * a - 14, mx1 = wx0 + (wx1 - wx0) * b + 14, mcx = (mx0 + mx1) / 2, rxm = (mx1 - mx0) / 2 + 8, rym = 100, pts = [];
+      for (let i = 0; i <= 64; i++) { const u = i / 64, an = -Math.PI * 0.55 + u * TAU * 1.06, c = Math.cos(an), s2 = Math.sin(an); pts.push(mcx + rxm * Math.sign(c) * Math.pow(Math.abs(c), 0.45) + Math.sin(u * 11) * 2.5, wy + rym * Math.sign(s2) * Math.pow(Math.abs(s2), 0.45) + Math.cos(u * 9) * 3); }
+      if (mk > 0) { partialLine(g, pts, mk); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8; g.strokeStyle = '#E5534B'; g.stroke(); }
+      const lk = clamp((mk - 0.55) / 0.45);
+      if (o.markLabel && lk > 0) {
+        const txt = String(o.markLabel), pw = ycMeasure(g, txt, 52, 1000) + 48, ph = 76, e = easeOutBack(lk);
+        const lx2 = clamp(mcx, x0 + 190 + pw / 2, x0 + cw - pw / 2 - 12);
+        g.save(); g.translate(lx2, wy - rym - 30); g.rotate(-0.04); g.scale(e, e); rrP(g, -pw / 2, -ph / 2 + 6, pw, ph, ph / 2); paint(g, '#B93A33', 3.5); rrP(g, -pw / 2, -ph / 2, pw, ph, ph / 2); paint(g, '#E5534B', 3.5); ycText(g, txt, 0, 3, 52, 1000, '#FFFFFF'); g.restore();
+      }
+    }
     // elapsed / total
     const el = o.elapsed != null ? String(o.elapsed) : chTime(Math.round(tot * p)), tt = o.total != null ? String(o.total) : (o.dur == null ? '9:00' : String(o.dur));
     g.textBaseline = 'middle'; g.font = font(1000, 68); g.textAlign = 'left'; g.fillStyle = CHAT.navy; g.fillText(el, wx0, y0 + 410);
@@ -7235,7 +7261,30 @@
     ellP(g, mx, my + 8, 86, 86); paint(g, CHAT.accentSh, 3.5); ellP(g, mx, my, 86, 86); paint(g, CHAT.accent, 3.5); micGlyph(g, mx, my + 4, 2.4, '#FFFFFF');
     return rects;
   }
-  const CH_MODES = { thread: chThread, typing: chThread, voiceNote: chVoiceNote, group: chGroup, welcome: chWelcome, deleting: chDeleting, record: chRecord };
+  // mode 'image': a picture opened full screen: the sender at the top, the picture filling the width, icons along the bottom
+  function chImage(g, o) {
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, R = sx + sw, t = o.t || 0, name = o.name == null ? 'Mum' : String(o.name), hy = sy + 136;
+    g.fillStyle = '#15171D'; g.fillRect(sx, sy, sw, sh);
+    statusBar(g, Object.assign({}, o, { mode: 'chat' }), true);
+    g.save(); g.strokeStyle = '#FFFFFF'; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(sx + 50, hy - 24); g.lineTo(sx + 30, hy); g.lineTo(sx + 50, hy + 24); g.stroke(); g.restore();
+    chAvatar(g, sx + 116, hy, 48, { fn: o.avatar, who: o.who, name, color: o.avatarColor });
+    const sub = o.sub == null ? '' : String(o.sub);
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.font = font(900, 60); g.fillText(ycWrap(g, name, sw - 200, 1)[0] || '', sx + 180, sub ? hy - 18 : hy + 2);
+    if (sub) { g.fillStyle = '#B9C3CF'; g.font = font(800, 44); g.fillText(ycWrap(g, sub, sw - 200, 1)[0] || '', sx + 180, hy + 34); }
+    // the picture: opens from small (o.k 0..1)
+    const top = sy + 216, bot = sy + sh - 150, ih = Math.min(bot - top - 20, sw * (o.aspect || 1)), iy = (top + bot) / 2 - ih / 2, k = o.k == null ? 1 : clamp(o.k), e = easeOutCubic(k), s = 0.55 + 0.45 * e;
+    g.save(); g.globalAlpha *= clamp(k * 2.5); g.translate(0, iy + ih / 2); g.scale(s, s); g.translate(0, -(iy + ih / 2));
+    g.save(); rectP(g, sx, iy, sw, ih); g.clip();
+    if (typeof o.draw === 'function') o.draw(g, sx, iy, sw, ih); else mumPic(g, o.img || 'rose', sx, iy, sw, ih, { t, top: o.top, bottom: o.bottom, glitter: o.glitter });
+    g.restore(); g.restore();
+    // along the bottom: a heart (filled and popping with o.react 0..1), forward, reply
+    const by = sy + sh - 82, rk = o.react == null ? 0 : (o.react === true ? 1 : clamp(o.react));
+    g.save(); g.translate(-170, by); if (rk > 0) { const pe = easeOutBack(rk); g.scale(pe, pe); heartIcon(g, 0, 0, 0.9, '#E5534B'); } else { g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(-54, -5, -35, -54, 0, -24); g.bezierCurveTo(35, -54, 54, -5, 0, 30); g.closePath(); g.lineWidth = 6; g.strokeStyle = '#FFFFFF'; g.stroke(); } g.restore();
+    fwdIcon(g, 0, by, 2.1, '#FFFFFF');
+    g.save(); g.translate(170, by); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#FFFFFF'; g.lineWidth = 6; g.beginPath(); g.moveTo(26, 24); g.quadraticCurveTo(24, -8, -16, -8); g.stroke(); g.beginPath(); g.moveTo(-4, -26); g.lineTo(-24, -8); g.lineTo(-4, 10); g.stroke(); g.restore();
+    return [];
+  }
+  const CH_MODES = { image: chImage, thread: chThread, typing: chThread, voiceNote: chVoiceNote, group: chGroup, welcome: chWelcome, deleting: chDeleting, record: chRecord };
   { const prevPhone3 = SETS.phoneScreen;
     SETS.phoneScreen = function (g, o) {
       o = o || {};
