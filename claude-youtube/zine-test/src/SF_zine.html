@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SF_zine</title>
+<style>
+@font-face { font-family: 'ZMarker'; src: url(fonts/PermanentMarker-Regular.ttf); }
+@font-face { font-family: 'ZSalt'; src: url(fonts/RockSalt-Regular.ttf); }
+@font-face { font-family: 'ZType'; src: url(fonts/Courier10Pitch.otf); }
+html, body { margin: 0; background: #000; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* =====================================================================================================
+   SF_zine: a 1980s punk-fanzine photocopy collage kit, drawn in code (canvas 2D).
+   Page contract (cines-engine scripts/canvas_render.js): canvas #c 1920x1080, window.draw(mode, t),
+   window.READY = true once fonts, photos and textures are ready.
+
+   MODES   sf1    style frame 1: b/w title card for "test transmission"
+           sf2    style frame 2: cut-out object in a rounded frame with a doodled face, stripes, typewriter
+           sf3    style frame 3: the colour variant (spot teal + orange, halftone over colour)
+           ident  10 s animated test: the three ideas cut together, 12 fps stop motion, hard cuts, flashes
+   For sf1-3, t only picks the boil step (the doodles, grain and jitter of that copy); the layout is settled.
+
+   THE PIECES (reusable; every one is seeded, nothing calls Math.random)
+   clock(t)                 12 fps stop-motion stepping on a 24 fps clock: {f, s, tq}. s = the 12 fps step;
+                            it is the boil seed (changes every 2 frames); tq = the time quantised to steps.
+   E(lt,t0,dur,from) S(lt,t0)  entrances: E = pushed in by hand (decelerating, small overshoot), S = snapped
+                            in (a kicked first step). Return null before t0. P(lt,t0,dur) = draw-on 0..1.
+   piece(ctx,s,id,x,y,rot,e,fn)  places a piece with the constant hand jitter (+-1.5 px, +-0.25 deg per step).
+   PAPER + PHOTOCOPY        makeTextures() builds paper fibre, toner grain and brush textures once;
+                            photocopy(s,o) turns the clean scene into a copy: ink spread (blur) then a noisy
+                            S-curve (crushed blacks, blown whites, gritty mids), grey paper grain, toner
+                            speckle, white drop-outs, drum streaks, lid shadow (o.lid), misregistration ghost
+                            (o.ghost). Saturated pixels keep their spot colour with a brush texture.
+   prep(key,img,crop,outW,o)   halftone / threshold processing of a photo, cached: o.mode 'halftone' (AM dots
+                            on a rotated screen, o.cell px, o.angle), 'mixed' (dots + gritty solid shadows),
+                            'copy' (crushed continuous tone). o.bg null leaves paper transparent (dots only,
+                            for printing over colour).
+   cutShape(poly,styles,seed)  edges per side: 'c' scissor cut, 't' torn (ragged fibre), 's' straight.
+   tornRim(ctx,P)           white fibre rim along the torn edges of a dark or coloured piece.
+   sheet(ctx,P,fill)        a paper piece with the thin copier shadow along its edges.
+   photoPiece(ctx,key,poly) a processed photo cut along a polygon (normalised to the source image).
+   circlePoly / roundRectPoly / rectPoly   scissor-cut circle, rounded photo frame, slightly skewed rectangle.
+   tape(ctx,x,y,len,wid,rot,seed)   a strip of translucent tape with torn ends.
+   stripesIn(ctx,P,band,gap,deg) / dotsIn(ctx,P,cell,deg,fn,ink)   bold diagonal stripes / halftone dot fills.
+   inkStroke / inkFill / DOODLE.*   boiling ink: hand-drawn strokes redrawn every step from seed (id, s);
+                            DOODLE.circle, arcs, arrow, star, zig, scribble (zigzag fill), spiral, cross.
+   overInk(ctx,fn)          ink that reads on light and dark (drawn white, composited by difference).
+   label(ctx,text,o)        lowercase grotesque (Inter) on a cut black or white strip.
+   typewriter(ctx,lines,x,y,size,seed,n)   typed text: per-key baseline wobble, uneven ink, double strikes;
+                            n = characters typed so far.
+   hand(ctx,text,x,y,size,seed,s)   hand-printed capitals (Permanent Marker), each glyph re-jittered per step;
+                            returns glyph boxes for crossOut(ctx,box,seed,s).
+   Photos: public domain only, listed in ../design/SOURCES.md.
+   ===================================================================================================== */
+
+const W = 1920, H = 1080, FPS = 24, STEP = 2, TAU = Math.PI * 2, DEG = Math.PI / 180;
+const INK = '#0a0a0a', TEAL = '#3ea7ad', ORANGE = '#ef6622', YELLOW = '#f6a43c';
+const PAPER_BW = [234, 232, 226], PAPER_COL = [231, 225, 212], TONER = [12, 12, 13];
+
+/* ---------- seeded randomness ---------- */
+function hash(...k) { let h = 2166136261 >>> 0; for (const x of k) { const s = String(x); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } h ^= 255; h = Math.imul(h, 16777619) >>> 0; } return h; }
+function rng(...k) { let a = hash(...k); return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function h01(i, seed) { let h = Math.imul((i | 0) ^ 0x27d4eb2d, 0x165667b1) ^ (seed | 0); h = Math.imul(h ^ (h >>> 15), 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+function vnoise(x, seed) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); const a = h01(i, seed), b = h01(i + 1, seed); return a + (b - a) * u; }
+function fbm(x, seed, oct = 4) { let s = 0, a = 0.5, f = 1, n = 0; for (let o = 0; o < oct; o++) { s += a * (vnoise(x * f, seed + o * 1013) * 2 - 1); n += a; f *= 2.13; a *= 0.5; } return s / n; }
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+/* ---------- clock: 12 fps stop motion on a 24 fps clock ---------- */
+function clock(t) { const f = Math.floor(t * FPS + 1e-6), s = Math.floor(f / STEP); return { f, s, tq: s * STEP / FPS }; }
+function E(lt, t0, dur, from) {              // pushed in by hand
+  if (lt < t0 - 1e-6) return null;
+  const u = Math.min(1, (lt - t0) / Math.max(dur, 1e-6));
+  const e = u >= 1 ? 1 : (1 - Math.pow(1 - u, 3)) * (1 + 0.09 * Math.sin(u * Math.PI));
+  return [(from[0] || 0) * (1 - e), (from[1] || 0) * (1 - e), (from[2] || 0) * (1 - e)];
+}
+function S(lt, t0) {                          // snapped in: the first step lands crooked
+  if (lt < t0 - 1e-6) return null;
+  return lt - t0 < 1 / 12 - 1e-6 ? [7, -5, 1.6] : [0, 0, 0];
+}
+const P = (lt, t0, dur) => clamp((lt - t0) / dur, 0, 1);
+function piece(ctx, s, id, x, y, rot, e, fn, jit = 1) {
+  if (!e) return;
+  const r = rng('jit', id, s);
+  ctx.save();
+  ctx.translate(x + e[0] + (r() - 0.5) * 3 * jit, y + e[1] + (r() - 0.5) * 3 * jit);
+  ctx.rotate((rot + e[2] + (r() - 0.5) * 0.5 * jit) * DEG);
+  fn(ctx);
+  ctx.restore();
+}
+
+/* ---------- canvases ---------- */
+function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+const OUT = document.getElementById('c'), octx = OUT.getContext('2d');
+const SC = mk(W, H), sctx = SC.getContext('2d');                       // the clean collage
+const WK = mk(W, H), wctx = WK.getContext('2d', { willReadFrequently: true }); // the copy
+const DL = mk(W, H), dctx = DL.getContext('2d');                       // scratch for overInk
+
+/* ---------- textures: paper fibre, toner grain, brush ---------- */
+let NOISE, PAPERTEX, BRUSH;
+function noiseCanvas(w, h, seed, amp = 255) {
+  const c = mk(w, h), x = c.getContext('2d'), id = x.createImageData(w, h), r = rng('nc', seed, w, h);
+  for (let i = 0; i < w * h; i++) { const v = 128 + (r() - 0.5) * amp; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; }
+  x.putImageData(id, 0, 0); return c;
+}
+function layerAt(src, w, h) { const c = mk(w, h), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; }
+function makeTextures() {
+  // toner grain: clumpy (2 px) plus per-pixel, 1024 tile
+  const a = layerAt(noiseCanvas(512, 512, 1), 1024, 1024), r = rng('grain');
+  NOISE = new Uint8Array(1024 * 1024);
+  for (let i = 0; i < NOISE.length; i++) NOISE[i] = clamp(128 + (a[i * 4] - 128) * 1.5 + (r() - 0.5) * 120, 0, 255);
+  // paper: blotches + mottling + fibres
+  const b1 = layerAt(noiseCanvas(48, 27, 2), W, H), b2 = layerAt(noiseCanvas(320, 180, 3), W, H), b3 = layerAt(noiseCanvas(960, 540, 4), W, H);
+  const fib = mk(W, H), fx = fib.getContext('2d', { willReadFrequently: true }); fx.fillStyle = '#808080'; fx.fillRect(0, 0, W, H);
+  const rf = rng('fibre'); fx.lineCap = 'round';
+  for (let i = 0; i < 2600; i++) {
+    const x0 = rf() * W, y0 = rf() * H, a0 = rf() * TAU, L = 6 + rf() * 26;
+    fx.strokeStyle = rf() < 0.5 ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.28)'; fx.lineWidth = 0.6 + rf() * 0.9;
+    fx.beginPath(); fx.moveTo(x0, y0); fx.quadraticCurveTo(x0 + Math.cos(a0) * L * 0.5 + (rf() - 0.5) * 6, y0 + Math.sin(a0) * L * 0.5 + (rf() - 0.5) * 6, x0 + Math.cos(a0) * L, y0 + Math.sin(a0) * L); fx.stroke();
+  }
+  const fd = fx.getImageData(0, 0, W, H).data;
+  PAPERTEX = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) PAPERTEX[i] = clamp(128 + (b1[i * 4] - 128) * 0.55 + (b2[i * 4] - 128) * 0.35 + (b3[i * 4] - 128) * 0.3 + (fd[i * 4] - 128) * 0.6, 0, 255);
+  // brush streaks for spot colour (stretched horizontally)
+  const br = layerAt(noiseCanvas(28, 300, 5), W, H), br2 = layerAt(noiseCanvas(120, 900, 6), W, H);
+  BRUSH = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) BRUSH[i] = clamp(128 + (br[i * 4] - 128) * 1.6 + (br2[i * 4] - 128) * 0.7, 0, 255);
+}
+
+/* ---------- photocopy: the whole frame goes through the copier ---------- */
+function blob(ctx, x, y, rad, r) { ctx.beginPath(); const n = 6; for (let k = 0; k <= n; k++) { const a = k / n * TAU, rr = rad * (0.6 + 0.7 * r()); k ? ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); }
+function dirt(ctx, s, o) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
+  const seed = o.dust || 0;
+  let r = rng('dust', seed); ctx.fillStyle = '#000';                 // dust on the glass (same every copy)
+  for (let i = 0; i < 110; i++) blob(ctx, r() * W, r() * H, 0.6 + r() * r() * 3.2, r);
+  ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.lineWidth = 1.4;           // a couple of hairs
+  for (let i = 0; i < 2; i++) { let x = r() * W, y = r() * H, a = r() * TAU; ctx.beginPath(); ctx.moveTo(x, y); for (let k = 0; k < 14; k++) { a += (r() - 0.5) * 0.7; x += Math.cos(a) * 6; y += Math.sin(a) * 6; ctx.lineTo(x, y); } ctx.stroke(); }
+  r = rng('speck', s, seed);                                          // toner specks (new every copy)
+  for (let i = 0; i < 320; i++) blob(ctx, r() * W, r() * H, 0.5 + r() * r() * 1.9, r);
+  for (let c = 0; c < 7; c++) { const cx = r() * W, cy = r() * H; for (let i = 0; i < 14; i++) blob(ctx, cx + (r() - 0.5) * 40, cy + (r() - 0.5) * 24, 0.5 + r() * 1.5, r); }
+  ctx.fillStyle = '#fff';                                             // drop-outs in the blacks
+  for (let i = 0; i < 420; i++) blob(ctx, r() * W, r() * H, 0.5 + r() * r() * 1.8, r);
+  const rs = rng('streak', seed);                                     // drum streaks
+  for (let k = 0; k < 4; k++) {
+    const y = rs() * H, th = 1 + rs() * 2.2, a = 0.35 + 0.45 * rng('sa', s, k)();
+    ctx.fillStyle = `rgba(0,0,0,${a})`;
+    let x = -10; while (x < W) { const len = 60 + rs() * 500, gap = 20 + rs() * 260; ctx.fillRect(x, y + (rs() - 0.5) * 1.5, len, th); x += len + gap; }
+  }
+  for (let k = 0; k < 2; k++) { const y = rs() * H, hgt = 12 + rs() * 40; ctx.fillStyle = `rgba(0,0,0,${0.06 + 0.06 * rng('sb', s, k)()})`; ctx.fillRect(0, y, W, hgt); }
+  if (o.lid) {                                                        // lid shadow along one edge
+    const left = o.lid === 'left', w0 = 30 + 20 * rng('lid', s)();
+    ctx.fillStyle = '#000'; ctx.beginPath();
+    const xEdge = left ? -5 : W + 5; ctx.moveTo(xEdge, -5);
+    for (let y = 0; y <= H + 10; y += 12) { const ww = w0 * (0.7 + 0.6 * vnoise(y * 0.01, 77 + seed)) + 8 * fbm(y * 0.08, 3); ctx.lineTo(left ? ww : W - ww, y); }
+    ctx.lineTo(xEdge, H + 5); ctx.closePath(); ctx.fill();
+    const g = ctx.createLinearGradient(left ? 0 : W, 0, left ? 160 : W - 160, 0); g.addColorStop(0, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(left ? 0 : W - 160, 0, 160, H);
+  }
+  ctx.restore();
+}
+function photocopy(s, o) {
+  dirt(sctx, s, o);
+  wctx.save(); wctx.setTransform(1, 0, 0, 1, 0, 0);
+  wctx.globalCompositeOperation = 'source-over'; wctx.globalAlpha = 1; wctx.filter = `blur(${o.spread ?? 0.9}px)`;
+  wctx.drawImage(SC, 0, 0);
+  if (o.ghost) { wctx.globalCompositeOperation = 'multiply'; wctx.globalAlpha = o.ghost[2] ?? 0.4; wctx.drawImage(SC, o.ghost[0], o.ghost[1]); }
+  wctx.restore(); wctx.filter = 'none';
+  const img = wctx.getImageData(0, 0, W, H), d = img.data;
+  const r = rng('pc', s), ox = (r() * 1024) | 0, oy = (r() * 1024) | 0;
+  const lo = o.lo ?? 62, span = (o.hi ?? 200) - lo, gA = o.grain ?? 0.3;
+  const [pr, pg, pb] = o.paper || PAPER_BW, [tr, tg, tb] = TONER;
+  for (let y = 0, i = 0, q = 0; y < H; y++) {
+    const row = ((y + oy) & 1023) << 10;
+    for (let x = 0; x < W; x++, i += 4, q++) {
+      const R_ = d[i], G = d[i + 1], B = d[i + 2];
+      const L = (R_ * 77 + G * 151 + B * 28) >> 8;
+      const n = NOISE[row | ((x + ox) & 1023)] - 128;
+      const pf = 1 + (PAPERTEX[q] - 128) * 0.0012;
+      let v = (L + n * gA - lo) / span; v = v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v);
+      let a = tr + (pr * pf - tr) * v, b = tg + (pg * pf - tg) * v, c = tb + (pb * pf - tb) * v;
+      const mx = R_ > G ? (R_ > B ? R_ : B) : (G > B ? G : B), mn = R_ < G ? (R_ < B ? R_ : B) : (G < B ? G : B), C = mx - mn;
+      if (C > 18) {
+        const k = C > 60 ? 1 : (C - 18) / 42, bf = (0.86 + BRUSH[q] * 0.0011) * (1 + n * 0.0011) * pf;
+        a += (R_ * bf * pr / 255 - a) * k; b += (G * bf * pg / 255 - b) * k; c += (B * bf * pb / 255 - c) * k;
+      }
+      d[i] = a; d[i + 1] = b; d[i + 2] = c;
+    }
+  }
+  octx.putImageData(img, 0, 0);
+}
+
+/* ---------- edges, paper pieces ---------- */
+function path(ctx, Q) { ctx.beginPath(); ctx.moveTo(Q[0][0], Q[0][1]); for (let i = 1; i < Q.length; i++) ctx.lineTo(Q[i][0], Q[i][1]); ctx.closePath(); }
+function edgePts(a, b, style, seed, o) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  if (style === 's') return [[a[0], a[1], 's']];
+  const torn = style === 't', step = torn ? 4 : 24, amp = torn ? (o.tAmp ?? 7) : (o.cAmp ?? 1.6);
+  const m = Math.max(1, Math.ceil(L / step)), out = [];
+  for (let j = 0; j < m; j++) {
+    const u = j / m, dd = u * L;
+    let off = torn ? amp * (0.8 * fbm(dd * 0.02, seed) + 0.3 * (h01(j, seed + 7) * 2 - 1) + 0.25 * fbm(dd * 0.2, seed + 3)) : amp * fbm(dd * 0.006, seed, 2);
+    off *= Math.min(1, dd / 18, (L - dd) / 18 + 0.15);
+    out.push([a[0] + dx * u + nx * off, a[1] + dy * u + ny * off, style]);
+  }
+  return out;
+}
+function cutShape(poly, styles, seed, o = {}) {
+  const out = [];
+  for (let i = 0; i < poly.length; i++) out.push(...edgePts(poly[i], poly[(i + 1) % poly.length], styles.length > 1 ? styles[i % styles.length] : styles, seed * 31 + i * 101, o));
+  return out;
+}
+function rectPoly(x, y, w, h, skew = 0, seed = 0) { const r = rng('rp', seed), j = () => (r() - 0.5) * skew; return [[x + j(), y + j()], [x + w + j(), y + j()], [x + w + j(), y + h + j()], [x + j(), y + h + j()]]; }
+function circlePoly(cx, cy, R0, n, seed) { const r = rng('cp', seed), a0 = r() * TAU, Q = []; for (let i = 0; i < n; i++) { const a = a0 + (i + (r() - 0.5) * 0.3) / n * TAU, rr = R0 * (1 + (r() - 0.5) * 0.03); Q.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return Q; }
+function roundRectPoly(x, y, w, h, rad, seed) {
+  const r = rng('rr', seed), Q = [];
+  for (const [cx, cy, a0] of [[x + w - rad, y + rad, -90], [x + w - rad, y + h - rad, 0], [x + rad, y + h - rad, 90], [x + rad, y + rad, 180]]) {
+    const rr = rad * (0.85 + 0.3 * r());
+    for (let k = 0; k <= 6; k++) { const a = (a0 + k * 15) * DEG; Q.push([cx + Math.cos(a) * rr + (r() - 0.5), cy + Math.sin(a) * rr + (r() - 0.5)]); }
+  }
+  return Q;
+}
+function sheet(ctx, Q, fill, o = {}) {
+  if (o.shadow !== 0) { ctx.save(); ctx.translate(o.sd ? o.sd[0] : 3, o.sd ? o.sd[1] : 3); path(ctx, Q); ctx.fillStyle = `rgba(0,0,0,${o.shadow ?? 0.55})`; ctx.fill(); ctx.restore(); }
+  path(ctx, Q); ctx.fillStyle = fill; ctx.fill();
+}
+function tornRim(ctx, Q, color = '#fff', w = 6, seed = 1) {
+  ctx.save(); path(ctx, Q); ctx.clip(); ctx.strokeStyle = color; ctx.lineCap = 'round';
+  for (let i = 0; i < Q.length; i++) {
+    if (Q[i][2] !== 't') continue; const a = Q[i], b = Q[(i + 1) % Q.length];
+    ctx.lineWidth = w * (0.25 + 1.5 * Math.pow(vnoise(i * 0.12, seed), 2)); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  }
+  ctx.restore();
+}
+function tape(ctx, x, y, len, wid, rot, seed, dark = false) {
+  const r = rng('tape', seed); ctx.save(); ctx.translate(x, y); ctx.rotate(rot * DEG);
+  const Q = [], hl = len / 2, hw = wid / 2, teeth = 5;
+  Q.push([-hl, -hw]); Q.push([hl, -hw + (r() - 0.5) * 2]);
+  for (let k = 1; k < teeth; k++) Q.push([hl + (k % 2 ? 1 : -1) * (2 + r() * 4), -hw + wid * k / teeth]);
+  Q.push([hl, hw]); Q.push([-hl, hw + (r() - 0.5) * 2]);
+  for (let k = teeth - 1; k > 0; k--) Q.push([-hl + (k % 2 ? -1 : 1) * (2 + r() * 4), -hw + wid * k / teeth]);
+  path(ctx, Q); ctx.fillStyle = dark ? 'rgba(205,200,186,0.42)' : 'rgba(150,145,128,0.34)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.32)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-hl, -hw); ctx.lineTo(hl, -hw); ctx.moveTo(-hl, hw); ctx.lineTo(hl, hw); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.5;           // creases
+  for (let k = 0; k < 3; k++) { const xx = (r() - 0.5) * len * 0.8; ctx.beginPath(); ctx.moveTo(xx, -hw); ctx.lineTo(xx + (r() - 0.5) * 14, hw); ctx.stroke(); }
+  ctx.restore();
+}
+function bbox(Q) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of Q) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); } return [x0, y0, x1 - x0, y1 - y0]; }
+function stripesIn(ctx, Q, band, gap, deg, ink = INK) {
+  const [x, y, w, h] = bbox(Q), cx = x + w / 2, cy = y + h / 2, R0 = Math.hypot(w, h) / 2 + band;
+  ctx.save(); path(ctx, Q); ctx.clip(); ctx.translate(cx, cy); ctx.rotate(deg * DEG); ctx.fillStyle = ink;
+  for (let k = -R0; k < R0; k += band + gap) ctx.fillRect(k, -R0, band, 2 * R0);
+  ctx.restore();
+}
+function dotField(ctx, x, y, w, h, cell, deg, fn, ink = INK) {
+  const a = deg * DEG, ca = Math.cos(a), sa = Math.sin(a), cx = x + w / 2, cy = y + h / 2, R0 = Math.hypot(w, h) / 2 + cell;
+  ctx.fillStyle = ink; ctx.beginPath();
+  for (let v = -R0; v <= R0; v += cell) for (let u = -R0; u <= R0; u += cell) {
+    const px = cx + u * ca - v * sa, py = cy + u * sa + v * ca;
+    if (px < x - cell || py < y - cell || px > x + w + cell || py > y + h + cell) continue;
+    const dk = fn((px - x) / w, (py - y) / h); if (dk < 0.04) continue;
+    const rr = cell * 0.62 * Math.sqrt(Math.min(1, dk)); ctx.moveTo(px + rr, py); ctx.arc(px, py, rr, 0, TAU);
+  }
+  ctx.fill();
+}
+function dotsIn(ctx, Q, cell, deg, fn, ink = INK) { const [x, y, w, h] = bbox(Q); ctx.save(); path(ctx, Q); ctx.clip(); dotField(ctx, x, y, w, h, cell, deg, fn, ink); ctx.restore(); }
+
+/* ---------- photos: halftone / threshold, cached ---------- */
+const IM = {}, PREP = {};
+function prep(key, name, crop, outW, o) {
+  const img = IM[name], iw = img.naturalWidth, ih = img.naturalHeight;
+  const sx = crop[0] * iw, sy = crop[1] * ih, sw = crop[2] * iw, sh = crop[3] * ih, outH = Math.round(outW * sh / sw);
+  const t = mk(outW, outH), tc = t.getContext('2d', { willReadFrequently: true });
+  const grab = (blur) => { tc.filter = 'none'; tc.fillStyle = '#fff'; tc.fillRect(0, 0, outW, outH); tc.filter = blur ? `blur(${blur}px)` : 'none'; tc.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH); tc.filter = 'none'; return tc.getImageData(0, 0, outW, outH).data; };
+  const lo = o.lo ?? 0.1, hi = o.hi ?? 0.9, g = o.gamma ?? 1, n = outW * outH;
+  const dark = (dd, i) => { let v = ((dd[i] * 0.3 + dd[i + 1] * 0.59 + dd[i + 2] * 0.11) / 255 - lo) / (hi - lo); v = clamp(v, 0, 1); return 1 - Math.pow(v, g); };
+  const sm = grab((o.cell || 6) * 0.3), sp = grab(0);
+  const Ds = new Float32Array(n), Dh = new Float32Array(n);
+  for (let i = 0; i < n; i++) { Ds[i] = dark(sm, i * 4); Dh[i] = dark(sp, i * 4); }
+  const c = mk(outW, outH), cc = c.getContext('2d');
+  if (o.bg) { cc.fillStyle = o.bg; cc.fillRect(0, 0, outW, outH); }
+  const r = rng('thr', key);
+  if (o.mode === 'copy') {
+    const id = cc.createImageData(outW, outH);
+    for (let i = 0; i < n; i++) { let v = 1 - Dh[i] + (r() - 0.5) * 0.25; v = clamp((v - 0.3) / 0.45, 0, 1); id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v * 255; id.data[i * 4 + 3] = 255; }
+    cc.putImageData(id, 0, 0);
+  } else {
+    const cell = o.cell, a = (o.angle ?? 45) * DEG, ca = Math.cos(a), sa = Math.sin(a), R0 = Math.hypot(outW, outH) / 2 + cell, gain = o.gain ?? 1;
+    cc.fillStyle = '#000'; cc.beginPath();
+    for (let v = -R0; v <= R0; v += cell) for (let u = -R0; u <= R0; u += cell) {
+      const x = outW / 2 + u * ca - v * sa, y = outH / 2 + u * sa + v * ca;
+      if (x < -cell || y < -cell || x > outW + cell || y > outH + cell) continue;
+      const dk = Ds[clamp(y | 0, 0, outH - 1) * outW + clamp(x | 0, 0, outW - 1)] * gain; if (dk < (o.min ?? 0.06)) continue;
+      const rr = cell * 0.62 * Math.sqrt(Math.min(1, dk)); cc.moveTo(x + rr, y); cc.arc(x, y, rr, 0, TAU);
+    }
+    cc.fill();
+    if (o.mode === 'mixed') {
+      const id = cc.createImageData(outW, outH), thr = o.thr ?? 0.74;
+      for (let i = 0; i < n; i++) if (Dh[i] > thr + (r() - 0.5) * 0.16) id.data[i * 4 + 3] = 255;
+      const t2 = mk(outW, outH); t2.getContext('2d').putImageData(id, 0, 0); cc.drawImage(t2, 0, 0);
+    }
+  }
+  PREP[key] = { cv: c, crop, outW, outH };
+  return PREP[key];
+}
+const toLocal = (k, nx, ny) => { const p = PREP[k]; return [(nx - p.crop[0]) / p.crop[2] * p.outW, (ny - p.crop[1]) / p.crop[3] * p.outH]; };
+const CUTS = {};
+function photoPiece(ctx, key, poly, styles, seed, o = {}) {
+  const p = PREP[key], ck = key + seed + styles;
+  const Q = CUTS[ck] || (CUTS[ck] = cutShape(poly.map(([nx, ny]) => toLocal(key, nx, ny)), styles, seed, o));
+  sheet(ctx, Q, o.paper || '#fff', o);
+  ctx.save(); path(ctx, Q); ctx.clip(); ctx.drawImage(p.cv, 0, 0); ctx.restore();
+  return Q;
+}
+
+/* ---------- boiling ink ---------- */
+function catmull(Q, seg) {
+  if (Q.length < 3 || seg <= 1) return Q.slice();
+  const out = [];
+  for (let i = 0; i < Q.length - 1; i++) {
+    const p0 = Q[i - 1] || Q[i], p1 = Q[i], p2 = Q[i + 1], p3 = Q[i + 2] || Q[i + 1];
+    for (let j = 0; j < seg; j++) {
+      const t = j / seg, t2 = t * t, t3 = t2 * t, f = (k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3);
+      out.push([f(0), f(1)]);
+    }
+  }
+  out.push(Q[Q.length - 1]); return out;
+}
+function inkStroke(ctx, Q, seed, o = {}) {
+  const w = o.w ?? 7, wob = o.wob ?? 2.4, prog = o.prog ?? 1, r = rng('ink', seed);
+  if (prog <= 0) return;
+  const J = Q.map(p => [p[0] + (r() - 0.5) * 2 * wob, p[1] + (r() - 0.5) * 2 * wob]);
+  const D = catmull(J, o.smooth === false ? 1 : 5), n = Math.max(2, Math.ceil(D.length * prog));
+  ctx.strokeStyle = o.color || INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ph = r() * 10;
+  for (let i = 1; i < n && i < D.length; i++) {
+    const u = i / D.length; let lw = w * (0.7 + 0.6 * vnoise(i * 0.35 + ph, seed & 0xffff));
+    if (o.taper !== false) lw *= Math.min(1, 0.35 + u * 5, 0.35 + (1 - u) * 5);
+    ctx.lineWidth = Math.max(1.3, lw); ctx.beginPath(); ctx.moveTo(D[i - 1][0], D[i - 1][1]); ctx.lineTo(D[i][0], D[i][1]); ctx.stroke();
+  }
+}
+function inkFill(ctx, Q, seed, o = {}) {
+  const r = rng('inkf', seed), wob = o.wob ?? 3;
+  const J = catmull([...Q, Q[0]].map(p => [p[0] + (r() - 0.5) * 2 * wob, p[1] + (r() - 0.5) * 2 * wob]), 4);
+  ctx.fillStyle = o.color || INK; path(ctx, J); ctx.fill();
+  inkStroke(ctx, [...Q, Q[0], Q[1]], seed + 1, { w: o.w ?? 5, wob, color: o.color, taper: false });
+}
+function overInk(ctx, fn) {      // ink that reads on light and on dark: drawn white, composited by difference
+  const m = ctx.getTransform();
+  dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, W, H); dctx.setTransform(m);
+  fn(dctx, '#fff');
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'difference'; ctx.drawImage(DL, 0, 0); ctx.restore();
+}
+const DOODLE = {
+  circle(cx, cy, rx, ry, r, turns = 1.12) { const a0 = r() * TAU, n = Math.ceil(22 * turns), Q = []; for (let i = 0; i <= n; i++) { const a = a0 + i / n * turns * TAU, k = 1 + 0.07 * Math.sin(a * 2 + 1) + (r() - 0.5) * 0.05; Q.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); } return Q; },
+  arcs(cx, cy, radii, a0, a1, r) { return radii.map(R0 => { const Q = []; for (let i = 0; i <= 10; i++) { const a = (a0 + (a1 - a0) * i / 10) * DEG + (r() - 0.5) * 0.05, rr = R0 * (1 + (r() - 0.5) * 0.06); Q.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return Q; }); },
+  arrow(x1, y1, x2, y2, bend, r) {
+    const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend, ang = Math.atan2(y2 - my, x2 - mx), hl = 26 + r() * 10;
+    return [[[x1, y1], [mx, my], [x2, y2]], [[x2 - Math.cos(ang - 0.55) * hl, y2 - Math.sin(ang - 0.55) * hl], [x2, y2], [x2 - Math.cos(ang + 0.5) * hl, y2 - Math.sin(ang + 0.5) * hl]]];
+  },
+  star(cx, cy, R0, r) { const a0 = -Math.PI / 2 + (r() - 0.5) * 0.4, Q = []; for (let i = 0; i <= 5; i++) { const a = a0 + i * 2 * TAU / 5; Q.push([cx + Math.cos(a) * R0 * (0.9 + r() * 0.2), cy + Math.sin(a) * R0 * (0.9 + r() * 0.2)]); } return Q; },
+  zig(x1, y1, x2, y2, n, amp, r) { const Q = [], L = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / L, ny = (x2 - x1) / L; for (let i = 0; i <= n; i++) { const u = i / n, o = (i % 2 ? 1 : -1) * amp * (0.7 + 0.6 * r()) * (i && i < n ? 1 : 0); Q.push([x1 + (x2 - x1) * u + nx * o, y1 + (y2 - y1) * u + ny * o]); } return Q; },
+  scribble(cx, cy, rx, ry, gap, ang, r) {   // zigzag fill of an ellipse
+    const Q = [], ca = Math.cos(ang), sa = Math.sin(ang); let flip = false;
+    for (let v = -1 + gap / 2; v < 1; v += gap) { const half = Math.sqrt(1 - v * v), A = [-half * (0.8 + 0.25 * r()), v], B = [half * (0.8 + 0.25 * r()), v]; for (const [u, vv] of (flip ? [B, A] : [A, B])) { const lx = u * rx, ly = vv * ry; Q.push([cx + lx * ca - ly * sa, cy + lx * sa + ly * ca]); } flip = !flip; }
+    return Q;
+  },
+  spiral(cx, cy, R0, turns, r) { const Q = [], n = Math.ceil(turns * 16); for (let i = 0; i <= n; i++) { const u = i / n, a = u * turns * TAU, rr = R0 * u * (0.9 + 0.2 * r()); Q.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return Q; },
+  cross(cx, cy, R0, r) { const a = r() * 0.5; return [[[cx - Math.cos(a) * R0, cy - Math.sin(a + 0.8) * R0], [cx + Math.cos(a) * R0, cy + Math.sin(a + 0.8) * R0]], [[cx + R0 * 0.9, cy - R0], [cx - R0, cy + R0 * 0.95]]]; },
+};
+function doodle(ctx, strokes, id, s, o = {}) {   // draws a list of strokes, boiling with s; o.prog draws on
+  const n = strokes.length, prog = o.prog ?? 1;
+  strokes.forEach((Q, k) => { const p = clamp(prog * n - k, 0, 1); if (p > 0) inkStroke(ctx, Q, hash(id, k, s), { ...o, prog: p }); });
+}
+
+/* ---------- type ---------- */
+function label(ctx, text, o) {
+  const size = o.size, r = rng('lab', o.seed);
+  ctx.font = `${o.weight || 600} ${size}px Inter`; ctx.letterSpacing = (o.track ?? -0.01) * size + 'px';
+  const w = ctx.measureText(text).width;
+  const pl = size * 0.28 * (0.7 + 0.7 * r()), pr = size * 0.28 * (0.7 + 0.7 * r()), pt = size * 0.16 * (0.8 + 0.6 * r()), pb = size * 0.2 * (0.8 + 0.7 * r());
+  const asc = size * 0.76, desc = size * 0.24, sk = size * 0.05;
+  const poly = [[-pl + (r() - 0.5) * sk, -asc - pt + (r() - 0.5) * sk], [w + pr + (r() - 0.5) * sk, -asc - pt + (r() - 0.5) * sk], [w + pr + (r() - 0.5) * sk, desc + pb + (r() - 0.5) * sk], [-pl + (r() - 0.5) * sk, desc + pb + (r() - 0.5) * sk]];
+  const Q = cutShape(poly, o.edges || 'c', o.seed, { cAmp: 1.2 });
+  sheet(ctx, Q, o.inv ? INK : '#fff', { shadow: o.inv ? 0 : 0.6 });
+  if (o.inv && (o.edges || '').includes('t')) tornRim(ctx, Q, '#fff', 5, o.seed);
+  ctx.fillStyle = o.inv ? '#fff' : INK; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.fillText(text, 0, 0); ctx.letterSpacing = '0px';
+  return { w, Q };
+}
+function typewriter(ctx, lines, x, y, size, seed, nChars = Infinity, o = {}) {
+  ctx.font = `${size}px ZType`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const cw = size * 0.602, lead = size * (o.lead ?? 1.42); let count = 0;
+  for (let li = 0; li < lines.length; li++) for (let ci = 0; ci < lines[li].length; ci++) {
+    if (count++ >= nChars) return;
+    const ch = lines[li][ci]; if (ch === ' ') continue;
+    const r = rng('tw', seed, li, ci), ink = 0.62 + 0.38 * r(), dx = (r() - 0.5) * 1.4, dy = (r() - 0.5) * 2 + (r() < 0.04 ? 2.5 : 0);
+    ctx.fillStyle = o.color || INK; ctx.globalAlpha = ink;
+    ctx.fillText(ch, x + ci * cw + dx, y + li * lead + dy);
+    if (r() < 0.14) { ctx.globalAlpha = ink * 0.55; ctx.fillText(ch, x + ci * cw + dx + 1, y + li * lead + dy + 0.6); }
+  }
+  ctx.globalAlpha = 1;
+}
+function hand(ctx, text, x, y, size, seed, s, o = {}) {
+  ctx.font = `${size}px ${o.font || 'ZMarker'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  let cx = x; const boxes = [], n = o.count ?? text.length;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], w = ctx.measureText(ch).width, r = rng('hand', seed, i, s);
+    if (ch !== ' ' && i < n) {
+      ctx.save(); ctx.translate(cx + w / 2 + (r() - 0.5) * size * 0.05, y + (r() - 0.5) * size * 0.08); ctx.rotate((r() - 0.5) * 0.14);
+      const sc = 0.93 + r() * 0.14; ctx.scale(sc, sc); ctx.fillStyle = o.color || INK; ctx.fillText(ch, 0, 0); ctx.restore();
+    }
+    boxes.push([cx, y - size * 0.72, w, size * 0.78]); cx += w + size * (o.spacing ?? 0.03);
+  }
+  ctx.textAlign = 'left'; return boxes;
+}
+function crossOut(ctx, boxes, i0, i1, id, s, prog = 1, o = {}) {
+  const x0 = boxes[i0][0] - 10, x1 = boxes[i1][0] + boxes[i1][2] + 10, y = boxes[i0][1] + boxes[i0][3] * 0.52, r = rng('xo', id, s);
+  const strokes = [[[x0, y + 6], [(x0 + x1) / 2, y - 4 + (r() - 0.5) * 8], [x1, y - 8]], [[x1 - 4, y + 10], [(x0 + x1) / 2, y + 2 + (r() - 0.5) * 8], [x0 + 6, y - 2]]];
+  doodle(ctx, strokes, id, s, { w: o.w ?? 8, prog, color: o.color });
+}
+
+/* ---------- source photos (public domain; see ../design/SOURCES.md) and their cut lines ---------- */
+const SRC = {
+  station: '../design/sources/loc_2014681501_wireless_station.jpg',
+  camera: '../design/sources/loc_2014684108_subaquatic_camera.jpg',
+  crowd: '../design/sources/loc_2014689857_crowd.jpg',
+  launch: '../design/sources/nasa_6900540_apollo11_launch.jpg',
+  moon: '../design/sources/nasa_as11-44-6667_full_moon.jpg',
+};
+const POLY = {   // scissor lines, normalised to the whole source image
+  station: [[.565, .085], [.575, .085], [.583, .22], [.605, .335], [.655, .355], [.655, .42], [.69, .425], [.69, .51], [.80, .50], [.81, .47], [.83, .47], [.835, .50], [.95, .51], [.95, .80], [.29, .80], [.295, .42], [.45, .31], [.54, .335], [.553, .22]],
+  camera: [[.345, .165], [.52, .16], [.565, .455], [.605, .47], [.60, .50], [.69, .51], [.693, .735], [.635, .78], [.50, .77], [.26, .745], [.26, .51], [.245, .50], [.245, .47], [.28, .455]],
+  launch: [[.447, .0], [.452, .0], [.458, .05], [.47, .10], [.485, .15], [.495, .20], [.497, .45], [.515, .46], [.55, .44], [.565, .22], [.61, .20], [.615, .175], [.64, .175], [.65, .20], [.675, .215], [.68, .29], [.745, .295], [.748, .325], [.68, .33], [.69, .47], [.70, .53], [.40, .53], [.41, .49], [.418, .45], [.418, .20], [.425, .14], [.437, .06]],
+};
+const MOON = { cx: 0.5136, cy: 0.4458, r: 0.3597 };   // the disc in as11-44-6667, normalised to width
+
+/* =====================================================================================================
+   SCENES. Each takes (ctx, lt, s): lt = local time in seconds (quantised to 12 fps; 99 = fully built),
+   s = the 12 fps step (boil seed). Returns photocopy options.
+   ===================================================================================================== */
+function sceneTitle(ctx, lt, s) {
+  // stripe wedge, top left
+  piece(ctx, s, 'A.str', 0, 0, 0, S(lt, 0.17), c => { const Q = cutShape([[-40, -40], [600, -40], [-40, 500]], 'scs', 11); stripesIn(c, Q, 26, 24, 45); });
+  // dot-screen sheet under the station
+  piece(ctx, s, 'A.dot', 380, 790, 2, E(lt, 0.25, 0.25, [0, 420, 0]), c => {
+    const Q = cutShape(rectPoly(-400, -230, 830, 560, 12, 3), 'ctcc', 21); sheet(c, Q, '#fff');
+    dotsIn(c, Q, 21, 45, (u, v) => 0.06 + 0.85 * Math.pow(v, 1.4));
+  });
+  // big flat black block, right, torn on its left
+  piece(ctx, s, 'A.blk', 0, 0, 0.8, E(lt, 0, 0.33, [1100, 0, 0]), c => {
+    const Q = cutShape([[790, -60], [1990, -60], [1990, 640], [720, 600]], 'ssct', 31, { tAmp: 9 });
+    sheet(c, Q, INK, { shadow: 0 }); tornRim(c, Q, '#fff', 7, 31);
+  });
+  // the wireless station, cut out, with its broadcast doodled on
+  piece(ctx, s, 'A.sta', 60, 150, -1.2, E(lt, 0.33, 0.5, [0, 820, -3]), c => {
+    photoPiece(c, 'station', POLY.station, 'c', 41);
+    const [tx, ty] = toLocal('station', 0.57, 0.085), p = P(lt, 1.5, 0.5);
+    if (p > 0) overInk(c, (d, col) => doodle(d, DOODLE.arcs(tx, ty, [58, 108, 165, 228], -158, -22, rng('arc', s)), 'A.arcs', s, { w: 8, color: col, prog: p }));
+  });
+  // the full moon on the black, big dots, taped
+  piece(ctx, s, 'A.moon', 1525, 300, -4, S(lt, 0.83), c => {
+    const p = PREP.moonA, Q = CUTS.moonA || (CUTS.moonA = cutShape(circlePoly(0, 0, 262, 19, 5), 'c', 5));
+    sheet(c, Q, '#fff', { shadow: 0 }); c.save(); path(c, Q); c.clip(); c.drawImage(p.cv, -p.outW / 2, -p.outH / 2); c.restore();
+    if (lt >= 1.0) tape(c, -205, -170, 150, 46, -42, 7, true);
+    if (lt >= 1.08) tape(c, 215, 175, 140, 44, -38, 8, true);
+  });
+  // arrow, station -> moon, across paper and black
+  { const p = P(lt, 1.9, 0.33); if (p > 0) overInk(ctx, (d, col) => doodle(d, DOODLE.arrow(560, 250, 1225, 330, -0.16, rng('arw', 1)), 'A.arrow', s, { w: 9, color: col, prog: p })); }
+  // labels
+  piece(ctx, s, 'A.l1', 990, 655, -2.5, S(lt, 1.17), c => label(c, 'test', { size: 210, seed: 3 }));
+  piece(ctx, s, 'A.l2', 1060, 832, 1.4, E(lt, 1.33, 0.33, [900, 0, 0]), c => label(c, 'transmission', { size: 116, seed: 4, inv: true }));
+  // typed slip over the station's foot
+  piece(ctx, s, 'A.tw', 545, 905, 1.3, E(lt, 1.75, 0.33, [0, 300, 0]), c => {
+    const Q = cutShape(rectPoly(-10, -62, 600, 150, 6, 9), 'tccc', 9, { tAmp: 4 }); sheet(c, Q, '#fff');
+    const lines = ['ch.00 ............. a style test', 'if this were a real transmission', 'you would be told what to feel.'];
+    typewriter(c, lines, 18, -12, 27, 'A', lt >= 99 ? 1e9 : Math.floor(P(lt, 2.0, 0.9) * 96));
+    if (lt >= 2.0) tape(c, 560, -40, 110, 38, 62, 12);
+  });
+  // hand-printed capitals, one word crossed out
+  { const words = 'THIS IS ONLY A TEST', shown = lt >= 99 ? 99 : (lt < 2.2 ? 0 : lt < 2.35 ? 4 : lt < 2.5 ? 7 : lt < 2.65 ? 12 : 99);
+    if (shown) piece(ctx, s, 'A.hand', 1000, 985, -2, [0, 0, 0], c => { const b = hand(c, words, 0, 0, 70, 'A', s, { count: shown }); const p = P(lt, 2.8, 0.17); if (p > 0) crossOut(c, b, 8, 11, 'A.x', s, p, { w: 9 }); }); }
+  // small marks
+  if (lt >= 2.4) overInk(ctx, (d, col) => { doodle(d, [DOODLE.star(1850, 600, 34, rng('st', 1))], 'A.star', s, { w: 6, color: col }); doodle(d, DOODLE.cross(1830, 860, 18, rng('cr', 1)), 'A.cx', s, { w: 6, color: col }); });
+  return { lid: 'right', dust: 1 };
+}
+
+function sceneObject(ctx, lt, s) {
+  // stripes behind the frame
+  piece(ctx, s, 'B.str', 360, 330, -7, S(lt, 0), c => { const Q = cutShape(rectPoly(-300, -270, 600, 560, 10, 5), 'c', 15); stripesIn(c, Q, 30, 28, 45); });
+  // the rounded photo frame: black card, a pool of white dots
+  piece(ctx, s, 'B.frm', 640, 585, 1.6, E(lt, 0.08, 0.42, [-1100, 0, -6]), c => {
+    const Q = roundRectPoly(-380, -410, 760, 820, 52, 3); sheet(c, Q, INK, { shadow: 0 });
+    dotsIn(c, Q, 17, 45, (u, v) => clamp(0.62 - Math.hypot((u - 0.5) * 1.3, (v - 0.86) * 1.9), 0, 1) * 1.25, '#fff');
+  });
+  // the cut-out object with a face drawn onto it
+  piece(ctx, s, 'B.cam', 250, 58, -2.2, E(lt, 0.42, 0.33, [40, -700, 8]), c => {
+    photoPiece(c, 'camera', POLY.camera, 'c', 51);
+    const M = (x, y) => toLocal('camera', x, y), r = rng('face', s);
+    const pe = P(lt, 0.9, 0.25), pm = P(lt, 1.1, 0.2), pb = P(lt, 1.3, 0.12), pmo = P(lt, 1.4, 0.25), pa = P(lt, 1.6, 0.2), pw = P(lt, 1.8, 0.25);
+    overInk(c, (d, col) => {
+      if (pm > 0) {           // a bandit mask with two eye holes, ties flapping off the left
+        const m = [M(.252, .556), M(.38, .545), M(.513, .552), M(.517, .648), M(.38, .655), M(.25, .652)];
+        d.globalAlpha = 1; inkFill(d, m, hash('mask', s), { color: col, wob: 3.5 });
+        d.save(); d.globalCompositeOperation = 'destination-out';
+        for (const ex of [.318, .447]) { const [x, y] = M(ex, .6); d.beginPath(); d.ellipse(x, y, 40 + r() * 3, 33 + r() * 3, (r() - 0.5) * 0.3, 0, TAU); d.fill(); }
+        d.restore();
+        doodle(d, [[M(.25, .585), M(.215, .56), M(.19, .585), M(.16, .55)], [M(.25, .615), M(.22, .64), M(.185, .62), M(.155, .655)]], 'B.ties', s, { w: 7, color: col, prog: pm });
+      }
+      if (pe > 0) {           // eyes: outlines and scribbled pupils
+        for (const [k, ex] of [[0, .318], [1, .447]]) { const [x, y] = M(ex, .6); doodle(d, [DOODLE.circle(x, y, 40, 33, rng('eye', k, s))], 'B.eye' + k, s, { w: 5, color: col, prog: pe }); doodle(d, [DOODLE.scribble(x + 12, y + 6, 14, 14, 0.4, 0.6, rng('pup', k, s))], 'B.pup' + k, s, { w: 5, color: col, smooth: false, prog: pe }); }
+      }
+      if (pb > 0) doodle(d, [[M(.27, .53), M(.30, .515), M(.345, .535)], [M(.42, .535), M(.465, .512), M(.50, .525)]], 'B.brow', s, { w: 9, color: col, prog: pb });
+      if (pmo > 0) {          // a stitched grin
+        const up = [M(.29, .69), M(.34, .705), M(.40, .708), M(.47, .688)], lo = [M(.30, .695), M(.36, .745), M(.42, .74), M(.465, .695)];
+        const teeth = []; for (let k = 1; k < 7; k++) { const u = k / 7; const xx = .29 + .18 * u; teeth.push([M(xx, .695), M(xx + (r() - 0.5) * .006, .728 - Math.abs(u - 0.5) * .04)]); }
+        doodle(d, [up, lo, ...teeth], 'B.mouth', s, { w: 6, color: col, prog: pmo });
+      }
+      if (pa > 0) {           // an antenna with a spark
+        const [ax, ay] = M(.435, .162); doodle(d, [DOODLE.zig(ax, ay, ax + 30, ay - 125, 6, 10, rng('ant', s)), DOODLE.star(ax + 34, ay - 150, 26, rng('sp', s))], 'B.ant', s, { w: 6, color: col, prog: pa, smooth: false });
+      }
+      if (pw > 0) { const [wx, wy] = M(.665, .64); doodle(d, DOODLE.arcs(wx, wy, [62, 100, 140], -38, 38, rng('wv', s)), 'B.waves', s, { w: 7, color: col, prog: pw }); }
+    });
+  });
+  if (lt >= 0.83) { tape(ctx, 272, 196, 150, 48, -44, 21, true); tape(ctx, 1000, 975, 150, 48, -40, 22, true); }
+  // labels
+  piece(ctx, s, 'B.l1', 1135, 250, -2, S(lt, 0.6), c => label(c, 'exhibit 07', { size: 104, seed: 7, inv: true }));
+  piece(ctx, s, 'B.l2', 1185, 352, 1.2, E(lt, 0.75, 0.25, [700, 0, 0]), c => label(c, 'the listening box', { size: 62, seed: 8 }));
+  // typewritten card, torn top
+  piece(ctx, s, 'B.tw', 1105, 420, 1, E(lt, 0.9, 0.33, [900, 60, 0]), c => {
+    const Q = cutShape(rectPoly(0, 0, 720, 395, 8, 12), 'tccc', 12, { tAmp: 6 }); sheet(c, Q, '#fff');
+    dotsIn(c, Q, 15, 45, (u, v) => clamp((u - 0.72) * 1.6 + (v - 0.55) * 0.7, 0, 0.55));
+    const lines = ['FOUND OBJECT. SHELF 3.', '', 'sold to us as a camera for the', 'bottom of the sea. it has never', 'been wet. it sits on the shelf', 'and watches the kitchen. at', 'night it develops nothing and', 'remembers everything.'];
+    typewriter(c, lines, 38, 62, 29, 'B', lt >= 99 ? 1e9 : Math.floor(P(lt, 1.1, 1.3) * 230));
+  });
+  if (lt >= 1.0) tape(ctx, 1150, 418, 130, 44, -12, 23);
+  // hand lettering + arrow at the object
+  { const shown = lt >= 99 ? 99 : lt < 2.2 ? 0 : lt < 2.35 ? 4 : 99;
+    if (shown) piece(ctx, s, 'B.hand', 1150, 965, -3, [0, 0, 0], c => { const b = hand(c, 'NOT A CAMERA', 0, 0, 78, 'B', s, { count: shown }); const p = P(lt, 2.55, 0.17); if (p > 0) crossOut(c, b, 6, 11, 'B.x', s, p, { w: 10 }); }); }
+  { const p = P(lt, 2.4, 0.25); if (p > 0) overInk(ctx, (d, col) => doodle(d, DOODLE.arrow(1130, 905, 905, 690, 0.18, rng('ba', 1)), 'B.arrow', s, { w: 9, color: col, prog: p })); }
+  return { lid: 'left', dust: 2 };
+}
+
+function sceneColour(ctx, lt, s) {
+  // teal paint block, torn all round (printed a few px off register)
+  piece(ctx, s, 'C.teal', 6, -4, -1.5, S(lt, 0), c => { const Q = CUTS.teal || (CUTS.teal = cutShape([[40, 40], [1210, 18], [1235, 800], [60, 815]], 't', 61, { tAmp: 13 })); c.fillStyle = TEAL; path(c, Q); c.fill(); tornRim(c, Q, '#fff', 6, 61); });
+  // the moon printed as dots over the teal (halftone over colour)
+  piece(ctx, s, 'C.moon', 430, 330, 0, S(lt, 0.17), c => { const p = PREP.moonC; c.save(); c.beginPath(); c.arc(0, 0, 236, 0, TAU); c.clip(); c.drawImage(p.cv, -p.outW / 2, -p.outH / 2); c.restore(); });
+  // stripes, lower right
+  piece(ctx, s, 'C.str', 1690, 700, 4, S(lt, 0.4), c => { const Q = cutShape(rectPoly(-280, -150, 600, 300, 10, 6), 'c', 16); stripesIn(c, Q, 24, 22, -45); });
+  // orange fire behind the rocket (re-drawn every step, so it flickers)
+  piece(ctx, s, 'C.fire', 1060, 700, 0, S(lt, 0.92), c => {
+    const fire = (R0, k, sd) => { const Q = [], r = rng('fire', sd, s); const n = 15, ph = r() * TAU; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * TAU + ph * 0.02, tip = i % 2 === 0, up = Math.max(0, -Math.sin(a)); const rr = R0 * (tip ? 1 + 0.25 * r() + 0.45 * up * r() : 0.68 + 0.12 * r()); Q.push([Math.cos(a) * rr * 1.08, Math.sin(a) * rr * (1 + 0.35 * up) * k]); } return Q; };
+    const o = fire(330, 1, 1), yel = fire(185, 0.9, 2).map(p => [p[0], p[1] + 40]);
+    c.save(); c.translate(7, -5); c.fillStyle = ORANGE; path(c, catmull([...o, o[0]], 3)); c.fill(); c.fillStyle = YELLOW; path(c, catmull([...yel, yel[0]], 3)); c.fill(); c.restore();
+    dotsIn(c, catmull([...o, o[0]], 3), 16, 45, (u, v) => clamp(Math.hypot(u - 0.5, (v - 0.55) * 1.1) * 2.4 - 0.55, 0, 0.8));
+  });
+  // the rocket, cut out
+  piece(ctx, s, 'C.rkt', 820, 26, 0.7, E(lt, 0.5, 0.58, [0, 900, 0]), c => photoPiece(c, 'launch', POLY.launch, 'ccccccccccccccccccccttcccccc', 71));
+  // the crowd from behind, a torn strip along the bottom
+  piece(ctx, s, 'C.crowd', -30, 768, -1.3, E(lt, 0.25, 0.42, [0, 420, 0]), c => {
+    const p = PREP.crowd, Q = CUTS.crowd || (CUTS.crowd = cutShape([[0, 0], [1990, 0], [1990, 345], [0, 345]], 'tctc', 81, { tAmp: 8 }));
+    sheet(c, Q, '#fff'); c.save(); path(c, Q); c.clip(); c.drawImage(p.cv, 0, 0, 1990, 1990 * p.outH / p.outW); c.restore();
+  });
+  if (lt >= 0.75) { tape(ctx, 70, 790, 140, 46, -58, 31); tape(ctx, 1860, 770, 150, 46, 52, 32); }
+  // labels
+  piece(ctx, s, 'C.l1', 1300, 160, 2.5, S(lt, 1.1), c => label(c, 'test transmission', { size: 84, seed: 11, inv: true }));
+  piece(ctx, s, 'C.l2', 1420, 258, -1.5, E(lt, 1.25, 0.25, [500, 0, 0]), c => label(c, 'ch.00 / in colour', { size: 46, seed: 12 }));
+  // typed slip
+  piece(ctx, s, 'C.tw', 1350, 360, -2, E(lt, 1.4, 0.25, [600, 0, 0]), c => {
+    const Q = cutShape(rectPoly(0, 0, 470, 120, 6, 13), 'ctcc', 13, { tAmp: 4 }); sheet(c, Q, '#fff');
+    typewriter(c, ['t-minus nothing.', 'we are already on air.'], 24, 48, 30, 'C', lt >= 99 ? 1e9 : Math.floor(P(lt, 1.5, 0.7) * 40));
+  });
+  if (lt >= 1.45) tape(ctx, 1370, 352, 110, 40, -30, 33);
+  // doodles: stars round the moon, a glow, an arrow from the crowd
+  { const p = P(lt, 1.6, 0.4); if (p > 0) {
+    doodle(ctx, [DOODLE.star(160, 120, 34, rng('s1', 1)), DOODLE.star(735, 520, 26, rng('s2', 1)), DOODLE.star(700, 110, 20, rng('s3', 1))], 'C.stars', s, { w: 6, prog: p });
+    const glow = []; for (let k = 0; k < 9; k++) { const a = (-160 + k * 16) * DEG; glow.push([[430 + Math.cos(a) * 262, 330 + Math.sin(a) * 262], [430 + Math.cos(a) * 310, 330 + Math.sin(a) * 310]]); }
+    doodle(ctx, glow, 'C.glow', s, { w: 6, prog: p });
+  } }
+  { const p = P(lt, 2.0, 0.25); if (p > 0) doodle(ctx, DOODLE.arrow(620, 760, 900, 470, -0.2, rng('ca', 1)), 'C.arrow', s, { w: 9, prog: p }); }
+  return { dust: 3, paper: PAPER_COL };
+}
+
+function sceneEnd(ctx, lt, s) {
+  ctx.fillStyle = INK; ctx.fillRect(-40, -40, W + 80, H + 80);
+  piece(ctx, s, 'D.l1', 560, 560, -2, S(lt, 0), c => label(c, 'test transmission', { size: 120, seed: 21 }));
+  piece(ctx, s, 'D.tw', 720, 660, 1.5, S(lt, 0.17), c => { const Q = cutShape(rectPoly(0, 0, 420, 70, 5, 22), 'cctc', 22, { tAmp: 4 }); sheet(c, Q, '#fff', { shadow: 0 }); typewriter(c, ['end of test.'], 22, 47, 30, 'D'); });
+  overInk(ctx, (d, col) => doodle(d, DOODLE.arcs(1460, 520, [50, 90, 135], -60, 60, rng('ea', s)), 'D.arcs', s, { w: 8, color: col }));
+  return { dust: 4 };
+}
+
+/* =====================================================================================================
+   draw(mode, t)
+   ===================================================================================================== */
+const IDENT = [   // [start, end, what] in seconds; every boundary sits on a 12 fps step
+  [0, 2 / 12, 'black'], [2 / 12, 39 / 12, 'title'], [39 / 12, 40 / 12, 'white'], [40 / 12, 75 / 12, 'object'],
+  [75 / 12, 77 / 12, 'black'], [77 / 12, 102 / 12, 'colour'], [102 / 12, 103 / 12, 'black'], [103 / 12, 112 / 12, 'colour2'],
+  [112 / 12, 118 / 12, 'end'], [118 / 12, 10.01, 'black'],
+];
+function render(what, lt, s) {
+  const ctx = sctx, r = rng('cam', s);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, (r() - 0.5) * 3, (r() - 0.5) * 3);    // the whole page shifts a little each copy
+  let o = { dust: 9 };
+  if (what === 'black') { ctx.fillStyle = INK; ctx.fillRect(-40, -40, W + 80, H + 80); }
+  else if (what === 'white') { o = { dust: 8 }; }
+  else if (what === 'title') o = sceneTitle(ctx, lt, s);
+  else if (what === 'object') o = sceneObject(ctx, lt, s);
+  else if (what === 'colour') o = sceneColour(ctx, lt, s);
+  else if (what === 'end') o = sceneEnd(ctx, lt, s);
+  return o;
+}
+window.draw = (mode, t) => {
+  const { s, tq } = clock(t);
+  let what, lt = 99, o;
+  if (mode === 'sf1') what = 'title'; else if (mode === 'sf2') what = 'object'; else if (mode === 'sf3') what = 'colour';
+  else {
+    const seg = IDENT.find(g => tq >= g[0] - 1e-6 && tq < g[1] - 1e-6) || IDENT[IDENT.length - 1];
+    what = seg[2]; lt = tq - seg[0];
+    if (what === 'colour2') { what = 'colour'; lt = tq - IDENT[5][0]; }
+  }
+  o = render(what, lt, s);
+  const gr = rng('ghost', s)();                                         // now and then the copy slips
+  if (mode === 'ident' && gr < 0.1) o.ghost = [4 + gr * 40, -2 - gr * 20, 0.45];
+  if (mode === 'sf1') o.ghost = null;
+  photocopy(s, o);
+};
+
+/* ---------- load ---------- */
+(async () => {
+  await Promise.all(Object.entries(SRC).map(([k, u]) => new Promise((res, rej) => { const i = new Image(); i.onload = () => { IM[k] = i; res(); }; i.onerror = () => rej(new Error('image ' + u)); i.src = u; })));
+  await Promise.all(['70px ZMarker', '40px ZSalt', '30px ZType', '600 40px Inter'].map(f => document.fonts.load(f)));
+  makeTextures();
+  const mw = IM.moon.naturalWidth, mh = IM.moon.naturalHeight, mr = MOON.r * mw * 1.0;
+  const mcrop = [(MOON.cx * mw - mr) / mw, (MOON.cy * mh - mr) / mh, 2 * mr / mw, 2 * mr / mh];
+  prep('station', 'station', [0.27, 0.06, 0.70, 0.77], 630, { mode: 'mixed', cell: 8, angle: 45, lo: 0.14, hi: 0.86, thr: 0.8, bg: '#fff' });
+  prep('moonA', 'moon', mcrop, 540, { mode: 'halftone', cell: 14, angle: 45, lo: 0.22, hi: 0.95, gamma: 1.2, bg: '#fff', min: 0.05 });
+  prep('moonC', 'moon', mcrop, 490, { mode: 'halftone', cell: 13, angle: 15, lo: 0.25, hi: 0.95, gamma: 1.3, bg: null, min: 0.08 });
+  prep('camera', 'camera', [0.20, 0.12, 0.56, 0.70], 760, { mode: 'mixed', cell: 8, angle: 45, lo: 0.08, hi: 0.92, thr: 0.78, bg: '#fff' });
+  prep('launch', 'launch', [0.28, 0.0, 0.50, 0.54], 567, { mode: 'mixed', cell: 8, angle: 45, lo: 0.15, hi: 0.9, thr: 0.8, bg: '#fff' });
+  prep('crowd', 'crowd', [0.05, 0.79, 0.68, 0.18], 1000, { mode: 'mixed', cell: 7, angle: 45, lo: 0.08, hi: 0.85, thr: 0.62, bg: '#fff' });
+  window.READY = true;
+})().catch(e => { console.error(e.message || e); });
+</script>
+</body>
+</html>

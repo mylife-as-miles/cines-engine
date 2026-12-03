@@ -3,7 +3,7 @@
 
 Chromium no longer renders Type 1 fonts, so the page loads this OTF with @font-face instead.
 Needs fontTools (pip install fonttools). Usage:
-    python3 tools/convert_courier.py /usr/share/fonts/X11/Type1/c0419bt_.pfb src/fonts/Courier10Pitch.otf
+    python3 src/fonts/convert_courier.py /usr/share/fonts/X11/Type1/c0419bt_.pfb src/fonts/Courier10Pitch.otf
 
 Licence (from /usr/share/doc/xfonts-scalable/copyright): (c) Copyright 1989-1992, Bitstream Inc.,
 Cambridge, MA. "You are hereby granted permission under all Bitstream propriety rights to use, copy,
