@@ -106,18 +106,52 @@ def norm(w):
     return re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'"))
 
 
+def pieces(y, sr, maxlen=24.0, minpause=0.18):
+    """Cut a chapter at its pauses into pieces of at most maxlen seconds (Whisper's long-audio chunking looped and doubled
+    passages on whole chapters; short pieces cut at silence have neither problem)."""
+    import numpy as np
+    hop = int(0.01 * sr); fr = np.array([np.sqrt(np.mean(y[i:i + hop] ** 2)) for i in range(0, len(y) - hop, hop)])
+    quiet = fr < max(1e-6, fr.max()) * 10 ** (-38 / 20)
+    gaps, i = [], 0
+    while i < len(quiet):                       # pause centres (s) of runs of quiet frames at least minpause long
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]:
+                j += 1
+            if (j - i) * 0.01 >= minpause:
+                gaps.append((i + j) / 2 * 0.01)
+            i = j
+        else:
+            i += 1
+    cuts, start, dur = [0.0], 0.0, len(y) / sr
+    while dur - start > maxlen:
+        cand = [g for g in gaps if start + 4 < g <= start + maxlen]
+        start = cand[-1] if cand else start + maxlen
+        cuts.append(start)
+    return cuts + [dur]
+
+
 def words():
     import numpy as np, librosa, torch
     from transformers import pipeline
     torch.set_num_threads(2)
     L = json.load(open(os.path.join(ROOT, 'audio/vo/lines.json')))
     x, _ = librosa.load(os.path.join(ROOT, 'out/vo/narration.wav'), sr=16000, mono=True)
-    asr = pipeline('automatic-speech-recognition', model='openai/whisper-small.en', device='cpu', chunk_length_s=28)
+    asr = pipeline('automatic-speech-recognition', model='openai/whisper-small.en', device='cpu')
     out = []
     for ch in L['lines']:
         a, b = int(max(0, ch['start'] - 0.05) * 16000), int((ch['end'] + 0.05) * 16000)
-        r = asr({'raw': x[a:b], 'sampling_rate': 16000}, return_timestamps='word', batch_size=1)
-        got = [[c['text'].strip(), c['timestamp'][0], c['timestamp'][1]] for c in r['chunks'] if c['text'].strip()]
+        y = x[a:b]; cuts = pieces(y, 16000)
+        got = []
+        for p0, p1 in zip(cuts[:-1], cuts[1:]):
+            seg = y[int(p0 * 16000):int(p1 * 16000)]
+            r = asr({'raw': seg, 'sampling_rate': 16000}, return_timestamps='word', generate_kwargs={'max_new_tokens': 220})
+            for c in r['chunks']:
+                if not c['text'].strip():
+                    continue
+                t0 = (c['timestamp'][0] or 0) + p0
+                t1 = (c['timestamp'][1] if c['timestamp'][1] is not None else (c['timestamp'][0] or 0) + 0.3) + p0
+                got.append([c['text'].strip(), t0, min(t1, p1)])
         want = ch['text'].replace('—', ' ').split()
         sm = difflib.SequenceMatcher(a=[norm(g[0]) for g in got], b=[norm(w) for w in want], autojunk=False)
         fixed = 0
@@ -126,10 +160,8 @@ def words():
                 for k in range(i2 - i1):
                     got[i1 + k][0] = want[j1 + k]; fixed += tag == 'replace'
         for w, t0, t1 in got:
-            t0 = (t0 or 0) + a / 16000
-            t1 = (t1 if t1 is not None else t0 + 0.3 - a / 16000) + a / 16000
-            out.append({'w': w, 't0': round(t0, 3), 't1': round(min(t1, ch['end'] + 0.05), 3), 'chapter': ch['id']})
-        print(ch['id'], f'{len(got)} words heard, {len(want)} in the script, {fixed} respelled, ratio {sm.ratio():.3f}')
+            out.append({'w': w, 't0': round(t0 + a / 16000, 3), 't1': round(t1 + a / 16000, 3), 'chapter': ch['id']})
+        print(ch['id'], f'{len(cuts) - 1} pieces, {len(got)} words heard, {len(want)} in the script, {fixed} respelled, ratio {sm.ratio():.3f}', flush=True)
     json.dump({'source': 'out/vo/narration.wav (' + L.get('engine', '') + ', ' + L['voice'] + ')', 'cuts_src_s': [], 'words': out},
               open(os.path.join(ROOT, 'audio/vo/words.json'), 'w'), indent=0)
     print(len(out), 'words')

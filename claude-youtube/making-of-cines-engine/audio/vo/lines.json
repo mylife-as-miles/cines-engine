@@ -5,8 +5,8 @@
  "lines": [
   {
    "id": "C01",
-   "start": 0.0,
-   "end": 34.938,
+   "start": 12.0,
+   "end": 46.938,
    "text": "Two films, one film-maker, and Claude. Osita Miles wrote both stories. Claude wrote the prompts, built the tools, and did the cleaning, mixing and checking. The first is live action, made in six days. Some scenes work. The film is on hold. The second is a cartoon comedy, made in twenty-nine hours. It's finished. Here's the twist. Claude can't watch a film or hear a song the way you do. So we gave it eyes, ears and a handbook. Here's how all three work, and how to build your own.",
    "lines": [
     "C01_01",
@@ -24,8 +24,8 @@
   },
   {
    "id": "C02",
-   "start": 35.938,
-   "end": 57.967,
+   "start": 47.938,
+   "end": 69.967,
    "text": "First, the engine, and a recipe to build one. Then the live-action film, from script to the day we stopped. Then the cartoon, from script to final mix. Then the sound, the reviews, and where it all falls short. Each step ends with one thing worth copying.",
    "lines": [
     "C02_01",
@@ -37,8 +37,8 @@
   },
   {
    "id": "C03",
-   "start": 58.967,
-   "end": 118.621,
+   "start": 70.967,
+   "end": 130.621,
    "text": "cines-engine is one repository: a single folder, kept in git, that holds every film. Inside are six studios, one for each kind of video. Films drawn in code live behind one door. Films made with video models, behind another. Each production gets its own folder, built the same way every time. A decisions file holds every choice the author settles, with its reason, so later sessions start from it. Each production also lives on its own branch. When the author says it's finished, it merges into the main line. Then comes the step that makes it an engine: Claude writes down what that film taught. The handbook is a Claude Code skill. Claude loads it for any video job, even if nobody says its name. To use it, Osita simply asks for a film. Claude restates the brief, starts the branch and folder, and asks only what it can't decide. Copy this: the handbook only describes finished, accepted work.",
    "lines": [
     "C03_01",
@@ -54,6 +54,348 @@
     "C03_11",
     "C03_12",
     "C03_13"
+   ]
+  },
+  {
+   "id": "C04",
+   "start": 131.621,
+   "end": 212.327,
+   "text": "Want your own? Here's the recipe. Start with one repository, sorted by kind of video, one folder per production. Write a skill whose description makes it load on any video request. Write one reference per studio, only from finished work, with exact commands. Ship a few small scripts with it. The most useful one turns a video into a single page of frames. That's how Claude looks at a film. Write the way of working down, in order: decide, look, build, check. Build the picture in code wherever you can. Seed every random number, so every frame repeats exactly. Install the sound tools, so Claude has ears. Connect the paid services, and keep every key out of the repository. Quote the cost first. Nothing paid runs without the author's go. Have fresh reviewers judge the work before the author sees it. Split big jobs across a team of agents, each owning its own files. And when a film is done, deliver it, document it, merge it, and teach the skill. Claude's machine is small: four cores, about fifteen gigabytes of memory, no graphics card. If you copy one step, copy the last. Every film should make the handbook better.",
+   "lines": [
+    "C04_01",
+    "C04_02",
+    "C04_03",
+    "C04_04",
+    "C04_05",
+    "C04_06",
+    "C04_07",
+    "C04_08",
+    "C04_09",
+    "C04_10",
+    "C04_11",
+    "C04_12",
+    "C04_13",
+    "C04_14",
+    "C04_15",
+    "C04_16",
+    "C04_17",
+    "C04_18"
+   ]
+  },
+  {
+   "id": "C05",
+   "start": 213.327,
+   "end": 258.826,
+   "text": "Now the first film, The Weight of Heaven. A floating kingdom is sinking under its own weight. The admiral sent to save it brings it down instead. Osita wrote the screenplay and the visual bible. Claude broke the script into beats. A beat is one change. Then into shots, one paid generation each. At the bible's pace, the film ran fourteen minutes. Osita cut it to six minutes forty. Two paid rounds of one scene, staged just as written, came back wrong. Osita's note: remove what is not good. The screenplay may have them tripping, but remove that. Copy this: the screenplay is not law. Cut what won't work on screen before you pay for it.",
+   "lines": [
+    "C05_01",
+    "C05_02",
+    "C05_03",
+    "C05_04",
+    "C05_05",
+    "C05_06",
+    "C05_07",
+    "C05_08",
+    "C05_09",
+    "C05_10",
+    "C05_11"
+   ]
+  },
+  {
+   "id": "C06",
+   "start": 259.826,
+   "end": 332.389,
+   "text": "Osita's bible sets the look in four words: light above, heavy below. Each accent colour belongs to one thing only. For the camera, Osita chose Denis Villeneuve. For the storytelling, James Cameron. Borrow the method. Never copy a frame. From one, a small figure in a huge frame. From the other, real weight. Osita sent composition reels too. Since then, every shot names one composition. And every shot has a person in it, or a written reason why not. Midway, Osita asked: does this pass for a Villeneuve film? Three independent critics compared it with about two hundred and forty of his frames. All three said no. Their rules became the standard: one light plan per scene, and nobody looks into the lens. At the very end, Claude designed a wide: square on, centred, balanced. It passed every measurement. Osita said it looked like a toy. Nothing stood in front of anything. Copy this: depth before symmetry. A foreground, an angle, a person near the lens.",
+   "lines": [
+    "C06_01",
+    "C06_02",
+    "C06_03",
+    "C06_04",
+    "C06_05",
+    "C06_06",
+    "C06_07",
+    "C06_08",
+    "C06_09",
+    "C06_10",
+    "C06_11",
+    "C06_12",
+    "C06_13",
+    "C06_14",
+    "C06_15",
+    "C06_16"
+   ]
+  },
+  {
+   "id": "C07",
+   "start": 333.389,
+   "end": 395.03,
+   "text": "Osita's order: references before video, and places before people. Locations took five rounds. Later rounds kept the winners attached, so every place agrees. There are no actors. So each character was first cast as an original person, in one still. Once Osita approved the face, it became a sheet. One candidate per image: Osita's rule, after Claude made a batch in pairs. A take gets at most eight images, in a stated order. And the model takes its light from the picture you attach. A flat green reference gave a flat green shot. So Claude relit references first, for free. For study, Claude read StillsLab, a library of film stills. Its terms forbid bulk copying, so none of its frames went into the repository. Copy this: whatever you attach comes back. Crop each reference to the one thing the shot needs.",
+   "lines": [
+    "C07_01",
+    "C07_02",
+    "C07_03",
+    "C07_04",
+    "C07_05",
+    "C07_06",
+    "C07_07",
+    "C07_08",
+    "C07_09",
+    "C07_10",
+    "C07_11"
+   ]
+  },
+  {
+   "id": "C08",
+   "start": 396.03,
+   "end": 453.362,
+   "text": "Every take is driven by Osita's own template: the auteur video prompt. Its first rule: no generic prose. Every line names this film's own things. It opens with what the scene does. Then locks: who each person is, what they wear, where everything stands. Each speaker's voice is one fixed paragraph, pasted unchanged into every prompt. Then every shot, second by second, down to how it ends. And last, the feeling the take must leave behind. Here's one as sent: a gloved hand lifts a stone off a sheet of paper. One image, five seconds. It came back right first time. But look at its last section. It describes a picture, not a feeling. That drift ran for thirty prompts. Then Osita pasted the template back and asked: are you still using my prompt? Copy this: check every prompt against the template, section by section.",
+   "lines": [
+    "C08_01",
+    "C08_02",
+    "C08_03",
+    "C08_04",
+    "C08_05",
+    "C08_06",
+    "C08_07",
+    "C08_08",
+    "C08_09",
+    "C08_10",
+    "C08_11",
+    "C08_12",
+    "C08_13"
+   ]
+  },
+  {
+   "id": "C09",
+   "start": 454.362,
+   "end": 512.952,
+   "text": "Nothing is generated before Osita has seen it. Claude builds a package: storyboard, images in order, exact prompt, settings and price. An independent reviewer reads it cold. Then Osita says go, or doesn't. One take each, at draft size. Osita ruled out paying for the top resolution. The early takes ran on Seedance, paid by the second: about twenty-two cents. Then, mid-film, the account answered: exhausted balance. Osita moved the work to Higgsfield, and asked to try a model called MAGI-2. It animates a still you've approved, and gives about twice the movement asked. One early take had a rough block-out video attached. The model copied its flat, centred frames. Osita: it's not cinematic. Only use image references. Copy this: try anything new alone, in a short take, before paying for the whole scene.",
+   "lines": [
+    "C09_01",
+    "C09_02",
+    "C09_03",
+    "C09_04",
+    "C09_05",
+    "C09_06",
+    "C09_07",
+    "C09_08",
+    "C09_09",
+    "C09_10",
+    "C09_11"
+   ]
+  },
+  {
+   "id": "C10",
+   "start": 513.952,
+   "end": 558.945,
+   "text": "Every cut is a script and an edit list, so any version can be rebuilt. Many fixes were free: a stray man painted out, a frozen cloud made to drift. The grade is three looks, built in code. No other film's frames were matched. The video model's own sound is only a guide. Osita asked for effects made locally, with Stable Audio. Claude made twenty-five, and checked them with an ear model. Its Lyria song and string theme aren't cleared, so you won't hear them here. Then the toy wide came back, and Osita paused the film. Osita said we'd continue it later. It waits at cut thirty-two. Copy this: edit before you pay for another take.",
+   "lines": [
+    "C10_01",
+    "C10_02",
+    "C10_03",
+    "C10_04",
+    "C10_05",
+    "C10_06",
+    "C10_07",
+    "C10_08",
+    "C10_09",
+    "C10_10"
+   ]
+  },
+  {
+   "id": "C11",
+   "start": 559.945,
+   "end": 607.884,
+   "text": "The second film, The D-Word. Hell is an office, and nobody on Earth is dying. So the work stops, and Stan, the manager, finds out everyone has a life except him. Osita wrote the treatment and the screenplay, and sent the sheets. The treatment's aim: laugh at Stan before understanding him. And Hell stays bright. Stan is lonely in a world still having fun. On day one, Osita made Stan the boss. Osita's reason: he has authority, but he has no life. A line Claude proposes stays marked proposed until Osita says yes. Four never got a yes, so that scene plays as wordless chatter. Copy this: for every proposed line, write what happens if it's refused.",
+   "lines": [
+    "C11_01",
+    "C11_02",
+    "C11_03",
+    "C11_04",
+    "C11_05",
+    "C11_06",
+    "C11_07",
+    "C11_08",
+    "C11_09",
+    "C11_10"
+   ]
+  },
+  {
+   "id": "C12",
+   "start": 608.884,
+   "end": 671.106,
+   "text": "This film is drawn, not shot: 2D cel animation. Osita stopped Claude early: no camera words. This is not 3D. So Claude rewrote the template in an animator's words. Same sections, same order. A shot is described by what fills the frame, not by a lens. One painted light plan for the whole film: cream ceiling light, lava glowing behind the windows. For study, Claude looked through nearly three thousand frames in StillsLab. Each pick says what it's for: a grin held too long, for Stan's forced laugh. Osita also connected FrameThrower, or, in their words, the flame throwers. It found an anime where Hell is a bureaucracy. None of these is ever attached. Only the film's own pictures go to the model. And once the model has drawn a place, its last frame becomes the next take's reference. Copy this: match what was drawn, not what was planned.",
+   "lines": [
+    "C12_01",
+    "C12_02",
+    "C12_03",
+    "C12_04",
+    "C12_05",
+    "C12_06",
+    "C12_07",
+    "C12_08",
+    "C12_09",
+    "C12_10",
+    "C12_11",
+    "C12_12"
+   ]
+  },
+  {
+   "id": "C13",
+   "start": 672.106,
+   "end": 714.629,
+   "text": "Who pressed the button? For the story takes, Osita did. All fourteen were made in CapCut, on its free credits, from Claude's packages. Each take is one thirty-second generation with its own cuts inside, so a scene plays whole. A package holds the dialogue, word for word, and the images in their numbered order. It lists Claude's choices for Osita to overrule, and names every earlier fault. It even flags what a content filter might refuse. In take five, all eight lines came back word for word, in order, once each. Copy this: write the last take's mistakes into the next prompt.",
+   "lines": [
+    "C13_01",
+    "C13_02",
+    "C13_03",
+    "C13_04",
+    "C13_05",
+    "C13_06",
+    "C13_07",
+    "C13_08"
+   ]
+  },
+  {
+   "id": "C14",
+   "start": 715.629,
+   "end": 780.293,
+   "text": "Every take came back with faults. Most were fixed for free, in code. First, the watermark in the corner. Filling it in smeared nearby lines. So Claude worked out how the see-through mark was blended, and took it back out. Then the cel pass. Osita asked for it to feel more hand-drawn. Each drawing is held two frames, like hand animation, and every line is inked again. Flattening the shading afterwards broke faces and turned eye whites blue. The flat look has to be in the drawing the model is given. Then the faults, with a fix script for most takes. A character drawn twice. Stan mixed with Gary. A countdown counting up. Stan's name typed wrong. Karen dissolving as she walks out. Each take was checked cut by cut: every character against its sheet, every word by Whisper. Only where code couldn't fix it did Claude pay, after Osita said go. Copy this: free first. Pay only for what free can't do.",
+   "lines": [
+    "C14_01",
+    "C14_02",
+    "C14_03",
+    "C14_04",
+    "C14_05",
+    "C14_06",
+    "C14_07",
+    "C14_08",
+    "C14_09",
+    "C14_10",
+    "C14_11",
+    "C14_12",
+    "C14_13",
+    "C14_14"
+   ]
+  },
+  {
+   "id": "C15",
+   "start": 781.293,
+   "end": 844.549,
+   "text": "For the intro, Osita asked for a new song from Google's Lyria. After Osita approved the lyrics, one request, about eight cents, made big-band swing. The singer also sang Claude's stage direction, group shout. That bar was cut. The stings after each joke were written as notes in Python, then played through a free synthesizer. A sting starts after the last word, never on it. Some jokes get none. The silence is the joke. The score uses the method of Osita's earlier film, Twelve. Notes are written in code, then played on free sampled instruments. The tune is the song's hook, slowed right down, in a minor key. It enters when Stan starts to be lonely, on solo piano. No swells. On the first final mix, Osita said the effects buried the music. So Claude lowered the takes' own sound between lines, kept every line full, and let the music lead. The announcer was made to sound like office speakers, for free. Copy this: let the music lead the feeling, but never lose a word.",
+   "lines": [
+    "C15_01",
+    "C15_02",
+    "C15_03",
+    "C15_04",
+    "C15_05",
+    "C15_06",
+    "C15_07",
+    "C15_08",
+    "C15_09",
+    "C15_10",
+    "C15_11",
+    "C15_12",
+    "C15_13",
+    "C15_14"
+   ]
+  },
+  {
+   "id": "C16",
+   "start": 845.549,
+   "end": 891.552,
+   "text": "Each CapCut take invents its own voices, so Stan could sound different from scene to scene. Osita asked to fix it with Higgsfield's Seed Audio, and approved twenty credits. Osita picked one reference voice per character. Claude split each take into voice and room, and had forty-two lines spoken again. Every measurement said it worked: every word right, every voice closer to its reference. Nobody had listened. Osita did. The new voices were bad, they said. They preferred the old. The film went back to its own voices, and kept every picture fix. Copy this: send one test line, beside the old one, before you pay for the rest.",
+   "lines": [
+    "C16_01",
+    "C16_02",
+    "C16_03",
+    "C16_04",
+    "C16_05",
+    "C16_06",
+    "C16_07",
+    "C16_08",
+    "C16_09"
+   ]
+  },
+  {
+   "id": "C17",
+   "start": 892.552,
+   "end": 964.755,
+   "text": "Mostly, Claude listens with earshot: free ear models that run on an ordinary processor. Ask it if a sound is a car door closing, and it gives a verdict. It ranks several takes, and finds the best window in a long one. Bells for a game film were heard as a doorbell, until a deeper prompt passed. Effects come from Stable Audio, run locally on the processor, for free. Describe the texture, the source and the space. Never ask it for no music. It doesn't hear the no. Tiny clicks and latches come from free recordings instead. Score and songs can come from Google's Lyria, about eight cents a cue. It comes back in any key, so Claude measures it and shifts it. Voices come from Gemini, reading this to you now, or Kokoro, or ElevenLabs. A separator splits voice from music. Whisper times every word. And every mix is measured: louder for YouTube, quieter for film. Its limits: it calls synthetic voices robotic, and misses quiet music under loud sound. So the handbook's rule is plain: Claude measures. The author's ears decide.",
+   "lines": [
+    "C17_01",
+    "C17_02",
+    "C17_03",
+    "C17_04",
+    "C17_05",
+    "C17_06",
+    "C17_07",
+    "C17_08",
+    "C17_09",
+    "C17_10",
+    "C17_11",
+    "C17_12",
+    "C17_13",
+    "C17_14",
+    "C17_15"
+   ]
+  },
+  {
+   "id": "C18",
+   "start": 965.755,
+   "end": 1013.362,
+   "text": "The handbook has changed twenty times since it was born. Big jobs go to a team of agents, each owning its own files. One orchestrator passes messages, saves snapshots, and runs the reviews. Reviewers are fresh agents who have never seen the work. They see the picture alone first, score a fixed list, and name five fixes at most. The lower score counts. Seven Days of No, the first explainer in the series, failed three rounds. It shipped with its gaps said plainly, and Osita signed it off. Between sessions, Claude keeps short notes of Osita's rules, like: the screenplay is not law. Copy this: when two rounds stop improving, stop, and tell the author what's still short.",
+   "lines": [
+    "C18_01",
+    "C18_02",
+    "C18_03",
+    "C18_04",
+    "C18_05",
+    "C18_06",
+    "C18_07",
+    "C18_08",
+    "C18_09",
+    "C18_10"
+   ]
+  },
+  {
+   "id": "C19",
+   "start": 1014.362,
+   "end": 1050.299,
+   "text": "So where does it fall short? Claude can't watch or listen the way you do. It measures. The new voices measured better and sounded worse. The toy wide passed every number. Paid takes went wrong. Two rounds of one scene, about ten dollars, were both refused. The money ran out mid-film, and a Gemini key hit its monthly cap. The handbook has drifted apart across branches. Two hundred and seventy-four lessons from The Weight of Heaven aren't in it yet. And that film is on hold.",
+   "lines": [
+    "C19_01",
+    "C19_02",
+    "C19_03",
+    "C19_04",
+    "C19_05",
+    "C19_06",
+    "C19_07",
+    "C19_08"
+   ]
+  },
+  {
+   "id": "C20",
+   "start": 1051.299,
+   "end": 1082.195,
+   "text": "What did it all cost? The Weight of Heaven: about a hundred and two dollars of generation, plus Higgsfield credits. The D-Word: free CapCut credits, Higgsfield credits for the intro, redraws and voices, and eight cents of music. What we'd keep: nothing paid without a go. Image references only. Free fixes first. The author's ear has the last word. And after every film, teach the handbook.",
+   "lines": [
+    "C20_01",
+    "C20_02",
+    "C20_03",
+    "C20_04",
+    "C20_05",
+    "C20_06",
+    "C20_07"
+   ]
+  },
+  {
+   "id": "C21",
+   "start": 1083.195,
+   "end": 1088.077,
+   "text": "Osita tells the stories. Claude keeps the handbook. Thanks for watching.",
+   "lines": [
+    "C21_01"
    ]
   }
  ]
