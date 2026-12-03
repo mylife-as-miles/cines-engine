@@ -2045,13 +2045,13 @@
    },
    "timing_s": {
     "decode_s": 0.0,
-    "loudness_s": 0.27,
-    "events_s": 0.2,
-    "beats_s": 0.13,
+    "loudness_s": 0.2,
+    "events_s": 0.14,
+    "beats_s": 0.14,
     "cuts_s": 0.0,
-    "tag_events_s": 3.38,
-    "sections_s": 1.76,
-    "total_s": 5.75
+    "tag_events_s": 3.3,
+    "sections_s": 1.72,
+    "total_s": 5.5
    },
    "detail": "normal",
    "summary": "intro.wav: 0:00.00-0:11.57 (11.6 s). Loudness -16.0 LUFS integrated, true peak -1.5 dBTP, LRA 6.4 LU; loudest 0:05.00-0:08.00 (-13.4 LUFS short-term). Quiet tail 1.4 s (drop). Beat grid: ~128 BPM (weak pulse, clarity 0.25, 25 beats). 1 section(s): 0:00.00-0:11.57 inspirational corporate background music, orchestral percussion, triumphant and heroic | also: theme music, soundtrack music, video game music (AST). 31 events (2.7/s); 20 tagged (19 note, 1 riser; tags are hints). Strongest accents over a running bed: 0:00.95 +16 dB (orchestral stab), 0:00.01 +11 dB (orchestral stab), 0:07.49 +10 dB (orchestral stab). Sync to 14 cues: 57% have an onset within 40 ms (chance 24%), 71% within 100 ms, median |offset| 18 ms; 50% land on a strong accent (>= 7 dB over the bed) within 40 ms (chance 6%); 79% on the beat grid (chance 21%); 3 only by a level peak (soft whoosh / swell?); 1 without a hit: 0:07.23.",
@@ -2059,7 +2059,7 @@
    "cached": false
   },
   "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pillow>=10\" (the images extra)",
-  "seconds": 15.9
+  "seconds": 14.6
  },
  "fight": {
   "describe": {
@@ -3331,13 +3331,13 @@
    },
    "timing_s": {
     "decode_s": 0.0,
-    "loudness_s": 0.05,
-    "events_s": 0.08,
-    "beats_s": 0.0,
+    "loudness_s": 0.08,
+    "events_s": 0.06,
+    "beats_s": 0.01,
     "cuts_s": 0.0,
-    "tag_events_s": 2.45,
-    "sections_s": 0.91,
-    "total_s": 3.48
+    "tag_events_s": 1.96,
+    "sections_s": 1.48,
+    "total_s": 3.58
    },
    "detail": "normal",
    "summary": "fight.wav: 0:00.00-0:03.40 (3.4 s). Loudness -16.1 LUFS integrated, true peak -1.5 dBTP; loudest 0:00.00-0:03.00 (-16.4 LUFS short-term). Quiet tail 0.7 s (drop). No steady beat grid. 1 section(s): 0:00.00-0:03.40 epic trailer music?, cymbal roll | also: television (AST). 12 events (3.5/s); 12 tagged (7 note, 3 voice, 2 riser; tags are hints). Strongest accents over a running bed: 0:00.01 +18 dB (orchestral stab), 0:02.17 +0 dB (short vocal sound), 0:00.59 +0 dB (orchestral stab). Sync to 1 cues: 100% have an onset within 40 ms (chance 24%), 100% within 100 ms, median |offset| 12 ms; 100% land on a strong accent (>= 6 dB over the bed) within 40 ms (chance 4%).",
@@ -3345,7 +3345,7 @@
    "cached": false
   },
   "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pillow>=10\" (the images extra)",
-  "seconds": 5.4
+  "seconds": 5.0
  },
  "loop": {
   "describe": {
@@ -4169,7 +4169,7 @@
   "seam": {
    "what": "the last 6 s then the first 6 s (the loop point at 6.0 s)",
    "timeline": {
-    "file": "/tmp/tmpbmhy6tf5/seam.wav",
+    "file": "/tmp/tmp6p85cmpi/seam.wav",
     "video": null,
     "start": 0.0,
     "end": 12.0,
@@ -5642,14 +5642,14 @@
      "ast_section_windows": 2
     },
     "timing_s": {
-     "decode_s": 0.18,
+     "decode_s": 0.11,
      "loudness_s": 0.24,
-     "events_s": 0.24,
-     "beats_s": 0.17,
+     "events_s": 0.18,
+     "beats_s": 0.12,
      "cuts_s": 0.0,
-     "tag_events_s": 3.75,
-     "sections_s": 2.54,
-     "total_s": 7.13
+     "tag_events_s": 3.04,
+     "sections_s": 1.91,
+     "total_s": 5.6
     },
     "detail": "normal",
     "summary": "seam.wav: 0:00.00-0:12.00 (12.0 s). Loudness -20.4 LUFS integrated, true peak -5.1 dBTP, LRA 6.0 LU; loudest 0:01.00-0:04.00 (-18.1 LUFS short-term). Beat grid: ~129 BPM (weak pulse, clarity 0.28, 25 beats). 2 section(s): 0:00.00-0:06.45 inspirational corporate background music, orchestral percussion, triumphant and heroic | also: theme music (AST); 0:06.45-0:12.00 inspirational corporate background music, orchestral percussion, aggressive | also: video game music, soundtrack music (AST). 45 events (3.8/s); 20 tagged (19 note, 1 drum; tags are hints). Strongest accents over a running bed: 0:07.87 +13 dB (orchestral stab), 0:11.60 +12 dB (orchestral stab), 0:00.41 +11 dB (orchestral stab). Sync to 1 cues: 100% have an onset within 40 ms (chance 23%), 100% within 100 ms, median |offset| 21 ms; 0% land on a strong accent (>= 7 dB over the bed) within 40 ms (chance 4%); 100% on the beat grid (chance 22%).",
@@ -5693,7 +5693,7 @@
    },
    "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pil"
   },
-  "seconds": 21.7
+  "seconds": 17.2
  },
  "tome-of-oblivion": {
   "describe": {
@@ -7223,13 +7223,13 @@
    },
    "timing_s": {
     "decode_s": 0.0,
-    "loudness_s": 0.09,
+    "loudness_s": 0.11,
     "events_s": 0.1,
-    "beats_s": 0.07,
+    "beats_s": 0.05,
     "cuts_s": 0.0,
-    "tag_events_s": 2.2,
-    "sections_s": 1.34,
-    "total_s": 3.8
+    "tag_events_s": 2.51,
+    "sections_s": 1.71,
+    "total_s": 4.48
    },
    "detail": "normal",
    "summary": "tome-of-oblivion.wav: 0:00.00-0:06.48 (6.5 s). Loudness -16.0 LUFS integrated, true peak -1.5 dBTP, LRA 3.2 LU; loudest 0:01.00-0:04.00 (-14.8 LUFS short-term). Quiet tail 1.3 s (drop). Beat grid: ~127 BPM (weak pulse, clarity 0.16, 14 beats). 1 section(s): 0:00.00-0:06.48 cinematic orchestral music, orchestral percussion, triumphant and heroic | also: television, theme music (AST). 14 events (2.2/s); 14 tagged (13 note, 1 ui; tags are hints). Strongest accents over a running bed: 0:03.01 +25 dB (orchestral stab), 0:00.57 +8 dB (orchestral stab), 0:01.28 +6 dB (orchestral stab). Sync to 6 cues: 50% have an onset within 40 ms (chance 17%), 67% within 100 ms, median |offset| 53 ms; 33% land on a strong accent (>= 8 dB over the bed) within 40 ms (chance 5%); 50% on the beat grid (chance 21%); 1 met by a whoosh / riser peak; 1 without a hit: 0:01.65.",
@@ -7237,7 +7237,7 @@
    "cached": false
   },
   "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pillow>=10\" (the images extra)",
-  "seconds": 6.0
+  "seconds": 6.7
  },
  "the-final-examination": {
   "describe": {
@@ -9039,13 +9039,13 @@
    },
    "timing_s": {
     "decode_s": 0.0,
-    "loudness_s": 0.13,
-    "events_s": 0.17,
-    "beats_s": 0.14,
+    "loudness_s": 0.15,
+    "events_s": 0.14,
+    "beats_s": 0.08,
     "cuts_s": 0.0,
-    "tag_events_s": 3.95,
-    "sections_s": 1.33,
-    "total_s": 5.72
+    "tag_events_s": 3.53,
+    "sections_s": 1.58,
+    "total_s": 5.49
    },
    "detail": "normal",
    "summary": "the-final-examination.wav: 0:00.00-0:07.40 (7.4 s). Loudness -16.0 LUFS integrated, true peak -1.5 dBTP, LRA 18.7 LU; loudest 0:00.50-0:03.50 (-15.1 LUFS short-term). Quiet tail 2.3 s (drop). Beat grid: ~128 BPM (clear pulse, clarity 0.42, 16 beats). 1 section(s): 0:00.00-0:07.40 cinematic orchestral music, orchestral percussion | also: television (AST). 22 events (3.0/s); 20 tagged (18 note, 1 drum, 1 riser; tags are hints). Strongest accents over a running bed: 0:02.30 +25 dB (orchestral stab), 0:02.82 +18 dB (orchestral stab), 0:04.57 +10 dB (orchestral stab). Sync to 7 cues: 86% have an onset within 40 ms (chance 26%), 100% within 100 ms, median |offset| 9 ms; 14% land on a strong accent (>= 9 dB over the bed) within 40 ms (chance 6%); 57% on the beat grid (chance 21%).",
@@ -9053,7 +9053,7 @@
    "cached": false
   },
   "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pillow>=10\" (the images extra)",
-  "seconds": 8.4
+  "seconds": 7.5
  },
  "the-theory-of-everything": {
   "describe": {
@@ -10793,13 +10793,13 @@
    },
    "timing_s": {
     "decode_s": 0.0,
-    "loudness_s": 0.12,
-    "events_s": 0.15,
-    "beats_s": 0.1,
+    "loudness_s": 0.11,
+    "events_s": 0.09,
+    "beats_s": 0.07,
     "cuts_s": 0.0,
-    "tag_events_s": 3.54,
-    "sections_s": 1.63,
-    "total_s": 5.54
+    "tag_events_s": 3.46,
+    "sections_s": 1.44,
+    "total_s": 5.17
    },
    "detail": "normal",
    "summary": "the-theory-of-everything.wav: 0:00.00-0:06.37 (6.4 s). Loudness -16.0 LUFS integrated, true peak -1.5 dBTP, LRA 5.3 LU; loudest 0:01.50-0:04.50 (-14.8 LUFS short-term). Quiet lead-in 0.3 s (drop) and tail 1.3 s (drop). Beat grid: ~128 BPM (clear pulse, clarity 0.44, 14 beats). 1 section(s): 0:00.00-0:06.37 inspirational corporate background music, orchestral percussion, triumphant and heroic | also: television, theme music (AST). 19 events (3.0/s); 19 tagged (19 note; tags are hints). Strongest accents over a running bed: 0:02.15 +38 dB (orchestral stab), 0:00.21 +24 dB (orchestral stab), 0:02.70 +23 dB (orchestral stab). Sync to 7 cues: 29% have an onset within 40 ms (chance 30%), 71% within 100 ms, median |offset| 47 ms; 0% land on a strong accent (>= 32 dB over the bed) within 40 ms (chance 7%); 29% on the beat grid (chance 21%); 1 met by a whoosh / riser peak; 1 without a hit: 0:00.00.",
@@ -10807,7 +10807,7 @@
    "cached": false
   },
   "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pillow>=10\" (the images extra)",
-  "seconds": 7.6
+  "seconds": 7.1
  },
  "victory": {
   "describe": {
@@ -11239,68 +11239,92 @@
    "summary": "5.97 s 6 separate events, tonal, pitch ~74 Hz (D2) (attack 235 ms, decays in 2.8 s). Music (AudioSet Music 0.87). Unvalidated hints - genre: uplifting orchestral film score (z +3.2), cinematic orchestral music (z +3.0); mood (wrong for ~1 in 5 tracks in a test): triumphant and heroic music (z +3.6). No sound-effect description stands out (closest: a big braam z +1.6, a success chime z +1.4; tentative). AudioSet: Music 0.87, Television 0.76, Theme music 0.20. peak -1.6 dBFS, -16.0 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -64 dBFS, side/mid -4 dB."
   },
   "match": {
-   "summary": "victory.wav: 'a triumphant brass fanfare' -> strong (unvalidated: music / instrument / voice description) (z +3.7; would rank #1 among 322 vocabulary descriptions; cosine 0.45). Forced choice vs your alternatives: 'a triumphant brass fanfare' 99%, 'a sad slow horn melody' <1%, 'a tense suspense cue' 1%, 'electronic dance music' <1%. It sounds most like: 'triumphant and heroic music' (z +3.6), 'uplifting orchestral film score' (z +3.2), 'orchestral percussion' (z +3.1), 'cinematic orchestral music' (z +3.0).",
+   "summary": "victory.wav: 'a heroic victory theme' -> strong (unvalidated: music / instrument / voice description) (z +3.9; would rank #1 among 322 vocabulary descriptions; cosine 0.51). Forced choice vs your alternatives: 'a heroic victory theme' 91%, 'a sad melancholy orchestral ending' <1%, 'a triumphant brass fanfare' 9%, 'a dark ominous low orchestral drone' <1%, 'a comedic cartoon cue' <1%, 'energetic action music' <1%. It sounds most like: 'triumphant and heroic music' (z +3.6), 'uplifting orchestral film score' (z +3.2), 'orchestral percussion' (z +3.1), 'cinematic orchestral music' (z +3.0).",
    "path": "/home/user/cines-engine/claude-game/ttk-bgs-combat/audio/score/review/victory.wav",
    "start": null,
    "end": null,
    "peak_dbfs": -1.6,
-   "query": "a triumphant brass fanfare",
-   "cosine": 0.451,
-   "z": 3.78,
+   "query": "a heroic victory theme",
+   "cosine": 0.512,
+   "z": 3.96,
    "percentile": 100.0,
    "rank_in_vocab": 1,
-   "p_vs_alts": 0.992,
+   "p_vs_alts": 0.912,
    "verdict": "strong",
    "validated": false,
    "alts": [
     {
-     "query": "a sad slow horn melody",
+     "query": "a sad melancholy orchestral ending",
      "p": 0.0,
-     "z": 1.23,
-     "cosine": 0.155
+     "z": 2.41,
+     "cosine": 0.308
     },
     {
-     "query": "a tense suspense cue",
-     "p": 0.008,
-     "z": 1.87,
-     "cosine": 0.326
+     "query": "a triumphant brass fanfare",
+     "p": 0.086,
+     "z": 3.78,
+     "cosine": 0.451
     },
     {
-     "query": "electronic dance music",
+     "query": "a dark ominous low orchestral drone",
      "p": 0.0,
-     "z": -0.48,
-     "cosine": 0.007
+     "z": 1.26,
+     "cosine": 0.128
+    },
+    {
+     "query": "a comedic cartoon cue",
+     "p": 0.0,
+     "z": 1.88,
+     "cosine": 0.267
+    },
+    {
+     "query": "energetic action music",
+     "p": 0.001,
+     "z": 2.56,
+     "cosine": 0.344
     }
    ],
    "results": [
     {
-     "query": "a triumphant brass fanfare",
-     "cosine": 0.451,
-     "z": 3.78,
+     "query": "a heroic victory theme",
+     "cosine": 0.512,
+     "z": 3.96,
      "percentile": 100.0,
      "rank_in_vocab": 1,
      "vocab_size": 322,
      "verdict": "strong",
      "validated": false,
-     "p_vs_alts": 0.992,
+     "p_vs_alts": 0.912,
      "alts": [
       {
-       "query": "a sad slow horn melody",
+       "query": "a sad melancholy orchestral ending",
        "p": 0.0,
-       "z": 1.23,
-       "cosine": 0.155
+       "z": 2.41,
+       "cosine": 0.308
       },
       {
-       "query": "a tense suspense cue",
-       "p": 0.008,
-       "z": 1.87,
-       "cosine": 0.326
+       "query": "a triumphant brass fanfare",
+       "p": 0.086,
+       "z": 3.78,
+       "cosine": 0.451
       },
       {
-       "query": "electronic dance music",
+       "query": "a dark ominous low orchestral drone",
        "p": 0.0,
-       "z": -0.48,
-       "cosine": 0.007
+       "z": 1.26,
+       "cosine": 0.128
+      },
+      {
+       "query": "a comedic cartoon cue",
+       "p": 0.0,
+       "z": 1.88,
+       "cosine": 0.267
+      },
+      {
+       "query": "energetic action music",
+       "p": 0.001,
+       "z": 2.56,
+       "cosine": 0.344
       }
      ]
     }
@@ -12275,13 +12299,13 @@
    },
    "timing_s": {
     "decode_s": 0.0,
-    "loudness_s": 0.09,
-    "events_s": 0.07,
-    "beats_s": 0.04,
+    "loudness_s": 0.07,
+    "events_s": 0.08,
+    "beats_s": 0.05,
     "cuts_s": 0.0,
-    "tag_events_s": 2.82,
-    "sections_s": 0.92,
-    "total_s": 3.94
+    "tag_events_s": 3.68,
+    "sections_s": 1.21,
+    "total_s": 5.09
    },
    "detail": "normal",
    "summary": "victory.wav: 0:00.00-0:05.97 (6.0 s). Loudness -16.0 LUFS integrated, true peak -1.5 dBTP; loudest 0:00.50-0:03.50 (-15.0 LUFS short-term). Quiet tail 1.3 s (drop). Beat grid: ~127 BPM (weak pulse, clarity 0.28, 13 beats). 1 section(s): 0:00.00-0:05.97 inspirational corporate background music, strings ensemble, triumphant and heroic | also: television, theme music (AST). 15 events (2.5/s); 15 tagged (15 note; tags are hints). Strongest accents over a running bed: 0:00.51 +15 dB (orchestral stab), 0:01.91 +7 dB (orchestral stab), 0:03.09 +0 dB (orchestral stab). Sync to 1 cues: 100% have an onset within 40 ms (chance 37%), 100% within 100 ms, median |offset| 7 ms; 0% land on a strong accent (>= 48 dB over the bed) within 40 ms (chance 8%); 100% on the beat grid (chance 21%).",
@@ -12289,7 +12313,7 @@
    "cached": false
   },
   "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pillow>=10\" (the images extra)",
-  "seconds": 6.6
+  "seconds": 7.0
  },
  "defeat": {
   "describe": {
@@ -12726,25 +12750,37 @@
    "summary": "8.60 s 5 separate events, tonal, pitch ~73 Hz (D2) (attack 25 ms, decays in 6.0 s). Music (AudioSet Music 0.89). Unvalidated hints - genre: cinematic orchestral music (z +3.3), uplifting orchestral film score (z +3.2); mood (wrong for ~1 in 5 tracks in a test): suspenseful build-up music (z +2.6). Sounds most like: a rising riser building tension (z +2.1), a sustained glass harp tone (z +2.0), a big braam (z +1.9) [weak reading]. Other readings: a saw cutting wood (everyday, z +0.9), a success chime (ui, z +0.9). AudioSet: Music 0.89, Scary music 0.23, Theme music 0.12. peak -2.4 dBFS, -16.0 LUFS, brightness 700 Hz, bandwidth 5.1 kHz, noise floor -35 dBFS, side/mid -6 dB."
   },
   "match": {
-   "summary": "defeat.wav: 'a sad slow horn melody' -> weak (z +2.3; would rank #13 among 322 vocabulary descriptions; cosine 0.26). Forced choice vs your alternatives: 'a sad slow horn melody' 2%, 'a triumphant brass fanfare' 97%, 'a comedic cartoon cue' <1%, 'energetic action music' 1%. It sounds most like: 'strings ensemble' (z +3.6), 'cinematic orchestral music' (z +3.3), 'uplifting orchestral film score' (z +3.2), 'epic trailer music' (z +3.0). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then).",
+   "summary": "defeat.wav: 'a sad melancholy orchestral ending' -> strong (unvalidated: music / instrument / voice description) (z +3.5; would rank #2 among 322 vocabulary descriptions; cosine 0.41). Forced choice vs your alternatives: 'a sad melancholy orchestral ending' 55%, 'a heroic victory theme' 33%, 'a triumphant brass fanfare' 11%, 'a dark ominous low orchestral drone' 0%, 'a comedic cartoon cue' <1%, 'energetic action music' <1%. It sounds most like: 'strings ensemble' (z +3.6), 'cinematic orchestral music' (z +3.3), 'uplifting orchestral film score' (z +3.2), 'epic trailer music' (z +3.0).",
    "path": "/home/user/cines-engine/claude-game/ttk-bgs-combat/audio/score/review/defeat.wav",
    "start": null,
    "end": null,
    "peak_dbfs": -2.4,
-   "query": "a sad slow horn melody",
-   "cosine": 0.264,
-   "z": 2.3,
-   "percentile": 96.3,
-   "rank_in_vocab": 13,
-   "p_vs_alts": 0.02,
-   "verdict": "weak",
-   "validated": true,
+   "query": "a sad melancholy orchestral ending",
+   "cosine": 0.406,
+   "z": 3.56,
+   "percentile": 99.7,
+   "rank_in_vocab": 2,
+   "p_vs_alts": 0.552,
+   "verdict": "strong",
+   "validated": false,
    "alts": [
     {
+     "query": "a heroic victory theme",
+     "p": 0.334,
+     "z": 3.24,
+     "cosine": 0.393
+    },
+    {
      "query": "a triumphant brass fanfare",
-     "p": 0.972,
+     "p": 0.108,
      "z": 3.34,
      "cosine": 0.364
+    },
+    {
+     "query": "a dark ominous low orchestral drone",
+     "p": 0.005,
+     "z": 2.78,
+     "cosine": 0.283
     },
     {
      "query": "a comedic cartoon cue",
@@ -12754,28 +12790,40 @@
     },
     {
      "query": "energetic action music",
-     "p": 0.007,
+     "p": 0.001,
      "z": 1.75,
      "cosine": 0.238
     }
    ],
    "results": [
     {
-     "query": "a sad slow horn melody",
-     "cosine": 0.264,
-     "z": 2.3,
-     "percentile": 96.3,
-     "rank_in_vocab": 13,
+     "query": "a sad melancholy orchestral ending",
+     "cosine": 0.406,
+     "z": 3.56,
+     "percentile": 99.7,
+     "rank_in_vocab": 2,
      "vocab_size": 322,
-     "verdict": "weak",
-     "validated": true,
-     "p_vs_alts": 0.02,
+     "verdict": "strong",
+     "validated": false,
+     "p_vs_alts": 0.552,
      "alts": [
       {
+       "query": "a heroic victory theme",
+       "p": 0.334,
+       "z": 3.24,
+       "cosine": 0.393
+      },
+      {
        "query": "a triumphant brass fanfare",
-       "p": 0.972,
+       "p": 0.108,
        "z": 3.34,
        "cosine": 0.364
+      },
+      {
+       "query": "a dark ominous low orchestral drone",
+       "p": 0.005,
+       "z": 2.78,
+       "cosine": 0.283
       },
       {
        "query": "a comedic cartoon cue",
@@ -12785,7 +12833,7 @@
       },
       {
        "query": "energetic action music",
-       "p": 0.007,
+       "p": 0.001,
        "z": 1.75,
        "cosine": 0.238
       }
@@ -13849,13 +13897,13 @@
    },
    "timing_s": {
     "decode_s": 0.0,
-    "loudness_s": 0.19,
-    "events_s": 0.18,
-    "beats_s": 0.12,
+    "loudness_s": 0.15,
+    "events_s": 0.13,
+    "beats_s": 0.19,
     "cuts_s": 0.0,
-    "tag_events_s": 3.76,
-    "sections_s": 1.24,
-    "total_s": 5.49
+    "tag_events_s": 3.89,
+    "sections_s": 1.19,
+    "total_s": 5.55
    },
    "detail": "normal",
    "summary": "defeat.wav: 0:00.00-0:08.60 (8.6 s). Loudness -16.0 LUFS integrated, true peak -2.4 dBTP, LRA 2.0 LU; loudest 0:03.50-0:06.50 (-15.1 LUFS short-term). Quiet tail 0.7 s (drop). No steady beat grid (pulse clarity 0.06 < 0.15). 1 section(s): 0:00.00-0:08.60 epic trailer music, strings ensemble, dark and tense | also: scary music, theme music, soundtrack music (AST). 17 events (2.0/s); 17 tagged (11 note, 3 riser, 1 drum, 1 voice, 1 step; tags are hints). Strongest accents over a running bed: 0:04.45 +8 dB (orchestral stab), 0:06.48 +5 dB (rising riser building tension), 0:01.19 +4 dB (orchestral stab). Sync to 3 cues: 67% have an onset within 40 ms (chance 16%), 67% within 100 ms, median |offset| 33 ms; 33% land on a strong accent (>= 6 dB over the bed) within 40 ms (chance 3%); 1 met by a whoosh / riser peak.",
@@ -13863,6 +13911,6 @@
    "cached": false
   },
   "sheet": "failed: earshot sheet needs matplotlib, pillow, which the base install of earshot leaves out: pip install \"matplotlib>=3.8\" \"pillow>=10\" (the images extra)",
-  "seconds": 8.7
+  "seconds": 7.9
  }
 }

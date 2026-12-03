@@ -8,8 +8,8 @@ audio/sfx/review/reel.wav + reel.json
 audio/sfx/review/exchange.wav + exchange.json
     tools/sfx/exchange.mjs's scripted exchange (Academic Discipline, a blocked jab, the rival's guard-break, the
     Loose-Leaf Cyclone, the Tome of Oblivion), timed by the game's code with hit stop: every effect at its tick, take,
-    pitch, start offset and length, through the mixer chain; the tome's two voice lines as the game plays them today
-    (outside the mixer, volume .74), so the effects can be judged against the voice. No score: none is installed yet.
+    pitch, start offset and length, through the mixer chain; the tome's two voice lines on the voice bus (0 dB), summed
+    with the effects into the same glue and limiter, so the effects can be judged against the voice. No score.
 Both are 48 kHz mono 16-bit (every effect is centred; the browser plays a mono buffer equally in both speakers).
 
 --listen (run it under the audio lock, EARSHOT_THREADS=2) then hears both with earshot: describe, measure and the
@@ -119,9 +119,9 @@ def main():
         else:
             x = sa.decode(os.path.join(rig, 'scholar-voice', e['line'] + '.mp3')).mean(axis=1).astype(np.float64)
             e['length_s'] = round(len(x) / SR, 3)
-            place(voice, x * wm.lin(wm.VOICE_HTML_DB), e['t'])
-    mixed = wm.master(bus)
-    out = mixed + voice
+            place(voice, x * wm.lin(wm.BUSES['voice']), e['t'])
+    out = wm.master(bus + voice)          # the game: both buses into one glue and limiter
+    mixed, voice = wm.master(bus), wm.master(voice)   # each alone through the chain, to measure them apart
     for e in ex['events']:
         if e['type'] == 'voice':
             i = int(e['t'] * SR)
@@ -129,7 +129,7 @@ def main():
             e['effects_under_it_m_max_lufs'] = round(ds.momentary_max(mixed[i:i + int(e['length_s'] * SR)]), 2)
     peak = write(os.path.join(REVIEW, 'exchange.wav'), out)
     ex.update({'about': 'tools/sfx/exchange.mjs events (t = seconds in exchange.wav, wall time with hit stop) rendered '
-                        'through the mixer chain; voice lines outside the mixer at .74 as the game plays them today',
+                        'through the mixer chain; voice lines on the voice bus (0 dB) into the same chain',
                'sample_peak_dbfs': peak, 'effects_m_max_lufs': round(ds.momentary_max(mixed), 2),
                'voice_m_max_lufs': round(ds.momentary_max(voice), 2)})
     json.dump(ex, open(os.path.join(REVIEW, 'exchange.json'), 'w'), indent=1)

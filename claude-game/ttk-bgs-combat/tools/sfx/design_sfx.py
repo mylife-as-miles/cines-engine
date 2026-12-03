@@ -7,13 +7,24 @@ variants. A variant is a list of layers summed in mono at 48 kHz:
 
   {"take": "tr_punch_snap/101", "gain": 0, "at": 0, "from": 0, "to": 0.3, "fade": 0.05, "hp": 80, "lp": 9000,
    "pitch": -2, "tilt": 0}
-  {"sub": [70, 42, 0.18], "gain": -6, "at": 0}        a low sine falling from 70 to 42 Hz over 0.18 s: weight under a hit
+  {"sub": [73.42, 36.71, 0.18], "gain": -6, "at": 0}  a low sine falling from D2 to D1 over 0.18 s: weight under a hit
   {"noise": [0.12, 400, 6000], "gain": -18, "at": 0}  band-passed air, 0.12 s, decaying
+  {"rec": "otm/crash2", ...}                          a CC0 recording named in design.json 'recordings' (trimmed to its
+                                                      first audible energy like a take; every other layer key applies)
+  {..., "tune": ["D", "F", "A"]}                      if the layer carries a heard pitch (its strongest spectral peak, as
+                                                      cut and filtered, 40 Hz-8 kHz, stands TONAL_DB over the median of
+                                                      the spectrum within a sixth of an octave of it), pitch it so that
+                                                      partial lands on the nearest of those notes to where 'pitch'
+                                                      (default 0) puts it; a layer with no clear pitch keeps 'pitch'
+                                                      unless it is marked "pitched": true (a boom's long low tone)
+  {..., "hall": [2.4, -9]}                            the layer in a large room: a seeded noise tail (RT60 2.4 s) at -9 dB
 
 AAA impacts are layered: a sharp transient, a body and a short tail, aligned on their onsets (every take was trimmed to
 its first audible energy). 'pitch' moves a layer in semitones by resampling (lower is also longer and bigger), so the
-layers of a family sit in one register; tonal layers are kept few, because the score's key is not fixed. A sound with
-'peak_at' has every variant shifted so its loudest 10 ms lands there (whooshes, whose peak is placed on the contact
+layers of a family sit in one register. The score's home key is D minor (audio/score/SCORE_PLAN.md): every layer
+that can carry a pitch is marked 'tune' onto D, F or A (G, Bb or D in The Final Examination, whose cue is in G minor;
+D, F# or A in The Theory of Everything, D Lydian/major), and every sub lands on D1, F1 or A1; build.json records each
+layer's measured partial and shift ('tuned'). A sound with 'peak_at' has every variant shifted so its loudest 10 ms lands there (whooshes, whose peak is placed on the contact
 tick). 'contact' (s) is the moment of the file that lands on the tick the sound is cued to; it defaults to the peak,
 and a whoosh sets it a little after its peak so the swing has crested when the hit's transient arrives. Every variant
 is DC-blocked, peak-normalised to -1 dBFS, cut to 'length' with a fade, and measured: peak time,
@@ -60,11 +71,77 @@ def envelope_peak(x, win=0.01):
     return float(np.argmax(e) / SR)
 
 
+CINES = os.path.dirname(os.path.dirname(sa.ROOT))   # the cines-engine checkout
+RECORDINGS = {}                                       # filled from design.json by load_design()
+TUNED = []                                            # what 'tune' did to each layer of the last build_variant()
+NOTES = {'C': 0, 'C#': 1, 'D': 2, 'Eb': 3, 'D#': 3, 'E': 4, 'F': 5, 'F#': 6, 'G': 7, 'G#': 8, 'A': 9, 'Bb': 10, 'A#': 10,
+         'B': 11}
+
+
+def load_design():
+    design = json.load(open(DESIGN))
+    RECORDINGS.clear(); RECORDINGS.update({k: v for k, v in design.get('recordings', {}).items() if not k.startswith('_')})
+    return design
+
+
 def load_take(ref):
     tid, seed = ref.split('/')
     x, sr = sf.read(sa.take_path(tid, int(seed)), dtype='float64', always_2d=True)
     assert sr == SR, ref
     return x.mean(axis=1)
+
+
+def load_rec(ref):
+    """a CC0 recording (design.json 'recordings'), mono at 48 kHz, cut to its first audible energy"""
+    x = sa.decode(os.path.join(CINES, RECORDINGS[ref]['path'])).astype(np.float64)
+    x = x[max(0, sa.onset(x) - int(sa.PREROLL_S * SR)):]
+    return x.mean(axis=1)
+
+
+TONAL_DB = 9.0
+
+
+def main_partial(x, lo=40.0, hi=8000.0):
+    """(Hz, dB): the strongest spectral peak of a layer and how far it stands over the median spectrum around it"""
+    n = 1 << max(16, int(np.ceil(np.log2(len(x)))))
+    X = np.abs(np.fft.rfft(x * np.hanning(len(x)), n))
+    f = np.fft.rfftfreq(n, 1 / SR)
+    X[(f < lo) | (f > hi)] = 0
+    pk, _ = signal.find_peaks(X)
+    if not len(pk):
+        return 0.0, 0.0
+    a = pk[int(np.argmax(X[pk]))]
+    near = (f > f[a] / 2 ** (1 / 6)) & (f < f[a] * 2 ** (1 / 6))
+    return float(f[a]), float(20 * np.log10(X[a] / (np.median(X[near]) + 1e-12)))
+
+
+def tune_shift(hz, notes, near=0.0):
+    """semitones that put a partial at hz on the nearest of `notes` to where `near` semitones would put it"""
+    m = 69 + 12 * np.log2(hz / 440)
+    best = None
+    for note in ([notes] if isinstance(notes, str) else notes):
+        pc = NOTES[note]
+        target = pc + 12 * round((m + near - pc) / 12)
+        if best is None or abs(target - (m + near)) < abs(best - (m + near)):
+            best = target
+    return float(best - m)
+
+
+def hall(x, rt60, wet_db, seed):
+    """a large room: the dry layer plus a seeded, darkening noise tail (20 ms pre-delay, RT60 rt60 s)"""
+    rng = np.random.default_rng(seed)
+    n = int(rt60 * SR)
+    t = np.arange(n) / SR
+    ir = rng.standard_normal(n) * np.exp(-6.91 * t / rt60) * np.minimum(1, t / 0.03)
+    lo = signal.sosfilt(signal.butter(2, 2500, 'lowpass', fs=SR, output='sos'), ir)
+    mix = np.exp(-t / (rt60 / 4))           # bright early, dark late
+    ir = (ir * mix + lo * (1 - mix)) / np.sqrt(np.sum(ir * ir) + 1e-12)
+    wet = signal.fftconvolve(x, ir)
+    pre = int(0.02 * SR)
+    out = np.zeros(len(wet) + pre)
+    out[:len(x)] += x
+    out[pre:] += wet * 10 ** (wet_db / 20) * np.abs(x).max() / (np.abs(wet).max() + 1e-12)
+    return out
 
 
 def pitch_shift(x, semis):
@@ -107,22 +184,36 @@ def layer_signal(L, rng):
         t = np.arange(n) / SR
         x = band(rng.standard_normal(n), lo, hi) * np.minimum(1, t / 0.001) * np.exp(-t / (dur / 4))
         return x / (np.abs(x).max() + 1e-12)
-    x = load_take(L['take'])
+    ref = L.get('take') or L['rec']
+    x = load_take(ref) if 'take' in L else load_rec(ref)
     a, b = int(L.get('from', 0) * SR), L.get('to')
     x = x[a:int(b * SR) if b else None]
     if a:
         n = min(len(x), int(0.002 * SR))
         x[:n] *= np.linspace(0, 1, n)
-    x = pitch_shift(x, L.get('pitch', 0))
+    shift = L.get('pitch', 0)
+    if L.get('tune'):
+        hz, tonal = main_partial(band(x, L.get('hp'), L.get('lp')))
+        row = {'layer': ref, 'partial_hz': round(hz, 1), 'tonal_db': round(tonal, 1)}
+        if tonal >= TONAL_DB or L.get('pitched'):
+            shift = tune_shift(hz, L['tune'], shift)
+            row.update({'to': L['tune'], 'semitones': round(shift, 2)})
+        else:
+            row['left'] = f"no clear pitch, 'pitch' {shift:+g}"
+        TUNED.append(row)
+    x = pitch_shift(x, shift)
     x = band(x, L.get('hp'), L.get('lp'))
     if L.get('decay'):  # an extra exponential decay (s) to tighten a long tail
         x = x * np.exp(-np.arange(len(x)) / SR / L['decay'])
     if L.get('fade'):
         x = fade_out(x, L['fade'])
+    if L.get('hall'):
+        x = hall(x, *L['hall'], seed=sum(map(ord, ref)))
     return x / (np.abs(x).max() + 1e-12)
 
 
 def build_variant(layers, length, rng):
+    TUNED.clear()
     n = int(length * SR)
     out = np.zeros(n + SR)
     for L in layers:
@@ -155,7 +246,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--only')
     a = ap.parse_args()
-    design = json.load(open(DESIGN))
+    design = load_design()
     only = set(a.only.split(',')) if a.only else None
     os.makedirs(BUILD, exist_ok=True)
     bp = os.path.join(BUILD, 'build.json')
@@ -164,11 +255,12 @@ def main():
         if only and sid not in only:
             continue
         rng = np.random.default_rng(sum(map(ord, sid)))  # deterministic per sound
-        outs = []
+        outs, tuned = [], []
         for i, v in enumerate(s['variants']):
             layers = v['layers'] if isinstance(v, dict) else v
             length = (v.get('length') if isinstance(v, dict) else None) or s['length']
             x = build_variant(layers, length + (s.get('peak_at') or 0), rng)
+            tuned.append(list(TUNED))
             if s.get('peak_at') is not None:
                 x = align(x, s['peak_at'])
             x = finish(x[:int(length * SR)], s.get('fade', 0.06))
@@ -182,7 +274,7 @@ def main():
         for i, x in enumerate(outs):
             f = os.path.join(BUILD, f'{sid}-{i + 1}.wav')
             sf.write(f, x.astype(np.float32), SR, subtype='FLOAT')
-            rows.append({'file': os.path.basename(f), 'length_s': round(len(x) / SR, 3),
+            rows.append({'file': os.path.basename(f), 'length_s': round(len(x) / SR, 3), 'tuned': tuned[i],
                          'peak_s': round(envelope_peak(x), 3), 'm_max_lufs': round(momentary_max(x), 2),
                          'sample_peak_dbfs': round(20 * np.log10(np.abs(x).max()), 2)})
         report[sid] = {'level': s['level'], 'spread': s.get('spread', 0), 'role': s.get('role', ''),

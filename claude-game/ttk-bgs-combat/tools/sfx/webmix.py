@@ -1,15 +1,15 @@
 """The fight's master chain as the browser runs it (storm/mixer.mjs), for levelling and the review renders.
 
-storm/mixer.mjs: bus gains (sfx -3, music -9, voice 0, ui -8 dB) into a glue DynamicsCompressorNode (threshold -18,
-knee 8, ratio 2.5, attack 10 ms, release 180 ms), then a limiter DynamicsCompressorNode (threshold -3, knee 0, ratio
-20, attack 1 ms, release 80 ms). The Web Audio compressor (spec section 'DynamicsCompressorNode', Chromium's
-DynamicsCompressorKernel) adds an automatic makeup gain of (1 / curve(0 dBFS))^0.6: about +6.6 dB for the glue and
-+1.7 dB for the limiter, so a quiet sound leaves the mixer louder than its bus gain says. The static curve (soft knee
-k solved for the ratio's slope at the knee's end) and the makeup are the spec's; the envelope here is a simpler
-attack/release follower in dB on the 6 ms pre-delayed signal, close enough to level by, not a bit-exact model.
+storm/mixer.mjs: bus gains (sfx -3, music -9, voice 0, ui -8 dB) into a glue DynamicsCompressorNode (threshold -12,
+knee 12, ratio 2, attack 5 ms, release 150 ms), a gain node that takes its make-up gain back, then a limiter
+DynamicsCompressorNode (threshold -3, knee 0, ratio 20, attack 1 ms, release 80 ms) and a gain node that takes its
+make-up back too. The Web Audio compressor (spec section 'DynamicsCompressorNode', Chromium's DynamicsCompressorKernel)
+adds an automatic make-up gain of (1 / curve(0 dBFS))^0.6; the mixer cancels it with COMPRESSOR_MAKEUP (glue 1.708 dB,
+limiter 1.710 dB, measured in Chrome with an OfflineAudioContext), so the chain is unity below -12 dBFS. The static
+curve (soft knee k solved for the ratio's slope at the knee's end) and the make-up are the spec's; the envelope here is
+a simpler attack/release follower in dB on the 6 ms pre-delayed signal, close enough to level by, not a bit-exact model.
 
-The scholar's voice lines currently play outside the mixer (arsenal-curriculum-cinema.mjs createCurriculumVoice:
-HTMLAudioElement, volume .74), so they get neither the bus gain nor the makeup.
+The scholar's voice lines play on the mixer's voice bus (0 dB), through the same glue and limiter.
 """
 import math
 
@@ -17,9 +17,10 @@ import numpy as np
 
 SR = 48000
 BUSES = {'sfx': -3.0, 'music': -9.0, 'voice': 0.0, 'ui': -8.0}
-GLUE = dict(threshold=-18.0, knee=8.0, ratio=2.5, attack=0.01, release=0.18)
+GLUE = dict(threshold=-12.0, knee=12.0, ratio=2.0, attack=0.005, release=0.15)
 LIMIT = dict(threshold=-3.0, knee=0.0, ratio=20.0, attack=0.001, release=0.08)
-VOICE_HTML_DB = 20 * math.log10(0.74)
+COMPRESSOR_MAKEUP = {'glue': 1.708, 'limit': 1.710}   # dB, storm/mixer.mjs (taken back after each compressor)
+VOICE_HTML_DB = 20 * math.log10(0.74)   # the old HTMLAudioElement voice path, kept for comparison
 PREDELAY = 0.006
 BLOCK = 32
 
@@ -76,7 +77,7 @@ class Curve:
 
 
 def compress(x, p):
-    """one DynamicsCompressorNode on a mono signal (makeup included, 6 ms pre-delay)"""
+    """one DynamicsCompressorNode on a mono signal (its make-up included, 6 ms pre-delay)"""
     c = Curve(**p)
     n = len(x)
     nb = (n + BLOCK - 1) // BLOCK
@@ -97,15 +98,33 @@ def compress(x, p):
     return delayed * lin(gain) * c.makeup
 
 
-def master(sfx_bus_sum):
-    """the mixer's output for a sum that already carries its bus gains"""
-    return compress(compress(sfx_bus_sum, GLUE), LIMIT)
+def master(bus_sum):
+    """the mixer's output for a sum that already carries its bus gains: glue, unglue, limiter, unlimit"""
+    glued = compress(bus_sum, GLUE) * lin(-COMPRESSOR_MAKEUP['glue'])
+    return compress(glued, LIMIT) * lin(-COMPRESSOR_MAKEUP['limit'])
 
 
 def makeup_db():
+    """the compressors' own make-up gains (dB), as the spec computes them"""
     return dbs(Curve(**GLUE).makeup), dbs(Curve(**LIMIT).makeup)
+
+
+def net_makeup_db():
+    """what is left of the make-up after the mixer's gain nodes take it back (dB, about 0)"""
+    g, l = makeup_db()
+    return g - COMPRESSOR_MAKEUP['glue'], l - COMPRESSOR_MAKEUP['limit']
+
+
+def static_db(level_db, seconds=1.0, hz=1000.0):
+    """steady-state output peak (dBFS) of a sine at level_db peak through the whole chain"""
+    t = np.arange(int(seconds * SR)) / SR
+    y = master(lin(level_db) * np.sin(2 * np.pi * hz * t))
+    return dbs(float(np.abs(y[len(y) // 2:]).max()))
 
 
 if __name__ == '__main__':
     g, l = makeup_db()
-    print(f'glue makeup {g:+.2f} dB, limiter makeup {l:+.2f} dB, voice (HTMLAudio .74) {VOICE_HTML_DB:+.2f} dB')
+    ng, nl = net_makeup_db()
+    print(f'glue makeup {g:+.3f} dB (net {ng:+.3f}), limiter makeup {l:+.3f} dB (net {nl:+.3f})')
+    for lv in (-40, -24, -12, -6, 0):
+        print(f'{lv:+4d} dBFS -> {static_db(lv):+.2f} dBFS')

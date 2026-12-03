@@ -1,5 +1,5 @@
 {
- "about": "The BGS fight's shipped sounds, layered from the picked Stable Audio takes (plan.json + retakes.json, verdicts in check.json) by tools/sfx/design_sfx.py. Layers align on their onsets (every take is trimmed to its first audible energy); 'from' skips into a take, 'to' cuts it, 'pitch' is semitones by resampling, 'decay' is an extra exponential decay (s). 'level' is the target in dB against the voice as heard (tools/sfx/install_sfx.py). Families: hits share the knuckle transient (tr_punch_snap) and the punch body (bd_punch); paper hits add the paper snap and page flutter, ruler hits the wooden crack, arcane hits the gold shimmer, heavy hits a boom body and a sub drop. Tonal layers are kept to the gold shimmer and the parry ring because the score's key is not fixed.",
+ "about": "The BGS fight's shipped sounds, layered from the picked Stable Audio takes (plan.json + retakes.json, verdicts in check.json) and CC0 recordings ('recordings') by tools/sfx/design_sfx.py. Layers align on their onsets (every take and recording is trimmed to its first audible energy); 'from' skips into a layer, 'to' cuts it, 'pitch' is semitones by resampling, 'tune' marks a layer that can carry a pitch (rings, shimmers, surges, the ultimates' tonal beds, booms and heavy bodies, swells, whistles, the knock and the creak): when its strongest partial stands at least 9 dB over the spectrum around it, that partial is put on the nearest of the listed notes to where 'pitch' would put it, and otherwise the layer keeps 'pitch' unless it is marked 'pitched' (the booms, whose long low tone is the loudest partial of the knockout and the ultimates); build.json records which, 'decay' is an extra exponential decay (s), 'hall' a large room (RT60 s, wet dB). 'level' is the target in dB against the voice as heard (tools/sfx/install_sfx.py). Key: the score's home is D minor (audio/score/SCORE_PLAN.md), so every layer with a heard pitch has its main partial on D, F or A (The Final Examination's on G, Bb or D, its key being G minor, with the exam bell on D; The Theory of Everything's on D, F# or A, its key being D Lydian/major, with the shimmer on D; the gold shimmer elsewhere on A) and every sub falls onto D1, F1 or A1. Families: hits share the knuckle transient (tr_punch_snap) and the punch body (bd_punch, on A1); paper hits add the paper snap and page flutter, ruler hits the wooden crack, arcane hits the gold shimmer (on A7), heavy hits a boom body and a sub drop.",
  "sounds": {
   "hit-light": {
    "level": -12,
@@ -391,12 +391,17 @@
       "take": "bd_heavy/216",
       "to": 1.0,
       "decay": 0.35,
-      "fade": 0.3
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "sub": [
-       78,
-       40,
+       73.42,
+       36.71,
        0.35
       ],
       "gain": -8
@@ -415,7 +420,10 @@
       "to": 1.1,
       "hp": 4000,
       "fade": 0.4,
-      "at": 0.02
+      "at": 0.02,
+      "tune": [
+       "A"
+      ]
      },
      {
       "noise": [
@@ -438,12 +446,17 @@
       "take": "bd_heavy/214",
       "to": 1.0,
       "decay": 0.35,
-      "fade": 0.3
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "sub": [
-       74,
-       38,
+       87.31,
+       43.65,
        0.35
       ],
       "gain": -8
@@ -462,7 +475,10 @@
       "to": 1.1,
       "hp": 4000,
       "fade": 0.4,
-      "at": 0.02
+      "at": 0.02,
+      "tune": [
+       "A"
+      ]
      },
      {
       "noise": [
@@ -507,7 +523,12 @@
       "gain": -6,
       "from": 0.07,
       "to": 0.7,
-      "fade": 0.25
+      "fade": 0.25,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "mg_surge/514",
@@ -515,7 +536,13 @@
       "from": 0.55,
       "to": 1.2,
       "hp": 300,
-      "fade": 0.35
+      "fade": 0.35,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "lp": 6000
      },
      {
       "take": "tl_gold_shine/302",
@@ -524,12 +551,15 @@
       "to": 1.1,
       "pitch": -3,
       "lp": 9000,
-      "fade": 0.4
+      "fade": 0.4,
+      "tune": [
+       "A"
+      ]
      },
      {
       "sub": [
-       95,
-       60,
+       110.0,
+       55.0,
        0.2
       ],
       "gain": -12
@@ -554,7 +584,12 @@
       "gain": -6,
       "from": 0.07,
       "to": 0.7,
-      "fade": 0.25
+      "fade": 0.25,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "mg_surge/514",
@@ -562,7 +597,13 @@
       "from": 0.55,
       "to": 1.2,
       "hp": 300,
-      "fade": 0.35
+      "fade": 0.35,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "lp": 6000
      },
      {
       "take": "tl_gold_shine/301",
@@ -571,12 +612,15 @@
       "to": 1.1,
       "pitch": -3,
       "lp": 9000,
-      "fade": 0.4
+      "fade": 0.4,
+      "tune": [
+       "A"
+      ]
      },
      {
       "sub": [
-       95,
-       60,
+       110.0,
+       55.0,
        0.2
       ],
       "gain": -12
@@ -610,13 +654,24 @@
       "gain": -2,
       "to": 1.4,
       "decay": 0.6,
-      "fade": 0.4
+      "fade": 0.4,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "ko_boom/711",
       "gain": 0,
       "to": 2.4,
-      "fade": 1.0
+      "fade": 1.0,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "pitched": true
      },
      {
       "take": "tr_paper_snap/114",
@@ -641,7 +696,10 @@
       "to": 1.4,
       "hp": 4000,
       "fade": 0.5,
-      "at": 0.03
+      "at": 0.03,
+      "tune": [
+       "A"
+      ]
      },
      {
       "noise": [
@@ -754,12 +812,14 @@
       "fade": 0.06
      },
      {
-      "take": "gd_parry/615",
-      "gain": -1,
-      "pitch": -4,
-      "to": 1.4,
-      "decay": 0.5,
-      "fade": 0.4
+      "rec": "otm/crash2",
+      "gain": -2,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "fade": 0.3
      },
      {
       "take": "tr_ruler_crack/122",
@@ -788,7 +848,12 @@
       "take": "bd_heavy/215",
       "to": 0.8,
       "decay": 0.3,
-      "fade": 0.2
+      "fade": 0.2,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "tr_punch_snap/104",
@@ -801,7 +866,12 @@
       "take": "gd_shatter/625",
       "gain": -6,
       "to": 1.0,
-      "fade": 0.3
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "bd_book_slam/224",
@@ -817,8 +887,8 @@
      },
      {
       "sub": [
-       70,
-       40,
+       73.42,
+       36.71,
        0.3
       ],
       "gain": -9
@@ -959,8 +1029,8 @@
      },
      {
       "sub": [
-       70,
-       40,
+       73.42,
+       36.71,
        0.3
       ],
       "gain": -8
@@ -1007,19 +1077,30 @@
       "at": 0.13333,
       "from": 0.055,
       "to": 3.0,
-      "fade": 0.8
+      "fade": 0.8,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "ko_boom/711",
       "gain": -5,
       "at": 0.13333,
       "to": 2.8,
-      "fade": 1.0
+      "fade": 1.0,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "pitched": true
      },
      {
       "sub": [
-       55,
-       30,
+       55.0,
+       36.71,
        0.9
       ],
       "gain": -7,
@@ -1052,36 +1133,48 @@
    "variants": [
     [
      {
-      "take": "tr_ruler_crack/122",
-      "pitch": -5,
-      "to": 0.3,
-      "fade": 0.08
+      "rec": "otm/knock1",
+      "hall": [
+       2.4,
+       -8
+      ],
+      "tune": [
+       "G",
+       "Bb",
+       "D"
+      ]
      },
      {
       "take": "bd_book_slam/224",
-      "gain": -2,
+      "gain": -4,
       "to": 0.6,
-      "fade": 0.2
+      "fade": 0.2,
+      "hall": [
+       2.4,
+       -10
+      ]
      },
      {
       "take": "ul_exam/816",
-      "gain": -5,
+      "gain": -6,
+      "tune": [
+       "D"
+      ],
       "to": 2.8,
       "decay": 0.9,
       "fade": 0.8
      },
      {
-      "take": "tr_punch_snap/104",
-      "gain": -8,
-      "pitch": -2,
-      "to": 0.3,
-      "fade": 0.1
-     },
-     {
       "take": "ko_boom/712",
       "gain": -10,
+      "tune": [
+       "G",
+       "Bb",
+       "D"
+      ],
       "to": 2.4,
-      "fade": 1.0
+      "fade": 1.0,
+      "pitched": true
      },
      {
       "take": "tl_paper_scatter/311",
@@ -1112,14 +1205,24 @@
      {
       "take": "ul_theory/821",
       "to": 2.9,
-      "fade": 0.8
+      "fade": 0.8,
+      "tune": [
+       "D",
+       "F#",
+       "A"
+      ]
      },
      {
       "take": "bd_heavy/216",
       "gain": -6,
       "to": 1.2,
       "decay": 0.5,
-      "fade": 0.3
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "F#",
+       "A"
+      ]
      },
      {
       "take": "tl_gold_shine/303",
@@ -1127,13 +1230,22 @@
       "from": 0.4,
       "to": 1.6,
       "hp": 3000,
-      "fade": 0.6
+      "fade": 0.6,
+      "tune": [
+       "D"
+      ]
      },
      {
       "take": "ko_boom/713",
       "gain": -8,
       "to": 2.6,
-      "fade": 1.0
+      "fade": 1.0,
+      "tune": [
+       "D",
+       "F#",
+       "A"
+      ],
+      "pitched": true
      },
      {
       "take": "tr_punch_snap/104",
@@ -1162,14 +1274,24 @@
      {
       "take": "wh_ruler/403",
       "to": 0.3,
-      "fade": 0.1
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ],
     [
      {
       "take": "wh_ruler/402",
       "to": 0.3,
-      "fade": 0.1
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ],
     [
@@ -1177,7 +1299,12 @@
       "take": "wh_ruler/401",
       "pitch": 1,
       "to": 0.3,
-      "fade": 0.1
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ]
    ],
@@ -1202,7 +1329,12 @@
       "take": "wh_heavy/415",
       "pitch": -1,
       "to": 0.4,
-      "fade": 0.12
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "tl_air_burst/326",
@@ -1216,7 +1348,12 @@
       "take": "wh_heavy/414",
       "pitch": -1,
       "to": 0.4,
-      "fade": 0.12
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "tl_air_burst/324",
@@ -1245,46 +1382,14 @@
    "variants": [
     [
      {
-      "take": "wh_pages/427",
-      "pitch": -3,
-      "to": 0.5,
-      "fade": 0.15
-     },
-     {
-      "take": "mg_cyclone/526",
-      "gain": -4,
-      "from": 0.55,
-      "to": 1.0,
-      "fade": 0.2,
-      "at": 0.03
-     },
-     {
-      "take": "tl_air_burst/325",
-      "gain": -8,
-      "to": 0.35,
-      "fade": 0.12
+      "rec": "otm/cloth1",
+      "pitch": -2
      }
     ],
     [
      {
-      "take": "wh_pages/426",
-      "pitch": -3,
-      "to": 0.5,
-      "fade": 0.15
-     },
-     {
-      "take": "mg_cyclone/526",
-      "gain": -4,
-      "from": 0.85,
-      "to": 1.3,
-      "fade": 0.2,
-      "at": 0.03
-     },
-     {
-      "take": "tl_air_burst/326",
-      "gain": -8,
-      "to": 0.35,
-      "fade": 0.12
+      "rec": "otm/cloth1",
+      "pitch": -4
      }
     ]
    ],
@@ -1307,14 +1412,24 @@
      {
       "take": "wh_orb/434",
       "to": 0.75,
-      "fade": 0.25
+      "fade": 0.25,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "mg_surge/516",
       "gain": -5,
       "from": 0.2,
       "to": 0.9,
-      "fade": 0.3
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ]
    ],
@@ -1337,7 +1452,12 @@
      {
       "take": "wh_swell/444",
       "to": 0.95,
-      "fade": 0.04
+      "fade": 0.04,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ]
    ],
@@ -1361,14 +1481,25 @@
      {
       "take": "wh_fall/452",
       "to": 0.75,
-      "fade": 0.2
+      "fade": 0.2,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
       "take": "ko_boom/713",
       "gain": -7,
       "at": 0.53,
       "to": 0.9,
-      "fade": 0.35
+      "fade": 0.35,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "pitched": true
      },
      {
       "take": "ul_oblivion/801",
@@ -1377,7 +1508,12 @@
       "from": 0.3,
       "to": 1.0,
       "lp": 2500,
-      "fade": 0.3
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ]
    ],
@@ -1398,25 +1534,36 @@
    "variants": [
     [
      {
-      "take": "tl_paper_scatter/312",
-      "from": 0.25,
-      "to": 1.1,
-      "fade": 0.3
-     },
-     {
       "take": "mg_book_open/501",
-      "gain": -6,
-      "lp": 6000,
-      "from": 0.15,
-      "to": 0.9,
-      "fade": 0.3
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      },
      {
-      "take": "tl_gold_shine/301",
-      "gain": -10,
-      "to": 1.0,
-      "hp": 3000,
-      "fade": 0.4
+      "rec": "otm/creak",
+      "gain": -6,
+      "to": 0.5,
+      "fade": 0.2,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     },
+     {
+      "take": "bd_book_slam/225",
+      "lp": 1200,
+      "gain": -6,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "rec": "otm/cloth1",
+      "pitch": -2,
+      "gain": -4,
+      "at": 0.15
      }
     ]
    ],
@@ -1425,7 +1572,8 @@
     "a camera shutter",
     "footsteps",
     "shuffling cards"
-   ]
+   ],
+   "contact": 0.02
   },
   "arcane-surge": {
    "level": -13,
@@ -1439,7 +1587,12 @@
      {
       "take": "mg_surge/516",
       "to": 1.8,
-      "fade": 0.6
+      "fade": 0.6,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ]
    ],
@@ -1487,65 +1640,65 @@
      {
       "take": "bf_fall/708",
       "lp": 3000,
-      "to": 0.7,
-      "fade": 0.2
-     },
-     {
-      "take": "bd_punch/206",
-      "gain": -6,
-      "lp": 2500,
-      "at": 0.05,
-      "to": 0.3,
-      "fade": 0.1
-     },
-     {
-      "take": "bd_heavy/216",
-      "gain": -10,
-      "lp": 400,
-      "at": 0.04,
-      "to": 0.5,
-      "decay": 0.2,
-      "fade": 0.15
-     },
-     {
-      "sub": [
-       62,
-       40,
-       0.18
+      "tune": [
+       "D",
+       "F",
+       "A"
       ],
-      "gain": -10,
-      "at": 0.04
+      "to": 0.6,
+      "fade": 0.2,
+      "from": 0.1
+     },
+     {
+      "rec": "otm/cloth2",
+      "gain": -2
+     },
+     {
+      "rec": "otm/cloth1",
+      "gain": -4,
+      "at": 0.08
+     },
+     {
+      "rec": "otm/bodyfall",
+      "gain": -8,
+      "at": 0.03,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ],
     [
      {
       "take": "bf_fall/705",
       "lp": 3000,
-      "to": 0.7,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "to": 0.6,
       "fade": 0.2
      },
      {
-      "take": "bd_punch/208",
-      "gain": -6,
-      "lp": 2500,
-      "to": 0.3,
-      "fade": 0.1
+      "rec": "otm/cloth1",
+      "gain": -2
      },
      {
-      "take": "bd_heavy/214",
-      "gain": -10,
-      "lp": 400,
-      "to": 0.5,
-      "decay": 0.2,
-      "fade": 0.15
+      "rec": "otm/cloth2",
+      "gain": -4,
+      "at": 0.06
      },
      {
-      "sub": [
-       62,
-       40,
-       0.18
-      ],
-      "gain": -10
+      "rec": "otm/bodyfall",
+      "gain": -8,
+      "at": 0.03,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
      }
     ]
    ],
@@ -1555,6 +1708,57 @@
     "a box dropped",
     "a door knock"
    ]
+  }
+ },
+ "recordings": {
+  "_about": "CC0 recordings from Freesound, as trimmed and credited by cines-engine claude-film/one-too-many (audio/sfx/, audio/CREDITS.md); reusable by any production. The opus-sound-layer library the brief named could not be cloned from this machine (no access), so these are the CC0 recordings used.",
+  "otm/crash2": {
+   "path": "claude-film/one-too-many/audio/sfx/crash2.flac",
+   "title": "Metal Bowl - Misc 4.wav",
+   "author": "SpaceJoe",
+   "freesound": 488614,
+   "url": "https://freesound.org/people/SpaceJoe/sounds/488614/",
+   "licence": "CC0 1.0"
+  },
+  "otm/cloth1": {
+   "path": "claude-film/one-too-many/audio/sfx/cloth1.flac",
+   "title": "foley cloth rustle.wav",
+   "author": "martian",
+   "freesound": 19291,
+   "url": "https://freesound.org/people/martian/sounds/19291/",
+   "licence": "CC0 1.0"
+  },
+  "otm/cloth2": {
+   "path": "claude-film/one-too-many/audio/sfx/cloth2.flac",
+   "title": "Person Rolling on Floor Clothing Rustle",
+   "author": "KoimeMatsuchiya",
+   "freesound": 872226,
+   "url": "https://freesound.org/people/KoimeMatsuchiya/sounds/872226/",
+   "licence": "CC0 1.0"
+  },
+  "otm/creak": {
+   "path": "claude-film/one-too-many/audio/sfx/creak.flac",
+   "title": "House_Creak_2.wav",
+   "author": "SholeColtis",
+   "freesound": 683416,
+   "url": "https://freesound.org/people/SholeColtis/sounds/683416/",
+   "licence": "CC0 1.0"
+  },
+  "otm/knock1": {
+   "path": "claude-film/one-too-many/audio/sfx/knock1.flac",
+   "title": "Knocking on Wood Door (1)",
+   "author": "Flem0527",
+   "freesound": 629987,
+   "url": "https://freesound.org/people/Flem0527/sounds/629987/",
+   "licence": "CC0 1.0"
+  },
+  "otm/bodyfall": {
+   "path": "claude-film/one-too-many/audio/sfx/bodyfall.flac",
+   "title": "BODY FALL - V HVY - DIRT",
+   "author": "leonelmail",
+   "freesound": 504626,
+   "url": "https://freesound.org/people/leonelmail/sounds/504626/",
+   "licence": "CC0 1.0"
   }
  }
 }

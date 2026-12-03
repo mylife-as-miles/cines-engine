@@ -23,16 +23,43 @@ is in or around **D**, so any cue hands back to the stage theme without a clash.
 
 | File (review / game) | When it starts | Length | What happens, and why |
 | --- | --- | --- | --- |
-| `intro.wav` / `intro.flac` | the intro's frame 0, or any frame (`play(frame)`: a rematch starts on VERSUS, frame 336) | INTRO_LEN | BGS's cards (D Dorian): a hit on each cut, the lecture in pizzicato, piano and glockenspiel, kept light under his line "I assume you have prepared adequately?". REQUIRED READING: a piano glissando (the page turn) onto a G minor stab as the book is thrown. The rival's cards (D Phrygian): his motif twice, its A and Eb landing on his point and his beckon, snare on every gesture, a D pedal grinding under the Eb. The face-off: his Bb Bb falls to A as BGS's G# rises to A, both on the "glasses" cut; then the lift (timpani roll, string tremolo, snare roll, cymbal swell, riser). VERSUS (Bb): the hit, and BGS's motif in trumpets, horns, violins and cellos; the VS pulse gets its own hit. ROUND (A): the wink G# onto A, held under a snare roll. FIGHT (D minor): the button, the motif's D on top, 2 dB over the VERSUS and ROUND hits (the biggest hit of the intro), then 3 s of ring that the stage theme enters under. |
-| `fight.wav` / `fight.flac` | a skipped intro, or no intro: the round's first frame | FIGHT_LEN | the same FIGHT button on its own, from its first sample |
+| `intro.wav` / `intro.flac` | the intro's frame 0, or any frame (`play(frame)`: a rematch starts on VERSUS, frame 336) | 11.57 s | BGS's cards (D Dorian): a hit on each cut, the lecture in pizzicato, piano and glockenspiel, kept light under his line "I assume you have prepared adequately?". REQUIRED READING: a piano glissando (the page turn) onto a G minor stab as the book is thrown. The rival's cards (D Phrygian): his motif twice, its A and Eb landing on his point and his beckon, snare on every gesture, a D pedal grinding under the Eb. The face-off: his Bb Bb falls to A as BGS's G# rises to A, both on the "glasses" cut; then the lift (timpani roll, string tremolo, snare roll, cymbal swell, riser). VERSUS (Bb): the hit, and BGS's motif in trumpets, horns, violins and cellos; the VS pulse gets its own hit. ROUND (A): the wink G# onto A, held under a snare roll. FIGHT (D minor): the button, the motif's D on top, 2 dB over the VERSUS and ROUND hits (the biggest hit of the intro), then 3 s of ring that the stage theme enters under. |
+| `fight.wav` / `fight.flac` | a skipped intro, or no intro: the round's first frame | 3.40 s | the same FIGHT button on its own, from its first sample |
 | `loop.wav` / `stage-theme.ogg` (+ `.mp3`) | 1.5 beats after the FIGHT hit, from half a beat before its end (its own pickup), so bar 1 lands two beats after FIGHT | 59.733 s (2,867,200 samples), loops | A (bars 1-8): taiko and low strings groove 3+3+2, a half-time snare; the lecture in pizzicato (bar 2) and spiccato (bar 6); horns sigh Bb - A. B (9-16): BGS's heroic motif in low horns and cellos, then with trumpets; the strings argue (the lecture, then its answer on A with D# as the wink). C (17-24): the rival's motif in trombones and tuba, Eb over D, BGS's wink answering. D (25-32): tutti, the motif in trumpets, horns, cellos and violins, the lecture in trumpets; a turnaround on A into bar 1. Mastered 4 dB under the other cues (-20 LUFS), its low end shelved down 2.5 dB under 110 Hz (the impacts own it), +3 dB of air over 6.5 kHz, and a 2 dB dip around 2.5 kHz to leave the voice room. |
-| `tome-of-oblivion.wav` / `.flac` | the cinematic's frame 0 | TOME_LEN | D minor, heavy. A low gavel (frame 5) under "Class is now in session."; the pulse at the "frame" stage (33); the motif dark in low horns and cellos, its turn over Bb as the camera orbits (89); the fall (timpani roll, tremolo, snare roll, swell, riser) into the impact on frame 173: D minor tutti, gong, sub hit; it rings (no rhythm) through the hit stop and "Moving on." |
-| `the-final-examination.wav` / `.flac` | frame 0 | EXAM_LEN | G minor (iv), stern. An exam bell at frame 0; "You may begin." (18); a woodblock clock in crotchets (20), quavers (48), semiquavers (76), sextuplets (104, the grading) over G - Eb - D; the impact on 132 in G minor tutti under "Unfortunately, you have failed."; then the lecture's wink and conclusion in G, light and dry: the cheek. |
-| `the-theory-of-everything.wav` / `.flac` | frame 0 | THEORY_LEN | D Lydian. Glockenspiel and piano arpeggios with the G# in them (suspension); a pulse at the framework (42); the motif in its cosmic form in horns and cellos; the equation as spiccato semiquavers climbing the Lydian scale (112); the lift; a breath at convergence (148: everything stops); the release on 154: D major tutti with the G# on top, held through "Proof complete.", a falling glockenspiel sparkle (proof). |
-| `victory.wav` / `victory.flac` | the victory act's frame (BGS wins) | VICTORY_LEN | a timpani pickup into his landing (frame 30, the first downbeat); the motif resolved in the brass, D - G - E - A, the G# now a leading note; D major on his reading (frame 114), held. |
-| `defeat.wav` / `defeat.flac` | the round's end when the rival wins (or a draw) | DEFEAT_LEN | deflated, not comic, and soft throughout (the soft sample layers are the darker ones; no gong, no fanfare). The rival's motif has the last word, quietly, in cellos and basses with one trombone, a thin Eb above the D; then BGS's motif comes back tired on a solo horn, half as fast again (85.7 BPM), D A G F E over a falling lament bass D C Bb A, and stops on E over A minor: the argument with no conclusion. A very quiet low D minor and a soft timpani stroke close it. |
+| `tome-of-oblivion.wav` / `.flac` | the cinematic's frame 0 | 6.48 s | D minor, heavy. A low gavel (frame 5) under "Class is now in session."; the pulse at the "frame" stage (33); the motif dark in low horns and cellos, its turn over Bb as the camera orbits (89); the fall (timpani roll, tremolo, snare roll, swell, riser) into the impact on frame 173: D minor tutti, gong, sub hit; it rings (no rhythm) through the hit stop and "Moving on." |
+| `the-final-examination.wav` / `.flac` | frame 0 | 7.40 s | G minor (iv), stern. An exam bell at frame 0; "You may begin." (18); a woodblock clock in crotchets (20), quavers (48), semiquavers (76), sextuplets (104, the grading) over G - Eb - D; the impact on 132 in G minor tutti under "Unfortunately, you have failed."; then the lecture's wink and conclusion in G, light and dry: the cheek. |
+| `the-theory-of-everything.wav` / `.flac` | frame 0 | 6.37 s | D Lydian. Glockenspiel and piano arpeggios with the G# in them (suspension); a pulse at the framework (42); the motif in its cosmic form in horns and cellos; the equation as spiccato semiquavers climbing the Lydian scale (112); the lift; a breath at convergence (148: everything stops); the release on 154: D major tutti with the G# on top, held through "Proof complete.", a falling glockenspiel sparkle (proof). |
+| `victory.wav` / `victory.flac` | the victory act's frame (BGS wins) | 5.97 s | a timpani pickup into his landing (frame 30, the first downbeat); the motif resolved in the brass, D - G - E - A, the G# now a leading note; D major on his reading (frame 114), held. |
+| `defeat.wav` / `defeat.flac` | the round's end when the rival wins (or a draw) | 8.60 s | deflated, not comic, and soft throughout (the soft sample layers are the darker ones; no gong, no fanfare). The rival's motif has the last word, quietly, in cellos and basses with one trombone, a thin Eb above the D; then BGS's motif comes back tired on a solo horn, half as fast again (85.7 BPM), D A G F E over a falling lament bass D C Bb A, and stops on E over A minor: the argument with no conclusion. A very quiet low D minor and a soft timpani stroke close it. |
 
 `score_reel.wav`: all of the above in that order, 1.5 s apart.
+
+## Measured (render of 3 Dec, 10:38 UTC; `audio/score/levels.json`, `audio/score/check.json`)
+
+| Cue | Length | Integrated | True peak | Tuning | Tempo, key (earshot `measure`) | earshot `match` (forced choice against alternatives) |
+| --- | --- | --- | --- | --- | --- | --- |
+| intro | 11.57 s | -16.0 LUFS | -1.5 dBTP | -3 c | 129.2 BPM, D minor | "energetic orchestral fighting game music with big drums and brass": strong, >99% |
+| fight | 3.40 s | -16.1 | -1.5 | +2 c | (one hit) | "a huge orchestral hit with drums and brass": strong, >99% |
+| loop | 59.73 s | -20.0 | -3.6 | -4 c | 129.2 BPM, D minor | the brief's words: strong, >99% |
+| tome-of-oblivion | 6.48 s | -16.1 | -1.5 | -5 c | 126.0, D minor | the brief's words: strong, 99% |
+| the-final-examination | 7.40 s | -16.1 | -1.5 | -6 c | 129.2, G (major 0.54 / minor 0.47: it ends on the wink in G) | the brief's words: strong, >99% |
+| the-theory-of-everything | 6.37 s | -16.1 | -1.5 | -2 c | 126.0, D major (Lydian) | the brief's words: strong, >99% |
+| victory | 5.97 s | -16.0 | -1.5 | -3 c | 126.0, D major | "a heroic victory theme": strong, 91% (vs sad / fanfare / ominous / comic / action) |
+| defeat | 8.60 s | -16.0 | -2.4 | -5 c | slow, D minor | "a sad melancholy orchestral ending": strong, 55% (second "a heroic victory theme" 33%; comic <1%) |
+
+Tempo 129.2 and 126.0 are the estimator's nearest bins to 128.57 (the beat grid across the loop point reads 128.6). The
+stage theme's loop point: earshot's beats run straight across it (a downbeat at the seam), no silence, no clipping; the
+step at the seam is inside the theme's normal sample-to-sample range (99th percentile); the Opus and MP3 decodes are
+exactly 2,867,200 samples with the codec error at the ends no larger than in the middle.
+
+Each cue's loudness against its picture (momentary loudness, onsets, the cuts, hits, stages and lines): 
+`review/sheets/<cue>_shape.png` (`tools/score/score_shape.py`). The intro's onsets land 3-38 ms after their cuts (the
+samples' own attacks; on the glasses cut the strongest onset is the G# pickup a semiquaver before it, the hit itself is on the cut), FIGHT is its loudest moment (2 dB over VERSUS and ROUND), each ultimate rises into its impact and
+peaks within 0.2 s after it, then releases.
+
+The first defeat (the rival's motif in loud trombones and tuba, a gong) read as "a triumphant brass fanfare" (95%), so it
+was rewritten soft and in the strings, over a lament bass; the bank had no sustained flute (two long flute notes in the
+theme fell back to staccato) and `score_compose.py` now refuses any instrument or note outside the bank.
 
 ## How it is played in the game
 
@@ -56,4 +83,5 @@ is in or around **D**, so any cue hands back to the stage theme without a clash.
 python -I tools/score/score_compose.py            # reads the game's code (tools/score/game_timing.mjs)
 flock .../audio.lock .../venv/bin/python -I tools/score/score_make.py   # renders, masters, installs, manifest
 flock .../audio.lock /root/leonxlnx/earshot/.venv/bin/python -I tools/score/score_check.py   # earshot
+.../venv/bin/python -I tools/score/score_shape.py         # loudness against the picture (no lock)
 ```

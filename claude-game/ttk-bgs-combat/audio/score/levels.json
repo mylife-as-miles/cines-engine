@@ -5,7 +5,7 @@
   "lufs": -16.02,
   "true_peak_db": -1.54,
   "tuning_cents": -3.0,
-  "render_s": 5.0,
+  "render_s": 4.6,
   "beats": [
    [
     0.0,
@@ -418,7 +418,7 @@
   "lufs": -20.02,
   "true_peak_db": -3.62,
   "tuning_cents": -4.0,
-  "render_s": 24.3,
+  "render_s": 23.0,
   "beats": [
    [
     0.0,
@@ -1596,7 +1596,7 @@
   "lufs": -16.08,
   "true_peak_db": -1.54,
   "tuning_cents": -5.0,
-  "render_s": 1.5,
+  "render_s": 1.8,
   "beats": [
    [
     0.0,
@@ -1733,7 +1733,7 @@
     "stage: oblivion"
    ],
    [
-    3.0167,
+    3.1833,
     "line: Moving on."
    ],
    [
@@ -1748,7 +1748,7 @@
   "lufs": -16.07,
   "true_peak_db": -1.54,
   "tuning_cents": -6.0,
-  "render_s": 2.1,
+  "render_s": 2.2,
   "beats": [
    [
     0.0,
@@ -2076,7 +2076,7 @@
   "lufs": -16.02,
   "true_peak_db": -1.54,
   "tuning_cents": -3.0,
-  "render_s": 1.2,
+  "render_s": 1.6,
   "beats": [
    [
     0.0,
@@ -2196,7 +2196,7 @@
   "lufs": -16.0,
   "true_peak_db": -2.41,
   "tuning_cents": -5.0,
-  "render_s": 1.3,
+  "render_s": 1.1,
   "beats": [
    [
     0.0,

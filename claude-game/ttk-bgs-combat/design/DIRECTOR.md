@@ -153,3 +153,7 @@ arrives only after the burst.
   filling the frame between two wides.
 
 Move logic, frame data, damage and hitboxes are untouched; only the storyboard tables changed.
+
+One timing change outside the storyboards, asked for by Foley: in `arsenal-curriculum-cinema.mjs` the Tome's
+"Moving on." line now opens on frame 191 instead of 181 (about 10 ticks later on screen, the slow motion has eased
+out by then), so the floor slam on frame 181 is heard clear. The text and `scholarVoiceLines` are untouched.
