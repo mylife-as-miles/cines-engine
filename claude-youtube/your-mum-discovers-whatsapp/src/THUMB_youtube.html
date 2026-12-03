@@ -283,7 +283,113 @@ window.addEventListener('load', async () => {
     hookLine([['CALL ME.', Q.get('tc') ? '#' + Q.get('tc') : '#FF5548']], bx + bw / 2, by + bh / 2 + D('ts', 206) * 0.355, D('ts', 206), { drop: 'rgba(120,70,30,0.35)', stroke: 0.17 });
   }
 
-  ({ a: drawA, b: drawB }[v] || drawA)();
+  // ================================================================== C · HELLO? HELLO?
+  const KI = { tile: '#FFF3DA', cabLow: '#5E9E9F', cabLowSh: '#4F8889', top: '#D9A06A', topSh: '#BD8456', floor: '#D88E5E', floorB: '#E5A070', floorLine: '#C47A4D', white: '#F4EEE3', whiteSh: '#DDD3C3', casing: '#F6E3BE', casingSh: '#E3CBA0', hall: '#E9CFA6' };
+  // Mum's kitchen floor from y0 down: two-tone terracotta tiles in rows, as in the set
+  function kitchenFloor(y0) {
+    fs(rr(-10, y0, W + 20, H - y0 + 10, 0), KI.floor);
+    let y = y0, h = 44, row = 0; g.fillStyle = KI.floorB;
+    while (y < H) { const tw = 150 + row * 36; for (let x = -(row % 2) * tw / 2 - 40; x < W; x += tw * 2) g.fillRect(x, y, tw, h); y += h; h *= 1.25; row++; }
+    y = y0; h = 44; while (y < H) { line([[0, y], [W, y]], y === y0 ? FLW : 3, y === y0 ? INK : KI.floorLine); y += h; h *= 1.25; }
+  }
+  // the cooker: a cream body from top to floorY, the hob's grate, four knobs, the oven door
+  function cooker(x0, x1, top, floorY) {
+    const w = x1 - x0;
+    fs(ellp((x0 + x1) / 2, floorY + 4, w * 0.56, 14), 'rgba(120,60,30,0.3)');
+    shade(rr(x0, top, w, floorY - top, [10, 10, 0, 0]), KI.white, KI.whiteSh, rr(x1 - 48, top, 48, floorY - top, 0), FLW);
+    shade(rr(x0, top, w, 66, [10, 10, 0, 0]), '#E6DED1', null, null, FLW * 0.8);
+    for (let i = 0; i < 4; i++) { const kx = x0 + 62 + i * 66; fs(circ(kx, top + 34, 17), '#3D3F48', 4.5); line([[kx, top + 34], [kx + 8, top + 22]], 4, KI.white); } fs(circ(x1 - 44, top + 34, 9), '#F5A454', 4);
+    fs(rr(x0 + 34, top + 90, w - 68, 22, 11), '#C9CED3', FLW * 0.7);
+    shade(rr(x0 + 54, top + 136, w - 108, floorY - top - 176, 16), '#3D3F48', '#33353D', rr(x0, floorY - 78, w, 60, 0), FLW * 0.8);
+    fs(rr(x0 - 12, top - 12, w + 24, 16, 8), '#3D3F48', FLW * 0.8);
+  }
+  // the voice note, unspooling: a cream band along a curve from p0 (at the phone) to p3 (off the frame), growing from w0 to w1 wide, a jagged waveform down its middle
+  function voiceRibbon(p0, p1, p2, p3, w0, w1, seed) {
+    const N = 90, at = t => { const u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; };
+    const C0 = [], up = [], dn = [], wd = [], nr = []; let len = 0; const cum = [0];
+    for (let i = 0; i <= N; i++) C0.push(at(i / N));
+    for (let i = 1; i <= N; i++) { len += Math.hypot(C0[i][0] - C0[i - 1][0], C0[i][1] - C0[i - 1][1]); cum.push(len); }
+    for (let i = 0; i <= N; i++) { const a = C0[Math.max(0, i - 1)], b = C0[Math.min(N, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, n = [dy / l, -dx / l], k = cum[i] / len, w = lerp(w0, w1, Math.pow(k, 1.15));
+      wd.push(w); nr.push(n); up.push([C0[i][0] + n[0] * w / 2, C0[i][1] + n[1] * w / 2]); dn.push([C0[i][0] - n[0] * w / 2, C0[i][1] - n[1] * w / 2]); }
+    const band = poly(up.concat(dn.slice().reverse()));
+    g.save(); g.translate(8, 14); fs(band, 'rgba(20,60,70,0.28)'); g.restore();
+    fs(band, CHAT.them);
+    g.save(); g.clip(band); fs(poly(C0.map((c, i) => [c[0] + nr[i][0] * wd[i] * 0.32, c[1] + nr[i][1] * wd[i] * 0.32]).concat(up.slice().reverse())), CHAT.themSh); g.restore();
+    fs(band, null, FLW);
+    // the waveform: bars across the band, their gaps growing with it
+    const rnd = POV.rng(seed || 7); let sAt = 34, i = 0; g.save(); g.lineCap = 'round'; g.strokeStyle = CHAT.accent;
+    while (sAt < len - 6) {
+      while (i < N && cum[i + 1] < sAt) i++;
+      const f = (sAt - cum[i]) / ((cum[i + 1] - cum[i]) || 1), c = [lerp(C0[i][0], C0[i + 1][0], f), lerp(C0[i][1], C0[i + 1][1], f)], n = nr[i], w = lerp(wd[i], wd[i + 1], f);
+      const hh = w * (0.16 + 0.52 * Math.pow(rnd(), 0.7)) * (0.72 + 0.28 * Math.sin(sAt * 0.021)), bw = w * 0.1;
+      g.lineWidth = bw; g.beginPath(); g.moveTo(c[0] + n[0] * hh / 2, c[1] + n[1] * hh / 2); g.lineTo(c[0] - n[0] * hh / 2, c[1] - n[1] * hh / 2); g.stroke();
+      sAt += w * 0.185;
+    }
+    g.restore();
+  }
+  // Mum's round glasses, knocked a little askew (the kit's own, turned by `rot` about the bridge and slid by dx, dy in head units)
+  function glassesAskew(M, rot, dx, dy, nod) {
+    const k = M.headR / 100, a = Math.atan2(M.headTop[0] - M.head[0], -(M.headTop[1] - M.head[1])), ey = 4 + (nod || 0) * 10, ES = 38.5, r = 26, lw = FLW / k * 0.85;
+    g.save(); g.translate(M.head[0], M.head[1]); g.rotate(a); g.scale(k, k); g.translate(dx || 0, ey + (dy || 0)); g.rotate(rot);
+    [-1, 1].forEach(sd => { const p = ellp(sd * ES, 0, r, r); fs(p, 'rgba(255,255,255,0.2)', lw); });
+    g.lineWidth = lw * 0.8; g.strokeStyle = INK; const br = new Path2D(); br.moveTo(-ES + r, -2); br.quadraticCurveTo(0, -11, ES - r, -2); g.stroke(br);
+    g.restore();
+    // the arms, back to the ears
+    g.save(); g.translate(M.head[0], M.head[1]); g.rotate(a); g.scale(k, k);
+    [-1, 1].forEach(sd => { const c = Math.cos(rot), s2 = Math.sin(rot), ox = sd * (ES + r), oy = -4, x = (dx || 0) + ox * c - oy * s2, y = ey + (dy || 0) + ox * s2 + oy * c; line([[x, y], [sd * 97, ey - 8]], lw * 0.8); });
+    g.restore();
+  }
+  function drawC() {
+    const FY = D('fy', 932), MX = D('mx', 960), MHY = D('mhy', 500), MS = D('ms', 1.46), MY = feetY('mum', MHY, MS), msc = MS * 0.965;
+    const PHY = MHY + 96 * msc;                                         // the phone, flat under her mouth
+    burst(MX, PHY - 30, '#3F9DB0', '#52ABBC', 30, 0.02);
+    glow(MX, PHY - 30, 820, '#E8FBFF', 0.5);
+    vignette('#123F4E', 0.34);
+    kitchenFloor(FY);
+
+    // behind her: the kettle on the stove, whistling steam
+    const KX0 = D('kx0', 70), KX1 = D('kx1', 470), KT = D('kt', 650);
+    cooker(KX0, KX1, KT, FY);
+    POV.kettle(g, (KX0 + KX1) / 2 - D('kdx', 20), KT - 12, D('ks', 1.32), { steam: 1, whistle: 1, t: D('kti', 0.85), lw: FLW * 0.9 });
+
+    // Dad leans in round the open kitchen door, mid-question about rice
+    const WX = D('wx', 1752), DS = D('ds', 0.86);
+    const d0 = POV.figure(dry, 'dad', { x: 0, y: 0, scale: DS, pose: 'lean_in', facing: -1 });
+    const DD = POV.figure(g, 'dad', { x: WX - d0.frameEdge[0] + D('ddx', 0), y: FY + D('ddy', 20), scale: DS, pose: 'lean_in', facing: -1, frameX: WX, lw: FLW * 0.92, expr: 'hopeful', mouth: D('dmo', 0.7), look: [D('dlx', 0.8), D('dly', 0.15)] });
+    fs(ellp(WX + 110, FY + 6, 150, 13), 'rgba(120,60,30,0.3)');
+    shade(rr(WX, -20, W - WX + 40, FY + 20, 0), '#C98A55', '#B0743F', rr(WX, -20, 24, FY + 30, 0), FLW);
+    [[70, 250], [360, 300], [700, 190]].forEach(([y0, h]) => shade(rr(WX + 62, y0, 300, h, 8), '#B67A48', '#A36B3D', rr(WX + 62, y0, 300, 18, 0), FLW * 0.6));
+    fs(circ(WX + 34, D('kny', 640), 15), '#F4BF54', 5);
+    // his question: a bowl of rice
+    { const hx = DD.head[0], hy = DD.head[1], R = DD.headR, br = D('rbr', 92), bx = hx - R * D('rbx', 1.5), by = hy - R * D('rby', 1.75);
+      const tail = poly([[bx + br * 0.1, by + br * 0.6], [hx - R * 0.62, hy - R * 0.98], [bx + br * 0.7, by + br * 0.2]]);
+      const bub = ellp(bx, by, br * 1.2, br * 0.98);
+      g.save(); g.translate(7, 10); fs(bub, 'rgba(20,60,70,0.28)'); g.restore();
+      fs(tail, '#FFFFFF', FLW * 0.9); fs(bub, '#FFFFFF', FLW * 0.9); g.save(); g.clip(bub); g.translate(0, -6); fs(tail, '#FFFFFF'); g.restore();
+      SETS.mumIcon(g, 'rice', bx - br * 0.24, by + br * 0.04, br * 0.56, 0);
+      txt('?', bx + br * 0.66, by + br * 0.04, br * 1.05, CHAT.navy); }
+
+    // the voice note unspools from the phone and runs off the left edge, no end in sight
+    voiceRibbon([MX - D('r0x', 86), PHY + D('r0y', 4)], [MX - D('r1x', 250), PHY + D('r1y', -60)], [D('r2x', 520), D('r2y', 880)], [D('r3x', -90), D('r3y', 842)], D('rw0', 84), D('rw1', 214), 11);
+
+    // Mum, big at centre: the phone flat in both hands like a sandwich, shouting into it
+    const mumBare = Object.assign({}, POV.CAST.mum, { glasses: 0 });
+    const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_sandwich', lw: FLW, look: [D('mlx', 0), D('mly', 0.55)],
+      expr: { brows: { lift: D('mbl', 0.17), tilt: D('mbt', 0.03), arch: 0.36 }, eyes: { r: 1.14, pupil: D('mpu', 1.12), gloss: 1 }, mouth: { k: 'o', w: D('mw', 0.16), h: D('mh', 0.205) }, rosy: 1 },
+      override: { head: { tilt: D('mti', -0.05), nod: D('mno', 0.04) }, prop: { s: D('mps', 1.12) } } };
+    const M = POV.figure(g, mumBare, mo);
+    glassesAskew(M, D('gr', -0.13), D('gdx', 3), D('gdy', 5), D('mno', 0.04));
+    // her bun bouncing, the shout
+    { const hx = M.headTop[0], hy = M.headTop[1] - 34 * msc; g.save(); g.lineCap = 'round';
+      [[-1, 78, 0.5], [-1, 108, 0.42], [1, 78, 0.5], [1, 108, 0.42]].forEach(([sd, r, sw]) => { const p = new Path2D(), a0 = -PI / 2 + sd * 0.55; p.arc(hx, hy + 30, r, Math.min(a0, a0 + sd * sw), Math.max(a0, a0 + sd * sw)); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(p); });
+      g.restore();
+      ticks(M.mouth[0], M.mouth[1] + 20, [[-0.42, 232, 290], [-0.16, 246, 318], [0.1, 240, 300]], 11);
+      ticks(M.mouth[0], M.mouth[1] + 20, [[PI + 0.52, 236, 286]], 11); }
+
+    hookLine([['HELLO? ', '#FFFFFF'], ['HELLO?', '#FFD447']], D('tx', 960), D('ty', 192), D('ts', 172));
+  }
+
+  ({ a: drawA, b: drawB, c: drawC }[v] || drawA)();
 
   if (Q.get('grid')) { g.save(); g.lineWidth = 1; g.font = '18px sans-serif'; g.textBaseline = 'top'; for (let x = 0; x <= W; x += 100) { g.strokeStyle = x % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.fillStyle = '#000'; g.fillText(x, x + 3, 3); } for (let y = 0; y <= H; y += 100) { g.strokeStyle = y % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = '#000'; g.fillText(y, 3, y + 3); } g.restore(); }
   if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }

@@ -1246,5 +1246,11 @@
   "licence": "CC0",
   "how": "the library's card_land_2 and clink (One Too Many's card slap and glass clink, CC0), 40 ms apart: a message card dropped into the jar",
   "dur_s": 0.6
+ },
+ "kettle_swell": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "the kettle (earshot kettle/whistle, 3.3-5.5 s, lowered 4 semitones), 0.95 s of it swelling to a peak at 0.55 s and gone by 0.95 s: placed in the pause before \"a door\"",
+  "dur_s": 0.95
  }
 }

@@ -28,7 +28,7 @@
         draw(c) {
           const t = c.t, g = c.g; c.camera({ x: 1180, y: 500, zoom: 1.4 }); MUM.sofa(c, { tod: 'evening' }, MUM.read('amused', { expr: t > T.roses - 0.1 ? 'happy' : 'amused', nod: 0.4 + 0.1 * Math.sin(t * 9) * seg(t, T.roses, T.roses + 0.2) }));
           c.reset(); g.save(); g.fillStyle = 'rgba(255,240,222,0.55)'; GFX.rr(g, 1010, 110, 880, 860, 40); g.fill(); g.restore();
-          TILES.forEach(([kind, v, tt], i) => { const st0 = FILM.pop(t, tt, 0.34), st = Object.assign({}, st0, { sx: st0.sx * 0.62, sy: st0.sy * 0.62 }); const x = 1170 + (i % 2) * 290 + (i % 2 ? 0 : 0) + (Math.floor(i / 2) % 2) * 120, y = 250 + Math.floor(i / 2) * 290; GFX.at(g, x, y + Math.sin(t * 1.2 + i) * 6, Object.assign({}, st, { rot: ((i * 37) % 7 - 3) * 0.02 }), q => {
+          TILES.forEach(([kind, v, tt], i) => { const st0 = FILM.pop(t, tt, 0.34), st = Object.assign({}, st0, { sx: st0.sx * 0.8, sy: st0.sy * 0.8 }); const x = 1235 + (i % 2) * 420, y = 250 + Math.floor(i / 2) * 290; GFX.at(g, x, y + Math.sin(t * 1.2 + i) * 6, Object.assign({}, st, { rot: ((i * 37) % 7 - 3) * 0.02 }), q => {
             GFX.rr(q, -215, -170, 430, 340, 28); q.fillStyle = 'rgba(70,32,16,0.2)'; q.translate(10, 12); q.fill(); q.translate(-10, -12); GFX.rr(q, -215, -170, 430, 340, 28); GFX.inked(q, '#FFFFFF', 6);
             if (kind === 'img') MUM.image(q, v, -195, -150, 390, 300, { t, text: 1 });
             else if (kind === 'voice') { q.beginPath(); q.ellipse(-120, 0, 50, 50, 0, 0, Math.PI * 2); GFX.inked(q, '#3A8594', 5); q.beginPath(); q.moveTo(-136, -26); q.lineTo(-96, 0); q.lineTo(-136, 26); q.closePath(); q.fillStyle = '#FFFFFF'; q.fill(); MUM.wave(q, -50, 0, 160, 80, 10, 0, 4); GFX.text(q, v, 130, 0, { size: 64, weight: 900 }); }
@@ -42,7 +42,7 @@
           const f = MUM.you(c, Object.assign(MUM.read('amused'), { x: 330, y: 1010, s: 0.8, face: 1, pose: 'stand' })); const ph = f.A && (f.A.phone || f.A.handR) || [380, 620];
           const flights = [0, 1, 2, 3, 4, 5].map(i => T.funniest + 0.3 + i * 0.62), landed = flights.filter(tf => t > tf + 0.7).length;
           MUM.card(c, 'commentJar', { x: 1150, y: 560, scale: 0.95, n: 2 + landed, comment: 'My mum signs every message "Love, Mum"', name: 'a viewer', label: "MUM'S\nMESSAGES", k: seg(t, T.now, T.now + 0.45), time: t });
-          flights.forEach((tf, i) => { const u = seg(t, tf, tf + 0.7); if (u <= 0 || u >= 1) return; const e = ease.inOutCubic(u), x = lerp(ph[0] + 40, 1480, e), y = lerp(ph[1] - 40, 300, e) - Math.sin(u * Math.PI) * 220;
+          flights.forEach((tf, i) => { const u = seg(t, tf, tf + 0.7); if (u <= 0 || u >= 1) return; const e = ease.inOutCubic(u), x = lerp(ph[0] + 170, 1480, e), y = lerp(ph[1] - 10, 330, e) - Math.sin(u * Math.PI) * 80;
             g.save(); g.translate(x, y); g.rotate(-0.3 + u * 0.8); g.scale(1 - 0.35 * u, 1 - 0.35 * u); GFX.rr(g, -70, -40, 140, 80, 16); GFX.inked(g, ['#FFFFFF', '#FFF0C2', '#FFE3E8'][i % 3], 5); for (let k = 0; k < 2; k++) { GFX.rr(g, -48, -16 + k * 26, k ? 60 : 96, 10, 5); g.fillStyle = '#B9C0C8'; g.fill(); } g.restore(); });
         } },
       { at: T.see, name: '"See you in the next one": you wave, small at the left of the softened room (the end screen begins)', in: { type: 'wipe', dir: 'left', color: '#C9B8DD' },

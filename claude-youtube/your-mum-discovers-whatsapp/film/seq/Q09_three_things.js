@@ -95,7 +95,7 @@
       { at: T.you, name: '"You might be surprised": Mum, surprised, then moved', in: 'cut', push: { from: 1.0, to: 1.07, x: 960, y: 380 },
         draw(c) { const t = c.t; c.camera({ x: 980, y: 420, zoom: 1.8 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 980, y: 985, s: 1, face: -1, pose: 'stand', hold: 'phone_ear', expr: t > T.surprised + 0.35 ? 'happy_cry' : 'surprised', turn: 0.2, look: [0.4, 0], blinks: [T.surprised + 0.3] }); MUM.kitchenFront(c, {}); } },
       { at: T.three, name: 'THREE: you record a short voice note, the phone to your mouth', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 860, y: 380 },
-        draw(c) { const t = c.t; c.camera({ x: 880, y: 470, zoom: 1.7 }); const f = MUM.sofa(c, { tod: 'evening' }, { expr: 'sweet', hold: 'phone_sandwich', turn: 0.05, look: [0.2, 0.4], talk: [T.send, T.back + 0.5] }); c.reset(); badge(c, 3, T.three); } },
+        draw(c) { const t = c.t; c.camera({ x: 880, y: 470, zoom: 1.7 }); const f = MUM.sofa(c, { tod: 'evening' }, { expr: 'sweet', hold: 'phone_sandwich', turn: 0.05, look: [0.2, 0.4], talk: [T.three + 0.3, T.back + 0.5] }); c.reset(); badge(c, 3, T.three); } },
       { at: T.voice, name: '"one voice note back": the record screen, 0:12 and counting', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { const t = c.t; YC.ground(c, 'peach'); MUM.phone(c, 'record', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '20:15', t, messages: [{ who: 'mum', voice: '9:00' }], secs: 12 * seg(t, T.voice, T.it), k: seg(t, T.voice, T.voice + 0.25) }); } },
       { at: T.it, name: '"It just has to be you": Mum listening, the phone held to her heart', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.08, x: 960, y: 400 },

@@ -212,6 +212,7 @@ CHECKS = {
     'dawn_birds': ('birds chirping in the morning', ['a record scratch', 'a squeaky toy', 'an alarm', 'a phone ringing', 'a whistle']),
     'soft_chimes': ('a gentle descending chime', ['a doorbell', 'an error sound', 'a phone ringing', 'glass breaking', 'an alarm']),
     'glow': ('a soft magical shimmer', ['wind blowing', 'static noise', 'a whoosh', 'glass breaking', 'an alarm']),
+    'kettle_swell': ('a kettle whistling', ['a train whistle', 'a person whistling', 'a siren', 'a referee whistle', 'a scream']),
     'heartbeat_1': ('a heartbeat', ['a kick drum', 'footsteps', 'a door knock', 'a clock ticking']),
     'jar_drop': ('a card dropped into a glass jar', ['a gunshot', 'glass breaking', 'a bell', 'a door knock', 'a hand clap']),
 }

@@ -997,12 +997,12 @@ def mum(W):
 
     # the voice note's kettle: earshot kettle/whistle, its full whistle (3.3-5.5 s), lowered 4 semitones (shrill at 3.4-4.7 kHz)
     kt = one('kettle/whistle')
-    # kettle_swell: the whistle swelling into the pause after "kettle," (0.33 s before "a door"): 0.95 s of the same window,
-    # rising for 0.55 s to its peak, then gone by the door
-    ks = lp(varispeed(kt[int(3.3 * SR): int(5.5 * SR)], -4), 9000)[int(0.5 * SR): int(1.45 * SR)]; u = np.linspace(0, 1, len(ks))
-    W('kettle_swell', ks * np.where(u < 0.58, np.sin(np.pi / 2 * u / 0.58) ** 2, np.cos(np.pi / 2 * (u - 0.58) / 0.42) ** 1.5),
-      'the kettle (earshot kettle/whistle, 3.3-5.5 s, lowered 4 semitones), 0.95 s of it swelling to a peak at 0.55 s and gone by 0.95 s: '
-      'placed in the pause before "a door"', ES_SRC, ES_LIC)
+    # kettle_swell: the whistle coming to the boil, 1.2 s from its breathy start (2.6 s into the take, lowered 2 semitones),
+    # so it swells into the pause after "kettle," and is gone by "a door" (96 % 'a kettle whistling'; a window of the full
+    # whistle alone read as a scream)
+    W('kettle_swell', fade(lp(varispeed(kt[int(2.6 * SR): int(4.4 * SR)], -2), 9000)[: int(1.2 * SR)], 0.05, 0.35),
+      'earshot kettle/whistle from 2.6 s (the breath turning into the whistle), lowered 2 semitones, 1.2 s, low-passed at 9 kHz, '
+      '0.35 s fade: placed in the pause before "a door"', ES_SRC, ES_LIC)
     W('kettle', fade(lp(varispeed(kt[int(3.3 * SR): int(5.5 * SR)], -4), 9000), 0.05, 0.3),
       'earshot kettle/whistle (a kettle whistling on the stove), 3.3-5.5 s, lowered 4 semitones by varispeed, low-passed at 9 kHz', ES_SRC, ES_LIC)
 
