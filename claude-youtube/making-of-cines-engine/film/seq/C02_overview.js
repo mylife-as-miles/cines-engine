@@ -27,10 +27,11 @@
     C14: ['The free clean-up', 'Every take came back'], C15: ['Sound for the D-Word', 'For the intro Osita'], C16: ['The voice experiment', 'Each cap -cut take'],
     C17: ['How Claude listens and makes sound', 'Mostly Claude listens'], C18: ['Skills, agents and reviews', 'The handbook has changed'], C19: ['Where it falls short', 'So where does it fall'],
     C20: ['Cost, and what we\'d keep', 'What did it all cost'],
+    B01: ['A documentary built in Blender', null], G01: ['A game trailer', null],   // the narration's own words, until those sequences exist
   };
   function chapterOf(id) {
     const q = FILM.lib[id]; if (q && typeof q.from === 'number' && (q.chapter || q.title)) return { title: q.chapter || q.title, t: q.from };
-    const fb = CH[id]; if (!fb) return null; const t = MKA.findW(fb[1], T.end - 1); return t == null ? null : { title: fb[0], t };
+    const fb = CH[id]; if (!fb) return null; if (fb[1] == null) return { title: fb[0], t: null }; const t = MKA.findW(fb[1], T.end - 1); return t == null ? null : { title: fb[0], t };
   }
   const GROUPS = [
     { name: 'THE ENGINE', color: '#3A8594', ids: ['C03', 'C04'], at: T.first + 1.7 },
@@ -65,7 +66,7 @@
       else {
         if (on && !all) { MKA.rr(g, BX - 10, r.y + 6, BW + 20, RH - 10, 14); g.fillStyle = 'rgba(255,227,184,' + (0.85 * k) + ')'; g.fill(); }
         g.fillStyle = gp.color; g.fillRect(BX + 10, r.y + 10, 10, RH - 20);
-        MKA.text(g, fmt(r.ch.t), BX + 50, r.y + RH / 2 + 2, { px: 50, mono: true, w: 700, color: '#6A7180' });
+        if (r.ch.t != null) MKA.text(g, fmt(r.ch.t), BX + 50, r.y + RH / 2 + 2, { px: 50, mono: true, w: 700, color: '#6A7180' });
         MKA.text(g, r.ch.title, BX + 250, r.y + RH / 2 + 2, { px: 54, w: on ? 900 : 800, color: on ? MKA.C.INK : '#4A5160', maxW: BW - 380 });
         // the Copy-this star, chapter after chapter, on "worth copying"
         const st = seg(t, T.worth + r.i * 0.055, T.worth + r.i * 0.055 + 0.3);
