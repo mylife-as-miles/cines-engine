@@ -70,6 +70,25 @@ window.addEventListener('load', async () => {
     const p = new Path2D(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - PI / 2, q = i % 2 ? r * 0.32 : r; p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } p.closePath();
     fs(p, col || '#FFFFFF', lw == null ? Math.max(3, r * 0.14) : lw);
   }
+  // a jet of steam from (x, y) along `ang`, `len` long, billowing out to `w` wide: round puffs joined into one white mass with an ink edge
+  function steamJet(x, y, len, ang, w) {
+    const cs = [], n = 10; for (let i = 0; i < n; i++) { const k = i / (n - 1), d = len * k, r = lerp(11, w / 2, Math.pow(k, 1.3)), off = (i % 2 ? 1 : -1) * r * 0.3 * k; cs.push([d, off, r]); }
+    cs.push([len * 0.86, -w * 0.3, w * 0.3], [len * 0.9, w * 0.26, w * 0.27]);
+    g.save(); g.translate(x, y); g.rotate(ang);
+    g.lineWidth = FLW * 1.8; g.strokeStyle = INK; cs.forEach(([d, o, r]) => g.stroke(circ(d, o, r)));
+    g.fillStyle = '#FFFFFF'; cs.forEach(([d, o, r]) => g.fill(circ(d, o, r)));
+    g.fillStyle = '#DDEDF2'; g.save(); const cl = new Path2D(); cs.forEach(([d, o, r]) => { cl.moveTo(d + r, o); cl.arc(d, o, r, 0, TAU); }); g.clip(cl); cs.forEach(([d, o, r]) => g.fill(circ(d + r * 0.1, o + r * 0.62, r * 0.82))); g.restore();
+    g.restore();
+  }
+  // a quaver: (x, y) = its head, s = size, tilted by rot
+  function quaver(x, y, s, rot, col) {
+    g.save(); g.translate(x, y); g.rotate(rot || 0); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round';
+    const p = new Path2D(); p.ellipse(0, 0, 15, 11, -0.45, 0, TAU);
+    const st = new Path2D(); st.moveTo(12, -4); st.lineTo(12, -62); st.quadraticCurveTo(30, -52, 34, -30);
+    g.lineWidth = 9 + FLW * 1.6 / s; g.strokeStyle = INK; g.stroke(st); g.lineWidth = FLW * 1.6 / s; g.stroke(p);
+    g.fillStyle = col || '#FFFFFF'; g.fill(p); g.lineWidth = 9; g.strokeStyle = col || '#FFFFFF'; g.stroke(st);
+    g.restore();
+  }
   // a figure placed by its head: the head's centre lands on (hx, hy) when it stands upright
   const feetY = (who, hy, s) => hy + 700 * s * ((POV.CAST[who] && POV.CAST[who].h) || 1);
   // a figure's IK target: world point -> body space (origin at the pelvis, 330 px * scale above the feet; mirrored when facing -1)
@@ -97,7 +116,7 @@ window.addEventListener('load', async () => {
     // "you", as he is: one bleary eye open, the other still shut
     g.save(); g.beginPath(); g.rect(-340, -400, 680, 400 + RL); g.clip();
     const Y = POV.figure(g, 'hero', { x: 0, y: 700, scale: 1, lw: L, turn: D('yt', -0.16), look: [D('ylx', -0.8), D('yly', -0.1)],
-      expr: { brows: { lift: 0.05, tilt: 0.13, arch: 0.12 }, eyeR: { k: 'closed' }, eyes: { r: 1.1, lid: 0.42, lidTilt: 0.1, lower: 0.1, pupil: 1.05 }, circles: 1, mouth: { k: 'flat', w: 0.1 } },
+      expr: { brows: { lift: 0.05, tilt: 0.13, arch: 0.12 }, eyeR: { k: 'closed' }, eyes: { r: 1.1, lid: 0.42, lidTilt: 0.1, lower: 0.1, pupil: 1.05 }, circles: D('yci', 0), mouth: { k: 'flat', w: 0.1 } },
       override: { head: { tilt: D('yti', -0.07) } } });
     g.restore();
     // the duvet, pulled up to his nose
@@ -156,13 +175,13 @@ window.addEventListener('load', async () => {
     const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_far', prop: false, lw: FLW, glassesDown: D('gd', 1.5),
       expr: { brows: { lift: 0.13, tilt: -0.02, arch: 0.4 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.33 }, rosy: 1, cheeks: 1 },
       override: { head: { tilt: D('mti', -0.09), nod: D('mno', -0.08), turn: D('mtu', 0.22) },
-        armR: { ik: [D('ax', 300), D('ay', -226)], bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: D('ahr', -0.5) } } };
+        armR: { ik: [D('ax', 300), D('ay', -204)], bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: D('ahr', -0.5) } } };
     const M = POV.figure(g, 'mum', mo);
 
     // the phone, screen toward us: the picture she has just sent, the SEND button under her thumb
     const PS = D('ps', 4.7), PA = D('pa', 0.13), PX = M.handR[0] + D('pdx', 46), PY = M.handR[1] + D('pdy', -150);
     const ph = (u, w2) => { const c = Math.cos(PA), s = Math.sin(PA); return [PX + (u * c - w2 * s) * PS, PY + (u * s + w2 * c) * PS]; };
-    const FU = D('fu', 0), FV = D('fv', -3);                                  // where the rose comes out of the picture (phone space)
+    const FU = D('fu', 0), FV = D('fv', 2);                                  // where the rose comes out of the picture (phone space)
     POV.phone(g, PX, PY, { s: PS, a: PA, lw: FLW, screenDraw: (sg, w, h) => {
       const gr = sg.createRadialGradient(FU, FV, 1, FU, FV, 42); gr.addColorStop(0, '#FFF6CF'); gr.addColorStop(0.2, '#FFC1DA'); gr.addColorStop(0.6, '#E35A9A'); gr.addColorStop(1, '#8E2A72');
       sg.fillStyle = gr; sg.fillRect(-w / 2, -h / 2, w, h);
@@ -171,7 +190,7 @@ window.addEventListener('load', async () => {
       sg.fillStyle = CHAT.accentSh; sg.font = SETS.font(1000, 6); sg.textAlign = 'center'; sg.textBaseline = 'middle'; if ('letterSpacing' in sg) sg.letterSpacing = '0.3px'; sg.fillText('SEND', 2.2, 22.2);
     } });
     // the rose bursts out of the screen
-    const RXc = D('rx', 1046), RYc = D('ry', 410), RS = D('rs', 1.72), tgt = ph(FU, FV), RA = Math.atan2(-(tgt[0] - RXc), tgt[1] - RYc);
+    const RXc = D('rx', 1062), RYc = D('ry', 398), RS = D('rs', 1.66), tgt = ph(FU, FV), RA = Math.atan2(-(tgt[0] - RXc), tgt[1] - RYc);
     g.save();
     g.beginPath(); [ph(-300, FV + 2), ph(300, FV + 2), ph(300, -500), ph(-300, -500)].forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.clip();
     g.translate(RXc, RYc); g.rotate(RA);
@@ -265,6 +284,7 @@ window.addEventListener('load', async () => {
       override: { head: { tilt: D('mti', 0.07), nod: D('mno', 0.08) }, prop: { s: D('mps', 1.5) },
         armR: { ik: ikW(MX, MY, msc, 1, PCX + D('shx', -30), rimY + D('shy', -110)), bend: D('sbd', -1), ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: D('shr', 0.2) } },
       drawProp: (gg, J, F) => POV.spoon(gg, J.armR.Wr[0] + D('spx', 10), J.armR.Wr[1] + D('spy', 6), { a: PI - D('spa', 0.1), s: D('sps', 1.0), lw: F.lw * 0.9 }) });
+    if (D('notes', 1)) { quaver(M.head[0] + M.headR * D('n1x', 1.5), M.head[1] - M.headR * D('n1y', 0.78), D('n1s', 1.25), -0.12, '#FFF6E0'); quaver(M.head[0] + M.headR * D('n2x', 2.15), M.head[1] - M.headR * D('n2y', 1.22), D('n2s', 0.95), 0.2, '#FFF6E0'); }
     // the worktop, the cooker and the pot on it
     shade(rr(-20, CT + 30, D('cx1', 1060) + 20, 200, 0), '#5E9E9F', '#4F8889', rr(-20, CT + 30, 1200, 22, 0), FLW);
     [260, 500].forEach(x => line([[x, CT + 52], [x, H + 10]], 4.5)); [200, 320].forEach(x => fs(circ(x, CT + 80, 9), '#F4E3C3', 4));
@@ -350,7 +370,8 @@ window.addEventListener('load', async () => {
     // behind her: the kettle on the stove, whistling steam
     const KX0 = D('kx0', 70), KX1 = D('kx1', 470), KT = D('kt', 650);
     cooker(KX0, KX1, KT, FY);
-    POV.kettle(g, (KX0 + KX1) / 2 - D('kdx', 20), KT - 12, D('ks', 1.32), { steam: 1, whistle: 1, t: D('kti', 0.85), lw: FLW * 0.9 });
+    const KS = D('ks', 1.32), KE = POV.kettle(g, (KX0 + KX1) / 2 - D('kdx', 20), KT - 12, KS, { steam: 0, whistle: 1, t: D('kti', 0.3), lw: FLW * 0.9 });
+    steamJet(KE.spout[0] + 14, KE.spout[1] - 12, D('sjl', 196), D('sja', -0.92), D('sjw', 138));
 
     // Dad leans in round the open kitchen door, mid-question about rice
     const WX = D('wx', 1752), DS = D('ds', 0.88);

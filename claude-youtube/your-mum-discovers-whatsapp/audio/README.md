@@ -3,8 +3,8 @@
 The soundtrack has three parts, mixed for YouTube:
 
 - **The voice:** the author's narration, `out/vo/narration.wav` (243.6 s; a 24 kHz recording resampled to 48 kHz).
-- **The music:** the series' warm, playful colour made light and universal for an international episode (ukulele, pizzicato strings, a light acoustic guitar, upright bass, brushed percussion, a cheeky clarinet and bassoon; no regional flavour, no vocals); a held suspense note while Mum types; a tender bed for the translation and the three small things; a closing take that ends on its own chord on the end screen; and three comic stop-downs.
-- **The effects:** cartoon-clean, the series library plus 36 new ones, led by the MESSAGE card's notification pop. Every phone and app sound is original: no real app's notification, ringtone or keyboard sound.
+- **The music:** the series' warm, playful colour made light and universal for an international episode (ukulele, pizzicato strings, a light acoustic guitar, upright bass, brushed percussion, a cheeky clarinet and bassoon; no regional flavour, no vocals); a game-show thinking hold while Mum types; a tender bed for the translation and the three small things; a closing take that ends on its own chord on the end screen; and three comic stop-downs.
+- **The effects:** cartoon-clean, the series library plus 37 new ones, led by the MESSAGE card's notification pop. Every phone and app sound is original: no real app's notification, ringtone or keyboard sound.
 
 The video runs 251.6 s; the last 8 s are an end screen with music only. Every sound is named on the narration clock and placed from data, never by hand.
 
@@ -18,7 +18,7 @@ $EP tools/score_check.py               # listen to the takes: tuning, key, tempo
 $EP tools/synth_sfx.py --mum           # only this video's new effects -> audio/sfx/*.flac, merged into audio/sfx/plan.json
                                        # (--only a,b renders the named ones; without a flag it re-renders the whole library)
 python3 tools/sfx_check.py [names]     # earshot on every effect (or the named ones) -> audio/sfx/check.json
-python3 tools/cues_draft.py            # audio/cues_draft.json (used only when out/cuesheet.json is missing)
+python3 tools/cues_draft.py            # audio/cues_draft.json (the Engine's first sheet's 154 cues) (used only when out/cuesheet.json is missing)
 uv run tools/build_mix.py              # -> out/mix/mum_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
 python3 tools/listen_mix.py            # earshot on the beds, the story's windows and the key effects -> out/mix/listen.json
 ```
@@ -39,7 +39,7 @@ Mux over the picture with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +fas
 | `score_plan.json` | The six Lyria takes (prompts, what each came back as), the made-in-code hold, and the five beds (take, transposition, windows, loop, levels, why). |
 | `score/T1-T6.mp3`, `score/H1.flac`, `score/*.json`, `score/check.json`, `score/requests.json` | The takes, their sidecars, the listening check and the request ledger. T3 and T6 are not used. |
 | `sound_map.json` | Cue names to sounds, levels and classes; the music timeline; the mix settings; aliases for other names. |
-| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 208 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
+| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 209 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
 | `cues_draft.json` | The draft cue sheet (154 cues, 13 beds and 6 ducks under the Engine's names, anchored to words), used only when the Engine's sheet is missing. |
 | `*_i_told_one_person.*` | The last video's sound README, credits and sound map, kept for reference. |
 
@@ -58,20 +58,20 @@ Mux over the picture with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +fas
 
 No take has a speech or singing tag in any 8 s window. T2 was also matched in 8 s windows against "a pop song with vocals" and "a person singing": over 99 % instrumental throughout.
 
-**The typing hold** (`H1`, `tools/score_hold.py`). Lyria would not hold a note, so the hold is made in code, on E-flat:
-- a pizzicato tremolo (E-flat4/E-flat5 about twelve times a second, earshot's real pizzicato notes, CC0);
-- a bowed string ensemble synthesised under it, each voice with its own bow tremolo;
-- a soft B-flat4 pizzicato clock.
+**The typing hold** (`H1`, `tools/score_hold.py`). Lyria would not hold a note, so the hold is made in code: a game-show "thinking" hold in E-flat major at 100 BPM, all consonant.
+- a wood-block clock, tick-tock on every beat;
+- a soft pizzicato tremolo in thirds, ten strokes a second, climbing a step at a time (E-flat/G, F/A-flat at 4.8 s, G/B-flat at 8.4 s), each stroke a little louder;
+- a light pizzicato bass every other beat.
 
-It swells over 12 s. Alone, earshot hears it as tense, and in a forced choice as "a horror movie score" (98 %). In the mix (on the music stem, under the voice) it reads 53 % "a held suspenseful note" against 47 % horror. See "For a human ear".
+It rises over 12 s and drops out dead on "OK". earshot reads it 99 % "comedic suspense music" and 59 % "quiz show thinking music, waiting for an answer" against a horror score (6 %) and dark suspense (33 %). The first version (a bowed string ensemble and a pizzicato tremolo on one E-flat) read 98 % "a horror movie score"; a vibraphone, a marimba or a held pizzicato pedal in the same frame read as horror or dark suspense too.
 
-**One key.** Every bed is moved into **E-flat major**, the series' key, so the effects library stays in tune. The shifts are T1 and T2 +3, T4 −4 and T5 +1 semitones, with rubberband (tempo kept), less each take's measured tuning. The new tonal effects are in E-flat too: the MESSAGE card (B-flat5, E-flat6), the typing dots, the glitter, the halo, the boss sting (C minor), the hold.
+**One key.** Every bed is moved into **E-flat major**, the series' key, so the effects library stays in tune. The shifts are T1 and T2 +3, T4 −4 and T5 +1 semitones, with rubberband (tempo kept), less each take's measured tuning. The new tonal effects are in E-flat too: the MESSAGE card (B-flat5, E-flat6), the typing dots, the glitter, the halo, the boss sting (C minor), the thinking hold.
 
 | Bed | Where |
 |---|---|
 | `main_a` (T1) | The hook and message one (Q01–Q02), from the take's soft ukulele start. Message three (Q04) from its later section, a downbeat on "Message 3"; under "have you eaten?" the Engine's duck lowers it 10 dB, and it stops dead after "That was the emergency." |
 | `main_b` (T2) | Message two (Q03), a downbeat on "Message two". The quick pause (Q05), back on a downbeat on "If your mum has ever sent you", stopping dead on "the final boss". The voice note (Q06), back on a downbeat on "Message four"; the Engine's duck lowers it 8 dB for the kettle, the door and the rice; it eases out after "Anyway, call me." |
-| `hold` (H1) | Mum is typing (Q07), from "Mum is typing", swelling; the Engine's duck hushes it under "One word."; it drops out dead on "Okay." |
+| `hold` (H1) | Mum is typing (Q07): the thinking hold from "Mum is typing", ticking and climbing; the Engine's duck hushes it under "One word."; it drops out dead on "OK" |
 | `tender` (T4) | It comes in softly under "Mum, what did you type and delete?" as her heartfelt paragraph deletes itself, a downbeat on "But now, let me translate", through the translation and the three small things (Q08–Q09); 3 dB softer from "Because one day" into "Keep one." |
 | `end` (T5) | "So your mum discovered WhatsApp" into the end screen. Its final chord lands at 247.7 s and dies away by 251.6 s. |
 
@@ -79,7 +79,7 @@ It swells over 12 s. Alone, earshot hears it as tense, and in a forced choice as
 
 1. After "That was the emergency." (99.2 s): the slump onto the desk, the freeze frame and "Quick pause." in dead air. The music returns on "If your mum…" (101.0 s).
 2. On "the final boss" (112.5 s): the 8-bit boss sting in dead air under "…is coming." The music returns on "Message four" (114.4 s).
-3. The typing hold drops out on "Okay." (164.7 s): "Okay. Four minutes. For two letters." in dead air, with the deflate and the sad trombone. The tender bed begins at 168.4 s.
+3. The thinking hold drops out dead on "OK" (164.7 s): "Okay. Four minutes. For two letters." in dead air, with the deflate and the sad trombone. The tender bed begins at 168.4 s.
 
 There is also a breath before the hold, so the MESSAGE 5 card's pop plays on its own (152.2–153.4 s).
 
@@ -101,7 +101,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | `dial`, `ringback` | Calling: three soft keypad beeps; the ringing tone while you wait | 99.5 %; 98 % |
 | `subscribe_press` | SUBSCRIBE pressed: a push button, a round pop and the library's sparkle | 93 % |
 | `boss_hit`, `boss_sting` | The final boss: an 8-bit slam; the slam, a falling arpeggio, "dun, dun" and a sagging low chord | 99.5 %; 99 %, z +3.9 |
-| `kettle` | The voice note's kettle (earshot kettle/whistle, lowered 4 semitones) | 64 % against 34 % a train whistle |
+| `kettle_swell` | The voice note's kettle: 1.2 s of earshot kettle/whistle from its breathy start, lowered 2 semitones, swelling under "kettle," into the pause before "a door" | 95 %, z +4.1 (a window of the full whistle alone read as a scream) |
 | `mic_bump` | Mum shouting into the phone: its microphone crackling | 99 % "a phone microphone crackling" |
 | `play_click`, `rec_start`, `rec_stop`, `screen_tap` | The voice-note play/pause, the record buttons, screen taps (earshot's mouse, pen and trackpad clicks) | 92–99.5 % "a small button click" |
 | `typing_taps`, `typing_dots` | Typing on glass (light key taps); the typing dots (three soft blips E-flat6 G6 B-flat6) | 99.5 %; 82 % |
@@ -131,7 +131,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Every thump as the mic bump (synthesised, earshot tap/fingertip, thump/soft) | A kick drum (99 %) |
 | The cat's first take | A dog whining |
 | The robin dry, or the library's synthesised chirps | A record scratch (64–94 %) |
-| Synthesised string ensembles, earshot's string pad, a marimba roll, a vibraphone roll as the typing hold | A synth pad, a horror score |
+| Synthesised string ensembles, earshot's string pad, a marimba roll, a vibraphone roll, and the first bowed-ensemble hold as the typing hold | A synth pad, a horror score (up to 98 %) |
 
 **Accepted fails** (`sfx/check.json`; the ear decides):
 
@@ -144,23 +144,30 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 
 ### The Engine's cue sheet
 
-- **The names:** 154 cues of 93 names and 13 beds, all mapped (aliases in `sound_map.json`). Nothing prints `MISSING`.
-- **150 cues play.** Silent on purpose:
+- **The names:** 164 cues of 95 names and 13 beds, all mapped (aliases in `sound_map.json`). Nothing prints `MISSING`.
+- **160 cues play.** Silent on purpose:
   - `boss_rumble` and `boss_sting`: the boss sting starts on `boss_slam` ("final") and holds its sagging low chord under "is coming."; three hits in 0.7 s would be too many.
-  - `suspense_riser`: the typing hold is the riser.
+  - `suspense_riser`: the thinking hold is the riser.
   - The `ding` on "subscribe": the SUBSCRIBE press carries its own sparkle.
 - **Beds:**
   - `dawn_birds`: the robin, 26 dB under the voice.
   - `clock_tick_loop`: One Too Many's tick-tock, 22 dB under.
   - `kitchen_room`: silent on purpose. The voice note's kitchen is told by its kettle, its door and its creak.
+- **Into the pauses, raised** (after the review: earshot did not hear them over the voice):
+  - the meow moves into the pause after "cat." (44.0 s), about 10 dB under the voice as heard;
+  - the crowd cheer moves into the pause after "sport." (91.8 s; the whistle stays on the word), 9 dB under;
+  - the kettle swells under "kettle," into the 0.33 s pause before "a door", 10 dB under;
+  - the door bangs in the pause after "door," (127.9 s), not under the word.
+  `after_speech` now finds the first pause of at least 80 ms, so a 10 ms dip inside a word no longer counts.
 - **Mapping notes:**
   - `msg_in` (the messages arriving, 8 times) is the library's `receive`; `group_ping` is `notify`; `family_aww` is the chat flurry (pings, no voices).
-  - `groan` is a soft huff, and `soft_gasp` a quiet gasp in the pause after its word.
+  - `groan` and `squint_groan` are soft huffs, and `soft_gasp` a quiet gasp in the pause after its word.
   - `freeze_frame` is a camera shutter, `pause_click` the play/pause click, `fast_forward` the clock spin.
   - `sip` is the cartoon gulp, `strike` a marker stroke, `thinking_whirr` the computing blips.
+  - `card_flick` (the six comment cards) is a card slap, `key_tap` a screen tap, `heart_float` three soft rising pops.
   - `drum_roll` and `keyboard_delete` loop until the sheet's `until`.
 
-## The mix (`out/mix/report.json`, on the Engine's first full cue sheet)
+## The mix (`out/mix/report.json`, on the Engine's final cue sheet of 164 cues)
 
 | Measure | Value |
 |---|---|
@@ -169,7 +176,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Loudness range | 3.7 LU |
 | Voice | High-pass at 70 Hz, the image filter at 11.8 kHz, a gentle 2:1 compressor (at most 4.9 dB); −14.0 LUFS in the mix |
 | Master | +1.4 dB of gain; the true-peak limiter does at most 2.4 dB, on the loudest syllables. The stems take the same gain curve, so they sum to the mix |
-| Music under the voice | Median **15.4 dB under** (3 s windows inside speech; p95 12.8). By bed: main_a 15.1, main_b 15.3, hold 15.4, tender 15.9, end 15.2 |
+| Music under the voice | Median **15.5 dB under** (3 s windows inside speech; p95 12.8). By bed: main_a 15.1, main_b 15.3, hold 15.8, tender 15.9, end 15.2 |
 | End screen | Music at −19.9 LUFS (about 6 LU under the speech); the final chord rings out to 251.6 s |
 | Stereo, mono | 48 kHz stereo. The voice is centred and the music stays stereo. Effects are panned by their cue's x, at most ±0.3. Mix L/R correlation 0.988; the mono downmix is −14.01 LUFS against −14.0, with no cancellation |
 
@@ -178,38 +185,38 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Class | As heard re the voice | Count |
 |---|---|---|
 | Impacts and gag hits (the boss sting, the ominous dun-dun-dunnn) | Median **−9.0 dB** (−9.2 to −8.8) | 2 |
-| Story effects | Median **−13.7 dB** (−17.1 to −11.8) | 97 |
-| Pops, swishes, card lands, ticks | Median **−22.2 dB** (−25.8 to −19.7) | 51 |
+| Story effects | Median **−13.7 dB** (−17.7 to −9.1; the kettle, the meow and the cheer raised to −9 to −10) | 98 |
+| Pops, swishes, card lands, ticks | Median **−22.2 dB** (−25.8 to −19.7) | 60 |
 
 The quietest story sounds are soft on purpose: the groan at 6 a.m. (−17 dB), the soft heartbeat as Mum holds the phone to her heart (−17 dB), the arriving message as you call first (−17 dB).
 
-**earshot on the mix** (`listen.json`, on a test mix of the same sheet in `out/mix_test/`):
+**earshot on the mix** (`out/mix/listen.json`, on the final mix):
 
-- **The voice:** every story window and the three busiest 8 s windows read 85–100 % "a person talking over soft background music". "Loud sound effects drowning out a voice" is under 1 % everywhere. "Music drowning out a voice" is 14 % under the heart monitor and the scoreboard (90–99 s) and 12 % under the kettle and the door (125–133 s); it is 1–5 % elsewhere.
+- **The voice:** every story window and the three busiest 8 s windows read 84–100 % "a person talking over soft background music". "Loud sound effects drowning out a voice" is under 1 % everywhere. "Music drowning out a voice" is 15–16 % under the heart monitor and scoreboard (90–99 s) and under the kettle and the door (125–133 s); it is 1–5 % elsewhere.
 - **The beds** (on the music stem):
   - `main_a` 99–99.5 %, `main_b` 94–97 %, `tender` 88 %, `end` 96 %; no singing or choir anywhere.
+  - The thinking hold reads 87 % "comedic suspense music" against 13 % a horror score.
   - The quick-pause stretch of `main_b` (101–112.5 s) reads 68 % "a pop song with vocals" on the ducked stem, though that window of the raw take reads over 99 % instrumental.
-  - The hold reads 53 % "a held suspenseful note" against 47 % "a horror movie score".
 - **The end screen** reads 97 % "warm, gentle music ending on a final chord".
 - **The key effects over the voice** (the effect against plain talking over music):
 
   | Effect | Read |
   |---|---|
   | The heart monitor, the boss sting, the delete run, the jar drops | 94–99.5 % |
-  | The MESSAGE card pop | 59–99 % (18 % on message two) |
-  | The phone buzzing; the heart pop | 75–93 %; 90 % |
-  | The glitter; the sad trombone | 45–76 %; 63 % |
-  | The door slam, the forward, the drum roll, the SUBSCRIBE press | 16–24 % |
-  | The halo, the ominous sting, the crowd cheer, the kettle, the meow | 0–6 % |
+  | The door, now after "door," | 85 % (22 % under the word) |
+  | The MESSAGE card pop | 60–99 % (18 % on message two) |
+  | The kettle, swelling into the pause | 55 % (6 % before) |
+  | The meow, in the pause after "cat." | 52 % (0.5 % before) |
+  | The crowd cheer, in the pause after "sport." | 5 % (0.5 % before), at 9 dB under the voice as heard |
 
-  As in the last three videos, earshot does not pick most short sounds out of continuous speech, though the impacts sit 9 dB and the story effects about 14 dB under the voice as heard. The ear decides.
+  As in the last three videos, earshot does not pick most short sounds out of continuous speech. The ear decides.
 
 ## For a human ear
 
 1. **The MESSAGE card pop,** five times (16.7, 45.5, 72.8, 114.6, 152.4 s). Is it a pleasant phone notification every time, never a doorbell?
-2. **The typing hold** (153.4–164.7 s). Does it read as comic suspense, or too spooky? If too dark, lower `hold.level_db` or let the Engine's drum roll carry the moment alone.
+2. **The thinking hold** (153.4–164.7 s). Does it read as a playful game-show wait, and does the cut on "OK" land?
 3. **The three stop-downs:** after "emergency" (99.2 s), the boss (112.5 s), "Okay." (164.7 s). Do they land as jokes?
 4. **The key moves.** T4 goes down 4 semitones, T1 and T2 up 3. Listen for rubberband's softening on the guitar and strings, and for the crossfades at 45.4, 72.7 and 229.0 s.
 5. **The quick-pause stretch** (101–112.5 s), which earshot files under pop on the stem: is it still the light playful bed?
-6. **The scoreboard** (91.4–93.4 s): the referee's whistle and the crowd. Does the cheer read as a cheer, not applause? And **the kettle** (126.7 s) and **the door** (127.5 s), which earshot does not pick out over the voice.
+6. **The scoreboard** (91.4–93.4 s): the referee's whistle and the crowd. Does the cheer read as a cheer, not applause? And **the kettle** (126.7 s), now swelling into the pause before "a door", and **the door** after the word (127.9 s): are they loud enough, or too loud?
 7. **The dawn robin** (18–20.8 s), which earshot hears as near a record scratch when dry, and the **thunder** (57.2 s), which it hears as a drum roll.

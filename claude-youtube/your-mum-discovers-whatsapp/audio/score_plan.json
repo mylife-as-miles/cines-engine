@@ -1,5 +1,5 @@
 {
- "note": "Your Mum Discovers WhatsApp's music: the series' warm, playful colour made light and universal for an international episode (ukulele, pizzicato strings, a light acoustic guitar, upright bass, brushed percussion and a shaker, a cheeky clarinet and bassoon; no regional flavour, no vocals), a held suspense note for Mum typing, a tender bed for the translation and the three small things, and a closing take that ends on its own chord on the end screen. Six Lyria 3.5 requests of eight (tools/lyria.py; audio/score/requests.json), heard with tools/score_check.py (audio/score/check.json). T3 and T6 (asked for one held note) came back as melodies and are not used; the typing hold H1 is made in code (tools/score_hold.py). Lyria returned T1 and T2 in C major, T4 in G major and T5 in D major; every bed is moved into the series' key centre, E-flat major (+3, +3, -4, +1 semitones), with rubberband (tempo kept), less each take's measured tuning (librosa, x1200/36 cents per bin fraction). Comic stop-downs (null segments of the timeline in audio/sound_map.json): after \"That was the emergency.\" (the freeze frame and \"Quick pause.\" in dead air), on \"the final boss\" (the 8-bit boss sting in dead air), and the typing hold dropping out on \"Okay.\". Beds: take, pitch_cents (key move plus tuning), windows (take seconds where each fresh span starts, so a downbeat lands on the span's turn: half the 1 s crossfade early where a span meets another, on the turn after a gap), loop, level_db (the bed's integrated loudness re the narration's), under_voice_db (the ducker's target).",
+ "note": "Your Mum Discovers WhatsApp's music: the series' warm, playful colour made light and universal for an international episode (ukulele, pizzicato strings, a light acoustic guitar, upright bass, brushed percussion and a shaker, a cheeky clarinet and bassoon; no regional flavour, no vocals), a game-show thinking hold for Mum typing, a tender bed for the translation and the three small things, and a closing take that ends on its own chord on the end screen. Six Lyria 3.5 requests of eight (tools/lyria.py; audio/score/requests.json), heard with tools/score_check.py (audio/score/check.json). T3 and T6 (asked for one held note) came back as melodies and are not used; the typing hold H1, a game-show thinking hold, is made in code (tools/score_hold.py). Lyria returned T1 and T2 in C major, T4 in G major and T5 in D major; every bed is moved into the series' key centre, E-flat major (+3, +3, -4, +1 semitones), with rubberband (tempo kept), less each take's measured tuning (librosa, x1200/36 cents per bin fraction). Comic stop-downs (null segments of the timeline in audio/sound_map.json): after \"That was the emergency.\" (the freeze frame and \"Quick pause.\" in dead air), on \"the final boss\" (the 8-bit boss sting in dead air), and the typing hold dropping out on \"Okay.\". Beds: take, pitch_cents (key move plus tuning), windows (take seconds where each fresh span starts, so a downbeat lands on the span's turn: half the 1 s crossfade early where a span meets another, on the turn after a gap), loop, level_db (the bed's integrated loudness re the narration's), under_voice_db (the ducker's target).",
  "budget_requests": 8,
  "key_centre": "E-flat major (C minor) at A = 440",
  "takes": [
@@ -49,7 +49,7 @@
    "id": "H1",
    "role": "suspense",
    "model": "code (tools/score_hold.py)",
-   "why": "the typing hold: Lyria would not hold one note"
+   "why": "the typing hold, a game-show thinking hold: Lyria would not hold one note"
   }
  ],
  "beds": {
@@ -94,7 +94,7 @@
    ],
    "level_db": -12.0,
    "under_voice_db": 12.5,
-   "why": "made in code on E-flat (no shift). Mum is typing (Q07): from \"Mum is typing\", swelling under \"You wait. You sit up. Whatever it is, it is going to be big\"; the Engine's duck hushes it under \"One word.\" and it drops out dead on \"Okay.\""
+   "why": "made in code in E-flat major (no shift). Mum is typing (Q07): the game-show thinking hold from \"Mum is typing\", ticking and climbing under \"You wait. You sit up. Whatever it is, it is going to be big\"; the Engine's duck hushes it under \"One word.\" and it drops out dead on \"OK\""
   },
   "tender": {
    "take": "T4",
@@ -129,6 +129,6 @@
   "T4": "tender: G major, 76 BPM, +1.0 c; nylon guitar, harp-like plucks, cello and soft strings, even all through, ends at 89 s. earshot >99 % 'tender, gentle, heartfelt'",
   "T5": "end: D major, 92 BPM, +3.0 c; ukulele and harp, a ritardando from 55 s and a final chord at 59.1 s that dies by 63 s. earshot >99 % 'ends on a final chord'",
   "T6": "rejected: asked again for one held tremolo note, came back as a C-major melody with timpani",
-  "H1": "made in code (tools/score_hold.py): a pizzicato tremolo on E-flat4/E-flat5 over a bowed string ensemble on E-flat, swelling over 12 s, with a soft B-flat4 clock tick"
+  "H1": "made in code (tools/score_hold.py): a game-show thinking hold in E-flat major at 100 BPM: a wood-block tick-tock, a pizzicato tremolo in thirds climbing E-flat/G -> F/A-flat -> G/B-flat, a light pizzicato bass, rising over 12 s. earshot 99 % 'comedic suspense music', 59 % 'quiz show thinking music' (the first hold, a bowed ensemble on one E-flat, read 98 % a horror score)"
  }
 }

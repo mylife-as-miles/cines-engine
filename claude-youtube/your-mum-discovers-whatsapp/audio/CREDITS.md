@@ -10,7 +10,7 @@
   - The prompts are in `audio/score_plan.json`. Two more takes (T3, T6) were requested and not used.
   - The takes carry Google's SynthID watermark.
   - They were windowed, moved into E-flat major with rubberband (tempo kept) and mixed here.
-- The typing hold (`audio/score/H1.flac`) was made in code for this video (`tools/score_hold.py`): a bowed string ensemble synthesised here, and a pizzicato tremolo and clock played on earshot's pizzicato notes (single notes recorded by Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition and VCSL, dedicated CC0; credited per note in earshot's `earshot/data/notes/CREDITS.md`).
+- The typing hold (`audio/score/H1.flac`), a game-show thinking hold, was made in code for this video (`tools/score_hold.py`): a wood block (modelled by earshot, no recording) and a pizzicato tremolo and bass played on earshot's pizzicato notes (single notes recorded by Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition and VCSL, dedicated CC0; credited per note in earshot's `earshot/data/notes/CREDITS.md`).
 
 ## Effects
 
@@ -32,7 +32,7 @@ Synthesised in `tools/synth_sfx.py` (`mum`): `msg_card` (two sine pops, with one
 |---|---|---|
 | `buzz_table` | `phone/vibrate` | "Cell phone vibrate, on table hard surface.wav" by SpliceSound, https://freesound.org/people/SpliceSound/sounds/369839/ |
 | `phone_hop` | `tap/fingertip` (with a synthesised buzz) | "dedotoca mesa / fingers touching table .wav" by Churrumaki, https://freesound.org/people/Churrumaki/sounds/563818/ |
-| `kettle` | `kettle/whistle` | "kettle.whistle.wav" by crharvey12, https://freesound.org/people/crharvey12/sounds/322953/ |
+| `kettle`, `kettle_swell` | `kettle/whistle` | "kettle.whistle.wav" by crharvey12, https://freesound.org/people/crharvey12/sounds/322953/ |
 | `referee_whistle` | `whistle/referee` | "Referee whistle sound.wav" by Rosa-Orenes256, https://freesound.org/people/Rosa-Orenes256/sounds/538422/ |
 | `crowd_cheer` | `crowd/cheer` | "Crowd Cheering" by SoundsExciting, https://freesound.org/people/SoundsExciting/sounds/365132/; "Medium crowd cheering 02" by misjoc, https://freesound.org/people/misjoc/sounds/400586/; "Short Crowd Cheer 2.flac" by qubodup, https://freesound.org/people/qubodup/sounds/182572/ |
 | `meow` | `cat/meow` | "Meow Cat #10", "#7", "#5" and "#3", BigSoundBank, https://bigsoundbank.com/meow-cat-10-s1898.html (and s1895, s1893, s1891) |
