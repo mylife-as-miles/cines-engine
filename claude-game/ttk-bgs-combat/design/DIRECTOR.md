@@ -155,8 +155,10 @@ arrives only after the burst.
 Move logic, frame data, damage and hitboxes are untouched; only the storyboard tables changed.
 
 One timing change outside the storyboards, asked for by Foley: in `arsenal-curriculum-cinema.mjs` the Tome's
-"Moving on." line now opens on frame 191 instead of 181 (about 10 ticks later on screen, the slow motion has eased
-out by then), so the floor slam on frame 181 is heard clear. The text and `scholarVoiceLines` are untouched.
+"Moving on." line now opens on frame 191 instead of 181 (capture tick 219 instead of 208, so 11 ticks later on screen;
+the slow motion has eased out by then), so the floor slam on frame 181 is heard clear. The text and
+`scholarVoiceLines` are untouched. The line's caption is not drawn under the end title, before or after the change
+(checked in `base_` and `final_tome-of-oblivion`), so only the voice moves.
 
 ## 4. Verification (what was looked at, and how)
 
@@ -165,19 +167,36 @@ real viewer, one PNG per 60 Hz tick unless noted.
 
 | Piece | Capture | Review files | Flash check |
 | --- | --- | --- | --- |
-| Intro | ticks 1–489, every tick (`final_intro/`; tick 0 is the menu before the click) | `intro_v1.mp4` (60 fps, 8.17 s), `sheet_intro_v1.jpg` (every 7th tick) | PASS: worst second 3 full-screen reversals (limit 3), red 2 swings, general 6 swings (limit) |
+| Intro | ticks 1–489, every tick (`final_intro_v1/`: `final_intro/` with ticks 170–222 from `final_intro_rival2/`, the rival shot re-captured after re-keying the reach; tick 0 is the menu before the click) | `intro_v1.mp4` (60 fps, 8.17 s), `sheet_intro_v1.jpg` (every 7th tick) | PASS: worst second 3 full-screen reversals (limit 3), red 2 swings, general 6 swings (limit) |
 | Theory of Everything | ticks 0–236, every tick | `theory_v1.mp4` (60 fps, 3.95 s), `sheet_theory_v1.jpg` (every 4th tick, cinema frame on each tile) | PASS: worst second 2 full-screen reversals, red none, general 6 swings at the release (limit) |
+| Tome of Oblivion | ticks 0–246, every 2nd tick (`final_tome-of-oblivion/`); the landing again every tick, 130–220 (`flash_tome/`) | `tome_v1.mp4` (30 fps from every 2nd tick, 4.13 s), `sheet_tome_v1.jpg` (every 4th tick) | landing (130–220) PASS: worst second 2 full-screen reversals, 5 swings, red none |
+| The Final Examination | ticks 0–246, every 2nd tick (`final_the-final-examination/`); the grade into the verdict again every tick, 96–200 (`flash_exam/`) | `exam_v1.mp4` (30 fps from every 2nd tick, 4.13 s), `sheet_exam_v1.jpg` (every 4th tick) | EXAMRESULT |
+
+The splice is seamless: the re-capture renders every tick from 150, and its ticks 166–169 and 223 are pixel-identical
+to `final_intro/`, so the joins at 169/170 and 222/223 cannot pop. (A capture that strides six ticks at a time up to
+its range is not: the rival's springs and his floating ball keep per-render state, so the first splice attempt,
+`final_intro_rival/`, was 24 px off at its edges and was not used.) The MP4s convert RGB to YUV with the BT.709
+matrix they are tagged with; a first encode used ffmpeg's default BT.601 maths and was about 5 levels dark in red and
+green, so all of them were re-encoded.
 
 Looked at, frame by frame where it matters:
 
 - **Intro.** The snap lands on tick 28 with the book clear of the face (ticks 26–40 one by one). The insert never
   shows half a face except a one- to two-frame edge of the cheek at 138 while the book is whipped past it. The rival
-  faces the lens through both solo shots, and his reach arrives on 196, two ticks earlier than the 198 it landed on
-  before re-keying (`final_intro_rival/`, ticks 184–216 one by one). The glint sits on the far lens, peaking at 322.
+  faces the lens through both solo shots, and his reach is fully out on 196 with the gold outline row whipping in on
+  the same tick (it landed on 198 before re-keying; `chk_reach_v1.jpg`, ticks 190–201 one by one). The glint sits on the far lens, peaking at 322.
   VS is readable full size from 338 (the curtain covers 334–337). ROUND 1 lands on 393, FIGHT! on 448–449 with its
   burst. The glide reaches the play camera by 489.
 - **Small type at 1:1:** THE INTELLECT ALCHEMIST, THE CHALLENGER, both tickers, the VS names, the HUD and the theory's
   PROOF COMPLETE and slate are crisp (`crops_intro_final.png`, `crops_intro_subs.png`, `crops_theory.png`).
+- **Tome.** Low wide with the cage forming → **the-cage** (BGS large in the left foreground, the cage behind him) →
+  the orbit cutaway → re-entry → **from-above**, one top view of the tome coming down (cinema 150–172) → impact plates →
+  burst → the closed book → title. The burst is never under type; the title lands on the floor slam (181) as before.
+- **Exam.** Chamber wide → candidate → examiner CU → bound (low) → **grade**, raised and wide over the hall with the F
+  between them (102–130) → verdict plates → burst → settle → dismissal wide → title. The settle after the burst is still
+  a desk medium close to the grade's set-up; the plates and burst separate them, but it is the weakest cut of the three.
+- Captions (You may begin. / Unfortunately, you have failed. / Class is now in session.), the HUD and the end titles are
+  crisp at 1:1 (`crops_tome*.png`, `crops_exam.png`).
 - **Theory.** Wide → equation insert (slate fills the frame while ΣF=ma is written, 104–130) → wide; the impact plates
   and the burst are never under type; the title comes after the burst.
 

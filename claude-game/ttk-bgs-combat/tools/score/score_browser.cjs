@@ -27,7 +27,8 @@ const out=path.resolve(process.argv[2]);
       const mix=getMixer(window);await mix.unlock();
       const ctx=mix.context,wait=s=>new Promise(r=>setTimeout(r,s*1000));
       const decoded={};
-      const files=['intro.flac','fight.flac','victory.flac','defeat.flac',...Object.values(M.ultimates).map(u=>u.file),
+      const files=['intro.flac','fight.flac','victory.flac','defeat.flac',
+        ...Object.values(M.ultimates).flatMap(u=>[u.file,u.release?.file].filter(Boolean)),
         ...M.loop.files.map(f=>f.file)];
       for(const f of files){
         const b=await ctx.decodeAudioData(await (await fetch(root+'sound/score/'+f)).arrayBuffer());
@@ -62,14 +63,20 @@ const out=path.resolve(process.argv[2]);
       const scene=(frame,confirmed)=>({gate:null,options:{sound:true},duel:{phase:'fight'},
         cinema:{id:'the-final-examination',frame,confirmed}});
       score.update(scene(0,false));mark('ultimate the-final-examination frame 0');
-      // the scene's frames from a fixed-step clock, as the game's 60 Hz simulation gives them; one 0.25 s stall at
-      // frame 60 (a long frame or a hidden tab: the picture stops, the audio does not)
-      let sceneStart=ctx.currentTime,last=0,stalled=false;
+      // the scene's frames from a 60 Hz clock, as the game's simulation gives them: one 0.25 s stall at frame 60 (a
+      // long frame or a hidden tab: the picture stops, the audio does not), and the ultimate's hit stop at the impact
+      // (storm/impact.mjs stopPace: the frame count stands still, then crawls back to speed)
+      const {stopPace}=await import(root+'storm/impact.mjs');
+      const impact=M.ultimates['the-final-examination'].impactFrame;
+      let prev=ctx.currentTime,frame=0,last=0,stalled=false,hit=null;
       while(last<161){
         await wait(0.004);
-        if(!stalled&&last>=60){stalled=true;mark('stall 0.25 s at frame '+last);await wait(0.25);sceneStart+=0.25;}
-        const f=Math.min(161,Math.floor((ctx.currentTime-sceneStart)*60));
-        if(f>last){last=f;score.update(scene(f,f>=16));}
+        if(!stalled&&last>=60){stalled=true;mark('stall 0.25 s at frame '+last);await wait(0.25);prev=ctx.currentTime;}
+        const now=ctx.currentTime;
+        frame+=(now-prev)*60*(hit===null?1:stopPace('ultimate',(now-hit)*1000));prev=now;
+        if(hit===null&&frame>=impact){hit=now;frame=impact;mark('impact frame '+impact+': hit stop');}
+        const f=Math.min(161,Math.floor(frame));
+        if(f>last){last=f;score.update(scene(f,f>=16));if(f===impact+8)mark('frame '+f+' (release frame)');}
       }
       score.update({gate:null,options:{sound:true},duel:{phase:'fight'}});mark('scene over (frame 162)');
       await wait(5.0);

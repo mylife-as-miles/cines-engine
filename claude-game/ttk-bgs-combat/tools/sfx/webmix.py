@@ -10,6 +10,10 @@ curve (soft knee k solved for the ratio's slope at the knee's end) and the make-
 a simpler attack/release follower in dB on the 6 ms pre-delayed signal, close enough to level by, not a bit-exact model.
 
 The scholar's voice lines play on the mixer's voice bus (0 dB), through the same glue and limiter.
+
+The mixer also ducks the music bus under the voice (DUCK: depth -5 dB, attack 60 ms, release 550 ms; it was -9 dB
+before round 2). Nothing here plays music, so the duck is not emulated: the effects are levelled against the voice
+alone, and the review exchange has no music (tools/review/combine_exchange.py adds the score).
 """
 import math
 
@@ -20,6 +24,7 @@ BUSES = {'sfx': -3.0, 'music': -9.0, 'voice': 0.0, 'ui': -8.0}
 GLUE = dict(threshold=-12.0, knee=12.0, ratio=2.0, attack=0.005, release=0.15)
 LIMIT = dict(threshold=-3.0, knee=0.0, ratio=20.0, attack=0.001, release=0.08)
 COMPRESSOR_MAKEUP = {'glue': 1.708, 'limit': 1.710}   # dB, storm/mixer.mjs (taken back after each compressor)
+DUCK = dict(depth=-5.0, attack=0.06, release=0.55)   # storm/mixer.mjs, music bus only: documented, not emulated
 VOICE_HTML_DB = 20 * math.log10(0.74)   # the old HTMLAudioElement voice path, kept for comparison
 PREDELAY = 0.006
 BLOCK = 32

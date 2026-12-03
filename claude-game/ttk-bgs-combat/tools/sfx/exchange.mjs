@@ -56,7 +56,7 @@ function hitAt(hit,why){
   if(!cue)return;
   const seed=hit.tick*8+(Number.isFinite(hit.beat)?hit.beat:0);
   const variant=tracker.variant(cue.sound,seed);
-  sfx(cue.sound,{gain:cue.gain,rate:cue.split?1:pitchFor(cue.sound,seed),duration:cue.split?tomeFloorDelay:null,key:'hit:'+hit.id+'#'+hit.beat,
+  sfx(cue.sound,{gain:cue.gain,rate:cue.split?1:pitchFor(cue.sound,seed),key:'hit:'+hit.id+'#'+hit.beat,
     seed,variant,why:why+' ('+kind+', '+(look?.weight??'-')+' stop)'});
   marks.push({t:+(now/1000).toFixed(4),tick,label:why});
 }
@@ -97,7 +97,7 @@ function step(t){
     const late=t-cue.tick;
     if(late>cue.maxLate)continue;
     if(cue.floor){
-      sfx('ult-oblivion',{offset:tomeFloorDelay+late/60,key:cue.key,variant:lastPlayed?.['ult-oblivion']??0,why:'tome floor (frame 181)'});
+      sfx('ult-oblivion-floor',{offset:late/60,key:cue.key,variant:0,why:'tome floor (frame 181)'});
       marks.push({t:+(now/1000).toFixed(4),tick:t,label:'tome floor (frame 181)'});
       continue;
     }
@@ -113,7 +113,10 @@ for(now=0;tick<endTick;now++){
   while(sim>=tick+1&&tick<endTick){tick++;step(tick);}
   sim+=pace/tickMs;
 }
-// The floor plays the take the cover started (arsenal-impact.mjs playFloor keeps the oblivion take).
-const cover=events.find(e=>e.sound==='ult-oblivion'&&e.duration!=null);
-for(const e of events)if(e.sound==='ult-oblivion'&&e.duration==null&&cover)e.file=cover.file;
+// The floor plays the take that pairs with the cover the impact started (arsenal-impact.mjs playFloor).
+const cover=events.find(e=>e.sound==='ult-oblivion');
+for(const e of events)if(e.sound==='ult-oblivion-floor'&&cover){
+  const files=sfxBank['ult-oblivion-floor']?.files??[];
+  e.file=files[Math.min(sfxBank['ult-oblivion'].files.indexOf(cover.file),files.length-1)]??null;
+}
 process.stdout.write(JSON.stringify({rig,tickMs,length_s:+(now/1000).toFixed(3),script:{player,rivalJabs,guardTicks},marks,events},null,1)+'\n');

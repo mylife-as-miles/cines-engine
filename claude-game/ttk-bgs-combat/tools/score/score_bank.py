@@ -496,6 +496,19 @@ def build_piano(bank, ins, salamander):
 
 # ---------------------------------------------------------------------------------------------- main
 
+HYBRID = {
+    'synth_bass': {'kind': 'synth', 'licence': LIC_OWN, 'what': 'hybrid pulse bass (score_dsp.synth_bass): two saws '
+                   'either side of the note and a sub octave, plucked by a closing low-pass, a little saturation',
+                   'defaults': {'send': 0.05, 'dry': 1.0, 'width': 0.3}},
+    'hybrid_hit': {'kind': 'synth', 'licence': LIC_OWN, 'what': 'designed hit (score_dsp.hybrid_hit): a falling sine '
+                   'body, a short 1.5-6 kHz noise crack, a metal ring', 'defaults': {'send': 0.12, 'dry': 1.0}},
+    'kick': {'kind': 'synth', 'licence': LIC_OWN, 'what': 'hybrid kick (score_dsp.kick): a sine falling two octaves '
+             'onto its note in 30 ms, a 2 ms click', 'defaults': {'send': 0.03, 'dry': 1.0, 'width': 0.0}},
+    'hat': {'kind': 'synth', 'licence': LIC_OWN, 'what': 'hi-hat (score_dsp.hat): noise over 7 kHz, closed or open',
+            'defaults': {'send': 0.08, 'dry': 1.0, 'width': 0.4}},
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', default=os.path.join(SCRATCH, 'src'))
@@ -608,6 +621,7 @@ def main():
                     'defaults': {'send': 0.15, 'dry': 1.0}}
     ins['sub'] = {'kind': 'synth', 'licence': LIC_OWN, 'what': 'sub-bass drone (score_dsp.sub_drone)',
                   'defaults': {'send': 0.0, 'dry': 1.0, 'attack': 1.0, 'release': 1.0}}
+    ins.update(HYBRID)
     with open(path, 'w') as f:
         json.dump(B, f, indent=1)
     keep = os.path.join(ROOT, 'audio', 'score', 'bank')

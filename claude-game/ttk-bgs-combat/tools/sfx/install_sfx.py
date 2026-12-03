@@ -65,6 +65,27 @@ def flac(src, dst):
     os.replace(tmp, dst)
 
 
+# earshot designs that play a learned design's take reshaped (earshot/sounds/motion.py: flick/paper "a sheet flicked: a
+# real page turned (page/turn)"); the others are learned themselves or synthesised in code.
+EARSHOT_DERIVED = {'flick/paper': 'page/turn'}
+
+
+def earshot_sources():
+    """design id -> its source recordings, from earshot's own credits file (data/resyn/CREDITS.md)"""
+    try:
+        import earshot
+        path = os.path.join(os.path.dirname(earshot.__file__), 'data', 'resyn', 'CREDITS.md')
+        out = {}
+        for ln in open(path):
+            if ln.startswith('- `') and '` (' in ln:
+                d = ln[3:ln.index('`', 3)]
+                src = ln[ln.index('): ') + 3:].strip()
+                out.setdefault(d, []).append(src)
+        return out
+    except (ImportError, OSError):
+        return {}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--game', default='/home/user/project-TTK')
@@ -103,7 +124,8 @@ def main():
              f"// 'level' dB under the voice lines as heard (voice reference {vref:.1f} LUFS momentary maximum, median of {nlines}",
              f"// lines, voice {'outside the mixer at .74' if a.voice == 'html' else 'on the voice bus at 0 dB'}; effects on the sfx bus; both through the glue and limiter",
              "// with their make-up taken back; one-channel BS.1770 meter for both). peak: seconds from the file's start to the moment that lands on",
-             "// its tick (its loudest 10 ms; a whoosh's crest plus a few ms, so a swing is started that long before its contact). spread: random-free pitch spread per hit (storm/sfx-cues.mjs).",
+             "// its tick (an impact's transient, 3 ms in: every impact file starts on it; a whoosh's crest plus a few ms, so a swing is started",
+             "// that long before its contact). spread: random-free pitch spread per hit (storm/sfx-cues.mjs).",
              "export const sfxBase=new URL('../sound/sfx/',import.meta.url);",
              "export const sfxBank=Object.freeze({"]
     rows = []
@@ -115,23 +137,33 @@ def main():
     lines.append('});')
     lines.append("export const sfxUrls=()=>Object.values(sfxBank).flatMap(entry=>entry.files.map(file=>new URL(file,sfxBase)));")
     open(os.path.join(rig, 'storm', 'sfx-bank.mjs'), 'w').write('\n'.join(lines) + '\n')
-    used = {}
+    used, learned = {}, {}
     for sid, s in design['sounds'].items():
         for v in s['variants']:
             for L in (v['layers'] if isinstance(v, dict) else v):
-                if 'rec' in L:
-                    used.setdefault(L['rec'], [])
-                    if sid not in used[L['rec']]:
-                        used[L['rec']].append(sid)
+                for key, into in (('rec', used), ('earshot', learned)):
+                    if key in L:
+                        name = L[key].split('#')[0]
+                        into.setdefault(name, [])
+                        if sid not in into[name]:
+                            into[name].append(sid)
     recs = ''.join(f"- `{r}` in {', '.join(used[r])}: \"{design['recordings'][r]['title']}\" by "
                    f"{design['recordings'][r]['author']}, Freesound {design['recordings'][r]['freesound']}, "
                    f"{design['recordings'][r]['licence']}, {design['recordings'][r]['url']}\n" for r in sorted(used))
+    es = earshot_sources()
+    def basis(d):
+        if d in es:
+            return 'rebuilt from: ' + '; '.join(es[d])
+        if EARSHOT_DERIVED.get(d) in es:
+            return f"a take of `{EARSHOT_DERIVED[d]}` reshaped in code, rebuilt from: " + '; '.join(es[EARSHOT_DERIVED[d]])
+        return 'synthesised in code by earshot (no recording)'
+    lrn = ''.join(f"- `{d}` in {', '.join(learned[d])}: {basis(d)}\n" for d in sorted(learned))
     credits = f"""# Sound effects: credits
 
 The BGS fight's sound effects ({len(keep)} files, {len(bank)} sounds, {total / 1e6:.2f} MB) were made for Project TTK with
 **Stable Audio 3.0 Small SFX** (Stability AI), run locally on CPU through audio.cpp (q8_0 GGUF, 8 steps, guidance 1.0),
-and **{len(used)} CC0 recordings from Freesound**, then trimmed, tuned to the score's key (D minor), layered and levelled
-in code.
+**{len(used)} CC0 recordings from Freesound** and **{len(learned)} designs of the earshot catalogue** (MIT), then trimmed,
+tuned to the score's key (D minor), layered, put in one shared room and levelled in code.
 
 ## Recordings (CC0 1.0, no attribution required; credited anyway)
 
@@ -139,6 +171,14 @@ Taken from the CC0 library cines-engine `claude-film/one-too-many/audio/sfx/` (i
 them from the Freesound originals below.
 
 {recs}
+## earshot catalogue designs (MIT; rebuilt from CC0 recordings)
+
+earshot (github.com/Leonxlnx/earshot, MIT licence; "every sound it makes is yours to use") renders each design from a
+few kilobytes of numbers analysed from public-domain recordings; no audio of the originals is shipped. Each layer is one
+seeded take (`earshot make --sound <design> --seed <n> --mono`; the seed is in `audio/sfx/design.json`). The recordings
+each design was rebuilt from, as earshot's `earshot/data/resyn/CREDITS.md` credits them (all CC0 1.0):
+
+{lrn}
 ## Generated audio
 
 - Licence of the generated audio: **Stability AI Community License** (https://stability.ai/license). Free for

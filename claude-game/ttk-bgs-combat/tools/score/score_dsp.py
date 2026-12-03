@@ -569,6 +569,106 @@ def riser(length=2.0, midi=62, seed=0, noise=0.6, tone=0.5):
     return (out / (rms(tail) + 1e-12) * lin(-20)).astype(np.float32)
 
 
+_SAW = {}
+
+
+def _saw_table(f0, size=4096, top_hz=9000.0):
+    """one cycle of a band-limited saw for a fundamental of f0 (its partials stop under top_hz), cached by pitch"""
+    k = max(1, int(top_hz / max(f0, 1.0)))
+    if k not in _SAW:
+        x = np.arange(size) / size
+        h = np.arange(1, k + 1)[:, None]
+        _SAW[k] = (np.sin(2 * np.pi * h * x) / h).sum(axis=0).astype(np.float32) * (2 / np.pi)
+    return _SAW[k]
+
+
+def _osc(table, f, n, phase0=0.0):
+    """read a one-cycle table at frequency f (Hz, scalar or per sample), linear interpolation"""
+    size = len(table)
+    ph = (phase0 + np.cumsum(np.broadcast_to(np.asarray(f, np.float64), (n,))) / SR) % 1.0
+    i = ph * size
+    i0 = i.astype(np.int64) % size
+    fr = (i - np.floor(i)).astype(np.float32)
+    return table[i0] * (1 - fr) + table[(i0 + 1) % size] * fr
+
+
+def synth_bass(midi, dur, vel=0.8, seed=0, bright=1.0):
+    """The hybrid pulse under the orchestra: two band-limited saws a few cents either side of the note (their mean is
+    the note: tuning stays exact) and a sine an octave down, plucked: a low-pass that closes from bright to dark in
+    about 90 ms, a 2 ms attack, a 35 ms release after `dur`, a little saturation for bite. Mono, normalised to
+    -14 dBFS peak-window RMS at vel 1 (as the struck samples)."""
+    rng = np.random.default_rng(seed)
+    f = 440.0 * 2 ** ((midi - 69) / 12.0)
+    n = int((dur + 0.04) * SR)
+    t = np.arange(n) / SR
+    tab = _saw_table(f)
+    y = 0.5 * (_osc(tab, f * 2 ** (6 / 1200), n, rng.uniform()) + _osc(tab, f * 2 ** (-6 / 1200), n, rng.uniform()))
+    y = y + 0.55 * np.sin(2 * np.pi * (f / 2) * t + rng.uniform(0, 6.28))
+    hi = sos_filter(y, 'lowpass', min(0.45 * SR, (900 + 2600 * vel) * bright), 2)[:, 0]
+    lo = sos_filter(y, 'lowpass', 260.0, 2)[:, 0]
+    e = np.exp(-t / 0.09)
+    y = hi * e + lo * (1 - e)
+    amp = np.minimum(1.0, t / 0.002) * np.where(t < dur, 1.0, np.exp(-(t - dur) / 0.012))
+    y = np.tanh(1.8 * y * amp) / np.tanh(1.8)
+    y = fades(y, 0.0, 0.004)[:, 0]
+    return (y / (_peak_rms(y) + 1e-12) * lin(-14)).astype(np.float32)
+
+
+def hybrid_hit(midi=38, length=1.2, seed=0, crack=1.0):
+    """A designed hit for the cuts: a sine body falling an octave onto `midi` in 25 ms, a 1.5-6 kHz noise crack that
+    dies in 25 ms (`crack` scales it: 0 leaves the 1-4 kHz band to the effects), three inharmonic metal partials
+    ringing 0.3 s, saturated together. Starts on its first sample. Mono, -14 dBFS peak-window RMS."""
+    rng = np.random.default_rng(seed)
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    f_end = 440.0 * 2 ** ((midi - 69) / 12.0)
+    fb = f_end * 2 ** (np.exp(-t / 0.025))
+    body = np.sin(2 * np.pi * np.cumsum(fb) / SR) * np.exp(-t / 0.16)
+    noise = rng.standard_normal(n)
+    noise = signal.sosfilt(signal.butter(2, [1500, 6000], 'bandpass', fs=SR, output='sos'), noise)
+    noise *= np.exp(-t / 0.025) * crack * 1.4
+    ring = sum(a * np.sin(2 * np.pi * f_end * 4 * r * t + rng.uniform(0, 6.28)) for r, a in
+               ((1.0, 0.16), (2.76, 0.09), (5.4, 0.05))) * np.exp(-t / 0.3)
+    y = body + noise + ring
+    y = np.tanh(1.4 * y) / np.tanh(1.4)
+    y = fades(y, 0.0, 0.06)[:, 0]
+    return (y / (_peak_rms(y) + 1e-12) * lin(-14)).astype(np.float32)
+
+
+def kick(midi=33, length=0.35, seed=0, click=1.0):
+    """The hybrid kick under the stage theme's drums: a sine falling two octaves onto `midi` in 30 ms and dying in
+    about 0.2 s, a 2 ms click on top (`click` scales it), saturated. Starts on its first sample. Mono, normalised to
+    -14 dBFS peak-window RMS."""
+    rng = np.random.default_rng(seed)
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    f_end = 440.0 * 2 ** ((midi - 69) / 12.0)
+    f = f_end * 2 ** (2.0 * np.exp(-t / 0.03))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.09) * (1 - np.exp(-t / 0.0004))
+    c = int(0.002 * SR)
+    ck = rng.standard_normal(c) * np.exp(-np.arange(c) / (0.0004 * SR))
+    ck = signal.sosfilt(signal.butter(2, [1500, 7000], 'bandpass', fs=SR, output='sos'), ck)
+    y[:c] += ck * 0.5 * click
+    y = np.tanh(1.5 * y) / np.tanh(1.5)
+    y = fades(y, 0.0, 0.03)[:, 0]
+    return (y / (_peak_rms(y) + 1e-12) * lin(-14)).astype(np.float32)
+
+
+def hat(length=0.06, seed=0, tone=1.0):
+    """A closed hi-hat (or, longer, an open one): noise over 7 kHz with a metallic band near 10 kHz, an instant
+    attack and an exponential decay over `length`. Air for the drive; nothing in the voice's band. Mono, -14 dBFS
+    peak-window RMS."""
+    rng = np.random.default_rng(seed)
+    n = int((length + 0.03) * SR)
+    t = np.arange(n) / SR
+    w = rng.standard_normal(n)
+    y = signal.sosfilt(signal.butter(4, 7000, 'highpass', fs=SR, output='sos'), w)
+    y += tone * 0.6 * signal.sosfilt(signal.butter(2, [9000, 11500], 'bandpass', fs=SR, output='sos'), w)
+    y *= np.exp(-t / (length / 3.5))
+    y = fades(y, 0.0, 0.01)[:, 0]
+    return (y / (_peak_rms(y, 0.01) + 1e-12) * lin(-14)).astype(np.float32)
+
+
 def reverse_swell(x, length=None, ir=None, wet=1.0):
     """A sound's reverberated tail, reversed: swells up from nothing and ends on the attack's moment (put the end on
     the hit). `x` is a struck sample (a crash, a hit, a chord); it is put through the hall and turned round."""

@@ -80,6 +80,7 @@ MIX = {
     'timp': (-2, -0.12), 'timp_roll': (-5, -0.12), 'taiko': (0, 0.0), 'bdrum': (0, 0.06), 'drum_lo': (-8, -0.18),
     'snare': (-11, 0.1), 'crash': (-5, 0.0), 'susp': (-8, 0.0), 'gong': (-5, 0.04), 'woodblock': (-14, 0.24),
     'cym_swell': (-11, 0.0), 'sub_hit': (-2, 0.0), 'riser': (-12, 0.0), 'sub': (-12, 0.0),
+    'synth_bass': (-12, 0.0), 'hybrid_hit': (-8, 0.0), 'hat': (-24, 0.22), 'kick': (-6, 0.0),
 }
 # the notes each instrument's recordings cover (from the bank); a note outside is moved by octaves into it. The VSCO
 # horn has no recordings between C4 and D5, so horn notes in E-flat 4 to B4 go down an octave (write horn lines in
@@ -105,7 +106,7 @@ def fold(inst, midi):
     return midi
 
 
-UNPITCHED = {'taiko', 'bdrum', 'drum_lo', 'snare', 'crash', 'susp', 'gong', 'woodblock'}
+UNPITCHED = {'taiko', 'bdrum', 'drum_lo', 'snare', 'crash', 'susp', 'gong', 'woodblock', 'hat'}
 BRASS = {'hn_sus', 'hn_stac', 'tpt_sus', 'tpt_stac', 'tbn_sus', 'tbn_stac'}
 
 
@@ -120,6 +121,8 @@ class Cue:
         self.B = beat_s
         self.origin = origin_s
         self.events, self.beds, self.automation, self.marks = [], [], [], []
+        self.dips = []
+        self.part = None                      # 'release': what follows an ultimate's hit stop (its own file)
 
     def g(self, b):
         return self.origin + b * self.B
@@ -147,7 +150,12 @@ class Cue:
             elif midi is not None and not isinstance(midi, str):
                 ev['tune'] = float(midi)
             ev.update(kw)
-            self.events.append(ev)
+            self._add(ev)
+
+    def _add(self, ev, beds=False):
+        if self.part:
+            ev['part'] = self.part
+        (self.beds if beds else self.events).append(ev)
 
     def chord(self, t, inst, notes, dur, vel, **kw):
         for n in notes:
@@ -161,15 +169,15 @@ class Cue:
               'after': after, 'gain_db': MIX['cym_swell'][0] + gain}
         if vel is not None:
             ev['vel'] = vel
-        self.beds.append(ev)
+        self._add(ev, beds=True)
 
     def riser(self, end, dur, midi=62, gain=0.0, **kw):
-        self.events.append(dict({'t': round(end - dur, 5), 'dur': round(dur, 4), 'inst': 'riser', 'midi': m(midi),
-                                 'vel': 1.0, 'gain_db': MIX['riser'][0] + gain, 'pan': 0.0}, **kw))
+        self._add(dict({'t': round(end - dur, 5), 'dur': round(dur, 4), 'inst': 'riser', 'midi': m(midi),
+                        'vel': 1.0, 'gain_db': MIX['riser'][0] + gain, 'pan': 0.0}, **kw))
 
     def sub_hit(self, t, midi, length=1.4, gain=0.0, drop=12.0):
-        self.events.append({'t': round(t, 5), 'dur': length, 'inst': 'sub_hit', 'midi': m(midi), 'vel': 1.0,
-                            'gain_db': MIX['sub_hit'][0] + gain, 'pan': 0.0, 'drop': drop})
+        self._add({'t': round(t, 5), 'dur': length, 'inst': 'sub_hit', 'midi': m(midi), 'vel': 1.0,
+                   'gain_db': MIX['sub_hit'][0] + gain, 'pan': 0.0, 'drop': drop})
 
     def roll(self, t0, t1, inst, v0, v1, rate=8, **kw):
         """a roll built of single strokes, `rate` per beat (8 = 32nds), crescendo v0 -> v1"""
@@ -179,11 +187,49 @@ class Cue:
             self.perc(t0 + i * self.B / rate, inst, v0 + (v1 - v0) * k ** 1.3, dur=0.6, jitter=0.003, **kw)
 
     def auto(self, inst, points):
-        self.automation.append({'inst': inst, 'points': [[round(a, 4), b] for a, b in points]})
+        au = {'inst': inst, 'points': [[round(a, 4), b] for a, b in points]}
+        if self.part:
+            au['part'] = self.part
+        self.automation.append(au)
+
+    def dip(self, t, depth, pre, inn=0.02, out=0.008, back=0.002, inst='ALL'):
+        """a stop-down into a hit on t: `inst` (a group, or ALL: the whole mix and its room) falls `depth` dB over
+        `inn` s, ending `pre` s before t, holds, and is back by t - back (the hit is heard against near silence)"""
+        self.dips.append((inst, [(t - pre - inn, 0.0), (t - pre, -depth), (t - out, -depth), (t - back, 0.0)]))
+
+    def hole(self, t, depth, length, inn=0.012, out=0.12, inst='ALL'):
+        """room left after t for an effect: `inst` falls `depth` dB within `inn` s after t, holds `length` s,
+        and comes back over `out` s"""
+        self.dips.append((inst, [(t, 0.0), (t + inn, -depth), (t + length, -depth), (t + length + out, 0.0)]))
+
+    def _automation(self):
+        """the automation with the dips and holes folded in: per group, its own curve plus the deepest dip there"""
+        out, groups = [], {}
+        for au in self.automation:
+            if au.get('part'):
+                out.append(au)                                  # a part's own automation, on its own clock
+                continue
+            groups.setdefault(au['inst'], []).extend(au['points'])
+        for inst, _ in self.dips:
+            groups.setdefault(inst, [])
+        for inst, base in groups.items():
+            mine = [p for i, p in self.dips if i == inst]
+            if not mine:
+                out.append({'inst': inst, 'points': sorted(base)})
+                continue
+            ts = sorted({round(a, 4) for a, _ in base} | {round(a, 4) for p in mine for a, _ in p} | {0.0})
+            bt = sorted(base)
+            vals = []
+            for t in ts:
+                b = float(np.interp(t, [a for a, _ in bt], [v for _, v in bt])) if bt else 0.0
+                d = min(float(np.interp(t, [a for a, _ in p], [v for _, v in p], left=0.0, right=0.0)) for p in mine)
+                vals.append([t, round(b + d, 2)])
+            out.append({'inst': inst, 'points': vals})
+        return out
 
     def data(self, extra=None):
         d = {'name': self.name, 'sr': 48000, 'length_s': round(self.length, 4), 'seed': self.seed,
-             'events': sorted(self.events, key=lambda e: e['t']), 'beds': self.beds, 'automation': self.automation,
+             'events': sorted(self.events, key=lambda e: e['t']), 'beds': self.beds, 'automation': self._automation(),
              'reverb': {'default': 'hall', 'dry_insts': ['sub_hit', 'sub']}, 'marks': sorted(self.marks)}
         if extra:
             d.update(extra)
@@ -274,14 +320,58 @@ def tutti_hit(c, t, chord, vel=1.0, size='big', hold=0.0, top=None, gong=None, c
         c.note(t + 0.02, 'cb_sus', root, hd, vel * 0.7, attack=0.02, release=0.7)
 
 
-def rush(c, cut_t, rise, gain=0.0):
-    """a reversed-cymbal rush peaking on the cut"""
-    c.swell(cut_t, rise, gain=gain, after=0.12)
+def timp_note(root):
+    """the timpani's pitch for a root: in the drums' octave (D2 - F#3)"""
+    tp = root + 12
+    while tp > m('F#3'):
+        tp -= 12
+    while tp < m('D2'):
+        tp += 12
+    return tp
+
+
+def cut_hit(c, t, root, vel=0.9, brass=None, crack=0.8, crash=False, timp=True):
+    """the hit on a picture cut: taiko, bass drum, snare crack, a designed hit and the timpani on t, low strings on
+    the root, `brass` (a list of notes) stabbed in trombones and tuba. Every part starts on its attack (the renderer
+    moves each note earlier by the time its recording takes to speak)."""
+    root = m(root)
+    c.perc(t, 'taiko', vel, jitter=0)
+    c.perc(t, 'bdrum', vel * 0.85, jitter=0)
+    c.perc(t, 'snare', vel * 0.72, jitter=0)
+    c.note(t, 'hybrid_hit', root - 12 if root >= m('C3') else root, 1.0, vel, jitter=0, crack=crack)
+    if timp:
+        c.note(t, 'timp', timp_note(root), 2.5, vel * 0.92, jitter=0)
+    c.note(t, 'cb_spic', root, c.B * .4, vel * 0.92, jitter=0.002)
+    c.note(t, 'vc_spic', root + 12, c.B * .4, vel * 0.88, jitter=0.002)
+    if brass:
+        lo = [n for n in brass]
+        c.chord(t, 'tbn_stac', lo, c.B * .36, vel, players=2, jitter=0.002)
+        c.note(t, 'tuba_stac', min(lo) - 12, c.B * .36, vel * 0.92, jitter=0.002)
+    if crash:
+        c.perc(t, 'crash', vel * 0.62 * crash, dur=3.5)
+
+
+def pickup(c, t, vel=0.6, low=True):
+    """a fill into a cut, on the rush beat: a snare drag (two grace strokes and the stroke) and a low drum"""
+    c.perc(t - 0.05, 'snare', vel * 0.45, jitter=0, dur=0.4)
+    c.perc(t - 0.026, 'snare', vel * 0.55, jitter=0, dur=0.4)
+    c.perc(t, 'snare', vel * 0.85, jitter=0, dur=0.6)
+    if low:
+        c.perc(t, 'drum_lo', vel * 0.9, jitter=0)
 
 
 # ---------------------------------------------------------------------------------------------- the intro
 
+CUT_DIP = (8.0, 0.16)                  # every cut: the whole mix 8 dB down for the 160 ms before it (a stop-down)
+CALL_DIP = (14.0, 0.17)                # the calls (VERSUS, ROUND, FIGHT): the build stops short, 14 dB down
+SNAP_DIP = (5.0, 0.05)                 # every snap: a 50 ms breath before it, 5 dB, so its attack reads in a full bar
+
+
 def compose_intro(T):
+    """Every cut is a hit (a drum, a designed hit, low brass) heard against a short stop-down; every snap has its own
+    short attack; the paper rushes are drum pickups on the half beat before the cut, so nothing swells across a cut.
+    BGS's cards are light (D Dorian, the lecture in pizzicato); the rival brings the hybrid pulse (a synth bass in
+    sixteenths under his motif); the calls are the brass in full, and FIGHT is the biggest hit."""
     I = T['intro']
     bt = I['beat']
     f = lambda fr: fr / FPS                                                         # noqa: E731
@@ -297,168 +387,195 @@ def compose_intro(T):
         c.mark(f(q['at']), '%s: %s' % (q['kind'], q.get('what', '')))
     within = lambda fr, ph: P[ph][0] <= fr < P[ph][1]                               # noqa: E731
     next_cut = lambda fr: min([x for x in cuts if x > fr], default=None)            # noqa: E731
+    stop = 0.13                                                                     # builds end this far before a call
 
-    # the rushes: a reversed cymbal into each cut (the three calls get the lifts below instead)
+    # the stop-downs: every cut after the first is heard against near silence
+    for x in cuts:
+        if x == 0:
+            continue
+        depth, pre = CALL_DIP if x in booms else CUT_DIP
+        c.dip(f(x), depth, pre)
+    for x in snaps:
+        c.dip(f(x), SNAP_DIP[0], SNAP_DIP[1], inn=0.015, out=0.006, back=0.001)
+    # the rushes: a drum pickup on the half beat before each cut (a reversed cymbal would swell across the cut)
     for r in rushes:
         nc = next_cut(r)
-        if nc is not None and nc not in booms:
-            rush(c, f(nc), f(nc - r), gain=-3)
-    if (s := next((r for r in rushes if next_cut(r) == rnd), None)) is not None:
-        rush(c, f(rnd), f(rnd - s), gain=-5)
+        if nc is None or nc - r > bt:
+            continue
+        pickup(c, f(r), 0.5 if within(r, 'bgs') or within(r, 'book') else 0.66, low=not within(r, 'bgs'))
 
     # ---- BGS's cards: D Dorian, light (his line "I assume you have prepared adequately?" plays over them)
     s0, e0 = P['bgs']
     t0 = f(s0)
     for k, d in enumerate(x for x in drums if within(x, 'bgs')):
         t = f(d)
+        cut_hit(c, t, 'D2' if k == 0 else 'A1', 0.82, brass=ms('D3 A3') if k == 0 else ms('A2 E3'), crack=0.7,
+                crash=1.0 if k == 0 else False)
         if k == 0:
-            c.perc(t, 'taiko', 0.78, jitter=0); c.perc(t, 'bdrum', 0.55, jitter=0)
-            c.note(t, 'timp', 'D2', 3.0, 0.78, jitter=0); c.perc(t, 'crash', 0.5, dur=4.0)
-            c.note(t, 'piano', 'D1', 2.0, 0.7); c.note(t, 'piano', 'D2', 2.0, 0.66)
-            c.note(t, 'cb_spic', 'D2', B * .5, 0.8); c.note(t, 'vc_spic', 'D3', B * .5, 0.8)
-            c.chord(t, 'hn_stac', ms('D3 A3 D4'), B * .5, 0.62, players=2)
-        else:
-            c.perc(t, 'taiko', 0.72, jitter=0); c.note(t, 'timp', 'A2', 3.0, 0.7, jitter=0)
-            c.note(t, 'cb_spic', 'A1', B * .5, 0.72); c.note(t, 'vc_spic', 'A2', B * .5, 0.72)
-            c.perc(t, 'susp', 0.4, dur=3.0)
+            c.note(t, 'piano', 'D1', 2.0, 0.66); c.note(t, 'piano', 'D2', 2.0, 0.62)
+            c.chord(t, 'hn_stac', ms('D3 A3 D4'), B * .45, 0.66, players=2)
     lecture(c, t0, m('D5'), [('vln_pizz', 0, 1.0), ('piano', 0, 0.62), ('glock', 1, 0.7)], vel=0.68)
     # the low strings tick in eighths, accented 3 + 3 + 2; the horns hold Dm, then E over D (the G# is the wink)
     for i in range(int((e0 - s0) / bt * 2)):
-        c.note(t0 + i * B / 2, 'vc_spic', 'D3', B * .45, [0.55, .4, .4, .52, .4, .4, .52, .42][i % 8])
+        c.note(t0 + i * B / 2, 'vc_spic', 'D3', B * .4, [0.55, .4, .4, .52, .4, .4, .52, .42][i % 8])
     for b0, b1, ch in ((0, 2, ms('D4 F4 A4')), (2, 3, ms('E4 G#4 B4')), (3, 4, ms('D4 F4 A4'))):
         if s0 + b0 * bt < e0:
-            c.chord(t0 + b0 * B, 'hn_sus', ch, (min(b1 * bt, e0 - s0) - b0 * bt) / FPS, 0.34, attack=0.06,
+            c.chord(t0 + b0 * B, 'hn_sus', ch, (min(b1 * bt, e0 - s0) - b0 * bt) / FPS, 0.3, attack=0.06,
                     release=0.25)
-    c.note(t0, 'cb_sus', 'D2', f(e0 - s0), 0.36, attack=0.05, release=0.3)
+    c.note(t0, 'cb_sus', 'D2', f(e0 - s0), 0.32, attack=0.05, release=0.3)
     for s in (x for x in snaps if within(x, 'bgs')):
-        c.chord(f(s), 'vla_spic', ms('A3 D4'), B * .4, 0.5)
-        c.perc(f(s), 'woodblock', 0.42 if (s - s0) % bt == 0 else 0.3, dur=0.5)
+        on = (s - s0) % bt == 0
+        c.perc(f(s), 'woodblock', 0.75 if on else 0.6, dur=0.5, jitter=0, gain=4)
+        c.chord(f(s), 'vln_pizz', ms('A4 D5') if on else ms('D5'), B * .3, 0.7 if on else 0.6, jitter=0.002)
+        c.chord(f(s), 'vla_spic', ms('A3 D4'), B * .35, 0.5)
 
     # ---- REQUIRED READING: a page-turn (a piano glissando up the scale) onto a stab when the book is thrown
     s1, e1 = P['book']
     t1 = f(s1)
     for d in (x for x in drums if within(x, 'book')):
-        t = f(d)
-        c.perc(t, 'taiko', 0.74, jitter=0); c.note(t, 'timp', 'G2', 3.0, 0.72, jitter=0)
-        c.note(t, 'piano', 'G1', 2.0, 0.66); c.note(t, 'cb_spic', 'G1', B * .5, 0.74)
-        c.note(t, 'vc_spic', 'G2', B * .5, 0.74); c.perc(t, 'susp', 0.38, dur=3.0)
+        cut_hit(c, f(d), 'G1', 0.84, brass=ms('G2 D3'), crack=0.8)
+        c.note(f(d), 'piano', 'G1', 2.0, 0.62)
     bsnaps = [x for x in snaps if within(x, 'book')]
     stab_at = f(bsnaps[0]) if bsnaps else t1 + B
     gl = ms('D4 E4 F4 G4 A4 Bb4 C5 D5 E5 F5 G5 A5 Bb5 C6')
     for i, n in enumerate(gl):
-        c.note(t1 + 0.02 + i * (stab_at - t1 - 0.04) / len(gl), 'piano', n, 0.3, 0.38 + 0.3 * i / len(gl),
+        c.note(t1 + 0.04 + i * (stab_at - t1 - 0.08) / len(gl), 'piano', n, 0.3, 0.34 + 0.26 * i / len(gl),
                jitter=0.002)
     for i, n in enumerate(ms('G4 A4 Bb4 C5')):
-        c.note(t1 + i * B / 4, 'vln_spic', n, B * .24, 0.5 + 0.06 * i)
+        c.note(t1 + B / 4 + i * B / 4, 'vln_spic', n, B * .22, 0.46 + 0.06 * i)
     for k, s in enumerate(bsnaps):
         if k == 0:
-            stab(c, f(s), 'Gm', 0.8)
-            c.note(f(s), 'glock', 'D7', 1.0, 0.6); c.perc(f(s), 'taiko', 0.6)
+            stab(c, f(s), 'Gm', 0.86)
+            c.note(f(s), 'glock', 'D7', 1.0, 0.6); c.perc(f(s), 'taiko', 0.72, jitter=0)
+            c.perc(f(s), 'snare', 0.6, jitter=0)
             c.note(f(s), 'vln_spic', 'D6', B * .4, 0.7)
         else:
-            stab(c, f(s), 'Gm', 0.55, size=0.5, brass=False)
-    c.chord(t1, 'hn_sus', ms('G3 Bb3 D4'), f(e1 - s1) * 0.5, 0.3, attack=0.05, release=0.2)
+            c.perc(f(s), 'woodblock', 0.7, dur=0.5, jitter=0, gain=4)
+            c.chord(f(s), 'vln_pizz', ms('G4 D5'), B * .3, 0.7, jitter=0.002)
+    c.chord(t1, 'hn_sus', ms('G3 Bb3 D4'), f(e1 - s1) * 0.5, 0.28, attack=0.05, release=0.2)
 
-    # ---- the rival: D Phrygian; his motif Bb Bb A - Eb!, twice, its notes on his gestures, over a D pedal
+    # ---- the rival: D Phrygian; his motif Bb Bb A - Eb!, twice, its notes on his gestures, over a D pedal and
+    # the hybrid pulse (a synth bass in sixteenths, the first hybrid colour of the score)
     s2, e2 = P['rival']
     rd = [x for x in drums if within(x, 'rival')]
     for d in rd:
-        t = f(d)
-        c.perc(t, 'taiko', 0.9, jitter=0); c.perc(t, 'bdrum', 0.75, jitter=0)
-        c.note(t, 'timp', 'D2', 3.0, 0.86, jitter=0); c.note(t, 'piano', 'D1', 2.0, 0.74)
-        c.note(t, 'cb_spic', 'D2', B * .5, 0.85); c.note(t, 'tuba_stac', 'D2', B * .5, 0.8)
-        c.perc(t, 'gong', 0.42 if d == rd[0] else 0.3, dur=5.0)
-    c.note(f(s2), 'cb_sus', 'D2', f(e2 - s2), 0.5, attack=0.03, release=0.3)
-    c.note(f(s2), 'vc_sus', 'D3', f(e2 - s2), 0.38, attack=0.03, release=0.3)
-    c.chord(f(s2), 'vln_trem', ms('D5 A5'), f(e2 - s2), 0.3, attack=0.25, release=0.3)
-    cell = [(0, 'Bb2', .5, 0.85), (.5, 'Bb2', .5, 0.8), (1, 'A2', .5, 0.82), (1.5, 'Eb3', .5, 1.0)]
+        cut_hit(c, f(d), 'D2', 0.95, brass=ms('Bb2 D3'), crack=1.0, crash=0.8 if d == rd[0] else False)
+        c.note(f(d), 'piano', 'D1', 2.0, 0.7)
+        c.perc(f(d), 'gong', 0.36 if d == rd[0] else 0.26, dur=5.0)
+    for i in range(int((e2 - s2) / bt * 4)):
+        t = f(s2) + i * B / 4
+        nxt = next_cut(s2 + i * bt / 4)
+        if nxt is not None and f(nxt) - t < CUT_DIP[1] + 0.01 and i % 4:
+            continue                                                  # the stop-down before a cut stays clear
+        c.note(t, 'synth_bass', 'D2' if i % 8 != 6 else 'Eb2', B * .2, [0.85, .5, .62, .5][i % 4], jitter=0)
+    c.note(f(s2), 'cb_sus', 'D2', f(e2 - s2), 0.44, attack=0.03, release=0.3)
+    c.chord(f(s2), 'vln_trem', ms('D5 A5'), f(e2 - s2), 0.26, attack=0.25, release=0.3)
+    cell = [(0, 'Bb2', .5, 0.9), (.5, 'Bb2', .5, 0.84), (1, 'A2', .5, 0.86), (1.5, 'Eb3', .5, 1.0)]
     for k, d in enumerate(rd[:2]):
         for b, n, dur, v in cell:
             t = f(d) + b * B
-            c.note(t, 'tbn_stac', n, dur * B, v, players=2)
-            c.note(t, 'tuba_stac', m(n) - 12, dur * B, v * 0.9)
-            c.note(t, 'cb_spic', m(n) - 12, dur * B, v * 0.85)
-            c.note(t, 'vc_spic', n, dur * B, v * 0.8)
+            if b:
+                c.note(t, 'tbn_stac', n, dur * B * .8, v, players=2)
+                c.note(t, 'tuba_stac', m(n) - 12, dur * B * .8, v * 0.9)
+                c.note(t, 'cb_spic', m(n) - 12, dur * B * .8, v * 0.85)
+            c.note(t, 'vc_spic', n, dur * B * .8, v * 0.8)
             if k == 1:
-                c.note(t, 'hn_stac', m(n) + 12, dur * B, v * 0.85, players=2)
+                c.note(t, 'hn_stac', m(n) + 12, dur * B * .8, v * 0.88, players=2)
             if n == 'Eb3':
-                c.perc(t, 'snare', 0.8); c.perc(t, 'taiko', 0.62)
+                c.perc(t, 'taiko', 0.66, jitter=0)
     for s in (x for x in snaps if within(x, 'rival')):
-        c.perc(f(s), 'snare', 0.55, jitter=0.002)
+        c.perc(f(s), 'snare', 0.85, jitter=0, gain=4)
+        c.perc(f(s), 'drum_lo', 0.7, jitter=0)
+        c.note(f(s), 'hybrid_hit', 'D2', 0.6, 0.72, gain=-4, jitter=0, crack=1.0)   # his gesture, cut with a blade
 
     # ---- the face-off: his Bb Bb falls to A as BGS's G# rises to A: they meet on the dominant, then the lift
     s3, e3 = P['faceoff']
     fd = [x for x in drums if within(x, 'faceoff')]
     if fd:
         t = f(fd[0])
-        c.perc(t, 'taiko', 0.82, jitter=0); c.note(t, 'timp', 'D2', 3.0, 0.8, jitter=0)
-        c.note(t, 'cb_spic', 'D2', B * .5, 0.8); c.note(t, 'piano', 'D1', 2.0, 0.66)
-        for b, n in ((0, 'Bb2'), (.5, 'Bb2')):
-            c.note(t + b * B, 'tbn_stac', n, B * .45, 0.85, players=2)
-            c.note(t + b * B, 'tuba_stac', m(n) - 12, B * .45, 0.8)
+        cut_hit(c, t, 'D2', 0.9, brass=ms('Bb2 D3'), crack=0.9)
+        c.note(t, 'piano', 'D1', 2.0, 0.62)
+        c.note(t + .5 * B, 'tbn_stac', 'Bb2', B * .4, 0.86, players=2)
+        c.note(t + .5 * B, 'tuba_stac', 'Bb1', B * .4, 0.8)
     meet = f(fd[1]) if len(fd) > 1 else f(s3) + B
-    c.note(meet - B / 4, 'hn_stac', 'G#3', B * .24, 0.78, players=2)
-    c.note(meet - B / 4, 'vc_spic', 'G#4', B * .24, 0.66)
-    c.note(meet - B / 4, 'vln_spic', 'G#5', B * .24, 0.6)
-    c.perc(meet, 'taiko', 0.86, jitter=0); c.note(meet, 'timp', 'A2', 3.0, 0.84, jitter=0)
-    c.note(meet, 'tbn_sus', 'A2', f(vs) - meet, 0.62, players=2, attack=0.02, release=0.2)
-    c.note(meet, 'tuba_sus', 'A1', f(vs) - meet, 0.58, attack=0.02, release=0.2)
-    c.note(meet, 'hn_sus', 'A3', f(vs) - meet, 0.66, players=2, attack=0.02, release=0.2)
-    c.note(meet, 'vc_sus', 'A4', f(vs) - meet, 0.55, attack=0.02, release=0.2)
-    c.note(meet, 'cb_spic', 'A1', B * .5, 0.82); c.note(meet, 'vc_spic', 'A2', B * .5, 0.8)
-    # the lift: timpani roll, string tremolo, snare roll, cymbal swell and riser, all into VERSUS
-    c.note(meet + 0.02, 'timp_roll', 'A2', f(vs) - meet - 0.02, 0.85, attack=f(vs) - meet - 0.05, release=0.05)
-    c.chord(meet, 'vln_trem', ms('A4 E5 A5'), f(vs) - meet, 0.62, attack=f(vs) - meet - 0.05, release=0.05)
-    c.roll(meet + B / 2, f(vs), 'snare', 0.25, 0.85)
-    c.swell(f(vs), f(vs) - f(s3) - 0.05, gain=-2, after=0.4)
-    c.riser(f(vs), f(vs) - f(s3), midi='A4', gain=-2)
+    vs_t = f(vs)
+    up = meet - B / 2                                                 # the wink on the rush beat, then the cut
+    c.note(up, 'hn_stac', 'G#3', B * .4, 0.8, players=2)
+    c.note(up, 'vc_spic', 'G#4', B * .4, 0.68)
+    c.note(up, 'vln_spic', 'G#5', B * .4, 0.62)
+    cut_hit(c, meet, 'A1', 0.92, brass=ms('A2 E3'), crack=0.9)
+    lift = vs_t - stop - meet
+    c.note(meet, 'tbn_sus', 'A2', lift, 0.6, players=2, attack=0.02, release=0.04)
+    c.note(meet, 'tuba_sus', 'A1', lift, 0.56, attack=0.02, release=0.04)
+    c.note(meet, 'hn_sus', 'A3', lift, 0.64, players=2, attack=0.02, release=0.04)
+    c.note(meet, 'vc_sus', 'A4', lift, 0.52, attack=0.02, release=0.04)
+    # the lift: timpani roll, string tremolo, snare roll, sixteenths in the synth bass, all stopping short of VERSUS
+    c.note(meet + 0.02, 'timp_roll', 'A2', lift - 0.02, 0.8, attack=lift - 0.05, release=0.03)
+    c.chord(meet, 'vln_trem', ms('A4 E5 A5'), lift, 0.58, attack=lift - 0.05, release=0.03)
+    c.roll(meet + B / 2, vs_t - stop, 'snare', 0.22, 0.8)
+    for i in range(int(lift / (B / 4))):
+        c.note(meet + i * B / 4, 'synth_bass', 'A1', B * .2, 0.5 + 0.4 * i / (lift / (B / 4)), jitter=0)
+    c.riser(vs_t - stop, vs_t - stop - f(s3), midi='A4', gain=-4)
     for s in (x for x in snaps if within(x, 'faceoff')):
-        c.note(f(s), 'glock', 'E7', 1.2, 0.62); c.note(f(s), 'piano', 'A6', 1.0, 0.4)   # the glint
+        c.note(f(s), 'glock', 'E7', 1.2, 0.7, jitter=0); c.note(f(s), 'piano', 'A6', 1.0, 0.5)    # the glint
+        c.perc(f(s), 'woodblock', 0.6, dur=0.4, jitter=0, gain=2)
 
     # ---- VERSUS (Bb) - ROUND (A) - FIGHT (D): the heroic statement of BGS's motif in the brass
     tv, tr, tf = f(vs), f(rnd), f(fight)
     tutti_hit(c, tv, 'Bb', 0.96, 'big', hold=1.6, top='D5', gong=0.55)
+    c.note(tv, 'hybrid_hit', 'Bb1', 1.2, 1.0, jitter=0)
     hero = [(0, 'D', .5), (.5, 'A', .5), (1, 'G', .25), (1.25, 'F', .25), (1.5, 'E', .25), (1.75, 'F', .25)]
     for b, n, d in hero:
         t = tv + b * B
-        for inst, octv, v, pl in (('tpt_stac', 5, 0.9, 2), ('hn_stac', 3, 0.92, 3), ('vln_spic', 5, 0.72, 1),
+        for inst, octv, v, pl in (('tpt_stac', 5, 0.92, 2), ('hn_stac', 3, 0.94, 3), ('vln_spic', 5, 0.72, 1),
                                   ('vc_spic', 4, 0.7, 1)):
-            c.note(t, inst, '%s%d' % (n, octv), d * B * 0.95, v, players=pl)
+            c.note(t, inst, '%s%d' % (n, octv), d * B * 0.9, v, players=pl)
     for s in (x for x in snaps if within(x, 'versus')):
         if (s - vs) % bt == 0:
-            c.perc(f(s), 'taiko', 0.8); c.note(f(s), 'timp', 'F2', 2.5, 0.72)
-            c.chord(f(s), 'tbn_stac', ms('Bb2 F3'), B * .4, 0.78, players=2)
-            c.note(f(s), 'cb_spic', 'Bb1', B * .4, 0.78)
+            c.perc(f(s), 'taiko', 0.86, jitter=0); c.note(f(s), 'timp', 'F2', 2.5, 0.76, jitter=0)
+            c.chord(f(s), 'tbn_stac', ms('Bb2 F3'), B * .4, 0.84, players=2)
+            c.note(f(s), 'cb_spic', 'Bb1', B * .4, 0.8)
+            c.perc(f(s), 'snare', 0.8, jitter=0, gain=3)
+            c.note(f(s), 'hybrid_hit', 'Bb1', 0.8, 0.8, gain=-3, jitter=0)
         else:
-            c.perc(f(s), 'drum_lo', 0.6)
+            c.perc(f(s), 'drum_lo', 0.7, jitter=0)
     for i in range(int((rnd - vs) / bt * 2)):
         t = tv + i * B / 2
-        c.note(t, 'cb_spic', 'Bb1', B * .45, 0.7 if i % 2 == 0 else 0.55)
-        c.note(t, 'vc_spic', 'Bb2', B * .45, 0.66 if i % 2 == 0 else 0.5)
-    # ROUND: the wink G# onto A, held over A major under a snare roll; the whole band swells into FIGHT
+        if tr - t < CALL_DIP[1] + 0.12:
+            break
+        c.note(t, 'cb_spic', 'Bb1', B * .4, 0.7 if i % 2 == 0 else 0.55)
+        c.note(t, 'vc_spic', 'Bb2', B * .4, 0.66 if i % 2 == 0 else 0.5)
+        c.note(t, 'synth_bass', 'Bb1', B * .3, 0.8 if i % 2 == 0 else 0.6, jitter=0)
+    # ROUND: the wink G# onto A, held over A major under a snare roll; the whole band builds into FIGHT
     tutti_hit(c, tr, 'A', 0.9, 'cut', hold=0.0, top='C#5', crash=True)
+    c.note(tr, 'hybrid_hit', 'A1', 1.0, 0.95, jitter=0)
     for inst, octv, v, pl in (('tpt_stac', 5, 0.9, 2), ('hn_stac', 3, 0.9, 3), ('vln_spic', 5, 0.7, 1),
                               ('vc_spic', 4, 0.7, 1)):
-        c.note(tr, inst, 'G#%d' % octv, B * .48, v, players=pl)
-    span = tf - tr - B / 2
-    for inst, n, v, pl in (('tpt_sus', 'A5', 0.72, 2), ('hn_sus', 'A3', 0.78, 3), ('vln_trem', 'A5', 0.6, 1),
-                           ('vc_sus', 'A4', 0.62, 1)):
-        c.note(tr + B / 2, inst, n, span, v, players=pl, attack=0.03, release=0.12)
-    c.chord(tr + 0.02, 'tbn_sus', ms('A2 C#3 E3'), tf - tr - 0.02, 0.66, players=2, attack=span, release=0.1)
-    c.note(tr + 0.02, 'tuba_sus', 'A1', tf - tr - 0.02, 0.6, attack=span, release=0.1)
-    c.chord(tr, 'vln_trem', ms('C#5 E5'), tf - tr, 0.5, attack=span, release=0.05)
-    for i in range(int((fight - rnd) / bt * 4)):
+        c.note(tr, inst, 'G#%d' % octv, B * .44, v, players=pl)
+    span = tf - stop - tr - B / 2
+    for inst, n, v, pl in (('tpt_sus', 'A5', 0.7, 2), ('hn_sus', 'A3', 0.76, 3), ('vln_trem', 'A5', 0.58, 1),
+                           ('vc_sus', 'A4', 0.6, 1)):
+        c.note(tr + B / 2, inst, n, span, v, players=pl, attack=0.03, release=0.04)
+    c.chord(tr + 0.02, 'tbn_sus', ms('A2 C#3 E3'), tf - stop - tr - 0.02, 0.64, players=2, attack=span,
+            release=0.04)
+    c.note(tr + 0.02, 'tuba_sus', 'A1', tf - stop - tr - 0.02, 0.58, attack=span, release=0.04)
+    c.chord(tr, 'vln_trem', ms('C#5 E5'), tf - stop - tr, 0.48, attack=span, release=0.03)
+    n16 = int((fight - rnd) / bt * 4)
+    for i in range(n16):
         t = tr + i * B / 4
-        k = i / max(1, (fight - rnd) / bt * 4 - 1)
+        if tf - t < stop + 0.01:
+            break
+        k = i / max(1, n16 - 1)
         if i % 2 == 0 or k > 0.5:
-            c.note(t, 'cb_spic', 'A1', B * .22, 0.55 + 0.35 * k)
-            c.note(t, 'vc_spic', 'A2', B * .22, 0.5 + 0.35 * k)
-    c.roll(tr + B / 2, tf, 'snare', 0.2, 0.95)
-    c.note(tr + B / 2, 'timp_roll', 'A2', tf - tr - B / 2, 0.9, attack=tf - tr - B / 2 - 0.04, release=0.04)
-    c.swell(tf, tf - tr - 0.05, gain=0, after=0.5)
-    c.riser(tf, tf - tr + B / 2, midi='A4', gain=0)
+            c.note(t, 'cb_spic', 'A1', B * .2, 0.55 + 0.35 * k)
+            c.note(t, 'vc_spic', 'A2', B * .2, 0.5 + 0.35 * k)
+        c.note(t, 'synth_bass', 'A1', B * .2, 0.5 + 0.45 * k, jitter=0)
+    c.roll(tr + B / 2, tf - stop, 'snare', 0.2, 0.9)
+    c.note(tr + B / 2, 'timp_roll', 'A2', span, 0.86, attack=span - 0.04, release=0.03)
+    c.riser(tf - stop, tf - stop - tr, midi='A4', gain=-2)
     # FIGHT: the button, on D, the motif's conclusion on top
     fight_button(c, tf)
+    c.note(tf, 'hybrid_hit', 'D2', 1.4, 1.0, jitter=0)
     c.mark(tf, 'FIGHT hit')
     c.auto('ALL', [[0, 0], [tv - 0.012, 0], [tv - 0.004, -2], [tf - 0.012, -2], [tf - 0.004, 0], [tf + 2.6, 0],
                    [c.length - 0.02, -40]])                 # VERSUS and ROUND 2 dB under the FIGHT button
@@ -528,23 +645,25 @@ def compose_loop(T):
             c.note(bt(bar, b), 'cb_spic', lo, B * .45, acc8[i] * boost)
             vc = lo + 12 + (12 if S == 'D' and i % 2 else 0)
             c.note(bt(bar, b), 'vc_spic', vc, B * .45, acc8[i] * 0.92 * boost)
-        # ---- violas: sixteenths in B and D, eighths in A and C
-        if S in 'BD':
-            for i in range(16):
-                b = i / 4
-                if last_of_phrase and b >= 3:
-                    break
-                ch = chord_at(bar, b)
-                v = voicing(ch, 'A3', 'A4')
-                n = [v[0], v[-1], v[1], v[-1]][i % 4] if len(v) >= 2 else v[0]
-                c.note(bt(bar, b), 'vla_spic', n, B * .22, 0.5 if i % 4 else 0.62)
-        else:
-            for i in range(8):
-                b = i / 2
-                if last_of_phrase and b >= 3:
-                    break
-                v = voicing(chord_at(bar, b), 'A3', 'F4')
-                c.note(bt(bar, b), 'vla_spic', v[i % 2] if len(v) > 1 else v[0], B * .4, 0.46 if i % 2 else 0.54)
+        # ---- violas: a spiccato ostinato in sixteenths everywhere, accented 3 + 3 + 2 (the bite is on the accents)
+        for i in range(16):
+            b = i / 4
+            if last_of_phrase and b >= 3:
+                break
+            ch = chord_at(bar, b)
+            v = voicing(ch, 'A3', 'A4')
+            n = [v[0], v[-1], v[1], v[-1]][i % 4] if len(v) >= 2 else v[0]
+            acc = i in (0, 6, 12)
+            c.note(bt(bar, b), 'vla_spic', n, B * .2, (0.68 if acc else 0.46) * (0.92 if S == 'A' else 1.0))
+        # ---- the hybrid pulse: a synth bass on the root, eighths in A and B, sixteenths in C and D
+        per = 4 if S in 'CD' else 2
+        for i in range(4 * per):
+            b = i / per
+            if last_of_phrase and b >= 3:
+                break
+            lo = bass(chord_at(bar, b))
+            acc = (i * (4 // per)) in (0, 6, 12)
+            c.note(bt(bar, b), 'synth_bass', lo, B / per * .7, 0.86 if acc else 0.58, jitter=0)
         # ---- drums
         drums_bar(c, bt(bar), S, bar)
         # ---- timpani on the bar's roots
@@ -690,42 +809,71 @@ def compose_loop(T):
                 release=0.25)
         c.chord(bt(30, 2 * k), 'vln_sus', voicing(ch, 'F5', 'C6', top=2), 2 * B * 0.95, 0.56, attack=0.04,
                 release=0.25)
+    # ---- A: stabs with bite on the 3 + 3 + 2 accents (low brass, short), so the round opens driving
+    for bar in (1, 3, 5, 7):
+        for b in (1.5, 3):
+            ch = chord_at(bar, b)
+            c.chord(bt(bar, b), 'tbn_stac', voicing(ch, 'A2', 'F3', top=2), B * .3, 0.8, players=2)
+            c.note(bt(bar, b), 'tuba_stac', bass(ch), B * .3, 0.72)
+            c.chord(bt(bar, b), 'hn_stac', voicing(ch, 'F3', 'D4', top=2), B * .3, 0.68, players=2)
+    # ---- the balance: every section within a couple of LU of the others, so no wrap and no section drops away
+    lv = {'A': 2.6, 'B': 1.0, 'C': 0.4, 'D': -0.8}
+    pts = [[0.0, lv['A']]]
+    for bar, (s0, s1) in ((9, 'AB'), (17, 'BC'), (25, 'CD')):
+        pts += [[bt(bar) - B, lv[s0]], [bt(bar) - 0.01, lv[s1]]]
+    pts += [[c.length, lv['D']]]
+    c.auto('ALL', pts)
     # a gentle dip around 2.5 kHz is applied when mastering (the voice's room)
-    return c, {'loopSeconds': L, 'tail': tail}
+    return c, {'loopSeconds': L, 'tail': tail, 'preroll_s': 0.1}
 
 
 def drums_bar(c, t0, S, bar):
+    """one bar of the stage theme's drums: the floor (a hybrid kick on every beat, the snare on two and four, closed
+    hats in sixteenths above 7 kHz, out of the voice's way) under the taiko groove (3 + 3 + 2) and the low drums;
+    the last bar of a phrase leaves its fourth beat to the fill"""
     B = c.B
     six = lambda i: t0 + i * B / 4                                                # noqa: E731
     fill = bar % 8 == 0
+    lift = {'A': 0.92, 'B': 0.96, 'C': 1.0, 'D': 1.0}[S]
     if S == 'A':
-        pat = {0: 0.82, 6: 0.6, 8: 0.78, 11: 0.42, 14: 0.6}
-        lo = {3: 0.42, 7: 0.38, 10: 0.42, 13: 0.4}
-        snare = {12: 0.4, 7: 0.2, 15: 0.22} if bar % 2 == 0 else {12: 0.36, 15: 0.2}
+        pat = {0: 0.86, 6: 0.66, 8: 0.8, 11: 0.5, 14: 0.64}
+        lo = {3: 0.46, 7: 0.42, 10: 0.46, 13: 0.44}
+        snare = {7: 0.22, 15: 0.24, 10: 0.2}
     elif S == 'B':
         pat = {0: 0.86, 6: 0.62, 8: 0.8, 11: 0.48, 14: 0.64}
         lo = {3: 0.45, 7: 0.42, 10: 0.45, 13: 0.42, 15: 0.38}
-        snare = {4: 0.5, 12: 0.55, 2: 0.2, 7: 0.22, 10: 0.2, 15: 0.26}
+        snare = {2: 0.2, 7: 0.22, 10: 0.2, 15: 0.26}
     elif S == 'C':
         pat = {0: 0.95, 3: 0.62, 6: 0.7, 8: 0.86, 10: 0.6, 11: 0.66, 14: 0.7}
         lo = {2: 0.42, 5: 0.4, 13: 0.45, 15: 0.42}
-        snare = {12: 0.5, 6: 0.22, 14: 0.24}
+        snare = {6: 0.22, 14: 0.24}
     else:
-        pat = {0: 0.95, 3: 0.68, 6: 0.74, 8: 0.9, 11: 0.66, 14: 0.74}
+        pat = {0: 0.92, 3: 0.66, 6: 0.72, 8: 0.88, 11: 0.64, 14: 0.72}
         lo = {2: 0.46, 5: 0.44, 7: 0.42, 10: 0.46, 13: 0.48, 15: 0.46}
-        snare = {4: 0.6, 12: 0.64, 2: 0.22, 7: 0.24, 10: 0.22, 15: 0.3}
+        snare = {2: 0.22, 7: 0.24, 10: 0.22, 15: 0.3}
     for i, v in pat.items():
-        if fill and i >= 12:
-            continue
-        c.perc(six(i), 'taiko', v)
+        if not (fill and i >= 12):
+            c.perc(six(i), 'taiko', v)
     for i, v in lo.items():
-        if fill and i >= 12:
-            continue
-        c.perc(six(i), 'drum_lo', v)
+        if not (fill and i >= 12):
+            c.perc(six(i), 'drum_lo', v)
     for i, v in snare.items():
+        if not (fill and i >= 12):
+            c.perc(six(i), 'snare', v)
+    # the floor
+    for i in (0, 4, 8, 12):
         if fill and i >= 12:
             continue
-        c.perc(six(i), 'snare', v)
+        c.note(six(i), 'kick', 'D1', 0.3, (0.9 if i in (0, 8) else 0.8) * lift, jitter=0)
+    for i in (4, 12):
+        if fill and i >= 12:
+            continue
+        c.perc(six(i), 'snare', 0.7 * lift, gain=3, jitter=0.001)
+    for i in range(16):
+        if fill and i >= 12:
+            continue
+        c.perc(six(i), 'hat', (0.62 if i % 4 == 2 else 0.5 if i % 2 == 0 else 0.36) * lift, dur=0.14 if i % 4 == 2 else 0.05,
+               jitter=0.002)
     c.perc(six(0), 'bdrum', 0.6 if S in 'AB' else 0.74)
     if S in 'CD':
         c.perc(six(8), 'bdrum', 0.58)
@@ -739,10 +887,56 @@ def ult_grid(U, bt):
     return lambda b: (I + b * bt) / FPS
 
 
-def ult_extra(U, bt, c, g, resume_beat):
+RELEASE_FRAMES = 8          # an ultimate's release (its own file) starts 8 frames after the impact: the Tome's floor
+STOP_S = 0.11               # the build stops this long before the impact (the stop-down)
+RING_S = 3.2                # part A rings this long after the impact (the hit's room, the fermata)
+
+
+def ult_extra(U, bt, c, g, resume_beat, release_t):
     return {'impactFrame': U['impact'], 'endFrame': U['end'], 'captureFrame': U['capture'],
             'resumeSeconds': round(g(resume_beat), 4), 'beatFrames': bt,
+            'releaseFrame': U['impact'] + RELEASE_FRAMES, 'releaseSeconds': round(release_t, 4),
+            'partSeconds': round(g(0) + RING_S, 4),
             'gridFrames': [U['impact'] + k * bt for k in range(-12, 8) if 0 <= U['impact'] + k * bt <= c.length * FPS]}
+
+
+def ult_stop(c, t, pre=STOP_S, depth=30.0):
+    """the stop-down into an impact: the whole mix and its room fall `depth` dB over 20 ms, `pre` s before the
+    impact, and are back on it (the build is written to end there as well)"""
+    c.dip(t, depth, pre, inn=0.02, out=0.004, back=0.0008)
+
+
+def ult_impact(c, t, root, vel=1.0):
+    """the score's accent on an ultimate's impact frame, low and short, after the stop-down: two taiko, bass drum,
+    timpani, a sub hit, a designed hit without its crack, tuba, trombones and basses on the root, the piano's lowest
+    octave. Nothing is held in the 1-4 kHz band: the 300 ms after the frame are the effect's. The basses and a sub
+    drone take the root up 300 ms later and hold it through the hit stop (a fermata, in part A); between them the cue
+    drops 9 dB (the hole). The release is part B, on its own frame."""
+    root = m(root)
+    sm = root
+    while sm > m('E1') + 7:
+        sm -= 12
+    c.perc(t, 'taiko', vel, jitter=0)
+    c.perc(t + 0.008, 'taiko', vel * 0.9, gain=-3, jitter=0)
+    c.perc(t, 'bdrum', vel * 0.9, jitter=0)
+    c.note(t, 'timp', timp_note(root), 3.0, vel * 0.9, jitter=0)
+    c.sub_hit(t, sm, length=1.8, gain=-5.0)
+    c.note(t, 'hybrid_hit', sm + 12, 1.5, vel, gain=-3, crack=0.0, jitter=0)
+    c.note(t, 'tuba_stac', root, c.B * .4, vel, jitter=0)
+    c.note(t, 'tbn_stac', root + 12, c.B * .4, vel * 0.78, players=2, jitter=0.002)
+    c.note(t, 'cb_spic', root, c.B * .4, vel, jitter=0)
+    c.note(t, 'vc_spic', root + 12, c.B * .4, vel * 0.86, jitter=0)
+    c.note(t, 'piano', root - 12, 0.5, vel * 0.8, jitter=0)
+    # the hole: 45 ms after the frame the whole cue (the ring included) drops 12 dB for 290 ms, then the fermata
+    c.hole(t + 0.045, 12.0, 0.29, inn=0.015, out=0.1)
+    c.note(t + 0.3, 'cb_sus', root, RING_S - 1.1, 0.5, attack=0.12, release=1.0, lead=False)
+    c.note(t + 0.3, 'sub', sm, RING_S - 1.5, 0.9, attack=0.12, release=1.2)
+    c.mark(t, 'impact: the score\'s accent (stop-down before, a 12 dB hole after)')
+
+
+def ult_part_a_end(c, t):
+    """part A's own fade: it ends RING_S after the impact (the release carries on in part B)"""
+    c.auto('ALL', [[0, 0], [t + RING_S - 1.0, 0], [t + RING_S - 0.02, -40]])
 
 
 def compose_tome(T):
@@ -757,28 +951,27 @@ def compose_tome(T):
         c.mark(ln['frame'] / FPS, 'line: ' + ln['text'])
     c.mark(g(0), 'impact')
     first = -int(U['impact'] // bt)                                       # the first beat on the clock (-6)
-    # the summons: a low gavel, the bass holding D, a dark horn chord (under "Class is now in session.")
+    end = g(0) - STOP_S                                                   # where the build stops
+    # the summons: the bass and a dark horn chord swell in under "Class is now in session.", then a soft gavel
     t = g(first)
-    c.perc(t, 'taiko', 0.7, jitter=0); c.note(t, 'timp', 'D2', 3.0, 0.72, jitter=0); c.perc(t, 'gong', 0.4, dur=6)
-    c.note(t, 'piano', 'D1', 3.0, 0.7)
-    c.note(t, 'cb_sus', 'D2', g(-1) - t, 0.48, attack=0.05, release=0.3)
-    c.note(t, 'tuba_sus', 'D2', g(first + 2) - t, 0.42, attack=0.1, release=0.4)
-    c.chord(t, 'hn_sus', ms('D3 A3 D4 F4'), g(first + 2) - t, 0.4, attack=0.2, release=0.4)
-    c.chord(t, 'vln_trem', ms('D5 F5'), g(-4) - t, 0.28, attack=0.4, release=0.4)
-    # the frame (beat -5): the pulse begins, low and dark
+    c.note(0.0, 'cb_sus', 'D2', g(-1) - 0.0, 0.46, attack=0.25, release=0.3)
+    c.note(0.0, 'tuba_sus', 'D2', g(first + 2), 0.4, attack=0.3, release=0.4)
+    c.chord(0.0, 'hn_sus', ms('D3 A3 D4 F4'), g(first + 2), 0.38, attack=0.35, release=0.4)
+    c.chord(0.0, 'vln_trem', ms('D5 F5'), g(-4), 0.26, attack=0.45, release=0.4)
+    c.perc(t, 'taiko', 0.5, jitter=0); c.note(t, 'timp', 'D2', 3.0, 0.5, jitter=0)
+    c.perc(t, 'gong', 0.26, dur=6); c.note(t, 'piano', 'D1', 3.0, 0.5)
+    # the frame (beat -5): the pulse begins, low and dark, the hybrid bass under the basses
     for i in range(int((-1 - (first + 1)) * 2)):
         tt = g(first + 1) + i * B / 2
         b = first + 1 + i / 2
         ch = 'Dm' if b < -3 else ('Bb' if b < -2 else 'A')
-        c.note(tt, 'cb_spic', bass(ch), B * .45, [0.8, .56, .56, .76, .56, .56, .76, .6][i % 8])
-        c.note(tt, 'vc_spic', bass(ch) + 12, B * .45, [0.76, .5, .5, .7, .5, .5, .7, .56][i % 8])
+        c.note(tt, 'cb_spic', bass(ch), B * .4, [0.8, .56, .56, .76, .56, .56, .76, .6][i % 8])
+        c.note(tt, 'vc_spic', bass(ch) + 12, B * .4, [0.76, .5, .5, .7, .5, .5, .7, .56][i % 8])
+        c.note(tt, 'synth_bass', bass(ch), B * .3, [0.8, .5, .5, .72, .5, .5, .72, .56][i % 8], jitter=0)
     for b in range(first + 1, -1):
         ch = 'Dm' if b < -3 else ('Bb' if b < -2 else 'A')
         c.perc(g(b), 'taiko', 0.74 + 0.04 * (b - first)); c.perc(g(b + 0.75), 'drum_lo', 0.5)
-        r = bass(ch) + 12
-        while r > m('F#3'):
-            r -= 12
-        c.note(g(b), 'timp', r, 2.0, 0.7)
+        c.note(g(b), 'timp', timp_note(bass(ch)), 2.0, 0.7)
     # the motif, compressed into the lecture rhythm, dark in the horns: D A | G F E F (the orbit, over Bb) | G# A
     t = g(-4)
     for b, n, d in ((0, 'D4', .5), (.5, 'A4', .5), (1, 'G4', .25), (1.25, 'F4', .25), (1.5, 'E4', .25),
@@ -788,30 +981,48 @@ def compose_tome(T):
         c.note(t + b * B, 'vla_spic', n, d * B * .95, 0.5)
     c.chord(g(-3), 'tbn_sus', ms('Bb2 D3 F3'), B * .95, 0.62, players=2, attack=0.03, release=0.2)
     c.note(g(-3), 'tuba_sus', 'Bb1', B * .95, 0.58, attack=0.03, release=0.2)
-    # the fall: A held in the horns, timpani roll, rising tremolo, snare roll, swell and riser into the impact
-    span = g(0) - g(-1.5)
-    c.note(g(-1.5), 'hn_sus', 'A3', span - 0.02, 0.8, players=3, attack=0.03, release=0.05)
-    c.note(g(-1.5), 'vc_sus', 'A4', span - 0.02, 0.66, attack=0.03, release=0.05)
-    c.note(g(-1.5), 'tpt_sus', 'A5', span - 0.02, 0.6, players=2, attack=span * 0.8, release=0.05)
-    c.chord(g(-2), 'tbn_sus', ms('A2 C#3 E3'), g(0) - g(-2) - 0.02, 0.7, players=2, attack=g(0) - g(-2) - 0.1,
-            release=0.05)
-    c.note(g(-2), 'tuba_sus', 'A1', g(0) - g(-2) - 0.02, 0.66, attack=g(0) - g(-2) - 0.1, release=0.05)
-    c.note(g(-2), 'timp_roll', 'A2', g(0) - g(-2) - 0.02, 0.9, attack=g(0) - g(-2) - 0.06, release=0.03)
-    c.chord(g(-2), 'vln_trem', ms('A4 C#5 E5 A5'), g(0) - g(-2), 0.66, attack=g(0) - g(-2) - 0.05, release=0.03)
-    c.roll(g(-1), g(0), 'snare', 0.3, 0.95)
-    c.swell(g(0), g(0) - g(-2.5), gain=0, after=0.3)
-    c.riser(g(0), g(0) - g(-2.5), midi='A4', gain=0)
-    # the impact: D minor, everything, the motif's D on top; then it releases with the shot (a held ring)
-    tutti_hit(c, g(0), 'Dm', 1.0, 'button', hold=2.4, top='D6', gong=0.9)
-    c.note(g(0), 'hn_sus', 'D5', 2.0 * B, 0.85, players=3, attack=0.02, release=0.9)
-    c.note(g(0), 'cb_sus', 'D2', 4 * B, 0.55, attack=0.02, release=1.2)
-    c.note(g(0), 'tuba_sus', 'D1', 3 * B, 0.5, attack=0.02, release=1.2)
+    # the fall: A held in the horns, timpani roll, rising tremolo, snare roll, swell and riser; all stop short
+    span = end - g(-1.5)
+    c.note(g(-1.5), 'hn_sus', 'A3', span, 0.8, players=3, attack=0.03, release=0.03)
+    c.note(g(-1.5), 'vc_sus', 'A4', span, 0.66, attack=0.03, release=0.03)
+    c.note(g(-1.5), 'tpt_sus', 'A5', span, 0.6, players=2, attack=span * 0.8, release=0.03)
+    c.chord(g(-2), 'tbn_sus', ms('A2 C#3 E3'), end - g(-2), 0.7, players=2, attack=end - g(-2) - 0.1, release=0.03)
+    c.note(g(-2), 'tuba_sus', 'A1', end - g(-2), 0.66, attack=end - g(-2) - 0.1, release=0.03)
+    c.note(g(-2), 'timp_roll', 'A2', end - g(-2), 0.9, attack=end - g(-2) - 0.06, release=0.02)
+    c.chord(g(-2), 'vln_trem', ms('A4 C#5 E5 A5'), end - g(-2), 0.66, attack=end - g(-2) - 0.05, release=0.02)
+    c.roll(g(-1), end, 'snare', 0.3, 0.95)
+    for i in range(int((end - g(-1)) / (B / 4))):
+        c.note(g(-1) + i * B / 4, 'synth_bass', 'A1', B * .2, 0.55 + 0.35 * i / 4, jitter=0)
+    c.swell(end, end - g(-2.5), gain=0, after=0.03)
+    c.riser(end, end - g(-2.5), midi='A4', gain=0)
+    # the impact: low and short, on the frame; the fermata rings through the hit stop
+    ult_stop(c, g(0))
+    ult_impact(c, g(0), 'D2')
+    ult_part_a_end(c, g(0))
+    # the release (part B, from the floor, frame 181): D minor blooms in the brass and strings, a gong under it
+    tr = (U['impact'] + RELEASE_FRAMES) / FPS
+    c.part = 'release'
+    c.perc(tr, 'gong', 0.6, dur=7.0)
+    hold = 2.4 * B
+    c.chord(tr, 'tbn_sus', ms('A2 D3 F3'), hold, 0.74, players=2, attack=0.16, release=0.6)
+    c.note(tr, 'tuba_sus', 'D2', hold, 0.7, attack=0.16, release=0.7)
+    c.chord(tr, 'hn_sus', ms('D3 A3 D4 F4'), hold, 0.76, players=2, attack=0.16, release=0.7)
+    c.note(tr, 'hn_sus', 'D5', 2.0 * B, 0.8, players=3, attack=0.18, release=0.9)
+    c.chord(tr, 'tpt_sus', ms('A4 D5'), hold, 0.6, attack=0.2, release=0.5)
+    c.chord(tr, 'vln_trem', ms('A5 D6 F6'), hold, 0.62, attack=0.16, release=0.8)
+    c.note(tr, 'vc_sus', 'D3', hold, 0.66, attack=0.14, release=0.7)
+    c.note(tr, 'cb_sus', 'D2', 4 * B, 0.55, attack=0.14, release=1.2)
+    c.note(tr, 'tuba_sus', 'D1', 3 * B, 0.48, attack=0.16, release=1.2)
     c.note(g(2), 'timp', 'D2', 3.0, 0.5)                                      # a last, soft stroke under "return"
-    c.auto('ALL', [[0, 0], [g(0) + 2.2, 0], [c.length - 0.02, -40]])
-    return c, ult_extra(U, bt, c, g, resume_beat=max(2, math.ceil((U['end'] + 30 - U['impact']) / bt)))
+    c.auto('ALL', [[0, 0], [g(0) + 2.2 - tr, 0], [c.length - tr - 0.02, -40]])
+    c.part = None
+    return c, ult_extra(U, bt, c, g, max(2, math.ceil((U['end'] + 30 - U['impact']) / bt)), tr)
 
 
 def compose_exam(T):
+    """G minor throughout: the exam bell, the clock speeding up over i - i - VI - V, the impact on i; the release
+    (part B) under "Unfortunately, you have failed." is i with the minor third on top, then VI - iv - V, and the tag:
+    the lecture's wink (C# to D) falling to B-flat and G over a G minor chord, light and dry: the cheek."""
     U = T['ultimates']['the-final-examination']
     bt = T['intro']['beat']
     B = bt / FPS
@@ -823,56 +1034,87 @@ def compose_exam(T):
     for ln in U['lines']:
         c.mark(ln['frame'] / FPS, 'line: ' + ln['text'])
     c.mark(g(0), 'impact')
+    end = g(0) - STOP_S
     # the bell: the exam begins (G minor, struck high)
-    c.chord(0.0, 'glock', ms('G6 D7'), 2.0, 0.75, jitter=0)
-    c.chord(0.0, 'piano', ms('G5 D6 G6'), 2.5, 0.55, jitter=0)
-    c.perc(0.0, 'susp', 0.45, dur=3.0, jitter=0)
-    c.note(0.0, 'timp', 'G2', 3.0, 0.62, jitter=0)
+    c.chord(0.0, 'glock', ms('G6 D7'), 2.0, 0.6, jitter=0)
+    c.chord(0.0, 'piano', ms('G5 Bb5 D6'), 2.5, 0.46, jitter=0)
+    c.note(0.0, 'timp', 'G2', 3.0, 0.5, jitter=0)
+    c.note(0.0, 'cb_sus', 'G1', g(-4 + 1), 0.36, attack=0.3, release=0.3)
     first = -int(U['impact'] // bt)                                       # -4 (frame 20)
     # the clock: crotchets, quavers, semiquavers, then sextuplets: it speeds up into the grading
     rates = {first: 1, first + 1: 2, first + 2: 4, first + 3: 6}
     for b in range(first, 0):
         r = rates.get(b, 6)
         for k in range(r):
-            c.perc(g(b) + k * B / r, 'woodblock', 0.55 + 0.1 * (b - first) / 3 + (0.08 if k == 0 else 0), dur=0.4)
-    # the stern ground: G pedal in the low strings, horns in G minor, Eb, then D major (the grading)
+            tt = g(b) + k * B / r
+            if tt < end - 0.01:
+                c.perc(tt, 'woodblock', 0.55 + 0.1 * (b - first) / 3 + (0.08 if k == 0 else 0), dur=0.4)
+    # the stern ground: G pedal in the low strings, horns in G minor, E-flat, then D major (the grading)
     harm = {first: 'Gm', first + 1: 'Gm', first + 2: 'Eb', first + 3: 'D'}
     for b in range(first, 0):
         ch = harm[b]
         lo = {'Gm': m('G1'), 'Eb': m('Eb2'), 'D': m('D2')}[ch]
-        for i in range(2 if b < first + 2 else 4):
-            per = 2 if b < first + 2 else 4
-            c.note(g(b) + i * B / per, 'cb_spic', lo, B / per * .9, 0.7 + 0.05 * (b - first))
-            c.note(g(b) + i * B / per, 'vc_spic', lo + 12, B / per * .9, 0.66 + 0.05 * (b - first))
-        c.perc(g(b), 'taiko', 0.66 + 0.06 * (b - first))
-        r = lo + 12
-        while r > m('F#3'):
-            r -= 12
-        c.note(g(b), 'timp', r, 2.0, 0.66 + 0.05 * (b - first))
+        per = 2 if b < first + 2 else 4
+        for i in range(per):
+            tt = g(b) + i * B / per
+            if tt >= end - 0.01:
+                break
+            c.note(tt, 'cb_spic', lo, B / per * .85, 0.7 + 0.05 * (b - first))
+            c.note(tt, 'vc_spic', lo + 12, B / per * .85, 0.66 + 0.05 * (b - first))
+            c.note(tt, 'synth_bass', lo, B / per * .7, 0.6 + 0.08 * (b - first), jitter=0)
+        c.perc(g(b), 'taiko', 0.62 + 0.06 * (b - first))
+        c.note(g(b), 'timp', timp_note(lo), 2.0, 0.62 + 0.05 * (b - first))
         tones = {'Gm': ms('G3 Bb3 D4'), 'Eb': ms('G3 Bb3 Eb4'), 'D': ms('F#3 A3 D4')}[ch]
-        c.chord(g(b), 'hn_sus', tones, B * .97, 0.52 + 0.07 * (b - first), players=2, attack=0.04, release=0.15)
-        c.chord(g(b), 'tbn_sus', [x - 12 for x in tones[:2]], B * .97, 0.48 + 0.07 * (b - first), players=2,
-                attack=0.04, release=0.15)
-    c.chord(g(-1), 'tpt_sus', ms('F#4 A4 D5'), B - 0.02, 0.6, attack=B * .8, release=0.03)
-    c.chord(g(-1), 'vln_trem', ms('D5 F#5 A5'), B, 0.6, attack=B * .9, release=0.03)
-    c.note(g(-1), 'timp_roll', 'D2', B - 0.02, 0.85, attack=B * .9, release=0.03)
-    c.roll(g(-1), g(0), 'snare', 0.35, 0.95)
-    c.swell(g(0), g(0) - g(-2), gain=0, after=0.3)
-    c.riser(g(0), g(0) - g(-2), midi='D5', gain=-1)
-    # collapse: G minor, all of it ("Unfortunately, you have failed.")
-    tutti_hit(c, g(0), 'Gm', 1.0, 'button', hold=2.0, top='D6', gong=0.75)
-    c.note(g(0), 'cb_sus', 'G1', 4 * B, 0.5, attack=0.02, release=1.2)
-    # the tag, after the line: the lecture's wink and conclusion in G (F# G | G), light and dry: cheek
-    for b, n, d, v in ((tag_b, 'F#5', .25, 0.62), (tag_b + .25, 'G5', .25, 0.6), (tag_b + .5, 'D6', .5, 0.7),
-                       (tag_b + 1, 'G6', .5, 0.8)):
+        dd = min(B * .97, end - g(b))
+        c.chord(g(b), 'hn_sus', tones, dd, 0.52 + 0.07 * (b - first), players=2, attack=0.04, release=0.04)
+        c.chord(g(b), 'tbn_sus', [x - 12 for x in tones[:2]], dd, 0.48 + 0.07 * (b - first), players=2,
+                attack=0.04, release=0.04)
+        if ch == 'Gm':
+            c.note(g(b), 'vln_sus', 'Bb5', dd, 0.4, attack=0.05, release=0.04)     # the minor third, held high
+    c.chord(g(-1), 'tpt_sus', ms('F#4 A4 D5'), end - g(-1), 0.6, attack=(end - g(-1)) * .8, release=0.02)
+    c.chord(g(-1), 'vln_trem', ms('D5 F#5 A5'), end - g(-1), 0.6, attack=(end - g(-1)) * .9, release=0.02)
+    c.note(g(-1), 'timp_roll', 'D2', end - g(-1), 0.85, attack=(end - g(-1)) * .9, release=0.02)
+    c.roll(g(-1), end, 'snare', 0.35, 0.95)
+    c.swell(end, end - g(-2), gain=0, after=0.03)
+    c.riser(end, end - g(-2), midi='D5', gain=-1)
+    # collapse: the impact on G
+    ult_stop(c, g(0))
+    ult_impact(c, g(0), 'G1')
+    ult_part_a_end(c, g(0))
+    # the release (part B): G minor with B-flat on top, under the line; then E-flat, C minor, D; the tag
+    tr = (U['impact'] + RELEASE_FRAMES) / FPS
+    c.part = 'release'
+    seq = [(tr, 2, 'Gm', ms('G3 Bb3 D4'), ms('D5 G5 Bb5')), (g(2), 1, 'Eb', ms('G3 Bb3 Eb4'), ms('Eb5 G5 Bb5')),
+           (g(3), 1, 'Cm', ms('G3 C4 Eb4'), ms('Eb5 G5 C6')), (g(4), 1, 'D', ms('F#3 A3 D4'), ms('D5 F#5 A5'))]
+    for t, beats, ch, mid, top in seq:
+        d = (g(4 + 1) - 0.04 - t) if ch == 'D' else (g(2) - tr if ch == 'Gm' else beats * B) * 0.98
+        lo = {'Gm': 'G1', 'Eb': 'Eb2', 'Cm': 'C2', 'D': 'D2'}[ch]
+        att = 0.16 if t == tr else 0.06
+        c.chord(t, 'hn_sus', mid, d, 0.56, players=2, attack=att, release=0.3)
+        c.chord(t, 'vln_sus', top, d, 0.46, attack=att, release=0.3)
+        c.note(t, 'cb_sus', lo, d, 0.5, attack=att, release=0.4)
+        c.note(t, 'vc_sus', m(lo) + 12, d, 0.48, attack=att, release=0.4)
+        c.note(t, 'tbn_sus', m(lo) + 12, d, 0.44, players=2, attack=att, release=0.3)
+    c.note(tr, 'tpt_sus', 'Bb4', g(2) - tr, 0.5, attack=0.2, release=0.3)
+    c.perc(tr, 'gong', 0.42, dur=6.0)
+    # the tag, after the line: the wink C# - D, then B-flat - G over G minor: light and dry
+    for b, n, d, v in ((tag_b, 'C#6', .25, 0.62), (tag_b + .25, 'D6', .25, 0.6), (tag_b + .5, 'Bb5', .5, 0.7),
+                       (tag_b + 1, 'G5', .5, 0.8)):
         c.note(g(b), 'vln_pizz', n, d * B, v); c.note(g(b), 'piano', n, 0.4, v * 0.7)
-        if b == tag_b + 1:
-            c.note(g(b), 'glock', 'G6', 1.2, 0.7); c.perc(g(b), 'woodblock', 0.5, dur=0.4)
-    c.mark(g(tag_b), 'tag (the lecture wink)')
-    c.auto('ALL', [[0, 0], [g(0) + 2.2, 0], [g(tag_b) - 0.1, -10], [g(tag_b) - 0.05, 0], [c.length - 0.02, -40]])
-    c.auto('hn_sus', [[0, 0], [g(0) + 0.6, 0], [g(tag_b), -14]])
-    c.auto('tpt_sus', [[0, 0], [g(0) + 0.6, 0], [g(tag_b), -14]])
-    return c, ult_extra(U, bt, c, g, resume_beat=tag_b + 2)
+    c.chord(g(tag_b + 1), 'piano', ms('G3 Bb3 D4 G4'), 1.2, 0.56)
+    c.chord(g(tag_b + 1), 'vc_pizz', ms('G2 D3'), 0.6, 0.6)
+    c.note(g(tag_b + 1), 'glock', 'G6', 1.2, 0.66); c.perc(g(tag_b + 1), 'woodblock', 0.5, dur=0.4)
+    # and under it, very soft, the last word: G minor held (its own group, out of the fades above)
+    for inst, notes, v in (('cb_sus', ['G1'], 0.4), ('vc_sus', ['G2', 'D3'], 0.36), ('hn_sus', ['Bb3', 'D4'], 0.34),
+                           ('vln_sus', ['G4', 'Bb4'], 0.3)):
+        c.chord(g(tag_b + 1), inst, ms(' '.join(notes)), 1.9, v, attack=0.08, release=0.9, bus='tag_pad')
+    c.mark(g(tag_b), 'tag (the lecture wink, in G minor)')
+    c.auto('ALL', [[0, 0], [g(tag_b) - 0.1 - tr, 0], [g(tag_b) - 0.05 - tr, 0], [c.length - tr - 0.02, -40]])
+    c.auto('hn_sus', [[0, 0], [g(4) - tr, 0], [g(tag_b) - tr, -12]])
+    c.auto('vln_sus', [[0, 0], [g(4) - tr, 0], [g(tag_b) - tr, -12]])
+    c.auto('tbn_sus', [[0, 0], [g(4) - tr, 0], [g(tag_b) - tr, -12]])
+    c.part = None
+    return c, ult_extra(U, bt, c, g, tag_b + 2, tr)
 
 
 def compose_theory(T):
@@ -888,26 +1130,28 @@ def compose_theory(T):
         c.mark(ln['frame'] / FPS, 'line: ' + ln['text'])
     c.mark(g(0), 'impact')
     first = -int(U['impact'] // bt)                                       # -5 (frame 14)
-    conv = stages.get('convergence', U['impact'] - 6) / FPS
+    conv = min(stages.get('convergence', U['impact'] - 6) / FPS, g(0) - STOP_S)
     # suspension: D Lydian shimmer, arpeggios in glockenspiel and piano over open fifths
     arp = ms('D5 A5 E6 G#6 A6 E6 G#5 A5')
     for b in range(first, -2):
         for k in range(4):
             n = arp[(4 * (b - first) + k) % len(arp)]
-            c.note(g(b) + k * B / 4, 'glock' if k % 2 == 0 else 'piano', n, 0.8, 0.45 + 0.04 * (b - first))
+            c.note(g(b) + k * B / 4, 'glock' if k % 2 == 0 else 'piano', n, 0.8, 0.4 + 0.04 * (b - first))
     c.chord(0.0, 'vln_trem', ms('A5 E6'), g(-2), 0.3, attack=0.6, release=0.5)
     c.chord(0.0, 'hn_sus', ms('D3 A3'), g(-3), 0.34, attack=0.6, release=0.4)
-    c.note(0.0, 'cb_sus', 'D2', g(0) - 0.12, 0.38, attack=0.8, release=0.05)
-    # the framework: a pulse enters
+    c.note(0.0, 'cb_sus', 'D2', conv, 0.38, attack=0.8, release=0.03)
+    # the framework: a pulse enters, the hybrid bass with it
     for b in range(first + 1, 0):
         per = 2 if b < -2 else 4
         for i in range(per):
             if g(b) + i * B / per >= conv - 0.01:
                 break
-            c.note(g(b) + i * B / per, 'cb_spic', 'D2', B / per * .9, 0.6 + 0.06 * (b - first))
-            c.note(g(b) + i * B / per, 'vc_spic', 'D3', B / per * .9, 0.56 + 0.06 * (b - first))
-        c.perc(g(b), 'taiko', 0.56 + 0.07 * (b - first))
-        c.note(g(b), 'timp', 'D2', 2.0, 0.55 + 0.06 * (b - first))
+            c.note(g(b) + i * B / per, 'cb_spic', 'D2', B / per * .85, 0.6 + 0.06 * (b - first))
+            c.note(g(b) + i * B / per, 'vc_spic', 'D3', B / per * .85, 0.56 + 0.06 * (b - first))
+            c.note(g(b) + i * B / per, 'synth_bass', 'D2', B / per * .7, 0.55 + 0.07 * (b - first), jitter=0)
+        if g(b) < conv - 0.01:
+            c.perc(g(b), 'taiko', 0.56 + 0.07 * (b - first))
+            c.note(g(b), 'timp', 'D2', 2.0, 0.55 + 0.06 * (b - first))
     # the cosmic form of the motif in the horns: D A | G# F# E F# | G# A (the wink is the scale's own #4)
     t = g(-3)
     for b, n, d in ((0, 'D4', .5), (.5, 'A4', .5), (1, 'G#4', .25), (1.25, 'F#4', .25), (1.5, 'E4', .25),
@@ -926,7 +1170,7 @@ def compose_theory(T):
         c.note(tt, 'vla_spic', lyd[min(k, len(lyd) - 1)] - 12, B * .22, 0.48 + 0.02 * k)
         tt += B / 4
         k += 1
-    # the lift, and a breath at convergence: everything stops, then the release
+    # the lift, and a breath at convergence: everything stops, then the impact
     c.note(g(-1.5), 'hn_sus', 'A3', conv - g(-1.5) - 0.01, 0.82, players=3, attack=0.03, release=0.02)
     c.note(g(-1.5), 'vc_sus', 'A4', conv - g(-1.5) - 0.01, 0.66, attack=0.03, release=0.02)
     c.chord(g(-2), 'tbn_sus', ms('A2 C#3 E3'), conv - g(-2) - 0.01, 0.7, players=2, attack=conv - g(-2) - 0.1,
@@ -935,16 +1179,28 @@ def compose_theory(T):
     c.roll(g(-1), conv - 0.01, 'snare', 0.3, 0.9)
     c.riser(conv, conv - g(-2.5), midi='A4', gain=0)
     c.swell(conv, conv - g(-2.5), gain=0, after=0.02)
-    # the release: D major with G# on top (Lydian), the whole band; held through "Proof complete."
-    tutti_hit(c, g(0), 'D', 1.0, 'button', hold=3.0, top='A5', gong=0.8)
-    c.note(g(0), 'tpt_sus', 'G#5', 3 * B, 0.66, players=1, attack=0.02, release=1.0)
-    c.chord(g(0), 'vln_trem', ms('G#5 A5 D6'), 4 * B, 0.66, attack=0.02, release=1.2)
-    c.chord(g(0), 'glock', ms('D7 G#6'), 2.0, 0.7)
-    c.note(g(0), 'cb_sus', 'D2', 4 * B, 0.55, attack=0.02, release=1.2)
+    ult_stop(c, g(0), pre=g(0) - conv)
+    ult_impact(c, g(0), 'D2')
+    ult_part_a_end(c, g(0))
+    # the release (part B): D major with G# on top (Lydian), the whole band; held through "Proof complete."
+    tr = (U['impact'] + RELEASE_FRAMES) / FPS
+    c.part = 'release'
+    hold = 3.0 * B
+    c.perc(tr, 'gong', 0.5, dur=7.0)
+    c.chord(tr, 'tbn_sus', ms('A2 D3 F#3'), hold, 0.72, players=2, attack=0.16, release=0.6)
+    c.note(tr, 'tuba_sus', 'D2', hold, 0.66, attack=0.16, release=0.7)
+    c.chord(tr, 'hn_sus', ms('D3 A3 D4 F#4'), hold, 0.74, players=2, attack=0.16, release=0.8)
+    c.note(tr, 'tpt_sus', 'G#5', hold, 0.62, attack=0.2, release=1.0)
+    c.chord(tr, 'tpt_sus', ms('A4 D5'), hold, 0.56, attack=0.2, release=0.8)
+    c.chord(tr, 'vln_trem', ms('G#5 A5 D6'), 4 * B, 0.64, attack=0.16, release=1.2)
+    c.chord(tr + 0.02, 'glock', ms('D7 G#6'), 2.0, 0.6)
+    c.note(tr, 'vc_sus', 'D3', hold, 0.62, attack=0.14, release=0.8)
+    c.note(tr, 'cb_sus', 'D2', 4 * B, 0.55, attack=0.14, release=1.2)
     for k2, n in enumerate(ms('A6 G#6 E6 D6 A5')):                           # the proof: a falling sparkle
         c.note(g(1) + k2 * B / 4, 'glock', n, 1.0, 0.5 - 0.04 * k2)
-    c.auto('ALL', [[0, 0], [g(0) + 2.4, 0], [c.length - 0.02, -40]])
-    return c, ult_extra(U, bt, c, g, resume_beat=max(2, math.ceil((U['end'] + 30 - U['impact']) / bt)))
+    c.auto('ALL', [[0, 0], [g(0) + 2.4 - tr, 0], [c.length - tr - 0.02, -40]])
+    c.part = None
+    return c, ult_extra(U, bt, c, g, max(2, math.ceil((U['end'] + 30 - U['impact']) / bt)), tr)
 
 
 # ---------------------------------------------------------------------------------------------- the result
@@ -1019,6 +1275,9 @@ def compose_defeat(T):
         c.chord(hd(b), 'vc_sus', ms(upper), d * D, v * 0.9, attack=0.3, release=0.8)
     c.chord(hd(1), 'vln_sus', ms('E4 A4'), 3 * D, 0.2, attack=0.6, release=0.8)
     c.chord(hd(4), 'vln_sus', ms('A4 C5'), 2.4 * D, 0.18, attack=0.6, release=1.0)    # E over A minor: a question
+    # a little air over it: a high, very soft tremolo E and a cymbal breathed in and out (muted, not muffled)
+    c.note(hd(1), 'vln_trem', 'E6', 5 * D, 0.16, attack=1.2, release=1.2)
+    c.swell(hd(4), 1.6, gain=-12, after=1.4, vel=0.35)
     # the end: a very quiet low D minor and a soft timpani stroke
     te = hd(6.4)
     c.chord(te, 'vc_sus', ms('D2 A2 F3'), 1.6, 0.3, attack=0.35, release=1.2)

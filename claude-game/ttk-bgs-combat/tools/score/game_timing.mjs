@@ -12,10 +12,21 @@ import {pathToFileURL} from 'node:url';
 
 const rig=path.resolve(process.argv[2]??process.env.TTK_RIG??'/home/user/project-TTK/abuja-blockout/character-lab/arsenal-rig');
 const load=rel=>import(pathToFileURL(path.join(rig,rel)).href);
-const [intro,cues,cinema,data,victory]=await Promise.all([
+const [intro,cues,cinema,data,victory,impact]=await Promise.all([
   load('storm/intro.mjs'),load('storm/intro-cues.mjs'),load('arsenal-curriculum-cinema.mjs'),
-  load('arsenal-curriculum-data.mjs'),load('arsenal-curriculum-victory.mjs')
+  load('arsenal-curriculum-data.mjs'),load('arsenal-curriculum-victory.mjs'),load('storm/impact.mjs')
 ]);
+
+// The hit stop an ultimate's impact puts on the picture (storm/impact.mjs stopPace): the real time, in seconds, the
+// scene takes to advance k frames past the impact (k = 0..16), ticking at 60 Hz with the clock's pace.
+function hitStop(weight){
+  const out=[0];let frames=0,tick=0;
+  while(out.length<=16&&tick<600){
+    frames+=impact.stopPace(weight,tick*1000/60);tick++;
+    while(out.length<=16&&frames>=out.length-1e-9)out.push(tick/60);
+  }
+  return out.map(v=>Math.round(v*1e4)/1e4);
+}
 
 const ultimates={};
 for(const id of ['tome-of-oblivion','the-final-examination','the-theory-of-everything']){
@@ -39,5 +50,6 @@ console.log(JSON.stringify({
   intro:{beat:intro.introBeat,frames:intro.introFrames,rematchStart:intro.rematchStart,
     phases:intro.introPhases,cues:cues.introCues,curtains:intro.introCurtains.map(c=>c.frame)},
   ultimates,
+  hitStop:{ultimate:hitStop('ultimate'),heavy:hitStop('heavy')},
   victory:victory.victoryTiming
 },null,1));

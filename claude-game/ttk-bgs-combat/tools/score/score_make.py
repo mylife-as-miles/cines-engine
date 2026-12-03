@@ -33,6 +33,7 @@ RIG = os.environ.get('TTK_RIG', '/home/user/project-TTK/abuja-blockout/character
 SR = D.SR
 ORDER = ['intro', 'fight', 'loop', 'tome-of-oblivion', 'the-final-examination', 'the-theory-of-everything',
          'victory', 'defeat']
+ULTS = ORDER[3:6]
 TARGET = {'loop': -20.0}
 CEIL = -1.5
 MP3_DELAY = 1105                       # libmp3lame's encoder delay (576) + the decoder's (529), in samples
@@ -58,12 +59,16 @@ def shelf(x, f0, gain_db, kind):
 
 
 def tuning_cents(x):
+    """the cue's tuning against A = 440 Hz, as the sound review measures it (librosa.estimate_tuning at 22.05 kHz)"""
     try:
         import librosa
-        y = D.mono(x)
-        return round(float(librosa.estimate_tuning(y=y, sr=SR, n_fft=8192)) * 100, 1)
+        y = librosa.resample(D.mono(x).astype(np.float64), orig_sr=SR, target_sr=22050)
+        return round(float(librosa.estimate_tuning(y=y, sr=22050)) * 100, 1)
     except Exception as e:                                               # noqa: BLE001
         return 'n/a (%s)' % e
+
+
+TUNE_TOL = 2.0                         # a cue measuring further off than this is rendered again, moved by the error
 
 
 def beat_loudness(x, beat_s, origin=0.0):
@@ -86,16 +91,98 @@ def beat_loudness(x, beat_s, origin=0.0):
     return out
 
 
-def make(name, E, bank, review, raw):
+def master_gain(x, lufs, ceil=CEIL, tries=4):
+    """D.master without the glue, returning the gain it applied too (so a cue's parts can take the same gain)"""
+    y = D.as2d(x).astype(np.float32)
+    G = 1.0
+    for _ in range(tries):
+        g = D.lin(lufs - D.loudness(y))
+        y = D.limit(y * g, ceil)
+        G *= g
+        if abs(D.loudness(y) - lufs) < 0.15 and D.true_peak(y) <= D.lin(ceil + 0.05):
+            break
+    return y, G
+
+
+def split_release(E):
+    """an ultimate's two files: part A (frame 0 to the impact and its ring) and part B (the release, from its own
+    frame, on its own clock: events shifted, its automation already written on that clock)"""
+    tr = float(E['releaseSeconds'])
+
+    def sh(e):
+        e = dict(e, t=round(e['t'] - tr, 5))
+        if 'peak_at' in e:
+            e['peak_at'] = round(e['peak_at'] - tr, 5)
+        return e
+    A = dict(E, events=[e for e in E['events'] if not e.get('part')], beds=[e for e in E['beds'] if not e.get('part')],
+             automation=[a for a in E['automation'] if not a.get('part')], length_s=float(E['partSeconds']))
+    B = dict(E, events=[sh(e) for e in E['events'] if e.get('part') == 'release'],
+             beds=[sh(e) for e in E['beds'] if e.get('part') == 'release'],
+             automation=[a for a in E['automation'] if a.get('part') == 'release'], length_s=float(E['length_s']) - tr)
+    return A, B, tr
+
+
+def render_cue(E, bank, T=None):
+    """the raw mix of a cue; an ultimate in two parts also returns (part A, part B, the stall the mix assumed):
+    its review mix plays them as the game does with the hit stop on, part B starting when the picture reaches the
+    release frame, which the stop holds back by `stall` seconds"""
+    if E.get('releaseSeconds') is None:
+        return R.render(E, bank, quiet=True)[0], None
+    A, Bp, tr = split_release(E)
+    xa, _ = R.render(A, bank, quiet=True)
+    xb, _ = R.render(Bp, bank, quiet=True)
+    k = int(E['releaseFrame'] - E['impactFrame'])
+    stall = float(T['hitStop']['ultimate'][k]) - k / 60.0 if T and T.get('hitStop') else 0.0
+    at = int(round((tr + stall) * SR))
+    x = np.zeros((max(len(xa), at + len(xb)), 2), np.float32)
+    x[:len(xa)] += xa
+    x[at:at + len(xb)] += xb
+    return x, (xa, xb, stall)
+
+
+def make(name, E, bank, review, raw, T=None):
     t0 = time.time()
-    x, _ = R.render(E, bank, quiet=True)
-    sf.write(os.path.join(raw, name + '.wav'), x, SR, subtype='FLOAT')
     info = {}
+    x, P = render_cue(E, bank, T)
+    # tuning, measured as the review does. Off by more than TUNE_TOL, the pitched notes are moved by half the error and
+    # by all of it, and the take that measures closest to A = 440 is kept (the measure is a histogram over the whole
+    # mix, untuned drums included, so it does not move one for one with the notes)
+    t1 = tuning_cents(x)
+    tc0 = float(E.get('tune_cents', 0.0))
+    best = (abs(t1) if isinstance(t1, float) else 0.0, 0.0, x, P, t1)
+    if isinstance(t1, float) and abs(t1) > TUNE_TOL:
+        for k in (0.5, 1.0):
+            x2, P2 = render_cue(dict(E, tune_cents=tc0 - k * t1), bank, T)
+            t2 = tuning_cents(x2)
+            if isinstance(t2, float) and abs(t2) < best[0] - 0.5:
+                best = (abs(t2), -k * t1, x2, P2, t2)
+    _, dt, x, P, tm = best
+    info.update(tuning_first_cents=t1, tune_correction_cents=round(tc0 + dt, 1), tuning_raw_cents=tm)
+    if P is not None:
+        xa, xb, stall = P
+        sf.write(os.path.join(raw, name + '.wav'), x, SR, subtype='FLOAT')
+        y, G = master_gain(x, TARGET.get(name, -16.0))
+        ya, yb = D.limit(xa * G, CEIL), D.limit(xb * G, CEIL)
+        info.update(parts={'a': ya, 'b': yb}, release={'seconds': round(len(yb) / SR, 4), 'samples': len(yb),
+                                                       'review_stall_s': round(stall, 4),
+                                                       'true_peak_db': round(D.db(D.true_peak(yb)), 2)})
+        info.update(seconds_a=round(len(ya) / SR, 4))
+        sf.write(os.path.join(review, name + '.wav'), y, SR, subtype='PCM_16')
+        info.update(seconds=round(len(y) / SR, 4), samples=len(y), lufs=round(D.loudness(y), 2),
+                    true_peak_db=round(D.db(D.true_peak(y)), 2), tuning_cents=tuning_cents(y),
+                    render_s=round(time.time() - t0, 1))
+        return y, info
+    sf.write(os.path.join(raw, name + '.wav'), x, SR, subtype='FLOAT')
     if name == 'loop':
         L = int(round(E['loopSeconds'] * SR))
+        pre = int(round(float(E.get('preroll_s', 0.0)) * SR))
+        head = x[:pre].copy()
+        x = x[pre:]
         y = x[:L].copy()
         k = min(len(x) - L, L)
         y[:k] += x[L:L + k]
+        if pre:
+            y[L - pre:] += head                      # notes that speak early, before bar 1: the end of the loop
         z = np.concatenate([y, y, y])
         # under the fight: less low end (the impacts own it), a little air on top, a dip where the voice speaks
         z = shelf(z, 110.0, -2.5, 'low')
@@ -105,6 +192,8 @@ def make(name, E, bank, review, raw):
         y = z[L:2 * L].copy()
         info.update(samples=L, seam_db=round(D.db(np.max(np.abs(y[-1] - y[0])) + 1e-9), 1))
     else:
+        if name == 'defeat':
+            x = shelf(x, 5000.0, 4.0, 'high')          # a little air over the deflation: muted, not muffled
         y = D.master(x, TARGET.get(name, -16.0), CEIL)
     info.update(seconds=round(len(y) / SR, 4), samples=len(y), lufs=round(D.loudness(y), 2),
                 true_peak_db=round(D.db(D.true_peak(y)), 2), tuning_cents=tuning_cents(y),
@@ -142,9 +231,16 @@ def manifest(T, infos, extras, loopenc, path):
     for k in ('tome-of-oblivion', 'the-final-examination', 'the-theory-of-everything'):
         U = T['ultimates'][k]
         ex = extras.get(k, {})
-        ult[k] = {'file': k + '.flac', 'seconds': infos[k]['seconds'], 'impactFrame': U['impact'], 'endFrame': U['end'],
+        ult[k] = {'file': k + '.flac', 'seconds': infos[k].get('seconds_a', infos[k]['seconds']),
+                  'impactFrame': U['impact'], 'endFrame': U['end'],
                   'captureFrame': U['capture'], 'resumeSeconds': ex.get('resumeSeconds'),
                   'signature': '%d/%d/%d' % (U['end'], U['impact'], U['capture'])}
+        if ex.get('releaseFrame') is not None and infos[k].get('release'):
+            # the release: its own file, started when the scene reaches its frame (after the hit stop); the theme's
+            # return is counted from it
+            ult[k]['release'] = {'file': k + '-release.flac', 'frame': ex['releaseFrame'],
+                                 'seconds': infos[k]['release']['seconds'],
+                                 'resumeSeconds': round(ex['resumeSeconds'] - ex['releaseSeconds'], 4)}
     M = {
         'base': 'sound/score/', 'sampleRate': SR, 'beatFrames': I['beat'],
         'intro': {'file': 'intro.flac', 'seconds': infos['intro']['seconds'], 'frames': I['frames'],
@@ -179,7 +275,7 @@ def main():
     only = set(filter(None, a.only.split(',')))
     levels_path = os.path.join(ROOT, 'audio', 'score', 'levels.json')
     levels = json.load(open(levels_path)) if os.path.exists(levels_path) else {}
-    outs, extras = {}, {}
+    outs, extras, halves = {}, {}, {}
     for name in ORDER:
         E = json.load(open(os.path.join(a.events, name + '.json')))
         extras[name] = {k: v for k, v in E.items() if k not in ('events', 'beds', 'automation', 'reverb', 'marks')}
@@ -188,9 +284,11 @@ def main():
             if os.path.exists(p):
                 outs[name] = D.read(p)
             continue
-        y, info = make(name, E, bank, review, raw)
+        y, info = make(name, E, bank, review, raw, T)
         info['beats'] = beat_loudness(y, T['intro']['beat'] / 60.0)
         info['marks'] = E.get('marks', [])
+        if 'parts' in info:
+            halves[name] = info.pop('parts')
         levels[name] = info
         outs[name] = y
         print('%-26s %6.2f s  %6.2f LUFS  %6.2f dBTP  tuning %s c  (%.0f s)' % (
@@ -205,12 +303,16 @@ def main():
     if parts:
         sf.write(os.path.join(review, 'score_reel.wav'), np.concatenate(parts[:-1]), SR, subtype='PCM_16')
     json.dump(levels, open(levels_path, 'w'), indent=1)
-    if a.no_install or any(n not in outs for n in ORDER):
+    if a.no_install or any(n not in outs for n in ORDER) or any(n not in halves for n in ULTS):
         print('not installed (%s)' % ('--no-install' if a.no_install else 'not every cue rendered'))
         return
     dst = os.path.join(RIG, 'sound', 'score'); os.makedirs(dst, exist_ok=True)
     for name in ORDER:
         if name == 'loop':
+            continue
+        if name in halves:
+            sf.write(os.path.join(dst, name + '.flac'), halves[name]['a'], SR, subtype='PCM_16', format='FLAC')
+            sf.write(os.path.join(dst, name + '-release.flac'), halves[name]['b'], SR, subtype='PCM_16', format='FLAC')
             continue
         sf.write(os.path.join(dst, name + '.flac'), outs[name], SR, subtype='PCM_16', format='FLAC')
     loopenc = encode_loop(outs['loop'], os.path.join(review, 'loop.wav'), dst)

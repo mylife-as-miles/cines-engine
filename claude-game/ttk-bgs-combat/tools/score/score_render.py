@@ -86,8 +86,28 @@ def stretch_cents(sp, midi):
     return float(np.polyval(c, midi)) if c else 0.0
 
 
-def render_note(bank, ev, rng):
-    """one event -> (stereo audio, start time s, send, dry)"""
+LEAD_CAP = {'short': 0.05, 'sustain': 0.08}           # the most a note is moved earlier to speak on its time (s)
+
+
+def lead_s(y, sustain):
+    """how long a rendered note takes to speak: from its first sample to the first millisecond within 20 dB of its
+    early peak (the attack a listener, and a sync detector, hears). Short notes look for that peak in their first
+    200 ms, sustained ones in 400 ms; capped (LEAD_CAP), so a slow bloom is not dragged a beat early."""
+    a = np.abs(D.as2d(y)).max(axis=1)
+    w = SR // 1000
+    n = min(len(a) // w, 400 if sustain else 200)
+    if n < 2:
+        return 0.0
+    e = a[:n * w].reshape(n, w).max(axis=1)
+    ip = int(np.argmax(e))
+    j = int(np.argmax(e[:ip + 1] >= 0.1 * e[ip]))
+    return min(j / 1000.0, LEAD_CAP['sustain' if sustain else 'short'])
+
+
+def render_note(bank, ev, rng, tune_cents=0.0):
+    """one event -> (stereo audio, start time s, send, dry). A sampled note starts early by the time its recording
+    takes to speak (lead_s), so its attack lands on `t`; `lead`: false keeps the raw start, and so does an `attack`
+    fade of 0.1 s or more (a deliberate swell). tune_cents moves every pitched note (the cue's tuning correction)."""
     inst = ev['inst']
     sp = bank.spec(inst)
     d = sp.get('defaults', {})
@@ -103,7 +123,7 @@ def render_note(bank, ev, rng):
         midi = float(ev.get('midi', 60)) if pitched else 60.0
         s = bank.sample(inst, midi, vel, rng, ev.get('rr'))
         if pitched:
-            target = midi + stretch_cents(sp, midi) / 100.0 + float(ev.get('tune', 0.0))
+            target = midi + stretch_cents(sp, midi) / 100.0 + float(ev.get('tune', 0.0)) + tune_cents / 100.0
         else:
             target = s.root + float(ev.get('tune', 0.0))
         if sp.get('sustain'):
@@ -113,6 +133,8 @@ def render_note(bank, ev, rng):
             y = D.render_sample_note(s, target, dur, attack, release, rng)
         if d.get('lp_vel') or ev.get('lp_vel'):
             y = D.onepole_lp(y, 1500.0 * 2 ** (4.0 * vel))
+        if ev.get('lead', True) and attack < 0.1:
+            start = t - lead_s(y, bool(sp.get('sustain')))
     elif kind == 'swell':
         takes = sp['takes']
         rise = float(ev.get('rise', 2.0))
@@ -126,13 +148,24 @@ def render_note(bank, ev, rng):
         start = float(ev['peak_at']) - (meta['peak_s'] - skip)
         gain = D.lin(float(ev.get('gain_db', 0.0))) * (vel ** 1.5 if 'vel' in ev else 1.0)
     elif inst == 'sub_hit':
-        y = D.sub_hit(float(ev.get('midi', 26)), max(0.4, dur), drop=float(ev.get('drop', 12.0)),
+        y = D.sub_hit(float(ev.get('midi', 26)) + tune_cents / 100.0, max(0.4, dur), drop=float(ev.get('drop', 12.0)),
                       seed=int(rng.integers(1 << 30)))[:, None]
+    elif inst == 'synth_bass':
+        y = D.synth_bass(float(ev.get('midi', 38)) + tune_cents / 100.0, dur, vel, seed=int(rng.integers(1 << 30)),
+                         bright=float(ev.get('bright', 1.0)))[:, None]
+    elif inst == 'hybrid_hit':
+        y = D.hybrid_hit(float(ev.get('midi', 38)) + tune_cents / 100.0, max(0.3, dur), seed=int(rng.integers(1 << 30)),
+                         crack=float(ev.get('crack', 1.0)))[:, None]
+    elif inst == 'kick':
+        y = D.kick(float(ev.get('midi', 33)) + tune_cents / 100.0, max(0.15, dur), seed=int(rng.integers(1 << 30)),
+                   click=float(ev.get('click', 1.0)))[:, None]
+    elif inst == 'hat':
+        y = D.hat(max(0.02, dur), seed=int(rng.integers(1 << 30)), tone=float(ev.get('tone', 1.0)))[:, None]
     elif inst == 'riser':
-        y = D.riser(dur, float(ev.get('midi', 62)), seed=int(rng.integers(1 << 30)),
+        y = D.riser(dur, float(ev.get('midi', 62)) + tune_cents / 100.0, seed=int(rng.integers(1 << 30)),
                     noise=float(ev.get('noise', 0.6)), tone=float(ev.get('tone', 0.5)))
     elif inst == 'sub':
-        y = D.sub_drone(float(ev.get('midi', 26)), dur + release, seed=int(rng.integers(1 << 30)))[:, None]
+        y = D.sub_drone(float(ev.get('midi', 26)) + tune_cents / 100.0, dur + release, seed=int(rng.integers(1 << 30)))[:, None]
         y = D.fades(y, attack, release)
     else:
         raise SystemExit('score_render: do not know how to play %s' % inst)
@@ -174,12 +207,14 @@ def add(buf, y, start):
 
 def render(E, bank, stems_wanted=False, quiet=False):
     t_start = time.time()
-    N = int(round(float(E['length_s']) * SR))
+    pre = float(E.get('preroll_s', 0.0))                 # room before t = 0 for notes that start early (the loop)
+    tc = float(E.get('tune_cents', 0.0))
+    N = int(round((float(E['length_s']) + pre) * SR))
     seed = int(E.get('seed', 12))
     cfg = E.get('reverb', {}) or {}
     autos = {}
     for au in E.get('automation', []):
-        autos.setdefault(au['inst'], []).extend(au['points'])
+        autos.setdefault(au['inst'], []).extend([[a + pre, b] for a, b in au['points']])
     items = {}
     for i, ev in enumerate(E.get('events', []) + E.get('beds', [])):
         items.setdefault(ev.get('bus', ev['inst']), []).append((i, ev))
@@ -193,7 +228,8 @@ def render(E, bank, stems_wanted=False, quiet=False):
         any_send = False
         for i, ev in items[group]:
             rng = np.random.default_rng([seed, i])
-            y, start, s, dr = render_note(bank, ev, rng)
+            y, start, s, dr = render_note(bank, ev, rng, tc)
+            start += pre
             if dr:
                 add(dry, y * dr, start)
             if s:

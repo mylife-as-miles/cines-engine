@@ -550,5 +550,293 @@
    813
   ],
   "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "pp_riffle",
+  "prompt": "a thick stack of paper pages riffled fast under a thumb, dry, close",
+  "dur": 1.0,
+  "seed": 901,
+  "replaces": [],
+  "why": "Round 2 review: page-flurry and the cyclone sounds did not read as paper. Prompt written about paper specifically, as the review suggested."
+ },
+ {
+  "id": "pp_riffle",
+  "prompt": "a thick stack of paper pages riffled fast under a thumb, dry, close",
+  "dur": 1.0,
+  "seed": 902,
+  "replaces": [],
+  "why": "Round 2 review: page-flurry and the cyclone sounds did not read as paper. Prompt written about paper specifically, as the review suggested."
+ },
+ {
+  "id": "pp_riffle",
+  "prompt": "a thick stack of paper pages riffled fast under a thumb, dry, close",
+  "dur": 1.0,
+  "seed": 903,
+  "replaces": [],
+  "why": "Round 2 review: page-flurry and the cyclone sounds did not read as paper. Prompt written about paper specifically, as the review suggested."
+ },
+ {
+  "id": "pp_riffle",
+  "prompt": "a thick stack of paper pages riffled fast under a thumb, dry, close",
+  "dur": 1.0,
+  "seed": 904,
+  "replaces": [],
+  "why": "Round 2 review: page-flurry and the cyclone sounds did not read as paper. Prompt written about paper specifically, as the review suggested."
+ },
+ {
+  "id": "pp_snap",
+  "prompt": "a single sheet of stiff paper snapped taut",
+  "dur": 1.0,
+  "seed": 911,
+  "replaces": [],
+  "why": "Round 2 review: a page snap for cyclone-slice and the cyclone turn."
+ },
+ {
+  "id": "pp_snap",
+  "prompt": "a single sheet of stiff paper snapped taut",
+  "dur": 1.0,
+  "seed": 912,
+  "replaces": [],
+  "why": "Round 2 review: a page snap for cyclone-slice and the cyclone turn."
+ },
+ {
+  "id": "pp_snap",
+  "prompt": "a single sheet of stiff paper snapped taut",
+  "dur": 1.0,
+  "seed": 913,
+  "replaces": [],
+  "why": "Round 2 review: a page snap for cyclone-slice and the cyclone turn."
+ },
+ {
+  "id": "pp_snap",
+  "prompt": "a single sheet of stiff paper snapped taut",
+  "dur": 1.0,
+  "seed": 914,
+  "replaces": [],
+  "why": "Round 2 review: a page snap for cyclone-slice and the cyclone turn."
+ },
+ {
+  "id": "bk_slam",
+  "prompt": "a heavy leather-bound book slammed shut on a wooden desk",
+  "dur": 1.0,
+  "seed": 921,
+  "replaces": [],
+  "why": "Round 2 review: a heavy cover slap for book-open and the Tome cover."
+ },
+ {
+  "id": "bk_slam",
+  "prompt": "a heavy leather-bound book slammed shut on a wooden desk",
+  "dur": 1.0,
+  "seed": 922,
+  "replaces": [],
+  "why": "Round 2 review: a heavy cover slap for book-open and the Tome cover."
+ },
+ {
+  "id": "bk_slam",
+  "prompt": "a heavy leather-bound book slammed shut on a wooden desk",
+  "dur": 1.0,
+  "seed": 923,
+  "replaces": [],
+  "why": "Round 2 review: a heavy cover slap for book-open and the Tome cover."
+ },
+ {
+  "id": "bk_slam",
+  "prompt": "a heavy leather-bound book slammed shut on a wooden desk",
+  "dur": 1.0,
+  "seed": 924,
+  "replaces": [],
+  "why": "Round 2 review: a heavy cover slap for book-open and the Tome cover."
+ },
+ {
+  "id": "bk_open",
+  "prompt": "a heavy old leather-bound book thrown open on a wooden table, the thick cover thumping down and pages fanning",
+  "dur": 2.0,
+  "seed": 931,
+  "replaces": [],
+  "why": "Round 2 review: book-open did not read as a heavy book opening."
+ },
+ {
+  "id": "bk_open",
+  "prompt": "a heavy old leather-bound book thrown open on a wooden table, the thick cover thumping down and pages fanning",
+  "dur": 2.0,
+  "seed": 932,
+  "replaces": [],
+  "why": "Round 2 review: book-open did not read as a heavy book opening."
+ },
+ {
+  "id": "bk_open",
+  "prompt": "a heavy old leather-bound book thrown open on a wooden table, the thick cover thumping down and pages fanning",
+  "dur": 2.0,
+  "seed": 933,
+  "replaces": [],
+  "why": "Round 2 review: book-open did not read as a heavy book opening."
+ },
+ {
+  "id": "bk_open",
+  "prompt": "a heavy old leather-bound book thrown open on a wooden table, the thick cover thumping down and pages fanning",
+  "dur": 2.0,
+  "seed": 934,
+  "replaces": [],
+  "why": "Round 2 review: book-open did not read as a heavy book opening."
+ },
+ {
+  "id": "pp_flutter",
+  "prompt": "many loose paper pages fluttering and flapping fast, close, dry",
+  "dur": 1.0,
+  "seed": 941,
+  "replaces": [],
+  "why": "Round 2 review: 'pages fluttering' for page-flurry and cyclone-turn."
+ },
+ {
+  "id": "pp_flutter",
+  "prompt": "many loose paper pages fluttering and flapping fast, close, dry",
+  "dur": 1.0,
+  "seed": 942,
+  "replaces": [],
+  "why": "Round 2 review: 'pages fluttering' for page-flurry and cyclone-turn."
+ },
+ {
+  "id": "pp_flutter",
+  "prompt": "many loose paper pages fluttering and flapping fast, close, dry",
+  "dur": 1.0,
+  "seed": 943,
+  "replaces": [],
+  "why": "Round 2 review: 'pages fluttering' for page-flurry and cyclone-turn."
+ },
+ {
+  "id": "pp_flutter",
+  "prompt": "many loose paper pages fluttering and flapping fast, close, dry",
+  "dur": 1.0,
+  "seed": 944,
+  "replaces": [],
+  "why": "Round 2 review: 'pages fluttering' for page-flurry and cyclone-turn."
+ },
+ {
+  "id": "cr_crack",
+  "prompt": "a single sharp hard crack of a thick wooden plank snapping, dry, close",
+  "dur": 1.0,
+  "seed": 951,
+  "replaces": [],
+  "why": "Round 2 review: hit-heavy and ko read as a kick drum; a real 1-4 kHz crack to layer on top."
+ },
+ {
+  "id": "cr_crack",
+  "prompt": "a single sharp hard crack of a thick wooden plank snapping, dry, close",
+  "dur": 1.0,
+  "seed": 952,
+  "replaces": [],
+  "why": "Round 2 review: hit-heavy and ko read as a kick drum; a real 1-4 kHz crack to layer on top."
+ },
+ {
+  "id": "cr_crack",
+  "prompt": "a single sharp hard crack of a thick wooden plank snapping, dry, close",
+  "dur": 1.0,
+  "seed": 953,
+  "replaces": [],
+  "why": "Round 2 review: hit-heavy and ko read as a kick drum; a real 1-4 kHz crack to layer on top."
+ },
+ {
+  "id": "cr_crack",
+  "prompt": "a single sharp hard crack of a thick wooden plank snapping, dry, close",
+  "dur": 1.0,
+  "seed": 954,
+  "replaces": [],
+  "why": "Round 2 review: hit-heavy and ko read as a kick drum; a real 1-4 kHz crack to layer on top."
+ },
+ {
+  "id": "gd_hard",
+  "prompt": "a hard short block, a fist striking a thick wooden shield, dry and tight, fight sound effect",
+  "dur": 1.0,
+  "seed": 961,
+  "replaces": [],
+  "why": "Round 2 review: guard read as a snare; a hard, short block."
+ },
+ {
+  "id": "gd_hard",
+  "prompt": "a hard short block, a fist striking a thick wooden shield, dry and tight, fight sound effect",
+  "dur": 1.0,
+  "seed": 962,
+  "replaces": [],
+  "why": "Round 2 review: guard read as a snare; a hard, short block."
+ },
+ {
+  "id": "gd_hard",
+  "prompt": "a hard short block, a fist striking a thick wooden shield, dry and tight, fight sound effect",
+  "dur": 1.0,
+  "seed": 963,
+  "replaces": [],
+  "why": "Round 2 review: guard read as a snare; a hard, short block."
+ },
+ {
+  "id": "gd_hard",
+  "prompt": "a hard short block, a fist striking a thick wooden shield, dry and tight, fight sound effect",
+  "dur": 1.0,
+  "seed": 964,
+  "replaces": [],
+  "why": "Round 2 review: guard read as a snare; a hard, short block."
+ },
+ {
+  "id": "tm_cover",
+  "prompt": "a huge heavy hardcover book slammed down flat on a stone floor, one massive impact with a loud crack",
+  "dur": 1.0,
+  "seed": 971,
+  "replaces": [],
+  "why": "Round 2 review: the Tome of Oblivion cover (frame 173) needs a complete impact of its own."
+ },
+ {
+  "id": "tm_cover",
+  "prompt": "a huge heavy hardcover book slammed down flat on a stone floor, one massive impact with a loud crack",
+  "dur": 1.0,
+  "seed": 972,
+  "replaces": [],
+  "why": "Round 2 review: the Tome of Oblivion cover (frame 173) needs a complete impact of its own."
+ },
+ {
+  "id": "tm_cover",
+  "prompt": "a huge heavy hardcover book slammed down flat on a stone floor, one massive impact with a loud crack",
+  "dur": 1.0,
+  "seed": 973,
+  "replaces": [],
+  "why": "Round 2 review: the Tome of Oblivion cover (frame 173) needs a complete impact of its own."
+ },
+ {
+  "id": "tm_cover",
+  "prompt": "a huge heavy hardcover book slammed down flat on a stone floor, one massive impact with a loud crack",
+  "dur": 1.0,
+  "seed": 974,
+  "replaces": [],
+  "why": "Round 2 review: the Tome of Oblivion cover (frame 173) needs a complete impact of its own."
+ },
+ {
+  "id": "gb_shatter",
+  "prompt": "a wooden shield shattering into splinters under a heavy blow, sharp crack and debris",
+  "dur": 1.0,
+  "seed": 981,
+  "replaces": [],
+  "why": "Round 2 review: guard-break needs an on-frame crack and a shatter."
+ },
+ {
+  "id": "gb_shatter",
+  "prompt": "a wooden shield shattering into splinters under a heavy blow, sharp crack and debris",
+  "dur": 1.0,
+  "seed": 982,
+  "replaces": [],
+  "why": "Round 2 review: guard-break needs an on-frame crack and a shatter."
+ },
+ {
+  "id": "gb_shatter",
+  "prompt": "a wooden shield shattering into splinters under a heavy blow, sharp crack and debris",
+  "dur": 1.0,
+  "seed": 983,
+  "replaces": [],
+  "why": "Round 2 review: guard-break needs an on-frame crack and a shatter."
+ },
+ {
+  "id": "gb_shatter",
+  "prompt": "a wooden shield shattering into splinters under a heavy blow, sharp crack and debris",
+  "dur": 1.0,
+  "seed": 984,
+  "replaces": [],
+  "why": "Round 2 review: guard-break needs an on-frame crack and a shatter."
  }
 ]

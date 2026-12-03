@@ -7,16 +7,30 @@ variants. A variant is a list of layers summed in mono at 48 kHz:
 
   {"take": "tr_punch_snap/101", "gain": 0, "at": 0, "from": 0, "to": 0.3, "fade": 0.05, "hp": 80, "lp": 9000,
    "pitch": -2, "tilt": 0}
-  {"sub": [73.42, 36.71, 0.18], "gain": -6, "at": 0}  a low sine falling from D2 to D1 over 0.18 s: weight under a hit
+  {"sub": [110, 73.42, 0.3], "gain": -6, "at": 0}    a low sine, 0.3 s, that drops from 110 Hz and settles on D2 within a
+                                                      few ms (a fourth value sets the glide's time constant, default
+                                                      0.012 s): weight under a hit, on a note of the key, not a sweep
   {"noise": [0.12, 400, 6000], "gain": -18, "at": 0}  band-passed air, 0.12 s, decaying
+  {"riffle": [0.4, 70, 25, 3000, 8000], "gain": -6}  a paper riffle made from scratch: dense, seeded grains of noise
+                                                      (each a 1-3 ms click) at 70 a second slowing to 25, band-passed
+                                                      3-8 kHz, rising in 8 ms and falling over the second half
   {"rec": "otm/crash2", ...}                          a CC0 recording named in design.json 'recordings' (trimmed to its
                                                       first audible energy like a take; every other layer key applies)
+  {"earshot": "cloth/flag#3", ...}                    a take of an earshot catalogue design (MIT; its 'learned' designs
+                                                      are rebuilt from CC0 recordings, credited per design in earshot's
+                                                      data/resyn/CREDITS.md), rendered once with `earshot make --sound
+                                                      cloth/flag --seed 3 --mono` into $SFX_EARSHOT and trimmed the same
   {..., "tune": ["D", "F", "A"]}                      if the layer carries a heard pitch (its strongest spectral peak, as
                                                       cut and filtered, 40 Hz-8 kHz, stands TONAL_DB over the median of
                                                       the spectrum within a sixth of an octave of it), pitch it so that
                                                       partial lands on the nearest of those notes to where 'pitch'
                                                       (default 0) puts it; a layer with no clear pitch keeps 'pitch'
-                                                      unless it is marked "pitched": true (a boom's long low tone)
+                                                      unless it is marked "pitched": true (a boom's long low tone);
+                                                      "tune_band": [40, 160] looks for that partial in a band only (an
+                                                      impact's low body, tuned whatever else it carries)
+  {..., "on_peak": 0.15}                              start the layer 2 ms before its loudest millisecond in its first
+                                                      0.15 s (a take whose first audible energy is a lead-in: its hit then
+                                                      lands with the others on the sound's first frame, not 40 ms later)
   {..., "hall": [2.4, -9]}                            the layer in a large room: a seeded noise tail (RT60 2.4 s) at -9 dB
 
 AAA impacts are layered: a sharp transient, a body and a short tail, aligned on their onsets (every take was trimmed to
@@ -29,6 +43,14 @@ tick). 'contact' (s) is the moment of the file that lands on the tick the sound 
 and a whoosh sets it a little after its peak so the swing has crested when the hit's transient arrives. Every variant
 is DC-blocked, peak-normalised to -1 dBFS, cut to 'length' with a fade, and measured: peak time,
 momentary loudness maximum (BS.1770 K-weighting, 400 ms), sample peak. Variants of one sound are matched in loudness.
+
+Every sound without 'peak_at' (the impacts, guards, ultimates, the capture and the body fall, which are all started on
+their tick) is cut to start on its transient: the first moment its 5 ms RMS envelope comes within 20 dB of its maximum,
+less 3 ms (TRANSIENT_PREROLL_S), so the hit lands on the frame it is cued to; its 'contact' is then that 3 ms.
+
+design.json 'room' is one shared space baked into every effect (room()): a synthetic courtyard, a seeded noise impulse
+response (RT60 'rt60' s, band-passed 'hp'-'lp' Hz, 'predelay' s late) mixed in 'wet_db' under the dry sound, the same
+for every sound so the effects sit in one place with the score; the pre-delay keeps every transient dry.
 """
 import argparse, json, os, sys
 
@@ -94,6 +116,28 @@ def load_take(ref):
 def load_rec(ref):
     """a CC0 recording (design.json 'recordings'), mono at 48 kHz, cut to its first audible energy"""
     x = sa.decode(os.path.join(CINES, RECORDINGS[ref]['path'])).astype(np.float64)
+    x = x[max(0, sa.onset(x) - int(sa.PREROLL_S * SR)):]
+    return x.mean(axis=1)
+
+
+EARSHOT = os.environ.get('SFX_EARSHOT', os.path.join(sa.SCRATCH, 'foley', 'earshot'))
+
+
+def earshot_path(ref):
+    design, seed = ref.split('#')
+    return os.path.join(EARSHOT, design.replace('/', '_'), f'{int(seed)}.wav')
+
+
+def load_earshot(ref):
+    """a take of an earshot catalogue design (rendered once, deterministic by its seed), mono at 48 kHz, trimmed"""
+    path = earshot_path(ref)
+    if not os.path.exists(path):
+        design, seed = ref.split('#')
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        import subprocess
+        subprocess.run([sys.executable, '-m', 'earshot', 'make', '--sound', design, '--seed', seed, '--mono', '-o', path,
+                        '--threads', '2'], check=True, capture_output=True)
+    x = sa.decode(path).astype(np.float64)
     x = x[max(0, sa.onset(x) - int(sa.PREROLL_S * SR)):]
     return x.mean(axis=1)
 
@@ -170,11 +214,31 @@ def fade_out(x, sec):
     return x
 
 
+def riffle(dur, r0, r1, lo, hi, rng):
+    """seeded grains of noise, r0 a second slowing (or speeding) to r1, band-passed lo-hi: pages leaving a thumb"""
+    n = int(dur * SR)
+    env = np.zeros(n)
+    tk = 0.0
+    while tk < dur:
+        k = int(tk * SR)
+        tau = rng.uniform(0.0008, 0.0025)
+        m = min(n - k, int(tau * 8 * SR))
+        env[k:k + m] += 10 ** (rng.uniform(-8, 0) / 20) * np.exp(-np.arange(m) / SR / tau)
+        tk += rng.uniform(0.6, 1.4) / (r0 + (r1 - r0) * tk / dur)
+    t = np.arange(n) / SR
+    shape = np.minimum(1, t / 0.008) * (0.5 + 0.5 * np.cos(np.pi * np.clip((t - dur / 2) / (dur / 2), 0, 1)))
+    return band(rng.standard_normal(n) * env, lo, hi) * shape
+
+
 def layer_signal(L, rng):
+    if 'riffle' in L:
+        x = riffle(*L['riffle'], rng)
+        x = fade_out(x, L['fade']) if L.get('fade') else x
+        return x / (np.abs(x).max() + 1e-12)
     if 'sub' in L:
-        f0, f1, dur = L['sub']
+        f0, f1, dur, *glide = L['sub']
         t = np.arange(int(dur * SR)) / SR
-        f = f1 + (f0 - f1) * np.exp(-t / (dur / 4))
+        f = f1 + (f0 - f1) * np.exp(-t / (glide[0] if glide else 0.012))
         ph = 2 * np.pi * np.cumsum(f) / SR
         env = np.minimum(1, t / 0.002) * np.exp(-t / (dur / 3))
         return np.sin(ph) * env
@@ -184,16 +248,21 @@ def layer_signal(L, rng):
         t = np.arange(n) / SR
         x = band(rng.standard_normal(n), lo, hi) * np.minimum(1, t / 0.001) * np.exp(-t / (dur / 4))
         return x / (np.abs(x).max() + 1e-12)
-    ref = L.get('take') or L['rec']
-    x = load_take(ref) if 'take' in L else load_rec(ref)
+    ref = L.get('take') or L.get('rec') or L['earshot']
+    x = load_take(ref) if 'take' in L else load_rec(ref) if 'rec' in L else load_earshot(ref)
     a, b = int(L.get('from', 0) * SR), L.get('to')
     x = x[a:int(b * SR) if b else None]
+    if L.get('on_peak'):  # start 2 ms before the loudest millisecond of the first 'on_peak' s (a take's hit, not its lead-in)
+        w = int(min(len(x), L['on_peak'] * SR) // 48) * 48
+        p = int(np.argmax(np.abs(x[:w]).reshape(-1, 48).max(axis=1))) * 48 if w else 0
+        a = max(a, 1)
+        x = x[max(0, p - int(0.002 * SR)):]
     if a:
         n = min(len(x), int(0.002 * SR))
         x[:n] *= np.linspace(0, 1, n)
     shift = L.get('pitch', 0)
     if L.get('tune'):
-        hz, tonal = main_partial(band(x, L.get('hp'), L.get('lp')))
+        hz, tonal = main_partial(band(x, L.get('hp'), L.get('lp')), *L.get('tune_band', (40.0, 8000.0)))
         row = {'layer': ref, 'partial_hz': round(hz, 1), 'tonal_db': round(tonal, 1)}
         if tonal >= TONAL_DB or L.get('pitched'):
             shift = tune_shift(hz, L['tune'], shift)
@@ -233,6 +302,36 @@ def finish(x, fade):
     return x * 10 ** (-1 / 20) / (np.abs(x).max() + 1e-12)
 
 
+TRANSIENT_PREROLL_S = 0.003
+
+
+def transient(x):
+    """sample index of the transient: the 5 ms RMS envelope's first crossing of 20 dB under its maximum"""
+    e = np.sqrt(np.convolve(x * x, np.ones(int(0.005 * SR)) / int(0.005 * SR), mode='same'))
+    return int(np.argmax(e > 0.1 * e.max()))
+
+
+ROOM_IR = {}
+
+
+def room(x, R):
+    """the shared courtyard (design.json 'room'): x plus a seeded, band-passed noise tail, RT60 R['rt60'] s,
+    R['predelay'] s after the dry sound, its energy R['wet_db'] dB under the dry sound's"""
+    key = json.dumps(R, sort_keys=True)
+    if key not in ROOM_IR:
+        rng = np.random.default_rng(R['seed'])
+        n = int(R['rt60'] * SR)
+        t = np.arange(n) / SR
+        ir = rng.standard_normal(n) * np.exp(-6.91 * t / R['rt60']) * np.minimum(1, t / R.get('rise', 0.004))
+        ir = band(ir, R['hp'], R['lp'])
+        ROOM_IR[key] = ir / np.sqrt(np.sum(ir * ir))
+    pre = int(R['predelay'] * SR)
+    wet = signal.fftconvolve(x, ROOM_IR[key])[:max(0, len(x) - pre)]
+    out = x.copy()
+    out[pre:pre + len(wet)] += wet * 10 ** (R['wet_db'] / 20)
+    return out
+
+
 def align(x, peak_at):
     """shift so the loudest 10 ms lands at peak_at seconds"""
     p = envelope_peak(x)
@@ -256,11 +355,16 @@ def main():
             continue
         rng = np.random.default_rng(sum(map(ord, sid)))  # deterministic per sound
         outs, tuned = [], []
+        on_transient = s.get('peak_at') is None
         for i, v in enumerate(s['variants']):
             layers = v['layers'] if isinstance(v, dict) else v
             length = (v.get('length') if isinstance(v, dict) else None) or s['length']
-            x = build_variant(layers, length + (s.get('peak_at') or 0), rng)
+            x = build_variant(layers, length + (s.get('peak_at') or 0) + 0.1, rng)
             tuned.append(list(TUNED))
+            if on_transient:
+                x = x[max(0, transient(x) - int(TRANSIENT_PREROLL_S * SR)):]
+            if design.get('room') and s.get('room', True):
+                x = room(x, design['room'])
             if s.get('peak_at') is not None:
                 x = align(x, s['peak_at'])
             x = finish(x[:int(length * SR)], s.get('fade', 0.06))
@@ -275,10 +379,11 @@ def main():
             f = os.path.join(BUILD, f'{sid}-{i + 1}.wav')
             sf.write(f, x.astype(np.float32), SR, subtype='FLOAT')
             rows.append({'file': os.path.basename(f), 'length_s': round(len(x) / SR, 3), 'tuned': tuned[i],
-                         'peak_s': round(envelope_peak(x), 3), 'm_max_lufs': round(momentary_max(x), 2),
+                         'peak_s': round(envelope_peak(x), 3), 'transient_s': round(transient(x) / SR, 4), 'm_max_lufs': round(momentary_max(x), 2),
                          'sample_peak_dbfs': round(20 * np.log10(np.abs(x).max()), 2)})
         report[sid] = {'level': s['level'], 'spread': s.get('spread', 0), 'role': s.get('role', ''),
-                       'contact_s': s.get('contact', rows[0]['peak_s']), 'variants': rows}
+                       'contact_s': s.get('contact', TRANSIENT_PREROLL_S if on_transient else rows[0]['peak_s']),
+                       'variants': rows}
         print(f"{sid}: " + '; '.join(f"{r['file']} {r['length_s']} s, peak {r['peak_s']} s, M {r['m_max_lufs']}"
                                      for r in rows), flush=True)
     json.dump(report, open(bp, 'w'), indent=1)
