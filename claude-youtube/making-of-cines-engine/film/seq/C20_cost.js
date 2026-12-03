@@ -64,18 +64,18 @@
           hero(c, { x: 960, y: 1060, s: 0.44, look: t > T.woh ? [-1, -0.6] : [0, -0.4], turn: t > T.woh ? -0.4 : 0, blinks: [T.a + 0.9, T.generation + 0.2] });
           STAGE.chapterCard(c, T.a + 0.05, T.a + 1.75, "Cost, and what we'd keep", { x: 960, y: 520, scale: 0.55 });
         } },
-      { at: T.dw, name: 'the second receipt: THE D-WORD, item by item', in: 'cut', push: { from: 1.02, to: 1.07, x: 1450, y: 480 },
+      { at: T.dw, name: 'the second receipt: THE D-WORD, item by item', in: 'cut', push: { from: 1.0, to: 1.04, x: 1440, y: 480 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           receipts(c);
-          hero(c, { x: 960, y: 1060, s: 0.44, look: [1, -0.6], turn: 0.4, expr: t > T.musicEnd ? 'happy' : 'neutral', blinks: [T.dw + 1.2, T.redraws + 0.3] });
+          hero(c, { x: 960, y: 1035, s: 0.44, look: [1, -0.6], turn: 0.4, expr: t > T.musicEnd ? 'happy' : 'neutral', blinks: [T.dw + 1.2, T.redraws + 0.3] });
         } },
       // ---------------------------------------------------------------- what we'd keep: five icons, no words
       { at: T.keep, name: 'what we\'d keep: a go card, a picture with a paperclip, a code bracket drop in one by one', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 960, y: 420 },
         draw(c) { icons(c); } },
-      { at: T.ear, name: 'the headphones land on the director\'s chair', in: 'cut', push: { from: 1.03, to: 1.08, x: 1310, y: 420 },
+      { at: T.ear, name: 'the headphones land on the director\'s chair', in: 'cut', push: { from: 1.01, to: 1.05, x: 1300, y: 450 },
         draw(c) { icons(c); } },
-      { at: T.after, name: 'the book turns one page thicker', in: 'cut', push: { from: 1.04, to: 1.12, x: 1660, y: 420 },
+      { at: T.after, name: 'the book turns one page thicker', in: 'cut', push: { from: 1.02, to: 1.07, x: 1500, y: 450 },
         draw(c) { icons(c); } },
     ],
   });
@@ -91,7 +91,7 @@
     drop(T.free, 2, (x, y) => MKD.bracket(g, x, y + 40, 1.3));
     drop(T.ear, 3, (x, y) => { const ch = MKD.chair(g, x, y + 235, 0.72, {}); MKD.headphones(g, ch.seat[0], ch.seat[1] - 196 * 0.66 + 8, 0.66, {}); });
     drop(T.teach - 0.6, 4, (x, y) => { const pg = seg(t, T.teach, T.handbook + 0.4, 'outBack'); MKD.book(g, x, y + 200, 1.15, { thick: 60 + 22 * pg, title: 'cines-engine', w: 260, titlePx: 34 });
-      const fl = seg(t, T.teach, T.teach + 0.5); if (fl > 0 && fl < 1) { g.save(); g.translate(x - 150, y + 200 - (60 + 22 * pg) * 1.15 - 70); g.scale(Math.cos(fl * Math.PI), 1); MKD.rr(g, 0, -20, 280, 26, 4); MKD.fs(g, '#FFF3DC', 3); g.restore(); } });
+      const fl = t > T.teach ? 1 - seg(t, T.teach + 0.3, T.teach + 1.4) : 0; if (fl > 0) { g.save(); g.globalAlpha *= fl; const ty = y + 200 - (60 + 22 * pg) * 1.15; MKD.rr(g, x - 150, ty - 4, 300, 26, 6); g.fillStyle = 'rgba(236,149,71,0.7)'; g.fill(); g.restore(); } });
     const lit = [T.go, T.image, T.free, T.ear, T.teach].filter(x => t > x - 0.1).length - 1;
     const lx = lit < 0 ? 0 : (SLOTS[lit] - 960) / 700;
     hero(c, { x: 960, y: 1070, s: 0.42, look: [Math.min(1, Math.abs(lx)), -0.9], turn: Math.abs(lx) * 0.5, face: lx < -0.05 ? -1 : 1, nod: FILM.nod(t, [T.go + 0.2, T.image + 0.2, T.free + 0.2, T.last, T.handbook + 0.2]) * 0.4, expr: t > T.teach ? 'happy' : 'neutral' });

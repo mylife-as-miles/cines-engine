@@ -18,7 +18,7 @@
       { at: T.a, name: 'the studio: a screenplay settles on the director\'s chair; the book lands by the laptop; you wave', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t;
-          const pk = seg(t, T.a + 0.1, T.stories + 0.3, 'outCubic'), bk = seg(t, T.claude, T.handbook + 0.2, 'outBack');
+          const pk = seg(t, T.a + 0.1, T.stories + 0.3, 'outCubic'), bk = t > T.claude ? seg(t, T.claude, T.handbook + 0.2, 'outBack') : 0;
           MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []),
             desk: q => { if (bk > 0) { q.save(); q.translate(0, (1 - bk) * -300); MKD.book(q, 980, 770, 0.8, { thick: 60, title: 'cines-engine', w: 300, titlePx: 36 }); q.restore(); } },
             onChair: (q, ch) => { if (pk > 0) { q.save(); q.globalAlpha *= clamp(pk * 2, 0, 1); q.translate(ch.seat[0], ch.seat[1] - 20 - (1 - pk) * 240); q.rotate(-0.08 + 0.08 * pk); MKD.card(q, -110, -150, 220, 150, { r: 6 }); for (let i = 0; i < 3; i++) MKD.line(q, -70, -70 + i * 26, 70 - (i === 2 ? 40 : 0), -70 + i * 26, 5, 'rgba(28,28,28,0.45)'); q.restore(); } } });

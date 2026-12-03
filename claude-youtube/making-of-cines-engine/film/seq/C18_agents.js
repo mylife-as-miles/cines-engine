@@ -154,7 +154,7 @@
           // the rule, not a recorded pair of scores: the bars carry no numbers
           const R = [['heroine', 560, 0.82], ['fb_uncle2', 1360, 0.5]]; let low = null;
           R.forEach(([who, x, v], i) => {
-            const up = seg(t, T.lower + 0.1 + i * 0.25, T.lower + 0.4 + i * 0.25, 'outBack');
+            const up = t > T.lower + 0.1 + i * 0.25 ? seg(t, T.lower + 0.1 + i * 0.25, T.lower + 0.4 + i * 0.25, 'outBack') : 0;
             c.fig(who, { x, y: 1030, s: 0.72, face: i ? -1 : 1, pose: up > 0 ? 'hold_card' : 'stand', look: [0.2, 0.1], turn: 0.3, expr: i ? 'neutral' : 'happy' });
             if (up <= 0) return; const cx = x + (i ? -20 : 20), cy = 1030 - 0.72 * 400 + (1 - up) * 60;
             MKD.card(g, cx - 150, cy - 140, 300, 280, { r: 16 }); const bh = 220 * v; MKD.rr(g, cx - 55, cy + 110 - bh, 110, bh, 10); MKD.fs(g, i ? C.ORANGE : C.GREEN, 3.4);
