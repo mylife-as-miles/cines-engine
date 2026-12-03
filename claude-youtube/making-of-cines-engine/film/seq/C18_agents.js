@@ -155,13 +155,13 @@
           const R = [['heroine', 560, 0.82], ['fb_uncle2', 1360, 0.5]]; let low = null;
           R.forEach(([who, x, v], i) => {
             const up = t > T.lower + 0.1 + i * 0.25 ? seg(t, T.lower + 0.1 + i * 0.25, T.lower + 0.4 + i * 0.25, 'outBack') : 0;
-            c.fig(who, { x, y: 1030, s: 0.72, face: i ? -1 : 1, pose: up > 0 ? 'hold_card' : 'stand', look: [0.2, 0.1], turn: 0.3, expr: i ? 'neutral' : 'happy' });
-            if (up <= 0) return; const cx = x + (i ? -20 : 20), cy = 1030 - 0.72 * 400 + (1 - up) * 60;
+            const F = c.fig(who, { x, y: 1030, s: 0.62, face: i ? -1 : 1, pose: up > 0 ? 'arms_up' : 'stand', look: [0.1, -0.6], turn: 0.2, expr: i ? 'neutral' : 'happy' });
+            if (up <= 0) return; const hd = ART.head(who, F), cx = hd.x, cy = hd.y - hd.r - 140 + (1 - up) * 60;
             MKD.card(g, cx - 150, cy - 140, 300, 280, { r: 16 }); const bh = 220 * v; MKD.rr(g, cx - 55, cy + 110 - bh, 110, bh, 10); MKD.fs(g, i ? C.ORANGE : C.GREEN, 3.4);
             if (i === 1) low = [cx, cy];
           });
           const k = seg(t, T.counts - 0.1, T.counts + 0.35);
-          if (k > 0 && low) { const [cx, cy] = low; g.beginPath(); for (let j = 0; j <= 60 * k; j++) { const a = -1.2 + j / 60 * Math.PI * 2.15, r = 210 + 10 * Math.sin(j * 0.4); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.92); } g.lineWidth = 14; g.strokeStyle = C.RED; g.lineCap = 'round'; g.stroke(); }
+          if (k > 0 && low) { const [cx, cy] = low; g.beginPath(); for (let j = 0; j <= 60 * k; j++) { const a = -1.2 + j / 60 * Math.PI * 2.15, r = 190 + 8 * Math.sin(j * 0.4); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.92); } g.lineWidth = 14; g.strokeStyle = C.RED; g.lineCap = 'round'; g.stroke(); }
         } },
       // ---------------------------------------------------------------- Seven Days of No: three rounds under the bar
       { at: T.seven, name: 'Seven Days of No: its thumbnail; three rounds, 7.2, 7.0, 7.4, under the 7.5 bar', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 1200, y: 560 },
@@ -229,14 +229,14 @@
           P.forEach((v, i) => { if (k * 3 - i + 1 > 0.95 || i === 0) { g.beginPath(); g.arc(X(i), Y(v), 18, 0, 7); MKD.fs(g, i >= 2 ? C.ORANGE : C.TEAL, 4); MKD.text(g, 'round ' + (i + 1), X(i), Y0 + 44, { px: 38, weight: 800, align: 'center', color: '#4A4F59' }); } });
           if (t > T.two + 0.8) { MKD.rr(g, X(2) - 50, Y(0.7) - 60, X(3) - X(2) + 100, 120, 30); g.lineWidth = 7; g.strokeStyle = C.RED; g.stroke(); }
           // stop
-          MKD.popAt(g, t, T.stop, 980, 260, () => { g.save(); g.translate(980, 260); g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(Math.cos(a) * 110, Math.sin(a) * 110); } g.closePath(); MKD.fs(g, C.RED, 5); MKD.text(g, 'STOP', 0, 4, { px: 54, weight: 900, color: '#FFFFFF', align: 'center' }); g.restore(); });
+          MKD.popAt(g, t, T.stop, 1100, 180, () => { g.save(); g.translate(1100, 180); g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(Math.cos(a) * 110, Math.sin(a) * 110); } g.closePath(); MKD.fs(g, C.RED, 5); MKD.text(g, 'STOP', 0, 4, { px: 54, weight: 900, color: '#FFFFFF', align: 'center' }); g.restore(); });
           // the note to the author's chair
           const ch = MKD.chair(g, 1600, 760, 0.9, {});
           const nk = seg(t, T.tell, T.tell + 0.8, 'inOutCubic');
           if (nk > 0) MKD.note(g, lerp(1120, ch.seat[0], nk), lerp(420, ch.seat[1] - 40, nk) - Math.sin(nk * Math.PI) * 140, 0.8, { rot: lerp(-0.4, 0.05, nk) });
           const toChair = t > T.tell - 0.2;
           hero(c, { x: 1360, y: 790, s: 0.44, face: toChair ? 1 : -1, pose: t > T.stop && t < T.tell ? 'no' : toChair ? 'point' : 'stand', look: toChair ? [1, 0.3] : [1, -0.2], turn: 0.35, expr: t > T.stop - 0.1 && t < T.tell ? 'firm' : 'neutral', blinks: [T.copy + 1.0, T.two + 0.9] });
-          MK.copyCard(c, 'When two rounds stop improving: stop, and tell the author what is still short.', T.copy, T.end - 0.05);
+          MK.copyCard(c, "Two flat rounds? Stop. Say what's short.", T.copy, T.end - 0.05);
         } },
     ],
   });

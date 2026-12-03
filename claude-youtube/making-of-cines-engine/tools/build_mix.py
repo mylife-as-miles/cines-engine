@@ -439,16 +439,25 @@ def main():
     # ---------------- 3. film clips' own sound ----------------
     clips = np.zeros((N, 2), np.float32); cliplog = []
     for it in inserts:
-        if not it.get('audio'): continue
+        made = None
+        if not it.get('audio'):
+            # a picture-only clip may carry the film's own made sound instead (its effects alone, never its music):
+            # the sound map's made_sound entries, by source, source seconds and video seconds
+            for ms in M.get('made_sound', []):
+                if it['src'].endswith(ms['src']) and ms['from_s'] <= float(it.get('srcIn', 0)) < ms['to_s'] and ms['when'][0] <= it['t0'] < ms['when'][1]:
+                    made = ms; break
+            if not made: continue
         d = it['t1'] - it['t0']; src = os.path.join(ROOT, it['src'])
-        y = load(src, 2, ss=float(it.get('srcIn', 0)), t=d)
+        if made: y = load(os.path.join(ROOT, made['file']), 2, ss=float(it.get('srcIn', 0)) + float(made['offset_s']), t=d)
+        else: y = load(src, 2, ss=float(it.get('srcIn', 0)), t=d)
         n = min(len(y), int(round(d * SR)))
-        y = y[:n]; f = int(MX['clip_fade_s'] * SR)
+        y = y[:n]; f = int((0.12 if made else MX['clip_fade_s']) * SR)
         if n > 2 * f: y[:f] *= raised(f)[:, None].astype(np.float32); y[-f:] *= raised(f, False)[:, None].astype(np.float32)
         L = lufs(y); Ls = source_lufs(src); cap = Lv2 - Ls + MX.get('clip_boost_cap_db', 6.0)
-        g = undb(min(Lv2 - L, cap) + float(it.get('gain', 0)))
+        if made: g = undb(Lv2 - Ls + float(made.get('gain_db', 0)))     # at its own place in the film's mix
+        else: g = undb(min(Lv2 - L, cap) + float(it.get('gain', 0)))
         i0 = int(round(it['t0'] * SR)); i1 = min(N, i0 + n); clips[i0:i1] += (y[: i1 - i0] * np.float32(g))
-        cliplog.append({'name': it['name'], 'seq': it.get('seq'), 'shot': it.get('shot'), 't0': it['t0'], 't1': it['t1'], 'srcIn': it.get('srcIn', 0),
+        cliplog.append({'name': it['name'], 'made_sound': made['file'] if made else None, 'seq': it.get('seq'), 'shot': it.get('shot'), 't0': it['t0'], 't1': it['t1'], 'srcIn': it.get('srcIn', 0),
                         'src': it['src'], 'clip_lufs_native': round(L, 1), 'source_film_lufs': round(Ls, 1), 'gain_db': it.get('gain', 0), 'applied_db': round(20 * np.log10(g), 1), 'capped': bool(Lv2 - L > cap),
                         'level_re_voice_in_mix_db': round(lufs(y * np.float32(g)) - Lv2, 1)})
     report['clips'] = cliplog

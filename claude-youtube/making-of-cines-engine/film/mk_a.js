@@ -204,7 +204,7 @@
   // a paper card with a coloured title band; o.title, o.color, o.k (pop scale), o.rot; body(g, x, y, w, h) draws inside
   MKA.card = function (g, x, y, w, h, o, body) {
     o = o || {}; const k = o.k == null ? 1 : o.k; if (k <= 0) return; g.save();
-    const s = 0.35 + 0.65 * back(clamp(k, 0, 1), 1.6); if (k < 1) { g.translate(x + w / 2, y + h / 2); g.scale(s, s); g.translate(-x - w / 2, -y - h / 2); g.globalAlpha *= clamp(k * 3, 0, 1); }
+    if (k < 1) { g.translate(0, (1 - eo(clamp(k, 0, 1))) * 60); g.globalAlpha *= clamp(k * 2.5, 0, 1); }   // slides up and fades in (no pop)
     if (o.rot) { g.translate(x + w / 2, y + h / 2); g.rotate(o.rot); g.translate(-x - w / 2, -y - h / 2); }
     shadow(g, x, y, w, h, 18); rr(g, x, y, w, h, 18); fs(g, o.fill || PAPER, 4.6);
     let top = y;
@@ -361,7 +361,7 @@
       g.beginPath(); g.arc(x + 82, ry + rh / 2, rh * 0.32, 0, 7); fs(g, done >= 1 ? TEAL : (lit ? ORANGE : '#E9E2D6'), 3);
       MKA.text(g, String(i + 1), x + 82, ry + rh / 2 + 2, { px: Math.round(rh * 0.42), w: 900, align: 'center', color: done >= 1 || lit ? '#FFFFFF' : '#8B8172' });
       if (it.text && (it.show == null || it.show > 0)) { g.save(); g.globalAlpha *= it.show == null ? 1 : clamp(it.show, 0, 1);
-        MKA.text(g, it.text, x + 132, ry + rh / 2 + 2, { px: lit ? Math.round(rh * 0.5) : Math.round(rh * 0.44), mono: true, w: lit ? 700 : 600, color: lit ? INK : '#4A5160', maxW: w - 250 }); g.restore(); }
+        MKA.text(g, it.text, x + 132, ry + rh / 2 + 2, { px: lit ? Math.round(rh * 0.57) : Math.round(rh * 0.5), mono: true, w: lit ? 700 : 600, color: lit ? INK : '#4A5160', maxW: w - 250 }); g.restore(); }
       else { g.beginPath(); g.moveTo(x + 132, ry + rh / 2); g.lineTo(x + w - 150, ry + rh / 2); g.lineWidth = 4; g.strokeStyle = '#E4DED3'; g.stroke(); }
       if (done > 0) MKA.tick(g, x + w - 92, ry + rh / 2, rh / 70, done);
     }

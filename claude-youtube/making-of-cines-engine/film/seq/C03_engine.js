@@ -44,8 +44,8 @@
     if (o.strip > 0) {
       const st = G.strip, a = clamp(o.strip * 4, 0, 1), n = commitsUpTo(o.strip);
       g.save(); g.globalAlpha *= a;
-      MK.chip(g, '5 Nov', st.x + st.w + 12, st.y + st.h - 30, { px: 40, color: MKA.C.TEAL_D, align: 'left' });
-      if (o.strip > 0.97) MK.chip(g, '3 Dec', st.x + st.w + 12, st.y + 30, { px: 40, color: MKA.C.TEAL_D, align: 'left' });
+      MK.chip(g, '5 Nov', st.x + st.w + 12, st.y + st.h - 30, { px: 44, color: MKA.C.TEAL_D, align: 'left' });
+      if (o.strip > 0.97) MK.chip(g, '3 Dec', st.x + st.w + 12, st.y + 30, { px: 44, color: MKA.C.TEAL_D, align: 'left' });
       MK.bigText(g, n.toLocaleString('en-GB'), st.x + st.w / 2, st.y - 110, { px: 84, color: '#FFE08A' });
       MKA.text(g, 'commits', st.x + st.w / 2, st.y - 50, { px: 48, w: 900, align: 'center', color: MKA.C.INK });
       g.restore();
@@ -65,7 +65,7 @@
   function decisions(g, t, x, y, w, h, litK) {
     MKA.card(g, x, y, w, h, { title: 'THE D-WORD · DECISIONS.md', color: '#B23A30' }, (gg, bx, by, bw) => {
       const n = 9 * seg(t, T.dec + 0.1, T.dec + 1.4);
-      MKA.rows(gg, bx, by + 14, bw, DEC.map((s, i) => ({ text: s, lit: i === 7 && litK > 0, icon: null })), { rh: 72, px: 44, n });
+      MKA.rows(gg, bx, by + 14, bw, DEC.map((s, i) => ({ text: s, lit: i === 7 && litK > 0, icon: null })), { rh: 76, px: 48, n });
     });
   }
   // the git graph of the merges (shot "merges into the main line")
@@ -122,7 +122,7 @@
       { at: T.dec, name: 'the D-Word\'s DECISIONS file: every choice, one entry each; "Stan is the boss" lit', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 760, y: 640 },
         draw(c) {
           const t = c.t, g = c.g; c.set('plain', { color: '#F3D3C8' });
-          decisions(g, t, 120, 70, 1240, 860, seg(t, T.choice, T.choice + 0.4));
+          decisions(g, t, 110, 50, 1260, 900, seg(t, T.choice, T.choice + 0.4));
           c.fig('hero', { x: 1640, y: 1060, s: 0.72, face: -1, pose: t > T.choice ? 'point' : 'stand', expr: 'happy', turn: 0.5, look: [1, t > T.choice ? 0.25 : -0.2], blinks: [T.dec + 1.5] });
         } },
       { at: T.reason, name: 'with its reason: the author\'s words open under the entry; a later session starts from the file', in: { type: 'cut' }, push: { from: 1.02, to: 1.06, x: 960, y: 500 },
@@ -135,7 +135,7 @@
             MKA.text(gg, '"But he has no life."', x + 40, y + 400, { px: 46, w: 800, color: '#6A7180' });
           });
           const k = seg(t, T.later - 0.1, T.later + 0.3);
-          if (k > 0) MKA.term(g, 1000, 560, 840, 380, { title: 'Claude Code · the next session', k, px: 36, typed: MKA.typed(t, T.later + 0.2, 40), lines: ['> read design/DECISIONS.md', 'Stan is the boss.', 'Karen keeps her office.'] });
+          if (k > 0) { g.save(); g.globalAlpha *= k; g.translate(0, (1 - MKA.eo(k)) * 60); MKA.term(g, 1000, 560, 840, 380, { title: 'Claude Code · the next session', px: 36, typed: MKA.typed(t, T.later + 0.2, 40), lines: ['> read design/DECISIONS.md', 'Stan is the boss.', 'Karen keeps her office.'] }); g.restore(); }
         } },
       { at: T.branch, name: 'each production on its own branch: the-weight-of-heaven, twelve and d-word ride ccr-0244e8fe off main', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 960, y: 560 },
         draw(c) {
@@ -212,7 +212,7 @@
             { text: 'waits until after this film.', color: '#E8ECF2' }, { text: 'New folder: ai-film/d-word/', color: '#9FE0A8' }, { text: 'One question for you:', color: '#F2C37A' }] });
           const qk = seg(t, T.asksOnly - 0.1, T.asksOnly + 0.3);
           if (qk > 0) { g.save(); const s = 0.6 + 0.4 * MKA.eo(qk); g.globalAlpha *= Math.min(1, qk * 3); g.translate(1520, 520); g.scale(s, s); g.translate(-1520, -520);
-            MKA.question(g, 1210, 300, 640, { q: 'The voices\' accent?', options: [{ text: 'American (provisional)' }, { text: 'Mixed' }], pick: t > T.decide ? 1 : null, tap: seg(t, T.decide, T.decide + 0.5) }); g.restore(); }
+            MKA.question(g, 1190, 300, 640, { q: 'The voices\' accent?', options: [{ text: 'American (provisional)' }, { text: 'Mixed' }], pick: t > T.decide ? 1 : null, tap: seg(t, T.decide, T.decide + 0.5) }); g.restore(); }
         } },
       { at: T.copy, name: 'Copy this: the book goes back on the shelf among the merged films', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 960, y: 420 },
         draw(c) {
@@ -220,7 +220,7 @@
           THUMBS.forEach((im, i) => { const x = 210 + i * 300 + (i >= 2 ? 190 : 0), u = seg(t, T.copy + 0.1 + i * 0.12, T.copy + 0.5 + i * 0.12);
             g.save(); g.globalAlpha *= Math.min(1, u * 3); g.translate(0, (1 - MKA.eo(u)) * -40); MKA.rr(g, x - 8, 400, 266, 160, 6); MKA.fs(g, '#FFFFFF', 3.4); MK.drawImg(g, MK.img[im], x, 408, 250, 144, 'cover'); g.restore(); });
           const bu = seg(t, T.copy + 0.2, T.copy + 0.8); MKA.book(g, 870, 560 - 200 * 0.66 - 8 - (1 - MKA.eo(bu)) * 120, 0.66, { pages: 6 });
-          c.fig('hero', { x: 1600, y: 1060, s: 0.55, face: -1, pose: t > T.accepted ? 'explain' : 'stand', expr: 'proud', turn: 0.45, look: [1, -0.5], blinks: [T.copy + 1.1] });
+          c.fig('hero', { x: 1730, y: 1060, s: 0.55, face: -1, pose: t > T.accepted ? 'explain' : 'stand', expr: 'happy', turn: 0.45, look: [1, -0.5], blinks: [T.copy + 1.1] });
           MK.copyCard(c, 'Write down only finished, accepted work.', T.copy + 0.6, T.end);
         } },
     ],

@@ -106,23 +106,23 @@
      "why": "C05 the Weight of Heaven story: the sly bed again, from where it stopped after C02 (new bars), on a downbeat on \"Now the first film\""
     },
     {
-     "bed": "organ",
-     "from": {
-      "ch": "C06",
-      "off": -0.05
-     },
-     "until": {
-      "ch": "C06",
-      "at": "Copy this",
-      "off": -0.05
-     },
-     "fi": 0.15,
-     "fo": 0.5,
-     "why": "C06 look and camera: the warm organ, carried on from C03"
-    },
-    {
      "bed": "steady",
      "from": {
+      "ch": "C06",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C06",
+      "at": "Copy this",
+      "off": -0.05
+     },
+     "fi": 0.15,
+     "fo": 0.5,
+     "why": "C06 look and camera: the steady bed, carried on from C04"
+    },
+    {
+     "bed": "organ",
+     "from": {
       "ch": "C07",
       "off": -0.05
      },
@@ -133,7 +133,7 @@
      },
      "fi": 0.15,
      "fo": 0.5,
-     "why": "C07 references: the steady bed, carried on from C04"
+     "why": "C07 references: the warm organ, carried on from C03"
     },
     {
      "bed": "sly",
@@ -151,23 +151,23 @@
      "why": "C08 the auteur prompt"
     },
     {
-     "bed": "organ",
-     "from": {
-      "ch": "C09",
-      "off": -0.05
-     },
-     "until": {
-      "ch": "C09",
-      "at": "Copy this",
-      "off": -0.05
-     },
-     "fi": 0.15,
-     "fo": 0.5,
-     "why": "C09 generating the takes"
-    },
-    {
      "bed": "steady",
      "from": {
+      "ch": "C09",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C09",
+      "at": "Copy this",
+      "off": -0.05
+     },
+     "fi": 0.15,
+     "fo": 0.5,
+     "why": "C09 generating the takes: the steady bed"
+    },
+    {
+     "bed": "organ",
+     "from": {
       "ch": "C10",
       "off": -0.05
      },
@@ -178,7 +178,7 @@
      },
      "fi": 0.15,
      "fo": 0.5,
-     "why": "C10 edit, grade, sound: the live-action story ends on the steady bed"
+     "why": "C10 edit, grade, sound: the live-action story ends on the organ; it stops under \"so you won't hear them here\" (the sequence's silence) and comes back on a downbeat"
     },
     {
      "bed": "cheeky",
@@ -246,36 +246,36 @@
      "why": "C14 the free clean-up"
     },
     {
-     "bed": "organ",
-     "from": {
-      "ch": "C15",
-      "off": -0.05
-     },
-     "until": {
-      "ch": "C15",
-      "at": "Copy this",
-      "off": -0.05
-     },
-     "fi": 0.15,
-     "fo": 0.5,
-     "under_db": 14.1,
-     "why": "C15 sound for the D-Word: the organ (a church colour in Hell's office); it stops wherever the film's own song plays"
-    },
-    {
      "bed": "cheeky",
      "from": {
-      "ch": "C16",
+      "ch": "C15",
       "off": -0.05
      },
      "until": {
-      "ch": "C16",
+      "ch": "C15",
       "at": "Copy this",
       "off": -0.05
      },
      "fi": 0.15,
      "fo": 0.5,
      "under_db": 12.9,
-     "why": "C16 the voice experiment; out under the old and new voices"
+     "why": "C15 sound for the D-Word: the cheeky bed; it stops wherever the film's own sound plays"
+    },
+    {
+     "bed": "organ",
+     "from": {
+      "ch": "C16",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C16",
+      "at": "Copy this",
+      "off": -0.05
+     },
+     "fi": 0.15,
+     "fo": 0.5,
+     "under_db": 14.1,
+     "why": "C16 the voice experiment: the organ, a church colour in Hell's office; out under the old and new voices"
     },
     {
      "bed": "steady",
@@ -291,7 +291,7 @@
      "why": "C17 how Claude listens (a how chapter): the steady bed, crossfading into C18"
     },
     {
-     "bed": "organ",
+     "bed": "sly",
      "from": {
       "ch": "C18",
       "off": -0.05
@@ -302,7 +302,7 @@
       "off": -0.05
      },
      "fo": 0.5,
-     "why": "C18 skills, agents, reviews"
+     "why": "C18 skills, agents, reviews: the sly bed, crossfaded in from the steady one"
     },
     {
      "bed": "steady",
@@ -2220,5 +2220,20 @@
   "arrows": "arrows_scatter",
   "route": "pen_route",
   "dotted_route": "pen_route"
- }
+ },
+ "made_sound": [
+  {
+   "src": "the-weight-of-heaven/out/review/film_v32a_full.mp4",
+   "from_s": 288.083,
+   "to_s": 315.1667,
+   "when": [
+    0.0,
+    12.0
+   ],
+   "file": "../../ai-film/the-weight-of-heaven/out/edits/Q14_effects.wav",
+   "offset_s": -288.083,
+   "gain_db": 0.0,
+   "why": "The cold open's fleet over the plain plays picture only (cut v32 carries the uncleared song and strings). Rather than dead air, it carries the fleet scene's own made sound alone (the wind on the plain, the armies' gear, the fleet's timber far and low: tools/combine_film_v32.py writes it as out/edits/Q14_effects.wav, from 288.083 s of the cut), at its place in the film's mix. No music of that film is heard. Remove this entry for silence."
+  }
+ ]
 }

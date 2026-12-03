@@ -11,7 +11,8 @@
   'use strict';
   const { W, Wend } = FILM.from(FILM.W('Want your own'));
   const { seg, clamp, lerp } = FILM;
-  MK.add({ a_sheet: 'out/media/a/c01_dw_sheet.jpg', a_autopilot: 'out/media/a/c04_autopilot_looks.jpg' });
+  MK.add({ a_sheet: 'out/media/a/c01_dw_sheet.jpg', a_autopilot: 'out/media/a/c04_autopilot_looks.jpg',
+    a_th_ld: 'out/media/a/c03_thumb_long-distance.jpg', a_th_7d: 'out/media/a/c03_thumb_seven-days-of-no.jpg', a_th_tp: 'out/media/a/c03_thumb_i-told-one-person.jpg' });
   const T = {
     want: W('Want your own'), recipe: W("Here's the recipe"),
     s1: W('Start with one repository'), sorted: W('sorted by kind'), perProd: W('one folder per production'),
@@ -57,9 +58,9 @@
     id: 'C04', title: 'Build your own', chapter: 'Build your own', from: T.want,
     sound(S) {
       S.cue('card_land_2', T.recipe + 0.1, { x: 760 });
-      TICK_T().forEach(t0 => S.cue('check', t0 + 0.1, { x: 720 }));
+      TICK_T().forEach(t0 => S.cue('silent_click', t0 + 0.1, { x: 520 }));
       S.cue('typing', T.useful + 0.1, { x: 960 });
-      S.cue('flash', T.look + 0.05, { x: 960 }); S.cue('thud', T.looks + 0.4, { x: 660 });
+      S.cue('whoosh', T.look + 0.05, { x: 960 }); S.cue('thud', T.looks + 0.4, { x: 660 });
       S.cue('ding', T.repeats + 0.2, { x: 1500 });
       S.cue('typing', T.s7 + 0.2, { x: 960 }); S.cue('thud', T.ears + 0.3, { x: 1500 });
       S.cue('click', T.s8 + 0.7, { x: 300 }); S.cue('click', T.s8 + 1.1, { x: 700 }); S.cue('lock', T.keys + 0.6, { x: 1650 });
@@ -95,9 +96,9 @@
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c); board(c, 2);
           MKA.card(g, 860, 70, 1000, 420, { title: 'references/claude-film.md', titleMono: true, titlePx: 40, k: seg(t, T.s3 + 0.2, T.s3 + 0.55) }, (gg, x, y, w) => MKA.rows(gg, x, y + 10, w,
-            [{ text: '4. Sound in depth' }, { text: '6. QA practice, lessons and gotchas' }, { text: '7. Start a new Claude Film: checklist', lit: t > T.finished }], { rh: 96, px: 44 }));
+            [{ text: '4. Sound in depth' }, { text: '6. QA practice, lessons and gotchas' }, { text: '7. Start a new Claude Film: checklist', lit: t > T.finished }], { rh: 96, px: 48 }));
           MKA.card(g, 860, 560, 1000, 420, { title: 'references/sound.md', titleMono: true, titlePx: 40, color: '#6E5893', k: seg(t, T.finished + 0.3, T.finished + 0.65) }, (gg, x, y, w) => MKA.rows(gg, x, y + 10, w,
-            [{ text: '1. Tool setup', lit: t > T.exact }, { text: '4. earshot: how Claude listens' }, { text: '8. Mix and loudness' }], { rh: 96, px: 44 }));
+            [{ text: '1. Tool setup', lit: t > T.exact }, { text: '4. earshot: how Claude listens' }, { text: '8. Mix and loudness' }], { rh: 96, px: 48 }));
         } },
       { at: T.s4, name: 'step 4: three small scripts', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 1300, y: 540 },
         draw(c) {
@@ -120,11 +121,15 @@
           const names = ['brief', 'decisions', 'branch', 'look', 'build', 'check', 'sound', 'deliver', 'merge', 'teach'];
           const litAt = { brief: T.decide, decisions: T.decide, look: T.look, build: T.build, check: T.check };
           const fl = seg(t, T.look, T.look + 0.25) * (1 - seg(t, T.build + 0.2, T.build + 0.6));
-          names.forEach((n, i) => { const u = seg(t, T.s5 + 0.15 + i * 0.12, T.s5 + 0.45 + i * 0.12); if (u <= 0) return; const x = 150 + i * 180, lit = litAt[n] != null && t > litAt[n];
-            g.save(); g.globalAlpha *= u; MKA.icon(g, n, x, 230 + (1 - MKA.eo(u)) * -60 + (lit ? -10 : 0), lit ? 1.12 : 1.0, { lit }); g.restore(); });
-          if (fl > 0) { const s = 0.7 + 0.3 * MKA.eo(fl); g.save(); g.globalAlpha *= Math.min(1, fl * 2); g.translate(960, 700); g.scale(s, s);
-            MKA.rr(g, -460, -360, 920, 700, 10); MKA.fs(g, '#2E323A', 4.6); MK.drawImg(g, MK.img.a_autopilot, -440, -340, 880, 660, 'cover'); g.restore(); }
-          if (fl <= 0) c.fig('hero', { x: 960, y: 1060, s: 0.66, face: 1, pose: t > T.check ? 'arms_up' : 'explain', expr: 'happy', turn: 0.2, look: [0.3, -1], blinks: [T.s5 + 1.2] });
+          // the order: two rows of five, a dotted path through each, drawn as they arrive
+          const pos = i => ({ x: 260 + (i % 5) * 320, y: i < 5 ? 270 : 590 });
+          [0, 1].forEach(r => { const k = seg(t, T.s5 + 0.1 + r * 0.6, T.s5 + 0.9 + r * 0.6); g.save(); g.setLineDash([4, 30]); g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = '#C9A57A';
+            g.beginPath(); g.moveTo(260, pos(r * 5).y); g.lineTo(260 + 1280 * k, pos(r * 5).y); g.stroke(); g.restore(); });
+          names.forEach((n, i) => { const u = seg(t, T.s5 + 0.15 + i * 0.12, T.s5 + 0.45 + i * 0.12); if (u <= 0) return; const p = pos(i), lit = litAt[n] != null && t > litAt[n];
+            g.save(); g.globalAlpha *= u; MKA.icon(g, n, p.x, p.y + (1 - MKA.eo(u)) * -60 + (lit ? -12 : 0), lit ? 1.62 : 1.45, { lit }); g.restore(); });
+          if (fl > 0) { const s = 0.7 + 0.3 * MKA.eo(fl); g.save(); g.globalAlpha *= Math.min(1, fl * 2); g.translate(960, 740); g.scale(s, s);
+            MKA.rr(g, -400, -310, 800, 600, 10); MKA.fs(g, '#2E323A', 4.6); MK.drawImg(g, MK.img.a_autopilot, -380, -290, 760, 570, 'cover'); g.restore(); }
+          c.fig('hero', { x: 1795, y: 1062, s: 0.62, face: -1, pose: t > T.check ? 'arms_up' : 'explain', expr: 'happy', turn: 0.4, look: [1, -0.5], blinks: [T.s5 + 1.2] });
         } },
       { at: T.s6, name: 'step 6: the picture built in code: FILM.renderAt(t)', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 1300, y: 540 },
         draw(c) {
@@ -157,7 +162,7 @@
           g.save(); g.beginPath(); g.rect(1420, 0, 500, 1080); g.clip(); MKA.sky(g); g.restore();
           g.fillStyle = '#E2C49B'; g.fillRect(1380, 0, 60, 1080); g.lineWidth = 4.6; g.strokeStyle = MKA.C.INK; g.beginPath(); g.moveTo(1380, 0); g.lineTo(1380, 1080); g.moveTo(1440, 0); g.lineTo(1440, 1080); g.stroke();
           const P = [['Higgsfield', 260, 300, '#3E9C72'], ['Gemini', 700, 300, '#4E8FCF'], ['ElevenLabs', 1130, 300, '#6E5893'], ['FrameThrower', 450, 640, '#E46F5E'], ['Google Drive', 930, 640, '#E89A3A']];
-          P.forEach(([n, x, y, col], i) => MKA.plug(g, x, y, n, { k: seg(t, T.s8 + 0.4 + i * 0.3, T.s8 + 0.8 + i * 0.3), color: col, px: 44, dx: (i - 2) * 40 }));
+          P.forEach(([n, x, y, col], i) => MKA.plug(g, x, y, n, { k: seg(t, T.s8 + 0.4 + i * 0.3, T.s8 + 0.8 + i * 0.3), color: col, px: 48, dx: (i - 2) * 40 }));
           const lk = MKA.drop(t, T.keys + 0.2, 0.5, 700); if (lk.on) { g.save(); g.translate(0, lk.dy); g.globalAlpha *= lk.a; MKA.lockbox(g, 1665, 900, 0.9); MK.chip(g, 'keys', 1665, 690, { px: 48, color: '#6E5893' }); g.restore(); }
           c.fig('hero', { x: 1180, y: 1060, s: 0.5, face: 1, pose: t > T.keys ? 'point' : 'stand', expr: 'happy', turn: 0.4, look: [1, t > T.keys ? 0.1 : -0.7], blinks: [T.s8 + 1.4] });
         } },
@@ -215,7 +220,8 @@
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
           board(c, 11, { x: 70, y: 30, w: 760, h: 760, glow: 0.5 + 0.5 * Math.sin(t * 5) * seg(t, T.last, T.last + 0.3) });
-          MKA.shelf(g, 1000, 560, 820);
+          MKA.shelf(g, 960, 560, 880);
+          [['a_th_ld', 975], ['a_th_7d', 1140], ['a_th_tp', 1570]].forEach(([im, x]) => { MKA.rr(g, x - 6, 448, 176, 112, 6); MKA.fs(g, '#FFFFFF', 3.4); MK.drawImg(g, MK.img[im], x, 454, 164, 100, 'cover'); });
           const pg = seg(t, T.every + 0.2, T.every + 0.6), bounce = Math.sin(pg * Math.PI) * 0.06;
           MKA.book(g, 1410, 560 - 200 * 0.7 - 8, 0.7 * (1 + bounce), { pages: 6 + Math.round(pg * 3) });
           if (pg > 0 && pg < 1) { g.save(); g.globalAlpha *= 1 - pg; MKA.star(g, 1520, 300 - pg * 120, 40); g.restore(); }

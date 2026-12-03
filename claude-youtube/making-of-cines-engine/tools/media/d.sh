@@ -69,3 +69,8 @@ for p in seven-days-of-no firstborn youve-changed i-told-one-person; do
   $FF -i "$T/$p.jpg" -vf "scale=640:-2" -q:v 3 "$O/d_thumb_$p.jpg"; done
 
 ls -la "$O"
+
+# (not media) MKD.lessons in film/mk_d.js holds the 274 lesson titles of The Weight of Heaven's LESSONS.md, cut to about 60
+# characters, taken with:
+#   python3 -c "import re,json; print(json.dumps([m.group(2) for l in open('../../ai-film/the-weight-of-heaven/LESSONS.md')
+#     for m in [re.match(r'\|\s*(\d+)\s*\|\s*\*\*(.+?)\*\*', l)] if m], ensure_ascii=False))"

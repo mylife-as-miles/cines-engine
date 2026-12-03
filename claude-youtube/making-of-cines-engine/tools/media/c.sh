@@ -126,6 +126,15 @@ D['stan2'] = {'hz': 25, 'e': env(load(f'{DW}/out/voice/K02_voice.wav', 2.62, 1.8
 D['refs'] = {k: env(load(f'{DW}/audio/voices/ref_{k}.wav'), 25) for k in ['STAN', 'KAREN', 'CHAZ', 'RON', 'PIPER', 'GARY', 'ANNOUNCER']}
 # take 5's sound, and its two stems (voice, background) from the separation
 D['k5'] = {'hz': 20, 'take': env(load(f'{DW}/out/takes/K05_capcut_take1.mp4'), 20), 'voice': env(load(f'{DW}/out/voice/K05_voice.wav'), 20), 'bg': env(load(f'{DW}/out/voice/K05_bg.wav'), 20)}
+# the announcer's line in take 3 (L14, 15.58-21.59 s) before and after tools/pa_voice.py: mean spectrum in 24 log bands, 60 Hz-12 kHz (dB, 0 = the loudest band)
+def spec(path):
+    x = load(path, 15.58, 6.0); n = 2048; w = np.hanning(n); S = np.zeros(n // 2 + 1)
+    for i in range(0, len(x) - n, n // 2): S += np.abs(np.fft.rfft(x[i:i + n] * w)) ** 2
+    f = np.fft.rfftfreq(n, 1 / SR); edges = np.geomspace(60, 7900, 25); out = []
+    for a, b in zip(edges[:-1], edges[1:]): m = (f >= a) & (f < b); out.append(10 * np.log10(S[m].mean() + 1e-12))
+    out = np.array(out); return [round(float(v), 1) for v in out - out.max()], [round(float(e)) for e in edges]
+pb, edges = spec(f'{DW}/out/takes/K03_cel_before-pa.mp4'); pa, _ = spec(f'{DW}/out/takes/K03_cel.mp4')
+D['pa'] = {'edges': edges, 'before': pb, 'after': pa}
 src = open(JS).read()
 blob = json.dumps(D, separators=(',', ':'))
 new = re.sub(r'/\*DATA\*/.*?/\*END DATA\*/', lambda _: '/*DATA*/' + blob + '/*END DATA*/', src, flags=re.S)

@@ -45,7 +45,7 @@
     ROWS.forEach((r, i) => {
       const gi = r.head != null ? r.head : r.gi, gp = GROUPS[gi], on = all || gi === lit, k = all ? 1 : seg(t, gp.at, gp.at + 0.35) * (gi === lit ? 1 : 0);
       g.save(); g.globalAlpha *= on ? 0.4 + 0.6 * k : (gi < lit ? 0.55 : 0.3);
-      if (r.head != null) { MK.chip(g, gp.name, BX + 10, r.y + RH / 2 + 4, { px: 44, color: gp.color, align: 'left' }); }
+      if (r.head != null) { MK.chip(g, gp.name, BX + 10, r.y + RH / 2 + 4, { px: 48, color: gp.color, align: 'left' }); }
       else {
         if (on && !all) { MKA.rr(g, BX - 10, r.y + 6, BW + 20, RH - 10, 14); g.fillStyle = 'rgba(255,227,184,' + (0.85 * k) + ')'; g.fill(); }
         g.fillStyle = gp.color; g.fillRect(BX + 10, r.y + 10, 10, RH - 20);

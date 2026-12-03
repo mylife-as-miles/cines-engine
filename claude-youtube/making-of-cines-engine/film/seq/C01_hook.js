@@ -84,7 +84,7 @@
       S.cue('whoosh_2', T.how, { x: 960 });
     },
     shots: [
-      { at: T.two, name: 'the studio wall: the title lifts, the two films drop in as posters, you point at them, Claude\'s laptop wakes', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 900, y: 500 },
+      { at: T.two, name: 'the studio wall: the title lifts, the two films drop in as posters, you point at them, Claude\'s laptop wakes', in: { type: 'cut' }, push: { from: 1.03, to: 1.06, x: 960, y: 420 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
           MKA.title(c, -10, 1 - seg(t, T.two, T.two + 0.4));
@@ -119,17 +119,17 @@
             MKA.text(gg, "the author's treatment", x + 36, y + 56, { px: 46, w: 800, color: '#B23A30' });
             MKA.text(gg, 'Logline.', x + 36, y + 136, { px: 46, w: 900 });
             const words = 'When an unprecedented interruption in human mortality brings Hell\'s corporate operations to a standstill, a perpetually disgruntled employee attempts to enjoy his newfound freedom, only to discover that everyone around him has a life beyond work except him.'.split(' ');
-            gg.font = `700 44px ${FS}`; let line = '', ly = y + 200; const out = [];
+            gg.font = `700 46px ${FS}`; let line = '', ly = y + 200; const out = [];
             for (const wd of words) { const tr = line ? line + ' ' + wd : wd; if (gg.measureText(tr).width > w - 80) { out.push(line); line = wd; } else line = tr; } out.push(line);
-            out.forEach((ln, i) => MKA.text(gg, ln, x + 36, ly + i * 60, { px: 44, w: 700, color: '#2D3340' }));
+            out.forEach((ln, i) => MKA.text(gg, ln, x + 36, ly + i * 62, { px: 46, w: 700, color: '#2D3340' }));
           });
           g.restore();
         } },
       { at: T.wrote, name: 'a desk of Claude\'s real working files lands: take 5\'s prompt, take 10\'s fix script, the mix, a contact sheet', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 960, y: 540 },
         draw(c) {
           const t = c.t, g = c.g; woodTop(c);
-          placed(g, land(t, T.prompts - 0.12), 500, 300, -0.03, () => MKA.card(g, 80, 70, 840, 470, { title: 'AUTEUR VIDEO PROMPT' }, (gg, x, y, w) => {
-            MKA.rows(gg, x, y + 8, w, [{ text: 'THE D-WORD — TAKE 5 · WHAT\'S FUNNY?', px: 40, color: '#B23A30' }, 'SCENE INTENT', 'GLOBAL LOCKS', 'COLOUR KEY', 'VOICE DNA', 'CUT-BY-CUT BREAKDOWN'], { rh: 60, px: 42 }); }));
+          placed(g, land(t, T.prompts - 0.12), 500, 300, -0.03, () => MKA.card(g, 80, 50, 840, 500, { title: 'AUTEUR VIDEO PROMPT' }, (gg, x, y, w) => {
+            MKA.rows(gg, x, y + 6, w, [{ text: 'THE D-WORD — TAKE 5 · WHAT\'S FUNNY?', px: 42, color: '#B23A30' }, 'SCENE INTENT', 'GLOBAL LOCKS', 'COLOUR KEY', 'VOICE DNA', 'CUT-BY-CUT BREAKDOWN'], { rh: 66, px: 46 }); }));
           const litFn = t > T.cleaning - 0.1 ? 0 : -1;
           placed(g, land(t, T.tools - 0.12), 1420, 300, 0.025, () => MKA.code(g, 990, 90, 860, 430, { title: 'fix_k10.py', px: 34, lines: [
             { text: 'import cv2', color: '#9AA6B8' }, { text: 'def harmonic_fill(img, mask):', lit: litFn === 0 }, 'def fix_clock_inbox(g, R, i):', 'def fix_word(g, tpl, box, ...):', 'def run_cel(inp, outp):'] }));
