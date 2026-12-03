@@ -191,7 +191,99 @@ window.addEventListener('load', async () => {
     hookLine([['GOOD MORNING!!!', w => { const gr = g.createLinearGradient(0, 0, w, 0); RAINBOW.forEach((c, i) => gr.addColorStop(i / (RAINBOW.length - 1), c)); return gr; }]], D('tx', 960), D('ty', 190), D('ts', 166), { key: 0.055, drop: 'rgba(90,20,60,0.5)' });
   }
 
-  ({ a: drawA }[v] || drawA)();
+  // ================================================================== B · CALL ME.
+  // a chat bubble with a tail: (x, y, w, h) the body, r its corners, the tail from the bottom edge between tb0 and tb1 to tip
+  function bubblePath(x, y, w, h, r, tb0, tb1, tip) {
+    const p = new Path2D(), yb = y + h;
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r); p.lineTo(x + w, yb - r); p.quadraticCurveTo(x + w, yb, x + w - r, yb);
+    p.lineTo(tb1, yb); p.quadraticCurveTo(lerp(tb1, tip[0], 0.35), lerp(yb, tip[1], 0.75), tip[0], tip[1]); p.quadraticCurveTo(lerp(tb0, tip[0], 0.1), lerp(yb, tip[1], 0.55), tb0, yb);
+    p.lineTo(x + r, yb); p.quadraticCurveTo(x, yb, x, yb - r); p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); p.closePath();
+    return p;
+  }
+  // the heart monitor's trace: beats of `period` px from x0 to x1 about y, the spike `amp` px tall
+  function ecg(x0, x1, y, amp, period) {
+    const beat = [[0, 0], [0.1, 0], [0.16, -0.13], [0.22, 0], [0.31, 0], [0.36, 0.2], [0.43, -1], [0.5, 0.46], [0.56, 0], [0.68, 0], [0.77, -0.22], [0.87, 0], [1, 0]], pts = [];
+    for (let x = x0; x < x1; x += period) beat.forEach(([u, v]) => pts.push([x + u * period, y + v * amp]));
+    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+    line(pts, 54, 'rgba(255,255,255,0.16)'); line(pts, 30, INK); line(pts, 14, '#FFF6E0');
+    g.restore();
+  }
+  // a little chat on a held phone's screen (30 x 60 in phone space): one cream bubble from them
+  function miniChat(sg, w, h) {
+    sg.fillStyle = CHAT.bg; sg.fillRect(-w / 2, -h / 2, w, h); sg.fillStyle = CHAT.head; sg.fillRect(-w / 2, -h / 2, w, 11);
+    sg.fillStyle = CHAT.navy; sg.beginPath(); sg.arc(-9, -24.5, 3, 0, TAU); sg.fill(); sg.fillRect(-4, -26, 12, 3);
+    const b = new Path2D(); b.roundRect(-12, -10, 21, 13, 4); sg.fillStyle = CHAT.them; sg.fill(b); sg.lineWidth = 1.1; sg.strokeStyle = INK; sg.stroke(b);
+    sg.fillStyle = CHAT.navy; sg.fillRect(-8.5, -5.5, 14, 3.4);
+  }
+  // the open pot on the hob: back (the inside and the soup) before whoever stirs it, front after
+  function potBack(cx, rimY, a, b) {
+    fs(ellp(cx, rimY, a, b), '#8E969E', FLW);
+    g.save(); g.clip(ellp(cx, rimY, a, b)); fs(ellp(cx, rimY + b * 0.42, a * 0.93, b * 0.86), '#E8843C'); fs(ellp(cx - a * 0.3, rimY + b * 0.5, a * 0.3, b * 0.2), '#F2A65A');
+    [[-0.45, 0.62, '#C8502F'], [0.2, 0.45, '#F6D36B'], [0.5, 0.72, '#7DA659'], [-0.05, 0.85, '#C8502F'], [0.62, 0.36, '#F6D36B']].forEach(([u, w2, c]) => fs(ellp(cx + u * a, rimY + w2 * b, 13, 8), c, 2.5)); g.restore();
+    fs(ellp(cx, rimY, a, b), null, FLW);
+  }
+  function potFront(cx, rimY, a, b, baseY) {
+    const p = new Path2D(); p.moveTo(cx - a, rimY); p.lineTo(cx - a + 6, baseY - 26); p.quadraticCurveTo(cx - a + 8, baseY, cx - a + 34, baseY); p.lineTo(cx + a - 34, baseY); p.quadraticCurveTo(cx + a - 8, baseY, cx + a - 6, baseY - 26); p.lineTo(cx + a, rimY);
+    p.ellipse(cx, rimY, a, b, 0, 0, PI, false); p.closePath();
+    [-1, 1].forEach(sd => fs(rr(cx + sd * (a + 16) - 24, rimY + b + 6, 48, 20, 10), '#3D3F48', FLW * 0.85));
+    shade(p, '#C9CED3', '#A9B0B8', rr(cx + a * 0.34, rimY - b, a, baseY - rimY + b + 10, 0), FLW);
+    g.save(); g.clip(p); g.lineWidth = 4; g.strokeStyle = rgba(INK, 0.4); g.beginPath(); g.ellipse(cx, rimY + 26, a, b, 0, 0.12, PI - 0.12, false); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill(rr(cx - a * 0.72, rimY + b + 22, 18, baseY - rimY - b - 46, 9)); g.restore();
+  }
+  // a curl of steam: a soft white ribbon rising from (x, y), h tall
+  function steamCurl(x, y, h, k, lw) {
+    const p = new Path2D(); p.moveTo(x, y); p.bezierCurveTo(x - 46 * k, y - h * 0.3, x + 52 * k, y - h * 0.42, x + 4 * k, y - h * 0.7); p.bezierCurveTo(x - 30 * k, y - h * 0.88, x + 22 * k, y - h * 1.02, x + 30 * k, y - h * 0.84);
+    g.save(); g.lineCap = 'round'; g.lineWidth = lw + 9; g.strokeStyle = 'rgba(120,40,30,0.35)'; g.stroke(p); g.lineWidth = lw; g.strokeStyle = '#FFFFFF'; g.stroke(p); g.restore();
+  }
+  function drawB() {
+    const BX = D('bx', 1320), BY = D('by', 600);
+    burstGrad(BX, BY, 1500, [[0, '#FFD98A'], [0.16, '#FFAE57'], [0.36, '#F0683F'], [0.6, '#D9443B'], [1, '#B02C3A']], 30, 0.03, 'rgba(255,255,255,0.10)');
+    vignette('#5A1020', 0.3);
+
+    // the heart monitor's zigzag, racing behind "you"
+    ecg(D('ex0', 1050), W + 60, D('ey', 706), D('ea', 150), D('ep', 262));
+
+    // "you" at his desk: scared, sweating, a hand clutching his chest, the phone in the other
+    const YX = D('yx', 1480), YHY = D('yhy', 628), YS = D('ys', 1.14), YY = feetY('hero', YHY, YS), DT = D('dt', 946), DX0 = D('dx0', 1150);
+    const Y = POV.figure(g, 'hero', { x: YX, y: YY, scale: YS, facing: -1, pose: 'stand', lw: FLW, expr: 'scared', sweat: 1, sweatPhase: D('sp', 0.15), turn: D('ytu', 0.2), look: [D('ylx', 0.6), D('yly', 0.55)],
+      phoneScreen: miniChat,
+      override: { head: { tilt: D('yti', 0.05) },
+        armL: { ik: [D('clx', -24), D('cly', -150)], bend: 1, ul: 1, fl: 1, hand: Q.get('ch') || 'hold', flip: 1, hrot: D('chr', 0.25), hs: 1.14 },
+        armR: { ik: [D('phx', 178), D('phy', -148)], bend: 1, ul: 0.95, hand: 'hold', flip: 1, hrot: -0.35 },
+        prop: { k: 'phone', hand: 'R', along: 42, off: [4, 0], a: 0.24, s: D('yps', 1.7), screen: 1 } } });
+    if (Y.phone) { const [px, py] = Y.phone; ticks(px, py, [[PI * 0.92, 92, 122], [PI * 1.06, 96, 130], [PI * 1.2, 92, 122], [-0.25, 92, 122], [-0.1, 96, 130], [0.06, 92, 122]], 8); }
+    // the desk: its top and its plain front
+    shade(rr(DX0, DT + 30, W - DX0 + 80, 240, 0), '#EB8755', '#D97C4F', rr(DX0, DT + 30, W, 26, 0), FLW);
+    shade(rr(DX0 - 26, DT, W - DX0 + 120, 40, 12), '#F8B07C', '#EE8E5C', rr(DX0 - 26, DT + 24, W, 20, 0), FLW);
+    POV.laptop(g, D('lx', 1760), DT - D('ly', 62), { s: D('ls', 1.45), lw: FLW * 0.9 });
+
+    // Mum in her kitchen, serene: stirring the pot with one hand, the phone in the other
+    const MX = D('mx', 520), MHY = D('mhy', 596), MS = D('ms', 1.42), MY = feetY('mum', MHY, MS), msc = MS * 0.965, CT = D('ct', 972);
+    const PCX = D('pcx', 880), PA = D('pa', 126), PB = D('pb', 28), PH = D('ph', 104), baseY = CT + 2, rimY = baseY - PH;
+    potBack(PCX, rimY, PA, PB);
+    const M = POV.figure(g, 'mum', { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_show', lw: FLW, expr: 'serene', turn: D('mtu', 0.1), phoneScreen: miniChat,
+      override: { head: { tilt: D('mti', 0.07), nod: D('mno', 0.08) }, prop: { s: D('mps', 1.5) },
+        armR: { ik: ikW(MX, MY, msc, 1, PCX + D('shx', -52), rimY + D('shy', -66)), bend: D('sbd', 1), ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: D('shr', -0.4) } },
+      drawProp: (gg, J, F) => POV.spoon(gg, J.armR.Wr[0] + D('spx', 10), J.armR.Wr[1] + D('spy', 6), { a: PI - D('spa', 0.3), s: D('sps', 1.0), lw: F.lw * 0.9 }) });
+    // the worktop, the cooker and the pot on it
+    shade(rr(-20, CT + 30, D('cx1', 1060) + 20, 200, 0), '#5E9E9F', '#4F8889', rr(-20, CT + 30, 1200, 22, 0), FLW);
+    [260, 500].forEach(x => line([[x, CT + 52], [x, H + 10]], 4.5)); [200, 320].forEach(x => fs(circ(x, CT + 80, 9), '#F4E3C3', 4));
+    shade(rr(PCX - 190, CT + 30, 380, 200, 0), '#F4EEE3', '#DDD3C3', rr(PCX + 140, CT + 30, 60, 200, 0), FLW);
+    for (let i = 0; i < 4; i++) { const kx = PCX - 112 + i * 62; fs(circ(kx, CT + 74, 17), '#3D3F48', 4.5); line([[kx, CT + 74], [kx + 8, CT + 62]], 4, '#F4EEE3'); } fs(circ(PCX + 156, CT + 74, 9), '#F5A454', 4);
+    shade(rr(-30, CT, D('cx1', 1060) + 44, 36, 8), '#D9A06A', '#BD8456', rr(-30, CT + 22, 1200, 20, 0), FLW);
+    fs(rr(PCX - 168, CT - 8, 336, 14, 7), '#3D3F48', FLW * 0.8);
+    potFront(PCX, rimY, PA, PB, baseY);
+    steamCurl(PCX + D('stx', 46), rimY - 10, D('sth', 190), 1, D('stw', 17)); steamCurl(PCX - 40, rimY - 4, D('sth', 190) * 0.62, -0.8, D('stw', 17) * 0.8);
+
+    // the message itself, across the top: a cream bubble, no question mark, no reason
+    const bx = D('qx', 150), by = D('qy', 44), bw = D('qw', 1620), bh = D('qh', 250), tip = M.phone ? [M.phone[0] + D('tpx', 30), M.phone[1] - D('tpy', 110)] : [360, 420];
+    const bp = bubblePath(bx, by, bw, bh, D('qr', 104), bx + D('tb0', 150), bx + D('tb1', 330), tip);
+    g.save(); g.translate(10, 16); fs(bp, 'rgba(70,10,20,0.35)'); g.restore();
+    shade(bp, CHAT.them, CHAT.themSh, rr(bx - 20, by + bh - 40, bw + 40, 60, 0)); g.save(); g.clip(bp); fs(rr(bx, by + bh - 6, bw, 400, 0), CHAT.them); g.restore(); fs(bp, null, 10);
+    hookLine([['CALL ME.', Q.get('tc') ? '#' + Q.get('tc') : '#FF5548']], bx + bw / 2, by + bh / 2 + D('ts', 206) * 0.355, D('ts', 206), { drop: 'rgba(120,70,30,0.35)', stroke: 0.17 });
+  }
+
+  ({ a: drawA, b: drawB }[v] || drawA)();
 
   if (Q.get('grid')) { g.save(); g.lineWidth = 1; g.font = '18px sans-serif'; g.textBaseline = 'top'; for (let x = 0; x <= W; x += 100) { g.strokeStyle = x % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.fillStyle = '#000'; g.fillText(x, x + 3, 3); } for (let y = 0; y <= H; y += 100) { g.strokeStyle = y % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = '#000'; g.fillText(y, 3, y + 3); } g.restore(); }
   if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }

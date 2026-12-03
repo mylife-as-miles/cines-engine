@@ -618,11 +618,11 @@
   MUM.endScreen = function (c, o) {
     const t = c.t, g = c.g; MUM.softLiving(c, 'evening', 0.5, 14);
     const waving = o.waveUntil != null && t < o.waveUntil, got = o.ping != null && t > o.ping + 0.3;
-    const idle = { dy: -FILM.breath(t, 1) * 0.8, nod: 0.08 * FILM.wob(t, 0.3, 23), turn: 0.08 + 0.08 * FILM.wob(t, 0.15, 29) };
+    const idle = { dy: -FILM.breath(t, 1) * 2.6, nod: 0.18 * FILM.wob(t, 0.3, 23), turn: 0.08 + 0.14 * FILM.wob(t, 0.15, 29), blinks: [0, 1, 2, 3, 4, 5, 6, 7].map(i => (o.ping || t) - 2.2 + i * 1.7) };
     const f = MUM.you(c, Object.assign({ x: 360, y: 1000, s: 0.78, face: 1, pose: waving ? 'wave' : 'stand', hold: waving ? null : 'phone_front', expr: waving || got ? 'happy' : 'sweet', look: waving ? [0, 0] : got ? [0.2, 0.6] : [0.3, 0.3], phoneGlow: got ? 1 : 0.3 }, idle));
     if (o.ping == null) return f;
     const st = FILM.pop(t, o.ping, 0.32), hand = f.A ? f.A.handR : [420, 640];
-    GFX.at(g, hand[0] + 150, hand[1] - 200, st, q => { rr(q, -120, -100, 240, 200, 30); inked(q, '#FFFFFF', 6); MUM.image(q, 'rose', -100, -80, 200, 160, { t, text: 0 }); q.beginPath(); q.moveTo(-60, 98); q.lineTo(-110, 150); q.lineTo(-10, 98); q.closePath(); inked(q, '#FFFFFF', 6); q.beginPath(); q.rect(-58, 90, 46, 14); q.fillStyle = '#FFFFFF'; q.fill(); });
+    const pul = 1 + 0.05 * Math.sin(t * 4.2); GFX.at(g, hand[0] + 240, hand[1] - 290, { sx: st.sx * pul, sy: st.sy * pul, a: st.a, on: st.on }, q => { rr(q, -120, -100, 240, 200, 30); inked(q, '#FFFFFF', 6); MUM.image(q, 'rose', -100, -80, 200, 160, { t, text: 0 }); q.beginPath(); q.moveTo(-60, 98); q.lineTo(-110, 150); q.lineTo(-10, 98); q.closePath(); inked(q, '#FFFFFF', 6); q.beginPath(); q.rect(-58, 90, 46, 14); q.fillStyle = '#FFFFFF'; q.fill(); });
     return f;
   };
 

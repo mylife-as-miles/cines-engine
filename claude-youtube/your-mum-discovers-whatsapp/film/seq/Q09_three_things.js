@@ -18,6 +18,25 @@
   // the step number, a round badge in the top-left corner (the same for each step)
   function badge(c, n, t0) { const st = FILM.pop(c.t, t0, 0.32); GFX.at(c.g, 170, 160, st, g => { GFX.rr(g, -80, -80, 160, 160, 80); GFX.inked(g, ['#E37F78', '#3A8594', '#F4BF54'][n - 1], 7); GFX.text(g, String(n), 0, 6, { size: 110, weight: 900, color: '#FFFFFF' }); }); }
   const ALL = () => MUM.thread(5);
+  // the thread scrolls back to her 9:00 note as the camera pushes in until it is about half the frame wide; the star lands on "Keep",
+  // three times the kit's, with a soft glow. Q10 holds the end of it to "discovered".
+  const KEEP = { looking: T.looking, keep: T.keep };
+  MUM.keepOne = function (c, K) {
+    const t = c.t, msgs = ALL().concat([{ who: 'me', text: 'Love you, Mum' }]), vi = msgs.findIndex(m => m.voice), sc = 400 * ease.inOutCubic(seg(t, K.looking, K.keep - 0.3));
+    YC.ground(c, 'lilac');
+    // where the note sits at scale 1 (phone centred), measured in a scratch pass
+    const S = MUM._scratch || (MUM._scratch = FILM.makeCanvas(1920, 1080)), sg = S.getContext('2d'); sg.setTransform(1, 0, 0, 1, 0, 0);
+    const fake = { g: sg, t, screen() { sg.setTransform(1, 0, 0, 1, 0, 0); }, reset() { } };
+    const r0 = MUM.phone(fake, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '19:58', t, messages: msgs, scroll: sc });
+    const b0 = r0 && r0.bubbles && r0.bubbles[vi]; const bx = b0 ? b0.cx : 960, by = b0 ? b0.cy : 760;
+    const pu = ease.inOutCubic(seg(t, K.looking + 0.5, K.keep + 1.2)), z = lerp(1, 1.8, pu), tx = lerp(bx, 900, pu), ty = lerp(by, 560, pu);
+    const r = MUM.phone(c, 'thread', { x: tx - z * (bx - 960), y: ty - z * (by - 540), scale: z, bg: false, contact: 'Mum', time: '19:58', t, messages: msgs, scroll: sc });
+    const b = r && r.bubbles && r.bubbles[vi], sk = seg(t, K.keep, K.keep + 0.4), g = c.g;
+    if (b && sk > 0) { const sx = b.x + b.w - 10, sy = b.y + 6, e = ease.outBack(sk, 2.2);
+      g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(sx, sy, 10, sx, sy, 260); gr.addColorStop(0, `rgba(255,226,140,${0.75 * sk})`); gr.addColorStop(1, 'rgba(255,226,140,0)'); g.fillStyle = gr; g.fillRect(sx - 300, sy - 300, 600, 600); g.restore();
+      g.save(); g.translate(sx, sy); g.rotate(0.15 * Math.sin(t * 1.5)); g.scale(e, e); MUM.starShape(g, 0, 0, 92); GFX.inked(g, '#F4BF54', 7); MUM.starShape(g, -8, -10, 36); g.fillStyle = 'rgba(255,255,255,0.45)'; g.fill(); g.restore(); }
+  };
+  MUM.KEEP = { looking: FILM.W('looking', { after: FILM.W('because one day') }), keep: FILM.W('keep one') };
 
   FILM.seq({
     id: 'Q09', title: 'Three small things', chapter: 'Three small things', from: T.so,
@@ -33,8 +52,16 @@
       S.cue('scroll', T.looking, { x: 960 }); S.cue('star_ting', T.keep + 0.1, { x: 1200 }); S.duck(T.keep, T.next, -4);
     },
     shots: [
-      { at: T.so, name: 'three step cards over the softened living room', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
-        draw(c) { const t = c.t; MUM.softLiving(c, 'morning', 0.4, 12); [['SEND A HEART', 'heart'], ['CALL FIRST', 'phone'], ['ONE VOICE NOTE', 'mic']].forEach(([title, icon], i) => MUM.card(c, 'stepCard', { x: 520 + i * 440, y: 560, scale: 0.5, n: i + 1, title, icon, rot: (i - 1) * 0.04, k: seg(t, T.threeSmall + i * 0.28, T.threeSmall + i * 0.28 + 0.45), time: t })); } },
+      { at: T.so, name: 'three step cards dealt face down on "So", flipped one by one on "Three small things"', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
+        draw(c) {
+          const t = c.t, g = c.g; MUM.softLiving(c, 'morning', 0.4, 12);
+          [['SEND A HEART', 'heart'], ['CALL FIRST', 'phone'], ['ONE VOICE NOTE', 'mic']].forEach(([title, icon], i) => {
+            const x = 520 + i * 440, din = ease.outCubic(seg(t, T.so + 0.1 + i * 0.15, T.so + 0.55 + i * 0.15)), y = 560 + (1 - din) * 700, fk = seg(t, T.threeSmall + i * 0.25, T.threeSmall + i * 0.25 + 0.3), sx = Math.max(0.03, Math.abs(Math.cos(fk * Math.PI)));
+            if (din <= 0) return; g.save(); g.translate(x, y); g.rotate((i - 1) * 0.04); g.scale(sx, 1);
+            if (fk < 0.5) { GFX.rr(g, -150 + 8, -215 + 10, 300, 430, 28); g.fillStyle = 'rgba(70,32,16,0.22)'; g.fill(); GFX.rr(g, -150, -215, 300, 430, 28); GFX.inked(g, ['#E37F78', '#3A8594', '#F4BF54'][i], 7); GFX.rr(g, -120, -185, 240, 370, 20); g.lineWidth = 5; g.strokeStyle = 'rgba(255,255,255,0.7)'; g.stroke(); GFX.heart(g, 0, 0, 1.1, '#FFFFFF'); }
+            else MUM.card(c, 'stepCard', { x: 0, y: 0, scale: 0.5, n: i + 1, title, icon, rot: 0, k: 1, time: t });
+            g.restore(); });
+        } },
       { at: T.one, name: 'ONE: your finger taps a heart onto the rose', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.03 },
         draw(c) {
           const t = c.t; YC.ground(c, 'cream'); const hk = seg(t, T.heart, T.heart + 0.35);
@@ -55,7 +82,7 @@
           const st = FILM.pop(t, T.takes + 0.3, 0.3); GFX.at(c.g, 960, 150, st, g => { GFX.rr(g, -60, -60, 120, 120, 60); GFX.inked(g, '#FFFFFF', 6); GFX.heart(g, 0, 2, 0.9, '#E5534B'); });
         } },
       { at: T.two, name: 'TWO: "call me" pops on your phone on the sofa', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 860, y: 380 },
-        draw(c) { const t = c.t; c.camera({ x: 900, y: 470, zoom: 1.6 }); MUM.sofa(c, { tod: 'morning' }, { expr: t > T.call ? 'neutral' : 'happy', hold: 'phone_front', turn: 0.05, look: [0.2, 0.6], phoneGlow: 1 }); c.reset(); const st = FILM.pop(t, T.call, 0.3); GFX.at(c.g, 1420, 330, st, g => MUM.word(g, 0, 0, 1.5, 'Call me', [-380, 200])); badge(c, 2, T.two); } },
+        draw(c) { const t = c.t; c.camera({ x: 900, y: 470, zoom: 1.6 }); MUM.sofa(c, { tod: 'morning' }, MUM.read(t > T.call ? 'puzzled' : 'amused')); c.reset(); const st = FILM.pop(t, T.call, 0.3); GFX.at(c.g, 1420, 330, st, g => MUM.word(g, 0, 0, 1.5, 'Call me', [-380, 200])); badge(c, 2, T.two); } },
       { at: T.callHer, name: '"call her first": your outgoing call, Calling Mum…, your thumb just leaving the call key', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) { const t = c.t; YC.ground(c, 'peach'); MUM.phone(c, 'call', { x: 960, y: 540, scale: 1, bg: false, dir: 'out', contact: 'Mum', who: 'mum', status: 'Calling…', t });
           const lift = seg(t, T.callHer, T.callHer + 0.7); MUM.finger(c.g, 1000, 900 + 260 * ease.inCubic(lift), 1 - lift, 0, 0.9); } },
@@ -66,22 +93,17 @@
             (cc, r) => { STAGE.fit(cc, r, { x: 980, y: 480, zoom: 1.5 }); MUM.kitchen(cc, {}); MUM.fig(cc, 'mum', { x: 1000, y: 985, s: 1, face: -1, pose: 'stand', hold: 'phone_ear', expr: t > T.needs ? 'touched' : 'surprised', turn: 0.4, look: [1, 0] }); MUM.kitchenFront(cc, {}); }, { k: seg(t, T.ask, T.ask + 0.45) });
         } },
       { at: T.you, name: '"You might be surprised": Mum, surprised, then moved', in: 'cut', push: { from: 1.0, to: 1.07, x: 960, y: 380 },
-        draw(c) { const t = c.t; c.camera({ x: 980, y: 470, zoom: 1.8 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 980, y: 985, s: 1, face: -1, pose: 'stand', hold: 'phone_ear', expr: t > T.surprised + 0.35 ? 'happy_cry' : 'surprised', turn: 0.2, look: [0.4, 0], blinks: [T.surprised + 0.3] }); MUM.kitchenFront(c, {}); } },
+        draw(c) { const t = c.t; c.camera({ x: 980, y: 420, zoom: 1.8 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 980, y: 985, s: 1, face: -1, pose: 'stand', hold: 'phone_ear', expr: t > T.surprised + 0.35 ? 'happy_cry' : 'surprised', turn: 0.2, look: [0.4, 0], blinks: [T.surprised + 0.3] }); MUM.kitchenFront(c, {}); } },
       { at: T.three, name: 'THREE: you record a short voice note, the phone to your mouth', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 860, y: 380 },
-        draw(c) { const t = c.t; c.camera({ x: 880, y: 470, zoom: 1.7 }); const f = MUM.sofa(c, { tod: 'evening' }, { expr: 'sweet', hold: 'phone_front', turn: 0.05, look: [0.3, 0.5] }); c.reset(); badge(c, 3, T.three); } },
+        draw(c) { const t = c.t; c.camera({ x: 880, y: 470, zoom: 1.7 }); const f = MUM.sofa(c, { tod: 'evening' }, { expr: 'sweet', hold: 'phone_sandwich', turn: 0.05, look: [0.2, 0.4], talk: [T.send, T.back + 0.5] }); c.reset(); badge(c, 3, T.three); } },
       { at: T.voice, name: '"one voice note back": the record screen, 0:12 and counting', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { const t = c.t; YC.ground(c, 'peach'); MUM.phone(c, 'record', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '20:15', t, messages: [{ who: 'mum', voice: '9:00' }], secs: 12 * seg(t, T.voice, T.it), k: seg(t, T.voice, T.voice + 0.25) }); } },
       { at: T.it, name: '"It just has to be you": Mum listening, the phone held to her heart', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.08, x: 960, y: 400 },
         draw(c) { const t = c.t; c.camera({ x: 960, y: 470, zoom: 1.7 }); MUM.kitchen(c, { night: 0.35, lamp: { x: 960, y: 360 } }); MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: 1, pose: 'stand', hold: t > T.nine ? 'phone_heart' : 'phone_ear', expr: t > T.nine ? 'serene' : 'sweet', turn: 0.05, look: [0, 0.2] }); MUM.kitchenFront(c, { night: 0.35, lamp: { x: 960, y: 360 } }); } },
-      { at: T.because, name: 'quiet: you alone on the sofa at dusk, the phone glowing', in: { type: 'wipe', dir: 'left', color: '#C9B8DD' }, push: { from: 1.0, to: 1.06, x: 860, y: 400 },
-        draw(c) { const t = c.t; c.camera({ x: 840, y: 480, zoom: 1.5 }); MUM.sofa(c, { tod: 'dusk' }, { expr: 'sweet', hold: 'phone_front', turn: 0.05, look: [0.2, 0.7], phoneGlow: 1, nod: 0.15 }); } },
-      { at: T.looking, name: 'scrolling back to her nine-minute voice note; "Keep one.": a star', in: 'cut', push: { from: 1.0, to: 1.04 },
-        draw(c) {
-          const t = c.t; YC.ground(c, 'lilac'); const sc = ease.inOutCubic(seg(t, T.looking, T.keep - 0.2));
-          const msgs = ALL().concat([{ who: 'me', text: 'Love you, Mum' }]); msgs.forEach(m => { if (m.voice) { m.star = seg(t, T.keep, T.keep + 0.35); m.lit = 0; } });
-          MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '19:58', t, messages: msgs, scroll: 400 * sc });
-          if (t > T.keep) { const g = c.g, k = seg(t, T.keep, T.keep + 1.2); g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(960, 540, 60, 960, 540, 700); gr.addColorStop(0, `rgba(255,236,180,${0.35 * k})`); gr.addColorStop(1, 'rgba(255,236,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); g.restore(); }
-        } },
+      { at: T.because, name: 'quiet: you alone on the sofa at dusk, reading, still and touched', in: { type: 'wipe', dir: 'left', color: '#C9B8DD' }, push: { from: 1.0, to: 1.08, x: 860, y: 420 },
+        draw(c) { const t = c.t; c.camera({ x: 840, y: 480, zoom: 1.5 }); MUM.sofa(c, { tod: 'dusk' }, MUM.read('touched', { breath: 0.004, blinks: [T.because + 0.9] })); } },
+      { at: T.looking, name: 'scrolling back to her nine-minute voice note, the camera pushing in on it; "Keep one.": a big gold star', in: 'cut',
+        draw(c) { MUM.keepOne(c, KEEP); } },
     ],
   });
 })();

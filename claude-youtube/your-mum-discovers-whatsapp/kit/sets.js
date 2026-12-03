@@ -128,7 +128,8 @@
      size, speed, colors, alpha}) (not clipped), SETS.wordArt(g, text, cx, cy, px, maxW, {t, stops}), SETS.chatIcon(g, x, y, s) (the app's
      own icon), SETS.chatAvatar(g, x, y, r, {fn, who, name, color}), SETS.mumIcon(g, kind, x, y, r, t) (rose forward call voice typing
      ring (message 3's ringing mobile) thermometer fire calendar gossip equations cake car jacket tomato rice kettle door heart phone mic lungs;
-     'call', a bare handset, is kept but not used: a handset in a bubble is the real app's motif), SETS.CHAT (the app palette).
+     'call' is a white handset in a round warm-orange badge, the one call icon everywhere (lock notes, banners, the flood, the split call's
+     badge), as the Characters kit's notif; never green, never in a speech bubble), SETS.CHAT (the app palette).
    Cards (SETS.<card>(g, x, y, scale, o); titles >= 64 px, lines >= 48 px on screen, the card grows instead of shrinking):
      messageCard {n, alarm (red, pulsing: message 3), glow 0..1 (message 5), thump 0..1, icon, label ('MESSAGE'), compact (icon and number
                only: the fan of five)}: the running gag; the badge pops a beat after the card, the same every time, at one fixed width.
@@ -1301,7 +1302,7 @@
     const s = easeOutBack(k) * pulse; if (s <= 0.01) return;
     g.save(); g.translate(x, y); g.scale(s, s);
     for (const [r, al] of [[74, 0.18], [60, 0.3]]) { ellP(g, 0, 0, r, r); g.fillStyle = 'rgba(255,248,232,' + al + ')'; g.fill(); }
-    ellP(g, 0, 0, 46, 46); paint(g, X.teal, LW.frame);
+    ellP(g, 0, 0, 46, 46); paint(g, callCol(), LW.frame);
     handset(g, 2, 0, 1.05, '#FFFFFF');
     g.restore();
   }
@@ -3457,9 +3458,11 @@
   }
   function noteGlyph(g, kind, x, y, s, col) {
     if (kind === 'bank') bankGlyph(g, x, y, s, col); else if (kind === 'transfer') transferGlyph(g, x, y, s, col);
-    else if (kind === 'call') handset(g, x + 2, y, s, col); else msgGlyph(g, x, y - 2, s * 1.12, col);
+    else if (kind === 'call' || kind === 'missed') handset(g, x + 2, y, s, col); else msgGlyph(g, x, y - 2, s * 1.12, col);
   }
-  function noteColour(kind) { return kind === 'call' ? C.bubGreen : kind === 'mail' ? C.bubRed : (kind === 'bank' || kind === 'transfer') ? X.teal : C.bubBlue; }
+  // (Your Mum Discovers WhatsApp) every call icon is a white handset in a round warm-orange badge, as the Characters kit's notif: never green
+  function callCol() { return C.callBadge || '#F08A3E'; }
+  function noteColour(kind) { return (kind === 'call' || kind === 'missed') ? callCol() : kind === 'mail' ? C.bubRed : (kind === 'bank' || kind === 'transfer') ? X.teal : C.bubBlue; }
   function fmtMoney(v) {
     if (typeof v !== 'number') return v == null ? '' : String(v);
     const s = Math.abs(v).toFixed(2).split('.'); return (v < 0 ? '-' : '') + '₦' + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + s[1];
@@ -4778,9 +4781,9 @@
     { icon: 'msg', title: 'Cousin', body: 'Everyone is asking' }, { icon: 'call', title: 'Missed call', body: 'Auntie' }, { icon: 'msg', title: 'Family', body: 'Pray for him' },
   ];
   function floodIcon(g, kind, x, y) {
-    const col = kind === 'call' ? C.bubGreen : kind === 'voice' ? '#F5A454' : C.bubBlue;
+    const call = kind === 'call' || kind === 'missed', col = call ? callCol() : kind === 'voice' ? '#F5A454' : C.bubBlue;
     ellP(g, x, y, 40, 40); paint(g, col, 3);
-    if (kind === 'voice') micGlyph(g, x, y + 2, 1.25, '#FFFFFF'); else if (kind === 'call') handset(g, x + 2, y, 1.0, '#FFFFFF'); else msgGlyph(g, x, y - 2, 1.12, '#FFFFFF');
+    if (kind === 'voice') micGlyph(g, x, y + 2, 1.25, '#FFFFFF'); else if (call) handset(g, x + 2, y, 1.0, '#FFFFFF'); else msgGlyph(g, x, y - 2, 1.12, '#FFFFFF');
   }
   function floodScreen(g, o) {
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, L = sx + 16, cw = sw - 32;
@@ -7357,7 +7360,7 @@
     switch (kind) {
       case 'rose': { g.lineWidth = 14; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, 10); g.quadraticCurveTo(-14, 50, 6, 92); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#4F8E4A'; g.stroke(); leaf(g, -2, 56, Math.PI + 0.5, 46, 12, '#6FAF5E', '#5A9A4C', 4); roseHead(g, 0, -18, 56); break; }
       case 'forward': { fwdIcon(g, 0, 0, 3.6, CHAT.accent); break; }
-      case 'call': { handset(g, 4, 0, 2.6, CHAT.navy); break; }
+      case 'call': { ellP(g, 0, 0, 74, 74); paint(g, callCol(), 6); handset(g, 3, 0, 2.2, '#FFFFFF'); break; }
       case 'ring': { const wb = Math.sin(t * TAU * 6) * 0.08; g.save(); g.rotate(wb); rrP(g, -40, -74, 80, 148, 16); paint(g, '#3D3F48', 6); rrP(g, -30, -58, 60, 110, 7); paint(g, CHAT.head, 3); ellP(g, 0, -6, 15, 15); paint(g, '#E5534B', 0); rectP(g, -3, -14, 6, 10); g.fillStyle = '#FFFFFF'; g.fill(); ellP(g, 0, 2, 3, 3); g.fill(); g.restore();
         g.lineCap = 'round'; g.strokeStyle = CHAT.navy; g.lineWidth = 7; for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { g.beginPath(); g.arc(0, 0, 66 + i * 22, sd > 0 ? -0.45 : Math.PI - 0.45, sd > 0 ? 0.45 : Math.PI + 0.45); g.stroke(); } break; }
       case 'voice': { for (let i = 0; i < 9; i++) { const hh = [24, 50, 80, 56, 96, 62, 40, 70, 30][i]; rrP(g, -78 + i * 18, -hh / 2, 11, hh, 5); g.fillStyle = CHAT.accent; g.fill(); } break; }
@@ -7379,7 +7382,7 @@
       case 'kettle': { g.save(); g.translate(-495, -560); kitchenKettle(g); g.restore(); break; }
       case 'door': { shape(g, () => rrP(g, -50, -84, 100, 168, 6), '#C98A55', 6, '#B07446', () => rectP(g, 26, -84, 24, 168)); ellP(g, 30, 6, 8, 8); paint(g, '#F4BF54', 3); break; }
       case 'heart': { heartIcon(g, 0, 4, 1.6, '#E5534B'); break; }
-      case 'phone': { rrP(g, -46, -82, 92, 164, 18); paint(g, '#3D3F48', 6); rrP(g, -36, -66, 72, 124, 8); paint(g, CHAT.head, 3); handset(g, 2, -6, 1.4, CHAT.accent); break; }
+      case 'phone': { rrP(g, -46, -82, 92, 164, 18); paint(g, '#3D3F48', 6); rrP(g, -36, -66, 72, 124, 8); paint(g, CHAT.head, 3); ellP(g, 0, -6, 28, 28); paint(g, callCol(), 4); handset(g, 1, -6, 0.9, '#FFFFFF'); break; }
       case 'mic': { micGlyph(g, 0, 0, 3.4, CHAT.accent); break; }
       case 'lungs': { for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * 10, -40); g.bezierCurveTo(sd * 80, -70, sd * 90, 60, sd * 60, 76); g.quadraticCurveTo(sd * 20, 84, sd * 12, 40); g.closePath(); paint(g, '#F6A9B8', 6); } line(g, 0, -86, 0, -30, 12); line(g, 0, -30, -16, -10, 8); line(g, 0, -30, 16, -10, 8); break; }
       default: break;
