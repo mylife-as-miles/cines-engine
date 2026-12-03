@@ -2,7 +2,7 @@
 
 Anchor on the HEARD spelling in these spots (film/words.js holds the heard words; everywhere else the script's spelling was put back).
 
-- C02: heard "live -action" for "live-action"
+- C02: heard "live action" for "live-action"
 - C03: heard "Cine's engine" for "cines-engine"
 - C06: heard "240" for "two hundred and forty"
 - C07: heard "image—Ocida's" for "image: Osita's"
@@ -21,6 +21,15 @@ Anchor on the HEARD spelling in these spots (film/words.js holds the heard words
 - C14: heard "hand -drawn." for "hand-drawn."
 - C15: heard "big band" for "big-band"
 - C16: heard "cap -cut" for "CapCut"
+- C22: heard "true story" for "true-story"
+- C22: heard "make -human" for "MakeHuman"
+- C22: heard "greystone" for "grey stone"
+- C22: heard "check -in" for "check-in"
+- C22: heard "1 -3" for "one to three"
+- C22: heard "" for "the"
+- C22: heard "500" for "five hundred"
+- C23: heard "Crown Fall" for "Crownfall"
+- C23: heard "four -minute" for "four-minute"
 - C17: heard "Eleven Labs." for "ElevenLabs."
 - C19: heard "$10," for "ten dollars,"
 - C19: heard "mid -film." for "mid-film,"

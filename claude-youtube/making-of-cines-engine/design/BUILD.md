@@ -6,7 +6,7 @@ script `design/SCRIPT.md` (every spoken line with a SCREEN note) before writing 
 
 ## The video
 
-- 1920×1080, 24 fps, about 18 minutes, narrated by Gemini TTS (voice Leda). The narration is the clock:
+- 1920×1080, 24 fps, about 21.5 minutes (23 chapters since two were added), narrated by Gemini TTS (voice Leda). The narration is the clock:
   `out/vo/narration.wav`, word times `audio/vo/words.json` → `film/words.js`, loudness `film/vo_env.js`. The first 12 s are
   silence: the cold open (C00) plays there. An 8 s end screen follows the last word (the engine's END_S).
 - The look: the series' flat cartoon (the kits `kit/pov.js`, `kit/sets.js`; the engine `film/`), with the films' real
@@ -31,6 +31,8 @@ except C00, which starts at 0.
 | B | C05 the Weight of Heaven story, C06 look and camera, C07 references, C08 the auteur prompt, C09 generating the takes, C10 edit, grade, sound | `film/mk_b.js` | `tools/media/b.sh` |
 | C | C11 the D-Word story, C12 2D look and references, C13 takes in CapCut, C14 the free clean-up, C15 sound for the D-Word, C16 the voice experiment | `film/mk_c.js` | `tools/media/c.sh` |
 | D | C17 how Claude listens, C18 skills, agents, reviews, C19 where it falls short, C20 cost and what we'd keep, C21 end card | `film/mk_d.js` | `tools/media/d.sh` |
+| E | B01 a documentary built in Blender (added 3 December; plays after C16; script `design/SCRIPT_C22.md`) | `film/mk_e.js` | `tools/media/e.sh` |
+| F | G01 a game trailer in code (added 3 December; plays after B01; script `design/SCRIPT_C23.md`) | `film/mk_f.js` | `tools/media/f.sh` |
 
 Edit only your own files. `film/mk.js` (shared: `MK.screen`, `MK.doc`, `MK.cork`, `MK.term`, `MK.chip`, `MK.bigText`,
 `MK.clipFrame`) and the engine are shared: if you need a change there, say so in your report instead of editing.

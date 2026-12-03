@@ -1687,6 +1687,357 @@
    "screen": "Two small speaker icons, old and new, side by side, and a waiting go card."
   },
   {
+   "id": "C22_01",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Those were two films. The same engine makes other kinds of film.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Drawn in the kit: back outside the building from chapter 3. The AI Film door closes on the two posters. Two other doors light, Claude YouTube and Claude Blender, and the view goes in through them to a dark room with one big screen. (Why two doors: the film's folder is origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/, a Claude YouTube production made by driving Blender.)"
+  },
+  {
+   "id": "C22_02",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "The Prize That Became a Prison is a true-story documentary, built in Blender.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "On the big screen, a slow push on the 1920×1080 frame origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/checkin_hall/wide.jpg: one lit check-in desk in a dark hall, two grey statues. The film's title sits under the screen as naming text. Then the airport contact sheet slides in beside it: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/sheets/1_airport.jpg. Stills only: no video of this film is in git. Never in this chapter: the names or photographs of the real people, news footage, frames of the reference films."
+  },
+  {
+   "id": "C22_03",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "It isn't finished. Here's how you make one.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "Under the screen a progress strip stops short of its end: animatic v3.7 · 14:49 · 186 shots (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/edit/EDL_v3_7.md). Chapter 3's branch drawing comes back small: this film's branch line (tip 47a49e82, 30 Nov) has not joined main. Then a numbered clipboard like chapter 4's, with no step titles: one line ticks per step below."
+  },
+  {
+   "id": "C22_04",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Blender installs as a Python package, and runs with no window.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A Claude Code terminal. Typed: pip install bpy==5.3.0 (from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/setup_container.sh: Blender 5.3 as a Python package, about 300 MB, Python 3.13, plus MakeHuman's add-on MPFB 2). Then typed: ~/bpyenv/bin/python -I scenes/shoot.py -- checkin_hall wide out/stages/checkin_hall/wide.png --res 960x540 --spp 24 (the form given in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/HANDOFF.md). No application window opens: the frame simply appears on the screen beside the terminal."
+  },
+  {
+   "id": "C22_05",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Every scene is a Python script.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A code page scrolls: the head of origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/stages/detention_corridor.py, its paragraph in plain words on what the place is and what each camera shows, then build(cast=True). Beside it, the frame that file makes: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/detention_corridor/corridor.jpg. At the end of the line a .blend file drops out as the output (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/blend/ holds 13 .blend files, the cast and 12 of the 19 sets; \"The code is the source\", origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/blend/README.md). Counter: 64 Python files · 47,906 lines (the files in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/stages/ alone, which build the 19 sets)."
+  },
+  {
+   "id": "C22_06",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "The people are free MakeHuman bodies, finished as grey stone statues.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A slow pan along the 2400×820 line-up origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/cast_lineup_graded.jpg: the ten statues in a row, in rest pose. A code chip: person(name, gender, height_cm, age, hair), the short form of the function in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/noir-kit/cast.py (its full signature has more arguments: weight, muscle, proportions, location, facing). Do not show a real call from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/people.py: each one carries a real person's first name. Do not caption the figures with the real people's names."
+  },
+  {
+   "id": "C22_07",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Osita chose statues, so the picture reads as reconstruction without a label.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/inspection_room/two_shot.jpg: three statues at a steel table. A drawn caption tag drifts toward the frame and is flicked away (the author's rule of 26 Nov, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/DECISIONS.md). Then origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/hongkong_street/wide.jpg: a wet street where every sign is a blank glowing panel."
+  },
+  {
+   "id": "C22_08",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Props come from Tripo, which turns text into 3D models, after Osita's go.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/TRIPO_PACKAGE.md as a document, cropped to four things: one prop's prompt (prompt 9, the luggage trolley, a standard prop), the settings line (hd · v3.1 · PBR · delight on · 20,000 faces), its cost (30 credits), and the author's \"Proceed\". Keep off screen the file's settings block and the suitcase rows: they carry a real person's first name. Then what came back, lit by the film, the 2560×1440 frame origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/inspection_room/handbags.jpg: the three handbags, the only colour in the frame. The handbags are hero props (4K textures, 40,000 faces, 40 credits each), so do not set the 20,000 chip beside them. Counter: 26 props · 830 credits (Tripo's price-list figure, which the file calls reference credits; it is not a bill)."
+  },
+  {
+   "id": "C22_09",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Single objects work. A check-in desk came back as loose parts.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Drawn in the kit (no picture of the failed model is in the research set): a check-in desk drops onto the floor and falls apart into separate pieces; beside it, a queue post with no belt. A tally from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/TRIPO_PACKAGE.md: 22 good · 2 usable with care · 2 misses."
+  },
+  {
+   "id": "C22_10",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "So rooms are built in code: one module per set, cameras included.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The desk, rebuilt in code, stands in its set: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/boards/latest_checkin_hall.jpg, one set seen by four of its cameras. Then a camera as one line of data, the real one from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/stages/detention_corridor.py: \"corridor\": dict(loc=(0.0, -2.6, 1.36), aim=(0.0, 13.0, 1.36), lens=28, focus=\"fx_corridor\", fstop=8.0, ...). Keep two things off screen: the check-in file's own camera lines, and any list of the stage names. Each carries a real person's first name."
+  },
+  {
+   "id": "C22_11",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Blender's Cycles engine renders a still in one to three minutes, on Claude's four cores.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Chapter 4's small machine, with its empty graphics slot. A frame clears from noise (drawn over the 1280×720 raw frame origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/raw/detention_corridor/corridor.png; no in-progress renders exist) while a clock runs. Not the check-in wide here: that frame is 1920×1080 and would not match the chip. Settings chip: Cycles · CPU · 1280×720 · 64 samples (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/HANDOFF.md, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/noir-kit/setkit.py). Then the grade, added afterwards by one ffmpeg filter chain (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/shoot.py), as a wipe on the same frame from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/raw/detention_corridor/corridor.png to origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/detention_corridor/corridor.jpg."
+  },
+  {
+   "id": "C22_12",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Claude and Codex, OpenAI's coding agent, built the sets. A fresh agent scored each one.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Three desks: two Claude Code terminals and one terminal titled Codex (no logos), with three mailbox files between them: claude.md, codex.md, lead.md (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/coordination/). One header flies across, the example in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/coordination/README.md: ### 2026-11-27 03:10 UTC · REQUEST C3 · to CLAUDE · critique. A fourth kit face, the critic, holds a card of eight rows: composition, lighting, materials, set dressing, grounding and scale, cast, story read, technical; bar 7.5, nothing under 6 (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/agent_loop/stage_loop.js). Read any mailbox passage before showing it: some quote the case in detail."
+  },
+  {
+   "id": "C22_13",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Nineteen sets, seventy saved critiques. Not one passed.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "A chart: one unlabelled score line per set climbs, then flattens under a dashed bar at 7.5 (the table in research/05 §2.10, from the JSON files in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/coordination/critiques/ and origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/agent_loop/). The highest point lights, 7.0 (detention_corridor, 27 Nov), then falls to 5.75 on its next critique (28 Nov, a different critic session). No count on screen: the voice says it."
+  },
+  {
+   "id": "C22_14",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "On day three, Osita said: I don't want this thing to be still pictures.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Stills in a row, each with the same slow push: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/sheets/3_arrest.jpg cut into its frames. The row of 28 November in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/DECISIONS.md lights (\"The author rejects still plates with 2D pushes\"; show that clause only: other rows of the file name the real people). The pushes stop. An empty director's chair turns away from the screen."
+  },
+  {
+   "id": "C22_15",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Osita had picked two reference films, and asked Claude to watch them. Claude measured both.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "One line of origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/REFERENCE_DECISION.md comes up as a document line, the author's question as typed: \"Pls watch those my reference videos and give me a decision.\" Crop to that line. The file's heading and table name the two reference films and their maker, and its decision section names the real people: keep them off screen. Then two blank grey film strips, each with a ruler laid along it (both films were measured shot by shot). Frames of the reference films are never shown, and neither film is named on screen."
+  },
+  {
+   "id": "C22_16",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "In one, the figure stays still in fourteen of sixteen sampled 3D shots. Only the camera moves.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "One of the two strips opens into sixteen numbered grey placeholders with no picture in them. Fourteen of the sixteen tick. Then a kit diagram, seen from above: a posed figure stays still while a camera icon slides along a dotted path past it."
+  },
+  {
+   "id": "C22_17",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "So the statues stay posed, the camera moves, and only a few moments are animated.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The same dotted camera path laid over a real set, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/checkin_hall/wide.jpg, with a slow push on the still standing in for the move (no rendered move is in git). Then the animated beats of origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/GPU_PACKAGE_2.md as small drawn icons, no words: typing hands, rain, dust in a corridor, bags on a belt, a door shutting. A code chip: one camera key per frame (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/anim_moves/moves.py)."
+  },
+  {
+   "id": "C22_18",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Those shots rendered on rented graphics cards: just under five hundred Higgsfield credits, tests included.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The small machine's empty graphics slot: a rented card slides in from outside the building. A credit meter adds three runs: 120.41 (setup and three two-second test shots) + 257.52 (16 shots, 2,500 frames) + 118.69 (17 shots, 2,726 frames) = 496.62 (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/PRODUCTION_PLAN_ANIMATION.md, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/GPU_PACKAGE_2.md, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/GPU_PACKAGE_3.md). Beside it, the author's ceiling: 300 to 500 credits."
+  },
+  {
+   "id": "C22_19",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Copy this: measure your reference first. Show a moving minute before you polish a still.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "The pin icon from chapter 2. On the desk, two things, no words: a ruler lying along the strip of blank placeholders, and a one-minute strip of film with a play mark, set down in front of the stack of sets."
+  },
+  {
+   "id": "C23_01",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "The same engine also makes films for games.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "($X in these notes is the scratch folder /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/crownfall: pictures rendered for free from the code on origin/main; a reboot can clear it; research/06 section 6.2 has the commands that rebuild it.) The six-door building of chapter 3. The two doors chapter 22 went in by, Claude YouTube and Claude Blender, close. The Claude Game door lights and opens on the opening film's title arriving: $X/clip/intro_226-234_title.mp4 (8 s, silent, 1080p, rendered from origin/main:claude-game/crownfall-intro)."
+  },
+  {
+   "id": "C23_02",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Crownfall is Osita's game. Its films get their picture two ways.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The title holds: $X/frames/intro_233.5s.png (CROWNFALL / AETHELGARD and its tagline). Then two empty panels open side by side, drawn in the kit, no words: on the left a camera viewfinder round a small game window, on the right a pen nib over a blank canvas."
+  },
+  {
+   "id": "C23_03",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "One film is shot inside the game itself.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The left panel. That film's own title layer over a dark ground, in order: $X/ealdholt_title/title-25.6_on_dark.png (gold leaves gathering), title-26.8_on_dark.png (the arms, the first letters striking), title-27.4_on_dark.png, title-28.2_on_dark.png (HOUSE EALDHOLT, MY LEGACY). Rendered from origin/main:claude-game/crownfall-ealdholt-opening/tools/title.html; it needs no game file. Counters: 900 frames, 30 fps, 30 s. Where the game's picture would be, a grey placeholder: the village model is private and licensed, and no frame of it is in the repository."
+  },
+  {
+   "id": "C23_04",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "A hook sets the camera and the clock, and the game draws every frame.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A loop drawn in the kit, four boxes lighting in turn: clock( ), pose( ), wait for the game to draw, take the frame. A counter runs 1 to 900. Under it the quick-look commands are typed: node tools/shoot.mjs --out out/look --step 5, then node tools/sheet.mjs out/look out/look.jpg --cols 8 --w 320 (origin/main:claude-game/crownfall-ealdholt-opening/tools/). Type the commands only: show no line from inside shoot.mjs (a local path with a user folder name is hard-coded there), and do not draw the camera's path (its moves are borrowed and credited; see the notes)."
+  },
+  {
+   "id": "C23_05",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "The one true trailer was wanted fast.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "An empty trailer slate drawn in the kit, a clock with fast hands beside it, and one number: 75 s. (The House Ealdholt trailer, November 2026. It has no folder, still or cut in the repository, on any branch. Its only record is the handbook: origin/main:.claude/skills/cines-engine/references/claude-game.md section 6, and one line each in SKILL.md and references/sound.md.)"
+  },
+  {
+   "id": "C23_06",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "With no graphics card, Claude's machine drew about one and a half frames a second.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The small machine from chapter 4, its graphics slot empty. A loading bar: 174 MB, about 3 minutes. Then a frame counter crawling at 1.5 fps, a screenshot icon timing out, and a sum: about 1,800 frames for 75 s. A terminal shows the flags: --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist."
+  },
+  {
+   "id": "C23_07",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "So what shipped was a trailer made of stills.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The slate fills with blank grey cards that drift in slow zooms and crossfade, 0.6 s each: the shape of a stills trailer, with no pictures in it. No still of that trailer is in the repository, so none is shown and none is re-created."
+  },
+  {
+   "id": "C23_08",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Osita then asked for real moving footage. Neither trailer is in our repository, so you won't see one here.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A note card slides to the empty director's chair: a strip of film, drawn, moving. Then the Claude Game folder list as it stands on origin/main (claude-game/README.md): crownfall-intro, crownfall-prologue, crownfall-arena-skies, crownfall-credits, crownfall-ealdholt-opening. No trailer folder among them."
+  },
+  {
+   "id": "C23_09",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "The other way draws the picture in code: the game's four-minute opening film.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The right panel opens to full frame: the opening film, moving. $X/clip/intro_88-94_firstborn_crf24.mp4 (6 s, silent: the convoy, the shadow, the First-Born), then stills: $X/frames/intro_014.0s.png (the Hollow King in a gold triptych), $X/frames/intro_147.0s.png (the living chess board). A length bar: 4:01. Keep to frames outside Scene 2 here: on main, Scene 2 carries the author's painted world map, and the cut the game ships (commit e0b131f4) draws four roundels there instead ($X/frames/shipped_e0b131f_intro_041.5s.png)."
+  },
+  {
+   "id": "C23_10",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "First, write the script as data, every line numbered.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "origin/main:claude-game/crownfall-intro/narration/script.json scrolls: 50 lines, each with id, scene, text. L01 \"Every kingdom remembers the Hollow King.\" Then L09, where a say field respells a name for the voice: \"Kwind Oh-Nine\"."
+  },
+  {
+   "id": "C23_11",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Voice it with Kokoro, a free local voice. Tighten the words while it costs nothing.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A terminal: python tools/narrate_kokoro.py <kokoro-v1.0.onnx> <voices-v1.0.bin> --voice bm_lewis --speed 1.1 --set working. Takes land as waveforms, one per line (narration/working/lines.json). A length bar shrinks from 5:07, the full text read at speed 1.0 (narration/working-long/placement.json), to 3:49 (narration/working/placement.json); two line cards, L03 and L39, are struck out. Do not credit the whole drop to the words: the 3:49 cut is also read quicker (speed 1.1) and has shorter gaps, pre-rolls and tails (commits f1a089be and 00e144de)."
+  },
+  {
+   "id": "C23_12",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "A tool reads each take's length and writes the timeline. No line's time is typed by hand.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A terminal: node tools/build_timeline.js working. The takes drop onto a ruler and become blocks: studio card, seven scenes, YEAR 33, title. Three files come out: film/timeline.js, narration/working/cues.vtt, narration/working/placement.json. (The voice tool wrote each take's length into narration/working/lines.json; build_timeline.js reads it. The card lengths and the gaps are constants typed in that tool, 8.6 s, 0.32 s, 5.4 s and 15 s: show the lines being placed, not the cards being measured.)"
+  },
+  {
+   "id": "C23_13",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Claude draws on a web canvas: one file per scene, every beat tied to a narration line.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "$X/demos/intro_kit_demo.png (the kit's pieces: coast, mountains, trees, a nib stroke, gold leaf, figures, a rider, shields, banners), then $X/demos/intro_map_demo.png (the map of Aethelgard in ink, traced from the author's own map; the author's originals are not in the repository and are not shown). Seven file tabs, film/scenes/s1.js to s7.js. In s4.js the call K.cue('L19') lights; a thread runs from it to line L19 on the ruler and on to that line's picture, $X/frames/intro_092.0s.png (a First-Born over a burning village in snow)."
+  },
+  {
+   "id": "C23_14",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Next, a paid ElevenLabs voice called George reads the final narration.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A terminal: python tools/narrate_elevenlabs.py <voice_id> --model eleven_v4 --tempo 1.06. One line card goes out with its neighbours clipped to it: the two lines before, the one after. No key is in the picture: it stays in the locked box outside the building (chapter 4)."
+  },
+  {
+   "id": "C23_15",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Rebuild the timeline, and the whole film re-times itself.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "A terminal: node tools/build_timeline.js final. Every block on the ruler slides to its new place at once; the total rolls from 3:49 to 4:01 (narration/working/placement.json, narration/final/placement.json); the thread from K.cue('L19') stretches and holds, and its picture moves with it. (Checked in those two files, not in research/06: line L19 moves from 85.3 s to 90.7 s.)"
+  },
+  {
+   "id": "C23_16",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "The music is Osita's own, from the game's soundtrack.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Mix lanes from tools/mix.py: the voice on top, the music under it, dipping 19 dB under each spoken line; lines closer than 1.4 s share one dip. The two tracks named under the lane: Cyning Slieht, then La Fêlure Demeure (audio/cyning-slieht.mp3, audio/la-felure-demure.mp3; \"Music by Osita Miles, from the Crownfall soundtrack\" in the README). A loudness meter: -16 LUFS. Draw no instrument and no composer at work: the second file carries the tag \"made with suno\", and the game's credits list Suno as the music tool beside \"Composed by Osita Miles\" (origin/main:claude-game/crownfall-credits/film/data.js and credits/credits-data.json)."
+  },
+  {
+   "id": "C23_17",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Claude made thirty-three sound effects. Osita found them too many, and too loud.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Thirty-three coloured waveforms, E01 to E33, crowd the effects lane (audio/sfx_sa/plan.json). Their levels against the voice (audio/sfx_plan.json) run from -13 to -4 dB, and one stands taller than the voice: the title boom at +2. An ear-model tally: 32 of 33 passed (audio/sfx_sa/check.json). Then they all fall away."
+  },
+  {
+   "id": "C23_18",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "The game ships the earlier cut, with eight sounds written in code.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Eight small waveforms are left in the lane: pen, tear, crack, shatter, boom, wind, fire, swell (tools/sfx.py: numpy, seed 3311; audio/sfx/*.wav; the boom is used twice). They were there first: the eight were written at commit cbdd15cd, the cut the author chose is e0b131f4, and the thirty-three came after it (135efaaf, mixed in at 660d4de0). So show the eight as the lane that was already there, not as new sounds."
+  },
+  {
+   "id": "C23_19",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Last, a browser with no window renders every frame.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "First the look, as the handbook asks. A terminal: node tools/frame.js 147 out/a.png, then node tools/strip.js 140 185 3 out/s6.png 4 --scene 6; the sheet lands: $X/strips/intro_s6_strip.png (sixteen frames of Scene 6). Then node tools/export.js out/crownfall-intro.mp4 --workers 4: four worker bars fill as frames stream from a windowless browser (Playwright Chromium on film/headless.html) into ffmpeg; a counter runs to 5,794 frames, and the mix is joined on. The film's title lands: $X/frames/intro_233.5s.png."
+  },
+  {
+   "id": "C23_20",
+   "chapter": 23,
+   "chapter_title": "A game trailer in code",
+   "text": "Copy this: voice first. Tie every picture to a spoken line, never to a time.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "The pin icon from chapter 2. One narration line and its picture, joined by the thread; the line slides along the ruler and the picture follows. No words."
+  },
+  {
    "id": "C17_01",
    "chapter": 17,
    "chapter_title": "How Claude listens and makes sound",

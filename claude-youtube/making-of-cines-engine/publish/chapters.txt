@@ -15,8 +15,10 @@
 11:58 The free clean-up
 13:04 Sound for the D-Word
 14:08 The voice experiment
-14:55 How Claude listens and makes sound
-16:08 Skills, agents and reviews
-16:57 Where it falls short
-17:34 Cost, and what we'd keep
-18:06 End card
+14:55 A documentary built in Blender
+16:31 A game trailer in code
+18:05 How Claude listens and makes sound
+19:18 Skills, agents and reviews
+20:07 Where it falls short
+20:44 Cost, and what we'd keep
+21:16 End card

@@ -36,3 +36,14 @@ we would keep, an end card held past the last word.
 Not on screen without the author's say-so (research/01 §8): frames from other films (the Villeneuve and Odyssey study
 sheets, StillsLab and FrameThrower frames), the illustrator-signed style pictures, and the Lyria music of The Weight of
 Heaven.
+
+## Added 3 December (the author's request during the build)
+
+Two chapters after the D-Word chapters and before "How Claude listens" (the narration's chapters C22 and C23; the
+sequences B01 and G01), and one line in chapter 2 naming them. The video grows to about 21.5 minutes.
+
+| # | Chapter | About | Words | On screen |
+| --- | --- | --- | --- | --- |
+| 16b | A documentary built in Blender | The Prize That Became a Prison, unfinished: Blender as a Python package with no window, a scene is a script, MakeHuman statues (the author's choice), Tripo props after a go, rooms in code with cameras, Cycles on four cores, nineteen sets and seventy critiques with none passed, "I don't want this thing to be still pictures", measuring the references, moving cameras, rented graphics cards | 238 | the production's own renders and sheets from its branch; no real names, photos or archive |
+| 16c | A game trailer in code | Crownfall: shooting inside the game through a hook; the stills trailer on a machine with no graphics card; then the opening film: script as data, a free working voice, the timeline from take lengths, one file per scene tied to narration lines, the paid final voice, the re-time, the author's music, thirty-three effects that were too many, the eight that ship, the headless render | 240 | frames rendered from the opening film's own code; no private game assets, no map, no game music |
+
