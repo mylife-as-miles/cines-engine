@@ -29,10 +29,10 @@
    -0.125,
    0.167
   ],
-  "bloom_db": 5.0,
+  "bloom_db": 4.0,
   "bloom_min_gap_s": 0.6,
-  "bloom_rise_s": 0.3,
-  "bloom_fall_s": 0.25
+  "bloom_rise_s": 0.22,
+  "bloom_fall_s": 0.2
  },
  "beds": {
   "music": {

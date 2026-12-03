@@ -6,11 +6,11 @@
 
 ## Music
 
-- Four music takes (`audio/score/T1.mp3`, `T2.mp3`, `T4.mp3`, `T5.mp3`) were generated with **Lyria 3.5** (Google Gemini API, `lyria-3.5`) for this video.
+- Five music takes (`audio/score/T1.mp3`, `T2.mp3`, `T4.mp3`, `T5.mp3`, `T7.mp3`) were generated with **Lyria 3.5** (Google Gemini API, `lyria-3.5`) for this video.
   - The prompts are in `audio/score_plan.json`. Two more takes (T3, T6) were requested and not used.
   - The takes carry Google's SynthID watermark.
   - They were windowed, moved into E-flat major with rubberband (tempo kept) and mixed here.
-- The typing hold (`audio/score/H1.flac`), a game-show thinking hold, was made in code for this video (`tools/score_hold.py`): a wood block (modelled by earshot, no recording) and a pizzicato tremolo and bass played on earshot's pizzicato notes (single notes recorded by Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition and VCSL, dedicated CC0; credited per note in earshot's `earshot/data/notes/CREDITS.md`).
+- The typing hold (`audio/score/H1.flac`), a game-show thinking hold, was made in code for this video (`tools/score_hold.py`): a wood block (modelled by earshot, no recording), a pizzicato tremolo and bass played on earshot's pizzicato notes, and 12 s of the Lyria clarinet-and-bassoon take T7 (single notes recorded by Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition and VCSL, dedicated CC0; credited per note in earshot's `earshot/data/notes/CREDITS.md`).
 
 ## Effects
 
@@ -20,7 +20,7 @@ All the effects are in `audio/sfx/`. `audio/sfx/plan.json` gives the source, the
 
 #### Made for this video (no licence needed)
 
-Synthesised in `tools/synth_sfx.py` (`mum`): `msg_card` (two sine pops, with one marimba note, below), `glitter` (falling bell pings), `heart_monitor` (sine beeps), `typing_dots` (sine blips), `boss_hit` and `boss_sting` (8-bit square waves and chip noise), `sad_trombone` (a synthesised muted brass), `mic_bump` (a crackle of filtered noise), `dial` (keypad tones), `ringback`, and `heartbeat_1` and `jar_drop`, cut and assembled from the library's own CC0 recordings (below).
+Synthesised in `tools/synth_sfx.py` (`mum`): `msg_card` (two sine pops, with one marimba note, below), `glitter` (falling bell pings), `heart_monitor` (sine beeps), `typing_dots` (sine blips), `boss_hit` and `boss_sting` (8-bit square waves and chip noise), `sad_trombone` (a synthesised muted brass), `mic_bump` (a crackle of filtered noise), `dial` (keypad tones), `ringback`, `keep_note` (earshot's felt piano, made in code), and `heartbeat_1` and `jar_drop`, cut and assembled from the library's own CC0 recordings (below).
 
 #### earshot renders and earshot's instrument notes
 
