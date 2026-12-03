@@ -1,0 +1,6 @@
+{"name": "typewriter_return_z", "says": "a typewriter carriage return: the lever, the ratchet and the slide, a thunk at the stop",
+ "layers": [
+  {"sound": "zip_tie/pull", "pitch": -3, "at": 0.06, "gain": -2},
+  {"sound": "drawer/wood", "pitch": 2, "cut": [0, 0.6], "at": 0.06, "gain": -9, "decay": 0.2},
+  {"sound": "typewriter/key", "seed": 3, "pitch": -4, "at": 0.62, "gain": 0}
+ ]}

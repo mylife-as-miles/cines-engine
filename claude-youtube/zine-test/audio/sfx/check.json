@@ -1,0 +1,656 @@
+{
+ "cassette_play": {
+  "query": "the button of a cassette player pressed, a mechanical click",
+  "p": 0.979,
+  "z": 1.94,
+  "verdict": "no match",
+  "alts": {
+   "a gunshot": 0.01,
+   "a door knock": 0.0,
+   "a camera shutter": 0.011
+  },
+  "pass": true,
+  "sounds_like": [
+   "a snare hit",
+   "a punchy impact hit",
+   "a wooden block hit"
+  ]
+ },
+ "cassette_stop": {
+  "query": "the button of a cassette player pressed, a mechanical click",
+  "p": 0.999,
+  "z": 1.87,
+  "verdict": "no match",
+  "alts": {
+   "a gunshot": 0.0,
+   "a door knock": 0.0,
+   "a camera shutter": 0.001
+  },
+  "pass": true,
+  "sounds_like": [
+   "a wooden block hit",
+   "ice cubes in a glass",
+   "a kalimba note"
+  ]
+ },
+ "copier_pass": {
+  "query": "a photocopier making a copy, a machine whirring",
+  "p": 0.023,
+  "z": 2.02,
+  "verdict": "weak",
+  "alts": {
+   "a vacuum cleaner": 0.02,
+   "a car engine": 0.0,
+   "an electric drill": 0.904,
+   "a printer printing": 0.053
+  },
+  "pass": false,
+  "sounds_like": [
+   "a phone vibration buzz",
+   "a power drill",
+   "a balloon squeak"
+  ]
+ },
+ "crackle_bed": {
+  "query": "vinyl record crackle",
+  "p": 0.995,
+  "z": 4.6,
+  "verdict": "strong",
+  "alts": {
+   "rain": 0.0,
+   "a crackling fire": 0.003,
+   "frying food": 0.001
+  },
+  "pass": true,
+  "sounds_like": [
+   "a crackling fire",
+   "a spray can hissing",
+   "an electrical hum"
+  ]
+ },
+ "lid_slam_a": {
+  "query": "a lid slammed shut, a plastic and metal thunk",
+  "p": 0.024,
+  "z": 1.9,
+  "verdict": "no match",
+  "alts": {
+   "a car door slammed": 0.024,
+   "a wooden door slammed": 0.8,
+   "a book closing": 0.135,
+   "a punch": 0.017
+  },
+  "pass": false,
+  "sounds_like": [
+   "a triangle hit",
+   "a door slam",
+   "a box lid closing"
+  ]
+ },
+ "lid_slam_b": {
+  "query": "a lid slammed shut, a plastic and metal thunk",
+  "p": 0.051,
+  "z": 2.57,
+  "verdict": "plausible",
+  "alts": {
+   "a car door slammed": 0.01,
+   "a wooden door slammed": 0.834,
+   "a book closing": 0.038,
+   "a punch": 0.067
+  },
+  "pass": false,
+  "sounds_like": [
+   "a door slam",
+   "a box lid closing",
+   "a body falling on the ground"
+  ]
+ },
+ "lid_slam_c": {
+  "query": "a lid slammed shut, a plastic and metal thunk",
+  "p": 0.026,
+  "z": 2.98,
+  "verdict": "plausible",
+  "alts": {
+   "a car door slammed": 0.063,
+   "a wooden door slammed": 0.846,
+   "a book closing": 0.011,
+   "a punch": 0.054
+  },
+  "pass": false,
+  "sounds_like": [
+   "a door slam",
+   "a box lid closing",
+   "a body falling on the ground"
+  ]
+ },
+ "marker_1": {
+  "query": "a marker pen squeaking on a whiteboard",
+  "p": 0.016,
+  "z": 2.24,
+  "verdict": "weak",
+  "alts": {
+   "a squeaky door hinge": 0.073,
+   "a bird chirping": 0.001,
+   "a balloon squeak": 0.91
+  },
+  "pass": false,
+  "sounds_like": [
+   "a balloon squeak",
+   "a finger squeaking on glass",
+   "a record scratch"
+  ]
+ },
+ "marker_2": {
+  "query": "a marker pen squeaking on a whiteboard",
+  "p": 0.015,
+  "z": 0.89,
+  "verdict": "no match",
+  "alts": {
+   "a squeaky door hinge": 0.0,
+   "a bird chirping": 0.0,
+   "a balloon squeak": 0.985
+  },
+  "pass": false,
+  "sounds_like": [
+   "a quick swipe",
+   "a camera shutter click",
+   "a squishy wet squelch"
+  ]
+ },
+ "marker_3": {
+  "query": "a marker pen squeaking on a whiteboard",
+  "p": 0.003,
+  "z": 2.1,
+  "verdict": "weak",
+  "alts": {
+   "a squeaky door hinge": 0.017,
+   "a bird chirping": 0.0,
+   "a balloon squeak": 0.979
+  },
+  "pass": false,
+  "sounds_like": [
+   "a balloon squeak",
+   "a finger squeaking on glass",
+   "a record scratch"
+  ]
+ },
+ "paper_rip": {
+  "query": "paper being torn",
+  "p": 0.082,
+  "z": 4.53,
+  "verdict": "strong",
+  "alts": {
+   "velcro being ripped": 0.043,
+   "a zipper": 0.0,
+   "fabric tearing": 0.875
+  },
+  "pass": false,
+  "sounds_like": [
+   "a record scratch",
+   "scissors cutting",
+   "a rubber stretch"
+  ]
+ },
+ "paper_slide_1": {
+  "query": "a sheet of paper sliding across a desk",
+  "p": 0.001,
+  "z": 1.58,
+  "verdict": "no match",
+  "alts": {
+   "a whoosh": 0.004,
+   "a page turning": 0.0,
+   "a cloth swipe": 0.995
+  },
+  "pass": false,
+  "sounds_like": [
+   "a quick swipe",
+   "a fast whoosh",
+   "crisp hi-hats"
+  ]
+ },
+ "paper_slide_2": {
+  "query": "a sheet of paper sliding across a desk",
+  "p": 0.009,
+  "z": 1.75,
+  "verdict": "no match",
+  "alts": {
+   "a whoosh": 0.179,
+   "a page turning": 0.001,
+   "a cloth swipe": 0.811
+  },
+  "pass": false,
+  "sounds_like": [
+   "a fast whoosh",
+   "a quick swipe",
+   "a short swish"
+  ]
+ },
+ "paper_tear_1": {
+  "query": "paper being torn",
+  "p": 0.001,
+  "z": 1.55,
+  "verdict": "no match",
+  "alts": {
+   "velcro being ripped": 0.026,
+   "a zipper": 0.72,
+   "fabric tearing": 0.253
+  },
+  "pass": false,
+  "sounds_like": [
+   "a rubber stretch",
+   "a record scratch",
+   "a digital glitch"
+  ]
+ },
+ "paper_tear_2": {
+  "query": "paper being torn",
+  "p": 0.001,
+  "z": 1.43,
+  "verdict": "no match",
+  "alts": {
+   "velcro being ripped": 0.002,
+   "a zipper": 0.947,
+   "fabric tearing": 0.05
+  },
+  "pass": false,
+  "sounds_like": [
+   "a snare roll",
+   "a rubber stretch",
+   "a squishy wet squelch"
+  ]
+ },
+ "scissors_cut": {
+  "query": "scissors cutting paper",
+  "p": 0.013,
+  "z": 0.74,
+  "verdict": "no match",
+  "alts": {
+   "a camera shutter click": 0.331,
+   "a stapler": 0.185,
+   "a metal click": 0.47
+  },
+  "pass": false,
+  "sounds_like": [
+   "ice cubes in a glass",
+   "a can opening",
+   "a glass ting"
+  ]
+ },
+ "scissors_snip_1": {
+  "query": "scissors cutting paper",
+  "p": 0.002,
+  "z": 1.22,
+  "verdict": "no match",
+  "alts": {
+   "a camera shutter click": 0.989,
+   "a stapler": 0.006,
+   "a metal click": 0.003
+  },
+  "pass": false,
+  "sounds_like": [
+   "crisp hi-hats",
+   "ice cubes in a glass",
+   "a can opening"
+  ]
+ },
+ "scissors_snip_2": {
+  "query": "scissors cutting paper",
+  "p": 0.0,
+  "z": 1.39,
+  "verdict": "no match",
+  "alts": {
+   "a camera shutter click": 0.981,
+   "a stapler": 0.017,
+   "a metal click": 0.001
+  },
+  "pass": false,
+  "sounds_like": [
+   "a can opening",
+   "ice cubes in a glass",
+   "a camera shutter click"
+  ]
+ },
+ "scissors_snip_3": {
+  "query": "scissors cutting paper",
+  "p": 0.038,
+  "z": 0.63,
+  "verdict": "no match",
+  "alts": {
+   "a camera shutter click": 0.164,
+   "a stapler": 0.207,
+   "a metal click": 0.59
+  },
+  "pass": false,
+  "sounds_like": [
+   "crisp hi-hats",
+   "ice cubes in a glass",
+   "a wooden block hit"
+  ]
+ },
+ "stamp_1": {
+  "query": "a rubber stamp thumped down on paper on a desk",
+  "p": 0.011,
+  "z": 2.52,
+  "verdict": "plausible",
+  "alts": {
+   "a knock on a door": 0.0,
+   "a kick drum": 0.975,
+   "a punch": 0.014
+  },
+  "pass": false,
+  "sounds_like": [
+   "a punchy impact hit",
+   "a kick drum",
+   "a punchy kick drum pattern"
+  ]
+ },
+ "stamp_2": {
+  "query": "a rubber stamp thumped down on paper on a desk",
+  "p": 0.007,
+  "z": 2.56,
+  "verdict": "plausible",
+  "alts": {
+   "a knock on a door": 0.0,
+   "a kick drum": 0.992,
+   "a punch": 0.001
+  },
+  "pass": false,
+  "sounds_like": [
+   "a kick drum",
+   "a punchy kick drum pattern",
+   "a punchy impact hit"
+  ]
+ },
+ "stamp_3": {
+  "query": "a rubber stamp thumped down on paper on a desk",
+  "p": 0.001,
+  "z": 2.23,
+  "verdict": "weak",
+  "alts": {
+   "a knock on a door": 0.0,
+   "a kick drum": 0.997,
+   "a punch": 0.002
+  },
+  "pass": false,
+  "sounds_like": [
+   "a kick drum",
+   "a punchy kick drum pattern",
+   "a punchy impact hit"
+  ]
+ },
+ "static_1": {
+  "query": "a burst of radio static",
+  "p": 0.976,
+  "z": 3.1,
+  "verdict": "strong",
+  "alts": {
+   "white noise": 0.001,
+   "rain": 0.0,
+   "a hiss of steam": 0.0,
+   "a crackling fire": 0.023
+  },
+  "pass": true,
+  "sounds_like": [
+   "a snare roll",
+   "a record scratch",
+   "a snare hit"
+  ]
+ },
+ "static_2": {
+  "query": "a burst of radio static",
+  "p": 0.999,
+  "z": 2.69,
+  "verdict": "plausible",
+  "alts": {
+   "white noise": 0.0,
+   "rain": 0.0,
+   "a hiss of steam": 0.0,
+   "a crackling fire": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "a snare roll",
+   "a record scratch",
+   "a snare hit"
+  ]
+ },
+ "static_3": {
+  "query": "a burst of radio static",
+  "p": 0.99,
+  "z": 2.85,
+  "verdict": "plausible",
+  "alts": {
+   "white noise": 0.001,
+   "rain": 0.001,
+   "a hiss of steam": 0.0,
+   "a crackling fire": 0.008
+  },
+  "pass": true,
+  "sounds_like": [
+   "a snare hit",
+   "a snare roll",
+   "coins dropping"
+  ]
+ },
+ "tape_rip_1": {
+  "query": "sticky tape ripped off a roll",
+  "p": 0.442,
+  "z": 2.92,
+  "verdict": "plausible",
+  "alts": {
+   "paper being torn": 0.001,
+   "velcro being ripped": 0.04,
+   "a zipper": 0.517
+  },
+  "pass": false,
+  "sounds_like": [
+   "a record scratch",
+   "a rubber stretch",
+   "a snare roll"
+  ]
+ },
+ "tape_rip_2": {
+  "query": "sticky tape ripped off a roll",
+  "p": 0.241,
+  "z": 2.1,
+  "verdict": "weak",
+  "alts": {
+   "paper being torn": 0.001,
+   "velcro being ripped": 0.016,
+   "a zipper": 0.742
+  },
+  "pass": false,
+  "sounds_like": [
+   "a record scratch",
+   "a snare roll",
+   "a rubber stretch"
+  ]
+ },
+ "tape_roll": {
+  "query": "sticky tape ripped off a roll",
+  "p": 0.901,
+  "z": 3.99,
+  "verdict": "strong",
+  "alts": {
+   "paper being torn": 0.044,
+   "velcro being ripped": 0.055,
+   "a zipper": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "a record scratch",
+   "a rubber stretch",
+   "walking through dry leaves"
+  ]
+ },
+ "tape_start": {
+  "query": "a tape speeding up, music spinning up to speed",
+  "p": 0.0,
+  "z": 0.79,
+  "verdict": "no match",
+  "alts": {
+   "a record scratch": 0.985,
+   "a whoosh": 0.0,
+   "rock music": 0.014
+  },
+  "pass": false,
+  "sounds_like": [
+   "a record scratch",
+   "a snare roll",
+   "funk music"
+  ]
+ },
+ "tape_stop": {
+  "query": "a tape stop, music slowing down to a halt",
+  "p": 0.0,
+  "z": 0.67,
+  "verdict": "no match",
+  "alts": {
+   "a record scratch": 0.022,
+   "a power down": 0.027,
+   "rock music": 0.951
+  },
+  "pass": false,
+  "sounds_like": [
+   "rock music with electric guitars",
+   "funk music",
+   "a snare roll"
+  ]
+ },
+ "type_key_1": {
+  "query": "a typewriter key struck",
+  "p": 1.0,
+  "z": 4.58,
+  "verdict": "strong",
+  "alts": {
+   "a computer keyboard key": 0.0,
+   "a mouse click": 0.0,
+   "a stapler": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "an old typewriter",
+   "a single mechanical keyboard key press",
+   "a spacebar press"
+  ]
+ },
+ "type_key_2": {
+  "query": "a typewriter key struck",
+  "p": 1.0,
+  "z": 4.52,
+  "verdict": "strong",
+  "alts": {
+   "a computer keyboard key": 0.0,
+   "a mouse click": 0.0,
+   "a stapler": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "an old typewriter",
+   "a spacebar press",
+   "a single mechanical keyboard key press"
+  ]
+ },
+ "type_key_3": {
+  "query": "a typewriter key struck",
+  "p": 1.0,
+  "z": 4.36,
+  "verdict": "strong",
+  "alts": {
+   "a computer keyboard key": 0.0,
+   "a mouse click": 0.0,
+   "a stapler": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "an old typewriter",
+   "a single mechanical keyboard key press",
+   "a spacebar press"
+  ]
+ },
+ "type_key_4": {
+  "query": "a typewriter key struck",
+  "p": 1.0,
+  "z": 4.52,
+  "verdict": "strong",
+  "alts": {
+   "a computer keyboard key": 0.0,
+   "a mouse click": 0.0,
+   "a stapler": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "an old typewriter",
+   "a spacebar press",
+   "a single mechanical keyboard key press"
+  ]
+ },
+ "type_return": {
+  "query": "a typewriter carriage return with a bell ding",
+  "p": 0.996,
+  "z": 3.36,
+  "verdict": "strong",
+  "alts": {
+   "a doorbell": 0.001,
+   "a bicycle bell": 0.001,
+   "a cash register": 0.002,
+   "a zipper": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "coins dropping",
+   "an old typewriter",
+   "a ratchet clicking"
+  ]
+ },
+ "type_run_l": {
+  "query": "typing on an old typewriter",
+  "p": 0.999,
+  "z": 4.33,
+  "verdict": "strong",
+  "alts": {
+   "typing on a computer keyboard": 0.001,
+   "rain on a roof": 0.0,
+   "a clock ticking": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "an old typewriter",
+   "a spacebar press",
+   "a keyboard typing fast"
+  ]
+ },
+ "type_run_m": {
+  "query": "typing on an old typewriter",
+  "p": 1.0,
+  "z": 4.12,
+  "verdict": "strong",
+  "alts": {
+   "typing on a computer keyboard": 0.0,
+   "rain on a roof": 0.0,
+   "a clock ticking": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "an old typewriter",
+   "a spacebar press",
+   "a snare roll"
+  ]
+ },
+ "type_run_s": {
+  "query": "typing on an old typewriter",
+  "p": 0.999,
+  "z": 3.97,
+  "verdict": "strong",
+  "alts": {
+   "typing on a computer keyboard": 0.001,
+   "rain on a roof": 0.0,
+   "a clock ticking": 0.0
+  },
+  "pass": true,
+  "sounds_like": [
+   "an old typewriter",
+   "a spacebar press",
+   "a printer printing"
+  ]
+ }
+}

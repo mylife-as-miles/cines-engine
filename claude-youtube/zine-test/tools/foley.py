@@ -1,0 +1,306 @@
+"""Make the zine's foley: every sound the ident's paper-and-ink world makes, in code, from earshot's designs (learned
+from CC0 recordings), its recipes (layers of those designs, audio/sfx/recipes/*.json) and numpy synthesis.
+
+  /home/user/leonxlnx/earshot/.venv/bin/python tools/foley.py [names...]
+      -> audio/sfx/<name>.flac (48 kHz, 24-bit; mono, the crackle bed stereo), audio/sfx/plan.json
+
+No listening model is loaded here (tools/sfx_check.py listens). Every take is finished the same way: onset trimmed
+(first 1 ms frame within 40 dB of the peak, cut 3 ms early, 2 ms de-click), peak-normalised to -1 dBFS, a raised-cosine
+fade-out, and its loudest moment written to the plan as `peak_s` (the mixer aligns hits by it).
+
+The sounds (each `name` is what tools/build_mix.py places):
+  copier_pass      the photocopier making a copy: start key, motor spin-up, the scan carriage's stepper whine, the
+                   lamp's buzz and the light bar's sweep, the carriage's return, the copy sliding out. Apex = the light.
+  lid_slam         the copier's lid slammed down: a plastic-and-metal thunk (requested by the Concepts agent).
+  paper_slide      a sheet slid across the desk.             scissors_snip_1..3  single snips.
+  scissors_cut     two snips in a row.                       paper_tear_1..2, paper_rip   a sheet torn.
+  tape_rip_1..2    sticky tape ripped off the roll.          stamp_1..3         a rubber stamp thumped down.
+  marker_1..3      a felt marker squeaking a short stroke.   type_key_1..4      one typewriter key.
+  type_run_s/m/l   typing, 0.5 / 0.9 / 1.4 s.                type_return        the carriage return with its bell.
+  cassette_play / cassette_stop   the deck's keys.           tape_stop / tape_start   the sting's own tape slowing
+                   to a halt / spinning up (the same curves tools/build_mix.py applies to the music).
+  crackle_bed      vinyl crackle, 12 s seamless, stereo.     static_1..3        radio static bursts for the black flashes.
+"""
+import json, os, subprocess, sys, tempfile
+import numpy as np, soundfile as sf
+from scipy import signal
+from earshot import api
+
+SR = 48000
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, 'audio', 'sfx'); REC = os.path.join(OUT, 'recipes'); GEN = os.path.join(ROOT, 'audio', 'gen', 'foley')
+db = lambda x: 20 * np.log10(np.maximum(np.abs(x), 1e-12))
+undb = lambda d: 10 ** (np.asarray(d) / 20)
+TMP = tempfile.mkdtemp(prefix='foley_')
+
+
+# ---------------------------------------------------------------- sources
+def es(sound, seed=0, st=0, **kw):
+    """one take of an earshot design, as a mono float array at 48 kHz; st: varispeed by semitones (pitch and length)"""
+    if st: return vs(es(sound, seed, **kw), st)
+    p = os.path.join(TMP, f"{sound.replace('/', '_')}_{seed}_{abs(hash(json.dumps(kw, sort_keys=True))) % 10**6}.wav")
+    api.make(sound=sound, out=p, seed=seed, **kw)
+    return mono(p)
+
+
+def vs(x, st):
+    """varispeed by st semitones (a tape played faster or slower: pitch and length together)"""
+    import soxr
+    return soxr.resample(x, SR, SR / 2 ** (st / 12))
+
+
+def recipe(name):
+    p = os.path.join(TMP, name + '.wav')
+    api.make(want=name, recipe=os.path.join(REC, name + '.json'), out=p)
+    return mono(p)
+
+
+def bank(sound, seed=0, dur=None):
+    p = os.path.join(TMP, sound.replace('/', '_') + '.wav')
+    api.sfx_render(sound, p, seed=seed, dur=dur)
+    return mono(p)
+
+
+def mono(p):
+    x, sr = sf.read(p, always_2d=True); x = x.mean(axis=1)
+    if sr != SR:
+        import soxr; x = soxr.resample(x, sr, SR)
+    return x
+
+
+def load_take(path):
+    raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', path, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64).reshape(-1, 2)
+
+
+# ---------------------------------------------------------------- helpers
+def place(dst, x, at):
+    i = int(round(at * SR)); n = min(len(x), len(dst) - i)
+    if n > 0: dst[i:i + n] += x[:n]
+    return dst
+
+
+def fade(x, fin=0.0, fout=0.0):
+    x = x.copy()
+    for n, up in ((int(fin * SR), True), (int(fout * SR), False)):
+        if n > 1:
+            r = np.sin(np.linspace(0, np.pi / 2, n)) ** 2
+            if up: x[:n] *= r if x.ndim == 1 else r[:, None]
+            else: x[-n:] *= r[::-1] if x.ndim == 1 else r[::-1, None]
+    return x
+
+
+def bp(x, lo, hi, order=4):
+    sos = signal.butter(order, [lo, hi], 'bandpass', fs=SR, output='sos'); return signal.sosfilt(sos, x)
+
+
+def hp(x, f, order=2):
+    return signal.sosfilt(signal.butter(order, f, 'highpass', fs=SR, output='sos'), x)
+
+
+def lp(x, f, order=2):
+    return signal.sosfilt(signal.butter(order, f, 'lowpass', fs=SR, output='sos'), x)
+
+
+def peak_norm(x, to=-1.0):
+    return x * undb(to) / (np.abs(x).max() + 1e-12)
+
+
+def onset_index(x):
+    m = np.abs(x if x.ndim == 1 else x.max(axis=1)); f = int(0.001 * SR)
+    fr = m[: len(m) // f * f].reshape(-1, f).max(axis=1)
+    return max(0, int(np.argmax(fr > fr.max() * undb(-40))) * f - int(0.003 * SR))
+
+
+def trim_onset(x):
+    return fade(x[onset_index(x):].copy(), fin=0.002)
+
+
+def cut_to(x, dur, fout=0.04):
+    return fade(x[:int(dur * SR)], fout=fout)
+
+
+def peak_time(x, win=0.01):
+    """the loudest 10 ms window (s from the start)"""
+    m = x if x.ndim == 1 else x.mean(axis=1); n = int(win * SR)
+    e = np.convolve(m ** 2, np.ones(n) / n, 'same'); return float(np.argmax(e) / SR)
+
+
+def first_event(x, dur):
+    """the first stroke of a take that holds several: from its onset, dur s"""
+    return cut_to(trim_onset(x), dur, 0.03)
+
+
+# ---------------------------------------------------------------- synthesis
+def stepper_whine(dur, rng):
+    """the scan carriage's stepper motor: a buzzy tone at the step rate, accelerating to its scan speed, holding,
+    then the fast return (higher) decelerating to a stop"""
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = np.interp(t, [0, 0.22, 0.95, 1.0, 1.12, 1.38, dur], [150, 560, 600, 980, 900, 140, 0.1])
+    f *= 1 + 0.004 * np.sin(2 * np.pi * 7.3 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * ph) / k ** 1.1 for k in (1, 2, 3, 5, 7, 9))
+    x = bp(x, 180, 5200, 2) * np.interp(t, [0, 0.05, 0.95, 1.0, 1.3, 1.42, dur], [0, 1, 0.8, 1, 0.8, 0, 0])
+    return x * 0.18
+
+
+def lamp_buzz(dur, rng):
+    """the exposure lamp's ballast buzz (120 Hz and its odd harmonics, a little rough)"""
+    n = int(dur * SR); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * 120 * k * t + rng.uniform(0, 6)) / k for k in (1, 3, 5, 7, 9, 11))
+    x = np.tanh(2.5 * x) + 0.15 * rng.standard_normal(n) * (np.sin(2 * np.pi * 120 * t) > 0.6)
+    return bp(x, 100, 4000, 2) * 0.12
+
+
+def light_sweep(dur, rng):
+    """the light bar travelling under the glass: an airy band of noise rising as it passes, swelling to the apex"""
+    n = int(dur * SR); t = np.arange(n) / SR; w = rng.standard_normal(n)
+    fc = np.interp(t, [0, dur], [700, 3800])
+    out = np.zeros(n); hop = 512
+    for i in range(0, n, hop):                                # a slowly moving band, block by block
+        seg = w[max(0, i - 2048):i + hop]; c = fc[i]
+        y = bp(seg, c / 1.6, min(c * 1.6, 20000), 2)[-min(hop, n - i):]
+        out[i:i + len(y)] = y
+    env = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.5
+    return out * env * 0.5
+
+
+def static_burst(dur, seed):
+    """radio static for a black flash: band-limited noise (a radio's 350 Hz-3.5 kHz), chopped in 6-25 ms grains,
+    crackle impulses, a heterodyne whistle wandering 900-2600 Hz, soft-clipped; instant on, 12 ms off"""
+    rng = np.random.default_rng(seed); n = int(dur * SR); t = np.arange(n) / SR
+    x = bp(rng.standard_normal(n), 350, 3500, 3)
+    g = np.ones(n); i = 0
+    while i < n:
+        k = int(rng.uniform(0.006, 0.025) * SR); g[i:i + k] = rng.choice([1.0, 0.85, 0.55, 0.25, 1.0]); i += k
+    g = np.convolve(g, np.ones(48) / 48, 'same')
+    imp = np.zeros(n); idx = rng.integers(0, n, int(dur * 140)); imp[idx] = rng.choice([-1, 1], len(idx)) * rng.uniform(2, 6, len(idx))
+    crack = bp(imp, 800, 7000, 2)
+    fw = np.interp(t, np.linspace(0, dur, 5), rng.uniform(900, 2600, 5)) * (1 + 0.02 * np.sin(2 * np.pi * 31 * t))
+    whistle = 0.25 * np.sin(2 * np.pi * np.cumsum(fw) / SR)
+    y = np.tanh(1.8 * (x * g * 3 + crack + whistle))
+    return fade(y, 0.001, 0.012)
+
+
+def tape_speed(x, curve):
+    """play x (stereo or mono) at a varying speed: curve(n) gives the speed per output sample (1 = normal); the
+    read position is its running sum (a tape slowing or spinning up: pitch and tempo together)"""
+    pos = np.cumsum(curve); pos -= pos[0]
+    pos = np.clip(pos, 0, len(x) - 2); i = pos.astype(int); fr = pos - i
+    if x.ndim == 1: return x[i] * (1 - fr) + x[i + 1] * fr
+    return x[i] * (1 - fr)[:, None] + x[i + 1] * fr[:, None]
+
+
+def stop_curve(n, shape=1.6):
+    u = np.linspace(0, 1, n); return (1 - u) ** shape
+
+
+def start_curve(n, shape=0.6):
+    u = np.linspace(0, 1, n); return np.clip(u, 0, 1) ** shape
+
+
+# ---------------------------------------------------------------- the sounds
+def make_all(only=None):
+    rng = np.random.default_rng(1983)
+    S = {}                                                    # name -> (array, source, licence note)
+
+    def want(name): return not only or any(name.startswith(o) for o in only)
+
+    if want('copier_pass'):
+        base = recipe('copier_motor'); d = 2.3
+        x = np.zeros(int(d * SR)); place(x, base, 0.0)
+        r2 = np.random.default_rng(7)
+        place(x, stepper_whine(1.5, r2) * 0.9, 0.12)
+        place(x, lamp_buzz(0.95, r2) * fade(np.ones(int(0.95 * SR)), 0.06, 0.12), 0.25)
+        place(x, light_sweep(0.85, r2) * 1.2, 0.3)          # apex at 0.3 + 0.425 = 0.73 s
+        S['copier_pass'] = (x, 'recipe copier_motor (switch/push, vacuum/cleaner, drill/electric, drawer/wood, slide/paper) + numpy stepper whine, lamp buzz, light sweep', {'apex_s': 0.73})
+    if want('lid_slam'):
+        for k, r in enumerate(('lid_slam_a', 'lid_slam_b', 'lid_slam_c'), 1):
+            S[f'lid_slam_{"abc"[k - 1]}'] = (recipe(r), f'recipe {r}', {})
+    if want('paper_slide'):
+        for k in range(2): S[f'paper_slide_{k + 1}'] = (es('slide/paper', seed=k, st=-1 - 2 * k), 'earshot slide/paper', {})
+    if want('scissors'):
+        for k in range(3): S[f'scissors_snip_{k + 1}'] = (first_event(es('scissors/snip', seed=k), 0.3), 'earshot scissors/snip', {})
+        a = first_event(es('scissors/snip', seed=0), 0.3); b = first_event(es('scissors/snip', seed=2, st=1), 0.3)
+        x = np.zeros(int(0.62 * SR)); place(x, a, 0); place(x, b * 0.9, 0.25)
+        S['scissors_cut'] = (x, 'earshot scissors/snip x2', {})
+    if want('paper_tear'):
+        for k in range(2): S[f'paper_tear_{k + 1}'] = (es('paper/tear', seed=k), 'earshot paper/tear', {})
+        S['paper_rip'] = (cut_to(es('paper/rip', seed=0), 0.75, 0.12), 'earshot paper/rip (BigSoundBank "Torn paper #2")', {})
+    if want('tape_rip'):
+        for k in range(2): S[f'tape_rip_{k + 1}'] = (es('tape/peel', seed=k, dur=0.5 + 0.1 * k), 'earshot tape/peel', {})
+        S['tape_roll'] = (cut_to(es('tape/roll', seed=1), 0.9, 0.15), 'earshot tape/roll (BigSoundBank "Adhesive tape #3")', {})
+    if want('stamp'):
+        for k in range(3):
+            st = es('stamp/press', seed=k); th = es('thump/door', seed=k, st=-3)
+            x = np.zeros(max(len(st), len(th))); place(x, st, 0); place(x, th * 0.45 * np.abs(st).max() / (np.abs(th).max() + 1e-9), 0)
+            S[f'stamp_{k + 1}'] = (x, 'earshot stamp/press + thump/door (-3 st) under it', {})
+    if want('marker'):
+        for k, (seed, d) in enumerate(((0, 0.45), (1, 0.6), (2, 0.35)), 1):   # the loudest d s of each take: one stroke
+            m = es('marker/whiteboard', seed=seed); n = int(d * SR)
+            c = np.concatenate([[0.0], np.cumsum(m ** 2)]); i0 = int(np.argmax(c[n:] - c[:-n]))
+            S[f'marker_{k}'] = (fade(m[i0:i0 + n], 0.01, 0.06), f'earshot marker/whiteboard (seed {seed}, its loudest {d} s)', {})
+    if want('type'):
+        keys = [first_event(es('typewriter/key', seed=k), 0.2) for k in range(6)]
+        for k in range(4): S[f'type_key_{k + 1}'] = (keys[k], 'earshot typewriter/key (first strike)', {})
+        for nm, d in (('type_run_s', 0.5), ('type_run_m', 0.9), ('type_run_l', 1.4)):
+            x = np.zeros(int((d + 0.25) * SR)); t = 0.0; r = np.random.default_rng(int(d * 100))
+            while t < d:
+                place(x, keys[r.integers(0, 6)] * r.uniform(0.55, 1.0), t); t += r.uniform(0.055, 0.11)
+            S[nm] = (x, 'earshot typewriter/key strikes, 9-18 a second', {})
+        bell = cut_to(bank('fit/bell/small_bell', dur=0.9), 0.9, 0.3)
+        ret = recipe('typewriter_return')
+        x = np.zeros(int(1.5 * SR)); place(x, bell * 0.55, 0.0); place(x, ret, 0.08)
+        S['type_return'] = (x, 'earshot fit/bell/small_bell + recipe typewriter_return (zip_tie/pull, drawer/wood, typewriter/key)', {})
+    if want('cassette'):
+        btn = recipe('cassette_button')
+        S['cassette_play'] = (btn, 'recipe cassette_button (switch/push, stapler/desk, thump/soft)', {})
+        S['cassette_stop'] = (es('switch/push', seed=1, st=-7), 'earshot switch/push (-7 st)', {})
+    if want('tape_'):
+        take = load_take(os.path.join(ROOT, 'audio', 'score', 'T1.mp3')).mean(axis=1)
+        body = take[int(20.0 * SR):int(21.0 * SR)]
+        n = int(0.55 * SR); stop = tape_speed(take[int(21.0 * SR):int(22.0 * SR)], stop_curve(n))
+        stop = lp(stop, 6000) * np.linspace(1, 0.3, n)
+        x = np.concatenate([body, stop]); x = fade(x, 0.0, 0.02)
+        S['tape_stop'] = (x, 'the sting (T1, Lyria) through a tape stop: speed 1 -> 0 over 0.55 s', {})
+        n = int(0.3 * SR); st = tape_speed(take[int(30.0 * SR):int(31.0 * SR)], start_curve(n))
+        x = np.concatenate([st, take[int(30.0 * SR) + int(np.sum(start_curve(n))):][:int(0.6 * SR)]]); x = fade(x, 0.005, 0.05)
+        S['tape_start'] = (x, 'the sting (T1, Lyria) spinning up: speed 0 -> 1 over 0.3 s', {})
+    if want('crackle'):
+        p = os.path.join(TMP, 'crackle.wav')
+        a = es('crackle/vinyl', seed=0, dur=12, loop=True); b = es('crackle/vinyl', seed=1, dur=12, loop=True)
+        n = min(len(a), len(b)); x = np.stack([a[:n], b[:n]], axis=1)
+        S['crackle_bed'] = (x, 'earshot crackle/vinyl (two seeds, left and right; seamless 12 s loop)', {'bed': True})
+    if want('static'):
+        for k, d in enumerate((0.19, 0.11, 0.26), 1): S[f'static_{k}'] = (static_burst(d, 70 + k), 'numpy: radio static burst', {})
+    return S
+
+
+def finish(x, meta):
+    if meta.get('bed'): return peak_norm(x, -1.0)               # a loop keeps its seam: no trim, no fade
+    i0 = onset_index(x); y = fade(x[i0:].copy(), fin=0.002)
+    if 'apex_s' in meta: meta['apex_s'] = round(meta['apex_s'] - i0 / SR, 3)
+    while np.abs(y[-int(0.01 * SR):]).max() < undb(-70) * np.abs(y).max() and len(y) > SR // 10: y = y[:-int(0.01 * SR)]
+    return peak_norm(fade(y, fout=min(0.15, len(y) / SR * 0.3)), -1.0)
+
+
+def main():
+    only = sys.argv[1:] or None
+    os.makedirs(OUT, exist_ok=True)
+    plan_p = os.path.join(OUT, 'plan.json')
+    plan = json.load(open(plan_p)) if os.path.exists(plan_p) else {}
+    for name, (x, src, meta) in make_all(only).items():
+        y = finish(x, meta)
+        sf.write(os.path.join(OUT, name + '.flac'), y, SR, subtype='PCM_24')
+        e = {'file': f'audio/sfx/{name}.flac', 'source': src, 'dur_s': round(len(y) / SR, 3),
+             'peak_s': round(peak_time(y), 3), 'channels': 1 if y.ndim == 1 else y.shape[1]}
+        e.update({k: v for k, v in meta.items() if k != 'bed'})
+        if meta.get('bed'): e['bed'] = True
+        plan[name] = e
+        print(f"{name:16s} {e['dur_s']:5.2f} s  peak at {e['peak_s']:.3f} s  {src}")
+    json.dump(dict(sorted(plan.items())), open(plan_p, 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

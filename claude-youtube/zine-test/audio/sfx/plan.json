@@ -1,0 +1,270 @@
+{
+ "cassette_play": {
+  "file": "audio/sfx/cassette_play.flac",
+  "source": "recipe cassette_button (switch/push, stapler/desk, thump/soft)",
+  "dur_s": 0.158,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "cassette_stop": {
+  "file": "audio/sfx/cassette_stop.flac",
+  "source": "earshot switch/push (-7 st)",
+  "dur_s": 0.476,
+  "peak_s": 0.227,
+  "channels": 1
+ },
+ "copier_pass": {
+  "file": "audio/sfx/copier_pass.flac",
+  "source": "recipe copier_motor (switch/push, vacuum/cleaner, drill/electric, drawer/wood, slide/paper) + numpy stepper whine, lamp buzz, light sweep",
+  "dur_s": 2.031,
+  "peak_s": 0.641,
+  "channels": 1,
+  "apex_s": 0.651
+ },
+ "crackle_bed": {
+  "file": "audio/sfx/crackle_bed.flac",
+  "source": "earshot crackle/vinyl (two seeds, left and right; seamless 12 s loop)",
+  "dur_s": 12.0,
+  "peak_s": 7.939,
+  "channels": 2,
+  "bed": true
+ },
+ "lid_slam_a": {
+  "file": "audio/sfx/lid_slam_a.flac",
+  "source": "recipe lid_slam_a",
+  "dur_s": 0.486,
+  "peak_s": 0.033,
+  "channels": 1
+ },
+ "lid_slam_b": {
+  "file": "audio/sfx/lid_slam_b.flac",
+  "source": "recipe lid_slam_b",
+  "dur_s": 0.374,
+  "peak_s": 0.025,
+  "channels": 1
+ },
+ "lid_slam_c": {
+  "file": "audio/sfx/lid_slam_c.flac",
+  "source": "recipe lid_slam_c",
+  "dur_s": 0.693,
+  "peak_s": 0.055,
+  "channels": 1
+ },
+ "marker_1": {
+  "file": "audio/sfx/marker_1.flac",
+  "source": "earshot marker/whiteboard (seed 0, its loudest 0.45 s)",
+  "dur_s": 0.45,
+  "peak_s": 0.157,
+  "channels": 1
+ },
+ "marker_2": {
+  "file": "audio/sfx/marker_2.flac",
+  "source": "earshot marker/whiteboard (seed 1, its loudest 0.6 s)",
+  "dur_s": 0.599,
+  "peak_s": 0.307,
+  "channels": 1
+ },
+ "marker_3": {
+  "file": "audio/sfx/marker_3.flac",
+  "source": "earshot marker/whiteboard (seed 2, its loudest 0.35 s)",
+  "dur_s": 0.35,
+  "peak_s": 0.063,
+  "channels": 1
+ },
+ "paper_rip": {
+  "file": "audio/sfx/paper_rip.flac",
+  "source": "earshot paper/rip (BigSoundBank \"Torn paper #2\")",
+  "dur_s": 0.719,
+  "peak_s": 0.23,
+  "channels": 1
+ },
+ "paper_slide_1": {
+  "file": "audio/sfx/paper_slide_1.flac",
+  "source": "earshot slide/paper",
+  "dur_s": 0.334,
+  "peak_s": 0.251,
+  "channels": 1
+ },
+ "paper_slide_2": {
+  "file": "audio/sfx/paper_slide_2.flac",
+  "source": "earshot slide/paper",
+  "dur_s": 0.379,
+  "peak_s": 0.284,
+  "channels": 1
+ },
+ "paper_tear_1": {
+  "file": "audio/sfx/paper_tear_1.flac",
+  "source": "earshot paper/tear",
+  "dur_s": 0.609,
+  "peak_s": 0.289,
+  "channels": 1
+ },
+ "paper_tear_2": {
+  "file": "audio/sfx/paper_tear_2.flac",
+  "source": "earshot paper/tear",
+  "dur_s": 0.693,
+  "peak_s": 0.142,
+  "channels": 1
+ },
+ "scissors_cut": {
+  "file": "audio/sfx/scissors_cut.flac",
+  "source": "earshot scissors/snip x2",
+  "dur_s": 0.55,
+  "peak_s": 0.022,
+  "channels": 1
+ },
+ "scissors_snip_1": {
+  "file": "audio/sfx/scissors_snip_1.flac",
+  "source": "earshot scissors/snip",
+  "dur_s": 0.3,
+  "peak_s": 0.022,
+  "channels": 1
+ },
+ "scissors_snip_2": {
+  "file": "audio/sfx/scissors_snip_2.flac",
+  "source": "earshot scissors/snip",
+  "dur_s": 0.3,
+  "peak_s": 0.049,
+  "channels": 1
+ },
+ "scissors_snip_3": {
+  "file": "audio/sfx/scissors_snip_3.flac",
+  "source": "earshot scissors/snip",
+  "dur_s": 0.3,
+  "peak_s": 0.038,
+  "channels": 1
+ },
+ "stamp_1": {
+  "file": "audio/sfx/stamp_1.flac",
+  "source": "earshot stamp/press + thump/door (-3 st) under it",
+  "dur_s": 0.348,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "stamp_2": {
+  "file": "audio/sfx/stamp_2.flac",
+  "source": "earshot stamp/press + thump/door (-3 st) under it",
+  "dur_s": 0.372,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "stamp_3": {
+  "file": "audio/sfx/stamp_3.flac",
+  "source": "earshot stamp/press + thump/door (-3 st) under it",
+  "dur_s": 0.325,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "static_1": {
+  "file": "audio/sfx/static_1.flac",
+  "source": "numpy: radio static burst",
+  "dur_s": 0.19,
+  "peak_s": 0.123,
+  "channels": 1
+ },
+ "static_2": {
+  "file": "audio/sfx/static_2.flac",
+  "source": "numpy: radio static burst",
+  "dur_s": 0.11,
+  "peak_s": 0.072,
+  "channels": 1
+ },
+ "static_3": {
+  "file": "audio/sfx/static_3.flac",
+  "source": "numpy: radio static burst",
+  "dur_s": 0.26,
+  "peak_s": 0.1,
+  "channels": 1
+ },
+ "tape_rip_1": {
+  "file": "audio/sfx/tape_rip_1.flac",
+  "source": "earshot tape/peel",
+  "dur_s": 0.734,
+  "peak_s": 0.123,
+  "channels": 1
+ },
+ "tape_rip_2": {
+  "file": "audio/sfx/tape_rip_2.flac",
+  "source": "earshot tape/peel",
+  "dur_s": 0.811,
+  "peak_s": 0.018,
+  "channels": 1
+ },
+ "tape_roll": {
+  "file": "audio/sfx/tape_roll.flac",
+  "source": "earshot tape/roll (BigSoundBank \"Adhesive tape #3\")",
+  "dur_s": 0.897,
+  "peak_s": 0.708,
+  "channels": 1
+ },
+ "tape_start": {
+  "file": "audio/sfx/tape_start.flac",
+  "source": "the sting (T1, Lyria) spinning up: speed 0 -> 1 over 0.3 s",
+  "dur_s": 0.9,
+  "peak_s": 0.063,
+  "channels": 1
+ },
+ "tape_stop": {
+  "file": "audio/sfx/tape_stop.flac",
+  "source": "the sting (T1, Lyria) through a tape stop: speed 1 -> 0 over 0.55 s",
+  "dur_s": 1.55,
+  "peak_s": 0.581,
+  "channels": 1
+ },
+ "type_key_1": {
+  "file": "audio/sfx/type_key_1.flac",
+  "source": "earshot typewriter/key (first strike)",
+  "dur_s": 0.2,
+  "peak_s": 0.018,
+  "channels": 1
+ },
+ "type_key_2": {
+  "file": "audio/sfx/type_key_2.flac",
+  "source": "earshot typewriter/key (first strike)",
+  "dur_s": 0.2,
+  "peak_s": 0.018,
+  "channels": 1
+ },
+ "type_key_3": {
+  "file": "audio/sfx/type_key_3.flac",
+  "source": "earshot typewriter/key (first strike)",
+  "dur_s": 0.2,
+  "peak_s": 0.018,
+  "channels": 1
+ },
+ "type_key_4": {
+  "file": "audio/sfx/type_key_4.flac",
+  "source": "earshot typewriter/key (first strike)",
+  "dur_s": 0.2,
+  "peak_s": 0.018,
+  "channels": 1
+ },
+ "type_return": {
+  "file": "audio/sfx/type_return.flac",
+  "source": "earshot fit/bell/small_bell + recipe typewriter_return (zip_tie/pull, drawer/wood, typewriter/key)",
+  "dur_s": 1.5,
+  "peak_s": 0.031,
+  "channels": 1
+ },
+ "type_run_l": {
+  "file": "audio/sfx/type_run_l.flac",
+  "source": "earshot typewriter/key strikes, 9-18 a second",
+  "dur_s": 1.56,
+  "peak_s": 1.003,
+  "channels": 1
+ },
+ "type_run_m": {
+  "file": "audio/sfx/type_run_m.flac",
+  "source": "earshot typewriter/key strikes, 9-18 a second",
+  "dur_s": 1.09,
+  "peak_s": 0.587,
+  "channels": 1
+ },
+ "type_run_s": {
+  "file": "audio/sfx/type_run_s.flac",
+  "source": "earshot typewriter/key strikes, 9-18 a second",
+  "dur_s": 0.65,
+  "peak_s": 0.103,
+  "channels": 1
+ }
+}

@@ -1,0 +1,6 @@
+{"name": "cassette_button", "says": "the play key of a cassette deck pressed down, a chunky plastic and metal clunk",
+ "layers": [
+  {"sound": "switch/push", "pitch": -6, "gain": 0, "cut": [0, 0.16], "decay": 0.05},
+  {"sound": "stapler/desk", "pitch": -2, "gain": -12, "cut": [0, 0.2], "decay": 0.06},
+  {"sound": "thump/soft", "pitch": -2, "gain": -6}
+ ]}

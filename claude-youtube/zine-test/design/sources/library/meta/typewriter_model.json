@@ -1,0 +1,22 @@
+{
+ "id": "typewriter_model",
+ "archive": "Library of Congress",
+ "title": "Typewriter model",
+ "url": "https://www.loc.gov/item/2016821938/",
+ "date": "1909-01-01",
+ "created_published": [
+  "[between 1909 and 1920]"
+ ],
+ "rights": "No known restrictions on publication. For more information, see National Photo Company Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/275_npco.html",
+ "collection": "National Photo Company Collection (Library of Congress)",
+ "call_number": "LC-F81- 4620 [P&P]",
+ "image_source": "https://tile.loc.gov/storage-services/service/pnp/npcc/20400/20405v.jpg",
+ "w": 1024,
+ "h": 750,
+ "tags": [
+  "object",
+  "typewriter",
+  "machine",
+  "writing"
+ ]
+}

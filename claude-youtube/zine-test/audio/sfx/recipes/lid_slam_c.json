@@ -1,0 +1,6 @@
+{"name": "lid_slam_c", "says": "a photocopier lid slammed shut, a plastic and metal thunk",
+ "layers": [
+  {"sound": "boom/door", "pitch": 3, "gain": -2},
+  {"sound": "microwave/close", "pitch": -3, "gain": -3, "cut": [0, 0.45], "decay": 0.12},
+  {"sound": "switch/heater", "pitch": -4, "gain": -10}
+ ]}

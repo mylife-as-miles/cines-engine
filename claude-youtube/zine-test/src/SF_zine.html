@@ -36,6 +36,11 @@ canvas { display: block; }
                             S-curve (crushed blacks, blown whites, gritty mids), grey paper grain, toner
                             speckle, white drop-outs, drum streaks, lid shadow (o.lid), misregistration ghost
                             (o.ghost). Saturated pixels keep their spot colour with a brush texture.
+                            o.copies = n feeds the copy back through the copier n more times (generation
+                            loss): contrast climbs, greys crush, specks and streaks grow, edges soften, the
+                            sheet drifts (shrink + rotation) and dark borders creep in. In draw(), a mode
+                            suffix sets it ('sf2.c5'), or window.PLAN.copies. window.zineCopy(canvas, {copies,
+                            seed}) copies any canvas.
    prep(key,img,crop,outW,o)   halftone / threshold processing of a photo, cached: o.mode 'halftone' (AM dots
                             on a rotated screen, o.cell px, o.angle), 'mixed' (dots + gritty solid shadows),
                             'copy' (crushed continuous tone). o.bg null leaves paper transparent (dots only,
@@ -60,7 +65,7 @@ canvas { display: block; }
 
 const W = 1920, H = 1080, FPS = 24, STEP = 2, TAU = Math.PI * 2, DEG = Math.PI / 180;
 const INK = '#0a0a0a', TEAL = '#3ea7ad', ORANGE = '#ef6622', YELLOW = '#f6a43c';
-const PAPER_BW = [234, 232, 226], PAPER_COL = [231, 225, 212], TONER = [12, 12, 13];
+const PAPER_BW = [238, 236, 231], PAPER_COL = [235, 229, 216], TONER = [12, 12, 13];
 
 /* ---------- seeded randomness ---------- */
 function hash(...k) { let h = 2166136261 >>> 0; for (const x of k) { const s = String(x); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } h ^= 255; h = Math.imul(h, 16777619) >>> 0; } return h; }
@@ -124,11 +129,11 @@ function makeTextures() {
   }
   const fd = fx.getImageData(0, 0, W, H).data;
   PAPERTEX = new Uint8Array(W * H);
-  for (let i = 0; i < W * H; i++) PAPERTEX[i] = clamp(128 + (b1[i * 4] - 128) * 0.55 + (b2[i * 4] - 128) * 0.35 + (b3[i * 4] - 128) * 0.3 + (fd[i * 4] - 128) * 0.6, 0, 255);
+  for (let i = 0; i < W * H; i++) PAPERTEX[i] = clamp(128 + (b1[i * 4] - 128) * 0.35 + (b2[i * 4] - 128) * 0.3 + (b3[i * 4] - 128) * 0.35 + (fd[i * 4] - 128) * 0.9, 0, 255);
   // brush streaks for spot colour (stretched horizontally)
-  const br = layerAt(noiseCanvas(28, 300, 5), W, H), br2 = layerAt(noiseCanvas(120, 900, 6), W, H);
+  const br = layerAt(noiseCanvas(16, 160, 5), W, H), br2 = layerAt(noiseCanvas(60, 420, 6), W, H);
   BRUSH = new Uint8Array(W * H);
-  for (let i = 0; i < W * H; i++) BRUSH[i] = clamp(128 + (br[i * 4] - 128) * 1.6 + (br2[i * 4] - 128) * 0.7, 0, 255);
+  for (let i = 0; i < W * H; i++) BRUSH[i] = clamp(128 + (br[i * 4] - 128) * 0.9 + (br2[i * 4] - 128) * 0.35, 0, 255);
 }
 
 /* ---------- photocopy: the whole frame goes through the copier ---------- */
@@ -140,14 +145,14 @@ function dirt(ctx, s, o) {
   for (let i = 0; i < 110; i++) blob(ctx, r() * W, r() * H, 0.6 + r() * r() * 3.2, r);
   ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.lineWidth = 1.4;           // a couple of hairs
   for (let i = 0; i < 2; i++) { let x = r() * W, y = r() * H, a = r() * TAU; ctx.beginPath(); ctx.moveTo(x, y); for (let k = 0; k < 14; k++) { a += (r() - 0.5) * 0.7; x += Math.cos(a) * 6; y += Math.sin(a) * 6; ctx.lineTo(x, y); } ctx.stroke(); }
-  r = rng('speck', s, seed);                                          // toner specks (new every copy)
-  for (let i = 0; i < 320; i++) blob(ctx, r() * W, r() * H, 0.5 + r() * r() * 1.9, r);
-  for (let c = 0; c < 7; c++) { const cx = r() * W, cy = r() * H; for (let i = 0; i < 14; i++) blob(ctx, cx + (r() - 0.5) * 40, cy + (r() - 0.5) * 24, 0.5 + r() * 1.5, r); }
+  r = rng('speck', s, seed); const sp = o.speck || 1;                 // toner specks (new every copy)
+  for (let i = 0; i < 320; i++) blob(ctx, r() * W, r() * H, (0.5 + r() * r() * 1.9) * sp, r);
+  for (let c = 0; c < 7; c++) { const cx = r() * W, cy = r() * H; for (let i = 0; i < 14; i++) blob(ctx, cx + (r() - 0.5) * 40 * sp, cy + (r() - 0.5) * 24 * sp, (0.5 + r() * 1.5) * sp, r); }
   ctx.fillStyle = '#fff';                                             // drop-outs in the blacks
   for (let i = 0; i < 420; i++) blob(ctx, r() * W, r() * H, 0.5 + r() * r() * 1.8, r);
   const rs = rng('streak', seed);                                     // drum streaks
   for (let k = 0; k < 4; k++) {
-    const y = rs() * H, th = 1 + rs() * 2.2, a = 0.35 + 0.45 * rng('sa', s, k)();
+    const y = rs() * H, th = (1 + rs() * 2.2) * (o.speck || 1), a = 0.35 + 0.45 * rng('sa', s, k)();
     ctx.fillStyle = `rgba(0,0,0,${a})`;
     let x = -10; while (x < W) { const len = 60 + rs() * 500, gap = 20 + rs() * 260; ctx.fillRect(x, y + (rs() - 0.5) * 1.5, len, th); x += len + gap; }
   }
@@ -164,6 +169,18 @@ function dirt(ctx, s, o) {
   ctx.restore();
 }
 function photocopy(s, o) {
+  copyPass(s, o);
+  const n = Math.max(0, Math.floor(o.copies || 0));
+  for (let k = 1; k <= n; k++) {               // copy of a copy: feed the last copy back through the copier
+    const r = rng('gen', k, o.dust || 0);
+    sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalCompositeOperation = 'source-over'; sctx.globalAlpha = 1; sctx.filter = 'none';
+    sctx.fillStyle = '#2a2a2a'; sctx.fillRect(0, 0, W, H);                   // the lid edge: creeps in as dark borders
+    sctx.translate(W / 2 + (r() - 0.5) * 8, H / 2 + (r() - 0.5) * 6); sctx.rotate((r() - 0.5) * 0.7 * DEG); sctx.scale(0.993, 0.993);
+    sctx.drawImage(OUT, -W / 2, -H / 2); sctx.setTransform(1, 0, 0, 1, 0, 0);
+    copyPass(s * 31 + k * 7919, { ...o, lo: (o.lo ?? 62) + 5 * k, hi: Math.max((o.lo ?? 62) + 5 * k + 40, (o.hi ?? 200) - 6 * k), spread: 0.9 + 0.12 * k, grain: (o.grain ?? 0.3) * (1 + 0.08 * k), ghost: null, lid: null, speck: 1 + 0.22 * k });
+  }
+}
+function copyPass(s, o) {
   dirt(sctx, s, o);
   wctx.save(); wctx.setTransform(1, 0, 0, 1, 0, 0);
   wctx.globalCompositeOperation = 'source-over'; wctx.globalAlpha = 1; wctx.filter = `blur(${o.spread ?? 0.9}px)`;
@@ -180,12 +197,12 @@ function photocopy(s, o) {
       const R_ = d[i], G = d[i + 1], B = d[i + 2];
       const L = (R_ * 77 + G * 151 + B * 28) >> 8;
       const n = NOISE[row | ((x + ox) & 1023)] - 128;
-      const pf = 1 + (PAPERTEX[q] - 128) * 0.0012;
+      const pf = 1 + (PAPERTEX[q] - 136) * 0.00042 + n * 0.00022;
       let v = (L + n * gA - lo) / span; v = v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v);
       let a = tr + (pr * pf - tr) * v, b = tg + (pg * pf - tg) * v, c = tb + (pb * pf - tb) * v;
       const mx = R_ > G ? (R_ > B ? R_ : B) : (G > B ? G : B), mn = R_ < G ? (R_ < B ? R_ : B) : (G < B ? G : B), C = mx - mn;
       if (C > 18) {
-        const k = C > 60 ? 1 : (C - 18) / 42, bf = (0.86 + BRUSH[q] * 0.0011) * (1 + n * 0.0011) * pf;
+        const k = C > 60 ? 1 : (C - 18) / 42, bf = (0.9 + BRUSH[q] * 0.0008) * (1 + n * 0.0009) * pf;
         a += (R_ * bf * pr / 255 - a) * k; b += (G * bf * pg / 255 - b) * k; c += (B * bf * pb / 255 - c) * k;
       }
       d[i] = a; d[i + 1] = b; d[i + 2] = c;
@@ -398,9 +415,10 @@ function typewriter(ctx, lines, x, y, size, seed, nChars = Infinity, o = {}) {
   for (let li = 0; li < lines.length; li++) for (let ci = 0; ci < lines[li].length; ci++) {
     if (count++ >= nChars) return;
     const ch = lines[li][ci]; if (ch === ' ') continue;
-    const r = rng('tw', seed, li, ci), ink = 0.62 + 0.38 * r(), dx = (r() - 0.5) * 1.4, dy = (r() - 0.5) * 2 + (r() < 0.04 ? 2.5 : 0);
+    const r = rng('tw', seed, li, ci), ink = 0.8 + 0.2 * r(), dx = (r() - 0.5) * 1.4, dy = (r() - 0.5) * 2 + (r() < 0.04 ? 2.5 : 0);
     ctx.fillStyle = o.color || INK; ctx.globalAlpha = ink;
     ctx.fillText(ch, x + ci * cw + dx, y + li * lead + dy);
+    ctx.globalAlpha = ink * 0.7; ctx.fillText(ch, x + ci * cw + dx + 0.7, y + li * lead + dy + 0.3);   // ribbon bleed
     if (r() < 0.14) { ctx.globalAlpha = ink * 0.55; ctx.fillText(ch, x + ci * cw + dx + 1, y + li * lead + dy + 0.6); }
   }
   ctx.globalAlpha = 1;
@@ -428,7 +446,7 @@ function crossOut(ctx, boxes, i0, i1, id, s, prog = 1, o = {}) {
 const SRC = {
   station: '../design/sources/loc_2014681501_wireless_station.jpg',
   camera: '../design/sources/loc_2014684108_subaquatic_camera.jpg',
-  crowd: '../design/sources/loc_2014689857_crowd.jpg',
+  crowd: '../design/sources/loc_2014689857_crowd_master_2600.jpg',
   launch: '../design/sources/nasa_6900540_apollo11_launch.jpg',
   moon: '../design/sources/nasa_as11-44-6667_full_moon.jpg',
 };
@@ -439,13 +457,25 @@ const POLY = {   // scissor lines, normalised to the whole source image
 };
 const MOON = { cx: 0.5136, cy: 0.4458, r: 0.3597 };   // the disc in as11-44-6667, normalised to width
 
+/* fire: billowing puffs with flame tongues on top, re-seeded every step (flicker); a Path2D */
+function firePath(cx, cy, k, id, s) {
+  const r = rng('fire', id, s), p = new Path2D();
+  const puffs = [[0, 60, 210], [-190, 120, 150], [190, 110, 160], [-110, -70, 150], [120, -80, 160], [0, -150, 150], [-260, 10, 110], [270, 0, 115], [-60, 200, 150], [90, 220, 140]];
+  for (const [x, y, rad] of puffs) { const rr = rad * k * (0.9 + 0.2 * r()); p.moveTo(cx + x * k + rr, cy + y * k); p.arc(cx + x * k + (r() - 0.5) * 12, cy + y * k + (r() - 0.5) * 12, rr, 0, TAU); }
+  for (let i = 0; i < 7; i++) {                         // tongues, drawn clockwise so they join the puffs
+    const bx = cx + (-300 + i * 100 + (r() - 0.5) * 40) * k, by = cy + (-120 + Math.abs(i - 3) * 40) * k, hw = (55 + r() * 30) * k, ht = (150 + r() * 170) * k * (1 - Math.abs(i - 3) * 0.12);
+    p.moveTo(bx - hw, by); p.quadraticCurveTo(bx - hw * 0.4, by - ht * 0.5, bx + (r() - 0.5) * hw, by - ht); p.quadraticCurveTo(bx + hw * 0.5, by - ht * 0.45, bx + hw, by); p.closePath();
+  }
+  return p;
+}
+
 /* =====================================================================================================
    SCENES. Each takes (ctx, lt, s): lt = local time in seconds (quantised to 12 fps; 99 = fully built),
    s = the 12 fps step (boil seed). Returns photocopy options.
    ===================================================================================================== */
 function sceneTitle(ctx, lt, s) {
   // stripe wedge, top left
-  piece(ctx, s, 'A.str', 0, 0, 0, S(lt, 0.17), c => { const Q = cutShape([[-40, -40], [600, -40], [-40, 500]], 'scs', 11); stripesIn(c, Q, 26, 24, 45); });
+  piece(ctx, s, 'A.str', 0, 0, 0, S(lt, 0.17), c => { const Q = cutShape([[-40, -40], [440, -40], [-40, 360]], 'scs', 11); stripesIn(c, Q, 26, 24, 45); });
   // dot-screen sheet under the station
   piece(ctx, s, 'A.dot', 380, 790, 2, E(lt, 0.25, 0.25, [0, 420, 0]), c => {
     const Q = cutShape(rectPoly(-400, -230, 830, 560, 12, 3), 'ctcc', 21); sheet(c, Q, '#fff');
@@ -457,10 +487,11 @@ function sceneTitle(ctx, lt, s) {
     sheet(c, Q, INK, { shadow: 0 }); tornRim(c, Q, '#fff', 7, 31);
   });
   // the wireless station, cut out, with its broadcast doodled on
-  piece(ctx, s, 'A.sta', 60, 150, -1.2, E(lt, 0.33, 0.5, [0, 820, -3]), c => {
+  piece(ctx, s, 'A.sta', 120, 232, -1.2, E(lt, 0.33, 0.5, [0, 820, -3]), c => {
     photoPiece(c, 'station', POLY.station, 'c', 41);
-    const [tx, ty] = toLocal('station', 0.57, 0.085), p = P(lt, 1.5, 0.5);
-    if (p > 0) overInk(c, (d, col) => doodle(d, DOODLE.arcs(tx, ty, [58, 108, 165, 228], -158, -22, rng('arc', s)), 'A.arcs', s, { w: 8, color: col, prog: p }));
+    const M = (x, y) => toLocal('station', x, y), [tx, ty] = M(0.57, 0.085), p = P(lt, 1.5, 0.5), pm = P(lt, 1.3, 0.2);
+    if (pm > 0) overInk(c, (d, col) => doodle(d, [[M(.552, .335), M(.561, .2), M(.569, .088)], [M(.588, .335), M(.578, .2), M(.571, .088)], DOODLE.zig(...M(.556, .32), ...M(.57, .11), 9, 9, rng('mz', 1))], 'A.mast', s, { w: 5, color: col, prog: pm, smooth: false }));
+    if (p > 0) overInk(c, (d, col) => doodle(d, DOODLE.arcs(tx, ty, [48, 90, 136, 184], -162, -18, rng('arc', s)), 'A.arcs', s, { w: 8, color: col, prog: p }));
   });
   // the full moon on the black, big dots, taped
   piece(ctx, s, 'A.moon', 1525, 300, -4, S(lt, 0.83), c => {
@@ -470,20 +501,20 @@ function sceneTitle(ctx, lt, s) {
     if (lt >= 1.08) tape(c, 215, 175, 140, 44, -38, 8, true);
   });
   // arrow, station -> moon, across paper and black
-  { const p = P(lt, 1.9, 0.33); if (p > 0) overInk(ctx, (d, col) => doodle(d, DOODLE.arrow(560, 250, 1225, 330, -0.16, rng('arw', 1)), 'A.arrow', s, { w: 9, color: col, prog: p })); }
+  { const p = P(lt, 1.9, 0.33); if (p > 0) overInk(ctx, (d, col) => doodle(d, DOODLE.arrow(610, 200, 1230, 300, -0.16, rng('arw', 1)), 'A.arrow', s, { w: 9, color: col, prog: p })); }
   // labels
   piece(ctx, s, 'A.l1', 990, 655, -2.5, S(lt, 1.17), c => label(c, 'test', { size: 210, seed: 3 }));
   piece(ctx, s, 'A.l2', 1060, 832, 1.4, E(lt, 1.33, 0.33, [900, 0, 0]), c => label(c, 'transmission', { size: 116, seed: 4, inv: true }));
   // typed slip over the station's foot
-  piece(ctx, s, 'A.tw', 545, 905, 1.3, E(lt, 1.75, 0.33, [0, 300, 0]), c => {
+  piece(ctx, s, 'A.tw', 400, 935, 1.3, E(lt, 1.75, 0.33, [0, 300, 0]), c => {
     const Q = cutShape(rectPoly(-10, -62, 600, 150, 6, 9), 'tccc', 9, { tAmp: 4 }); sheet(c, Q, '#fff');
     const lines = ['ch.00 ............. a style test', 'if this were a real transmission', 'you would be told what to feel.'];
-    typewriter(c, lines, 18, -12, 27, 'A', lt >= 99 ? 1e9 : Math.floor(P(lt, 2.0, 0.9) * 96));
+    typewriter(c, lines, 18, -12, 28, 'A', lt >= 99 ? 1e9 : Math.floor(P(lt, 2.0, 0.9) * 96));
     if (lt >= 2.0) tape(c, 560, -40, 110, 38, 62, 12);
   });
   // hand-printed capitals, one word crossed out
   { const words = 'THIS IS ONLY A TEST', shown = lt >= 99 ? 99 : (lt < 2.2 ? 0 : lt < 2.35 ? 4 : lt < 2.5 ? 7 : lt < 2.65 ? 12 : 99);
-    if (shown) piece(ctx, s, 'A.hand', 1000, 985, -2, [0, 0, 0], c => { const b = hand(c, words, 0, 0, 70, 'A', s, { count: shown }); const p = P(lt, 2.8, 0.17); if (p > 0) crossOut(c, b, 8, 11, 'A.x', s, p, { w: 9 }); }); }
+    if (shown) piece(ctx, s, 'A.hand', 1070, 990, -2, [0, 0, 0], c => { const b = hand(c, words, 0, 0, 68, 'A', s, { count: shown }); const p = P(lt, 2.8, 0.17); if (p > 0) crossOut(c, b, 8, 11, 'A.x', s, p, { w: 9 }); }); }
   // small marks
   if (lt >= 2.4) overInk(ctx, (d, col) => { doodle(d, [DOODLE.star(1850, 600, 34, rng('st', 1))], 'A.star', s, { w: 6, color: col }); doodle(d, DOODLE.cross(1830, 860, 18, rng('cr', 1)), 'A.cx', s, { w: 6, color: col }); });
   return { lid: 'right', dust: 1 };
@@ -495,34 +526,33 @@ function sceneObject(ctx, lt, s) {
   // the rounded photo frame: black card, a pool of white dots
   piece(ctx, s, 'B.frm', 640, 585, 1.6, E(lt, 0.08, 0.42, [-1100, 0, -6]), c => {
     const Q = roundRectPoly(-380, -410, 760, 820, 52, 3); sheet(c, Q, INK, { shadow: 0 });
-    dotsIn(c, Q, 17, 45, (u, v) => clamp(0.62 - Math.hypot((u - 0.5) * 1.3, (v - 0.86) * 1.9), 0, 1) * 1.25, '#fff');
+    dotsIn(c, Q, 16, 45, (u, v) => clamp(0.42 - Math.hypot((u - 0.5) * 1.5, (v - 0.97) * 2.6), 0, 1) * 1.5, '#fff');
   });
   // the cut-out object with a face drawn onto it
-  piece(ctx, s, 'B.cam', 250, 58, -2.2, E(lt, 0.42, 0.33, [40, -700, 8]), c => {
+  piece(ctx, s, 'B.cam', 250, 96, -2.2, E(lt, 0.42, 0.33, [40, -700, 8]), c => {
     photoPiece(c, 'camera', POLY.camera, 'c', 51);
     const M = (x, y) => toLocal('camera', x, y), r = rng('face', s);
     const pe = P(lt, 0.9, 0.25), pm = P(lt, 1.1, 0.2), pb = P(lt, 1.3, 0.12), pmo = P(lt, 1.4, 0.25), pa = P(lt, 1.6, 0.2), pw = P(lt, 1.8, 0.25);
+    // the face is drawn in plain ink on the pale box; ties and sound waves cross the black frame, so they use overInk
+    if (pm > 0) {             // a bandit mask with two eye holes
+      const m = [M(.252, .556), M(.38, .545), M(.513, .552), M(.517, .648), M(.38, .655), M(.25, .652)];
+      inkFill(c, m, hash('mask', s), { wob: 3.5 });
+      for (const ex of [.318, .447]) { const [x, y] = M(ex, .6); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x, y, 40 + r() * 3, 33 + r() * 3, (r() - 0.5) * 0.3, 0, TAU); c.fill(); }
+    }
+    if (pe > 0) for (const [k, ex] of [[0, .318], [1, .447]]) {   // eyes: outlines and scribbled pupils
+      const [x, y] = M(ex, .6);
+      doodle(c, [DOODLE.circle(x, y, 40, 33, rng('eye', k, s))], 'B.eye' + k, s, { w: 5, prog: pe });
+      doodle(c, [DOODLE.scribble(x + 12, y + 5, 13, 14, 0.22, 1.2, rng('pup', k, s))], 'B.pup' + k, s, { w: 7, smooth: false, prog: pe });
+    }
+    if (pb > 0) doodle(c, [[M(.27, .53), M(.30, .515), M(.345, .535)], [M(.42, .535), M(.465, .512), M(.50, .525)]], 'B.brow', s, { w: 9, prog: pb });
+    if (pmo > 0) {            // a stitched grin
+      const up = [M(.29, .69), M(.34, .705), M(.40, .708), M(.47, .688)], lo = [M(.30, .695), M(.36, .745), M(.42, .74), M(.465, .695)];
+      const teeth = []; for (let k = 1; k < 7; k++) { const u = k / 7, xx = .29 + .18 * u; teeth.push([M(xx, .695), M(xx + (r() - 0.5) * .006, .728 - Math.abs(u - 0.5) * .04)]); }
+      doodle(c, [up, lo, ...teeth], 'B.mouth', s, { w: 6, prog: pmo });
+    }
     overInk(c, (d, col) => {
-      if (pm > 0) {           // a bandit mask with two eye holes, ties flapping off the left
-        const m = [M(.252, .556), M(.38, .545), M(.513, .552), M(.517, .648), M(.38, .655), M(.25, .652)];
-        d.globalAlpha = 1; inkFill(d, m, hash('mask', s), { color: col, wob: 3.5 });
-        d.save(); d.globalCompositeOperation = 'destination-out';
-        for (const ex of [.318, .447]) { const [x, y] = M(ex, .6); d.beginPath(); d.ellipse(x, y, 40 + r() * 3, 33 + r() * 3, (r() - 0.5) * 0.3, 0, TAU); d.fill(); }
-        d.restore();
-        doodle(d, [[M(.25, .585), M(.215, .56), M(.19, .585), M(.16, .55)], [M(.25, .615), M(.22, .64), M(.185, .62), M(.155, .655)]], 'B.ties', s, { w: 7, color: col, prog: pm });
-      }
-      if (pe > 0) {           // eyes: outlines and scribbled pupils
-        for (const [k, ex] of [[0, .318], [1, .447]]) { const [x, y] = M(ex, .6); doodle(d, [DOODLE.circle(x, y, 40, 33, rng('eye', k, s))], 'B.eye' + k, s, { w: 5, color: col, prog: pe }); doodle(d, [DOODLE.scribble(x + 12, y + 6, 14, 14, 0.4, 0.6, rng('pup', k, s))], 'B.pup' + k, s, { w: 5, color: col, smooth: false, prog: pe }); }
-      }
-      if (pb > 0) doodle(d, [[M(.27, .53), M(.30, .515), M(.345, .535)], [M(.42, .535), M(.465, .512), M(.50, .525)]], 'B.brow', s, { w: 9, color: col, prog: pb });
-      if (pmo > 0) {          // a stitched grin
-        const up = [M(.29, .69), M(.34, .705), M(.40, .708), M(.47, .688)], lo = [M(.30, .695), M(.36, .745), M(.42, .74), M(.465, .695)];
-        const teeth = []; for (let k = 1; k < 7; k++) { const u = k / 7; const xx = .29 + .18 * u; teeth.push([M(xx, .695), M(xx + (r() - 0.5) * .006, .728 - Math.abs(u - 0.5) * .04)]); }
-        doodle(d, [up, lo, ...teeth], 'B.mouth', s, { w: 6, color: col, prog: pmo });
-      }
-      if (pa > 0) {           // an antenna with a spark
-        const [ax, ay] = M(.435, .162); doodle(d, [DOODLE.zig(ax, ay, ax + 30, ay - 125, 6, 10, rng('ant', s)), DOODLE.star(ax + 34, ay - 150, 26, rng('sp', s))], 'B.ant', s, { w: 6, color: col, prog: pa, smooth: false });
-      }
+      if (pm > 0) doodle(d, [[M(.25, .585), M(.215, .56), M(.19, .585), M(.16, .55)], [M(.25, .615), M(.22, .64), M(.185, .62), M(.155, .655)]], 'B.ties', s, { w: 7, color: col, prog: pm });
+      if (pa > 0) { const [ax, ay] = M(.435, .162); doodle(d, [DOODLE.zig(ax, ay, ax + 70, ay - 50, 5, 8, rng('ant', s)), DOODLE.star(ax + 88, ay - 64, 20, rng('sp', s))], 'B.ant', s, { w: 6, color: col, prog: pa, smooth: false }); }
       if (pw > 0) { const [wx, wy] = M(.665, .64); doodle(d, DOODLE.arcs(wx, wy, [62, 100, 140], -38, 38, rng('wv', s)), 'B.waves', s, { w: 7, color: col, prog: pw }); }
     });
   });
@@ -553,22 +583,21 @@ function sceneColour(ctx, lt, s) {
   // stripes, lower right
   piece(ctx, s, 'C.str', 1690, 700, 4, S(lt, 0.4), c => { const Q = cutShape(rectPoly(-280, -150, 600, 300, 10, 6), 'c', 16); stripesIn(c, Q, 24, 22, -45); });
   // orange fire behind the rocket (re-drawn every step, so it flickers)
-  piece(ctx, s, 'C.fire', 1060, 700, 0, S(lt, 0.92), c => {
-    const fire = (R0, k, sd) => { const Q = [], r = rng('fire', sd, s); const n = 15, ph = r() * TAU; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * TAU + ph * 0.02, tip = i % 2 === 0, up = Math.max(0, -Math.sin(a)); const rr = R0 * (tip ? 1 + 0.25 * r() + 0.45 * up * r() : 0.68 + 0.12 * r()); Q.push([Math.cos(a) * rr * 1.08, Math.sin(a) * rr * (1 + 0.35 * up) * k]); } return Q; };
-    const o = fire(330, 1, 1), yel = fire(185, 0.9, 2).map(p => [p[0], p[1] + 40]);
-    c.save(); c.translate(7, -5); c.fillStyle = ORANGE; path(c, catmull([...o, o[0]], 3)); c.fill(); c.fillStyle = YELLOW; path(c, catmull([...yel, yel[0]], 3)); c.fill(); c.restore();
-    dotsIn(c, catmull([...o, o[0]], 3), 16, 45, (u, v) => clamp(Math.hypot(u - 0.5, (v - 0.55) * 1.1) * 2.4 - 0.55, 0, 0.8));
+  piece(ctx, s, 'C.fire', 1065, 640, 0, S(lt, 0.92), c => {
+    const fo = firePath(0, 0, 1, 'fo', s), fy = firePath(0, 70, 0.55, 'fy', s);
+    c.save(); c.translate(8, -6); c.fillStyle = ORANGE; c.fill(fo); c.fillStyle = YELLOW; c.fill(fy); c.restore();   // spot colour, off register
+    c.save(); c.clip(fo); dotField(c, -420, -420, 840, 760, 16, 30, (u, v) => clamp(Math.hypot(u - 0.5, (v - 0.62) * 1.2) * 1.9 - 0.42, 0, 0.7)); c.restore();
   });
   // the rocket, cut out
   piece(ctx, s, 'C.rkt', 820, 26, 0.7, E(lt, 0.5, 0.58, [0, 900, 0]), c => photoPiece(c, 'launch', POLY.launch, 'ccccccccccccccccccccttcccccc', 71));
   // the crowd from behind, a torn strip along the bottom
   piece(ctx, s, 'C.crowd', -30, 768, -1.3, E(lt, 0.25, 0.42, [0, 420, 0]), c => {
     const p = PREP.crowd, Q = CUTS.crowd || (CUTS.crowd = cutShape([[0, 0], [1990, 0], [1990, 345], [0, 345]], 'tctc', 81, { tAmp: 8 }));
-    sheet(c, Q, '#fff'); c.save(); path(c, Q); c.clip(); c.drawImage(p.cv, 0, 0, 1990, 1990 * p.outH / p.outW); c.restore();
+    sheet(c, Q, '#fff'); c.save(); path(c, Q); c.clip(); c.drawImage(p.cv, 0, -20); c.restore();
   });
   if (lt >= 0.75) { tape(ctx, 70, 790, 140, 46, -58, 31); tape(ctx, 1860, 770, 150, 46, 52, 32); }
   // labels
-  piece(ctx, s, 'C.l1', 1300, 160, 2.5, S(lt, 1.1), c => label(c, 'test transmission', { size: 84, seed: 11, inv: true }));
+  piece(ctx, s, 'C.l1', 1262, 150, 2.5, S(lt, 1.1), c => label(c, 'test transmission', { size: 76, seed: 11, inv: true }));
   piece(ctx, s, 'C.l2', 1420, 258, -1.5, E(lt, 1.25, 0.25, [500, 0, 0]), c => label(c, 'ch.00 / in colour', { size: 46, seed: 12 }));
   // typed slip
   piece(ctx, s, 'C.tw', 1350, 360, -2, E(lt, 1.4, 0.25, [600, 0, 0]), c => {
@@ -588,9 +617,9 @@ function sceneColour(ctx, lt, s) {
 
 function sceneEnd(ctx, lt, s) {
   ctx.fillStyle = INK; ctx.fillRect(-40, -40, W + 80, H + 80);
-  piece(ctx, s, 'D.l1', 560, 560, -2, S(lt, 0), c => label(c, 'test transmission', { size: 120, seed: 21 }));
-  piece(ctx, s, 'D.tw', 720, 660, 1.5, S(lt, 0.17), c => { const Q = cutShape(rectPoly(0, 0, 420, 70, 5, 22), 'cctc', 22, { tAmp: 4 }); sheet(c, Q, '#fff', { shadow: 0 }); typewriter(c, ['end of test.'], 22, 47, 30, 'D'); });
-  overInk(ctx, (d, col) => doodle(d, DOODLE.arcs(1460, 520, [50, 90, 135], -60, 60, rng('ea', s)), 'D.arcs', s, { w: 8, color: col }));
+  piece(ctx, s, 'D.l1', 430, 560, -2, S(lt, 0), c => label(c, 'test transmission', { size: 124, seed: 21 }));
+  piece(ctx, s, 'D.tw', 820, 650, 1.5, S(lt, 0.17), c => { const Q = cutShape(rectPoly(0, 0, 330, 70, 5, 22), 'cctc', 22, { tAmp: 4 }); sheet(c, Q, '#fff', { shadow: 0 }); typewriter(c, ['end of test.'], 22, 47, 30, 'D'); });
+  overInk(ctx, (d, col) => doodle(d, DOODLE.arcs(1555, 470, [44, 84, 126], -55, 55, rng('ea', s)), 'D.arcs', s, { w: 8, color: col }));
   return { dust: 4 };
 }
 
@@ -618,6 +647,8 @@ function render(what, lt, s) {
 }
 window.draw = (mode, t) => {
   const { s, tq } = clock(t);
+  const mm = /^(\w+?)(?:\.c(\d+))?$/.exec(mode) || [mode, mode];       // 'sf2.c5' = sf2, copied 5 more times
+  mode = mm[1]; const copies = mm[2] !== undefined ? +mm[2] : (window.PLAN && window.PLAN.copies) || 0;
   let what, lt = 99, o;
   if (mode === 'sf1') what = 'title'; else if (mode === 'sf2') what = 'object'; else if (mode === 'sf3') what = 'colour';
   else {
@@ -629,7 +660,15 @@ window.draw = (mode, t) => {
   const gr = rng('ghost', s)();                                         // now and then the copy slips
   if (mode === 'ident' && gr < 0.1) o.ghost = [4 + gr * 40, -2 - gr * 20, 0.45];
   if (mode === 'sf1') o.ghost = null;
+  o.copies = copies;
   photocopy(s, o);
+};
+// Any canvas through the copier: window.zineCopy(src, {copies, seed, paper:[r,g,b]}) -> a new 1920x1080 canvas.
+window.zineCopy = (src, opt = {}) => {
+  sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.globalCompositeOperation = 'source-over'; sctx.globalAlpha = 1; sctx.filter = 'none';
+  sctx.fillStyle = '#fff'; sctx.fillRect(0, 0, W, H); sctx.drawImage(src, 0, 0, W, H);
+  photocopy(opt.seed || 0, { dust: opt.seed || 0, paper: opt.paper, copies: opt.copies || 0 });
+  const c = mk(W, H); c.getContext('2d').drawImage(OUT, 0, 0); return c;
 };
 
 /* ---------- load ---------- */
@@ -639,12 +678,12 @@ window.draw = (mode, t) => {
   makeTextures();
   const mw = IM.moon.naturalWidth, mh = IM.moon.naturalHeight, mr = MOON.r * mw * 1.0;
   const mcrop = [(MOON.cx * mw - mr) / mw, (MOON.cy * mh - mr) / mh, 2 * mr / mw, 2 * mr / mh];
-  prep('station', 'station', [0.27, 0.06, 0.70, 0.77], 630, { mode: 'mixed', cell: 8, angle: 45, lo: 0.14, hi: 0.86, thr: 0.8, bg: '#fff' });
-  prep('moonA', 'moon', mcrop, 540, { mode: 'halftone', cell: 14, angle: 45, lo: 0.22, hi: 0.95, gamma: 1.2, bg: '#fff', min: 0.05 });
+  prep('station', 'station', [0.27, 0.06, 0.70, 0.77], 630, { mode: 'copy', lo: 0.2, hi: 0.78, gamma: 0.9, bg: '#fff' });
+  prep('moonA', 'moon', mcrop, 540, { mode: 'halftone', cell: 14, angle: 45, lo: 0.3, hi: 0.92, gamma: 1.5, bg: '#fff', min: 0.05 });
   prep('moonC', 'moon', mcrop, 490, { mode: 'halftone', cell: 13, angle: 15, lo: 0.25, hi: 0.95, gamma: 1.3, bg: null, min: 0.08 });
-  prep('camera', 'camera', [0.20, 0.12, 0.56, 0.70], 760, { mode: 'mixed', cell: 8, angle: 45, lo: 0.08, hi: 0.92, thr: 0.78, bg: '#fff' });
+  prep('camera', 'camera', [0.20, 0.12, 0.56, 0.70], 760, { mode: 'mixed', cell: 9, angle: 45, lo: 0.16, hi: 0.8, gamma: 0.85, thr: 0.8, bg: '#fff' });
   prep('launch', 'launch', [0.28, 0.0, 0.50, 0.54], 567, { mode: 'mixed', cell: 8, angle: 45, lo: 0.15, hi: 0.9, thr: 0.8, bg: '#fff' });
-  prep('crowd', 'crowd', [0.05, 0.79, 0.68, 0.18], 1000, { mode: 'mixed', cell: 7, angle: 45, lo: 0.08, hi: 0.85, thr: 0.62, bg: '#fff' });
+  prep('crowd', 'crowd', [0.05, 0.775, 0.68, 0.2], 1990, { mode: 'copy', lo: 0.04, hi: 0.62, gamma: 0.85, bg: '#fff' });
   window.READY = true;
 })().catch(e => { console.error(e.message || e); });
 </script>
