@@ -38,7 +38,7 @@
         draw(c) { const t = c.t; MUM.softKitchen(c, 0.45, 12); MUM.card(c, 'translateCard', { x: 960, y: 540, scale: 1.0, from: 'MUM', to: 'ENGLISH', k: seg(t, T.translate - 0.2, T.translate + 0.3), time: t }); } },
       { at: T.because, name: '"a second language hiding in all of this": Mum\'s thread scrolling, small hearts rising from every bubble', in: 'cut',
         draw(c) {
-          const t = c.t; YC.ground(c, 'rose'); MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '21:45', t, messages: MUM.thread(5), scrollN: 4.99 * (1 - seg(t, T.because + 0.3, T.rose - 0.4)) });
+          const t = c.t; YC.ground(c, 'rose'); MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '21:45', t, messages: MUM.thread(5), scroll: 2400 * (1 - ease.inOutSine(seg(t, T.because + 0.3, T.rose - 0.3))) });
           const hk = seg(t, T.hiding, T.hiding + 0.6); if (hk > 0) for (let i = 0; i < 9; i++) { const u = ((t - T.hiding) * 0.5 + i / 9) % 1, x = 720 + (i * 97) % 480, y = 900 - u * 800; c.g.save(); c.g.globalAlpha = hk * Math.sin(u * Math.PI); GFX.heart(c.g, x, y, 0.5 + (i % 3) * 0.12, '#E5534B'); c.g.restore(); }
         } },
       { at: T.rose, name: 'flip: "Good morning! Have a blessed day" means "I thought of you this morning"', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04 },

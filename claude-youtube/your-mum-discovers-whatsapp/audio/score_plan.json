@@ -1,5 +1,5 @@
 {
- "note": "Your Mum Discovers WhatsApp: draft plan (takes only; the beds are written after listening).",
+ "note": "Your Mum Discovers WhatsApp's music: the series' warm, playful colour made light and universal for an international episode (ukulele, pizzicato strings, a light acoustic guitar, upright bass, brushed percussion and a shaker, a cheeky clarinet and bassoon; no regional flavour, no vocals), a held suspense note for Mum typing, a tender bed for the translation and the three small things, and a closing take that ends on its own chord on the end screen. Six Lyria 3.5 requests of eight (tools/lyria.py; audio/score/requests.json), heard with tools/score_check.py (audio/score/check.json). T3 and T6 (asked for one held note) came back as melodies and are not used; the typing hold H1 is made in code (tools/score_hold.py). Lyria returned T1 and T2 in C major, T4 in G major and T5 in D major; every bed is moved into the series' key centre, E-flat major (+3, +3, -4, +1 semitones), with rubberband (tempo kept), less each take's measured tuning (librosa, x1200/36 cents per bin fraction). Comic stop-downs (null segments of the timeline in audio/sound_map.json): after \"That was the emergency.\" (the freeze frame and \"Quick pause.\" in dead air), on \"the final boss\" (the 8-bit boss sting in dead air), and the typing hold dropping out on \"Okay.\". Beds: take, pitch_cents (key move plus tuning), windows (take seconds where each fresh span starts, so a downbeat lands on the span's turn: half the 1 s crossfade early where a span meets another, on the turn after a gap), loop, level_db (the bed's integrated loudness re the narration's), under_voice_db (the ducker's target).",
  "budget_requests": 8,
  "key_centre": "E-flat major (C minor) at A = 440",
  "takes": [
@@ -44,7 +44,91 @@
    "model": "lyria-3.5",
    "prompt": "Orchestral string tremolo for a comedy, about 40 seconds: violins and violas sustain one single note, E-flat, bowed tremolo, starting pianissimo and growing slowly to mezzo-forte, with a soft timpani roll on E-flat underneath, like the drum roll before an announcement. Completely static: the same held note all the way through, no melody, no rhythm, no chord changes, no other instruments. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat, in tune at A = 440.",
    "why": "a second try at the typing hold: T3 came back as a music-box melody, not a held note"
+  },
+  {
+   "id": "H1",
+   "role": "suspense",
+   "model": "code (tools/score_hold.py)",
+   "why": "the typing hold: Lyria would not hold one note"
   }
  ],
- "beds": {}
+ "beds": {
+  "main_a": {
+   "take": "T1",
+   "pitch_cents": 298.0,
+   "method": "rubberband",
+   "windows": [
+    0.0,
+    49.86
+   ],
+   "loop": [
+    9.22,
+    98.37
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "C major up 3 semitones (less its +2.0 c). The hook and message one (Q01-Q02) from the take's soft ukulele start; message three (Q04) from 49.86 s, so its downbeat at 50.36 s lands on \"Message 3\" after the crossfade; under \"have you eaten?\" the Engine's duck lowers it 10 dB, and it stops dead after \"That was the emergency.\""
+  },
+  "main_b": {
+   "take": "T2",
+   "pitch_cents": 299.3,
+   "method": "rubberband",
+   "windows": [
+    8.63,
+    66.66,
+    29.79
+   ],
+   "loop": [
+    9.13,
+    82.85
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "C major up 3 semitones (less its +0.7 c). Message two (Q03) from 8.63 s (downbeat 9.13 s on \"Message two\"); the quick pause (Q05) back on a downbeat (66.71 s) on \"If your mum has ever sent you\" after the freeze-frame stop-down, stopping dead on \"the final boss\"; the voice note (Q06) back on a downbeat (29.84 s) on \"Message four\" after the boss sting, to \"Anyway, call me.\""
+  },
+  "hold": {
+   "take": "H1",
+   "pitch_cents": 0.0,
+   "windows": [
+    0.0
+   ],
+   "level_db": -12.0,
+   "under_voice_db": 12.5,
+   "why": "made in code on E-flat (no shift). Mum is typing (Q07): from \"Mum is typing\", swelling under \"You wait. You sit up. Whatever it is, it is going to be big\"; the Engine's duck hushes it under \"One word.\" and it drops out dead on \"Okay.\""
+  },
+  "tender": {
+   "take": "T4",
+   "pitch_cents": -401.0,
+   "method": "rubberband",
+   "windows": [
+    -0.66
+   ],
+   "loop": [
+    1.7,
+    87.42
+   ],
+   "level_db": -12.0,
+   "under_voice_db": 12.5,
+   "why": "G major down 4 semitones (and its +1.0 c). The turn: it comes in softly under \"Mum, what did you type and delete?\" as the heartfelt paragraph deletes itself, with a downbeat (1.7 s) on \"But now, let me translate\"; through the four translations, Mum practising at night, the heart, and the three small things (Q08-Q09), 3 dB softer from \"Because one day\" into \"Keep one.\""
+  },
+  "end": {
+   "take": "T5",
+   "pitch_cents": 97.0,
+   "method": "rubberband",
+   "align": "end",
+   "end_s": 63.0,
+   "level_db": -10.0,
+   "under_voice_db": 12.5,
+   "why": "D major up 1 semitone (less its +3.0 c). Keep one (Q10) into the end screen: aligned so the take's final chord (59.14 s) lands at 247.74 s, 4.1 s into the end screen, and dies away by the last frame (251.6 s)"
+  }
+ },
+ "takes_heard": {
+  "T1": "main: C major, 103 BPM, +2.0 c; soft ukulele intro to 8 s, full 8-100 s, ends at 107 s. earshot >99 % its description (cheerful ukulele music, playful and quirky); no speech or singing tags in any 8 s window",
+  "T2": "main: C major, 103 BPM, +0.7 c; full from 8 s, ends at 84 s. earshot >99 %; no speech or singing tags",
+  "T3": "rejected: asked for a held note, came back as a music-box melody in E-flat with a soft speech-like tag (0.15) at 40 s",
+  "T4": "tender: G major, 76 BPM, +1.0 c; nylon guitar, harp-like plucks, cello and soft strings, even all through, ends at 89 s. earshot >99 % 'tender, gentle, heartfelt'",
+  "T5": "end: D major, 92 BPM, +3.0 c; ukulele and harp, a ritardando from 55 s and a final chord at 59.1 s that dies by 63 s. earshot >99 % 'ends on a final chord'",
+  "T6": "rejected: asked again for one held tremolo note, came back as a C-major melody with timpani",
+  "H1": "made in code (tools/score_hold.py): a pizzicato tremolo on E-flat4/E-flat5 over a bowed string ensemble on E-flat, swelling over 12 s, with a soft B-flat4 clock tick"
+ }
 }

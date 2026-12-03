@@ -78,7 +78,7 @@
         draw(c) {
           const t = c.t; YC.ground(c, 'lilac'); const sc = ease.inOutCubic(seg(t, T.looking, T.keep - 0.2));
           const msgs = ALL().concat([{ who: 'me', text: 'Love you, Mum' }]); msgs.forEach(m => { if (m.voice) { m.star = seg(t, T.keep, T.keep + 0.35); m.lit = 0; } });
-          MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '19:58', t, messages: msgs, scrollN: 2.99 * sc });
+          MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '19:58', t, messages: msgs, scroll: 400 * sc });
           if (t > T.keep) { const g = c.g, k = seg(t, T.keep, T.keep + 1.2); g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(960, 540, 60, 960, 540, 700); gr.addColorStop(0, `rgba(255,236,180,${0.35 * k})`); gr.addColorStop(1, 'rgba(255,236,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); g.restore(); }
         } },
     ],

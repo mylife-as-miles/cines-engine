@@ -1030,5 +1030,221 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot coin/drop (a coin dropped on a wooden table, bouncing and spinning to rest): a coin off the scales",
   "dur_s": 0.912
+ },
+ "msg_card": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a two-note marimba ping B-flat5 -> E-flat6 (earshot's marimba, VCSL CC0) over a soft double vibration buzz (two 80 ms motor pulses), a faint glass E-flat7 on top: the MESSAGE n card",
+  "dur_s": 1.2
+ },
+ "buzz_table": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot phone/vibrate (a phone vibrating on a table, a buzzing rattle), its first 0.6 s twice, 0.75 s apart",
+  "dur_s": 1.45
+ },
+ "phone_hop": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a 0.22 s vibration burst with a woody rattle, then the phone landing on the table (earshot tap/fingertip, low-passed at 4 kHz) at 0.25 s",
+  "dur_s": 0.55
+ },
+ "glitter": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "26 tiny bell pings (partials 1, 2.76, 5.4) in E-flat major pentatonic falling from B-flat7 to E-flat6 over 2 s, over soft 5-14 kHz air: glitter falling",
+  "dur_s": 2.8
+ },
+ "forward_whoosh": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "air through a band-pass rising 600 Hz -> 5.2 kHz in 0.42 s, with a sine flicking up B-flat5 -> E-flat7 at -15 dB as it leaves: a message forwarded, sent flying",
+  "dur_s": 0.6
+ },
+ "heart_monitor": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a heart-monitor beep (75 ms, B-flat5 with a little octave), ten beeps speeding up, gaps 0.24 -> 0.06 s",
+  "dur_s": 1.491
+ },
+ "kettle": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot kettle/whistle (a kettle whistling on the stove), 3.3-5.5 s, lowered 4 semitones by varispeed, low-passed at 9 kHz",
+  "dur_s": 2.772
+ },
+ "play_click": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot tap/tone (a soft tactile tap) with a small sine blip Bb5 -> Eb6: the voice-note play or pause button",
+  "dur_s": 0.35
+ },
+ "rec_start": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot tap/tone (a soft tactile tap) with a small sine blip Bb5 -> Eb6: recording a voice note: the record button pressed",
+  "dur_s": 0.35
+ },
+ "rec_stop": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot tap/tone (a soft tactile tap) with a small sine blip Eb6 -> Bb5: the recording stopped",
+  "dur_s": 0.35
+ },
+ "typing_taps": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "ten soft fingertip taps on glass (earshot hover/tone, low-passed at 7 kHz), 80-150 ms apart: a thumb typing on a phone",
+  "dur_s": 1.267
+ },
+ "screen_tap": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one soft fingertip tap on a phone screen (earshot hover/tone, low-passed at 7 kHz)",
+  "dur_s": 0.19
+ },
+ "typing_dots": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "the typing dots: three soft sine blips rising E-flat6 G6 B-flat6, 0.16 s apart, twice",
+  "dur_s": 1.7
+ },
+ "delete_run": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one soft key press (earshot type/soft) repeated faster and faster, 0.13 -> 0.04 s apart, 1.6 s: the delete key held down, the paragraph deleting itself",
+  "dur_s": 1.8
+ },
+ "referee_whistle": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot whistle/referee (a referee whistle, a short shrill blast)",
+  "dur_s": 0.548
+ },
+ "crowd_cheer": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot crowd/cheer (a crowd cheering and whooping), 1.4-3.4 s",
+  "dur_s": 2.0
+ },
+ "boss_hit": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "an 8-bit slam: a square wave diving 420 -> 60 Hz in 0.25 s with chip noise, 0.4 s: the boss bar slamming in",
+  "dur_s": 0.4
+ },
+ "boss_sting": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a game boss sting in 8-bit square waves: the slam, a quick fall C5 G4 E-flat4 C4, \"dun, dun\" on C3, then A-flat2 and E-flat3 held 0.9 s, sagging with vibrato",
+  "dur_s": 1.7
+ },
+ "subscribe_press": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot switch/push (a push button pressed and released), a round pop B-flat4 -> B-flat5 and a bell-like E-flat7: the SUBSCRIBE sticker pressed",
+  "dur_s": 0.9
+ },
+ "heart_pop": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a round pop gliding 260 -> 820 Hz, then celesta G6 and B-flat6 (earshot's modelled celesta): a heart sent",
+  "dur_s": 0.8
+ },
+ "angelic": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a harp glissando E-flat4 -> E-flat6 (earshot's real harp, VCSL CC0), a celesta chord of E-flat major at 0.22 s and soft 4-12 kHz air: a heavenly halo",
+  "dur_s": 2.4
+ },
+ "ominous": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "low pizzicato G3, G3, then C3 and E-flat3 together (earshot's pizzicato, VSCO-2 CE and VCSL, CC0): a comic ominous dun-dun-dunnn",
+  "dur_s": 1.6
+ },
+ "sad_trombone": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a synthesised muted brass (17 harmonics, a plunger \"wah\" opening 600 Hz -> 2.2 kHz and closing on each note) falling B-flat3 A3 A-flat3 G3, the last held with vibrato: wah-wah-wah-waaah",
+  "dur_s": 2.4
+ },
+ "mic_bump": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a phone microphone knocked: a 160 -> 70 Hz thump with a 0.8-4 kHz crackle, softly saturated, 0.3 s",
+  "dur_s": 0.3
+ },
+ "dial": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "three soft keypad beeps (dual sine tones, 90 ms, 0.14 s apart): dialling",
+  "dur_s": 0.55
+ },
+ "ringback": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "the ringing tone heard while calling: two soft 0.4 s bursts of 400 + 450 Hz, 0.2 s apart",
+  "dur_s": 1.4
+ },
+ "meow": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cat/meow (a cat meowing up close): the waving cat",
+  "dur_s": 1.642
+ },
+ "cat_hiss": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cat/hiss: the chain letter's little black cat",
+  "dur_s": 1.44
+ },
+ "thunder_small": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot thunder/roll, its first 2.2 s, low-passed at 3 kHz: a small storm over last week's forward",
+  "dur_s": 2.2
+ },
+ "hug_rustle": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cloth/rustle (clothing rustling): hugging the phone",
+  "dur_s": 0.501
+ },
+ "retro_pop": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot pickup/chip (an 8-bit item pickup): the 1998 word art popping in",
+  "dur_s": 0.341
+ },
+ "dawn_birds": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot chirp/robin (a robin chirping), low-passed at 5 kHz: dawn outside the bedroom window",
+  "dur_s": 2.402
+ },
+ "soft_chimes": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "celesta B-flat6 G6 E-flat6 B-flat5, 0.1 s apart (earshot's modelled celesta): a second language hiding in the messages",
+  "dur_s": 1.8
+ },
+ "glow": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot heal/glow (a soft rising magical shimmer): a soft glow",
+  "dur_s": 1.6
+ },
+ "heartbeat_1": {
+  "source": "otm/beat: \"heartbeat-80bpm.wav\" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/",
+  "licence": "CC0",
+  "how": "the library's heartbeat, one lub-dub (0.6 s)",
+  "dur_s": 0.603
+ },
+ "jar_drop": {
+  "source": "otm/card_slap2 (\"Cards Sounds\" by uEffects, freesound 208790), otm/clink3 (\"Glass Clink2.m4a\" by RoyalRose, freesound 560297)",
+  "licence": "CC0",
+  "how": "the library's card_land_2 and clink (One Too Many's card slap and glass clink, CC0), 40 ms apart: a message card dropped into the jar",
+  "dur_s": 0.6
  }
 }

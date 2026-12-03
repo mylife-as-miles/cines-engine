@@ -73,7 +73,8 @@
         draw(c) {
           const t = c.t; c.camera({ x: 1300, y: 540, zoom: 1.3 }); c.set('office', { clock: '11:07' });
           const st = STAGE.sitAt(c, 'office', 'chair'), sl = ease.inOutCubic(seg(t, T.emergency - 0.1, T.emergency + 0.35));
-          MUM.you(c, Object.assign({}, st, { face: -1, pose: 'sit', expr: sl > 0.5 ? 'tired_closed' : 'deadpan', rot: 0.2 * sl, dy: 46 * sl, dx: 30 * sl, hold: 'phone_front', turn: 0.1, look: [0, 0.4], blinks: [T.that + 0.5], override: sl > 0.5 ? { head: { tilt: -0.15, nod: -0.25, sink: 10 } } : undefined }));
+          const ch = c.anchor('office', 'chair'), slump = sl > 0.5 && MUM.povHas('pose', 'slump_chair');
+          MUM.you(c, slump ? { x: ch.x - 40, y: 962, s: 1, face: -1, seatAt: { x: ch.x - 40, y: ch.y }, pose: 'slump_chair', expr: 'tired_closed' } : Object.assign({}, st, { face: -1, pose: 'sit', expr: sl > 0.5 ? 'tired_closed' : 'deadpan', hold: 'phone_front', turn: 0.1, look: [0, 0.4], blinks: [T.that + 0.5] }));
           c.setFront('office', {});
           if (t > T.emergency + 0.25) c.impact(T.emergency + 0.25, 0.25, 8);
         } },

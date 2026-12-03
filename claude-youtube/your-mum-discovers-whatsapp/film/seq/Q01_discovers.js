@@ -26,13 +26,13 @@
       { at: 0, name: 'Mum in her kitchen, the new phone at arm\'s length, delighted; a tiny Welcome! screen', push: { from: 1.0, to: 1.06, x: 960, y: 420 },
         draw(c) {
           const t = c.t; c.camera({ x: 1000, y: 500, zoom: 1.32 }); MUM.kitchen(c, {});
-          const m = MUM.fig(c, 'mum', { x: 930, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_far', glassesDown: true, phoneScreen: (g, w, h) => { g.fillStyle = '#FFF4E3'; g.fillRect(-w, -h, 3 * w, 3 * h); if (SETS.chatIcon) SETS.chatIcon(g, w / 2, h * 0.45, Math.min(w, h) / 320, { t }); }, expr: t > T.discovered ? 'delighted' : 'squint', turn: 0.25, look: [1, -0.4], nod: FILM.nod(t, [T.app]) * 0.3 });
+          const m = MUM.fig(c, 'mum', { x: 930, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_far', glassesDown: true, phoneScreen: (g, w, h) => { g.fillStyle = '#FFF4E3'; g.fillRect(-w, -h, 3 * w, 3 * h); if (SETS.chatIcon) SETS.chatIcon(g, w / 2, h * 0.4, Math.min(w, h) / 300, { t }); g.fillStyle = '#5B8FD9'; g.fillRect(w * 0.18, h * 0.72, w * 0.64, h * 0.1); }, expr: t > T.discovered ? 'delighted' : 'squint', turn: 0.25, look: [1, -0.4], nod: FILM.nod(t, [T.app]) * 0.3 });
           MUM.kitchenFront(c, {});
           c.reset();
           // the tiny screen beside the phone: a rounded screen card, its tail toward her hand
           const st = FILM.pop(t, T.discovered + 0.2, 0.36); if (st.on && m.A) {
-            const hx = m.A.handR[0], hy = m.A.handR[1]; const p = { x: (hx - 1000) * 1.32 + 960, y: (hy - 500) * 1.32 + 540 };
-            GFX.at(c.g, 1560, 300, st, g => { const w = 470, h = 300; g.beginPath(); g.moveTo(-w / 2 + 40, h / 2 - 20); g.lineTo(p.x - 1560 + 60, p.y - 300 - 20); g.lineTo(-w / 2 + 130, h / 2 - 20); g.closePath(); GFX.inked(g, '#FFFFFF', 6);
+            const ph = m.A.phone || m.A.handR, hx = ph[0], hy = ph[1]; const p = { x: (hx - 1000) * 1.32 + 960, y: (hy - 500) * 1.32 + 540 };
+            GFX.at(c.g, 1560, 300, st, g => { const w = 470, h = 300; g.beginPath(); g.moveTo(-w / 2 + 30, h / 2 - 40); g.lineTo(p.x - 1560 + 26, p.y - 300 - 26); g.lineTo(-w / 2 + 120, h / 2 - 10); g.closePath(); GFX.inked(g, '#FFF4E3', 6);
               GFX.rr(g, -w / 2, -h / 2, w, h, 40); GFX.inked(g, '#FFF4E3', 6); GFX.text(g, 'Welcome!', 0, -24, { size: 92, weight: 900 }); GFX.text(g, 'Chat', 0, 70, { size: 56, weight: 800, color: '#3A8594' }); GFX.sparkles(g, 0, -10, 230, t, 6, '#F4BF54'); });
           }
         } },

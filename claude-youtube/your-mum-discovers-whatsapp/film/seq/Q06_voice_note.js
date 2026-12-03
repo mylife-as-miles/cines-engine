@@ -95,7 +95,7 @@
           for (let i = 0; i < n; i++) { let x, y; do { x = 160 + R() * 1600; y = 120 + R() * 860; } while (Math.abs(x - 960) < 330 && y < 700); const tb = i < 5 ? T.bye[i] : T.byeEnd + (i - 5) / 14; const st = FILM.pop(t, tb, 0.25); GFX.at(c.g, x, y, st, q => MUM.word(q, 0, 0, 0.85 + (i % 3) * 0.15, 'bye', null, { fill: ['#FFFFFF', '#FFF0C2', '#FFE3E8'][i % 3] })); }
         } },
       { at: T.alone, name: '"That alone is a minute": the player jumps a minute, the last minute ringed', in: 'cut', push: { from: 1.0, to: 1.04 },
-        draw(c) { const t = c.t; YC.ground(c, 'sky'); MUM.phone(c, 'voiceNote', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:39', t, durS: 540, progress: lerp(479 / 540, 539 / 540, ease.outCubic(seg(t, T.minute, T.minute + 0.35))), mark: [480 / 540, 1], markK: seg(t, T.minute + 0.2, T.minute + 0.5), markLabel: 'bye ×100' }); } },
+        draw(c) { const t = c.t; YC.ground(c, 'sky'); MUM.phone(c, 'voiceNote', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:39', t, durS: 540, progress: lerp(479 / 540, 539 / 540, ease.outCubic(seg(t, T.minute, T.minute + 0.35))), mark: [480 / 540, 1], markK: seg(t, T.minute + 0.2, T.minute + 0.6), markLabel: 'bye × 100' }); } },
       { at: T.last, name: '"And the last line? Anyway, call me.": the Call me bubble bursts out again', in: 'cut',
         draw(c) {
           const t = c.t; YC.ground(c, t > T.callme ? 'rose' : 'sky'); MUM.phone(c, 'voiceNote', { x: 640, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:39', t, durS: 540, progress: lerp(536 / 540, 1, seg(t, T.anyway, T.callEnd)) });

@@ -305,7 +305,6 @@
       const ko = kitPhoneOpts(mode, o); g.save(); try { r = f(g, Object.assign({}, ko, { mode })); } catch (e) { FILM.warn('SETS.phoneScreen ' + mode + ': ' + e.message); } g.restore();
       // the star on a kept message, beside its bubble (until the kit draws one)
       if (r && r.bubbles && ko._star) ko._star.forEach(([i, k]) => { const b = r.bubbles[i]; if (!b || k <= 0) return; g.save(); g.translate(b.x + b.w + 40 * (o.scale || 1), b.y + b.h / 2); const e = ease.outBack(clamp(k, 0, 1), 2.5); g.scale(e * (o.scale || 1), e * (o.scale || 1)); starShape(g, 0, 0, 44); inked(g, C.gold, 5); g.restore(); });
-      if (o.mark && o.markLabel) { const mk = clamp(o.markK == null ? 1 : o.markK, 0, 1); if (mk > 0) { const st = FILM.pop(c.t, c.t - mk * 0.32, 0.32); GFX.at(g, (o.x || 960) + 470 * (o.scale || 1), (o.y || 540) - 60, st, q => { MUM.word(q, 0, 0, 1.2, o.markLabel, [-260, 80], { color: C.red }); }); } }
       c.reset(); return r;
     }
     stoodSet('phone ' + mode + ' (stand-in)');
@@ -326,6 +325,8 @@
     k.messages = msgs.map((m, i) => { const r = Object.assign({}, m); if (m.forwarded) { r.kind = 'forward'; if (r.aspect == null) r.aspect = 0.46; } if (m.heart != null) { r.react = m.heart > 0 ? 'heart' : null; r.reactK = m.heart; } if (m.lit != null) r.progress = m.lit; if (m.star && !kitStar()) star.push([i, m.star]); if (m.who === 'mum') r.who = 'Mum'; return r; });
     if (o.typing && mode === 'thread') k.typing = true;
     if (mode === 'voiceNote' && o.durS != null) { k.dur = fmtS(o.durS); }
+    if (mode === 'image') { if (o.contact) k.name = o.contact; if (o.when) k.sub = o.when; const L = PIC_TEXT[o.img || 'rose'], tx = o.imgText == null ? 1 : clamp(o.imgText, 0, 1);
+      if (L) { k.top = L[0].slice(0, Math.round(L[0].length * clamp(tx * 2, 0, 1))) || ' '; k.bottom = L[1] ? (L[1].slice(0, Math.round(L[1].length * clamp(tx * 2 - 1, 0, 1))) || ' ') : undefined; } }
     if (mode === 'deleting') { k.t = clamp(o.del || 0, 0, 1) + (o.sent ? clamp(o.sentK == null ? 1 : o.sentK, 0, 1) : 0); k.then = o.sent || 'OK'; delete k.time; }
     if (mode === 'record' && o.k != null && o.k <= 0) k.secs = 0;
     k._star = star; return k;
