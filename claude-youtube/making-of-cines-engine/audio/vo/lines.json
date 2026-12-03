@@ -1,0 +1,24 @@
+{
+ "voice": "am_michael",
+ "script": "audio/vo/style_script.json",
+ "lines": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "end": 2.145,
+   "text": "This is how we make films with Claude."
+  },
+  {
+   "id": "S02",
+   "start": 2.745,
+   "end": 7.033,
+   "text": "Every film starts with references, pinned where everyone can see them."
+  },
+  {
+   "id": "S03",
+   "start": 7.633,
+   "end": 11.72,
+   "text": "Then the prompt: sixteen sections, in the same order, every time."
+  }
+ ]
+}

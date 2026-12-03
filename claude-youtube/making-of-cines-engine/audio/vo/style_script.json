@@ -1,0 +1,5 @@
+{"voice": "am_michael", "lines": [
+ {"id": "S01", "text": "This is how we make films with Claude.", "pause_after": 0.6, "speed": 1.0},
+ {"id": "S02", "text": "Every film starts with references, pinned where everyone can see them.", "pause_after": 0.6, "speed": 1.0},
+ {"id": "S03", "text": "Then the prompt: sixteen sections, in the same order, every time.", "pause_after": 1.0, "speed": 1.0}
+]}

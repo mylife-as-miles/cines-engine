@@ -38,7 +38,7 @@ function sync(force) { const a = syncWords(force), b = syncEnv(force); return { 
 async function open(opts) {
   opts = opts || {}; sync(false);
   const { chromium } = require('playwright');
-  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: opts.w || 1920, height: opts.h || 1080 }, deviceScaleFactor: 1 });
   const errs = [];
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
