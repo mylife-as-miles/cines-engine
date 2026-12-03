@@ -1,0 +1,8 @@
+{
+ "id": "ford_early",
+ "kind": "cutout",
+ "w": 1400,
+ "h": 793,
+ "method": "grabcut",
+ "note": ""
+}

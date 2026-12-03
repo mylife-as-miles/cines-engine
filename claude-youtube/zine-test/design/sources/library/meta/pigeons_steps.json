@@ -1,0 +1,22 @@
+{
+ "id": "pigeons_steps",
+ "archive": "Library of Congress",
+ "title": "[Man sitting on steps with pigeons]",
+ "url": "https://www.loc.gov/item/2020636413/",
+ "date": "1957-01-01",
+ "created_published": [
+  "[September 1957]"
+ ],
+ "rights": "No known restrictions on publication. For information see \"Anthony Angel Collection...\" https://www.loc.gov/rr/print/res/730_ange.html",
+ "collection": "Anthony Angel Collection (Library of Congress)",
+ "call_number": "LOT 15144-I, no. 114 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:ppmsca:70100:70159u/full/1306,/0/default.jpg",
+ "w": 1306,
+ "h": 1600,
+ "tags": [
+  "animal",
+  "bird",
+  "pigeon",
+  "street"
+ ]
+}

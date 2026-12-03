@@ -1,0 +1,8 @@
+{
+ "id": "clock_prague",
+ "kind": "frame",
+ "w": 945,
+ "h": 1400,
+ "method": "rectangle crop for a rounded-corner frame",
+ "note": ""
+}

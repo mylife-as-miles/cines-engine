@@ -1,0 +1,8 @@
+{
+ "id": "dog_desk_b",
+ "kind": "cutout",
+ "w": 897,
+ "h": 1084,
+ "method": "grabcut",
+ "note": ""
+}

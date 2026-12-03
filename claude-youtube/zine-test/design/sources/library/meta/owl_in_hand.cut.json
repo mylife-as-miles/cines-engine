@@ -1,0 +1,8 @@
+{
+ "id": "owl_in_hand",
+ "kind": "cutout",
+ "w": 945,
+ "h": 1400,
+ "method": "grabcut",
+ "note": ""
+}

@@ -1,8 +1,8 @@
 {
  "id": "redstone_liftoff",
  "kind": "cutout",
- "w": 167,
- "h": 1083,
+ "w": 129,
+ "h": 1064,
  "method": "colordist",
  "note": ""
 }

@@ -1,0 +1,21 @@
+{
+ "id": "coat_back",
+ "archive": "Library of Congress",
+ "title": "ARC. Uniforms. Back view of Coat",
+ "url": "https://www.loc.gov/item/2017668492/",
+ "date": "1918",
+ "created_published": [
+  "November 1918 [date received]"
+ ],
+ "rights": "No known restrictions on publication. For information, see \"American National Red Cross photograph collection,\" https://www.loc.gov/rr/print/res/717_anrc.html",
+ "collection": "American National Red Cross photograph collection (Library of Congress)",
+ "call_number": "LC-A6195- 3465 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:anrc:02500:02508u/full/full/0/default.jpg",
+ "w": 1169,
+ "h": 1600,
+ "tags": [
+  "person",
+  "from behind",
+  "coat"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "street_scene",
+ "archive": "Library of Congress",
+ "title": "Street scene",
+ "url": "https://www.loc.gov/item/2016819564/",
+ "date": "1918-01-01",
+ "created_published": [
+  "[between 1918 and 1920]"
+ ],
+ "rights": "No known restrictions on publication. For more information, see National Photo Company Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/275_npco.html",
+ "collection": "National Photo Company Collection (Library of Congress)",
+ "call_number": "LC-F8- 4213 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:npcc:00200:00277u/full/full/0/default.jpg",
+ "w": 1600,
+ "h": 1330,
+ "tags": [
+  "street",
+  "crowd",
+  "city"
+ ]
+}

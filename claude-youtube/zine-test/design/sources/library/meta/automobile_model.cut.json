@@ -1,0 +1,8 @@
+{
+ "id": "automobile_model",
+ "kind": "cutout",
+ "w": 1173,
+ "h": 839,
+ "method": "threshold",
+ "note": ""
+}

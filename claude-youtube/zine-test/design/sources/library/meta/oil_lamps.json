@@ -1,0 +1,20 @@
+{
+ "id": "oil_lamps",
+ "archive": "Library of Congress",
+ "title": "Virgin lamps, full view",
+ "url": "https://www.loc.gov/item/2019701216/",
+ "date": "1898-01-01",
+ "created_published": [
+  "[between 1898 and 1946]"
+ ],
+ "rights": "No known restrictions on publication. For information see: \"G. Eric and Edith Matson Photograph Collection,\" https://hdl.loc.gov/loc.pnp/res.258.mats",
+ "collection": "Matson photograph collection",
+ "call_number": "LC-M32- 52079-x [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:matpc:09900:09995u/full/full/0/default.jpg",
+ "w": 1600,
+ "h": 1191,
+ "tags": [
+  "object",
+  "lamp"
+ ]
+}

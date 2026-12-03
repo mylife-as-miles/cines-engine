@@ -1,0 +1,21 @@
+{
+ "id": "clock_prague",
+ "archive": "Library of Congress",
+ "title": "Prague - Clock on Rathaus",
+ "url": "https://www.loc.gov/item/2014707258/",
+ "date": "1915",
+ "created_published": [
+  "[between ca. 1915 and ca. 1920]"
+ ],
+ "rights": "No known restrictions on publication. For more information, see George Grantham Bain Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/274_bain.html",
+ "collection": "Bain News Service photograph collection",
+ "call_number": "LC-B21- 1352-66 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:ggbain:27000:27095u/full/full/0/default.jpg",
+ "w": 1179,
+ "h": 1600,
+ "tags": [
+  "object",
+  "clock",
+  "building"
+ ]
+}

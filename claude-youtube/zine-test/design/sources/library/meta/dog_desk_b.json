@@ -1,0 +1,21 @@
+{
+ "id": "dog_desk_b",
+ "archive": "Library of Congress",
+ "title": "[Dog]",
+ "url": "https://www.loc.gov/item/2016879872/",
+ "date": "1934-01-01",
+ "created_published": [
+  "[1934]"
+ ],
+ "rights": "No known restrictions on publication. For more information, see Harris & Ewing Photographs - Rights and Restrictions Information https://www.loc.gov/rr/print/res/140_harr.html",
+ "collection": "Harris & Ewing photograph collection",
+ "call_number": "LC-H2- B-5994 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:hec:37400:37498u/full/full/0/default.jpg",
+ "w": 1600,
+ "h": 1240,
+ "tags": [
+  "animal",
+  "dog",
+  "interior"
+ ]
+}

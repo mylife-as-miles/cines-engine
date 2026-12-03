@@ -2,7 +2,7 @@
  "id": "lunar_module_model",
  "kind": "cutout",
  "w": 945,
- "h": 953,
+ "h": 955,
  "method": "threshold",
  "note": ""
 }

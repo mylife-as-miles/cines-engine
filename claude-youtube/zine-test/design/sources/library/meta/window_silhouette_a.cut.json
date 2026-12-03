@@ -1,0 +1,8 @@
+{
+ "id": "window_silhouette_a",
+ "kind": "cutout",
+ "w": 314,
+ "h": 780,
+ "method": "threshold",
+ "note": ""
+}

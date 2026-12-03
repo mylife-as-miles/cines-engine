@@ -1,0 +1,19 @@
+{
+ "id": "hand_study",
+ "archive": "Library of Congress",
+ "title": "[Study of hand]",
+ "url": "https://www.loc.gov/item/2004661972/",
+ "date": "1845-01-01",
+ "created_published": [
+  "[between 1836 and 1868]"
+ ],
+ "rights": "No known restrictions on publication.",
+ "collection": "",
+ "call_number": "DRWG/US - Leutze, no. 1 (A size) [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:ppmsca:22800:22811u/full/full/0/default.jpg",
+ "w": 1234,
+ "h": 1600,
+ "tags": [
+  "hand"
+ ]
+}

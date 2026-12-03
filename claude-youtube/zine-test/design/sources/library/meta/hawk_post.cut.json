@@ -1,0 +1,8 @@
+{
+ "id": "hawk_post",
+ "kind": "cutout",
+ "w": 768,
+ "h": 1400,
+ "method": "colordist",
+ "note": ""
+}

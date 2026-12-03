@@ -1,0 +1,8 @@
+{
+ "id": "dog_fluffy",
+ "kind": "cutout",
+ "w": 625,
+ "h": 515,
+ "method": "threshold",
+ "note": ""
+}

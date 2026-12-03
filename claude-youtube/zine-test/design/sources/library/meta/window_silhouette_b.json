@@ -1,0 +1,21 @@
+{
+ "id": "window_silhouette_b",
+ "archive": "Library of Congress",
+ "title": "[Silhouette]",
+ "url": "https://www.loc.gov/item/2016820077/",
+ "date": "1909-01-01",
+ "created_published": [
+  "[between 1909 and 1932]"
+ ],
+ "rights": "No known restrictions on publication. For more information, see National Photo Company Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/275_npco.html",
+ "collection": "National Photo Company Collection (Library of Congress)",
+ "call_number": "LC-F8- 43653 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:npcc:18200:18241u/full/full/0/default.jpg",
+ "w": 1600,
+ "h": 1293,
+ "tags": [
+  "person",
+  "silhouette",
+  "window"
+ ]
+}

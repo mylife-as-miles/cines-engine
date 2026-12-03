@@ -1,0 +1,8 @@
+{
+ "id": "coat_back",
+ "kind": "cutout",
+ "w": 418,
+ "h": 1337,
+ "method": "threshold",
+ "note": ""
+}

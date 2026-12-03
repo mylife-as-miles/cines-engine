@@ -1,0 +1,8 @@
+{
+ "id": "woodpecker",
+ "kind": "cutout",
+ "w": 288,
+ "h": 909,
+ "method": "grabcut",
+ "note": ""
+}

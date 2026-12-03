@@ -2,7 +2,7 @@
  "id": "vanguard_satellite",
  "kind": "cutout",
  "w": 803,
- "h": 917,
+ "h": 931,
  "method": "colordist",
  "note": ""
 }

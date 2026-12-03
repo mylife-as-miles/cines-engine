@@ -1,0 +1,22 @@
+{
+ "id": "copy_machine_office",
+ "archive": "Library of Congress",
+ "title": "[Copy machine in office]",
+ "url": "https://www.loc.gov/item/2016882822/",
+ "date": "1936-01-01",
+ "created_published": [
+  "[1936]"
+ ],
+ "rights": "No known restrictions on publication. For more information, see Harris & Ewing Photographs - Rights and Restrictions Information https://www.loc.gov/rr/print/res/140_harr.html",
+ "collection": "Harris & Ewing photograph collection",
+ "call_number": "LC-H2- B-10184 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:hec:40800:40841u/full/full/0/default.jpg",
+ "w": 1240,
+ "h": 1600,
+ "tags": [
+  "object",
+  "copying machine",
+  "machine",
+  "office"
+ ]
+}

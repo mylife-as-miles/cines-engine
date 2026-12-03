@@ -1,0 +1,20 @@
+{
+ "id": "marsh_birds",
+ "archive": "Library of Congress",
+ "title": "Marsh birds",
+ "url": "https://www.loc.gov/item/2020635569/",
+ "date": "1949-08-13",
+ "created_published": [
+  "08/13/1949 [13 August 1949]"
+ ],
+ "rights": "No known restrictions on publication. For information see \"Anthony Angel Collection...\" https://www.loc.gov/rr/print/res/730_ange.html",
+ "collection": "Anthony Angel Collection (Library of Congress)",
+ "call_number": "LOT 15144-A, no. 18 [P&P]",
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:ppmsca:69300:69336u/full/1600,/0/default.jpg",
+ "w": 1600,
+ "h": 1271,
+ "tags": [
+  "animal",
+  "bird"
+ ]
+}

@@ -1,8 +1,8 @@
 {
  "id": "lunar_rover",
  "kind": "cutout",
- "w": 1400,
- "h": 781,
+ "w": 993,
+ "h": 660,
  "method": "grabcut",
  "note": ""
 }
