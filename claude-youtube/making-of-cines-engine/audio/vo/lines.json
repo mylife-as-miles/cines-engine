@@ -1,24 +1,180 @@
 {
  "voice": "am_michael",
- "script": "audio/vo/style_script.json",
+ "script": "audio/vo/sample_ch1-3.json",
  "lines": [
   {
-   "id": "S01",
+   "id": "C01_01",
    "start": 0.0,
-   "end": 2.145,
-   "text": "This is how we make films with Claude."
+   "end": 2.34,
+   "text": "Two films, one film-maker, and Claude."
   },
   {
-   "id": "S02",
-   "start": 2.745,
-   "end": 7.033,
-   "text": "Every film starts with references, pinned where everyone can see them."
+   "id": "C01_02",
+   "start": 2.84,
+   "end": 5.084,
+   "text": "Osita Miles wrote both stories."
   },
   {
-   "id": "S03",
-   "start": 7.633,
-   "end": 11.72,
-   "text": "Then the prompt: sixteen sections, in the same order, every time."
+   "id": "C01_03",
+   "start": 5.334,
+   "end": 10.093,
+   "text": "Claude wrote the prompts, built the tools, and did the cleaning, mixing and checking."
+  },
+  {
+   "id": "C01_04",
+   "start": 10.593,
+   "end": 13.448,
+   "text": "The first is live action, made in six days."
+  },
+  {
+   "id": "C01_05",
+   "start": 13.698,
+   "end": 16.556,
+   "text": "Some scenes work. The film is on hold."
+  },
+  {
+   "id": "C01_06",
+   "start": 17.056,
+   "end": 20.778,
+   "text": "The second is a cartoon comedy, made in twenty-nine hours."
+  },
+  {
+   "id": "C01_07",
+   "start": 21.028,
+   "end": 22.021,
+   "text": "It's finished."
+  },
+  {
+   "id": "C01_08",
+   "start": 22.521,
+   "end": 23.608,
+   "text": "Here's the twist."
+  },
+  {
+   "id": "C01_09",
+   "start": 23.858,
+   "end": 27.369,
+   "text": "Claude can't watch a film or hear a song the way you do."
+  },
+  {
+   "id": "C01_10",
+   "start": 27.619,
+   "end": 30.392,
+   "text": "So we gave it eyes, ears and a handbook."
+  },
+  {
+   "id": "C01_11",
+   "start": 30.892,
+   "end": 33.949,
+   "text": "Here's how all three work, and how to build your own."
+  },
+  {
+   "id": "C02_01",
+   "start": 34.949,
+   "end": 37.961,
+   "text": "First, the engine, and a recipe to build one."
+  },
+  {
+   "id": "C02_02",
+   "start": 38.211,
+   "end": 41.754,
+   "text": "Then the live-action film, from script to the day we stopped."
+  },
+  {
+   "id": "C02_03",
+   "start": 42.004,
+   "end": 44.784,
+   "text": "Then the cartoon, from script to final mix."
+  },
+  {
+   "id": "C02_04",
+   "start": 45.034,
+   "end": 48.352,
+   "text": "Then the sound, the reviews, and where it all falls short."
+  },
+  {
+   "id": "C02_05",
+   "start": 48.852,
+   "end": 51.332,
+   "text": "Each step ends with one thing worth copying."
+  },
+  {
+   "id": "C03_01",
+   "start": 52.332,
+   "end": 58.652,
+   "text": "cines-engine is one repository: a single folder, kept in git, that holds every film."
+  },
+  {
+   "id": "C03_02",
+   "start": 59.152,
+   "end": 62.767,
+   "text": "Inside are six studios, one for each kind of video."
+  },
+  {
+   "id": "C03_03",
+   "start": 63.017,
+   "end": 69.27,
+   "text": "Films drawn in code live behind one door. Films made with video models, behind another."
+  },
+  {
+   "id": "C03_04",
+   "start": 69.77,
+   "end": 74.072,
+   "text": "Each production gets its own folder, built the same way every time."
+  },
+  {
+   "id": "C03_05",
+   "start": 74.322,
+   "end": 81.164,
+   "text": "A decisions file holds every choice the author settles, with its reason, so later sessions start from it."
+  },
+  {
+   "id": "C03_06",
+   "start": 81.664,
+   "end": 84.508,
+   "text": "Each production also lives on its own branch."
+  },
+  {
+   "id": "C03_07",
+   "start": 84.758,
+   "end": 88.679,
+   "text": "When the author says it's finished, it merges into the main line."
+  },
+  {
+   "id": "C03_08",
+   "start": 88.929,
+   "end": 93.938,
+   "text": "Then comes the step that makes it an engine: Claude writes down what that film taught."
+  },
+  {
+   "id": "C03_09",
+   "start": 94.438,
+   "end": 96.547,
+   "text": "The handbook is a Claude Code skill."
+  },
+  {
+   "id": "C03_10",
+   "start": 96.797,
+   "end": 101.281,
+   "text": "Claude loads it for any video job, even if nobody says its name."
+  },
+  {
+   "id": "C03_11",
+   "start": 101.531,
+   "end": 104.245,
+   "text": "To use it, Osita simply asks for a film."
+  },
+  {
+   "id": "C03_12",
+   "start": 104.495,
+   "end": 110.25,
+   "text": "Claude restates the brief, starts the branch and folder, and asks only what it can't decide."
+  },
+  {
+   "id": "C03_13",
+   "start": 110.75,
+   "end": 115.184,
+   "text": "Copy this: the handbook only describes finished, accepted work."
   }
  ]
 }

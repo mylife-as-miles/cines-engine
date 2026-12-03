@@ -1,0 +1,2048 @@
+{
+  "voice": "am_michael",
+  "lines": [
+    {
+      "id": "C01_01",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "Two films, one film-maker, and Claude.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The two films side by side as posters on the wall of the kit's flat-cartoon studio: The Weight of Heaven (art: ai-film/the-weight-of-heaven/refs/ENV_E01_cathedral.jpg) and THE D-WORD (art: ai-film/d-word/refs/X01_title-art.png)."
+    },
+    {
+      "id": "C01_02",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "Osita Miles wrote both stories.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The screenplay's title page (ai-film/the-weight-of-heaven/design/source/The_Weight_of_Heaven_Screenplay_Draft3.pdf, \"Written by Osita Miles\") slides in."
+    },
+    {
+      "id": "C01_03",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "Claude wrote the prompts, built the tools, and did the cleaning, mixing and checking.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Beside it, the D-Word treatment's logline (ai-film/d-word/design/TREATMENT.md); then a desk of real working files: a prompt (ai-film/d-word/prompts/K05_whats-funny.md), a fix script (ai-film/d-word/tools/fix_k10.py), a mix lane view."
+    },
+    {
+      "id": "C01_04",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "The first is live action, made in six days.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Under the first poster, counters roll up: 36 takes · 489 s of video · about $102 on fal · about 267 Higgsfield credits quoted. (Not \"six days\": the voice says it.)"
+    },
+    {
+      "id": "C01_05",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "Some scenes work. The film is on hold.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "The council plays (ai-film/the-weight-of-heaven/out/takes/Q05_t1.mp4, picture only), then a pause icon settles over the frame."
+    },
+    {
+      "id": "C01_06",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "The second is a cartoon comedy, made in twenty-nine hours.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Under the second poster: 14 takes in CapCut on free credits · 174 Higgsfield credits · runs 8:44."
+    },
+    {
+      "id": "C01_07",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "It's finished.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "The D-Word's last hold, Stan typing, at 7:26 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4."
+    },
+    {
+      "id": "C01_08",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "Here's the twist.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Kit: a desk with a laptop, the film playing on it."
+    },
+    {
+      "id": "C01_09",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "Claude can't watch a film or hear a song the way you do.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "On the laptop, the moving film turns into what Claude actually gets: a grid of stills and a flat waveform. No sound icon."
+    },
+    {
+      "id": "C01_10",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "So we gave it eyes, ears and a handbook.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "Three things drop onto the desk: a contact sheet of the D-Word (made with .claude/skills/cines-engine/scripts/contact_sheet.py), a pair of headphones marked earshot, and a book marked cines-engine."
+    },
+    {
+      "id": "C01_11",
+      "chapter": 1,
+      "chapter_title": "The hook",
+      "text": "Here's how all three work, and how to build your own.",
+      "pause_after": 1.0,
+      "speed": 1.0,
+      "screen": "The camera of the drawing pulls back: the desk sits inside a small building with six doors (chapter 3's set)."
+    },
+    {
+      "id": "C02_01",
+      "chapter": 2,
+      "chapter_title": "What you'll get",
+      "text": "First, the engine, and a recipe to build one.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Chapter card (the times are estimates on the narration clock; recompute them from the rendered narration): 1:10 What cines-engine is; 2:15 Build your own; 3:36 The Weight of Heaven: the story; 4:25 Look and camera; 5:34 References; 6:32 The auteur prompt; 7:31 Generating the takes; 8:27 Edit, grade and sound; 9:15 The D-Word: the story; 10:04 A 2D look, and the references; 11:04 Takes in CapCut; 11:46 The free clean-up; 12:52 Sound for the D-Word; 14:03 The voice experiment; 14:49 How Claude listens and makes sound; 16:04 Skills, agents and reviews; 16:52 Where it falls short; 17:27 Cost, and what we'd keep. The first group (3-4) lights."
+    },
+    {
+      "id": "C02_02",
+      "chapter": 2,
+      "chapter_title": "What you'll get",
+      "text": "Then the live-action film, from script to the day we stopped.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The chapter card: the Weight of Heaven group (5-10) lights."
+    },
+    {
+      "id": "C02_03",
+      "chapter": 2,
+      "chapter_title": "What you'll get",
+      "text": "Then the cartoon, from script to final mix.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The D-Word group (11-16) lights."
+    },
+    {
+      "id": "C02_04",
+      "chapter": 2,
+      "chapter_title": "What you'll get",
+      "text": "Then the sound, the reviews, and where it all falls short.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Chapters 17-20 light."
+    },
+    {
+      "id": "C02_05",
+      "chapter": 2,
+      "chapter_title": "What you'll get",
+      "text": "Each step ends with one thing worth copying.",
+      "pause_after": 1.0,
+      "speed": 1.0,
+      "screen": "A small pin icon (no text) appears beside every chapter: it returns at each chapter's last line."
+    },
+    {
+      "id": "C03_01",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "cines-engine is one repository: a single folder, kept in git, that holds every film.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The repository drawn as a building. Up its side runs a strip of 1,803 commit ticks, 5 Nov to 3 Dec 2026."
+    },
+    {
+      "id": "C03_02",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Inside are six studios, one for each kind of video.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Six doors, named as in the root README: Claude Film · Claude Game · Claude YouTube · Motion Graphics · AI Film · Claude Blender."
+    },
+    {
+      "id": "C03_03",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Films drawn in code live behind one door. Films made with video models, behind another.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The Claude Film door opens on a frame of One Too Many (claude-film/one-too-many/frames/S01_cast.jpg, from origin/main); the AI Film door opens on the D-Word at 0:58 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4."
+    },
+    {
+      "id": "C03_04",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Each production gets its own folder, built the same way every time.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A folder opens: README.md · design/DECISIONS.md · tools/ · audio/ · out/ (greyed: kept out of git). The starter command is typed: python3 .claude/skills/cines-engine/scripts/new_production.py <studio> <slug> \"<Title>\"."
+    },
+    {
+      "id": "C03_05",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "A decisions file holds every choice the author settles, with its reason, so later sessions start from it.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/design/DECISIONS.md opens: a two-column table, Decision | Choice. Rows scroll; the row where Stan becomes \"Level 9-B Manager\" (commit b25eff3e) is lit."
+    },
+    {
+      "id": "C03_06",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Each production also lives on its own branch.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A branch line leaves main carrying the-weight-of-heaven, twelve and d-word (branch ccr-0244e8fe-7z8rbw)."
+    },
+    {
+      "id": "C03_07",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "When the author says it's finished, it merges into the main line.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Merge commits land on main: 730a3bf6 Long Distance · e2109e9f Seven Days of No · 2bbf429d Firstborn."
+    },
+    {
+      "id": "C03_08",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Then comes the step that makes it an engine: Claude writes down what that film taught.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "After each merge, its skill commit: 89b94b8d \"what Long Distance taught\" · cf8ede1a \"what Seven Days of No taught\" · ff28a26c \"what Firstborn ... taught\"."
+    },
+    {
+      "id": "C03_09",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "The handbook is a Claude Code skill.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The book opens on its contents: .claude/skills/cines-engine/SKILL.md (73 lines), .claude/skills/cines-engine/references/ (one per studio, plus sound.md, environment.md, research.md, external.md), .claude/skills/cines-engine/scripts/, .claude/skills/cines-engine/assets/ai-film/ (the author's templates)."
+    },
+    {
+      "id": "C03_10",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Claude loads it for any video job, even if nobody says its name.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "SKILL.md's description line, lit: \"...even if 'skill' or 'cines-engine' is never said\"."
+    },
+    {
+      "id": "C03_11",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "To use it, Osita simply asks for a film.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The first row of ai-film/d-word/design/DECISIONS.md: the author's brief of 1 Dec, \"We will be working on D Word: Employee of Eternity\"."
+    },
+    {
+      "id": "C03_12",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Claude restates the brief, starts the branch and folder, and asks only what it can't decide.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The new folder appears inside the AI Film door; a single question card goes to the author."
+    },
+    {
+      "id": "C03_13",
+      "chapter": 3,
+      "chapter_title": "What cines-engine is",
+      "text": "Copy this: the handbook only describes finished, accepted work.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The book goes back on a shelf beside thumbnails of the merged films (claude-youtube/*/thumbs/thumb_a.jpg on origin/main)."
+    },
+    {
+      "id": "C04_01",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Want your own? Here's the recipe.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A clipboard with twelve numbered lines, no step titles. Each ticks as it is told and shows only the real file to copy."
+    },
+    {
+      "id": "C04_02",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Start with one repository, sorted by kind of video, one folder per production.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 1 ticks: README.md (root) and the six studio READMEs."
+    },
+    {
+      "id": "C04_03",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Write a skill whose description makes it load on any video request.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 2: .claude/skills/cines-engine/SKILL.md, its front matter and routing table."
+    },
+    {
+      "id": "C04_04",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Write one reference per studio, only from finished work, with exact commands.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 3: .claude/skills/cines-engine/references/claude-film.md (its new-film checklist), .claude/skills/cines-engine/references/sound.md."
+    },
+    {
+      "id": "C04_05",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Ship a few small scripts with it.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 4: .claude/skills/cines-engine/scripts/new_production.py · .claude/skills/cines-engine/scripts/contact_sheet.py · .claude/skills/cines-engine/scripts/canvas_render.js."
+    },
+    {
+      "id": "C04_06",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "The most useful one turns a video into a single page of frames.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "contact_sheet.py runs on ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4; the sheet builds tile by tile."
+    },
+    {
+      "id": "C04_07",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "That's how Claude looks at a film.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The finished sheet lands on the desk from chapter 1, next to the headphones."
+    },
+    {
+      "id": "C04_08",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Write the way of working down, in order: decide, look, build, check.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Step 5: a row of ten icons, no words: brief, decisions, branch, look, build, check, sound, deliver, merge, teach (SKILL.md, The way of working). At look, the Autopilot look board (claude-film/autopilot/frames/BOARD_looks.jpg, origin/main) flashes up."
+    },
+    {
+      "id": "C04_09",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Build the picture in code wherever you can.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 6: claude-film/autopilot/film/FILM.md, the line FILM.renderAt(t)."
+    },
+    {
+      "id": "C04_10",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Seed every random number, so every frame repeats exactly.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Two renders of one frame side by side; a pixel diff shows zero."
+    },
+    {
+      "id": "C04_11",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Install the sound tools, so Claude has ears.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 7: the install lines from .claude/skills/cines-engine/references/sound.md §1 typed in a terminal: earshot, audio.cpp, Soundbox, opus-sound-layer."
+    },
+    {
+      "id": "C04_12",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Connect the paid services, and keep every key out of the repository.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 8: plugs on the studio wall: Higgsfield · Gemini · ElevenLabs · FrameThrower · Google Drive. The keys sit in a locked box outside the building."
+    },
+    {
+      "id": "C04_13",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Quote the cost first. Nothing paid runs without the author's go.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "A quote slip from ai-film/the-weight-of-heaven/prompts/Q15.md (\"quoted 62.5\" credits) and the author's tap on \"Go (Recommended)\" (ai-film/the-weight-of-heaven/design/DECISIONS.md)."
+    },
+    {
+      "id": "C04_14",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Have fresh reviewers judge the work before the author sees it.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Steps 9 and 10 tick: a DECISIONS file per production; claude-youtube/seven-days-of-no/design/REVIEW_preview2.md."
+    },
+    {
+      "id": "C04_15",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Split big jobs across a team of agents, each owning its own files.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Step 11: .claude/skills/cines-engine/references/claude-youtube.md §3, the team note."
+    },
+    {
+      "id": "C04_16",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "And when a film is done, deliver it, document it, merge it, and teach the skill.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Step 12: git show cf8ede1a --stat typed; the skill's files light."
+    },
+    {
+      "id": "C04_17",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "Claude's machine is small: four cores, about fifteen gigabytes of memory, no graphics card.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The machine drawn as a small box with a fan and an empty graphics slot (.claude/skills/cines-engine/references/environment.md). No numbers on screen."
+    },
+    {
+      "id": "C04_18",
+      "chapter": 4,
+      "chapter_title": "Build your own",
+      "text": "If you copy one step, copy the last. Every film should make the handbook better.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "Step 12's tick glows; the book on the shelf gets one page thicker."
+    },
+    {
+      "id": "C05_01",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "Now the first film, The Weight of Heaven.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The Visual Bible's cover (ai-film/the-weight-of-heaven/design/source/The_Weight_of_Heaven_Visual_Bible_v1.pdf) beside the screenplay, third draft, 24 November 2026."
+    },
+    {
+      "id": "C05_02",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "A floating kingdom is sinking under its own weight.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/refs/ENV_E01_cathedral.jpg, slow push; then the underside of the city with its chain, about 2:00 of ai-film/the-weight-of-heaven/out/review/film_v32a_full.mp4 (picture only)."
+    },
+    {
+      "id": "C05_03",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "The admiral sent to save it brings it down instead.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The admiral's three-quarter face, cropped from ai-film/the-weight-of-heaven/refs/CHAR_C01_serath.jpg (ai-film/the-weight-of-heaven/refs/crops/)."
+    },
+    {
+      "id": "C05_04",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "Osita wrote the screenplay and the visual bible.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Script pages fan out (ai-film/the-weight-of-heaven/design/screenplay.txt)."
+    },
+    {
+      "id": "C05_05",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "Claude broke the script into beats. A beat is one change.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/design/BEATS.md as 42 cards pinned in eight rows, one row per movement."
+    },
+    {
+      "id": "C05_06",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "Then into shots, one paid generation each.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/design/SHOTS.md: 26 cards, Q01 to Q26."
+    },
+    {
+      "id": "C05_07",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "At the bible's pace, the film ran fourteen minutes. Osita cut it to six minutes forty.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A timeline bar shrinks: 14:05 and about 140 shots, to 6:40."
+    },
+    {
+      "id": "C05_08",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "Two paid rounds of one scene, staged just as written, came back wrong.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/out/takes/Q08A_t1.mp4 and Q08B_t2.mp4 side by side, dimmed, muted; a price tag: about $10.67."
+    },
+    {
+      "id": "C05_09",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "Osita's note: remove what is not good.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The two takes fold away."
+    },
+    {
+      "id": "C05_10",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "The screenplay may have them tripping, but remove that.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "In the script, one action line is struck through in the kit's red pencil."
+    },
+    {
+      "id": "C05_11",
+      "chapter": 5,
+      "chapter_title": "The Weight of Heaven: the story",
+      "text": "Copy this: the screenplay is not law. Cut what won't work on screen before you pay for it.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The yard montage cut from those same takes' clips plays briefly (around 2:10-2:20 of ai-film/the-weight-of-heaven/out/review/film_v32a_full.mp4; check the time; picture only, as its music is the Lyria song)."
+    },
+    {
+      "id": "C06_01",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Osita's bible sets the look in four words: light above, heavy below.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Split frame: the white cathedral above (ai-film/the-weight-of-heaven/out/takes/Q01_t1.mp4) and the dark valley under the mass below (ai-film/the-weight-of-heaven/refs/relit/ENV_E03_anvil-vale_low-light.jpg). No caption."
+    },
+    {
+      "id": "C06_02",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Each accent colour belongs to one thing only.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Five swatches, each with its owner: gold #C8A45A collar and cup · seal red #9E2A22 her seal · vale green #5D7A4A Sarn Vale · lamp amber #E0A050 · dusk amber #D98A3D (ai-film/the-weight-of-heaven/design/DECISIONS.md)."
+    },
+    {
+      "id": "C06_03",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "For the camera, Osita chose Denis Vil-nuhv. For the storytelling, James Cameron.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Two empty director's chairs drawn in the kit, one with a small camera icon on its back, one with a small open book. No names (the voice says them) and no frames from their films."
+    },
+    {
+      "id": "C06_04",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Borrow the method. Never copy a frame.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "A film frame-shaped hole stays empty between the chairs."
+    },
+    {
+      "id": "C06_05",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "From one, a small figure in a huge frame. From the other, real weight.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Kit diagrams: a tiny figure in a vast frame; a ship's crane setting a load on a quay (the bible's own Cameron example)."
+    },
+    {
+      "id": "C06_06",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Osita sent composition reels too. Since then, every shot names one composition.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Twelve composition diagrams drawn in the kit (no reel frames): symmetry, leading lines, depth, thirds, negative space, frame in a frame, over the shoulder, silhouette, spiral, diagonal, triangle, radial balance. Then ai-film/the-weight-of-heaven/design/boards/Q14_board.jpg: five shots, one composition each."
+    },
+    {
+      "id": "C06_07",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "And every shot has a person in it, or a written reason why not.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Q14's board: the figure in each panel circled."
+    },
+    {
+      "id": "C06_08",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Midway, Osita asked: does this pass for a Vil-nuhv film?",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The hall scene plays (about 3:00-3:30 of ai-film/the-weight-of-heaven/out/review/film_v32a_full.mp4, picture only)."
+    },
+    {
+      "id": "C06_09",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Three independent critics compared it with about two hundred and forty of his frames.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Three critic cards (light · frame · cut) from ai-film/the-weight-of-heaven/edit/reviews/hall_v22_critics.md, each with its scores out of 10: hall 4.5 / 5 / 4.5, yard 5 / 4 / 3.5. The reference frames are shown only as grey placeholders."
+    },
+    {
+      "id": "C06_10",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "All three said no.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "Three thumbs down drawn on the cards."
+    },
+    {
+      "id": "C06_11",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Their rules became the standard: one light plan per scene, and nobody looks into the lens.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Kit diagram: one light source per set; an eye-line arrow that never meets the lens."
+    },
+    {
+      "id": "C06_12",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "At the very end, Claude designed a wide: square on, centred, balanced.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/out/takes/Q15A_t1.mp4 plays at speed: the great wheel square on, people in a row along the bottom."
+    },
+    {
+      "id": "C06_13",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "It passed every measurement.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Green ticks pop up beside the frame: camera still, prop steady, actions on time."
+    },
+    {
+      "id": "C06_14",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Osita said it looked like a toy.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "The ticks fall off. The frame shrinks onto a tabletop, like a model."
+    },
+    {
+      "id": "C06_15",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Nothing stood in front of anything.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A plan view of that wide: camera far back, wheel centred, nothing in the foreground."
+    },
+    {
+      "id": "C06_16",
+      "chapter": 6,
+      "chapter_title": "Look and camera",
+      "text": "Copy this: depth before symmetry. A foreground, an angle, a person near the lens.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The plan view redrawn: a shoulder near the lens, the camera angled, the wheel off centre."
+    },
+    {
+      "id": "C07_01",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "Osita's order: references before video, and places before people.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A corkboard fills with the 64 locked references from ai-film/the-weight-of-heaven/refs/, grouped: 13 locations, 20 props, 6 ships and kingdoms, 12 character sheets, 7 supporting, 6 crowds."
+    },
+    {
+      "id": "C07_02",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "Locations took five rounds. Later rounds kept the winners attached, so every place agrees.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The location contact boards flip, round 2 to 5 (ai-film/the-weight-of-heaven/out/BOARD_locations_round2.jpg ... round5.jpg); the kept ones pin to the cork. Round 1 was the author's own generation."
+    },
+    {
+      "id": "C07_03",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "There are no actors. So each character was first cast as an original person, in one still.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A casting still, then ai-film/the-weight-of-heaven/refs/CHAR_C01_serath.jpg: three panels on mid-grey."
+    },
+    {
+      "id": "C07_04",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "Once Osita approved the face, it became a sheet.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The other sheets slide in behind it (ai-film/the-weight-of-heaven/refs/CHAR_C02_karst.jpg ...)."
+    },
+    {
+      "id": "C07_05",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "One candidate per image: Osita's rule, after Claude made a batch in pairs.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A pair of prop candidates; one fades out (ai-film/the-weight-of-heaven/refs/candidates/)."
+    },
+    {
+      "id": "C07_06",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "A take gets at most eight images, in a stated order.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/design/boards/Q01_refs.jpg: eight images in @Image order."
+    },
+    {
+      "id": "C07_07",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "And the model takes its light from the picture you attach.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The flat green valley reference (ai-film/the-weight-of-heaven/refs/ENV_E03_anvil-vale.jpg)."
+    },
+    {
+      "id": "C07_08",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "A flat green reference gave a flat green shot. So Claude relit references first, for free.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/design/boards/Q03A_v2_light_before_after.jpg."
+    },
+    {
+      "id": "C07_09",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "For study, Claude read Stills Lab, a library of film stills.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A drawn library shelf of blank frames. No StillsLab frames are shown."
+    },
+    {
+      "id": "C07_10",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "Its terms forbid bulk copying, so none of its frames went into the repository.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A padlock closes on the shelf."
+    },
+    {
+      "id": "C07_11",
+      "chapter": 7,
+      "chapter_title": "References",
+      "text": "Copy this: whatever you attach comes back. Crop each reference to the one thing the shot needs.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "A prop sheet with printed labels (ai-film/the-weight-of-heaven/refs/PROP_P01_marriage-bell.jpg) is cropped to one view, the labels falling away (ai-film/the-weight-of-heaven/refs/crops/)."
+    },
+    {
+      "id": "C08_01",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Every take is driven by Osita's own template: the auteur video prompt.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": ".claude/skills/cines-engine/assets/ai-film/auteur-video-prompt.md opens. Its sixteen headings light one by one as the next lines play."
+    },
+    {
+      "id": "C08_02",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Its first rule: no generic prose. Every line names this film's own things.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The template's header rule, lit (\"Never generic prompt prose...\")."
+    },
+    {
+      "id": "C08_03",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "It opens with what the scene does.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "SCENE INTENT lights."
+    },
+    {
+      "id": "C08_04",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Then locks: who each person is, what they wear, where everything stands.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "GLOBAL LOCKS lights."
+    },
+    {
+      "id": "C08_05",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Each speaker's voice is one fixed paragraph, pasted unchanged into every prompt.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "VOICE DNA (immutable) lights; the admiral's paragraph from ai-film/the-weight-of-heaven/prompts/sent/Q11_v2.txt is shown."
+    },
+    {
+      "id": "C08_06",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Then every shot, second by second, down to how it ends.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "SHOT-BY-SHOT BREAKDOWN lights with its tags: [TIME] [CAM] [BLOCK] [ACT] [DIALOGUE] [SFX] [STATE OUT]; then PHYSICS, AUDIO and CONTINUITY LOCKS and GENERATION PRIORITY ORDER."
+    },
+    {
+      "id": "C08_07",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "And last, the feeling the take must leave behind.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "FINAL STATE lights."
+    },
+    {
+      "id": "C08_08",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Here's one as sent: a gloved hand lifts a stone off a sheet of paper.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/prompts/sent/Q13C_v2.txt scrolls in a terminal window; ai-film/the-weight-of-heaven/out/takes/Q13C_t1.mp4 plays beside it."
+    },
+    {
+      "id": "C08_09",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "One image, five seconds. It came back right first time.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The take plays through to its last frame: the sheet, the dust, the lamp."
+    },
+    {
+      "id": "C08_10",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "But look at its last section. It describes a picture, not a feeling.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The FINAL STATE section of Q13C_v2.txt, enlarged."
+    },
+    {
+      "id": "C08_11",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "That drift ran for thirty prompts.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A stack of prompt files (ai-film/the-weight-of-heaven/prompts/sent/, 41 as sent) riffles from Q05 on; each FINAL STATE flashes."
+    },
+    {
+      "id": "C08_12",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Then Osita pasted the template back and asked: are you still using my prompt?",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "The template file drops back onto the desk."
+    },
+    {
+      "id": "C08_13",
+      "chapter": 8,
+      "chapter_title": "The auteur prompt",
+      "text": "Copy this: check every prompt against the template, section by section.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "Prompt and template side by side; the sixteen headings tick down both."
+    },
+    {
+      "id": "C09_01",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "Nothing is generated before Osita has seen it.",
+      "pause_after": 0.25,
+      "speed": 0.92,
+      "screen": "A sealed envelope on the desk, waiting."
+    },
+    {
+      "id": "C09_02",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "Claude builds a package: storyboard, images in order, exact prompt, settings and price.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The envelope opens: ai-film/the-weight-of-heaven/out/review/Q14_animatic.mp4 playing, ai-film/the-weight-of-heaven/design/boards/Q14_board.jpg, the prompt file, and the cost lines from ai-film/the-weight-of-heaven/prompts/Q14.md."
+    },
+    {
+      "id": "C09_03",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "An independent reviewer reads it cold. Then Osita says go, or doesn't.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A reviewer card with notes (a prompt review from ai-film/the-weight-of-heaven/edit/reviews/); then the author's tap on \"Go, 10 s (Recommended)\"."
+    },
+    {
+      "id": "C09_04",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "One take each, at draft size. Osita ruled out paying for the top resolution.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Two frame outlines: 992 × 432 (the drafts) inside a larger one, which is greyed."
+    },
+    {
+      "id": "C09_05",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "The early takes ran on Seed-dance, paid by the second: about twenty-two cents.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Takes as film strips filling a reel; a price meter labelled fal ticks up."
+    },
+    {
+      "id": "C09_06",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "Then, mid-film, the account answered: exhausted balance.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "fal's refusal in a terminal (29 Nov); the meter stops."
+    },
+    {
+      "id": "C09_07",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "Osita moved the work to Higgsfield, and asked to try a model called Magi Two.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A Higgsfield plug goes into the wall; the meter now counts credits."
+    },
+    {
+      "id": "C09_08",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "It animates a still you've approved, and gives about twice the movement asked.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A Q14 still, then its MAGI-2 take from ai-film/the-weight-of-heaven/out/review/Q14_scene.mp4 (gunports opening)."
+    },
+    {
+      "id": "C09_09",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "One early take had a rough block-out video attached. The model copied its flat, centred frames.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/out/review/Q03A_t1_vs_previs.jpg: block-out frames above, the take below."
+    },
+    {
+      "id": "C09_10",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "Osita: it's not cinematic. Only use image references.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "The block-out video (ai-film/the-weight-of-heaven/refs/blockout/Q02A_blockout.mp4) is dragged to the bin."
+    },
+    {
+      "id": "C09_11",
+      "chapter": 9,
+      "chapter_title": "Generating the takes",
+      "text": "Copy this: try anything new alone, in a short take, before paying for the whole scene.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "Two price tags: the hand alone, 5 s, $1.10 · inside the scene's take, $4.63."
+    },
+    {
+      "id": "C10_01",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Every cut is a script and an edit list, so any version can be rebuilt.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Cut versions stacked like cards, I_bell v1 to film v32 (ai-film/the-weight-of-heaven/edit/film_vNN.md); a cut script (ai-film/the-weight-of-heaven/tools/combine_film_v32.py) open beside them."
+    },
+    {
+      "id": "C10_02",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Many fixes were free: a stray man painted out, a frozen cloud made to drift.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/out/review/cloud_test_before.mp4 and cloud_test_after.mp4 side by side."
+    },
+    {
+      "id": "C10_03",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "The grade is three looks, built in code. No other film's frames were matched.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/grade/look_board.jpg: five shots across source, matched, Orison White, Bell Iron, Illuminated Vellum."
+    },
+    {
+      "id": "C10_04",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "The video model's own sound is only a guide.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A take's waveform greys out."
+    },
+    {
+      "id": "C10_05",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Osita asked for effects made locally, with Stable Audio.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The 25 effects of cut v9 (ai-film/the-weight-of-heaven/audio/sfx/v9/) drop in as coloured waveforms."
+    },
+    {
+      "id": "C10_06",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Claude made twenty-five, and checked them with an ear model.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "One verdict typed: the gunport lid, \"a heavy wooden hatch or door thudding open\", 82 % (ai-film/the-weight-of-heaven/edit/film_v32.md)."
+    },
+    {
+      "id": "C10_07",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Its Leeria song and string theme aren't cleared, so you won't hear them here.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Silence. A drawn record sleeve with no sound (ai-film/the-weight-of-heaven/design/SONG.md, ai-film/the-weight-of-heaven/design/SCORE.md)."
+    },
+    {
+      "id": "C10_08",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Then the toy wide came back, and Osita paused the film.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/out/review/film_so_far_with_Q15.mp4 runs to its end on the Q15 wide; a progress bar shows the cut at 5:15 of a planned 6:40."
+    },
+    {
+      "id": "C10_09",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Osita said we'd continue it later. It waits at cut thirty-two.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "The reel goes into a can on the shelf."
+    },
+    {
+      "id": "C10_10",
+      "chapter": 10,
+      "chapter_title": "Edit, grade and sound",
+      "text": "Copy this: edit before you pay for another take.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The cloud before/after again, small."
+    },
+    {
+      "id": "C11_01",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "The second film, The D-Word. Hell is an office, and nobody on Earth is dying.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The floor as the announcer speaks, 1:45.7-2:00 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4 (its sound low under the voice)."
+    },
+    {
+      "id": "C11_02",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "So the work stops, and Stan, the manager, finds out everyone has a life except him.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "4:45 (Karen into the elevator on her phone), then 5:05 (Stan's empty personal calendar)."
+    },
+    {
+      "id": "C11_03",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "Osita wrote the treatment and the screenplay, and sent the sheets.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/design/TREATMENT.md beside ai-film/d-word/refs/C00_lineup.png."
+    },
+    {
+      "id": "C11_04",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "The treatment's aim: laugh at Stan before understanding him.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "2:42-2:46: Stan's forced laugh, Chaz and Ron frozen."
+    },
+    {
+      "id": "C11_05",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "And Hell stays bright. Stan is lonely in a world still having fun.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "5:50-5:58: \"We got noodles.\" \"Fascinating.\""
+    },
+    {
+      "id": "C11_06",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "On day one, Osita made Stan the boss.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/design/DECISIONS.md: the row \"Level 9-B Manager\"."
+    },
+    {
+      "id": "C11_07",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "Osita's reason: he has authority, but he has no life.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "Stan's corner with its STAN / MANAGER nameplate (ai-film/d-word/refs/E06_stans-corner.png)."
+    },
+    {
+      "id": "C11_08",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "A line Claude proposes stays marked proposed until Osita says yes.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/design/VOICE_BIBLE.md: line cards L01 to L62 fan out. A card marked (proposed) waits; a second card gets the author's \"Yes\" (L47, commit 9b00f3ee)."
+    },
+    {
+      "id": "C11_09",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "Four never got a yes, so that scene plays as wordless chatter.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Take 1's wordless chatter (inside 0:30-0:56 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4; find the spot with ai-film/d-word/out/checks/K01_chatter_before_after.mp4)."
+    },
+    {
+      "id": "C11_10",
+      "chapter": 11,
+      "chapter_title": "The D-Word: the story",
+      "text": "Copy this: for every proposed line, write what happens if it's refused.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "ai-film/d-word/prompts/K05_whats-funny.md, the list \"Choices of mine, for the author to overrule\"."
+    },
+    {
+      "id": "C12_01",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "This film is drawn, not shot: two-D cel animation.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "0:05-0:09 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4: Stan chewing a pen in the intro."
+    },
+    {
+      "id": "C12_02",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "Osita stopped Claude early: no camera words. This is not three-D.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A camera icon on the desk is swapped for an animator's light box."
+    },
+    {
+      "id": "C12_03",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "So Claude rewrote the template in an animator's words. Same sections, same order.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": ".claude/skills/cines-engine/assets/ai-film/auteur-video-prompt.md and auteur-video-prompt-2d.md side by side; headings swap across: MOVIE COLOR to COLOUR KEY, Camera package to Layout and timing, [CAM] to [LAYOUT], PHYSICS LOCKS to ANIMATION LOCKS."
+    },
+    {
+      "id": "C12_04",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "A shot is described by what fills the frame, not by a lens.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Take 5, cut 2: \"Stan from the waist up at the left...\" over its frame (ai-film/d-word/out/takes/K05_cel.mp4 at about 4 s; cut 2 in the prompt, check the frame)."
+    },
+    {
+      "id": "C12_05",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "One painted light plan for the whole film: cream ceiling light, lava glowing behind the windows.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/refs/E01_open-office.png with its light sources ringed in the kit's style."
+    },
+    {
+      "id": "C12_06",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "For study, Claude looked through nearly three thousand frames in Stills Lab.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/design/REFERENCES_STILLSLAB.md scrolls: titles and counts (Paperman 58, Fantastic Mr. Fox 263, Into the Spider-Verse 385, Across the Spider-Verse 478, Totoro 244, Perfect Blue 88, Arcane 890 of 1,825, Your Name 359). No frames shown."
+    },
+    {
+      "id": "C12_07",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "Each pick says what it's for: a grin held too long, for Stan's forced laugh.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The note \"Fantastic Mr. Fox frame 17, a wide toothy grin held\" beside the D-Word's own frame at 2:44."
+    },
+    {
+      "id": "C12_08",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "Osita also connected Frame Thrower, or, in their words, the flame throwers.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/design/REFERENCES_FRAMETHROWER.md: the titles it found. No frames shown."
+    },
+    {
+      "id": "C12_09",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "It found an anime where Hell is a bureaucracy.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The title Hozuki's Coolheadedness, lit in that list."
+    },
+    {
+      "id": "C12_10",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "None of these is ever attached. Only the film's own pictures go to the model.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Take 5's package: the table \"Inspiration for each cut (study only, never attached)\", then its seven attached images."
+    },
+    {
+      "id": "C12_11",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "And once the model has drawn a place, its last frame becomes the next take's reference.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/out/frames/K09_last_frame.png slides onto the board and becomes ai-film/d-word/refs/E07_stans-corner.png, the watermark gone."
+    },
+    {
+      "id": "C12_12",
+      "chapter": 12,
+      "chapter_title": "A 2D look, and the references",
+      "text": "Copy this: match what was drawn, not what was planned.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "E06 (the author's sheet) and E07 (the film's frame) side by side; E07 stays on the board."
+    },
+    {
+      "id": "C13_01",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "Who pressed the button? For the story takes, Osita did.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Fourteen thumbnails, K01 to K14 (ai-film/d-word/out/takes/K01_capcut_take1.mp4 ...)."
+    },
+    {
+      "id": "C13_02",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "All fourteen were made in CapCut, on its free credits, from Claude's packages.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A package goes out; a file comes back: 1280 × 720, 24 fps, 30.04 s."
+    },
+    {
+      "id": "C13_03",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "Each take is one thirty-second generation with its own cuts inside, so a scene plays whole.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Take 5's 30 s strip with its ten cuts marked."
+    },
+    {
+      "id": "C13_04",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "A package holds the dialogue, word for word, and the images in their numbered order.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/prompts/K05_whats-funny.md opens: the dialogue list, then C01, C03, C02, C08, E03, P01, P05 laid out as @Image 1 to 7."
+    },
+    {
+      "id": "C13_05",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "It lists Claude's choices for Osita to overrule, and names every earlier fault.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The sections \"Choices of mine...\" and \"What CapCut got wrong before, named in the prompt\"."
+    },
+    {
+      "id": "C13_06",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "It even flags what a content filter might refuse.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The filter-risk note (strong language, the finger)."
+    },
+    {
+      "id": "C13_07",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "In take five, all eight lines came back word for word, in order, once each.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "2:44-2:56 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4 plays with its sound, ending on Stan's last line."
+    },
+    {
+      "id": "C13_08",
+      "chapter": 13,
+      "chapter_title": "Takes in CapCut",
+      "text": "Copy this: write the last take's mistakes into the next prompt.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "A fault note moves from one take log into the next prompt's [NEGATIVE] list."
+    },
+    {
+      "id": "C14_01",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Every take came back with faults. Most were fixed for free, in code.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/tools/: 36 Python tools listed, 13 of them fix_*.py, 9,417 lines."
+    },
+    {
+      "id": "C14_02",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "First, the watermark in the corner.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The top-left corner of ai-film/d-word/out/takes/K09_capcut_take1.mp4, enlarged."
+    },
+    {
+      "id": "C14_03",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Filling it in smeared nearby lines.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A smudge across Stan's collar after the fill (ai-film/d-word/tools/remove_watermark.py)."
+    },
+    {
+      "id": "C14_04",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "So Claude worked out how the see-through mark was blended, and took it back out.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The sum drawn: seen = picture × (1 − a) + white × a; then the clean collar (ai-film/d-word/tools/clean_mark.py)."
+    },
+    {
+      "id": "C14_05",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Then the cel pass. Osita asked for it to feel more hand-drawn.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/out/tests/T01_compare_side_by_side.mp4: the raw take left, the cel pass right."
+    },
+    {
+      "id": "C14_06",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Each drawing is held two frames, like hand animation, and every line is inked again.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A strip of frames, pairs bracketed; the lines redrawn in one dark brown (ai-film/d-word/tools/cel_look.py)."
+    },
+    {
+      "id": "C14_07",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Flattening the shading afterwards broke faces and turned eye whites blue.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Drawn in the kit (no frame was kept): a face breaking into patches, the eye whites tinted blue (ai-film/d-word/tools/toon_shade.py notes)."
+    },
+    {
+      "id": "C14_08",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "The flat look has to be in the drawing the model is given.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Back to the model sheet ai-film/d-word/refs/C01_stan_sheet.png."
+    },
+    {
+      "id": "C14_09",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Then the faults, with a fix script for most takes.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Before/after pairs at the same instant: K04 at 2.0 s, Stan cheering, then typing (ai-film/d-word/out/takes/K04_capcut_take1.mp4, K04_cel_v3.mp4)."
+    },
+    {
+      "id": "C14_10",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "A character drawn twice. Stan mixed with Gary. A countdown counting up.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "K03 at 18.0 s: double Karen and the Stan-Gary mix, then the redraw (ai-film/d-word/out/takes/K03_capcut_take1.mp4, K03_cel.mp4); the SOUL INTAKE counter, then K03_counter.mp4 rolling down to 000."
+    },
+    {
+      "id": "C14_11",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Stan's name typed wrong. Karen dissolving as she walks out.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "K11 at 15.65 s, \"Stanni\" then \"Stan\"; K08 frames 682-687, Karen fading legs first, then K08_cel_v2.mp4."
+    },
+    {
+      "id": "C14_12",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Each take was checked cut by cut: every character against its sheet, every word by Whisper.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A take log from ai-film/d-word/prompts/K08 (its package file), with its \"what the first check missed\" list."
+    },
+    {
+      "id": "C14_13",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Only where code couldn't fix it did Claude pay, after Osita said go.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The two take-3 wides redrawn on MAGI-2 (ai-film/d-word/out/takes/K03_magi_wide1.mp4, K03_magi_wide2.mp4); a ledger: take 2 redraws 45 credits, take 3 wides 31.5."
+    },
+    {
+      "id": "C14_14",
+      "chapter": 14,
+      "chapter_title": "The free clean-up",
+      "text": "Copy this: free first. Pay only for what free can't do.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The before/after pairs shrink into a grid."
+    },
+    {
+      "id": "C15_01",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "For the intro, Osita asked for a new song from Google's Leeria.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/prompts/I00_intro.md: the lyrics page."
+    },
+    {
+      "id": "C15_02",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "After Osita approved the lyrics, one request, about eight cents, made big-band swing.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "0:00-0:14 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4 plays under the voice: the intro with its song."
+    },
+    {
+      "id": "C15_03",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "The singer also sang Claude's stage direction, group shout. That bar was cut.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A lyric sheet with \"Group shout!\" in its margin; scissors take one bar out of the song's waveform."
+    },
+    {
+      "id": "C15_04",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "The stings after each joke were written as notes in Python, then played through a free synthesizer.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A piano roll of the button and wah-wah stings (MIDI from ai-film/d-word/audio/stings/src/make_stings_midi.py), in E-flat at 120 BPM; ai-film/d-word/out/checks/D-WORD_stings_listen.mp3 plays."
+    },
+    {
+      "id": "C15_05",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "A sting starts after the last word, never on it.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Two lanes at 2:55.6-2:59 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4: the line, then the muted-trumpet sting at 2:58.4."
+    },
+    {
+      "id": "C15_06",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "Some jokes get none. The silence is the joke.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "2:18-2:30: the silence, Stan's eyes closed, the clock."
+    },
+    {
+      "id": "C15_07",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "The score uses the method of Osita's earlier film, Twelve.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "TWELVE's score tool, ai-film/twelve/tools/score_render.py, and its sound bank."
+    },
+    {
+      "id": "C15_08",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "Notes are written in code, then played on free sampled instruments.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/tools/score_compose.py's note list; ai-film/twelve/tools/score_render.py; the bank: Salamander piano, VSCO-2-CE cellos, VSO2 contrabass."
+    },
+    {
+      "id": "C15_09",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "The tune is the song's hook, slowed right down, in a minor key.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The hook on two staves: as sung at 120 BPM, then in C minor at 64."
+    },
+    {
+      "id": "C15_10",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "It enters when Stan starts to be lonely, on solo piano. No swells.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "4:23.6-4:32 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4: \"That's depressing.\", then cue A enters (ai-film/d-word/out/checks/D-WORD_score_cueA.mp3)."
+    },
+    {
+      "id": "C15_11",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "On the first final mix, Osita said the effects buried the music.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The mix as lanes (dialogue, takes' own sound, music, stings) from final v1: the takes' lane is tall."
+    },
+    {
+      "id": "C15_12",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "So Claude lowered the takes' own sound between lines, kept every line full, and let the music lead.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/tools/shape_bed.py: the takes' lane dips 14 dB between lines, from \"That's depressing\" to the alarm; the dialogue lane stays full height."
+    },
+    {
+      "id": "C15_13",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "The announcer was made to sound like office speakers, for free.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "1:45.7 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4, the PA line; a spectrum narrows to a small speaker's band (ai-film/d-word/tools/pa_voice.py)."
+    },
+    {
+      "id": "C15_14",
+      "chapter": 15,
+      "chapter_title": "Sound for the D-Word",
+      "text": "Copy this: let the music lead the feeling, but never lose a word.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The lanes settle; the music lane rises under the lonely stretch."
+    },
+    {
+      "id": "C16_01",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Each CapCut take invents its own voices, so Stan could sound different from scene to scene.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Two Stan lines from different takes, their waveforms side by side."
+    },
+    {
+      "id": "C16_02",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Osita asked to fix it with Higgsfield's Seed Audio, and approved twenty credits.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The Higgsfield balance before the run: 858.84 credits (ai-film/d-word/audio/voices/REVOICE.md)."
+    },
+    {
+      "id": "C16_03",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Osita picked one reference voice per character.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/d-word/audio/voices/ref_*.wav as seven waveforms, one per character, each tagged with its take."
+    },
+    {
+      "id": "C16_04",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Claude split each take into voice and room, and had forty-two lines spoken again.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A take's sound splits into two stems, voice and background (ai-film/d-word/audio/voices/SEPARATION.md); 42 line cards relight."
+    },
+    {
+      "id": "C16_05",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Every measurement said it worked: every word right, every voice closer to its reference.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Two meters: words read 42 of 42; speaker match, median 0.86 to 0.90."
+    },
+    {
+      "id": "C16_06",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Nobody had listened.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "The meters hold. Silence."
+    },
+    {
+      "id": "C16_07",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Osita did. The new voices were bad, they said. They preferred the old.",
+      "pause_after": 0.5,
+      "speed": 0.92,
+      "screen": "ai-film/d-word/out/cuts/D-WORD_voices_before_after.mp4: one pair, old then new."
+    },
+    {
+      "id": "C16_08",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "The film went back to its own voices, and kept every picture fix.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Final v4 at 7:16-7:21 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4: \"Has anyone ever retired from here?\" ... \"I don't know.\""
+    },
+    {
+      "id": "C16_09",
+      "chapter": 16,
+      "chapter_title": "The voice experiment",
+      "text": "Copy this: send one test line, beside the old one, before you pay for the rest.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "Two small speaker icons, old and new, side by side, and a waiting go card."
+    },
+    {
+      "id": "C17_01",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Mostly, Claude listens with earshot: free ear models that run on an ordinary processor.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A terminal: earshot doctor --load. The headphones from chapter 1 plug into the laptop."
+    },
+    {
+      "id": "C17_02",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Ask it if a sound is a car door closing, and it gives a verdict.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "earshot match car_door_close.wav \"a car door closing\" → strong (z +4.1) (claude-film/autopilot/audio/gen/check.json)."
+    },
+    {
+      "id": "C17_03",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "It ranks several takes, and finds the best window in a long one.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "earshot rank (claude-film/autopilot/audio/vo/refrain_v2.json); earshot find, a window at 4.23 s (claude-film/one-too-many/audio/score/windows.json)."
+    },
+    {
+      "id": "C17_04",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Bells for a game film were heard as a doorbell, until a deeper prompt passed.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Six bell takes for the House Ealdholt opening (claude-game/crownfall-ealdholt-opening): five flagged, the sixth, \"deep, low toll\", passes."
+    },
+    {
+      "id": "C17_05",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Effects come from Stable Audio, run locally on the processor, for free.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The audiocpp_cli line from .claude/skills/cines-engine/references/sound.md §3 typed; a prompt with its seed (claude-film/autopilot/audio/gen_plan.json, origin/main)."
+    },
+    {
+      "id": "C17_06",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Describe the texture, the source and the space.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Three words light in the prompt: a texture, a source, a space."
+    },
+    {
+      "id": "C17_07",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Never ask it for no music. It doesn't hear the no.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A prompt line with a negative in it; a music note sneaks into the waveform."
+    },
+    {
+      "id": "C17_08",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Tiny clicks and latches come from free recordings instead.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A drawer of CC0 recordings (opus-sound-layer's library) opens."
+    },
+    {
+      "id": "C17_09",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Score and songs can come from Google's Leeria, about eight cents a cue.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A Lyria request typed (the prompt shape in .claude/skills/cines-engine/references/sound.md §7)."
+    },
+    {
+      "id": "C17_10",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "It comes back in any key, so Claude measures it and shifts it.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A key meter: the take's key, a shift of a few semitones, the series key, E-flat."
+    },
+    {
+      "id": "C17_11",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Voices come from Koh-koh-roh, reading this to you now, or Gemini, or Eleven Labs.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "This video's own narration waveform, then voice reels from the series (claude-film/long-distance/audio/audition/him_1..5.mp3)."
+    },
+    {
+      "id": "C17_12",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "A separator splits voice from music. Whisper times every word.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Demucs stems; a word-times strip (claude-youtube/i-told-one-person/audio/vo/words.json) with each word on the clock."
+    },
+    {
+      "id": "C17_13",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "And every mix is measured: louder for YouTube, quieter for film.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Two loudness meters: −14 LUFS (YouTube) and −18 LUFS (film masters)."
+    },
+    {
+      "id": "C17_14",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "Its limits: it calls synthetic voices robotic, and misses quiet music under loud sound.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "An earshot verdict \"robotic\" on a TTS line; a quiet piano line hidden under a loud bed."
+    },
+    {
+      "id": "C17_15",
+      "chapter": 17,
+      "chapter_title": "How Claude listens and makes sound",
+      "text": "So the handbook's rule is plain: Claude measures. The author's ears decide.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The headphones go from the laptop to an empty director's chair."
+    },
+    {
+      "id": "C18_01",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "The handbook has changed twenty times since it was born.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The skill's history as dated commits, ddc72309 (19 Nov) to 678fd0e4 (1 Dec)."
+    },
+    {
+      "id": "C18_02",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "Big jobs go to a team of agents, each owning its own files.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Agent cards around a table: characters · sets · engine · sound · packaging · thumbnails; one team note pinned."
+    },
+    {
+      "id": "C18_03",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "One orchestrator passes messages, saves snapshots, and runs the reviews.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Snapshot commits: 9d9d2ea9, 233c8497."
+    },
+    {
+      "id": "C18_04",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "Reviewers are fresh agents who have never seen the work.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "A new reviewer card, blank."
+    },
+    {
+      "id": "C18_05",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "They see the picture alone first, score a fixed list, and name five fixes at most.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Rubric rows: Hook, Clarity, Staging, Acting, Motion, Look fidelity, Text legibility, Sound, Ending. Pass bar 7.5, nothing under 6."
+    },
+    {
+      "id": "C18_06",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "The lower score counts.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Two reviewer scores; the lower one is circled."
+    },
+    {
+      "id": "C18_07",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "Seven Days of No, the first explainer in the series, failed three rounds.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "claude-youtube/seven-days-of-no/design/REVIEW_preview2.md: 7.2 · 7.0 · 7.4 against the 7.5 bar."
+    },
+    {
+      "id": "C18_08",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "It shipped with its gaps said plainly, and Osita signed it off.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Its thumbnail (claude-youtube/seven-days-of-no/thumbs/thumb_a.jpg, origin/main) goes up on the shelf."
+    },
+    {
+      "id": "C18_09",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "Between sessions, Claude keeps short notes of Osita's rules, like: the screenplay is not law.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "A small notebook on the desk; its pages are blank lines (no text shown)."
+    },
+    {
+      "id": "C18_10",
+      "chapter": 18,
+      "chapter_title": "Skills, agents and reviews",
+      "text": "Copy this: when two rounds stop improving, stop, and tell the author what's still short.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "Two flat score lines on a chart; a note card goes to the director's chair."
+    },
+    {
+      "id": "C19_01",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "So where does it fall short?",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The studio dims."
+    },
+    {
+      "id": "C19_02",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "Claude can't watch or listen the way you do. It measures.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The contact sheet and the flat waveform from chapter 1."
+    },
+    {
+      "id": "C19_03",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "The new voices measured better and sounded worse. The toy wide passed every number.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "The before/after voice reel's waveform; the Q15 wide, small (ai-film/the-weight-of-heaven/out/takes/Q15A_t1.mp4)."
+    },
+    {
+      "id": "C19_04",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "Paid takes went wrong. Two rounds of one scene, about ten dollars, were both refused.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "The Q08 takes, dimmed."
+    },
+    {
+      "id": "C19_05",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "The money ran out mid-film, and a Gemini key hit its monthly cap.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "fal's refusal; an empty meter."
+    },
+    {
+      "id": "C19_06",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "The handbook has drifted apart across branches.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Four copies of the book on four branches, each a different thickness (main, the AI-film branch, Oren's, the Dawn Hunt branch)."
+    },
+    {
+      "id": "C19_07",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "Two hundred and seventy-four lessons from The Weight of Heaven aren't in it yet.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "ai-film/the-weight-of-heaven/LESSONS.md scrolling fast, outside the book."
+    },
+    {
+      "id": "C19_08",
+      "chapter": 19,
+      "chapter_title": "Where it falls short",
+      "text": "And that film is on hold.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "The film can on the shelf from chapter 10."
+    },
+    {
+      "id": "C20_01",
+      "chapter": 20,
+      "chapter_title": "Cost, and what we'd keep",
+      "text": "What did it all cost?",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Two receipts print."
+    },
+    {
+      "id": "C20_02",
+      "chapter": 20,
+      "chapter_title": "Cost, and what we'd keep",
+      "text": "The Weight of Heaven: about a hundred and two dollars of generation, plus Higgsfield credits.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Receipt 1: fal about $102.45 (references about $10.89, video the rest) · Gemini: two Lyria pieces, listed $0.08 each, plus checks · Higgsfield about 267 credits quoted · six days · on hold."
+    },
+    {
+      "id": "C20_03",
+      "chapter": 20,
+      "chapter_title": "Cost, and what we'd keep",
+      "text": "The D-Word: free CapCut credits, Higgsfield credits for the intro, redraws and voices, and eight cents of music.",
+      "pause_after": 0.5,
+      "speed": 1.0,
+      "screen": "Receipt 2: CapCut, free credits · Higgsfield 174.26 credits (test 20, intro 50, title card 10, take 2 redraws 45, take 3 wides 31.5, re-voicing 17.76) · Lyria about $0.08 · 29 hours."
+    },
+    {
+      "id": "C20_04",
+      "chapter": 20,
+      "chapter_title": "Cost, and what we'd keep",
+      "text": "What we'd keep: nothing paid without a go.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "Five drawn icons appear one by one, no words: a go card,"
+    },
+    {
+      "id": "C20_05",
+      "chapter": 20,
+      "chapter_title": "Cost, and what we'd keep",
+      "text": "Image references only. Free fixes first.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "a picture with a paperclip, a code bracket,"
+    },
+    {
+      "id": "C20_06",
+      "chapter": 20,
+      "chapter_title": "Cost, and what we'd keep",
+      "text": "The author's ear has the last word.",
+      "pause_after": 0.25,
+      "speed": 1.0,
+      "screen": "the headphones on the director's chair,"
+    },
+    {
+      "id": "C20_07",
+      "chapter": 20,
+      "chapter_title": "Cost, and what we'd keep",
+      "text": "And after every film, teach the handbook.",
+      "pause_after": 1.0,
+      "speed": 0.92,
+      "screen": "and the book, one page thicker."
+    },
+    {
+      "id": "C21_01",
+      "chapter": 21,
+      "chapter_title": "End card",
+      "text": "Osita tells the stories. Claude keeps the handbook. Thanks for watching.",
+      "pause_after": 1.0,
+      "speed": 1.0,
+      "screen": "End card: the title and \"a film by Osita Miles\", held about 8 s past the last word, with room for YouTube's end-screen elements."
+    }
+  ]
+}
