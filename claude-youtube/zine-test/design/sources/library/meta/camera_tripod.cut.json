@@ -1,0 +1,8 @@
+{
+ "id": "camera_tripod",
+ "kind": "cutout",
+ "w": 712,
+ "h": 1014,
+ "method": "grabcut",
+ "note": ""
+}

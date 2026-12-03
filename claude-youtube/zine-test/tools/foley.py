@@ -32,7 +32,7 @@ from earshot import api
 
 SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, 'audio', 'sfx'); REC = os.path.join(OUT, 'recipes'); GEN = os.path.join(ROOT, 'audio', 'gen', 'foley')
+OUT = os.path.join(ROOT, 'audio', 'sfx'); REC = os.path.join(OUT, 'recipes')
 db = lambda x: 20 * np.log10(np.maximum(np.abs(x), 1e-12))
 undb = lambda d: 10 ** (np.asarray(d) / 20)
 TMP = tempfile.mkdtemp(prefix='foley_')
@@ -262,7 +262,7 @@ def make_all(only=None):
     if want('cassette'):
         btn = recipe('cassette_button')
         S['cassette_play'] = (btn, 'recipe cassette_button (switch/push, stapler/desk, thump/soft)', {})
-        S['cassette_stop'] = (es('switch/push', seed=1, st=-7), 'earshot switch/push (-7 st)', {})
+        S['cassette_stop'] = (cut_to(es('switch/push', seed=1, st=-7), 0.2, 0.05), 'earshot switch/push (-7 st), the press only', {})
     if want('tape_'):
         take = load_take(os.path.join(ROOT, 'audio', 'score', 'T1.mp3')).mean(axis=1)
         body = take[int(20.7 * SR):int(21.0 * SR)]
@@ -306,6 +306,7 @@ def main():
         plan[name] = e
         print(f"{name:16s} {e['dur_s']:5.2f} s  peak at {e['peak_s']:.3f} s  {src}")
     json.dump(dict(sorted(plan.items())), open(plan_p, 'w'), indent=1)
+    import shutil; shutil.rmtree(TMP, ignore_errors=True)
 
 
 if __name__ == '__main__':

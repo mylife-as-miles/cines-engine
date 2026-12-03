@@ -1,0 +1,8 @@
+{
+ "id": "typewriter_model",
+ "kind": "cutout",
+ "w": 1017,
+ "h": 966,
+ "method": "grabcut",
+ "note": ""
+}

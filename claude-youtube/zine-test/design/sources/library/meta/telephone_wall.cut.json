@@ -1,0 +1,8 @@
+{
+ "id": "telephone_wall",
+ "kind": "cutout",
+ "w": 611,
+ "h": 975,
+ "method": "threshold",
+ "note": ""
+}

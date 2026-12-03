@@ -8,9 +8,9 @@
  },
  "cassette_stop": {
   "file": "audio/sfx/cassette_stop.flac",
-  "source": "earshot switch/push (-7 st)",
-  "dur_s": 0.476,
-  "peak_s": 0.227,
+  "source": "earshot switch/push (-7 st), the press only",
+  "dur_s": 0.2,
+  "peak_s": 0.006,
   "channels": 1
  },
  "copier_pass": {

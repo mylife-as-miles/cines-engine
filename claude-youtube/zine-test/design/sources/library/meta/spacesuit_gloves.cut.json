@@ -1,0 +1,8 @@
+{
+ "id": "spacesuit_gloves",
+ "kind": "cutout",
+ "w": 1400,
+ "h": 1200,
+ "method": "colordist",
+ "note": ""
+}

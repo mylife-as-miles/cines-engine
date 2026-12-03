@@ -1,0 +1,8 @@
+{
+ "id": "camera_aircraft",
+ "kind": "cutout",
+ "w": 1208,
+ "h": 1003,
+ "method": "grabcut",
+ "note": ""
+}

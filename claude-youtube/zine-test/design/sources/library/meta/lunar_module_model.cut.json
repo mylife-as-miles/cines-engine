@@ -1,0 +1,8 @@
+{
+ "id": "lunar_module_model",
+ "kind": "cutout",
+ "w": 946,
+ "h": 940,
+ "method": "grabcut",
+ "note": ""
+}

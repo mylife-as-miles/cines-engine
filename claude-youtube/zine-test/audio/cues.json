@@ -208,6 +208,17 @@
    "dur": 0.45
   },
   {
+   "sound": "cassette_stop",
+   "at": [
+    "black#2",
+    0.0
+   ],
+   "align": "peak",
+   "class": "story",
+   "x": 0.0,
+   "why": "the deck's stop key clunks on the cut to black as the tape dies"
+  },
+  {
    "sound": "static_1",
    "at": [
     "black#2",
@@ -217,7 +228,8 @@
    "class": "hero",
    "x": 0.0,
    "dur": 0.167,
-   "why": "black flash: the tape has stopped, the radio between stations"
+   "why": "black flash: the tape has stopped dead, a hard burst of radio static between stations (the hit on this cut)",
+   "rel_db": -1.0
   },
   {
    "sound": "paper_tear_1",

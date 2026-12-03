@@ -1,0 +1,8 @@
+{
+ "id": "vanguard_satellite",
+ "kind": "cutout",
+ "w": 279,
+ "h": 355,
+ "method": "colordist",
+ "note": ""
+}

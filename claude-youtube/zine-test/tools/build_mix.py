@@ -22,8 +22,9 @@ Reads:
 
 Levels: an effect's loudest 100 ms (K-weighted) is set rel_db against the music's loudest 400 ms within 0.3 s of it
 (in a silence of the music, against the music's integrated loudness). Then a hard rule: the effect's sample peak may not
-pass the music's sample peak around it (its loudest in +-0.5 s, less 1 dB; in a silence, the music's overall peak less
-3 dB) - the foley punches, but never over the band. `duck` dips the music under a hero hit (15 ms attack, 60 ms hold,
+pass the music's sample peak around it (its loudest in +-0.5 s, less 1 dB; in a silence of the music, that or the
+music's overall peak less 3 dB, whichever is lower) - the foley punches, but never over the band. Where effects overlap, a governor on their
+sum holds its peaks 1 dB under the band's peak within 0.5 s. `duck` dips the music under a hero hit (15 ms attack, 60 ms hold,
 180 ms release). Pan: constant power, x at most +-0.3; the music stays stereo, the bed is two uncorrelated sides.
 Master: gain to -14 LUFS integrated, then a look-ahead true-peak limiter (4x oversampled) at -2.0 dBTP, repeated until
 the loudness is -14.0 +- 0.05 (the AAC encode overshoots by up to 0.5 dB; -2.0 keeps an upload at or under -1.5).
@@ -32,7 +33,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 import soundfile as sf
 from scipy import signal
-from scipy.ndimage import minimum_filter1d, uniform_filter1d
+from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
 import pyloudnorm as pyln
 
 SR = 48000
@@ -204,7 +205,17 @@ def main():
 
     take = load(A('audio', 'score', plan['sting']['take'] + '.mp3'))
     music, edit_log = sting(take, plan['sting'], segs)
-    L_music = lufs(music); pk_music = np.abs(music).max()
+    # the ducks under the hero hits first, so every effect is levelled against the music as it will be heard
+    duck = np.zeros(N)
+    for c in cues['cues']:
+        if not c.get('duck'): continue
+        ip = int(round(at(c['at'], segs) * SR)); d = np.zeros(N)
+        att, hold, rel_s = int(0.015 * SR), int(0.06 * SR), int(0.18 * SR)
+        seg = np.concatenate([np.linspace(0, 1, att), np.ones(hold), np.cos(np.linspace(0, np.pi / 2, rel_s)) ** 2])
+        j0 = ip - att; lo, hi = max(0, j0), min(N, j0 + len(seg)); d[lo:hi] = seg[lo - j0:hi - j0] * c['duck']
+        duck = np.maximum(duck, d)
+    music_raw = music; music = music * undb(-duck)[:, None]
+    L_music = lufs(music_raw); pk_music = np.abs(music).max()
     mcurve = loud_curve(music, 0.4); mpk = np.abs(music).max(axis=1)
 
     # the bed: two uncorrelated sides of the crackle loop
@@ -212,7 +223,7 @@ def main():
     bed = np.zeros((N, 2)); bed[:, 0] = np.resize(bx[:, 0], N); bed[:, 1] = np.resize(np.roll(bx[:, -1], len(bx) // 3), N)
     bed *= undb(L_music + bed_spec['rel_lu'] - lufs(bed))
 
-    fx = np.zeros((N, 2)); duck = np.zeros(N); rows = []
+    fx = np.zeros((N, 2)); rows = []
     for c in cues['cues']:
         e = sfx[c['sound']]; x, sr = sf.read(A(e['file']), always_2d=True); x = x.mean(axis=1)
         if c.get('dur'):
@@ -229,19 +240,18 @@ def main():
         ref = (L_music - 2) if silent else local
         g_db = ref + rel - loud_max(x, 0.1)
         p0, p1 = max(0, int((t - 0.5) * SR)), min(N, int((t + 0.5) * SR))
-        cap = 20 * np.log10(pk_music) - 3 if silent else 20 * np.log10(mpk[p0:p1].max() + 1e-9) - 1
+        loc_pk = 20 * np.log10(mpk[p0:p1].max() + 1e-9) - 1                         # the band's peak around it, less 1 dB
+        cap = min(20 * np.log10(pk_music) - 3, loc_pk) if silent else loc_pk
         pk_fx = 20 * np.log10(np.abs(x).max() + 1e-12) + g_db; capped = pk_fx > cap
         if capped: g_db -= pk_fx - cap
         y = pan(x * undb(g_db), c.get('x', 0.0)); fx[i0:i0 + len(y)] += y
-        if c.get('duck'):
-            ip = int(round(t * SR)); d = np.zeros(N)
-            att, hold, rel_s = int(0.015 * SR), int(0.06 * SR), int(0.18 * SR)
-            seg = np.concatenate([np.linspace(0, 1, att), np.ones(hold), np.cos(np.linspace(0, np.pi / 2, rel_s)) ** 2])
-            j0 = ip - att; lo, hi = max(0, j0), min(N, j0 + len(seg)); d[lo:hi] = seg[lo - j0:hi - j0] * c['duck']
-            duck = np.maximum(duck, d)
         rows.append({'sound': c['sound'], 't': round(t, 3), 'start': round(t0, 3), 'class': c.get('class'), 'rel_db': rel,
                      'gain_db': round(float(g_db), 1), 'peak_capped': bool(capped), 'x': c.get('x', 0.0), 'why': c.get('why', '')})
-    music = music * undb(-duck)[:, None]
+    # the rule on the sum: wherever effects overlap, their peaks stay 1 dB under the band's peak within 0.5 s
+    mp_local = maximum_filter1d(mpk, size=SR) * undb(-1.0); fx_pk = np.abs(fx).max(axis=1)
+    need = np.minimum(1.0, mp_local / (fx_pk + 1e-12))
+    g_fx = np.minimum(uniform_filter1d(minimum_filter1d(need, size=int(0.03 * SR)), size=int(0.005 * SR)), need)
+    fx = fx * g_fx[:, None]; fx_governed_db = round(float(-20 * np.log10(g_fx.min())), 2)
 
     # master: gain to -14 LUFS, true-peak limit at -2.0 dBTP, repeat until the loudness holds
     mix = music + fx + bed; gain_db = TARGET_LUFS - lufs(mix); g = np.ones(N)
@@ -253,9 +263,9 @@ def main():
     stems = {k: v * undb(gain_db) * g[:, None] for k, v in (('music', music), ('fx', fx), ('bed', bed))}
 
     # the sting alone, mastered the same way (no effects, no bed)
-    sg = TARGET_LUFS - lufs(music)
+    sg = TARGET_LUFS - lufs(music_raw)
     for _ in range(6):
-        p = music * undb(sg); gs = tp_limiter_gain(p, CEIL_DBTP); st = p * gs[:, None]
+        p = music_raw * undb(sg); gs = tp_limiter_gain(p, CEIL_DBTP); st = p * gs[:, None]
         Ls = lufs(st)
         if abs(Ls - TARGET_LUFS) <= 0.05: break
         sg += TARGET_LUFS - Ls
@@ -278,8 +288,8 @@ def main():
            'integrated_lufs': round(lufs(out), 2), 'true_peak_dbtp': round(float(tp), 2),
            'sample_peak_dbfs': round(float(20 * np.log10(np.abs(out).max())), 2),
            'lra_lu': round(float(meter.loudness_range(out)) if hasattr(meter, 'loudness_range') else -1, 2),
-           'master_gain_db': round(float(gain_db), 2), 'limiter_max_db': round(float(-20 * np.log10(g.min())), 2),
-           'mono_lufs': round(lufs(np.stack([mono, mono], 1)) - 3.01, 2), 'lr_correlation': round(float(np.corrcoef(out[:, 0], out[:, 1])[0, 1]), 3),
+           'master_gain_db': round(float(gain_db), 2), 'fx_peak_governor_max_db': fx_governed_db, 'limiter_max_db': round(float(-20 * np.log10(g.min())), 2),
+           'mono_downmix_lufs': round(lufs(np.stack([mono, mono], 1)), 2), 'lr_correlation': round(float(np.corrcoef(out[:, 0], out[:, 1])[0, 1]), 3),
            'sting': {'file': 'audio/sting.wav', 'integrated_lufs': round(lufs(st), 2), 'true_peak_dbtp': round(float(20 * np.log10(true_peaks(st).max())), 2), 'edit': edit_log},
            'segments': {k: [round(v[0], 4), round(v[1], 4)] for k, v in segs.items()},
            'music_lufs_pre': round(L_music, 2), 'bed_re_music_lu': bed_spec['rel_lu'], 'cues': rows}

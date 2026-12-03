@@ -1,0 +1,8 @@
+{
+ "id": "echo_sphere",
+ "kind": "cutout",
+ "w": 978,
+ "h": 922,
+ "method": "grabcut",
+ "note": ""
+}

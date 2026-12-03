@@ -6,11 +6,12 @@
  "integrated_lufs": -14.01,
  "true_peak_dbtp": -2.0,
  "sample_peak_dbfs": -2.01,
- "lra_lu": 2.69,
- "master_gain_db": -2.35,
- "limiter_max_db": 1.88,
- "mono_lufs": -17.34,
- "lr_correlation": 0.905,
+ "lra_lu": 2.81,
+ "master_gain_db": -2.29,
+ "fx_peak_governor_max_db": 2.53,
+ "limiter_max_db": 1.95,
+ "mono_downmix_lufs": -14.33,
+ "lr_correlation": 0.904,
  "sting": {
   "file": "audio/sting.wav",
   "integrated_lufs": -14.03,
@@ -79,7 +80,7 @@
    "x": 0.0,
    "why": "the deck's play key: the tape spins up into the first crash",
    "as_heard_db": -7.3,
-   "fx_peak_re_music_peak_db": -4.3
+   "fx_peak_re_music_peak_db": -4.4
   },
   {
    "sound": "paper_slide_1",
@@ -113,12 +114,12 @@
    "start": 0.955,
    "class": "story",
    "rel_db": -6.0,
-   "gain_db": -8.4,
+   "gain_db": -9.1,
    "peak_capped": false,
    "x": 0.25,
    "why": "the moon taped down (tape at lt 1.0 and 1.08)",
-   "as_heard_db": -1.6,
-   "fx_peak_re_music_peak_db": -1.3
+   "as_heard_db": -2.3,
+   "fx_peak_re_music_peak_db": -2.0
   },
   {
    "sound": "stamp_1",
@@ -126,12 +127,12 @@
    "start": 1.33,
    "class": "hero",
    "rel_db": -2.0,
-   "gain_db": -3.0,
+   "gain_db": -3.6,
    "peak_capped": false,
    "x": 0.05,
    "why": "the label 'test' slapped down (A.l1, S 1.17)",
-   "as_heard_db": -1.5,
-   "fx_peak_re_music_peak_db": -1.5
+   "as_heard_db": -2.1,
+   "fx_peak_re_music_peak_db": -2.2
   },
   {
    "sound": "marker_3",
@@ -139,12 +140,12 @@
    "start": 1.667,
    "class": "small",
    "rel_db": -10.0,
-   "gain_db": -13.2,
+   "gain_db": -13.5,
    "peak_capped": false,
    "x": -0.15,
    "why": "the broadcast arcs and the arrow inked on (P 1.5 and 1.9)",
-   "as_heard_db": -4.5,
-   "fx_peak_re_music_peak_db": -13.1
+   "as_heard_db": -5.2,
+   "fx_peak_re_music_peak_db": -13.5
   },
   {
    "sound": "type_run_m",
@@ -204,12 +205,12 @@
    "start": 3.549,
    "class": "small",
    "rel_db": -10.0,
-   "gain_db": -5.7,
+   "gain_db": -6.4,
    "peak_capped": false,
    "x": -0.2,
    "why": "the cut-out object dropped in (B.cam, E 0.42)",
-   "as_heard_db": -2.0,
-   "fx_peak_re_music_peak_db": -0.3
+   "as_heard_db": -2.2,
+   "fx_peak_re_music_peak_db": -1.0
   },
   {
    "sound": "stamp_2",
@@ -217,12 +218,12 @@
    "start": 3.927,
    "class": "hero",
    "rel_db": -2.0,
-   "gain_db": -1.8,
+   "gain_db": -2.5,
    "peak_capped": false,
    "x": 0.15,
    "why": "'exhibit 07' slapped down (B.l1, S 0.6)",
-   "as_heard_db": -1.6,
-   "fx_peak_re_music_peak_db": -0.3
+   "as_heard_db": -2.0,
+   "fx_peak_re_music_peak_db": -1.0
   },
   {
    "sound": "tape_rip_2",
@@ -230,12 +231,12 @@
    "start": 4.089,
    "class": "story",
    "rel_db": -6.0,
-   "gain_db": -8.1,
+   "gain_db": -8.4,
    "peak_capped": false,
    "x": -0.25,
    "why": "the frame taped (lt >= 0.83)",
-   "as_heard_db": -2.0,
-   "fx_peak_re_music_peak_db": -0.4
+   "as_heard_db": -2.3,
+   "fx_peak_re_music_peak_db": -1.0
   },
   {
    "sound": "marker_1",
@@ -243,12 +244,12 @@
    "start": 4.233,
    "class": "small",
    "rel_db": -10.0,
-   "gain_db": -12.8,
+   "gain_db": -13.0,
    "peak_capped": false,
    "x": -0.2,
    "why": "the face drawn on: eyes, mask (P 0.9, 1.1)",
-   "as_heard_db": -2.0,
-   "fx_peak_re_music_peak_db": -5.4
+   "as_heard_db": -2.3,
+   "fx_peak_re_music_peak_db": -5.6
   },
   {
    "sound": "type_run_l",
@@ -260,8 +261,8 @@
    "peak_capped": false,
    "x": 0.2,
    "why": "the found-object card typing out (P 1.1, 1.3)",
-   "as_heard_db": -3.0,
-   "fx_peak_re_music_peak_db": -6.0
+   "as_heard_db": -3.2,
+   "fx_peak_re_music_peak_db": -6.2
   },
   {
    "sound": "marker_2",
@@ -273,7 +274,7 @@
    "peak_capped": false,
    "x": -0.15,
    "why": "the antenna and its spark (P 1.6)",
-   "as_heard_db": -11.1,
+   "as_heard_db": -11.2,
    "fx_peak_re_music_peak_db": -9.6
   },
   {
@@ -287,20 +288,33 @@
    "x": 0.2,
    "why": "end of the typed card: the bell and the carriage starting back, cut as the tape stops",
    "as_heard_db": -8.3,
-   "fx_peak_re_music_peak_db": -8.9
+   "fx_peak_re_music_peak_db": -8.8
+  },
+  {
+   "sound": "cassette_stop",
+   "t": 6.25,
+   "start": 6.248,
+   "class": "story",
+   "rel_db": -6.0,
+   "gain_db": -5.2,
+   "peak_capped": false,
+   "x": 0.0,
+   "why": "the deck's stop key clunks on the cut to black as the tape dies",
+   "as_heard_db": 1.8,
+   "fx_peak_re_music_peak_db": -0.6
   },
   {
    "sound": "static_1",
    "t": 6.25,
    "start": 6.25,
    "class": "hero",
-   "rel_db": -2.0,
-   "gain_db": -11.8,
+   "rel_db": -1.0,
+   "gain_db": -11.6,
    "peak_capped": false,
    "x": 0.0,
-   "why": "black flash: the tape has stopped, the radio between stations",
-   "as_heard_db": 2.1,
-   "fx_peak_re_music_peak_db": 0.6
+   "why": "black flash: the tape has stopped dead, a hard burst of radio static between stations (the hit on this cut)",
+   "as_heard_db": 1.8,
+   "fx_peak_re_music_peak_db": -0.6
   },
   {
    "sound": "paper_tear_1",
@@ -308,12 +322,12 @@
    "start": 6.081,
    "class": "hero",
    "rel_db": -2.0,
-   "gain_db": -0.2,
-   "peak_capped": true,
+   "gain_db": -0.4,
+   "peak_capped": false,
    "x": -0.25,
    "why": "the teal block, torn all round, slapped in as the band comes back (C.teal, S 0)",
-   "as_heard_db": -0.2,
-   "fx_peak_re_music_peak_db": 0.6
+   "as_heard_db": -0.4,
+   "fx_peak_re_music_peak_db": -0.6
   },
   {
    "sound": "paper_slide_2",
@@ -321,12 +335,12 @@
    "start": 6.67,
    "class": "small",
    "rel_db": -10.0,
-   "gain_db": -0.2,
+   "gain_db": -0.4,
    "peak_capped": true,
    "x": 0.0,
    "why": "the crowd strip pushed up (C.crowd, E 0.25)",
-   "as_heard_db": -3.3,
-   "fx_peak_re_music_peak_db": -0.8
+   "as_heard_db": -3.4,
+   "fx_peak_re_music_peak_db": -1.0
   },
   {
    "sound": "tape_rip_1",
@@ -339,7 +353,7 @@
    "x": 0.25,
    "why": "the crowd strip taped (lt >= 0.75)",
    "as_heard_db": -2.9,
-   "fx_peak_re_music_peak_db": -4.5
+   "fx_peak_re_music_peak_db": -4.6
   },
   {
    "sound": "stamp_3",
@@ -386,12 +400,12 @@
    "start": 9.327,
    "class": "hero",
    "rel_db": -2.0,
-   "gain_db": -1.2,
+   "gain_db": -1.5,
    "peak_capped": true,
    "x": -0.05,
    "why": "the end card: 'test transmission' stamped on the final stab",
-   "as_heard_db": -5.2,
-   "fx_peak_re_music_peak_db": -0.4
+   "as_heard_db": -6.9,
+   "fx_peak_re_music_peak_db": -1.0
   },
   {
    "sound": "type_key_1",
@@ -399,12 +413,12 @@
    "start": 9.485,
    "class": "small",
    "rel_db": -10.0,
-   "gain_db": -6.8,
+   "gain_db": -7.0,
    "peak_capped": false,
    "x": 0.05,
    "why": "'end of test.' typed (D.tw, S 0.17)",
-   "as_heard_db": -5.7,
-   "fx_peak_re_music_peak_db": -0.4
+   "as_heard_db": -7.3,
+   "fx_peak_re_music_peak_db": -1.0
   },
   {
    "sound": "type_key_3",
@@ -412,25 +426,25 @@
    "start": 9.565,
    "class": "small",
    "rel_db": -10.0,
-   "gain_db": -6.8,
+   "gain_db": -7.1,
    "peak_capped": false,
    "x": 0.05,
    "why": "and its full stop",
-   "as_heard_db": -5.7,
-   "fx_peak_re_music_peak_db": -0.8
+   "as_heard_db": -7.3,
+   "fx_peak_re_music_peak_db": -1.4
   },
   {
    "sound": "cassette_stop",
    "t": 9.833,
-   "start": 9.606,
+   "start": 9.832,
    "class": "story",
    "rel_db": -6.0,
-   "gain_db": -2.7,
+   "gain_db": -4.1,
    "peak_capped": false,
    "x": 0.0,
    "why": "the hard cut to black: the deck's stop key",
-   "as_heard_db": -6.5,
-   "fx_peak_re_music_peak_db": -2.2
+   "as_heard_db": -9.0,
+   "fx_peak_re_music_peak_db": -3.6
   }
  ]
 }

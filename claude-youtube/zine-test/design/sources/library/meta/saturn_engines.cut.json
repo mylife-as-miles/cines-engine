@@ -1,0 +1,8 @@
+{
+ "id": "saturn_engines",
+ "kind": "frame",
+ "w": 1024,
+ "h": 744,
+ "method": "rectangle crop for a rounded-corner frame",
+ "note": ""
+}
