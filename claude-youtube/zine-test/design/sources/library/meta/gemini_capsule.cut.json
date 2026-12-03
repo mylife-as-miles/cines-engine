@@ -1,0 +1,8 @@
+{
+ "id": "gemini_capsule",
+ "kind": "cutout",
+ "w": 692,
+ "h": 652,
+ "method": "threshold",
+ "note": ""
+}

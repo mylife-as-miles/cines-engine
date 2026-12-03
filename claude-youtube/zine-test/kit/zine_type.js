@@ -17,6 +17,8 @@
  * - Deterministic: no Math.random, no clock. seed defaults to a hash of the text.
  * - Text in ~tildes~ is struck out (typewriter: x-ed over; hand: crossed out in marker).
  * - Colours: ZTYPE.INK, ZTYPE.PAPER (settable), ZTYPE.TEAL, ZTYPE.ORANGE; opts.color / opts.paper.
+ * - opts.copy: false (or ZTYPE.COPY = false) skips ZTYPE's own photocopy pass, for pages that
+ *   photocopy the whole frame; stamps keep their broken ink. Default: on.
  * - Wait for ZTYPE.ready (a promise) before drawing: it loads fonts/ with the FontFace API.
  *   The fonts folder is found from this script's URL (kit/../fonts/), or window.ZTYPE_FONT_BASE.
  */
@@ -28,6 +30,7 @@
   ZTYPE.PAPER = '#f4f2ec';
   ZTYPE.TEAL = '#3f9c9a';
   ZTYPE.ORANGE = '#e8742c';
+  ZTYPE.COPY = true;     /* false: skip ZTYPE's own photocopy pass (the page copies the frame); opts.copy overrides */
 
   /* ------------------------------------------------------------------ fonts */
   const SCRIPT = document.currentScript;
@@ -166,8 +169,18 @@
   /* The photocopy pass. The layer's alpha is blurred (ink spread), pushed around by
    * multi-scale noise and grain, then thresholded with a narrow soft band: crushed,
    * broken, toner-edged ink. Writes back into the layer, coloured P.color. */
+  let COPY_ON = true;   /* set per call from opts.copy / ZTYPE.COPY */
+  function copyOpt(o) { COPY_ON = o.copy != null ? o.copy !== false : ZTYPE.COPY !== false; }
   function copyPass(c, P) {
     const w = c.width, h = c.height, k = c._k;
+    if (!COPY_ON && !P.always) {          /* no copy pass: just ink the layer flat */
+      const cx = c._x;
+      cx.setTransform(1, 0, 0, 1, 0, 0);
+      cx.globalCompositeOperation = 'source-in'; cx.globalAlpha = P.alpha == null ? 1 : P.alpha;
+      cx.fillStyle = P.color || ZTYPE.INK; cx.fillRect(0, 0, w, h);
+      cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
+      return c;
+    }
     const b = scratch('ztBlur', w, h, true), bx = b._x;
     bx.filter = P.blur > 0 ? 'blur(' + (P.blur * k).toFixed(2) + 'px)' : 'none';
     bx.drawImage(c, 0, 0);
@@ -356,6 +369,7 @@
   /* ================================================================== label */
   ZTYPE.label = function (g, text, x, y, size, o) {
     o = o || {};
+    copyOpt(o);
     text = String(text);
     const seed = seedOf(o, text), step = stepOf(o), k = kOf(g);
     const R = mulberry32(seed ^ 0x1abe1), B = mulberry32(mix(seed, step, 1));
@@ -418,6 +432,7 @@
   const TYPE_FONTS = { elite: 'elite', cutive: 'cutive', courier: 'courier' };
   ZTYPE.typewriter = function (g, text, x, y, size, o) {
     o = o || {};
+    copyOpt(o);
     text = String(text);
     const seed = seedOf(o, text), step = stepOf(o), k = kOf(g);
     const R = mulberry32(seed ^ 0x7e7e), B = mulberry32(mix(seed, step, 5));
@@ -547,6 +562,7 @@
   }
   ZTYPE.hand = function (g, text, x, y, size, o) {
     o = o || {};
+    copyOpt(o);
     text = String(text);
     const seed = seedOf(o, text), step = stepOf(o), k = kOf(g);
     const R = mulberry32(seed ^ 0x4a4d), B = mulberry32(mix(seed, step, 7));
@@ -652,6 +668,7 @@
   }
   ZTYPE.ransom = function (g, text, x, y, size, o) {
     o = o || {};
+    copyOpt(o);
     text = String(text);
     const seed = seedOf(o, text), step = stepOf(o), k = kOf(g);
     const R = mulberry32(seed ^ 0x2a2a), B = mulberry32(mix(seed, step, 9));
@@ -765,6 +782,7 @@
   /* ================================================================== stamp */
   ZTYPE.stamp = function (g, text, x, y, size, o) {
     o = o || {};
+    copyOpt(o);
     text = String(text).toUpperCase();
     const seed = seedOf(o, text), step = stepOf(o), k = kOf(g);
     const R = mulberry32(seed ^ 0x57a3), B = mulberry32(mix(seed, step, 11));
@@ -810,7 +828,7 @@
     sx.globalAlpha = 1;
     const ga = rr(R, 0, TAU);
     copyPass(sx.canvas, {
-      seed: mix(seed, step, 12), color: o.color || ZTYPE.INK, blur: 1.1, rough: 0.6,
+      seed: mix(seed, step, 12), color: o.color || ZTYPE.INK, blur: 1.1, rough: 0.6, always: true, /* broken ink is the stamp itself */
       cell1: Math.max(2, size * 0.05), cell2: Math.max(1, size * 0.012), grain: 0.34, th: 0.5, soft: 0.1,
       patch: size * 0.3, patchTh: 0.36, patchAmt: 1.6, holes: 0.05,
       grad: [Math.cos(ga) * 0.45, Math.sin(ga) * 0.45], alpha: o.alpha == null ? 0.94 : o.alpha,
@@ -912,6 +930,7 @@
   const HEAVY = [{ k: 'archivo' }, { k: 'anton' }, { k: 'ultra' }, { k: 'alfa' }, { k: 'bowlby' }, { f: 'Inter', w: 900 }, { k: 'abril' }, { k: 'coustard' }];
   ZTYPE.lettering = function (g, text, x, y, size, o) {
     o = o || {};
+    copyOpt(o);
     text = String(text);
     const seed = seedOf(o, text), step = stepOf(o), k = kOf(g);
     const R = mulberry32(seed ^ 0x1e77), B = mulberry32(mix(seed, step, 13));
