@@ -79,42 +79,42 @@ window.addEventListener('load', async () => {
   const RAINBOW = ['#FF6F91', '#FFA63D', '#FFE14D', '#B4E64E', '#5FC3FF', '#B58CFF'];   // the rose's "font from 1998", kept light so it reads inside the ink
   // the bed "you" peeks out of: seen from its foot, the film's bed (wood, the coral duvet with its dots, the turned-down sheet).
   // (cx, cy) = the centre of his head, s = his scale
-  function bedYou(cx, cy, s) {
+  function bedYou(cx, cy, s, RL) {
     const B = { wood: '#9C6A48', woodSh: '#86593C', woodLt: '#B9824F', duvet: '#E37F78', duvetSh: '#C9655F', duvetHi: '#F2A49B', sheet: '#FFF8EE', sheetSh: '#EADFCF' };
-    const L = FLW * 0.9 / s, EDGE = D('ye', 34);
+    const L = FLW * 0.9 / s, EDGE = D('ye', 37);                        // RL: the bed's front rail, px below his head's centre at s = 1
     const yTop = x => { const a = Math.abs(x); return a <= 150 ? EDGE - 8 * (a / 150) * (a / 150) : EDGE - 8 + 96 * Math.pow((a - 150) / 160, 1.5); };   // the duvet's top edge: held up at the two fists, sagging a little between
     g.save(); g.translate(cx, cy); g.scale(s, s);
-    fs(ellp(0, 372, 350, 24), 'rgba(120,30,70,0.2)');
-    [-268, 268].forEach(x => shade(rr(x - 22, 290, 44, 78, 8), B.wood, B.woodSh, rr(x + 2, 290, 22, 80, 0), L));
+    fs(ellp(0, RL + 84, 350, 22), 'rgba(120,30,70,0.2)');
+    [-268, 268].forEach(x => shade(rr(x - 22, RL + 4, 44, 76, 8), B.wood, B.woodSh, rr(x + 2, RL + 4, 22, 80, 0), L));
     // the headboard: an arched panel, a lighter inset
-    const hb = new Path2D(); hb.moveTo(-310, 300); hb.lineTo(-310, -110); hb.bezierCurveTo(-310, -250, -150, -262, 0, -262); hb.bezierCurveTo(150, -262, 310, -250, 310, -110); hb.lineTo(310, 300); hb.closePath();
+    const hb = new Path2D(); hb.moveTo(-310, RL + 14); hb.lineTo(-310, -110); hb.bezierCurveTo(-310, -250, -150, -262, 0, -262); hb.bezierCurveTo(150, -262, 310, -250, 310, -110); hb.lineTo(310, RL + 14); hb.closePath();
     shade(hb, B.wood, B.woodSh, rr(210, -300, 120, 620, 0), L);
-    const hi = new Path2D(); hi.moveTo(-262, 300); hi.lineTo(-262, -104); hi.bezierCurveTo(-262, -206, -130, -216, 0, -216); hi.bezierCurveTo(130, -216, 262, -206, 262, -104); hi.lineTo(262, 300); hi.closePath();
+    const hi = new Path2D(); hi.moveTo(-262, RL + 14); hi.lineTo(-262, -104); hi.bezierCurveTo(-262, -206, -130, -216, 0, -216); hi.bezierCurveTo(130, -216, 262, -206, 262, -104); hi.lineTo(262, RL + 14); hi.closePath();
     fs(hi, B.woodLt, L * 0.6);
     // the pillow
     const pl = POV.spl([[-226, 150, 1], [-240, 40], [-214, -58], [-120, -84], [0, -90], [120, -84], [214, -58], [240, 40], [226, 150, 1]], true, 0.9);
     shade(pl, B.sheet, B.sheetSh, ellp(60, 150, 260, 70), L);
     // "you", as he is: one bleary eye open, the other still shut
-    g.save(); g.beginPath(); g.rect(-340, -400, 680, 690); g.clip();
+    g.save(); g.beginPath(); g.rect(-340, -400, 680, 400 + RL); g.clip();
     const Y = POV.figure(g, 'hero', { x: 0, y: 700, scale: 1, lw: L, turn: D('yt', -0.16), look: [D('ylx', -0.8), D('yly', -0.1)],
-      expr: { brows: { lift: 0.05, tilt: 0.13, arch: 0.12 }, eyeR: { k: 'closed' }, eyes: { r: 1.08, lid: 0.44, lidTilt: 0.1, lower: 0.12, pupil: 1.05 }, circles: 1, mouth: { k: 'flat', w: 0.1 } },
+      expr: { brows: { lift: 0.05, tilt: 0.13, arch: 0.12 }, eyeR: { k: 'closed' }, eyes: { r: 1.1, lid: 0.42, lidTilt: 0.1, lower: 0.1, pupil: 1.05 }, circles: 1, mouth: { k: 'flat', w: 0.1 } },
       override: { head: { tilt: D('yti', -0.07) } } });
     g.restore();
     // the duvet, pulled up to his nose
     const top = []; for (let x = -310; x <= 310; x += 10) top.push([x, yTop(x)]);
-    const dv = poly([[-322, 300], [-316, 180]].concat(top, [[316, 180], [322, 300]]));
-    shade(dv, B.duvet, B.duvetSh, poly([[-330, 236], [330, 216], [330, 310], [-330, 310]]));
+    const dv = poly([[-322, RL + 14], [-316, 180]].concat(top, [[316, 180], [322, RL + 14]]));
+    shade(dv, B.duvet, B.duvetSh, poly([[-330, RL - 50], [330, RL - 70], [330, RL + 24], [-330, RL + 24]]));
     g.save(); g.clip(dv); g.fillStyle = B.duvetHi; for (let i = 0; i < 40; i++) { const x = -300 + (i * 97) % 600, y = 66 + (i * 53) % 230; g.fill(circ(x, y, 9)); } g.restore();
     const band = poly(top.concat(top.slice().reverse().map(([x, y]) => [x, y + 40])));
     g.save(); g.clip(dv); shade(band, B.sheet, B.sheetSh, poly(top.map(([x, y]) => [x, y + 28]).concat(top.slice().reverse().map(([x, y]) => [x, y + 44]))), L * 0.7); g.restore();
     fs(dv, null, L);
-    [[-150, 40], [150, 40]].forEach(([x, y]) => { const sg = Math.sign(x), p = new Path2D(); p.moveTo(x + sg * 10, y + 44); p.quadraticCurveTo(x + sg * 40, y + 120, x + sg * 22, y + 210); g.lineWidth = L * 0.55; g.strokeStyle = rgba(INK, 0.5); g.stroke(p); });
+    [[-150, 40], [150, 40]].forEach(([x, y]) => { const sg = Math.sign(x), p = new Path2D(); p.moveTo(x + sg * 10, y + 44); p.quadraticCurveTo(x + sg * 40, y + 110, x + sg * 22, Math.min(y + 200, RL - 24)); g.lineWidth = L * 0.55; g.strokeStyle = rgba(INK, 0.5); g.stroke(p); });
     // four fingers of each hand over its edge
     [-1, 1].forEach(sd => { for (let k = 3; k >= 0; k--) { const x = sd * (104 + k * 23), y = yTop(x); fs(rr(x - 11.5, y - 15, 23, 40 - k * 2, 11.5), C.skin, L * 0.85); } });
     // the bed's rail
-    shade(rr(-330, 286, 660, 48, 12), B.wood, B.woodSh, rr(-330, 312, 660, 30, 0), L);
+    shade(rr(-330, RL, 660, 48, 12), B.wood, B.woodSh, rr(-330, RL + 26, 660, 30, 0), L);
     g.restore();
-    return { head: [cx + Y.head[0] * s, cy + Y.head[1] * s] };
+    return { head: Y.head, headR: Y.headR, floor: cy + (RL + 84) * s };
   }
   // a little bedside table and the alarm clock on it; (x, y) = the middle of the table top, s = scale
   function bedside(x, y, s, floorY) {
@@ -147,9 +147,9 @@ window.addEventListener('load', async () => {
     POV.glitter(g, W / 2, -60, { w: W + 80, h: H + 160, t: D('gt', 0.7), n: D('gn', 64), seed: 'thumbA', size: D('gs', 3.6) });
 
     // "you", small at right of centre: one bleary eye over the duvet, the clock beside him at 6:00
-    const YX = D('yx', 1596), YY = D('yy', 640), YS = D('ys', 0.9);
-    const Y = bedYou(YX, YY, YS);
-    bedside(YX - D('tdx', 418) * YS, YY + D('tdy', 150) * YS, YS, YY + 372 * YS);
+    const YX = D('yx', 1582), YY = D('yy', 606), YS = D('ys', 1.08);
+    const Y = bedYou(YX, YY, YS, D('rl', 232));
+    bedside(D('tbx0', 1262), D('tby0', 792), D('tbs', 0.9), Y.floor + 4);
 
     // Mum, big at left of centre: beaming, eyes shut, her glasses down her nose, the new phone held out at arm's length
     const MX = D('mx', 450), MHY = D('mhy', 560), MS = D('ms', 1.56), MY = feetY('mum', MHY, MS);
@@ -171,7 +171,7 @@ window.addEventListener('load', async () => {
       sg.fillStyle = CHAT.accentSh; sg.font = SETS.font(1000, 6); sg.textAlign = 'center'; sg.textBaseline = 'middle'; if ('letterSpacing' in sg) sg.letterSpacing = '0.3px'; sg.fillText('SEND', 2.2, 22.2);
     } });
     // the rose bursts out of the screen
-    const RXc = D('rx', 1046), RYc = D('ry', 404), RS = D('rs', 1.62), tgt = ph(FU, FV), RA = Math.atan2(-(tgt[0] - RXc), tgt[1] - RYc);
+    const RXc = D('rx', 1046), RYc = D('ry', 410), RS = D('rs', 1.72), tgt = ph(FU, FV), RA = Math.atan2(-(tgt[0] - RXc), tgt[1] - RYc);
     g.save();
     g.beginPath(); [ph(-300, FV + 2), ph(300, FV + 2), ph(300, -500), ph(-300, -500)].forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.clip();
     g.translate(RXc, RYc); g.rotate(RA);
@@ -185,7 +185,7 @@ window.addEventListener('load', async () => {
       const n = ph(D('ttx', -12.5) + 1.6, D('tty', 19) - 1.8); g.save(); g.translate(n[0], n[1]); g.rotate(PA - 0.75); const nl = new Path2D(); nl.arc(0, 0, 12, PI * 1.1, PI * 1.9); g.lineWidth = 3.4; g.strokeStyle = rgba(INK, 0.5); g.stroke(nl); g.restore(); }
     // sparkles round the rose
     [[-196, -70, 30], [176, -150, 24], [214, 30, 20], [-150, 96, 18], [150, 150, 16]].forEach(([dx, dy, r], i) => sparkle(RXc + dx, RYc + dy, r, i % 2 ? '#FFF3B0' : '#FFFFFF'));
-    glitterOver([[M.head[0], M.head[1], M.headR * 1.3], [Y.head[0], Y.head[1], 130 * YS], [PX, PY, 190]], { t: D('gt2', 2.1), n: D('gn2', 18), seed: 'thumbA2', size: D('gs', 3.6) * 1.15 });
+    glitterOver([[M.head[0], M.head[1], M.headR * 1.3], [Y.head[0], Y.head[1], 150 * YS], [PX, PY, 190], [D('tbx0', 1262), D('tby0', 792) - 80, 120]], { t: D('gt2', 2.1), n: D('gn2', 18), seed: 'thumbA2', size: D('gs', 3.6) * 1.15 });
 
     // the title: the greeting itself, in the rose's rainbow
     hookLine([['GOOD MORNING!!!', w => { const gr = g.createLinearGradient(0, 0, w, 0); RAINBOW.forEach((c, i) => gr.addColorStop(i / (RAINBOW.length - 1), c)); return gr; }]], D('tx', 960), D('ty', 190), D('ts', 166), { key: 0.055, drop: 'rgba(90,20,60,0.5)' });
