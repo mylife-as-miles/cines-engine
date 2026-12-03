@@ -40,10 +40,10 @@
         draw(c) {
           const t = c.t; const pul = t > T.just ? 1 + 0.04 * Math.sin((t - T.just) * 14) * Math.exp(-(t - T.just) * 1.5) : 1;
           c.camera({ x: 760, y: 470, zoom: 1.5 }); c.set('office', { clock: '11:04' });
-          MUM.you(c, Object.assign(MUM.read('puzzled'), { x: 450, y: 962, s: 1, face: 1, pose: 'stand', expr: t > T.hi ? 'worried' : 'confused', sweat: seg(t, T.just, T.just + 0.6) }));
-          c.reset(); const g = c.g; g.save(); g.fillStyle = 'rgba(255,236,214,0.35)'; g.fillRect(560, 0, 1360, 1080); g.restore();
-          MUM.phone(c, 'thread', { x: 1010, y: 540, scale: pul, bg: false, contact: 'Mum', time: '11:04', t, size: 96, messages: [{ who: 'mum', text: 'Call me', k: seg(t, T.call - 0.1, T.call + 0.3) }] });
-          [['?', T.q], ['why', T.reason], ['hi', T.hi]].forEach(([l, tt], i) => chip(c.g, 1600, 290 + i * 250, l, seg(t, tt - 0.05, tt + 0.3), seg(t, tt + 0.3, tt + 0.6)));
+          MUM.you(c, Object.assign(MUM.read('puzzled'), { x: 373, y: 962, s: 1, face: 1, pose: 'stand', expr: t > T.hi ? 'worried' : 'confused', sweat: seg(t, T.just, T.just + 0.6) }));
+          c.reset(); const g = c.g; g.save(); g.fillStyle = 'rgba(255,236,214,0.35)'; g.fillRect(700, 0, 1220, 1080); g.restore();
+          MUM.phone(c, 'thread', { x: 1090, y: 540, scale: pul, bg: false, contact: 'Mum', time: '11:04', t, size: 96, messages: [{ who: 'mum', text: 'Call me', k: seg(t, T.call - 0.1, T.call + 0.3) }] });
+          [['?', T.q], ['why', T.reason], ['hi', T.hi]].forEach(([l, tt], i) => chip(c.g, 1680, 290 + i * 250, l, seg(t, tt - 0.05, tt + 0.3), seg(t, tt + 0.3, tt + 0.6)));
         } },
       { at: T.brain, name: 'you at the office, sums orbiting your head; four thought bubbles pop: sick, the house on fire, a calendar, gossip', in: { type: 'wipe', dir: 'left' },
         draw(c) {

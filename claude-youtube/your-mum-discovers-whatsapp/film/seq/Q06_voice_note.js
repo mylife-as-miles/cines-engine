@@ -22,7 +22,7 @@
   const TOPICS = [['cake', 'WEDDING', T.cousin], ['car', 'NEW CAR', T.neighbor], ['jacket', 'JACKET', T.why], ['tomato', 'TOMATO', T.tomato]];
   const DOOR = t => FILM.key(t, [[T.door - 0.3, 0.75], [T.door + 0.12, 0, 'inQuad'], [T.someone - 0.2, 0], [T.someone + 0.15, 0.85, 'outCubic']]);
   // shout lines from a point (a voice raised into the phone)
-  function shout(g, x, y, s, t, k) { if (k <= 0) return; g.save(); g.lineCap = 'round'; g.globalAlpha = k; for (let i = 0; i < 5; i++) { const a = -0.9 + i * 0.45 + Math.sin(t * 20 + i) * 0.05, r0 = 60 * s, r1 = (110 + 25 * Math.sin(t * 16 + i * 2)) * s; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g.lineWidth = 9; g.strokeStyle = '#1c1c1c'; g.stroke(); } g.restore(); }
+  function shout(g, hd, t, k) { if (k <= 0 || !hd) return; g.save(); g.lineCap = 'round'; g.globalAlpha = k; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const a = (sd > 0 ? 0 : Math.PI) + (i - 1) * 0.32 * sd + Math.sin(t * 20 + i) * 0.04, r0 = hd.r + 40, r1 = hd.r + 95 + 18 * Math.sin(t * 16 + i * 2), cy = hd.y + hd.r * 0.45; const p0 = [hd.x + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.6], p1 = [hd.x + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 0.6]; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineWidth = 9; g.strokeStyle = '#1c1c1c'; g.stroke(); g.lineWidth = 5; g.strokeStyle = '#FFFFFF'; g.stroke(); } g.restore(); }
   // the voice-note talk: her mouth moves through every topic (the narrator voices her)
   const TALK = [[T.then2, T.breathEnd]];
 
@@ -56,7 +56,7 @@
           const lines = [[T.hello, T.helloEnd], [T.can, T.canEnd], [T.hello2, T.hello2End]], on = lines.some(s => t >= s[0] && t < s[1] + 0.1);
           const m = MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_sandwich', expr: on ? 'concentrate' : 'neutral', turn: 0.05, look: [0, 0.5], talk: lines, nod: on ? 0.15 * Math.sin(t * 9) : 0 });
           MUM.kitchenFront(c, {});
-          if (m.A) shout(c.g, m.A.mouth[0], m.A.mouth[1] + 40, 1, t, on ? 1 : 0);
+          if (m.A) shout(c.g, MUM.head(m), t, on ? 1 : 0);
         } },
       { at: T.first, name: '"That is the first 40 seconds": the voice-note player crawls to 0:40 of 9:00', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) { const t = c.t; YC.ground(c, 'sky'); MUM.phone(c, 'voiceNote', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:31', t, durS: 540, progress: 40 / 540 * ease.inOutSine(seg(t, T.first, T.seconds + 0.2)) }); } },
@@ -95,11 +95,13 @@
           for (let i = 0; i < n; i++) { let x, y; do { x = 160 + R() * 1600; y = 120 + R() * 860; } while (Math.abs(x - 960) < 330 && y < 700); const tb = i < 5 ? T.bye[i] : T.byeEnd + (i - 5) / 14; const st = FILM.pop(t, tb, 0.25); GFX.at(c.g, x, y, st, q => MUM.word(q, 0, 0, 0.85 + (i % 3) * 0.15, 'bye', null, { fill: ['#FFFFFF', '#FFF0C2', '#FFE3E8'][i % 3] })); }
         } },
       { at: T.alone, name: '"That alone is a minute": the player jumps a minute, the last minute ringed', in: 'cut', push: { from: 1.0, to: 1.04 },
-        draw(c) { const t = c.t; YC.ground(c, 'sky'); MUM.phone(c, 'voiceNote', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:39', t, durS: 540, progress: lerp(479 / 540, 539 / 540, ease.outCubic(seg(t, T.minute, T.minute + 0.35))), mark: [480 / 540, 1], markK: seg(t, T.minute + 0.2, T.minute + 0.6), markLabel: 'bye × 100' }); } },
-      { at: T.last, name: '"And the last line? Anyway, call me.": the Call me bubble bursts out again', in: 'cut',
+        draw(c) { const t = c.t; YC.ground(c, 'sky'); MUM.phone(c, 'voiceNote', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:39', t, durS: 540, progress: (lerp(472, 532, ease.outCubic(seg(t, T.minute, T.minute + 0.35))) + (t - T.alone) * 0.9) / 540, mark: [472 / 540, 532 / 540], markK: seg(t, T.minute + 0.2, T.minute + 0.6), markLabel: 'bye × 100' }); } },
+      { at: T.last, name: '"And the last line? Anyway, call me.": Mum, phone held like a sandwich, signs off; the Call me bubble bursts out beside her', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 900, y: 400 },
         draw(c) {
-          const t = c.t; YC.ground(c, t > T.callme ? 'rose' : 'sky'); MUM.phone(c, 'voiceNote', { x: 640, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:39', t, durS: 540, progress: lerp(536 / 540, 1, seg(t, T.anyway, T.callEnd)) });
-          const st = FILM.pop(t, T.callme, 0.34); if (st.on) { c.impact(T.callme, 0.3, 10); GFX.at(c.g, 1440, 430, st, q => { MUM.word(q, 0, 0, 1.9, 'Call me', [-260, 90], { fill: '#FFFFFF', color: '#D9443B' }); }); }
+          const t = c.t; c.camera({ x: 1000, y: 450, zoom: 1.55 }); MUM.kitchen(c, {});
+          const m = MUM.fig(c, 'mum', { x: 820, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_sandwich', expr: t > T.callme ? 'cheeky' : 'happy', turn: 0.15, look: [0.3, 0.3], talk: [T.anyway, T.callEnd], nod: FILM.nod(t, [T.anyway + 0.1]) * 0.4 });
+          MUM.kitchenFront(c, {}); c.reset();
+          const st = FILM.pop(t, T.callme, 0.34); if (st.on) { c.impact(T.callme, 0.3, 10); const hd = MUM.head(m), mx = (hd.x - 1000) * 1.55 + 960, my = (hd.y - 450) * 1.55 + 540; GFX.at(c.g, 1430, 330, st, q => { MUM.word(q, 0, 0, 1.7, 'Call me', [mx + hd.r * 1.55 + 40 - 1430, my - 1430 * 0 - 330 + 40], { fill: '#FFFFFF', color: '#D9443B' }); }); }
         } },
     ],
   });

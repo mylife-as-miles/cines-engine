@@ -9,7 +9,7 @@
   const { W, Wend } = FILM.from(FILM.W('but now'));
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
-    but: W('but now'), translate: W('translate'), because: W('because there is'), second: W('second language'), hiding: W('hiding'),
+    but: W('but now'), let: W('let me translate'), translate: W('translate'), because: W('because there is'), second: W('second language'), hiding: W('hiding'),
     rose: W('the glitter rose'), means1: W('means'), lemon: W('the lemon water'), means2: W('means', 2), callMe: W('call me with'), means3: W('means', 3), nine: W('and the 9'), means4: W('means', 4), weekend: Wend('weekend'),
     she: W('she is learning'), world: W('world'), age: W('at her age'), reach: W('reach you'), every: W('every glittery'), confusing: W('confusing'), delightful: W('delightful'), same: W('same thing'),
     iam: W('i am thinking'), aboutYou: Wend('you', { after: W('i am thinking') }), next: FILM.W('so here is'),
@@ -34,7 +34,9 @@
       S.cue('gather_whoosh', T.every, { x: 960 }); S.cue('heart_glow', T.iam, { x: 960 });
     },
     shots: [
-      { at: T.but, name: '"let me translate": the TRANSLATE card, MUM to ENGLISH', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05 },
+      { at: T.but, name: '"But now": Mum\'s screen, the paragraph gone, OK typed in its place', in: 'cut',
+        draw(c) { MUM.deleteShot(c, MUM.DEL); } },
+      { at: T.let, name: '"let me translate": the TRANSLATE card, MUM to ENGLISH', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05 },
         draw(c) { const t = c.t; MUM.softKitchen(c, 0.45, 12); MUM.card(c, 'translateCard', { x: 960, y: 540, scale: 1.0, from: 'MUM', to: 'ENGLISH', k: seg(t, T.translate - 0.2, T.translate + 0.3), time: t }); } },
       { at: T.because, name: '"a second language hiding in all of this": Mum\'s thread scrolling, small hearts rising from every bubble', in: 'cut',
         draw(c) {

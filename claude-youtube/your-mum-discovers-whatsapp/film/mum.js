@@ -104,7 +104,7 @@
   // reading the phone: o.mood 'amused' | 'puzzled' | 'touched' (the kit's phone_read when it has it, else phone_front, eyes on it)
   MUM.read = function (mood, extra) {
     const o = Object.assign({}, extra || {});
-    if (MUM.povHas('holding', 'phone_read')) return Object.assign({ hold: 'phone_read', readMood: mood || null, mood: mood || null }, o);
+    if (MUM.povHas('holding', 'phone_read')) return Object.assign({ hold: 'phone_read', expr: mood && MUM.povHas('expr', mood) ? mood : 'neutral', look: [0.1, 0.95], nod: 0.5, phoneGlow: 1 }, o);
     stood('holding phone_read (stand-in)');
     const EX = { amused: 'happy', puzzled: 'confused', touched: 'sweet' };
     return Object.assign({ hold: 'phone_front', expr: EX[mood] || 'neutral', look: [0.15, 0.9], nod: 0.25, phoneGlow: 1 }, o);
