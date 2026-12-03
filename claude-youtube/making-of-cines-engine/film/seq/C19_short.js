@@ -133,8 +133,8 @@
             g.beginPath(); g.moveTo(gx + 230, gy); g.bezierCurveTo(gx + 450, gy, gx + 420, by, lerp(gx + 230, bx - 300, k), by); g.lineWidth = 12; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
             if (k > 0.6) { g.save(); g.globalAlpha *= seg(k, 0.6, 1);
               MK.chip(g, n, bx - 310, by, { px: 46, color: col, align: 'left' });
-              MKD.book(g, bx + 80, by + 60, 0.9, { thick: (lines - 3600) / 1300 * 140, title: 'cines-engine', w: 340, color: col, titlePx: 36 });
-              MKD.text(g, lines.toLocaleString('en-GB') + ' lines', bx + 330, by + 20, { px: 48, weight: 900 }); g.restore(); }
+              MKD.book(g, bx + 170, by + 60, 0.9, { thick: (lines - 3600) / 1300 * 140, title: 'cines-engine', w: 340, color: col, titlePx: 36 });
+              MKD.text(g, lines.toLocaleString('en-GB') + ' lines', bx + 360, by + 20, { px: 48, weight: 900 }); g.restore(); }
           });
         } },
       // ---------------------------------------------------------------- 274 lessons outside the book

@@ -27,16 +27,18 @@ the mix settings), audio/vo/words.json and lines.json (the narration clock). Not
    on the downbeat that lands on the segment's first word. Segments that meet crossfade (crossfade_s, centred on the
    turn); a gap is a stop-down. The closing bed is aligned so the take's end lands on the last frame.
 3. Film clips: each insert with audio true is cut from its source at srcIn for t1 - t0, with 10 ms fades, on its own
-   stem. Its level: the whole source film's integrated loudness (its dialogue-led mix) is brought to the narration's
-   loudness as it plays in the mix (Lv + 3 dB, the voice being in both channels), plus the insert's gain dB; so the
-   film's dialogue sits at the narration's loudness and each clip keeps its place in the film's own mix (a quiet
-   moment stays quiet). The music stops under it: a
-   segment it falls in is split, fading out by the clip's first frame and coming back on a downbeat at its last
-   (inserts closer than merge_gap_s are one stop-down; a return shorter than min_return_s is dropped).
+   stem. Its level: the clip's own gated loudness (the BS.1770 relative gate leaves out its pauses, so a line of
+   dialogue reads as the line) is brought to the narration's loudness as it plays in the mix (Lv + 3 dB, the voice being
+   in both channels), plus the insert's gain dB. A clip with no line in it (room tone, a held look) is not pushed up to
+   a voice's level: its boost is capped at 6 dB over what the whole source film's integrated loudness would give it.
+   The music stops under it: a segment it falls in is split, fading out by the clip's first frame and coming back on
+   a downbeat at its last (inserts closer than merge_gap_s are one stop-down; a return shorter than min_return_s is
+   dropped).
 4. Ducking: speech regions from the narration's envelope (pauses under 1.2 s merged). In each the music is held under
    the voice's level there by the bed's under_voice_db (or the segment's under_db), with a 0.35 s attack and 0.9 s
    release; elsewhere the bed plays at its own level. Under the voice the music takes a 3 dB presence dip at 2.5 kHz.
-   The cue sheet's silences mute the music and its ducks lower it.
+   The cue sheet's silences are stop-downs like the clips' (the music fades out in 0.12 s by the silence's start and
+   comes back on a downbeat at its end); its ducks lower the music.
 5. Effects: each cue's sound at rel_db re Lv (its loudest 100 ms, K-weighted), peak- or start-aligned, panned by the
    cue's x (at most +-0.3). The report gives each as heard: its loudest 400 ms against the voice's 3 s loudness.
 6. Master: gain to -14 LUFS integrated and a look-ahead true-peak limiter at mix.true_peak_ceiling_dbtp (-2.2 dBTP: an
@@ -240,29 +242,35 @@ class Path:
         return out
 
 
-def music_segments(M, T, inserts, report):
-    """the timeline's segments on the clock, split around the film clips that play their own sound"""
+def music_segments(M, T, inserts, silences, report):
+    """the timeline's segments on the clock, split around the film clips that play their own sound and the cue
+    sheet's silences (stop-downs the sequences ask for): the music fades out by the stop's start and comes back on a
+    downbeat at its end"""
     MX = M['mix']; cs = MX['clip_stop']; tl = M['beds']['music']['timeline']
     segs = []
     for k, s in enumerate(tl):
         segs.append(dict(s, t0=anchor_t(s.get('from'), T), t1=anchor_t(s.get('until', 'END'), T), idx=k))
-    # stop-downs for clip sound: inserts with audio, merged when close
-    stops = []
+    stops = []                                                     # [t0, t1, kind, fade-out s]; clips merged when close
     for it in sorted([i for i in inserts if i.get('audio')], key=lambda i: i['t0']):
         if stops and it['t0'] - stops[-1][1] < cs['merge_gap_s']: stops[-1][1] = max(stops[-1][1], it['t1'])
-        else: stops.append([it['t0'], it['t1']])
-    report['clip_stopdowns'] = [[round(a, 3), round(b, 3)] for a, b in stops]
+        else: stops.append([it['t0'], it['t1'], 'clip', cs['fade_out_s']])
+    for x in silences: stops.append([x['t0'], x['t1'], 'silence', MX.get('silence_fade_out_s', 0.12)])
+    stops.sort()
+    report['music_stopdowns'] = [[round(a, 3), round(b, 3), k] for a, b, k, _ in stops]
     out = []
     for s in segs:
         pieces = [dict(s)]
-        for a, b in stops:
+        for a, b, kind, fo in stops:
             nxt = []
             for p in pieces:
                 if b <= p['t0'] or a >= p['t1']: nxt.append(p); continue
-                if a - p['t0'] >= 1.5:                                # the part before the clip fades out by its first frame
-                    nxt.append(dict(p, t1=a, fo=cs['fade_out_s'], until_clip=True))
-                if p['t1'] - b >= cs['min_return_s']:                 # and comes back on a downbeat at its last
-                    q = dict(p, t0=b, fi=cs['fade_in_s'], after_clip=True); q.pop('src', None); q['snap'] = True; nxt.append(q)
+                before = a - p['t0'] >= 1.5
+                if before:                                            # the part before fades out by the stop's start
+                    nxt.append(dict(p, t1=a, fo=fo, until_clip=kind))
+                if p['t1'] - b >= cs['min_return_s']:                 # and comes back on a downbeat at its end
+                    q = dict(p, t0=b, fi=cs['fade_in_s'], after_clip=kind)
+                    if before: q.pop('src', None); q['snap'] = True   # (carrying on; a segment that only starts later keeps its src)
+                    nxt.append(q)
             pieces = nxt
         out.extend(pieces)
     out.sort(key=lambda s: s['t0'])
@@ -382,7 +390,7 @@ def main():
 
     # ---------------- 2. music ----------------
     music = np.zeros((N, 2), np.float32); placed = []; paths = {}; pos = {}
-    segs = music_segments(M, T, inserts, report)
+    segs = music_segments(M, T, inserts, cs.get('silences', []), report)
     under = np.full(nc, float(MX['music_under_voice_db']))
     for sp in segs:
         bed = sp.get('bed')
@@ -423,7 +431,7 @@ def main():
         placed.append({'bed': bed, 'take': e['take'], 'seg': sp['idx'], 't0': round(sp['t0'], 2), 't1': round(sp['t1'], 2), 'a': round(a, 2), 'b': round(b, 2),
                        'fi': sp['fi'], 'fo': sp['fo'], 'how': how, 'path_s': [round(tau0, 2), round(tau0 + n / SR, 2)],
                        'take_s_at_turn': (lambda q: None if q is None else round(q, 2))(P.take_of_tau(tau0 + lead)), 'under_db': u,
-                       'clip': 'until' if sp.get('until_clip') else ('after' if sp.get('after_clip') else None), 'splices_at': splices})
+                       'stop': ('until ' + sp['until_clip']) if sp.get('until_clip') else (('after ' + sp['after_clip']) if sp.get('after_clip') else None), 'splices_at': splices})
     report['music'] = placed
     # take seconds heard per bed (which passages repeat, and how far apart)
     print(f'music: {len(placed)} spans', flush=True)
@@ -437,10 +445,11 @@ def main():
         n = min(len(y), int(round(d * SR)))
         y = y[:n]; f = int(MX['clip_fade_s'] * SR)
         if n > 2 * f: y[:f] *= raised(f)[:, None].astype(np.float32); y[-f:] *= raised(f, False)[:, None].astype(np.float32)
-        L = lufs(y); Ls = source_lufs(src); g = undb(Lv2 + float(it.get('gain', 0)) - Ls)
+        L = lufs(y); Ls = source_lufs(src); cap = Lv2 - Ls + MX.get('clip_boost_cap_db', 6.0)
+        g = undb(min(Lv2 - L, cap) + float(it.get('gain', 0)))
         i0 = int(round(it['t0'] * SR)); i1 = min(N, i0 + n); clips[i0:i1] += (y[: i1 - i0] * np.float32(g))
         cliplog.append({'name': it['name'], 'seq': it.get('seq'), 'shot': it.get('shot'), 't0': it['t0'], 't1': it['t1'], 'srcIn': it.get('srcIn', 0),
-                        'src': it['src'], 'clip_lufs_native': round(L, 1), 'source_film_lufs': round(Ls, 1), 'gain_db': it.get('gain', 0), 'applied_db': round(20 * np.log10(g), 1),
+                        'src': it['src'], 'clip_lufs_native': round(L, 1), 'source_film_lufs': round(Ls, 1), 'gain_db': it.get('gain', 0), 'applied_db': round(20 * np.log10(g), 1), 'capped': bool(Lv2 - L > cap),
                         'level_re_voice_in_mix_db': round(lufs(y * np.float32(g)) - Lv2, 1)})
     report['clips'] = cliplog
     if cliplog: print(f'clips: {len(cliplog)} with their own sound', flush=True)
@@ -470,7 +479,7 @@ def main():
         ctrl = np.minimum(ctrl, np.interp(tt, [x['t0'] - 0.3, x['t0'], x['t1'], x['t1'] + 0.3], [1, lvl, lvl, 1]))
     mute = np.ones(nc)
     for x in cs.get('silences', []):
-        mute = np.minimum(mute, np.interp(tt, [x['t0'] - 0.05, x['t0'], x['t1'], x['t1'] + 0.3], [1, 0, 0, 1]))
+        mute = np.minimum(mute, np.interp(tt, [x['t0'] - 0.05, x['t0'], x['t1'], x['t1'] + 0.02], [1, 0, 0, 1]))
     apply_ctrl(music, ctrl * mute)
     # presence dip under the voice (zero-phase, chunked with overlap)
     if MX.get('presence_dip_db'):

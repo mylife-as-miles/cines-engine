@@ -103,7 +103,8 @@
           const stop = T.exhausted, run = Math.min(t, stop), u = seg(run, T.early, stop);
           // a film strip of the takes sliding left
           g.fillStyle = '#14171C'; g.fillRect(0, 150, 1920, 300); g.fillStyle = '#E8ECF2'; for (let i = -1; i < 40; i++) { const hx = ((i * 60 - (run - T.early) * 240) % 2400 + 2400) % 2400 - 60; MKB.rr(g, hx, 166, 30, 22, 4); g.fill(); MKB.rr(g, hx, 412, 30, 22, 4); g.fill(); }
-          FAL.forEach((n, i) => { const x = 1960 + i * 300 - (run - T.early) * 380; if (x < -320 || x > 1960) return; MKB.photo(g, 'b_t_' + n, x, 205, 280, 190, { border: 0, shadow: false, grey: t > stop ? 0.8 : 0 }); MKB.text(g, n.replace('_t', ' t'), x + 140, 480, { px: 34, weight: 800, color: '#9AA0AA' }); });
+          FAL.forEach((n, i) => { const x = 500 + i * 236 - (run - T.early) * 640; if (x < -240 || x > 1960) return; MKB.photo(g, 'b_t_' + n, x, 228, 216, 144, { border: 0, shadow: false, grey: t > stop ? 0.8 : 0 }); });
+          MKB.text(g, '25 takes on fal', 960, 500, { px: 48, weight: 900, color: '#C9D1DC' });
           MKB.meter(g, 120, 600, 760, '$' + (102.45 * u).toFixed(2), { label: 'fal · Seedance', stopped: t > stop + 0.1, px: 90 });
           MKB.text(g, '$0.2205 a second at 480p', 1000, 690, { px: 52, weight: 900, color: '#FFE08A', align: 'left', a: seg(t, T.second - 0.2, T.second + 0.2) });
           if (t > stop - 0.4) MK.term(g, 960, 600, 900, 300, { title: 'fal · 29 Nov', px: 38, typed: (t - stop + 0.4) * 60, lines: [{ text: 'HTTP 403', color: '#E5675C' }, { text: 'User is locked. Reason:', color: '#E8ECF2' }, { text: 'Exhausted balance.', color: '#E5675C' }] });

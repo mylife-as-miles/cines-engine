@@ -65,7 +65,7 @@
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
           MKB.chair(g, 400, 1000, 1.25, { name: 'OSITA MILES', cloth: '#3A8594' });
-          ['b_script4', 'b_script3', 'b_script2', 'b_script1'].forEach((n, i) => {
+          ['b_script1', 'b_script4', 'b_script3', 'b_script2'].forEach((n, i) => {   // the title page under, a page of scene 1 on top
             const k = seg(t, T.wrote + 0.3 + (3 - i) * 0.18, T.wrote + 0.9 + (3 - i) * 0.18, 'outCubic');
             MKB.photo(g, n, 830 + k * (3 - i) * 70, 170 + (1 - k) * 60, 440, 570, { rot: lerp(0, -9 + (3 - i) * 5, k), a: clamp(k * 3, 0, 1), border: 4 });
           });

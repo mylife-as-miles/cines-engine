@@ -15,6 +15,10 @@ def main():
     crf = a[a.index('--crf') + 1] if '--crf' in a else '18'
     cap = ['-maxrate', a[a.index('--maxrate') + 1], '-bufsize', '24M'] if '--maxrate' in a else []
     I = json.load(open(os.path.join(ROOT, 'out/inserts.json')))['inserts']
+    plen = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pic]))
+    I = [dict(it, t1=min(it['t1'], plen)) for it in I if it['t0'] < plen - 0.05]      # a partial render takes only its own inserts
+    if not I:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pic, '-c', 'copy', out], check=True); print('no inserts in this span; copied'); return
     cur = pic; tmp = []
     for k in range(0, max(1, len(I)), 12):
         batch = I[k:k + 12]

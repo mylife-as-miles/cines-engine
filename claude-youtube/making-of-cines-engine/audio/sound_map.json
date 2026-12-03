@@ -36,7 +36,9 @@
    "fade_in_s": 0.15
   },
   "clip_fade_s": 0.01,
-  "end_screen_s": 8.0
+  "end_screen_s": 8.0,
+  "clip_boost_cap_db": 6.0,
+  "silence_fade_out_s": 0.12
  },
  "beds": {
   "music": {

@@ -50,7 +50,7 @@
     },
     shots: [
       { at: T.drawn, name: 'Stan chewing his pen in the intro (picture only); the chapter card; you watch', in: { type: 'cut' },
-        clips: [{ name: 'c_pen', rect: [100, 290, 1180, 664], srcIn: 5.6, audio: false }],
+        clips: [{ name: 'c_pen', rect: [100, 290, 1180, 664], srcIn: 5.3, audio: false }],
         draw(c) {
           MKC.bg(c, LIL); MKC.clip(c, { bezel: 'frame' });
           MKC.hero(c, { x: 1640, y: 1010, s: 0.62, face: -1, pose: 'stand', expr: 'happy', look: [1, -0.1], turn: 0.4 });
@@ -71,19 +71,19 @@
       { at: T.rewrote, name: 'the live-action headings fly across into the 2D template; same sections, same order', push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
-          const ROW0 = 250, RH = 104;
-          MKC.page(g, 80, 90, 720, 900, { title: 'LIVE ACTION', titleColor: '#5A6472', rows: [] });
-          MKC.page(g, 1120, 90, 720, 900, { title: '2D CEL', titleColor: C.PLUM, rows: [] });
+          const ROW0 = 290, RH = 112;
+          MKC.page(g, 80, 110, 740, 850, { title: 'LIVE ACTION', titleColor: '#5A6472', titlePx: 56, rows: [] });
+          MKC.page(g, 1100, 110, 740, 850, { title: '2D CEL', titleColor: C.PLUM, titlePx: 56, rows: [] });
           SWAP.forEach(([a, b], i) => {
             const t0 = T.rewrote + 0.4 + i * 0.55, u = FILM.ease.inOutCubic(seg(t, t0, t0 + 0.5)), y = ROW0 + i * RH;
-            MKC.text(g, String(i + 1), 128, y, { px: 44, weight: 900, color: '#9AA0AA' }); MKC.text(g, String(i + 1), 1168, y, { px: 44, weight: 900, color: '#C4A8BC' });
-            MKC.text(g, a, 180, y, { px: 48, weight: 800, color: u > 0 ? '#B3B8C0' : '#2D3340' });
-            if (u > 0 && u < 1) { const x = lerp(180, 1220, u); MKC.text(g, u < 0.5 ? a : b, x, y - Math.sin(u * Math.PI) * 50, { px: 48, weight: 900, color: C.PLUM }); }
-            if (u >= 1) MKC.text(g, b, 1220, y, { px: 48, weight: 900, color: C.PLUM });
+            MKC.text(g, String(i + 1), 128, y, { px: 48, weight: 900, color: '#9AA0AA' }); MKC.text(g, String(i + 1), 1148, y, { px: 48, weight: 900, color: '#C4A8BC' });
+            MKC.text(g, a, 185, y, { px: 54, weight: 800, color: u > 0 ? '#B3B8C0' : '#2D3340' });
+            if (u > 0 && u < 1) { const x = lerp(185, 1205, u); MKC.text(g, u < 0.5 ? a : b, x, y - Math.sin(u * Math.PI) * 50, { px: 54, weight: 900, color: C.PLUM }); }
+            if (u >= 1) MKC.text(g, b, 1205, y, { px: 54, weight: 900, color: C.PLUM });
           });
           const k = seg(t, T.same, T.same + 0.5);
-          if (k > 0) SWAP.forEach((_, i) => { const y = ROW0 + i * RH; g.save(); g.globalAlpha *= k; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(820, y); g.lineTo(820 + 280 * Math.min(1, k * 1.2), y); g.lineWidth = 5; g.strokeStyle = '#8A6F7E'; g.stroke(); g.restore(); });
-          if (t > T.order) SWAP.forEach((_, i) => { const p = 1 + 0.25 * Math.sin(seg(t, T.order + i * 0.06, T.order + i * 0.06 + 0.3) * Math.PI); [128, 1168].forEach(x => MKC.text(g, String(i + 1), x, ROW0 + i * RH, { px: 44 * p, weight: 900, color: '#B5483F' })); });
+          if (k > 0) SWAP.forEach((_, i) => { const y = ROW0 + i * RH; g.save(); g.globalAlpha *= k; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(840, y); g.lineTo(840 + 240 * Math.min(1, k * 1.2), y); g.lineWidth = 5; g.strokeStyle = '#8A6F7E'; g.stroke(); g.restore(); });
+          if (t > T.order) SWAP.forEach((_, i) => { const p = 1 + 0.25 * Math.sin(seg(t, T.order + i * 0.06, T.order + i * 0.06 + 0.3) * Math.PI); [128, 1148].forEach(x => MKC.text(g, String(i + 1), x, ROW0 + i * RH, { px: 44 * p, weight: 900, color: '#B5483F' })); });
         } },
       { at: T.shot, name: 'take 5, cut 2 with its [LAYOUT] line; the live-action [CAM] line with a lens is struck out', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 600, y: 500 },
         draw(c) {
@@ -172,7 +172,7 @@
             g.beginPath(); g.arc(w / 2, -2, 16, 0, 7); MKC.fs(g, '#D14A44', 3.4);
             // the corner where the mark was, enlarged
             const m = MKC.slideIn(t, T.last + 0.5, 0.4); if (m > 0) { g.save(); g.globalAlpha *= m; g.beginPath(); g.arc(-40, 40, 110, 0, 7); g.save(); g.clip();
-              const im = MK.img[b > 0.5 ? 'c_e07' : 'c_k9last']; if (im) g.drawImage(im, 0, 0, im.width * 0.17, im.height * 0.09, -150, -30, 330, im.height * 0.09 / (im.width * 0.17) * 330); g.restore(); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke(); g.restore(); }
+              const im = MK.img[b > 0.5 ? 'c_e07' : 'c_k9last']; if (im) { const q = im.width / 1280 * 230; g.drawImage(im, 0, 0, q, q, -150, -70, 220, 220); } g.restore(); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke(); g.restore(); }
             g.restore();
             const lab = seg(t, T.becomes + 0.4, T.becomes + 0.8); if (lab > 0) { g.save(); g.globalAlpha *= lab; MK.chip(g, 'E07 · STAN\'S CORNER, AS DRAWN', x + w / 2, y + h + 70, { px: 44, color: C.PLUM }); g.restore(); }
             else MK.chip(g, 'TAKE 9 · LAST FRAME', x + w / 2, y + h + 70, { px: 44, color: '#5A6472' });

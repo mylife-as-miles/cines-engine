@@ -46,7 +46,7 @@
           for (let i = 0; i < n; i++) { const top = i === n - 1, x = 150 + i * 14, y = 330 + i * 12;
             MKB.rr(g, x, y, 560, 300, 18); MKB.ink(g, top ? '#FFFFFF' : (i % 2 ? '#F3EDE2' : '#E9E1D2'), 3.4);
             if (top) { MKB.text(g, CUTS[i], x + 280, y + 120, { px: 72, weight: 900, color: i === CUTS.length - 1 ? '#C0562A' : '#2D3340' }); MKB.text(g, 'script + edit list', x + 280, y + 210, { px: 40, weight: 800, color: '#6A7180' }); } }
-          MKB.text(g, n + ' cuts', 520, 230, { px: 80, weight: 900, color: '#FFFFFF', outline: true, a: seg(t, T.open + 0.5, T.open + 0.8) });
+          MKB.text(g, n + ' cuts', 520, 230, { px: 80, weight: 900, color: '#FFFFFF', outline: true, a: seg(t, T.open + 2.0, T.open + 2.3) });
           MK.term(g, 1080, 260, 780, 560, { title: 'the cut script · v32', px: 32, typed: (t - T.open - 0.8) * 40, lines: ['Cut v32: cut v31, then Q14,', 'the fleet comes down, whole.', 'Editing only: every picture', 'is from takes the film has.', '', 'the fleet comes down  Q14B', 'the ports             Q14A', 'the signal            Q14E', 'the gunners           Q14C', 'the armies look up    Q14D'] });
           STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Edit, grade and sound', { x: 960, y: 140, scale: 0.6 });
         } },
@@ -68,11 +68,11 @@
       { at: T.grade, name: 'the grade board: source, matched, and the three looks built in code; no reference still matched', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 1300, y: 500 },
         draw(c) {
           MKB.bg(c, '#1C1F25'); const g = c.g, t = c.t;
-          const x0 = 60, y0 = 200, w = 1800, h = 954 * 1800 / 2000; MKB.photo(g, 'b_look', x0, y0, w, h, { border: 0 });
-          g.fillStyle = '#1C1F25'; g.fillRect(x0, y0, w, 78 * 0.9);   // the board's own small headers, covered by legible chips
+          const x0 = 90, y0 = 190, w = 1740, h = 954 * 1740 / 2000; MKB.photo(g, 'b_look', x0, y0, w, h, { border: 0 });
+          g.fillStyle = '#1C1F25'; g.fillRect(x0, y0, w, 78 * w / 2000);   // the board's own small headers, covered by legible chips
           const COL = [['SOURCE', '#5B616C'], ['MATCHED', '#5B616C'], ['ORISON WHITE', '#EC9547'], ['BELL IRON', '#EC9547'], ['ILLUMINATED VELLUM', '#EC9547']];
           COL.forEach(([nm, col], i) => { const k = seg(t, T.grade + 0.3 + (i > 1 ? (i - 1) * 0.35 : 0), T.grade + 0.6 + (i > 1 ? (i - 1) * 0.35 : 0)); if (k <= 0) return;
-            g.save(); g.globalAlpha *= k; MK.chip(g, nm, x0 + 30 + i * 357, y0 + 30, { px: 34, align: 'left', color: col }); g.restore(); });
+            g.save(); g.globalAlpha *= k; MK.chip(g, nm, i === 4 ? x0 + w - 10 : x0 + (i + 0.5) * w / 5 + 8, y0 + 30, { px: 32, align: i === 4 ? 'right' : 'center', color: col }); g.restore(); });
           const cd = MKB.slide(t, T.code - 0.1, 0.4, -60); if (cd.on) { g.save(); g.globalAlpha *= cd.a; MK.chip(g, 'BUILT IN CODE · ASC CDL → 3D LUT', 1360, 130 + cd.d, { px: 42, color: '#3A8594' }); g.restore(); }
           const m = MKB.slide(t, T.matched, 0.4, -60); if (m.on) { g.save(); g.globalAlpha *= m.a; MKB.rr(g, 120, 70 + m.d, 200, 100, 8); g.setLineDash([12, 8]); g.lineWidth = 5; g.strokeStyle = '#9AA0AA'; g.stroke(); g.setLineDash([]);
             MKB.icon(g, 'cross', 220, 120 + m.d, 0.9); MKB.text(g, 'no film matched', 350, 122 + m.d, { px: 46, weight: 900, color: '#FFFFFF', align: 'left' }); g.restore(); }
@@ -99,7 +99,7 @@
           MKB.bg(c, DARK); const g = c.g, t = c.t;
           SFX.forEach((s, i) => { const x = 70 + (i % 5) * 160, y = 230 + Math.floor(i / 5) * 120; MKB.rr(g, x, y, 150, 100, 10); MKB.ink(g, '#14171C', 3); MKB.wave(g, 'b_wf_' + s, x + 6, y + 8, 138, 84); });
           MKB.text(g, '25', 470, 900, { px: 150, weight: 900, color: '#FFFFFF', outline: true });
-          MK.term(g, 950, 200, 900, 560, { title: 'the ear model', px: 40, typed: (t - T.ear + 0.4) * 30, lines: ['the gunport lid:', '', '"a heavy wooden hatch', ' or door thudding open"', '', { text: '82 %   pass', color: '#7CE38B' }] });
+          MK.term(g, 950, 200, 900, 560, { title: 'the ear model', px: 40, typed: (t - T.made - 0.3) * 50, lines: ['the gunport lid:', '', '"a heavy wooden hatch', ' or door thudding open"', '', { text: '82 %   pass', color: '#7CE38B' }] });
         } },
       { at: T.lyria, name: 'the song and the string theme: silent sleeves, NOT CLEARED; the mix goes quiet', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {

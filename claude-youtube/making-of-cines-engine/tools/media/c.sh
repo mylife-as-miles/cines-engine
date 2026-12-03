@@ -25,7 +25,7 @@ at $F 310.6  c_cal.jpg          # C11 the empty personal calendar
 at $F 161.3  c_laugh.jpg        # C11 the forced laugh, Chaz and Ron frozen
 at $F 353.0  c_noodles.jpg      # C11 "We got noodles." "Fascinating."
 at $F 41.6   c_chatter.jpg      # C11 take 1's wordless chatter
-at $F 4.8    c_pen.jpg          # C12 Stan chewing a pen in the intro
+at $F 5.3    c_pen.jpg          # C12 Stan chewing a pen in the intro
 at $F 160.2  c_k5play.jpg       # C13 take 5 plays
 at $F 175.5  c_fyb.jpg          # C13 "Fuck you both."
 at $T/../tests/T01_compare_side_by_side.mp4 0.2 c_t01.jpg 1920   # C14 raw left, cel pass right

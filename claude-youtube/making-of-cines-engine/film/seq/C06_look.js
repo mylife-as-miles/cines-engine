@@ -59,12 +59,12 @@
           STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Look and camera', { x: 960, y: 175, scale: 0.6 });
         } },
       { at: T.light, name: 'light above (Q01, the cathedral; picture only), heavy below (the valley under the mass, relit)', in: 'cut',
-        clips: [{ name: 'b_q01_t1', rect: [400, 40, 1120, 488], srcIn: 0.5, audio: false }],
+        clips: [{ name: 'b_q01_t1', rect: [430, 64, 1060, 462], srcIn: 0.5, audio: false }],
         draw(c) {
           MKB.bg(c, DARK); const g = c.g, t = c.t;
           MKB.clip(c, c.shot.clips[0], 'b_q01', { bezel: 'none' });
           const sl = MKB.slide(t, T.heavy - 0.15, 0.4, 90);
-          MKB.photo(g, 'b_vale_relit', 400, 560 + sl.d, 1120, 480, { border: 0, a: sl.a, zoom: lerp(1.0, 1.05, seg(t, T.heavy, T.accent)) });
+          MKB.photo(g, 'b_vale_relit', 430, 546 + sl.d, 1060, 455, { border: 0, a: sl.a, zoom: lerp(1.0, 1.05, seg(t, T.heavy, T.accent)) });
         } },
       { at: T.accent, name: 'five accents, each with the one thing it belongs to', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
@@ -137,7 +137,7 @@
       { at: T.critics, name: 'three critics (light, frame, cut), about 240 of his frames each (grey: never shown); their scores; all three thumbs down', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
-          const CR = [['LIGHT', 'friend', '4.5', '5'], ['FRAME', 'heroine', '5', '4'], ['CUT', 'coworker', '4.5', '3.5']];
+          const CR = [['LIGHT', 'friend', '4.5', '5'], ['FRAME', 'boss', '5', '4'], ['CUT', 'coworker', '4.5', '3.5']];
           CR.forEach(([nm, who, hall, yard], i) => {
             const cx = 360 + i * 600, sl = MKB.slide(t, T.critics + 0.15 + i * 0.3, 0.45, 100); if (!sl.on) return;
             g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d);

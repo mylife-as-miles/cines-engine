@@ -407,7 +407,10 @@
     rr(g, -300, -230, 600, 460, 20); fs(g, '#2E333C', 4);
     // four cores
     rr(g, -260, -190, 200, 200, 14); fs(g, '#5B6472', 4);
+    const hl = (k) => { if (k > 0) { g.save(); g.globalAlpha *= k; g.lineWidth = 12; g.strokeStyle = '#FFE08A'; g.stroke(); g.restore(); } };
+    rr(g, -270, -200, 220, 220, 18); hl(o.hlCores || 0);
     for (let i = 0; i < 4; i++) { const cx = -210 + (i % 2) * 100, cy = -140 + Math.floor(i / 2) * 100; rr(g, cx - 34, cy - 34, 68, 68, 8); fs(g, (o.busy && Math.sin(t * 9 + i * 1.7) > 0) ? ORANGE : '#C9D1DC', 3.4); }
+    rr(g, -34, -212, 136, 254, 14); hl(o.hlRam || 0);
     // memory sticks
     for (let i = 0; i < 2; i++) { rr(g, -20 + i * 70, -200, 40, 230, 6); fs(g, '#4E8F6B', 3.4); for (let j = 0; j < 5; j++) { g.fillStyle = '#1E2A22'; g.fillRect(-12 + i * 70, -180 + j * 42, 24, 22); } }
     // the fan
@@ -415,8 +418,8 @@
     for (let i = 0; i < 5; i++) { g.save(); g.rotate(i * Math.PI * 2 / 5); g.beginPath(); g.ellipse(0, -46, 22, 44, 0.4, 0, 7); fs(g, '#AEB6C2', 3); g.restore(); }
     g.beginPath(); g.arc(0, 0, 20, 0, 7); fs(g, '#6C7480', 3); g.restore();
     // the empty graphics slot
-    g.save(); rr(g, -260, 70, 520, 110, 12); g.setLineDash([18, 14]); g.lineWidth = 5; g.strokeStyle = '#E6B35A'; g.stroke(); g.setLineDash([]);
-    g.fillStyle = 'rgba(230,179,90,0.12)'; g.fill(); g.restore();
+    g.save(); rr(g, -260, 70, 520, 110, 12); g.setLineDash([18, 14]); g.lineWidth = 5 + 5 * (o.hlSlot || 0); g.strokeStyle = '#E6B35A'; g.stroke(); g.setLineDash([]);
+    g.fillStyle = `rgba(230,179,90,${0.12 + 0.25 * (o.hlSlot || 0)})`; g.fill(); g.restore();
     g.restore();
   };
   // a wall socket with a plug and a cable, and the service's name tag; o.k (0..1 plugged in)
