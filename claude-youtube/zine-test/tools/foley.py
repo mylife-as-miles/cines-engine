@@ -8,18 +8,22 @@ No listening model is loaded here (tools/sfx_check.py listens). Every take is fi
 (first 1 ms frame within 40 dB of the peak, cut 3 ms early, 2 ms de-click), peak-normalised to -1 dBFS, a raised-cosine
 fade-out, and its loudest moment written to the plan as `peak_s` (the mixer aligns hits by it).
 
-The sounds (each `name` is what tools/build_mix.py places):
-  copier_pass      the photocopier making a copy: start key, motor spin-up, the scan carriage's stepper whine, the
-                   lamp's buzz and the light bar's sweep, the carriage's return, the copy sliding out. Apex = the light.
-  lid_slam         the copier's lid slammed down: a plastic-and-metal thunk (requested by the Concepts agent).
-  paper_slide      a sheet slid across the desk.             scissors_snip_1..3  single snips.
-  scissors_cut     two snips in a row.                       paper_tear_1..2, paper_rip   a sheet torn.
-  tape_rip_1..2    sticky tape ripped off the roll.          stamp_1..3         a rubber stamp thumped down.
-  marker_1..3      a felt marker squeaking a short stroke.   type_key_1..4      one typewriter key.
-  type_run_s/m/l   typing, 0.5 / 0.9 / 1.4 s.                type_return        the carriage return with its bell.
-  cassette_play / cassette_stop   the deck's keys.           tape_stop / tape_start   the sting's own tape slowing
-                   to a halt / spinning up (the same curves tools/build_mix.py applies to the music).
-  crackle_bed      vinyl crackle, 12 s seamless, stereo.     static_1..3        radio static bursts for the black flashes.
+The sounds (each `name` is what tools/build_mix.py places). Learned designs (earshot resynthesis of one CC0
+recording each) were preferred wherever earshot heard them as the thing better than its coded designs:
+  copier_pass      the photocopier making a copy: the copy key, the motor (a vacuum cleaner 9 semitones down, dull),
+                   the scan carriage's stepper whine and the lamp's buzz (numpy), the light bar's sweep (numpy), the
+                   copy sliding out (a page turned). Apex (the light) in the plan as apex_s.
+  lid_slam(_2)     the copier's lid slammed down: a microwave door's plastic-and-metal latch, 4 semitones lower (and
+                   at pitch). Requested by the Concepts agent.
+  paper_slide_1..2 a sheet slid across the desk (a page turned).   scissors_snip_1..3, scissors_cut   single strokes, a cut.
+  paper_tear_1..2  a sheet torn.                 tape_rip_1..2   sticky tape ripped off the roll.
+  stamp_1..3       a rubber stamp thumped down (the third a self-inker's clack).
+  marker_1..3      a felt marker squeaking a stroke (0.45, 0.45, 1.0 s).
+  type_key_1..4    one typewriter key.           type_run_s/m/l  typing, 0.5 / 0.9 / 1.4 s.
+  type_return      the carriage return with its bell.
+  cassette_play / cassette_stop   the deck's keys.
+  tape_stop / tape_start   the sting's own tape slowing to a halt / spinning up (the curves tools/build_mix.py applies).
+  crackle_bed      vinyl crackle, 12 s seamless, stereo.     static_1..3   radio static bursts for the black flashes.
 """
 import json, os, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
@@ -207,40 +211,42 @@ def make_all(only=None):
 
     def want(name): return not only or any(name.startswith(o) for o in only)
 
-    if want('copier_pass'):
-        base = recipe('copier_motor'); d = 2.3
-        x = np.zeros(int(d * SR)); place(x, base, 0.0)
-        r2 = np.random.default_rng(7)
-        place(x, stepper_whine(1.5, r2) * 0.9, 0.12)
-        place(x, lamp_buzz(0.95, r2) * fade(np.ones(int(0.95 * SR)), 0.06, 0.12), 0.25)
-        place(x, light_sweep(0.85, r2) * 1.2, 0.3)          # apex at 0.3 + 0.425 = 0.73 s
-        S['copier_pass'] = (x, 'recipe copier_motor (switch/push, vacuum/cleaner, drill/electric, drawer/wood, slide/paper) + numpy stepper whine, lamp buzz, light sweep', {'apex_s': 0.73})
-    if want('lid_slam'):
-        for k, r in enumerate(('lid_slam_a', 'lid_slam_b', 'lid_slam_c'), 1):
-            S[f'lid_slam_{"abc"[k - 1]}'] = (recipe(r), f'recipe {r}', {})
-    if want('paper_slide'):
-        for k in range(2): S[f'paper_slide_{k + 1}'] = (es('slide/paper', seed=k, st=-1 - 2 * k), 'earshot slide/paper', {})
-    if want('scissors'):
-        for k in range(3): S[f'scissors_snip_{k + 1}'] = (first_event(es('scissors/snip', seed=k), 0.3), 'earshot scissors/snip', {})
-        a = first_event(es('scissors/snip', seed=0), 0.3); b = first_event(es('scissors/snip', seed=2, st=1), 0.3)
-        x = np.zeros(int(0.62 * SR)); place(x, a, 0); place(x, b * 0.9, 0.25)
-        S['scissors_cut'] = (x, 'earshot scissors/snip x2', {})
+    nz = lambda x: x / (np.abs(x).max() + 1e-12)
+    if want('copier_pass'):                                   # earshot heard v3 of five builds as 98 % a photocopier
+        d = 2.2; x = np.zeros(int(d * SR)); r2 = np.random.default_rng(7)
+        place(x, nz(es('switch/push', seed=0, st=-4)) * 0.5, 0.0)                         # the copy key
+        m = lp(es('vacuum/cleaner', seed=0, st=-9)[int(1.2 * SR):int(3.0 * SR)], 1800)   # the motor, low and dull
+        place(x, fade(nz(m) * 0.45, 0.2, 0.35), 0.06)
+        place(x, nz(light_sweep(0.85, r2)) * 0.55, 0.3)                                 # the light bar: apex 0.725 s
+        place(x, nz(stepper_whine(1.5, r2)) * 0.06, 0.12)                               # the carriage's stepper
+        place(x, nz(lamp_buzz(0.95, r2)) * fade(np.ones(int(0.95 * SR)), 0.06, 0.12) * 0.15, 0.25)
+        place(x, nz(es('page/turn', seed=0)) * 0.5, 1.55)                               # the copy sliding out
+        S['copier_pass'] = (x, 'earshot switch/push, vacuum/cleaner (-9 st, low-passed), page/turn + numpy light sweep, stepper whine, lamp buzz', {'apex_s': 0.725})
+    if want('lid_slam'):                                      # a microwave door's plastic-and-metal latch, lower and heavier
+        S['lid_slam'] = (es('microwave/close', seed=1, st=-4), 'earshot microwave/close (-4 st; BigSoundBank "Microwave oven, closing")', {})
+        S['lid_slam_2'] = (es('microwave/close', seed=1), 'earshot microwave/close (BigSoundBank "Microwave oven, closing")', {})
+    if want('paper_slide'):                                   # a page turned reads as paper; the designed slides read as cloth
+        for k, sd in enumerate((0, 2), 1): S[f'paper_slide_{k}'] = (cut_to(es('page/turn', seed=sd), 0.6, 0.15), f'earshot page/turn (seed {sd}; BigSoundBank "Pages that Turn")', {})
+    if want('scissors'):                                      # the three strokes of one recorded take, and a whole cut
+        sc = es('scissors/cut', seed=0)
+        for k, (a0, a1) in enumerate(((0.021, 0.195), (0.195, 0.462), (0.462, 0.80)), 1):
+            S[f'scissors_snip_{k}'] = (fade(sc[int(a0 * SR):int(a1 * SR)], 0.002, 0.03), 'earshot scissors/cut (BigSoundBank "Scissors"), one stroke', {})
+        S['scissors_cut'] = (es('scissors/cut', seed=2), 'earshot scissors/cut (BigSoundBank "Scissors")', {})
     if want('paper_tear'):
-        for k in range(2): S[f'paper_tear_{k + 1}'] = (es('paper/tear', seed=k), 'earshot paper/tear', {})
-        S['paper_rip'] = (cut_to(es('paper/rip', seed=0), 0.75, 0.12), 'earshot paper/rip (BigSoundBank "Torn paper #2")', {})
-    if want('tape_rip'):
-        for k in range(2): S[f'tape_rip_{k + 1}'] = (es('tape/peel', seed=k, dur=0.5 + 0.1 * k), 'earshot tape/peel', {})
-        S['tape_roll'] = (cut_to(es('tape/roll', seed=1), 0.9, 0.15), 'earshot tape/roll (BigSoundBank "Adhesive tape #3")', {})
-    if want('stamp'):
-        for k in range(3):
-            st = es('stamp/press', seed=k); th = es('thump/door', seed=k, st=-3)
-            x = np.zeros(max(len(st), len(th))); place(x, st, 0); place(x, th * 0.45 * np.abs(st).max() / (np.abs(th).max() + 1e-9), 0)
-            S[f'stamp_{k + 1}'] = (x, 'earshot stamp/press + thump/door (-3 st) under it', {})
-    if want('marker'):
-        for k, (seed, d) in enumerate(((0, 0.45), (1, 0.6), (2, 0.35)), 1):   # the loudest d s of each take: one stroke
-            m = es('marker/whiteboard', seed=seed); n = int(d * SR)
-            c = np.concatenate([[0.0], np.cumsum(m ** 2)]); i0 = int(np.argmax(c[n:] - c[:-n]))
-            S[f'marker_{k}'] = (fade(m[i0:i0 + n], 0.01, 0.06), f'earshot marker/whiteboard (seed {seed}, its loudest {d} s)', {})
+        S['paper_tear_1'] = (es('paper/rip', seed=2), 'earshot paper/rip (BigSoundBank "Torn paper #3")', {})
+        S['paper_tear_2'] = (es('paper/rip', seed=0), 'earshot paper/rip (BigSoundBank "Torn paper #2")', {})
+    if want('tape_rip'):                                      # the loudest 0.7 s of a pull off the roll
+        for k, sd in enumerate((0, 2), 1):
+            t = es('tape/roll', seed=sd); n = int(0.7 * SR); c = np.concatenate([[0.0], np.cumsum(t ** 2)]); i0 = int(np.argmax(c[n:] - c[:-n]))
+            S[f'tape_rip_{k}'] = (fade(t[i0:i0 + n], 0.004, 0.12), f'earshot tape/roll (seed {sd}; BigSoundBank "Adhesive tape #2/#3"), its loudest 0.7 s', {})
+    if want('stamp'):                                         # stamp/press alone read best (98 %); a low stapler is the self-inker
+        S['stamp_1'] = (es('stamp/press', seed=0), 'earshot stamp/press', {})
+        S['stamp_2'] = (es('stamp/press', seed=1), 'earshot stamp/press', {})
+        S['stamp_3'] = (es('stapler/desk', seed=1, st=-5), 'earshot stapler/desk (-5 st; BigSoundBank "Office stapler"): a self-inking stamp\'s clack', {})
+    if want('marker'):                                        # the squeakiest windows of the recorded marker
+        for k, (seed, a0, d) in enumerate(((0, 0.5, 0.45), (2, 0.5, 0.45), (0, 0.5, 1.0)), 1):
+            m = es('marker/whiteboard', seed=seed)
+            S[f'marker_{k}'] = (fade(m[int(a0 * SR):int((a0 + d) * SR)], 0.01, 0.06), f'earshot marker/whiteboard (seed {seed}; BigSoundBank "Whiteboard marker"), {a0}-{a0 + d} s', {})
     if want('type'):
         keys = [first_event(es('typewriter/key', seed=k), 0.2) for k in range(6)]
         for k in range(4): S[f'type_key_{k + 1}'] = (keys[k], 'earshot typewriter/key (first strike)', {})
@@ -259,13 +265,13 @@ def make_all(only=None):
         S['cassette_stop'] = (es('switch/push', seed=1, st=-7), 'earshot switch/push (-7 st)', {})
     if want('tape_'):
         take = load_take(os.path.join(ROOT, 'audio', 'score', 'T1.mp3')).mean(axis=1)
-        body = take[int(20.0 * SR):int(21.0 * SR)]
-        n = int(0.55 * SR); stop = tape_speed(take[int(21.0 * SR):int(22.0 * SR)], stop_curve(n))
+        body = take[int(20.7 * SR):int(21.0 * SR)]
+        n = int(0.5 * SR); stop = tape_speed(take[int(21.0 * SR):int(22.0 * SR)], stop_curve(n, 1.0))
         stop = lp(stop, 6000) * np.linspace(1, 0.3, n)
         x = np.concatenate([body, stop]); x = fade(x, 0.0, 0.02)
-        S['tape_stop'] = (x, 'the sting (T1, Lyria) through a tape stop: speed 1 -> 0 over 0.55 s', {})
+        S['tape_stop'] = (x, 'the sting (T1, Lyria) through a tape stop: speed 1 -> 0 over 0.5 s', {})
         n = int(0.3 * SR); st = tape_speed(take[int(30.0 * SR):int(31.0 * SR)], start_curve(n))
-        x = np.concatenate([st, take[int(30.0 * SR) + int(np.sum(start_curve(n))):][:int(0.6 * SR)]]); x = fade(x, 0.005, 0.05)
+        x = np.concatenate([st, take[int(30.0 * SR) + int(np.sum(start_curve(n))):][:int(0.4 * SR)]]); x = fade(x, 0.005, 0.05)
         S['tape_start'] = (x, 'the sting (T1, Lyria) spinning up: speed 0 -> 1 over 0.3 s', {})
     if want('crackle'):
         p = os.path.join(TMP, 'crackle.wav')
@@ -282,7 +288,7 @@ def finish(x, meta):
     i0 = onset_index(x); y = fade(x[i0:].copy(), fin=0.002)
     if 'apex_s' in meta: meta['apex_s'] = round(meta['apex_s'] - i0 / SR, 3)
     while np.abs(y[-int(0.01 * SR):]).max() < undb(-70) * np.abs(y).max() and len(y) > SR // 10: y = y[:-int(0.01 * SR)]
-    return peak_norm(fade(y, fout=min(0.15, len(y) / SR * 0.3)), -1.0)
+    return peak_norm(fade(y, fout=min(0.15, len(y) / SR * 0.12)), -1.0)
 
 
 def main():

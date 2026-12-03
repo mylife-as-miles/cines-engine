@@ -1,0 +1,337 @@
+{
+ "about": "The ident's effects on its own clock. `at` is [segment, local seconds]: the segment's start in the page's IDENT table (src/SF_zine.html; repeated names count up: black, black#2 ...) plus the local time of the page's entrance (E/S/P times in its scene functions), so a re-timed cut moves its effects with it. `align`: peak (the sound's loudest 10 ms lands on the time) or start. `rel_db`: the effect's loudest 100 ms against the music's loudest 400 ms around it (in a silence, against the music's integrated loudness). `x`: pan, -0.3 (left) to 0.3 (right), from the piece's place on screen. `dur`: cut the sound to this length. `duck`: dip the music this many dB under the hit.",
+ "classes": {
+  "hero": -2.0,
+  "story": -6.0,
+  "small": -10.0,
+  "texture": -13.0
+ },
+ "bed": {
+  "sound": "crackle_bed",
+  "rel_lu": -24.0,
+  "why": "vinyl crackle under everything; it carries the black frames when the music stops"
+ },
+ "cues": [
+  {
+   "sound": "cassette_play",
+   "at": [
+    "black",
+    0.0
+   ],
+   "align": "start",
+   "class": "story",
+   "why": "the deck's play key: the tape spins up into the first crash"
+  },
+  {
+   "sound": "paper_slide_1",
+   "at": [
+    "title",
+    0.21
+   ],
+   "align": "peak",
+   "class": "small",
+   "x": 0.2,
+   "why": "the black block pushed in from the right (A.blk, E 0-0.33)"
+  },
+  {
+   "sound": "scissors_snip_1",
+   "at": [
+    "title",
+    0.42
+   ],
+   "align": "peak",
+   "class": "small",
+   "x": -0.2,
+   "why": "the station, a scissor-cut photo, pushed up (A.sta, E 0.33)"
+  },
+  {
+   "sound": "tape_rip_1",
+   "at": [
+    "title",
+    1.0
+   ],
+   "align": "peak",
+   "class": "story",
+   "x": 0.25,
+   "dur": 0.45,
+   "why": "the moon taped down (tape at lt 1.0 and 1.08)"
+  },
+  {
+   "sound": "stamp_1",
+   "at": [
+    "title",
+    1.17
+   ],
+   "align": "peak",
+   "class": "hero",
+   "x": 0.05,
+   "duck": 2.5,
+   "why": "the label 'test' slapped down (A.l1, S 1.17)"
+  },
+  {
+   "sound": "marker_3",
+   "at": [
+    "title",
+    1.5
+   ],
+   "align": "start",
+   "class": "small",
+   "x": -0.15,
+   "dur": 0.85,
+   "why": "the broadcast arcs and the arrow inked on (P 1.5 and 1.9)"
+  },
+  {
+   "sound": "type_run_m",
+   "at": [
+    "title",
+    2.0
+   ],
+   "align": "start",
+   "class": "texture",
+   "x": -0.1,
+   "why": "the typed slip typing out (P 2.0, 0.9)"
+  },
+  {
+   "sound": "marker_2",
+   "at": [
+    "title",
+    2.83
+   ],
+   "align": "start",
+   "class": "small",
+   "x": 0.0,
+   "dur": 0.25,
+   "why": "ONLY crossed out (lt >= 2.83)"
+  },
+  {
+   "sound": "copier_pass",
+   "at": [
+    "white",
+    0.04
+   ],
+   "align": "apex",
+   "class": "story",
+   "x": 0.0,
+   "why": "the white flash is the copier's light: its whirr and sweep run into the next copy, which slides out under the object"
+  },
+  {
+   "sound": "lid_slam",
+   "at": [
+    "white",
+    0.0
+   ],
+   "align": "peak",
+   "class": "hero",
+   "x": 0.0,
+   "duck": 3.0,
+   "why": "the copier lid slammed down on the cut to white (Concepts' request)"
+  },
+  {
+   "sound": "scissors_snip_3",
+   "at": [
+    "object",
+    0.45
+   ],
+   "align": "peak",
+   "class": "small",
+   "x": -0.2,
+   "why": "the cut-out object dropped in (B.cam, E 0.42)"
+  },
+  {
+   "sound": "stamp_2",
+   "at": [
+    "object",
+    0.6
+   ],
+   "align": "peak",
+   "class": "hero",
+   "x": 0.15,
+   "duck": 2.5,
+   "why": "'exhibit 07' slapped down (B.l1, S 0.6)"
+  },
+  {
+   "sound": "tape_rip_2",
+   "at": [
+    "object",
+    0.83
+   ],
+   "align": "peak",
+   "class": "story",
+   "x": -0.25,
+   "dur": 0.4,
+   "why": "the frame taped (lt >= 0.83)"
+  },
+  {
+   "sound": "marker_1",
+   "at": [
+    "object",
+    0.9
+   ],
+   "align": "start",
+   "class": "small",
+   "x": -0.2,
+   "why": "the face drawn on: eyes, mask (P 0.9, 1.1)"
+  },
+  {
+   "sound": "type_run_l",
+   "at": [
+    "object",
+    1.1
+   ],
+   "align": "start",
+   "class": "texture",
+   "x": 0.2,
+   "why": "the found-object card typing out (P 1.1, 1.3)"
+  },
+  {
+   "sound": "marker_2",
+   "at": [
+    "object",
+    1.6
+   ],
+   "align": "start",
+   "class": "small",
+   "x": -0.15,
+   "dur": 0.35,
+   "why": "the antenna and its spark (P 1.6)"
+  },
+  {
+   "sound": "type_return",
+   "at": [
+    "object",
+    2.4
+   ],
+   "align": "start",
+   "class": "story",
+   "x": 0.2,
+   "why": "end of the typed card: the bell and the carriage starting back, cut as the tape stops",
+   "dur": 0.45
+  },
+  {
+   "sound": "static_1",
+   "at": [
+    "black#2",
+    0.0
+   ],
+   "align": "start",
+   "class": "hero",
+   "x": 0.0,
+   "dur": 0.167,
+   "why": "black flash: the tape has stopped, the radio between stations"
+  },
+  {
+   "sound": "paper_tear_1",
+   "at": [
+    "colour",
+    0.0
+   ],
+   "align": "peak",
+   "class": "hero",
+   "x": -0.25,
+   "duck": 2.0,
+   "why": "the teal block, torn all round, slapped in as the band comes back (C.teal, S 0)"
+  },
+  {
+   "sound": "paper_slide_2",
+   "at": [
+    "colour",
+    0.45
+   ],
+   "align": "peak",
+   "class": "small",
+   "x": 0.0,
+   "why": "the crowd strip pushed up (C.crowd, E 0.25)"
+  },
+  {
+   "sound": "tape_rip_1",
+   "at": [
+    "colour",
+    0.75
+   ],
+   "align": "peak",
+   "class": "story",
+   "x": 0.25,
+   "dur": 0.4,
+   "why": "the crowd strip taped (lt >= 0.75)"
+  },
+  {
+   "sound": "stamp_3",
+   "at": [
+    "colour",
+    1.1
+   ],
+   "align": "peak",
+   "class": "story",
+   "x": 0.2,
+   "why": "'test transmission' clacked down (C.l1, S 1.1)"
+  },
+  {
+   "sound": "type_run_s",
+   "at": [
+    "colour",
+    1.5
+   ],
+   "align": "start",
+   "class": "texture",
+   "x": 0.25,
+   "why": "the slip typing out (P 1.5, 0.7)"
+  },
+  {
+   "sound": "static_2",
+   "at": [
+    "black#3",
+    0.0
+   ],
+   "align": "start",
+   "class": "story",
+   "x": 0.0,
+   "dur": 0.09,
+   "why": "black flash: a crackle of static under the band's last chord"
+  },
+  {
+   "sound": "stamp_1",
+   "at": [
+    "end",
+    0.0
+   ],
+   "align": "peak",
+   "class": "hero",
+   "x": -0.05,
+   "duck": 3.0,
+   "why": "the end card: 'test transmission' stamped on the final stab"
+  },
+  {
+   "sound": "type_key_1",
+   "at": [
+    "end",
+    0.17
+   ],
+   "align": "peak",
+   "class": "small",
+   "x": 0.05,
+   "why": "'end of test.' typed (D.tw, S 0.17)"
+  },
+  {
+   "sound": "type_key_3",
+   "at": [
+    "end",
+    0.25
+   ],
+   "align": "peak",
+   "class": "small",
+   "x": 0.05,
+   "why": "and its full stop"
+  },
+  {
+   "sound": "cassette_stop",
+   "at": [
+    "black#4",
+    0.0
+   ],
+   "align": "peak",
+   "class": "story",
+   "x": 0.0,
+   "why": "the hard cut to black: the deck's stop key"
+  }
+ ]
+}

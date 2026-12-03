@@ -10,9 +10,9 @@
  "rights": "No known restrictions on publication. For more information, see National Photo Company Collection - Rights and Restrictions Information https://www.loc.gov/rr/print/res/275_npco.html",
  "collection": "National Photo Company Collection (Library of Congress)",
  "call_number": "LC-F81- 4620 [P&P]",
- "image_source": "https://tile.loc.gov/storage-services/service/pnp/npcc/20400/20405v.jpg",
- "w": 1024,
- "h": 750,
+ "image_source": "https://tile.loc.gov/image-services/iiif/master:pnp:npcc:20400:20405u/full/full/0/default.jpg",
+ "w": 1600,
+ "h": 1172,
  "tags": [
   "object",
   "typewriter",

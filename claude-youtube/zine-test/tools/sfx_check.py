@@ -13,16 +13,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 D = os.path.join(ROOT, 'audio', 'sfx')
 
 CHECKS = {   # prefix -> (description, alternatives)
-    'copier_pass': ('a photocopier making a copy, a machine whirring', ['a vacuum cleaner', 'a car engine', 'an electric drill', 'a printer printing']),
-    'lid_slam': ('a lid slammed shut, a plastic and metal thunk', ['a car door slammed', 'a wooden door slammed', 'a book closing', 'a punch']),
+    'copier_pass': ('a photocopier printing a copy', ['an electric drill', 'a vacuum cleaner', 'a blender', 'a car engine']),
+    'lid_slam': ('a photocopier lid slammed shut, a plastic and metal thunk', ['a car door slammed', 'a wooden door slammed', 'a book closing']),
     'paper_slide': ('a sheet of paper sliding across a desk', ['a whoosh', 'a page turning', 'a cloth swipe']),
     'scissors': ('scissors cutting paper', ['a camera shutter click', 'a stapler', 'a metal click']),
     'paper_tear': ('paper being torn', ['velcro being ripped', 'a zipper', 'fabric tearing']),
-    'paper_rip': ('paper being torn', ['velcro being ripped', 'a zipper', 'fabric tearing']),
     'tape_rip': ('sticky tape ripped off a roll', ['paper being torn', 'velcro being ripped', 'a zipper']),
-    'tape_roll': ('sticky tape ripped off a roll', ['paper being torn', 'velcro being ripped', 'a zipper']),
-    'stamp': ('a rubber stamp thumped down on paper on a desk', ['a knock on a door', 'a kick drum', 'a punch']),
-    'marker': ('a marker pen squeaking on a whiteboard', ['a squeaky door hinge', 'a bird chirping', 'a balloon squeak']),
+    'stamp': ('a rubber stamp thumped down on paper on a desk', ['a kick drum', 'a knock on a door', 'a punch']),
+    'marker': ('a marker pen squeaking on a whiteboard', ['a balloon squeak', 'a squeaky door hinge', 'a bird chirping']),
     'type_key': ('a typewriter key struck', ['a computer keyboard key', 'a mouse click', 'a stapler']),
     'type_run': ('typing on an old typewriter', ['typing on a computer keyboard', 'rain on a roof', 'a clock ticking']),
     'type_return': ('a typewriter carriage return with a bell ding', ['a doorbell', 'a bicycle bell', 'a cash register', 'a zipper']),

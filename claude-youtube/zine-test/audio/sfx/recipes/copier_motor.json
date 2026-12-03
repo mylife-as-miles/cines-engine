@@ -1,8 +1,0 @@
-{"name": "copier_motor", "says": "a photocopier's motor whirring as it makes a copy", "kind": "ambience", "dur": 2.4,
- "layers": [
-  {"sound": "switch/push", "pitch": -4, "gain": -6},
-  {"sound": "vacuum/cleaner", "pitch": -9, "cut": [1.2, 3.4], "gain": -8, "lowpass": 1800, "highpass": 90, "fade_in": 0.18, "fade_out": 0.35, "at": 0.05},
-  {"sound": "drill/electric", "pitch": -7, "cut": [0.4, 2.2], "gain": -14, "lowpass": 2600, "fade_in": 0.25, "fade_out": 0.3, "at": 0.15},
-  {"sound": "drawer/wood", "pitch": 4, "cut": [0, 0.5], "at": 1.55, "gain": -12, "decay": 0.15},
-  {"sound": "slide/paper", "at": 1.85, "gain": -4}
- ]}

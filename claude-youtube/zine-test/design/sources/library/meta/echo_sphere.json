@@ -1,0 +1,19 @@
+{
+ "id": "echo_sphere",
+ "archive": "NASA",
+ "title": "Echo 30\" Sub Satellite",
+ "url": "https://images.nasa.gov/details/LRC-1957-B701_P-03113",
+ "date": "1957-07-03",
+ "rights": "NASA image; NASA media are not subject to copyright in the United States (NASA Images and Media Usage Guidelines). No copyright notice in the record.",
+ "center": "LRC",
+ "nasa_id": "LRC-1957-B701_P-03113",
+ "image_source": "https://images-assets.nasa.gov/image/LRC-1957-B701_P-03113/LRC-1957-B701_P-03113~large.jpg",
+ "w": 1197,
+ "h": 1600,
+ "tags": [
+  "space",
+  "satellite",
+  "balloon",
+  "sphere"
+ ]
+}

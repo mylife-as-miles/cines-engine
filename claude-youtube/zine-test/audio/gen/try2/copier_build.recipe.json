@@ -1,0 +1,22 @@
+{
+ "name": "an_office_photocopier_making_a_copy_parts",
+ "says": "an office photocopier making a copy",
+ "layers": [
+  {
+   "sound": "blender/run",
+   "dur": 1.54
+  },
+  {
+   "sound": "slide/paper",
+   "gain": -7.0,
+   "at": 0.3
+  },
+  {
+   "sound": "slide/paper",
+   "seed": 1,
+   "gain": -3.8,
+   "at": 1.8
+  }
+ ],
+ "built": "parts: blender/run; slide/paper; slide/paper"
+}

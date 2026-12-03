@@ -1,0 +1,20 @@
+{
+ "id": "lunar_module_model",
+ "archive": "NASA",
+ "title": "Early Lunar Module Design",
+ "url": "https://images.nasa.gov/details/LRC-1964-B701_P-11454",
+ "date": "1964-12-14",
+ "rights": "NASA image; NASA media are not subject to copyright in the United States (NASA Images and Media Usage Guidelines). No copyright notice in the record.",
+ "center": "LRC",
+ "nasa_id": "LRC-1964-B701_P-11454",
+ "image_source": "https://images-assets.nasa.gov/image/LRC-1964-B701_P-11454/LRC-1964-B701_P-11454~large.jpg",
+ "w": 1280,
+ "h": 1600,
+ "tags": [
+  "space",
+  "spacecraft",
+  "lunar module",
+  "model",
+  "machine"
+ ]
+}

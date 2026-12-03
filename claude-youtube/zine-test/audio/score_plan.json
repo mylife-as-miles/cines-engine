@@ -6,7 +6,64 @@
    "id": "T1",
    "role": "sting",
    "model": "lyria-3.5",
-   "prompt": "Instrumental 1980s hardcore punk, a garage band recorded live to a cheap four-track cassette in a basement. Fast, frantic drums: a pounding d-beat with crashing cymbals and snare rolls, about 190 BPM. A heavily distorted, buzzing electric guitar riff of power chords, and a growling overdriven bass doubling it. Raw, lo-fi and loud, with tape hiss, saturation and a little wow, like a bootleg tape. Short, punchy, relentless from the first beat. Instrumental only: no vocals, no singing, no shouting, no voices."
+   "prompt": "Instrumental 1980s hardcore punk, a garage band recorded live to a cheap four-track cassette in a basement. Fast, frantic drums: a pounding d-beat with crashing cymbals and snare rolls, about 190 BPM. A heavily distorted, buzzing electric guitar riff of power chords, and a growling overdriven bass doubling it. Raw, lo-fi and loud, with tape hiss, saturation and a little wow, like a bootleg tape. Short, punchy, relentless from the first beat. Instrumental only: no vocals, no singing, no shouting, no voices.",
+   "came_back": "75.9 s, 44.1 kHz stereo MP3, about 182 BPM, no voice anywhere (audio/score/check.json). 0-4.1 s tape hiss and a stick count-in; 4.1-4.75 a feedback swell; the band crashes in at 4.76; full riffs to 31 s; a drum breakdown 31.5-36; riffs again to 70.7; the last chord rings 70.74-72.0, a choke, a final stab at 72.14 that dies by 73."
   }
- ]
+ ],
+ "sting": {
+  "about": "The sting is an edit of T1 on the ident clock (tools/build_mix.py): times are [segment, local s] of the page IDENT table. Source times in T1 seconds are refined to the nearest onset.",
+  "take": "T1",
+  "start": {
+   "src": 4.758,
+   "at": [
+    "title",
+    0.0
+   ],
+   "tape_start": true,
+   "why": "the tape spins up through the black first frames (the feedback swell before the crash, sped up from 0) and the band crashes in on the first picture"
+  },
+  "stop": {
+   "at": [
+    "black#2",
+    0.0
+   ],
+   "len": 0.4,
+   "shape": 1.0,
+   "why": "the tape stops into the first black flash: a stop-down before the colour reveal"
+  },
+  "resume": {
+   "src": 41.693,
+   "at": [
+    "colour",
+    0.0
+   ],
+   "why": "the band slams back in on a downbeat crash (bar 28 of the take: full band, a strong cymbal) as the teal block lands"
+  },
+  "hold": {
+   "src": 70.74,
+   "at": [
+    "black#3",
+    0.0
+   ],
+   "keep": 0.45,
+   "xfade": 0.04,
+   "why": "the last chord hits on the second black flash and rings; trimmed inside the ring so the choke leads to the stab"
+  },
+  "stab": {
+   "src": 72.14,
+   "at": [
+    "end",
+    0.0
+   ],
+   "why": "the final stab on the end card"
+  },
+  "cut": {
+   "at": [
+    "black#4",
+    0.0
+   ],
+   "fade": 0.008,
+   "why": "a hard cut to silence with the picture"
+  }
+ }
 }
