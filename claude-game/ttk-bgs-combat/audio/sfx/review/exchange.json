@@ -1,0 +1,457 @@
+{
+ "rig": "/home/user/project-TTK/abuja-blockout/character-lab/arsenal-rig",
+ "tickMs": 16.666666666666668,
+ "length_s": 11.128,
+ "script": {
+  "player": [
+   {
+    "id": "academic-discipline",
+    "start": 20
+   },
+   {
+    "id": "loose-leaf-cyclone",
+    "start": 262
+   },
+   {
+    "id": "tome-of-oblivion",
+    "start": 340
+   }
+  ],
+  "rivalJabs": [
+   {
+    "start": 165,
+    "art": null,
+    "heavy": false,
+    "blocked": true
+   },
+   {
+    "start": 215,
+    "art": "guard-break",
+    "heavy": false,
+    "blocked": false
+   }
+  ],
+  "guardTicks": [
+   160,
+   200
+  ]
+ },
+ "marks": [
+  {
+   "t": 0.451,
+   "tick": 27,
+   "label": "academic-discipline beat 0 (frame 7)"
+  },
+  {
+   "t": 0.745,
+   "tick": 40,
+   "label": "academic-discipline beat 1 (frame 20)"
+  },
+  {
+   "t": 0.89,
+   "tick": 44,
+   "label": "academic-discipline beat 2 (frame 24)"
+  },
+  {
+   "t": 1.167,
+   "tick": 56,
+   "label": "academic-discipline beat 3 (frame 36)"
+  },
+  {
+   "t": 1.512,
+   "tick": 72,
+   "label": "academic-discipline beat 4 (frame 52)"
+  },
+  {
+   "t": 1.656,
+   "tick": 76,
+   "label": "academic-discipline beat 5 (frame 56)"
+  },
+  {
+   "t": 1.984,
+   "tick": 91,
+   "label": "academic-discipline beat 6 (frame 71)"
+  },
+  {
+   "t": 3.616,
+   "tick": 179,
+   "label": "rival jab, blocked"
+  },
+  {
+   "t": 4.506,
+   "tick": 229,
+   "label": "rival guard break"
+  },
+  {
+   "t": 5.571,
+   "tick": 283,
+   "label": "loose-leaf-cyclone beat 0 (frame 21)"
+  },
+  {
+   "t": 5.782,
+   "tick": 291,
+   "label": "loose-leaf-cyclone beat 1 (frame 29)"
+  },
+  {
+   "t": 5.993,
+   "tick": 299,
+   "label": "loose-leaf-cyclone beat 2 (frame 37)"
+  },
+  {
+   "t": 7.043,
+   "tick": 356,
+   "label": "tome-of-oblivion capture (lock)"
+  },
+  {
+   "t": 9.659,
+   "tick": 513,
+   "label": "tome-of-oblivion beat 1 (frame 173)"
+  },
+  {
+   "t": 10.222,
+   "tick": 521,
+   "label": "tome floor (frame 181)"
+  }
+ ],
+ "events": [
+  {
+   "t": 0.367,
+   "tick": 22,
+   "type": "sfx",
+   "sound": "swing-light",
+   "file": "swing-light-2.flac",
+   "gain": -19.95,
+   "rate": 1.0132,
+   "offset": 0,
+   "key": "academic-discipline@20:swing-light>7",
+   "why": "cue academic-discipline@20:swing-light>7"
+  },
+  {
+   "t": 0.451,
+   "tick": 27,
+   "type": "sfx",
+   "sound": "hit-cut",
+   "file": "hit-cut-1.flac",
+   "gain": -17.77,
+   "rate": 0.9801,
+   "offset": 0,
+   "key": "hit:academic-discipline#0",
+   "why": "academic-discipline beat 0 (frame 7) (paper, light stop)"
+  },
+  {
+   "t": 0.662,
+   "tick": 35,
+   "type": "sfx",
+   "sound": "swing-light",
+   "file": "swing-light-3.flac",
+   "gain": -19.95,
+   "rate": 0.9821,
+   "offset": 0,
+   "key": "academic-discipline@20:swing-light>20",
+   "why": "cue academic-discipline@20:swing-light>20"
+  },
+  {
+   "t": 0.745,
+   "tick": 40,
+   "type": "sfx",
+   "sound": "hit-cut",
+   "file": "hit-cut-2.flac",
+   "gain": -17.77,
+   "rate": 0.9907,
+   "offset": 0,
+   "key": "hit:academic-discipline#1",
+   "why": "academic-discipline beat 1 (frame 20) (paper, light stop)"
+  },
+  {
+   "t": 0.89,
+   "tick": 44,
+   "type": "sfx",
+   "sound": "hit-cut",
+   "file": "hit-cut-3.flac",
+   "gain": -17.77,
+   "rate": 1.0222,
+   "offset": 0,
+   "key": "hit:academic-discipline#2",
+   "why": "academic-discipline beat 2 (frame 24) (paper, light stop)"
+  },
+  {
+   "t": 1.084,
+   "tick": 51,
+   "type": "sfx",
+   "sound": "swing-light",
+   "file": "swing-light-1.flac",
+   "gain": -19.95,
+   "rate": 0.9802,
+   "offset": 0,
+   "key": "academic-discipline@20:swing-light>36",
+   "why": "cue academic-discipline@20:swing-light>36"
+  },
+  {
+   "t": 1.167,
+   "tick": 56,
+   "type": "sfx",
+   "sound": "hit-cut",
+   "file": "hit-cut-1.flac",
+   "gain": -17.77,
+   "rate": 1.0228,
+   "offset": 0,
+   "key": "hit:academic-discipline#3",
+   "why": "academic-discipline beat 3 (frame 36) (seal, light stop)"
+  },
+  {
+   "t": 1.395,
+   "tick": 65,
+   "type": "sfx",
+   "sound": "page-flurry",
+   "file": "page-flurry-1.flac",
+   "gain": -24.55,
+   "rate": 1.0166,
+   "offset": 0,
+   "key": "academic-discipline@20:page-flurry>52",
+   "why": "cue academic-discipline@20:page-flurry>52"
+  },
+  {
+   "t": 1.512,
+   "tick": 72,
+   "type": "sfx",
+   "sound": "hit-light",
+   "file": "hit-light-2.flac",
+   "gain": -14.86,
+   "rate": 0.9869,
+   "offset": 0,
+   "key": "hit:academic-discipline#4",
+   "why": "academic-discipline beat 4 (frame 52) (paper, light stop)"
+  },
+  {
+   "t": 1.656,
+   "tick": 76,
+   "type": "sfx",
+   "sound": "hit-light",
+   "file": "hit-light-3.flac",
+   "gain": -14.86,
+   "rate": 0.998,
+   "offset": 0,
+   "key": "hit:academic-discipline#5",
+   "why": "academic-discipline beat 5 (frame 56) (paper, light stop)"
+  },
+  {
+   "t": 1.851,
+   "tick": 83,
+   "type": "sfx",
+   "sound": "swing-heavy",
+   "file": "swing-heavy-1.flac",
+   "gain": -20.24,
+   "rate": 0.9961,
+   "offset": 0,
+   "key": "academic-discipline@20:swing-heavy>71",
+   "why": "cue academic-discipline@20:swing-heavy>71"
+  },
+  {
+   "t": 1.984,
+   "tick": 91,
+   "type": "sfx",
+   "sound": "hit-heavy",
+   "file": "hit-heavy-1.flac",
+   "gain": -16.12,
+   "rate": 0.9846,
+   "offset": 0,
+   "key": "hit:academic-discipline#6",
+   "why": "academic-discipline beat 6 (frame 71) (paper, heavy stop)"
+  },
+  {
+   "t": 2.349,
+   "tick": 103,
+   "type": "sfx",
+   "sound": "body-fall",
+   "file": "body-fall-1.flac",
+   "gain": -18.41,
+   "rate": 1.0107,
+   "offset": 0,
+   "key": "rival:fall@91",
+   "why": "cue rival:fall@91"
+  },
+  {
+   "t": 3.533,
+   "tick": 174,
+   "type": "sfx",
+   "sound": "swing-light",
+   "file": "swing-light-2.flac",
+   "gain": -19.95,
+   "rate": 0.9946,
+   "offset": 0,
+   "key": "rival:jab@165:swing-light",
+   "why": "cue rival:jab@165:swing-light"
+  },
+  {
+   "t": 3.616,
+   "tick": 179,
+   "type": "sfx",
+   "sound": "guard",
+   "file": "guard-2.flac",
+   "gain": -17.67,
+   "rate": 0.977,
+   "offset": 0,
+   "key": "hit:rival-jab#undefined",
+   "why": "rival jab, blocked (guard, guard stop)"
+  },
+  {
+   "t": 4.372,
+   "tick": 221,
+   "type": "sfx",
+   "sound": "swing-heavy",
+   "file": "swing-heavy-2.flac",
+   "gain": -20.24,
+   "rate": 0.9821,
+   "offset": 0,
+   "key": "rival:jab@215:swing-heavy",
+   "why": "cue rival:jab@215:swing-heavy"
+  },
+  {
+   "t": 4.506,
+   "tick": 229,
+   "type": "sfx",
+   "sound": "guard-break",
+   "file": "guard-break-1.flac",
+   "gain": -16.95,
+   "rate": 1,
+   "offset": 0,
+   "key": "hit:rival-guard-break#undefined",
+   "why": "rival guard break (rival, heavy stop)"
+  },
+  {
+   "t": 5.221,
+   "tick": 262,
+   "type": "sfx",
+   "sound": "cyclone-rise",
+   "file": "cyclone-rise-1.flac",
+   "gain": -21.51,
+   "rate": 1,
+   "offset": 0.0167,
+   "key": "loose-leaf-cyclone@262:cyclone-rise>21",
+   "why": "cue loose-leaf-cyclone@262:cyclone-rise>21"
+  },
+  {
+   "t": 5.571,
+   "tick": 283,
+   "type": "sfx",
+   "sound": "cyclone-slice",
+   "file": "cyclone-slice-1.flac",
+   "gain": -18.07,
+   "rate": 1.0096,
+   "offset": 0,
+   "key": "hit:loose-leaf-cyclone#0",
+   "why": "loose-leaf-cyclone beat 0 (frame 21) (leaf-slice, light stop)"
+  },
+  {
+   "t": 5.782,
+   "tick": 291,
+   "type": "sfx",
+   "sound": "cyclone-turn",
+   "file": "cyclone-turn-1.flac",
+   "gain": -19.79,
+   "rate": 0.9878,
+   "offset": 0,
+   "key": "hit:loose-leaf-cyclone#1",
+   "why": "loose-leaf-cyclone beat 1 (frame 29) (leaf-turn, light stop)"
+  },
+  {
+   "t": 5.993,
+   "tick": 299,
+   "type": "sfx",
+   "sound": "cyclone-slam",
+   "file": "cyclone-slam-1.flac",
+   "gain": -16.2,
+   "rate": 1,
+   "offset": 0,
+   "key": "hit:loose-leaf-cyclone#2",
+   "why": "loose-leaf-cyclone beat 2 (frame 37) (leaf-slam, medium stop)"
+  },
+  {
+   "t": 6.809,
+   "tick": 342,
+   "type": "voice",
+   "line": "activation",
+   "text": "Class is now in session.",
+   "why": "tome cinema line at frame 2",
+   "length_s": 1.4,
+   "voice_alone_m_max_lufs": -21.56,
+   "effects_under_it_m_max_lufs": -37.34
+  },
+  {
+   "t": 7.043,
+   "tick": 356,
+   "type": "sfx",
+   "sound": "book-open",
+   "file": "book-open-1.flac",
+   "gain": -24.14,
+   "rate": 1,
+   "offset": 0,
+   "key": "tome-of-oblivion@340:capture",
+   "why": "cue tome-of-oblivion@340:capture"
+  },
+  {
+   "t": 9.126,
+   "tick": 481,
+   "type": "sfx",
+   "sound": "tome-fall",
+   "file": "tome-fall-1.flac",
+   "gain": -22.67,
+   "rate": 1,
+   "offset": 0,
+   "key": "tome-of-oblivion@340:tome-fall>173",
+   "why": "cue tome-of-oblivion@340:tome-fall>173"
+  },
+  {
+   "t": 9.659,
+   "tick": 513,
+   "type": "sfx",
+   "sound": "ult-oblivion",
+   "file": "ult-oblivion-1.flac",
+   "gain": -20.59,
+   "rate": 1,
+   "offset": 0,
+   "duration": 0.1333,
+   "key": "hit:tome-of-oblivion#1",
+   "why": "tome-of-oblivion beat 1 (frame 173) (oblivion-impact, ultimate stop)"
+  },
+  {
+   "t": 10.222,
+   "tick": 521,
+   "type": "voice",
+   "line": "moving-on",
+   "text": "Moving on.",
+   "why": "tome cinema line at frame 181",
+   "length_s": 0.694,
+   "voice_alone_m_max_lufs": -21.3,
+   "effects_under_it_m_max_lufs": -30.3
+  },
+  {
+   "t": 10.222,
+   "tick": 521,
+   "type": "sfx",
+   "sound": "ult-oblivion",
+   "file": "ult-oblivion-1.flac",
+   "gain": -20.59,
+   "rate": 1,
+   "offset": 0.1333,
+   "key": "tome-of-oblivion@340:floor",
+   "why": "tome floor (frame 181)"
+  },
+  {
+   "t": 10.293,
+   "tick": 525,
+   "type": "sfx",
+   "sound": "body-fall",
+   "file": "body-fall-2.flac",
+   "gain": -18.41,
+   "rate": 1.014,
+   "offset": 0,
+   "key": "rival:fall@513",
+   "why": "cue rival:fall@513"
+  }
+ ],
+ "about": "tools/sfx/exchange.mjs events (t = seconds in exchange.wav, wall time with hit stop) rendered through the mixer chain; voice lines outside the mixer at .74 as the game plays them today",
+ "sample_peak_dbfs": -7.1,
+ "effects_m_max_lufs": -29.73,
+ "voice_m_max_lufs": -21.31
+}

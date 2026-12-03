@@ -1,3 +1,4 @@
 out/
-audio/gen/*.wav
+audio/gen/
+**/review/*.wav
 *.log

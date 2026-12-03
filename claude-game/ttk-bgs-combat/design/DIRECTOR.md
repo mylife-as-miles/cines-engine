@@ -24,13 +24,13 @@ now carries a `what` label naming the picture event (see `storm/intro-cues.mjs`)
 | Frame | Beat | Cue | Picture |
 | --- | --- | --- | --- |
 | 0 | 0 | drum | cut: BGS hero (medium-full, low) |
-| 28 | 1 | snap | **the book snaps up to the lens** (arrives on this frame) |
+| 28 | 1 | snap | **the book snaps up beside his face, pages to the lens** (arrives on this frame) |
 | 56 | 2 | drum | cut: BGS close-up |
 | 84 | 3 | snap | the glasses settle (finger on the frame, head lifts) |
 | 112 | 4 | drum | cut: book insert |
-| 140 | 5 | snap | **the book is thrown into guard** |
+| 140 | 5 | snap | **the book is thrown up into guard** |
 | 168 | 6 | drum | cut: rival hero |
-| 196 | 7 | snap | **the rival points into the lens** (lens recoils) |
+| 196 | 7 | snap | **the rival reaches into the lens** (the lens recoils) |
 | 210 | 7.5 | snap | he beckons |
 | 224 | 8 | drum | cut: rival close-up |
 | 252 | 9 | snap | chin up |
@@ -38,22 +38,25 @@ now carries a `what` label naming the picture event (see `storm/intro-cues.mjs`)
 | 280 | 10 | drum | cut: faceoff standoff (long lens) |
 | 308 | 11 | drum | cut: ECU, BGS's glasses |
 | 322 | 11.5 | snap | the glint on the glasses |
-| 336 | 12 | boom | **VERSUS lands** (frame 337 full size, ink burst, lens punch) |
+| 336 | 12 | boom | **VERSUS lands** (full size on frame 337, ink burst, lens punch) |
 | 364 | 13 | snap | the two names land, VS pulses |
 | 392 | 14 | boom | **ROUND 1 lands** |
 | 448 | 16 | boom | **FIGHT! lands**, the lens glides into the fighting camera until 490 |
 
-## 1. The intro as it was (captured 3 Dec, `scratchpad/director/base_intro/`)
+A paper `rush` sits half a beat before every cut after the first: frames 42, 98, 154, 210, 266, 294, 322, 378, 434
+(several share their frame with a snap). Exact list: `node -e "import('./abuja-blockout/character-lab/arsenal-rig/storm/intro-cues.mjs').then(m=>console.log(m.introCues))"`.
+
+## 1. The intro as it was (captured 3 Dec at a 6-tick stride, `scratchpad/director/base_intro/`)
 
 | # | Frames | Shot | Size / lens | Move | Performance | Type |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0–56 | BGS hero | full figure, very low (eye 0.16 m), 57° vertical | slow creep | reading, static | gold card: 3 rows INTELLECT / ALCHEMIST in ink on gold + paper outline row across the legs; **menu caption "I assume you have prepared adequately?" still on screen** |
+| 1 | 0–56 | BGS hero | full figure, very low, 57° vertical | slow creep | reading, static | gold card: 3 rows INTELLECT / ALCHEMIST in ink on gold + paper outline row across the legs; **menu caption "I assume you have prepared adequately?" still on screen** |
 | 2 | 56–112 | BGS portrait | CU, 36° | creep | finger to glasses | BGS rows behind, metal BGS title lower left |
-| 3 | 112–168 | book insert | ECU, rolling arc | tracks the book | coil (hand and book over the face), snap at 137, into stance | REQUIRED READING paper card |
-| 4 | 168–224 | rival hero | full figure, very low, **lens across the line** | slow creep | shoulder roll, point at BGS (off-screen) | teal card, paper fill rows CHALLENGER |
-| 5 | 224–280 | rival portrait | CU (profile-ish) | creep | chin up | steel ACADEMY RIVAL |
+| 3 | 112–168 | book insert | rolling arc tracking the book | tracks the book | coil (hand and book over the face), snap at ~137, into stance | REQUIRED READING paper card; the top of the frame cuts his face at the nose |
+| 4 | 168–224 | rival hero | full figure, very low | slow creep | shoulder roll, point at BGS (off screen) | teal card, paper fill rows CHALLENGER |
+| 5 | 224–280 | rival portrait | CU | creep | chin up | steel ACADEMY RIVAL |
 | 6 | 280–336 | faceoff | low wide two-shot | creep | both idle | letterbox with tickers |
-| 7 | 336–392 | versus | wide two-shot | lateral drift | idle | split card, VS slams at ~frame 344 |
+| 7 | 336–392 | versus | wide two-shot | lateral drift | idle | split card, VS full size ~8 frames after its boom |
 | 8 | 392–448 | round | high crane, extreme wide | crane | idle | ROUND 1 |
 | 9 | 448–490 | fight | wide | glide into play | idle | FIGHT! |
 
@@ -61,13 +64,13 @@ now carries a `what` label naming the picture event (see `storm/intro-cues.mjs`)
 
 - **Staging**: BGS's hero is a thin full figure lost in three rows of near-black lettering; his dark trousers merge
   with the ink letters (no figure–ground separation). The menu caption bar sits on top of it.
-- **Camera language**: sizes run full → CU → ECU → full → CU → wide → wide → extreme wide → wide: the last four are
-  two-shots of similar size in a row. The rival's lens crosses the line, so both fighters look the same way on screen.
-  Moves are creeps that do not answer anything the actors do.
-- **Timing**: cuts are on the beat (good), but nothing inside a shot is on the beat: the book snap lands at 137, the
-  rival's point at ~206, VS reaches full size about 8 frames after its boom, ROUND/FIGHT 3 frames after theirs.
+- **Camera language**: sizes run full → CU → insert → full → CU → wide → wide → extreme wide → wide: the last four are
+  two-shots of similar size in a row. Moves are creeps that do not answer anything the actors do.
+- **Timing**: cuts are on the beat, but nothing inside a shot is: the book snap lands at ~137, the rival's point at
+  ~206, VS reaches full size about 8 frames after its boom, ROUND/FIGHT 3 frames after theirs. The figures are also
+  posed one render behind the camera (the pose layer read the intro clock before it advanced).
 - **Performance**: the hero shot is an idle; the insert's coil puts the book and the hand over his face; the rival's
-  point goes to someone off-screen, not to us; the faceoff has no beat at all (both breathe in stance).
+  point goes to someone off screen, not to us; the faceoff has no beat at all.
 - **Typography**: the hero cards are the heaviest lettering in the sequence while the subject is smallest; the calls
   have no punctuation beyond a small jolt.
 - **Clarity/safety**: the caption and the front row cover the hero; the curtains keep every cut a single luminance
@@ -75,26 +78,78 @@ now carries a `what` label naming the picture event (see `storm/intro-cues.mjs`)
 
 ## 2. The new direction (built)
 
-Shot sizes: **MS → CU → insert → MS → CU → wide (long lens) → ECU → low medium two-shot → crane EWS → low punch into
+Shot sizes: **MS → CU → insert → MS → CU → wide (long lens) → ECU → low medium two-shot → crane EWS → low wide into
 play.** Every move is one eased stage (`glide = 1 − (1 − t)^1.8`); where an actor's beat answers a move, the move is a
-new stage starting on that beat. Both fighters' lenses stay on the audience side: BGS looks right, the rival left.
+new stage starting on that beat.
+
+**Screen direction.** BGS's lenses and all two-shots stand on the audience side of the line. In the 3D sandbox the
+rival's figure is turned round rather than mirrored (`arsenal-viewer.js` reflects only on the practice lane), so his
+chest, his point and his gaze face the far side of the line; a lens on the audience side saw his back and his
+finger going away from us. His two solo shots therefore stand on the side his chest faces (`rivalFront`, from the
+fighting mode): on the practice lane that is the audience side, in the sandbox the far side, where he faces right like
+BGS did. The cut back to the standoff at 280 puts him on the right looking left; his head snap to BGS on 9.5 is the
+look that carries the cut.
 
 | # | Frames | Subject | Size / lens | Move | Performance | Type | Sound |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0–56 | BGS | medium-full → cowboy, low 3/4, 37°→32° | one push-in over the shot; a 4.5 % lens punch on the snap | reads; **anticipation** 10–22 (book sinks to the hip, chest winds away, eyes find the lens); **hold** 22–26; **snap** on beat 1: square to the lens, rise, book high and open to camera (pages face the lens 0.96); overshoot 30, settle 40 | tonal card (amber rows on gold, one ink outline row); the paper outline row whips across the legs on the snap | drum 0, snap 28 |
-| 2 | 56–112 | BGS face | CU, 36° | creep | book back to the chest; finger to the glasses, the head lifts on beat 3 | metal BGS + sub, left | drum 56, snap 84 |
-| 3 | 112–168 | the book | insert, rolling arc | tracks the book | gathers it to the chest (face clear), holds, **throws it into guard on beat 5** | REQUIRED READING | drum 112, snap 140 |
-| 4 | 168–224 | rival | medium-full → cowboy, low 3/4 (mirror of 1) | walks the lens in while he winds up; **the point on beat 7 knocks it back** (second stage) + 3.5 % punch | ignores us; neck crack left/right; head snaps to the lens 22; winds the hand to the chest; **points into the lens on beat 7** (pointing 0.94 toward the lens); palm up, two beckons (7.5) | tonal teal card (deep rows), gold outline row whips in on the point | drum 168, snap 196, 210 |
-| 5 | 224–280 | rival face | CU, his face right with lead room left | creep | chin up on beat 9, head snaps round to BGS on 9.5 (motivates the cut) | steel ACADEMY RIVAL, left | drum 224, snaps 252, 266 |
+| 1 | 0–56 | BGS | medium-full → cowboy, low 3/4, 37°→32° | one push-in over the shot; a 4.5 % lens punch on the snap | reads; **anticipation** 10–22 (book sinks to the hip, chest winds away, eyes find the lens); **hold** 22–26; **snap** on beat 1: square to the lens, rise, book out at the shoulder beside his face, pages to the lens (facing 0.98); overshoot 30, settle 40 | tonal card (amber rows on gold, one ink outline row); the paper outline row whips across the legs on the snap | drum 0, snap 28 |
+| 2 | 56–112 | BGS face | CU, 36° | creep | book back to the chest; finger to the glasses, the head lifts on beat 3; the book sinks out of frame for the insert | metal BGS + sub, left | drum 56, snap 84 |
+| 3 | 112–168 | the book | insert, 29°, framed at the collar (the face is never half in it) | one rise from book height to a high angle, the frame leading toward the rival | holds the book low at the belt, coils, holds, **throws it up into guard on beat 5** | REQUIRED READING | drum 112, snap 140 |
+| 4 | 168–224 | rival | medium-full → cowboy, low 3/4 on his chest side | walks the lens in while he winds up; **the reach on beat 7 knocks it back** (second stage) + 3.5 % punch | ignores us; neck crack left/right; head snaps to the lens 22; winds the hand to the chest; **reaches into the lens on beat 7**; palm up, two beckons (7.5) | tonal teal card (deep rows), gold outline row whips in on the point | drum 168, snaps 196, 210 |
+| 5 | 224–280 | rival face | CU, face right of centre, card left | creep | chin up on beat 9, head snaps round to BGS on 9.5 | steel ACADEMY RIVAL, left | drum 224, snaps 252, 266 |
 | 6a | 280–308 | the gap | wide, long lens (26°), square to the line at eye height | one push-in | both in guard | letterbox + tickers | drum 280 |
-| 6b | 308–336 | BGS's eyes | ECU from across the gap | one push-in | guard; glint on the lenses on 11.5 | letterbox | drum 308, snap 322 |
+| 6b | 308–336 | BGS's eyes | ECU from across the gap, his book a dark foreground wedge | one push-in | guard; a star glints on the far lens on 11.5 | letterbox | drum 308, snap 322 |
 | 7 | 336–392 | both | low medium two-shot, 46° | lateral truck; 5 % punch on the slam, 3 % on beat 13 | guard | **VS full size on frame 337**, ink-ray burst + gold ring; names land together on beat 13 | boom 336, snap 364 |
-| 8 | 392–448 | both | crane, extreme wide | crane down; 5 % punch | guard | ROUND 1 lands on 393 with a burst | boom 392 |
-| 9 | 448–490 | both | low medium-wide behind BGS's shoulder | 6 % punch, then one glide into the fighting camera from 454 to 490 | guard | FIGHT! lands on 449 with a burst | boom 448 |
+| 8 | 392–448 | both | crane, extreme wide | one crane-down stage; 5 % punch | guard | ROUND 1 lands on 393 with a burst | boom 392 |
+| 9 | 448–490 | both | low wide behind BGS's shoulder, looking up so both heads sit under the call | 6 % punch, then one glide into the fighting camera from 454 to 490 | guard | FIGHT! lands on 449 with a burst | boom 448 |
 
-The menu caption is hidden from the first frame of the intro (`data-named` is set in `start()`); BGS's spoken line
-still plays.
+Other fixes: the menu caption is hidden from the first frame of the intro (`data-named` is set in `start()`; BGS's
+spoken line still plays). The pose layer now reads the intro frame of the render it is drawn in (`intro.at(now)`),
+so a performance beat lands on its tick instead of a render late.
+
+What I did not change: the faceoff opens on the faceoff card's teal field for a few frames before the arena shows,
+and the VS split card is still under ROUND 1 for its first frames. Both are the type plate's exits, as before.
 
 ## 3. The ultimates
 
-(See below once captured.)
+Captured at a 6-tick stride against the practice dummy (`scratchpad/director/base_<move>/`, sheet.jpg in each).
+Frames below are cinema frames; on screen the hit stop freezes the count for about 18 ticks and the slow motion after
+it crawls, so the shot around the contact runs about twice its frame span.
+
+### Before
+
+**Tome of Oblivion** — invoke 0–16 (title card behind BGS) · catch 16–34 (over the shoulder) · rising-cover 34–62
+(low wide, the cage of rulers forming) · under-the-tome 62–88 (low wide again, the same cage from the other side,
+BGS half out of the left edge) · orbit 88–138 (the globe cutaway, scene camera) · re-entry 138–150 (scene camera) ·
+shadow-falls 150–162 (low wide, 12 frames) · from-above 162–173 (top view, 11 frames) · ground-zero 173–192 (impact
+plates, burst, aftermath) · closed-book 192–209 (under the end title).
+Faults: two low wides back to back for 54 frames that differ only by a rotation; two cuts of 12 and 11 frames
+before the landing, under the 18-tick floor.
+
+**The Final Examination** — invoke 0–16 · chamber 16–40 (wide, the hall rises) · candidate 40–62 (medium-wide of
+the desk two-shot) · examiner 62–80 (CU) · bound 80–102 (medium, low, the foe in ribbons) · grade 102–132 (medium-wide
+of the same desk two-shot) · verdict 132–147 (impact plates, then the same desk framing again) · dismissed
+147–161 (wide).
+Faults: the grade repeats the candidate's framing and the verdict's settle repeats it a third time: three mediums
+of one set-up, and grade → verdict are two similar sizes in a row.
+
+**The Theory of Everything** — invoke 0–16 · ascend 16–44 (low wide, levitation) · armillary 44–72 (medium on BGS in
+the rings) · framework 72–104 (wide, paper walls) · equation 104–130 (wide with the slate) · proof-lines 130–152
+(wide with the slate, other side) · release 152–176 (impact plates, burst).
+Faults: framework → equation → proof-lines are three wides in a row (80 frames); the slate is small in all of them.
+
+The contact is clear in all three: impact plates first, then a burst in the middle of the frame, and the end title
+arrives only after the burst.
+
+### After (built in `storm/camera-cinema.mjs`, storyboards only)
+
+- **Tome**: under-the-tome becomes **the-cage** (62–88): closer and from low behind BGS's shoulder, he fills the left
+  of the frame while the tome closes over the cage, so the sequence runs wide → medium with a foreground → cutaway. shadow-falls is dropped and **from-above**
+  runs 150–173 (23 frames): one long top view of the tome coming down, the shot the reference describes.
+- **Exam**: **grade** (102–132) becomes the invigilator's view: high and wide over the hall while the grade is
+  written, so the verdict drops to eye level for the contact (wide → medium). The verdict and dismissal keep their
+  frames: the dismissal rides the folding roof and cannot start while the roof is still falling fast.
+- **Theory**: **equation** (104–130) becomes an insert: low and square to the slate while ΣF=ma is written, the slate
+  filling the frame between two wides.
+
+Move logic, frame data, damage and hitboxes are untouched; only the storyboard tables changed.

@@ -14,7 +14,9 @@ AAA impacts are layered: a sharp transient, a body and a short tail, aligned on 
 its first audible energy). 'pitch' moves a layer in semitones by resampling (lower is also longer and bigger), so the
 layers of a family sit in one register; tonal layers are kept few, because the score's key is not fixed. A sound with
 'peak_at' has every variant shifted so its loudest 10 ms lands there (whooshes, whose peak is placed on the contact
-tick). Every variant is DC-blocked, peak-normalised to -1 dBFS, cut to 'length' with a fade, and measured: peak time,
+tick). 'contact' (s) is the moment of the file that lands on the tick the sound is cued to; it defaults to the peak,
+and a whoosh sets it a little after its peak so the swing has crested when the hit's transient arrives. Every variant
+is DC-blocked, peak-normalised to -1 dBFS, cut to 'length' with a fade, and measured: peak time,
 momentary loudness maximum (BS.1770 K-weighting, 400 ms), sample peak. Variants of one sound are matched in loudness.
 """
 import argparse, json, os, sys
@@ -184,7 +186,7 @@ def main():
                          'peak_s': round(envelope_peak(x), 3), 'm_max_lufs': round(momentary_max(x), 2),
                          'sample_peak_dbfs': round(20 * np.log10(np.abs(x).max()), 2)})
         report[sid] = {'level': s['level'], 'spread': s.get('spread', 0), 'role': s.get('role', ''),
-                       'variants': rows}
+                       'contact_s': s.get('contact', rows[0]['peak_s']), 'variants': rows}
         print(f"{sid}: " + '; '.join(f"{r['file']} {r['length_s']} s, peak {r['peak_s']} s, M {r['m_max_lufs']}"
                                      for r in rows), flush=True)
     json.dump(report, open(bp, 'w'), indent=1)

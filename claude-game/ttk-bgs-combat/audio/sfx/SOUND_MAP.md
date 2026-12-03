@@ -12,7 +12,10 @@ it and how loud it sits. Owner: Foley.
   stamped with its own tick and started `(now − tick)/60` s into the sample, dropped past `maxLate` ticks.
 - **Level**: dB of the sound's loudest 400 ms (BS.1770 momentary maximum) against the voice lines' median, as both
   leave the speakers (effects through the sfx bus, glue and limiter with their makeup gain; voice as
-  `createCurriculumVoice` plays it today). Order: whoosh < light < medium < heavy < KO ≤ ultimate.
+  `createCurriculumVoice` plays it today). Order: whoosh < light < medium < heavy < KO ≤ ultimate. The
+  voice reference today is −22.3 LUFS (median momentary maximum of the 24 scholar lines as `createCurriculumVoice` plays
+  them, volume .74 outside the mixer); `install_sfx.py` finds each sound's gain through an emulation of the mixer's
+  bus, glue and limiter (`tools/sfx/webmix.py`, including the Web Audio compressors' automatic makeup gain).
 - **Takes per sound**: round robin by hit (`chooseVariant`: hash of tick and beat, never the same take twice running),
   plus a deterministic pitch spread of about ±2.5 % (`pitchFor`) on everything but cutscene beats.
 
@@ -20,49 +23,49 @@ it and how loud it sits. Owner: Foley.
 
 | Event | Sound id | Level | Why |
 |---|---|---|---|
-| Curriculum light hit, paper / sheet / orbit shapes | `hit-light` ×3 | −14 | crisp knuckle snap + short body + paper tail; the most frequent sound, so the smallest and the most varied |
-| Curriculum light/medium hit, ruler / blade / spear / volley shapes (`classifyImpact` design `cut`) | `hit-cut` ×3 (light −3 dB) | −13.5 | a wooden ruler crack on top of the punch body: the rulers are wood, the cut reads without metal |
-| Curriculum medium hit (paper, hand, vortex) | `hit-medium` ×3 | −13 | the paper snap is the transient, a fuller punch body, a page flutter tail |
-| Chip hits (summons, fields) | `hit-light` / `hit-cut` −5 dB | −19 | they tick under the summon's own visuals |
-| Equation shape (Golden Equation, Charged) | `hit-arcane` ×2 | −12.5 | punch body + gold shimmer tail: the formula orb is the gold arcane energy |
-| Heavy, launcher, knockdown hits | `hit-heavy` ×2 | −11 | punch transient over a deep boom body and a sub drop, gold shimmer tail |
-| Finisher weight (Precision Execution, Manuscript Execution, Zero Marks, Guillotine) | `hit-heavy` +2 dB | −9 | the strongest regular hit |
+| Curriculum light hit, paper / sheet / orbit shapes | `hit-light` ×3 | −12 | crisp knuckle snap + short body + paper tail; the most frequent sound, so the smallest and the most varied |
+| Curriculum light/medium hit, ruler / blade / spear / volley shapes (`classifyImpact` design `cut`) | `hit-cut` ×3 (light −3 dB) | −11.5 (light −14.5) | a wooden ruler crack on top of the punch body: the rulers are wood, the cut reads without metal |
+| Curriculum medium hit (paper, hand, vortex) | `hit-medium` ×3 | −11 | the paper snap is the transient, a fuller punch body, a page flutter tail |
+| Chip hits (summons, fields) | `hit-light` / `hit-cut` −5 dB | −17 / −16.5 | they tick under the summon's own visuals |
+| Equation shape (Golden Equation, Charged) | `hit-arcane` ×2 | −11 | punch body + the orb's energy burst + a rising gold tone and a low shimmer: the formula orb is the gold arcane energy |
+| Heavy, launcher, knockdown hits | `hit-heavy` ×2 | −10 | punch transient over a deep boom body and a sub drop, gold shimmer tail |
+| Finisher weight (Precision Execution, Manuscript Execution, Zero Marks, Guillotine) | `hit-heavy` +1 dB | −9 | the strongest regular hit, as loud as an ultimate and never louder |
 | Defeating hit (`hit.defeated`, not an ultimate) | `ko` | −9.5 | heavy hit + long cinematic boom: the round ends on it |
-| Rival jab on the player | `hit-medium` | −13 | the challenger hits as hard as a medium |
-| Rival heavy jab / grab | `hit-heavy` | −11 | knockdown on the player |
-| Rival guard-break (`rival-guard-break`, guard broken) | `guard-break` | −11 | a brittle shatter on top of a heavy body: the guard visibly breaks |
-| Blocked hit (player or rival guards) | `guard` ×2 | −15 | dull muffled thud with a paper slap: a block is quieter than the hit it stopped |
-| Perfect guard, or a defence with a timing window (interceptions, counters) | `guard-perfect` | −13 | a bright ring on the block: the reward is audible |
-| Substitution (False Manuscript decoy takes the hit) | `page-flurry` −4 dB | −22 | the decoy bursts into pages |
+| Rival jab on the player | `hit-medium` | −11 | the challenger hits as hard as a medium |
+| Rival heavy jab / grab | `hit-heavy` | −10 | knockdown on the player |
+| Rival guard-break (`rival-guard-break`, guard broken) | `guard-break` | −10 | a heavy body blow with a book slap and a crystal shatter under it: the guard breaks |
+| Blocked hit (player or rival guards) | `guard` ×2 | −13 | the book cover's leather slap over a dull thud with a wooden clack: a block is quieter than the hit it stopped |
+| Perfect guard, or a defence with a timing window (interceptions, counters) | `guard-perfect` | −11.5 | the block with a metal clang ring (pitched down to sit under the voice): the reward is audible |
+| Substitution (False Manuscript decoy takes the hit) | `page-flurry` −4 dB | −20 | the decoy bursts into pages |
 | Sealed (a cutscene nullifies the hit) | none | — | the cutscene owns its sound |
-| Loose-Leaf Cyclone beat 1 / 2 / 3 (`leaf-slice`, `leaf-turn`, `leaf-slam`) | `cyclone-slice`, `cyclone-turn`, `cyclone-slam` | −14 / −13 / −11.5 | paper slash rising to a slam: the signature builds over its three beats |
+| Loose-Leaf Cyclone beat 1 / 2 / 3 (`leaf-slice`, `leaf-turn`, `leaf-slam`) | `cyclone-slice`, `cyclone-turn`, `cyclone-slam` | −12 / −11 / −10 | paper slash rising to a slam: the signature builds over its three beats |
 | Kit Ruler's Edge (`metal`), Formula Burst (`orb`), Footnote / third beat (`seal`), other kit hits (`paper`) | `hit-cut`, `hit-arcane`, `hit-heavy`, `hit-light` | as above | the older kit moves share the curriculum's palette |
 | Tome of Oblivion impact, frame 173 | `ult-oblivion` cover: first 8/60 s only | −9 | the cover strikes; the simulation then freezes 16 ticks |
 | Tome of Oblivion reaches the court, **frame 181** (cue, `floor:true`) | `ult-oblivion` from 8/60 s | −9 | the tome's weight lands when the picture lands, after the hit stop, not 133 ms after the cover |
 | Kit Final Examination (`tome`) | `ult-oblivion` cover, floor on the `tome-floor` marker (`audio.floor`) | −9 | same split, older trigger kept |
-| The Final Examination impact (frame 132) | `ult-exam` | −9 | a judge's gavel on wood over a rattle of rulers and pages: the exam is graded |
+| The Final Examination impact (frame 132) | `ult-exam` | −9 | one big wooden bang (a ruler crack pitched down, a book slab) with the hall's tail: the exam is graded |
 | The Theory of Everything impact (frame 154) | `ult-theory` | −9 | a gold energy detonation with a deep boom under it |
 
 ## Start-ups, whooshes and beats without a hit (trigger: cue)
 
 | Event | Sound id | Trigger (frame of the technique) | Level | Why |
 |---|---|---|---|---|
-| Melee swing, light (ruler, blade, orbit...) | `swing-light` ×2 | loudest moment on the beat's contact frame (start = contact − peak), not before the combo segment is queued (link gate + 1), at most one per 8 ticks | −19 | sells the motion before the hit without masking it |
-| Melee swing, heavy (knockdown, damage ≥ 10, launch ≥ 2.4, aimed beats) | `swing-heavy` | same | −17 | a bigger, lower swoosh tells a heavy is coming |
-| Paper-shape melee beats (sheet, vortex, burial, hand, wings...) | `page-flurry` ×2, −3 dB | same | −21 | pages, not a stick, are moving |
-| Projectile release, paper shapes (Manuscript Barrage, Lance...) | `page-flurry` ×2 | onset at contact − 4 frames | −18 | the pages leave the hand |
-| Projectile release, ruler shapes | `swing-light` | loudest at contact − 4 | −19 | the ruler is thrown |
-| Formula orb cast (equation shape) | `orb-cast` | onset at contact − 4 | −16 | the orb forms and flies |
-| Travel (Arcane Dash, Paper Backdash, Spatial Revision) | `swing-light` −6 dB | `travel[0]` frame | −25 | a light air brush; no footsteps |
-| Activation (Academic Enlightenment, Omniscient Scholar...) | `arcane-surge` | loudest on the release beat | −14 | the power-up swells into the release the camera shows |
-| Loose-Leaf Cyclone rise | `cyclone-rise` | loudest on beat 1 (frame 21) | −16 | the paper whirlwind builds into the first slice |
-| Ultimate capture lands (confirmed), frame `lock` | `book-open` | onset at the lock frame | −16 | the hovering book opens: the cutscene begins |
-| Tome of Oblivion fall | `tome-fall` | loudest on frame 173 (no earlier than lock + 1) | −14 | a huge object falling onto the cover's strike |
-| The Final Examination / Theory of Everything swell | `ult-swell` | loudest on the impact frame | −15 | a rising swell into the ultimate's hit |
-| Rival jab | `swing-light` (heavy or close art: `swing-heavy`) | loudest on jab frame 14 (contact) | −19 / −17 | the challenger's attack is readable by ear |
-| Rival cast | `page-flurry` −2 dB | cast frame 13 (page leaves the hand) | −20 | |
-| Rival awakening | `arcane-surge` −2 dB | loudest on awakening frame 32 | −16 | |
-| Knockdown (either fighter) | `body-fall` ×2 | knockdown frame 12 (pelvis on the mat), or the first grounded tick after it when a launch kept the body up; once per knockdown; not while sealed | −15 | the fall finishes the knockdown the hit started |
+| Melee swing, light (ruler, blade, orbit...) | `swing-light` ×2 | loudest moment on the beat's contact frame (start = contact − peak), not before the combo segment is queued (link gate + 1), at most one per 8 ticks | −17 | sells the motion before the hit; the file's contact point is 30 ms after its crest, so the swing has crested when the hit's transient arrives |
+| Melee swing, heavy (knockdown, damage ≥ 10, launch ≥ 2.4, aimed beats) | `swing-heavy` | same | −15 | a bigger, lower swoosh tells a heavy is coming |
+| Paper-shape melee beats (sheet, vortex, burial, hand, wings...) | `page-flurry` ×2, −3 dB | same | −19 | pages, not a stick, are moving |
+| Projectile release, paper shapes (Manuscript Barrage, Lance...) | `page-flurry` ×2 | onset at contact − 4 frames | −16 | the pages leave the hand |
+| Projectile release, ruler shapes | `swing-light` | crest at contact − 4 | −17 | the ruler is thrown |
+| Formula orb cast (equation shape) | `orb-cast` | onset at contact − 4 | −15 | the orb forms and flies |
+| Travel (Arcane Dash, Paper Backdash, Spatial Revision) | `swing-light` −6 dB | `travel[0]` frame | −23 | a light air brush; no footsteps |
+| Activation (Academic Enlightenment, Omniscient Scholar...) | `arcane-surge` | loudest on the release beat | −13 | the power-up swells into the release the camera shows |
+| Loose-Leaf Cyclone rise | `cyclone-rise` | loudest on beat 1 (frame 21) | −17 | the paper whirlwind builds into the first slice |
+| Ultimate capture lands (confirmed), frame `lock` | `book-open` | onset at the lock frame | −15 | pages flip open with a gold shimmer: the cutscene begins |
+| Tome of Oblivion fall | `tome-fall` | crest on frame 173 (no earlier than lock + 1) | −13 | a huge object falling onto the cover's strike; its low rumble carries on through the 16-tick hit stop, so the freeze is not dead air before the floor lands |
+| The Final Examination / Theory of Everything swell | `ult-swell` | cut off on the impact frame | −14 | a rising swell into the ultimate's hit |
+| Rival jab | `swing-light` (heavy or close art: `swing-heavy`) | contact point on jab frame 14 | −17 / −15 | the challenger's attack is readable by ear |
+| Rival cast | `page-flurry` −2 dB | cast frame 13 (page leaves the hand) | −18 | |
+| Rival awakening | `arcane-surge` −2 dB | loudest on awakening frame 32 | −15 | |
+| Knockdown (either fighter) | `body-fall` ×2 | knockdown frame 12 (pelvis on the mat), or the first grounded tick after it when a launch kept the body up; once per knockdown; not while sealed | −13 | the fall finishes the knockdown the hit started |
 
 ## Deliberate silences
 
@@ -78,3 +81,11 @@ it and how loud it sits. Owner: Foley.
 While the samples load, or if one fails, the coded `synthesizeImpact` voice of the hit's kind plays (`arsenal-impact.mjs`),
 with the tome's cover/floor split. Cues (whooshes, falls) wait for their samples. Without a Web Audio mixer (tests,
 old browsers) the legacy coded graph plays exactly as before.
+
+## Known collision
+
+- **Tome of Oblivion, frame 181**: the floor slam and the cinema's line "Moving on." start on the same frame
+  (`arsenal-curriculum-cinema.mjs` lines `[181,222,'Moving on.']`). The slam is 9 dB under the line, so the line wins
+  and the tome's landing is partly masked (`audio/sfx/review/exchange.wav` at 10.22 s). The floor is tied to the picture
+  and cannot move; starting the line about 10 frames later (0.16 s, the handbook's rule for an impact on a stressed
+  syllable) would let both read.

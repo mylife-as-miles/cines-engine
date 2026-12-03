@@ -27,8 +27,9 @@ chromatic G# leaning on A) and the conclusion (the octave, "Q.E.D.").
 
 - **Lecture form** (one bar, staccato): D5 A5 | G5 F5 E5 F5 (sixteenths) | G#5 A5 | D6 (accented). Pizzicato violins,
   piano and glockenspiel, light and dry: a professor's neat flourish on the board.
-- **Heroic form** (two bars, augmented): D4 (dotted crotchet) A4 | G4 F4 E4 F4 | G#4 A4 (held) | D5 (held). Horns in
-  unison, trombones beneath, trumpets an octave up at the peaks. Harmony **Dm - Bb - A - D(m)**: the G# becomes a
+- **Heroic form** (two bars, augmented): D (dotted crotchet) A | G F E F | G# A (held) | D (held). Horns in
+  unison in their third octave (the VSCO horn has no recordings between C4 and D5), cellos an octave above them,
+  trumpets and violins an octave above that, trombones beneath. Harmony **Dm - Bb - A - D(m)**: the G# becomes a
   heroic appoggiatura onto the dominant, the E over Bb a Lydian brightness.
 - **Victory form**: the lecture rhythm in brass, in D major, harmonised D - G - E - A - D, so the wink (G#) becomes
   a real leading note and the argument is finally proved.
@@ -78,7 +79,7 @@ Everything shares D so that any cue can hand back to the stage theme without a c
 | --- | --- | --- | --- |
 | `intro` | about 10.5 s | the intro's first frame (or `play(frame)`, e.g. the versus card on a rematch) | above |
 | `fight` | about 3 s | a skipped intro (or no intro): the round-start button | one tutti hit on D and its ring |
-| `loop` | 59.733 s, 2,867,200 samples | 1.5 beats after the FIGHT hit, from 0.5 beat before its end (its own pickup) | groove / lecture / heroic / rival / tutti, 8 bars each |
+| `loop` | 59.733 s, 2,867,200 samples | 1.5 beats after the FIGHT hit, from 0.5 beat before its end (its own pickup) | groove and lecture / heroic / rival / tutti, 8 bars each |
 | `tome-of-oblivion` | to frame 222 + a tail | the cinema's frame 0 | low summons, the orbit in horns over Bb, the fall (rolls and swell), D minor tutti on 173, ring |
 | `the-final-examination` | to frame 162 + a tail | frame 0 | an exam bell, a ticking clock that speeds up, G minor tutti on 132, the lecture tag |
 | `the-theory-of-everything` | to frame 192 + a tail | frame 0 | Lydian arpeggios, the equation in spiccato, a breath at 148, D major tutti on 154 |

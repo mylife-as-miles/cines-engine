@@ -7,6 +7,11 @@ seed of a take is heard (api.describe, api.match against the plan's 'check' with
 the seeds are ranked against the check (api.rank), all in one process so the models load once. A take passes when its
 check beats every alternative in the forced choice and is 'strong' (z >= 3) or holds at least 60% of the choice and
 twice the best alternative. A failure is evidence, not a veto: the design step may still use a take as a layer.
+Retakes (audio/sfx/retakes.json) are heard beside the plan's seeds; a plan seed a retake 'replaces' is still heard and
+logged, marked superseded, and never picked.
+
+--designed instead hears the layered sounds (tools/sfx/design_sfx.py's build) against the 'check' and 'not' each
+sound carries in audio/sfx/design.json, with the same rule, into check.json's 'designed' section.
 
 Writes audio/sfx/check.json: per take id, every seed's verdict and the pick (passing takes by z, then share; failing
 takes by how near they came). An unchanged file is not heard again unless --recheck.
@@ -51,14 +56,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--only')
     ap.add_argument('--recheck', action='store_true')
+    ap.add_argument('--designed', action='store_true', help='hear the layered sounds instead of the raw takes')
     a = ap.parse_args()
     from earshot import api
+    if a.designed:
+        return designed(api)
     plan = json.load(open(sa.PLAN))['takes']
-    extra = {}
+    extra, replaced = {}, {}
     xp = os.path.join(sa.ROOT, 'audio', 'sfx', 'retakes.json')
     if os.path.exists(xp):
         for e in json.load(open(xp)):
             extra.setdefault(e['id'], []).append(e)
+            for s in e.get('replaces', []):
+                replaced.setdefault(e['id'], {})[s] = e.get('why', 'replaced by a retake')
     old = json.load(open(CHECK)).get('takes', {}) if os.path.exists(CHECK) else {}
     only = set(a.only.split(',')) if a.only else None
     out = dict(old)
@@ -94,19 +104,57 @@ def main():
         order = [os.path.splitext(os.path.basename(x.get('path', x.get('file', ''))))[0] for x in
                  (rk.get('ranked') or rk.get('results') or [])]
         listed = [rows[s] for s in seeds if s in rows]
-        pick = max(listed, key=score)
+        for r in listed:
+            if r['seed'] in replaced.get(t['id'], {}):
+                r['superseded'] = True
+            else:
+                r.pop('superseded', None)
+        pick = max([r for r in listed if not r.get('superseded')] or listed, key=score)
         out[t['id']] = {'check': t['check'], 'not': t['not'], 'rank_by_check': order,
                         'passed': sum(1 for r in listed if r['pass']), 'of': len(listed), 'pick': pick['seed'],
+                        **({'superseded': sorted(replaced[t['id']]), 'superseded_why': next(iter(replaced[t['id']].values()))}
+                           if t['id'] in replaced else {}),
                         'seeds': listed}
         print(f"{t['id']}: pick {pick['seed']} ({pick['why']}); rank {order}", flush=True)
         doc = {'tool': 'earshot 0.4.1 Python API: describe, match, rank (CLAP laion/larger_clap_general, AudioSet AST '
                        'tagger)', 'rule': RULE, 'takes': out}
+        if os.path.exists(CHECK):
+            doc.update({k: v for k, v in json.load(open(CHECK)).items() if k == 'designed'})
         tmp = CHECK + '.partial'
         json.dump(doc, open(tmp, 'w'), indent=1, ensure_ascii=False)
         os.replace(tmp, CHECK)
     tot = sum(v['of'] for v in out.values())
     ok = sum(v['passed'] for v in out.values())
     print(f'listen_sfx: {ok}/{tot} takes pass; picks: ' + ', '.join(f"{k}/{v['pick']}" for k, v in out.items()))
+
+
+def designed(api):
+    import design_sfx as ds
+    design = json.load(open(ds.DESIGN))['sounds']
+    build = json.load(open(os.path.join(ds.BUILD, 'build.json')))
+    doc = json.load(open(CHECK)) if os.path.exists(CHECK) else {'takes': {}}
+    out = {}
+    for sid, s in design.items():
+        if 'check' not in s or sid not in build:
+            continue
+        rows = []
+        for v in build[sid]['variants']:
+            path = os.path.join(ds.BUILD, v['file'])
+            d = api.describe(path)
+            m = api.match(path, s['check'], alts=s['not'])
+            ok, why = judge(m)
+            rows.append({'file': v['file'], 'sha1': sha1(path), 'pass': ok, 'why': why,
+                         'sounds_like': [x['term'] for x in (m.get('closest_vocab') or [])[:3]],
+                         'audioset': [f"{x['label']} {float(x['p']):.2f}" for x in (d.get('audioset') or [])[:3]]})
+            print(f"{v['file']}: {'PASS' if ok else 'fail'} {why}; sounds like {rows[-1]['sounds_like']}; "
+                  f"{rows[-1]['audioset'][:2]}", flush=True)
+        out[sid] = {'check': s['check'], 'not': s['not'], 'passed': sum(r['pass'] for r in rows), 'of': len(rows),
+                    'variants': rows}
+    doc['designed'] = out
+    tmp = CHECK + '.partial'
+    json.dump(doc, open(tmp, 'w'), indent=1, ensure_ascii=False)
+    os.replace(tmp, CHECK)
+    print(f"designed: {sum(v['passed'] for v in out.values())}/{sum(v['of'] for v in out.values())} files pass")
 
 
 if __name__ == '__main__':

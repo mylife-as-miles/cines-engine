@@ -1,0 +1,554 @@
+[
+ {
+  "id": "bd_punch",
+  "prompt": "a heavy punch landing on a thick leather punching bag, a deep solid thump, single hit, close, dry",
+  "dur": 1.0,
+  "seed": 205,
+  "replaces": [
+   201,
+   202,
+   203,
+   204
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_punch",
+  "prompt": "a heavy punch landing on a thick leather punching bag, a deep solid thump, single hit, close, dry",
+  "dur": 1.0,
+  "seed": 206,
+  "replaces": [
+   201,
+   202,
+   203,
+   204
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_punch",
+  "prompt": "a heavy punch landing on a thick leather punching bag, a deep solid thump, single hit, close, dry",
+  "dur": 1.0,
+  "seed": 207,
+  "replaces": [
+   201,
+   202,
+   203,
+   204
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_punch",
+  "prompt": "a heavy punch landing on a thick leather punching bag, a deep solid thump, single hit, close, dry",
+  "dur": 1.0,
+  "seed": 208,
+  "replaces": [
+   201,
+   202,
+   203,
+   204
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "tl_air_burst",
+  "prompt": "a short powerful burst of air, a sharp whoomph of displaced air from a hard strike, close",
+  "dur": 1.0,
+  "seed": 324,
+  "replaces": [
+   321,
+   322,
+   323
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "tl_air_burst",
+  "prompt": "a short powerful burst of air, a sharp whoomph of displaced air from a hard strike, close",
+  "dur": 1.0,
+  "seed": 325,
+  "replaces": [
+   321,
+   322,
+   323
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "tl_air_burst",
+  "prompt": "a short powerful burst of air, a sharp whoomph of displaced air from a hard strike, close",
+  "dur": 1.0,
+  "seed": 326,
+  "replaces": [
+   321,
+   322,
+   323
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_heavy",
+  "prompt": "a heavy powerful swoosh of a large wooden staff swung hard through the air, deep and fast, close",
+  "dur": 1.0,
+  "seed": 414,
+  "replaces": [
+   411,
+   412,
+   413
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_heavy",
+  "prompt": "a heavy powerful swoosh of a large wooden staff swung hard through the air, deep and fast, close",
+  "dur": 1.0,
+  "seed": 415,
+  "replaces": [
+   411,
+   412,
+   413
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_heavy",
+  "prompt": "a heavy powerful swoosh of a large wooden staff swung hard through the air, deep and fast, close",
+  "dur": 1.0,
+  "seed": 416,
+  "replaces": [
+   411,
+   412,
+   413
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_pages",
+  "prompt": "a quick burst of many paper sheets thrown forward, a fast fluttering whoosh of paper flying through the air, close",
+  "dur": 1.0,
+  "seed": 425,
+  "replaces": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_pages",
+  "prompt": "a quick burst of many paper sheets thrown forward, a fast fluttering whoosh of paper flying through the air, close",
+  "dur": 1.0,
+  "seed": 426,
+  "replaces": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_pages",
+  "prompt": "a quick burst of many paper sheets thrown forward, a fast fluttering whoosh of paper flying through the air, close",
+  "dur": 1.0,
+  "seed": 427,
+  "replaces": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_pages",
+  "prompt": "a quick burst of many paper sheets thrown forward, a fast fluttering whoosh of paper flying through the air, close",
+  "dur": 1.0,
+  "seed": 428,
+  "replaces": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_heavy",
+  "prompt": "a massive heavy body blow impact, a deep booming low thump with a short boom, single hit, cinematic",
+  "dur": 2.0,
+  "seed": 214,
+  "replaces": [
+   211,
+   212,
+   213
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_heavy",
+  "prompt": "a massive heavy body blow impact, a deep booming low thump with a short boom, single hit, cinematic",
+  "dur": 2.0,
+  "seed": 215,
+  "replaces": [
+   211,
+   212,
+   213
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_heavy",
+  "prompt": "a massive heavy body blow impact, a deep booming low thump with a short boom, single hit, cinematic",
+  "dur": 2.0,
+  "seed": 216,
+  "replaces": [
+   211,
+   212,
+   213
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_book_slam",
+  "prompt": "a heavy hardcover book slammed down hard flat on a wooden table, one loud slap, close, in a stone hall",
+  "dur": 1.0,
+  "seed": 224,
+  "replaces": [
+   221,
+   222,
+   223
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_book_slam",
+  "prompt": "a heavy hardcover book slammed down hard flat on a wooden table, one loud slap, close, in a stone hall",
+  "dur": 1.0,
+  "seed": 225,
+  "replaces": [
+   221,
+   222,
+   223
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bd_book_slam",
+  "prompt": "a heavy hardcover book slammed down hard flat on a wooden table, one loud slap, close, in a stone hall",
+  "dur": 1.0,
+  "seed": 226,
+  "replaces": [
+   221,
+   222,
+   223
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_orb",
+  "prompt": "a glowing magical energy orb fired forward, a bright sparkling whoosh with a soft humming zap, fantasy spell",
+  "dur": 1.0,
+  "seed": 434,
+  "replaces": [
+   431,
+   432,
+   433
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_orb",
+  "prompt": "a glowing magical energy orb fired forward, a bright sparkling whoosh with a soft humming zap, fantasy spell",
+  "dur": 1.0,
+  "seed": 435,
+  "replaces": [
+   431,
+   432,
+   433
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_orb",
+  "prompt": "a glowing magical energy orb fired forward, a bright sparkling whoosh with a soft humming zap, fantasy spell",
+  "dur": 1.0,
+  "seed": 436,
+  "replaces": [
+   431,
+   432,
+   433
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "gd_parry",
+  "prompt": "a bright metallic clang with a clear high ringing ping, a sword parry, short ring",
+  "dur": 2.0,
+  "seed": 614,
+  "replaces": [
+   611,
+   612,
+   613
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "gd_parry",
+  "prompt": "a bright metallic clang with a clear high ringing ping, a sword parry, short ring",
+  "dur": 2.0,
+  "seed": 615,
+  "replaces": [
+   611,
+   612,
+   613
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "gd_parry",
+  "prompt": "a bright metallic clang with a clear high ringing ping, a sword parry, short ring",
+  "dur": 2.0,
+  "seed": 616,
+  "replaces": [
+   611,
+   612,
+   613
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "gd_shatter",
+  "prompt": "a magical glass shield shattering, a sharp crack followed by bursting crystal shards, close",
+  "dur": 1.0,
+  "seed": 624,
+  "replaces": [
+   621,
+   622,
+   623
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "gd_shatter",
+  "prompt": "a magical glass shield shattering, a sharp crack followed by bursting crystal shards, close",
+  "dur": 1.0,
+  "seed": 625,
+  "replaces": [
+   621,
+   622,
+   623
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "gd_shatter",
+  "prompt": "a magical glass shield shattering, a sharp crack followed by bursting crystal shards, close",
+  "dur": 1.0,
+  "seed": 626,
+  "replaces": [
+   621,
+   622,
+   623
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bf_fall",
+  "prompt": "a person falling hard onto a stone floor, a heavy body thud with a cloth rustle, close, dry",
+  "dur": 1.0,
+  "seed": 705,
+  "replaces": [
+   701,
+   702,
+   703,
+   704
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bf_fall",
+  "prompt": "a person falling hard onto a stone floor, a heavy body thud with a cloth rustle, close, dry",
+  "dur": 1.0,
+  "seed": 706,
+  "replaces": [
+   701,
+   702,
+   703,
+   704
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bf_fall",
+  "prompt": "a person falling hard onto a stone floor, a heavy body thud with a cloth rustle, close, dry",
+  "dur": 1.0,
+  "seed": 707,
+  "replaces": [
+   701,
+   702,
+   703,
+   704
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "bf_fall",
+  "prompt": "a person falling hard onto a stone floor, a heavy body thud with a cloth rustle, close, dry",
+  "dur": 1.0,
+  "seed": 708,
+  "replaces": [
+   701,
+   702,
+   703,
+   704
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_swell",
+  "prompt": "a rising magical energy swell building up, a shimmering reverse whoosh growing louder and louder, ending suddenly",
+  "dur": 2.0,
+  "seed": 444,
+  "replaces": [
+   441,
+   442,
+   443
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_swell",
+  "prompt": "a rising magical energy swell building up, a shimmering reverse whoosh growing louder and louder, ending suddenly",
+  "dur": 2.0,
+  "seed": 445,
+  "replaces": [
+   441,
+   442,
+   443
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "wh_swell",
+  "prompt": "a rising magical energy swell building up, a shimmering reverse whoosh growing louder and louder, ending suddenly",
+  "dur": 2.0,
+  "seed": 446,
+  "replaces": [
+   441,
+   442,
+   443
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "mg_surge",
+  "prompt": "a magical power-up surge, a deep whoomph rising into bright shimmering golden energy, fantasy",
+  "dur": 2.0,
+  "seed": 514,
+  "replaces": [
+   511,
+   512,
+   513
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "mg_surge",
+  "prompt": "a magical power-up surge, a deep whoomph rising into bright shimmering golden energy, fantasy",
+  "dur": 2.0,
+  "seed": 515,
+  "replaces": [
+   511,
+   512,
+   513
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "mg_surge",
+  "prompt": "a magical power-up surge, a deep whoomph rising into bright shimmering golden energy, fantasy",
+  "dur": 2.0,
+  "seed": 516,
+  "replaces": [
+   511,
+   512,
+   513
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "mg_cyclone",
+  "prompt": "a swirling tornado of paper pages, rushing spinning wind with hundreds of fluttering pages whirling around, close",
+  "dur": 2.0,
+  "seed": 524,
+  "replaces": [
+   521,
+   522,
+   523
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "mg_cyclone",
+  "prompt": "a swirling tornado of paper pages, rushing spinning wind with hundreds of fluttering pages whirling around, close",
+  "dur": 2.0,
+  "seed": 525,
+  "replaces": [
+   521,
+   522,
+   523
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "mg_cyclone",
+  "prompt": "a swirling tornado of paper pages, rushing spinning wind with hundreds of fluttering pages whirling around, close",
+  "dur": 2.0,
+  "seed": 526,
+  "replaces": [
+   521,
+   522,
+   523
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "ul_exam",
+  "prompt": "a heavy wooden judge's gavel banged once very hard on a wooden block in a large stone hall, loud and booming",
+  "dur": 3.0,
+  "seed": 814,
+  "replaces": [
+   811,
+   812,
+   813
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "ul_exam",
+  "prompt": "a heavy wooden judge's gavel banged once very hard on a wooden block in a large stone hall, loud and booming",
+  "dur": 3.0,
+  "seed": 815,
+  "replaces": [
+   811,
+   812,
+   813
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ },
+ {
+  "id": "ul_exam",
+  "prompt": "a heavy wooden judge's gavel banged once very hard on a wooden block in a large stone hall, loud and booming",
+  "dur": 3.0,
+  "seed": 816,
+  "replaces": [
+   811,
+   812,
+   813
+  ],
+  "why": "audio.cpp's Stable Audio decode is clean at whole-second lengths (1, 2, 3 s: every take) and broken at fractional ones: every 1.2 s take came out as continuous full-scale noise (crest 7 dB, flat envelope), the 1.5 s and 2.5 s takes as stationary noise with hum lines and stray bursts (seen on spectrograms). Same prompt, whole-second length, new seeds."
+ }
+]

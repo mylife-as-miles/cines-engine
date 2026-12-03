@@ -1,0 +1,358 @@
+{
+ "about": "every installed sound file in bank order, at its in-game gain through the mixer chain (tools/sfx/webmix.py); t = start in reel.wav (s); heard = momentary maximum as rendered",
+ "gap_s": 0.7,
+ "sample_peak_dbfs": -10.03,
+ "sounds": [
+  {
+   "id": "hit-light",
+   "file": "hit-light-1.flac",
+   "t": 0.5,
+   "length_s": 0.42,
+   "gain_db": -14.86,
+   "level_db": -12,
+   "heard_m_max_lufs": -34.32
+  },
+  {
+   "id": "hit-light",
+   "file": "hit-light-2.flac",
+   "t": 1.62,
+   "length_s": 0.42,
+   "gain_db": -14.86,
+   "level_db": -12,
+   "heard_m_max_lufs": -34.32
+  },
+  {
+   "id": "hit-light",
+   "file": "hit-light-3.flac",
+   "t": 2.74,
+   "length_s": 0.42,
+   "gain_db": -14.86,
+   "level_db": -12,
+   "heard_m_max_lufs": -34.32
+  },
+  {
+   "id": "hit-cut",
+   "file": "hit-cut-1.flac",
+   "t": 3.86,
+   "length_s": 0.42,
+   "gain_db": -14.77,
+   "level_db": -11.5,
+   "heard_m_max_lufs": -33.81
+  },
+  {
+   "id": "hit-cut",
+   "file": "hit-cut-2.flac",
+   "t": 4.98,
+   "length_s": 0.42,
+   "gain_db": -14.77,
+   "level_db": -11.5,
+   "heard_m_max_lufs": -33.81
+  },
+  {
+   "id": "hit-cut",
+   "file": "hit-cut-3.flac",
+   "t": 6.1,
+   "length_s": 0.42,
+   "gain_db": -14.77,
+   "level_db": -11.5,
+   "heard_m_max_lufs": -33.81
+  },
+  {
+   "id": "hit-medium",
+   "file": "hit-medium-1.flac",
+   "t": 7.22,
+   "length_s": 0.55,
+   "gain_db": -12.85,
+   "level_db": -11,
+   "heard_m_max_lufs": -33.32
+  },
+  {
+   "id": "hit-medium",
+   "file": "hit-medium-2.flac",
+   "t": 8.47,
+   "length_s": 0.55,
+   "gain_db": -12.85,
+   "level_db": -11,
+   "heard_m_max_lufs": -33.31
+  },
+  {
+   "id": "hit-medium",
+   "file": "hit-medium-3.flac",
+   "t": 9.72,
+   "length_s": 0.55,
+   "gain_db": -12.85,
+   "level_db": -11,
+   "heard_m_max_lufs": -33.31
+  },
+  {
+   "id": "hit-heavy",
+   "file": "hit-heavy-1.flac",
+   "t": 10.97,
+   "length_s": 0.9,
+   "gain_db": -16.12,
+   "level_db": -10,
+   "heard_m_max_lufs": -32.31
+  },
+  {
+   "id": "hit-heavy",
+   "file": "hit-heavy-2.flac",
+   "t": 12.57,
+   "length_s": 0.9,
+   "gain_db": -16.12,
+   "level_db": -10,
+   "heard_m_max_lufs": -32.31
+  },
+  {
+   "id": "hit-arcane",
+   "file": "hit-arcane-1.flac",
+   "t": 14.17,
+   "length_s": 0.8,
+   "gain_db": -19.62,
+   "level_db": -11,
+   "heard_m_max_lufs": -33.32
+  },
+  {
+   "id": "hit-arcane",
+   "file": "hit-arcane-2.flac",
+   "t": 15.67,
+   "length_s": 0.8,
+   "gain_db": -19.62,
+   "level_db": -11,
+   "heard_m_max_lufs": -33.32
+  },
+  {
+   "id": "ko",
+   "file": "ko-1.flac",
+   "t": 17.17,
+   "length_s": 2.4,
+   "gain_db": -20.04,
+   "level_db": -9.5,
+   "heard_m_max_lufs": -31.82
+  },
+  {
+   "id": "guard",
+   "file": "guard-1.flac",
+   "t": 20.27,
+   "length_s": 0.32,
+   "gain_db": -17.67,
+   "level_db": -13,
+   "heard_m_max_lufs": -35.31
+  },
+  {
+   "id": "guard",
+   "file": "guard-2.flac",
+   "t": 21.29,
+   "length_s": 0.32,
+   "gain_db": -17.67,
+   "level_db": -13,
+   "heard_m_max_lufs": -35.31
+  },
+  {
+   "id": "guard-perfect",
+   "file": "guard-perfect-1.flac",
+   "t": 22.31,
+   "length_s": 1.0,
+   "gain_db": -17.34,
+   "level_db": -11.5,
+   "heard_m_max_lufs": -33.82
+  },
+  {
+   "id": "guard-break",
+   "file": "guard-break-1.flac",
+   "t": 24.01,
+   "length_s": 1.0,
+   "gain_db": -16.95,
+   "level_db": -10,
+   "heard_m_max_lufs": -32.32
+  },
+  {
+   "id": "cyclone-slice",
+   "file": "cyclone-slice-1.flac",
+   "t": 25.71,
+   "length_s": 0.45,
+   "gain_db": -18.07,
+   "level_db": -12,
+   "heard_m_max_lufs": -34.31
+  },
+  {
+   "id": "cyclone-turn",
+   "file": "cyclone-turn-1.flac",
+   "t": 26.86,
+   "length_s": 0.6,
+   "gain_db": -19.79,
+   "level_db": -11,
+   "heard_m_max_lufs": -33.32
+  },
+  {
+   "id": "cyclone-slam",
+   "file": "cyclone-slam-1.flac",
+   "t": 28.16,
+   "length_s": 1.0,
+   "gain_db": -16.2,
+   "level_db": -10,
+   "heard_m_max_lufs": -32.32
+  },
+  {
+   "id": "ult-oblivion",
+   "file": "ult-oblivion-1.flac",
+   "t": 29.86,
+   "length_s": 3.0,
+   "gain_db": -20.59,
+   "level_db": -9,
+   "heard_m_max_lufs": -31.32
+  },
+  {
+   "id": "ult-exam",
+   "file": "ult-exam-1.flac",
+   "t": 33.56,
+   "length_s": 2.8,
+   "gain_db": -15.5,
+   "level_db": -9,
+   "heard_m_max_lufs": -31.32
+  },
+  {
+   "id": "ult-theory",
+   "file": "ult-theory-1.flac",
+   "t": 37.06,
+   "length_s": 2.9,
+   "gain_db": -18.67,
+   "level_db": -9,
+   "heard_m_max_lufs": -31.32
+  },
+  {
+   "id": "swing-light",
+   "file": "swing-light-1.flac",
+   "t": 40.66,
+   "length_s": 0.14,
+   "gain_db": -19.95,
+   "level_db": -17,
+   "heard_m_max_lufs": -39.31
+  },
+  {
+   "id": "swing-light",
+   "file": "swing-light-2.flac",
+   "t": 41.5,
+   "length_s": 0.14,
+   "gain_db": -19.95,
+   "level_db": -17,
+   "heard_m_max_lufs": -39.31
+  },
+  {
+   "id": "swing-light",
+   "file": "swing-light-3.flac",
+   "t": 42.34,
+   "length_s": 0.14,
+   "gain_db": -19.95,
+   "level_db": -17,
+   "heard_m_max_lufs": -39.31
+  },
+  {
+   "id": "swing-heavy",
+   "file": "swing-heavy-1.flac",
+   "t": 43.18,
+   "length_s": 0.18,
+   "gain_db": -20.24,
+   "level_db": -15,
+   "heard_m_max_lufs": -37.32
+  },
+  {
+   "id": "swing-heavy",
+   "file": "swing-heavy-2.flac",
+   "t": 44.06,
+   "length_s": 0.18,
+   "gain_db": -20.24,
+   "level_db": -15,
+   "heard_m_max_lufs": -37.32
+  },
+  {
+   "id": "page-flurry",
+   "file": "page-flurry-1.flac",
+   "t": 44.94,
+   "length_s": 0.55,
+   "gain_db": -21.55,
+   "level_db": -16,
+   "heard_m_max_lufs": -38.32
+  },
+  {
+   "id": "page-flurry",
+   "file": "page-flurry-2.flac",
+   "t": 46.19,
+   "length_s": 0.55,
+   "gain_db": -21.55,
+   "level_db": -16,
+   "heard_m_max_lufs": -38.32
+  },
+  {
+   "id": "orb-cast",
+   "file": "orb-cast-1.flac",
+   "t": 47.44,
+   "length_s": 0.7,
+   "gain_db": -26.67,
+   "level_db": -15,
+   "heard_m_max_lufs": -37.33
+  },
+  {
+   "id": "ult-swell",
+   "file": "ult-swell-1.flac",
+   "t": 48.84,
+   "length_s": 0.92,
+   "gain_db": -25.06,
+   "level_db": -14,
+   "heard_m_max_lufs": -36.33
+  },
+  {
+   "id": "tome-fall",
+   "file": "tome-fall-1.flac",
+   "t": 50.46,
+   "length_s": 1.0,
+   "gain_db": -22.67,
+   "level_db": -13,
+   "heard_m_max_lufs": -35.32
+  },
+  {
+   "id": "book-open",
+   "file": "book-open-1.flac",
+   "t": 52.16,
+   "length_s": 1.0,
+   "gain_db": -24.14,
+   "level_db": -15,
+   "heard_m_max_lufs": -37.32
+  },
+  {
+   "id": "arcane-surge",
+   "file": "arcane-surge-1.flac",
+   "t": 53.86,
+   "length_s": 1.2,
+   "gain_db": -28.81,
+   "level_db": -13,
+   "heard_m_max_lufs": -35.32
+  },
+  {
+   "id": "cyclone-rise",
+   "file": "cyclone-rise-1.flac",
+   "t": 55.76,
+   "length_s": 0.8,
+   "gain_db": -21.51,
+   "level_db": -17,
+   "heard_m_max_lufs": -39.32
+  },
+  {
+   "id": "body-fall",
+   "file": "body-fall-1.flac",
+   "t": 57.26,
+   "length_s": 0.6,
+   "gain_db": -18.41,
+   "level_db": -13,
+   "heard_m_max_lufs": -35.32
+  },
+  {
+   "id": "body-fall",
+   "file": "body-fall-2.flac",
+   "t": 58.56,
+   "length_s": 0.6,
+   "gain_db": -18.41,
+   "level_db": -13,
+   "heard_m_max_lufs": -35.32
+  }
+ ]
+}

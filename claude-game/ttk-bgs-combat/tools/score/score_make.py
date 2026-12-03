@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""BGS fight score: render every composed cue, master it, write the review copies and install the game's files.
+
+    flock .../audio.lock python -I tools/score/score_make.py [--events DIR] [--only intro,loop] [--no-install]
+
+Reads the events JSON written by score_compose.py (default audio/gen/score/events/), renders each through
+score_render.py, then:
+  - the stage theme: its tail is wrapped onto its head (so the room rings across the loop point), the low end is
+    shelved down 2.5 dB under 110 Hz (the impacts own it), +3 dB of air over 6.5 kHz, a 2 dB dip around 2.5 kHz
+    leaves the voice room, and it is mastered as three copies end to end with the middle kept, so the
+    compressor and limiter have no seam either; -20 LUFS integrated
+  - every other cue: -16 LUFS integrated
+  - all: true peak at most -1.5 dBTP (a 4x oversampled look-ahead limiter)
+Writes audio/score/review/<cue>.wav (16-bit), score_reel.wav (all cues in order, 1.5 s apart), audio/score/levels.json
+(loudness, true peak, tuning, length; the loudness every beat against the picture's marks), and installs into the
+game: sound/score/<cue>.flac (16-bit, 48 kHz), the stage theme as Ogg Opus with an MP3 twin (sample count and the MP3's
+encoder delay recorded), and storm/score-manifest.mjs (what the player needs: files, lengths, the clock each cue was
+written on, so a re-timed intro or ultimate is detected and falls back until it is re-scored).
+"""
+import argparse, hashlib, json, os, subprocess, sys, time
+
+import numpy as np
+import soundfile as sf
+from scipy import signal
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import score_dsp as D                                                    # noqa: E402
+import score_render as R                                                  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RIG = os.environ.get('TTK_RIG', '/home/user/project-TTK/abuja-blockout/character-lab/arsenal-rig')
+SR = D.SR
+ORDER = ['intro', 'fight', 'loop', 'tome-of-oblivion', 'the-final-examination', 'the-theory-of-everything',
+         'victory', 'defeat']
+TARGET = {'loop': -20.0}
+CEIL = -1.5
+MP3_DELAY = 1105                       # libmp3lame's encoder delay (576) + the decoder's (529), in samples
+
+
+def peaking(x, f0, gain_db, q):
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q)
+    b = [1 + al * A, -2 * np.cos(w), 1 - al * A]; a = [1 + al / A, -2 * np.cos(w), 1 - al / A]
+    return signal.lfilter(np.array(b) / a[0], np.array(a) / a[0], x, axis=0).astype(np.float32)
+
+
+def shelf(x, f0, gain_db, kind):
+    """RBJ shelving biquad (S = 1): kind 'low' or 'high'"""
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; cw = np.cos(w); al = np.sin(w) / 2 * np.sqrt(2)
+    sq = 2 * np.sqrt(A) * al
+    if kind == 'low':
+        b = [A * ((A + 1) - (A - 1) * cw + sq), 2 * A * ((A - 1) - (A + 1) * cw), A * ((A + 1) - (A - 1) * cw - sq)]
+        a = [(A + 1) + (A - 1) * cw + sq, -2 * ((A - 1) + (A + 1) * cw), (A + 1) + (A - 1) * cw - sq]
+    else:
+        b = [A * ((A + 1) + (A - 1) * cw + sq), -2 * A * ((A - 1) + (A + 1) * cw), A * ((A + 1) + (A - 1) * cw - sq)]
+        a = [(A + 1) - (A - 1) * cw + sq, 2 * ((A - 1) - (A + 1) * cw), (A + 1) - (A - 1) * cw - sq]
+    return signal.lfilter(np.array(b) / a[0], np.array(a) / a[0], x, axis=0).astype(np.float32)
+
+
+def tuning_cents(x):
+    try:
+        import librosa
+        y = D.mono(x)
+        return round(float(librosa.estimate_tuning(y=y, sr=SR, n_fft=8192)) * 100, 1)
+    except Exception as e:                                               # noqa: BLE001
+        return 'n/a (%s)' % e
+
+
+def beat_loudness(x, beat_s, origin=0.0):
+    """momentary loudness (400 ms, K-weighted) at every half beat, LUFS"""
+    import pyloudnorm as pyln
+    meter = pyln.Meter(SR, block_size=0.4)
+    out = []
+    t = origin
+    while t < len(x) / SR:
+        a = int(max(0, t - 0.2) * SR); b = a + int(0.4 * SR)
+        seg = x[a:b]
+        if len(seg) < int(0.4 * SR):
+            break
+        try:
+            v = meter.integrated_loudness(seg.astype(np.float64))
+        except Exception:                                                # noqa: BLE001
+            v = -70.0
+        out.append([round(t, 3), round(max(v, -70.0), 1)])
+        t += beat_s / 2
+    return out
+
+
+def make(name, E, bank, review, raw):
+    t0 = time.time()
+    x, _ = R.render(E, bank, quiet=True)
+    sf.write(os.path.join(raw, name + '.wav'), x, SR, subtype='FLOAT')
+    info = {}
+    if name == 'loop':
+        L = int(round(E['loopSeconds'] * SR))
+        y = x[:L].copy()
+        k = min(len(x) - L, L)
+        y[:k] += x[L:L + k]
+        z = np.concatenate([y, y, y])
+        # under the fight: less low end (the impacts own it), a little air on top, a dip where the voice speaks
+        z = shelf(z, 110.0, -2.5, 'low')
+        z = shelf(z, 6500.0, 3.0, 'high')
+        z = peaking(z, 2500.0, -2.0, 0.9)
+        z = D.master(z, TARGET['loop'], CEIL)
+        y = z[L:2 * L].copy()
+        info.update(samples=L, seam_db=round(D.db(np.max(np.abs(y[-1] - y[0])) + 1e-9), 1))
+    else:
+        y = D.master(x, TARGET.get(name, -16.0), CEIL)
+    info.update(seconds=round(len(y) / SR, 4), samples=len(y), lufs=round(D.loudness(y), 2),
+                true_peak_db=round(D.db(D.true_peak(y)), 2), tuning_cents=tuning_cents(y),
+                render_s=round(time.time() - t0, 1))
+    sf.write(os.path.join(review, name + '.wav'), y, SR, subtype='PCM_16')
+    return y, info
+
+
+def encode_loop(y, wav, out_dir):
+    """Ogg Opus and MP3 twins of the loop; checks that a decode gives back the right samples in the right place"""
+    res = {}
+    for ext, args in (('ogg', ['-c:a', 'libopus', '-b:a', '128k', '-vbr', 'on', '-application', 'audio']),
+                      ('mp3', ['-c:a', 'libmp3lame', '-b:a', '160k'])):
+        out = os.path.join(out_dir, 'stage-theme.' + ext)
+        subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', wav, *args, '-map_metadata', '-1',
+                        out], check=True)
+        dec = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-i', out, '-f', 'f32le', '-ac', '2',
+                              '-ar', str(SR), '-'], check=True, capture_output=True).stdout
+        d = np.frombuffer(dec, dtype=np.float32).reshape(-1, 2)
+        # where does the decoded audio line up with the source? (cross-correlate the first 2 s)
+        n = 2 * SR
+        a = D.mono(y[:n]); b = D.mono(d[:n + 4096])
+        cc = signal.correlate(b, a, mode='valid')
+        lag = int(np.argmax(cc))
+        res[ext] = {'file': os.path.basename(out), 'bytes': os.path.getsize(out), 'decoded_samples': len(d),
+                    'lag_samples_ffmpeg': lag}
+    return res
+
+
+def manifest(T, infos, extras, loopenc, path):
+    I = T['intro']
+    sig_intro = ','.join('%d%s' % (q['at'], q['kind'][0]) for q in I['cues']) + '|' + ','.join(
+        '%s%d-%d' % (p['id'], p['start'], p['end']) for p in I['phases'])
+    ult = {}
+    for k in ('tome-of-oblivion', 'the-final-examination', 'the-theory-of-everything'):
+        U = T['ultimates'][k]
+        ex = extras.get(k, {})
+        ult[k] = {'file': k + '.flac', 'seconds': infos[k]['seconds'], 'impactFrame': U['impact'], 'endFrame': U['end'],
+                  'captureFrame': U['capture'], 'resumeSeconds': ex.get('resumeSeconds'),
+                  'signature': '%d/%d/%d' % (U['end'], U['impact'], U['capture'])}
+    M = {
+        'base': 'sound/score/', 'sampleRate': SR, 'beatFrames': I['beat'],
+        'intro': {'file': 'intro.flac', 'seconds': infos['intro']['seconds'], 'frames': I['frames'],
+                  'fightFrame': extras['intro']['fightHit'], 'signature': sig_intro},
+        'fight': {'file': 'fight.flac', 'seconds': infos['fight']['seconds']},
+        'loop': {'samples': infos['loop']['samples'], 'bars': 32, 'pickupBeats': 0.5,
+                 'files': [{'type': 'audio/ogg; codecs=opus', 'file': loopenc['ogg']['file'], 'delay': 0},
+                           {'type': 'audio/mpeg', 'file': loopenc['mp3']['file'], 'delay': MP3_DELAY}]},
+        'ultimates': ult,
+        'victory': {'file': 'victory.flac', 'seconds': infos['victory']['seconds'],
+                    'landFrame': extras['victory']['landFrame']},
+        'defeat': {'file': 'defeat.flac', 'seconds': infos['defeat']['seconds']},
+    }
+    js = ('// Generated by tools/score/score_make.py (cines-engine claude-game/ttk-bgs-combat): the BGS fight score\'s\n'
+          '// files and the clock each cue was written on. Do not edit by hand; re-run the score tools instead.\n'
+          'export const scoreManifest=' + json.dumps(M, separators=(',', ':')) + ';\n')
+    open(path, 'w').write(js)
+    return M
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--events', default=os.path.join(ROOT, 'audio', 'gen', 'score', 'events'))
+    ap.add_argument('--bank', default=R.DEFAULT_BANK)
+    ap.add_argument('--only', default='')
+    ap.add_argument('--no-install', action='store_true')
+    a = ap.parse_args()
+    review = os.path.join(ROOT, 'audio', 'score', 'review'); os.makedirs(review, exist_ok=True)
+    raw = os.path.join(ROOT, 'audio', 'gen', 'score', 'raw'); os.makedirs(raw, exist_ok=True)
+    bank = R.Bank(a.bank)
+    T = json.load(open(os.path.join(a.events, 'timing.json')))
+    only = set(filter(None, a.only.split(',')))
+    levels_path = os.path.join(ROOT, 'audio', 'score', 'levels.json')
+    levels = json.load(open(levels_path)) if os.path.exists(levels_path) else {}
+    outs, extras = {}, {}
+    for name in ORDER:
+        E = json.load(open(os.path.join(a.events, name + '.json')))
+        extras[name] = {k: v for k, v in E.items() if k not in ('events', 'beds', 'automation', 'reverb', 'marks')}
+        if only and name not in only:
+            p = os.path.join(review, name + '.wav')
+            if os.path.exists(p):
+                outs[name] = D.read(p)
+            continue
+        y, info = make(name, E, bank, review, raw)
+        info['beats'] = beat_loudness(y, T['intro']['beat'] / 60.0)
+        info['marks'] = E.get('marks', [])
+        levels[name] = info
+        outs[name] = y
+        print('%-26s %6.2f s  %6.2f LUFS  %6.2f dBTP  tuning %s c  (%.0f s)' % (
+            name, info['seconds'], info['lufs'], info['true_peak_db'], info['tuning_cents'], info['render_s']),
+            flush=True)
+    # the reel: every cue in order, 1.5 s apart
+    gap = np.zeros((int(1.5 * SR), 2), np.float32)
+    parts = []
+    for name in ORDER:
+        if name in outs:
+            parts += [outs[name], gap]
+    if parts:
+        sf.write(os.path.join(review, 'score_reel.wav'), np.concatenate(parts[:-1]), SR, subtype='PCM_16')
+    json.dump(levels, open(levels_path, 'w'), indent=1)
+    if a.no_install or any(n not in outs for n in ORDER):
+        print('not installed (%s)' % ('--no-install' if a.no_install else 'not every cue rendered'))
+        return
+    dst = os.path.join(RIG, 'sound', 'score'); os.makedirs(dst, exist_ok=True)
+    for name in ORDER:
+        if name == 'loop':
+            continue
+        sf.write(os.path.join(dst, name + '.flac'), outs[name], SR, subtype='PCM_16', format='FLAC')
+    loopenc = encode_loop(outs['loop'], os.path.join(review, 'loop.wav'), dst)
+    levels['loop']['encodings'] = loopenc
+    json.dump(levels, open(levels_path, 'w'), indent=1)
+    M = manifest(T, levels, extras, loopenc, os.path.join(RIG, 'storm', 'score-manifest.mjs'))
+    subprocess.run([sys.executable, '-I', os.path.join(HERE, 'score_credits.py'), '--events', a.events,
+                    '--bank', a.bank], check=True)
+    sizes = {f: os.path.getsize(os.path.join(dst, f)) for f in sorted(os.listdir(dst))}
+    print('installed', dst, json.dumps(sizes), 'total %.2f MB' % (sum(sizes.values()) / 1e6))
+    print('loop encodings', json.dumps(loopenc))
+    print('manifest intro signature', M['intro']['signature'][:80], '...')
+
+
+if __name__ == '__main__':
+    main()

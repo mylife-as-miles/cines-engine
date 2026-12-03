@@ -460,10 +460,10 @@ def build_perc(bank, ins, src):
 def build_piano(bank, ins, salamander):
     d = os.path.join(bank, 'piano'); os.makedirs(d, exist_ok=True)
     smp = {}
-    for octv in range(1, 8):
+    for octv in range(0, 8):
         for nn in ['C', 'D#', 'F#', 'A']:
             m = 12 * (octv + 1) + NOTE[nn]
-            if m < 33 or m > 96:
+            if m < 21 or m > 96:
                 continue
             lay = {}
             for tag, v in (('p', 4), ('mf', 8), ('f', 12)):
@@ -488,7 +488,7 @@ def build_piano(bank, ins, salamander):
     ins['piano'] = {'kind': 'sampled', 'sustain': False, 'pitched': True,
                     'layers': [['p', 0.42], ['mf', 0.75], ['f', 1.01]], 'samples': smp, 'licence': LIC_SAL,
                     'what': 'Salamander Grand Piano V3 (Yamaha C5), velocity layers 4, 8 and 12 of 16, every minor third '
-                            'A1 to C7; its stretch tuning kept as a smooth curve',
+                            'A0 to C7; its stretch tuning kept as a smooth curve',
                     'stretch_poly': [round(float(c), 8) for c in np.polyfit([float(k) for k in ms], ys, 2)],
                     'defaults': {'send': 0.3, 'dry': 1.0, 'release': 0.3, 'width': 0.85}}
     print('piano', len(smp), 'keys', flush=True)

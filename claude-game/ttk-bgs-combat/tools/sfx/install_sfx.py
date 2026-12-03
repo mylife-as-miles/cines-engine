@@ -90,7 +90,7 @@ def main():
             keep.add(os.path.basename(dst))
             total += os.path.getsize(dst)
         gain, got = solve_gain(xs, vref + b['level'])
-        bank[sid] = {'files': files, 'gain': round(gain, 2), 'heard': round(got - vref, 2), 'peak': round(b['variants'][0]['peak_s'], 3),
+        bank[sid] = {'files': files, 'gain': round(gain, 2), 'heard': round(got - vref, 2), 'peak': round(b.get('contact_s', b['variants'][0]['peak_s']), 3),
                      'length': round(max(r['length_s'] for r in b['variants']), 3), 'spread': b['spread'],
                      'level': b['level']}
     for f in glob.glob(os.path.join(out, '*.flac')):
@@ -101,8 +101,8 @@ def main():
              f"// files: takes of one sound (round robin by hit). gain: dB on the sfx bus, so the sound's loudest 400 ms sits",
              f"// 'level' dB under the voice lines as heard (voice reference {vref:.1f} LUFS momentary maximum, median of {nlines}",
              f"// lines, voice {'outside the mixer at .74' if a.voice == 'html' else 'on the voice bus'}; effects through the sfx bus, glue and limiter with",
-             "// their makeup gain; one-channel BS.1770 meter for both). peak: seconds from the file's start to its loudest 10 ms (whooshes are",
-             "// started that long before their contact tick). spread: random-free pitch spread per hit (storm/sfx-cues.mjs).",
+             "// their makeup gain; one-channel BS.1770 meter for both). peak: seconds from the file's start to the moment that lands on",
+             "// its tick (its loudest 10 ms; a whoosh's crest plus a few ms, so a swing is started that long before its contact). spread: random-free pitch spread per hit (storm/sfx-cues.mjs).",
              "export const sfxBase=new URL('../sound/sfx/',import.meta.url);",
              "export const sfxBank=Object.freeze({"]
     rows = []
@@ -124,10 +124,10 @@ then trimmed, layered and levelled in code. No recorded or third-party sound is 
   commercial use by individuals and organisations below USD 1M annual revenue; above that an Enterprise licence is
   needed. The GGUF conversion of the weights does not change their licence.
 - Prompts, seeds and the layer recipe of every file: cines-engine `claude-game/ttk-bgs-combat/audio/sfx/plan.json`
-  (every take) and `audio/sfx/design.json` (how the takes are layered into these files).
+  and `audio/sfx/retakes.json` (every take) and `audio/sfx/design.json` (how the takes are layered into these files).
 - How each take was heard (earshot match, describe and rank, with the pass rule): `audio/sfx/check.json`.
 - Tools: `claude-game/ttk-bgs-combat/tools/sfx/` (`stable_sfx.py`, `listen_sfx.py`, `design_sfx.py`,
-  `install_sfx.py`, `review_sfx.py`), adapted from the cines-engine handbook's Crownfall tools.
+  `install_sfx.py`, `review_sfx.py`, `webmix.py`, `exchange.mjs`), adapted from the cines-engine handbook's Crownfall tools.
 - Where each sound plays in the fight: `audio/sfx/SOUND_MAP.md`; the triggers are `storm/sfx-cues.mjs` and the levels
   `storm/sfx-bank.mjs` (generated).
 

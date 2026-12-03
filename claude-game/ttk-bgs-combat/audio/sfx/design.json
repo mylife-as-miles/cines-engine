@@ -1,0 +1,1560 @@
+{
+ "about": "The BGS fight's shipped sounds, layered from the picked Stable Audio takes (plan.json + retakes.json, verdicts in check.json) by tools/sfx/design_sfx.py. Layers align on their onsets (every take is trimmed to its first audible energy); 'from' skips into a take, 'to' cuts it, 'pitch' is semitones by resampling, 'decay' is an extra exponential decay (s). 'level' is the target in dB against the voice as heard (tools/sfx/install_sfx.py). Families: hits share the knuckle transient (tr_punch_snap) and the punch body (bd_punch); paper hits add the paper snap and page flutter, ruler hits the wooden crack, arcane hits the gold shimmer, heavy hits a boom body and a sub drop. Tonal layers are kept to the gold shimmer and the parry ring because the score's key is not fixed.",
+ "sounds": {
+  "hit-light": {
+   "level": -12,
+   "spread": 0.025,
+   "role": "light hit, paper and orbit shapes",
+   "length": 0.42,
+   "fade": 0.14,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/104",
+      "pitch": 2,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/207",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.3,
+      "fade": 0.12
+     },
+     {
+      "take": "tr_paper_snap/114",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -26,
+      "from": 0.68,
+      "to": 1.05,
+      "hp": 1500,
+      "fade": 0.2,
+      "at": 0.015
+     },
+     {
+      "noise": [
+       0.012,
+       3000,
+       14000
+      ],
+      "gain": -18
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/103",
+      "pitch": 2,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.3,
+      "fade": 0.12
+     },
+     {
+      "take": "tr_paper_snap/112",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/311",
+      "gain": -26,
+      "from": 0.7,
+      "to": 1.05,
+      "hp": 1500,
+      "fade": 0.2,
+      "at": 0.015
+     },
+     {
+      "noise": [
+       0.012,
+       3000,
+       14000
+      ],
+      "gain": -18
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/102",
+      "pitch": 2,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/208",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.3,
+      "fade": 0.12
+     },
+     {
+      "take": "tr_paper_snap/113",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/312",
+      "gain": -26,
+      "from": 0.72,
+      "to": 1.05,
+      "hp": 1500,
+      "fade": 0.2,
+      "at": 0.015
+     },
+     {
+      "noise": [
+       0.012,
+       3000,
+       14000
+      ],
+      "gain": -18
+     }
+    ]
+   ],
+   "check": "a punch impact",
+   "not": [
+    "a whoosh",
+    "footsteps",
+    "rustling leaves",
+    "a hi-hat"
+   ]
+  },
+  "hit-cut": {
+   "level": -11.5,
+   "spread": 0.025,
+   "role": "ruler, blade and spear hits",
+   "length": 0.42,
+   "fade": 0.14,
+   "variants": [
+    [
+     {
+      "take": "tr_ruler_crack/122",
+      "pitch": 0,
+      "to": 0.2,
+      "fade": 0.06
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -4,
+      "pitch": 1,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_punch/207",
+      "gain": -6,
+      "lp": 3000,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "noise": [
+       0.01,
+       3000,
+       10000
+      ],
+      "gain": -20
+     }
+    ],
+    [
+     {
+      "take": "tr_ruler_crack/122",
+      "pitch": 1,
+      "to": 0.2,
+      "fade": 0.06
+     },
+     {
+      "take": "tr_punch_snap/103",
+      "gain": -4,
+      "pitch": 1,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_punch/206",
+      "gain": -6,
+      "lp": 3000,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "noise": [
+       0.01,
+       3000,
+       10000
+      ],
+      "gain": -20
+     }
+    ],
+    [
+     {
+      "take": "tr_ruler_crack/122",
+      "pitch": -1,
+      "to": 0.2,
+      "fade": 0.06
+     },
+     {
+      "take": "tr_punch_snap/101",
+      "gain": -4,
+      "pitch": 1,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": -6,
+      "lp": 3000,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "noise": [
+       0.01,
+       3000,
+       10000
+      ],
+      "gain": -20
+     }
+    ]
+   ],
+   "check": "a sharp smack impact",
+   "not": [
+    "a whoosh",
+    "footsteps",
+    "a hi-hat"
+   ]
+  },
+  "hit-medium": {
+   "level": -11,
+   "spread": 0.025,
+   "role": "medium hit, rival jab",
+   "length": 0.55,
+   "fade": 0.2,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/104",
+      "pitch": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/207",
+      "gain": 0,
+      "lp": 4500,
+      "to": 0.4,
+      "fade": 0.15
+     },
+     {
+      "take": "tr_paper_snap/114",
+      "gain": -7,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -21,
+      "from": 0.68,
+      "to": 1.15,
+      "hp": 1200,
+      "fade": 0.25,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.014,
+       2500,
+       12000
+      ],
+      "gain": -16
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/103",
+      "pitch": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/208",
+      "gain": 0,
+      "lp": 4500,
+      "to": 0.4,
+      "fade": 0.15
+     },
+     {
+      "take": "tr_paper_snap/112",
+      "gain": -7,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/311",
+      "gain": -21,
+      "from": 0.7,
+      "to": 1.15,
+      "hp": 1200,
+      "fade": 0.25,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.014,
+       2500,
+       12000
+      ],
+      "gain": -16
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/101",
+      "pitch": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": 0,
+      "lp": 4500,
+      "to": 0.4,
+      "fade": 0.15
+     },
+     {
+      "take": "tr_paper_snap/113",
+      "gain": -7,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/312",
+      "gain": -21,
+      "from": 0.72,
+      "to": 1.15,
+      "hp": 1200,
+      "fade": 0.25,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.014,
+       2500,
+       12000
+      ],
+      "gain": -16
+     }
+    ]
+   ],
+   "check": "a punch impact",
+   "not": [
+    "a whoosh",
+    "footsteps",
+    "rustling leaves",
+    "a hi-hat"
+   ]
+  },
+  "hit-heavy": {
+   "level": -10,
+   "spread": 0.02,
+   "role": "heavy, launcher and knockdown hits; finishers +2 dB",
+   "length": 0.9,
+   "fade": 0.4,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -2,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_heavy/216",
+      "to": 1.0,
+      "decay": 0.35,
+      "fade": 0.3
+     },
+     {
+      "sub": [
+       78,
+       40,
+       0.35
+      ],
+      "gain": -8
+     },
+     {
+      "take": "tr_paper_snap/114",
+      "gain": -10,
+      "hp": 2000,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_gold_shine/303",
+      "gain": -20,
+      "from": 0.42,
+      "to": 1.1,
+      "hp": 4000,
+      "fade": 0.4,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.016,
+       2500,
+       12000
+      ],
+      "gain": -14
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/103",
+      "gain": -2,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_heavy/214",
+      "to": 1.0,
+      "decay": 0.35,
+      "fade": 0.3
+     },
+     {
+      "sub": [
+       74,
+       38,
+       0.35
+      ],
+      "gain": -8
+     },
+     {
+      "take": "tr_paper_snap/112",
+      "gain": -10,
+      "hp": 2000,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_gold_shine/302",
+      "gain": -20,
+      "from": 0.45,
+      "to": 1.1,
+      "hp": 4000,
+      "fade": 0.4,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.016,
+       2500,
+       12000
+      ],
+      "gain": -14
+     }
+    ]
+   ],
+   "check": "a heavy punch impact",
+   "not": [
+    "a whoosh",
+    "footsteps",
+    "a door knock"
+   ]
+  },
+  "hit-arcane": {
+   "level": -11,
+   "spread": 0.02,
+   "role": "the formula orb (equation shape) lands",
+   "length": 0.8,
+   "fade": 0.35,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/102",
+      "gain": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/206",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.35,
+      "fade": 0.12
+     },
+     {
+      "take": "wh_orb/434",
+      "gain": -6,
+      "from": 0.07,
+      "to": 0.7,
+      "fade": 0.25
+     },
+     {
+      "take": "mg_surge/514",
+      "gain": -9,
+      "from": 0.55,
+      "to": 1.2,
+      "hp": 300,
+      "fade": 0.35
+     },
+     {
+      "take": "tl_gold_shine/302",
+      "gain": -15,
+      "from": 0.42,
+      "to": 1.1,
+      "pitch": -3,
+      "lp": 9000,
+      "fade": 0.4
+     },
+     {
+      "sub": [
+       95,
+       60,
+       0.2
+      ],
+      "gain": -12
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/101",
+      "gain": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.35,
+      "fade": 0.12
+     },
+     {
+      "take": "wh_orb/434",
+      "gain": -6,
+      "from": 0.07,
+      "to": 0.7,
+      "fade": 0.25
+     },
+     {
+      "take": "mg_surge/514",
+      "gain": -9,
+      "from": 0.55,
+      "to": 1.2,
+      "hp": 300,
+      "fade": 0.35
+     },
+     {
+      "take": "tl_gold_shine/301",
+      "gain": -15,
+      "from": 0.42,
+      "to": 1.1,
+      "pitch": -3,
+      "lp": 9000,
+      "fade": 0.4
+     },
+     {
+      "sub": [
+       95,
+       60,
+       0.2
+      ],
+      "gain": -12
+     }
+    ]
+   ],
+   "check": "a magical impact with a sparkle",
+   "not": [
+    "a whoosh",
+    "a hi-hat",
+    "a bell ringing"
+   ]
+  },
+  "ko": {
+   "level": -9.5,
+   "spread": 0,
+   "role": "the defeating hit (not an ultimate)",
+   "length": 2.4,
+   "fade": 1.1,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -2,
+      "pitch": -3,
+      "to": 0.35,
+      "fade": 0.12
+     },
+     {
+      "take": "bd_heavy/215",
+      "gain": -2,
+      "to": 1.4,
+      "decay": 0.6,
+      "fade": 0.4
+     },
+     {
+      "take": "ko_boom/711",
+      "gain": 0,
+      "to": 2.4,
+      "fade": 1.0
+     },
+     {
+      "take": "tr_paper_snap/114",
+      "gain": -10,
+      "hp": 2000,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -14,
+      "from": 0.66,
+      "to": 1.4,
+      "hp": 1000,
+      "fade": 0.4,
+      "at": 0.05
+     },
+     {
+      "take": "tl_gold_shine/303",
+      "gain": -15,
+      "from": 0.42,
+      "to": 1.4,
+      "hp": 4000,
+      "fade": 0.5,
+      "at": 0.03
+     },
+     {
+      "noise": [
+       0.02,
+       2000,
+       12000
+      ],
+      "gain": -12
+     }
+    ]
+   ],
+   "check": "a huge cinematic impact boom",
+   "not": [
+    "thunder",
+    "a door slam",
+    "footsteps"
+   ]
+  },
+  "guard": {
+   "level": -13,
+   "spread": 0.025,
+   "role": "a blocked hit: the book cover takes it",
+   "length": 0.32,
+   "fade": 0.14,
+   "variants": [
+    [
+     {
+      "take": "bd_book_slam/224",
+      "to": 0.2,
+      "fade": 0.08,
+      "lp": 7000
+     },
+     {
+      "take": "gd_block/603",
+      "gain": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "tr_ruler_crack/121",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.12,
+      "fade": 0.05
+     },
+     {
+      "noise": [
+       0.008,
+       2000,
+       9000
+      ],
+      "gain": -18
+     }
+    ],
+    [
+     {
+      "take": "bd_book_slam/225",
+      "to": 0.2,
+      "fade": 0.08,
+      "lp": 7000
+     },
+     {
+      "take": "gd_block/601",
+      "gain": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "tr_ruler_crack/122",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.12,
+      "fade": 0.05
+     },
+     {
+      "noise": [
+       0.008,
+       2000,
+       9000
+      ],
+      "gain": -18
+     }
+    ]
+   ],
+   "check": "a punch blocked by a shield",
+   "not": [
+    "footsteps",
+    "a hi-hat",
+    "a door knock"
+   ]
+  },
+  "guard-perfect": {
+   "level": -11.5,
+   "spread": 0.015,
+   "role": "perfect guard and timed defences: the block rings",
+   "length": 1.0,
+   "fade": 0.5,
+   "variants": [
+    [
+     {
+      "take": "gd_block/603",
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_book_slam/225",
+      "gain": -4,
+      "lp": 6000,
+      "to": 0.18,
+      "fade": 0.06
+     },
+     {
+      "take": "gd_parry/615",
+      "gain": -1,
+      "pitch": -4,
+      "to": 1.4,
+      "decay": 0.5,
+      "fade": 0.4
+     },
+     {
+      "take": "tr_ruler_crack/122",
+      "gain": -8,
+      "to": 0.15,
+      "fade": 0.05
+     }
+    ]
+   ],
+   "check": "a parry clang with a ring",
+   "not": [
+    "a bell ringing",
+    "a phone ringing",
+    "a hi-hat"
+   ]
+  },
+  "guard-break": {
+   "level": -10,
+   "spread": 0,
+   "role": "the rival breaks the guard",
+   "length": 1.0,
+   "fade": 0.45,
+   "variants": [
+    [
+     {
+      "take": "bd_heavy/215",
+      "to": 0.8,
+      "decay": 0.3,
+      "fade": 0.2
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -1,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "gd_shatter/625",
+      "gain": -6,
+      "to": 1.0,
+      "fade": 0.3
+     },
+     {
+      "take": "bd_book_slam/224",
+      "gain": -4,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "tr_ruler_crack/122",
+      "gain": -6,
+      "to": 0.2,
+      "fade": 0.06
+     },
+     {
+      "sub": [
+       70,
+       40,
+       0.3
+      ],
+      "gain": -9
+     }
+    ]
+   ],
+   "check": "a shield shattering under a heavy blow",
+   "not": [
+    "a hi-hat",
+    "coins dropping",
+    "footsteps"
+   ]
+  },
+  "cyclone-slice": {
+   "level": -12,
+   "spread": 0.015,
+   "role": "Loose-Leaf Cyclone beat 1",
+   "length": 0.45,
+   "fade": 0.18,
+   "variants": [
+    [
+     {
+      "take": "mg_paper_slash/531",
+      "to": 0.4,
+      "fade": 0.12
+     },
+     {
+      "take": "tr_paper_snap/112",
+      "gain": -6,
+      "hp": 1000,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "bd_punch/208",
+      "gain": -12,
+      "lp": 3000,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "tl_paper_scatter/311",
+      "gain": -16,
+      "from": 0.7,
+      "to": 1.1,
+      "hp": 1500,
+      "fade": 0.2,
+      "at": 0.02
+     }
+    ]
+   ],
+   "check": "a fast paper slash",
+   "not": [
+    "a hi-hat",
+    "footsteps",
+    "a match being struck"
+   ]
+  },
+  "cyclone-turn": {
+   "level": -11,
+   "spread": 0.015,
+   "role": "Loose-Leaf Cyclone beat 2",
+   "length": 0.6,
+   "fade": 0.22,
+   "variants": [
+    [
+     {
+      "take": "mg_paper_slash/532",
+      "pitch": -1,
+      "to": 0.45,
+      "fade": 0.12
+     },
+     {
+      "take": "tr_punch_snap/102",
+      "gain": -6,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_punch/207",
+      "gain": -9,
+      "lp": 3500,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "tl_paper_scatter/312",
+      "gain": -12,
+      "from": 0.72,
+      "to": 1.2,
+      "hp": 1200,
+      "fade": 0.25,
+      "at": 0.02
+     }
+    ]
+   ],
+   "check": "a slashing hit",
+   "not": [
+    "a hi-hat",
+    "footsteps",
+    "a door knock"
+   ]
+  },
+  "cyclone-slam": {
+   "level": -10,
+   "spread": 0,
+   "role": "Loose-Leaf Cyclone beat 3",
+   "length": 1.0,
+   "fade": 0.45,
+   "variants": [
+    [
+     {
+      "take": "bd_book_slam/224",
+      "to": 0.9,
+      "fade": 0.3
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -3,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "mg_paper_slash/533",
+      "gain": -6,
+      "to": 0.4,
+      "fade": 0.12
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -8,
+      "from": 0.66,
+      "to": 1.4,
+      "hp": 1000,
+      "fade": 0.4,
+      "at": 0.03
+     },
+     {
+      "sub": [
+       70,
+       40,
+       0.3
+      ],
+      "gain": -8
+     }
+    ]
+   ],
+   "check": "a heavy slam impact",
+   "not": [
+    "footsteps",
+    "a whoosh",
+    "a hi-hat"
+   ]
+  },
+  "ult-oblivion": {
+   "level": -9,
+   "spread": 0,
+   "role": "Tome of Oblivion: the cover (0 to 0.125 s, played alone on the impact tick) and the tome's weight on the court (from 8/60 s = 0.1333 s, played from that offset on frame 181)",
+   "length": 3.0,
+   "fade": 1.2,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -3,
+      "pitch": -3,
+      "to": 0.1,
+      "fade": 0.03
+     },
+     {
+      "take": "bd_book_slam/225",
+      "to": 0.11,
+      "fade": 0.03
+     },
+     {
+      "noise": [
+       0.012,
+       2500,
+       12000
+      ],
+      "gain": -14
+     },
+     {
+      "take": "ul_oblivion/802",
+      "at": 0.13333,
+      "from": 0.055,
+      "to": 3.0,
+      "fade": 0.8
+     },
+     {
+      "take": "ko_boom/711",
+      "gain": -5,
+      "at": 0.13333,
+      "to": 2.8,
+      "fade": 1.0
+     },
+     {
+      "sub": [
+       55,
+       30,
+       0.9
+      ],
+      "gain": -7,
+      "at": 0.13333
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -12,
+      "from": 0.66,
+      "to": 1.6,
+      "hp": 1000,
+      "fade": 0.5,
+      "at": 0.19
+     }
+    ]
+   ],
+   "check": "a massive crash impact",
+   "not": [
+    "thunder",
+    "a door slam",
+    "footsteps"
+   ]
+  },
+  "ult-exam": {
+   "level": -9,
+   "spread": 0,
+   "role": "The Final Examination impact: the exam is graded",
+   "length": 2.8,
+   "fade": 1.1,
+   "variants": [
+    [
+     {
+      "take": "tr_ruler_crack/122",
+      "pitch": -5,
+      "to": 0.3,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_book_slam/224",
+      "gain": -2,
+      "to": 0.6,
+      "fade": 0.2
+     },
+     {
+      "take": "ul_exam/816",
+      "gain": -5,
+      "to": 2.8,
+      "decay": 0.9,
+      "fade": 0.8
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -8,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "ko_boom/712",
+      "gain": -10,
+      "to": 2.4,
+      "fade": 1.0
+     },
+     {
+      "take": "tl_paper_scatter/311",
+      "gain": -16,
+      "from": 0.7,
+      "to": 1.6,
+      "hp": 1000,
+      "fade": 0.5,
+      "at": 0.03
+     }
+    ]
+   ],
+   "check": "a gavel bang in a large hall",
+   "not": [
+    "a gunshot",
+    "a door slam",
+    "thunder"
+   ]
+  },
+  "ult-theory": {
+   "level": -9,
+   "spread": 0,
+   "role": "The Theory of Everything impact",
+   "length": 2.9,
+   "fade": 1.1,
+   "variants": [
+    [
+     {
+      "take": "ul_theory/821",
+      "to": 2.9,
+      "fade": 0.8
+     },
+     {
+      "take": "bd_heavy/216",
+      "gain": -6,
+      "to": 1.2,
+      "decay": 0.5,
+      "fade": 0.3
+     },
+     {
+      "take": "tl_gold_shine/303",
+      "gain": -6,
+      "from": 0.4,
+      "to": 1.6,
+      "hp": 3000,
+      "fade": 0.6
+     },
+     {
+      "take": "ko_boom/713",
+      "gain": -8,
+      "to": 2.6,
+      "fade": 1.0
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -6,
+      "to": 0.3,
+      "fade": 0.1
+     }
+    ]
+   ],
+   "check": "a powerful magical explosion",
+   "not": [
+    "thunder",
+    "a gunshot",
+    "a door slam"
+   ]
+  },
+  "swing-light": {
+   "level": -17,
+   "spread": 0.03,
+   "role": "light swing, rival jab; loudest on the contact tick",
+   "length": 0.14,
+   "fade": 0.06,
+   "peak_at": 0.06,
+   "variants": [
+    [
+     {
+      "take": "wh_ruler/403",
+      "to": 0.3,
+      "fade": 0.1
+     }
+    ],
+    [
+     {
+      "take": "wh_ruler/402",
+      "to": 0.3,
+      "fade": 0.1
+     }
+    ],
+    [
+     {
+      "take": "wh_ruler/401",
+      "pitch": 1,
+      "to": 0.3,
+      "fade": 0.1
+     }
+    ]
+   ],
+   "contact": 0.09,
+   "check": "a fast whoosh of a stick swung through the air",
+   "not": [
+    "a punch impact",
+    "a hi-hat",
+    "footsteps"
+   ]
+  },
+  "swing-heavy": {
+   "level": -15,
+   "spread": 0.025,
+   "role": "heavy swing, aimed beats, rival heavy jab; loudest on the contact tick",
+   "length": 0.18,
+   "fade": 0.07,
+   "peak_at": 0.1,
+   "variants": [
+    [
+     {
+      "take": "wh_heavy/415",
+      "pitch": -1,
+      "to": 0.4,
+      "fade": 0.12
+     },
+     {
+      "take": "tl_air_burst/326",
+      "gain": -9,
+      "to": 0.35,
+      "fade": 0.12
+     }
+    ],
+    [
+     {
+      "take": "wh_heavy/414",
+      "pitch": -1,
+      "to": 0.4,
+      "fade": 0.12
+     },
+     {
+      "take": "tl_air_burst/324",
+      "gain": -9,
+      "from": 0.05,
+      "to": 0.35,
+      "fade": 0.12
+     }
+    ]
+   ],
+   "contact": 0.135,
+   "check": "a heavy swoosh through the air",
+   "not": [
+    "a punch impact",
+    "wind",
+    "footsteps"
+   ]
+  },
+  "page-flurry": {
+   "level": -16,
+   "spread": 0.03,
+   "role": "pages thrown or swept; also the substitution decoy",
+   "length": 0.55,
+   "fade": 0.25,
+   "peak_at": 0.08,
+   "variants": [
+    [
+     {
+      "take": "wh_pages/427",
+      "pitch": -3,
+      "to": 0.5,
+      "fade": 0.15
+     },
+     {
+      "take": "mg_cyclone/526",
+      "gain": -4,
+      "from": 0.55,
+      "to": 1.0,
+      "fade": 0.2,
+      "at": 0.03
+     },
+     {
+      "take": "tl_air_burst/325",
+      "gain": -8,
+      "to": 0.35,
+      "fade": 0.12
+     }
+    ],
+    [
+     {
+      "take": "wh_pages/426",
+      "pitch": -3,
+      "to": 0.5,
+      "fade": 0.15
+     },
+     {
+      "take": "mg_cyclone/526",
+      "gain": -4,
+      "from": 0.85,
+      "to": 1.3,
+      "fade": 0.2,
+      "at": 0.03
+     },
+     {
+      "take": "tl_air_burst/326",
+      "gain": -8,
+      "to": 0.35,
+      "fade": 0.12
+     }
+    ]
+   ],
+   "contact": 0.11,
+   "check": "paper sheets flying through the air",
+   "not": [
+    "footsteps",
+    "rain",
+    "a hi-hat"
+   ]
+  },
+  "orb-cast": {
+   "level": -15,
+   "spread": 0.02,
+   "role": "the formula orb forms and flies (onset four frames before contact)",
+   "length": 0.7,
+   "fade": 0.3,
+   "variants": [
+    [
+     {
+      "take": "wh_orb/434",
+      "to": 0.75,
+      "fade": 0.25
+     },
+     {
+      "take": "mg_surge/516",
+      "gain": -5,
+      "from": 0.2,
+      "to": 0.9,
+      "fade": 0.3
+     }
+    ]
+   ],
+   "check": "a magic spell being cast",
+   "not": [
+    "a punch impact",
+    "a hi-hat",
+    "an engine"
+   ]
+  },
+  "ult-swell": {
+   "level": -14,
+   "spread": 0,
+   "role": "The Final Examination and Theory of Everything: the swell cut off on the impact frame",
+   "length": 0.92,
+   "fade": 0.03,
+   "peak_at": 0.88,
+   "variants": [
+    [
+     {
+      "take": "wh_swell/444",
+      "to": 0.95,
+      "fade": 0.04
+     }
+    ]
+   ],
+   "contact": 0.9,
+   "check": "a rising whoosh building up",
+   "not": [
+    "a car passing",
+    "wind",
+    "an engine"
+   ]
+  },
+  "tome-fall": {
+   "level": -13,
+   "spread": 0,
+   "role": "the giant tome falls, crests on its impact frame, and its rumble carries the cover through the 16-tick hit stop until the floor lands",
+   "length": 1.0,
+   "fade": 0.25,
+   "peak_at": 0.5,
+   "variants": [
+    [
+     {
+      "take": "wh_fall/452",
+      "to": 0.75,
+      "fade": 0.2
+     },
+     {
+      "take": "ko_boom/713",
+      "gain": -7,
+      "at": 0.53,
+      "to": 0.9,
+      "fade": 0.35
+     },
+     {
+      "take": "ul_oblivion/801",
+      "gain": -16,
+      "at": 0.53,
+      "from": 0.3,
+      "to": 1.0,
+      "lp": 2500,
+      "fade": 0.3
+     }
+    ]
+   ],
+   "contact": 0.53,
+   "check": "a huge object falling fast through the air",
+   "not": [
+    "wind",
+    "a car passing",
+    "an airplane flying over"
+   ]
+  },
+  "book-open": {
+   "level": -15,
+   "spread": 0,
+   "role": "an ultimate's capture lands: the hovering book opens",
+   "length": 1.0,
+   "fade": 0.4,
+   "variants": [
+    [
+     {
+      "take": "tl_paper_scatter/312",
+      "from": 0.25,
+      "to": 1.1,
+      "fade": 0.3
+     },
+     {
+      "take": "mg_book_open/501",
+      "gain": -6,
+      "lp": 6000,
+      "from": 0.15,
+      "to": 0.9,
+      "fade": 0.3
+     },
+     {
+      "take": "tl_gold_shine/301",
+      "gain": -10,
+      "to": 1.0,
+      "hp": 3000,
+      "fade": 0.4
+     }
+    ]
+   ],
+   "check": "a book opening with pages flipping",
+   "not": [
+    "a camera shutter",
+    "footsteps",
+    "shuffling cards"
+   ]
+  },
+  "arcane-surge": {
+   "level": -13,
+   "spread": 0,
+   "role": "activations and the rival's awakening, loudest on the release",
+   "length": 1.2,
+   "fade": 0.6,
+   "peak_at": 0.45,
+   "variants": [
+    [
+     {
+      "take": "mg_surge/516",
+      "to": 1.8,
+      "fade": 0.6
+     }
+    ]
+   ],
+   "contact": 0.45,
+   "check": "a magical power-up sound",
+   "not": [
+    "an engine",
+    "a car passing",
+    "a siren"
+   ]
+  },
+  "cyclone-rise": {
+   "level": -17,
+   "spread": 0,
+   "role": "the paper whirlwind builds into the cyclone's first slice",
+   "length": 0.8,
+   "fade": 0.4,
+   "peak_at": 0.33,
+   "variants": [
+    [
+     {
+      "take": "mg_cyclone/526",
+      "from": 0.25,
+      "to": 1.3,
+      "fade": 0.4
+     }
+    ]
+   ],
+   "contact": 0.36,
+   "check": "a whirlwind of fluttering paper",
+   "not": [
+    "a helicopter",
+    "rain",
+    "applause"
+   ]
+  },
+  "body-fall": {
+   "level": -13,
+   "spread": 0.025,
+   "role": "knockdown: the body reaches the mat",
+   "length": 0.6,
+   "fade": 0.25,
+   "variants": [
+    [
+     {
+      "take": "bf_fall/708",
+      "lp": 3000,
+      "to": 0.7,
+      "fade": 0.2
+     },
+     {
+      "take": "bd_punch/206",
+      "gain": -6,
+      "lp": 2500,
+      "at": 0.05,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_heavy/216",
+      "gain": -10,
+      "lp": 400,
+      "at": 0.04,
+      "to": 0.5,
+      "decay": 0.2,
+      "fade": 0.15
+     },
+     {
+      "sub": [
+       62,
+       40,
+       0.18
+      ],
+      "gain": -10,
+      "at": 0.04
+     }
+    ],
+    [
+     {
+      "take": "bf_fall/705",
+      "lp": 3000,
+      "to": 0.7,
+      "fade": 0.2
+     },
+     {
+      "take": "bd_punch/208",
+      "gain": -6,
+      "lp": 2500,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_heavy/214",
+      "gain": -10,
+      "lp": 400,
+      "to": 0.5,
+      "decay": 0.2,
+      "fade": 0.15
+     },
+     {
+      "sub": [
+       62,
+       40,
+       0.18
+      ],
+      "gain": -10
+     }
+    ]
+   ],
+   "check": "a body falling to the floor",
+   "not": [
+    "footsteps",
+    "a box dropped",
+    "a door knock"
+   ]
+  }
+ }
+}

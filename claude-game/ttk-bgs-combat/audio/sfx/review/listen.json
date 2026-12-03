@@ -1,0 +1,88 @@
+{
+ "reel": {
+  "describe": {
+   "summary": "60.36 s long recording, loudness range 6 LU. Sounds most like: digging in soil (z +2.6), a basketball bouncing (z +2.6), a stick swung fast through the air (z +2.5) [plausible reading]. Other readings: a knife chopping on a board (foley, z +2.0). AudioSet: Whoosh, swoosh, swish 0.33, Silence 0.32, Music 0.32. peak -10.0 dBFS, -33.2 LUFS, brightness 3.4 kHz, bandwidth 20.5 kHz, mono. Windows that read differently: 0:00.00-0:10.00 footsteps on gravel (z +3.0; AudioSet Knock 0.17); 0:10.00-0:20.00 a kick drum (z +2.2; AudioSet Sound effect 0.08); 0:35.00-0:45.00 a stick swung fast through the air (z +4.3; AudioSet Silence 0.32).",
+   "audioset": [
+    "Whoosh, swoosh, swish 0.33",
+    "Silence 0.32",
+    "Music 0.32",
+    "Knock 0.17",
+    "Sound effect 0.11"
+   ]
+  },
+  "measure": {
+   "duration": 60.36,
+   "peak_dbfs": -10.0,
+   "true_peak_dbtp": -10.0,
+   "rms_dbfs": -38.3,
+   "lufs": -33.2,
+   "short_term_max_lufs": -33.6,
+   "lra_lu": 6.0,
+   "clipped_samples": 0,
+   "dc": -1e-05,
+   "noise_floor_dbfs": -200.0,
+   "dynamic_range_db": 179.8,
+   "digital_silence_frac": 0.5511,
+   "side_to_mid_db": null,
+   "correlation": 1.0,
+   "attack_at": 0.529,
+   "peak_at": 11.016,
+   "attack_ms": 6.0,
+   "decay_ms": 302.0,
+   "centroid_hz": 735,
+   "rolloff95_hz": 4567,
+   "bandwidth_hz": 20480,
+   "flatness": 0.0162,
+   "brightness_hz": 3414,
+   "tonal_peak_ratio_db": 38.8,
+   "harmonic_ratio": 0.129,
+   "onset_count": 57,
+   "onsets_per_s": 0.94
+  },
+  "sheet": "reel-sheet.png",
+  "sheet_summary": "Wrote /home/user/cines-engine/claude-game/ttk-bgs-combat/audio/sfx/review/reel-sheet.png (2000x1145): 0:00.00-1:00.36, 0 frames, 15 of 20 tagged events labelled, 133 event ticks, 0 cut lines. Open it with an image viewer / Read tool."
+ },
+ "exchange": {
+  "describe": {
+   "summary": "12.73 s busy, 3.5 onsets/s (attack 73 ms, decays in 1179 ms). Sounds most like: digging in soil (z +3.4), a small animal running through grass (z +2.5), walking through dry leaves (z +2.4) [clear reading]. Other readings: footsteps on wood (foley, z +2.3), a stick swung fast through the air (transitions, z +2.2). AudioSet: Speech 0.68, Thunk 0.11, Sigh 0.06. peak -7.1 dBFS, -24.7 LUFS, brightness 2.6 kHz, bandwidth 20.5 kHz, digital silence between sounds, mono.",
+   "audioset": [
+    "Speech 0.68",
+    "Thunk 0.11",
+    "Sigh 0.06",
+    "Whack, thwack 0.06",
+    "Inside, large room or hall 0.05"
+   ]
+  },
+  "measure": {
+   "duration": 12.728,
+   "peak_dbfs": -7.1,
+   "true_peak_dbtp": -7.0,
+   "rms_dbfs": -29.3,
+   "lufs": -24.7,
+   "short_term_max_lufs": -23.5,
+   "lra_lu": 9.2,
+   "clipped_samples": 0,
+   "dc": -1e-05,
+   "noise_floor_dbfs": -200.0,
+   "dynamic_range_db": 184.6,
+   "digital_silence_frac": 0.2118,
+   "side_to_mid_db": null,
+   "correlation": 1.0,
+   "attack_at": 0.42,
+   "peak_at": 10.338,
+   "attack_ms": 73.0,
+   "decay_ms": 1179.0,
+   "centroid_hz": 523,
+   "rolloff95_hz": 2206,
+   "bandwidth_hz": 20480,
+   "flatness": 0.0043,
+   "brightness_hz": 2606,
+   "tonal_peak_ratio_db": 45.5,
+   "harmonic_ratio": 0.308,
+   "onset_count": 44,
+   "onsets_per_s": 3.46
+  },
+  "sheet": "exchange-sheet.png",
+  "sheet_summary": "Wrote /home/user/cines-engine/claude-game/ttk-bgs-combat/audio/sfx/review/exchange-sheet.png (2000x1145): 0:00.00-0:12.73, 0 frames, 14 of 20 tagged events labelled, 64 event ticks, 0 cut lines. Open it with an image viewer / Read tool."
+ }
+}
