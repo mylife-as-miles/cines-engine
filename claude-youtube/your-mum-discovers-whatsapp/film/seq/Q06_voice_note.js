@@ -29,6 +29,7 @@
   FILM.seq({
     id: 'Q06', title: 'Message four: the voice note', chapter: 'Message four: the voice note', from: T.okay,
     sound(S) {
+      S.bed('music_comedy_b', T.okay, T.next, { mood: 'the second comedy bed; a mock-epic boss sting, then back to bouncy' }); S.duck(T.then, T.then2, -8);
       S.cue('cushion_creak', T.okay + 0.2, { x: 840 }); S.cue('boss_slam', T.final, { x: 960 }); S.cue('boss_rumble', T.boss + 0.2, { x: 960 }); S.cue('boss_sting', T.coming, { x: 960 });
       S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.nine, { x: 1400 });
       S.cue('mic_bump', T.hello - 0.1, { x: 960 }); S.cue('mic_bump', T.hello2 - 0.1, { x: 960 }); S.cue('progress_tick', T.forty, { x: 960 });

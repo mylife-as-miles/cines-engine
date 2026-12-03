@@ -16,7 +16,7 @@
   FILM.seq({
     id: 'Q01', title: 'Mum discovers the app', chapter: 'Mum discovers the app', from: 0,
     sound(S) {
-      S.bed('music', 0, T.next, { mood: 'warm, playful comedy bed: plucky strings, light shaker, a little marimba' });
+      S.bed('music_comedy_a', 0, T.next, { mood: 'warm, playful comedy bed: plucky strings, light shaker, a little marimba' });
       S.cue('app_welcome', T.discovered + 0.25, { x: 1500 });
       S.cue('buzz', T.phone + 0.1, { x: 1180 }); S.cue('phone_hop', T.never, { x: 1180 }); S.cue('phone_hop', T.same, { x: 1180 }); S.cue('notif_flood', T.same + 0.2, { x: 1180 });
       S.cue('sofa_flop', T.stay + 0.3, { x: 840 });

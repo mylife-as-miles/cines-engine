@@ -16,11 +16,11 @@
   };
   // Mum in her kitchen at the left, a flip bubble at the right: a (her message) turns into b (what it means) at tf
   function flipShot(c, o) {
-    const t = c.t, cam = { x: o.camX || 1180, y: 470, zoom: o.zoom || 1.32 }; c.camera(cam); MUM.kitchen(c, { night: o.night || 0 });
-    const m = MUM.fig(c, 'mum', Object.assign({ x: 760, y: 985, s: 1, face: 1, pose: 'stand', expr: t > o.tf ? 'sweet' : 'happy', turn: 0.3, look: [0.7, -0.1] }, o.fig || {}));
+    const t = c.t, L = o.side === -1, cam = { x: o.camX || (L ? 760 : 1180), y: 470, zoom: o.zoom || 1.32 }; c.camera(cam); MUM.kitchen(c, { night: o.night || 0 });
+    const m = MUM.fig(c, 'mum', Object.assign({ x: L ? 1170 : 760, y: 985, s: 1, face: L ? -1 : 1, pose: 'stand', expr: t > o.tf ? 'sweet' : 'happy', turn: 0.3, look: [0.7, -0.1] }, o.fig || {}));
     MUM.kitchenFront(c, { night: o.night || 0 }); c.reset();
     const sp = p => [(p[0] - cam.x) * cam.zoom + 960, (p[1] - cam.y) * cam.zoom + 540]; const mouth = m.A ? sp(m.A.mouth) : [500, 400];
-    const bx = 1330, by = 400, st = FILM.pop(t, c.shot.at + 0.15, 0.36);
+    const bx = L ? 590 : 1330, by = 400, st = FILM.pop(t, c.shot.at + 0.15, 0.36);
     GFX.at(c.g, bx, by, { s: st.s, a: st.a, on: st.on }, g => GFX.flipBubble(g, 0, 0, 900, 400, o.a, o.b, seg(t, o.tf, o.tf + 0.3), { size: o.size || 64, tailTo: [mouth[0] - bx, mouth[1] - by], fromFill: '#FFFFFF', toFill: '#FFE3E8', hearts: true }));
   }
 
@@ -44,11 +44,11 @@
       { at: T.rose, name: 'flip: "Good morning! Have a blessed day" means "I thought of you this morning"', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04 },
         draw(c) { flipShot(c, { a: 'Good morning! Have a blessed day', b: 'I thought of you this morning.', tf: T.means1, fig: { hold: 'phone_far' } }); } },
       { at: T.lemon, name: 'flip: "Warm lemon water cures everything" means "Please stay alive"', in: 'cut', push: { from: 1.0, to: 1.04 },
-        draw(c) { flipShot(c, { a: 'Warm lemon water cures EVERYTHING', b: 'Please stay alive.', tf: T.means2, camX: 1140, zoom: 1.45, size: 70, fig: { hold: 'lemon_water' } }); } },
+        draw(c) { flipShot(c, { a: 'Warm lemon water cures EVERYTHING', b: 'Please stay alive.', tf: T.means2, side: -1, zoom: 1.45, size: 70, fig: { hold: 'lemon_water' } }); } },
       { at: T.callMe, name: 'flip: "Call me" means "I miss you and I don\'t know how to say it"', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) { flipShot(c, { a: 'Call me', b: "I miss you and I don't know how to say it.", tf: T.means3, camX: 1200, zoom: 1.28, size: 72, fig: { hold: 'phone_ear', turn: 0.4 } }); } },
       { at: T.nine, name: 'flip: the nine-minute voice note means "I wanted you to hear my voice. I couldn\'t wait for the weekend."', in: 'cut', push: { from: 1.0, to: 1.05 },
-        draw(c) { flipShot(c, { a: 'Voice note  9:00', b: "I wanted you to hear my voice. I couldn't wait for the weekend.", tf: T.means4, camX: 1160, zoom: 1.38, size: 60, fig: { hold: 'phone_sandwich' } }); } },
+        draw(c) { flipShot(c, { a: 'Voice note  9:00', b: "I wanted you to hear my voice. I couldn't wait for the weekend.", tf: T.means4, side: -1, zoom: 1.38, size: 60, fig: { hold: 'phone_sandwich' } }); } },
       { at: T.she, name: '"She is learning a whole new world": Mum at her kitchen table at night, glasses on, practising with one finger, her notebook beside her', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 450 },
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: 540, zoom: 1.55 }); const KO = { night: 1, table: true, lamp: { x: 960, y: 520 } }; const r = MUM.kitchen(c, KO); const tb = r.anchors.table, seat = r.anchors.tableSeat;

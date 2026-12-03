@@ -25,6 +25,7 @@
   FILM.seq({
     id: 'Q04', title: 'Message three: call me', chapter: 'Message three: call me', from: T.msg,
     sound(S) {
+      S.bed('music_comedy_a', T.msg, T.next, { mood: 'the comedy bed with tension: a ticking pulse under the panic; stop-down on "have you eaten"' }); S.duck(T.have - 0.1, T.emergency + 0.6, -10);
       S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('alarm', T.msg + 0.3, { x: 600 }); S.cue('msg_in', T.dangerous, { x: 1400 });
       S.cue('msg_in', T.two, { x: 760 }); S.cue('strike', T.q + 0.3, { x: 1450 }); S.cue('strike', T.reason + 0.3, { x: 1450 }); S.cue('strike', T.hi + 0.25, { x: 1450 }); S.cue('thump', T.just + 0.3, { x: 760 });
       S.cue('thinking_whirr', T.brain, { x: 560 }); ['sick', 'house', 'forget', 'tell'].forEach((k, i) => S.cue('thought_pop', T[k], { x: [1150, 1600, 1150, 1600][i] }));

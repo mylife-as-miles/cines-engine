@@ -14,7 +14,7 @@
   FILM.seq({
     id: 'Q05', title: 'A quick pause', chapter: 'A quick pause', from: T.quick,
     sound(S) {
-      S.duck(T.quick, T.ifYour, -8); S.cue('freeze_frame', T.quick, { x: 960 }); S.cue('pause_click', T.quick + 0.15, { x: 960 });
+      S.bed('music_comedy_b', T.quick, T.next, { mood: 'the bed paused on the freeze, back in on "subscribe"' }); S.duck(T.quick, T.ifYour, -8); S.cue('freeze_frame', T.quick, { x: 960 }); S.cue('pause_click', T.quick + 0.15, { x: 960 });
       S.cue('sparkle', T.glitter, { x: 600 }); S.cue('sticker_pop', T.subscribe - 0.6, { x: 1350 }); S.cue('button_press', T.subscribe + 0.1, { x: 1350 }); S.cue('ding', T.subscribe + 0.2, { x: 1350 });
       S.cue('whoosh', T.forward, { x: 700 }); S.cue('notify', T.her, { x: 1300 });
       S.cue('wink_ting', T.luck, { x: 900 });

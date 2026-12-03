@@ -315,6 +315,7 @@
     c.reset(); return r;
   };
   // this video's phone options mapped onto the kit's ("Chat": kind 'forward', react, status, name, dur, t for deleting)
+  const kitStar = () => /m\.star/.test(String(SK('phoneScreen'))) || !!(global.SETS && global.SETS.mumPic);
   const fmtS = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
   function kitPhoneOpts(mode, o) {
     const k = Object.assign({}, o); if (o.sub != null && k.status == null) k.status = o.sub;
@@ -322,7 +323,7 @@
     if (o.avatar === 'son') k.who = ART.resolve('you') || 'hero'; else if (o.avatar === 'unknown') k.avatarColor = '#B3BDCB'; else if (o.avatar === 'mum' || (!o.avatar && (o.contact || 'Mum') === 'Mum')) k.who = 'mum';
     let msgs = (o.messages || []).slice(); const star = [];
     if (o.scrollN) msgs = msgs.slice(0, Math.max(1, msgs.length - Math.floor(o.scrollN)));
-    k.messages = msgs.map((m, i) => { const r = Object.assign({}, m); if (m.forwarded) { r.kind = 'forward'; } if (m.heart != null) { r.react = m.heart > 0; r.reactK = m.heart; } if (m.lit != null) r.progress = m.lit; if (m.star) star.push([i, m.star]); if (m.who === 'mum') r.who = 'Mum'; return r; });
+    k.messages = msgs.map((m, i) => { const r = Object.assign({}, m); if (m.forwarded) { r.kind = 'forward'; if (r.aspect == null) r.aspect = 0.46; } if (m.heart != null) { r.react = m.heart > 0 ? 'heart' : null; r.reactK = m.heart; } if (m.lit != null) r.progress = m.lit; if (m.star && !kitStar()) star.push([i, m.star]); if (m.who === 'mum') r.who = 'Mum'; return r; });
     if (o.typing && mode === 'thread') k.typing = true;
     if (mode === 'voiceNote' && o.durS != null) { k.dur = fmtS(o.durS); }
     if (mode === 'deleting') { k.t = clamp(o.del || 0, 0, 1) + (o.sent ? clamp(o.sentK == null ? 1 : o.sentK, 0, 1) : 0); k.then = o.sent || 'OK'; delete k.time; }

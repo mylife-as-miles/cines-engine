@@ -25,7 +25,8 @@
   FILM.seq({
     id: 'Q03', title: 'Message two: the forward', chapter: 'Message two: the forward', from: T.msg,
     sound(S) {
-      S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.forwarded, { x: 1400 });
+      S.bed('music_comedy_b', T.msg, T.next, { mood: 'the second comedy bed: bouncy bass, light percussion' });
+      S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.forwarded, { x: 1400 }); S.cue('card_whoosh', T.drinking, { x: 960 });
       S.cue('angelic_chord', T.cures, { x: 960 }); S.cue('sparkle', T.everything, { x: 960 }); S.cue('hearts_float', T.share, { x: 960 });
       S.cue('blink_beat', T.ev2End, { x: 960 }); S.cue('nod', T.ev3 + 0.1, { x: 800 });
       S.cue('card_land', T.last, { x: 560 }); S.cue('thunder_small', T.destroys, { x: 560 }); S.cue('card_land', T.thisWeek, { x: 1360 }); S.cue('strike', T.cures2, { x: 560 });

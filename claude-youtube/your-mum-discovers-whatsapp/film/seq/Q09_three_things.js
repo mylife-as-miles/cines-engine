@@ -34,12 +34,13 @@
     },
     shots: [
       { at: T.so, name: 'three step cards over the softened living room', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
-        draw(c) { const t = c.t; MUM.softLiving(c, 'morning', 0.4, 12); [['SEND A HEART', 'heart'], ['CALL FIRST', 'speech'], ['ONE VOICE NOTE', 'speech']].forEach(([title, icon], i) => MUM.card(c, 'stepCard', { x: 520 + i * 440, y: 560, scale: 0.5, n: i + 1, title, icon, rot: (i - 1) * 0.04, k: seg(t, T.threeSmall + i * 0.28, T.threeSmall + i * 0.28 + 0.45), time: t })); } },
+        draw(c) { const t = c.t; MUM.softLiving(c, 'morning', 0.4, 12); [['SEND A HEART', 'heart'], ['CALL FIRST', 'phone'], ['ONE VOICE NOTE', 'mic']].forEach(([title, icon], i) => MUM.card(c, 'stepCard', { x: 520 + i * 440, y: 560, scale: 0.5, n: i + 1, title, icon, rot: (i - 1) * 0.04, k: seg(t, T.threeSmall + i * 0.28, T.threeSmall + i * 0.28 + 0.45), time: t })); } },
       { at: T.one, name: 'ONE: your finger taps a heart onto the rose', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.03 },
         draw(c) {
           const t = c.t; YC.ground(c, 'cream'); const hk = seg(t, T.heart, T.heart + 0.35);
-          MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:02', t, messages: [{ who: 'mum', img: 'rose', text: 'Good morning!', heart: hk }] });
-          const press = seg(t, T.heart - 0.1, T.heart) * (1 - seg(t, T.heart + 0.1, T.heart + 0.3)); MUM.finger(c.g, 1150, 760, seg(t, T.just - 0.2, T.heart - 0.15) * (1 - seg(t, T.takes - 0.3, T.takes)), press, 0.9); badge(c, 1, T.one);
+          const r = MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:02', t, messages: [{ who: 'mum', img: 'rose', text: 'Good morning!', heart: hk }] });
+          const b = r && r.bubbles && r.bubbles[0], tx = b ? b.x + b.w - 70 : 1150, ty = b ? b.y + b.h - 30 : 760;
+          const press = seg(t, T.heart - 0.1, T.heart) * (1 - seg(t, T.heart + 0.1, T.heart + 0.3)); MUM.finger(c.g, tx + 40, ty + 60, seg(t, T.just - 0.2, T.heart - 0.15) * (1 - seg(t, T.takes - 0.3, T.takes)), press, 0.9); badge(c, 1, T.one);
         } },
       { at: T.takes, name: '"she will tell the whole family": Mum shows her phone proudly to Dad, Sis, Aunt and Cousin round her kitchen island', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 960, y: 420 },
         draw(c) {

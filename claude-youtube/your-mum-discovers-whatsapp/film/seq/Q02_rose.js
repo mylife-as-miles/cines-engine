@@ -32,6 +32,7 @@
   FILM.seq({
     id: 'Q02', title: 'Message one: the rose', chapter: 'Message one: the rose', from: T.msg,
     sound(S) {
+      S.bed('music_comedy_a', T.msg, T.next, { mood: 'the comedy bed, lighter for dawn; a sparkle on the rose' }); S.duck(T.six, T.picture, -6);
       S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.msg + 0.9, { x: 1400 });
       S.bed('dawn_birds', T.six, T.picture, { level: -26 }); S.cue('clock_tick', T.six, { x: 1260 });
       S.cue('buzz', T.buzzes, { x: 300 }); S.cue('groan', T.buzzes + 0.5, { x: 620 });

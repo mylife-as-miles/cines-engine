@@ -283,9 +283,11 @@ def main():
         sf.write(os.path.join(OUT, name + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
         plan[name] = {'source': src, 'licence': lic, 'how': how, 'dur_s': round(len(x) / SR, 3)}
 
-    if '--new' in sys.argv or '--told' in sys.argv:   # only one video's new effects, merged into the existing plan
+    if '--new' in sys.argv or '--told' in sys.argv or '--mum' in sys.argv:   # only one video's new effects, merged into the existing plan
         pj = os.path.join(OUT, 'plan.json'); plan.update(json.load(open(pj)) if os.path.exists(pj) else {})
-        (told if '--told' in sys.argv else youve_changed)(W)
+        only = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
+        if '--mum' in sys.argv: mum(W if not only else (lambda name, *a, **k: W(name, *a, **k) if name in only else None))
+        else: (told if '--told' in sys.argv else youve_changed)(W)
         json.dump(plan, open(pj, 'w'), indent=1)
         print('wrote', len(plan), 'entries in plan.json'); return
 

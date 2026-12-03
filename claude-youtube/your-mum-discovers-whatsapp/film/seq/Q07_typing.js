@@ -19,6 +19,7 @@
   FILM.seq({
     id: 'Q07', title: 'Message five: typing', chapter: 'Message five: typing', from: T.msg,
     sound(S) {
+      S.bed('music_comedy_a', T.msg, T.next, { mood: 'the comedy bed thinned to suspense while she types; it drops out on "Okay"' });
       S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('typing_blip', T.typing, { x: 1400 });
       S.bed('clock_tick_loop', T.four, T.wait + 0.3, { level: -22 }); S.cue('timer_ding', T.wait + 0.2, { x: 1400 });
       S.cue('cushion_creak', T.sit + 0.1, { x: 840 }); S.cue('suspense_riser', T.whatever, { x: 960 });
