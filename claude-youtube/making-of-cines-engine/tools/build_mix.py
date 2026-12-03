@@ -233,7 +233,7 @@ class Path:
         for k, (t0, a, b) in enumerate(self.runs):
             t1 = t0 + (b - a)
             if t1 <= tau0 or t0 >= tau1: continue
-            jin = t0 > tau0 + 1e-6                                  # this run starts inside the render: it crosses in
+            jin = k > 0 and t0 > tau0 + 1e-6                        # this run starts inside the render: it crosses in
             jout = k + 1 < len(self.runs) and t1 < tau1 - 1e-6      # the next run crosses in at its end
             if jin: s_take = a - (xf + pre) / SR; o0 = int(round((t0 - tau0) * SR)) - xf - pre
             else: s_take = a + (tau0 - t0); o0 = 0
@@ -443,7 +443,7 @@ def main():
         u = float(sp.get('under_db', e.get('under_voice_db', MX['music_under_voice_db'])))
         under[int(a * RATE):int(b * RATE) + 1] = u
         sp['tau0'] = tau0
-        splices = [round(a + (t0r - tau0), 3) for t0r, _, _ in P.runs if tau0 < t0r < tau0 + n / SR]
+        splices = [round(a + (t0r - tau0), 3) for t0r, _, _ in P.runs if t0r > 0 and tau0 < t0r < tau0 + n / SR]
         placed.append({'bed': bed, 'take': e['take'], 'seg': sp['idx'], 't0': round(sp['t0'], 2), 't1': round(sp['t1'], 2), 'a': round(a, 2), 'b': round(b, 2),
                        'fi': sp['fi'], 'fo': sp['fo'], 'how': how, 'path_s': [round(tau0, 2), round(tau0 + n / SR, 2)],
                        'take_s_at_turn': (lambda q: None if q is None else round(q, 2))(P.take_of_tau(tau0 + lead)), 'under_db': u,
