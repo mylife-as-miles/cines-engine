@@ -75,7 +75,64 @@
                van {speed, time, door, content, facing, text ('EXPRESS')} -> door {x, y, s}. scooter {speed, time, box, content, facing} ->
                rack, seat. warningSign {label, time}. nameSign {text (blank by default), tumbleweed 0..1, groundY, time}.
      stepCard (reused) takes o.icon 'news' | 'moon' | 'scales' as well. calendar and commentJar are reused as they are.
-   Test pages: src/SETS_told_<group>.html (mirror, church, street, shop, map, bedroom, cards?p=1..13) -> frames/SET_told_*.png. */
+   Test pages: src/SETS_told_<group>.html (mirror, church, street, shop, map, bedroom, cards?p=1..13) -> frames/SET_told_*.png.
+
+   YOUR MUM DISCOVERS WHATSAPP additions (all backward compatible: every older set, screen and card draws pixel-identically; the new parts
+   only switch on with a new option or option value). Details sit by each piece, in the section at the end of this file.
+   Sets:
+     mumKitchen  (Seven Days) new options, any of which takes the new path: o.stove (a cooker under a lidded stockpot; the mug goes; o.steam
+               0..1 rising from the pot with o.t), o.door / o.doorOpen 0..1 (a doorway between the counter and the fridge, the hall beyond;
+               the leaf swings away live, > 1 overshoots for a bang; the right wall cupboard goes and the fruit bowl moves left), o.table (a
+               table under a long checked cloth in front, a chair behind; mumKitchenFront draws the table over whoever sits or stands behind
+               it), o.tod 'morning' | 'evening' | 'night' (night: a night window, a blue grade, a lit pendant lamp hung high, tint for
+               figures), o.whistle 0..1 (the kettle drawn live: it rattles, a steam jet and whistle lines from the spout; best by day).
+               Anchors add kettle (its base) and kettleSpout always; stove {facing -1: Mum stands right of the pot} and pot (the lid's top)
+               with o.stove; door {clip} and doorPeek {facing -1} with a door, plus S.clipDoor(g): draw Dad inside it (he stands in the hall,
+               leaning in from the latch side); table, tableL, tableR (props on the cloth), tableSeat (seatAt for pose 'sit', view 'front')
+               and tableFront with o.table. mumKitchenFront on the new path draws the table (o.table) and the island only when o.island.
+     bedroom   o.tod 'dawn' (new): a peach and lavender window, a soft pink light; the clock defaults to 6:00; tint '#D6C0CA'.
+     living    o.tod 'night' (new): blue walls, the floor lamp on, stars and a moon in the window (also usable in o.todTo).
+     sky()     kind 'dawn' (used by both).
+   Phone screens: "Chat", the series' own app (cream bubbles from them, soft blue from you, a soft blue accent, two read dots: grey, blue
+     when o.read; never a real app's name, mark, green or ticks). SETS.phoneScreen modes, all with o.time (status-bar clock), o.banner, o.buzz,
+     o.scale/x/y/rot/bg as before; they return {screen, bubbles: [{x, y, w, h, cx, cy}] (caller coordinates, by message index)}:
+     'thread'  o.name ('Mum'), o.status ('online'), the avatar slot o.avatar(g, x, y, r) (else o.who: a cast id's portrait, else an initial),
+               o.messages [{from 'them'|'me', kind 'text'|'image'|'voice'|'forward', k (pops in), ...}] newest at the bottom: text {text};
+               image {img: a SETS.mumPic kind ('rose' default) or draw(g, x, y, w, h), aspect (h/w, 1), text (a caption)}; voice {dur '9:00',
+               progress 0..1 (the head moves; the label shows the elapsed time), playing}; forward {label ('Forwarded many times'), text, img |
+               draw, aspect}; and on any: read (me), react 'heart' (+ reactK), star 0..1 (a gold star: kept), who (group sender). o.typing,
+               o.draft. Text 64 px, labels 46: a 9:00 note and a short line, or one picture, fill the screen.
+     'typing'  the thread with 'typing' and bouncing dots under the name, a typing bubble (o.bubble false: none), o.timer ('3:12': a
+               stopwatch pill under the header).
+     'voiceNote' the big player: o.name/o.who, o.dur ('9:00'), o.progress 0..1 (waveform fills, play head), o.elapsed/o.total (text
+               overrides), o.speed ('2x' badge; o.speedK pops it), o.playing (pause icon; false: play).
+     'group'   o.name ('Family'), o.members [{name, who, color, avatar(g, x, y, r), k, lit}] in a row (default Mum, Dad, Sis, Auntie, Cousin,
+               You; false: none; o.membersK pops them in; o.memberAvatar(g, x, y, r, member, i)), messages with sender names.
+     'welcome' Mum's new phone: the app's own icon, 'Welcome!' (o.title), o.sub, a 'Get started' button (o.button, o.press 0..1), confetti
+               (o.t), o.k 0..1 pops it all in.
+     'deleting' Mum's own screen (o.name 'My Son', o.who): a long paragraph (o.text) rubbed out letter by letter as o.t runs 0..1, then o.then
+               typed in over 1..2 ('Okay'); the delete key glows; the box stays scrolled to the cursor. o.anim drives the blink.
+     'record'  you recording: o.messages above, a red dot, the timer (o.secs, else o.t in seconds; o.label overrides), a growing waveform,
+               the big held mic with pulsing rings.
+     'lock', 'call' (and every older mode) are reused as they are.
+   Pictures and effects: SETS.mumPic(g, kind, x, y, w, h, {t, top, bottom, glitter}) fills a rect (clip it yourself): 'rose' (glitter,
+     rainbow wordart 'Good Morning' / 'Have a blessed day'), 'cat' (a waving cat, 'Good Morning!' / 'Have a lovely day'), 'lemon' (halo,
+     sparkles), 'lemonBad' (frowning, a warning sign), 'video' (a thumbnail with a play button). SETS.glitter(g, x, y, w, h, {t, n, seed,
+     size, speed, colors, alpha}) (not clipped), SETS.wordArt(g, text, cx, cy, px, maxW, {t, stops}), SETS.chatIcon(g, x, y, s) (the app's
+     own icon), SETS.chatAvatar(g, x, y, r, {fn, who, name, color}), SETS.mumIcon(g, kind, x, y, r, t) (rose forward call voice typing
+     thermometer fire calendar gossip equations cake car jacket tomato rice kettle door heart phone mic lungs), SETS.CHAT (the app palette).
+   Cards (SETS.<card>(g, x, y, scale, o); titles >= 64 px, lines >= 48 px on screen, the card grows instead of shrinking):
+     messageCard {n, alarm (red, pulsing: message 3), glow 0..1 (message 5), thump 0..1, icon, label ('MESSAGE'), compact (icon and number
+               only: the fan of five)}: the running gag; the badge pops a beat after the card, the same every time, at one fixed width.
+     forwardCard {label, text, sub, img | draw, image false, crossed 0..1 (greyed, struck, crossed out), tag ('LAST WEEK'), tagK}.
+     chainCard {title ('Send this to 10 people'), sub, sent 0..10 (contact circles fill), contacts false, time (the black cat's tail, blink)}.
+     heartMonitor {bpm, time, label ('HEART RATE'), scoreboard (or variant 'scoreboard': amber bulbs, LIVE, chasing lights), record 0..1}.
+     thoughtBubble {icon (a mumIcon kind or a function), label, tail [dx, dy] (to the thinker's head), time}.
+     bossBar {label ('VOICE NOTE'), sub ('9:00'), hp 0..1, ghost, hit 0..1, time} (default centre (960, 150)).
+     breathMeter {label ('BREATH'), level (1: it never dips), sub, time}. subscribeButton {press 0..1, done, label, time}: no logo.
+     topicCard {icon, label, color, time}. notebook {title ('PHONE STEPS'), steps, t 0..1 (written in, with a pencil), time}.
+     stepCard (reused) takes o.icon 'phone' | 'mic' | 'rose' | 'typing' | 'forward' as well; calendar, commentJar, translateCard reused.
+   Test pages: src/SETS_mum_<group>.html (kitchen?v=1..5, bedroom, living?tod=, phones?set=1..5, cards?p=1..15) -> frames/SET_mum_*.png. */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -4002,7 +4059,7 @@
         softEll(g2, px + 10, py - 150, 80 * glow, 120 * glow, 'rgba(200,236,255,' + (0.26 * glow * p).toFixed(3) + ')');
       }
     });
-    const R = result(xf, bedroomAnchors(), 985, YB.FY, { tint: day ? null : o.tod === 'dawn' ? '#CDBBD0' : (o.lamp ? '#C3B2C6' : '#9C98C4') });
+    const R = result(xf, bedroomAnchors(), 985, YB.FY, { tint: day ? null : o.tod === 'dawn' ? '#D6C0CA' : (o.lamp ? '#C3B2C6' : '#9C98C4') });
     if (o.clock === false) delete R.anchors.clock; else if (o.clockX != null) R.anchors.clock.x = o.clockX * xf.z + xf.ox;
     return R;
   };

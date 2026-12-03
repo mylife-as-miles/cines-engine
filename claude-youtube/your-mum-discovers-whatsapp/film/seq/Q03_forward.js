@@ -67,7 +67,7 @@
           const t = c.t; c.camera({ x: 960, y: 560, zoom: 1.12 }); c.set('living', { tod: 'evening', table: false });
           const sh = ease.inOutCubic(seg(t, T.ten2, T.end + 0.3)), scared = t > T.ten2 + 0.1;
           const f = MUM.you(c, { x: 960, y: 990, s: lerp(1, 0.72, sh), face: 1, pose: scared ? 'hands_clasped' : 'shrug', expr: scared ? 'scared' : 'smug', turn: scared ? 0.25 : 0.1, look: scared ? [0.6, -0.2] : [0, 0], talk: [T.mumI, T.end], tremble: scared ? 3 : 0, sweat: scared ? 0.8 : 0, tint: ART.tintFor(c, 'living') });
-          crowd(c.g, 960, 430, t, T.ten2 - 0.1, 470);
+          crowd(c.g, 960, 540, t, T.ten2 - 0.1, 380);
         } },
     ],
   });

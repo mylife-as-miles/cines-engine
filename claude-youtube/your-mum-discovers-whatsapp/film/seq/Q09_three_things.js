@@ -10,7 +10,7 @@
   const { seg, ease, lerp, clamp } = FILM;
   const two = W('two when'), three = W('3 send');
   const T = {
-    so: W('so here is'), three: W('three small things'), one: W('one reply'), reply: W('reply'), rose: W('the rose'), just: W('just a heart'), heart: W('heart'), takes: W('it takes one'), tell: W('she will tell'), family: W('whole family'),
+    so: W('so here is'), threeSmall: W('three small things'), one: W('one reply'), reply: W('reply'), rose: W('the rose'), just: W('just a heart'), heart: W('heart'), takes: W('it takes one'), tell: W('she will tell'), family: W('whole family'),
     two, call: W('call me', { after: two }), callHer: W('call her first'), ask: W('ask what'), needs: W('needs'), needsEnd: Wend('needs'), you: W('you might be'), surprised: W('surprised'),
     three, voice: W('voice note', { after: three }), back: W('back'), it: W('it does not'), nine: W('9 minutes'), just2: W('it just has'), beYou: Wend('you', { after: W('it just has') }),
     because: W('because one day'), looking: W('looking'), that9: W('that 9'), keep: W('keep one'), keepEnd: Wend('one', { after: W('keep one') }), next: FILM.W('so your mum'),
@@ -23,7 +23,7 @@
     id: 'Q09', title: 'Three small things', chapter: 'Three small things', from: T.so,
     sound(S) {
       S.bed('music_tender', T.so, T.next, { mood: 'tender: warm acoustic guitar, soft kalimba, slower' });
-      [0, 1, 2].forEach(i => S.cue('card_land', T.three + i * 0.28, { x: 560 + i * 400 }));
+      [0, 1, 2].forEach(i => S.cue('card_land', T.threeSmall + i * 0.28, { x: 560 + i * 400 }));
       S.cue('tap', T.heart, { x: 1010 }); S.cue('heart_pop', T.heart + 0.05, { x: 1010 });
       S.cue('family_aww', T.tell + 0.3, { x: 960 }); S.cue('msg_in', T.call, { x: 1150 });
       S.cue('dial', T.callHer + 0.1, { x: 960 }); S.cue('ringback', T.callHer + 0.4, { x: 960 }); S.cue('pickup', T.ask, { x: 1440 });
@@ -34,7 +34,7 @@
     },
     shots: [
       { at: T.so, name: 'three step cards over the softened living room', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
-        draw(c) { const t = c.t; MUM.softLiving(c, 'morning', 0.4, 12); [['SEND A HEART', 'heart'], ['CALL FIRST', 'speech'], ['ONE VOICE NOTE', 'speech']].forEach(([title, icon], i) => MUM.card(c, 'stepCard', { x: 520 + i * 440, y: 560, scale: 0.5, n: i + 1, title, icon, rot: (i - 1) * 0.04, k: seg(t, T.three + i * 0.28, T.three + i * 0.28 + 0.45), time: t })); } },
+        draw(c) { const t = c.t; MUM.softLiving(c, 'morning', 0.4, 12); [['SEND A HEART', 'heart'], ['CALL FIRST', 'speech'], ['ONE VOICE NOTE', 'speech']].forEach(([title, icon], i) => MUM.card(c, 'stepCard', { x: 520 + i * 440, y: 560, scale: 0.5, n: i + 1, title, icon, rot: (i - 1) * 0.04, k: seg(t, T.threeSmall + i * 0.28, T.threeSmall + i * 0.28 + 0.45), time: t })); } },
       { at: T.one, name: 'ONE: your finger taps a heart onto the rose', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.03 },
         draw(c) {
           const t = c.t; YC.ground(c, 'cream'); const hk = seg(t, T.heart, T.heart + 0.35);

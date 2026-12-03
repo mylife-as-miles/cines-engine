@@ -13,7 +13,7 @@ function draw(g, o, q) {
   const set = q.get('set') || '1', X = [330, 960, 1590], t = +(q.get('t') || 0.4);
   const sets = {
     1: [Object.assign({ mode: 'thread', time: '6:00', messages: [{ from: 'them', kind: 'image', img: 'rose' }] }, MUM),
-        Object.assign({ mode: 'thread', time: '7:12', messages: [{ kind: 'forward', img: 'lemon', aspect: 0.56, text: 'Lemon water cures everything!' }] }, MUM),
+        Object.assign({ mode: 'thread', time: '7:12', messages: [{ kind: 'forward', img: 'lemon', aspect: 0.46, text: 'Lemon water cures everything!' }] }, MUM),
         Object.assign({ mode: 'thread', time: '11:40', messages: [{ from: 'me', text: 'Hi Mum!', read: true }, { kind: 'voice', dur: '9:00', progress: 0.074, playing: true }] }, MUM)],
     2: [Object.assign({ mode: 'typing', timer: '3:12', messages: [{ from: 'me', text: 'Mum? Is everything okay?', read: true }] }, MUM),
         Object.assign({ mode: 'voiceNote', dur: '9:00', progress: 0.074, speed: '2x' }, MUM),

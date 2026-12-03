@@ -237,6 +237,7 @@
   MUM.wordArt = wordArt;
   // glitter falling: seeded flecks drifting down a rect, twinkling
   function glitter(g, x, y, w, h, t, n, cols) {
+    const PG = PV('glitter'); if (PG && !cols) { try { g.save(); PG(g, x + w / 2, y, { w, h, t, n, seed: n }); g.restore(); return; } catch (e) { g.restore(); } }
     const R = FILM.rng('glitter' + n); cols = cols || ['#FFFFFF', '#FFE38A', '#FFC2DA', '#BFE8FF'];
     for (let i = 0; i < n; i++) { const fx = R(), sp = 0.12 + R() * 0.2, ph = R(), sz = 5 + R() * 9, u = (ph + t * sp) % 1, px = x + ((fx * w + Math.sin(t * 1.3 + i) * 18) % w + w) % w, py = y + u * h;
       const tw = 0.5 + 0.5 * Math.sin(t * 6 + i * 2.1); g.save(); g.translate(px, py); g.rotate(t * 2 + i); g.fillStyle = cols[i % cols.length]; g.globalAlpha *= 0.55 + 0.45 * tw;

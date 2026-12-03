@@ -57,8 +57,6 @@
           MUM.kitchenFront(c, KO);
           // the notebook open on the table at her right hand (placed, not floating)
           const g = c.g; g.save(); g.translate(1190, tb.y - 6); g.transform(1, 0, -0.35, 0.42, 0, 0); GFX.rr(g, -150, -150, 300, 200, 10); GFX.inked(g, '#FFFDF4', 5); g.beginPath(); g.moveTo(0, -150); g.lineTo(0, 50); g.lineWidth = 4; g.strokeStyle = '#1c1c1c'; g.stroke(); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-130, -110 + i * 40); g.lineTo(-20 - (i % 2) * 30, -110 + i * 40); g.moveTo(20, -110 + i * 40); g.lineTo(120 - (i % 3) * 25, -110 + i * 40); g.lineWidth = 5; g.strokeStyle = '#3E5E9E'; g.stroke(); } g.restore();
-          // the pendant lamp over the table
-          g.save(); g.beginPath(); g.moveTo(960, 0); g.lineTo(960, 300); g.lineWidth = 5; g.strokeStyle = '#1c1c1c'; g.stroke(); g.beginPath(); g.moveTo(880, 380); g.lineTo(1040, 380); g.lineTo(1000, 300); g.lineTo(920, 300); g.closePath(); GFX.inked(g, '#F4BF54', 5); g.restore();
         } },
       { at: T.age, name: '"at her age, just to reach you": her notebook close, the steps in her handwriting, her finger on the phone', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 500 },
         draw(c) {

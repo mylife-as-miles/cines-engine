@@ -26,7 +26,7 @@
       { at: 0, name: 'Mum in her kitchen, the new phone at arm\'s length, delighted; a tiny Welcome! screen', push: { from: 1.0, to: 1.06, x: 960, y: 420 },
         draw(c) {
           const t = c.t; c.camera({ x: 1000, y: 500, zoom: 1.32 }); MUM.kitchen(c, {});
-          const m = MUM.fig(c, 'mum', { x: 930, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_far', glassesDown: true, expr: t > T.discovered ? 'delighted' : 'concentrate', turn: 0.25, look: [1, -0.4], nod: FILM.nod(t, [T.app]) * 0.3 });
+          const m = MUM.fig(c, 'mum', { x: 930, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_far', glassesDown: true, phoneScreen: (g, w, h) => { g.fillStyle = '#FFF4E3'; g.fillRect(-w, -h, 3 * w, 3 * h); if (SETS.chatIcon) SETS.chatIcon(g, w / 2, h * 0.45, Math.min(w, h) / 320, { t }); }, expr: t > T.discovered ? 'delighted' : 'squint', turn: 0.25, look: [1, -0.4], nod: FILM.nod(t, [T.app]) * 0.3 });
           MUM.kitchenFront(c, {});
           c.reset();
           // the tiny screen beside the phone: a rounded screen card, its tail toward her hand
@@ -56,12 +56,12 @@
       { at: T.see, name: 'the five MESSAGE cards fan out; card 3 thumps red ("stops your heart"); card 5 glows ("gets you")', in: { type: 'wipe', dir: 'left' },
         draw(c) {
           const t = c.t; MUM.softLiving(c, 'morning', 0.4, 12);
-          const zoom = FILM.key(t, [[T.see, 1.0], [T.stops - 0.2, 1.02], [T.stops + 0.3, 1.12, 'outCubic'], [T.and, 1.12], [T.end + 0.2, 1.1, 'inOutSine']]);
-          const fx = FILM.key(t, [[T.stops - 0.2, 960], [T.stops + 0.3, 960], [T.and, 960], [T.end + 0.3, 1240]]);
+          const zoom = 1 + 0.05 * seg(t, T.see, T.next, 'inOutSine');
+          const fx = 960;
           const g = c.g; g.save(); g.translate(960, 540); g.scale(zoom, zoom); g.translate(-fx, -540);
           for (let i = 0; i < 5; i++) {
             const k = seg(t, T.five + i * 0.16, T.five + i * 0.16 + 0.45), e = ease.outCubic(k), a = (i % 2 ? 0.035 : -0.035) * e;
-            const x = lerp(560, 520 + i * 220, e), y = lerp(200, 170 + i * 180, e);
+            const x = lerp(560, 540 + i * 215, e), y = lerp(240, 235 + i * 168, e);
             const thump = i === 2 ? 1 + 0.1 * Math.max(Math.exp(-Math.max(0, t - T.stops - 0.08) * 7) * (t > T.stops + 0.08 ? 1 : 0), Math.exp(-Math.max(0, t - T.stops - 0.62) * 7) * (t > T.stops + 0.62 ? 1 : 0)) : 1;
             const glow = i === 4 ? seg(t, T.end - 0.1, T.end + 0.6) : 0;
             if (glow > 0) { g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y - 20, 30, x, y - 20, 330); gr.addColorStop(0, `rgba(255,226,150,${0.8 * glow})`); gr.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = gr; g.fillRect(x - 400, y - 420, 800, 800); g.restore(); }

@@ -68,11 +68,11 @@
             if (!up) { const px = sa.x + 230, py = 612, jx = ring ? Math.sin(t * 80) * 6 : 0; cc.prop('phoneFlat', { x: px + jx, y: py, s: 1.2, glow: ring ? 1 : 0 }); if (ring) { cc.prop('buzz', { x: px, y: py - 10, rx: 90, t }); const g = cc.g; g.save(); g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const u = ((t * 2) + i / 3) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.arc(px, py - 20, 60 + u * 120, -2.5, -0.6); g.lineWidth = 8; g.strokeStyle = '#1c1c1c'; g.stroke(); } g.restore(); } }
           }, { k: seg(t, T.youCall, T.youCall + 0.5) });
         } },
-      { at: T.that, name: '"That was it. That was the emergency.": you slump onto the desk', in: 'cut', push: { from: 1.0, to: 1.05, x: 1300, y: 560 },
+      { at: T.that, name: '"That was it. That was the emergency.": you slump down in your office chair', in: 'cut', push: { from: 1.0, to: 1.05, x: 1300, y: 560 },
         draw(c) {
           const t = c.t; c.camera({ x: 1300, y: 540, zoom: 1.3 }); c.set('office', { clock: '11:07' });
           const st = STAGE.sitAt(c, 'office', 'chair'), sl = ease.inOutCubic(seg(t, T.emergency - 0.1, T.emergency + 0.35));
-          MUM.you(c, Object.assign({}, st, { face: -1, pose: 'sit', expr: sl > 0.5 ? 'tired_closed' : 'deadpan', rot: -0.55 * sl, dx: -40 * sl, hold: sl > 0.5 ? null : 'phone_front', turn: 0.1, look: [0, 0.4], blinks: [T.that + 0.5] }));
+          MUM.you(c, Object.assign({}, st, { face: -1, pose: 'sit', expr: sl > 0.5 ? 'tired_closed' : 'deadpan', rot: 0.2 * sl, dy: 46 * sl, dx: 30 * sl, hold: 'phone_front', turn: 0.1, look: [0, 0.4], blinks: [T.that + 0.5], override: sl > 0.5 ? { head: { tilt: -0.15, nod: -0.25, sink: 10 } } : undefined }));
           c.setFront('office', {});
           if (t > T.emergency + 0.25) c.impact(T.emergency + 0.25, 0.25, 8);
         } },

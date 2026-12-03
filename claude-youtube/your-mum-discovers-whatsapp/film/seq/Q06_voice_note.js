@@ -45,7 +45,7 @@
         draw(c) {
           const t = c.t; YC.ground(c, 'night'); const g = c.g; g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 2; i++) { const gr = g.createRadialGradient(960, 1100, 50, 960, 1100, 900); gr.addColorStop(0, `rgba(229,83,75,${0.35 + 0.15 * Math.sin(t * 5)})`); gr.addColorStop(1, 'rgba(229,83,75,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); } g.restore();
           if (t > T.final) c.impact(T.final + 0.05, 0.35, 14); if (t > T.coming) c.impact(T.coming, 0.5, 8);
-          MUM.card(c, 'bossBar', { x: 960, y: 500 + FILM.slide(t, T.final - 0.2, -700, 0.3, 'outBack'), scale: 1.4, label: 'VOICE NOTE', right: '9:00', hp: seg(t, T.final, T.coming + 0.4), k: t > T.final - 0.2 ? 1 : 0, time: t });
+          MUM.card(c, 'bossBar', { x: 960, y: 500 + FILM.slide(t, T.final - 0.2, -700, 0.3, 'outBack'), scale: 1.05, label: 'VOICE NOTE', right: '9:00', hp: seg(t, T.final, T.coming + 0.4), k: t > T.final - 0.2 ? 1 : 0, time: t });
         } },
       { at: T.msg, name: 'MESSAGE 4: a 9:00 voice note lands in the thread', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { MUM.msgShot(c, 4, { arrive: T.nine, clock: '7:30' }); } },
@@ -64,16 +64,18 @@
       { at: T.kettle, name: '"A kettle": the kettle whistles, steam pouring from its spout', in: 'cut', push: { from: 1.0, to: 1.08, x: 700, y: 560 },
         draw(c) { const t = c.t, wk = seg(t, T.kettle + 0.1, T.kettle + 0.3); if (wk > 0) c.shake({ dx: Math.sin(t * 70) * 2 * wk, dy: 0 }); c.camera({ x: 520, y: 560, zoom: 2.5 }); const r = MUM.kitchen(c, { whistle: wk, t }); const k = r.anchors.kettle; if (!k.kit) MUM.steam(c.g, k.spout[0], k.spout[1], wk, t, 1.0); } },
       { at: T.door, name: '"a door": the kitchen door bangs shut, the frame jolts', in: 'cut',
-        draw(c) { const t = c.t; if (t > T.door + 0.12) c.impact(T.door + 0.12, 0.35, 18); const d0 = MUM.KITCHEN.door; c.camera({ x: 1400, y: 520, zoom: 1.8 }); const kr = MUM.kitchen(c, { doorOpen: DOOR(t) }); const d = kr.anchors.door || d0; if (t > T.door + 0.1 && t < T.door + 0.5) { const g = c.g; g.save(); g.lineCap = 'round'; g.globalAlpha = 1 - seg(t, T.door + 0.1, T.door + 0.5); for (let i = 0; i < 4; i++) { const y = 260 + i * 160; g.beginPath(); g.moveTo(d.x - 190, y); g.lineTo(d.x - 290, y - 20); g.lineWidth = 10; g.strokeStyle = '#1c1c1c'; g.stroke(); } g.restore(); } } },
+        draw(c) { const t = c.t; if (t > T.door + 0.12) c.impact(T.door + 0.12, 0.35, 18); const d0 = MUM.KITCHEN.door; c.camera({ x: 1400, y: 520, zoom: 1.8 }); const kr = MUM.kitchen(c, { doorOpen: DOOR(t) }); const d = kr.anchors.door || d0;  } },
       { at: T.someone, name: '"someone in the background asking about rice": Dad leans in through the door, a rice-bowl bubble', in: 'cut', push: { from: 1.0, to: 1.05, x: 1400, y: 500 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1250, y: 520, zoom: 1.3 }); const r = MUM.kitchen(c, { doorOpen: DOOR(t) }); const d = r.anchors.door;
+          const t = c.t; c.camera({ x: 1300, y: 520, zoom: 1.25 }); const r = MUM.kitchen(c, { doorOpen: DOOR(t) }); const d = r.anchors.door;
           const lean = ease.outCubic(seg(t, T.someone, T.someone + 0.5)), g = c.g;
           const pk = r.anchors.doorPeek; let dad;
-          if (pk && MUM.povHas('pose', 'lean_in')) dad = MUM.fig(c, 'dad', { x: pk.x + 70 * (1 - lean), y: pk.y, s: pk.s || 0.82, face: -1, pose: 'lean_in', frameX: (r.anchors.door.x || 1431) + 121, expr: 'confused', look: [1, 0.1], talk: [T.asking, T.riceEnd] });
+          if (pk && MUM.povHas('pose', 'lean_in')) { const jamb = (r.anchors.door.x || 1431) + 121, DO = { y: pk.y, s: pk.s || 0.82, face: -1, pose: 'lean_in', expr: 'confused', look: [1, 0.1], talk: [T.asking, T.riceEnd] };
+            const probe = MUM.fig(c, 'dad', Object.assign({ x: pk.x, alpha: 0, shadow: false }, DO)), fe = probe.A && probe.A.frameEdge ? probe.A.frameEdge[0] - pk.x : -50;
+            dad = MUM.fig(c, 'dad', Object.assign({ x: jamb - fe + 120 * (1 - lean), frameX: jamb }, DO)); }
           else { g.save(); g.beginPath(); g.rect(1600, 100, 280 * (1 - 0.68 * DOOR(t)) + 2, 800); g.clip(); dad = MUM.fig(c, 'dad', { x: d.x + 60 - 90 * lean, y: d.y, s: d.s || 0.95, face: -1, pose: 'stand', rot: -0.16 * lean, expr: 'confused', turn: 0.4, look: [1, 0.1], talk: [T.asking, T.riceEnd] }); g.restore(); }
           MUM.fig(c, 'mum', { x: 1000, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_sandwich', expr: 'happy', turn: 0.3, look: [0.3, 0.4], talk: [[T.someone, T.riceEnd + 0.3]] }); MUM.kitchenFront(c, {});
-          const st = FILM.pop(t, T.asking, 0.3); if (st.on && dad.A) { const hd = MUM.head(dad); GFX.at(g, hd.x - hd.r * 2.6, hd.y - hd.r * 0.9, st, q => { q.beginPath(); q.moveTo(70, 50); q.lineTo(hd.r * 1.5, hd.r * 0.7); q.lineTo(110, 10); q.closePath(); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -150, -110, 300, 220, 100); GFX.inked(q, '#FFFFFF', 6); GFX.ricePot ? (q.save(), q.translate(0, 20), q.beginPath(), q.ellipse(0, 10, 90, 54, 0, 0, Math.PI), q.closePath(), GFX.inked(q, '#E37F78', 5), q.beginPath(), q.ellipse(0, 6, 92, 26, 0, 0, Math.PI * 2), GFX.inked(q, '#FFFFFF', 5), [[-40, -10], [0, -18], [36, -8], [-14, -26], [20, -30]].forEach(p => { q.beginPath(); q.ellipse(p[0], p[1] + 10, 12, 8, 0.4, 0, Math.PI * 2); GFX.inked(q, '#FFFDF5', 3); }), q.restore()) : 0; GFX.text(q, '?', 110, -60, { size: 64, weight: 900, color: '#D9443B' }); }); }
+          const st = FILM.pop(t, T.asking, 0.3); if (st.on && dad.A) { const hd = MUM.head(dad); GFX.at(g, hd.x + hd.r * 2.3, hd.y - hd.r * 1.0, { sx: st.sx * 0.75, sy: st.sy * 0.75, a: st.a, on: st.on }, q => { q.beginPath(); q.moveTo(-70, 50); q.lineTo(-hd.r * 1.7, hd.r * 0.8); q.lineTo(-110, 10); q.closePath(); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -150, -110, 300, 220, 100); GFX.inked(q, '#FFFFFF', 6); GFX.ricePot ? (q.save(), q.translate(0, 20), q.beginPath(), q.ellipse(0, 10, 90, 54, 0, 0, Math.PI), q.closePath(), GFX.inked(q, '#E37F78', 5), q.beginPath(), q.ellipse(0, 6, 92, 26, 0, 0, Math.PI * 2), GFX.inked(q, '#FFFFFF', 5), [[-40, -10], [0, -18], [36, -8], [-14, -26], [20, -30]].forEach(p => { q.beginPath(); q.ellipse(p[0], p[1] + 10, 12, 8, 0.4, 0, Math.PI * 2); GFX.inked(q, '#FFFDF5', 3); }), q.restore()) : 0; GFX.text(q, '?', 110, -60, { size: 64, weight: 900, color: '#D9443B' }); }); }
         } },
       { at: T.then2, name: '"Then she talks": topic cards fly past her one by one: a wedding cake, a new car, a jacket, a sparkling tomato', in: { type: 'wipe', dir: 'right' },
         draw(c) {
@@ -96,7 +98,7 @@
       { at: T.last, name: '"And the last line? Anyway, call me.": the Call me bubble bursts out again', in: 'cut',
         draw(c) {
           const t = c.t; YC.ground(c, t > T.callme ? 'rose' : 'sky'); MUM.phone(c, 'voiceNote', { x: 640, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:39', t, durS: 540, progress: lerp(536 / 540, 1, seg(t, T.anyway, T.callEnd)) });
-          const st = FILM.pop(t, T.callme, 0.34); if (st.on) { c.impact(T.callme, 0.3, 10); GFX.at(c.g, 1420, 430, st, q => { MUM.word(q, 0, 0, 1.9, 'Call me', [-700, 200], { fill: '#FFFFFF', color: '#D9443B' }); }); }
+          const st = FILM.pop(t, T.callme, 0.34); if (st.on) { c.impact(T.callme, 0.3, 10); GFX.at(c.g, 1440, 430, st, q => { MUM.word(q, 0, 0, 1.9, 'Call me', [-260, 90], { fill: '#FFFFFF', color: '#D9443B' }); }); }
         } },
     ],
   });
