@@ -981,7 +981,7 @@
     var a0 = R() * 6.28, pts = [];
     if (v === 'rays') {
       for (i = 0; i < n; i++) {
-        var a = a0 + i / n * 6.2832 + R.n() * 0.08, r0 = 1.14 + R() * 0.06, r1 = r0 + R.r(0.25, 0.55);
+        var a = a0 + i / n * 6.2832 + R.n() * 0.08, r0 = 1.14 + R() * 0.06, r1 = r0 + R.r(0.45, 0.85);
         D.lineP([[Math.cos(a) * rx * r0, Math.sin(a) * ry * r0], [Math.cos(a) * rx * r1, Math.sin(a) * ry * r1]], { taper: 0.75, wm: 0.9 });
       }
     } else {
@@ -1051,16 +1051,14 @@
           var u = i / 28, th = th0 + s * u * 6.2832 * 1.25, r = r0 * (1 - 0.72 * u) * (1 + R.n() * 0.03);
           pts.push([c[0] + Math.cos(th) * r, c[1] + Math.sin(th) * r]);
         }
-        D.line(pts, { wm: 1.15, taper: 0.85, dry: 0.5 });
+        D.line(pts, { wm: 1.05, taper: 0.85, dry: 0.5, wobble: 0.45 * def(o.wobble, 1) });
         return;
       }
-      var b0 = [s * 30, 6], b1 = [s * 72, -4], tip = [s * R.r(70, 84), -R.r(88, 104)];
-      var outer = [b1, [s * 92, -42], [s * 92, -72], tip];
-      var inner = [tip, [s * 66, -60], [s * 46, -30], b0];
-      var poly = outer.concat(inner.slice(1));
-      if (f === 'solid') D.fill(poly, { mode: 'solid', outline: false });
-      else if (f === 'hatch') D.fill(poly, { mode: 'hatch', outline: false, wm: 0.75, angle: s * 0.7 });
-      D.line(outer.concat(inner.slice(1)).concat([[b0[0] + s * 8, b0[1] + 3]]), { taper: 0.3, wm: 0.9 });
+      var b0 = [s * 26, 6], b1 = [s * 64, 0], tip = [s * R.r(56, 70), -R.r(96, 112)];
+      var poly = [b1, [s * 88, -30], [s * 90, -66], tip, [s * 66, -64], [s * 52, -30], b0];
+      poly = poly.map(function (p) { return [p[0] + R.n() * 2.5, p[1] + R.n() * 2.5]; });
+      if (f === 'none') D.line(closeOver(poly.slice(0, 7), 0.2), { taper: 0.4, wm: 0.9 });
+      else D.fill(poly, { mode: f === 'hatch' ? 'hatch' : 'solid', outline: true, wm: 0.9, ow: D.w * 0.9, angle: s * 0.7 });
     });
     D.end();
   };

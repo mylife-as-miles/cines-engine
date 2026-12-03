@@ -191,8 +191,8 @@
       Z.antennae(g, x + 38, y + 50, 0.42, { t: t, seed: 52, variant: 'spring' });
     }],
     ['rays / ram horns', function (g, x, y, t) {
-      Z.spikes(g, x, y - 34, 0.4, { t: t, seed: 53, variant: 'rays', rx: 24, ry: 18 });
-      Z.horns(g, x, y + 54, 0.5, { t: t, seed: 54, variant: "ram" });
+      Z.spikes(g, x, y - 34, 0.42, { t: t, seed: 53, variant: 'rays', rx: 20, ry: 15, n: 12 });
+      Z.horns(g, x, y + 56, 0.55, { t: t, seed: 54, variant: "ram" });
     }],
     ['running seam', function (g, x, y, t) {
       Z.stitches(g, x, y - 20, 0.55, { t: t, seed: 55, variant: 'running' });
@@ -246,7 +246,7 @@
       var s = pw / 860, fx = x + (452 - 100) * s, fy = y + (478 - 40) * s;
       Z.face(g, fx, fy, 0.8, { t: tt, seed: 77, eyes: 'open', mouth: 'grin', brows: 'worried', sweat: true, look: -2.4 });
       Z.halo(g, x + (432 - 100) * s, y + (118 - 40) * s, 0.58, { t: tt, seed: 78, rot: -0.06 });
-      Z.arrow(g, x + pw - 40, y + 70, 0.6, { t: tt, seed: 79, to: [fx + 120, fy - 40], bend: -0.45, head: 'double' });
+      Z.arrow(g, x + pw - 40, y + 70, 0.6, { t: tt, seed: 79, to: [fx + 96, fy - 88], bend: -0.4, head: 'double' });
       Z.stitches(g, x + (420 - 100) * s, y + (650 - 40) * s, 0.7, { t: tt, seed: 80, len: 300, ink: PAPER, rot: -0.02 });
       if (k === 0) strip('over a halftoned photo', x + pw - 214, y + 30, 15);
       label('t' + k, x + pw - 26, y + ph - 14, 16, PAPER);
