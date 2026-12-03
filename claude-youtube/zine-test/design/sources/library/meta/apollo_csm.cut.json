@@ -1,0 +1,8 @@
+{
+ "id": "apollo_csm",
+ "kind": "cutout",
+ "w": 583,
+ "h": 510,
+ "method": "threshold",
+ "note": ""
+}

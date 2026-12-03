@@ -1,0 +1,8 @@
+{
+ "id": "moon_half",
+ "kind": "cutout",
+ "w": 1400,
+ "h": 1218,
+ "method": "threshold",
+ "note": ""
+}
