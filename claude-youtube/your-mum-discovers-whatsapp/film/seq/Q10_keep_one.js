@@ -10,7 +10,7 @@
     so: W('so your mum'), your: W('your phone is'), full: W('full'), roses: W('roses'), lemons: W('lemons'), callMe: W('and call me'), and: W('and you would'), trade: W('trade'), single: W('single one'),
     now: W('now tell me'), funniest: W('funniest'), sent: W('sent you'), drop: W('drop it'), collecting: W('collecting'), see: W('see you'), nextOne: W('next one'), end: Wend('one', { after: W('next one') }),
   };
-  const TILES = [['img', 'rose', T.roses], ['img', 'cat', T.roses + 0.15], ['img', 'lemon', T.lemons], ['text', 'Call me', T.callMe], ['voice', '9:00', T.callMe + 0.35], ['text', 'Okay', T.callMe + 0.6]];
+  const TILES = [['img', 'rose', T.roses], ['img', 'cat', T.roses + 0.15], ['img', 'lemon', T.lemons], ['text', 'Call me', T.callMe], ['voice', '9:00', T.callMe + 0.35], ['text', 'OK', T.callMe + 0.6]];
 
   FILM.seq({
     id: 'Q10', title: 'Keep one', chapter: 'Keep one', from: T.so,

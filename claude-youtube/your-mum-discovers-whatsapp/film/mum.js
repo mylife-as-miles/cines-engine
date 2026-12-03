@@ -269,7 +269,7 @@
     { id: 'lemon', who: 'mum', img: 'lemon', forwarded: true, text: 'Warm lemon water cures EVERYTHING' },
     { id: 'callme', who: 'mum', text: 'Call me' },
     { id: 'voice', who: 'mum', voice: '9:00' },
-    { id: 'okay', who: 'mum', text: 'Okay' },
+    { id: 'okay', who: 'mum', text: 'OK' },
   ];
   // her messages up to MESSAGE n (1 rose(+cat), 2 the forward, 3 call me, 4 the voice note, 5 okay); the newest at k
   MUM.thread = function (n, k, o) {

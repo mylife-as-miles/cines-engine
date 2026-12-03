@@ -1,9 +1,9 @@
 /* Q07 · MESSAGE FIVE: TYPING ("Message five" to "But now")
    MESSAGE 5: "typing…" appears at the top of Mum's thread. "It says typing for four minutes": the typing phone beside a timer counting
    to 4:00. "You wait. You sit up.": you on the sofa, sitting up straighter. "it is going to be big": you lean in, a big typing bubble
-   pulsing beside you. "And finally, it arrives. One word. Okay.": the phone; the dots race, then a single bubble: Okay. "Four minutes.
+   pulsing beside you. "And finally, it arrives. One word. Okay.": the phone; the dots race, then a single bubble: OK. "Four minutes.
    For two letters.": you, flattened into the sofa. "Mum, what did you type and delete?": Mum's own screen, a long loving paragraph
-   deleting itself letter by letter, then Okay sent. */
+   deleting itself letter by letter, then OK sent. */
 (function () {
   'use strict';
   const { W, Wend } = FILM.from(FILM.W('message five'));
@@ -38,8 +38,8 @@
         draw(c) { const t = c.t, up = ease.outBack(seg(t, T.sit, T.sit + 0.35), 2); c.camera({ x: 840, y: 470, zoom: 1.65 }); MUM.sofa(c, { tod: 'evening' }, { expr: t > T.sit ? 'surprised' : 'neutral', hold: 'phone_front', dy: -26 * up, turn: 0.05, look: [0.2, 0.6], phoneGlow: 1, blinks: [T.wait + 0.3] }); } },
       { at: T.whatever, name: '"it is going to be big": you lean in, a big typing bubble pulsing beside you', in: 'cut', push: { from: 1.0, to: 1.12, x: 860, y: 360 },
         draw(c) { const t = c.t; c.camera({ x: 900, y: 450, zoom: 1.85 }); const f = MUM.sofa(c, { tod: 'evening' }, { expr: 'surprised', pose: 'lean_in', base: 'sit_sofa', hold: 'phone_front', turn: 0.1, look: [0.3, 0.7], phoneGlow: 1, faceOver: { eyes: { r: 1.15, pupil: 0.8 } } }); c.reset(); const st = FILM.pop(t, T.whatever + 0.15, 0.36); GFX.at(c.g, 1440, 330, st, g => dots(g, 0, 0, 1.25 + 0.25 * seg(t, T.going, T.big + 0.3), t, 7 + 8 * seg(t, T.whatever, T.big))); } },
-      { at: T.finally, name: '"And finally, it arrives. One word. Okay.": the dots race, then a single bubble: Okay', in: { type: 'wipe', dir: 'up' }, push: { from: 1.0, to: 1.05, x: 960, y: 700 },
-        draw(c) { const t = c.t, ok = t > T.okay; YC.ground(c, 'peach'); MUM.phone(c, ok ? 'thread' : 'typing', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '21:44', t: ok ? t : t * 2.2, size: 90, messages: MUM.thread(4).concat(ok ? [{ who: 'mum', text: 'Okay', k: seg(t, T.okay, T.okay + 0.35) }] : []) }); } },
+      { at: T.finally, name: '"And finally, it arrives. One word. Okay.": the dots race, then a single bubble: OK', in: { type: 'wipe', dir: 'up' }, push: { from: 1.0, to: 1.05, x: 960, y: 700 },
+        draw(c) { const t = c.t, ok = t > T.okay; YC.ground(c, 'peach'); MUM.phone(c, ok ? 'thread' : 'typing', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '21:44', t: ok ? t : t * 2.2, size: 90, messages: MUM.thread(4).concat(ok ? [{ who: 'mum', text: 'OK', k: seg(t, T.okay, T.okay + 0.35) }] : []) }); } },
       { at: T.four2, name: '"Four minutes. For two letters.": you, flattened into the sofa', in: 'cut',
         draw(c) {
           const t = c.t, g = c.g, sq = ease.outBack(seg(t, T.four2, T.letters + 0.3), 1.5); c.camera({ x: 840, y: 520, zoom: 1.5 }); c.set('living', { tod: 'evening' });
@@ -47,8 +47,8 @@
           MUM.fig(c, 'you', { x: a.x, y: 990, s: a.s, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', expr: t > T.two ? 'tired' : 'deadpan', hold: 'phone_front', tint: ART.tintFor(c, 'living'), look: [0, 0.4] });
           g.restore(); c.setFront('living', { tod: 'evening' });
         } },
-      { at: T.mumWhat, name: '"Mum, what did you type and delete?": Mum\'s own screen, a long loving paragraph deleting itself, then Okay sent', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
-        draw(c) { const t = c.t; YC.ground(c, 'lilac'); MUM.phone(c, 'deleting', { x: 960, y: 540, scale: 1, bg: false, contact: 'My Son', avatar: 'son', time: '21:44', t, del: ease.inQuad(seg(t, T.mumWhat + 0.1, T.delEnd)), sent: t > T.delEnd + 0.1 ? 'Okay' : null, sentK: seg(t, T.delEnd + 0.1, T.delEnd + 0.4), finger: seg(t, T.mumWhat, T.mumWhat + 0.3) * (1 - seg(t, T.delEnd, T.delEnd + 0.2)) }); } },
+      { at: T.mumWhat, name: '"Mum, what did you type and delete?": Mum\'s own screen, a long loving paragraph deleting itself, then OK sent', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
+        draw(c) { const t = c.t; YC.ground(c, 'lilac'); MUM.phone(c, 'deleting', { x: 960, y: 540, scale: 1, bg: false, contact: 'My Son', avatar: 'son', time: '21:44', t, del: ease.inQuad(seg(t, T.mumWhat + 0.1, T.delEnd)), sent: t > T.delEnd + 0.1 ? 'OK' : null, sentK: seg(t, T.delEnd + 0.1, T.delEnd + 0.4), finger: seg(t, T.mumWhat, T.mumWhat + 0.3) * (1 - seg(t, T.delEnd, T.delEnd + 0.2)) }); } },
     ],
   });
 })();
