@@ -1,0 +1,6 @@
+out/
+audio/gen/
+audio/vo/scratch/
+archive/media/
+*.log
+__pycache__/

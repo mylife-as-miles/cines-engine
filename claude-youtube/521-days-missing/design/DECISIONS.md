@@ -1,0 +1,20 @@
+# 521 Days Missing: decisions
+
+Settled with the author, or carried over from the author's standing rules for the channel's documentaries. Started
+2026-12-03. The script is the author's PDF of that day (`design/script/SCRIPT.md`; research cutoff 7 November 2026).
+
+| Decision | Choice |
+| --- | --- |
+| What it is | A long-form YouTube documentary, about 14 and a half minutes, 1920x1080, 24 fps, 12 chapters, 1,903 narrated words, from the author's script. Words are not changed without the author. |
+| How it is made (author, 3 Dec 2026) | "Run this with multiple agents... With blender but with out higgsfield GPU": Blender scenes built in Python and rendered on this machine's 4 CPU cores (no rented GPU), graphics in code, several agents working in parallel. No paid generation of any kind without the full package and the author's explicit go. |
+| The look | The channel's noir kit (`claude-youtube/noir-kit`): matte stone statue people, lit islands in the dark, desaturated cold grade (grade A, the same filter as the last film, in `scenes/shoot.py`). This film's own colour: **amber, only on the signal** (the phone's glow, the Wi-Fi mark, the connection line, a lit link in the chain). Nothing else is warm; red is not used. |
+| The survivor (script's boundary, and the author's rule for real people) | She is a minor. Never her face, never her name (not in picture, sound, file names or any committed text), never a photograph of her, never an invented chat message or screenshot, no staged abuse, no reunion or extraction staged as if filmed. In 3D she is at most a small statue figure seen from behind or in silhouette. The other child and the parent are never identified; the other child is never shown. |
+| The accused | A real, named, unconvicted man. The narration's "alleged" and "prosecutors allege" stay exactly as written. He is never shown as a figure; a vehicle's lights and a closed door stand for him. Nothing on screen says or implies guilt. |
+| The game | The narration names Among Us (a fact of the case). The picture never copies it: no crewmate shapes, no logo, no interface copied. An original, plain multiplayer lobby and plain board-game pawns stand for "a game". No real brands or logos anywhere (phone, laptop, cars, police, apps). |
+| On-screen words | Story typography only: dates, places, the day count, the chain's words (GIRL, OTHER PLAYER, PARENT, FBI...), document text. **No labels, tags, citations or source credits on screen**, even where the script's directions ask for them (ALLEGATIONS stamp, "source attribution", "small source label", "source slate"): the author's standing rule (26 Nov 2026, "Never add this"). The narration carries attribution; sources go in the description. |
+| Cuts | Straight or match cuts. No dissolves, no fades to black, no black title cards; time and place supers sit over an establishing shot. The script's "black screen" open is staged as a dark room with one lit screen. |
+| Real material | Real, published records where they exist (the FBI and Justice Department releases, the complaint if it is public), typeset from verified text or shown as pages; real places from licensed photographs or maps. No missing-person poster (it shows her face). No recreated voices; no fake radio, 911 or call audio. |
+| Voice | Working narration: Kokoro `am_michael` (local, free; the last film's narrator). A final voice is the author's choice by ear, from a test line first. |
+| Music and sound | Working bed made locally and free. A paid score (Lyria) only as a package for the author's go. Few, quiet effects; music keeps going under the voice, down while it speaks. |
+| Facts | Every narrated fact is checked against the script's seven sources before the cut is called ready, and the docket is checked again for anything after 7 November 2026 (the script's own "final gate"). Differences are reported to the author, not silently rewritten. |
+| Git | Branch `ccr-1ecbd2a4-3qp65v` (the session's branch), source only. `out/`, renders, audio takes and any downloaded third-party media stay out of git. The repository is public. |

@@ -1,0 +1,526 @@
+{
+ "title": "521 Days Missing",
+ "research_cutoff": "2026-11-07",
+ "chapters": [
+  {
+   "chapter": "01",
+   "act": "COLD OPEN",
+   "title": "THE CALL",
+   "est_in": "00:00",
+   "est_out": "01:12",
+   "words": 158,
+   "lines": [
+    {
+     "id": "01.01",
+     "text": "On November 1, 2026, the FBI is listening to a video call with a girl who has been missing for 521 days."
+    },
+    {
+     "id": "01.02",
+     "text": "The lead that brought them to this call started in a place no one expected: the online game Among Us."
+    },
+    {
+     "id": "01.03",
+     "text": "The girl is seventeen. She disappeared from Utah at fifteen. Now she is describing a house in Oregon and a man investigators believe has kept her there against her will."
+    },
+    {
+     "id": "01.04",
+     "text": "Another child's parent is on the call. Federal agents are listening. According to the later court account, the girl describes the circumstances of her disappearance and shows evidence of a knife kept in the home."
+    },
+    {
+     "id": "01.05",
+     "text": "Before the day is over, officers will reach that house. The missing-person search will end in a rescue."
+    },
+    {
+     "id": "01.06",
+     "text": "But how did a teenager with no cellular service reach a stranger inside a game? And how did that stranger's family become the link to the FBI?"
+    },
+    {
+     "id": "01.07",
+     "text": "The answer starts 521 days earlier."
+    }
+   ],
+   "visual_direction": "BLACK SCREEN. A call interface appears, but no actual private video or dialogue. On-screen typography: NOVEMBER 1, 2026 / 521 DAYS MISSING. Slowly reveal a stylized Oregon map.",
+   "audio_cutting": "Muted room tone; a single subdued pulse under the first line. No fake 911 audio or recreated speech. At “Among Us,” let the music drop out for one beat.",
+   "source_anchors": "AP / DOJ / FBI"
+  },
+  {
+   "chapter": "02",
+   "act": "ACT I — DISAPPEARANCE",
+   "title": "THE DAY SHE DISAPPEARED",
+   "est_in": "01:12",
+   "est_out": "02:42",
+   "words": 202,
+   "lines": [
+    {
+     "id": "02.01",
+     "text": "May 29, 2025. Garden City, Utah."
+    },
+    {
+     "id": "02.02",
+     "text": "A teenage girl disappears. Her family is left trying to understand where she went. In later interviews, her mother describes the ordinary details that suddenly become unbearable: a phone that goes silent and belongings left behind."
+    },
+    {
+     "id": "02.03",
+     "text": "According to the federal criminal complaint filed after her rescue, the girl had been communicating online with an older man. His name was Adam Hunter Harmel. He was thirty-nine at the time of his arrest and lived in Huntington, Oregon."
+    },
+    {
+     "id": "02.04",
+     "text": "Prosecutors allege he had met the girl through a social media application, offered her money connected to traveling to Oregon, and drove into Utah to pick her up."
+    },
+    {
+     "id": "02.05",
+     "text": "The details of their private conversation have not been established publicly in full. And whatever may have been said online, it does not diminish the responsibility of an adult to protect a child from exploitation."
+    },
+    {
+     "id": "02.06",
+     "text": "Investigators allege that after she entered his vehicle, Harmel threw her phone into a river in Logan Canyon."
+    },
+    {
+     "id": "02.07",
+     "text": "Just like that, the connection her family might have used to reach her was gone."
+    },
+    {
+     "id": "02.08",
+     "text": "The vehicle continued toward Oregon. And for the people searching in Utah, there was no clear answer to the simplest question: where was she?"
+    }
+   ],
+   "visual_direction": "Date card: MAY 29, 2025. Map: Garden City, Utah to Perry, Utah. Use an empty street and an abstract phone screen. Avoid representing any unknown original messages as screenshots.",
+   "audio_cutting": "Sparse ticking texture; no thriller jump scare. Hold half a beat after “Then she was gone.”",
+   "source_anchors": "DOJ / AP / Guardian"
+  },
+  {
+   "chapter": "03",
+   "act": "ACT I — DISAPPEARANCE",
+   "title": "A HOUSE IN OREGON",
+   "est_in": "02:42",
+   "est_out": "03:52",
+   "words": 154,
+   "lines": [
+    {
+     "id": "03.01",
+     "text": "The next part comes from the allegations the FBI later laid out in court."
+    },
+    {
+     "id": "03.02",
+     "text": "In Huntington, Oregon, Harmel allegedly told the girl that she was not allowed to leave. Investigators say he kept her isolated inside the home, including in the basement."
+    },
+    {
+     "id": "03.03",
+     "text": "She later reported physical and sexual abuse. The complaint also alleges that he forced her to remove her orthodontic braces with pliers, making her more difficult to recognize."
+    },
+    {
+     "id": "03.04",
+     "text": "These are allegations in a criminal case, not findings made after a trial. But they help explain the danger investigators believed she was facing when they finally learned where she was."
+    },
+    {
+     "id": "03.05",
+     "text": "The distance between the home in Oregon and her family in Utah was not just geographical. It was the distance between a missing-person report and a place nobody could locate."
+    },
+    {
+     "id": "03.06",
+     "text": "And every day that passed made that distance feel greater."
+    },
+    {
+     "id": "03.07",
+     "text": "A week. A month. Then a year."
+    },
+    {
+     "id": "03.08",
+     "text": "Still, the search had not stopped."
+    }
+   ],
+   "visual_direction": "Slow zoom across a wide, anonymized exterior illustration of a residential house, then a closed interior door. No real address shown. Court-document graphic clearly labeled ALLEGATIONS.",
+   "audio_cutting": "Lower music; leave space after each allegation. No sensational sound effect on references to abuse.",
+   "source_anchors": "AP / DOJ"
+  },
+  {
+   "chapter": "04",
+   "act": "ACT II — ISOLATION",
+   "title": "THE SEARCH DID NOT STOP",
+   "est_in": "03:52",
+   "est_out": "05:03",
+   "words": 156,
+   "lines": [
+    {
+     "id": "04.01",
+     "text": "In August 2025, the FBI's Salt Lake City office received information about the missing teenager. The agency later said its team and the Rich County Sheriff's Office pursued leads from across the United States and even from other countries."
+    },
+    {
+     "id": "04.02",
+     "text": "That matters because of something the girl would eventually say to the person she met online: she reportedly believed the police were no longer looking for her."
+    },
+    {
+     "id": "04.03",
+     "text": "Imagine the gap between those two realities."
+    },
+    {
+     "id": "04.04",
+     "text": "On one side, investigators and family members are still trying to find a missing child."
+    },
+    {
+     "id": "04.05",
+     "text": "On the other, a teenager who reportedly believes the search has ended."
+    },
+    {
+     "id": "04.06",
+     "text": "The public record does not tell us everything she thought or experienced during those months. It would be wrong to invent that private story for a dramatic scene."
+    },
+    {
+     "id": "04.07",
+     "text": "But we do know this: by October 2026, she had been missing for almost seventeen months. And a small opening in the isolation was about to matter enormously."
+    }
+   ],
+   "visual_direction": "Calendar pages from May 2025 into October 2026; a restrained case-file graphic. On-screen source attribution to FBI Salt Lake City, not fake confidential case papers.",
+   "audio_cutting": "Faint steady rhythm, not a timer countdown. Brief silence before “But the search did not stop.”",
+   "source_anchors": "FBI / DOJ / AP"
+  },
+  {
+   "chapter": "05",
+   "act": "ACT II — ISOLATION",
+   "title": "THE PHONE WITH NO CELL SERVICE",
+   "est_in": "05:03",
+   "est_out": "06:12",
+   "words": 151,
+   "lines": [
+    {
+     "id": "05.01",
+     "text": "At some point during the alleged captivity, investigators say Harmel gave the teenager a phone."
+    },
+    {
+     "id": "05.02",
+     "text": "There was a restriction. It did not have cellular service. She could not simply use it like an ordinary phone on a mobile network."
+    },
+    {
+     "id": "05.03",
+     "text": "But the device could connect to Wi-Fi."
+    },
+    {
+     "id": "05.04",
+     "text": "That distinction is the hinge of the whole story."
+    },
+    {
+     "id": "05.05",
+     "text": "A phone without a mobile connection is not necessarily cut off from the internet. And this one could access online services when it was connected to a wireless network."
+    },
+    {
+     "id": "05.06",
+     "text": "We do not know why the phone was provided, or how much freedom she had to use it. Those details have not been established in the reporting available so far."
+    },
+    {
+     "id": "05.07",
+     "text": "What we do know is that in October 2026 she used an internet connection to play a multiplayer game."
+    },
+    {
+     "id": "05.08",
+     "text": "It was not a rescue app. It was not built to handle emergency reports."
+    },
+    {
+     "id": "05.09",
+     "text": "It was Among Us."
+    }
+   ],
+   "visual_direction": "Macro shot of an unbranded phone. “CELLULAR SERVICE: NONE” then “WI-FI: CONNECTED.” Do not imply a particular brand, password, device model or method of accessing Wi-Fi.",
+   "audio_cutting": "Introduce a fragile high note; soften at the Wi-Fi reveal. Avoid notification sounds presented as authentic.",
+   "source_anchors": "AP / Fox News / People"
+  },
+  {
+   "chapter": "06",
+   "act": "ACT II — BREAKTHROUGH",
+   "title": "THE STRANGER IN AMONG US",
+   "est_in": "06:12",
+   "est_out": "07:40",
+   "words": 196,
+   "lines": [
+    {
+     "id": "06.01",
+     "text": "Among Us is a game built around hidden information. Players work together, but some are secretly trying to sabotage the others. A big part of the experience is deciding whom to trust."
+    },
+    {
+     "id": "06.02",
+     "text": "Sometime in mid-October 2026, the missing teenager connected with another young player through the game."
+    },
+    {
+     "id": "06.03",
+     "text": "What happened next is often compressed in viral posts into a single line: she asked for help in Among Us."
+    },
+    {
+     "id": "06.04",
+     "text": "The documented sequence is more important—and more remarkable—than that shorthand."
+    },
+    {
+     "id": "06.05",
+     "text": "The two young people continued communicating on another social media platform. According to reporting based on the federal complaint, the missing girl revealed who she was, pointed the other player toward information about her disappearance, and said she was being held against her will at a man's home in Oregon."
+    },
+    {
+     "id": "06.06",
+     "text": "She also reportedly said she thought the police had stopped looking for her."
+    },
+    {
+     "id": "06.07",
+     "text": "We do not know her exact words. But we know what the disclosure meant: the player was hearing from someone who said she was missing and could not leave."
+    },
+    {
+     "id": "06.08",
+     "text": "This was no longer just a conversation connected to a game."
+    },
+    {
+     "id": "06.09",
+     "text": "It was a claim that someone needed help. And that player did something crucial."
+    }
+   ],
+   "visual_direction": "Licensed or original stylized Among Us-inspired interface with no copied chat. Show a generic player list, then the words “A NEW CONNECTION.” Never fabricate chat bubbles as genuine evidence.",
+   "audio_cutting": "Shift to a brighter, cautious motif; a held silence at the disclosure that she could not leave",
+   "source_anchors": "Fox News / People / Inside Edition"
+  },
+  {
+   "chapter": "07",
+   "act": "ACT III — THE TIP",
+   "title": "THE PERSON WHO LISTENED",
+   "est_in": "07:40",
+   "est_out": "08:52",
+   "words": 160,
+   "lines": [
+    {
+     "id": "07.01",
+     "text": "The other player took what the teenager had said to a parent."
+    },
+    {
+     "id": "07.02",
+     "text": "The parent contacted the FBI."
+    },
+    {
+     "id": "07.03",
+     "text": "Those are simple sentences. But they describe the moment the girl’s account reached people who could take action."
+    },
+    {
+     "id": "07.04",
+     "text": "No single person in this chain solved the case on their own. The teenager had to make contact. Another child had to take the disclosure seriously. An adult had to involve law enforcement. And investigators had to assess the information against an active missing-person case."
+    },
+    {
+     "id": "07.05",
+     "text": "There is something especially important about that sequence: the other player did not need to confront the suspected captor, travel to the home, or attempt a rescue alone."
+    },
+    {
+     "id": "07.06",
+     "text": "They passed the warning to someone who could help."
+    },
+    {
+     "id": "07.07",
+     "text": "By November 1, 2026, the FBI was receiving a tip about the girl's possible location. But a tip was not yet the same thing as confirming that the person on the other end was the missing teenager."
+    },
+    {
+     "id": "07.08",
+     "text": "So investigators listened to a call."
+    }
+   ],
+   "visual_direction": "Abstract chain of links: GIRL → OTHER PLAYER → PARENT → FBI. Highlight each as the narrator reveals it. Do not show faces or names of the children.",
+   "audio_cutting": "Music begins to move forward, but keep the mood grounded. One clean beat for each hand-off.",
+   "source_anchors": "AP / People"
+  },
+  {
+   "chapter": "08",
+   "act": "ACT III — VERIFICATION",
+   "title": "NOVEMBER FIRST",
+   "est_in": "08:52",
+   "est_out": "10:14",
+   "words": 181,
+   "lines": [
+    {
+     "id": "08.01",
+     "text": "On November 1, a parent of the other child spoke with the missing teenager by video. The FBI listened in."
+    },
+    {
+     "id": "08.02",
+     "text": "According to the account summarized in federal court records, the girl said she had met Harmel online in May 2025. She described being taken from Utah to Oregon. She said her phone had been thrown into a river, that she had been told she could not leave, and that she had experienced violence inside the home."
+    },
+    {
+     "id": "08.03",
+     "text": "Investigators also said she showed them a knife Harmel allegedly kept near the bed—a detail that became part of the evidence supporting the urgency of the situation."
+    },
+    {
+     "id": "08.04",
+     "text": "Think about what had changed."
+    },
+    {
+     "id": "08.05",
+     "text": "For months, there had been a missing teenager, public appeals, and leads that went nowhere visible to the public."
+    },
+    {
+     "id": "08.06",
+     "text": "Now investigators had direct contact with a girl identifying herself as the person they had been searching for, describing a specific location and circumstances they could check."
+    },
+    {
+     "id": "08.07",
+     "text": "The call did not decide anyone's guilt. Courts do that."
+    },
+    {
+     "id": "08.08",
+     "text": "But it gave investigators a reason to act immediately."
+    },
+    {
+     "id": "08.09",
+     "text": "That afternoon, officers went to Huntington, Oregon."
+    }
+   ],
+   "visual_direction": "Date card: NOVEMBER 1, 2026. Minimal video-call interface seen only as blurred shapes; waveform silhouette, not actual voice. An evidence board connects Utah and Oregon.",
+   "audio_cutting": "Reduce score to low room tone at the most sensitive allegations. No fake FBI radio chatter.",
+   "source_anchors": "AP / DOJ / Fox News"
+  },
+  {
+   "chapter": "09",
+   "act": "ACT III — RESCUE",
+   "title": "THE RESCUE",
+   "est_in": "10:14",
+   "est_out": "11:06",
+   "words": 112,
+   "lines": [
+    {
+     "id": "09.01",
+     "text": "Oregon State Police, working with the FBI and other law-enforcement partners, recovered the seventeen-year-old from the Huntington home on November 1, 2026."
+    },
+    {
+     "id": "09.02",
+     "text": "She was taken into protective custody and received medical attention."
+    },
+    {
+     "id": "09.03",
+     "text": "Harmel was arrested separately during a traffic stop in Ontario, Oregon. Reporting places that stop roughly thirty miles from the home."
+    },
+    {
+     "id": "09.04",
+     "text": "There are no verified public details of her first private moments after the rescue that belong in a reenactment. And the public record does not need them to show how much had changed."
+    },
+    {
+     "id": "09.05",
+     "text": "It confirms that she was found alive and brought to safety."
+    },
+    {
+     "id": "09.06",
+     "text": "After 521 days missing, the central fact was finally different."
+    },
+    {
+     "id": "09.07",
+     "text": "She was no longer missing."
+    }
+   ],
+   "visual_direction": "Wide Oregon map resolves on Huntington. A simple timeline: TIP → VIDEO CALL → POLICE RESPONSE → SAFE RECOVERY. Use stock imagery of a marked cruiser only as illustrative B-roll, never as actual rescue footage.",
+   "audio_cutting": "Music swells only after the line establishing safe recovery. No dramatized door breach.",
+   "source_anchors": "FBI / KPTV / AP"
+  },
+  {
+   "chapter": "10",
+   "act": "ACT IV — ACCOUNTABILITY",
+   "title": "WHAT THE COURT RECORD SAYS",
+   "est_in": "11:06",
+   "est_out": "12:20",
+   "words": 164,
+   "lines": [
+    {
+     "id": "10.01",
+     "text": "The next day, November 2, federal prosecutors filed a criminal complaint against Adam Hunter Harmel. The charge was transporting a minor across state lines with intent to engage in criminal sexual activity."
+    },
+    {
+     "id": "10.02",
+     "text": "On November 4, Harmel made his initial appearance in federal court in Boise, Idaho."
+    },
+    {
+     "id": "10.03",
+     "text": "The complaint alleges grooming, transportation, confinement, and abuse. The Justice Department also described concerns about online spaces used to exploit children. None of that means the game Among Us was the platform where the original alleged grooming happened; its documented role here was connecting the missing girl with another player who helped raise the alarm."
+    },
+    {
+     "id": "10.04",
+     "text": "And one legal distinction must remain clear: a criminal complaint is an accusation. As of November 7, 2026, there has been no reported conviction in this case. Harmel is presumed innocent unless proven guilty in court."
+    },
+    {
+     "id": "10.05",
+     "text": "The case is still developing. There may be evidence, testimony, and legal proceedings we do not yet know about."
+    },
+    {
+     "id": "10.06",
+     "text": "But the rescue itself is not in dispute."
+    }
+   ],
+   "visual_direction": "Actual, attributed headline graphics of official statements (redraw as text, do not imply access to sealed documents). Text: NOV 2 — COMPLAINT FILED. NOV 4 — FIRST APPEARANCE.",
+   "audio_cutting": "Music returns to neutral documentary bed. Avoid a triumphant conviction cue.",
+   "source_anchors": "DOJ / AP"
+  },
+  {
+   "chapter": "11",
+   "act": "ACT IV — PERSPECTIVE",
+   "title": "WHAT THE GAME DID — AND DID NOT — DO",
+   "est_in": "12:20",
+   "est_out": "13:26",
+   "words": 143,
+   "lines": [
+    {
+     "id": "11.01",
+     "text": "It is tempting to tell this story as if a video game rescued a missing teenager."
+    },
+    {
+     "id": "11.02",
+     "text": "That is a good headline. It is not the complete truth."
+    },
+    {
+     "id": "11.03",
+     "text": "The game created a chance connection. The teenager found a way to communicate. Another young person believed the warning deserved attention. A parent involved the FBI. Investigators verified crucial details, and police went to the home."
+    },
+    {
+     "id": "11.04",
+     "text": "Those pieces fit together. Remove any one of them and the outcome might have been very different."
+    },
+    {
+     "id": "11.05",
+     "text": "There is also a warning here about online spaces. The same wider digital world that can expose children to manipulation can create a route to help. The lesson is not that every online stranger is safe, or that a game is an emergency service."
+    },
+    {
+     "id": "11.06",
+     "text": "It is that a credible disclosure of danger should be taken seriously and passed to people equipped to respond."
+    }
+   ],
+   "visual_direction": "Return to the linked chain, now with all nodes lit. Close on the network icon, not a stylized hero avatar. Text: CONNECTION → DISCLOSURE → PARENT → FBI → RESCUE.",
+   "audio_cutting": "Gentle piano begins; do not make the game itself sound like a superhero.",
+   "source_anchors": "FBI / DOJ / AP"
+  },
+  {
+   "chapter": "12",
+   "act": "ENDING",
+   "title": "DAY 521",
+   "est_in": "13:26",
+   "est_out": "14:26",
+   "words": 131,
+   "lines": [
+    {
+     "id": "12.01",
+     "text": "Five hundred and twenty-one days."
+    },
+    {
+     "id": "12.02",
+     "text": "That is how long she was missing—from May 29, 2025, to November 1, 2026."
+    },
+    {
+     "id": "12.03",
+     "text": "It is a short number on a screen, but an enormous stretch of time in one person's life. We cannot know every detail of what those days were like for her or her family."
+    },
+    {
+     "id": "12.04",
+     "text": "What we can say is that the investigation continued. The message reached someone who paid attention. And on November 1, a girl who had been missing for nearly a year and a half was found alive."
+    },
+    {
+     "id": "12.05",
+     "text": "The twist in this story is not that Among Us somehow became a rescue tool."
+    },
+    {
+     "id": "12.06",
+     "text": "It is that when she found a way to be heard, other people listened—and acted."
+    },
+    {
+     "id": "12.07",
+     "text": "On day 521, the search finally ended with a rescue."
+    }
+   ],
+   "visual_direction": "Black frame fades to quiet sunrise silhouette, no victim image. Text: MAY 29, 2025 → NOVEMBER 1, 2026. End with “FOUND SAFE.” Small source label. Then credits/source slate.",
+   "audio_cutting": "Hold 1.5 seconds of silence before final two sentences. Let the final note decay naturally.",
+   "source_anchors": "FBI / DOJ / AP"
+  }
+ ]
+}
