@@ -38,14 +38,14 @@
   function meters(c, o) {
     const g = c.g, t = c.t, w1 = seg(t, T.word - 0.1, T.word + 0.9), w2 = seg(t, T.closer - 0.1, T.closer + 0.9);
     MKC.page(g, 110, 110, 1700, 340, { title: 'WORDS READ BACK (WHISPER)', titleColor: '#3A8594', rows: [] });
-    MKC.meter(g, 170, 300, 1180, w1, { h: 80, color: '#5BAE6A' });
-    MKC.text(g, Math.round(42 * w1) + ' of 42', 1600, 340, { px: 72, weight: 900, color: C.INK, align: 'center' });
+    MKC.meter(g, 170, 300, 1040, w1, { h: 80, color: '#5BAE6A' });
+    MKC.text(g, Math.round(42 * w1) + ' of 42', 1480, 340, { px: 72, weight: 900, color: C.INK, align: 'center' });
     MKC.page(g, 110, 560, 1700, 340, { title: 'SPEAKER MATCH, MEDIAN', titleColor: C.PLUM, rows: [] });
-    MKC.meter(g, 170, 750, 1180, lerp(0.86, 0.9, w2) , { h: 80, color: '#A564C9' });
-    g.save(); g.setLineDash([12, 10]); g.lineWidth = 5; g.strokeStyle = C.INK; g.beginPath(); g.moveTo(170 + 1180 * 0.86, 730); g.lineTo(170 + 1180 * 0.86, 850); g.stroke(); g.restore();
-    MKC.text(g, (w2 > 0 ? '0.86 → ' + lerp(0.86, 0.9, w2).toFixed(2) : '0.86'), 1600, 790, { px: 68, weight: 900, color: C.INK, align: 'center' });
-    if (w1 >= 1) MKC.icon(g, 'check', 1780, 340, 1.0); if (w2 >= 1) MKC.icon(g, 'check', 1780, 790, 1.0);
-    if (o && o.hold) { g.save(); g.fillStyle = 'rgba(30,34,44,' + (0.55 * o.hold) + ')'; g.fillRect(0, 0, 1920, 1080); g.restore();
+    MKC.meter(g, 170, 750, 1040, lerp(0.86, 0.9, w2), { h: 80, color: '#A564C9' });
+    g.save(); g.setLineDash([12, 10]); g.lineWidth = 5; g.strokeStyle = C.INK; g.beginPath(); g.moveTo(170 + 1040 * 0.86, 730); g.lineTo(170 + 1040 * 0.86, 850); g.stroke(); g.restore();
+    MKC.text(g, (w2 > 0 ? '0.86 → ' + lerp(0.86, 0.9, w2).toFixed(2) : '0.86'), 1480, 790, { px: 68, weight: 900, color: C.INK, align: 'center' });
+    if (w1 >= 1) MKC.icon(g, 'check', 1745, 340, 1.0); if (w2 >= 1) MKC.icon(g, 'check', 1745, 790, 1.0);
+    if (o && o.hold) { g.save(); g.fillStyle = 'rgba(30,34,44,' + (0.62 * o.hold) + ')'; g.fillRect(0, 0, 1920, 1080); g.restore();
       MKC.icon(g, 'headphones', 960, 520, 1.6, { color: '#9AA4B2' }); MK.chip(g, 'NOT PLAYED', 960, 760, { px: 52, color: '#B5483F' }); }
   }
 
@@ -71,7 +71,8 @@
             MKC.still(g, k, x, 300 + (1 - a) * 60, 780, 439, { frame: 'photo', label: lab, labelColor: C.PLUM });
             MKC.rr(g, x, 860, 780, 150, 18); MKC.fs(g, '#FFFDF8', 4); MKC.wave(g, e, x + 30, 935, 720, 120, { color: '#5B8DEF', k: seg(t, t0 + 0.3, t0 + 1.6), floor: 0.2, bar: 5 });
             g.restore(); });
-          const n = FILM.pop(t, T.scene + 0.2, 0.4); if (n.on) GFX.at(g, 960, 520, n, q => { MKC.text(q, '≠', 0, 0, { px: 150, weight: 900, color: '#D14A44', align: 'center', outline: true }); });
+          const n = FILM.pop(t, T.scene + 0.2, 0.4); if (n.on) GFX.at(g, 960, 520, n, q => { q.save(); q.lineCap = 'round'; [[-26, 0], [26, 0]].forEach(([dy]) => { q.beginPath(); q.moveTo(-44, dy); q.lineTo(44, dy); q.lineWidth = 34; q.strokeStyle = MKC.C.INK; q.stroke(); q.lineWidth = 20; q.strokeStyle = '#D14A44'; q.stroke(); });
+            q.beginPath(); q.moveTo(28, -66); q.lineTo(-28, 66); q.lineWidth = 34; q.strokeStyle = MKC.C.INK; q.stroke(); q.lineWidth = 20; q.strokeStyle = '#D14A44'; q.stroke(); q.restore(); });
           STAGE.chapterCard(c, T.each + 0.05, T.each + 2.1, 'The voice experiment', { x: 960, y: 150, scale: 0.6 });
         } },
       { at: T.asked, name: 'the Higgsfield balance, 858.84 credits; Seed Audio; the author\'s "Go, 20 credits"', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 960, y: 480 },
