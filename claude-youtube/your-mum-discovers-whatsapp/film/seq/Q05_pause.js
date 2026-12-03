@@ -44,7 +44,7 @@
             if (u > 0) GFX.speed(g, x, y + 100 * s, 200 * s, 1, t);
             g.save(); g.translate(x, y); g.rotate(-0.1 + u * 0.3); MUM.image(g, 'video', -210 * s, -150 * s, 420 * s, 300 * s, { t }); g.restore();
             if (u < 0.15) { const st = FILM.pop(t, T.then, 0.3); GFX.at(g, x0, y0 + 230, st, q => { GFX.rr(q, -120, -50, 240, 100, 50); GFX.inked(q, '#3A8594', 5); MUM.forwardGlyph(q, 0, 0, 2.2); }); } }
-          if (got) { const st = FILM.pop(t, T.her, 0.3); GFX.at(c.g, hand[0] + 60, hand[1] - 120, st, q => { c.prop('notif', { x: 0, y: 0, s: 1.6, kind: 'chat', badge: true }); }); }
+          if (got) { const st = FILM.pop(t, T.her, 0.3); GFX.at(c.g, hand[0] + 60, hand[1] - 120, st, q => { GFX.notify(q, 0, 0, 1.3); }); }
         } },
       { at: T.doNot, name: '"Do not send it to ten people or you will have bad luck": you wink', in: 'cut', push: { from: 1.0, to: 1.06, x: 860, y: 330 },
         draw(c) { const t = c.t; c.camera({ x: 860, y: 430, zoom: 2.0 }); MUM.sofa(c, { tod: 'evening' }, { expr: t > T.luck - 0.1 ? 'cheeky' : 'smug', turn: 0.0, look: [0, 0], pose: 'sit_sofa', hold: t > T.ten ? 'peace' : null, nod: FILM.nod(t, [T.luck]) * 0.5 }); } },

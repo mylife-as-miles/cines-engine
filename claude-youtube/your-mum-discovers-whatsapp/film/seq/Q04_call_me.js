@@ -38,17 +38,20 @@
         draw(c) { MUM.msgShot(c, 3, { arrive: T.dangerous, clock: '11:04' }); } },
       { at: T.two, name: '"Two words, call me": one bubble; "no question mark, no reason, no hi": three chips struck out', in: { type: 'wipe', dir: 'right' },
         draw(c) {
-          const t = c.t; YC.ground(c, 'rose'); const pul = t > T.just ? 1 + 0.04 * Math.sin((t - T.just) * 14) * Math.exp(-(t - T.just) * 1.5) : 1;
-          MUM.phone(c, 'thread', { x: 700, y: 540, scale: pul, bg: false, contact: 'Mum', time: '11:04', t, size: 96, messages: [{ who: 'mum', text: 'Call me', k: seg(t, T.call - 0.1, T.call + 0.3) }] });
-          [['?', T.q], ['why', T.reason], ['hi', T.hi]].forEach(([l, tt], i) => chip(c.g, 1430, 290 + i * 250, l, seg(t, tt - 0.05, tt + 0.3), seg(t, tt + 0.3, tt + 0.6)));
+          const t = c.t; const pul = t > T.just ? 1 + 0.04 * Math.sin((t - T.just) * 14) * Math.exp(-(t - T.just) * 1.5) : 1;
+          c.camera({ x: 760, y: 470, zoom: 1.5 }); c.set('office', { clock: '11:04' });
+          MUM.you(c, Object.assign(MUM.read('puzzled'), { x: 450, y: 962, s: 1, face: 1, pose: 'stand', expr: t > T.hi ? 'worried' : 'confused', sweat: seg(t, T.just, T.just + 0.6) }));
+          c.reset(); const g = c.g; g.save(); g.fillStyle = 'rgba(255,236,214,0.35)'; g.fillRect(560, 0, 1360, 1080); g.restore();
+          MUM.phone(c, 'thread', { x: 1010, y: 540, scale: pul, bg: false, contact: 'Mum', time: '11:04', t, size: 96, messages: [{ who: 'mum', text: 'Call me', k: seg(t, T.call - 0.1, T.call + 0.3) }] });
+          [['?', T.q], ['why', T.reason], ['hi', T.hi]].forEach(([l, tt], i) => chip(c.g, 1600, 290 + i * 250, l, seg(t, tt - 0.05, tt + 0.3), seg(t, tt + 0.3, tt + 0.6)));
         } },
       { at: T.brain, name: 'you at the office, sums orbiting your head; four thought bubbles pop: sick, the house on fire, a calendar, gossip', in: { type: 'wipe', dir: 'left' },
         draw(c) {
           const t = c.t, pull = ease.inOutCubic(seg(t, T.sick - 0.4, T.sick + 0.1));
-          c.camera({ x: lerp(560, 900, pull), y: lerp(420, 520, pull), zoom: lerp(1.75, 1.2, pull) }); c.set('office', { clock: '11:05' });
+          c.camera({ x: lerp(560, 900, pull), y: lerp(470, 530, pull), zoom: lerp(1.6, 1.2, pull) }); c.set('office', { clock: '11:05' });
           const f = MUM.you(c, { x: 520, y: 962, s: 1, face: 1, pose: 'stand', hold: 'phone_front', expr: t > T.sick ? 'scared' : 'worried', sweat: seg(t, T.sick, T.tell + 0.5), turn: 0.2, look: t > T.sick ? [0.8, -0.5] : [0.5, 0.6], tremble: t > T.house ? 2 : 0 });
           const hd = MUM.head(f), g = c.g, sk = 1 - seg(t, T.sick - 0.3, T.sick + 0.2);
-          if (sk > 0 && t > T.brain) SUMS.forEach((s, i) => { const a = t * 1.6 + i / SUMS.length * Math.PI * 2, x = hd.x + Math.cos(a) * hd.r * 2.3, y = hd.y - hd.r * 0.4 + Math.sin(a) * hd.r * 0.9; if (Math.sin(a) > 0.2 && Math.abs(Math.cos(a)) < 0.5) return;
+          if (sk > 0 && t > T.brain) SUMS.forEach((s, i) => { const a = t * 1.6 + i / SUMS.length * Math.PI * 2, x = hd.x + Math.cos(a) * hd.r * 2.2, y = hd.y - hd.r * 0.15 + Math.sin(a) * hd.r * 0.75; if (Math.sin(a) > 0.2 && Math.abs(Math.cos(a)) < 0.5) return;
             g.save(); g.globalAlpha = sk * clamp((t - T.brain) * 3 - i * 0.2, 0, 1); GFX.text(g, s, x, y, { size: 64, weight: 900, color: '#3A8594', stroke: 10, strokeColor: '#FFFFFF' }); g.restore(); });
           c.reset(); const icons = [['thermometer', T.sick, 1180, 300], ['fire', T.house, 1620, 300], ['calendar', T.forget, 1180, 760], ['gossip', T.tell, 1620, 760]];
           icons.forEach(([ic, tt, x, y]) => { const k = seg(tt - 0.05, tt - 0.05, tt + 0.35) ; MUM.card(c, 'thoughtBubble', { x, y, scale: 0.78, icon: ic, k: seg(t, tt - 0.05, tt + 0.35), tail: [-(x - 640) * 0.35, (420 - y) * 0.35], time: t }); });

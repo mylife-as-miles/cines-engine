@@ -56,8 +56,9 @@
         } },
       { at: T.two, name: 'TWO: "call me" pops on your phone on the sofa', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 860, y: 380 },
         draw(c) { const t = c.t; c.camera({ x: 900, y: 470, zoom: 1.6 }); MUM.sofa(c, { tod: 'morning' }, { expr: t > T.call ? 'neutral' : 'happy', hold: 'phone_front', turn: 0.05, look: [0.2, 0.6], phoneGlow: 1 }); c.reset(); const st = FILM.pop(t, T.call, 0.3); GFX.at(c.g, 1420, 330, st, g => MUM.word(g, 0, 0, 1.5, 'Call me', [-380, 200])); badge(c, 2, T.two); } },
-      { at: T.callHer, name: '"call her first": your phone ringing out to Mum', in: 'cut', push: { from: 1.0, to: 1.04 },
-        draw(c) { const t = c.t; YC.ground(c, 'mint'); MUM.phone(c, 'call', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', status: 'calling…', t, buzz: 0.6 }); const g = c.g; g.save(); g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const u = ((t - T.callHer) * 1.4 + i / 3) % 1; g.globalAlpha = (1 - u) * 0.9; for (const sd of [-1, 1]) { g.beginPath(); g.arc(960, 540, 360 + u * 200, sd > 0 ? -0.5 : Math.PI - 0.5, sd > 0 ? 0.5 : Math.PI + 0.5); g.lineWidth = 10; g.strokeStyle = '#3A8594'; g.stroke(); } } g.restore(); } },
+      { at: T.callHer, name: '"call her first": your outgoing call, Calling Mum…, your thumb just leaving the call key', in: 'cut', push: { from: 1.0, to: 1.04 },
+        draw(c) { const t = c.t; YC.ground(c, 'peach'); MUM.phone(c, 'call', { x: 960, y: 540, scale: 1, bg: false, dir: 'out', contact: 'Mum', who: 'mum', status: 'Calling…', t });
+          const lift = seg(t, T.callHer, T.callHer + 0.7); MUM.finger(c.g, 1000, 900 + 260 * ease.inCubic(lift), 1 - lift, 0, 0.9); } },
       { at: T.ask, name: '"and ask what she needs": the split call, you asking gently, Mum touched', in: { type: 'wipe', dir: 'right' },
         draw(c) {
           const t = c.t;

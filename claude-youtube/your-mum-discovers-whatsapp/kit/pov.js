@@ -3516,7 +3516,7 @@
     lemon_water: (p, o) => { const k = clamp(o && o.sip != null ? (o.sip === true ? 1 : +o.sip || 0) : 0, 0, 1), e = k * k * (3 - 2 * k);
       const h = e < 0.001 ? { armR: { ik: [44, -138], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'lemonWater', hand: 'R', along: 30, off: [2, -16], s: 1.1 } }   // at the chest, as 'cup'
         : { armR: { hik: lerp2([86, 236], [64, 128], e), hface: true, bend: 1, ul: lerp(0.7, 0.3, e), fl: 0.95, hand: 'hold', flip: 1, hang: PI - 0.25, hs: 0.95 },   // raised to the lips, tied to the head
-          prop: { k: 'lemonWater', headAt: lerp2([54, 200], [26, 100], e), hface: true, a: -0.1 * e, s: 1.0 } };   // the rim at her lips, below the nose; nothing over her eyes
+          prop: { k: 'lemonWater', headAt: lerp2([54, 200], [26, 100], e), hface: true, a: -0.1 * e, s: 1.0, over: true } };   // the rim at her lips, below the nose; nothing over her eyes
       if (e > 0) h.head = Object.assign({}, p.head, { tilt: -0.08 * e, nod: -0.12 * e });   // the head tipped back a little
       return h; },
     // a small notebook of hand-written phone steps open in the far hand, a pen in the near hand (works seated); o.steps: the lines in it
@@ -3528,10 +3528,10 @@
   // reading the phone: held up in both hands at chest height, the screen toward the reader (we see its back and the screen's glow), the head
   // tipped down, the eyes on it (pose.look; opts.look or lookAt still win). Standing, walking, sit_sofa (with or without opts.lean).
   HOLD.phone_read = (p, o) => {
-    const side = p.stance === 'side', L = p.lean || 0, c = side ? [70, -178] : [6, -184], at = rot(c, L), hl = rot([c[0] - 30, c[1] + 14], L), hr = rot([c[0] + 30, c[1] + 10], L);
+    const side = p.stance === 'side', L = p.lean || 0, c = side ? [70, -184] : [6, -192], at = rot(c, L), hl = rot([c[0] - 26, c[1] + 30], L), hr = rot([c[0] + 26, c[1] + 28], L);
     return { look: [0.1, 0.95], head: Object.assign({}, p.head, { nod: Math.max((p.head && p.head.nod) || 0, 0.5), tilt: ((p.head && p.head.tilt) || 0) + 0.04 }),
       armL: Object.assign({ ik: hl, bend: 1, fl: 0.72, hand: 'hold', flip: -1, hrot: -0.7 }, side ? { z: 'back' } : {}), armR: { ik: hr, bend: -1, fl: 0.72, hand: 'hold', flip: 1, hrot: 0.7 },
-      prop: { k: 'phoneBack', at, a: L * 0.3 + (side ? 0.1 : 0), s: 1.1, under: side ? 'R' : 'LR' } };
+      prop: { k: 'phoneBack', at, a: L * 0.3 + (side ? 0.1 : 0), s: 1.3, over: true } };   // over the fingers: the hands hold it from behind
   };
   PROPS.phoneBack = function (g, x, y, o) {   // a phone seen from behind, held up to read: its back, the camera, the screen's glow along the top; x, y = its centre
     o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s;

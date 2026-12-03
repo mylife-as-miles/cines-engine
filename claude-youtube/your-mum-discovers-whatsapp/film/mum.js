@@ -456,7 +456,13 @@
   };
   MUM.SCREEN = SCREEN;
   // one of her pictures filling the whole frame (screen space): the picture is the point
-  MUM.picFull = function (c, kind, o) { c.screen(); const g = c.g; g.save(); MUM.image(g, kind, -6, -6, 1932, 1092, o); g.restore(); c.reset(); };
+  MUM.picFull = function (c, kind, o) {
+    c.screen(); const g = c.g, t = (o && o.t) || 0;
+    const bg = FILM.cache('mum|picbg|' + kind, q => { q.filter = 'blur(26px)'; MUM.image(q, kind, -80, -80, 2080, 1240, { t: 0, text: 0 }); q.filter = 'none'; q.fillStyle = 'rgba(40,20,40,0.22)'; q.fillRect(0, 0, 1920, 1080); });
+    g.drawImage(bg, 0, 0);
+    g.save(); g.translate(960, 545); g.rotate(o && o.rot != null ? o.rot : -0.015); GFX.rr(g, -505 + 14, -505 + 18, 1010, 1010, 30); g.fillStyle = 'rgba(40,20,30,0.3)'; g.fill(); GFX.rr(g, -505, -505, 1010, 1010, 30); GFX.inked(g, '#FFFFFF', 7);
+    MUM.image(g, kind, -480, -480, 960, 960, o); g.restore(); c.reset();
+  };
   // the SENT TO list beside Mum's phone: rows popping in with a tick or a question mark (k per row)
   MUM.sentList = function (g, x, y, s, items, ks) {
     g.save(); g.translate(x, y); g.scale(s, s); const w = 640, h = 140 + items.length * 130;

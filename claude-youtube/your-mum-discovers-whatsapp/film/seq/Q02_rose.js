@@ -57,7 +57,7 @@
         } },
       { at: T.fromSky, name: 'you in bed, one eye open on the glowing phone, glitter drifting over you', in: 'cut', push: { from: 1.0, to: 1.06, x: 700, y: 520 },
         draw(c) {
-          const t = c.t; c.camera({ x: 560, y: 560, zoom: 1.9 }); MUM.bedroom(c, SO);
+          const t = c.t; c.camera({ x: 700, y: 520, zoom: 1.45 }); MUM.bedroom(c, SO);
           const a = c.anchor('bedroom', 'lie', [880, 672, 0.9]), ph = c.anchor('bedroom', 'phone', [300, 478, 1]), g = c.g;
           g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, a.y + 40 + 2000); g.clip();
           MUM.you(c, { x: a.x, y: a.y, s: a.s || 0.9, face: -1, pose: 'lie', expr: 'tired', faceOver: { eyeR: { lid: 0.92 } }, look: [-0.8, -0.3], shadow: false, blinks: [T.fromSky + 0.8] });

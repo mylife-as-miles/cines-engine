@@ -39,18 +39,24 @@
         draw(c) { MUM.msgShot(c, 2, { arrive: T.forwarded, clock: '7:12' }); } },
       { at: T.drinking, name: 'the forward card: a lemon with a halo and sparkles; "share with everyone you love": hearts float up', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'sand'); MUM.card(c, 'forwardCard', { x: 960, y: 560, scale: 0.78, kind: 'cure', k: seg(t, T.drinking, T.drinking + 0.45), time: t });
-          const hk = seg(t, T.share, T.share + 0.3); if (hk > 0) for (let i = 0; i < 7; i++) { const u = ((t - T.share) * 0.45 + i / 7) % 1, x = 960 + (i % 2 ? 1 : -1) * (430 + (i * 37) % 120), y = 1000 - u * 900; c.g.save(); c.g.globalAlpha = hk * Math.sin(u * Math.PI); GFX.heart(c.g, x + Math.sin(t * 3 + i) * 20, y, 0.9 + (i % 3) * 0.2, '#E5534B'); c.g.restore(); }
+          const t = c.t; c.camera({ x: 900, y: 500, zoom: 1.25 }); MUM.kitchen(c, {});
+          MUM.fig(c, 'mum', { x: 560, y: 985, s: 1, face: 1, pose: 'stand', hold: 'one_finger_type', phase: t < T.share ? (t * 1.5) % 1 : 0.5, expr: t > T.cures ? 'proud_mum' : 'concentrate', turn: 0.25 });
+          MUM.kitchenFront(c, {}); c.reset();
+          MUM.card(c, 'forwardCard', { x: 1290, y: 560, scale: 0.7, kind: 'cure', k: seg(t, T.drinking, T.drinking + 0.45), time: t });
+          const hk = seg(t, T.share, T.share + 0.3); if (hk > 0) for (let i = 0; i < 7; i++) { const u = ((t - T.share) * 0.45 + i / 7) % 1, x = 1290 + (i % 2 ? 1 : -1) * (330 + (i * 37) % 100), y = 1000 - u * 900; c.g.save(); c.g.globalAlpha = hk * Math.sin(u * Math.PI); GFX.heart(c.g, x + Math.sin(t * 3 + i) * 20, y, 0.9 + (i % 3) * 0.2, '#E5534B'); c.g.restore(); }
         } },
       { at: T.ev2, name: '"Everything?": you on the sofa, deadpan, the phone in hand', in: 'cut', push: { from: 1.0, to: 1.04, x: 840, y: 330 },
-        draw(c) { const t = c.t; c.camera({ x: 860, y: 430, zoom: 2.0 }); MUM.sofa(c, { tod: 'evening' }, { expr: 'deadpan', hold: 'phone_front', turn: 0.05, look: [0, 0], talk: [T.ev2, T.ev2End], blinks: [T.ev2End + 0.05] }); } },
+        draw(c) { const t = c.t, up = t > T.ev2 + 0.45; c.camera({ x: 860, y: 450, zoom: 1.9 }); MUM.sofa(c, { tod: 'evening' }, Object.assign(up ? { hold: MUM.povHas('holding', 'phone_read') ? 'phone_read' : 'phone_front', expr: 'deadpan', turn: 0.05, look: [0, 0] } : MUM.read('puzzled'), { talk: [T.ev2, T.ev2End], blinks: [T.ev2 + 0.4] })); } },
       { at: T.ev3, name: '"Everything.": Mum nods, very serious, her glass of lemon water in hand', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 360 },
-        draw(c) { const t = c.t; c.camera({ x: 960, y: 470, zoom: 1.9 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: -1, pose: 'stand', hold: 'lemon_water', expr: 'firm', turn: 0.05, look: [0, 0], talk: [T.ev3, T.ev3End], nod: FILM.nod(t, [T.ev3 + 0.1, T.ev3 + 0.5]) }); MUM.kitchenFront(c, {}); } },
+        draw(c) { const t = c.t; c.camera({ x: 960, y: 420, zoom: 1.9 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: -1, pose: 'stand', hold: 'lemon_water', expr: 'firm', turn: 0.05, look: [0, 0], talk: [T.ev3, T.ev3End], nod: FILM.nod(t, [T.ev3 + 0.1, T.ev3 + 0.5]) }); MUM.kitchenFront(c, {}); } },
       { at: T.last, name: 'last week\'s forward (a stormy lemon) beside this week\'s (the haloed lemon); last week\'s is struck out', in: { type: 'wipe', dir: 'left' },
         draw(c) {
           const t = c.t; YC.ground(c, 'cream');
-          MUM.card(c, 'forwardCard', { x: 520, y: 590, scale: 0.56, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
-          MUM.card(c, 'forwardCard', { x: 1400, y: 590, scale: 0.56, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
+          const mv = ease.inOutCubic(seg(t, T.thisWeek - 0.1, T.thisWeek + 0.4)), angry = t > T.destroys && t < T.thisWeek ? 1 : 0;
+          const jx = angry * 7 * Math.sin(t * 47), jr = angry * 0.025 * Math.sin(t * 31) + (t > T.destroys ? 0 : 0);
+          if (t > T.stomach) { const st = FILM.pop(t, T.stomach, 0.3); GFX.at(c.g, lerp(1240, 900, mv), 330, st, g => { GFX.text(g, '!', 0, 0, { size: 150, weight: 900, color: '#D9443B', stroke: 14, strokeColor: '#FFFFFF' }); }); }
+          MUM.card(c, 'forwardCard', { x: lerp(960, 520, mv) + jx, y: 590, scale: lerp(0.62, 0.56, mv), rot: jr, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
+          MUM.card(c, 'forwardCard', { x: lerp(1700, 1400, mv), y: 590, scale: 0.56, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
         } },
       { at: T.same, name: '"Same mum, same phone, different forward": Mum serene, sipping lemon water; a punch-in on each beat', in: { type: 'wipe', dir: 'right' },
         draw(c) {
