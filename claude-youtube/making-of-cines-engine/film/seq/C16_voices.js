@@ -131,8 +131,8 @@
         draw(c) {
           MKC.bg(c, SKY); const g = c.g, t = c.t;
           MKC.clip(c, { bezel: 'frame', label: 'FINAL V4 · ITS OWN VOICES' });
-          const fixes = ['take 1 · the chatter', 'take 4 · the clerk', 'take 6 · three fixes', 'take 7 · the music bed', 'take 8 · Karen\'s exit', 'take 9 · the mark', 'take 12 · the badge'];
-          MKC.page(g, 1240, 90, 620, 900, { title: 'PICTURE FIXES: KEPT', titlePx: 42, titleColor: '#2F8F4E', rowGap: 6, rows: fixes.map((f, i) => ({ t: f, px: 44, done: seg(t, T.kept + i * 0.12, T.kept + 0.3 + i * 0.12) })) });
+          const fixes = [['take 1', 'cel v2'], ['take 4', 'cel v3'], ['take 6', 'cel v3'], ['take 7', 'cel v2'], ['take 8', 'cel v2'], ['take 9', 'cel v3'], ['take 12', 'cel']];
+          MKC.page(g, 1240, 90, 620, 900, { title: 'FIXED TAKES: KEPT', titlePx: 44, titleColor: '#2F8F4E', rowGap: 10, rows: fixes.map(([f, v], i) => ({ t: f, sub: v, px: 48, done: seg(t, T.kept + i * 0.12, T.kept + 0.3 + i * 0.12) })) });
         } },
       { at: T.oldBeat, name: 'the old voice (v2) of the same line, with its own sound, in the pause', in: { type: 'cut' },
         clips: [{ name: 'c_vold', rect: [240, 60, 1440, 810], srcIn: 10.62, audio: true, gain: -2 }],
@@ -146,7 +146,7 @@
             MKC.icon(g, 'speaker', x, 450 + (1 - a) * 50, 0.9, { on: 0.5 + 0.5 * Math.sin((t - T.beside) * 4 + (n === 'NEW' ? 1.6 : 0)) }); MK.chip(g, n, x, 590 + (1 - a) * 50, { px: 44, color: col }); g.restore(); });
           const b = MKC.slideIn(t, T.pay - 0.3, 0.4);
           if (b > 0) { g.save(); g.globalAlpha *= b; MKC.icon(g, 'button', 1240, 560, 1.2, { press: 0 }); MK.chip(g, 'GO ?', 1240, 680, { px: 52, color: '#B07A2A' }); g.restore(); }
-          MKC.hero(c, { x: 1640, y: 790, s: 0.48, face: -1, pose: 'think', expr: 'neutral', look: [1, 0.1], turn: 0.4 });
+          MKC.hero(c, { x: 1730, y: 1010, s: 0.5, face: -1, pose: 'think', expr: 'neutral', look: [1, 0.1], turn: 0.4 });
           MK.copyCard(c, 'Send one test line, beside the old one, before you pay.', T.copy, T.next);
         } },
     ],

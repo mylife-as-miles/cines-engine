@@ -124,18 +124,21 @@
       { at: T.drifted, name: 'the handbook on four branches, four thicknesses (lines of the skill on each)', in: { type: 'wipe', dir: 'right', color: '#7B7AA6' }, push: { from: 1.0, to: 1.04, x: 900, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#C9D3CF');
-          // research/04 §2.2: main 4,224 lines; the AI-film branch 4,213; Oren's 4,898; the Dawn Hunt branch 4,065 (plus the Tripo skill)
-          const B = [['main', 4224, C.TEAL], ['the AI films', 4213, C.ORANGE], ['Oren', 4898, '#7D6BA8'], ['Dawn Hunt', 4065, '#C2584F']];
-          const gx = 150, gy = 300;
-          line(g, gx, gy, gx + 230, gy, 12, INK); line(g, gx, gy, gx + 230, gy, 6, '#6A7180'); g.beginPath(); g.arc(gx, gy, 20, 0, 7); MKD.fs(g, '#FFFFFF', 4.6);
+          // research/04 §2.2: main 4,224 lines; the AI-film branch 4,213; Oren's 4,898; the branch of The Prize That Became a Prison
+          // (the Dawn Hunt documentary, ccr-1ecbd2a4) 4,065, plus the Tripo skill. Each row: the branch's name on a chip, its line
+          // count under it, its book (thickness by lines) in the right column.
+          const B = [['main', 4224, C.TEAL], ['the AI films', 4213, C.ORANGE], ['Oren', 4898, '#7D6BA8'], ['The Prize That Became a Prison', 4065, '#C2584F']];
+          const gx = 120, gy = 300, ex = 560;
+          line(g, gx, gy, gx + 200, gy, 12, INK); line(g, gx, gy, gx + 200, gy, 6, '#6A7180'); g.beginPath(); g.arc(gx, gy, 20, 0, 7); MKD.fs(g, '#FFFFFF', 4.6);
           B.forEach(([n, lines, col], i) => {
             const k = seg(t, T.drifted + 0.15 + i * 0.25, T.drifted + 0.75 + i * 0.25, 'outCubic'); if (k <= 0) return;
-            const by = 220 + i * 210, bx = 1120;
-            g.beginPath(); g.moveTo(gx + 230, gy); g.bezierCurveTo(gx + 450, gy, gx + 420, by, lerp(gx + 230, bx - 300, k), by); g.lineWidth = 12; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
+            const by = 200 + i * 220;
+            g.beginPath(); g.moveTo(gx + 200, gy); g.bezierCurveTo(gx + 380, gy, gx + 340, by, lerp(gx + 200, ex, k), by); g.lineWidth = 12; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
             if (k > 0.6) { g.save(); g.globalAlpha *= seg(k, 0.6, 1);
-              MK.chip(g, n, bx - 310, by, { px: 46, color: col, align: 'left' });
-              MKD.book(g, bx + 170, by + 60, 0.9, { thick: (lines - 3600) / 1300 * 140, title: 'cines-engine', w: 340, color: col, titlePx: 36 });
-              MKD.text(g, lines.toLocaleString('en-GB') + ' lines', bx + 360, by + 20, { px: 48, weight: 900 }); g.restore(); }
+              MK.chip(g, n, ex + 10, by, { px: 44, color: col, align: 'left' });
+              MKD.text(g, lines.toLocaleString('en-GB') + ' lines', ex + 22, by + 76, { px: 48, weight: 900 });
+              MKD.book(g, 1620, by + 70, 0.9, { thick: (lines - 3600) / 1300 * 140, title: 'cines-engine', w: 340, color: col, titlePx: 36 });
+              g.restore(); }
           });
         } },
       // ---------------------------------------------------------------- 274 lessons outside the book
