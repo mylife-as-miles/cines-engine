@@ -376,6 +376,12 @@
       g.fillStyle = white; g.fill(p); g.save(); g.clip(p);
       polyline(g, quadPts([mx - w, my + h * 0.42], [mx, my + h * 0.05], [mx + w, my + h * 0.42], 8), lw * 0.55);
       [-0.55, -0.18, 0.18, 0.55].forEach(t => polyline(g, [[mx + t * w, my - h], [mx + t * w, my + h]], lw * 0.5)); g.restore(); strokeP(g, p, lw * 0.85);
+    } else if (m.k === 'tongue_side') {   // concentrating: a small closed mouth, the tongue poking out of the facing-side corner (Your Mum Discovers WhatsApp)
+      const p = new Path2D(); p.moveTo(mx - w, my + 0.012 * R); p.quadraticCurveTo(mx - w * 0.1, my + 0.04 * R, mx + w, my - 0.012 * R);
+      const tx = mx + w * 0.78, ty = my - 0.004 * R, tg = new Path2D();
+      tg.moveTo(tx - 0.058 * R, ty + 0.004 * R); tg.bezierCurveTo(tx - 0.06 * R, ty + 0.085 * R, tx + 0.05 * R, ty + 0.12 * R, tx + 0.075 * R, ty + 0.05 * R); tg.quadraticCurveTo(tx + 0.07 * R, ty - 0.005 * R, tx + 0.02 * R, ty - 0.018 * R); tg.closePath();
+      fs(g, tg, C.tongue, lw * 0.8); polyline(g, quadPts([tx - 0.008 * R, ty + 0.012 * R], [tx + 0.004 * R, ty + 0.05 * R], [tx + 0.03 * R, ty + 0.07 * R], 5), lw * 0.45);
+      strokeP(g, p, lw * 0.85);
     } else if (m.k === 'scream') {
       const h = (m.h || 0.14) * R, p = new Path2D();
       // ref 01 'scared': a wide open mouth, top lip arched up, the upper teeth showing, the tongue low
@@ -499,12 +505,14 @@
     if (ch.browAdj || ch.young) E = faceAdjust(E, ch);
     hair(g, ch, F, true);
     fs(g, circ(0, 0, 100), F.skinC, F.lw);
-    if (ch.blush) blush(g, ch, F, G);
+    if (ch.blush) blush(g, ch, F, G); else if (E.rosy) blush(g, { skin: ch.skin, blush: C.blush }, F, G);   // E.rosy: rosy cheeks for anyone
     if (ch.beard) beardJaw(g, ch, F, G);
+    if (ch.stubble) stubbleJaw(g, ch, F, G);
     face(g, 100, o, F, E, G);
     if (ch.lashes) lashes(g, F, G, E, o.blink);
     if (ch.mole) { g.fillStyle = F.c('#4A2E22'); g.fill(circ(G.mouthX + 30, G.eyeY + 37, 3.4)); }
     if (ch.beard || ch.moustache) moustache(g, ch.moustache || ch.beard, F, G, !!ch.beard || !!ch.moustacheSmall);
+    if (ch.walrus) walrus(g, ch.walrus, F, G);
     if (ch.goatee) goatee(g, ch.goatee, F, G);
     hair(g, ch, F, false);
     if (ch.hat) hat(g, ch, F);
@@ -512,7 +520,7 @@
     if (ch.hoops) hoops(g, ch.hoops, F);
     if (ch.studs) studs(g, ch.studs, F);
     brows(g, 100, o, F, E, G);
-    if (ch.glasses === 'cat') catGlasses(g, F, G, ch.glassesC); else if (ch.glasses) glasses(g, F, G);
+    if (ch.glasses === 'cat') catGlasses(g, F, G, ch.glassesC); else if (ch.glasses) { if (o.glassesDown) glassesLow(g, F, G, o.glassesDown); else glasses(g, F, G); }
     if (o.headset) headset(g, F, G);
     if (o.zip != null) zipper(g, F, G, o.zip);
     if (o.sweat > 0) sweatDrops(g, F, G, o.sweat, o.sweatPhase);
@@ -880,7 +888,10 @@
     g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
     if (o.glow) { const gr = g.createRadialGradient(0, 0, 10, 0, 0, 90); gr.addColorStop(0, rgba(C.phoneGlow, 0.7 * o.glow)); gr.addColorStop(1, rgba(C.phoneGlow, 0)); g.fillStyle = gr; g.fillRect(-90, -90, 180, 180); }
     const body = rrect(-20, -37, 40, 74, 8); fs(g, body, tc(o, C.phone), lw);
-    if (o.screen !== 0) { const sc = rrect(-15, -31, 30, 60, 4); g.fillStyle = o.glow ? mix(C.phoneScreen, '#FFFFFF', 0.35 * o.glow) : C.phoneScreen; g.fill(sc); g.save(); g.clip(sc); g.fillStyle = 'rgba(255,255,255,0.45)'; g.fill(P([[-20, 6], [20, -26], [20, -14], [-20, 18]])); g.restore(); strokeP(g, sc, lw * 0.5); }
+    if (o.screen !== 0) { const sc = rrect(-15, -31, 30, 60, 4); g.fillStyle = o.glow ? mix(C.phoneScreen, '#FFFFFF', 0.35 * o.glow) : C.phoneScreen; g.fill(sc);
+      if (o.screenDraw) { g.save(); g.clip(sc); o.screenDraw(g, 30, 60); g.restore(); }   // the caller's screen (opts.phoneScreen): drawn centred, 30 x 60, no glare
+      else { g.save(); g.clip(sc); g.fillStyle = 'rgba(255,255,255,0.45)'; g.fill(P([[-20, 6], [20, -26], [20, -14], [-20, 18]])); g.restore(); }
+      strokeP(g, sc, lw * 0.5); }
     g.restore();
   };
   PROPS.phoneFlat = function (g, x, y, o) {   // lying on a table, seen from above at an angle
@@ -1048,6 +1059,7 @@
     if (F.phoneGlow && pr.k === 'phone' && o.glow == null) o.glow = F.phoneGlow;
     if (pr.align && pr.hand) o.a = (pr.a || 0) + PI - (pr.hand === 'L' ? J.armL : J.armR).ha;   // a stick prop (bowl/bristles toward -y) along the forearm
     if (pr.tipLen) { const q = rot([0, -pr.tipLen * (pr.s || 1)], o.a || 0), m0 = g.getTransform().transformPoint(new DOMPoint(at[0] + q[0], at[1] + q[1])); F.tool = [m0.x, m0.y]; }
+    if (pr.k === 'phone' || pr.k === 'phoneFlatHeld') { const m1 = g.getTransform().transformPoint(new DOMPoint(at[0], at[1])); F.phoneAt = [m1.x, m1.y]; if (pr.k === 'phone' && F.opts && F.opts.phoneScreen) o.screenDraw = F.opts.phoneScreen; }   // anchors.phone
     const fn = PROPS[pr.k]; if (!fn) return;
     const m = g.getTransform();
     if (fn.unmirror && m.a * m.d - m.b * m.c < 0) { g.save(); g.translate(at[0], at[1]); g.scale(-1, 1); fn(g, 0, 0, Object.assign(o, { a: -(o.a || 0) })); g.restore(); }   // keep its print readable when facing -1
@@ -1069,6 +1081,7 @@
   // adult: arm targets and props above the shoulders are carried over to the bigger head, props in the hands grow (AG.prop).
   function figure(g, who, opts) {
     opts = opts || {};
+    if (opts.frameX != null && !opts._framed) return framed(g, who, opts);   // only the part on the facing side of a door frame's edge shows
     if (!opts._inLayer && ((opts.alpha != null && opts.alpha < 1) || opts.silhouette)) return layered(g, who, opts);   // drawn on its own layer, then composited
     const BW = buildWho(who, opts), AG = BW.AG;
     let ch = BW.ch;
@@ -1091,7 +1104,7 @@
     const facing = opts.facing === -1 ? -1 : 1, sc = (opts.scale || 1) * (ch.h || 1);
     const tint = opts.tint || null, cache = {};
     const c = tint ? (h => cache[h] || (cache[h] = mul(h, tint))) : (h => h);
-    const F = { g, ch, c, skinC: c(ch.skin), browC: c(ch.brow || INK), tint, opts, M0: g.getTransform(), back, phoneGlow: opts.phoneGlow };
+    const F = { g, ch, c, skinC: c(ch.skin), browC: c(ch.brow || INK), tint, opts, M0: g.getTransform(), back, phoneGlow: opts.phoneGlow, pose };
     F.lw = (opts.lw ? opts.lw / sc : LW.figure / (ch.h || 1)) / kb; F.ld = F.lw * LW.detail / LW.figure;
     if (AG) { F.hlk = 1 / AG.hand; F.shoeK = shoeK; }
     const light = (opts.light == null ? 1 : opts.light) * facing;   // screen side the light comes from, in body space
@@ -1267,7 +1280,8 @@
       if (opts.look == null) look = [dxb / dd, dy / dd];
     }
     const lw0 = F.lw, ld0 = F.ld; if (hr !== 1) { F.lw /= hr; F.ld /= hr; }
-    const ho = { expr: opts.expr || pose.expr || 'neutral', face: opts.face || pose.face, look, blink: opts.blink, mouth: opts.mouth, turn, nod: opts.nod != null ? opts.nod : (hd.nod || 0), marks: opts.marks, headset: opts.headset || pose.headset || BW.headset };
+    const ho = { expr: opts.expr || pose.expr || 'neutral', face: opts.face || pose.face, look, blink: opts.blink, mouth: opts.mouth, turn, nod: opts.nod != null ? opts.nod : (hd.nod || 0), marks: opts.marks, headset: opts.headset || pose.headset || BW.headset,
+      glassesDown: opts.glassesDown != null ? opts.glassesDown : pose.glassesDown };
     const sweat = opts.sweat != null ? opts.sweat : pose.sweat, zip = opts.zip != null ? opts.zip : pose.zip;
     if (sweat > 0) { ho.sweat = Math.min(1, sweat); ho.sweatPhase = opts.sweatPhase != null ? opts.sweatPhase : opts.phase; }
     if (zip != null) ho.zip = zip;
@@ -1299,6 +1313,8 @@
     }
     if (back) out.back = true;
     if (F.pileTop) out.pileTop = F.pileTop;
+    if (F.phoneAt) out.phone = F.phoneAt;   // the held phone's centre
+    if (pose.frameEdge) out.frameEdge = wp(pose.frameEdge);   // lean_in: where a door frame's edge shows his head and shoulders
     g.restore();
     return out;
   }
@@ -3029,6 +3045,451 @@
     lashes: 1, studs: C.gold, browAdj: { lift: 0.02, arch: 0.06, thick: 0.85 }, h: 1, wk: 0.97,   // the hero's height: the sets' anchors fit her as they fit him
     ages: { kid: { kind: 'kid' }, teen: { kind: 'teen' } },
     variants: { puffs: { hair: HER_HAIR.puffs }, twists: { hair: HER_HAIR.twists }, wrap: { hair: HER_HAIR.wrap }, cream: { skin: C.skin } } };
+
+  // ================================================================ YOUR MUM DISCOVERS WHATSAPP additions (2026-12): Mum's acting with her first
+  // smartphone, the international family (dad, sis, aunt, cousin), small props (the rose, the waving cat, the lemon, the tomato, the kettle).
+  // Old ids, poses, options and props draw exactly as before.
+  Object.assign(C, {
+    // the family: a range of skin tones, simple contemporary clothes, nothing regional
+    dadSkin: '#D7A57D', dadHair: '#3E3532', dadHairHi: '#6B5F59', dadHairGrey: '#B3ACA5', dadKnit: '#3F5E8C', dadKnitSh: '#334E76', dadShirt: '#F4F2EC', dadTrousers: '#5B5B63', dadTrousersSh: '#4B4B52',
+    sisHair: '#272020', sisHairHi: '#564A48', sisKnit: '#F2B93F', sisKnitSh: '#D9A02E', sisJeans: '#8FB2D8', sisJeansSh: '#7B9EC6', sisJeansCuff: '#A6C4E2',
+    auntSkin: '#A9714C', auntHair: '#8E3B2C', auntHairSh: '#722E23', auntHairHi: '#B35C45', auntTop: '#C9447D', auntTopSh: '#AD376A', auntScarf: '#F4C24F', auntScarfSh: '#DCA63A', auntScarfDot: '#E0603F',
+    auntTrousers: '#34343C', auntTrousersSh: '#2A2A31',
+    cousSkin: '#895939', cousHair: '#1E1816', cousBeanie: '#C4573C', cousBeanieSh: '#A6452F', cousBeanieHi: '#DC7A5D', cousJacket: '#7C8653', cousJacketSh: '#6A7346', cousRib: '#C4573C',
+    cousJeans: '#3F4B5E', cousJeansSh: '#343E4F', cousPhones: '#35373F', cousPhonesHi: '#5C5F6A',
+    // props
+    rose: '#F27BAA', roseHi: '#F9AFCB', roseMid: '#F592BA', roseSh: '#D85A8E', roseDeep: '#B9437A', stem: '#5FA052', stemSh: '#4C8743',
+    lemon: '#F8D748', lemonSh: '#E5BC2C', lemonHi: '#FFF3AE', lemonPith: '#FFF8D8', leafGreen2: '#6FAE4E', leafGreen2Sh: '#5A9440', halo: '#F6CF4E', haloHi: '#FFF2B0',
+    tomato: '#E5533F', tomatoSh: '#C44231', tomatoHi: '#F69482', calyx: '#5E9E45', calyxSh: '#4C863A',
+    kettle: '#D9524A', kettleSh: '#B8433C', kettleHi: '#EF8178', kettleMetal: '#BFC5CB', kettleMetalSh: '#9DA4AB', kettleBlack: '#34363D',
+    catWhite: '#FFFDF8', catSh: '#ECE4D6', catEar: '#F3A9B6', catCollar: '#D9473F', catBell: '#F2C04E', catSpot: '#F0A04B', catSpot2: '#4A4140', coin: '#F2C04E', coinSh: '#D6A136',
+    notebook: '#E9766A', notebookSh: '#CF5F54', page: '#FFFDF4', pageLine: '#C5D7EA', handInk: '#3E5E9E', spiral: '#9AA0A6',
+  });
+  const GLITTER = ['#F6C94B', '#F49AC1', '#FFFFFF', '#C7A6F2', '#8FE3F0', '#F7E07A'];
+  Object.assign(TOPS, {
+    sweater: { sw: 78, hw: 90, hem: 6, arm: 47, cuff: 20, sleeve: 'long' },   // Dad's knitted V-neck over a shirt collar, ribbed hem and cuffs
+    knit: { sw: 72, hw: 76, hem: 2, arm: 43, cuff: 20, sleeve: 'long' },       // a chunky crew-neck jumper, ribbed neck, cuffs and hem
+    blouse: { sw: 73, hw: 84, hem: 8, arm: 43, cuff: 14, sleeve: 'long' },     // the aunt's blouse with a silk scarf knotted at the neck
+    bomber: { sw: 81, hw: 84, hem: 12, arm: 49, cuff: 20, sleeve: 'long' },    // an open bomber jacket over a tee: ribbed collar, cuffs and hem
+  });
+  // ---- the family. Mum is the Seven Days 'mum' and "you" the 'hero'; these four are new, each with a silhouette of their own for chat avatars:
+  // dad (balding, a dark horseshoe of curls going grey, a big moustache), sis (a sleek black bob with a fringe), aunt (big auburn waves, gold
+  // hoops), cousin (a rust beanie with a bobble, stubble, headphones round his neck).
+  Object.assign(CAST, {
+    dad: { skin: C.dadSkin, top: { k: 'sweater', c: C.dadKnit, sh: C.dadKnitSh, under: C.dadShirt, rib: C.dadKnitSh, cuffC: C.dadKnitSh }, bottom: { k: 'trousers', c: C.dadTrousers, sh: C.dadTrousersSh, crease: 1, w: 50 },
+      shoes: { k: 'dress', c: '#6B4A35', sole: '#3E2B1F' }, hair: { k: 'horseshoe', c: C.dadHair, hi: C.dadHairHi, grey: C.dadHairGrey }, walrus: C.dadHair,
+      browAdj: { lift: -0.01, arch: -0.04, thick: 1.6 }, brow: C.dadHair, h: 1.03, wk: 1.1 },
+    sis: { skin: C.skin, top: { k: 'knit', c: C.sisKnit, sh: C.sisKnitSh, rib: C.sisKnitSh, cuffC: C.sisKnitSh }, bottom: { k: 'jeans', c: C.sisJeans, sh: C.sisJeansSh, cuff: C.sisJeansCuff, fly: 1 },
+      shoes: { k: 'trainer', c: '#FFFFFF', sole: '#FFFFFF', stripes: C.sisKnit, laces: C.sisKnitSh }, hair: { k: 'bob', c: C.sisHair, hi: C.sisHairHi }, lashes: 1, studs: C.gold,
+      browAdj: { lift: 0.01, arch: 0.06, thick: 0.85 }, brow: C.sisHair, h: 0.95, wk: 0.95 },
+    aunt: { skin: C.auntSkin, top: { k: 'blouse', c: C.auntTop, sh: C.auntTopSh, scarf: C.auntScarf, scarfSh: C.auntScarfSh, scarfDot: C.auntScarfDot }, bottom: { k: 'trousers', c: C.auntTrousers, sh: C.auntTrousersSh, w: 54 },
+      shoes: { k: 'flat', c: C.auntTopSh }, hair: { k: 'bigwave', c: C.auntHair, sh: C.auntHairSh, hi: C.auntHairHi }, hoops: C.gold, lashes: 1, blush: C.blush,
+      browAdj: { lift: 0.03, arch: 0.1, thick: 0.95 }, brow: '#3A2420', h: 0.96, wk: 1.12 },
+    cousin: { skin: C.cousSkin, top: { k: 'bomber', c: C.cousJacket, sh: C.cousJacketSh, under: C.white, rib: C.cousRib, cuffC: C.cousRib }, bottom: { k: 'jeans', c: C.cousJeans, sh: C.cousJeansSh, cuff: '#55637A', fly: 1 },
+      shoes: { k: 'trainer', c: '#FFFFFF', sole: '#FFFFFF', toe: '#FFFFFF', laces: C.cousRib }, hair: { k: 'beanie', c: C.cousBeanie, sh: C.cousBeanieSh, hi: C.cousBeanieHi, hair: C.cousHair },
+      stubble: C.cousHair, headphones: C.cousPhones, browAdj: { lift: -0.01, thick: 1.25 }, brow: C.cousHair, h: 1.02, wk: 1.04 },
+  });
+  WHO_ALIAS.sister = 'sis'; WHO_ALIAS.auntie = 'aunt'; WHO_ALIAS.husband = 'dad';
+
+  // ---- faces: rosy cheeks (E.rosy), the walrus moustache, stubble, glasses pushed down the nose
+  function walrus(g, col, F, G) {   // a big bushy moustache over the top lip, its ends drooping; the mouth stays clear below it
+    const mx = G.mouthX, y = G.eyeY + 34, k = G.mouthK, p = new Path2D();
+    p.moveTo(mx, y - 4); p.bezierCurveTo(mx + 14 * k, y - 12, mx + 34 * k, y - 10, mx + 42 * k, y + 2); p.bezierCurveTo(mx + 48 * k, y + 10, mx + 46 * k, y + 20, mx + 40 * k, y + 24);
+    p.bezierCurveTo(mx + 34 * k, y + 14, mx + 22 * k, y + 10, mx, y + 10); p.bezierCurveTo(mx - 22 * k, y + 10, mx - 34 * k, y + 14, mx - 40 * k, y + 24);
+    p.bezierCurveTo(mx - 46 * k, y + 20, mx - 48 * k, y + 10, mx - 42 * k, y + 2); p.bezierCurveTo(mx - 34 * k, y - 10, mx - 14 * k, y - 12, mx, y - 4); p.closePath();
+    fs(g, p, F.c(col), F.lw * 0.8);
+    [[-24, -2, -20, 7], [-10, -4, -8, 6], [10, -4, 8, 6], [24, -2, 20, 7]].forEach(([x0, y0, x1, y1]) => polyline(g, [[mx + x0 * k, y + y0], [mx + x1 * k, y + y1]], F.ld * 0.55, F.c(mix(col, '#FFFFFF', 0.25))));
+  }
+  function stubbleJaw(g, ch, F, G) {   // a short beard shadow round the jaw and the top lip, inside the head
+    const mx = G.mouthX, col = F.c(mix(ch.skin, ch.stubble, 0.55)), y = G.eyeY + 47;
+    g.save(); g.clip(circ(0, 0, 100));
+    g.fillStyle = col; g.fill(spl([[101, 8, 1], [100, 44], [84, 82], [46, 106], [mx, 114], [-46, 106], [-84, 82], [-100, 44], [-101, 8, 1], [-86, 12, 1], [-80, 46], [-56, 70], [mx - 20, y + 16], [mx + 20, y + 16], [56, 70], [80, 46], [86, 12, 1]], true, 0.9));
+    g.fill(spl([[mx - 30, y - 6], [mx, y - 14], [mx + 30, y - 6], [mx + 22, y - 1], [mx, y - 6], [mx - 22, y - 1]], true, 0.9));
+    g.fillStyle = F.c(mix(ch.skin, ch.stubble, 0.75)); const r = rng('stubble'); for (let i = 0; i < 26; i++) { const a = PI * (0.12 + 0.76 * r()), rr = 72 + r() * 24; g.fill(circ(Math.cos(a) * rr, Math.sin(a) * rr * 0.98 + 6, 1.6)); }
+    g.restore();
+  }
+  function glassesLow(g, F, G, k) {   // the round glasses pushed down the nose: the lenses lower, the arms still up to the ears; the eyes look over them
+    const d = 15 * (k === true ? 1 : clamp(+k || 0, 0, 1.6)), y = G.eyeY + d, r = 24, lw = F.lw * 0.85, rx = s => r * G.kx(s);
+    [-1, 1].forEach(s => { const p = ell(G.ex(s) - s * 2, y, rx(s), r * 0.94); g.fillStyle = 'rgba(255,255,255,0.22)'; g.fill(p); strokeP(g, p, lw); const ox = G.ex(s) - s * 2 + s * rx(s); if (s * (s * 97 - ox) > 2) polyline(g, [[ox, y - 4], [s * 97, G.eyeY - 6]], lw * 0.8); });
+    polyline(g, quadPts([G.ex(-1) + 2 + rx(-1), y - 2], [G.fx, y - 9], [G.ex(1) - 2 - rx(1), y - 2], 6), lw * 0.8);
+  }
+  Object.assign(EXPR, {
+    delighted: { brows: { lift: 0.14, tilt: 0.05, arch: 0.38 }, eyes: { r: 1.1, pupil: 1.34, gloss: 1 }, mouth: { k: 'grin', w: 0.31 }, rosy: 1 },   // over the moon at the phone
+    proud_mum: { brows: { lift: 0.12, tilt: -0.02, arch: 0.38 }, eyes: { k: 'happy' }, mouth: { k: 'smile', w: 0.31, c: 0.15 }, rosy: 1, cheeks: 1 },   // beaming, showing everyone
+    cheeky: { browL: { lift: -0.03, tilt: -0.05, arch: 0.1 }, browR: { lift: 0.13, tilt: 0, arch: 0.38 }, eyeL: { k: 'happy' }, eyes: { r: 1.03, pupil: 1.1, gloss: 1 }, mouth: { k: 'smirk', w: 0.2 } },   // a wink and a smirk
+    concentrate: { brows: { lift: -0.04, tilt: -0.08, arch: 0.08, thick: 1.15 }, crease: 1, eyes: { lid: 0.34, lidTilt: 0, pupil: 1 }, look: [0.25, 0.85], mouth: { k: 'tongue_side', w: 0.12 } },   // tongue out, typing
+    squint: { brows: { lift: -0.03, tilt: -0.06, arch: 0.1, thick: 1.1 }, crease: 1, eyes: { lid: 0.48, lidTilt: -0.04, lower: 0.26, pupil: 1 }, look: [0.75, 0.05], mouth: { k: 'wavy', w: 0.12 } },   // reading far away
+  });
+
+  // ---- hair (head space, R = 100): 'back' is the layer behind the head in a front view
+  function curlMass(g, F, cs, col, grey, hi) {   // circles unioned into one inked mass; cs: [x, y, r, grey?]
+    g.strokeStyle = INK; g.lineWidth = F.lw * 2; cs.forEach(q => g.stroke(circ(q[0], q[1], q[2])));
+    cs.forEach(q => { g.fillStyle = F.c(q[3] && grey ? grey : col); g.fill(circ(q[0], q[1], q[2])); });
+    if (hi) { g.strokeStyle = F.c(hi); g.lineWidth = F.ld * 0.8; cs.forEach((q, i) => { if (i % 2) return; const p = new Path2D(); p.arc(q[0], q[1] + 2, q[2] * 0.5, 0.5, 2.5); g.stroke(p); }); }
+  }
+  const SHOE_CURLS = s => [[s * 89, -50, 13, 1], [s * 101, -38, 14, 1], [s * 106, -18, 15], [s * 105, 2, 14], [s * 99, 20, 13], [s * 92, 34, 11], [s * 93, -14, 12], [s * 92, 10, 11]];
+  HAIR2.horseshoe = function (g, hr, F, back) {   // bald on top, a thick horseshoe of curls round the sides, grey at the temples, a shine on the crown
+    if (back) return;
+    [-1, 1].forEach(s => curlMass(g, F, SHOE_CURLS(s), hr.c, hr.grey, hr.hi));
+    g.save(); g.strokeStyle = F.c('#FFFFFF'); g.globalAlpha *= 0.75; g.lineWidth = 7; g.lineCap = 'round'; const p = new Path2D(); p.arc(-8, -8, 84, PI * 1.24, PI * 1.42); g.stroke(p); g.restore();
+  };
+  const BOB_OUT = [[-114, 64, 1], [-120, 20], [-120, -40], [-106, -92], [-64, -124], [0, -132], [64, -124], [106, -92], [120, -40], [120, 20], [114, 64, 1]];
+  HAIR2.bob = function (g, hr, F, back) {   // a sleek chin-length bob, cut straight, a blunt fringe
+    const col = F.c(hr.c);
+    if (back) { const p = spl(BOB_OUT.concat([[60, 66, 1], [0, 66, 1], [-60, 66, 1]]), true, 0.9); fs(g, p, col, F.lw); return; }
+    const p = spl(BOB_OUT.concat([[88, 64, 1], [90, 16], [86, -26], [76, -46, 1], [30, -50], [-30, -50], [-76, -46, 1], [-86, -26], [-90, 16], [-88, 64, 1]]), true, 0.9);
+    fs(g, p, col, F.lw);
+    g.save(); g.clip(p); g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = 6; g.lineCap = 'round';
+    [[[-82, -96], [-40, -116], [4, -118]], [[96, -40], [104, 4], [102, 40]]].forEach(q => g.stroke(spl(q, false)));
+    g.restore();
+    [[-46, -50, -50, -66], [8, -50, 6, -70], [52, -50, 54, -64]].forEach(([x0, y0, x1, y1]) => polyline(g, [[x0, y0], [x1, y1]], F.ld * 0.8));   // the fringe's cut
+  };
+  HAIR2.bigwave = function (g, hr, F, back) {   // big auburn waves to the shoulders, a swept fringe
+    const col = F.c(hr.c), sh = F.c(hr.sh || hr.c);
+    const mass = spl([[0, -158], [52, -152], [96, -128], [134, -88], [148, -40], [146, 10], [154, 52], [140, 92], [104, 116], [80, 96], [62, 112], [40, 90],
+      [-40, 90], [-62, 112], [-80, 96], [-104, 116], [-140, 92], [-154, 52], [-146, 10], [-148, -40], [-134, -88], [-96, -128], [-52, -152]], true, 1);
+    if (back) {
+      fs(g, mass, col, F.lw);
+      g.save(); g.clip(mass); g.fillStyle = sh; g.fill(spl([[110, -100], [160, -40], [160, 120], [100, 120], [120, 40], [124, -30]], true));
+      g.strokeStyle = sh; g.lineWidth = F.ld * 1.4; [[[-130, -40], [-116, 10], [-134, 60]], [[-110, 40], [-98, 74], [-112, 104]], [[124, 20], [134, 60], [118, 96]]].forEach(q => g.stroke(spl(q, false))); g.restore();
+      return;
+    }
+    const p = spl([[-112, 80, 1], [-118, 30], [-120, -30], [-108, -86], [-70, -122], [-10, -138], [52, -132], [98, -104], [118, -58], [120, 0], [116, 80, 1],
+      [94, 80, 1], [96, 30], [90, -12], [74, -42], [44, -50], [14, -42], [-14, -54], [-46, -70], [-72, -62], [-88, -36], [-94, 10], [-92, 80, 1]], true, 0.9);
+    fs(g, p, col, F.lw);
+    g.save(); g.clip(p); g.fillStyle = sh; g.fill(spl([[-14, -54], [-46, -70], [-72, -62], [-90, -30], [-60, -96], [-10, -108], [30, -80]], true));
+    g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = F.ld * 1.1; [[[-60, -112], [-10, -122], [40, -112]], [[60, -110], [96, -80], [108, -30]], [[-100, -20], [-108, 30], [-100, 70]]].forEach(q => g.stroke(spl(q, false)));
+    g.restore();
+    strokeP(g, spl([[100, -40], [70, -84], [20, -100], [-30, -92]], false), F.ld);
+  };
+  HAIR2.beanie = function (g, hr, F, back) {   // a knitted beanie with a turned-up cuff and a bobble; short hair at the temples
+    if (back) return;
+    if (hr.hair) [-1, 1].forEach(s => fs(g, spl([[s * 99, 18, 1], [s * 103, -14], [s * 100, -40], [s * 86, -44], [s * 88, -14], [s * 92, 18, 1]], true, 0.9), F.c(hr.hair), F.lw * 0.8));
+    puff(g, F, 0, -170, 26, F.c(hr.hi || hr.c), F.c(hr.c), 'bobble');
+    const dome = spl([[-104, -58, 1], [-104, -100], [-82, -140], [-40, -160], [0, -164], [40, -160], [82, -140], [104, -100], [104, -58, 1]], true, 0.9);
+    fs(g, dome, F.c(hr.c), F.lw);
+    g.save(); g.clip(dome); g.fillStyle = F.c(hr.sh); g.fill(spl([[60, -170], [120, -120], [120, -40], [86, -60], [84, -120]], true));
+    g.strokeStyle = F.c(hr.sh); g.lineWidth = F.ld * 0.9; for (let x = -84; x <= 84; x += 21) g.stroke(spl([[x, -60], [x * 0.92, -112], [x * 0.5, -160]], false)); g.restore(); strokeP(g, dome, F.lw);
+    const cuff = new Path2D(); cuff.moveTo(-108, -30); cuff.quadraticCurveTo(0, -48, 108, -30); cuff.lineTo(106, -78); cuff.quadraticCurveTo(0, -96, -106, -78); cuff.closePath();
+    fs(g, cuff, F.c(hr.c), F.lw);
+    g.save(); g.clip(cuff); g.strokeStyle = F.c(hr.sh); g.lineWidth = F.ld; for (let x = -100; x <= 100; x += 12) g.stroke(P([[x, -96], [x, -20]], false)); g.restore(); strokeP(g, cuff, F.lw);
+  };
+  Object.assign(HAIR_BACK, {
+    horseshoe: (g, hr, F) => curlMass(g, F, [[-96, -30, 17, 1], [-100, -6, 17], [-92, 20, 17], [-70, 40, 18], [-40, 52, 18], [-10, 56, 18], [20, 56, 18], [50, 50, 18], [76, 36, 18], [96, 12, 17], [100, -14, 17, 1], [94, -36, 15, 1]], hr.c, hr.grey, hr.hi),
+    bob: (g, hr, F) => { const p = spl(BOB_OUT.concat([[60, 68, 1], [0, 68, 1], [-60, 68, 1]]), true, 0.9); fs(g, p, F.c(hr.c), F.lw); g.save(); g.clip(p); g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = 6; g.stroke(spl([[-70, -100], [0, -118], [70, -100]], false)); g.restore(); },
+    bigwave: (g, hr, F, ch) => hair(g, ch, F, true),
+    beanie: (g, hr, F, ch) => { if (hr.hair) backCap(g, F, { c: hr.hair }, CAP_LOW); hair(g, Object.assign({}, ch, { hair: Object.assign({}, hr, { hair: null }) }), F, false); },
+  });
+
+  // ---- tops (torso detail space)
+  function ribBand(F, y0, y1, col, step) {   // a ribbed band across the torso between y0 and y1 (knit hems)
+    const g = F.g; g.save(); g.clip(F.torsoP); g.fillStyle = F.c(col); g.fillRect(-140, y0, 280, y1 - y0 + 30);
+    polyline(g, [[-140, y0], [140, y0]], F.ld); g.strokeStyle = F.c(mix(col, '#000000', 0.16)); g.lineWidth = F.ld * 0.7;
+    for (let x = -130; x <= 130; x += step || 11) g.stroke(P([[x, y0 + 4], [x, y1 + 20]], false)); g.restore();
+  }
+  function crewNeck(F, w, y0, col) {   // skin at the neck, a ribbed round band
+    const g = F.g, u = new Path2D(); u.moveTo(-w, -300); u.lineTo(-w, y0); u.quadraticCurveTo(0, y0 + 22, w, y0); u.lineTo(w, -300); u.closePath(); g.fillStyle = F.skinC; g.fill(u);
+    polyline(g, [[-w + 2, -282], [-w + 2, y0]], F.lw * 0.8); polyline(g, [[w - 2, -282], [w - 2, y0]], F.lw * 0.8);
+    tube(g, quadPts([-w - 10, y0 - 2], [0, y0 + 30], [w + 10, y0 - 2], 10), 11, F.c(col), F.lw * 0.8);
+  }
+  const TOP_DETAIL = {
+    sweater: (F, t) => {   // the V-neck: a white shirt collar inside a ribbed V, ribbed hem; a few knit stitches
+      const g = F.g, c = F.c, lw = F.lw, ld = F.ld;
+      neck(F, 18, -246);
+      fs(g, P([[-36, -260], [36, -260], [0, -176]]), c(t.under), 0);
+      [-1, 1].forEach(s => fs(g, P([[s * 3, -246], [s * 30, -266], [s * 34, -236], [s * 16, -222]]), c(t.under), lw * 0.75));
+      polyline(g, [[0, -240], [0, -184]], ld * 0.8);
+      tube(g, [[-38, -262], [0, -172], [38, -262]], 11, c(t.rib || t.sh), ld);
+      ribBand(F, t.hem - 24, t.hem, t.rib || t.sh);
+      g.save(); g.clip(F.torsoP); g.strokeStyle = c(t.sh); g.lineWidth = ld * 0.8;
+      [[-54, -140], [-58, -80], [54, -126], [60, -68], [-26, -100], [28, -60]].forEach(([x, y]) => g.stroke(P([[x - 5, y - 4], [x, y + 3], [x + 5, y - 4]], false))); g.restore();
+    },
+    knit: (F, t) => {   // crew neck, ribbed hem, a cable down each side of the front
+      const g = F.g, c = F.c;
+      crewNeck(F, 22, -256, t.rib || t.sh);
+      g.save(); g.clip(F.torsoP); g.strokeStyle = c(t.sh); g.lineWidth = F.ld * 1.1;
+      [-30, 30].forEach(x => { const p = new Path2D(); p.moveTo(x, -226); for (let y = -226; y < t.hem - 22; y += 4) p.lineTo(x + 7 * Math.sin((y + 226) / 9), y); g.stroke(p); }); g.restore();
+      ribBand(F, t.hem - 26, t.hem, t.rib || t.sh, 10);
+    },
+    blouse: (F, t) => {   // round neck, the silk scarf round the neck knotted to one side, its two ends hanging; soft folds
+      const g = F.g, c = F.c, lw = F.lw, ld = F.ld;
+      const u = new Path2D(); u.moveTo(-26, -300); u.lineTo(-26, -254); u.quadraticCurveTo(0, -232, 26, -254); u.lineTo(26, -300); u.closePath(); g.fillStyle = F.skinC; g.fill(u);
+      polyline(g, [[-21, -282], [-21, -254]], lw * 0.8); polyline(g, [[21, -282], [21, -254]], lw * 0.8);
+      [[-52, -150, -58, -60], [54, -140, 60, -50]].forEach(([x0, y0, x1, y1]) => polyline(g, [[x0, y0], [x1, y1]], ld * 0.75));
+      g.save(); g.clip(F.torsoP); polyline(g, [[-t.hw - 5, t.hem - 14], [t.hw + 5, t.hem - 14]], ld); g.restore();
+      const sc = c(t.scarf), dots = (p, x0, y0, w, h) => { g.save(); g.clip(p); motif(g, c(t.scarfDot || t.sh), x0, y0, w, h, 'dot', 18); g.restore(); };
+      const tailA = spl([[-30, -238], [-12, -236], [-20, -190], [-14, -150, 1], [-34, -160, 1], [-46, -150, 1], [-42, -196]], true, 0.9);
+      const tailB = spl([[-18, -236], [2, -234], [8, -196], [16, -166, 1], [-2, -172, 1], [-14, -160, 1], [-12, -200]], true, 0.9);
+      [tailA, tailB].forEach(p => { fs(g, p, sc, 0); dots(p, -60, -240, 90, 100); strokeP(g, p, lw * 0.8); });
+      const band = new Path2D(); band.moveTo(-40, -266); band.quadraticCurveTo(0, -246, 40, -266); band.quadraticCurveTo(44, -252, 38, -244); band.quadraticCurveTo(0, -224, -38, -244); band.quadraticCurveTo(-44, -252, -40, -266); band.closePath();
+      fs(g, band, sc, 0); dots(band, -50, -270, 100, 50); strokeP(g, band, lw * 0.8);
+      const knot = ell(-20, -240, 14, 11, -0.3); fs(g, knot, c(t.scarfSh || t.scarf), lw * 0.8);
+    },
+    bomber: (F, t) => {   // open at the front over a tee, a ribbed collar, a zip down each edge, ribbed hem; headphones round the neck if worn
+      const g = F.g, c = F.c, lw = F.lw, ld = F.ld, ch = F.ch;
+      neck(F, 18, -246);
+      const strip = new Path2D(); strip.moveTo(-32, -254); strip.quadraticCurveTo(0, -242, 32, -254); strip.quadraticCurveTo(28, -120, 26, t.hem); strip.lineTo(-24, t.hem); strip.quadraticCurveTo(-28, -120, -32, -254); strip.closePath();
+      g.fillStyle = c(t.under); g.fill(strip); polyline(g, quadPts([-19, -250], [0, -235], [19, -250], 6), ld);
+      ribBand(F, t.hem - 22, t.hem, t.rib || t.sh, 10);
+      g.fillStyle = c(t.under); g.fill(P([[-24, t.hem - 24], [26, t.hem - 24], [26, t.hem + 2], [-24, t.hem + 2]]));
+      [-1, 1].forEach(s => { polyline(g, quadPts([s * 32, -254], [s * 28, -120], [s * (s > 0 ? 26 : 24), t.hem], 8), lw * 0.85); g.save(); g.setLineDash([3, 5]); polyline(g, quadPts([s * 38, -246], [s * 34, -120], [s * 32, t.hem - 2], 8), ld * 0.8, c(t.sh)); g.restore(); });
+      tube(g, quadPts([-46, -262], [0, -246], [46, -262], 10), 15, c(t.rib || t.sh), lw * 0.8);
+      g.save(); g.strokeStyle = c(mix(t.rib || t.sh, '#000000', 0.16)); g.lineWidth = ld * 0.6; quadPts([-44, -262], [0, -246], [44, -262], 12).forEach(q => g.stroke(P([[q[0], q[1] - 6], [q[0], q[1] + 6]], false))); g.restore();
+      [-1, 1].forEach(s => polyline(g, [[s * 64, -96], [s * 56, -60]], ld));
+      if (ch.headphones) {   // resting round the neck, the cups on the collarbones
+        const hp = c(ch.headphones), hi = c(C.cousPhonesHi), band = quadPts([-40, -236], [0, -214], [40, -236], 10);
+        strokeP(g, P(band, false), 9 + lw * 2); strokeP(g, P(band, false), 9, hp);
+        [-1, 1].forEach(s => { g.save(); g.translate(s * 42, -244); g.rotate(s * 0.35); fs(g, rrect(-15, -20, 30, 40, 12), hp, lw * 0.9); fs(g, rrect(-8, -12, 16, 24, 6), hi, lw * 0.5); g.restore(); });
+      }
+    },
+  };
+  const torsoDetails0 = torsoDetails, torsoBack0 = torsoBack;
+  torsoDetails = function (F, t) { const d = TOP_DETAIL[t.k]; return d ? d(F, t) : torsoDetails0(F, t); };   // eslint-disable-line no-func-assign
+  torsoBack = function (F, t) {   // eslint-disable-line no-func-assign
+    torsoBack0(F, t);
+    if (t.k === 'sweater' || t.k === 'knit' || t.k === 'bomber') ribBand(F, t.hem - (t.k === 'knit' ? 26 : 22), t.hem, t.rib || t.sh, 10);
+    if (t.k === 'bomber') tube(F.g, quadPts([-46, -270], [0, -258], [46, -270], 10), 15, F.c(t.rib || t.sh), F.lw * 0.8);
+    if (t.k === 'blouse') tube(F.g, quadPts([-40, -270], [0, -256], [40, -270], 10), 14, F.c(t.scarf), F.lw * 0.8);
+  };
+
+  // ---- door frames: opts.frameX (a world x): only the part of the figure on its facing side shows (Dad leaning in, pose 'lean_in')
+  function framed(g, who, opts) {
+    const f = opts.facing === -1 ? -1 : 1, X = opts.frameX;
+    g.save(); g.beginPath(); if (f > 0) g.rect(X, -1e5, 2e5, 2e5); else g.rect(X - 2e5, -1e5, 2e5, 2e5); g.clip();
+    let out; try { out = figure(g, who, Object.assign({}, opts, { _framed: true })); } finally { g.restore(); }
+    return out;
+  }
+
+  // ---- props (world space). The new world props take POV.<prop>(g, x, y, scale, opts) or (g, x, y, {s, ...}) like POV.parcel.
+  const sArgs = (scale, o) => (scale && typeof scale === 'object') ? [scale.s || 1, scale] : [scale == null ? 1 : scale, o || {}];
+  function sparkle4(g, x, y, r, col, lw) { const p = new Path2D(); p.moveTo(x, y - r); p.quadraticCurveTo(x, y, x + r, y); p.quadraticCurveTo(x, y, x, y + r); p.quadraticCurveTo(x, y, x - r, y); p.quadraticCurveTo(x, y, x, y - r); p.closePath(); fs(g, p, col, lw); }
+  function twinkles(g, pts, t, col, lw) {   // 4-point sparkles that grow and shrink in turn; pts [x, y, r]
+    pts.forEach(([x, y, r], i) => { const k = t == null ? 1 : 0.45 + 0.55 * Math.abs(Math.sin(PI * (t * 1.3 + i * 0.37))); if (k > 0.05) sparkle4(g, x, y, r * k, col, lw); });
+  }
+  // glitter falling: o.w, o.h (the area, centred on x, top at y), o.t (seconds), o.n (count), o.speed, o.seed, o.size; drawn in the caller's space
+  PROPS.glitter = function (g, x, y, o) {
+    o = o || {}; const w = o.w || 400, h = o.h || 460, t = o.t || 0, n = o.n == null ? 60 : o.n, R = rng(o.seed || 'glitter'), sz = o.size || 1, sp = o.speed || 1;
+    g.save();
+    for (let i = 0; i < n; i++) {
+      const x0 = (R() - 0.5) * w, ph = R(), v = (70 + R() * 90) * sp, r = (2.6 + R() * 4.2) * sz, col = GLITTER[Math.floor(R() * GLITTER.length)], kind = R() < 0.5, spin = (R() - 0.5) * 6, sway = R() * TAU;
+      const yy = ((ph * h + v * t) % h + h) % h, xx = x0 + Math.sin(t * 1.7 + sway) * 8 * sz, tw = 0.55 + 0.45 * Math.abs(Math.sin(t * 3 + i));
+      g.save(); g.translate(x + xx, y + yy); g.rotate(spin * t + sway); g.globalAlpha *= Math.min(1, yy / (h * 0.08), (h - yy) / (h * 0.1));
+      if (kind) sparkle4(g, 0, 0, r * 1.5 * tw, col, 1.3 * sz); else { g.fillStyle = col; g.fill(P([[0, -r], [r * 0.7, 0], [0, r], [-r * 0.7, 0]])); g.lineWidth = 1.1 * sz; g.strokeStyle = 'rgba(28,28,28,0.55)'; g.stroke(P([[0, -r], [r * 0.7, 0], [0, r], [-r * 0.7, 0]])); }
+      g.restore();
+    }
+    g.restore();
+  };
+  // the morning rose: a sparkly pink rose on its stem. (x, y) = the bloom's centre; s = 1: the bloom ~160 px wide, the stem 240 px below.
+  // opts: t (seconds: twinkles and the glitter), glitter (true = 60 bits, or a count; o.area {w, h} where it falls, default 440 x 560 round the rose), stem (false hides it), sparkle (false: none)
+  function rose(g, x, y, scale, opts) {
+    const [s, o] = sArgs(scale, opts), lw = (o.lw || LW.figure * 0.85) / s, t = o.t, tc2 = h => tc(o, h);
+    const gl = o.glitter ? (o.glitter === true ? 60 : +o.glitter) : 0, area = o.area || { w: 440, h: 560 };
+    if (gl) PROPS.glitter(g, x, y - area.h * 0.42 * s, { w: area.w * s, h: area.h * s, t: t || 0, n: Math.round(gl * 0.65), seed: 'roseBack', size: s * 1.5 });
+    g.save(); g.translate(x, y); g.scale(s, s);
+    if (o.stem !== false) {
+      const stem = quadPts([2, 50], [-10, 150], [-2, 240], 10); tube(g, stem, 11, tc2(C.stem), lw);
+      const leaf = (bx, by, a, k) => { g.save(); g.translate(bx, by); g.rotate(a); g.scale(k, k); const lf = spl([[0, 0], [24, -18], [62, -16], [40, 6]], true, 0.9); fs(g, lf, tc2(C.stem), lw / k); g.save(); g.clip(lf); g.fillStyle = tc2(C.stemSh); g.fill(P([[0, 0], [62, -16], [62, 10], [0, 10]])); g.restore(); strokeP(g, lf, lw / k); polyline(g, quadPts([4, -2], [30, -10], [56, -14], 5), LW.detail * 0.7 / s / k); g.restore(); };
+      leaf(-6, 140, PI - 0.35, 1.1); leaf(-2, 180, -0.25, 1);
+      fs(g, P([[-6, 114], [-17, 108], [-6, 104]]), tc2(C.stem), lw * 0.7);
+    }
+    // sepals, the back ring of petals, the rolled cup with its spiral, two side petals and the front petal wrapping it
+    [[-34, 44, -0.7], [34, 44, 0.7], [0, 52, 0]].forEach(([sx, sy, a]) => { g.save(); g.translate(sx, sy); g.rotate(a); fs(g, P([[-10, -10], [10, -10], [0, 28]]), tc2(C.stem), lw * 0.8); g.restore(); });
+    const petal = (pts, col, shade) => { const p = spl(pts, true, 0.95); fs(g, p, tc2(col), 0); if (shade) { g.save(); g.clip(p); g.fillStyle = tc2(C.roseSh); g.fill(ell(shade[0], shade[1], shade[2], shade[3], shade[4] || 0)); g.restore(); } strokeP(g, p, lw); return p; };
+    petal([[-76, -14], [-80, -52], [-52, -82], [-16, -76], [2, -92], [24, -78], [58, -86], [82, -54], [78, -12], [44, 8], [-44, 8]], C.roseSh);
+    petal([[-50, -40], [-40, -66], [-6, -74], [30, -70], [52, -46], [40, -22], [0, -14], [-38, -22]], C.roseMid, [10, -12, 50, 16]);
+    const sp = new Path2D(); sp.moveTo(2, -46); sp.bezierCurveTo(-4, -56, 18, -60, 20, -48); sp.bezierCurveTo(22, -34, -14, -30, -20, -44); sp.bezierCurveTo(-26, -62, 10, -72, 34, -56); strokeP(g, sp, LW.detail * 1.1 / s, tc2(C.roseDeep));
+    petal([[-80, -30], [-78, 12], [-52, 46], [-12, 62], [-18, 22], [-42, -12]], C.rose, [-10, 60, 50, 18]);
+    petal([[80, -30], [78, 12], [52, 46], [12, 62], [18, 22], [42, -12]], C.roseMid, [10, 60, 50, 18]);
+    petal([[-50, -8], [-22, -26], [0, -18], [22, -26], [50, -8], [44, 30], [0, 66], [-44, 30]], C.rose, [0, 70, 56, 22]);
+    const curl = new Path2D(); curl.moveTo(-50, -8); curl.quadraticCurveTo(-24, -2, 0, -12); curl.quadraticCurveTo(24, -2, 50, -8); strokeP(g, curl, LW.detail * 0.9 / s);
+    g.save(); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 5; g.lineCap = 'round'; [[[-66, -18], [-58, 12], [-40, 36]], [[-30, -18], [-10, -20]], [[-34, -56], [-12, -64]], [[58, 8], [48, 30]]].forEach(q => g.stroke(spl(q, false))); g.restore();
+    if (o.sparkle !== false) twinkles(g, [[-74, -78, 16], [80, -66, 12], [30, -104, 9], [-92, 34, 9], [94, 30, 11]], t, '#FFFFFF', LW.detail * 0.85 / s);
+    g.restore();
+    if (gl) PROPS.glitter(g, x, y - area.h * 0.42 * s, { w: area.w * s, h: area.h * s, t: t || 0, n: gl - Math.round(gl * 0.65), seed: 'roseFront', size: s * 1.5 });
+  }
+  // the lucky waving cat: white, seated, a red collar and a gold bell, a plain gold coin in one paw, the other paw waving. (x, y) = the ground under it;
+  // s = 1: ~220 px tall. opts: t (seconds; the paw waves about once every 0.9 s), wave (false: paw still), shadow, tint, lw
+  function wavingCat(g, x, y, scale, opts) {
+    const [s, o] = sArgs(scale, opts), lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s, t = o.t || 0, tc2 = h => tc(o, h);
+    const ang = o.wave === false ? 0.1 : 0.12 + 0.34 * Math.sin(TAU * t / 0.9);
+    g.save(); g.translate(x, y); g.scale(s, s);
+    if (o.shadow) { g.fillStyle = o.shadow === true ? 'rgba(140,70,20,0.18)' : o.shadow; g.fill(ell(0, 0, 80, 10)); }
+    // the waving arm, behind the head's edge but in front of the body: drawn after the body
+    const body = spl([[-64, 0, 1], [-70, -40], [-60, -86], [-38, -106], [38, -106], [60, -86], [70, -40], [64, 0, 1]], true, 0.9);
+    fs(g, body, tc2(C.catWhite), 0); g.save(); g.clip(body); g.fillStyle = tc2(C.catSh); g.fill(spl([[40, -120], [80, -60], [80, 10], [44, 10], [52, -60]], true)); g.restore(); strokeP(g, body, lw);
+    [-1, 1].forEach(sd => fs(g, ell(sd * 36, -6, 20, 9), tc2(C.catWhite), lw * 0.8));   // the feet
+    // the coin in the near paw
+    fs(g, ell(-14, -50, 26, 20), tc2(C.coin), lw); strokeP(g, ell(-14, -50, 18, 13), ld * 0.9, tc2(C.coinSh));
+    fs(g, ell(-40, -50, 15, 13), tc2(C.catWhite), lw * 0.85); [-46, -38].forEach(px => polyline(g, [[px, -60], [px, -54]], ld * 0.7));
+    // the head
+    [-1, 1].forEach(sd => { const ear = P([[sd * 22, -196], [sd * 50, -228], [sd * 62, -180]]); fs(g, ear, tc2(sd < 0 ? C.catSpot : C.catWhite), lw); fs(g, P([[sd * 31, -197], [sd * 49, -218], [sd * 55, -186]]), tc2(C.catEar), 0); });
+    const head = ell(0, -156, 66, 56); fs(g, head, tc2(C.catWhite), 0);
+    g.save(); g.clip(head); g.fillStyle = tc2(C.catSpot); g.fill(ell(-46, -200, 34, 30)); g.fillStyle = tc2(C.catSpot2); g.fill(ell(44, -206, 18, 14)); g.fillStyle = tc2(C.catSh); g.fill(ell(50, -120, 30, 30)); g.restore(); strokeP(g, head, lw);
+    [-1, 1].forEach(sd => { polyline(g, quadPts([sd * 30, -158], [sd * 22, -170], [sd * 14, -158], 6), lw * 0.85); g.fillStyle = 'rgba(242,140,160,0.55)'; g.fill(ell(sd * 38, -138, 11, 6));
+      [[-4, 0], [2, 8]].forEach(([dy, da]) => polyline(g, [[sd * 48, -138 + dy], [sd * 78, -144 + dy + da]], ld * 0.8)); });
+    fs(g, P([[-6, -144], [6, -144], [0, -137]]), tc2(C.catEar), ld * 0.8);
+    polyline(g, [[0, -137], [0, -132]], ld * 0.8); polyline(g, quadPts([-10, -128], [-5, -124], [0, -131], 4), ld * 0.85); polyline(g, quadPts([0, -131], [5, -124], [10, -128], 4), ld * 0.85);
+    // the collar and the bell
+    const col = new Path2D(); col.moveTo(-46, -106); col.quadraticCurveTo(0, -88, 46, -106); col.lineTo(44, -96); col.quadraticCurveTo(0, -78, -44, -96); col.closePath(); fs(g, col, tc2(C.catCollar), lw * 0.8);
+    fs(g, circ(0, -80, 11), tc2(C.catBell), lw * 0.8); polyline(g, [[-6, -78], [6, -78]], ld * 0.7); g.fillStyle = INK; g.fill(circ(0, -73, 2));
+    // the waving paw: a forearm up from the shoulder, rocking about its elbow
+    g.save(); g.translate(48, -92); g.rotate(ang);
+    const arm = new Path2D(); arm.moveTo(-14, 6); arm.lineTo(-12, -62); arm.quadraticCurveTo(-14, -84, 4, -86); arm.quadraticCurveTo(20, -86, 18, -62); arm.lineTo(16, 6); arm.closePath();
+    fs(g, arm, tc2(C.catWhite), lw); [-5, 3, 11].forEach(px => polyline(g, [[px, -86], [px, -76]], ld * 0.75)); fs(g, ell(3, -66, 7, 6), tc2(C.catEar), 0);
+    g.restore();
+    if (o.wave !== false) [0, 1].forEach(k => { const p = new Path2D(); p.arc(70, -188, 24 + k * 12, -1.2 + ang * 0.6, -0.2 + ang * 0.6); strokeP(g, p, ld * 0.9); });
+    g.restore();
+  }
+  function lemonWheel(g, cx, cy, r, lw, o, ry) {   // a slice of lemon seen face-on (or squashed: ry)
+    const k = (ry || r) / r; g.save(); g.translate(cx, cy); g.scale(1, k);
+    fs(g, circ(0, 0, r), tc(o, C.lemon), lw); fs(g, circ(0, 0, r * 0.84), tc(o, C.lemonPith), 0);
+    for (let i = 0; i < 8; i++) { const a0 = TAU * i / 8 + 0.08, a1 = TAU * (i + 1) / 8 - 0.08, p = new Path2D(); p.moveTo(Math.cos((a0 + a1) / 2) * r * 0.1, Math.sin((a0 + a1) / 2) * r * 0.1); p.arc(0, 0, r * 0.74, a0, a1); p.closePath(); g.fillStyle = tc(o, C.lemonHi); g.fill(p); }
+    g.restore();
+  }
+  // a lemon. (x, y) = its centre; s = 1: ~160 px long. opts: halo (a golden halo over it), sparkle (default: with the halo), t (twinkles), leaf (default true), a, tint, lw
+  function lemon(g, x, y, scale, opts) {
+    const [s, o] = sArgs(scale, opts), lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s, t = o.t, tc2 = h => tc(o, h);
+    g.save(); g.translate(x, y); g.scale(s, s);
+    if (o.halo) { const gr = g.createRadialGradient(0, -20, 10, 0, -20, 150); gr.addColorStop(0, rgba('#FFF4B8', 0.75)); gr.addColorStop(1, rgba('#FFF4B8', 0)); g.fillStyle = gr; g.fill(circ(0, -20, 150)); }
+    g.save(); g.rotate(o.a == null ? -0.18 : o.a);
+    const body = spl([[-97, 0, 1], [-84, -9], [-66, -30], [-36, -48], [0, -53], [36, -48], [66, -30], [84, -9], [97, 0, 1], [84, 9], [66, 30], [36, 48], [0, 53], [-36, 48], [-66, 30], [-84, 9]], true, 0.95);
+    fs(g, body, tc2(C.lemon), 0);
+    g.save(); g.clip(body); g.fillStyle = tc2(C.lemonSh); g.fill(spl([[-90, 30], [0, 34], [90, 18], [90, 70], [-90, 70]], true)); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill(ell(-30, -26, 26, 9, -0.15));
+    g.fillStyle = tc2(C.lemonSh); const R = rng('pores'); for (let i = 0; i < 16; i++) g.fill(circ((R() - 0.5) * 130, (R() - 0.5) * 70, 1.8)); g.restore();
+    strokeP(g, body, lw);
+    if (o.leaf !== false) { g.save(); g.translate(-88, -6); g.rotate(-1.0); const lf = spl([[0, 0], [16, -16], [44, -18], [30, 4]], true, 0.9); fs(g, lf, tc2(C.leafGreen2), lw * 0.9); polyline(g, quadPts([2, -2], [20, -8], [40, -16], 5), ld * 0.7); g.restore(); }
+    g.restore();
+    if (o.halo) { const hy = -96; g.save(); g.translate(0, hy); g.rotate(-0.08); const hp = ell(0, 0, 58, 15); strokeP(g, hp, 11 + lw * 2); strokeP(g, hp, 11, tc2(C.halo)); strokeP(g, ell(0, -2, 52, 11), 3, tc2(C.haloHi)); g.restore(); }
+    if (o.sparkle != null ? o.sparkle : o.halo) twinkles(g, [[-96, -70, 14], [102, -56, 11], [86, 52, 9], [-90, 50, 8], [12, -132, 7]], t, '#FFF6C8', ld * 0.9);
+    g.restore();
+  }
+  // a tomato: (x, y) = its centre, s = 1: ~150 px wide. opts: sparkle (sparkles round it, twinkling with t), t, tint, lw
+  function tomato(g, x, y, scale, opts) {
+    const [s, o] = sArgs(scale, opts), lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s, t = o.t, tc2 = h => tc(o, h);
+    g.save(); g.translate(x, y); g.scale(s, s);
+    const pts = []; for (let i = 0; i < 20; i++) { const a = TAU * i / 20 - PI / 2, r = 70 + 2.6 * Math.cos(5 * (a + PI / 2)); pts.push([Math.cos(a) * r * 1.06, Math.sin(a) * r * 0.86 + 4]); }
+    const body = spl(pts, true, 1); fs(g, body, tc2(C.tomato), 0);
+    g.save(); g.clip(body); g.fillStyle = tc2(C.tomatoSh); g.fill(spl([[-80, 30], [0, 50], [80, 10], [90, 90], [-90, 90]], true)); g.fillStyle = tc2(C.tomatoHi); g.fill(ell(-32, -24, 22, 13, -0.5));
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.fill(ell(-38, -30, 9, 5, -0.5)); g.restore(); strokeP(g, body, lw);
+    [-1, 1].forEach(sd => polyline(g, quadPts([sd * 16, -50], [sd * 30, -42], [sd * 40, -24], 5), ld * 0.8, tc2(C.tomatoSh)));
+    for (let i = 0; i < 5; i++) { const a = -PI / 2 + TAU * i / 5 + 0.3; g.save(); g.translate(0, -56); g.rotate(a + PI / 2); fs(g, spl([[-7, 0], [0, -34, 1], [7, 0], [0, 4]], true, 0.9), tc2(C.calyx), lw * 0.8); g.restore(); }
+    fs(g, circ(0, -56, 9), tc2(C.calyx), lw * 0.8); fs(g, P([[-4, -60], [4, -60], [8, -84], [0, -86]]), tc2(C.calyxSh), lw * 0.8);
+    if (o.sparkle) twinkles(g, [[-92, -54, 15], [94, -40, 12], [84, 56, 10], [-86, 52, 9], [30, -96, 8]], t, '#FFFFFF', ld * 0.9);
+    g.restore();
+  }
+  // a stovetop kettle: (x, y) = the bottom centre of its base; s = 1: ~260 px wide with spout and handle. opts: steam (true or 0..1: puffs from the
+  // spout, rising with t), whistle (true or 0..1: it jiggles, the whistle cap lifts, sound lines and a note), t (seconds), tint, lw. Returns {spout} (canvas space).
+  function kettle(g, x, y, scale, opts) {
+    const [s, o] = sArgs(scale, opts), lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s, t = o.t || 0, tc2 = h => tc(o, h);
+    const wh = o.whistle ? (o.whistle === true ? 1 : clamp(+o.whistle, 0, 1)) : 0, st = o.steam ? (o.steam === true ? 1 : clamp(+o.steam, 0, 1)) : 0;
+    g.save(); g.translate(x, y); g.scale(s, s); g.rotate(wh * 0.025 * Math.sin(TAU * t * 9));
+    // the handle (behind), the spout, the body, the lid
+    const hdl = new Path2D(); hdl.moveTo(-54, -128); hdl.bezierCurveTo(-56, -214, 56, -214, 54, -128); strokeP(g, hdl, 15 + 2 * lw); strokeP(g, hdl, 15, tc2(C.kettleBlack));
+    [-1, 1].forEach(sd => fs(g, rrect(sd * 54 - 9, -136, 18, 22, 5), tc2(C.kettleMetal), lw * 0.8));
+    const sp = spl([[62, -40], [104, -86], [128, -128, 1], [142, -118, 1], [122, -72], [84, -22]], true, 0.9); fs(g, sp, tc2(C.kettle), lw);
+    const capA = -0.75 - wh * (0.25 + 0.15 * Math.sin(TAU * t * 6));
+    g.save(); g.translate(134, -126); g.rotate(capA); fs(g, rrect(-8, -16, 16, 22, 4), tc2(C.kettleMetal), lw * 0.85); g.restore();
+    const body = spl([[-92, -4, 1], [-100, -40], [-84, -86], [-50, -120], [50, -120], [84, -86], [100, -40], [92, -4, 1]], true, 0.9);
+    fs(g, body, tc2(C.kettle), 0); g.save(); g.clip(body); g.fillStyle = tc2(C.kettleSh); g.fill(spl([[60, -130], [110, -70], [110, 10], [60, 10], [74, -60]], true)); g.fillStyle = tc2(C.kettleHi); g.fill(ell(-56, -60, 12, 30, 0.3)); g.restore(); strokeP(g, body, lw);
+    fs(g, rrect(-96, -14, 192, 16, 7), tc2(C.kettleMetal), lw * 0.9);
+    fs(g, ell(0, -122, 52, 12), tc2(C.kettleSh), lw); fs(g, ell(0, -128, 40, 9), tc2(C.kettle), lw * 0.85); fs(g, P([[-8, -136], [8, -136], [11, -150], [-11, -150]]), tc2(C.kettleBlack), lw * 0.8); fs(g, ell(0, -152, 15, 7), tc2(C.kettleBlack), lw * 0.8);
+    const tip = [142, -136];
+    if (wh > 0) { [0, 1, 2].forEach(k => { const p = new Path2D(); p.arc(tip[0] + 8, tip[1] - 6, 26 + k * 16, -1.0, 0.1); strokeP(g, p, ld * 1.1); });
+      const nx = 214 + 6 * Math.sin(t * 5), ny = -200 - 10 * ((t * 1.5) % 1); fs(g, ell(nx, ny, 9, 7, -0.4), INK, 0); polyline(g, [[nx + 8, ny - 2], [nx + 8, ny - 34], [nx + 20, ny - 28]], ld * 1.1); }
+    if (st > 0) for (let i = 0; i < 4; i++) {   // puffs rising from the tip, drifting up and right, growing and fading
+      const k = ((t / 1.6 + i / 4) % 1 + 1) % 1, px = tip[0] + 14 + k * 70 + Math.sin(k * 6 + i) * 10, py = tip[1] - 16 - k * 150, r = 12 + k * 26;
+      g.save(); g.globalAlpha *= st * (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85); const cl = new Path2D(); cl.arc(px, py, r, 0, TAU); cl.moveTo(px + r * 1.4, py + 6); cl.arc(px + r * 0.7, py + 6, r * 0.7, 0, TAU); cl.moveTo(px - r * 0.1, py + 8); cl.arc(px - r * 0.8, py + 8, r * 0.65, 0, TAU);
+      g.strokeStyle = 'rgba(28,28,28,0.6)'; g.lineWidth = ld * 1.6; g.stroke(cl); g.fillStyle = '#FFFFFF'; g.fill(cl); g.restore(); }
+    const out = { spout: (() => { const q = g.getTransform().transformPoint(new DOMPoint(tip[0], tip[1])); return [q.x, q.y]; })() };
+    g.restore();
+    return out;
+  }
+  PROPS.rose = rose; PROPS.wavingCat = wavingCat; PROPS.lemon = lemon; PROPS.tomato = tomato; PROPS.kettle = kettle;
+  // held props: lemon water, the notebook, the phone held flat
+  PROPS.lemonWater = function (g, x, y, o) {   // a glass of water, a lemon slice on the rim and one floating; x, y = the glass's centre
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const b = new Path2D(); b.moveTo(-23, -34); b.lineTo(23, -34); b.lineTo(18, 32); b.quadraticCurveTo(0, 36, -18, 32); b.closePath();
+    fs(g, b, tc(o, C.glass), 0);
+    g.save(); g.clip(b); g.fillStyle = tc(o, C.water); g.fillRect(-30, -12, 60, 50); lemonWheel(g, 2, 10, 13, lw * 0.6, o, 5); g.fillStyle = tc(o, C.waterHi); g.fill(ell(0, -12, 22, 4));
+    g.fillStyle = 'rgba(255,255,255,0.8)'; [[8, 18, 2], [-4, 24, 1.6], [12, 4, 1.4]].forEach(([bx, by, r]) => g.fill(circ(bx, by, r))); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fill(P([[-15, -30], [-9, -30], [-11, 26], [-15, 26]])); g.restore();
+    strokeP(g, b, lw); strokeP(g, ell(0, -34, 23, 4.5), lw * 0.7);
+    g.save(); g.translate(18, -38); g.rotate(0.35); g.save(); g.beginPath(); g.rect(-30, -30, 60, 34); g.clip(); lemonWheel(g, 0, 0, 16, lw * 0.85, o); strokeP(g, circ(0, 0, 16), lw * 0.85); g.restore(); g.restore();
+    g.restore();
+  };
+  // a small spiral notebook held open: Mum's hand-written phone steps. x, y = its middle; o.steps: up to 6 short lines (else numbered scribbles);
+  // o.closed: the cover only; s = 1: 150 x 100 px
+  PROPS.notebook = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    if (o.closed) { fs(g, rrect(-40, -52, 80, 104, 6), tc(o, C.notebook), lw); fs(g, rrect(-24, -30, 48, 18, 3), tc(o, C.page), ld); for (let i = 0; i < 7; i++) strokeP(g, ell(-40, -42 + i * 14, 5, 4), ld * 0.9, tc(o, C.spiral)); g.restore(); return; }
+    fs(g, rrect(-80, -54, 160, 108, 7), tc(o, C.notebook), lw);
+    [-1, 1].forEach(sd => { const pg = P([[sd * 4, -48], [sd * 74, -50], [sd * 74, 48], [sd * 4, 48]]); fs(g, pg, tc(o, C.page), lw * 0.8); g.save(); g.clip(pg); for (let k = 0; k < 6; k++) polyline(g, [[sd * 8, -30 + k * 14], [sd * 72, -30 + k * 14]], 1.4 / s, tc(o, C.pageLine)); g.restore(); });
+    for (let i = 0; i < 7; i++) strokeP(g, ell(0, -40 + i * 13.5, 6, 4.5), ld * 0.9, tc(o, C.spiral));
+    const ink = tc(o, C.handInk);
+    if (o.steps && o.steps.length) {
+      g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = 'italic 700 10px "Nunito", "Inter", Arial, sans-serif';
+      o.steps.slice(0, 6).forEach((st, i) => { const left = i < 3, px = left ? -70 : 10, py = -33 + (i % 3) * 28; g.save(); g.beginPath(); g.rect(left ? -74 : 6, py - 12, 66, 28); g.clip(); g.fillText(String(st), px, py); g.restore(); });
+    } else {
+      g.fillStyle = ink; g.font = 'italic 800 11px "Nunito", "Inter", Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      ['1', '2', '3'].forEach((n, i) => { const py = -32 + i * 28; g.fillText(n + '.', -70, py + 3); const p = new Path2D(); p.moveTo(-56, py); for (let k = 0; k < 7; k++) p.quadraticCurveTo(-52 + k * 7, py - 5 + (k % 2) * 8, -48 + k * 7, py); strokeP(g, p, 1.6 / s, ink); });
+      fs(g, rrect(22, -36, 22, 38, 4), tc(o, C.page), 1.8 / s); strokeP(g, rrect(25, -32, 16, 26, 2), 1.3 / s, ink); polyline(g, [[50, -18], [64, -18]], 1.8 / s, ink); polyline(g, [[50, -18], [55, -22], [50, -18], [55, -14]], 1.8 / s, ink);
+      const ht = new Path2D(); ht.moveTo(40, 28); ht.bezierCurveTo(30, 18, 40, 10, 44, 18); ht.bezierCurveTo(48, 10, 58, 18, 48, 28); ht.lineTo(44, 32); ht.closePath(); fs(g, ht, tc(o, C.paintRed), 1.4 / s);
+      const p = new Path2D(); p.moveTo(14, 18); for (let k = 0; k < 3; k++) p.quadraticCurveTo(17 + k * 5, 13, 20 + k * 5, 18); strokeP(g, p, 1.6 / s, ink);
+    }
+    g.restore();
+  };
+  PROPS.notebook.unmirror = true;
+  PROPS.phoneFlatHeld = function (g, x, y, o) {   // a phone held flat, screen up, at the height of the eye: the long edge toward us, a sliver of the screen; x, y = its middle
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    fs(g, rrect(-76, -6, 152, 15, 7), tc(o, '#2A2B31'), lw);
+    const top = spl([[-76, 0, 1], [-62, -18, 1], [62, -18, 1], [76, 0, 1]], true, 0.6); fs(g, top, tc(o, C.phone), lw);
+    fs(g, P([[-62, -3], [-52, -14], [52, -14], [62, -3]]), o.glow ? mix(C.phoneScreen, '#FFFFFF', 0.4 * o.glow) : tc(o, C.phoneScreen), lw * 0.45);
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.fill(P([[-30, -3], [-22, -14], [-8, -14], [-16, -3]]));
+    g.fillStyle = '#E5534B'; g.fill(circ(36, -8, 3.4));   // recording
+    g.restore();
+  };
+
+  // ---- Mum's acting: holdings (the arms and prop over any pose) and poses
+  const HOLD4 = {
+    // her new phone held out at arm's length toward the facing side, the screen toward us; the head back, squinting through the glasses pushed down her nose
+    phone_far: p => ({ head: Object.assign({}, p.head, { tilt: -0.06, nod: -0.18, turn: 0.3 }), expr: 'squint', glassesDown: true,
+      armR: { ik: [262, -258], bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: -0.2 }, prop: { k: 'phone', hand: 'R', along: 36, off: [6, -6], a: 0.12, s: 1.05, screen: 1, over: true } }),
+    // a voice note: the phone held flat in both hands just under the mouth, like a sandwich, talking into it
+    phone_sandwich: p => ({ head: Object.assign({}, p.head, { nod: 0.04 }),
+      armL: { hik: [-74, 98], bend: -1, ul: 0.35, fl: 0.88, hand: 'hold', flip: -1, hang: PI - 0.45 }, armR: { hik: [74, 98], bend: 1, ul: 0.35, fl: 0.88, hand: 'hold', flip: 1, hang: PI + 0.45 },   // short upper arms: the elbows come toward us
+      prop: { k: 'phoneFlatHeld', headAt: [0, 96], s: 1, under: 'LR' } }),
+    // one finger typing: the phone low in the far hand, the near index finger poking at it; phase 0..1 lifts it and brings it down on the glass (at 0.5)
+    one_finger_type: (p, o) => { const ph = o && o.phase != null ? o.phase : 0.5, k = 0.5 + 0.5 * cosA(TAU * ph);
+      return { head: Object.assign({}, p.head, { nod: 0.55, tilt: 0.04 }),
+        armL: { ik: [-40, -132], bend: 1, fl: 0.62, hand: 'hold', flip: 1, hrot: -0.35 }, prop: { k: 'phone', hand: 'L', along: 56, off: [0, 0], a: 0.1, s: 1.05, screen: 1 },
+        armR: { ik: [30 + 12 * k, -186 - 30 * k], bend: 1, ul: 0.53, fl: 0.97, hand: 'point', flip: 1, hrot: 0.75 } }; },   // the elbow up and out: pecking
+    // the phone pressed flat to the chest under both hands, over the heart (default face 'serene')
+    phone_heart: p => ({ expr: 'serene', head: Object.assign({}, p.head, { tilt: 0.09, nod: 0.1 }),
+      armL: { ik: [-34, -168], bend: 1, fl: 0.84, hand: 'flat', flip: -1, hrot: -0.9 }, armR: { ik: [10, -150], bend: -1, fl: 0.8, hand: 'flat', flip: 1, hrot: 0.9 },
+      prop: { k: 'phone', at: [-16, -166], a: -0.3, s: 1.2, screen: 0, under: 'LR' } }),
+    // a glass of water with a lemon slice, held at the chest by the near hand; o.sip 0..1 raises it to the lips
+    lemon_water: (p, o) => { const k = clamp(o && o.sip != null ? (o.sip === true ? 1 : +o.sip || 0) : 0, 0, 1), e = k * k * (3 - 2 * k);
+      const h = e < 0.001 ? { armR: { ik: [44, -138], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'lemonWater', hand: 'R', along: 30, off: [2, -16], s: 1.1 } }   // at the chest, as 'cup'
+        : { armR: { ik: lerp2([64, -226], [60, -292], e), bend: 1, ul: lerp(0.5, 0.2, e), hand: 'fist', flip: 1, hrot: 0.2, hs: 0.95 }, prop: { k: 'lemonWater', hand: 'R', along: 0, off: [-40, -16], a: 0.12 * e, s: 1.05, over: true } };   // raised to the lips, as 'sip'
+      if (e > 0) h.head = Object.assign({}, p.head, { tilt: -0.05 * e, nod: -0.1 * e });
+      return h; },
+    // a small notebook of hand-written phone steps open in the far hand, a pen in the near hand (works seated); o.steps: the lines in it
+    notebook: (p, o) => ({ head: Object.assign({}, p.head, { nod: 0.42 }),
+      armL: { ik: [-64, -116], bend: 1, fl: 0.62, hand: 'hold', flip: -1, hrot: -1.0 }, armR: { ik: [26, -166], bend: -1, fl: 0.7, hand: 'fist', flip: -1, hrot: 0.5 },
+      prop: { k: 'notebook', at: [-22, -150], a: 0.1, s: 0.95, under: 'L', steps: o && o.steps }, prop2: { k: 'pen', hand: 'R', along: 10, align: true, a: 0.3, s: 1 } }),
+  };
+  Object.assign(HOLD, HOLD4);
+  Object.assign(POSES, {
+    one_finger_type: o => Object.assign({ stance: 'front', expr: 'concentrate' }, STAND_LEGS, HOLD4.one_finger_type({ head: {} }, o)),
+    // leaning in round a door frame from behind it (Dad asking about rice): the torso tipped toward the facing side, the far hand gripping the
+    // frame above his head, the near hand palm up (a question). anchors.frameEdge: where the frame's edge goes (pass it as opts.frameX to hide the rest)
+    lean_in: o => ({ stance: 'front', ground: true, lean: 0.36, expr: 'hopeful', head: { tilt: -0.12, turn: 0.42 },
+      legL: { a: -0.3, k: 0.02 }, legR: { a: -0.04, k: 0.12 },
+      armL: { ik: [70, -448], bend: -1, ul: 1, fl: 1.04, hand: 'hold', flip: 1, hrot: 0.2, z: 'back' }, armR: { ik: [206, -186], bend: 1, ul: 0.95, fl: 0.95, hand: 'open', flip: 1, hrot: -1.2 },   // the far hand on the frame above his head
+      frameEdge: [56, -300] }),
+  });
 
   // ================================================================ export
   const POV = global.POV || {};

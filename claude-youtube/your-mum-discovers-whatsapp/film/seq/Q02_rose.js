@@ -1,0 +1,97 @@
+/* Q02 · MESSAGE ONE: THE ROSE ("Message one" to "Message two")
+   MESSAGE 1 (the running gag: the card at the left, Mum's thread at the right gaining the rose). Six in the morning: the bedroom at
+   dawn, the clock at 6:00, you asleep; the phone buzzes on the bedside table and you peel an eye open. The picture fills the phone:
+   a sparkling pink rose, glitter falling past the phone's edges; then the 1998 word-art lands across the middle. Mum's phone: she sent
+   it to you (SENT TO: My son, a tick), to the family group (it pings, the replies pop), and to a number she is not sure about.
+   "That man is now very blessed": the stranger on the street beaming at his phone, glitter falling on him. "Tomorrow it comes again":
+   the same bedroom at 6:00, the buzz, and a waving cat. */
+(function () {
+  'use strict';
+  const { W, Wend } = FILM.from(FILM.W('message one'));
+  const { seg, ease, lerp, clamp } = FILM;
+  const T = {
+    msg: W('message one'), six: W('six'), morning: W('morning'), phone: W('your phone'), buzzes: W('buzzes'), picture: W('it is a picture'), sparkling: W('sparkling'), rose: W('rose'),
+    glitter: W('glitter'), sky: W('sky'), across: W('across'), font: W('font'), y1998: W('1998'), good: W('good morning'), have: W('have a blessed'), day: Wend('day'),
+    she: W('she sent it to you'), you: W('you', { after: W('she sent it to you') + 0.4 }), sent2: W('she sent it to the family'), group: W('family group'), sent3: W('and she sent'), number: W('number'), notSure: W('not sure'),
+    man: W('that man'), very: W('very'), blessed2: W('blessed', 2), tomorrow: W('tomorrow'), comes: W('comes again'), withA: W('with a waving'), cat: W('cat'), next: FILM.W('message two'),
+  };
+  const SO = { tod: 'dawn', clock: '6:00' };
+  // the bedroom at dawn: you asleep on the pillow, the phone on the bedside table (buzz from tb), an eye peeled open at te
+  function bedroom(c, tb, te) {
+    const t = c.t; MUM.bedroom(c, SO);
+    const a = c.anchor('bedroom', 'lie', [880, 672, 0.9]), ph = c.anchor('bedroom', 'phone', [300, 478, 1]);
+    const g = c.g; g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, a.y + 40 + 2000); g.clip();
+    const awake = te != null && t > te;
+    MUM.you(c, { x: a.x, y: a.y, s: a.s || 0.9, face: -1, pose: 'lie', expr: awake ? 'tired' : 'asleep', blink: awake ? 0 : 1, shadow: false, look: awake ? [-0.6, -0.4] : [0, 0], tremble: awake && t < te + 0.4 ? 2 : 0 });
+    g.restore(); MUM.bedroomFront(c, SO);
+    const bz = tb != null && t > tb ? 1 : 0;
+    if (!awake && window.POV && POV.zzz) POV.zzz(g, a.x - 330, a.y - 170, t, { s: 0.9, dir: -1 });
+    if (bz) { const jx = Math.sin(t * 90) * 3; c.prop('phoneFlat', { x: ph.x + jx, y: ph.y - 4, s: 0.9, glow: 1 }); c.prop('buzz', { x: ph.x, y: ph.y - 10, rx: 70, t }); }
+  }
+
+  FILM.seq({
+    id: 'Q02', title: 'Message one: the rose', chapter: 'Message one: the rose', from: T.msg,
+    sound(S) {
+      S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.msg + 0.9, { x: 1400 });
+      S.bed('dawn_birds', T.six, T.picture, { level: -26 }); S.cue('clock_tick', T.six, { x: 1260 });
+      S.cue('buzz', T.buzzes, { x: 300 }); S.cue('groan', T.buzzes + 0.5, { x: 620 });
+      S.cue('sparkle', T.sparkling + 0.1, { x: 960 }); S.cue('glitter_fall', T.glitter, { x: 960 }); S.cue('wordart_pop', T.y1998, { x: 960 }); S.cue('wordart_pop', T.have, { x: 960 });
+      S.cue('tick', T.you, { x: 560 }); S.cue('group_ping', T.group, { x: 1400 }); S.cue('group_ping', T.group + 0.5, { x: 1400 }); S.cue('question', T.notSure, { x: 560 });
+      S.cue('glitter_fall', T.man, { x: 990 }); S.cue('angelic_chord', T.blessed2, { x: 990 });
+      S.cue('clock_tick', T.tomorrow, { x: 1260 }); S.cue('buzz', T.comes, { x: 300 }); S.cue('meow', T.cat, { x: 960 });
+    },
+    shots: [
+      { at: T.msg, name: 'MESSAGE 1: the card pops in; the rose arrives in Mum\'s thread', in: 'cut', push: { from: 1.0, to: 1.03 },
+        draw(c) { MUM.msgShot(c, 1, { clock: '6:00', messages: MUM.thread(1, seg(c.t, T.msg + 0.9, T.msg + 1.3), { noCat: true }) }); } },
+      { at: T.six, name: 'six in the morning: the bedroom at dawn, the clock at 6:00, you asleep; the phone buzzes, an eye peels open', in: { type: 'wipe', dir: 'right' },
+        draw(c) {
+          const t = c.t, z = FILM.key(t, [[T.six, 1.18], [T.phone, 1.22], [T.buzzes + 0.4, 1.55, 'inOutSine']]), cx = FILM.key(t, [[T.phone, 900], [T.buzzes + 0.4, 560, 'inOutSine']]), cy = FILM.key(t, [[T.phone, 470], [T.buzzes + 0.4, 520, 'inOutSine']]);
+          c.camera({ x: cx, y: cy, zoom: z }); bedroom(c, T.buzzes, T.buzzes + 0.5);
+        } },
+      { at: T.picture, name: 'the picture fills the phone: a sparkling pink rose; glitter falls past the phone\'s edges', in: { type: 'wipe', dir: 'up' }, push: { from: 1.0, to: 1.05 },
+        draw(c) {
+          const t = c.t; YC.ground(c, 'lilac');
+          MUM.phone(c, 'image', { x: 960, y: 540, scale: 1, bg: false, img: 'rose', imgText: 0, contact: 'Mum', when: 'today, 6:00', time: '6:00', t, rot: -0.02 });
+          const gk = seg(t, T.glitter - 0.2, T.glitter + 0.6); if (gk > 0) { c.g.save(); c.g.globalAlpha = gk; MUM.glitter(c.g, 0, -40, 1920, 1120, t, 90); c.g.restore(); }
+          if (t > T.sparkling) GFX.sparkles(c.g, 960, 400, 260, t, 8, '#FFFFFF');
+        } },
+      { at: T.across, name: 'across the middle, in a font from 1998: GOOD MORNING lands letter by letter, then HAVE A BLESSED DAY', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 600 },
+        draw(c) {
+          const t = c.t; YC.ground(c, 'rose');
+          MUM.phone(c, 'image', { x: 960, y: 540, scale: 1, bg: false, img: 'rose', imgText: 0.5 * seg(t, T.y1998 - 0.1, T.good + 0.5) + 0.5 * seg(t, T.have, T.day + 0.2), contact: 'Mum', when: 'today, 6:00', time: '6:00', t, rot: 0.025 });
+          c.g.save(); c.g.globalAlpha = 0.8; MUM.glitter(c.g, 0, -40, 1920, 1120, t + 3, 60); c.g.restore();
+        } },
+      { at: T.she, name: 'Mum\'s phone: she sent it to you (SENT TO: My son, a tick)', in: { type: 'wipe', dir: 'right' },
+        draw(c) {
+          const t = c.t; YC.ground(c, 'peach');
+          MUM.phone(c, 'thread', { x: 1340, y: 540, scale: 1, bg: false, contact: 'My Son', avatar: 'son', time: '6:00', t, messages: [{ who: 'me', img: 'rose', k: seg(t, T.she + 0.1, T.she + 0.5) }] });
+          MUM.sentList(c.g, 560, 520, 1, [{ label: 'My son' }, { label: 'Family group' }, { label: '+44 7700 900461', q: true, size: 50 }], [seg(t, T.she, T.you + 0.3), 0, 0]);
+        } },
+      { at: T.sent2, name: 'to the family group: the rose lands and the group pings with replies', in: 'cut',
+        draw(c) {
+          const t = c.t; YC.ground(c, 'peach');
+          MUM.phone(c, 'group', { x: 1340, y: 540, scale: 1, bg: false, group: 'Family', time: '6:00', t, messages: [{ who: 'me', img: 'rose', k: seg(t, T.sent2 + 0.1, T.sent2 + 0.5) }, { who: 'Aunt', text: 'Amen!', k: seg(t, T.group + 0.1, T.group + 0.4) }, { who: 'Dad', text: 'Blessed!', k: seg(t, T.group + 0.6, T.group + 0.9) }] });
+          MUM.sentList(c.g, 560, 520, 1, [{ label: 'My son' }, { label: 'Family group' }, { label: '+44 7700 900461', q: true, size: 50 }], [1, seg(t, T.sent2 + 0.3, T.group + 0.4), 0]);
+        } },
+      { at: T.sent3, name: 'and to a number she is not sure about', in: 'cut',
+        draw(c) {
+          const t = c.t; YC.ground(c, 'peach');
+          MUM.phone(c, 'thread', { x: 1340, y: 540, scale: 1, bg: false, contact: '+44 7700 900461', avatar: 'unknown', sub: '', time: '6:00', t, messages: [{ who: 'me', img: 'rose', k: seg(t, T.number, T.number + 0.4) }] });
+          MUM.sentList(c.g, 560, 520, 1, [{ label: 'My son' }, { label: 'Family group' }, { label: '+44 7700 900461', q: true, size: 50 }], [1, 1, seg(t, T.number, T.notSure + 0.3)]);
+        } },
+      { at: T.man, name: '"That man is now very blessed": the stranger on the street beaming at his phone, glitter falling on him', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.07, x: 990, y: 420 },
+        draw(c) {
+          const t = c.t; c.camera({ x: 1010, y: 560, zoom: 1.35 }); c.set('street', {});
+          const bk = seg(t, T.very - 0.2, T.blessed2 + 0.3);
+          if (bk > 0) { const g = c.g; g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = bk; const gr = g.createLinearGradient(990, 0, 990, 960); gr.addColorStop(0, 'rgba(255,236,170,0.75)'); gr.addColorStop(1, 'rgba(255,236,170,0.1)'); g.fillStyle = gr; g.beginPath(); g.moveTo(860, -100); g.lineTo(1120, -100); g.lineTo(1260, 970); g.lineTo(720, 970); g.closePath(); g.fill(); g.restore(); }
+          const s = MUM.fig(c, 'stranger', { x: 990, y: 962, s: 1, face: -1, pose: 'stand', hold: 'phone_front', expr: t > T.very ? 'delighted' : 'happy', turn: 0.1, look: [0.6, 0.7], phoneGlow: 1, nod: FILM.nod(t, [T.blessed2]) * 0.4 });
+          c.g.save(); c.g.beginPath(); c.g.rect(700, -200, 580, 1180); c.g.clip(); MUM.glitter(c.g, 700, -60, 580, 1000, t, 70); c.g.restore();
+          if (t > T.blessed2) GFX.sparkles(c.g, 990, 260, 220, t, 8, '#FFFFFF');
+        } },
+      { at: T.tomorrow, name: '"And tomorrow it comes again": the same bedroom, 6:00 again, the buzz', in: { type: 'wipe', dir: 'right' },
+        draw(c) { const t = c.t; c.camera({ x: lerp(900, 640, seg(t, T.comes, T.withA, 'inOutSine')), y: 470, zoom: lerp(1.18, 1.4, seg(t, T.comes, T.withA, 'inOutSine')) }); bedroom(c, T.comes, T.comes + 0.4); } },
+      { at: T.withA, name: '"with a waving cat": a waving cat fills the phone', in: { type: 'wipe', dir: 'up' }, push: { from: 1.0, to: 1.05 },
+        draw(c) { const t = c.t; YC.ground(c, 'sand'); MUM.phone(c, 'image', { x: 960, y: 540, scale: 1, bg: false, img: 'cat', imgText: seg(t, T.withA + 0.3, T.cat + 0.8), contact: 'Mum', when: 'tomorrow, 6:00', time: '6:00', t }); } },
+    ],
+  });
+})();

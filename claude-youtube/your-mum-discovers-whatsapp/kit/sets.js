@@ -287,6 +287,12 @@
       ellP(g, mx + mr * 0.45, my - mr * 0.2, mr * 0.85, mr * 0.85); g.fillStyle = '#2C2F5C'; g.fill();
       hills(y + h * 0.87, '#1C1E3E', '#22244A', h * 0.07);
       streaks(0.06);
+    } else if (kind === 'dawn') {      // (Your Mum Discovers WhatsApp) six in the morning: deep blue fading to a peach horizon, the last stars
+      grad([[0, '#4C5394'], [0.42, '#9C86B4'], [0.78, '#F0A890'], [1, '#FFD9A6']]);
+      for (let i = 0; i < 9; i++) { const sx = x + r() * w, sy = y + r() * h * 0.32; g.fillStyle = 'rgba(255,248,230,' + (0.35 + r() * 0.45).toFixed(2) + ')'; ellP(g, sx, sy, 1.8 + r() * 1.2, 1.8 + r() * 1.2); g.fill(); }
+      soft(g, 20, () => { ellP(g, x + w * 0.62, y + h * 0.92, w * 0.34, h * 0.14); g.fillStyle = 'rgba(255,236,190,0.85)'; g.fill(); });
+      hills(y + h * 0.88, '#77709E', '#857DA9', h * 0.07);
+      streaks(0.16);
     } else { // day
       grad([[0, '#A9DDF1'], [1, '#D3F0F8']]);
       cloud(x + w * 0.3, y + h * 0.3, w / 330, '#FFFFFF'); cloud(x + w * 0.8, y + h * 0.55, w / 420, '#FFFFFF');
@@ -628,6 +634,10 @@
       sofa: '#8F5849', sofaMid: '#7B4B42', sofaSh: '#663E3B', pillow: '#C68752', pillowSh: '#A9714B', curtain: '#A3827F', curtainSh: '#8E6F70',
       door: '#7A4C44', doorSh: '#68403B', frame: '#8F6153', table: '#AD7759', tableTop: '#B9825F', tableSh: '#865A4B', pot: '#6E7399', leaf: '#4E604C', leafSh: '#405140',
       shade: '#FFC55A', shadeSh: '#F4A94A', pole: '#8A7A78', winFrame: '#A97F70', picFrame: '#9A6A56', picA: '#A87A64', picB: '#9C6750', base: '#8E6050', rod: '#6A5D66', sky: 'dusk', lamp: true, tint: '#B8A2BC' },
+    // (Your Mum Discovers WhatsApp) late night: blue walls, the floor lamp on, a night sky
+    night: { wall: '#7D6E8C', wallSh: '#6C5E7D', lit: '#EDBA86', floor: '#71504C', floorSh: '#5C4042', floorLit: '#B97A52', rug: '#8A7482', rugSh: '#7A6574', sofa: '#7C4E49', sofaMid: '#6A4240', sofaSh: '#583739', pillow: '#BC7F50', pillowSh: '#9F6A48', curtain: '#8A7590', curtainSh: '#77637E',
+      door: '#684444', doorSh: '#5A3B3C', frame: '#7E5953', table: '#986A55', tableTop: '#A5745D', tableSh: '#775248', pot: '#61668C', leaf: '#46584C', leafSh: '#3A4A41',
+      shade: '#FFC55A', shadeSh: '#F4A94A', pole: '#7C6E72', winFrame: '#927272', picFrame: '#866352', picA: '#936C5B', picB: '#875B4A', base: '#7D5852', rod: '#605464', sky: 'night', lamp: true, tint: '#AC9FC2' },
   };
   function livRightFloor(x) { return LV.floorY + 2 + (x - LV.corner) * (62 / (W - LV.corner)); }
   function doorQuad(xl, xr, topL, topR) { return [xl, topL, xr, topR, xr, livRightFloor(xr), xl, livRightFloor(xl)]; }
@@ -924,8 +934,14 @@
     shape(g, () => { g.beginPath(); g.moveTo(1240, 800); g.lineTo(1300, 800); g.lineTo(1294, 836); g.lineTo(1246, 836); g.closePath(); }, '#FFFFFF', LW.small, '#E9E2D6', () => rectP(g, 1276, 790, 30, 50));
     g.beginPath(); g.arc(1306, 816, 12, -1.2, 1.2); g.lineWidth = LW.small; g.strokeStyle = INK; g.stroke();
   }
+  // the coral kettle on the worktop (its spout points left, at about (392, 532))
+  function kitchenKettle(g) {
+    shape(g, () => { g.beginPath(); g.moveTo(430, 618); g.lineTo(560, 618); g.quadraticCurveTo(566, 520, 520, 500); g.lineTo(470, 500); g.quadraticCurveTo(424, 520, 430, 618); g.closePath(); }, C.bubRed, LW.small, '#C9665F', () => polyP(g, [520, 490, 580, 490, 580, 630, 524, 630]));
+    shape(g, () => polyP(g, [438, 560, 398, 530, 392, 538, 432, 590]), C.bubRed, LW.small);
+    g.beginPath(); g.moveTo(462, 502); g.quadraticCurveTo(495, 440, 528, 502); g.lineWidth = 9 + LW.small * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = '#3F3F44'; g.stroke();
+  }
   function kitchenStatic(g, o) {
-    const FY = 880;
+    const FY = 880, door = kitDoorOn(o), cEnd = door ? KD.cEnd : 1590, stove = !!o.stove;
     rectP(g, 0, 0, W, FY); paint(g, KI.wall, 0);
     // floor: two-tone terracotta tiles in rows
     rectP(g, 0, FY, W, H - FY); paint(g, KI.floor, 0);
@@ -938,7 +954,7 @@
     for (let x = 0; x <= W; x += 64) { g.beginPath(); g.moveTo(x, 440); g.lineTo(x, 630); g.stroke(); }
     line(g, 0, 440, W, 440, LW.detail);
     // window with a scalloped valance
-    windowBox(g, 800, 150, 400, 270, { sky: o.sky || 'sunset', seed: 21, frame: '#F6E3BE', t: 22, mull: 18, sill: false });
+    windowBox(g, 800, 150, 400, 270, { sky: o.sky || (KIT_TOD[o.tod] ? KIT_TOD[o.tod].sky : 'sunset'), seed: 21, frame: '#F6E3BE', t: 22, mull: 18, sill: false });
     shape(g, () => rectP(g, 780, 420, 440, 24), '#F6E3BE', LW.small, '#E3CBA0', () => rectP(g, 780, 434, 440, 12), X.inkSoft);
     shape(g, () => { g.beginPath(); g.moveTo(784, 138); g.lineTo(1216, 138); g.lineTo(1216, 196); for (let i = 7; i >= 0; i--) { const x = 784 + i * 54; g.arc(x + 27, 196, 27, 0, Math.PI, false); } g.closePath(); }, C.bubRed, LW.small, '#CF6A63', () => rectP(g, 784, 138, 432, 18));
     plant(g, 1120, 420, 0.9, { kind: 'small', pot: '#F2F0EA', potSh: '#D8D4CA' });
@@ -948,7 +964,8 @@
       const n = Math.round(w / 170); for (let i = 1; i < n; i++) line(g, x + w * i / n, 110, x + w * i / n, 410, LW.small);
       for (let i = 0; i < n; i++) { const kx = x + w * (i + 0.5) / n + (i % 2 ? -w / n * 0.36 : w / n * 0.36); ellP(g, kx, 360, 8, 8); paint(g, '#F4E3C3', LW.detail); }
     };
-    upper(90, 640); upper(1290, 270);
+    upper(90, 640); if (!door) upper(1290, 270);
+    if (door) kitchenDoorway(g, o);
     // utensil rail with ladle, spatula, whisk
     line(g, 160, 470, 640, 470, 5);
     const hook = (x, len, kind) => {
@@ -967,30 +984,36 @@
     shape(g, () => { g.save(); g.translate(1760, 590); g.rotate(0.06); rectP(g, -48, -58, 96, 116); g.restore(); }, '#FFFFFF', LW.detail);
     g.save(); g.translate(1760, 590); g.rotate(0.06); ellP(g, -10, -14, 18, 18); paint(g, C.bubYellow, 2); g.beginPath(); g.moveTo(-40, 40); g.quadraticCurveTo(0, 10, 40, 40); g.lineWidth = 3; g.strokeStyle = C.leaf; g.stroke(); g.restore();
     // counter: lower cabinets, worktop
-    shape(g, () => rectP(g, -10, 652, 1600, 210), KI.cabLow, LW.big, KI.cabLowSh, () => rectP(g, -10, 652, 1600, 22));
-    for (let x = 190; x < 1590; x += 200) line(g, x, 674, x, 862, LW.small);
-    for (let x = 90; x < 1590; x += 200) { ellP(g, x + (x % 400 < 200 ? 70 : -70), 720, 8, 8); paint(g, '#F4E3C3', LW.detail); }
-    shape(g, () => rectP(g, -10, 862, 1600, 20), '#3F6E70', LW.small);
-    shape(g, () => rrP(g, -14, 618, 1610, 38, 6), KI.top, LW.big, KI.topSh, () => rectP(g, -14, 640, 1610, 20));
+    shape(g, () => rectP(g, -10, 652, cEnd + 10, 210), KI.cabLow, LW.big, KI.cabLowSh, () => rectP(g, -10, 652, cEnd + 10, 22));
+    for (let x = 190; x < cEnd; x += 200) line(g, x, 674, x, 862, LW.small);
+    for (let x = 90; x < cEnd; x += 200) { ellP(g, x + (x % 400 < 200 ? 70 : -70), 720, 8, 8); paint(g, '#F4E3C3', LW.detail); }
+    shape(g, () => rectP(g, -10, 862, cEnd + 10, 20), '#3F6E70', LW.small);
+    if (stove) kitchenCooker(g);
+    shape(g, () => rrP(g, -14, 618, cEnd + 20, 38, 6), KI.top, LW.big, KI.topSh, () => rectP(g, -14, 640, cEnd + 20, 20));
     // worktop objects: utensil crock, kettle, mug, chopping board, fruit bowl
     shape(g, () => rrP(g, 230, 540, 70, 80, 10), '#F2F0EA', LW.small, '#D8D4CA', () => rectP(g, 276, 530, 30, 100));
     for (const [dx, dh] of [[-14, 70], [4, 86], [18, 64]]) { line(g, 265 + dx, 540, 265 + dx * 1.6, 540 - dh, 10); line(g, 265 + dx, 540, 265 + dx * 1.6, 540 - dh, 5, '#C98E5A'); ellP(g, 265 + dx * 1.6, 540 - dh, 9, 13); paint(g, '#C98E5A', LW.detail); }
-    // kettle (coral)
-    shape(g, () => { g.beginPath(); g.moveTo(430, 618); g.lineTo(560, 618); g.quadraticCurveTo(566, 520, 520, 500); g.lineTo(470, 500); g.quadraticCurveTo(424, 520, 430, 618); g.closePath(); }, C.bubRed, LW.small, '#C9665F', () => polyP(g, [520, 490, 580, 490, 580, 630, 524, 630]));
-    shape(g, () => polyP(g, [438, 560, 398, 530, 392, 538, 432, 590]), C.bubRed, LW.small);
-    g.beginPath(); g.moveTo(462, 502); g.quadraticCurveTo(495, 440, 528, 502); g.lineWidth = 9 + LW.small * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = '#3F3F44'; g.stroke();
-    shape(g, () => rrP(g, 640, 560, 54, 58, 8), X.teal, LW.small, C.hoodieSh || '#2F7280', () => rectP(g, 672, 550, 30, 80));
-    g.beginPath(); g.arc(694, 588, 14, -1.3, 1.3); g.lineWidth = LW.small; g.strokeStyle = INK; g.stroke();
+    // kettle (coral; drawn live instead when it whistles)
+    if (!kitKettleLive(o)) kitchenKettle(g);
+    if (!stove) {
+      shape(g, () => rrP(g, 640, 560, 54, 58, 8), X.teal, LW.small, C.hoodieSh || '#2F7280', () => rectP(g, 672, 550, 30, 80));
+      g.beginPath(); g.arc(694, 588, 14, -1.3, 1.3); g.lineWidth = LW.small; g.strokeStyle = INK; g.stroke();
+    } else kitchenPot(g);
     shape(g, () => { g.save(); g.translate(1010, 560); g.rotate(-0.12); rrP(g, -70, -90, 140, 180, 26); g.restore(); }, '#E2B07A', LW.small, '#CF9B66', () => { g.save(); g.translate(1010, 560); g.rotate(-0.12); rectP(g, 30, -100, 50, 200); g.restore(); });
     g.save(); g.translate(1010, 560); g.rotate(-0.12); ellP(g, 0, -64, 12, 12); paint(g, KI.tile, LW.detail); g.restore();
+    if (door) { g.save(); g.translate(KD.bowlDx, 0); }
     for (const [fx, fy, fc] of [[1260, 580, '#F4A454'], [1300, 572, '#F4A454'], [1338, 584, C.bubRed], [1282, 556, '#9ACB6A']]) { ellP(g, fx, fy, 24, 24); paint(g, fc, LW.small); }
     shape(g, () => { g.beginPath(); g.moveTo(1220, 588); g.lineTo(1380, 588); g.quadraticCurveTo(1370, 620, 1340, 618); g.lineTo(1260, 618); g.quadraticCurveTo(1230, 620, 1220, 588); g.closePath(); }, '#F2F0EA', LW.small, '#D8D4CA', () => rectP(g, 1300, 580, 90, 50));
+    if (door) g.restore();
     // light: wall band and soft window beams
     wallBand(g, KI.wall, KI.wallSh, [0, 0, W, 440], [-20, 120, 600, 30, 1400, 30, W + 20, 140]);
+    if (!(KIT_TOD[o.tod] && KIT_TOD[o.tod].dark)) {
     clipDo(g, () => rectP(g, 0, 440, 1590, 178), () => softFill(g, 12, 'rgba(255,248,226,0.4)', () => polyP(g, [820, 444, 1180, 444, 1300, FY, 760, FY]), 'screen'));
-    softFill(g, 16, 'rgba(255,244,214,0.16)', () => polyP(g, [760, FY + 2, 1300, FY + 2, 1460, H, 640, H]), 'screen');
+    softFill(g, 16, 'rgba(255,244,214,0.16)', () => polyP(g, [760, FY + 2, 1300, FY + 2, 1460, H, 640, H]), 'screen'); }
     line(g, 0, FY, 1590, FY, LW.arch);
     if (o.island) kitchenIsland(g);
+    if (o.table) { kitchenChair(g); kitchenTable(g); }
+    if (KIT_TOD[o.tod]) kitchenLight(g, o);
   }
   function kitchenAnchors() { return { center: { x: 960, y: 985, s: 1 }, left: { x: 600, y: 985, s: 1 }, right: { x: 1320, y: 985, s: 1 }, counter: { x: 960, y: 620, s: 1 }, window: { x: 1000, y: 285, s: 1 }, island: { x: 960, y: 836, s: 1 } }; }
   SETS.mumKitchen = function (g, o) {
@@ -3858,8 +3881,10 @@
     win: { x: 720, y: 140, w: 440, h: 330, t: 22, m: 18 }, bed: { x0: 476, x1: 1334, top: 655, edge: 690, side: 765, rail: 838, floor: 905 }, clock: [1262, 214, 70], phone: [349, 628] };
   const BEDNIGHT = [[0, '#DCD8F0'], [0.22, '#ABA2C8'], [0.55, '#7774A6'], [1, '#55588A']];
   const BEDLAMP = [[0, '#FFF1D8'], [0.18, '#E9C6A8'], [0.5, '#8E84AE'], [1, '#5A5D90']];
+  const BEDDAWN = [[0, '#FFE9D6'], [0.24, '#EAC9CF'], [0.58, '#AFA2C9'], [1, '#8786B4']];
   function bedroomGrade(g, o) {
     if (o.tod === 'day') return;
+    if (o.tod === 'dawn') { grade(g, 940, 300, 60, 1550, BEDDAWN); return; }   // (Your Mum Discovers WhatsApp) six in the morning
     if (o.lamp) grade(g, 268, 520, 40, 1500, BEDLAMP); else grade(g, 940, 300, 60, 1550, BEDNIGHT);
   }
   function bedroomPanes(g, skyK) {
@@ -3904,7 +3929,7 @@
       if (ph !== 'down') { polyP(g, [px - 27, py - 5, px + 23, py - 7, px + 30, py + 4, px - 21, py + 5]); paint(g, '#2B3E4A', 0); } }
   }
   function bedroomStatic(g, o) {
-    const P = YB, FY = P.FY, day = o.tod === 'day', skyK = day ? 'morning' : 'night';
+    const P = YB, FY = P.FY, day = o.tod === 'day', dawn = o.tod === 'dawn', skyK = day ? 'morning' : dawn ? 'dawn' : 'night';
     rectP(g, 0, 0, W, FY); paint(g, P.wall, 0);
     planks(g, FY, P.floor, P.floorLine);
     shape(g, () => rectP(g, -10, FY - 22, W + 20, 22), P.skirt, LW.detail);
@@ -3934,13 +3959,16 @@
     if (day) {
       clipDo(g, () => rectP(g, 0, 0, W, FY), () => softFill(g, 14, 'rgba(255,250,232,0.35)', () => polyP(g, [742, 160, 1140, 160, 1500, FY, 980, FY]), 'screen'));
       softFill(g, 16, 'rgba(255,248,226,0.35)', () => polyP(g, [980, FY + 6, 1500, FY + 6, 1720, H, 1080, H]), 'screen');
+    } else if (dawn) {
+      clipDo(g, () => rectP(g, 0, 0, W, FY), () => softFill(g, 16, 'rgba(255,220,200,0.3)', () => polyP(g, [742, 160, 1140, 160, 1500, FY, 980, FY]), 'screen'));
+      softFill(g, 18, 'rgba(255,214,196,0.28)', () => polyP(g, [980, FY + 6, 1500, FY + 6, 1720, H, 1080, H]), 'screen');
     }
     bedsideTable(g, o);
     bedFrame(g);
     bedroomGrade(g, o);
     if (!day) {
-      bedroomPanes(g, 'night');
-      softFill(g, 40, 'rgba(160,170,230,0.16)', () => polyP(g, [760, 470, 1120, 470, 1420, FY + 40, 700, FY + 40]), 'screen');
+      bedroomPanes(g, dawn ? 'dawn' : 'night');
+      softFill(g, 40, dawn ? 'rgba(255,196,170,0.2)' : 'rgba(160,170,230,0.16)', () => polyP(g, [760, 470, 1120, 470, 1420, FY + 40, 700, FY + 40]), 'screen');
       if (o.lamp) { softFill(g, 46, 'rgba(255,214,150,0.4)', () => ellP(g, 268, 540, 300, 210), 'screen'); softFill(g, 10, 'rgba(255,244,200,0.75)', () => polyP(g, [226, 474, 310, 474, 334, 530, 202, 530]), 'screen'); }
     }
   }
@@ -3951,7 +3979,7 @@
       phone: { x: px, y: py, s: 1 }, lamp: { x: 268, y: 500, s: 1 }, clock: { x: cx, y: cy, s: 1, r: cr }, window: { x: 940, y: 305, s: 1 },
       left: { x: 330, y: 985, s: 1 }, center: { x: 1000, y: 985, s: 1 }, right: { x: 1500, y: 985, s: 1 } };
   }
-  function bedroomKey(o) { return 'bedroom|' + (o.tod === 'day' ? 'day' : 'night') + '|' + (o.lamp ? 1 : 0) + '|' + (o.phone == null ? 'table' : o.phone || 'none') + (o.clock === false ? '|noclock' : o.clockX != null ? '|cx' + o.clockX : ''); }
+  function bedroomKey(o) { return 'bedroom|' + (o.tod === 'day' ? 'day' : o.tod === 'dawn' ? 'dawn' : 'night') + '|' + (o.lamp ? 1 : 0) + '|' + (o.phone == null ? 'table' : o.phone || 'none') + (o.clock === false ? '|noclock' : o.clockX != null ? '|cx' + o.clockX : ''); }
   // the second sleeper (o.two): lies behind the first, further up the frame; its pillow peeks over the first pillow
   const LIE2 = { dx: 100, dy: -122, s: 0.88 };
   function bedPillow(g, dx, dy) {
@@ -3965,7 +3993,7 @@
     blit(g, xf, layer(bedroomKey(o), devRes(g, xf), (lg) => bedroomStatic(lg, o)));
     if (o.two) live(g, xf, (g2) => { for (const [dx, dy] of [[LIE2.dx, LIE2.dy], [0, 0]]) { const path = bedPillow(g2, dx, dy); if (!day) { g2.save(); path(); g2.clip(); bedroomGrade(g2, o); g2.restore(); path(); paint(g2, null, LW.big); } } });
     live(g, xf, (g2) => {
-      const [cx0, cy, cr] = YB.clock, cx = o.clockX != null ? o.clockX : cx0; if (o.clock !== false) clockHands(g2, cx, cy, cr, o.clock != null ? o.clock : (day ? 7.5 : 23));
+      const [cx0, cy, cr] = YB.clock, cx = o.clockX != null ? o.clockX : cx0; if (o.clock !== false) clockHands(g2, cx, cy, cr, o.clock != null ? o.clock : (day ? 7.5 : o.tod === 'dawn' ? 6 : 23));
       const glow = clamp(o.phoneGlow || 0), ph = o.phone == null ? 'table' : o.phone;
       if (glow > 0 && ph === 'table') {
         const [px, py] = YB.phone, p = 0.85 + 0.15 * Math.sin((o.t || 0) * TAU * 1.6);
@@ -3974,7 +4002,7 @@
         softEll(g2, px + 10, py - 150, 80 * glow, 120 * glow, 'rgba(200,236,255,' + (0.26 * glow * p).toFixed(3) + ')');
       }
     });
-    const R = result(xf, bedroomAnchors(), 985, YB.FY, { tint: day ? null : (o.lamp ? '#C3B2C6' : '#9C98C4') });
+    const R = result(xf, bedroomAnchors(), 985, YB.FY, { tint: day ? null : o.tod === 'dawn' ? '#CDBBD0' : (o.lamp ? '#C3B2C6' : '#9C98C4') });
     if (o.clock === false) delete R.anchors.clock; else if (o.clockX != null) R.anchors.clock.x = o.clockX * xf.z + xf.ox;
     return R;
   };

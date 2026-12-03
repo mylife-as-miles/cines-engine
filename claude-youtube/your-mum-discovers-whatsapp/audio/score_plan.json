@@ -37,6 +37,13 @@
    "model": "lyria-3.5",
    "prompt": "Instrumental closing music for the end of a warm, funny and tender narrated video about mums and their phones, about 60 seconds. The same gentle palette brightening into a smile: a fingerpicked nylon-string guitar and a ukulele, pizzicato strings, a warm felt piano, soft strings, a light glockenspiel and a soft shaker. Around 92 BPM, warm, grateful and content, like hanging up after a lovely phone call with your mum. It flows gently, then winds down and ends cleanly on a final held major chord that rings out and stops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
    "why": "keep one (Q10) into the 8 s end screen: ends on its own final chord by 251.6 s"
+  },
+  {
+   "id": "T6",
+   "role": "suspense",
+   "model": "lyria-3.5",
+   "prompt": "Orchestral string tremolo for a comedy, about 40 seconds: violins and violas sustain one single note, E-flat, bowed tremolo, starting pianissimo and growing slowly to mezzo-forte, with a soft timpani roll on E-flat underneath, like the drum roll before an announcement. Completely static: the same held note all the way through, no melody, no rhythm, no chord changes, no other instruments. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat, in tune at A = 440.",
+   "why": "a second try at the typing hold: T3 came back as a music-box melody, not a held note"
   }
  ],
  "beds": {}

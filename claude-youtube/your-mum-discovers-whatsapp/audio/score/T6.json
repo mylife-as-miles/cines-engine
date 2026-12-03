@@ -1,0 +1,8 @@
+{
+ "id": "T6",
+ "role": "suspense",
+ "model": "lyria-3.5",
+ "prompt": "Orchestral string tremolo for a comedy, about 40 seconds: violins and violas sustain one single note, E-flat, bowed tremolo, starting pianissimo and growing slowly to mezzo-forte, with a soft timpani roll on E-flat underneath, like the drum roll before an announcement. Completely static: the same held note all the way through, no melody, no rhythm, no chord changes, no other instruments. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]"
+}
