@@ -2,7 +2,7 @@
    The chapter card, then the video's chapter list on a long board, each chapter with its real start time (worked out here from
    the narration's own words, so a re-timed narration re-times the list). You stand beside it and point. Each group lights as
    it is named and the camera travels down to it: the engine (3-4), The Weight of Heaven (5-10), the D-Word (11-16), the two
-   more kinds of film (B01, G01: drawn only once the line "two more kinds" is voiced), then sound, reviews and where it falls short
+   more kinds of film (B01, G01: their rows appear once those sequences exist), then sound, reviews and where it falls short
    (17-20). The rows are the sequences' own chapter titles and starts. On "worth copying" the board pulls back and the orange Copy-this star (the
    one that ends most chapters) lands beside every chapter. */
 (function () {
@@ -15,8 +15,8 @@
     each: W('Each step ends'), worth: W('worth copying'),
     end: FILM.W("Cine's engine is one"),
   };
-  // the new line (two more kinds of film: B01, a Blender documentary; G01, a game trailer), drawn only once it is voiced
-  T.two = MKA.findW('two more kinds', T.first);
+  // the line added for the two new chapters (B01, a Blender documentary; G01, a game trailer)
+  T.two = W('two more kinds');
   // the chapters: each sequence's own chapter title and start (read when the board is first drawn, so a re-titled or re-timed
   // chapter shows as it plays); the script's title and first words stand in for a sequence not built yet
   const CH = {
@@ -36,10 +36,10 @@
     { name: 'THE ENGINE', color: '#3A8594', ids: ['C03', 'C04'], at: T.first + 1.7 },
     { name: 'THE WEIGHT OF HEAVEN', color: '#5B7A99', ids: ['C05', 'C06', 'C07', 'C08', 'C09', 'C10'], at: T.live },
     { name: 'THE D-WORD', color: '#B23A30', ids: ['C11', 'C12', 'C13', 'C14', 'C15', 'C16'], at: T.cartoon },
-    ...(T.two != null ? [{ name: 'TWO MORE KINDS OF FILM', color: '#E89A3A', ids: ['B01', 'G01'], at: T.two }] : []),
+    { name: 'TWO MORE KINDS OF FILM', color: '#E89A3A', ids: ['B01', 'G01'], at: T.two },
     { name: 'SOUND, REVIEWS, WHERE IT FALLS SHORT', color: '#6E5893', ids: ['C17', 'C18', 'C19', 'C20'], at: T.sound },
   ];
-  const G_SOUND = GROUPS.length - 1, G_TWO = T.two != null ? 3 : -1;
+  const G_SOUND = 4, G_TWO = 3;
   // the board's rows in world space: a group header, then its chapters (laid out on the first draw)
   const TOP = 380, RH = 76, BX = 110, BW = 1420;
   let L = null;
@@ -98,16 +98,16 @@
         } },
       { at: T.cartoon, name: 'the D-Word\'s six chapters light', in: { type: 'cut' },
         draw(c) {
-          const t = c.t; const t1 = T.two != null ? T.two : T.sound; c.camera({ x: 960, y: groupY(2) + 30 * seg(t, T.cartoon, t1), zoom: 1.0 + 0.04 * seg(t, T.cartoon, t1), free: true });
+          const t = c.t; const t1 = T.two; c.camera({ x: 960, y: groupY(2) + 30 * seg(t, T.cartoon, t1), zoom: 1.0 + 0.04 * seg(t, T.cartoon, t1), free: true });
           board(c); c.reset();
           c.fig('hero', { x: 1720, y: 1060, s: 0.72, face: -1, pose: 'explain', expr: 'happy', turn: 0.45, look: [1, 0], blinks: [T.cartoon + 1.2] });
         } },
-      ...(T.two != null ? [{ at: T.two, name: 'two more kinds of film light: the Blender documentary, the game trailer', in: { type: 'cut' },
+      { at: T.two, name: 'two more kinds of film light: the Blender documentary, the game trailer (B01, G01)', in: { type: 'cut' },
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: groupY(G_TWO) + 20 * seg(t, T.two, T.sound), zoom: 1.06, free: true });
           board(c); c.reset();
           c.fig('hero', { x: 1720, y: 1060, s: 0.72, face: -1, pose: 'point', expr: 'happy', turn: 0.45, look: [1, 0], blinks: [T.two + 1.1] });
-        } }] : []),
+        } },
       { at: T.sound, name: 'sound, reviews and where it falls short light', in: { type: 'cut' },
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: groupY(G_SOUND) + 20 * seg(t, T.sound, T.each), zoom: 1.04, free: true });
