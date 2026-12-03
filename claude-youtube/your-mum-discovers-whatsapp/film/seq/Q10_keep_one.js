@@ -35,8 +35,8 @@
         draw(c) { const t = c.t; c.camera({ x: 860, y: 470, zoom: 1.7 }); MUM.sofa(c, { tod: 'evening' }, { expr: t > T.trade ? 'serene' : 'sweet', hold: 'phone_heart', turn: 0.05, look: [0, 0] }); } },
       { at: T.now, name: '"what is the funniest message your mum has ever sent you? Drop it below": the comment jar, a sample comment, cards dropping in', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
         draw(c) { const t = c.t; MUM.softLiving(c, 'evening', 0.45, 12); MUM.card(c, 'commentJar', { x: 960, y: 560, scale: 1.0, n: 3 + 4 * seg(t, T.drop, T.see), comment: 'My mum signs every message "Love, Mum"', name: 'a viewer', label: "MUM'S\nMESSAGES", k: seg(t, T.now, T.now + 0.45), time: t }); } },
-      { at: T.see, name: '"See you in the next one": a wave', in: 'cut', push: { from: 1.0, to: 1.04, x: 900, y: 500 },
-        draw(c) { const t = c.t; c.camera({ x: 960, y: 560, zoom: 1.1 }); c.set('living', { tod: 'evening', table: false }); MUM.you(c, { x: 880, y: 990, s: 1, face: 1, pose: 'wave', expr: 'happy', turn: 0.05, look: [0, 0], tint: ART.tintFor(c, 'living') }); } },
+      { at: T.see, name: '"See you in the next one": you wave, small at the left of the softened room (the end screen begins)', in: { type: 'wipe', dir: 'left', color: '#C9B8DD' },
+        draw(c) { MUM.endScreen(c, { waveUntil: T.end + 1.4 }); } },
     ],
   });
 })();

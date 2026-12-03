@@ -60,13 +60,13 @@
           const fx = FILM.key(t, [[T.stops - 0.2, 960], [T.stops + 0.3, 960], [T.and, 960], [T.end + 0.3, 1240]]);
           const g = c.g; g.save(); g.translate(960, 540); g.scale(zoom, zoom); g.translate(-fx, -540);
           for (let i = 0; i < 5; i++) {
-            const k = seg(t, T.five + i * 0.16, T.five + i * 0.16 + 0.45), a = (i - 2) * 0.235 * ease.outCubic(k), R = 1500;
-            const x = 960 + Math.sin(a) * R, y = 2000 - Math.cos(a) * R + 30 * (1 - k);
+            const k = seg(t, T.five + i * 0.16, T.five + i * 0.16 + 0.45), e = ease.outCubic(k), a = (i % 2 ? 0.035 : -0.035) * e;
+            const x = lerp(560, 520 + i * 220, e), y = lerp(200, 170 + i * 180, e);
             const thump = i === 2 ? 1 + 0.1 * Math.max(Math.exp(-Math.max(0, t - T.stops - 0.08) * 7) * (t > T.stops + 0.08 ? 1 : 0), Math.exp(-Math.max(0, t - T.stops - 0.62) * 7) * (t > T.stops + 0.62 ? 1 : 0)) : 1;
             const glow = i === 4 ? seg(t, T.end - 0.1, T.end + 0.6) : 0;
             if (glow > 0) { g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y - 20, 30, x, y - 20, 330); gr.addColorStop(0, `rgba(255,226,150,${0.8 * glow})`); gr.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = gr; g.fillRect(x - 400, y - 420, 800, 800); g.restore(); }
             g.save(); g.translate(x, y); g.rotate(a); g.scale(thump, thump);
-            MUM.raw(g, 'messageCard', { x: 0, y: 0, scale: 0.45, n: i + 1, alarm: i === 2 && t > T.stops, k, badgeK: 1, time: t }, t);
+            MUM.raw(g, 'messageCard', { x: 0, y: 0, scale: 0.5, n: i + 1, alarm: i === 2 && t > T.stops, k, badgeK: 1, time: t }, t);
             g.restore();
             if (glow > 0) GFX.sparkles(g, x, y - 20, 210, t, 7, '#FFFFFF');
           }

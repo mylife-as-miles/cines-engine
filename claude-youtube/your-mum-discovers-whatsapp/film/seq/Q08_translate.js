@@ -38,7 +38,7 @@
         draw(c) { const t = c.t; MUM.softKitchen(c, 0.45, 12); MUM.card(c, 'translateCard', { x: 960, y: 540, scale: 1.0, from: 'MUM', to: 'ENGLISH', k: seg(t, T.translate - 0.2, T.translate + 0.3), time: t }); } },
       { at: T.because, name: '"a second language hiding in all of this": Mum\'s thread scrolling, small hearts rising from every bubble', in: 'cut',
         draw(c) {
-          const t = c.t; YC.ground(c, 'rose'); MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '21:45', t, messages: MUM.thread(5), scroll: 1400 * (1 - ease.inOutSine(seg(t, T.because, T.next - 0.2))) });
+          const t = c.t; YC.ground(c, 'rose'); MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '21:45', t, messages: MUM.thread(5), scrollN: 4.99 * (1 - seg(t, T.because + 0.3, T.rose - 0.4)) });
           const hk = seg(t, T.hiding, T.hiding + 0.6); if (hk > 0) for (let i = 0; i < 9; i++) { const u = ((t - T.hiding) * 0.5 + i / 9) % 1, x = 720 + (i * 97) % 480, y = 900 - u * 800; c.g.save(); c.g.globalAlpha = hk * Math.sin(u * Math.PI); GFX.heart(c.g, x, y, 0.5 + (i % 3) * 0.12, '#E5534B'); c.g.restore(); }
         } },
       { at: T.rose, name: 'flip: "Good morning! Have a blessed day" means "I thought of you this morning"', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04 },
@@ -51,9 +51,10 @@
         draw(c) { flipShot(c, { a: 'Voice note  9:00', b: "I wanted you to hear my voice. I couldn't wait for the weekend.", tf: T.means4, camX: 1160, zoom: 1.38, size: 60, fig: { hold: 'phone_sandwich' } }); } },
       { at: T.she, name: '"She is learning a whole new world": Mum at her kitchen table at night, glasses on, practising with one finger, her notebook beside her', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 450 },
         draw(c) {
-          const t = c.t; c.camera({ x: 960, y: 560, zoom: 1.6 }); const r = MUM.kitchen(c, { night: 1, lamp: { x: 960, y: 520 } }); const tb = r.anchors.table;
-          MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: 1, pose: 'sit', seat: 96, hold: 'one_finger_type', glassesDown: true, expr: 'concentrate', turn: 0.15, look: [0.3, 0.9], tint: '#D8D2F0', nod: 0.2 });
-          MUM.kitchenFront(c, { night: 1, lamp: { x: 960, y: 520 } });
+          const t = c.t; c.camera({ x: 960, y: 540, zoom: 1.55 }); const KO = { night: 1, table: true, lamp: { x: 960, y: 520 } }; const r = MUM.kitchen(c, KO); const tb = r.anchors.table, seat = r.anchors.tableSeat;
+          if (seat) MUM.fig(c, 'mum', { x: seat.x, y: seat.y + 224, s: 1, seatAt: { x: seat.x, y: seat.y }, face: 1, pose: 'sit', hold: 'one_finger_type', phase: (t * 1.3) % 1, glassesDown: true, expr: 'concentrate', turn: 0.15, tint: r.tint });
+          else MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: 1, pose: 'sit', seat: 96, hold: 'one_finger_type', phase: (t * 1.3) % 1, glassesDown: true, expr: 'concentrate', turn: 0.15, look: [0.3, 0.9], tint: '#D8D2F0', nod: 0.2 });
+          MUM.kitchenFront(c, KO);
           // the notebook open on the table at her right hand (placed, not floating)
           const g = c.g; g.save(); g.translate(1190, tb.y - 6); g.transform(1, 0, -0.35, 0.42, 0, 0); GFX.rr(g, -150, -150, 300, 200, 10); GFX.inked(g, '#FFFDF4', 5); g.beginPath(); g.moveTo(0, -150); g.lineTo(0, 50); g.lineWidth = 4; g.strokeStyle = '#1c1c1c'; g.stroke(); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-130, -110 + i * 40); g.lineTo(-20 - (i % 2) * 30, -110 + i * 40); g.moveTo(20, -110 + i * 40); g.lineTo(120 - (i % 3) * 25, -110 + i * 40); g.lineWidth = 5; g.strokeStyle = '#3E5E9E'; g.stroke(); } g.restore();
           // the pendant lamp over the table
@@ -63,8 +64,7 @@
         draw(c) {
           const t = c.t, g = c.g; g.fillStyle = '#5B4334'; g.fillRect(0, 0, 1920, 1080); for (let y = 0; y < 1080; y += 90) { g.beginPath(); g.moveTo(0, y + 20); g.lineTo(1920, y); g.lineWidth = 3; g.strokeStyle = '#4C382B'; g.stroke(); }
           g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(900, 420, 40, 900, 420, 900); gr.addColorStop(0, 'rgba(255,200,120,0.5)'); gr.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); g.restore();
-          MUM.card(c, 'notebook', { x: 820, y: 520, scale: 1.0, rot: -0.03, k: 1, page: seg(t, T.age, T.reach + 0.3), lines: ['1. press the mic', '2. hold and talk', '3. let go = SENT', '4. heart = I love you'], time: t });
-          MUM.phone(c, 'thread', { x: 1600, y: 760, scale: 1, bg: false, contact: 'My Son', avatar: 'son', time: '22:10', t, rot: 0.12, messages: [{ who: 'me', text: 'Good night', k: seg(t, T.reach, T.reach + 0.4) }] });
+          MUM.card(c, 'notebook', { x: 960, y: 540, scale: 1.0, rot: -0.03, k: 1, page: 0.35 + 0.65 * seg(t, T.age, T.every - 0.3), lines: ['1. press the mic', '2. hold and talk', '3. let go = SENT', '4. heart = I love you'], time: t });
         } },
       { at: T.every, name: '"Every glittery, confusing, delightful message": the messages gather into one heart; "I am thinking about you": it glows', in: { type: 'wipe', dir: 'up' },
         draw(c) {

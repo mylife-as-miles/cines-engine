@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>SETS · Your Mum Discovers WhatsApp · Cards</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOUR MUM DISCOVERS WHATSAPP · Sets kit test page: the cards this video adds, SETS.<card>(g, x, y, scale, o), over the plain ground.
+   ?p=1..15 picks the page: node tools/shoot.js 'src/SETS_mum_cards.html?p=N' frames/SET_mum_cardsN.png 1920 1080 300
+   1 messageCard (MESSAGE 1, the running gag) · 2 messageCard 3 (alarm) and 5 (glow) · 3 the five fanned out (o.compact: the icon
+   and the number only) · 4 forwardCard this week, and last week's crossed out · 5 chainCard (the black cat, 3 of 10 sent) · 6 heartMonitor (168 bpm) · 7 thoughtBubble: thermometer, fire, calendar, gossip · 8 bossBar (VOICE NOTE, 9:00), breathMeter,
+   subscribeButton pressed · 9 topicCard x4 (drawn at 0.5: they grow) · 10 notebook (being written, t 0.7)
+   11 reused translateCard, calendar (a prop) · 12 SETS.mumPic: rose, waving cat, lemon, lemonBad, video; SETS.glitter; SETS.chatIcon · 13 heartMonitor
+   scoreboard (NEW RECORD!) · 14 the reused stepCard with this video's icons (heart, phone, mic) · 15 reused commentJar
+   Query: ?o={...} merged into every card · &time=seconds */
+function draw(g, o, q) {
+  const p = +(q.get('p') || 1), time = +(q.get('time') || 0.6), O = (x) => Object.assign({ time }, x, o);
+  SETS.plain(g, { color: p === 3 ? '#E9C9A5' : undefined });
+  if (p === 1) SETS.messageCard(g, 960, 540, 1, O({ n: 1 }));
+  if (p === 2) { SETS.messageCard(g, 960, 300, 0.8, O({ n: 3, alarm: true, time: 0.2 })); SETS.messageCard(g, 960, 780, 0.8, O({ n: 5, glow: 1 })); }
+  if (p === 3) for (let i = 0; i < 5; i++) { const a = (i - 2) * 0.14; SETS.messageCard(g, 960 + (i - 2) * 340, 560 + Math.abs(i - 2) * 46, 0.78, O({ n: i + 1, rot: a, compact: true, alarm: i === 2, glow: i === 4 ? 1 : 0 })); }
+  if (p === 4) { SETS.forwardCard(g, 520, 540, 0.72, O({ text: 'Lemon water destroys your stomach!', img: 'lemonBad', sub: 'Share with everyone you love', crossed: 1, tag: 'LAST WEEK' })); SETS.forwardCard(g, 1400, 540, 0.72, O({ tag: 'THIS WEEK' })); }
+  if (p === 5) SETS.chainCard(g, 960, 560, 1, O({ sent: 3 }));
+  if (p === 6) SETS.heartMonitor(g, 960, 540, 1, O({ bpm: 168 }));
+  if (p === 13) SETS.heartMonitor(g, 960, 520, 1, O({ bpm: 168, scoreboard: true, record: 1 }));
+  if (p === 7) [['thermometer', 420, 300], ['fire', 1400, 300], ['calendar', 520, 800], ['gossip', 1400, 800]].forEach(([icon, x, y], i) => SETS.thoughtBubble(g, x, y, 0.8, O({ icon, tail: i % 2 ? [-260, 200] : [260, 200] })));
+  if (p === 8) { SETS.bossBar(g, 960, 150, 1, O({ sub: '9:00', hp: 0.93, ghost: 0.97 })); SETS.breathMeter(g, 560, 650, 0.8, O({ sub: 'BREATHS TAKEN: 0' })); SETS.subscribeButton(g, 1450, 660, 0.9, O({ press: 0.6 })); }
+  if (p === 9) [["Your cousin's wedding", 'cake', '#FFE3E8'], ["The neighbour's new car", 'car', '#BFE3F2'], ['Wear a jacket', 'jacket', '#D8EFEC'], ['A tomato she saw', 'tomato', '#FFE3A6']].forEach(([label, icon, color], i) => SETS.topicCard(g, 860 + (i % 2) * 200, 150 + i * 255, 0.5, O({ label, icon, color, rot: i % 2 ? 0.02 : -0.03 })));
+  if (p === 10) SETS.notebook(g, 960, 540, 1, O({ t: 0.7 }));
+  if (p === 14) [['HEART THE ROSE', 'heart'], ['CALL HER FIRST', 'phone'], ['SEND ONE BACK', 'mic']].forEach(([title, icon], i) => SETS.stepCard(g, 400 + i * 560, 540, 0.85, O({ n: i + 1, title, icon, lit: i === 2 ? 1 : 0 })));
+  if (p === 11) { SETS.translateCard(g, 960, 300, 1, O({ title: 'LET ME TRANSLATE', from: 'MUM', to: 'ENGLISH' })); SETS.calendar(g, 960, 820, 0.4, O({ from: 0, to: 4, unit: 'MINUTES', t: 1, prop: true })); }
+  if (p === 15) SETS.commentJar(g, 960, 520, 0.9, O({ n: 6.4, label: "MUM'S\nMESSAGES", comment: 'She sent me a rose at 5 am!', name: 'viewer' }));
+  if (p === 12) { const kinds = ['rose', 'cat', 'lemon', 'lemonBad', 'video']; kinds.forEach((k, i) => { const x = 60 + i * 370, y = 120, w = 330, h = k === 'video' ? 200 : 360; g.save(); g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 20) : g.rect(x, y, w, h); g.clip(); SETS.mumPic(g, k, x, y, w, h, { t: time, top: k === 'lemon' ? 'Cures everything!' : undefined }); g.restore(); });
+    g.save(); g.fillStyle = '#7A5A8C'; g.fillRect(60, 560, 900, 440); SETS.glitter(g, 60, 560, 900, 440, { t: time, n: 90, size: 1.6 }); g.restore(); SETS.chatIcon(g, 1400, 780, 1.3, { t: time }); }
+  return null;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  draw(g, Object.assign({}, JSON.parse(q.get('o') || '{}')), q);
+  window.FRAME_READY = true;
+});
+</script>

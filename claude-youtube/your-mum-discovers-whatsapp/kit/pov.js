@@ -105,7 +105,38 @@
    expr: shh, hopeful, innocent ('who, me?': brows up, eyes up and away), gossip (eyes sparkling, a smirk).   hand shape: cup.
    Two in bed: pose 'lie' works for any pair (friend + fb_auntie2 at the bedroom's anchors.lie: the far one drawn first, 90 px toward
      the foot and 150 px higher, under a copy of the duvet shifted (130, -150)); 'sit_up_bed' + holding 'whisper' from behind. SHEET_told, last band.
-   POV.FEATURES lists what the kit supports (who, poses, holdings, arms, views, expressions, hands, props, anchors, opts); POV.supports(kind, name). */
+   POV.FEATURES lists what the kit supports (who, poses, holdings, arms, views, expressions, hands, props, anchors, opts); POV.supports(kind, name).
+
+   YOUR MUM DISCOVERS WHATSAPP additions (all backward compatible; old sheets render pixel-identically; see src/SHEET_mum.html, src/SHEET_cameos.html):
+   Mum is the Seven Days 'mum' and "you" the 'hero'. Mum supports every pose, holding and expression the hero has (SHEET_mum checks them all);
+     'phone_ear' and pose 'hold_phone' keep the phone at the ear, clear of her eye and the lenses of her glasses, at any turn.
+   who (new, international, everyday clothes, each with its own silhouette for chat avatars):
+     dad (Mum's husband: balding, a dark horseshoe of curls going grey, a big moustache, a navy knitted V-neck; aliases husband),
+     sis (your sister, in her twenties: a sleek black bob with a fringe, a mustard jumper, light jeans; alias sister),
+     aunt (big auburn waves, gold hoops, a magenta blouse with a yellow silk scarf; alias auntie),
+     cousin (a young man: a rust beanie with a bobble, stubble, headphones round his neck, an olive bomber).
+     Character keys added: walrus (a big moustache), stubble, headphones; hair kinds horseshoe, bob, bigwave, beanie; tops sweater, knit, blouse, bomber.
+   holding: phone_far (the phone at arm's length toward the facing side, screen toward us; head back, expr 'squint' and glasses pushed down
+       her nose by default), phone_sandwich (a voice note: the phone held flat in both hands under the mouth, the mouth clear to talk),
+     one_finger_type (the phone low in the far hand, the near index finger pecking at it; phase 0..1, on the glass at 0.5), phone_heart (the
+       phone pressed to the chest under both hands; default expr 'serene'), lemon_water (a glass of water with a lemon slice at the chest;
+       opts.sip 0..1 raises it to the lips), notebook (a little notebook of hand-written phone steps and a pen; opts.steps: up to 6 lines).
+   poses: one_finger_type (default expr 'concentrate'), lean_in (head and shoulders round a door frame: tipped toward the facing side, the far
+     hand on the frame above the head, the near hand palm up asking; any cast id; anchors.frameEdge = where the frame's edge goes).
+   opts: glassesDown (true or 0..1.6: round glasses pushed down the nose, the eyes over them; phone_far sets it, false turns it off),
+     frameX (a world x: only the part of the figure on its facing side shows, e.g. Dad behind a door frame: pass anchors.frameEdge[0]),
+     phoneScreen(g, w, h) (draws the held phone's screen, centred, 30 x 60 px in phone space, no glare), sip, steps.
+   expr: delighted (sparkly wide eyes, open grin, rosy), proud_mum (beaming, eyes shut, rosy), serene (already in the kit), cheeky (a wink and
+     a smirk), concentrate (one brow up, eyes down, tongue at the corner, a hint of a smile), squint (reading something far away).
+     Face key added: rosy (pink cheeks for anyone). Mouth kind added: 'tongue_side'.
+   anchors added: phone (the held phone's centre, any phone holding), frameEdge (lean_in).
+   Props (world space; (g, x, y, scale, opts) or (g, x, y, {s, ...}) like POV.parcel; t is in seconds; deterministic):
+     POV.rose(g, x, y, s, {t, glitter (true = 60 or a count), area {w, h}, stem, sparkle}): the sparkly pink morning rose; (x, y) = the bloom.
+     POV.wavingCat(g, x, y, s, {t, wave, shadow}): the lucky waving cat, its paw cycling every 0.9 s; (x, y) = the ground under it.
+     POV.lemon(g, x, y, s, {halo, sparkle, t, leaf, a}), POV.tomato(g, x, y, s, {sparkle, t}): (x, y) = the middle.
+     POV.kettle(g, x, y, s, {steam, whistle, t}): a stovetop kettle; (x, y) = the bottom of its base; returns {spout}.
+     POV.glitter(g, x, y, {w, h, t, n, seed, size, speed}): glitter falling in a w x h area whose top centre is (x, y).
+     POV.notebook(g, x, y, {s, a, steps, closed}), POV.lemonWater(g, x, y, {s, a}), POV.phoneFlatHeld(g, x, y, {s, a}). */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
@@ -377,8 +408,8 @@
       polyline(g, quadPts([mx - w, my + h * 0.42], [mx, my + h * 0.05], [mx + w, my + h * 0.42], 8), lw * 0.55);
       [-0.55, -0.18, 0.18, 0.55].forEach(t => polyline(g, [[mx + t * w, my - h], [mx + t * w, my + h]], lw * 0.5)); g.restore(); strokeP(g, p, lw * 0.85);
     } else if (m.k === 'tongue_side') {   // concentrating: a small closed mouth, the tongue poking out of the facing-side corner (Your Mum Discovers WhatsApp)
-      const p = new Path2D(); p.moveTo(mx - w, my + 0.012 * R); p.quadraticCurveTo(mx - w * 0.1, my + 0.04 * R, mx + w, my - 0.012 * R);
-      const tx = mx + w * 0.78, ty = my - 0.004 * R, tg = new Path2D();
+      const p = new Path2D(); p.moveTo(mx - w * 1.05, my - 0.012 * R); p.quadraticCurveTo(mx - w * 0.05, my + 0.075 * R, mx + w, my - 0.02 * R);   // a small smile
+      const tx = mx + w * 0.74, ty = my + 0.004 * R, tg = new Path2D();
       tg.moveTo(tx - 0.058 * R, ty + 0.004 * R); tg.bezierCurveTo(tx - 0.06 * R, ty + 0.085 * R, tx + 0.05 * R, ty + 0.12 * R, tx + 0.075 * R, ty + 0.05 * R); tg.quadraticCurveTo(tx + 0.07 * R, ty - 0.005 * R, tx + 0.02 * R, ty - 0.018 * R); tg.closePath();
       fs(g, tg, C.tongue, lw * 0.8); polyline(g, quadPts([tx - 0.008 * R, ty + 0.012 * R], [tx + 0.004 * R, ty + 0.05 * R], [tx + 0.03 * R, ty + 0.07 * R], 5), lw * 0.45);
       strokeP(g, p, lw * 0.85);
@@ -3117,8 +3148,8 @@
     delighted: { brows: { lift: 0.14, tilt: 0.05, arch: 0.38 }, eyes: { r: 1.1, pupil: 1.34, gloss: 1 }, mouth: { k: 'grin', w: 0.31 }, rosy: 1 },   // over the moon at the phone
     proud_mum: { brows: { lift: 0.12, tilt: -0.02, arch: 0.38 }, eyes: { k: 'happy' }, mouth: { k: 'smile', w: 0.31, c: 0.15 }, rosy: 1, cheeks: 1 },   // beaming, showing everyone
     cheeky: { browL: { lift: -0.03, tilt: -0.05, arch: 0.1 }, browR: { lift: 0.13, tilt: 0, arch: 0.38 }, eyeL: { k: 'happy' }, eyes: { r: 1.03, pupil: 1.1, gloss: 1 }, mouth: { k: 'smirk', w: 0.2 } },   // a wink and a smirk
-    concentrate: { brows: { lift: -0.04, tilt: -0.08, arch: 0.08, thick: 1.15 }, crease: 1, eyes: { lid: 0.34, lidTilt: 0, pupil: 1 }, look: [0.25, 0.85], mouth: { k: 'tongue_side', w: 0.12 } },   // tongue out, typing
-    squint: { brows: { lift: -0.03, tilt: -0.06, arch: 0.1, thick: 1.1 }, crease: 1, eyes: { lid: 0.48, lidTilt: -0.04, lower: 0.26, pupil: 1 }, look: [0.75, 0.05], mouth: { k: 'wavy', w: 0.12 } },   // reading far away
+    concentrate: { browL: { lift: 0.0, tilt: 0.02, arch: 0.18 }, browR: { lift: 0.13, tilt: 0.02, arch: 0.36 }, eyes: { lid: 0.3, lidTilt: 0.04, pupil: 1.05 }, look: [0.2, 0.92], mouth: { k: 'tongue_side', w: 0.13 } },   // one brow up, eyes down on the phone, tongue at the corner, a hint of a smile
+    squint: { browL: { lift: 0.06, tilt: 0.03, arch: 0.26 }, browR: { lift: 0.12, tilt: 0.03, arch: 0.32 }, eyes: { lid: 0.46, lidTilt: 0.02, lower: 0.26, pupil: 1 }, look: [0.75, 0.05], mouth: { k: 'wavy', w: 0.12 } },   // peering at something far away (brows up, never cross)
   });
 
   // ---- hair (head space, R = 100): 'back' is the layer behind the head in a front view
@@ -3311,7 +3342,7 @@
   // s = 1: ~220 px tall. opts: t (seconds; the paw waves about once every 0.9 s), wave (false: paw still), shadow, tint, lw
   function wavingCat(g, x, y, scale, opts) {
     const [s, o] = sArgs(scale, opts), lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s, t = o.t || 0, tc2 = h => tc(o, h);
-    const ang = o.wave === false ? 0.1 : 0.12 + 0.34 * Math.sin(TAU * t / 0.9);
+    const ang = o.wave === false ? 0.3 : 0.34 + 0.22 * Math.sin(TAU * t / 0.9);   // rocks outward, never over the face
     g.save(); g.translate(x, y); g.scale(s, s);
     if (o.shadow) { g.fillStyle = o.shadow === true ? 'rgba(140,70,20,0.18)' : o.shadow; g.fill(ell(0, 0, 80, 10)); }
     // the waving arm, behind the head's edge but in front of the body: drawn after the body
@@ -3333,11 +3364,11 @@
     const col = new Path2D(); col.moveTo(-46, -106); col.quadraticCurveTo(0, -88, 46, -106); col.lineTo(44, -96); col.quadraticCurveTo(0, -78, -44, -96); col.closePath(); fs(g, col, tc2(C.catCollar), lw * 0.8);
     fs(g, circ(0, -80, 11), tc2(C.catBell), lw * 0.8); polyline(g, [[-6, -78], [6, -78]], ld * 0.7); g.fillStyle = INK; g.fill(circ(0, -73, 2));
     // the waving paw: a forearm up from the shoulder, rocking about its elbow
-    g.save(); g.translate(48, -92); g.rotate(ang);
+    g.save(); g.translate(52, -92); g.rotate(ang);
     const arm = new Path2D(); arm.moveTo(-14, 6); arm.lineTo(-12, -62); arm.quadraticCurveTo(-14, -84, 4, -86); arm.quadraticCurveTo(20, -86, 18, -62); arm.lineTo(16, 6); arm.closePath();
     fs(g, arm, tc2(C.catWhite), lw); [-5, 3, 11].forEach(px => polyline(g, [[px, -86], [px, -76]], ld * 0.75)); fs(g, ell(3, -66, 7, 6), tc2(C.catEar), 0);
     g.restore();
-    if (o.wave !== false) [0, 1].forEach(k => { const p = new Path2D(); p.arc(70, -188, 24 + k * 12, -1.2 + ang * 0.6, -0.2 + ang * 0.6); strokeP(g, p, ld * 0.9); });
+    if (o.wave !== false) [0, 1].forEach(k => { const p = new Path2D(); p.arc(84, -178, 26 + k * 12, -1.1 + ang * 0.6, -0.1 + ang * 0.6); strokeP(g, p, ld * 0.9); });
     g.restore();
   }
   function lemonWheel(g, cx, cy, r, lw, o, ry) {   // a slice of lemon seen face-on (or squashed: ry)
@@ -3495,7 +3526,7 @@
   const POV = global.POV || {};
   Object.assign(POV, { W, H, C, LW, INK, rng, hashStr, lerp, clamp, mix, mul, rgba, P, spl, ell, circ, rrect, fs, polyline, tube, stage,
     CAST, TOPS, RIG, EXPR, POSES, HOLD, HANDS, PROPS, figure, drawHand, drawShoe, face, resolveExpr,
-    AGES, OUTFITS, buildWho, swoonPair, baby: PROPS.baby, motif, zzz, ARMS, PARCEL_EXPR, PARCEL_BITS });
+    AGES, OUTFITS, buildWho, swoonPair, baby: PROPS.baby, motif, zzz, ARMS, PARCEL_EXPR, PARCEL_BITS, GLITTER });
   Object.assign(POV, PROPS);   // POV.phone, POV.clock, POV.notif, ... for convenience
   // what this kit supports, for callers to check directly: POV.FEATURES.poses.includes('lie'), or POV.supports('holding', 'apron')
   POV.FEATURES = {
@@ -3503,16 +3534,20 @@
     poses: Object.keys(POSES), holdings: Object.keys(HOLD), arms: Object.keys(ARMS), views: ['side', 'front', 'sofa', 'back'],
     expressions: Object.keys(EXPR), hands: Object.keys(HANDS).concat(['thumb', 'stop', 'pray', 'pocket', 'none']), phoneModes: ['ear', 'front', 'show', 'out'],
     props: Object.keys(PROPS), anchors: ['head', 'headTop', 'headR', 'mouth', 'handL', 'handR', 'elbowL', 'elbowR', 'pelvis', 'knee', 'kneeL', 'kneeR', 'feet', 'seat', 'lap', 'tool',
-      'scale', 'bodyScale', 'pillow', 'pillowW', 'chest', 'bed', 'toes', 'pileTop', 'back'],
+      'scale', 'bodyScale', 'pillow', 'pillowW', 'chest', 'bed', 'toes', 'pileTop', 'back', 'phone', 'frameEdge'],
     opts: ['x', 'y', 'scale', 'facing', 'pose', 'phase', 'expr', 'face', 'look', 'lookAt', 'blink', 'mouth', 'turn', 'nod', 'marks', 'light', 'lw', 'override', 'drawProp', 'prop',
       'holding', 'mode', 'phoneMode', 'tint', 'shadow', 'stride', 'seat', 'seatAt', 'thigh', 'q', 'view', 'age', 'outfit', 'bag', 'young', 'headset', 'baby', 'babyExpr', 'babyBlink',
       'babyLook', 'babyMouth', 'babyFists', 'fists', 'rot', 'headRot',
       'sweat', 'sweatPhase', 'arms', 'silhouette', 'silhouetteMix', 'alpha', 'dip', 'phoneGlow', 'fling', 'hands', 'side', 'pile', 'zip',
-      'variant', 'number', 'boardText', 'boardScale', 'heavy', 'parcel', 'parcelExpr', 'oneFinger', 'contents'],
+      'variant', 'number', 'boardText', 'boardScale', 'heavy', 'parcel', 'parcelExpr', 'oneFinger', 'contents',
+      'glassesDown', 'frameX', 'phoneScreen', 'sip', 'steps'],
     variants: { heroine: Object.keys(CAST.heroine.variants) },
     parcelExpr: Object.keys(PARCEL_EXPR), parcelBits: PARCEL_BITS.map(b => b[0]),
     parcelOpts: ['expr', 'look', 'blink', 'mouth', 'facing', 'legs', 'phase', 'suitcase', 'badge', 'badgeSize', 'grow', 'bits', 'shopText', 'label', 'wave', 'thumb', 'open', 'squash', 'rot', 'shadow', 'tint', 'lw', 'anchor', 'face'],
     birdOpts: ['phase', 'flying', 'look', 'facing', 'blink', 'expr', 'mouth', 'whistle', 'hop', 'shadow', 'tint', 'lw'],
+    roseOpts: ['t', 'glitter', 'area', 'stem', 'sparkle', 'tint', 'lw'], wavingCatOpts: ['t', 'wave', 'shadow', 'tint', 'lw'], lemonOpts: ['halo', 'sparkle', 't', 'leaf', 'a', 'tint', 'lw'],
+    tomatoOpts: ['sparkle', 't', 'tint', 'lw'], kettleOpts: ['steam', 'whistle', 't', 'tint', 'lw'], glitterOpts: ['w', 'h', 't', 'n', 'seed', 'size', 'speed'], notebookOpts: ['s', 'a', 'steps', 'closed', 'tint', 'lw'],
+    hair: ['bun', 'boss', 'cap', 'curly', 'bucket'].concat(Object.keys(HAIR2)), tops: Object.keys(TOPS),
   };
   const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };
   POV.supports = (kind, name) => { const l = POV.FEATURES[FEAT_KEY[kind] || kind]; return !!(l && l.includes(name)); };

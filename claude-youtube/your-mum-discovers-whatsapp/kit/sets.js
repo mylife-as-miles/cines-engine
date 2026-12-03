@@ -6624,7 +6624,7 @@
   const KD = { x0: 1286, x1: 1576, top: 168, ix0: 1310, ix1: 1552, itop: 192, cEnd: 1262, bowlDx: -140 };
   const KIT_NIGHT = [[0, '#FFF2DA'], [0.18, '#EBCBB4'], [0.46, '#9488B0'], [1, '#4F5387']];
   const KIT_TOD = { morning: { sky: 'morning' }, evening: { sky: 'evening', grade: true, tint: '#EFD5C4' }, night: { sky: 'night', dark: true, grade: true, tint: '#DCC3BD' } };
-  const KT2 = { pot: 740, potY: 612, cook: [590, 890], table: { x0: 520, x1: 1400, back: 606, front: 660, apron: 708 }, seat: { x: 960, y: 772 } };
+  const KT2 = { pot: 740, potY: 612, cook: [590, 890], table: { x0: 590, x1: 1330, back: 606, front: 660, apron: 708 }, seat: { x: 960, y: 772 } };
   function kitDoorOn(o) { return !!(o && (o.door || o.doorOpen != null)); }
   function kitKettleLive(o) { return !!(o && o.whistle != null); }
   function kitNew(o) { return !!(o && (o.stove || kitDoorOn(o) || o.table || KIT_TOD[o.tod] || o.whistle != null || o.steam != null)); }
@@ -6695,11 +6695,14 @@
     floorShadow(g, 960, 1052, 520, 26, 'rgba(150,90,50,0.4)', 10);
     for (const lx of [T.x0 + 60, T.x1 - 60]) shape(g, () => polyP(g, [lx - 20, hem - 10, lx + 20, hem - 10, lx + 17, H + 20, lx - 17, H + 20]), '#C98F58', LW.big, '#B47C4A', () => rectP(g, lx + 4, hem - 10, 18, H));
     const drop = () => { g.beginPath(); g.moveTo(T.x0 - 6, T.front); g.lineTo(T.x1 + 6, T.front); g.quadraticCurveTo(T.x1 + 26, (T.front + hem) / 2, T.x1 + 30, hem); for (let i = 16; i >= 0; i--) { const xx = T.x0 - 30 + (T.x1 - T.x0 + 60) * i / 16; g.quadraticCurveTo(xx + (T.x1 - T.x0 + 60) / 32, hem + (i % 2 ? 12 : 4), xx, hem + (i % 2 ? 2 : 8)); } g.quadraticCurveTo(T.x0 - 26, (T.front + hem) / 2, T.x0 - 6, T.front); g.closePath(); };
-    shape(g, drop, cl, LW.big, clSh, () => { for (let i = 0; i < 7; i++) { const fx = T.x0 + 40 + i * 140; polyP(g, [fx, T.front, fx + 26, T.front, fx + 40, hem + 20, fx - 6, hem + 20]); } });
-    clipDo(g, drop, () => { rectP(g, T.x0 - 40, hem - 46, T.x1 - T.x0 + 80, 22); paint(g, '#7FC4C9', 0); rectP(g, T.x0 - 40, hem - 16, T.x1 - T.x0 + 80, 40); paint(g, '#5E9E9F', 0); });
+    const check = (y0, y1, x0, x1, skew) => { g.fillStyle = 'rgba(127,196,201,0.34)'; for (let xx = x0; xx < x1; xx += 76) { g.beginPath(); g.moveTo(xx, y0); g.lineTo(xx + 36, y0); g.lineTo(xx + 36 + skew * (xx + 18 - 960), y1); g.lineTo(xx + skew * (xx + 18 - 960), y1); g.closePath(); g.fill(); } for (let yy = y0 + 10; yy < y1; yy += 76) { rectP(g, x0 - 60, yy, x1 - x0 + 120, Math.min(36, y1 - yy)); g.fill(); } };
+    shape(g, drop, cl, LW.big, clSh, () => { g.beginPath(); for (let i = 0; i < 6; i++) { const fx = T.x0 + 50 + i * 130; g.moveTo(fx, T.front); g.lineTo(fx + 26, T.front); g.lineTo(fx + 40, hem + 20); g.lineTo(fx - 6, hem + 20); g.closePath(); } });
+    clipDo(g, drop, () => { check(T.front, hem - 50, T.x0 - 40, T.x1 + 40, 0.03); rectP(g, T.x0 - 40, hem - 46, T.x1 - T.x0 + 80, 22); paint(g, '#7FC4C9', 0); rectP(g, T.x0 - 40, hem - 16, T.x1 - T.x0 + 80, 40); paint(g, '#5E9E9F', 0); });
     drop(); paint(g, null, LW.big);
     line(g, T.x0, hem - 46, T.x1, hem - 46, LW.detail, rgba(INK, 0.5));
-    shape(g, () => polyP(g, [T.x0 + 30, T.back, T.x1 - 30, T.back, T.x1 + 6, T.front, T.x0 - 6, T.front]), '#FFF4E3', LW.big, cl, () => polyP(g, [T.x0, T.front - 16, T.x1, T.front - 16, T.x1 + 6, T.front + 2, T.x0 - 6, T.front + 2]));
+    const topP = () => polyP(g, [T.x0 + 30, T.back, T.x1 - 30, T.back, T.x1 + 6, T.front, T.x0 - 6, T.front]);
+    topP(); paint(g, '#FFF4E3', 0); clipDo(g, topP, () => { g.fillStyle = 'rgba(127,196,201,0.3)'; for (let xx = T.x0; xx < T.x1; xx += 76) { polyP(g, [xx + (xx - 960) * -0.04, T.back, xx + 36 + (xx - 960) * -0.04, T.back, xx + 36, T.front, xx, T.front]); g.fill(); } rectP(g, T.x0 - 20, T.back + 14, T.x1 - T.x0 + 40, 18); g.fill(); polyP(g, [T.x0, T.front - 16, T.x1, T.front - 16, T.x1 + 6, T.front + 2, T.x0 - 6, T.front + 2]); paint(g, rgba(clSh, 0.7), 0); });
+    topP(); paint(g, null, LW.big);
   }
   function kitchenGrade(g, o) {
     const T = KIT_TOD[o.tod]; if (!T || !T.grade) return;
@@ -6739,7 +6742,7 @@
     const A = Object.assign(kitchenAnchors(), { kettle: { x: 495, y: 618, s: 1 }, kettleSpout: { x: 392, y: 532, s: 1 } });
     if (o.stove) Object.assign(A, { stove: { x: 1000, y: 985, s: 1, facing: -1 }, pot: { x: KT2.pot, y: 460, s: 1 } });
     if (kitDoorOn(o)) Object.assign(A, { door: { x: (KD.ix0 + KD.ix1) / 2, y: 880, s: 0.82 }, doorPeek: { x: KD.ix1 - 40, y: 880, s: 0.82, facing: -1 } });
-    if (o.table) Object.assign(A, { table: { x: 960, y: 634, s: 1 }, tableL: { x: 690, y: 634, s: 1 }, tableR: { x: 1230, y: 634, s: 1 }, tableSeat: { x: KT2.seat.x, y: KT2.seat.y, s: 1 }, tableFront: { x: 960, y: KT2.table.front, s: 1 } });
+    if (o.table) Object.assign(A, { table: { x: 960, y: 634, s: 1 }, tableL: { x: 760, y: 634, s: 1 }, tableR: { x: 1160, y: 634, s: 1 }, tableSeat: { x: KT2.seat.x, y: KT2.seat.y, s: 1 }, tableFront: { x: 960, y: KT2.table.front, s: 1 } });
     return A;
   }
   { const kitOld = SETS.mumKitchen, kitFrontOld = SETS.mumKitchenFront;
@@ -6825,7 +6828,6 @@
     g.save(); g.translate(cx, by); g.scale(s, s);
     const body = '#FFF8EC', sh = '#EADFCB', wave = Math.sin(t * TAU * 1.6) * 0.45;
     shape(g, () => { g.beginPath(); g.moveTo(-110, 0); g.quadraticCurveTo(-130, -150, -70, -190); g.lineTo(70, -190); g.quadraticCurveTo(130, -150, 110, 0); g.closePath(); }, body, LW.small, sh, () => rectP(g, 40, -200, 90, 210));
-    g.save(); g.translate(80, -170); g.rotate(-0.4 + wave); shape(g, () => rrP(g, -26, -150, 52, 160, 26), body, LW.small, sh, () => rectP(g, 8, -150, 22, 160)); for (const dx of [-12, 0, 12]) line(g, dx, -148, dx, -132, 3); g.restore();
     shape(g, () => rrP(g, -96, -60, 70, 54, 26), body, LW.small);
     for (const sx of [-1, 1]) shape(g, () => polyP(g, [sx * 40, -330, sx * 92, -390, sx * 104, -300]), body, LW.small, '#F6A9B8', () => polyP(g, [sx * 60, -332, sx * 90, -370, sx * 96, -318]));
     shape(g, () => ellP(g, 0, -270, 118, 96), body, LW.small, sh, () => ellP(g, 40, -220, 110, 50));
@@ -6835,6 +6837,7 @@
     for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 40, -276, 14, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); for (const dy of [-8, 6]) line(g, sx * 80, -250 + dy, sx * 128, -256 + dy * 1.6, 3); }
     g.beginPath(); g.arc(0, -246, 12, 0.3, Math.PI - 0.3); g.stroke(); ellP(g, 0, -256, 7, 5); paint(g, '#F08A8A', 0);
     softEll(g, -62, -240, 18, 10, 'rgba(240,130,140,0.55)'); softEll(g, 62, -240, 18, 10, 'rgba(240,130,140,0.55)');
+    g.save(); g.translate(104, -150); g.rotate(0.5 + wave * 0.6); shape(g, () => rrP(g, -27, -170, 54, 180, 27), body, LW.small, sh, () => rectP(g, 8, -170, 22, 180)); ellP(g, 0, -142, 16, 12); paint(g, '#F6A9B8', 0); for (const dx of [-12, 0, 12]) line(g, dx, -168, dx, -154, 3); g.restore();
     g.restore();
   }
   function videoThumb(g, x, y, w, h, t) {
@@ -6986,7 +6989,7 @@
         else { polyP(g, [pcx - 11, cy - 19, pcx + 20, cy, pcx - 11, cy + 19]); paint(g, '#FFFFFF', 0); }
         for (let b = 0; b < nb; b++) { const hh = 12 + r() * 46 * (0.4 + 0.6 * Math.abs(Math.sin(b * 0.55 + L.idx))); rrP(g, wx0 + b * 12, cy - hh / 2, 6, hh, 3); g.fillStyle = (b + 0.5) / nb < p ? CHAT.accent : '#AAB4C3'; g.fill(); }
         const hx = wx0 + (wx1 - wx0) * p; ellP(g, hx, cy, 13, 13); paint(g, CHAT.accent, 3.5);
-        const tot = chSecs(m.dur), lab = m.label != null ? m.label : (p > 0 && tot ? chTime(tot * p) : String(m.dur));
+        const tot = chSecs(m.dur), lab = m.label != null ? m.label : (p > 0 && tot ? chTime(Math.round(tot * p)) : String(m.dur));
         g.fillStyle = '#3B4760'; g.font = font(900, 60); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, wx0, by + L.nameH + 142);
       } else {
         if (L.label) { fwdIcon(g, bx + padX + 18, by + L.labelY + 26, 1.25, CHAT.fwd); g.fillStyle = CHAT.fwd; g.font = font('italic 800', LBL); g.textAlign = 'left'; g.textBaseline = 'middle'; L.label.forEach((l, j) => g.fillText(l, bx + padX + 50, by + L.labelY + 26 + j * 54)); }
@@ -7000,6 +7003,10 @@
         (L.lines || []).forEach((l, j) => g.fillText(l, bx + padX, by + L.textY + TS * 0.8 + j * LH));
       }
       if (L.dotsW) { const rd = !!m.read; for (let j = 0; j < 2; j++) { ellP(g, bx + L.w - 48 + j * 20, by + L.h - 28, 7, 7); paint(g, rd ? CHAT.accent : CHAT.grey, 0); } }
+      if (m.star) {   // starred (kept): a gold star on the bubble's top corner
+        const sk = m.star === true ? 1 : clamp(m.star), se = easeOutBack(sk);
+        if (sk > 0) { g.save(); g.translate(me ? bx + 26 : bx + L.w - 26, by + 8); g.scale(se, se); g.rotate(0.2 * (1 - sk)); g.beginPath(); for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? 16 : 38; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); paint(g, '#F4BF54', 3.5); g.restore(); }
+      }
       if (m.react) {   // a reaction badge (a heart) on the bubble's lower edge
         const rk = m.reactK == null ? 1 : clamp(m.reactK), re = easeOutBack(rk);
         if (rk > 0) { g.save(); g.translate(me ? bx + 60 : bx + L.w - 60, by + L.h + 18); g.scale(re, re); rrP(g, -44, -30, 88, 60, 30); paint(g, '#FFFFFF', 3.5); heartIcon(g, 0, 2, 0.56, C.badgeRed); g.restore(); }
@@ -7076,7 +7083,7 @@
     for (let b = 0; b < nb; b++) { const hh = 16 + r() * 110 * (0.35 + 0.65 * Math.abs(Math.sin(b * 0.37))); rrP(g, wx0 + b * 15 + 2, wy - hh / 2, 9, hh, 4.5); g.fillStyle = (b + 0.5) / nb < p ? CHAT.accent : '#AAB4C3'; g.fill(); }
     const hx = wx0 + (wx1 - wx0) * p; line(g, hx, wy - 84, hx, wy + 84, 5, CHAT.navy); ellP(g, hx, wy - 84, 16, 16); paint(g, CHAT.accent, 3.5);
     // elapsed / total
-    const el = o.elapsed != null ? String(o.elapsed) : chTime(tot * p), tt = o.total != null ? String(o.total) : (o.dur == null ? '9:00' : String(o.dur));
+    const el = o.elapsed != null ? String(o.elapsed) : chTime(Math.round(tot * p)), tt = o.total != null ? String(o.total) : (o.dur == null ? '9:00' : String(o.dur));
     g.textBaseline = 'middle'; g.font = font(1000, 68); g.textAlign = 'left'; g.fillStyle = CHAT.navy; g.fillText(el, wx0, y0 + 410);
     g.textAlign = 'right'; g.fillStyle = '#7C879B'; g.fillText(tt, wx1, y0 + 410);
     // play/pause and the speed badge
@@ -7126,7 +7133,7 @@
   const DELETE_TEXT = 'My darling, I am so proud of you. I think of you every morning when I make my tea. I know you are busy and I do not want to bother you, but I miss your voice, and I just wanted to say that I love you very much.';
   function chDeleting(g, o) {
     chBg(g); o._g = g;
-    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, t = clamp(o.t == null ? 0 : o.t, 0, 2), time = o.time != null ? o.time : t * 8;
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, t = clamp(o.t == null ? 0 : o.t, 0, 2), time = o.anim != null ? o.anim : t * 8;
     const name = o.name == null ? 'My Son' : String(o.name);
     const top = chHeader(g, o, name, o.status == null ? 'online' : o.status, chContact(o, name));
     // the keyboard
@@ -7158,7 +7165,7 @@
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, R = sx + sw, name = o.name == null ? 'Mum' : String(o.name), t = o.t || 0, secs = o.secs != null ? o.secs : t;
     const top = chHeader(g, o, name, o.status == null ? 'online' : o.status, chContact(o, name));
     const barTop = sy + sh - 150;
-    const rects = chBubbles(g, o.messages || [], { x: sx, y: top + 2, w: sw, h: barTop - top - 70 }, { t });
+    const rects = chBubbles(g, o.messages || [], { x: sx, y: top + 2, w: sw, h: barTop - top - 120 }, { t });
     rectP(g, sx, barTop, sw, sy + sh - barTop); paint(g, '#FFFFFF', 0); line(g, sx, barTop, R, barTop, 3);
     const pulse = 0.5 + 0.5 * Math.sin(t * TAU * 1.6), cy = barTop + 75;
     ellP(g, sx + 46, cy, 16 + 3 * pulse, 16 + 3 * pulse); paint(g, '#E5534B', 0);
@@ -7203,6 +7210,7 @@
       const bubbles = local.map(r => { if (!r) return null; const p = map(r.x, r.y); return { x: p.x, y: p.y, w: r.w * sc, h: r.h * sc, cx: map(r.x + r.w / 2, r.y + r.h / 2).x, cy: map(r.x + r.w / 2, r.y + r.h / 2).y }; });
       return { screen: { x: cx + PH.sx * sc, y: cy + PH.sy * sc, w: PH.sw * sc, h: PH.sh * sc }, bubbles };
     }; }
+  SETS.chatAvatar = (g, x, y, r, o) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; chAvatar(g, x, y, r, o); g.restore(); };
   SETS.chatIcon = (g, x, y, s, o) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; chAppIcon(g, x, y, s || 1, (o && o.t) || 0); g.restore(); };
   SETS.CHAT = CHAT;
 
@@ -7260,9 +7268,9 @@
   // o.thump 0..1 (one heartbeat-sized thump), o.icon (default by n), o.label ('MESSAGE'). A fixed width, so it never jumps between chapters.
   SETS.messageCard = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const n = Math.max(1, Math.round(o.n || 1)), alarm = !!o.alarm, label = o.label == null ? 'MESSAGE' : String(o.label), LF = 96;
-    const w = Math.max(1080, ycMeasure(g, label, LF, 1000) + LF * 0.08 * label.length + 560), h = 330;
-    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.03 : o.rot }), 960, 500, LF, LF); if (!st) return null;
+    const n = Math.max(1, Math.round(o.n || 1)), alarm = !!o.alarm, compact = !!o.compact, label = o.label == null ? 'MESSAGE' : String(o.label), LF = 96;
+    const w = compact ? 420 : Math.max(1080, ycMeasure(g, label, LF, 1000) + LF * 0.08 * label.length + 560), h = compact ? 300 : 330;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.03 : o.rot }), 960, 500, compact ? 0 : LF, compact ? 0 : LF); if (!st) return null;
     const time = o.time || 0, kin = clamp(o.k == null ? 1 : o.k), th = clamp(o.thump || 0), ts = 1 + 0.13 * Math.sin(th * Math.PI);
     g.scale(ts, ts);
     if (o.glow) { const p = 0.85 + 0.15 * Math.sin(time * TAU * 0.6); softEll(g, 0, 0, w * 0.74 * p, h * 1.25 * p, rgba('#FFD27A', 0.7 * clamp(o.glow))); }
@@ -7270,20 +7278,20 @@
     const fill = alarm ? '#E5534B' : CHAT.them, lip = alarm ? '#B93A33' : CHAT.themSh, txt = alarm ? '#FFFFFF' : CHAT.navy;
     bubbleCard(g, w, h, fill, lip, -1, 80);
     // the icon in a white disc, the word
-    const ix = -w / 2 + 160; ellP(g, ix, 0, 104, 104); paint(g, alarm ? '#FFF1EE' : '#FFFFFF', LW.frame);
-    mumIcon(g, o.icon || MSG_ICONS[(n - 1) % 5], ix, 0, 86, time);
-    spaced(g, LF * 0.08); g.font = font(1000, LF); g.textAlign = 'left'; g.textBaseline = 'middle';
-    if (alarm) { g.lineWidth = 10; g.strokeStyle = '#9E2E28'; g.strokeText(label, ix + 140, 10); }
-    g.fillStyle = txt; g.fillText(label, ix + 140, 6); spaced(g, 0);
+    const ix = compact ? -40 : -w / 2 + 160; ellP(g, ix, compact ? 10 : 0, 104, 104); paint(g, alarm ? '#FFF1EE' : '#FFFFFF', LW.frame);
+    mumIcon(g, o.icon || MSG_ICONS[(n - 1) % 5], ix, compact ? 10 : 0, 86, time);
+    if (!compact) { spaced(g, LF * 0.08); g.font = font(1000, LF); g.textAlign = 'left'; g.textBaseline = 'middle';
+      if (alarm) { g.lineWidth = 10; g.strokeStyle = '#9E2E28'; g.strokeText(label, ix + 140, 10); }
+      g.fillStyle = txt; g.fillText(label, ix + 140, 6); spaced(g, 0); }
     // the number badge: a beat after the card, it pops with a small spin
     const kb = clamp((kin - 0.32) / 0.6), be = easeOutBack(kb);
     if (be > 0.01) {
-      const bx = w / 2 - 92, by = -h / 2 + 36, R = 126, bf = alarm ? '#FFD23F' : '#E5534B', bl = alarm ? '#D9A92A' : '#B93A33', nc = alarm ? '#C0392B' : '#FFFFFF';
+      const bx = w / 2 - (compact ? 70 : 92), by = -h / 2 + (compact ? 30 : 36), R = compact ? 110 : 126, bf = alarm ? '#FFD23F' : '#E5534B', bl = alarm ? '#D9A92A' : '#B93A33', nc = alarm ? '#C0392B' : '#FFFFFF';
       g.save(); g.translate(bx, by); g.rotate(-0.5 * (1 - be) + 0.06); g.scale(be, be);
       if (alarm) { const p = 0.5 + 0.5 * Math.sin(time * TAU * 2.2); softEll(g, 0, 0, R * 1.7, R * 1.7, 'rgba(255,220,80,' + (0.5 * p).toFixed(3) + ')'); }
       ellP(g, 0, 12, R, R); paint(g, bl, LW.frame); ellP(g, 0, 0, R, R); paint(g, bf, LW.frame);
       ellP(g, -R * 0.32, -R * 0.4, R * 0.3, R * 0.16); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill();
-      g.font = font(1000, 172); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = INK; g.strokeText(String(n), 0, 12); g.fillStyle = nc; g.fillText(String(n), 0, 12);
+      g.font = font(1000, compact ? 150 : 172); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = INK; g.strokeText(String(n), 0, 12); g.fillStyle = nc; g.fillText(String(n), 0, 12);
       g.restore();
     }
     return cardDone(g, st, w, h);
@@ -7479,7 +7487,7 @@
   SETS.topicCard = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const label = o.label == null ? '' : String(o.label), LF = 72;
-    g.save(); g.font = font(1000, LF); const rows = ycWrap(g, label, 820, 2); g.restore();
+    g.save(); g.font = font(1000, LF); const rows = ycWrap(g, label, 1000, 2); g.restore();
     const lw2 = Math.max(0, ...rows.map(r => ycMeasure(g, r, LF, 1000))), w = Math.max(760, lw2 + 330), h = Math.max(260, 120 + rows.length * 88);
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.02 : o.rot }), 960, 540, LF, LF); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2;
@@ -7521,7 +7529,7 @@
     if (t > 0.6) { g.save(); g.translate(x0 + 66, y0 + h - 150); g.scale(0.5, 0.5); g.beginPath(); g.moveTo(0, 34); g.bezierCurveTo(-62, -6, -40, -62, 0, -28); g.bezierCurveTo(40, -62, 62, -6, 0, 34); g.closePath(); g.lineWidth = 8; g.strokeStyle = '#D9534A'; g.stroke(); g.restore(); }
     g.restore();
     if (t < 1 && lastX != null) {   // the pencil writing
-      g.save(); g.translate(lastX + 10, lastY + 10 + Math.sin(time * 18) * 3); g.rotate(-0.9);
+      g.save(); g.translate(lastX + 12, lastY + 14 + Math.sin(time * 18) * 3); g.rotate(1.15);
       shape(g, () => rrP(g, -10, -150, 20, 120, 4), '#F4BF54', LW.small, '#DCA640', () => rectP(g, 2, -150, 8, 120)); shape(g, () => polyP(g, [-10, -30, 10, -30, 0, 0]), '#F3D9B1', LW.small); polyP(g, [-3, -9, 3, -9, 0, 0]); paint(g, '#3D3F48', 0); shape(g, () => rrP(g, -10, -168, 20, 20, 4), '#F6A9B8', LW.small);
       g.restore();
     }

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>SETS · Your Mum Discovers WhatsApp · Your flat</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOUR MUM DISCOVERS WHATSAPP · Sets kit test page: your flat, the Seven Days living room, by time of day. SETS.living(g, {tod}) takes
+   'morning' | 'evening' (default) | 'dusk' | 'night' (new: blue walls, the floor lamp on, stars in the window; Q09 "you alone, scrolling
+   back"); o.todTo + o.todK blend two; livingFront draws the coffee table over a seated figure.
+   node tools/shoot.js 'src/SETS_mum_living.html?tod=night' frames/SET_mum_living_night.png 1920 1080 300   (also ?tod=morning)
+   &fig=0 no figure · &anchors=1 mark the anchors */
+function draw(g, o, q) {
+  o = Object.assign({ tod: q.get('tod') || 'night' }, o);
+  const S = SETS.living(g, o), A = S.anchors;
+  if (q.get('fig') !== '0') { g.save(); try { POV.figure(g, 'hero', { seatAt: { x: A.sofa_seat_l.x, y: A.sofa_seat_l.y }, scale: A.sofa_seat_l.s, pose: 'sit_sofa', holding: 'phone_front', phoneGlow: o.tod === 'night' ? 1 : 0, expr: 'sweet', tint: S.tint }); } catch (e) { console.log(e.message); } g.restore(); }
+  SETS.livingFront(g, o);
+  return S;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

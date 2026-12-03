@@ -16,7 +16,7 @@ function draw(g, o, q) {
   if (v === 1) F('mum', { x: A.stove.x, y: A.stove.y, scale: A.stove.s, facing: -1, expr: 'happy', holding: 'spoon' });
   if (v === 2) { g.save(); S.clipDoor(g); F('boss', { x: A.doorPeek.x + 40, y: A.doorPeek.y, scale: A.doorPeek.s, facing: -1, expr: 'surprised', turn: 0.3 }); g.restore();
     F('mum', { x: 760, y: 985, scale: 1, facing: 1, holding: 'phone_front', expr: 'happy' }); }
-  if (v === 3) F('mum', { seatAt: A.tableSeat, scale: A.tableSeat.s, pose: 'sit', expr: 'sweet', holding: 'phone_front' });
+  if (v === 3) F('mum', { seatAt: A.tableSeat, scale: A.tableSeat.s, pose: 'sit', view: 'front', expr: 'sweet', holding: 'phone_front' });
   if (v === 4) F('mum', { x: 1180, y: 985, scale: 1, facing: -1, holding: 'phone_out', expr: 'happy' });
   SETS.mumKitchenFront(g, o);
   return S;

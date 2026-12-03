@@ -96,7 +96,8 @@
     if (P && o.hold && HOLD_SUB[o.hold] && !MUM.povHas('holding', o.hold)) {
       stood('holding ' + o.hold + ' (stand-in)'); const sub = HOLD_SUB[o.hold](o); o.hold = sub.hold; if (sub.pose) o.pose = sub.pose; if (sub.fling != null) o.fling = sub.fling;
     }
-    delete o.base;
+    if (P && o.sofaLean) { const L = o.sofaLean, b = typeof o.pose === 'string' && P.POSES[o.pose] ? o.pose : 'sit_sofa'; o.pose = oo => Object.assign(P.POSES[b](oo), { lean: L }); }
+    delete o.base; delete o.sofaLean;
     return c.fig(who, o);
   };
   MUM.you = (c, o) => MUM.fig(c, 'you', o);
@@ -113,16 +114,26 @@
 
   // ================================================================ Mum's kitchen (the Seven Days room) with the new anchors
   MUM.KITCHEN = { kettle: { x: 495, y: 470, s: 1, spout: [398, 528] }, door: { x: 1735, y: 885, s: 0.95 }, table: { x: 960, y: 836, s: 1 }, stove: { x: 495, y: 985, s: 1 }, center: { x: 960, y: 985, s: 1 }, left: { x: 600, y: 985, s: 1 }, right: { x: 1320, y: 985, s: 1 } };
-  const kitHasDoor = r => !!(r && r.anchors && r.anchors.door);
+  const kitHasDoor = r => !!(r && (r.anchorsSet || r.anchors) && (r.anchorsSet || r.anchors).door);
+  const setAn = r => (r && (r.anchorsSet || r.anchors)) || {};
+  // the kit's options for this video's kitchen: the door always there (continuity), o.night >= 0.5 -> tod 'night', > 0 -> 'evening',
+  // o.table (the table in front instead of the island), o.stove (the pot on the hob), o.whistle 0..1 (the kettle)
+  const kitTod = () => /KIT_TOD|tod/.test(String(SK('mumKitchen')));
+  function kitchenOpts(o) {
+    const k = Object.assign({}, o); k.door = true; if (k.doorOpen == null) k.doorOpen = 0;
+    const n = clamp(o.night || 0, 0, 1); if (!k.tod && n > 0 && kitTod()) k.tod = n >= 0.5 ? 'night' : 'evening';
+    delete k.night; delete k.lamp; return k;
+  }
   MUM.kitchen = function (c, o) {
-    o = Object.assign({}, o || {}); const r = c.set('mumKitchen', o) || {};
-    const an = Object.assign({}, MUM.KITCHEN, (r && r.anchors) || {});
-    if (!(r.anchors && r.anchors.kettle)) an.kettle = MUM.KITCHEN.kettle;
+    o = Object.assign({}, o || {}); const ko = kitchenOpts(o); const r = c.set('mumKitchen', ko) || {};
+    const an = Object.assign({}, MUM.KITCHEN, setAn(r));
+    if (an.kettleSpout) an.kettle = Object.assign({}, an.kettle, { spout: [an.kettleSpout.x, an.kettleSpout.y], kit: true });
+    else if (!setAn(r).kettle) an.kettle = MUM.KITCHEN.kettle;
     if (!kitHasDoor(r)) { stoodSet('mumKitchen door (stand-in)'); kitchenDoor(c.g, o.doorOpen || 0, o.night || 0); an.door = MUM.KITCHEN.door; }
-    if (!(r.anchors && r.anchors.table)) an.table = MUM.KITCHEN.table;
-    const n = clamp(o.night || 0, 0, 1); if (n > 0 && !/night|tod/.test(String(SK('mumKitchen')))) { stoodSet('mumKitchen night (stand-in grade)'); nightGrade(c, n, o.lamp); }
-    MUM._kitchen = { an, r, night: n };
-    return { r, anchors: an };
+    if (!setAn(r).table) an.table = MUM.KITCHEN.table;
+    const n = clamp(o.night || 0, 0, 1); if (n > 0 && !ko.tod) { stoodSet('mumKitchen night (stand-in grade)'); nightGrade(c, n, o.lamp); }
+    MUM._kitchen = { an, r, night: ko.tod ? 0 : n, ko };
+    return { r, anchors: an, tint: r.tint || null };
   };
   // the stand-in door where the fridge stands, swinging into the room (open 0..1); its dark gap shows the hall
   function kitchenDoor(g, open, night) {
@@ -140,7 +151,7 @@
     if (lamp !== false) { g.save(); g.globalCompositeOperation = 'screen'; const lx = lamp && lamp.x || 960, ly = lamp && lamp.y || 560; const gr = g.createRadialGradient(lx, ly, 20, lx, ly, 560); gr.addColorStop(0, `rgba(255,206,130,${0.55 * k})`); gr.addColorStop(1, 'rgba(255,206,130,0)'); g.fillStyle = gr; g.fillRect(lx - 600, ly - 600, 1200, 1200); g.restore(); }
   }
   MUM.nightGrade = nightGrade;
-  MUM.kitchenFront = function (c, o) { const r = c.setFront('mumKitchen', o || {}); const k = MUM._kitchen; if (k && k.night > 0 && !/night|tod/.test(String(SK('mumKitchen')))) { const g = c.g; g.save(); g.beginPath(); g.rect(420, 820, 1080, 300); g.clip(); nightGrade(c, k.night, (o && o.lamp)); g.restore(); } return r; };
+  MUM.kitchenFront = function (c, o) { const r = c.setFront('mumKitchen', kitchenOpts(o || {})); const k = MUM._kitchen; if (k && k.night > 0 && !/night|tod/.test(String(SK('mumKitchen')))) { const g = c.g; g.save(); g.beginPath(); g.rect(420, 820, 1080, 300); g.clip(); nightGrade(c, k.night, (o && o.lamp)); g.restore(); } return r; };
   // the kettle on the counter whistling: steam puffs from the spout, a little rattle of the lid, k 0..1 the whistle
   MUM.steam = function (g, x, y, k, t, s) {
     if (k <= 0) return; s = s || 1; g.save(); g.lineCap = 'round';
@@ -233,8 +244,13 @@
   }
   MUM.glitter = glitter;
   // MUM.image(g, kind, x, y, w, h, o): a forwarded picture in the rect (top-left x, y); o.t clock, o.text 0..1 the word-art in
+  const PIC_TEXT = { rose: ['Good Morning', 'Have a Blessed Day'], cat: ['Good Morning', ''] };
   MUM.image = function (g, kind, x, y, w, h, o) {
-    o = o || {}; const t = o.t || 0, s = Math.min(w / 520, h / 520); g.save(); rr(g, x, y, w, h, 18 * s); g.clip();
+    o = o || {}; const t = o.t || 0, s = Math.min(w / 520, h / 520); const KP = SK('mumPic');
+    if (KP && kind !== 'video') { const tx = o.text == null ? 1 : clamp(o.text, 0, 1), L = PIC_TEXT[kind];
+      const ko = { t }; if (L) { const a = L[0], b = L[1]; ko.top = a.slice(0, Math.round(a.length * clamp(tx * 2, 0, 1))); ko.bottom = b.slice(0, Math.round(b.length * clamp(tx * 2 - 1, 0, 1))); if (!ko.top) ko.top = ' '; if (!ko.bottom) ko.bottom = ' '; }
+      g.save(); rr(g, x, y, w, h, 18 * s); g.clip(); try { KP(g, kind, x, y, w, h, ko); } catch (e) { FILM.warn('SETS.mumPic: ' + e.message); } g.restore(); rr(g, x, y, w, h, 18 * s); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); return; }
+    g.save(); rr(g, x, y, w, h, 18 * s); g.clip();
     if (kind === 'rose') {
       const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#5B2A86'); gr.addColorStop(0.55, '#C04A9A'); gr.addColorStop(1, '#F7A6C5'); g.fillStyle = gr; g.fillRect(x, y, w, h);
       g.save(); g.globalCompositeOperation = 'screen'; const rg = g.createRadialGradient(x + w / 2, y + h * 0.52, 10, x + w / 2, y + h * 0.52, w * 0.6); rg.addColorStop(0, 'rgba(255,220,240,0.8)'); rg.addColorStop(1, 'rgba(255,220,240,0)'); g.fillStyle = rg; g.fillRect(x, y, w, h); g.restore();
@@ -284,13 +300,34 @@
   MUM.phone = function (c, mode, o) {
     o = Object.assign({ t: c.t }, o || {}); c.screen(); const g = c.g; let r = null;
     const f = SK('phoneScreen');
-    if (f && MUM.phoneHas(mode)) { g.save(); try { r = f(g, Object.assign({}, o, { mode })); } catch (e) { FILM.warn('SETS.phoneScreen ' + mode + ': ' + e.message); } g.restore(); c.reset(); return r; }
+    if (f && MUM.phoneHas(mode)) {
+      const ko = kitPhoneOpts(mode, o); g.save(); try { r = f(g, Object.assign({}, ko, { mode })); } catch (e) { FILM.warn('SETS.phoneScreen ' + mode + ': ' + e.message); } g.restore();
+      // the star on a kept message, beside its bubble (until the kit draws one)
+      if (r && r.bubbles && ko._star) ko._star.forEach(([i, k]) => { const b = r.bubbles[i]; if (!b || k <= 0) return; g.save(); g.translate(b.x + b.w + 40 * (o.scale || 1), b.y + b.h / 2); const e = ease.outBack(clamp(k, 0, 1), 2.5); g.scale(e * (o.scale || 1), e * (o.scale || 1)); starShape(g, 0, 0, 44); inked(g, C.gold, 5); g.restore(); });
+      if (o.mark && o.markLabel) { const mk = clamp(o.markK == null ? 1 : o.markK, 0, 1); if (mk > 0) { const st = FILM.pop(c.t, c.t - mk * 0.32, 0.32); GFX.at(g, (o.x || 960) + 470 * (o.scale || 1), (o.y || 540) - 60, st, q => { MUM.word(q, 0, 0, 1.2, o.markLabel, [-260, 80], { color: C.red }); }); } }
+      c.reset(); return r;
+    }
     stoodSet('phone ' + mode + ' (stand-in)');
     if (f) { g.save(); r = f(g, Object.assign({}, o, { mode: 'lock', notes: [], time: '' })); g.restore(); }
     else { if (o.bg !== false) YC.ground(c, 'peach'); r = { screen: { x: (o.x || 960) - 288 * (o.scale || 1), y: (o.y || 540) - 503 * (o.scale || 1), w: 576 * (o.scale || 1), h: 1006 * (o.scale || 1) } }; }
     if (r && r.screen) { const s = r.screen; g.save(); rr(g, s.x, s.y, s.w, s.h, 58 * s.w / 576); g.clip(); g.translate(s.x, s.y); g.scale(s.w / 576, s.h / 1006); try { (SCREEN[mode] || SCREEN.thread)(g, o); } catch (e) { FILM.warn('MUM screen ' + mode + ': ' + e.message); } g.restore(); }
     c.reset(); return r;
   };
+  // this video's phone options mapped onto the kit's ("Chat": kind 'forward', react, status, name, dur, t for deleting)
+  const fmtS = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
+  function kitPhoneOpts(mode, o) {
+    const k = Object.assign({}, o); if (o.sub != null && k.status == null) k.status = o.sub;
+    if (mode === 'group' && typeof o.group === 'string') k.name = o.group;
+    if (o.avatar === 'son') k.who = ART.resolve('you') || 'hero'; else if (o.avatar === 'unknown') k.avatarColor = '#B3BDCB'; else if (o.avatar === 'mum' || (!o.avatar && (o.contact || 'Mum') === 'Mum')) k.who = 'mum';
+    let msgs = (o.messages || []).slice(); const star = [];
+    if (o.scrollN) msgs = msgs.slice(0, Math.max(1, msgs.length - Math.floor(o.scrollN)));
+    k.messages = msgs.map((m, i) => { const r = Object.assign({}, m); if (m.forwarded) { r.kind = 'forward'; } if (m.heart != null) { r.react = m.heart > 0; r.reactK = m.heart; } if (m.lit != null) r.progress = m.lit; if (m.star) star.push([i, m.star]); if (m.who === 'mum') r.who = 'Mum'; return r; });
+    if (o.typing && mode === 'thread') k.typing = true;
+    if (mode === 'voiceNote' && o.durS != null) { k.dur = fmtS(o.durS); }
+    if (mode === 'deleting') { k.t = clamp(o.del || 0, 0, 1) + (o.sent ? clamp(o.sentK == null ? 1 : o.sentK, 0, 1) : 0); k.then = o.sent || 'OK'; delete k.time; }
+    if (mode === 'record' && o.k != null && o.k <= 0) k.secs = 0;
+    k._star = star; return k;
+  }
   const SW = 576, SH = 1006;
   function statusBar(g, o, light) { const col = light ? '#FFFFFF' : INK; text(g, o.time || '', 52, 44, { size: 32, weight: 800, align: 'left', color: col }); for (let i = 0; i < 4; i++) { rr(g, SW - 150 + i * 11, 50 - (10 + i * 6), 7, 10 + i * 6, 2); g.fillStyle = col; g.fill(); } rr(g, SW - 92, 30, 54, 28, 7); g.lineWidth = 3; g.strokeStyle = col; g.stroke(); rr(g, SW - 88, 34, 40, 20, 4); g.fillStyle = col; g.fill(); rr(g, -60 + SW / 2, 18, 120, 38, 19); g.fillStyle = '#121216'; g.fill(); }
   // the chat header: back chevron, avatar, name, a status line (typing… in teal)
@@ -424,10 +461,18 @@
   MUM.card = function (c, name, o) { return MUM.raw(c.g, name, Object.assign({}, o || {}), c.t); };
   MUM.raw = function (g, name, o, time) {
     const f = SK(name); g.save(); let r = null, done = false;
-    if (f && !(o.standIn)) { try { r = f(g, Object.assign({}, o, { time: o.time == null ? time : o.time })) || null; done = true; } catch (e) { FILM.warn('SETS.' + name + ': ' + e.message); } }
+    if (f && !(o.standIn)) { try { const ko = Object.assign({}, o, { time: o.time == null ? time : o.time }); if (KIT_ARGS[name]) KIT_ARGS[name](ko); r = f(g, ko) || null; done = true; } catch (e) { FILM.warn('SETS.' + name + ': ' + e.message); } }
     if (!done && F[name]) { stoodSet('card ' + name); try { r = F[name](g, Object.assign({ time }, o)) || null; } catch (e) { FILM.warn('MUM.F.' + name + ': ' + e.message); } }
     else if (!done) { try { r = YC.raw(g, name, o, time); } catch (e) { } }
     g.restore(); return r;
+  };
+  // this video's card options mapped onto the kit's
+  const KIT_ARGS = {
+    forwardCard: o => { o.img = o.kind === 'destroy' ? 'lemonBad' : (o.img || 'lemon'); if (o.kind === 'destroy' && o.text == null) { o.text = 'Lemon water DESTROYS your stomach!'; o.sub = ''; } o.crossed = o.strike; o.tag = o.label; delete o.label; },
+    bossBar: o => { if (o.right != null) o.sub = o.right; },
+    notebook: o => { if (o.lines) o.steps = o.lines; if (o.page != null) o.t = o.page; },
+    breathMeter: o => { if (o.sub == null) o.sub = 'BREATHS TAKEN: 0'; },
+    chainCard: o => { if (o.sent == null) o.sent = 0; },
   };
   const F = MUM.F = {};
   function enter(g, o) {
@@ -541,11 +586,25 @@
     YC.ground(c, al ? 'rose' : (o.ground || 'peach'));
     if (al) { const fl = 0.5 + 0.5 * Math.sin(t * 9); c.g.save(); c.g.globalCompositeOperation = 'multiply'; const gr = c.g.createRadialGradient(960, 540, 300, 960, 540, 1200); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, `rgba(220,60,50,${0.35 + 0.25 * fl})`); c.g.fillStyle = gr; c.g.fillRect(0, 0, W, H); c.g.restore(); }
     const arrive = o.arrive == null ? t0 + 0.9 : o.arrive, ak = seg(t, arrive, arrive + 0.45);
-    const msgs = o.messages || MUM.thread(n, n === 5 ? null : ak);
-    MUM.phone(c, n === 5 ? 'typing' : 'thread', { x: MUM.MSG.phoneX, y: 540, scale: 1, bg: false, contact: 'Mum', messages: msgs, typing: n === 5 && t > arrive, typingK: ak, time: o.clock || '', t, imgText: 1 });
+    const msgs = o.messages || (n === 5 ? MUM.thread(4) : MUM.thread(n, ak));
+    MUM.phone(c, n === 5 && t > arrive ? 'typing' : 'thread', { x: MUM.MSG.phoneX, y: 540, scale: 1, bg: false, contact: 'Mum', messages: msgs, typing: n === 5 && t > arrive, typingK: ak, time: o.clock || '', t, imgText: 1 });
     const k = seg(t, t0 + 0.08, t0 + 0.5), bk = seg(t, t0 + 0.32, t0 + 0.62);
-    MUM.card(c, 'messageCard', { x: MUM.MSG.x, y: MUM.MSG.y + FILM.slide(t, t0 + 0.08, 60, 0.5, 'outCubic'), scale: 0.92, n, alarm: al, k, badgeK: bk, time: t });
+    MUM.card(c, 'messageCard', { x: MUM.MSG.x, y: MUM.MSG.y + FILM.slide(t, t0 + 0.08, 60, 0.5, 'outCubic'), scale: 0.92, n, alarm: al, glow: n === 5 ? 0.6 : 0, k, badgeK: bk, time: t });
     if (o.label) { const lk = seg(t, o.label[1], o.label[1] + 0.35); if (lk > 0) STAGE.tag(c, MUM.MSG.x, 820, o.label[0], { t0: o.label[1] }); }
+  };
+
+  // ================================================================ the end screen (Q10's wave runs straight into it)
+  // the living room softened behind the right two-thirds, you small at the left: a wave until o.waveUntil, then the phone in hand with an
+  // idle loop; a final rose pings in on it at o.ping. The right two-thirds stay quiet for YouTube's end-screen elements.
+  MUM.endScreen = function (c, o) {
+    const t = c.t, g = c.g; MUM.softLiving(c, 'evening', 0.5, 14);
+    const waving = o.waveUntil != null && t < o.waveUntil, got = o.ping != null && t > o.ping + 0.3;
+    const idle = { dy: -FILM.breath(t, 1) * 0.8, nod: 0.08 * FILM.wob(t, 0.3, 23), turn: 0.08 + 0.08 * FILM.wob(t, 0.15, 29) };
+    const f = MUM.you(c, Object.assign({ x: 360, y: 1000, s: 0.78, face: 1, pose: waving ? 'wave' : 'stand', hold: waving ? null : 'phone_front', expr: waving || got ? 'happy' : 'sweet', look: waving ? [0, 0] : got ? [0.2, 0.6] : [0.3, 0.3], phoneGlow: got ? 1 : 0.3 }, idle));
+    if (o.ping == null) return f;
+    const st = FILM.pop(t, o.ping, 0.32), hand = f.A ? f.A.handR : [420, 640];
+    GFX.at(g, hand[0] + 150, hand[1] - 200, st, q => { rr(q, -120, -100, 240, 200, 30); inked(q, '#FFFFFF', 6); MUM.image(q, 'rose', -100, -80, 200, 160, { t, text: 0 }); q.beginPath(); q.moveTo(-60, 98); q.lineTo(-110, 150); q.lineTo(-10, 98); q.closePath(); inked(q, '#FFFFFF', 6); q.beginPath(); q.rect(-58, 90, 46, 14); q.fillStyle = '#FFFFFF'; q.fill(); });
+    return f;
   };
 
   // ================================================================ small staging helpers

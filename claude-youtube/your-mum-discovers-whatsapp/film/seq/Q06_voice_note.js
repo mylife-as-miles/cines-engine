@@ -45,7 +45,7 @@
         draw(c) {
           const t = c.t; YC.ground(c, 'night'); const g = c.g; g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 2; i++) { const gr = g.createRadialGradient(960, 1100, 50, 960, 1100, 900); gr.addColorStop(0, `rgba(229,83,75,${0.35 + 0.15 * Math.sin(t * 5)})`); gr.addColorStop(1, 'rgba(229,83,75,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); } g.restore();
           if (t > T.final) c.impact(T.final + 0.05, 0.35, 14); if (t > T.coming) c.impact(T.coming, 0.5, 8);
-          MUM.card(c, 'bossBar', { x: 960, y: 480 + FILM.slide(t, T.final - 0.2, -700, 0.3, 'outBack'), scale: 1.0, label: 'VOICE NOTE', right: '9:00', hp: seg(t, T.final, T.coming + 0.4), k: t > T.final - 0.2 ? 1 : 0, time: t });
+          MUM.card(c, 'bossBar', { x: 960, y: 500 + FILM.slide(t, T.final - 0.2, -700, 0.3, 'outBack'), scale: 1.4, label: 'VOICE NOTE', right: '9:00', hp: seg(t, T.final, T.coming + 0.4), k: t > T.final - 0.2 ? 1 : 0, time: t });
         } },
       { at: T.msg, name: 'MESSAGE 4: a 9:00 voice note lands in the thread', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { MUM.msgShot(c, 4, { arrive: T.nine, clock: '7:30' }); } },
@@ -62,15 +62,16 @@
       { at: T.then, name: '"Then there are sounds": Mum\'s kitchen, still talking into the phone', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04 },
         draw(c) { const t = c.t; c.camera({ x: 1000, y: 540, zoom: 1.12 }); MUM.kitchen(c, { doorOpen: 0.75 }); MUM.fig(c, 'mum', { x: 1000, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_sandwich', expr: 'happy', look: [0, 0.5], talk: [[T.then, T.sounds + 0.4]] }); MUM.kitchenFront(c, {}); } },
       { at: T.kettle, name: '"A kettle": the kettle whistles, steam pouring from its spout', in: 'cut', push: { from: 1.0, to: 1.08, x: 700, y: 560 },
-        draw(c) { const t = c.t, a = MUM.KITCHEN.kettle; c.camera({ x: a.x + 40, y: a.y + 40, zoom: 2.6 }); const r = MUM.kitchen(c, {}); const k = r.anchors.kettle || a; const sp = k.spout || [k.x - 97, k.y + 58]; const wk = seg(t, T.kettle + 0.1, T.kettle + 0.3); MUM.steam(c.g, sp[0], sp[1], wk, t, 1.0); if (wk > 0) c.shake({ dx: Math.sin(t * 70) * 2 * wk, dy: 0 }); } },
+        draw(c) { const t = c.t, wk = seg(t, T.kettle + 0.1, T.kettle + 0.3); if (wk > 0) c.shake({ dx: Math.sin(t * 70) * 2 * wk, dy: 0 }); c.camera({ x: 520, y: 560, zoom: 2.5 }); const r = MUM.kitchen(c, { whistle: wk, t }); const k = r.anchors.kettle; if (!k.kit) MUM.steam(c.g, k.spout[0], k.spout[1], wk, t, 1.0); } },
       { at: T.door, name: '"a door": the kitchen door bangs shut, the frame jolts', in: 'cut',
-        draw(c) { const t = c.t, d = MUM.KITCHEN.door; if (t > T.door + 0.12) c.impact(T.door + 0.12, 0.35, 18); c.camera({ x: d.x - 220, y: 520, zoom: 1.8 }); MUM.kitchen(c, { doorOpen: DOOR(t) }); if (t > T.door + 0.1 && t < T.door + 0.5) { const g = c.g; g.save(); g.lineCap = 'round'; g.globalAlpha = 1 - seg(t, T.door + 0.1, T.door + 0.5); for (let i = 0; i < 4; i++) { const y = 260 + i * 160; g.beginPath(); g.moveTo(d.x - 160, y); g.lineTo(d.x - 260, y - 20); g.lineWidth = 10; g.strokeStyle = '#1c1c1c'; g.stroke(); } g.restore(); } } },
+        draw(c) { const t = c.t; if (t > T.door + 0.12) c.impact(T.door + 0.12, 0.35, 18); const d0 = MUM.KITCHEN.door; c.camera({ x: 1400, y: 520, zoom: 1.8 }); const kr = MUM.kitchen(c, { doorOpen: DOOR(t) }); const d = kr.anchors.door || d0; if (t > T.door + 0.1 && t < T.door + 0.5) { const g = c.g; g.save(); g.lineCap = 'round'; g.globalAlpha = 1 - seg(t, T.door + 0.1, T.door + 0.5); for (let i = 0; i < 4; i++) { const y = 260 + i * 160; g.beginPath(); g.moveTo(d.x - 190, y); g.lineTo(d.x - 290, y - 20); g.lineWidth = 10; g.strokeStyle = '#1c1c1c'; g.stroke(); } g.restore(); } } },
       { at: T.someone, name: '"someone in the background asking about rice": Dad leans in through the door, a rice-bowl bubble', in: 'cut', push: { from: 1.0, to: 1.05, x: 1400, y: 500 },
         draw(c) {
           const t = c.t; c.camera({ x: 1250, y: 520, zoom: 1.3 }); const r = MUM.kitchen(c, { doorOpen: DOOR(t) }); const d = r.anchors.door;
           const lean = ease.outCubic(seg(t, T.someone, T.someone + 0.5)), g = c.g;
-          g.save(); if (!(r.r && r.r.anchors && r.r.anchors.door)) { g.beginPath(); g.rect(1600, 100, 280 * (1 - 0.68 * DOOR(t)) + 2, 800); g.clip(); }
-          const dad = MUM.fig(c, 'dad', { x: d.x + 60 - 90 * lean, y: d.y, s: d.s || 0.95, face: -1, pose: 'stand', rot: -0.16 * lean, expr: 'confused', turn: 0.4, look: [1, 0.1], talk: [T.asking, T.riceEnd] }); g.restore();
+          const pk = r.anchors.doorPeek; let dad;
+          if (pk && MUM.povHas('pose', 'lean_in')) dad = MUM.fig(c, 'dad', { x: pk.x + 70 * (1 - lean), y: pk.y, s: pk.s || 0.82, face: -1, pose: 'lean_in', frameX: (r.anchors.door.x || 1431) + 121, expr: 'confused', look: [1, 0.1], talk: [T.asking, T.riceEnd] });
+          else { g.save(); g.beginPath(); g.rect(1600, 100, 280 * (1 - 0.68 * DOOR(t)) + 2, 800); g.clip(); dad = MUM.fig(c, 'dad', { x: d.x + 60 - 90 * lean, y: d.y, s: d.s || 0.95, face: -1, pose: 'stand', rot: -0.16 * lean, expr: 'confused', turn: 0.4, look: [1, 0.1], talk: [T.asking, T.riceEnd] }); g.restore(); }
           MUM.fig(c, 'mum', { x: 1000, y: 985, s: 1, face: 1, pose: 'stand', hold: 'phone_sandwich', expr: 'happy', turn: 0.3, look: [0.3, 0.4], talk: [[T.someone, T.riceEnd + 0.3]] }); MUM.kitchenFront(c, {});
           const st = FILM.pop(t, T.asking, 0.3); if (st.on && dad.A) { const hd = MUM.head(dad); GFX.at(g, hd.x - hd.r * 2.6, hd.y - hd.r * 0.9, st, q => { q.beginPath(); q.moveTo(70, 50); q.lineTo(hd.r * 1.5, hd.r * 0.7); q.lineTo(110, 10); q.closePath(); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -150, -110, 300, 220, 100); GFX.inked(q, '#FFFFFF', 6); GFX.ricePot ? (q.save(), q.translate(0, 20), q.beginPath(), q.ellipse(0, 10, 90, 54, 0, 0, Math.PI), q.closePath(), GFX.inked(q, '#E37F78', 5), q.beginPath(), q.ellipse(0, 6, 92, 26, 0, 0, Math.PI * 2), GFX.inked(q, '#FFFFFF', 5), [[-40, -10], [0, -18], [36, -8], [-14, -26], [20, -30]].forEach(p => { q.beginPath(); q.ellipse(p[0], p[1] + 10, 12, 8, 0.4, 0, Math.PI * 2); GFX.inked(q, '#FFFDF5', 3); }), q.restore()) : 0; GFX.text(q, '?', 110, -60, { size: 64, weight: 900, color: '#D9443B' }); }); }
         } },
@@ -79,7 +80,7 @@
           const t = c.t; MUM.softKitchen(c, 0.3, 9);
           MUM.fig(c, 'mum', { x: 470, y: 1300, s: 1.45, face: 1, pose: 'stand', hold: 'phone_sandwich', expr: t > T.tomato ? 'delighted' : 'happy', turn: 0.3, look: [0.6, 0.2], talk: TALK });
           TOPICS.forEach(([ic, label, tt], i) => { const nx = i + 1 < TOPICS.length ? TOPICS[i + 1][2] : T.next; const kin = seg(t, tt - 0.05, tt + 0.4), kout = i < 3 ? seg(t, nx - 0.15, nx + 0.25) : 0; if (kin <= 0 || kout >= 1) return;
-            const x = lerp(2300, 1300, ease.outCubic(kin)) - 900 * ease.inCubic(kout), y = 520 - 420 * ease.inCubic(kout) + Math.sin(t * 2 + i) * 8, sc = (i === 3 ? 1.08 : 1.0) * (1 - 0.4 * kout);
+            const x = lerp(2400, 1300, ease.outCubic(kin)) - 900 * ease.inCubic(kout), y = 500 - 420 * ease.inCubic(kout) + Math.sin(t * 2 + i) * 8, sc = (i === 3 ? 1.45 : 1.35) * (1 - 0.4 * kout);
             MUM.card(c, 'topicCard', { x, y, scale: sc, icon: ic, label, k: 1, rot: (i % 2 ? 0.05 : -0.05) + kout * 0.3, time: t }); });
         } },
       { at: T.six, name: '"six topics, no breaks, one breath": the breath meter never dips', in: 'cut', push: { from: 1.0, to: 1.05 },

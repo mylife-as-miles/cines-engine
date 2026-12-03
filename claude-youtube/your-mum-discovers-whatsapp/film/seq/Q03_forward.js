@@ -38,7 +38,7 @@
         draw(c) { MUM.msgShot(c, 2, { arrive: T.forwarded, clock: '7:12' }); } },
       { at: T.drinking, name: 'the forward card: a lemon with a halo and sparkles; "share with everyone you love": hearts float up', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'sand'); MUM.card(c, 'forwardCard', { x: 960, y: 560, scale: 1.05, kind: 'cure', k: seg(t, T.drinking, T.drinking + 0.45), time: t });
+          const t = c.t; YC.ground(c, 'sand'); MUM.card(c, 'forwardCard', { x: 960, y: 560, scale: 0.78, kind: 'cure', k: seg(t, T.drinking, T.drinking + 0.45), time: t });
           const hk = seg(t, T.share, T.share + 0.3); if (hk > 0) for (let i = 0; i < 7; i++) { const u = ((t - T.share) * 0.45 + i / 7) % 1, x = 960 + (i % 2 ? 1 : -1) * (430 + (i * 37) % 120), y = 1000 - u * 900; c.g.save(); c.g.globalAlpha = hk * Math.sin(u * Math.PI); GFX.heart(c.g, x + Math.sin(t * 3 + i) * 20, y, 0.9 + (i % 3) * 0.2, '#E5534B'); c.g.restore(); }
         } },
       { at: T.ev2, name: '"Everything?": you on the sofa, deadpan, the phone in hand', in: 'cut', push: { from: 1.0, to: 1.04, x: 840, y: 330 },
@@ -48,8 +48,8 @@
       { at: T.last, name: 'last week\'s forward (a stormy lemon) beside this week\'s (the haloed lemon); last week\'s is struck out', in: { type: 'wipe', dir: 'left' },
         draw(c) {
           const t = c.t; YC.ground(c, 'cream');
-          MUM.card(c, 'forwardCard', { x: 540, y: 610, scale: 0.7, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
-          MUM.card(c, 'forwardCard', { x: 1380, y: 610, scale: 0.7, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
+          MUM.card(c, 'forwardCard', { x: 520, y: 590, scale: 0.56, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
+          MUM.card(c, 'forwardCard', { x: 1400, y: 590, scale: 0.56, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
         } },
       { at: T.same, name: '"Same mum, same phone, different forward": Mum serene, sipping lemon water; a punch-in on each beat', in: { type: 'wipe', dir: 'right' },
         draw(c) {
@@ -59,7 +59,7 @@
       { at: T.bottom, name: '"And at the bottom": the chain letter slides up, SEND THIS TO 10 PEOPLE or BAD LUCK, a black cat opens its eyes', in: { type: 'wipe', dir: 'up' }, push: { from: 1.0, to: 1.07 },
         draw(c) {
           const t = c.t; YC.ground(c, 'night'); const dy = FILM.slide(t, T.bottom, 900, 0.6, 'outCubic');
-          MUM.card(c, 'chainCard', { x: 960, y: 560 + dy, scale: 1.25, k: 1, luck: seg(t, T.bad, T.bad + 0.3), time: t });
+          MUM.card(c, 'chainCard', { x: 960, y: 560 + dy, scale: 1.25, k: 1, luck: seg(t, T.bad, T.bad + 0.3), sent: 10 * seg(t, T.ten, T.ten + 0.6), time: t });
           if (t > T.bad) c.impact(T.bad, 0.3, 10);
         } },
       { at: T.mumI, name: '"Mum, I am not scared of bad luck. I am scared of 10 people": you shrink as ten contact bubbles pop up round you', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 960, y: 480 },
