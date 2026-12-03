@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>I Don't Hate Renée: one style, three readings</title>
+<!-- The comparison board: the three readings of the author's reference style (rows) drawn as the same
+     three moments (columns).
+     node tools/shoot.js src/BOARD_looks.html frames/BOARD_looks.png 2880 2160 300 -->
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html, body { margin: 0; background: #14151a; }
+  body { width: 2880px; height: 2160px; position: relative; overflow: hidden; color: #e9e6e0; }
+  .head { position: absolute; left: 60px; right: 60px; top: 50px; display: flex; align-items: baseline; justify-content: space-between; }
+  .title { font: 400 76px/1 'Archivo Black', sans-serif; letter-spacing: 2px; color: #ffffff; }
+  .title span { font: 600 44px/1 'Barlow Condensed', sans-serif; letter-spacing: 9px; color: #9a9ca6; margin-left: 30px; text-transform: uppercase; }
+  .note { font: 400 26px/1 'Archivo', sans-serif; color: #8d8f99; }
+  .cols { position: absolute; left: 60px; top: 196px; display: grid; grid-template-columns: repeat(3, 904px); column-gap: 24px; }
+  .cols div { font: 600 28px/1 'Barlow Condensed', sans-serif; letter-spacing: 7px; color: #b9bbc4; text-transform: uppercase; border-top: 1px solid #383a44; padding-top: 16px; }
+  .cols b { color: #ffffff; font-weight: 600; margin-right: 14px; }
+  .row { position: absolute; left: 60px; width: 2760px; }
+  .label { display: flex; align-items: baseline; gap: 26px; height: 74px; white-space: nowrap; }
+  .letter { font: 400 60px/1 'Archivo Black', sans-serif; color: #ffffff; }
+  .name { font: 600 44px/1 'Barlow Condensed', sans-serif; letter-spacing: 9px; text-transform: uppercase; color: #ffffff; }
+  .pitch { font: 400 30px/1.1 'Archivo', sans-serif; color: #a5a7b1; }
+  .frames { display: grid; grid-template-columns: repeat(3, 904px); column-gap: 24px; }
+  .frames img { width: 904px; height: 508px; display: block; background: #1d1e25; }
+</style></head>
+<body>
+  <div class="head">
+    <div class="title">I DON’T HATE RENÉE<span>one style, three readings</span></div>
+    <div class="note">Drawn from the one frame of the reference seen so far</div>
+  </div>
+  <div class="cols"><div><b>1</b>The Knot</div><div><b>2</b>The Socket</div><div><b>3</b>The Ribbon in the Earth</div></div>
+  <div id="rows"></div>
+<script>
+  // Names and pitches from design/look_a.md, look_b.md and look_c.md.
+  const looks = [
+    ['A', 'Court Colours', 'The reference’s own palette, all the way through. The film never goes dark.'],
+    ['B', 'Dusk to Ash', 'The palette travels with the night; at dawn only the marigolds and the ribbon keep their colour.'],
+    ['C', 'Pictogram', 'A film of signs: hands, silhouettes and three icons. Never a face.'],
+  ];
+  const moments = ['1_knot', '2_socket', '3_earth'];
+  const rows = document.getElementById('rows');
+  let pending = 0;
+  looks.forEach(([L, name, pitch], i) => {
+    const r = document.createElement('div'); r.className = 'row'; r.style.top = (272 + i * 620) + 'px';
+    r.innerHTML = `<div class="label"><span class="letter">${L}</span><span class="name">${name}</span><span class="pitch">${pitch}</span></div><div class="frames"></div>`;
+    const f = r.querySelector('.frames');
+    moments.forEach(m => {
+      const img = new Image(); pending++;
+      img.onload = img.onerror = () => { if (--pending === 0) document.fonts.ready.then(() => { window.FRAME_READY = true; }); };
+      img.src = `../frames/${L}${m}.jpg`; f.appendChild(img);
+    });
+    rows.appendChild(r);
+  });
+</script>
+</body></html>
