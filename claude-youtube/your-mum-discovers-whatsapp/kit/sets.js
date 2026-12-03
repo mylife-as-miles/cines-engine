@@ -7054,7 +7054,7 @@
       if (m.kind === 'voice') return Object.assign(L, { w: cap, h: nameH + 184 });
       let h = nameH + padY, w = named ? ycMeasure(g, m.who, 52, 900) + padX * 2 : 0;
       const img = m.kind === 'image' || ((m.kind === 'forward') && (m.img || m.draw));
-      if (m.kind === 'forward') { L.label = m.label == null ? 'Forwarded' : String(m.label); L.count = m.count == null ? FWD_COUNT : String(m.count || ''); L.labelY = h; h += 62; w = Math.max(w, fwdWidth(g, LBL, L.label, L.count) + 18 + padX * 2); }
+      if (m.kind === 'forward') { L.label = m.label == null ? 'Forwarded' : String(m.label); L.count = m.count == null ? FWD_COUNT : String(m.count || ''); L.labelY = h; h += 72; w = Math.max(w, fwdWidth(g, LBL, L.label, L.count) + 18 + padX * 2); }
       if (img) { L.imgY = h - padY + 14; L.iw = cap - 28; L.ih = Math.round(L.iw * (m.aspect || 1)); h = L.imgY + L.ih + 14 + (m.text ? padY - 6 : 0); w = cap; }
       if (m.text || (!img && m.kind !== 'forward')) { g.font = font(700, TS); L.lines = ycWrap(g, m.text || '', cap - padX * 2 - dotsW, m.maxLines || 5); L.textY = h; h += L.lines.length * LH; w = Math.max(w, Math.max(0, ...L.lines.map(l => g.measureText(l).width)) + padX * 2 + dotsW); }
       else L.lines = [];

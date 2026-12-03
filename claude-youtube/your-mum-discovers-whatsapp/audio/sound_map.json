@@ -2054,6 +2054,44 @@
    "align": "start",
    "class": "story",
    "why": "the kettle swells under \"kettle,\" into the 0.33 s pause before \"a door\" (its peak at 0.52 s lands at about 127.2 s), raised to about 9.5 dB under the voice as heard"
+  },
+  "squint_groan": {
+   "file": "huff",
+   "rel_db": -17.5,
+   "align": "start",
+   "class": "story",
+   "why": "squinting at the 1998 word art: a small huff, soft (a voice under the voice)"
+  },
+  "key_tap": {
+   "file": "screen_tap",
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "why": "a tap on the translator card"
+  },
+  "heart_float": {
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "pop_2",
+    "pop",
+    "pop_3"
+   ],
+   "n": 3,
+   "gap": 0.14,
+   "why": "the heart floating up: three soft rising pops"
+  },
+  "card_flick": {
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "rel_db": -21.0,
+   "align": "peak",
+   "class": "pop",
+   "why": "the comment cards flicked into the jar, six of them"
   }
  },
  "aliases": {
