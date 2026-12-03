@@ -6622,8 +6622,8 @@
   // ---------------------------------------------------------------- MUM'S KITCHEN, extended (Q01, Q04 "at her stove", Q06 the kettle, the
   // door and Dad, Q08 "at her kitchen table at night"). kitchenStatic above takes the new options; these are its pieces and the wrapper.
   const KD = { x0: 1286, x1: 1576, top: 168, ix0: 1310, ix1: 1552, itop: 192, cEnd: 1262, bowlDx: -140 };
-  const KIT_NIGHT = [[0, '#FFF2DA'], [0.2, '#EBCBB4'], [0.52, '#9D90B6'], [1, '#5E6192']];
-  const KIT_TOD = { morning: { sky: 'morning' }, evening: { sky: 'evening', grade: true, tint: '#EFD5C4' }, night: { sky: 'night', dark: true, grade: true, tint: '#C9B3C3' } };
+  const KIT_NIGHT = [[0, '#FFF2DA'], [0.18, '#EBCBB4'], [0.46, '#9488B0'], [1, '#4F5387']];
+  const KIT_TOD = { morning: { sky: 'morning' }, evening: { sky: 'evening', grade: true, tint: '#EFD5C4' }, night: { sky: 'night', dark: true, grade: true, tint: '#DCC3BD' } };
   const KT2 = { pot: 740, potY: 612, cook: [590, 890], table: { x0: 520, x1: 1400, back: 606, front: 660, apron: 708 }, seat: { x: 960, y: 772 } };
   function kitDoorOn(o) { return !!(o && (o.door || o.doorOpen != null)); }
   function kitKettleLive(o) { return !!(o && o.whistle != null); }
@@ -6688,32 +6688,30 @@
     shape(g, () => rrP(g, x - 150, 486, 300, 46, 14), c, LW.small, sh, () => rectP(g, x - 150, 514, 300, 20));
     shape(g, () => rrP(g, x - 128, 586, 256, 22, 8), c, LW.small, sh, () => rectP(g, x - 128, 598, 256, 12));
   }
-  // the kitchen table in the foreground: oak top seen a little from above, apron, legs, a striped runner hanging over the front
+  // the kitchen table in the foreground under a long cream cloth (it hides the lap and legs of whoever sits behind it, in any sitting pose):
+  // the top seen a little from above, the cloth falling in soft folds to a teal hem, the legs' feet showing under it
   function kitchenTable(g) {
-    const T = KT2.table, top = '#E4B078', side = '#C98F58', sh = '#B47C4A';
-    floorShadow(g, 960, 1060, 520, 26, 'rgba(150,90,50,0.4)', 10);
-    for (const lx of [T.x0 + 80, T.x1 - 80]) shape(g, () => rectP(g, lx - 15, T.apron, 30, 300), sh, LW.small);
-    for (const lx of [T.x0 + 40, T.x1 - 40]) shape(g, () => polyP(g, [lx - 22, T.apron, lx + 22, T.apron, lx + 18, H + 20, lx - 18, H + 20]), side, LW.big, sh, () => rectP(g, lx + 4, T.apron, 20, H));
-    shape(g, () => rectP(g, T.x0 + 6, T.front, T.x1 - T.x0 - 12, T.apron - T.front), side, LW.big, sh, () => rectP(g, T.x0, T.apron - 16, T.x1 - T.x0, 16));
-    shape(g, () => polyP(g, [T.x0 + 30, T.back, T.x1 - 30, T.back, T.x1, T.front, T.x0, T.front]), top, LW.big, '#D9A06A', () => polyP(g, [T.x0, T.front - 14, T.x1, T.front - 14, T.x1, T.front + 2, T.x0, T.front + 2]));
-    // the runner: cream with two teal stripes, over the top and down the front
-    const rx0 = 880, rx1 = 1040;
-    shape(g, () => polyP(g, [rx0 + 6, T.back, rx1 - 6, T.back, rx1, T.front, rx1, T.apron + 34, rx0, T.apron + 34, rx0, T.front]), '#FFF4E3', LW.small, '#EFE2CC', () => rectP(g, rx0, T.front, rx1 - rx0, 60));
-    for (const sx of [0.24, 0.7]) { const a = rx0 + (rx1 - rx0) * sx; polyP(g, [a + 4, T.back, a + 22, T.back, a + 24, T.apron + 34, a, T.apron + 34]); g.fillStyle = '#7FC4C9'; g.fill(); }
-    line(g, rx0, T.front, rx1, T.front, LW.detail);
-    g.fillStyle = '#E3CBA0'; for (let i = 0; i < 8; i++) { rectP(g, rx0 + 8 + i * 20, T.apron + 34, 6, 16); g.fill(); }
+    const T = KT2.table, cl = '#F8E8D0', clSh = '#EAD3B2', hem = 992;
+    floorShadow(g, 960, 1052, 520, 26, 'rgba(150,90,50,0.4)', 10);
+    for (const lx of [T.x0 + 60, T.x1 - 60]) shape(g, () => polyP(g, [lx - 20, hem - 10, lx + 20, hem - 10, lx + 17, H + 20, lx - 17, H + 20]), '#C98F58', LW.big, '#B47C4A', () => rectP(g, lx + 4, hem - 10, 18, H));
+    const drop = () => { g.beginPath(); g.moveTo(T.x0 - 6, T.front); g.lineTo(T.x1 + 6, T.front); g.quadraticCurveTo(T.x1 + 26, (T.front + hem) / 2, T.x1 + 30, hem); for (let i = 16; i >= 0; i--) { const xx = T.x0 - 30 + (T.x1 - T.x0 + 60) * i / 16; g.quadraticCurveTo(xx + (T.x1 - T.x0 + 60) / 32, hem + (i % 2 ? 12 : 4), xx, hem + (i % 2 ? 2 : 8)); } g.quadraticCurveTo(T.x0 - 26, (T.front + hem) / 2, T.x0 - 6, T.front); g.closePath(); };
+    shape(g, drop, cl, LW.big, clSh, () => { for (let i = 0; i < 7; i++) { const fx = T.x0 + 40 + i * 140; polyP(g, [fx, T.front, fx + 26, T.front, fx + 40, hem + 20, fx - 6, hem + 20]); } });
+    clipDo(g, drop, () => { rectP(g, T.x0 - 40, hem - 46, T.x1 - T.x0 + 80, 22); paint(g, '#7FC4C9', 0); rectP(g, T.x0 - 40, hem - 16, T.x1 - T.x0 + 80, 40); paint(g, '#5E9E9F', 0); });
+    drop(); paint(g, null, LW.big);
+    line(g, T.x0, hem - 46, T.x1, hem - 46, LW.detail, rgba(INK, 0.5));
+    shape(g, () => polyP(g, [T.x0 + 30, T.back, T.x1 - 30, T.back, T.x1 + 6, T.front, T.x0 - 6, T.front]), '#FFF4E3', LW.big, cl, () => polyP(g, [T.x0, T.front - 16, T.x1, T.front - 16, T.x1 + 6, T.front + 2, T.x0 - 6, T.front + 2]));
   }
   function kitchenGrade(g, o) {
     const T = KIT_TOD[o.tod]; if (!T || !T.grade) return;
-    if (T.dark) grade(g, 960, 330, 60, 1450, KIT_NIGHT); else grade(g, 1000, 285, 80, 1500, EVE);
+    if (T.dark) grade(g, 960, 300, 60, 1450, KIT_NIGHT); else grade(g, 1000, 285, 80, 1500, EVE);
   }
   function kitchenLight(g, o) {
     kitchenGrade(g, o);
     if (KIT_TOD[o.tod].dark) {   // the pendant lamp, lit, and its warm pool
-      softFill(g, 50, 'rgba(255,206,140,0.3)', () => ellP(g, 960, 470, 560, 360), 'screen');
-      line(g, 960, -10, 960, 232, 4);
-      shape(g, () => polyP(g, [918, 232, 1002, 232, 1066, 302, 854, 302]), '#F4BF54', LW.small, '#DCA640', () => polyP(g, [978, 232, 1002, 232, 1066, 302, 1014, 302]));
-      softFill(g, 8, 'rgba(255,248,220,0.95)', () => ellP(g, 960, 304, 92, 12), 'screen');
+      softFill(g, 50, 'rgba(255,206,140,0.28)', () => ellP(g, 960, 430, 560, 360), 'screen');
+      line(g, 960, -10, 960, 84, 4);   // hung high: the shade stays clear of the heads under it
+      shape(g, () => polyP(g, [922, 84, 998, 84, 1058, 148, 862, 148]), '#F4BF54', LW.small, '#DCA640', () => polyP(g, [976, 84, 998, 84, 1058, 148, 1012, 148]));
+      softFill(g, 8, 'rgba(255,248,220,0.95)', () => ellP(g, 960, 150, 90, 11), 'screen');
     }
   }
   function kettleWhistle(g, o) {
@@ -6722,7 +6720,7 @@
     if (w <= 0.02) return;
     for (let i = 0; i < 7; i++) {   // the jet from the spout: puffs that grow and fade as they leave
       const ph = (t * 1.7 + i / 7) % 1, x = 386 - ph * 190, y = 528 - ph * 110 + Math.sin(ph * 6 + i) * 8, r = (12 + ph * 34) * (0.5 + 0.5 * w);
-      softEll(g, x, y, r, r * 0.8, 'rgba(255,255,255,' + (0.85 * (1 - ph) * w).toFixed(3) + ')');
+      const al = (1 - ph) * w; ellP(g, x, y, r, r * 0.8); g.fillStyle = 'rgba(255,255,255,' + (0.9 * al).toFixed(3) + ')'; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(120,130,150,' + (0.5 * al).toFixed(3) + ')'; g.stroke();
     }
     g.save(); g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 5;   // the whistle: three sound lines over the spout
     for (let i = 0; i < 3; i++) { const p = (t * 3 + i / 3) % 1, rr2 = 30 + p * 40; g.globalAlpha = w * (1 - p); g.beginPath(); g.arc(392, 520, rr2, -2.5, -1.7); g.stroke(); }
@@ -6741,7 +6739,7 @@
     const A = Object.assign(kitchenAnchors(), { kettle: { x: 495, y: 618, s: 1 }, kettleSpout: { x: 392, y: 532, s: 1 } });
     if (o.stove) Object.assign(A, { stove: { x: 1000, y: 985, s: 1, facing: -1 }, pot: { x: KT2.pot, y: 460, s: 1 } });
     if (kitDoorOn(o)) Object.assign(A, { door: { x: (KD.ix0 + KD.ix1) / 2, y: 880, s: 0.82 }, doorPeek: { x: KD.ix1 - 40, y: 880, s: 0.82, facing: -1 } });
-    if (o.table) Object.assign(A, { table: { x: 960, y: 632, s: 1 }, tableL: { x: 690, y: 634, s: 1 }, tableR: { x: 1230, y: 634, s: 1 }, tableSeat: { x: KT2.seat.x, y: KT2.seat.y, s: 1 }, tableFront: { x: 960, y: KT2.table.front, s: 1 } });
+    if (o.table) Object.assign(A, { table: { x: 960, y: 634, s: 1 }, tableL: { x: 690, y: 634, s: 1 }, tableR: { x: 1230, y: 634, s: 1 }, tableSeat: { x: KT2.seat.x, y: KT2.seat.y, s: 1 }, tableFront: { x: 960, y: KT2.table.front, s: 1 } });
     return A;
   }
   { const kitOld = SETS.mumKitchen, kitFrontOld = SETS.mumKitchenFront;
@@ -6763,7 +6761,7 @@
       o = o || {}; if (!kitNew(o)) return kitFrontOld(g, o);
       const xf = camXf(o.cam), T = KIT_TOD[o.tod], gr = !!(T && T.grade);
       if (o.table) blit(g, xf, layer('kitchen2Front|table|' + (gr ? o.tod : ''), devRes(g, xf), (lg) => { kitchenTable(lg); if (gr) maskedPass(lg, (g2) => kitchenGrade(g2, o)); }), null, { x: 470, y: 580, w: 980, h: 500 });
-      else if (o.island !== false) blit(g, xf, layer('kitchen2Front|island|' + (gr ? o.tod : ''), devRes(g, xf), (lg) => { kitchenIsland(lg); if (gr) maskedPass(lg, (g2) => kitchenGrade(g2, o)); }), null, { x: 420, y: 720, w: 1080, h: 360 });
+      if (o.island) blit(g, xf, layer('kitchen2Front|island|' + (gr ? o.tod : ''), devRes(g, xf), (lg) => { kitchenIsland(lg); if (gr) maskedPass(lg, (g2) => kitchenGrade(g2, o)); }), null, { x: 420, y: 720, w: 1080, h: 360 });
       const R = result(xf, kitAnchors(o), 985, 880);
       return R;
     }; }
