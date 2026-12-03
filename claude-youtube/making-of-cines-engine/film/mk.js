@@ -31,6 +31,22 @@
     ref_bell: '../../ai-film/the-weight-of-heaven/refs/PROP_P01_marriage-bell.jpg', ref_flagship: '../../ai-film/the-weight-of-heaven/refs/SHIP_V01_flagship.jpg',
   };
   MK.img = {};
+  MK.add = function (map) { Object.assign(MK.MEDIA, map); };   // a sequence registers its own media at load time
+  // Real video plays where a sequence calls MK.clip: the engine draws the screen's frame and records the insert; the
+  // video itself is laid in afterwards by tools/inserts.py (ffmpeg), so the picture stays deterministic and fast.
+  MK.CLIPS = {};          // name -> {src: path, in: seconds into the source}
+  MK.inserts = [];        // filled by tools/inserts.js: [{name, t0, t1, rect:[x,y,w,h], srcIn, audio}]
+  MK.clipAt = {};         // per frame: what was drawn where (read by tools/inserts.js)
+  MK.addClips = function (map) { Object.assign(MK.CLIPS, map); };
+  MK.clip = function (c, name, x, y, w, h, o) {
+    o = o || {};   // a clip window: o.t0 (when the clip starts, global s), o.srcIn (s into the source), o.audio (play its sound), o.bezel
+    const b = o.bezel === 'none' ? 0 : 18;
+    const g = c.g;
+    if (b) { rr(g, x - b, y - b, w + 2 * b, h + 2 * b, 22); fillStroke(g, '#2E323A', 4.6); }
+    g.fillStyle = '#0D0F13'; g.fillRect(x, y, w, h);
+    if (o.label) MK.chip(g, o.label, x + w / 2, y + h + b + 44, { color: o.labelColor || TEAL, px: o.labelPx || 34 });
+    MK.clipAt[name + '@' + (o.t0 || 0).toFixed(3)] = { name, t0: o.t0 || 0, srcIn: o.srcIn || 0, audio: !!o.audio, gain: o.gain == null ? 0 : o.gain, rect: [x, y, w, h], t: c.t };
+  };
   MK.load = function (base) {
     base = base || '';
     return Promise.all(Object.entries(MK.MEDIA).map(([k, p]) => new Promise((res) => {

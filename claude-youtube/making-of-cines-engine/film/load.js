@@ -13,8 +13,8 @@ window.FILM_LOAD = async function (base, opts) {
   if (!(await add(base + 'film/words.js'))) console.error('failed to load film/words.js (run: node tools/film.js sync)');
   await add(base + 'film/vo_env.js');
   for (const f of ['film/engine.js', 'film/art.js', 'film/gfx.js', 'film/stage.js', 'film/fb.js', 'film/yc.js', 'film/told.js', 'film/sound.js', 'film/mk.js']) if (!(await add(base + f))) console.error('failed to load ' + f);
-  if (window.MK) await MK.load(base);   // the real stills and sheets the making-of shows
   for (const n of window.FILM_SEQUENCES) if (!(await add(base + 'film/seq/' + n + '.js'))) console.warn('[film] sequence not built yet: ' + n);
+  if (window.MK) await MK.load(base);   // the real stills and sheets the making-of shows (each sequence adds its own with MK.add)
   if (document.fonts && document.fonts.load) { try { await Promise.all(['400', '600', '700', '800', '900'].map(w => document.fonts.load(w + ' 40px Inter'))); } catch (e) { } }
   window.FILM.build();
   return window.FILM;
