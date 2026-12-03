@@ -170,7 +170,7 @@ real viewer, one PNG per 60 Hz tick unless noted.
 | Intro | ticks 1–489, every tick (`final_intro_v1/`: `final_intro/` with ticks 170–222 from `final_intro_rival2/`, the rival shot re-captured after re-keying the reach; tick 0 is the menu before the click) | `intro_v1.mp4` (60 fps, 8.17 s), `sheet_intro_v1.jpg` (every 7th tick) | PASS: worst second 3 full-screen reversals (limit 3), red 2 swings, general 6 swings (limit) |
 | Theory of Everything | ticks 0–236, every tick | `theory_v1.mp4` (60 fps, 3.95 s), `sheet_theory_v1.jpg` (every 4th tick, cinema frame on each tile) | PASS: worst second 2 full-screen reversals, red none, general 6 swings at the release (limit) |
 | Tome of Oblivion | ticks 0–246, every 2nd tick (`final_tome-of-oblivion/`); the landing again every tick, 130–220 (`flash_tome/`) | `tome_v1.mp4` (30 fps from every 2nd tick, 4.13 s), `sheet_tome_v1.jpg` (every 4th tick) | landing (130–220) PASS: worst second 2 full-screen reversals, 5 swings, red none |
-| The Final Examination | ticks 0–246, every 2nd tick (`final_the-final-examination/`); the grade into the verdict again every tick, 96–200 (`flash_exam/`) | `exam_v1.mp4` (30 fps from every 2nd tick, 4.13 s), `sheet_exam_v1.jpg` (every 4th tick) | EXAMRESULT |
+| The Final Examination | ticks 0–246, every 2nd tick (`final_the-final-examination/`); the grade into the verdict again every tick, 96–200 (`flash_exam/`) | `exam_v1.mp4` (30 fps from every 2nd tick, 4.13 s), `sheet_exam_v1.jpg` (every 4th tick) | grade → verdict (96–200) PASS, **at the limit**: worst second 3 full-screen reversals (138 plates, 156, 196 title; limit 3), general 6 swings (limit), red 2 swings |
 
 The splice is seamless: the re-capture renders every tick from 150, and its ticks 166–169 and 223 are pixel-identical
 to `final_intro/`, so the joins at 169/170 and 222/223 cannot pop. (A capture that strides six ticks at a time up to
@@ -206,7 +206,11 @@ breath before FIGHT!. The SKIP INTRO button sits over the right end of the top t
 teal field (280) and the VS card under ROUND 1 are the type plate's exits, as before.
 
 Tests: `node --test tests/storm-intro.test.mjs tests/storm-camera.test.mjs tests/storm-motion.test.mjs
-tests/bgs-curriculum-cinema.test.mjs` 55/55; with `tests/storm-score.test.mjs` 21/21 after the sync call below.
+tests/bgs-curriculum-cinema.test.mjs` 55/55; with `tests/storm-score.test.mjs` 21/21 after the sync call below. Full suite
+`node --test tests/*.test.mjs`: 357/359, the two failures being the texture-pack and physics tests that failed before this
+work. `calm`: the intro hands back the play view (`if(!ctx.options?.camera||ctx.calm)return view;`), so none of the new
+lens moves or punches run in it, and the cinema storyboards only apply when `cinematicCamera&&!calm`; the calm camera
+test in `storm-camera.test.mjs` passes.
 
 Composer's request: `intro.mjs` calls `sound.sync?.(frames())` on each intro update while sound is on (next to
 `sound.stop()`). No phase or cut has been re-timed since the cue was rendered: `intro-cues.mjs` was last written at

@@ -5373,50 +5373,50 @@
    "variants": [
     {
      "file": "hit-medium-1.wav",
-     "sha1": "5a16e847a24c38e1548928fa19b6b0703c8aa7f9",
+     "sha1": "59c49bc4ebf35503300551f4b18287c5f3e890c9",
      "pass": true,
-     "why": "strong (z +3.4, 100%)",
+     "why": "strong (z +3.6, 100%)",
      "sounds_like": [
       "a punchy impact hit",
       "a snare hit",
       "a box lid closing"
      ],
      "audioset": [
-      "Bang 0.12",
-      "Sound effect 0.12",
+      "Bang 0.18",
+      "Sound effect 0.13",
       "Whack, thwack 0.08"
      ]
     },
     {
      "file": "hit-medium-2.wav",
-     "sha1": "d0573d949337d68deb951dbb879a45c474b5a420",
+     "sha1": "1d3d4a35739cef8f284dffe199528ab1e16e970b",
      "pass": true,
-     "why": "strong (z +3.5, 100%)",
+     "why": "strong (z +3.8, 100%)",
      "sounds_like": [
       "a punchy impact hit",
       "a snare hit",
       "a box lid closing"
      ],
      "audioset": [
-      "Bang 0.24",
-      "Sound effect 0.15",
-      "Whack, thwack 0.06"
+      "Bang 0.33",
+      "Sound effect 0.14",
+      "Whack, thwack 0.08"
      ]
     },
     {
      "file": "hit-medium-3.wav",
-     "sha1": "bc63d4ab973f074162324d8a59dec3085e0ce8b9",
+     "sha1": "7a2abe9a609707039594bd985d80a75afee28359",
      "pass": true,
-     "why": "clear margin (z +2.6, 74%)",
+     "why": "clear margin (z +2.8, 94%)",
      "sounds_like": [
       "a snare hit",
       "a punchy impact hit",
       "a kick drum"
      ],
      "audioset": [
-      "Bang 0.18",
-      "Sound effect 0.14",
-      "Crack 0.10"
+      "Bang 0.22",
+      "Sound effect 0.17",
+      "Whack, thwack 0.09"
      ]
     }
    ]
@@ -5433,9 +5433,9 @@
    "variants": [
     {
      "file": "hit-heavy-1.wav",
-     "sha1": "d35b41197baaf0fb2f922336a27ea69db5b58085",
+     "sha1": "03abcf67a8b3d20ae8047f70e9ceef7624d842be",
      "pass": true,
-     "why": "strong (z +3.6, 88%)",
+     "why": "strong (z +3.7, 92%)",
      "sounds_like": [
       "a punchy impact hit",
       "a snare hit",
@@ -5443,22 +5443,22 @@
      ],
      "audioset": [
       "Sound effect 0.15",
-      "Slam 0.09",
+      "Slam 0.10",
       "Door 0.06"
      ]
     },
     {
      "file": "hit-heavy-2.wav",
-     "sha1": "bd5fce0294d9dc41b431a281f89700d14076985d",
+     "sha1": "d558e9e6de830c5ee9397072539d616c6a24ac5b",
      "pass": true,
-     "why": "strong (z +3.4, 95%)",
+     "why": "strong (z +3.5, 96%)",
      "sounds_like": [
       "a punchy impact hit",
-      "a snare hit",
-      "a box lid closing"
+      "a gunshot",
+      "a snare hit"
      ],
      "audioset": [
-      "Sound effect 0.15",
+      "Sound effect 0.14",
       "Door 0.08"
      ]
     }
@@ -5672,18 +5672,17 @@
    "variants": [
     {
      "file": "cyclone-turn-1.wav",
-     "sha1": "7698ec02a053ac15e5dbee77544486e105126314",
+     "sha1": "724f8c37b0763aa316fccdb6a2e4c55932415b60",
      "pass": true,
-     "why": "clear margin (z +2.1, 89%)",
+     "why": "clear margin (z +2.2, 97%)",
      "sounds_like": [
-      "bubbles underwater",
       "a snare roll",
-      "a record scratch"
+      "coins dropping",
+      "a snare hit"
      ],
      "audioset": [
-      "Crack 0.14",
-      "Breaking 0.11",
-      "Sound effect 0.06"
+      "Breaking 0.07",
+      "Crack 0.07"
      ]
     }
    ]
@@ -5756,18 +5755,18 @@
    "variants": [
     {
      "file": "ult-oblivion-floor-1.wav",
-     "sha1": "90caffd6bc364e57cb6a29e0c22255bfa528cfa6",
+     "sha1": "8951f7d687d631811f50baa9ea83e9aa75360eb7",
      "pass": true,
-     "why": "strong (z +3.9, 99%)",
+     "why": "strong (z +3.8, 100%)",
      "sounds_like": [
-      "an explosion",
+      "a big drum hit",
       "a cinematic hit with a long tail",
-      "a big drum hit"
+      "an explosion"
      ],
      "audioset": [
-      "Door 0.34",
+      "Door 0.38",
       "Slam 0.17",
-      "Sliding door 0.09"
+      "Sliding door 0.12"
      ]
     }
    ]

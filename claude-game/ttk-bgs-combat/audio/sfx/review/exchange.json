@@ -252,7 +252,7 @@
    "type": "sfx",
    "sound": "hit-heavy",
    "file": "hit-heavy-1.flac",
-   "gain": -2.44,
+   "gain": -4.83,
    "rate": 0.9846,
    "offset": 0,
    "key": "hit:academic-discipline#6",
@@ -348,7 +348,7 @@
    "type": "sfx",
    "sound": "cyclone-turn",
    "file": "cyclone-turn-1.flac",
-   "gain": -6.75,
+   "gain": -6.74,
    "rate": 0.9878,
    "offset": 0,
    "key": "hit:loose-leaf-cyclone#1",
@@ -422,7 +422,7 @@
    "why": "tome cinema line at frame 181",
    "length_s": 0.694,
    "voice_alone_m_max_lufs": -18.8,
-   "effects_under_it_m_max_lufs": -22.37
+   "effects_under_it_m_max_lufs": -22.44
   },
   {
    "t": 10.222,
@@ -430,7 +430,7 @@
    "type": "sfx",
    "sound": "ult-oblivion-floor",
    "file": "ult-oblivion-floor-1.flac",
-   "gain": -6.98,
+   "gain": -1.26,
    "rate": 1,
    "offset": 0,
    "key": "tome-of-oblivion@340:floor",
@@ -451,6 +451,6 @@
  ],
  "about": "tools/sfx/exchange.mjs events (t = seconds in exchange.wav, wall time with hit stop) rendered through the mixer chain; voice lines on the voice bus (0 dB) into the same chain",
  "sample_peak_dbfs": -4.46,
- "effects_m_max_lufs": -22.37,
+ "effects_m_max_lufs": -22.44,
  "voice_m_max_lufs": -18.81
 }

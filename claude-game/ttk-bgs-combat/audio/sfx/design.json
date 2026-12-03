@@ -309,6 +309,7 @@
    "role": "medium hit, rival jab",
    "length": 0.55,
    "fade": 0.2,
+   "clip_db": 10,
    "variants": [
     [
      {
@@ -490,6 +491,7 @@
    "role": "heavy, launcher and knockdown hits; finishers +2 dB",
    "length": 0.9,
    "fade": 0.4,
+   "clip_db": 8,
    "variants": [
     [
      {
@@ -1071,7 +1073,7 @@
   "cyclone-turn": {
    "level": -9,
    "spread": 0.015,
-   "role": "Loose-Leaf Cyclone beat 2",
+   "role": "Loose-Leaf Cyclone beat 2: a cloth-and-paper flutter with a page swish cresting on its first frame (heard over the slice's tail)",
    "length": 0.9,
    "fade": 0.3,
    "variants": [
@@ -1089,14 +1091,11 @@
       "fade": 0.2
      },
      {
-      "riffle": [
-       0.15,
-       90,
-       40,
-       1500,
-       6000
-      ],
-      "gain": -8
+      "earshot": "paper/page#5",
+      "gain": -4,
+      "to": 0.5,
+      "fade": 0.15,
+      "on_peak": 0.3
      }
     ]
    ],
@@ -1265,7 +1264,7 @@
   "ult-oblivion-floor": {
    "level": -5,
    "spread": 0,
-   "role": "Tome of Oblivion, the tome's weight on the court on frame 181 (its own cue, after the hit stop), under 'Moving on.'",
+   "role": "Tome of Oblivion, the tome's weight on the court on frame 181 (its own cue, after the hit stop), under 'Moving on.'; a plank crack on its first frame so the weight lands with the line's first syllable, not 40 ms behind it",
    "length": 2.6,
    "fade": 1.0,
    "check": "a massive impact",
@@ -1297,11 +1296,11 @@
        40,
        160
       ],
-      "gain": -4
+      "gain": -8
      },
      {
       "take": "ko_boom/711",
-      "gain": -4,
+      "gain": -6,
       "to": 2.4,
       "fade": 1.0,
       "tune": [
@@ -1331,6 +1330,14 @@
       "hp": 1000,
       "fade": 0.4,
       "at": 0.06
+     },
+     {
+      "take": "cr_crack/951",
+      "gain": -2,
+      "hp": 1000,
+      "to": 0.25,
+      "fade": 0.08,
+      "on_peak": 0.15
      }
     ]
    ]

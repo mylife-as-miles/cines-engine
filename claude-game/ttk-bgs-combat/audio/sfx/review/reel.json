@@ -1,7 +1,7 @@
 {
  "about": "every installed sound file in bank order, at its in-game gain through the mixer chain (tools/sfx/webmix.py); t = start in reel.wav (s); heard = momentary maximum as rendered",
  "gap_s": 0.7,
- "sample_peak_dbfs": -4.98,
+ "sample_peak_dbfs": -5.4,
  "sounds": [
   {
    "id": "hit-light",
@@ -62,16 +62,16 @@
    "file": "hit-medium-1.flac",
    "t": 7.22,
    "length_s": 0.55,
-   "gain_db": -0.8,
+   "gain_db": -4.75,
    "level_db": -9,
-   "heard_m_max_lufs": -28.95
+   "heard_m_max_lufs": -28.96
   },
   {
    "id": "hit-medium",
    "file": "hit-medium-2.flac",
    "t": 8.47,
    "length_s": 0.55,
-   "gain_db": -0.8,
+   "gain_db": -4.75,
    "level_db": -9,
    "heard_m_max_lufs": -28.94
   },
@@ -80,27 +80,27 @@
    "file": "hit-medium-3.flac",
    "t": 9.72,
    "length_s": 0.55,
-   "gain_db": -0.8,
+   "gain_db": -4.75,
    "level_db": -9,
-   "heard_m_max_lufs": -28.86
+   "heard_m_max_lufs": -28.91
   },
   {
    "id": "hit-heavy",
    "file": "hit-heavy-1.flac",
    "t": 10.97,
    "length_s": 0.9,
-   "gain_db": -2.44,
+   "gain_db": -4.83,
    "level_db": -6,
-   "heard_m_max_lufs": -25.91
+   "heard_m_max_lufs": -25.97
   },
   {
    "id": "hit-heavy",
    "file": "hit-heavy-2.flac",
    "t": 12.57,
    "length_s": 0.9,
-   "gain_db": -2.44,
+   "gain_db": -4.83,
    "level_db": -6,
-   "heard_m_max_lufs": -25.92
+   "heard_m_max_lufs": -25.96
   },
   {
    "id": "hit-arcane",
@@ -179,9 +179,9 @@
    "file": "cyclone-turn-1.flac",
    "t": 27.02,
    "length_s": 0.9,
-   "gain_db": -6.75,
+   "gain_db": -6.74,
    "level_db": -9,
-   "heard_m_max_lufs": -28.92
+   "heard_m_max_lufs": -28.91
   },
   {
    "id": "cyclone-slam",
@@ -206,9 +206,9 @@
    "file": "ult-oblivion-floor-1.flac",
    "t": 32.62,
    "length_s": 2.6,
-   "gain_db": -6.98,
+   "gain_db": -1.26,
    "level_db": -5,
-   "heard_m_max_lufs": -24.93
+   "heard_m_max_lufs": -24.99
   },
   {
    "id": "ult-exam",

@@ -48,6 +48,9 @@ Every sound without 'peak_at' (the impacts, guards, ultimates, the capture and t
 their tick) is cut to start on its transient: the first moment its 5 ms RMS envelope comes within 20 dB of its maximum,
 less 3 ms (TRANSIENT_PREROLL_S), so the hit lands on the frame it is cued to; its 'contact' is then that 3 ms.
 
+'clip_db' (dB) rounds off a sound's sharpest peaks above a knee that far under its peak (soft_clip), so the sample
+peaks rise tier by tier with the loudness.
+
 design.json 'room' is one shared space baked into every effect (room()): a synthetic courtyard, a seeded noise impulse
 response (RT60 'rt60' s, band-passed 'hp'-'lp' Hz, 'predelay' s late) mixed in 'wet_db' under the dry sound, the same
 for every sound so the effects sit in one place with the score; the pre-delay keeps every transient dry.
@@ -311,6 +314,13 @@ def transient(x):
     return int(np.argmax(e > 0.1 * e.max()))
 
 
+def soft_clip(x, db):
+    """round off the sharpest peaks: tanh above a knee 'clip_db' dB under the peak, so a tier's sample peak sits where
+    its loudness puts it (a medium punch's snap otherwise peaks over a heavy hit's), the body untouched"""
+    t = np.abs(x).max() * 10 ** (-db / 20)
+    return np.where(np.abs(x) <= t, x, np.sign(x) * t * (1 + np.tanh(np.abs(x) / t - 1)))
+
+
 ROOM_IR = {}
 
 
@@ -363,6 +373,8 @@ def main():
             tuned.append(list(TUNED))
             if on_transient:
                 x = x[max(0, transient(x) - int(TRANSIENT_PREROLL_S * SR)):]
+            if s.get('clip_db'):
+                x = soft_clip(x, s['clip_db'])
             if design.get('room') and s.get('room', True):
                 x = room(x, design['room'])
             if s.get('peak_at') is not None:
