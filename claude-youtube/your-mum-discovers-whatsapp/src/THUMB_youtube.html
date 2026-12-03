@@ -141,7 +141,7 @@ window.addEventListener('load', async () => {
   }
   function drawA() {
     const BX = D('bx', 1010), BY = D('by', 540);
-    burstGrad(BX, BY, 1500, [[0, '#FFEDB0'], [0.14, '#FFD08A'], [0.4, '#FB9C80'], [0.72, '#F2729C'], [1, '#D9528F']], 28, 0.05, 'rgba(255,255,255,0.13)');
+    burstGrad(BX, BY, 1500, [[0, '#FFF0B8'], [0.12, '#FFD08A'], [0.3, '#FB9C80'], [0.56, '#F2729C'], [1, '#D2488A']], 28, 0.05, 'rgba(255,255,255,0.13)');
     vignette('#7A1F5A', 0.26);
     // glitter rains across the whole frame
     POV.glitter(g, W / 2, -60, { w: W + 80, h: H + 160, t: D('gt', 0.7), n: D('gn', 64), seed: 'thumbA', size: D('gs', 3.6) });
@@ -156,7 +156,7 @@ window.addEventListener('load', async () => {
     const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_far', prop: false, lw: FLW, glassesDown: D('gd', 1.5),
       expr: { brows: { lift: 0.13, tilt: -0.02, arch: 0.4 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.33 }, rosy: 1, cheeks: 1 },
       override: { head: { tilt: D('mti', -0.09), nod: D('mno', -0.08), turn: D('mtu', 0.22) },
-        armR: { ik: [D('ax', 300), D('ay', -226)], bend: 1, ul: 1.06, fl: 1.06, hand: 'hold', flip: 1, hrot: D('ahr', -0.5) } } };
+        armR: { ik: [D('ax', 300), D('ay', -226)], bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: D('ahr', -0.5) } } };
     const M = POV.figure(g, 'mum', mo);
 
     // the phone, screen toward us: the picture she has just sent, the SEND button under her thumb
@@ -276,8 +276,8 @@ window.addEventListener('load', async () => {
     steamWisp(PCX + D('stx', 64), rimY - 4, D('sth', 200), 40, D('stw', 17)); steamWisp(PCX + D('stx', 64) - 62, rimY - 96, D('sth', 200) * 0.6, -30, D('stw', 17) * 0.82); steamWisp(PCX + D('stx', 64) + 54, rimY - 60, D('sth', 200) * 0.44, 24, D('stw', 17) * 0.7);
 
     // the message itself, across the top: a cream bubble, no question mark, no reason
-    const bx = D('qx', 150), by = D('qy', 44), bw = D('qw', 1620), bh = D('qh', 250), tip = M.phone ? [M.phone[0] + D('tpx', -30), M.phone[1] - D('tpy', 380)] : [360, 420];
-    const bp = bubblePath(bx, by, bw, bh, D('qr', 104), bx + D('tb0', 90), bx + D('tb1', 250), tip);
+    const bx = D('qx', 150), by = D('qy', 44), bw = D('qw', 1620), bh = D('qh', 250), tip = M.phone ? [M.phone[0] + D('tpx', -24), M.phone[1] - D('tpy', 372)] : [300, 420];
+    const bp = bubblePath(bx, by, bw, bh, D('qr', 104), bx + D('tb0', 124), bx + D('tb1', 286), tip);
     g.save(); g.translate(10, 16); fs(bp, 'rgba(70,10,20,0.35)'); g.restore();
     shade(bp, CHAT.them, CHAT.themSh, rr(bx - 20, by + bh - 40, bw + 40, 60, 0)); g.save(); g.clip(bp); fs(rr(bx, by + bh - 6, bw, 400, 0), CHAT.them); g.restore(); fs(bp, null, 10);
     hookLine([['CALL ME.', Q.get('tc') ? '#' + Q.get('tc') : '#FF5548']], bx + bw / 2, by + bh / 2 + D('ts', 206) * 0.355, D('ts', 206), { drop: 'rgba(120,70,30,0.35)', stroke: 0.17 });
