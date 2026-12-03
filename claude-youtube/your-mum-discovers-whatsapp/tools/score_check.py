@@ -19,12 +19,12 @@ PLAN = json.load(open(os.path.join(ROOT, 'audio', 'score_plan.json')))
 ROLE = {t['id']: t.get('role', 'main') for t in PLAN['takes']}
 WANT = {
     'main': 'warm, playful, light background music with ukulele, pizzicato strings, acoustic guitar and a cheeky clarinet',
-    'suspense': 'a single held suspenseful note on tremolo strings, slowly building anticipation',
+    'suspense': 'a held suspenseful note on tremolo strings, building anticipation',
     'tender': 'tender, gentle, heartfelt music with a soft nylon guitar, a felt piano and soft strings',
     'end': 'warm, gentle, content music with guitar, ukulele and pizzicato that ends on a final chord',
 }
 NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a heavy drum beat', 'a choir singing',
-       'an epic orchestral piece', 'dark, tense suspense music', 'electronic dance music']
+       'an epic orchestral piece', 'a horror movie score', 'electronic dance music']
 MAJ = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88])
 MIN = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17])
 PCS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
@@ -41,7 +41,7 @@ def key_of(chroma):
 
 ids = sys.argv[1:]
 ck = os.path.join(D, 'check.json'); out = json.load(open(ck)) if os.path.exists(ck) else {}
-files = sorted(glob.glob(os.path.join(D, 'T*.mp3')) + glob.glob(os.path.join(D, 'T*.wav')))
+files = sorted(glob.glob(os.path.join(D, 'T*.mp3')) + glob.glob(os.path.join(D, 'T*.wav')) + glob.glob(os.path.join(D, 'H*.flac')))   # H1: the typing hold, made in code
 for f in files:
     tid = os.path.splitext(os.path.basename(f))[0]
     if ids and tid not in ids: continue

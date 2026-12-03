@@ -119,13 +119,16 @@
                typed in over 1..2 ('Okay'); the delete key glows; the box stays scrolled to the cursor. o.anim drives the blink.
      'record'  you recording: o.messages above, a red dot, the timer (o.secs, else o.t in seconds; o.label overrides), a growing waveform,
                the big held mic with pulsing rings.
-     'lock', 'call' (and every older mode) are reused as they are.
+     'call'    warmed for every video (a dusk gradient: no teal, no green); o.dir 'out' (new): "Calling…" under the name, rings growing out of
+               the avatar with o.t, one red end button; incoming stays the default (decline red, accept soft blue); o.who: a portrait.
+     'lock' (and every older mode) is reused as it is.
    Pictures and effects: SETS.mumPic(g, kind, x, y, w, h, {t, top, bottom, glitter}) fills a rect (clip it yourself): 'rose' (glitter,
      rainbow wordart 'Good Morning' / 'Have a blessed day'), 'cat' (a waving cat, 'Good Morning!' / 'Have a lovely day'), 'lemon' (halo,
      sparkles), 'lemonBad' (frowning, a warning sign), 'video' (a thumbnail with a play button). SETS.glitter(g, x, y, w, h, {t, n, seed,
      size, speed, colors, alpha}) (not clipped), SETS.wordArt(g, text, cx, cy, px, maxW, {t, stops}), SETS.chatIcon(g, x, y, s) (the app's
      own icon), SETS.chatAvatar(g, x, y, r, {fn, who, name, color}), SETS.mumIcon(g, kind, x, y, r, t) (rose forward call voice typing
-     thermometer fire calendar gossip equations cake car jacket tomato rice kettle door heart phone mic lungs), SETS.CHAT (the app palette).
+     ring (message 3's ringing mobile) thermometer fire calendar gossip equations cake car jacket tomato rice kettle door heart phone mic lungs;
+     'call', a bare handset, is kept but not used: a handset in a bubble is the real app's motif), SETS.CHAT (the app palette).
    Cards (SETS.<card>(g, x, y, scale, o); titles >= 64 px, lines >= 48 px on screen, the card grows instead of shrinking):
      messageCard {n, alarm (red, pulsing: message 3), glow 0..1 (message 5), thump 0..1, icon, label ('MESSAGE'), compact (icon and number
                only: the fan of five)}: the running gag; the badge pops a beat after the card, the same every time, at one fixed width.
@@ -3517,23 +3520,37 @@
     rectP(g, sx, sy + sh - 96, sw, 96); paint(g, '#FFFFFF', 0); line(g, sx, sy + sh - 96, sx + sw, sy + sh - 96, 2.5);
     for (let i = 0; i < 4; i++) { const bx = sx + sw * (i + 0.5) / 4; rrP(g, bx - 18, sy + sh - 66, 36, 36, 10); paint(g, i === 0 ? X.teal : '#D8D2C8', 0); }
   }
+  // the call screen. (Your Mum Discovers WhatsApp) warmed: a dusk gradient, no teal or green; o.dir 'out' is an outgoing call ("Calling…"
+  // under the name, rings growing out of the avatar with o.t, one red end button); the default stays incoming (decline, and accept in
+  // soft blue); o.answered (o.timer, one red button). o.who: a cast member's portrait in the avatar (else o.contact's initial).
   function callScreen(g, o) {
-    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, cx = 0, t = o.t || 0;
-    const gr = g.createLinearGradient(0, sy, 0, sy + sh); gr.addColorStop(0, '#2C6E7B'); gr.addColorStop(1, '#1F4E58'); g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
+    const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, cx = 0, t = o.t || 0, out = o.dir === 'out' && !o.answered, ay = sy + 540;
+    const gr = g.createLinearGradient(0, sy, 0, sy + sh); gr.addColorStop(0, '#463C6E'); gr.addColorStop(0.5, '#8C5C85'); gr.addColorStop(1, '#E99C80'); g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
+    softEll(g, cx, ay, 300, 300, 'rgba(255,214,170,0.22)');
     statusBar(g, o, true);
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = 'rgba(255,255,255,0.85)'; fitFont(g, o.answered ? (o.timer || '') : (o.status == null ? 'incoming call' : o.status), 700, 52, sw - 60, 48); g.fillText(o.answered ? (o.timer || '') : (o.status == null ? 'incoming call' : o.status), cx, sy + 166);
-    if (o.contact) { g.fillStyle = '#FFFFFF'; fitFont(g, o.contact, 900, 80, sw - 60, 56); g.fillText(o.contact, cx, sy + 250); }
-    const ay = sy + 520;
-    if (!o.answered) for (let i = 0; i < 3; i++) { const ph = (t * 0.8 + i / 3) % 1; ellP(g, cx, ay, 130 + ph * 120, 130 + ph * 120); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,' + (0.4 * (1 - ph)).toFixed(3) + ')'; g.stroke(); }
-    ellP(g, cx, ay, 130, 130); paint(g, o.avatarColor || '#E9A73F', LW.frame);
-    if (o.contact) { g.fillStyle = '#FFFFFF'; g.font = font(900, 120); g.fillText(String(o.contact).charAt(0).toUpperCase(), cx, ay + 6); }
-    const by = sy + sh - 150;
-    if (o.answered) { ellP(g, cx, by, 66, 66); paint(g, C.badgeRed, 4); g.save(); g.translate(cx, by); g.rotate(Math.PI * 0.75); handset(g, 0, 0, 1.4, '#FFFFFF'); g.restore(); }
+    const status = o.answered ? (o.timer || '') : (o.status == null ? (out ? 'Calling\u2026' : 'incoming call') : o.status);
+    if (out) {
+      if (o.contact) { g.fillStyle = '#FFFFFF'; fitFont(g, o.contact, 900, 84, sw - 60, 60); g.fillText(o.contact, cx, sy + 196); }
+      g.fillStyle = 'rgba(255,240,226,0.92)'; fitFont(g, status, 800, 56, sw - 60, 48); g.fillText(status, cx, sy + 284);
+    } else {
+      g.fillStyle = 'rgba(255,255,255,0.85)'; fitFont(g, status, 700, 52, sw - 60, 48); g.fillText(status, cx, sy + 166);
+      if (o.contact) { g.fillStyle = '#FFFFFF'; fitFont(g, o.contact, 900, 80, sw - 60, 56); g.fillText(o.contact, cx, sy + 250); }
+    }
+    if (!o.answered) for (let i = 0; i < 3; i++) {   // rings: outgoing ones grow out steadily, incoming ones pulse
+      const ph = ((out ? t * 0.7 : t * 0.8) + i / 3) % 1, r = 130 + ph * (out ? 170 : 120);
+      ellP(g, cx, ay, r, r); g.lineWidth = out ? 6 : 4; g.strokeStyle = 'rgba(255,236,214,' + ((out ? 0.55 : 0.4) * (1 - ph)).toFixed(3) + ')'; g.stroke();
+    }
+    ellP(g, cx, ay, 130, 130); paint(g, o.avatarColor || '#E9A73F', 0);
+    if (o.who && portrait(g, o.who, cx, ay, 127)) { /* the portrait */ }
+    else if (o.contact) { g.fillStyle = '#FFFFFF'; g.font = font(900, 120); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(o.contact).charAt(0).toUpperCase(), cx, ay + 6); }
+    ellP(g, cx, ay, 130, 130); paint(g, null, LW.frame);
+    const by = sy + sh - 150, endBtn = (x, r) => { ellP(g, x, by + 6, r, r); paint(g, '#B93A33', 4); ellP(g, x, by, r, r); paint(g, C.badgeRed, 4); g.save(); g.translate(x, by); g.rotate(Math.PI * 0.75); handset(g, 0, 0, r / 47, '#FFFFFF'); g.restore(); };
+    if (o.answered || out) endBtn(cx, out ? 76 : 66);
     else {
       const wob = Math.sin(t * TAU * 2.2) * 0.12;
-      ellP(g, cx - 150, by, 66, 66); paint(g, C.badgeRed, 4); g.save(); g.translate(cx - 150, by); g.rotate(Math.PI * 0.75); handset(g, 0, 0, 1.4, '#FFFFFF'); g.restore();
-      ellP(g, cx + 150, by, 66, 66); paint(g, C.bubGreen, 4); g.save(); g.translate(cx + 150, by); g.rotate(wob); handset(g, 2, 0, 1.4, '#FFFFFF'); g.restore();
+      endBtn(cx - 150, 66);
+      ellP(g, cx + 150, by + 6, 66, 66); paint(g, '#4676C0', 4); ellP(g, cx + 150, by, 66, 66); paint(g, '#5B8FD9', 4); g.save(); g.translate(cx + 150, by); g.rotate(wob); handset(g, 2, 0, 1.4, '#FFFFFF'); g.restore();
     }
   }
   function phoneBanner(g, b) {
@@ -7341,6 +7358,8 @@
       case 'rose': { g.lineWidth = 14; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, 10); g.quadraticCurveTo(-14, 50, 6, 92); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#4F8E4A'; g.stroke(); leaf(g, -2, 56, Math.PI + 0.5, 46, 12, '#6FAF5E', '#5A9A4C', 4); roseHead(g, 0, -18, 56); break; }
       case 'forward': { fwdIcon(g, 0, 0, 3.6, CHAT.accent); break; }
       case 'call': { handset(g, 4, 0, 2.6, CHAT.navy); break; }
+      case 'ring': { const wb = Math.sin(t * TAU * 6) * 0.08; g.save(); g.rotate(wb); rrP(g, -40, -74, 80, 148, 16); paint(g, '#3D3F48', 6); rrP(g, -30, -58, 60, 110, 7); paint(g, CHAT.head, 3); ellP(g, 0, -6, 15, 15); paint(g, '#E5534B', 0); rectP(g, -3, -14, 6, 10); g.fillStyle = '#FFFFFF'; g.fill(); ellP(g, 0, 2, 3, 3); g.fill(); g.restore();
+        g.lineCap = 'round'; g.strokeStyle = CHAT.navy; g.lineWidth = 7; for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { g.beginPath(); g.arc(0, 0, 66 + i * 22, sd > 0 ? -0.45 : Math.PI - 0.45, sd > 0 ? 0.45 : Math.PI + 0.45); g.stroke(); } break; }
       case 'voice': { for (let i = 0; i < 9; i++) { const hh = [24, 50, 80, 56, 96, 62, 40, 70, 30][i]; rrP(g, -78 + i * 18, -hh / 2, 11, hh, 5); g.fillStyle = CHAT.accent; g.fill(); } break; }
       case 'typing': { rrP(g, -78, -46, 156, 92, 46); paint(g, '#FFFFFF', 5); for (let d = 0; d < 3; d++) { const bb = Math.sin((t * 2.2 - d * 0.18) * TAU) * 0.5 + 0.5; ellP(g, -40 + d * 40, -bb * 10, 14, 14); g.fillStyle = CHAT.accent; g.fill(); } break; }
       case 'thermometer': { rrP(g, -18, -82, 36, 130, 18); paint(g, '#FFFFFF', 6); ellP(g, 0, 56, 32, 32); paint(g, '#E5534B', 6); rrP(g, -8, -40, 16, 90, 8); paint(g, '#E5534B', 0); for (let i = 0; i < 4; i++) line(g, 18, -62 + i * 22, 34, -62 + i * 22, 5); break; }
@@ -7368,7 +7387,7 @@
     g.restore();
   }
   SETS.mumIcon = (g, kind, x, y, r, t) => { refresh(); mumIcon(g, kind, x, y, r || 60, t); };
-  const MSG_ICONS = ['rose', 'forward', 'call', 'voice', 'typing'];
+  const MSG_ICONS = ['rose', 'forward', 'ring', 'voice', 'typing'];
   // message card (the running gag): a chat bubble, an icon, MESSAGE and a big round number badge that pops on a beat after the card,
   // the same way every time. o.n (1-5), o.alarm (red, with pulsing alarm light: message 3), o.glow 0..1 (a soft warm glow: message 5),
   // o.thump 0..1 (one heartbeat-sized thump), o.icon (default by n), o.label ('MESSAGE'). A fixed width, so it never jumps between chapters.

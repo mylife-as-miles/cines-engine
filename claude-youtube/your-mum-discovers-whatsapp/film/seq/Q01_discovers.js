@@ -45,7 +45,7 @@
           if (bz) c.prop('buzz', { x: a.x, y: a.y - 14 - hop, rx: 95, t });
           // notifications popping up off it, faster and faster
           const n = t < T.never ? 0 : Math.floor((t - T.never) * 3.2 + (t > T.same ? (t - T.same) * 4 : 0));
-          for (let i = 0; i < Math.min(n, 9); i++) { const R = FILM.rng('q01n' + i); const px = a.x - 150 + R() * 300, py = a.y - 90 - R() * 110; STAGE.notify(c, px, py, T.never + i * 0.28, ['chat', 'bell', 'chat', 'call'][i % 4], { s: 0.8 }); }
+          for (let i = 0; i < Math.min(n, 9); i++) { const R = FILM.rng('q01n' + i); const px = a.x - 150 + R() * 300, py = a.y - 90 - R() * 110; STAGE.notify(c, px, py, T.never + i * 0.28, ['chat', 'bell', 'chat', 'bell'][i % 4], { s: 0.8 }); }
         } },
       { at: T.stay, name: '"Stay with me for four minutes": you flop onto the sofa, settling in', in: 'cut', push: { from: 1.0, to: 1.05, x: 840, y: 520 },
         draw(c) {

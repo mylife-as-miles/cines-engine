@@ -20,7 +20,7 @@ All the effects are in `audio/sfx/`. `audio/sfx/plan.json` gives the source, the
 
 #### Made for this video (no licence needed)
 
-Synthesised in `tools/synth_sfx.py` (`mum`): `glitter` (falling bell pings), `forward_whoosh` (filtered air and a sine flick), `heart_monitor` (sine beeps), `typing_dots` (sine blips), `boss_hit` and `boss_sting` (8-bit square waves and chip noise), `sad_trombone` (a synthesised muted brass), `mic_bump`, `dial` (keypad tones), `ringback`, and `heartbeat_1` and `jar_drop`, cut and assembled from the library's own CC0 recordings (below).
+Synthesised in `tools/synth_sfx.py` (`mum`): `msg_card` (two sine pops, with one marimba note, below), `glitter` (falling bell pings), `heart_monitor` (sine beeps), `typing_dots` (sine blips), `boss_hit` and `boss_sting` (8-bit square waves and chip noise), `sad_trombone` (a synthesised muted brass), `mic_bump` (a crackle of filtered noise), `dial` (keypad tones), `ringback`, and `heartbeat_1` and `jar_drop`, cut and assembled from the library's own CC0 recordings (below).
 
 #### earshot renders and earshot's instrument notes
 
@@ -40,9 +40,11 @@ Synthesised in `tools/synth_sfx.py` (`mum`): `glitter` (falling bell pings), `fo
 | `thunder_small` | `thunder/roll` | "Forest Thunder" by Electroviolence, https://freesound.org/people/Electroviolence/sounds/234536; "Thunder" by Fission9, https://freesound.org/people/Fission9/sounds/465314 |
 | `hug_rustle` | `cloth/rustle` | "rpg-audio/cloth1", "cloth2" and "clothBelt2" by Kenney, https://kenney.nl/assets/rpg-audio |
 | `dawn_birds` | `chirp/robin` | "Robin #5", "#7" and "#1", BigSoundBank, https://bigsoundbank.com/robin-5-s1671.html (and s1673, s1667) |
-| `play_click`, `rec_start`, `rec_stop`, `typing_taps`, `screen_tap`, `delete_run`, `subscribe_press`, `retro_pop`, `glow` | `tap/tone`, `hover/tone`, `type/soft`, `switch/push`, `pickup/chip`, `heal/glow` | Made in code by earshot; no recording |
+| `play_click` | `click/mouse` | "left mouse click" by Gee-Jay, https://freesound.org/people/Gee-Jay/sounds/172503; "Raspberry Mouse, Single Click", BigSoundBank, https://bigsoundbank.com/raspberry-mouse-single-click-s1735.html |
+| `rec_stop`, `screen_tap` | `click/trackpad` | "MacBook trackpad, simple click" and "MacBook Pro trackpad, single click", BigSoundBank, https://bigsoundbank.com/macbook-trackpad-simple-click-s1740.html (and s1738) |
+| `forward_whoosh`, `rec_start`, `typing_taps`, `delete_run`, `subscribe_press` (with the library's synthesised `bulb`), `retro_pop`, `glow` | `send/swoosh`, `success/click`, `type/light`, `switch/push`, `pickup/chip`, `heal/glow` | Made in code by earshot; no recording |
 
-**Played on earshot's instrument notes:** `msg_card` on marimba and `angelic` on harp (Versilian Studios, VCSL, github.com/sgossner/VCSL, single notes dedicated CC0); `ominous` on pizzicato (Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition, github.com/sgossner/VSCO-2-CE, and VCSL, CC0); `heart_pop` and `soft_chimes` on earshot's modelled celesta. Each note is credited in earshot's `earshot/data/notes/CREDITS.md`.
+**Played on earshot's instrument notes:** the note in `msg_card` on marimba and `angelic` on harp (Versilian Studios, VCSL, github.com/sgossner/VCSL, single notes dedicated CC0); `ominous` on pizzicato (Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition, github.com/sgossner/VSCO-2-CE, and VCSL, CC0); `heart_pop` and `soft_chimes` on earshot's modelled celesta. Each note is credited in earshot's `earshot/data/notes/CREDITS.md`.
 
 ### Made for I Told One Person (reused here)
 

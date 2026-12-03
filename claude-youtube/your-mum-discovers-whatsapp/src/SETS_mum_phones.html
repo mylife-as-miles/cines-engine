@@ -6,7 +6,7 @@
    node tools/shoot.js 'src/SETS_mum_phones.html?set=N' frames/SET_mum_phones<N>.png 1920 1080 300
    set 1 thread: the rose (image), a forward (label, lemon, text), a 9:00 voice note at 0:40 · set 2 typing (timer pill), voiceNote (big player,
    2x), group (members row, names) · set 3 welcome (press), deleting (t 0.45), record (0:07) · set 4 the number she is not sure about, the
-   reused lock (notifications) and call ·  set 5 Q09: a heart on the rose (react), "Call me" and the nine-minute note starred (star), "Okay"
+   reused lock (notifications) and the warmed call, outgoing (dir 'out'); set 8: incoming, outgoing (t 0.9), answered ·  set 5 Q09: a heart on the rose (react), "Call me" and the nine-minute note starred (star), "Okay"
    set 6 image (full screen, liked), a thread scrolled back to the starred note (scroll 900, the thumb shows), voiceNote with the last minute
    ringed (mark [0.89, 1], markLabel 'bye × 5') · set 7 the same thread at scroll 0, 600 and 3000 (clamped at the oldest message)
    Query: ?o={...} merged into every phone · &t=seconds */
@@ -27,13 +27,14 @@ function draw(g, o, q) {
         Object.assign({ mode: 'record', secs: 7, messages: [{ from: 'them', kind: 'voice', dur: '9:00', progress: 0 }] }, MUM)],
     4: [{ mode: 'thread', name: '+1 555 0136', time: '6:00', status: '', messages: [{ from: 'them', kind: 'image', img: 'rose', top: 'Good Morning', aspect: 0.9 }] },
         { mode: 'lock', time: '6:00', date: 'Tuesday', notes: [{ icon: 'msg', title: 'Mum', body: 'Call me', time: 'now' }, { icon: 'msg', title: 'Family', body: 'Mum sent a photo', time: '6:00' }] },
-        { mode: 'call', contact: 'Mum', status: 'calling...' }],
+        { mode: 'call', contact: 'Mum', who: 'mum', dir: 'out' }],
     5: [Object.assign({ mode: 'thread', messages: [{ from: 'them', kind: 'image', img: 'rose', aspect: 0.86, react: 'heart' }] }, MUM),
         Object.assign({ mode: 'thread', messages: [{ from: 'them', text: 'Call me' }, { from: 'them', kind: 'voice', dur: '9:00', star: 1 }] }, MUM),
         Object.assign({ mode: 'thread', messages: [{ from: 'me', text: 'Mum? What happened?', read: true }, { from: 'them', text: 'Okay' }] }, MUM)],
     6: [Object.assign({ mode: 'image', img: 'rose', sub: 'today, 6:00', aspect: 1.1, react: 1 }, MUM),
         Object.assign({ mode: 'thread', messages: LONG, scroll: 900 }, MUM),
         Object.assign({ mode: 'voiceNote', dur: '9:00', progress: 0.96, mark: [0.89, 1], markLabel: 'bye \u00d7 5' }, MUM)],
+    8: [{ mode: 'call', contact: 'Mum', who: 'mum' }, { mode: 'call', contact: 'Mum', who: 'mum', dir: 'out', t: 0.9 }, { mode: 'call', contact: 'Mum', who: 'mum', answered: true, timer: '0:07' }],
     7: [0, 600, 3000].map(sc => Object.assign({ mode: 'thread', messages: LONG, scroll: sc }, MUM)),
   };
   (sets[set] || sets[1]).forEach((p, i) => SETS.phoneScreen(g, Object.assign({ x: X[i], y: 540, bg: i === 0 ? undefined : false, t }, p, o)));

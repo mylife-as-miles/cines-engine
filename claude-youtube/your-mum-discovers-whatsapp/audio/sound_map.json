@@ -1767,7 +1767,7 @@
   "boss_rumble": null,
   "boss_sting": null,
   "mic_bump": {
-   "rel_db": -10.5,
+   "rel_db": -12.5,
    "align": "start",
    "class": "story",
    "file": "mic_bump"

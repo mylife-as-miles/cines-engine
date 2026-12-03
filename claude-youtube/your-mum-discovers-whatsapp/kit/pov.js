@@ -132,6 +132,10 @@
      a smirk), concentrate (one brow up, eyes down, tongue at the corner, a hint of a smile), squint (reading something far away).
      Face key added: rosy (pink cheeks for anyone). Mouth kind added: 'tongue_side'.
    anchors added: phone (the held phone's centre, any phone holding), frameEdge (lean_in).
+   Review 1: POV.notif kinds 'call' and 'missed' are now a plain white handset in a round warm badge (C.callBadge), no speech-bubble outline,
+     never green (a green bg is ignored): the earlier rounded-bubble-with-a-handset was a real app's logo motif. holding phone_read (the phone up
+     in both hands at chest height, its back toward us (POV.phoneBack), head down, eyes on it; standing, walking, sit_sofa with or without lean).
+     expr amused, puzzled, touched. A pose or holding may set look (opts.look and lookAt win). lemon_water's sip is tied to the head.
    Props (world space; (g, x, y, scale, opts) or (g, x, y, {s, ...}) like POV.parcel; t is in seconds; deterministic):
      POV.rose(g, x, y, s, {t, glitter (true = 60 or a count), area {w, h}, stem, sparkle}): the sparkly pink morning rose; (x, y) = the bloom.
      POV.wavingCat(g, x, y, s, {t, wave, shadow}): the lucky waving cat, its paw cycling every 0.9 s; (x, y) = the ground under it.
@@ -998,9 +1002,15 @@
       if (kind === 'missed') { const ar = [[23, -21], [12, -10]], hd = [[12, -18], [12, -10], [20, -10]]; [ar, hd].forEach(q => { strokeP(g, P(q, false), 4 + 2 * lw, INK); }); [ar, hd].forEach(q => strokeP(g, P(q, false), 4, col)); }
     }
   }
-  PROPS.notif = function (g, x, y, o) {   // an app notification: coloured rounded square with a tail and a white icon, no words
+  function greenish(h) { if (typeof h !== 'string' || h[0] !== '#' || h.length < 7) return false; const [r, gg, b] = h2r(h), mx = Math.max(r, gg, b), mn = Math.min(r, gg, b); if (mx - mn < 30 || mx !== gg) return false; const hue = 60 * (2 + (b - r) / (mx - mn)); return hue > 75 && hue < 175; }
+  PROPS.notif = function (g, x, y, o) {   // an app notification: coloured rounded square with a tail and a white icon, no words (kind 'call'/'missed': a round warm badge)
     o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.8) / s, tail = o.tail == null ? -1 : o.tail;
     g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    if (o.kind === 'call' || o.kind === 'missed') {   // Your Mum Discovers WhatsApp: a plain handset in a round warm badge, no speech-bubble outline, never green
+      fs(g, circ(0, 0, 31), o.bg && !greenish(o.bg) ? o.bg : C.callBadge, lw); icon(g, o.kind, LW.detail * 0.8 / s);
+      if (o.badge) fs(g, circ(24, -24, 9), C.badgeRed, lw * 0.8);
+      g.restore(); return;
+    }
     const p = new Path2D(); p.roundRect(-32, -28, 64, 54, 10);
     const tp = P([[tail * 4, 22], [tail * 16, 22], [tail * 8, 40]]);
     g.lineWidth = lw * 2; g.strokeStyle = INK; g.stroke(p); g.stroke(tp); g.fillStyle = o.bg || C.bubRed; g.fill(p); g.fill(tp);
@@ -1305,7 +1315,7 @@
     const headCY = hr === 1 ? RIG.headDy : RIG.neckY - (8 + 100 * hr);
     const dip = opts.dip != null ? opts.dip : (opts.silhouette ? Math.max(0, opts.nod || 0) : 0);   // a nod as a head movement (it reads in a silhouette)
     g.translate(0, headCY - RIG.neckY + (hd.sink || 0) + 16 * dip); if (hr !== 1) g.scale(hr, hr);
-    let turn = opts.turn != null ? opts.turn : (hd.turn || 0), look = normLook(opts.look);
+    let turn = opts.turn != null ? opts.turn : (hd.turn || 0), look = normLook(opts.look != null ? opts.look : pose.look);
     if (opts.lookAt) {   // a point in the caller's space (same as x, y): turn the face and the eyes toward it
       const tp = normLook(opts.lookAt), hb = rot([headDX, headCY], lean), hx = (opts.x || 0) + facing * sc * kb * (pel[0] + hb[0]), hy = (opts.y || 0) + sc * kb * (pel[1] + hb[1]);
       const dxb = (tp[0] - hx) * facing, dy = tp[1] - hy, dd = Math.hypot(dxb, dy) || 1;
@@ -3094,7 +3104,7 @@
     rose: '#F27BAA', roseHi: '#F9AFCB', roseMid: '#F592BA', roseSh: '#D85A8E', roseDeep: '#B9437A', stem: '#5FA052', stemSh: '#4C8743',
     lemon: '#F8D748', lemonSh: '#E5BC2C', lemonHi: '#FFF3AE', lemonPith: '#FFF8D8', leafGreen2: '#6FAE4E', leafGreen2Sh: '#5A9440', halo: '#F6CF4E', haloHi: '#FFF2B0',
     tomato: '#E5533F', tomatoSh: '#C44231', tomatoHi: '#F69482', calyx: '#5E9E45', calyxSh: '#4C863A',
-    kettle: '#D9524A', kettleSh: '#B8433C', kettleHi: '#EF8178', kettleMetal: '#BFC5CB', kettleMetalSh: '#9DA4AB', kettleBlack: '#34363D',
+    callBadge: '#F08A3E', kettle: '#D9524A', kettleSh: '#B8433C', kettleHi: '#EF8178', kettleMetal: '#BFC5CB', kettleMetalSh: '#9DA4AB', kettleBlack: '#34363D',
     catWhite: '#FFFDF8', catSh: '#ECE4D6', catEar: '#F3A9B6', catCollar: '#D9473F', catBell: '#F2C04E', catSpot: '#F0A04B', catSpot2: '#4A4140', coin: '#F2C04E', coinSh: '#D6A136',
     notebook: '#E9766A', notebookSh: '#CF5F54', page: '#FFFDF4', pageLine: '#C5D7EA', handInk: '#3E5E9E', spiral: '#9AA0A6',
   });
@@ -3447,7 +3457,7 @@
     g.save(); g.clip(b); g.fillStyle = tc(o, C.water); g.fillRect(-30, -12, 60, 50); lemonWheel(g, 2, 10, 13, lw * 0.6, o, 5); g.fillStyle = tc(o, C.waterHi); g.fill(ell(0, -12, 22, 4));
     g.fillStyle = 'rgba(255,255,255,0.8)'; [[8, 18, 2], [-4, 24, 1.6], [12, 4, 1.4]].forEach(([bx, by, r]) => g.fill(circ(bx, by, r))); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fill(P([[-15, -30], [-9, -30], [-11, 26], [-15, 26]])); g.restore();
     strokeP(g, b, lw); strokeP(g, ell(0, -34, 23, 4.5), lw * 0.7);
-    g.save(); g.translate(18, -38); g.rotate(0.35); g.save(); g.beginPath(); g.rect(-30, -30, 60, 34); g.clip(); lemonWheel(g, 0, 0, 16, lw * 0.85, o); strokeP(g, circ(0, 0, 16), lw * 0.85); g.restore(); g.restore();
+    g.save(); g.translate(21, -34); g.rotate(0.5); g.save(); g.beginPath(); g.rect(-30, -30, 60, 30); g.clip(); lemonWheel(g, 0, 0, 13, lw * 0.85, o); strokeP(g, circ(0, 0, 13), lw * 0.85); g.restore(); g.restore();   // the slice on the far rim
     g.restore();
   };
   // a small spiral notebook held open: Mum's hand-written phone steps. x, y = its middle; o.steps: up to 6 short lines (else numbered scribbles);
@@ -3505,8 +3515,9 @@
     // a glass of water with a lemon slice, held at the chest by the near hand; o.sip 0..1 raises it to the lips
     lemon_water: (p, o) => { const k = clamp(o && o.sip != null ? (o.sip === true ? 1 : +o.sip || 0) : 0, 0, 1), e = k * k * (3 - 2 * k);
       const h = e < 0.001 ? { armR: { ik: [44, -138], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'lemonWater', hand: 'R', along: 30, off: [2, -16], s: 1.1 } }   // at the chest, as 'cup'
-        : { armR: { ik: lerp2([64, -226], [60, -292], e), bend: 1, ul: lerp(0.5, 0.2, e), hand: 'fist', flip: 1, hrot: 0.2, hs: 0.95 }, prop: { k: 'lemonWater', hand: 'R', along: 0, off: [-40, -16], a: 0.12 * e, s: 1.05, over: true } };   // raised to the lips, as 'sip'
-      if (e > 0) h.head = Object.assign({}, p.head, { tilt: -0.05 * e, nod: -0.1 * e });
+        : { armR: { hik: lerp2([86, 236], [64, 128], e), hface: true, bend: 1, ul: lerp(0.7, 0.3, e), fl: 0.95, hand: 'hold', flip: 1, hang: PI - 0.25, hs: 0.95 },   // raised to the lips, tied to the head
+          prop: { k: 'lemonWater', headAt: lerp2([54, 200], [26, 100], e), hface: true, a: -0.1 * e, s: 1.0 } };   // the rim at her lips, below the nose; nothing over her eyes
+      if (e > 0) h.head = Object.assign({}, p.head, { tilt: -0.08 * e, nod: -0.12 * e });   // the head tipped back a little
       return h; },
     // a small notebook of hand-written phone steps open in the far hand, a pen in the near hand (works seated); o.steps: the lines in it
     notebook: (p, o) => ({ head: Object.assign({}, p.head, { nod: 0.42 }),
@@ -3514,6 +3525,27 @@
       prop: { k: 'notebook', at: [-22, -150], a: 0.1, s: 0.95, under: 'L', steps: o && o.steps }, prop2: { k: 'pen', hand: 'R', along: 10, align: true, a: 0.3, s: 1 } }),
   };
   Object.assign(HOLD, HOLD4);
+  // reading the phone: held up in both hands at chest height, the screen toward the reader (we see its back and the screen's glow), the head
+  // tipped down, the eyes on it (pose.look; opts.look or lookAt still win). Standing, walking, sit_sofa (with or without opts.lean).
+  HOLD.phone_read = (p, o) => {
+    const side = p.stance === 'side', L = p.lean || 0, c = side ? [70, -178] : [6, -184], at = rot(c, L), hl = rot([c[0] - 30, c[1] + 14], L), hr = rot([c[0] + 30, c[1] + 10], L);
+    return { look: [0.1, 0.95], head: Object.assign({}, p.head, { nod: Math.max((p.head && p.head.nod) || 0, 0.5), tilt: ((p.head && p.head.tilt) || 0) + 0.04 }),
+      armL: Object.assign({ ik: hl, bend: 1, fl: 0.72, hand: 'hold', flip: -1, hrot: -0.7 }, side ? { z: 'back' } : {}), armR: { ik: hr, bend: -1, fl: 0.72, hand: 'hold', flip: 1, hrot: 0.7 },
+      prop: { k: 'phoneBack', at, a: L * 0.3 + (side ? 0.1 : 0), s: 1.1, under: side ? 'R' : 'LR' } };
+  };
+  PROPS.phoneBack = function (g, x, y, o) {   // a phone seen from behind, held up to read: its back, the camera, the screen's glow along the top; x, y = its centre
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    fs(g, rrect(-17, -44, 34, 6, 3), tc(o, C.phoneGlow), lw * 0.5);
+    fs(g, rrect(-20, -38, 40, 74, 8), tc(o, C.phone), lw);
+    fs(g, rrect(-14, -31, 13, 20, 5), tc(o, '#2A2B31'), lw * 0.5); [-24, -16].forEach(cy => { g.fillStyle = tc(o, '#5C6070'); g.fill(circ(-7.5, cy + 3, 3.2)); });
+    g.restore();
+  };
+  Object.assign(EXPR, {
+    amused: { brows: { lift: 0.07, tilt: 0, arch: 0.32 }, eyes: { lid: 0.2, lower: 0.18, pupil: 1 }, mouth: { k: 'smile', w: 0.24, c: 0.13 }, cheeks: 1 },   // a smile at what she sent
+    puzzled: { browL: { lift: -0.02, tilt: -0.03, arch: 0.12 }, browR: { lift: 0.14, tilt: 0.02, arch: 0.38 }, eyes: { r: 1.04, pupil: 1 }, mouth: { k: 'wavy', w: 0.12 } },   // one brow up, no frown
+    touched: { brows: { lift: 0.07, tilt: 0.16, arch: 0.2 }, eyes: { r: 1.02, pupil: 1.3, gloss: 1, pool: 1, lower: 0.12 }, mouth: { k: 'smile', w: 0.2, c: 0.1 }, rosy: 1 },   // moved, eyes wet, a small smile
+  });
   Object.assign(POSES, {
     one_finger_type: o => Object.assign({ stance: 'front', expr: 'concentrate' }, STAND_LEGS, HOLD4.one_finger_type({ head: {} }, o)),
     // leaning in round a door frame from behind it (Dad asking about rice): the torso tipped toward the facing side, the far hand gripping the

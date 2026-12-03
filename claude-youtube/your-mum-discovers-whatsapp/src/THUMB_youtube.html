@@ -1,0 +1,203 @@
+<!doctype html><meta charset="utf-8"><title>Your Mum Discovers WhatsApp thumbnails</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOUR MUM DISCOVERS WHATSAPP · YouTube thumbnails (Test & Compare), drawn as illustrated posters with the production's kits, in the idiom of
+   the series' earlier posters (i-told-one-person/src/THUMB_youtube.html). One idea each, 2 to 4 words in heavy outlined type at the top,
+   nothing important in the bottom-right corner (the timestamp). Drawn at 1920x1080, delivered 1280x720. Concepts: publish/titles.md.
+     ?v=a  GOOD MORNING!!!   (work in progress)
+   node tools/shoot.js "src/THUMB_youtube.html?v=a" thumbs/thumb_a.png 1280 720 1500, then JPG (quality 92) and delete the PNG.
+   ?guide=1 marks the timestamp corner; ?grid=1 draws a 100 px grid; ?full=1 renders at 1920x1080. */
+window.addEventListener('load', async () => {
+  const Q = new URLSearchParams(location.search);
+  const v = (Q.get('v') || 'a').toLowerCase();
+  if (SETS.ready) await SETS.ready();
+  const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+  const C = POV.C, INK = POV.C.ink, CHAT = SETS.CHAT;
+  const work = document.createElement('canvas'); work.width = W; work.height = H;
+  const g = work.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const dryC = document.createElement('canvas'); dryC.width = W; dryC.height = H; const dry = dryC.getContext('2d');
+  const FLW = 7.6;                                       // figure outline at 1920 (the posters' heavier line)
+  const P = k => Q.get(k) != null ? +Q.get(k) : null;
+  const D = (k, d) => { const x = P(k); return x == null ? d : x; };
+
+  // ------------------------------------------------------------------ helpers
+  const rr = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
+  const circ = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
+  const ellp = (x, y, rx, ry, a) => { const p = new Path2D(); p.ellipse(x, y, rx, ry, a || 0, 0, TAU); return p; };
+  const poly = (pts, close) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (close !== false) p.closePath(); return p; };
+  const fs = (p, fill, lw, ink) => { if (fill) { g.fillStyle = fill; g.fill(p); } if (lw) { g.lineWidth = lw; g.strokeStyle = ink || INK; g.stroke(p); } };
+  const line = (pts, lw, col) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); g.lineWidth = lw; g.strokeStyle = col || INK; g.stroke(p); };
+  const rgba = POV.rgba, lerp = POV.lerp, clamp = POV.clamp;
+  function shade(p, fill, sh, shP, lw) { fs(p, fill); if (sh) { g.save(); g.clip(p); fs(shP, sh); g.restore(); } if (lw) fs(p, null, lw); }
+  function txt(s, x, y, size, col, o) { o = o || {}; g.save(); g.font = SETS.font(o.weight || 1000, size); g.fillStyle = col; g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.translate(x, y); if (o.rot) g.rotate(o.rot); if ('letterSpacing' in g) g.letterSpacing = (o.sp || 0) + 'px'; g.fillText(s, 0, 0); g.restore(); }
+
+  function rays(cx, cy, col, n, rot) {
+    g.fillStyle = col; const R = 3200, st = TAU / n;
+    for (let i = 0; i < n; i++) { const a = (rot || 0) + i * st; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a + st / 2) * R, cy + Math.sin(a + st / 2) * R); g.closePath(); g.fill(); }
+  }
+  function burst(cx, cy, c1, c2, n, rot) { g.fillStyle = c1; g.fillRect(0, 0, W, H); rays(cx, cy, c2, n, rot); }
+  // a sunburst over a radial gradient (stops: [[t, colour], ...] out to radius r), its lighter rays in `ray`
+  function burstGrad(cx, cy, r, stops, n, rot, ray) {
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); stops.forEach(([t, c]) => gr.addColorStop(t, c)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    rays(cx, cy, ray, n, rot);
+  }
+  function glow(cx, cy, r, col, a) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  function vignette(col, a) { const gr = g.createRadialGradient(W / 2, H * 0.48, H * 0.42, W / 2, H * 0.5, H * 1.05); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(col, a)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+
+  // heavy hook type: the production's Nunito at its heaviest, a thick ink outline and a flat ink drop
+  function hookFont(size) { g.font = SETS.font(1000, size); if ('letterSpacing' in g) g.letterSpacing = Math.round(size * 0.015) + 'px'; }
+  function measure(str, size) { g.save(); hookFont(size); const w = g.measureText(str).width; g.restore(); return w; }
+  function hook(str, x, y, size, fill, o) {
+    o = o || {};
+    g.save(); g.translate(x, y); g.rotate(o.rot || 0); hookFont(size);
+    g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    const lw = size * (o.stroke || 0.21), d = size * 0.085;
+    g.lineWidth = lw; g.strokeStyle = g.fillStyle = o.drop || 'rgba(50,20,10,0.5)'; g.strokeText(str, d * 0.25, d); g.fillText(str, d * 0.25, d);
+    g.strokeStyle = INK; g.strokeText(str, 0, 0);
+    if (o.key) { g.lineWidth = size * o.key; g.strokeStyle = o.keyCol || '#FFFFFF'; g.strokeText(str, 0, 0); }   // a light keyline inside the ink, so a coloured fill keeps its edge
+    g.fillStyle = typeof fill === 'function' ? fill(g.measureText(str).width) : fill; g.fillText(str, 0, 0);
+    g.restore();
+  }
+  function hookLine(parts, cx, y, size, o) {
+    const ws = parts.map(p => measure(p[0], size)), tw = ws.reduce((a, b) => a + b, 0);
+    let x = cx - tw / 2; const spans = [];
+    parts.forEach((p, i) => { hook(p[0], x, y, size, p[1], o); spans.push([x, x + ws[i]]); x += ws[i]; });
+    return { x0: cx - tw / 2, x1: cx + tw / 2, spans };
+  }
+  function ticks(cx, cy, list, lw, col) { list.forEach(([a, r0, r1]) => line([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], lw, col)); }
+  function sparkle(x, y, r, col, lw) {
+    const p = new Path2D(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - PI / 2, q = i % 2 ? r * 0.32 : r; p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } p.closePath();
+    fs(p, col || '#FFFFFF', lw == null ? Math.max(3, r * 0.14) : lw);
+  }
+  // a figure placed by its head: the head's centre lands on (hx, hy) when it stands upright
+  const feetY = (who, hy, s) => hy + 700 * s * ((POV.CAST[who] && POV.CAST[who].h) || 1);
+  // a figure's IK target: world point -> body space (origin at the pelvis, 330 px * scale above the feet; mirrored when facing -1)
+  const ikW = (fx, fy, s, f, wx, wy) => [(wx - fx) * (f || 1) / s, (wy - (fy - 330 * s)) / s];
+
+  // ================================================================== A · GOOD MORNING!!!
+  const RAINBOW = ['#FF6F91', '#FFA63D', '#FFE14D', '#B4E64E', '#5FC3FF', '#B58CFF'];   // the rose's "font from 1998", kept light so it reads inside the ink
+  // the bed "you" peeks out of: seen from its foot, the film's bed (wood, the coral duvet with its dots, the turned-down sheet).
+  // (cx, cy) = the centre of his head, s = his scale
+  function bedYou(cx, cy, s) {
+    const B = { wood: '#9C6A48', woodSh: '#86593C', woodLt: '#B9824F', duvet: '#E37F78', duvetSh: '#C9655F', duvetHi: '#F2A49B', sheet: '#FFF8EE', sheetSh: '#EADFCF' };
+    const L = FLW * 0.9 / s, EDGE = D('ye', 34);
+    const yTop = x => { const a = Math.abs(x); return a <= 150 ? EDGE - 8 * (a / 150) * (a / 150) : EDGE - 8 + 96 * Math.pow((a - 150) / 160, 1.5); };   // the duvet's top edge: held up at the two fists, sagging a little between
+    g.save(); g.translate(cx, cy); g.scale(s, s);
+    fs(ellp(0, 372, 350, 24), 'rgba(120,30,70,0.2)');
+    [-268, 268].forEach(x => shade(rr(x - 22, 290, 44, 78, 8), B.wood, B.woodSh, rr(x + 2, 290, 22, 80, 0), L));
+    // the headboard: an arched panel, a lighter inset
+    const hb = new Path2D(); hb.moveTo(-310, 300); hb.lineTo(-310, -110); hb.bezierCurveTo(-310, -250, -150, -262, 0, -262); hb.bezierCurveTo(150, -262, 310, -250, 310, -110); hb.lineTo(310, 300); hb.closePath();
+    shade(hb, B.wood, B.woodSh, rr(210, -300, 120, 620, 0), L);
+    const hi = new Path2D(); hi.moveTo(-262, 300); hi.lineTo(-262, -104); hi.bezierCurveTo(-262, -206, -130, -216, 0, -216); hi.bezierCurveTo(130, -216, 262, -206, 262, -104); hi.lineTo(262, 300); hi.closePath();
+    fs(hi, B.woodLt, L * 0.6);
+    // the pillow
+    const pl = POV.spl([[-226, 150, 1], [-240, 40], [-214, -58], [-120, -84], [0, -90], [120, -84], [214, -58], [240, 40], [226, 150, 1]], true, 0.9);
+    shade(pl, B.sheet, B.sheetSh, ellp(60, 150, 260, 70), L);
+    // "you", as he is: one bleary eye open, the other still shut
+    g.save(); g.beginPath(); g.rect(-340, -400, 680, 690); g.clip();
+    const Y = POV.figure(g, 'hero', { x: 0, y: 700, scale: 1, lw: L, turn: D('yt', -0.16), look: [D('ylx', -0.8), D('yly', -0.1)],
+      expr: { brows: { lift: 0.05, tilt: 0.13, arch: 0.12 }, eyeR: { k: 'closed' }, eyes: { r: 1.08, lid: 0.44, lidTilt: 0.1, lower: 0.12, pupil: 1.05 }, circles: 1, mouth: { k: 'flat', w: 0.1 } },
+      override: { head: { tilt: D('yti', -0.07) } } });
+    g.restore();
+    // the duvet, pulled up to his nose
+    const top = []; for (let x = -310; x <= 310; x += 10) top.push([x, yTop(x)]);
+    const dv = poly([[-322, 300], [-316, 180]].concat(top, [[316, 180], [322, 300]]));
+    shade(dv, B.duvet, B.duvetSh, poly([[-330, 236], [330, 216], [330, 310], [-330, 310]]));
+    g.save(); g.clip(dv); g.fillStyle = B.duvetHi; for (let i = 0; i < 40; i++) { const x = -300 + (i * 97) % 600, y = 66 + (i * 53) % 230; g.fill(circ(x, y, 9)); } g.restore();
+    const band = poly(top.concat(top.slice().reverse().map(([x, y]) => [x, y + 40])));
+    g.save(); g.clip(dv); shade(band, B.sheet, B.sheetSh, poly(top.map(([x, y]) => [x, y + 28]).concat(top.slice().reverse().map(([x, y]) => [x, y + 44]))), L * 0.7); g.restore();
+    fs(dv, null, L);
+    [[-150, 40], [150, 40]].forEach(([x, y]) => { const sg = Math.sign(x), p = new Path2D(); p.moveTo(x + sg * 10, y + 44); p.quadraticCurveTo(x + sg * 40, y + 120, x + sg * 22, y + 210); g.lineWidth = L * 0.55; g.strokeStyle = rgba(INK, 0.5); g.stroke(p); });
+    // four fingers of each hand over its edge
+    [-1, 1].forEach(sd => { for (let k = 3; k >= 0; k--) { const x = sd * (104 + k * 23), y = yTop(x); fs(rr(x - 11.5, y - 15, 23, 40 - k * 2, 11.5), C.skin, L * 0.85); } });
+    // the bed's rail
+    shade(rr(-330, 286, 660, 48, 12), B.wood, B.woodSh, rr(-330, 312, 660, 30, 0), L);
+    g.restore();
+    return { head: [cx + Y.head[0] * s, cy + Y.head[1] * s] };
+  }
+  // a little bedside table and the alarm clock on it; (x, y) = the middle of the table top, s = scale
+  function bedside(x, y, s, floorY) {
+    const L = FLW * 0.85 / s;
+    g.save(); g.translate(x, y); g.scale(s, s);
+    const fy = (floorY - y) / s;
+    fs(ellp(0, fy + 6, 110, 16), 'rgba(120,30,70,0.2)');
+    shade(rr(-16, 10, 32, fy - 10, 6), '#9C6A48', '#86593C', rr(2, 10, 16, fy, 0), L);
+    shade(rr(-70, fy - 22, 140, 26, 12), '#9C6A48', '#86593C', rr(-70, fy - 8, 140, 14, 0), L);
+    shade(rr(-104, -12, 208, 30, 14), '#B9824F', '#9C6A48', rr(-104, 6, 208, 14, 0), L);
+    // the clock: a little digital alarm clock
+    [-56, 56].forEach(fx => fs(rr(fx - 13, -24, 26, 16, 6), '#2B6672', L * 0.8));
+    fs(rr(-44, -160, 88, 22, 10), '#F4BF54', L * 0.85);
+    shade(rr(-98, -146, 196, 126, 26), '#3A8594', '#2F7280', rr(-98, -46, 196, 30, 0), L);
+    fs(rr(-80, -128, 160, 84, 14), '#16202E', L * 0.7);
+    g.save(); g.font = SETS.font(1000, 70); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFE9A8'; g.fillText('6:00', 0, -83); g.restore();
+    g.restore();
+  }
+
+  // glitter in front of the picture, kept off the faces: holes = [[x, y, r], ...]
+  function glitterOver(holes, o) {
+    const p = new Path2D(); p.rect(0, 0, W, H); holes.forEach(([x, y, r]) => { p.moveTo(x + r, y); p.arc(x, y, r, 0, TAU); });
+    g.save(); g.clip(p, 'evenodd'); POV.glitter(g, W / 2, -60, Object.assign({ w: W + 80, h: H + 160 }, o)); g.restore();
+  }
+  function drawA() {
+    const BX = D('bx', 1010), BY = D('by', 540);
+    burstGrad(BX, BY, 1500, [[0, '#FFEDB0'], [0.14, '#FFD08A'], [0.4, '#FB9C80'], [0.72, '#F2729C'], [1, '#D9528F']], 28, 0.05, 'rgba(255,255,255,0.13)');
+    vignette('#7A1F5A', 0.26);
+    // glitter rains across the whole frame
+    POV.glitter(g, W / 2, -60, { w: W + 80, h: H + 160, t: D('gt', 0.7), n: D('gn', 64), seed: 'thumbA', size: D('gs', 3.6) });
+
+    // "you", small at right of centre: one bleary eye over the duvet, the clock beside him at 6:00
+    const YX = D('yx', 1596), YY = D('yy', 640), YS = D('ys', 0.9);
+    const Y = bedYou(YX, YY, YS);
+    bedside(YX - D('tdx', 418) * YS, YY + D('tdy', 150) * YS, YS, YY + 372 * YS);
+
+    // Mum, big at left of centre: beaming, eyes shut, her glasses down her nose, the new phone held out at arm's length
+    const MX = D('mx', 450), MHY = D('mhy', 560), MS = D('ms', 1.56), MY = feetY('mum', MHY, MS);
+    const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_far', prop: false, lw: FLW, glassesDown: D('gd', 1.5),
+      expr: { brows: { lift: 0.13, tilt: -0.02, arch: 0.4 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.33 }, rosy: 1, cheeks: 1 },
+      override: { head: { tilt: D('mti', -0.09), nod: D('mno', -0.08), turn: D('mtu', 0.22) },
+        armR: { ik: [D('ax', 300), D('ay', -226)], bend: 1, ul: 1.06, fl: 1.06, hand: 'hold', flip: 1, hrot: D('ahr', -0.5) } } };
+    const M = POV.figure(g, 'mum', mo);
+
+    // the phone, screen toward us: the picture she has just sent, the SEND button under her thumb
+    const PS = D('ps', 4.7), PA = D('pa', 0.13), PX = M.handR[0] + D('pdx', 46), PY = M.handR[1] + D('pdy', -150);
+    const ph = (u, w2) => { const c = Math.cos(PA), s = Math.sin(PA); return [PX + (u * c - w2 * s) * PS, PY + (u * s + w2 * c) * PS]; };
+    const FU = D('fu', 0), FV = D('fv', -3);                                  // where the rose comes out of the picture (phone space)
+    POV.phone(g, PX, PY, { s: PS, a: PA, lw: FLW, screenDraw: (sg, w, h) => {
+      const gr = sg.createRadialGradient(FU, FV, 1, FU, FV, 42); gr.addColorStop(0, '#FFF6CF'); gr.addColorStop(0.2, '#FFC1DA'); gr.addColorStop(0.6, '#E35A9A'); gr.addColorStop(1, '#8E2A72');
+      sg.fillStyle = gr; sg.fillRect(-w / 2, -h / 2, w, h);
+      sg.fillStyle = 'rgba(255,255,255,0.22)'; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + 0.2; sg.beginPath(); sg.moveTo(FU, FV); sg.lineTo(FU + Math.cos(a) * 70, FV + Math.sin(a) * 70); sg.lineTo(FU + Math.cos(a + 0.2) * 70, FV + Math.sin(a + 0.2) * 70); sg.closePath(); sg.fill(); }
+      const b = new Path2D(); b.roundRect(-9.5, 17, 22.5, 9.6, 4.8); sg.fillStyle = '#FFFFFF'; sg.fill(b); sg.lineWidth = 0.9; sg.strokeStyle = INK; sg.stroke(b);
+      sg.fillStyle = CHAT.accentSh; sg.font = SETS.font(1000, 6); sg.textAlign = 'center'; sg.textBaseline = 'middle'; if ('letterSpacing' in sg) sg.letterSpacing = '0.3px'; sg.fillText('SEND', 2.2, 22.2);
+    } });
+    // the rose bursts out of the screen
+    const RXc = D('rx', 1046), RYc = D('ry', 404), RS = D('rs', 1.62), tgt = ph(FU, FV), RA = Math.atan2(-(tgt[0] - RXc), tgt[1] - RYc);
+    g.save();
+    g.beginPath(); [ph(-300, FV + 2), ph(300, FV + 2), ph(300, -500), ph(-300, -500)].forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.clip();
+    g.translate(RXc, RYc); g.rotate(RA);
+    POV.rose(g, 0, 0, RS, { t: D('rt', 0.5), lw: FLW * 0.95 });
+    g.restore();
+    { const f = ph(FU, FV); g.save(); g.translate(f[0], f[1]); g.rotate(PA + 0.2); sparkle(0, 0, D('fr', 62), '#FFFFFF', 0); g.rotate(PI / 8); sparkle(0, 0, D('fr', 62) * 0.62, '#FFF6CF', 0); g.restore(); }
+    // her thumb, just off SEND, and her fingertips round the phone's far edge
+    for (let k = 0; k < 4; k++) { const q = ph(20.6, -4 + k * 9.2); g.save(); g.translate(q[0], q[1]); g.rotate(PA); fs(rr(-17, -19, 40, 38, 19), C.skin, FLW * 0.85); g.restore(); }
+    { const a = ph(D('tbx', -22), D('tby', 30)), b = ph(D('ttx', -12.5), D('tty', 19)), tw = D('tw', 40);
+      g.lineCap = 'round'; line([a, b], tw + 2 * FLW * 0.9, INK); line([a, b], tw, C.skin);
+      const n = ph(D('ttx', -12.5) + 1.6, D('tty', 19) - 1.8); g.save(); g.translate(n[0], n[1]); g.rotate(PA - 0.75); const nl = new Path2D(); nl.arc(0, 0, 12, PI * 1.1, PI * 1.9); g.lineWidth = 3.4; g.strokeStyle = rgba(INK, 0.5); g.stroke(nl); g.restore(); }
+    // sparkles round the rose
+    [[-196, -70, 30], [176, -150, 24], [214, 30, 20], [-150, 96, 18], [150, 150, 16]].forEach(([dx, dy, r], i) => sparkle(RXc + dx, RYc + dy, r, i % 2 ? '#FFF3B0' : '#FFFFFF'));
+    glitterOver([[M.head[0], M.head[1], M.headR * 1.3], [Y.head[0], Y.head[1], 130 * YS], [PX, PY, 190]], { t: D('gt2', 2.1), n: D('gn2', 18), seed: 'thumbA2', size: D('gs', 3.6) * 1.15 });
+
+    // the title: the greeting itself, in the rose's rainbow
+    hookLine([['GOOD MORNING!!!', w => { const gr = g.createLinearGradient(0, 0, w, 0); RAINBOW.forEach((c, i) => gr.addColorStop(i / (RAINBOW.length - 1), c)); return gr; }]], D('tx', 960), D('ty', 190), D('ts', 166), { key: 0.055, drop: 'rgba(90,20,60,0.5)' });
+  }
+
+  ({ a: drawA }[v] || drawA)();
+
+  if (Q.get('grid')) { g.save(); g.lineWidth = 1; g.font = '18px sans-serif'; g.textBaseline = 'top'; for (let x = 0; x <= W; x += 100) { g.strokeStyle = x % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.fillStyle = '#000'; g.fillText(x, x + 3, 3); } for (let y = 0; y <= H; y += 100) { g.strokeStyle = y % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = '#000'; g.fillText(y, 3, y + 3); } g.restore(); }
+  if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }
+  const full = Q.get('full');
+  const out = document.createElement('canvas'); out.width = full ? W : 1280; out.height = full ? H : 720; document.body.appendChild(out);
+  const o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high'; o.drawImage(work, 0, 0, out.width, out.height);
+  window.FRAME_READY = true;
+});
+</script>

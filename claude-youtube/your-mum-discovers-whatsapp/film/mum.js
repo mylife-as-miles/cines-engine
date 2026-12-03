@@ -101,6 +101,14 @@
     return c.fig(who, o);
   };
   MUM.you = (c, o) => MUM.fig(c, 'you', o);
+  // reading the phone: o.mood 'amused' | 'puzzled' | 'touched' (the kit's phone_read when it has it, else phone_front, eyes on it)
+  MUM.read = function (mood, extra) {
+    const o = Object.assign({}, extra || {});
+    if (MUM.povHas('holding', 'phone_read')) return Object.assign({ hold: 'phone_read', readMood: mood || null, mood: mood || null }, o);
+    stood('holding phone_read (stand-in)');
+    const EX = { amused: 'happy', puzzled: 'confused', touched: 'sweet' };
+    return Object.assign({ hold: 'phone_front', expr: EX[mood] || 'neutral', look: [0.15, 0.9], nod: 0.25, phoneGlow: 1 }, o);
+  };
   // you on the living-room sofa: the set, you on the right seat (seatAt), then the coffee table in front
   MUM.sofa = function (c, so, fo) {
     so = Object.assign({ tod: 'evening' }, so || {}); c.set('living', so);
