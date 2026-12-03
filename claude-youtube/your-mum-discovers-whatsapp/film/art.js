@@ -154,7 +154,7 @@
 
   // ---------------------------------------------------------------- characters
   // blink seeds per character (a role and the kit id it resolves to share one, so a cut between them never re-times the blinks)
-  const SEED = { hero: 1, boss: 2, friend: 3, mum: 4, coworker: 5, stranger: 6, dad: 7, sister: 8, brother: 10, auntie: 11, auntie2: 12, auntie3: 13, uncle: 14, uncle2: 15, cousin: 16, cousin2: 17, neighbour: 18,
+  const SEED = { sis: 8, aunt: 11, hero: 1, boss: 2, friend: 3, mum: 4, coworker: 5, stranger: 6, dad: 7, sister: 8, brother: 10, auntie: 11, auntie2: 12, auntie3: 13, uncle: 14, uncle2: 15, cousin: 16, cousin2: 17, neighbour: 18,
     fb_mum: 4, fb_dad: 7, fb_sister: 8, fb_brother: 10, fb_auntie: 11, fb_auntie2: 12, fb_auntie3: 13, fb_uncle1: 14, fb_uncle2: 15, fb_cousin1: 16, fb_cousin2: 17, fb_okafor_son: 18,
     // You've Changed's roles
     asker: 3, guilt: 13, adjuster: 5, adjuster2: 17, sulker: 15, disappearer: 16, secret: 6,
@@ -167,15 +167,18 @@
   // POV.CAST has. 'mum' never resolves to POV.CAST.mum (that is Seven Days' mum, not this family's).
   // ---- I TOLD ONE PERSON: "you" is a role. The author is choosing between the series hero and a woman counterpart (the kit's
   // 'heroine', with hair variants as dot tokens, e.g. 'heroine.braids'). Swap this one line; every shot draws "you" through it.
-  ART.YOU = 'heroine';   // the author's choice (2026-11-30): the woman "you", hair 'puffs' (her default)
+  // YOUR MUM DISCOVERS WHATSAPP: "you" is the series hero, unchanged (the author: "we use our main hero here again")
+  ART.YOU = 'hero';
   ART.ROLES = {
     you: null,   // resolved from ART.YOU in ART.resolve (the hero stands in while the kit lacks the chosen id)
     hero: ['hero'],
-    mum: ['fb_mum', 'mama', 'mother'], dad: ['fb_dad', 'dad', 'papa'],
+    // Your Mum Discovers WhatsApp: Mum is the Seven Days mum; Dad, Sis, Aunt and Cousin are the new international family
+    // (kit ids dad, sis, aunt, cousin); until the kit draws them they are recoloured variants of the Seven Days faces (ART.VARIANTS)
+    mum: ['mum'], dad: ['dad'], sis: ['sis'], aunt: ['aunt'], stranger: ['stranger'],
     sister: ['fb_sister', 'sister'], brother: ['fb_brother', 'brother'],
     auntie: ['fb_auntie', 'auntie'], auntie2: ['fb_auntie2', 'auntie2'], auntie3: ['fb_auntie3', 'auntie3'],
     uncle: ['fb_uncle1', 'uncle'], uncle2: ['fb_uncle2', 'uncle2'],
-    cousin: ['fb_cousin1', 'cousin'], cousin2: ['fb_cousin2', 'cousin2'],
+    cousin: ['cousin'], cousin2: ['fb_cousin2', 'cousin2'],
     neighbour: ['fb_okafor_son', 'okafor_son', 'neighbour'],
     // You've Changed (design/DECISIONS.md): the asker, the guilt relative, the committee (mum, uncle, auntie), the quick adjusters,
     // the sulker, the disappearer, the doorway silhouette (the secret fourth group)
@@ -183,7 +186,14 @@
     sulker: ['fb_uncle2', 'uncle2'], disappearer: ['fb_cousin1', 'cousin'], secret: ['fb_sister.grown'],   // the secret group: a cameo who does not come back (not the free-sample stranger)
   };
   // roles the kit has no figure for yet, drawn as a recoloured variant of one it has (a second and third auntie for the wedding)
-  ART.VARIANTS = {};   // e.g. { auntie2: { base: 'fb_auntie', top: [c, sh], bottom: [c, sh], hair: [c, sh, hi], skin: 'fbSkinMum' } }
+  // e.g. { auntie2: { base: 'fb_auntie', top: [c, sh], bottom: [c, sh], hair: [c, sh, hi], skin: 'fbSkinMum' } }
+  // Your Mum Discovers WhatsApp: the new family's stand-ins until kit/pov.js has dad, sis, aunt, cousin (each steps aside then)
+  ART.VARIANTS = {
+    dad: { base: 'boss', top: ['#6F9CC0', '#5B87AA'], bottom: ['#5A5550', '#48443F'] },
+    sis: { base: 'heroine', top: ['#E37F78', '#C9675F'], skin: 'skin' },
+    aunt: { base: 'mum', top: ['#8E5BA8', '#764A8E'], bottom: ['#3F5E7A', '#334D65'], hair: ['#3A2A22', '#2A1E18', '#4A372C'] },
+    cousin: { base: 'friend', top: ['#5FAF6E', '#4C955A'], bottom: ['#4E6F99', '#405D82'] },
+  };
 
   const castHas = id => { const P = pov(); return !!(P && P.CAST && P.CAST[String(id).split('.')[0]]); };
   ART.resolve = function (role) {
@@ -195,7 +205,7 @@
     }
     if (String(role).includes('.')) { const [b, ...rest] = String(role).split('.'); const id = ART.resolve(b); return id ? [id].concat(rest).join('.') : null; }
     const R = P.ROLES || P.FAMILY; if (R && R[role] && castHas(R[role])) return R[role];
-    const list = ART.ROLES[role]; if (!list) return castHas(role) && role !== 'mum' ? role : null;
+    const list = ART.ROLES[role]; if (!list) return castHas(role) ? role : null;
     for (const id of list) if (castHas(id)) return id;
     return null;
   };

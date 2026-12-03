@@ -1,6 +1,6 @@
 """Build the captions and the chapter list from the narration's word times.
 
-  python3 tools/make_captions.py           -> publish/i_told_one_person.en.srt, publish/i_told_one_person.en.vtt,
+  python3 tools/make_captions.py           -> publish/your_mum_discovers_whatsapp.en.srt and .vtt,
                                               publish/chapters.txt (and the chapter lines in publish/description.md)
   python3 tools/make_captions.py --check   -> the same checks, nothing written
 
@@ -9,11 +9,12 @@ audio/vo/words.json (the narration's clock, written by tools/vo_edit.py), so aft
 then this.
 
 Whisper's artefacts are cleaned before matching: a word repeated where its windows overlapped (same word,
-starting before the previous one ends) is dropped, a split hyphenated word is joined, FIXES rewrites single
-words to the captions' spelling, and SPOKEN corrects what it misheard or wrote as figures (each checked on the
-spot: Whisper medium.en and large-v3-turbo on clips, and a phoneme recogniser; see SPOKEN). A SPOKEN entry whose heard words
-are no longer in words.json (because vo_edit.py was fixed) is skipped with a note; one found more than once
-stops the tool.
+starting before the previous one ends) is dropped, the second half of a split hyphenated word ("9 -minute")
+becomes a word of its own (captions are matched with hyphens read as spaces, so "nine-minute" is two words),
+FIXES rewrites single words to the captions' spelling and numbers, and SPOKEN corrects what it misheard (each
+checked by ear with Whisper medium.en on the whole take and on clips; see SPOKEN). A SPOKEN entry whose heard
+words are no longer in words.json (because vo_edit.py was fixed) is skipped with a note; one found more than
+once stops the tool.
 
 Timing: a caption starts on its first word and ends on its last word's end (held END_HOLD longer where there
 is room), clipped to the next caption's start. Whisper's word starts drift by up to 0.3 s around pauses, so
@@ -33,7 +34,7 @@ WORDS = os.path.join(ROOT, 'audio', 'vo', 'words.json')
 NARRATION = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
 PUB = os.path.join(ROOT, 'publish')
 TEXT = os.path.join(PUB, 'captions.txt')
-BASE = os.path.join(PUB, 'i_told_one_person.en')
+BASE = os.path.join(PUB, 'your_mum_discovers_whatsapp.en')
 
 MIN_DUR = 1.2          # s, shortest caption
 MAX_LINE = 42          # characters per line
@@ -47,51 +48,40 @@ SNAP_LATER = 0.6       # s, the most it moves later (Whisper's starts run up to 
 END_HOLD = 0.4         # s, a caption stays this long after its last word when the next one is not due
 SILENT_DB, VOICE_DB = -50.0, -45.0   # dBFS per 10 ms; the take's floor is about -62, speech -10 to -30
 
-FIXES = [(r'^traveled', 'travelled')]   # single words: British (Nigerian) spelling, as the series' captions
+# Single words, on the whole token: British spelling, as the title "Your Mum" (vo_edit.py already writes "mum"
+# for Whisper's "mom"), and numbers one to ten in words ("Message three", the step "Three.", "ten people",
+# "nine minutes", "nine-minute"). "40 seconds" and "1998" stay figures.
+FIXES = [(r'^neighbor', 'neighbour'),
+         (r'^3(?=\W*$)', 'three'),
+         (r'^9(?=\W*$)', 'nine'),
+         (r'^10(?=\W*$)', 'ten')]
 
 # (what words.json has, what is said, times for the said words or None, how we know). With None, the times
 # carry over word for word when the counts match, else the heard span is shared out by length. The heard
-# words must occur exactly once. Checked on clips with Whisper medium.en and large-v3-turbo, scored against
-# candidate wordings (each model's log-probability of the text given the clip), and with a phoneme recogniser
-# (wav2vec2-lv-60-espeak-cv-ft): frame posteriors, and CTC scores of candidate phoneme strings.
+# words must occur exactly once. Checked by ear with Whisper medium.en: on the whole take (28 s windows, as
+# small.en was run) and on a clip around each doubtful word, and scored against candidate wordings (the
+# model's log-probability of each text given the clip).
 SPOKEN = [
-    ('says, are you even', 'says, Ugh, are you even', [(29.84, 30.26), (30.26, 30.62), (30.62, 30.76), (30.76, 30.92), (30.92, 31.14)],
-     'large-v3-turbo on the whole take writes "says, ugh, are you even asking"; small.en drops it. The phonemes have '
-     '"ʌ x" at 30.28-30.40 before the "ɑːɹ" of "are" at 30.68: the friend\'s mock-offended "Ugh"'),
-    ("you're marrying", 'you are marrying', None,
-     'large-v3-turbo writes "you are marrying"; the phonemes are "j uː ɑːɹ m æ ɹ i ɪ ŋ", two vowels, where his '
-     '"your" is one ("j ɔːɹ")'),
-    ('I wanna tell', 'I want to tell', None,
-     'large-v3-turbo writes "I want to"; the phonemes are "aɪ w ʌ n t ə": the t is spoken'),
-    ('so it is knockout.', 'so it does not go out.', None,
-     'small.en and medium.en write "so it is knockout" on the take, and both medium.en and large-v3-turbo write '
-     '"so it does knock out" on the clip 58.3-63.1. The phonemes are "s oʊ ɪ ɾ ɪ z n ɑː k aʊ t": a short "not" vowel, '
-     'a closure, then a k release (0.97) straight into "out". The narrator says "not" before a vowel six other times '
-     '("not even" x3, "not escape", "not leak") and always releases a t or a flap; the k here is the t of "not" '
-     'swallowed into the g of a clipped "go", and the flap after "it" carries the d of "does". "does not go out" also '
-     'outscores "doesn\'t go out" and "not out" with both Whisper models. The line is the spouse asking her sister to '
-     'keep it, as the friend asked: TO CONFIRM by ear with the author'),
-    ('1040 p .m.', '10:40 p.m.', None, 'figures: the time on the tracking card, as DECISIONS notes'),
-    ('Mom, who told you?', 'Mum, who told you?', None,
-     'Whisper spells it "Mom" (its prior: "Mom" outscores "Mum" in both models), but the vowel is the narrator\'s '
-     '"mother" vowel (ʌ 0.46, a 0.29, ɑː 0.07), not the ɑː of his "not" (0.64): he says "Mum"'),
-    ('steps. 1. Tell', 'steps. One. Tell', None, 'style: the steps in words, "One. Two. Three." (100% stays)'),
-    ('2. Before', 'Two. Before', None, 'style: as "One."'),
-    ('it. 3. If', 'it. Three. If', None, 'style: as "One."'),
+    ('no high, just', 'no hi, just', None,
+     'small.en hears the greeting as "high"; it is the third thing the message lacks ("no question mark, no '
+     'reason, no hi"). Same sound, so the times carry over'),
 ]
 
 # (title, words the chapter starts on; searched after the previous chapter's start). First is always 0:00.
-# Titles from design/SEQUENCES.md; each starts on the floor of the second its first word's voice begins, so no
-# word is missed. "The secret changes" starts on "Now here is the part" (81.5 s): "Destination everywhere"
-# (79.5 s) closes the church's tracking update, so it stays in the chapter before.
-CHAPTERS = [('Just one person', None),
-            ('How a secret travels', 'Let me show you how a secret travels'),
-            ('The bedroom', 'That night your friend is in the bedroom'),
-            ('The sister and the church', 'The spouse calls her sister'),
-            ('The secret changes', 'Now here is the part nobody warns you about'),
-            ('Who is the villain?', 'So who is the villain here'),
-            ('Three steps', 'So here is how to stop it'),
-            ('Six months later', 'Six months later')]
+# Titles from the end of design/SEQUENCES.md; each starts on the floor of the second its first word's voice
+# begins, so no word is missed. "Message five: typing" starts on "Message five" (152.3 s), not at 2:30 as
+# SEQUENCES lists: the words at 2:30, "Anyway, call me", are the voice note's last line, in the chapter
+# before. "Keep one" starts on its own words (227.7 s), as SEQUENCES lists.
+CHAPTERS = [('Mum discovers the app', None),
+            ('Message one: the rose', 'Message one six in the morning'),
+            ('Message two: the forward', 'Message two a forwarded health tip'),
+            ('Message three: call me', 'Message three This is the dangerous one'),
+            ('A quick pause', 'Quick pause'),
+            ('Message four: the voice note', 'Okay back to it because the final boss'),
+            ('Message five: typing', 'Message five Mum is typing'),
+            ('Let me translate', 'But now let me translate'),
+            ('Three small things', 'So here is what to do'),
+            ('Keep one', 'Keep one So your mum discovered')]
 
 
 def norm(s):
@@ -103,10 +93,9 @@ def clean_words(words):
     out, notes = [], []
     for w in words:
         w = dict(w)
-        if w['w'].startswith('-') and out:                      # a hyphenated word split in two
-            out[-1]['w'] += w['w']; out[-1]['t1'] = max(out[-1]['t1'], w['t1'])
-            notes.append(f"joined {out[-1]['w']!r} at {out[-1]['t0']:.2f}")
-            continue
+        if w['w'].startswith('-') and out:                      # a hyphenated word split in two: its own word
+            notes.append(f"split {out[-1]['w'] + w['w']!r} at {out[-1]['t0']:.2f} (hyphens read as spaces)")
+            w['w'] = w['w'].lstrip('-')
         if out and norm(w['w']) == norm(out[-1]['w']) and w['t0'] < out[-1]['t1'] - 0.02:
             notes.append(f"dropped duplicate {w['w']!r} at {w['t0']:.2f} (overlaps {out[-1]['w']!r} "
                          f"{out[-1]['t0']:.2f}-{out[-1]['t1']:.2f})")
@@ -160,7 +149,7 @@ def read_captions():
         line = line.strip()
         if not line or line.startswith('#'):
             continue
-        caps.append({'text': line, 'toks': [norm(t) for t in line.replace(' / ', ' ').split() if norm(t)]})
+        caps.append({'text': line, 'toks': [norm(t) for t in re.split(r'[\s\-]+', line.replace(' / ', ' ')) if norm(t)]})
     return caps
 
 

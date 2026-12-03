@@ -1,0 +1,43 @@
+{
+ "note": "Your Mum Discovers WhatsApp: draft plan (takes only; the beds are written after listening).",
+ "budget_requests": 8,
+ "key_centre": "E-flat major (C minor) at A = 440",
+ "takes": [
+  {
+   "id": "T1",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a warm, funny narrated video about a mum who has just discovered the messaging app on her new phone, about 90 seconds. Light, playful and universal, with no regional flavour: a ukulele strumming a gentle, bouncy pattern, pizzicato strings plucking a cheeky little figure, a soft fingerpicked acoustic guitar, a round upright bass, light brushed percussion with a soft shaker and a woodblock, and a cheeky clarinet adding small playful phrases now and then. Around 104 BPM, bright, warm, affectionate and gently comic, like a sunny morning in a family kitchen. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the hook and message one (Q01-Q02), back for the quick pause (Q05)"
+  },
+  {
+   "id": "T2",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a cheeky, comic narrated video about the funny messages mums send on their phones, about 90 seconds. The same light, universal palette: pizzicato strings bouncing in a playful staccato pattern, a light strummed acoustic guitar, a ukulele, a round upright bass, soft brushed percussion and a shaker, a clarinet and a bassoon trading short cheeky comic phrases, and a few glockenspiel sparkles. Around 108 BPM, playful, knowing and warm, a little mischievous, like a gentle comedy about family life. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "a second playful bed in the same palette, so the five messages do not loop one take: the forward, call me, the voice note (Q03-Q04, Q06)"
+  },
+  {
+   "id": "T3",
+   "role": "suspense",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental comic suspense cue for a narrated video, about 60 seconds: waiting for a very important text message to arrive. One single long held note, E-flat, played by soft tremolo strings, starting very quietly and slowly swelling, with a quiet clock-like pizzicato tick on every beat underneath and a soft low timpani roll creeping in. No melody and no chord changes: one sustained, growing, held note of anticipation, playful rather than scary. Around 90 BPM. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat, in tune at A = 440.",
+   "why": "message five: Mum is typing for four minutes, a held suspenseful note that drops out on \"Okay.\""
+  },
+  {
+   "id": "T4",
+   "role": "tender",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for the tender, heartfelt part of a warm narrated video about a mother learning to use her phone just to reach her grown-up child, about 90 seconds. Gentle and intimate: a soft fingerpicked nylon-string guitar, a warm felt piano playing simple sparse notes, soft sustained strings underneath, a light celesta touch now and then and a very soft pizzicato pulse. Around 76 BPM. Tender, warm, grateful and quietly hopeful, a little nostalgic but not sad and not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop, no drums. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the translation and the three small things (Q08-Q09, 170.8-229 s): tender and gentle, \"Keep one\""
+  },
+  {
+   "id": "T5",
+   "role": "end",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental closing music for the end of a warm, funny and tender narrated video about mums and their phones, about 60 seconds. The same gentle palette brightening into a smile: a fingerpicked nylon-string guitar and a ukulele, pizzicato strings, a warm felt piano, soft strings, a light glockenspiel and a soft shaker. Around 92 BPM, warm, grateful and content, like hanging up after a lovely phone call with your mum. It flows gently, then winds down and ends cleanly on a final held major chord that rings out and stops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "keep one (Q10) into the 8 s end screen: ends on its own final chord by 251.6 s"
+  }
+ ],
+ "beds": {}
+}

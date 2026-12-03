@@ -1,0 +1,115 @@
+# Caption text for your_mum_discovers_whatsapp.en.srt and .vtt. Rebuild with: python3 tools/make_captions.py
+#
+# One caption per line, in spoken order; " / " forces the line break (otherwise lines over 42 characters
+# are broken automatically). The words must match the narration's words (audio/vo/words.json, after the
+# tool applies FIXES and SPOKEN, its list of corrections), ignoring case, punctuation and hyphens: the tool
+# takes each caption's times from its words, so a re-timed narration re-times them. Changed words stop the
+# tool with the place to fix here.
+#
+# Style: one voice speaks everything, so there are no speaker names. The lines the narrator voices for a
+# character are in quotation marks: Mum's messages and words (the rose's greeting, the forwards, "Call me",
+# "Have you eaten?", the voice note, "Okay", and what each message means in her own words), and "your" lines
+# and thoughts ("Everything?", "Mum, I am not scared of bad luck", the four panicked questions). Typographic
+# quotes and apostrophes are applied on output. British spelling, as the title "Your Mum": Mum, neighbour,
+# maths. Numbers one to ten in words ("Message three", "ten people", "nine-minute"); "40 seconds" and "1998"
+# stay figures. The app's name is captioned where it is spoken (the narration may say it; the picture never
+# shows it).
+#
+# Corrected (see SPOKEN and FIXES in the tool): "no hi" (small.en writes "no high"); "Message three" and the
+# step "Three." (written "3."); "nine-minute" (written "9 -minute" and "9 minute"); "ten people" (written "10"
+# twice and "ten" once); "neighbour's". The "Okay, bye, bye, bye, bye, bye" run is five byes, as spoken.
+
+Your mum has just discovered WhatsApp.
+Your phone will never be the same again.
+Stay with me for four minutes.
+You will see the five messages / every mum sends,
+the one that stops your heart,
+and the one at the end that gets you.
+Message one, six in the morning.
+Your phone buzzes.
+It is a picture, / a sparkling pink rose,
+glitter falling from the sky,
+and across the middle, / in a font from 1998,
+"Good morning, have a blessed day."
+She sent it to you,
+she sent it to the family group,
+and she sent it to a number / she is not sure about.
+That man is now very blessed.
+And tomorrow it comes again, / with a waving cat.
+Message two, a forwarded health tip.
+"Drinking warm lemon water cures everything.
+Share with everyone you love."
+"Everything?"
+"Everything."
+Last week, the tip said lemon water / destroys your stomach.
+This week, it cures it.
+Same mum, same phone, different forward.
+And at the bottom,
+"Send this to ten people / or you will have bad luck."
+"Mum, I am not scared of bad luck. / I am scared of ten people."
+Message three. / This is the dangerous one.
+Two words, "Call me."
+No question mark, no reason, no hi, / just "Call me."
+And now your brain does the maths.
+"Is someone sick? / Is the house on fire?
+Did I forget something? / Did someone tell her something?"
+Your heart rate is now a sport.
+You call, she picks up, / and she says, "Have you eaten?"
+That was it. / That was the emergency.
+Quick pause.
+If your mum has ever sent you / a glitter rose at six in the morning,
+subscribe.
+Then forward this video to her.
+Do not send it to ten people / or you will have bad luck.
+Okay, back to it, / because the final boss is coming.
+Message four, the voice note.
+It is nine minutes long.
+It starts with, / "Hello? Can you hear me? Hello?"
+That is the first 40 seconds.
+Then there are sounds.
+A kettle, a door,
+someone in the background / asking about rice.
+Then she talks.
+Your cousin's wedding, / the neighbour's new car,
+why you should wear a jacket,
+a tomato she saw today / that she is still thinking about,
+six topics, no breaks, one breath.
+Then the ending.
+"Okay, bye, bye, bye, bye, bye."
+That alone is a minute.
+And the last line?
+"Anyway, call me."
+Message five. / Mum is typing…
+It says typing for four minutes.
+You wait. You sit up.
+Whatever it is, / it is going to be big.
+And finally, it arrives.
+One word. "Okay."
+Four minutes. / For two letters.
+"Mum, what did you type and delete?"
+But now, let me translate.
+Because there is a second language / hiding in all of this.
+The glitter rose means, / "I thought of you this morning."
+The lemon water tip means, / "Please stay alive."
+"Call me" with no reason means,
+"I miss you / and I do not know how to say it."
+And the nine-minute voice note means,
+"I wanted you to hear my voice / and I could not wait for the weekend."
+She is learning a whole new world, / at her age, just to reach you.
+Every glittery, confusing, / delightful message says the same thing.
+"I am thinking about you."
+So, here is what to do. / Three small things.
+One, reply to the rose. / Just a heart.
+It takes one second / and she will tell the whole family.
+Two, when she says, "Call me," / call her first, and ask what she needs.
+You might be surprised.
+Three. Send her one voice note back.
+It does not have to be nine minutes. / It just has to be you.
+Because one day, you might go looking / for that nine-minute voice note.
+Keep one.
+So your mum discovered WhatsApp.
+Your phone is full of roses, lemons, / and "Call me."
+And you would not trade a single one.
+Now tell me, what is the funniest message / your mum has ever sent you?
+Drop it below. I am collecting them.
+See you in the next one.
