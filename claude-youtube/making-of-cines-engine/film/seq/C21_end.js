@@ -5,9 +5,9 @@
    end-screen elements. */
 (function () {
   'use strict';
-  const { W, Wend } = FILM.from(FILM.W('Osita tells the stories'));
+  const { W, Wend } = FILM.from(MKD.chapter('C21'));
   const { seg, clamp, lerp } = FILM;
-  const T = { a: W('Osita tells the stories'), stories: W('stories'), claude: W('Claude keeps'), handbook: W('handbook'), thanks: W('Thanks for watching'), watchingEnd: Wend('watching') };
+  const T = { a: MKD.chapter('C21'), stories: W('stories'), claude: W('Claude keeps'), handbook: W('handbook'), thanks: W('Thanks for watching'), watchingEnd: Wend('watching') };
   T.card = T.watchingEnd + 0.25;
   const C = MKD.C, INK = C.INK;
   const BG = '#F4C98E';

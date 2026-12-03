@@ -61,7 +61,7 @@
    },
    "level_db": -11.0,
    "under_voice_db": 11.4,
-   "why": "T1, E-flat major / C minor as asked (less its +2.7 c), 103 BPM: a sly, tiptoeing marimba over a walking bass, highlife guitar licks, kalimba, shaker. Playful: the hook and the D-Word chapters, and one of the three takes that rotate under the live-action chapters"
+   "why": "T1, E-flat major / C minor as asked (less its +2.7 c), 105 BPM by the beat tracker: a sly, tiptoeing marimba over a walking bass, highlife guitar licks, kalimba, shaker. Playful but steady in its full section: the hook, two of the D-Word chapters, and with the steady bed and the organ one of three takes that rotate under the how chapters. Its take is built A-B-C-B-C-D, so its bars repeat every 16 (36.6 s): the path wraps at 70.1 s back to 33.5 s, where the music is the same"
   },
   "cheeky": {
    "take": "T2",
@@ -89,7 +89,7 @@
    },
    "level_db": -11.0,
    "under_voice_db": 12.9,
-   "why": "T2, C major up 3 semitones (and its -1.0 c), 103 BPM: a bouncy, cheeky highlife guitar answered by kalimba. The lightest take: the D-Word chapters. Its voice-like passages (26-42 s, 82-94 s) are skipped by a bar-line splice"
+   "why": "T2, C major up 3 semitones (and its -1.0 c), 105 BPM: a bouncy, cheeky highlife guitar answered by kalimba, a soft talking drum. The lightest take: the D-Word chapters; from its fullest section, brighter and nearer the voice, the game trailer (C23). Its voice-like passages (26-42 s, 82-94 s) are never played: the path splices from 21.5 s to 58.1 s (the same bars, 16 later) and wraps from 74.1 s to 10.1 s"
   },
   "organ": {
    "take": "T3",
@@ -117,7 +117,7 @@
    },
    "level_db": -12.0,
    "under_voice_db": 12.9,
-   "why": "T3, G major down 4 semitones (tuning 0 c), 92 BPM: a soft warm organ, a light guitar, a tambourine on the off-beats; the steadiest take (LRA 3 LU). Warm: the how chapters. Its voice-like passage (32-42 s) is skipped by a bar-line splice"
+   "why": "T3, G major down 4 semitones (tuning 0 c), 92 BPM: a soft warm organ, a light guitar, a tambourine on the off-beats; the steadiest take (LRA 3 LU). Warm: the how chapters, and a church colour in Hell's office (C16). Its voice-like passage (32-42 s) is never played: the path splices from 30.0 s to 50.8 s (the weakest join, 0.61: the sections differ in timbre) and wraps from 66.5 s to 24.8 s, so its loop is short (21 s); it gets the least time"
   },
   "steady": {
    "take": "T4",
@@ -141,7 +141,7 @@
    },
    "level_db": -12.0,
    "under_voice_db": 11.2,
-   "why": "T4, D major up 1 semitone (less its +1.7 c), 86 BPM: a gentle fingerpicked guitar and kalimba over a soft, even shaker. Calm and steady: the how chapters, and (softer still) where it falls short"
+   "why": "T4, D major up 1 semitone (less its +1.7 c), 86 BPM: a gentle fingerpicked guitar and kalimba over a soft, even shaker. Calm and steady: the how chapters; thinned and a little cooler, the Blender documentary (C22); from its sparse start and softer still, where it falls short (C19). The path wraps from 75.1 s to 30.4 s"
   },
   "close": {
    "take": "T5",

@@ -11,3 +11,5 @@ Settled with the author. Started 2026-12-03.
 | Length | The full script, about 18 minutes (the author: "Keep all"). |
 | Strong language in clips | Kept: the D-Word clips play with their own sound ("Keep, it's the film"). |
 | On-screen text | Naming text stays (film titles under screens, names under reference sheets, the prompt's section names), as in the series; no source credits or citation tags anywhere (the author's standing rule). |
+| Two more chapters (3 December 2026) | The author, during the build: "Also add and explain how to make blender YouTube like the prize that became the prison, and game trailer like crownfall". Two chapters are added after the D-Word chapters and before "How Claude listens": a documentary built in Blender (The Prize That Became a Prison) and a game trailer in code (Crownfall). Chapter 2 gains one line naming them. They are scripted from the repository's own record (`research/05`, `research/06`) and voiced in the same Leda voice. |
+

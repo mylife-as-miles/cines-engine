@@ -71,7 +71,6 @@
       "off": -0.05
      },
      "src": 2.25,
-     "fo": 0.5,
      "why": "C03 what cines-engine is (a how chapter): the warm organ, guitar and tambourine, crossfaded in on a downbeat on \"cines-engine is one repository\"; it stops for \"Copy this\""
     },
     {
@@ -86,8 +85,6 @@
       "off": -0.05
      },
      "src": 1.16,
-     "fi": 0.15,
-     "fo": 0.5,
      "why": "C04 build your own (the recipe, a how chapter): the steady fingerpicked guitar and kalimba from its soft start, on a downbeat on \"Want your own?\"; out for \"If you copy one step, copy the last\""
     },
     {
@@ -101,8 +98,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "why": "C05 the Weight of Heaven story: the sly bed again, from where it stopped after C02 (new bars), on a downbeat on \"Now the first film\""
     },
     {
@@ -116,8 +111,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "why": "C06 look and camera: the steady bed, carried on from C04"
     },
     {
@@ -131,8 +124,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "why": "C07 references: the warm organ, carried on from C03"
     },
     {
@@ -146,8 +137,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "why": "C08 the auteur prompt"
     },
     {
@@ -161,8 +150,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "why": "C09 generating the takes: the steady bed"
     },
     {
@@ -176,8 +163,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "why": "C10 edit, grade, sound: the live-action story ends on the organ; it stops under \"so you won't hear them here\" (the sequence's silence) and comes back on a downbeat"
     },
     {
@@ -192,8 +177,6 @@
       "off": -0.05
      },
      "src": 0.0,
-     "fi": 0.15,
-     "fo": 0.5,
      "under_db": 12.9,
      "why": "C11 the D-Word story (Hell is an office): the lightest take enters for the first time, from its start, on a downbeat on \"The second film\"; the D-Word chapters sit 1 dB lower than the how chapters"
     },
@@ -208,8 +191,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "under_db": 13.0,
      "why": "C12 the 2D look and its references"
     },
@@ -224,8 +205,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "under_db": 12.9,
      "why": "C13 the takes in CapCut"
     },
@@ -240,8 +219,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "under_db": 13.0,
      "why": "C14 the free clean-up"
     },
@@ -256,8 +233,6 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "under_db": 12.9,
      "why": "C15 sound for the D-Word: the cheeky bed; it stops wherever the film's own sound plays"
     },
@@ -270,15 +245,61 @@
      "until": {
       "ch": "C16",
       "at": "Copy this",
-      "off": -0.05
+      "off": -0.05,
+      "else": {
+       "ch": "C22",
+       "off": -0.05,
+       "else": {
+        "ch": "C17",
+        "off": -0.05
+       }
+      }
      },
-     "fi": 0.15,
-     "fo": 0.5,
      "under_db": 14.1,
      "why": "C16 the voice experiment: the organ, a church colour in Hell's office; out under the old and new voices"
     },
     {
      "bed": "steady",
+     "from": {
+      "ch": "C22",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C22",
+      "at": "Copy this",
+      "off": -0.05,
+      "else": {
+       "ch": "C23",
+       "off": -0.05
+      }
+     },
+     "under_db": 11.7,
+     "hp_hz": 200,
+     "why": "C22 the Blender documentary: steady, a little cooler (a documentary): the steady bed carried on, its warm low end thinned (a gentle high-pass at 200 Hz) and 0.5 dB further under the voice; it stops for \"Copy this\" if the chapter has one, else crossfades into C23"
+    },
+    {
+     "bed": "cheeky",
+     "from": {
+      "ch": "C23",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C23",
+      "at": "Copy this",
+      "off": -0.05,
+      "else": {
+       "ch": "C17",
+       "off": -0.05
+      }
+     },
+     "src": 58.08,
+     "under_db": 11.4,
+     "shelf_db": 2.0,
+     "shelf_hz": 5000,
+     "why": "C23 the game trailer: brighter, with more drive: the cheeky bed from its fullest section (the bouncy guitar and talking drum, from 58.1 s of the take), 1.5 dB nearer the voice than the D-Word chapters and 2 dB brighter above 5 kHz"
+    },
+    {
+     "bed": "sly",
      "from": {
       "ch": "C17",
       "off": -0.05
@@ -287,11 +308,10 @@
       "ch": "C18",
       "off": -0.05
      },
-     "fi": 0.15,
-     "why": "C17 how Claude listens (a how chapter): the steady bed, crossfading into C18"
+     "why": "C17 how Claude listens: the sly bed (its steady full section), carried on; crossfades into C18"
     },
     {
-     "bed": "sly",
+     "bed": "organ",
      "from": {
       "ch": "C18",
       "off": -0.05
@@ -301,8 +321,7 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "fo": 0.5,
-     "why": "C18 skills, agents, reviews: the sly bed, crossfaded in from the steady one"
+     "why": "C18 skills, agents, reviews: the warm organ, crossfaded in from the sly bed; out for \"Copy this\""
     },
     {
      "bed": "steady",
@@ -315,7 +334,6 @@
       "off": -0.05
      },
      "src": 1.16,
-     "fi": 0.15,
      "under_db": 15.7,
      "lp_hz": 3200,
      "why": "C19 where it falls short: quieter and simpler, the steady bed from its sparse start (guitar alone, then the kalimba), 4.5 dB further under the voice and its top rolled off above 3.2 kHz; crossfades into the closing take"

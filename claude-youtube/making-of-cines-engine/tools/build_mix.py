@@ -163,11 +163,17 @@ def anchor_t(a, T):
     if isinstance(a, (int, float)): return float(a)
     w, nm = words(); off = float(a.get('off', 0.0))
     if 'at' not in a:
-        return min(x['t0'] for x in w if x.get('chapter') == a['ch']) + off
+        ts = [x['t0'] for x in w if x.get('chapter') == a['ch']]
+        if not ts:
+            if 'else' in a: return anchor_t(a['else'], T)
+            raise SystemExit(f'sound_map: no words of chapter {a["ch"]} in audio/vo/words.json')
+        return min(ts) + off
     p = [re.sub(r"[^a-z0-9']", '', x.lower()) for x in a['at'].split()]
     hits = [i for i in range(len(w) - len(p) + 1) if nm[i:i + len(p)] == p and (('ch' not in a) or w[i].get('chapter') == a['ch'])]
     if 'near' in a: hits = [i for i in hits if abs(w[i]['t0'] - a['near']) < 4.0]
-    if not hits: raise SystemExit(f'sound_map: phrase {a!r} not found')
+    if not hits:
+        if 'else' in a: return anchor_t(a['else'], T)                 # e.g. a chapter with no "Copy this": run on to the next
+        raise SystemExit(f'sound_map: phrase {a!r} not found')
     i = min(hits, key=lambda i: abs(w[i]['t0'] - a.get('near', w[i]['t0'])))
     return float(w[i]['t0']) + off
 
@@ -248,8 +254,12 @@ def music_segments(M, T, inserts, silences, report):
     downbeat at its end"""
     MX = M['mix']; cs = MX['clip_stop']; tl = M['beds']['music']['timeline']
     segs = []
+    w_, _ = words(); have = {x.get('chapter') for x in w_}; skipped = []
     for k, s in enumerate(tl):
-        segs.append(dict(s, t0=anchor_t(s.get('from'), T), t1=anchor_t(s.get('until', 'END'), T), idx=k))
+        f = s.get('from')
+        if isinstance(f, dict) and f.get('ch') and f['ch'] not in have: skipped.append(f['ch']); continue   # a chapter not voiced (yet)
+        segs.append(dict(s, t0=anchor_t(f, T), t1=anchor_t(s.get('until', 'END'), T), idx=k))
+    report['music_segments_skipped'] = skipped
     stops = []                                                     # [t0, t1, kind, fade-out s]; clips merged when close
     for it in sorted([i for i in inserts if i.get('audio')], key=lambda i: i['t0']):
         if stops and it['t0'] - stops[-1][1] < cs['merge_gap_s']: stops[-1][1] = max(stops[-1][1], it['t1'])
@@ -423,6 +433,12 @@ def main():
         if nfo: env[-nfo:] *= raised(nfo, False).astype(np.float32)
         seg *= (env * np.float32(undb(sp.get('gain_db', 0))))[:, None]
         if sp.get('lp_hz'): seg = signal.sosfiltfilt(signal.butter(2, sp['lp_hz'], 'lowpass', fs=SR, output='sos'), seg, axis=0).astype(np.float32)
+        if sp.get('hp_hz'): seg = signal.sosfiltfilt(signal.butter(1, sp['hp_hz'], 'highpass', fs=SR, output='sos'), seg, axis=0).astype(np.float32)
+        if sp.get('shelf_db'):                                       # a high shelf (RBJ), zero-phase: half the gain each pass
+            A_ = 10 ** (sp['shelf_db'] / 2 / 40); w0 = 2 * np.pi * sp.get('shelf_hz', 5000) / SR; al = np.sin(w0) / 2 * np.sqrt(2); c_ = np.cos(w0); r_ = 2 * np.sqrt(A_) * al
+            bq = np.array([A_ * ((A_ + 1) + (A_ - 1) * c_ + r_), -2 * A_ * ((A_ - 1) + (A_ + 1) * c_), A_ * ((A_ + 1) + (A_ - 1) * c_ - r_)])
+            aq = np.array([(A_ + 1) - (A_ - 1) * c_ + r_, 2 * ((A_ - 1) - (A_ + 1) * c_), (A_ + 1) - (A_ - 1) * c_ - r_])
+            seg = signal.filtfilt(bq / aq[0], aq / aq[0], seg, axis=0).astype(np.float32)
         i0 = int(round(a * SR)); i1 = min(N, i0 + n); music[i0:i1] += seg[: i1 - i0]
         u = float(sp.get('under_db', e.get('under_voice_db', MX['music_under_voice_db'])))
         under[int(a * RATE):int(b * RATE) + 1] = u

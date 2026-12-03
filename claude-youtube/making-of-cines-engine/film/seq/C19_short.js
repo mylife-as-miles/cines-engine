@@ -7,22 +7,23 @@
    past outside the book. The film can on the shelf, paused. */
 (function () {
   'use strict';
-  const { W, Wend } = FILM.from(FILM.W('So where does it fall short'));
+  const { W, Wend } = FILM.from(MKD.chapter('C19'));
   const { seg, clamp, lerp } = FILM;
   MK.add({ d_q15a: 'out/media/d/d_q15a.jpg', d_q08a_t1: 'out/media/d/d_q08a_t1.jpg', d_q08a_t2: 'out/media/d/d_q08a_t2.jpg', d_q08b_t1: 'out/media/d/d_q08b_t1.jpg', d_q08b_t2: 'out/media/d/d_q08b_t2.jpg',
     d_wf_dw_final: 'out/media/d/d_wf_dw_final.png', d_wf_voices_ba: 'out/media/d/d_wf_voices_ba.png', d_dw_contact: 'out/media/d/d_dw_contact.jpg' });
   const T = {
-    a: W('So where does it fall short'), short: W('fall short'),
+    a: MKD.chapter('C19'), short: W('fall short'),
     cant: W("Claude can't watch"), way: W('the way you do'), measures: W('It measures'),
     voices: W('The new voices'), better: W('measured better'), worse: W('sounded worse'),
     toy: W('The toy wide'), passed: W('passed every number'), number: W('number'),
-    paid: W('Paid takes'), two: W('Two rounds of one scene'), ten: W('10'), refused: W('both refused'),
-    money: W('The money ran out'), film: W('film', { after: FILM.W('money ran out') }), gemini: W('Gemini key'), cap: W('monthly cap'),
+    paid: W('Paid takes'), two: W('rounds of one scene'), refused: W('both refused'),
+    money: W('The money ran out'), film: Wend('money ran out'), gemini: W('Gemini key'), cap: W('monthly cap'),
     drifted: W('The handbook has drifted'), branches: W('across branches'),
-    lessons: W('274 lessons'), yet: W("aren't in it yet"),
-    hold: W('And that film is on hold'), holdW: W('hold', { after: FILM.W('And that film') }),
-    end: FILM.W('What did it all cost'),
+    lessons: W('lessons from The Weight'), yet: W("aren't in it yet"),
+    hold: W('And that film is on hold'),
   };
+  T.ten = W('about', { after: T.two });   // "about $10" (the number itself may be spelt either way)
+  T.holdW = W('on hold', { after: T.hold });
   const C = MKD.C, INK = C.INK, line = MKD.line;
   const BG = '#F4C98E', DIM = '#C8B49C';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.62, face: 1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 4) }, o));

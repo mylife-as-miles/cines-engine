@@ -128,6 +128,15 @@
    "screen": "The D-Word group (11-16) lights."
   },
   {
+   "id": "C02_03b",
+   "chapter": 2,
+   "chapter_title": "What you'll get",
+   "text": "Then two more kinds of film: a documentary built in Blender, and a game trailer.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Two more doors light up on the list: a Blender documentary (The Prize That Became a Prison) and a game trailer (Crownfall)."
+  },
+  {
    "id": "C02_04",
    "chapter": 2,
    "chapter_title": "What you'll get",
@@ -2048,5 +2057,6 @@
   }
  ],
  "engine": "gemini",
- "style": "Warm, clear and friendly explainer narration, like a good documentary host: unhurried, confident, a little wry, every word distinct. American English."
+ "style": "Warm, clear and friendly explainer narration, like a good documentary host: unhurried, confident, a little wry, every word distinct. American English.",
+ "lead_s": 12
 }

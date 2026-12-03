@@ -10,7 +10,7 @@
    film). Its limits: "robotic" in a forced choice; a quiet piano lost under a loud bed. The headphones go to the director's chair. */
 (function () {
   'use strict';
-  const { W, Wend } = FILM.from(FILM.W('Mostly Claude listens'));
+  const { W, Wend } = FILM.from(MKD.chapter('C17'));
   const { seg, clamp, lerp, ease } = FILM;
   MK.add({
     d_wf_cardoor: 'out/media/d/d_wf_cardoor.png', d_wf_v10c: 'out/media/d/d_wf_v10c.png', d_wf_m06b: 'out/media/d/d_wf_m06b.png',
@@ -20,7 +20,7 @@
     d_wf_bed_loud: 'out/media/d/d_wf_bed_loud.png', d_wf_piano_quiet: 'out/media/d/d_wf_piano_quiet.png',
   });
   const T = {
-    a: W('Mostly Claude listens'), earshot: W('earshot'), free: W('free ear models'), cpu: W('ordinary processor'),
+    a: MKD.chapter('C17'), earshot: Wend('listens with'), free: W('free ear models'), cpu: W('ordinary processor'),
     ask: W('Ask it if'), car: W('car door closing'), verdict: W('verdict'), verdictEnd: Wend('verdict'),
     ranks: W('It ranks'), several: W('several takes'), finds: W('finds the best'), window: W('window in a'),
     bells: W('Bells for a'), doorbell: W('doorbell'), deeper: W('deeper prompt'), passed: W('passed'),
@@ -28,15 +28,16 @@
     describe: W('Describe the texture'), texture: W('texture'), source: W('source and'), space: W('the space'),
     never: W('Never ask it'), noMusic: W('no music'), hear: W('hear the no'), theNo: Wend('hear the no'),
     tiny: W('Tiny clicks'), latches: W('latches'), recordings: W('free recordings'),
-    score: W('Score and songs'), lyria: W('Lyria'), cents: W('eight cents'),
+    score: W('Score and songs'), lyria: W('come from', { after: FILM.W('Score and songs', { after: MKD.chapter('C17') }) }), cents: W('cents a cue'),
     key: W('comes back in any key'), anyKey: W('any key'), measures: W('measures it and'), shifts: W('shifts it'),
-    voices: W('Voices come from'), gemini: W('Gemini'), reading: W('reading this'), kokoro: W('Kokoro'), eleven: W('Eleven Labs'),
+    voices: W('Voices come from'), gemini: W('Gemini'), reading: W('reading this'),
     separator: W('A separator'), splits: W('splits voice'), music: W('from music'), whisper: W('Whisper'), every: W('every word'),
     mix: W('And every mix'), louder: W('louder for YouTube'), quieter: W('quieter for film'),
     limits: W('Its limits'), robotic: W('robotic'), misses: W('misses quiet'), loud: W('loud sound'),
-    rule: W("So the handbook's"), plain: W('plain'), claudeM: W('Claude measures', { after: FILM.W("So the handbook's") }), ears: W("author's ears"), decide: W('decide'), decideEnd: Wend('decide'),
-    end: FILM.W('The handbook has changed'),
+    rule: W("So the handbook's"), plain: W('plain'), claudeM: W('Claude measures', { after: W("So the handbook's") }), ears: W("author's ears"), decide: W('decide'), decideEnd: Wend('decide'),
   };
+  T.kokoro = W('or', { after: T.reading });   // "or Kokoro" (the names themselves are spelt two ways by Whisper)
+  T.eleven = W('or', { after: T.kokoro + 0.1 });   // "or ElevenLabs"
   const C = MKD.C, INK = C.INK, line = MKD.line;
   const BG = '#F4C98E';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.62, face: -1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 2) }, o));
@@ -198,7 +199,7 @@
           const g = c.g, t = c.t; MKD.bg(c, '#F6D7B0');
           MKD.term(g, 90, 70, 1440, 560, { t, px: 36, rows: [
             { cmd: 'POST v1beta/interactions  {"model": "lyria-3.5", "input": "Instrumental background music for a cheeky, comic narrated video … about 90 seconds … Purely instrumental: no vocals … In E-flat major, in tune at A = 440."}', at: T.score + 0.1, cps: 62 } ] });
-          const back = T.lyria + 0.4;
+          const back = T.lyria + 1.2;
           MKD.card(g, 90, 690, 1440, 300, { title: 'the take · 90 s', band: C.ORANGE, bandH: 80, titlePx: 44 });
           MKD.wave(g, 'd_wf_lyria_t2', 130, 790, 1360, 180, { reveal: seg(t, back, back + 0.9), color: C.TEAL_D });
           MKD.slideIn(g, t, T.cents, 0, 50, () => { MKD.card(g, 1590, 160, 270, 200, { fill: '#FFF3C4' }); MKD.text(g, '$0.08', 1725, 230, { px: 72, weight: 900, align: 'center' }); MKD.text(g, 'a cue', 1725, 305, { px: 48, weight: 800, align: 'center', color: '#4A4F59' }); });

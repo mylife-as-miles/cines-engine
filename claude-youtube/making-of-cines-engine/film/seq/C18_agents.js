@@ -8,22 +8,23 @@
    short notes (marks, no words); the screenplay with a line struck out. Copy this: two flat rounds, stop, a note to the chair. */
 (function () {
   'use strict';
-  const { W, Wend } = FILM.from(FILM.W('The handbook has changed'));
+  const { W, Wend } = FILM.from(MKD.chapter('C18'));
   const { seg, clamp, lerp } = FILM;
   MK.add({ d_thumb_sdon: 'out/media/d/d_thumb_seven-days-of-no.jpg', d_thumb_fb: 'out/media/d/d_thumb_firstborn.jpg', d_thumb_yc: 'out/media/d/d_thumb_youve-changed.jpg', d_thumb_told: 'out/media/d/d_thumb_i-told-one-person.jpg', d_dw_contact: 'out/media/d/d_dw_contact.jpg' });
   const T = {
-    a: W('The handbook has changed'), twenty: W('twenty times'), born: W('born'),
+    a: MKD.chapter('C18'), born: W('born'),
     big: W('Big jobs'), team: W('team of agents'), owning: W('owning its own'), files: W('files'),
     orch: W('One orchestrator'), passes: W('passes messages'), saves: W('saves snapshots'), runs: W('runs the reviews'),
     reviewers: W('Reviewers are fresh'), never: W('never seen'),
-    they: W('They see the picture'), alone: W('alone first'), score: W('score a fixed'), five: W('five fixes'),
+    they: W('They see the picture'), alone: W('alone first'), score: W('score a fixed'), five: W('fixes at most'),
     lower: W('The lower score'), counts: W('counts'),
-    seven: W('Seven Days of No'), failed: W('failed three rounds'), rounds: Wend('three rounds'),
+    seven: W('Days of No'), failed: W('failed'), rounds: Wend('rounds'),
     shipped: W('It shipped'), gaps: W('gaps said plainly'), signed: W('signed it off'),
     between: W('Between sessions'), notes: W('short notes'), like: W('like'), screenplay: W('the screenplay is not law'), law: W('law'),
-    copy: W('Copy this'), two: W('two rounds stop'), stop: W('stop', { after: FILM.W('improving') }), tell: W('tell the author'), shortEnd: Wend("what's still short"),
-    end: FILM.W('So where does it fall short'),
+    copy: W('Copy this'), two: W('rounds stop improving'), tell: W('tell the author'), shortEnd: Wend("what's still short"),
+    end: MKD.chapter('C19'),
   };
+  T.stop = W('stop', { after: W('improving', { after: T.copy }) });   // the second "stop"
   const C = MKD.C, INK = C.INK, line = MKD.line;
   const BG = '#BFD9D6';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.62, face: 1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 3) }, o));

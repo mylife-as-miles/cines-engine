@@ -26,6 +26,16 @@
   const back = (u, s) => { s = s == null ? 1.7 : s; return 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); };
   MKA.seg = seg; MKA.eo = eo; MKA.eio = eio; MKA.lerp = lerp;
 
+
+  // a word anchor that may not exist yet (a line still being written): the phrase's start at or after `after`, or null, with no
+  // warning (FILM.W warns on a miss). Use it only to guard a beat that waits for new narration.
+  MKA.findW = function (phrase, after) {
+    const parts = String(phrase).trim().split(/\s+/).map(FILM.normWord).filter(Boolean), W = FILM.words; after = after || 0;
+    for (let i = 0; i + parts.length <= W.length; i++) { if (W[i].t0 < after - 1e-6) continue; let ok = true;
+      for (let j = 0; j < parts.length; j++) if (FILM.normWord(W[i + j].w) !== parts[j]) { ok = false; break; } if (ok) return W[i].t0; }
+    return null;
+  };
+
   // ------------------------------------------------------------ primitives
   function rr(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function fs(g, fill, lw) { if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); } }

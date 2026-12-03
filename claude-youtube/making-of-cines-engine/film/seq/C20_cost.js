@@ -6,18 +6,21 @@
    the director's chair, and the book, which turns one page thicker. */
 (function () {
   'use strict';
-  const { W, Wend } = FILM.from(FILM.W('What did it all cost'));
+  const { W, Wend } = FILM.from(MKD.chapter('C20'));
   const { seg, clamp, lerp } = FILM;
   const T = {
-    a: W('What did it all cost'), cost: W('cost'),
-    woh: W('The Weight of Heaven'), about: W('102'), generation: W('generation'), higgs: W('plus Higgsfield'),
-    dw: W('The D word'), capcut: W('free cap cut'), higgs2: W('Higgsfield credits for'), intro: W('intro'), redraws: W('redraws'), voices: W('voices'), music: W('eight cents of music'), musicEnd: Wend('of music'),
+    a: MKD.chapter('C20'), cost: W('cost'),
+    woh: W('The Weight of Heaven'), generation: W('generation'),
+    higgs2: W('for the intro'), intro: Wend('for the intro'), redraws: W('redraws'), voices: W('voices'), music: W('cents of music'), musicEnd: Wend('of music'),
     keep: W("What we'd keep"), nothing: W('nothing paid'), go: W('without a go'),
     image: W('Image references only'), free: W('Free fixes first'),
     ear: W("The author's ear"), last: W('last word'),
-    after: W('And after every film'), teach: W('teach the handbook'), handbook: W('handbook', { after: FILM.W('teach the') }),
-    end: FILM.W('Osita tells the stories'),
+    after: W('And after every film'), teach: W('teach the handbook'),
   };
+  // the money lines, anchored on plain words so a re-voice that spells a sum or a name another way cannot move them
+  T.about = W('about', { after: T.woh }); T.higgs = W('plus', { after: T.woh });
+  T.dw = W('The', { after: W('credits', { after: T.woh }) });   // "The D-Word:", after "plus Higgsfield credits."
+  T.capcut = W('free', { after: T.dw }); T.handbook = W('handbook', { after: T.teach });
   const C = MKD.C, INK = C.INK, line = MKD.line;
   const BG = '#E8D6F2';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.5, face: 1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 5) }, o));

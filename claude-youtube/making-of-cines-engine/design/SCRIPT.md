@@ -61,6 +61,8 @@ A long-form explainer by Osita Miles (they/them), made with Claude. Narrator: Ko
   SCREEN: The chapter card: the Weight of Heaven group (5-10) lights.
 - **C02_03** Then the cartoon, from script to final mix.  
   SCREEN: The D-Word group (11-16) lights.
+- **C02_03b** Then two more kinds of film: a documentary built in Blender, and a game trailer.
+  - SCREEN: two more items join the list: a Blender documentary (The Prize That Became a Prison) and a game trailer (Crownfall). Added 3 December at the author's request.
 - **C02_04** Then the sound, the reviews, and where it all falls short.  
   SCREEN: Chapters 17-20 light.
 - **C02_05** Each step ends with one thing worth copying.  

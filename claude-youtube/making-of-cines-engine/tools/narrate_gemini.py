@@ -3,9 +3,12 @@
   python3 tools/narrate_gemini.py [audio/vo/script.json] [--only C01,C02] [--force]
       -> out/vo/chapters/<C01>.wav (one request per chapter, so the reading flows), out/vo/narration.wav (48 kHz mono,
          24-bit: the chapters joined with their closing pause), audio/vo/lines.json (each chapter's start and end)
-  /root/leonxlnx/earshot/.venv/bin/python tools/narrate_gemini.py --words
-      -> audio/vo/words.json: Whisper small.en word times per chapter, with the script's own spelling put back on the
-         words that line up with it (difflib on the lowered words), so captions and word anchors read as written.
+  /root/leonxlnx/earshot/.venv/bin/python tools/narrate_gemini.py --words [--only C02,C22]
+      -> audio/vo/words.json: Whisper small.en word times per chapter (each chapter cut at its pauses into pieces of at
+         most 24 s), with the script's own spelling put back on the words that line up with it (difflib on the lowered
+         words), so captions and word anchors read as written. --only re-times just those chapters after a re-voice or
+         an added chapter; the others keep their words, moved to their chapter's new start (audio/vo/lines_prev.json,
+         written by the join, holds the clock the old words were on).
 
 script.json: {"voice": "Leda", "style": "...", "lines": [{"id", "chapter", "text", "say"?, "pause_after"}]}. A line's "say"
 is what is sent when it must be spelled for the ear ("Sin-eez engine"); its "text" stays the script's. The direction
@@ -97,8 +100,12 @@ def speak():
     y = np.concatenate(parts)
     y *= 10 ** (-1.0 / 20) / max(1e-9, np.abs(y).max())
     sf.write(os.path.join(ROOT, 'out/vo/narration.wav'), y.astype(np.float32), SR_OUT, subtype='PCM_24')
-    json.dump({'voice': voice, 'engine': 'gemini ' + MODEL, 'script': os.path.relpath(sp, ROOT), 'lines': rows},
-              open(os.path.join(ROOT, 'audio/vo/lines.json'), 'w'), indent=1)
+    lp = os.path.join(ROOT, 'audio/vo/lines.json')
+    if os.path.exists(lp):                                   # the clock the timed words were made on, for --words --only
+        prev = os.path.join(ROOT, 'audio/vo/lines_prev.json')
+        if not os.path.exists(prev):
+            os.replace(lp, prev)
+    json.dump({'voice': voice, 'engine': 'gemini ' + MODEL, 'script': os.path.relpath(sp, ROOT), 'lines': rows}, open(lp, 'w'), indent=1)
     print(f'narration {t:.2f} s, {len(rows)} chapters')
 
 
@@ -139,7 +146,21 @@ def words():
     x, _ = librosa.load(os.path.join(ROOT, 'out/vo/narration.wav'), sr=16000, mono=True)
     asr = pipeline('automatic-speech-recognition', model='openai/whisper-small.en', device='cpu')
     out = []
+    only = arg('--only')
+    only = only.split(',') if only else None
+    kept, shift = {}, {}
+    if only:        # re-time only these chapters; the others keep their words, moved to the chapter's new start
+        prev_p = os.path.join(ROOT, 'audio/vo/lines_prev.json')
+        prev = {r['id']: r for r in json.load(open(prev_p))['lines']}
+        for w in json.load(open(os.path.join(ROOT, 'audio/vo/words.json')))['words']:
+            kept.setdefault(w['chapter'], []).append(w)
+        shift = {r['id']: r['start'] - prev[r['id']]['start'] for r in L['lines'] if r['id'] in prev}
     for ch in L['lines']:
+        if only and ch['id'] not in only and ch['id'] in kept and ch['id'] in shift:
+            for w in kept[ch['id']]:
+                out.append({'w': w['w'], 't0': round(w['t0'] + shift[ch['id']], 3), 't1': round(w['t1'] + shift[ch['id']], 3), 'chapter': ch['id']})
+            print(ch['id'], f"kept {len(kept[ch['id']])} words, moved {shift[ch['id']]:+.3f} s", flush=True)
+            continue
         a, b = int(max(0, ch['start'] - 0.05) * 16000), int((ch['end'] + 0.05) * 16000)
         y = x[a:b]; cuts = pieces(y, 16000)
         got = []
@@ -164,6 +185,9 @@ def words():
         print(ch['id'], f'{len(cuts) - 1} pieces, {len(got)} words heard, {len(want)} in the script, {fixed} respelled, ratio {sm.ratio():.3f}', flush=True)
     json.dump({'source': 'out/vo/narration.wav (' + L.get('engine', '') + ', ' + L['voice'] + ')', 'cuts_src_s': [], 'words': out},
               open(os.path.join(ROOT, 'audio/vo/words.json'), 'w'), indent=0)
+    prev_p = os.path.join(ROOT, 'audio/vo/lines_prev.json')
+    if os.path.exists(prev_p):
+        os.remove(prev_p)                                    # the words now sit on the current clock
     print(len(out), 'words')
 
 

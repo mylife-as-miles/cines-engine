@@ -309,6 +309,20 @@
     if (role) MK.chip(g, role, x, y + r + 40, { px: o.px || 38, color: o.color || TEAL });
   };
 
+  // ------------------------------------------------------------ where my chapters start, chained
+  // Each chapter's first phrase is searched after the previous chapter's start, so a phrase that also occurs in an earlier
+  // chapter (new ones are being added before C17) can never move a sequence. Words chosen to survive a re-voice (no numbers,
+  // no names Whisper spells two ways).
+  const CH = { C17: [null, 'Mostly Claude listens'], C18: ['C17', 'The handbook has changed'], C19: ['C18', 'So where does it fall short'],
+    C20: ['C19', 'What did it all cost'], C21: ['C20', 'tells the stories', 1] };   // C21: the word before (the author's name)
+  MKD.START = {};
+  MKD.chapter = function (id) {
+    if (MKD.START[id] != null) return MKD.START[id];
+    const [prev, phrase, back] = CH[id]; let t = FILM.W(phrase, { after: prev ? MKD.chapter(prev) : 0 });
+    if (back) { const i = FILM.words.findIndex(w => w.t0 >= t - 1e-6); if (i > 0) t = FILM.words[i - back].t0; }
+    return (MKD.START[id] = t);
+  };
+
   // ------------------------------------------------------------ prose with lit spans
   // MKD.prose(g, text, x, y, w, o): wraps the words in w px at o.px (line height o.lh); o.spans [{from, to, color, k, label, strike}]
   // light word ranges (indices into the words) with a marker behind them, drawn in by k (0..1); a label chip under the span's
