@@ -1,0 +1,14 @@
+# I Don't Hate Renée: decisions
+
+Settled with the author, Osita Miles. Started 2026-12-03. Rows marked *open* are proposals waiting for the author.
+
+| Decision | Choice |
+| --- | --- |
+| Build | A Claude Film: animated entirely in code (Canvas 2D) on the *One Too Many* / *Autopilot* / *Long Distance* engine. The author's brief, 3 December 2026: "Let's work on a Claude Film… like Autopilot, One Too Many, Long Distance." |
+| Source | The author's five screenplay drafts, extracted word for word from the PDFs into `design/drafts/` (first, revised, third, final polish, and a 60-second two-beat cut written for a video-generation model). The two "Final Polish" PDFs supplied are the same file. All five say "adapted from the short story supplied for this project"; the story itself is not in the repo. |
+| Art style | **The author's reference decides it** (3 December 2026: "This is the artstyle you'll use"): the Vimeo piece 1179868774, *REALE_motion_graphics_animation* by the user "dg", 45 seconds. Flat-design motion graphics: flat fields of saturated colour, a small palette, simple outline-free shapes, flat one-tone shadows, a soft vignette. Vimeo would not release the video to this machine (it asks for a login), so only its public thumbnail has been seen: a tennis ball on a court line, deep blue `#0F327C`, amber `#E1AC3C`, white, ball yellow `#EADC4C`, shadow `#CD7D10`, corners about 15 % darker. The style is a reference for the look, not a source: nothing of that film's content is copied. The three-looks stage therefore compares three readings *inside* this style, not three styles. |
+| Story | **To be improved** (the author, 3 December 2026: "And improve on the story"). Five independent rewrites from different lenses, judged by three readers against the Final Polish as the baseline; the chosen version becomes `design/screenplay.txt`. What must survive any rewrite is listed in `design/STORY_BRIEF.md`: the title and premise, the closing couplet, the author's two notes (VOICE: young, conversational, almost tender, never processed as a ghost; DIRECTION: the parents' guilt remains uncertain, the narrator's love does not), restraint, and the short length. *Open until the author approves the new draft.* |
+| Frame | 1920×1080, 24 fps, 16:9 with no letterbox (the reference is 16:9). |
+| Narrator | *Open.* An audition of seven young voices reading the opening line, a refrain and the closing couplet (`audio/audition/`); the author picks by ear. The drafts never state the narrator's gender, so one candidate is a young man. |
+| Credit | "A film by Osita Miles." *Open:* how the short story the screenplay adapts is to be credited. |
+| Branch | The session's branch `claude/claude-film-project-l81i4l` (this cloud session may push only there), in place of a branch named after the slug. It merges to `main` when the author signs the film off. |

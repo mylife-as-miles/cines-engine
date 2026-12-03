@@ -1,0 +1,83 @@
+{
+  "note": "Narrator audition for I Don't Hate Renée. Every candidate reads the same five lines (from the Final Polish draft; the opening line and the closing couplet are the lines least likely to change) with a direction that is never spoken. The author's note for the voice: young, conversational, almost tender; never processed as a ghost. The drafts do not state the narrator's gender, so one candidate is a young man. ElevenLabs voices were planned as candidates 6 and 7, but the account answered 'payment_issue' on 3 December 2026, so all seven are Gemini voices (gemini-3.8-flash-tts).",
+  "roles": {
+    "narrator": {
+      "candidates": [
+        {
+          "key": "narrator_1",
+          "engine": "gemini",
+          "voice": "achernar",
+          "label": "Gemini Achernar: American, soft, calm, higher pitch"
+        },
+        {
+          "key": "narrator_2",
+          "engine": "gemini",
+          "voice": "en-us-assistant-3",
+          "label": "Gemini en-us-assistant-3: American (Northwest), 22, crisp"
+        },
+        {
+          "key": "narrator_3",
+          "engine": "gemini",
+          "voice": "en-us-training-8",
+          "label": "Gemini en-us-training-8: American (Gulf Coast), 23, intimate"
+        },
+        {
+          "key": "narrator_4",
+          "engine": "gemini",
+          "voice": "vindemiatrix",
+          "label": "Gemini Vindemiatrix: American, gentle, mild"
+        },
+        {
+          "key": "narrator_5",
+          "engine": "gemini",
+          "voice": "en-us-gero",
+          "label": "Gemini en-us-gero: American (Inland South), 22, a young man, clear and friendly"
+        },
+        {
+          "key": "narrator_6",
+          "engine": "gemini",
+          "voice": "en-us-rina",
+          "label": "Gemini en-us-rina: American (Inland South), 24, relaxed"
+        },
+        {
+          "key": "narrator_7",
+          "engine": "gemini",
+          "voice": "en-us-tutor-10",
+          "label": "Gemini en-us-tutor-10: American (Inland South), 22, natural and clear"
+        }
+      ],
+      "lines": [
+        {
+          "id": "N1",
+          "text": "If you saw what I do to Renée, you'd think I hate my little sister.",
+          "style": "A young person speaking quietly and close, confiding in a friend late at night. Conversational, unhurried, almost tender, with a small fond smile on 'my little sister'. No drama, no menace, no whisper.",
+          "tag": "[softly, fondly, conversational]"
+        },
+        {
+          "id": "N2",
+          "text": "I didn't let her cat out because I hate her.",
+          "style": "Plain and light, a little amused at being misunderstood. Matter of fact, close to the microphone.",
+          "tag": "[lightly, matter of fact]"
+        },
+        {
+          "id": "N3",
+          "text": "I didn't let our mom and dad die because I hate my little sister.",
+          "style": "The same quiet, even voice, a little slower. No guilt and no relish. Simple, almost gentle.",
+          "tag": "[quietly, evenly, gentle]"
+        },
+        {
+          "id": "N4",
+          "text": "I did it so they couldn't bury her here...",
+          "style": "Very gentle and certain, as if explaining something obvious to someone she loves. The last word trails off.",
+          "tag": "[gently, tenderly]"
+        },
+        {
+          "id": "N5",
+          "text": "...like me.",
+          "style": "Two small words, soft and plain, after a breath. No sadness played. Just a fact.",
+          "tag": "[softly, plainly]"
+        }
+      ]
+    }
+  }
+}
