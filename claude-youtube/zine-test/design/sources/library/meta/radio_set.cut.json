@@ -2,7 +2,7 @@
  "id": "radio_set",
  "kind": "frame",
  "w": 1400,
- "h": 1092,
+ "h": 851,
  "method": "rectangle crop for a rounded-corner frame",
- "note": ""
+ "note": "a table of radio parts and wires; no single outline to cut"
 }

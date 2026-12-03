@@ -1,0 +1,8 @@
+{
+ "id": "street_scene",
+ "kind": "frame",
+ "w": 1376,
+ "h": 1137,
+ "method": "rectangle crop for a rounded-corner frame",
+ "note": "a busy street; crowd and buildings in one picture"
+}

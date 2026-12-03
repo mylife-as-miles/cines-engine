@@ -1,8 +1,0 @@
-{
- "id": "lunar_module_orbit",
- "kind": "cutout",
- "w": 985,
- "h": 1261,
- "method": "threshold",
- "note": ""
-}

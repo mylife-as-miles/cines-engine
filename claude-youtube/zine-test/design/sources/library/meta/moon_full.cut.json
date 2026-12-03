@@ -1,8 +1,8 @@
 {
  "id": "moon_full",
  "kind": "cutout",
- "w": 1262,
- "h": 1264,
- "method": "circle",
+ "w": 1268,
+ "h": 1231,
+ "method": "threshold",
  "note": ""
 }

@@ -1,0 +1,8 @@
+{
+ "id": "oil_lamps",
+ "kind": "cutout",
+ "w": 1278,
+ "h": 836,
+ "method": "threshold",
+ "note": "lamp bodies traced by hand, rods by threshold"
+}
