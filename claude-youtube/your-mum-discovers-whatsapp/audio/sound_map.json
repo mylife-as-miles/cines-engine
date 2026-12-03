@@ -1578,10 +1578,12 @@
    "file": "angelic"
   },
   "meow": {
-   "rel_db": -15.0,
+   "rel_db": -12.0,
    "align": "start",
    "class": "story",
-   "file": "meow"
+   "file": "meow",
+   "after_speech": 0.6,
+   "why": "the waving cat, in the 1.1 s pause after \"cat.\" (44.05 s), raised to about 9.5 dB under the voice as heard"
   },
   "card_whoosh": {
    "rel_db": -20.0,
@@ -1711,10 +1713,12 @@
    "file": "referee_whistle"
   },
   "crowd_cheer": {
-   "rel_db": -15,
+   "rel_db": -9.5,
    "align": "start",
    "class": "story",
-   "file": "crowd_cheer"
+   "file": "crowd_cheer",
+   "after_speech": 0.4,
+   "why": "the scoreboard crowd, in the pause after \"sport.\" (91.85 s; the whistle stays on the word), raised to about 9.5 dB under the voice as heard"
   },
   "dial": {
    "rel_db": -13.0,
@@ -1779,16 +1783,19 @@
    "file": "click"
   },
   "kettle_whistle": {
-   "rel_db": -12.5,
+   "file": "kettle_swell",
+   "rel_db": -11.0,
    "align": "start",
    "class": "story",
-   "file": "kettle"
+   "why": "the kettle swells under \"kettle,\" into the 0.33 s pause before \"a door\" (its peak at 0.52 s lands at about 127.2 s), raised to about 9.5 dB under the voice as heard"
   },
   "door_slam": {
    "rel_db": -9.0,
    "align": "start",
    "class": "story",
-   "file": "door_slam"
+   "file": "door_slam",
+   "after_speech": 0.5,
+   "why": "the door bangs in the pause after \"door,\" (127.9 s), not under the word"
   },
   "rice_bubble": {
    "rel_db": -19.5,
@@ -2040,6 +2047,13 @@
    "align": "start",
    "class": "impact",
    "file": "ominous"
+  },
+  "kettle_swell": {
+   "file": "kettle_swell",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "why": "the kettle swells under \"kettle,\" into the 0.33 s pause before \"a door\" (its peak at 0.52 s lands at about 127.2 s), raised to about 9.5 dB under the voice as heard"
   }
  },
  "aliases": {

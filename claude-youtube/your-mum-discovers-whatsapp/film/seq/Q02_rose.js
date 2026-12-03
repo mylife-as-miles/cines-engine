@@ -11,7 +11,7 @@
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
     msg: W('message one'), six: W('six'), morning: W('morning'), phone: W('your phone'), buzzes: W('buzzes'), picture: W('it is a picture'), sparkling: W('sparkling'), rose: W('rose'),
-    glitter: W('glitter'), sky: W('sky'), fromSky: W('from the sky'), across: W('across'), font: W('font'), y1998: W('1998'), good: W('good morning'), have: W('have a blessed'), day: Wend('day'),
+    glitter: W('glitter'), sky: W('sky'), fromSky: W('from the sky'), across: W('across'), font: W('font'), y1998: W('1998'), y1998End: W('1998') + 0.75, good: W('good morning'), have: W('have a blessed'), day: Wend('day'),
     she: W('she sent it to you'), you: W('you', { after: W('she sent it to you') + 0.4 }), sent2: W('she sent it to the family'), group: W('family group'), sent3: W('and she sent'), number: W('number'), notSure: W('not sure'),
     man: W('that man'), very: W('very'), blessed2: W('blessed', 2), tomorrow: W('tomorrow'), comes: W('comes again'), withA: W('with a waving'), cat: W('cat'), next: FILM.W('message two'),
   };
@@ -29,6 +29,19 @@
     if (bz) { const jx = Math.sin(t * 90) * 3; c.prop('phoneFlat', { x: ph.x + jx, y: ph.y - 4, s: 0.9, glow: 1 }); c.prop('buzz', { x: ph.x, y: ph.y - 10, rx: 70, t }); }
   }
 
+  // the rose's word-art: GOOD MORNING lands on "font from 1998", HAVE A BLESSED DAY on its words
+  function wordart(c) { const t = c.t; MUM.picFull(c, 'rose', { t, text: 0.5 * seg(t, T.font, T.y1998 + 0.5) + 0.5 * seg(t, T.have, T.day + 0.2) }); c.g.save(); c.g.globalAlpha = 0.8; MUM.glitter(c.g, 0, -40, 1920, 1120, t + 3, 70); c.g.restore(); }
+  // you in bed at dawn, one eye open on the phone's pink glare, glitter drifting over you
+  function glare(c, cam, expr) {
+    const t = c.t; c.camera(cam); MUM.bedroom(c, SO);
+    const a = c.anchor('bedroom', 'lie', [880, 672, 0.9]), ph = c.anchor('bedroom', 'phone', [300, 478, 1]), g = c.g;
+    g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, a.y + 40 + 2000); g.clip();
+    MUM.you(c, { x: a.x, y: a.y, s: a.s || 0.9, face: -1, pose: 'lie', expr, faceOver: { eyeR: { lid: 0.92 } }, look: [-0.8, -0.3], shadow: false, blinks: [c.shot.at + 0.8] });
+    g.restore(); MUM.bedroomFront(c, SO); c.prop('phoneFlat', { x: ph.x, y: ph.y - 4, s: 0.9, glow: 1 });
+    g.save(); g.globalCompositeOperation = 'screen'; const pul = 0.9 + 0.1 * Math.sin(t * 7), gr = g.createRadialGradient(ph.x, ph.y - 30, 10, ph.x, ph.y - 30, 460); gr.addColorStop(0, `rgba(255,150,210,${0.6 * pul})`); gr.addColorStop(1, 'rgba(255,150,210,0)'); g.fillStyle = gr; g.fillRect(ph.x - 520, ph.y - 520, 1040, 1040); g.restore();
+    MUM.glitter(g, 200, 300, 700, 500, t, 40);
+  }
+
   FILM.seq({
     id: 'Q02', title: 'Message one: the rose', chapter: 'Message one: the rose', from: T.msg,
     sound(S) {
@@ -36,7 +49,7 @@
       S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.msg + 0.9, { x: 1400 });
       S.bed('dawn_birds', T.six, T.picture, { level: -26 }); S.cue('clock_tick', T.six, { x: 1260 });
       S.cue('buzz', T.buzzes, { x: 300 }); S.cue('groan', T.buzzes + 0.5, { x: 620 });
-      S.cue('sparkle', T.sparkling + 0.1, { x: 960 }); S.cue('glitter_fall', T.glitter, { x: 960 }); S.cue('wordart_pop', T.y1998, { x: 960 }); S.cue('wordart_pop', T.have, { x: 960 });
+      S.cue('sparkle', T.sparkling + 0.1, { x: 960 }); S.cue('glitter_fall', T.glitter, { x: 960 }); S.cue('wordart_pop', T.font, { x: 960 }); S.cue('squint_groan', T.y1998End + 0.2, { x: 620 }); S.cue('wordart_pop', T.have, { x: 960 });
       S.cue('tick', T.you, { x: 560 }); S.cue('group_ping', T.group, { x: 1400 }); S.cue('group_ping', T.group + 0.5, { x: 1400 }); S.cue('question', T.notSure, { x: 560 });
       S.cue('glitter_fall', T.man, { x: 990 }); S.cue('angelic_chord', T.blessed2, { x: 990 });
       S.cue('clock_tick', T.tomorrow, { x: 1260 }); S.cue('buzz', T.comes, { x: 300 }); S.cue('meow', T.cat, { x: 960 });
@@ -56,20 +69,13 @@
           if (t > T.sparkling) GFX.sparkles(c.g, 960, 380, 330, t, 9, '#FFFFFF');
         } },
       { at: T.fromSky, name: 'you in bed, one eye open on the glowing phone, glitter drifting over you', in: 'cut', push: { from: 1.0, to: 1.06, x: 700, y: 520 },
-        draw(c) {
-          const t = c.t; c.camera({ x: 700, y: 520, zoom: 1.45 }); MUM.bedroom(c, SO);
-          const a = c.anchor('bedroom', 'lie', [880, 672, 0.9]), ph = c.anchor('bedroom', 'phone', [300, 478, 1]), g = c.g;
-          g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, a.y + 40 + 2000); g.clip();
-          MUM.you(c, { x: a.x, y: a.y, s: a.s || 0.9, face: -1, pose: 'lie', expr: 'tired', faceOver: { eyeR: { lid: 0.92 } }, look: [-0.8, -0.3], shadow: false, blinks: [T.fromSky + 0.8] });
-          g.restore(); MUM.bedroomFront(c, SO); c.prop('phoneFlat', { x: ph.x, y: ph.y - 4, s: 0.9, glow: 1 });
-          g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(ph.x, ph.y - 30, 10, ph.x, ph.y - 30, 420); gr.addColorStop(0, 'rgba(255,150,210,0.55)'); gr.addColorStop(1, 'rgba(255,150,210,0)'); g.fillStyle = gr; g.fillRect(ph.x - 500, ph.y - 500, 1000, 1000); g.restore();
-          MUM.glitter(g, 200, 300, 700, 500, t, 40);
-        } },
-      { at: T.across, name: 'across the middle, in a font from 1998: GOOD MORNING lands letter by letter, then HAVE A BLESSED DAY', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 560 },
-        draw(c) {
-          const t = c.t; MUM.picFull(c, 'rose', { t, text: 0.5 * seg(t, T.y1998 - 0.1, T.good + 0.5) + 0.5 * seg(t, T.have, T.day + 0.2) });
-          c.g.save(); c.g.globalAlpha = 0.8; MUM.glitter(c.g, 0, -40, 1920, 1120, t + 3, 70); c.g.restore();
-        } },
+        draw(c) { glare(c, { x: 700, y: 520, zoom: 1.45 }, 'tired'); } },
+      { at: T.across, name: 'across the middle, in a font from 1998: GOOD MORNING lands letter by letter', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 560 },
+        draw(c) { wordart(c); } },
+      { at: T.y1998End, name: 'you in bed squinting at the glare of the screen, one eye open', in: 'cut', push: { from: 1.0, to: 1.05, x: 620, y: 520 },
+        draw(c) { glare(c, { x: 640, y: 540, zoom: 1.75 }, 'squint'); } },
+      { at: T.good, name: 'back to the rose: HAVE A BLESSED DAY lands under it', in: 'cut', push: { from: 1.04, to: 1.09, x: 960, y: 620 },
+        draw(c) { wordart(c); } },
       { at: T.she, name: 'Mum in her kitchen sends it: SENT TO My son (a tick)', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 700, y: 480 },
         draw(c) {
           const t = c.t; c.camera({ x: 900, y: 500, zoom: 1.3 }); MUM.kitchen(c, {});

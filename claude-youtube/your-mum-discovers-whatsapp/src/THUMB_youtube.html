@@ -230,10 +230,10 @@ window.addEventListener('load', async () => {
     g.save(); g.clip(p); g.lineWidth = 4; g.strokeStyle = rgba(INK, 0.4); g.beginPath(); g.ellipse(cx, rimY + 26, a, b, 0, 0.12, PI - 0.12, false); g.stroke();
     g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill(rr(cx - a * 0.72, rimY + b + 22, 18, baseY - rimY - b - 46, 9)); g.restore();
   }
-  // a curl of steam: a soft white ribbon rising from (x, y), h tall
-  function steamCurl(x, y, h, k, lw) {
-    const p = new Path2D(); p.moveTo(x, y); p.bezierCurveTo(x - 46 * k, y - h * 0.3, x + 52 * k, y - h * 0.42, x + 4 * k, y - h * 0.7); p.bezierCurveTo(x - 30 * k, y - h * 0.88, x + 22 * k, y - h * 1.02, x + 30 * k, y - h * 0.84);
-    g.save(); g.lineCap = 'round'; g.lineWidth = lw + 9; g.strokeStyle = 'rgba(120,40,30,0.35)'; g.stroke(p); g.lineWidth = lw; g.strokeStyle = '#FFFFFF'; g.stroke(p); g.restore();
+  // a wisp of steam: a soft white S rising from (x, y), h tall, swaying a px
+  function steamWisp(x, y, h, a, lw) {
+    const p = new Path2D(); p.moveTo(x, y); p.bezierCurveTo(x + a, y - h * 0.3, x - a, y - h * 0.62, x + a * 0.25, y - h);
+    g.save(); g.lineCap = 'round'; g.lineWidth = lw + 9; g.strokeStyle = 'rgba(120,40,30,0.38)'; g.stroke(p); g.lineWidth = lw; g.strokeStyle = '#FFFFFF'; g.stroke(p); g.restore();
   }
   function drawB() {
     const BX = D('bx', 1320), BY = D('by', 600);
@@ -248,7 +248,7 @@ window.addEventListener('load', async () => {
     const Y = POV.figure(g, 'hero', { x: YX, y: YY, scale: YS, facing: -1, pose: 'stand', lw: FLW, expr: 'scared', sweat: 1, sweatPhase: D('sp', 0.15), turn: D('ytu', 0.2), look: [D('ylx', 0.6), D('yly', 0.55)],
       phoneScreen: miniChat,
       override: { head: { tilt: D('yti', 0.05) },
-        armL: { ik: [D('clx', -24), D('cly', -150)], bend: 1, ul: 1, fl: 1, hand: Q.get('ch') || 'hold', flip: 1, hrot: D('chr', 0.25), hs: 1.14 },
+        armL: { ik: [D('clx', -24), D('cly', -150)], bend: 1, ul: 1, fl: 1, hand: Q.get('ch') || 'open', flip: 1, hrot: D('chr', 0.25), hs: 1.14 },
         armR: { ik: [D('phx', 178), D('phy', -148)], bend: 1, ul: 0.95, hand: 'hold', flip: 1, hrot: -0.35 },
         prop: { k: 'phone', hand: 'R', along: 42, off: [4, 0], a: 0.24, s: D('yps', 1.7), screen: 1 } } });
     if (Y.phone) { const [px, py] = Y.phone; ticks(px, py, [[PI * 0.92, 92, 122], [PI * 1.06, 96, 130], [PI * 1.2, 92, 122], [-0.25, 92, 122], [-0.1, 96, 130], [0.06, 92, 122]], 8); }
@@ -263,8 +263,8 @@ window.addEventListener('load', async () => {
     potBack(PCX, rimY, PA, PB);
     const M = POV.figure(g, 'mum', { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_show', lw: FLW, expr: 'serene', turn: D('mtu', 0.1), phoneScreen: miniChat,
       override: { head: { tilt: D('mti', 0.07), nod: D('mno', 0.08) }, prop: { s: D('mps', 1.5) },
-        armR: { ik: ikW(MX, MY, msc, 1, PCX + D('shx', -52), rimY + D('shy', -66)), bend: D('sbd', 1), ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: D('shr', -0.4) } },
-      drawProp: (gg, J, F) => POV.spoon(gg, J.armR.Wr[0] + D('spx', 10), J.armR.Wr[1] + D('spy', 6), { a: PI - D('spa', 0.3), s: D('sps', 1.0), lw: F.lw * 0.9 }) });
+        armR: { ik: ikW(MX, MY, msc, 1, PCX + D('shx', -30), rimY + D('shy', -110)), bend: D('sbd', -1), ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: D('shr', 0.2) } },
+      drawProp: (gg, J, F) => POV.spoon(gg, J.armR.Wr[0] + D('spx', 10), J.armR.Wr[1] + D('spy', 6), { a: PI - D('spa', 0.1), s: D('sps', 1.0), lw: F.lw * 0.9 }) });
     // the worktop, the cooker and the pot on it
     shade(rr(-20, CT + 30, D('cx1', 1060) + 20, 200, 0), '#5E9E9F', '#4F8889', rr(-20, CT + 30, 1200, 22, 0), FLW);
     [260, 500].forEach(x => line([[x, CT + 52], [x, H + 10]], 4.5)); [200, 320].forEach(x => fs(circ(x, CT + 80, 9), '#F4E3C3', 4));
@@ -273,11 +273,11 @@ window.addEventListener('load', async () => {
     shade(rr(-30, CT, D('cx1', 1060) + 44, 36, 8), '#D9A06A', '#BD8456', rr(-30, CT + 22, 1200, 20, 0), FLW);
     fs(rr(PCX - 168, CT - 8, 336, 14, 7), '#3D3F48', FLW * 0.8);
     potFront(PCX, rimY, PA, PB, baseY);
-    steamCurl(PCX + D('stx', 46), rimY - 10, D('sth', 190), 1, D('stw', 17)); steamCurl(PCX - 40, rimY - 4, D('sth', 190) * 0.62, -0.8, D('stw', 17) * 0.8);
+    steamWisp(PCX + D('stx', 64), rimY - 4, D('sth', 200), 40, D('stw', 17)); steamWisp(PCX + D('stx', 64) - 62, rimY - 96, D('sth', 200) * 0.6, -30, D('stw', 17) * 0.82); steamWisp(PCX + D('stx', 64) + 54, rimY - 60, D('sth', 200) * 0.44, 24, D('stw', 17) * 0.7);
 
     // the message itself, across the top: a cream bubble, no question mark, no reason
-    const bx = D('qx', 150), by = D('qy', 44), bw = D('qw', 1620), bh = D('qh', 250), tip = M.phone ? [M.phone[0] + D('tpx', 30), M.phone[1] - D('tpy', 110)] : [360, 420];
-    const bp = bubblePath(bx, by, bw, bh, D('qr', 104), bx + D('tb0', 150), bx + D('tb1', 330), tip);
+    const bx = D('qx', 150), by = D('qy', 44), bw = D('qw', 1620), bh = D('qh', 250), tip = M.phone ? [M.phone[0] + D('tpx', -30), M.phone[1] - D('tpy', 380)] : [360, 420];
+    const bp = bubblePath(bx, by, bw, bh, D('qr', 104), bx + D('tb0', 90), bx + D('tb1', 250), tip);
     g.save(); g.translate(10, 16); fs(bp, 'rgba(70,10,20,0.35)'); g.restore();
     shade(bp, CHAT.them, CHAT.themSh, rr(bx - 20, by + bh - 40, bw + 40, 60, 0)); g.save(); g.clip(bp); fs(rr(bx, by + bh - 6, bw, 400, 0), CHAT.them); g.restore(); fs(bp, null, 10);
     hookLine([['CALL ME.', Q.get('tc') ? '#' + Q.get('tc') : '#FF5548']], bx + bw / 2, by + bh / 2 + D('ts', 206) * 0.355, D('ts', 206), { drop: 'rgba(120,70,30,0.35)', stroke: 0.17 });
@@ -340,7 +340,7 @@ window.addEventListener('load', async () => {
     g.restore();
   }
   function drawC() {
-    const FY = D('fy', 932), MX = D('mx', 960), MHY = D('mhy', 500), MS = D('ms', 1.46), MY = feetY('mum', MHY, MS), msc = MS * 0.965;
+    const FY = D('fy', 946), MX = D('mx', 960), MHY = D('mhy', 500), MS = D('ms', 1.46), MY = feetY('mum', MHY, MS), msc = MS * 0.965;
     const PHY = MHY + 96 * msc;                                         // the phone, flat under her mouth
     burst(MX, PHY - 30, '#3F9DB0', '#52ABBC', 30, 0.02);
     glow(MX, PHY - 30, 820, '#E8FBFF', 0.5);
@@ -353,19 +353,21 @@ window.addEventListener('load', async () => {
     POV.kettle(g, (KX0 + KX1) / 2 - D('kdx', 20), KT - 12, D('ks', 1.32), { steam: 1, whistle: 1, t: D('kti', 0.85), lw: FLW * 0.9 });
 
     // Dad leans in round the open kitchen door, mid-question about rice
-    const WX = D('wx', 1752), DS = D('ds', 0.86);
+    const WX = D('wx', 1752), DS = D('ds', 0.88);
     const d0 = POV.figure(dry, 'dad', { x: 0, y: 0, scale: DS, pose: 'lean_in', facing: -1 });
+    g.save(); g.beginPath(); g.rect(0, 0, W, FY - 40); g.clip();
     const DD = POV.figure(g, 'dad', { x: WX - d0.frameEdge[0] + D('ddx', 0), y: FY + D('ddy', 20), scale: DS, pose: 'lean_in', facing: -1, frameX: WX, lw: FLW * 0.92, expr: 'hopeful', mouth: D('dmo', 0.7), look: [D('dlx', 0.8), D('dly', 0.15)] });
+    g.restore();
     fs(ellp(WX + 110, FY + 6, 150, 13), 'rgba(120,60,30,0.3)');
     shade(rr(WX, -20, W - WX + 40, FY + 20, 0), '#C98A55', '#B0743F', rr(WX, -20, 24, FY + 30, 0), FLW);
     [[70, 250], [360, 300], [700, 190]].forEach(([y0, h]) => shade(rr(WX + 62, y0, 300, h, 8), '#B67A48', '#A36B3D', rr(WX + 62, y0, 300, 18, 0), FLW * 0.6));
     fs(circ(WX + 34, D('kny', 640), 15), '#F4BF54', 5);
     // his question: a bowl of rice
-    { const hx = DD.head[0], hy = DD.head[1], R = DD.headR, br = D('rbr', 92), bx = hx - R * D('rbx', 1.5), by = hy - R * D('rby', 1.75);
-      const tail = poly([[bx + br * 0.1, by + br * 0.6], [hx - R * 0.62, hy - R * 0.98], [bx + br * 0.7, by + br * 0.2]]);
+    { const hx = DD.head[0], hy = DD.head[1], R = DD.headR, br = D('rbr', 96), bx = hx - R * D('rbx', 2.45), by = hy - R * D('rby', 0.5);
+      const tail = poly([[bx + br * 0.62, by + br * 0.62], [hx - R * 0.98, hy + R * 0.3], [bx + br * 1.02, by + br * 0.05]]);
       const bub = ellp(bx, by, br * 1.2, br * 0.98);
       g.save(); g.translate(7, 10); fs(bub, 'rgba(20,60,70,0.28)'); g.restore();
-      fs(tail, '#FFFFFF', FLW * 0.9); fs(bub, '#FFFFFF', FLW * 0.9); g.save(); g.clip(bub); g.translate(0, -6); fs(tail, '#FFFFFF'); g.restore();
+      fs(tail, '#FFFFFF', FLW * 0.9); fs(bub, '#FFFFFF', FLW * 0.9); g.save(); g.clip(bub); g.translate(-8, -6); fs(tail, '#FFFFFF'); g.restore();
       SETS.mumIcon(g, 'rice', bx - br * 0.24, by + br * 0.04, br * 0.56, 0);
       txt('?', bx + br * 0.66, by + br * 0.04, br * 1.05, CHAT.navy); }
 

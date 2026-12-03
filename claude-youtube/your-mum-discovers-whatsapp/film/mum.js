@@ -373,7 +373,7 @@
     const out = m.who === 'me', t = o.t || 0, fill = out ? C.tealPale : '#FFFFFF';
     rr(g, x, y, b.w, b.h, 30); inked(g, fill, 3.5);
     let yy = y + 14;
-    if (m.forwarded) { forwardGlyph(g, x + 40, yy + 26, 0.8); text(g, 'Forwarded many times', x + 70, yy + 26, { size: 40, weight: 800, align: 'left', color: C.grey, maxW: b.w - 90 }); yy += 64; }
+    if (m.forwarded) { forwardGlyph(g, x + 40, yy + 26, 0.8); text(g, 'Forwarded ×999', x + 70, yy + 26, { size: 40, weight: 800, align: 'left', color: C.grey, maxW: b.w - 90 }); yy += 64; }
     if (m.who && m.who !== 'mum' && m.who !== 'me' && o.group) { const NC = { Dad: '#3E6FA6', Sis: '#C0364A', Aunt: '#7B4E9E', Cousin: '#3E8A5A', Mum: '#D9733B' }; text(g, m.who, x + 26, yy + 22, { size: 42, weight: 900, align: 'left', color: NC[m.who] || C.teal }); yy += 54; }
     if (m.img) { const iw = b.w - 28, ih = iw * 0.86; MUM.image(g, m.img, x + 14, yy, iw, ih, { t, text: m.imgText == null ? 1 : m.imgText }); yy += ih + 14; }
     if (m.voice) { const vy = yy + 62; ell(g, x + 70, vy, 44, 44); inked(g, C.teal, 3.5); g.beginPath(); g.moveTo(x + 58, vy - 22); g.lineTo(x + 92, vy); g.lineTo(x + 58, vy + 22); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill(); wave(g, x + 130, vy, b.w - 290, 70, 18, m.lit || 0, 4); text(g, m.voice, x + b.w - 26, vy, { size: 52, weight: 900, align: 'right', color: INK }); yy += 130; }

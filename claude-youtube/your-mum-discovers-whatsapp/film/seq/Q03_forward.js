@@ -1,5 +1,5 @@
 /* Q03 · MESSAGE TWO: THE FORWARD ("Message two" to "Message 3")
-   MESSAGE 2: the forward lands in Mum's thread, "Forwarded many times". The forward card: a lemon with a halo and sparkles; "Share with
+   MESSAGE 2: the forward lands in Mum's thread, forwarded ×999. The forward card: a lemon with a halo and sparkles; "Share with
    everyone you love": hearts float up. "Everything?": you, deadpan on the sofa. "Everything.": Mum nods, very serious, her glass of
    lemon water in hand. Last week's forward (LAST WEEK, a stormy lemon) beside this week's (THIS WEEK, the haloed lemon); last week's is
    struck out. "Same mum, same phone, different forward": Mum serene, sipping lemon water, the camera punching in on each beat. "And at
@@ -35,7 +35,7 @@
       S.cue('contacts_pop', T.ten2, { x: 960 }); S.cue('shrink', T.people2 + 0.1, { x: 960 });
     },
     shots: [
-      { at: T.msg, name: 'MESSAGE 2: the forward lands in Mum\'s thread, "Forwarded many times"', in: 'cut', push: { from: 1.0, to: 1.03 },
+      { at: T.msg, name: 'MESSAGE 2: the forward lands in Mum\'s thread, forwarded ×999', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { MUM.msgShot(c, 2, { arrive: T.forwarded, clock: '7:12' }); } },
       { at: T.drinking, name: 'the forward card: a lemon with a halo and sparkles; "share with everyone you love": hearts float up', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06 },
         draw(c) {

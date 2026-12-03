@@ -99,7 +99,7 @@
      'thread'  o.name ('Mum'), o.status ('online'), the avatar slot o.avatar(g, x, y, r) (else o.who: a cast id's portrait, else an initial),
                o.messages [{from 'them'|'me', kind 'text'|'image'|'voice'|'forward', k (pops in), ...}] newest at the bottom: text {text};
                image {img: a SETS.mumPic kind ('rose' default) or draw(g, x, y, w, h), aspect (h/w, 1), text (a caption)}; voice {dur '9:00',
-               progress 0..1 (the head moves; the label shows the elapsed time), playing}; forward {label ('Forwarded many times'), text, img |
+               progress 0..1 (the head moves; the label shows the elapsed time), playing}; forward {label ('Forwarded'), count ('×999', a comic counter pill; '' none), text, img |
                draw, aspect}; and on any: read (me), react 'heart' (+ reactK), star 0..1 (a gold star: kept), who (group sender). o.typing,
                o.draft, o.scroll (px, smooth: scrolled back through the history, clamped at the oldest message, a thumb shows; also in
                'typing' and 'group'). Text 64 px, labels 46: a 9:00 note and a short line, or one picture, fill the screen.
@@ -133,8 +133,8 @@
    Cards (SETS.<card>(g, x, y, scale, o); titles >= 64 px, lines >= 48 px on screen, the card grows instead of shrinking):
      messageCard {n, alarm (red, pulsing: message 3), glow 0..1 (message 5), thump 0..1, icon, label ('MESSAGE'), compact (icon and number
                only: the fan of five)}: the running gag; the badge pops a beat after the card, the same every time, at one fixed width.
-     forwardCard {label, text, sub, img | draw, image false, crossed 0..1 (greyed, struck, crossed out), tag ('LAST WEEK'), tagK}.
-     chainCard {title ('Send this to 10 people'), sub, sent 0..10 (contact circles fill), contacts false, time (the black cat's tail, blink)}.
+     forwardCard {label ('Forwarded': one curved arrow, never the real app's wording or double arrow), count ('×999'), text, sub, img | draw, image false, crossed 0..1 (greyed, struck, crossed out), tag ('LAST WEEK'), tagK}.
+     chainCard {title ('Send this to 10 people'), sub, label, count (the forward label as forwardCard), sent 0..10 (contact circles fill), contacts false, time (the black cat's tail, blink)}.
      heartMonitor {bpm, time, label ('HEART RATE'), scoreboard (or variant 'scoreboard': amber bulbs, LIVE, chasing lights), record 0..1}.
      thoughtBubble {icon (a mumIcon kind or a function), label, tail [dx, dy] (to the thinker's head), time}.
      bossBar {label ('VOICE NOTE'), sub ('9:00'), hp 0..1, ghost, hit 0..1, time} (default centre (960, 150)).
@@ -7020,11 +7020,22 @@
   }
   function chTime(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
   function chSecs(s) { if (typeof s === 'number') return s; const m = /(\d+):(\d+)/.exec(String(s || '')); return m ? +m[1] * 60 + +m[2] : 0; }
-  function fwdIcon(g, x, y, s, col) {   // two curved arrows: "forwarded"
-    g.save(); g.translate(x, y); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = 5;
-    for (const dx of [-9, 9]) { g.beginPath(); g.moveTo(dx - 14, 12); g.quadraticCurveTo(dx - 12, -6, dx + 8, -6); g.stroke(); g.beginPath(); g.moveTo(dx + 1, -14); g.lineTo(dx + 10, -6); g.lineTo(dx + 1, 2); g.stroke(); }
+  function fwdIcon(g, x, y, s, col) {   // one curved arrow: "forwarded" (never the real app's double arrow)
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(-18, 14); g.quadraticCurveTo(-16, -7, 10, -7); g.stroke(); g.beginPath(); g.moveTo(0, -17); g.lineTo(12, -7); g.lineTo(0, 3); g.stroke();
     g.restore();
   }
+  // the forward label: the arrow, "Forwarded", and a comic counter pill ('×999'); returns its width. (x, y) = the arrow's centre
+  const FWD_COUNT = '\u00d7999';
+  function fwdLabel(g, x, y, px, col, label, count, s) {
+    fwdIcon(g, x, y, s || px / 37, col); g.font = font('italic 800', px); g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const lw = g.measureText(label).width; g.fillText(label, x + px * 0.98, y + 2);
+    if (!count) return px * 0.98 + lw;
+    const cpx = Math.round(px * 0.88), cw = ycMeasure(g, count, cpx, 1000) + cpx * 0.7, ch = cpx * 1.2, cx = x + px * 0.98 + lw + px * 0.3 + cw / 2;
+    g.save(); g.translate(cx, y + 1); g.rotate(-0.07); rrP(g, -cw / 2, -ch / 2 + 4, cw, ch, ch / 2); paint(g, '#B93A33', 3); rrP(g, -cw / 2, -ch / 2, cw, ch, ch / 2); paint(g, '#E5534B', 3); ycText(g, count, 0, 2, cpx, 1000, '#FFFFFF'); g.restore();
+    return px * 0.98 + lw + px * 0.3 + cw;
+  }
+  function fwdWidth(g, px, label, count) { return px * 0.98 + ycMeasure(g, label, px, 800) + (count ? px * 0.3 + ycMeasure(g, count, Math.round(px * 0.88), 1000) + Math.round(px * 0.88) * 0.7 : 0); }
   function chMsg(m) {
     if (typeof m === 'string') return { from: 'them', kind: 'text', text: m };
     m = Object.assign({}, m || {}); if (m.from == null) m.from = m.who === 'me' ? 'me' : 'them';
@@ -7043,7 +7054,7 @@
       if (m.kind === 'voice') return Object.assign(L, { w: cap, h: nameH + 184 });
       let h = nameH + padY, w = named ? ycMeasure(g, m.who, 52, 900) + padX * 2 : 0;
       const img = m.kind === 'image' || ((m.kind === 'forward') && (m.img || m.draw));
-      if (m.kind === 'forward') { g.font = font('italic 800', LBL); L.label = ycWrap(g, m.label || 'Forwarded many times', cap - padX * 2 - 50, 2); L.labelY = h; h += L.label.length * 54 + 6; w = Math.max(w, Math.max(...L.label.map(l => g.measureText(l).width)) + 50 + padX * 2); }
+      if (m.kind === 'forward') { L.label = m.label == null ? 'Forwarded' : String(m.label); L.count = m.count == null ? FWD_COUNT : String(m.count || ''); L.labelY = h; h += 62; w = Math.max(w, fwdWidth(g, LBL, L.label, L.count) + 18 + padX * 2); }
       if (img) { L.imgY = h - padY + 14; L.iw = cap - 28; L.ih = Math.round(L.iw * (m.aspect || 1)); h = L.imgY + L.ih + 14 + (m.text ? padY - 6 : 0); w = cap; }
       if (m.text || (!img && m.kind !== 'forward')) { g.font = font(700, TS); L.lines = ycWrap(g, m.text || '', cap - padX * 2 - dotsW, m.maxLines || 5); L.textY = h; h += L.lines.length * LH; w = Math.max(w, Math.max(0, ...L.lines.map(l => g.measureText(l).width)) + padX * 2 + dotsW); }
       else L.lines = [];
@@ -7078,7 +7089,7 @@
         const tot = chSecs(m.dur), lab = m.label != null ? m.label : (p > 0 && tot ? chTime(Math.round(tot * p)) : String(m.dur));
         g.fillStyle = '#3B4760'; g.font = font(900, 60); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, wx0, by + L.nameH + 142);
       } else {
-        if (L.label) { fwdIcon(g, bx + padX + 18, by + L.labelY + 26, 1.25, CHAT.fwd); g.fillStyle = CHAT.fwd; g.font = font('italic 800', LBL); g.textAlign = 'left'; g.textBaseline = 'middle'; L.label.forEach((l, j) => g.fillText(l, bx + padX + 50, by + L.labelY + 26 + j * 54)); }
+        if (L.label != null) fwdLabel(g, bx + padX + 18, by + L.labelY + 28, LBL, CHAT.fwd, L.label, L.count);
         if (L.iw) {
           const ix = bx + 14, iy = by + L.imgY;
           g.save(); rrP(g, ix, iy, L.iw, L.ih, 24); g.clip();
@@ -7424,12 +7435,12 @@
     }
     return cardDone(g, st, w, h);
   };
-  // forwarded health tip: o.label ('Forwarded many times'), o.text ('Warm lemon water cures everything!', 64 px), o.sub ('Share with
+  // forwarded health tip: o.label ('Forwarded') and o.count ('×999', a red counter pill; '' none), o.text ('Warm lemon water cures everything!', 64 px), o.sub ('Share with
   // everyone you love', 50 px; '' none), o.img ('lemon' | 'lemonBad' | any SETS.mumPic kind) or o.draw(g, x, y, w, h) for the picture
   // (o.image: false: none), o.crossed 0..1 (greys it and two red strokes cross it out: last week's), o.tag (a pill on top, e.g. 'LAST WEEK')
   SETS.forwardCard = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const label = o.label == null ? 'Forwarded many times' : String(o.label), text = o.text == null ? 'Warm lemon water cures everything!' : String(o.text), sub = o.sub == null ? 'Share with everyone you love' : String(o.sub);
+    const label = o.label == null ? 'Forwarded' : String(o.label), count = o.count == null ? FWD_COUNT : String(o.count || ''), text = o.text == null ? 'Warm lemon water cures everything!' : String(o.text), sub = o.sub == null ? 'Share with everyone you love' : String(o.sub);
     const TF = 64, SF = 50, LBF = 52, w = 900, pic = o.image !== false, imgH = pic ? 430 : 0, padX = 52;
     g.save(); g.font = font(900, TF); const tl = ycWrap(g, text, w - padX * 2, 3); g.font = font(800, SF); const sl = sub ? ycWrap(g, sub, w - padX * 2, 2) : []; g.restore();
     const h = 44 + 64 + 20 + (pic ? imgH + 34 : 0) + tl.length * 76 + (sl.length ? 14 + sl.length * 60 : 0) + 40;
@@ -7437,7 +7448,7 @@
     const x0 = -w / 2, y0 = -h / 2, c = clamp(o.crossed || 0), time = o.time || 0;
     bubbleCard(g, w, h, CHAT.them, CHAT.themSh, -1, 56);
     let yy = y0 + 44 + 32;
-    fwdIcon(g, x0 + padX + 24, yy, 1.7, CHAT.fwd); g.font = font('italic 800', LBF); g.fillStyle = CHAT.fwd; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(label, x0 + padX + 70, yy + 2);
+    fwdLabel(g, x0 + padX + 24, yy, LBF, CHAT.fwd, label, count);
     yy += 32 + 20;
     if (pic) { const ix = x0 + 34, iw = w - 68; g.save(); rrP(g, ix, yy, iw, imgH, 28); g.clip(); if (typeof o.draw === 'function') o.draw(g, ix, yy, iw, imgH); else mumPic(g, o.img || 'lemon', ix, yy, iw, imgH, { t: time }); g.restore(); rrP(g, ix, yy, iw, imgH, 28); paint(g, null, LW.small); yy += imgH + 34; }
     g.font = font(900, TF); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle';
@@ -7463,7 +7474,7 @@
     bubbleCard(g, w, h, '#4A3466', '#33244A', 1, 56);
     for (let i = 0; i < 5; i++) { const a = time * 0.8 + i * 1.3; sparkle(g, x0 + 80 + i * 200 + Math.sin(a) * 10, y0 + h - 40 - (i % 2) * 20, 10 + 4 * Math.sin(a * 2), 'rgba(255,214,110,0.7)', 0); }
     let yy = y0 + 44 + 32;
-    fwdIcon(g, x0 + padX + 24, yy, 1.7, '#C9B8E6'); g.font = font('italic 800', 52); g.fillStyle = '#C9B8E6'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(o.label == null ? 'Forwarded many times' : String(o.label), x0 + padX + 70, yy + 2);
+    fwdLabel(g, x0 + padX + 24, yy, 52, '#C9B8E6', o.label == null ? 'Forwarded' : String(o.label), o.count == null ? FWD_COUNT : String(o.count || ''));
     yy += 32 + 30;
     g.font = font(1000, TF); g.fillStyle = '#FFE7A3'; tl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 40 + i * 86)); yy += tl.length * 86;
     if (sl.length) { yy += 10; g.font = font('italic 800', SF); g.fillStyle = '#E9DDF7'; sl.forEach((l, i) => g.fillText(l, x0 + padX, yy + 30 + i * 62)); yy += sl.length * 62; }
