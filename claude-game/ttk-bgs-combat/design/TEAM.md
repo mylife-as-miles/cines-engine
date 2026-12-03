@@ -61,7 +61,7 @@ report. Never reformat or reorder it.
 ## The shared mixer
 
 `storm/mixer.mjs` (orchestrator): `getMixer(window)` returns one AudioContext with buses `sfx` (-3 dB), `music`
-(-9 dB, ducks 9 dB under any `voice`), `voice` (0 dB), `ui` (-8 dB), a glue compressor (threshold -12, knee 12,
+(-9 dB, ducks 5 dB under any `voice`; was 9 until the round-1 review), `voice` (0 dB), `ui` (-8 dB), a glue compressor (threshold -12, knee 12,
 ratio 2) and a limiter (-3, ratio 20). Each compressor's automatic make-up gain is taken back (`COMPRESSOR_MAKEUP`),
 so the master is **unity below -12 dBFS**, -6 in gives -6.6 out, 0 dBFS gives about -2.9 (measured in Chrome).
 `await mix.unlock()`, `mix.preload(urls)`, `mix.play(url|AudioBuffer,{bus,gain(dB),pan,rate,when(s),offset,duration,loop,fadeIn})`

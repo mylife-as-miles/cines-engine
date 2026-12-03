@@ -157,3 +157,38 @@ Move logic, frame data, damage and hitboxes are untouched; only the storyboard t
 One timing change outside the storyboards, asked for by Foley: in `arsenal-curriculum-cinema.mjs` the Tome's
 "Moving on." line now opens on frame 191 instead of 181 (about 10 ticks later on screen, the slow motion has eased
 out by then), so the floor slam on frame 181 is heard clear. The text and `scholarVoiceLines` are untouched.
+
+## 4. Verification (what was looked at, and how)
+
+All review material is in `scratchpad/director/` (session scratchpad): 1280×720 GPU captures (swiftshader) of the
+real viewer, one PNG per 60 Hz tick unless noted.
+
+| Piece | Capture | Review files | Flash check |
+| --- | --- | --- | --- |
+| Intro | ticks 1–489, every tick (`final_intro/`; tick 0 is the menu before the click) | `intro_v1.mp4` (60 fps, 8.17 s), `sheet_intro_v1.jpg` (every 7th tick) | PASS: worst second 3 full-screen reversals (limit 3), red 2 swings, general 6 swings (limit) |
+| Theory of Everything | ticks 0–236, every tick | `theory_v1.mp4` (60 fps, 3.95 s), `sheet_theory_v1.jpg` (every 4th tick, cinema frame on each tile) | PASS: worst second 2 full-screen reversals, red none, general 6 swings at the release (limit) |
+
+Looked at, frame by frame where it matters:
+
+- **Intro.** The snap lands on tick 28 with the book clear of the face (ticks 26–40 one by one). The insert never
+  shows half a face except a one- to two-frame edge of the cheek at 138 while the book is whipped past it. The rival
+  faces the lens through both solo shots, and his reach arrives on 196, two ticks earlier than the 198 it landed on
+  before re-keying (`final_intro_rival/`, ticks 184–216 one by one). The glint sits on the far lens, peaking at 322.
+  VS is readable full size from 338 (the curtain covers 334–337). ROUND 1 lands on 393, FIGHT! on 448–449 with its
+  burst. The glide reaches the play camera by 489.
+- **Small type at 1:1:** THE INTELLECT ALCHEMIST, THE CHALLENGER, both tickers, the VS names, the HUD and the theory's
+  PROOF COMPLETE and slate are crisp (`crops_intro_final.png`, `crops_intro_subs.png`, `crops_theory.png`).
+- **Theory.** Wide → equation insert (slate fills the frame while ΣF=ma is written, 104–130) → wide; the impact plates
+  and the burst are never under type; the title comes after the burst.
+
+Known and left: FIGHT! at full slam size covers the tops of both heads for ticks 449–452 (they sit under it from 460).
+After ROUND 1 exits there are eight frames (440–447) of the crane wide with the dome filling the top two thirds, a
+breath before FIGHT!. The SKIP INTRO button sits over the right end of the top ticker in the faceoff. The faceoff card's
+teal field (280) and the VS card under ROUND 1 are the type plate's exits, as before.
+
+Tests: `node --test tests/storm-intro.test.mjs tests/storm-camera.test.mjs tests/storm-motion.test.mjs
+tests/bgs-curriculum-cinema.test.mjs` 55/55; with `tests/storm-score.test.mjs` 21/21 after the sync call below.
+
+Composer's request: `intro.mjs` calls `sound.sync?.(frames())` on each intro update while sound is on (next to
+`sound.stop()`). No phase or cut has been re-timed since the cue was rendered: `intro-cues.mjs` was last written at
+09:42, and `introScoreCurrent()` is `true` against the live table.
