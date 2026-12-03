@@ -5,9 +5,28 @@
 /* YOUR MUM DISCOVERS WHATSAPP · YouTube thumbnails (Test & Compare), drawn as illustrated posters with the production's kits, in the idiom of
    the series' earlier posters (i-told-one-person/src/THUMB_youtube.html). One idea each, 2 to 4 words in heavy outlined type at the top,
    nothing important in the bottom-right corner (the timestamp). Drawn at 1920x1080, delivered 1280x720. Concepts: publish/titles.md.
-     ?v=a  GOOD MORNING!!!   (work in progress)
+     ?v=a  GOOD MORNING!!!   "the rose": Mum beaming, eyes shut, glasses down her nose, her new phone held out at arm's length, her thumb just
+                             off the send button; the sparkling pink rose bursts out of the screen and glitter rains over a pink and orange
+                             dawn; "you" peek one bleary eye over the duvet, the clock beside the bed at 6:00.
+                                                                   (pairs with title 1, "Your Mum Discovers WhatsApp")
+     ?v=b  CALL ME.          "call me": the message itself in a big cream chat bubble, no question mark; Mum in her kitchen, serene, humming,
+                             stirring the pot (the answer, "Have you eaten?", in plain sight), the phone in her other hand; "you" at the
+                             office desk, scared and sweating, a hand on your chest, the heart monitor's zigzag racing behind you.
+                                                                   (pairs with title 2, "The 5 Messages Every Mum Sends")
+     ?v=c  HELLO? HELLO?     "the voice note": Mum holds the phone flat like a sandwich and shouts into it, glasses askew, bun bouncing; the
+                             voice note unspools from the phone and runs off the left edge; behind her the kettle whistles on the stove and
+                             Dad leans in round the kitchen door, mid-question about rice.
+                                                                   (pairs with title 3, "Your Mum's 9-Minute Voice Note, Explained")
+   Test & Compare runs all three under title 1; none of the titles 1 to 3 repeats a poster's words (GOOD MORNING / CALL ME / HELLO).
+   The app is generic: no real messenger's name, icon, green, ticks or wallpaper. Bubbles are the series' own cream (SETS.CHAT.them) with its
+   soft blue for the waveform and the play button; the send button is a plain white pill with an arrow (no word, no paper plane).
    node tools/shoot.js "src/THUMB_youtube.html?v=a" thumbs/thumb_a.png 1280 720 1500, then JPG (quality 92) and delete the PNG.
-   ?guide=1 marks the timestamp corner; ?grid=1 draws a 100 px grid; ?full=1 renders at 1920x1080. */
+   ?guide=1 marks the timestamp corner; ?grid=1 draws a 100 px grid; ?full=1 renders at 1920x1080. The other query numbers are the layout
+   knobs used while composing; their defaults are the delivered posters. Drawn here, not in the kits: the sunbursts, the hook type and the
+   chat bubble, the phone's screen and the fingers round it, the bed, the bedside table and clock, the worktop, cooker and open pot, the
+   steam, the notes, the desk, the heart trace, the voice-note band, the floor, the door, the rice bubble and Mum's glasses knocked askew.
+   The cast (mum, hero, dad), their poses and faces, the phones, the rose, the glitter, the spoon, the laptop, the kettle and the rice bowl
+   come live from the kits: re-render after a change to them. Contact sheet: thumbs/SHEET_thumbs.jpg (full size and 160 px wide). */
 window.addEventListener('load', async () => {
   const Q = new URLSearchParams(location.search);
   const v = (Q.get('v') || 'a').toLowerCase();
@@ -95,7 +114,7 @@ window.addEventListener('load', async () => {
   const ikW = (fx, fy, s, f, wx, wy) => [(wx - fx) * (f || 1) / s, (wy - (fy - 330 * s)) / s];
 
   // ================================================================== A · GOOD MORNING!!!
-  const RAINBOW = ['#FF6F91', '#FFA63D', '#FFE14D', '#B4E64E', '#5FC3FF', '#B58CFF'];   // the rose's "font from 1998", kept light so it reads inside the ink
+  const RAINBOW = ['#FF8FA8', '#FFB85C', '#FFEB6B', '#C9F06B', '#7FD6FF', '#C8A8FF'];   // the rose's "font from 1998", kept light so it reads inside the ink at 160 px
   // the bed "you" peeks out of: seen from its foot, the film's bed (wood, the coral duvet with its dots, the turned-down sheet).
   // (cx, cy) = the centre of his head, s = his scale
   function bedYou(cx, cy, s, RL) {
@@ -153,9 +172,9 @@ window.addEventListener('load', async () => {
     g.restore();
   }
 
-  // glitter in front of the picture, kept off the faces: holes = [[x, y, r], ...]
+  // glitter raining over the whole frame, kept off the faces (holes = [[x, y, r], ...]) and out of the timestamp's corner
   function glitterOver(holes, o) {
-    const p = new Path2D(); p.rect(0, 0, W, H); holes.forEach(([x, y, r]) => { p.moveTo(x + r, y); p.arc(x, y, r, 0, TAU); });
+    const p = new Path2D(); p.rect(0, 0, W, H); p.rect(W - 330, H - 130, 330, 130); holes.forEach(([x, y, r]) => { p.moveTo(x + r, y); p.arc(x, y, r, 0, TAU); });
     g.save(); g.clip(p, 'evenodd'); POV.glitter(g, W / 2, -60, Object.assign({ w: W + 80, h: H + 160 }, o)); g.restore();
   }
   function drawA() {
@@ -163,7 +182,7 @@ window.addEventListener('load', async () => {
     burstGrad(BX, BY, 1500, [[0, '#FFF0B8'], [0.12, '#FFD08A'], [0.3, '#FB9C80'], [0.56, '#F2729C'], [1, '#D2488A']], 28, 0.05, 'rgba(255,255,255,0.13)');
     vignette('#7A1F5A', 0.26);
     // glitter rains across the whole frame
-    POV.glitter(g, W / 2, -60, { w: W + 80, h: H + 160, t: D('gt', 0.7), n: D('gn', 64), seed: 'thumbA', size: D('gs', 3.6) });
+    glitterOver([], { t: D('gt', 0.7), n: D('gn', 64), seed: 'thumbA', size: D('gs', 3.6) });
 
     // "you", small at right of centre: one bleary eye over the duvet, the clock beside him at 6:00
     const YX = D('yx', 1582), YY = D('yy', 606), YS = D('ys', 1.08);
@@ -171,43 +190,46 @@ window.addEventListener('load', async () => {
     bedside(D('tbx0', 1262), D('tby0', 792), D('tbs', 0.9), Y.floor + 4);
 
     // Mum, big at left of centre: beaming, eyes shut, her glasses down her nose, the new phone held out at arm's length
-    const MX = D('mx', 450), MHY = D('mhy', 560), MS = D('ms', 1.56), MY = feetY('mum', MHY, MS);
+    const MX = D('mx', 426), MHY = D('mhy', 560), MS = D('ms', 1.56), MY = feetY('mum', MHY, MS);
     const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_far', prop: false, lw: FLW, glassesDown: D('gd', 1.5),
       expr: { brows: { lift: 0.13, tilt: -0.02, arch: 0.4 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.33 }, rosy: 1, cheeks: 1 },
       override: { head: { tilt: D('mti', -0.09), nod: D('mno', -0.08), turn: D('mtu', 0.22) },
-        armR: { ik: [D('ax', 300), D('ay', -204)], bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: D('ahr', -0.5) } } };
+        armR: { ik: [D('ax', 300), D('ay', -196)], bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: D('ahr', -0.5) } } };
     const M = POV.figure(g, 'mum', mo);
 
-    // the phone, screen toward us: the picture she has just sent, the SEND button under her thumb
-    const PS = D('ps', 4.7), PA = D('pa', 0.13), PX = M.handR[0] + D('pdx', 46), PY = M.handR[1] + D('pdy', -150);
+    // the phone, screen toward us: the picture she has just sent, the send button under her thumb
+    const PS = D('ps', 5.0), PK = PS / 4.7, PA = D('pa', 0.13), PX = M.handR[0] + D('pdx', 46) * PK, PY = M.handR[1] + D('pdy', -150) * PK;
     const ph = (u, w2) => { const c = Math.cos(PA), s = Math.sin(PA); return [PX + (u * c - w2 * s) * PS, PY + (u * s + w2 * c) * PS]; };
     const FU = D('fu', 0), FV = D('fv', 2);                                  // where the rose comes out of the picture (phone space)
     POV.phone(g, PX, PY, { s: PS, a: PA, lw: FLW, screenDraw: (sg, w, h) => {
       const gr = sg.createRadialGradient(FU, FV, 1, FU, FV, 42); gr.addColorStop(0, '#FFF6CF'); gr.addColorStop(0.2, '#FFC1DA'); gr.addColorStop(0.6, '#E35A9A'); gr.addColorStop(1, '#8E2A72');
       sg.fillStyle = gr; sg.fillRect(-w / 2, -h / 2, w, h);
       sg.fillStyle = 'rgba(255,255,255,0.22)'; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + 0.2; sg.beginPath(); sg.moveTo(FU, FV); sg.lineTo(FU + Math.cos(a) * 70, FV + Math.sin(a) * 70); sg.lineTo(FU + Math.cos(a + 0.2) * 70, FV + Math.sin(a + 0.2) * 70); sg.closePath(); sg.fill(); }
-      const b = new Path2D(); b.roundRect(-9.5, 17, 22.5, 9.6, 4.8); sg.fillStyle = '#FFFFFF'; sg.fill(b); sg.lineWidth = 0.9; sg.strokeStyle = INK; sg.stroke(b);
-      sg.fillStyle = CHAT.accentSh; sg.font = SETS.font(1000, 6); sg.textAlign = 'center'; sg.textBaseline = 'middle'; if ('letterSpacing' in sg) sg.letterSpacing = '0.3px'; sg.fillText('SEND', 2.2, 22.2);
+      // the send button, just pressed: a plain white pill with an arrow. No word (title 2 says "Sends") and no paper plane or coloured disc,
+      // so nothing reads as a real app's mark
+      const b = new Path2D(); b.roundRect(-10, 16.6, 23.4, 10.2, 5.1); sg.fillStyle = '#FFFFFF'; sg.fill(b); sg.lineWidth = 0.9; sg.strokeStyle = INK; sg.stroke(b);
+      sg.lineCap = 'round'; sg.lineJoin = 'round'; sg.lineWidth = 2.3; sg.strokeStyle = CHAT.accentSh;
+      sg.beginPath(); sg.moveTo(-3.6, 21.7); sg.lineTo(7.4, 21.7); sg.moveTo(3.9, 18.5); sg.lineTo(7.6, 21.7); sg.lineTo(3.9, 24.9); sg.stroke();
     } });
     // the rose bursts out of the screen
-    const RXc = D('rx', 1062), RYc = D('ry', 398), RS = D('rs', 1.66), tgt = ph(FU, FV), RA = Math.atan2(-(tgt[0] - RXc), tgt[1] - RYc);
+    const RXc = D('rx', 1046), RYc = D('ry', 416), RS = D('rs', 1.76), tgt = ph(FU, FV), RA = Math.atan2(-(tgt[0] - RXc), tgt[1] - RYc);
     g.save();
     g.beginPath(); [ph(-300, FV + 2), ph(300, FV + 2), ph(300, -500), ph(-300, -500)].forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.clip();
     g.translate(RXc, RYc); g.rotate(RA);
     POV.rose(g, 0, 0, RS, { t: D('rt', 0.5), lw: FLW * 0.95 });
     g.restore();
-    { const f = ph(FU, FV); g.save(); g.translate(f[0], f[1]); g.rotate(PA + 0.2); sparkle(0, 0, D('fr', 62), '#FFFFFF', 0); g.rotate(PI / 8); sparkle(0, 0, D('fr', 62) * 0.62, '#FFF6CF', 0); g.restore(); }
-    // her thumb, just off SEND, and her fingertips round the phone's far edge
-    for (let k = 0; k < 4; k++) { const q = ph(20.6, -4 + k * 9.2); g.save(); g.translate(q[0], q[1]); g.rotate(PA); fs(rr(-17, -19, 40, 38, 19), C.skin, FLW * 0.85); g.restore(); }
-    { const a = ph(D('tbx', -22), D('tby', 30)), b = ph(D('ttx', -12.5), D('tty', 19)), tw = D('tw', 40);
+    { const f = ph(FU, FV); g.save(); g.translate(f[0], f[1]); g.rotate(PA + 0.2); sparkle(0, 0, D('fr', 62) * PK, '#FFFFFF', 0); g.rotate(PI / 8); sparkle(0, 0, D('fr', 62) * 0.62 * PK, '#FFF6CF', 0); g.restore(); }
+    // her thumb, just off the send button, and her fingertips round the phone's far edge
+    for (let k = 0; k < 4; k++) { const q = ph(20.6, -4 + k * 9.2); g.save(); g.translate(q[0], q[1]); g.rotate(PA); g.scale(PK, PK); fs(rr(-17, -19, 40, 38, 19), C.skin, FLW * 0.85 / PK); g.restore(); }
+    { const a = ph(D('tbx', -22), D('tby', 30)), b = ph(D('ttx', -12.5), D('tty', 19)), tw = D('tw', 40) * PK;
       g.lineCap = 'round'; line([a, b], tw + 2 * FLW * 0.9, INK); line([a, b], tw, C.skin);
-      const n = ph(D('ttx', -12.5) + 1.6, D('tty', 19) - 1.8); g.save(); g.translate(n[0], n[1]); g.rotate(PA - 0.75); const nl = new Path2D(); nl.arc(0, 0, 12, PI * 1.1, PI * 1.9); g.lineWidth = 3.4; g.strokeStyle = rgba(INK, 0.5); g.stroke(nl); g.restore(); }
+      const n = ph(D('ttx', -12.5) + 1.6, D('tty', 19) - 1.8); g.save(); g.translate(n[0], n[1]); g.rotate(PA - 0.75); const nl = new Path2D(); nl.arc(0, 0, 12 * PK, PI * 1.1, PI * 1.9); g.lineWidth = 3.4; g.strokeStyle = rgba(INK, 0.5); g.stroke(nl); g.restore(); }
     // sparkles round the rose
     [[-196, -70, 30], [176, -150, 24], [214, 30, 20], [-150, 96, 18], [150, 150, 16]].forEach(([dx, dy, r], i) => sparkle(RXc + dx, RYc + dy, r, i % 2 ? '#FFF3B0' : '#FFFFFF'));
-    glitterOver([[M.head[0], M.head[1], M.headR * 1.3], [Y.head[0], Y.head[1], 150 * YS], [PX, PY, 190], [D('tbx0', 1262), D('tby0', 792) - 80, 120]], { t: D('gt2', 2.1), n: D('gn2', 18), seed: 'thumbA2', size: D('gs', 3.6) * 1.15 });
+    glitterOver([[M.head[0], M.head[1], M.headR * 1.3], [Y.head[0], Y.head[1], 150 * YS], [PX, PY, 190 * PK], [D('tbx0', 1262), D('tby0', 792) - 80, 120]], { t: D('gt2', 2.1), n: D('gn2', 18), seed: 'thumbA2', size: D('gs', 3.6) * 1.15 });
 
     // the title: the greeting itself, in the rose's rainbow
-    hookLine([['GOOD MORNING!!!', w => { const gr = g.createLinearGradient(0, 0, w, 0); RAINBOW.forEach((c, i) => gr.addColorStop(i / (RAINBOW.length - 1), c)); return gr; }]], D('tx', 960), D('ty', 190), D('ts', 166), { key: 0.055, drop: 'rgba(90,20,60,0.5)' });
+    hookLine([['GOOD MORNING!!!', w => { const gr = g.createLinearGradient(0, 0, w, 0); RAINBOW.forEach((c, i) => gr.addColorStop(i / (RAINBOW.length - 1), c)); return gr; }]], D('tx', 960), D('ty', 194), D('ts', 174), { key: D('tk', 0), stroke: D('tst', 0.23), drop: 'rgba(90,20,60,0.5)' });
   }
 
   // ================================================================== B · CALL ME.
@@ -227,13 +249,14 @@ window.addEventListener('load', async () => {
     line(pts, 54, 'rgba(255,255,255,0.16)'); line(pts, 30, INK); line(pts, 14, '#FFF6E0');
     g.restore();
   }
-  // a little chat on a held phone's screen (30 x 60 in phone space): one cream bubble from them
-  function miniChat(sg, w, h) {
+  // a little chat on a held phone's screen (30 x 60 in phone space), in the series' own colours: one message, cream at the left when it is
+  // from them (your phone), soft blue at the right when it is yours (Mum's phone)
+  const miniChat = mine => (sg, w, h) => {
     sg.fillStyle = CHAT.bg; sg.fillRect(-w / 2, -h / 2, w, h); sg.fillStyle = CHAT.head; sg.fillRect(-w / 2, -h / 2, w, 11);
     sg.fillStyle = CHAT.navy; sg.beginPath(); sg.arc(-9, -24.5, 3, 0, TAU); sg.fill(); sg.fillRect(-4, -26, 12, 3);
-    const b = new Path2D(); b.roundRect(-12, -10, 21, 13, 4); sg.fillStyle = CHAT.them; sg.fill(b); sg.lineWidth = 1.1; sg.strokeStyle = INK; sg.stroke(b);
-    sg.fillStyle = CHAT.navy; sg.fillRect(-8.5, -5.5, 14, 3.4);
-  }
+    const x0 = mine ? -9 : -12, b = new Path2D(); b.roundRect(x0, -10, 21, 13, 4); sg.fillStyle = mine ? CHAT.me : CHAT.them; sg.fill(b); sg.lineWidth = 1.1; sg.strokeStyle = INK; sg.stroke(b);
+    sg.fillStyle = CHAT.navy; sg.fillRect(x0 + 3.5, -5.5, 14, 3.4);
+  };
   // the open pot on the hob: back (the inside and the soup) before whoever stirs it, front after
   function potBack(cx, rimY, a, b) {
     fs(ellp(cx, rimY, a, b), '#8E969E', FLW);
@@ -260,12 +283,12 @@ window.addEventListener('load', async () => {
     vignette('#5A1020', 0.3);
 
     // the heart monitor's zigzag, racing behind "you"
-    ecg(D('ex0', 1050), W + 60, D('ey', 706), D('ea', 150), D('ep', 262));
+    ecg(D('ex0', 1070), W + 60, D('ey', 706), D('ea', 150), D('ep', 262));
 
     // "you" at his desk: scared, sweating, a hand clutching his chest, the phone in the other
-    const YX = D('yx', 1480), YHY = D('yhy', 628), YS = D('ys', 1.14), YY = feetY('hero', YHY, YS), DT = D('dt', 946), DX0 = D('dx0', 1150);
+    const YX = D('yx', 1500), YHY = D('yhy', 618), YS = D('ys', 1.22), YY = feetY('hero', YHY, YS), DT = D('dt', 946), DX0 = D('dx0', 1170);
     const Y = POV.figure(g, 'hero', { x: YX, y: YY, scale: YS, facing: -1, pose: 'stand', lw: FLW, expr: 'scared', sweat: 1, sweatPhase: D('sp', 0.15), turn: D('ytu', 0.2), look: [D('ylx', 0.6), D('yly', 0.55)],
-      phoneScreen: miniChat,
+      phoneScreen: miniChat(false),
       override: { head: { tilt: D('yti', 0.05) },
         armL: { ik: [D('clx', -24), D('cly', -150)], bend: 1, ul: 1, fl: 1, hand: Q.get('ch') || 'open', flip: 1, hrot: D('chr', 0.25), hs: 1.14 },
         armR: { ik: [D('phx', 178), D('phy', -148)], bend: 1, ul: 0.95, hand: 'hold', flip: 1, hrot: -0.35 },
@@ -274,14 +297,14 @@ window.addEventListener('load', async () => {
     // the desk: its top and its plain front
     shade(rr(DX0, DT + 30, W - DX0 + 80, 240, 0), '#EB8755', '#D97C4F', rr(DX0, DT + 30, W, 26, 0), FLW);
     shade(rr(DX0 - 26, DT, W - DX0 + 120, 40, 12), '#F8B07C', '#EE8E5C', rr(DX0 - 26, DT + 24, W, 20, 0), FLW);
-    POV.laptop(g, D('lx', 1760), DT - D('ly', 62), { s: D('ls', 1.45), lw: FLW * 0.9 });
+    POV.laptop(g, D('lx', 1800), DT - D('ly', 62), { s: D('ls', 1.45), lw: FLW * 0.9 });
 
     // Mum in her kitchen, serene: stirring the pot with one hand, the phone in the other
-    const MX = D('mx', 520), MHY = D('mhy', 596), MS = D('ms', 1.42), MY = feetY('mum', MHY, MS), msc = MS * 0.965, CT = D('ct', 972);
+    const MX = D('mx', 500), MHY = D('mhy', 590), MS = D('ms', 1.48), MY = feetY('mum', MHY, MS), msc = MS * 0.965, CT = D('ct', 972);
     const PCX = D('pcx', 880), PA = D('pa', 126), PB = D('pb', 28), PH = D('ph', 104), baseY = CT + 2, rimY = baseY - PH;
     potBack(PCX, rimY, PA, PB);
-    const M = POV.figure(g, 'mum', { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_show', lw: FLW, expr: 'serene', turn: D('mtu', 0.1), phoneScreen: miniChat,
-      override: { head: { tilt: D('mti', 0.07), nod: D('mno', 0.08) }, prop: { s: D('mps', 1.5) },
+    const M = POV.figure(g, 'mum', { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_show', lw: FLW, expr: 'serene', turn: D('mtu', 0.1), phoneScreen: miniChat(true),
+      override: { head: { tilt: D('mti', 0.07), nod: D('mno', 0.08) }, prop: { s: D('mps', 1.5), over: !!D('mpo', 0), along: D('mpal', 46), off: [D('mpox', -4), D('mpoy', -6)] },
         armR: { ik: ikW(MX, MY, msc, 1, PCX + D('shx', -30), rimY + D('shy', -110)), bend: D('sbd', -1), ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: D('shr', 0.2) } },
       drawProp: (gg, J, F) => POV.spoon(gg, J.armR.Wr[0] + D('spx', 10), J.armR.Wr[1] + D('spy', 6), { a: PI - D('spa', 0.1), s: D('sps', 1.0), lw: F.lw * 0.9 }) });
     if (D('notes', 1)) { quaver(M.head[0] + M.headR * D('n1x', 1.5), M.head[1] - M.headR * D('n1y', 0.78), D('n1s', 1.25), -0.12, '#FFF6E0'); quaver(M.head[0] + M.headR * D('n2x', 2.15), M.head[1] - M.headR * D('n2y', 1.22), D('n2s', 0.95), 0.2, '#FFF6E0'); }
@@ -296,8 +319,8 @@ window.addEventListener('load', async () => {
     steamWisp(PCX + D('stx', 64), rimY - 4, D('sth', 200), 40, D('stw', 17)); steamWisp(PCX + D('stx', 64) - 62, rimY - 96, D('sth', 200) * 0.6, -30, D('stw', 17) * 0.82); steamWisp(PCX + D('stx', 64) + 54, rimY - 60, D('sth', 200) * 0.44, 24, D('stw', 17) * 0.7);
 
     // the message itself, across the top: a cream bubble, no question mark, no reason
-    const bx = D('qx', 150), by = D('qy', 44), bw = D('qw', 1620), bh = D('qh', 250), tip = M.phone ? [M.phone[0] + D('tpx', -24), M.phone[1] - D('tpy', 372)] : [300, 420];
-    const bp = bubblePath(bx, by, bw, bh, D('qr', 104), bx + D('tb0', 124), bx + D('tb1', 286), tip);
+    const bx = D('qx', 150), by = D('qy', 44), bw = D('qw', 1620), bh = D('qh', 250), tip = M.phone ? [M.phone[0] + D('tpx', -14), M.phone[1] - D('tpy', 372)] : [300, 420];
+    const bp = bubblePath(bx, by, bw, bh, D('qr', 104), bx + D('tb0', 150), bx + D('tb1', 316), tip);
     g.save(); g.translate(10, 16); fs(bp, 'rgba(70,10,20,0.35)'); g.restore();
     shade(bp, CHAT.them, CHAT.themSh, rr(bx - 20, by + bh - 40, bw + 40, 60, 0)); g.save(); g.clip(bp); fs(rr(bx, by + bh - 6, bw, 400, 0), CHAT.them); g.restore(); fs(bp, null, 10);
     hookLine([['CALL ME.', Q.get('tc') ? '#' + Q.get('tc') : '#FF5548']], bx + bw / 2, by + bh / 2 + D('ts', 206) * 0.355, D('ts', 206), { drop: 'rgba(120,70,30,0.35)', stroke: 0.17 });
@@ -324,7 +347,7 @@ window.addEventListener('load', async () => {
     fs(rr(x0 - 12, top - 12, w + 24, 16, 8), '#3D3F48', FLW * 0.8);
   }
   // the voice note, unspooling: a cream band along a curve from p0 (at the phone) to p3 (off the frame), growing from w0 to w1 wide, a jagged waveform down its middle
-  function voiceRibbon(p0, p1, p2, p3, w0, w1, seed) {
+  function voiceRibbon(p0, p1, p2, p3, w0, w1, seed, playAt) {
     const N = 90, at = t => { const u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; };
     const C0 = [], up = [], dn = [], wd = [], nr = []; let len = 0; const cum = [0];
     for (let i = 0; i <= N; i++) C0.push(at(i / N));
@@ -336,8 +359,13 @@ window.addEventListener('load', async () => {
     fs(band, CHAT.them);
     g.save(); g.clip(band); fs(poly(C0.map((c, i) => [c[0] + nr[i][0] * wd[i] * 0.32, c[1] + nr[i][1] * wd[i] * 0.32]).concat(up.slice().reverse())), CHAT.themSh); g.restore();
     fs(band, null, FLW);
-    // the waveform: bars across the band, their gaps growing with it
-    const rnd = POV.rng(seed || 7); let sAt = 34, i = 0; g.save(); g.lineCap = 'round'; g.strokeStyle = CHAT.accent;
+    // a play button where the note leaves the phone (playAt px along the band), then the waveform: bars across the band, their gaps growing with it
+    const along = sA => { let k = 0; while (k < N - 1 && cum[k + 1] < sA) k++; const f = (sA - cum[k]) / ((cum[k + 1] - cum[k]) || 1); return { c: [lerp(C0[k][0], C0[k + 1][0], f), lerp(C0[k][1], C0[k + 1][1], f)], n: nr[k], w: lerp(wd[k], wd[k + 1], f) }; };
+    let sAt = 34;
+    if (playAt) { const q = along(playAt), r = q.w * 0.34, a = Math.atan2(q.n[0], -q.n[1]) + PI;   // along the band, pointing back toward the phone
+      g.save(); g.translate(q.c[0], q.c[1]); g.rotate(a); fs(circ(0, 0, r), CHAT.accent, FLW * 0.8); fs(poly([[r * 0.5, 0], [-r * 0.3, -r * 0.46], [-r * 0.3, r * 0.46]]), '#FFFFFF'); g.restore();
+      sAt = playAt + q.w * 0.62; }
+    const rnd = POV.rng(seed || 7); let i = 0; g.save(); g.lineCap = 'round'; g.strokeStyle = CHAT.accent;
     while (sAt < len - 6) {
       while (i < N && cum[i + 1] < sAt) i++;
       const f = (sAt - cum[i]) / ((cum[i + 1] - cum[i]) || 1), c = [lerp(C0[i][0], C0[i + 1][0], f), lerp(C0[i][1], C0[i + 1][1], f)], n = nr[i], w = lerp(wd[i], wd[i + 1], f);
@@ -349,7 +377,7 @@ window.addEventListener('load', async () => {
   }
   // Mum's round glasses, knocked a little askew (the kit's own, turned by `rot` about the bridge and slid by dx, dy in head units)
   function glassesAskew(M, rot, dx, dy, nod) {
-    const k = M.headR / 100, a = Math.atan2(M.headTop[0] - M.head[0], -(M.headTop[1] - M.head[1])), ey = 4 + (nod || 0) * 10, ES = 38.5, r = 26, lw = FLW / k * 0.85;
+    const k = M.headR / 100, a = Math.atan2(M.headTop[0] - M.head[0], -(M.headTop[1] - M.head[1])), ey = 4 + (nod || 0) * 10, ES = 38.5, r = D('glr2', 29), lw = FLW / k * 0.85;   // lenses a touch bigger than her wide eyes, so neither rim crosses an eye
     g.save(); g.translate(M.head[0], M.head[1]); g.rotate(a); g.scale(k, k); g.translate(dx || 0, ey + (dy || 0)); g.rotate(rot);
     [-1, 1].forEach(sd => { const p = ellp(sd * ES, 0, r, r); fs(p, 'rgba(255,255,255,0.2)', lw); });
     g.lineWidth = lw * 0.8; g.strokeStyle = INK; const br = new Path2D(); br.moveTo(-ES + r, -2); br.quadraticCurveTo(0, -11, ES - r, -2); g.stroke(br);
@@ -360,10 +388,10 @@ window.addEventListener('load', async () => {
     g.restore();
   }
   function drawC() {
-    const FY = D('fy', 946), MX = D('mx', 960), MHY = D('mhy', 500), MS = D('ms', 1.46), MY = feetY('mum', MHY, MS), msc = MS * 0.965;
+    const FY = D('fy', 946), MX = D('mx', 960), MHY = D('mhy', 516), MS = D('ms', 1.58), MY = feetY('mum', MHY, MS), msc = MS * 0.965;
     const PHY = MHY + 96 * msc;                                         // the phone, flat under her mouth
     burst(MX, PHY - 30, '#3F9DB0', '#52ABBC', 30, 0.02);
-    glow(MX, PHY - 30, 820, '#E8FBFF', 0.5);
+    glow(MX, PHY - 30, D('glr', 820), '#' + (Q.get('glc') || 'E8FBFF'), D('gla', 0.5));
     vignette('#123F4E', 0.34);
     kitchenFloor(FY);
 
@@ -384,7 +412,7 @@ window.addEventListener('load', async () => {
     [[70, 250], [360, 300], [700, 190]].forEach(([y0, h]) => shade(rr(WX + 62, y0, 300, h, 8), '#B67A48', '#A36B3D', rr(WX + 62, y0, 300, 18, 0), FLW * 0.6));
     fs(circ(WX + 34, D('kny', 640), 15), '#F4BF54', 5);
     // his question: a bowl of rice
-    { const hx = DD.head[0], hy = DD.head[1], R = DD.headR, br = D('rbr', 96), bx = hx - R * D('rbx', 2.45), by = hy - R * D('rby', 0.5);
+    { const hx = DD.head[0], hy = DD.head[1], R = DD.headR, br = D('rbr', 96), bx = hx - R * D('rbx', 2.45), by = hy - R * D('rby', 0.3);
       const tail = poly([[bx + br * 0.62, by + br * 0.62], [hx - R * 0.98, hy + R * 0.3], [bx + br * 1.02, by + br * 0.05]]);
       const bub = ellp(bx, by, br * 1.2, br * 0.98);
       g.save(); g.translate(7, 10); fs(bub, 'rgba(20,60,70,0.28)'); g.restore();
@@ -393,15 +421,15 @@ window.addEventListener('load', async () => {
       txt('?', bx + br * 0.66, by + br * 0.04, br * 1.05, CHAT.navy); }
 
     // the voice note unspools from the phone and runs off the left edge, no end in sight
-    voiceRibbon([MX - D('r0x', 86), PHY + D('r0y', 4)], [MX - D('r1x', 250), PHY + D('r1y', -60)], [D('r2x', 520), D('r2y', 880)], [D('r3x', -90), D('r3y', 842)], D('rw0', 84), D('rw1', 214), 11);
+    voiceRibbon([MX - D('r0x', 60) * msc, PHY + D('r0y', 3) * msc], [MX - D('r1x', 178) * msc, PHY + D('r1y', -42) * msc], [D('r2x', 520), D('r2y', 880)], [D('r3x', -90), D('r3y', 842)], D('rw0', 60) * msc, D('rw1', 214), 11, D('rpl', 112) * msc);
 
     // Mum, big at centre: the phone flat in both hands like a sandwich, shouting into it
     const mumBare = Object.assign({}, POV.CAST.mum, { glasses: 0 });
     const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_sandwich', lw: FLW, look: [D('mlx', 0), D('mly', 0.55)],
-      expr: { brows: { lift: D('mbl', 0.17), tilt: D('mbt', 0.03), arch: 0.36 }, eyes: { r: 1.14, pupil: D('mpu', 1.12), gloss: 1 }, mouth: { k: 'o', w: D('mw', 0.16), h: D('mh', 0.205) }, rosy: 1 },
+      expr: { browL: { lift: D('mbl', 0.08), tilt: D('mbt', 0.05), arch: 0.3 }, browR: { lift: D('mbr', 0.19), tilt: D('mbt', 0.05), arch: 0.4 }, eyes: { r: 1.14, pupil: D('mpu', 1.12), gloss: 1 }, mouth: { k: 'o', w: D('mw', 0.16), h: D('mh', 0.205) }, rosy: 1 },
       override: { head: { tilt: D('mti', -0.05), nod: D('mno', 0.04) }, prop: { s: D('mps', 1.12) } } };
     const M = POV.figure(g, mumBare, mo);
-    glassesAskew(M, D('gr', -0.13), D('gdx', 3), D('gdy', 5), D('mno', 0.04));
+    glassesAskew(M, D('gr', -0.16), D('gdx', 0), D('gdy', 1), D('mno', 0.04));
     // her bun bouncing, the shout
     { const hx = M.headTop[0], hy = M.headTop[1] - 34 * msc; g.save(); g.lineCap = 'round';
       [[-1, 78, 0.5], [-1, 108, 0.42], [1, 78, 0.5], [1, 108, 0.42]].forEach(([sd, r, sw]) => { const p = new Path2D(), a0 = -PI / 2 + sd * 0.55; p.arc(hx, hy + 30, r, Math.min(a0, a0 + sd * sw), Math.max(a0, a0 + sd * sw)); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(p); });
