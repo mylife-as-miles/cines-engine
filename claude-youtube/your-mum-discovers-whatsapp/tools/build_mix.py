@@ -2,8 +2,10 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "scipy", "soundfile", "pyloudnorm"]
 # ///
-"""Mix I Told One Person's soundtrack: the author's narration, the music beds and the effects, mastered for YouTube.
-(You've Changed's build_mix.py, itself Firstborn's and Seven Days of No's: the music follows a timeline of spoken words in
+"""Mix Your Mum Discovers WhatsApp's soundtrack: the author's narration, the music beds and the effects, mastered for
+YouTube. (I Told One Person's build_mix.py; new here: a cue's p.until (the drum roll until "Okay.", the delete key until
+"delete?") loops the sound from its loop_from_s and cuts it there with a cut_s fade; the output is out/mix/mum_mix.wav.
+Before that, You've Changed's build_mix.py, itself Firstborn's and Seven Days of No's: the music follows a timeline of spoken words in
 the sound map, effect beds are placed from the cue sheet's beds, and every effect's level as heard is reported. New here:
 a music bed with "cover": "timeline" plays wherever the timeline says, whatever stretches of the cue sheet carry a music
 bed (the Engine's sheet has none under Q02 and a 0.2 s gap at the end screen); a stepped cue's p.spread (seconds from
@@ -11,7 +13,7 @@ its first step to its last) sets the gap between its p.n steps, so the street's 
 gives them; the output is out/mix/told_mix.wav.)
 
   uv run tools/build_mix.py [--sheet audio/cues_draft.json]
-      -> out/mix/told_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
+      -> out/mix/mum_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
 
 Reads the cue sheet the engine writes (out/cuesheet.json: named beds and cues on the clock), or audio/cues_draft.json
 (tools/cues_draft.py, drafted from design/SEQUENCES.md) until it exists; audio/score_plan.json (which take and window each
@@ -39,9 +41,9 @@ music bed is); audio/sound_map.json (which file and level each cue is, and the m
    beds (a sound-map bed with a file: the crickets, if the cue sheet names them as a bed) loop under their cue-sheet span at rel_db re Lv (integrated),
    from two offsets of the recording for left and right (wide, uncorrelated, mono-safe). The report gives each effect
    as heard: its loudest 400 ms against the voice's 3 s loudness around it.
-5. Master: gain to -14 LUFS integrated, then a look-ahead true-peak limiter (4x oversampled detection) at -1.5 dBTP,
+5. Master: gain to -14 LUFS integrated, then a look-ahead true-peak limiter (4x oversampled detection) at -2.0 dBTP,
    twice (the limiter costs a little loudness). The limiter's gain is applied to every stem too, so the stems sum to
-   the mix exactly. Sample peaks therefore sit at or under -1.5 dBFS before any AAC encode.
+   the mix exactly. Sample peaks therefore sit at or under -2.0 dBFS before any AAC encode (which adds about 0.3 dB).
 """
 import json, os, re, subprocess, sys
 import numpy as np
@@ -319,6 +321,8 @@ def main():
     v = load(os.path.join(ROOT, 'out', 'vo', 'narration.wav'), 1)[:, 0]
     raw_lufs = lufs(v)
     v = signal.sosfilt(signal.butter(2, vc['hp_hz'], 'highpass', fs=SR, output='sos'), v)
+    if vc.get('source_lp_hz'):      # the narration is a 24 kHz recording resampled to 48 kHz: a steep zero-phase low-pass
+        v = signal.sosfiltfilt(signal.ellip(8, 0.05, 80, vc['source_lp_hz'], 'lowpass', fs=SR, output='sos'), v)   # removes the resampler's images above 12 kHz
     v, max_gr = compress(v, vc['comp_threshold_dbfs'], vc['comp_ratio'], vc['comp_attack_s'], vc['comp_release_s'])
     voice = np.zeros(N); s0 = int(round(vc.get('offset_s', 0) * SR)); e0 = min(N, s0 + len(v)); voice[s0:e0] = v[: e0 - s0]
     Lv = lufs(voice)
@@ -509,6 +513,11 @@ def main():
                 want = int(int(p.get('n') or e['n']) * e['per_n_s'] * SR); xf = int(0.08 * SR)
                 if want > len(y): y = loop_window(y[:, None], 0, want, (int(0.15 * SR), len(y)), xf)[:, 0]
                 y = y[:want].copy(); f = min(len(y) // 3, int(0.08 * SR)); y[-f:] *= raised(f, False)
+            elif p.get('until') is not None and float(p['until']) > c['t']:      # a cue that lasts until a moment (the drum roll
+                want = int((float(p['until']) - c['t']) * SR)                     # until "Okay.", the delete key until "delete?"):
+                if want > len(y):                                                 # looped from its sustained part, cut dead there
+                    lp0 = int(float(e.get('loop_from_s', 0.25)) * SR); y = loop_window(y[:, None], 0, want, (lp0, len(y)), int(0.08 * SR))[:, 0]
+                y = y[:want].copy(); f = min(len(y) // 3, int(float(e.get('cut_s', 0.03)) * SR)); y[-f:] *= raised(f, False)
         g = undb(Lv + e['rel_db'] + float(p.get('gain_db', 0) or 0) + float(p.get('level', 0) or 0) - ly)
         m = uniform_filter1d(y ** 2, size=int(0.002 * SR)); pk = int(np.argmax(m))
         t_at = c['t']
@@ -563,7 +572,7 @@ def main():
         g_total = tp_limiter_gain(mix * undb(gain_db), MX['true_peak_ceiling_dbtp'])
     final = mix * (undb(gain_db) * g_total)[:, None]
     for k in stems: stems[k] = stems[k] * (undb(gain_db) * g_total)[:, None]
-    out_wav = os.path.join(OUT, 'told_mix.wav')
+    out_wav = os.path.join(OUT, 'mum_mix.wav')
     sf.write(out_wav, final.astype(np.float32), SR, subtype='PCM_24')
     for k, x in stems.items(): sf.write(os.path.join(OUT, 'stems', k + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
     # measure: ffmpeg's ebur128 (integrated, LRA, true peak), the limiter's work, the music under the voice
@@ -610,7 +619,7 @@ def main():
           f"end screen {meas['end_screen_music_lufs']} LUFS; voice in mix {meas['voice_lufs_in_mix']} LUFS")
     if missing: print('MISSING:', ', '.join(sorted(missing)))
     print('effects as heard re voice: ' + ', '.join(f"{k} median {v['median']} dB ({v['min']} to {v['max']}, n {v['n']})" for k, v in heard_sum.items()))
-    print('wrote out/mix/told_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json')
+    print('wrote out/mix/mum_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json')
 
 
 if __name__ == '__main__':
