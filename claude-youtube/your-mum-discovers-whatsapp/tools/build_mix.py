@@ -406,7 +406,28 @@ def main():
             d[lo:i0] = d[i0] if i0 < nc else dd; d[i1:hi] = d[i1 - 1] if i1 > 0 else dd
         duck = np.minimum(duck, w * d); wsp = np.maximum(wsp, w)
     duck = uniform_filter1d(duck, size=int(0.5 * rate))         # gentle: no step faster than half a second
-    ctrl = undb(duck)
+    # the music breathes between lines: where the narration pauses for bloom_min_gap_s or more, the bed comes up by
+    # bloom_db (rising from 0.1 s after the last word over bloom_rise_s) and is back under before the next word (falling
+    # over bloom_fall_s, done 0.05 s before it). The speech regions above are merged, so without this it never would.
+    bloom = np.zeros(nc); blooms = []
+    if MX.get('bloom_db'):
+        hv0 = SR // 100; nv0 = len(voice) // hv0
+        tk = 10 * np.log10((voice[: nv0 * hv0] ** 2).reshape(nv0, hv0).mean(axis=1) + 1e-12) > -45
+        idx = np.flatnonzero(tk); first, last = (idx[0], idx[-1]) if len(idx) else (0, 0)
+        i = first; gmin = int(MX.get('bloom_min_gap_s', 0.6) * 100); ru = MX.get('bloom_rise_s', 0.3); fa = MX.get('bloom_fall_s', 0.25)
+        while i < last:
+            if not tk[i]:
+                j = i
+                while j < last and not tk[j]: j += 1
+                if j - i >= gmin:
+                    g0, g1 = i / 100, j / 100; a0 = g0 + 0.1; b1 = g1 - 0.05; amt = float(MX['bloom_db'])
+                    up = min(ru, (b1 - a0) / 2); dn = min(fa, (b1 - a0) / 2)
+                    seg = np.interp(tt, [a0, a0 + up, b1 - dn, b1], [0, amt, amt, 0], left=0, right=0)
+                    bloom = np.maximum(bloom, seg); blooms.append([round(g0, 2), round(g1, 2)])
+                i = j
+            else: i += 1
+    ctrl = undb(duck + bloom)
+    report['bloom'] = {'db': MX.get('bloom_db', 0), 'gaps': len(blooms), 'spans': blooms}
     for x in cs.get('ducks', []):                                          # a level <= 0 is in dB (the engine's -12), else a factor
         lvl = float(undb(float(x['level']))) if float(x['level']) <= 0 else float(x['level'])
         c0 = np.interp(tt, [x['t0'] - 0.3, x['t0'], x['t1'], x['t1'] + 0.3], [1, lvl, lvl, 1])
@@ -529,6 +550,11 @@ def main():
             while i < len(talking) - 8 and (i - i0) < float(asp) * 100 and talking[i:i + 8].any(): i += 1
             if i < len(talking) - 8 and not talking[i:i + 8].any(): t_at = max(t_at, i / 100)
         t_at += float(e.get('offset_s', 0.0))
+        if e.get('lead_speech') is not None:                                   # clear of the next spoken word: start lead_speech
+            i = int(t_at * 100)                                                 # s before its onset, but never more than max_lead
+            while i < len(talking) - 3 and not talking[i:i + 3].all() and i - int(t_at * 100) < 60: i += 1   # s ahead of the cue
+            onset = i / 100
+            if onset - t_at < float(e['lead_speech']): t_at = max(t_at - float(e.get('max_lead', 0.2)), onset - float(e['lead_speech']))
         s = int(round(t_at * SR)) - (pk if e.get('align', 'start') == 'peak' else 0)
         if e.get('class') == 'impact' and MX.get('impact_nudge_s'):             # off a stressed syllable, a few frames
             i_hit = int((s + pk) / SR * 100); lo_, hi_ = MX['impact_nudge_s']
@@ -544,10 +570,12 @@ def main():
         pan = float(np.clip(pan, -MX['pan_max'], MX['pan_max'])); th = (pan + 1) * np.pi / 4
         a0, a1 = max(0, s), min(N, s + len(y))
         if a1 <= a0: continue
-        fx[a0:a1, 0] += y[a0 - s:a1 - s] * g * np.cos(th) * np.sqrt(2); fx[a0:a1, 1] += y[a0 - s:a1 - s] * g * np.sin(th) * np.sqrt(2)
         # as heard against the voice's 3 s loudness there; where the narration is silent (the end screen), against its
         # integrated loudness instead
         heard = loud_max((y * g)[:, None], 0.4) - max(float(v3[min(nc - 1, int((s + pk) / SR * rate))]), Lv - 10)
+        if e.get('heard_db') is not None:                                       # one fixed level as heard (the MESSAGE card, every time)
+            g *= float(undb(float(e['heard_db']) - heard)); heard = float(e['heard_db'])
+        fx[a0:a1, 0] += y[a0 - s:a1 - s] * g * np.cos(th) * np.sqrt(2); fx[a0:a1, 1] += y[a0 - s:a1 - s] * g * np.sin(th) * np.sqrt(2)
         peak_re = 20 * np.log10(np.max(np.abs(y)) * g + 1e-12) - 20 * np.log10(max(vpk[min(len(vpk) - 1, max(0, int((s + pk) / SR * 100)))], 0.05) + 1e-12)
         fxlog.append({'cue': c['name'], 'file': fname, 't': round(c['t'], 3), 'placed_t': round(t_at, 3), 'pan': round(pan, 2),
                       'rel_db': e['rel_db'] + float(p.get('gain_db', 0) or 0) + float(p.get('level', 0) or 0),

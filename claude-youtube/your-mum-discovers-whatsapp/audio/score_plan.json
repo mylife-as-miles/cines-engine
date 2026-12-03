@@ -116,7 +116,7 @@
    ],
    "level_db": -12.0,
    "under_voice_db": 12.5,
-   "why": "G major down 4 semitones (and its +1.0 c). The turn: it comes in softly under \"Mum, what did you type and delete?\" as the heartfelt paragraph deletes itself, with a downbeat (1.7 s) on \"But now, let me translate\"; through the four translations, Mum practising at night, the heart, and the three small things (Q08-Q09), 3 dB softer from \"Because one day\" into \"Keep one.\""
+   "why": "G major down 4 semitones (and its +1.0 c). The turn: it comes in softly under \"Mum, what did you type and delete?\" as the heartfelt paragraph deletes itself, with a downbeat (1.7 s) on \"But now, let me translate\"; through the four translations, Mum practising at night, the heart, the three small things and \"Keep one.\" (Q08-Q10), 3 dB softer from \"Because one day\" to \"So your mum discovered\", and on through \"\u2026a single one\" to \"Now tell me\""
   },
   "end": {
    "take": "T5",
@@ -126,7 +126,7 @@
    "end_s": 63.0,
    "level_db": 2.0,
    "under_voice_db": 12.5,
-   "why": "D major up 1 semitone (less its +3.0 c). Keep one (Q10) into the end screen: aligned so the take's final chord (59.14 s) lands at 247.74 s, 4.1 s into the end screen, and dies away by the last frame (251.6 s); level_db +2 (about 5 LU under the speech on the end screen) because the take is quiet as it ends"
+   "why": "D major up 1 semitone (less its +3.0 c). From \"Now tell me\" into the end screen (after the review of preview 2; it used to start on \"So your mum discovered\"): aligned so the take's final chord (59.14 s) lands at 247.74 s and dies away by the last frame (251.6 s); level_db +2 (about 6 LU under the speech on the end screen) because the take is quiet as it ends"
   }
  },
  "takes_heard": {

@@ -28,7 +28,11 @@
   "impact_nudge_s": [
    -0.125,
    0.167
-  ]
+  ],
+  "bloom_db": 5.0,
+  "bloom_min_gap_s": 0.6,
+  "bloom_rise_s": 0.3,
+  "bloom_fall_s": 0.25
  },
  "beds": {
   "music": {
@@ -195,17 +199,31 @@
       "near": 229.02
      },
      "gain_db": -3,
-     "why": "\"Because one day, you might go looking for that 9-minute voice note. Keep one.\": 3 dB softer, eased over 1 s (with the Engine's 4 dB duck under \"Keep one.\")"
+     "why": "\"Because one day, you might go looking for that 9-minute voice note. Keep one.\": 3 dB softer, eased over 1 s (with the Engine's 4 dB duck under \"Keep one.\"), the one soft piano note on the star"
     },
     {
-     "var": "end",
+     "var": "tender",
      "from": {
       "at": "So your mum discovered",
       "near": 229.02
      },
+     "until": {
+      "at": "Now tell me",
+      "near": 236.92,
+      "off": -0.1
+     },
+     "why": "Q10: the tender bed stays through \"And you would not trade a single one.\" (the review: no brighter swell after \"Keep one\")"
+    },
+    {
+     "var": "end",
+     "from": {
+      "at": "Now tell me",
+      "near": 236.92,
+      "off": -0.1
+     },
      "until": "END",
      "fo": 0.6,
-     "why": "Q10 and the end screen: the warm close, its final chord landing at 247.7 s and dying away by 251.6 s"
+     "why": "\"Now tell me\" and the end screen: the warm close, its final chord landing at 247.7 s and dying away by 251.6 s"
     }
    ],
    "cover": "timeline",
@@ -1527,7 +1545,11 @@
    "rel_db": -14.0,
    "align": "start",
    "class": "story",
-   "file": "msg_card"
+   "file": "msg_card",
+   "lead_speech": 0.25,
+   "max_lead": 0.2,
+   "heard_db": -11.0,
+   "why": "the MESSAGE card, five times at one level (11 dB under the voice as heard), clear of the spoken \"Message\": at least 0.25 s before its onset, but never more than 0.2 s ahead of the card"
   },
   "msg_in": {
    "rel_db": -15.0,
@@ -1713,12 +1735,12 @@
    "file": "referee_whistle"
   },
   "crowd_cheer": {
-   "rel_db": -9.5,
+   "rel_db": -8.5,
    "align": "start",
    "class": "story",
    "file": "crowd_cheer",
    "after_speech": 0.4,
-   "why": "the scoreboard crowd, in the pause after \"sport.\" (91.85 s; the whistle stays on the word), raised to about 9.5 dB under the voice as heard"
+   "why": "the scoreboard crowd, in the pause after \"sport.\" (91.85 s; the whistle stays on the word), lifted to about 8 dB under the voice as heard"
   },
   "dial": {
    "rel_db": -13.0,
@@ -1943,10 +1965,11 @@
    "file": "heartbeat_1"
   },
   "star_ting": {
-   "rel_db": -15,
+   "file": "keep_note",
+   "rel_db": -17.0,
    "align": "start",
    "class": "story",
-   "file": "found"
+   "why": "the voice note starred: one soft felt-piano E-flat5 (the review: no success ting)"
   },
   "soft_pop": {
    "rel_db": -22.0,
