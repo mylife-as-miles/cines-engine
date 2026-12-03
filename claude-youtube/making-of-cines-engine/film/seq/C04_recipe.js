@@ -121,10 +121,10 @@
           const litAt = { brief: T.decide, decisions: T.decide, look: T.look, build: T.build, check: T.check };
           const fl = seg(t, T.look, T.look + 0.25) * (1 - seg(t, T.build + 0.2, T.build + 0.6));
           names.forEach((n, i) => { const u = seg(t, T.s5 + 0.15 + i * 0.12, T.s5 + 0.45 + i * 0.12); if (u <= 0) return; const x = 150 + i * 180, lit = litAt[n] != null && t > litAt[n];
-            g.save(); g.globalAlpha *= u; MKA.icon(g, n, x, 230 + (1 - MKA.eo(u)) * -60 + (lit ? -10 : 0), lit ? 1.02 : 0.88, { lit }); g.restore(); });
+            g.save(); g.globalAlpha *= u; MKA.icon(g, n, x, 230 + (1 - MKA.eo(u)) * -60 + (lit ? -10 : 0), lit ? 1.12 : 1.0, { lit }); g.restore(); });
           if (fl > 0) { const s = 0.7 + 0.3 * MKA.eo(fl); g.save(); g.globalAlpha *= Math.min(1, fl * 2); g.translate(960, 700); g.scale(s, s);
             MKA.rr(g, -460, -360, 920, 700, 10); MKA.fs(g, '#2E323A', 4.6); MK.drawImg(g, MK.img.a_autopilot, -440, -340, 880, 660, 'cover'); g.restore(); }
-          if (fl <= 0) c.fig('hero', { x: 960, y: 1060, s: 0.66, face: 1, pose: t > T.check ? 'cheer' : 'explain', expr: 'happy', turn: 0.2, look: [0.3, -1], blinks: [T.s5 + 1.2] });
+          if (fl <= 0) c.fig('hero', { x: 960, y: 1060, s: 0.66, face: 1, pose: t > T.check ? 'arms_up' : 'explain', expr: 'happy', turn: 0.2, look: [0.3, -1], blinks: [T.s5 + 1.2] });
         } },
       { at: T.s6, name: 'step 6: the picture built in code: FILM.renderAt(t)', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 1300, y: 540 },
         draw(c) {

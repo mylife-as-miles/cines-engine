@@ -34,7 +34,7 @@
     separator: W('A separator'), splits: W('splits voice'), music: W('from music'), whisper: W('Whisper'), every: W('every word'),
     mix: W('And every mix'), louder: W('louder for YouTube'), quieter: W('quieter for film'),
     limits: W('Its limits'), robotic: W('robotic'), misses: W('misses quiet'), loud: W('loud sound'),
-    rule: W("So the handbook's"), plain: W('plain'), claudeM: W('Claude measures'), ears: W("author's ears"), decide: W('decide'), decideEnd: Wend('decide'),
+    rule: W("So the handbook's"), plain: W('plain'), claudeM: W('Claude measures', { after: FILM.W("So the handbook's") }), ears: W("author's ears"), decide: W('decide'), decideEnd: Wend('decide'),
     end: FILM.W('The handbook has changed'),
   };
   const C = MKD.C, INK = C.INK, line = MKD.line;
@@ -110,7 +110,7 @@
             MKD.text(g, '"a slightly lopsided electric', 1030, 240, { px: 44, weight: 800, color: '#4A4F59' }); MKD.text(g, 'piano trio groove"', 1030, 296, { px: 44, weight: 800, color: '#4A4F59' });
             const u = seg(t, T.finds + 0.2, T.window + 0.5, 'inOutCubic'), a = lerp(0.62, 11.0 / 62, u), b = a + 25.5 / 62;
             MKD.wave(g, 'd_wf_m06b', 1030, 430, 780, 200, { window: [a, Math.min(1, b)] });
-            MKD.text(g, '0 s', 1030, 690, { px: 36, weight: 800, color: '#6A7180' }); MKD.text(g, '62 s', 1810, 690, { px: 36, weight: 800, color: '#6A7180', align: 'right' });
+            MKD.text(g, '0 s', 1030, 690, { px: 40, weight: 800, color: '#6A7180' }); MKD.text(g, '62 s', 1810, 690, { px: 40, weight: 800, color: '#6A7180', align: 'right' });
             if (u >= 1) { MK.chip(g, '11.0 s → 36.5 s', 1420, 790, { px: 48, color: C.ORANGE }); MKD.text(g, 'z +4.9', 1420, 880, { px: 48, weight: 900, align: 'center' }); }
           });
         } },
@@ -128,7 +128,7 @@
             const pass = i === 5 ? seg(t, T.passed, T.passed + 0.3) : 0, deep = i === 5 ? seg(t, T.deeper, T.deeper + 0.3) : 0;
             g.save(); g.globalAlpha *= seg(t, tin, tin + 0.25);
             MKD.card(g, cx, cy, w, h, { fill: pass > 0 ? '#E3F2E1' : flip > 0.5 ? '#FBE3E0' : '#FFFFFF' });
-            MKD.text(g, 'take ' + (i + 1), cx + 30, cy + 52, { px: 48, weight: 900 }); MKD.text(g, 'seed ' + SEED[i], cx + w - 30, cy + 52, { px: 36, weight: 800, color: '#6A7180', align: 'right' });
+            MKD.text(g, 'take ' + (i + 1), cx + 30, cy + 52, { px: 48, weight: 900 }); MKD.text(g, 'seed ' + SEED[i], cx + w - 30, cy + 52, { px: 40, weight: 800, color: '#6A7180', align: 'right' });
             if (i < 5) {
               if (flip < 0.5) MKD.bell(g, cx + w / 2, cy + 200, 1.1, {});
               else { MKD.doorbell(g, cx + 150, cy + 200, 1.0); MKD.text(g, 'a doorbell', cx + 220, cy + 180, { px: 48, weight: 900, color: C.RED }); MKD.text(g, P[i], cx + 220, cy + 238, { px: 48, weight: 900, color: C.RED }); }
@@ -184,7 +184,7 @@
           // Autopilot's cable_click: the generated click heard as no match (z -0.5); One Too Many's CC0 latch2 replaced it (gen/picks.json)
           MKD.card(g, 80, 110, 760, 560, { title: 'a small plastic click', band: '#6A7180' });
           MKD.text(g, 'Stable Audio take', 120, 270, { px: 46, weight: 800, color: '#4A4F59' });
-          MKD.popAt(g, t, T.tiny + 0.5, 460, 430, () => { MKD.cross(g, 300, 430, 60); MKD.text(g, 'no match', 400, 410, { px: 52, weight: 900, color: C.RED }); MKD.text(g, 'z −0.5', 400, 470, { px: 46, weight: 900, color: C.RED }); });
+          MKD.slideIn(g, t, T.tiny + 0.5, 0, 30, () => { MKD.cross(g, 300, 430, 60); MKD.text(g, 'no match', 400, 410, { px: 52, weight: 900, color: C.RED }); MKD.text(g, 'z −0.5', 400, 470, { px: 46, weight: 900, color: C.RED }); });
           const dk = seg(t, T.recordings - 0.3, T.recordings + 0.4, 'outCubic');
           MKD.drawer(g, 1000, 760, 800, 190, { k: dk, label: 'CC0 recordings', files: ['latch1', 'latch2', 'knock1', 'tap1', 'clink3', 'creak', 'cork', 'tick1'].map(n => ({ name: n, lit: n === 'latch2' && t > T.recordings + 0.4 })) });
           // the latch lifts out of the drawer with its waveform
@@ -255,7 +255,7 @@
             g.save(); g.globalAlpha *= wk; const y0 = lerp(1080, 700, wk);
             MKD.card(g, 60, y0, 1800, 330, { title: 'Whisper · every word on the clock', band: C.TEAL_D, bandH: 76, titlePx: 42 });
             const a = t - 2.6, b = t + 1.0, X = x => 100 + 1720 * (x - a) / (b - a);
-            for (let s = Math.ceil(a); s <= b; s++) { line(g, X(s), y0 + 270, X(s), y0 + 300, 3, '#6A7180'); MKD.text(g, s + ' s', X(s), y0 + 316 - 0, { px: 28, weight: 800, align: 'center', color: '#6A7180' }); }
+            for (let s = Math.ceil(a); s <= b; s++) { line(g, X(s), y0 + 270, X(s), y0 + 300, 3, '#6A7180'); MKD.text(g, s + ' s', X(s), y0 + 316 - 0, { px: 32, weight: 800, align: 'center', color: '#6A7180' }); }
             for (const w of FILM.wordsIn(a, b)) { const x0 = Math.max(100, X(w.t0)), x1 = Math.min(1820, X(Math.max(w.t0 + 0.12, FILM.spokenEnd(w)))); if (x1 - x0 < 14) continue; const said = w.t0 <= t;
               MKD.rr(g, x0, y0 + 110, x1 - x0 - 6, 140, 12); MKD.fs(g, said ? '#FFE3B8' : '#F1F4F6', 3); if (x1 - x0 > 60) MKD.text(g, w.w.replace(/[.,:;?!]+$/, ''), x0 + 10, y0 + 180, { px: 44, weight: 900, color: said ? INK : '#9AA3AE', maxW: x1 - x0 - 24 }); }
             line(g, X(t), y0 + 96, X(t), y0 + 264, 5, C.RED);
@@ -289,7 +289,7 @@
             MKD.text(g, s, 420, ry + 4, { px: 52, weight: 900, color: win ? C.RED : t > T.robotic ? '#9AA3AE' : INK });
           });
           const ak = seg(t, T.robotic - 0.25, T.robotic + 0.1, 'outCubic');
-          if (ak > 0) { g.save(); g.globalAlpha *= ak; MKD.arrow(g, 250, 500, lerp(260, 400, ak), lerp(520, 500, ak) + 0, { bend: 40, color: C.RED }); g.restore(); }
+          if (ak > 0) { g.save(); g.globalAlpha *= ak; MKD.arrow(g, 190, 520, lerp(200, 378, ak), 496, { bend: -40, color: C.RED, lw: 12, head: 40 }); g.restore(); }
           hero(c, { x: 1680, y: 1050, s: 0.6, pose: t > T.robotic ? 'hand_mouth' : 'stand', expr: t > T.robotic ? 'surprised' : 'neutral', look: [1, -0.3], turn: 0.35, blinks: [T.limits + 0.8] });
         } },
       { at: T.misses, name: 'a quiet piano under a loud bed: the ear model misses it', in: 'cut', push: { from: 1.02, to: 1.08, x: 900, y: 560 },
@@ -301,7 +301,7 @@
           MK.chip(g, 'a loud bed', 420, 260, { px: 44, color: '#6A7180' });
           MKD.slideIn(g, t, T.misses + 0.3, 0, 30, () => { MKD.musicNote(g, 1180, 230, 0.55, { color: C.ORANGE }); MK.chip(g, 'quiet piano', 1300, 300, { px: 40, color: C.ORANGE }); });
           // the ear model: a question mark
-          MKD.popAt(g, t, T.loud, 1700, 470, () => { g.beginPath(); g.arc(1700, 470, 140, 0, 7); MKD.fs(g, '#FFFFFF', 4.6); MKD.ear(g, 1660, 480, 1.1, {}); MKD.text(g, '?', 1760, 440, { px: 120, weight: 900, color: C.RED, align: 'center', outline: 12 }); });
+          MKD.slideIn(g, t, T.loud, 40, 0, () => { g.beginPath(); g.arc(1700, 470, 140, 0, 7); MKD.fs(g, '#FFFFFF', 4.6); MKD.ear(g, 1660, 480, 1.1, {}); MKD.text(g, '?', 1760, 440, { px: 120, weight: 900, color: C.RED, align: 'center', outline: 12 }); });
           MK.chip(g, 'earshot', 1700, 660, { px: 40, color: C.TEAL });
         } },
       // ---------------------------------------------------------------- the rule

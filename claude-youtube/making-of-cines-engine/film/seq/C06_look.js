@@ -153,7 +153,7 @@
             c.fig(who, { x: cx, y: 1040 + sl.d, s: 0.5, face: i === 2 ? -1 : 1, pose: no ? 'no' : 'hold_clipboard', expr: no ? 'firm' : 'neutral', look: [0, -0.6], turn: 0.1 });
             const st = FILM.pop(t, T.said + 0.1 + i * 0.18, 0.3); if (st.on) GFX.at(g, cx + 170, 470, st, q => MKB.icon(q, 'thumbDown', 0, 0, 1.25));
           });
-          if (t > T.frames - 0.3) { g.save(); g.globalAlpha *= seg(t, T.frames - 0.3, T.frames + 0.1); MK.chip(g, 'his frames: never shown here', 960, 600, { px: 40, color: '#6A7180' }); g.restore(); }
+          if (t > T.frames - 0.3) { g.save(); g.globalAlpha *= seg(t, T.frames - 0.3, T.frames + 0.1); MK.chip(g, 'his frames: never shown here', 960, 600, { px: 46, color: '#6A7180' }); g.restore(); }
         } },
       { at: T.rules, name: 'the standard: one light plan per scene; nobody looks into the lens (diagrams)', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
@@ -177,7 +177,7 @@
             const xk = seg(t, T.nobody + 0.6, T.nobody + 1.2); g.strokeStyle = '#D9443B'; g.beginPath(); g.moveTo(1240, 450); g.lineTo(lerp(1240, 1420, xk), lerp(450, 700, xk)); g.stroke(); g.setLineDash([]);
             MKB.icon(g, 'camera', 1420, 730, 0.9, { rot: -Math.PI / 2 });
             if (xk > 0.9) MKB.icon(g, 'cross', 1350, 610, 0.9);
-            MK.chip(g, 'NO LOOK INTO THE LENS', 1420, 830, { px: 44, color: '#D9443B' }); g.restore(); }
+            MK.chip(g, 'NO LENS LOOKS', 1420, 830, { px: 48, color: '#D9443B' }); g.restore(); }
         } },
       { at: T.end, name: 'at the very end: the wheel wide Claude designed (Q15A, MAGI-2; picture only) and the design words it was built on', in: 'cut',
         clips: [{ name: 'b_q15a_t1', rect: [80, 210, 1180, 506], srcIn: 0.0, audio: false }],
@@ -210,7 +210,7 @@
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t;
           MKB.photo(g, 'b_q15a', 90, 190, 640, 275, { rot: -2, grey: 0.3 });
-          MKB.icon(g, 'cross', 690, 210, 1.1); MK.chip(g, 'SQUARE ON', 410, 560, { px: 44, color: '#D9443B' });
+          MKB.icon(g, 'cross', 690, 210, 1.1); MK.chip(g, 'SQUARE ON', 410, 560, { px: 48, color: '#D9443B' });
           const sl = MKB.slide(t, T.depth - 0.2, 0.5, 80);
           MKB.photo(g, 'b_depth', 860, 110 + sl.d, 970, 422, { rot: 1, a: sl.a });
           const L = [['NEAR', 980, 400, T.depth + 0.4], ['MID', 1420, 300, T.depth + 0.8], ['FAR', 1700, 230, T.depth + 1.2]];
@@ -223,7 +223,7 @@
           MKB.bg(c, BG2); const g = c.g, t = c.t;
           MKB.plan(g, 700, 420, 0.82, seg(t, T.fore + 0.1, T.near + 0.4, 'inOutCubic'));
           MKB.photo(g, 'b_depth', 1230, 210, 600, 261, { rot: 1 });
-          MK.chip(g, 'THE FILM\'S OWN', 1530, 560, { px: 40, color: '#4FA866' });
+          MK.chip(g, 'THE FILM\'S OWN', 1530, 560, { px: 46, color: '#4FA866' });
           MK.copyCard(c, 'Depth before symmetry: put something near the lens.', T.copy, T.next);
         } },
     ],

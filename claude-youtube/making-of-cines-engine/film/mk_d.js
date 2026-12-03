@@ -226,7 +226,7 @@
     o = o || {}; const a = v => Math.PI + Math.PI * clamp((v - o.min) / (o.max - o.min), 0, 1);
     g.beginPath(); g.arc(x, y, r, Math.PI, 0); g.lineTo(x + r, y + 30); g.lineTo(x - r, y + 30); g.closePath(); fs(g, PAPER, 4.6);
     if (o.band) { g.beginPath(); g.arc(x, y, r * 0.86, a(o.band[0]), a(o.band[1])); g.lineWidth = r * 0.12; g.strokeStyle = o.bandColor || 'rgba(78,154,91,0.5)'; g.stroke(); }
-    for (const tk of o.ticks || []) { const an = a(tk.v); line(g, x + Math.cos(an) * r * 0.78, y + Math.sin(an) * r * 0.78, x + Math.cos(an) * r * 0.93, y + Math.sin(an) * r * 0.93, 4); if (tk.label) MKD.text(g, tk.label, x + Math.cos(an) * r * 0.62, y + Math.sin(an) * r * 0.62, { px: o.tickPx || 34, weight: 800, align: 'center', color: '#4A4F59' }); }
+    for (const tk of o.ticks || []) { const an = a(tk.v); line(g, x + Math.cos(an) * r * 0.78, y + Math.sin(an) * r * 0.78, x + Math.cos(an) * r * 0.93, y + Math.sin(an) * r * 0.93, 4); if (tk.label) MKD.text(g, tk.label, x + Math.cos(an) * r * 0.62, y + Math.sin(an) * r * 0.62, { px: o.tickPx || 42, weight: 800, align: 'center', color: '#4A4F59' }); }
     if (o.target != null) { const an = a(o.target); line(g, x + Math.cos(an) * r * 0.7, y + Math.sin(an) * r * 0.7, x + Math.cos(an) * (r + 18), y + Math.sin(an) * (r + 18), 8, o.targetColor || ORANGE); }
     const an = a(o.value == null ? o.min : o.value); line(g, x, y, x + Math.cos(an) * r * 0.86, y + Math.sin(an) * r * 0.86, 10, INK); line(g, x, y, x + Math.cos(an) * r * 0.86, y + Math.sin(an) * r * 0.86, 5, o.color || RED);
     g.beginPath(); g.arc(x, y, 18, 0, 7); fs(g, INK);

@@ -142,9 +142,9 @@
         draw(c) {
           c.impact(T.pastedBack + 0.6, 0.3, 8); MKB.bg(c, BG); const g = c.g, t = c.t;
           g.fillStyle = '#B98A5E'; g.fillRect(0, 820, 1920, 260); g.beginPath(); g.moveTo(0, 820); g.lineTo(1920, 820); g.lineWidth = 4.6; g.strokeStyle = MKB.INK; g.stroke();
-          MK.term(g, 140, 170, 820, 560, { title: 'Claude Code', px: 38, typed: (t - T.pastedBack - 0.9) * 26, cursor: true, lines: ['> are you still using', '  my prompt?', 'Checking every prompt', 'against the template...'] });
+          MK.term(g, 140, 170, 820, 560, { title: 'Claude Code', px: 38, typed: (t - T.pastedBack - 0.9) * 26, cursor: true, lines: ['> Are you still using', '  this my prompt!?', 'Checking every prompt', 'against the template...'] });
           const k = seg(t, T.pastedBack + 0.2, T.pastedBack + 0.6, 'inQuad');
-          g.save(); g.translate(1000, lerp(-700, 0, k)); g.rotate(-0.06); MK.doc(g, 0, 300, 500, 600, { title: 'AUTEUR VIDEO PROMPT', rows: SECTIONS.slice(0, 9), rowH: 50 }); g.restore();
+          g.save(); g.translate(1010, lerp(-700, 0, k)); g.rotate(-0.05); MK.doc(g, 0, 300, 630, 600, { title: 'AUTEUR VIDEO PROMPT', rows: SECTIONS.slice(0, 9), rowH: 50 }); g.restore();
           MKB.hero(c, { x: 1760, y: 1040, s: 0.6, face: -1, pose: 'arms_folded', expr: 'firm', look: [1, 0.2], turn: 0.4 });
         } },
       { at: T.copy, name: 'Copy this: the prompt and the template side by side; the sixteen sections tick down both; the prompt\'s FINAL STATE fails', in: { type: 'wipe', dir: 'right' },

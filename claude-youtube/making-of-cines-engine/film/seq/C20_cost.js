@@ -75,7 +75,7 @@
         draw(c) { icons(c); } },
       { at: T.ear, name: 'the headphones land on the director\'s chair', in: 'cut', push: { from: 1.01, to: 1.05, x: 1300, y: 450 },
         draw(c) { icons(c); } },
-      { at: T.after, name: 'the book turns one page thicker', in: 'cut', push: { from: 1.02, to: 1.07, x: 1500, y: 450 },
+      { at: T.after, name: 'the book turns one page thicker', in: 'cut', push: { from: 1.0, to: 1.03, x: 1400, y: 450 },
         draw(c) { icons(c); } },
     ],
   });
@@ -83,9 +83,9 @@
   const SLOTS = [230, 595, 960, 1325, 1690];
   function icons(c) {
     const g = c.g, t = c.t; MKD.bg(c, '#D9C6E8');
-    const drop = (t0, i, fn) => { if (t < t0) return; const k = seg(t, t0, t0 + 0.45, 'outBack'); g.save(); g.globalAlpha *= clamp((t - t0) / 0.15, 0, 1); g.translate(0, (1 - k) * -260); fn(SLOTS[i], 400); g.restore(); };
+    const drop = (t0, i, fn) => { if (t < t0) return; const k = seg(t, t0, t0 + 0.45, 'outBack'); g.save(); g.globalAlpha *= clamp((t - t0) / 0.15, 0, 1); g.translate(0, (1 - k) * -260); fn(SLOTS[i], 360); g.restore(); };
     // a soft round plate under each slot
-    SLOTS.forEach(x => { g.beginPath(); g.ellipse(x, 640, 165, 38, 0, 0, 7); g.fillStyle = 'rgba(90,60,120,0.16)'; g.fill(); });
+    SLOTS.forEach(x => { g.beginPath(); g.ellipse(x, 600, 165, 38, 0, 0, 7); g.fillStyle = 'rgba(90,60,120,0.16)'; g.fill(); });
     drop(T.go - 0.1, 0, (x, y) => MKD.goCard(g, x, y + 40, 1.35));
     drop(T.image, 1, (x, y) => MKD.picClip(g, x, y + 40, 1.3, { img: 'ref_cathedral' }));
     drop(T.free, 2, (x, y) => MKD.bracket(g, x, y + 40, 1.3));
@@ -94,6 +94,6 @@
       const fl = t > T.teach ? 1 - seg(t, T.teach + 0.3, T.teach + 1.4) : 0; if (fl > 0) { g.save(); g.globalAlpha *= fl; const ty = y + 200 - (60 + 22 * pg) * 1.15; MKD.rr(g, x - 150, ty - 4, 300, 26, 6); g.fillStyle = 'rgba(236,149,71,0.7)'; g.fill(); g.restore(); } });
     const lit = [T.go, T.image, T.free, T.ear, T.teach].filter(x => t > x - 0.1).length - 1;
     const lx = lit < 0 ? 0 : (SLOTS[lit] - 960) / 700;
-    hero(c, { x: 960, y: 1070, s: 0.42, look: [Math.min(1, Math.abs(lx)), -0.9], turn: Math.abs(lx) * 0.5, face: lx < -0.05 ? -1 : 1, nod: FILM.nod(t, [T.go + 0.2, T.image + 0.2, T.free + 0.2, T.last, T.handbook + 0.2]) * 0.4, expr: t > T.teach ? 'happy' : 'neutral' });
+    hero(c, { x: 960, y: 1060, s: 0.5, look: [Math.min(1, Math.abs(lx)), -0.9], turn: Math.abs(lx) * 0.5, face: lx < -0.05 ? -1 : 1, nod: FILM.nod(t, [T.go + 0.2, T.image + 0.2, T.free + 0.2, T.last, T.handbook + 0.2]) * 0.4, expr: t > T.teach ? 'happy' : 'neutral' });
   }
 })();

@@ -108,7 +108,7 @@
             g.save(); g.translate(x, y); g.rotate(0.1 * Math.sin(u * 6)); MKD.rr(g, -36, -24, 72, 48, 6); MKD.fs(g, '#FFFFFF', 3.4); g.beginPath(); g.moveTo(-36, -24); g.lineTo(0, 4); g.lineTo(36, -24); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); g.restore();
           }
           // the reviews: a clipboard lands by the window
-          MKD.popAt(g, t, T.runs + 0.1, 1520, 210, () => { MKD.rr(g, 1430, 90, 180, 240, 14); MKD.fs(g, '#C9A26B', 4.6); MKD.rr(g, 1450, 120, 140, 196, 6); MKD.fs(g, '#FFFFFF', 3); MKD.rr(g, 1485, 78, 70, 30, 8); MKD.fs(g, '#8E949E', 3.4); for (let i = 0; i < 4; i++) { MKD.tick(g, 1478, 152 + i * 42, 12); line(g, 1500, 152 + i * 42, 1570, 152 + i * 42, 5, 'rgba(28,28,28,0.5)'); } });
+          MKD.slideIn(g, t, T.runs + 0.1, 0, -60, () => { MKD.rr(g, 1430, 90, 180, 240, 14); MKD.fs(g, '#C9A26B', 4.6); MKD.rr(g, 1450, 120, 140, 196, 6); MKD.fs(g, '#FFFFFF', 3); MKD.rr(g, 1485, 78, 70, 30, 8); MKD.fs(g, '#8E949E', 3.4); for (let i = 0; i < 4; i++) { MKD.tick(g, 1478, 152 + i * 42, 12); line(g, 1500, 152 + i * 42, 1570, 152 + i * 42, 5, 'rgba(28,28,28,0.5)'); } });
         } },
       // ---------------------------------------------------------------- a fresh reviewer
       { at: T.reviewers, name: 'a fresh reviewer walks in with a blank card; you wave them in', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 1100, y: 600 },
@@ -130,7 +130,7 @@
           // the picture alone: a contact sheet, no sound
           const ck = seg(t, T.score - 0.2, T.score + 0.3, 'inOutCubic');
           g.save(); g.translate(lerp(0, -40, ck), 0); MKD.card(g, 80, 120, 980, 560, { r: 12 }); MK.drawImg(g, MK.img.d_dw_contact, 100, 140, 940, 520, 'cover'); g.restore();
-          MKD.popAt(g, t, T.alone, 960, 650, () => { g.beginPath(); g.arc(960, 650, 70, 0, 7); MKD.fs(g, '#FFFFFF', 4.6); MKD.speaker(g, 948, 650, 0.6, { waves: 0 }); MKD.cross(g, 990, 650, 22); });
+          MKD.slideIn(g, t, T.alone, 0, 30, () => { g.beginPath(); g.arc(960, 650, 70, 0, 7); MKD.fs(g, '#FFFFFF', 4.6); MKD.speaker(g, 948, 650, 0.6, { waves: 0 }); MKD.cross(g, 990, 650, 22); });
           // the fixed rubric (claude-youtube/seven-days-of-no/design/REVIEW_preview2.md, the first review: mean 7.2)
           const RUB = [['Hook', 6], ['Clarity', 8], ['Staging', 7], ['Acting', 7], ['Motion', 7], ['Look fidelity', 9], ['Text legibility', 8], ['Sound', 7], ['Ending', 6]];
           MKD.slideIn(g, t, T.score - 0.1, 120, 0, () => {
@@ -234,6 +234,8 @@
           const ch = MKD.chair(g, 1600, 760, 0.9, {});
           const nk = seg(t, T.tell, T.tell + 0.8, 'inOutCubic');
           if (nk > 0) MKD.note(g, lerp(1120, ch.seat[0], nk), lerp(420, ch.seat[1] - 40, nk) - Math.sin(nk * Math.PI) * 140, 0.8, { rot: lerp(-0.4, 0.05, nk) });
+          const toChair = t > T.tell - 0.2;
+          hero(c, { x: 1360, y: 790, s: 0.44, face: toChair ? 1 : -1, pose: t > T.stop && t < T.tell ? 'no' : toChair ? 'point' : 'stand', look: toChair ? [1, 0.3] : [1, -0.2], turn: 0.35, expr: t > T.stop - 0.1 && t < T.tell ? 'firm' : 'neutral', blinks: [T.copy + 1.0, T.two + 0.9] });
           MK.copyCard(c, 'When two rounds stop improving: stop, and tell the author what is still short.', T.copy, T.end - 0.05);
         } },
     ],

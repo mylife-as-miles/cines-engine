@@ -57,9 +57,9 @@
           MKB.bg(c, BG2); const g = c.g, t = c.t;
           const a = MKB.slide(t, T.admiral, 0.5, 60), b = MKB.slide(t, T.admiral + 1.4, 0.5, 60);
           MKB.photo(g, 'b_serath_face', 170, 150 + a.d, 430, 720, { rot: -2, a: a.a, border: 14 });
-          MK.chip(g, 'SERATH · HER SHEET', 385, 940, { px: 40, color: '#3A8594' });
+          MK.chip(g, 'SERATH · HER SHEET', 385, 940, { px: 46, color: '#3A8594' });
           MKB.photo(g, 'b_collar', 700, 230 + b.d, 1080, 470, { rot: 1.2, a: b.a, zoom: lerp(1.0, 1.08, seg(t, T.admiral, T.wrote)) });
-          if (t > T.admiral + 1.4) MK.chip(g, 'IN THE FILM', 1240, 790, { px: 40, color: '#EC9547' });
+          if (t > T.admiral + 1.4) MK.chip(g, 'IN THE FILM', 1240, 790, { px: 46, color: '#EC9547' });
         } },
       { at: T.wrote, name: 'an empty director\'s chair; the screenplay\'s pages fan out and the visual bible lands beside it', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 960, y: 560 },
         draw(c) {
@@ -159,7 +159,7 @@
           const sl = MKB.slide(t, T.tripping - 0.3, 0.5, 120);
           MKB.photo(g, 'b_q08a', 1390, 330 + sl.d, 450, 196, { rot: 2.5, a: sl.a });
           if (k > 0.3) { g.save(); g.globalAlpha *= seg(t, T.tripping + 0.3, T.tripping + 0.6); g.beginPath(); g.ellipse(1690, 455 + sl.d, 64, 46, 0, 0, 7); g.lineWidth = 7; g.strokeStyle = '#D9443B'; g.stroke(); g.restore(); }
-          if (sl.on) MK.chip(g, 'AS WRITTEN', 1615, 610, { px: 40, color: '#D9443B' });
+          if (sl.on) MK.chip(g, 'AS WRITTEN', 1615, 610, { px: 46, color: '#D9443B' });
         } },
       { at: T.copy, name: 'Copy this: the yard montage cut from those same takes (cut v32, 2:17; picture only)',
         clips: [{ name: 'b_v32', rect: [250, 70, 1420, 618], srcIn: 137.2, audio: false }],

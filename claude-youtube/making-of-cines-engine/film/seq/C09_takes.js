@@ -51,10 +51,10 @@
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t; desk(g);
           MKB.envelope(g, 760, 700, 400, 230, seg(t, T.pack, T.pack + 0.5), {});
-          if (t >= T.board - 0.05) { MKB.clip(c, c.shot.clips[0], 'b_q14anim', { bezel: 'frame' }); MK.chip(g, 'STORYBOARD', 470, 600, { px: 40, color: '#3A8594' }); }
-          const a = MKB.slide(t, T.images - 0.1, 0.4, 80); if (a.on) { MKB.photo(g, 'b_q14refs', 1000, 80 + a.d, 820, 450, { a: a.a, rot: 1 }); g.save(); g.globalAlpha *= a.a; MK.chip(g, 'IMAGES IN ORDER', 1410, 600, { px: 40, color: '#3A8594' }); g.restore(); }
+          if (t >= T.board - 0.05) { MKB.clip(c, c.shot.clips[0], 'b_q14anim', { bezel: 'frame' }); MK.chip(g, 'STORYBOARD', 470, 600, { px: 46, color: '#3A8594' }); }
+          const a = MKB.slide(t, T.images - 0.1, 0.4, 80); if (a.on) { MKB.photo(g, 'b_q14refs', 1000, 80 + a.d, 820, 450, { a: a.a, rot: 1 }); g.save(); g.globalAlpha *= a.a; MK.chip(g, 'IMAGES IN ORDER', 1410, 600, { px: 46, color: '#3A8594' }); g.restore(); }
           const p = MKB.slide(t, T.prompt - 0.1, 0.4, 80); if (p.on) { g.save(); g.globalAlpha *= p.a; g.translate(0, p.d); MK.doc(g, 110, 650, 520, 380, { title: 'Q14A PROMPT', rows: ['SCENE INTENT', 'GLOBAL LOCKS', 'MOVIE COLOR', 'SHOT-BY-SHOT', '...'], rowH: 50 }); g.restore(); }
-          const s = MKB.slide(t, T.settings - 0.1, 0.4, 60); if (s.on) { g.save(); g.globalAlpha *= s.a; ['magi_2', '5 s', '21:9', '1080p'].forEach((x, i) => MK.chip(g, x, 1270 + (i % 2) * 260, 690 + Math.floor(i / 2) * 90 + s.d, { px: 44, color: '#2D3340' })); g.restore(); }
+          const s = MKB.slide(t, T.settings - 0.1, 0.4, 60); if (s.on) { g.save(); g.globalAlpha *= s.a; ['magi_2', '5 s', '21:9', '1080p'].forEach((x, i) => MK.chip(g, x, 1270 + (i % 2) * 260, 690 + Math.floor(i / 2) * 90 + s.d, { px: 48, color: '#2D3340' })); g.restore(); }
           const pr = MKB.slide(t, T.price - 0.05, 0.4, 100); if (pr.on) MKB.tag(g, 1530, 960 + pr.d, 0.8, '12.5 credits', 'quoted', { a: pr.a, rot: -3 });
         } },
       { at: T.reviewer, name: 'an independent reviewer reads it cold: the verdict', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 1100, y: 500 },
@@ -123,8 +123,8 @@
         draw(c) {
           MKB.bg(c, DARK); const g = c.g, t = c.t;
           MKB.clip(c, c.shot.clips[0], 'b_q14still', { bezel: 'frame' });
-          if (t < T.twice - 0.2) { MKB.icon(g, 'check', 1240, 170, 1.0); MK.chip(g, 'THE APPROVED STILL', 700, 700, { px: 44, color: '#4FA866' }); }
-          else MK.chip(g, 'MAGI-2 MOVES IT', 700, 700, { px: 44, color: '#EC9547' });
+          if (t < T.twice - 0.2) { MKB.icon(g, 'check', 1240, 170, 1.0); MK.chip(g, 'THE APPROVED STILL', 700, 700, { px: 48, color: '#4FA866' }); }
+          else MK.chip(g, 'MAGI-2 MOVES IT', 700, 700, { px: 48, color: '#EC9547' });
           const k = seg(t, T.twice, T.twice + 1.0, 'outCubic');
           MKB.text(g, 'ASKED', 1380, 230, { px: 48, weight: 900, color: '#C9D1DC', align: 'left' }); MKB.rr(g, 1380, 270, 220, 60, 12); MKB.ink(g, '#7BC8F6', 4);
           MKB.text(g, 'GOT', 1380, 420, { px: 48, weight: 900, color: '#C9D1DC', align: 'left', a: k }); if (k > 0) { MKB.rr(g, 1380, 460, 440 * k, 60, 12); MKB.ink(g, '#EC9547', 4); }

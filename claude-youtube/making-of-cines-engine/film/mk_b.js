@@ -78,7 +78,7 @@
   MKB.clip = function (c, clip, still, o) {
     o = o || {}; const g = c.g, [x, y, w, h] = clip.rect; MK.clipFrame(c, clip, { bezel: o.bezel || 'frame' });
     g.save(); c.screen(); g.beginPath(); g.rect(x, y, w, h); g.clip(); if (still) MK.drawImg(g, MK.img[still], x, y, w, h, 'cover'); g.restore();
-    if (o.label) MK.chip(g, o.label, x + w / 2, y + h + (o.bezel === 'none' ? 0 : 14) + 46, { px: o.labelPx || 40, color: o.labelColor || C.teal });
+    if (o.label) MK.chip(g, o.label, x + w / 2, y + h + (o.bezel === 'none' ? 0 : 14) + 50, { px: o.labelPx || 46, color: o.labelColor || C.teal });
   };
 
   // ------------------------------------------------------------ icons

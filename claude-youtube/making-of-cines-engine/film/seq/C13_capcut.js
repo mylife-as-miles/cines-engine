@@ -67,14 +67,14 @@
             const x = 70 + (i % 7) * 258, y = 70 + Math.floor(i / 7) * 172;
             MKC.still(g, 'c_th' + String(i + 1).padStart(2, '0'), x, y + (1 - MKC.slideIn(t, T.all + 0.05 + i * 0.07, 0.3)) * 40, 236, 133, { frame: 'photo', alpha: Math.min(1, k * 2) });
             MK.chip(g, 'K' + String(i + 1).padStart(2, '0'), x + 46, y + 22, { px: 30, color: C.DARK }); }
-          const f = MKC.slideIn(t, T.free - 0.1, 0.4); if (f > 0) { g.save(); g.globalAlpha *= f; MK.chip(g, 'CAPCUT · FREE CREDITS', 960, 470, { px: 50, color: '#B5483F' }); g.restore(); }
+          const f = MKC.slideIn(t, T.free + 0.5, 0.4); if (f > 0) { g.save(); g.globalAlpha *= f; MK.chip(g, 'CAPCUT · FREE CREDITS', 960, 470, { px: 50, color: '#B5483F' }); g.restore(); }
           // the package goes out from Claude, the file comes back
-          const go = seg(t, T.packages, T.packages + 0.8, 'inOutCubic'), back = seg(t, T.packages + 1.0, T.packages + 1.7, 'inOutCubic');
+          const go = seg(t, T.capcut - 0.2, T.capcut + 0.6, 'inOutCubic'), back = seg(t, T.free - 0.2, T.free + 0.5, 'inOutCubic');
           MK.term(g, 70, 590, 520, 300, { title: 'Claude Code', px: 40, lines: [{ text: '> package', color: '#F2C37A' }, 'K05_whats-funny.md'] });
-          if (t > T.packages - 0.05) MKC.icon(g, 'package', lerp(420, 1180, go), 900 - Math.sin(go * Math.PI) * 120, 0.9, { alpha: go < 1 ? 1 : 1 - seg(t, T.packages + 0.8, T.packages + 1.0) });
+          if (t > T.capcut - 0.25 && go < 1) MKC.icon(g, 'package', lerp(420, 1180, go), 900 - Math.sin(go * Math.PI) * 120, 0.9);
           MKC.rr(g, 1180, 620, 220, 240, 26); MKC.fs(g, '#FFFFFF', 4.6); MKC.text(g, 'CapCut', 1290, 740, { px: 48, weight: 900, color: C.DARK, align: 'center' });
-          if (back > 0) { MKC.icon(g, 'file', lerp(1290, 1640, back), 740, 0.9);
-            const a = seg(t, T.packages + 1.5, T.packages + 1.9); g.save(); g.globalAlpha *= a; MKC.text(g, '1280 × 720', 1640, 870, { px: 48, weight: 900, color: C.INK, align: 'center' }); MKC.text(g, '24 fps · 30.04 s', 1640, 930, { px: 48, weight: 800, color: C.PLUM, align: 'center' }); g.restore(); }
+          if (back > 0) { MKC.icon(g, 'file', lerp(1420, 1660, back), 740, 0.9);
+            const a = seg(t, T.free + 0.3, T.free + 0.7); g.save(); g.globalAlpha *= a; MKC.text(g, '1280 × 720', 1660, 880, { px: 48, weight: 900, color: C.INK, align: 'center' }); MKC.text(g, '24 fps · 30.04 s', 1660, 940, { px: 48, weight: 800, color: C.PLUM, align: 'center' }); g.restore(); }
         } },
       { at: T.each, name: 'take 5: one thirty-second generation, ten cuts marked on its strip, a playhead running through', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 500 },
         draw(c) {
@@ -92,18 +92,18 @@
           MKC.rr(g, X(0), Y, X(30) - X(0), 150, 6); MKC.fs(g, null, 4.6);
           [0, 10, 20, 30].forEach(s => MKC.text(g, s + ' s', X(s), Y + 214, { px: 44, weight: 800, color: C.DARK, align: 'center' }));
           g.save(); g.beginPath(); g.moveTo(X(ph), Y - 40); g.lineTo(X(ph), Y + 190); g.lineWidth = 8; g.strokeStyle = '#FFFFFF'; g.stroke(); g.lineWidth = 3; g.strokeStyle = C.INK; g.stroke(); g.restore();
-          const a = MKC.slideIn(t, T.gen, 0.4); if (a > 0) { g.save(); g.globalAlpha *= a; MK.chip(g, 'ONE GENERATION', 260, 300, { px: 48, color: '#B5483F' }); g.restore(); }
-          const b = MKC.slideIn(t, T.cuts + 0.6, 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, '10 CUTS', 1660, 300, { px: 48, color: '#D14A44' }); g.restore(); }
+          const a = MKC.slideIn(t, T.gen, 0.4); if (a > 0) { g.save(); g.globalAlpha *= a; MK.chip(g, 'ONE GENERATION', 290, 300, { px: 44, color: '#B5483F' }); g.restore(); }
+          const b = MKC.slideIn(t, T.cuts + 0.6, 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, '10 CUTS', 1650, 300, { px: 48, color: '#D14A44' }); g.restore(); }
         } },
       { at: T.pkg, name: 'take 5\'s package: the eight lines word for word, then the seven images in their numbered order', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 520 },
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
-          MKC.page(g, 70, 70, 900, 940, { title: 'THE DIALOGUE, WORD FOR WORD', titlePx: 46, titleColor: C.PLUM, rowGap: 8, px: 46, typed: seg(t, T.dialogue - 0.2, T.dialogue + 1.6),
-            rows: LINES.map(([who, l], i) => ({ t: who + ': "' + l + '"', kind: 'b', px: 44 })) });
+          MKC.page(g, 70, 70, 900, 940, { title: 'THE DIALOGUE, WORD FOR WORD', titlePx: 46, titleColor: C.PLUM, rowGap: 12, px: 48, typed: seg(t, T.dialogue - 0.2, T.dialogue + 1.6),
+            rows: LINES.map(([who, l], i) => ({ t: who + ': "' + l + '"', kind: 'b', px: 48 })) });
           REFS.forEach(([k, n], i) => { const t0 = T.images + 0.15 + i * 0.16, kk = MKC.slideIn(t, t0, 0.35); if (kk <= 0) return;
             const x = 1030 + (i % 2) * 420, y = 80 + Math.floor(i / 2) * 236 + (1 - kk) * 60, w = 380, h = 190;
-            if (i === 6) { MKC.still(g, k, 1240, y, w, h, { frame: 'photo', fit: 'contain', matte: '#EDE3D6', alpha: kk }); MK.chip(g, '@Image ' + (i + 1) + ' · ' + n, 1430, y + h + 4, { px: 36, color: C.PLUM }); return; }
-            MKC.still(g, k, x, y, w, h, { frame: 'photo', fit: 'contain', matte: '#EDE3D6', alpha: kk }); MK.chip(g, '@Image ' + (i + 1) + ' · ' + n, x + w / 2, y + h + 4, { px: 36, color: C.PLUM }); });
+            if (i === 6) { MKC.still(g, k, 1240, y, w, h, { frame: 'photo', fit: 'contain', matte: '#EDE3D6', alpha: kk }); MK.chip(g, '@Image ' + (i + 1), 1430, y + h + 6, { px: 40, color: C.PLUM }); return; }
+            MKC.still(g, k, x, y, w, h, { frame: 'photo', fit: 'contain', matte: '#EDE3D6', alpha: kk }); MK.chip(g, '@Image ' + (i + 1), x + w / 2, y + h + 6, { px: 40, color: C.PLUM }); });
         } },
       { at: T.lists, name: 'Claude\'s choices for the author to overrule; then the earlier faults, named; you read', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 760, y: 520 },
         draw(c) {
@@ -125,12 +125,12 @@
           if (b > 0) MKC.note(g, 520, 640 + (1 - b) * 60, 1200, 'Stan gives Chaz the finger without looking up.', { head: 'FILTER RISK · TAKE 2', headPx: 44, px: 52, color: '#FFF1C9', headColor: '#B5483F', rot: -1 });
         } },
       { at: T.five, name: 'take 5 plays (picture only) as its eight lines tick off: word for word, in order, once each', in: { type: 'cut' },
-        clips: [{ name: 'c_k5play', rect: [70, 230, 980, 551], srcIn: 160.2, audio: false }],
+        clips: [{ name: 'c_k5play', rect: [60, 250, 940, 529], srcIn: 160.2, audio: false }],
         draw(c) {
           MKC.bg(c, SAND); const g = c.g, t = c.t;
           MKC.clip(c, { bezel: 'frame', label: 'TAKE 5' });
-          MKC.page(g, 1100, 70, 760, 940, { title: 'TAKE LOG · THE EIGHT LINES', titlePx: 40, titleColor: C.PLUM, rowGap: 4, px: 42,
-            rows: LINES.map(([who, l], i) => ({ t: l, kind: 'b', px: 42, done: seg(t, T.eight + 0.3 + i * 0.42, T.eight + 0.6 + i * 0.42), nowrap: true })) });
+          MKC.page(g, 1050, 60, 820, 960, { title: 'TAKE LOG · THE EIGHT LINES', titlePx: 42, titleColor: C.PLUM, rowGap: 6, px: 48,
+            rows: LINES.map(([who, l], i) => ({ t: l, kind: 'b', px: 48, done: seg(t, T.eight + 0.3 + i * 0.42, T.eight + 0.6 + i * 0.42) })) });
         } },
       { at: T.fyb, name: 'Stan: "Fuck you both." with its own sound, in the pause before the Copy-this line', in: { type: 'cut' },
         clips: [{ name: 'c_fyb', rect: [0, 0, 1920, 1080], srcIn: 175.58, audio: true, gain: -1 }],

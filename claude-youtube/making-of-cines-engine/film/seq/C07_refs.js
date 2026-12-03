@@ -64,7 +64,7 @@
           MKB.bg(c, BG); const g = c.g, t = c.t;
           MK.cork(g, 80, 270, 1760, 760, {});
           GROUPS.forEach(([key, label, cols, gx, gy]) => {
-            const ids = REFS[key], t0 = [T.refs + 0.1, T.places - 0.1, T.people - 0.2][ORDER[key]];
+            const ids = REFS[key], t0 = [T.open + 0.8, T.places - 0.3, T.people - 0.2][ORDER[key]];
             const hk = seg(t, t0 - 0.2, t0 + 0.2); if (hk > 0) { g.save(); g.globalAlpha *= hk; MK.chip(g, ids.length + ' ' + label, gx - 6, gy - 46, { px: 36, align: 'left', color: key === 'LOCATIONS' ? '#EC9547' : '#3A8594' }); g.restore(); }
             ids.forEach((n, i) => {
               const k = seg(t, t0 + i * 0.05, t0 + 0.3 + i * 0.05, 'outCubic'); if (k <= 0) return;
@@ -98,7 +98,7 @@
           g.lineWidth = 12; g.strokeStyle = '#EC9547'; g.lineCap = 'round'; g.beginPath(); g.moveTo(870, 920); g.lineTo(950, 1000); g.moveTo(950, 920); g.lineTo(870, 1000); g.stroke();
           const k = seg(t, T.still - 0.4, T.still + 0.3, 'outCubic');
           if (k > 0) MKB.photo(g, 'b_casting', 520, 180 + (1 - k) * 80, 780, 435, { a: k, border: 12, rot: -1 });
-          if (k > 0.5) MK.chip(g, 'CASTING · AN ORIGINAL PERSON', 910, 700, { px: 40, color: '#3A8594' });
+          if (k > 0.5) MK.chip(g, 'CASTING · AN ORIGINAL PERSON', 910, 700, { px: 46, color: '#3A8594' });
           MKB.hero(c, { x: 1580, y: 1010, s: 0.62, face: -1, pose: 'hold_clipboard', expr: k > 0.5 ? 'happy' : 'confused', look: [1, k > 0.5 ? -0.3 : 0.4], turn: 0.4 });
         } },
       { at: T.approved, name: 'APPROVED; her three-panel sheet slides in, the other sheets behind it', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 520 },
@@ -107,9 +107,9 @@
           const k = seg(t, T.sheet - 0.2, T.sheet + 0.3, 'outCubic');
           ['b_sheet5', 'b_sheet4', 'b_sheet3', 'b_sheet2'].forEach((n, i) => { const kk = seg(t, T.sheet + 0.3 + i * 0.15, T.sheet + 0.7 + i * 0.15, 'outCubic'); if (kk > 0) MKB.photo(g, n, 1080 + (3 - i) * 50, 120 + (3 - i) * 40 + (1 - kk) * 60, 700, 391, { a: kk, rot: 3 + i, border: 8 }); });
           MKB.photo(g, 'b_casting', lerp(560, 100, k), lerp(200, 160, k), lerp(800, 560, k), lerp(447, 313, k), { border: 12, rot: -1 });
-          STAGE.stamp(c, lerp(960, 380, k), lerp(430, 330, k), T.approved + 0.5, 'APPROVED', { size: 84, rot: -0.12 });
+          STAGE.stamp(c, lerp(770, 280, k), lerp(570, 410, k), T.approved + 0.5, 'APPROVED', { size: 80, rot: -0.12 });
           if (k > 0) MKB.photo(g, 'b_sheet1', 360, 470 + (1 - k) * 200, 900, 502, { a: k, rot: 1.5, border: 12 });
-          if (k > 0.6) MK.chip(g, 'C01 · SERATH', 810, 1020, { px: 40, color: '#3A8594' });
+          if (k > 0.6) MK.chip(g, 'C01 · SERATH', 810, 1020, { px: 46, color: '#3A8594' });
         } },
       { at: T.one, name: 'one candidate per image: two bell candidates from the batch in pairs; one fades', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 960, y: 480 },
         draw(c) {
@@ -134,16 +134,16 @@
         draw(c) {
           MKB.bg(c, BG2); const g = c.g;
           MKB.photo(g, 'b_vale_flat', 110, 150, 1240, 531, { rot: -1, border: 12 });
-          MK.chip(g, 'THE REFERENCE · ANVIL VALE', 730, 770, { px: 44, color: '#3A8594' });
+          MK.chip(g, 'THE REFERENCE · ANVIL VALE', 730, 770, { px: 48, color: '#3A8594' });
           MKB.hero(c, { x: 1620, y: 1010, s: 0.62, face: -1, pose: 'point', expr: 'neutral', look: [1, -0.4], turn: 0.4 });
         } },
       { at: T.flat, name: 'a flat green reference gave a flat green shot: the reference beside take 1 of Q03A', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 960, y: 450 },
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t;
-          MKB.photo(g, 'b_vale_flat', 80, 240, 780, 334, { rot: -1.5, border: 10 }); MK.chip(g, 'REFERENCE', 470, 660, { px: 44, color: '#3A8594' });
+          MKB.photo(g, 'b_vale_flat', 80, 240, 780, 334, { rot: -1.5, border: 10 }); MK.chip(g, 'REFERENCE', 470, 660, { px: 48, color: '#3A8594' });
           const sl = MKB.slide(t, T.shot - 0.5, 0.45, 80);
           MKB.text(g, '=', 960, 410, { px: 140, weight: 900, color: '#FFFFFF', outline: true, a: sl.a });
-          MKB.photo(g, 'b_q03a', 1060, 240 + sl.d, 780, 340, { rot: 1.5, border: 10, a: sl.a }); if (sl.on) MK.chip(g, 'TAKE · Q03A', 1450, 660, { px: 44, color: '#D9443B' });
+          MKB.photo(g, 'b_q03a', 1060, 240 + sl.d, 780, 340, { rot: 1.5, border: 10, a: sl.a }); if (sl.on) MK.chip(g, 'TAKE · Q03A', 1450, 660, { px: 48, color: '#D9443B' });
         } },
       { at: T.relit, name: 'Claude relit the reference first, for free: a wipe from flat to low light', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 480 },
         draw(c) {
@@ -152,7 +152,7 @@
           MKB.photo(g, 'b_vale_flat', x, y, w, h, { border: 12 });
           g.save(); g.beginPath(); g.rect(x, y, w * u, h); g.clip(); MKB.photo(g, 'b_vale_relit2', x, y, w, h, { border: 0, shadow: false }); g.restore();
           if (u > 0 && u < 1) { g.fillStyle = '#FFFFFF'; g.fillRect(x + w * u - 4, y, 8, h); }
-          MK.chip(g, 'BEFORE', x + w - 140, y + 60, { px: 40, color: '#5B616C' }); if (u > 0.2) MK.chip(g, 'RELIT', x + 120, y + 60, { px: 40, color: '#3A8594' });
+          MK.chip(g, 'BEFORE', x + w - 140, y + 60, { px: 46, color: '#5B616C' }); if (u > 0.2) MK.chip(g, 'RELIT', x + 120, y + 60, { px: 46, color: '#3A8594' });
           const tg = MKB.slide(t, T.free - 0.2, 0.4, 100); if (tg.on) MKB.tag(g, 960, 935 + tg.d, 0.85, '$0', 'relit in code', { a: tg.a, rot: -2 });
         } },
       { at: T.study, name: 'for study, a library of film stills: a shelf of blank frames (none shown); Claude reads', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 760, y: 520 },
@@ -184,7 +184,7 @@
           [['FRONT', 0.70, 0.52], ['SIDE VIEW', 0.88, 0.52], ['SIDE VIEW', 0.70, 0.94], ['BACK VIEW', 0.88, 0.94], ['HERO 3/4 VIEW', 0.25, 0.95]].forEach(([lb, fx, fy], i) => {
             const d = Math.max(0, t - (T.crop + 0.4 + i * 0.12)), dy = 1400 * d * d, a = clamp(1 - d * 1.2, 0, 1); if (a <= 0) return;
             g.save(); g.globalAlpha *= a; g.translate(x + fx * w, y + fy * h + dy); g.rotate(d * (i % 2 ? 1.2 : -1.2)); MK.chip(g, lb, 0, 0, { px: 32, color: '#5B616C' }); g.restore(); });
-          if (sw > 0) { MKB.photo(g, 'b_bell_crop', 960 - 330 * 0.95, 70, 660 * 0.95, 647 * 0.95, { border: 12, a: sw }); g.save(); g.globalAlpha *= sw; MK.chip(g, 'WHAT THE TAKE GETS', 1400, 420, { px: 44, color: '#EC9547' }); g.restore(); }
+          if (sw > 0) { MKB.photo(g, 'b_bell_crop', 960 - 330 * 0.95, 70, 660 * 0.95, 647 * 0.95, { border: 12, a: sw }); g.save(); g.globalAlpha *= sw; MK.chip(g, 'WHAT THE TAKE GETS', 1400, 420, { px: 48, color: '#EC9547' }); g.restore(); }
           MK.copyCard(c, 'Whatever you attach comes back: crop each reference to one thing.', T.copy, T.next);
         } },
     ],

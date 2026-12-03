@@ -102,7 +102,7 @@
             g.save(); g.globalAlpha *= seg(t, tin, tin + 0.3); MK.screen(g, n, x, y, w, h, { bezel: 'frame', dim: 0.62 * off }); g.restore();
             if (off > 0 && i % 2 === 1) { /* one cross per round */ }
           });
-          ['round 1', 'round 2'].forEach((n, r) => { if (t < T.two + r * 0.35) return; MK.chip(g, n, 1650, 250 + r * 400, { px: 48, color: '#6A7180' }); if (off > 0) MKD.popAt(g, t, T.refused + r * 0.2, 1650, 350 + r * 400, () => MKD.cross(g, 1650, 350 + r * 400, 40)); });
+          ['round 1', 'round 2'].forEach((n, r) => { if (t < T.two + r * 0.35) return; MK.chip(g, n, 1650, 250 + r * 400, { px: 48, color: '#6A7180' }); if (off > 0) MKD.slideIn(g, t, T.refused + r * 0.2, 0, -30, () => MKD.cross(g, 1650, 350 + r * 400, 40)); });
           MKD.slideIn(g, t, T.ten - 0.1, 0, 40, () => { MKD.card(g, 560, 880, 400, 150, { fill: '#FFF3C4' }); MKD.text(g, '$10.67', 760, 955, { px: 76, weight: 900, align: 'center' }); });
           hero(c, { x: 1650, y: 1080, s: 0.36, face: -1, pose: t > T.refused ? 'hand_mouth' : 'stand', expr: t > T.refused ? 'sad' : 'neutral', look: [1, -0.3], turn: 0.3 });
         } },
@@ -153,12 +153,12 @@
           MKD.text(g, 'lessons', 1560, 410, { px: 56, weight: 900, align: 'center' });
           // the book, closed, beside them
           MKD.book(g, 1560, 860, 1.1, { thick: 60, title: 'cines-engine', w: 330 });
-          if (t > T.yet) MKD.popAt(g, t, T.yet, 1720, 650, () => MKD.cross(g, 1720, 650, 34));
+          if (t > T.yet) MKD.slideIn(g, t, T.yet, 0, -30, () => MKD.cross(g, 1720, 650, 34));
         } },
       // ---------------------------------------------------------------- on hold
       { at: T.hold, name: 'the film can on the shelf, The Weight of Heaven, paused', in: { type: 'fade', dur: 0.5 }, push: { from: 1.0, to: 1.08 },
         draw(c) {
-          const g = c.g, t = c.t; c.camera({ x: 430, y: 420, zoom: 1.55 });
+          const g = c.g, t = c.t; c.camera({ x: 420, y: 330, zoom: 1.8 });
           MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []) });
           MKD.dim(c, 0.42);
           // the can lit in the dim room, the pause over it

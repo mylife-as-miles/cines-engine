@@ -53,10 +53,10 @@
       { at: T.fixes, name: 'many fixes were free: the stray man painted out (Q03A take 2, before and after)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 960, y: 450 },
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t;
-          MKB.photo(g, 'b_paint_before', 90, 200, 820, 352, { rot: -1 }); MK.chip(g, 'AS GENERATED', 500, 640, { px: 44, color: '#5B616C' });
+          MKB.photo(g, 'b_paint_before', 90, 200, 820, 352, { rot: -1 }); MK.chip(g, 'AS GENERATED', 500, 640, { px: 48, color: '#5B616C' });
           const k = seg(t, T.stray + 0.2, T.stray + 0.6); if (k > 0) { g.save(); g.globalAlpha *= k; g.beginPath(); g.ellipse(385, 486, 60, 80, 0, 0, 7); g.lineWidth = 7; g.strokeStyle = '#D9443B'; g.stroke(); g.restore(); }
           const sl = MKB.slide(t, T.stray + 0.6, 0.45, 60);
-          MKB.photo(g, 'b_paint_after', 1010, 200 + sl.d, 820, 352, { rot: 1, a: sl.a }); if (sl.on) { g.save(); g.globalAlpha *= sl.a; MK.chip(g, 'PAINTED OUT', 1420, 640, { px: 44, color: '#4FA866' }); g.restore(); }
+          MKB.photo(g, 'b_paint_after', 1010, 200 + sl.d, 820, 352, { rot: 1, a: sl.a }); if (sl.on) { g.save(); g.globalAlpha *= sl.a; MK.chip(g, 'PAINTED OUT', 1420, 640, { px: 48, color: '#4FA866' }); g.restore(); }
           const tg = MKB.slide(t, T.fixes + 0.3, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.9, '$0', 'fixed in code', { a: tg.a, rot: -2 });
         } },
       { at: T.cloud, name: 'a frozen cloud made to drift: before and after (picture only)', in: 'cut',
@@ -83,8 +83,8 @@
           MKB.photo(g, 'b_q04b', 560, 100, 800, 348, { border: 8 });
           const gr = seg(t, T.guide - 0.1, T.guide + 0.5);
           MKB.rr(g, 160, 530, 1600, 250, 18); MKB.ink(g, '#14171C', 4.6); MKB.wave(g, 'b_wf_take', 160, 545, 1600, 220, { grey: gr, a: 1 - 0.4 * gr });
-          MK.chip(g, 'THE TAKE\'S OWN SOUND', 960, 840, { px: 44, color: '#5B616C' });
-          if (gr > 0.5) { g.save(); g.globalAlpha *= seg(t, T.guide + 0.2, T.guide + 0.5); MK.chip(g, 'A GUIDE ONLY', 960, 655, { px: 64, color: '#EC9547' }); g.restore(); }
+          MK.chip(g, 'THE TAKE\'S OWN SOUND', 960, 840, { px: 48, color: '#5B616C' });
+          if (gr > 0.5) { g.save(); g.globalAlpha *= seg(t, T.guide + 0.2, T.guide + 0.5); MK.chip(g, 'GUIDE', 960, 655, { px: 64, color: '#EC9547' }); g.restore(); }
         } },
       { at: T.asked, name: 'effects made locally with Stable Audio: the 25 of cut v9 drop in as their waveforms', in: { type: 'slide', dir: 'up' },
         draw(c) {
@@ -130,8 +130,8 @@
       { at: T.copy, name: 'Copy this: the cloud before and after again, small', in: { type: 'wipe', dir: 'right' },
         draw(c) {
           MKB.bg(c, BG2); const g = c.g;
-          MKB.photo(g, 'b_cloud_before', 220, 170, 680, 296, { rot: -1.5 }); MK.chip(g, 'TAKE AS IT CAME', 560, 545, { px: 40, color: '#5B616C' });
-          MKB.photo(g, 'b_cloud_after', 1020, 170, 680, 296, { rot: 1.5 }); MK.chip(g, 'EDITED · $0', 1360, 545, { px: 40, color: '#4FA866' });
+          MKB.photo(g, 'b_cloud_before', 220, 170, 680, 296, { rot: -1.5 }); MK.chip(g, 'TAKE AS IT CAME', 560, 545, { px: 46, color: '#5B616C' });
+          MKB.photo(g, 'b_cloud_after', 1020, 170, 680, 296, { rot: 1.5 }); MK.chip(g, 'EDITED · $0', 1360, 545, { px: 46, color: '#4FA866' });
           MKB.text(g, '→', 960, 320, { px: 110, weight: 900, color: '#FFFFFF', outline: true });
           MK.copyCard(c, 'Edit before you pay for another take.', T.copy, T.next);
         } },
