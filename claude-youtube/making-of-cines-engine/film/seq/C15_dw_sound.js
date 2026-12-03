@@ -75,7 +75,7 @@
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
           MKC.note(g, 90, 160, 620, '"Go with these lyrics"', { head: 'OSITA', headPx: 40, px: 54, color: '#FFF1C9', rot: -2, k: seg(t, T.after + 0.1, T.after + 0.45) });
           const r = MKC.slideIn(t, T.request, 0.4); if (r > 0) { g.save(); g.globalAlpha *= r; MK.chip(g, '1 REQUEST', 400, 520, { px: 56, color: C.DARK }); g.restore(); }
-          const k = seg(t, T.cents, T.cents + 0.35); if (k > 0) MKC.icon(g, 'coin', 400, 730, 1.35 * MKC.pop(k), { text: '$0.08', textPx: 42 });
+          const k = MKC.slideIn(t, T.cents, 0.4); if (k > 0) MKC.icon(g, 'coin', 400, 730 + (1 - k) * 60, 1.35, { text: '$0.08', textPx: 42, alpha: Math.min(1, k * 2) });
           MKC.clip(c, { bezel: 'frame', label: 'THE INTRO · BIG-BAND SWING' });
         } },
       { at: T.singer, name: 'the sheet\'s stage direction "(group shout)" was sung; that bar is cut out of the song\'s waveform', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 600 },
@@ -110,7 +110,7 @@
       { at: T.starts, name: 'Stan\'s line and the muted-trumpet sting on two lanes: the sting starts after the last word', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           MKC.bg(c, SAND); const g = c.g, t = c.t;
-          const X0 = 330, WW = 1480, xs = s => X0 + (s - 24) / 6 * WW, k = seg(t, T.starts, T.never + 0.4);
+          const X0 = 330, WW = 1480, xs = s => X0 + (s - 24) / 6 * WW, k = seg(t, T.starts - 0.6, T.never + 0.2);
           [['STAN', 300, '#5B8DEF'], ['STING', 620, '#A564C9']].forEach(([n, y, col]) => { MKC.rr(g, 90, y - 130, 1760, 260, 20); MKC.fs(g, '#FFFDF8', 4); MKC.text(g, n, 130, y, { px: 48, weight: 900, color: C.DARK }); });
           MKC.wave(g, D.k5voice.e, X0, 300, WW, 220, { color: '#5B8DEF', k, floor: 0.25, bar: 6 });
           const sx = xs(D.sting.at), sw = D.sting.e.length / D.sting.hz / 6 * WW;
@@ -128,7 +128,7 @@
           MKC.clip(c, { bezel: 'frame', label: 'TAKE 4' });
           g.save(); g.translate(1580, 470); MKC.rr(g, -190, -190, 380, 380, 40); MKC.fs(g, '#FFFDF8', 4.6);
           g.beginPath(); g.ellipse(-30, 60, 46, 34, -0.4, 0, 7); MKC.fs(g, '#A564C9', 4); g.beginPath(); g.moveTo(10, 50); g.lineTo(10, -90); g.lineTo(80, -60); g.lineWidth = 12; g.strokeStyle = C.INK; g.stroke();
-          const x = seg(t, T.silence, T.silence + 0.4); if (x > 0) MKC.icon(g, 'cross', 110, 110, 1.4 * MKC.pop(x)); g.restore();
+          const x = seg(t, T.silence, T.silence + 0.4); if (x > 0) MKC.icon(g, 'cross', 110, 110, 1.4, { alpha: x }); g.restore();
           MK.chip(g, 'NO STING', 1580, 760, { px: 48, color: '#B5483F' });
         } },
       { at: T.score, name: 'TWELVE\'s method: its score tool carried over to the D-Word', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 960, y: 500 },

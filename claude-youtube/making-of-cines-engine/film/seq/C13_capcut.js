@@ -98,7 +98,7 @@
       { at: T.pkg, name: 'take 5\'s package: the eight lines word for word, then the seven images in their numbered order', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 520 },
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
-          MKC.page(g, 70, 70, 900, 940, { title: 'THE DIALOGUE, WORD FOR WORD', titlePx: 46, titleColor: C.PLUM, rowGap: 12, px: 48, typed: seg(t, T.dialogue - 0.2, T.dialogue + 1.6),
+          MKC.page(g, 70, 70, 900, 940, { title: 'THE DIALOGUE, WORD FOR WORD', titlePx: 46, titleColor: C.PLUM, rowGap: 12, px: 48, typed: seg(t, T.pkg, T.dialogue + 1.4),
             rows: LINES.map(([who, l], i) => ({ t: who + ': "' + l + '"', kind: 'b', px: 48 })) });
           REFS.forEach(([k, n], i) => { const t0 = T.images + 0.15 + i * 0.16, kk = MKC.slideIn(t, t0, 0.35); if (kk <= 0) return;
             const x = 1030 + (i % 2) * 420, y = 80 + Math.floor(i / 2) * 236 + (1 - kk) * 60, w = 380, h = 190;
@@ -108,19 +108,18 @@
       { at: T.lists, name: 'Claude\'s choices for the author to overrule; then the earlier faults, named; you read', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 760, y: 520 },
         draw(c) {
           MKC.bg(c, SAND); const g = c.g, t = c.t;
-          const a = MKC.slideIn(t, T.lists, 0.45), b = MKC.slideIn(t, T.names - 0.1, 0.45);
-          MKC.page(g, 70 - (1 - a) * 700, 80, 760, 860, { title: 'CHOICES OF MINE', titleColor: C.PLUM, rowGap: 22, rows: [
+          const a = MKC.slideIn(t, T.lists, 0.45), b = MKC.slideIn(t, T.lists + 0.3, 0.45), rws = seg(t, T.names - 0.1, T.fault + 0.2);
+          MKC.page(g, 100 - (1 - a) * 700, 80, 820, 860, { title: 'CHOICES OF MINE', titleColor: C.PLUM, rowGap: 22, rows: [
             { t: 'for the author to overrule', kind: 'q', px: 44, gap: 30 }, { t: '• the chair video, seen once in an insert' }, { t: '• Stan keeps the forced grin through "What?"' }, { t: '• he walks off at the left; cut on their laugh' }] });
-          if (b > 0) MKC.page(g, 880 + (1 - b) * 900, 140, 760, 860, { title: 'WHAT CAPCUT GOT WRONG BEFORE', titlePx: 40, titleColor: '#B5483F', rowGap: 14, rot: 1, rows: [
+          if (b > 0) MKC.page(g, 1000 + (1 - b) * 900, 140, 820, 860, { title: 'WHAT CAPCUT GOT WRONG BEFORE', titlePx: 40, titleColor: '#B5483F', rowGap: 14, rot: 1, typed: rws, rows: [
             { t: '• Chaz with headphones on his head', done: seg(t, T.fault, T.fault + 0.3) }, { t: '• Ron with an animal muzzle', done: seg(t, T.fault + 0.2, T.fault + 0.5) }, { t: '• a Stan-Gary mix', done: seg(t, T.fault + 0.4, T.fault + 0.7) },
             { t: '• long black nails on Stan', done: seg(t, T.fault + 0.6, T.fault + 0.9) }, { t: '• characters drawn twice', done: seg(t, T.fault + 0.8, T.fault + 1.1) }] });
-          MKC.hero(c, { x: 1760, y: 1040, s: 0.46, face: -1, pose: 'think', expr: 'neutral', look: [1, -0.3], turn: 0.4 });
         } },
       { at: T.flags, name: 'the filter-risk notes: the strong word and the finger, flagged before generating', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 960, y: 480 },
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
           const a = MKC.slideIn(t, T.flags + 0.1, 0.4), b = MKC.slideIn(t, T.filter, 0.4);
-          MKC.icon(g, 'warn', 300, 330, 1.3 * MKC.pop(seg(t, T.flags, T.flags + 0.35)));
+          MKC.icon(g, 'warn', 300, 330, 1.3, { alpha: seg(t, T.flags, T.flags + 0.3) });
           if (a > 0) MKC.note(g, 520, 150 + (1 - a) * 60, 1200, '"Fuck you both." is the second strong word. The line is the author\'s and is not changed without them.', { head: 'FILTER RISK · TAKE 5', headPx: 44, px: 52, color: '#FFF1C9', headColor: '#B5483F' });
           if (b > 0) MKC.note(g, 520, 640 + (1 - b) * 60, 1200, 'Stan gives Chaz the finger without looking up.', { head: 'FILTER RISK · TAKE 2', headPx: 44, px: 52, color: '#FFF1C9', headColor: '#B5483F', rot: -1 });
         } },

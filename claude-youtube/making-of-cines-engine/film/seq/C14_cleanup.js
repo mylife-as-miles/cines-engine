@@ -79,7 +79,7 @@
       S.cue('chalk_stroke', T.faults + 0.3, { x: 500 }); S.cue('ding', T.script + 0.4, { x: 1400 });
       S.cue('chalk_stroke', T.twice + 0.3, { x: 500 }); S.cue('ding', T.gary + 0.6, { x: 1400 });
       S.cue('ding', T.countdown + 1.2, { x: 1400 }); S.cue('ding', T.name + 1.1, { x: 1400 }); S.cue('ding', T.karen + 1.1, { x: 1400 });
-      S.cue('check', T.sheet + 0.3, { x: 700 }); S.cue('check', T.whisper + 0.3, { x: 1300 });
+      S.cue('toggle_on', T.sheet + 0.3, { x: 700 }); S.cue('toggle_on', T.whisper + 0.3, { x: 1300 });
       S.cue('coin_drop', T.go + 0.2, { x: 1400 });
       S.cue('card_land_2', T.copy + 0.3, { x: 960 });
     },
@@ -176,7 +176,7 @@
           MKC.still(g, 'c_k08b', 70, 120, 820, 461, { frame: 'photo', label: 'TAKE 8 · CUT BY CUT' });
           const s1 = MKC.slideIn(t, T.sheet - 0.4, 0.4);
           if (s1 > 0) { MKC.still(g, 'c_c05', 70, 690 + (1 - s1) * 60, 390, 260, { frame: 'photo', alpha: s1 }); MKC.still(g, 'c_c01', 500, 690 + (1 - s1) * 60, 390, 260, { frame: 'photo', alpha: s1 });
-            const k = seg(t, T.sheet + 0.2, T.sheet + 0.5); if (k > 0) { MKC.icon(g, 'check', 430, 700, 1.1 * MKC.pop(k)); MKC.icon(g, 'check', 860, 700, 1.1 * MKC.pop(k)); } }
+            const k = seg(t, T.sheet + 0.2, T.sheet + 0.5); if (k > 0) { MKC.icon(g, 'check', 430, 700, 1.1, { alpha: k }); MKC.icon(g, 'check', 860, 700, 1.1, { alpha: k }); } }
           MKC.page(g, 980, 110, 870, 860, { title: 'TAKE 8 · SECOND CHECK', titleColor: C.PLUM, rowGap: 18, rows: [
             { t: 'Whisper: the eight lines, as logged', done: seg(t, T.whisper + 0.2, T.whisper + 0.5) }, { t: 'cuts, twos, colour, loudness, sync', done: seg(t, T.whisper + 0.4, T.whisper + 0.7) },
             { t: 'Missed by the first check:', kind: 'h', gap: 6 }, { t: 'a pink heel over a chair back, a shoe with no leg, 0.25 s', lit: seg(t, T.whisper + 0.8, T.whisper + 1.1) }] });

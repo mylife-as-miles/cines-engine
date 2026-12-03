@@ -138,7 +138,7 @@
           MKC.bg(c, ROSE); const g = c.g, t = c.t;
           const L = [['L01', 'ANNOUNCER', '"Productivity pills are available at every dispenser."'], ['L02', 'GARY', '"Don\'t you dare jam on me."'], ['L03', 'PIPER', '"—and then he shows up to brunch in a cape."'], ['L04', 'KAREN', '"Intake reports by noon, people!"']];
           const grey = seg(t, T.four + 0.4, T.four + 1.4);
-          L.forEach(([n, who, line], i) => MKC.lineCard(g, 470 + (i % 2 ? 16 : -16), 200 + i * 222, { n, who, line, proposed: true, w: 800, h: 196, px: 46, maxLines: 1, lineY: 124, dim: grey > 0.5, rot: i % 2 ? 1 : -1, k: seg(t, T.four + i * 0.12, T.four + i * 0.12 + 0.35) }));
+          L.forEach(([n, who, line], i) => MKC.lineCard(g, 490 + (i % 2 ? 16 : -16), 200 + i * 222, { n, who, line, proposed: true, w: 800, h: 196, px: 46, maxLines: 1, lineY: 124, dim: grey > 0.5, rot: i % 2 ? 1 : -1, k: seg(t, T.four + i * 0.12, T.four + i * 0.12 + 0.35) }));
           MKC.clip(c, { bezel: 'frame', label: 'TAKE 1' });
         } },
       { at: T.copy, name: 'L55 and what happens if it is refused; the Copy-this card', push: { from: 1.0, to: 1.03, x: 960, y: 400 },

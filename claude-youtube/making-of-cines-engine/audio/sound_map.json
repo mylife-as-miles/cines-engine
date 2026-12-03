@@ -48,7 +48,7 @@
      "bed": "sly",
      "from": {
       "ch": "C01",
-      "off": -0.05
+      "off": -1.55
      },
      "until": {
       "ch": "C03",
@@ -56,8 +56,8 @@
      },
      "src": 0.0,
      "snap": false,
-     "fi": 0.4,
-     "why": "C01 the hook and C02 what you will get: the sly marimba from the take's soft start (a music-box intro that grows under \"Two films, one film-maker, and Claude\"), straight after the cold open's own sound; full by \"Claude can't watch a film\"; one bed through the roadmap"
+     "fi": 1.2,
+     "why": "C01 the hook and C02 what you will get: the sly marimba from the take's very start (a soft music-box intro), led in very low under the title card that ends the cold open (1.55 s before \"Two films\", after the last D-Word line) and growing under the hook; full by \"Claude can't watch a film\"; one bed through the roadmap"
     },
     {
      "bed": "organ",
@@ -970,9 +970,18 @@
   },
   "silent_click": {
    "file": "silent_click",
-   "rel_db": -6,
+   "rel_db": -14,
    "align": "start",
-   "class": "story"
+   "class": "story",
+   "variants": [
+    {
+     "if_seq": "C04",
+     "file": "click",
+     "rel_db": -25,
+     "class": "pop",
+     "keep_every": 1
+    }
+   ]
   },
   "sofa_sit": {
    "file": "sofa_sit",
@@ -2242,16 +2251,48 @@
  "made_sound": [
   {
    "src": "the-weight-of-heaven/out/review/film_v32a_full.mp4",
+   "from_s": 0.0,
+   "to_s": 64.125,
+   "when": [
+    0.0,
+    12.0
+   ],
+   "layers": [
+    {
+     "file": "../../ai-film/the-weight-of-heaven/out/edits/stems_v9/bell.wav",
+     "from_s": 0.35
+    },
+    {
+     "file": "../../ai-film/the-weight-of-heaven/out/edits/stems_v9/air_above.wav",
+     "from_s": 8.0
+    }
+   ],
+   "level_re_voice_db": -6.0,
+   "fade_in_s": 0.004,
+   "fade_out_s": 0.2,
+   "why": "The cathedral and its bell (cut v32 at 5.6 s, picture only: that stretch of the cut carries the Hierophant's line and, later, the choir). The video opens on the film's own opening stroke of the bell instead: its bell layer from the stroke (out/edits/stems_v9/bell.wav from 0.35 s: the bell made in code for movement I, tools/sfx_make.py) over its cathedral air (stems_v9/air_above.wav, the altitude wind through the arches), nothing else: no choir, no line, no song or strings. 6 dB under the voice, so the toll leads the cold open; it stops in 0.2 s at the cut."
+  },
+  {
+   "src": "the-weight-of-heaven/out/review/film_v32a_full.mp4",
    "from_s": 288.083,
    "to_s": 315.1667,
    "when": [
     0.0,
     12.0
    ],
-   "file": "../../ai-film/the-weight-of-heaven/out/edits/Q14_effects.wav",
-   "offset_s": -288.083,
-   "gain_db": 0.0,
-   "why": "The cold open's fleet over the plain plays picture only (cut v32 carries the uncleared song and strings). Rather than dead air, it carries the fleet scene's own made sound alone (the wind on the plain, the armies' gear, the fleet's timber far and low: tools/combine_film_v32.py writes it as out/edits/Q14_effects.wav, from 288.083 s of the cut), at its place in the film's mix. No music of that film is heard. Remove this entry for silence."
+   "layers": [
+    {
+     "file": "../../ai-film/the-weight-of-heaven/out/edits/Q14_effects.wav",
+     "offset_s": -288.083
+    }
+   ],
+   "level_re_voice_db": -9.0,
+   "fade_in_s": 0.06,
+   "fade_out_s": 0.12,
+   "why": "The fleet over the plain (cut v32 at 289.2 s, picture only: the cut carries its strings there). It carries the fleet scene's own made sound alone, at the same moment of the scene: the wind on the plain, the armies' gear, the fleet's timber far and low (out/edits/Q14_effects.wav, written by tools/combine_film_v32.py from 288.083 s of the cut: the film's own sounds and its local Stable Audio, no strings). 9 dB under the voice."
   }
- ]
+ ],
+ "cues_why": {
+  "silent_click": "A rocker switch flicked (C10: \"Osita paused the film\"), a story effect 14 dB under. In C04 the sequence ticks each of the twelve recipe steps: there it is the small synth click instead, 25 dB under the voice (a pop: felt more than heard). keep_every 2 would thin it to six."
+ }
 }

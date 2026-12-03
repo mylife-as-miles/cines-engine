@@ -59,7 +59,7 @@
       S.cue('meter_3', T.word, { x: 760 }); S.cue('ding', T.word + 0.9, { x: 1600 }); S.cue('meter_1', T.closer, { x: 760 }); S.cue('ding', T.closer + 0.9, { x: 1600 });
       S.silence(T.nobody - 0.05, T.did);
       S.cue('wrong', T.bad + 0.3, { x: 1200 });
-      S.cue('check', T.kept + 0.4, { x: 1500 });
+      S.cue('toggle_on', T.kept + 0.4, { x: 1500 });
     },
     shots: [
       { at: T.each, name: 'Stan in take 1 and in take 2, each line\'s waveform under him: not the same voice; the chapter card', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 560 },
@@ -98,10 +98,10 @@
         draw(c) {
           MKC.bg(c, SKY2); const g = c.g, t = c.t;
           const s = FILM.ease.inOutCubic(seg(t, T.room - 0.1, T.room + 0.6)), up = FILM.ease.inOutCubic(seg(t, T.fortytwo - 0.5, T.fortytwo + 0.2));
-          const y0 = lerp(320, 170, up), sc = lerp(1, 0.62, up);
+          const y0 = lerp(540, 170, up), sc = lerp(1, 0.62, up);
           const lane = (e, label, col, y, a) => { g.save(); g.globalAlpha *= a; MKC.rr(g, 100, y - 90 * sc, 1720, 180 * sc, 18); MKC.fs(g, '#FFFDF8', 4); MKC.wave(g, e, 400, y, 1390, 160 * sc, { color: col, floor: 0.2, bar: 3 }); MKC.text(g, label, 130, y, { px: Math.max(40, 46 * sc), weight: 900, color: C.DARK }); g.restore(); };
           if (s < 1) lane(D.k5.take, 'TAKE 5', '#5A6472', y0, 1 - s);
-          if (s > 0) { lane(D.k5.voice, 'VOICE', '#5B8DEF', y0 - 110 * s * sc, s); lane(D.k5.bg, 'ROOM', '#E0884A', y0 + 110 * s * sc, s); }
+          if (s > 0) { lane(D.k5.voice, 'VOICE', '#5B8DEF', y0 - 115 * s * sc, s); lane(D.k5.bg, 'ROOM', '#E0884A', y0 + 115 * s * sc, s); }
           if (up > 0) { const lit = seg(t, T.fortytwo + 0.1, T.spoken + 0.6);
             NUMS.forEach((n, i) => { const x = 110 + (i % 19) * 90, y = 520 + Math.floor(i / 19) * 150, kept = KEPT.includes(n), on = !kept && lit * 42 > NUMS.filter((m, j) => j < i && !KEPT.includes(m)).length;
               g.save(); g.globalAlpha *= up; MKC.rr(g, x, y, 78, 112, 10); MKC.fs(g, on ? '#FFE08A' : (kept ? '#E8E4EA' : '#FFFFFF'), 3);

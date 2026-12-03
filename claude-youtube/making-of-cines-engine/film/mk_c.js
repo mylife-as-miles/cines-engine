@@ -129,7 +129,7 @@
       g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = r.color || (kind === 'h' ? (o.hColor || PLUM) : kind === 'q' ? '#4A3B52' : r.dim ? '#9AA0AA' : '#2D3340');
       lines.forEach((ln, j) => { g.fillText(ln, x + pad + (r.indent || 0), cy + j * lh + lh / 2); });
       if (r.strike) { const k = typeof r.strike === 'number' ? clamp(r.strike, 0, 1) : 1; g.save(); g.lineWidth = 7; g.strokeStyle = RED; g.lineCap = 'round'; lines.forEach((ln, j) => { const ww = g.measureText(ln).width; g.beginPath(); g.moveTo(x + pad + (r.indent || 0) - 6, cy + j * lh + lh / 2); g.lineTo(x + pad + (r.indent || 0) - 6 + (ww + 12) * k, cy + j * lh + lh / 2); g.stroke(); }); g.restore(); }
-      if (r.done != null) { const k = typeof r.done === 'number' ? clamp(r.done, 0, 1) : (r.done ? 1 : 0); if (k > 0) MKC.icon(g, 'check', x + w - pad - 22, cy + lh / 2, 0.8 * pop(k), { color: '#3E9C5A' }); }
+      if (r.done != null) { const k = typeof r.done === 'number' ? clamp(r.done, 0, 1) : (r.done ? 1 : 0); if (k > 0) MKC.icon(g, 'check', x + w - pad - 22, cy + lh / 2, 0.8, { color: '#3E9C5A', alpha: k }); }
       if (r.sub) { g.font = '800 ' + Math.round(px * 0.8) + 'px ' + FONT; g.fillStyle = r.subColor || '#8A6F7E'; g.textAlign = 'right'; g.fillText(r.sub, x + w - pad, cy + lh / 2); }
       r._y = cy; r._h = hh; cy += hh + gap;
     }

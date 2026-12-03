@@ -64,7 +64,6 @@
           g.save(); MKC.rr(g, -40, 780, 2000, 60, 10); MKC.fs(g, '#B98C5E', 5); g.fillStyle = '#9C7148'; g.fillRect(-40, 840, 2000, 260); g.restore();
           const out = seg(t, T.camera + 0.15, T.camera + 0.65, 'inCubic'), inn = MKC.slideIn(t, T.not3d + 0.1, 0.5);
           if (out < 1) MKC.icon(g, 'camera', 640 - out * 900, 690 - Math.sin(out * Math.PI) * 120, 1.5, { rot: -out * 1.5 });
-          if (t > T.camera && t < T.camera + 0.6) MKC.icon(g, 'cross', 640, 600, 1.6 * MKC.pop(seg(t, T.camera, T.camera + 0.3)));
           if (inn > 0) MKC.icon(g, 'lightbox', 640 + (1 - inn) * 1400, 690, 1.6);
           MKC.hero(c, { x: 1560, y: 1040, s: 0.68, face: -1, pose: t > T.not3d ? 'point' : 'stand', expr: t > T.not3d ? 'happy' : 'neutral', look: [1, 0.3], turn: 0.45 });
         } },
@@ -125,10 +124,10 @@
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
           const a = MKC.slideIn(t, T.pick, 0.45);
-          MKC.note(g, 80 - (1 - a) * 600, 250, 720, 'a toothy grin held too long, the eyes not joining in', { head: 'FANTASTIC MR. FOX · FRAME 17', headPx: 40, px: 54, color: '#FFF1C9', rot: -2 });
-          MKC.arrow(g, 820, 430, 940, 470, seg(t, T.forced - 0.3, T.forced + 0.2), { color: '#FFD04A' });
+          MKC.note(g, 80 - (1 - a) * 600, 300, 760, 'a toothy grin held too long, the eyes not joining in', { head: 'FANTASTIC MR. FOX · FRAME 17', headPx: 42, px: 62, color: '#FFF1C9', rot: -2 });
+          MKC.arrow(g, 850, 520, 960, 540, seg(t, T.forced - 0.3, T.forced + 0.2), { color: '#FFD04A' });
           const b = MKC.slideIn(t, T.grin, 0.5);
-          if (b > 0) MKC.still(g, 'c_grin', 960, 160 + (1 - b) * 80, 880, 495, { frame: 'photo', alpha: Math.min(1, b * 2), zoom: 1.6, fx: 0.47, fy: 0.42, label: 'THE D-WORD · TAKE 5' });
+          if (b > 0) MKC.still(g, 'c_grin', 980, 250 + (1 - b) * 80, 860, 484, { frame: 'photo', alpha: Math.min(1, b * 2), zoom: 1.6, fx: 0.47, fy: 0.42, label: 'THE D-WORD · TAKE 5' });
         } },
       { at: T.ft, name: 'the author\'s message: "i have flame throwers connected"; a flame pops; you laugh', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 700, y: 400 },
         draw(c) {

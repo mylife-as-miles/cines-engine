@@ -463,17 +463,24 @@ def main():
                 if it['src'].endswith(ms['src']) and ms['from_s'] <= float(it.get('srcIn', 0)) < ms['to_s'] and ms['when'][0] <= it['t0'] < ms['when'][1]:
                     made = ms; break
             if not made: continue
-        d = it['t1'] - it['t0']; src = os.path.join(ROOT, it['src'])
-        if made: y = load(os.path.join(ROOT, made['file']), 2, ss=float(it.get('srcIn', 0)) + float(made['offset_s']), t=d)
-        else: y = load(src, 2, ss=float(it.get('srcIn', 0)), t=d)
-        n = min(len(y), int(round(d * SR)))
-        y = y[:n]; f = int((0.12 if made else MX['clip_fade_s']) * SR)
-        if n > 2 * f: y[:f] *= raised(f)[:, None].astype(np.float32); y[-f:] *= raised(f, False)[:, None].astype(np.float32)
+        d = it['t1'] - it['t0']; src = os.path.join(ROOT, it['src']); n = int(round(d * SR))
+        if made:                                                     # its layers, each from its own second (or srcIn + offset_s)
+            y = np.zeros((n, 2), np.float32)
+            for ly in made['layers']:
+                ss = float(ly['from_s']) if 'from_s' in ly else float(it.get('srcIn', 0)) + float(ly['offset_s'])
+                z = load(os.path.join(ROOT, ly['file']), 2, ss=ss, t=d)[:n]; y[:len(z)] += z * np.float32(undb(ly.get('gain_db', 0)))
+            fi_, fo_ = int(made.get('fade_in_s', 0.12) * SR), int(made.get('fade_out_s', 0.12) * SR)
+        else:
+            y = load(src, 2, ss=float(it.get('srcIn', 0)), t=d); fi_ = fo_ = int(MX['clip_fade_s'] * SR)
+        n = min(len(y), n); y = y[:n]
+        if n > fi_ + fo_:
+            if fi_: y[:fi_] *= raised(fi_)[:, None].astype(np.float32)
+            if fo_: y[-fo_:] *= raised(fo_, False)[:, None].astype(np.float32)
         L = lufs(y); Ls = source_lufs(src); cap = Lv2 - Ls + MX.get('clip_boost_cap_db', 6.0)
-        if made: g = undb(Lv2 - Ls + float(made.get('gain_db', 0)))     # at its own place in the film's mix
+        if made: g = undb(Lv2 + float(made['level_re_voice_db']) - L)      # a designed level, so the cold open reads as one
         else: g = undb(min(Lv2 - L, cap) + float(it.get('gain', 0)))
         i0 = int(round(it['t0'] * SR)); i1 = min(N, i0 + n); clips[i0:i1] += (y[: i1 - i0] * np.float32(g))
-        cliplog.append({'name': it['name'], 'made_sound': made['file'] if made else None, 'seq': it.get('seq'), 'shot': it.get('shot'), 't0': it['t0'], 't1': it['t1'], 'srcIn': it.get('srcIn', 0),
+        cliplog.append({'name': it['name'], 'made_sound': [ly['file'] for ly in made['layers']] if made else None, 'seq': it.get('seq'), 'shot': it.get('shot'), 't0': it['t0'], 't1': it['t1'], 'srcIn': it.get('srcIn', 0),
                         'src': it['src'], 'clip_lufs_native': round(L, 1), 'source_film_lufs': round(Ls, 1), 'gain_db': it.get('gain', 0), 'applied_db': round(20 * np.log10(g), 1), 'capped': bool(Lv2 - L > cap),
                         'level_re_voice_in_mix_db': round(lufs(y * np.float32(g)) - Lv2, 1)})
     report['clips'] = cliplog
@@ -578,7 +585,7 @@ def main():
     v3 = run_db(Pv_, 3.0)
     v20 = 10 * np.log10(uniform_filter1d((voice[: nv * HOP].astype(np.float64) ** 2).reshape(nv, HOP).mean(axis=1), 2) + 1e-12)
     vpk = maximum_filter1d(np.abs(voice[: nv * HOP]).reshape(nv, HOP).max(axis=1), 300)
-    nudges = []
+    nudges = []; seqn = {}
     for c in sorted(cs['cues'], key=lambda c: c['t']):
         nm_ = M['aliases'].get(c['name'], c['name']); e = M['cues'].get(nm_, 'missing')
         if e == 'missing': missing.add('cue ' + c['name']); continue
@@ -587,9 +594,13 @@ def main():
         last[nm_] = c['t']; k = occ[nm_] = occ.get(nm_, -1) + 1; p = c.get('p', {}) or {}
         wd = re.sub(r"[^a-z0-9']", '', c.get('word', '').lower())
         for var in e.get('variants', []):
-            if (var.get('if_kind') and p.get('kind') == var['if_kind']) or (var.get('if_word') and re.match(var['if_word'], wd)):
+            if (var.get('if_kind') and p.get('kind') == var['if_kind']) or (var.get('if_word') and re.match(var['if_word'], wd)) or \
+               (var.get('if_seq') and c.get('seq') == var['if_seq']):
                 e = dict(e, **{kk: vv for kk, vv in var.items() if not kk.startswith('if_')}); e.pop('cycle', None) if 'file' in var else None; break
         if e.get('mute'): dropped.append([c['name'], c['t'], 'muted by a variant']); continue
+        if e.get('keep_every', 1) > 1:                                 # thinned: one of every n in its sequence
+            kq = (c['name'], c.get('seq')); seqn[kq] = seqn.get(kq, -1) + 1
+            if seqn[kq] % int(e['keep_every']): dropped.append([c['name'], c['t'], 'thinned']); continue
         if 'steps' in e:
             nst = int(p.get('n', e['n'])); gap = float(p.get('gap', e['gap']))
             if p.get('spread') and nst > 1 and 'gap' not in p: gap = float(p['spread']) / (nst - 1)
