@@ -10,7 +10,7 @@
   const { W, Wend } = FILM.from(FILM.W('message one'));
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
-    msg: W('message one'), six: W('six'), morning: W('morning'), phone: W('your phone'), buzzes: W('buzzes'), picture: W('it is a picture'), sparkling: W('sparkling'), rose: W('rose'),
+    msg: W('message one'), msg0: W('message', 1) - 0.35, six: W('six'), morning: W('morning'), phone: W('your phone'), buzzes: W('buzzes'), picture: W('it is a picture'), sparkling: W('sparkling'), rose: W('rose'),
     glitter: W('glitter'), sky: W('sky'), fromSky: W('from the sky'), across: W('across'), font: W('font'), y1998: W('1998'), y1998End: W('1998') + 0.75, good: W('good morning'), have: W('have a blessed'), day: Wend('day'),
     she: W('she sent it to you'), you: W('you', { after: W('she sent it to you') + 0.4 }), sent2: W('she sent it to the family'), group: W('family group'), sent3: W('and she sent'), number: W('number'), notSure: W('not sure'),
     man: W('that man'), very: W('very'), blessed2: W('blessed', 2), tomorrow: W('tomorrow'), comes: W('comes again'), withA: W('with a waving'), cat: W('cat'), next: FILM.W('message two'),
@@ -43,10 +43,10 @@
   }
 
   FILM.seq({
-    id: 'Q02', title: 'Message one: the rose', chapter: 'Message one: the rose', from: T.msg,
+    id: 'Q02', title: 'Message one: the rose', chapter: 'Message one: the rose', from: T.msg0,
     sound(S) {
       S.bed('music_comedy_a', T.msg, T.next, { mood: 'the comedy bed, lighter for dawn; a sparkle on the rose' }); S.duck(T.six, T.picture, -6);
-      S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.msg + 0.9, { x: 1400 });
+      S.cue('msg_card', T.msg0 + 0.08, { x: 600 }); S.cue('msg_in', T.msg + 0.9, { x: 1400 });
       S.bed('dawn_birds', T.six, T.picture, { level: -26 }); S.cue('clock_tick', T.six, { x: 1260 });
       S.cue('buzz', T.buzzes, { x: 300 }); S.cue('groan', T.buzzes + 0.5, { x: 620 });
       S.cue('sparkle', T.sparkling + 0.1, { x: 960 }); S.cue('glitter_fall', T.glitter, { x: 960 }); S.cue('wordart_pop', T.font, { x: 960 }); S.cue('squint_groan', T.y1998End + 0.2, { x: 620 }); S.cue('wordart_pop', T.have, { x: 960 });
@@ -55,7 +55,7 @@
       S.cue('clock_tick', T.tomorrow, { x: 1260 }); S.cue('buzz', T.comes, { x: 300 }); S.cue('meow', T.cat, { x: 960 });
     },
     shots: [
-      { at: T.msg, name: 'MESSAGE 1: the card pops in; the rose arrives in Mum\'s thread', in: 'cut', push: { from: 1.0, to: 1.03 },
+      { at: T.msg0, name: 'MESSAGE 1: the card pops in; the rose arrives in Mum\'s thread', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { MUM.msgShot(c, 1, { clock: '6:00', messages: MUM.thread(1, seg(c.t, T.msg + 0.9, T.msg + 1.3), { noCat: true }) }); } },
       { at: T.six, name: 'six in the morning: the bedroom at dawn, the clock at 6:00, you asleep; the phone buzzes, an eye peels open', in: { type: 'wipe', dir: 'right' },
         draw(c) {

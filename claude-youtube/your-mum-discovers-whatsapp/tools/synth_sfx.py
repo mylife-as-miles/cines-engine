@@ -1057,6 +1057,14 @@ def mum(W):
     W('boss_sting', fade(x, 0.0005, 0.2), 'a game boss sting in 8-bit square waves: the slam, a quick fall C5 G4 E-flat4 C4, "dun, dun" on C3, '
       'then A-flat2 and E-flat3 held 0.9 s, sagging with vibrato')
 
+    # after the review of preview 2: the cheer as a short burst that fits the 0.8 s pause after "sport." (its loudest 1.1 s,
+    # a 20 ms rise, a 0.35 s fade), and one soft warm note for "Keep one." in place of the success ting
+    cm = c3[:n_] + 0.7 * c1[:n_]; e_ = np.convolve(cm ** 2, np.ones(4800) / 4800, mode='same'); k0 = int(np.argmax(e_)); k0 = max(0, min(len(cm) - int(1.1 * SR), k0 - int(0.3 * SR)))
+    W('cheer_burst', fade(cm[k0: k0 + int(1.1 * SR)], 0.02, 0.35), 'crowd_cheer, its loudest 1.1 s (from 0.3 s before the peak), a 20 ms rise and a 0.35 s fade: '
+      'a burst of cheering that fits the pause after "sport."', ES_SRC, ES_LIC)
+    W('keep_note', ring_to(notes('felt_piano', [(0, 'Eb5', 0.7)], vel=0.4), 2.6), "one soft felt-piano E-flat5 (earshot's felt piano, made in code), "
+      'ringing 2.6 s: the voice note starred on "Keep one."')
+
     # SUBSCRIBE pressed: a chunky push button (earshot switch/push), a round bubble pop and the library's bulb sparkle at
     # -10 dB (a bell on top read 70 % a doorbell)
     x = np.zeros(int(1.6 * SR)); place(x, norm(one('switch/push')) * 0.9, 0.0)

@@ -213,6 +213,8 @@ CHECKS = {
     'soft_chimes': ('a gentle descending chime', ['a doorbell', 'an error sound', 'a phone ringing', 'glass breaking', 'an alarm']),
     'glow': ('a soft magical shimmer', ['wind blowing', 'static noise', 'a whoosh', 'glass breaking', 'an alarm']),
     'kettle_swell': ('a kettle whistling', ['a train whistle', 'a person whistling', 'a siren', 'a referee whistle', 'a scream']),
+    'cheer_burst': ('a sports crowd cheering', ['people chanting', 'applause', 'rain', 'a waterfall', 'people screaming in fear']),
+    'keep_note': ('a single soft piano note', ['a doorbell', 'a success chime', 'an error sound', 'a phone ringing', 'a gong']),
     'heartbeat_1': ('a heartbeat', ['a kick drum', 'footsteps', 'a door knock', 'a clock ticking']),
     'jar_drop': ('a card dropped into a glass jar', ['a gunshot', 'glass breaking', 'a bell', 'a door knock', 'a hand clap']),
 }

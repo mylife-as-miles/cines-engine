@@ -43,7 +43,7 @@
           if (u < 1 && t > T.then) { const x0 = 560, y0 = 600, x = lerp(x0, hand[0], u), y = lerp(y0, hand[1], u) - Math.sin(u * Math.PI) * 260, s = lerp(1, 0.25, u * u), g = c.g;
             if (u > 0) GFX.speed(g, x, y + 100 * s, 200 * s, 1, t);
             g.save(); g.translate(x, y); g.rotate(-0.1 + u * 0.3); MUM.image(g, 'video', -210 * s, -150 * s, 420 * s, 300 * s, { t }); g.restore();
-            if (u < 0.15) { const st = FILM.pop(t, T.then, 0.3); GFX.at(g, x0, y0 + 230, st, q => { GFX.rr(q, -120, -50, 240, 100, 50); GFX.inked(q, '#3A8594', 5); MUM.forwardGlyph(q, 0, 0, 2.2); }); } }
+            if (u < 0.15) { const st = FILM.pop(t, T.then, 0.3); GFX.at(g, x0, y0 + 230, st, q => { GFX.rr(q, -120, -50, 240, 100, 50); GFX.inked(q, '#3A8594', 5); q.beginPath(); q.moveTo(-50, -10); q.lineTo(20, -10); q.lineTo(20, -32); q.lineTo(58, 0); q.lineTo(20, 32); q.lineTo(20, 10); q.lineTo(-50, 10); q.closePath(); GFX.inked(q, '#FFFFFF', 4); }); } }
           if (got) { const st = FILM.pop(t, T.her, 0.3); GFX.at(c.g, hand[0] + 60, hand[1] - 120, st, q => { GFX.notify(q, 0, 0, 1.3); }); }
         } },
       { at: T.doNot, name: '"Do not send it to ten people or you will have bad luck": you wink', in: 'cut', push: { from: 1.0, to: 1.06, x: 860, y: 330 },

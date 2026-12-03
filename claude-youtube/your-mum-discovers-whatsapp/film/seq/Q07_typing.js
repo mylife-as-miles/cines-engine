@@ -9,7 +9,7 @@
   const { W, Wend } = FILM.from(FILM.W('message five'));
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
-    msg: W('message five'), typing: W('mum is typing'), says: W('it says typing'), four: W('four minutes'), wait: W('you wait'), sit: W('you sit up'), whatever: W('whatever'), going: W('going to be'), big: W('big'),
+    msg: W('message five'), msg0: W('message', 1) - 0.35, typing: W('mum is typing'), says: W('it says typing'), four: W('four minutes'), wait: W('you wait'), sit: W('you sit up'), whatever: W('whatever'), going: W('going to be'), big: W('big'),
     finally: W('and finally'), arrives: W('arrives'), one: W('one word'), okay: W('okay'), four2: W('four minutes', 2), two: W('for two letters'), letters: W('letters'), mumWhat: W('mum what did'), lettersCut: W('letters') + 0.2, del: W('delete'), delEnd: Wend('delete'), next: FILM.W('but now'),
   };
   // a big typing bubble (three dots pulsing), world (x, y), s scale, speed
@@ -29,10 +29,10 @@
 
   MUM.DEL = { cut: T.lettersCut, del0: T.lettersCut + 1.25, ok: FILM.W('but now') + 0.35 };
   FILM.seq({
-    id: 'Q07', title: 'Message five: typing', chapter: 'Message five: typing', from: T.msg,
+    id: 'Q07', title: 'Message five: typing', chapter: 'Message five: typing', from: T.msg0,
     sound(S) {
       S.bed('music_comedy_a', T.msg, T.next, { mood: 'the comedy bed thinned to suspense while she types; it drops out on "Okay"' });
-      S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('typing_blip', T.typing, { x: 1400 });
+      S.cue('msg_card', T.msg0 + 0.08, { x: 600 }); S.cue('typing_blip', T.typing, { x: 1400 });
       S.bed('clock_tick_loop', T.four, T.wait + 0.3, { level: -22 }); S.cue('timer_ding', T.wait + 0.2, { x: 1400 });
       S.cue('cushion_creak', T.sit + 0.1, { x: 840 }); S.cue('suspense_riser', T.whatever, { x: 960 });
       S.cue('drum_roll', T.finally, { x: 960, until: T.okay }); S.cue('msg_in', T.okay, { x: 960 }); S.duck(T.one, T.okay + 0.6, -10);
@@ -40,7 +40,7 @@
       const D = MUM.DEL; S.cue('whoosh_soft', D.cut, { x: 960 }); [[0, 0.4], [0.8, 1.2], [1.6, 2.1]].forEach(([a, b]) => S.cue('keyboard_delete', D.del0 + a, { x: 960, until: D.del0 + b })); S.cue('key_tap', D.ok, { x: 960 }); S.cue('key_tap', D.ok + 0.15, { x: 960 });
     },
     shots: [
-      { at: T.msg, name: 'MESSAGE 5: "typing…" appears at the top of Mum\'s thread', in: 'cut', push: { from: 1.0, to: 1.03 },
+      { at: T.msg0, name: 'MESSAGE 5: "typing…" appears at the top of Mum\'s thread', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { MUM.msgShot(c, 5, { arrive: T.typing, clock: '21:40' }); } },
       { at: T.says, name: '"It says typing for four minutes": you on the sofa reading the dots, a stopwatch counting to 4:00 beside you', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 700, y: 420 },
         draw(c) {

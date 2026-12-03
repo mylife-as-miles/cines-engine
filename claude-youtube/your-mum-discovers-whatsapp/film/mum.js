@@ -374,7 +374,7 @@
     const out = m.who === 'me', t = o.t || 0, fill = out ? C.tealPale : '#FFFFFF';
     rr(g, x, y, b.w, b.h, 30); inked(g, fill, 3.5);
     let yy = y + 14;
-    if (m.forwarded) { forwardGlyph(g, x + 40, yy + 26, 0.8); text(g, 'Shared ×999', x + 70, yy + 26, { size: 40, weight: 800, align: 'left', color: C.grey, maxW: b.w - 90 }); yy += 64; }
+    if (m.forwarded) { rr(g, x + 22, yy + 2, 250, 48, 24); inked(g, '#E3EAF5', 3); text(g, 'Shared ×999', x + 147, yy + 27, { size: 36, weight: 900, color: '#4676C0' }); yy += 64; }
     if (m.who && m.who !== 'mum' && m.who !== 'me' && o.group) { const NC = { Dad: '#3E6FA6', Sis: '#C0364A', Aunt: '#7B4E9E', Cousin: '#3E8A5A', Mum: '#D9733B' }; text(g, m.who, x + 26, yy + 22, { size: 42, weight: 900, align: 'left', color: NC[m.who] || C.teal }); yy += 54; }
     if (m.img) { const iw = b.w - 28, ih = iw * 0.86; MUM.image(g, m.img, x + 14, yy, iw, ih, { t, text: m.imgText == null ? 1 : m.imgText }); yy += ih + 14; }
     if (m.voice) { const vy = yy + 62; ell(g, x + 70, vy, 44, 44); inked(g, C.teal, 3.5); g.beginPath(); g.moveTo(x + 58, vy - 22); g.lineTo(x + 92, vy); g.lineTo(x + 58, vy + 22); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill(); wave(g, x + 130, vy, b.w - 290, 70, 18, m.lit || 0, 4); text(g, m.voice, x + b.w - 26, vy, { size: 52, weight: 900, align: 'right', color: INK }); yy += 130; }
@@ -525,7 +525,7 @@
   // ---- the forward: FORWARDED band, the picture, last week's crossed out (o.strike 0..1); o.label a tag above (LAST WEEK)
   F.forwardCard = function (g, o) {
     if (!enter(g, o)) return; const t = o.time || 0, w = 640, h = 720, bad = o.kind === 'destroy';
-    body(g, w, h, { band: bad ? '#6B6E86' : C.teal, bandH: 110 }); forwardGlyph(g, -w / 2 + 70, -h / 2 + 56, 1.8); text(g, 'FORWARDED', 30, -h / 2 + 58, { size: 68, weight: 900, color: '#FFFFFF', letter: 3 });
+    body(g, w, h, { band: bad ? '#6B6E86' : C.teal, bandH: 110 }); text(g, 'SHARED ×999', 0, -h / 2 + 58, { size: 68, weight: 900, color: '#FFFFFF', letter: 3 });
     MUM.image(g, bad ? 'lemonBad' : 'lemon', -w / 2 + 40, -h / 2 + 140, w - 80, h - 180, { t });
     if (o.label) { rr(g, -200, -h / 2 - 120, 400, 96, 48); inked(g, bad ? '#E3E3EA' : '#FFF0C2', 5); text(g, o.label, 0, -h / 2 - 70, { size: 60, weight: 900 }); }
     const sk = clamp(o.strike || 0, 0, 1); if (sk > 0) { g.save(); g.globalAlpha *= 0.8 * sk; g.fillStyle = '#F7F3EA'; rr(g, -w / 2, -h / 2, w, h, 36); g.fill(); g.restore(); g.save(); g.lineCap = 'round'; for (const sd of [-1, 1]) { const u = clamp(sk * 2 - (sd > 0 ? 0 : 1), 0, 1); if (u <= 0) continue; g.beginPath(); g.moveTo(-sd * w * 0.4, -h * 0.38); g.lineTo(-sd * w * 0.4 + sd * w * 0.8 * u, -h * 0.38 + h * 0.76 * u); g.lineWidth = 40; g.strokeStyle = INK; g.stroke(); g.lineWidth = 28; g.strokeStyle = C.red; g.stroke(); } g.restore(); }

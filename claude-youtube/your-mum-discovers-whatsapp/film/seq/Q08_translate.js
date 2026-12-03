@@ -62,11 +62,12 @@
           // the notebook open on the table at her right hand (placed, not floating)
           const g = c.g; g.save(); g.translate(1190, tb.y - 6); g.transform(1, 0, -0.35, 0.42, 0, 0); GFX.rr(g, -150, -150, 300, 200, 10); GFX.inked(g, '#FFFDF4', 5); g.beginPath(); g.moveTo(0, -150); g.lineTo(0, 50); g.lineWidth = 4; g.strokeStyle = '#1c1c1c'; g.stroke(); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-130, -110 + i * 40); g.lineTo(-20 - (i % 2) * 30, -110 + i * 40); g.moveTo(20, -110 + i * 40); g.lineTo(120 - (i % 3) * 25, -110 + i * 40); g.lineWidth = 5; g.strokeStyle = '#3E5E9E'; g.stroke(); } g.restore();
         } },
-      { at: T.age, name: '"at her age, just to reach you": her notebook close, the steps in her handwriting, her finger on the phone', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 500 },
+      { at: T.age, name: '"at her age, just to reach you": Mum at her night table writing in her notebook; the page close beside her, the steps in her handwriting', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 500 },
         draw(c) {
-          const t = c.t, g = c.g; g.fillStyle = '#5B4334'; g.fillRect(0, 0, 1920, 1080); for (let y = 0; y < 1080; y += 90) { g.beginPath(); g.moveTo(0, y + 20); g.lineTo(1920, y); g.lineWidth = 3; g.strokeStyle = '#4C382B'; g.stroke(); }
-          g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(900, 420, 40, 900, 420, 900); gr.addColorStop(0, 'rgba(255,200,120,0.5)'); gr.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); g.restore();
-          MUM.card(c, 'notebook', { x: 960, y: 540, scale: 1.0, rot: -0.03, k: 1, page: 0.35 + 0.65 * seg(t, T.age, T.every - 0.3), lines: ['1. press the mic', '2. hold and talk', '3. let go = SENT', '4. heart = I love you'], time: t });
+          const t = c.t; c.camera({ x: 1230, y: 520, zoom: 1.6 }); const KO = { night: 1, table: true }; const r = MUM.kitchen(c, KO), seat = r.anchors.tableSeat;
+          if (seat) MUM.fig(c, 'mum', { x: seat.x, y: seat.y + 224, s: 1, seatAt: { x: seat.x, y: seat.y }, face: 1, pose: 'sit', hold: 'notebook', glassesDown: true, expr: 'concentrate', tint: r.tint, steps: ['press mic', 'hold, talk', 'let go'] });
+          MUM.kitchenFront(c, KO); c.reset();
+          MUM.card(c, 'notebook', { x: 1340, y: 560, scale: 0.78, rot: -0.03, k: 1, page: 0.35 + 0.65 * seg(t, T.age, T.every - 0.3), lines: ['1. press the mic', '2. hold and talk', '3. let go = SENT', '4. heart = I love you'], time: t });
         } },
       { at: T.every, name: '"Every glittery, confusing, delightful message": the messages gather into one heart; "I am thinking about you": it glows', in: { type: 'wipe', dir: 'up' },
         draw(c) {

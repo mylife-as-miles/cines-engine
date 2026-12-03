@@ -3102,5 +3102,37 @@
   "best_alt_pct": 3.0,
   "pass": true,
   "summary": "kettle_swell.flac: 'a kettle whistling' -> strong (z +4.0; would rank #1 among 322 vocabulary descriptions; cosine 0.29). Forced choice vs your alternatives: 'a kettle whistling' 95%, 'a train whistle' <1%, 'a person whistling' <1%, 'a siren' <1%, 'a referee whistle' 2%, 'a scream' 3%. It sounds most like: 'a balloon squeak' (z +3.6), 'fireworks exploding' (z +2.4), 'a spray can hissing' (z +2.3). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "cheer_burst": {
+  "query": "a sports crowd cheering",
+  "alts": [
+   "people chanting",
+   "applause",
+   "rain",
+   "a waterfall",
+   "people screaming in fear"
+  ],
+  "verdict": "strong",
+  "z": 3.5,
+  "forced_choice_pct": 18.0,
+  "best_alt_pct": 77.0,
+  "pass": false,
+  "summary": "cheer_burst.flac: 'a sports crowd cheering' -> strong (z +3.5; would rank #2 among 322 vocabulary descriptions; cosine 0.25). Forced choice vs your alternatives: 'a sports crowd cheering' 18%, 'people chanting' 1%, 'applause' 3%, 'rain' <1%, 'a waterfall' <1%, 'people screaming in fear' 77%. It sounds most like: 'a crowd cheering' (z +3.7), 'a snare roll' (z +2.7), 'a man shouting' (z +2.6), 'a snare hit' (z +2.6). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "keep_note": {
+  "query": "a single soft piano note",
+  "alts": [
+   "a doorbell",
+   "a success chime",
+   "an error sound",
+   "a phone ringing",
+   "a gong"
+  ],
+  "verdict": "strong",
+  "z": 4.53,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "keep_note.flac: 'a single soft piano note' -> strong (unvalidated: music / instrument / voice description) (z +4.5; would rank #1 among 322 vocabulary descriptions; cosine 0.36). Forced choice vs your alternatives: 'a single soft piano note' >99%, 'a doorbell' <1%, 'a success chime' <1%, 'an error sound' <1%, 'a phone ringing' <1%, 'a gong' <1%. It sounds most like: 'a sustained glass harp tone' (z +3.5), 'a celesta note' (z +3.1), 'a wine glass ring' (z +2.9), 'solo piano music' (z +2.9)."
  }
 }

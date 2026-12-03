@@ -9,7 +9,7 @@
   const { W, Wend } = FILM.from(FILM.W('message 3'));
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
-    msg: W('message 3'), dangerous: W('dangerous'), two: W('two words'), call: W('call me'), q: W('question mark'), reason: W('reason'), hi: W('high'), just: W('just call me'),
+    msg: W('message 3'), msg0: W('message', 1) - 0.35, dangerous: W('dangerous'), two: W('two words'), call: W('call me'), q: W('question mark'), reason: W('reason'), hi: W('high'), just: W('just call me'),
     brain: W('your brain'), maths: W('maths'), sick: W('someone sick'), house: W('the house on fire'), forget: W('did i forget'), tell: W('did someone tell'),
     heart: W('your heart rate'), sport: W('sport'), youCall: W('you call'), she: W('she picks'), picks: W('picks up'), says: W('she says'), have: W('have you eaten'), eaten: Wend('eaten'),
     that: W('that was it'), was2: W('that was the'), emergency: W('emergency'), next: FILM.W('quick pause'),
@@ -23,10 +23,10 @@
   }
 
   FILM.seq({
-    id: 'Q04', title: 'Message three: call me', chapter: 'Message three: call me', from: T.msg,
+    id: 'Q04', title: 'Message three: call me', chapter: 'Message three: call me', from: T.msg0,
     sound(S) {
       S.bed('music_comedy_a', T.msg, T.next, { mood: 'the comedy bed with tension: a ticking pulse under the panic; stop-down on "have you eaten"' }); S.duck(T.have - 0.1, T.emergency + 0.6, -10);
-      S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('alarm', T.msg + 0.3, { x: 600 }); S.cue('msg_in', T.dangerous, { x: 1400 });
+      S.cue('msg_card', T.msg0 + 0.08, { x: 600 }); S.cue('alarm', T.msg + 0.3, { x: 600 }); S.cue('msg_in', T.dangerous, { x: 1400 });
       S.cue('msg_in', T.two, { x: 760 }); S.cue('strike', T.q + 0.3, { x: 1450 }); S.cue('strike', T.reason + 0.3, { x: 1450 }); S.cue('strike', T.hi + 0.25, { x: 1450 }); S.cue('thump', T.just + 0.3, { x: 760 });
       S.cue('thinking_whirr', T.brain, { x: 560 }); ['sick', 'house', 'forget', 'tell'].forEach((k, i) => S.cue('thought_pop', T[k], { x: [1150, 1600, 1150, 1600][i] }));
       S.cue('monitor_beeps', T.heart, { x: 960, n: 10 }); S.cue('referee_whistle', T.sport, { x: 960 }); S.cue('crowd_cheer', T.sport + 0.2, { x: 960 });
@@ -34,7 +34,7 @@
       S.cue('deflate', T.that, { x: 1300 }); S.cue('thud', T.emergency + 0.2, { x: 1300 });
     },
     shots: [
-      { at: T.msg, name: 'MESSAGE 3 in red, beacons spinning; "Call me" lands in the thread', in: 'cut', push: { from: 1.0, to: 1.04 },
+      { at: T.msg0, name: 'MESSAGE 3 in red, beacons spinning; "Call me" lands in the thread', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) { MUM.msgShot(c, 3, { arrive: T.dangerous, clock: '11:04' }); } },
       { at: T.two, name: '"Two words, call me": one bubble; "no question mark, no reason, no hi": three chips struck out', in: { type: 'wipe', dir: 'right' },
         draw(c) {

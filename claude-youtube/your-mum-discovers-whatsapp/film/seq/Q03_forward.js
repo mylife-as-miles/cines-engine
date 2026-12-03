@@ -10,7 +10,7 @@
   const { W, Wend } = FILM.from(FILM.W('message two'));
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
-    msg: W('message two'), forwarded: W('forwarded'), tip: W('health tip'), drinking: W('drinking'), cures: W('cures'), everything: W('everything'), share: W('share'), love: W('love'),
+    msg: W('message two'), msg0: W('message', 1) - 0.35, forwarded: W('forwarded'), tip: W('health tip'), drinking: W('drinking'), cures: W('cures'), everything: W('everything'), share: W('share'), love: W('love'),
     ev2: W('everything', 2), ev2End: Wend('everything', 2), ev3: W('everything', 3), ev3End: Wend('everything', 3), last: W('last week'), destroys: W('destroys'), stomach: W('stomach'),
     thisWeek: W('this week'), cures2: W('cures', 2), same: W('same mum'), same2: W('same phone'), different: W('different'), bottom: W('and at the bottom'), send: W('send this'),
     ten: W('10 people'), bad: W('bad luck'), mumI: W('mum i am'), notScared: W('not scared'), scared2: W('i am scared'), ten2: W('10', 2), people2: W('people', 2), end: Wend('people', 2), next: FILM.W('message 3'),
@@ -23,10 +23,10 @@
   }
 
   FILM.seq({
-    id: 'Q03', title: 'Message two: the forward', chapter: 'Message two: the forward', from: T.msg,
+    id: 'Q03', title: 'Message two: the forward', chapter: 'Message two: the forward', from: T.msg0,
     sound(S) {
       S.bed('music_comedy_b', T.msg, T.next, { mood: 'the second comedy bed: bouncy bass, light percussion' });
-      S.cue('msg_card', T.msg + 0.08, { x: 600 }); S.cue('msg_in', T.forwarded, { x: 1400 }); S.cue('card_whoosh', T.drinking, { x: 960 });
+      S.cue('msg_card', T.msg0 + 0.08, { x: 600 }); S.cue('msg_in', T.forwarded, { x: 1400 }); S.cue('card_whoosh', T.drinking, { x: 960 });
       S.cue('angelic_chord', T.cures, { x: 960 }); S.cue('sparkle', T.everything, { x: 960 }); S.cue('hearts_float', T.share, { x: 960 });
       S.cue('blink_beat', T.ev2End, { x: 960 }); S.cue('nod', T.ev3 + 0.1, { x: 800 });
       S.cue('card_land', T.last, { x: 560 }); S.cue('thunder_small', T.destroys, { x: 560 }); S.cue('card_land', T.thisWeek, { x: 1360 }); S.cue('strike', T.cures2, { x: 560 });
@@ -35,7 +35,7 @@
       S.cue('contacts_pop', T.ten2, { x: 960 }); S.cue('shrink', T.people2 + 0.1, { x: 960 });
     },
     shots: [
-      { at: T.msg, name: 'MESSAGE 2: the forward lands in Mum\'s thread, forwarded ×999', in: 'cut', push: { from: 1.0, to: 1.03 },
+      { at: T.msg0, name: 'MESSAGE 2: the forward lands in Mum\'s thread, forwarded ×999', in: 'cut', push: { from: 1.0, to: 1.03 },
         draw(c) { MUM.msgShot(c, 2, { arrive: T.forwarded, clock: '7:12' }); } },
       { at: T.drinking, name: 'the forward card: a lemon with a halo and sparkles; "share with everyone you love": hearts float up', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06 },
         draw(c) {
@@ -48,15 +48,14 @@
       { at: T.ev2, name: '"Everything?": you on the sofa, deadpan, the phone in hand', in: 'cut', push: { from: 1.0, to: 1.04, x: 840, y: 330 },
         draw(c) { const t = c.t, up = t > T.ev2 + 0.45; c.camera({ x: 860, y: 450, zoom: 1.9 }); MUM.sofa(c, { tod: 'evening' }, Object.assign(up ? { hold: MUM.povHas('holding', 'phone_read') ? 'phone_read' : 'phone_front', expr: 'deadpan', turn: 0.05, look: [0, 0] } : MUM.read('puzzled'), { talk: [T.ev2, T.ev2End], blinks: [T.ev2 + 0.4] })); } },
       { at: T.ev3, name: '"Everything.": Mum nods, very serious, her glass of lemon water in hand', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 360 },
-        draw(c) { const t = c.t; c.camera({ x: 960, y: 420, zoom: 1.9 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: -1, pose: 'stand', hold: 'lemon_water', expr: 'firm', turn: 0.05, look: [0, 0], talk: [T.ev3, T.ev3End], nod: FILM.nod(t, [T.ev3 + 0.1, T.ev3 + 0.5]) }); MUM.kitchenFront(c, {}); } },
+        draw(c) { const t = c.t; c.camera({ x: 960, y: 395, zoom: 1.75 }); MUM.kitchen(c, {}); MUM.fig(c, 'mum', { x: 960, y: 985, s: 1, face: -1, pose: 'stand', hold: 'lemon_water', expr: 'firm', turn: 0.05, look: [0, 0], talk: [T.ev3, T.ev3End], nod: FILM.nod(t, [T.ev3 + 0.1, T.ev3 + 0.5]) }); MUM.kitchenFront(c, {}); } },
       { at: T.last, name: 'last week\'s forward (a stormy lemon) beside this week\'s (the haloed lemon); last week\'s is struck out', in: { type: 'wipe', dir: 'left' },
         draw(c) {
           const t = c.t; c.camera({ x: 1240, y: 520, zoom: 1.3 }); MUM.sofa(c, { tod: 'evening' }, MUM.read(t > T.thisWeek ? 'puzzled' : 'amused', { blinks: [T.last + 1.0, T.thisWeek + 0.4] })); c.reset();
           const mv = ease.inOutCubic(seg(t, T.thisWeek - 0.1, T.thisWeek + 0.4)), angry = t > T.destroys && t < T.thisWeek ? 1 : 0;
           const jx = angry * 7 * Math.sin(t * 47), jr = angry * 0.025 * Math.sin(t * 31) + (t > T.destroys ? 0 : 0);
-          if (t > T.stomach) { const st = FILM.pop(t, T.stomach, 0.3); GFX.at(c.g, lerp(1500, 1180, mv), 330, st, g => { GFX.text(g, '!', 0, 0, { size: 150, weight: 900, color: '#D9443B', stroke: 14, strokeColor: '#FFFFFF' }); }); }
-          MUM.card(c, 'forwardCard', { x: lerp(1300, 1080, mv) + jx, y: 590, minText: 34, scale: lerp(0.56, 0.48, mv), rot: jr, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
-          MUM.card(c, 'forwardCard', { x: lerp(2100, 1580, mv), y: 590, minText: 34, scale: 0.48, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
+          MUM.card(c, 'forwardCard', { x: lerp(1300, 1050, mv) + jx, y: 590, minText: 34, scale: lerp(0.56, 0.48, mv), rot: jr, kind: 'destroy', label: 'LAST WEEK', k: seg(t, T.last, T.last + 0.45), strike: seg(t, T.cures2, T.cures2 + 0.45), time: t });
+          MUM.card(c, 'forwardCard', { x: lerp(2100, 1560, mv), y: 590, minText: 34, scale: 0.48, kind: 'cure', label: 'THIS WEEK', k: seg(t, T.thisWeek, T.thisWeek + 0.45), time: t });
         } },
       { at: T.same, name: '"Same mum, same phone, different forward": Mum serene, sipping lemon water; a punch-in on each beat', in: { type: 'wipe', dir: 'right' },
         draw(c) {

@@ -59,18 +59,19 @@
     shots: [
       { at: T.so, name: 'three step cards dealt face down on "So", flipped one by one on "Three small things"', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
         draw(c) {
-          const t = c.t, g = c.g; MUM.softLiving(c, 'morning', 0.4, 12);
+          const t = c.t, g = c.g; c.camera({ x: 1240, y: 520, zoom: 1.3 }); MUM.sofa(c, { tod: 'morning' }, { hold: 'phone_front', expr: t > T.threeSmall ? 'happy' : 'neutral', turn: 0.35, look: [1, -0.2] }); c.reset();
           [['SEND A HEART', 'heart'], ['CALL FIRST', 'phone'], ['ONE VOICE NOTE', 'mic']].forEach(([title, icon], i) => {
-            const x = 520 + i * 440, din = ease.outCubic(seg(t, T.so + 0.1 + i * 0.15, T.so + 0.55 + i * 0.15)), y = 560 + (1 - din) * 700, fk = seg(t, T.threeSmall + i * 0.25, T.threeSmall + i * 0.25 + 0.3), sx = Math.max(0.03, Math.abs(Math.cos(fk * Math.PI)));
+            const x = 990 + i * 335, din = ease.outCubic(seg(t, T.so + 0.1 + i * 0.15, T.so + 0.55 + i * 0.15)), y = 560 + (1 - din) * 700, fk = seg(t, T.threeSmall + i * 0.25, T.threeSmall + i * 0.25 + 0.3), sx = Math.max(0.03, Math.abs(Math.cos(fk * Math.PI)));
             if (din <= 0) return; g.save(); g.translate(x, y); g.rotate((i - 1) * 0.04); g.scale(sx, 1);
             if (fk < 0.5) { GFX.rr(g, -150 + 8, -215 + 10, 300, 430, 28); g.fillStyle = 'rgba(70,32,16,0.22)'; g.fill(); GFX.rr(g, -150, -215, 300, 430, 28); GFX.inked(g, ['#E37F78', '#3A8594', '#F4BF54'][i], 7); GFX.rr(g, -120, -185, 240, 370, 20); g.lineWidth = 5; g.strokeStyle = 'rgba(255,255,255,0.7)'; g.stroke(); GFX.heart(g, 0, 0, 1.1, '#FFFFFF'); }
-            else MUM.card(c, 'stepCard', { x: 0, y: 0, scale: 0.5, n: i + 1, title, icon, rot: 0, k: 1, time: t });
+            else MUM.card(c, 'stepCard', { x: 0, y: 0, scale: 0.5, minText: 30, n: i + 1, title, icon, rot: 0, k: 1, time: t });
             g.restore(); });
         } },
       { at: T.one, name: 'ONE: your finger taps a heart onto the rose', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.03 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'cream'); const hk = seg(t, T.heart, T.heart + 0.35);
-          const r = MUM.phone(c, 'thread', { x: 960, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:02', t, messages: [{ who: 'mum', img: 'rose', text: 'Good morning!', heart: hk }] });
+          const t = c.t; MUM.softLiving(c, 'morning', 0.15, 6); const hk = seg(t, T.heart, T.heart + 0.35);
+          MUM.you(c, { x: 500, y: 1800, s: 1.55, face: 1, pose: 'stand', view: 'back', turn: 1, shadow: false, nod: 0.15 * Math.sin(t * 0.7) });
+          const r = MUM.phone(c, 'thread', { x: 1180, y: 540, scale: 1, bg: false, contact: 'Mum', time: '7:02', t, messages: [{ who: 'mum', img: 'rose', text: 'Good morning!', heart: hk }] });
           const b = r && r.bubbles && r.bubbles[0], tx = b ? b.x + b.w - 70 : 1150, ty = b ? b.y + b.h - 30 : 760;
           const press = seg(t, T.heart - 0.1, T.heart) * (1 - seg(t, T.heart + 0.1, T.heart + 0.3)); MUM.finger(c.g, tx + 40, ty + 60, seg(t, T.just - 0.2, T.heart - 0.15) * (1 - seg(t, T.takes - 0.3, T.takes)), press, 0.9); badge(c, 1, T.one);
         } },
