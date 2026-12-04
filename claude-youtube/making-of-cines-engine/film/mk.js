@@ -90,12 +90,15 @@
   MK.copyCard = function (c, text, t0, t1, o) {
     o = o || {}; const g = c.g, t = c.t; if (t < t0 || (t1 != null && t > t1)) return;
     const k = FILM.clamp((t - t0) / 0.45, 0, 1), e = 1 - Math.pow(1 - k, 3), out = t1 != null ? FILM.clamp((t1 - t) / 0.3, 0, 1) : 1;
-    const w = o.w || 1180, x = (o.x == null ? 960 : o.x) - w / 2, y = (o.y == null ? 830 : o.y) + (1 - e) * 260;
-    g.save(); if (c.screen) c.screen(); g.globalAlpha *= Math.min(e * 1.6, 1) * out;
-    g.font = '800 46px ' + FONT; const lines = []; let cur = '';
+    const w = o.w || 1180, x = (o.x == null ? 960 : o.x) - w / 2;
+    g.save(); if (c.screen) c.screen();
+    g.font = '800 48px ' + FONT; const lines = []; let cur = '';
     for (const wd of text.split(' ')) { const tr = cur ? cur + ' ' + wd : wd; if (g.measureText(tr).width > w - 230) { lines.push(cur); cur = wd; } else cur = tr; }
     if (cur) lines.push(cur);
-    const h = 92 + lines.length * 58;
+    const h = 92 + lines.length * 60;
+    // the card's bottom stays 60 px clear of the frame: a two-line card sits higher than a one-line card
+    const y = Math.min(o.y == null ? 830 : o.y, 1080 - 60 - h - 12) + (1 - e) * 260;
+    g.globalAlpha *= Math.min(e * 1.6, 1) * out;
     rr(g, x + 10, y + 12, w, h, 26); g.fillStyle = 'rgba(28,28,28,0.22)'; g.fill();
     rr(g, x, y, w, h, 26); fillStroke(g, '#FFF3E2', 4.6);
     rr(g, x, y, 170, h, 26); g.save(); g.clip(); g.fillStyle = ORANGE; g.fillRect(x, y, 170, h); g.restore();
@@ -104,7 +107,7 @@
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; g.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a)); }
     g.closePath(); fillStroke(g, '#FFE08A', 3.4);
     g.font = '900 34px ' + FONT; g.fillStyle = ORANGE; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('COPY THIS', x + 206, y + 26);
-    g.font = '800 46px ' + FONT; g.fillStyle = INK; lines.forEach((ln, i) => g.fillText(ln, x + 206, y + 70 + i * 58));
+    g.font = '800 48px ' + FONT; g.fillStyle = INK; lines.forEach((ln, i) => g.fillText(ln, x + 206, y + 70 + i * 60));
     g.restore();
   };
   MK.load = function (base) {
@@ -486,7 +489,7 @@
     { who: 'stranger', role: 'sound' }, { who: 'fb_cousin1', role: 'packaging' }, { who: 'fb_auntie', role: 'thumbnails' }];
   MK.AGENT_CHIP = TEAL;
   // the fresh reviewers (three, one a round): faces no agent wears
-  MK.REVIEWERS = ['heroine', 'fb_uncle2', 'fb_auntie3'];
+  MK.REVIEWERS = ['fb_cousin2', 'fb_uncle2', 'fb_auntie3'];   // no teal hoodie: that is the hero, "you"
   // one badge: a kit face (SETS.portrait) in a round slot of radius r at (x, y), its role on a chip under it (upper case: it names
   // the agent; o.upper false keeps the case). g may be the frame's c. o.bg, o.fill, o.expr, o.look, o.fig, o.px, o.color
   MK.agent = function (g, who, x, y, r, role, o) {

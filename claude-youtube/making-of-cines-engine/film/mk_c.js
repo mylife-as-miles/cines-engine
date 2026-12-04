@@ -1,14 +1,20 @@
 /* making-of staging helpers owned by team member c (see design/BUILD.md): global MKC, for C11-C16 (The D-Word).
    Drawn in the kits' look (flat fills, an even ink outline, Nunito), from t, nothing random.
      MKC.bg(c, color)                       the plain set in a colour
-     MKC.hero(c, o)                         the film-maker ("you"), idle life (breath, drift, blinks) added
-     MKC.clip(c, o)                         the frame and the poster still of the shot's active clip (the video lands on top)
-     MKC.still(g, key, x, y, w, h, o)       a real still in a frame (o.frame 'photo'|'screen'|'none', o.zoom, o.fx/fy focus, o.k pop)
+     MKC.hero(c, o)                         the film-maker ("you"), idle life (breath, drift, blinks) added; o.mood one of MKC.MOODS
+                                            (smile, keen, wry, doubt, wince, oops, sober: open-eyed faces)
+     MKC.studio(c, o)                       the shared studio (MK.studio's options), plus o.screen(g, x, y, w, h) on a wall monitor at o.rect
+     MKC.authorChair(c, x, y, s, o)         the author's chair (MK.chair; o.label lettered on it): the author's decisions land on it
+     MKC.cursorTap(c, x, y, t0, o)          the author's "Go" (MK.cursorTap)
+     MKC.deskTop(g, x, y, w), MKC.monitorStand(c, rect)   a desk; a monitor's stand under a clip
+     MKC.clip(c, o)                         the frame and the poster still of the shot's active clip (the video lands on top); o.bezel
+                                            'monitor' for moving clips (the standard), o.stand a stand under it
+     MKC.still(g, key, x, y, w, h, o)       a real still in a frame (o.frame 'photo' a cream print|'screen'|'none', o.zoom, o.fx/fy focus, o.k pop)
      MKC.page(g, x, y, w, h, o)             a document with big rows (o.title, o.rows [{t, kind 'h'|'b'|'m'|'q', lit, done, strike}])
-     MKC.note(g, x, y, w, text, o)          a note card with wrapped text (o.px 48, o.color, o.rot, o.head)
+     MKC.note(g, x, y, w, text, o)          a note card with wrapped text (o.px 48, o.color, o.rot, o.head; o.body 0..1 the text's fade, o.strike 0..1)
      MKC.ring(g, x, y, rx, ry, k, o)        a hand-drawn ring, drawn on as k goes 0..1
      MKC.arrow(g, x0, y0, x1, y1, k, o)     an arrow drawn on as k goes 0..1
-     MKC.wave(g, env, x, y, w, h, o)        a loudness envelope (MKC.DATA strings) as mirrored bars
+     MKC.wave(g, env, x, y, w, h, o)        a loudness envelope (MKC.DATA strings) as mirrored bars (o.n resamples to n bars)
      MKC.roll(g, notes, x, y, w, h, o)      a piano roll: notes [[beat, beats, 'Eb5']]
      MKC.meter(g, x, y, w, k, o)            a bar meter filling to k
      MKC.icon(g, name, x, y, s, o)          camera, lightbox, scissors, speaker, warn, flame, film, coin, ear, headphones, check, cross
