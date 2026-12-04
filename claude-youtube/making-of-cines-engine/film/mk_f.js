@@ -126,12 +126,86 @@
     }
     if (o.rec != null) { g.beginPath(); g.arc(x + 46, y + 46, 16, 0, 7); fs(g, o.rec > 0.5 ? RED : '#7A2A25', 4); }
   };
-  // a small game window: a title bar and the game's picture as a grey placeholder (never the game's real picture)
+  // a small game window: a title bar and a game drawn in the kit's style (MKF.gameScene; never the game's real picture)
   MKF.gameWindow = function (g, x, y, w, h, o) {
     o = o || {}; rr(g, x + 8, y + 10, w, h, 14); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fill();
     rr(g, x, y, w, h, 14); fs(g, '#4A4F59', 4.6);
     ['#E5675C', '#EDB549', '#6CC072'].forEach((cc, i) => { g.beginPath(); g.arc(x + 28 + i * 30, y + 24, 9, 0, 7); g.fillStyle = cc; g.fill(); });
-    MKF.hatch(g, x + 12, y + 46, w - 24, h - 58, { r: 6, ink: 3, step: o.step || 40, lw: o.lw || 12, shift: o.shift });
+    MKF.gameScene(g, x + 12, y + 46, w - 24, h - 58, { pan: o.shift, t: o.t });
+    rr(g, x + 12, y + 46, w - 24, h - 58, 6); fs(g, null, 3);
+  };
+  // A game, running, drawn in the kit's flat style: a dusk sky with a low sun and drifting clouds, far hills, a castle on its
+  // own hill, near hills with pines, and the game's HUD (a health bar, a round minimap). It stands for "a game" in general:
+  // the Crownfall village's own picture is private and is never shown or re-created. Clipped to (x, y, w, h).
+  //   o.pan  how far the in-game camera has travelled (px at this size): the hills slide at their depths
+  //   o.t    the clouds' drift; o.hud false hides the HUD (tiny thumbnails); o.map false hides only the minimap; o.r corner
+  MKF.gameScene = function (g, x, y, w, h, o) {
+    o = o || {}; const t = o.t || 0, pan = o.pan || 0, lw = Math.max(1.4, h / 190);
+    const ridge = (base, amp, f, ph, par, col, top) => {          // a line of hills at one depth
+      g.beginPath(); g.moveTo(x - 4, y + h + 4);
+      for (let i = 0; i <= 48; i++) { const u = i / 48, s = (u * w + pan * par) / w; g.lineTo(x + u * w, y + h * (base - amp * (0.62 * Math.sin(s * f + ph) + 0.38 * Math.sin(s * f * 2.3 + ph * 1.7)))); }
+      g.lineTo(x + w + 4, y + h + 4); g.closePath(); g.fillStyle = col; g.fill(); if (top) { g.lineWidth = lw; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke(); }
+    };
+    g.save(); rr(g, x, y, w, h, o.r == null ? 6 : o.r); g.clip();
+    const sky = g.createLinearGradient(0, y, 0, y + h * 0.72); sky.addColorStop(0, '#2F3E6E'); sky.addColorStop(0.55, '#7E6CA8'); sky.addColorStop(1, '#F4AE6E');
+    g.fillStyle = sky; g.fillRect(x, y, w, h);
+    g.beginPath(); g.arc(x + w * 0.72 - pan * 0.04, y + h * 0.5, h * 0.1, 0, 7); g.fillStyle = '#FFE6A8'; g.fill();          // the low sun
+    for (const [u, v, s, sp] of [[0.18, 0.2, 1, 9], [0.6, 0.12, 0.8, 6], [0.95, 0.3, 0.65, 11]]) {                                // clouds
+      const cx = x + (((u * w - pan * 0.15 + t * sp * w / 900) % (w * 1.3)) + w * 1.3) % (w * 1.3) - w * 0.15, cy = y + v * h, r = h * 0.045 * s;
+      g.beginPath(); g.arc(cx - r * 1.2, cy + r * 0.25, r * 0.85, 0, 7); g.arc(cx, cy - r * 0.1, r * 1.15, 0, 7); g.arc(cx + r * 1.3, cy + r * 0.3, r * 0.8, 0, 7);
+      g.rect(cx - r * 1.9, cy + r * 0.2, r * 3.9, r * 0.9); g.fillStyle = 'rgba(250,236,240,0.92)'; g.fill();
+    }
+    ridge(0.66, 0.06, 5.2, 0.4, 0.25, '#8A78B4', false);                                                                       // far hills
+    // the castle's hill and the castle (dark, a few lit windows), which slide with the middle depth
+    const kx = x + w * 0.4 - pan * 0.55, ky = y + h * 0.6, kw = w * 0.11, kh = h * 0.13;
+    g.beginPath(); g.ellipse(kx, y + h * 0.86, w * 0.3, h * 0.27, 0, Math.PI, 0); g.fillStyle = '#5E8F6B'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
+    const CS = '#2C2B45';
+    g.beginPath(); g.rect(kx - kw / 2, ky - kh, kw, kh);                                                                        // the keep
+    for (let i = 0; i < 5; i++) g.rect(kx - kw / 2 + i * kw / 4.5, ky - kh - kh * 0.14, kw / 9, kh * 0.15);                 // its battlements
+    for (const sx of [-1, 1]) { const tx = kx + sx * kw * 0.62, tw = kw * 0.3, th = kh * 1.45; g.rect(tx - tw / 2, ky - th, tw, th);
+      g.moveTo(tx - tw * 0.68, ky - th); g.lineTo(tx, ky - th - kh * 0.55); g.lineTo(tx + tw * 0.68, ky - th); g.closePath(); }   // two towers, pointed roofs
+    g.fillStyle = CS; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+    const fx = kx + kw * 0.62, fy = ky - kh * 1.45 - kh * 0.55; line(g, fx, fy, fx, fy - kh * 0.35, Math.max(1.2, lw * 0.8), INK);   // a pennant
+    g.beginPath(); g.moveTo(fx, fy - kh * 0.35); g.lineTo(fx + kw * 0.32 * (1 + 0.08 * Math.sin(t * 5)), fy - kh * 0.27); g.lineTo(fx, fy - kh * 0.19); g.closePath(); g.fillStyle = VIOLET; g.fill();
+    g.fillStyle = '#FFD27A'; for (const [u, v] of [[-0.22, 0.45], [0.18, 0.45], [-0.02, 0.72], [-0.62, 0.9], [0.62, 0.9]]) g.fillRect(kx + u * kw - kw * 0.04, ky - kh * v, kw * 0.08, kh * 0.13);
+    ridge(0.86, 0.05, 3.6, 2.1, 1.0, '#3F7656', true);                                                                         // near hills
+    g.fillStyle = '#2B5A42';                                                                                                    // pines on them
+    for (let i = -2; i < 14; i++) { const px = x + ((i * w * 0.093 - pan) % (w * 1.4) + w * 1.4) % (w * 1.4) - w * 0.2, s = (u => 0.86 - 0.05 * (0.62 * Math.sin(u * 3.6 + 2.1) + 0.38 * Math.sin(u * 3.6 * 2.3 + 2.1 * 1.7)))((px - x + pan) / w), py = y + h * s + h * 0.02, ph = h * (0.07 + 0.03 * ((i * 7 + 3) % 4) / 3);
+      if (i % 3 === 1) continue; g.beginPath(); g.moveTo(px, py - ph); g.lineTo(px + ph * 0.36, py); g.lineTo(px - ph * 0.36, py); g.closePath(); g.fill(); g.lineWidth = Math.max(1, lw * 0.7); g.strokeStyle = INK; g.stroke(); }
+    if (o.hud !== false) {
+      const hx = x + h * 0.06, hy = y + h * 0.07, hr = h * 0.032, bw = w * 0.24, bh = h * 0.05;                               // the health bar
+      g.save(); g.translate(hx + hr, hy + bh / 2); g.beginPath(); g.moveTo(0, hr * 0.9); g.bezierCurveTo(-hr * 1.6, -hr * 0.1, -hr * 0.7, -hr * 1.3, 0, -hr * 0.45);
+      g.bezierCurveTo(hr * 0.7, -hr * 1.3, hr * 1.6, -hr * 0.1, 0, hr * 0.9); g.fillStyle = '#E5484D'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); g.restore();
+      const bx = hx + hr * 2.8; rr(g, bx, hy, bw, bh, bh / 2); g.fillStyle = 'rgba(30,26,34,0.75)'; g.fill();
+      rr(g, bx + bh * 0.16, hy + bh * 0.16, (bw - bh * 0.32) * 0.72, bh * 0.68, bh * 0.34); g.fillStyle = '#E5484D'; g.fill();
+      rr(g, bx, hy, bw, bh, bh / 2); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
+      if (o.map !== false) { const mr = h * 0.085, mx = x + w - mr - h * 0.06, my = y + mr + h * 0.06;                        // the minimap
+        g.beginPath(); g.arc(mx, my, mr, 0, 7); g.fillStyle = 'rgba(233,223,198,0.88)'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
+        g.fillStyle = '#5E8F6B'; g.beginPath(); g.arc(mx - mr * 0.35, my + mr * 0.2, mr * 0.32, 0, 7); g.fill();
+        g.save(); g.translate(mx, my); g.rotate(0.6 + 0.2 * Math.sin(t * 0.7)); g.beginPath(); g.moveTo(0, -mr * 0.38); g.lineTo(mr * 0.22, mr * 0.26); g.lineTo(-mr * 0.22, mr * 0.26); g.closePath(); g.fillStyle = RED; g.fill(); g.restore(); }
+    }
+    g.restore();
+  };
+  // a small film camera, side on, its lens to the right; (x, y) the body's centre. o.rec 0..1 lights its record dot. Returns
+  // the socket on its back, where a cable starts.
+  MKF.movieCam = function (g, x, y, s, o) {
+    o = o || {}; g.save(); g.translate(x, y); g.scale(s, s);
+    for (const [rx, R] of [[-36, 36], [36, 31]]) { g.beginPath(); g.arc(rx, -70, R, 0, 7); fs(g, '#4A4F59', 4.6); g.beginPath(); g.arc(rx, -70, R * 0.3, 0, 7); fs(g, '#C9CED6', 3);
+      for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.4; g.beginPath(); g.arc(rx + Math.cos(a) * R * 0.62, -70 + Math.sin(a) * R * 0.62, R * 0.15, 0, 7); g.fillStyle = '#2E323A'; g.fill(); } }
+    rr(g, -80 + 8, -38 + 10, 156, 96, 16); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fill();
+    rr(g, -80, -38, 156, 96, 16); fs(g, '#3D414A', 4.6);
+    poly(g, [76, -12, 128, -40, 128, 52, 76, 26]); fs(g, '#5B6472', 4.6);
+    g.beginPath(); g.arc(-50, -10, 11, 0, 7); fs(g, (o.rec || 0) > 0.5 ? RED : '#7A2A25', 3.4);
+    g.restore(); return [x - 80 * s, y + 14 * s];
+  };
+  // a steel hook hanging from (x, y) (the end of a cable), s 1 = about 70 px tall; o.rot swings it
+  MKF.hook = function (g, x, y, s, o) {
+    o = o || {}; g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s);
+    const path = () => { g.beginPath(); g.moveTo(0, -4); g.lineTo(0, 34); g.arc(-16, 34, 16, 0, Math.PI, false); g.lineTo(-32, 22); };
+    for (const [lw, col] of [[16, INK], [8, '#D6DCE4']]) { path(); g.lineWidth = lw; g.strokeStyle = col; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); }
+    poly(g, [-32, 10, -42, 26, -26, 24]); fs(g, '#D6DCE4', 3.4);                                                               // its barb
+    rr(g, -9, -18, 18, 18, 4); fs(g, '#8A909C', 3.4);                                                                          // the eye where the cable joins
+    g.restore();
   };
   // a pen nib, its point at (x, y), pointing down-left by rot
   MKF.nib = function (g, x, y, s, rot) {

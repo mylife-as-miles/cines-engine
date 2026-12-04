@@ -5,13 +5,13 @@
    (animatic v3.7 · 14:49 · 186 shots) and the branch (47a49e82, 30 Nov) has not joined main. Then the recipe, a step number
    on the clipboard for each: 1 Blender as a Python package, no window (the real commands); 2 a scene is a script (the head of
    the corridor's module beside the frame it makes; a .blend drops out); 3 the people (the ten statues' line-up at its own
-   size, person(...); a caption tag flicked away; a street of blank signs); 4 props from Tripo (prompt 9, the settings, 30
+   size, person(...); a blank caption tag flicked away; a street of blank signs); 4 props from Tripo (prompt 9, the settings, 30
    credits; the author's "Proceed" comes from the author's chair; the three handbags; 26 props, 830 reference credits; a desk
    that came back as loose parts: 22 good, 2 usable with care, 2 misses); 5 rooms in code (one set through four of its
    cameras; a camera as one line of data); 6 Cycles on four cores (the frame clears from noise, then the grade as a wipe);
    7 three agents and three mailboxes, a fresh critic with eight scores (the real ones of the best critique, 7.0), and the
    scores under the bar (best 7.0, then 5.75); 8 the author's verdict (still plates with 2D pushes, rejected: the ruling
-   comes from the author's chair, which turns away from the screen); 9 the two references, measured (the author's question
+   comes from the author's chair and lands on it, a note on its seat, as the pushes stop); 9 the two references, measured (the author's question
    comes from the chair; 14 of 16); 10 the statues stay posed and the camera moves (the path over the real set; five
    animated moments as icons); 11 rented graphics cards (three runs, 496.62 Higgsfield credits, tests included; the
    author's ceiling, 300 to 500). Copy this: a ruler on the reference, a moving minute in front of the stack of sets.
@@ -58,9 +58,11 @@
 
   const C = MKE.C, INK = C.INK, WALL = C.WALL, WARM = C.WARM, DARK = '#252A33';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.5, face: -1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 2) }, o));
-  // the film's shared pieces (design/BUILD.md "Standards (round 2)"), with the owners' drawings as stand-ins until they exist
+  // the film's shared pieces (design/BUILD.md "Standards (round 2)"), with the owners' drawings as stand-ins until they exist.
+  // The chair carries no lettering here: BUILD.md keeps "OSITA MILES" for C05 and C17's opening; the cards beside it say
+  // "the author", and their tails come from it.
   const room = c => (MK.room ? MK.room(c) : MKA.studio(c));
-  const chair = (g, x, y, s, o) => { const A = MK.chair ? MK.chair(g, x, y, s, Object.assign({ name: 'OSITA MILES' }, o)) : MKD.chair(g, x, y, s, o || {}); if (!A.top) A.top = [x, y - 562 * s]; return A; };
+  const chair = (g, x, y, s, o) => { const A = MK.chair ? MK.chair(g, x, y, s, Object.assign({}, o)) : MKD.chair(g, x, y, s, o || {}); if (!A.top) A.top = [x, y - 562 * s]; return A; };
 
   // the recipe's eleven steps: the number on the small clipboard, top left
   const STEPS = [[1, T.installs, T.every], [2, T.every, T.people], [3, T.people, T.props], [4, T.props, T.rooms], [5, T.rooms, T.cycles], [6, T.cycles, T.claude],
@@ -69,6 +71,7 @@
 
   // ---- shot 1: the building of chapter 3 (the same place and size)
   const BS = 0.88, BX = 70, BY = 1040, G = MKA.buildingGeom(BX, BY, BS), D5 = G.doors[5], D4 = G.doors[4];
+  const OPEN_Z = 1.9, OPEN_Y = BY + 14 - 1040 / OPEN_Z + 540 / OPEN_Z;   // the opening framing: your feet stand on the frame's 1040 line
   const posters = (g, d) => {   // inside the AI Film door: the two films' posters
     g.fillStyle = '#3B2F2A'; g.fillRect(d.x, d.y, d.w, d.h); const pw = d.w - 22, ph = pw * 9 / 16;
     [['a_poster_woh', 20], ['a_poster_dw', 20 + ph + 16]].forEach(([im, dy]) => { MK.drawImg(g, MK.img[im], d.x + 11, d.y + dy, pw, ph, 'cover'); g.lineWidth = 2; g.strokeStyle = INK; g.strokeRect(d.x + 11, d.y + dy, pw, ph); });
@@ -119,20 +122,23 @@
         draw(c) {
           const g = c.g, t = c.t;
           const zu = seg(t, T.same + 0.3, T.prize, 'inCubic'), cu = seg(t, T.same + 0.3, T.prize - 0.45, 'inOutCubic');
-          // the push ends inside the Blender doorway (past the door's leaf, which hangs at its left edge): the dark fills the frame
-          c.camera({ x: lerp(960, D5.x + D5.w * 0.57, cu), y: lerp(430, D5.y + D5.h * 0.5, cu), zoom: 0.86 * Math.pow(21, zu), free: true });
+          // it opens already in on the doors (zoom 1.9: Claude YouTube to Claude Blender, the AI Film door and its two posters a
+          // third of the frame high; the desk inside the window under the chapter card), then pushes on into the Blender doorway
+          // (past the door's leaf, which hangs at its left edge) until the dark fills the frame
+          c.camera({ x: lerp(1000, D5.x + D5.w * 0.57, cu), y: lerp(OPEN_Y, D5.y + D5.h * 0.5, cu), zoom: OPEN_Z * Math.pow(18 / OPEN_Z, zu), free: true });
           MKA.sky(g);
           const o4 = 1 - seg(t, T.a + 0.8, T.a + 1.3), on = t > T.same, o25 = seg(t, T.same + 0.05, T.same + 0.5);
           MKA.building(g, BX, BY, BS, { open: { 4: o4, 2: o25, 5: o25 }, lit: on ? [2, 5] : [4], inside: { 4: posters, 2: darkRoom, 5: darkRoom },
-            window: (gg, r) => { const k = r.w / 1920; gg.save(); gg.translate(r.x, r.y - 340 * k); gg.scale(k, k); MKA.deskScene(c, { sheet: 1, phones: 1, book: 1, hero: false }); gg.restore(); } });
+            // through the window, the studio's room alone (its desk and props would sit cut by the frame's top edge, under the card)
+            window: (gg, r) => { const k = r.w / 1920; gg.save(); gg.translate(r.x, r.y - 340 * k); gg.scale(k, k); MKA.studio(c); gg.restore(); } });
           // you, on the pavement: a look at the closing door, then through the lit one
           const wk = FILM.walk(t, T.same + 0.35, T.kinds + 0.55, 1196, D5.cx, { s: 0.25 }), inside = seg(t, T.kinds + 0.4, T.kinds + 0.65);
           if (inside < 1) c.fig('hero', { x: wk.x, y: BY + 14, s: 0.25, face: on ? 1 : -1, pose: wk.moving ? 'walk' : 'stand', walk: wk.walk, expr: on ? 'happy' : 'neutral', look: [1, -0.15], turn: 0.3, alpha: 1 - inside, blinks: [T.a + 1.4] });
-          c.reset(); STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'A documentary built in Blender', { x: 960, y: 150, scale: 0.5 });
+          c.reset(); STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'A documentary built in Blender');   // the film's one card: default size and place
         } },
       // ---------------------------------------------------------------- the dark room: the film on the screen; it is not finished
       { at: T.prize, name: 'the screening room: the check-in hall on the big screen, the film\'s name under it; the airport contact sheet; then the progress strip stops short and the branch has not joined main',
-        in: { type: 'fade', dur: 0.35 }, push: { from: 1.0, to: 1.03, x: 700, y: 440 },
+        in: 'cut', push: { from: 1.0, to: 1.03, x: 700, y: 440 },
         draw(c) {
           const g = c.g, t = c.t, SX = 110, SY = 90, SW = 1120, SH = 630, nf = seg(t, T.isnt - 0.12, T.isnt + 0.2);
           MKE.room(c, { color: DARK, glow: [SX, SY, SW, SH] });
@@ -165,7 +171,7 @@
           hero(c, { x: 1700, y: 1040, s: 0.42, pose: sad ? 'think' : 'stand', expr: 'neutral', look: sad ? [0.6, -0.8] : t > T.doc ? [0.4, -0.9] : [1, -0.35], turn: 0.35, blinks: [T.prize + 1.7, T.isnt + 0.6] });
         } },
       // ---------------------------------------------------------------- here's how: the recipe's clipboard
-      { at: T.heres, name: 'here\'s how you make one: a clipboard of eleven numbered lines, no titles (chapter 4\'s recipe board), in the studio', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 900, y: 540 },
+      { at: T.heres, name: 'here\'s how you make one: a clipboard of eleven numbered lines, no titles (chapter 4\'s recipe board), in the studio', in: 'cut', push: { from: 1.0, to: 1.04, x: 900, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; room(c);
           const d = MKA.drop(t, T.heres + 0.1, 0.5, 900); if (d.on) { g.save(); g.translate(0, d.dy); g.globalAlpha *= d.a; MKA.clipboard(g, 560, 110, 700, 860, { items: new Array(11).fill({}), done: 0 }); g.restore(); }
@@ -198,7 +204,7 @@
           step(c);
         } },
       // ---------------------------------------------------------------- 3 · the people: statues
-      { at: T.people, name: 'step 3: the ten statues in a row (the cast line-up at its own size, a slow pan); MakeHuman, free; one matte stone finish; person(name, gender, height_cm, age, hair)', in: { type: 'wipe', dir: 'right' },
+      { at: T.people, name: 'step 3: the ten statues in a row (the cast line-up at its own size, a slow pan); MakeHuman, free; one matte stone finish; person(name, gender, height_cm, age, hair)', in: 'cut',
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           const pan = 840 * seg(t, T.people + 0.1, T.chose - 0.1, 'inOutSine');
@@ -209,23 +215,27 @@
           hero(c, { x: 1710, y: 1050, s: 0.46, look: [0.6, -0.8], turn: 0.4, expr: 'happy', blinks: [T.people + 1.9] });
           step(c);
         } },
-      { at: T.chose, name: 'three statues at a steel table, at its own size: a caption tag drifts toward the frame and is flicked away; then a wet street where every sign is a blank panel', in: 'cut', push: { from: 1.0, to: 1.03, x: 880, y: 450 },
+      { at: T.chose, name: 'three statues at a steel table, at its own size: a blank caption tag (no word on it) drifts toward the frame and is flicked away; then a wet street where every sign is a blank panel (three of them pulse on "label")', in: 'cut', push: { from: 1.0, to: 1.03, x: 880, y: 450 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           const FX = 240, FY = 92, sw = seg(t, T.without - 0.05, T.without + 0.4, 'inOutCubic');
           MKE.frame(g, 'e_two_shot', FX, FY, 1280, 720, { zoom: 1 + 0.03 * seg(t, T.chose, T.without), over: gg => { if (sw > 0) MK.drawImg(gg, MK.img.e_street, FX + 1280 * (1 - sw), FY, 1280, 720, 'cover'); } });
-          // the tag the film never wears: in from the left, toward the frame's lower corner, and flicked off again
+          // the caption tag the film never wears, drawn blank (no word on it: the film carries no caption tags): in from the
+          // left, toward the frame's lower corner, and flicked off again
           const fl = seg(t, T.recon + 0.12, T.recon + 0.6, 'inCubic'), dr = seg(t, T.chose + 0.6, T.recon, 'outCubic');
-          if (t > T.chose + 0.6 && fl < 1) { const x = lerp(-320, 560, dr) - fl * 1100, y = lerp(930, 760, dr) + fl * 420 - Math.sin(fl * Math.PI) * 260; MKE.tag(g, x, y, 1, 'RECONSTRUCTION', { rot: -0.06 * dr - fl * 4.2 }); }
+          if (t > T.chose + 0.6 && fl < 1) { const x = lerp(-320, 560, dr) - fl * 1100, y = lerp(930, 760, dr) + fl * 420 - Math.sin(fl * Math.PI) * 260; MKE.tag(g, x, y, 1, null, { w: 500, rot: -0.06 * dr - fl * 4.2 }); }
           if (fl > 0 && fl < 0.5) { g.save(); g.globalAlpha *= 1 - fl * 2; for (const a of [-0.5, 0, 0.5]) MKE.line(g, 700 + fl * 80, 760 + a * 70, 780 + fl * 200, 760 + a * 110, 7, '#FFE08A'); g.restore(); }
-          MKE.slideIn(g, t, T.label - 0.15, 0, 30, () => MK.chip(g, 'every sign is left blank', FX + 640, 902, { px: 52, color: C.TEAL }));
+          // no chip on the street: its blank panels say it. A cream outline pulses round three of them in turn, on "label"
+          // (the panels' places in the 1280x720 frame, drawn here at its own size)
+          [[686, 293, 86, 87], [800, 266, 60, 106], [222, 210, 98, 90]].forEach(([px, py, pw, ph], i) => { const t0 = T.label - 0.1 + i * 0.22, k = seg(t, t0, t0 + 0.7); if (k <= 0 || k >= 1) return;
+            const gr = 6 + 26 * FILM.ease.outCubic(k); g.save(); g.globalAlpha *= Math.min(1, k * 5) * (1 - k * k); MKE.rr(g, FX + px - gr, FY + py - gr, pw + 2 * gr, ph + 2 * gr, 10); g.lineWidth = 11; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#FFF6E6'; g.stroke(); g.restore(); });
           // you watch the tag come and go, then point at the street
           const tagOn = t > T.chose + 0.6 && t < T.recon + 0.6;
           hero(c, { x: 1710, y: 1046, s: 0.52, pose: t > T.without + 0.3 ? 'point' : tagOn ? 'think' : 'stand', expr: t > T.recon + 0.5 ? 'happy' : 'neutral', look: tagOn ? [1, 0.35] : [1, -0.25], turn: 0.4, blinks: [T.chose + 1.2, T.without + 0.5] });
           step(c);
         } },
       // ---------------------------------------------------------------- 4 · props from Tripo, after the author's go
-      { at: T.props, name: 'step 4: the Tripo props package, cropped to four things: prompt 9 (the luggage trolley), the settings, 30 credits; the author\'s "Proceed" rises from the author\'s chair and lands on the package', in: { type: 'slide', dir: 'left' },
+      { at: T.props, name: 'step 4: the Tripo props package, cropped to four things: prompt 9 (the luggage trolley), the settings, 30 credits; the author\'s "Proceed" rises from the author\'s chair and lands on the package', in: 'cut',
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           MKD.card(g, 200, 90, 1200, 900, { title: 'Tripo props package', band: C.TEAL_D });
@@ -249,31 +259,33 @@
           hero(c, { x: 1770, y: 1046, s: 0.42, pose: ok ? 'thumbs_up' : 'stand', expr: ok ? 'happy' : 'neutral', look: t > t0 && !ok ? [1, -0.5] : t > T.text && !ok ? [0.3, -0.9] : [1, -0.1], turn: 0.4, blinks: [T.props + 1.4, T.models + 0.4] });
           step(c);
         } },
-      { at: T.bags, name: 'what came back, lit by the film, at full size: the three handbags (the frame\'s only colour); 26 props, 830 reference credits (a price list, not a bill); 22 good', in: { type: 'fade', dur: 0.3 }, push: { from: 1.0, to: 1.05, x: 960, y: 600 },
+      { at: T.bags, name: 'what came back, lit by the film, at full size: the three handbags (the frame\'s only colour); 26 props, 830 reference credits (a price list, not a bill); the tally waits for the next shot', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; c.set('plain', { color: '#111318', vignette: 0 });
           MK.drawImg(g, MK.img.e_handbags, 0, 0, 1920, 1080, 'cover');
           c.screen();
           MKE.slideIn(g, t, T.bags + 0.3, -60, 0, () => MK.chip(g, '26 props', 110, 866, { px: 62, color: C.ORANGE, align: 'left' }));
           MKE.slideIn(g, t, T.bags + 0.55, -60, 0, () => MK.chip(g, '830 reference credits · a price list, not a bill', 110, 962, { px: 48, color: '#2D3340', align: 'left' }));
-          MKE.slideIn(g, t, T.single + 0.3, 60, 0, () => MK.chip(g, '22 good', 1680, 140, { px: 60, color: C.GREEN }));
           step(c);
         } },
-      { at: T.desk, name: 'a check-in desk drops in and falls into loose parts (a box, a belt, a scale plate, a post); a queue post with no belt; 22 good · 2 usable with care · 2 misses', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 900, y: 700 },
+      { at: T.desk, name: 'a check-in desk drops in and falls into loose parts (a box, a belt, a scale plate, a post); a queue post with no belt; 22 good · 2 usable with care · 2 misses', in: 'cut', push: { from: 1.0, to: 1.04, x: 900, y: 700 },
         draw(c) {
-          const g = c.g, t = c.t; MKD.bg(c, WARM); g.fillStyle = 'rgba(120,70,30,0.16)'; g.fillRect(-200, 880, 2400, 300); MKE.line(g, -200, 880, 2200, 880, 4.6);
+          // the floor starts higher (760) so the desk stands in front, large, and its loose parts fill the middle of the frame;
+          // the queue post stands further back, behind where the desk's post falls
+          const g = c.g, t = c.t; MKD.bg(c, WARM); g.fillStyle = 'rgba(120,70,30,0.16)'; g.fillRect(-200, 760, 2400, 420); MKE.line(g, -200, 760, 2200, 760, 4.6);
+          MKE.slideIn(g, t, T.cameBack - 0.1, 0, -60, () => MKE.queuePost(g, 1660, 810, 1.05, { missing: seg(t, T.loose + 0.3, T.loose + 0.6), flip: true }));
           const d = MKA.drop(t, T.desk + 0.1, 0.42, 760), k = seg(t, T.loose - 0.3, T.loose + 0.35);
-          if (d.on) { g.save(); g.translate(0, d.dy); g.globalAlpha *= d.a; MKE.checkDesk(g, 820, 880, 1.22, k); g.restore(); }
-          MKE.slideIn(g, t, T.desk + 0.4, 0, 20, () => { g.globalAlpha *= 1 - seg(t, T.loose + 0.2, T.loose + 0.5); MK.chip(g, 'check-in desk', 840, 440, { px: 50, color: '#44506A' }); });
-          MKE.slideIn(g, t, T.cameBack - 0.1, 0, -60, () => MKE.queuePost(g, 1600, 880, 1.0, { missing: seg(t, T.loose + 0.3, T.loose + 0.6) }));
+          if (d.on) { g.save(); g.translate(0, d.dy); g.globalAlpha *= d.a; MKE.checkDesk(g, 900, 905, 1.65, k); g.restore(); }
+          // its name stays over the pile, and drops a little as the desk comes apart
+          MKE.slideIn(g, t, T.desk + 0.4, 0, 20, () => MK.chip(g, 'check-in desk', 900, 400 + 90 * seg(t, T.loose - 0.2, T.loose + 0.4, 'inOutCubic'), { px: 54, color: '#44506A' }));
           MK.chip(g, '22 good', 420, 150, { px: 54, color: C.GREEN }); MK.chip(g, '2 usable with care', 870, 150, { px: 54, color: '#C98A2B' });
           const m = seg(t, T.loose - 0.1, T.loose + 0.2); g.save(); if (m > 0) { g.translate(1340, 150); g.scale(1 + 0.12 * Math.sin(m * Math.PI), 1 + 0.12 * Math.sin(m * Math.PI)); g.translate(-1340, -150); } MK.chip(g, '2 misses', 1340, 150, { px: 54, color: m > 0 ? C.RED : '#B98A86' }); g.restore();
           const oh = t > T.loose;
-          hero(c, { x: 160, y: 1046, s: 0.46, face: 1, pose: oh ? 'hand_mouth' : 'stand', expr: oh ? 'surprised' : 'neutral', look: [1, 0.25], turn: 0.4, blinks: [T.desk + 1.0] });
+          hero(c, { x: 150, y: 1046, s: 0.46, face: 1, pose: oh ? 'hand_mouth' : 'stand', expr: oh ? 'surprised' : 'neutral', look: [1, 0.25], turn: 0.4, blinks: [T.desk + 1.0] });
           step(c);
         } },
       // ---------------------------------------------------------------- 5 · rooms in code, cameras included
-      { at: T.rooms, name: 'step 5: one set through four of its cameras (the check-in hall board; the desk rebuilt in code); one module per set; a camera as one line of data (the corridor\'s)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
+      { at: T.rooms, name: 'step 5: one set through four of its cameras (the check-in hall board; the desk rebuilt in code); one module per set; a camera as one line of data (the corridor\'s)', in: 'cut', push: { from: 1.0, to: 1.03, x: 900, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           const lit = t > T.cameras - 0.1;
@@ -290,7 +302,7 @@
           step(c);
         } },
       // ---------------------------------------------------------------- 6 · Cycles on four cores, then the grade
-      { at: T.cycles, name: 'step 6: chapter 4\'s small machine (four cores, an empty graphics slot); the raw corridor frame, at its own size, clears from noise while the clock runs; Cycles · CPU · 1280×720 · 64 samples; then the grade as a wipe', in: { type: 'wipe', dir: 'right' },
+      { at: T.cycles, name: 'step 6: chapter 4\'s small machine (four cores, an empty graphics slot); the raw corridor frame, at its own size, clears from noise while the clock runs; Cycles · CPU · 1280×720 · 64 samples; then the grade as a wipe', in: 'cut',
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           const FX = 520, FY = 90, rk = seg(t, T.cycles + 0.25, T.minutes + 0.3), wipe = seg(t, T.cores + 0.2, T.four + 1.05, 'inOutCubic'), gx = FX + 1280 * wipe;
@@ -336,7 +348,8 @@
       { at: T.fresh, name: 'a fresh agent, the critic, with its card of eight scores (composition ... technical), filled in with the best critique\'s real scores (mean 7.0); the bar: a mean of 7.5, nothing under 6', in: 'cut', push: { from: 1.0, to: 1.04, x: 900, y: 500 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WARM);
-          MKE.slideIn(g, t, T.fresh + 0.05, -80, 0, () => { const sc = t > T.scored + 1.0; MK.reviewer ? MK.reviewer(g, MK.REVIEWERS[0], 410, 470, 1.5, { role: 'critic', score: sc ? 7.0 : null, scorePx: 44, expr: sc ? 'flat' : 'neutral', look: [1, 0] }) : c.fig('coworker', { x: 410, y: 760, s: 0.5, face: 1 }); });
+          // the critic is a fresh Claude: the film's reviewer window (MK.reviewer, violet title bar), its rows typing while it scores
+          MKE.slideIn(g, t, T.fresh + 0.05, -80, 0, () => { const sc = t > T.scored + 1.0; MK.reviewer(g, MK.REVIEWERS[0], 410, 480, 1.5, { role: 'critic', score: sc ? 7.0 : null, scorePx: 44, work: seg(t, T.fresh + 0.2, T.scored + 0.9) }); });
           MKE.slideIn(g, t, T.fresh + 0.3, 0, 30, () => MK.chip(g, 'did not make the frames', 410, 790, { px: 48, color: '#6E5893' }));
           MKD.card(g, 720, 96, 860, 790, { title: 'eight scores, each 1 to 10', band: '#6E5893' });
           SCORES.forEach(([s, v], i) => { const t0 = T.fresh + 0.15 + i * 0.11; if (t < t0) return; const y = 232 + i * 76, a = seg(t, t0, t0 + 0.2); g.save(); g.globalAlpha *= a; g.translate((1 - a) * 30, 0);
@@ -348,7 +361,7 @@
           MKE.slideIn(g, t, T.fresh + 1.2, 0, 30, () => MK.chip(g, 'nothing under 6', 1520, 952, { px: 48, color: '#2D3340' }));
           step(c);
         } },
-      { at: T.nineteen, name: 'the scores: one unlabelled line per set climbs, then flattens under the dashed bar at 7.5; the highest point lights, 7.0 (27 Nov), and falls to 5.75 on its next critique (28 Nov)', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 860, y: 420 },
+      { at: T.nineteen, name: 'the scores: one unlabelled line per set climbs, then flattens under the dashed bar at 7.5; the highest point lights, 7.0 (27 Nov), and falls to 5.75 on its next critique (28 Nov)', in: 'cut', push: { from: 1.0, to: 1.04, x: 860, y: 420 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           MKD.card(g, 230, 90, 1250, 900, { title: 'one line per set · the mean of its eight scores', band: C.TEAL_D, titlePx: 48 });
@@ -363,16 +376,17 @@
           step(c);
         } },
       // ---------------------------------------------------------------- 8 · the author's verdict
-      { at: T.day, name: 'step 8, in the studio: stills in a row at their own size, each with the same slow push (the arrest sheet cut into frames); the author\'s chair faces them; from it, DECISIONS.md, 28 November: "The author rejects still plates with 2D pushes"; the pushes stop; the chair turns away from the screen', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 960, y: 520 },
+      { at: T.day, name: 'step 8, in the studio: stills in a row at their own size, each with the same slow push (the arrest sheet cut into frames); the author\'s empty chair beside them; from it, DECISIONS.md, 28 November: "The author rejects still plates with 2D pushes"; the pushes stop and the ruling lands on the chair (a note on its seat)', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 520 },
         draw(c) {
           const g = c.g, t = c.t; room(c);
           const stop = T.dont + 0.6, z = 1 + 0.05 * (Math.min(t, stop) - T.day), dead = seg(t, stop, stop + 0.3);
           for (let i = 0; i < 3; i++) { const x = 280 + i * 510, y = 100; MKE.frame(g, 'e_arrest_' + (i + 1), x, y, 480, 270, { zoom: z, dim: 0.5 * dead }); if (dead > 0) { g.save(); g.globalAlpha *= dead; MKD.pause(g, x + 240, y + 135, 56); g.restore(); } }
           MKE.slideIn(g, t, T.day + 0.25, 0, 30, () => MK.chip(g, 'day three · 28 Nov', 520, 446, { px: 48, color: '#44506A' }));
-          // the author's chair, its back to us, facing the stills; their ruling comes from it; then it turns its back on the screen
-          const CX = 1430, CS = 0.8;
-          const turn = seg(t, T.still, T.still + 0.7, 'inOutCubic');
-          const ch = MKE.authorChair(g, CX, 1020, CS, turn);
+          // the author's empty chair (no lettering); their ruling comes from it as the card, and lands on it on "still pictures":
+          // a note drops onto its seat as the pushes stop, and stays there to the end of the shot
+          const CX = 1430, CS = 0.8, noted = seg(t, T.still + 0.05, T.still + 0.55);
+          const ch = chair(g, CX, 1020, CS, { note: noted });
+          if (noted > 0) { g.save(); g.globalAlpha *= seg(t, T.still + 0.3, T.still + 0.6) * (1 - seg(t, T.still + 1.1, T.still + 1.5)); g.beginPath(); g.arc(ch.card[0], ch.card[1], 120 * CS + 50 * seg(t, T.still + 0.3, T.still + 1.5), 0, 7); g.lineWidth = 6; g.strokeStyle = '#FFE08A'; g.stroke(); g.restore(); }
           MKE.slideIn(g, t, T.said - 0.1, -80, 0, () => {
             MKE.tail(g, 1130, 700, CX - 172 * CS, ch.back[1] + 6, 70, '#FFFFFF');
             MKD.card(g, 250, 510, 900, 370, { title: 'DECISIONS.md', band: '#B23A30' });
@@ -380,11 +394,11 @@
             MKE.text(g, '28 November 2026', 300, 646, { px: 48, weight: 800, color: '#6A7180' });
             MKE.text(g, 'The author rejects still plates', 300, 740, { px: 54, weight: 900, color: INK }); MKE.text(g, 'with 2D pushes', 300, 810, { px: 54, weight: 900, color: INK }); });
           const sad = t > T.dont;
-          hero(c, { x: 1750, y: 1046, s: 0.44, pose: sad ? 'hand_mouth' : 'stand', expr: sad ? 'worried' : 'neutral', look: turn > 0.2 ? [1, 0.15] : t > T.said ? [1, -0.1] : [0.6, -0.8], turn: 0.35, blinks: [T.day + 1.3, T.still + 0.8] });
+          hero(c, { x: 1750, y: 1046, s: 0.44, pose: sad ? 'hand_mouth' : 'stand', expr: sad ? 'worried' : 'neutral', look: noted > 0.2 ? [1, 0.3] : t > T.said ? [1, -0.1] : [0.6, -0.8], turn: 0.35, blinks: [T.day + 1.3, T.still + 0.8] });
           step(c);
         } },
       // ---------------------------------------------------------------- 9 · the two references, measured
-      { at: T.picked, name: 'step 9: two blank grey film strips (the references, never named or shown); the author\'s question, as typed, comes from the author\'s chair (one line of REFERENCE_DECISION.md); a ruler along each strip', in: { type: 'slide', dir: 'left' },
+      { at: T.picked, name: 'step 9: two blank grey film strips (the references, never named or shown); the author\'s question, as typed, comes from the author\'s chair (one line of REFERENCE_DECISION.md); a ruler along each strip', in: 'cut',
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           [0, 1].forEach(i => { const y = 96 + i * 226, t0 = T.twoRef - 0.15 + i * 0.25, k = seg(t, t0, t0 + 0.7, 'outCubic');
@@ -415,7 +429,7 @@
           hero(c, { x: 1640, y: 1046, s: 0.56, pose: wow ? 'hand_mouth' : 'think', expr: wow ? 'surprised' : 'neutral', look: wow ? [1, 0.05] : [1, -0.7], turn: 0.4, nod: FILM.nod(t, [T.stays + 3 * dt, T.stays + 7 * dt, T.stays + 11 * dt]) * 0.3, blinks: [T.inOne + 1.0, T.fourteen + 0.9] });
           step(c);
         } },
-      { at: T.only, name: 'seen from above: the posed figure stays still; the camera slides along a dotted path past it', in: { type: 'wipe', dir: 'right' },
+      { at: T.only, name: 'seen from above: the posed figure stays still; the camera slides along a dotted path past it', in: 'cut',
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           MKE.rr(g, 250, 110, 1420, 880, 44); MKE.fs(g, '#EEF2F6', 4.6);
@@ -427,7 +441,7 @@
           step(c);
         } },
       // ---------------------------------------------------------------- 10 · the statues stay posed, the camera moves
-      { at: T.so2, name: 'step 10: the same dotted path laid over a real set (the check-in hall at full size; a slow push stands in for the move); one camera key per frame', in: { type: 'fade', dur: 0.4 }, push: { from: 1.0, to: 1.07, x: 1250, y: 700 },
+      { at: T.so2, name: 'step 10: the same dotted path laid over a real set (the check-in hall at full size; a slow push stands in for the move); one camera key per frame', in: 'cut', push: { from: 1.0, to: 1.07, x: 1250, y: 700 },
         draw(c) {
           const g = c.g, t = c.t; c.set('plain', { color: '#111318', vignette: 0 });
           MK.drawImg(g, MK.img.e_checkin_wide, 0, 0, 1920, 1080, 'cover');
@@ -439,7 +453,7 @@
             const n = clamp(Math.floor((t - T.camMoves) * 24), 0, 24); for (let i = 0; i < 24; i++) { const x = 696 + i * 30, y = 204; g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = INK; g.fillRect(-11, -11, 22, 22); g.fillStyle = i < n ? '#FFE08A' : '#5D6675'; g.fillRect(-7, -7, 14, 14); g.restore(); } });
           step(c);
         } },
-      { at: T.few, name: 'only a few moments are animated, as icons on a strip of film, no words: hands typing, rain, dust in a corridor, bags on a belt, a door shutting', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
+      { at: T.few, name: 'only a few moments are animated, as icons on a strip of film, no words: hands typing, rain, dust in a corridor, bags on a belt, a door shutting', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           MKE.rr(g, -60 + 12, 300 + 14, 2040, 500, 10); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); MKE.rr(g, -60, 300, 2040, 500, 10); MKE.fs(g, '#23262D', 4.6);     // a strip of film across the frame
@@ -472,7 +486,7 @@
           step(c);
         } },
       // ---------------------------------------------------------------- copy this
-      { at: T.copy, name: 'Copy this, in the studio: on the desk, a ruler lying along the strip of blank placeholders; a one-minute strip of film with a play mark set down in front of the stack of sets', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 960, y: 420 },
+      { at: T.copy, name: 'Copy this, in the studio: on the desk, a ruler lying along the strip of blank placeholders; a one-minute strip of film with a play mark set down in front of the stack of sets', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 420 },
         draw(c) {
           const g = c.g, t = c.t; room(c);
           const right = t > T.show - 0.15;

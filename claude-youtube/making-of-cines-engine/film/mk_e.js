@@ -8,7 +8,7 @@
                                            about o.fx, o.fy (0..1), o.ax / o.ay (which side a cover-crop keeps), o.over(g) drawn inside
      MKE.shell(g, x, y, w, h, t, rows, o)  Claude Code's window with shell commands typed in ('$', MK.termRow's shell mark)
      MKE.note(g, x, y, s, text, o)         the author's words as a note with a tail to their chair (o.tail [x, y]); MKE.tail a tail
-     MKE.authorChair(g, x, y, s, turn)     MK.chair with its back to us (OSITA MILES), swinging round to face us as turn runs 0 to 1
+     MKE.authorChair(g, x, y, s, turn, o)  MK.chair (no lettering) swinging round as turn runs 0 to 1; o goes on to MK.chair
      MKE.step(c, n, t0, t1)                the recipe's step number on a small clipboard, top left (the number drops in at t0, a
                                            tick lands on it just before t1)
      MKE.noise(c, x, y, w, h, a)           render noise over a frame (three seeded grains, one a frame), alpha a
@@ -139,12 +139,16 @@
     rr(g, -58, 4, 116, 62, 10); fs(g, '#FFFDF6', 3); text(g, label, 0, 37, { px: 34, mono: true, weight: 700, align: 'center', maxW: 104 });
     g.restore();
   };
-  // a caption tag (the label the film never wears)
+  // a caption tag (the label the film never wears). With no label (null or '') it is drawn blank, a lower-third bar with
+  // no word on it: o.w its width (default 480), o.tab the colour of its left block (default teal)
   MKE.tag = function (g, x, y, s, label, o) {
-    o = o || {}; g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s); g.font = '900 46px ' + FONT; const w = g.measureText(label).width + 70, h = 84;
+    o = o || {}; const blank = !label; g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s); g.font = '900 46px ' + FONT;
+    const w = blank ? (o.w || 480) : g.measureText(label).width + 70, h = 84;
     rr(g, -w / 2 + 8, -h / 2 + 10, w, h, 12); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fill();
     rr(g, -w / 2, -h / 2, w, h, 12); fs(g, o.color || '#FFFDF6', 4.6);
-    text(g, label, 0, 3, { px: 46, weight: 900, align: 'center', color: o.ink || INK }); g.restore(); return w * s;
+    if (blank) { g.save(); rr(g, -w / 2, -h / 2, w, h, 12); g.clip(); g.fillStyle = o.tab || TEAL; g.fillRect(-w / 2, -h / 2, 64, h); line(g, -w / 2 + 64, -h / 2, -w / 2 + 64, h / 2, 4.6); g.restore(); rr(g, -w / 2, -h / 2, w, h, 12); fs(g, null, 4.6); }
+    else text(g, label, 0, 3, { px: 46, weight: 900, align: 'center', color: o.ink || INK });
+    g.restore(); return w * s;
   };
   // the author's words as a note that comes from the author's chair: a card centred at (x, y), o.tail [x, y] the point its tail
   // reaches (the chair), o.color the border, o.px, o.rot; s scales it. Returns its width.
@@ -188,7 +192,8 @@
     g.restore();
   };
   // a check-in desk as the model came back: one object at k 0, loose parts on the floor at k 1 (a box, a belt, a scale
-  // plate, a post); origin on the floor under its middle
+  // plate, a post); origin on the floor under its middle. The parts stay close (about -390 to +340 at s 1) so a large desk
+  // still fits the frame when it falls apart
   MKE.checkDesk = function (g, x, y, s, k) {
     k = clamp(k, 0, 1); const e = 1 - Math.pow(1 - k, 3), bo = k > 0 && k < 1 ? Math.sin(k * Math.PI) * 26 : 0;
     const piece = (px, py, dx, dy, rot, fn, lag) => { const u = clamp((e - (lag || 0)) / (1 - (lag || 0)), 0, 1); g.save(); g.translate(px + dx * u, py + dy * u - bo * (1 - u) * 0.6); g.rotate(rot * u); g.translate(-px, -py); fn(); g.restore(); };
@@ -196,14 +201,15 @@
     g.beginPath(); g.ellipse(20, 6, 330 + 150 * e, 22, 0, 0, 7); g.fillStyle = 'rgba(28,28,28,0.14)'; g.fill();
     piece(150, 0, 60, 0, 0.06, () => { rr(g, 40, -58, 240, 58, 10); fs(g, '#565C68', 4.6); for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(70 + i * 45, -12, 9, 0, 7); fs(g, '#8D939D', 2.5); } }, 0.05);   // the belt
     piece(150, -64, 40, 52, -0.42, () => { rr(g, 76, -72, 150, 16, 4); fs(g, '#C9CED6', 4); }, 0.1);                                             // the scale plate
-    piece(-170, 0, -110, 0, -1.5708, () => { rr(g, -170, -160, 200, 160, 8); fs(g, '#30343C', 4.6); rr(g, -150, -140, 160, 50, 6); fs(g, '#3D434D', 3); }, 0);   // the black box
+    piece(-170, 0, -60, 0, -1.5708, () => { rr(g, -170, -160, 200, 160, 8); fs(g, '#30343C', 4.6); rr(g, -150, -140, 160, 50, 6); fs(g, '#3D434D', 3); }, 0);   // the black box
     piece(-70, -168, 50, 152, 0.22, () => { rr(g, -190, -178, 240, 20, 6); fs(g, '#8D949E', 4.6); }, 0.15);                                          // the counter top
-    piece(296, 0, 60, 0, 1.42, () => { line(g, 296, 0, 296, -210, 13, INK); line(g, 296, 0, 296, -210, 7, '#8D939D'); rr(g, 268, -252, 56, 46, 6); fs(g, '#3D434D', 4); rr(g, 276, -244, 40, 30, 3); fs(g, '#BFD9E8', 2.5); }, 0.2);   // the post with its screen
+    piece(296, 0, -10, 0, -1.42, () => { line(g, 296, 0, 296, -210, 13, INK); line(g, 296, 0, 296, -210, 7, '#8D939D'); rr(g, 268, -252, 56, 46, 6); fs(g, '#3D434D', 4); rr(g, 276, -244, 40, 30, 3); fs(g, '#BFD9E8', 2.5); }, 0.2);   // the post with its screen, falling back across the belt
     g.restore();
   };
-  // a queue post that came back with no belt: a post with a box head; the missing belt dashed, with a cross
+  // a queue post that came back with no belt: a post with a box head; the missing belt dashed, with a cross (to its right, or
+  // to its left with o.flip)
   MKE.queuePost = function (g, x, y, s, o) {
-    o = o || {}; g.save(); g.translate(x, y); g.scale(s, s);
+    o = o || {}; g.save(); g.translate(x, y); g.scale(o.flip ? -s : s, s);
     g.beginPath(); g.ellipse(0, 4, 80, 14, 0, 0, 7); g.fillStyle = 'rgba(28,28,28,0.14)'; g.fill();
     g.beginPath(); g.ellipse(0, -8, 58, 16, 0, 0, 7); fs(g, '#565C68', 4.6);
     line(g, 0, -12, 0, -250, 16, INK); line(g, 0, -12, 0, -250, 9, '#AEB6C2');
@@ -352,14 +358,14 @@
 
   // ------------------------------------------------------------ the author's chair, turning its back on a screen
   // The author is never drawn: their verdict lands on their chair (MK.chair, the film's standard, D's black director's chair).
-  // turn 0: it sits with its back to us, facing the screen behind it: we read OSITA MILES on its back. As turn runs to 1 it
-  // swings round (a squash through edge-on) and faces us: the back's unlettered side, turned away from the screen.
-  // (x, y) the feet, s MK.chair's scale. Returns MK.chair's anchors (back, seat, ...).
-  MKE.authorChair = function (g, x, y, s, turn) {
+  // As turn runs 0 to 1 it swings round (a squash through edge-on). No lettering: BUILD.md keeps "OSITA MILES" for C05 and
+  // C17's opening. B01 no longer calls it (its step 8 lands a note on MK.chair's seat instead); kept for other callers.
+  // (x, y) the feet, s MK.chair's scale; o is passed on to MK.chair (note, tick, stamp). Returns MK.chair's anchors.
+  MKE.authorChair = function (g, x, y, s, turn, o) {
     const u = clamp(turn || 0, 0, 1), sx = Math.max(0.04, Math.abs(Math.cos(u * Math.PI))), dx = 50 * s * u;
     if (!MK.chair) { MKE.chairSide(g, x + dx, y, s * 1.55, lerp(1, -1, u)); return { back: [x + dx, y - 511 * s], seat: [x + dx, y - 300 * s] }; }
     g.save(); g.translate(x + dx, 0); g.scale(sx, 1); g.translate(-(x + dx), 0);
-    const A = MK.chair(g, x + dx, y, s, { name: u < 0.5 ? 'OSITA MILES' : null });
+    const A = MK.chair(g, x + dx, y, s, Object.assign({}, o, { name: null }));
     g.restore(); return A;
   };
 

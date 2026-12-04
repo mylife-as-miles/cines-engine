@@ -331,7 +331,8 @@
   // The film's one studio (MK.studio: A's room with the desk and laptop (Claude), the earshot headphones, the author's empty chair
   // and the shelf with the merged films' thumbnails and the film can, on it since chapter 10). o.laptopScreen(g, x, y, w, h) draws
   // the laptop's screen, o.desk(g, A) draws on the desk, o.onChair(g, chair) on the chair, o.chair false leaves it out, o.chairS,
-  // o.chairOpts MK.chair's options (name, tick, note, stamp), o.shelf false (or a function drawing on it), o.canLabel, o.dim (o.color,
+  // o.chairOpts MK.chair's options (name, tick, note, stamp), o.shelf false (or a function drawing on it), o.canLabel, o.book the handbook's
+  // pages on the shelf (9 by default; false leaves it off), o.laptop false leaves the laptop off (a close shot of the shelf), o.dim (o.color,
   // the old plain wall, is no longer used: one room).
   // Returns MK.studio's anchors (A.laptop the screen rect, A.chair, A.can, A.shelf, A.hero).
   MKD.STUDIO = { deskY: MK.STUDIO.desk.y, laptop: [MK.STUDIO.laptop.cx, MK.STUDIO.desk.y], chair: [MK.STUDIO.chair.x, MK.STUDIO.chair.y], hero: [MK.STUDIO.hero.x, MK.STUDIO.hero.y],
@@ -339,8 +340,19 @@
   MKD.studio = function (c, o) {
     o = o || {};
     return MK.studio(c, { wall: o.wall, shelf: o.shelf === false ? false : (typeof o.shelf === 'function' ? (g, S) => o.shelf(g, S.x, S.y, S.w) : true), shelfCan: o.shelf !== false && o.can !== false, canLabel: o.canLabel,
-      desk: true, laptop: { sw: o.lw || 600, sh: o.lh || 375, screen: o.laptopScreen ? (q, r) => o.laptopScreen(q, r.x, r.y, r.w, r.h) : null },
+      book: o.shelf === false || o.book === false ? null : { pages: typeof o.book === 'number' ? o.book : 9 },
+      desk: true, laptop: o.laptop === false ? false : { sw: o.lw || 600, sh: o.lh || 375, screen: o.laptopScreen ? (q, r) => o.laptopScreen(q, r.x, r.y, r.w, r.h) : null },
       onDesk: o.desk ? (g, A) => o.desk(g, A) : null, chair: o.chair === false ? false : Object.assign({ s: o.chairS || 1.0 }, o.chairOpts || {}), onChair: o.onChair, dim: o.dim });
+  };
+  // the title lock-up (MK.titleLockup's type: capitals, the ink outline, WITH CLAUDE in yellow) set in three lines so it reads at 64 px
+  // or more inside the end card's left third: HOW WE MAKE / FILMS / WITH CLAUDE, centred on x, the first baseline at y; s 1 = 132 px.
+  // Returns the last line's baseline. (A three-line option for MK.titleLockup itself is asked for in design/FIXES_round3_c17_c21.md.)
+  MKD.titleLines = function (g, x, y, s) {
+    const px = 132 * s, lh = 156 * s * 0.92;
+    MK.bigText(g, 'HOW WE MAKE', x, y, { px, color: '#FFFFFF' });
+    MK.bigText(g, 'FILMS', x, y + lh, { px, color: '#FFFFFF' });
+    MK.bigText(g, 'WITH CLAUDE', x, y + 2 * lh, { px, color: '#FFE08A' });
+    return y + 2 * lh;
   };
   // the laptop screen's default: a small Claude Code window with a few rows
   MKD.miniTerm = function (g, sx, sy, sw, sh, rows, o) {
