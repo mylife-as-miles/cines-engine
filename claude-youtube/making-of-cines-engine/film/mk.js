@@ -7,7 +7,7 @@
      MK.doc(g, x, y, w, h, o)              a paper document: o.title, o.rows [{text, sub}], o.lit (row index lit), o.done (rows ticked),
                                            o.typed (0..1 of the rows shown), o.mono
      MK.cork(g, x, y, w, h, o)             a corkboard: o.items [{img, x, y, w, h, rot, label, pin}], positions relative to the board
-     MK.term(g, x, y, w, h, o)             a terminal window: o.title, o.lines (see THE TERMINAL below), o.typed (chars shown), o.cursor,
+     MK.term(g, x, y, w, h, o)             a terminal window: o.title ('' for none; o.titlePx, default 30), o.lines (see THE TERMINAL below), o.typed (chars shown), o.cursor,
                                            o.claudeDefault (old '> ' strings are Claude's, not the author's)
      MK.chip(g, text, x, y, o)             a label chip (o.color, o.px, o.align, o.upper); MK.nameChip: the same, upper case by default
      MK.bigText(g, text, x, y, o)          a headline in the kit's font with an ink outline
@@ -213,7 +213,7 @@
       g.save(); rr(g, x, y, w, 64, 20); g.clip(); g.fillStyle = '#343A45'; g.fillRect(x, y, w, 64); g.restore();
       g.beginPath(); g.moveTo(x, y + 64); g.lineTo(x + w, y + 64); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke();
       ['#E5675C', '#EDB549', '#6CC072'].forEach((c, i) => { g.beginPath(); g.arc(x + 40 + i * 40, y + 32, 12, 0, 7); g.fillStyle = c; g.fill(); });
-      g.font = '800 30px ' + FONT; g.fillStyle = '#C9D1DC'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.title || 'Claude Code', x + w / 2, y + 33);
+      if (o.title !== '') { g.font = '800 ' + (o.titlePx || 30) + 'px ' + FONT; g.fillStyle = '#C9D1DC'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.title || 'Claude Code', x + w / 2, y + 33); }
       let left = o.typed == null ? 1e9 : o.typed; const px = o.px || 34, lh = px * 1.45; g.font = '600 ' + px + 'px ' + MONO; g.textAlign = 'left'; g.textBaseline = 'top';
       let cy = y + 96, cx = x + 36;
       for (const R of MK.termRows(o.lines || [], o)) {

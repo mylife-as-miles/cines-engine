@@ -15,6 +15,8 @@ pull() { git show "$REF:$P/$1" > "$O/$2"; }
 
 # C22_02, C22_04, C22_17: the check-in hall, one lit desk in a dark hall (1920x1080, the film's grade)
 pull frames/graded/checkin_hall/wide.jpg e_checkin_wide.jpg
+# C22_04 step 1: the same hall straight out of Blender, the first test render (960x540, noisy, ungraded)
+pull frames/raw/checkin_hall/wide.png e_checkin_raw.png
 # C22_02: the airport contact sheet (2448x1120: tiles 480x270 on a 488x278 grid from 8,8; its fifth column is empty, so
 # the sheet is cropped to its four filled columns)
 pull frames/sheets/1_airport.jpg e_sheet_airport_full.jpg

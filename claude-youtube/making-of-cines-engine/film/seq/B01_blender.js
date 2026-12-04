@@ -24,7 +24,7 @@
   const { W, Wend } = FILM.from(FILM.W('Those were two films'));
   const { seg, clamp, lerp } = FILM;
   MK.add({
-    e_checkin_wide: 'out/media/e/e_checkin_wide.jpg', e_sheet_airport: 'out/media/e/e_sheet_airport.jpg', e_corridor: 'out/media/e/e_corridor.jpg',
+    e_checkin_wide: 'out/media/e/e_checkin_wide.jpg', e_checkin_raw: 'out/media/e/e_checkin_raw.png', e_sheet_airport: 'out/media/e/e_sheet_airport.jpg', e_corridor: 'out/media/e/e_corridor.jpg',
     e_corridor_raw: 'out/media/e/e_corridor_raw.png', e_lineup: 'out/media/e/e_lineup.jpg', e_two_shot: 'out/media/e/e_two_shot.jpg', e_street: 'out/media/e/e_street.jpg',
     e_handbags: 'out/media/e/e_handbags.jpg', e_board_checkin: 'out/media/e/e_board_checkin.jpg',
     e_arrest_1: 'out/media/e/e_arrest_1.jpg', e_arrest_2: 'out/media/e/e_arrest_2.jpg', e_arrest_3: 'out/media/e/e_arrest_3.jpg',
@@ -188,7 +188,7 @@
           // the frame the command writes appears with no window: the check-in hall's wide (shoot.py writes the raw frame and,
           // beside it, the graded one; this is the graded wide, so the chip says what it stands for, not a size)
           const fk = seg(t, T.noWin + 0.45, T.noWin + 0.7), FR = [940, 522, 800, 450];
-          if (fk > 0) { MKE.frame(g, 'e_checkin_wide', FR[0], FR[1], FR[2], FR[3], { a: fk }); g.save(); g.globalAlpha *= fk; MK.chip(g, 'a test frame', FR[0] + FR[2] / 2, FR[1] - 4, { px: 48, color: '#44506A' }); g.restore(); }
+          if (fk > 0) { MKE.frame(g, 'e_checkin_raw', FR[0], FR[1], FR[2], FR[3], { a: fk }); g.save(); g.globalAlpha *= fk; MK.chip(g, 'a test frame', FR[0] + FR[2] / 2, FR[1] - 4, { px: 48, color: '#44506A' }); g.restore(); }
           else { g.save(); g.setLineDash([18, 14]); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.25)'; g.strokeRect(FR[0], FR[1], FR[2], FR[3]); g.restore(); }
           hero(c, { x: 150, y: 1046, s: 0.46, face: 1, pose: fk > 0.5 ? 'point' : 'think', expr: fk > 0.5 ? 'happy' : 'neutral', look: fk > 0 ? [1, -0.1] : t > T.noWin - 0.3 ? [1, 0.2] : [1, -0.8], turn: 0.35, blinks: [T.installs + 1.3, T.noWin] });
           step(c);
