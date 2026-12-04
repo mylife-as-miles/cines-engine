@@ -1,0 +1,42 @@
+Two films, one film-maker, and Claude: a live-action film made in six days (on hold) and a cartoon comedy made in 29 hours (finished).
+Here is the whole workflow: the handbook, the prompts, the references, the takes, the clean-up, the sound, and how to build your own.
+Then two more kinds of film from the same engine: a documentary built in Blender, and a game trailer made in code.
+
+Osita Miles wrote both stories and made every call. Claude wrote the prompts, built the tools, and did the cleaning, mixing and checking, from a handbook it is taught after every film (cines-engine).
+
+0:00 Two films
+0:11 The hook
+0:47 What you'll get
+1:14 What cines-engine is
+2:14 Build your own
+3:36 The Weight of Heaven: the story
+4:22 Look and camera
+5:36 References
+6:39 The auteur prompt
+7:37 Generating the takes
+8:37 Edit, grade and sound
+9:23 The D-Word: the story
+10:12 A 2D look, and the references
+11:15 Takes in CapCut
+11:59 The free clean-up
+13:05 Sound for the D-Word
+14:22 The voice experiment
+15:11 A documentary built in Blender
+16:47 A game trailer in code
+18:21 How Claude listens and makes sound
+19:34 Skills, agents and reviews
+20:22 Where it falls short
+20:59 Cost, and what we'd keep
+21:31 End card
+
+What you can copy:
+• One repo, one handbook, one folder per film, and a decisions file.
+• Nothing paid without a go: every paid run is shown as a package first.
+• Image references only, at most 8 a take; study frames from other films are never attached.
+• Free fixes first: un-blend the watermark, a cel pass on strict twos, small fix scripts.
+• Measure the sound, but the author's ear has the last word: send one test line before you pay.
+• After every film, teach the handbook what you learned.
+
+How this video was made: animated in code (the engine, the cartoon kits and every sequence are scripts) with the real material from the two films shown on screens inside it. The narration is Google Gemini text-to-speech (voice Leda). The music is five takes made with Google Lyria 3.5 for this series. The effects are made in code, rendered with earshot or Stable Audio, or CC0 recordings from Freesound (list in the production folder). The clips play with the films' own sound.
+
+The Weight of Heaven and The D-Word: written and directed by Osita Miles.

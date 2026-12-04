@@ -13,6 +13,7 @@ The first two lines show above the fold:
 ```
 Two films, one film-maker, and Claude: a live-action film made in six days (on hold) and a cartoon comedy made in 29 hours (finished).
 Here is the whole workflow: the handbook, the prompts, the references, the takes, the clean-up, the sound, and how to build your own.
+Then two more kinds of film from the same engine: a documentary built in Blender, and a game trailer made in code.
 
 Osita Miles wrote both stories and made every call. Claude wrote the prompts, built the tools, and did the cleaning, mixing and checking, from a handbook it is taught after every film (cines-engine).
 
@@ -31,7 +32,7 @@ How this video was made: animated in code (the engine, the cartoon kits and ever
 The Weight of Heaven and The D-Word: written and directed by Osita Miles.
 ```
 
-Replace `CHAPTERS` with the contents of `publish/chapters.txt` (it starts at 0:00, as YouTube needs).
+Replace `CHAPTERS` with the contents of `publish/chapters.txt` (it starts at 0:00, as YouTube needs). `publish/description.txt` is this text with the chapters already in, ready to paste.
 
 ## Pinned comment
 
