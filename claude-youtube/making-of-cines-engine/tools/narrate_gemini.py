@@ -3,12 +3,15 @@
   python3 tools/narrate_gemini.py [audio/vo/script.json] [--only C01,C02] [--force]
       -> out/vo/chapters/<C01>.wav (one request per chapter, so the reading flows), out/vo/narration.wav (48 kHz mono,
          24-bit: the chapters joined with their closing pause), audio/vo/lines.json (each chapter's start and end)
-  /root/leonxlnx/earshot/.venv/bin/python tools/narrate_gemini.py --words [--only C02,C22]
+  /root/leonxlnx/earshot/.venv/bin/python tools/narrate_gemini.py --words [--only C02,C22 | --only -]
       -> audio/vo/words.json: Whisper small.en word times per chapter (each chapter cut at its pauses into pieces of at
          most 24 s), with the script's own spelling put back on the words that line up with it (difflib on the lowered
          words), so captions and word anchors read as written. --only re-times just those chapters after a re-voice or
-         an added chapter; the others keep their words, moved to their chapter's new start (audio/vo/lines_prev.json,
-         written by the join, holds the clock the old words were on).
+         an added chapter; the others keep their words, moved to their chapter's new start and its air
+         (audio/vo/lines_prev.json, written by the join, holds the clock the old words were on); --only - keeps them all.
+
+script.json "air": {"C13": [[37.708, 0.15]]} puts that much silence into a chapter at that point of its own reading (the
+seconds from its first sound, before any air), where a film clip needs a longer pause to play in.
 
 script.json: {"voice": "Leda", "style": "...", "lines": [{"id", "chapter", "text", "say"?, "pause_after"}]}. A line's "say"
 is what is sent when it must be spelled for the ear ("Sin-eez engine"); its "text" stays the script's. The direction
@@ -93,8 +96,11 @@ def speak():
         i0, i1 = np.flatnonzero(env)[[0, -1]]
         a = a[max(0, i0 - int(0.04 * sr)):min(len(a), i1 + int(0.06 * sr))]
         a = librosa.resample(a.astype(np.float64), orig_sr=sr, target_sr=SR_OUT)
+        air = sorted(S.get('air', {}).get(cid, []))           # [t, s]: s seconds of silence put in at t (the chapter's
+        for at, s in reversed(air):                            # own time, before any air) to give a clip its pause
+            k = int(at * SR_OUT); a = np.concatenate([a[:k], np.zeros(int(s * SR_OUT)), a[k:]])
         rows.append({'id': cid, 'start': round(t, 3), 'end': round(t + len(a) / SR_OUT, 3),
-                     'text': ' '.join(l['text'] for l in lines), 'lines': [l['id'] for l in lines]})
+                     'text': ' '.join(l['text'] for l in lines), 'lines': [l['id'] for l in lines], 'air': air})
         parts.append(a); t += len(a) / SR_OUT
         gap = np.zeros(int(lines[-1].get('pause_after', 1.0) * SR_OUT)); parts.append(gap); t += len(gap) / SR_OUT
     y = np.concatenate(parts)
@@ -138,29 +144,48 @@ def pieces(y, sr, maxlen=24.0, minpause=0.18):
     return cuts + [dur]
 
 
+def unair(a, air):
+    """A time on an aired chapter clock (seconds from its start) back to the chapter's own time."""
+    cum = 0.0
+    for at, s in sorted(air):
+        if a >= at + cum + s:
+            cum += s
+        elif a >= at + cum:
+            return at
+    return a - cum
+
+
+def reair(r, air):
+    return r + sum(s for at, s in air if at <= r)
+
+
 def words():
-    import numpy as np, librosa, torch
-    from transformers import pipeline
-    torch.set_num_threads(2)
+    import numpy as np, librosa
     L = json.load(open(os.path.join(ROOT, 'audio/vo/lines.json')))
     x, _ = librosa.load(os.path.join(ROOT, 'out/vo/narration.wav'), sr=16000, mono=True)
-    asr = pipeline('automatic-speech-recognition', model='openai/whisper-small.en', device='cpu')
+    asr = None
     out = []
-    only = arg('--only')
+    only = arg('--only')            # --only C13,C22 re-times those; --only - keeps every chapter's words (after added air)
     only = only.split(',') if only else None
-    kept, shift = {}, {}
-    if only:        # re-time only these chapters; the others keep their words, moved to the chapter's new start
+    kept, prev = {}, {}
+    if only:        # re-time only these chapters; the others keep their words, moved to the chapter's new start and air
         prev_p = os.path.join(ROOT, 'audio/vo/lines_prev.json')
         prev = {r['id']: r for r in json.load(open(prev_p))['lines']}
         for w in json.load(open(os.path.join(ROOT, 'audio/vo/words.json')))['words']:
             kept.setdefault(w['chapter'], []).append(w)
-        shift = {r['id']: r['start'] - prev[r['id']]['start'] for r in L['lines'] if r['id'] in prev}
     for ch in L['lines']:
-        if only and ch['id'] not in only and ch['id'] in kept and ch['id'] in shift:
+        if only and ch['id'] not in only and ch['id'] in kept and ch['id'] in prev:
+            p, n = prev[ch['id']], ch
+            mv = lambda tt: round(n['start'] + reair(unair(tt - p['start'], p.get('air', [])), n.get('air', [])), 3)
             for w in kept[ch['id']]:
-                out.append({'w': w['w'], 't0': round(w['t0'] + shift[ch['id']], 3), 't1': round(w['t1'] + shift[ch['id']], 3), 'chapter': ch['id']})
-            print(ch['id'], f"kept {len(kept[ch['id']])} words, moved {shift[ch['id']]:+.3f} s", flush=True)
+                out.append({'w': w['w'], 't0': mv(w['t0']), 't1': mv(w['t1']), 'chapter': ch['id']})
+            print(ch['id'], f"kept {len(kept[ch['id']])} words, moved {n['start'] - p['start']:+.3f} s" + (f", air {n.get('air')}" if n.get('air') else ''), flush=True)
             continue
+        if asr is None:
+            import torch
+            from transformers import pipeline
+            torch.set_num_threads(2)
+            asr = pipeline('automatic-speech-recognition', model='openai/whisper-small.en', device='cpu')
         a, b = int(max(0, ch['start'] - 0.05) * 16000), int((ch['end'] + 0.05) * 16000)
         y = x[a:b]; cuts = pieces(y, 16000)
         got = []
