@@ -52,21 +52,30 @@ peak $R/claude-film/one-too-many/audio/score/M12.mp3 "$T/piano.wav" -24 "-ss 22 
 $FF -i "$T/piano.wav" -filter_complex "showwavespic=s=1600x260:colors=#1c1c1c:filter=peak" -frames:v 1 "$O/d_wf_piano_quiet.png"
 
 # ---- C19: where it falls short
-# the D-Word's final mix, a flat waveform (what Claude gets instead of hearing it)
+# the D-Word's final mix, a flat waveform (what Claude gets instead of hearing it). The chapter's recaps reuse the owners' own
+# media (A's cold-open clip and contact sheet, B's Q08 clips and Q15 still), so nothing else is made here.
 wave $R/ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4 d_wf_dw_final.png 1600x200 "-t 450"
-# the before/after voice reel (13 lines, old then new)
-wave $R/ai-film/d-word/out/cuts/D-WORD_voices_before_after.mp4 d_wf_voices_ba.png 1600x200 "-t 24"
-# a contact sheet of the D-Word: one frame every 14 s of the takes, 6 x 4
-$FF -ss 30 -i $R/ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4 -t 336 -vf "fps=1/14,scale=320:180,tile=6x4:padding=6:margin=6:color=0x1c1c1c" -frames:v 1 -q:v 3 "$O/d_dw_contact.jpg"
-# The Weight of Heaven: the Q15 wide (MAGI-2, rejected as "just toy") and the two refused rounds of Q08 (picture only)
-$FF -ss 3.0 -i $R/ai-film/the-weight-of-heaven/out/takes/Q15A_t1.mp4 -frames:v 1 -vf "scale=1380:-2" -q:v 3 "$O/d_q15a.jpg"
-for k in Q08A_t1:4.0 Q08A_t2:6.0 Q08B_t1:3.0 Q08B_t2:7.0; do n=${k%%:*} s=${k##*:}
-  $FF -ss "$s" -i "$R/ai-film/the-weight-of-heaven/out/takes/$n.mp4" -frames:v 1 -q:v 3 "$O/d_${n,,}.jpg"; done
 
 # ---- C18: the series' merged explainers (thumbnails on origin/main)
 for p in seven-days-of-no firstborn youve-changed i-told-one-person; do
   git -C $R show "origin/main:claude-youtube/$p/thumbs/thumb_a.jpg" > "$T/$p.jpg"
   $FF -i "$T/$p.jpg" -vf "scale=640:-2" -q:v 3 "$O/d_thumb_$p.jpg"; done
+# a contact sheet of Seven Days of No, the film whose round-one scores C18's rubric shows: the film is code on origin/main, so
+# its own engine renders 24 of its frames (6 x 4, evenly through it), locally, nothing generated
+mkdir -p "$T/sdon"; git -C $R archive origin/main claude-youtube/seven-days-of-no | tar -x -C "$T/sdon"
+cat > "$T/sdon_sheet.js" <<'EOF'
+const path = require('path'), fs = require('fs'); const [dir, out] = process.argv.slice(2);
+const { open } = require(path.join(path.resolve(dir), 'tools/film.js'));
+(async () => { const { browser, page } = await open();
+  const url = await page.evaluate(() => { const C = 6, R = 4, tw = 320, th = 180, pad = 6, n = C * R, a = 4, b = FILM.total - 12;
+    const sh = document.createElement('canvas'); sh.width = C * tw + (C + 1) * pad; sh.height = R * th + (R + 1) * pad;
+    const g = sh.getContext('2d'); g.fillStyle = '#1c1c1c'; g.fillRect(0, 0, sh.width, sh.height); const src = document.querySelector('canvas');
+    for (let i = 0; i < n; i++) { FILM.renderAt(a + (b - a) * (i + 0.5) / n); src.getContext('2d').getImageData(0, 0, 1, 1);
+      g.drawImage(src, pad + (i % C) * (tw + pad), pad + Math.floor(i / C) * (th + pad), tw, th); }
+    return sh.toDataURL('image/jpeg', 0.9); });
+  fs.writeFileSync(out, Buffer.from(url.split(',')[1], 'base64')); await browser.close(); })();
+EOF
+NODE_PATH=${NODE_PATH:-/opt/node-tools/node_modules} node "$T/sdon_sheet.js" "$T/sdon/claude-youtube/seven-days-of-no" "$O/d_sdon_contact.jpg"
 
 ls -la "$O"
 

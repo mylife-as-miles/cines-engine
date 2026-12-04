@@ -152,7 +152,8 @@
   MKD.book = (g, x, y, s, o) => MK.book(g, x, y, s, Object.assign({ base: true }, o || {}));
   // the film can (MK.filmCan, B's, labelled CUT 32 · 5:15), standing on (x, y)
   MKD.filmCan = (g, x, y, s, o) => MK.filmCan(g, x, y, s, Object.assign({ base: true }, o || {}));
-  // an open notebook seen from above, centre (x, y); o.k 0..1 how many ruled lines carry pen strokes (no words, only marks)
+  // an open notebook seen from above, centre (x, y); o.k 0..1 how many ruled lines carry pen strokes (no words, only marks);
+  // o.pen thickens the strokes
   MKD.notebook = function (g, x, y, s, o) {
     o = o || {}; const w = 300 * s, h = 380 * s, t = o.t || 0;
     shadow(g, x - w, y - h / 2, 2 * w, h, 16 * s, 0.18);
@@ -165,7 +166,7 @@
       const idx = (sx < 0 ? 0 : rows) + i, u = clamp(k * rows * 2 - idx, 0, 1); if (u <= 0) continue;
       g.beginPath(); const len = (x1 - x0) * (0.55 + 0.4 * ((idx * 37) % 10) / 10) * u;
       for (let j = 0; j <= 40; j++) { const xx = x0 + len * j / 40; g.lineTo(xx, ly - 9 * s + 5 * s * Math.sin(j * 1.7 + idx)); }
-      g.lineWidth = 3.2 * s; g.strokeStyle = '#2D3340'; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+      g.lineWidth = 3.2 * s * (o.pen || 1); g.strokeStyle = '#2D3340'; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
     }
   };
   // a receipt: the printer's slot at (x, y) (centre), paper w wide; rows [{l, r, b (bold), color}] printed down to o.k (0..1)
@@ -183,6 +184,28 @@
     });
     g.restore();
     rr(g, x - w / 2 - 34, y - 26, w + 68, 40, 14); fs(g, '#3D414A', 4.6); line(g, x - w / 2 - 6, y, x + w / 2 + 6, y, 5, '#14161A');   // the slot
+  };
+  // a receipt hanging from a wall printer whose slot runs along y: o.n rows printed so far (a float; the paper unrolls down as
+  // each row comes out); rows {l, r, b (bold), px, color}; o.rh row height, o.px text size; the right column is measured so the
+  // left one keeps its size. o.slot false draws the paper alone, torn off (both ends torn), hanging from y.
+  MKD.till = function (g, x, y, w, rows, o) {
+    o = o || {}; const rh = o.rh || 62, pad = 34, endPad = 26, N = rows.length, n = clamp(o.n == null ? N : o.n, 0, N);
+    const hh = pad + n * rh + endPad * clamp(n - (N - 1), 0, 1), L = x - w / 2, R = x + w / 2, torn = o.slot === false, bot = y + hh;
+    g.save(); g.beginPath(); g.rect(L - 30, y - (torn ? 20 : 0), w + 60, hh + 40); g.clip();
+    const edge = (yy, d, rev) => { for (let i = 0; i <= 24; i++) { const j = rev ? 24 - i : i; g.lineTo(L + w * j / 24, yy + (j % 2 ? d : 0)); } };
+    g.beginPath(); g.moveTo(L, y); if (torn) edge(y, -10, false); else g.lineTo(R, y); g.lineTo(R, bot); edge(bot, 14, true); g.closePath();
+    g.save(); g.translate(10, 12); g.fillStyle = 'rgba(28,28,28,0.14)'; g.fill(); g.restore(); fs(g, '#FFFEF8', 4);
+    g.clip();   // a row still coming out shows only as far as the paper has
+    for (let i = 0; i < Math.ceil(n - 1e-6); i++) {
+      const r = rows[i], ry = y + pad + i * rh + rh / 2, px = r.px || o.px || 50;
+      let rw = 0; if (r.r) { g.save(); g.font = '900 ' + px + 'px ' + FONT; rw = g.measureText(r.r).width; g.restore(); MKD.text(g, r.r, R - 34, ry, { px, weight: 900, color: r.color || INK, align: 'right' }); }
+      MKD.text(g, r.l, L + 34, ry, { px, weight: r.b ? 900 : 700, color: r.color || INK, maxW: w - 68 - (r.r ? rw + 24 : 0) });
+    }
+    g.restore();
+    if (!torn) {   // the printer: a box on the wall, the slot along its bottom, a green light
+      rr(g, L - 40, y - 66, w + 80, 76, 16); fs(g, '#3D414A', 4.6); line(g, L - 6, y, R + 6, y, 6, '#14161A');
+      g.beginPath(); g.arc(R + 6, y - 30, 9, 0, 7); fs(g, '#6CC072', 3);
+    }
   };
   // a semicircle dial: centre (x, y), radius r; o.min, o.max, o.value, o.ticks [{v, label}], o.target (v), o.color
   MKD.meter = function (g, x, y, r, o) {
@@ -213,10 +236,10 @@
     rr(g, x - 8, y - 14, w + 16, h + 28, 8); fs(g, '#5A3C24', 3.4);   // the opening
     if (k > 0) {   // the drawer's box, seen from above as it slides toward us
       const bx = x, by = y - depth, bw = w; poly(g, [bx, by + h * 0.25, bx + bw, by + h * 0.25, bx + bw, y + h * 0.3, bx, y + h * 0.3]); fs(g, '#D7A774', 4.6);
-      const files = o.files || []; const cols = 4; files.forEach((f, i) => { const cx = bx + 30 + (i % cols) * (bw - 60) / cols, cy = by + h * 0.25 + 18 + Math.floor(i / cols) * 74; if (cy + 60 > y + h * 0.3) return; rr(g, cx, cy, (bw - 60) / cols - 14, 58, 8); fs(g, f.lit ? GOLD : CREAM, 3); MKD.text(g, f.name, cx + ((bw - 60) / cols - 14) / 2, cy + 31, { px: 30, weight: 800, align: 'center', maxW: (bw - 60) / cols - 30, mono: true }); });
+      const files = o.files || []; const cols = 4; files.forEach((f, i) => { const cx = bx + 30 + (i % cols) * (bw - 60) / cols, cy = by + h * 0.25 + 18 + Math.floor(i / cols) * 74; if (cy + 60 > y + h * 0.3) return; rr(g, cx, cy, (bw - 60) / cols - 14, 58, 8); fs(g, f.lit ? GOLD : CREAM, 3); MKD.text(g, f.name, cx + ((bw - 60) / cols - 14) / 2, cy + 31, { px: 36, weight: 800, align: 'center', maxW: (bw - 60) / cols - 30, mono: true }); });
     }
     rr(g, x, y + (k > 0 ? 0 : 0), w, h, 8); fs(g, WOOD, 4.6); rr(g, x + w / 2 - 70, y + h / 2 - 12, 140, 24, 12); fs(g, '#E8D2A6', 3.4);
-    if (o.label) MKD.text(g, o.label, x + w / 2, y + h - 22, { px: 30, weight: 900, align: 'center', color: '#5A3C24' });
+    if (o.label) MKD.text(g, o.label, x + w / 2, y + h - 30, { px: 44, weight: 900, align: 'center', color: '#5A3C24' });
   };
   // the go card: a green card with a big tick
   MKD.goCard = function (g, x, y, s, o) { o = o || {}; const w = 240 * s, h = 170 * s; shadow(g, x - w / 2, y - h / 2, w, h, 20 * s); rr(g, x - w / 2, y - h / 2, w, h, 20 * s); fs(g, o.color || GREEN, 4.6); MKD.text(g, 'GO', x, y + 6 * s, { px: Math.round(96 * s), weight: 900, color: '#FFFFFF', align: 'center', outline: 10 * s }); };
