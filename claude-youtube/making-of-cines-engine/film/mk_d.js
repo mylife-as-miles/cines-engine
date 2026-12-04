@@ -283,6 +283,15 @@
   };
   MKD.cross = function (g, x, y, r, o) { o = o || {}; for (const lw of [r * 0.36, r * 0.22]) { g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.lineWidth = lw; g.strokeStyle = lw > r * 0.3 ? INK : (o.color || RED); g.lineCap = 'round'; g.stroke(); } };
   MKD.tick = function (g, x, y, r, o) { o = o || {}; for (const lw of [r * 0.36, r * 0.22]) { g.beginPath(); g.moveTo(x - r, y); g.lineTo(x - r * 0.3, y + r * 0.7); g.lineTo(x + r, y - r * 0.8); g.lineWidth = lw; g.strokeStyle = lw > r * 0.3 ? INK : (o.color || GREEN); g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); } };
+  // a stamp landing on the author's chair's back (MK.chair's own stamp, its box sized to the word: MK.chair's box is 240 wide, so a
+  // word longer than YES or NO overflows it). ch: MK.chair's anchors; k 0..1 (big and faint to its size, as MK.chair does).
+  MKD.chairStamp = function (g, ch, text, k, o) {
+    o = o || {}; if (!(k > 0)) return; k = clamp(k, 0, 1); const e = 1 - Math.pow(1 - k, 3), s = ch.s * (1 + 0.6 * (1 - e)), col = o.color || RED, px = o.px || 70;
+    g.save(); g.font = '900 ' + px + 'px ' + FONT; const w = Math.max(240, g.measureText(text).width + 70); g.restore();
+    g.save(); g.globalAlpha *= Math.min(1, k * 3); g.translate(ch.back[0], ch.back[1]); g.rotate(o.rot == null ? -0.12 : o.rot); g.scale(s, s);
+    rr(g, -w / 2, -50, w, 100, 16); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); g.lineWidth = 9; g.strokeStyle = col; g.stroke();
+    MKD.text(g, text, 0, 4, { px, weight: 900, align: 'center', color: col }); g.restore();
+  };
   MKD.pause = function (g, x, y, r, o) { o = o || {}; g.beginPath(); g.arc(x, y, r, 0, 7); fs(g, o.color || 'rgba(255,255,255,0.92)', 4.6); rr(g, x - r * 0.36, y - r * 0.42, r * 0.24, r * 0.84, 4); fs(g, INK); rr(g, x + r * 0.12, y - r * 0.42, r * 0.24, r * 0.84, 4); fs(g, INK); };
   // a kit face in a round slot with its job on a chip under it: the film's cast of agents and reviewers (MK.agent)
   MKD.agent = (c, who, x, y, r, role, o) => MK.agent(c, who, x, y, r, role, o);
@@ -332,7 +341,8 @@
   // and the shelf with the merged films' thumbnails and the film can, on it since chapter 10). o.laptopScreen(g, x, y, w, h) draws
   // the laptop's screen, o.desk(g, A) draws on the desk, o.onChair(g, chair) on the chair, o.chair false leaves it out, o.chairS,
   // o.chairOpts MK.chair's options (name, tick, note, stamp), o.shelf false (or a function drawing on it), o.canLabel, o.book the handbook's
-  // pages on the shelf (9 by default; false leaves it off), o.laptop false leaves the laptop off (a close shot of the shelf), o.dim (o.color,
+  // pages on the shelf (9 by default; false leaves it off), o.laptop false leaves the laptop off (a close shot of the shelf), o.deskW a
+  // shorter desk and o.laptopX the laptop's centre (C20 makes room for the printer), o.dim (o.color,
   // the old plain wall, is no longer used: one room).
   // Returns MK.studio's anchors (A.laptop the screen rect, A.chair, A.can, A.shelf, A.hero).
   MKD.STUDIO = { deskY: MK.STUDIO.desk.y, laptop: [MK.STUDIO.laptop.cx, MK.STUDIO.desk.y], chair: [MK.STUDIO.chair.x, MK.STUDIO.chair.y], hero: [MK.STUDIO.hero.x, MK.STUDIO.hero.y],
@@ -341,7 +351,7 @@
     o = o || {};
     return MK.studio(c, { wall: o.wall, shelf: o.shelf === false ? false : (typeof o.shelf === 'function' ? (g, S) => o.shelf(g, S.x, S.y, S.w) : true), shelfCan: o.shelf !== false && o.can !== false, canLabel: o.canLabel,
       book: o.shelf === false || o.book === false ? null : { pages: typeof o.book === 'number' ? o.book : 9 },
-      desk: true, laptop: o.laptop === false ? false : { sw: o.lw || 600, sh: o.lh || 375, screen: o.laptopScreen ? (q, r) => o.laptopScreen(q, r.x, r.y, r.w, r.h) : null },
+      desk: o.deskW ? { w: o.deskW } : true, laptop: o.laptop === false ? false : Object.assign({ sw: o.lw || 600, sh: o.lh || 375, screen: o.laptopScreen ? (q, r) => o.laptopScreen(q, r.x, r.y, r.w, r.h) : null }, o.laptopX ? { cx: o.laptopX } : {}),
       onDesk: o.desk ? (g, A) => o.desk(g, A) : null, chair: o.chair === false ? false : Object.assign({ s: o.chairS || 1.0 }, o.chairOpts || {}), onChair: o.onChair, dim: o.dim });
   };
   // the title lock-up (MK.titleLockup's type: capitals, the ink outline, WITH CLAUDE in yellow) set in three lines so it reads at 64 px

@@ -1,23 +1,27 @@
 /* G01 · A GAME TRAILER IN CODE ("The same engine also makes films for games" to "never to a time."; script: design/SCRIPT_C23.md)
-   Back at the six-door building: the doors chapter 22 went in by close, the Claude Game door opens and the camera goes in
-   on the opening film's title arriving (a real clip, picture only). Two ways to get a game's picture: a viewfinder round a
-   game window, a pen nib over a canvas. Way one, shot inside the game: the game's picture is private, so it is a grey
-   placeholder under that film's own title layer (rendered from its code), 900 frames, 30 fps, 30 s; the hook's loop
-   (clock, pose, the game draws, take the frame) and the two quick-look commands. The one true trailer: an empty slate, a
-   fast clock, 75 s; the small machine with no graphics card, 174 MB to load, 1.5 frames a second, about 1,800 frames;
-   blank grey cards in slow zooms (a stills trailer: none of it is in the repository, so nothing of it is shown or
-   re-created); in the studio, the author's note for moving footage rises from the author's chair and goes to the laptop; the
-   Claude Game folder list with no trailer in it. Way two, drawn in code: the opening film moving (the First-Born scene,
-   picture only), 4:01. Then its steps on a rail: the script as data (script.json, L01, L09's "say"); Kokoro's takes and the cut tightened from 5:07 to 3:49; build_timeline.js laying every
-   take on a ruler (real placements); the kit, the map, one file a scene and K.cue('L19') threaded to line L19 and its
-   picture; George's take of L19 sent with its neighbours; the rebuild that slides every block to 4:01; the mix lanes with
+   It opens inside a game: a game drawn in the kit's style (MKF.gameScene: a castle at dusk, a health bar, a minimap; it
+   stands for "a game", never the Crownfall village, whose picture is private), and a viewfinder closes on it at "films for
+   games". Then the opening film's title arriving (a real clip, picture only). Two ways to get a game's picture: a
+   viewfinder round a game window, a pen nib over a canvas. Way one, shot inside the game: on a monitor, the drawn game
+   running, a film camera lowered into it on a hook; that film's own title layer (rendered from its code) as an inset; 900
+   frames, 30 fps, 30 s; the hook's loop (clock, pose, the game draws, take the frame) and the two quick-look commands. The
+   one true trailer: an empty slate, a fast clock, 75 s; the small machine with no graphics card, 174 MB to load, 1.5 frames
+   a second, about 1,800 frames; a stills trailer behind a frosted pane and a padlock (none of it is in the repository, so
+   nothing of it is shown or re-created); in the studio, the author's note for moving footage rises from the author's chair
+   and goes to the laptop; the Claude Game folder list with no trailer in it. Way two, drawn in code: the opening film
+   moving (the First-Born scene, picture only), 4:01. Then its steps on a rail: the script as data (script.json, L01, L09's
+   "say"); Kokoro's takes and the cut tightened from 5:07 to 3:49; build_timeline.js laying every take on a ruler (real
+   placements); the kit, and a scene the film draws from it (Scene 3's tapestry) filling a web canvas; one file a scene and
+   K.cue('L19') threaded to line L19 and its picture; George's take of L19 sent with its neighbours; the rebuild that slides
+   every block to 4:01; the mix lanes with
    the author's two tracks dipping under the voice; thirty-three effects that crowd the lane until the author's verdict (a
    note from the author's chair: fewer, quieter) lands and they fall away, leaving the eight written in code; the windowless
    render, 5,794 frames. Copy this: the line slides, the picture follows.
-   No frame of the game's village, of the House Ealdholt trailer or of the painted world map; Crownfall's music is never
-   heard (its two tracks are named; its clips are picture only). The author is never drawn: their acts land on their chair;
-   the hero only watches, points and reacts. Standards (film/mk.js): the one studio, the chair, '$' for a shell command,
-   moving clips on the monitor, stills as cream prints. Facts: research/06_crownfall_game.md. */
+   No frame of the game's village, of the House Ealdholt trailer, of the painted world map or of the map traced from it;
+   Crownfall's music is never heard (its two tracks are named; its clips are picture only). The author is never drawn: their
+   acts land on their chair; the hero only watches, points and reacts. Cuts inside the chapter (the orange wipe only into
+   its card). Standards (film/mk.js): the one studio, the chair, '$' for a shell command, moving clips on the monitor, stills
+   as cream prints. Facts: research/06_crownfall_game.md. */
 (function () {
   'use strict';
   const START = FILM.W('The same engine also makes');
@@ -25,8 +29,8 @@
   const { seg, clamp, lerp } = FILM;
   const C = MKF.C, text = MKD.text, rr = MKD.rr, fs = MKD.fs, line = MKD.line, slideIn = MKD.slideIn;
   MK.add((() => {
-    const m = { f_title: 'out/media/f/f_title.jpg', f_title_in: 'out/media/f/f_title_in.jpg', f_firstborn_in: 'out/media/f/f_firstborn_in.jpg', f_triptych: 'out/media/f/f_triptych.jpg',
-      f_chess: 'out/media/f/f_chess.jpg', f_burn: 'out/media/f/f_burn.jpg', f_kit: 'out/media/f/f_kit.jpg', f_map: 'out/media/f/f_map.jpg', f_s6_strip: 'out/media/f/f_s6_strip.jpg',
+    const m = { f_title: 'out/media/f/f_title.jpg', f_title_in: 'out/media/f/f_title_in.jpg', f_title_hold: 'out/media/f/f_title_hold.jpg', f_firstborn_in: 'out/media/f/f_firstborn_in.jpg', f_triptych: 'out/media/f/f_triptych.jpg',
+      f_chess: 'out/media/f/f_chess.jpg', f_burn: 'out/media/f/f_burn.jpg', f_kit: 'out/media/f/f_kit.jpg', f_tapestry: 'out/media/f/f_tapestry.jpg', f_s6_strip: 'out/media/f/f_s6_strip.jpg',
       f_shipped: 'out/media/f/f_shipped_roundels.jpg', f_wf_L19: 'out/media/f/f_wf_L19.png' };
     ['25.6', '26.8', '27.4', '28.2'].forEach(n => { m['f_etitle_' + n] = 'out/media/f/f_etitle_' + n + '.jpg'; });
     for (let i = 1; i <= 33; i++) { const n = 'f_wf_E' + String(i).padStart(2, '0'); m[n] = 'out/media/f/' + n + '.png'; }
@@ -40,7 +44,7 @@
     a: START, also: W('also makes'), films: W('films for games'),
     osita: W('is Ositas game'),          // "Crownfall" is heard as two words (WORDS_DIFF.md): the anchor is the next plain word
     its: W('Its films get'), two: W('two ways'),
-    one: W('One film is shot'), inside: W('inside the game'),
+    one: W('One film is shot'), shot: W('shot inside'), inside: W('inside the game'),
     hook: W('A hook sets'), camera: W('the camera and'), clock: W('the clock and'), draws: W('game draws'), every: W('every frame'),
     true1: W('The one true'), fast: W('wanted fast'),
     nocard: W('With no graphics'), machine: W('machine drew'), half: W('one and a half'), second: W('frames a second'),
@@ -73,17 +77,18 @@
     MKD.poly(g, [cx - 44, y0, cx + 44, y0, cx + 60, floorY - 14, cx - 60, floorY - 14]); fs(g, '#4A4F59', 3.4);
     rr(g, cx - 170, floorY - 22, 340, 26, 10); fs(g, '#3D414A', 3.4);
   }
+  // a monitor round the screen R, on a short stand to footY (the game runs on it)
+  function monitorFrame(g, R, footY) {
+    const [x, y, w, h] = R, b = 22, cx = x + w / 2;
+    MKD.poly(g, [cx - 50, y + h + b - 4, cx + 50, y + h + b - 4, cx + 66, footY - 16, cx - 66, footY - 16]); fs(g, '#4A4F59', 3.4);
+    rr(g, cx - 190, footY - 24, 380, 28, 10); fs(g, '#3D414A', 3.4);
+    rr(g, x - b + 10, y - b + 12, w + 2 * b, h + 2 * b, 24); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fill();
+    rr(g, x - b, y - b, w + 2 * b, h + 2 * b, 24); fs(g, '#1F232B', 4.6);
+  }
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.6, face: -1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 2) }, o));
   // the author's chair (the author is never drawn): the film's one chair (film/mk.js); its name is lettered only at C05 and C17
   const authorChair = (g, x, y, s) => MK.chair(g, x, y, s, {});
   const chipIn = (g, t, t0, s, x, y, o) => slideIn(g, t, t0, (o && o.dx) || 0, (o && o.dy) == null ? 30 : o.dy, () => MK.chip(g, s, x, y, Object.assign({ px: 48 }, o || {})));
-
-  // ---------------------------------------------------------------- the building (as chapter 3 drew it)
-  const BS = 0.88, BX = 70, BY = 1040, G = MKA.buildingGeom(BX, BY, BS), DOOR = G.doors[1];
-  function street(c, o) {
-    MKA.sky(c.g);
-    MKA.building(c.g, BX, BY, BS, Object.assign({ window: (gg, r) => { const k = r.w / 1920; gg.save(); gg.translate(r.x, r.y - 340 * k); gg.scale(k, k); MKA.deskScene(c, { sheet: 1, phones: 1, book: 1, hero: false }); gg.restore(); } }, o));
-  }
 
   // ---------------------------------------------------------------- the two ways' panels (no words)
   const PL = [110, 470, 700, 480], PR = [1110, 470, 700, 480];
@@ -92,7 +97,7 @@
     g.save(); rr(g, x0 + 12, y + 14, ww, h, 22); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill();
     rr(g, x0, y, ww, h, 22); fs(g, fill, 4.6); g.save(); rr(g, x0, y, ww, h, 22); g.clip(); body(x, y, w, h); g.restore(); rr(g, x0, y, ww, h, 22); fs(g, null, 4.6); g.restore();
   }
-  // a viewfinder round a small game window (the game's picture: a grey placeholder)
+  // a viewfinder round a small game window (a game drawn in the kit's style, never Crownfall's own picture)
   const panelCam = (g, R, k, t) => panel(g, R, k, '#3A3F48', (x, y, w, h) => {
     MKF.gameWindow(g, x + w * 0.2, y + h * 0.2, w * 0.6, h * 0.6, { shift: t * 14 });
     MKF.brackets(g, x + w * 0.09, y + h * 0.1, w * 0.82, h * 0.8, { rec: Math.floor(t * 2) % 2, len: Math.min(70, w * 0.1) });
@@ -146,7 +151,7 @@
   FILM.seq({
     id: 'G01', title: 'A game trailer in code', chapter: 'A game trailer in code', from: T.a, bg: BG,
     sound(S) {
-      S.cue('door', T.also + 0.55, { x: 700 }); S.cue('door', T.films + 0.35, { x: 420 }); S.cue('whoosh', T.films + 0.9, { x: 420 });
+      S.cue('camera_shutter', T.films + 0.35, { x: 960 }); S.cue('click', T.shot + 0.5, { x: 960 });
       S.cue('clap', T.true1 + 0.34, { x: 620 }); S.cue('clock_spin', T.fast - 0.2, { x: 1420 });
       S.cue('power_down', T.nocard + 0.3, { x: 420 }); S.cue('wrong', T.half + 0.15, { x: 940 });
       S.cue('page_flip', T.asked + 0.3, { x: 1330 }); S.cue('typing', T.kokoro + 0.1, { x: 700 });
@@ -155,20 +160,20 @@
       S.cue('ding', T.eight + 0.1, { x: 900 }); S.cue('found', T.copy - 0.45, { x: 1600 }); S.cue('thud', T.copy + 0.3, { x: 700 });
     },
     shots: [
-      // ---------------------------------------------------------------- C23_01 the building: two doors close, the Game door opens
-      { at: T.a, name: 'the building: the YouTube and Blender doors close; the Claude Game door lights, opens, and the camera goes in', in: { type: 'wipe', dir: 'right' },
+      // ---------------------------------------------------------------- C23_01 a game, running; a viewfinder closes on it
+      { at: T.a, name: 'a game, running (drawn in the kit\'s style: a castle at dusk, a health bar, a minimap); the in-game camera drifts in; at "films for games" a viewfinder closes on it and records', in: { type: 'wipe', dir: 'right' },
         draw(c) {
           const g = c.g, t = c.t;
-          const tilt = seg(t, T.a + 0.3, T.also + 0.3, 'inOutCubic'), pin = seg(t, T.films + 0.85, T.title, 'inCubic');
-          const close = seg(t, T.also + 0.3, T.films + 0.2, 'inOutCubic'), open = seg(t, T.films + 0.3, T.films + 0.8);
-          c.camera({ x: lerp(lerp(960, 720, tilt), DOOR.cx + 8, pin), y: lerp(lerp(-200, 700, tilt), DOOR.y + DOOR.h * 0.5, pin), zoom: lerp(1, 1.22, tilt) * Math.pow(12, pin), free: true });
-          street(c, { open: { 1: open, 2: 1 - close, 5: 1 - close }, lit: t < T.films ? (close < 1 ? [2, 5] : []) : [1],
-            inside: { 1: (gg, d) => MK.drawImg(gg, MK.img.f_title_in, d.x, d.y, d.w, d.h, 'cover') } });
-          c.reset(); STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'A game trailer in code', { y: 330 });
+          MKF.gameScene(g, 0, 0, 1920, 1080, { pan: (t - T.a) * 46, t, zoom: 1 + 0.1 * seg(t, T.a, T.title, 'inOutCubic'), pad: 0.13, r: 0 });
+          c.screen();
+          const k = seg(t, T.films - 0.05, T.films + 0.35, 'outCubic');
+          if (k > 0) { const m = lerp(-60, 70, k); g.save(); g.globalAlpha *= clamp(k * 3, 0, 1);
+            MKF.brackets(g, m, m, 1920 - 2 * m, 1080 - 2 * m, { cross: false, len: 120, lw: 10, rec: t > T.films + 0.35 ? (Math.floor((t - T.films - 0.35) * 2.5) % 2 ? 0 : 1) : null }); g.restore(); }
+          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'A game trailer in code');
         } },
       // ---------------------------------------------------------------- C23_02 the title arriving (a real clip, picture only)
       { at: T.title, name: 'inside, in the studio: the opening film\'s title arrives on the monitor (clip, picture only)', in: { type: 'cut' },
-        clips: [{ name: 'f_title_v', rect: TITLE_R, srcIn: 0.3, audio: false }],
+        clips: [{ name: 'f_title_v', rect: TITLE_R, srcIn: 1.2, audio: false }],          // from CROWN building to the whole title
         draw(c) {
           const g = c.g; MK.room(c); monitorStand(g, TITLE_R, MK.ROOM.floorY);
           MKA.clipStill(c, c.shot.clips[0], 'f_title_in', { bezel: 'monitor' });
@@ -178,65 +183,77 @@
       { at: T.its, name: 'the title holds, small; two panels open: a viewfinder round a game window, a pen nib over a canvas', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 640 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, LAV);
-          // the studio fades to the plain wall while the monitor's last frame (the title) shrinks to the top
+          // the studio fades to the plain wall while the monitor's last frame (the whole title, f_title_hold) shrinks to the top
           const u = seg(t, T.its, T.its + 0.5, 'inOutCubic'); if (u < 1) { g.save(); g.globalAlpha *= 1 - u; MK.room(c); monitorStand(g, TITLE_R, MK.ROOM.floorY); g.restore(); }
           // the fork from the title to the two ways
           const fk = seg(t, T.its + 0.45, T.two + 0.1);
           if (fk > 0) for (const tx of [460, 1460]) { for (const [lw, col] of [[14, C.INK], [7, C.VIOLET]]) { g.beginPath(); g.moveTo(960, 404); const ex = lerp(960, tx, fk), ey = lerp(404, 470, fk); g.bezierCurveTo(960, 404 + 60 * fk, ex, ey - 70 * fk, ex, ey); g.lineWidth = lw; g.strokeStyle = col; g.lineCap = 'round'; g.stroke(); } }
-          MK.screen(g, 'f_title', lerp(TITLE_R[0], 690, u), lerp(TITLE_R[1], 76, u), lerp(TITLE_R[2], 540, u), lerp(TITLE_R[3], 304, u), { style: 'monitor' });
+          MK.screen(g, 'f_title_hold', lerp(TITLE_R[0], 690, u), lerp(TITLE_R[1], 76, u), lerp(TITLE_R[2], 540, u), lerp(TITLE_R[3], 304, u), { style: 'monitor' });
           panelCam(g, PL, seg(t, T.two - 0.35, T.two + 0.05, 'outCubic'), t);
           panelPen(g, PR, seg(t, T.two - 0.1, T.two + 0.3, 'outCubic'), seg(t, T.two + 0.2, T.one - 0.1));
           const right = t > T.two + 0.3;
           hero(c, { x: 960, y: 1044, s: 0.5, face: right ? 1 : -1, look: t < T.two - 0.3 ? [0, -0.8] : [1, -0.1], turn: t < T.two - 0.3 ? 0 : 0.55, pose: 'think', blinks: [T.its + 0.7] });
         } },
       // ---------------------------------------------------------------- C23_03 way one: shot inside the game
-      { at: T.one, name: 'shot inside the game: the game\'s picture is a grey placeholder (private); over it, that film\'s own title layer; 900 frames, 30 fps, 30 s', in: { type: 'iris', x: 460, y: 710, dur: 0.45 }, push: { from: 1.0, to: 1.035, x: 760, y: 560 },
+      { at: T.one, name: 'shot inside the game: on a monitor, the game running (drawn, never Crownfall\'s private village); at "shot" a film camera is lowered into it on a hook and records; that film\'s own title layer as an inset; 900 frames, 30 fps, 30 s', in: { type: 'iris', x: 460, y: 710, dur: 0.45 }, push: { from: 1.0, to: 1.02, x: 700, y: 430 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, DARK);
-          MKF.hatch(g, 90, 96, 1150, 647, { step: 64, lw: 20, fill: '#8E949E', shift: t * 10 });
-          MKF.brackets(g, 116, 122, 1098, 595, { cross: false, len: 70 });
-          MK.chip(g, 'inside the game', 665, 170, { px: 48, color: '#4A4F59' });
-          // the title layer, laid over it: four moments of it, in order
-          const e2 = T.inside - 0.15, FR = [['f_etitle_25.6', T.one + 0.15], ['f_etitle_26.8', e2], ['f_etitle_27.4', e2 + 0.5], ['f_etitle_28.2', e2 + 1.0]];
-          slideIn(g, t, T.one + 0.1, 70, 60, () => {
-            const x = 250, y = 240, w = 1150, h = 647; rr(g, x + 14, y + 16, w, h, 10); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fill(); rr(g, x - 10, y - 10, w + 20, h + 20, 10); fs(g, '#F3E3C8', 4.6);
+          const R = [100, 104, 1150, 647];
+          monitorFrame(g, R, 880);
+          MKF.gameScene(g, R[0], R[1], R[2], R[3], { pan: 120 + (t - T.one) * 36, t, pad: 0.07 });
+          rr(g, R[0], R[1], R[2], R[3], 6); fs(g, null, 3.4);
+          // the camera goes in: a cable from above, through the monitor's top into the game; a hook; the camera on a sling
+          const drop = seg(t, T.shot - 0.05, T.shot + 0.5, 'outBack'), sw = 9 * Math.sin((t - T.shot) * 2.8) * (1 - seg(t, T.shot + 0.5, T.hook));
+          if (drop > 0) {
+            const cs = 0.95, cy = lerp(-160, 372, drop), hx = 968 + sw, hs = 1.15, hy = cy - 112 * cs - 58 * hs, lowX = hx - 16 * hs, lowY = hy + 50 * hs, cx = lowX;
+            line(g, 968, -20, hx, hy - 10 * hs, 13, C.INK); line(g, 968, -20, hx, hy - 10 * hs, 6, '#8A909C');
+            for (const sx of [-74, 70]) { line(g, lowX, lowY, cx + sx * cs, cy - 36 * cs, 9, C.INK); line(g, lowX, lowY, cx + sx * cs, cy - 36 * cs, 4, '#8A909C'); }
+            MKF.hook(g, hx, hy, hs, { rot: 0 });
+            MKF.movieCam(g, cx, cy, cs, { face: -1, rec: t > T.shot + 0.5 ? (Math.floor((t - T.shot - 0.5) * 2.5) % 2 ? 0 : 1) : 0 });
+          }
+          // that film's own title layer, laid over what the camera took: an inset, four moments of it, in order
+          const t0 = T.inside + 0.3, FR = [['f_etitle_25.6', t0], ['f_etitle_26.8', t0 + 0.35], ['f_etitle_27.4', t0 + 0.7], ['f_etitle_28.2', t0 + 1.05]];
+          slideIn(g, t, t0 - 0.05, 60, 40, () => {
+            const x = 1090, y = 604, w = 512, h = 288; rr(g, x + 12, y + 14, w, h, 10); g.fillStyle = 'rgba(0,0,0,0.4)'; g.fill(); rr(g, x - 10, y - 10, w + 20, h + 20, 10); fs(g, '#F3E3C8', 4.6);
             g.fillStyle = '#0E100F'; g.fillRect(x, y, w, h);
             FR.forEach(([n, at]) => { const a = seg(t, at, at + 0.3); if (a > 0) { g.save(); g.globalAlpha *= a; MK.drawImg(g, MK.img[n], x, y, w, h, 'cover'); g.restore(); } });
             g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.6; g.strokeStyle = C.INK; g.stroke();
-            MK.chip(g, 'ITS TITLE LAYER · drawn in code', 825, 950, { px: 48, color: C.VIOLET });
+            MK.chip(g, 'its title layer', x + w / 2, 952, { px: 48, color: C.VIOLET });
           });
           // the counters
           [['900', 'frames', T.one + 0.5], ['30', 'fps', T.one + 0.8], ['30', 's', T.one + 1.1]].forEach(([n, unit, at], i) => slideIn(g, t, at, 80, 0, () => {
-            const y = 100 + i * 196; MKD.card(g, 1450, y, 400, 170, {});
+            const y = 96 + i * 166; MKD.card(g, 1400, y, 430, 146, {});
             const v = i === 0 ? String(Math.round(900 * seg(t, at, at + 0.6, 'outCubic'))) : n;
-            const w = text(g, v, 1480, y + 88, { px: 100, weight: 900, color: C.VIOLET_D }); text(g, unit, 1480 + (i === 0 ? 178 : w) + 18, y + 100, { px: 50, weight: 800, color: '#4A4F59' });
+            const w = text(g, v, 1430, y + 76, { px: 100, weight: 900, color: C.VIOLET_D }); text(g, unit, 1430 + (i === 0 ? 178 : w) + 18, y + 88, { px: 50, weight: 800, color: '#4A4F59' });
           }));
-          hero(c, { x: 1650, y: 1044, s: 0.42, look: [1, -0.5], turn: 0.4, blinks: [T.one + 1.3] });
+          hero(c, { x: 1730, y: 1044, s: 0.42, look: [1, -0.5], turn: 0.4, expr: t > T.shot + 0.5 ? 'happy' : 'neutral', blinks: [T.one + 1.3] });
         } },
       // ---------------------------------------------------------------- C23_04 the hook's loop
-      { at: T.hook, name: 'the hook: clock( ), pose( ), the game draws, take the frame, 1 to 900; the quick-look commands typed', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 760, y: 500 },
+      { at: T.hook, name: 'the hook: clock( ), pose( ), the game draws, take the frame, 1 to 900; the quick-look commands typed', in: 'cut', push: { from: 1.0, to: 1.03, x: 760, y: 500 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, LAV);
-          const BW = 400, BH = 124, B = [[110, 190, 'clock( )', true], [1010, 190, 'pose( )', true], [1010, 440, 'the game draws', false], [110, 440, 'take the frame', false]];
+          const BW = 400, BH = 124, B = [[110, 170, 'clock( )', true], [1010, 170, 'pose( )', true], [1010, 420, 'the game draws', false], [110, 420, 'take the frame', false]];
           const run = seg(t, T.every + 0.5, T.true1 - 0.3), frame = run <= 0 ? 1 : Math.max(1, Math.round(900 * Math.pow(run, 2.4)));
           // the voice names them first (the camera is pose, then the clock, the game draws, every frame); then the loop runs
           let lit = t >= T.every ? 3 : t >= T.draws ? 2 : t >= T.clock ? 0 : t >= T.camera ? 1 : -1;
           if (run > 0 && run < 1) lit = Math.floor(70 * Math.pow(run, 1.6)) % 4; else if (run >= 1) lit = 3;
-          line(g, 130, 150, 1390, 150, 5, C.INK); line(g, 130, 150, 130, 176, 5, C.INK); line(g, 1390, 150, 1390, 176, 5, C.INK);
-          MK.chip(g, 'THE HOOK', 760, 138, { px: 48, color: C.VIOLET });
-          const AR = [[520, 252, 1000, 252], [1210, 322, 1210, 432], [1000, 502, 520, 502], [310, 432, 310, 322]];
+          line(g, 130, 130, 1390, 130, 5, C.INK); line(g, 130, 130, 130, 156, 5, C.INK); line(g, 1390, 130, 1390, 156, 5, C.INK);
+          MK.chip(g, 'THE HOOK', 760, 122, { px: 48, color: C.VIOLET });
+          const AR = [[520, 232, 1000, 232], [1210, 302, 1210, 412], [1000, 482, 520, 482], [310, 412, 310, 302]];
           AR.forEach(([x0, y0, x1, y1], i) => MKD.arrow(g, x0, y0, x1, y1, { color: lit === i ? C.ORANGE : C.VIOLET, lw: 9, head: 30 }));
           B.forEach(([x, y, s, mono], i) => MKF.box(g, x, y, BW, BH, s, { lit: lit === i ? 1 : 0, mono, px: mono ? 52 : 48 }));
-          text(g, 'frame', 760, 318, { px: 48, weight: 800, color: '#5E4692', align: 'center' });
-          text(g, frame.toLocaleString('en-GB'), 760, 388, { px: 104, weight: 900, color: C.INK, align: 'center' });
-          text(g, 'of 900', 760, 456, { px: 48, weight: 800, color: '#5E4692', align: 'center' });
-          MKD.term(g, 80, 640, 1480, 330, { t, px: 36, title: 'a quick look first: every fifth frame', rows: [
-            { who: 'shell', text: 'node tools/shoot.mjs --out out/look --step 5', at: T.clock + 0.25, cps: 58 },
+          text(g, 'frame', 760, 298, { px: 48, weight: 800, color: '#5E4692', align: 'center' });
+          text(g, frame.toLocaleString('en-GB'), 760, 368, { px: 104, weight: 900, color: C.INK, align: 'center' });
+          text(g, 'of 900', 760, 436, { px: 48, weight: 800, color: '#5E4692', align: 'center' });
+          // a quick look first: every fifth frame, then a contact sheet of them (the --step 5 row lit once it is typed)
+          chipIn(g, t, T.clock + 0.05, 'a quick look first: every fifth frame', 80, 604, { color: C.SLATE, align: 'left', dy: 20 });
+          MKD.term(g, 80, 652, 1480, 330, { t, px: 44, rows: [
+            { who: 'shell', text: 'node tools/shoot.mjs --out out/look --step 5', at: T.clock + 0.25, cps: 58, lit: t > T.clock + 1.15 },
             { who: 'shell', text: 'node tools/sheet.mjs out/look out/look.jpg --cols 8 --w 320', at: T.draws + 0.35, cps: 70 } ] });
           hero(c, { x: 1730, y: 1044, s: 0.58, look: t > T.draws + 0.3 ? [1, 0.25] : [1, -0.55], turn: 0.4, pose: t > T.every ? 'point' : 'stand', blinks: [T.hook + 1.2, T.draws + 0.2] });
         } },
       // ---------------------------------------------------------------- C23_05 the one true trailer, wanted fast
-      { at: T.true1, name: 'an empty trailer slate, 75 s; a clock with fast hands', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 900, y: 560 },
+      { at: T.true1, name: 'an empty trailer slate, 75 s; a clock with fast hands', in: 'cut', push: { from: 1.0, to: 1.04, x: 900, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           const r = MKF.slate(g, 130, 270, 1000, 650, { clap: (1 - seg(t, T.true1 + 0.22, T.true1 + 0.36, 'inCubic')) * 0.5, fields: ['TRAILER', '75 s'] }); MKF.emptyScreen(g, r);
@@ -244,26 +261,28 @@
           hero(c, { x: 1740, y: 1044, s: 0.56, look: [1, -0.75], turn: 0.35, pose: 'think', expr: t > T.fast ? 'surprised' : 'neutral', blinks: [T.true1 + 0.9] });
         } },
       // ---------------------------------------------------------------- C23_06 no graphics card: 1.5 frames a second
-      { at: T.nocard, name: 'the small machine, its graphics slot empty: 174 MB to load, 1.5 frames a second, a screenshot timing out, about 1,800 frames for 75 s; the flags', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 1000, y: 520 },
+      { at: T.nocard, name: 'the small machine, its graphics slot empty: 174 MB to load, 1.5 frames a second, a screenshot timing out, about 1,800 frames for 75 s; the flags', in: 'cut', push: { from: 1.0, to: 1.03, x: 1000, y: 520 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           const pul = 0.5 + 0.5 * Math.sin((t - T.nocard) * 8);
-          MKA.machine(g, 420, 400, 0.85, { t, busy: t > T.machine, hlSlot: t < T.machine + 0.3 ? pul : 0.35 });
-          chipIn(g, t, T.nocard + 0.2, 'no graphics card', 420, 680, { color: C.RED });
-          MKD.term(g, 80, 760, 760, 258, { t, px: 34, title: 'launch flags', rows: [{ text: '--use-angle=swiftshader', at: T.nocard + 0.5, color: '#E8ECF2' }, { text: '--enable-unsafe-swiftshader', at: T.nocard + 0.75, color: '#E8ECF2' }, { text: '--ignore-gpu-blocklist', at: T.nocard + 1.0, color: '#E8ECF2' }] });
+          MKA.machine(g, 420, 370, 0.85, { t, busy: t > T.machine, hlSlot: t < T.machine + 0.3 ? pul : 0.35 });
+          chipIn(g, t, T.nocard + 0.2, 'no graphics card', 418, 476, { color: C.RED });            // on the empty slot
+          // the browser's launch flags: draw on the processor (swiftshader), lit once all three are in
+          chipIn(g, t, T.nocard + 0.35, 'launch flags', 80, 650, { color: C.SLATE, align: 'left', dy: 20 });
+          MKD.term(g, 80, 692, 860, 300, { t, px: 44, rows: [{ text: '--use-angle=swiftshader', at: T.nocard + 0.5, color: '#E8ECF2', lit: t > T.nocard + 1.2 }, { text: '--enable-unsafe-swiftshader', at: T.nocard + 0.75, color: '#E8ECF2' }, { text: '--ignore-gpu-blocklist', at: T.nocard + 1.0, color: '#E8ECF2' }] });
           // loading
           MKD.card(g, 890, 120, 950, 176, {});
           text(g, '174 MB to load', 920, 172, { px: 52, weight: 900 }); text(g, 'about 3 min', 1810, 172, { px: 48, weight: 800, color: '#4A4F59', align: 'right' });
           const lk = seg(t, T.nocard + 0.3, T.machine + 0.2); rr(g, 920, 220, 890, 44, 22); fs(g, '#E7ECEF', 3.4); if (lk > 0.03) { rr(g, 920, 220, 890 * lk, 44, 22); fs(g, C.TEAL, 3.4); }
           // the crawl: one frame every two thirds of a second, in real time
           const nF = t < T.machine ? 0 : Math.floor((t - T.machine) * 1.5) + 1;
-          for (let i = 0; i < 6; i++) { const x = 890 + i * 160, y = 350; if (i < nF) MKF.hatch(g, x, y, 144, 86, { step: 30, lw: 9, r: 8, ink: 3.4 }); else { g.save(); g.setLineDash([12, 10]); rr(g, x, y, 144, 86, 8); g.lineWidth = 4; g.strokeStyle = 'rgba(28,28,28,0.4)'; g.stroke(); g.restore(); } }
+          for (let i = 0; i < 6; i++) { const x = 890 + i * 160, y = 350; if (i < nF) { MKF.gameScene(g, x, y, 144, 86, { pan: 40 + i * 70, hud: false, r: 8 }); rr(g, x, y, 144, 86, 8); fs(g, null, 3.4); } else { g.save(); g.setLineDash([12, 10]); rr(g, x, y, 144, 86, 8); g.lineWidth = 4; g.strokeStyle = 'rgba(28,28,28,0.4)'; g.stroke(); g.restore(); } }
           slideIn(g, t, T.machine + 0.1, 0, 30, () => { const w = MK.bigText(g, '1.5', 1000, 590, { px: 132, color: '#FFE08A' }); text(g, 'frames a second', 1130, 552, { px: 56, weight: 900 }); });
           slideIn(g, t, T.half + 0.1, 40, 0, () => { MKF.camIcon(g, 950, 712, 0.8, { cross: seg(t, T.half + 0.3, T.half + 0.5) }); text(g, 'screenshot timed out', 1040, 716, { px: 48, weight: 900, color: C.RED }); });
           slideIn(g, t, T.second, 0, 30, () => { MKD.card(g, 890, 820, 950, 124, { fill: '#FFF3C4' }); text(g, 'about 1,800 frames for 75 s', 1365, 884, { px: 54, weight: 900, align: 'center' }); });
         } },
       // ---------------------------------------------------------------- C23_07 what shipped: a trailer made of stills (blank cards only)
-      { at: T.shipped, name: 'the slate fills with blank grey cards drifting in slow zooms and crossfading: a stills trailer, with no pictures in it', in: { type: 'slide', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 700, y: 600 },
+      { at: T.shipped, name: 'the slate fills with pale blank frames drifting in slow zooms and crossfading, under a frosted pane and a padlock: a stills trailer that is not shown', in: { type: 'slide', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 700, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           const r = MKF.slate(g, 130, 270, 1000, 650, { clap: 0, fields: ['TRAILER', '75 s'] }); MKF.emptyScreen(g, r);
@@ -274,12 +293,12 @@
           hero(c, { x: 1560, y: 1044, s: 0.5, look: [1, -0.2], turn: 0.4, pose: t > T.stills + 0.2 ? 'shrug' : 'stand', blinks: [T.shipped + 1.0] });
         } },
       // ---------------------------------------------------------------- C23_08 the author asks for moving footage
-      { at: T.asked, name: 'the studio: the author\'s ask, a note with a strip of film running on it, rises from the author\'s chair and goes to the laptop', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 1000, y: 620 },
+      { at: T.asked, name: 'the studio: the author\'s ask, a note with a strip of film running on it, rises from the author\'s chair and goes to the laptop', in: 'cut', push: { from: 1.0, to: 1.05, x: 1000, y: 620 },
         draw(c) {
           const g = c.g, t = c.t;
-          // the film's one studio: on the laptop, the stills trailer that shipped (blank cards); the author's chair
+          // the film's one studio: on the laptop, the stills trailer that shipped (not shown: its padlock card); the author's chair
           const A = MK.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: true,
-            laptop: { screen: (q, r) => MKF.blankCards(q, { x: r.x + 40, y: r.y + 34, w: r.w - 80, h: r.h - 68 }, t, { t0: T.shipped + 0.15, every: 1.0, fade: 0.6 }) } });
+            laptop: { screen: (q, r) => MKF.blankCards(q, { x: r.x + 40, y: r.y + 34, w: r.w - 80, h: r.h - 68 }, t, { t0: T.shipped + 0.15, every: 1.0, fade: 0.6, ls: 0.5 }) } });
           // the author's ask: a note with a strip of moving film rises from the chair and goes to the laptop (to Claude)
           const up = seg(t, T.asked + 0.15, T.asked + 0.65, 'outCubic'), go = seg(t, T.moving - 0.25, T.moving + 0.6, 'inOutCubic');
           if (up > 0) {
@@ -290,7 +309,7 @@
           }
           hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, look: go > 0.5 ? [1, 0.1] : [1, -0.35], turn: 0.4, expr: 'neutral', blinks: [T.asked + 0.9] });
         } },
-      { at: T.neither, name: 'the Claude Game folder list as it stands on main: five productions, no trailer among them; two empty slots', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.035, x: 700, y: 520 },
+      { at: T.neither, name: 'the Claude Game folder list as it stands on main: five productions, no trailer among them; two empty slots', in: 'cut', push: { from: 1.0, to: 1.035, x: 700, y: 520 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, SAND);
           MKA.card(g, 100, 110, 1120, 830, { title: 'claude-game/', titleMono: true, color: C.VIOLET, titlePx: 50 }, (gg, x, y, w) => {
@@ -328,7 +347,7 @@
           hero(c, { x: 1640, y: 1044, s: 0.45, look: [1, -0.4], turn: 0.4, expr: t > T.incode ? 'happy' : 'surprised', blinks: [T.other + 1.6, T.opening] });
         } },
       // ---------------------------------------------------------------- C23_10 the script as data
-      { at: T.first, name: 'narration/script.json: 50 lines, each with an id; L09\'s "say" respells a name for the voice', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 700, y: 560 },
+      { at: T.first, name: 'narration/script.json: 50 lines, each with an id; L09\'s "say" respells a name for the voice', in: 'cut', push: { from: 1.0, to: 1.03, x: 700, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, SAND);
           const lh = 57, sc = seg(t, T.numbered - 0.35, T.numbered + 0.75, 'inOutCubic'), scroll = -sc * (SAY_AT - 7) * lh;
@@ -349,8 +368,10 @@
       { at: T.kokoro, name: 'Kokoro, free and local: the command; the takes land, one per line, each with its length', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 700, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
-          MKD.term(g, 80, 170, 1500, 230, { t, px: 36, rows: [{ who: 'shell', text: 'python tools/narrate_kokoro.py <kokoro-v1.0.onnx> <voices-v1.0.bin> --voice bm_lewis --speed 1.1 --set working', at: T.kokoro + 0.1, cps: 90 }] });
-          TAKES.forEach(([id, dur], i) => slideIn(g, t, T.kokoro + 1.15 + i * 0.3, -90, 0, () => MKF.take(g, 80, 452 + i * 108, id, dur, { pps: 190, durText: dur.toFixed(3) + ' s' })));
+          const kt = T.kokoro + 0.1, k2 = kt + 50 / 90;
+          MKD.term(g, 80, 150, 1500, 300, { t, px: 44, rows: [{ who: 'shell', text: 'python tools/narrate_kokoro.py <kokoro-v1.0.onnx>', at: kt, cps: 90 },
+            { text: '\u00a0\u00a0<voices-v1.0.bin>', at: k2, color: '#E8ECF2' }, { text: '\u00a0\u00a0--voice bm_lewis --speed 1.1 --set working', at: k2 + 0.12, color: '#E8ECF2', lit: t > T.kokoro + 1.0 }] });
+          TAKES.forEach(([id, dur], i) => slideIn(g, t, T.kokoro + 1.15 + i * 0.3, -90, 0, () => MKF.take(g, 80, 500 + i * 100, id, dur, { pps: 190, durText: dur.toFixed(3) + ' s' })));
           chipIn(g, t, T.kokoro + 0.6, 'Kokoro · bm_lewis', 1370, 520, { color: C.TEAL_D, dx: 60, dy: 0 });
           chipIn(g, t, T.free + 0.2, 'free', 1250, 630, { color: C.ORANGE, px: 56, dx: 60, dy: 0 });
           chipIn(g, t, T.local, 'local', 1450, 630, { color: C.TEAL, px: 56, dx: 60, dy: 0 });
@@ -379,7 +400,7 @@
           MKF.rail(c, 1);
         } },
       // ---------------------------------------------------------------- C23_12 the timeline is built from the takes
-      { at: T.tool, name: 'build_timeline.js reads each take\'s length and lays it on the ruler: the studio card, seven scenes, YEAR 33, the title; three files come out; L19\'s times are computed', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 600 },
+      { at: T.tool, name: 'build_timeline.js reads each take\'s length and lays it on the ruler: the studio card, seven scenes, YEAR 33, the title; three files come out; L19\'s times are computed', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG); const WK = MKF.DATA.working;
           MKD.term(g, 80, 170, 1040, 180, { t, px: 40, rows: [{ who: 'shell', text: 'node tools/build_timeline.js working', at: T.tool + 0.1, cps: 60 }] });
@@ -404,24 +425,36 @@
           slideIn(g, t, T.noline + 0.1, 60, 0, () => MKF.keyboard(g, 1560, 290, 1.15, { cross: seg(t, T.typed - 0.1, T.typed + 0.25) }));
           MKF.rail(c, 2, T.tool);
         } },
-      // ---------------------------------------------------------------- C23_13 drawn on a canvas: the kit, the map; one file a scene; the cue
-      { at: T.canvas, name: 'drawn on a web canvas: the kit\'s pieces and the map in ink (real demo sheets)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 700, y: 560 },
+      // ---------------------------------------------------------------- C23_13 drawn on a canvas: the kit, a scene drawn from it; one file a scene; the cue
+      { at: T.canvas, name: 'drawn on a web canvas: the kit\'s figures and shields (its own demo sheet), and at "web canvas" a browser\'s canvas fills, left to right under a pen nib, with the scene the film draws from them (Scene 3, the tapestry)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 960, y: 480 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, SAND);
-          MKF.pic(g, 'f_kit', 90, 190, 1040, 585, { zoom: 1 + 0.03 * seg(t, T.canvas, T.file), label: 'THE KIT', labelColor: C.VIOLET });
-          slideIn(g, t, T.web - 0.25, 100, 0, () => MKF.pic(g, 'f_map', 1210, 300, 630, 520, { label: 'THE MAP, IN INK', labelColor: C.VIOLET }));
-          chipIn(g, t, T.canvas + 0.4, '<canvas>', 1840, 100, { color: C.SLATE, align: 'right', dy: -30, px: 52 });
+          MKF.pic(g, 'f_kit', 90, 170, 680, 606, { zoom: 1 + 0.03 * seg(t, T.canvas, T.file), label: 'THE KIT', labelColor: C.VIOLET });
+          slideIn(g, t, T.web - 0.3, 0, 20, () => MKD.arrow(g, 806, 470, 930, 470, { color: C.ORANGE, lw: 9, head: 30 }));
+          // a browser (no page name: only its canvas matters), and on its canvas a scene made of those pieces
+          slideIn(g, t, T.canvas + 0.3, 100, 0, () => {
+            const BX = 960, BY = 180, BW = 880, cx = BX + 16, cy = BY + 60, cw = BW - 32, ch = cw * 9 / 16, BH = 60 + ch + 16;
+            rr(g, BX + 10, BY + 12, BW, BH, 18); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rr(g, BX, BY, BW, BH, 18); fs(g, '#E7ECEF', 4.6);
+            ['#E5675C', '#EDB549', '#6CC072'].forEach((cc, i) => { g.beginPath(); g.arc(BX + 34 + i * 32, BY + 30, 10, 0, 7); fs(g, cc, 2.4); });
+            rr(g, BX + 150, BY + 13, BW - 180, 34, 17); fs(g, '#FFFFFF', 3);
+            g.fillStyle = '#FFFDF6'; g.fillRect(cx, cy, cw, ch);
+            const k = seg(t, T.web - 0.05, T.web + 0.85, 'inOutCubic');
+            if (k > 0) { g.save(); g.beginPath(); g.rect(cx, cy, cw * k, ch); g.clip(); MK.drawImg(g, MK.img.f_tapestry, cx, cy, cw, ch, 'cover', 1 + 0.03 * seg(t, T.web, T.file)); g.restore(); }
+            g.beginPath(); g.rect(cx, cy, cw, ch); g.lineWidth = 3; g.strokeStyle = C.INK; g.stroke();
+            if (k > 0 && k < 1) MKF.nib(g, cx + cw * k, cy + ch * (0.55 + 0.12 * Math.sin(k * 9)), 0.62, 0.5);
+            MK.chip(g, '<canvas>', BX + BW / 2, 836, { px: 48, color: C.SLATE });
+          });
           MKF.rail(c, 3, T.canvas);
         } },
       { at: T.file, name: 'one file per scene (s1.js to s7.js); in s4.js, K.cue(\'L19\') lights and a thread runs to line L19 on the ruler and on to its picture', in: { type: 'cut' }, push: { from: 1.0, to: 1.035, x: 800, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, SAND);
-          const s4 = seg(t, T.beat - 0.4, T.beat - 0.1);
+          const s4 = seg(t, T.file + 0.75, T.file + 1.05);
           for (let i = 0; i < 7; i++) slideIn(g, t, T.file + i * 0.1, 0, 40, () => { const x = 80 + i * 172, on = i === 3 && s4 > 0; rr(g, x, 170, 160, on ? 84 : 76, 14); fs(g, on ? '#1F232B' : '#C9CED6', 4.6); text(g, 's' + (i + 1) + '.js', x + 80, 210, { px: 44, weight: 800, mono: true, color: on ? '#F2C37A' : '#4A4F59', align: 'center' }); });
           // film/scenes/s4.js, two of its lines (the strike, the second shot of line L19)
           const LN = "  const lt = t - sh.a, d = sh.b - sh.a, L19 = K.cue('L19');", TOK = "K.cue('L19')";
           if (s4 > 0) {
-            g.save(); g.globalAlpha *= s4; MKA.code(g, 80, 246, 1330, 170, { px: 34, lines: [{ text: 'function shotStrike(x, t, sh) {', color: '#B9C3D0' }, { text: LN }] });
+            g.save(); g.globalAlpha *= s4; MKA.code(g, 80, 246, 1296, 170, { px: 34, lines: [{ text: 'function shotStrike(x, t, sh) {', color: '#B9C3D0' }, { text: LN }] });
             g.font = '600 34px ' + MKD.MONO; const px0 = 80 + 36 + g.measureText(LN.slice(0, LN.indexOf(TOK))).width, tw = g.measureText(TOK).width, lk = seg(t, T.beat, T.beat + 0.3);
             if (lk > 0) { rr(g, px0 - 8, 246 + 30 + 51 + 2, tw + 16, 48, 10); g.fillStyle = 'rgba(236,149,71,' + 0.32 * lk + ')'; g.fill(); g.lineWidth = 4; g.strokeStyle = C.ORANGE; g.stroke(); }
             g.restore();
@@ -429,24 +462,25 @@
             slideIn(g, t, T.beat + 0.1, 0, -30, () => { line(g, px0 + tw / 2, 246 + 30 + 51 + 52, 420, 470, 5, C.ORANGE); rr(g, 130 + 8, 470 + 10, 580, 110, 18); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rr(g, 130, 470, 580, 110, 18); fs(g, '#1F232B', 4.6); rr(g, 130, 470, 580, 110, 18); g.lineWidth = 5; g.strokeStyle = C.ORANGE; g.stroke();
               text(g, TOK, 420, 528, { px: 64, weight: 700, mono: true, color: '#F2C37A', align: 'center' }); });
           }
-          const R = MKF.ruler(g, 80, 720, 1760, { k: 0, lit: t > T.beat + 0.5 ? 19 : null, hs: 50, h: 84 });
+          const R = MKF.ruler(g, 80, 720, 1500, { k: 0, lit: t > T.beat + 0.5 ? 19 : null, hs: 50, h: 84 });
           const [x0, x1] = R.lineX(19), bx = (x0 + x1) / 2;
           slideIn(g, t, T.beat + 0.6, 0, 20, () => { line(g, bx, 720 + R.H + 12, bx, 902, 5, C.ORANGE); MK.chip(g, 'line L19', bx, 930, { px: 48, color: C.ORANGE }); });
           // the picture that line carries, and the thread that ties them
           const pk = seg(t, T.line - 0.1, T.line + 0.3);
           MKF.thread(g, [[600, 584], [bx - 30, 650], [bx, 708]], seg(t, T.beat + 0.35, T.beat + 0.8), { color: C.RED });
-          MKF.thread(g, [[bx, 708], [bx + 250, 600], [1180, 520], [1400, 430]], seg(t, T.line - 0.3, T.line + 0.35), { color: C.RED });
-          if (pk > 0) MKF.pic(g, 'f_burn', 1400, 250, 440, 248, { a: pk, zoom: 1 + 0.04 * seg(t, T.line, T.next) });
-          hero(c, { x: 1010, y: 708, s: 0.34, face: t > T.line - 0.2 ? 1 : -1, look: t > T.line - 0.2 ? [1, -0.5] : [1, 0.3], turn: 0.45, pose: t > T.line ? 'point' : 'stand', blinks: [T.file + 1.2] });
+          MKF.thread(g, [[bx, 708], [bx + 250, 600], [1180, 520], [1390, 430]], seg(t, T.line - 0.3, T.line + 0.35), { color: C.RED });
+          if (pk > 0) MKF.pic(g, 'f_burn', 1380, 250, 420, 236, { a: pk, zoom: 1 + 0.04 * seg(t, T.line, T.next) });
+          hero(c, { x: 1745, y: 1044, s: 0.5, look: t > T.line - 0.2 ? [1, -0.75] : [1, -0.35], turn: 0.4, pose: t > T.beat + 0.2 ? 'point' : 'stand', blinks: [T.file + 1.2] });   // on the floor, right of the ruler
           MKF.rail(c, 3);
         } },
       // ---------------------------------------------------------------- C23_14 the final voice, paid: George
-      { at: T.next, name: 'the final voice: the command; line L19 goes out with its neighbours clipped to it (previous_text, next_text); George\'s take comes back; the keys stay outside', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 760, y: 600 },
+      { at: T.next, name: 'the final voice: the command; line L19 goes out with its neighbours clipped to it (previous_text, next_text); George\'s take comes back; the keys stay outside', in: 'cut', push: { from: 1.0, to: 1.03, x: 760, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           g.save(); g.beginPath(); g.rect(1590, -40, 400, 1200); g.clip(); MKA.sky(g); g.restore(); line(g, 1590, -40, 1590, 1120, 7, C.INK);   // outside the building: the locked box of chapter 4
           MKA.lockbox(g, 1745, 930, 0.72); MK.chip(g, 'keys', 1745, 740, { px: 48, color: '#6E5893' });
-          MKD.term(g, 80, 160, 1420, 232, { t, px: 36, rows: [{ who: 'shell', text: 'python tools/narrate_elevenlabs.py <voice_id> --model eleven_v4 --tempo 1.06', at: T.next + 0.1, cps: 80 }] });
+          MKD.term(g, 80, 150, 1420, 240, { t, px: 44, rows: [{ who: 'shell', text: 'python tools/narrate_elevenlabs.py <voice_id>', at: T.next + 0.1, cps: 80, lit: t > T.next + 0.95 },
+            { text: '\u00a0\u00a0--model eleven_v4 --tempo 1.06', at: T.next + 0.1 + 47 / 80, color: '#E8ECF2' }] });
           // the bundle: the two lines before, the line, the one after, held by a paperclip on its left edge
           slideIn(g, t, T.next + 0.5, -80, 0, () => {
             const X = 80, Wd = 1330, strip = (id, y, label) => { rr(g, X + 40, y, Wd - 80, 80, 12); fs(g, '#E7ECEF', 4); MK.chip(g, id, X + 70, y + 40, { px: 44, color: '#8A909C', align: 'left' });
@@ -482,7 +516,7 @@
           MKF.rail(c, 5, T.rebuild);
         } },
       // ---------------------------------------------------------------- C23_16 the music: the author's own two tracks, under the voice
-      { at: T.music, name: 'the mix lanes: the voice on top, the music under it dipping under each spoken stretch; the two tracks named; -16 LUFS', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 900, y: 500 },
+      { at: T.music, name: 'the mix lanes: the voice on top, the music under it dipping under each spoken stretch; the two tracks named; -16 LUFS', in: 'cut', push: { from: 1.0, to: 1.03, x: 900, y: 500 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, LAV); const pps = LW / MKF.DATA.final.total;
           laneLabel(g, 'VOICE', 205); MKF.laneVoice(g, LX, 160, LW, 90, { n: 48 * seg(t, T.music, T.music + 0.7) });
@@ -499,7 +533,7 @@
           MKF.rail(c, 6, T.music);
         } },
       // ---------------------------------------------------------------- C23_17 thirty-three effects: too many, too loud
-      { at: T.made, name: 'thirty-three designed effects crowd the lane at their real places and levels (-13 to -4 dB; the title boom at +2, over the voice); 32 of 33 passed the ear model; the author\'s verdict rises from the author\'s chair and lands; they fall away', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
+      { at: T.made, name: 'thirty-three designed effects crowd the lane at their real places and levels (-13 to -4 dB; the title boom at +2, over the voice); 32 of 33 passed the listening check; the author\'s verdict rises from the author\'s chair and lands; they fall away', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
         draw(c) {
           const g = c.g, t = c.t, land = T.loud + 0.5; c.impact(land, 0.35, 9); MKD.bg(c, LAV);
           laneLabel(g, 'VOICE', 200); MKF.laneVoice(g, LX, 160, LW, 80, {});
@@ -518,7 +552,7 @@
           const cnt = Math.round(clamp(n, 0, 33)); const pz = t > T.many ? 1 + 0.12 * FILM.nod(t, [T.many + 0.05], 0.4) : 1;
           if (fall < 1) { g.save(); g.globalAlpha *= 1 - fall; MKD.around(g, 190, 540, pz, () => MK.bigText(g, String(cnt), 190, 590, { px: 150, color: t > T.many ? '#FF9E94' : '#FFE08A' })); g.restore(); }
           chipIn(g, t, T.effects + 0.3, '−13 to −4 dB against the voice', 80, 850, { color: C.TEAL_D, align: 'left' });
-          chipIn(g, t, T.effects + 0.8, 'ear model: 32 of 33 passed', 80, 946, { color: C.GREEN, align: 'left' });
+          chipIn(g, t, T.effects + 0.8, '32 of 33 passed the listening check', 80, 946, { color: C.GREEN, align: 'left' });
           // the author's verdict comes from the author's chair: a note (fewer, quieter) rises from it and lands on the lane; the
           // effects fall away. The hero only watches.
           const CH = [1250, 1046], up = seg(t, T.found - 0.1, T.found + 0.35, 'outCubic'), fly = seg(t, T.loud + 0.08, land, 'inCubic');
@@ -551,31 +585,31 @@
           MKF.rail(c, 7);
         } },
       // ---------------------------------------------------------------- C23_19 the render: a browser with no window
-      { at: T.last, name: 'look first (a frame, a contact sheet of Scene 6), then export.js: a windowless browser draws every frame, four workers, ffmpeg joins 5,794 frames; the title lands', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 600 },
+      { at: T.last, name: 'look first (a frame, a contact sheet of Scene 6), then export.js: a windowless browser draws every frame, four workers, ffmpeg joins 5,794 frames; the title lands', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           const tx = T.browser + 0.25, p = seg(t, T.nowin + 0.25, T.copy - 0.55), done = p >= 1;
-          MKD.term(g, 80, 170, 1360, 264, { t, px: 36, rows: [{ who: 'shell', text: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { who: 'shell', text: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
+          MKD.term(g, 80, 150, 1360, 300, { t, px: 44, rows: [{ who: 'shell', text: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { who: 'shell', text: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
             { who: 'shell', text: 'node tools/export.js out/crownfall-intro.mp4 --workers 4', at: tx, cps: 90, lit: t > tx + 0.7 }] });
           slideIn(g, t, T.last + 0.95, 80, 0, () => MKF.pic(g, 'f_s6_strip', 1460, 182, 380, 215, { b: 10, rot: 0.02 }));
           // the windowless browser: only its canvas is real
           const IM = ['f_triptych', 'f_burn', 'f_chess', 'f_title'], fi = Math.floor(p * 23.99);
-          MKF.ghost(g, 80, 500, 500, 366, { t, content: (q, r) => { if (p > 0) MK.drawImg(q, MK.img[done ? 'f_title' : IM[fi % 4]], r.x, r.y, r.w, r.h, 'cover'); } });
-          MK.chip(g, 'headless browser', 330, 916, { px: 48, color: C.SLATE });
+          MKF.ghost(g, 80, 510, 500, 366, { t, content: (q, r) => { if (p > 0) MK.drawImg(q, MK.img[done ? 'f_title' : IM[fi % 4]], r.x, r.y, r.w, r.h, 'cover'); } });
+          MK.chip(g, 'headless browser', 330, 926, { px: 48, color: C.SLATE });
           // frames stream to the four workers' encoders
-          if (p > 0 && !done) for (let i = 0; i < 3; i++) { const u = ((t * 2.2 + i / 3) % 1), x = lerp(590, 668, u); g.save(); g.globalAlpha *= Math.sin(u * Math.PI); rr(g, x - 26, 664 + (i - 1) * 8, 52, 32, 5); fs(g, '#FFF6E6', 3); g.restore(); }
-          MKD.card(g, 700, 500, 560, 366, { title: 'four workers', band: C.TEAL_D, bandH: 76, titlePx: 48 });
+          if (p > 0 && !done) for (let i = 0; i < 3; i++) { const u = ((t * 2.2 + i / 3) % 1), x = lerp(590, 668, u); g.save(); g.globalAlpha *= Math.sin(u * Math.PI); rr(g, x - 26, 674 + (i - 1) * 8, 52, 32, 5); fs(g, '#FFF6E6', 3); g.restore(); }
+          MKD.card(g, 700, 510, 560, 366, { title: 'four workers', band: C.TEAL_D, bandH: 76, titlePx: 48 });
           // four bars, one a worker, each filling with its share of the frames (export.js splits the film in four)
           const per = [1449, 1449, 1449, 1447]; let sum = 0;
-          per.forEach((nf, i) => { const pi = clamp(p * (1.08 - i * 0.025), 0, 1), y = 604 + i * 64; sum += Math.round(nf * pi); rr(g, 730, y, 500, 40, 20); fs(g, '#E7ECEF', 3.4); if (pi > 0.04) { rr(g, 730, y, 500 * pi, 40, 20); fs(g, C.ORANGE, 3.4); } });
-          MKD.arrow(g, 1274, 690, 1344, 690, { color: C.ORANGE, lw: 9, head: 30 }); MK.chip(g, 'ffmpeg', 1440, 580, { px: 48, color: C.SLATE });
+          per.forEach((nf, i) => { const pi = clamp(p * (1.08 - i * 0.025), 0, 1), y = 614 + i * 64; sum += Math.round(nf * pi); rr(g, 730, y, 500, 40, 20); fs(g, '#E7ECEF', 3.4); if (pi > 0.04) { rr(g, 730, y, 500 * pi, 40, 20); fs(g, C.ORANGE, 3.4); } });
+          MKD.arrow(g, 1274, 700, 1344, 700, { color: C.ORANGE, lw: 9, head: 30 }); MK.chip(g, 'ffmpeg', 1440, 590, { px: 48, color: C.SLATE });
           // the film that comes out
-          if (done) MKF.pic(g, 'f_title', 1364, 640, 470, 264, { b: 12, a: seg(t, T.copy - 0.55, T.copy - 0.3) }); else { g.save(); g.setLineDash([18, 14]); rr(g, 1364, 640, 470, 264, 10); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.5)'; g.stroke(); g.restore(); }
-          slideIn(g, t, T.nowin + 0.25, 0, 30, () => { const s = (done ? 5794 : sum).toLocaleString('en-GB'); const w = MKD.text(g, s, 700, 960, { px: 84, weight: 900, color: C.INK }); text(g, 'frames', 700 + w + 20, 968, { px: 56, weight: 900, color: '#4A4F59' }); });
+          if (done) MKF.pic(g, 'f_title', 1364, 650, 470, 264, { b: 12, a: seg(t, T.copy - 0.55, T.copy - 0.3) }); else { g.save(); g.setLineDash([18, 14]); rr(g, 1364, 650, 470, 264, 10); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.5)'; g.stroke(); g.restore(); }
+          slideIn(g, t, T.nowin + 0.25, 0, 30, () => { const s = (done ? 5794 : sum).toLocaleString('en-GB'); const w = MKD.text(g, s, 700, 966, { px: 84, weight: 900, color: C.INK }); text(g, 'frames', 700 + w + 20, 974, { px: 56, weight: 900, color: '#4A4F59' }); });
           MKF.rail(c, 8, T.last);
         } },
       // ---------------------------------------------------------------- C23_20 copy this: the line slides, the picture follows
-      { at: T.copy, name: 'Copy this: a spoken line and its picture, tied by the thread; the line slides along the ruler and the picture follows; the clock time is left behind', in: { type: 'wipe', dir: 'right' },
+      { at: T.copy, name: 'Copy this: a spoken line and its picture, tied by the thread; the line slides along the ruler and the picture follows; the clock time is left behind', in: 'cut',
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           const TX = 80, TW = 1480, TY = 610, u = seg(t, T.tie + 0.35, T.spoken + 0.5, 'inOutCubic'), ul = seg(t - 0.16, T.tie + 0.35, T.spoken + 0.5, 'inOutCubic');
@@ -590,7 +624,7 @@
           const pk = seg(t, T.voice + 0.7, T.voice + 1.1, 'outCubic');
           if (pk > 0) { MKF.thread(g, [[px, 448 - (1 - pk) * 60], [(px + bx + bw / 2) / 2, 530], [bx + bw / 2, TY - 2]], seg(t, T.voice + 1.0, T.voice + 1.4), { color: C.RED }); MKF.pic(g, 'f_burn', px - 240, 166 - (1 - pk) * 60, 480, 270, { a: pk, b: 12 }); }
           hero(c, { x: 1740, y: 1044, s: 0.56, look: [1, u > 0.1 ? -0.3 : -0.1], turn: 0.4, pose: t > T.never ? 'thumbs_up' : t > T.tie ? 'point' : 'stand', expr: 'happy', blinks: [T.copy + 1.2, T.spoken] });
-          MK.copyCard(c, 'Voice first. Tie every picture to a spoken line, never to a time.', T.copy, Math.min(T.lastWord + 0.45, T.end - 0.1));
+          MK.copyCard(c, 'Voice first. Tie every picture to a spoken line, never to a time.', T.copy, T.end + 0.6);   // held into the wipe to chapter 17
         } },
     ],
   });

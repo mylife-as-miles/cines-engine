@@ -13,6 +13,7 @@
      MKB.ticks(g, x, y, rows, t, o)         rows that slide in, each with a tick (rows [{text, t0, ok}]); o.drop drops them at o.dropT
      MKB.envelope, MKB.meter, MKB.plug, MKB.bin, MKB.shelf, MKB.padlock, MKB.can, MKB.sleeve, MKB.tag, MKB.page, MKB.options, MKB.wave
      MKB.equals (two bars), MKB.cursor (a pointer, o press), MKB.template (the auteur template, its lit row enlarged)
+     MKB.withheld(g, x, y, w, h, o)         "not shown": a frosted card with a padlock (o.label beside it), for withheld frames
 */
 (function () {
   'use strict';
@@ -349,6 +350,19 @@
     const lift = (1 - (shut == null ? 1 : shut)) * 34;
     g.beginPath(); g.moveTo(-42, -10 - lift); g.lineTo(-42, -60 - lift); g.arc(0, -60 - lift, 42, Math.PI, 0); g.lineTo(42, -10 - lift * 0.2); g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 16; g.strokeStyle = '#B8BEC6'; g.stroke();
     rr(g, -76, -20, 152, 120, 18); ink(g, '#F2B84B', 4.6); g.beginPath(); g.arc(0, 30, 14, 0, 7); g.fillStyle = INK; g.fill(); g.fillRect(-5, 30, 10, 34);
+    g.restore();
+  };
+  // "not shown": withheld material (frames from other people's films) as a frosted card with a padlock, never grey blanks or
+  // hatching (the whole-film review's standard, after C07's padlocked shelf). o.label (48 px) beside the lock; o.a; o.shut 0..1
+  MKB.withheld = function (g, x, y, w, h, o) {
+    o = o || {}; g.save(); if (o.a != null) g.globalAlpha *= o.a;
+    shadow(g, x, y, w, h, 16); rr(g, x, y, w, h, 16); ink(g, '#E4E9EF', 4.6);
+    g.save(); rr(g, x, y, w, h, 16); g.clip();
+    const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(255,255,255,0.85)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.2)'); gr.addColorStop(1, 'rgba(255,255,255,0.65)');
+    g.fillStyle = gr; g.fillRect(x, y, w, h); g.restore();
+    const ls = o.lockS || h / 300, lx = o.label ? x + 26 + 80 * ls : x + w / 2, ly = y + h / 2 + 22 * ls;
+    MKB.padlock(g, lx, ly, ls, o.shut == null ? 1 : o.shut);
+    if (o.label) MKB.text(g, o.label, lx + 80 * ls + 22, y + h / 2 + 2, { px: o.px || 48, weight: 900, align: 'left', color: '#3D424C', maxW: x + w - (lx + 80 * ls + 22) - 18 });
     g.restore();
   };
   // a round film can with a label; o.lid (0..1 the lid closing on)

@@ -13,7 +13,8 @@
      MKA.book(g, x, y, s, o)             the handbook (closed, or open on its contents)
      MKA.code(g, x, y, w, h, o)          a dark code panel; a line '$ ...' is a shell command (MK.term's grey-green mark)
      MKA.headphones, MKA.sheet, MKA.wave, MKA.pause, MKA.tick, MKA.icon, MKA.card, MKA.list, MKA.code, MKA.git,
-     MKA.clipboard, MKA.question, MKA.machine, MKA.plug, MKA.lockbox, MKA.clipStill
+     MKA.clipboard, MKA.question, MKA.machine, MKA.plug, MKA.lockbox, MKA.clipStill, MKA.copyMark (C02), MKA.ghost (a dimmed
+     drawing laid down as one opaque layer)
    Times are global seconds (narration clock). */
 (function () {
   'use strict';
@@ -122,14 +123,15 @@
     o = o || {}; const im = MK.img[o.img || 'a_sheet'], ar = im ? im.height / im.width : 810 / 1920, h = w * ar, m = w * 0.04;
     g.save(); if (o.rot) { g.translate(x + w / 2, y + h / 2); g.rotate(o.rot); g.translate(-x - w / 2, -y - h / 2); }
     if (!o.bare) { shadow(g, x - m, y - m, w + 2 * m, h + 2 * m, 8, 0.2); rr(g, x - m, y - m, w + 2 * m, h + 2 * m, 8); fs(g, PAPER, 4); }
-    g.fillStyle = '#1A1C22'; g.fillRect(x, y, w, h);
+    // the sheet's dark ground; o.ground 0..1 fades it (C01: the film shows under the tiles until they replace it)
+    if (o.ground == null || o.ground > 0) { g.save(); g.globalAlpha *= o.ground == null ? 1 : clamp(o.ground, 0, 1); g.fillStyle = '#1A1C22'; g.fillRect(x, y, w, h); g.restore(); }
     const n = o.tiles == null ? 12 : o.tiles, cols = o.cols || 4, rows = o.rows || 3, tw = w / cols, th = h / rows;
     if (im) for (let i = 0; i < Math.min(12, Math.ceil(n)); i++) {
       const cx = i % cols, cy = Math.floor(i / cols), a = clamp(n - i, 0, 1);
       g.save(); g.globalAlpha *= a; const sc = 0.7 + 0.3 * eo(a); const tx = x + cx * tw + tw / 2, ty = y + cy * th + th / 2;
       g.translate(tx, ty); g.scale(sc, sc); g.drawImage(im, cx * im.width / cols, cy * im.height / rows, im.width / cols, im.height / rows, -tw / 2, -th / 2, tw, th); g.restore();
     }
-    g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.4; g.strokeStyle = INK; g.stroke();
+    if (o.ground == null || o.ground > 0) { g.save(); g.globalAlpha *= o.ground == null ? 1 : clamp(o.ground, 0, 1); g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.4; g.strokeStyle = INK; g.stroke(); g.restore(); }
     g.restore(); return { x, y, w, h };
   };
   // a flat waveform from real peak values (o.data 0..1), drawn as bars; o.color
@@ -297,7 +299,9 @@
   // ------------------------------------------------------------ the recipe's clipboard
   // twelve numbered lines; o.items [{text, show}], o.done (ticked count, fractional animates the last tick), o.lit (index), o.glow
   // (0..1 on o.lit); o.cols 2 sets the lines in two columns (the finished recipe, read on a phone); o.slim draws each told line as a
-  // bar instead of its text (the recipe as a progress column beside a step: the step's own window names the file); o.px the text
+  // bar instead of its text (the recipe as a progress column beside a step: the step's own window names the file); o.px the text.
+  // o.bigLit (on by default in slim mode): the lit line's number is set large on an orange disc (o.litR, 46 px), so the step being
+  // told reads on a phone. o.glyph(g, i, cx, cy, r): a small picture of what step i showed, drawn before its text (o.glyphR, 30)
   MKA.clipboard = function (g, x, y, w, h, o) {
     o = o || {}; const items = o.items || [], n = items.length || 12, cols = o.cols || 1, per = Math.ceil(n / cols); g.save();
     shadow(g, x, y, w, h, 22, 0.22); rr(g, x, y, w, h, 22); fs(g, '#9A6B43', 4.6);
@@ -307,7 +311,8 @@
     if (cols > 1) for (let k = 1; k < cols; k++) { g.beginPath(); g.moveTo(x + 26 + k * cw, top); g.lineTo(x + 26 + k * cw, top + per * rh); g.lineWidth = 3; g.strokeStyle = '#E4DED3'; g.stroke(); }
     for (let i = 0; i < n; i++) {
       const col = Math.floor(i / per), x0 = x + 26 + col * cw, ry = top + (i % per) * rh, it = items[i] || {}, lit = o.lit === i, done = clamp((o.done || 0) - i, 0, 1);
-      const dx = x0 + 14 + dr + 8, tx = dx + dr + 22, tickX = x0 + cw - 18 - dr * 1.4;
+      const dx = x0 + 14 + dr + 8, gr = o.glyph ? (o.glyphR || 30) : 0, tx = dx + dr + 22 + (gr ? 2 * gr + 14 : 0), tickX = x0 + cw - 18 - dr * 1.4;
+      if (gr) { g.save(); g.globalAlpha *= it.show == null ? 1 : clamp(it.show, 0, 1); o.glyph(g, i, dx + dr + 22 + gr, ry + rh / 2, gr); g.restore(); }
       if (lit) { const gl = o.glow || 0; rr(g, x0 + 14, ry + 4, cw - 28, rh - 8, 12); g.fillStyle = gl > 0 ? `rgba(255,214,120,${0.6 + 0.4 * gl})` : '#FFE3B8'; g.fill(); g.lineWidth = 3.4 + 3 * gl; g.strokeStyle = ORANGE; g.stroke(); }
       g.beginPath(); g.arc(dx, ry + rh / 2, dr, 0, 7); fs(g, done >= 1 ? TEAL : (lit ? ORANGE : '#E9E2D6'), 3);
       MKA.text(g, String(i + 1), dx, ry + rh / 2 + 2, { px: Math.round(dr * 1.3), w: 900, align: 'center', color: done >= 1 || lit ? '#FFFFFF' : '#8B8172' });
@@ -318,6 +323,13 @@
       else { const x1 = tickX - dr - 16; g.beginPath(); g.moveTo(tx, ry + rh / 2); g.lineTo(x1, ry + rh / 2); g.lineWidth = 4; g.strokeStyle = '#E4DED3'; g.stroke();
         if (shown) { g.save(); g.globalAlpha *= sa; g.beginPath(); g.moveTo(tx, ry + rh / 2); g.lineTo(tx + (x1 - tx) * (0.55 + 0.4 * ((i * 37) % 10) / 10), ry + rh / 2); g.lineWidth = 9; g.lineCap = 'round'; g.strokeStyle = lit ? ORANGE : '#8B8172'; g.stroke(); g.restore(); } }
       if (done > 0) MKA.tick(g, tickX, ry + rh / 2, dr / 22, done);
+    }
+    // the step being told: its number large, over its row
+    if (o.lit != null && o.lit >= 0 && o.lit < n && (o.bigLit != null ? o.bigLit : o.slim)) {
+      const i = o.lit, col = Math.floor(i / per), x0 = x + 26 + col * cw, cy = top + (i % per) * rh + rh / 2, R = o.litR || 46, cx = x0 + 14 + R;
+      g.beginPath(); g.arc(cx + 5, cy + 6, R, 0, 7); g.fillStyle = 'rgba(28,28,28,0.22)'; g.fill();
+      g.beginPath(); g.arc(cx, cy, R, 0, 7); fs(g, ORANGE, 4.6);
+      MKA.text(g, String(i + 1), cx, cy + 3, { px: Math.round(R * 1.36), w: 900, align: 'center', color: '#FFFFFF', outline: 7 });
     }
     g.restore();
   };
@@ -344,14 +356,14 @@
   };
 
   // ------------------------------------------------------------ the question card (a choice put to the author), the quote slip
-  // o.q (the question), o.options [{text}], o.pick (index), o.tap (0..1 the tap ripple)
+  // o.q (the question), o.options [{text}], o.pick (index), o.tap (0..1 the tap ripple), o.optPx (the options' size, 44)
   MKA.question = function (g, x, y, w, o) {
     o = o || {}; const opts = o.options || [], oh = 86, h = 150 + opts.length * (oh + 18); g.save();
     shadow(g, x, y, w, h, 22); rr(g, x, y, w, h, 22); fs(g, '#FFFDF6', 4.6);
     MKA.text(g, o.q || '', x + 40, y + 70, { px: o.qPx || 46, w: 900, maxW: w - 80 });
     opts.forEach((op, i) => { const oy = y + 130 + i * (oh + 18), pk = o.pick === i;
       rr(g, x + 34, oy, w - 68, oh, 18); fs(g, pk ? '#DDF1F4' : '#FFFFFF', 3.4); if (pk) { g.lineWidth = 6; g.strokeStyle = TEAL; g.stroke(); }
-      MKA.text(g, op.text || op, x + 70, oy + oh / 2 + 2, { px: 44, w: pk ? 900 : 700, color: pk ? TEAL_D : '#2D3340', maxW: w - 150 });
+      MKA.text(g, op.text || op, x + 70, oy + oh / 2 + 2, { px: o.optPx || 44, w: pk ? 900 : 700, color: pk ? TEAL_D : '#2D3340', maxW: w - 150 });
       if (pk && o.tap > 0 && o.tap < 1) { g.beginPath(); g.arc(x + w - 120, oy + oh / 2, 20 + 70 * o.tap, 0, 7); g.lineWidth = 6; g.strokeStyle = `rgba(58,133,148,${1 - o.tap})`; g.stroke(); }
     });
     g.restore(); return { h };
@@ -436,7 +448,9 @@
   // ------------------------------------------------------------ the desk of chapter 1 (and chapter 4): the laptop, the three gifts
   // world coordinates on the studio; o.sheet / o.phones / o.book: drop progress 0..1 (or null to leave out), o.hero (fig options
   // merged over the default, or false), o.screen(g, r) the laptop's content (default: Claude Code's terminal, waiting)
-  MKA.DESK = { x: 330, y: 790, w: 1700, floor: 990, laptop: { cx: 1655, sw: 370 }, sheet: { x: 410, y: 545, w: 520 }, phones: { x: 1100, y: 732, s: 0.72 }, book: { x: 1345, y: 658, s: 0.62 }, hero: { x: 180, s: 0.78 } };
+  // (the laptop sits 255 px in from the right edge, so a slow push keeps it 60 px clear and C01 can frame its screen full size
+  // without leaving the room; the sheet, the headphones and the book stand apart, none touching the laptop)
+  MKA.DESK = { x: 330, y: 790, w: 1700, floor: 990, laptop: { cx: 1600, sw: 370 }, sheet: { x: 370, y: 545, w: 520 }, phones: { x: 1040, y: 732, s: 0.72 }, book: { x: 1265, y: 658, s: 0.62 }, hero: { x: 180, s: 0.78 } };
   MKA.deskScene = function (c, o) {
     o = o || {}; const g = c.g, D = MKA.DESK, t = c.t;
     MKA.studio(c);
@@ -467,19 +481,48 @@
   MKA.openingRoom = function (c, o) {
     o = o || {}; const g = c.g, t = c.t, L = MKA.OPEN; MK.room(c);
     const gl = clamp(o.chairGlow || 0, 0, 1);
-    if (gl > 0) {   // a soft pool of light on the floor and the wall behind the chair
+    if (gl > 0) {   // a spotlight from above: a cone of warm light down to the chair, a pool on the floor, the wall behind it lit
       g.save(); g.globalAlpha *= gl;
-      const rg = g.createRadialGradient(L.chair.x, 760, 40, L.chair.x, 760, 360); rg.addColorStop(0, 'rgba(255,236,170,0.75)'); rg.addColorStop(1, 'rgba(255,236,170,0)');
-      g.fillStyle = rg; g.fillRect(L.chair.x - 380, 400, 760, 620);
-      g.beginPath(); g.ellipse(L.chair.x, L.chair.y + 6, 230, 34, 0, 0, 7); g.fillStyle = 'rgba(255,240,190,0.55)'; g.fill(); g.restore();
+      const cx = L.chair.x, fy = L.chair.y;
+      g.fillStyle = 'rgba(40,30,20,0.10)'; g.fillRect(0, 0, 1920, 1080);   // the rest of the room dims a little
+      const cg = g.createLinearGradient(0, 0, 0, fy); cg.addColorStop(0, 'rgba(255,238,170,0.0)'); cg.addColorStop(0.25, 'rgba(255,238,170,0.55)'); cg.addColorStop(1, 'rgba(255,238,170,0.7)');
+      g.beginPath(); g.moveTo(cx - 70, 0); g.lineTo(cx + 70, 0); g.lineTo(cx + 260, fy + 10); g.lineTo(cx - 260, fy + 10); g.closePath(); g.fillStyle = cg; g.fill();
+      const rg = g.createRadialGradient(cx, 760, 40, cx, 760, 380); rg.addColorStop(0, 'rgba(255,240,180,0.85)'); rg.addColorStop(1, 'rgba(255,240,180,0)');
+      g.fillStyle = rg; g.fillRect(cx - 400, 380, 800, 640);
+      g.beginPath(); g.ellipse(cx, fy + 6, 270, 40, 0, 0, 7); g.fillStyle = 'rgba(255,244,200,0.85)'; g.fill(); g.restore();
     }
-    const A = { chair: MK.chair(g, L.chair.x, L.chair.y, L.chair.s, {}) };
+    // the chair rises a touch as its light comes up (a small lift and settle), so "one film-maker" lands on it
+    const lift = gl > 0 && gl < 1 ? Math.sin(gl * Math.PI) * 0.06 : 0;
+    g.save(); g.translate(L.chair.x, L.chair.y); g.scale(1 + lift, 1 + lift); g.translate(-L.chair.x, -L.chair.y);
+    const A = { chair: MK.chair(g, L.chair.x, L.chair.y, L.chair.s, {}) }; g.restore();
     if (o.hero !== false) A.hero = c.fig('hero', Object.assign({ x: L.hero.x, y: L.hero.y, s: L.hero.s, face: 1, pose: 'stand', expr: 'neutral', turn: 0.35, look: [0.6, -0.5] }, o.hero || {}));
     MK.desk(g, L.desk.x, L.desk.y, L.desk.w, L.desk.floor);
     const lit = clamp(o.lap || 0, 0, 1);
     A.laptop = MK.laptop(g, L.laptop.cx, L.desk.y, L.laptop.sw, { content: (gg, r) => { if (lit > 0) { gg.save(); gg.globalAlpha *= lit; MKA.miniTerm(gg, r, t); gg.restore(); } } });
     if (lit > 0) { g.save(); g.globalAlpha *= lit; MK.chip(g, 'Claude Code', L.laptop.cx, 872 + 16 * (1 - lit), { px: 48, color: DARK }); g.restore(); }
     return A;
+  };
+
+  // ------------------------------------------------------------ small marks
+  // the Copy-this mark: a miniature of MK.copyCard's orange tile with its star (C02: one beside each chapter that ends on the card);
+  // (x, y) its centre, size its side; k 0..1 drops it in (a small settle)
+  MKA.copyMark = function (g, x, y, size, k) {
+    k = k == null ? 1 : clamp(k, 0, 1); if (k <= 0) return; const e = back(k, 1.6), s = size * (0.5 + 0.5 * e) / 2;
+    g.save(); g.globalAlpha *= clamp(k * 3, 0, 1); g.translate(x, y - (1 - eo(k)) * 26);
+    rr(g, -s + 4, -s + 5, 2 * s, 2 * s, s * 0.3); g.fillStyle = 'rgba(28,28,28,0.22)'; g.fill();
+    rr(g, -s, -s, 2 * s, 2 * s, s * 0.3); fs(g, ORANGE, 3.4);
+    MK.star(g, 0, 1, s * 0.62, { fill: '#FFE08A', lw: 2.6 });
+    g.restore();
+  };
+  // draw fn() into an offscreen layer and lay it down once at alpha a, so a dimmed drawing stays opaque inside itself (C04's chair:
+  // the wall's rail must not show through its back). (x, y, w, h): the area fn draws in, in the current transform's units
+  const GHOST = {};
+  MKA.ghost = function (g, x, y, w, h, a, fn) {
+    if (a >= 0.999) { fn(g); return; }
+    const W = Math.ceil(w), H = Math.ceil(h), key = W + 'x' + H;
+    let cv = GHOST[key]; if (!cv) { cv = GHOST[key] = document.createElement('canvas'); cv.width = W; cv.height = H; }
+    const q = cv.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H); q.translate(-x, -y); fn(q);
+    g.save(); g.globalAlpha *= a; g.drawImage(cv, x, y); g.restore();
   };
 
   // ------------------------------------------------------------ the title (C00's last beat, lifted away in C01)

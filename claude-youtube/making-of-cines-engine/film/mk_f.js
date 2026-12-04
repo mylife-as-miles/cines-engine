@@ -7,10 +7,13 @@
      MKF.ruler(g, x, y, w, o)              the film as a ruler: every narration line a block at its real place; o.k 0..1 slides all
                                            of them from the working voice's placement (3:49) to the final voice's (4:01)
      MKF.take(g, x, y, id, dur, o)         a narration take: its id, a bar as long as the take, its length in seconds (o.durText)
-     MKF.hatch, MKF.brackets, MKF.gameWindow, MKF.nib, MKF.inkStroke      the two ways' panels (a viewfinder round a game
-                                           window with a grey placeholder for the picture; a pen nib over a canvas)
-     MKF.slate(g, x, y, w, h, o)           a film slate with an empty screen; MKF.clockFace; MKF.blankCards (grey cards that
-                                           drift in slow zooms and crossfade: the shape of a stills trailer, no pictures)
+     MKF.gameScene(g, x, y, w, h, o)       a game, running, drawn in the kit's style (dusk sky, hills, a castle, pines, a health
+                                           bar and a minimap): it stands for "a game"; the Crownfall village's picture is private
+     MKF.brackets, MKF.gameWindow, MKF.nib, MKF.inkStroke                 the two ways' panels (a viewfinder round a small game
+                                           window; a pen nib over a canvas); MKF.movieCam, MKF.hook (the capture wired into the game)
+     MKF.slate(g, x, y, w, h, o)           a film slate with an empty screen; MKF.clockFace; MKF.blankCards (pale blank frames that
+                                           drift in slow zooms and crossfade under a frosted pane and C07's padlock: a stills
+                                           trailer that is not shown). MKF.hatch (no longer used on screen)
      MKF.box, MKF.thread, MKF.filmNote (the author's ask), MKF.verdictNote (the author's verdict on the effects: fewer, quieter),
      MKF.file, MKF.camIcon, MKF.keyboard, MKF.ghost, MKF.pic (a still as a cream print)
      MKF.laneVoice, MKF.laneMusic, MKF.laneCode, MKF.lane33               the mix lanes, from the real placements and levels
@@ -138,9 +141,11 @@
   // own hill, near hills with pines, and the game's HUD (a health bar, a round minimap). It stands for "a game" in general:
   // the Crownfall village's own picture is private and is never shown or re-created. Clipped to (x, y, w, h).
   //   o.pan  how far the in-game camera has travelled (px at this size): the hills slide at their depths
-  //   o.t    the clouds' drift; o.hud false hides the HUD (tiny thumbnails); o.map false hides only the minimap; o.r corner
+  //   o.t    the clouds' drift; o.hud false hides the HUD (tiny thumbnails); o.map false hides only the minimap; o.r corner;
+  //   o.pad  the HUD's inset from the edges, as a fraction of h (0.06); o.zoom the in-game camera closing in on the castle
+  //          (the world grows, the HUD stays put)
   MKF.gameScene = function (g, x, y, w, h, o) {
-    o = o || {}; const t = o.t || 0, pan = o.pan || 0, lw = Math.max(1.4, h / 190);
+    o = o || {}; const t = o.t || 0, pan = o.pan || 0, z = o.zoom || 1, lw = Math.max(1.4, h / 190) / z;
     const ridge = (base, amp, f, ph, par, col, top) => {          // a line of hills at one depth
       g.beginPath(); g.moveTo(x - 4, y + h + 4);
       for (let i = 0; i <= 48; i++) { const u = i / 48, s = (u * w + pan * par) / w; g.lineTo(x + u * w, y + h * (base - amp * (0.62 * Math.sin(s * f + ph) + 0.38 * Math.sin(s * f * 2.3 + ph * 1.7)))); }
@@ -149,6 +154,7 @@
     g.save(); rr(g, x, y, w, h, o.r == null ? 6 : o.r); g.clip();
     const sky = g.createLinearGradient(0, y, 0, y + h * 0.72); sky.addColorStop(0, '#2F3E6E'); sky.addColorStop(0.55, '#7E6CA8'); sky.addColorStop(1, '#F4AE6E');
     g.fillStyle = sky; g.fillRect(x, y, w, h);
+    g.save(); if (z !== 1) { const zx = x + w * 0.42, zy = y + h * 0.62; g.translate(zx, zy); g.scale(z, z); g.translate(-zx, -zy); }
     g.beginPath(); g.arc(x + w * 0.72 - pan * 0.04, y + h * 0.5, h * 0.1, 0, 7); g.fillStyle = '#FFE6A8'; g.fill();          // the low sun
     for (const [u, v, s, sp] of [[0.18, 0.2, 1, 9], [0.6, 0.12, 0.8, 6], [0.95, 0.3, 0.65, 11]]) {                                // clouds
       const cx = x + (((u * w - pan * 0.15 + t * sp * w / 900) % (w * 1.3)) + w * 1.3) % (w * 1.3) - w * 0.15, cy = y + v * h, r = h * 0.045 * s;
@@ -158,7 +164,7 @@
     ridge(0.66, 0.06, 5.2, 0.4, 0.25, '#8A78B4', false);                                                                       // far hills
     // the castle's hill and the castle (dark, a few lit windows), which slide with the middle depth
     const kx = x + w * 0.4 - pan * 0.55, ky = y + h * 0.6, kw = w * 0.11, kh = h * 0.13;
-    g.beginPath(); g.ellipse(kx, y + h * 0.86, w * 0.3, h * 0.27, 0, Math.PI, 0); g.fillStyle = '#5E8F6B'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.ellipse(kx, y + h * 0.98, w * 0.31, h * 0.38, 0, Math.PI, 0); g.fillStyle = '#5E8F6B'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
     const CS = '#2C2B45';
     g.beginPath(); g.rect(kx - kw / 2, ky - kh, kw, kh);                                                                        // the keep
     for (let i = 0; i < 5; i++) g.rect(kx - kw / 2 + i * kw / 4.5, ky - kh - kh * 0.14, kw / 9, kh * 0.15);                 // its battlements
@@ -172,31 +178,32 @@
     g.fillStyle = '#2B5A42';                                                                                                    // pines on them
     for (let i = -2; i < 14; i++) { const px = x + ((i * w * 0.093 - pan) % (w * 1.4) + w * 1.4) % (w * 1.4) - w * 0.2, s = (u => 0.86 - 0.05 * (0.62 * Math.sin(u * 3.6 + 2.1) + 0.38 * Math.sin(u * 3.6 * 2.3 + 2.1 * 1.7)))((px - x + pan) / w), py = y + h * s + h * 0.02, ph = h * (0.07 + 0.03 * ((i * 7 + 3) % 4) / 3);
       if (i % 3 === 1) continue; g.beginPath(); g.moveTo(px, py - ph); g.lineTo(px + ph * 0.36, py); g.lineTo(px - ph * 0.36, py); g.closePath(); g.fill(); g.lineWidth = Math.max(1, lw * 0.7); g.strokeStyle = INK; g.stroke(); }
+    g.restore();
     if (o.hud !== false) {
-      const hx = x + h * 0.06, hy = y + h * 0.07, hr = h * 0.032, bw = w * 0.24, bh = h * 0.05;                               // the health bar
+      const lw = Math.max(1.4, h / 190), pad = h * (o.pad || 0.06), hr = h * 0.032, bw = w * 0.24, bh = h * 0.05, hx = x + pad, hy = y + h - pad - bh;      // the health bar, bottom left
       g.save(); g.translate(hx + hr, hy + bh / 2); g.beginPath(); g.moveTo(0, hr * 0.9); g.bezierCurveTo(-hr * 1.6, -hr * 0.1, -hr * 0.7, -hr * 1.3, 0, -hr * 0.45);
       g.bezierCurveTo(hr * 0.7, -hr * 1.3, hr * 1.6, -hr * 0.1, 0, hr * 0.9); g.fillStyle = '#E5484D'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); g.restore();
       const bx = hx + hr * 2.8; rr(g, bx, hy, bw, bh, bh / 2); g.fillStyle = 'rgba(30,26,34,0.75)'; g.fill();
       rr(g, bx + bh * 0.16, hy + bh * 0.16, (bw - bh * 0.32) * 0.72, bh * 0.68, bh * 0.34); g.fillStyle = '#E5484D'; g.fill();
       rr(g, bx, hy, bw, bh, bh / 2); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
-      if (o.map !== false) { const mr = h * 0.085, mx = x + w - mr - h * 0.06, my = y + mr + h * 0.06;                        // the minimap
+      if (o.map !== false) { const mr = h * 0.085, mx = x + mr + pad, my = y + mr + pad;                                        // the minimap, top left
         g.beginPath(); g.arc(mx, my, mr, 0, 7); g.fillStyle = 'rgba(233,223,198,0.88)'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
         g.fillStyle = '#5E8F6B'; g.beginPath(); g.arc(mx - mr * 0.35, my + mr * 0.2, mr * 0.32, 0, 7); g.fill();
         g.save(); g.translate(mx, my); g.rotate(0.6 + 0.2 * Math.sin(t * 0.7)); g.beginPath(); g.moveTo(0, -mr * 0.38); g.lineTo(mr * 0.22, mr * 0.26); g.lineTo(-mr * 0.22, mr * 0.26); g.closePath(); g.fillStyle = RED; g.fill(); g.restore(); }
     }
     g.restore();
   };
-  // a small film camera, side on, its lens to the right; (x, y) the body's centre. o.rec 0..1 lights its record dot. Returns
-  // the socket on its back, where a cable starts.
+  // a small film camera, side on, its lens to the right (o.face -1: to the left); (x, y) the body's centre. o.rec 0..1 lights
+  // its record dot. Returns the socket on its back, where a cable starts.
   MKF.movieCam = function (g, x, y, s, o) {
-    o = o || {}; g.save(); g.translate(x, y); g.scale(s, s);
+    o = o || {}; const f = o.face === -1 ? -1 : 1; g.save(); g.translate(x, y); g.scale(s * f, s);
     for (const [rx, R] of [[-36, 36], [36, 31]]) { g.beginPath(); g.arc(rx, -70, R, 0, 7); fs(g, '#4A4F59', 4.6); g.beginPath(); g.arc(rx, -70, R * 0.3, 0, 7); fs(g, '#C9CED6', 3);
       for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.4; g.beginPath(); g.arc(rx + Math.cos(a) * R * 0.62, -70 + Math.sin(a) * R * 0.62, R * 0.15, 0, 7); g.fillStyle = '#2E323A'; g.fill(); } }
     rr(g, -80 + 8, -38 + 10, 156, 96, 16); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fill();
     rr(g, -80, -38, 156, 96, 16); fs(g, '#3D414A', 4.6);
     poly(g, [76, -12, 128, -40, 128, 52, 76, 26]); fs(g, '#5B6472', 4.6);
     g.beginPath(); g.arc(-50, -10, 11, 0, 7); fs(g, (o.rec || 0) > 0.5 ? RED : '#7A2A25', 3.4);
-    g.restore(); return [x - 80 * s, y + 14 * s];
+    g.restore(); return [x - f * 80 * s, y + 14 * s];
   };
   // a steel hook hanging from (x, y) (the end of a cable), s 1 = about 70 px tall; o.rot swings it
   MKF.hook = function (g, x, y, s, o) {
@@ -241,17 +248,25 @@
   };
   // an empty screen: a dashed outline on the slate's dark board
   MKF.emptyScreen = function (g, r, o) { o = o || {}; g.save(); g.setLineDash([22, 16]); rr(g, r.x, r.y, r.w, r.h, 10); g.lineWidth = 5; g.strokeStyle = o.color || 'rgba(255,255,255,0.55)'; g.stroke(); g.restore(); };
-  // blank grey cards in a screen: each drifts in a slow zoom and crossfades into the next (o.fade s, o.every s). No pictures.
+  // A stills trailer that is not shown: blank frames (the film's "not shown" look, C07's pale stills) drift in slow zooms and
+  // crossfade, one every o.every s over o.fade s, under a frosted pane with C07's padlock (o.lock 0..1 the padlock shut; o.ls
+  // its scale). The shape of the trailer, none of its pictures.
   MKF.blankCards = function (g, r, t, o) {
-    o = o || {}; const every = o.every || 1.5, fade = o.fade || 0.6, T0 = o.t0 || 0, GREYS = ['#A7ADB7', '#8E949E', '#B8BEC7', '#9AA0AA', '#868C97'];
-    if (t < T0) return; const i = Math.floor((t - T0) / every), u = (t - T0) / every - i;
-    const card = (j, a) => { if (a <= 0 || j < 0) return; const lt = (t - T0) - j * every, z = 1.03 + 0.05 * lt / (every + fade), dx = (j % 2 ? -1 : 1) * 14 * lt, dy = (j % 3 - 1) * 8 * lt;
-      g.save(); g.globalAlpha *= a; rr(g, r.x, r.y, r.w, r.h, 8); g.clip(); g.translate(r.x + r.w / 2 + dx, r.y + r.h / 2 + dy); g.scale(z, z); g.translate(-r.w / 2, -r.h / 2);
-      g.fillStyle = GREYS[j % GREYS.length]; g.fillRect(-60, -60, r.w + 120, r.h + 120);
-      g.strokeStyle = 'rgba(255,255,255,0.13)'; g.lineWidth = 18; g.beginPath(); const st = 64 + (j % 3) * 14; for (let d = -r.h - 60; d < r.w + 120; d += st) { if (j % 2) { g.moveTo(d, r.h + 60); g.lineTo(d + r.h + 120, -60); } else { g.moveTo(d + r.h + 120, r.h + 60); g.lineTo(d, -60); } } g.stroke();
-      g.restore(); };
-    const a = clamp(u * every / fade, 0, 1); card(i - 1, 1); card(i, i === 0 ? a : a);
-    rr(g, r.x, r.y, r.w, r.h, 8); fs(g, null, 4);
+    o = o || {}; const every = o.every || 1.5, fade = o.fade || 0.6, T0 = o.t0 || 0, PALE = ['#C7CCD3', '#AEB5BE', '#D5D9DE', '#BCC2CA'];
+    g.save(); rr(g, r.x, r.y, r.w, r.h, 8); g.clip(); g.fillStyle = '#D9DDE2'; g.fillRect(r.x, r.y, r.w, r.h);
+    if (t >= T0) {
+      const i = Math.floor((t - T0) / every), u = (t - T0) / every - i;
+      const card = (j, a) => { if (a <= 0 || j < 0) return; const lt = (t - T0) - j * every, z = 1.03 + 0.05 * lt / (every + fade), dx = (j % 2 ? -1 : 1) * 14 * lt, dy = (j % 3 - 1) * 8 * lt;
+        g.save(); g.globalAlpha *= a; g.translate(r.x + r.w / 2 + dx, r.y + r.h / 2 + dy); g.scale(z, z);
+        g.fillStyle = PALE[j % PALE.length]; g.fillRect(-r.w / 2 - 60, -r.h / 2 - 60, r.w + 120, r.h + 120);
+        rr(g, -r.w * 0.36, -r.h * 0.34, r.w * 0.72, r.h * 0.68, 10); g.fillStyle = PALE[(j + 2) % PALE.length]; g.fill(); g.lineWidth = 2.6; g.strokeStyle = 'rgba(28,28,28,0.35)'; g.stroke();   // a blank frame
+        g.restore(); };
+      card(i - 1, 1); card(i, clamp(u * every / fade, 0, 1));
+    }
+    g.fillStyle = 'rgba(255,255,255,0.34)'; g.fillRect(r.x, r.y, r.w, r.h);                                                    // the frosted pane
+    g.restore(); rr(g, r.x, r.y, r.w, r.h, 8); fs(g, null, 4);
+    const lk = o.lock == null ? 1 : clamp(o.lock, 0, 1);
+    if (lk > 0 && window.MKB && MKB.padlock) MKB.padlock(g, r.x + r.w / 2, r.y + r.h / 2 - (o.ls || 1) * 10, (o.ls || 1) * (0.7 + 0.3 * lk), lk, clamp(lk * 3, 0, 1));
   };
   // a clock face, hands turning with o.a (turns of the long hand); o.fast draws speed marks
   MKF.clockFace = function (g, x, y, r, o) {

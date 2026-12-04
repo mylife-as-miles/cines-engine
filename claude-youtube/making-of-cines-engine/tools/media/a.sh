@@ -13,7 +13,7 @@ still() { ffmpeg -v error -y -ss "$2" -i "$1" -frames:v 1 -vf "scale=$4:-2:flags
 
 # C00 cold open: the first frame of each clip (drawn under the real video, so a strip shows what plays there)
 still "$DW" 82.45 c00_finger.jpg 1920         # Stan, just before the finger (D-Word final v4, 1:22.45; the video opens here)
-still "$WOH" 5.60 c00_cathedral.jpg 1920      # the cathedral and the bell (WoH cut v32, 0:05.6)
+still "$WOH" 13.10 c00_bell.jpg 1920          # the cathedral: the tilt up past the raised arms to the bell (WoH cut v32, 0:13.1)
 still "$DW" 263.38 c00_depress.jpg 1920       # Karen, "Jesus Christ. That's depressing." (4:23.38)
 still "$WOH" 289.20 c00_fleet.jpg 1920        # the fleet over the plain (WoH 4:49.2)
 still "$DW" 440.05 c00_dontknow.jpg 1920      # Stan's close-up, "I don't know." (7:20.05)
@@ -72,4 +72,8 @@ git show origin/main:claude-film/long-distance/frames/THUMB_youtube_a.jpg | conv
 
 # C04 the recipe: the Autopilot look board (origin/main)
 git show origin/main:claude-film/autopilot/frames/BOARD_looks.jpg | convert - -resize 1600x -quality 88 "$O/c04_autopilot_looks.jpg"
+# step 6's scrub: three of Autopilot's own frames (origin/main), the label band at the top cropped off, back to 16:9
+for f in A1_counter A2_mirror A3_door; do
+  git show "origin/main:claude-film/autopilot/frames/$f.jpg" | convert - -crop 1920x1020+0+60 +repage -gravity center -crop 1813x1020+0+0 +repage -resize '1280x720!' -quality 88 "$O/c04_ap_$f.jpg"
+done
 ls -la "$O"

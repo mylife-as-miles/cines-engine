@@ -5,8 +5,11 @@
    each is recognised at once: chapter 16's two bars (42 of 42 words, speaker match 0.86 to 0.90) beside the author's chair with
    the headphones and a NO on its back; chapter 6's toy wide, the model on its table with its ticks (a toy key turns in its side,
    the one new joke); chapter 5's two refused rounds of Q08 on their monitors, the ≈ $10.67 tag and the REFUSED stamp; chapter
-   9's fal meter and terminal, and the Gemini key's HTTP 429. The handbook on four branches, four thicknesses. The Weight of
-   Heaven's 274 lessons scroll past outside the book. The film can on the shelf, paused. */
+   9's fal meter and terminal, and the Gemini key's HTTP 429. The handbook on four branches, each book at the end of its own
+   branch line, its thickness drawn from its line count (exaggerated so the drift shows). The Weight of Heaven's 274 lessons
+   scroll past outside the book. The film can on the shelf, paused. Round 3: only the chapter's first shot comes in by the
+   orange wipe, the rest by cuts; the chapter card at the standard size; REFUSED lands on the author's chair as the NO does,
+   and the price tag hangs from the round-1 monitor; the last shot is a cut to the shelf whole, the laptop out of shot. */
 (function () {
   'use strict';
   const { W, Wend } = FILM.from(MKD.chapter('C19'));
@@ -45,10 +48,10 @@
   // chapter 16's two meters (its own layout, MKC's page and meter), drawn at scale s from (x, y); w1, w2 0..1 fill them
   function voiceBars(g, x, y, s, w1, w2) {
     const MC = MKC.C; g.save(); g.translate(x, y); g.scale(s, s); g.translate(-110, -110);
-    MKC.page(g, 110, 110, 1340, 340, { title: 'WORDS READ BACK (WHISPER)', titleColor: '#3A8594', titlePx: 64, rows: [] });
+    MKC.page(g, 110, 110, 1340, 340, { title: 'words read back (Whisper)', titleColor: '#3A8594', titlePx: 64, rows: [] });
     MKC.meter(g, 170, 300, 800, w1, { h: 80, color: '#5BAE6A' });
     MKC.text(g, Math.round(42 * w1) + ' of 42', 1190, 340, { px: 72, weight: 900, color: MC.INK, align: 'center' });
-    MKC.page(g, 110, 560, 1340, 340, { title: 'SPEAKER MATCH, MEDIAN', titleColor: MC.PLUM, titlePx: 64, rows: [] });
+    MKC.page(g, 110, 560, 1340, 340, { title: 'speaker match, median', titleColor: MC.PLUM, titlePx: 64, rows: [] });
     MKC.meter(g, 170, 750, 800, lerp(0.86, 0.9, w2), { h: 80, color: '#A564C9' });
     g.save(); g.setLineDash([12, 10]); g.lineWidth = 5; g.strokeStyle = MC.INK; g.beginPath(); g.moveTo(170 + 800 * 0.86, 730); g.lineTo(170 + 800 * 0.86, 850); g.stroke(); g.restore();
     MKC.text(g, w2 > 0 ? '0.86 → ' + lerp(0.86, 0.9, w2).toFixed(2) : '0.86', 1190, 790, { px: 64, weight: 900, color: MC.INK, align: 'center' });
@@ -62,7 +65,7 @@
       S.cue('dim', T.a + 0.1, { x: 960 });
       S.cue('meter_3', T.better - 0.1, { x: 600 }); S.cue('stamp', T.worseW - 0.05, { x: 1470 });
       S.cue('key_turn', T.toyW + 0.05, { x: 1100 });
-      S.cue('stamp', T.refusedW, { x: 1180 });
+      S.cue('stamp', T.refusedW, { x: 1250 });
       S.cue('power_down', T.outW, { x: 500 });
       S.cue('page_flip', T.lessons, { x: 900 });
     },
@@ -71,11 +74,11 @@
       { at: T.a, name: 'the studio dims; the headphones on the author\'s chair; you, wry', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 1012 },
         draw(c) {
           const t = c.t; const d = seg(t, T.a + 0.2, T.short + 0.6, 'inOutSine');
-          MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []),
+          MKD.studio(c, { book: 9, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []),
             onChair: (q, ch) => MKD.headphones(q, ch.seat[0], ch.seat[1] - 150 * 0.52, 0.52, {}) });
           MKD.dim(c, 0.42 * d);   // the room dims; the hero, drawn after, keeps his colour
           hero(c, { x: 1670, y: 1012, s: 0.66, face: -1, pose: t > T.short + 0.15 ? 'shrug' : 'stand', mood: d > 0.5 ? 'wry' : null, look: [1, 0.1], turn: 0.3 });
-          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.85, 'Where it falls short', { x: 1200, y: 200, scale: 0.55 });
+          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.85, 'Where it falls short');
         } },
       // ---------------------------------------------------------------- you watch; Claude measures (chapter 1's sheet and wave)
       { at: T.cant, name: 'you laugh at the D-Word\'s finger on the monitor (picture only); the laptop gets the contact sheet and a flat waveform', in: 'cut',
@@ -98,7 +101,7 @@
           hero(c, { x: 1080, y: 1000, s: 0.56, face: turned ? 1 : -1, pose: laugh ? 'hand_mouth' : 'stand', expr: laugh ? 'happy' : 'neutral', mood: laugh ? null : (turned ? 'wry' : 'smile'), look: turned ? [1, -0.6] : [1, -0.4], turn: 0.3 });
         } },
       // ---------------------------------------------------------------- measured better, sounded worse (chapter 16's two bars)
-      { at: T.voices, name: 'the voice experiment, as chapter 16 drew it: both bars fill (42 of 42, 0.86 to 0.90); the author\'s chair with the headphones gets a NO', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 800, y: 560 },
+      { at: T.voices, name: 'the voice experiment, as chapter 16 drew it: both bars fill (42 of 42, 0.86 to 0.90); the author\'s chair with the headphones gets a NO', in: 'cut', push: { from: 1.0, to: 1.02, x: 800, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, DIM);
           voiceBars(g, 110, 200, 0.75, seg(t, T.better - 0.25, T.betterW + 0.1, 'inOutCubic'), seg(t, T.better + 0.05, T.betterW + 0.4, 'inOutCubic'));
@@ -128,7 +131,7 @@
           hero(c, { x: 1640, y: 1000, s: 0.55, face: -1, pose: late ? 'shrug' : 'think', mood: late ? 'wry' : 'doubt', look: [1, 0.35], turn: 0.4 });
         } },
       // ---------------------------------------------------------------- paid takes refused (chapter 5's two monitors and stamp)
-      { at: T.paid, name: 'Q08, as chapter 5 drew it: two refused rounds on their monitors (picture only), the ≈ $10.67 tag; REFUSED; they freeze and dim', in: { type: 'wipe', dir: 'right' },
+      { at: T.paid, name: 'Q08, as chapter 5 drew it: two refused rounds on their monitors (picture only), the ≈ $10.67 tag; REFUSED; they freeze and dim; REFUSED lands on the author\'s chair', in: 'cut',
         clips: [{ name: 'b_q08a_t1', rect: [160, 150, 720, 314], srcIn: 1.0, to: T.refusedW - T.paid, audio: false },
           { name: 'b_q08b_t2', rect: [1040, 150, 720, 314], srcIn: 0.2, to: T.refusedW - T.paid, audio: false }],
         draw(c) {
@@ -138,10 +141,16 @@
             const cl = c.shot.clips[i]; MKB.monitor(c, cl, still, { label });
             if (off > 0) { const [x, y, w, h] = cl.rect; g.save(); g.fillStyle = `rgba(12,14,20,${0.6 * off})`; g.fillRect(x, y, w, h); g.restore(); }   // stopped, dimmed
           });
-          const tg = MKB.slide(t, T.ten + 0.1, 0.45, 160); if (tg.on) MKB.tag(g, 660, 800 + tg.d, 0.9, '≈ $10.67', 'two rounds', { a: tg.a, rot: -3 });
-          STAGE.stamp(c, 1210, 790, T.refusedW, 'REFUSED', { size: 96, rot: -0.1 });
+          // the price tag hangs on a string from a hook under the round-1 monitor (it drops in on "about $10")
+          const tg = MKB.slide(t, T.ten + 0.1, 0.45, -120), hx = 236, hy = 150 + 314 + 20;
+          g.save(); g.beginPath(); g.arc(hx, hy + 6, 9, 0, 7); MKD.fs(g, '#8A8F99', 3.4); g.restore();
+          if (tg.on) { const tx = 600, ty = 760 + tg.d; g.save(); g.globalAlpha *= tg.a; g.beginPath(); g.moveTo(hx, hy + 12); g.quadraticCurveTo(hx + 30, ty - 210, tx - 270, ty - 135); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); g.restore();
+            MKB.tag(g, tx, ty, 0.9, '≈ $10.67', 'two rounds', { a: tg.a, rot: 0 }); }
+          // the refusal is the author's: REFUSED lands on the back of their chair (dimmed, as the recaps are), as the NO did
+          const ch = MK.chair(g, 1250, 1000, 0.74, { dim: 0.3 });
+          MKD.chairStamp(g, ch, 'REFUSED', seg(t, T.refusedW - 0.15, T.refusedW + 0.25));
           const wr = t > T.wrong - 0.1, rf = t > T.refusedW;
-          hero(c, { x: 1680, y: 1000, s: 0.52, face: -1, pose: rf && t < T.refusedW + 1.0 ? 'hand_mouth' : 'stand', mood: rf ? (t < T.refusedW + 0.9 ? 'wince' : 'wry') : (wr ? 'oops' : 'keen'), look: [1, -0.6], turn: 0.3 });
+          hero(c, { x: 1660, y: 1000, s: 0.52, face: -1, pose: rf && t < T.refusedW + 1.0 ? 'hand_mouth' : 'stand', mood: rf ? (t < T.refusedW + 0.9 ? 'wince' : 'wry') : (wr ? 'oops' : 'keen'), look: [1, -0.6], turn: 0.3 });
         } },
       // ---------------------------------------------------------------- the money and the cap (chapter 9's meter and terminal)
       { at: T.money, name: 'the money ran out, as chapter 9 drew it: the fal meter stops at ≈ $91.56, "Exhausted balance."; the Gemini key answers HTTP 429', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 420 },
@@ -158,23 +167,25 @@
           hero(c, { x: 480, y: 1000, s: 0.56, face: 1, pose: cap ? 'shrug' : 'stand', mood: cap ? 'wry' : (out ? 'oops' : 'keen'), look: t > T.gemini ? [1, -0.2] : [1, -0.7], turn: 0.3 });
         } },
       // ---------------------------------------------------------------- the handbook on four branches
-      { at: T.drifted, name: 'the handbook on four branches, four thicknesses (lines of the skill on each)', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 900, y: 560 },
+      { at: T.drifted, name: 'the handbook on four branches, four thicknesses (lines of the skill on each), each book at the end of its branch', in: 'cut', push: { from: 1.0, to: 1.02, x: 900, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#C9D3CF');
           // research/04 §2.2: main 4,224 lines; the AI-film branch 4,213; Oren's 4,898; the branch of The Prize That Became a Prison
           // (the Dawn Hunt documentary, ccr-1ecbd2a4) 4,065, plus the Tripo skill. Each row: the branch's name on a chip, its line
           // count under it, its book (thickness by lines) in the right column.
-          const B = [['main', 4224, C.TEAL], ['the AI films', 4213, C.ORANGE], ['Oren', 4898, '#7D6BA8'], ['The Prize That Became a Prison', 4065, '#C2584F']];
-          const gx = 130, gy = 520, ex = 520;
+          const B = [['main', 4224, C.TEAL], ['the AI films', 4213, C.ORANGE], ['MY NAME IS OREN', 4898, '#7D6BA8'], ['The Prize That Became a Prison', 4065, '#C2584F']];
+          const gx = 130, gy = 520, ex = 560, bs = 0.38;
           line(g, gx, gy, gx + 180, gy, 12, INK); line(g, gx, gy, gx + 180, gy, 6, '#6A7180'); g.beginPath(); g.arc(gx, gy, 20, 0, 7); MKD.fs(g, '#FFFFFF', 4.6);
           B.forEach(([n, lines, col], i) => {
             const k = seg(t, T.drifted + 0.15 + i * 0.25, T.drifted + 0.75 + i * 0.25, 'outCubic'); if (k <= 0) return;
-            const by = 170 + i * 220;
+            const by = 170 + i * 225;
             g.beginPath(); g.moveTo(gx + 180, gy); g.bezierCurveTo(gx + 340, gy, gx + 300, by, lerp(gx + 180, ex, k), by); g.lineWidth = 12; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
             if (k > 0.6) { g.save(); g.globalAlpha *= seg(k, 0.6, 1);
-              MK.chip(g, n, ex + 10, by, { px: 48, color: col, align: 'left', upper: i >= 2 });   // a production's name in capitals; the branch and the group as written
-              MKD.text(g, lines.toLocaleString('en-GB') + ' lines', ex + 22, by + 82, { px: 48, weight: 900 });
-              MK.book(g, 1720, by + 100, 0.42, { base: true, pages: 9 + (lines - 4224) / 100, color: col });   // main as thick as the book on the shelf
+              // the book at the line's end: its page block from its line count, the difference from main made 20 times larger so
+              // the drift shows (main 9 pages, as on the shelf; Oren's the thickest, the Dawn Hunt branch's the thinnest)
+              const pages = Math.max(1, 9 + (lines - 4224) / 20), b = MK.book(g, ex + 150 * bs, by + 208 * bs - 6, bs, { base: true, pages, color: col });
+              MK.chip(g, n, b.right + 36, by - 34, { px: 48, color: col, align: 'left', upper: i >= 2 });   // a production's name in capitals; the branch and the group as written
+              MKD.text(g, lines.toLocaleString('en-GB') + ' lines', b.right + 48, by + 46, { px: 48, weight: 900 });
               g.restore(); }
           });
         } },
@@ -200,15 +211,15 @@
           MKD.popAt(g, t, T.yet, 1360, 610, () => MKD.cross(g, 1360, 610, 44));
         } },
       // ---------------------------------------------------------------- on hold
-      { at: T.hold, name: 'the film can on the shelf, The Weight of Heaven, paused', in: { type: 'fade', dur: 0.5 }, push: { from: 1.0, to: 1.06 },
+      { at: T.hold, name: 'the film can on the shelf, The Weight of Heaven, paused', in: 'cut', push: { from: 1.0, to: 1.04, x: 1100, y: 420 },
         draw(c) {
-          const g = c.g, t = c.t; c.camera({ x: 470, y: 238, zoom: 3.0 });   // close on the can at the shelf's end
-          const S = MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []) });
+          const g = c.g, t = c.t; c.camera({ x: 540, y: 257, zoom: 2.1 });   // the shelf whole, its ends inside the frame; the laptop out of shot
+          const S = MKD.studio(c, { book: 9, laptop: false });
           MKD.dim(c, 0.42);
           // the can (on the shelf since chapter 10) lit in the dim room, the pause over it
           const cn = S.can, cx = cn.x, cy = cn.y;
           g.save(); const gr = g.createRadialGradient(cx, cy, 10, cx, cy, 190); gr.addColorStop(0, 'rgba(255,236,200,0.55)'); gr.addColorStop(1, 'rgba(255,236,200,0)'); g.fillStyle = gr; g.fillRect(cx - 220, cy - 220, 440, 440); g.restore();
-          MK.filmCan(g, cx, cy, cn.s); MKD.slideIn(g, t, T.hold + 0.3, 0, 14, () => MK.nameChip(g, 'The Weight of Heaven', cx - 10, S.shelf.y + 52, { px: 24, color: '#5A5F6B' }));
+          MK.filmCan(g, cx, cy, cn.s); MKD.slideIn(g, t, T.hold + 0.3, 0, 14, () => MK.nameChip(g, 'The Weight of Heaven', cx - 10, S.shelf.y + 62, { px: 28, color: '#5A5F6B' }));
           MKD.popAt(g, t, T.holdW, cx + 30, cy - 62, () => MKD.pause(g, cx + 30, cy - 62, 24));
         } },
     ],

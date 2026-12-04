@@ -4,7 +4,8 @@
      MKC.hero(c, o)                         the film-maker ("you"), idle life (breath, drift, blinks) added; o.mood one of MKC.MOODS
                                             (smile, keen, wry, doubt, wince, oops, sober: open-eyed faces)
      MKC.studio(c, o)                       the shared studio (MK.studio's options), plus o.screen(g, x, y, w, h) on a wall monitor at o.rect
-     MKC.authorChair(c, x, y, s, o)         the author's chair (MK.chair; o.label lettered on it): the author's decisions land on it
+     MKC.authorChair(c, x, y, s, o)         the author's chair (MK.chair): the author's decisions land on it (no lettering in C11-C16:
+                                            BUILD.md keeps "OSITA MILES" for C05 and C17's opening; o.label only where that allows)
      MKC.cursorTap(c, x, y, t0, o)          the author's "Go" (MK.cursorTap)
      MKC.deskTop(g, x, y, w), MKC.monitorStand(c, rect)   a desk; a monitor's stand under a clip
      MKC.clip(c, o)                         the frame and the poster still of the shot's active clip (the video lands on top); o.bezel
@@ -94,7 +95,7 @@
     if (o.over) o.over(g, w, h);
     g.restore();
     g.beginPath(); g.rect(0, 0, w, h); g.lineWidth = fr === 'none' ? 4.6 : 2.6; g.strokeStyle = INK; g.stroke();
-    if (o.label) MK.chip(g, o.label, w / 2, h + b + 46, { px: o.labelPx || 40, color: o.labelColor || TEAL });
+    if (o.label) MK.chip(g, o.label, w / 2, h + b + 46, { px: o.labelPx || 48, color: o.labelColor || TEAL });
     g.restore();
   };
   // the image-space point (u, v in 0..1 of the image) as drawn by MKC.still with the same rect and options (for rings, arrows)
@@ -107,12 +108,14 @@
   };
   // the clip the shot is playing now: its frame (MK.clipFrame) and its poster still (out/media/c/<name>.jpg, registered as the clip's
   // name) inside the rect. The real video lands on top in the final picture. o: bezel ('none' for full bleed), label
+  // After the last entry ends (its .to), an entry's o.hold (a poster key: the clip's last frame) holds on the monitor until the shot ends.
   MKC.clip = function (c, o) {
-    o = o || {}; const cl = (c.shot.clips || []).filter(k => c.st >= (k.from || 0) - 1e-6 && (k.to == null || c.st < k.to)).pop() || c.shot.clips[0];
+    o = o || {}; const L = c.shot.clips || [], act = L.filter(k => c.st >= (k.from || 0) - 1e-6 && (k.to == null || c.st < k.to)).pop();
+    const done = act ? null : L.filter(k => k.to != null && c.st >= k.to).pop(), cl = act || done || L[0], key = (done && done.hold) || cl.poster || cl.name;
     if (o.stand) MKC.monitorStand(c, cl.rect);
     MK.clipFrame(c, cl, o.stand ? Object.assign({}, o, { label: null }) : o); const [x, y, w, h] = cl.rect; const g = c.g; g.save(); c.screen();
-    if (o.stand && o.label) MK.chip(g, o.label, x + w / 2, y + h + 140, { color: o.labelColor || TEAL, px: o.labelPx || 40 });
-    if (MK.img[cl.poster || cl.name]) MK.drawImg(g, MK.img[cl.poster || cl.name], x, y, w, h, 'cover');
+    if (o.stand && o.label) MK.chip(g, o.label, x + w / 2, y + h + 140, { color: o.labelColor || TEAL, px: o.labelPx || 48 });
+    if (MK.img[key]) MK.drawImg(g, MK.img[key], x, y, w, h, 'cover');
     g.restore(); c.reset();
   };
 
@@ -345,10 +348,10 @@
     rr(g, -w / 2, -h / 2, 150, h, 18); g.save(); g.clip(); g.fillStyle = o.dim ? '#B9AFB6' : (o.color || PLUM); g.fillRect(-w / 2, -h / 2, 150, h); g.restore();
     g.beginPath(); g.moveTo(-w / 2 + 150, -h / 2); g.lineTo(-w / 2 + 150, h / 2); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke();
     MKC.text(g, o.n || 'L00', -w / 2 + 75, 0, { px: 46, weight: 900, color: '#FFFFFF', align: 'center' });
-    MKC.text(g, o.who || '', -w / 2 + 180, -h / 2 + 46, { px: 36, weight: 900, color: o.dim ? '#8E8590' : PLUM });
+    MKC.text(g, o.who || '', -w / 2 + 180, -h / 2 + 46, { px: 48, weight: 900, color: o.dim ? '#8E8590' : PLUM });
     const ap = clamp(o.approved || 0, 0, 1);   // "(proposed)" turns into a green "approved" as ap goes 0..1
-    if (o.proposed && ap < 1) { g.save(); g.globalAlpha *= 1 - ap; MKC.text(g, '(proposed)', w / 2 - 30, -h / 2 + 46, { px: 36, weight: 800, color: '#B07A2A', align: 'right' }); g.restore(); }
-    if (ap > 0) { g.save(); g.globalAlpha *= ap; MK.chip(g, 'APPROVED', w / 2 - 30, -h / 2 + 46, { px: 32, color: '#2F8F4E', align: 'right' }); g.restore(); }
+    if (o.proposed && ap < 1) { g.save(); g.globalAlpha *= 1 - ap; MKC.text(g, '(proposed)', w / 2 - 30, -h / 2 + 46, { px: 46, weight: 800, color: '#B07A2A', align: 'right' }); g.restore(); }
+    if (ap > 0) { g.save(); g.globalAlpha *= ap; MK.chip(g, 'approved', w / 2 - 30, -h / 2 + 46, { px: 44, color: '#2F8F4E', align: 'right' }); g.restore(); }
     g.font = '800 ' + (o.px || 44) + 'px ' + FONT; let lines = MKC.wrap(g, o.line || '', w - 220);
     if (lines.length > (o.maxLines || 2)) {   // cut at a whole word, with an ellipsis
       lines = lines.slice(0, o.maxLines || 2); let l = lines[lines.length - 1];
@@ -366,8 +369,8 @@
   // a before / after pair of stills side by side, each with its chip; o.k (pop of the after), o.labels, o.w (each), o.gap
   MKC.pair = function (g, a, b, y, o) {
     o = o || {}; const w = o.w || 800, h = w * 9 / 16, gap = o.gap || 80, x0 = (1920 - 2 * w - gap) / 2 + (o.dx || 0);
-    MKC.still(g, a, x0, y, w, h, Object.assign({ frame: 'photo', label: (o.labels || ['BEFORE'])[0], labelColor: '#B5483F' }, o.a || {}));
-    if (o.k == null || o.k > 0) MKC.still(g, b, x0 + w + gap, y, w, h, Object.assign({ frame: 'photo', label: (o.labels || [0, 'AFTER'])[1], labelColor: '#2F8F4E', k: o.k }, o.b || {}));
+    MKC.still(g, a, x0, y, w, h, Object.assign({ frame: 'photo', label: (o.labels || ['Before'])[0], labelColor: '#B5483F' }, o.a || {}));
+    if (o.k == null || o.k > 0) MKC.still(g, b, x0 + w + gap, y, w, h, Object.assign({ frame: 'photo', label: (o.labels || [0, 'After'])[1], labelColor: '#2F8F4E', k: o.k }, o.b || {}));
     return { ax: x0, bx: x0 + w + gap, w, h };
   };
 

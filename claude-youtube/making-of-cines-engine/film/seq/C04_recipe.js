@@ -1,24 +1,28 @@
 /* C04 · BUILD YOUR OWN ("Want your own? Here's the recipe." to "make the handbook better.")
-   The recipe is a clipboard of twelve numbered lines. It arrives blank; beside each step it stands as a slim progress column (the
-   told lines as bars, ticks as they are done) while the step's own window shows the real file to copy; at the end it is read whole,
-   in two columns of 48 px, and step 12 glows. The steps: the root README's six studios and a folder per production; the handbook
-   itself (SKILL.md is the book: it opens on its description, and requests in the description's own words fly into it); the six
-   references as tabs in the studio colours, claude-film.md lit with the two finished films it was written from and one of its exact
-   commands, large; the three scripts; contact_sheet.py on the D-Word, its sheet landing on chapter 1's desk; ten icons for the way
-   of working in one row, the Autopilot look board held two seconds under it; Autopilot's FILM.md (FILM.renderAt(t)); its seeding
-   line (OTM.rng(seed)) and two renders of one frame, a difference of zero; the sound tools' install lines, the headphones landing on
-   the terminal; the paid services plugged into the studio wall (Higgsfield, fal, Gemini, ElevenLabs, FrameThrower), the keys locked
-   outside; Q15's quote and the author's Go: a cursor from the author's chair taps it, you only watch; three fresh reviewers (the
-   film's faces, MK.REVIEWERS) whose bars rise and stop under the 7.5 line, level-faced, the author's chair dim beyond; the six
-   agents (MK.agentFaces, teal role chips, as chapter 18) each taking their own folder; git show cf8ede1a --stat with its two
-   lessons lit; the small machine beside the outline of a big one, its four cores lit together (no numbers); the handbook on the
-   shelf of five films grows one page thicker. Facts: research/03 §1.5, §2, §3.3, §4.1, §6; the files named. */
+   The recipe is a clipboard of twelve numbered lines. It arrives blank; beside every step (1 to 12) it stands at the left as a slim
+   progress column, the step being told lit with its number large on an orange disc (the told lines as bars, ticks as they are
+   done), while the step's own window fills x 470 to 1840 with the real file to copy; at the end it is read whole, in two columns of
+   48 px, a small picture of each step before its line, and step 12 glows. The steps: the root README's six studios and a folder per
+   production; the handbook itself (SKILL.md is the book: it opens on its description, and requests in the description's own words
+   fly into it); the six references as tabs in the studio colours, claude-film.md lit with the two finished films it was written from
+   and one of its exact commands, large; the three scripts; contact_sheet.py on the D-Word, its sheet landing on chapter 1's desk;
+   the way of working as ten icons in two rows, the Autopilot look board held two seconds beside them; Autopilot's FILM.md
+   (FILM.renderAt(t)) over a print of the film that a playhead scrubs through three of its frames; its seeding line (OTM.rng(seed))
+   and two renders of one frame, a difference of zero; the sound tools' install lines, the headphones landing on the terminal; the
+   paid services plugged into the studio wall (Higgsfield, fal, Gemini, ElevenLabs, FrameThrower), the keys locked outside; Q15's
+   quote and the author's Go: a cursor rises from the author's chair and taps it, you only watch; three fresh reviewers (Claude Code
+   windows with violet bars, MK.reviewer) whose bars rise and stop under the 7.5 line, the author's chair dim beyond (laid down as one
+   layer, so the wall never shows through it); the six agents (MK.agent windows with teal role chips, as chapter 18) each taking their
+   own folder, under one team note; git show cf8ede1a --stat with its two lessons lit; the small machine beside the outline of a big
+   one, its four cores lit together (no numbers); the handbook on the shelf of five films grows one page thicker. Straight cuts
+   inside the chapter (the orange wipe is only for chapter cards). Facts: research/03 §1.5, §2, §3.3, §4.1, §6; the files named. */
 (function () {
   'use strict';
   const { W } = FILM.from(FILM.W('Want your own'));
   const { seg, clamp, lerp } = FILM;
   const eo = MKA.eo;
-  MK.add({ a_sheet: 'out/media/a/c01_dw_sheet.jpg', a_autopilot: 'out/media/a/c04_autopilot_looks.jpg', a_otm_cast: 'out/media/a/c03_otm_cast.jpg' });
+  MK.add({ a_sheet: 'out/media/a/c01_dw_sheet.jpg', a_autopilot: 'out/media/a/c04_autopilot_looks.jpg', a_otm_cast: 'out/media/a/c03_otm_cast.jpg',
+    a_ap1: 'out/media/a/c04_ap_A1_counter.jpg', a_ap2: 'out/media/a/c04_ap_A2_mirror.jpg', a_ap3: 'out/media/a/c04_ap_A3_door.jpg' });
   const T = {
     want: W('Want your own'), recipe: W("Here's the recipe"),
     s1: W('Start with one repository'), sorted: W('sorted by kind'), perProd: W('one folder per production'),
@@ -54,7 +58,7 @@
     const done = tk.reduce((a, t0) => a + seg(t, t0, t0 + 0.35), 0);
     const items = FILES.map((f, i) => ({ text: f, show: seg(t, st[i] + 0.15, st[i] + 0.5) }));
     const B = Object.assign({}, BOARD, o);
-    MKA.clipboard(c.g, B.x, B.y, B.w, B.h, { items, done, lit, glow: o.glow, slim: o.slim !== false && !o.cols, cols: o.cols, px: o.px });
+    MKA.clipboard(c.g, B.x, B.y, B.w, B.h, { items, done, lit, glow: o.glow, slim: o.slim !== false && !o.cols, cols: o.cols, px: o.px, glyph: o.glyph, glyphR: o.glyphR });
   }
   // a window or card arriving: slides up 40 px and fades in over d s from t0
   const rise = (g, t, t0, d, fn) => { const u = seg(t, t0, t0 + (d || 0.35)); if (u <= 0) return; g.save(); g.globalAlpha *= Math.min(1, u * 2); g.translate(0, (1 - eo(u)) * 40); fn(u); g.restore(); };
@@ -78,6 +82,23 @@
   }
   const REV = [[MK.REVIEWERS[0], 7.2, 'firm'], [MK.REVIEWERS[1], 7.0, 'flat'], [MK.REVIEWERS[2], 7.4, 'neutral']];   // REVIEW_preview2.md: three rounds under 7.5
   const REFS = ['claude-film.md', 'claude-game.md', 'claude-youtube.md', 'motion-graphics.md', 'ai-film.md', 'claude-blender.md'];
+  // a print of a film frame: a cream mount with a shadow (the film's own frames are prints in this film, never dark monitors)
+  function print(g, im, x, y, w, h) {
+    MKA.shadow(g, x - 14, y - 14, w + 28, h + 28, 10, 0.2); MKA.rr(g, x - 14, y - 14, w + 28, h + 28, 10); MKA.fs(g, '#F3E3C8', 4.6);
+    MK.drawImg(g, MK.img[im], x, y, w, h, 'cover'); g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.4; g.strokeStyle = MKA.C.INK; g.stroke();
+  }
+  // the finished recipe's small pictures: what each step showed (g, step i, centre, radius)
+  function stepGlyph(g, i, x, y, r) {
+    const k = r / 70, icon = n => MKA.icon(g, n, x, y, k);
+    if (i === 0) { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); MKA.fs(g, '#FFFDF6', 2.4); g.translate(x, y + 2); g.scale(r / 30, r / 30); MKA.fileIcon(g, 0, 0, 'folder'); g.restore(); }
+    else if (i === 1) icon('teach');
+    else if (i === 2) { g.beginPath(); g.arc(x, y, r, 0, 7); MKA.fs(g, '#FFFDF6', 2.4); for (let j = 0; j < 3; j++) { MKA.rr(g, x - r * 0.55, y - r * 0.5 + j * r * 0.36, r * 1.1, r * 0.28, 3); MKA.fs(g, MKA.STUDIO_COL[j * 2], 1.6); } }
+    else if (i === 3) { g.beginPath(); g.arc(x, y, r, 0, 7); MKA.fs(g, '#FFFDF6', 2.4); MKA.rr(g, x - r * 0.62, y - r * 0.4, r * 1.24, r * 0.8, 3); MKA.fs(g, '#1A1C22', 1.6);
+      for (let j = 0; j < 12; j++) { g.fillStyle = ['#C9785A', '#8A5A4A', '#B48C5E'][j % 3]; g.fillRect(x - r * 0.56 + (j % 4) * r * 0.29, y - r * 0.34 + Math.floor(j / 4) * r * 0.24, r * 0.25, r * 0.2); } }
+    else if (i === 7) { g.beginPath(); g.arc(x, y, r, 0, 7); MKA.fs(g, '#FFFDF6', 2.4); MKA.lockbox(g, x, y + r * 0.3, r / 210); }
+    else if (i === 10) { g.beginPath(); g.arc(x, y, r, 0, 7); MKA.fs(g, '#FFFDF6', 2.4); [-1, 0, 1].forEach(j => { MKA.rr(g, x + j * r * 0.5 - r * 0.24, y - r * 0.2 + Math.abs(j) * r * 0.12, r * 0.48, r * 0.4, 3); MKA.fs(g, '#1F232B', 1.4); }); }
+    else icon(['', '', '', '', 'look', 'build', 'sound', '', 'decisions', 'check', '', 'merge'][i]);
+  }
 
   FILM.seq({
     id: 'C04', title: 'Build your own', chapter: 'Build your own', from: T.want,

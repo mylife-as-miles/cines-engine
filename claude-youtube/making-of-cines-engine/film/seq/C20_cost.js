@@ -1,12 +1,15 @@
 /* C20 · COST, AND WHAT WE'D KEEP ("What did it all cost?" to "teach the handbook.")
-   In the studio: a printer on the wall, cabled to the laptop, prints the bill line by line on the voice, at the hero's eye level
-   beside him, and he reads it. The Weight of Heaven (fal about $102.45, of it references $10.89; two Lyria pieces listed $0.08
-   each; about 267 Higgsfield credits quoted; six days; on hold) is torn off and pinned to the wall; THE D-WORD prints under the
-   same slot (CapCut on free credits; 174.26 Higgsfield credits in the voice's own groups: test 20, intro and title card 60,
-   redraws of takes 2 and 3 76.5, re-voicing 17.76; the Lyria theme about $0.08; 29 hours; finished), and holds 1.5 s. Then what
-   we'd keep, on a long shelf on the studio's wall, each arriving on its rule, no words: a go card; a picture with a paperclip
-   and a struck-out film strip beside it; a code bracket with a $0 tag; the author's chair with the headphones; and the book,
-   which grows three pages (9 to 12). */
+   1. The studio (the chapter card at the standard size first): a printer on the wall, cabled to the laptop, prints The Weight of
+      Heaven's bill (fal about $102.45, of it references $10.89; two Lyria pieces $0.08 each; about 267 Higgsfield credits quoted;
+      six days; on hold) line by line on the voice, while Claude's ledger on the laptop lights the same line; you stand to the bill's
+      right and read it (brows up at the $102, wry at "on hold"); the author's chair, headphones on its seat, stands clear at the right.
+   2. A cut on "The D-Word" to the wall, closer: The Weight of Heaven's bill pinned at the left at full size (readable for ten
+      seconds), the printer at the right printing THE D-WORD's beside it (CapCut on free credits; 174.26 Higgsfield credits in the
+      voice's own groups: test 20, intro and title card 60, redraws of takes 2 and 3 76.5, re-voicing 17.76; the Lyria theme about
+      $0.08; 29 hours; finished); you between them, relieved at "free", laughing at eight cents, then looking back at the first.
+   3. A cut to what we'd keep, on a long shelf on the studio's wall, each arriving on its rule, no words: a go card, grey until the
+      author's cursor taps it on "go." (MK.cursorTap); a picture with a paperclip and a struck-out film strip beside it; a code
+      bracket with a $0 tag; the author's chair with the headphones; and the book, which grows three pages (9 to 12). */
 (function () {
   'use strict';
   const { W, Wend } = FILM.from(MKD.chapter('C20'));
@@ -26,11 +29,11 @@
   T.capcut = W('free', { after: T.dw }); T.higgs2 = W('Higgsfield', { after: T.dw }); T.intro = W('intro', { after: T.dw });
   T.only = W('only', { after: T.image }); T.fixes = W('fixes', { after: T.free });
   T.authors = W("author's", { after: T.ear }); T.earW = W('ear', { after: T.ear }); T.handbook = W('handbook', { after: T.teach });
-  T.keepW = W('keep', { after: T.keep });
+  T.keepW = W('keep', { after: T.keep }); T.go = W('go', { after: T.nothing });
   const C = MKD.C, INK = C.INK, line = MKD.line;
   const BG = '#F4C98E', SUB = '#4A4F59';
   // the hero, open-eyed: o.mood takes a face from MKC.MOODS
-  const hero = (c, o) => { const { mood, ...rest } = o; const s = rest.s || 0.6;
+  const hero = (c, o) => { const { mood, ...rest } = o; const s = rest.s || 0.6; for (const k in rest) if (rest[k] === undefined) delete rest[k];
     return c.fig('hero', Object.assign({ s, face: 1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 5) * s * 1.4 }, mood ? MKC.MOODS[mood] : {}, rest)); };
   // research/01 §5 "Costs in total"; research/02 §8 "Numbers" (the D-Word's Higgsfield lines grouped as the voice says them:
   // test 20; intro 50 + title card 10; take 2 redraws 45 + take 3 wides 31.5, which the author asked for as a redraw; re-voicing 17.76)
@@ -48,50 +51,79 @@
     { l: 'Lyria · the theme', r: '≈ $0.08', at: T.music }, { l: '29 hours', r: 'finished', b: 1, color: C.GREEN, at: T.music + 0.5 },
   ];
   const printed = (rows, t) => { let n = 0; rows.forEach((r, i) => { if (t >= r.at) n = i + clamp((t - r.at) / 0.3, 0, 1); }); return n; };
-  // the printer on the wall (its slot at y 260, centred at x 1128, cabled to the laptop); R1 is torn off on "The D-Word" and
-  // pinned up at the top right, small
-  const PX = 1128, PY = 260, PW = 744, TEAR = T.dw - 0.1, PIN = { x: 1700, y: 104, s: 0.38 };
+  // Claude's ledger on the laptop: one row per printed line, the newest lit (the bill on the wall is the 50 px copy)
+  const LEDGER = ['  fal, generation   $102.45', '    references        $10.89', '  Lyria x 2       $0.08 each', '  Higgsfield, quoted ~267 cr', '  six days          on hold'];
+  function ledger(q, sx, sy, sw, sh, t) {
+    MKD.miniTerm(q, sx, sy, sw, sh, []);
+    if (t < T.cost) return;
+    const n = printed(R1, t);
+    q.save(); q.font = '600 27px ' + MKD.MONO; q.textBaseline = 'middle';
+    MK.termRow(q, 'claude', n > 0 ? '● costs: The Weight of Heaven' : '● costs', sx + 18, sy + 74);
+    for (let i = 1; i < Math.ceil(n - 1e-6); i++) { const lit = i === Math.ceil(n - 1e-6) - 1;
+      if (lit) { q.fillStyle = 'rgba(255,224,138,0.16)'; q.fillRect(sx + 8, sy + 74 + i * 40 - 19, sw - 16, 38); }
+      MK.termRow(q, 'plain', LEDGER[i - 1], sx + 18, sy + 74 + i * 40, { color: lit ? '#FFE08A' : '#C9D1DC' }); }
+    q.restore();
+  }
+  // shot 1 (the studio, to "The D-Word"): a shorter desk and laptop at the left, the wall printer beside it (cabled to it), you to
+  // the bill's right, the author's chair clear of you at the right. Shot 2 (from "The D-Word"): the wall, closer: The Weight of
+  // Heaven's bill pinned at the left at full size, the printer at the right printing THE D-WORD's beside it; you between them.
+  const PX = 1140, PY = 270, PW = 744, CH = { x: 1766, s: 0.62 };
+  const PX2 = 1378, PY2 = 200, PIN = { x: 452, y: 196 };
 
   FILM.seq({
     id: 'C20', title: "Cost, and what we'd keep", chapter: "Cost, and what we'd keep", from: T.a, bg: BG,
     sound(S) {
       S.cue('receipt', T.woh - 0.1, { x: PX });
-      S.cue('page_flip', TEAR, { x: 1500 });
-      S.cue('receipt', T.dw + 0.25, { x: PX });
+      S.cue('page_flip', T.dw, { x: 450 });
+      S.cue('receipt', T.dw + 0.25, { x: PX2 });
       S.cue('card_land_1', T.nothing + 0.05, { x: 260 });
+      S.cue('click', T.go, { x: 300 });
       S.cue('card_land_2', T.image + 0.05, { x: 610 });
       S.cue('card_land_3', T.free + 0.05, { x: 960 });
       S.cue('warm_chord', T.earW + 0.1, { x: 1310 });
       S.cue('page_flip', T.handbook + 0.05, { x: 1660 });
     },
     shots: [
-      // ---------------------------------------------------------------- the receipts, in the studio
-      { at: T.a, name: 'the studio: a wall printer cabled to the laptop prints The Weight of Heaven\'s bill at your eye level; it is torn off and pinned up; THE D-WORD\'s prints, item by item, and holds', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.012, x: 960, y: 1012 },
+      // ---------------------------------------------------------------- The Weight of Heaven's bill, in the studio
+      { at: T.a, name: 'the studio: the wall printer, cabled to the laptop, prints The Weight of Heaven\'s bill while Claude\'s ledger lights each line on the laptop; you read it, the author\'s chair clear at the right', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.012, x: 960, y: 1012 },
         draw(c) {
           const g = c.g, t = c.t;
-          MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []),
-            chairOpts: { x: 1712, s: 0.74 }, onChair: (q, ch) => MKD.headphones(q, ch.seat[0], ch.seat[1] - 150 * 0.4, 0.4, {}) });
+          MKD.studio(c, { book: 9, deskW: 800, laptopX: 440, lw: 520, lh: 325, laptopScreen: (q, sx, sy, sw, sh) => ledger(q, sx, sy, sw, sh, t),
+            chairOpts: { x: CH.x, s: CH.s }, onChair: (q, ch) => MKD.headphones(q, ch.seat[0], ch.seat[1] - 150 * 0.36, 0.36, {}) });
           // the printer comes down on its cable once the chapter card has gone
-          const dn = seg(t, T.a + 1.75, T.a + 2.15, 'outBack'), oy = (1 - dn) * -360;
+          const dn = seg(t, T.a + 1.75, T.a + 2.15, 'outBack'), oy = (1 - dn) * -380;
           if (t > T.a + 1.75) {
-            g.save(); g.beginPath(); g.moveTo(PX - PW / 2 - 30, PY - 40 + oy); g.bezierCurveTo(PX - PW / 2 - 120, PY + 20 + oy, 900, 250, 868, 345);   // the cable to the laptop
+            g.save(); g.beginPath(); g.moveTo(PX - PW / 2 - 30, PY - 30 + oy); g.bezierCurveTo(PX - PW / 2 - 90, PY + 60 + oy, 760, 380, 706, 470);   // the cable to the laptop
             g.lineWidth = 13; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#4A4F59'; g.stroke(); g.restore();
-            // R1 on the slot until it is torn, then flying to its pin
-            const fl = seg(t, TEAR, TEAR + 0.55, 'inOutCubic');
-            if (fl <= 0) MKD.till(g, PX, PY + oy, PW, R1, { n: printed(R1, t), rh: 64 });
-            else MKD.till(g, PX, PY + oy, PW, R2, { n: printed(R2, t), rh: 62 });
-            if (fl > 0) { const s = lerp(1, PIN.s, fl), x = lerp(PX, PIN.x, fl), y = lerp(PY, PIN.y, fl) - Math.sin(fl * Math.PI) * 60;
-              g.save(); g.translate(x, y); g.rotate(lerp(0, 0.05, fl) + Math.sin(fl * Math.PI) * 0.12); g.scale(s, s); MKD.till(g, 0, 0, PW, R1, { rh: 64, slot: false }); g.restore();
-              if (fl >= 1) { g.beginPath(); g.arc(PIN.x, PIN.y - 2, 11, 0, 7); MKD.fs(g, C.RED, 3.4); } }
+            MKD.till(g, PX, PY + oy, PW, R1, { n: printed(R1, t), rh: 62 });
           }
-          // you read it, beside the paper at your eye level; a laugh at eight cents of music
-          const laugh = t > T.music && t < T.music + 0.9;
-          hero(c, { x: 1592, y: 1012, s: 0.62, face: -1, pose: laugh ? 'hand_mouth' : 'stand', expr: laugh ? 'happy' : 'neutral',
-            mood: laugh ? null : (t > T.music ? 'smile' : (t > T.credits + 0.3 && t < T.dw + 0.4 ? 'wry' : 'keen')), look: t < T.woh ? [1, -0.2] : [1, 0.15], turn: 0.35 });
-          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.75, "Cost, and what we'd keep", { x: 1180, y: 190, scale: 0.55 });
+          // you read it at your eye level: brows up at the $102, a wry look at "on hold"
+          const mood = t < T.about ? 'keen' : t < T.generation + 0.3 ? null : t < T.credits + 0.3 ? 'keen' : 'wry';
+          hero(c, { x: 1584, y: 1012, s: 0.56, face: -1, look: [1, -0.25 + 0.3 * clamp(printed(R1, t) / 6, 0, 1)], turn: 0.35, mood,
+            expr: mood ? undefined : 'surprised', nod: FILM.nod(t, [T.credits + 0.5]) * 0.4 });
+          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.75, "Cost, and what we'd keep");
+        } },
+      // ---------------------------------------------------------------- THE D-WORD's, printed beside it
+      { at: T.dw, name: 'the wall, closer: The Weight of Heaven\'s bill pinned at full size on the left; the printer on the right prints THE D-WORD\'s beside it, item by item; you between them, relieved at "free", laughing at the cents', in: { type: 'cut' }, push: { from: 1.0, to: 1.015, x: 960, y: 600 },
+        draw(c) {
+          const g = c.g, t = c.t;
+          MK.room(c, {});
+          // the cable runs from the printer's left end down to the floor (to the laptop, off to the left)
+          g.save(); g.beginPath(); g.moveTo(PX2 - PW / 2 - 30, PY2 - 30); g.bezierCurveTo(PX2 - PW / 2 - 44, PY2 + 160, 972, 700, 978, 1090);
+          g.lineWidth = 13; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#4A4F59'; g.stroke(); g.restore();
+          // The Weight of Heaven's bill, torn off and pinned (a small settle as the pin goes in), full size: it stays readable to the end
+          const pk = seg(t, T.dw, T.dw + 0.35, 'outCubic');
+          g.save(); g.translate(PIN.x, PIN.y); g.rotate(-0.015 + (1 - pk) * 0.05); g.scale(1 + (1 - pk) * 0.04, 1 + (1 - pk) * 0.04); MKD.till(g, 0, 0, PW, R1, { rh: 62, slot: false }); g.restore();
+          if (pk > 0.6) { g.beginPath(); g.arc(PIN.x, PIN.y + 6, 12, 0, 7); MKD.fs(g, C.RED, 3.4); }
+          MKD.till(g, PX2, PY2, PW, R2, { n: printed(R2, t), rh: 62 });
+          // you, between them: eyes on the new bill as it prints; relief at the free credits, a laugh at eight cents, then a look back
+          const laugh = t > T.music && t < T.music + 0.9, back = t > T.music + 1.3;
+          const mood = laugh ? null : t > T.music ? 'smile' : t > T.capcut && t < T.higgs2 + 0.2 ? 'smile' : 'keen';
+          hero(c, { x: 880, y: 1012, s: 0.5, face: back ? -1 : 1, pose: laugh ? 'hand_mouth' : 'stand', expr: laugh ? 'happy' : undefined, mood,
+            look: back ? [1, -0.45] : [1, -0.5 + 0.45 * clamp(printed(R2, t) / 9, 0, 1)], turn: 0.3, nod: FILM.nod(t, [T.capcut + 0.3]) * 0.5 });
         } },
       // ---------------------------------------------------------------- what we'd keep, on a shelf on the studio's wall
-      { at: T.keep, name: 'what we\'d keep: on a shelf, each on its rule: a go card; a picture with a paperclip, a film strip struck out; a code bracket, $0; the author\'s chair with the headphones; the book grows', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
+      { at: T.keep, name: 'what we\'d keep: on a shelf, each on its rule: a go card (tapped on "go"); a picture with a paperclip, a film strip struck out; a code bracket, $0; the author\'s chair with the headphones; the book grows', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
         draw(c) { keep(c); } },
     ],
   });
@@ -110,7 +142,7 @@
     const drop = (t0, x, fn) => { if (t < t0) return 0; const k = seg(t, t0, t0 + 0.45, 'outBack');
       g.save(); g.globalAlpha *= clamp((t - t0) / 0.15, 0, 1); g.translate(0, (1 - k) * -300); fn(x); g.restore(); return k; };
     // nothing paid without a go: the go card, on "nothing paid"
-    drop(T.nothing, SLOTS[0], x => MKD.goCard(g, x, SY - 112, 1.25));
+    drop(T.nothing, SLOTS[0], x => MKD.goCard(g, x, SY - 112, 1.25, { color: t >= T.go ? C.GREEN : '#A3A8B0' }));
     // image references only: a picture with a paperclip; on "only", a film strip beside it, struck out
     drop(T.image, SLOTS[1], x => MKD.picClip(g, x, SY - 132, 1.3, { img: 'ref_cathedral' }));
     drop(T.only - 0.05, SLOTS[1], x => { filmStrip(g, x + 100, SY - 44, 190, 74, -0.12);
@@ -126,6 +158,8 @@
     drop(T.earW, SLOTS[3], x => MKD.headphones(g, x, SY - 300 * 0.6 - 150 * 0.4, 0.4, {}));
     // after every film, teach the handbook: the book on "teach", three pages more (9 to 12) on "handbook"
     drop(T.teach - 0.05, SLOTS[4], x => MK.bookGrow(g, x, SY, 0.62, 9, seg(t, T.handbook, T.handbook + 0.45), { base: true }));
+    // the author's Go: the cursor taps the card on "go." and it turns green
+    MK.cursorTap(g, SLOTS[0] + 40, SY - 100, t, T.go, {});
     // you: turn to the shelf's left end on "keep", then look at each thing as it lands
     const at = [T.keepW, T.image, T.free, T.authors, T.teach - 0.05], i = Math.max(0, at.filter(x => t > x).length - 1);
     const lx = (SLOTS[i] - 960) / 700, face = lx < -0.05 ? -1 : 1;

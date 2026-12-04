@@ -22,12 +22,13 @@
   // (k 0..1 drops it in). s is the chair's scale.
   function chairProps(q, ch, k) {
     const s = ch.s;
-    MKD.headphones(q, ch.top[0] + 112 * s, ch.top[1] + 26 * s, 0.5 * s, { rot: 0.32 });
+    MKD.headphones(q, ch.top[0] + 176 * s, ch.top[1] - 8 * s, 0.46 * s, { rot: 0.22 });   // hung on the back's right post, clear of the canvas
     if (!(k > 0)) return;
-    q.save(); q.globalAlpha *= clamp(k * 2, 0, 1); q.translate(ch.seat[0], ch.seat[1] + 6 * s - (1 - k) * 240 * s); q.rotate(-0.06 + 0.06 * k); q.scale(s, s);
-    MKD.card(q, -170, -196, 340, 196, { r: 6 });
-    MKD.text(q, 'SCREENPLAY', 0, -150, { px: 50, weight: 900, align: 'center' });
-    for (let i = 0; i < 3; i++) MKD.line(q, -120, -96 + i * 30, 120 - (i === 2 ? 60 : 0), -96 + i * 30, 6, 'rgba(28,28,28,0.45)');
+    // the screenplay stands on the seat, below the back canvas (which keeps its own line): SCREENPLAY at 50 px at the chair's full size
+    q.save(); q.globalAlpha *= clamp(k * 2, 0, 1); q.translate(ch.seat[0], ch.seat[1] + 4 * s - (1 - k) * 240 * s); q.rotate(-0.06 + 0.06 * k); q.scale(s, s);
+    MKD.card(q, -180, -148, 360, 148, { r: 6 });
+    MKD.text(q, 'SCREENPLAY', 0, -108, { px: 50, weight: 900, align: 'center', maxW: 330 });
+    for (let i = 0; i < 2; i++) MKD.line(q, -130, -60 + i * 30, 130 - (i === 1 ? 70 : 0), -60 + i * 30, 6, 'rgba(28,28,28,0.45)');
     q.restore();
   }
   FILM.seq({
@@ -40,12 +41,12 @@
           const pk = seg(t, T.a + 0.1, T.stories + 0.3, 'outCubic'), bk = seg(t, T.claude, T.handbook + 0.25, 'outBack');
           const S = MKD.studio(c, { color: BG, book: 12,
             laptopScreen: (q, sx, sy, sw, sh) => { MKD.miniTerm(q, sx, sy, sw, sh, []);
-              if (t > T.claude) { q.save(); q.globalAlpha *= seg(t, T.claude, T.claude + 0.25); q.font = '600 44px ' + MKD.MONO; q.textBaseline = 'middle';
-                MK.termRow(q, 'claude', '● handbook: 12 pages', sx + 34, sy + 130); q.restore(); } },
+              if (t > T.claude) { q.save(); q.globalAlpha *= seg(t, T.claude, T.claude + 0.25); q.font = '600 54px ' + MKD.MONO; q.textBaseline = 'middle';
+                MK.termRow(q, 'claude', '● handbook', sx + 40, sy + 136); MK.termRow(q, 'plain', '  12 pages', sx + 40, sy + 212, { color: '#FFE08A' }); q.restore(); } },
             onChair: (q, ch) => chairProps(q, ch, pk) });
           // the book on the shelf (12 pages since chapter 20) gets its star on "handbook"
           if (bk > 0 && S.book) { const p = FILM.pop(t, T.handbook, 0.4); g.save(); g.globalAlpha *= clamp(bk * 2, 0, 1) * (p.on ? p.a : 1);
-            MK.star(g, S.book.right != null ? (S.book.left + S.book.right) / 2 : 494, S.book.top - 34 - 30 * bk, 30 * (p.on ? p.s : 1), { rot: 0.2 * (1 - bk) }); g.restore(); }
+            MK.star(g, S.book.right + 34, S.book.top + 70 - 20 * bk, 34 * (p.on ? p.s : 1), { rot: 0.2 * (1 - bk) }); g.restore(); }
           const lookChair = t < T.claude - 0.1, wave = t > T.thanks;
           c.fig('hero', Object.assign({ x: 1730, y: 1012, s: 0.66, face: -1, pose: wave ? 'wave' : 'stand', phase: t * 1.5, look: wave ? [0, 0] : lookChair ? [1, 0.3] : [1, -0.5], turn: wave ? 0 : 0.4,
             nod: FILM.nod(t, [T.stories + 0.2, T.handbook + 0.3]) * 0.4, dy: -FILM.breath(t, 6) }, face(wave)));
@@ -60,11 +61,11 @@
           MK.chip(g, 'cines-engine', X, last + 82, { px: 48, color: C.TEAL });
           MKD.text(g, 'a film by Osita Miles', X, last + 178, { px: 52, weight: 800, color: '#4A4F59', align: 'center' });
           // the small studio, from x 92 to the hero's raised hand short of x 640: the author's chair with the same two props, the book, you
-          const ch = MK.chair(g, 192, 1000, 0.58, {}); chairProps(g, ch, 1);
-          MK.book(g, 384, 1000, 0.42, { base: true, pages: 12 });
+          const ch = MK.chair(g, 196, 1000, 0.62, {}); chairProps(g, ch, 1);
+          MK.book(g, 396, 1000, 0.42, { base: true, pages: 12 });
           // a wave as the card comes up, a second smaller one at +3.8 s, a glance right towards the end screen, a nod back to you
           const wave = (lt > 1.0 && lt < 2.4) || (lt > 3.8 && lt < 4.8), glance = lt > 5.6 && lt < 7.2;
-          c.fig('hero', Object.assign({ x: 548 + 4 * Math.sin(lt * 0.6), y: 1000, s: 0.42, face: 1, pose: wave ? 'wave' : 'stand', phase: lt * (lt > 3.8 ? 1.1 : 1.5),
+          c.fig('hero', Object.assign({ x: 556 + 4 * Math.sin(lt * 0.6), y: 1000, s: 0.42, face: 1, pose: wave ? 'wave' : 'stand', phase: lt * (lt > 3.8 ? 1.1 : 1.5),
             look: glance ? [1, -0.1] : [0.1, 0.2], turn: glance ? 0.45 : 0.05 * Math.sin(lt * 0.9), nod: FILM.nod(lt, [7.7]) * 0.5, dy: -FILM.breath(t, 6),
             blinks: [T.card + 0.6, T.card + 3.2, T.card + 5.3, T.card + 8.4] }, face(wave)));
         } },

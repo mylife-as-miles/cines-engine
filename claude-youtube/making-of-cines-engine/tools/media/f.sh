@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Team member F's media (G01, "A game trailer in code"): frames, two sheets and two silent clips of Crownfall's opening
+# Team member F's media (G01, "A game trailer in code"): frames, the kit's sheet and two silent clips of Crownfall's opening
 # film, all rendered here from its own code in git (origin/main, plus one frame of the cut the game ships, commit
 # e0b131f4); the House Ealdholt opening's title layer (its tools/title.html needs no game file); and waveform pictures of
 # committed takes and sounds (pictures of the sound's shape: none of that audio is ever played in this video).
@@ -9,8 +9,9 @@
 # Measured here (4 cores, no graphics card), 4 December 2026: the whole script 68 s; of that the two clips 30 s
 #   title, 4 s (96 frames, 2 workers): 8 s        First-Born, 6 s (144 frames, 2 workers): 22 s
 # NOT made here, on purpose: any frame of the opening film's Scene 2 on main (it carries the author's painted world map),
-# the prologue, the credits cards, any picture of the game's village, and any still of the House Ealdholt trailer (none
-# exists in the repository, and none is re-created).
+# the map traced from the author's map (tools/map_demo.js: the chapter promised no map from the game), the prologue, the
+# credits cards, any picture of the game's village, and any still of the House Ealdholt trailer (none exists in the
+# repository, and none is re-created).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 R=../..                                                  # the repository root, from the production folder
@@ -25,17 +26,20 @@ I="$T/claude-game/crownfall-intro"
 
 # one frame of the film at <seconds>, as a JPEG:  frame <seconds> <out.jpg>   (the film's own tools/frame.js)
 frame() { (cd "$I" && node tools/frame.js "$1" "$T/frame.png" > /dev/null) && convert "$T/frame.png" -quality 92 "$O/$2"; }
-frame 233.5 f_title.jpg        # the title: CROWNFALL / AETHELGARD and the tagline (C23_01, 02, 19)
+frame 233.5 f_title.jpg        # the title: CROWNFALL / AETHELGARD and the tagline (C23_19)
 frame 14.0  f_triptych.jpg     # Scene 1: the Hollow King in a gold triptych (C23_09)
+frame 79.5  f_tapestry.jpg     # Scene 3: the tapestry, seven crowned figures in house colours, made of the kit's figures
+                               # and shields (C23_13: the scene the web canvas draws)
 frame 147.0 f_chess.jpg        # Scene 6: the living chess board (C23_09, 19): node tools/frame.js 147 out/a.png
 frame 92.0  f_burn.jpg         # Scene 4: line L19's picture (90.7 to 93.4 s in the final timeline): a First-Born over a
                                # burning village in snow (C23_13, 15, 20)
-frame 228.0 f_title_in.jpg     # the first frame of the title clip below (drawn under it, so a strip shows what plays)
+frame 229.2 f_title_in.jpg     # the title clip's first frame as played (srcIn 1.2: CROWN building), drawn under it
+frame 231.1 f_title_hold.jpg   # its last frame as played (the whole title, before the tagline): the next shot opens on it
 frame 88.0  f_firstborn_in.jpg # the first frame of the First-Born clip below
 
-# the kit's pieces and the map in ink, traced from the author's own map (the film's own demo tools; C23_13)
-(cd "$I" && node tools/kit_demo.js "$T/kit.png" > /dev/null) && convert "$T/kit.png" -quality 92 "$O/f_kit.jpg"
-(cd "$I" && node tools/map_demo.js "$T/map.png" > /dev/null) && convert "$T/map.png" -quality 92 "$O/f_map.jpg"
+# the kit's pieces (its own demo tool; C23_13), cropped to the figures, the rider, the shields and the banners that Scene 3
+# is made of (the sheet's left part, a seeded coast lettered AETHELGARD, is left out so nothing on screen reads as a map)
+(cd "$I" && node tools/kit_demo.js "$T/kit.png" > /dev/null) && convert "$T/kit.png" -crop 988x880+932+190 +repage -quality 92 "$O/f_kit.jpg"
 # the look before the render: a contact sheet of Scene 6, sixteen frames, all drawn in code (C23_19)
 (cd "$I" && node tools/strip.js 140 185 3 "$T/s6.png" 4 --scene 6 > /dev/null) && convert "$T/s6.png" -quality 90 "$O/f_s6_strip.jpg"
 
@@ -46,7 +50,7 @@ clip() { local t0; t0=$(date +%s)
   (cd "$I" && node tools/export.js "$T/clip/c.mp4" --workers 2 --from "$1" --to "$2" --no-audio > /dev/null)
   $FF -i "$T/clip/c.mp4" -an -c:v libx264 -preset medium -crf "$4" -pix_fmt yuv420p -movflags +faststart "$O/$3"
   echo "  $3: $(( $(date +%s) - t0 )) s"; }
-clip 228 232 f_title.mp4 20        # the title arriving: the crown, then the letters of CROWNFALL (C23_01, 02)
+clip 228 232 f_title.mp4 20        # the title arriving: the crown, then the letters of CROWNFALL (C23_02 plays 1.2 s on)
 clip 88 94 f_firstborn.mp4 24      # Scene 4: the convoy, the shadow, the First-Born, the burning village (C23_09)
 
 # ---- the cut the game ships (commit e0b131f4, when the folder was films/): its Scene 2 draws four roundels in code where

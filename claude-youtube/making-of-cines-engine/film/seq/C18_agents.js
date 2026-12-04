@@ -1,15 +1,18 @@
 /* C18 · SKILLS, AGENTS AND REVIEWS ("The handbook has changed twenty times" to "what's still short.")
    The handbook's real history (the 20 commits that touched .claude/skills/cines-engine, 19 Nov to 1 Dec, on every branch) scrolls
-   while the book thickens: the count lands on 20 by "times" and the first commit lights on "born". A team of agents (the film's
-   one cast) round a table, each with its own job and its own files; the orchestrator (a Claude Code window docked top left)
-   passes messages, saves the two real snapshot commits and runs the reviews. A fresh reviewer (one of MK.REVIEWERS, not the
-   hero's teal) walks in with a blank card at chest height, sees a contact sheet of Seven Days of No with the sound off, scores
-   the fixed rubric (that film's first round: the real scores) and fills five slots for fixes. Two reviewers' cards on one ruler,
-   the 7.5 pass line across both: the lower one counts. Seven Days of No's three rounds (7.2, 7.0, 7.4) under the 7.5 bar; its
-   thumbnail goes up on the shelf beside the gaps said plainly, and the director's chair takes the sign-off. A notebook of short
-   notes (marks, no words), then the screenplay with a line struck out. Copy this: two flat rounds, stop, a note to the chair.
-   Round 2: layouts inside x 120..1800, y 90..1000 after pushes of 1.02; no `git log` line (it would not print these rows on
-   this branch: the window is titled instead). */
+   while the book thickens: the count lands on 20 by "times" and the first commit lights on "born". The agents and reviewers are
+   Claude, so they are drawn only as small Claude Code windows (MK.agent, MK.reviewer: never faces or kit figures). A team of six
+   windows (Seven Days of No's agents, each with its role) pops in on "team", each gets its own folder and files on "owning its
+   own files"; the orchestrator (a larger Claude Code window) docks at the top, sends messages to them, saves the two real
+   snapshot commits and, on "runs the reviews", two violet reviewer windows pop out of it. A fresh reviewer: a big new window
+   slides in with its history blank beside the team's full ones, a "?" inside it on "never seen". It sees a contact sheet of
+   Seven Days of No with the sound off, scores the fixed rubric (that film's first round: the real scores) and fills five slots
+   for fixes. The lower score counts: two reviewer windows side by side, each with a level (no numbers: the rule, not a recorded
+   pair; no real pair of two reviewers' scores exists in the repo), the pass mark on both on "The", a red ring round the lower
+   on "lower", and on "counts" the higher dims while the lower is carried down to the bar. Seven Days of No's three rounds
+   (7.2, 7.0, 7.4) under the 7.5 bar; its thumbnail goes up on the shelf beside the gaps said plainly, and the director's chair
+   takes the sign-off. A notebook of short notes (marks, no words), then the screenplay with a line struck out. Copy this: two
+   flat rounds, stop, a note to the chair; the Copy card on "tell". Round 3: only the first shot comes in by the orange wipe. */
 (function () {
   'use strict';
   const { W, Wend } = FILM.from(MKD.chapter('C18'));
@@ -29,10 +32,11 @@
     end: MKD.chapter('C19'),
   };
   T.stop = W('stop', { after: W('improving', { after: T.copy }) });   // the second "stop"
+  T.lowerW = W('lower', { after: T.lower });
   const C = MKD.C, INK = C.INK, line = MKD.line, GREY = '#6A7180';
   const BG = '#BFD9D6';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.62, face: 1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 3) }, o));
-  const [REV1, REV2] = MK.REVIEWERS;   // the film's one cast of reviewers (no teal hoodie: that is the hero, "you")
+  const [REV1, REV2] = MK.REVIEWERS;   // keys only: they seed each reviewer window's rows (never passed to c.fig)
   // git log --all --format='%h %ad %s' --date=format:'%d %b' -- .claude/skills/cines-engine (the subjects shortened)
   const LOG = [
     ['678fd0e4', '1 Dec', 'Lyria lesson in the handbook'], ['4739ed3e', '1 Dec', '2D cel-animation prompt language'],
@@ -46,40 +50,26 @@
     ['b3ec2da3', '24 Nov', 'Sound bibles'], ['32eb9148', '19 Nov', 'AI Film lessons in progress'],
     ['b2f384dc', '19 Nov', 'One branch per production'], ['ddc72309', '19 Nov', 'Six studios and the cines-engine skill'],
   ];
-  // the team: Seven Days of No's agents (its README): characters, sets, engine, sound, packaging, thumbnails (the film's one cast, MK.agentFaces)
+  // the team: Seven Days of No's agents (its README: each owns its files): characters, sets, engine, sound, packaging, thumbnails
   const TEAM = MK.agentFaces.map(a => [a.who, a.role]);
-  // the table at its full size, with the band above it free for the orchestrator's window
-  const SEATS = [[330, 620], [640, 470], [1280, 470], [1590, 620], [1300, 840], [620, 840]];
-  const teamTable = (c, o) => {
+  const FILES = ['kit/pov.js', 'kit/sets.js', 'film/', 'audio/', 'publish/', 'thumbs/'];
+  const GRID = [[210, 540], [790, 540], [1370, 540], [210, 810], [790, 810], [1370, 810]], AR = 80, OW = { x: 120, y: 90, w: 1060, h: 300 };
+  // the six windows, popping in on "team" (each typing its own rows), each with its folder and files on "owning its own files"
+  function team(c, dim) {
     const g = c.g, t = c.t;
-    g.beginPath(); g.ellipse(960 + 10, 724, 470, 165, 0, 0, 7); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill();
-    g.beginPath(); g.ellipse(960, 710, 470, 165, 0, 0, 7); MKD.fs(g, C.WOOD, 4.6);
-    g.beginPath(); g.ellipse(960, 702, 440, 146, 0, 0, 7); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.25)'; g.stroke();
-    // the team note, pinned to the table
-    g.save(); g.translate(960, 700); g.rotate(-0.04); MKD.card(g, -170, -100, 340, 210, { title: 'TEAM NOTE', band: C.ORANGE, bandH: 66, titlePx: 44, titleAlign: 'center' });
-    for (let i = 0; i < 3; i++) line(g, -130, 0 + i * 34, 130 - (i === 2 ? 70 : 0), 0 + i * 34, 6, 'rgba(28,28,28,0.5)');
-    g.beginPath(); g.arc(0, -108, 14, 0, 7); MKD.fs(g, C.RED, 3.4); g.restore();
     TEAM.forEach(([who, role], i) => {
-      const [x, y] = SEATS[i], tin = (o.t0 || -1e9) + i * 0.16; if (t < tin) return;
-      const k = seg(t, tin, tin + 0.35, 'outCubic');
-      g.save(); g.globalAlpha *= k; g.translate(0, (1 - k) * 40);
-      if (o.files && t > o.files + i * 0.1) { const fx = x + (x < 960 ? 120 : -120), fy = y + 50; MKD.rr(g, fx - 46, fy - 30, 92, 70, 8); MKD.fs(g, '#F6D58E', 3.4); MKD.rr(g, fx - 46, fy - 42, 40, 16, 5); MKD.fs(g, '#F6D58E', 3); }
-      const look = o.lookAt ? [(o.lookAt[0] - x) / 600, (o.lookAt[1] - y) / 600] : [(960 - x) / 600, (700 - y) / 400];
-      MK.agent(c, who, x, y, 92, role, { px: 44, look, expr: o.expr || 'neutral' });
+      const [x, y] = GRID[i], tin = T.team + i * 0.12; if (t < tin) return;
+      const k = seg(t, tin, tin + 0.35, 'outBack');
+      g.save(); g.globalAlpha *= clamp(k * 2, 0, 1) * (1 - 0.45 * (dim || 0)); g.translate(x, y); g.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); g.translate(-x, -y);
+      MK.agent(g, who, x, y, AR, role, { px: 48, work: seg(t, tin + 0.2, tin + 1.4) });
+      g.restore();
+      const fk = seg(t, T.owning + i * 0.1, T.owning + 0.35 + i * 0.1, 'outCubic'); if (fk <= 0) return;
+      g.save(); g.globalAlpha *= clamp(fk * 2, 0, 1) * (1 - 0.45 * (dim || 0)); g.translate((1 - fk) * -30, 0);
+      const fx = x + AR * 1.1 + 52, fy = y - 8; MKD.rr(g, fx - 34, fy - 24, 68, 52, 6); MKD.fs(g, '#F6D58E', 3.4); MKD.rr(g, fx - 34, fy - 34, 30, 14, 4); MKD.fs(g, '#F6D58E', 3);
+      MKD.text(g, FILES[i], fx + 50, fy + 2, { px: 48, weight: 800 });
       g.restore();
     });
-  };
-  // a reviewer's card: a ten-step ruler with a level on it (no numbers: the rule, not a recorded pair), the pass line at 7.5
-  const scoreCard = (g, x, y, v, col, o) => {
-    o = o || {}; const w = 260, h = 330; g.save(); g.translate(x, y); g.rotate(o.rot || 0);
-    MKD.card(g, -w / 2, -h / 2, w, h, { r: 16 });
-    const y0 = h / 2 - 30, y1 = -h / 2 + 30, Y = u => lerp(y0, y1, u);
-    for (let i = 0; i <= 10; i++) line(g, -w / 2 + 26, Y(i / 10), -w / 2 + (i % 5 === 0 ? 70 : 54), Y(i / 10), i % 5 === 0 ? 5 : 3.4, '#4A4F59');
-    line(g, -w / 2 + 26, Y(0), -w / 2 + 26, Y(1), 4.6, '#4A4F59');
-    const top = Y(v * (o.k == null ? 1 : o.k)); MKD.rr(g, -20, top, 110, y0 - top, 10); MKD.fs(g, col, 3.4);
-    if (o.veil > 0) { g.globalAlpha *= o.veil; MKD.rr(g, -w / 2, -h / 2, w, h, 16); g.fillStyle = o.veilColor || '#BFD9D6'; g.fill(); }
-    g.restore();
-  };
+  }
 
   FILM.seq({
     id: 'C18', title: 'Skills, agents and reviews', chapter: 'Skills, agents and reviews', from: T.a, bg: BG,
@@ -87,10 +77,12 @@
       S.cue('page_flip', T.born, { x: 1500 });
       S.cue('send', T.passes + 0.2, { x: 960 });
       S.cue('camera_shutter', T.saves + 0.15, { x: 960 });
-      S.cue('footsteps', T.reviewers + 0.1, { x: 1500, n: 3 });
+      S.cue('pop', T.runs + 0.15, { x: 1500 });
+      S.cue('whoosh', T.reviewers + 0.05, { x: 1500 });
+      S.cue('click', T.lowerW + 0.05, { x: 1360 });
       S.cue('wrong', T.failed + 0.3, { x: 960 });
       S.cue('stamp_yes', T.signed + 0.1, { x: 1500 });
-      S.cue('whoosh', T.tell + 0.1, { x: 1300 });
+      S.cue('whoosh_2', T.tell + 0.1, { x: 1300 });
     },
     shots: [
       // ---------------------------------------------------------------- the handbook's history
@@ -106,45 +98,46 @@
           if (shown > 0) { g.save(); if (settle && settle.on) { g.translate(1640, 470); g.scale(settle.sx, settle.sy); g.translate(-1640, -470); }
             MKD.text(g, String(shown), 1640, 470, { px: 150, weight: 900, align: 'center', color: shown === LOG.length ? C.GOLD : '#FFFFFF', outline: 16 }); g.restore();
             MKD.text(g, shown === 1 ? 'change' : 'changes', 1640, 575, { px: 56, weight: 900, align: 'center' }); }
-          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.8, 'Skills, agents and reviews', { x: 960, y: 170, scale: 0.5 });
+          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.8, 'Skills, agents and reviews');
         } },
-      // ---------------------------------------------------------------- the team
-      { at: T.big, name: 'a team of agents round a table, each with its job and its own files; the team note pinned', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 600 },
+      // ---------------------------------------------------------------- the team and the orchestrator (one shot)
+      { at: T.big, name: 'a team of six Claude Code windows, each with its role, its folder and files; the orchestrator window docks at the top, sends messages, saves the two snapshots, and two reviewer windows pop out of it', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#F6D7B0');
-          teamTable(c, { t0: T.big + 0.1, files: T.owning });
-        } },
-      { at: T.orch, name: 'the orchestrator (a Claude Code window docked top left) passes messages, saves the snapshots, runs the reviews', in: 'cut', push: { from: 1.02, to: 1.03, x: 960, y: 600 },
-        draw(c) {
-          const g = c.g, t = c.t; MKD.bg(c, '#F6D7B0');
-          teamTable(c, { files: -1e9, lookAt: [560, 220] });
-          MKD.slideIn(g, t, T.orch, -80, 0, () => MKD.term(g, 120, 90, 1200, 260, { t, title: 'Claude Code · orchestrator', px: 36, rows: [
-            { text: '9d9d2ea9 Seven days of no: work in progress', at: T.saves + 0.1, color: C.GOLD, lit: t > T.saves + 0.1 },
-            { text: '233c8497 Firstborn: work in progress', at: T.saves + 0.55, color: C.GOLD, lit: t > T.saves + 0.55 } ] }), 0.35);
-          // messages: envelopes between the window and the agents
+          team(c);
+          // the orchestrator: a larger Claude Code window slides in at the top on "One orchestrator"
+          MKD.slideIn(g, t, T.orch, -80, 0, () => MKD.term(g, OW.x, OW.y, OW.w, OW.h, { t, title: 'Claude Code · orchestrator', px: 36, rows: [
+            { who: 'claude', text: 'messages to the six agents', at: T.passes, lit: t > T.passes && t < T.saves },
+            { text: '9d9d2ea9 Seven days of no: work in progress', at: T.saves + 0.1, color: C.GOLD, lit: t > T.saves + 0.1 && t < T.runs },
+            { text: '233c8497 Firstborn: work in progress', at: T.saves + 0.55, color: C.GOLD, lit: t > T.saves + 0.55 && t < T.runs },
+            { who: 'claude', text: 'reviews: two fresh reviewers', at: T.runs + 0.05, lit: t > T.runs + 0.05 } ] }), 0.35);
+          // messages: envelopes between the orchestrator and the agents
           if (t > T.passes - 0.1 && t < T.saves + 0.4) for (let i = 0; i < 6; i++) {
-            const u = ((t - T.passes + i * 0.27) % 1.1) / 1.1; if (u < 0 || (t - T.passes + i * 0.27) < 0) continue;
-            const [ax, ay] = SEATS[i], out = i % 2 === 0, wx = 610, wy = 360;
-            const x = out ? lerp(wx, ax, u) : lerp(ax, wx, u), y = out ? lerp(wy, ay - 60, u) : lerp(ay - 60, wy, u);
+            const lt = t - T.passes + i * 0.27; if (lt < 0) continue; const u = (lt % 1.1) / 1.1;
+            const [ax, ay] = GRID[i], out = i % 2 === 0, wx = 650, wy = OW.y + OW.h;
+            const x = out ? lerp(wx, ax, u) : lerp(ax, wx, u), y = out ? lerp(wy, ay - AR, u) : lerp(ay - AR, wy, u);
             g.save(); g.translate(x, y); g.rotate(0.1 * Math.sin(u * 6)); MKD.rr(g, -36, -24, 72, 48, 6); MKD.fs(g, '#FFFFFF', 3.4); g.beginPath(); g.moveTo(-36, -24); g.lineTo(0, 4); g.lineTo(36, -24); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); g.restore();
           }
-          // the reviews: a clipboard lands beside the window
-          MKD.slideIn(g, t, T.runs + 0.1, 0, -60, () => { MKD.rr(g, 1450, 100, 180, 240, 14); MKD.fs(g, '#C9A26B', 4.6); MKD.rr(g, 1470, 130, 140, 196, 6); MKD.fs(g, '#FFFFFF', 3); MKD.rr(g, 1505, 88, 70, 30, 8); MKD.fs(g, '#8E949E', 3.4); for (let i = 0; i < 4; i++) { MKD.tick(g, 1498, 162 + i * 42, 12); line(g, 1520, 162 + i * 42, 1590, 162 + i * 42, 5, 'rgba(28,28,28,0.5)'); } });
+          // the reviews: two violet reviewer windows pop out of the orchestrator's right edge on "runs the reviews"
+          [[REV1, 1390], [REV2, 1650]].forEach(([who, x], i) => { const t0 = T.runs + 0.1 + i * 0.18; if (t < t0) return;
+            const k = seg(t, t0, t0 + 0.45, 'outBack'); g.save(); g.globalAlpha *= clamp(k * 2, 0, 1);
+            const px = lerp(OW.x + OW.w - 60, x, k), py = lerp(OW.y + 150, 200, k); g.translate(px, py); g.scale(0.4 + 0.6 * k, 0.4 + 0.6 * k); g.translate(-px, -py);
+            MK.reviewer(g, who, px, py, 0.7, { work: 0 }); g.restore(); });
+          if (t > T.runs + 0.6) MKD.slideIn(g, t, T.runs + 0.6, 0, 20, () => MK.chip(g, 'reviewers', 1520, 330, { px: 48, color: '#5A4A78' }));
         } },
       // ---------------------------------------------------------------- a fresh reviewer
-      { at: T.reviewers, name: 'a fresh reviewer walks in with a blank card held at the chest; you wave them in', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 600 },
+      { at: T.reviewers, name: 'a fresh reviewer: a new Claude Code window slides in, its history blank beside the team\'s full windows; a "?" inside it on "never seen"; you point it out', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
-          const wk = FILM.walk(t, T.reviewers + 0.05, T.never + 0.3, 2150, 1400, { s: 0.7 });
-          const R = c.fig(REV1, { x: wk.x, y: 1000, s: 0.7, face: -1, pose: wk.moving ? 'walk' : 'hold_card', walk: wk.walk, expr: 'neutral', look: wk.moving ? [1, 0] : [0.5, 0.15], turn: wk.moving ? 0 : 0.3 });
-          // the blank card, held at the chest under the chin
-          const hd = ART.head(REV1, R), cy = hd.y + hd.r + (wk.moving ? 110 : 90);
-          g.save(); g.translate(wk.x - (wk.moving ? 70 : 20), cy); g.rotate(wk.moving ? 0.06 : -0.04); MKD.rr(g, -100, -70, 200, 140, 12); MKD.fs(g, '#FFFFFF', 4.6); g.restore();
-          const waving = t > T.reviewers + 0.6 && t < T.never;   // eyes shut only in the wave; open to read the blank card
-          hero(c, Object.assign({ x: 500, y: 1000, s: 0.7, pose: waving ? 'wave' : 'stand', phase: t * 1.6, look: [1, 0], turn: 0.5, blinks: [T.never + 0.4] }, waving ? { expr: 'happy' } : MKC.MOODS.smile));
-          // the work, under a cloth: they have never seen it
-          MKD.card(g, 760, 260, 380, 300, { fill: '#2E323A' }); g.beginPath(); g.moveTo(740, 270); g.quadraticCurveTo(950, 210, 1160, 270); g.lineTo(1180, 600); g.quadraticCurveTo(950, 640, 720, 600); g.closePath(); MKD.fs(g, '#C9B8E0', 4.6);
-          MKD.slideIn(g, t, T.never, 0, 30, () => MKD.text(g, '?', 950, 440, { px: 150, weight: 900, color: '#FFFFFF', align: 'center', outline: 16 }));
+          // the team's windows, full of the work they have seen
+          [[TEAM[0][0], 250, 330], [TEAM[2][0], 520, 330], [TEAM[3][0], 385, 560]].forEach(([who, x, y]) => MK.agent(g, who, x, y, 82, null, { work: 1 }));
+          MK.chip(g, 'the team', 385, 760, { px: 48, color: MK.AGENT_CHIP });
+          // the fresh reviewer: a new window slides in from the right, nothing typed in it yet
+          const k = seg(t, T.reviewers + 0.05, T.reviewers + 0.7, 'outCubic'), rx = lerp(2400, 1420, k);
+          MK.reviewer(g, REV1, rx, 460, 2.2, { work: 0, role: 'fresh reviewer', px: 48, chipS: 1, upper: false });
+          MKD.popAt(g, t, T.never, rx, 500, () => MKD.text(g, '?', rx, 500, { px: 190, weight: 900, color: '#FFFFFF', align: 'center', outline: 18 }));
+          const pointing = t > T.reviewers + 0.7;
+          hero(c, Object.assign({ x: 930, y: 1000, s: 0.6, face: 1, pose: pointing ? 'point' : 'stand', look: [1, -0.25], turn: 0.4, blinks: [T.never + 0.5] }, MKC.MOODS[t > T.never ? 'keen' : 'smile']));
         } },
       // ---------------------------------------------------------------- picture alone, the fixed list, five fixes
       { at: T.they, name: 'the picture alone first (a contact sheet of Seven Days of No, sound off), its fixed rubric (round one), five slots for fixes', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 540 },
@@ -172,26 +165,35 @@
           });
         } },
       // ---------------------------------------------------------------- the lower score counts
-      { at: T.lower, name: 'two reviewers hold up their cards on one ruler; the pass line crosses both; the lower one counts', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
+      { at: T.lower, name: 'two reviewer windows side by side, each with its level; the pass mark on both on "The", a red ring round the lower on "lower"; on "counts" the higher dims and the lower is carried down to the bar', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
-          // the rule, not a recorded pair of scores: the levels carry no numbers; the 7.5 line from the next shot crosses both
-          const R = [[REV1, 420, 0.86, C.GREEN], [REV2, 1500, 0.5, C.ORANGE]], CY = 560, cards = [];
-          const cnt = seg(t, T.counts - 0.1, T.counts + 0.3);
+          // the rule, not a recorded pair: the levels carry no numbers (no real pair of two reviewers' scores exists to show)
+          const P = 0.75, TW = 300, TH = 50, cnt = seg(t, T.counts - 0.05, T.counts + 0.35), pk = seg(t, T.lower + 0.1, T.lower + 0.4);
+          const R = [[REV1, 560, 0.88, C.GREEN], [REV2, 1360, 0.6, C.ORANGE]], WY = 380, LY = 450;
           R.forEach(([who, x, v, col], i) => {
-            const up = seg(t, T.lower + 0.1 + i * 0.2, T.lower + 0.45 + i * 0.2, 'outBack');
-            c.fig(who, { x, y: 1000, s: 0.78, face: i ? -1 : 1, pose: 'hold_card', look: [i ? -0.4 : 0.4, 0.1], turn: 0.25, expr: i ? (t > T.counts ? 'firm' : 'neutral') : 'happy' });
-            const cx = x + (i ? -260 : 260);
-            if (up <= 0) return;
-            g.save(); g.globalAlpha *= clamp(up * 2, 0, 1);
-            g.translate(cx, CY); const sc = 1.12 * (0.6 + 0.4 * up) * (i === 1 ? 1 + 0.06 * cnt : 1); g.scale(sc, sc); g.translate(-cx, -CY);
-            scoreCard(g, cx, CY, v, col, { k: up, rot: i ? 0.04 : -0.04, veil: i === 0 ? 0.6 * cnt : 0 }); g.restore();
-            cards.push(cx);
+            g.save(); if (i === 0) g.globalAlpha *= 1 - 0.6 * cnt;
+            MK.reviewer(g, who, x, WY, 1.7, { work: 0 });
+            const x0 = x - TW / 2, fill = seg(t, T.lower + i * 0.1, T.lower + 0.35 + i * 0.1, 'outCubic');
+            MKD.rr(g, x0, LY - TH / 2, TW, TH, 12); MKD.fs(g, '#343A45', 3.4);
+            if (fill > 0) { MKD.rr(g, x0, LY - TH / 2, Math.max(TH, TW * v * fill), TH, 12); MKD.fs(g, col, 3.4); }
+            if (pk > 0) { g.globalAlpha *= pk; g.setLineDash([10, 8]); line(g, x0 + TW * P, LY - TH / 2 - 22, x0 + TW * P, LY + TH / 2 + 22, 6, '#FFFFFF'); g.setLineDash([]); }
+            g.restore();
           });
-          // the pass line, across both cards: the ruler's 7.5 of 10 (0.75 up the card's scale)
-          const pk = seg(t, T.lower + 0.7, T.lower + 1.1, 'inOutCubic');
-          if (pk > 0 && cards.length === 2) { const ly = CY + 1.12 * (135 - 0.75 * 270); g.setLineDash([22, 14]); line(g, 545, ly, lerp(545, 1400, pk), ly, 7, C.GREEN); g.setLineDash([]);
-            if (pk >= 1) MKD.text(g, 'pass', 960, ly - 46, { px: 52, weight: 900, color: C.GREEN, align: 'center' }); }
+          // the lower one, ringed in red on "lower"
+          const rk = seg(t, T.lowerW, T.lowerW + 0.3);
+          if (rk > 0) { g.save(); g.beginPath(); g.ellipse(1360, LY, TW / 2 + 64, TH / 2 + 42, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * rk); g.lineWidth = 9; g.strokeStyle = C.RED; g.lineCap = 'round'; g.stroke(); g.restore(); }
+          // on "counts", the lower level is carried down to the bar: the pass mark across it, the level short of it
+          const BX = 460, BW = 1000, BY = 860;
+          const bk = seg(t, T.counts, T.counts + 0.5, 'inOutCubic');
+          if (bk > 0) {
+            g.save(); g.globalAlpha *= clamp(bk * 3, 0, 1); MKD.rr(g, BX, BY - 36, BW, 72, 16); MKD.fs(g, '#FFFFFF', 4.6);
+            g.setLineDash([22, 14]); line(g, BX + BW * P, BY - 70, BX + BW * P, BY + 70, 7, C.GREEN); g.setLineDash([]);
+            MKD.text(g, 'pass', BX + BW * P, BY - 106, { px: 52, weight: 900, color: C.GREEN, align: 'center' }); g.restore();
+            // the orange level flies from the ringed window down into the bar
+            const lx = lerp(1360 - TW / 2, BX, bk), ly = lerp(LY, BY, bk), lw = lerp(TW * 0.6, BW * 0.6, bk), lh = lerp(TH, 56, bk);
+            MKD.rr(g, lx, ly - lh / 2, lw, lh, 12); MKD.fs(g, C.ORANGE, 4);
+          }
         } },
       // ---------------------------------------------------------------- Seven Days of No: three rounds under the bar
       { at: T.seven, name: 'Seven Days of No: its thumbnail; three rounds, 7.2, 7.0, 7.4, under the 7.5 bar', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 1200, y: 560 },
@@ -215,7 +217,7 @@
           });
         } },
       // ---------------------------------------------------------------- shipped, gaps said plainly, signed off
-      { at: T.shipped, name: 'its thumbnail goes up on the shelf, beside the gaps said plainly; the director\'s chair takes the sign-off', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 900, y: 540 },
+      { at: T.shipped, name: 'its thumbnail goes up on the shelf, beside the gaps said plainly; the director\'s chair takes the sign-off', in: 'cut', push: { from: 1.0, to: 1.02, x: 900, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           // the shelf of finished explainers
@@ -230,7 +232,7 @@
           hero(c, { x: 1730, y: 1000, s: 0.6, face: -1, pose: t > T.signed + 0.3 ? 'clap' : 'stand', t, look: [1, 0.2], turn: 0.3, expr: t > T.signed ? 'happy' : 'neutral', blinks: [T.shipped + 1.0] });
         } },
       // ---------------------------------------------------------------- notes between sessions; the screenplay is not law
-      { at: T.between, name: 'short notes fill a big notebook (marks only); it slides aside for the screenplay, a line struck out', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 560 },
+      { at: T.between, name: 'short notes fill a big notebook (marks only); it slides aside for the screenplay, a line struck out', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#F4C98E');
           // the desk top
@@ -245,7 +247,7 @@
             g.restore(); }
         } },
       // ---------------------------------------------------------------- copy this
-      { at: T.copy, name: 'Copy this: two flat rounds on a chart; stop; a note card goes to the director\'s chair', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 450 },
+      { at: T.copy, name: 'Copy this: two flat rounds on a chart; stop; a note card goes to the director\'s chair', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 450 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#F6D7B0');
           // the chart: rounds along, the score up; two rounds that stop improving
@@ -259,14 +261,14 @@
           P.forEach((v, i) => { if (k * 3 - i + 1 > 0.95 || i === 0) { g.beginPath(); g.arc(X(i), Y(v), 18, 0, 7); MKD.fs(g, i >= 2 ? C.ORANGE : C.TEAL, 4); MKD.text(g, 'round ' + (i + 1), X(i), Y0 + 46, { px: 44, weight: 800, align: 'center', color: '#4A4F59' }); } });
           if (t > T.two + 0.8) { MKD.rr(g, X(2) - 50, Y(0.7) - 60, X(3) - X(2) + 100, 120, 30); g.lineWidth = 7; g.strokeStyle = C.RED; g.stroke(); }
           // stop
-          MKD.popAt(g, t, T.stop, 1010, 250, () => { g.save(); g.translate(1010, 250); g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(Math.cos(a) * 100, Math.sin(a) * 100); } g.closePath(); MKD.fs(g, C.RED, 5); MKD.text(g, 'STOP', 0, 4, { px: 52, weight: 900, color: '#FFFFFF', align: 'center' }); g.restore(); });
+          MKD.popAt(g, t, T.stop, 1010, 170, () => { g.save(); g.translate(1010, 170); g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(Math.cos(a) * 92, Math.sin(a) * 92); } g.closePath(); MKD.fs(g, C.RED, 5); MKD.text(g, 'STOP', 0, 4, { px: 52, weight: 900, color: '#FFFFFF', align: 'center' }); g.restore(); });
           // the note to the author's chair
           const ch = MK.chair(g, 1610, 790, 0.85, {});
           const nk = seg(t, T.tell, T.tell + 0.8, 'inOutCubic');
           if (nk > 0) MKD.note(g, lerp(1040, ch.seat[0], nk), lerp(420, ch.seat[1] - 40, nk) - Math.sin(nk * Math.PI) * 140, 0.8, { rot: lerp(-0.4, 0.05, nk) });
           const toChair = t > T.tell - 0.2;
           hero(c, { x: 1300, y: 790, s: 0.5, face: toChair ? 1 : -1, pose: t > T.stop && t < T.tell ? 'no' : toChair ? 'point' : 'stand', look: toChair ? [1, 0.3] : [1, -0.2], turn: 0.35, expr: t > T.stop - 0.1 && t < T.tell ? 'firm' : 'neutral', blinks: [T.copy + 1.0, T.two + 0.9] });
-          MK.copyCard(c, "Two flat rounds? Stop. Say what's short.", T.copy, T.end - 0.05);
+          MK.copyCard(c, "Two flat rounds? Stop. Say what's short.", T.tell, T.end - 0.05);
         } },
     ],
   });

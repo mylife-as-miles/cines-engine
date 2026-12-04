@@ -71,19 +71,27 @@
     g.save(); g.globalAlpha *= a; MKA.shadow(g, x, y, w, h, 24, 0.16); MKA.rr(g, x, y, w, h, 24); MKA.fs(g, PAPER, 4.6); g.restore();
     list.forEach((cn, i) => MKA.counter(g, x + 50, y + gap * (i + 0.5) + (h - gap * list.length) / 2, Object.assign({ k: seg(t, cn.t0, cn.t0 + 0.5), px: 104 }, cn)));
   }
-  const LAP = { cx: 1130, deskY: 860, sw: 960 };   // the big laptop of the twist (its screen: x 650, y 243.6, 960 x 540)
+  // The twist is chapter 1's desk itself (MKA.deskScene), the camera close on its laptop so the 370 px screen fills LAP_RECT
+  // (960 x 540 at 650, 244, where the clip plays); you stand in front of it at the left, drawn in frame space. "So we gave it" then
+  // opens the same camera out to the whole desk, so the cut at 40.70 changes nothing.
   const LAP_RECT = [650, 244, 960, 540];
-  function bigDesk(c, o) {
-    const g = c.g; MKA.studio(c);
-    c.fig('hero', Object.assign({ x: 330, y: 1062, s: 0.9, face: 1, pose: 'stand', expr: 'neutral', turn: 0.55, look: [1, 0.05] }, o.hero || {}));
-    MKA.desk(g, 520, LAP.deskY, 1240, 1080 + 60);
-    return MKA.laptop(g, LAP.cx, LAP.deskY, LAP.sw, { content: o.screen });
+  function lapCam() {   // the camera that puts the desk laptop's screen on LAP_RECT (MK.laptop's geometry, from MKA.DESK)
+    const D = MKA.DESK, sw = D.laptop.sw, sh = sw * 0.5625, b = Math.max(12, sw * 0.035), baseH = Math.max(18, sw * 0.05);
+    const rx = D.laptop.cx - sw / 2, ry = D.y - baseH - (sh + 2 * b) + 4 + b, z = LAP_RECT[2] / sw;
+    return { x: rx + (960 - LAP_RECT[0]) / z, y: ry + (540 - LAP_RECT[1]) / z, zoom: z };
   }
-  // what Claude gets: the contact sheet's twelve tiles and a flat waveform (k: the film turning into them; wv: the wave)
+  const BIG_HERO = { x: 330, y: 1062, s: 0.9 };   // you, in front of the desk, in frame space
+  function bigDesk(c, o) {
+    const L = lapCam(); c.camera({ x: L.x, y: L.y, zoom: L.zoom });
+    MKA.deskScene(c, { hero: false, screen: o.screen });
+    c.reset(); c.fig('hero', Object.assign({ x: BIG_HERO.x, y: BIG_HERO.y, s: BIG_HERO.s, face: 1, pose: 'stand', expr: 'neutral', turn: 0.55, look: [1, 0.05] }, o.hero || {}));
+  }
+  // what Claude gets: the contact sheet's twelve tiles and a flat waveform (k: the film turning into them; wv: the wave). The
+  // sheet's ground comes with the tiles, so the film is replaced tile by tile, never blacked out at once
   function whatClaudeGets(gg, r, k, wv) {
     if (k < 1) MK.drawImg(gg, MK.img.a_dw_058, r.x, r.y, r.w, r.h, 'cover');
     gg.fillStyle = `rgba(17,20,26,${k})`; gg.fillRect(r.x, r.y, r.w, r.h);
-    MKA.sheet(gg, r.x, r.y, r.w, { tiles: 12 * k, bare: true });
+    MKA.sheet(gg, r.x, r.y, r.w, { tiles: 12 * k, bare: true, ground: k });
     if (wv > 0) { gg.save(); gg.beginPath(); gg.rect(r.x, r.y, r.w * wv, r.h); gg.clip(); MKA.wave(gg, r.x + r.w * 0.03, r.y + r.h * 0.885, r.w * 0.94, r.h * 0.15, { data: WAVE, color: '#8D97A8' }); gg.restore(); }
   }
 
@@ -96,7 +104,7 @@
       S.cue('page_flip', T.osita, { x: 560 }); S.cue('page_flip', T.both, { x: 1400 });
       S.cue('card_land_1', T.wroteW + 0.3, { x: 470 }); S.cue('card_land_2', T.built + 0.3, { x: 1390 }); S.cue('card_land_3', T.mixing + 0.3, { x: 500 }); S.cue('ding', T.checking + 0.3, { x: 1400 });
       S.cue('click', T.holdEnd - 0.1, { x: 960 });
-      S.cue('ding', T.finW + 0.3, { x: 1640 });
+      S.cue('ding', T.finished + 0.3, { x: 1640 });
       S.cue('glitch', T.cant + 0.1, { x: 1130 });
       S.cue('thud', T.eyes + 0.38, { x: 670 }); S.cue('thud', T.ears + 0.38, { x: 1100 }); S.cue('thud', T.handbook + 0.38, { x: 1345 });
       S.cue('whoosh_2', T.how, { x: 960 });
@@ -116,7 +124,7 @@
           MKA.poster(g, 'a_poster_woh', P[0].x, P[0].y, P[0].w, P[0].h, { title: 'THE WEIGHT OF HEAVEN', titlePx: 48, dy: posterDrop(t, T.two + 0.05), a: t < T.two + 0.05 ? 0 : 1 });
           MKA.poster(g, 'a_poster_dw', P[1].x, P[1].y, P[1].w, P[1].h, { title: 'THE D-WORD', titlePx: 48, dy: posterDrop(t, T.films + 0.2), a: t < T.films + 0.2 ? 0 : 1 });
         } },
-      { at: T.osita, name: 'Osita\'s two stories: the screenplay\'s title page, then the D-Word treatment\'s', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
+      { at: T.osita, name: 'Osita\'s two stories: the screenplay\'s title page, then the D-Word treatment\'s', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
           const t = c.t, g = c.g; c.set('plain', { color: '#BFD9D6' });
           // the title page, re-set at screen size: the page's own words, layout and typeface family; the name lit on the name
@@ -143,7 +151,7 @@
           MKA.text(g, "the author's treatment", 1430, 802, { px: 56, w: 800, align: 'center', color: '#2D3340' });
           g.restore();
         } },
-      { at: T.wrote, name: 'a desk of Claude\'s real working files lands: take 5\'s prompt, take 10\'s fix script, the D-Word\'s mix, a contact sheet', in: { type: 'wipe', dir: 'left' },
+      { at: T.wrote, name: 'a desk of Claude\'s real working files lands: take 5\'s prompt, take 10\'s fix script, the D-Word\'s mix, a contact sheet', in: { type: 'cut' },
         draw(c) {
           const t = c.t, g = c.g; woodTop(c);
           placed(g, land(t, T.wroteW), 490, 325, -0.03, () => MKA.card(g, 100, 90, 780, 470, { title: 'AUTEUR VIDEO PROMPT' }, (gg, x, y, w) => {
@@ -155,7 +163,7 @@
           const sk = land(t, T.checking);
           placed(g, sk, 1400, 790, -0.02, () => { const r = MKA.sheet(g, 1030, 640, 740, {}); for (let i = 0; i < 12; i++) MKA.tick(g, r.x + (i % 4 + 0.78) * r.w / 4, r.y + (Math.floor(i / 4) + 0.3) * r.h / 3, 0.8, seg(t, T.checking + 0.3 + i * 0.07, T.checking + 0.5 + i * 0.07)); });
         } },
-      { at: T.first, name: 'The Weight of Heaven\'s numbers roll up on a panel beside its poster', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
+      { at: T.first, name: 'The Weight of Heaven\'s numbers roll up on a panel beside its poster', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
           MKA.poster(g, 'a_poster_woh', 150, 260, 700, 394, { title: 'THE WEIGHT OF HEAVEN', titlePx: 50 });
@@ -176,7 +184,7 @@
           g.restore(); MKA.pause(g, 960, 470, 1, seg(t, T.hold + 0.05, T.hold + 0.45));
           MK.chip(g, 'THE WEIGHT OF HEAVEN', 960, 870, { px: 48, color: MKA.C.TEAL });
         } },
-      { at: T.second, name: 'The D-Word\'s numbers roll up on a panel beside its poster', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
+      { at: T.second, name: 'The D-Word\'s numbers roll up on a panel beside its poster', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
           MKA.poster(g, 'a_poster_dw', 1080, 260, 700, 394, { title: 'THE D-WORD', titlePx: 50 });
@@ -191,10 +199,11 @@
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c); MKA.clipStill(c, c.shot.clips[0], 'a_stan_typing', { bezel: 'monitor' }); MK.chip(g, 'THE D-WORD', 760, 950, { px: 48, color: '#B23A30' });
           // the D-Word's answer to the pause: a tick, outside the picture (the video lands over the clip's rect)
-          const k = seg(t, T.finW, T.finW + 0.35); if (k > 0) {
+          // it lands on "It's" and the tick draws in 0.2 s, so it holds whole (never a half-drawn V) until the cut
+          const k = seg(t, T.finished, T.finished + 0.3); if (k > 0) {
             const e = MKA.eo(k), s = 0.6 + 0.4 * e; g.save(); g.translate(1650, 520); g.scale(s, s); g.globalAlpha *= clamp(k * 3, 0, 1);
             g.beginPath(); g.arc(0, 0, 150, 0, 7); MKA.fs(g, GREEN, 6); g.restore();
-            MKA.tick(g, 1650, 524, 3.4, seg(t, T.finW + 0.1, T.finW + 0.45), '#FFFFFF');
+            MKA.tick(g, 1650, 524, 3.4, seg(t, T.finished + 0.1, T.finished + 0.3), '#FFFFFF');
           }
         } },
       { at: T.twist, name: 'the twist: the film plays on the laptop, you watch it', in: { type: 'cut' }, clips: [{ name: 'a_dw_final', rect: LAP_RECT, srcIn: 57.4, audio: false }],
@@ -206,31 +215,46 @@
           bigDesk(c, { hero: { expr: t > T.way ? 'worried' : 'surprised', look: [1, 0.05], pose: t > T.way ? 'shrug' : 'stand', blinks: [T.song + 0.2] },
             screen: (gg, r) => whatClaudeGets(gg, r, seg(t, T.cant + 0.1, T.cant + 0.9), seg(t, T.song, T.song + 0.6)) });
         } },
-      { at: T.gave, name: 'the camera pulls back from that laptop to the desk: eyes, ears and a handbook drop in', in: { type: 'cut' },
+      { at: T.gave, name: 'the camera opens out from that laptop to the whole desk (the same desk): eyes, ears and a handbook drop in', in: { type: 'cut' },
         draw(c) {
-          const t = c.t, g = c.g, f = t0 => seg(t, t0, t0 + 0.5);
-          // the first frame matches the last shot's laptop (its 960 px screen under that shot's 1.05 push: 1008 px wide, centred
-          // at 1130, 514), so the cut reads as the same laptop: zoom 1008 / 370, then out to the desk
-          const u = MKA.eio(seg(t, T.gave, T.gave + 0.9)), z = lerp(1008 / 370, 1, u) * (1 + 0.03 * seg(t, T.gave + 0.9, T.how));
-          c.camera({ x: lerp(1592.6, 960, u), y: lerp(667.9, 540, u), zoom: z });   // clamped to the room: 68 px right of a perfect match
-          const lookX = t > T.handbook ? 0.9 : t > T.ears ? 0.6 : 0.3;
-          MKA.deskScene(c, { sheet: f(T.eyes), phones: f(T.ears), book: f(T.handbook), screen: (gg, r) => whatClaudeGets(gg, r, 1, 1),
-            hero: { pose: t > T.handbook + 0.2 ? 'explain' : 'stand', expr: t > T.handbook ? 'happy' : t > T.eyes ? 'proud' : 'neutral', turn: 0.3 + lookX * 0.3, look: [1, 0.1], blinks: [T.ears + 0.6] } });
+          const t = c.t, g = c.g, f = t0 => seg(t, t0, t0 + 0.5), D = MKA.DESK;
+          // the first frame is the last frame of the shot before: its camera on the laptop under its 1.05 push about (1130, 500)
+          const L = lapCam(), P = 1.05, z0 = L.zoom * P, x0 = L.x - (960 - 1130) * (P - 1) / z0, y0 = L.y - (540 - 500) * (P - 1) / z0;
+          const u = MKA.eio(seg(t, T.gave, T.gave + 0.9)), zEnd = 1 + 0.03 * seg(t, T.gave + 0.9, T.how);
+          c.camera({ x: lerp(x0, 960, u), y: lerp(y0, 540, u), zoom: Math.exp(lerp(Math.log(z0), 0, u)) * zEnd });
+          MKA.deskScene(c, { hero: false, sheet: f(T.eyes), phones: f(T.ears), book: f(T.handbook), screen: (gg, r) => whatClaudeGets(gg, r, 1, 1) });
           // an eye over the sheet, an ear over the headphones: what each one is for
           const glyph = (name, x, y, t0) => { const k = seg(t, t0 + 0.2, t0 + 0.55); if (k <= 0) return; g.save(); g.globalAlpha *= clamp(k * 3, 0, 1); MKA.icon(g, name, x, y - 30 * (1 - MKA.eo(k)), 1.1); g.restore(); };
-          glyph('look', 670, 430, T.eyes); glyph('ear', 1100, 470, T.ears);
+          glyph('look', D.sheet.x + D.sheet.w / 2, 430, T.eyes); glyph('ear', D.phones.x, 470, T.ears);
+          // you: from where you stood in front of the laptop to your place beside the desk, as the camera opens (frame space; at the end
+          // exactly where the desk's own figure stands under the camera, so the next shot's window holds you in the same place)
+          c.reset();
+          const lookX = t > T.handbook ? 0.9 : t > T.ears ? 0.6 : 0.3, early = t < T.gave + 0.35;
+          const a = { x: (BIG_HERO.x - 1130) * P + 1130, y: (BIG_HERO.y - 500) * P + 500, s: BIG_HERO.s * P }, b = { x: (D.hero.x - 960) * zEnd + 960, y: (1012 - 540) * zEnd + 540, s: D.hero.s * zEnd };
+          c.fig('hero', { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), s: lerp(a.s, b.s, u), face: 1,
+            pose: early ? 'shrug' : t > T.handbook + 0.2 ? 'explain' : 'stand', expr: early ? 'worried' : t > T.handbook ? 'happy' : t > T.eyes ? 'proud' : 'neutral',
+            turn: early ? 0.55 : 0.3 + lookX * 0.3, look: [1, early ? 0.05 : 0.1], blinks: [T.ears + 0.6] });
         } },
       { at: T.how, name: 'the camera pulls back: the desk sits in the window of a building with six doors', in: { type: 'cut' },
         draw(c) {
-          const t = c.t, g = c.g; const u = MKA.eio(seg(t, T.how + 0.1, T.how + 1.9));
-          const z = lerp(2.17, 1.0, u) * (1 + 0.025 * seg(t, T.how + 1.9, T.end));
-          c.camera({ x: lerp(959, 960, u), y: lerp(470, 540, u), zoom: z });
-          MKA.sky(g); const s = 0.92, bx = (1920 - 1560 * s) / 2, by = 1040;
-          MKA.building(g, bx, by, s, { window: (gg, r) => {
+          const t = c.t, g = c.g, D = MKA.DESK; const u = MKA.eio(seg(t, T.how + 0.1, T.how + 1.9));
+          const s = 0.92, bx = (1920 - 1560 * s) / 2, by = 1040, win = MKA.buildingGeom(bx, by, s).win, k = win.w / 1920;
+          // the first frame is the last of the shot before (the desk at 1.03 about the centre): the window's desk lies 1:1 on it, and
+          // only the window's frame and the building come into view as the camera opens
+          const z0 = 1.03 / k, x0 = win.x + 960 * k, y0 = win.y + 200 * k;
+          const z = Math.exp(lerp(Math.log(z0), 0, u)) * (1 + 0.025 * seg(t, T.how + 1.9, T.end));
+          c.camera({ x: lerp(x0, 960, u), y: lerp(y0, 540, u), zoom: z });
+          MKA.sky(g);
+          const room = (gg, r) => {
             const k = r.w / 1920; gg.save(); gg.translate(r.x, r.y - 340 * k); gg.scale(k, k);
-            MKA.deskScene(c, { sheet: 1, phones: 1, book: 1, hero: { expr: 'proud', turn: 0.5, look: [1, 0.2] } });
-            gg.save(); gg.globalAlpha *= 1 - seg(t, T.how, T.how + 0.6); MKA.icon(gg, 'look', 670, 430, 1.1); MKA.icon(gg, 'ear', 1100, 470, 1.1); gg.restore();
-            gg.restore(); } });
+            MKA.deskScene(c, { sheet: 1, phones: 1, book: 1, screen: (q, rr) => whatClaudeGets(q, rr, 1, 1), hero: { pose: 'explain', expr: 'happy', turn: 0.57, look: [1, 0.1] } });
+            gg.save(); gg.globalAlpha *= 1 - seg(t, T.how, T.how + 0.6); MKA.icon(gg, 'look', D.sheet.x + D.sheet.w / 2, 430, 1.1); MKA.icon(gg, 'ear', D.phones.x, 470, 1.1); gg.restore();
+            gg.restore(); };
+          MKA.building(g, bx, by, s, { window: room });
+          // the window shows the room's lower part only; at the cut the rest of the room (its wall above, its floor below) still lies
+          // round the window, so the frame is the last shot's frame, and it fades as the camera opens (0.5 s, while everything moves)
+          const fadeK = 1 - seg(t, T.how + 0.1, T.how + 0.6);
+          if (fadeK > 0) { const m = 14 * s + 3; g.save(); g.globalAlpha *= fadeK; g.beginPath(); g.rect(win.x - 400 * k, win.y - 400 * k, win.w + 800 * k, 1500 * k); g.rect(win.x - m, win.y - m, win.w + 2 * m, win.h + 2 * m); g.clip('evenodd'); room(g, win); g.restore(); }
         } },
     ],
   });
