@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>C3 · The Ribbon in the Earth</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_c.js"></script>
+<script>
+/* I DON'T HATE RENÉE · LOOK C "PICTOGRAM" · C3 THE RIBBON IN THE EARTH (EXT. BACK GARDEN, dawn; the last image, held in silence)
+   The garden cut open like a diagram: dawn above, earth below. What is left of the house stands behind the marigold bed.
+   Muffins has stopped mid-scratch over the bare patch, a paw in the air. Down among the roots and pebbles, at the very point
+   where the knot sat on Renée's wrist in the first frame: the same knot, faded, on a small child's wrist and finger bones.
+   Four colours: cream, ink, amber, faded red. */
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const g = OTM.stage(), { W, H, S } = OTM, P = LC.P;
+  const KX = 960, KY = 600, KW = 42;       // the knot: exactly where it was in C1
+  const GY = 384, HX = 948;                // the ground line; the opened earth
+  LC.band(g, 0, H, P.cream);
+  // ---- what is left of the house ----
+  { const m = x => 1920 - x, x0 = m(1268), x1 = m(1752), eave = 206;
+    const shell = S().poly([[x0, GY + 4], [x0, eave], [x0 + 16, eave + 6], [m(1452), 74], [m(1488), 104], [m(1508), 92], [m(1530), 140], [m(1566), 128],
+      [m(1596), 176], [m(1628), 166], [m(1660), 206], [m(1690), 198], [m(1712), 238], [x1, 232], [x1, GY + 4]]);
+    const chim = S().poly([[m(1320), 168], [m(1320), 98], [m(1356), 98], [m(1356), 148]]);
+    const rafters = S();
+    [[1500, 104, 1556, 52], [1548, 140, 1606, 86], [1604, 176, 1652, 132]].forEach(([a, b, c, d]) => LC.cap(rafters, m(a), b, 6, m(c), d, 4));
+    LC.paint(g, S().add(shell).add(chim).add(rafters), P.ink, { seed: 41, amp: 1.6 });
+    const win = S().rect(m(1374), 250, 62, 74).rect(m(1490), 250, 62, 74).poly([[m(1556), 252], [m(1576), 238], [m(1598), 262], [m(1622), 248], [m(1622), 326], [m(1556), 326]]);
+    LC.paint(g, win, P.cream, { seed: 42, amp: 1 }); }
+  // ---- the earth, cut open, and the scratched hollow ----
+  { const surf = []; for (let x = -20; x <= W + 20; x += 6) surf.push([x, GY + 40 * Math.exp(-Math.pow((x - HX) / 50, 4))]);
+    LC.paint(g, S().poly(surf.concat([[W + 20, H + 20], [-20, H + 20]])), P.ink, { seed: 43, amp: 1.2 }); }
+  // the bed's roots, pale like everything down here; one runs through the knot's left loop
+  const roots = S(), rr = OTM.rng(51);
+  const root = (pts, w, branch) => {
+    const c = LC.spline(pts, 6); roots.add(LC.strand(c, t => w * (1 - 0.82 * t), { round: [true, true] }));
+    if (branch) { const i = Math.floor(c.length * branch[0]), p = c[i]; roots.add(LC.strand(LC.spline([p, [p[0] + branch[1] * 0.5, p[1] + branch[2] * 0.6], [p[0] + branch[1], p[1] + branch[2]]], 6), t => w * 0.45 * (1 - 0.8 * t), { round: [true, true] })); }
+  };
+  root([[690, GY + 6], [676, 470], [700, 560], [684, 640]], 4, [0.45, -46, 52]);
+  root([[760, GY + 6], [790, 470], [820, 548], [842, 600], [884, 650]], 4.4, [0.3, 40, 44]);
+  root([[846, GY + 6], [834, 456], [858, 520], [836, 590]], 3.6, [0.55, -38, 40]);
+  root([[1346, GY + 6], [1330, 480], [1350, 570], [1318, 660], [1336, 720]], 4.2, [0.4, 44, 50]);
+  root([[1420, GY + 6], [1440, 470], [1416, 540], [1446, 620]], 3.8, [0.5, -40, 46]);
+  root([[1500, GY + 6], [1486, 470], [1512, 540]], 3.4, null);
+  LC.paint(g, roots, P.cream, { seed: 52, amp: 0.8 });
+  // pebbles
+  const peb = S();
+  [[560, 560, 16, 0.4], [636, 820, 12, 2.1], [1190, 900, 15, 1.2], [1306, 800, 20, 0.2], [470, 720, 10, 1.7], [1520, 660, 11, 2.6], [800, 900, 9, 0.9], [1262, 672, 9, 1.1], [1150, 800, 8, 2.2]]
+    .forEach(([x, y, r, a]) => peb.add(LC.blob([[-1.2, -0.5], [0.2, -0.85], [1.15, -0.35], [1.0, 0.55], [-0.3, 0.8], [-1.1, 0.4]].map(([u, v]) => { const c = Math.cos(a), s2 = Math.sin(a); return [x + (u * c - v * s2) * r, y + (u * s2 + v * c) * r]; }), 4)));
+  LC.paint(g, peb, P.cream, { seed: 62, amp: 0.6 });
+  // ---- the bones, where Renée's arm lay; the faded ribbon, Mom's knot ----
+  const bn = LC.bones({ x: KX + 12, y: KY + 86, L: 272, angle: -2, side: -1, seed: 9 });
+  LC.paint(g, bn.all, P.cream, { seed: 63, amp: 0.7, wl: 90 });
+  { const y = KY + 84 + 30;
+    LC.paint(g, S().poly([[KX - 0.48 * KW, KY], [KX + 0.48 * KW, KY], [KX + 0.48 * KW + 6, y], [KX - 0.48 * KW + 6, y]]), P.faded, { seed: 5, amp: 1 }); }
+  LC.drawKnot(g, { x: KX, y: KY, w: KW, color: P.faded, ground: P.ink });
+  // ---- above ground: the bed either side of the bare patch; Muffins, stopped mid-scratch ----
+  LC.drawBed(g, { x0: 600, x1: 900, y: GY, h: 60, seed: 33, ground: P.cream,
+    heads: [[640, 96, 30, -4], [704, 120, 34], [770, 90, 30, 4], [840, 112, 33, -2]] });
+  LC.drawBed(g, { x0: 1300, x1: 1560, y: GY, h: 60, seed: 34, ground: P.cream,
+    heads: [[1340, 110, 33, 3], [1404, 86, 30], [1466, 116, 34, -3], [1526, 90, 30]] });
+  // the earth he has thrown back, heaped at the hollow's lip
+  LC.paint(g, S().poly(LC.spline([[992, GY + 2], [1008, GY - 12], [1030, GY - 22], [1056, GY - 18], [1080, GY - 8], [1098, GY + 2]], 4).concat([[1098, GY + 6], [992, GY + 6]])), P.ink, { seed: 44, amp: 1.2 });
+  LC.paint(g, LC.cat({ x: 1082, y: GY, s: 320, facing: -1, pose: 'dig' }), P.amber, { seed: 6 });
+  LC.vignette(g);
+  LC.subtitle(g, '…like me.', { y: H - 74 });
+  window.FRAME_READY = true;
+})();
+</script>

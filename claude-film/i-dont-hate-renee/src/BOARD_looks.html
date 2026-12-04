@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><title>I Don't Hate Renée: one style, three readings</title>
 <!-- The comparison board: the three readings of the author's reference style (rows) drawn as the same
      three moments (columns).
-     node tools/shoot.js src/BOARD_looks.html frames/BOARD_looks.png 2880 2160 300
+     node tools/shoot.js src/BOARD_looks.html out/BOARD_looks.png 2880 2160 300   (saved as frames/BOARD_looks.jpg, quality 88)
      (preview of two rows: src/BOARD_looks.html?looks=AB at 2880 x 1512) -->
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -35,7 +35,7 @@
   const looks = [
     ['A', 'Court Colours', 'The reference’s own palette, all the way through. The film never goes dark.'],
     ['B', 'Dusk to Ash', 'The palette travels with the night; at dawn only the marigolds and the ribbon keep their colour.'],
-    ['C', 'Pictogram', 'A film of signs: hands, silhouettes and three icons. Never a face.'],
+    ['C', 'Pictogram', 'A film of signs on bands of colour. People are only hands; the warmth is in how a hand holds.'],
   ];
   // ?looks=AB draws only those rows (a preview before every look exists); the page grows to fit
   const only = new URLSearchParams(location.search).get('looks');

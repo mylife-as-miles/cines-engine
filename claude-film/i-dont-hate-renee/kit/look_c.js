@@ -19,7 +19,6 @@
 
   // ---------- geometry helpers ----------
   const rad = d => d * Math.PI / 180;
-  const rot = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; };
   function bez(p0, p1, p2, p3, n) {
     n = n || 24; const out = [];
     for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]); }
@@ -112,13 +111,15 @@
     return out;
   }
   // Fill a shape flat. o: amp/wl/seed (living edge), rough (tiny edge tremor), evenodd (rings), gap + ground (a cut of the
-  // ground colour around the shape where it passes in front of a shape of the same colour: a pictogram cut, not an outline).
+  // ground colour around the shape where it passes in front of a shape of the same colour: a pictogram cut, not an outline;
+  // gapClip limits the cut to those shapes' paths, gapNot keeps it off others).
   function paint(g, shape, color, o) {
     o = o || {};
     const sh = o.amp === 0 ? shape : warp(shape, o.amp, o.wl, o.seed);
     const p = sh.path(o.rough == null ? 0.3 : o.rough, o.seed || 1);
     if (o.gap) {   // gapClip: the cut is made only inside these paths (the shapes of the same colour behind)
       g.save(); if (o.gapClip) { const c = new Path2D(); [].concat(o.gapClip).forEach(q => c.addPath(q)); g.clip(c); }
+      if (o.gapNot) { const c = new Path2D(); c.rect(-10, -10, W + 20, H + 20); [].concat(o.gapNot).forEach(q => c.addPath(q)); g.clip(c, 'evenodd'); }
       g.strokeStyle = o.ground; g.lineWidth = o.gap * 2; g.lineJoin = 'round'; g.stroke(p); g.restore();
     }
     g.fillStyle = color; g.fill(p, o.evenodd ? 'evenodd' : 'nonzero');
@@ -164,58 +165,18 @@
     const core = TS(blob([[-0.7, -0.78], [0.04, -0.9], [0.74, -0.74], [0.82, 0.02], [0.7, 0.78], [-0.02, 0.88], [-0.76, 0.74], [-0.84, -0.02]], 6));
     return { rings: [lL.ring, lR.ring], outs: [lL.out, lR.out], holes: [lL.hole, lR.hole], core, tails, w };
   }
-  // Draw the knot flat in one colour. The core gets a hairline cut so it sits on the loops (o.ground = colour behind it).
+  // Draw the knot flat in one colour. With o.ground, the core gets two hairline cuts of that colour where the loops pass
+  // under it, left and right (the pictogram cut: never an outline).
   function drawKnot(g, o) {
     const k = knot(o), col = o.color || P.red, e = { amp: o.amp == null ? 1.5 : o.amp, wl: 110, seed: o.seed || 5, rough: 0.2 };
-    paint(g, k.tails, col, e);
-    k.rings.forEach(r => paint(g, r, col, Object.assign({ evenodd: true }, e)));
-    paint(g, k.core, col, Object.assign(o.ground ? { gap: o.cut || k.w * 0.09, ground: o.ground } : {}, e));
+    k.paths = [paint(g, k.tails, col, e)];
+    const rings = k.rings.map(r => paint(g, r, col, Object.assign({ evenodd: true }, e))); k.paths.push(...rings);
+    const mid = new Path2D(); mid.rect((o.x || 0) - 0.42 * k.w, (o.y || 0) - 3 * k.w, 0.84 * k.w, 6 * k.w);   // cut only at the sides
+    k.paths.push(paint(g, k.core, col, Object.assign(o.ground ? { gap: o.cut || k.w * 0.09, ground: o.ground, gapClip: rings, gapNot: mid } : {}, e)));
     return k;
   }
 
   // ---------- HANDS ----------
-  // A hand in profile, seen from the thumb side: a palm, four stacked fingers and a thumb, each finger a chain of tapered
-  // capsules. Digits that pass in front of one another are separated by a hairline cut of the ground colour (the pictogram
-  // cut), never by an outline. Local space: wrist at (0,0), the hand points along +x, +y is the palm side; unit L = hand length.
-  // o: x, y (wrist), angle (forearm direction, deg), bend (wrist flexion, + toward the palm), L, mirror (palm side flipped),
-  //    arm (forearm length drawn, in L), armW [wristHalf, elbowHalf] in L, f: {i,m,r,l}: [mcp, pip, dip] curls in degrees,
-  //    spread: {i,m,r,l} extra base angle, thumb: [swing, mcp, ip] in degrees, thumbLen (scale).
-  const FING = {
-    i: { base: [0.515, -0.04], len: [0.215, 0.125, 0.1], r: [0.05, 0.045, 0.04, 0.034], a0: -1 },
-    m: { base: [0.525, -0.03], len: [0.235, 0.145, 0.108], r: [0.05, 0.046, 0.041, 0.035], a0: 0 },
-    r: { base: [0.51, -0.015], len: [0.215, 0.135, 0.1], r: [0.048, 0.044, 0.039, 0.033], a0: 2 },
-    l: { base: [0.475, 0.005], len: [0.165, 0.105, 0.088], r: [0.043, 0.039, 0.035, 0.03], a0: 4 },
-  };
-  function fingerChain(base, a0, len, r, curls) {
-    const sh = S(); let p = base.slice(), ang = rad(a0); const joints = [p.slice()];
-    for (let k = 0; k < 3; k++) {
-      ang += rad(curls[k] || 0);
-      const q = [p[0] + Math.cos(ang) * len[k], p[1] + Math.sin(ang) * len[k]];
-      cap(sh, p[0], p[1], r[k], q[0], q[1], r[k + 1]); p = q; joints.push(p.slice());
-    }
-    return { sh, tip: p, joints };
-  }
-  function hand(o) {
-    const L = o.L || 300, ang = rad(o.angle || 0), bend = rad(o.bend || 0), my = o.mirror ? -1 : 1;
-    const f = Object.assign({ i: [10, 16, 8], m: [13, 20, 10], r: [16, 24, 12], l: [19, 26, 12] }, o.f || {});
-    const sp = Object.assign({ i: 0, m: 0, r: 0, l: 0 }, o.spread || {});
-    const th = o.thumb || [0, 10, 8], tl = o.thumbLen || 1;
-    const palm = blob([[-0.02, -0.108], [0.18, -0.106], [0.36, -0.1], [0.47, -0.092], [0.535, -0.07], [0.56, -0.025], [0.55, 0.02],
-      [0.5, 0.045], [0.4, 0.07], [0.3, 0.098], [0.2, 0.126], [0.1, 0.13], [0.02, 0.112], [-0.02, 0.1]], 6);
-    const fingers = {}, tips = {};
-    ['l', 'r', 'm', 'i'].forEach(k => { const F = FING[k]; const c = fingerChain(F.base, F.a0 + sp[k], F.len, F.r, f[k]); fingers[k] = c.sh; tips[k] = c.tip; });
-    // the thumb leaves the heel of the hand and runs forward under the index
-    const tc = fingerChain([0.17, 0.075], 22 + th[0], [0.16 * tl, 0.13 * tl, 0.11 * tl], [0.062, 0.056, 0.05, 0.043], [0, th[1], th[2]]);
-    const ca = Math.cos(ang + bend), sa = Math.sin(ang + bend), X = o.x || 0, Y = o.y || 0;
-    const M = [ca * L, sa * L, -sa * L * my, ca * L * my, X, Y];
-    const tw = sh => sh.transform(M), P2 = p => [M[0] * p[0] + M[2] * p[1] + M[4], M[1] * p[0] + M[3] * p[1] + M[5]];
-    const armLen = (o.arm == null ? 1.2 : o.arm) * L, aw = o.armW || [0.1, 0.125];
-    const ex = X - Math.cos(ang) * armLen, ey = Y - Math.sin(ang) * armLen;
-    const arm = cap(S(), ex, ey, aw[1] * L, X, Y, aw[0] * L);
-    const parts = { arm, palm: tw(palm), thumb: tw(tc.sh), i: tw(fingers.i), m: tw(fingers.m), r: tw(fingers.r), l: tw(fingers.l) };
-    const all = S(); ['arm', 'palm', 'l', 'r', 'm', 'i', 'thumb'].forEach(k => all.add(parts[k]));
-    return { all, parts, L, tips: { i: P2(tips.i), m: P2(tips.m), r: P2(tips.r), l: P2(tips.l), t: P2(tc.tip) }, P: P2, M };
-  }
   // A hand seen frontally (its back or its palm to the camera): the clearest hand there is, all five digits side by side.
   // Local space: wrist at (0,0), fingers along +x; side = +1 puts the thumb on the -y side. Unit L = wrist to middle tip.
   // o: x, y, angle (deg), L, side, f: {i,m,r,l}: [fold 0..1 (0 straight, 1 tucked under), splay deg], thumb: [angle deg, reach 0..1],
@@ -229,7 +190,8 @@
     const tip = [b[0] + Math.cos(a) * len, b[1] + Math.sin(a) * len], n = [-Math.sin(a), Math.cos(a)], c = (curve || 0) * len;
     const pts = bez(b, [b[0] + Math.cos(a) * len * 0.35 + n[0] * c, b[1] + Math.sin(a) * len * 0.35 + n[1] * c],
       [b[0] + Math.cos(a) * len * 0.7 + n[0] * c, b[1] + Math.sin(a) * len * 0.7 + n[1] * c], tip, 14);
-    return { sh: strand(pts, t => w * (1 - 0.2 * t - 0.06 * fold) * (t > 0.85 ? Math.sqrt(Math.max(0.05, 1 - Math.pow((t - 0.85) / 0.15, 2) * 0.55)) : 1), { round: [true, true] }), tip };
+    const tp = 0.2 * (1 - fold);   // a curled finger is blunt: seen from above it is its knuckle
+    return { sh: strand(pts, t => w * (1 - tp * t + 0.04 * fold) * (t > 0.85 ? Math.sqrt(Math.max(0.05, 1 - Math.pow((t - 0.85) / 0.15, 2) * 0.55)) : 1), { round: [true, true] }), tip };
   }
   function handTop(o) {
     const L = o.L || 300, sd = o.side === -1 ? -1 : 1, ang = rad(o.angle || 0), X = o.x || 0, Y = o.y || 0, pw = o.palmW || 1;
@@ -240,7 +202,7 @@
     sh.palm = blob([[0, py(-0.14)], [0.16, py(-0.19)], [0.33, py(-0.2)], [0.47, py(-0.185)], [0.52, py(-0.1)], [0.53, 0], [0.515, py(0.1)],
       [0.48, py(0.17)], [0.36, py(0.18)], [0.18, py(0.16)], [0, py(0.13)]], 6);
     ['l', 'r', 'm', 'i'].forEach(k => {
-      const F = TOPF[k], fold = f[k][0], len = F.len * (1 - 0.72 * fold), a = rad(F.a + f[k][1]);
+      const F = TOPF[k], fold = f[k][0], len = F.len * (1 - 0.88 * fold) - 0.025 * fold, a = rad(F.a + f[k][1]);
       const b = [0.45 + (k === 'm' ? 0.03 : k === 'l' ? -0.035 : 0.012), py(F.y)];
       const d = digit(b, a, len + 0.05, F.w, fold, (k === 'i' ? -0.02 : 0.02) + (f[k][2] || 0)); sh[k] = d.sh; tips[k] = d.tip;
     });
@@ -265,18 +227,6 @@
     const h0 = fn(Object.assign({}, o, { x: 0, y: 0 })), t = h0.tips[key];
     return fn(Object.assign({}, o, { x: target[0] - t[0], y: target[1] - t[1] }));
   }
-  // Draw a hand back to front with cuts between the digits. o: color, ground (the colour behind), cut (px), seed, order.
-  function drawHand(g, h, o) {
-    o = o || {}; const col = o.color || P.amber, cut = o.cut == null ? Math.max(2, h.L * 0.011) : o.cut;
-    const e = { amp: o.amp == null ? 1.4 : o.amp, wl: o.wl || 150, seed: o.seed || 2, rough: 0.25 };
-    const order = o.order || ['l', 'r', 'm', 'i'];
-    paint(g, h.parts.arm, col, e);
-    order.forEach((k, n) => paint(g, h.parts[k], col, Object.assign(n ? { gap: cut, ground: o.ground } : {}, e)));
-    paint(g, h.parts.palm, col, e);
-    if (o.armOver) paint(g, h.parts.arm, col, e);
-    paint(g, h.parts.thumb, col, Object.assign(o.thumbCut === false ? {} : { gap: cut, ground: o.ground }, e));
-  }
-
   // ---------- MUFFINS ----------
   // A ginger cat in profile, facing +x. Unit = his sitting height (ground to ear tips); ground at y = 0. Poses: 'sit', 'dig'.
   function cat(o) {
@@ -298,37 +248,115 @@
       sh.add(strand(spline([[-0.36, -0.035], [-0.2, -0.018], [0.02, -0.018], [0.2, -0.026], [0.28, -0.06], [0.3, -0.12]], 6),
         t => 0.036 - 0.01 * t, { round: [true, true] }));
     } else {
-      // dig: frozen mid-scratch. Haunches high, back falling to the shoulders, head down over the near forepaw,
-      // which reaches forward and hooks into the earth below y = 0.
-      sh.add(blob([[-0.66, -0.36], [-0.6, -0.48], [-0.46, -0.52], [-0.28, -0.47], [-0.1, -0.4], [0.06, -0.36], [0.17, -0.31],
-        [0.2, -0.22], [0.12, -0.16], [-0.06, -0.18], [-0.26, -0.2], [-0.44, -0.2], [-0.6, -0.24]], 8));
-      sh.add(blob([[-0.64, -0.3], [-0.5, -0.36], [-0.4, -0.24], [-0.4, -0.08], [-0.33, -0.02], [-0.33, 0.0], [-0.55, 0.0], [-0.6, -0.1]], 6)); // folded hind leg
-      cap(sh, 0.08, -0.24, 0.05, 0.11, -0.02, 0.04);                          // far foreleg, planted
-      sh.add(blob([[0.07, -0.035], [0.15, -0.05], [0.17, 0], [0.07, 0]], 5));
-      cap(sh, 0.13, -0.26, 0.052, 0.3, -0.1, 0.042);                          // near foreleg, reaching forward
-      cap(sh, 0.3, -0.1, 0.042, 0.35, 0.03, 0.036);                           // forepaw hooked down into the earth
-      // head lowered toward the paw, muzzle down
-      sh.add(blob([[0.17, -0.38], [0.24, -0.43], [0.33, -0.42], [0.4, -0.36], [0.43, -0.27], [0.42, -0.2], [0.37, -0.17],
-        [0.3, -0.19], [0.22, -0.24], [0.16, -0.3]], 6));
-      sh.poly(spline([[0.19, -0.4], [0.2, -0.54], [0.27, -0.425]], 3));       // far ear
-      sh.poly(spline([[0.265, -0.43], [0.35, -0.53], [0.37, -0.39]], 3));     // near ear
-      // tail: out behind, low, the tip lifting
-      sh.add(strand(spline([[-0.62, -0.42], [-0.76, -0.44], [-0.88, -0.48], [-0.96, -0.56], [-0.98, -0.64]], 6), t => 0.036 - 0.01 * t, { round: [true, true] }));
+      // dig: frozen mid-scratch. Haunches up, shoulders down, head low over the hole with the ears pricked; the near forepaw
+      // lifted and curled, stopped in the air above the earth; the tail up in a hook.
+      sh.add(blob([[-0.44, -0.53], [-0.3, -0.54], [-0.16, -0.5], [-0.02, -0.43], [0.1, -0.39], [0.17, -0.33], [0.18, -0.25],
+        [0.12, -0.19], [-0.02, -0.2], [-0.2, -0.22], [-0.32, -0.2], [-0.47, -0.27], [-0.53, -0.38], [-0.51, -0.48]], 8));
+      cap(sh, -0.41, -0.33, 0.08, -0.49, -0.11, 0.034); cap(sh, -0.49, -0.11, 0.032, -0.43, -0.012, 0.026);   // near hind leg
+      sh.add(blob([[-0.49, -0.035], [-0.39, -0.04], [-0.34, -0.012], [-0.35, 0.0], [-0.49, 0.0]], 5));
+      cap(sh, -0.3, -0.26, 0.05, -0.37, -0.1, 0.028); cap(sh, -0.37, -0.1, 0.026, -0.3, -0.01, 0.022);       // far hind leg
+      sh.add(blob([[-0.35, -0.03], [-0.26, -0.032], [-0.23, 0.0], [-0.35, 0.0]], 4));
+      cap(sh, 0.08, -0.28, 0.046, 0.1, -0.02, 0.03);                          // far foreleg, planted
+      sh.add(blob([[0.06, -0.035], [0.15, -0.04], [0.18, -0.008], [0.17, 0.0], [0.06, 0.0]], 5));
+      cap(sh, 0.13, -0.3, 0.046, 0.25, -0.17, 0.032); cap(sh, 0.25, -0.17, 0.03, 0.33, -0.14, 0.026);    // near foreleg, raised
+      sh.add(blob([[0.31, -0.16], [0.36, -0.16], [0.385, -0.12], [0.37, -0.085], [0.335, -0.095], [0.315, -0.125]], 5)); // paw, curled
+      // head, round, short-muzzled, lowered to look into the hole
+      sh.add(blob([[0.155, -0.37], [0.195, -0.425], [0.265, -0.44], [0.32, -0.405], [0.35, -0.35], [0.368, -0.31], [0.345, -0.278],
+        [0.3, -0.262], [0.23, -0.268], [0.17, -0.3]], 6));
+      sh.poly(spline([[0.17, -0.405], [0.168, -0.515], [0.24, -0.435]], 3));   // far ear
+      sh.poly(spline([[0.232, -0.437], [0.28, -0.54], [0.318, -0.41]], 3));    // near ear
+      // tail: up off the rump in a hook
+      sh.add(strand(spline([[-0.5, -0.46], [-0.6, -0.52], [-0.66, -0.62], [-0.665, -0.74], [-0.62, -0.82], [-0.56, -0.835]], 6),
+        t => 0.038 - 0.012 * t, { round: [true, true] }));
     }
     return T(sh);
   }
 
+  // ---------- THE BONES ----------
+  // A small child's forearm and hand, seen flat like the hands: radius and ulna, a few round carpals, five metacarpals,
+  // the finger bones in short segments, every growth cap a separate small disc. Small, pale, apart: at first glance roots
+  // and pebbles. Local: wrist at (0,0), fingers along +x, thumb on -y when side = +1; unit L = wrist to middle fingertip.
+  function bones(o) {
+    const L = o.L || 240, sd = o.side === -1 ? -1 : 1, ang = rad(o.angle || 0), rnd = OTM.rng(o.seed || 9), j = k => (rnd() - 0.5) * k;
+    const all = S();
+    const bone = (x0, y0, x1, y1, r0, r1, rm, bw) => {   // a shaft with rounded, slightly swollen ends; bw bows it
+      const n = 12, pts = [], l = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / l, ny = (x1 - x0) / l;
+      for (let i = 0; i <= n; i++) { const t = i / n, b = (bw || 0) * Math.sin(Math.PI * t); pts.push([x0 + (x1 - x0) * t + nx * b, y0 + (y1 - y0) * t + ny * b]); }
+      all.add(strand(pts, t => { const e0 = Math.max(0, 1 - t / 0.3), e1 = Math.max(0, 1 - (1 - t) / 0.3); return rm + (r0 - rm) * e0 * e0 + (r1 - rm) * e1 * e1; }, { round: [true, true] }));
+    };
+    const disc = (x, y, rx, ry, a) => all.add(S().ellipse(x, y, rx, ry, a || 0));
+    // forearm: radius (thumb side) and ulna, a little apart; a growth cap at each end
+    bone(-0.96, -0.1, -0.1, -0.08, 0.05, 0.062, 0.032, 0.03); disc(-0.035, -0.083, 0.026, 0.056, 0.05); disc(-1.02, -0.1, 0.024, 0.044);
+    bone(-1.02, 0.1, -0.13, 0.078, 0.052, 0.048, 0.03, -0.02); disc(-0.072, 0.08, 0.024, 0.042, -0.05); disc(-1.08, 0.1, 0.022, 0.04);
+    // carpals: a handful of round pebbles
+    [[0.04, 0.035, 0.045], [0.05, -0.045, 0.038], [0.112, -0.004, 0.034], [0.104, 0.075, 0.03], [0.0, -0.105, 0.026]]
+      .forEach(([x, y, r]) => disc(x + j(0.012), y + j(0.012), r, r * (0.82 + rnd() * 0.25), rnd() * 3));
+    // metacarpals and fingers, fanned like a hand at rest: [base, head, phalanx lengths]; thumb first
+    const D = [
+      { b: [0.1, -0.15], h: [0.225, -0.24], ph: [0.11, 0.075], r: 0.046, cap0: true },
+      { b: [0.2, -0.09], h: [0.41, -0.148], ph: [0.13, 0.085, 0.06], r: 0.044 },
+      { b: [0.21, -0.025], h: [0.435, -0.04], ph: [0.145, 0.095, 0.065], r: 0.045 },
+      { b: [0.205, 0.042], h: [0.41, 0.08], ph: [0.13, 0.09, 0.06], r: 0.042 },
+      { b: [0.185, 0.1], h: [0.36, 0.158], ph: [0.105, 0.072, 0.054], r: 0.038 },
+    ];
+    D.forEach((d, i) => {
+      const dx = d.h[0] - d.b[0], dy = d.h[1] - d.b[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, gap = 0.05;
+      if (d.cap0) { disc(d.b[0] - ux * 0.03, d.b[1] - uy * 0.03, d.r * 0.55, d.r * 0.85, Math.atan2(uy, ux)); bone(d.b[0] + ux * 0.012, d.b[1] + uy * 0.012, d.h[0], d.h[1], d.r, d.r * 1.04, d.r * 0.72); }
+      else { bone(d.b[0], d.b[1], d.h[0] - ux * gap, d.h[1] - uy * gap, d.r, d.r * 0.95, d.r * 0.7); disc(d.h[0] + ux * 0.004, d.h[1] + uy * 0.004, d.r * 0.8, d.r * 0.95, Math.atan2(uy, ux)); }
+      let p = [d.h[0] + ux * (gap + 0.02), d.h[1] + uy * (gap + 0.02)], a = Math.atan2(uy, ux) + rad(j(5));
+      d.ph.forEach((pl, k) => {
+        const q = [p[0] + Math.cos(a) * pl, p[1] + Math.sin(a) * pl], r0 = d.r * (0.9 - 0.11 * k), r1 = r0 * (k === d.ph.length - 1 ? 0.74 : 0.9);
+        bone(p[0], p[1], q[0], q[1], r0, r1, r0 * 0.8);
+        p = [q[0] + Math.cos(a) * gap, q[1] + Math.sin(a) * gap]; a += rad(o.curl == null ? 7 : o.curl) * [1.2, 0.6, 0, -0.5, -0.8][i] + rad(j(5));
+      });
+    });
+    const ca = Math.cos(ang), sa = Math.sin(ang), M = [ca * L, sa * L, -sa * L * sd, ca * L * sd, o.x || 0, o.y || 0];
+    return { all: all.transform(M) };
+  }
+
   // ---------- ICON 3: THE MARIGOLD ----------
-  // A pom-pom of two ruffles. The inner ruffle is separated by a cut of the ground colour.
+  // A pom-pom of ruffles: a scalloped head with an inner ruffle set off by a cut of the ground colour, and a button at the
+  // centre. In a bed they rise out of a low mound of feathery leaves.
   function marigold(o) {
-    const x = o.x, y = o.y, r = o.r, rnd = OTM.rng(o.seed || 3);
-    const ruff = (rr, n, br) => { const sh = S().circle(x, y, rr * 0.8); for (let k = 0; k < n; k++) { const a = (k + rnd() * 0.3) / n * Math.PI * 2 + (o.turn || 0); sh.circle(x + Math.cos(a) * rr * 0.74, y + Math.sin(a) * rr * 0.74, rr * br * (0.92 + rnd() * 0.16)); } return sh; };
-    return { outer: ruff(r, 11, 0.3), inner: ruff(r * 0.52, 7, 0.32) };
+    const x = o.x, y = o.y, r = o.r, rnd = OTM.rng(o.seed || 3), turn = rnd() * 6.28;
+    const ruff = (rr, n, br) => { const sh = S().circle(x, y, rr * 0.8); for (let k = 0; k < n; k++) { const a = turn + (k + rnd() * 0.25) / n * Math.PI * 2; sh.circle(x + Math.cos(a) * rr * 0.76, y + Math.sin(a) * rr * 0.76 * (o.sy || 1), rr * br * (0.9 + rnd() * 0.2)); } return sh; };
+    return { outer: ruff(r, 13, 0.27), inner: ruff(r * 0.56, 9, 0.3), eye: S().circle(x, y, r * 0.2) };
   }
   function drawMarigold(g, o) {
-    const m = marigold(o), e = { amp: o.amp == null ? 1 : o.amp, wl: 60, seed: o.seed || 3, rough: 0.2 };
-    paint(g, m.outer, o.color || P.amber, e);
-    if (o.r > 18) paint(g, m.inner, o.color || P.amber, Object.assign({ gap: Math.max(1.5, o.r * 0.06), ground: o.ground }, e));
+    const m = marigold(o), e = { amp: o.amp == null ? 0.8 : o.amp, wl: 50, seed: o.seed || 3, rough: 0.2 }, col = o.color || P.amber;
+    paint(g, m.outer, col, e);
+    if (o.r > 14) paint(g, m.inner, col, Object.assign({ gap: Math.max(1.6, o.r * 0.07), ground: o.ground }, e));
+    if (o.r > 30) paint(g, m.eye, col, Object.assign({ gap: Math.max(1.6, o.r * 0.06), ground: o.ground }, e));
+  }
+  // A bed of marigolds along a ground line y0 from x0 to x1: a mound of cut leaves, heads standing out of it.
+  function drawBed(g, o) {
+    const rnd = OTM.rng(o.seed || 21), x0 = o.x0, x1 = o.x1, y0 = o.y, hh = o.h || 40, col = o.color || P.amber;
+    const top = []; const n = Math.round((x1 - x0) / (hh * 0.32));
+    for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, u = i / n, env = Math.sin(Math.PI * Math.min(1, u * 1.15 + 0.02)) ** 0.5;
+      top.push([x, y0 - hh * env * (0.62 + 0.38 * (i % 2 ? rnd() * 0.5 : 0.8 + rnd() * 0.2))]); }
+    const leaves = S().poly([[x0, y0 + 2]].concat(top).concat([[x1, y0 + 2]]));
+    paint(g, leaves, col, { amp: 0.8, wl: 40, seed: o.seed || 21, rough: 0.3 });
+    (o.heads || []).forEach((q, i) => {   // [x, height above ground, r]
+      const st = strand([[q[0], y0 - hh * 0.4], [q[0] + (q[3] || 0), y0 - q[1]]], Math.max(1.6, q[2] * 0.12));
+      paint(g, st, col, { amp: 0.4, seed: 70 + i });
+      drawMarigold(g, { x: q[0] + (q[3] || 0), y: y0 - q[1], r: q[2], seed: (o.seed || 21) + i * 7, ground: o.ground, color: col });
+    });
+  }
+
+  // ---------- flame and tape ----------
+  // A flame-shaped tongue: base from b0 to b1, swelling by sw, tapering to tip. The scorch is one in ink; the fire is
+  // stacks of them in amber and cream.
+  function tongue(b0, b1, tip, sw) {
+    const m = [(b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2], up = [tip[0] - m[0], tip[1] - m[1]];
+    return S().poly(bez(b1, [b1[0] + sw + up[0] * 0.3, b1[1] + up[1] * 0.35], [tip[0] + 10, tip[1] - up[1] * 0.25], tip, 16)
+      .concat(bez(tip, [tip[0] - 6, tip[1] - up[1] * 0.3], [b0[0] - sw + up[0] * 0.25, b0[1] + up[1] * 0.4], b0, 16)));
+  }
+  // A strip of tape centred at (cx, cy), at ang degrees, len long, w wide, with torn ends.
+  function tape(cx, cy, ang, len, w, seed) {
+    const r = OTM.rng(seed || 3), a = rad(ang), u = [Math.cos(a), Math.sin(a)], n = [-u[1], u[0]];
+    const end = s => { const pts = []; for (let k = 0; k <= 5; k++) { const t = k / 5 - 0.5, jt = (r() - 0.5) * 12 + (k % 2 ? 6 : -4);
+      pts.push([cx + u[0] * (s * len / 2 + jt * s) + n[0] * t * w, cy + u[1] * (s * len / 2 + jt * s) + n[1] * t * w]); } return pts; };
+    return S().poly(end(1).concat(end(-1).reverse()));
   }
 
   // ---------- words ----------
@@ -337,5 +365,5 @@
     return OTM.text(g, str, o.x || W / 2, o.y || H - 70, { family: 'Libre Franklin', weight: o.weight || 500, size: o.size || 46, color: o.color || P.cream, tracking: o.tracking == null ? 1 : o.tracking, align: 'center' });
   }
 
-  global.LC = { P, rad, rot, bez, spline, blob, cap, arcPts, strand, limb, person, warp, paint, band, vignette, knot, drawKnot, KNOT, hand, handTop, handAt, TOPF, drawHand, FING, cat, marigold, drawMarigold, subtitle };
+  global.LC = { P, rad, bez, spline, blob, cap, arcPts, strand, limb, person, warp, paint, band, vignette, knot, drawKnot, KNOT, handTop, handAt, TOPF, cat, bones, marigold, drawMarigold, drawBed, tongue, tape, subtitle };
 })(window);

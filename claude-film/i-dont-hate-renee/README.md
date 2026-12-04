@@ -8,9 +8,11 @@ Pre-production, December 2026. Waiting on the author for four things: the story 
 
 ## Watch
 
-Nothing to watch yet. The style frames are in `frames/`; `src/BOARD_looks.html` lays them out side by side:
+Nothing to watch yet. The style frames are in `frames/`, and `frames/BOARD_looks.jpg` lays all nine side by side: the three looks as rows, the same three moments as columns. The board is drawn by `src/BOARD_looks.html`:
 
-    node tools/shoot.js src/BOARD_looks.html frames/BOARD_looks.png 2880 2160 300
+    node tools/shoot.js src/BOARD_looks.html out/BOARD_looks.png 2880 2160 300
+
+(then saved as `frames/BOARD_looks.jpg` at quality 88).
 
 ## How it is built
 

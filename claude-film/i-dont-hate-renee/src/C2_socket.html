@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>C2 · The Socket</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_c.js"></script>
+<script>
+/* I DON'T HATE RENÉE · LOOK C "PICTOGRAM" · C2 THE SOCKET (INT. LIVING ROOM, night; the held frame before the plug moves)
+   Seen from where a small child would kneel. Bands: the curtain, the wall, the skirting's cream line, the floor.
+   At the sign's point, the socket: a cream plate, soot climbing out of it toward the hem, the X of tape.
+   Below it on the floor the plug stands aimed at it: two halves of one sign that have not met.
+   Four colours: blue, ink, cream, amber. */
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const g = OTM.stage(), { W, H, S } = OTM, P = LC.P;
+  const SX = 960, SY = 600;                 // the sign's point (the knot's point in C1 and C3)
+  const SK0 = 792, SK1 = 814;               // the skirting line
+  LC.band(g, 0, H, P.blue);
+  // ---- the curtain: pleats hanging to an uneven hem, a slit of night where the two panels meet ----
+  const rnd = OTM.rng(17), gapX = 1372, pleats = [];
+  for (let x = -60; x < W + 60;) { const w = 150 + rnd() * 70; pleats.push([x, x + w]); x += w; }
+  const hemAt = x => 376 + 10 * Math.sin(x / 260 + 0.8) + 7 * Math.sin(x / 97 + 1.9) + 46 * Math.exp(-Math.pow((x - SX) / 140, 2));
+  const left = S(), right = S(), cuts = [];
+  pleats.forEach(([x0, x1], i) => {
+    const xm = (x0 + x1) / 2, drop = hemAt(xm) + (rnd() - 0.5) * 14, sag = 14 + rnd() * 8;
+    const sh = S().poly([[x0 - 2, -20], [x1 + 2, -20], [x1 + 2, hemAt(x1) - 12]].concat(LC.bez([x1 + 2, hemAt(x1) - 12], [x1 - (x1 - x0) * 0.2, drop + sag], [x0 + (x1 - x0) * 0.2, drop + sag], [x0 - 2, hemAt(x0) - 12], 14)));
+    (xm < gapX ? left : right).add(sh);
+    if (i) cuts.push([x0, hemAt(x0) - 12, 90 + rnd() * 80]);
+  });
+  LC.band(g, -20, 440, P.ink);   // the night behind the curtain: only the slit shows it
+  LC.band(g, 300, 440, P.blue);
+  { const sl = S().poly([[gapX - 14, -20], [gapX + 16, -20], [gapX + 22, hemAt(gapX) - 10], [gapX - 20, hemAt(gapX) - 10]]); LC.paint(g, sl, P.ink, { seed: 20, amp: 1 }); }
+  const clipL = new Path2D(); clipL.moveTo(-20, -20); clipL.lineTo(gapX - 14, -20); clipL.lineTo(gapX - 20, 600); clipL.lineTo(-20, 600); clipL.closePath();
+  const clipR = new Path2D(); clipR.moveTo(gapX + 16, -20); clipR.lineTo(W + 20, -20); clipR.lineTo(W + 20, 600); clipR.lineTo(gapX + 22, 600); clipR.closePath();
+  g.save(); g.clip(clipL); LC.paint(g, left, P.amber, { seed: 21, amp: 1.6 }); g.restore();
+  g.save(); g.clip(clipR); LC.paint(g, right, P.amber, { seed: 22, amp: 1.6 }); g.restore();
+  cuts.forEach(([x, y, len], i) => {   // the folds: a cut of the wall's blue, widest at the hem, closing upward
+    if (Math.abs(x - gapX) < 40) return;
+    LC.paint(g, S().poly([[x - 4.5, y + 8], [x + 4.5, y + 8], [x + 1, -20], [x - 1, -20]]), P.blue, { seed: 60 + i, amp: 0.6 });
+  });
+  // ---- skirting and floor ----
+  LC.band(g, SK1, H, P.ink);
+  LC.paint(g, S().rect(-20, SK0, W + 40, SK1 - SK0), P.cream, { seed: 23, amp: 0.8 });
+  // ---- the socket ----
+  const pw = 230, ph = 250;
+  const plate = S().poly(LC.spline([[SX - pw / 2, SY - ph / 2 + 30], [SX - pw / 2 + 8, SY - ph / 2 + 4], [SX, SY - ph / 2 - 2],
+    [SX + pw / 2 - 8, SY - ph / 2 + 4], [SX + pw / 2, SY - ph / 2 + 30], [SX + pw / 2 + 1, SY], [SX + pw / 2, SY + ph / 2 - 30],
+    [SX + pw / 2 - 8, SY + ph / 2 - 4], [SX, SY + ph / 2 + 1], [SX - pw / 2 + 8, SY + ph / 2 - 4], [SX - pw / 2, SY + ph / 2 - 30], [SX - pw / 2 - 1, SY]], 6, true));
+  LC.paint(g, plate, P.cream, { seed: 24, amp: 1 });
+  // the scorch: soot out of the socket, over the plate's edge, a tongue climbing the wall to the hem.
+  // (The slots lie under the tape: the X was put on to cover them.)
+  const soot = S().add(LC.tongue([SX - 50, SY - 52], [SX + 38, SY - 52], [SX + 22, SY - 200], 16, 1))
+    .add(LC.tongue([SX - 54, SY - 86], [SX - 16, SY - 86], [SX - 58, SY - 162], 6, 2));
+  LC.paint(g, soot, P.ink, { seed: 25, amp: 1.4 });
+  // the X of tape, laid on in a hurry: two strips, torn ends running past the plate
+  LC.paint(g, LC.tape(SX - 6, SY - 22, 50, 350, 48, 3), P.amber, { seed: 28, amp: 1.2 });
+  LC.paint(g, LC.tape(SX + 4, SY - 16, -43, 336, 48, 7), P.amber, { seed: 29, amp: 1.2 });
+  // ---- the plug, on the floor, aimed ----
+  const PY = 860;   // top of the plug's body
+  [-28, 28].forEach((dx, i) => LC.paint(g, S().poly(LC.spline([[SX + dx - 8, PY + 4], [SX + dx - 8, PY - 66], [SX + dx, PY - 70], [SX + dx + 8, PY - 66], [SX + dx + 8, PY + 4]], 3)), P.amber, { seed: 30 + i, amp: 0.5 }));
+  const body = LC.blob([[SX - 62, PY + 6], [SX - 54, PY], [SX, PY - 2], [SX + 54, PY], [SX + 62, PY + 6], [SX + 60, PY + 64], [SX + 44, PY + 92],
+    [SX, PY + 98], [SX - 44, PY + 92], [SX - 60, PY + 64]], 6);
+  LC.paint(g, body, P.cream, { seed: 32, amp: 1 });
+  LC.paint(g, S().poly(LC.spline([[SX - 22, PY + 90], [SX + 22, PY + 90], [SX + 15, PY + 128], [SX - 15, PY + 128]], 3, true)), P.cream, { seed: 33, amp: 0.8 });
+  // the cord: out of the plug, frayed, away along the floor to a lamp we never see
+  const cord = LC.spline([[SX, PY + 120], [SX + 6, PY + 160], [SX + 60, PY + 180], [SX + 160, PY + 184], [SX + 290, PY + 176], [SX + 460, PY + 186], [SX + 680, PY + 174], [SX + 1000, PY + 182]], 10);
+  const c0 = 24, c1 = 33;    // the frayed stretch, in points along the cord
+    LC.paint(g, LC.strand(cord.slice(0, c0 + 1), 9, { round: [false, false] }), P.cream, { seed: 34, amp: 0.6 });
+  LC.paint(g, LC.strand(cord.slice(c1), 9, { round: [false, false] }), P.cream, { seed: 35, amp: 0.6 });
+  { const a = cord[c0], b = cord[c1];   // the copper: strands bridging the break, a few springing loose
+    [[-5, -6], [-1, 5], [4, -3], [7, 7]].forEach(([o, bow], i) => {
+      const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + bow];
+      LC.paint(g, LC.strand(LC.bez([a[0] - 4, a[1] + o], [m[0] - 18, m[1]], [m[0] + 18, m[1]], [b[0] + 4, b[1] + o * 0.8], 10), 2.1, { round: [true, true] }), P.amber, { seed: 40 + i, amp: 0.25 });
+    });
+    [[a, -1, -58], [a, -1, -96], [a, -1, 40], [b, 1, -52], [b, 1, 30]].forEach(([p, s, ang], i) => {
+      const t = LC.rad(ang), L = 30 + (i % 3) * 7;
+      LC.paint(g, LC.strand([[p[0] + s * 2, p[1]], [p[0] + s * 2 + Math.cos(t) * L * 0.5 * s * -1, p[1] + Math.sin(t) * L * 0.5], [p[0] + s * 2 + Math.cos(t) * L * s * -1, p[1] + Math.sin(t) * L]], 1.8, { round: [true, true] }), P.amber, { seed: 50 + i, amp: 0.2 });
+    }); }
+  LC.vignette(g);
+  window.FRAME_READY = true;
+})();
+</script>
