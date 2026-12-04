@@ -364,7 +364,9 @@
     MKB.padlock(g, lx, ly, ls, o.shut == null ? 1 : o.shut);
     if (o.label) MKB.text(g, o.label, lx + 80 * ls + 22, y + h / 2 + 2, { px: o.px || 48, weight: 900, align: 'left', color: '#3D424C', maxW: x + w - (lx + 80 * ls + 22) - 18 });
     g.restore();
-  };
+  };  // shared by every chapter: the film's one "not shown" card and its padlock (whole-film review, round 3)
+  MK.withheld = MKB.withheld; MK.padlock = MKB.padlock;
+
   // a round film can with a label; o.lid (0..1 the lid closing on)
   MKB.can = function (g, x, y, s, o) {
     o = o || {}; g.save(); g.translate(x, y); g.scale(s, s);

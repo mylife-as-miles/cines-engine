@@ -110,6 +110,7 @@ now thin calls to them.
   6 to 9 at C04's end, 0 to 9 over C18's git log, 9 at C19, 9 to 12 at C20's end, 12 at C21.
 - **One film can**: B's, labelled "CUT 32 · 5:15". It sits on the studio shelf only from C10 on (`shelfCan: true`).
 - **One title lock-up**: A's opening title; C21's end card uses it, scaled to end by x = 640.
+- **Not shown**: material we may not show is `MK.withheld` (a frosted card with a padlock and a 48 px label), never grey blanks or hatching.
 - **Agents and reviewers are Claude**, so they are drawn as small Claude Code windows (`MK.agent`, `MK.reviewer`: a dark window,
   orange ● rows, a teal role chip; reviewers have a violet title bar and their score above), never as faces or kit figures
   (whole-film review, round 2). `MK.REVIEWERS` and `MK.agentFaces` only key the windows; never pass them to `c.fig`.

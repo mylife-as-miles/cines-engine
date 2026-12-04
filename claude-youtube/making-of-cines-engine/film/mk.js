@@ -27,6 +27,7 @@
                                            o.base (y is the surface it stands on). MK.bookGrow(g, x, y, s, pages, k) "one page thicker" (C04's beat)
      MK.filmCan(g, x, y, s, o)             the film can (B's): o.label (default "CUT 32 · 5:15"), o.lid (1 closed), o.reel, o.base
      MK.titleLockup(g, x, y, s, o)         the title (A's): capitals, WITH CLAUDE in yellow, the cines-engine chip; (x, y) its centre
+     MK.withheld(g, x, y, w, h, o), MK.padlock  the "not shown" card: frosted, a padlock, o.label at 48 px (defined in film/mk_b.js, shared)
      MK.agentFaces, MK.agent(g, who, x, y, r, role, o), MK.REVIEWERS, MK.reviewer(g, who, x, y, s, o)
                                            agents and reviewers: small Claude Code windows (never faces or bodies), teal role chips
 

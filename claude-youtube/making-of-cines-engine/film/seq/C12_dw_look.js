@@ -155,8 +155,8 @@
           MKC.bg(c, LIL2); const g = c.g, t = c.t;
           const up = FILM.ease.inOutCubic(seg(t, T.only - 0.2, T.only + 0.5));
           MKC.page(g, 330, 110 - up * 30, 1260, 470, { title: 'Inspiration per cut: study only, never attached', titlePx: 48, titleColor: '#5A6472', alpha: 1, rows: [
-            { t: 'Cuts 1-2 · Into the Spider-Verse 267', kind: 'b', dim: true }, { t: 'Cuts 4-5 · Fantastic Mr. Fox 17, 11, 296', kind: 'b', dim: true }, { t: 'Cuts 9-10 · Perfect Blue 71', kind: 'b', dim: true }] });
-          STAGE.stamp(c, 1300, 400 - up * 30, T.attached + 0.25, 'NEVER ATTACHED', { size: 74, color: '#D14A44', rot: -0.12 });
+            { t: 'Cuts 1-2 · Into the Spider-Verse 267', kind: 'b', px: 48, dim: true }, { t: 'Cuts 4-5 · Fantastic Mr. Fox 17, 11, 296', kind: 'b', px: 48, dim: true }, { t: 'Cuts 9-10 · Perfect Blue 71', kind: 'b', px: 48, dim: true }] });
+          STAGE.stamp(c, 1270, 475 - up * 30, T.attached + 0.25, 'NEVER ATTACHED', { size: 74, color: '#D14A44', rot: -0.12 });
           REFS.forEach(([k, n], i) => { const kk = seg(t, T.only + 0.1 + i * 0.12, T.only + 0.4 + i * 0.12); if (kk <= 0) return;
             const x = 140 + i * 240, y = 660 + (1 - MKC.slideIn(t, T.only + 0.1 + i * 0.12, 0.35)) * 300;
             MKC.still(g, k, x, y, 200, 140, { frame: 'photo', fit: 'contain', matte: '#EDE3D6' }); MK.chip(g, '@' + (i + 1) + ' ' + n, x + 100, y + 200, { px: 44, color: C.PLUM }); });
@@ -165,8 +165,9 @@
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
           MK.cork(g, 120, 100, 1680, 860, { items: [
-            { img: 'c_e01', x: 40, y: 60, w: 430, h: 242, rot: -2, label: 'E01' }, { img: 'c_e03', x: 40, y: 440, w: 430, h: 242, rot: 1.5, label: 'E03' },
-            { img: 'c_e06', x: 540, y: 70, w: 390, h: 260, rot: 1, label: 'E06', pin: '#3A8594' } ] });
+            { img: 'c_e01', x: 40, y: 60, w: 430, h: 242, rot: -2 }, { img: 'c_e03', x: 40, y: 440, w: 430, h: 242, rot: 1.5 },
+            { img: 'c_e06', x: 540, y: 70, w: 390, h: 260, rot: 1, pin: '#3A8594' } ] });
+          [['E01', 375, 440], ['E03', 375, 822], ['E06', 855, 468]].forEach(([n, x, y]) => MK.chip(g, n, x, y, { px: 44, color: '#5A6472' }));   // the board's own labels, at phone size
           const a = MKC.slideIn(t, T.last - 0.1, 0.55), b = seg(t, T.becomes, T.becomes + 0.6);
           const x = 1080 + (1 - a) * 900, y = 300, w = 680, h = 382;
           if (a > 0) {
@@ -189,9 +190,9 @@
               g.restore(); g.beginPath(); g.arc(0, 0, LR, 0, 7); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke();
               g.restore();
               const lb = b > 0.5;
-              MK.chip(g, lb ? 'Clean' : 'The mark', LX, LY + LR + 50, { px: 44, color: lb ? '#2F8F4E' : '#B5483F' }); }
-            const lab = seg(t, T.becomes + 0.4, T.becomes + 0.8); if (lab > 0) { g.save(); g.globalAlpha *= lab; MK.chip(g, 'E07 · Stan\'s corner, as drawn', x + w / 2, y + h + 70, { px: 44, color: C.PLUM }); g.restore(); }
-            else MK.chip(g, 'take 9 · last frame', x + w / 2, y + h + 70, { px: 44, color: '#5A6472' });
+              MK.chip(g, lb ? 'Clean' : 'The mark', LX, LY + LR + 50, { px: 48, color: lb ? '#2F8F4E' : '#B5483F' }); }
+            const lab = seg(t, T.becomes + 0.4, T.becomes + 0.8); if (lab > 0) { g.save(); g.globalAlpha *= lab; MK.chip(g, 'E07 · Stan\'s corner, as drawn', x + w / 2, y + h + 70, { px: 48, color: C.PLUM }); g.restore(); }
+            else MK.chip(g, 'take 9 · last frame', x + w / 2, y + h + 70, { px: 48, color: '#5A6472' });
           }
         } },
       { at: T.copy, name: 'E06, the author\'s sheet, against E07, the corner as the film drew it; E07 stays; Copy this', push: { from: 1.0, to: 1.03, x: 960, y: 400 },
