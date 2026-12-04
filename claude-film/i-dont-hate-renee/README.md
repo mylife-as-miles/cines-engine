@@ -4,7 +4,7 @@
 
 ## Status
 
-Pre-production, December 2026. Waiting on the author for four things: the story (the sixth draft, `design/screenplay.txt`), the look (one of three readings of the reference style), the narrator's voice (`audio/audition/`), and the reference video itself (only one frame of it has been seen; see `design/DECISIONS.md`).
+Pre-production, December 2026. Waiting on the author for four things: the story (the sixth draft, `design/screenplay.txt`; how it was made in `design/STORY.md`), the look (one of three readings of the reference style, `frames/BOARD_looks.jpg`; the review and a recommendation in `design/REVIEW_looks.md`), the narrator's voice (`audio/audition/`), and the reference video itself (only one frame of it has been seen; see `design/DECISIONS.md`).
 
 ## Watch
 
@@ -30,6 +30,7 @@ The film will run on the engine of *One Too Many*, *Autopilot* and *Long Distanc
 | `design/STORY.md` | How the sixth draft was made, where each change came from, what two readers said, and the ideas left out but still on offer |
 | `design/LOOKS_BRIEF.md` | One style, three readings: the brief for the style frames |
 | `design/look_a.md`, `look_b.md`, `look_c.md` | Each reading: palette, colour script, people and hands, the knot, motion grammar, cost |
+| `design/REVIEW_looks.md` | Two independent reviewers' scores, picks and fixes for the three looks, and the recommendation |
 | `design/ref/` | The reference frame: a third party's image, kept out of git |
 | `kit/otm.js`, `kit/figures.js` | The shared drawing kit (unchanged copies; never edited here) |
 | `kit/look_a.js`, `look_b.js`, `look_c.js` | Each reading's palette and helpers |
