@@ -8,13 +8,14 @@ commands, before-and-after fixes, the mix.
 
 ## Watch
 
-**The video:** version 1 is `out/v1/How_We_Make_Films_with_Claude_v1.mp4` (1920×1080, 24 fps, 21:46, 400 MB; −14.0 LUFS,
-LRA 3.7: a 12 s cold open, the narration, an 8 s end screen), sent to the author on 4 December 2026. Renders are not in
-git. Version 2 adds four chapters the author asked for on 4 December (Claude Film, the story series, motion graphics,
-and teaching Claude a style from a video): see `design/OUTLINE.md`.
+**The video:** version 2 is `out/v2/How_We_Make_Films_with_Claude_v2.mp4` (1920×1080, 24 fps, 27:38, 496 MB; −14.0 LUFS,
+LRA 3.7, peak −2.0 dBFS: a 12 s cold open, the narration, an 8 s end screen), sent to the author on 4 December 2026. It adds
+the four chapters the author asked for that day (animated shorts made in code, the story series, motion graphics, and
+teaching Claude a style from a video; see `design/OUTLINE.md`). Version 1 (21:46, 24 chapters) was sent earlier the same
+day. Renders are not in git.
 
 **To rebuild it** (from this folder):
-1. `for x in a b c d e f; do bash tools/media/$x.sh; done` cuts the stills and
+1. `for x in a b c d e f g h i j; do bash tools/media/$x.sh; done` cuts the stills and
    short clips from the two films into `out/media/` (needs the films' own `out/` renders, which are not in git).
 2. `python3 tools/narrate_gemini.py` voices `audio/vo/script.json` with Gemini TTS (voice Leda), one request per chapter,
    and joins them after a 12 s lead (`out/vo/narration.wav`); `… --words` (in a Python with `transformers`) times every
