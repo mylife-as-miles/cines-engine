@@ -1,10 +1,46 @@
 #!/usr/bin/env bash
 # Team member A's media for C00-C04 (cold open, hook, overview, the engine, the recipe): stills and sheets from the
 # films and from origin/main, into out/media/a/ (git-ignored). Run from anywhere: bash tools/media/a.sh
-# Needs ffmpeg, ImageMagick convert, python3, and git (origin/main fetched).
+# (bash tools/media/a.sh c02 makes only C02's four new prints, at the end of this file.)
+# Needs ffmpeg, ImageMagick convert, python3, and git (origin/main fetched); the C02 route map also needs the prize branch
+# fetched and node with playwright and its Chromium.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 O=out/media/a; mkdir -p "$O"
+
+# C02 what you'll get (re-voiced 4 December): one print for each newly named kind of work, landing on its word. All of it the
+# author's own, drawn in code, read from git (nothing checked out, nothing generated, no paid service), and none of it a picture
+# another chapter already shows (F01, Y01, M01 and V01 show other frames of the same works):
+c02() {
+  local R; R=$(cd ../.. && pwd); local T; T=$(mktemp -d)
+  # "shorts drawn in code": One Too Many's style frame 04, the party, with the style frame's label band cropped off (1920x1038,
+  # 1.85:1: the full width, so its moving type is not cut). Not frames 09-12 (violent), nothing of Autopilot (a child's death)
+  # or of Long Distance (its twist)
+  git -C "$R" show origin/main:claude-film/one-too-many/frames/F04_the_party.jpg | convert - -crop 1920x1038+0+42 +repage \
+    -resize 1280x -quality 88 "$O/c02_shorts.jpg"
+  # "a story series": You've Changed's second thumbnail (the series' four thumb_a.jpg are on screen in C03, C04 and C18)
+  git -C "$R" show origin/main:claude-youtube/youve-changed/thumbs/thumb_b.jpg | convert - -resize 1280x -quality 88 "$O/c02_series.jpg"
+  # "motion graphics": the studio's only use so far, the prize documentary's route map (its own page gfx/route.html, its fonts and
+  # relief, on the unmerged branch), leg1 at 5 s, drawn by the handbook's renderer (scripts/canvas_render.js). Nothing else of
+  # that film: it is about a real person (no name, photograph, footage or document)
+  local P=claude-youtube/prize-that-became-a-prison
+  git -C "$R" archive origin/main .claude/skills/cines-engine/scripts/canvas_render.js | tar -x -C "$T"
+  git -C "$R" archive origin/ccr-1ecbd2a4-3qp65v "$P/gfx/route.html" "$P/design/gfx" "$P/gfx/fonts" | tar -x -C "$T"
+  if [ -z "${NODE_PATH:-}" ]; then for d in /opt/node-tools/node_modules /usr/local/lib/node_modules_global; do [ -d "$d/playwright" ] && NODE_PATH=$d && break; done; fi
+  export NODE_PATH; mkdir -p "$T/route"
+  (cd "$T/$P" && nice -n 10 node "$T/.claude/skills/cines-engine/scripts/canvas_render.js" gfx/route.html stills "$T/route" leg1:5 > /dev/null 2>&1 || true)
+  [ -f "$T/route/leg1_5.png" ] || { echo "missing route leg1_5.png" >&2; rm -rf "$T"; exit 1; }
+  convert "$T/route/leg1_5.png" -resize 1280x -quality 90 "$O/c02_route.jpg"
+  # "a style from a video": Seven Days of No's living room, the set its look was rebuilt into in code from the reference animatic
+  # (the animatic and the twelve reference stills are never shown), and five of its flat colours, sampled at points (x,y) of the
+  # 1920x1080 frame: the lamp shade, a cushion, the sofa, a leaf, the plant pot. C02 draws them as the palette beside the print
+  # (copied into film/seq/C02_overview.js as SWATCHES; read 4 December 2026: FFE293 DA9855 A9684C 5F7357 8085A7)
+  git -C "$R" show origin/main:claude-youtube/seven-days-of-no/frames/SET_living.png > "$T/living.png"
+  convert "$T/living.png" -resize 1280x -quality 88 "$O/c02_look.jpg"
+  echo "c02 swatches: $(for p in 120,330 380,640 660,600 1250,600 1272,796; do convert "$T/living.png" -format "%[hex:u.p{$p}] " info:; done)"
+  rm -rf "$T"
+}
+if [ "${1:-}" = c02 ]; then c02; ls -la "$O"/c02_*; exit 0; fi
 DW=../../ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4
 WOH=../../ai-film/the-weight-of-heaven/out/review/film_v32a_full.mp4
 TK=../../ai-film/the-weight-of-heaven/out/takes
@@ -73,8 +109,10 @@ git show origin/main:claude-film/long-distance/frames/THUMB_youtube_a.jpg | conv
 # C04 the recipe: the Autopilot look board (origin/main)
 # (only the first two columns, the counter and the mirror: the third column is the door, the film's hardest moment, kept off screen)
 git show origin/main:claude-film/autopilot/frames/BOARD_looks.jpg | convert - -crop 1905x2160+0+0 +repage -resize 1060x -quality 88 "$O/c04_autopilot_looks.jpg"
-# step 6's scrub: three of Autopilot's own frames (origin/main), the label band at the top cropped off, back to 16:9
-for f in A1_counter A2_mirror A3_door; do
+# step 6's scrub: three of Autopilot's own frames (two looks of the counter, one of the mirror) (origin/main), the label band at the top cropped off, back to 16:9
+for f in A1_counter A2_mirror B1_counter; do   # (never the door frames: the film's hardest moment stays off screen)
   git show "origin/main:claude-film/autopilot/frames/$f.jpg" | convert - -crop 1920x1020+0+60 +repage -gravity center -crop 1813x1020+0+0 +repage -resize '1280x720!' -quality 88 "$O/c04_ap_$f.jpg"
 done
+# C02's four new prints (the function above)
+c02
 ls -la "$O"
