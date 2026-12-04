@@ -57,7 +57,7 @@
       { at: T.open, name: 'the studio: the title art on Claude\'s laptop, the author\'s chair beside the desk; the chapter card; you look at it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 760, y: 560 },
         draw(c) {
           const g = c.g, t = c.t;
-          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: {}, laptop: { screen: (q, r) => MKC.still(q, 'c_x01', r.x, r.y, r.w, r.h, { frame: 'none', zoom: 1 + 0.04 * seg(t, T.open, T.hell) }) } });
+          const A = MKC.studio(c, { shelf: { x: 64, w: 360 }, desk: true, chair: {}, laptop: { screen: (q, r) => MKC.still(q, 'c_x01', r.x, r.y, r.w, r.h, { frame: 'none', zoom: 1 + 0.04 * seg(t, T.open, T.hell) }) } });
           MKC.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', mood: t > T.dword ? 'smile' : 'keen', look: [1, 0.1], turn: 0.4 });
           STAGE.chapterCard(c, T.open + 0.05, T.open + 2.1, 'The D-Word: the story');
         } },

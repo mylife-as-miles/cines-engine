@@ -68,7 +68,7 @@
         draw(c) {
           const g = c.g, t = c.t;
           const press = seg(t, T.did, T.did + 0.08) * (1 - seg(t, T.did + 0.45, T.did + 0.65));
-          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: {}, laptop: { cx: 420, screen: (q, r) =>
+          const A = MKC.studio(c, { shelf: { x: 64, w: 360 }, desk: true, chair: {}, laptop: { cx: 420, screen: (q, r) =>
             MK.term(q, r.x - 4, r.y - 4, r.w + 8, r.h + 8, { title: 'Claude Code', px: 44, lines: [{ who: 'claude', text: 'package for\ntake 5' }] }) } });
           MKC.icon(g, 'button', BTN[0], 770 - 90 * 1.25, 1.25, { press });
           MKC.cursorTap(c, BTN[0] + 10, BTN[1] - 30, T.did, { lead: 0.8, hold: 0.9, s: 1.3, dx: 420, dy: -60 });
