@@ -1,0 +1,1 @@
+Fonts from Google Fonts, all under the SIL Open Font License 1.1: Anton (Vernon Adams), Abril Fatface (TypeTogether), Archivo Black (Omnibus-Type), Playfair Display (Claus Eggers Sørensen), Inter (Rasmus Andersson). Latin subsets only.
