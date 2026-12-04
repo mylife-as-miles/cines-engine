@@ -4,7 +4,7 @@
 
 
                 SIXTH DRAFT | FOR FLAT MOTION GRAPHICS
-               Planned running time: 1 minute 56 seconds
+               Planned running time: 1 minute 58 seconds
 
 
 
@@ -13,17 +13,18 @@ VOICE: Young, conversational, almost tender. Never processed as a ghost.
 DIRECTION: The parents' guilt remains uncertain; the narrator's love does not.
 
 PICTURE: Flat shapes in flat colour, no outlines. Nothing depends on a
-face. Red belongs to the ribbon. One orange is shared by the marigolds,
-the cat and the fire. Inside the house the picture stands where a small
-child would stand: tabletops sit high, and grown-ups are mostly hands
-and sleeves. The copy shop is the one place seen from far off.
+face. Red belongs to the ribbon. The marigolds and the fire share one
+orange; Muffins is a darker ginger and is never lost among the flowers.
+Inside the house the picture stands where a small child would stand:
+tabletops sit high, and grown-ups are mostly hands and sleeves. The copy
+shop is the one place seen from across the street.
 
 MOTION: Until the plug, nothing moves unless a person, the cat, water or
-its own weight moves it, and every change of picture is a cut. What is
-done to Renée is never seen being done: it is heard, or found already
-done. After the plug, fire and smoke move as they must, and one more
-thing moves by itself: a blanket. The picture itself moves once, at the
-end.
+its own weight moves it, and every change of picture is a cut. Screens,
+signs and flowers hold still. What is done to Renée is never seen being
+done: it is heard, or found already done. After the plug, fire, smoke
+and wind move as they must, and one more thing moves by itself: a
+blanket. The picture itself moves once, at the end.
 
 SOUND: No music. Rooms, objects and voices.
 
@@ -34,7 +35,7 @@ SOUND: No music. Rooms, objects and voices.
                                 December 2026
                                                            FADE IN:
 
-INT. KITCHEN - DUSK                                     00:00-00:13
+INT. KITCHEN - DUSK                                     00:00-00:15
 
 CLOSE ON: a thin RED RIBBON. MOM's hands wind it round the wrist of
 RENÉE (16) and tie it in a distinctive double-loop knot: two loops
@@ -57,21 +58,21 @@ eases it loose.
           that.
 
 The kitchen, from low down, the tabletop high in the picture. Renée
-lifts MUFFINS, her ginger cat, and kisses the top of his head. Over
-her arm the cat looks straight at us, and keeps looking. Through
-the window behind them: a bed of orange marigolds beside a shed.
-DAD kneels there. Something has scratched at the earth beneath the
-flowers. He pats it flat with his open hand, looks up and waves,
-his palm dark with soil.
+lifts MUFFINS, her ginger cat. Over her arm he looks straight at us,
+and keeps looking.
 
-INT. KITCHEN / EXT. BACK GARDEN - DUSK                  00:13-00:21
+Through the window, closer: a bed of orange marigolds beside a shed.
+DAD kneels there. Something has scratched at the earth beneath the
+flowers. He pats it flat with his open hand, looks up and waves.
+
+INT. KITCHEN / EXT. BACK GARDEN - DUSK                  00:15-00:24
 
 The back door, from the same low height. It is already ajar: a
 strip of dusk. No one is seen opening it. Up the door frame run two
-columns of pencil marks. One, under a letter R, climbs out of the
-top of the picture. The other has three marks and stops level with
-our eyes; the letter above it has worn away. Muffins slips out
-through the gap.
+columns of bold pencil marks. One, under a letter R, climbs out of
+the top of the picture. The other has three marks and stops level
+with our eyes; above it, a fragment of a letter that has worn away.
+Muffins slips out through the gap.
 
                     NARRATOR (V.O.)
           I didn't let her cat out because I hate
@@ -85,18 +86,16 @@ the door, and two upstairs windows.
 Muffins paws once at the patted earth. Then he pads to the corner
 of the shed, where kibble lies spilled. He eats.
 
-                    NARRATOR (V.O.)
-          I feed him, too.
-
-INT. BATHROOM - EVENING                                 00:21-00:28
+INT. BATHROOM - EVENING                                 00:24-00:31
 
 A shelf under a mirror, high in the picture. Mom's hand sets down a
 glass of water and, beside it, two white tablets.
 
                     MOM
+               (calling down the hall)
           Take these before bed, honey.
 
-Her hand goes. Her footsteps leave. The tablets wait.
+Her hand goes. The tablets wait.
 
 CUT TO: the toilet bowl from above, a white ring, already
 mid-flush. Two tablets circle it once and are gone.
@@ -105,14 +104,12 @@ mid-flush. Two tablets circle it once and are gone.
           I didn't flush her pills because I hate
           her.
 
-CUT TO: the shelf. The glass stands alone.
-
-INT. RENÉE'S BEDROOM - NIGHT                            00:28-00:40
+INT. RENÉE'S BEDROOM - NIGHT                            00:31-00:45
 
 Her room has a colour of its own; no other room in the house is
 this colour. A desk. A laptop, its tab reading BIOLOGY FINAL - DUE
-11:59 PM over a page of text. Her notebook lies open beside the
-keys. A full mug stands near the edge. On the floor by her chair, a
+11:59 PM over a page of text. Her notebook lies open beside it. A
+full mug stands just behind the keys. On the floor by her chair, a
 round cat bed, empty.
 
 Renée types, the ribbon loose at her wrist. She stops. She looks
@@ -130,103 +127,94 @@ keyboard. The screen dies.
           I didn't ruin her essay because I hate
           her.
 
-Renée's hand, back again, taps the power button. Again. Nothing.
+Renée's hand, back again, taps the power button. Nothing.
 
-The notebook is no longer on the desk. It lies shut on the seat of
-her chair, dry. She snatches it up, and her bag. Her lamp stays on.
+The notebook is no longer beside the laptop. It lies shut on the
+seat of her chair, out of the water's reach. She snatches it up,
+and her bag. Her lamp stays on.
 
                     NARRATOR (V.O.)
           It was good, too.
 
-INT. FRONT HALL / LIVING ROOM - NIGHT                   00:40-00:47
+INT. FRONT HALL / LIVING ROOM - NIGHT                   00:45-00:52
 
 From the living-room floor, looking through to the front hall.
 Close to us, low on the wall beneath a long curtain: two sockets
-side by side. Under the clean one a phone charger lies on the floor
-where it was pulled out, its cable running away to the hall table.
-Right beside it: a SCORCHED SOCKET marked with an X of tape and, on
-the floor beneath, the frayed plug of a lamp.
+side by side. Under the clean one, a phone charger's plug lies on
+the floor, pulled out; its cable runs up to the hall table. Right
+beside it: a SCORCHED SOCKET marked with an X of tape and, on the
+floor beneath, the frayed plug of a lamp.
 
-Renée comes down the stairs in her socks, her shoes hooked on two
-fingers. Above her, a line of light under a door. She lifts her
-phone from the hall table.
+Renée's hand lifts her phone off the hall table, the cable trailing
+from it.
 
-CUT TO: the phone in her hand. A sliver of battery: 2%. The dead
-cable slides off the table after it.
+CUT TO: the phone in her hand. 10:52 PM, and a sliver of battery:
+2%.
 
                     NARRATOR (V.O.)
-          Or unplug her phone.
+          I didn't unplug her phone because I hate
+          her.
 
-CUT TO: the first view. Renée opens the front door the width of
-herself, slips out, and draws it shut without a sound.
+Her feet hurry past the sockets. The front door shuts.
 
-INT. 24-HOUR COPY SHOP - NIGHT                          00:47-00:53
+INT. 24-HOUR COPY SHOP - NIGHT                          00:52-00:58
 
 A dark street, one lit window. A sign reads 24-HOUR COMPUTER
-ACCESS. We watch from across the street.
+ACCESS. Inside, Renée at a public computer, her back to us,
+retyping her essay from the notebook.
 
-Renée at a public computer, her back to us, retyping her essay from
-the notebook. Her phone lies dark beside the keys.
+CLOSE ON: her phone beside the keys. It lights: MOM CALLING. Then
+it dies. She has not noticed.
 
 Beneath her keystrokes, an ELECTRICAL TICK begins -- a sound bridge
 from the house.
 
-INT. LIVING ROOM - NIGHT                                00:53-01:09
+INT. LIVING ROOM - NIGHT                                00:58-01:14
 
-THE SAME two sockets, close, as a child kneeling at the wall would
-see them. The X of tape. The curtain hem. The frayed lamp plug on
-the floor, a hand's length short. Nobody is here.
+THE SAME two sockets in the same picture, close, as a child
+kneeling at the wall would see them. The X of tape. The curtain
+hem. The frayed lamp plug on the floor, a hand's length short.
+Nobody is here. The tick is here: the scorched socket, ticking.
 
-Overhead, footsteps cross a floor. A door closes. The electrical
-tick slows and stops. HOLD.
+HOLD.
 
                     NARRATOR (V.O.)
           Dad says don't touch that one.
 
-HOLD. Nothing moves.
-
                     NARRATOR (V.O.)
-          I didn't touch it because I hate Renée.
+          I didn't use the faulty outlet because I
+          hate Renée.
 
 For the first time, something moves by itself. The plug slides a
-finger's length across the floor, and stops. Again. It tips up,
-prongs toward the wall, and wavers under the X. The prongs touch
-the plate beside the slots: a small tick of metal. It draws back,
-steadies, and goes in, pushing the tape in with it. Nothing is
-touching it. It moves the way a small hand would move it.
+finger's length across the floor, and stops. It tips up under the
+X, prongs toward the wall, and wavers, the way a child hesitates at
+something it has been told not to touch. The prongs touch the plate
+beside the slots: a small tick of metal. Then they find the slots
+and go in, through the tape. Nothing is touching it.
 
-SNAP. Sparks reach the curtain hem. A small flame takes hold.
+SNAP. The ticking stops. Sparks reach the curtain hem. A small
+flame takes hold.
 
-INT. COPY SHOP / FAMILY HOUSE - NIGHT                   01:09-01:22
+INT. COPY SHOP / FAMILY HOUSE - NIGHT                   01:14-01:26
 
 Renée's hands on the keys. Her typing becomes the CRACKLE OF FIRE.
 
 HARD CUTS mark the passing minutes. The curtain in flames. LATER,
 smoke climbing the stairs from the bottom step up.
 
-LATER, the garden picture. The ground floor glows orange, the
-orange of the marigolds in front of us. Muffins sits among them,
-out of the fire's reach, watching. Upstairs, one window is dark.
-The other still shows the colour of Renée's room: her lamp, left
-on. A light comes on in the dark window. Two shapes cross it and
-are gone. Then, in Renée's window, TWO FIGURES. They turn one way,
-then the other. Nobody. One of them lifts a small white rectangle
-of light to the side of her head.
-
-CUT TO: the copy shop, close on the desk. The monitor reads ESSAY
-SUBMITTED - 11:58 PM. Renée's forehead is down on her folded arms.
-By her elbow the phone lights: MOM CALLING. Then it dies. She has
-not looked up.
-
-CUT TO: Renée's window. The white rectangle comes down and hangs.
-The other figure hammers at the glass. The blows stop. One palm
-stays flat on the pane. Smoke covers it.
+LATER, the garden picture. The ground floor glows orange. Muffins
+sits on the dark earth at the edge of the bed, out of the fire's
+reach, watching. Upstairs, Renée's window glows the colour of her
+room: her lamp, left on, and nobody there. In the other window, TWO
+FIGURES. They push at the window. It will not open. They hammer at
+the glass. Their blows stop. One palm stays flat on the pane. Smoke
+covers it.
 
                     NARRATOR (V.O.)
                (as the blows stop)
           I didn't let our mom and dad die--
 
-EXT. FAMILY HOUSE - DAWN                                01:22-01:31
+EXT. FAMILY HOUSE - DAWN                                01:26-01:36
 
 The gutted house, a black shape against a pale sky. Two covered
 stretchers are wheeled past.
@@ -237,14 +225,14 @@ stretchers are wheeled past.
 Renée, a blanket round her shoulders, reaches for the second
 stretcher, the ribbon still loose on her wrist. A PARAMEDIC gently
 stops her. She sinks to the kerb. The paramedic follows the
-stretchers out of the picture.
+stretchers out of the picture. Nothing in the street moves.
 
 One corner of the blanket has slipped from her shoulder. Nobody is
 near her. The corner lifts, slowly, from low down: the same small
 push that moved the plug. It is laid back over her shoulder. Renée
 does not look up.
 
-EXT. BACK GARDEN - DAWN                                 01:31-01:51
+EXT. BACK GARDEN - DAWN                                 01:36-01:56
 
 The garden picture. The house behind is black, its windows empty
 holes. The marigolds escaped the blaze: the only orange left.
@@ -253,19 +241,20 @@ holes. The marigolds escaped the blaze: the only orange left.
                (calling softly, far off)
           Muffins?
 
-He scratches the same patch of earth. His claw catches a strip of
+CUT TO: the patch beneath the marigolds, at cat height. Muffins
+scratches the same patch of earth. His claw catches a strip of
 faded red and draws it up out of the soil. It will not come free.
 
                     NARRATOR (V.O.)
           I did it so they couldn't bury her here...
 
 For the first time, the picture itself moves. It sinks, straight
-down, the depth of a hand. The grass rises to the top of the
-picture; dark earth fills the rest. The faded ribbon runs down
-through the earth to a knot: Mom's double-loop, two loops side by
-side, two short tails. Still pulled tight. Nobody ever loosened
-this one. It is tied round a few small pale shapes: a SMALL CHILD'S
-WRIST AND FINGER BONES. Nothing more is shown.
+down, below the soil. Dark earth fills the picture; the grass is a
+strip along the top. The faded ribbon runs down through the earth
+to a knot: Mom's double loop, two loops side by side, two short
+tails, still pulled tight. Nobody ever loosened this one. It is
+tied round a few small pale shapes: a SMALL CHILD'S WRIST AND
+FINGER BONES. Nothing more is shown.
 
                     NARRATOR (V.O.)
           ...like me.
@@ -277,23 +266,16 @@ grass. No music. Hold on the bones in silence.
                (nearer)
           Muffins?
 
-Two shoes step onto the grass at the top of the picture, and the
-hem of a blanket. The cat winds round her ankles. Her hand comes
-down and strokes his back: the red ribbon, the same knot, hanging
-loose. It rests a hand's height above the faded one. Her wrist is
-the bigger of the two.
+The paw lifts. He trots off toward her voice. The small bones are
+alone.
 
-                    RENÉE
+                    RENÉE (O.S.)
                (low, to the cat)
           There you are.
 
-She has not looked down.
+Wind crosses the grass. The loose end of the old ribbon lifts, and
+lies down again. Renée remains off-screen.
 
                                                       CUT TO BLACK.
 
-Two seconds of black and silence. Then, small and still, the film's
-only title:
-
-TITLE: I DON'T HATE RENÉE
-
-It holds for three seconds, and goes.
+Two seconds of black and silence.

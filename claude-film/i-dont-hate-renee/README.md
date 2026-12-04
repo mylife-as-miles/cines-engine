@@ -25,6 +25,7 @@ The film will run on the engine of *One Too Many*, *Autopilot* and *Long Distanc
 | `design/STORY_BRIEF.md` | The brief for improving the story |
 | `design/story/` | Five rewrites, each from a different lens (editor, animator, heart, second watch, heretic) |
 | `design/screenplay.txt` | The sixth draft, a synthesis of the best of them; a proposal until the author approves it |
+| `design/STORY.md` | How the sixth draft was made, where each change came from, what two readers said, and the ideas left out but still on offer |
 | `design/LOOKS_BRIEF.md` | One style, three readings: the brief for the style frames |
 | `design/look_a.md`, `look_b.md`, `look_c.md` | Each reading: palette, colour script, people and hands, the knot, motion grammar, cost |
 | `design/ref/` | The reference frame: a third party's image, kept out of git |
