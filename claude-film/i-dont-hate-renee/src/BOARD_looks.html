@@ -2,7 +2,8 @@
 <html><head><meta charset="utf-8"><title>I Don't Hate Renée: one style, three readings</title>
 <!-- The comparison board: the three readings of the author's reference style (rows) drawn as the same
      three moments (columns).
-     node tools/shoot.js src/BOARD_looks.html frames/BOARD_looks.png 2880 2160 300 -->
+     node tools/shoot.js src/BOARD_looks.html frames/BOARD_looks.png 2880 2160 300
+     (preview of two rows: src/BOARD_looks.html?looks=AB at 2880 x 1512) -->
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   html, body { margin: 0; background: #14151a; }
@@ -36,10 +37,14 @@
     ['B', 'Dusk to Ash', 'The palette travels with the night; at dawn only the marigolds and the ribbon keep their colour.'],
     ['C', 'Pictogram', 'A film of signs: hands, silhouettes and three icons. Never a face.'],
   ];
+  // ?looks=AB draws only those rows (a preview before every look exists); the page grows to fit
+  const only = new URLSearchParams(location.search).get('looks');
+  const shown = only ? looks.filter(([L]) => only.includes(L)) : looks;
+  document.body.style.height = (272 + shown.length * 620) + 'px';
   const moments = ['1_knot', '2_socket', '3_earth'];
   const rows = document.getElementById('rows');
   let pending = 0;
-  looks.forEach(([L, name, pitch], i) => {
+  shown.forEach(([L, name, pitch], i) => {
     const r = document.createElement('div'); r.className = 'row'; r.style.top = (272 + i * 620) + 'px';
     r.innerHTML = `<div class="label"><span class="letter">${L}</span><span class="name">${name}</span><span class="pitch">${pitch}</span></div><div class="frames"></div>`;
     const f = r.querySelector('.frames');
