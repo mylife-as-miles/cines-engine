@@ -12,13 +12,13 @@
 9:23 The D-Word: the story
 10:12 A 2D look, and the references
 11:15 Takes in CapCut
-11:58 The free clean-up
-13:04 Sound for the D-Word
-14:21 The voice experiment
-15:10 A documentary built in Blender
-16:46 A game trailer in code
-18:19 How Claude listens and makes sound
-19:33 Skills, agents and reviews
-20:21 Where it falls short
-20:58 Cost, and what we'd keep
-21:30 End card
+11:59 The free clean-up
+13:05 Sound for the D-Word
+14:22 The voice experiment
+15:11 A documentary built in Blender
+16:47 A game trailer in code
+18:21 How Claude listens and makes sound
+19:34 Skills, agents and reviews
+20:22 Where it falls short
+20:59 Cost, and what we'd keep
+21:31 End card

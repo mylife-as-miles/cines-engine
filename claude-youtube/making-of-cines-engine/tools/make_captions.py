@@ -42,15 +42,16 @@ def split(text):
 FINAL, VOICES = 'D-WORD_final_v4_old-voices.mp4', 'D-WORD_voices_before_after.mp4'
 CLIP_LINES = [
     (FINAL, 20.85, 21.75, '♪ The D-Word! ♪'),
-    (FINAL, 116.46, 119.99, 'Announcer: We sincerely apologize for the continued survival of humanity.'),
-    (FINAL, 175.64, 176.32, 'Stan: Fuck you both.'),
+    (FINAL, 116.44, 119.99, 'Announcer: We sincerely apologize for the continued survival of humanity.'),
+    (FINAL, 175.58, 176.43, 'Stan: Fuck you both.'),
+    (FINAL, 176.75, 178.30, '[laughter]'),
     (FINAL, 178.36, 181.17, '[muted trumpet sting]'),
     (FINAL, 263.60, 264.55, 'Karen: Jesus Christ.'),
     (FINAL, 265.20, 266.15, "Karen: That's depressing."),
-    (FINAL, 274.38, 279.30, '♪ solo piano ♪'),
+    (FINAL, 274.38, 278.59, '♪ solo piano ♪'),
     (FINAL, 440.50, 441.00, "Stan: I don't know."),
-    (VOICES, 12.72, 13.84, 'Stan (new voice): Anything that needs doing?'),
-    (VOICES, 10.60, 11.54, 'Stan (old voice): Anything that needs doing?'),
+    (VOICES, 12.65, 13.78, 'Stan (new voice): Anything that needs doing?'),
+    (VOICES, 10.58, 11.53, 'Stan (old voice): Anything that needs doing?'),
 ]
 
 
