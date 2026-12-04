@@ -1,0 +1,4 @@
+out/
+audio/gen/*.wav
+*.log
+narration/final/*.wav
