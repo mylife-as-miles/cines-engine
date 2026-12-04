@@ -69,7 +69,7 @@
       { at: T.intro, name: 'the studio: the author\'s ask on Claude\'s laptop, a new song from Lyria; the chapter card; you read it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 760, y: 560 },
         draw(c) {
           const g = c.g, t = c.t;
-          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: true, laptop: { cx: 560, sw: 700, sh: 394, screen: (q, r) =>
+          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES' }, laptop: { cx: 560, sw: 700, sh: 394, screen: (q, r) =>
             MK.term(q, r.x - 4, r.y - 4, r.w + 8, r.h + 8, { title: 'Claude Code', px: 40, typed: (t - T.intro - 0.6) * 30, cursor: true, lines: [{ who: 'author', text: 'Generate new song\nwith gemini lyria' }] }) } });
           const b = MKC.slideIn(t, T.lyria, 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, 'GEMINI LYRIA · A NEW SONG', 1180, 330, { px: 52, color: '#3A8594' }); g.restore(); }
           MKC.hero(c, { x: A.hero ? A.hero.x : 1730, y: 1012, s: 0.66, face: -1, pose: 'stand', mood: t > T.lyria ? 'smile' : 'keen', look: [1, 0.15], turn: 0.4 });

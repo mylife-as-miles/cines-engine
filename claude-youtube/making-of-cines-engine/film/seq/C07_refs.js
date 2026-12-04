@@ -47,6 +47,8 @@
   const TW = 132, TH = 74, PX = 142, PY = 80;
   const GROUPS = [['LOCATIONS', 'LOCATIONS', 5, 150, 300], ['PROPS', 'PROPS', 6, 900, 300], ['SHIPS', 'SHIPS', 2, 150, 735], ['CHARACTERS', 'CHARACTERS', 4, 450, 735],
     ['SUPPORTING', 'SUPPORTING', 3, 1050, 735], ['CROWDS', 'CROWDS', 2, 1510, 735]];
+  // the bell sheet's own printed labels (fractions of the sheet), covered by chips that fall away
+  const LABELS = [['FRONT', 0.621, 0.476], ['SIDE VIEW', 0.868, 0.476], ['SIDE VIEW', 0.621, 0.965], ['BACK VIEW', 0.868, 0.965], ['HERO 3/4 VIEW', 0.227, 0.962]];
   const ORDER = { LOCATIONS: 0, PROPS: 1, SHIPS: 1, CHARACTERS: 2, SUPPORTING: 2, CROWDS: 2 };
 
   FILM.seq({
@@ -106,8 +108,8 @@
           MKB.bg(c, BG); const g = c.g, t = c.t;
           const k = seg(t, T.sheet - 0.2, T.sheet + 0.3, 'outCubic');
           ['b_sheet5', 'b_sheet4', 'b_sheet3', 'b_sheet2'].forEach((n, i) => { const kk = seg(t, T.sheet + 0.3 + i * 0.15, T.sheet + 0.7 + i * 0.15, 'outCubic'); if (kk > 0) MKB.photo(g, n, 1000 + (3 - i) * 44, 110 + (3 - i) * 36 + (1 - kk) * 60, 595, 332, { a: kk, rot: 3 + i, border: 8 }); });
-          MKB.photo(g, 'b_casting', lerp(560, 160, k), lerp(200, 140, k), lerp(800, 520, k), lerp(447, 291, k), { border: 12, rot: -1 });
-          STAGE.stamp(c, lerp(770, 360, k), lerp(570, 380, k), T.approved + 0.5, 'APPROVED', { size: 80, rot: -0.12 });
+          MKB.photo(g, 'b_casting', lerp(560, 200, k), lerp(200, 140, k), lerp(800, 520, k), lerp(447, 291, k), { border: 12, rot: -1 });
+          STAGE.stamp(c, lerp(770, 420, k), lerp(570, 380, k), T.approved + 0.5, 'APPROVED', { size: 80, rot: -0.12 });
           if (k > 0) MKB.photo(g, 'b_sheet1', 420, 400 + (1 - k) * 200, 860, 480, { a: k, rot: 1.5, border: 12 });
           if (k > 0.6) MK.chip(g, 'C01 · SERATH', 850, 950, { px: 48, color: '#3A8594' });
         } },
@@ -153,7 +155,7 @@
           g.save(); g.beginPath(); g.rect(x, y, w * u, h); g.clip(); MKB.photo(g, 'b_vale_relit2', x, y, w, h, { border: 0, shadow: false, crop: CROP }); g.restore();
           if (u > 0) { g.fillStyle = '#FFFFFF'; g.fillRect(x + w * u - 5, y, 10, h); g.lineWidth = 3; g.strokeStyle = MKB.INK; g.strokeRect(x + w * u - 5, y, 10, h); }
           MK.chip(g, 'BEFORE', x + w - 150, y + 60, { px: 48, color: '#5B616C' }); if (u > 0.2) { g.save(); g.globalAlpha *= seg(u, 0.2, 0.4); MK.chip(g, 'RELIT', x + 120, y + 60, { px: 48, color: '#3A8594' }); g.restore(); }
-          const tg = MKB.slide(t, T.free - 0.2, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.85, '$0', 'relit in code', { a: tg.a, rot: -2 });
+          const tg = MKB.slide(t, T.free - 0.2, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.95, '$0', 'relit in code', { a: tg.a, rot: -2 });
         } },
       { at: T.study, name: 'for study, a library of film stills: a shelf of blank frames (none shown); Claude reads', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 760, y: 520 },
         draw(c) {
@@ -178,10 +180,12 @@
           // the crop frame closes on the hero view (the left of the sheet); the rest dims; then the actual crop file
           const cx = lerp(x, x + 0.02 * w, u), cy = lerp(y, y + 0.1 * h, u), cw = lerp(w, 0.47 * w, u), ch = lerp(h, 0.82 * h, u);
           MKB.photo(g, 'b_bell_sheet', x, y, w, h, { border: 10, a: 1 - sw });
+          LABELS.forEach(([lb, fx, fy], i) => { if (t < T.crop + 0.4 + i * 0.12 || sw >= 1) return;   // where a label has fallen, the sheet's own grey is left
+            g.save(); g.globalAlpha *= 1 - sw; g.font = '800 30px ' + MKB.FONT; const tw = g.measureText(lb).width + 33; MKB.rr(g, x + fx * w - tw / 2, y + fy * h - 23, tw, 46, 12); g.fillStyle = '#9B9B9B'; g.fill(); g.restore(); });
           if (u > 0) { g.save(); g.globalAlpha *= (1 - sw) * 0.62 * u; g.fillStyle = '#10141A'; g.beginPath(); g.rect(x, y, w, h); g.rect(cx + cw, cy, -cw, ch); g.fill('evenodd'); g.restore();
             g.save(); g.globalAlpha *= 1 - sw; g.lineWidth = 8; g.strokeStyle = '#EC9547'; g.setLineDash([24, 12]); g.strokeRect(cx, cy, cw, ch); g.setLineDash([]); g.restore(); }
           // the sheet's own printed labels: each covered exactly by a chip, which then falls away
-          [['FRONT', 0.621, 0.476], ['SIDE VIEW', 0.868, 0.476], ['SIDE VIEW', 0.621, 0.965], ['BACK VIEW', 0.868, 0.965], ['HERO 3/4 VIEW', 0.227, 0.962]].forEach(([lb, fx, fy], i) => {
+          LABELS.forEach(([lb, fx, fy], i) => {
             const d = Math.max(0, t - (T.crop + 0.4 + i * 0.12)), dy = 1400 * d * d, a = clamp(1 - d * 1.2, 0, 1) * (1 - sw); if (a <= 0) return;
             g.save(); g.globalAlpha *= a; g.translate(x + fx * w, y + fy * h + dy); g.rotate(d * (i % 2 ? 1.2 : -1.2)); MK.chip(g, lb, 0, 0, { px: 30, color: '#5B616C' }); g.restore(); });
           if (sw > 0) { MKB.photo(g, 'b_bell_crop', 960 - 330 * 0.95, 70, 660 * 0.95, 647 * 0.95, { border: 12, a: sw }); g.save(); g.globalAlpha *= sw; MK.chip(g, 'WHAT THE TAKE GETS', 1400, 420, { px: 48, color: '#EC9547' }); g.restore(); }

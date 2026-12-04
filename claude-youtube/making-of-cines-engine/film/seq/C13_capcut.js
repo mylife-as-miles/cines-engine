@@ -32,11 +32,12 @@
     copy: W('copy this'), mistakes: W('mistakes'), into: W('into the next prompt'), next2: W('next prompt'),
   };
   T.next = FILM.W('every take came back');
-  // Stan's "Fuck you both." (final 175.64-176.38) on its own sound: its first syllable on 712.70, clear of "each."'s last; the
-  // line is 0.74 s and the pause 0.64 s, so its last 0.06 s ("th") runs under the start of "Copy" (said in the report)
+  // Stan's "Fuck you both." (final 175.64-176.32, a soft tail to 176.38) on its own sound, from 712.71, clear of "each."'s last
+  // syllable (712.69). The line is 0.68 s and the pause to "Copy" (713.34) 0.63 s, so its last 0.03 s and the tail's fade run
+  // under the start of "Copy" (said in design/FIXES_round2_c.md)
   T.fyb = T.eachEnd - 0.02;                // the picture (silent) from here
-  T.fybOn = T.eachEnd + 0.17;              // its sound from here: the line's onset
-  T.fybOff = T.fybOn + 0.70;               // to the end of "both"
+  T.fybOn = T.eachEnd + 0.17;              // its sound from here: the line's onset (src 175.66)
+  T.fybOff = T.fybOn + 0.66;               // to the end of "both" (src 176.32)
   T.copyShot = Math.max(T.copy, T.fybOff);
   const C = MKC.C, SAND = '#F2D4A8', SAND2 = '#F6E0BE', DARK = '#2B2F36', ORANGE = '#EC9547';
   // take 5's ten cuts (the take log): starts in seconds
@@ -45,7 +46,7 @@
   const LINES = [['STAN', 'What\'s funny?'], ['CHAZ', 'Nothing. Just this idiot.'], ['CHAZ', 'Dude, you\'re scaring me.'], ['STAN', 'What?'], ['RON', 'Are we getting fired?'], ['STAN', 'Why would you be getting fired?'], ['RON', 'You\'re laughing.'], ['STAN', 'Fuck you both.']];
   const REFS = [['c_c01', 'C01'], ['c_c03', 'C03'], ['c_c02', 'C02'], ['c_c08', 'C08'], ['c_e03', 'E03'], ['c_p01', 'P01'], ['c_p05', 'P05']];
   // the studio of the first shot: the button on the desk, the author's chair, you
-  const BTN = [820, 672], CHAIR = [1390, 1012];
+  const BTN = [900, 660];
 
   FILM.seq({
     id: 'C13', title: 'Takes in CapCut', chapter: 'Takes in CapCut', from: T.who,
@@ -64,15 +65,14 @@
         draw(c) {
           const g = c.g, t = c.t;
           const press = seg(t, T.did, T.did + 0.08) * (1 - seg(t, T.did + 0.45, T.did + 0.65));
-          MKC.studio(c, { desk: { x: 220, y: 790, w: 1000, floor: 1000 } });
-          MK.term(g, 140, 300, 560, 250, { title: 'Claude Code', px: 38, lines: [{ who: 'claude', text: 'package for take 5' }, { text: '  K05_whats-funny.md', color: '#C9D1DC' }] });
-          MKC.icon(g, 'button', BTN[0], 790 - 90 * 1.3, 1.3, { press });
-          MKC.authorChair(c, CHAIR[0], CHAIR[1], 0.72, { label: 'OSITA MILES' });
-          MKC.cursorTap(c, BTN[0] + 10, BTN[1] - 40, T.did, { lead: 0.8, hold: 0.9, s: 1.3, dx: 520, dy: 140 });
+          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES' }, laptop: { cx: 400, sw: 520, sh: 325, screen: (q, r) =>
+            MK.term(q, r.x - 4, r.y - 4, r.w + 8, r.h + 8, { title: 'Claude Code', px: 30, lines: [{ who: 'claude', text: 'package for take 5' }, { text: '  K05_whats-funny.md', color: '#C9D1DC' }] }) } });
+          MKC.icon(g, 'button', BTN[0], 770 - 90 * 1.25, 1.25, { press });
+          MKC.cursorTap(c, BTN[0] + 10, BTN[1] - 30, T.did, { lead: 0.8, hold: 0.9, s: 1.3, dx: 420, dy: -60 });
           // eyeline: the terminal on "Who pressed", the button on "button", the chair on "the story takes", the button on "did"
           const look = t < T.button ? [1, -0.25] : t < T.story ? [1, 0.15] : t < T.did - 0.2 ? [0.9, 0.3] : [1, 0.15];
-          MKC.hero(c, { x: 1700, y: 1012, s: 0.62, face: -1, pose: 'stand', mood: t > T.did + 0.3 ? 'smile' : (t > T.button ? 'doubt' : 'keen'), look, turn: 0.4 });
-          STAGE.chapterCard(c, T.who + 0.05, T.who + 2.1, 'Takes in CapCut', { x: 960, y: 150, scale: 0.6 });
+          MKC.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', mood: t > T.did + 0.3 ? 'smile' : (t > T.button ? 'doubt' : 'keen'), look, turn: 0.4 });
+          STAGE.chapterCard(c, T.who + 0.05, T.who + 2.1, 'Takes in CapCut', { x: 1250, y: 130, scale: 0.6 });
         } },
       { at: T.all, name: 'the fourteen takes as they came back; a package goes out from Claude, a file comes back: 1280 x 720, 24 fps, 30.04 s', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 400 },
         draw(c) {
@@ -155,8 +155,8 @@
           if (n > 0) MK.chip(g, n + ' OF 8', 1720, 880, { px: 44, color: n === 8 ? '#2F8F4E' : C.DARK });
         } },
       { at: T.fyb, name: 'Stan on the monitor: "Fuck you both." with its own sound, in the pause before the Copy-this line', in: { type: 'cut' },
-        clips: [{ name: 'c_fyb', rect: [240, 90, 1440, 810], srcIn: 175.64 - (T.fybOn - T.fyb), to: T.fybOn - T.fyb, audio: false },
-          { name: 'c_fyb', rect: [240, 90, 1440, 810], srcIn: 175.64, from: T.fybOn - T.fyb, audio: true, gain: -1 }],
+        clips: [{ name: 'c_fyb', rect: [240, 90, 1440, 810], srcIn: 175.66 - (T.fybOn - T.fyb), to: T.fybOn - T.fyb, audio: false },
+          { name: 'c_fyb', rect: [240, 90, 1440, 810], srcIn: 175.66, from: T.fybOn - T.fyb, audio: true, gain: -1 }],
         draw(c) { MKC.bg(c, SAND2); MKC.clip(c, { bezel: 'monitor' }); } },
       { at: T.copyShot, name: 'take 3\'s two faults move from its log into take 4\'s [NEGATIVE] list; Copy this', push: { from: 1.0, to: 1.02, x: 960, y: 420 },
         draw(c) {

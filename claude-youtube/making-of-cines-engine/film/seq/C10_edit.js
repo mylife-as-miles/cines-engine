@@ -58,7 +58,7 @@
           const k = seg(t, T.stray + 0.2, T.stray + 0.6); if (k > 0) { g.save(); g.globalAlpha *= k; g.beginPath(); g.ellipse(385, 486, 60, 80, 0, 0, 7); g.lineWidth = 7; g.strokeStyle = '#D9443B'; g.stroke(); g.restore(); }
           const sl = MKB.slide(t, T.stray + 0.6, 0.45, 60);
           MKB.photo(g, 'b_paint_after', 1010, 200 + sl.d, 820, 352, { rot: 1, a: sl.a }); if (sl.on) { g.save(); g.globalAlpha *= sl.a; MK.chip(g, 'PAINTED OUT', 1420, 640, { px: 48, color: '#4FA866' }); g.restore(); }
-          const tg = MKB.slide(t, T.fixes + 0.3, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.9, '$0', 'fixed in code', { a: tg.a, rot: -2 });
+          const tg = MKB.slide(t, T.fixes + 0.3, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.95, '$0', 'fixed in code', { a: tg.a, rot: -2 });
         } },
       { at: T.cloud, name: 'a frozen cloud made to drift: the cloud bank behind the tower, before and after (picture only), its measured drift', in: 'cut',
         clips: [{ name: 'b_cloud_before_v', rect: [330, 110, 520, 638], srcIn: 0.0, audio: false }, { name: 'b_cloud_after_v', rect: [1070, 110, 520, 638], srcIn: 0.0, audio: false }],
@@ -129,7 +129,7 @@
         } },
       { at: T.later, name: 'the studio: the reel goes into its can on the desk, the lid on (cut 32); the can goes up onto the shelf; you watch', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
         draw(c) {
-          const g = c.g, t = c.t, up = seg(t, T.waits + 0.7, T.waits + 1.4, 'inOutCubic'), landed = up >= 1;
+          const g = c.g, t = c.t, up = seg(t, T.waits + 1.15, T.waits + 1.85, 'inOutCubic'), landed = up >= 1;
           const A = MK.studio(c, { shelf: true, desk: true, chair: true, shelfCan: landed });
           const lid = seg(t, T.waits + 0.1, T.waits + 0.5, 'inQuad'), drop = seg(t, T.later + 0.2, T.later + 0.9, 'outCubic');
           const cs = lerp(0.75, 0.2, up), cx = lerp(620, A.shelf.x + A.shelf.w - 18 - 268 * 0.2, up), base = lerp(A.desk.y, A.shelf.y, up) - Math.sin(up * Math.PI) * 120;

@@ -63,7 +63,7 @@ convert "$B" -crop 820x352+830+836 +repage -quality 90 $O/paint_after.jpg
 
 # ---- the visual bible (cover, "Light above, heavy below", "Villeneuve and Cameron") and the screenplay's first pages
 pdftoppm -r 110 -f 1 -l 3 -jpeg -jpegopt quality=88 $F/design/source/The_Weight_of_Heaven_Visual_Bible_v1.pdf $O/bible
-convert $O/bible-02.jpg -crop 860x200+40+50 +repage -quality 92 $O/bible-02_title.jpg   # its heading, enlarged on screen
+convert $O/bible-02.jpg -crop 860x155+40+50 +repage -quality 92 $O/bible-02_title.jpg   # its heading and its two lines (above the rule), enlarged on screen
 pdftoppm -r 90 -f 1 -l 5 -jpeg -jpegopt quality=85 $F/design/source/The_Weight_of_Heaven_Screenplay_Draft3.pdf $O/script
 
 # ---- reference sheets and boards, scaled for the screen (the committed originals are up to 3276 px wide)

@@ -57,17 +57,16 @@
           MKC.hero(c, { x: 1640, y: 1010, s: 0.62, face: -1, pose: 'stand', mood: c.t > T.cel ? 'smile' : 'keen', look: [1, -0.1], turn: 0.4 });
           STAGE.chapterCard(c, T.drawn + 0.05, T.drawn + 2.1, 'A 2D look, and the references', { x: 960, y: 150, scale: 0.6 });
         } },
-      { at: T.stopped, name: 'the studio: the author\'s words in the terminal; the camera on the desk is swapped for an animator\'s light box', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 600 },
+      { at: T.stopped, name: 'the studio: the author\'s words in Claude Code; the camera on the desk is swapped for an animator\'s light box; the chair waits', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 600 },
         draw(c) {
           const g = c.g, t = c.t;
-          MKC.studio(c);
-          MK.term(g, 110, 90, 1060, 330, { title: 'Claude Code', px: 42, typed: (t - T.stopped - 0.2) * 45, cursor: true, lines: [{ text: '> we will use 2D terms,', color: '#F2C37A' }, { text: '  not 3D terms, not 3D or', color: '#F2C37A' }, { text: '  camera and film terms', color: '#FFD98A' }] });
-          MKC.deskTop(g, 120, 790, 1180);
+          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES', s: 0.85 } });
+          MK.term(g, 730, 80, 1100, 300, { title: 'Claude Code', px: 42, typed: (t - T.stopped - 0.2) * 45, cursor: true, lines: [{ who: 'author', text: 'we will use 2D terms,\nnot 3D terms, not 3D or\ncamera and film terms' }] });
           const out = seg(t, T.camera + 0.15, T.camera + 0.65, 'inCubic'), inn = MKC.slideIn(t, T.not3d + 0.1, 0.5);
-          if (out < 1) MKC.icon(g, 'camera', 660 - out * 900, 700 - Math.sin(out * Math.PI) * 120, 1.4, { rot: -out * 1.5 });
-          if (inn > 0) MKC.icon(g, 'lightbox', 660 + (1 - inn) * 1400, 680, 1.55);
-          const lb = seg(t, T.not3d + 0.5, T.not3d + 0.8) * (1 - seg(t, T.rewrote - 0.3, T.rewrote)); if (lb > 0) { g.save(); g.globalAlpha *= lb; MK.chip(g, 'LIGHT BOX', 660, 470, { px: 48, color: C.PLUM }); g.restore(); }
-          MKC.hero(c, { x: 1580, y: 1012, s: 0.66, face: -1, pose: 'stand', mood: t > T.not3d + 0.4 ? 'smile' : (t > T.camera ? 'wry' : 'keen'), look: t > T.camera - 0.2 ? [1, 0.45] : [1, -0.5], turn: 0.45 });
+          if (out < 1) MKC.icon(g, 'camera', 600 - out * 900, 690 - Math.sin(out * Math.PI) * 120, 1.3, { rot: -out * 1.5 });
+          if (inn > 0) MKC.icon(g, 'lightbox', 600 + (1 - inn) * 1400, 666, 1.5);
+          const lb = seg(t, T.not3d + 0.5, T.not3d + 0.8) * (1 - seg(t, T.rewrote - 0.3, T.rewrote)); if (lb > 0) { g.save(); g.globalAlpha *= lb; MK.chip(g, 'LIGHT BOX', 600, 470, { px: 48, color: C.PLUM }); g.restore(); }
+          MKC.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', mood: t > T.not3d + 0.4 ? 'smile' : (t > T.camera ? 'wry' : 'keen'), look: t > T.camera - 0.2 ? [1, 0.35] : [1, -0.6], turn: 0.4 });
         } },
       { at: T.rewrote, name: 'the live-action headings fly across into the 2D template; same sections, same order', push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
@@ -138,7 +137,7 @@
         draw(c) {
           MKC.bg(c, LIL2); const g = c.g, t = c.t;
           const cn = MKC.slideIn(t, T.connected, 0.4); if (cn > 0) { g.save(); g.globalAlpha *= Math.min(1, cn * 2); MK.chip(g, 'FRAMETHROWER · CONNECTED', 670, 120 - (1 - cn) * 40, { px: 48, color: '#C2432F' }); g.restore(); }
-          MK.term(g, 90, 220, 1160, 290, { title: 'Claude Code', px: 52, typed: 2 + Math.max(0, (t - T.typeAt) * 25), cursor: true, lines: [{ text: '> i have flame throwers', color: '#F2C37A' }, { text: '  connected', color: '#F2C37A' }] });
+          MK.term(g, 90, 220, 1160, 290, { title: 'Claude Code', px: 52, typed: 2 + Math.max(0, (t - T.typeAt) * 25), cursor: true, lines: [{ who: 'author', text: 'i have flame throwers\nconnected' }] });
           const st = FILM.pop(t, T.flame, 0.4); if (st.on) MKC.icon(g, 'flame', 670, 730, 1.4 * st.s);
           MKC.hero(c, { x: 1560, y: 1030, s: 0.66, face: -1, pose: 'stand', mood: t > T.flame ? 'smile' : (t > T.words ? 'wry' : 'keen'), look: [1, -0.1], turn: 0.4 });
         } },

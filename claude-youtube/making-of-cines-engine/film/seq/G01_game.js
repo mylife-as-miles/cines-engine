@@ -6,15 +6,18 @@
    (clock, pose, the game draws, take the frame) and the two quick-look commands. The one true trailer: an empty slate, a
    fast clock, 75 s; the small machine with no graphics card, 174 MB to load, 1.5 frames a second, about 1,800 frames;
    blank grey cards in slow zooms (a stills trailer: none of it is in the repository, so nothing of it is shown or
-   re-created); the author's note for moving footage; the Claude Game folder list with no trailer in it. Way two, drawn in
-   code: the opening film moving (the First-Born scene, picture only), 4:01. Then its steps on a rail: the script as data
-   (script.json, L01, L09's "say"); Kokoro's takes and the cut tightened from 5:07 to 3:49; build_timeline.js laying every
+   re-created); in the studio, the author's note for moving footage rises from the author's chair and goes to the laptop; the
+   Claude Game folder list with no trailer in it. Way two, drawn in code: the opening film moving (the First-Born scene,
+   picture only), 4:01. Then its steps on a rail: the script as data (script.json, L01, L09's "say"); Kokoro's takes and the cut tightened from 5:07 to 3:49; build_timeline.js laying every
    take on a ruler (real placements); the kit, the map, one file a scene and K.cue('L19') threaded to line L19 and its
    picture; George's take of L19 sent with its neighbours; the rebuild that slides every block to 4:01; the mix lanes with
-   the author's two tracks dipping under the voice; thirty-three effects that crowd the lane and fall away, leaving the
-   eight written in code; the windowless render, 5,794 frames. Copy this: the line slides, the picture follows.
+   the author's two tracks dipping under the voice; thirty-three effects that crowd the lane until the author's verdict (a
+   note from the author's chair: fewer, quieter) lands and they fall away, leaving the eight written in code; the windowless
+   render, 5,794 frames. Copy this: the line slides, the picture follows.
    No frame of the game's village, of the House Ealdholt trailer or of the painted world map; Crownfall's music is never
-   heard (its two tracks are named; its clips are picture only). Facts: research/06_crownfall_game.md. */
+   heard (its two tracks are named; its clips are picture only). The author is never drawn: their acts land on their chair;
+   the hero only watches, points and reacts. Standards (film/mk.js): the one studio, the chair, '$' for a shell command,
+   moving clips on the monitor, stills as cream prints. Facts: research/06_crownfall_game.md. */
 (function () {
   'use strict';
   const START = FILM.W('The same engine also makes');
@@ -71,8 +74,8 @@
     rr(g, cx - 170, floorY - 22, 340, 26, 10); fs(g, '#3D414A', 3.4);
   }
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.6, face: -1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 2) }, o));
-  // the author's chair (the author is never drawn): the film's one chair (film/mk.js), named as in the chapters round it
-  const authorChair = (g, x, y, s) => MK.chair(g, x, y, s, { name: 'OSITA MILES' });
+  // the author's chair (the author is never drawn): the film's one chair (film/mk.js); its name is lettered only at C05 and C17
+  const authorChair = (g, x, y, s) => MK.chair(g, x, y, s, {});
   const chipIn = (g, t, t0, s, x, y, o) => slideIn(g, t, t0, (o && o.dx) || 0, (o && o.dy) == null ? 30 : o.dy, () => MK.chip(g, s, x, y, Object.assign({ px: 48 }, o || {})));
 
   // ---------------------------------------------------------------- the building (as chapter 3 drew it)
@@ -192,7 +195,7 @@
           const g = c.g, t = c.t; MKD.bg(c, DARK);
           MKF.hatch(g, 90, 96, 1150, 647, { step: 64, lw: 20, fill: '#8E949E', shift: t * 10 });
           MKF.brackets(g, 116, 122, 1098, 595, { cross: false, len: 70 });
-          MK.chip(g, 'INSIDE THE GAME', 665, 170, { px: 48, color: '#4A4F59' });
+          MK.chip(g, 'inside the game', 665, 170, { px: 48, color: '#4A4F59' });
           // the title layer, laid over it: four moments of it, in order
           const e2 = T.inside - 0.15, FR = [['f_etitle_25.6', T.one + 0.15], ['f_etitle_26.8', e2], ['f_etitle_27.4', e2 + 0.5], ['f_etitle_28.2', e2 + 1.0]];
           slideIn(g, t, T.one + 0.1, 70, 60, () => {
@@ -271,11 +274,11 @@
           hero(c, { x: 1560, y: 1044, s: 0.5, look: [1, -0.2], turn: 0.4, pose: t > T.stills + 0.2 ? 'shrug' : 'stand', blinks: [T.shipped + 1.0] });
         } },
       // ---------------------------------------------------------------- C23_08 the author asks for moving footage
-      { at: T.asked, name: 'the studio: a note rises from the director\'s chair, a strip of film running on it, and goes to the laptop', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 1000, y: 620 },
+      { at: T.asked, name: 'the studio: the author\'s ask, a note with a strip of film running on it, rises from the author\'s chair and goes to the laptop', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 1000, y: 620 },
         draw(c) {
           const g = c.g, t = c.t;
-          // the film's one studio: on the laptop, the stills trailer that shipped (blank cards); the author's chair, named
-          const A = MK.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES' },
+          // the film's one studio: on the laptop, the stills trailer that shipped (blank cards); the author's chair
+          const A = MK.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: true,
             laptop: { screen: (q, r) => MKF.blankCards(q, { x: r.x + 40, y: r.y + 34, w: r.w - 80, h: r.h - 68 }, t, { t0: T.shipped + 0.15, every: 1.0, fade: 0.6 }) } });
           // the author's ask: a note with a strip of moving film rises from the chair and goes to the laptop (to Claude)
           const up = seg(t, T.asked + 0.15, T.asked + 0.65, 'outCubic'), go = seg(t, T.moving - 0.25, T.moving + 0.6, 'inOutCubic');
@@ -313,7 +316,7 @@
             const b = 20 * u; g.save(); g.globalAlpha *= u; rr(g, R[0] - b, R[1] - b, R[2] + 2 * b, R[3] + 2 * b, 24); fs(g, '#2E323A', 4.6); g.restore();
             const a = seg(t, T.other + 0.22, T.other + 0.45); if (a > 0) { g.save(); g.globalAlpha *= a; MK.drawImg(g, MK.img.f_firstborn_in, R[0], R[1], R[2], R[3], 'cover'); g.restore(); } }
           else MKA.clipStill(c, cl, 'f_firstborn_in', { bezel: 'monitor' });
-          chipIn(g, t, T.incode - 0.1, 'DRAWN IN CODE', FB_R[0], 868, { color: C.VIOLET, align: 'left' });
+          chipIn(g, t, T.incode - 0.1, 'drawn in code', FB_R[0], 868, { color: C.VIOLET, align: 'left' });
           slideIn(g, t, T.opening - 1.0, 90, 0, () => MKF.pic(g, 'f_triptych', 1400, 96, 440, 248, { zoom: 1 + 0.05 * seg(t, T.opening - 1, T.first) }));
           slideIn(g, t, T.opening - 0.7, 90, 0, () => MKF.pic(g, 'f_chess', 1400, 392, 440, 248, { zoom: 1 + 0.05 * seg(t, T.opening - 1, T.first) }));
           // the film's length: a bar that fills, and its running time
@@ -384,8 +387,8 @@
           const R = MKF.ruler(g, 80, 640, 1760, { k: 0, n, scenes: seg(t, T.writes, T.writes + 1.1), cards: seg(t, T.writes + 0.8, T.writes + 1.1), total: t > T.writes + 0.9, lit: t > T.noline + 0.4 ? 19 : null });
           // the take being read: its id, its bar, its length
           if (t > a - 0.3 && n < 47.5) {
-            const i = Math.min(47, Math.floor(n)), l = WK.lines[i], id = 'L' + String(l[0]).padStart(2, '0'), d = l[2] - l[1];
-            g.save(); g.globalAlpha *= seg(t, a - 0.3, a); MKF.take(g, 80, 412, id, d, { pps: 150, durText: d.toFixed(1) + ' s' });
+            const i = Math.min(47, Math.floor(n)), l = WK.lines[i], id = 'L' + String(l[0]).padStart(2, '0'), d = MKF.DATA.takes[i][1];   // the take's measured length
+            g.save(); g.globalAlpha *= seg(t, a - 0.3, a); MKF.take(g, 80, 412, id, d, { pps: 150, durText: d.toFixed(3) + ' s' });
             const bx = 80 + 150, bw = d * 150; line(g, bx, 512, bx + bw, 512, 5, C.INK); line(g, bx, 500, bx, 524, 5, C.INK); line(g, bx + bw, 500, bx + bw, 524, 5, C.INK);
             const [x0, x1] = R.lineX(l[0]); MKD.arrow(g, bx + bw / 2, 532, (x0 + x1) / 2, 618, { color: C.ORANGE, lw: 8, head: 26, bend: 30 }); g.restore();
           }
@@ -496,7 +499,7 @@
           MKF.rail(c, 6, T.music);
         } },
       // ---------------------------------------------------------------- C23_17 thirty-three effects: too many, too loud
-      { at: T.made, name: 'thirty-three designed effects crowd the lane at their real places and levels (-13 to -4 dB; the title boom at +2, over the voice); 32 of 33 passed the ear model; they fall away', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
+      { at: T.made, name: 'thirty-three designed effects crowd the lane at their real places and levels (-13 to -4 dB; the title boom at +2, over the voice); 32 of 33 passed the ear model; the author\'s verdict rises from the author\'s chair and lands; they fall away', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
         draw(c) {
           const g = c.g, t = c.t, land = T.loud + 0.5; c.impact(land, 0.35, 9); MKD.bg(c, LAV);
           laneLabel(g, 'VOICE', 200); MKF.laneVoice(g, LX, 160, LW, 80, {});
@@ -542,9 +545,9 @@
           const xs = []; { g.save(); g.font = '800 48px ' + MKD.FONT; let x = 0; CODE8.forEach(n => { const w = g.measureText(n).width + 53; xs.push([n, x, w]); x += w + 14; }); g.restore(); const x0 = Math.max(80, LX + LW / 2 - (x - 14) / 2); xs.forEach(e => { e[1] += x0; }); }
           const nk = 8 * seg(t, T.eight - 0.1, T.written);
           xs.forEach(([n, x, w], i) => { const a = clamp(nk - i, 0, 1); if (a <= 0) return; g.save(); g.globalAlpha *= a; P.filter(p => p.name === n).forEach(p => line(g, p.x, p.y + 6, x + w / 2, 572, 3.4, 'rgba(40,96,108,0.75)')); MK.chip(g, n, x, 606, { px: 48, color: C.TEAL_D, align: 'left' }); g.restore(); });
-          MKF.pic(g, 'f_shipped', 80, 730, 440, 248, { zoom: 1 + 0.04 * seg(t, T.ships, T.last) }); MK.chip(g, 'IN THE GAME', 300, 722, { px: 48, color: C.VIOLET });
+          MKF.pic(g, 'f_shipped', 80, 730, 440, 248, { zoom: 1 + 0.04 * seg(t, T.ships, T.last) }); MK.chip(g, 'in the game', 300, 722, { px: 48, color: C.VIOLET });
           slideIn(g, t, T.written - 0.5, 0, 40, () => MKA.code(g, 580, 716, 1000, 280, { title: 'tools/sfx.py', px: 38, lines: [{ text: 'rng = np.random.default_rng(3311)', lit: t > T.written + 0.3 }, { text: '…', color: '#8A93A3' }, { text: 'def pen(d=3.9):', color: '#B9C3D0' }] }));
-          hero(c, { x: 1780, y: 1044, s: 0.5, look: [1, -0.3], turn: 0.4, pose: t > T.eight + 0.3 ? 'thumbs_up' : 'stand', expr: 'happy', blinks: [T.ships + 1.5] });
+          hero(c, { x: 1780, y: 1044, s: 0.5, look: [1, -0.45], turn: 0.4, pose: t > T.eight + 0.3 ? 'point' : 'stand', expr: 'happy', blinks: [T.ships + 1.5] });   // the hero points; the choice of cut was the author's
           MKF.rail(c, 7);
         } },
       // ---------------------------------------------------------------- C23_19 the render: a browser with no window

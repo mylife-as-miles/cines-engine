@@ -54,7 +54,7 @@
           const g = c.g, t = c.t;   // the studio: the bible open on the laptop
           const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: true, laptop: { cx: 560, sw: 640, screen: (q, r) => { const im = MK.img.b_bible2; if (!im) return; const k = r.h / im.height; q.drawImage(im, r.x + (r.w - im.width * k) / 2, r.y, im.width * k, r.h); } } });
           const s2 = MKB.slide(t, W('four words') - 0.1, 0.5, 80);   // the four words enlarge as the voice points at them
-          MKB.photo(g, 'b_bible2t', 600, 110 + s2.d, 1000, 233, { rot: 1, a: s2.a, border: 8 });
+          MKB.photo(g, 'b_bible2t', 600, 120 + s2.d, 1000, 180, { rot: 1, a: s2.a, border: 8 });
           const read = t > W('four words');
           MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: read ? 'point' : 'think', expr: read ? 'hopeful' : 'neutral', look: read ? [1, -0.7] : [1, -0.2], turn: 0.45 });
           STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Look and camera', { x: 1250, y: 180, scale: 0.6 });
@@ -173,8 +173,11 @@
         draw(c) {
           MKB.bg(c, '#E9DCC4'); const g = c.g, t = c.t;
           MKB.text(g, 'THE STANDARD', 960, 110, { px: 72, weight: 900, color: '#FFFFFF', outline: true });
+          // two empty panels wait under the title; each fills on its own words
+          g.save(); g.setLineDash([18, 14]); g.lineWidth = 5; g.strokeStyle = 'rgba(45,51,64,0.45)'; MKB.rr(g, 90, 190, 820, 600, 22); g.stroke(); MKB.rr(g, 1010, 190, 820, 600, 22); g.stroke(); g.setLineDash([]); g.restore();
+          MKB.icon(g, 'lamp', 500, 490, 2.2, { a: 0.25 * (1 - seg(t, T.onelight - 0.15, T.onelight + 0.2)) }); MKB.icon(g, 'camera', 1420, 490, 1.8, { a: 0.25 * (1 - seg(t, T.nobody - 0.15, T.nobody + 0.2)) });
           // left: one lamp, the light from one side
-          const a = MKB.slide(t, T.rules + 0.5, 0.45, 80);
+          const a = MKB.slide(t, T.onelight - 0.15, 0.45, 80);
           if (a.on) { g.save(); g.globalAlpha *= a.a; g.translate(0, a.d);
             MKB.rr(g, 90, 190, 820, 600, 22); MKB.ink(g, '#3D414A', 4.6);
             g.save(); MKB.rr(g, 90, 190, 820, 600, 22); g.clip(); const gr = g.createRadialGradient(170, 330, 20, 170, 330, 760); gr.addColorStop(0, 'rgba(255,224,138,0.75)'); gr.addColorStop(1, 'rgba(255,224,138,0)'); g.fillStyle = gr; g.fillRect(90, 190, 820, 600); g.restore();
@@ -182,7 +185,7 @@
             c.fig('friend', { x: 560, y: 760, s: 0.42, face: -1, pose: 'stand', expr: 'neutral', look: [1, 0], turn: 0.5 });
             MK.chip(g, 'ONE LIGHT', 500, 830, { px: 46, color: '#EC9547' }); g.restore(); }
           // right: two people look at each other; the camera is never looked at
-          const b = MKB.slide(t, T.onelight + 0.6, 0.45, 80);
+          const b = MKB.slide(t, T.nobody - 0.15, 0.45, 80);
           if (b.on) { g.save(); g.globalAlpha *= b.a; g.translate(0, b.d);
             MKB.rr(g, 1010, 190, 820, 600, 22); MKB.ink(g, '#F7F0E2', 4.6);
             c.fig('hero', { x: 1210, y: 650, s: 0.4, face: 1, pose: 'stand', expr: 'neutral', look: [1, 0], turn: 0.6 });

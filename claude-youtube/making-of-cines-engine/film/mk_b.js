@@ -376,14 +376,17 @@
   // a price tag on a string: text big, sub smaller; o.color, o.rot
   MKB.tag = function (g, x, y, s, text, sub, o) {
     o = o || {}; g.save(); g.translate(x, y); g.scale(s, s); g.rotate((o.rot || 0) * Math.PI / 180); if (o.a != null) g.globalAlpha *= o.a;
+    const tpx = o.px || 64, spx = o.subPx || 50;   // the body grows to fit its two lines (the second at 50 px, so it reads at the tag's scale)
+    g.save(); g.font = '900 ' + tpx + 'px ' + FONT; const tw = g.measureText(text).width; g.font = '800 ' + spx + 'px ' + FONT; const sw = sub ? g.measureText(sub).width : 0; g.restore();
+    const R = Math.max(200, -170 + Math.max(tw, sw) + 70), cx = (R - 170) / 2;
     g.beginPath(); g.moveTo(-210, -50); g.quadraticCurveTo(-260, -120, -300, -150); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
-    g.beginPath(); g.moveTo(-210, -80); g.lineTo(200, -80); g.lineTo(200, 80); g.lineTo(-210, 80); g.lineTo(-260, 0); g.closePath(); ink(g, o.color || C.yellow, 4.6);
+    g.beginPath(); g.moveTo(-210, -84); g.lineTo(R, -84); g.lineTo(R, 84); g.lineTo(-210, 84); g.lineTo(-260, 0); g.closePath(); ink(g, o.color || C.yellow, 4.6);
     g.beginPath(); g.arc(-206, 0, 14, 0, 7); ink(g, '#FFFFFF', 3.4);
-    const tpx = MKB.text(g, text, 0, sub ? -22 : 2, { px: o.px || 64, weight: 900, maxW: 360, color: o.ink || INK });
-    if (sub) MKB.text(g, sub, 0, 44, { px: o.subPx || 44, weight: 800, maxW: 380, color: '#3D424C' });
+    MKB.text(g, text, cx, sub ? -24 : 2, { px: tpx, weight: 900, color: o.ink || INK });
+    if (sub) MKB.text(g, sub, cx, 44, { px: spx, weight: 800, color: '#3D424C' });
     if (o.strike) {   // only the price is struck
-      g.save(); g.font = '900 ' + tpx + 'px ' + FONT; const tw = g.measureText(text).width / 2 + 14, k = o.strike === true ? 1 : clamp(o.strike, 0, 1); g.restore();
-      g.beginPath(); g.moveTo(-tw, -6); g.lineTo(-tw + 2 * tw * k, -38 * k - 6 * (1 - k)); g.lineWidth = 9; g.strokeStyle = C.red; g.lineCap = 'round'; g.stroke(); }
+      const k = o.strike === true ? 1 : clamp(o.strike, 0, 1), hw = tw / 2 + 14;
+      g.beginPath(); g.moveTo(cx - hw, -8); g.lineTo(cx - hw + 2 * hw * k, -8 - 34 * k); g.lineWidth = 9; g.strokeStyle = C.red; g.lineCap = 'round'; g.stroke(); }
     g.restore();
   };
   // a screenplay page (white, Courier): lines [{text, indent}] or strings; o.strike = {i0, i1, k} the red-pencil strike over lines i0..i1

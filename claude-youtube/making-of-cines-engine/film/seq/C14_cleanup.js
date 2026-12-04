@@ -169,14 +169,14 @@
             if (li > 0) { g.globalAlpha *= li; MKC.still(g, 'c_ink_lines', 1050, Y, S, S, Object.assign({ frame: 'photo' }, v)); MK.chip(g, 'THE LINES, INKED AGAIN', 1050 + S / 2, Y + S + 60, { px: 44, color: C.PLUM }); }
             g.restore(); }
         } },
-      { at: T.flat, name: 'a face drawn in the kit breaks into flat patches; its eye whites go blue; the try dropped; you wince', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 800, y: 520 },
+      { at: T.flat, name: 'the studio: on Claude\'s laptop a face drawn in the kit breaks into flat patches, its eye whites go blue, the try dropped; you wince', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 700, y: 560 },
         draw(c) {
-          MKC.bg(c, MINT2); const g = c.g, t = c.t;
+          const g = c.g, t = c.t;
           const patch = seg(t, T.broke - 0.3, T.broke + 1.0), blue = seg(t, T.blue + 0.1, T.blue + 0.7);
-          face(g, 720, 560, 1.15 + 0.08 * patch, { patch, blue });
-          MK.chip(g, 'TRIED: FLAT SHADING, AFTERWARDS', 720, 140, { px: 52, color: '#5A6472' });
-          STAGE.stamp(c, 1230, 560, T.blue + 0.25, 'DROPPED', { size: 80, color: '#D14A44', rot: -0.12 });
-          MKC.hero(c, { x: 1700, y: 1012, s: 0.56, face: -1, pose: t > T.broke + 0.3 ? 'hand_mouth' : 'stand', mood: t > T.broke + 0.3 ? 'wince' : 'keen', look: [1, -0.25], turn: 0.4 });
+          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES' }, laptop: { cx: 560, sw: 720, sh: 405, bg: '#F4EDE2', screen: (q, r) => face(q, r.x + r.w / 2, r.y + r.h / 2 + 8, 0.72 + 0.04 * patch, { patch, blue }) } });
+          MK.chip(g, 'TRIED: FLAT SHADING, AFTERWARDS', 1290, 150, { px: 50, color: '#5A6472' });
+          STAGE.stamp(c, 760, 600, T.blue + 0.25, 'DROPPED', { size: 72, color: '#D14A44', rot: -0.12 });
+          MKC.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: t > T.broke + 0.3 ? 'hand_mouth' : 'stand', mood: t > T.broke + 0.3 ? 'wince' : 'keen', look: [1, 0.1], turn: 0.4 });
         } },
       { at: T.look, name: 'Stan\'s model sheet: the flat look has to be in the drawing the model is given; you point', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 800, y: 480 },
         draw(c) {
@@ -187,7 +187,7 @@
           MKC.hero(c, { x: 1660, y: 1020, s: 0.62, face: -1, pose: t > T.given - 0.5 ? 'point' : 'stand', mood: 'keen', look: [1, -0.25], turn: 0.4 });
         } },
       { at: T.faults, name: 'the first fault, enlarged before and after: Stan cheers with the others, then types (take 4, fixed in code)', in: { type: 'cut' },
-        draw(c) { MKC.bg(c, MINT2); faultPair(c, T.faults, T.script + 0.1, { title: 'STAN CHEERS WITH THE OTHERS', a: 'c_k04a', b: 'c_k04b', view: { zoom: 2.2, fx: 0.25, fy: 0.5 }, ring: [0.5, 0.42, 0.3, 0.42], tag: FREE }); } },
+        draw(c) { MKC.bg(c, MINT2); faultPair(c, T.faults, T.script + 0.1, { title: 'STAN CHEERS WITH THE OTHERS', a: 'c_k04a', b: 'c_k04b', view: { zoom: 2.2, fx: 0.25, fy: 0.56 }, ring: [0.58, 0.56, 0.28, 0.42], tag: FREE }); } },
       { at: T.twice, name: 'take 3, enlarged before and after: Karen twice, then the Stan-Gary mix, both redrawn (paid)', in: { type: 'cut' },
         draw(c) { MKC.bg(c, MINT); const t = c.t;
           if (t < T.gary - 0.05) faultPair(c, T.twice, T.twice + 0.95, { title: 'KAREN, DRAWN TWICE', a: 'c_k03a', b: 'c_k03b', view: { zoom: 2.3, fx: 0.57, fy: 0.52 }, tag: PAID,
@@ -199,7 +199,7 @@
         draw(c) { MKC.bg(c, MINT2); const t = c.t;
           faultPair(c, T.countdown, T.countdown + 0.75, { title: 'A COUNTDOWN COUNTING UP', a: q => step('c_cnta', 7, q, T.countdown + 0.1, 0.17), b: q => step('c_cntb', 7, q, T.countdown + 0.75, 0.17), w: 760, h: 342, y: 300, arrows: true, tag: FREE }); } },
       { at: T.name, name: '"Stanni" then "Stan", enlarged (take 11 at 15.65 s, fixed in code)', in: { type: 'cut' },
-        draw(c) { MKC.bg(c, MINT); faultPair(c, T.name, T.name + 0.95, { title: 'STAN\'S NAME TYPED WRONG', a: 'c_k11a', b: 'c_k11b', view: { zoom: 3, fx: 0.44, fy: 0.515 }, ring: [0.36, 0.5, 0.26, 0.2], tag: FREE }); } },
+        draw(c) { MKC.bg(c, MINT); faultPair(c, T.name, T.name + 0.95, { title: 'STAN\'S NAME TYPED WRONG', a: 'c_k11a', b: 'c_k11b', view: { zoom: 3, fx: 0.44, fy: 0.515 }, ring: [0.54, 0.5, 0.25, 0.18], tag: FREE }); } },
       { at: T.karen, name: 'Karen at the doorway, drawing by drawing: dissolving in the take, whole after the fix (take 8, fixed in code)', in: { type: 'cut' },
         draw(c) { MKC.bg(c, MINT2); const t = c.t;
           const loop = (key, t0) => q => key + (1 + (Math.max(0, Math.floor((q - t0) / 0.25)) % 4));   // drawings 680, 682, 684, 686, over and over

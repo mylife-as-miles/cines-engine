@@ -36,7 +36,7 @@
       S.cue('whoosh', T.kingdom - 0.1, { x: 960 });
       S.cue('page_flip', T.wrote + 0.3, { x: 1100 }); S.cue('page_flip', T.bible + 0.1, { x: 1300 });
       S.cue('typing', T.beats, { x: 400 }); S.cue('card_land_1', T.change + 0.2, { x: 960 });
-      S.cue('card_land_2', T.shots + 0.2, { x: 960 }); S.cue('paper_tear', T.forty, { x: 960 });
+      S.cue('card_land_2', T.paid + 0.15, { x: 960 }); S.cue('paper_tear', T.forty, { x: 960 });
       S.cue('stamp', T.wrong + 0.1, { x: 960 }); S.cue('crumple', T.remove, { x: 960 }); S.cue('lid_creak', T.remove + 0.6, { x: 960 });
       S.cue('chalk_stroke', T.tripping, { x: 700 }); S.cue('chalk_stroke', T.removeThat, { x: 700 });
     },

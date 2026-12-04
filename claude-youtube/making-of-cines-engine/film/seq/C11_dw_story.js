@@ -53,12 +53,12 @@
       S.cue('sad_note', T.four + 0.3, { x: 420 });
     },
     shots: [
-      { at: T.open, name: 'the studio: the title art on its screen; the chapter card; you look up at it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 760, y: 520 },
+      { at: T.open, name: 'the studio: the title art on Claude\'s laptop, the author\'s chair beside the desk; the chapter card; you look at it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 760, y: 560 },
         draw(c) {
           const g = c.g, t = c.t;
-          MKC.studio(c, { rect: [150, 280, 1060, 596], screen: (q, x, y, w, h) => MKC.still(q, 'c_x01', x, y, w, h, { frame: 'none', zoom: 1 + 0.03 * seg(t, T.open, T.hell) }) });
-          MKC.hero(c, { x: 1660, y: 1012, s: 0.6, face: -1, pose: 'stand', mood: t > T.dword ? 'smile' : 'keen', look: [1, -0.5], turn: 0.35 });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.1, 'The D-Word: the story', { x: 960, y: 150, scale: 0.6 });
+          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES' }, laptop: { cx: 560, sw: 640, sh: 360, screen: (q, r) => MKC.still(q, 'c_x01', r.x, r.y, r.w, r.h, { frame: 'none', zoom: 1 + 0.04 * seg(t, T.open, T.hell) }) } });
+          MKC.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', mood: t > T.dword ? 'smile' : 'keen', look: [1, 0.1], turn: 0.4 });
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.1, 'The D-Word: the story', { x: 1250, y: 130, scale: 0.6 });
         } },
       { at: T.hell, name: 'the floor of Hell during the announcement on the monitor (final 1:46, picture only); you watch', in: { type: 'cut' },
         clips: [{ name: 'c_floor', rect: [150, 140, 1240, 698], srcIn: 106.0, audio: false }],

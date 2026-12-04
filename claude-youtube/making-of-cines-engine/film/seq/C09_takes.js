@@ -64,7 +64,7 @@
           const a = MKB.slide(t, T.images - 0.1, 0.4, 80); if (a.on) { MKB.photo(g, 'b_q14refs', 1000, 80 + a.d, 820, 450, { a: a.a, rot: 1 }); g.save(); g.globalAlpha *= a.a; MK.chip(g, 'IMAGES IN ORDER', 1410, 600, { px: 48, color: '#3A8594' }); g.restore(); }
           const p = MKB.slide(t, T.prompt - 0.1, 0.4, 80); if (p.on) { g.save(); g.globalAlpha *= p.a; g.translate(0, p.d); MK.doc(g, 110, 660, 520, 340, { title: 'Q14A PROMPT', rows: ['SCENE INTENT', 'GLOBAL LOCKS', 'SHOT-BY-SHOT', '…'], rowH: 50 }); g.restore(); }
           const s = MKB.slide(t, T.settings - 0.1, 0.4, 60); if (s.on) { g.save(); g.globalAlpha *= s.a; [['5 s', 1130, 700], ['21:9', 1320, 700], ['one take', 1210, 795]].forEach(([x, cx, cy]) => MK.chip(g, x, cx, cy + s.d, { px: 48, color: '#2D3340' })); g.restore(); }
-          const pr = MKB.slide(t, T.price - 0.05, 0.4, 100); if (pr.on) MKB.tag(g, 1420, 935 + pr.d, 0.76, '12.5 credits', 'quoted', { a: pr.a, rot: -3 });
+          const pr = MKB.slide(t, T.price - 0.05, 0.4, 100); if (pr.on) MKB.tag(g, 1400, 918 + pr.d, 0.9, '12.5 credits', 'quoted', { a: pr.a, rot: -3 });
           MKB.hero(c, { x: 1770, y: 1040, s: 0.52, face: -1, pose: t > T.prompt ? 'point' : 'stand', expr: t > T.price ? 'surprised' : 'hopeful', look: t > T.price ? [1, 0.4] : [1, -0.6], turn: 0.5 });
         } },
       { at: T.reviewer, name: 'an independent reviewer reads it cold: the verdict on the Q14 package', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 1100, y: 500 },
@@ -168,7 +168,7 @@
           MKB.bg(c, BG); const g = c.g, t = c.t;
           MKB.photo(g, 'b_q11h', 120, 120, 760, 331, { rot: -1.5 }); MKB.tag(g, 520, 640, 0.95, '$1.10', 'the hand alone · 5 s', { rot: -3 });
           const sl = MKB.slide(t, T.alone + 0.3, 0.45, 60);
-          MKB.photo(g, 'b_q11', 1040, 120 + sl.d, 760, 331, { rot: 1.5, a: sl.a, grey: 0.7 }); if (sl.on) MKB.tag(g, 1440, 640 + sl.d, 0.95, '$4.63', 'inside the scene\'s take', { rot: 2, a: sl.a, color: '#E7E2D8', strike: seg(t, T.whole, T.whole + 0.3) || false });
+          MKB.photo(g, 'b_q11', 1040, 120 + sl.d, 760, 331, { rot: 1.5, a: sl.a, grey: 0.7 }); if (sl.on) MKB.tag(g, 1380, 640 + sl.d, 0.95, '$4.63', 'inside the scene\'s take', { rot: 2, a: sl.a, color: '#E7E2D8', strike: seg(t, T.whole, T.whole + 0.3) || false });
           MK.copyCard(c, 'Try anything new alone, in a short take, first.', T.copy, T.next);
         } },
     ],

@@ -73,7 +73,7 @@
     if (o.k != null && o.k < 1) g.globalAlpha *= clamp(o.k * 3, 0, 1);
     if (o.alpha != null) g.globalAlpha *= o.alpha;
     const b = fr === 'photo' ? 14 : fr === 'screen' ? 20 : 0;
-    if (fr !== 'none') { g.fillStyle = 'rgba(28,28,28,0.2)'; rr(g, -b + 12, -b + 14, w + 2 * b, h + 2 * b, fr === 'screen' ? 24 : 6); g.fill(); rr(g, -b, -b, w + 2 * b, h + 2 * b, fr === 'screen' ? 24 : 6); fs(g, fr === 'screen' ? '#2E323A' : '#FFFDF8', 4.6); }
+    if (fr !== 'none') { g.fillStyle = 'rgba(28,28,28,0.2)'; rr(g, -b + 12, -b + 14, w + 2 * b, h + 2 * b, fr === 'screen' ? 24 : 6); g.fill(); rr(g, -b, -b, w + 2 * b, h + 2 * b, fr === 'screen' ? 24 : 6); fs(g, fr === 'screen' ? '#2E323A' : '#F3E3C8', 4.6); }   // a still is a cream-framed print (the standard)
     g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
     if (im) {
       const z = o.zoom || 1, ir = im.width / im.height, r = w / h; let sw, sh;
