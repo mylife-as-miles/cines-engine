@@ -472,7 +472,7 @@
   // the video's title on the studio wall: lands at t0 (a quick drop and settle); k 1..0 lifts it away (chapter 1's first beat)
   MKA.title = function (c, t0, k) {
     const g = c.g, t = c.t; if (k <= 0) return; const u = MKA.seg(t, t0, t0 + 0.32), e = MKA.eo(u), s = 1.25 - 0.25 * e;
-    g.save(); g.globalAlpha *= Math.min(1, u * 3) * Math.min(1, k * 1.5); g.translate(960, 400 - (1 - k) * 520); g.scale(s, s);
+    g.save(); g.globalAlpha *= Math.min(1, u * 3) * Math.min(1, k * 1.5); g.translate(960, 350 - (1 - k) * 520); g.scale(s, s);
     MK.titleLockup(g, 0, 0, 1);   // the one title lock-up (film/mk.js)
     g.restore();
   };
