@@ -1,11 +1,13 @@
 /* C00 · COLD OPEN (no voice: from 0 to the first spoken word, "Two films")
-   Five real cuts, full frame, straight cuts, alternating the two films: The Weight of Heaven's cathedral and its bell (picture
-   only: cut v32's montages carry an uncleared song), Stan's finger without looking up (the D-Word's own sound), the fleet over
-   the plain (picture only), "Jesus Christ. That's depressing." and Stan's "I don't know." (their own sound, whole words).
-   Then the title lands on the studio wall that chapter 1 opens on. The cut points are counted back from "Two films", so the
-   title always ends on the first word. In and out points checked on frames and on the sound's loudness (tools/media/a.sh
-   stills; whisper on the clips): finger up 83.0-83.8 s; "Jesus Christ." 263.60-264.70, "That's depressing." 265.20-266.15
-   (the source cuts at 266.21); "I don't know." 440.55-440.97 (Stan's close-up runs 437.88-442.67). */
+   Five real cuts, full frame, straight cuts, alternating the two films, opening on sound: Stan gives Chaz the finger without
+   looking up (the D-Word's own sound), the cathedral and its bell (The Weight of Heaven, picture only: cut v32's montages carry
+   an uncleared song; the mix lays the film's own made sound under it, audio/sound_map.json "made_sound"), "Jesus Christ.
+   That's depressing." (own sound), the fleet over the plain (picture only, its made sound), Stan's "I don't know." (own sound).
+   Then the title lands on the studio wall, in the room chapter 1 opens in (MKA.openingRoom: the same chair, desk and you), and
+   holds about 2.5 s. The cut points are counted back from "Two films", so the title always ends on the first word. In and out
+   points checked on frames and on the sound's loudness (tools/media/a.sh stills): the finger is up 83.0-83.9 s (its shot runs
+   81.75-85.38); "Jesus Christ." 263.60-264.55, "That's depressing." 265.20-266.15 (the source cuts at 266.21); "I don't know."
+   440.55-441.00 (Stan's close-up runs 437.88-442.67). Every spoken clip starts and ends between words. */
 (function () {
   'use strict';
   const { W } = FILM.from(0);
@@ -18,7 +20,9 @@
     a_c00_depress: 'out/media/a/c00_depress.jpg', a_c00_dontknow: 'out/media/a/c00_dontknow.jpg',
   });
   // the cuts, counted back from the first word (seconds): each clip ends where the next begins
-  const T = { title: E - 1.6, dontknow: E - 3.4, depress: E - 6.25, fleet: E - 8.15, finger: E - 10.0, start: 0 };
+  const T = { title: E - 2.55, dontknow: E - 3.75, fleet: E - 5.25, depress: E - 8.05, cathedral: E - 9.7, start: 0 };
+  // the finger's clip ends at 84.70 s in the film (0.8 s after the finger drops), whatever the opening's length
+  const FINGER_IN = 84.70 - (T.cathedral - T.start);
   const FULL = [0, 0, 1920, 1080];                 // the D-Word, 16:9, the whole frame
   const SCOPE = [0, 122, 1920, 836];               // The Weight of Heaven, 2.30:1 across the frame, letterboxed
   const clipShot = (at, name, clip, img, black) => ({ at, name, in: { type: 'cut' }, bg: '#000', clips: [clip],
@@ -29,13 +33,17 @@
       S.cue('card_land_1', T.title + 0.12, { x: 960 });
     },
     shots: [
-      clipShot(T.start, 'WoH: the cathedral and the bell (picture only)', { name: 'a_woh_v32', rect: SCOPE, srcIn: 5.6, audio: false }, 'a_c00_cathedral', true),
-      clipShot(T.finger, 'D-Word: Stan gives Chaz the finger without looking up (own sound)', { name: 'a_dw_final', rect: FULL, srcIn: 82.7, audio: true, gain: -2 }, 'a_c00_finger'),
-      clipShot(T.fleet, 'WoH: the fleet over the plain (picture only)', { name: 'a_woh_v32', rect: SCOPE, srcIn: 289.2, audio: false }, 'a_c00_fleet', true),
-      clipShot(T.depress, 'D-Word: "Jesus Christ. That\'s depressing." (own sound)', { name: 'a_dw_final', rect: FULL, srcIn: 263.33, audio: true, gain: -2 }, 'a_c00_depress'),
-      clipShot(T.dontknow, 'D-Word: Stan, "I don\'t know." (own sound)', { name: 'a_dw_final', rect: FULL, srcIn: 439.35, audio: true, gain: -2 }, 'a_c00_dontknow'),
-      { at: T.title, name: 'the title lands on the studio wall', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 420 },
-        draw(c) { MKA.studio(c); MKA.title(c, T.title, 1); } },
+      clipShot(T.start, 'D-Word: Stan gives Chaz the finger without looking up (own sound)', { name: 'a_dw_final', rect: FULL, srcIn: FINGER_IN, audio: true, gain: -2 }, 'a_c00_finger'),
+      clipShot(T.cathedral, 'WoH: the cathedral and the bell (picture only; its made sound in the mix)', { name: 'a_woh_v32', rect: SCOPE, srcIn: 5.6, audio: false }, 'a_c00_cathedral', true),
+      clipShot(T.depress, 'D-Word: "Jesus Christ. That\'s depressing." (own sound)', { name: 'a_dw_final', rect: FULL, srcIn: 263.38, audio: true, gain: -2 }, 'a_c00_depress'),
+      clipShot(T.fleet, 'WoH: the fleet over the plain (picture only; its made sound in the mix)', { name: 'a_woh_v32', rect: SCOPE, srcIn: 289.2, audio: false }, 'a_c00_fleet', true),
+      clipShot(T.dontknow, 'D-Word: Stan, "I don\'t know." (own sound)', { name: 'a_dw_final', rect: FULL, srcIn: 440.05, audio: true, gain: -2 }, 'a_c00_dontknow'),
+      { at: T.title, name: 'the title lands on the studio wall, in chapter 1\'s room (the chair, the desk, you)', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 480 },
+        draw(c) {
+          const t = c.t;
+          MKA.openingRoom(c, { hero: { look: [0.5, -0.9], turn: 0.3, blinks: [T.title + 1.3] } });
+          MKA.title(c, T.title, 1);
+        } },
     ],
   });
 })();

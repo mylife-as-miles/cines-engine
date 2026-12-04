@@ -443,6 +443,31 @@
     if (Math.floor((t || 0) * 2) % 2 === 0) { g.fillStyle = '#F2C37A'; g.fillRect(r.x + r.w * 0.06, r.y + bh + px * 7.6, px * 0.6, px); }
   };
 
+  // ------------------------------------------------------------ the opening room (C00's title shot and C01's first shot)
+  // One staging for both, so the cut from the title into chapter 1 changes nothing but the title and the posters: the studio
+  // room, the author's empty chair in the middle (the author is never drawn; their place is the chair), the desk with Claude's
+  // laptop at right, you at left. o.chairGlow 0..1 (a warm light on the chair: "one film-maker"), o.lap 0..1 (the laptop wakes:
+  // "and Claude"), o.hero (fig options merged over the default, or false). World coordinates; returns the anchors.
+  MKA.OPEN = { posters: [{ x: 220, y: 140, w: 580, h: 326 }, { x: 1120, y: 140, w: 580, h: 326 }], chair: { x: 960, y: 1000, s: 0.5 },
+    desk: { x: 1400, y: 800, w: 400, floor: 990 }, laptop: { cx: 1600, sw: 250 }, hero: { x: 250, y: 1012, s: 0.52 } };
+  MKA.openingRoom = function (c, o) {
+    o = o || {}; const g = c.g, t = c.t, L = MKA.OPEN; MK.room(c);
+    const gl = clamp(o.chairGlow || 0, 0, 1);
+    if (gl > 0) {   // a soft pool of light on the floor and the wall behind the chair
+      g.save(); g.globalAlpha *= gl;
+      const rg = g.createRadialGradient(L.chair.x, 760, 40, L.chair.x, 760, 360); rg.addColorStop(0, 'rgba(255,236,170,0.75)'); rg.addColorStop(1, 'rgba(255,236,170,0)');
+      g.fillStyle = rg; g.fillRect(L.chair.x - 380, 400, 760, 620);
+      g.beginPath(); g.ellipse(L.chair.x, L.chair.y + 6, 230, 34, 0, 0, 7); g.fillStyle = 'rgba(255,240,190,0.55)'; g.fill(); g.restore();
+    }
+    const A = { chair: MK.chair(g, L.chair.x, L.chair.y, L.chair.s, {}) };
+    if (o.hero !== false) A.hero = c.fig('hero', Object.assign({ x: L.hero.x, y: L.hero.y, s: L.hero.s, face: 1, pose: 'stand', expr: 'neutral', turn: 0.35, look: [0.6, -0.5] }, o.hero || {}));
+    MK.desk(g, L.desk.x, L.desk.y, L.desk.w, L.desk.floor);
+    const lit = clamp(o.lap || 0, 0, 1);
+    A.laptop = MK.laptop(g, L.laptop.cx, L.desk.y, L.laptop.sw, { content: (gg, r) => { if (lit > 0) { gg.save(); gg.globalAlpha *= lit; MKA.miniTerm(gg, r, t); gg.restore(); } } });
+    if (lit > 0) { g.save(); g.globalAlpha *= lit; MK.chip(g, 'Claude Code', L.laptop.cx, 872 + 16 * (1 - lit), { px: 48, color: DARK }); g.restore(); }
+    return A;
+  };
+
   // ------------------------------------------------------------ the title (C00's last beat, lifted away in C01)
   // the video's title on the studio wall: lands at t0 (a quick drop and settle); k 1..0 lifts it away (chapter 1's first beat)
   MKA.title = function (c, t0, k) {
