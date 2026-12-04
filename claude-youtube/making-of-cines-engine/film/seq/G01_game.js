@@ -249,7 +249,8 @@
           chipIn(g, t, T.clock + 0.05, 'a quick look first: every fifth frame', 80, 604, { color: C.SLATE, align: 'left', dy: 20 });
           MKD.term(g, 80, 652, 1480, 330, { t, px: 44, rows: [
             { who: 'shell', text: 'node tools/shoot.mjs --out out/look --step 5', at: T.clock + 0.25, cps: 58, lit: t > T.clock + 1.15 },
-            { who: 'shell', text: 'node tools/sheet.mjs out/look out/look.jpg --cols 8 --w 320', at: T.draws + 0.35, cps: 70 } ] });
+            { who: 'shell', text: 'node tools/sheet.mjs out/look out/look.jpg', at: T.draws + 0.35, cps: 70 },
+            { text: '\u00a0\u00a0--cols 8 --w 320', at: T.draws + 0.35 + 44 / 70, color: '#E8ECF2' } ] });
           hero(c, { x: 1730, y: 1044, s: 0.58, look: t > T.draws + 0.3 ? [1, 0.25] : [1, -0.55], turn: 0.4, pose: t > T.every ? 'point' : 'stand', blinks: [T.hook + 1.2, T.draws + 0.2] });
         } },
       // ---------------------------------------------------------------- C23_05 the one true trailer, wanted fast
