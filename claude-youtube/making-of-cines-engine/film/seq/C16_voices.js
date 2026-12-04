@@ -31,7 +31,7 @@
   T.next = FILM.W('mostly', { after: T.copy });
   // the pair in the pause after "reference." (measured quiet 889.05-891.60): the new (v3) voice of L41 (reel 12.65-13.78), then
   // the old (v2) voice of the same line straight after it (reel 10.58-11.53); 1.15 + 0.97 s leave about 0.2 s of air each side
-  T.newBeat = T.refEnd + 0.38;
+  T.newBeat = T.refEnd + 0.35;
   T.pairOld = T.newBeat + 1.18;
   // final v4's own L62, Stan's "I don't know." (final 440.53-440.98), in the pause after "fix." (measured quiet 902.68-903.80;
   // "fix."'s end anchor runs into "Copy", so it is placed back from "Copy"); the picture runs on into it from T.back

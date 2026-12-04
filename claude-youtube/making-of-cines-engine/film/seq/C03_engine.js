@@ -143,7 +143,7 @@
             { who: 'out', text: '<studio>/<slug>/ created:\n.gitignore, README.md, design/DECISIONS.md' }] });
           // the same five things in each: three finished productions on main
           const rows = [{ text: 'README.md', icon: 'file', mono: true }, { text: 'design/DECISIONS.md', icon: 'file', mono: true }, { text: 'audio/', icon: 'folder', mono: true },
-            { text: 'tools/', icon: 'folder', mono: true }, { text: 'out/', icon: 'folder', mono: true, grey: true, sub: 'not in git' }];
+            { text: 'tools/', icon: 'folder', mono: true }, { text: 'out/', icon: 'folder', mono: true, grey: true }];
           [['LONG DISTANCE', T.ownW], ['SEVEN DAYS OF NO', T.same], ['FIRSTBORN', T.every]].forEach(([nm, t0], i) =>
             MKA.card(g, 90 + i * 590, 470, 560, 530, { title: nm, k: seg(t, t0, t0 + 0.3), color: MKA.STUDIO_COL[i === 0 ? 0 : 2] }, (gg, x, y, w) => MKA.rows(gg, x, y + 10, w, rows, { rh: 84, px: 38 })));
         } },

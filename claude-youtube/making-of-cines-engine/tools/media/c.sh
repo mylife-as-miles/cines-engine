@@ -24,10 +24,11 @@ at $F 285.2  c_karen.jpg        # C11 Karen into the elevator on her phone
 at $F 310.6  c_cal.jpg          # C11 the empty personal calendar
 at $F 161.3  c_laugh.jpg        # C11 the forced laugh, Chaz and Ron frozen
 at $F 350.3  c_noodles.jpg      # C11 the corridor, Stan alone, "We got noodles." (the clip starts here)
-at $F 41.6   c_chatter.jpg      # C11 take 1's wordless chatter
+at $F 41.52  c_chatter.jpg      # C11 take 1's wordless chatter (the clip ends at src 46.08, before the next shot at 46.108)
 at $F 5.72   c_pen.jpg          # C12 Stan chewing a pen in the intro (the clip starts after the wipe)
 at $F 160.2  c_k5play.jpg       # C13 take 5 plays
 at $F 175.45 c_fyb.jpg          # C13 "Fuck you both."
+at $F 176.55 c_fyb_end.jpg      # C13 its last frame (before the cut at 176.617), held until "Copy"
 at $T/../tests/T01_compare_side_by_side.mp4 0.2 c_t01.jpg 1920   # C14 raw left, cel pass right
 at $T/K03_magi_wide1.mp4 0.3 c_magi1.jpg                    # C14 the paid redraws of take 3's wides
 at $T/K03_magi_wide2.mp4 0.3 c_magi2.jpg
@@ -41,7 +42,9 @@ at $F 120.0  c_pa_end.jpg       # C15 P3: L15's last frame, held to "Copy this"
 at $F 175.52 c_k05sting.jpg     # C15 P1: take 5's "Fuck you both.", the laugh and the sting (src 175.52-180.68)
 at $F 180.64 c_k05sting_end.jpg # C15 P1: its last frame, held to "Some jokes"
 at $F 274.25 c_cuea.jpg         # C15 P2: cue A's hook on solo piano (src 274.25-278.59)
-at $F 433.3  c_v4end.jpg        # C16 "Has anyone ever retired from here?"
+at $F 436.14 c_v4end.jpg        # C16 final v4 (picture only): Karen's L61, then Stan close, running on into L62
+at $F 440.45 c_l62.jpg          # C16 Stan's L62 "I don't know." with its own voice (src 440.45-441.07)
+at $F 441.0  c_l62_end.jpg      # C16 its last frame, held until "Copy"
 at $DW/out/cuts/D-WORD_voices_before_after.mp4 12.70 c_vnew.jpg   # C16 the new voice (v3), "Anything that needs doing?"
 at $DW/out/cuts/D-WORD_voices_before_after.mp4 10.62 c_vold.jpg   # C16 the old voice (v2), the same line
 

@@ -31,7 +31,7 @@
   T.next = FILM.W('each cap cut take');
   T.beat = T.cutEnd + 0.08;   // "The D-Word!" with its own sound, in the pause after "That bar was cut."
   // the three pauses for the film's own sound (measured quiet: 809.32-814.98, 833.20-838.22, 851.86-856.54), each clip wholly inside, ~0.25 s of air
-  T.p1 = Wend('never on it') + 0.34; T.p1End = T.some - 0.25;              // K05 "Fuck you both." (final 175.58-176.43), the laugh, the sting (178.36-)
+  T.p1 = Wend('never on it') + 0.37; T.p1End = T.some - 0.25;              // K05 "Fuck you both." (final 175.58-176.43), the laugh, the sting (178.36-)
   T.p2 = Wend('no swells') + 0.35;                                         // cue A's hook on solo piano, final 274.25-278.59, to T.mix
   T.p3 = Wend('office speakers for free') + 0.42; T.p3End = T.p3 + 3.72;   // the announcer's L15 (final 116.44-119.99), src 116.34-120.06
   const P1 = { src: 175.52, take: 175.52 - 150.15 }, P2 = { src: 274.25, hook: 274.36, beat: 0.9375 }, P3 = { src: 116.34 };
@@ -188,11 +188,11 @@
           MKC.still(g, 'c_x01', 1170, 360, 520, 293, { frame: 'photo' });
           const f = MKC.slideIn(t, T.method - 0.1, 0.45);
           if (f > 0) { g.save(); g.globalAlpha *= f; g.translate(-(1 - f) * 120, 0); folder(g, 150, 300, 680, 470, 'twelve/tools', '#E8C9A0');
-            const n = MKC.slideIn(t, T.twelve - 0.05, 0.3); if (n > 0) { g.save(); g.globalAlpha *= n; MKC.text(g, 'TWELVE', 490, 500, { px: 120, weight: 900, color: '#1E1B24', align: 'center' }); g.restore(); }
-            MKC.text(g, 'Osita\'s earlier film', 490, 640, { px: 48, weight: 800, color: '#5A4A3A', align: 'center' }); g.restore(); }
+            const n = MKC.slideIn(t, T.twelve - 0.05, 0.3); if (n > 0) { g.save(); g.globalAlpha *= n; MKC.text(g, 'TWELVE', 490, 440, { px: 120, weight: 900, color: '#1E1B24', align: 'center' }); g.restore(); }
+            MKC.text(g, 'Osita\'s earlier film', 490, 570, { px: 48, weight: 800, color: '#5A4A3A', align: 'center' }); g.restore(); }
           const m = FILM.ease.inOutCubic(seg(t, T.twelve + 0.1, T.twelve + 0.9));
-          if (f > 0.5) { const x = lerp(490, 1430, m), y = 880 - Math.sin(Math.PI * m) * 90;
-            MKC.arrow(g, 850, 540, 1070, 540, seg(t, T.twelve, T.twelve + 0.5), { color: '#FFD04A', bend: -0.12 });
+          if (f > 0.5) { const x = lerp(490, 1430, m), y = 712 - Math.sin(Math.PI * m) * 120;
+            MKC.arrow(g, 850, 500, 1070, 500, seg(t, T.twelve, T.twelve + 0.5), { color: '#FFD04A', bend: -0.12 });
             g.save(); MKC.rr(g, x - 250, y - 62, 500, 124, 16); MKC.fs(g, '#FFFFFF', 4.6); MKC.text(g, 'score_render.py', x, y + 2, { px: 48, weight: 700, mono: true, color: DARK, align: 'center' }); g.restore();
             if (m > 0.95) MKC.icon(g, 'check', x + 290, y, 1.0, { alpha: seg(t, T.twelve + 0.85, T.twelve + 1.05) }); }
         } },

@@ -1,9 +1,11 @@
 /* C10 · EDIT, GRADE AND SOUND ("Every cut is a script" to "before you pay for another take")
-   Thirty recorded cuts stack like cards, I_bell v1 to film v32, beside the cut script; the stray man painted out (before and
-   after); the frozen cloud and the drifting one (picture only); the grade board with its three looks; a take's own waveform
-   greys to a guide; the 25 locally made effects of cut v9 drop in as their real waveforms; the ear model's verdict on the
-   gunport lid; the song and the string theme as silent sleeves, NOT CLEARED (the mix goes quiet here); the cut so far runs into
-   the toy wide and pauses at 5:15 of 6:40; the reel goes into its can on the shelf; the cloud before and after again, small. */
+   Thirty recorded cuts stack like cards, I_bell v1 to film v32, beside the cut script (v32 = v31 + Q14 lit); the stray man
+   painted out (before and after); the frozen cloud and the drifting one (picture only); the grade: the same crop of her seal three
+   times, one look each, each with its --look flag; a take's own waveform greys to a guide; the author's note on the chair, then the
+   25 locally made effects of cut v9 drop in as their real waveforms; each with the ear model's verdict: what was asked for (the
+   prompt) and what it was heard as, two rows; the song and the string theme as silent sleeves, NOT CLEARED (the mix goes quiet
+   here); the cut so far runs into the toy wide and a cursor from the chair pauses it at 5:15 of 6:40; the author's note "later"
+   on the chair, the reel goes into its can, the can onto the shelf (CUT 32 · 5:15); the stray man before and after again, small. */
 (function () {
   'use strict';
   const F = '../../ai-film/the-weight-of-heaven/';
@@ -11,7 +13,7 @@
     'bowl_on_stone', 'hoe_chop', 'run_boots_mud', 'run_breath', 'child_steps_mud', 'boots_away_mud', 'bowl_taken', 'grab_run_up', 'bowl_slop', 'wax_press_soft', 'wax_peel',
     'bell_landing_big', 'chains_heavy', 'bell_ram_clang', 'applause_gloved_vast', 'bowl_buzz_on_stone'];   // audio/sfx/v9/manifest.json, the 25 of cut v9
   const media = { b_paint_before: 'out/media/b/paint_before.jpg', b_paint_after: 'out/media/b/paint_after.jpg', b_cloud_before: 'out/media/b/cloud_before.jpg',
-    b_cloud_after: 'out/media/b/cloud_after2.jpg', b_look: 'out/media/b/look_board.jpg', b_q04b: 'out/media/b/q04.jpg', b_wf_take: 'out/media/b/wf/take_Q04.png',
+    b_cloud_after: 'out/media/b/cloud_after2.jpg', b_q04b: 'out/media/b/q04.jpg', b_wf_take: 'out/media/b/wf/take_Q04.png',
     b_sofar: 'out/media/b/sofar_q15.jpg', b_v32end: 'out/media/b/sofar_start.jpg', b_bank_before: 'out/media/b/cloud_before_bank.jpg', b_bank_after: 'out/media/b/cloud_after_bank.jpg',
     b_seal_or: F + 'grade/board/3_seal__3_orison.jpg', b_seal_bi: F + 'grade/board/3_seal__4_belliron.jpg', b_seal_ve: F + 'grade/board/3_seal__5_vellum.jpg' };
   SFX.forEach(n => { media['b_wf_' + n] = 'out/media/b/wf/' + n + '.png'; });
@@ -27,6 +29,11 @@
     toy: W('then the toy wide'), paused: W('paused the film'), later: W('osita said wed continue'), waits: W('it waits at'), copy: W('copy this'), edit: W('edit before you pay'),
   };
   T.next = FILM.W('the second film');
+  Object.assign(T, { free: W('free', { after: T.fixes }), painted: W('painted', { after: T.stray }), three: W('three', { after: T.grade }), looksW: W('looks', { after: T.grade }),
+    codeW: W('code', { after: T.code }), effects: W('effects', { after: T.asked }), checked: W('checked', { after: T.made }), earW: W('ear', { after: T.ear }),
+    songW: W('song', { after: T.lyria }), string: W('string', { after: T.lyria }), laterW: W('later', { after: T.later }), thirty: W('thirtytwo', { after: T.waits }) });
+  const ASKED = 'An enormous bronze bell weighing many tons dropping onto a massive oak beam …';   // bell_landing_big's prompt (audio/sfx/v9/check.json), cut short
+  const LOOKS = [['b_seal_or', ['ORISON WHITE'], '--look orison'], ['b_seal_bi', ['BELL IRON'], '--look belliron'], ['b_seal_ve', ['ILLUMINATED', 'VELLUM'], '--look vellum']];   // tools/grade_bell.py's three looks
   const BG = '#D6E5C9', BG2 = '#E2EDD8', DARK = '#262A31';   // DARK: one beat, the toy wide that paused the film
   const CUTS = ['I_bell v1', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9'].concat(Array.from({ length: 23 }, (_, i) => 'film v' + (i + 10)));
 
