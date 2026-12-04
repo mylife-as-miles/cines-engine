@@ -26,7 +26,7 @@ the mix settings), audio/vo/words.json and lines.json (the narration clock). Not
    segment with src starts its bed there; otherwise the bed carries on from where it last stopped. Either way it starts
    on the downbeat that lands on the segment's first word. Segments that meet crossfade (crossfade_s, centred on the
    turn); a gap is a stop-down. The closing bed is aligned so the take's end lands on the last frame.
-3. Film clips: each insert with audio true is cut from its source at srcIn for t1 - t0, with 25 ms fades, on its own
+3. Film clips: each insert with audio true is cut from its source at srcIn for t1 - t0, with 25 ms fades (or the clip's fade), on its own
    stem. Its level: the clip's own gated loudness (the BS.1770 relative gate leaves out its pauses, so a line of
    dialogue reads as the line) is brought to the narration's loudness as it plays in the mix (Lv + 3 dB, the voice being
    in both channels), plus the insert's gain dB. A clip with no line in it (room tone, a held look) is not pushed up to
@@ -487,7 +487,9 @@ def main():
                 z = load(os.path.join(ROOT, ly['file']), 2, ss=ss, t=d)[:n]; y[:len(z)] += z * np.float32(undb(ly.get('gain_db', 0)))
             fi_, fo_ = int(made.get('fade_in_s', 0.12) * SR), int(made.get('fade_out_s', 0.12) * SR)
         else:
-            y = load(src, 2, ss=float(it.get('srcIn', 0)), t=d); fi_ = fo_ = int(MX['clip_fade_s'] * SR)
+            y = load(src, 2, ss=float(it.get('srcIn', 0)), t=d)
+            fd = it.get('fade', MX['clip_fade_s']); fd = fd if isinstance(fd, (list, tuple)) else [fd, fd]   # the clip's own fade, else 25 ms
+            fi_, fo_ = int(float(fd[0]) * SR), int(float(fd[1]) * SR)
         n = min(len(y), n); y = y[:n]
         if n > fi_ + fo_:
             if fi_: y[:fi_] *= raised(fi_)[:, None].astype(np.float32)
