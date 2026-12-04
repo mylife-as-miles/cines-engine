@@ -27,7 +27,7 @@
                                            o.base (y is the surface it stands on). MK.bookGrow(g, x, y, s, pages, k) "one page thicker" (C04's beat)
      MK.filmCan(g, x, y, s, o)             the film can (B's): o.label (default "CUT 32 · 5:15"), o.lid (1 closed), o.reel, o.base
      MK.titleLockup(g, x, y, s, o)         the title (A's): capitals, WITH CLAUDE in yellow, the cines-engine chip; (x, y) its centre
-     MK.agentFaces, MK.agent(g, who, x, y, r, role, o), MK.agentTable(c, o), MK.REVIEWERS, MK.reviewer(g, who, x, y, s, o)
+     MK.agentFaces, MK.agent(g, who, x, y, r, role, o), MK.REVIEWERS, MK.reviewer(g, who, x, y, s, o)
                                            the cast of agents and reviewers (D's badge faces, teal role chips)
 
    THE TERMINAL (MK.term lines; MK.termRow draws one row): the mark says who is speaking.

@@ -53,7 +53,7 @@
           const g = c.g, t = c.t; const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: true });   // the studio: the package on the desk
           MKB.envelope(g, 290, 360, 720, 400, 0, { label: 'Q14 · THE PACKAGE' });
           MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'hands_clasped', expr: 'neutral', look: [1, 0.3], turn: 0.35 });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Generating the takes', { x: 1250, y: 130, scale: 0.6 });
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Generating the takes', { x: 1250, y: 180, scale: 0.6 });
         } },
       { at: T.pack, name: 'the package opens: the animatic (picture only), the images in @Image order, the prompt, the settings, the price; you look it over',
         clips: [{ name: 'b_q14anim_v', rect: [70, 80, 800, 450], srcIn: 1.0, audio: false, from: T.board - T.pack }],
@@ -70,7 +70,7 @@
       { at: T.reviewer, name: 'an independent reviewer reads it cold: the verdict on the Q14 package', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 1100, y: 500 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
-          c.fig('coworker', { x: 400, y: 1030, s: 0.62, face: 1, pose: 'hold_clipboard', expr: 'firm', look: [1, -0.2], turn: 0.3, dy: -FILM.breath(t, 5) });
+          c.fig(MK.REVIEWERS[1], { x: 400, y: 1030, s: 0.62, face: 1, pose: 'hold_clipboard', expr: 'firm', look: [1, -0.2], turn: 0.3, dy: -FILM.breath(t, 5) });
           const sl = MKB.slide(t, T.reviewer + 0.2, 0.45, 80);
           g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d); review(g, 760, 140, 1);
           g.restore();
@@ -89,7 +89,7 @@
           // the author's tap: a pointer rises from the chair to the Go row and presses it on "go"
           MK.cursorTap(g, 1010, 355, t, T.go, { lead: T.go - T.says - 0.2, hold: 2.0, dx: -680, dy: 260, s: 1.2, color: '#F2C37A' });
           const went = t > T.go + 0.1;
-          MKB.hero(c, { x: 1740, y: 1030, s: 0.6, face: -1, pose: went ? 'thumbs_up' : 'stand', expr: went ? 'hopeful' : 'neutral', look: [1, -0.35], turn: 0.45 });
+          MKB.hero(c, { x: 1740, y: 1030, s: 0.6, face: -1, pose: went ? 'hands_clasped' : 'stand', expr: went ? 'hopeful' : 'neutral', look: [1, -0.35], turn: 0.45 });
         } },
       { at: T.one, name: 'one take each, at draft size: 992 x 432 inside the greyed 1080p frame', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 760, y: 560 },
         draw(c) {

@@ -57,7 +57,7 @@
           MKB.photo(g, 'b_bible2t', 600, 110 + s2.d, 1000, 233, { rot: 1, a: s2.a, border: 8 });
           const read = t > W('four words');
           MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: read ? 'point' : 'think', expr: read ? 'hopeful' : 'neutral', look: read ? [1, -0.7] : [1, -0.2], turn: 0.45 });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Look and camera', { x: 1250, y: 130, scale: 0.6 });
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Look and camera', { x: 1250, y: 180, scale: 0.6 });
         } },
       { at: T.light, name: 'light above (Q01, the cathedral; picture only), heavy below (the valley under the mass, relit)', in: 'cut',
         clips: [{ name: 'b_q01_t1', rect: [470, 80, 980, 427], srcIn: 0.5, audio: false }],
@@ -152,7 +152,7 @@
       { at: T.critics, name: 'three critics (light, frame, cut), about 240 of his frames each (grey blanks); their scores out of 10; all three thumbs down', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
-          const CR = [['LIGHT', 'friend', '4.5', '5'], ['FRAME', 'boss', '5', '4'], ['CUT', 'coworker', '4.5', '3.5']];
+          const CR = [['LIGHT', MK.REVIEWERS[0], '4.5', '5'], ['FRAME', MK.REVIEWERS[1], '5', '4'], ['CUT', MK.REVIEWERS[2], '4.5', '3.5']];   // the film's reviewer faces (MK.REVIEWERS)
           CR.forEach(([nm, who, hall, yard], i) => {
             const cx = 360 + i * 600, sl = MKB.slide(t, T.critics + 0.15 + i * 0.3, 0.45, 100); if (!sl.on) return;
             g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d);

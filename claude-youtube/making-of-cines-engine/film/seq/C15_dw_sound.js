@@ -19,9 +19,9 @@
     intro: W('for the intro'), lyria: W('googles lyria'), after: W('after osita approved'), request: W('one request'), cents: W('about eight cents'), swing: W('big band swing'),
     singer: W('the singer also sang'), direction: W('stage direction'), shout: W('group shout'), bar: W('that bar was cut'), cutEnd: Wend('that bar was cut'),
     stings: W('the stings after each joke'), python: W('notes in python'), synth: W('free synthesizer'), starts: W('a sting starts after'), last: W('the last word'), never: W('never on it'),
-    some: W('some jokes get none'), silence: W('the silence is the joke'), score: W('the score uses'), twelve: W('twelve'), notes: W('notes are written in code'), sampled: W('free sampled instruments'),
+    some: W('some jokes get none'), silence: W('the silence is the joke'), score: W('the score uses'), method: W('the method'), twelve: W('twelve'), notes: W('notes are written in code'), sampled: W('free sampled instruments'),
     tune: W('the tune is the songs hook'), slowed: W('slowed right down'), minor: W('minor key'), enters: W('it enters when stan'), piano: W('solo piano'), swells: W('no swells'),
-    mix: W('on the first final mix'), buried: W('buried the music'), lowered: W('so claude lowered'), between: W('between lines'), full: W('kept every line full'), lead: W('let the music lead'),
+    mix: W('on the first final mix'), said: W('osita said the effects'), buried: W('buried the music'), lowered: W('so claude lowered'), between: W('between lines'), full: W('kept every line full'), lead: W('let the music lead'),
     announcer: W('the announcer was made'), speakers: W('office speakers'), copy: W('copy this'),
   };
   T.next = FILM.W('each cap cut take');
@@ -32,19 +32,25 @@
   const HOOK = [[0, 1, 'Ab4'], [1, 1, 'Bb4'], [2, 2, 'F5'], [4, 3.5, 'Eb5'], [8, 1, 'G4'], [9, 0.5, 'C5'], [9.5, 0.5, 'D5'], [10, 1, 'Eb5'], [11, 1, 'D5'], [12, 3, 'C5']];
   const WAH = [[0, 0.85, 'Bb3'], [1, 0.85, 'A3'], [2, 0.85, 'Ab3'], [3, 2.4, 'G3']];
 
-  // the mix as lanes over the lonely stretch (film seconds 255-395): o.after (0..1: the takes' sound shaped), o.music (dB up), o.k (reveal)
+  // the mix as lanes over the lonely stretch (film seconds 255-395): DIALOGUE, and below it the music (a filled purple band) with the
+  // takes' own sound drawn over it in orange. In final v1 the takes' sound stands above the music everywhere (the author's "outshadowed");
+  // o.after (0..1) shapes it (14 dB down between lines), o.music (0..1) brings the music up (+4 dB); o.k reveals; o.windows the lines
   function lanes(c, x, y, w, o) {
-    o = o || {}; const g = c.g, L = D.lonely, n = L.voice.length, lh = o.lh || 170, gap = 26;
-    const rows = [['DIALOGUE', L.voice, null, '#5B8DEF', 0, 0.18], ['TAKES\' SOUND', L.bg, L.bgAfter, '#E0884A', 0, 0.04], ['MUSIC', L.music, null, '#A564C9', (o.music || 0) / 50, 0.18]];
-    rows.forEach(([name, e, e2, col, add, floor], i) => {
-      const yy = y + i * (lh + gap);
-      MKC.rr(g, x, yy, w, lh, 18); MKC.fs(g, '#FFFDF8', 4);
-      MKC.wave(g, e, x + 340, yy + lh / 2, w - 370, lh - 14, { color: col, e2, k2: o.after || 0, add, k: o.k, floor, bar: 3 });
-      MKC.text(g, name, x + 28, yy + lh / 2, { px: 40, weight: 900, color: C.DARK });
-    });
+    o = o || {}; const g = c.g, L = D.lonely, lh = o.lh || 190, gap = 30, X = x + 360, WW = w - 390, N = 140;
+    const after = o.after || 0, mus = o.music || 0;
+    // dialogue
+    MKC.rr(g, x, y, w, lh, 18); MKC.fs(g, '#FFFDF8', 4); MKC.text(g, 'DIALOGUE', x + 28, y + lh / 2, { px: 40, weight: 900, color: '#3B67C9' });
+    MKC.wave(g, L.voice, X, y + lh / 2, WW, lh - 20, { color: '#5B8DEF', k: o.k, floor: 0.18, n: N });
+    // the music and the takes' own sound, one lane
+    const y2 = y + lh + gap, h2 = lh * 1.5;
+    MKC.rr(g, x, y2, w, h2, 18); MKC.fs(g, '#FFFDF8', 4);
+    MKC.text(g, 'MUSIC', x + 28, y2 + h2 / 2 - 34, { px: 40, weight: 900, color: '#7E3FA0' }); MKC.text(g, 'TAKES\' SOUND', x + 28, y2 + h2 / 2 + 34, { px: 40, weight: 900, color: '#C0652A' });
+    MKC.wave(g, L.music, X, y2 + h2 / 2, WW, (h2 - 20) * (0.55 + 0.45 * mus), { color: '#A564C9', k: o.k, floor: 0.18, n: N });
+    g.save(); g.globalAlpha *= 0.82; MKC.wave(g, L.bg, X, y2 + h2 / 2, WW, (h2 - 20) * (1 - 0.15 * after), { color: '#E0884A', e2: L.bgAfter, k2: after, k: o.k, floor: 0.04, n: N, line: false }); g.restore();
     // the lines' windows, where the takes' sound stays full
-    if (o.windows) L.lines.forEach(([a, b]) => { const x0 = x + 340 + (a - L.t0) / (L.t1 - L.t0) * (w - 370), x1 = x + 340 + (b - L.t0) / (L.t1 - L.t0) * (w - 370);
-      g.save(); g.globalAlpha *= o.windows; g.fillStyle = 'rgba(91,141,239,0.16)'; g.fillRect(x0, y - 10, x1 - x0, 3 * lh + 2 * gap + 20); g.restore(); });
+    if (o.windows) L.lines.forEach(([a, b]) => { const x0 = X + (a - L.t0) / (L.t1 - L.t0) * WW, x1 = X + (b - L.t0) / (L.t1 - L.t0) * WW;
+      g.save(); g.globalAlpha *= o.windows; g.fillStyle = 'rgba(91,141,239,0.16)'; g.fillRect(x0, y - 10, x1 - x0, lh + gap + h2 + 20); g.restore(); });
+    return { y2, h2 };
   }
 
   FILM.seq({
@@ -60,23 +66,23 @@
       S.cue('meter_2', T.lowered + 0.5, { x: 960 });
     },
     shots: [
-      { at: T.intro, name: 'the intro song\'s lyric sheet with the chapter card; LYRIA; you read it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 700, y: 560 },
+      { at: T.intro, name: 'the studio: the author\'s ask on Claude\'s laptop, a new song from Lyria; the chapter card; you read it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 760, y: 560 },
         draw(c) {
-          MKC.bg(c, SAND); const g = c.g, t = c.t;
-          const a = MKC.slideIn(t, T.intro + 0.2, 0.5);
-          MKC.page(g, 110, 290 + (1 - a) * 200, 1080, 760, { title: 'THE D-WORD · THEME · LYRICS', titleColor: C.PLUM, rowGap: 2, px: 46, rows: LYRICS.slice(0, 8).map(l => ({ t: l, kind: 'b', px: 46 })) });
-          const b = MKC.slideIn(t, T.lyria, 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, 'GEMINI LYRIA', 1450, 420, { px: 56, color: '#3A8594' }); g.restore(); }
-          MKC.hero(c, { x: 1620, y: 1030, s: 0.56, face: -1, pose: 'think', expr: 'neutral', look: [1, -0.1], turn: 0.4 });
-          STAGE.chapterCard(c, T.intro + 0.05, T.intro + 2.1, 'Sound for the D-Word', { x: 960, y: 150, scale: 0.6 });
+          const g = c.g, t = c.t;
+          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: true, laptop: { cx: 560, sw: 700, sh: 394, screen: (q, r) =>
+            MK.term(q, r.x - 4, r.y - 4, r.w + 8, r.h + 8, { title: 'Claude Code', px: 40, typed: (t - T.intro - 0.6) * 30, cursor: true, lines: [{ who: 'author', text: 'Generate new song\nwith gemini lyria' }] }) } });
+          const b = MKC.slideIn(t, T.lyria, 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, 'GEMINI LYRIA · A NEW SONG', 1180, 330, { px: 52, color: '#3A8594' }); g.restore(); }
+          MKC.hero(c, { x: A.hero ? A.hero.x : 1730, y: 1012, s: 0.66, face: -1, pose: 'stand', mood: t > T.lyria ? 'smile' : 'keen', look: [1, 0.15], turn: 0.4 });
+          STAGE.chapterCard(c, T.intro + 0.05, T.intro + 2.1, 'Sound for the D-Word', { x: 1250, y: 130, scale: 0.6 });
         } },
       { at: T.after, name: 'the author\'s "Go with these lyrics", one request, about $0.08; the intro plays (picture only)', in: { type: 'cut' },
-        clips: [{ name: 'c_intro', rect: [800, 210, 1040, 585], srcIn: 0.0, audio: false }],
+        clips: [{ name: 'c_intro', rect: [780, 220, 1020, 574], srcIn: 0.0, audio: false }],
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
-          MKC.note(g, 90, 160, 620, '"Go with these lyrics"', { head: 'OSITA', headPx: 40, px: 54, color: '#FFF1C9', rot: -2, k: seg(t, T.after + 0.1, T.after + 0.45) });
+          const k0 = MKC.slideIn(t, T.after + 0.1, 0.4); if (k0 > 0) { g.save(); g.globalAlpha *= Math.min(1, k0 * 2); MK.term(g, 110, 140 - (1 - k0) * 40, 600, 220, { title: 'Claude Code', px: 42, lines: [{ who: 'author', text: 'Go with these\nlyrics' }] }); g.restore(); }
           const r = MKC.slideIn(t, T.request, 0.4); if (r > 0) { g.save(); g.globalAlpha *= r; MK.chip(g, '1 REQUEST', 400, 520, { px: 56, color: C.DARK }); g.restore(); }
           const k = MKC.slideIn(t, T.cents, 0.4); if (k > 0) MKC.icon(g, 'coin', 400, 730 + (1 - k) * 60, 1.35, { text: '$0.08', textPx: 42, alpha: Math.min(1, k * 2) });
-          MKC.clip(c, { bezel: 'frame', label: 'THE INTRO · BIG-BAND SWING' });
+          MKC.clip(c, { bezel: 'monitor', label: 'THE INTRO · BIG-BAND SWING', labelPx: 44 });
         } },
       { at: T.singer, name: 'the sheet\'s stage direction "(group shout)" was sung; that bar is cut out of the song\'s waveform', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 600 },
         draw(c) {
@@ -95,8 +101,8 @@
           MKC.text(g, 'the song as sung', X0, Y + 230, { px: 44, weight: 800, color: '#5A6472' });
         } },
       { at: T.beat, name: '"The D-Word!" as the title lands, with its own sound, in the pause', in: { type: 'cut' },
-        clips: [{ name: 'c_shout', rect: [0, 0, 1920, 1080], srcIn: 20.8, audio: true, gain: -4 }],
-        draw(c) { MKC.bg(c, DARK); MKC.clip(c, { bezel: 'none' }); } },
+        clips: [{ name: 'c_shout', rect: [240, 90, 1440, 810], srcIn: 20.8, audio: true, gain: -4 }],
+        draw(c) { MKC.bg(c, SAND2); MKC.clip(c, { bezel: 'monitor' }); } },
       { at: T.stings, name: 'the wah-wah sting as a line of Python, its notes on a piano roll; a free synthesizer plays it', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 560 },
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
@@ -105,14 +111,16 @@
           MKC.roll(g, WAH, 80, 390, 1240, 560, { lo: 53, hi: 60, beats: 6, k, names: true, color: '#E0884A', head: t > T.synth ? 6 * seg(t, T.synth, T.starts) : null });
           MK.chip(g, 'WAH-WAH · TAKE 7', 700, 1010, { px: 44, color: C.PLUM });
           const a = MKC.slideIn(t, T.synth - 0.2, 0.4);
-          if (a > 0) { g.save(); g.globalAlpha *= a; MKC.icon(g, 'speaker', 1600, 560, 1.1, { on: seg(t, T.synth, T.synth + 0.9) }); MK.chip(g, 'FLUIDSYNTH · FREE', 1600, 800, { px: 48, color: '#3A8594' }); g.restore(); }
+          if (a > 0) { g.save(); g.globalAlpha *= a; MKC.icon(g, 'speaker', 1560, 560, 1.1, { on: seg(t, T.synth, T.synth + 0.9) }); MK.chip(g, 'FLUIDSYNTH · FREE', 1560, 800, { px: 48, color: '#3A8594' }); g.restore(); }
         } },
       { at: T.starts, name: 'Stan\'s line and the muted-trumpet sting on two lanes: the sting starts after the last word', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           MKC.bg(c, SAND); const g = c.g, t = c.t;
           const X0 = 330, WW = 1480, xs = s => X0 + (s - 24) / 6 * WW, k = seg(t, T.starts - 0.6, T.never + 0.2);
           [['STAN', 300, '#5B8DEF'], ['STING', 620, '#A564C9']].forEach(([n, y, col]) => { MKC.rr(g, 90, y - 130, 1760, 260, 20); MKC.fs(g, '#FFFDF8', 4); MKC.text(g, n, 130, y, { px: 48, weight: 900, color: C.DARK }); });
-          MKC.wave(g, D.k5voice.e, X0, 300, WW, 220, { color: '#5B8DEF', k, floor: 0.25, bar: 6 });
+          const lineEnd = Math.round((26.3 - D.k5voice.t0) * D.k5voice.hz), nE = D.k5voice.e.length;
+          MKC.wave(g, D.k5voice.e.slice(0, lineEnd), X0, 300, WW * lineEnd / nE, 220, { color: '#5B8DEF', k: clamp(k * nE / lineEnd, 0, 1), floor: 0.25, bar: 6, line: false });
+          if (k * nE > lineEnd) { g.save(); g.globalAlpha *= 0.22; MKC.wave(g, D.k5voice.e.slice(lineEnd), X0 + WW * lineEnd / nE, 300, WW * (nE - lineEnd) / nE, 220, { color: '#5B8DEF', k: clamp((k * nE - lineEnd) / (nE - lineEnd), 0, 1), floor: 0.25, bar: 6, line: false }); g.restore(); }
           const sx = xs(D.sting.at), sw = D.sting.e.length / D.sting.hz / 6 * WW;
           if (k * 6 + 24 > D.sting.at) MKC.wave(g, D.sting.e, sx, 620, sw, 220, { color: '#A564C9', k: clamp(((k * 6 + 24) - D.sting.at) / (D.sting.e.length / D.sting.hz), 0, 1), floor: 0.25, bar: 6 });
           const a = MKC.slideIn(t, T.starts + 0.4, 0.4); if (a > 0) { g.save(); g.globalAlpha *= a; MK.chip(g, '"Fuck you both."', xs(25.85), 140, { px: 44, color: '#5B8DEF' }); g.restore(); }
@@ -122,10 +130,10 @@
           MK.chip(g, 'TAKE 5', 960, 940, { px: 44, color: C.PLUM });
         } },
       { at: T.some, name: 'the silence, Stan\'s eyes closed, then the clock (picture only); no sting here', in: { type: 'cut' },
-        clips: [{ name: 'c_silence', rect: [80, 170, 1200, 675], srcIn: 145.2, audio: false }],
+        clips: [{ name: 'c_silence', rect: [110, 170, 1160, 653], srcIn: 145.2, audio: false }],
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
-          MKC.clip(c, { bezel: 'frame', label: 'TAKE 4' });
+          MKC.clip(c, { bezel: 'monitor', label: 'TAKE 4', labelPx: 44 });
           g.save(); g.translate(1580, 470); MKC.rr(g, -190, -190, 380, 380, 40); MKC.fs(g, '#FFFDF8', 4.6);
           g.beginPath(); g.ellipse(-30, 60, 46, 34, -0.4, 0, 7); MKC.fs(g, '#A564C9', 4); g.beginPath(); g.moveTo(10, 50); g.lineTo(10, -90); g.lineTo(80, -60); g.lineWidth = 12; g.strokeStyle = C.INK; g.stroke();
           const x = seg(t, T.silence, T.silence + 0.4); if (x > 0) MKC.icon(g, 'cross', 110, 110, 1.4, { alpha: x }); g.restore();
@@ -136,17 +144,17 @@
           MKC.bg(c, SAND); const g = c.g, t = c.t;
           g.save(); MKC.rr(g, 120, 200, 640, 460, 20); MKC.fs(g, '#1E1B24', 4.6); MKC.text(g, 'TWELVE', 440, 400, { px: 120, weight: 900, color: '#E8DCC8', align: 'center' });
           MKC.text(g, 'Osita\'s earlier film', 440, 520, { px: 44, weight: 800, color: '#B9A98F', align: 'center' }); g.restore();
-          const a = seg(t, T.twelve - 0.2, T.twelve + 0.5);
+          const a = seg(t, T.method - 0.1, T.method + 0.6);
+          MKC.still(g, 'c_x01', 1140, 240, 680, 383, { frame: 'photo' });
           MKC.arrow(g, 790, 430, 1110, 430, a, { color: '#FFD04A', bend: -0.1 });
-          MKC.still(g, 'c_x01', 1140, 210, 680, 383, { frame: 'photo', alpha: 0.4 + 0.6 * a });
-          const b = MKC.slideIn(t, T.twelve, 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, 'score_render.py', 960, 800, { px: 54, color: '#3A8594' }); g.restore(); }
+          if (a > 0) { g.save(); g.globalAlpha *= Math.min(1, a * 2); MK.chip(g, 'ITS SCORE TOOL', lerp(790, 950, a), 330, { px: 48, color: '#3A8594' }); g.restore(); }
         } },
       { at: T.notes, name: 'the score\'s notes as code; Salamander piano, VSCO-2-CE cellos, VSO2 contrabass', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 700, y: 500 },
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
           MK.term(g, 70, 90, 1180, 420, { title: 'tools/score_compose.py', px: 34, typed: (t - T.notes) * 110, lines: [{ text: "A1 = [(0, 1, 'Ab4'), (1, 1, 'Bb4'),", color: '#FFD98A' }, { text: "      (2, 2, 'F5'), (4, 3.5, 'Eb5')]", color: '#FFD98A' }, { text: "A2 = [(0, 1, 'G4'), (1, .5, 'C5'),", color: '#E8ECF2' }, { text: "      (1.5, .5, 'D5'), (2, 1, 'Eb5'),", color: '#E8ECF2' }] });
-          [['SALAMANDER PIANO', '#E8DCC8'], ['VSCO-2-CE CELLOS', '#E0B48A'], ['VSO2 CONTRABASS', '#C9A27A']].forEach(([n, col], i) => { const k = MKC.slideIn(t, T.sampled + i * 0.2, 0.4); if (k <= 0) return;
-            g.save(); g.globalAlpha *= k; MKC.rr(g, 1310 + (1 - k) * 300, 120 + i * 220, 540, 170, 20); MKC.fs(g, col, 4.6); MKC.text(g, n, 1580 + (1 - k) * 300, 205 + i * 220, { px: 42, weight: 900, color: C.INK, align: 'center' }); g.restore(); });
+          [['SALAMANDER PIANO', '#E8DCC8'], ['VSCO-2-CE CELLOS', '#E0B48A'], ['VSO2 CONTRABASS', '#C9A27A']].forEach(([n, col], i) => { const k = MKC.slideIn(t, T.notes + 1.0 + i * 0.25, 0.4); if (k <= 0) return;
+            g.save(); g.globalAlpha *= k; MKC.rr(g, 1290 + (1 - k) * 300, 120 + i * 220, 520, 170, 20); MKC.fs(g, col, 4.6); MKC.text(g, n, 1550 + (1 - k) * 300, 205 + i * 220, { px: 42, weight: 900, color: C.INK, align: 'center' }); g.restore(); });
           MKC.roll(g, HOOK.slice(0, 4), 70, 580, 1180, 400, { lo: 66, hi: 77, beats: 8, k: seg(t, T.notes + 0.6, T.sampled + 0.6), names: true, color: '#E8C26A' });
         } },
       { at: T.tune, name: 'the hook as sung at 120 BPM, and as scored in C minor at 64 BPM, on one clock', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
@@ -158,43 +166,45 @@
           MKC.roll(g, sung, 80, 90, 1760, 330, { lo: 66, hi: 77, beats: secs, k: Math.min(1, k * 2.2), color: '#5B8DEF', keys: 0 });
           MKC.text(g, 'AS SUNG · 120 BPM', 110, 470, { px: 48, weight: 900, color: '#3B67C9' });
           MKC.text(g, 'Ron\'s on the phone, Chaz is laughing on his own', 1060, 470, { px: 40, weight: 800, color: '#5A6472', align: 'center' });
-          const s2 = seg(t, T.slowed - 0.2, T.enters);
+          const s2 = seg(t, T.slowed - 0.2, T.minor + 0.1);
           MKC.roll(g, scored, 80, 540, 1760, 330, { lo: 66, hi: 77, beats: secs, k: s2, color: '#A564C9', keys: 0 });
           MKC.text(g, 'THE SCORE · C MINOR · 64 BPM', 110, 920, { px: 48, weight: 900, color: '#7E3FA0' });
         } },
       { at: T.enters, name: '"That\'s depressing.", then cue A enters on solo piano (picture only); its level stays low', in: { type: 'cut' },
-        clips: [{ name: 'c_depress', rect: [70, 90, 1100, 619], srcIn: 263.6, audio: false }],
+        clips: [{ name: 'c_depress', rect: [110, 100, 1060, 596], srcIn: 263.6, audio: false }],
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
-          MKC.clip(c, { bezel: 'frame', label: 'TAKE 8' });
+          MKC.clip(c, { bezel: 'monitor', label: 'TAKE 8', labelPx: 44 });
           const L = D.lonely, i0 = Math.round((L.cueA - L.t0) * L.hz), i1 = i0 + 60 * L.hz, k = seg(t, T.enters + 0.6, T.mix);
           MKC.rr(g, 70, 840, 1780, 170, 20); MKC.fs(g, '#FFFDF8', 4); MKC.text(g, 'CUE A', 100, 925, { px: 44, weight: 900, color: '#7E3FA0' });
           MKC.wave(g, L.music, 280, 925, 1540, 140, { from: i0, to: i1, color: '#A564C9', k, floor: 0.18, bar: 5 });
           const a = MKC.slideIn(t, T.piano, 0.4); if (a > 0) { g.save(); g.globalAlpha *= a; MK.chip(g, 'SOLO PIANO', 1520, 300, { px: 52, color: '#7E3FA0' }); g.restore(); }
-          const b = MKC.slideIn(t, T.swells, 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, 'SOMEWHERE TO BE', 1520, 460, { px: 46, color: C.DARK }); g.restore(); }
+          const b = seg(t, T.swells - 0.1, T.swells + 0.4); if (b > 0) { g.save(); g.globalAlpha *= b; g.setLineDash([18, 12]); g.lineWidth = 6; g.strokeStyle = '#B5483F'; g.beginPath(); g.moveTo(280, 925 - 50); g.lineTo(280 + 1540 * b, 925 - 50); g.moveTo(280, 925 + 50); g.lineTo(280 + 1540 * b, 925 + 50); g.stroke(); g.restore();
+            g.save(); g.globalAlpha *= Math.min(1, b * 2); MK.chip(g, 'NO SWELLS', 1520, 460, { px: 52, color: '#B5483F' }); g.restore(); }
         } },
       { at: T.mix, name: 'final v1\'s lanes over the lonely stretch: the takes\' own sound tall; the author\'s note', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 600 },
         draw(c) {
           MKC.bg(c, SAND); const g = c.g, t = c.t;
-          lanes(c, 70, 330, 1780, { k: seg(t, T.mix, T.mix + 1.2) });
-          MKC.note(g, 300, 50, 1320, '"the background voice or effect outshadowed the music"', { head: 'OSITA, ON FINAL V1', headPx: 40, px: 50, color: '#FFF1C9', k: seg(t, T.buried - 0.5, T.buried - 0.1) });
-          const b = seg(t, T.buried, T.buried + 0.5); MKC.ring(g, 960, 330 + 196 + 85, 900, 110, b, { color: '#FF6B5A' });
+          const L = lanes(c, 110, 350, 1700, { k: seg(t, T.mix, T.mix + 1.2) });
+          MK.chip(g, 'FINAL V1', 260, 290, { px: 44, color: C.DARK });
+          const k0 = MKC.slideIn(t, T.said - 0.1, 0.4); if (k0 > 0) { g.save(); g.globalAlpha *= Math.min(1, k0 * 2); MK.term(g, 470, 70 - (1 - k0) * 40, 1340, 230, { title: 'Claude Code', px: 40, lines: [{ who: 'author', text: 'the background voice or effect\noutshadowed the music…' }] }); g.restore(); }
+          const b = seg(t, T.buried, T.buried + 0.5); g.save(); g.beginPath(); g.rect(80, L.y2 - 40, 1760, L.h2 + 80); g.clip(); MKC.ring(g, 1130, L.y2 + L.h2 / 2, 720, L.h2 * 0.62, b, { color: '#FF6B5A', lw: 12 }); g.restore();
         } },
       { at: T.lowered, name: 'shape_bed.py: the takes\' lane dips 14 dB between lines; every line stays full; the music up', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 600 },
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
           const after = FILM.ease.inOutCubic(seg(t, T.lowered + 0.3, T.between + 0.6)), win = seg(t, T.full - 0.2, T.full + 0.3), up = FILM.ease.inOutCubic(seg(t, T.lead - 0.2, T.lead + 0.6));
-          lanes(c, 70, 330, 1780, { after, windows: win, music: 4 * up });
-          MK.chip(g, 'shape_bed.py', 420, 160, { px: 50, color: '#3A8594' });
-          if (after > 0.5) MK.chip(g, '−14 dB BETWEEN LINES', 1100, 160, { px: 50, color: '#E0884A' });
-          if (up > 0.3) MK.chip(g, 'MUSIC +4 dB', 1560, 1010, { px: 44, color: '#A564C9' });
+          lanes(c, 110, 350, 1700, { after, windows: win, music: up });
+          MK.chip(g, 'IN CODE · $0', 360, 190, { px: 50, color: '#3A8594' });
+          if (after > 0.5) MK.chip(g, 'TAKES\' SOUND −14 dB BETWEEN LINES', 1180, 190, { px: 48, color: '#C0652A' });
+          if (up > 0.3) MK.chip(g, 'MUSIC +4 dB', 1560, 960, { px: 46, color: '#A564C9' });
         } },
       { at: T.announcer, name: 'the announcer (picture only); his line\'s spectrum narrows to a small speaker\'s band (pa_voice.py)', in: { type: 'cut' },
-        clips: [{ name: 'c_pa', rect: [60, 110, 860, 484], srcIn: 105.8, audio: false }],
+        clips: [{ name: 'c_pa', rect: [110, 120, 820, 461], srcIn: 105.8, audio: false }],
         draw(c) {
           MKC.bg(c, SAND); const g = c.g, t = c.t;
-          MKC.clip(c, { bezel: 'frame', label: 'TAKE 3 · THE PA' });
-          const P = D.pa, n = P.before.length, X0 = 1000, WW = 840, Y0 = 760, HH = 520, k = FILM.ease.inOutCubic(seg(t, T.speakers - 0.4, T.speakers + 0.6));
+          MKC.clip(c, { bezel: 'monitor', label: 'TAKE 3 · THE PA', labelPx: 44 });
+          const P = D.pa, n = P.before.length, X0 = 1010, WW = 800, Y0 = 760, HH = 520, k = FILM.ease.inOutCubic(seg(t, T.speakers - 0.4, T.speakers + 0.6));
           MKC.rr(g, X0 - 30, Y0 - HH - 40, WW + 60, HH + 70, 20); MKC.fs(g, '#FFFDF8', 4);
           const bw = WW / n;
           for (let i = 0; i < n; i++) { const v = lerp(P.before[i], P.after[i], k), h = clamp((v + 45) / 45, 0, 1) * HH, inBand = P.edges[i + 1] > 380 && P.edges[i] < 3600;
@@ -202,12 +212,12 @@
           const lg = f => X0 + Math.log(f / P.edges[0]) / Math.log(P.edges[n] / P.edges[0]) * WW;
           if (k > 0.5) { g.save(); g.globalAlpha *= (k - 0.5) * 2; g.setLineDash([12, 10]); g.lineWidth = 5; g.strokeStyle = '#D14A44'; [380, 3600].forEach(f => { g.beginPath(); g.moveTo(lg(f), Y0 - HH - 20); g.lineTo(lg(f), Y0); g.stroke(); }); g.restore();
             MK.chip(g, '380 Hz', lg(380), Y0 + 70, { px: 40, color: '#D14A44' }); MK.chip(g, '3.6 kHz', lg(3600), Y0 + 70, { px: 40, color: '#D14A44' }); }
-          MK.chip(g, 'pa_voice.py · FREE', 490, 820, { px: 48, color: '#3A8594' });
+          MK.chip(g, 'A SMALL SPEAKER, IN CODE · $0', 520, 840, { px: 46, color: '#3A8594' });
         } },
       { at: T.copy, name: 'the lanes settle, the music leading under the lonely stretch; Copy this', push: { from: 1.0, to: 1.02, x: 960, y: 400 },
         draw(c) {
           MKC.bg(c, SAND2); const g = c.g, t = c.t;
-          lanes(c, 70, 70, 1780, { after: 1, windows: 1, music: 4, lh: 200 });
+          lanes(c, 110, 90, 1700, { after: 1, windows: 1, music: 1, lh: 200 });
           MK.copyCard(c, 'Let the music lead the feeling, never lose a word.', T.copy, T.next);
         } },
     ],

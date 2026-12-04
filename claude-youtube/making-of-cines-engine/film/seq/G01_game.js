@@ -62,10 +62,17 @@
   T.end = FILM.W('Mostly Claude listens', { after: START });
   T.lastWord = Wend('never to a time');                     // the chapter's last word: the Copy-this card ends with it
 
-  const BG = '#F4C98E', LAV = '#D9C6E8', MINT = '#BFD9D6', SAND = '#E3D3C3', DARK = '#262A31', ROOM = '#2A2420';
+  const BG = '#F4C98E', LAV = '#D9C6E8', MINT = '#BFD9D6', SAND = '#E3D3C3', DARK = '#262A31';
+  // the studio's monitor for the title clip (16:9), and a stand from it to the floor
+  const TITLE_R = [110, 64, 1328, 747], FB_R = [100, 96, 1232, 693];   // and the opening film's First-Born clip
+  function monitorStand(g, R, floorY) {
+    const cx = R[0] + R[2] / 2, y0 = R[1] + R[3] + 20;
+    MKD.poly(g, [cx - 44, y0, cx + 44, y0, cx + 60, floorY - 14, cx - 60, floorY - 14]); fs(g, '#4A4F59', 3.4);
+    rr(g, cx - 170, floorY - 22, 340, 26, 10); fs(g, '#3D414A', 3.4);
+  }
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.6, face: -1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 2) }, o));
-  // the author's chair (the author is never drawn): the film's shared chair once it exists, D's black one until then
-  const authorChair = (g, x, y, s) => (MK.chair ? MK.chair(g, x, y, s) : MKD.chair(g, x, y, s, {}));
+  // the author's chair (the author is never drawn): the film's one chair (film/mk.js), named as in the chapters round it
+  const authorChair = (g, x, y, s) => MK.chair(g, x, y, s, { name: 'OSITA MILES' });
   const chipIn = (g, t, t0, s, x, y, o) => slideIn(g, t, t0, (o && o.dx) || 0, (o && o.dy) == null ? 30 : o.dy, () => MK.chip(g, s, x, y, Object.assign({ px: 48 }, o || {})));
 
   // ---------------------------------------------------------------- the building (as chapter 3 drew it)
@@ -157,21 +164,23 @@
           c.reset(); STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'A game trailer in code', { y: 330 });
         } },
       // ---------------------------------------------------------------- C23_02 the title arriving (a real clip, picture only)
-      { at: T.title, name: 'inside the Claude Game studio: the opening film\'s title arrives (clip, picture only)', in: { type: 'cut' },
-        clips: [{ name: 'f_title_v', rect: [80, 76, 1472, 828], srcIn: 0.3, audio: false }],
+      { at: T.title, name: 'inside, in the studio: the opening film\'s title arrives on the monitor (clip, picture only)', in: { type: 'cut' },
+        clips: [{ name: 'f_title_v', rect: TITLE_R, srcIn: 0.3, audio: false }],
         draw(c) {
-          const g = c.g; MKD.bg(c, ROOM); MKA.clipStill(c, c.shot.clips[0], 'f_title_in', { bezel: 'frame' });
-          MK.chip(g, 'CROWNFALL · the opening film', 816, 974, { px: 48, color: C.VIOLET });
-          hero(c, { x: 1745, y: 1040, s: 0.62, look: [1, -0.45], turn: 0.4, expr: 'happy', blinks: [T.title + 1.1] });
+          const g = c.g; MK.room(c); monitorStand(g, TITLE_R, MK.ROOM.floorY);
+          MKA.clipStill(c, c.shot.clips[0], 'f_title_in', { bezel: 'monitor' });
+          MK.chip(g, 'CROWNFALL · the opening film', TITLE_R[0] + TITLE_R[2] / 2, 985, { px: 48, color: C.VIOLET });
+          hero(c, { x: 1730, y: 1012, s: 0.66, look: [1, -0.45], turn: 0.4, expr: 'happy', blinks: [T.title + 1.1] });
         } },
       { at: T.its, name: 'the title holds, small; two panels open: a viewfinder round a game window, a pen nib over a canvas', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 640 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, LAV);
-          const u = seg(t, T.its, T.its + 0.5, 'inOutCubic'); if (u < 1) { g.save(); g.globalAlpha *= 1 - u; g.fillStyle = ROOM; g.fillRect(-100, -100, 2120, 1280); g.restore(); }
+          // the studio fades to the plain wall while the monitor's last frame (the title) shrinks to the top
+          const u = seg(t, T.its, T.its + 0.5, 'inOutCubic'); if (u < 1) { g.save(); g.globalAlpha *= 1 - u; MK.room(c); monitorStand(g, TITLE_R, MK.ROOM.floorY); g.restore(); }
           // the fork from the title to the two ways
           const fk = seg(t, T.its + 0.45, T.two + 0.1);
-          if (fk > 0) for (const tx of [460, 1460]) { for (const [lw, col] of [[14, C.INK], [7, C.VIOLET]]) { g.beginPath(); g.moveTo(960, 392); const ex = lerp(960, tx, fk), ey = lerp(392, 470, fk); g.bezierCurveTo(960, 392 + 60 * fk, ex, ey - 70 * fk, ex, ey); g.lineWidth = lw; g.strokeStyle = col; g.lineCap = 'round'; g.stroke(); } }
-          MKF.pic(g, 'f_title', lerp(80, 690, u), lerp(76, 76, u), lerp(1472, 540, u), lerp(828, 304, u), { b: 14 });
+          if (fk > 0) for (const tx of [460, 1460]) { for (const [lw, col] of [[14, C.INK], [7, C.VIOLET]]) { g.beginPath(); g.moveTo(960, 404); const ex = lerp(960, tx, fk), ey = lerp(404, 470, fk); g.bezierCurveTo(960, 404 + 60 * fk, ex, ey - 70 * fk, ex, ey); g.lineWidth = lw; g.strokeStyle = col; g.lineCap = 'round'; g.stroke(); } }
+          MK.screen(g, 'f_title', lerp(TITLE_R[0], 690, u), lerp(TITLE_R[1], 76, u), lerp(TITLE_R[2], 540, u), lerp(TITLE_R[3], 304, u), { style: 'monitor' });
           panelCam(g, PL, seg(t, T.two - 0.35, T.two + 0.05, 'outCubic'), t);
           panelPen(g, PR, seg(t, T.two - 0.1, T.two + 0.3, 'outCubic'), seg(t, T.two + 0.2, T.one - 0.1));
           const right = t > T.two + 0.3;
@@ -219,8 +228,8 @@
           text(g, frame.toLocaleString('en-GB'), 760, 388, { px: 104, weight: 900, color: C.INK, align: 'center' });
           text(g, 'of 900', 760, 456, { px: 48, weight: 800, color: '#5E4692', align: 'center' });
           MKD.term(g, 80, 640, 1480, 330, { t, px: 36, title: 'a quick look first: every fifth frame', rows: [
-            { cmd: 'node tools/shoot.mjs --out out/look --step 5', at: T.clock + 0.25, cps: 58 },
-            { cmd: 'node tools/sheet.mjs out/look out/look.jpg --cols 8 --w 320', at: T.draws + 0.35, cps: 70 } ] });
+            { who: 'shell', text: 'node tools/shoot.mjs --out out/look --step 5', at: T.clock + 0.25, cps: 58 },
+            { who: 'shell', text: 'node tools/sheet.mjs out/look out/look.jpg --cols 8 --w 320', at: T.draws + 0.35, cps: 70 } ] });
           hero(c, { x: 1730, y: 1044, s: 0.58, look: t > T.draws + 0.3 ? [1, 0.25] : [1, -0.55], turn: 0.4, pose: t > T.every ? 'point' : 'stand', blinks: [T.hook + 1.2, T.draws + 0.2] });
         } },
       // ---------------------------------------------------------------- C23_05 the one true trailer, wanted fast
@@ -265,15 +274,18 @@
       { at: T.asked, name: 'the studio: a note rises from the director\'s chair, a strip of film running on it, and goes to the laptop', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 1000, y: 620 },
         draw(c) {
           const g = c.g, t = c.t;
-          MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => { q.fillStyle = '#1F232B'; q.fillRect(sx, sy, sw, sh); MKF.blankCards(q, { x: sx + 40, y: sy + 34, w: sw - 80, h: sh - 68 }, t, { t0: T.shipped + 0.15, every: 1.0, fade: 0.6 }); } });
+          // the film's one studio: on the laptop, the stills trailer that shipped (blank cards); the author's chair, named
+          const A = MK.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES' },
+            laptop: { screen: (q, r) => MKF.blankCards(q, { x: r.x + 40, y: r.y + 34, w: r.w - 80, h: r.h - 68 }, t, { t0: T.shipped + 0.15, every: 1.0, fade: 0.6 }) } });
+          // the author's ask: a note with a strip of moving film rises from the chair and goes to the laptop (to Claude)
           const up = seg(t, T.asked + 0.15, T.asked + 0.65, 'outCubic'), go = seg(t, T.moving - 0.25, T.moving + 0.6, 'inOutCubic');
           if (up > 0) {
-            const x = lerp(1330, 1000, go), y = lerp(lerp(640, 420, up), 618, go) - Math.sin(go * Math.PI) * 120;
+            const [cx, cy] = A.chair.back, L = A.laptop, x = lerp(cx, L.x + L.w - 170, go), y = lerp(lerp(cy, 290, up), L.y + 150, go) - Math.sin(go * Math.PI) * 120;
             g.save(); g.globalAlpha *= clamp(up * 2.5, 0, 1);
-            if (go < 0.15) { MKD.poly(g, [1290, 560, 1370, 560, 1330, 640]); fs(g, '#FFF1B8', 4.6); }   // a tail to the chair: the author's ask
-            MKF.filmNote(g, x, y, lerp(0.78, 0.66, go), t, { rot: -0.05 + 0.1 * go }); g.restore();
+            if (go < 0.15) { MKD.poly(g, [x - 44, y + 100, x + 44, y + 100, cx, A.chair.top[1] + 14]); fs(g, '#FFF1B8', 4.6); }   // a tail to the chair: the author's ask
+            MKF.filmNote(g, x, y, lerp(0.78, 0.56, go), t, { rot: -0.05 + 0.1 * go }); g.restore();
           }
-          hero(c, { x: 1730, y: 1012, s: 0.64, look: go > 0.5 ? [1, 0.1] : [1, -0.35], turn: 0.4, expr: 'neutral', blinks: [T.asked + 0.9] });
+          hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, look: go > 0.5 ? [1, 0.1] : [1, -0.35], turn: 0.4, expr: 'neutral', blinks: [T.asked + 0.9] });
         } },
       { at: T.neither, name: 'the Claude Game folder list as it stands on main: five productions, no trailer among them; two empty slots', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.035, x: 700, y: 520 },
         draw(c) {
@@ -292,20 +304,23 @@
         } },
       // ---------------------------------------------------------------- C23_09 way two: drawn in code. The opening film, moving
       { at: T.other, name: 'the pen\'s panel opens onto the opening film, moving (the First-Born scene; clip, picture only); two more frames; 4:01', in: { type: 'cut' },
-        clips: [{ name: 'f_firstborn_v', rect: [80, 96, 1248, 702], srcIn: 0.2, audio: false, from: 0.55 }],
+        clips: [{ name: 'f_firstborn_v', rect: FB_R, srcIn: 0.2, audio: false, from: 0.55 }],
         draw(c) {
-          const g = c.g, t = c.t, cl = c.shot.clips[0]; MKD.bg(c, DARK);
+          const g = c.g, t = c.t, cl = c.shot.clips[0]; MKD.bg(c, LAV);
+          // the pen's panel grows into the monitor the clip plays on (the bezel darkens as it grows), then the clip runs
           const u = seg(t, T.other, T.other + 0.45, 'inOutCubic');
-          if (u < 1) { const R = [lerp(PR[0], 80, u), lerp(PR[1], 96, u), lerp(PR[2], 1248, u), lerp(PR[3], 702, u)]; panelPen(g, R, 1, 1); const a = seg(t, T.other + 0.22, T.other + 0.45); if (a > 0) MKF.pic(g, 'f_firstborn_in', R[0], R[1], R[2], R[3], { a, b: 14 }); }
-          else MKA.clipStill(c, cl, 'f_firstborn_in', { bezel: 'frame' });
-          chipIn(g, t, T.incode - 0.1, 'DRAWN IN CODE', 80, 868, { color: C.VIOLET, align: 'left' });
+          if (u < 1) { const R = FB_R.map((v, i) => lerp(PR[i], v, u)); panelPen(g, R, 1, 1);
+            const b = 20 * u; g.save(); g.globalAlpha *= u; rr(g, R[0] - b, R[1] - b, R[2] + 2 * b, R[3] + 2 * b, 24); fs(g, '#2E323A', 4.6); g.restore();
+            const a = seg(t, T.other + 0.22, T.other + 0.45); if (a > 0) { g.save(); g.globalAlpha *= a; MK.drawImg(g, MK.img.f_firstborn_in, R[0], R[1], R[2], R[3], 'cover'); g.restore(); } }
+          else MKA.clipStill(c, cl, 'f_firstborn_in', { bezel: 'monitor' });
+          chipIn(g, t, T.incode - 0.1, 'DRAWN IN CODE', FB_R[0], 868, { color: C.VIOLET, align: 'left' });
           slideIn(g, t, T.opening - 1.0, 90, 0, () => MKF.pic(g, 'f_triptych', 1400, 96, 440, 248, { zoom: 1 + 0.05 * seg(t, T.opening - 1, T.first) }));
           slideIn(g, t, T.opening - 0.7, 90, 0, () => MKF.pic(g, 'f_chess', 1400, 392, 440, 248, { zoom: 1 + 0.05 * seg(t, T.opening - 1, T.first) }));
           // the film's length: a bar that fills, and its running time
           slideIn(g, t, T.opening - 0.75, 0, 30, () => {
-            const k = seg(t, T.opening - 0.7, T.opening + 0.5, 'outCubic'); rr(g, 80, 940, 1040, 46, 23); fs(g, '#3A3F48', 3.4); rr(g, 80, 940, Math.max(46, 1040 * k), 46, 23); fs(g, C.VIOLET, 3.4);
-            for (let m = 1; m <= 4; m++) line(g, 80 + 1040 * m * 60 / 241.398, 944, 80 + 1040 * m * 60 / 241.398, 982, 3, 'rgba(255,255,255,0.5)');
-            MK.bigText(g, MKF.fmt(241.398 * k), 1150, 990, { px: 84, color: '#FFE08A', align: 'left' });
+            const k = seg(t, T.opening - 0.7, T.opening + 0.5, 'outCubic'), bx = FB_R[0]; rr(g, bx, 940, 1040, 46, 23); fs(g, '#3A3F48', 3.4); rr(g, bx, 940, Math.max(46, 1040 * k), 46, 23); fs(g, C.VIOLET, 3.4);
+            for (let m = 1; m <= 4; m++) line(g, bx + 1040 * m * 60 / 241.398, 944, bx + 1040 * m * 60 / 241.398, 982, 3, 'rgba(255,255,255,0.5)');
+            MK.bigText(g, MKF.fmt(241.398 * k), bx + 1070, 990, { px: 84, color: '#FFE08A', align: 'left' });
           });
           hero(c, { x: 1640, y: 1044, s: 0.45, look: [1, -0.4], turn: 0.4, expr: t > T.incode ? 'happy' : 'surprised', blinks: [T.other + 1.6, T.opening] });
         } },
@@ -331,8 +346,8 @@
       { at: T.kokoro, name: 'Kokoro, free and local: the command; the takes land, one per line, each with its length', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 700, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
-          MKD.term(g, 80, 170, 1500, 230, { t, px: 36, rows: [{ cmd: 'python tools/narrate_kokoro.py <kokoro-v1.0.onnx> <voices-v1.0.bin> --voice bm_lewis --speed 1.1 --set working', at: T.kokoro + 0.1, cps: 90 }] });
-          TAKES.forEach(([id, dur], i) => slideIn(g, t, T.kokoro + 1.15 + i * 0.3, -90, 0, () => MKF.take(g, 80, 452 + i * 108, id, dur, { pps: 190, durText: dur + ' s' })));
+          MKD.term(g, 80, 170, 1500, 230, { t, px: 36, rows: [{ who: 'shell', text: 'python tools/narrate_kokoro.py <kokoro-v1.0.onnx> <voices-v1.0.bin> --voice bm_lewis --speed 1.1 --set working', at: T.kokoro + 0.1, cps: 90 }] });
+          TAKES.forEach(([id, dur], i) => slideIn(g, t, T.kokoro + 1.15 + i * 0.3, -90, 0, () => MKF.take(g, 80, 452 + i * 108, id, dur, { pps: 190, durText: dur.toFixed(3) + ' s' })));
           chipIn(g, t, T.kokoro + 0.6, 'Kokoro · bm_lewis', 1370, 520, { color: C.TEAL_D, dx: 60, dy: 0 });
           chipIn(g, t, T.free + 0.2, 'free', 1250, 630, { color: C.ORANGE, px: 56, dx: 60, dy: 0 });
           chipIn(g, t, T.local, 'local', 1450, 630, { color: C.TEAL, px: 56, dx: 60, dy: 0 });
@@ -364,7 +379,7 @@
       { at: T.tool, name: 'build_timeline.js reads each take\'s length and lays it on the ruler: the studio card, seven scenes, YEAR 33, the title; three files come out; L19\'s times are computed', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG); const WK = MKF.DATA.working;
-          MKD.term(g, 80, 170, 1040, 180, { t, px: 40, rows: [{ cmd: 'node tools/build_timeline.js working', at: T.tool + 0.1, cps: 60 }] });
+          MKD.term(g, 80, 170, 1040, 180, { t, px: 40, rows: [{ who: 'shell', text: 'node tools/build_timeline.js working', at: T.tool + 0.1, cps: 60 }] });
           const a = T.each - 0.1, n = FILM.key(t, [[a, 0], [a + 1.3, 3, 'linear'], [T.writes + 0.3, 48, 'inQuad']]);
           const R = MKF.ruler(g, 80, 640, 1760, { k: 0, n, scenes: seg(t, T.writes, T.writes + 1.1), cards: seg(t, T.writes + 0.8, T.writes + 1.1), total: t > T.writes + 0.9, lit: t > T.noline + 0.4 ? 19 : null });
           // the take being read: its id, its bar, its length
@@ -428,7 +443,7 @@
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           g.save(); g.beginPath(); g.rect(1590, -40, 400, 1200); g.clip(); MKA.sky(g); g.restore(); line(g, 1590, -40, 1590, 1120, 7, C.INK);   // outside the building: the locked box of chapter 4
           MKA.lockbox(g, 1745, 930, 0.72); MK.chip(g, 'keys', 1745, 740, { px: 48, color: '#6E5893' });
-          MKD.term(g, 80, 160, 1420, 232, { t, px: 36, rows: [{ cmd: 'python tools/narrate_elevenlabs.py <voice_id> --model eleven_v4 --tempo 1.06', at: T.next + 0.1, cps: 80 }] });
+          MKD.term(g, 80, 160, 1420, 232, { t, px: 36, rows: [{ who: 'shell', text: 'python tools/narrate_elevenlabs.py <voice_id> --model eleven_v4 --tempo 1.06', at: T.next + 0.1, cps: 80 }] });
           // the bundle: the two lines before, the line, the one after, held by a paperclip on its left edge
           slideIn(g, t, T.next + 0.5, -80, 0, () => {
             const X = 80, Wd = 1330, strip = (id, y, label) => { rr(g, X + 40, y, Wd - 80, 80, 12); fs(g, '#E7ECEF', 4); MK.chip(g, id, X + 70, y + 40, { px: 44, color: '#8A909C', align: 'left' });
@@ -452,7 +467,7 @@
       { at: T.rebuild, name: 'build_timeline.js final: every block slides to its new place at once, 3:49 becomes 4:01; L19 and its picture move together (85.3 s to 90.7 s)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 960, y: 620 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
-          MKD.term(g, 80, 170, 980, 180, { t, px: 40, rows: [{ cmd: 'node tools/build_timeline.js final', at: T.rebuild + 0.1, cps: 46 }] });
+          MKD.term(g, 80, 170, 980, 180, { t, px: 40, rows: [{ who: 'shell', text: 'node tools/build_timeline.js final', at: T.rebuild + 0.1, cps: 46 }] });
           const k = seg(t, T.whole + 0.3, T.itself + 0.25, 'inOutCubic');
           const R = MKF.ruler(g, 80, 660, 1760, { k, lit: 19, scenes: 1, cards: 1, total: true, totalPx: 72 });
           const [x0, x1] = R.lineX(19), bx = (x0 + x1) / 2, lag = seg(t - 0.12, T.whole + 0.3, T.itself + 0.25, 'inOutCubic'), px = lerp(MKF.DATA.working.lines[17][1], MKF.DATA.final.lines[17][1], lag) * R.pps + 80 + (x1 - x0) / 2;
@@ -537,8 +552,8 @@
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           const tx = T.browser + 0.25, p = seg(t, T.nowin + 0.25, T.copy - 0.55), done = p >= 1;
-          MKD.term(g, 80, 170, 1360, 264, { t, px: 36, rows: [{ cmd: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { cmd: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
-            { cmd: 'node tools/export.js out/crownfall-intro.mp4 --workers 4', at: tx, cps: 90, lit: t > tx + 0.7 }] });
+          MKD.term(g, 80, 170, 1360, 264, { t, px: 36, rows: [{ who: 'shell', text: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { who: 'shell', text: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
+            { who: 'shell', text: 'node tools/export.js out/crownfall-intro.mp4 --workers 4', at: tx, cps: 90, lit: t > tx + 0.7 }] });
           slideIn(g, t, T.last + 0.95, 80, 0, () => MKF.pic(g, 'f_s6_strip', 1460, 182, 380, 215, { b: 10, rot: 0.02 }));
           // the windowless browser: only its canvas is real
           const IM = ['f_triptych', 'f_burn', 'f_chess', 'f_title'], fi = Math.floor(p * 23.99);

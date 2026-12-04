@@ -134,7 +134,7 @@
           LANES.forEach(([tag, txt, at], i) => { const k = MKB.slide(t, T.shot + 0.35 + i * 0.3, 0.3, 40); if (!k.on) return; const y = 300 + i * 110, so = i === 5, on = so && t > T.ends + 0.3;
             g.save(); g.globalAlpha *= k.a; g.translate(0, k.d * 0.3);
             MK.chip(g, tag, R.x, y, { px: 40, align: 'left', color: so ? '#EC9547' : '#2D3340' });
-            if (at) { const mx = lerp(x0, x1, at / 5); g.beginPath(); g.arc(mx, y, 14, 0, 7); MKB.ink(g, so ? '#EC9547' : '#3A8594', 3); }
+            if (at) { const mx = lerp(x0, x1, at / 5); g.beginPath(); g.arc(mx, ty, 16, 0, 7); MKB.ink(g, so ? '#EC9547' : '#3A8594', 3.4); }   // its moment, on the ruler
             MKB.text(g, txt, R.x + 300, y + 2, { px: on ? 48 : 40, weight: on ? 900 : 700, align: 'left', color: on ? '#C0562A' : '#2D3340', maxW: 660 }); g.restore(); });
         } },
       { at: T.last, name: 'FINAL STATE lights: the template asks for a feeling; you put a hand to your chest', in: 'cut', push: { from: 1.0, to: 1.04, x: 1100, y: 500 },

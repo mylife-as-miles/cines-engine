@@ -41,14 +41,13 @@
       S.cue('chalk_stroke', T.tripping, { x: 700 }); S.cue('chalk_stroke', T.removeThat, { x: 700 });
     },
     shots: [
-      { at: T.open, name: 'the studio: the film opens on a monitor on the desk (the cathedral, picture only); the chapter card; you look up', in: { type: 'wipe', dir: 'right' },
-        clips: [{ name: 'b_v32', rect: [200, 360, 820, 357], srcIn: 4.2, audio: false }],
+      { at: T.open, name: 'the film opens on a big monitor: the cathedral (picture only); the chapter card; you look up', in: { type: 'wipe', dir: 'right' },
+        clips: [{ name: 'b_v32', rect: [150, 330, 1150, 501], srcIn: 4.2, audio: false }],
         draw(c) {
-          const g = c.g, t = c.t; const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: true });   // the studio: a monitor on the desk plays the film
-          MKB.rr(g, 570, 730, 80, 44, 6); MKB.ink(g, '#3D414A', 4); MKB.rr(g, 480, 760, 260, 14, 6); MKB.ink(g, '#3D414A', 3.4);
+          MKB.bg(c, BG); const g = c.g, t = c.t;
           MKB.monitor(c, c.shot.clips[0], 'b_nave');
-          MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', expr: t > T.open + 1.2 ? 'hopeful' : 'surprised', look: [1, -0.3], turn: 0.4 });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'The Weight of Heaven: the story', { x: 1250, y: 130, scale: 0.6 });
+          MKB.hero(c, { x: 1610, y: 1010, s: 0.62, face: -1, pose: 'stand', expr: t > T.open + 1.2 ? 'hopeful' : 'surprised', look: [1, -0.45], turn: 0.4 });
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'The Weight of Heaven: the story', { x: 960, y: 175, scale: 0.6 });
         } },
       { at: T.kingdom, name: 'the underside of Orison with its chain (cut v32, 2:05; picture only)',
         clips: [{ name: 'b_v32', rect: [130, 150, 1660, 723], srcIn: 125.2, audio: false }],
@@ -62,18 +61,18 @@
           MKB.photo(g, 'b_collar', 700, 230 + b.d, 1080, 470, { rot: 1.2, a: b.a, zoom: lerp(1.0, 1.08, seg(t, T.admiral, T.wrote)) });
           if (t > T.admiral + 1.4) MK.chip(g, 'IN THE FILM', 1240, 790, { px: 48, color: '#EC9547' });
         } },
-      { at: T.wrote, name: 'an empty director\'s chair; the screenplay\'s pages fan out and the visual bible lands beside it', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 960, y: 560 },
+      { at: T.wrote, name: 'the studio: the author\'s chair; the screenplay\'s pages fan out on the desk and the visual bible lands beside them', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
         draw(c) {
-          MKB.bg(c, BG); const g = c.g, t = c.t;
-          MKB.authorChair(g, 400, 1000, 1.25, { name: 'OSITA MILES' });
+          const g = c.g, t = c.t; const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: { name: 'OSITA MILES' } });
           ['b_script1', 'b_script4', 'b_script3', 'b_script2'].forEach((n, i) => {   // the title page under, a page of scene 1 on top
             const k = seg(t, T.wrote + 0.3 + (3 - i) * 0.18, T.wrote + 0.9 + (3 - i) * 0.18, 'outCubic');
-            MKB.photo(g, n, 830 + k * (3 - i) * 70, 170 + (1 - k) * 60, 440, 570, { rot: lerp(0, -9 + (3 - i) * 5, k), a: clamp(k * 3, 0, 1), border: 4 });
+            MKB.photo(g, n, 200 + k * (3 - i) * 60, 330 + (1 - k) * 60, 340, 440, { rot: lerp(0, -8 + (3 - i) * 4.5, k), a: clamp(k * 3, 0, 1), border: 4 });
           });
           const b = MKB.slide(t, T.bible - 0.1, 0.5, -120);
-          MKB.photo(g, 'b_bible1', 1380, 200 + b.d, 410, 530, { rot: 3, a: b.a, border: 4 });
-          if (t > T.wrote + 0.6) MK.chip(g, 'SCREENPLAY · 3RD DRAFT', 1000, 870, { px: 48, color: '#3A8594' });
-          if (t > T.bible) MK.chip(g, 'VISUAL BIBLE', 1600, 870, { px: 48, color: '#EC9547' });
+          MKB.photo(g, 'b_bible1', 790, 330 + b.d, 340, 440, { rot: 3, a: b.a, border: 4 });
+          if (t > T.wrote + 0.6) MK.chip(g, 'SCREENPLAY · 3RD DRAFT', 420, 830, { px: 48, color: '#3A8594' });
+          if (t > T.bible) MK.chip(g, 'VISUAL BIBLE', 975, 830, { px: 48, color: '#EC9547' });
+          MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', expr: t > T.bible ? 'hopeful' : 'neutral', look: [1, 0.1], turn: 0.45 });
         } },
       { at: T.beats, name: 'Claude breaks the script into 42 beats: eight rows, one per movement; B06 lifts out: a beat is one change', in: { type: 'wipe', dir: 'right' },
         draw(c) {

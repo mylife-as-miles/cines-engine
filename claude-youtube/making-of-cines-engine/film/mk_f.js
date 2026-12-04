@@ -5,7 +5,7 @@
                                            music, effects, render): step i lit, its name beside it (screen space, drawn last)
      MKF.ruler(g, x, y, w, o)              the film as a ruler: every narration line a block at its real place; o.k 0..1 slides all
                                            of them from the working voice's placement (3:49) to the final voice's (4:01)
-     MKF.take(g, x, y, id, dur, o)         a narration take: its id, a bar as long as the take, its length in seconds
+     MKF.take(g, x, y, id, dur, o)         a narration take: its id, a bar as long as the take, its length in seconds (o.durText)
      MKF.hatch, MKF.brackets, MKF.gameWindow, MKF.nib, MKF.inkStroke      the two ways' panels (a viewfinder round a game
                                            window with a grey placeholder for the picture; a pen nib over a canvas)
      MKF.slate(g, x, y, w, h, o)           a film slate with an empty screen; MKF.clockFace; MKF.blankCards (grey cards that
@@ -100,7 +100,7 @@
     g.save(); rr(g, bx, y, w, h, 16); g.clip(); const seed = FILM.hashStr(id) % 997; g.fillStyle = o.ink || TEAL_D;
     for (let i = 0, px = bx + 16; px < bx + w - 14; i++, px += 11) { const a = 0.18 + 0.82 * Math.pow(FILM.noise1(i * 0.37, seed), 1.6) * (0.5 + 0.5 * FILM.noise1(i * 0.09, seed + 5)); const bh = Math.max(5, a * (h - 22)); rr(g, px, y + (h - bh) / 2, 6, bh, 3); g.fill(); }
     g.restore();
-    if (o.label !== false) text(g, dur.toFixed(3) + ' s', bx + w + 26, y + h / 2 + 2, { px: 48, weight: 900, color: o.labelColor || INK });
+    if (o.label !== false) text(g, o.durText || dur.toFixed(3) + ' s', bx + w + 26, y + h / 2 + 2, { px: 48, weight: 900, color: o.labelColor || INK });
     return { bx, w, h };
   };
 
