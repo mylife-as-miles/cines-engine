@@ -35,7 +35,8 @@
     id: 'C21', title: 'End card', chapter: 'End card', from: T.a, bg: BG,
     sound(S) { S.cue('page_flip', T.a + 0.5, { x: 1330 }); S.cue('ding', T.handbook + 0.1, { x: 500 }); },
     shots: [
-      { at: T.a, name: 'the studio: a screenplay settles on the director\'s chair (the headphones on its back); the handbook on the shelf gets its star and the laptop says so; you wave', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.012, x: 960, y: 1012 },
+      { at: T.a, name: 'the studio: a screenplay settles on the director\'s chair (the headphones on its back); the handbook on the shelf gets its star and the laptop says so; you wave', in: 'cut',   // round 3: the orange wipe goes only into chapter cards, and C21 has none
+        push: { from: 1.0, to: 1.012, x: 960, y: 1012 },
         draw(c) {
           const g = c.g, t = c.t;
           const pk = seg(t, T.a + 0.1, T.stories + 0.3, 'outCubic'), bk = seg(t, T.claude, T.handbook + 0.25, 'outBack');
