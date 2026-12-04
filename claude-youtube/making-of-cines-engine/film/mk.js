@@ -95,7 +95,7 @@
     g.font = '800 48px ' + FONT; const lines = []; let cur = '';
     for (const wd of text.split(' ')) { const tr = cur ? cur + ' ' + wd : wd; if (g.measureText(tr).width > w - 230) { lines.push(cur); cur = wd; } else cur = tr; }
     if (cur) lines.push(cur);
-    const h = 92 + lines.length * 60;
+    const h = 104 + lines.length * 60;
     // the card's bottom stays 60 px clear of the frame: a two-line card sits higher than a one-line card
     const y = Math.min(o.y == null ? 830 : o.y, 1080 - 60 - h - 12) + (1 - e) * 260;
     g.globalAlpha *= Math.min(e * 1.6, 1) * out;
@@ -106,8 +106,8 @@
     const cx = x + 85, cy = y + h / 2, R = 44, r = 19; g.beginPath();   // a five-point star
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; g.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a)); }
     g.closePath(); fillStroke(g, '#FFE08A', 3.4);
-    g.font = '900 34px ' + FONT; g.fillStyle = ORANGE; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('COPY THIS', x + 206, y + 26);
-    g.font = '800 48px ' + FONT; g.fillStyle = INK; lines.forEach((ln, i) => g.fillText(ln, x + 206, y + 70 + i * 60));
+    g.font = '900 48px ' + FONT; g.fillStyle = ORANGE; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('COPY THIS', x + 206, y + 22);
+    g.font = '800 48px ' + FONT; g.fillStyle = INK; lines.forEach((ln, i) => g.fillText(ln, x + 206, y + 82 + i * 60));
     g.restore();
   };
   MK.load = function (base) {
@@ -438,7 +438,8 @@
     if (o.stamp && (o.stamp.k == null || o.stamp.k > 0)) {   // a stamp lands on the back: big and faint to its size
       const k = clamp01(o.stamp.k == null ? 1 : o.stamp.k), ss = s * (1 + 0.6 * (1 - eo3(k))), col = o.stamp.color || '#D9443B';
       g.save(); g.globalAlpha *= Math.min(1, k * 3); g.translate(A.back[0] + (o.name ? 0 : 0), A.back[1]); g.rotate(-0.12); g.scale(ss, ss);
-      rrc(g, -120, -50, 240, 100, 16); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); g.lineWidth = 9; g.strokeStyle = col; g.stroke();
+      g.font = '900 70px ' + FONT; const sw = Math.max(240, g.measureText(o.stamp.text || 'YES').width + 70);   // the box fits its word
+      rrc(g, -sw / 2, -50, sw, 100, 16); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); g.lineWidth = 9; g.strokeStyle = col; g.stroke();
       txt(g, o.stamp.text || 'YES', 0, 4, { px: 70, w: 900, align: 'center', color: col }); g.restore();
     }
     if (o.tick > 0) {   // the sign-off: a tick pops onto the back (at its right end when the name is there)
@@ -495,7 +496,7 @@
   // one badge: Claude's agents are Claude, so each is a small Claude Code window (never a face or a body): a dark window about 2.2r
   // wide and 1.8r high centred on (x, y), its title bar with the three dots, and inside it Claude's orange ● rows (their lengths
   // differ by who, so two agents are not identical); its role on a chip under it (upper case: it names the agent; o.upper false keeps
-  // the case). g may be the frame's c. o.bar (title-bar colour), o.px, o.color, o.chipS; o.work 0..1 types the rows in (default 1).
+  // the case). g may be the frame's c. o.titleBar (title-bar colour), o.px, o.color, o.chipS; o.work 0..1 types the rows in (default 1).
   MK.agent = function (g, who, x, y, r, role, o) {
     o = o || {}; if (g && g.g) g = g.g;
     const W = 2.2 * r, H = 1.8 * r, x0 = x - W / 2, y0 = y - H / 2 - 0.02 * r, tb = 0.36 * r, rad = 0.16 * r;
@@ -503,7 +504,7 @@
     g.save();
     rr(g, x0 + 0.08 * r, y0 + 0.1 * r, W, H, rad); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill();
     rr(g, x0, y0, W, H, rad); fillStroke(g, '#1F232B', Math.max(3, 0.05 * r));
-    g.save(); rr(g, x0, y0, W, tb, rad); g.clip(); g.fillStyle = o.bar || '#343A45'; g.fillRect(x0, y0, W, tb); g.restore();
+    g.save(); rr(g, x0, y0, W, tb, rad); g.clip(); g.fillStyle = o.titleBar || '#343A45'; g.fillRect(x0, y0, W, tb); g.restore();
     g.beginPath(); g.moveTo(x0, y0 + tb); g.lineTo(x0 + W, y0 + tb); g.lineWidth = Math.max(2, 0.035 * r); g.strokeStyle = INK; g.stroke();
     ['#E5675C', '#EDB549', '#6CC072'].forEach((c, i) => { g.beginPath(); g.arc(x0 + 0.24 * r + i * 0.2 * r, y0 + tb / 2, 0.065 * r, 0, 7); g.fillStyle = c; g.fill(); });
     const work = o.work == null ? 1 : Math.max(0, Math.min(1, o.work));
@@ -522,7 +523,7 @@
   // a reviewer's badge (s 1 = a window for radius 92; a violet title bar: a fresh Claude that has not seen the work) with o.score on a chip above it (green at or over o.bar, default 7.5; orange under)
   MK.reviewer = function (g, who, x, y, s, o) {
     o = o || {}; if (g && g.g) g = g.g; const r = 92 * s;
-    MK.agent(g, who, x, y, r, o.role || null, Object.assign({ bar: '#5A4A78', px: 38 * s, chipS: s }, o));
+    MK.agent(g, who, x, y, r, o.role || null, Object.assign({ titleBar: '#5A4A78', px: 38 * s, chipS: s }, o));
     if (o.score != null) { const bar = o.bar == null ? 7.5 : o.bar; MK.chip(g, typeof o.score === 'number' ? o.score.toFixed(1) : String(o.score), x, y - r - 50 * s, { px: (o.scorePx || 60) * s, color: +o.score >= bar ? '#5BAA62' : '#E89A3A' }); }
   };
 
