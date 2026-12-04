@@ -2409,5 +2409,19 @@
  ],
  "engine": "gemini",
  "style": "Warm, clear and friendly explainer narration, like a good documentary host: unhurried, confident, a little wry, every word distinct. American English.",
- "lead_s": 12
+ "lead_s": 12,
+ "air": {
+  "C13": [
+   [
+    37.708,
+    0.15
+   ]
+  ],
+  "C16": [
+   [
+    28.365,
+    1.4
+   ]
+  ]
+ }
 }

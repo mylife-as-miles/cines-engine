@@ -27,7 +27,10 @@
   };
   T.next = FILM.W('mostly', { after: T.copy });
   T.newBeat = T.refEnd + 0.18;   // the new (v3) voice of L41 (reel 12.72-13.84), in the pause before "Nobody had listened." ("reference." sounds to 876.08)
-  T.oldBeat = T.fixEnd + 0.18;   // the old (v2) voice of the same line (reel 10.60-11.54), in the pause before "Copy this" ("fix." sounds to 888.33)
+  T.pairOld = T.newBeat + 1.27;  // then the old (v2) voice of the same line straight after it (reel 10.60-11.54): the narration
+                                 // holds 1.4 s of air after "reference." for the pair (audio/vo/script.json "air")
+  T.oldBeat = T.copy - 1.08;     // the old voice again, in the pause before "Copy this" ("fix." sounds to 889.88; the word's end
+                                 // anchor runs into "Copy", so this one is placed back from "Copy")
   T.oldOff = T.copy - 0.06;       // its sound ends before "Copy"
   const C = MKC.C, D = MKC.DATA, SKY = '#D6E3EE', SKY2 = '#E3ECF3', DARK = '#2B2F36';
   // the reference voice per character and its take (audio/voices/VOICES.md)
@@ -113,8 +116,11 @@
       { at: T.every, name: 'two meters fill: 42 of 42 words read back; speaker match 0.86 to 0.90', in: { type: 'cut' },
         draw(c) { MKC.bg(c, SKY); meters(c); } },
       { at: T.newBeat, name: 'the new voice (v3) of "Anything that needs doing?", with its own sound, in the pause', in: { type: 'cut' },
-        clips: [{ name: 'c_vnew', rect: [320, 80, 1280, 720], srcIn: 12.71, audio: true, gain: -2 }],
+        clips: [{ name: 'c_vnew', rect: [320, 80, 1280, 720], srcIn: 12.71, to: 1.15, audio: true, gain: -2 }],
         draw(c) { MKC.bg(c, SKY); MKC.clip(c, { bezel: 'monitor' }); MK.chip(c.g, 'THE NEW VOICE · L41', 960, 930, { px: 56, color: '#B5483F' }); } },
+      { at: T.pairOld, name: 'straight after it, the old voice (v2) of the same line, in the same frame: the pair back to back', in: { type: 'cut' },
+        clips: [{ name: 'c_vold', rect: [320, 80, 1280, 720], srcIn: 10.58, to: 1.0, audio: true, gain: -2 }],
+        draw(c) { MKC.bg(c, SKY); MKC.clip(c, { bezel: 'monitor' }); MK.chip(c.g, 'THE OLD VOICE · L41', 960, 930, { px: 56, color: '#2F8F4E' }); } },
       { at: T.nobody, name: 'the meters hold; the headphones were never played; silence', in: { type: 'cut' },
         draw(c) { MKC.bg(c, SKY); meters(c, { hold: seg(c.t, T.nobody, T.nobody + 0.5) }); } },
       { at: T.did, name: 'the author\'s answer; you turn the new voice down; the old one is kept', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 900, y: 500 },
