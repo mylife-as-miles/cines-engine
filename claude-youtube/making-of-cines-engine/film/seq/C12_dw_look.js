@@ -55,25 +55,25 @@
         draw(c) {
           MKC.bg(c, LIL); MKC.clip(c, { bezel: 'monitor', stand: true });
           MKC.hero(c, { x: 1640, y: 1010, s: 0.62, face: -1, pose: 'stand', mood: c.t > T.cel ? 'smile' : 'keen', look: [1, -0.1], turn: 0.4 });
-          STAGE.chapterCard(c, T.drawn + 0.05, T.drawn + 2.1, 'A 2D look, and the references', { x: 960, y: 150, scale: 0.6 });
+          STAGE.chapterCard(c, T.drawn + 0.05, T.drawn + 2.1, 'A 2D look, and the references');
         } },
       { at: T.stopped, name: 'the studio: the author\'s words in Claude Code; the camera on the desk is swapped for an animator\'s light box; the chair waits', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 600 },
         draw(c) {
           const g = c.g, t = c.t;
-          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { name: 'OSITA MILES', s: 0.85 } });
-          MK.term(g, 730, 80, 1100, 300, { title: 'Claude Code', px: 42, typed: (t - T.stopped - 0.2) * 45, cursor: true, lines: [{ who: 'author', text: 'we will use 2D terms,\nnot 3D terms, not 3D or\ncamera and film terms' }] });
+          const A = MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: true, chair: { s: 0.85 } });
+          MK.term(g, 730, 70, 1100, 320, { title: 'Claude Code', px: 48, typed: (t - T.stopped - 0.2) * 45, cursor: true, lines: [{ who: 'author', text: 'we will use 2D terms,\nnot 3D terms, not 3D or\ncamera and film terms' }] });
           const out = seg(t, T.camera + 0.15, T.camera + 0.65, 'inCubic'), inn = MKC.slideIn(t, T.not3d + 0.1, 0.5);
           if (out < 1) MKC.icon(g, 'camera', 600 - out * 900, 690 - Math.sin(out * Math.PI) * 120, 1.3, { rot: -out * 1.5 });
           if (inn > 0) MKC.icon(g, 'lightbox', 600 + (1 - inn) * 1400, 666, 1.5);
-          const lb = seg(t, T.not3d + 0.5, T.not3d + 0.8) * (1 - seg(t, T.rewrote - 0.3, T.rewrote)); if (lb > 0) { g.save(); g.globalAlpha *= lb; MK.chip(g, 'LIGHT BOX', 600, 470, { px: 48, color: C.PLUM }); g.restore(); }
+          const lb = seg(t, T.not3d + 0.5, T.not3d + 0.8) * (1 - seg(t, T.rewrote - 0.3, T.rewrote)); if (lb > 0) { g.save(); g.globalAlpha *= lb; MK.chip(g, 'Light box', 600, 470, { px: 48, color: C.PLUM }); g.restore(); }
           MKC.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', mood: t > T.not3d + 0.4 ? 'smile' : (t > T.camera ? 'wry' : 'keen'), look: t > T.camera - 0.2 ? [1, 0.35] : [1, -0.6], turn: 0.4 });
         } },
       { at: T.rewrote, name: 'the live-action headings fly across into the 2D template; same sections, same order', push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
           const ROW0 = 290, RH = 112;
-          MKC.page(g, 80, 110, 740, 850, { title: 'LIVE ACTION', titleColor: '#5A6472', titlePx: 56, rows: [] });
-          MKC.page(g, 1100, 110, 740, 850, { title: '2D CEL', titleColor: C.PLUM, titlePx: 56, rows: [] });
+          MKC.page(g, 80, 110, 740, 850, { title: 'Live action', titleColor: '#5A6472', titlePx: 56, rows: [] });
+          MKC.page(g, 1100, 110, 740, 850, { title: '2D cel', titleColor: C.PLUM, titlePx: 56, rows: [] });
           SWAP.forEach(([a, b], i) => {
             const t0 = T.rewrote + 0.4 + i * 0.55, u = FILM.ease.inOutCubic(seg(t, t0, t0 + 0.5)), y = ROW0 + i * RH;
             MKC.text(g, String(i + 1), 128, y, { px: 48, weight: 900, color: '#9AA0AA' }); MKC.text(g, String(i + 1), 1148, y, { px: 48, weight: 900, color: '#C4A8BC' });
@@ -89,16 +89,16 @@
         draw(c) {
           MKC.bg(c, LIL2); const g = c.g, t = c.t;
           const R = [80, 120, 1060, 596];
-          MKC.still(g, 'c_k5cut2', R[0], R[1], R[2], R[3], { frame: 'photo', label: 'TAKE 5 · CUT 2' });
+          MKC.still(g, 'c_k5cut2', R[0], R[1], R[2], R[3], { frame: 'photo', label: 'take 5 · cut 2' });
           const k1 = seg(t, T.fills - 0.2, T.fills + 0.5), k2 = seg(t, T.fills + 0.4, T.fills + 1.1);
           g.save(); g.beginPath(); g.rect(R[0], R[1], R[2], R[3]); g.clip();
           MKC.ring(g, R[0] + R[2] * 0.3, R[1] + R[3] * 0.52, 200, 255, k1, { color: '#FFD04A' });
           MKC.ring(g, R[0] + R[2] * 0.76, R[1] + R[3] * 0.66, 200, 170, k2, { color: '#7FD3E0' });
           g.restore();
           const a = MKC.slideIn(t, T.shot + 0.3, 0.5);
-          MKC.note(g, 1200 + (1 - a) * 500, 120, 640, 'Stan from the waist up at the left, the couch and the two below him at the right', { head: '[LAYOUT]', headPx: 44, px: 48, color: '#FFFFFF', headColor: C.PLUM });
+          MKC.note(g, 1200 + (1 - a) * 500, 120, 640, 'Stan from the waist up at the left, the couch and the two below him at the right', { head: '[LAYOUT]', headPx: 48, px: 48, color: '#FFFFFF', headColor: C.PLUM });
           const b = MKC.slideIn(t, T.described + 0.2, 0.45);
-          if (b > 0) { g.save(); g.globalAlpha *= 0.85; MKC.note(g, 1200 + (1 - b) * 500, 690, 640, 'medium-wide, 40 mm, eye height', { head: '[CAM] · LIVE ACTION', headPx: 40, px: 48, color: '#E9ECF0', headColor: '#5A6472', ink: '#4A505C', strike: seg(t, T.lens, T.lens + 0.5) }); g.restore(); }
+          if (b > 0) { g.save(); g.globalAlpha *= 0.85; MKC.note(g, 1200 + (1 - b) * 500, 690, 640, 'medium-wide, 40 mm, eye height', { head: '[CAM] · live action', headPx: 48, px: 48, color: '#E9ECF0', headColor: '#5A6472', ink: '#4A505C', strike: seg(t, T.lens, T.lens + 0.5) }); g.restore(); }
         } },
       { at: T.light, name: 'the author\'s open-office sheet: the ceiling panels ringed as the key, the lava windows as the rim', in: { type: 'cut' }, push: { from: 1.0, to: 1.05, x: 960, y: 420 },
         draw(c) {
@@ -111,14 +111,14 @@
           const p = P(0.63, 0.41); MKC.ring(g, p[0], p[1], 480, 70, seg(t, T.lava, T.lava + 0.6), { color: '#FF7A45' });
           g.restore();
           const a = MKC.slideIn(t, T.cream + 0.5, 0.4), b = MKC.slideIn(t, T.lava + 0.5, 0.4);
-          if (a > 0) { g.save(); g.globalAlpha *= a; MK.chip(g, 'KEY · THE CEILING', 760, 290, { px: 48, color: '#B07A2A' }); g.restore(); }
-          if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, 'RIM · THE FURNACE', 1240, 560, { px: 48, color: '#C2432F' }); g.restore(); }
+          if (a > 0) { g.save(); g.globalAlpha *= a; MK.chip(g, 'Key · the ceiling', 760, 290, { px: 48, color: '#B07A2A' }); g.restore(); }
+          if (b > 0) { g.save(); g.globalAlpha *= b; MK.chip(g, 'Rim · the furnace', 1240, 560, { px: 48, color: '#C2432F' }); g.restore(); }
         } },
-      { at: T.study, name: 'the StillsLab study list tallies up, frame counts only, no frames; you read along', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 700, y: 520 },
+      { at: T.study, name: 'the StillsLab study list tallies up, frame counts only, no frames; you read along', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 700, y: 520 },
         draw(c) {
           MKC.bg(c, LIL2); const g = c.g, t = c.t;
           const tick = i => T.study + 0.5 + i * 0.42;
-          MKC.page(g, 90, 70, 1060, 940, { title: 'STILLSLAB · STUDY ONLY', titleColor: C.PLUM, rowGap: 14, rows: LAB.map(([n, v, s], i) => ({ t: n, sub: s, kind: 'b', px: 50, lit: t > tick(i) && t < tick(i) + 0.42 ? 1 : 0, dim: t < tick(i) })) });
+          MKC.page(g, 90, 70, 1060, 940, { title: 'StillsLab · study only', titleColor: C.PLUM, rowGap: 14, rows: LAB.map(([n, v, s], i) => ({ t: n, sub: s, subPx: 48, kind: 'b', px: 50, lit: t > tick(i) && t < tick(i) + 0.42 ? 1 : 0, dim: t < tick(i) })) });
           let sum = 0; LAB.forEach(([n, v], i) => { sum += v * seg(t, tick(i), tick(i) + 0.35); });
           MKC.text(g, Math.round(sum).toLocaleString('en-US'), 1500, 290, { px: 150, weight: 900, color: '#FFFFFF', align: 'center', outline: true });
           MKC.text(g, 'frames looked at', 1500, 410, { px: 52, weight: 800, color: C.PLUM, align: 'center' });
@@ -128,15 +128,15 @@
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
           const a = MKC.slideIn(t, T.pick, 0.45);
-          MKC.note(g, 120 - (1 - a) * 600, 300, 720, 'a toothy grin held too long, the eyes not joining in', { head: 'FANTASTIC MR. FOX · FRAME 17', headPx: 42, px: 62, color: '#FFF1C9', rot: -2, body: seg(t, T.grin - 0.1, T.grin + 0.3) });
+          MKC.note(g, 120 - (1 - a) * 600, 300, 720, 'a toothy grin held too long, the eyes not joining in', { head: 'Fantastic Mr. Fox, frame 17', headPx: 48, px: 62, color: '#FFF1C9', rot: -2, body: 0.3 + 0.7 * seg(t, T.grin - 0.1, T.grin + 0.3) });
           MKC.arrow(g, 846, 520, 930, 540, seg(t, T.forced - 0.3, T.forced + 0.2), { color: '#FFD04A' });
           const b = MKC.slideIn(t, T.pick + 0.3, 0.5), z = FILM.ease.inOutCubic(seg(t, T.grin, T.grin + 1.4));
-          if (b > 0) MKC.still(g, 'c_grin', 960, 260 + (1 - b) * 80, 840, 473, { frame: 'photo', alpha: Math.min(1, b * 2), zoom: lerp(1.15, 3.2, z), fx: lerp(0.4, 0.281, z), fy: lerp(0.4, 0.2, z), dim: 0.45 * (1 - seg(t, T.grin - 0.2, T.grin + 0.3)), label: 'THE D-WORD · TAKE 5' });
+          if (b > 0) MKC.still(g, 'c_grin', 960, 260 + (1 - b) * 80, 840, 473, { frame: 'photo', alpha: Math.min(1, b * 2), zoom: lerp(1.15, 3.2, z), fx: lerp(0.4, 0.281, z), fy: lerp(0.4, 0.2, z), dim: 0.45 * (1 - seg(t, T.grin - 0.2, T.grin + 0.3)), label: 'The D-Word · take 5' });
         } },
       { at: T.ft, name: 'the author\'s message: "i have flame throwers connected"; a flame pops; you laugh', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 700, y: 400 },
         draw(c) {
           MKC.bg(c, LIL2); const g = c.g, t = c.t;
-          const cn = MKC.slideIn(t, T.connected, 0.4); if (cn > 0) { g.save(); g.globalAlpha *= Math.min(1, cn * 2); MK.chip(g, 'FRAMETHROWER · CONNECTED', 670, 120 - (1 - cn) * 40, { px: 48, color: '#C2432F' }); g.restore(); }
+          const cn = MKC.slideIn(t, T.connected, 0.4); if (cn > 0) { g.save(); g.globalAlpha *= Math.min(1, cn * 2); MK.chip(g, 'FrameThrower · connected', 670, 120 - (1 - cn) * 40, { px: 48, color: '#C2432F' }); g.restore(); }
           MK.term(g, 90, 220, 1160, 290, { title: 'Claude Code', px: 52, typed: 2 + Math.max(0, (t - T.typeAt) * 25), cursor: true, lines: [{ who: 'author', text: 'i have flame throwers\nconnected' }] });
           const st = FILM.pop(t, T.flame, 0.4); if (st.on) MKC.icon(g, 'flame', 670, 730, 1.4 * st.s);
           MKC.hero(c, { x: 1560, y: 1030, s: 0.66, face: -1, pose: 'stand', mood: t > T.flame ? 'smile' : (t > T.words ? 'wry' : 'keen'), look: [1, -0.1], turn: 0.4 });
@@ -145,7 +145,7 @@
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
           const lit = seg(t, T.bureau - 0.3, T.bureau + 0.2);
-          MKC.page(g, 100, 140, 1260, 720, { title: 'FRAMETHROWER · ANIMATION LIBRARY', titleColor: '#C2432F', rowGap: 26, rows: [
+          MKC.page(g, 100, 140, 1260, 720, { title: 'FrameThrower · animation library', titleColor: '#C2432F', rowGap: 26, rows: [
             { t: 'Hozuki\'s Coolheadedness', kind: 'h', px: 58, lit }, { t: 'demons running Hell as a bureaucracy', kind: 'q', px: 48, indent: 30, gap: 40, color: 'rgba(74,59,82,' + seg(t, T.bureau - 0.2, T.bureau + 0.2) + ')' },
             { t: 'Heaven\'s Design Team', kind: 'h', px: 54, dim: lit > 0.5 }, { t: 'Zom 100: Bucket List of the Dead', kind: 'h', px: 54, dim: lit > 0.5 }] });
           MKC.hero(c, { x: 1640, y: 1020, s: 0.6, face: -1, pose: t > T.bureau ? 'point' : 'stand', mood: t > T.bureau ? 'smile' : 'keen', look: [1, -0.25], turn: 0.4 });
@@ -154,12 +154,12 @@
         draw(c) {
           MKC.bg(c, LIL2); const g = c.g, t = c.t;
           const up = FILM.ease.inOutCubic(seg(t, T.only - 0.2, T.only + 0.5));
-          MKC.page(g, 330, 110 - up * 30, 1260, 470, { title: 'Inspiration for each cut (study only, never attached)', titlePx: 44, titleColor: '#5A6472', alpha: 1, rows: [
+          MKC.page(g, 330, 110 - up * 30, 1260, 470, { title: 'Inspiration per cut: study only, never attached', titlePx: 48, titleColor: '#5A6472', alpha: 1, rows: [
             { t: 'Cuts 1-2 · Into the Spider-Verse 267', kind: 'b', dim: true }, { t: 'Cuts 4-5 · Fantastic Mr. Fox 17, 11, 296', kind: 'b', dim: true }, { t: 'Cuts 9-10 · Perfect Blue 71', kind: 'b', dim: true }] });
           STAGE.stamp(c, 1300, 400 - up * 30, T.attached + 0.25, 'NEVER ATTACHED', { size: 74, color: '#D14A44', rot: -0.12 });
           REFS.forEach(([k, n], i) => { const kk = seg(t, T.only + 0.1 + i * 0.12, T.only + 0.4 + i * 0.12); if (kk <= 0) return;
             const x = 140 + i * 240, y = 660 + (1 - MKC.slideIn(t, T.only + 0.1 + i * 0.12, 0.35)) * 300;
-            MKC.still(g, k, x, y, 200, 140, { frame: 'photo', fit: 'contain', matte: '#EDE3D6' }); MK.chip(g, '@' + (i + 1) + ' ' + n, x + 100, y + 200, { px: 40, color: C.PLUM }); });
+            MKC.still(g, k, x, y, 200, 140, { frame: 'photo', fit: 'contain', matte: '#EDE3D6' }); MK.chip(g, '@' + (i + 1) + ' ' + n, x + 100, y + 200, { px: 44, color: C.PLUM }); });
         } },
       { at: T.once, name: 'take 9\'s last frame, with its mark, is pinned to the board; the mark goes and it becomes E07', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
         draw(c) {
@@ -189,17 +189,17 @@
               g.restore(); g.beginPath(); g.arc(0, 0, LR, 0, 7); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke();
               g.restore();
               const lb = b > 0.5;
-              MK.chip(g, lb ? 'CLEAN' : 'THE MARK', LX, LY + LR + 50, { px: 44, color: lb ? '#2F8F4E' : '#B5483F' }); }
-            const lab = seg(t, T.becomes + 0.4, T.becomes + 0.8); if (lab > 0) { g.save(); g.globalAlpha *= lab; MK.chip(g, 'E07 · STAN\'S CORNER, AS DRAWN', x + w / 2, y + h + 70, { px: 44, color: C.PLUM }); g.restore(); }
-            else MK.chip(g, 'TAKE 9 · LAST FRAME', x + w / 2, y + h + 70, { px: 44, color: '#5A6472' });
+              MK.chip(g, lb ? 'Clean' : 'The mark', LX, LY + LR + 50, { px: 44, color: lb ? '#2F8F4E' : '#B5483F' }); }
+            const lab = seg(t, T.becomes + 0.4, T.becomes + 0.8); if (lab > 0) { g.save(); g.globalAlpha *= lab; MK.chip(g, 'E07 · Stan\'s corner, as drawn', x + w / 2, y + h + 70, { px: 44, color: C.PLUM }); g.restore(); }
+            else MK.chip(g, 'take 9 · last frame', x + w / 2, y + h + 70, { px: 44, color: '#5A6472' });
           }
         } },
       { at: T.copy, name: 'E06, the author\'s sheet, against E07, the corner as the film drew it; E07 stays; Copy this', push: { from: 1.0, to: 1.03, x: 960, y: 400 },
         draw(c) {
           MKC.bg(c, LIL2); const g = c.g, t = c.t;
           const go = FILM.ease.inOutCubic(seg(t, T.copy + 1.6, T.copy + 2.3));
-          MKC.still(g, 'c_e06', 110, 110, 780, 520, { frame: 'photo', rot: -1.5, alpha: 1 - 0.65 * go, label: 'E06 · PLANNED', labelColor: '#5A6472' });
-          MKC.still(g, 'c_e07', 1010 - go * 80, 110 - go * 10, 800 + go * 60, 450 + go * 34, { frame: 'photo', rot: 1, label: 'E07 · DRAWN', labelColor: C.PLUM });
+          MKC.still(g, 'c_e06', 110, 110, 780, 520, { frame: 'photo', rot: -1.5, alpha: 1 - 0.65 * go, label: 'E06 · planned', labelColor: '#5A6472' });
+          MKC.still(g, 'c_e07', 1010 - go * 80, 110 - go * 10, 800 + go * 60, 450 + go * 34, { frame: 'photo', rot: 1, label: 'E07 · drawn', labelColor: C.PLUM });
           MK.copyCard(c, 'Match what was drawn, not what was planned.', T.copy, T.next);
         } },
     ],

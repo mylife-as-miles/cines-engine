@@ -213,7 +213,7 @@
       // ---------------------------------------------------------------- on hold
       { at: T.hold, name: 'the film can on the shelf, The Weight of Heaven, paused', in: 'cut', push: { from: 1.0, to: 1.04, x: 1100, y: 420 },
         draw(c) {
-          const g = c.g, t = c.t; c.camera({ x: 540, y: 257, zoom: 2.1 });   // the shelf whole, its ends inside the frame; the laptop out of shot
+          const g = c.g, t = c.t; c.camera({ x: 470, y: 257, zoom: 2.1 });   // the shelf close, the first poster about 150 px clear of the left edge after the push; the laptop out of shot
           const S = MKD.studio(c, { book: 9, laptop: false });
           MKD.dim(c, 0.42);
           // the can (on the shelf since chapter 10) lit in the dim room, the pause over it

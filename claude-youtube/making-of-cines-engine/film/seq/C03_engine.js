@@ -6,7 +6,10 @@
    seven-days-of-no, firstborn: research/04), then merged into main; after each merge, the skill
    commit that writes down what the film taught, feeding the book. The book opens on its contents (SKILL.md, 73 lines on main);
    its description line lit. The author asks for a film in Claude Code; Claude restates and asks one question. The book goes
-   back on the shelf among the merged films' thumbnails. Facts: research/03 §1, §2, §2.7; research/04 §2.1-2.3;
+   back on the shelf among the merged films' thumbnails. The author's typed brief is one row of theirs ('>', yellow, its lines
+   broken with '\n'); their answer to Claude's question ("Mixed") is a cursor rising from their chair. The films behind the doors
+   come out as cream prints to the right of the building, clear of its studio window. Straight cuts inside the chapter (the
+   orange wipe is only for chapter cards). Facts: research/03 §1, §2, §2.7; research/04 §2.1-2.3;
    ai-film/d-word/design/DECISIONS.md; the three folders on origin/main (each has README.md, design/DECISIONS.md, audio/, tools/
    and a .gitignore that keeps out/ out of git, as scripts/new_production.py makes them). */
 (function () {
@@ -59,8 +62,9 @@
   // a framed picture growing out of a doorway (u 0..1) toward a target rect, with its name under it
   function outOfDoor(g, d, img, tr, u, name) {
     if (u <= 0) return; const e = MKA.eo(u); const x = lerp(d.x, tr[0], e), y = lerp(d.y, tr[1], e), w = lerp(d.w, tr[2], e), h = lerp(d.h, tr[3], e);
-    g.save(); MKA.shadow(g, x - 16, y - 16, w + 32, h + 32, 12, 0.25); MKA.rr(g, x - 16, y - 16, w + 32, h + 32, 12); MKA.fs(g, '#2E323A', 4.6);
+    g.save(); MKA.shadow(g, x - 14, y - 14, w + 28, h + 28, 10, 0.22); MKA.rr(g, x - 14, y - 14, w + 28, h + 28, 10); MKA.fs(g, '#F3E3C8', 4.6);
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); MK.drawImg(g, MK.img[img], x, y, w, h, 'cover', 1 + 0.04 * u); g.restore();
+    g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.4; g.strokeStyle = MKA.C.INK; g.stroke();
     if (u > 0.85) { g.globalAlpha *= (u - 0.85) / 0.15; MK.chip(g, name, x + w / 2, y + h + 14, { px: 48, color: MKA.C.DARK }); }   // on the frame's lower edge, above the door plates
     g.restore();
   }
@@ -105,7 +109,7 @@
       S.cue('click', T.finished + 0.1, { x: 470 }); S.cue('click', T.merges + 0.1, { x: 1010 }); S.cue('click', T.mainLine + 0.1, { x: 1550 });
       S.cue('page_flip', T.writes, { x: 1600 }); S.cue('page_flip', T.taught, { x: 1600 });
       S.cue('page_flip', T.skill + 0.2, { x: 960 });
-      S.cue('typing', T.asks, { x: 700 }); S.cue('notify', T.asksOnly + 0.1, { x: 1400 }); S.cue('click', T.decide, { x: 1400 });
+      S.cue('typing', T.asks, { x: 700 }); S.cue('notify', T.asksOnly + 0.1, { x: 1400 }); S.cue('click', T.decide + 0.25, { x: 1640 });
       S.cue('thud', T.copy + 0.3, { x: 700 });
     },
     shots: [
@@ -125,24 +129,25 @@
         draw(c) {
           const t = c.t, g = c.g, o1 = seg(t, T.drawn + 0.1, T.drawn + 0.6), o2 = seg(t, T.made + 0.1, T.made + 0.6); c.camera({ x: STREET_X, y: 556, zoom: 1, free: true });
           street(c, { strip: 0, open: { 0: o1, 4: o2 }, lit: [0, 4].filter((_, i) => (i ? o2 : o1) > 0), inside: { 0: (gg, d) => MK.drawImg(gg, MK.img.a_otm_cast, d.x, d.y, d.w, d.h, 'cover'), 4: (gg, d) => MK.drawImg(gg, MK.img.a_dw_058, d.x, d.y, d.w, d.h, 'cover') } });
-          // the two screens stand under the roof sign (its bottom is y 213), over the upper storey; their names sit on the frames'
-          // lower edges, clear of the door plates (from y 688)
-          outOfDoor(g, G.doors[0], 'a_otm_cast', [190, 244, 600, 338], seg(t, T.drawn + 0.4, T.drawn + 1.1), 'ONE TOO MANY');
-          outOfDoor(g, G.doors[4], 'a_dw_058', [970, 244, 600, 338], seg(t, T.made + 0.4, T.made + 1.1), 'THE D-WORD');
+          // the two prints stand at the right of the building (its studio window stays in view), one over the other; their names sit
+          // on the prints' lower edges, clear of the door plates (from y 688). World x = frame x - 49 under this camera
+          outOfDoor(g, G.doors[0], 'a_otm_cast', [1411, 118, 380, 214], seg(t, T.drawn + 0.4, T.drawn + 1.1), 'ONE TOO MANY');
+          outOfDoor(g, G.doors[4], 'a_dw_058', [1411, 432, 380, 214], seg(t, T.made + 0.4, T.made + 1.1), 'THE D-WORD');
         } },
-      { at: T.prod, name: 'the starter command, typed whole; three real productions\' folders, built the same way', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
+      { at: T.prod, name: 'the starter command, typed whole and lit; three real productions\' folders, built the same way', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
-          MKA.term(g, 90, 80, 1740, 290, { title: 'Claude Code', px: 36, typed: MKA.typed(t, T.prod + 0.1, 80), lines: [
-            { who: 'shell', text: 'python3 .claude/skills/cines-engine/scripts/new_production.py \\' }, { text: '      <studio> <slug> "<Title>"', color: '#9FE0A8' },
-            { who: 'out', text: '<studio>/<slug>/ created: .gitignore, README.md, design/DECISIONS.md' }] });
+          const typed = MKA.typed(t, T.prod + 0.1, 80), litCmd = typed > 70;
+          MKA.term(g, 90, 70, 1740, 370, { title: 'Claude Code', px: 42, typed, lines: [
+            { who: 'shell', text: 'python3 .claude/skills/cines-engine/scripts/new_production.py \\', lit: litCmd }, { text: '      <studio> <slug> "<Title>"', color: '#9FE0A8', lit: litCmd },
+            { who: 'out', text: '<studio>/<slug>/ created:\n.gitignore, README.md, design/DECISIONS.md' }] });
           // the same five things in each: three finished productions on main
           const rows = [{ text: 'README.md', icon: 'file', mono: true }, { text: 'design/DECISIONS.md', icon: 'file', mono: true }, { text: 'audio/', icon: 'folder', mono: true },
             { text: 'tools/', icon: 'folder', mono: true }, { text: 'out/', icon: 'folder', mono: true, grey: true, sub: 'not in git' }];
           [['LONG DISTANCE', T.ownW], ['SEVEN DAYS OF NO', T.same], ['FIRSTBORN', T.every]].forEach(([nm, t0], i) =>
-            MKA.card(g, 90 + i * 590, 400, 560, 580, { title: nm, k: seg(t, t0, t0 + 0.3), color: MKA.STUDIO_COL[i === 0 ? 0 : 2] }, (gg, x, y, w) => MKA.rows(gg, x, y + 16, w, rows, { rh: 94, px: 38 })));
+            MKA.card(g, 90 + i * 590, 470, 560, 530, { title: nm, k: seg(t, t0, t0 + 0.3), color: MKA.STUDIO_COL[i === 0 ? 0 : 2] }, (gg, x, y, w) => MKA.rows(gg, x, y + 10, w, rows, { rh: 84, px: 38 })));
         } },
-      { at: T.dec, name: 'the D-Word\'s DECISIONS file: every choice, one entry each; "Stan is the boss" lit', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 760, y: 640 },
+      { at: T.dec, name: 'the D-Word\'s DECISIONS file: every choice, one entry each; "Stan is the boss" lit', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 760, y: 640 },
         draw(c) {
           const t = c.t, g = c.g; c.set('plain', { color: '#F3D3C8' });
           decisions(g, t, 110, 80, 1260, 840, seg(t, T.choice, T.choice + 0.4));
@@ -151,18 +156,18 @@
       { at: T.reason, name: 'with its reason: the author\'s words open under the entry; a later session starts from the file', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           const t = c.t, g = c.g; c.set('plain', { color: '#F3D3C8' });
-          MKA.card(g, 110, 90, 1060, 640, { title: 'Stan is the boss (the author, 1 December).', color: '#B23A30', titlePx: 44, k: seg(t, T.reason, T.reason + 0.35) }, (gg, x, y, w) => {
-            MKA.text(gg, '"Yes, Stan is supposed to be the boss.', x + 40, y + 70, { px: 46, w: 800, color: '#2D3340' });
-            MKA.text(gg, 'I mistakenly positioned Karen above him…"', x + 40, y + 130, { px: 46, w: 800, color: '#2D3340' });
+          MKA.card(g, 200, 90, 1060, 640, { title: 'Stan is the boss (the author, 1 December).', color: '#B23A30', titlePx: 48, k: seg(t, T.reason, T.reason + 0.35) }, (gg, x, y, w) => {
+            MKA.text(gg, '"Yes, Stan is supposed to be the boss.', x + 40, y + 70, { px: 48, w: 800, color: '#2D3340', maxW: w - 70 });
+            MKA.text(gg, 'I mistakenly positioned Karen above him…"', x + 40, y + 132, { px: 48, w: 800, color: '#2D3340', maxW: w - 70 });
             MKA.rr(gg, x + 30, y + 210, w - 60, 110, 16); MKA.fs(gg, '#FFE3B8', 3.4); MKA.text(gg, 'Stan, Level 9-B Manager', x + 70, y + 266, { px: 56, w: 900, color: '#B23A30' });
-            MKA.text(gg, '"…But he has no life."', x + 40, y + 400, { px: 46, w: 800, color: '#6A7180' });
+            MKA.text(gg, '"…But he has no life."', x + 40, y + 400, { px: 48, w: 800, color: '#6A7180' });
           });
           // the next session: Claude reads the file first (its own step, the orange bullet), and starts from what it says
           const k = seg(t, T.later, T.later + 0.4);
-          if (k > 0) { g.save(); g.globalAlpha *= k; g.translate(0, (1 - MKA.eo(k)) * 60); MKA.term(g, 960, 560, 800, 380, { title: 'Claude Code · the next session', px: 36, typed: MKA.typed(t, T.later, 60),
+          if (k > 0) { g.save(); g.globalAlpha *= k; g.translate(0, (1 - MKA.eo(k)) * 60); MKA.term(g, 1020, 530, 820, 400, { title: 'Claude Code · the next session', px: 44, typed: MKA.typed(t, T.later, 60),
             lines: [{ who: 'claude', text: 'Read design/DECISIONS.md' }, { who: 'out', text: 'Stan is the boss.' }, { who: 'out', text: 'Karen keeps her office.' }] }); g.restore(); }
         } },
-      { at: T.branch, name: 'each production on its own branch: long-distance, seven-days-of-no and firstborn leave main', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 560 },
+      { at: T.branch, name: 'each production on its own branch: long-distance, seven-days-of-no and firstborn leave main', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 960, y: 560 },
         draw(c) {
           const t = c.t; c.set('plain', { color: '#DCEBE4' });
           branches(c.g, { grow: i => seg(t, T.grow[i], T.grow[i] + 0.7), merge: () => 0 });
@@ -172,7 +177,7 @@
           const t = c.t; c.set('plain', { color: '#DCEBE4' });
           branches(c.g, { grow: () => 1, merge: i => seg(t, MERGES[i].t() - 0.1, MERGES[i].t() + 0.6) });
         } },
-      { at: T.then, name: 'after each merge, the skill commit that writes down what the film taught, into the book', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 1100, y: 540 },
+      { at: T.then, name: 'after each merge, the skill commit that writes down what the film taught, into the book', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 1100, y: 540 },
         draw(c) {
           const t = c.t, g = c.g; c.set('plain', { color: '#E6E0F2' });
           g.save(); g.translate(960, 540); g.scale(0.92, 0.92); g.translate(-965, -540);   // the diagram at 92 %, centred (60 px clear)
@@ -210,24 +215,28 @@
             { text: '  said — an animated short made in code ...', lit, px: lit ? 46 : 40, color: lit ? '#FFE08A' : null, w: lit ? 800 : 600 }, { text: '---', color: '#7E8796' }] });
           MKA.book(g, 1690, 760, 0.55, { pages: 6 });
         } },
-      { at: T.use, name: 'to use it, the author asks for a film in Claude Code', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 760, y: 420 },
+      { at: T.use, name: 'to use it, the author asks for a film in Claude Code (one row of theirs, typed)', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 760, y: 420 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
-          MKA.term(g, 120, 150, 1340, 560, { title: 'Claude Code', px: 58, typed: MKA.typed(t, T.asks, 36), cursor: true, lines: ['> We will be working on', '  D Word: Employee', '  of Eternity'] });
+          MKA.term(g, 120, 150, 1340, 560, { title: 'Claude Code', px: 58, typed: MKA.typed(t, T.asks, 36), cursor: true, lines: [{ who: 'author', text: 'We will be working on\nD Word: Employee\nof Eternity' }] });
           MKA.book(g, 1660, 340, 0.7, { pages: 6 });
           const gl = seg(t, T.film, T.film + 0.4) * (1 - seg(t, T.film + 1.2, T.film + 1.8)); if (gl > 0) { g.save(); g.globalAlpha *= gl; g.beginPath(); g.arc(1660, 340, 210, 0, 7); g.fillStyle = 'rgba(255,224,138,0.45)'; g.fill(); g.restore(); MKA.book(g, 1660, 340, 0.7, { pages: 6 }); }
         } },
-      { at: T.restates, name: 'Claude restates the brief, makes the folder, and asks the one thing it can\'t decide', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 960, y: 540 },
+      { at: T.restates, name: 'Claude restates the brief, makes the folder, and asks the one thing it can\'t decide; the author\'s answer is a cursor from their chair', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
-          MKA.term(g, 110, 100, 1060, 700, { title: 'Claude Code', px: 38, typed: 999 + MKA.typed(t, T.restates + 0.1, 46), lines: [
-            '> We will be working on D Word:', '  Employee of Eternity', { who: 'claude', text: 'The brief: THE D-WORD, an AI film.', lit: t < T.starts }, { who: 'claude', text: 'TWELVE parked; The Weight of Heaven\nwaits until after this film.' },
+          MKA.term(g, 100, 230, 1010, 450, { title: 'Claude Code', px: 42, typed: 999 + MKA.typed(t, T.restates + 0.1, 46), lines: [
+            { who: 'author', text: 'We will be working on D Word:\nEmployee of Eternity' }, { who: 'claude', text: 'The brief: THE D-WORD, an AI film.', lit: t < T.starts },
             { who: 'claude', text: 'New folder: ai-film/d-word/', color: '#9FE0A8', lit: t >= T.starts && t < T.asksOnly }, { who: 'claude', text: 'One question for you:', color: '#F2C37A', lit: t >= T.asksOnly }] });   // the line being said is lit
-          const qk = seg(t, T.asksOnly, T.asksOnly + 0.4);
-          if (qk > 0) { g.save(); const s = 0.6 + 0.4 * MKA.eo(qk); g.globalAlpha *= Math.min(1, qk * 3); g.translate(1495, 520); g.scale(s, s); g.translate(-1495, -520);
-            MKA.question(g, 1190, 300, 610, { q: 'The voices\' accent?', options: [{ text: 'American (provisional)' }, { text: 'Mixed' }], pick: t > T.decide ? 1 : null, tap: seg(t, T.decide, T.decide + 0.5) }); g.restore(); }
+          // the author's answer comes from their chair: a cursor rises from it and taps "Mixed" (you are not in this shot)
+          const CH = { x: 1640, y: 1012, s: 0.42 }; MK.chair(g, CH.x, CH.y, CH.s, {});
+          const QX = 1140, QY = 290, QW = 700, qk = seg(t, T.asksOnly, T.asksOnly + 0.4), tap = T.decide + 0.25;
+          if (qk > 0) { g.save(); const s = 0.6 + 0.4 * MKA.eo(qk); g.globalAlpha *= Math.min(1, qk * 3); g.translate(QX + QW / 2, 520); g.scale(s, s); g.translate(-QX - QW / 2, -520);
+            MKA.question(g, QX, QY, QW, { q: 'The voices\' accent?', qPx: 48, optPx: 48, options: [{ text: 'American (provisional)' }, { text: 'Mixed' }], pick: t >= tap ? 1 : null, tap: seg(t, tap, tap + 0.5) }); g.restore(); }
+          const tx = QX + QW - 120, ty = QY + 130 + 104 + 43;
+          MK.cursorTap(g, tx, ty, t, tap, { lead: 0.7, hold: 0.6, dx: CH.x - tx, dy: CH.y - 562 * CH.s - 30 - ty, s: 1.1, color: MKA.C.TEAL });
         } },
-      { at: T.copy, name: 'Copy this: the book goes back on the shelf among the merged films', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 960, y: 420 },
+      { at: T.copy, name: 'Copy this: the book goes back on the shelf among the merged films', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 960, y: 420 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c); MKA.shelf(g, 160, 560, 1600);
           THUMBS.forEach((im, i) => { const x = 190 + i * 265 + (i >= 2 ? 230 : 0), u = seg(t, T.copy + 0.1 + i * 0.12, T.copy + 0.5 + i * 0.12);

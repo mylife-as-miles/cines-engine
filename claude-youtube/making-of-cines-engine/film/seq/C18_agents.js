@@ -58,7 +58,7 @@
   function team(c, dim) {
     const g = c.g, t = c.t;
     TEAM.forEach(([who, role], i) => {
-      const [x, y] = GRID[i], tin = T.team + i * 0.12; if (t < tin) return;
+      const [x, y] = GRID[i], tin = T.team - 0.2 + i * 0.1; if (t < tin) return;
       const k = seg(t, tin, tin + 0.35, 'outBack');
       g.save(); g.globalAlpha *= clamp(k * 2, 0, 1) * (1 - 0.45 * (dim || 0)); g.translate(x, y); g.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); g.translate(-x, -y);
       MK.agent(g, who, x, y, AR, role, { px: 48, work: seg(t, tin + 0.2, tin + 1.4) });
@@ -101,7 +101,7 @@
           STAGE.chapterCard(c, T.a + 0.05, T.a + 1.8, 'Skills, agents and reviews');
         } },
       // ---------------------------------------------------------------- the team and the orchestrator (one shot)
-      { at: T.big, name: 'a team of six Claude Code windows, each with its role, its folder and files; the orchestrator window docks at the top, sends messages, saves the two snapshots, and two reviewer windows pop out of it', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 600 },
+      { at: T.team - 0.2, name: 'a team of six Claude Code windows, each with its role, its folder and files; the orchestrator window docks at the top, sends messages, saves the two snapshots, and two reviewer windows pop out of it', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#F6D7B0');
           team(c);

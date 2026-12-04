@@ -10,7 +10,13 @@
    film). Its limits: "robotic" in a forced choice; a quiet piano lost under a loud bed. The headphones go to the director's chair,
    and the chapter's Copy this: Claude measures, your ears decide.
    Round 2: every layout inside x 120..1800, y 90..1000 after its push (pushes 1.02 to 1.03); rank and find are two shots; the
-   prompt's tags are 52 px and "no music" has its own close-up; two commands (Stable Audio, Lyria) appear whole, as results. */
+   prompt's tags are 52 px and "no music" has its own close-up; two commands (Stable Audio, Lyria) appear whole, as results.
+   Round 3: the chapter card at the series size; the only wipe is into it (every other shot cuts or slides); rank and find are one
+   split frame from "It ranks" to "Bells" (the rank stays up while the window is found); "no music" never touches the car door's
+   real take (it passed): a dashed ghost take, drawn by hand and labelled "what can come back", shows the music the struck "no"
+   can let in; the five-bed table fills on "measures" and lights T2's +3 on "shifts", and the key shot holds to "Gemini"; you react
+   with meaning (a thumbs up at eight cents a cue, headphones on for the three voices, hands over your ears at "louder for
+   YouTube"); the Copy card is an action the voice does not say ("Measure with earshot. Decide by ear."), on "The author's ears". */
 (function () {
   'use strict';
   const { W, Wend } = FILM.from(MKD.chapter('C17'));
