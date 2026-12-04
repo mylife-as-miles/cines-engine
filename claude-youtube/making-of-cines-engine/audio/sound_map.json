@@ -303,7 +303,7 @@
       "at": "Copy this",
       "off": -0.05,
       "else": {
-       "ch": "C17",
+       "ch": "C24",
        "off": -0.05
       }
      },
@@ -312,6 +312,79 @@
      "shelf_db": 2.0,
      "shelf_hz": 5000,
      "why": "C23 the game trailer: brighter, with more drive: the cheeky bed from its fullest section (the bouncy guitar and talking drum, from 58.1 s of the take), 1.5 dB nearer the voice than the D-Word chapters and 2 dB brighter above 5 kHz"
+    },
+    {
+     "bed": "steady",
+     "from": {
+      "ch": "C24",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C24",
+      "at": "Copy this",
+      "off": -0.05,
+      "else": {
+       "ch": "C25",
+       "off": -0.05
+      }
+     },
+     "under_db": 12.4,
+     "lp_hz": 4500,
+     "why": "C24 the animated shorts (Claude Film): the steady bed, quiet and a little soft on top (rolled off above 4.5 kHz), 0.7 dB further under the voice than the how chapters: one of the three films is about a child's death; out for \"Copy this\""
+    },
+    {
+     "bed": "sly",
+     "from": {
+      "ch": "C25",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C25",
+      "at": "Copy this",
+      "off": -0.05,
+      "else": {
+       "ch": "C26",
+       "off": -0.05
+      }
+     },
+     "under_db": 11.6,
+     "why": "C25 the narrated story series: the sly marimba, one of the series' own five takes (this explainer's beds are that series' music); out for \"Copy this\""
+    },
+    {
+     "bed": "organ",
+     "from": {
+      "ch": "C26",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C26",
+      "at": "Copy this",
+      "off": -0.05,
+      "else": {
+       "ch": "C27",
+       "off": -0.05
+      }
+     },
+     "under_db": 11.8,
+     "why": "C26 motion graphics (a how chapter): the warm organ, guitar and tambourine; out for \"Copy this\""
+    },
+    {
+     "bed": "steady",
+     "from": {
+      "ch": "C27",
+      "off": -0.05
+     },
+     "until": {
+      "ch": "C27",
+      "at": "Copy this",
+      "off": -0.05,
+      "else": {
+       "ch": "C17",
+       "off": -0.05
+      }
+     },
+     "under_db": 11.7,
+     "why": "C27 a style from a video (a how chapter): the steady bed; out for \"Copy this\", so \"That's how Claude watches. Next, how it listens.\" lands dry and C17's sly bed starts on its card"
     },
     {
      "bed": "sly",
