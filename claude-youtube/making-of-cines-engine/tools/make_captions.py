@@ -4,7 +4,7 @@
       -> publish/how_we_make_films.en.srt and .vtt (one caption per spoken line, split in two where a line is long),
          publish/chapters.txt (YouTube chapters: the cold open at 0:00, then each chapter at its first word).
       The films' own lines that play with their sound in the clips are captioned too, the speaker named first (CLIP_LINES,
-      placed from out/inserts.json).
+      by source film and source seconds, placed from out/inserts.json).
 
 The script (audio/vo/script.json) has the words as written; audio/vo/words.json has the words as heard, with times.
 Each chapter's script words are lined up with its heard words (difflib on lowered words); a script word with no heard
@@ -38,14 +38,19 @@ def split(text):
 # The films' own lines that play with their own sound (out/inserts.json, audio: true), with the speaker named first, as film
 # subtitles do: (clip name, the line's start and end in the clip's source, the caption). A caption is shown only where its line
 # falls inside a sounding insert of that clip, so the same line played twice is captioned twice.
+# the films' own lines and sounds, by source film and source seconds: any clip that plays that span with its sound gets the caption
+FINAL, VOICES = 'D-WORD_final_v4_old-voices.mp4', 'D-WORD_voices_before_after.mp4'
 CLIP_LINES = [
-    ('a_dw_final', 263.60, 264.55, 'Karen: Jesus Christ.'),
-    ('a_dw_final', 265.20, 266.15, "Karen: That's depressing."),
-    ('a_dw_final', 440.55, 441.00, "Stan: I don't know."),
-    ('c_fyb', 175.64, 176.32, 'Stan: Fuck you both.'),
-    ('c_shout', 20.85, 21.75, '♪ The D-Word! ♪'),
-    ('c_vnew', 12.72, 13.84, 'Stan (new voice): Anything that needs doing?'),
-    ('c_vold', 10.60, 11.54, 'Stan (old voice): Anything that needs doing?'),
+    (FINAL, 20.85, 21.75, '♪ The D-Word! ♪'),
+    (FINAL, 116.46, 119.99, 'Announcer: We sincerely apologize for the continued survival of humanity.'),
+    (FINAL, 175.64, 176.32, 'Stan: Fuck you both.'),
+    (FINAL, 178.36, 181.17, '[muted trumpet sting]'),
+    (FINAL, 263.60, 264.55, 'Karen: Jesus Christ.'),
+    (FINAL, 265.20, 266.15, "Karen: That's depressing."),
+    (FINAL, 274.38, 279.30, '♪ solo piano ♪'),
+    (FINAL, 440.50, 441.00, "Stan: I don't know."),
+    (VOICES, 12.72, 13.84, 'Stan (new voice): Anything that needs doing?'),
+    (VOICES, 10.60, 11.54, 'Stan (old voice): Anything that needs doing?'),
 ]
 
 
@@ -57,9 +62,11 @@ def clip_captions():
     for ins in json.load(open(p))['inserts']:
         if not ins['audio']:
             continue
-        for name, s0, s1, text in CLIP_LINES:
+        for src, s0, s1, text in CLIP_LINES:
             a, b = ins['t0'] + s0 - ins['srcIn'], ins['t0'] + s1 - ins['srcIn']
-            if name == ins['name'] and a < ins['t1'] and b > ins['t0']:
+            if ins['src'].endswith(src) and a < ins['t1'] and b > ins['t0']:
+                if min(b, ins['t1']) - max(a, ins['t0']) < 0.6 * (s1 - s0) and not text.startswith(('♪', '[')):
+                    continue                                   # a line mostly cut off is not captioned
                 out.append([max(a, ins['t0']), min(b, ins['t1']), text])
     return out
 
