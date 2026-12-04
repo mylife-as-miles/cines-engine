@@ -32,9 +32,9 @@
   const ACCENTS = [['#C8A45A', 'GOLD', 'COLLAR · CUP', 'b_collar2'], ['#9E2A22', 'SEAL RED', 'HER SEAL', 'b_seal'], ['#5D7A4A', 'VALE GREEN', 'SARN VALE', 'b_vale2'],
     ['#E0A050', 'LAMP AMBER', 'THE LAMP', 'b_lamp'], ['#D98A3D', 'DUSK AMBER', 'THE DUSK', 'b_dusk']];
   const COMPS = ['symmetry', 'leading', 'depth', 'thirds', 'negative', 'frame', 'shoulder', 'silhouette', 'spiral', 'diagonal', 'triangle', 'radial'];
-  // the Q14 board (1980 x 910) drawn at x 60, y 110, 1800 wide: its five panels, the composition each names, where its people are
-  const QB = { x: 60, y: 110, s: 1800 / 1980 };
-  const QP = [[16, 86, 640, 271, 'SYMMETRY', [336, 318, 260, 40]], [670, 86, 640, 252, 'LEADING LINES', null], [1324, 86, 640, 271, 'DEPTH · OVER THE SHOULDER', [1560, 250, 110, 110]],
+  // the Q14 board (1980 x 910) drawn as a print at x 120, y 150, 1680 wide: its five panels, the composition each names, where its people are
+  const QB = { x: 120, y: 150, w: 1680, s: 1680 / 1980 };
+  const QP = [[16, 86, 640, 271, 'SYMMETRY', [336, 318, 260, 40]], [670, 86, 640, 252, 'LEADING LINES', null], [1324, 86, 640, 271, 'DEPTH', [1560, 250, 110, 110]],
     [16, 490, 640, 272, 'FRAME IN A FRAME', [335, 640, 120, 90]], [670, 490, 640, 272, 'SILHOUETTE', [990, 675, 300, 60]]];
   const qb = (x, y) => [QB.x + x * QB.s, QB.y + y * QB.s];
 
@@ -49,22 +49,25 @@
       S.cue('boing', T.toyW, { x: 960 }); S.cue('whoosh', T.depth, { x: 960 });
     },
     shots: [
-      { at: T.open, name: 'the bible\'s own page, "Light above, heavy below"; you read it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 700, y: 520 },
+      { at: T.open, name: 'the studio: the bible\'s own page on the laptop; its heading, "Light above, heavy below", enlarged; you read it', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 700, y: 520 },
         draw(c) {
-          MKB.bg(c, BG); const g = c.g, t = c.t; const sl = MKB.slide(t, T.open + 0.1, 0.5, 120);
-          MKB.photo(g, 'b_bible2', 120, 330 + sl.d, 520, 673, { rot: -3, a: sl.a, border: 6 });
-          const s2 = MKB.slide(t, T.open + 0.7, 0.5, 80);
-          MKB.photo(g, 'b_bible2t', 560, 380 + s2.d, 1000, 233, { rot: 1, a: s2.a, border: 8 });
-          MKB.hero(c, { x: 1640, y: 1020, s: 0.6, face: -1, pose: 'think', expr: 'neutral', look: [1, -0.2], turn: 0.45 });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Look and camera', { x: 960, y: 175, scale: 0.6 });
+          const g = c.g, t = c.t;   // the studio: the bible open on the laptop
+          const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: true, laptop: { cx: 560, sw: 640, screen: (q, r) => { const im = MK.img.b_bible2; if (!im) return; const k = r.h / im.height; q.drawImage(im, r.x + (r.w - im.width * k) / 2, r.y, im.width * k, r.h); } } });
+          const s2 = MKB.slide(t, W('four words') - 0.1, 0.5, 80);   // the four words enlarge as the voice points at them
+          MKB.photo(g, 'b_bible2t', 600, 110 + s2.d, 1000, 233, { rot: 1, a: s2.a, border: 8 });
+          const read = t > W('four words');
+          MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: read ? 'point' : 'think', expr: read ? 'hopeful' : 'neutral', look: read ? [1, -0.7] : [1, -0.2], turn: 0.45 });
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Look and camera', { x: 1250, y: 130, scale: 0.6 });
         } },
       { at: T.light, name: 'light above (Q01, the cathedral; picture only), heavy below (the valley under the mass, relit)', in: 'cut',
-        clips: [{ name: 'b_q01_t1', rect: [430, 64, 1060, 462], srcIn: 0.5, audio: false }],
+        clips: [{ name: 'b_q01_t1', rect: [470, 80, 980, 427], srcIn: 0.5, audio: false }],
         draw(c) {
-          MKB.bg(c, DARK); const g = c.g, t = c.t;
+          MKB.bg(c, BG); const g = c.g, t = c.t;
+          MKB.rr(g, 450, 60, 1020, 910, 24); MKB.ink(g, '#2E323A', 4.6);   // one monitor, split: light above, heavy below
           MKB.clip(c, c.shot.clips[0], 'b_q01', { bezel: 'none' });
           const sl = MKB.slide(t, T.heavy - 0.15, 0.4, 90);
-          MKB.photo(g, 'b_vale_relit', 430, 546 + sl.d, 1060, 455, { border: 0, a: sl.a, zoom: lerp(1.0, 1.05, seg(t, T.heavy, T.accent)) });
+          g.save(); g.beginPath(); g.rect(470, 523, 980, 427); g.clip();
+          MKB.photo(g, 'b_vale_relit', 470, 523 + sl.d, 980, 427, { border: 0, a: sl.a, shadow: false, zoom: lerp(1.0, 1.05, seg(t, T.heavy, T.accent)) }); g.restore();
         } },
       { at: T.accent, name: 'five accents, each with the one thing it belongs to', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
@@ -87,41 +90,53 @@
           const a = MKB.slide(t, T.camera, 0.5, -200), b = MKB.slide(t, T.story, 0.5, 200);
           g.save(); g.globalAlpha *= a.a; MKB.chair(g, 380 + a.d, 960, 1.2, { icon: 'camera', cloth: '#3A8594' }); g.restore();
           if (b.on) { g.save(); g.globalAlpha *= b.a; MKB.chair(g, 1540 + b.d, 960, 1.2, { icon: 'book', cloth: '#EC9547' }); g.restore(); }
-          const f = seg(t, T.borrow - 0.1, T.borrow + 0.4, 'outCubic');
-          if (f > 0) { g.save(); g.globalAlpha *= f; MKB.rr(g, 660, 300, 600, 261, 10); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill(); g.setLineDash([22, 16]); g.lineWidth = 7; g.strokeStyle = '#2D3340'; g.stroke(); g.setLineDash([]);
-            MKB.text(g, 'the method', 960, 640, { px: 56, weight: 900, color: '#2D3340' }); g.restore(); }
-          const x = seg(t, T.never + 0.1, T.never + 0.4); if (x > 0) MKB.icon(g, 'cross', 960, 430, 2.2 * (0.6 + 0.4 * x), { a: x });
+          // "borrow the method": a dashed arrow from each chair's back to a notebook between them, ticked
+          const f = seg(t, T.borrow - 0.1, T.borrow + 0.5, 'outCubic');
+          if (f > 0) { g.save(); g.lineWidth = 7; g.strokeStyle = '#2D3340'; g.setLineDash([18, 14]); g.lineCap = 'round';
+            for (const [x0, x1] of [[560, 800], [1360, 1120]]) { g.beginPath(); g.moveTo(x0, 470); g.quadraticCurveTo((x0 + x1) / 2, 420, lerp(x0, x1, f), lerp(470, 640, f)); g.stroke(); }
+            g.setLineDash([]); g.restore();
+            const nb = MKB.slide(t, T.borrow + 0.1, 0.4, 60); if (nb.on) { g.save(); g.globalAlpha *= nb.a; g.translate(0, nb.d);
+              MKB.rr(g, 830, 590, 260, 190, 12); MKB.ink(g, '#FFF6E6', 4.6); g.fillStyle = '#C0562A'; g.fillRect(830, 590, 26, 190);
+              for (let i = 0; i < 4; i++) { g.fillStyle = '#C9D1DC'; g.fillRect(880, 625 + i * 36, 170 - (i % 2) * 40, 10); }
+              MKB.icon(g, 'check', 1090, 600, 0.9); MK.chip(g, 'THE METHOD', 960, 840, { px: 50, color: '#4FA866' }); g.restore(); } }
+          // "never copy a frame": an empty film frame comes in above, captioned A FRAME, and the cross lands on it
+          const fr = MKB.slide(t, T.never - 0.1, 0.4, -60);
+          if (fr.on) { g.save(); g.globalAlpha *= fr.a; g.translate(0, fr.d); MKB.rr(g, 750, 150, 420, 183, 10); g.fillStyle = 'rgba(255,255,255,0.4)'; g.fill(); g.setLineDash([20, 14]); g.lineWidth = 7; g.strokeStyle = '#2D3340'; g.stroke(); g.setLineDash([]);
+            MK.chip(g, 'A FRAME', 960, 380, { px: 48, color: '#5B616C' }); g.restore(); }
+          const tf = W('frame', { after: T.never }), x = seg(t, tf, tf + 0.3); if (x > 0) MKB.icon(g, 'cross', 960, 242, 1.7 * (0.6 + 0.4 * x), { a: x });
         } },
-      { at: T.small, name: 'from one: a small figure in a huge frame (a diagram)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.12, x: 740, y: 650 },
+      { at: T.small, name: 'from one: a small figure in a huge frame (a diagram)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 960, y: 540 },
         draw(c) {
           MKB.bg(c, '#DDE5EA'); const g = c.g;
-          MKB.diagram(g, 'vast', 120, 160, 1680, 731, { figScale: 1.4 });
-          MKB.chair(g, 1660, 1040, 0.32, { icon: 'camera', cloth: '#3A8594' });
+          MKB.diagram(g, 'vast', 150, 140, 1620, 705, { figScale: 1.4 });
+          MKB.chair(g, 1640, 990, 0.3, { icon: 'camera', cloth: '#3A8594' });
         } },
       { at: T.weight, name: 'from the other: real weight, a ship\'s crane setting a load down on a quay', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 1100, y: 600 },
         draw(c) {
           MKB.bg(c, '#E4EEF2'); const g = c.g, t = c.t;
-          const k = seg(t, T.weight + 0.1, T.reels - 0.1);
+          const land = T.real + 0.2, k = t < land ? 0.82 * seg(t, T.weight + 0.05, land) : 0.82 + 0.18 * seg(t, land, land + 1.4);   // lands on the thud
           MKB.crane(g, 860, 700, 1.0, k);
           MKB.chair(g, 1720, 1040, 0.32, { icon: 'book', cloth: '#EC9547' });
         } },
-      { at: T.reels, name: 'twelve compositions, drawn in the kit (from the reels the author sent)', in: { type: 'wipe', dir: 'right' },
+      { at: T.reels, name: 'twelve compositions, drawn in the kit (from the reels the author sent); the ones Q14 uses light', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
           MKB.bg(c, '#E9DCC4'); const g = c.g, t = c.t;
+          const lit = seg(t, T.names, T.names + 0.4), USED = ['symmetry', 'leading', 'depth', 'shoulder', 'frame', 'silhouette'];
           COMPS.forEach((kd, i) => {
             const col = i % 4, row = Math.floor(i / 4), k = seg(t, T.reels + 0.1 + i * 0.08, T.reels + 0.45 + i * 0.08, 'outCubic'); if (k <= 0) return;
-            const x = 80 + col * 445, y = 70 + row * 330 + (1 - k) * 40;
-            g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); MKB.diagram(g, kd, x, y, 400, 220, { label: MKB.DIA_NAMES[kd], labelPx: 42, labelGap: 46 }); g.restore();
+            const used = USED.includes(kd), x = 90 + col * 445, y = 80 + row * 320 + (1 - k) * 40 - (used ? 10 * lit : 0);
+            g.save(); g.globalAlpha *= clamp(k * 2, 0, 1) * (used ? 1 : 1 - 0.65 * lit);
+            if (used && lit > 0) { MKB.rr(g, x - 12, y - 12, 424, 244, 16); g.lineWidth = 8; g.strokeStyle = 'rgba(236,149,71,' + lit + ')'; g.stroke(); }
+            MKB.diagram(g, kd, x, y, 400, 220, { label: MKB.DIA_NAMES[kd], labelPx: 44, labelGap: 46, labelColor: used && lit > 0.5 ? '#C0562A' : MKB.INK }); g.restore();
           });
         } },
-      { at: T.since, name: 'the Q14 board: five shots, one composition each; then the person in each frame circled, shot 2\'s reason boxed', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 960, y: 520 },
+      { at: T.person, name: 'the Q14 board: five shots, one composition each; the person in each frame circled, shot 2\'s reason boxed', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 960, y: 520 },
         draw(c) {
-          MKB.bg(c, '#1C1F25'); const g = c.g, t = c.t;
-          MKB.photo(g, 'b_q14board', QB.x, QB.y, 1800, 827, { border: 0 });
+          MKB.bg(c, BG2); const g = c.g, t = c.t;
+          MKB.photo(g, 'b_q14board', QB.x, QB.y, QB.w, QB.w * 910 / 1980, { border: 12 });
           QP.forEach(([px, py, pw, ph, name, fig], i) => {
-            const k = seg(t, T.since + 0.5 + i * 0.45, T.since + 0.85 + i * 0.45, 'outCubic'); if (k > 0) {
-              const [x, y] = qb(px, py); g.save(); g.globalAlpha *= k; MK.chip(g, name, x + 16, y + 40, { px: 38, align: 'left', color: '#EC9547' }); g.restore(); }
-            const f = seg(t, T.person + 0.2 + i * 0.35, T.person + 0.5 + i * 0.35); if (f > 0 && fig) {
+            const [x, y] = qb(px, py); MK.chip(g, name, x + 16, y + 40, { px: 44, align: 'left', color: '#EC9547' });
+            const f = seg(t, T.person + 0.5 + i * 0.35, T.person + 0.8 + i * 0.35); if (f > 0 && fig) {
               const [cx, cy] = qb(fig[0], fig[1]); g.save(); g.globalAlpha *= f; g.beginPath(); g.ellipse(cx, cy, fig[2] * QB.s * 0.6 + 14, fig[3] * QB.s * 0.6 + 14, 0, 0, Math.PI * 2 * f); g.lineWidth = 8; g.strokeStyle = '#7CE38B'; g.stroke(); g.restore(); }
           });
           const r = seg(t, T.reason - 0.1, T.reason + 0.3); if (r > 0) { const [x, y] = qb(1326, 506); g.save(); g.globalAlpha *= r; MKB.rr(g, x, y, 350 * QB.s, 100 * QB.s, 10); g.lineWidth = 7; g.strokeStyle = '#FFE08A'; g.stroke(); g.restore(); }
@@ -129,31 +144,30 @@
       { at: T.midway, name: 'the hall plays (cut v32, 3:01; picture only); you wonder: does it pass?',
         clips: [{ name: 'b_v32', rect: [90, 150, 1300, 566], srcIn: 181.0, audio: false }],
         draw(c) {
-          MKB.bg(c, '#2E3440'); const g = c.g, t = c.t;
-          MKB.clip(c, c.shot.clips[0], 'b_hall', { bezel: 'frame', label: 'THE HALL' });
+          MKB.bg(c, BG); const g = c.g, t = c.t;
+          MKB.monitor(c, c.shot.clips[0], 'b_hall', { label: 'THE HALL' });
           MKB.hero(c, { x: 1660, y: 1010, s: 0.6, face: -1, pose: 'think', expr: 'confused', look: [1, -0.1], turn: 0.4 });
           if (t > T.pass) { const k = seg(t, T.pass, T.pass + 0.4, 'outCubic'); MKB.text(g, '?', 1660, 330 - 30 * k, { px: 150, weight: 900, color: '#FFE08A', outline: true, a: k }); }
         } },
-      { at: T.critics, name: 'three critics (light, frame, cut), about 240 of his frames each (grey: never shown); their scores; all three thumbs down', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
+      { at: T.critics, name: 'three critics (light, frame, cut), about 240 of his frames each (grey blanks); their scores out of 10; all three thumbs down', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
           const CR = [['LIGHT', 'friend', '4.5', '5'], ['FRAME', 'boss', '5', '4'], ['CUT', 'coworker', '4.5', '3.5']];
           CR.forEach(([nm, who, hall, yard], i) => {
             const cx = 360 + i * 600, sl = MKB.slide(t, T.critics + 0.15 + i * 0.3, 0.45, 100); if (!sl.on) return;
             g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d);
-            MKB.rr(g, cx - 230, 70, 460, 470, 22); MKB.ink(g, '#FFFFFF', 4.6);
-            MKB.rr(g, cx - 230, 70, 460, 92, 22); MKB.ink(g, '#2D3340', 4.6);
-            MKB.text(g, nm, cx, 118, { px: 60, weight: 900, color: '#FFFFFF' });
+            MKB.rr(g, cx - 250, 70, 500, 470, 22); MKB.ink(g, '#FFFFFF', 4.6);
+            MKB.rr(g, cx - 250, 70, 500, 92, 22); MKB.ink(g, '#2D3340', 4.6);
+            MKB.text(g, nm, cx - 40, 118, { px: 60, weight: 900, color: '#FFFFFF' });
             for (let j = 0; j < 8; j++) { const fx = cx - 200 + (j % 4) * 102, fy = 186 + Math.floor(j / 4) * 58; MKB.rr(g, fx, fy, 92, 46, 4); MKB.ink(g, ['#B9BFC7', '#A7AEB7', '#C7CCD2'][j % 3], 2.4); }
             MKB.text(g, '× 240', cx + 150, 330, { px: 44, weight: 900, color: '#6A7180', align: 'right' });
-            MKB.text(g, 'HALL', cx - 190, 410, { px: 48, weight: 800, align: 'left', color: '#4A4F59' }); MKB.text(g, hall, cx + 190, 410, { px: 60, weight: 900, align: 'right' });
-            MKB.text(g, 'YARD', cx - 190, 488, { px: 48, weight: 800, align: 'left', color: '#4A4F59' }); MKB.text(g, yard, cx + 190, 488, { px: 60, weight: 900, align: 'right' });
+            MKB.text(g, 'HALL', cx - 215, 410, { px: 48, weight: 800, align: 'left', color: '#4A4F59' }); MKB.text(g, hall + '/10', cx + 215, 410, { px: 56, weight: 900, align: 'right' });
+            MKB.text(g, 'YARD', cx - 215, 488, { px: 48, weight: 800, align: 'left', color: '#4A4F59' }); MKB.text(g, yard + '/10', cx + 215, 488, { px: 56, weight: 900, align: 'right' });
             g.restore();
             const no = t > T.said;
             c.fig(who, { x: cx, y: 1040 + sl.d, s: 0.5, face: i === 2 ? -1 : 1, pose: no ? 'no' : 'hold_clipboard', expr: no ? 'firm' : 'neutral', look: [0, -0.6], turn: 0.1 });
-            const st = FILM.pop(t, T.said + 0.1 + i * 0.18, 0.3); if (st.on) GFX.at(g, cx + 170, 470, st, q => MKB.icon(q, 'thumbDown', 0, 0, 1.25));
+            const st = FILM.pop(t, T.said + 0.1 + i * 0.18, 0.3); if (st.on) GFX.at(g, cx + 175, 116 + sl.d, st, q => MKB.icon(q, 'thumbDown', 0, 0, 0.82));   // on the card's header, clear of the scores
           });
-          if (t > T.frames - 0.3) { g.save(); g.globalAlpha *= seg(t, T.frames - 0.3, T.frames + 0.1); MK.chip(g, 'his frames: never shown here', 960, 600, { px: 46, color: '#6A7180' }); g.restore(); }
         } },
       { at: T.rules, name: 'the standard: one light plan per scene; nobody looks into the lens (diagrams)', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 960, y: 540 },
         draw(c) {
@@ -183,27 +197,28 @@
         clips: [{ name: 'b_q15a_t1', rect: [80, 210, 1180, 506], srcIn: 0.0, audio: false }],
         draw(c) {
           MKB.bg(c, '#2E3440'); const g = c.g, t = c.t;
-          MKB.clip(c, c.shot.clips[0], 'b_q15a_in', { bezel: 'frame', label: 'Q15 · THE WHEEL · THE LAST WIDE' });
-          MK.term(g, 1320, 210, 530, 506, { title: 'Claude Code', px: 38, typed: (t - T.end - 0.4) * 22, lines: ['> design the wide', 'square on', 'radial balance', 'symmetry', 'centred'] });
+          MKB.monitor(c, c.shot.clips[0], 'b_q15a_in', { label: 'Q15 · THE WHEEL · THE LAST WIDE' });
+          MK.term(g, 1320, 210, 530, 506, { title: 'Claude Code', px: 38, typed: (t - T.end - 0.4) * 22, lines: ['• design the wide', 'square on', 'radial balance', 'symmetry', 'centred'] });
         } },
       { at: T.measure, name: 'it passed every measurement: ticks slide in; "a toy": they fall off and the frame shrinks onto a table like a model', in: 'cut',
         draw(c) {
           MKB.bg(c, '#2E3440'); const g = c.g, t = c.t;
-          const k = seg(t, T.toy + 0.2, T.toy + 1.4, 'inOutCubic');
+          const k = seg(t, T.osaid, T.toyW, 'inOutCubic');   // the shrink starts on "Osita said" and lands on "toy"
           if (k > 0) { // the table and you, bent to look at the model
             g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); g.fillStyle = '#8B5E3C'; MKB.rr(g, 380, 860 - 0, 1160, 60, 10); MKB.ink(g, '#9A6B43', 4.6); g.fillRect(460, 920, 40, 160); g.fillRect(1420, 920, 40, 160); g.restore();
-            MKB.hero(c, { x: 1650, y: 1030, s: 0.62, face: -1, pose: 'think', expr: 'confused', look: [1, 0.5], turn: 0.4, alpha: k });
+            MKB.hero(c, { x: 1650, y: 1030, s: 0.62, face: -1, pose: t > T.toyW ? 'shrug' : 'think', expr: t > T.toyW ? 'worried' : 'confused', look: [1, 0.5], turn: 0.4, alpha: k });
           }
           const s = lerp(1, 0.5, k), w = 1180 * s, h = 506 * s, x = lerp(80, 960 - w / 2, k), y = lerp(210, 860 - h - 40, k);
           if (k > 0) { g.save(); g.beginPath(); g.moveTo(x - 20, y + h + 20); g.lineTo(x + w + 20, y + h + 20); g.lineTo(x + w + 60, y + h + 40); g.lineTo(x - 60, y + h + 40); g.closePath(); g.globalAlpha *= k; MKB.ink(g, '#B9A58A', 4); g.restore(); }
           MKB.photo(g, 'b_q15a', x, y, w, h, { border: lerp(0, 12, k), frame: '#F3E3C8' });
-          MKB.ticks(g, 1300, 300, [{ text: 'camera still', t0: T.measure + 0.2 }, { text: 'prop steady', t0: T.measure + 0.55 }, { text: 'actions on time', t0: T.measure + 0.9 }], t, { dropT: T.toy + 0.1, px: 46 });
+          if (t > T.osaid - 0.3) { g.save(); g.globalAlpha *= seg(t, T.osaid - 0.3, T.osaid); MKB.authorChair(g, 210, 1030, 0.9, { note: seg(t, T.osaid, T.osaid + 0.5) }); g.restore(); }   // the author's verdict: a note on their chair
+          MKB.ticks(g, 1300, 300, [{ text: 'camera still', t0: T.measure + 0.2 }, { text: 'prop steady', t0: T.measure + 0.55 }, { text: 'actions on time', t0: T.measure + 0.9 }], t, { dropT: T.osaid + 0.1, px: 48 });
         } },
-      { at: T.nothing, name: 'the plan view of that wide: camera far back, the wheel centred, people in a row, nothing near the lens', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.04, x: 960, y: 700 },
+      { at: T.front, name: 'the plan view of that wide: camera far back, the wheel centred, people in a row, nothing near the lens', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.04, x: 960, y: 700 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
           MKB.plan(g, 960, 520, 1.05, 0);
-          const k = seg(t, T.nothing + 0.6, T.nothing + 1.0); if (k > 0) { g.save(); g.globalAlpha *= k; g.setLineDash([14, 12]); g.beginPath(); g.ellipse(960, 640, 200, 110, 0, 0, 7); g.lineWidth = 6; g.strokeStyle = '#D9443B'; g.stroke(); g.setLineDash([]); g.restore();
+          const k = seg(t, T.front + 0.25, T.front + 0.6); if (k > 0) { g.save(); g.globalAlpha *= k; g.setLineDash([14, 12]); g.beginPath(); g.ellipse(960, 640, 200, 110, 0, 0, 7); g.lineWidth = 6; g.strokeStyle = '#D9443B'; g.stroke(); g.setLineDash([]); g.restore();
             MK.chip(g, 'EMPTY', 960, 640, { px: 48, color: '#D9443B' }); }
         } },
       { at: T.copy, name: 'Copy this: the toy wide beside the film\'s own deep frame (Q14 shot 3: a shoulder near the lens, the signalman, the far ship)', in: { type: 'wipe', dir: 'right' },
@@ -214,7 +229,7 @@
           const sl = MKB.slide(t, T.depth - 0.2, 0.5, 80);
           MKB.photo(g, 'b_depth', 860, 110 + sl.d, 970, 422, { rot: 1, a: sl.a });
           const L = [['NEAR', 980, 400, T.depth + 0.4], ['MID', 1420, 300, T.depth + 0.8], ['FAR', 1700, 230, T.depth + 1.2]];
-          L.forEach(([nm, x, y, t0]) => { const k = seg(t, t0, t0 + 0.3); if (k > 0) { g.save(); g.globalAlpha *= k; MK.chip(g, nm, x, y + sl.d, { px: 42, color: '#4FA866' }); g.restore(); } });
+          L.forEach(([nm, x, y, t0]) => { const k = seg(t, t0, t0 + 0.3); if (k > 0) { g.save(); g.globalAlpha *= k; MK.chip(g, nm, x, y + sl.d, { px: 48, color: '#4FA866' }); g.restore(); } });
           if (sl.on) MKB.icon(g, 'check', 1800, 130 + sl.d, 1.1);
           MK.copyCard(c, 'Depth before symmetry: put something near the lens.', T.copy, T.next);
         } },

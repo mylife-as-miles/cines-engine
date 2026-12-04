@@ -23,11 +23,11 @@ at $F 301.0  c_corner.jpg       # C11 Stan at his corner, the STAN / MANAGER pla
 at $F 285.2  c_karen.jpg        # C11 Karen into the elevator on her phone
 at $F 310.6  c_cal.jpg          # C11 the empty personal calendar
 at $F 161.3  c_laugh.jpg        # C11 the forced laugh, Chaz and Ron frozen
-at $F 353.0  c_noodles.jpg      # C11 "We got noodles." "Fascinating."
+at $F 350.3  c_noodles.jpg      # C11 the corridor, Stan alone, "We got noodles." (the clip starts here)
 at $F 41.6   c_chatter.jpg      # C11 take 1's wordless chatter
-at $F 5.3    c_pen.jpg          # C12 Stan chewing a pen in the intro
+at $F 5.72   c_pen.jpg          # C12 Stan chewing a pen in the intro (the clip starts after the wipe)
 at $F 160.2  c_k5play.jpg       # C13 take 5 plays
-at $F 175.5  c_fyb.jpg          # C13 "Fuck you both."
+at $F 175.45 c_fyb.jpg          # C13 "Fuck you both."
 at $T/../tests/T01_compare_side_by_side.mp4 0.2 c_t01.jpg 1920   # C14 raw left, cel pass right
 at $T/K03_magi_wide1.mp4 0.3 c_magi1.jpg                    # C14 the paid redraws of take 3's wides
 at $T/K03_magi_wide2.mp4 0.3 c_magi2.jpg
@@ -77,6 +77,30 @@ box = {'STAN': (1110, 0, 1410, 300), 'RON': (1160, 0, 1460, 300), 'CHAZ': (1130,
 for k, f in faces.items():
     Image.open(f'{DW}/refs/{f}.png').convert('RGB').crop(box[k]).resize((300, 300), L).save(f'{O}/c_face_{k.lower()}.jpg', quality=92)
 EOF
+# ---- round 2: the faults shown, not described: the counter's digits stepping (take 3, frames 79-103, raw counting up and the
+# fix rolling down), Karen's exit (take 8, drawings 680-686, raw dissolving and the fix whole, before its cel pass), and the ink pass's lines alone
+for i in 1 2 3 4 5 6 7; do n=$((75 + i * 4))
+  ffmpeg -v error -y -i $T/K03_capcut_take1.mp4 -vf "select=eq(n\,$n)" -frames:v 1 $O/_cnta$i.png
+  ffmpeg -v error -y -i $T/K03_counter.mp4 -vf "select=eq(n\,$n)" -frames:v 1 $O/_cntb$i.png; done
+for i in 1 2 3 4; do n=$((678 + i * 2))
+  ffmpeg -v error -y -i $T/K08_capcut_take1.mp4 -vf "select=eq(n\,$n)" -frames:v 1 $O/_k08r$i.png
+  ffmpeg -v error -y -i $T/K08_fixed.mp4 -vf "select=eq(n\,$n)" -frames:v 1 $O/_k08f$i.png; done
+python3 - "$O" <<'PY'
+import sys
+from PIL import Image
+O = sys.argv[1]; L = Image.LANCZOS
+for i in range(1, 8):   # the counter's digits (1280 x 720 frame: x 870-1070, y 160-250), 3x
+    for a in 'ab': Image.open(f'{O}/_cnt{a}{i}.png').convert('RGB').crop((870, 160, 1070, 250)).resize((600, 270), L).save(f'{O}/c_cnt{a}{i}.jpg', quality=92)
+for i in range(1, 5):   # Karen at the doorway (x 150-400, y 140-460), 2.2x; the fix before the cel pass (tools/fix_k08.py's K08_fixed.mp4)
+    for a in 'rf': Image.open(f'{O}/_k08{a}{i}.png').convert('RGB').crop((150, 140, 400, 460)).resize((550, 704), L).save(f'{O}/c_k08{a}{i}.jpg', quality=92)
+# the ink pass's lines alone: where the cel pass is drawn darker than the raw take (its re-inked lines), in one dark brown,
+# over the raw take lightened
+import numpy as np
+raw = np.asarray(Image.open(f'{O}/c_ink_raw.jpg').convert('RGB')).astype(float); cel = np.asarray(Image.open(f'{O}/c_ink_cel.jpg').convert('RGB')).astype(float)
+lr = raw.mean(2); lc = cel.mean(2); ink = (lc < 95) & (lc < lr - 4)
+out = raw * 0.35 + 255 * 0.65; out[ink] = (59, 42, 34)
+Image.fromarray(out.clip(0, 255).astype('uint8')).save(f'{O}/c_ink_lines.jpg', quality=92)
+PY
 rm -f $O/_*.png
 
 # ---- sound data: loudness envelopes of real files (dB mapped -50..0 to 0..1, one character each, as film/vo_env.js)

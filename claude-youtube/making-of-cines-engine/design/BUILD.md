@@ -87,6 +87,53 @@ MK.addClips({ c_finger: { src: '../../ai-film/d-word/out/cuts/D-WORD_final_v4_ol
   (shared, the same orange card every time, so the viewer learns it; it lives in the bottom band, so stage above y 800).
 - Chapter titles: `STAGE.chapterCard(c, t0, t1, 'The auteur prompt')` at the chapter's start, held 1.5–2 s.
 
+## Standards (round 2)
+
+The whole-film review (`design/REVIEW_round1_r_whole.md`, findings 2 to 6, 13, 14, 15) found each owner drawing the same
+things differently. There is now one version of each in `film/mk.js` (the list and the terminal convention are also at the
+top of that file). Use these; do not draw your own room, chair, book, can, title, terminal marks or agent faces.
+`MKA.studio/desk/laptop/headphones/book/shelf/star/title` and `MKD.studio/chair/book/filmCan/headphones/laptop/agent` are
+now thin calls to them.
+
+### The rules
+
+- **The hero never performs the author's acts.** The hero is "you": they watch, point and react. Osita is never drawn.
+- **The author's decisions land on the author's chair** (`MK.chair`): the YES stamp, a note, the sign-off. A "Go" is tapped
+  by a cursor (`MK.cursorTap`), never by the hero's hand. The chair carries "OSITA MILES" on its back where the viewer must
+  learn whose it is (C05) and once more at C17's opening; B's teal and orange chairs stay for C06's two directors only.
+- **The terminal's mark says who speaks**: `>` (yellow, the whole line) only for words the author typed; an orange bullet
+  `●` for what Claude does or says; `$` (grey-green mark) for a shell command; `└` (grey, indented) for a command's output.
+- **Screens**: a moving clip plays on the dark-bezel monitor on the chapter's background; a still, a sheet or a
+  before/after pair is a cream-framed print. Keep the dark slate for one or two beats a chapter where the clip is the point.
+- **One studio**: A's room (cream panelled wall, dado rail, plank floor) with D's furniture. The end card uses the same wall.
+- **One book**: A's upright teal handbook with the star. It grows the same way every time (`MK.bookGrow`): 6 pages at C03,
+  6 to 9 at C04's end, 0 to 9 over C18's git log, 9 at C19, 9 to 12 at C20's end, 12 at C21.
+- **One film can**: B's, labelled "CUT 32 · 5:15". It sits on the studio shelf only from C10 on (`shelfCan: true`).
+- **One title lock-up**: A's opening title; C21's end card uses it, scaled to end by x = 640.
+- **One cast** of agents and reviewers: D's badge faces with teal role chips (`MK.agentFaces`, `MK.REVIEWERS`).
+- **Chips**: upper case for names of things (films, studios, productions, agents' roles): `MK.nameChip` or `o.upper: true`.
+  Descriptions, numbers, code, branch and file names, and names their makers write in lower case (cines-engine, earshot)
+  keep their case.
+
+### The helpers
+
+| Helper | What it is for |
+| --- | --- |
+| `MK.room(c, o)` | the studio's room alone (A's): `o.wall`, `o.floor`, `o.floorY` (905). Returns `{floorY}` |
+| `MK.studio(c, o)` | the studio staged in one call: the room plus, each on its option (`true` for its place, an object to move or change it), `shelf` (A's shelf with the merged films' thumbnails, top left, clear of the chapter cards; `shelf.thumbs`), `shelfCan` (the film can, C10 on; `canLabel`), `book` (`{pages, s}` on the shelf), `desk`, `laptop` (D's size 600 x 375; `laptop.screen(g, r)`), `phones` (the earshot headphones on the desk; `cable`), `chair` (`MK.chair`'s options), `onDesk(g, A)`, `onChair(g, ch)`, `dim`. Returns the anchors: `laptop` (screen rect), `phones`, `chair`, `shelf`, `can`, `book`, `hero` ({1730, 1012, s 0.66}). Layout in `MK.STUDIO` |
+| `MK.desk(g, x, y, w, floorY, o)`, `MK.laptop(g, cx, deskY, sw, o)`, `MK.shelf(g, x, y, w)`, `MK.thumb(g, img, x, shelfY, w, h)`, `MK.headphones(g, x, y, s, o)` | the studio's pieces on their own (A's drawings). `MK.laptop`: `o.sh` (16:9 by default), `o.content(g, r)`, `o.bg`; returns the screen rect. `MK.headphones`: `o.anchor 'top'` (y is the band's top), `o.label` with `o.labelAt 'above'`, `o.cable [x, y]`, `o.rot` |
+| `MK.chair(g, x, y, s, o)` | the author's chair (D's black director's chair), feet at (x, y), s 1 = 600 px tall: `o.name` ("OSITA MILES"), `o.tick` 0..1 (the sign-off), `o.stamp {text: 'YES', k}`, `o.note` 0..1 (a note drops onto the seat), `o.dim`. Returns `{seat, back, card, top, x, y, s}`: `card` is where a card or note lands on the seat |
+| `MK.cursorTap(g, x, y, t, t0, o)` | the author's Go: a cursor glides in (from `t0 - o.lead`, 0.7 s), taps at t0 with a press and a ripple, leaves after `o.hold` (1.4 s). Returns `{tapped, k}` |
+| `MK.book(g, x, y, s, o)` | the handbook: `o.pages` (thickness), `o.open` 0..1 with `o.left/o.right(g, x, y, w, h)`, `o.color`, `o.base` (y is the surface it stands on). Returns `{top, bottom, left, right}` |
+| `MK.bookGrow(g, x, y, s, pages, k, o)` | "one page thicker", C04's beat: k 0..1 adds three pages with a bounce while a star rises |
+| `MK.filmCan(g, x, y, s, o)` | B's can: `o.label` (default "CUT 32 · 5:15"), `o.lid` (1 closed), `o.reel`, `o.base` |
+| `MK.titleLockup(g, x, y, s, o)` | the title (capitals, WITH CLAUDE in yellow, the cines-engine chip; `o.chip false`); `MK.titleLockup.halfW(g)` its half-width at s 1 |
+| `MK.term(g, x, y, w, h, o)` | the Claude Code window. Lines: `{who: 'author'\|'claude'\|'shell'\|'out', text, color, lit}` (text may hold `\n`), or strings: `'> ...'` the author, `'$ ...'` a shell command, `'● ...'` Claude, anything else plain. `o.claudeDefault: true` reads old `'> '` strings as Claude's. `MKD.term` rows take `{who, text, at}` too. `MK.termRow` draws one row |
+| `MK.clipFrame(c, clip, o)`, `MK.screen(g, name, x, y, w, h, o)` | `o.style 'monitor'` (the dark bezel, the default: moving clips) or `'print'` (the cream frame: stills, sheets, before/after pairs) |
+| `MK.agentFaces`, `MK.agent(g, who, x, y, r, role, o)`, `MK.REVIEWERS`, `MK.reviewer(g, who, x, y, s, o)` | the cast: six agents `{who, role}` (characters, sets, engine, sound, packaging, thumbnails), each a kit face in a round slot with its role on a teal chip (upper case); three fresh reviewers (heroine, fb_uncle2, fb_auntie3); `MK.reviewer` adds `o.score` on a chip (green at or over `o.bar` 7.5, orange under) |
+| `MK.chip(..., {upper})`, `MK.nameChip(g, text, x, y, o)` | chip case (above) |
+| `MK.star`, `MK.tickMark`, `MK.rr`, `MK.fs`, `MK.line`, `MK.text` | the small pieces the standards are drawn with |
+
 ## Sound in your sequences
 
 Name effects with `S.cue('<name>', t)` from the library in `audio/sfx/` (file names without .flac: `click`, `ding`,

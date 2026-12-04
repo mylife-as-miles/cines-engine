@@ -94,4 +94,10 @@ for n in $(python3 -c "import json;print(' '.join(json.load(open('$F/audio/sfx/v
 done
 ffmpeg -v error -y -i $T/Q04_t1.mp4 -filter_complex "aformat=channel_layouts=mono,showwavespic=s=1600x220:colors=0xF2C37A:scale=sqrt" -frames:v 1 $O/wf/take_Q04.png
 still $T/Q04_t1.mp4 6.0 $O/q04.jpg
+# ---- the cloud test, round 2: the cloud bank behind the tower (x 370-590, y 60-330 of 992x432), 2.4 times its size, so the drift
+#      past the still tower can be seen at all (C10); picture only, real time
+for k in before after; do
+  ffmpeg -v error -y -i $F/out/review/cloud_test_$k.mp4 -vf "crop=220:270:370:60,scale=520:638:flags=lanczos,format=yuv420p" -an -c:v libx264 -crf 16 $O/cloud_${k}_bank.mp4
+  still $O/cloud_${k}_bank.mp4 0.0 $O/cloud_${k}_bank.jpg
+done
 echo "media b: done ($(find $O -type f | wc -l) files)"

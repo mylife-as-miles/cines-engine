@@ -259,5 +259,296 @@
     }
     g.fillStyle = o.color || (kind === 'author' ? T.author : T.plain); g.fillText(s, x, y); return g.measureText(s).width;
   };
+
+  // ============================================================ STANDARDS (round 2): one version of each recurring thing
+  // A's primitives (the radius clamped, round caps and joins), so the pieces moved here from film/mk_a.js draw exactly as before
+  function rrc(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function fsA(g, fill, lw) { if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); } }
+  function lineA(g, x0, y0, x1, y1, lw, col) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineWidth = lw || 4.6; g.strokeStyle = col || INK; g.lineCap = 'round'; g.stroke(); }
+  // one line of type: o {px, w (weight), color, align, base, mono, maxW (shrinks to fit), outline}
+  function txt(g, s, x, y, o) {
+    o = o || {}; let px = o.px || 48; const fam = o.mono ? MONO : FONT, wt = o.w || (o.mono ? 600 : 800);
+    g.save(); g.font = `${wt} ${px}px ${fam}`;
+    if (o.maxW) { const m = g.measureText(s).width; if (m > o.maxW) { px = px * o.maxW / m; g.font = `${wt} ${px}px ${fam}`; } }
+    g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'middle';
+    if (o.outline) { g.lineJoin = 'round'; g.lineWidth = o.outline; g.strokeStyle = INK; g.strokeText(s, x, y); }
+    g.fillStyle = o.color || INK; g.fillText(s, x, y); const w = g.measureText(s).width; g.restore(); return w;
+  }
+  const clamp01 = v => Math.max(0, Math.min(1, v)), eo3 = u => 1 - Math.pow(1 - u, 3), lerpA = (a, b, u) => a + (b - a) * u;
+  MK.rr = rrc; MK.fs = fsA; MK.line = lineA; MK.text = txt;
+
+  // the "Copy this" star (as on MK.copyCard)
+  MK.star = function (g, x, y, R, o) {
+    o = o || {}; const r = R * 0.43; g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; g.lineTo(rad * Math.cos(a), rad * Math.sin(a)); }
+    g.closePath(); fsA(g, o.fill || '#FFE08A', o.lw || Math.max(2.4, R * 0.08)); g.restore();
+  };
+
+  // ------------------------------------------------------------ the studio (A's room; D's furniture as options)
+  // the room: wall, a dado rail, skirting and a plank floor; world coordinates; cached per colour
+  MK.ROOM = { WALL: '#F5E2C2', FLOOR: '#D99A5E', floorY: 905 };
+  MK.room = function (c, o) {
+    o = o || {}; const wall = o.wall || MK.ROOM.WALL, floor = o.floor || MK.ROOM.FLOOR, fy = o.floorY || MK.ROOM.floorY;
+    const cv = c.cache('mka_studio|' + wall + '|' + floor + '|' + fy, (g) => {
+      g.fillStyle = wall; g.fillRect(0, 0, 1920, 1080);
+      const gr = g.createRadialGradient(960, 380, 200, 960, 480, 1300); gr.addColorStop(0, 'rgba(255,255,255,0.22)'); gr.addColorStop(1, 'rgba(120,70,30,0.16)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, fy);
+      g.fillStyle = 'rgba(160,100,50,0.10)'; g.fillRect(0, fy - 230, 1920, 230);   // the lower wall, a shade darker
+      g.fillStyle = '#FFF1DA'; g.fillRect(0, fy - 242, 1920, 16); g.lineWidth = 3.4; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, fy - 242); g.lineTo(1920, fy - 242); g.moveTo(0, fy - 226); g.lineTo(1920, fy - 226); g.stroke();
+      g.fillStyle = '#FFF3DE'; g.fillRect(0, fy - 30, 1920, 30); g.beginPath(); g.moveTo(0, fy - 30); g.lineTo(1920, fy - 30); g.stroke();
+      g.fillStyle = floor; g.fillRect(0, fy, 1920, 1080 - fy);
+      g.strokeStyle = 'rgba(120,70,30,0.35)'; g.lineWidth = 3; let y = fy, h = 24, i = 0;
+      while (y < 1080) { g.beginPath(); g.moveTo(0, y); g.lineTo(1920, y); g.stroke(); for (let x = (i * 337) % 520 + 60; x < 1920; x += 520) { g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y + h); g.stroke(); } y += h; h *= 1.25; i++; }
+      g.lineWidth = 4.6; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, fy); g.lineTo(1920, fy); g.stroke();
+    });
+    c.g.drawImage(cv, 0, 0);
+    return { floorY: fy };
+  };
+  // a long desk seen from the front: top at y, legs to the floor
+  MK.desk = function (g, x, y, w, floorY, o) {
+    o = o || {}; const th = 34, col = o.color || '#C98A55', sh = o.shade || '#A96D3F';
+    g.save(); g.fillStyle = 'rgba(28,28,28,0.16)'; g.beginPath(); g.ellipse(x + w / 2, floorY + 6, w * 0.52, 16, 0, 0, Math.PI * 2); g.fill();
+    for (const lx of [x + 30, x + w - 66]) { rrc(g, lx, y + th - 4, 36, floorY - y - th + 4, 6); fsA(g, sh, 4); }
+    rrc(g, x + 40, y + th, w - 80, 70, 6); fsA(g, sh, 4);   // the apron (a drawer rail)
+    rrc(g, x, y, w, th, 10); fsA(g, col, 4.6);
+    g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(x + 14, y + 6, w - 28, 6);
+    g.restore();
+  };
+  // an open laptop on a desk, screen facing us: cx centre, deskY the desk top, sw the screen width (o.sh its height, 16:9 by
+  // default); o.content(g, r) draws the screen, o.bg its colour. Returns the screen rect
+  MK.laptop = function (g, cx, deskY, sw, o) {
+    o = o || {}; const sh = o.sh || sw * 0.5625, b = Math.max(12, sw * 0.035), lidH = sh + 2 * b, baseH = Math.max(18, sw * 0.05);
+    const x = cx - sw / 2, y = deskY - baseH - lidH + 4;
+    g.save();
+    // the base (keyboard deck seen edge-on)
+    g.beginPath(); g.moveTo(cx - sw / 2 - b * 2.2, deskY); g.lineTo(cx + sw / 2 + b * 2.2, deskY); g.lineTo(cx + sw / 2 + b * 1.2, deskY - baseH); g.lineTo(cx - sw / 2 - b * 1.2, deskY - baseH); g.closePath(); fsA(g, '#C1C1C5', 4);
+    g.beginPath(); g.moveTo(cx - sw * 0.12, deskY - 2); g.lineTo(cx + sw * 0.12, deskY - 2); g.lineWidth = 3; g.strokeStyle = '#8E8E95'; g.stroke();
+    // the lid
+    rrc(g, x - b, y, sw + 2 * b, lidH, b * 0.9); fsA(g, '#3A3E47', 4.6);
+    const r = { x, y: y + b, w: sw, h: sh };
+    g.save(); rrc(g, r.x, r.y, r.w, r.h, 6); g.clip(); g.fillStyle = o.bg || '#11141A'; g.fillRect(r.x, r.y, r.w, r.h);
+    if (o.content) o.content(g, r);
+    const gl = g.createLinearGradient(r.x, r.y, r.x + r.w * 0.6, r.y + r.h); gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.4, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(r.x, r.y, r.w, r.h);
+    g.restore(); rrc(g, r.x, r.y, r.w, r.h, 6); fsA(g, null, 2.6);
+    g.beginPath(); g.arc(cx, y + b * 0.5, 3, 0, 7); g.fillStyle = '#666'; g.fill();
+    g.restore(); return r;
+  };
+  // a wall shelf (plank and two brackets), top at y
+  MK.shelf = function (g, x, y, w) {
+    for (const bx of [x + 60, x + w - 90]) { g.beginPath(); g.moveTo(bx, y + 26); g.lineTo(bx + 30, y + 26); g.lineTo(bx + 30, y + 100); g.closePath(); fsA(g, '#8E5E3A', 3.4); }
+    rrc(g, x, y, w, 28, 6); fsA(g, '#B97A4B', 4.6);
+  };
+  // a merged film's thumbnail standing on a shelf (top at shelfY) in a white frame: the picture's left edge at x, w x h
+  MK.thumb = function (g, img, x, shelfY, w, h) {
+    rrc(g, x - 6, shelfY - h - 12, w + 12, h + 12, 6); fsA(g, '#FFFFFF', 3.4); drawImg(g, MK.img[img], x, shelfY - h - 6, w, h, 'cover');
+  };
+  // the earshot headphones (A's, from chapter 1): (x, y) the middle of the band's arc (A's anchor), or with o.anchor 'top' the top
+  // of the band; o.label on the band (o.px), or with o.labelAt 'above' a chip above the band (o.labelPx); o.rot; o.cable [x, y] a cord
+  // from the left cup to that point (world px)
+  MK.headphones = function (g, x, y, s, o) {
+    o = o || {}; const top = o.anchor === 'top'; g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.scale(s, s); if (top) g.translate(0, 159);
+    if (o.cable) { const lx = (o.cable[0] - x) / s, ly = (o.cable[1] - y) / s - (top ? 159 : 0);
+      g.beginPath(); g.moveTo(-150, 96); g.bezierCurveTo(-170, 210, lx - 50, ly + 70, lx, ly); g.lineCap = 'round'; g.lineWidth = 15; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7; g.strokeStyle = '#4A4F59'; g.stroke(); }
+    g.beginPath(); g.arc(0, 10, 150, Math.PI * 1.08, Math.PI * 1.92); g.lineWidth = 38; g.strokeStyle = INK; g.stroke(); g.lineWidth = 28; g.strokeStyle = '#3B4150'; g.stroke();
+    for (const sd of [-1, 1]) { g.save(); g.translate(sd * 140, 40); rrc(g, -46, -62, 92, 124, 40); fsA(g, '#3B4150', 4.6); rrc(g, -30, -44, 60, 88, 26); fsA(g, TEAL, 3.4); g.restore(); }
+    if (o.label && o.labelAt !== 'above') MK.chip(g, o.label, 0, -150, { px: o.px || 52, color: ORANGE });
+    g.restore();
+    const ty = top ? y : y - 159 * s;
+    if (o.label && o.labelAt === 'above') MK.chip(g, o.label, x, ty - 16 * s, { px: o.labelPx || 34, color: o.labelColor || ORANGE });
+    return { x, top: ty, bottom: ty + 261 * s, w: 372 * s };
+  };
+
+  // ------------------------------------------------------------ the handbook (A's upright teal book with the star)
+  // a hardback seen from the front, closed (o.open 0) or open on its contents (o.open 1, o.left / o.right draw the pages); o.pages adds
+  // thickness (the page block at its side, about 5 px a page at s 1); (x, y) the cover's centre, or with o.base the surface it stands on
+  MK.book = function (g, x, y, s, o) {
+    o = o || {}; if (o.base) y = y - 208 * s; const op = clamp01(o.open || 0); g.save(); g.translate(x, y); g.scale(s, s);
+    const W = 300, H = 400, pg = 18 + (o.pages || 0) * 10;
+    if (op < 0.5) {   // closed, standing: the cover with the title
+      const k = 1 - op * 2; g.save(); g.scale(Math.max(0.05, k), 1);
+      rrc(g, -W / 2 + pg * 0.5, -H / 2 + 8, W, H, 14); fsA(g, '#FFF8EC', 4);   // the page block peeking at the side
+      for (let i = 1; i <= Math.min(6, 2 + (o.pages || 0)); i++) { g.beginPath(); g.moveTo(W / 2 + pg * 0.5 - 4, -H / 2 + 8 + i * 8); g.lineTo(W / 2 + pg * 0.5 - 4, H / 2 + 8 - i * 6); g.lineWidth = 2; g.strokeStyle = '#C9B79A'; g.stroke(); }
+      rrc(g, -W / 2, -H / 2, W, H, 14); fsA(g, o.color || TEAL, 4.6);
+      g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(-W / 2 + 4, -H / 2 + 4, 34, H - 8);
+      rrc(g, -W / 2 + 54, -H / 2 + 70, W - 96, 150, 10); fsA(g, CREAM, 3.4);
+      txt(g, 'cines-', 18, -H / 2 + 118, { px: 50, w: 900, align: 'center', color: TEAL_D });
+      txt(g, 'engine', 18, -H / 2 + 172, { px: 50, w: 900, align: 'center', color: TEAL_D });
+      MK.star(g, 18, H / 2 - 92, 40);
+      g.restore();
+    } else {   // open flat, pages facing us: the contents on the right page
+      const k = (op - 0.5) * 2, PW = W * 1.9 * k + W * 0.1;
+      rrc(g, -PW - 10, -H / 2 - 10, PW * 2 + 20, H + 26, 18); fsA(g, o.color || TEAL, 4.6);
+      rrc(g, -PW, -H / 2, PW, H, 10); fsA(g, '#FFF8EC', 3.4); rrc(g, 0, -H / 2, PW, H, 10); fsA(g, '#FFFDF6', 3.4);
+      if (k > 0.8 && o.left) o.left(g, -PW, -H / 2, PW, H);
+      if (k > 0.8 && o.right) o.right(g, 0, -H / 2, PW, H);
+    }
+    g.restore();
+    return { x, y, s, top: y - 200 * s, bottom: y + 208 * s, left: x - 150 * s, right: x + (150 + 9 + 5 * (o.pages || 0)) * s };
+  };
+  // "one page thicker" (chapter 4's beat): k 0..1 adds three pages with a small bounce while a star rises from the book
+  MK.bookGrow = function (g, x, y, s, pages, k, o) {
+    o = o || {}; k = clamp01(k); const bounce = Math.sin(k * Math.PI) * 0.06, by = o.base ? y - 208 * s : y;
+    const B = MK.book(g, x, by, s * (1 + bounce), Object.assign({}, o, { base: false, pages: pages + Math.round(k * 3) }));
+    if (k > 0 && k < 1) { g.save(); g.globalAlpha *= 1 - k; MK.star(g, x + 157 * s, by - 160 * s - k * 171 * s, 57 * s); g.restore(); }
+    return B;
+  };
+
+  // ------------------------------------------------------------ the film can (B's, labelled; on the studio shelf from C10 on)
+  // (x, y) the middle of its body, or with o.base the surface it stands on; o.label (default "CUT 32 · 5:15"; null for none),
+  // o.lid 0..1 (1 closed, the default), o.reel (the reel shows while the lid is off)
+  MK.filmCan = function (g, x, y, s, o) {
+    o = o || {}; const lid = o.lid == null ? 1 : o.lid, label = o.label === undefined ? 'CUT 32 · 5:15' : o.label;
+    const ink = (fill, lw) => { if (fill) { g.fillStyle = fill; g.fill(); } if (lw !== 0) { g.lineWidth = lw || 4.6; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); } };
+    if (o.base) y = y - 110 * s;
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.beginPath(); g.ellipse(0, 40, 260, 70, 0, 0, 7); ink('#8E96A0', 4.6);
+    g.fillStyle = '#8E96A0'; g.fillRect(-260, -10, 520, 50); g.beginPath(); g.moveTo(-260, -10); g.lineTo(-260, 40); g.moveTo(260, -10); g.lineTo(260, 40); g.lineWidth = 4.6; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.ellipse(0, -10, 260, 70, 0, 0, 7); ink('#B8BEC6', 4.6);
+    if (o.reel != null) { g.save(); g.globalAlpha *= 1 - lid; g.beginPath(); g.ellipse(0, -14, 180, 48, 0, 0, 7); ink('#2D3340', 3.4); g.beginPath(); g.ellipse(0, -14, 40, 11, 0, 0, 7); ink('#B8BEC6', 3); g.restore(); }
+    if (lid > 0) { const ly = lerpA(-260, -18, lid); g.beginPath(); g.ellipse(0, ly, 268, 72, 0, 0, 7); ink('#C9D0D8', 4.6); g.beginPath(); g.ellipse(0, ly, 200, 52, 0, 0, 7); g.lineWidth = 2.6; g.strokeStyle = '#8E96A0'; g.stroke(); }
+    if (label) { const ly = lid > 0 ? lerpA(-260, -18, lid) : 40; rrc(g, -190, ly - 34, 380, 68, 8); ink('#FFF6E6', 3.4); txt(g, label, 0, ly + 2, { px: 40, w: 900, align: 'center', maxW: 350 }); }
+    g.restore();
+    return { x, y, s, top: y - 90 * s, bottom: y + 110 * s, w: 536 * s };
+  };
+
+  // ------------------------------------------------------------ the author's chair (D's black director's chair)
+  // The author is never drawn: their decisions land on this chair (the YES stamp, a note, the sign-off; a Go is a cursor's tap,
+  // MK.cursorTap). Feet at (x, y); s 1 = 600 px tall. o.name lettered on the back ("OSITA MILES"); o.tick 0..1 a tick pops onto the
+  // back (the sign-off); o.stamp {text: 'YES', k} lands on the back; o.note 0..1 a note slip drops onto the seat; o.dim 0..1 fades it;
+  // o.wood, o.back colours. Returns the anchors: seat (top of the seat), back (the back's middle), card (where a card lands on the
+  // seat), top (the top of the back), x, y, s.
+  MK.chair = function (g, x, y, s, o) {
+    o = o || {}; const WOOD = '#B9814E', SLATE = '#2E323A', W = 300, seatY = -300, wood = o.wood || WOOD, back = o.back || SLATE;
+    const A = { x, y, s, seat: [x, y + seatY * s], back: [x, y + (seatY - 211) * s], card: [x, y + (seatY - 40) * s], top: [x, y + (seatY - 262) * s] };
+    g.save(); if (o.dim) g.globalAlpha *= 1 - 0.6 * clamp01(o.dim);
+    g.save(); g.translate(x, y); g.scale(s, s);
+    for (const sx of [-1, 1]) { lineA(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 16, INK); lineA(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 9, wood); }
+    lineA(g, -W / 2 - 6, seatY - 120, -W / 2 - 6, seatY + 40, 16, INK); lineA(g, W / 2 + 6, seatY - 120, W / 2 + 6, seatY + 40, 16, INK);
+    lineA(g, -W / 2 - 6, seatY - 120, -W / 2 - 6, seatY + 40, 9, wood); lineA(g, W / 2 + 6, seatY - 120, W / 2 + 6, seatY + 40, 9, wood);
+    rrc(g, -W / 2 - 20, seatY - 8, W + 40, 30, 8); fsA(g, wood, 4.6);   // arm rails
+    rrc(g, -W / 2 + 6, seatY - 2, W - 12, 42, 6); fsA(g, back, 4.6);   // seat canvas
+    rrc(g, -W / 2 - 18, seatY - 260, W + 36, 98, 10); fsA(g, back, 4.6);   // back canvas
+    const ticked = o.tick > 0;   // with a tick the name moves left to make room for it at the back's right end
+    if (o.name) txt(g, o.name, ticked ? -44 : 0, seatY - 208, { px: o.namePx || 46, w: 900, align: 'center', color: '#FFFFFF', maxW: ticked ? W - 96 : W - 4 });
+    else lineA(g, -W / 2 + 10, seatY - 214, W / 2 - 10, seatY - 214, 3, 'rgba(255,255,255,0.12)');
+    g.restore();
+    if (o.stamp && (o.stamp.k == null || o.stamp.k > 0)) {   // a stamp lands on the back: big and faint to its size
+      const k = clamp01(o.stamp.k == null ? 1 : o.stamp.k), ss = s * (1 + 0.6 * (1 - eo3(k))), col = o.stamp.color || '#D9443B';
+      g.save(); g.globalAlpha *= Math.min(1, k * 3); g.translate(A.back[0] + (o.name ? 0 : 0), A.back[1]); g.rotate(-0.12); g.scale(ss, ss);
+      rrc(g, -120, -50, 240, 100, 16); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); g.lineWidth = 9; g.strokeStyle = col; g.stroke();
+      txt(g, o.stamp.text || 'YES', 0, 4, { px: 70, w: 900, align: 'center', color: col }); g.restore();
+    }
+    if (o.tick > 0) {   // the sign-off: a tick pops onto the back (at its right end when the name is there)
+      const k = clamp01(o.tick), ps = pop(k), tx = A.back[0] + (o.name ? 128 * s : 0), ty = A.back[1] + 6 * s, r = (o.name ? 36 : 46) * s * ps;
+      g.save(); g.globalAlpha *= Math.min(1, k * 3); MK.tickMark(g, tx, ty, r); g.restore();
+    }
+    if (o.note > 0) {   // a note slip drops onto the seat
+      const k = clamp01(o.note), e = eo3(k); g.save(); g.globalAlpha *= Math.min(1, k * 4);
+      g.translate(A.card[0], A.card[1] - (1 - e) * 220 * s); g.rotate(lerpA(-0.4, 0.05, e)); g.scale(0.8 * s, 0.8 * s);
+      rrc(g, -110 + 12, -70 + 14, 220, 140, 8); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rrc(g, -110, -70, 220, 140, 8); fsA(g, '#FFF1B8', 4.6);
+      for (let i = 0; i < 3; i++) lineA(g, -80, -30 + i * 30, 80 - (i === 2 ? 60 : 0), -30 + i * 30, 6, 'rgba(28,28,28,0.55)');
+      g.restore();
+    }
+    g.restore();
+    return A;
+  };
+  // a tick mark (D's): ink under a green stroke, r its half-width
+  MK.tickMark = function (g, x, y, r, o) { o = o || {}; for (const lw of [r * 0.36, r * 0.22]) { g.beginPath(); g.moveTo(x - r, y); g.lineTo(x - r * 0.3, y + r * 0.7); g.lineTo(x + r, y - r * 0.8); g.lineWidth = lw; g.strokeStyle = lw > r * 0.3 ? INK : (o.color || '#4E9A5B'); g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); } };
+  // the author's "Go": a cursor glides in from the lower right (from t0 - o.lead, default 0.7 s), taps at t0 (a press and a ripple),
+  // rests, and leaves after o.hold s (default 1.4). The tip of the arrow at (x, y); o.s its size; o.color the ripple. Never the hero's hand.
+  MK.cursorTap = function (g, x, y, t, t0, o) {
+    o = o || {}; const lead = o.lead || 0.7, hold = o.hold == null ? 1.4 : o.hold, tin = t0 - lead;
+    if (t < tin - 0.2 || t > t0 + hold + 0.3) return { tapped: t >= t0, k: t >= t0 ? 1 : 0 };
+    const u = eo3(clamp01((t - tin) / Math.max(0.1, lead - 0.1))), a = clamp01((t - tin + 0.2) / 0.2) * clamp01((t0 + hold + 0.3 - t) / 0.3);
+    const px = x + (1 - u) * (o.dx == null ? 170 : o.dx), py = y + (1 - u) * (o.dy == null ? 130 : o.dy), sc = (o.s || 1) * (t >= t0 && t < t0 + 0.14 ? 0.86 : 1);
+    const rk = clamp01((t - t0) / 0.5);
+    if (t >= t0 && rk < 1) { g.save(); g.globalAlpha *= (1 - rk) * a; g.beginPath(); g.arc(x, y, (16 + 64 * rk) * (o.s || 1), 0, 7); g.lineWidth = 7; g.strokeStyle = o.color || TEAL; g.stroke(); g.restore(); }
+    g.save(); g.globalAlpha *= a; g.translate(px, py); g.scale(sc, sc);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 66); g.lineTo(16, 52); g.lineTo(28, 78); g.lineTo(41, 72); g.lineTo(29, 46); g.lineTo(50, 46); g.closePath(); fsA(g, '#FFFFFF', 4.6);
+    g.restore(); return { tapped: t >= t0, k: rk };
+  };
+
+  // ------------------------------------------------------------ the title lock-up (A's opening title)
+  // capitals on two lines, WITH CLAUDE in yellow, the cines-engine chip under them; (x, y) the lock-up's centre (the middle of the
+  // first line's baseline-to-second-line gap); s its scale (1 = the opening's 132 px). o.chip false leaves the chip out.
+  MK.titleLockup = function (g, x, y, s, o) {
+    o = o || {}; g.save(); g.translate(x, y); if (s !== 1) g.scale(s, s);
+    MK.bigText(g, 'HOW WE MAKE FILMS', 0, -40, { px: 132, color: '#FFFFFF' });
+    MK.bigText(g, 'WITH CLAUDE', 0, 116, { px: 132, color: '#FFE08A' });
+    if (o.chip !== false) MK.chip(g, 'cines-engine', 0, 236, { px: 56, color: TEAL });
+    g.restore();
+  };
+  // the lock-up's half-width at s 1 (its widest line with the ink outline), to place it: its right edge is x + halfW * s
+  MK.titleLockup.halfW = function (g) { g.save(); g.font = '900 132px ' + FONT; const w = g.measureText('HOW WE MAKE FILMS').width; g.restore(); return w / 2 + 132 * 0.08; };
+
+  // ------------------------------------------------------------ the cast of agents and reviewers (D's badge faces)
+  // the six agents of Seven Days of No (its README), each a kit face in a round slot with its job on a teal chip
+  MK.agentFaces = [{ who: 'friend', role: 'characters' }, { who: 'coworker', role: 'sets' }, { who: 'boss', role: 'engine' },
+    { who: 'stranger', role: 'sound' }, { who: 'fb_cousin1', role: 'packaging' }, { who: 'fb_auntie', role: 'thumbnails' }];
+  MK.AGENT_CHIP = TEAL;
+  // the fresh reviewers (three, one a round): faces no agent wears
+  MK.REVIEWERS = ['heroine', 'fb_uncle2', 'fb_auntie3'];
+  // one badge: a kit face (SETS.portrait) in a round slot of radius r at (x, y), its role on a chip under it (upper case: it names
+  // the agent; o.upper false keeps the case). g may be the frame's c. o.bg, o.fill, o.expr, o.look, o.fig, o.px, o.color
+  MK.agent = function (g, who, x, y, r, role, o) {
+    o = o || {}; if (g && g.g) g = g.g;
+    g.beginPath(); g.arc(x + 8, y + 10, r, 0, 7); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill();
+    g.beginPath(); g.arc(x, y, r, 0, 7); fsA(g, o.bg || '#E7F1F0', 4.6);
+    const id = (window.ART && ART.resolve) ? (ART.resolve(who) || who) : who;
+    if (window.SETS && SETS.portrait) SETS.portrait(g, id, x, y, r, { fill: o.fill || 0.6, fig: Object.assign({ expr: o.expr || 'neutral', look: o.look || [0, 0] }, o.fig || {}) });
+    g.beginPath(); g.arc(x, y, r, 0, 7); fsA(g, null, 4.6);
+    if (role) MK.chip(g, role, x, y + r + 40 * (o.chipS || 1), { px: o.px || 38, color: o.color || MK.AGENT_CHIP, upper: o.upper !== false });
+  };
+  // a reviewer's badge (s 1 = a slot of radius 92) with o.score on a chip above it (green at or over o.bar, default 7.5; orange under)
+  MK.reviewer = function (g, who, x, y, s, o) {
+    o = o || {}; if (g && g.g) g = g.g; const r = 92 * s;
+    MK.agent(g, who, x, y, r, o.role || null, Object.assign({ bg: '#F3ECF8', px: 38 * s, chipS: s }, o));
+    if (o.score != null) { const bar = o.bar == null ? 7.5 : o.bar; MK.chip(g, typeof o.score === 'number' ? o.score.toFixed(1) : String(o.score), x, y - r - 50 * s, { px: (o.scorePx || 60) * s, color: +o.score >= bar ? '#5BAA62' : '#E89A3A' }); }
+  };
+
+  // ------------------------------------------------------------ the studio, staged in one call
+  // The layout (D's furniture in A's room): the desk with the laptop at left, the earshot headphones on the desk, the author's chair,
+  // the hero standing at right; the shelf with the merged films' thumbnails up at the top left (clear of the chapter cards at the top
+  // right). Each piece is an option: true for its place here, an object to move or change it, false or absent to leave it out.
+  MK.STUDIO = {
+    desk: { x: 80, y: 770, w: 1060, floor: 975 }, laptop: { cx: 560, sw: 600, sh: 375 }, phones: { x: 1010, y: 658, s: 0.44 },
+    chair: { x: 1330, y: 1012, s: 1 }, hero: { x: 1730, y: 1012, s: 0.66 },
+    shelf: { x: 100, y: 232, w: 450, tw: 136, th: 80 }, thumbs: ['a_th_ld', 'a_th_7d'], can: { s: 0.2 }, book: { s: 0.4, pages: 9 },
+  };
+  // the merged films' thumbnails (A's stills; also registered by C03/C04)
+  MK.add({ a_th_ld: 'out/media/a/c03_thumb_long-distance.jpg', a_th_7d: 'out/media/a/c03_thumb_seven-days-of-no.jpg', a_th_fb: 'out/media/a/c03_thumb_firstborn.jpg',
+    a_th_yc: 'out/media/a/c03_thumb_youve-changed.jpg', a_th_tp: 'out/media/a/c03_thumb_i-told-one-person.jpg' });
+  // o: wall, floor, floorY (the room); shelf (o.shelf.thumbs, tw, th; a function draws more on it: fn(g, shelf)), shelfCan (the film
+  // can on the shelf, chapters 10 on; o.canLabel), book (the handbook on the shelf: true or {pages, s}); desk; laptop ({sw, sh, screen
+  // (g, r), bg}); phones ({x, y, s, label, cable, rot}); chair (MK.chair's options: name, tick, note, stamp, dim; and x, y, s);
+  // onDesk(g, A), onChair(g, chairAnchors) draw on them; dim 0..1 darkens the whole frame (a veil in screen space).
+  MK.studio = function (c, o) {
+    o = o || {}; const g = c.g, L = MK.STUDIO, A = MK.room(c, o);
+    const opt = (v, d) => v === true || typeof v === 'function' ? Object.assign({}, d) : v ? Object.assign({}, d, v) : null;
+    const sh = opt(o.shelf, L.shelf);
+    if (sh) {
+      // left to right: the thumbnails, the book, the can (at the shelf's right end); the shelf grows to hold them all
+      const thumbs = sh.thumbs || L.thumbs, b = o.book ? Object.assign({}, L.book, o.book === true ? {} : o.book) : null, cs = o.shelfCan ? (o.shelfCan.s || L.can.s) : 0;
+      const tEnd = sh.x + 24 + thumbs.length * (sh.tw + 20) - 14, bEnd = b ? tEnd + 12 + (309 + 5 * b.pages) * b.s + 8 : tEnd;
+      const w = Math.max(sh.w, (cs ? bEnd + 536 * cs + 18 : bEnd + 24) - sh.x);
+      MK.shelf(g, sh.x, sh.y, w); let tx = sh.x + 24;
+      for (const im of thumbs) { MK.thumb(g, im, tx, sh.y, sh.tw, sh.th); tx += sh.tw + 20; }
+      A.shelf = { x: sh.x, y: sh.y, w };
+      if (b) A.book = MK.book(g, tEnd + 12 + 150 * b.s, sh.y, b.s, { base: true, pages: b.pages });
+      if (cs) A.can = MK.filmCan(g, sh.x + w - 18 - 268 * cs, sh.y, cs, { base: true, label: o.canLabel });
+      if (typeof o.shelf === 'function') o.shelf(g, A.shelf);
+    }
+    const dk = opt(o.desk, L.desk);
+    if (dk) { MK.desk(g, dk.x, dk.y, dk.w, dk.floor); A.desk = dk; }
+    const lp = opt(o.laptop, L.laptop);
+    if (lp) A.laptop = MK.laptop(g, lp.cx, lp.deskY || (dk ? dk.y : L.desk.y), lp.sw, { sh: lp.sh, bg: lp.bg || '#1F232B', content: lp.screen });
+    const ph = opt(o.phones, L.phones);
+    if (ph) A.phones = MK.headphones(g, ph.x, ph.y, ph.s, { anchor: 'top', label: ph.label === undefined ? 'earshot' : ph.label, labelAt: 'above', cable: ph.cable, rot: ph.rot });
+    if (o.onDesk) o.onDesk(g, A);
+    const ch = opt(o.chair, L.chair);
+    if (ch) { A.chair = MK.chair(g, ch.x, ch.y, ch.s, ch); if (o.onChair) o.onChair(g, A.chair); }
+    A.hero = Object.assign({}, L.hero);
+    if (o.dim > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(24,22,40,${o.dim})`; g.fillRect(0, 0, 1920, 1080); g.restore(); }
+    return A;
+  };
   window.MK = MK;
 })();

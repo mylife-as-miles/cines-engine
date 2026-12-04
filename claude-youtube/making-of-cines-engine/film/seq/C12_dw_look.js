@@ -162,10 +162,10 @@
             const x = 140 + i * 240, y = 660 + (1 - MKC.slideIn(t, T.only + 0.1 + i * 0.12, 0.35)) * 300;
             MKC.still(g, k, x, y, 200, 140, { frame: 'photo', fit: 'contain', matte: '#EDE3D6' }); MK.chip(g, '@' + (i + 1) + ' ' + n, x + 100, y + 200, { px: 40, color: C.PLUM }); });
         } },
-      { at: T.once, name: 'take 9\'s last frame, with its mark, is pinned to the board; the mark goes and it becomes E07', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 1200, y: 500 },
+      { at: T.once, name: 'take 9\'s last frame, with its mark, is pinned to the board; the mark goes and it becomes E07', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
-          MK.cork(g, 90, 80, 1740, 900, { items: [
+          MK.cork(g, 120, 100, 1680, 860, { items: [
             { img: 'c_e01', x: 40, y: 60, w: 430, h: 242, rot: -2, label: 'E01' }, { img: 'c_e03', x: 40, y: 440, w: 430, h: 242, rot: 1.5, label: 'E03' },
             { img: 'c_e06', x: 540, y: 70, w: 390, h: 260, rot: 1, label: 'E06', pin: '#3A8594' } ] });
           const a = MKC.slideIn(t, T.last - 0.1, 0.55), b = seg(t, T.becomes, T.becomes + 0.6);
@@ -178,15 +178,15 @@
             g.restore();
             // a loupe on the empty cork: the frame's top-left corner at 4x, the CapCut mark, then the same corner clean (E07)
             const m = MKC.slideIn(t, T.last + 0.25, 0.4);
-            if (m > 0) { const LX = 800, LY = 710, LR = 170, src = [0, 0, 170, 95];
+            if (m > 0) { const LX = 800, LY = 710, LR = 170, src = [0, 0, 150, 150];
               g.save(); g.globalAlpha *= Math.min(1, m * 2);
               g.beginPath(); g.moveTo(LX + LR * 0.7, LY - LR * 0.7); g.lineTo(x + 6, y + 6); g.lineWidth = 5; g.strokeStyle = C.INK; g.stroke();
-              MKC.rr(g, x - 4, y - 4, 96, 56, 6); g.lineWidth = 5; g.strokeStyle = '#FFFFFF'; g.stroke(); g.lineWidth = 2; g.strokeStyle = C.INK; g.stroke();
+              MKC.rr(g, x - 4, y - 4, 88, 88, 6); g.lineWidth = 5; g.strokeStyle = '#FFFFFF'; g.stroke(); g.lineWidth = 2; g.strokeStyle = C.INK; g.stroke();
               g.translate(LX, LY); g.scale(0.6 + 0.4 * m, 0.6 + 0.4 * m);
               g.beginPath(); g.arc(0, 0, LR + 14, 0, 7); MKC.fs(g, '#FFFFFF', 5);
               g.save(); g.beginPath(); g.arc(0, 0, LR, 0, 7); g.clip(); g.fillStyle = '#2B2F36'; g.fillRect(-LR, -LR, 2 * LR, 2 * LR);
               const dw = 2 * LR * 1.06, dh = dw * src[3] / src[2];
-              [['c_k9last', 1 - b], ['c_e07', b]].forEach(([key, al]) => { const im = MK.img[key]; if (im && al > 0) { g.save(); g.globalAlpha *= al; const q = im.width / 1280; g.drawImage(im, src[0] * q, src[1] * q, src[2] * q, src[3] * q, -dw / 2, -dh / 2 - 10, dw, dh); g.restore(); } });
+              [['c_k9last', 1 - b], ['c_e07', b]].forEach(([key, al]) => { const im = MK.img[key]; if (im && al > 0) { g.save(); g.globalAlpha *= al; const q = im.width / 1280; g.drawImage(im, src[0] * q, src[1] * q, src[2] * q, src[3] * q, -dw / 2, -dh / 2 + 10, dw, dh); g.restore(); } });
               g.restore(); g.beginPath(); g.arc(0, 0, LR, 0, 7); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke();
               g.restore();
               const lb = b > 0.5;

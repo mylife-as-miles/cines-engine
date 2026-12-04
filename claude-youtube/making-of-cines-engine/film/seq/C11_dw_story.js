@@ -145,14 +145,11 @@
             MKC.rr(g, -100, -70, 200, 160, 14); MKC.fs(g, '#FFFFFF', 4); MKC.rr(g, -100, -70, 200, 60, 14); g.save(); g.clip(); g.fillStyle = C.PLUM; g.fillRect(-100, -70, 200, 60); g.restore();
             MKC.text(g, n, -90, -40, { px: 40, weight: 900, color: '#FFFFFF' }); g.restore(); });
           const k = MKC.slideIn(t, T.line + 0.4, 0.5);
-          const stamp = seg(t, T.yes + 0.05, T.yes + 0.2);
-          MKC.lineCard(g, 760, 560 + (1 - k) * 300, { n: 'L47', who: 'KAREN', proposed: true, approved: seg(t, T.yes + 0.25, T.yes + 0.6), line: '"No, I said the blue one."', w: 900, h: 230, px: 50, alpha: k, yes: stamp });
-          // the author's chair: the YES travels from it to the card on "says yes"
-          const ch = MKC.authorChair(c, 1520, 1012, 0.62, { label: 'OSITA' });
-          const fly = seg(t, T.says - 0.25, T.yes + 0.05, 'inOutCubic');
-          if (fly > 0 && fly < 1) { const x = lerp(ch.back[0], 1100, fly), y = lerp(ch.back[1] - 40, 620, fly) - Math.sin(fly * Math.PI) * 120;
-            g.save(); g.translate(x, y); g.rotate(-0.18); MKC.rr(g, -80, -36, 160, 72, 12); g.lineWidth = 7; g.strokeStyle = '#2F8F4E'; g.stroke(); MKC.text(g, 'YES', 0, 3, { px: 46, weight: 900, color: '#2F8F4E', align: 'center' }); g.restore(); }
-          MKC.hero(c, { x: 1780, y: 1020, s: 0.5, face: -1, pose: 'stand', mood: t > T.yes + 0.3 ? 'smile' : 'keen', look: t > T.says - 0.3 && t < T.yes ? [0.7, 0.3] : [1, -0.3], turn: 0.4, nod: FILM.nod(t, [T.yes + 0.6]) * 0.4 });
+          MKC.lineCard(g, 760, 560 + (1 - k) * 300, { n: 'L47', who: 'KAREN', proposed: true, approved: seg(t, T.yes + 0.35, T.yes + 0.7), line: '"No, I said the blue one."', w: 900, h: 230, px: 50, alpha: k });
+          // the author's chair: the YES lands on it on "says yes"; then the card is approved
+          MKC.authorChair(c, 1500, 1012, 0.78, { label: 'OSITA MILES', stamp: { text: 'YES', k: seg(t, T.yes + 0.05, T.yes + 0.3), color: '#2F8F4E' } });
+          const ln = seg(t, T.yes + 0.3, T.yes + 0.7); if (ln > 0) { g.save(); g.setLineDash([14, 12]); g.lineWidth = 6; g.strokeStyle = '#2F8F4E'; g.lineCap = 'round'; g.beginPath(); g.moveTo(1420, 560); g.quadraticCurveTo(1330, 470, lerp(1420, 1215, ln), lerp(560, 450, ln)); g.stroke(); g.restore(); }
+          MKC.hero(c, { x: 1790, y: 1020, s: 0.5, face: -1, pose: 'stand', mood: t > T.yes + 0.5 ? 'smile' : 'keen', look: t > T.says - 0.3 && t < T.yes + 0.5 ? [0.8, 0.1] : [1, -0.3], turn: 0.4, nod: FILM.nod(t, [T.yes + 0.8]) * 0.4 });
         } },
       { at: T.four, name: 'L01-L04 stay proposed, grey and struck through; take 1 plays its wordless chatter on the monitor (its own sound in the pause)', in: { type: 'cut' },
         clips: [{ name: 'c_chatter', rect: [1010, 300, 820, 461], srcIn: 41.6, to: T.chatterOn - T.four, audio: false },

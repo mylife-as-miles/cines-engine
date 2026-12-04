@@ -1,8 +1,9 @@
 /* making-of staging helpers owned by team member D (chapters 17-21; see design/BUILD.md). Global MKD.
    Drawn in the kits' look (flat fills, an even ink outline, Nunito), from t, nothing random:
      MKD.bg(c, color)                      the plain wall of a chapter (the kit's plain set)
-     MKD.studio(c, o)                      the studio: a wall shelf, the desk with the laptop (Claude), the empty director's chair (the
-                                           author); o.dim darkens it, o.laptop(g, x, y, w, h) draws the laptop's screen, o.shelf items
+     MKD.studio(c, o)                      the film's one studio (MK.studio: A's room, the desk with the laptop (Claude), the earshot
+                                           headphones, the author's chair, the shelf with the thumbnails and the film can); o.dim darkens it,
+                                           o.laptopScreen(g, x, y, w, h) draws the laptop's screen, o.desk / o.onChair draw on them
      MKD.card(g, x, y, w, h, o)            a white card with a coloured title band (o.title, o.band), a soft shadow
      MKD.text(g, s, x, y, o)               one line of type (o.px, o.weight, o.color, o.align, o.mono, o.maxW shrinks it to fit)
      MKD.term(g, x, y, w, h, o)            a Claude Code terminal (MK.term's window) whose rows type themselves on the clock:
@@ -10,9 +11,10 @@
      MKD.wave(g, name, x, y, w, h, o)      a real waveform (a transparent PNG from tools/media/d.sh), tinted o.color; o.reveal 0..1 draws it
                                            in from the left, o.window [a, b] lights a span, o.playhead 0..1
      MKD.envWave(g, t0, t1, x, y, w, h, o) the narration's own loudness (film/vo_env.js) from t0 to t1 as bars, lit up to o.now
-     MKD.headphones, MKD.laptop, MKD.chair, MKD.book, MKD.filmCan, MKD.notebook, MKD.receipt, MKD.meter, MKD.keyDial, MKD.drawer,
+     MKD.headphones, MKD.laptop, MKD.chair, MKD.book, MKD.filmCan, MKD.agent: thin calls to the film's one version in film/mk.js
+                                           (MK.headphones, MK.laptop, MK.chair, MK.book, MK.filmCan, MK.agent; design/BUILD.md "Standards")
+     MKD.notebook, MKD.receipt, MKD.meter, MKD.keyDial, MKD.drawer,
      MKD.goCard, MKD.picClip, MKD.bracket, MKD.note, MKD.bell, MKD.musicNote, MKD.ear, MKD.speaker, MKD.cross, MKD.tick, MKD.pause
-     MKD.agent(c, who, x, y, r, role, o)   a kit face in a round slot with its job under it (an agent or a reviewer)
      MKD.lessons                           the 274 lesson titles of The Weight of Heaven's LESSONS.md (first words), for C19
    Media names are prefixed d_ (registered by the sequences with MK.add). */
 (function () {
@@ -68,8 +70,10 @@
   MKD.dim = function (c, a, col) { if (!(a > 0)) return; const g = c.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col || `rgba(24,22,40,${a})`; if (col) g.globalAlpha *= a; g.fillRect(0, 0, 1920, 1080); g.restore(); };
 
   // ------------------------------------------------------------ terminal rows on the clock
-  // rows: {cmd: 'text', at} types from `at` at o.cps chars a second (an amber bullet: Claude running a command);
-  //       {out: 'text', at} appears at `at` (indented, under a corner), {text, at, color} a plain line; {lit: true} lights a row
+  // rows: {cmd: 'text', at} types from `at` at o.cps chars a second (the orange bullet: Claude running a command);
+  //       {out: 'text', at} appears at `at` (indented, under a corner), {text, at, color} a plain line; {lit: true} lights a row;
+  //       {who: 'author'|'claude'|'shell', text, at} types like a command with the speaker's mark (film/mk.js THE TERMINAL:
+  //       '>' the author's words in yellow, '●' Claude, '$' a shell command)
   MKD.term = function (g, x, y, w, h, o) {
     o = o || {}; const t = o.t, px = o.px || 34, lh = px * 1.42;
     MK.term(g, x, y, w, h, { title: o.title || 'Claude Code', lines: [], k: o.k });
@@ -78,8 +82,9 @@
     let cy = y + 96 + (o.dy || 0); const lines = [];
     for (const r of o.rows || []) {
       if (r.at != null && t < r.at) continue;
-      const isCmd = r.cmd != null, raw = isCmd ? r.cmd : r.out != null ? r.out : r.text;
-      const lead = isCmd ? '● ' : r.out != null ? '  └ ' : '', ind = r.out != null ? '    ' : isCmd ? '  ' : '';
+      const who = r.cmd != null ? 'claude' : (r.who === 'author' || r.who === 'claude' || r.who === 'shell') ? r.who : null, isCmd = who != null;
+      const raw = r.cmd != null ? r.cmd : r.out != null ? r.out : r.text;
+      const lead = isCmd ? MK.TERM.mark[who] : r.out != null ? '  └ ' : '', ind = r.out != null ? '    ' : isCmd ? '  ' : '';
       // wrap at the window's width, continuation lines indented
       const words = String(raw).split(' '); const wrapped = []; let cur = lead;
       for (const wd of words) { const tr = cur.length > lead.length ? cur + ' ' + wd : cur + wd; if (tr.length > cols && cur.length > lead.length) { wrapped.push(cur); cur = ind + wd; } else cur = tr; }
@@ -87,16 +92,16 @@
       let shown = 1e9; if (isCmd && r.at != null) { const cps = r.cps || o.cps || Math.max(34, raw.length / 1.3); shown = Math.floor((t - r.at) * cps) + lead.length; }
       const a = r.out != null || r.text != null ? (r.at == null ? 1 : clamp((t - r.at) / 0.18, 0, 1)) : 1;
       let left = shown;
-      for (let i = 0; i < wrapped.length; i++) { const s = wrapped[i]; if (left <= 0) break; lines.push({ s: s.slice(0, Math.max(0, left)), full: s, isCmd, r, a, first: i === 0, cursor: isCmd && left < s.length && left > 0 }); left -= s.length; }
+      for (let i = 0; i < wrapped.length; i++) { const s = wrapped[i]; if (left <= 0) break; lines.push({ s: s.slice(0, Math.max(0, left)), full: s, isCmd, who, r, a, first: i === 0, cursor: isCmd && left < s.length && left > 0 }); left -= s.length; }
     }
     // keep the newest lines in view
     const maxL = Math.floor((h - 110) / lh); const vis = lines.slice(Math.max(0, lines.length - maxL));
     for (const L of vis) {
       g.globalAlpha = L.a;
       if (L.r.lit) { rr(g, x + 22, cy - 8, w - 44, lh, 10); g.fillStyle = 'rgba(242,195,122,0.22)'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = GOLD; g.stroke(); }
-      g.fillStyle = L.r.color || (L.isCmd ? '#E8ECF2' : '#B9C3D0'); g.textAlign = 'left'; g.textBaseline = 'top';
-      if (L.isCmd && L.first) { g.fillStyle = ORANGE; g.fillText('●', x + 36, cy); g.fillStyle = L.r.color || '#E8ECF2'; g.fillText(L.s.slice(1), x + 36 + cw, cy); }
-      else g.fillText(L.s, x + 36, cy);
+      g.textAlign = 'left'; g.textBaseline = 'top';
+      if (L.isCmd && L.first) MK.termRow(g, L.who, L.s, x + 36, cy, { color: L.r.color });   // the speaker's mark, then the words
+      else { g.fillStyle = L.r.color || (L.who === 'author' ? MK.TERM.author : L.isCmd ? '#E8ECF2' : '#B9C3D0'); g.fillText(L.s, x + 36, cy); }
       if (L.cursor || (o.cursor && L === vis[vis.length - 1] && L.isCmd)) { const cwid = g.measureText(L.s).width; if (Math.floor(t * 2.4) % 2 === 0 || L.cursor) { g.fillStyle = GOLD; g.fillRect(x + 40 + cwid, cy + 2, px * 0.55, px * 1.05); } }
       cy += lh;
     }
@@ -135,60 +140,18 @@
   };
 
   // ------------------------------------------------------------ props
-  // over-ear headphones, the band's top at (x, y); o.label on the band; o.rot; o.cable [x, y] (a cord from the left cup)
-  MKD.headphones = function (g, x, y, s, o) {
-    o = o || {}; g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.scale(s, s);
-    if (o.cable) { const [cx, cy] = [(o.cable[0] - x) / s, (o.cable[1] - y) / s]; g.beginPath(); g.moveTo(-118, 150); g.bezierCurveTo(-130, 260, cx - 40, cy + 60, cx, cy); g.lineWidth = 7; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 3.2; g.strokeStyle = '#4A4F59'; g.stroke(); }
-    g.beginPath(); g.arc(0, 120, 120, Math.PI * 1.06, Math.PI * 1.94); g.lineWidth = 30; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 21; g.strokeStyle = o.color || SLATE; g.stroke();
-    g.beginPath(); g.arc(0, 120, 120, Math.PI * 1.25, Math.PI * 1.75); g.lineWidth = 8; g.strokeStyle = 'rgba(255,255,255,0.18)'; g.stroke();
-    for (const sx of [-1, 1]) { rr(g, sx * 122 - 34, 84, 68, 112, 30); fs(g, o.cup || TEAL, 4.6); rr(g, sx * 122 - (sx > 0 ? 34 : -10) - (sx > 0 ? 0 : 24), 96, 24, 88, 12); fs(g, o.pad || '#22252C', 3); }
-    g.restore();
-    if (o.label) MK.chip(g, o.label, x, y - 18 * s, { px: o.labelPx || 34, color: o.labelColor || ORANGE });
-  };
-  // a laptop: the base's front centre at (x, y), screen w x h; o.screen(g, sx, sy, sw, sh) draws the screen (dark by default)
-  MKD.laptop = function (g, x, y, w, h, o) {
-    o = o || {}; const sx = x - w / 2, sy = y - h - 34;
-    rr(g, sx - 22, sy - 22, w + 44, h + 44, 22); fs(g, '#3D414A', 4.6);
-    g.save(); rr(g, sx, sy, w, h, 8); g.clip(); g.fillStyle = '#1F232B'; g.fillRect(sx, sy, w, h); if (o.screen) o.screen(g, sx, sy, w, h); g.restore();
-    rr(g, sx, sy, w, h, 8); fs(g, null, 2.8);
-    poly(g, [sx - 60, y - 34 + 10, sx + w + 60, y - 34 + 10, sx + w + 110, y + 14, sx - 110, y + 14]); fs(g, '#C9CED6', 4.6);
-    rr(g, x - 70, y - 10, 140, 16, 6); fs(g, '#AEB4BE', 2.5);
-  };
-  // an empty director's chair, its feet at (x, y), seat top returned; o.back colour of the canvas
-  MKD.chair = function (g, x, y, s, o) {
-    o = o || {}; g.save(); g.translate(x, y); g.scale(s, s);
-    const W = 300, seatY = -300;
-    for (const sx of [-1, 1]) { line(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 16, INK); line(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 9, o.wood || WOOD); }
-    line(g, -W / 2 - 6, seatY - 120, -W / 2 - 6, seatY + 40, 16, INK); line(g, W / 2 + 6, seatY - 120, W / 2 + 6, seatY + 40, 16, INK);
-    line(g, -W / 2 - 6, seatY - 120, -W / 2 - 6, seatY + 40, 9, o.wood || WOOD); line(g, W / 2 + 6, seatY - 120, W / 2 + 6, seatY + 40, 9, o.wood || WOOD);
-    rr(g, -W / 2 - 20, seatY - 8, W + 40, 30, 8); fs(g, o.wood || WOOD, 4.6);   // arm rails
-    rr(g, -W / 2 + 6, seatY - 2, W - 12, 42, 6); fs(g, o.back || SLATE, 4.6);   // seat canvas
-    rr(g, -W / 2 - 18, seatY - 260, W + 36, 98, 10); fs(g, o.back || SLATE, 4.6);   // back canvas
-    line(g, -W / 2 + 10, seatY - 214, W / 2 - 10, seatY - 214, 3, 'rgba(255,255,255,0.12)');
-    g.restore();
-    return { seat: [x, y + seatY * s], back: [x, y + (seatY - 211) * s], s };
-  };
-  // a closed book lying flat, its front-bottom centre at (x, y): o.w, o.thick (page block px), o.color, o.title
-  MKD.book = function (g, x, y, s, o) {
-    o = o || {}; const w = (o.w || 300) * s, d = 70 * s, th = (o.thick || 40) * s, col = o.color || TEAL;
-    const x0 = x - w / 2;
-    poly(g, [x0, y - th, x0 + w, y - th, x0 + w - 26 * s, y - th - d, x0 + 26 * s, y - th - d]); fs(g, col, 4.6 * Math.min(1, s + 0.3));   // cover top
-    rr(g, x0, y - th, w, th, 3 * s); fs(g, '#FFF3DC', 4 * Math.min(1, s + 0.3));    // the page block, front
-    for (let i = 1; i < Math.min(14, th / (5 * s)); i++) line(g, x0 + 8 * s, y - th + i * th / Math.min(14, th / (5 * s)), x0 + w - 8 * s, y - th + i * th / Math.min(14, th / (5 * s)), 1.6, 'rgba(120,96,60,0.45)');
-    rr(g, x0 - 4 * s, y - 10 * s, w + 8 * s, 12 * s, 4 * s); fs(g, col, 3.4 * Math.min(1, s + 0.3));   // back cover edge
-    if (o.title) { g.save(); g.translate(x, y - th - d / 2); g.scale(1, 0.62); MKD.text(g, o.title, 0, 0, { px: Math.round((o.titlePx || 40) * s), weight: 900, color: '#FFFFFF', align: 'center', maxW: w - 70 * s }); g.restore(); }
-  };
-  // a book standing on a shelf, spine out: bottom-left at (x, y)
-  MKD.spine = function (g, x, y, w, h, col, o) { o = o || {}; rr(g, x, y - h, w, h, 5); fs(g, col, 3.4); line(g, x + 6, y - h + 18, x + w - 6, y - h + 18, 3, 'rgba(255,255,255,0.35)'); line(g, x + 6, y - 18, x + w - 6, y - 18, 3, 'rgba(255,255,255,0.35)');
-    if (o.label) { g.save(); g.translate(x + w / 2, y - h / 2); g.rotate(-Math.PI / 2); MKD.text(g, o.label, 0, 2, { px: o.px || 26, weight: 900, color: '#FFFFFF', align: 'center', maxW: h - 40 }); g.restore(); } };
-  // a film can seen a little from above: centre of its lid at (x, y), radius r
-  MKD.filmCan = function (g, x, y, r, o) {
-    o = o || {}; const k = 0.42, hh = r * 0.32;
-    g.beginPath(); g.ellipse(x, y + hh, r, r * k, 0, 0, Math.PI); g.lineTo(x - r, y); g.ellipse(x, y, r, r * k, 0, Math.PI, 0, true); g.closePath(); fs(g, o.side || '#8D949E', 4.6);
-    g.beginPath(); g.ellipse(x, y, r, r * k, 0, 0, 7); fs(g, o.lid || '#B9C0C9', 4.6);
-    g.beginPath(); g.ellipse(x, y, r * 0.72, r * k * 0.72, 0, 0, 7); g.lineWidth = 3; g.strokeStyle = 'rgba(28,28,28,0.35)'; g.stroke();
-    if (o.label) { g.save(); g.translate(x, y); g.scale(1, k); rr(g, -r * 0.62, -r * 0.2, r * 1.24, r * 0.4, 8); fs(g, o.labelColor || CREAM, 3); MKD.text(g, o.label, 0, 2, { px: o.px || Math.round(r * 0.2), weight: 900, align: 'center', maxW: r * 1.1 }); g.restore(); }
-  };
+  // the earshot headphones (MK.headphones, chapter 1's pair): the band's top at (x, y); s as before (MK's drawing at 0.84 of it);
+  // o.label above the band; o.rot; o.cable [x, y] (a cord from the left cup)
+  MKD.headphones = function (g, x, y, s, o) { o = o || {}; return MK.headphones(g, x, y, s * 0.84, { anchor: 'top', labelAt: 'above', label: o.label, labelPx: o.labelPx, labelColor: o.labelColor, rot: o.rot, cable: o.cable }); };
+  // a laptop (MK.laptop, the studio's): the base's front edge centred at (x, y), screen w x h; o.screen(g, sx, sy, sw, sh) draws the
+  // screen (dark by default)
+  MKD.laptop = function (g, x, y, w, h, o) { o = o || {}; return MK.laptop(g, x, y, w, { sh: h, bg: '#1F232B', content: o.screen ? (q, r) => o.screen(q, r.x, r.y, r.w, r.h) : null }); };
+  // the author's chair (MK.chair, the film's one): feet at (x, y); returns its anchors (seat, back, card, top)
+  MKD.chair = (g, x, y, s, o) => MK.chair(g, x, y, s, o);
+  // the handbook (MK.book, the film's one: upright, teal, the star), standing on (x, y); o.pages its thickness, o.color
+  MKD.book = (g, x, y, s, o) => MK.book(g, x, y, s, Object.assign({ base: true }, o || {}));
+  // the film can (MK.filmCan, B's, labelled CUT 32 · 5:15), standing on (x, y)
+  MKD.filmCan = (g, x, y, s, o) => MK.filmCan(g, x, y, s, Object.assign({ base: true }, o || {}));
   // an open notebook seen from above, centre (x, y); o.k 0..1 how many ruled lines carry pen strokes (no words, only marks)
   MKD.notebook = function (g, x, y, s, o) {
     o = o || {}; const w = 300 * s, h = 380 * s, t = o.t || 0;
@@ -298,16 +261,8 @@
   MKD.cross = function (g, x, y, r, o) { o = o || {}; for (const lw of [r * 0.36, r * 0.22]) { g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.lineWidth = lw; g.strokeStyle = lw > r * 0.3 ? INK : (o.color || RED); g.lineCap = 'round'; g.stroke(); } };
   MKD.tick = function (g, x, y, r, o) { o = o || {}; for (const lw of [r * 0.36, r * 0.22]) { g.beginPath(); g.moveTo(x - r, y); g.lineTo(x - r * 0.3, y + r * 0.7); g.lineTo(x + r, y - r * 0.8); g.lineWidth = lw; g.strokeStyle = lw > r * 0.3 ? INK : (o.color || GREEN); g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); } };
   MKD.pause = function (g, x, y, r, o) { o = o || {}; g.beginPath(); g.arc(x, y, r, 0, 7); fs(g, o.color || 'rgba(255,255,255,0.92)', 4.6); rr(g, x - r * 0.36, y - r * 0.42, r * 0.24, r * 0.84, 4); fs(g, INK); rr(g, x + r * 0.12, y - r * 0.42, r * 0.24, r * 0.84, 4); fs(g, INK); };
-  // a kit face in a round slot (SETS.portrait) with its job on a chip under it
-  MKD.agent = function (c, who, x, y, r, role, o) {
-    o = o || {}; const g = c.g;
-    g.beginPath(); g.arc(x + 8, y + 10, r, 0, 7); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill();
-    g.beginPath(); g.arc(x, y, r, 0, 7); fs(g, o.bg || '#E7F1F0', 4.6);
-    const id = (window.ART && ART.resolve) ? (ART.resolve(who) || who) : who;
-    if (window.SETS && SETS.portrait) SETS.portrait(g, id, x, y, r, { fill: o.fill || 0.6, fig: Object.assign({ expr: o.expr || 'neutral', look: o.look || [0, 0] }, o.fig || {}) });
-    g.beginPath(); g.arc(x, y, r, 0, 7); fs(g, null, 4.6);
-    if (role) MK.chip(g, role, x, y + r + 40, { px: o.px || 38, color: o.color || TEAL });
-  };
+  // a kit face in a round slot with its job on a chip under it: the film's cast of agents and reviewers (MK.agent)
+  MKD.agent = (c, who, x, y, r, role, o) => MK.agent(c, who, x, y, r, role, o);
 
   // ------------------------------------------------------------ where my chapters start, chained
   // Each chapter's first phrase is searched after the previous chapter's start, so a phrase that also occurs in an earlier
@@ -350,27 +305,19 @@
   };
 
   // ------------------------------------------------------------ the studio
-  // The studio the chapters share: the plain wall, a shelf (o.shelf: items drawn on it), the desk with the laptop (Claude) and
-  // the empty director's chair (the author). World px; returns the anchors.
-  MKD.STUDIO = { deskY: 770, laptop: [560, 770], chair: [1330, 1012], hero: [1700, 1012], shelf: [110, 250, 450] };
+  // The film's one studio (MK.studio: A's room with the desk and laptop (Claude), the earshot headphones, the author's empty chair
+  // and the shelf with the merged films' thumbnails and the film can, on it since chapter 10). o.laptopScreen(g, x, y, w, h) draws
+  // the laptop's screen, o.desk(g, A) draws on the desk, o.onChair(g, chair) on the chair, o.chair false leaves it out, o.chairS,
+  // o.chairOpts MK.chair's options (name, tick, note, stamp), o.shelf false (or a function drawing on it), o.canLabel, o.dim (o.color,
+  // the old plain wall, is no longer used: one room).
+  // Returns MK.studio's anchors (A.laptop the screen rect, A.chair, A.can, A.shelf, A.hero).
+  MKD.STUDIO = { deskY: MK.STUDIO.desk.y, laptop: [MK.STUDIO.laptop.cx, MK.STUDIO.desk.y], chair: [MK.STUDIO.chair.x, MK.STUDIO.chair.y], hero: [MK.STUDIO.hero.x, MK.STUDIO.hero.y],
+    shelf: [MK.STUDIO.shelf.x, MK.STUDIO.shelf.y, MK.STUDIO.shelf.w] };
   MKD.studio = function (c, o) {
-    o = o || {}; const g = c.g, S = MKD.STUDIO;
-    MKD.bg(c, o.color || '#F4C98E');
-    // the floor line and a skirting
-    g.fillStyle = 'rgba(120,70,30,0.16)'; g.fillRect(-200, 930, 2400, 300); line(g, -200, 930, 2200, 930, 4.6);
-    if (o.shelf !== false) {   // the wall shelf
-      const [sx, sy, sw] = S.shelf; rr(g, sx, sy, sw, 26, 6); fs(g, WOOD, 4.6); poly(g, [sx + 40, sy + 26, sx + 70, sy + 26, sx + 55, sy + 80]); fs(g, WOOD_D, 3.4); poly(g, [sx + sw - 70, sy + 26, sx + sw - 40, sy + 26, sx + sw - 55, sy + 80]); fs(g, WOOD_D, 3.4);
-      if (typeof o.shelf === 'function') o.shelf(g, sx, sy, sw);
-      else { MKD.spine(g, sx + 26, sy, 46, 150, TEAL); MKD.spine(g, sx + 76, sy, 40, 128, '#D9A441'); MKD.spine(g, sx + 120, sy, 50, 160, '#C2584F'); MKD.filmCan(g, sx + 290, sy - 36, 76, { label: o.canLabel || null }); }
-    }
-    // the desk
-    const dy = S.deskY; rr(g, 80, dy, 1060, 40, 8); fs(g, WOOD, 4.6); rr(g, 120, dy + 40, 34, 160, 6); fs(g, WOOD_D, 4.6); rr(g, 1066, dy + 40, 34, 160, 6); fs(g, WOOD_D, 4.6);
-    line(g, 90, dy + 8, 1130, dy + 8, 3, 'rgba(255,255,255,0.3)');
-    if (o.desk) o.desk(g);
-    const [lx, ly] = S.laptop; MKD.laptop(g, lx, ly, o.lw || 600, o.lh || 375, { screen: o.laptopScreen });
-    if (o.chair !== false) { const ch = MKD.chair(g, S.chair[0], S.chair[1], o.chairS || 1.0, {}); if (o.onChair) o.onChair(g, ch); }
-    if (o.dim) MKD.dim(c, o.dim);
-    return S;
+    o = o || {};
+    return MK.studio(c, { wall: o.wall, shelf: o.shelf === false ? false : (typeof o.shelf === 'function' ? (g, S) => o.shelf(g, S.x, S.y, S.w) : true), shelfCan: o.shelf !== false && o.can !== false, canLabel: o.canLabel,
+      desk: true, laptop: { sw: o.lw || 600, sh: o.lh || 375, screen: o.laptopScreen ? (q, r) => o.laptopScreen(q, r.x, r.y, r.w, r.h) : null },
+      onDesk: o.desk ? (g, A) => o.desk(g, A) : null, chair: o.chair === false ? false : Object.assign({ s: o.chairS || 1.0 }, o.chairOpts || {}), onChair: o.onChair, dim: o.dim });
   };
   // the laptop screen's default: a small Claude Code window with a few rows
   MKD.miniTerm = function (g, sx, sy, sw, sh, rows, o) {

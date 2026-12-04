@@ -82,7 +82,7 @@
   MKB.clip = function (c, clip, still, o) {
     o = o || {}; const g = c.g, [x, y, w, h] = clip.rect; MK.clipFrame(c, clip, { bezel: o.bezel || 'frame' });
     g.save(); c.screen(); g.beginPath(); g.rect(x, y, w, h); g.clip(); if (still) MK.drawImg(g, MK.img[still], x, y, w, h, 'cover'); g.restore();
-    if (o.label) MK.chip(g, o.label, x + w / 2, y + h + (o.bezel === 'none' ? 0 : 14) + 50, { px: o.labelPx || 46, color: o.labelColor || C.teal });
+    if (o.label) MK.chip(g, o.label, x + w / 2, y + h + (o.bezel === 'none' ? 0 : 14) + 52, { px: o.labelPx || 48, color: o.labelColor || C.teal });
   };
 
   // ------------------------------------------------------------ icons
@@ -150,8 +150,8 @@
   // the author's chair (the author is never drawn): the shared black chair when the film has one, else this file's chair in
   // black with the name on its back. o.name (default OSITA MILES); returns {x, y, s, seat: [x, y], back: [x, y]} for what lands on it
   MKB.authorChair = function (g, x, y, s, o) {
-    o = Object.assign({ name: 'OSITA MILES' }, o || {});
-    if (MK.chair) { const r = MK.chair(g, x, y, s, o); if (r) return r; }
+    o = o || {};   // o.name 'OSITA MILES' only where the film teaches whose chair it is (C05)
+    if (MK.chair) { const r = MK.chair(g, x, y, s * 0.78, o); if (r) return r; }   // the shared chair: s 1 = 600 px tall (this file's chair: 440)
     else MKB.chair(g, x, y, s, { name: o.name, cloth: '#24272D' });
     return { x, y, s, seat: [x, y - 212 * s], back: [x, y - 392 * s] };
   };

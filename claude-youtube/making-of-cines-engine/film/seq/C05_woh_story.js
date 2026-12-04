@@ -41,13 +41,14 @@
       S.cue('chalk_stroke', T.tripping, { x: 700 }); S.cue('chalk_stroke', T.removeThat, { x: 700 });
     },
     shots: [
-      { at: T.open, name: 'the film opens on a big screen: the cathedral (picture only); the chapter card; you look up', in: { type: 'wipe', dir: 'right' },
-        clips: [{ name: 'b_v32', rect: [150, 330, 1150, 501], srcIn: 4.2, audio: false }],
+      { at: T.open, name: 'the studio: the film opens on a monitor on the desk (the cathedral, picture only); the chapter card; you look up', in: { type: 'wipe', dir: 'right' },
+        clips: [{ name: 'b_v32', rect: [200, 360, 820, 357], srcIn: 4.2, audio: false }],
         draw(c) {
-          MKB.bg(c, BG); const g = c.g, t = c.t;
+          const g = c.g, t = c.t; const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: true });   // the studio: a monitor on the desk plays the film
+          MKB.rr(g, 570, 730, 80, 44, 6); MKB.ink(g, '#3D414A', 4); MKB.rr(g, 480, 760, 260, 14, 6); MKB.ink(g, '#3D414A', 3.4);
           MKB.monitor(c, c.shot.clips[0], 'b_nave');
-          MKB.hero(c, { x: 1610, y: 1010, s: 0.62, face: -1, pose: 'stand', expr: t > T.open + 1.2 ? 'hopeful' : 'surprised', look: [1, -0.45], turn: 0.4 });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'The Weight of Heaven: the story', { x: 960, y: 175, scale: 0.6 });
+          MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'stand', expr: t > T.open + 1.2 ? 'hopeful' : 'surprised', look: [1, -0.3], turn: 0.4 });
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'The Weight of Heaven: the story', { x: 1250, y: 130, scale: 0.6 });
         } },
       { at: T.kingdom, name: 'the underside of Orison with its chain (cut v32, 2:05; picture only)',
         clips: [{ name: 'b_v32', rect: [130, 150, 1660, 723], srcIn: 125.2, audio: false }],
@@ -64,7 +65,7 @@
       { at: T.wrote, name: 'an empty director\'s chair; the screenplay\'s pages fan out and the visual bible lands beside it', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 960, y: 560 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
-          MKB.authorChair(g, 400, 1000, 1.25);
+          MKB.authorChair(g, 400, 1000, 1.25, { name: 'OSITA MILES' });
           ['b_script1', 'b_script4', 'b_script3', 'b_script2'].forEach((n, i) => {   // the title page under, a page of scene 1 on top
             const k = seg(t, T.wrote + 0.3 + (3 - i) * 0.18, T.wrote + 0.9 + (3 - i) * 0.18, 'outCubic');
             MKB.photo(g, n, 830 + k * (3 - i) * 70, 170 + (1 - k) * 60, 440, 570, { rot: lerp(0, -9 + (3 - i) * 5, k), a: clamp(k * 3, 0, 1), border: 4 });
@@ -135,14 +136,14 @@
         clips: [{ name: 'b_q08a_t1', rect: [90, 170, 840, 366], srcIn: 1.0, audio: false }, { name: 'b_q08b_t2', rect: [990, 170, 840, 366], srcIn: 0.2, audio: false }],
         draw(c) {
           MKB.bg(c, DARK); const g = c.g, t = c.t;
-          MKB.clip(c, c.shot.clips[0], 'b_q08a_in', { label: 'ROUND 1' }); MKB.clip(c, c.shot.clips[1], 'b_q08b', { label: 'ROUND 2' });
+          MKB.monitor(c, c.shot.clips[0], 'b_q08a_in', { label: 'ROUND 1' }); MKB.monitor(c, c.shot.clips[1], 'b_q08b', { label: 'ROUND 2' });
           const tg = MKB.slide(t, T.written, 0.45, 160); if (tg.on) MKB.tag(g, 700, 830 + tg.d, 0.95, '≈ $10.67', 'two rounds', { a: tg.a, rot: -3 });
           STAGE.stamp(c, 1300, 820, T.wrong + 0.1, 'REFUSED', { size: 96, rot: -0.1 });
         } },
       { at: T.note, name: 'the author\'s note lands on their chair: remove what is not good; the two takes fall into the bin; you watch', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 600 },
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t;
-          const ch = MKB.authorChair(g, 300, 1000, 1.0);
+          MKB.authorChair(g, 300, 1000, 1.0, { name: 'OSITA MILES' });
           const nt = MKB.slide(t, W('note', { after: T.note }) - 0.1, 0.45, 70);   // the note, from the chair
           if (nt.on) { g.save(); g.globalAlpha *= nt.a; g.translate(300, 330 + nt.d); g.rotate(-0.04);
             MKB.rr(g, -230, -110, 460, 220, 14); MKB.ink(g, '#FFF3C4', 4.6);

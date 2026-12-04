@@ -38,7 +38,6 @@ tile() { $FF -i "$O/e_sheet_arrest.jpg" -vf "crop=480:270:$((8 + 488 * $1)):$((8
 tile 1 0 e_arrest_1.jpg      # the inspection room, wide: the steel table and the scanner
 tile 4 0 e_arrest_2.jpg      # the three handbags on the table
 tile 0 2 e_arrest_3.jpg      # the room from high up, three statues at the table
-tile 2 3 e_arrest_4.jpg      # a cell door's barred window
 
 rm -f "$O/e_sheet_airport_full.jpg" "$O/e_handbags_full.jpg"
 ls -la "$O"

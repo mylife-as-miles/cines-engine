@@ -1,6 +1,9 @@
 /* making-of staging helpers owned by team member a (see design/BUILD.md): C00 cold open, C01 hook, C02 what you'll get,
    C03 what cines-engine is, C04 build your own. Global MKA. Drawn in the kits' look (flat fills, an even ink outline,
    Nunito); everything from t, nothing random (seeded where it varies).
+     MKA.studio, MKA.desk, MKA.laptop, MKA.headphones, MKA.book, MKA.shelf, MKA.star, MKA.title: the film's one version of each now
+                                         lives in film/mk.js (MK.room, MK.desk, MK.laptop, MK.headphones, MK.book, MK.shelf, MK.star,
+                                         MK.titleLockup; design/BUILD.md "Standards (round 2)"); these names call them, unchanged
      MKA.studio(c, o)                    the studio room (wall, skirting, floor), cached; o.wall, o.floor, o.floorY
      MKA.desk(g, x, y, w, floorY)        a desk seen from the front, top at y
      MKA.laptop(g, cx, deskY, sw, o)     an open laptop on a desk; returns its screen rect; o.content(g, r), o.term (Claude Code)
@@ -8,6 +11,7 @@
      MKA.counter(g, x, y, o)             a rolling number with its label (o.value, o.k, o.fmt, o.label)
      MKA.building(g, x, y, s, o)         the repository as a building: six studio doors, the commit strip, the studio window
      MKA.book(g, x, y, s, o)             the handbook (closed, or open on its contents)
+     MKA.code(g, x, y, w, h, o)          a dark code panel; a line '$ ...' is a shell command (MK.term's grey-green mark)
      MKA.headphones, MKA.sheet, MKA.wave, MKA.pause, MKA.tick, MKA.icon, MKA.card, MKA.list, MKA.code, MKA.git,
      MKA.clipboard, MKA.question, MKA.machine, MKA.plug, MKA.lockbox, MKA.clipStill
    Times are global seconds (narration clock). */
@@ -70,58 +74,15 @@
     g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 15; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8; g.strokeStyle = col || GREEN; g.stroke(); g.restore();
   };
   // the orange "Copy this" star (as on MK.copyCard), so the viewer learns it
-  MKA.star = function (g, x, y, R, o) {
-    o = o || {}; const r = R * 0.43; g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.beginPath();
-    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; g.lineTo(rad * Math.cos(a), rad * Math.sin(a)); }
-    g.closePath(); fs(g, o.fill || '#FFE08A', o.lw || Math.max(2.4, R * 0.08)); g.restore();
-  };
+  MKA.star = (g, x, y, R, o) => MK.star(g, x, y, R, o);   // shared: film/mk.js
 
   // ------------------------------------------------------------ the studio room
-  // wall, a dado rail, skirting and a plank floor; world coordinates; cached per colour
-  MKA.studio = function (c, o) {
-    o = o || {}; const wall = o.wall || MKA.C.WALL, floor = o.floor || MKA.C.FLOOR, fy = o.floorY || 905;
-    const cv = c.cache('mka_studio|' + wall + '|' + floor + '|' + fy, (g) => {
-      g.fillStyle = wall; g.fillRect(0, 0, 1920, 1080);
-      const gr = g.createRadialGradient(960, 380, 200, 960, 480, 1300); gr.addColorStop(0, 'rgba(255,255,255,0.22)'); gr.addColorStop(1, 'rgba(120,70,30,0.16)'); g.fillStyle = gr; g.fillRect(0, 0, 1920, fy);
-      g.fillStyle = 'rgba(160,100,50,0.10)'; g.fillRect(0, fy - 230, 1920, 230);   // the lower wall, a shade darker
-      g.fillStyle = '#FFF1DA'; g.fillRect(0, fy - 242, 1920, 16); g.lineWidth = 3.4; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, fy - 242); g.lineTo(1920, fy - 242); g.moveTo(0, fy - 226); g.lineTo(1920, fy - 226); g.stroke();
-      g.fillStyle = '#FFF3DE'; g.fillRect(0, fy - 30, 1920, 30); g.beginPath(); g.moveTo(0, fy - 30); g.lineTo(1920, fy - 30); g.stroke();
-      g.fillStyle = floor; g.fillRect(0, fy, 1920, 1080 - fy);
-      g.strokeStyle = 'rgba(120,70,30,0.35)'; g.lineWidth = 3; let y = fy, h = 24, i = 0;
-      while (y < 1080) { g.beginPath(); g.moveTo(0, y); g.lineTo(1920, y); g.stroke(); for (let x = (i * 337) % 520 + 60; x < 1920; x += 520) { g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y + h); g.stroke(); } y += h; h *= 1.25; i++; }
-      g.lineWidth = 4.6; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, fy); g.lineTo(1920, fy); g.stroke();
-    });
-    c.g.drawImage(cv, 0, 0);
-    return { floorY: fy };
-  };
+  // the room (wall, a dado rail, skirting, a plank floor) is the film's one studio: MK.room / MK.studio in film/mk.js
+  MKA.studio = (c, o) => MK.room(c, o);
   // a long desk seen from the front: top at y, legs to the floor
-  MKA.desk = function (g, x, y, w, floorY, o) {
-    o = o || {}; const th = 34, col = o.color || '#C98A55', sh = o.shade || '#A96D3F';
-    g.save(); g.fillStyle = 'rgba(28,28,28,0.16)'; g.beginPath(); g.ellipse(x + w / 2, floorY + 6, w * 0.52, 16, 0, 0, Math.PI * 2); g.fill();
-    for (const lx of [x + 30, x + w - 66]) { rr(g, lx, y + th - 4, 36, floorY - y - th + 4, 6); fs(g, sh, 4); }
-    rr(g, x + 40, y + th, w - 80, 70, 6); fs(g, sh, 4);   // the apron (a drawer rail)
-    rr(g, x, y, w, th, 10); fs(g, col, 4.6);
-    g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(x + 14, y + 6, w - 28, 6);
-    g.restore();
-  };
+  MKA.desk = (g, x, y, w, floorY, o) => MK.desk(g, x, y, w, floorY, o);
   // an open laptop on a desk, screen facing us: cx centre, deskY the desk top, sw the screen width; returns the screen rect
-  MKA.laptop = function (g, cx, deskY, sw, o) {
-    o = o || {}; const sh = sw * 0.5625, b = Math.max(12, sw * 0.035), lidH = sh + 2 * b, baseH = Math.max(18, sw * 0.05);
-    const x = cx - sw / 2, y = deskY - baseH - lidH + 4;
-    g.save();
-    // the base (keyboard deck seen edge-on)
-    g.beginPath(); g.moveTo(cx - sw / 2 - b * 2.2, deskY); g.lineTo(cx + sw / 2 + b * 2.2, deskY); g.lineTo(cx + sw / 2 + b * 1.2, deskY - baseH); g.lineTo(cx - sw / 2 - b * 1.2, deskY - baseH); g.closePath(); fs(g, '#C1C1C5', 4);
-    g.beginPath(); g.moveTo(cx - sw * 0.12, deskY - 2); g.lineTo(cx + sw * 0.12, deskY - 2); g.lineWidth = 3; g.strokeStyle = '#8E8E95'; g.stroke();
-    // the lid
-    rr(g, x - b, y, sw + 2 * b, lidH, b * 0.9); fs(g, '#3A3E47', 4.6);
-    const r = { x, y: y + b, w: sw, h: sh };
-    g.save(); rr(g, r.x, r.y, r.w, r.h, 6); g.clip(); g.fillStyle = o.bg || '#11141A'; g.fillRect(r.x, r.y, r.w, r.h);
-    if (o.content) o.content(g, r);
-    const gl = g.createLinearGradient(r.x, r.y, r.x + r.w * 0.6, r.y + r.h); gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.4, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(r.x, r.y, r.w, r.h);
-    g.restore(); rr(g, r.x, r.y, r.w, r.h, 6); fs(g, null, 2.6);
-    g.beginPath(); g.arc(cx, y + b * 0.5, 3, 0, 7); g.fillStyle = '#666'; g.fill();
-    g.restore(); return r;
-  };
+  MKA.laptop = (g, cx, deskY, sw, o) => MK.laptop(g, cx, deskY, sw, o);
   // a framed poster with a name plate under it; o.title, o.dy (drop offset), o.a (alpha), o.rot
   MKA.poster = function (g, img, x, y, w, h, o) {
     o = o || {}; if (o.a === 0) return; g.save(); if (o.a != null) g.globalAlpha *= o.a;
@@ -155,13 +116,7 @@
     rr(g, -48, -58, 32, 116, 8); fs(g, '#FFF6E6', 0); rr(g, 16, -58, 32, 116, 8); fs(g, '#FFF6E6', 0); g.restore();
   };
   // headphones lying on a desk, with a label plate on the band
-  MKA.headphones = function (g, x, y, s, o) {
-    o = o || {}; g.save(); g.translate(x, y); g.scale(s, s);
-    g.beginPath(); g.arc(0, 10, 150, Math.PI * 1.08, Math.PI * 1.92); g.lineWidth = 38; g.strokeStyle = INK; g.stroke(); g.lineWidth = 28; g.strokeStyle = '#3B4150'; g.stroke();
-    for (const sd of [-1, 1]) { g.save(); g.translate(sd * 140, 40); rr(g, -46, -62, 92, 124, 40); fs(g, '#3B4150', 4.6); rr(g, -30, -44, 60, 88, 26); fs(g, TEAL, 3.4); g.restore(); }
-    if (o.label) MK.chip(g, o.label, 0, -150, { px: o.px || 52, color: ORANGE });
-    g.restore();
-  };
+  MKA.headphones = (g, x, y, s, o) => MK.headphones(g, x, y, s, o);
   // the contact sheet as a printed page: the real sheet image (4 x 3 tiles); o.tiles shows the first n tiles only
   MKA.sheet = function (g, x, y, w, o) {
     o = o || {}; const im = MK.img[o.img || 'a_sheet'], ar = im ? im.height / im.width : 810 / 1920, h = w * ar, m = w * 0.04;
@@ -185,30 +140,8 @@
   };
 
   // ------------------------------------------------------------ the handbook
-  // a hardback seen from the front, closed (o.open 0) or open on its contents (o.open 1, o.rows, o.lit); o.pages adds thickness
-  MKA.book = function (g, x, y, s, o) {
-    o = o || {}; const op = clamp(o.open || 0, 0, 1); g.save(); g.translate(x, y); g.scale(s, s);
-    const W = 300, H = 400, pg = 18 + (o.pages || 0) * 10;
-    if (op < 0.5) {   // closed, standing: the cover with the title
-      const k = 1 - op * 2; g.save(); g.scale(Math.max(0.05, k), 1);
-      rr(g, -W / 2 + pg * 0.5, -H / 2 + 8, W, H, 14); fs(g, '#FFF8EC', 4);   // the page block peeking at the side
-      for (let i = 1; i <= Math.min(6, 2 + (o.pages || 0)); i++) { g.beginPath(); g.moveTo(W / 2 + pg * 0.5 - 4, -H / 2 + 8 + i * 8); g.lineTo(W / 2 + pg * 0.5 - 4, H / 2 + 8 - i * 6); g.lineWidth = 2; g.strokeStyle = '#C9B79A'; g.stroke(); }
-      rr(g, -W / 2, -H / 2, W, H, 14); fs(g, o.color || TEAL, 4.6);
-      g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(-W / 2 + 4, -H / 2 + 4, 34, H - 8);
-      rr(g, -W / 2 + 54, -H / 2 + 70, W - 96, 150, 10); fs(g, CREAM, 3.4);
-      MKA.text(g, 'cines-', 18, -H / 2 + 118, { px: 50, w: 900, align: 'center', color: TEAL_D });
-      MKA.text(g, 'engine', 18, -H / 2 + 172, { px: 50, w: 900, align: 'center', color: TEAL_D });
-      MKA.star(g, 18, H / 2 - 92, 40);
-      g.restore();
-    } else {   // open flat, pages facing us: the contents on the right page
-      const k = (op - 0.5) * 2, PW = W * 1.9 * k + W * 0.1;
-      rr(g, -PW - 10, -H / 2 - 10, PW * 2 + 20, H + 26, 18); fs(g, o.color || TEAL, 4.6);
-      rr(g, -PW, -H / 2, PW, H, 10); fs(g, '#FFF8EC', 3.4); rr(g, 0, -H / 2, PW, H, 10); fs(g, '#FFFDF6', 3.4);
-      if (k > 0.8 && o.left) o.left(g, -PW, -H / 2, PW, H);
-      if (k > 0.8 && o.right) o.right(g, 0, -H / 2, PW, H);
-    }
-    g.restore();
-  };
+  // the handbook is the film's one book: MK.book in film/mk.js (closed, or open on its contents; o.pages adds thickness)
+  MKA.book = (g, x, y, s, o) => MK.book(g, x, y, s, o);
 
   // ------------------------------------------------------------ cards, lists, code
   // a paper card with a coloured title band; o.title, o.color, o.k (pop scale), o.rot; body(g, x, y, w, h) draws inside
@@ -263,9 +196,11 @@
       const ln = typeof ln0 === 'string' ? { text: ln0 } : ln0, lpx = ln.px || px, llh = ln.px ? ln.px * 1.5 : lh;
       if (left <= 0) break; const shown = ln.text.slice(0, Math.max(0, Math.floor(left))); left -= ln.text.length + (ln.pause || 8);
       if (ln.lit) { rr(g, x + 16, cy - 6, w - 32, llh + 4, 10); g.fillStyle = 'rgba(236,149,71,0.28)'; g.fill(); g.lineWidth = 3; g.strokeStyle = ORANGE; g.stroke(); }
-      g.font = `${ln.w || 600} ${lpx}px ${MONO}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = ln.color || (ln.text.startsWith('$') || ln.text.startsWith('>') ? '#F2C37A' : '#E8ECF2');
-      g.fillText(shown, x + 36, cy + (llh - lpx) / 2 - 2);
-      if (o.cursor && left <= 0) { const cw = g.measureText(shown).width; g.fillStyle = '#F2C37A'; g.fillRect(x + 40 + cw, cy + (llh - lpx) / 2, lpx * 0.55, lpx * 1.05); }
+      g.font = `${ln.w || 600} ${lpx}px ${MONO}`; g.textAlign = 'left'; g.textBaseline = 'top';
+      // the terminal's marks (film/mk.js THE TERMINAL): '$ ' a shell command (grey-green mark), '>' the author's words (yellow)
+      const kind = ln.color ? 'plain' : ln.text.startsWith('$ ') ? 'shell' : ln.text.startsWith('>') ? 'author' : 'plain';
+      const cw = MK.termRow(g, kind, shown, x + 36, cy + (llh - lpx) / 2 - 2, { color: ln.color });
+      if (o.cursor && left <= 0) { g.fillStyle = '#F2C37A'; g.fillRect(x + 40 + cw, cy + (llh - lpx) / 2, lpx * 0.55, lpx * 1.05); }
       cy += llh;
     }
     g.restore(); g.restore();
@@ -482,10 +417,7 @@
     g.restore();
   };
   // a wall shelf (plank and two brackets), top at y
-  MKA.shelf = function (g, x, y, w) {
-    for (const bx of [x + 60, x + w - 90]) { g.beginPath(); g.moveTo(bx, y + 26); g.lineTo(bx + 30, y + 26); g.lineTo(bx + 30, y + 100); g.closePath(); MKA.fs(g, '#8E5E3A', 3.4); }
-    MKA.rr(g, x, y, w, 28, 6); MKA.fs(g, '#B97A4B', 4.6);
-  };
+  MKA.shelf = (g, x, y, w) => MK.shelf(g, x, y, w);
 
   // ------------------------------------------------------------ the desk of chapter 1 (and chapter 4): the laptop, the three gifts
   // world coordinates on the studio; o.sheet / o.phones / o.book: drop progress 0..1 (or null to leave out), o.hero (fig options
@@ -516,9 +448,7 @@
   MKA.title = function (c, t0, k) {
     const g = c.g, t = c.t; if (k <= 0) return; const u = MKA.seg(t, t0, t0 + 0.32), e = MKA.eo(u), s = 1.25 - 0.25 * e;
     g.save(); g.globalAlpha *= Math.min(1, u * 3) * Math.min(1, k * 1.5); g.translate(960, 400 - (1 - k) * 520); g.scale(s, s);
-    MK.bigText(g, 'HOW WE MAKE FILMS', 0, -40, { px: 132, color: '#FFFFFF' });
-    MK.bigText(g, 'WITH CLAUDE', 0, 116, { px: 132, color: '#FFE08A' });
-    MK.chip(g, 'cines-engine', 0, 236, { px: 56, color: MKA.C.TEAL });
+    MK.titleLockup(g, 0, 0, 1);   // the one title lock-up (film/mk.js)
     g.restore();
   };
 

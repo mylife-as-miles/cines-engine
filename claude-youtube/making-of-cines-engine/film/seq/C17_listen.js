@@ -68,14 +68,14 @@
           const g = c.g, t = c.t;
           const plug = seg(t, T.earshot + 0.05, T.earshot + 0.4, 'inOutCubic');
           const lis = seg(t, T.earshot + 0.4, T.earshot + 0.8);
-          MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => { MKD.miniTerm(q, sx, sy, sw, sh, [], {}); if (lis > 0) { q.save(); q.globalAlpha *= lis; MKD.ear(q, sx + 120, sy + 200, 0.95, {}); MKD.envWave(q, t - 3, t + 0.4, sx + 210, sy + 120, sw - 250, 160, { now: t, color: C.TEAL, step: 12 }); q.restore(); } },
+          MKD.studio(c, { color: BG, chairOpts: { name: 'OSITA MILES' }, laptopScreen: (q, sx, sy, sw, sh) => { MKD.miniTerm(q, sx, sy, sw, sh, [], {}); if (lis > 0) { q.save(); q.globalAlpha *= lis; MKD.ear(q, sx + 120, sy + 200, 0.95, {}); MKD.envWave(q, t - 3, t + 0.4, sx + 210, sy + 120, sw - 250, 160, { now: t, color: C.TEAL, step: 12 }); q.restore(); } },
             desk: q => MKD.headphones(q, 1010, 770 - 112, 0.52, { label: 'earshot', cable: [lerp(1040, 900, plug), lerp(790, 740, plug)] }) });
           hero(c, { x: 1730, y: 1012, s: 0.64, look: [1, 0.25], turn: 0.25, blinks: [T.a + 2.6, T.cpu + 0.3] });
           // the terminal: the real check that earshot's ears load (sound.md §1)
           MKD.slideIn(g, t, T.earshot + 0.2, 0, -60, () => MKD.term(g, 960, 60, 880, 220, { t, px: 40, rows: [{ cmd: 'earshot doctor --load', at: T.earshot + 0.45, cps: 22 }] }));
           MKD.slideIn(g, t, T.free + 0.1, 60, 0, () => MK.chip(g, 'free · MIT licence', 1170, 370, { px: 44, color: C.ORANGE }));
           MKD.slideIn(g, t, T.cpu + 0.05, 60, 0, () => MK.chip(g, 'runs on the CPU', 1590, 370, { px: 44, color: C.TEAL }));
-          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'How Claude listens and makes sound', { x: 1190, y: 200, scale: 0.47 });
+          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'How Claude listens and makes sound', { x: 1225, y: 190, scale: 0.45 });   // clear of the studio shelf
         } },
       // ---------------------------------------------------------------- match: the car door's verdict
       { at: T.ask, name: 'earshot match: the Stable Audio car door, verdict strong (z +4.1)', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 900, y: 500 },

@@ -1,9 +1,14 @@
 /* making-of staging helpers owned by team member E (the added chapter B01, "A documentary built in Blender": how The Prize
    That Became a Prison is made; see design/BUILD.md and design/SCRIPT_C22.md). Global MKE.
    Drawn in the kits' look (flat fills, an even ink outline, Nunito), from t, nothing random (seeded where it varies):
-     MKE.room(c, o)                        the dark screening room (wall, floor line, a glow under a screen)
-     MKE.frame(g, name, x, y, w, h, o)     a real render in a thin frame: o.src [sx, sy, sw, sh] (a crop of the file), o.zoom about
-                                           o.fx, o.fy (0..1), o.ax / o.ay (which side a cover-crop keeps), o.over(g) drawn inside
+     MKE.room(c, o)                        the dark screening room (wall, floor line, a glow under a screen): the chapter's one
+                                           "big screen" beat; the studio itself is the film's MK.room / MK.studio
+     MKE.frame(g, name, x, y, w, h, o)     a real render as a cream-framed print (the film's standard for stills; o.bezel another
+                                           colour for the screening room's screen): o.src [sx, sy, sw, sh] (a crop of the file), o.zoom
+                                           about o.fx, o.fy (0..1), o.ax / o.ay (which side a cover-crop keeps), o.over(g) drawn inside
+     MKE.shell(g, x, y, w, h, t, rows, o)  Claude Code's window with shell commands typed in ('$', MK.termRow's shell mark)
+     MKE.note(g, x, y, s, text, o)         the author's words as a note with a tail to their chair (o.tail [x, y]); MKE.tail a tail
+     MKE.authorChair(g, x, y, s, turn)     MK.chair with its back to us (OSITA MILES), swinging round to face us as turn runs 0 to 1
      MKE.step(c, n, t0, t1)                the recipe's step number on a small clipboard, top left (the number drops in at t0, a
                                            tick lands on it just before t1)
      MKE.noise(c, x, y, w, h, a)           render noise over a frame (three seeded grains, one a frame), alpha a
@@ -314,6 +319,48 @@
       g.beginPath(); g.arc(cx, cy, r * 0.2, 0, 7); fs(g, '#6C7480', 2.5); }
     rr(g, -16, -10, 20, h + 14, 4); fs(g, '#C9CED6', 4);
     g.restore();
+  };
+
+  // ------------------------------------------------------------ a shell in Claude Code's window
+  // rows [{text, at, cps}] typed from their times, each after the film's shell mark '$' (design/BUILD.md: '>' only for the
+  // author's typed words, an orange bullet for Claude, '$' a shell command); wrapped at the window's width, continuation
+  // lines indented under the command. o.px, o.title
+  MKE.SHELL_MARK = '#9CC5A1';
+  MKE.shell = function (g, x, y, w, h, t, rows, o) {
+    o = o || {}; const px = o.px || 38, lh = px * 1.42;
+    MK.term(g, x, y, w, h, { title: o.title || 'Claude Code', lines: [] });
+    g.save(); rr(g, x + 8, y + 70, w - 16, h - 78, 14); g.clip();
+    g.font = '600 ' + px + 'px ' + MONO; g.textAlign = 'left'; g.textBaseline = 'top';
+    const cw = g.measureText('M').width, cols = Math.max(8, Math.floor((w - 80) / cw) - 2); let cy = y + 92;
+    for (const r of rows) {
+      if (t < r.at) break;
+      const wrapped = []; let cur = '';
+      for (const wd of r.text.split(' ')) { const tr = cur ? cur + ' ' + wd : wd; if (cur && tr.length > cols) { wrapped.push(cur); cur = wd; } else cur = tr; }
+      wrapped.push(cur);
+      let left = Math.floor((t - r.at) * (r.cps || 40));
+      for (let i = 0; i < wrapped.length; i++) {
+        const s = wrapped[i].slice(0, Math.max(0, left)), typing = left < wrapped[i].length;
+        let w;   // the first line carries the shell mark (MK.termRow: the film's standard '$'), the rest sit under the command
+        if (i === 0 && MK.termRow) w = MK.termRow(g, 'shell', '$ ' + s, x + 36, cy) - cw * 2;
+        else { if (i === 0) { g.fillStyle = MKE.SHELL_MARK; g.fillText('$', x + 36, cy); } g.fillStyle = '#E8ECF2'; g.fillText(s, x + 36 + cw * 2, cy); w = g.measureText(s).width; }
+        if (typing) { g.fillStyle = GOLD; g.fillRect(x + 40 + cw * 2 + w, cy + 2, px * 0.55, px * 1.05); }
+        left -= wrapped[i].length + 1; cy += lh; if (typing) break;
+      }
+    }
+    g.restore();
+  };
+
+  // ------------------------------------------------------------ the author's chair, turning its back on a screen
+  // The author is never drawn: their verdict lands on their chair (MK.chair, the film's standard, D's black director's chair).
+  // turn 0: it sits with its back to us, facing the screen behind it: we read OSITA MILES on its back. As turn runs to 1 it
+  // swings round (a squash through edge-on) and faces us: the back's unlettered side, turned away from the screen.
+  // (x, y) the feet, s MK.chair's scale. Returns MK.chair's anchors (back, seat, ...).
+  MKE.authorChair = function (g, x, y, s, turn) {
+    const u = clamp(turn || 0, 0, 1), sx = Math.max(0.04, Math.abs(Math.cos(u * Math.PI))), dx = 50 * s * u;
+    if (!MK.chair) { MKE.chairSide(g, x + dx, y, s * 1.55, lerp(1, -1, u)); return { back: [x + dx, y - 511 * s], seat: [x + dx, y - 300 * s] }; }
+    g.save(); g.translate(x + dx, 0); g.scale(sx, 1); g.translate(-(x + dx), 0);
+    const A = MK.chair(g, x + dx, y, s, { name: u < 0.5 ? 'OSITA MILES' : null });
+    g.restore(); return A;
   };
 
   // ------------------------------------------------------------ the director's chair from the side

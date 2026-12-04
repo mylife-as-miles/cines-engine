@@ -116,25 +116,29 @@
     g.beginPath(); g.moveTo(cx - 46, by - 4); g.lineTo(cx + 46, by - 4); g.lineTo(cx + 62, by + 62); g.lineTo(cx - 62, by + 62); g.closePath(); fs(g, '#4A4F59', 4);
     rr(g, cx - 170, by + 56, 340, 24, 10); fs(g, '#3D414A', 4); g.restore(); c.reset();
   };
-  // the studio (one room for the whole film): the shared MK.studio when it exists, else A's room (MKA.studio). o.screen(g, x, y, w, h)
-  // fills a monitor on the wall (o.rect); o.desk draws the desk with the laptop; o.chair [x, y, s] the author's chair. Returns anchors.
+  // the studio (one room for the whole film): MK.studio (the shared room and its furniture, by its options), plus o.screen(g, x, y, w, h)
+  // filling a monitor on the wall at o.rect. Returns MK.studio's anchors with rect.
   MKC.studio = function (c, o) {
-    o = o || {}; const g = c.g;
-    if (MK.studio) MK.studio(c, o); else if (window.MKA) MKA.studio(c); else MKC.bg(c, '#F4C98E');
+    o = o || {}; const g = c.g; let A;
+    if (MK.studio) A = MK.studio(c, o); else { if (window.MKA) MKA.studio(c); else MKC.bg(c, '#F4C98E'); A = {}; }
     const r = o.rect || [110, 110, 1200, 675];
     if (o.screen) { const [x, y, w, h] = r; rr(g, x - 22, y - 22, w + 44, h + 44, 24); fs(g, '#2E323A', 4.6); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); o.screen(g, x, y, w, h); g.restore(); g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.8; g.strokeStyle = INK; g.stroke(); }
-    let chair = null; if (o.chair) chair = MKC.authorChair(c, o.chair[0], o.chair[1], o.chair[2] || 0.7, o.chairOpts);
-    return { rect: r, chair };
+    A.rect = r; return A;
   };
-  // the studio desk: its top at y (A's desk when the shared one is missing)
+  // the studio desk: its top at y
   MKC.deskTop = function (g, x, y, w, floorY) { if (MK.desk) return MK.desk(g, x, y, w, floorY || 1000); if (window.MKA) return MKA.desk(g, x, y, w, floorY || 1000); rr(g, x, y, w, 36, 10); fs(g, '#C98A55', 4.6); };
-  // the author's chair (the author is never drawn: their decisions land on it). MK.chair when the shared one exists, else D's.
+  // the author's chair (the author is never drawn: their decisions land on it): MK.chair, o.label lettered on its back
   MKC.authorChair = function (c, x, y, s, o) {
     o = o || {}; const g = c.g;
-    if (MK.chair) return MK.chair(c, x, y, s, o);
+    if (MK.chair) return MK.chair(g, x, y, s, Object.assign({ name: o.label }, o));
     const r = MKD.chair(g, x, y, s, {});
     if (o.label) { g.save(); g.translate(r.back[0], r.back[1] - 8 * s); g.scale(s, s); MKC.text(g, o.label, 0, 0, { px: 46, weight: 900, color: '#FFFFFF', align: 'center' }); g.restore(); }
     return r;
+  };
+  // the author's "Go": the shared cursor taps (x, y) at t0
+  MKC.cursorTap = function (c, x, y, t0, o) {
+    const g = c.g; if (MK.cursorTap) return MK.cursorTap(g, x, y, c.t, t0, o);
+    return { tapped: c.t >= t0, k: c.t >= t0 ? 1 : 0 };
   };
 
   // ------------------------------------------------------------ paper

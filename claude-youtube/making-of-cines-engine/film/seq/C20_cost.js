@@ -93,8 +93,8 @@
     drop(T.image, 1, (x, y) => MKD.picClip(g, x, y + 40, 1.3, { img: 'ref_cathedral' }));
     drop(T.free, 2, (x, y) => MKD.bracket(g, x, y + 40, 1.3));
     drop(T.ear, 3, (x, y) => { const ch = MKD.chair(g, x, y + 235, 0.72, {}); MKD.headphones(g, ch.seat[0], ch.seat[1] - 196 * 0.66 + 8, 0.66, {}); });
-    drop(T.teach - 0.6, 4, (x, y) => { const pg = seg(t, T.teach, T.handbook + 0.4, 'outBack'); MKD.book(g, x, y + 200, 1.15, { thick: 60 + 22 * pg, title: 'cines-engine', w: 260, titlePx: 34 });
-      const fl = t > T.teach ? 1 - seg(t, T.teach + 0.3, T.teach + 1.4) : 0; if (fl > 0) { g.save(); g.globalAlpha *= fl; const ty = y + 200 - (60 + 22 * pg) * 1.15; MKD.rr(g, x - 150, ty - 4, 300, 26, 6); g.fillStyle = 'rgba(236,149,71,0.7)'; g.fill(); g.restore(); } });
+    // the handbook (the film's one book) turns one page thicker the way it did at the end of chapter 4: three pages, a bounce, a star
+    drop(T.teach - 0.6, 4, (x, y) => MK.bookGrow(g, x, y + 240, 0.62, 9, seg(t, T.handbook, T.handbook + 0.4), { base: true }));
     const lit = [T.go, T.image, T.free, T.ear, T.teach].filter(x => t > x - 0.1).length - 1;
     const lx = lit < 0 ? 0 : (SLOTS[lit] - 960) / 700;
     hero(c, { x: 960, y: 1060, s: 0.5, look: [Math.min(1, Math.abs(lx)), -0.9], turn: Math.abs(lx) * 0.5, face: lx < -0.05 ? -1 : 1, nod: FILM.nod(t, [T.go + 0.2, T.image + 0.2, T.free + 0.2, T.last, T.handbook + 0.2]) * 0.4, expr: t > T.teach ? 'happy' : 'neutral' });

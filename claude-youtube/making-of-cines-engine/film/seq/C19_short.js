@@ -135,9 +135,9 @@
             const by = 200 + i * 220;
             g.beginPath(); g.moveTo(gx + 200, gy); g.bezierCurveTo(gx + 380, gy, gx + 340, by, lerp(gx + 200, ex, k), by); g.lineWidth = 12; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
             if (k > 0.6) { g.save(); g.globalAlpha *= seg(k, 0.6, 1);
-              MK.chip(g, n, ex + 10, by, { px: 44, color: col, align: 'left' });
+              MK.chip(g, n, ex + 10, by, { px: i >= 2 ? 40 : 44, color: col, align: 'left', upper: i >= 2 });   // a production's name in capitals; the branch and the group as written
               MKD.text(g, lines.toLocaleString('en-GB') + ' lines', ex + 22, by + 76, { px: 48, weight: 900 });
-              MKD.book(g, 1620, by + 70, 0.9, { thick: (lines - 3600) / 1300 * 140, title: 'cines-engine', w: 340, color: col, titlePx: 36 });
+              MK.book(g, 1640, by + 100, 0.42, { base: true, pages: 9 + (lines - 4224) / 100, color: col });   // main as thick as the book on the shelf
               g.restore(); }
           });
         } },
@@ -156,20 +156,20 @@
           MKD.text(g, String(count), 1560, 300, { px: 170, weight: 900, align: 'center', color: '#FFFFFF', outline: 18 });
           MKD.text(g, 'lessons', 1560, 410, { px: 56, weight: 900, align: 'center' });
           // the book, closed, beside them
-          MKD.book(g, 1560, 860, 1.1, { thick: 60, title: 'cines-engine', w: 330 });
+          MK.book(g, 1560, 960, 0.75, { base: true, pages: 9 });
           if (t > T.yet) MKD.slideIn(g, t, T.yet, 0, -30, () => MKD.cross(g, 1720, 650, 34));
         } },
       // ---------------------------------------------------------------- on hold
       { at: T.hold, name: 'the film can on the shelf, The Weight of Heaven, paused', in: { type: 'fade', dur: 0.5 }, push: { from: 1.0, to: 1.08 },
         draw(c) {
-          const g = c.g, t = c.t; c.camera({ x: 420, y: 330, zoom: 1.8 });
-          MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []) });
+          const g = c.g, t = c.t; c.camera({ x: 470, y: 238, zoom: 3.0 });   // close on the can at the shelf's end
+          const S = MKD.studio(c, { color: BG, laptopScreen: (q, sx, sy, sw, sh) => MKD.miniTerm(q, sx, sy, sw, sh, []) });
           MKD.dim(c, 0.42);
-          // the can lit in the dim room, the pause over it
-          g.save(); const [sx, sy] = MKD.STUDIO.shelf; const cx = sx + 290, cy = sy - 36;
-          const gr = g.createRadialGradient(cx, cy, 20, cx, cy, 260); gr.addColorStop(0, 'rgba(255,236,200,0.55)'); gr.addColorStop(1, 'rgba(255,236,200,0)'); g.fillStyle = gr; g.fillRect(cx - 300, cy - 300, 600, 600); g.restore();
-          MKD.filmCan(g, cx, cy, 76, {}); MKD.slideIn(g, t, T.hold + 0.3, 0, 20, () => MK.chip(g, 'The Weight of Heaven', cx, sy + 80, { px: 40, color: '#5A5F6B' }));
-          MKD.popAt(g, t, T.holdW, cx + 90, cy - 90, () => MKD.pause(g, cx + 90, cy - 90, 44));
+          // the can (on the shelf since chapter 10) lit in the dim room, the pause over it
+          const cn = S.can, cx = cn.x, cy = cn.y;
+          g.save(); const gr = g.createRadialGradient(cx, cy, 10, cx, cy, 190); gr.addColorStop(0, 'rgba(255,236,200,0.55)'); gr.addColorStop(1, 'rgba(255,236,200,0)'); g.fillStyle = gr; g.fillRect(cx - 220, cy - 220, 440, 440); g.restore();
+          MK.filmCan(g, cx, cy, cn.s); MKD.slideIn(g, t, T.hold + 0.3, 0, 14, () => MK.nameChip(g, 'The Weight of Heaven', cx - 10, S.shelf.y + 52, { px: 24, color: '#5A5F6B' }));
+          MKD.popAt(g, t, T.holdW, cx + 30, cy - 62, () => MKD.pause(g, cx + 30, cy - 62, 24));
         } },
     ],
   });

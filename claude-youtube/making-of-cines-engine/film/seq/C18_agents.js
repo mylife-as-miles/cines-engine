@@ -41,8 +41,8 @@
     ['b3ec2da3', '24 Nov', 'Sound bibles'], ['32eb9148', '19 Nov', 'AI Film lessons in progress'],
     ['b2f384dc', '19 Nov', 'One branch per production'], ['ddc72309', '19 Nov', 'Six studios and the cines-engine skill'],
   ];
-  // the team: Seven Days of No's agents (its README): characters, sets, engine, sound, packaging, thumbnails
-  const TEAM = [['friend', 'characters'], ['coworker', 'sets'], ['boss', 'engine'], ['stranger', 'sound'], ['fb_cousin1', 'packaging'], ['fb_auntie', 'thumbnails']];
+  // the team: Seven Days of No's agents (its README): characters, sets, engine, sound, packaging, thumbnails (the film's one cast, MK.agentFaces)
+  const TEAM = MK.agentFaces.map(a => [a.who, a.role]);
   const SEATS = [[330, 600], [640, 430], [1280, 430], [1590, 600], [1450, 860], [470, 860]];
   const teamTable = (c, o) => {
     const g = c.g, t = c.t;
@@ -59,7 +59,7 @@
       g.save(); g.globalAlpha *= k; g.translate(0, (1 - k) * 40);
       if (o.files && t > o.files + i * 0.1) { const fx = x + (x < 960 ? 120 : -120), fy = y + 70; MKD.rr(g, fx - 46, fy - 30, 92, 70, 8); MKD.fs(g, '#F6D58E', 3.4); MKD.rr(g, fx - 46, fy - 42, 40, 16, 5); MKD.fs(g, '#F6D58E', 3); }
       const look = o.lookAt ? [(o.lookAt[0] - x) / 600, (o.lookAt[1] - y) / 600] : [(960 - x) / 600, (690 - y) / 400];
-      MKD.agent(c, who, x, y, 92, role, { px: 44, look, expr: o.expr || 'neutral' });
+      MK.agent(c, who, x, y, 92, role, { px: 44, look, expr: o.expr || 'neutral' });
       g.restore();
     });
   };
@@ -82,8 +82,9 @@
           const g = c.g, t = c.t; MKD.bg(c, BG);
           const t0 = T.a + 1.7, per = Math.max(0.08, (T.born + 0.2 - (t0 + 0.9)) / LOG.length), shown = clamp(Math.floor((t - (t0 + 0.9)) / per) + 1, 0, LOG.length);
           MKD.slideIn(g, t, t0 - 0.3, 0, 60, () => MKD.term(g, 70, 300, 1240, 720, { t, px: 34, rows: [{ cmd: 'git log --oneline -- .claude/skills/cines-engine', at: t0, cps: 52 }].concat(LOG.slice(0, shown).map(([h, d, s], i) => ({ text: h + '  ' + d.padEnd(7) + s, color: i === LOG.length - 1 ? C.GOLD : '#E8ECF2', lit: i === LOG.length - 1 && shown === LOG.length }))) }));
-          // the book, one page thicker per commit
-          const th = 24 + shown * 4.2; MKD.book(g, 1640, 820, 1.25, { thick: th, title: 'cines-engine', w: 330 });
+          // the book (the film's one handbook), thicker with each commit: from nothing to its thickness at the end of chapter 4
+          const pg = 9 * shown / LOG.length, bump = shown > 0 && shown < LOG.length ? Math.sin(clamp(((t - (t0 + 0.9)) / per) % 1, 0, 1) * Math.PI) * 0.03 : 0;
+          MK.book(g, 1640, 960, 0.8 * (1 + bump), { base: true, pages: pg });
           if (shown > 0) MKD.text(g, String(shown), 1640, 450, { px: 140, weight: 900, align: 'center', color: '#FFFFFF', outline: 16 });
           if (shown > 0) MKD.text(g, shown === 1 ? 'change' : 'changes', 1640, 550, { px: 52, weight: 900, align: 'center' });
           STAGE.chapterCard(c, T.a + 0.05, T.a + 1.8, 'Skills, agents and reviews', { x: 960, y: 170, scale: 0.5 });
@@ -169,7 +170,7 @@
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#F6D7B0');
           MK.screen(g, 'd_thumb_sdon', 90, 150, 640, 360, { bezel: 'frame' });
-          MK.chip(g, 'Seven Days of No', 410, 600, { px: 48, color: C.TEAL });
+          MK.nameChip(g, 'Seven Days of No', 410, 600, { px: 48, color: C.TEAL });   // a film's name: upper case
           // the chart: 6 to 8, the bar at 7.5
           const X0 = 860, Y0 = 940, Hs = 700, yv = v => Y0 - (v - 6) / 2 * Hs;
           line(g, X0, Y0, 1840, Y0, 4.6); line(g, X0, Y0, X0, yv(8.1), 4.6);
@@ -189,15 +190,14 @@
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           // the shelf of finished explainers
-          MKD.rr(g, 90, 420, 1080, 28, 6); MKD.fs(g, C.WOOD, 4.6);
+          MK.shelf(g, 90, 420, 1080);
           const up = seg(t, T.shipped + 0.1, T.shipped + 0.8, 'outBack');
           MK.screen(g, 'd_thumb_sdon', 130, 420 - 210 - 20 + (1 - up) * 500, 360, 202, { bezel: 'frame' });
           [['d_thumb_fb', 520], ['d_thumb_yc', 870]].forEach(([n, x]) => { g.save(); g.globalAlpha *= 0.5; MK.screen(g, n, x, 190, 300, 169, { bezel: 'frame' }); g.restore(); });
           // what was still short, said plainly (the third review's fixes, REVIEW_preview2.md)
           MKD.slideIn(g, t, T.gaps - 0.1, 0, 60, () => MK.doc(g, 110, 520, 1020, 500, { title: 'still short', titleColor: C.ORANGE, rows: ['day cards too brief', 'two frozen holds', 'phone screens too small', 'a busy end screen'], rowH: 84 }));
           // the author's chair: the sign-off
-          const ch = MKD.chair(g, 1440, 1012, 1.0, {});
-          MKD.popAt(g, t, T.signed + 0.1, ch.back[0], ch.back[1], () => MKD.tick(g, ch.back[0], ch.back[1] + 6, 46));
+          MK.chair(g, 1440, 1012, 1.0, { tick: seg(t, T.signed + 0.1, T.signed + 0.42) });   // the author's sign-off lands on their chair
           hero(c, { x: 1750, y: 1030, s: 0.56, face: -1, pose: t > T.signed + 0.3 ? 'clap' : 'stand', t, look: [1, 0.2], turn: 0.3, expr: t > T.signed ? 'happy' : 'neutral' });
         } },
       // ---------------------------------------------------------------- notes between sessions; the screenplay is not law
@@ -232,7 +232,7 @@
           // stop
           MKD.popAt(g, t, T.stop, 1100, 180, () => { g.save(); g.translate(1100, 180); g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(Math.cos(a) * 110, Math.sin(a) * 110); } g.closePath(); MKD.fs(g, C.RED, 5); MKD.text(g, 'STOP', 0, 4, { px: 54, weight: 900, color: '#FFFFFF', align: 'center' }); g.restore(); });
           // the note to the author's chair
-          const ch = MKD.chair(g, 1600, 760, 0.9, {});
+          const ch = MK.chair(g, 1600, 760, 0.9, {});
           const nk = seg(t, T.tell, T.tell + 0.8, 'inOutCubic');
           if (nk > 0) MKD.note(g, lerp(1120, ch.seat[0], nk), lerp(420, ch.seat[1] - 40, nk) - Math.sin(nk * Math.PI) * 140, 0.8, { rot: lerp(-0.4, 0.05, nk) });
           const toChair = t > T.tell - 0.2;
