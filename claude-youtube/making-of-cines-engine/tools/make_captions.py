@@ -2,7 +2,9 @@
 
   python3 tools/make_captions.py
       -> publish/how_we_make_films.en.srt and .vtt (one caption per spoken line, split in two where a line is long),
-         publish/chapters.txt (YouTube chapters: the cold open at 0:00, then each chapter at its first word)
+         publish/chapters.txt (YouTube chapters: the cold open at 0:00, then each chapter at its first word).
+      The films' own lines that play with their sound in the clips are captioned too, the speaker named first (CLIP_LINES,
+      placed from out/inserts.json).
 
 The script (audio/vo/script.json) has the words as written; audio/vo/words.json has the words as heard, with times.
 Each chapter's script words are lined up with its heard words (difflib on lowered words); a script word with no heard
@@ -31,6 +33,35 @@ def split(text):
     cuts = [m.end() for m in re.finditer(r'[,;:.!?] ', text)] or [m.end() for m in re.finditer(r' ', text)]
     c = min(cuts, key=lambda i: abs(i - mid))
     return [text[:c].strip(), text[c:].strip()]
+
+
+# The films' own lines that play with their own sound (out/inserts.json, audio: true), with the speaker named first, as film
+# subtitles do: (clip name, the line's start and end in the clip's source, the caption). A caption is shown only where its line
+# falls inside a sounding insert of that clip, so the same line played twice is captioned twice.
+CLIP_LINES = [
+    ('a_dw_final', 263.60, 264.55, 'Karen: Jesus Christ.'),
+    ('a_dw_final', 265.20, 266.15, "Karen: That's depressing."),
+    ('a_dw_final', 440.55, 441.00, "Stan: I don't know."),
+    ('c_fyb', 175.64, 176.32, 'Stan: Fuck you both.'),
+    ('c_shout', 20.85, 21.75, '♪ The D-Word! ♪'),
+    ('c_vnew', 12.72, 13.84, 'Stan (new voice): Anything that needs doing?'),
+    ('c_vold', 10.60, 11.54, 'Stan (old voice): Anything that needs doing?'),
+]
+
+
+def clip_captions():
+    p = os.path.join(ROOT, 'out/inserts.json')
+    if not os.path.exists(p):
+        print('no out/inserts.json (node tools/inserts.js): the films\' own lines are not captioned'); return []
+    out = []
+    for ins in json.load(open(p))['inserts']:
+        if not ins['audio']:
+            continue
+        for name, s0, s1, text in CLIP_LINES:
+            a, b = ins['t0'] + s0 - ins['srcIn'], ins['t0'] + s1 - ins['srcIn']
+            if name == ins['name'] and a < ins['t1'] and b > ins['t0']:
+                out.append([max(a, ins['t0']), min(b, ins['t1']), text])
+    return out
 
 
 def main():
@@ -71,6 +102,7 @@ def main():
             else:
                 n1 = len(parts[0].split()); m = t0[idx[min(n1, len(idx) - 1)]]
                 caps.append([a, m, parts[0]]); caps.append([m, b, parts[1]])
+    caps += clip_captions(); caps.sort(key=lambda c: c[0])
     for i, c in enumerate(caps):                                      # hold at least MINDUR, never into the next caption
         nxt = caps[i + 1][0] if i + 1 < len(caps) else c[1] + 2
         c[1] = min(max(c[1] + 0.15, c[0] + MINDUR), nxt - 0.04)
