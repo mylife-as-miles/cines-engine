@@ -29,7 +29,7 @@
     announcer: W('the announcer was made'), speakers: W('office speakers'), copy: W('copy this'),
   };
   T.next = FILM.W('each cap cut take');
-  T.beat = T.cutEnd + 0.08;   // "The D-Word!" with its own sound, in the pause after "That bar was cut."
+  T.beat = T.cutEnd + 0.28;   // "The D-Word!" with its own sound, in the pause after "That bar was cut."
   // the three pauses for the film's own sound (measured quiet: 809.32-814.98, 833.20-838.22, 851.86-856.54), each clip wholly inside, ~0.25 s of air
   T.p1 = Wend('never on it') + 0.37; T.p1End = T.some - 0.25;              // K05 "Fuck you both." (final 175.58-176.43), the laugh, the sting (178.36-)
   T.p2 = Wend('no swells') + 0.35;                                         // cue A's hook on solo piano, final 274.25-278.59, to T.mix
@@ -136,7 +136,7 @@
           MKC.text(g, 'the song as sung', X0, Y + 230, { px: 48, weight: 800, color: '#5A6472' });
         } },
       { at: T.beat, name: '"The D-Word!" as the title lands, with its own sound, in the pause', in: { type: 'cut' },
-        clips: [{ name: 'c_shout', rect: [240, 90, 1440, 810], srcIn: 20.8, audio: true, gain: -4, fade: [0.08, 0.3] }],
+        clips: [{ name: 'c_shout', rect: [240, 90, 1440, 810], srcIn: 20.8, to: 0.845, audio: true, gain: -4, fade: [0.08, 0.3] }],
         draw(c) { MKC.bg(c, SAND2); MKC.clip(c, { bezel: 'monitor' }); } },
       { at: T.stings, name: 'the wah-wah sting as a few lines of Python, its notes on a piano roll; a free synthesizer plays it', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 700, y: 560 },
         draw(c) {

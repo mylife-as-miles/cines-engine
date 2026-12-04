@@ -37,7 +37,7 @@
   // 712.68-713.60): from src 175.56 at 712.72 to src 176.44, the whole line inside the pause with almost no air either side
   // (the narration's pause is to be widened); the picture then holds the line's last frame until "Copy"
   T.fyb = T.eachEnd - 0.02;                // the picture (silent) from here
-  T.fybOn = T.eachEnd + 0.18;              // its sound from here (src 175.56)
+  T.fybOn = T.eachEnd + 0.43;              // its sound from here (src 175.56)
   T.fybOff = T.fybOn + 0.86;               // to src 176.44
   T.copyShot = Math.max(T.copy, T.fybOff + 0.02);
   const C = MKC.C, SAND = '#F2D4A8', SAND2 = '#F6E0BE', DARK = '#2B2F36', ORANGE = '#EC9547';

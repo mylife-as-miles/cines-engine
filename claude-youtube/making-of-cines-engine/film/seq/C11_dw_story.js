@@ -31,7 +31,7 @@
     chatterEnd: Wend('wordless chatter'), copy: W('copy this'), refused: W('refused'),
   };
   T.next = FILM.W('this film is drawn');
-  T.chatterOn = T.chatterEnd + 0.24;   // take 1's own sound from here, clear of "chatter"'s last syllable, until "Copy"
+  T.chatterOn = T.chatterEnd + 0.30;   // take 1's own sound from here, clear of "chatter"'s last syllable, until "Copy"
   const CHAT_END = 46.08;              // the clip ends here in the source (its next shot starts at 46.108): Piper's giggle (45.55-) ends it
   const C = MKC.C, ROSE = '#EBCFC4', ROSE2 = '#F2DCCF', DARK = '#2B2F36';
 
@@ -153,8 +153,8 @@
           MKC.hero(c, { x: 1790, y: 1020, s: 0.5, face: -1, pose: 'stand', mood: t > T.yes + 0.5 ? 'smile' : 'keen', look: t > T.says - 0.3 && t < T.yes + 0.5 ? [0.8, 0.1] : [1, -0.3], turn: 0.4, nod: FILM.nod(t, [T.yes + 0.8]) * 0.4 });
         } },
       { at: T.four, name: 'L01-L04 stay proposed, grey and struck through; take 1 plays its wordless chatter on the monitor (its own sound in the pause)', in: { type: 'cut' },
-        clips: [{ name: 'c_chatter', rect: [1010, 300, 820, 461], srcIn: CHAT_END - (T.copy - T.four), to: T.chatterOn - T.four, audio: false },
-          { name: 'c_chatter', rect: [1010, 300, 820, 461], srcIn: CHAT_END - (T.copy - T.chatterOn), from: T.chatterOn - T.four, audio: true, gain: -3, fade: [0.04, 0.08] }],
+        clips: [{ name: 'c_chatter', rect: [1010, 300, 820, 461], srcIn: CHAT_END - 0.55 - (T.chatterOn - T.four), to: T.chatterOn - T.four, audio: false },
+          { name: 'c_chatter', rect: [1010, 300, 820, 461], srcIn: CHAT_END - 0.55, from: T.chatterOn - T.four, to: T.chatterOn + 0.55 - T.four, audio: true, gain: -3, fade: [0.04, 0.08] }],   // 0.55 s, ending at src 46.08, with air on both sides
         draw(c) {
           MKC.bg(c, ROSE); const g = c.g, t = c.t;
           const L = [['L01', 'ANNOUNCER', '"Productivity pills are available at every dispenser. Side effects may include eternity."'], ['L02', 'GARY', '"Don\'t you dare. Don\'t you dare jam on me."'],
