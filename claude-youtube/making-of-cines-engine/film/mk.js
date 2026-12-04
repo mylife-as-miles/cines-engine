@@ -425,8 +425,9 @@
     g.save(); if (o.dim) g.globalAlpha *= 1 - 0.6 * clamp01(o.dim);
     g.save(); g.translate(x, y); g.scale(s, s);
     for (const sx of [-1, 1]) { lineA(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 16, INK); lineA(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 9, wood); }
-    lineA(g, -W / 2 - 6, seatY - 120, -W / 2 - 6, seatY + 40, 16, INK); lineA(g, W / 2 + 6, seatY - 120, W / 2 + 6, seatY + 40, 16, INK);
-    lineA(g, -W / 2 - 6, seatY - 120, -W / 2 - 6, seatY + 40, 9, wood); lineA(g, W / 2 + 6, seatY - 120, W / 2 + 6, seatY + 40, 9, wood);
+    // the back posts run up behind the back canvas (it hangs between them)
+    lineA(g, -W / 2 - 6, seatY - 250, -W / 2 - 6, seatY + 40, 16, INK); lineA(g, W / 2 + 6, seatY - 250, W / 2 + 6, seatY + 40, 16, INK);
+    lineA(g, -W / 2 - 6, seatY - 250, -W / 2 - 6, seatY + 40, 9, wood); lineA(g, W / 2 + 6, seatY - 250, W / 2 + 6, seatY + 40, 9, wood);
     rrc(g, -W / 2 - 20, seatY - 8, W + 40, 30, 8); fsA(g, wood, 4.6);   // arm rails
     rrc(g, -W / 2 + 6, seatY - 2, W - 12, 42, 6); fsA(g, back, 4.6);   // seat canvas
     rrc(g, -W / 2 - 18, seatY - 260, W + 36, 98, 10); fsA(g, back, 4.6);   // back canvas
