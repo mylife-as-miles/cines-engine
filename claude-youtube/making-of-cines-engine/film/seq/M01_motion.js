@@ -166,7 +166,7 @@
           line(g, -224, -500, 224, -500, 3, '#C9C2B6');
           [0.92, 0.86, 0.95, 0.7, 0, 0.9, 0.82, 0.93, 0.6].forEach((u, i) => { if (u) { rr(g, -224, -448 + i * 44, 448 * u, 14, 7); g.fillStyle = '#D9D3C9'; g.fill(); } });
           g.restore();
-          slideIn(g, t, T.mainline - 0.1, 0, -30, () => { MK.chip(g, 'main', 300, 236, { px: 48, color: C.TEAL }); MK.chip(g, 'README.md', 560, 236, { px: 44, color: '#44506A' }); });
+          slideIn(g, t, T.mainline - 0.1, 0, -30, () => { MK.chip(g, 'main', 300, 236, { px: 48, color: C.TEAL }); MK.chip(g, 'README', 540, 236, { px: 48, color: '#44506A' }); });
           // the handbook on a lectern, opening at the studio's page
           slideIn(g, t, T.plus - 0.15, 320, 0, () => {
             const bx = 1210, by = 470, op = seg(t, T.plus + 0.3, T.plus + 0.9, 'inOutCubic');

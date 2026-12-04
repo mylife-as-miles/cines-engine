@@ -84,6 +84,9 @@
     g.restore();
   }
 
+  // the stamps contact_sheet.py prints, --n 16, for a video of 13 min 32 s (it fits the 334 shots, median 2.4 s, measured next)
+  const SHEET_TIMES = ['0:25.38', '1:16.12', '2:06.88', '2:57.62', '3:48.38', '4:39.12', '5:29.88', '6:20.62', '7:11.38', '8:02.12', '8:52.88', '9:43.62', '10:34.38', '11:25.12', '12:15.88', '13:06.62'];
+
   FILM.seq({
     id: 'V01', title: 'Teach Claude a style from a video', chapter: 'Teach Claude a style from a video', from: T.a, bg: BG.cool,
     sound(S) {
@@ -171,7 +174,7 @@
           const typed = t < T.page + 0.35 ? (t - T.first) * 64 : 1e9;
           MK.term(g, 120, 70, 1500, 236, { title: 'Claude Code', titlePx: 48, px: 40, typed, cursor: t < T.page + 0.35,
             lines: ['$ python3 contact_sheet.py video.mp4 sheet.jpg --n 16', { who: 'out', text: '16 frames -> sheet.jpg (1920x1080)' }] });
-          MKJ.sheet(g, 385, 345, 1150, { n: 16 * seg(t, T.page - 0.05, T.frames + 0.7), stamps: 16 * seg(t, T.stamped - 0.1, T.time + 0.5), px: 48 });
+          MKJ.sheet(g, 385, 345, 1150, { n: 16 * seg(t, T.page - 0.05, T.frames + 0.7), stamps: 16 * seg(t, T.stamped - 0.1, T.time + 0.5), px: 48, times: SHEET_TIMES });
           hero(c, { x: 1760, y: 1040, s: 0.42, look: [1, -0.15], turn: 0.3, pose: t > T.stamped + 0.1 ? 'point' : 'stand', expr: t > T.time ? 'happy' : 'neutral', blinks: [T.first + 1.6] });
         } },
       // ---------------------------------------------------------------- 5. the measures (one of the Blender documentary's references)
@@ -211,7 +214,7 @@
         draw(c) {
           const g = c.g, t = c.t; MK.room(c);
           const ch = MK.chair(g, 330, 1012, 0.85, {});
-          slideIn(g, t, T.seven - 0.05, 0, -40, () => MK.nameChip(g, 'Seven Days of No', 1170, 130, { px: 56, color: C.ORANGE }));
+          slideIn(g, t, T.forSeven + 0.05, 0, -40, () => MK.nameChip(g, 'Seven Days of No', 1170, 130, { px: 56, color: C.ORANGE }));
           MK.cursorTap(g, ch.back[0] + 70, ch.back[1] + 10, t, T.sent, { hold: 1.0 });
           // each card comes up out of the chair to its place, and settles
           const card = (t0, x, y, w, h, fn) => {
@@ -386,7 +389,7 @@
                 text(q, s, x + 44, ry, { px: 42, w: lit ? 900 : 800, color: '#2D3340' });
                 MKA.tick(q, x + w - 64, ry, 0.85, seg(t, t0 + 0.05, t0 + 0.4)); });
             } });
-          MK.copyCard(c, 'Keep the numbers and the notes. Draw every frame yourself.', T.copy, T.watches);
+          MK.copyCard(c, 'Borrow the method, never the frame.', T.copy, T.watches);
           c.reset();
           hero(c, { x: 1750, y: 1012, s: 0.5, look: [1, -0.15], turn: 0.3, pose: t > T.build && t < T.copy ? 'point' : 'stand', expr: t > T.copy ? 'happy' : 'neutral', blinks: [T.own + 1.5, T.write + 0.5, T.copy + 1.6] });
         } },

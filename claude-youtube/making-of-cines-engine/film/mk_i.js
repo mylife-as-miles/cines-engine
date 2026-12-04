@@ -144,7 +144,11 @@ window.MKI = window.MKI || {};
     MKI.text(g, o.number || '106', x + 80, y + 230, { px: 150, weight: 700, font: SANS, color: '#FFFFFF' });
     if (src > 0) { g.save(); g.globalAlpha *= clamp(src * 2, 0, 1); g.translate(0, (1 - FILM.ease.outCubic(src)) * 30);
       if (o.lit > 0) { rr(g, x + 66, y + h - 128, w - 110, 82, 12); g.fillStyle = `rgba(236,149,71,${0.35 * o.lit})`; g.fill(); g.lineWidth = 3.4; g.strokeStyle = ORANGE; g.stroke(); }
-      MKI.text(g, o.sourceText || 'Source: the handbook', x + 84, y + h - 86, { px: 48, weight: 600, font: SANS, color: '#C9D6D8', maxW: w - 130 }); g.restore(); }
+      // the source line's place on the card, as the template lays it out: the word, then the line the client's source fills
+      // (no real source is written here: the author's videos carry no source credits on screen)
+      if (o.sourceText) MKI.text(g, o.sourceText, x + 84, y + h - 86, { px: 48, weight: 600, font: SANS, color: '#C9D6D8', maxW: w - 130 });
+      else { MKI.text(g, 'Source:', x + 84, y + h - 86, { px: 48, weight: 600, font: SANS, color: '#C9D6D8' }); rr(g, x + 280, y + h - 98, w - 380, 22, 11); g.fillStyle = 'rgba(201,214,216,0.45)'; g.fill(); }
+      g.restore(); }
   };
   // "1,000 ppm" set large on its own (centre x, y), in the template's sans; o.bad 0..1 shows the upscaler's "1.000 ppn"; o.flash 0..1 the
   // two characters it rewrote (the separator and the unit's last letter) lit red, in boxes; o.px, o.color

@@ -91,7 +91,7 @@
 
   // ---- shot 1: the building of chapter 3 (the same place and size); door 2 is Claude YouTube
   const BS = 0.88, BX = 70, BY = 1040, G = MKA.buildingGeom(BX, BY, BS), D2 = G.doors[2];
-  const OPEN_Z = 1.55, OPEN_X = 800, OPEN_Y = BY + 14 - 500 / OPEN_Z;   // your feet on the frame's 1040 line (as B01)
+  const OPEN_Z = 1.36, OPEN_X = 756, OPEN_Y = 702;   // F01's framing of the same building: all six signs inside the margins
   const inside = (g, d) => {   // inside the Claude YouTube door: a warm glow, the colour of the title card that follows
     g.fillStyle = WARM; g.fillRect(d.x, d.y, d.w, d.h);
     const gr = g.createRadialGradient(d.cx, d.y + d.h * 0.45, 4, d.cx, d.y + d.h * 0.45, d.w * 0.8); gr.addColorStop(0, 'rgba(255,248,230,0.9)'); gr.addColorStop(1, 'rgba(255,248,230,0)'); g.fillStyle = gr; g.fillRect(d.x, d.y, d.w, d.h);
@@ -192,7 +192,8 @@
           const up = seg(t, T.four - 0.2, T.four + 0.4, 'inOutCubic'), p = FILM.pop(t, T.beyond, 0.4);
           g.save(); g.globalAlpha *= p.a; g.translate(960, lerp(470, 150, up)); g.scale(p.sx * lerp(1.25, 1, up), p.sy * lerp(1.25, 1, up));
           MK.bigText(g, 'BEYOND THE ORDINARY', 0, 34, { px: 96, color: '#FFFFFF' }); g.restore();
-          const FW = 410, FH = 231, GAP = 44, X0 = (1920 - (4 * FW + 3 * GAP)) / 2, FY = 330;
+          const FW = 392, FH = 221, GAP = 40,   // (the row stays 60 px inside the frame under the 1.03 push)
+          X0 = (1920 - (4 * FW + 3 * GAP)) / 2, FY = 330;
           let cur = -1;
           VIDS.forEach((v, i) => {
             const t0 = v.t() - 0.1; if (t < t0) return; cur = i;
@@ -226,7 +227,7 @@
             g.restore();
           }
           ruler(g, WX, WY + WH + 60, WW, seg(t, T.real + 0.3, T.real + 0.6));
-          slideIn(g, t, T.notgen + 0.1, 0, 30, () => MK.chip(g, 'recorded · not generated', 880, 905, { px: 48, color: C.TEAL_D }));
+          // (no provenance chip under the take: the voice says it, and the author's videos carry no such tags)
           // final: a padlock closes on it; every timing: a clock rides along it
           if (t > T.final) { const k = seg(t, T.final, T.final + 0.35, 'outBack'); g.save(); g.globalAlpha *= clamp(k * 3, 0, 1); MK.padlock(g, WX - 20, WY - 46, 0.62, seg(t, T.final + 0.15, T.final + 0.45, 'outCubic')); g.restore(); }
           if (t > T.sets - 0.1) {

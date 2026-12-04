@@ -67,11 +67,11 @@
 
   // ---- the building of chapter 3, as a strip of its six doors
   const BS = 0.88, BX = 70, BY = 1040, G = MKA.buildingGeom(BX, BY, BS), D0 = G.doors[0], Z0 = 1.36, CX0 = 756, CY0 = 702;
-  const doorInside = (g, d) => {   // inside the Claude Film door: a dark room, three prints' glow on its far wall
+  const doorInside = (g, d) => {   // inside the Claude Film door: a dark room, the three films' own frames small on its far wall
     g.fillStyle = '#3B3338'; g.fillRect(d.x, d.y, d.w, d.h);
     const gr = g.createRadialGradient(d.cx, d.y + d.h * 0.42, 2, d.cx, d.y + d.h * 0.42, d.w * 0.8); gr.addColorStop(0, 'rgba(255,214,170,0.45)'); gr.addColorStop(1, 'rgba(255,214,170,0)');
     g.fillStyle = gr; g.fillRect(d.x, d.y, d.w, d.h);
-    const pw = d.w * 0.25, ph = pw * 0.56; for (let i = 0; i < 3; i++) { const px = d.x + d.w * (0.08 + i * 0.31), py = d.y + d.h * 0.36; g.fillStyle = '#F3E3C8'; g.fillRect(px - 1.5, py - 1.5, pw + 3, ph + 3); g.fillStyle = ['#463A33', '#5D6E7A', '#2E3A4E'][i]; g.fillRect(px, py, pw, ph); }
+    const pw = d.w * 0.25, ph = pw * 0.56; for (let i = 0; i < 3; i++) { const px = d.x + d.w * (0.08 + i * 0.31), py = d.y + d.h * 0.36; g.fillStyle = '#F3E3C8'; g.fillRect(px - 1.5, py - 1.5, pw + 3, ph + 3); const im = MK.img[['g_otm_hands', 'g_ap_counter', 'g_ld_pillow'][i]]; if (im) MK.drawImg(g, im, px, py, pw, ph, 'cover'); else { g.fillStyle = '#463A33'; g.fillRect(px, py, pw, ph); } }
     g.fillStyle = '#5A4036'; g.fillRect(d.x, d.y + d.h * 0.8, d.w, d.h * 0.2);
   };
 
@@ -103,7 +103,7 @@
       rise(g, t, o.appear ? o.chips[r] : -1e9, () => MK.chip(g, '4 Gemini · 1 ElevenLabs', T3X, y + AUD.h + 52, { px: 48, color: C.SLATE }), 20);
     });
   };
-  // Long Distance's take L007 ("I love this one.", his): 2.549 s; the film's own mouth steps for it, 12 a second (audio/voice_env.js)
+  // Long Distance's take L007 (his line; its words are never on screen): 2.549 s; the film's own mouth steps for it, 12 a second (audio/voice_env.js)
   const L007 = 2.549, ENV = [1, 1, 2, 2, 2, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0];
   // Long Distance's score: take T2 (72.72 s), its two cues (score_plan.json), the film 8 min 37 s
   const T2 = 72.725, FILM_S = 517, CUES = [['M01', 1.0, 197.5, 225.5], ['M02', 46.22, 477.0, 503.5]];
@@ -134,7 +134,9 @@
           MKA.building(g, BX, BY, BS, { open: { 0: op }, lit: on ? [0] : [], inside: { 0: doorInside },
             window: (gg, r) => { const k = r.w / 1920; gg.save(); gg.translate(r.x, r.y - 340 * k); gg.scale(k, k); MKA.studio(c); gg.restore(); } });
           // you, on the pavement beside the door, turn to it as it opens
-          hero(c, { x: 300, y: BY + 12, s: 0.27, face: -1, pose: on ? 'point' : 'stand', expr: on ? 'happy' : 'neutral', look: [-1, -0.2], turn: 0.3, blinks: [T.a + 1.2] });
+          // you point as the door opens, then walk in through it before the camera follows (no arm across the doorway in the push)
+          const wk = FILM.walk(t, T.drawn + 0.55, T.code - 0.3, 300, D0.cx + 18, { s: 0.27 }), inn = seg(t, T.code - 0.55, T.code - 0.3);
+          if (inn < 1) hero(c, { x: wk.x, y: BY + 12, s: 0.27, face: -1, pose: wk.moving ? 'walk' : (on ? 'point' : 'stand'), walk: wk.walk, expr: on ? 'happy' : 'neutral', look: [-1, -0.2], turn: 0.3, alpha: 1 - inn, blinks: [T.a + 1.2] });
           c.reset(); STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'Animated shorts made in code');
         } },
       // ---------------------------------------------------------------- the three films
@@ -193,7 +195,7 @@
       { at: T.forOTM, name: 'three judge windows (story, buildability, craft); the scores roll under the columns, 125.5 · 107 · 113; Negative Space lifts with a star; the chair ticks', in: 'cut', push: { from: 1.0, to: 1.02, x: 700, y: 500 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#ECE4D6');
-          const B = board(g, 70, 70, 1100);
+          const B = board(g, 90, 70, 1100);   // (x 90: the 1.02 push keeps it 60 px from the edge)
           // the judges: fresh Claude windows, each with its brief on a chip
           ['story', 'buildability', 'craft'].forEach((role, i) => {
             const y = 150 + i * 270, t0 = T.judges + i * 0.15;
@@ -343,7 +345,7 @@
             const w = Wt * clamp(u, 0, 1) + ext * clamp(ue, 0, 1);
             MK.rr(g, X0, 510, Math.max(28, w), 96, 14); MK.fs(g, C.YELLOW, 3.4);
             if (ue > 0) { g.save(); MK.rr(g, X0, 510, w, 96, 14); g.clip(); g.fillStyle = 'rgba(236,149,71,0.55)'; g.fillRect(X0 + Wt, 510, ext, 96); g.restore(); MK.rr(g, X0, 510, w, 96, 14); MK.fs(g, null, 3.4); }
-            g.save(); MK.rr(g, X0, 510, Math.max(28, w), 96, 14); g.clip(); MK.text(g, 'I love this one.', X0 + 36, 559, { px: 60, w: 800, color: INK }); g.restore();
+            g.save(); MK.rr(g, X0, 510, Math.max(28, w), 96, 14); g.clip(); MK.text(g, '…', X0 + 36, 559, { px: 60, w: 800, color: INK });   // (its words stay off screen: only the take's length) g.restore();
             const ph = X0 + w; if (u < 1 || ue < 1) { MK.line(g, ph, 180, ph, 626, 6, C.RED); g.beginPath(); g.arc(ph, 180, 11, 0, 7); MK.fs(g, C.RED, 3); }
           }
           // the brackets: the take, and the hold after it
