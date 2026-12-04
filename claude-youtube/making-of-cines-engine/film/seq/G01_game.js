@@ -262,7 +262,7 @@
           hero(c, { x: 1740, y: 1044, s: 0.56, look: [1, -0.75], turn: 0.35, pose: 'think', expr: t > T.fast ? 'surprised' : 'neutral', blinks: [T.true1 + 0.9] });
         } },
       // ---------------------------------------------------------------- C23_06 no graphics card: 1.5 frames a second
-      { at: T.nocard, name: 'the small machine, its graphics slot empty: 174 MB to load, 1.5 frames a second, a screenshot timing out, about 1,800 frames for 75 s; the flags', in: 'cut', push: { from: 1.0, to: 1.03, x: 1000, y: 520 },
+      { at: T.nocard, name: 'the small machine, its graphics slot empty: 174 MB to load, 1.5 frames a second, a screenshot timing out, about 1,800 frames for 75 s; the flags', in: 'cut', push: { from: 1.0, to: 1.02, x: 1000, y: 520 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           const pul = 0.5 + 0.5 * Math.sin((t - T.nocard) * 8);
@@ -270,7 +270,7 @@
           chipIn(g, t, T.nocard + 0.2, 'no graphics card', 418, 476, { color: C.RED });            // on the empty slot
           // the browser's launch flags: draw on the processor (swiftshader), lit once all three are in
           chipIn(g, t, T.nocard + 0.35, 'launch flags', 80, 650, { color: C.SLATE, align: 'left', dy: 20 });
-          MKD.term(g, 80, 692, 860, 300, { t, px: 44, rows: [{ text: '--use-angle=swiftshader', at: T.nocard + 0.5, color: '#E8ECF2', lit: t > T.nocard + 1.2 }, { text: '--enable-unsafe-swiftshader', at: T.nocard + 0.75, color: '#E8ECF2' }, { text: '--ignore-gpu-blocklist', at: T.nocard + 1.0, color: '#E8ECF2' }] });
+          MKD.term(g, 80, 692, 790, 300, { t, px: 44, rows: [{ text: '--use-angle=swiftshader', at: T.nocard + 0.5, color: '#E8ECF2', lit: t > T.nocard + 1.2 }, { text: '--enable-unsafe-swiftshader', at: T.nocard + 0.75, color: '#E8ECF2' }, { text: '--ignore-gpu-blocklist', at: T.nocard + 1.0, color: '#E8ECF2' }] });
           // loading
           MKD.card(g, 890, 120, 950, 176, {});
           text(g, '174 MB to load', 920, 172, { px: 52, weight: 900 }); text(g, 'about 3 min', 1810, 172, { px: 48, weight: 800, color: '#4A4F59', align: 'right' });
@@ -370,9 +370,9 @@
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           const kt = T.kokoro + 0.1, k2 = kt + 50 / 90;
-          MKD.term(g, 80, 150, 1500, 300, { t, px: 44, rows: [{ who: 'shell', text: 'python tools/narrate_kokoro.py <kokoro-v1.0.onnx>', at: kt, cps: 90 },
+          MKD.term(g, 80, 164, 1500, 300, { t, px: 44, rows: [{ who: 'shell', text: 'python tools/narrate_kokoro.py <kokoro-v1.0.onnx>', at: kt, cps: 90 },
             { text: '\u00a0\u00a0<voices-v1.0.bin>', at: k2, color: '#E8ECF2' }, { text: '\u00a0\u00a0--voice bm_lewis --speed 1.1 --set working', at: k2 + 0.12, color: '#E8ECF2', lit: t > T.kokoro + 1.0 }] });
-          TAKES.forEach(([id, dur], i) => slideIn(g, t, T.kokoro + 1.15 + i * 0.3, -90, 0, () => MKF.take(g, 80, 500 + i * 100, id, dur, { pps: 190, durText: dur.toFixed(3) + ' s' })));
+          TAKES.forEach(([id, dur], i) => slideIn(g, t, T.kokoro + 1.15 + i * 0.3, -90, 0, () => MKF.take(g, 80, 510 + i * 100, id, dur, { pps: 190, durText: dur.toFixed(3) + ' s' })));
           chipIn(g, t, T.kokoro + 0.6, 'Kokoro · bm_lewis', 1370, 520, { color: C.TEAL_D, dx: 60, dy: 0 });
           chipIn(g, t, T.free + 0.2, 'free', 1250, 630, { color: C.ORANGE, px: 56, dx: 60, dy: 0 });
           chipIn(g, t, T.local, 'local', 1450, 630, { color: C.TEAL, px: 56, dx: 60, dy: 0 });
@@ -447,7 +447,7 @@
           });
           MKF.rail(c, 3, T.canvas);
         } },
-      { at: T.file, name: 'one file per scene (s1.js to s7.js); in s4.js, K.cue(\'L19\') lights and a thread runs to line L19 on the ruler and on to its picture', in: { type: 'cut' }, push: { from: 1.0, to: 1.035, x: 800, y: 560 },
+      { at: T.file, name: 'one file per scene (s1.js to s7.js); in s4.js, K.cue(\'L19\') lights and a thread runs to line L19 on the ruler and on to its picture', in: { type: 'cut' }, push: { from: 1.0, to: 1.025, x: 800, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, SAND);
           const s4 = seg(t, T.file + 0.75, T.file + 1.05);
@@ -455,7 +455,7 @@
           // film/scenes/s4.js, two of its lines (the strike, the second shot of line L19)
           const LN = "  const lt = t - sh.a, d = sh.b - sh.a, L19 = K.cue('L19');", TOK = "K.cue('L19')";
           if (s4 > 0) {
-            g.save(); g.globalAlpha *= s4; MKA.code(g, 80, 246, 1296, 170, { px: 34, lines: [{ text: 'function shotStrike(x, t, sh) {', color: '#B9C3D0' }, { text: LN }] });
+            g.save(); g.globalAlpha *= s4; MKA.code(g, 80, 246, 1284, 170, { px: 34, lines: [{ text: 'function shotStrike(x, t, sh) {', color: '#B9C3D0' }, { text: LN }] });
             g.font = '600 34px ' + MKD.MONO; const px0 = 80 + 36 + g.measureText(LN.slice(0, LN.indexOf(TOK))).width, tw = g.measureText(TOK).width, lk = seg(t, T.beat, T.beat + 0.3);
             if (lk > 0) { rr(g, px0 - 8, 246 + 30 + 51 + 2, tw + 16, 48, 10); g.fillStyle = 'rgba(236,149,71,' + 0.32 * lk + ')'; g.fill(); g.lineWidth = 4; g.strokeStyle = C.ORANGE; g.stroke(); }
             g.restore();
@@ -463,14 +463,14 @@
             slideIn(g, t, T.beat + 0.1, 0, -30, () => { line(g, px0 + tw / 2, 246 + 30 + 51 + 52, 420, 470, 5, C.ORANGE); rr(g, 130 + 8, 470 + 10, 580, 110, 18); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rr(g, 130, 470, 580, 110, 18); fs(g, '#1F232B', 4.6); rr(g, 130, 470, 580, 110, 18); g.lineWidth = 5; g.strokeStyle = C.ORANGE; g.stroke();
               text(g, TOK, 420, 528, { px: 64, weight: 700, mono: true, color: '#F2C37A', align: 'center' }); });
           }
-          const R = MKF.ruler(g, 80, 720, 1500, { k: 0, lit: t > T.beat + 0.5 ? 19 : null, hs: 50, h: 84 });
+          const R = MKF.ruler(g, 80, 720, 1440, { k: 0, lit: t > T.beat + 0.5 ? 19 : null, hs: 50, h: 84 });
           const [x0, x1] = R.lineX(19), bx = (x0 + x1) / 2;
           slideIn(g, t, T.beat + 0.6, 0, 20, () => { line(g, bx, 720 + R.H + 12, bx, 902, 5, C.ORANGE); MK.chip(g, 'line L19', bx, 930, { px: 48, color: C.ORANGE }); });
           // the picture that line carries, and the thread that ties them
           const pk = seg(t, T.line - 0.1, T.line + 0.3);
           MKF.thread(g, [[600, 584], [bx - 30, 650], [bx, 708]], seg(t, T.beat + 0.35, T.beat + 0.8), { color: C.RED });
-          MKF.thread(g, [[bx, 708], [bx + 250, 600], [1180, 520], [1390, 430]], seg(t, T.line - 0.3, T.line + 0.35), { color: C.RED });
-          if (pk > 0) MKF.pic(g, 'f_burn', 1380, 250, 420, 236, { a: pk, zoom: 1 + 0.04 * seg(t, T.line, T.next) });
+          MKF.thread(g, [[bx, 708], [bx + 250, 600], [1180, 520], [1412, 430]], seg(t, T.line - 0.3, T.line + 0.35), { color: C.RED });
+          if (pk > 0) MKF.pic(g, 'f_burn', 1402, 252, 410, 231, { a: pk, zoom: 1 + 0.04 * seg(t, T.line, T.next) });
           hero(c, { x: 1745, y: 1044, s: 0.5, look: t > T.line - 0.2 ? [1, -0.75] : [1, -0.35], turn: 0.4, pose: t > T.beat + 0.2 ? 'point' : 'stand', blinks: [T.file + 1.2] });   // on the floor, right of the ruler
           MKF.rail(c, 3);
         } },
@@ -480,7 +480,7 @@
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           g.save(); g.beginPath(); g.rect(1590, -40, 400, 1200); g.clip(); MKA.sky(g); g.restore(); line(g, 1590, -40, 1590, 1120, 7, C.INK);   // outside the building: the locked box of chapter 4
           MKA.lockbox(g, 1745, 930, 0.72); MK.chip(g, 'keys', 1745, 740, { px: 48, color: '#6E5893' });
-          MKD.term(g, 80, 150, 1420, 240, { t, px: 44, rows: [{ who: 'shell', text: 'python tools/narrate_elevenlabs.py <voice_id>', at: T.next + 0.1, cps: 80, lit: t > T.next + 0.95 },
+          MKD.term(g, 80, 160, 1420, 236, { t, px: 44, rows: [{ who: 'shell', text: 'python tools/narrate_elevenlabs.py <voice_id>', at: T.next + 0.1, cps: 80, lit: t > T.next + 0.95 },
             { text: '\u00a0\u00a0--model eleven_v4 --tempo 1.06', at: T.next + 0.1 + 47 / 80, color: '#E8ECF2' }] });
           // the bundle: the two lines before, the line, the one after, held by a paperclip on its left edge
           slideIn(g, t, T.next + 0.5, -80, 0, () => {
@@ -586,27 +586,27 @@
           MKF.rail(c, 7);
         } },
       // ---------------------------------------------------------------- C23_19 the render: a browser with no window
-      { at: T.last, name: 'look first (a frame, a contact sheet of Scene 6), then export.js: a windowless browser draws every frame, four workers, ffmpeg joins 5,794 frames; the title lands', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 600 },
+      { at: T.last, name: 'look first (a frame, a contact sheet of Scene 6), then export.js: a windowless browser draws every frame, four workers, ffmpeg joins 5,794 frames; the title lands', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 600 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           const tx = T.browser + 0.25, p = seg(t, T.nowin + 0.25, T.copy - 0.55), done = p >= 1;
-          MKD.term(g, 80, 150, 1360, 300, { t, px: 44, rows: [{ who: 'shell', text: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { who: 'shell', text: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
+          MKD.term(g, 80, 150, 1360, 360, { t, px: 44, rows: [{ who: 'shell', text: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { who: 'shell', text: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
             { who: 'shell', text: 'node tools/export.js out/crownfall-intro.mp4 --workers 4', at: tx, cps: 90, lit: t > tx + 0.7 }] });
-          slideIn(g, t, T.last + 0.95, 80, 0, () => MKF.pic(g, 'f_s6_strip', 1460, 182, 380, 215, { b: 10, rot: 0.02 }));
+          slideIn(g, t, T.last + 0.95, 80, 0, () => MKF.pic(g, 'f_s6_strip', 1464, 186, 350, 197, { b: 10, rot: 0.02 }));
           // the windowless browser: only its canvas is real
           const IM = ['f_triptych', 'f_burn', 'f_chess', 'f_title'], fi = Math.floor(p * 23.99);
-          MKF.ghost(g, 80, 510, 500, 366, { t, content: (q, r) => { if (p > 0) MK.drawImg(q, MK.img[done ? 'f_title' : IM[fi % 4]], r.x, r.y, r.w, r.h, 'cover'); } });
-          MK.chip(g, 'headless browser', 330, 926, { px: 48, color: C.SLATE });
+          MKF.ghost(g, 80, 540, 500, 330, { t, content: (q, r) => { if (p > 0) MK.drawImg(q, MK.img[done ? 'f_title' : IM[fi % 4]], r.x, r.y, r.w, r.h, 'cover'); } });
+          MK.chip(g, 'headless browser', 330, 920, { px: 48, color: C.SLATE });
           // frames stream to the four workers' encoders
-          if (p > 0 && !done) for (let i = 0; i < 3; i++) { const u = ((t * 2.2 + i / 3) % 1), x = lerp(590, 668, u); g.save(); g.globalAlpha *= Math.sin(u * Math.PI); rr(g, x - 26, 674 + (i - 1) * 8, 52, 32, 5); fs(g, '#FFF6E6', 3); g.restore(); }
-          MKD.card(g, 700, 510, 560, 366, { title: 'four workers', band: C.TEAL_D, bandH: 76, titlePx: 48 });
+          if (p > 0 && !done) for (let i = 0; i < 3; i++) { const u = ((t * 2.2 + i / 3) % 1), x = lerp(590, 668, u); g.save(); g.globalAlpha *= Math.sin(u * Math.PI); rr(g, x - 26, 689 + (i - 1) * 8, 52, 32, 5); fs(g, '#FFF6E6', 3); g.restore(); }
+          MKD.card(g, 700, 540, 560, 330, { title: 'four workers', band: C.TEAL_D, bandH: 76, titlePx: 48 });
           // four bars, one a worker, each filling with its share of the frames (export.js splits the film in four)
           const per = [1449, 1449, 1449, 1447]; let sum = 0;
-          per.forEach((nf, i) => { const pi = clamp(p * (1.08 - i * 0.025), 0, 1), y = 614 + i * 64; sum += Math.round(nf * pi); rr(g, 730, y, 500, 40, 20); fs(g, '#E7ECEF', 3.4); if (pi > 0.04) { rr(g, 730, y, 500 * pi, 40, 20); fs(g, C.ORANGE, 3.4); } });
-          MKD.arrow(g, 1274, 700, 1344, 700, { color: C.ORANGE, lw: 9, head: 30 }); MK.chip(g, 'ffmpeg', 1440, 590, { px: 48, color: C.SLATE });
+          per.forEach((nf, i) => { const pi = clamp(p * (1.08 - i * 0.025), 0, 1), y = 632 + i * 58; sum += Math.round(nf * pi); rr(g, 730, y, 500, 40, 20); fs(g, '#E7ECEF', 3.4); if (pi > 0.04) { rr(g, 730, y, 500 * pi, 40, 20); fs(g, C.ORANGE, 3.4); } });
+          MKD.arrow(g, 1274, 705, 1344, 705, { color: C.ORANGE, lw: 9, head: 30 }); MK.chip(g, 'ffmpeg', 1440, 600, { px: 48, color: C.SLATE });
           // the film that comes out
-          if (done) MKF.pic(g, 'f_title', 1364, 650, 470, 264, { b: 12, a: seg(t, T.copy - 0.55, T.copy - 0.3) }); else { g.save(); g.setLineDash([18, 14]); rr(g, 1364, 650, 470, 264, 10); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.5)'; g.stroke(); g.restore(); }
-          slideIn(g, t, T.nowin + 0.25, 0, 30, () => { const s = (done ? 5794 : sum).toLocaleString('en-GB'); const w = MKD.text(g, s, 700, 966, { px: 84, weight: 900, color: C.INK }); text(g, 'frames', 700 + w + 20, 974, { px: 56, weight: 900, color: '#4A4F59' }); });
+          if (done) MKF.pic(g, 'f_title', 1364, 660, 450, 253, { b: 12, a: seg(t, T.copy - 0.55, T.copy - 0.3) }); else { g.save(); g.setLineDash([18, 14]); rr(g, 1364, 660, 450, 253, 10); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.5)'; g.stroke(); g.restore(); }
+          slideIn(g, t, T.nowin + 0.25, 0, 30, () => { const s = (done ? 5794 : sum).toLocaleString('en-GB'); const w = MKD.text(g, s, 700, 954, { px: 84, weight: 900, color: C.INK }); text(g, 'frames', 700 + w + 20, 962, { px: 56, weight: 900, color: '#4A4F59' }); });
           MKF.rail(c, 8, T.last);
         } },
       // ---------------------------------------------------------------- C23_20 copy this: the line slides, the picture follows
