@@ -13,7 +13,7 @@
                                            tick lands on it just before t1)
      MKE.noise(c, x, y, w, h, a)           render noise over a frame (three seeded grains, one a frame), alpha a
      MKE.stopwatch, MKE.fileIcon, MKE.tag, MKE.ghostWindow, MKE.trolley, MKE.checkDesk, MKE.queuePost, MKE.mailbox,
-     MKE.filmStrip, MKE.ruler, MKE.cam, MKE.topFigure, MKE.dots (a dotted camera path), MKE.beat (the animated moments, as
+     MKE.filmStrip (o.lock: frosted frames under a padlock, for the references we may not show), MKE.lock, MKE.withheld, MKE.ruler, MKE.cam, MKE.topFigure, MKE.dots (a dotted camera path), MKE.beat (the animated moments, as
      icons), MKE.gpu, MKE.chairSide, MKE.chart (the critics' scores), MKE.prints (a stack of frames)
    Media names are prefixed e_ (registered by the sequence with MK.add; made by tools/media/e.sh from git). */
 (function () {
@@ -42,6 +42,28 @@
   }
   MKE.rr = rr; MKE.fs = fs; MKE.poly = poly; MKE.line = line; MKE.text = text;
   // a slide-and-fade in at t0 from (dx, dy) px away (no squash pop); returns false before t0
+  // "not shown" (the whole-film review's standard, after C07's padlocked shelf): withheld frames are frosted, with a padlock,
+  // never grey blanks or hatching. MKE.lock is the film's padlock (MKB.padlock) with a drawing of its own as a stand-in;
+  // MKE.withheld(g, x, y, w, h, o) a frosted card with the padlock (MKB.withheld when present; o.shut, o.a, o.lockS);
+  // MKE.frostCard(g, x, y, w, h, r) the frosted card alone (the caller places a small padlock on it)
+  function frost(g, x, y, w, h) {
+    g.save(); g.clip(); g.fillStyle = '#E4E9EF'; g.fillRect(x, y, w, h);
+    const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(255,255,255,0.85)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.2)'); gr.addColorStop(1, 'rgba(255,255,255,0.65)');
+    g.fillStyle = gr; g.fillRect(x, y, w, h); g.restore();
+  }
+  MKE.lock = function (g, x, y, s, shut, a) {
+    if (window.MKB && MKB.padlock) return MKB.padlock(g, x, y, s, shut, a);
+    g.save(); g.translate(x, y); g.scale(s, s); if (a != null) g.globalAlpha *= a; const lift = (1 - (shut == null ? 1 : shut)) * 34;
+    g.beginPath(); g.moveTo(-42, -10 - lift); g.lineTo(-42, -60 - lift); g.arc(0, -60 - lift, 42, Math.PI, 0); g.lineTo(42, -10 - lift * 0.2); g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 16; g.strokeStyle = '#B8BEC6'; g.stroke();
+    rr(g, -76, -20, 152, 120, 18); fs(g, '#F2B84B', 4.6); g.beginPath(); g.arc(0, 30, 14, 0, 7); g.fillStyle = INK; g.fill(); g.fillRect(-5, 30, 10, 34); g.restore();
+  };
+  MKE.frostCard = function (g, x, y, w, h, r) { r = r == null ? 12 : r; rr(g, x + 7, y + 9, w, h, r); g.fillStyle = 'rgba(28,28,28,0.16)'; g.fill(); rr(g, x, y, w, h, r); frost(g, x, y, w, h); rr(g, x, y, w, h, r); fs(g, null, 4.6); };
+  MKE.withheld = function (g, x, y, w, h, o) {
+    o = o || {}; if (window.MKB && MKB.withheld) return MKB.withheld(g, x, y, w, h, o);
+    g.save(); if (o.a != null) g.globalAlpha *= o.a; rr(g, x + 8, y + 10, w, h, 16); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill();
+    rr(g, x, y, w, h, 16); frost(g, x, y, w, h); rr(g, x, y, w, h, 16); fs(g, null, 4.6);
+    const ls = o.lockS || h / 300; MKE.lock(g, x + w / 2, y + h / 2 + 22 * ls, ls, o.shut == null ? 1 : o.shut); g.restore();
+  };
   MKE.slideIn = function (g, t, t0, dx, dy, fn, d) { if (t < t0) return false; const k = seg(t, t0, t0 + (d || 0.4), 'outCubic'); g.save(); g.globalAlpha *= clamp(k * 1.8, 0, 1); g.translate((1 - k) * dx, (1 - k) * dy); fn(k); g.restore(); return true; };
   // wrap a sentence into lines of at most maxW px at the given font
   MKE.wrap = function (g, s, px, maxW, o) {
@@ -225,7 +247,8 @@
     rr(g, x + w * 0.14, y + 22, w * 0.72, 16, 8); fs(g, '#3D414A', 3);
     text(g, name, x + w / 2, y + h * 0.62, { px: o.px || 48, mono: true, weight: 700, align: 'center', maxW: w - 40 });
   };
-  // a strip of film: o.n frames (blank grey), o.k unrolls it from the left, o.numbers numbers them from o.from, o.play a play mark
+  // a strip of film: o.n frames (blank grey; frosted under a padlock with o.lock 0..1, o.shut, o.lockS), o.k unrolls it from the
+  // left, o.numbers numbers them from o.from, o.play a play mark
   MKE.filmStrip = function (g, x, y, w, h, o) {
     o = o || {}; const n = o.n || 8, k = o.k == null ? 1 : clamp(o.k, 0, 1); if (k <= 0) return;
     g.save(); g.beginPath(); g.rect(x - 8, y - 8, (w + 16) * k, h + 40); g.clip();
@@ -233,9 +256,10 @@
     rr(g, x, y, w, h, 8); fs(g, '#23262D', 4.6);
     const m = h * 0.17, fw = (w - 16) / n;
     for (let i = 0; i < n; i++) { const fx = x + 8 + i * fw;
-      rr(g, fx + 5, y + m, fw - 10, h - 2 * m, 4); g.fillStyle = o.frame || '#8E949E'; g.fill();
+      rr(g, fx + 5, y + m, fw - 10, h - 2 * m, 4); if (o.lock != null) frost(g, fx + 5, y + m, fw - 10, h - 2 * m); else { g.fillStyle = o.frame || '#8E949E'; g.fill(); }
       for (let j = 0; j < 3; j++) { const hx = fx + fw * (j + 0.5) / 3 - 6; g.fillStyle = '#E8ECF2'; rr(g, hx, y + m * 0.28, 12, m * 0.44, 2); g.fill(); rr(g, hx, y + h - m * 0.72, 12, m * 0.44, 2); g.fill(); }
       if (o.numbers) text(g, String((o.from || 1) + i), fx + fw / 2, y + h / 2 + 2, { px: Math.round(Math.min(fw * 0.4, (h - 2 * m) * 0.5)), weight: 900, align: 'center', color: '#4A4F59' }); }
+    if (o.lock > 0) MKE.lock(g, x + w / 2, y + h / 2 + 4, o.lockS || h / 250, o.shut == null ? 1 : o.shut, o.lock);
     if (o.play) { const cx = x + w / 2, cy = y + h / 2, r = (h - 2 * m) * 0.42; g.beginPath(); g.arc(cx, cy, r, 0, 7); fs(g, '#FFFDF6', 4); poly(g, [cx - r * 0.3, cy - r * 0.48, cx + r * 0.52, cy, cx - r * 0.3, cy + r * 0.48]); fs(g, RED, 3); }
     g.restore();
   };
@@ -330,7 +354,7 @@
   // ------------------------------------------------------------ a shell in Claude Code's window
   // rows [{text, at, cps}] typed from their times, each after the film's shell mark '$' (design/BUILD.md: '>' only for the
   // author's typed words, an orange bullet for Claude, '$' a shell command); wrapped at the window's width, continuation
-  // lines indented under the command. o.px, o.title
+  // lines indented under the command. o.px, o.title; a row's lit (true or 0..1) lights it
   MKE.SHELL_MARK = '#9CC5A1';
   MKE.shell = function (g, x, y, w, h, t, rows, o) {
     o = o || {}; const px = o.px || 38, lh = px * 1.42;
@@ -343,6 +367,9 @@
       const wrapped = []; let cur = '';
       for (const wd of r.text.split(' ')) { const tr = cur ? cur + ' ' + wd : wd; if (cur && tr.length > cols) { wrapped.push(cur); cur = wd; } else cur = tr; }
       wrapped.push(cur);
+      // r.lit (true or 0..1): the row the voice is on is lit like MK.term's lit rows, over all its wrapped lines
+      const lit = r.lit === true ? 1 : +r.lit || 0;
+      if (lit > 0) { g.save(); g.globalAlpha *= clamp(lit, 0, 1); rr(g, x + 18, cy - 9, w - 36, wrapped.length * lh + 2, 10); g.fillStyle = 'rgba(236,149,71,0.24)'; g.fill(); g.lineWidth = 3; g.strokeStyle = ORANGE; g.stroke(); g.restore(); }
       let left = Math.floor((t - r.at) * (r.cps || 40));
       for (let i = 0; i < wrapped.length; i++) {
         const s = wrapped[i].slice(0, Math.max(0, left)), typing = left < wrapped[i].length;
@@ -390,7 +417,7 @@
   MKE.chart = function (g, x, y, w, h, o) {
     o = o || {}; const S = o.series || [], lo = 4.2, hi = 7.9, L = x + 120, R = x + w - 70, T = y + 70, B = y + h - 70;
     const X = i => L + i * (R - L) / 10, Y = v => B - (v - lo) / (hi - lo) * (B - T);
-    for (const v of [5, 6, 7]) { line(g, L - 16, Y(v), R, Y(v), 2.5, 'rgba(28,28,28,0.14)'); text(g, String(v), L - 34, Y(v) + 2, { px: 44, weight: 800, align: 'right', color: '#6A7180' }); }
+    for (const v of [5, 6, 7]) { line(g, L - 16, Y(v), R, Y(v), 2.5, 'rgba(28,28,28,0.14)'); text(g, String(v), L - 34, Y(v) + 2, { px: 48, weight: 800, align: 'right', color: '#6A7180' }); }
     line(g, L - 16, T - 30, L - 16, B + 10, 4.6); line(g, L - 16, B + 10, R, B + 10, 4.6);
     const k = o.k == null ? 1 : o.k; g.save(); g.beginPath(); g.rect(L - 14, T - 60, (R - L + 40) * k, B - T + 80); g.clip();
     S.forEach((d, si) => { if (!si) return; g.beginPath(); d.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.lineWidth = 5; g.strokeStyle = 'rgba(92,116,146,0.8)'; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();

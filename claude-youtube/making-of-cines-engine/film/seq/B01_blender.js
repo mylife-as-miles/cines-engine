@@ -86,7 +86,6 @@
     'with a satin dado, a dark stripe and', 'a kick plate, caged fluorescent', 'fittings down the soffit ...', '', 'Cameras: corridor (one-point down the', 'corridor), door (controlled close-up',
     "on a cell door's barred window ...),", 'chair ..., envelope ...', '"""', 'EXPOSURE = -1.5', 'CAMERAS = { ... }'];
   const PROMPT9 = 'An airport luggage trolley, chrome-grey tubular steel frame, a flat wire-mesh base platform low to the ground, an upright back frame, a push handle with a brake bar, four small black wheels, empty, realistic.';
-  const HEADER = '### 2026-11-27 03:10 UTC · REQUEST C3 · to CLAUDE · critique';
   // the critic's eight scores, and the ones it gave in the best critique of all (the mean 7.0 of 27 Nov:
   // P/scenes/agent_loop/detention_corridor_r4.json, pro_level false)
   const SCORES = [['composition', 7], ['lighting', 7], ['materials', 6], ['set dressing', 7], ['grounding and scale', 7], ['cast', 7], ['story read', 7], ['technical', 8]];
@@ -109,11 +108,11 @@
       S.cue('whoosh_2', T.recon + 0.15, { x: 500 });
       S.cue('stamp', T.osita + 0.4, { x: 800 });
       S.cue('thud', T.desk + 0.45, { x: 800 }); S.cue('pile_topple', T.loose - 0.2, { x: 800 });
-      S.cue('page_flip', T.built + 0.5, { x: 1000 });
+      S.cue('page_flip', T.openai + 0.55, { x: 960 });
       S.cue('sad_note', T.notOne + 0.25, { x: 1100 });
       S.cue('power_down', T.dont + 0.6, { x: 900 }); S.cue('chairs', T.still + 0.05, { x: 1600 });
       S.cue('unroll', T.twoRef - 0.05, { x: 1100 }); S.cue('ding', T.fourteen + 0.15, { x: 700 });
-      S.cue('vault_clunk', T.rented + 0.8, { x: 400 }); S.cue('receipt', T.just, { x: 1200 });
+      S.cue('vault_clunk', T.rented + 0.8, { x: 400 }); S.cue('receipt', T.those + 0.45, { x: 1200 }); S.cue('receipt', T.just - 0.1, { x: 1200 });
       S.cue('card_land_3', T.show + 0.3, { x: 1390 });
     },
     shots: [
@@ -178,16 +177,19 @@
           c.fig('hero', { x: 1500, y: 1040, s: 0.74, face: -1, pose: t > T.heres + 0.5 ? 'point' : 'stand', expr: 'happy', turn: 0.45, look: [1, 0], blinks: [T.heres + 1.1] });
         } },
       // ---------------------------------------------------------------- 1 · Blender as a Python package, no window
-      { at: T.installs, name: 'step 1: $ pip install bpy==5.3.0, then the render command (the form in the film\'s handoff); no window opens, the frame appears at its own size', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 1310, y: 650 },
+      { at: T.installs, name: 'step 1: $ pip install bpy==5.3.0, then the render command (the form in the film\'s handoff, lit); no window opens, a test frame of the check-in hall appears', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 1310, y: 650 },
         draw(c) {
+          // the commands at 46 px; the render command is lit once it has typed (the voice is on it: "and runs with no window")
           const g = c.g, t = c.t; MKD.bg(c, WALL);
-          MKE.shell(g, 230, 90, 1570, 272, t, [{ text: 'pip install bpy==5.3.0', at: T.installs + 0.15, cps: 30 }, { text: CMD, at: T.runs, cps: 115 }], { px: 40 });
-          MKE.slideIn(g, t, T.pkg + 0.1, -60, 0, () => MK.chip(g, 'Blender 5.3', 500, 450, { px: 52, color: C.ORANGE }));
-          MKE.slideIn(g, t, T.pkg + 0.35, -60, 0, () => MK.chip(g, 'about 300 MB', 500, 540, { px: 48, color: C.TEAL }));
-          MKE.ghostWindow(g, 250, 616, 500, 290, seg(t, T.noWin - 0.3, T.noWin + 0.3));
-          const fk = seg(t, T.noWin + 0.45, T.noWin + 0.7);
-          if (fk > 0) { MKE.frame(g, 'e_checkin_wide', 830, 400, 960, 540, { a: fk }); g.save(); g.globalAlpha *= fk; MK.chip(g, '960 × 540', 1310, 954, { px: 48, color: '#44506A' }); g.restore(); }
-          else { g.save(); g.setLineDash([18, 14]); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.25)'; g.strokeRect(830, 400, 960, 540); g.restore(); }
+          MKE.shell(g, 230, 80, 1580, 372, t, [{ text: 'pip install bpy==5.3.0', at: T.installs + 0.15, cps: 30 }, { text: CMD, at: T.runs, cps: 115, lit: seg(t, T.runs + 0.95, T.runs + 1.2) }], { px: 46 });
+          MKE.slideIn(g, t, T.pkg + 0.1, -60, 0, () => MK.chip(g, 'Blender 5.3', 500, 530, { px: 52, color: C.ORANGE }));
+          MKE.slideIn(g, t, T.pkg + 0.35, -60, 0, () => MK.chip(g, 'about 300 MB', 500, 620, { px: 48, color: C.TEAL }));
+          MKE.ghostWindow(g, 260, 690, 480, 250, seg(t, T.noWin - 0.3, T.noWin + 0.3));
+          // the frame the command writes appears with no window: the check-in hall's wide (shoot.py writes the raw frame and,
+          // beside it, the graded one; this is the graded wide, so the chip says what it stands for, not a size)
+          const fk = seg(t, T.noWin + 0.45, T.noWin + 0.7), FR = [940, 522, 800, 450];
+          if (fk > 0) { MKE.frame(g, 'e_checkin_wide', FR[0], FR[1], FR[2], FR[3], { a: fk }); g.save(); g.globalAlpha *= fk; MK.chip(g, 'a test frame', FR[0] + FR[2] / 2, FR[1] - 4, { px: 48, color: '#44506A' }); g.restore(); }
+          else { g.save(); g.setLineDash([18, 14]); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.25)'; g.strokeRect(FR[0], FR[1], FR[2], FR[3]); g.restore(); }
           hero(c, { x: 150, y: 1046, s: 0.46, face: 1, pose: fk > 0.5 ? 'point' : 'think', expr: fk > 0.5 ? 'happy' : 'neutral', look: fk > 0 ? [1, -0.1] : t > T.noWin - 0.3 ? [1, 0.2] : [1, -0.8], turn: 0.35, blinks: [T.installs + 1.3, T.noWin] });
           step(c);
         } },
@@ -294,9 +296,11 @@
               g.beginPath(); g.arc(x + 54, y + 52, 40, 0, 7); MKE.fs(g, lit ? '#FFE08A' : '#FFFDF6', 4); MKE.cam(g, x + 50, y + 54, 0.52, 0, { top: true }); MKE.text(g, String(i + 1), x + 112, y + 54, { px: 50, weight: 900, color: '#FFFFFF', outline: 8 }); }); }
           // the desk that came back in parts, rebuilt in code, in its set (camera 4, the wide)
           MKE.slideIn(g, t, T.code - 0.1, 0, 20, () => { g.beginPath(); g.ellipse(788 + 540 * 0.685, 418 + 304 * 0.6, 88, 66, 0, 0, 7); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = C.ORANGE; g.stroke(); MK.chip(g, 'rebuilt in code', 1058, 688, { px: 48, color: C.ORANGE }); });
-          MKE.slideIn(g, t, T.module - 0.1, 60, 0, () => { MKE.fileIcon(g, 1580, 196, 0.9, '.py', { color: '#7FB6C4', fold: '#CFE8EE' }); MKE.codeChip(g, 'stages/<set>.py', 1580, 352, { px: 48 }); });
-          MKE.slideIn(g, t, T.module + 0.5, 60, 0, () => MKE.codeChip(g, 'build(cast=True)', 1580, 446, { px: 48 }));
-          MKE.slideIn(g, t, T.module + 0.75, 60, 0, () => MKE.codeChip(g, 'CAMERAS = { … }', 1580, 540, { px: 48, color: lit ? '#6A4A12' : '#23272F' }));
+          // the module card fills the right on "in code" (not two seconds later); its three chips land on their words
+          MKE.slideIn(g, t, T.code - 0.1, 60, 0, () => MKE.fileIcon(g, 1580, 196, 0.9, '.py', { color: '#7FB6C4', fold: '#CFE8EE' }));
+          MKE.slideIn(g, t, T.module - 0.1, 60, 0, () => MKE.codeChip(g, 'stages/<set>.py', 1580, 352, { px: 48 }));
+          MKE.slideIn(g, t, T.module + 0.4, 60, 0, () => MKE.codeChip(g, 'build(cast=True)', 1580, 446, { px: 48 }));
+          MKE.slideIn(g, t, T.cameras - 0.1, 60, 0, () => MKE.codeChip(g, 'CAMERAS = { … }', 1580, 540, { px: 48, color: lit ? '#6A4A12' : '#23272F' }));
           MKE.slideIn(g, t, T.code + 0.35, 0, 120, () => MKA.code(g, 230, 736, 1570, 262, { title: 'stages/detention_corridor.py · one camera, one line of data', px: 34, cursor: t < T.cameras + 0.6, typed: MKA.typed(t, T.code + 0.7, 30) > 11 ? 20 + MKA.typed(t, T.cameras - 0.3, 150) : MKA.typed(t, T.code + 0.7, 30), lines: [
             { text: 'CAMERAS = {' }, { text: '  "corridor": dict(loc=(0.0, -2.6, 1.36), aim=(0.0, 13.0, 1.36),', lit: t > T.cameras + 0.3, color: '#FFE08A' }, { text: '                   lens=28, focus="fx_corridor", fstop=8.0, ...),', lit: t > T.cameras + 0.6, color: '#FFE08A' }] }), 0.45);
           step(c);
@@ -324,25 +328,35 @@
       { at: T.claude, name: 'step 7: three desks, two Claude Code terminals and one titled Codex; three mailbox files between them; a real header crosses: REQUEST C3 · to CLAUDE · critique', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 1010, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WARM);
+          // three windows with blank title bars, their names as 48 px plates under the desks (the phone reads them); the three
+          // mailboxes are in from the first second; the header comes out of codex.md on "OpenAI's coding agent", its "to CLAUDE"
+          // enlarged and lit, and claude.md and the right-hand window take it on "built"
           const NAMES = ['Claude Code', 'Codex', 'Claude Code'], BOX = ['lead.md', 'codex.md', 'claude.md'], T0 = [T.claude + 0.05, T.codex - 0.15, T.claude + 0.25];
-          const got = seg(t, T.built + 1.5, T.built + 1.8);
-          for (let i = 0; i < 3; i++) { const x = 240 + i * 520, R = FILM.rng(31 + i * 7);
+          const X0 = 240, PITCH = 520, TW = 500, TY = 80, TH = 300, DY = TY + TH + 6;              // clear of the step's clipboard
+          const got = seg(t, T.built - 0.05, T.built + 0.3), sent = t > T.openai + 0.4;
+          for (let i = 0; i < 3; i++) { const x = X0 + i * PITCH, R = FILM.rng(31 + i * 7);
             MKE.slideIn(g, t, T0[i], 0, -60, () => {
-              MKE.rr(g, x - 12, 424, 524, 30, 8); MKE.fs(g, '#B9814E', 4.6); MKE.rr(g, x + 30, 454, 30, 62, 5); MKE.fs(g, '#8E5E37', 4); MKE.rr(g, x + 440, 454, 30, 62, 5); MKE.fs(g, '#8E5E37', 4);
-              MK.term(g, x, 96, 500, 322, { title: NAMES[i], lines: [] });
-              if (i === 2 && got > 0) { g.save(); g.globalAlpha *= got; MKE.rr(g, x, 96, 500, 322, 20); g.lineWidth = 10; g.strokeStyle = '#FFE08A'; g.stroke(); g.restore(); }
-              const ph = (t - T0[i]) * 2.2 + i * 1.3, rows = 1 + Math.floor(ph % 5); for (let r = 0; r < 5; r++) { const wd = (0.35 + 0.5 * R()) * 420; if (r > rows) continue; g.fillStyle = r === 0 ? '#F2C37A' : '#5D6675'; MKE.rr(g, x + 36, 190 + r * 42, r === rows ? wd * (ph % 1) : wd, 22, 6); g.fill(); }
+              MKE.rr(g, x - 12, DY, TW + 24, 30, 8); MKE.fs(g, '#B9814E', 4.6); MKE.rr(g, x + 30, DY + 30, 30, 62, 5); MKE.fs(g, '#8E5E37', 4); MKE.rr(g, x + TW - 60, DY + 30, 30, 62, 5); MKE.fs(g, '#8E5E37', 4);
+              MK.term(g, x, TY, TW, TH, { title: ' ', lines: [] });
+              if (i === 2 && got > 0) { g.save(); g.globalAlpha *= got; MKE.rr(g, x, TY, TW, TH, 20); g.lineWidth = 10; g.strokeStyle = '#FFE08A'; g.stroke(); g.restore(); }
+              const ph = (t - T0[i]) * 2.2 + i * 1.3, rows = 1 + Math.floor(ph % 5); for (let r = 0; r < 5; r++) { const wd = (0.35 + 0.5 * R()) * 420; if (r > rows) continue; g.fillStyle = r === 0 ? '#F2C37A' : '#5D6675'; MKE.rr(g, x + 36, TY + 94 + r * 38, r === rows ? wd * (ph % 1) : wd, 20, 6); g.fill(); }
+              MK.chip(g, NAMES[i], x + TW / 2, DY + 70, { px: 48, color: i === 1 ? '#3E4552' : C.TEAL_D });
             }); }
-          MKE.slideIn(g, t, T.openai + 0.1, 0, -20, () => MK.chip(g, "OpenAI's coding agent", 240 + 520 + 250, 556, { px: 48, color: '#6E5893' }));
-          for (let i = 0; i < 3; i++) MKE.slideIn(g, t, T.built - 0.2 + i * 0.12, 0, 40, () => MKE.mailbox(g, 270 + i * 520, 616, 440, 128, BOX[i], { px: 54, lit: i === 1 && t > T.built + 0.4 && got < 1 }));
-          MKE.slideIn(g, t, T.built + 0.25, 0, 30, () => MK.chip(g, 'three mailboxes · append only', 1010, 798, { px: 48, color: '#8A5A2B' }));
-          // the header, out of codex.md's mailbox
-          const sk = seg(t, T.built + 0.5, T.built + 0.95, 'outCubic');
-          if (sk > 0) { const cx = lerp(1010, 1010, sk), cy = lerp(680, 910, sk), s = lerp(0.25, 1, sk); g.save(); g.globalAlpha *= clamp(sk * 2.5, 0, 1); g.translate(cx, cy); g.scale(s, s); g.rotate(-0.012);
-            MKE.rr(g, -790 + 10, -56 + 12, 1580, 112, 12); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); MKE.rr(g, -790, -56, 1580, 112, 12); MKE.fs(g, '#FFFDF6', 4.6);
-            g.font = '700 40px ' + MKD.MONO; const lead = '### 2026-11-27 03:10 UTC · REQUEST C3 · ', wA = g.measureText(lead).width, wB = g.measureText('to CLAUDE').width, x0 = -g.measureText(HEADER).width / 2;
-            if (got > 0) { g.save(); g.globalAlpha *= got; MKE.rr(g, x0 + wA - 10, -34, wB + 20, 68, 10); g.fillStyle = '#FFE08A'; g.fill(); g.restore(); }
-            MKE.text(g, HEADER, x0, 2, { px: 40, mono: true, weight: 700, color: '#2D3340' }); g.restore(); }
+          MKE.slideIn(g, t, T.openai + 0.05, 0, -20, () => MK.chip(g, "OpenAI's coding agent", X0 + PITCH + TW / 2, DY + 156, { px: 48, color: '#6E5893' }));
+          const MY = 630, MW = 440, MH = 120, mx = i => X0 + i * PITCH + (TW - MW) / 2;
+          for (let i = 0; i < 3; i++) MKE.slideIn(g, t, T.claude + 0.6 + i * 0.15, 0, 40, () => MKE.mailbox(g, mx(i), MY, MW, MH, BOX[i], { px: 54, lit: (i === 1 && sent && got < 1) || (i === 2 && got > 0) }));
+          MKE.slideIn(g, t, T.claude + 1.05, 0, 30, () => MK.chip(g, 'three mailboxes · append only', X0 + PITCH + TW / 2, 802, { px: 48, color: '#8A5A2B' }));
+          // the header, out of codex.md's mailbox: the date and request number at 40 px mono, "to CLAUDE" at 64 px on a lit band
+          const sk = seg(t, T.openai + 0.55, T.openai + 1.0, 'outCubic');
+          if (sk > 0) { const cx = lerp(X0 + PITCH + TW / 2, 960, sk), cy = lerp(MY + MH / 2, 930, sk), s = lerp(0.25, 1, sk), lead = '### 2026-11-27 03:10 UTC · REQUEST C3 · ', mid = 'to CLAUDE', tail = ' · critique';
+            g.save(); g.globalAlpha *= clamp(sk * 2.5, 0, 1); g.translate(cx, cy); g.scale(s, s); g.rotate(-0.012);
+            g.font = '700 40px ' + MKD.MONO; const wA = g.measureText(lead).width, wC = g.measureText(tail).width; g.font = '700 64px ' + MKD.MONO; const wB = g.measureText(mid).width;
+            const BW = wA + wB + wC + 80, x0 = -(wA + wB + wC) / 2;
+            MKE.rr(g, -BW / 2 + 10, -60 + 12, BW, 120, 12); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); MKE.rr(g, -BW / 2, -60, BW, 120, 12); MKE.fs(g, '#FFFDF6', 4.6);
+            const lit = seg(t, T.built - 0.25, T.built + 0.05); MKE.rr(g, x0 + wA - 10, -42, wB + 20, 84, 12); g.fillStyle = lit > 0 ? 'rgba(255,224,138,' + (0.35 + 0.65 * lit) + ')' : 'rgba(255,224,138,0.35)'; g.fill();
+            if (lit > 0) { g.lineWidth = 4; g.strokeStyle = 'rgba(236,149,71,' + lit + ')'; g.stroke(); }
+            MKE.text(g, lead, x0, 2, { px: 40, mono: true, weight: 700, color: '#4A5160' }); MKE.text(g, mid, x0 + wA, 2, { px: 64, mono: true, weight: 800, color: '#1C1C1C' }); MKE.text(g, tail, x0 + wA + wB, 2, { px: 40, mono: true, weight: 700, color: '#4A5160' });
+            g.restore(); }
           step(c);
         } },
       { at: T.fresh, name: 'a fresh agent, the critic, with its card of eight scores (composition ... technical), filled in with the best critique\'s real scores (mean 7.0); the bar: a mean of 7.5, nothing under 6', in: 'cut', push: { from: 1.0, to: 1.04, x: 900, y: 500 },
@@ -351,6 +365,7 @@
           // the critic is a fresh Claude: the film's reviewer window (MK.reviewer, violet title bar), its rows typing while it scores
           MKE.slideIn(g, t, T.fresh + 0.05, -80, 0, () => { const sc = t > T.scored + 1.0; MK.reviewer(g, MK.REVIEWERS[0], 410, 480, 1.5, { role: 'critic', score: sc ? 7.0 : null, scorePx: 44, work: seg(t, T.fresh + 0.2, T.scored + 0.9) }); });
           MKE.slideIn(g, t, T.fresh + 0.3, 0, 30, () => MK.chip(g, 'did not make the frames', 410, 790, { px: 48, color: '#6E5893' }));
+          g.save(); g.translate(40, 0);     // the card sits 40 px right, so the 48 px chip beside the window stays 60 px clear of the edge under the push
           MKD.card(g, 720, 96, 860, 790, { title: 'eight scores, each 1 to 10', band: '#6E5893' });
           SCORES.forEach(([s, v], i) => { const t0 = T.fresh + 0.15 + i * 0.11; if (t < t0) return; const y = 232 + i * 76, a = seg(t, t0, t0 + 0.2); g.save(); g.globalAlpha *= a; g.translate((1 - a) * 30, 0);
             MKE.text(g, s, 766, y, { px: 50, weight: 800, color: '#2D3340' }); MKE.rr(g, 1440, y - 30, 96, 60, 12); MKE.fs(g, '#F1F0F6', 3.4);
@@ -359,6 +374,7 @@
           MKE.slideIn(g, t, T.scored + 0.9, 0, 20, () => { MKE.line(g, 756, 806, 1540, 806, 4, 'rgba(28,28,28,0.45)'); MKE.text(g, 'mean', 766, 844, { px: 50, weight: 900, color: '#6A7180' }); MKE.text(g, '7.0', 1488, 846, { px: 56, weight: 900, color: '#6E5893', align: 'center' }); });
           MKE.slideIn(g, t, T.fresh + 0.9, 0, 30, () => MK.chip(g, 'the bar: 7.5 on average', 960, 952, { px: 48, color: C.RED }));
           MKE.slideIn(g, t, T.fresh + 1.2, 0, 30, () => MK.chip(g, 'nothing under 6', 1520, 952, { px: 48, color: '#2D3340' }));
+          g.restore();
           step(c);
         } },
       { at: T.nineteen, name: 'the scores: one unlabelled line per set climbs, then flattens under the dashed bar at 7.5; the highest point lights, 7.0 (27 Nov), and falls to 5.75 on its next critique (28 Nov)', in: 'cut', push: { from: 1.0, to: 1.04, x: 860, y: 420 },
@@ -398,11 +414,11 @@
           step(c);
         } },
       // ---------------------------------------------------------------- 9 · the two references, measured
-      { at: T.picked, name: 'step 9: two blank grey film strips (the references, never named or shown); the author\'s question, as typed, comes from the author\'s chair (one line of REFERENCE_DECISION.md); a ruler along each strip', in: 'cut',
+      { at: T.picked, name: 'step 9: two film strips, frosted under a padlock (the references, never named or shown); the author\'s question, as typed, comes from the author\'s chair (one line of REFERENCE_DECISION.md); a ruler along each strip', in: 'cut',
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           [0, 1].forEach(i => { const y = 96 + i * 226, t0 = T.twoRef - 0.15 + i * 0.25, k = seg(t, t0, t0 + 0.7, 'outCubic');
-            MKE.filmStrip(g, 600, y, 1180, 150, { n: 7, k }); if (t > t0) { g.save(); g.globalAlpha *= seg(t, t0, t0 + 0.25); MK.chip(g, 'reference ' + (i + 1), 410, y + 75, { px: 48, color: '#5B626D' }); g.restore(); }
+            MKE.filmStrip(g, 600, y, 1180, 150, { n: 7, k, lock: seg(t, t0 + 0.55, t0 + 0.8), shut: seg(t, t0 + 0.7, t0 + 1.0, 'outBack') }); if (t > t0) { g.save(); g.globalAlpha *= seg(t, t0, t0 + 0.25); MK.chip(g, 'reference ' + (i + 1), 410, y + 75, { px: 48, color: '#5B626D' }); g.restore(); }
             MKE.ruler(g, 600, y + 150, 1180, 42, seg(t, T.measured + i * 0.22, T.measured + 0.75 + i * 0.22, 'inOutCubic'), { step: 32 }); });
           const ch = chair(g, 330, 1012, 0.72, {});
           MKE.slideIn(g, t, T.asked - 0.1, 0, 60, () => {
@@ -413,13 +429,15 @@
           hero(c, { x: 1770, y: 1046, s: 0.44, pose: t > T.measured ? 'point' : 'stand', expr: 'happy', look: t > T.measured ? [1, -0.8] : ask ? [1, 0.1] : [1, -0.6], turn: 0.4, blinks: [T.picked + 1.4, T.measured + 0.4] });
           step(c);
         } },
-      { at: T.inOne, name: 'one strip opens into sixteen numbered grey placeholders, no picture in them; fourteen tick: the figure does not move', in: 'cut', push: { from: 1.0, to: 1.04, x: 1000, y: 420 },
+      { at: T.inOne, name: 'one strip opens into sixteen numbered frosted frames, each with a small padlock, no picture in them; fourteen tick: the figure does not move', in: 'cut', push: { from: 1.0, to: 1.04, x: 1000, y: 420 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, WALL);
           const op = seg(t, T.inOne, T.inOne + 0.55, 'outCubic'), dt = (T.fourteen + 0.45 - T.stays) / 14;
           for (let i = 0; i < 16; i++) { const col = i % 8, row = Math.floor(i / 8), x = 230 + col * 196, y = lerp(110, 110 + row * 196, op), w = 178, h = lerp(118, 166, op), tk = T.stays + i * dt, on = i < 14 && t > tk;
-            MKE.rr(g, x + 7, y + 9, w, h, 12); g.fillStyle = 'rgba(28,28,28,0.16)'; g.fill(); MKE.rr(g, x, y, w, h, 12); MKE.fs(g, on ? '#DDEFE0' : '#A7ADB6', 4.6);
-            MKE.text(g, String(i + 1), x + 16, y + 34, { px: 48, weight: 900, color: on ? '#3D6E48' : '#5B626D' });
+            // each sample is a frame we may not show: frosted, a small padlock in its corner (never a grey blank); a tick lands on it
+            MKE.frostCard(g, x, y, w, h, 12); MKE.lock(g, x + w - 34, y + 40, 0.21, 1);
+            if (on) { MKE.rr(g, x, y, w, h, 12); g.lineWidth = 8; g.strokeStyle = '#4E9A5B'; g.stroke(); }
+            MKE.text(g, String(i + 1), x + 16, y + 34, { px: 48, weight: 900, color: on ? '#3D6E48' : '#4A4F59' });
             if (on) MKD.tick(g, x + w / 2 + 14, y + h / 2 + 18, 34 * seg(t, tk, tk + 0.16, 'outBack'));
             else if (i >= 14 && t > T.sixteen + 0.3) { g.save(); g.globalAlpha *= seg(t, T.sixteen + 0.3, T.sixteen + 0.6); for (const dx of [-26, 0, 26]) { g.beginPath(); g.arc(x + w / 2 + dx + 8 * Math.sin(t * 7 + dx), y + h / 2 + 22, 26, -0.9, 0.9); g.lineWidth = 6; g.strokeStyle = '#5B626D'; g.stroke(); } g.restore(); } }
           const n = clamp(Math.floor((t - T.stays) / dt) + 1, 0, 14);
@@ -473,7 +491,8 @@
           MKE.gpu(g, cx, cy, 500 * MS, 100 * MS, { t, spin: docked ? 11 : 2 });
           MK.chip(g, 'rented', docked ? MX : cx + 225, docked ? MY + 300 : cy - 52, { px: 50, color: C.ORANGE });
           // the three runs, and the sum
-          const rk = seg(t, T.just - 0.15, T.just + 1.7), tl = t > T.tests;
+          // the receipt prints its three runs while the card slides in (the right half is never empty), and the sum on "just under"
+          const rk = 0.56 * seg(t, T.those + 0.4, T.rented + 0.8) + 0.44 * seg(t, T.just - 0.1, T.just + 0.5), tl = t > T.tests;
           MKD.receipt(g, 1195, 112, 830, [{ l: 'setup + 3 test shots', r: '120.41', color: tl ? '#B5651D' : null, b: tl }, { l: '16 shots · 2,500 frames', r: '257.52' }, { l: '17 shots · 2,726 frames', r: '118.69' }, { rule: true }, { l: 'Higgsfield credits', r: '496.62', b: true }], { k: rk, rh: 84, px: 50 });
           // the author's ceiling: a band from 300 to 500 on a bar of credits; the three runs fill it to just under its end
           MKE.slideIn(g, t, T.just + 1.2, 0, 40, () => {
@@ -486,13 +505,13 @@
           step(c);
         } },
       // ---------------------------------------------------------------- copy this
-      { at: T.copy, name: 'Copy this, in the studio: on the desk, a ruler lying along the strip of blank placeholders; a one-minute strip of film with a play mark set down in front of the stack of sets', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 420 },
+      { at: T.copy, name: 'Copy this, in the studio: on the desk, a ruler lying along the padlocked reference strip; a one-minute strip of film with a play mark set down in front of the stack of sets', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 420 },
         draw(c) {
           const g = c.g, t = c.t; room(c);
           const right = t > T.show - 0.15;
           c.fig('hero', { x: 960, y: 950, s: 0.8, face: right ? 1 : -1, pose: t > T.measure ? 'point' : 'stand', expr: 'happy', turn: 0.45, look: [1, 0.45], dy: -FILM.breath(t, 2), blinks: [T.copy + 1.2, T.show + 0.9] });
           (MK.desk || MKA.desk)(g, 150, 640, 1620, 905);
-          const a = MKA.drop(t, T.measure - 0.1, 0.45, 600); if (a.on) { g.save(); g.translate(0, a.dy); g.globalAlpha *= a.a; MKE.filmStrip(g, 210, 466, 600, 134, { n: 6, numbers: true }); MKE.ruler(g, 196, 596, 650, 46, seg(t, T.measure + 0.3, T.measure + 0.9, 'inOutCubic'), { step: 30 }); g.restore(); }
+          const a = MKA.drop(t, T.measure - 0.1, 0.45, 600); if (a.on) { g.save(); g.translate(0, a.dy); g.globalAlpha *= a.a; MKE.filmStrip(g, 210, 466, 600, 134, { n: 6, numbers: true, lock: 1, lockS: 0.4 }); MKE.ruler(g, 196, 596, 650, 46, seg(t, T.measure + 0.3, T.measure + 0.9, 'inOutCubic'), { step: 30 }); g.restore(); }
           MKE.slideIn(g, t, T.copy + 0.15, 60, 0, () => MKE.prints(g, ['e_arrest_1', 'e_street', 'e_two_shot', 'e_corridor'], 1210, 356, 450, 253));
           const b = MKA.drop(t, T.show - 0.05, 0.45, 600); if (b.on) { g.save(); g.translate(0, b.dy); g.globalAlpha *= b.a; MKE.filmStrip(g, 1110, 510, 600, 134, { n: 5, play: true, frame: '#B9C0C9' }); MKE.stopwatch(g, 1660, 452, 52, { min: 1 }); g.restore(); }
           MK.copyCard(c, 'Measure your reference. Show a moving minute before polishing a still.', T.copy + 0.3, T.end + 0.6);
