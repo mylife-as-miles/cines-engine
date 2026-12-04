@@ -31,7 +31,7 @@
   T.next = FILM.W('the second film');
   Object.assign(T, { free: W('free', { after: T.fixes }), painted: W('painted', { after: T.stray }), three: W('three', { after: T.grade }), looksW: W('looks', { after: T.grade }),
     codeW: W('code', { after: T.code }), effects: W('effects', { after: T.asked }), checked: W('checked', { after: T.made }), earW: W('ear', { after: T.ear }),
-    songW: W('song', { after: T.lyria }), string: W('string', { after: T.lyria }), laterW: W('later', { after: T.later }), thirty: W('thirtytwo', { after: T.waits }) });
+    madeD: W('made', { after: T.cloud }), songW: W('song', { after: T.lyria }), string: W('string', { after: T.lyria }), laterW: W('later', { after: T.later }), thirty: W('thirtytwo', { after: T.waits }) });
   const ASKED = 'An enormous bronze bell weighing many tons dropping onto a massive oak beam …';   // bell_landing_big's prompt (audio/sfx/v9/check.json), cut short
   const LOOKS = [['b_seal_or', ['ORISON WHITE'], '--look orison'], ['b_seal_bi', ['BELL IRON'], '--look belliron'], ['b_seal_ve', ['ILLUMINATED', 'VELLUM'], '--look vellum']];   // tools/grade_bell.py's three looks
   const BG = '#D6E5C9', BG2 = '#E2EDD8', DARK = '#262A31';   // DARK: one beat, the toy wide that paused the film
@@ -69,12 +69,12 @@
           const tg = MKB.slide(t, T.free, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.95, '$0', 'fixed in code', { a: tg.a, rot: -2 });
         } },
       { at: T.cloud, name: 'a frozen cloud made to drift: the cloud bank behind the tower, before and after (picture only), its measured drift', in: 'cut',
-        clips: [{ name: 'b_cloud_before_v', rect: [330, 110, 520, 638], srcIn: 0.0, audio: false }, { name: 'b_cloud_after_v', rect: [1070, 110, 520, 638], srcIn: 0.0, audio: false }],
+        clips: [{ name: 'b_cloud_before_v', rect: [330, 110, 520, 638], srcIn: 0.0, audio: false }, { name: 'b_cloud_after_v', rect: [1070, 110, 520, 638], srcIn: 0.0, audio: false, from: T.madeD - T.cloud }],
         draw(c) {
           MKB.bg(c, BG2); const g = c.g;
-          MKB.monitor(c, c.shot.clips[0], 'b_bank_before'); MKB.monitor(c, c.shot.clips[1], 'b_bank_after');
-          MK.chip(g, 'FROZEN · 0 px a second', 590, 840, { px: 48, color: '#5B616C' }); MK.chip(g, 'DRIFTING · +4 px a second', 1330, 840, { px: 48, color: '#4FA866' });   // the cloud bank's drift, tracked (edit/film_v15.md)
-          MKB.text(g, '→', 960, 430, { px: 110, weight: 900, color: '#FFFFFF', outline: true });
+          MKB.monitor(c, c.shot.clips[0], 'b_bank_before'); MK.chip(g, 'FROZEN · 0 px a second', 590, 840, { px: 48, color: '#5B616C' });
+          if (c.t >= T.madeD) { MKB.monitor(c, c.shot.clips[1], 'b_bank_after'); MK.chip(g, 'DRIFTING · +4 px a second', 1330, 840, { px: 48, color: '#4FA866' });   // the cloud bank's drift, tracked (edit/film_v15.md); on "made to drift"
+            MKB.text(g, '→', 960, 430, { px: 110, weight: 900, color: '#FFFFFF', outline: true }); }
         } },
       { at: T.grade, name: 'the grade: the same crop of her seal three times, one look each (Orison White, Bell Iron, Illuminated Vellum); on "code" each look\'s --look flag', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 480 },
         draw(c) {
@@ -133,17 +133,18 @@
           STAGE.stamp(c, 960, 880, T.cleared + 0.1, 'NOT CLEARED', { size: 90, rot: -0.06 });
         } },
       { at: T.toy, name: 'the cut so far runs into the toy wide (picture only); a cursor rises from the author\'s chair and pauses it: 5:15 of a planned 6:40',
-        clips: [{ name: 'b_sofar_v', rect: [160, 90, 1600, 697], srcIn: 312.4, audio: false, to: T.paused - T.toy + 0.1 }],
+        clips: [{ name: 'b_sofar_v', rect: [160, 80, 1500, 653], srcIn: 312.4, audio: false, to: T.paused - T.toy + 0.1 }],
         draw(c) {
-          MKB.bg(c, DARK); const g = c.g, t = c.t;
+          MKB.bg(c, DARK); const g = c.g, t = c.t; const MX = 160 + 750, MY = 80 + 326;   // the monitor's middle
           MKB.monitor(c, c.shot.clips[0], t > T.paused ? 'b_sofar' : 'b_v32end');
-          MKB.progress(g, 160, 860, 1340, 315.2 / 400, { left: '5:15', right: '6:40', leftColor: '#FFFFFF' });
-          const pool = g.createRadialGradient(1690, 1014, 10, 1690, 1014, 200); pool.addColorStop(0, 'rgba(255,255,255,0.42)'); pool.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = pool; g.beginPath(); g.ellipse(1690, 1016, 200, 52, 0, 0, 7); g.fill();
-          const CH = MK.chair(g, 1690, 1022, 0.36, {});   // the author's chair, lit in the dark room: the pause is theirs
-          const st = FILM.pop(t, T.paused + 0.1, 0.3); if (st.on) GFX.at(g, 960, 438, st, q => MKB.icon(q, 'pause', 0, 0, 1.4));
-          MK.cursorTap(g, 1010, 488, t, T.paused, { lead: 0.9, hold: T.later - T.paused - 0.4, dx: CH.back[0] - 1010, dy: CH.back[1] - 488, s: 1.2, color: '#FFE08A' });
+          MKB.progress(g, 160, 790, 1300, 315.2 / 400, { left: '5:15', right: '6:40', leftColor: '#FFFFFF' });
+          // the author's chair, bottom right, in a warm pool of light (it reads against the dark room): the pause is theirs
+          const glow = g.createRadialGradient(1755, 880, 20, 1755, 880, 300); glow.addColorStop(0, 'rgba(255,224,138,0.34)'); glow.addColorStop(1, 'rgba(255,224,138,0)'); g.fillStyle = glow; g.fillRect(1440, 560, 480, 520);
+          const CH = MK.chair(g, 1755, 1022, 0.45, {});
+          const st = FILM.pop(t, T.paused + 0.1, 0.3); if (st.on) GFX.at(g, MX, MY, st, q => MKB.icon(q, 'pause', 0, 0, 1.4));
+          MK.cursorTap(g, MX + 50, MY + 50, t, T.paused, { lead: 0.9, hold: T.later - T.paused - 0.4, dx: CH.back[0] - MX - 50, dy: CH.back[1] - MY - 50, s: 1.2, color: '#FFE08A' });
         } },
-      { at: T.later, name: 'the studio: on "later" the author\'s note lands on their chair; the reel goes into its can, the lid on, the can up onto the shelf (CUT 32 · 5:15); you look up at it', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
+      { at: T.later, name: 'the studio: on "later" the author\'s note lands on their chair; the reel goes into its can, the lid on, the can up onto the shelf (CUT 32 · 5:15); you look up at it', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 700, y: 100 },
         draw(c) {
           const g = c.g, t = c.t, up = seg(t, T.waits + 0.4, T.waits + 1.0, 'inOutCubic'), landed = up >= 1, CS = 0.42, SW = 730;
           const A = MK.studio(c, { shelf: { w: SW }, book: true, desk: true, chair: { note: seg(t, T.laterW, T.laterW + 0.4) }, shelfCan: landed ? { s: CS } : false });
