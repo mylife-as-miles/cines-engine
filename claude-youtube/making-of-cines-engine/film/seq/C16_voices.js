@@ -26,7 +26,7 @@
     copy: W('copy this'), test: W('send one test line'), beside: W('beside the old one'), pay: W('before you pay'),
   };
   T.next = FILM.W('mostly', { after: T.copy });
-  T.newBeat = T.refEnd + 0.18;   // the new (v3) voice of L41 (reel 12.72-13.84), in the pause before "Nobody had listened." ("reference." sounds to 876.08)
+  T.newBeat = T.refEnd + 0.28;   // the new (v3) voice of L41 (reel 12.72-13.84), in the pause before "Nobody had listened." ("reference." sounds to 876.08)
   T.pairOld = T.newBeat + 1.27;  // then the old (v2) voice of the same line straight after it (reel 10.60-11.54): the narration
                                  // holds 1.4 s of air after "reference." for the pair (audio/vo/script.json "air")
   T.oldBeat = T.copy - 1.08;     // the old voice again, in the pause before "Copy this" ("fix." sounds to 889.88; the word's end

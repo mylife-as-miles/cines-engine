@@ -1011,16 +1011,16 @@ Every measurement said it
 worked: every word right,
 
 214
-00:14:34,285 --> 00:14:36,232
+00:14:34,285 --> 00:14:36,332
 every voice closer to its reference.
 
 215
-00:14:36,272 --> 00:14:37,512
+00:14:36,372 --> 00:14:37,612
 Stan (new voice): Anything
 that needs doing?
 
 216
-00:14:37,552 --> 00:14:38,725
+00:14:37,652 --> 00:14:38,725
 Stan (old voice): Anything
 that needs doing?
 
