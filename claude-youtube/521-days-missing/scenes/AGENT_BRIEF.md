@@ -105,10 +105,14 @@ connection line and lit links that the graphics add. Everything else stays cold.
   Look at the PNGs with the Read tool. Use `--nocast` while working on the set.
 - A render can wait 10 minutes or more for the lock: give every `shoot.py` command a Bash timeout of 1,800,000 ms (or
   run it in the background and wait), and never treat waiting as a failure. Never run two Blender processes yourself.
-- **At most 14 renders per agent run.** Previews at 960x540, 24 samples. Finals for review: `--res 1280x720 --spp 64`,
+- **At most 16 renders per agent run.** Previews at 960x540, 24 samples. Finals for review: `--res 1280x720 --spp 64`,
   named `final_<cam>.png` (the graded copy is written beside it). Use `all` or a comma list to render several cameras
   in one build.
-- Disk is tight (about 4 GB free): keep only your final frames and at most a few previews; delete the rest.
+- Disk is tight (about 3.5 GB free for everyone): keep only your final frames (raw and graded) and at most three previews; delete
+  the rest as you go, and never write `.blend` files or EXR passes. If `df -h /` shows under 1 GB free, stop rendering and say so.
+- **No depth or Z passes, no parallax layers**: the edit moves each still with a plain push, drift or tilt (the author rejected
+  depth warps on the last film). Register paired renders (night and day, dark and lit) by keeping the camera, lens and seed fixed.
+- If your stage module already exists (an earlier run was interrupted on 4 December), read it first and continue it.
 
 ## Final report (short, structured where a schema is given)
 
