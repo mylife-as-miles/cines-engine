@@ -92,7 +92,7 @@
           MKD.laptop(g, 1500, 960, 560, 350, { screen: (q, sx, sy, sw, sh) => {
             if (k < 1) MK.drawImg(q, MK.img.a_c00_finger, sx, sy, sw, sh, 'cover');
             q.fillStyle = `rgba(17,20,26,${k})`; q.fillRect(sx, sy, sw, sh);
-            MKA.sheet(q, sx, sy, sw, { tiles: 12 * k, bare: true });
+            MKA.sheet(q, sx, sy, sw, { tiles: 12 * k, bare: true, ground: k });
             if (wv > 0) MKD.wave(q, 'd_wf_dw_final', sx + sw * 0.03, sy + sh * 0.8, sw * 0.94, sh * 0.16, { color: '#8D97A8', reveal: wv });
           } });
           MKD.slideIn(g, t, T.measures - 0.1, 0, 24, () => MK.chip(g, '12 stills', 1500, 330, { px: 48, color: C.TEAL_D }));

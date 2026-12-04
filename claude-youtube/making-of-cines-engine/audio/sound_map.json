@@ -2295,7 +2295,7 @@
    "level_re_voice_db": -6.0,
    "fade_in_s": 0.004,
    "fade_out_s": 0.2,
-   "why": "The cathedral and its bell (cut v32 at 5.6 s, picture only: that stretch of the cut carries the Hierophant's line and, later, the choir). The video opens on the film's own opening stroke of the bell instead: its bell layer from the stroke (out/edits/stems_v9/bell.wav from 0.35 s: the bell made in code for movement I, tools/sfx_make.py) over its cathedral air (stems_v9/air_above.wav, the altitude wind through the arches), nothing else: no choir, no line, no song or strings. 6 dB under the voice, so the toll leads the cold open; it stops in 0.2 s at the cut."
+   "why": "The cathedral and its bell (cut v32 at 13.10-14.75 s: the tilt up past the raised arms to the bell, picture only: that stretch of the cut carries the Hierophant's line and, later, the choir). The video opens on the film's own opening stroke of the bell instead: its bell layer from the stroke (out/edits/stems_v9/bell.wav from 0.35 s: the bell made in code for movement I, tools/sfx_make.py) over its cathedral air (stems_v9/air_above.wav, the altitude wind through the arches), nothing else: no choir, no line, no song or strings. 6 dB under the voice, so the toll leads the cold open; it stops in 0.2 s at the cut."
   },
   {
    "src": "the-weight-of-heaven/out/review/film_v32a_full.mp4",

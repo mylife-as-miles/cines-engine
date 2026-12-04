@@ -416,13 +416,31 @@
   // ------------------------------------------------------------ the author's chair (D's black director's chair)
   // The author is never drawn: their decisions land on this chair (the YES stamp, a note, the sign-off; a Go is a cursor's tap,
   // MK.cursorTap). Feet at (x, y); s 1 = 600 px tall. o.name lettered on the back ("OSITA MILES"); o.tick 0..1 a tick pops onto the
-  // back (the sign-off); o.stamp {text: 'YES', k} lands on the back; o.note 0..1 a note slip drops onto the seat; o.dim 0..1 fades it;
+  // back (the sign-off); o.stamp {text: 'YES', k} lands on the back; o.note 0..1 a note slip drops onto the seat; o.dim 0..1 washes it toward the wall (solid; o.dimWash);
   // o.wood, o.back colours. Returns the anchors: seat (top of the seat), back (the back's middle), card (where a card lands on the
   // seat), top (the top of the back), x, y, s.
+  // draw fn(q) off screen and lay it down washed toward a colour (a 0..1: 1 = as drawn): a solid, faded thing, never see-through.
+  // (x, y, w, h) bounds the drawing in g's units. Without wash it is simply drawn at alpha a. (A's MKA.ghost, shared.)
+  const GHOST = {};
+  MK.ghost = function (g, x, y, w, h, a, fn, wash) {
+    if (a >= 0.999) { fn(g); return; }
+    const m = g.getTransform(), sc = Math.max(1, Math.hypot(m.a, m.b)), Wd = Math.ceil(w * sc), Hd = Math.ceil(h * sc), key = Wd + 'x' + Hd;
+    let cv = GHOST[key]; if (!cv) { cv = GHOST[key] = document.createElement('canvas'); cv.width = Wd; cv.height = Hd; }
+    const q = cv.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, Wd, Hd);
+    q.scale(sc, sc); q.translate(-x, -y); fn(q);
+    if (wash) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.globalAlpha = Math.max(0, Math.min(1, 1 - a)); q.fillStyle = wash; q.fillRect(0, 0, Wd, Hd); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; }
+    g.save(); if (!wash) g.globalAlpha *= a; g.drawImage(cv, x, y, w, h); g.restore();
+  };
   MK.chair = function (g, x, y, s, o) {
-    o = o || {}; const WOOD = '#B9814E', SLATE = '#2E323A', W = 300, seatY = -300, wood = o.wood || WOOD, back = o.back || SLATE;
+    o = o || {};
+    if (o.dim > 0) {   // dimmed: solid, washed toward the wall (o.dimWash, default the room's wall), never see-through
+      let A; const d = clamp01(o.dim);
+      MK.ghost(g, x - 440 * s, y - 740 * s, 880 * s, 790 * s, 1 - 0.6 * d, q => { A = MK.chair(q, x, y, s, Object.assign({}, o, { dim: 0 })); }, o.dimWash || MK.ROOM.WALL);
+      return A;
+    }
+    const WOOD = '#B9814E', SLATE = '#2E323A', W = 300, seatY = -300, wood = o.wood || WOOD, back = o.back || SLATE;
     const A = { x, y, s, seat: [x, y + seatY * s], back: [x, y + (seatY - 211) * s], card: [x, y + (seatY - 40) * s], top: [x, y + (seatY - 262) * s] };
-    g.save(); if (o.dim) g.globalAlpha *= 1 - 0.6 * clamp01(o.dim);
+    g.save();
     g.save(); g.translate(x, y); g.scale(s, s);
     for (const sx of [-1, 1]) { lineA(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 16, INK); lineA(g, sx * W / 2, 0, -sx * W / 2 * 0.85, seatY, 9, wood); }
     // the back posts run up behind the back canvas (it hangs between them)
