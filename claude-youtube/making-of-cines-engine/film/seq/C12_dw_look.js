@@ -125,14 +125,14 @@
           MKC.text(g, 'frames looked at', 1500, 410, { px: 52, weight: 800, color: C.PLUM, align: 'center' });
           MKC.hero(c, { x: 1560, y: 1030, s: 0.5, face: -1, pose: 'think', expr: 'neutral', look: [1, -0.2], turn: 0.4 });
         } },
-      { at: T.pick, name: 'the pick\'s note: Fantastic Mr. Fox, frame 17, "a toothy grin held too long"; the D-Word\'s own grin beside it', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 1300, y: 500 },
+      { at: T.pick, name: 'the pick\'s note: Fantastic Mr. Fox, frame 17, "a toothy grin held too long"; the D-Word\'s own grin beside it', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 500 },
         draw(c) {
           MKC.bg(c, LIL); const g = c.g, t = c.t;
           const a = MKC.slideIn(t, T.pick, 0.45);
-          MKC.note(g, 80 - (1 - a) * 600, 300, 760, 'a toothy grin held too long, the eyes not joining in', { head: 'FANTASTIC MR. FOX · FRAME 17', headPx: 42, px: 62, color: '#FFF1C9', rot: -2, body: seg(t, T.grin - 0.1, T.grin + 0.3) });
-          MKC.arrow(g, 850, 520, 960, 540, seg(t, T.forced - 0.3, T.forced + 0.2), { color: '#FFD04A' });
+          MKC.note(g, 120 - (1 - a) * 600, 300, 720, 'a toothy grin held too long, the eyes not joining in', { head: 'FANTASTIC MR. FOX · FRAME 17', headPx: 42, px: 62, color: '#FFF1C9', rot: -2, body: seg(t, T.grin - 0.1, T.grin + 0.3) });
+          MKC.arrow(g, 846, 520, 930, 540, seg(t, T.forced - 0.3, T.forced + 0.2), { color: '#FFD04A' });
           const b = MKC.slideIn(t, T.pick + 0.3, 0.5), z = FILM.ease.inOutCubic(seg(t, T.grin, T.grin + 1.4));
-          if (b > 0) MKC.still(g, 'c_grin', 980, 250 + (1 - b) * 80, 860, 484, { frame: 'photo', alpha: Math.min(1, b * 2), zoom: lerp(1.15, 3.2, z), fx: lerp(0.4, 0.281, z), fy: lerp(0.4, 0.2, z), dim: 0.45 * (1 - seg(t, T.grin - 0.2, T.grin + 0.3)), label: 'THE D-WORD · TAKE 5' });
+          if (b > 0) MKC.still(g, 'c_grin', 960, 260 + (1 - b) * 80, 840, 473, { frame: 'photo', alpha: Math.min(1, b * 2), zoom: lerp(1.15, 3.2, z), fx: lerp(0.4, 0.281, z), fy: lerp(0.4, 0.2, z), dim: 0.45 * (1 - seg(t, T.grin - 0.2, T.grin + 0.3)), label: 'THE D-WORD · TAKE 5' });
         } },
       { at: T.ft, name: 'the author\'s message: "i have flame throwers connected"; a flame pops; you laugh', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 700, y: 400 },
         draw(c) {
