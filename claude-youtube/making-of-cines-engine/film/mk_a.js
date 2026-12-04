@@ -157,7 +157,7 @@
     if (body) { g.save(); g.beginPath(); g.rect(x + 4, top + 2, w - 8, y + h - top - 6); g.clip(); body(g, x, top, w, y + h - top); g.restore(); }
     g.restore();
   };
-  // rows of text inside a card: rows [{text, sub, color, mono, px, lit, grey, icon:'folder'|'file'}], o.y0, o.rh, o.n (shown)
+  // rows of text inside a card: rows [{text, sub, color, mono, px, lit, grey, icon:'folder'|'file'}], o.y0, o.rh, o.n (shown), o.subPx
   MKA.rows = function (g, x, y, w, rows, o) {
     o = o || {}; const rh = o.rh || 70, n = o.n == null ? rows.length : o.n;
     rows.forEach((r0, i) => {
@@ -168,7 +168,7 @@
       if (r.icon) { MKA.fileIcon(g, tx + 18, ry + rh / 2, r.icon, r.grey); tx += 58; }
       const px = r.px || o.px || 44;
       MKA.text(g, r.text, tx, ry + rh / 2 + 2, { px, mono: r.mono == null ? o.mono : r.mono, w: r.lit ? 800 : (o.mono || r.mono ? 600 : 700), color: r.grey ? '#A3A8B2' : (r.color || '#2D3340'), maxW: x + w - tx - (r.sub ? 200 : 30) });
-      if (r.sub) MKA.text(g, r.sub, x + w - 34, ry + rh / 2 + 2, { px: Math.round(px * 0.8), align: 'right', color: '#6A7180', w: 700 });
+      if (r.sub) MKA.text(g, r.sub, x + w - 34, ry + rh / 2 + 2, { px: o.subPx || Math.round(px * 0.8), align: 'right', color: '#6A7180', w: 700 });
       if (r.tick) MKA.tick(g, x + w - 60, ry + rh / 2, 0.9, r.tick);
       g.restore();
     });
@@ -181,7 +181,7 @@
       for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-8, -4 + i * 8); g.lineTo(8, -4 + i * 8); g.lineWidth = 2.2; g.strokeStyle = '#9AA0AA'; g.stroke(); } }
     g.restore();
   };
-  // a dark code panel (an editor or terminal without the Claude Code title): lines [{text, color, lit}], o.typed chars, o.px
+  // a dark code panel (an editor or terminal without the Claude Code title): lines [{text, color, lit, px}], o.typed chars, o.px, o.titlePx
   MKA.code = function (g, x, y, w, h, o) {
     o = o || {}; const px = o.px || 34, lh = px * 1.5; g.save();
     shadow(g, x, y, w, h, 18); rr(g, x, y, w, h, 18); fs(g, '#1F232B', 4.6);
@@ -189,7 +189,7 @@
     if (o.title != null) { g.save(); rr(g, x, y, w, 64, 18); g.clip(); g.fillStyle = '#343A45'; g.fillRect(x, y, w, 64); g.restore();
       g.beginPath(); g.moveTo(x, y + 64); g.lineTo(x + w, y + 64); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke();
       ['#E5675C', '#EDB549', '#6CC072'].forEach((cc, i) => { g.beginPath(); g.arc(x + 40 + i * 40, y + 32, 12, 0, 7); g.fillStyle = cc; g.fill(); });
-      MKA.text(g, o.title, x + w / 2, y + 33, { px: 30, w: 800, align: 'center', color: '#C9D1DC', maxW: w - 300 }); top = y + 96; }
+      MKA.text(g, o.title, x + w / 2, y + 33, { px: o.titlePx || 30, w: 800, align: 'center', color: '#C9D1DC', maxW: w - 300 }); top = y + 96; }
     let left = o.typed == null ? 1e9 : o.typed; g.save(); g.beginPath(); g.rect(x + 6, top - 10, w - 12, y + h - top + 4); g.clip();
     let cy = top + (o.scroll || 0);
     for (const ln0 of o.lines || []) {
@@ -230,7 +230,7 @@
   // ------------------------------------------------------------ the repository as a building
   // (x, y): the ground under its left corner; s scale (1 = 1560 px wide, 880 tall). Returns geometry in world px.
   // o: names (two-line plates), lit (door index lit), open {i: 0..1}, inside {i: fn(g, rect)}, window(g, rect) (the studio upstairs),
-  //    strip 0..1 (the commit strip fills bottom to top), days [{label, n}], plates 0..1 (the name plates light in order, 6 = all)
+  //    strip 0..1 (the commit strip fills bottom to top; stripA its opacity), days [{label, n}], plates 0..1 (the name plates light in order, 6 = all)
   MKA.STUDIOS = [['Claude', 'Film'], ['Claude', 'Game'], ['Claude', 'YouTube'], ['Motion', 'Graphics'], ['AI', 'Film'], ['Claude', 'Blender']];
   MKA.STUDIO_COL = ['#E46F5E', '#8C6BC2', '#D9443B', '#4E8FCF', '#3E9C72', '#E89A3A'];
   MKA.buildingGeom = function (x, y, s) {
@@ -282,33 +282,42 @@
     // the step and the pavement line
     g.fillStyle = '#C9B18E'; g.fillRect(x - 40 * s, y, W + 80 * s, 16 * s); g.beginPath(); g.rect(x - 40 * s, y, W + 80 * s, 16 * s); g.lineWidth = 3.4 * s; g.strokeStyle = INK; g.stroke();
     // the commit strip up the side: one row a day, 5 Nov at the bottom to 3 Dec at the top
-    if (o.strip != null && o.strip > 0 && o.days) {
+    if (o.strip != null && o.strip > 0 && o.days && (o.stripA == null || o.stripA > 0)) {
       const st = G.strip, n = o.days.length, rh = st.h / n, max = Math.max(...o.days.map(d => d.n));
+      g.save(); g.globalAlpha *= o.stripA == null ? 1 : o.stripA;
       rr(g, st.x, st.y, st.w, st.h, 10 * s); fs(g, '#FFFDF6', 3.4 * s);
       for (let i = 0; i < n; i++) { const u = clamp(o.strip * n - i, 0, 1); if (u <= 0) break; const d = o.days[i]; if (!d.n) continue;
         const bw = Math.max(6 * s, (st.w - 20 * s) * Math.sqrt(d.n / max)) * eo(u), by = st.y + st.h - (i + 1) * rh;
         g.fillStyle = d.n >= 300 ? ORANGE : TEAL; g.fillRect(st.x + 10 * s, by + rh * 0.18, bw, rh * 0.64); }
+      g.restore();
     }
     g.restore(); return G;
   };
 
   // ------------------------------------------------------------ the recipe's clipboard
-  // twelve numbered lines; o.items [{text}], o.done (ticked count, fractional animates the last tick), o.lit (index), o.glow (0..1 on o.lit)
+  // twelve numbered lines; o.items [{text, show}], o.done (ticked count, fractional animates the last tick), o.lit (index), o.glow
+  // (0..1 on o.lit); o.cols 2 sets the lines in two columns (the finished recipe, read on a phone); o.slim draws each told line as a
+  // bar instead of its text (the recipe as a progress column beside a step: the step's own window names the file); o.px the text
   MKA.clipboard = function (g, x, y, w, h, o) {
-    o = o || {}; const items = o.items || [], n = items.length || 12; g.save();
+    o = o || {}; const items = o.items || [], n = items.length || 12, cols = o.cols || 1, per = Math.ceil(n / cols); g.save();
     shadow(g, x, y, w, h, 22, 0.22); rr(g, x, y, w, h, 22); fs(g, '#9A6B43', 4.6);
     rr(g, x + 26, y + 54, w - 52, h - 80, 10); fs(g, PAPER, 3.4);
     rr(g, x + w / 2 - 110, y - 22, 220, 80, 18); fs(g, '#B9BEC6', 4.6); rr(g, x + w / 2 - 60, y - 4, 120, 26, 10); fs(g, '#8D939D', 3);
-    const top = y + 90, rh = (h - 130) / n;
+    const top = y + 90, rh = (h - 130) / per, cw = (w - 52) / cols, dr = Math.min(rh * 0.32, 34);
+    if (cols > 1) for (let k = 1; k < cols; k++) { g.beginPath(); g.moveTo(x + 26 + k * cw, top); g.lineTo(x + 26 + k * cw, top + per * rh); g.lineWidth = 3; g.strokeStyle = '#E4DED3'; g.stroke(); }
     for (let i = 0; i < n; i++) {
-      const ry = top + i * rh, it = items[i] || {}, lit = o.lit === i, done = clamp((o.done || 0) - i, 0, 1);
-      if (lit) { const gl = o.glow || 0; rr(g, x + 40, ry + 4, w - 80, rh - 8, 12); g.fillStyle = gl > 0 ? `rgba(255,214,120,${0.6 + 0.4 * gl})` : '#FFE3B8'; g.fill(); g.lineWidth = 3.4 + 3 * gl; g.strokeStyle = ORANGE; g.stroke(); }
-      g.beginPath(); g.arc(x + 82, ry + rh / 2, rh * 0.32, 0, 7); fs(g, done >= 1 ? TEAL : (lit ? ORANGE : '#E9E2D6'), 3);
-      MKA.text(g, String(i + 1), x + 82, ry + rh / 2 + 2, { px: Math.round(rh * 0.42), w: 900, align: 'center', color: done >= 1 || lit ? '#FFFFFF' : '#8B8172' });
-      if (it.text && (it.show == null || it.show > 0)) { g.save(); g.globalAlpha *= it.show == null ? 1 : clamp(it.show, 0, 1);
-        MKA.text(g, it.text, x + 132, ry + rh / 2 + 2, { px: lit ? Math.round(rh * 0.57) : Math.round(rh * 0.5), mono: true, w: lit ? 700 : 600, color: lit ? INK : '#4A5160', maxW: w - 250 }); g.restore(); }
-      else { g.beginPath(); g.moveTo(x + 132, ry + rh / 2); g.lineTo(x + w - 150, ry + rh / 2); g.lineWidth = 4; g.strokeStyle = '#E4DED3'; g.stroke(); }
-      if (done > 0) MKA.tick(g, x + w - 92, ry + rh / 2, rh / 70, done);
+      const col = Math.floor(i / per), x0 = x + 26 + col * cw, ry = top + (i % per) * rh, it = items[i] || {}, lit = o.lit === i, done = clamp((o.done || 0) - i, 0, 1);
+      const dx = x0 + 14 + dr + 8, tx = dx + dr + 22, tickX = x0 + cw - 18 - dr * 1.4;
+      if (lit) { const gl = o.glow || 0; rr(g, x0 + 14, ry + 4, cw - 28, rh - 8, 12); g.fillStyle = gl > 0 ? `rgba(255,214,120,${0.6 + 0.4 * gl})` : '#FFE3B8'; g.fill(); g.lineWidth = 3.4 + 3 * gl; g.strokeStyle = ORANGE; g.stroke(); }
+      g.beginPath(); g.arc(dx, ry + rh / 2, dr, 0, 7); fs(g, done >= 1 ? TEAL : (lit ? ORANGE : '#E9E2D6'), 3);
+      MKA.text(g, String(i + 1), dx, ry + rh / 2 + 2, { px: Math.round(dr * 1.3), w: 900, align: 'center', color: done >= 1 || lit ? '#FFFFFF' : '#8B8172' });
+      const shown = it.text && (it.show == null || it.show > 0), sa = it.show == null ? 1 : clamp(it.show, 0, 1);
+      if (shown && !o.slim) { g.save(); g.globalAlpha *= sa;
+        const px = o.px || Math.round(rh * 0.5);
+        MKA.text(g, it.text, tx, ry + rh / 2 + 2, { px: lit ? Math.round(px * 1.08) : px, mono: true, w: lit ? 700 : 600, color: lit ? INK : '#4A5160', maxW: tickX - dr - 14 - tx }); g.restore(); }
+      else { const x1 = tickX - dr - 16; g.beginPath(); g.moveTo(tx, ry + rh / 2); g.lineTo(x1, ry + rh / 2); g.lineWidth = 4; g.strokeStyle = '#E4DED3'; g.stroke();
+        if (shown) { g.save(); g.globalAlpha *= sa; g.beginPath(); g.moveTo(tx, ry + rh / 2); g.lineTo(tx + (x1 - tx) * (0.55 + 0.4 * ((i * 37) % 10) / 10), ry + rh / 2); g.lineWidth = 9; g.lineCap = 'round'; g.strokeStyle = lit ? ORANGE : '#8B8172'; g.stroke(); g.restore(); } }
+      if (done > 0) MKA.tick(g, tickX, ry + rh / 2, dr / 22, done);
     }
     g.restore();
   };
@@ -327,6 +336,9 @@
     else if (name === 'sound') { g.beginPath(); g.moveTo(-40, -14); g.lineTo(-22, -14); g.lineTo(0, -34); g.lineTo(0, 34); g.lineTo(-22, 14); g.lineTo(-40, 14); g.closePath(); fs(g, col, 4); for (const r of [18, 34]) { g.beginPath(); g.arc(6, 0, r, -0.8, 0.8); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); } }
     else if (name === 'deliver') { rr(g, -38, -26, 76, 60, 6); fs(g, '#D8AC74', lw); g.beginPath(); g.moveTo(-38, -10); g.lineTo(38, -10); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.moveTo(0, -48); g.lineTo(0, -16); g.moveTo(-12, -28); g.lineTo(0, -16); g.lineTo(12, -28); g.lineWidth = 6; g.stroke(); }
     else if (name === 'merge') { g.beginPath(); g.moveTo(-30, -40); g.bezierCurveTo(-30, 0, 0, 0, 0, 40); g.moveTo(30, -40); g.bezierCurveTo(30, 0, 0, 0, 0, 40); g.lineWidth = 14; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7; g.strokeStyle = col; g.stroke(); g.beginPath(); g.arc(0, 40, 11, 0, 7); fs(g, '#fff', 4); }
+    else if (name === 'ear') { g.beginPath(); g.moveTo(-4, 46); g.bezierCurveTo(-26, 46, -30, 22, -22, 8); g.bezierCurveTo(-36, -12, -28, -50, 6, -50); g.bezierCurveTo(38, -50, 46, -16, 32, 8);
+      g.bezierCurveTo(22, 24, 14, 30, 10, 40); g.bezierCurveTo(6, 50, 0, 48, -4, 46); fs(g, '#F6CFA9', lw);
+      g.beginPath(); g.moveTo(-10, 14); g.bezierCurveTo(-16, -6, -6, -28, 10, -26); g.bezierCurveTo(24, -24, 24, -6, 12, 4); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); }
     else if (name === 'teach') { g.beginPath(); g.moveTo(0, -26); g.lineTo(-44, -36); g.lineTo(-44, 30); g.lineTo(0, 40); g.lineTo(44, 30); g.lineTo(44, -36); g.closePath(); fs(g, PAPER, lw); g.beginPath(); g.moveTo(0, -26); g.lineTo(0, 40); g.lineWidth = 3.4; g.stroke(); MKA.star(g, 22, 2, 14); }
     g.restore();
   };
@@ -346,6 +358,7 @@
   };
 
   // ------------------------------------------------------------ the machine (C04_17): a small box, a fan, an empty card slot
+  // o.t, o.busy (the cores flicker), o.coresLit (0..1 all four cores light together), o.hlCores, o.hlRam, o.hlSlot (0..1 outlines)
   MKA.machine = function (g, x, y, s, o) {
     o = o || {}; const t = o.t || 0; g.save(); g.translate(x, y); g.scale(s, s);
     shadow(g, -330, -260, 660, 520, 30); rr(g, -330, -260, 660, 520, 30); fs(g, '#8E96A3', 5);
@@ -354,7 +367,8 @@
     rr(g, -260, -190, 200, 200, 14); fs(g, '#5B6472', 4);
     const hl = (k) => { if (k > 0) { g.save(); g.globalAlpha *= k; g.lineWidth = 12; g.strokeStyle = '#FFE08A'; g.stroke(); g.restore(); } };
     rr(g, -270, -200, 220, 220, 18); hl(o.hlCores || 0);
-    for (let i = 0; i < 4; i++) { const cx = -210 + (i % 2) * 100, cy = -140 + Math.floor(i / 2) * 100; rr(g, cx - 34, cy - 34, 68, 68, 8); fs(g, (o.busy && Math.sin(t * 9 + i * 1.7) > 0) ? ORANGE : '#C9D1DC', 3.4); }
+    for (let i = 0; i < 4; i++) { const cx = -210 + (i % 2) * 100, cy = -140 + Math.floor(i / 2) * 100; rr(g, cx - 34, cy - 34, 68, 68, 8); fs(g, (o.busy && Math.sin(t * 9 + i * 1.7) > 0) ? ORANGE : '#C9D1DC', 3.4);
+      if (o.coresLit > 0) { g.save(); g.globalAlpha *= clamp(o.coresLit, 0, 1); rr(g, cx - 34, cy - 34, 68, 68, 8); fs(g, '#FFE08A', 3.4); g.restore(); } }   // o.coresLit: all four at once
     rr(g, -34, -212, 136, 254, 14); hl(o.hlRam || 0);
     // memory sticks
     for (let i = 0; i < 2; i++) { rr(g, -20 + i * 70, -200, 40, 230, 6); fs(g, '#4E8F6B', 3.4); for (let j = 0; j < 5; j++) { g.fillStyle = '#1E2A22'; g.fillRect(-12 + i * 70, -180 + j * 42, 24, 22); } }
@@ -422,7 +436,7 @@
   // ------------------------------------------------------------ the desk of chapter 1 (and chapter 4): the laptop, the three gifts
   // world coordinates on the studio; o.sheet / o.phones / o.book: drop progress 0..1 (or null to leave out), o.hero (fig options
   // merged over the default, or false), o.screen(g, r) the laptop's content (default: Claude Code's terminal, waiting)
-  MKA.DESK = { x: 330, y: 790, w: 1550, floor: 990, laptop: { cx: 1655, sw: 370 }, sheet: { x: 410, y: 545, w: 520 }, phones: { x: 1100, y: 732, s: 0.72 }, book: { x: 1345, y: 658, s: 0.62 }, hero: { x: 180, s: 0.78 } };
+  MKA.DESK = { x: 330, y: 790, w: 1700, floor: 990, laptop: { cx: 1655, sw: 370 }, sheet: { x: 410, y: 545, w: 520 }, phones: { x: 1100, y: 732, s: 0.72 }, book: { x: 1345, y: 658, s: 0.62 }, hero: { x: 180, s: 0.78 } };
   MKA.deskScene = function (c, o) {
     o = o || {}; const g = c.g, D = MKA.DESK, t = c.t;
     MKA.studio(c);
@@ -449,7 +463,7 @@
   // laptop at right, you at left. o.chairGlow 0..1 (a warm light on the chair: "one film-maker"), o.lap 0..1 (the laptop wakes:
   // "and Claude"), o.hero (fig options merged over the default, or false). World coordinates; returns the anchors.
   MKA.OPEN = { posters: [{ x: 220, y: 140, w: 580, h: 326 }, { x: 1120, y: 140, w: 580, h: 326 }], chair: { x: 960, y: 1000, s: 0.5 },
-    desk: { x: 1400, y: 800, w: 400, floor: 990 }, laptop: { cx: 1600, sw: 250 }, hero: { x: 250, y: 1012, s: 0.52 } };
+    desk: { x: 1360, y: 800, w: 380, floor: 990 }, laptop: { cx: 1550, sw: 250 }, hero: { x: 250, y: 1012, s: 0.5 } };
   MKA.openingRoom = function (c, o) {
     o = o || {}; const g = c.g, t = c.t, L = MKA.OPEN; MK.room(c);
     const gl = clamp(o.chairGlow || 0, 0, 1);

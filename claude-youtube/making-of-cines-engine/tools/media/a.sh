@@ -12,11 +12,11 @@ TK=../../ai-film/the-weight-of-heaven/out/takes
 still() { ffmpeg -v error -y -ss "$2" -i "$1" -frames:v 1 -vf "scale=$4:-2:flags=lanczos" -q:v 3 "$O/$3"; }
 
 # C00 cold open: the first frame of each clip (drawn under the real video, so a strip shows what plays there)
+still "$DW" 82.45 c00_finger.jpg 1920         # Stan, just before the finger (D-Word final v4, 1:22.45; the video opens here)
 still "$WOH" 5.60 c00_cathedral.jpg 1920      # the cathedral and the bell (WoH cut v32, 0:05.6)
-still "$DW" 82.70 c00_finger.jpg 1920         # Stan, just before the finger (D-Word final v4, 1:22.7)
+still "$DW" 263.38 c00_depress.jpg 1920       # Karen, "Jesus Christ. That's depressing." (4:23.38)
 still "$WOH" 289.20 c00_fleet.jpg 1920        # the fleet over the plain (WoH 4:49.2)
-still "$DW" 263.33 c00_depress.jpg 1920       # Karen, "Jesus Christ. That's depressing." (4:23.3)
-still "$DW" 439.35 c00_dontknow.jpg 1920      # Stan's close-up, "I don't know." (7:19.35)
+still "$DW" 440.05 c00_dontknow.jpg 1920      # Stan's close-up, "I don't know." (7:20.05)
 
 # C01 hook
 still "$TK/Q05_t1.mp4" 6.20 c01_council_a.jpg 1380   # the council take (picture only): the elder, first frame played
@@ -33,6 +33,34 @@ ffmpeg -v error -ss 56 -i "$DW" -t 4 -ac 1 -ar 8000 -f s16le - | python3 -c "
 import sys, array
 a = array.array('h'); a.frombytes(sys.stdin.buffer.read()); n = len(a) // 160
 print(','.join(str(round(max(abs(v) for v in a[i*n:(i+1)*n]) / 32768, 3)) for i in range(160)))" > "$O/c01_wave.txt"
+# THE MIX card's three lanes, from the D-Word's own mix (pasted into C01_hook.js as MIX): the dialogue bus's speech blocks
+# (quarter-second RMS over -24 dBFS, gaps under 0.75 s closed, blocks under 0.25 s dropped; the bus also carries the
+# intro's Lyria theme, 0:00-0:30, so speech is counted from take 1 at 0:30); the music bus as cut (the intro's theme to
+# 0:30, then from K08 +26 s to K13, and from K14 +18.4 s to the end: edit/cut_final.json); the stings
+# where audio/stings/placements.json lays them (take starts 30 s + 30.0417 s a take, +0.0383 s from K08)
+DWD=../../ai-film/d-word
+ffmpeg -v error -i "$DWD/out/cuts/parts/dlg_bus_v4.wav" -ac 1 -ar 8000 -f s16le - | python3 -c "
+import sys, array, json, math
+a = array.array('h'); a.frombytes(sys.stdin.buffer.read()); SR = 8000; hop = SR // 4
+db = [10 * math.log10(sum(v * v for v in a[i:i + hop]) / hop / 1073741824 + 1e-12) for i in range(0, len(a) - hop, hop)]
+on = [d > -24 for d in db]; spans = []; i = 0
+while i < len(on):
+    if on[i]:
+        j = i
+        while j < len(on) and on[j]: j += 1
+        spans.append([i / 4, j / 4]); i = j
+    else: i += 1
+m = []
+for s in spans:
+    if m and s[0] - m[-1][1] < 0.75: m[-1][1] = s[1]
+    else: m.append(s)
+m = [s for s in m if s[1] - s[0] >= 0.25 and s[0] >= 30]
+pl = json.load(open('$DWD/audio/stings/placements.json'))
+start = {'K%02d' % k: 30.0 + (k - 1) * 30.0417 + (0.0383 if k > 7 else 0) for k in range(1, 15)}
+st = [[round(start[p['take']] + p['at'], 2), round(start[p['take']] + p['at'] + p['play_s'], 2)] for p in pl]
+mus = [[0, 30.0], [round(start['K08'] + 26.0, 2), round(start['K13'], 2)], [round(start['K14'] + 18.4, 2), 524.4]]
+print(json.dumps({'total': 524.4, 'dialogue': [[round(x, 2), round(y, 2)] for x, y in m], 'music': mus, 'stings': st}))
+" > "$O/c01_mix.json"
 
 # C03 the engine: from origin/main (the merged films)
 git show origin/main:claude-film/one-too-many/frames/S01_cast.jpg > "$O/c03_otm_cast_full.jpg"

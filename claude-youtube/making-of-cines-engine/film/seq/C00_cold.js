@@ -4,7 +4,7 @@
    an uncleared song; the mix lays the film's own made sound under it, audio/sound_map.json "made_sound"), "Jesus Christ.
    That's depressing." (own sound), the fleet over the plain (picture only, its made sound), Stan's "I don't know." (own sound).
    Then the title lands on the studio wall, in the room chapter 1 opens in (MKA.openingRoom: the same chair, desk and you), and
-   holds about 2.5 s. The cut points are counted back from "Two films", so the title always ends on the first word. In and out
+   holds 2.2 s. The cut points are counted back from "Two films", so the title always ends on the first word. In and out
    points checked on frames and on the sound's loudness (tools/media/a.sh stills): the finger is up 83.0-83.9 s (its shot runs
    81.75-85.38); "Jesus Christ." 263.60-264.55, "That's depressing." 265.20-266.15 (the source cuts at 266.21); "I don't know."
    440.55-441.00 (Stan's close-up runs 437.88-442.67). Every spoken clip starts and ends between words. */
@@ -20,7 +20,7 @@
     a_c00_depress: 'out/media/a/c00_depress.jpg', a_c00_dontknow: 'out/media/a/c00_dontknow.jpg',
   });
   // the cuts, counted back from the first word (seconds): each clip ends where the next begins
-  const T = { title: E - 2.55, dontknow: E - 3.75, fleet: E - 5.25, depress: E - 8.05, cathedral: E - 9.7, start: 0 };
+  const T = { title: E - 2.2, dontknow: E - 3.4, fleet: E - 4.9, depress: E - 7.7, cathedral: E - 9.35, start: 0 };
   // the finger's clip ends at 84.70 s in the film (0.8 s after the finger drops), whatever the opening's length
   const FINGER_IN = 84.70 - (T.cathedral - T.start);
   const FULL = [0, 0, 1920, 1080];                 // the D-Word, 16:9, the whole frame
