@@ -301,7 +301,7 @@
   {
    "id": "C15",
    "start": 784.63,
-   "end": 847.885,
+   "end": 860.685,
    "text": "For the intro, Osita asked for a new song from Google's Lyria. After Osita approved the lyrics, one request, about eight cents, made big-band swing. The singer also sang Claude's stage direction, group shout. That bar was cut. The stings after each joke were written as notes in Python, then played through a free synthesizer. A sting starts after the last word, never on it. Some jokes get none. The silence is the joke. The score uses the method of Osita's earlier film, Twelve. Notes are written in code, then played on free sampled instruments. The tune is the song's hook, slowed right down, in a minor key. It enters when Stan starts to be lonely, on solo piano. No swells. On the first final mix, Osita said the effects buried the music. So Claude lowered the takes' own sound between lines, kept every line full, and let the music lead. The announcer was made to sound like office speakers, for free. Copy this: let the music lead the feeling, but never lose a word.",
    "lines": [
     "C15_01",
@@ -319,12 +319,25 @@
     "C15_13",
     "C15_14"
    ],
-   "air": []
+   "air": [
+    [
+     25.165,
+     5.0
+    ],
+    [
+     44.075,
+     4.0
+    ],
+    [
+     58.62,
+     3.8
+    ]
+   ]
   },
   {
    "id": "C16",
-   "start": 848.885,
-   "end": 896.288,
+   "start": 861.685,
+   "end": 909.088,
    "text": "Each CapCut take invents its own voices, so Stan could sound different from scene to scene. Osita asked to fix it with Higgsfield's Seed Audio, and approved twenty credits. Osita picked one reference voice per character. Claude split each take into voice and room, and had forty-two lines spoken again. Every measurement said it worked: every word right, every voice closer to its reference. Nobody had listened. Osita did. The new voices were bad, they said. They preferred the old. The film went back to its own voices, and kept every picture fix. Copy this: send one test line, beside the old one, before you pay for the rest.",
    "lines": [
     "C16_01",
@@ -346,8 +359,8 @@
   },
   {
    "id": "C22",
-   "start": 897.288,
-   "end": 992.545,
+   "start": 910.088,
+   "end": 1005.345,
    "text": "Those were two films. The same engine makes other kinds of film. The Prize That Became a Prison is a true-story documentary, built in Blender. It isn't finished. Here's how you make one. Blender installs as a Python package, and runs with no window. Every scene is a Python script. The people are free MakeHuman bodies, finished as grey stone statues. Osita chose statues, so the picture reads as reconstruction without a label. Props come from Tripo, which turns text into 3D models, after Osita's go. Single objects work. A check-in desk came back as loose parts. So rooms are built in code: one module per set, cameras included. Blender's Cycles engine renders a still in one to three minutes, on Claude's four cores. Claude and Codex, OpenAI's coding agent, built the sets. A fresh agent scored each one. Nineteen sets, seventy saved critiques. Not one passed. On day three, Osita said: I don't want this thing to be still pictures. Osita had picked two reference films, and asked Claude to watch them. Claude measured both. In one, the figure stays still in fourteen of sixteen sampled 3D shots. Only the camera moves. So the statues stay posed, the camera moves, and only a few moments are animated. Those shots rendered on rented graphics cards: just under five hundred Higgsfield credits, tests included. Copy this: measure your reference first. Show a moving minute before you polish a still.",
    "lines": [
     "C22_01",
@@ -374,8 +387,8 @@
   },
   {
    "id": "C23",
-   "start": 993.545,
-   "end": 1086.048,
+   "start": 1006.345,
+   "end": 1098.848,
    "text": "The same engine also makes films for games. Crownfall is Osita's game. Its films get their picture two ways. One film is shot inside the game itself. A hook sets the camera and the clock, and the game draws every frame. The one true trailer was wanted fast. With no graphics card, Claude's machine drew about one and a half frames a second. So what shipped was a trailer made of stills. Osita then asked for real moving footage. Neither trailer is in our repository, so you won't see one here. The other way draws the picture in code: the game's four-minute opening film. First, write the script as data, every line numbered. Voice it with Kokoro, a free local voice. Tighten the words while it costs nothing. A tool reads each take's length and writes the timeline. No line's time is typed by hand. Claude draws on a web canvas: one file per scene, every beat tied to a narration line. Next, a paid ElevenLabs voice called George reads the final narration. Rebuild the timeline, and the whole film re-times itself. The music is Osita's own, from the game's soundtrack. Claude made thirty-three sound effects. Osita found them too many, and too loud. The game ships the earlier cut, with eight sounds written in code. Last, a browser with no window renders every frame. Copy this: voice first. Tie every picture to a spoken line, never to a time.",
    "lines": [
     "C23_01",
@@ -403,8 +416,8 @@
   },
   {
    "id": "C17",
-   "start": 1087.048,
-   "end": 1159.251,
+   "start": 1099.848,
+   "end": 1172.051,
    "text": "Mostly, Claude listens with earshot: free ear models that run on an ordinary processor. Ask it if a sound is a car door closing, and it gives a verdict. It ranks several takes, and finds the best window in a long one. Bells for a game film were heard as a doorbell, until a deeper prompt passed. Effects come from Stable Audio, run locally on the processor, for free. Describe the texture, the source and the space. Never ask it for no music. It doesn't hear the no. Tiny clicks and latches come from free recordings instead. Score and songs can come from Google's Lyria, about eight cents a cue. It comes back in any key, so Claude measures it and shifts it. Voices come from Gemini, reading this to you now, or Kokoro, or ElevenLabs. A separator splits voice from music. Whisper times every word. And every mix is measured: louder for YouTube, quieter for film. Its limits: it calls synthetic voices robotic, and misses quiet music under loud sound. So the handbook's rule is plain: Claude measures. The author's ears decide.",
    "lines": [
     "C17_01",
@@ -427,8 +440,8 @@
   },
   {
    "id": "C18",
-   "start": 1160.251,
-   "end": 1207.858,
+   "start": 1173.051,
+   "end": 1220.658,
    "text": "The handbook has changed twenty times since it was born. Big jobs go to a team of agents, each owning its own files. One orchestrator passes messages, saves snapshots, and runs the reviews. Reviewers are fresh agents who have never seen the work. They see the picture alone first, score a fixed list, and name five fixes at most. The lower score counts. Seven Days of No, the first explainer in the series, failed three rounds. It shipped with its gaps said plainly, and Osita signed it off. Between sessions, Claude keeps short notes of Osita's rules, like: the screenplay is not law. Copy this: when two rounds stop improving, stop, and tell the author what's still short.",
    "lines": [
     "C18_01",
@@ -446,8 +459,8 @@
   },
   {
    "id": "C19",
-   "start": 1208.858,
-   "end": 1244.795,
+   "start": 1221.658,
+   "end": 1257.595,
    "text": "So where does it fall short? Claude can't watch or listen the way you do. It measures. The new voices measured better and sounded worse. The toy wide passed every number. Paid takes went wrong. Two rounds of one scene, about ten dollars, were both refused. The money ran out mid-film, and a Gemini key hit its monthly cap. The handbook has drifted apart across branches. Two hundred and seventy-four lessons from The Weight of Heaven aren't in it yet. And that film is on hold.",
    "lines": [
     "C19_01",
@@ -463,8 +476,8 @@
   },
   {
    "id": "C20",
-   "start": 1245.795,
-   "end": 1276.691,
+   "start": 1258.595,
+   "end": 1289.491,
    "text": "What did it all cost? The Weight of Heaven: about a hundred and two dollars of generation, plus Higgsfield credits. The D-Word: free CapCut credits, Higgsfield credits for the intro, redraws and voices, and eight cents of music. What we'd keep: nothing paid without a go. Image references only. Free fixes first. The author's ear has the last word. And after every film, teach the handbook.",
    "lines": [
     "C20_01",
@@ -479,8 +492,8 @@
   },
   {
    "id": "C21",
-   "start": 1277.691,
-   "end": 1282.573,
+   "start": 1290.491,
+   "end": 1295.373,
    "text": "Osita tells the stories. Claude keeps the handbook. Thanks for watching.",
    "lines": [
     "C21_01"

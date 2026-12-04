@@ -28,7 +28,7 @@
      MK.filmCan(g, x, y, s, o)             the film can (B's): o.label (default "CUT 32 · 5:15"), o.lid (1 closed), o.reel, o.base
      MK.titleLockup(g, x, y, s, o)         the title (A's): capitals, WITH CLAUDE in yellow, the cines-engine chip; (x, y) its centre
      MK.agentFaces, MK.agent(g, who, x, y, r, role, o), MK.REVIEWERS, MK.reviewer(g, who, x, y, s, o)
-                                           the cast of agents and reviewers (D's badge faces, teal role chips)
+                                           agents and reviewers: small Claude Code windows (never faces or bodies), teal role chips
 
    THE TERMINAL (MK.term lines; MK.termRow draws one row): the mark says who is speaking.
      '>'  yellow, the whole line   words the AUTHOR typed                 {who: 'author', text}  or the string '> text'
@@ -484,28 +484,45 @@
   // the lock-up's half-width at s 1 (its widest line with the ink outline), to place it: its right edge is x + halfW * s
   MK.titleLockup.halfW = function (g) { g.save(); g.font = '900 132px ' + FONT; const w = g.measureText('HOW WE MAKE FILMS').width; g.restore(); return w / 2 + 132 * 0.08; };
 
-  // ------------------------------------------------------------ the cast of agents and reviewers (D's badge faces)
-  // the six agents of Seven Days of No (its README), each a kit face in a round slot with its job on a teal chip
+  // ------------------------------------------------------------ the agents and reviewers (each a small Claude Code window)
+  // the six agents of Seven Days of No (its README), each a small Claude Code window with its job on a teal chip; who only keys the
+  // window's rows (kept from the old badge faces so every caller still passes it)
   MK.agentFaces = [{ who: 'friend', role: 'characters' }, { who: 'coworker', role: 'sets' }, { who: 'boss', role: 'engine' },
     { who: 'stranger', role: 'sound' }, { who: 'fb_cousin1', role: 'packaging' }, { who: 'fb_auntie', role: 'thumbnails' }];
   MK.AGENT_CHIP = TEAL;
-  // the fresh reviewers (three, one a round): faces no agent wears
-  MK.REVIEWERS = ['fb_cousin2', 'fb_uncle2', 'fb_auntie3'];   // no teal hoodie: that is the hero, "you"
-  // one badge: a kit face (SETS.portrait) in a round slot of radius r at (x, y), its role on a chip under it (upper case: it names
-  // the agent; o.upper false keeps the case). g may be the frame's c. o.bg, o.fill, o.expr, o.look, o.fig, o.px, o.color
+  // the fresh reviewers (three, one a round): keys no agent uses. Draw them with MK.reviewer (a window), never as kit figures
+  MK.REVIEWERS = ['fb_cousin2', 'fb_uncle2', 'fb_auntie3'];
+  // one badge: Claude's agents are Claude, so each is a small Claude Code window (never a face or a body): a dark window about 2.2r
+  // wide and 1.8r high centred on (x, y), its title bar with the three dots, and inside it Claude's orange ● rows (their lengths
+  // differ by who, so two agents are not identical); its role on a chip under it (upper case: it names the agent; o.upper false keeps
+  // the case). g may be the frame's c. o.bar (title-bar colour), o.px, o.color, o.chipS; o.work 0..1 types the rows in (default 1).
   MK.agent = function (g, who, x, y, r, role, o) {
     o = o || {}; if (g && g.g) g = g.g;
-    g.beginPath(); g.arc(x + 8, y + 10, r, 0, 7); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill();
-    g.beginPath(); g.arc(x, y, r, 0, 7); fsA(g, o.bg || '#E7F1F0', 4.6);
-    const id = (window.ART && ART.resolve) ? (ART.resolve(who) || who) : who;
-    if (window.SETS && SETS.portrait) SETS.portrait(g, id, x, y, r, { fill: o.fill || 0.6, fig: Object.assign({ expr: o.expr || 'neutral', look: o.look || [0, 0] }, o.fig || {}) });
-    g.beginPath(); g.arc(x, y, r, 0, 7); fsA(g, null, 4.6);
+    const W = 2.2 * r, H = 1.8 * r, x0 = x - W / 2, y0 = y - H / 2 - 0.02 * r, tb = 0.36 * r, rad = 0.16 * r;
+    let h = 7; for (const ch of String(who || '')) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+    g.save();
+    rr(g, x0 + 0.08 * r, y0 + 0.1 * r, W, H, rad); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill();
+    rr(g, x0, y0, W, H, rad); fillStroke(g, '#1F232B', Math.max(3, 0.05 * r));
+    g.save(); rr(g, x0, y0, W, tb, rad); g.clip(); g.fillStyle = o.bar || '#343A45'; g.fillRect(x0, y0, W, tb); g.restore();
+    g.beginPath(); g.moveTo(x0, y0 + tb); g.lineTo(x0 + W, y0 + tb); g.lineWidth = Math.max(2, 0.035 * r); g.strokeStyle = INK; g.stroke();
+    ['#E5675C', '#EDB549', '#6CC072'].forEach((c, i) => { g.beginPath(); g.arc(x0 + 0.24 * r + i * 0.2 * r, y0 + tb / 2, 0.065 * r, 0, 7); g.fillStyle = c; g.fill(); });
+    const work = o.work == null ? 1 : Math.max(0, Math.min(1, o.work));
+    const rows = [[ORANGE, 0.55 + (h % 5) * 0.07, 0], ['#7E8896', 0.4 + (h % 7) * 0.05, 0.28 * r], [ORANGE, 0.35 + ((h >> 3) % 5) * 0.08, 0]];
+    rows.forEach(([mark, len, ind], i) => {
+      const u = Math.max(0, Math.min(1, work * 3 - i)); if (u <= 0) return;
+      const ry = y0 + tb + 0.36 * r + i * 0.4 * r, rx = x0 + 0.24 * r + ind;
+      if (mark === ORANGE) { g.beginPath(); g.arc(rx, ry, 0.075 * r, 0, 7); g.fillStyle = ORANGE; g.fill(); }
+      else { g.beginPath(); g.moveTo(rx - 0.04 * r, ry - 0.12 * r); g.lineTo(rx - 0.04 * r, ry); g.lineTo(rx + 0.08 * r, ry); g.lineWidth = 0.04 * r; g.strokeStyle = mark; g.lineCap = 'round'; g.stroke(); }
+      const bx = rx + 0.18 * r, bw = (x0 + W - 0.22 * r - bx) * len * u;
+      rr(g, bx, ry - 0.06 * r, Math.max(0.12 * r, bw), 0.12 * r, 0.06 * r); g.fillStyle = mark === ORANGE ? '#E8ECF2' : '#B9C3D0'; g.fill();
+    });
+    g.restore();
     if (role) MK.chip(g, role, x, y + r + 40 * (o.chipS || 1), { px: o.px || 38, color: o.color || MK.AGENT_CHIP, upper: o.upper !== false });
   };
-  // a reviewer's badge (s 1 = a slot of radius 92) with o.score on a chip above it (green at or over o.bar, default 7.5; orange under)
+  // a reviewer's badge (s 1 = a window for radius 92; a violet title bar: a fresh Claude that has not seen the work) with o.score on a chip above it (green at or over o.bar, default 7.5; orange under)
   MK.reviewer = function (g, who, x, y, s, o) {
     o = o || {}; if (g && g.g) g = g.g; const r = 92 * s;
-    MK.agent(g, who, x, y, r, o.role || null, Object.assign({ bg: '#F3ECF8', px: 38 * s, chipS: s }, o));
+    MK.agent(g, who, x, y, r, o.role || null, Object.assign({ bar: '#5A4A78', px: 38 * s, chipS: s }, o));
     if (o.score != null) { const bar = o.bar == null ? 7.5 : o.bar; MK.chip(g, typeof o.score === 'number' ? o.score.toFixed(1) : String(o.score), x, y - r - 50 * s, { px: (o.scorePx || 60) * s, color: +o.score >= bar ? '#5BAA62' : '#E89A3A' }); }
   };
 

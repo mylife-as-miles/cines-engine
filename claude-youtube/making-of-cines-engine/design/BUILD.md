@@ -91,7 +91,7 @@ MK.addClips({ c_finger: { src: '../../ai-film/d-word/out/cuts/D-WORD_final_v4_ol
 
 The whole-film review (`design/REVIEW_round1_r_whole.md`, findings 2 to 6, 13, 14, 15) found each owner drawing the same
 things differently. There is now one version of each in `film/mk.js` (the list and the terminal convention are also at the
-top of that file). Use these; do not draw your own room, chair, book, can, title, terminal marks or agent faces.
+top of that file). Use these; do not draw your own room, chair, book, can, title, terminal marks or agent windows.
 `MKA.studio/desk/laptop/headphones/book/shelf/star/title` and `MKD.studio/chair/book/filmCan/headphones/laptop/agent` are
 now thin calls to them.
 
@@ -110,7 +110,9 @@ now thin calls to them.
   6 to 9 at C04's end, 0 to 9 over C18's git log, 9 at C19, 9 to 12 at C20's end, 12 at C21.
 - **One film can**: B's, labelled "CUT 32 · 5:15". It sits on the studio shelf only from C10 on (`shelfCan: true`).
 - **One title lock-up**: A's opening title; C21's end card uses it, scaled to end by x = 640.
-- **One cast** of agents and reviewers: D's badge faces with teal role chips (`MK.agentFaces`, `MK.REVIEWERS`).
+- **Agents and reviewers are Claude**, so they are drawn as small Claude Code windows (`MK.agent`, `MK.reviewer`: a dark window,
+  orange ● rows, a teal role chip; reviewers have a violet title bar and their score above), never as faces or kit figures
+  (whole-film review, round 2). `MK.REVIEWERS` and `MK.agentFaces` only key the windows; never pass them to `c.fig`.
 - **Chips**: upper case for names of things (films, studios, productions, agents' roles): `MK.nameChip` or `o.upper: true`.
   Descriptions, numbers, code, branch and file names, and names their makers write in lower case (cines-engine, earshot)
   keep their case.
@@ -130,7 +132,7 @@ now thin calls to them.
 | `MK.titleLockup(g, x, y, s, o)` | the title (capitals, WITH CLAUDE in yellow, the cines-engine chip; `o.chip false`); `MK.titleLockup.halfW(g)` its half-width at s 1 |
 | `MK.term(g, x, y, w, h, o)` | the Claude Code window. Lines: `{who: 'author'\|'claude'\|'shell'\|'out', text, color, lit}` (text may hold `\n`), or strings: `'> ...'` the author, `'$ ...'` a shell command, `'● ...'` Claude, anything else plain. `o.claudeDefault: true` reads old `'> '` strings as Claude's. `MKD.term` rows take `{who, text, at}` too. `MK.termRow` draws one row |
 | `MK.clipFrame(c, clip, o)`, `MK.screen(g, name, x, y, w, h, o)` | `o.style 'monitor'` (the dark bezel, the default: moving clips) or `'print'` (the cream frame: stills, sheets, before/after pairs) |
-| `MK.agentFaces`, `MK.agent(g, who, x, y, r, role, o)`, `MK.REVIEWERS`, `MK.reviewer(g, who, x, y, s, o)` | the cast: six agents `{who, role}` (characters, sets, engine, sound, packaging, thumbnails), each a kit face in a round slot with its role on a teal chip (upper case); three fresh reviewers (heroine, fb_uncle2, fb_auntie3); `MK.reviewer` adds `o.score` on a chip (green at or over `o.bar` 7.5, orange under) |
+| `MK.agentFaces`, `MK.agent(g, who, x, y, r, role, o)`, `MK.REVIEWERS`, `MK.reviewer(g, who, x, y, s, o)` | the cast: six agents `{who, role}` (characters, sets, engine, sound, packaging, thumbnails), each a small Claude Code window (about 2.2r by 1.8r) with its role on a teal chip (upper case); three fresh reviewers (violet title bar); `MK.reviewer` adds `o.score` on a chip (green at or over `o.bar` 7.5, orange under) |
 | `MK.chip(..., {upper})`, `MK.nameChip(g, text, x, y, o)` | chip case (above) |
 | `MK.star`, `MK.tickMark`, `MK.rr`, `MK.fs`, `MK.line`, `MK.text` | the small pieces the standards are drawn with |
 
