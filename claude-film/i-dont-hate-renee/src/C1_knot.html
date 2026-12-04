@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>C1 · The Knot</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_c.js"></script>
+<script>
+/* I DON'T HATE RENÉE · LOOK C "PICTOGRAM" · C1 THE KNOT (INT. KITCHEN, dusk; the film's first image)
+   Plan view of the kitchen table, frontal, with the far wall's window folded up into a band at the top, as the reference
+   folds its court up under its blue band. Renée's forearm lies across from the left. Mom, across the table, holds the two
+   loops of the bow at their ends and draws them tight; her hands come over the far edge of the table. In the window, Dad
+   kneels at the marigolds exactly above the knot and lifts a hand; Muffins sits on the sill. The near side of the table,
+   where we are, stays empty. Four colours: cream, blue, amber, red. */
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const g = OTM.stage(), { W, H, S } = OTM, P = LC.P;
+  const KX = 960, KY = 585, KW = 42;       // the knot: the sign's fixed point in all three frames
+  const WY = 300;                          // foot of the window band
+  const k0 = LC.knot({ x: KX, y: KY, w: KW });
+  LC.band(g, 0, H, P.cream);
+  // ---- Renée's forearm and hand: the knot sits on the upper edge of her wrist ----
+  const renL = 400, wristY = KY + 62;
+  const ren = LC.handTop({ x: KX + 30, y: wristY, angle: -3, L: renL, arm: 2.6, armW: [0.125, 0.16], armBow: 0.025, side: 1,
+    f: { i: [0.06, -1], m: [0.08, 0], r: [0.1, 1], l: [0.13, 3] }, thumb: [-28, 0.85, 14] });
+  const renP = LC.paint(g, ren.all, P.amber, { seed: 2 });
+  // ---- Mom's hands, over the far edge of the table, holding the loops' ends ----
+  const bbL = k0.outs[0].bbox(), bbR = k0.outs[1].bbox();
+  const momL = LC.handAt(LC.handTop, { angle: 68, L: 340, arm: 1.2, armW: [0.125, 0.15], side: -1, f: { i: [0.12, 6, 0.04], m: [0.5, 3], r: [0.6, 1], l: [0.66, -1] }, thumb: [-8, 0.95, 18] }, 'i', [bbL.x + 24, bbL.y + bbL.h * 0.36]);
+  const momR = LC.handAt(LC.handTop, { angle: 113, L: 340, arm: 1.2, armW: [0.125, 0.15], side: 1, f: { i: [0.12, -6, -0.04], m: [0.5, -3], r: [0.6, -1], l: [0.66, 1] }, thumb: [-8, 0.95, 18] }, 'i', [bbR.x + bbR.w - 22, bbR.y + bbR.h * 0.36]);
+  // ---- the ribbon round the wrist, then the knot, then Mom's fingertips over the loops' ends ----
+  LC.paint(g, S().poly([[KX - 0.5 * KW, KY], [KX + 0.5 * KW, KY], [KX + 0.5 * KW + 4, wristY + 0.125 * renL + 2], [KX - 0.5 * KW + 4, wristY + 0.125 * renL + 2]]), P.red, { seed: 5, amp: 1 });
+  LC.drawKnot(g, { x: KX, y: KY, w: KW });
+  LC.paint(g, momL.all, P.amber, { seed: 3, gap: 5, ground: P.cream, gapClip: renP });
+  LC.paint(g, momR.all, P.amber, { seed: 4, gap: 5, ground: P.cream, gapClip: renP });
+  // ---- the window, folded up over the far edge of the table ----
+  LC.band(g, 0, WY, P.blue);
+  const plant = (x, h, r, seed) => {
+    const st = LC.strand(LC.bez([x, WY], [x + 2, WY - h * 0.4], [x - 3, WY - h * 0.7], [x, WY - h], 8), 2.6);
+    st.add(S().ellipse(x - 10, WY - h * 0.35, 10, 4, -0.5)).add(S().ellipse(x + 10, WY - h * 0.52, 10, 4, 0.5));
+    LC.paint(g, st, P.amber, { seed, amp: 0.5 });
+    LC.drawMarigold(g, { x, y: WY - h, r, seed, ground: P.blue, amp: 0.6 });
+  };
+  [[1010, 52, 19], [1052, 66, 21], [1096, 50, 19], [1140, 62, 20], [1184, 50, 18], [1226, 60, 19]].forEach((q, i) => plant(q[0], q[1], q[2], 60 + i));
+  LC.paint(g, LC.person({ x: 812, y: WY, s: 250, facing: 1 }), P.amber, { seed: 12, amp: 0.8 });   // his hand lands above the knot
+  { const sh = S().poly([[1470, WY], [1470, WY - 128], [1690, WY - 162], [1690, WY]]).poly([[1452, WY - 122], [1708, WY - 166], [1708, WY - 156], [1452, WY - 112]]);
+    LC.paint(g, sh, P.amber, { seed: 14, amp: 1 });
+    LC.paint(g, S().rect(1532, WY - 98, 46, 98), P.blue, { seed: 15, amp: 0.6 }); }
+  LC.paint(g, LC.cat({ x: 330, y: WY, s: 250, facing: 1 }), P.amber, { seed: 6 });   // Muffins on the sill
+  LC.vignette(g);
+  window.FRAME_READY = true;
+})();
+</script>
