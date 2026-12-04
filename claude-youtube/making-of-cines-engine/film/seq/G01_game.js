@@ -60,9 +60,12 @@
   T.itself = W('itself', { after: T.rebuild });
   T.title = T.osita - 0.3;                                   // the cut onto the title clip, as the line starts
   T.end = FILM.W('Mostly Claude listens', { after: START });
+  T.lastWord = Wend('never to a time');                     // the chapter's last word: the Copy-this card ends with it
 
   const BG = '#F4C98E', LAV = '#D9C6E8', MINT = '#BFD9D6', SAND = '#E3D3C3', DARK = '#262A31', ROOM = '#2A2420';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.6, face: -1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 2) }, o));
+  // the author's chair (the author is never drawn): the film's shared chair once it exists, D's black one until then
+  const authorChair = (g, x, y, s) => (MK.chair ? MK.chair(g, x, y, s) : MKD.chair(g, x, y, s, {}));
   const chipIn = (g, t, t0, s, x, y, o) => slideIn(g, t, t0, (o && o.dx) || 0, (o && o.dy) == null ? 30 : o.dy, () => MK.chip(g, s, x, y, Object.assign({ px: 48 }, o || {})));
 
   // ---------------------------------------------------------------- the building (as chapter 3 drew it)
@@ -137,8 +140,8 @@
       S.cue('clap', T.true1 + 0.34, { x: 620 }); S.cue('clock_spin', T.fast - 0.2, { x: 1420 });
       S.cue('power_down', T.nocard + 0.3, { x: 420 }); S.cue('wrong', T.half + 0.15, { x: 940 });
       S.cue('page_flip', T.asked + 0.3, { x: 1330 }); S.cue('typing', T.kokoro + 0.1, { x: 700 });
-      S.cue('card_land_1', T.tool + 1.0, { x: 300 }); S.cue('typing', T.next + 0.1, { x: 700 });
-      S.cue('whoosh_2', T.whole + 0.45, { x: 960 }); S.cue('pile_topple', T.loud + 0.55, { x: 960 });
+      S.cue('page_flip', T.found + 0.05, { x: 1250 });
+      S.cue('whoosh_2', T.whole + 0.45, { x: 960 }); S.cue('pile_topple', T.loud + 0.5, { x: 960 });
       S.cue('ding', T.eight + 0.1, { x: 900 }); S.cue('found', T.copy - 0.45, { x: 1600 }); S.cue('thud', T.copy + 0.3, { x: 700 });
     },
     shots: [
@@ -180,7 +183,7 @@
           const g = c.g, t = c.t; MKD.bg(c, DARK);
           MKF.hatch(g, 90, 96, 1150, 647, { step: 64, lw: 20, fill: '#8E949E', shift: t * 10 });
           MKF.brackets(g, 116, 122, 1098, 595, { cross: false, len: 70 });
-          MK.chip(g, "THE GAME'S PICTURE · private, not shown", 665, 170, { px: 46, color: '#4A4F59' });
+          MK.chip(g, 'INSIDE THE GAME', 665, 170, { px: 48, color: '#4A4F59' });
           // the title layer, laid over it: four moments of it, in order
           const e2 = T.inside - 0.15, FR = [['f_etitle_25.6', T.one + 0.15], ['f_etitle_26.8', e2], ['f_etitle_27.4', e2 + 0.5], ['f_etitle_28.2', e2 + 1.0]];
           slideIn(g, t, T.one + 0.1, 70, 60, () => {
@@ -312,12 +315,14 @@
           const g = c.g, t = c.t; MKD.bg(c, SAND);
           const lh = 57, sc = seg(t, T.numbered - 0.35, T.numbered + 0.75, 'inOutCubic'), scroll = -sc * (SAY_AT - 7) * lh;
           const lit = t > T.numbered + 0.75;
-          MKA.code(g, 80, 160, 1340, 850, { title: 'narration/script.json', px: 38, scroll, lines: JSON_LINES.map((l, i) => Object.assign({}, l, { lit: lit && l.tag === 'extraL09' && i === SAY_AT + SAY_N - 1 })) });
-          slideIn(g, t, T.data - 0.1, 60, 0, () => { MKD.card(g, 1460, 170, 390, 190, {}); const w = text(g, '50', 1490, 268, { px: 110, weight: 900, color: C.ORANGE, outline: 0 }); text(g, 'lines', 1490 + w + 16, 284, { px: 54, weight: 900 }); });
+          MKA.code(g, 80, 160, 1300, 850, { title: 'narration/script.json', px: 38, scroll, lines: JSON_LINES.map((l, i) => Object.assign({}, l, { lit: lit && l.tag === 'extraL09' && i === SAY_AT + SAY_N - 1 })) });
+          slideIn(g, t, T.data - 0.1, 60, 0, () => { MKD.card(g, 1420, 170, 430, 180, {}); const w = text(g, '50', 1450, 262, { px: 110, weight: 900, color: C.ORANGE, outline: 0 }); text(g, 'lines', 1450 + w + 16, 278, { px: 56, weight: 900 }); });
+          // the "say" field: the name as written, and as the voice is told to say it
           slideIn(g, t, T.numbered + 0.7, 60, 0, () => {
-            MKD.card(g, 1460, 400, 390, 250, { title: 'L09 · "say"', band: C.VIOLET, bandH: 76, titlePx: 44 });
-            text(g, 'Kwind-09', 1655, 516, { px: 48, weight: 800, color: '#6A7180', align: 'center' });
-            MKD.speaker(g, 1500, 596, 0.42, { color: C.ORANGE, waves: 1 }); text(g, 'Kwind Oh-Nine', 1540, 598, { px: 44, weight: 900, color: C.INK });
+            MKD.card(g, 1420, 376, 430, 280, { title: 'L09 · "say"', band: C.VIOLET, bandH: 80, titlePx: 48 });
+            text(g, 'Kwind-09', 1635, 500, { px: 52, weight: 800, color: '#6A7180', align: 'center' });
+            MKD.arrow(g, 1635, 530, 1635, 568, { color: C.ORANGE, lw: 7, head: 20 });
+            MKD.speaker(g, 1462, 610, 0.34, { color: C.ORANGE, waves: 1 }); text(g, 'Kwind Oh-Nine', 1662, 612, { px: 50, weight: 900, color: C.INK, align: 'center', maxW: 340 });
           });
           hero(c, { x: 1660, y: 1052, s: 0.47, look: lit ? [1, -0.6] : [1, -0.2], turn: 0.4, pose: t > T.data && !lit ? 'point' : 'stand', blinks: [T.first + 1.5] });
           MKF.rail(c, 0, T.first);
@@ -339,7 +344,7 @@
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           [['L03', 'Every chronicle speaks of his disappearance.', 0.45], ['L39', 'A contest of law instead of the slaughter of armies.', 0.75]].forEach(([id, s, d], i) => {
             const y = 170 + i * 136, k = seg(t, T.tighten + d, T.tighten + d + 0.35);
-            MKD.card(g, 80, y, 1500, 112, { fill: k > 0.5 ? '#F1E4E1' : '#FFFFFF' }); MK.chip(g, id, 104, y + 56, { px: 46, color: C.SLATE, align: 'left' });
+            MKD.card(g, 80, y, 1500, 112, { fill: k > 0.5 ? '#F1E4E1' : '#FFFFFF' }); MK.chip(g, id, 104, y + 56, { px: 48, color: C.SLATE, align: 'left' });
             const w = text(g, s, 256, y + 58, { px: 48, weight: 800, color: k > 0.5 ? '#8A8088' : C.INK }); if (k > 0) line(g, 248, y + 60, 248 + (w + 16) * k, y + 60, 9, C.RED);
           });
           // the length: the full text read at speed 1.0 (5:07) down to the working cut (3:49)
@@ -374,8 +379,8 @@
           // one line's times, worked out by the tool
           slideIn(g, t, T.noline + 0.4, 0, 30, () => {
             const [x0, x1] = R.lineX(19), cx = (x0 + x1) / 2; line(g, cx, 640 + R.H + 12, cx, 900, 5, C.ORANGE);
-            MKD.card(g, 300, 900, 1000, 112, { fill: '#FFF3C4' }); MK.chip(g, 'L19', 324, 956, { px: 46, color: C.ORANGE, align: 'left' });
-            text(g, 'start 85.283 s   end 87.959 s', 480, 958, { px: 48, weight: 900, mono: true, maxW: 790 });
+            MKD.card(g, cx - 300, 900, 600, 112, { fill: '#FFF3C4' }); MK.chip(g, 'L19', cx - 276, 956, { px: 48, color: C.ORANGE, align: 'left' });
+            text(g, 'starts at 85.3 s', cx - 116, 958, { px: 56, weight: 900 });
           });
           // nothing typed by hand
           slideIn(g, t, T.noline + 0.1, 60, 0, () => MKF.keyboard(g, 1560, 290, 1.15, { cross: seg(t, T.typed - 0.1, T.typed + 0.25) }));
@@ -387,7 +392,7 @@
           const g = c.g, t = c.t; MKD.bg(c, SAND);
           MKF.pic(g, 'f_kit', 90, 190, 1040, 585, { zoom: 1 + 0.03 * seg(t, T.canvas, T.file), label: 'THE KIT', labelColor: C.VIOLET });
           slideIn(g, t, T.web - 0.25, 100, 0, () => MKF.pic(g, 'f_map', 1210, 300, 630, 520, { label: 'THE MAP, IN INK', labelColor: C.VIOLET }));
-          chipIn(g, t, T.canvas + 0.4, '<canvas> · 1920 × 1080 · 24 fps', 1840, 100, { color: C.SLATE, align: 'right', dy: -30, px: 46 });
+          chipIn(g, t, T.canvas + 0.4, '<canvas>', 1840, 100, { color: C.SLATE, align: 'right', dy: -30, px: 52 });
           MKF.rail(c, 3, T.canvas);
         } },
       { at: T.file, name: 'one file per scene (s1.js to s7.js); in s4.js, K.cue(\'L19\') lights and a thread runs to line L19 on the ruler and on to its picture', in: { type: 'cut' }, push: { from: 1.0, to: 1.035, x: 800, y: 560 },
@@ -423,24 +428,23 @@
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           g.save(); g.beginPath(); g.rect(1590, -40, 400, 1200); g.clip(); MKA.sky(g); g.restore(); line(g, 1590, -40, 1590, 1120, 7, C.INK);   // outside the building: the locked box of chapter 4
           MKA.lockbox(g, 1745, 930, 0.72); MK.chip(g, 'keys', 1745, 740, { px: 48, color: '#6E5893' });
-          MKD.term(g, 80, 170, 1420, 204, { t, px: 36, rows: [{ cmd: 'python tools/narrate_elevenlabs.py <voice_id> --model eleven_v4 --tempo 1.06', at: T.next + 0.1, cps: 80 }] });
-          // the bundle: the two lines before, the line, the one after
+          MKD.term(g, 80, 160, 1420, 232, { t, px: 36, rows: [{ cmd: 'python tools/narrate_elevenlabs.py <voice_id> --model eleven_v4 --tempo 1.06', at: T.next + 0.1, cps: 80 }] });
+          // the bundle: the two lines before, the line, the one after, held by a paperclip on its left edge
           slideIn(g, t, T.next + 0.5, -80, 0, () => {
-            const X = 80, Wd = 1330, strip = (id, y, label) => { rr(g, X + 26, y, Wd - 52, 78, 12); fs(g, '#E7ECEF', 4); MK.chip(g, id, X + 46, y + 40, { px: 38, color: '#8A909C', align: 'left' });
-              clipText(g, NEIGH[id], X + 176, y + 42, 690, { px: 40, weight: 800, color: '#6A7180' }); MK.chip(g, label, X + Wd - 46, y + 40, { px: 34, color: C.SLATE, align: 'right', weight: 700 }); };
-            strip('L17', 418, 'previous_text'); strip('L18', 490, 'previous_text'); strip('L20', 690, 'next_text');
-            rr(g, X + 10, 562 + 12, Wd, 132, 18); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rr(g, X, 562, Wd, 132, 18); fs(g, '#FFFFFF', 4.6); rr(g, X, 562, Wd, 132, 18); g.lineWidth = 6; g.strokeStyle = C.ORANGE; g.stroke();
-            MK.chip(g, 'L19', X + 26, 628, { px: 48, color: C.ORANGE, align: 'left' }); text(g, NEIGH.L19, X + 176, 630, { px: 50, weight: 900, maxW: Wd - 210 });
-            // the paperclip that holds them
-            g.save(); g.translate(X + 78, 500); g.beginPath(); g.moveTo(0, 150); g.lineTo(0, -40); g.arc(18, -40, 18, Math.PI, 0); g.lineTo(36, 190); g.arc(12, 190, 24, 0, Math.PI); g.lineTo(-12, 10);
+            const X = 80, Wd = 1330, strip = (id, y, label) => { rr(g, X + 40, y, Wd - 80, 80, 12); fs(g, '#E7ECEF', 4); MK.chip(g, id, X + 70, y + 40, { px: 44, color: '#8A909C', align: 'left' });
+              clipText(g, NEIGH[id], X + 218, y + 42, 690, { px: 46, weight: 800, color: '#6A7180' }); MK.chip(g, label, X + Wd - 60, y + 40, { px: 40, color: C.SLATE, align: 'right', weight: 700 }); };
+            strip('L17', 412, 'previous_text'); strip('L18', 500, 'previous_text'); strip('L20', 726, 'next_text');
+            rr(g, X + 10, 588 + 12, Wd, 124, 18); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rr(g, X, 588, Wd, 124, 18); fs(g, '#FFFFFF', 4.6); rr(g, X, 588, Wd, 124, 18); g.lineWidth = 6; g.strokeStyle = C.ORANGE; g.stroke();
+            MK.chip(g, 'L19', X + 70, 650, { px: 48, color: C.ORANGE, align: 'left' }); text(g, NEIGH.L19, X + 232, 652, { px: 50, weight: 900, maxW: Wd - 256 });
+            g.save(); g.translate(X + 8, 470); g.beginPath(); g.moveTo(0, 150); g.lineTo(0, -40); g.arc(18, -40, 18, Math.PI, 0); g.lineTo(36, 190); g.arc(12, 190, 24, 0, Math.PI); g.lineTo(-12, 10);
             g.lineWidth = 13; g.strokeStyle = C.INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#C9CED6'; g.stroke(); g.restore();
           });
-          chipIn(g, t, T.paid + 0.2, 'ElevenLabs · George', 80, 860, { color: C.SLATE, align: 'left', dy: 30 });
-          chipIn(g, t, T.paid + 0.45, 'paid', 80, 956, { color: C.RED, align: 'left', dy: 30 });
+          chipIn(g, t, T.paid + 0.2, 'ElevenLabs · George', 80, 878, { color: C.SLATE, align: 'left', dy: 30 });
+          chipIn(g, t, T.paid + 0.45, 'paid', 80, 972, { color: C.RED, align: 'left', dy: 30 });
           // George's take of the line comes back
           const back = seg(t, T.reads - 0.1, T.reads + 0.9);
-          slideIn(g, t, T.george + 0.1, 60, 0, () => { MKD.arrow(g, 640, 880, 730, 880, { color: C.ORANGE, lw: 9, head: 30 }); MKD.card(g, 750, 800, 660, 200, {}); MK.chip(g, 'L19', 774, 846, { px: 40, color: C.ORANGE, align: 'left' });
-            MKD.wave(g, 'f_wf_L19', 900, 824, 480, 150, { reveal: back, color: C.TEAL_D }); });
+          slideIn(g, t, T.george + 0.1, 60, 0, () => { MKD.arrow(g, 640, 924, 730, 924, { color: C.ORANGE, lw: 9, head: 30 }); MKD.card(g, 750, 840, 660, 180, {}); MK.chip(g, 'L19', 774, 886, { px: 48, color: C.ORANGE, align: 'left' });
+            MKD.wave(g, 'f_wf_L19', 910, 858, 470, 144, { reveal: back, color: C.TEAL_D }); });
           hero(c, { x: 1500, y: 1044, s: 0.46, look: t > T.george ? [1, 0.25] : [1, -0.2], turn: 0.4, expr: t > T.reads + 0.6 ? 'happy' : 'neutral', blinks: [T.next + 1.7] });
           MKF.rail(c, 4, T.next);
         } },
@@ -479,25 +483,36 @@
       // ---------------------------------------------------------------- C23_17 thirty-three effects: too many, too loud
       { at: T.made, name: 'thirty-three designed effects crowd the lane at their real places and levels (-13 to -4 dB; the title boom at +2, over the voice); 32 of 33 passed the ear model; they fall away', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
         draw(c) {
-          const g = c.g, t = c.t; c.impact(T.loud + 0.05, 0.35, 9); MKD.bg(c, LAV);
+          const g = c.g, t = c.t, land = T.loud + 0.5; c.impact(land, 0.35, 9); MKD.bg(c, LAV);
           laneLabel(g, 'VOICE', 200); MKF.laneVoice(g, LX, 160, LW, 80, {});
           laneLabel(g, 'MUSIC', 300, C.VIOLET_D); MKF.laneMusic(g, LX, 255, LW, 90, {});
           laneLabel(g, 'EFFECTS', 420, '#4A4F59');
           const n = 33 * seg(t, T.made + 0.25, T.effects + 0.45), fall = seg(t, T.loud + 0.55, T.ships - 0.02);
-          rr(g, LX, 365, LW, 400, 12); fs(g, '#FFFDF6', 4);
-          MKF.laneCode(g, LX, 365, LW, 400, { a: 0.45, amp: 0.2, minW: 40 });
-          const V = 118, cy = 565; g.save(); g.setLineDash([14, 12]); line(g, LX + 8, cy - V, LX + LW - 8, cy - V, 3.4, 'rgba(40,96,108,0.8)'); line(g, LX + 8, cy + V, LX + LW - 8, cy + V, 3.4, 'rgba(40,96,108,0.8)'); g.restore();
-          text(g, 'as loud as the voice', LX + 18, cy - V - 28, { px: 40, weight: 800, color: C.TEAL_D });
+          const EH = 340; rr(g, LX, 365, LW, EH, 12); fs(g, '#FFFDF6', 4);
+          MKF.laneCode(g, LX, 365, LW, EH, { a: 0.45, amp: 0.22, minW: 40 });
+          const V = 110, cy = 365 + EH / 2; g.save(); g.setLineDash([14, 12]); line(g, LX + 8, cy - V, LX + LW - 8, cy - V, 3.4, 'rgba(40,96,108,0.8)'); line(g, LX + 8, cy + V, LX + LW - 8, cy + V, 3.4, 'rgba(40,96,108,0.8)'); g.restore();
+          text(g, 'as loud as the voice', LX + 18, cy - V - 30, { px: 48, weight: 800, color: C.TEAL_D });
           const hot = t > T.loud ? 0.5 + 0.5 * Math.sin((t - T.loud) * 14) : 0;
-          const L = MKF.lane33(g, LX, 365, LW, 400, { n, fall, V });
+          const L = MKF.lane33(g, LX, 365, LW, EH, { n, fall, V });
           if (L.top && fall < 0.3) { if (hot > 0) { g.save(); g.globalAlpha *= hot * 0.5; rr(g, L.top.x - 44, L.top.y - 14, 88, L.top.amp * 2 + 28, 12); g.fillStyle = C.RED; g.fill(); g.restore(); }
             slideIn(g, t, T.found - 0.3, 0, -20, () => { MK.chip(g, '+2 dB', L.top.x - 30, 345, { px: 48, color: C.RED, align: 'right' }); }); }
           // the count
           const cnt = Math.round(clamp(n, 0, 33)); const pz = t > T.many ? 1 + 0.12 * FILM.nod(t, [T.many + 0.05], 0.4) : 1;
-          if (fall < 1) { g.save(); g.globalAlpha *= 1 - fall; MKD.around(g, 190, 580, pz, () => MK.bigText(g, String(cnt), 190, 630, { px: 150, color: t > T.many ? '#FF9E94' : '#FFE08A' })); g.restore(); }
+          if (fall < 1) { g.save(); g.globalAlpha *= 1 - fall; MKD.around(g, 190, 540, pz, () => MK.bigText(g, String(cnt), 190, 590, { px: 150, color: t > T.many ? '#FF9E94' : '#FFE08A' })); g.restore(); }
           chipIn(g, t, T.effects + 0.3, '−13 to −4 dB against the voice', 80, 850, { color: C.TEAL_D, align: 'left' });
           chipIn(g, t, T.effects + 0.8, 'ear model: 32 of 33 passed', 80, 946, { color: C.GREEN, align: 'left' });
-          hero(c, { x: 1780, y: 1044, s: 0.5, look: [1, -0.35], turn: 0.4, pose: t > T.loud ? 'no' : t > T.many ? 'think' : 'stand', expr: t > T.found ? 'firm' : 'surprised', blinks: [T.made + 1.6] });
+          // the author's verdict comes from the author's chair: a note (fewer, quieter) rises from it and lands on the lane; the
+          // effects fall away. The hero only watches.
+          const CH = [1250, 1046], up = seg(t, T.found - 0.1, T.found + 0.35, 'outCubic'), fly = seg(t, T.loud + 0.08, land, 'inCubic');
+          authorChair(g, CH[0], CH[1], 0.55);
+          if (up > 0 && t < T.ships) {
+            const hx = lerp(CH[0] + 70, 1530, up), hy = lerp(CH[1] - 270, 890, up), nx = lerp(hx, 980, fly), ny = lerp(hy, 535, fly) - Math.sin(fly * Math.PI) * 90;
+            g.save(); g.globalAlpha *= clamp(up * 2.5, 0, 1) * (1 - seg(t, land + 0.15, land + 0.6));
+            if (fly < 0.1) { MKD.poly(g, [nx - 120, ny - 28, nx - 120, ny + 28, CH[0] + 94, CH[1] - 282]); fs(g, '#FFF1B8', 4.6); }   // a tail to the chair: the author's verdict
+            MKF.verdictNote(g, nx, ny, lerp(0.62, 0.8, fly), { rot: -0.04 + 0.08 * fly, lit1: seg(t, T.many - 0.2, T.many + 0.1), lit2: seg(t, T.loud - 0.2, T.loud + 0.1) }); g.restore();
+          }
+          const watch = t > T.found - 0.2 && t < T.loud + 0.1;
+          hero(c, { x: 1780, y: 1044, s: 0.5, look: watch ? [1, 0.2] : [1, -0.35], turn: 0.4, pose: 'stand', expr: t > land ? 'surprised' : 'neutral', blinks: [T.made + 1.6] });
           MKF.rail(c, 7, T.made);
         } },
       // ---------------------------------------------------------------- C23_18 the game ships the earlier cut: eight sounds written in code
@@ -509,11 +524,11 @@
           laneLabel(g, 'EFFECTS', 440, '#4A4F59'); rr(g, LX, 365, LW, 150, 12); fs(g, '#FFFDF6', 4);
           const lit = seg(t, T.eight - 0.2, T.eight + 0.2), P = MKF.laneCode(g, LX, 365, LW, 150, { a: 1, amp: 0.62, minW: 44, lit });
           // their names, each tied to where it plays (the boom plays twice)
-          const xs = []; { g.save(); g.font = '800 44px ' + MKD.FONT; let x = LX; CODE8.forEach(n => { const w = g.measureText(n).width + 48; xs.push([n, x, w]); x += w + 14; }); g.restore(); }
+          const xs = []; { g.save(); g.font = '800 48px ' + MKD.FONT; let x = 0; CODE8.forEach(n => { const w = g.measureText(n).width + 53; xs.push([n, x, w]); x += w + 14; }); g.restore(); const x0 = Math.max(80, LX + LW / 2 - (x - 14) / 2); xs.forEach(e => { e[1] += x0; }); }
           const nk = 8 * seg(t, T.eight - 0.1, T.written);
-          xs.forEach(([n, x, w], i) => { const a = clamp(nk - i, 0, 1); if (a <= 0) return; g.save(); g.globalAlpha *= a; P.filter(p => p.name === n).forEach(p => line(g, p.x, p.y + 6, x + w / 2, 574, 3.4, 'rgba(40,96,108,0.75)')); MK.chip(g, n, x, 604, { px: 44, color: C.TEAL_D, align: 'left' }); g.restore(); });
-          MKF.pic(g, 'f_shipped', 80, 730, 440, 248, { zoom: 1 + 0.04 * seg(t, T.ships, T.last) }); MK.chip(g, 'IN THE GAME', 300, 722, { px: 44, color: C.VIOLET });
-          slideIn(g, t, T.written - 0.5, 0, 40, () => MKA.code(g, 580, 740, 1000, 236, { title: 'tools/sfx.py', px: 38, lines: [{ text: 'rng = np.random.default_rng(3311)', lit: t > T.written + 0.3 }, { text: 'def pen(d=3.9):', color: '#B9C3D0' }] }));
+          xs.forEach(([n, x, w], i) => { const a = clamp(nk - i, 0, 1); if (a <= 0) return; g.save(); g.globalAlpha *= a; P.filter(p => p.name === n).forEach(p => line(g, p.x, p.y + 6, x + w / 2, 572, 3.4, 'rgba(40,96,108,0.75)')); MK.chip(g, n, x, 606, { px: 48, color: C.TEAL_D, align: 'left' }); g.restore(); });
+          MKF.pic(g, 'f_shipped', 80, 730, 440, 248, { zoom: 1 + 0.04 * seg(t, T.ships, T.last) }); MK.chip(g, 'IN THE GAME', 300, 722, { px: 48, color: C.VIOLET });
+          slideIn(g, t, T.written - 0.5, 0, 40, () => MKA.code(g, 580, 716, 1000, 280, { title: 'tools/sfx.py', px: 38, lines: [{ text: 'rng = np.random.default_rng(3311)', lit: t > T.written + 0.3 }, { text: '…', color: '#8A93A3' }, { text: 'def pen(d=3.9):', color: '#B9C3D0' }] }));
           hero(c, { x: 1780, y: 1044, s: 0.5, look: [1, -0.3], turn: 0.4, pose: t > T.eight + 0.3 ? 'thumbs_up' : 'stand', expr: 'happy', blinks: [T.ships + 1.5] });
           MKF.rail(c, 7);
         } },
@@ -522,20 +537,20 @@
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, MINT);
           const tx = T.browser + 0.25, p = seg(t, T.nowin + 0.25, T.copy - 0.55), done = p >= 1;
-          MKD.term(g, 80, 170, 1330, 264, { t, px: 36, rows: [{ cmd: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { cmd: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
+          MKD.term(g, 80, 170, 1360, 264, { t, px: 36, rows: [{ cmd: 'node tools/frame.js 147 out/a.png', at: T.last + 0.05, cps: 120 }, { cmd: 'node tools/strip.js 140 185 3 out/s6.png 4 --scene 6', at: T.last + 0.45, cps: 130 },
             { cmd: 'node tools/export.js out/crownfall-intro.mp4 --workers 4', at: tx, cps: 90, lit: t > tx + 0.7 }] });
           slideIn(g, t, T.last + 0.95, 80, 0, () => MKF.pic(g, 'f_s6_strip', 1460, 182, 380, 215, { b: 10, rot: 0.02 }));
           // the windowless browser: only its canvas is real
           const IM = ['f_triptych', 'f_burn', 'f_chess', 'f_title'], fi = Math.floor(p * 23.99);
           MKF.ghost(g, 80, 500, 500, 366, { t, content: (q, r) => { if (p > 0) MK.drawImg(q, MK.img[done ? 'f_title' : IM[fi % 4]], r.x, r.y, r.w, r.h, 'cover'); } });
-          MK.chip(g, 'headless browser', 330, 916, { px: 46, color: C.SLATE });
+          MK.chip(g, 'headless browser', 330, 916, { px: 48, color: C.SLATE });
           // frames stream to the four workers' encoders
           if (p > 0 && !done) for (let i = 0; i < 3; i++) { const u = ((t * 2.2 + i / 3) % 1), x = lerp(590, 668, u); g.save(); g.globalAlpha *= Math.sin(u * Math.PI); rr(g, x - 26, 664 + (i - 1) * 8, 52, 32, 5); fs(g, '#FFF6E6', 3); g.restore(); }
-          MKD.card(g, 700, 500, 560, 366, { title: 'four workers', band: C.TEAL_D, bandH: 76, titlePx: 44 });
+          MKD.card(g, 700, 500, 560, 366, { title: 'four workers', band: C.TEAL_D, bandH: 76, titlePx: 48 });
+          // four bars, one a worker, each filling with its share of the frames (export.js splits the film in four)
           const per = [1449, 1449, 1449, 1447]; let sum = 0;
-          per.forEach((nf, i) => { const pi = clamp(p * (1.08 - i * 0.025), 0, 1), y = 600 + i * 64, v = Math.round(nf * pi); sum += v; rr(g, 730, y, 340, 40, 20); fs(g, '#E7ECEF', 3.4); if (pi > 0.04) { rr(g, 730, y, 340 * pi, 40, 20); fs(g, C.ORANGE, 3.4); }
-            text(g, v.toLocaleString('en-GB'), 1234, y + 22, { px: 44, weight: 900, align: 'right' }); });
-          MKD.arrow(g, 1274, 690, 1344, 690, { color: C.ORANGE, lw: 9, head: 30 }); MK.chip(g, 'ffmpeg', 1440, 580, { px: 46, color: C.SLATE });
+          per.forEach((nf, i) => { const pi = clamp(p * (1.08 - i * 0.025), 0, 1), y = 604 + i * 64; sum += Math.round(nf * pi); rr(g, 730, y, 500, 40, 20); fs(g, '#E7ECEF', 3.4); if (pi > 0.04) { rr(g, 730, y, 500 * pi, 40, 20); fs(g, C.ORANGE, 3.4); } });
+          MKD.arrow(g, 1274, 690, 1344, 690, { color: C.ORANGE, lw: 9, head: 30 }); MK.chip(g, 'ffmpeg', 1440, 580, { px: 48, color: C.SLATE });
           // the film that comes out
           if (done) MKF.pic(g, 'f_title', 1364, 640, 470, 264, { b: 12, a: seg(t, T.copy - 0.55, T.copy - 0.3) }); else { g.save(); g.setLineDash([18, 14]); rr(g, 1364, 640, 470, 264, 10); g.lineWidth = 5; g.strokeStyle = 'rgba(28,28,28,0.5)'; g.stroke(); g.restore(); }
           slideIn(g, t, T.nowin + 0.25, 0, 30, () => { const s = (done ? 5794 : sum).toLocaleString('en-GB'); const w = MKD.text(g, s, 700, 960, { px: 84, weight: 900, color: C.INK }); text(g, 'frames', 700 + w + 20, 968, { px: 56, weight: 900, color: '#4A4F59' }); });
@@ -557,7 +572,7 @@
           const pk = seg(t, T.voice + 0.7, T.voice + 1.1, 'outCubic');
           if (pk > 0) { MKF.thread(g, [[px, 448 - (1 - pk) * 60], [(px + bx + bw / 2) / 2, 530], [bx + bw / 2, TY - 2]], seg(t, T.voice + 1.0, T.voice + 1.4), { color: C.RED }); MKF.pic(g, 'f_burn', px - 240, 166 - (1 - pk) * 60, 480, 270, { a: pk, b: 12 }); }
           hero(c, { x: 1740, y: 1044, s: 0.56, look: [1, u > 0.1 ? -0.3 : -0.1], turn: 0.4, pose: t > T.never ? 'thumbs_up' : t > T.tie ? 'point' : 'stand', expr: 'happy', blinks: [T.copy + 1.2, T.spoken] });
-          MK.copyCard(c, 'Voice first. Tie every picture to a spoken line, never to a time.', T.copy, T.end);
+          MK.copyCard(c, 'Voice first. Tie every picture to a spoken line, never to a time.', T.copy, Math.min(T.lastWord + 0.45, T.end - 0.1));
         } },
     ],
   });

@@ -23,7 +23,7 @@
     small: W('from one a small figure'), weight: W('from the other'), real: W('real weight'), reels: W('composition reels'), since: W('since then'), names: W('names one composition'),
     person: W('and every shot has a person'), reason: W('written reason'), midway: W('midway'), pass: W('does this pass'),
     critics: W('three independent critics'), frames: W('of his frames'), said: W('all three said no'), rules: W('their rules became'), onelight: W('one light plan'), nobody: W('nobody looks into'),
-    end: W('at the very end'), square: W('square on'), measure: W('it passed every measurement'), toy: W('it looked like a toy'), toyW: W('toy'), nothing: W('nothing stood in front'),
+    end: W('at the very end'), square: W('square on'), measure: W('it passed every measurement'), osaid: W('osita said it looked'), toy: W('it looked like a toy'), toyW: W('toy'), nothing: W('nothing stood in front'), front: W('in front of anything'),
     copy: W('copy this'), depth: W('depth before symmetry'), fore: W('a foreground'), angle: W('an angle'), near: W('a person near the lens'),
   };
   T.next = FILM.W('ositas order');

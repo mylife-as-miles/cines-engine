@@ -50,7 +50,18 @@
     o = o || {}; const t = c.t, s = o.s || 0.6;
     const idle = { dy: -FILM.breath(t, 3) * s, turn: (o.turn || 0) + 0.06 * FILM.wob(t, 0.2, 41), nod: (o.nod || 0) + 0.06 * FILM.wob(t, 0.3, 43) };
     if (o.still) { idle.turn = o.turn || 0; idle.nod = o.nod || 0; }
-    return c.fig('hero', Object.assign({ x: 1640, y: 1010, s, face: -1, pose: 'stand', expr: 'neutral' }, o, idle, o.dy != null ? { dy: o.dy + idle.dy } : {}));
+    const m = o.mood ? MKC.MOODS[o.mood] : null;   // o.mood: an open-eyed face from MKC.MOODS (expr + faceOver)
+    return c.fig('hero', Object.assign({ x: 1640, y: 1010, s, face: -1, pose: 'stand', expr: 'neutral' }, m || {}, o, idle, o.dy != null ? { dy: o.dy + idle.dy } : {}));
+  };
+  // the hero's faces beyond the kit's: open eyes wherever he is looking at something (the kit's 'happy' shuts them)
+  MKC.MOODS = {
+    smile: { expr: 'neutral', faceOver: { brows: { lift: 0.06, tilt: 0, arch: 0.34 }, mouth: { k: 'grin', w: 0.3 }, cheeks: 1 } },          // pleased, eyes on the thing
+    keen: { expr: 'neutral', faceOver: { brows: { lift: 0.1, tilt: 0.02, arch: 0.36 }, eyes: { r: 1.08, pupil: 0.95 }, mouth: { k: 'smile', w: 0.2, c: 0.07 } } },   // interested
+    wry: { expr: 'neutral', faceOver: { browL: { lift: 0.1, tilt: 0, arch: 0.34 }, browR: { lift: 0.0, tilt: -0.04, arch: 0.14 }, eyes: { lid: 0.22, pupil: 1 }, mouth: { k: 'smirk', w: 0.17 } } },
+    doubt: { expr: 'confused' },
+    wince: { expr: 'neutral', faceOver: { brows: { lift: 0.02, tilt: 0.16, arch: 0.06, thick: 1.2 }, eyes: { k: 'squeeze' }, mouth: { k: 'grit', w: 0.17, h: 0.08 } } },
+    oops: { expr: 'worried', faceOver: { mouth: { k: 'grit', w: 0.15, h: 0.07 } } },
+    sober: { expr: 'firm', faceOver: { eyes: { lid: 0.12, pupil: 1 } } },
   };
 
   // ------------------------------------------------------------ real media
@@ -92,9 +103,38 @@
   // name) inside the rect. The real video lands on top in the final picture. o: bezel ('none' for full bleed), label
   MKC.clip = function (c, o) {
     o = o || {}; const cl = (c.shot.clips || []).filter(k => c.st >= (k.from || 0) - 1e-6 && (k.to == null || c.st < k.to)).pop() || c.shot.clips[0];
-    MK.clipFrame(c, cl, o); const [x, y, w, h] = cl.rect; const g = c.g; g.save(); c.screen();
+    if (o.stand) MKC.monitorStand(c, cl.rect);
+    MK.clipFrame(c, cl, o.stand ? Object.assign({}, o, { label: null }) : o); const [x, y, w, h] = cl.rect; const g = c.g; g.save(); c.screen();
+    if (o.stand && o.label) MK.chip(g, o.label, x + w / 2, y + h + 140, { color: o.labelColor || TEAL, px: o.labelPx || 40 });
     if (MK.img[cl.poster || cl.name]) MK.drawImg(g, MK.img[cl.poster || cl.name], x, y, w, h, 'cover');
     g.restore(); c.reset();
+  };
+
+  // a monitor's stand under a screen rect (screen space): the neck and the foot
+  MKC.monitorStand = function (c, r) {
+    const g = c.g, [x, y, w, h] = r, cx = x + w / 2, by = y + h + 20; g.save(); c.screen();
+    g.beginPath(); g.moveTo(cx - 46, by - 4); g.lineTo(cx + 46, by - 4); g.lineTo(cx + 62, by + 62); g.lineTo(cx - 62, by + 62); g.closePath(); fs(g, '#4A4F59', 4);
+    rr(g, cx - 170, by + 56, 340, 24, 10); fs(g, '#3D414A', 4); g.restore(); c.reset();
+  };
+  // the studio (one room for the whole film): the shared MK.studio when it exists, else A's room (MKA.studio). o.screen(g, x, y, w, h)
+  // fills a monitor on the wall (o.rect); o.desk draws the desk with the laptop; o.chair [x, y, s] the author's chair. Returns anchors.
+  MKC.studio = function (c, o) {
+    o = o || {}; const g = c.g;
+    if (MK.studio) MK.studio(c, o); else if (window.MKA) MKA.studio(c); else MKC.bg(c, '#F4C98E');
+    const r = o.rect || [110, 110, 1200, 675];
+    if (o.screen) { const [x, y, w, h] = r; rr(g, x - 22, y - 22, w + 44, h + 44, 24); fs(g, '#2E323A', 4.6); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); o.screen(g, x, y, w, h); g.restore(); g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.8; g.strokeStyle = INK; g.stroke(); }
+    let chair = null; if (o.chair) chair = MKC.authorChair(c, o.chair[0], o.chair[1], o.chair[2] || 0.7, o.chairOpts);
+    return { rect: r, chair };
+  };
+  // the studio desk: its top at y (A's desk when the shared one is missing)
+  MKC.deskTop = function (g, x, y, w, floorY) { if (MK.desk) return MK.desk(g, x, y, w, floorY || 1000); if (window.MKA) return MKA.desk(g, x, y, w, floorY || 1000); rr(g, x, y, w, 36, 10); fs(g, '#C98A55', 4.6); };
+  // the author's chair (the author is never drawn: their decisions land on it). MK.chair when the shared one exists, else D's.
+  MKC.authorChair = function (c, x, y, s, o) {
+    o = o || {}; const g = c.g;
+    if (MK.chair) return MK.chair(c, x, y, s, o);
+    const r = MKD.chair(g, x, y, s, {});
+    if (o.label) { g.save(); g.translate(r.back[0], r.back[1] - 8 * s); g.scale(s, s); MKC.text(g, o.label, 0, 0, { px: 46, weight: 900, color: '#FFFFFF', align: 'center' }); g.restore(); }
+    return r;
   };
 
   // ------------------------------------------------------------ paper
@@ -130,7 +170,7 @@
       lines.forEach((ln, j) => { g.fillText(ln, x + pad + (r.indent || 0), cy + j * lh + lh / 2); });
       if (r.strike) { const k = typeof r.strike === 'number' ? clamp(r.strike, 0, 1) : 1; g.save(); g.lineWidth = 7; g.strokeStyle = RED; g.lineCap = 'round'; lines.forEach((ln, j) => { const ww = g.measureText(ln).width; g.beginPath(); g.moveTo(x + pad + (r.indent || 0) - 6, cy + j * lh + lh / 2); g.lineTo(x + pad + (r.indent || 0) - 6 + (ww + 12) * k, cy + j * lh + lh / 2); g.stroke(); }); g.restore(); }
       if (r.done != null) { const k = typeof r.done === 'number' ? clamp(r.done, 0, 1) : (r.done ? 1 : 0); if (k > 0) MKC.icon(g, 'check', x + w - pad - 22, cy + lh / 2, 0.8, { color: '#3E9C5A', alpha: k }); }
-      if (r.sub) { g.font = '800 ' + Math.round(px * 0.8) + 'px ' + FONT; g.fillStyle = r.subColor || '#8A6F7E'; g.textAlign = 'right'; g.fillText(r.sub, x + w - pad, cy + lh / 2); }
+      if (r.sub) { g.font = (r.subWeight || 800) + ' ' + (r.subPx || Math.round(px * 0.8)) + 'px ' + FONT; g.fillStyle = r.subColor || '#8A6F7E'; g.textAlign = 'right'; g.fillText(r.sub, x + w - pad - (r.done != null ? 80 : 0), cy + lh / 2); }
       r._y = cy; r._h = hh; cy += hh + gap;
     }
     g.restore(); g.restore();
@@ -145,7 +185,10 @@
     rr(g, 10, 12, w, h, 14); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill(); rr(g, 0, 0, w, h, 14); fs(g, o.color || '#FFF1C9', 4);
     if (o.head) { g.font = '900 ' + hp + 'px ' + FONT; g.fillStyle = o.headColor || PLUM; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(o.head, 32, 24); }
     g.font = '800 ' + px + 'px ' + (o.mono ? MONO : FONT); g.fillStyle = o.ink || INK; g.textAlign = 'left'; g.textBaseline = 'top';
-    lines.forEach((ln, i) => g.fillText(ln, 32, 24 + (hp ? hp * 1.5 : 0) + i * px * 1.28));
+    g.save(); if (o.body != null) g.globalAlpha *= clamp(o.body, 0, 1);
+    lines.forEach((ln, i) => g.fillText(ln, 32, 24 + (hp ? hp * 1.5 : 0) + i * px * 1.28)); g.restore();
+    if (o.strike > 0) lines.forEach((ln, i) => { const k = clamp(o.strike * lines.length - i, 0, 1); if (k <= 0) return; const ly = 24 + (hp ? hp * 1.5 : 0) + i * px * 1.28 + px * 0.56, ww = g.measureText(ln).width;
+      g.save(); g.lineCap = 'round'; g.lineWidth = Math.max(7, px * 0.16); g.strokeStyle = RED; g.beginPath(); g.moveTo(24, ly); g.lineTo(24 + (ww + 16) * k, ly); g.stroke(); g.restore(); });
     if (o.stamp) o.stamp(g, w, h);
     g.restore(); return h;
   };
@@ -175,7 +218,14 @@
   // mirrored bars of an envelope string. o: from, to (indices), k (0..1 revealed left to right), color, bar (px), gap, gain (a
   // function of the index returning a multiplier, for dips), floor (0..1 cut, below it no bar), lw
   MKC.wave = function (g, e, x, y, w, h, o) {
-    o = o || {}; const a = o.from || 0, b = o.to == null ? e.length : o.to, n = Math.max(1, b - a), bw = o.bar || Math.max(3, w / n * 0.62);
+    o = o || {};
+    if (o.n) {   // resample to o.n bars (each the loudest of its slice), so every lane is drawn in the same bar style
+      const a0 = o.from || 0, b0 = o.to == null ? e.length : o.to, step = (b0 - a0) / o.n; let r = '', r2 = '';
+      for (let i = 0; i < o.n; i++) { let m = 48, m2 = 48; for (let j = Math.floor(a0 + i * step); j < Math.max(Math.floor(a0 + i * step) + 1, Math.floor(a0 + (i + 1) * step)); j++) { m = Math.max(m, e.charCodeAt(j) || 48); if (o.e2) m2 = Math.max(m2, o.e2.charCodeAt(j) || 48); } r += String.fromCharCode(m); r2 += String.fromCharCode(m2); }
+      const gain = o.gain ? (i => o.gain(a0 + i * step)) : null, color = typeof o.color === 'function' ? (i => o.color(a0 + i * step)) : o.color;
+      return MKC.wave(g, r, x, y, w, h, Object.assign({}, o, { n: 0, from: 0, to: o.n, e2: o.e2 ? r2 : null, gain, color, bar: o.bar || Math.max(3, w / o.n * 0.6) }));
+    }
+    const a = o.from || 0, b = o.to == null ? e.length : o.to, n = Math.max(1, b - a), bw = o.bar || Math.max(3, w / n * 0.62);
     const shown = o.k == null ? 1 : clamp(o.k, 0, 1), floor = o.floor == null ? 0.12 : o.floor;
     g.save(); g.lineJoin = 'round';
     for (let i = 0; i < n * shown; i++) {
@@ -225,13 +275,17 @@
       [-55, 20].forEach(cx => { g.beginPath(); g.arc(cx, -62, 9, 0, 7); fs(g, INK); });
       g.beginPath(); g.moveTo(55, 0); g.lineTo(105, -26); g.lineTo(105, 66); g.lineTo(55, 40); g.closePath(); fs(g, '#3B3F48', L);
       g.beginPath(); g.arc(-20, 20, 18, 0, 7); fs(g, '#E5675C', 4);
-    } else if (name === 'lightbox') {   // an animator's light box: a tilted desk with a glowing disc, pegs and a drawing
-      g.beginPath(); g.moveTo(-120, 70); g.lineTo(120, 70); g.lineTo(95, -70); g.lineTo(-95, -70); g.closePath(); fs(g, '#B98C5E', L);
-      g.beginPath(); g.ellipse(0, 0, 80, 54, 0, 0, 7); fs(g, '#FFF4C2', L);
-      g.save(); g.globalAlpha *= 0.5; g.beginPath(); g.ellipse(0, 0, 58, 38, 0, 0, 7); g.fillStyle = '#FFFFFF'; g.fill(); g.restore();
-      rr(g, -54, -40, 108, 82, 4); fs(g, 'rgba(255,255,255,0.85)', 3);
-      g.beginPath(); g.arc(-8, -6, 14, 0, 7); g.moveTo(-8, 8); g.lineTo(-8, 30); g.moveTo(-26, 18); g.lineTo(10, 18); g.lineWidth = 4; g.strokeStyle = '#6B4E3A'; g.stroke();
-      [-30, 0, 30].forEach(px => { rr(g, px - 7, -66, 14, 22, 4); fs(g, '#8D99A6', 3); });
+    } else if (name === 'lightbox') {   // an animator's light box: a sloped desk, the glass lit from below, a peg bar, a sheet with two onion-skinned poses
+      g.beginPath(); g.moveTo(-130, 80); g.lineTo(130, 80); g.lineTo(104, -80); g.lineTo(-104, -80); g.closePath(); fs(g, '#B98C5E', L);
+      const gl = g.createRadialGradient(0, 4, 10, 0, 4, 110); gl.addColorStop(0, '#FFFBE0'); gl.addColorStop(1, '#F6DC7A');
+      g.beginPath(); g.moveTo(-100, 62); g.lineTo(100, 62); g.lineTo(82, -62); g.lineTo(-82, -62); g.closePath(); g.fillStyle = gl; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+      g.save(); g.globalAlpha *= 0.55; g.beginPath(); g.ellipse(0, 10, 150, 110, 0, 0, 7); const halo = g.createRadialGradient(0, 10, 60, 0, 10, 150); halo.addColorStop(0, 'rgba(255,240,170,0.6)'); halo.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = halo; g.fill(); g.restore();
+      rr(g, -70, -50, 140, 104, 3); fs(g, 'rgba(255,255,255,0.78)', 3);   // the drawing sheet
+      g.save(); g.setLineDash([5, 6]); g.beginPath(); g.moveTo(-50, -26); g.quadraticCurveTo(-18, -66, 12, -12); g.quadraticCurveTo(26, -44, 46, -20); g.lineWidth = 2.5; g.strokeStyle = 'rgba(90,110,150,0.6)'; g.stroke(); g.restore();   // the arc of the bounce
+      g.beginPath(); g.arc(-34, -28, 15, 0, 7); g.fillStyle = 'rgba(120,160,220,0.35)'; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(70,110,190,0.75)'; g.stroke();   // pose 1, the onion skin
+      g.beginPath(); g.ellipse(12, -2, 19, 12, 0, 0, 7); fs(g, '#E5675C', 3.4);   // pose 2, squashed on the bounce
+      g.beginPath(); g.moveTo(-54, 12); g.lineTo(54, 12); g.lineWidth = 3; g.strokeStyle = '#6B4E3A'; g.stroke();   // the floor line
+      rr(g, -46, -72, 92, 16, 6); fs(g, '#8D99A6', 3); [-30, 0, 30].forEach(px => { rr(g, px - 6, -78, 12, 26, 4); fs(g, '#C3CBD4', 2.6); });   // the peg bar
     } else if (name === 'scissors') {
       g.beginPath(); g.arc(-60, 40, 26, 0, 7); fs(g, '#E5675C', L); g.beginPath(); g.arc(-60, -40, 26, 0, 7); fs(g, '#E5675C', L);
       g.beginPath(); g.moveTo(-40, 26); g.lineTo(90, -24); g.lineTo(96, -14); g.lineTo(-30, 40); g.closePath(); fs(g, '#D9DEE5', L);
@@ -282,10 +336,19 @@
     g.beginPath(); g.moveTo(-w / 2 + 150, -h / 2); g.lineTo(-w / 2 + 150, h / 2); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke();
     MKC.text(g, o.n || 'L00', -w / 2 + 75, 0, { px: 46, weight: 900, color: '#FFFFFF', align: 'center' });
     MKC.text(g, o.who || '', -w / 2 + 180, -h / 2 + 46, { px: 36, weight: 900, color: o.dim ? '#8E8590' : PLUM });
-    if (o.proposed) MKC.text(g, '(proposed)', w / 2 - 30, -h / 2 + 46, { px: 36, weight: 800, color: '#B07A2A', align: 'right' });
+    const ap = clamp(o.approved || 0, 0, 1);   // "(proposed)" turns into a green "approved" as ap goes 0..1
+    if (o.proposed && ap < 1) { g.save(); g.globalAlpha *= 1 - ap; MKC.text(g, '(proposed)', w / 2 - 30, -h / 2 + 46, { px: 36, weight: 800, color: '#B07A2A', align: 'right' }); g.restore(); }
+    if (ap > 0) { g.save(); g.globalAlpha *= ap; MK.chip(g, 'APPROVED', w / 2 - 30, -h / 2 + 46, { px: 32, color: '#2F8F4E', align: 'right' }); g.restore(); }
     g.font = '800 ' + (o.px || 44) + 'px ' + FONT; let lines = MKC.wrap(g, o.line || '', w - 220);
-    if (lines.length > (o.maxLines || 2)) { lines = lines.slice(0, o.maxLines || 2); let l = lines[lines.length - 1]; while (g.measureText(l + '…').width > w - 220 && l.length > 3) l = l.slice(0, -1); lines[lines.length - 1] = l.replace(/[ ,.]+$/, '') + '…'; }
-    lines.forEach((ln, i) => MKC.text(g, ln, -w / 2 + 180, -h / 2 + (o.lineY || 110) + i * (o.px || 44) * 1.22, { px: o.px || 44, weight: 800, color: o.dim ? '#8E8590' : INK }));
+    if (lines.length > (o.maxLines || 2)) {   // cut at a whole word, with an ellipsis
+      lines = lines.slice(0, o.maxLines || 2); let l = lines[lines.length - 1];
+      while (g.measureText(l + '…').width > w - 220 && l.indexOf(' ') > 0) l = l.slice(0, l.lastIndexOf(' '));
+      lines[lines.length - 1] = l.replace(/[ ,.;:]+$/, '') + '…';
+    }
+    lines.forEach((ln, i) => { const ly = -h / 2 + (o.lineY || 110) + i * (o.px || 44) * 1.22;
+      MKC.text(g, ln, -w / 2 + 180, ly, { px: o.px || 44, weight: 800, color: o.dim ? '#8E8590' : INK });
+      if (o.strike > 0) { const ww = g.measureText(ln).width, k = clamp(o.strike * lines.length - i, 0, 1); if (k > 0) { g.save(); g.lineCap = 'round'; g.lineWidth = 7; g.strokeStyle = RED;
+        g.beginPath(); g.moveTo(-w / 2 + 172, ly + 2); g.lineTo(-w / 2 + 172 + (ww + 16) * k, ly + 2); g.stroke(); g.restore(); } } });
     if (o.yes) { g.save(); g.translate(w / 2 - 110, h / 2 - 50); g.rotate(-0.18); const k = clamp(o.yes, 0, 1), sc = 1 + (1 - k) * 1.2; g.scale(sc, sc); g.globalAlpha *= clamp(k * 2, 0, 1);
       rr(g, -96, -42, 192, 84, 14); g.lineWidth = 8; g.strokeStyle = '#2F8F4E'; g.stroke(); MKC.text(g, 'YES', 0, 3, { px: 56, weight: 900, color: '#2F8F4E', align: 'center' }); g.restore(); }
     g.restore();

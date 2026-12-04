@@ -7,9 +7,42 @@
      MK.doc(g, x, y, w, h, o)              a paper document: o.title, o.rows [{text, sub}], o.lit (row index lit), o.done (rows ticked),
                                            o.typed (0..1 of the rows shown), o.mono
      MK.cork(g, x, y, w, h, o)             a corkboard: o.items [{img, x, y, w, h, rot, label, pin}], positions relative to the board
-     MK.term(g, x, y, w, h, o)             a terminal window: o.title, o.lines [string], o.typed (chars shown), o.cursor
-     MK.chip(g, text, x, y, o)             a label chip (o.color, o.px, o.align)
+     MK.term(g, x, y, w, h, o)             a terminal window: o.title, o.lines (see THE TERMINAL below), o.typed (chars shown), o.cursor,
+                                           o.claudeDefault (old '> ' strings are Claude's, not the author's)
+     MK.chip(g, text, x, y, o)             a label chip (o.color, o.px, o.align, o.upper); MK.nameChip: the same, upper case by default
      MK.bigText(g, text, x, y, o)          a headline in the kit's font with an ink outline
+
+   STANDARDS (round 2; design/BUILD.md "Standards (round 2)"): one version of each thing that recurs, for every chapter.
+     MK.room(c, o)                         the studio's room (A's): cream panelled wall, dado rail, skirting, plank floor; o.wall, o.floor, o.floorY
+     MK.studio(c, o)                       the studio staged in one call: the room plus, each on its option, the shelf (o.shelf, with the merged
+                                           films' thumbnails; o.shelfCan the film can, from C10 on; o.book the handbook on it), the desk (o.desk),
+                                           the laptop (o.laptop, D's size), the earshot headphones (o.phones), the author's chair (o.chair), o.dim.
+                                           Returns the anchors: floorY, desk, laptop (screen rect), phones, chair (MK.chair's), shelf, can, book, hero
+     MK.desk, MK.laptop, MK.shelf, MK.headphones   the studio's pieces on their own (A's drawings)
+     MK.chair(g, x, y, s, o)               the author's chair (D's black director's chair; the author is never drawn): o.name lettered on the
+                                           back ("OSITA MILES"), o.tick (sign-off, 0..1), o.note (a note lands on the seat, 0..1), o.stamp
+                                           {text, k} (a YES on the back), o.dim. Returns anchors {seat, back, card, top, x, y, s}
+     MK.cursorTap(g, x, y, t, t0, o)       a cursor glides in and taps at t0 with a ripple: the author's "Go", never the hero's hand
+     MK.book(g, x, y, s, o)                the handbook (A's upright teal book with the star): o.pages (thicker as it grows), o.open, o.color,
+                                           o.base (y is the surface it stands on). MK.bookGrow(g, x, y, s, pages, k) "one page thicker" (C04's beat)
+     MK.filmCan(g, x, y, s, o)             the film can (B's): o.label (default "CUT 32 · 5:15"), o.lid (1 closed), o.reel, o.base
+     MK.titleLockup(g, x, y, s, o)         the title (A's): capitals, WITH CLAUDE in yellow, the cines-engine chip; (x, y) its centre
+     MK.agentFaces, MK.agent(g, who, x, y, r, role, o), MK.agentTable(c, o), MK.REVIEWERS, MK.reviewer(g, who, x, y, s, o)
+                                           the cast of agents and reviewers (D's badge faces, teal role chips)
+
+   THE TERMINAL (MK.term lines; MK.termRow draws one row): the mark says who is speaking.
+     '>'  yellow, the whole line   words the AUTHOR typed                 {who: 'author', text}  or the string '> text'
+     '●'  orange bullet, white     what CLAUDE does or says               {who: 'claude', text}  or '● text' / '• text'
+     '$'  grey-green, white        a shell command                        {who: 'shell', text}   or '$ text'
+     '└'  grey, indented           a command's output                     {who: 'out', text}
+     a plain string or {text, color} is drawn as given (a continuation line, a file's contents).
+   Old strings that start with '>' are the author's, except where the caller passes o.claudeDefault: true (then they are Claude's).
+   An object's text may hold '\n': its next lines are indented and keep the speaker's colour. o.lit on an object lights the row.
+
+   SCREENS: a moving clip plays on the dark-bezel monitor (MK.clipFrame default, o.style 'monitor'); a still, a sheet or a before/after
+   pair is a cream-framed print (o.style 'print', i.e. MK.screen bezel 'frame'). MK.screen takes the same o.style.
+   CHIPS: upper case for names of things (films, studios, agents' roles: MK.nameChip or o.upper: true); descriptions, numbers, code, file
+   names and names their makers write in lower case (cines-engine, earshot) keep their case.
    Everything from t; nothing random. */
 (function () {
   const MK = {};
@@ -40,8 +73,11 @@
   // other graphics clear of its rect. Sources are named in MK.addClips({name: {src: 'path from the production folder'}}).
   MK.CLIPS = {};
   MK.addClips = function (map) { Object.assign(MK.CLIPS, map); };
+  // The rule for screens: a moving clip plays on the dark-bezel monitor (the default, o.style 'monitor'); a still, a sheet or a
+  // before/after pair sits in a cream-framed print (o.style 'print', the same as o.bezel 'frame'). o.bezel 'none' has no frame.
   MK.clipFrame = function (c, clip, o) {
-    o = o || {}; const g = c.g, [x, y, w, h] = clip.rect, b = o.bezel === 'none' ? 0 : (o.bezel === 'frame' ? 14 : 20);
+    o = o || {}; if (o.style && !o.bezel) o = Object.assign({}, o, { bezel: o.style === 'print' ? 'frame' : 'monitor' });
+    const g = c.g, [x, y, w, h] = clip.rect, b = o.bezel === 'none' ? 0 : (o.bezel === 'frame' ? 14 : 20);
     g.save(); if (c.screen) c.screen();
     if (b) { rr(g, x - b, y - b, w + 2 * b, h + 2 * b, o.bezel === 'frame' ? 8 : 24); fillStroke(g, o.bezel === 'frame' ? '#F3E3C8' : '#2E323A', 4.6); }
     g.fillStyle = '#0D0F13'; g.fillRect(x, y, w, h);
@@ -95,18 +131,21 @@
 
   // ------------------------------------------------------------ the pieces
   MK.chip = function (g, text, x, y, o) {
-    o = o || {}; const px = o.px || 40; g.save(); g.font = (o.weight || 800) + ' ' + px + 'px ' + FONT;
+    o = o || {}; if (o.upper) text = String(text).toUpperCase();
+    const px = o.px || 40; g.save(); g.font = (o.weight || 800) + ' ' + px + 'px ' + FONT;
     const w = g.measureText(text).width + px * 1.1, h = px * 1.55, ax = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
     rr(g, ax, y - h / 2, w, h, h / 2); fillStroke(g, o.color || TEAL, o.lw == null ? 3.4 : o.lw);
     g.fillStyle = o.ink || '#FFFFFF'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(text, ax + w / 2, y + px * 0.04); g.restore();
     return { x: ax, y: y - h / 2, w, h };
   };
+  // a chip that names a thing (a film, a studio, an agent's role): upper case unless o.upper is false
+  MK.nameChip = function (g, text, x, y, o) { return MK.chip(g, text, x, y, Object.assign({ upper: true }, o || {})); };
   MK.bigText = function (g, text, x, y, o) {
     o = o || {}; const px = o.px || 96; g.save(); g.font = (o.weight || 900) + ' ' + px + 'px ' + FONT; g.textAlign = o.align || 'center'; g.textBaseline = 'alphabetic';
     g.lineJoin = 'round'; g.lineWidth = px * 0.16; g.strokeStyle = INK; g.strokeText(text, x, y); g.fillStyle = o.color || '#FFFFFF'; g.fillText(text, x, y); g.restore();
   };
   MK.screen = function (g, name, x, y, w, h, o) {
-    o = o || {}; const s = pop(o.k); const bez = o.bezel || 'monitor', b = bez === 'none' ? 0 : bez === 'frame' ? 14 : 22;
+    o = o || {}; const s = pop(o.k); const bez = o.bezel || (o.style === 'print' ? 'frame' : 'monitor'), b = bez === 'none' ? 0 : bez === 'frame' ? 14 : 22;
     around(g, x + w / 2, y + h / 2, s, () => {
       if (o.k != null && o.k < 1) g.globalAlpha *= Math.min(1, o.k * 3);
       if (o.stand && bez === 'monitor') {   // a stand under the monitor
@@ -174,13 +213,51 @@
       g.font = '800 30px ' + FONT; g.fillStyle = '#C9D1DC'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.title || 'Claude Code', x + w / 2, y + 33);
       let left = o.typed == null ? 1e9 : o.typed; const px = o.px || 34, lh = px * 1.45; g.font = '600 ' + px + 'px ' + MONO; g.textAlign = 'left'; g.textBaseline = 'top';
       let cy = y + 96, cx = x + 36;
-      for (const ln of o.lines || []) {
-        if (left <= 0) break; const str = typeof ln === 'string' ? ln : ln.text, col = typeof ln === 'string' ? (str.startsWith('>') ? '#F2C37A' : '#E8ECF2') : ln.color;
-        const shown = str.slice(0, Math.max(0, Math.floor(left))); left -= str.length + 6; g.fillStyle = col || '#E8ECF2'; g.fillText(shown, cx, cy);
-        if (o.cursor && left <= 0) { const cw = g.measureText(shown).width; g.fillStyle = '#F2C37A'; g.fillRect(cx + cw + 4, cy + 2, px * 0.55, px * 1.05); }
+      for (const R of MK.termRows(o.lines || [], o)) {
+        if (left <= 0) break;
+        const shown = R.s.slice(0, Math.max(0, Math.floor(left))); left -= R.s.length + 6;
+        if (R.lit) { rr(g, x + 18, cy - 8, w - 36, lh + 2, 10); g.fillStyle = 'rgba(236,149,71,0.24)'; g.fill(); g.lineWidth = 3; g.strokeStyle = ORANGE; g.stroke(); }
+        const sw = MK.termRow(g, R.kind, shown, cx, cy, { color: R.color });
+        if (o.cursor && left <= 0) { g.fillStyle = '#F2C37A'; g.fillRect(cx + sw + 4, cy + 2, px * 0.55, px * 1.05); }
         cy += lh; if (cy > y + h - lh) break;
       }
     });
+  };
+  // THE TERMINAL's speakers (see the top of this file): the mark and its colours
+  MK.TERM = { author: '#F2C37A', bullet: ORANGE, claude: '#E8ECF2', prompt: '#8DB596', shell: '#E8ECF2', out: '#B9C3D0', plain: '#E8ECF2',
+    mark: { author: '> ', claude: '● ', shell: '$ ', out: '  └ ' } };
+  // lines (strings or objects) -> rows {kind: 'author'|'claude'|'shell'|'plain', s (the text with its mark), color, lit}
+  MK.termRows = function (lines, o) {
+    o = o || {}; const T = MK.TERM, out = [];
+    for (const ln of lines) {
+      let who, text;
+      if (typeof ln === 'string') {
+        if (ln.startsWith('>')) { if (!o.claudeDefault) { out.push({ kind: 'author', s: ln }); continue; } who = 'claude'; text = ln.replace(/^>\s?/, ''); }
+        else if (ln.startsWith('$ ')) { who = 'shell'; text = ln.slice(2); }
+        else if (/^[●•] /.test(ln)) { who = 'claude'; text = ln.slice(2); }
+        else { out.push({ kind: 'plain', s: ln }); continue; }
+      } else if (ln && ln.who) { who = ln.who; text = String(ln.text == null ? '' : ln.text); }
+      else { out.push({ kind: 'plain', s: String(ln.text), color: ln.color, lit: ln.lit }); continue; }
+      const parts = text.split('\n'), color = ln.color, lit = ln.lit;
+      parts.forEach((p, i) => {
+        if (who === 'out') out.push({ kind: 'plain', s: (i ? '    ' : T.mark.out) + p, color: color || T.out, lit });
+        else if (i) out.push({ kind: 'plain', s: '  ' + p, color: color || (who === 'author' ? T.author : T.claude), lit });
+        else if (who === 'author') out.push({ kind: 'author', s: p.startsWith('>') ? p : T.mark.author + p, color, lit });
+        else out.push({ kind: who === 'shell' ? 'shell' : 'claude', s: (who === 'shell' ? T.mark.shell : T.mark.claude) + p, color, lit });
+      });
+    }
+    return out;
+  };
+  // one row at (x, y) in the current (mono) font: the mark in its colour, then the text; returns the row's width
+  MK.termRow = function (g, kind, s, x, y, o) {
+    o = o || {}; const T = MK.TERM;
+    if ((kind === 'claude' || kind === 'shell') && s.length) {
+      const cw = g.measureText('M').width, rest = s.slice(1);
+      g.fillStyle = kind === 'claude' ? T.bullet : T.prompt; g.fillText(s.slice(0, 1), x, y);
+      g.fillStyle = o.color || (kind === 'claude' ? T.claude : T.shell); g.fillText(rest, x + cw, y);
+      return cw + g.measureText(rest).width;
+    }
+    g.fillStyle = o.color || (kind === 'author' ? T.author : T.plain); g.fillText(s, x, y); return g.measureText(s).width;
   };
   window.MK = MK;
 })();

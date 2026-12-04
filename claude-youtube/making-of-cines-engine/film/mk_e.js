@@ -86,7 +86,7 @@
   // The recipe's clipboard, small, top left, in screen space: the step's number drops onto the paper at t0 and a tick lands on
   // it just before t1 (the clipboard of the "Here's how you make one" shot, carried through the chapter).
   MKE.step = function (c, n, t0, t1) {
-    const g = c.g, t = c.t, x = 56, y = 40, w = 132, h = 160; g.save(); c.screen();
+    const g = c.g, t = c.t, x = 64, y = 74, w = 132, h = 160; g.save(); c.screen();
     rr(g, x + 8, y + 10, w, h, 16); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fill();
     rr(g, x, y, w, h, 16); fs(g, '#9A6B43', 4.6);
     rr(g, x + 12, y + 28, w - 24, h - 42, 8); fs(g, PAPER, 3.4);
@@ -141,6 +141,23 @@
     rr(g, -w / 2, -h / 2, w, h, 12); fs(g, o.color || '#FFFDF6', 4.6);
     text(g, label, 0, 3, { px: 46, weight: 900, align: 'center', color: o.ink || INK }); g.restore(); return w * s;
   };
+  // the author's words as a note that comes from the author's chair: a card centred at (x, y), o.tail [x, y] the point its tail
+  // reaches (the chair), o.color the border, o.px, o.rot; s scales it. Returns its width.
+  MKE.note = function (g, x, y, s, label, o) {
+    o = o || {}; const px = o.px || 64; g.save(); g.font = '900 ' + px + 'px ' + FONT; const w = g.measureText(label).width + px * 1.3, h = px * 1.9;
+    if (o.tail) { const [tx, ty] = o.tail, a = Math.atan2(ty - y, tx - x), bx = Math.cos(a + Math.PI / 2) * 30 * s, by = Math.sin(a + Math.PI / 2) * 30 * s;
+      poly(g, [x + bx, y + by, tx, ty, x - bx, y - by]); fs(g, o.fill || '#E3F2E1', 4.6); }
+    g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s);
+    rr(g, -w / 2 + 8, -h / 2 + 10, w, h, 18); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fill();
+    rr(g, -w / 2, -h / 2, w, h, 18); fs(g, o.fill || '#E3F2E1', 0); g.lineWidth = 8; g.strokeStyle = o.color || GREEN; g.stroke(); rr(g, -w / 2, -h / 2, w, h, 18); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+    text(g, label, 0, 4, { px, weight: 900, color: o.ink || o.color || GREEN, align: 'center' });
+    g.restore(); return w * s;
+  };
+  // a speech tail from a card's edge (x0, y0) to (x1, y1), w wide at its root, in the card's fill
+  MKE.tail = function (g, x0, y0, x1, y1, w, fill) {
+    const a = Math.atan2(y1 - y0, x1 - x0), bx = Math.cos(a + Math.PI / 2) * w / 2, by = Math.sin(a + Math.PI / 2) * w / 2;
+    poly(g, [x0 + bx, y0 + by, x1, y1, x0 - bx, y0 - by]); fs(g, fill || PAPER, 4.6);
+  };
   // an application window that never opens: a dashed outline, struck through
   MKE.ghostWindow = function (g, x, y, w, h, k) {
     if (k <= 0) return; g.save(); g.globalAlpha *= clamp(k * 2, 0, 1);
@@ -172,11 +189,11 @@
     const piece = (px, py, dx, dy, rot, fn, lag) => { const u = clamp((e - (lag || 0)) / (1 - (lag || 0)), 0, 1); g.save(); g.translate(px + dx * u, py + dy * u - bo * (1 - u) * 0.6); g.rotate(rot * u); g.translate(-px, -py); fn(); g.restore(); };
     g.save(); g.translate(x, y); g.scale(s, s);
     g.beginPath(); g.ellipse(20, 6, 330 + 150 * e, 22, 0, 0, 7); g.fillStyle = 'rgba(28,28,28,0.14)'; g.fill();
-    piece(150, 0, 190, 0, 0.06, () => { rr(g, 40, -58, 240, 58, 10); fs(g, '#565C68', 4.6); for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(70 + i * 45, -12, 9, 0, 7); fs(g, '#8D939D', 2.5); } }, 0.05);   // the belt
-    piece(150, -64, 60, 52, -0.42, () => { rr(g, 76, -72, 150, 16, 4); fs(g, '#C9CED6', 4); }, 0.1);                                             // the scale plate
-    piece(-170, 0, -150, 0, -1.5708, () => { rr(g, -170, -160, 200, 160, 8); fs(g, '#30343C', 4.6); rr(g, -150, -140, 160, 50, 6); fs(g, '#3D434D', 3); }, 0);   // the black box
-    piece(-70, -168, 70, 152, 0.22, () => { rr(g, -190, -178, 240, 20, 6); fs(g, '#8D949E', 4.6); }, 0.15);                                          // the counter top
-    piece(296, 0, 220, 0, 1.42, () => { line(g, 296, 0, 296, -210, 13, INK); line(g, 296, 0, 296, -210, 7, '#8D939D'); rr(g, 268, -252, 56, 46, 6); fs(g, '#3D434D', 4); rr(g, 276, -244, 40, 30, 3); fs(g, '#BFD9E8', 2.5); }, 0.2);   // the post with its screen
+    piece(150, 0, 60, 0, 0.06, () => { rr(g, 40, -58, 240, 58, 10); fs(g, '#565C68', 4.6); for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(70 + i * 45, -12, 9, 0, 7); fs(g, '#8D939D', 2.5); } }, 0.05);   // the belt
+    piece(150, -64, 40, 52, -0.42, () => { rr(g, 76, -72, 150, 16, 4); fs(g, '#C9CED6', 4); }, 0.1);                                             // the scale plate
+    piece(-170, 0, -110, 0, -1.5708, () => { rr(g, -170, -160, 200, 160, 8); fs(g, '#30343C', 4.6); rr(g, -150, -140, 160, 50, 6); fs(g, '#3D434D', 3); }, 0);   // the black box
+    piece(-70, -168, 50, 152, 0.22, () => { rr(g, -190, -178, 240, 20, 6); fs(g, '#8D949E', 4.6); }, 0.15);                                          // the counter top
+    piece(296, 0, 60, 0, 1.42, () => { line(g, 296, 0, 296, -210, 13, INK); line(g, 296, 0, 296, -210, 7, '#8D939D'); rr(g, 268, -252, 56, 46, 6); fs(g, '#3D434D', 4); rr(g, 276, -244, 40, 30, 3); fs(g, '#BFD9E8', 2.5); }, 0.2);   // the post with its screen
     g.restore();
   };
   // a queue post that came back with no belt: a post with a box head; the missing belt dashed, with a cross
@@ -186,7 +203,7 @@
     g.beginPath(); g.ellipse(0, -8, 58, 16, 0, 0, 7); fs(g, '#565C68', 4.6);
     line(g, 0, -12, 0, -250, 16, INK); line(g, 0, -12, 0, -250, 9, '#AEB6C2');
     rr(g, -30, -306, 60, 60, 8); fs(g, '#3D434D', 4.6);
-    const k = o.missing == null ? 1 : o.missing; if (k > 0) { g.save(); g.globalAlpha *= k; g.setLineDash([16, 14]); g.beginPath(); g.moveTo(34, -276); g.quadraticCurveTo(140, -246, 240, -276); g.lineWidth = 8; g.strokeStyle = RED; g.stroke(); g.setLineDash([]); if (window.MKD) MKD.cross(g, 140, -224, 26); g.restore(); }
+    const k = o.missing == null ? 1 : o.missing; if (k > 0) { g.save(); g.globalAlpha *= k; g.setLineDash([16, 14]); g.beginPath(); g.moveTo(34, -276); g.quadraticCurveTo(100, -250, 170, -276); g.lineWidth = 8; g.strokeStyle = RED; g.stroke(); g.setLineDash([]); if (window.MKD) MKD.cross(g, 102, -222, 24); g.restore(); }
     g.restore();
   };
   // a mailbox file: a card with a letter slot and the file's name; o.mail 0..1 an envelope sliding into the slot

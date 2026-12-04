@@ -12,6 +12,7 @@
      MKB.plan(g, x, y, s, k, o)             the plan view of the wheel wide: k 0 = as made (square on), 1 = depth (angled, a shoulder near)
      MKB.ticks(g, x, y, rows, t, o)         rows that slide in, each with a tick (rows [{text, t0, ok}]); o.drop drops them at o.dropT
      MKB.envelope, MKB.meter, MKB.plug, MKB.bin, MKB.shelf, MKB.padlock, MKB.can, MKB.sleeve, MKB.tag, MKB.page, MKB.options, MKB.wave
+     MKB.equals (two bars), MKB.cursor (a pointer, o press), MKB.template (the auteur template, its lit row enlarged)
 */
 (function () {
   'use strict';
@@ -63,7 +64,10 @@
     if (o.shadow !== false) shadow(g, -b, -b, w + 2 * b, h + 2 * b, 6);
     if (b) { rr(g, -b, -b, w + 2 * b, h + 2 * b, 6); ink(g, o.frame || C.paper, 3.4); }
     g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip(); if (o.grey) g.filter = 'grayscale(' + o.grey + ')';
-    MK.drawImg(g, MK.img[name], 0, 0, w, h, o.fit || 'cover', o.zoom); g.filter = 'none';
+    const im = MK.img[name];
+    if (o.crop && im) { const [fx, fy, fw, fh] = o.crop; g.drawImage(im, fx * im.width, fy * im.height, fw * im.width, fh * im.height, 0, 0, w, h); }   // o.crop: a part of the image [x, y, w, h] in fractions
+    else MK.drawImg(g, im, 0, 0, w, h, o.fit || 'cover', o.zoom);
+    g.filter = 'none';
     if (o.dim) { g.fillStyle = 'rgba(12,14,20,' + o.dim + ')'; g.fillRect(0, 0, w, h); }
     g.restore(); g.beginPath(); g.rect(0, 0, w, h); g.lineWidth = 2.6; g.strokeStyle = INK; g.stroke();
     g.restore();
@@ -142,6 +146,17 @@
     if (o.name) MKB.text(g, o.name, 0, -392, { px: 40, weight: 900, color: '#FFFFFF', maxW: 230 });
     g.restore();
   };
+
+  // the author's chair (the author is never drawn): the shared black chair when the film has one, else this file's chair in
+  // black with the name on its back. o.name (default OSITA MILES); returns {x, y, s, seat: [x, y], back: [x, y]} for what lands on it
+  MKB.authorChair = function (g, x, y, s, o) {
+    o = Object.assign({ name: 'OSITA MILES' }, o || {});
+    if (MK.chair) { const r = MK.chair(g, x, y, s, o); if (r) return r; }
+    else MKB.chair(g, x, y, s, { name: o.name, cloth: '#24272D' });
+    return { x, y, s, seat: [x, y - 212 * s], back: [x, y - 392 * s] };
+  };
+  // a moving clip's frame: the dark-bezel monitor (the film's standard for clips) with a still of it under the video
+  MKB.monitor = (c, clip, still, o) => MKB.clip(c, clip, still, Object.assign({ bezel: 'monitor' }, o || {}));
 
   // ------------------------------------------------------------ a tiny person (diagrams)
   MKB.person = function (g, x, y, h, col, o) {
@@ -280,7 +295,10 @@
     g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + w / 2, y + h * 0.52); g.lineTo(x + w, y + h); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke();
     const fy = lerp(y + h * 0.55, y - h * 0.5, k); g.beginPath(); g.moveTo(x, y); g.lineTo(x + w / 2, fy); g.lineTo(x + w, y); g.closePath(); ink(g, k > 0.5 ? '#E8D3AE' : '#F7EBD5', 4.6);
     if (k < 0.5) { g.beginPath(); g.arc(x + w / 2, lerp(y + h * 0.55, y, k * 2), 40, 0, 7); ink(g, C.orange, 4.6); MKB.icon(g, 'eye', x + w / 2, lerp(y + h * 0.55, y, k * 2), 0.42); }
-    if (o.label) MKB.text(g, o.label, x + w / 2, y + h * 0.82, { px: 48, weight: 900, color: '#6B4A35', maxW: w - 80 });
+    if (o.label) {   // the name on a white sticker in the lower third, clear of the flap and the seal
+      g.save(); g.font = '900 48px ' + FONT; const tw = Math.min(w - 120, g.measureText(o.label).width + 60); g.restore();
+      rr(g, x + w / 2 - tw / 2, y + h * 0.8 - 40, tw, 80, 10); ink(g, '#FFFFFF', 3.4);
+      MKB.text(g, o.label, x + w / 2, y + h * 0.8 + 2, { px: 48, weight: 900, color: '#6B4A35', maxW: tw - 40 }); }
     g.restore();
   };
   // a price meter: a box with a big readout and a unit; o.label above, o.stopped greys it, o.color
@@ -361,9 +379,11 @@
     g.beginPath(); g.moveTo(-210, -50); g.quadraticCurveTo(-260, -120, -300, -150); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
     g.beginPath(); g.moveTo(-210, -80); g.lineTo(200, -80); g.lineTo(200, 80); g.lineTo(-210, 80); g.lineTo(-260, 0); g.closePath(); ink(g, o.color || C.yellow, 4.6);
     g.beginPath(); g.arc(-206, 0, 14, 0, 7); ink(g, '#FFFFFF', 3.4);
-    MKB.text(g, text, 0, sub ? -18 : 2, { px: o.px || 64, weight: 900, maxW: 360, color: o.ink || INK });
-    if (sub) MKB.text(g, sub, 0, 46, { px: 36, weight: 800, maxW: 370, color: '#4A4F59' });
-    if (o.strike) { g.beginPath(); g.moveTo(-230, 50); g.lineTo(190, -50); g.lineWidth = 9; g.strokeStyle = C.red; g.stroke(); }
+    const tpx = MKB.text(g, text, 0, sub ? -22 : 2, { px: o.px || 64, weight: 900, maxW: 360, color: o.ink || INK });
+    if (sub) MKB.text(g, sub, 0, 44, { px: o.subPx || 44, weight: 800, maxW: 380, color: '#3D424C' });
+    if (o.strike) {   // only the price is struck
+      g.save(); g.font = '900 ' + tpx + 'px ' + FONT; const tw = g.measureText(text).width / 2 + 14, k = o.strike === true ? 1 : clamp(o.strike, 0, 1); g.restore();
+      g.beginPath(); g.moveTo(-tw, -6); g.lineTo(-tw + 2 * tw * k, -38 * k - 6 * (1 - k)); g.lineWidth = 9; g.strokeStyle = C.red; g.lineCap = 'round'; g.stroke(); }
     g.restore();
   };
   // a screenplay page (white, Courier): lines [{text, indent}] or strings; o.strike = {i0, i1, k} the red-pencil strike over lines i0..i1
@@ -401,6 +421,39 @@
     if (o.left) MKB.text(g, o.left, x + w * frac, y + 100, { px: 48, weight: 900, color: o.leftColor || INK });
     if (o.right) MKB.text(g, o.right, x + w, y + 100, { px: 48, weight: 900, color: '#5B616C', align: 'right' });
     g.restore();
+  };
+  // an equals sign as two separate bars, each with the kit's ink line (it never fuses into an 8)
+  MKB.equals = function (g, x, y, w, o) {
+    o = o || {}; w = w || 110; const bh = Math.max(14, w * 0.2), gap = bh * 0.9; g.save(); if (o.a != null) g.globalAlpha *= o.a;
+    for (const d of [-1, 1]) { rr(g, x - w / 2, y + d * (gap / 2 + bh / 2) - bh / 2, w, bh, bh * 0.35); ink(g, o.color || '#FFFFFF', 4.6); }
+    g.restore();
+  };
+  // a mouse pointer (used when no shared cursor exists); k 0..1 a press (it dips and a ring spreads)
+  MKB.cursor = function (g, x, y, s, press) {
+    s = s || 1; g.save(); g.translate(x, y); g.scale(s, s);
+    if (press > 0 && press < 1) { g.beginPath(); g.arc(0, 0, 20 + 40 * press, 0, 7); g.lineWidth = 6; g.strokeStyle = 'rgba(242,195,122,' + (1 - press) + ')'; g.stroke(); }
+    const d = press > 0 && press < 1 ? Math.sin(press * Math.PI) * 0.12 : 0; g.scale(1 - d, 1 - d);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 64); g.lineTo(16, 50); g.lineTo(28, 76); g.lineTo(40, 70); g.lineTo(28, 44); g.lineTo(48, 44); g.closePath(); ink(g, '#FFFFFF', 4.6);
+    g.restore();
+  };
+  // the auteur template as a document: rows at 30 px, the lit row enlarged to 46 px on its own band (o.done: rows ticked;
+  // o.out: 0..1 the lit row's band lifts out, so the heading can fly to the stage); returns the lit row's rect
+  MKB.template = function (g, x, y, w, rows, lit, o) {
+    o = o || {}; const rh = o.rh || 44, lh = o.lh || 70, top = 112; let litR = null;
+    const h = top + (rows.length - 1) * rh + lh + 24;
+    shadow(g, x, y, w, h, 18); rr(g, x, y, w, h, 18); ink(g, C.paper, 4.6);
+    g.save(); rr(g, x, y, w, 92, 18); g.clip(); g.fillStyle = C.teal; g.fillRect(x, y, w, 92); g.restore();
+    g.beginPath(); g.moveTo(x, y + 92); g.lineTo(x + w, y + 92); g.lineWidth = 3.4; g.strokeStyle = INK; g.stroke();
+    MKB.text(g, o.title || 'AUTEUR VIDEO PROMPT', x + 30, y + 48, { px: 44, weight: 900, color: '#FFFFFF', align: 'left', maxW: w - 60 });
+    let ry = y + top;
+    rows.forEach((r, i) => {
+      const L = i === lit, hh = L ? lh : rh;
+      if (L) { litR = { x: x + 14, y: ry - 4, w: w - 28, h: hh - 6 }; if (!(o.out > 0.98)) { rr(g, litR.x, litR.y, litR.w, litR.h, 12); g.fillStyle = '#FFE3B8'; g.fill(); g.lineWidth = 4; g.strokeStyle = C.orange; g.stroke(); } }
+      if (!(L && o.out > 0.98)) MKB.text(g, r, x + 34, ry + hh / 2 - 4, { px: L ? 46 : 30, weight: L ? 900 : 800, align: 'left', color: L ? INK : (lit >= 0 ? '#5B616C' : '#2D3340'), maxW: w - (o.done ? 110 : 60) });
+      if (o.done && o.done.includes(i)) MKB.icon(g, 'check', x + w - 44, ry + hh / 2 - 4, 0.5);
+      ry += hh;
+    });
+    return litR;
   };
   window.MKB = MKB;
 })();

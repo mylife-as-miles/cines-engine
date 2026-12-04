@@ -63,7 +63,7 @@
     for (let m = 1; m <= 4; m++) line(g, X(m * 60), y - 12, X(m * 60), y + H + 12, 2, 'rgba(28,28,28,0.16)');   // a mark a minute
     if (hs && sk > 0) {
       const by = y + hb + 12, band = (a, b, col, label) => { const x0 = X(a), x1 = X(b); g.fillStyle = col; g.fillRect(x0, by, x1 - x0, hs); g.lineWidth = 2.4; g.strokeStyle = INK; g.strokeRect(x0, by, x1 - x0, hs);
-        if (label) text(g, label, (x0 + x1) / 2, by + hs / 2 + 2, { px: 44, weight: 900, color: '#5E4E33', align: 'center' }); };
+        if (label) text(g, label, (x0 + x1) / 2, by + hs / 2 + 2, { px: Math.min(48, Math.round(hs * 0.84)), weight: 900, color: '#5E4E33', align: 'center' }); };
       g.globalAlpha = clamp(sk * 12, 0, 1); band(A.studio[0], A.studio[1], '#B9C0C9');
       A.scenes.forEach((s, i) => { g.globalAlpha = clamp(sk * 12 - 1 - i, 0, 1); if (g.globalAlpha > 0) band(mix(s[0], B.scenes[i][0]), mix(s[1], B.scenes[i][1]), i % 2 ? '#EAD3AC' : '#F6E6C8', String(i + 1)); });
       g.globalAlpha = clamp(sk * 12 - 9, 0, 1); if (g.globalAlpha > 0) { band(mix(A.title[0], B.title[0]), mix(A.title[1], B.title[1]), '#F2C37A'); band(mix(A.year33[0], B.year33[0]), mix(A.year33[1], B.year33[1]), '#D99A3D'); }
@@ -94,7 +94,7 @@
   // its id on a chip, a bar as long as the take (o.pps px a second) carrying a drawn voice pattern, its length in seconds
   MKF.take = function (g, x, y, id, dur, o) {
     o = o || {}; const pps = o.pps || 150, w = dur * pps, h = o.h || 76, bx = x + (o.idW || 150);
-    MK.chip(g, id, x, y + h / 2, { px: o.px || 46, color: o.chip || SLATE, align: 'left' });
+    MK.chip(g, id, x, y + h / 2, { px: o.px || 48, color: o.chip || SLATE, align: 'left' });
     rr(g, bx + 6, y + 8, w, h, 16); g.fillStyle = 'rgba(28,28,28,0.16)'; g.fill();
     rr(g, bx, y, w, h, 16); fs(g, o.color || '#BFE3EA', 4);
     g.save(); rr(g, bx, y, w, h, 16); g.clip(); const seed = FILM.hashStr(id) % 997; g.fillStyle = o.ink || TEAL_D;
@@ -217,6 +217,24 @@
       g.fillStyle = '#9AA0AA'; g.fillRect(fx + 6, 44, 106, 5);
       for (let k = 0; k < 4; k++) { g.fillStyle = '#F3F1EA'; rr(g, fx + 8 + k * 30, -88, 16, 16, 4); g.fill(); rr(g, fx + 8 + k * 30, 72, 16, 16, 4); g.fill(); } }
     g.restore(); rr(g, -206, -96, 412, 192, 8); fs(g, null, 4);
+    g.restore();
+  };
+  // the author's verdict on the effects, as a note from the author's chair: two pictograms, no words. Left: a crowd of small
+  // waveforms with a red minus (fewer); right: a speaker with a red arrow down (quieter). o.lit1, o.lit2 (0..1) light each half
+  MKF.verdictNote = function (g, x, y, s, o) {
+    o = o || {}; g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s);
+    rr(g, -230 + 10, -130 + 12, 460, 260, 14); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rr(g, -230, -130, 460, 260, 14); fs(g, '#FFF1B8', 4.6);
+    line(g, 0, -100, 0, 100, 3, 'rgba(28,28,28,0.25)');
+    const hi = (cx, k) => { if (k > 0) { g.save(); g.globalAlpha *= k; rr(g, cx - 104, -112, 208, 224, 14); g.fillStyle = 'rgba(217,68,59,0.18)'; g.fill(); g.restore(); } };
+    hi(-115, clamp(o.lit1 || 0, 0, 1)); hi(115, clamp(o.lit2 || 0, 0, 1));
+    // many: seven little coloured bursts, overlapping
+    const COL = ['#E46F5E', '#4E8FCF', '#3E9C72', '#E89A3A', '#8C6BC2', '#D0577F', '#4E8FCF'];
+    for (let i = 0; i < 7; i++) { const bx = -190 + i * 18, by = -30 + (i % 3) * 16; g.strokeStyle = COL[i]; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath();
+      for (let k = 0; k < 9; k++) { const hh = (8 + 26 * Math.abs(Math.sin(i * 1.7 + k * 1.3))) * (1 - Math.abs(k - 4) / 6); g.moveTo(bx + k * 8, by - hh); g.lineTo(bx + k * 8, by + hh); } g.stroke(); }
+    for (const [lw, col] of [[20, INK], [11, RED]]) { g.beginPath(); g.moveTo(-160, 70); g.lineTo(-70, 70); g.lineWidth = lw; g.strokeStyle = col; g.lineCap = 'round'; g.stroke(); }
+    // loud: a speaker with waves, and a red arrow down
+    MKD.speaker(g, 80, -10, 0.82, { color: INK, waves: 3 });
+    MKD.arrow(g, 190, -70, 190, 80, { color: RED, lw: 12, head: 34 });
     g.restore();
   };
   // a file's name on a card with a file icon (a file a tool wrote)
