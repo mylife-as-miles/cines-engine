@@ -502,8 +502,8 @@ A long-form explainer by Osita Miles (they/them), made with Claude. Narrator: Ko
   SCREEN: A Lyria request typed (the prompt shape in .claude/skills/cines-engine/references/sound.md §7).
 - **C17_10** It comes back in any key, so Claude measures it and shifts it.  
   SCREEN: A key meter: the take's key, a shift of a few semitones, the series key, E-flat.
-- **C17_11** Voices come from Kokoro, reading this to you now, or Gemini, or ElevenLabs.  
-  SCREEN: This video's own narration waveform, then voice reels from the series (claude-film/long-distance/audio/audition/him_1..5.mp3).
+- **C17_11** Voices come from Gemini, reading this to you now, or Kokoro, or ElevenLabs.  
+  SCREEN: Three lanes: this video's own narration (Gemini, Leda) live, then a Kokoro waveform and an ElevenLabs waveform (tools/media/d.sh). Not labelled as any one film's audition.
 - **C17_12** A separator splits voice from music. Whisper times every word.  
   SCREEN: Demucs stems; a word-times strip (claude-youtube/i-told-one-person/audio/vo/words.json) with each word on the clock.
 - **C17_13** And every mix is measured: louder for YouTube, quieter for film.  

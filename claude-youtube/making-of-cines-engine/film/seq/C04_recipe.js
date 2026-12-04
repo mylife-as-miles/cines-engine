@@ -214,7 +214,7 @@
             g.save(); g.globalAlpha *= u; MKA.icon(g, n, P(i)[0], P(i)[1] + (1 - eo(u)) * -60 - 10 * lu, S + 0.15 * lu, { lit: lu > 0 }); g.restore(); });
           // the Autopilot look board: up on "look", held two seconds, below the rows at the right (it covers no icon); you turn to it
           const fl = seg(t, T.look, T.look + 0.3) * (1 - seg(t, T.look + 2.0, T.look + 2.3));
-          if (fl > 0) { const s = 0.8 + 0.2 * eo(fl), bw = 560, bh = 420; g.save(); g.globalAlpha *= Math.min(1, fl * 2); g.translate(1500, 575 + bh / 2); g.scale(s, s);
+          if (fl > 0) { const s = 0.8 + 0.2 * eo(fl), bw = 380, bh = 431;   // the board's first two columns, whole (the door column is cut off in tools/media/a.sh) g.save(); g.globalAlpha *= Math.min(1, fl * 2); g.translate(1500, 575 + bh / 2); g.scale(s, s);
             MKA.shadow(g, -bw / 2 - 14, -bh / 2 - 14, bw + 28, bh + 28, 10, 0.2); MKA.rr(g, -bw / 2 - 14, -bh / 2 - 14, bw + 28, bh + 28, 10); MKA.fs(g, '#F3E3C8', 4.6);
             g.lineWidth = 7; g.strokeStyle = MKA.C.ORANGE; g.stroke(); MK.drawImg(g, MK.img.a_autopilot, -bw / 2, -bh / 2, bw, bh, 'cover'); g.restore(); }
           const pz = t > T.check ? 'thumbs_up' : t > T.look ? 'point' : 'explain', onBoard = t > T.look && t < T.check;

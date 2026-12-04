@@ -71,7 +71,8 @@ done
 git show origin/main:claude-film/long-distance/frames/THUMB_youtube_a.jpg | convert - -resize 640x -quality 88 "$O/c03_thumb_long-distance.jpg"
 
 # C04 the recipe: the Autopilot look board (origin/main)
-git show origin/main:claude-film/autopilot/frames/BOARD_looks.jpg | convert - -resize 1600x -quality 88 "$O/c04_autopilot_looks.jpg"
+# (only the first two columns, the counter and the mirror: the third column is the door, the film's hardest moment, kept off screen)
+git show origin/main:claude-film/autopilot/frames/BOARD_looks.jpg | convert - -crop 1905x2160+0+0 +repage -resize 1060x -quality 88 "$O/c04_autopilot_looks.jpg"
 # step 6's scrub: three of Autopilot's own frames (origin/main), the label band at the top cropped off, back to 16:9
 for f in A1_counter A2_mirror A3_door; do
   git show "origin/main:claude-film/autopilot/frames/$f.jpg" | convert - -crop 1920x1020+0+60 +repage -gravity center -crop 1813x1020+0+0 +repage -resize '1280x720!' -quality 88 "$O/c04_ap_$f.jpg"

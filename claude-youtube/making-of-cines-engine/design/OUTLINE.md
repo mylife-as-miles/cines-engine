@@ -47,3 +47,28 @@ sequences B01 and G01), and one line in chapter 2 naming them. The video grows t
 | 16b | A documentary built in Blender | The Prize That Became a Prison, unfinished: Blender as a Python package with no window, a scene is a script, MakeHuman statues (the author's choice), Tripo props after a go, rooms in code with cameras, Cycles on four cores, nineteen sets and seventy critiques with none passed, "I don't want this thing to be still pictures", measuring the references, moving cameras, rented graphics cards | 238 | the production's own renders and sheets from its branch; no real names, photos or archive |
 | 16c | A game trailer in code | Crownfall: shooting inside the game through a hook; the stills trailer on a machine with no graphics card; then the opening film: script as data, a free working voice, the timeline from take lengths, one file per scene tied to narration lines, the paid final voice, the re-time, the author's music, thirty-three effects that were too many, the eight that ship, the headless render | 240 | frames rendered from the opening film's own code; no private game assets, no map, no game music |
 
+## Added 4 December (the author's request during the build)
+
+Four chapters after the game trailer and before "How Claude listens" (the narration's chapters C24 to C27, scripts in
+`design/SCRIPT_C24.md` to `SCRIPT_C27.md`; sequence ids are the lead's to give), and a new chapter-2 line naming them.
+Running order: 16b, 16c, 16d, 16e, 16f, 16g, then 17. The four add 887 words: about 6 minutes by the script's estimate,
+nearer 6.5 at Leda's measured pace. The video grows to about 28 minutes.
+
+| # | Chapter | About | Words | On screen |
+| --- | --- | --- | --- | --- |
+| 16d | Animated shorts made in code | One Too Many, Autopilot and Long Distance: the screenplay in word for word and every line numbered; three looks of the same three moments (three judges, then Osita's choice); voices early, the five-voice audition cast by ear; moving type, a child's lines kept as type, no narrator; subtitle holds from the takes; mouths twelve times a second; three reviewed rough cuts, the lock, a mix with no music, then a sparse score Osita chose | 269 | committed frames and boards from main, stills rendered from the films' own code, audition waveforms; no One Too Many frames 09 to 12, no Autopilot door frames, nothing that gives Long Distance's twist away |
+| 16e | A narrated story series | Beyond the Ordinary (Osita's name for it; no file uses it), four videos: a real recorded narration, not generated, as the clock; Whisper word times; every shot and sound pinned to a word; the engine from the shorts; kits copied and added to, old drawings pixel-identical; sixteen hours of commits for the first, under two and a half for each later one; this explainer on the same engine and kits | 209 | the four thumbnails, style frames, the cameo sheet and kit code from main; the references behind a padlock card; nothing about whose voice it is |
+| 16f | Motion graphics | The sixth studio, honestly small: one README and a method learned from one 84-second ad that is not in the repository; one plan file; voice first, captions from the measured speech; a page that draws any frame at time t on a see-through canvas; laid over footage, subtitled and clean in one pass; source lines and notice cards; upscale first, words last; its one use, the documentary's graphics on a branch, eight fresh reviews under the 8.5 bar | 209 | the template's own modes rendered with placeholder copy, its alpha clip, and from the branch only the route graphic and the scores; nothing of the ad, no names, no type test |
+| 16g | Teach Claude a style from a video | Send the file, not a YouTube link; a page of frames stamped with their times; cuts counted, words timed, colours sampled; the style written down, each claim on a frame; Seven Days of No's references rebuilt in code; references as targets, other people's frames never sent to a generator; a miss, and Osita asking again; hands over to "How Claude listens" | 200 | drawn blank frames, measurements as numbers, kit code and code-drawn frames; the reference video, its sheet and the twelve stills never shown |
+
+**Proposed chapter-2 line.** Replace C02_03b ("Then two more kinds of film: a documentary built in Blender, and a game
+trailer.") with two lines:
+
+- C02_03b: "Then more kinds of film: a Blender documentary, a game trailer, shorts drawn in code, and a story series." (19 words, pause 0.25)
+- C02_03c: "Then motion graphics, and how to teach Claude a style from a video." (13 words, pause 0.5)
+
+That adds 15 words (about 6 seconds). Their SCREEN: the six added chapters join the chapter card (C02_01) after "The
+voice experiment", in running order: A documentary built in Blender; A game trailer in code; Animated shorts made in
+code; A narrated story series; Motion graphics; Teach Claude a style from a video. The first four light on C02_03b, the
+last two on C02_03c. Every time on the card from "How Claude listens" on moves later, so recompute the card from the
+rendered narration. `design/SCRIPT.md` and `audio/vo/script.json` are not changed here; the lead decides.

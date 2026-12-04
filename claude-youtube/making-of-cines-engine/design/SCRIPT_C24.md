@@ -1,6 +1,6 @@
 # How We Make Films with Claude: added chapter 24, "Animated shorts made in code"
 
-An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "Now I will also add to this how Claude Film like One Too Many, Autopilot, Long distance was made ... I want to teach people how my cines engine work and even how to make their own". 266 spoken words in 21 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C24.json`. Every spoken fact comes from `research/07_claude_film.md` (the SOURCES list maps each claim to its section), and each was checked again on `origin/main` itself with `git show` and `git log` (see "Fact check" at the end).
+An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "Now I will also add to this how Claude Film like One Too Many, Autopilot, Long distance was made ... I want to teach people how my cines engine work and even how to make their own". 269 spoken words in 21 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C24.json`. Every spoken fact comes from `research/07_claude_film.md` (the SOURCES list maps each claim to its section), and each was checked again on `origin/main` itself with `git show` and `git log` (see "Fact check" at the end).
 
 **Where it plays.** After the game-trailer chapter (`design/SCRIPT_C23.md`), before the series chapter (`design/SCRIPT_C25.md`), then chapters 26, 27 and 17 (How Claude listens and makes sound). The number 24 is the chapter's id, not its place in the running order.
 
@@ -25,7 +25,7 @@ An added chapter for the explainer by Osita Miles (they/them), made with Claude.
 
 ## 24. Animated shorts made in code
 
-*Plays after the game-trailer chapter, before the series chapter · 266 words · about 1.8 min*
+*Plays after the game-trailer chapter, before the series chapter · 269 words · about 1.8 min*
 
 - **C24_01** Three of Osita's short films are drawn entirely in code: One Too Many, Autopilot and Long Distance.  
   SCREEN: The small row of six door icons (chapter 3's building, shrunk to a strip, no exterior wide). The Claude Film door lights and opens on three title cards in a row, each with one frame under it: One Too Many over `OTM/frames/F05_seven_hands.jpg` (top-down card table, silhouette hands, blue cards), Autopilot over `AP/frames/C1_counter.jpg` (a phone and a chrome kettle seen through a window), Long Distance over `X/long-distance/frames/long_distance_Q01_9s_pillow.png` (he lies by the glowing phone on the pillow). Titles are naming text.
@@ -78,9 +78,9 @@ Estimated the way `design/SCRIPT.md` does: 2.7 spoken words a second (a line at 
 
 | # | Chapter | Words | Lines | Speech | With pauses |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 24 | Animated shorts made in code | 266 | 21 | 1:39 | 1:47 |
+| 24 | Animated shorts made in code | 269 | 21 | 1:40 | 1:48 |
 
-At Leda's measured pace (2.46 words a second over chapters 1 to 21) it runs nearer 1:57. If it must be shorter, cut C24_12 first (Long Distance's casting stays on screen), then C24_13 (the subtitle hold). That leaves 244 words.
+At Leda's measured pace (2.46 words a second over chapters 1 to 21) it runs nearer 1:58. If it must be shorter, cut C24_12 first (Long Distance's casting stays on screen), then C24_13 (the subtitle hold). That leaves 247 words.
 
 ## PRONUNCIATION
 
@@ -122,7 +122,7 @@ Claim → section of `research/07_claude_film.md`, then the file on `origin/main
 
 ## Notes and things to confirm
 
-1. **The clock.** 266 words, near the 260 asked for. The cuts to make first are under Length.
+1. **The clock.** 269 words, near the 260 asked for. The cuts to make first are under Length.
 2. **Speed.** C24_21 carries speed 0.92, as the slow lines of `script.json` do. The Gemini tool does not read the field.
 3. **The handbook is wrong about the audition.** `K/` and research 03 say "five Gemini TTS voices per role". `LD/audio/audition/audition.json` has four Gemini and one ElevenLabs a role. The line says "five voices", which is true either way; the screen gives the split.
 4. **Autopilot's review is not committed.** `AP/design/DECISIONS.md` says only "After a review". C24_03 leans on that row and shows no reviewer.

@@ -1,0 +1,148 @@
+{
+ "lines": [
+  {
+   "id": "C25_01",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Osita also makes a narrated cartoon series, and calls it Beyond the Ordinary.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The row of six door icons; the Claude YouTube door lights. A title card: Beyond the Ordinary (naming text, the author's own name for the series)."
+  },
+  {
+   "id": "C25_02",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Four videos so far: Seven Days of No, Firstborn in an African Home, You've Changed, and I Told One Person.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The four thumbnails land in a row as each title is spoken: claude-youtube/seven-days-of-no/thumbs/thumb_a.jpg (9 MISSED CALLS), claude-youtube/firstborn/thumbs/thumb_a.jpg (CARRYING EVERYONE), claude-youtube/youve-changed/thumbs/thumb_a.jpg (THE ATM WENT OFFLINE), claude-youtube/i-told-one-person/thumbs/thumb_a.jpg (I AM A VAULT). Their lengths under them: 3:45 · 6:50 · 4:39 · 3:35. (Two things share a name: chapter 23 shows \"the First-Born\", a scene of Crownfall's opening film, as G01's clip f_firstborn.mp4. It has nothing to do with this video; do not reuse that clip or its stills here.)"
+  },
+  {
+   "id": "C25_03",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Each starts from a narration recording Osita sends: a real voice, not a generated one.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A sound file drops into a Claude Code terminal (an audio icon, no name, no face). It opens as a long waveform, the full length of one video. A chip: recorded · not generated."
+  },
+  {
+   "id": "C25_04",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "It is final, and it sets every timing.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A padlock closes on the waveform (nothing will be re-recorded or re-timed). A clock face rides along it: the waveform is the clock."
+  },
+  {
+   "id": "C25_05",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Whisper, a free transcription model, runs locally and gives every word its time.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Typed in the terminal: python3 tools/whisper_words.py (the folder's own tool; Whisper small.en, run in overlapping windows, as claude-youtube/i-told-one-person/tools/vo_edit.py describes). Words pop out of the waveform as small tags, each on its own tick. Not chapter 17's word strip of claude-youtube/i-told-one-person/audio/vo/words.json: draw the tags in the kit."
+  },
+  {
+   "id": "C25_06",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Every shot and every sound is pinned to a word, so a re-cut retimes itself.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Two real code lines from claude-youtube/i-told-one-person/film/FILM.md (lines 23 to 24): const T = { card: W('Monday'), boss: W('your boss'), ... } and S.cue('footsteps', W('walks'), { n: 4 });. A shot block and a sound icon hang from the word tags \"Monday\" and \"walks\". Then the waveform is cut and slid: the blocks slide with their words."
+  },
+  {
+   "id": "C25_07",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "The look was rebuilt in code from references Osita sent. We'll come back to how.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "MK.withheld card, \"12 stills · 1 animatic\" (the references are not shown). Beside it, the code-drawn style frame claude-youtube/seven-days-of-no/frames/SF1_office.png (the hoodie hero in his office, the boss walking past with a clipboard). A small arrow points forward: chapter 27."
+  },
+  {
+   "id": "C25_08",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "The engine came from the short films. Between videos, only its title and length changed.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The first line of claude-youtube/i-told-one-person/film/engine.js, cropped: \"film engine ... ported from Long Distance's, itself from Autopilot's and One Too Many's\". Then four copies of the file side by side, each 346 lines, with a diff bar between the first and the last: two lines change (the title comment and TOTAL). Chip: 346 lines."
+  },
+  {
+   "id": "C25_09",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Each video copies the last one's kits, and adds to them.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Four kit drawers, one per video, each copied from the one before and taller. Counters run across them: expressions 15 → 23 → 28 → 32 · poses 18 → 31 → 42 → 45 · set drawings 29 → 56 → 89 → 108 (counted in kit/pov.js and kit/sets.js of each folder, research/08 §3.5)."
+  },
+  {
+   "id": "C25_10",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Old drawings must still render the same, pixel for pixel.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "claude-youtube/youve-changed/frames/SHEET_cameos.jpg (the cameo casting sheet of the series' faces). An older sheet laid over a re-render of it, a diff overlay that stays black: 0 pixels changed (the colour-aware pixel diff added in commit 44ad09fb)."
+  },
+  {
+   "id": "C25_11",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "The first video's commits ran over sixteen hours. Each later one, under two and a half.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Four commit strips on a time ruler: Seven Days 28 Nov 14:01 → 29 Nov 06:18 (34 commits) · Firstborn 17:55 → 20:24 (30) · You've Changed 13:38 → 15:53 (22) · I Told One Person 15:54 → 18:20 (23). Only the strips and their spans; the commit counts are small."
+  },
+  {
+   "id": "C25_12",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "This explainer runs on that series' engine, with its kits copied.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Pull back: the frame we are watching is drawn with the hoodie hero's kit (this video's own film/engine.js and kit/). The cursor taps the corner: a small label \"kits copied from I Told One Person\" fades in and out."
+  },
+  {
+   "id": "C25_13",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "To make your own: record the narration first, and time every word.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook (MK.book) opens at its YouTube page (.claude/skills/cines-engine/references/claude-youtube.md). Rows tick: record · time every word."
+  },
+  {
+   "id": "C25_14",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Build the look as a kit, and check a style frame before going on.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Next rows tick: kit · style frame. Beside the page, claude-youtube/seven-days-of-no/frames/SF1_office.png again, small, with a tick from the empty director's chair."
+  },
+  {
+   "id": "C25_15",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Pin every shot to a word.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The row \"W('word')\" ticks. Below it, a packing list ticks off in one sweep (what each video shipped with, publish/ in each folder): captions · chapters · titles · description · pinned comment · three thumbnails."
+  },
+  {
+   "id": "C25_16",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Copy this: copy the kit, add to it, and check every old drawing still matches.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Copy the kit. Add. Re-check old sheets.\" over the four kit drawers."
+  }
+ ]
+}

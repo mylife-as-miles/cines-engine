@@ -1,0 +1,193 @@
+{
+ "lines": [
+  {
+   "id": "C24_01",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Three of Osita's short films are drawn entirely in code: One Too Many, Autopilot and Long Distance.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The small row of six door icons (chapter 3's building, shrunk to a strip, no exterior wide). The Claude Film door lights and opens on three title cards in a row, each with one frame under it: One Too Many over claude-film/one-too-many/frames/F05_seven_hands.jpg (top-down card table, silhouette hands, blue cards), Autopilot over claude-film/autopilot/frames/C1_counter.jpg (a phone and a chrome kettle seen through a window), Long Distance over /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/long-distance/frames/long_distance_Q01_9s_pillow.png (he lies by the glowing phone on the pillow). Titles are naming text."
+  },
+  {
+   "id": "C24_02",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Each starts from Osita's screenplay. It goes in word for word, and a tool numbers every line.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A screenplay page (drawn, not a real page: the real text of Long Distance must not be shown) drops into a Claude Code terminal. Typed: python3 tools/parse_script.py. Out comes a column of ids, each lighting in turn: S01 · A001 · L001 · L002 (the scheme in .claude/skills/cines-engine/references/claude-film.md line 19: S scenes, A action, L dialogue)."
+  },
+  {
+   "id": "C24_03",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Claude never changes a word. A cut is Osita's call.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "One id in the column is struck through by a cursor tap from the empty director's chair. Claude's window beside it holds still, with no edit. (Autopilot's last line was cut by the author after a review: claude-film/autopilot/design/DECISIONS.md. Do not show which line.)"
+  },
+  {
+   "id": "C24_04",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Then three rival looks draw the same three moments.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "claude-film/one-too-many/frames/BOARD_three_looks.jpg, slow push: three looks across, the same three moments down (cold open, seven hands, hand circle). Its title strip \"ONE TOO MANY · THREE LOOKS\" is naming text and may stay."
+  },
+  {
+   "id": "C24_05",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "For One Too Many, three independent judges scored them. Negative Space won, and Osita chose it.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Three small Claude Code windows (the judges) each drop a score card under a column of the board. Counters roll: 125.5 · 113 · 107 (claude-film/one-too-many/README.md). The Negative Space column lifts; the empty director's chair gets a tick."
+  },
+  {
+   "id": "C24_06",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "For Autopilot, Osita chose Through Glass: every shot is framed through a pane.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "claude-film/autopilot/frames/C1_counter.jpg fills the frame; a thin drawn outline traces the window glass in front of the phone and kettle. Name chip: Through Glass. Then, small, the rendered mirror still /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/autopilot/frames/autopilot_Q05_40.4s_mirror.png (the rear-view mirror): the outline traces the mirror's edge. No door frame."
+  },
+  {
+   "id": "C24_07",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Voices come early, because each take's length sets the timing.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A timeline drawn in the kit: a row of voice takes as waveform blocks, each a different length; beat markers and subtitle bars snap to their ends. No numbers."
+  },
+  {
+   "id": "C24_08",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "For Long Distance, five voices auditioned for each role. Osita cast both by ear.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Two rows of five waveforms, him and her (claude-film/long-distance/audio/audition/him_1..5.mp3, her_1..5.mp3; chapter 17 shows the him row too, so show both rows here, side by side). Under each row: 4 Gemini · 1 ElevenLabs (claude-film/long-distance/audio/audition/audition.json). A cursor tap lights reel 3 in both rows; the chair ticks. Do not show the cast row of claude-film/long-distance/design/DECISIONS.md (it gives the twist away)."
+  },
+  {
+   "id": "C24_09",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "In One Too Many, the friends speak in moving type. Only the dispatcher speaks aloud.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "claude-film/one-too-many/frames/F05_seven_hands.jpg again, the red line \"Who's that for?\" pulsing where it sits. Then a single waveform on a phone-call strip: the dispatcher (9 lines, claude-film/one-too-many/README.md)."
+  },
+  {
+   "id": "C24_10",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Autopilot voices a father and a radio. A small child's lines stay as type.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Two waveforms, one marked by a small father icon, one by a small radio icon (drawn in the kit, no faces). Below them a subtitle bar with no waveform: a short line of type in yellow. Use a neutral word or a blank bar, not one of the film's lines."
+  },
+  {
+   "id": "C24_11",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "A generated child's voice would more likely sound wrong than moving.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The empty waveform slot under the type stays empty; it fades. Hold on calm. Nothing from the film's ending."
+  },
+  {
+   "id": "C24_12",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Long Distance voices everyone, with no narrator.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The two Long Distance rows from C24_08 come back, the chosen reels lit. A narrator slot beside them is drawn and greyed out."
+  },
+  {
+   "id": "C24_13",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "A spoken subtitle stays up for its take, plus about a third of a second.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A take as a waveform block; a subtitle bar under it, the same length plus a short extension. Chip: take + 0.35 s (.claude/skills/cines-engine/references/claude-film.md line 275)."
+  },
+  {
+   "id": "C24_14",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "In Long Distance, the mouths follow each take, twelve times a second.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A waveform from claude-film/long-distance/audio/audition/him_3.mp3 with a row of twelve dots a second above it; a drawn mouth shape (a simple kit mouth, not the film's character) opens and closes on the dots. Chip: 12 a second (commit fa19cf03)."
+  },
+  {
+   "id": "C24_15",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Independent reviewers watched three rough cuts. The third still got: not ready to lock.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Three film cans in a row, 9:08 · 8:45 · 8:43 (claude-film/long-distance/design/REVIEW_cut1.md to REVIEW_cut3.md). Two small Claude Code windows (reviewers) beside each. On the third, a stamp: NOT READY TO LOCK. Do not show the reviews' text: it talks about the twist."
+  },
+  {
+   "id": "C24_16",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "One more round of fixes, and the picture locked.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A short row of fix ticks (commit 9e2c0ec9, 24 Nov 13:24), then a padlock closes on a film strip (commit 88de17fc, 24 Nov 14:09: \"mixed to the locked picture\")."
+  },
+  {
+   "id": "C24_17",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "It was mixed with no music. Three days later, Osita chose a sparse piano score.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A mixer strip with a music fader at zero; the line \"No music.\" from the commit (88de17fc) as a one-line card. A calendar flips 24 to 27 Nov. Two small piano cues slide onto the timeline, both cut from one take (claude-film/long-distance/audio/score_plan.json; commit c473e290: \"a sparse score, chosen by the author (two cues from one Lyria take)\"). The chair ticks."
+  },
+  {
+   "id": "C24_18",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "To make your own: the screenplay goes in word for word, every line numbered.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook (MK.book) opens at its Claude Film page (.claude/skills/cines-engine/references/claude-film.md). Its first row ticks: screenplay → S, A, L ids."
+  },
+  {
+   "id": "C24_19",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Three looks of the same moments. Voices early, subtitles on the takes.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Two more rows tick on the open page: three looks · voices first. The OTM board and the waveform timeline flash small beside them."
+  },
+  {
+   "id": "C24_20",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Review with fresh eyes, lock the picture, then mix the sound.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The last rows tick: fresh review · lock · mix. Beside the page, claude-film/long-distance/audio/score_plan.json as a document, cropped to its cues list (show only the cue ids and times, not the \"why\" fields, which describe the film's story)."
+  },
+  {
+   "id": "C24_21",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Copy this: compare looks on the same moments, before you build a single scene.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Same three moments, three looks\" (the pin icon from chapter 2), over a small copy of the OTM board."
+  }
+ ]
+}

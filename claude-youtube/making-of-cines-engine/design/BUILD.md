@@ -6,7 +6,7 @@ script `design/SCRIPT.md` (every spoken line with a SCREEN note) before writing 
 
 ## The video
 
-- 1920×1080, 24 fps, about 21.5 minutes (23 chapters since two were added), narrated by Gemini TTS (voice Leda). The narration is the clock:
+- 1920×1080, 24 fps, about 27.5 minutes (27 chapters: two added on 3 December, four on 4 December), narrated by Gemini TTS (voice Leda). The narration is the clock:
   `out/vo/narration.wav`, word times `audio/vo/words.json` → `film/words.js`, loudness `film/vo_env.js`. The first 12 s are
   silence: the cold open (C00) plays there. An 8 s end screen follows the last word (the engine's END_S).
 - The look: the series' flat cartoon (the kits `kit/pov.js`, `kit/sets.js`; the engine `film/`), with the films' real
@@ -33,6 +33,10 @@ except C00, which starts at 0.
 | D | C17 how Claude listens, C18 skills, agents, reviews, C19 where it falls short, C20 cost and what we'd keep, C21 end card | `film/mk_d.js` | `tools/media/d.sh` |
 | E | B01 a documentary built in Blender (added 3 December; plays after C16; script `design/SCRIPT_C22.md`) | `film/mk_e.js` | `tools/media/e.sh` |
 | F | G01 a game trailer in code (added 3 December; plays after B01; script `design/SCRIPT_C23.md`) | `film/mk_f.js` | `tools/media/f.sh` |
+| G | F01 animated shorts made in code (added 4 December; plays after G01; script `design/SCRIPT_C24.md`) | `film/mk_g.js` | `tools/media/g.sh` |
+| H | Y01 a narrated story series (added 4 December; after F01; `design/SCRIPT_C25.md`) | `film/mk_h.js` | `tools/media/h.sh` |
+| I | M01 motion graphics (added 4 December; after Y01; `design/SCRIPT_C26.md`) | `film/mk_i.js` | `tools/media/i.sh` |
+| J | V01 teach Claude a style from a video (added 4 December; after M01, before C17; `design/SCRIPT_C27.md`) | `film/mk_j.js` | `tools/media/j.sh` |
 
 Edit only your own files. `film/mk.js` (shared: `MK.screen`, `MK.doc`, `MK.cork`, `MK.term`, `MK.chip`, `MK.bigText`,
 `MK.clipFrame`) and the engine are shared: if you need a change there, say so in your report instead of editing.

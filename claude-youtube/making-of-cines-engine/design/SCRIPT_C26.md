@@ -1,6 +1,6 @@
 # How We Make Films with Claude: added chapter 26, "Motion graphics"
 
-An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "And also how the motion graphics section works... I want to teach people how my cines engine work and even how to make their own". 211 spoken words in 16 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C26.json`. Every spoken fact comes from `research/10_motion_graphics.md` (the SOURCES list maps each claim to its section), and each was checked again in the repository itself with `git show` (see "Fact check" at the end).
+An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "And also how the motion graphics section works... I want to teach people how my cines engine work and even how to make their own". 209 spoken words in 16 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C26.json`. Every spoken fact comes from `research/10_motion_graphics.md` (the SOURCES list maps each claim to its section), and each was checked again in the repository itself with `git show` (see "Fact check" at the end).
 
 **Where it plays.** After the series chapter (`design/SCRIPT_C25.md`), before the style chapter (`design/SCRIPT_C27.md`) and chapter 17 (How Claude listens and makes sound). The number 26 is the chapter's id, not its place in the running order.
 
@@ -25,7 +25,7 @@ An added chapter for the explainer by Osita Miles (they/them), made with Claude.
 
 ## 26. Motion graphics
 
-*Plays after the series chapter, before the style chapter · 211 words · about 1.4 min*
+*Plays after the series chapter, before the style chapter · 209 words · about 1.4 min*
 
 - **C26_01** The last of the six studios is Motion Graphics.  
   SCREEN: The row of six door icons; five are already lit from the chapters before. The Motion Graphics door lights last.
@@ -68,9 +68,9 @@ Estimated the way `design/SCRIPT.md` does: 2.7 spoken words a second (a line at 
 
 | # | Chapter | Words | Lines | Speech | With pauses |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 26 | Motion graphics | 211 | 16 | 1:18 | 1:25 |
+| 26 | Motion graphics | 209 | 16 | 1:18 | 1:24 |
 
-At Leda's measured pace (2.46 words a second) it runs nearer 1:32. If it must be shorter, cut C26_09 first (claims and notice cards), then C26_15. That leaves 180 words.
+At Leda's measured pace (2.46 words a second) it runs nearer 1:32. If it must be shorter, cut C26_09 first (claims and notice cards), then C26_15. That leaves 178 words.
 
 ## PRONUNCIATION
 
@@ -108,7 +108,7 @@ Claim → section of `research/10_motion_graphics.md`, then the file it was chec
 
 ## Notes and things to confirm
 
-1. **The clock.** 211 words, a little over the 200 asked for. Cuts under Length.
+1. **The clock.** 209 words, a little over the 200 asked for. Cuts under Length.
 2. **Speed.** C26_16 carries speed 0.92. The Gemini tool does not read the field.
 3. **The voice in this studio is generated.** K/ voices an ad with ElevenLabs and auditions two or three voices. C26_06 says only "Voice first", which holds for any voice.
 4. **The ad's name.** FloWell is named in the handbook on main, but it was a client job, and nothing else of it is in the repository. The script keeps the name out of the voice and off the screen. If the author agrees, C26_04's card can read "FloWell · 84 s".

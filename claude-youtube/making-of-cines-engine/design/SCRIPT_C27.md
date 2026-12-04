@@ -1,6 +1,6 @@
 # How We Make Films with Claude: added chapter 27, "Teach Claude a style from a video"
 
-An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "And also how you can give a video to Claude for it to learn how to create the style of the video". 196 spoken words in 18 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C27.json`. Every spoken fact comes from `research/09_style_from_video.md` (the SOURCES list maps each claim to its section), and each was checked again in the repository itself with `git show` (see "Fact check" at the end).
+An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "And also how you can give a video to Claude for it to learn how to create the style of the video". 200 spoken words in 18 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C27.json`. Every spoken fact comes from `research/09_style_from_video.md` (the SOURCES list maps each claim to its section), and each was checked again in the repository itself with `git show` (see "Fact check" at the end).
 
 **Where it plays.** After the motion-graphics chapter (`design/SCRIPT_C26.md`), directly before chapter 17 (How Claude listens and makes sound). Its last line hands over to chapter 17. The number 27 is the chapter's id, not its place in the running order.
 
@@ -25,7 +25,7 @@ An added chapter for the explainer by Osita Miles (they/them), made with Claude.
 
 ## 27. Teach Claude a style from a video
 
-*Plays after the motion-graphics chapter, before chapter 17 · 196 words · about 1.3 min*
+*Plays after the motion-graphics chapter, before chapter 17 · 200 words · about 1.4 min*
 
 - **C27_01** Can you hand Claude a video and say: make it look like this?  
   SCREEN: Back at the desk from chapter 1. A video file (a grey card with a play triangle, no picture) slides toward a Claude Code window. Typed in it: "make it look like this".
@@ -72,9 +72,9 @@ Estimated the way `design/SCRIPT.md` does: 2.7 spoken words a second (a line at 
 
 | # | Chapter | Words | Lines | Speech | With pauses |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 27 | Teach Claude a style from a video | 196 | 18 | 1:13 | 1:20 |
+| 27 | Teach Claude a style from a video | 200 | 18 | 1:14 | 1:22 |
 
-At Leda's measured pace (2.46 words a second) it runs nearer 1:26. If it must be shorter, cut C27_11 and C27_12 together first (the miss; C27_13 still holds), then C27_10. That leaves 157 words.
+At Leda's measured pace (2.46 words a second) it runs nearer 1:29. If it must be shorter, cut C27_11 and C27_12 together first (the miss; C27_13 still holds), then C27_10. That leaves 158 words.
 
 ## PRONUNCIATION
 
@@ -110,7 +110,7 @@ Claim → section of `research/09_style_from_video.md`, then the file it was che
 
 ## Notes and things to confirm
 
-1. **The clock.** 196 words, near the 190 asked for. Cuts under Length.
+1. **The clock.** 200 words, near the 190 asked for. Cuts under Length.
 2. **Speed.** C27_16 carries speed 0.92. The Gemini tool does not read the field.
 3. **Who made the 16-frame sheet** is not recorded. Its frame times match the handbook's `contact_sheet.py` exactly (§2.1), so the research says it was very likely made with that script. C27_08 says "The animatic became a page of sixteen frames" and does not say who made it.
 4. **The Seven Days references are in the repository** (`7D/design/refs/`), while C27_10 says frames from other people's films stay out. Both hold: the references are Osita's own (how they were made is not recorded; the stills carry Google generative-AI credentials), not another film. They are not shown here either way.

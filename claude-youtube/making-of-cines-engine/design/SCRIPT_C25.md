@@ -1,6 +1,6 @@
 # How We Make Films with Claude: added chapter 25, "A narrated story series"
 
-An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "how Beyond the ordinary videos was made... Follow everything in their commits... I want to teach people how my cines engine work and even how to make their own". 208 spoken words in 16 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C25.json`. Every spoken fact comes from `research/08_youtube_series.md` (the SOURCES list maps each claim to its section), and each was checked again on `origin/main` itself with `git show`, `git log` and `git diff` (see "Fact check" at the end).
+An added chapter for the explainer by Osita Miles (they/them), made with Claude. The author asked for it on 4 December 2026, during the build: "how Beyond the ordinary videos was made... Follow everything in their commits... I want to teach people how my cines engine work and even how to make their own". 209 spoken words in 16 lines. Narrator: Gemini TTS, voice Leda, like the rest. The lines for the voice are in `audio/vo/script_C25.json`. Every spoken fact comes from `research/08_youtube_series.md` (the SOURCES list maps each claim to its section), and each was checked again on `origin/main` itself with `git show`, `git log` and `git diff` (see "Fact check" at the end).
 
 **Where it plays.** After the shorts chapter (`design/SCRIPT_C24.md`), before the motion-graphics chapter (`design/SCRIPT_C26.md`), then chapter 27 and chapter 17 (How Claude listens and makes sound). The number 25 is the chapter's id, not its place in the running order.
 
@@ -25,12 +25,12 @@ An added chapter for the explainer by Osita Miles (they/them), made with Claude.
 
 ## 25. A narrated story series
 
-*Plays after the shorts chapter, before the motion-graphics chapter · 208 words · about 1.4 min*
+*Plays after the shorts chapter, before the motion-graphics chapter · 209 words · about 1.4 min*
 
 - **C25_01** Osita also makes a narrated cartoon series, and calls it Beyond the Ordinary.  
   SCREEN: The row of six door icons; the Claude YouTube door lights. A title card: Beyond the Ordinary (naming text, the author's own name for the series).
 - **C25_02** Four videos so far: Seven Days of No, Firstborn in an African Home, You've Changed, and I Told One Person.  
-  SCREEN: The four thumbnails land in a row as each title is spoken: `7D/thumbs/thumb_a.jpg` (9 MISSED CALLS), `FB/thumbs/thumb_a.jpg` (CARRYING EVERYONE), `YC/thumbs/thumb_a.jpg` (THE ATM WENT OFFLINE), `IT/thumbs/thumb_a.jpg` (I AM A VAULT). Their lengths under them: 3:45 · 6:50 · 4:39 · 3:35. ("Firstborn" is also the name of a file in the game chapter, G01's `f_firstborn.mp4`; no clash on screen, but the edit should not reuse that clip here.)
+  SCREEN: The four thumbnails land in a row as each title is spoken: `7D/thumbs/thumb_a.jpg` (9 MISSED CALLS), `FB/thumbs/thumb_a.jpg` (CARRYING EVERYONE), `YC/thumbs/thumb_a.jpg` (THE ATM WENT OFFLINE), `IT/thumbs/thumb_a.jpg` (I AM A VAULT). Their lengths under them: 3:45 · 6:50 · 4:39 · 3:35. (Two things share a name: chapter 23 shows "the First-Born", a scene of Crownfall's opening film, as G01's clip `f_firstborn.mp4`. It has nothing to do with this video; do not reuse that clip or its stills here.)
 - **C25_03** Each starts from a narration recording Osita sends: a real voice, not a generated one.  
   SCREEN: A sound file drops into a Claude Code terminal (an audio icon, no name, no face). It opens as a long waveform, the full length of one video. A chip: recorded · not generated.
 - **C25_04** It is final, and it sets every timing.  
@@ -68,9 +68,9 @@ Estimated the way `design/SCRIPT.md` does: 2.7 spoken words a second (a line at 
 
 | # | Chapter | Words | Lines | Speech | With pauses |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 25 | A narrated story series | 208 | 16 | 1:18 | 1:24 |
+| 25 | A narrated story series | 209 | 16 | 1:18 | 1:25 |
 
-At Leda's measured pace (2.46 words a second) it runs nearer 1:30. If it must be shorter, cut C25_12 first (this explainer's own kits), then C25_10. That leaves 187 words.
+At Leda's measured pace (2.46 words a second) it runs nearer 1:32. If it must be shorter, cut C25_12 first (this explainer's own kits), then C25_10. That leaves 188 words.
 
 ## PRONUNCIATION
 
@@ -108,7 +108,7 @@ Claim → section of `research/08_youtube_series.md`, then the file on `origin/m
 
 ## Notes and things to confirm
 
-1. **The clock.** 208 words, a little over the 200 asked for. Cuts under Length.
+1. **The clock.** 209 words, a little over the 200 asked for. Cuts under Length.
 2. **Speed.** C25_16 carries speed 0.92. The Gemini tool does not read the field.
 3. **Whose voice. The files disagree, so the script says neither.** `FB/design/brief.md` says "The narrator (a woman, off screen)"; `7D/audio/CREDITS.md` says "Narration: the author, Osita Miles. His own recording", which also uses the wrong pronoun for Osita (they/them); the lead may want that file corrected on its own branch, not here. The script says only that it is a real recording, sent by Osita, not generated. Ask the author before anything more is said.
 4. **The engine did change, a little.** Research 08 says "The engine never changed". A `git diff` shows two changed lines in each later copy (the title comment and the length). The voice says "only its title and length changed".

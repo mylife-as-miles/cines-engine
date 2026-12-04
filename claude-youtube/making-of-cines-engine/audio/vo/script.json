@@ -131,7 +131,16 @@
    "id": "C02_03b",
    "chapter": 2,
    "chapter_title": "What you'll get",
-   "text": "Then two more kinds of film: a documentary built in Blender, and a game trailer.",
+   "text": "Then more kinds of film: a Blender documentary, a game trailer, shorts drawn in code, and a story series.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Two more doors light up on the list: a Blender documentary (The Prize That Became a Prison) and a game trailer (Crownfall)."
+  },
+  {
+   "id": "C02_03c",
+   "chapter": 2,
+   "chapter_title": "What you'll get",
+   "text": "Then motion graphics, and how to teach Claude a style from a video.",
    "pause_after": 0.5,
    "speed": 1.0,
    "screen": "Two more doors light up on the list: a Blender documentary (The Prize That Became a Prison) and a game trailer (Crownfall)."
@@ -2036,6 +2045,645 @@
    "pause_after": 1.0,
    "speed": 0.92,
    "screen": "The pin icon from chapter 2. One narration line and its picture, joined by the thread; the line slides along the ruler and the picture follows. No words."
+  },
+  {
+   "id": "C24_01",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Three of Osita's short films are drawn entirely in code: One Too Many, Autopilot and Long Distance.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The small row of six door icons (chapter 3's building, shrunk to a strip, no exterior wide). The Claude Film door lights and opens on three title cards in a row, each with one frame under it: One Too Many over claude-film/one-too-many/frames/F05_seven_hands.jpg (top-down card table, silhouette hands, blue cards), Autopilot over claude-film/autopilot/frames/C1_counter.jpg (a phone and a chrome kettle seen through a window), Long Distance over /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/long-distance/frames/long_distance_Q01_9s_pillow.png (he lies by the glowing phone on the pillow). Titles are naming text."
+  },
+  {
+   "id": "C24_02",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Each starts from Osita's screenplay. It goes in word for word, and a tool numbers every line.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A screenplay page (drawn, not a real page: the real text of Long Distance must not be shown) drops into a Claude Code terminal. Typed: python3 tools/parse_script.py. Out comes a column of ids, each lighting in turn: S01 · A001 · L001 · L002 (the scheme in .claude/skills/cines-engine/references/claude-film.md line 19: S scenes, A action, L dialogue)."
+  },
+  {
+   "id": "C24_03",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Claude never changes a word. A cut is Osita's call.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "One id in the column is struck through by a cursor tap from the empty director's chair. Claude's window beside it holds still, with no edit. (Autopilot's last line was cut by the author after a review: claude-film/autopilot/design/DECISIONS.md. Do not show which line.)"
+  },
+  {
+   "id": "C24_04",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Then three rival looks draw the same three moments.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "claude-film/one-too-many/frames/BOARD_three_looks.jpg, slow push: three looks across, the same three moments down (cold open, seven hands, hand circle). Its title strip \"ONE TOO MANY · THREE LOOKS\" is naming text and may stay."
+  },
+  {
+   "id": "C24_05",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "For One Too Many, three independent judges scored them. Negative Space won, and Osita chose it.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Three small Claude Code windows (the judges) each drop a score card under a column of the board. Counters roll: 125.5 · 113 · 107 (claude-film/one-too-many/README.md). The Negative Space column lifts; the empty director's chair gets a tick."
+  },
+  {
+   "id": "C24_06",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "For Autopilot, Osita chose Through Glass: every shot is framed through a pane.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "claude-film/autopilot/frames/C1_counter.jpg fills the frame; a thin drawn outline traces the window glass in front of the phone and kettle. Name chip: Through Glass. Then, small, the rendered mirror still /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/autopilot/frames/autopilot_Q05_40.4s_mirror.png (the rear-view mirror): the outline traces the mirror's edge. No door frame."
+  },
+  {
+   "id": "C24_07",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Voices come early, because each take's length sets the timing.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A timeline drawn in the kit: a row of voice takes as waveform blocks, each a different length; beat markers and subtitle bars snap to their ends. No numbers."
+  },
+  {
+   "id": "C24_08",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "For Long Distance, five voices auditioned for each role. Osita cast both by ear.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Two rows of five waveforms, him and her (claude-film/long-distance/audio/audition/him_1..5.mp3, her_1..5.mp3; chapter 17 shows the him row too, so show both rows here, side by side). Under each row: 4 Gemini · 1 ElevenLabs (claude-film/long-distance/audio/audition/audition.json). A cursor tap lights reel 3 in both rows; the chair ticks. Do not show the cast row of claude-film/long-distance/design/DECISIONS.md (it gives the twist away)."
+  },
+  {
+   "id": "C24_09",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "In One Too Many, the friends speak in moving type. Only the dispatcher speaks aloud.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "claude-film/one-too-many/frames/F05_seven_hands.jpg again, the red line \"Who's that for?\" pulsing where it sits. Then a single waveform on a phone-call strip: the dispatcher (9 lines, claude-film/one-too-many/README.md)."
+  },
+  {
+   "id": "C24_10",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Autopilot voices a father and a radio. A small child's lines stay as type.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Two waveforms, one marked by a small father icon, one by a small radio icon (drawn in the kit, no faces). Below them a subtitle bar with no waveform: a short line of type in yellow. Use a neutral word or a blank bar, not one of the film's lines."
+  },
+  {
+   "id": "C24_11",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "A generated child's voice would more likely sound wrong than moving.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The empty waveform slot under the type stays empty; it fades. Hold on calm. Nothing from the film's ending."
+  },
+  {
+   "id": "C24_12",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Long Distance voices everyone, with no narrator.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The two Long Distance rows from C24_08 come back, the chosen reels lit. A narrator slot beside them is drawn and greyed out."
+  },
+  {
+   "id": "C24_13",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "A spoken subtitle stays up for its take, plus about a third of a second.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A take as a waveform block; a subtitle bar under it, the same length plus a short extension. Chip: take + 0.35 s (.claude/skills/cines-engine/references/claude-film.md line 275)."
+  },
+  {
+   "id": "C24_14",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "In Long Distance, the mouths follow each take, twelve times a second.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A waveform from claude-film/long-distance/audio/audition/him_3.mp3 with a row of twelve dots a second above it; a drawn mouth shape (a simple kit mouth, not the film's character) opens and closes on the dots. Chip: 12 a second (commit fa19cf03)."
+  },
+  {
+   "id": "C24_15",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Independent reviewers watched three rough cuts. The third still got: not ready to lock.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Three film cans in a row, 9:08 · 8:45 · 8:43 (claude-film/long-distance/design/REVIEW_cut1.md to REVIEW_cut3.md). Two small Claude Code windows (reviewers) beside each. On the third, a stamp: NOT READY TO LOCK. Do not show the reviews' text: it talks about the twist."
+  },
+  {
+   "id": "C24_16",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "One more round of fixes, and the picture locked.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A short row of fix ticks (commit 9e2c0ec9, 24 Nov 13:24), then a padlock closes on a film strip (commit 88de17fc, 24 Nov 14:09: \"mixed to the locked picture\")."
+  },
+  {
+   "id": "C24_17",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "It was mixed with no music. Three days later, Osita chose a sparse piano score.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A mixer strip with a music fader at zero; the line \"No music.\" from the commit (88de17fc) as a one-line card. A calendar flips 24 to 27 Nov. Two small piano cues slide onto the timeline, both cut from one take (claude-film/long-distance/audio/score_plan.json; commit c473e290: \"a sparse score, chosen by the author (two cues from one Lyria take)\"). The chair ticks."
+  },
+  {
+   "id": "C24_18",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "To make your own: the screenplay goes in word for word, every line numbered.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook (MK.book) opens at its Claude Film page (.claude/skills/cines-engine/references/claude-film.md). Its first row ticks: screenplay → S, A, L ids."
+  },
+  {
+   "id": "C24_19",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Three looks of the same moments. Voices early, subtitles on the takes.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Two more rows tick on the open page: three looks · voices first. The OTM board and the waveform timeline flash small beside them."
+  },
+  {
+   "id": "C24_20",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Review with fresh eyes, lock the picture, then mix the sound.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The last rows tick: fresh review · lock · mix. Beside the page, claude-film/long-distance/audio/score_plan.json as a document, cropped to its cues list (show only the cue ids and times, not the \"why\" fields, which describe the film's story)."
+  },
+  {
+   "id": "C24_21",
+   "chapter": 24,
+   "chapter_title": "Animated shorts made in code",
+   "text": "Copy this: compare looks on the same moments, before you build a single scene.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Same three moments, three looks\" (the pin icon from chapter 2), over a small copy of the OTM board."
+  },
+  {
+   "id": "C25_01",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Osita also makes a narrated cartoon series, and calls it Beyond the Ordinary.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The row of six door icons; the Claude YouTube door lights. A title card: Beyond the Ordinary (naming text, the author's own name for the series)."
+  },
+  {
+   "id": "C25_02",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Four videos so far: Seven Days of No, Firstborn in an African Home, You've Changed, and I Told One Person.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The four thumbnails land in a row as each title is spoken: claude-youtube/seven-days-of-no/thumbs/thumb_a.jpg (9 MISSED CALLS), claude-youtube/firstborn/thumbs/thumb_a.jpg (CARRYING EVERYONE), claude-youtube/youve-changed/thumbs/thumb_a.jpg (THE ATM WENT OFFLINE), claude-youtube/i-told-one-person/thumbs/thumb_a.jpg (I AM A VAULT). Their lengths under them: 3:45 · 6:50 · 4:39 · 3:35. (Two things share a name: chapter 23 shows \"the First-Born\", a scene of Crownfall's opening film, as G01's clip f_firstborn.mp4. It has nothing to do with this video; do not reuse that clip or its stills here.)"
+  },
+  {
+   "id": "C25_03",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Each starts from a narration recording Osita sends: a real voice, not a generated one.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A sound file drops into a Claude Code terminal (an audio icon, no name, no face). It opens as a long waveform, the full length of one video. A chip: recorded · not generated."
+  },
+  {
+   "id": "C25_04",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "It is final, and it sets every timing.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A padlock closes on the waveform (nothing will be re-recorded or re-timed). A clock face rides along it: the waveform is the clock."
+  },
+  {
+   "id": "C25_05",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Whisper, a free transcription model, runs locally and gives every word its time.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Typed in the terminal: python3 tools/whisper_words.py (the folder's own tool; Whisper small.en, run in overlapping windows, as claude-youtube/i-told-one-person/tools/vo_edit.py describes). Words pop out of the waveform as small tags, each on its own tick. Not chapter 17's word strip of claude-youtube/i-told-one-person/audio/vo/words.json: draw the tags in the kit."
+  },
+  {
+   "id": "C25_06",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Every shot and every sound is pinned to a word, so a re-cut retimes itself.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Two real code lines from claude-youtube/i-told-one-person/film/FILM.md (lines 23 to 24): const T = { card: W('Monday'), boss: W('your boss'), ... } and S.cue('footsteps', W('walks'), { n: 4 });. A shot block and a sound icon hang from the word tags \"Monday\" and \"walks\". Then the waveform is cut and slid: the blocks slide with their words."
+  },
+  {
+   "id": "C25_07",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "The look was rebuilt in code from references Osita sent. We'll come back to how.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "MK.withheld card, \"12 stills · 1 animatic\" (the references are not shown). Beside it, the code-drawn style frame claude-youtube/seven-days-of-no/frames/SF1_office.png (the hoodie hero in his office, the boss walking past with a clipboard). A small arrow points forward: chapter 27."
+  },
+  {
+   "id": "C25_08",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "The engine came from the short films. Between videos, only its title and length changed.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The first line of claude-youtube/i-told-one-person/film/engine.js, cropped: \"film engine ... ported from Long Distance's, itself from Autopilot's and One Too Many's\". Then four copies of the file side by side, each 346 lines, with a diff bar between the first and the last: two lines change (the title comment and TOTAL). Chip: 346 lines."
+  },
+  {
+   "id": "C25_09",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Each video copies the last one's kits, and adds to them.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Four kit drawers, one per video, each copied from the one before and taller. Counters run across them: expressions 15 → 23 → 28 → 32 · poses 18 → 31 → 42 → 45 · set drawings 29 → 56 → 89 → 108 (counted in kit/pov.js and kit/sets.js of each folder, research/08 §3.5)."
+  },
+  {
+   "id": "C25_10",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Old drawings must still render the same, pixel for pixel.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "claude-youtube/youve-changed/frames/SHEET_cameos.jpg (the cameo casting sheet of the series' faces). An older sheet laid over a re-render of it, a diff overlay that stays black: 0 pixels changed (the colour-aware pixel diff added in commit 44ad09fb)."
+  },
+  {
+   "id": "C25_11",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "The first video's commits ran over sixteen hours. Each later one, under two and a half.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Four commit strips on a time ruler: Seven Days 28 Nov 14:01 → 29 Nov 06:18 (34 commits) · Firstborn 17:55 → 20:24 (30) · You've Changed 13:38 → 15:53 (22) · I Told One Person 15:54 → 18:20 (23). Only the strips and their spans; the commit counts are small."
+  },
+  {
+   "id": "C25_12",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "This explainer runs on that series' engine, with its kits copied.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Pull back: the frame we are watching is drawn with the hoodie hero's kit (this video's own film/engine.js and kit/). The cursor taps the corner: a small label \"kits copied from I Told One Person\" fades in and out."
+  },
+  {
+   "id": "C25_13",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "To make your own: record the narration first, and time every word.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook (MK.book) opens at its YouTube page (.claude/skills/cines-engine/references/claude-youtube.md). Rows tick: record · time every word."
+  },
+  {
+   "id": "C25_14",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Build the look as a kit, and check a style frame before going on.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Next rows tick: kit · style frame. Beside the page, claude-youtube/seven-days-of-no/frames/SF1_office.png again, small, with a tick from the empty director's chair."
+  },
+  {
+   "id": "C25_15",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Pin every shot to a word.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The row \"W('word')\" ticks. Below it, a packing list ticks off in one sweep (what each video shipped with, publish/ in each folder): captions · chapters · titles · description · pinned comment · three thumbnails."
+  },
+  {
+   "id": "C25_16",
+   "chapter": 25,
+   "chapter_title": "A narrated story series",
+   "text": "Copy this: copy the kit, add to it, and check every old drawing still matches.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Copy the kit. Add. Re-check old sheets.\" over the four kit drawers."
+  },
+  {
+   "id": "C26_01",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "The last of the six studios is Motion Graphics.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The row of six door icons; five are already lit from the chapters before. The Motion Graphics door lights last."
+  },
+  {
+   "id": "C26_02",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "It makes the words on the picture: labels, captions, data cards, end cards and small print.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/sheet_template_modes.jpg, the template's five modes, each lighting as it is named: supers (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/supers_3.png), captions (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/subs_3.png), the title card (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/title_3.png), the end card (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/endcard_3.png), the notice card (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/notice_3.png). Placeholder copy only."
+  },
+  {
+   "id": "C26_03",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Honestly, on the main line it's one README, plus a method in the handbook.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Behind the door, a near-empty room: one sheet of paper on the floor (motion-graphics/README.md, its first line \"Motion Graphics\" readable). The handbook (MK.book) opens at its page beside it (.claude/skills/cines-engine/references/motion-graphics.md, 106 lines)."
+  },
+  {
+   "id": "C26_04",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "That method was learned from one eighty-four-second ad, which isn't in the repository.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "MK.withheld (frosted padlock card): \"one ad · 84 s\". No frame, logo or name of the ad (note 4)."
+  },
+  {
+   "id": "C26_05",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "One plan file holds every word and every timing.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A JSON page builds line by line, the shape of .claude/skills/cines-engine/references/motion-graphics.md's example plan: \"fps\": 24, \"total\": 84.375, one super with its in and out. Two arrows leave it: one to a graphics page, one to the mix."
+  },
+  {
+   "id": "C26_06",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Voice first: captions are timed from the measured speech, and a label lands with its word.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A take's waveform; a bracket marks where speech starts and stops (chip: speech span, .claude/skills/cines-engine/references/motion-graphics.md line 30). A caption bar snaps to the bracket, not to the line's slot. Then a super (the template's \"Representative flowline\" chip from /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/composite_supers_subs_on_gradient.png) lands on the waveform at the word \"flowline\"."
+  },
+  {
+   "id": "C26_07",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "A web page draws any frame at any moment, on a see-through background.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A code line from the template: window.draw(mode, t). A time slider scrubs: the supers on a checkerboard (transparency) jump to each moment, back and forth (from /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/clip/supers_0-2s_alpha.mov)."
+  },
+  {
+   "id": "C26_08",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "The renderer keeps it see-through, and it's laid over the footage, frame for frame.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Typed: node scripts/canvas_render.js ... (.claude/skills/cines-engine/references/motion-graphics.md), then ffmpeg ... overlay=format=auto:eof_action=pass,split[c][s] (the line from .claude/skills/cines-engine/references/motion-graphics.md, shortened). The checkerboard clip slides onto colour: /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/clip/supers_0-2s_over_colour.mp4. The split forks into two files: _subtitled and _clean."
+  },
+  {
+   "id": "C26_09",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Every number on screen carries its source. A notice card goes out exactly as approved.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A data card (drawn in the template's style) with a number and, under it, a small source line (.claude/skills/cines-engine/references/motion-graphics.md line 73; placeholder words, not the ad's). Then /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/notice_3.png: a cursor tap from the empty chair approves it, and a padlock locks the wording."
+  },
+  {
+   "id": "C26_10",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "One lesson from that ad: an upscaler rewrote the text on screen.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Big type: 1,000 ppm. A drawn upscaler box passes over it; it comes out 1.000 ppn (the handbook's own example, .claude/skills/cines-engine/references/ai-film.md line 103). The two wrong characters flash."
+  },
+  {
+   "id": "C26_11",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "So upscale first, and put the words on last.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Two layers stack in order: the picture goes through the upscaler alone, then the text layer drops on top, crisp: 1,000 ppm."
+  },
+  {
+   "id": "C26_12",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "So far, its only use is the Blender documentary's graphics, on a branch.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Chapter 3's branch drawing, small: one side branch that has not joined main. On it, /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/prize_route_leg1_5s.png (the route graphic only: CHICAGO, HONG KONG, 9 DAYS). Nothing else from that film."
+  },
+  {
+   "id": "C26_13",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Eight fresh reviewers scored eight reels. The best got seven point seven; the bar was eight point five.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Eight small Claude Code windows in a row, each seeing only its own reel. A line of scores rises under a dashed bar at 8.5: 6.4 · 7.0 · 7.5 · 7.2 · 7.2 · 7.7 · 7.5 · 7.3 (reels 2 to 9, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/reviews/GFX_REVIEW_01.md; show the numbers only). The 7.7 lights. No reel passes."
+  },
+  {
+   "id": "C26_14",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "To make your own: write the plan, record the voice, and time the captions from it.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook page ticks its first rows: plan · voice · captions from speech."
+  },
+  {
+   "id": "C26_15",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Draw each frame from the plan, and check it at phone size over the real footage.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Next rows tick: draw(mode, t) · phone-size check. Beside the page, /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/composite_supers_subs_on_gradient.png shrinks to a phone outline and stays readable."
+  },
+  {
+   "id": "C26_16",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Copy this: upscale first, words last.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Upscale first. Words last.\" over the crisp 1,000 ppm."
+  },
+  {
+   "id": "C27_01",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Can you hand Claude a video and say: make it look like this?",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Back at the desk from chapter 1. A video file (a grey card with a play triangle, no picture) slides toward a Claude Code window. Typed in it: \"make it look like this\"."
+  },
+  {
+   "id": "C27_02",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Send the file itself. From the cloud, a YouTube link fails.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A link chip marked YouTube flies at a small cloud machine and bounces off (YouTube blocks cloud servers: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/REFERENCES.md). A file card marked Drive (a direct download) goes in. No logos."
+  },
+  {
+   "id": "C27_03",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Claude takes it apart and measures it.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The grey file card splits into three layers: a strip of blank frames, a waveform, a row of empty colour swatches."
+  },
+  {
+   "id": "C27_04",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "First, a page of frames, each stamped with its time.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Typed: python3 contact_sheet.py video.mp4 sheet.jpg --n 16 (the handbook's script). A 4×4 grid of drawn blank frames builds, each stamped with its time (0:00, 0:03, 0:06 ...). No picture in any frame. This is the contact sheet from chapter 1's desk, shown as its idea."
+  },
+  {
+   "id": "C27_05",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Then it counts the cuts, times the words, and samples the colours.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Counters on the three layers, real numbers from one of the Blender documentary's two references (unnamed, nothing of it shown): 334 shots · median shot 2.4 s · 163 words a minute. The second reference beside it, smaller: 198 shots · 1.8 s · 157. The swatches fill with colour as an eyedropper passes over the blank frames."
+  },
+  {
+   "id": "C27_06",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Next, the style is written down in words, each claim pinned to a frame.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A written page drawn in the kit: short lines, each ending in a frame tag [04] [11] [16] that links back to a cell of the blank grid. Then one real line, as a document line: \"What we borrow is grammar (pace, framing habits, labelling, palette logic), never shots, characters, text, music or footage.\" (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/REFERENCES.md line 3; that line only: the file's table names the reference films.)"
+  },
+  {
+   "id": "C27_07",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "For Seven Days of No, Osita sent twelve stills and a forty-five-second animatic.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "MK.withheld: \"12 stills · 1 animatic\", the frosted padlock card. The cursor taps it from the empty director's chair (Osita sent them). Nothing of them shows through the frost."
+  },
+  {
+   "id": "C27_08",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "The animatic became a page of sixteen frames. Its colours were sampled, and the look rebuilt in code.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A 4×4 grid of blank frames (the shape of the sheet, not its pictures). Then code from claude-youtube/seven-days-of-no/kit/pov.js, three real lines: line 31 \"palette (sampled from design/refs)\", line 35 hoodie: '#3A8594' with a teal swatch, and line 620 \"a run: long strides, a flight phase, arms pumping ... (the reference animatic's 0:26)\". The teal swatch flows into the hoodie of the code-drawn hero: /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/youtube-series/frames/seven_days_w-photo.png (the hero and a laughing stranger on an orange street)."
+  },
+  {
+   "id": "C27_09",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "The references are targets. Nothing from them is in the picture.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The padlock card and the code-drawn frame side by side, a dotted line between them marked \"target\". The frame is redrawn from code in front of us, layer by layer (outline, flat fill, one shadow tone); the card stays locked."
+  },
+  {
+   "id": "C27_10",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Frames from other people's films stay out of the repository, and never go to a generator.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A drawn image-generator box with an input slot. A frame card heads for it and stops at a barrier; it turns aside into a drawer marked \"kept outside git\". No real frame on the card: a blank with a film-strip edge."
+  },
+  {
+   "id": "C27_11",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "It can miss. Once, Claude kept a study's light but dropped what made those films special.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The AI Film door (Oren's film, on its branch). A written study page drawn in the kit; two of its lines, marked as the films' signatures, are struck out (lesson 72 in origin/ccr-a1ca9fd6-0m96vq:ai-film/my-name-is-oren/LESSONS.md: saturated colour, teal against orange). No frames from the study or from the film."
+  },
+  {
+   "id": "C27_12",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "It came back a pleasant golden-hour painting. Osita asked again.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A quote card: \"a pleasant, natural golden-hour painting\" over a soft warm gradient (drawn, not the generated picture). The cursor taps from the empty chair: a request card goes back."
+  },
+  {
+   "id": "C27_13",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Numbers say what a style does, not why. Osita decides.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The counters from C27_05 dim. The empty director's chair turns toward the screen; its tick lands."
+  },
+  {
+   "id": "C27_14",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "To make your own: send the file, measure it, and write the style down.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook (MK.book) opens at its research page. Rows tick: the file · the page of frames · the counts · the written style."
+  },
+  {
+   "id": "C27_15",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Then build to that page, never to the frames.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The last row ticks: build in code. The written page from C27_06 slides onto the kit's drawing board; the blank grid slides away."
+  },
+  {
+   "id": "C27_16",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Copy this: borrow the method, never the frame.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Borrow the method, never the frame.\""
+  },
+  {
+   "id": "C27_17",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "That's how Claude watches.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Back at the desk from chapter 1: the contact sheet lies there and glows."
+  },
+  {
+   "id": "C27_18",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Next, how it listens.",
+   "pause_after": 1.0,
+   "speed": 1.0,
+   "screen": "The glow passes to the headphones marked earshot. Into chapter 17."
   },
   {
    "id": "C17_01",
