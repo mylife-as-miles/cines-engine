@@ -114,9 +114,9 @@ map gives each name its file and level: the series' names and levels, plus every
 `grow`, 21 dB under. C04's twelve recipe-step ticks (`silent_click`) are the small synth click there, 25 dB under (a
 `keep_every: 2` in the map would thin them to six); elsewhere `silent_click` is a rocker switch 14 dB under.
 
-**Not yet in the mix:** out/SEQ_READY had not appeared when this was written, so the cue sheet in `out/` is from an older
-narration (1097 s) and the mixer ignores it. The full mix is `node tools/cuesheet.js && node tools/inserts.js && uv run
-tools/build_mix.py && uv run tools/check_mix.py`; `report.json` then gives every effect as heard by class.
+**In the mix (version 1, 4 Dec 2026):** 332 cues placed from `out/cuesheet.json` (1305.75 s). As heard against the voice
+(report.json): pops median -22.3 dB (n 205), story effects median -14.7 dB (n 109), impacts median -9.1 dB (n 18). The
+files played, each with its source and licence: `audio/CREDITS.md`.
 
 ## The films' own sound
 
@@ -133,25 +133,25 @@ tools/build_mix.py && uv run tools/check_mix.py`; `report.json` then gives every
   Christ. That's depressing." -2, "I don't know." -2 dB re the voice.
 - **Never played:** any clip from `claude-game/` (Crownfall's music: rights unconfirmed) or `claude-blender/` (its clips
   are silent). A clip from there marked audio true is played picture only and listed in report.json.
-- **Clearing the voice** (`check.json`, the narration's 10 ms frames over -40 dBFS): C15 "The D-Word!" is clear; C11's
-  chatter overlaps only the soft tail of "chatter." (-39 to -44 dBFS). Three start on the narration's last syllable, as
-  the inserts stood: C13 "Fuck you both." (712.52; the voice runs to 712.69), C16 new voice (875.965; to 876.08), C16
-  old voice (888.215; to 888.33, and its end runs 0.05 s into "Copy"). Their t0 (and srcIn) need moving in the sequences;
-  the mix cannot move them without breaking lip sync.
+- **Clearing the voice** (version 1): every clip with sound sits in a narration pause with at least 0.25 s of quiet on each
+  side (`node tools/inserts.js` reports the gaps from the narration's loudness, louder than -40 dBFS). The three tight ones
+  got air in the narration (C11 0.45 s, C13 0.55 s more, C15 0.35 s) and start a beat later. check.json's
+  `narration_speaking_s` is 0.0 for every clip (0.01 for C16's new voice); its `words_overlapping` lists a word whose
+  Whisper end time runs through the silence, not speech.
 
-## Measured (the no-effects mix, `out/mix/making_mix_nofx.wav`, 1290.02 s)
+## Measured (version 1, `out/mix/making_mix.wav`, 1305.75 s, effects in)
 
 | Measure | Value |
 |---|---|
-| Integrated loudness | **-14.0 LUFS** (ffmpeg ebur128) |
-| True peak | **-2.2 dBTP** (sample peak -2.2 dBFS); after an AAC 256 kbps encode **-1.89 dBTP** (4x oversampled, at 1011.35 s), -14.0 LUFS. The limiter sits at -2.2 dBTP, 0.2 dB under the brief's -2.0: an encode of a -2.0 master measured exactly -1.50 |
+| Integrated loudness | **-14.0 LUFS** |
+| True peak | **-2.2 dBTP** (sample peak -2.2 dBFS); after an AAC encode -1.81 dBTP (at 1149.39 s), -14.0 LUFS |
 | Loudness range | 3.7 LU |
-| Voice | high-pass 70 Hz, 2:1 compressor (at most 3.3 dB); -13.9 LUFS in the mix |
-| Master | +3.1 dB of gain; the true-peak limiter does at most 3.5 dB, on the loudest syllables; the stems take the same gain curve |
-| Music under the voice | median **15.3 dB under** (p95 12.9); by chapter in the table above |
-| End screen | -18.0 LUFS: the closing chord rings out to the last frame |
-| Joins | 117 turns, fades, stop-downs and splices checked on the music stem and the mix: no step over 2.2 dB, no click (step and top-end burst together); no isolated sample jump anywhere on the music stem |
-| Clips | music out under every one (the air floor only, -47 to -59 LUFS); see above for the voice |
+| Voice in the mix | -13.9 LUFS |
+| Master | +3.14 dB of gain; the true-peak limiter does at most 3.33 dB |
+| Music under the voice | median **15.3 dB under** (p95 12.9); C19 19.0 dB under |
+| Cold open / end screen | -19.5 / -18.0 LUFS |
+| Joins | 125 checked on the music stem and the mix: 0 suspect, largest step 2.2 dB; no isolated sample jump on the music stem |
+| Clips | 14 with their own sound; music out under each (-53 to -59 LUFS) |
 
 ## For a human ear
 
