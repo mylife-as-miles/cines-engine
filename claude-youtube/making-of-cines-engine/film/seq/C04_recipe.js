@@ -189,128 +189,147 @@
           MKA.card(g, 470, 170, 1340, 520, { title: 'scripts/', titleMono: true, titlePx: 52, color: '#E89A3A', k: seg(t, T.s4, T.s4 + 0.35) }, (gg, x, y, w) => MKA.rows(gg, x, y + 20, w,
             [{ text: 'new_production.py', icon: 'file', mono: true, sub: '62 lines' }, { text: 'contact_sheet.py', icon: 'file', mono: true, sub: '53 lines' }, { text: 'canvas_render.js', icon: 'file', mono: true, sub: '45 lines' }], { rh: 120, px: 52, subPx: 48, n: 3 * seg(t, T.s4 + 0.3, T.s4 + 1.4) }));
         } },
-      { at: T.useful, name: 'contact_sheet.py runs on the D-Word; the sheet builds tile by tile', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
+      { at: T.useful, name: 'contact_sheet.py runs on the D-Word; the sheet builds tile by tile', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 1150, y: 540 },
         draw(c) {
-          const t = c.t, g = c.g; c.set('plain', { color: '#2B2F36' });
-          MKA.code(g, 110, 80, 1700, 300, { title: 'contact_sheet.py', titlePx: 38, px: 48, typed: MKA.typed(t, T.useful + 0.1, 60), lines: [
-            '$ python3 contact_sheet.py \\', '    D-WORD_final_v4_old-voices.mp4 sheet.jpg', { text: '12 frames -> sheet.jpg (1920x810)', color: '#9FE0A8', px: 40, pause: 30 }] });
-          MKA.sheet(g, 310, 420, 1300, { tiles: 12 * seg(t, T.useful + 1.6, T.page + 1.2), bare: true });
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 3);
+          MKA.code(g, 470, 80, 1370, 300, { title: 'contact_sheet.py', titlePx: 38, px: 48, typed: MKA.typed(t, T.useful + 0.1, 60), lines: [
+            '$ python3 contact_sheet.py \\', '    D-WORD_final_v4_old-voices.mp4 sheet.jpg', { text: '└ 12 frames -> sheet.jpg (1920x810)', color: '#9FE0A8', pause: 30 }] });
+          MKA.sheet(g, 505, 420, 1300, { tiles: 12 * seg(t, T.useful + 1.6, T.page + 1.2), bare: true });
         } },
       { at: T.looks, name: 'that\'s how Claude looks at a film: the sheet lands on chapter 1\'s desk, by the headphones', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 900, y: 620 },
-        draw(c) { const t = c.t; MKA.deskScene(c, { sheet: seg(t, T.looks, T.looks + 0.5), phones: 1, book: 1, hero: { x: 240, turn: 0.5, look: [1, 0.4], expr: t > T.looks + 0.6 ? 'proud' : 'neutral', nod: FILM.nod(t, [T.looks + 0.8]) * 0.4, blinks: [T.looks + 1.6] } }); } },
-      { at: T.s5, name: 'step 5: the way of working in order, ten icons in a row; the Autopilot look board held under "look"', in: { type: 'wipe', dir: 'right' },
+        draw(c) { const t = c.t; MKA.deskScene(c, { sheet: seg(t, T.looks, T.looks + 0.5), phones: 1, book: 1, hero: { x: 200, turn: 0.5, look: [1, 0.4], expr: t > T.looks + 0.6 ? 'proud' : 'neutral', nod: FILM.nod(t, [T.looks + 0.8]) * 0.4, blinks: [T.looks + 1.6] } }); } },
+      { at: T.s5, name: 'step 5: the way of working in order, ten icons in two rows along one path; the Autopilot look board held two seconds on "look"', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 1150, y: 500 },
         draw(c) {
-          const t = c.t, g = c.g; MKA.studio(c);
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 4);
           const names = ['brief', 'decisions', 'branch', 'look', 'build', 'check', 'sound', 'deliver', 'merge', 'teach'];
           const litAt = { brief: T.decide, decisions: T.decide, look: T.look, build: T.build, check: T.check };
-          const X = i => 168 + i * 176, Y = 240;
-          const k = seg(t, T.s5 + 0.1, T.s5 + 1.2); g.save(); g.setLineDash([4, 30]); g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = '#C9A57A';
-          g.beginPath(); g.moveTo(X(0), Y); g.lineTo(X(0) + (X(9) - X(0)) * k, Y); g.stroke(); g.restore();
+          // two rows of five along one path: left to right, round the bend, right to left
+          const S = 1.12, P = i => i < 5 ? [610 + i * 262, 215] : [610 + (9 - i) * 262, 455];
+          // the dotted path, drawn in as the icons arrive (a dash pattern that reveals its first k of the length)
+          const k = seg(t, T.s5 + 0.1, T.s5 + 1.3), L = 4 * 262 * 2 + Math.PI * 120, dash = [];
+          if (k > 0) { for (let d = 0; d < L * k; d += 34) dash.push(4, 30); dash.push(0, L * 2);
+            g.save(); g.setLineDash(dash); g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = '#C9A57A';
+            g.beginPath(); g.moveTo(P(0)[0], P(0)[1]); g.lineTo(P(4)[0], P(4)[1]); g.arc(P(4)[0], 335, 120, -Math.PI / 2, Math.PI / 2); g.lineTo(P(9)[0], P(9)[1]); g.stroke(); g.restore(); }
           names.forEach((n, i) => { const u = seg(t, T.s5 + 0.15 + i * 0.1, T.s5 + 0.45 + i * 0.1); if (u <= 0) return; const lu = litAt[n] != null ? seg(t, litAt[n], litAt[n] + 0.25) : 0;
-            g.save(); g.globalAlpha *= u; MKA.icon(g, n, X(i), Y + (1 - eo(u)) * -60 - 10 * lu, 1.0 + 0.15 * lu, { lit: lu > 0 }); g.restore(); });
-          // the Autopilot look board: up on "look", held two seconds, below the row (it covers no icon)
+            g.save(); g.globalAlpha *= u; MKA.icon(g, n, P(i)[0], P(i)[1] + (1 - eo(u)) * -60 - 10 * lu, S + 0.15 * lu, { lit: lu > 0 }); g.restore(); });
+          // the Autopilot look board: up on "look", held two seconds, below the rows at the right (it covers no icon); you turn to it
           const fl = seg(t, T.look, T.look + 0.3) * (1 - seg(t, T.look + 2.0, T.look + 2.3));
-          if (fl > 0) { const s = 0.8 + 0.2 * eo(fl); g.save(); g.globalAlpha *= Math.min(1, fl * 2); g.translate(1080, 690); g.scale(s, s);
-            MKA.arrow(g, -330, -340, -330, -268, 1, { head: 20, w: 8 });
-            MKA.rr(g, -380, -260, 760, 560, 10); MKA.fs(g, '#2E323A', 4.6); MK.drawImg(g, MK.img.a_autopilot, -362, -242, 724, 524, 'cover'); g.restore(); }
-          const pz = t > T.check ? 'thumbs_up' : t > T.look ? 'point' : 'explain';
-          c.fig('hero', { x: 330, y: 1012, s: 0.62, face: 1, pose: pz, expr: t > T.check + 0.1 ? 'proud' : t > T.look ? 'surprised' : 'neutral', turn: 0.4, look: t > T.look && t < T.check ? [1, 0.1] : [0.5, -0.9], blinks: [T.s5 + 1.2, T.decide + 0.4] });
+          if (fl > 0) { const s = 0.8 + 0.2 * eo(fl), bw = 560, bh = 420; g.save(); g.globalAlpha *= Math.min(1, fl * 2); g.translate(1500, 575 + bh / 2); g.scale(s, s);
+            MKA.shadow(g, -bw / 2 - 14, -bh / 2 - 14, bw + 28, bh + 28, 10, 0.2); MKA.rr(g, -bw / 2 - 14, -bh / 2 - 14, bw + 28, bh + 28, 10); MKA.fs(g, '#F3E3C8', 4.6);
+            g.lineWidth = 7; g.strokeStyle = MKA.C.ORANGE; g.stroke(); MK.drawImg(g, MK.img.a_autopilot, -bw / 2, -bh / 2, bw, bh, 'cover'); g.restore(); }
+          const pz = t > T.check ? 'thumbs_up' : t > T.look ? 'point' : 'explain', onBoard = t > T.look && t < T.check;
+          c.fig('hero', { x: 820, y: 1012, s: 0.56, face: 1, pose: pz, expr: t > T.check + 0.1 ? 'proud' : t > T.look ? 'surprised' : 'neutral', turn: 0.4, look: onBoard ? [1, 0.1] : [0.5, -0.9], blinks: [T.s5 + 1.2, T.decide + 0.4] });
         } },
-      { at: T.s6, name: 'step 6: the picture built in code: Autopilot\'s FILM.md, FILM.renderAt(t)', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
+      { at: T.s6, name: 'step 6: the picture built in code: Autopilot\'s FILM.md, FILM.renderAt(t); a playhead scrubs a print of the film through three of its frames', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 1150, y: 540 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c); board(c, 5);
-          MKA.code(g, 470, 100, 1340, 420, { title: 'claude-film/autopilot/film/FILM.md', titlePx: 38, px: 34, lines: [{ text: 'Autopilot, a film by Osita Miles, is code.', color: '#C9D1DC' },
-            { text: 'FILM.renderAt(t) draws any instant:', px: 48, lit: t > T.code, color: '#FFE08A', w: 700 }, { text: 'the player scrubs, and the exporter', color: '#C9D1DC' }, { text: 'steps frames at 24 fps.', color: '#C9D1DC' }] });
-          rise(g, t, T.code, 0.4, () => MK.chip(g, 'FILM.renderAt(t)', 1140, 760, { px: 72, color: MKA.C.DARK, ink: '#FFE08A' }));
+          MKA.code(g, 470, 80, 1370, 400, { title: 'claude-film/autopilot/film/FILM.md', titlePx: 38, px: 34, lines: [{ text: 'Autopilot, a film by Osita Miles, is code.', color: '#C9D1DC' },
+            { text: 'FILM.renderAt(t) draws any instant:', px: 52, lit: t > T.code, color: '#FFE08A', w: 700 }, { text: 'the player scrubs, and the exporter', color: '#C9D1DC' }, { text: 'steps frames at 24 fps.', color: '#C9D1DC' }] });
+          // the print, and the playhead under it: wherever it stands, renderAt(t) draws that instant (three of the film's frames)
+          rise(g, t, T.s6 + 0.5, 0.4, () => {
+            const p = seg(t, T.code, T.seed - 0.15), i = Math.min(2, Math.floor(p * 3)), x = 620, y = 540, w = 640, h = 360;
+            print(g, ['a_ap1', 'a_ap2', 'a_ap3'][i], x, y, w, h);
+            const by = y + h + 52; MKA.rr(g, x, by - 10, w, 20, 10); MKA.fs(g, '#2E323A', 3);
+            g.save(); MKA.rr(g, x, by - 10, w * p, 20, 10); g.fillStyle = MKA.C.ORANGE; g.fill(); g.restore();
+            const hx = x + w * p; g.beginPath(); g.moveTo(hx, by - 30); g.lineTo(hx, by + 30); g.lineWidth = 6; g.strokeStyle = MKA.C.INK; g.stroke();
+            g.beginPath(); g.arc(hx, by, 18, 0, 7); MKA.fs(g, '#FFFFFF', 4.6);
+          });
+          c.fig('hero', { x: 1560, y: 1012, s: 0.56, face: -1, pose: t > T.code + 0.3 ? 'point' : 'stand', expr: t > T.code + 0.3 ? 'proud' : 'neutral', turn: 0.45, look: [1, -0.1], blinks: [T.s6 + 1.4] });
         } },
-      { at: T.seed, name: 'seed every random number: Autopilot\'s own line (OTM.rng(seed)); two renders of one frame, a difference of zero', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
+      { at: T.seed, name: 'seed every random number: Autopilot\'s own line (OTM.rng(seed)); two renders of one frame, a difference of zero', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 1150, y: 540 },
         draw(c) {
-          const t = c.t, g = c.g; c.set('plain', { color: '#CFE3E8' });
-          MKA.code(g, 460, 82, 1000, 210, { px: 40, lines: [{ text: 'never use Math.random or Date.', color: '#9AA3B2' }, { text: 'Use OTM.rng(seed)', px: 60, lit: true, color: '#9FE0A8', w: 700 }] });
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 5);
+          MKA.code(g, 640, 70, 1040, 210, { px: 40, lines: [{ text: 'never use Math.random or Date.', color: '#9AA3B2' }, { text: 'Use OTM.rng(seed)', px: 60, lit: true, color: '#9FE0A8', w: 700 }] });
           const a = seg(t, T.seed + 0.3, T.seed + 0.6), b = seg(t, T.everyFrame, T.everyFrame + 0.3), q = seg(t, T.repeats, T.repeats + 0.3), d = seg(t, T.exactly, T.exactly + 0.35);
-          if (a > 0) { g.save(); g.globalAlpha *= a; seeded(c, 120, 330, 780, 420); g.restore(); }
-          if (b > 0) { g.save(); g.globalAlpha *= b; seeded(c, 1020, 330, 780, 420); g.restore(); }
-          if (q > 0) { g.save(); g.globalAlpha *= q; [-22, 22].forEach(dy => { MKA.rr(g, 925, 540 + dy - 11, 70, 22, 8); MKA.fs(g, '#FFFFFF', 4.6); }); g.restore(); }
-          if (d > 0) { g.save(); g.globalAlpha *= d; g.translate(0, (1 - eo(d)) * 30); MKA.rr(g, 660, 800, 600, 200, 16); MKA.fs(g, '#0D0F13', 4.6); MKA.text(g, 'difference', 960, 850, { px: 48, w: 800, align: 'center', color: '#9AA3B2' });
-            MK.bigText(g, '0 pixels', 960, 950, { px: 84, color: '#9FE0A8' }); g.restore(); }
+          if (a > 0) { g.save(); g.globalAlpha *= a; seeded(c, 480, 330, 620, 349); g.restore(); }
+          if (b > 0) { g.save(); g.globalAlpha *= b; seeded(c, 1220, 330, 620, 349); g.restore(); }
+          if (q > 0) { g.save(); g.globalAlpha *= q; [-22, 22].forEach(dy => { MKA.rr(g, 1125, 505 + dy - 11, 70, 22, 8); MKA.fs(g, '#FFFFFF', 4.6); }); g.restore(); }
+          if (d > 0) { g.save(); g.globalAlpha *= d; g.translate(0, (1 - eo(d)) * 30); MKA.rr(g, 860, 760, 600, 200, 16); MKA.fs(g, '#0D0F13', 4.6); MKA.text(g, 'difference', 1160, 810, { px: 48, w: 800, align: 'center', color: '#9AA3B2' });
+            MK.bigText(g, '0 pixels', 1160, 910, { px: 84, color: '#9FE0A8' }); g.restore(); }
         } },
-      { at: T.s7, name: 'step 7: the sound tools\' install lines, so Claude has ears; the headphones land on the terminal', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
+      { at: T.s7, name: 'step 7: the sound tools\' install lines, so Claude has ears; the headphones land on the terminal', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 1150, y: 540 },
         draw(c) {
-          const t = c.t, g = c.g; MKA.studio(c);
-          MKA.code(g, 80, 340, 1440, 350, { title: 'references/sound.md: tool setup', titlePx: 38, px: 34, typed: MKA.typed(t, T.s7 + 0.2, 110), lines: [
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 6);
+          MKA.code(g, 470, 390, 1370, 380, { title: 'references/sound.md: tool setup', titlePx: 38, px: 36, typed: MKA.typed(t, T.s7 + 0.2, 110), lines: [
             { text: '$ git clone https://github.com/Leonxlnx/earshot', px: 46, lit: t > T.ears, w: 700 }, '$ git clone https://github.com/0xShug0/audio.cpp', '$ git clone https://github.com/HamSanders/soundbox', '$ git clone https://github.com/Bodila51/opus-sound-layer'] });
+          // the headphones drop onto the terminal's top edge at its right (their cups rest on it, clear of its title), the chip above them
           const u = seg(t, T.ears, T.ears + 0.45); if (u > 0) { const y = u < 0.75 ? -(1 - Math.pow(u / 0.75, 2)) * 520 : Math.sin((u - 0.75) / 0.25 * Math.PI) * -12;
-            g.save(); g.translate(0, y); g.globalAlpha *= Math.min(1, u * 4); MK.headphones(g, 1300, 183, 0.6, { anchor: 'top' }); g.restore();
-            g.save(); g.globalAlpha *= seg(t, T.ears + 0.4, T.ears + 0.7); MK.chip(g, 'earshot', 1300, 126, { px: 48, color: MKA.C.ORANGE }); g.restore(); }
-          c.fig('hero', { x: 1710, y: 1012, s: 0.6, face: -1, pose: t > T.ears + 0.4 ? 'explain' : 'stand', expr: t > T.ears + 0.4 ? 'proud' : 'neutral', turn: 0.45, look: t > T.ears ? [1, -0.5] : [1, -0.2], blinks: [T.s7 + 0.9] });
+            g.save(); g.translate(0, y); g.globalAlpha *= Math.min(1, u * 4); MK.headphones(g, 1600, 392 - 258 * 0.9, 0.9, { anchor: 'top' }); g.restore();
+            g.save(); g.globalAlpha *= seg(t, T.ears + 0.4, T.ears + 0.7); MK.chip(g, 'earshot', 1600, 112, { px: 52, color: MKA.C.ORANGE }); g.restore(); }
         } },
-      { at: T.s8, name: 'step 8: the paid services plugged into the studio wall; the keys locked in a box outside', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 900, y: 500 },
+      { at: T.s8, name: 'step 8: the paid services plugged into the studio wall; the keys locked in a box outside', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 1150, y: 500 },
         draw(c) {
           const t = c.t, g = c.g; MKA.studio(c);
           // outside the building: the wall's edge, the sky and the grass, the locked box with the keys
-          g.save(); g.beginPath(); g.rect(1420, 0, 500, 1080); g.clip(); MKA.sky(g); g.restore();
-          g.fillStyle = '#E2C49B'; g.fillRect(1380, 0, 60, 1080); g.lineWidth = 4.6; g.strokeStyle = MKA.C.INK; g.beginPath(); g.moveTo(1380, 0); g.lineTo(1380, 1080); g.moveTo(1440, 0); g.lineTo(1440, 1080); g.stroke();
+          g.save(); g.beginPath(); g.rect(1500, 0, 420, 1080); g.clip(); MKA.sky(g); g.restore();
+          g.fillStyle = '#E2C49B'; g.fillRect(1440, 0, 60, 1080); g.lineWidth = 4.6; g.strokeStyle = MKA.C.INK; g.beginPath(); g.moveTo(1440, 0); g.lineTo(1440, 1080); g.moveTo(1500, 0); g.lineTo(1500, 1080); g.stroke();
+          board(c, 7);
           // research/03 §3.3: the services that cost money (Google Drive, used for sharing, is not one)
-          const P = [['Higgsfield', 260, 300, '#3E9C72'], ['fal', 660, 300, '#8C6BC2'], ['Gemini', 1060, 300, '#4E8FCF'], ['ElevenLabs', 460, 640, '#6E5893'], ['FrameThrower', 860, 640, '#E46F5E']];
-          P.forEach(([n, x, y, col], i) => MKA.plug(g, x, y, n, { k: seg(t, T.s8 + 0.4 + i * 0.3, T.s8 + 0.8 + i * 0.3), color: col, px: 48, dx: (i - 2) * 40 }));
-          const lk = MKA.drop(t, T.keys + 0.2, 0.5, 700); if (lk.on) { g.save(); g.translate(0, lk.dy); g.globalAlpha *= lk.a; MKA.lockbox(g, 1665, 900, 0.9); MK.chip(g, 'keys', 1665, 690, { px: 48, color: '#6E5893' }); g.restore(); }
-          c.fig('hero', { x: 1250, y: 1012, s: 0.5, face: 1, pose: t > T.keys + 0.3 ? 'point' : 'stand', expr: t > T.keys + 0.3 ? 'proud' : 'neutral', turn: 0.4, look: t > T.keys ? [1, 0.1] : [-0.6, -0.7], blinks: [T.s8 + 1.4] });
+          const P = [['Higgsfield', 640, 300, '#3E9C72'], ['fal', 940, 300, '#8C6BC2'], ['Gemini', 1230, 300, '#4E8FCF'], ['ElevenLabs', 720, 640, '#6E5893'], ['FrameThrower', 1110, 640, '#E46F5E']];
+          P.forEach(([n, x, y, col], i) => MKA.plug(g, x, y, n, { k: seg(t, T.s8 + 0.4 + i * 0.3, T.s8 + 0.8 + i * 0.3), color: col, px: 48, dx: (i - 2) * 30 }));
+          const lk = MKA.drop(t, T.keys + 0.2, 0.5, 700); if (lk.on) { g.save(); g.translate(0, lk.dy); g.globalAlpha *= lk.a; MKA.lockbox(g, 1700, 900, 0.9); MK.chip(g, 'keys', 1700, 690, { px: 52, color: '#6E5893' }); g.restore(); }
+          c.fig('hero', { x: 1340, y: 1012, s: 0.44, face: 1, pose: t > T.keys + 0.3 ? 'point' : 'stand', expr: t > T.keys + 0.3 ? 'proud' : 'neutral', turn: 0.4, look: t > T.keys ? [1, 0.1] : [-0.6, -0.7], blinks: [T.s8 + 1.4] });
         } },
-      { at: T.quote, name: 'quote the cost first: Q15\'s quote; the author\'s Go is a cursor from their chair, on "go"; you watch', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 960, y: 480 },
+      { at: T.quote, name: 'quote the cost first: Q15\'s quote; the author\'s Go is a cursor rising from their chair, on "go"; you watch', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 1150, y: 480 },
         draw(c) {
-          const t = c.t, g = c.g; MKA.studio(c);
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 8);
           const u = seg(t, T.quote, T.quote + 0.4);
-          g.save(); g.translate(0, (1 - eo(u)) * 600); g.translate(480, 440); g.rotate(-0.04); g.translate(-480, -440);
-          MKA.card(g, 140, 120, 700, 640, { title: 'Q15 · the cost', color: '#E89A3A' }, (gg, x, y, w) => {
-            MKA.text(gg, 'quoted', x + 50, y + 80, { px: 48, w: 800, color: '#6A7180' });
-            MK.bigText(gg, '62.5', x + 50, y + 230, { px: 150, color: '#FFE08A', align: 'left' }); MKA.text(gg, 'credits', x + 400, y + 190, { px: 52, w: 900 });
-            MKA.text(gg, 'in four steps:', x + 50, y + 330, { px: 48, w: 700, color: '#6A7180' });
-            MKA.text(gg, '2.5 · 15 · 30 · 15', x + 50, y + 410, { px: 52, mono: true, w: 700 });
+          g.save(); g.translate(0, (1 - eo(u)) * 600); g.translate(755, 455); g.rotate(-0.035); g.translate(-755, -455);
+          MKA.card(g, 480, 130, 550, 650, { title: 'Q15 · the cost', color: '#E89A3A' }, (gg, x, y, w) => {
+            MKA.text(gg, 'quoted', x + 44, y + 70, { px: 48, w: 800, color: '#6A7180' });
+            MK.bigText(gg, '62.5', x + 44, y + 210, { px: 150, color: '#FFE08A', align: 'left' }); MKA.text(gg, 'credits', x + 48, y + 300, { px: 52, w: 900 });
+            MKA.text(gg, 'in four steps:', x + 44, y + 395, { px: 48, w: 700, color: '#6A7180' });
+            MKA.text(gg, '2.5 · 15 · 30 · 15', x + 44, y + 470, { px: 50, mono: true, w: 700, maxW: w - 70 });
           }); g.restore();
-          // the author's chair, empty; the question waits above it until their Go
-          MK.chair(g, 1560, 990, 0.62, {});
-          const q = seg(t, T.nothing, T.nothing + 0.35), picked = t >= T.goW;
-          if (q > 0) { g.save(); g.globalAlpha *= Math.min(1, q * 3); g.translate((1 - eo(q)) * 500, 0);
-            MKA.question(g, 960, 200, 820, { q: "Q15: the wide's take?", qPx: 48, options: [{ text: 'Go, 6 s (Recommended)' }], pick: picked ? 0 : null, tap: seg(t, T.goW, T.goW + 0.5) }); g.restore(); }
-          MK.cursorTap(g, 1600, 378, t, T.goW, { lead: 0.8, hold: 0.55, dx: -40, dy: 290, s: 1.1, color: MKA.C.TEAL });
-          c.fig('hero', { x: 1130, y: 1012, s: 0.52, face: 1, pose: t > T.goW + 0.2 ? 'stand' : 'think', expr: t > T.goW + 0.2 ? 'proud' : 'neutral', turn: 0.4, look: [0.7, -0.8], nod: FILM.nod(t, [T.goW + 0.25]) * 0.5, blinks: [T.quote + 1.2] });
+          // the author's chair, empty; the question waits above it until their Go, which rises from the chair
+          const CH = { x: 1640, y: 1000, s: 0.6 }; MK.chair(g, CH.x, CH.y, CH.s, {});
+          const q = seg(t, T.nothing, T.nothing + 0.35), picked = t >= T.goW, QX = 1060, QY = 170, QW = 790;
+          if (q > 0) { g.save(); g.globalAlpha *= Math.min(1, q * 3); g.translate((1 - eo(q)) * 400, 0);
+            MKA.question(g, QX, QY, QW, { q: "Q15: the wide's take?", qPx: 48, optPx: 48, options: [{ text: 'Go, 6 s (Recommended)' }], pick: picked ? 0 : null, tap: seg(t, T.goW, T.goW + 0.5) }); g.restore(); }
+          const tx = QX + QW - 120, ty = QY + 130 + 43, top = CH.y - 562 * CH.s;
+          MK.cursorTap(g, tx, ty, t, T.goW, { lead: 0.8, hold: 0.55, dx: CH.x - tx, dy: top - 40 - ty, s: 1.1, color: MKA.C.TEAL });
+          c.fig('hero', { x: 1290, y: 1012, s: 0.44, face: 1, pose: t > T.goW + 0.2 ? 'stand' : 'think', expr: t > T.goW + 0.2 ? 'proud' : 'neutral', turn: 0.4, look: t > T.goW - 0.6 && t < T.goW + 0.4 ? [1, -0.5] : [0.6, -0.8], nod: FILM.nod(t, [T.goW + 0.25]) * 0.5, blinks: [T.quote + 1.2] });
         } },
-      { at: T.s10, name: 'step 10: three fresh reviewers (the film\'s faces) judge first: their bars rise and stop under the 7.5 line; the author\'s chair waits, dim', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.04, x: 960, y: 600 },
+      { at: T.s10, name: 'step 10: three fresh reviewers (Claude Code windows, violet bars) judge first: their bars rise and stop under the 7.5 line; the author\'s chair waits, dim', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 1150, y: 600 },
         draw(c) {
-          const t = c.t, g = c.g; MKA.studio(c);
-          const X0 = 160, X1 = 1160, Y0 = 740, yv = v => Y0 - (v - 6) * 300;
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 9);
+          const X0 = 500, X1 = 1440, Y0 = 740, yv = v => Y0 - (v - 6) * 300;
           const ax = seg(t, T.s10 + 0.2, T.s10 + 0.6); g.save(); g.globalAlpha *= ax; g.beginPath(); g.moveTo(X0, Y0); g.lineTo(X1, Y0); g.lineWidth = 4.6; g.strokeStyle = MKA.C.INK; g.stroke(); g.restore();
           const bl = seg(t, T.judge, T.judge + 0.4);
           if (bl > 0) { g.save(); g.globalAlpha *= bl; g.setLineDash([26, 16]); g.beginPath(); g.moveTo(X0, yv(7.5)); g.lineTo(X0 + (X1 - X0) * eo(bl), yv(7.5)); g.lineWidth = 8; g.strokeStyle = '#4E9A5B'; g.stroke(); g.setLineDash([]);
             MKA.text(g, 'pass 7.5', X0 + 10, yv(7.5) - 46, { px: 48, w: 900, color: '#3E7E4A' }); g.restore(); }
-          REV.forEach(([who, v, ex], i) => { const x = 330 + i * 340, ap = seg(t, T.s10 + 0.25 + i * 0.2, T.s10 + 0.6 + i * 0.2);
+          REV.forEach(([who, v], i) => { const x = 660 + i * 310, ap = seg(t, T.s10 + 0.25 + i * 0.2, T.s10 + 0.6 + i * 0.2);
             const k = seg(t, T.judge + 0.15 + i * 0.3, T.judge + 0.75 + i * 0.3); if (k > 0) { const top = lerp(Y0, yv(v), eo(k));
               MKA.rr(g, x - 85, top, 170, Y0 - top, 10); MKA.fs(g, '#E9A46A', 4.6);
               if (k > 0.6) { g.save(); g.globalAlpha *= seg(k, 0.6, 1); MKA.text(g, v.toFixed(1), x, top + 50, { px: 56, w: 900, align: 'center', color: '#FFFFFF', outline: 9 }); g.restore(); } }
-            if (ap > 0) { g.save(); g.globalAlpha *= ap; g.translate(0, (1 - eo(ap)) * 40); MK.reviewer(g, who, x, 886, 1.0, { expr: t > T.judge + 0.75 + i * 0.3 ? ex : 'neutral', look: [0, -0.7] }); g.restore(); } });
-          // beyond: the author's chair, dim: they have not seen it yet
-          MK.chair(g, 1560, 990, 0.85, { dim: 0.6 });
+            if (ap > 0) { g.save(); g.globalAlpha *= ap; g.translate(0, (1 - eo(ap)) * 40); MK.reviewer(g, who, x, 886, 1.0, { work: seg(t, T.judge, T.judge + 0.9 + i * 0.3) }); g.restore(); } });
+          // beyond: the author's chair, dim (they have not seen it yet), laid down as one layer so the wall does not show through it
+          const CH = { x: 1665, y: 990, s: 0.8 };
+          MKA.ghost(g, CH.x - 200 * CH.s, CH.y - 600 * CH.s, 400 * CH.s, 620 * CH.s, 0.5, q => MK.chair(q, CH.x, CH.y, CH.s, {}), MKA.C.WALL);
         } },
-      { at: T.s11, name: 'step 11: a team of agents (the film\'s six, as chapter 18), each taking its own folder, guided by one team note', in: { type: 'cut' },
+      { at: T.s11, name: 'step 11: a team of agents (six Claude Code windows with their jobs, as chapter 18), each taking its own folder, under one team note', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 1150, y: 540 },
         draw(c) {
-          const t = c.t, g = c.g; MKA.studio(c);
-          MKA.card(g, 100, 120, 580, 470, { title: 'team note', k: seg(t, T.s11, T.s11 + 0.35) }, (gg, x, y, w) => MKA.rows(gg, x, y + 20, w, [{ text: 'paths' }, { text: 'rules' }, { text: 'who owns what', lit: t > T.owning }], { rh: 110, px: 52 }));
-          MK.agentFaces.forEach((a, i) => { const x = 950 + (i % 3) * 360, y = 300 + Math.floor(i / 3) * 400, u = seg(t, T.team + i * 0.16, T.team + 0.35 + i * 0.16); if (u <= 0) return;
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 10);
+          MKA.card(g, 470, 80, 1370, 196, { title: 'team note', k: seg(t, T.s11, T.s11 + 0.35) }, (gg, x, y, w) => {
+            [['paths', 0], ['rules', 1], ['who owns what', 2]].forEach(([n, i]) => { const cx = x + 60 + [0, 300, 600][i], lit = i === 2 && t > T.owning;
+              if (lit) { MKA.rr(gg, cx - 20, y + 14, 450, 76, 12); gg.fillStyle = '#FFE3B8'; gg.fill(); gg.lineWidth = 3.4; gg.strokeStyle = MKA.C.ORANGE; gg.stroke(); }
+              MKA.text(gg, n, cx, y + 54, { px: 50, w: lit ? 900 : 700, color: '#2D3340' }); });
+          });
+          MK.agentFaces.forEach((a, i) => { const x = 720 + (i % 3) * 440, y = 430 + Math.floor(i / 3) * 330, u = seg(t, T.team + i * 0.16, T.team + 0.35 + i * 0.16); if (u <= 0) return;
             g.save(); g.globalAlpha *= Math.min(1, u * 2); g.translate(0, (1 - eo(u)) * 40);
-            MK.agent(g, a.who, x, y, 90, a.role, { px: 46, look: [(420 - x) / 1400, 0], expr: 'neutral' });
-            const f = seg(t, T.owning + i * 0.1, T.owning + 0.3 + i * 0.1); if (f > 0) { g.save(); g.globalAlpha *= f; g.translate(x + 112, y - 70 - (1 - eo(f)) * 30); g.scale(2, 2); MKA.fileIcon(g, 0, 0, 'folder'); g.restore(); }
+            MK.agent(g, a.who, x, y, 90, a.role, { px: 46, work: seg(t, T.team + i * 0.16, T.team + 1.2 + i * 0.16) });
+            const f = seg(t, T.owning + i * 0.1, T.owning + 0.3 + i * 0.1); if (f > 0) { g.save(); g.globalAlpha *= f; g.translate(x + 150, y - 60 - (1 - eo(f)) * 30); g.scale(2.2, 2.2); MKA.fileIcon(g, 0, 0, 'folder'); g.restore(); }
             g.restore(); });
-          c.fig('hero', { x: 390, y: 1012, s: 0.45, face: 1, pose: t > T.owning ? 'explain' : 'stand', expr: t > T.owning + 0.3 ? 'proud' : 'neutral', turn: 0.45, look: [1, -0.4], blinks: [T.s11 + 1.5] });
         } },
-      { at: T.s12, name: 'step 12: deliver, document, merge, teach: git show cf8ede1a --stat, the skill\'s two lessons lit', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 560 },
+      { at: T.s12, name: 'step 12: deliver, document, merge, teach: git show cf8ede1a --stat, the skill\'s two lessons lit', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 1150, y: 560 },
         draw(c) {
-          const t = c.t, g = c.g; MKA.studio(c);
+          const t = c.t, g = c.g; MKA.studio(c); board(c, 11);
           [['deliver', T.deliver], ['decisions', T.document], ['merge', T.merge], ['teach', T.teach]].forEach(([n, t0], i) => { const u = seg(t, t0, t0 + 0.25);
-            g.save(); g.globalAlpha *= 0.35 + 0.65 * u; MKA.icon(g, n, 420 + i * 360, 170 - 8 * eo(u), 1.0, { lit: u > 0 }); g.restore(); });
+            g.save(); g.globalAlpha *= 0.35 + 0.65 * u; MKA.icon(g, n, 650 + i * 340, 170 - 8 * eo(u), 1.0, { lit: u > 0 }); g.restore(); });
           const lit = t > T.teach;
-          MKA.code(g, 100, 300, 1720, 640, { title: 'Claude Code', titlePx: 38, px: 34, typed: MKA.typed(t, T.s12 + 0.2, 70), lines: [
+          MKA.code(g, 470, 300, 1350, 640, { title: 'Claude Code', titlePx: 38, px: 34, typed: MKA.typed(t, T.s12 + 0.2, 70), lines: [
             '$ git show cf8ede1a --stat', { text: 'Skill: what Seven Days of No taught', color: '#F2C37A' },
-            { text: ' .../cines-engine/references/claude-youtube.md | 37 +++', px: 44, lit, color: lit ? '#FFE08A' : null, w: 700 }, { text: ' .claude/skills/cines-engine/references/sound.md | 11 +', px: 44, lit, color: lit ? '#FFE08A' : null, w: 700 },
+            { text: ' .../cines-engine/references/claude-youtube.md | 37 +++', px: 38, lit, color: lit ? '#FFE08A' : null, w: 700 }, { text: ' .claude/skills/cines-engine/references/sound.md | 11 +', px: 38, lit, color: lit ? '#FFE08A' : null, w: 700 },
             ' claude-youtube/seven-days-of-no/README.md       |  2 +-', { text: ' 3 files changed, 49 insertions(+), 1 deletion(-)', color: '#9FE0A8' }] });
         } },
       { at: T.machine, name: 'Claude\'s machine is small: it shrinks beside the outline of a big one; four cores light together, the memory, the empty graphics slot (no numbers)', in: { type: 'cut' }, push: { from: 1.0, to: 1.04, x: 900, y: 560 },
@@ -321,10 +340,10 @@
           MKA.machine(c.g, lerp(900, 760, sm), lerp(560, 760, sm), lerp(1.0, 0.6, sm), { t, coresLit: seg(t, T.cores, T.cores + 0.25), hlRam: t > T.gb && t < T.gpu ? pul(T.gb) : 0, hlSlot: t > T.gpu ? pul(T.gpu) : 0 });
           c.fig('hero', { x: 270, y: 1012, s: 0.7, face: 1, pose: t > T.gpu + 0.3 ? 'shrug' : t > T.small ? 'point' : 'stand', expr: t > T.gpu + 0.3 ? 'worried' : t > T.small ? 'surprised' : 'neutral', turn: 0.45, look: [1, 0.1], blinks: [T.machine + 1.0, T.gb + 0.6] });
         } },
-      { at: T.ifCopy, name: 'Copy this: the whole recipe, read in two columns; step 12 glows', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 960, y: 400 },
+      { at: T.ifCopy, name: 'Copy this: the whole recipe, read in two columns, a small picture of each step before its line; step 12 glows', in: { type: 'cut' }, push: { from: 1.0, to: 1.02, x: 960, y: 400 },
         draw(c) {
           const t = c.t; MKA.studio(c);
-          board(c, 11, { x: 100, y: 100, w: 1720, h: 700, cols: 2, px: 48, glow: 0.5 + 0.5 * Math.sin(t * 5) * seg(t, T.last, T.last + 0.3) });
+          board(c, 11, { x: 70, y: 100, w: 1780, h: 700, cols: 2, px: 48, glyph: stepGlyph, glyphR: 34, glow: 0.5 + 0.5 * Math.sin(t * 5) * seg(t, T.last, T.last + 0.3) });
           MK.copyCard(c, 'After every film, teach the handbook.', T.last + 0.2, T.end);
         } },
       { at: T.every, name: 'every film makes the handbook better: on the shelf of the five finished films, the book grows one page thicker', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 900, y: 500 },

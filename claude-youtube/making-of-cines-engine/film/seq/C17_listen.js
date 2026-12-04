@@ -45,6 +45,8 @@
   const C = MKD.C, INK = C.INK, line = MKD.line;
   const BG = '#F4C98E';
   const hero = (c, o) => c.fig('hero', Object.assign({ s: 0.6, face: -1, pose: 'stand', expr: 'neutral', dy: -FILM.breath(c.t, 2) }, o));
+  // hands over the ears (the loudness meters, "louder for YouTube"): both hands flat at the sides of the head
+  const EARS = { armL: { hik: [-108, 70], bend: -1, ul: 0.9, hand: 'flat', flip: 1, hang: Math.PI }, armR: { hik: [108, 70], bend: 1, ul: 0.9, hand: 'flat', flip: -1, hang: Math.PI } };
   const PROMPT = 'a family car door closing with a solid thunk, outdoors on a quiet driveway, close perspective, no music';
   // word indices in PROMPT: a(0) family(1) car(2) door(3) closing(4) with(5) a(6) solid(7) thunk,(8) outdoors(9) on(10) a(11)
   // quiet(12) driveway,(13) close(14) perspective,(15) no(16) music(17)
@@ -77,11 +79,12 @@
           MKD.slideIn(g, t, T.earshot + 0.2, 0, -60, () => MKD.term(g, 900, 100, 880, 210, { t, px: 42, rows: [{ who: 'shell', text: 'earshot doctor --load', at: T.earshot + 0.45, cps: 22 }] }));
           MKD.slideIn(g, t, T.free + 0.05, 60, 0, () => MK.chip(g, 'free · MIT licence', 1120, 385, { px: 48, color: C.ORANGE }));
           MKD.slideIn(g, t, T.cpu + 0.05, 60, 0, () => MK.chip(g, 'runs on the CPU', 1570, 385, { px: 48, color: C.TEAL }));
-          // the card sits right of the shelf and its can, and inside the right margin
-          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.9, 'How Claude listens and makes sound', { x: 1245, y: 185, scale: 0.42 });
+          // the chapter card at the series size (STAGE.chapterCard's default, as in every chapter); it is gone before the terminal
+          // slides in on "earshot"
+          STAGE.chapterCard(c, T.a + 0.05, T.a + 1.75, 'How Claude listens and makes sound');
         } },
       // ---------------------------------------------------------------- match: the car door's verdict
-      { at: T.ask, name: 'earshot match: the Stable Audio car door, verdict strong (z +4.1)', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 900, y: 540 },
+      { at: T.ask, name: 'earshot match: the Stable Audio car door, verdict strong (z +4.1)', in: 'cut', push: { from: 1.0, to: 1.02, x: 900, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           MKD.term(g, 120, 100, 1440, 300, { t, px: 38, rows: [
@@ -93,40 +96,39 @@
           MKD.popAt(g, t, T.verdict, 1360, 620, () => { MKD.card(g, 1210, 520, 300, 200, { fill: C.GREEN, r: 26 }); MKD.text(g, 'strong', 1360, 600, { px: 66, weight: 900, color: '#FFFFFF', align: 'center', outline: 9 }); MKD.text(g, 'z +4.1', 1360, 668, { px: 48, weight: 900, color: '#FFFFFF', align: 'center' }); });
           hero(c, { x: 1700, y: 1000, pose: t > T.verdict + 0.3 ? 'thumbs_up' : 'stand', expr: t > T.verdict + 0.2 ? 'happy' : 'neutral', look: [1, -0.25], turn: 0.3, blinks: [T.ask + 1.4] });
         } },
-      // ---------------------------------------------------------------- rank: four takes of one line
-      { at: T.ranks, name: 'earshot rank: four takes of one line against one description; V10c 6.7 first, the rest dim', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 780, y: 540 },
+      // ---------------------------------------------------------------- rank and find: one split frame
+      // round 3: the rank stays up while the window is found (it was a 1.5 s shot). The rank card enters centred; on "finds" it moves
+      // to the left half and the find card slides in on the right, so both stay up to "Bells"
+      { at: T.ranks, name: 'rank and find, one split frame: four takes of one line ranked (V10c 6.7 first); on "finds" the best window in a long take (One Too Many M06b, 11.0 s to 36.5 s of 62 s) slides in beside it', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 960, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
-          // Autopilot's refrain, re-voiced, ranked against one description (audio/vo/refrain_v2.json)
-          MKD.card(g, 120, 100, 1320, 880, { title: 'rank · four takes of one line', band: C.TEAL });
-          MKD.text(g, '"a frightened man …"', 170, 262, { px: 56, weight: 800, color: '#4A4F59' });
+          const RW = 820, FW = 820, mv = seg(t, T.finds - 0.1, T.finds + 0.45, 'inOutCubic'), RX = lerp(550, 120, mv);
+          // rank: Autopilot's refrain, re-voiced, ranked against one description (audio/vo/refrain_v2.json)
+          MKD.card(g, RX, 100, RW, 880, { title: 'rank · four takes of a line', band: C.TEAL });
+          MKD.text(g, '"a frightened man …"', RX + 40, 262, { px: 52, weight: 800, color: '#4A4F59', maxW: RW - 80 });
           const RK = [['V10c', 6.7], ['V10d', 5.7], ['V10b', 3.9], ['V10 · old', 3.4]], lose = seg(t, T.takes, T.takes + 0.3);
           RK.forEach(([n, v], i) => {
             const ry = 420 + i * 140, k = seg(t, T.ranks + 0.1 + i * 0.1, T.ranks + 0.6 + i * 0.1, 'outCubic');
             g.save(); if (i > 0) g.globalAlpha *= 1 - 0.6 * lose;
-            if (i === 0 && t > T.several) { MKD.rr(g, 144, ry - 60, 1272, 120, 18); g.fillStyle = 'rgba(242,195,122,0.5)'; g.fill(); }
-            MKD.text(g, n, 180, ry, { px: 60, weight: 900 });
-            MKD.rr(g, 520, ry - 30, 680 * (v / 7) * k, 60, 14); MKD.fs(g, i === 0 ? C.GREEN : '#9AA3AE', 3.4);
-            MKD.text(g, v.toFixed(1), 1380, ry, { px: 60, weight: 900, align: 'right' });
+            if (i === 0 && t > T.several) { MKD.rr(g, RX + 20, ry - 60, RW - 40, 120, 18); g.fillStyle = 'rgba(242,195,122,0.5)'; g.fill(); }
+            MKD.text(g, n, RX + 40, ry, { px: 56, weight: 900 });
+            MKD.rr(g, RX + 370, ry - 30, 300 * (v / 7) * k, 60, 14); MKD.fs(g, i === 0 ? C.GREEN : '#9AA3AE', 3.4);
+            MKD.text(g, v.toFixed(1), RX + RW - 36, ry, { px: 56, weight: 900, align: 'right' });
             g.restore();
           });
-          hero(c, { x: 1680, y: 1000, pose: t > T.several + 0.2 ? 'point' : 'stand', look: [1, -0.1], turn: 0.3, blinks: [T.ranks + 0.9] });
-        } },
-      // ---------------------------------------------------------------- find: a window in a long take
-      { at: T.finds, name: 'earshot find: the best window in a long take (One Too Many M06b, 11.0 s to 36.5 s of 62 s)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.02, x: 780, y: 540 },
-        draw(c) {
-          const g = c.g, t = c.t; MKD.bg(c, BG);
-          // One Too Many's Lyria take M06b (62 s); earshot finds its best window at 11.0 s, 25.5 s long (score/windows.json)
-          MKD.card(g, 120, 100, 1360, 880, { title: 'find · the best window in a long take', band: C.ORANGE });
-          MKD.text(g, '"a lopsided piano groove"', 170, 262, { px: 56, weight: 800, color: '#4A4F59' });
-          const u = seg(t, T.finds + 0.25, T.window + 0.5, 'inOutCubic'), a = lerp(0.62, 11.0 / 62, u), b = a + 25.5 / 62;
-          MKD.wave(g, 'd_wf_m06b', 170, 390, 1260, 300, { window: [a, Math.min(1, b)] });
-          MKD.text(g, '0 s', 170, 760, { px: 48, weight: 800, color: GREY }); MKD.text(g, '62 s', 1430, 760, { px: 48, weight: 800, color: GREY, align: 'right' });
-          MKD.slideIn(g, t, T.window + 0.5, 0, 30, () => MK.chip(g, '11.0 s → 36.5 s', 170 + 1260 * (11.0 + 12.75) / 62, 870, { px: 56, color: C.ORANGE }));
-          hero(c, { x: 1700, y: 1000, pose: t > T.window + 0.5 ? 'point' : 'think', look: [1, -0.2], turn: 0.3, blinks: [T.finds + 1.2] });
+          // find: One Too Many's Lyria take M06b (62 s); earshot finds its best window at 11.0 s, 25.5 s long (score/windows.json)
+          MKD.slideIn(g, t, T.finds - 0.1, 220, 0, () => {
+            const FX = 980, WX = FX + 40, WW = FW - 80;
+            MKD.card(g, FX, 100, FW, 880, { title: 'find · the best window', band: C.ORANGE });
+            MKD.text(g, '"a lopsided piano groove"', FX + 40, 262, { px: 52, weight: 800, color: '#4A4F59', maxW: FW - 80 });
+            const u = seg(t, T.finds + 0.35, T.window + 0.5, 'inOutCubic'), a = lerp(0.58, 11.0 / 62, u), b = a + 25.5 / 62;
+            MKD.wave(g, 'd_wf_m06b', WX, 390, WW, 300, { window: [a, Math.min(1, b)] });
+            MKD.text(g, '0 s', WX, 760, { px: 48, weight: 800, color: GREY }); MKD.text(g, '62 s', WX + WW, 760, { px: 48, weight: 800, color: GREY, align: 'right' });
+            MKD.slideIn(g, t, T.window + 0.5, 0, 30, () => MK.chip(g, '11.0 s → 36.5 s', WX + WW * (11.0 + 12.75) / 62, 870, { px: 56, color: C.ORANGE }));
+          }, 0.5);
         } },
       // ---------------------------------------------------------------- the bells: five doorbells, then a deeper prompt
-      { at: T.bells, name: 'House Ealdholt: six bell takes; five heard as a doorbell; the sixth, a deeper prompt, passes', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 580 },
+      { at: T.bells, name: 'House Ealdholt: six bell takes; five heard as a doorbell; the sixth, a deeper prompt, passes', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 580 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#D9C6E8');
           MK.chip(g, 'HOUSE EALDHOLT · the opening', 960, 130, { px: 48, color: '#6A4E93' });
@@ -165,7 +167,7 @@
           hero(c, { x: 1660, y: 1000, s: 0.58, pose: t > T.forFree + 0.2 ? 'thumbs_up' : 'think', expr: t > T.forFree + 0.2 ? 'happy' : 'neutral', look: [1, -0.15], turn: 0.3, blinks: [T.effects + 1.1, T.locally + 0.4] });
         } },
       // ---------------------------------------------------------------- texture, source, space
-      { at: T.describe, name: 'the prompt: texture, source and space light in turn, each with its tag', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 960, y: 500 },
+      { at: T.describe, name: 'the prompt: texture, source and space light in turn, each with its tag', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 500 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#BFD9D6');
           MKD.card(g, 120, 110, 1680, 800, { title: 'the prompt · seed 7 · 3 s', band: C.TEAL_D });
@@ -176,17 +178,32 @@
           ] });
         } },
       // ---------------------------------------------------------------- the no it does not hear
-      { at: T.never, name: '"no music", close: the no is struck out (the encoder ignores it); a music note sneaks into the take', in: 'cut', push: { from: 1.0, to: 1.02, x: 800, y: 540 },
+      // round 3 (honesty): the car door's real take passed, so the stray music is never drawn into it. Under the prompt's real last
+      // words a dashed ghost take, drawn by hand and labelled "what can come back", shows what the struck "no" can bring in
+      { at: T.never, name: '"no music", close: the no is struck out (the encoder does not hear it); a dashed ghost take, not the real one, shows what can come back: the thunk with music under it', in: 'cut', push: { from: 1.0, to: 1.02, x: 800, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#BFD9D6');
           const k = seg(t, T.noMusic, T.noMusic + 0.4), gone = seg(t, T.hear, T.theNo + 0.2);
           MKD.card(g, 120, 110, 1380, 360, { title: 'the prompt, its last words', band: C.TEAL_D });
           MKD.prose(g, '… close perspective, no music', 180, 330, 1280, { px: 84, spans: [{ from: 3, to: 4, k, color: '#F4A39B' }, { from: 3, to: 3, k: 0.001, fadeK: gone, strike: gone }] });
-          // the take, with a note slipping into it
-          MKD.card(g, 120, 560, 1380, 380, { title: 'the take', band: C.TEAL, bandH: 76, titlePx: 44 });
-          MKD.wave(g, 'd_wf_cardoor', 160, 660, 1300, 250, { color: C.TEAL_D });
-          const nk = seg(t, T.hear - 0.1, T.theNo + 0.5, 'inOutCubic');
-          if (nk > 0) { const nx = lerp(1560, 1100, nk), ny = lerp(520, 790, nk) - 60 * Math.sin(nk * Math.PI); g.save(); g.globalAlpha *= clamp(nk * 3, 0, 1); MKD.musicNote(g, nx, ny, 1.0 + 0.08 * Math.sin(t * 8), { color: C.ORANGE }); g.restore(); }
+          // the ghost take: a dashed outline and a hand-drawn wave (a thunk, then the music the "no" let in)
+          const gk = seg(t, T.noMusic + 0.2, T.noMusic + 0.6), mk = seg(t, T.hear - 0.1, T.theNo + 0.5, 'inOutCubic');
+          if (gk > 0) {
+            g.save(); g.globalAlpha *= gk;
+            MKD.rr(g, 120, 560, 1380, 400, 26); g.fillStyle = 'rgba(255,255,255,0.42)'; g.fill();
+            g.setLineDash([26, 18]); g.lineWidth = 5; g.strokeStyle = GREY; g.stroke(); g.setLineDash([]);
+            MKD.text(g, 'what can come back', 170, 630, { px: 52, weight: 900, color: GREY });
+            const N = 84, x0 = 180, dx = 15, cy = 810;
+            for (let i = 0; i < N; i++) {
+              const x = x0 + i * dx, thunk = 0.95 * Math.exp(-i / 5) + 0.05;
+              const mus = i > 6 ? mk * clamp((i - 6) / 8, 0, 1) * (0.42 + 0.22 * Math.sin(i * 0.85) + 0.12 * Math.sin(i * 2.3 + t * 3)) : 0;
+              const hT = 220 * thunk, hM = 220 * mus;
+              if (hM > hT) line(g, x, cy - hM / 2, x, cy + hM / 2, 9, C.ORANGE);
+              line(g, x, cy - hT / 2, x, cy + hT / 2, 9, '#7C8594');
+            }
+            if (mk > 0) { const nx = lerp(1560, 1180, mk), ny = lerp(560, 730, mk) - 50 * Math.sin(mk * Math.PI); g.save(); g.globalAlpha *= clamp(mk * 3, 0, 1); MKD.musicNote(g, nx, ny, 0.9 + 0.08 * Math.sin(t * 8), { color: C.ORANGE }); g.restore(); }
+            g.restore();
+          }
           hero(c, { x: 1680, y: 1000, s: 0.58, pose: t > T.hear ? 'shrug' : 'stand', expr: t > T.hear ? 'confused' : 'neutral', look: [1, -0.4], turn: 0.4, blinks: [T.never + 0.9] });
         } },
       // ---------------------------------------------------------------- tiny foley: CC0 recordings
@@ -205,7 +222,7 @@
           hero(c, { x: 520, y: 1000, s: 0.5, face: 1, pose: t > T.recordings + 0.4 ? 'point' : 'stand', look: [1, -0.2], turn: 0.4, blinks: [T.tiny + 1.0] });
         } },
       // ---------------------------------------------------------------- Lyria
-      { at: T.score, name: 'Lyria: the real request (the series bed T2), whole; its take comes back; about $0.08 a cue', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 800, y: 540 },
+      { at: T.score, name: 'Lyria: the real request (the series bed T2), whole; its take comes back; about $0.08 a cue', in: 'cut', push: { from: 1.0, to: 1.02, x: 800, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#F6D7B0');
           MKD.term(g, 120, 100, 1320, 500, { t, px: 38, rows: [
@@ -215,7 +232,9 @@
           MKD.card(g, 120, 650, 1320, 320, { title: 'the take · 90 s', band: C.ORANGE, bandH: 80, titlePx: 48 });
           MKD.wave(g, 'd_wf_lyria_t2', 160, 750, 1240, 190, { reveal: seg(t, back, back + 0.9), color: C.TEAL_D });
           MKD.slideIn(g, t, T.cents, 0, 50, () => { MKD.card(g, 1510, 150, 270, 200, { fill: '#FFF3C4' }); MKD.text(g, '$0.08', 1645, 220, { px: 72, weight: 900, align: 'center' }); MKD.text(g, 'a cue', 1645, 295, { px: 48, weight: 800, align: 'center', color: '#4A4F59' }); });
-          hero(c, { x: 1660, y: 1000, s: 0.56, pose: 'think', look: [1, -0.3], turn: 0.3, blinks: [T.score + 1.3, T.lyria + 0.9] });
+          // you, on "eight cents a cue": a keen look up at the price and a thumbs up
+          const cheap = t > T.cents + 0.15;
+          hero(c, Object.assign({ x: 1660, y: 1000, s: 0.56, pose: cheap ? 'thumbs_up' : 'think', look: cheap ? [0.2, -0.9] : [1, -0.3], turn: 0.3, blinks: [T.score + 1.3, T.lyria + 0.9] }, cheap ? MKC.MOODS.keen : {}));
         } },
       // ---------------------------------------------------------------- the key
       { at: T.key, name: 'the key dial: asked E-flat, T2 came back in C major; measured, then shifted +3 into E-flat (all five beds listed)', in: 'cut', push: { from: 1.0, to: 1.02, x: 760, y: 540 },
@@ -227,15 +246,19 @@
           MKD.keyDial(g, 560, 500, 360, { at, lit: sh >= 1 ? 3 : null, from: t > T.measures ? 0 : null });
           const lab = sh >= 1 ? ['E♭ major · the series key', C.ORANGE] : sh > 0 ? ['+3 semitones', C.RED] : t > T.measures ? ['came back in C major', GREY] : ['any key', GREY];
           MK.chip(g, lab[0], 560, 935, { px: 52, color: lab[1] });
-          // the five Lyria beds and the shift each took
-          MKD.card(g, 1110, 130, 650, 760, { title: 'five beds → E♭', band: C.TEAL });
+          // the five Lyria beds: (round 3) each key appears on "measures", the shift each took on "shifts", T2's +3 lit last
+          MKD.card(g, 1110, 130, 650, 790, { title: 'five Lyria beds', band: C.TEAL });
+          MKD.text(g, 'bed', 1160, 272, { px: 48, weight: 800, color: GREY }); MKD.text(g, 'key', 1390, 272, { px: 48, weight: 800, color: GREY, align: 'center' }); MKD.text(g, 'shift', 1700, 272, { px: 48, weight: 800, color: GREY, align: 'right' });
           [['T1', 'E♭', '0'], ['T2', 'C', '+3'], ['T3', 'G', '−4'], ['T4', 'D', '+1'], ['T5', 'G', '−4']].forEach(([n, k, d], i) => {
-            const ry = 290 + i * 120; if (i === 1) { MKD.rr(g, 1134, ry - 50, 602, 100, 14); g.fillStyle = 'rgba(242,195,122,0.5)'; g.fill(); }
-            MKD.text(g, n, 1160, ry, { px: 52, weight: 900 }); MKD.text(g, k, 1390, ry, { px: 52, weight: 900, align: 'center' }); MKD.text(g, d, 1700, ry, { px: 52, weight: 900, align: 'right', color: d === '0' ? GREY : C.RED });
+            const ry = 378 + i * 108, rk = seg(t, T.measures - 0.1 + i * 0.08, T.measures + 0.2 + i * 0.08), dk = seg(t, T.shifts + i * 0.08, T.shifts + 0.3 + i * 0.08);
+            if (i === 1 && dk > 0) { g.save(); g.globalAlpha *= dk; MKD.rr(g, 1134, ry - 50, 602, 100, 14); g.fillStyle = 'rgba(242,195,122,0.5)'; g.fill(); g.restore(); }
+            MKD.text(g, n, 1160, ry, { px: 52, weight: 900, color: rk > 0 ? INK : '#9AA3AE' });
+            if (rk > 0) { g.save(); g.globalAlpha *= rk; MKD.text(g, k, 1390, ry, { px: 52, weight: 900, align: 'center' }); g.restore(); }
+            if (dk > 0) { g.save(); g.globalAlpha *= dk; MKD.text(g, d, 1700, ry, { px: 52, weight: 900, align: 'right', color: d === '0' ? GREY : C.RED }); g.restore(); }
           });
         } },
       // ---------------------------------------------------------------- the voices
-      { at: T.voices, name: 'three voices: this narration (Gemini, Leda, its own loudness, live), Kokoro, ElevenLabs', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 1100, y: 540 },
+      { at: T.gemini - 0.45, name: 'three voices: this narration (Gemini, Leda, its own loudness, live), Kokoro, ElevenLabs; you listen in headphones', in: 'cut', push: { from: 1.0, to: 1.02, x: 1100, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#BFD9D6');
           const lanes = [['Gemini · Leda', T.gemini], ['Kokoro · am_michael', T.kokoro], ['ElevenLabs · George', T.eleven]];
@@ -248,7 +271,11 @@
             g.restore();
           });
           const look = t > T.eleven ? [1, 0.55] : t > T.kokoro ? [1, 0.15] : [1, -0.3];
-          hero(c, { x: 270, y: 1000, s: 0.58, face: 1, pose: t > T.reading && t < T.kokoro ? 'point' : 'stand', ...(t > T.reading && t < T.kokoro ? MKC.MOODS.smile : {}), look, turn: 0.35, blinks: [T.voices + 1.2, T.kokoro + 0.5] });
+          const fig = hero(c, { x: 270, y: 1000, s: 0.58, face: 1, pose: t > T.reading && t < T.kokoro ? 'point' : 'stand', ...(t > T.reading && t < T.kokoro ? MKC.MOODS.smile : {}), look, turn: 0.35, blinks: [T.gemini + 0.6, T.kokoro + 0.5] });
+          // you listen: a pair of headphones drops onto your head as the first voice plays (round 3, a reaction that means something)
+          const hk = seg(t, T.gemini - 0.3, T.gemini + 0.1, 'outCubic');
+          if (fig && fig.A && fig.A.head && hk > 0) { const R = fig.A.headR, sH = R / 140 / 0.84 * 1.08; g.save(); g.globalAlpha *= clamp(hk * 2, 0, 1);
+            MKD.headphones(g, fig.A.head[0], fig.A.head[1] - 169 * sH * 0.84 - (1 - hk) * 160, sH, {}); g.restore(); }
         } },
       // ---------------------------------------------------------------- separator and Whisper
       { at: T.separator, name: 'Demucs splits take 5 into voice and background (large, centred); Whisper\'s word times for this narration run on the clock', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 540 },
@@ -278,20 +305,24 @@
           }
         } },
       // ---------------------------------------------------------------- loudness
-      { at: T.mix, name: 'two loudness meters: -14 LUFS for YouTube, -18 LUFS for film', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 960, y: 560 },
+      { at: T.mix, name: 'two loudness meters: -14 LUFS for YouTube, -18 LUFS for film; you cover your ears at "louder", and smile at "quieter"', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 860, y: 560 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           const M = [['YouTube', -14, T.louder, C.RED], ['film', -18, T.quieter, C.TEAL_D]];
           M.forEach(([name, v, tl, col], i) => {
-            const x = 520 + i * 880, y = 660, r = 360, rise = seg(t, T.mix + 0.3 + i * 0.2, tl + 0.3, 'outBack');
+            const x = 450 + i * 720, y = 640, r = 310, rise = seg(t, T.mix + 0.3 + i * 0.2, tl + 0.3, 'outBack');
             const val = lerp(-36, v, rise) + (rise >= 1 ? 0.35 * Math.sin(t * 7 + i) : 0);
             MKD.meter(g, x, y, r, { min: -36, max: -6, value: val, target: v, targetColor: C.ORANGE, ticks: [{ v: -30, label: '−30' }, { v: -24, label: '−24' }, { v: -18, label: '−18' }, { v: -12, label: '−12' }, { v: -6, label: '−6' }], color: col });
             MKD.text(g, name, x, y + 110, { px: 64, weight: 900, align: 'center' });
             if (t > tl) MKD.slideIn(g, t, tl, 0, 30, () => MKD.text(g, (v < 0 ? '−' : '') + Math.abs(v) + ' LUFS', x, y + 200, { px: 64, weight: 900, align: 'center', color: col }));
           });
+          // you: hands over the ears on "louder for YouTube", a smile on "quieter for film" (round 3, a reaction that means something)
+          const loud = t > T.louder + 0.05 && t < T.quieter - 0.05, calm = t > T.quieter + 0.15;
+          hero(c, Object.assign({ x: 1690, y: 1000, s: 0.6, look: loud ? [0, 0] : [1, -0.1], turn: loud ? 0.1 : 0.35, blinks: [T.mix + 0.9] },
+            loud ? Object.assign({ override: EARS }, MKC.MOODS.wince) : calm ? MKC.MOODS.smile : {}));
         } },
       // ---------------------------------------------------------------- the limits
-      { at: T.limits, name: 'its limits: a forced choice rates a synthetic voice "robotic"', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 900, y: 540 },
+      { at: T.limits, name: 'its limits: a forced choice rates a synthetic voice "robotic"', in: 'cut', push: { from: 1.0, to: 1.02, x: 900, y: 540 },
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, '#E3D3C3');
           // One Too Many's dispatcher (audio/README.md): every voice tried rated nearer "a robotic text-to-speech voice"
@@ -320,7 +351,7 @@
           MK.chip(g, 'earshot', 1610, 665, { px: 48, color: C.TEAL });
         } },
       // ---------------------------------------------------------------- the rule
-      { at: T.rule, name: 'the rule: the laptop measures; the headphones leave their tag on the desk and go to the empty director\'s chair; Copy this', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.02, x: 700, y: 1012 },
+      { at: T.rule, name: 'the rule: the laptop measures; the headphones leave their tag on the desk and go to the empty director\'s chair; Copy this', in: 'cut', push: { from: 1.0, to: 1.02, x: 700, y: 1012 },
         draw(c) {
           const g = c.g, t = c.t;
           const fly = seg(t, T.ears - 0.55, T.decide + 0.1, 'inOutCubic'), tag = 1 - seg(t, T.ears - 0.55, T.ears - 0.2);
@@ -333,8 +364,8 @@
             if (tag > 0) { g.save(); g.globalAlpha *= tag; MKD.headphones(g, hx, hy, 0.52, { rot, label: 'earshot' }); g.restore(); } }
           const lookAtChair = t > T.ears - 0.6;
           hero(c, { x: 1730, y: 1012, s: 0.66, look: lookAtChair ? [1, 0.35] : [1, 0.1], turn: 0.3, nod: FILM.nod(t, [T.decide + 0.15]) * 0.5, ...(t > T.decide ? MKC.MOODS.smile : {}), blinks: [T.rule + 1.6, T.plain + 0.5] });
-          // the chapter's one thing worth copying, on "Claude measures"
-          MK.copyCard(c, 'Claude measures. Your ears decide.', T.claudeM, T.end + 0.02);
+          // the chapter's one thing worth copying, worded as an action (round 3: not the narration's line), on "The author's ears"
+          MK.copyCard(c, 'Measure with earshot. Decide by ear.', T.ears - 0.1, T.end + 0.02);
         } },
     ],
   });

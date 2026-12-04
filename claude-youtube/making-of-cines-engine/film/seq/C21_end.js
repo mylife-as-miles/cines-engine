@@ -1,6 +1,6 @@
 /* C21 · END CARD ("Osita tells the stories. Claude keeps the handbook. Thanks for watching.") and the 8 s end screen after it
-   The studio, warm: a screenplay (lettered SCREENPLAY) settles on the empty director's chair, the earshot headphones hanging on
-   its back where chapter 20 left them (the author tells the stories); the handbook on the shelf, 12 pages, gets its star while
+   The studio, warm: a screenplay (lettered SCREENPLAY) settles on the empty director's chair, the earshot headphones (on its seat in
+   chapter 20) now hung on its back (the author tells the stories); the handbook on the shelf, 12 pages, gets its star while
    the laptop's Claude Code window says so (Claude keeps the handbook); you look at each, eyes open, and wave on "Thanks". Then a
    straight cut (round 3: no dissolve that shows two of everything) to the end card, held calm through the end screen: the title
    in three lines at 68 px (MKD.titleLines, the lock-up's type), the cines-engine chip at 48 px and "a film by Osita Miles", all in

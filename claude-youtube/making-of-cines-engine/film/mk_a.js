@@ -300,7 +300,7 @@
   // twelve numbered lines; o.items [{text, show}], o.done (ticked count, fractional animates the last tick), o.lit (index), o.glow
   // (0..1 on o.lit); o.cols 2 sets the lines in two columns (the finished recipe, read on a phone); o.slim draws each told line as a
   // bar instead of its text (the recipe as a progress column beside a step: the step's own window names the file); o.px the text.
-  // o.bigLit (on by default in slim mode): the lit line's number is set large on an orange disc (o.litR, 46 px), so the step being
+  // o.bigLit (on by default in slim mode): the lit line's number is set large on an orange disc (o.litR, 40 px), so the step being
   // told reads on a phone. o.glyph(g, i, cx, cy, r): a small picture of what step i showed, drawn before its text (o.glyphR, 30)
   MKA.clipboard = function (g, x, y, w, h, o) {
     o = o || {}; const items = o.items || [], n = items.length || 12, cols = o.cols || 1, per = Math.ceil(n / cols); g.save();
@@ -326,7 +326,8 @@
     }
     // the step being told: its number large, over its row
     if (o.lit != null && o.lit >= 0 && o.lit < n && (o.bigLit != null ? o.bigLit : o.slim)) {
-      const i = o.lit, col = Math.floor(i / per), x0 = x + 26 + col * cw, cy = top + (i % per) * rh + rh / 2, R = o.litR || 46, cx = x0 + 14 + R;
+      // (over its own small disc, and no taller than the gap to the next rows' discs, so 11 and 1 stay clear of 12 and 2)
+      const i = o.lit, col = Math.floor(i / per), x0 = x + 26 + col * cw, cy = top + (i % per) * rh + rh / 2, R = o.litR || Math.min(40, Math.max(dr + 8, rh - dr - 2)), cx = x0 + 14 + dr + 8 + 18;
       g.beginPath(); g.arc(cx + 5, cy + 6, R, 0, 7); g.fillStyle = 'rgba(28,28,28,0.22)'; g.fill();
       g.beginPath(); g.arc(cx, cy, R, 0, 7); fs(g, ORANGE, 4.6);
       MKA.text(g, String(i + 1), cx, cy + 3, { px: Math.round(R * 1.36), w: 900, align: 'center', color: '#FFFFFF', outline: 7 });
@@ -514,15 +515,19 @@
     MK.star(g, 0, 1, s * 0.62, { fill: '#FFE08A', lw: 2.6 });
     g.restore();
   };
-  // draw fn() into an offscreen layer and lay it down once at alpha a, so a dimmed drawing stays opaque inside itself (C04's chair:
-  // the wall's rail must not show through its back). (x, y, w, h): the area fn draws in, in the current transform's units
+  // a dimmed drawing that stays solid: fn(q) is drawn into an offscreen layer, washed toward the colour wash by 1 - a (only where it
+  // drew), and laid down opaque, so nothing behind it shows through (C04's chair: the wall's rail never shows through its back).
+  // Without wash the layer is laid down at alpha a (one layer, so its own parts do not show through each other). (x, y, w, h): the
+  // area fn draws in, in the current transform's units; the layer is made at the transform's scale, so it stays sharp under a push
   const GHOST = {};
-  MKA.ghost = function (g, x, y, w, h, a, fn) {
+  MKA.ghost = function (g, x, y, w, h, a, fn, wash) {
     if (a >= 0.999) { fn(g); return; }
-    const W = Math.ceil(w), H = Math.ceil(h), key = W + 'x' + H;
+    const m = g.getTransform(), sc = Math.max(1, Math.hypot(m.a, m.b)), W = Math.ceil(w * sc), H = Math.ceil(h * sc), key = W + 'x' + H;
     let cv = GHOST[key]; if (!cv) { cv = GHOST[key] = document.createElement('canvas'); cv.width = W; cv.height = H; }
-    const q = cv.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H); q.translate(-x, -y); fn(q);
-    g.save(); g.globalAlpha *= a; g.drawImage(cv, x, y); g.restore();
+    const q = cv.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, W, H);
+    q.scale(sc, sc); q.translate(-x, -y); fn(q);
+    if (wash) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.globalAlpha = clamp(1 - a, 0, 1); q.fillStyle = wash; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; }
+    g.save(); if (!wash) g.globalAlpha *= a; g.drawImage(cv, x, y, w, h); g.restore();
   };
 
   // ------------------------------------------------------------ the title (C00's last beat, lifted away in C01)

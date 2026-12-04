@@ -35,7 +35,21 @@
   // the thirty prompts sent from Q05 on, each with a picture for a FINAL STATE (prompts/sent/)
   const DRIFT = ['Q05', 'Q06', 'Q07', 'Q07P', 'Q07R', 'Q08A v1', 'Q08A v2', 'Q08B v1', 'Q08B v2', 'Q09 v1', 'Q09 v2', 'Q10 v1', 'Q10 v2', 'Q11H v1', 'Q11H v2', 'Q11',
     'Q12A', 'Q12B', 'Q13A', 'Q13B', 'Q13C', 'Q14A', 'Q14B ff', 'Q14B ref', 'Q14C', 'Q14D', 'Q14E', 'Q15A', 'Q15B', 'Q15C'];
-  const SERATH = 'SERATH: The high speech of Orison: a soft, unplaced Received Pronunciation, older and gentler than a modern one, with no regional mark. A woman of fifty-five with a low alto, warm but closed, a little grain at the bottom of the range.';
+  // Serath's VOICE DNA paragraph, word for word as it stands in Q10, Q11, Q12A, Q12B and Q13B (prompts/sent/*.txt, identical in each)
+  const SERATH = 'The high speech of Orison: a soft, unplaced Received Pronunciation, older and gentler than a modern one, with no regional mark. A woman of fifty-five with a low alto, warm but closed, a little grain at the bottom of the range. She speaks at a measured pace; she never hurries, and her voice stays low but fully voiced, never a whisper.';
+  // the paragraph as a card: SERATH and her face on top, the paragraph at 42 px, the line with her voice (the low alto) lit; drawn at
+  // (x, y) at scale sc (1: 1000 wide), so the same card can shrink into each prompt
+  function voiceCard(g, x, y, sc, o) {
+    o = o || {}; const w = 1000, px = 42, lh = 52, lines = MKB.wrap(g, SERATH, w - 96, px, 900), h = 150 + lines.length * lh + 26;
+    g.save(); g.translate(x, y); g.scale(sc, sc); if (o.a != null) g.globalAlpha *= o.a;
+    MKB.rr(g, 0, 0, w, h, 18); MKB.ink(g, '#FFFFFF', 4.6 / Math.max(sc, 0.35)); g.fillStyle = '#9CC9CF'; g.fillRect(2, 2, 18, h - 4);
+    MKB.photo(g, 'b_serath_face8', 46, 26, 96, 96, { crop: [0.18, 0.04, 0.64, 0.42], border: 4, shadow: false });
+    MKB.text(g, 'SERATH', 168, 76, { px: 52, weight: 900, align: 'left', color: '#28606C' });
+    lines.forEach((ln, i) => { const lit = /alto/.test(ln), ly = 150 + i * lh;
+      if (lit) { MKB.rr(g, 34, ly - lh / 2 - 2, w - 58, lh + 4, 10); g.fillStyle = 'rgba(156,201,207,0.5)'; g.fill(); }
+      MKB.text(g, ln, 46, ly, { px, weight: lit ? 900 : 700, align: 'left', color: lit ? '#14444C' : '#2D3340' }); });
+    g.restore(); return h * sc;
+  }
 
   // the template as a document (left), the lit section enlarged on its own band; o.out lifts the lit row away (it flies to the stage)
   const TX = 80, TY = 80, TW = 720;
@@ -59,26 +73,26 @@
       S.cue('typing', T.still, { x: 1200 }); S.cue('check', T.section, { x: 960 });
     },
     shots: [
-      { at: T.open, name: 'the template opens: sixteen sections; you look it over', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 600, y: 520 },
+      { at: T.open, name: 'the template opens on "template" (after the chapter card): sixteen sections; you look it over', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 600, y: 520 },
         draw(c) {
-          MKB.bg(c, BG); const g = c.g, t = c.t; const sl = MKB.slide(t, T.open + 0.2, 0.5, 120);
+          MKB.bg(c, BG); const g = c.g, t = c.t; const sl = MKB.slide(t, W('template', { after: T.open }), 0.5, 120);
           g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d); template(c, -1); g.restore();
           MKB.hero(c, { x: 1400, y: 1020, s: 0.64, face: -1, pose: t > T.auteur ? 'point' : 'stand', expr: t > T.auteur ? 'hopeful' : 'neutral', look: [1, -0.2], turn: 0.45 });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'The auteur prompt', { x: 1360, y: 230, scale: 0.6 });
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'The auteur prompt');
         } },
-      { at: T.first, name: 'its first rule, from the template\'s header: never generic prose; the five things every line names', in: 'cut', push: { from: 1.0, to: 1.03, x: 1300, y: 400 },
+      { at: T.first, name: 'its first rule: the template\'s header, small (the real document); the five things every line names lit as chips', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t; template(c, -1);
-          const sl = MKB.slide(t, T.generic - 0.3, 0.45, 90);
-          if (sl.on) { g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d); const x = R.x, y = 110, w = 960, lines = MKB.wrap(g, 'Never generic prompt prose: every line names this film\'s people, places, objects, light and sound.', w - 90, 48, 700);
-            MKB.rr(g, x + 12, y + 14, w, 150 + lines.length * 63, 22); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill(); MKB.rr(g, x, y, w, 150 + lines.length * 63, 22); MKB.ink(g, '#FFFFFF', 4.6);
-            MKB.text(g, 'NEVER GENERIC', x + 45, y + 70, { px: 64, weight: 900, align: 'left', color: '#C0562A' });
-            lines.forEach((ln, i) => MKB.text(g, ln, x + 45, y + 150 + i * 63, { px: 48, weight: 700, align: 'left', color: '#2D3340' })); g.restore(); }
-          ['PEOPLE', 'PLACES', 'OBJECTS', 'LIGHT', 'SOUND'].forEach((w, i) => { const k = MKB.slide(t, T.names + 0.1 + i * 0.25, 0.35, 50); if (!k.on) return;
-            g.save(); g.globalAlpha *= k.a; MK.chip(g, w, R.x + 10 + (i % 3) * 250, 600 + Math.floor(i / 3) * 100 + k.d, { px: 48, align: 'left', color: '#3A8594' }); g.restore(); });
-          MKB.hero(c, { x: 1730, y: 1010, s: 0.6, face: -1, pose: t > T.names ? 'point' : 'think', expr: t > T.names ? 'hopeful' : 'neutral', look: [1, -0.4], turn: 0.5 });
+          const sl = MKB.slide(t, W('rule', { after: T.first }), 0.45, 90);
+          if (sl.on) { g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d); const x = R.x, y = 110, w = 960, lines = MKB.wrap(g, 'Production-specific, continuity-heavy, cinematic. Never generic prompt prose: every line names this film\'s people, places, objects, light and sound.', w - 80, 34, 700);
+            MKB.rr(g, x + 12, y + 14, w, 96 + lines.length * 46, 18); g.fillStyle = 'rgba(28,28,28,0.18)'; g.fill(); MKB.rr(g, x, y, w, 96 + lines.length * 46, 18); MKB.ink(g, '#FFFFFF', 4.6);
+            MKB.text(g, 'RULES THE AUTHOR SET', x + 40, y + 46, { px: 30, weight: 900, align: 'left', color: '#8A6F9E' });
+            lines.forEach((ln, i) => MKB.text(g, ln, x + 40, y + 104 + i * 46, { px: 34, weight: 700, align: 'left', color: '#5B616C' })); g.restore(); }
+          ['PEOPLE', 'PLACES', 'OBJECTS', 'LIGHT', 'SOUND'].forEach((w, i) => { const k = MKB.slide(t, W('names', { after: T.first }) + i * 0.25, 0.35, 50); if (!k.on) return;
+            g.save(); g.globalAlpha *= k.a; MK.chip(g, w, R.x + 160 + (i % 3) * 330, 440 + Math.floor(i / 3) * 120 + k.d, { px: 58, color: '#3A8594' }); g.restore(); });
+          MKB.hero(c, { x: 1730, y: 1010, s: 0.6, face: -1, pose: t > T.names ? 'hands_clasped' : 'think', expr: t > T.names ? 'hopeful' : 'neutral', look: [1, -0.6], turn: 0.5 });
         } },
-      { at: T.intent, name: 'SCENE INTENT lights: what the scene does, beside Q13C\'s first frame', in: 'cut', push: { from: 1.0, to: 1.03, x: 1300, y: 400 },
+      { at: T.intent, name: 'SCENE INTENT lights: what the scene does, beside Q13C\'s first frame', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t; const r = template(c, 2);
           flyHead(c, r, T.intent, 'SCENE INTENT', R.x + 25, 110);
@@ -86,7 +100,7 @@
           const tx = MKB.slide(t, T.intent + 0.5, 0.4, 40);
           if (tx.on) { g.save(); g.globalAlpha *= tx.a; ['A woman in white gloves picks up', 'a broken piece of grey rock …'].forEach((ln, i) => MKB.text(g, ln, R.x, 720 + i * 76 + tx.d, { px: 56, weight: 800, align: 'left', color: '#2D3340' })); g.restore(); }
         } },
-      { at: T.locks, name: 'GLOBAL LOCKS lights: who (her sheet), what they wear, where (the hall), what stands there (the shard)', in: 'cut', push: { from: 1.0, to: 1.03, x: 1300, y: 500 },
+      { at: T.locks, name: 'GLOBAL LOCKS lights: who (her sheet), what they wear, where (the hall), what stands there (the shard)', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t; const r = template(c, 3);
           flyHead(c, r, T.locks, 'GLOBAL LOCKS', R.x + 25, 110);
@@ -100,27 +114,21 @@
             const k = MKB.slide(t, t0, 0.4, 60); if (!k.on) return; g.save(); g.globalAlpha *= k.a;
             MKB.photo(g, n, x, 780 + k.d, 420, 150, { rot: -1, border: 8 }); MK.chip(g, lb, x + 210, 930 + k.d, { px: 48, color: '#EC9547' }); g.restore(); });
         } },
-      { at: T.voice, name: 'VOICE DNA (immutable) lights: Serath\'s paragraph beside her face; pasted unchanged into five prompts', in: 'cut', push: { from: 1.0, to: 1.04, x: 1300, y: 420 },
+      { at: T.voice, name: 'VOICE DNA (immutable) lights: Serath\'s real paragraph (her face beside her name, the low-alto line lit); on "pasted unchanged" the same card shrinks into five prompts (Q10, Q11, Q12A, Q12B, Q13B)', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t; const r = template(c, 5);
           flyHead(c, r, T.voice, 'VOICE DNA · IMMUTABLE', R.x + 25, 110, '#28606C');
           const sl = MKB.slide(t, T.voice + 0.3, 0.45, 70);
-          if (sl.on) { g.save(); g.globalAlpha *= sl.a; g.translate(0, sl.d);
-            MKB.photo(g, 'b_serath_face8', R.x, 200, 300, 400, { crop: [0, 0.03, 1, 0.8], rot: -1.5 });
-            MKB.rr(g, R.x + 340, 200, 640, 400, 18); MKB.ink(g, '#FFFFFF', 4.6);
-            MKB.text(g, 'SERATH:', R.x + 380, 262, { px: 48, weight: 900, align: 'left', color: '#28606C' });
-            ['The high speech of Orison:', 'a soft, unplaced Received…'].forEach((ln, i) => MKB.text(g, ln, R.x + 380, 336 + i * 64, { px: 48, weight: 700, align: 'left', color: '#2D3340', maxW: 570 }));
-            g.fillStyle = '#C9D1DC'; [520, 470, 540].forEach((bw, i) => { MKB.rr(g, R.x + 380, 456 + i * 40, bw, 18, 8); g.fill(); });
-            g.restore(); }
-          ['Q10', 'Q11', 'Q12A', 'Q12B', 'Q13B'].forEach((n, i) => {   // five prompts; the paragraph flies into each unchanged
-            const k = seg(t, T.pasted - 0.2 + i * 0.18, T.pasted + 0.1 + i * 0.18, 'outCubic'), fly = seg(t, T.pasted + 0.2 + i * 0.28, T.pasted + 0.7 + i * 0.28, 'inOutCubic'); if (k <= 0) return;
-            const x = R.x + i * 200, y = 680 + (1 - k) * 60; g.save(); g.globalAlpha *= k; MKB.rr(g, x, y, 180, 240, 12); MKB.ink(g, '#FFFFFF', 4);
-            MKB.text(g, n, x + 90, y + 48, { px: 44, weight: 900 }); g.fillStyle = '#C9D1DC'; for (let l = 0; l < 3; l++) g.fillRect(x + 22, y + 176 + l * 18, 136 - (l % 2) * 40, 9); g.restore();
-            if (fly > 0) { const fx = lerp(R.x + 380, x + 18, fly), fy = lerp(452, y + 92, fly), fw = lerp(500, 144, fly), fh = lerp(70, 70, fly);
-              g.save(); g.globalAlpha *= fly < 1 ? 0.8 : 1; MKB.rr(g, fx, fy, fw, fh, 8); MKB.ink(g, '#9CC9CF', 3); g.restore(); }
+          if (sl.on) voiceCard(g, R.x, 180 + sl.d, 1, { a: sl.a });
+          const PW = 180, PH = 210, py0 = 790, ps = (PW - 24) / 1000;
+          ['Q10', 'Q11', 'Q12A', 'Q12B', 'Q13B'].forEach((n, i) => {   // five prompts; the paragraph lands in each unchanged
+            const k = seg(t, T.pasted - 0.1 + i * 0.15, T.pasted + 0.2 + i * 0.15, 'outCubic'), fly = seg(t, T.pasted + 0.3 + i * 0.3, T.pasted + 0.8 + i * 0.3, 'inOutCubic'); if (k <= 0) return;
+            const x = R.x + i * 200, y = py0 + (1 - k) * 60; g.save(); g.globalAlpha *= k; MKB.rr(g, x, y, PW, PH, 12); MKB.ink(g, '#FFFFFF', 4);
+            MKB.text(g, n, x + PW / 2, y + 40, { px: 44, weight: 900 }); g.fillStyle = '#C9D1DC'; for (let l = 0; l < 2; l++) g.fillRect(x + 22, y + 76 + l * 14, 136 - l * 40, 7); g.restore();
+            if (fly > 0) voiceCard(g, lerp(R.x, x + 12, fly), lerp(180, y + 104, fly), lerp(1, ps, fly), { a: fly < 0.05 ? fly * 20 : 1 });
           });
         } },
-      { at: T.shot, name: 'SHOT-BY-SHOT BREAKDOWN lights: Q13C\'s one shot as a 5 s strip, a tag a lane; [STATE OUT] at its end; then the locks and the priority order', in: 'cut', push: { from: 1.0, to: 1.03, x: 1300, y: 420 },
+      { at: T.shot, name: 'SHOT-BY-SHOT BREAKDOWN lights: Q13C\'s one shot as a 5 s strip, a tag a lane; [STATE OUT] at its end; then the locks and the priority order', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t;
           const lock = seg(t, T.ends + 1.0, T.ends + 1.8), lit = lock <= 0 ? 8 : [11, 12, 13, 14][Math.min(3, Math.floor(lock * 4))];
@@ -137,7 +145,7 @@
             if (at) { const mx = lerp(x0, x1, at / 5); g.beginPath(); g.arc(mx, ty, 16, 0, 7); MKB.ink(g, so ? '#EC9547' : '#3A8594', 3.4); }   // its moment, on the ruler
             MKB.text(g, txt, R.x + 300, y + 2, { px: on ? 48 : 40, weight: on ? 900 : 700, align: 'left', color: on ? '#C0562A' : '#2D3340', maxW: 660 }); g.restore(); });
         } },
-      { at: T.last, name: 'FINAL STATE lights: the template asks for a feeling; you put a hand to your chest', in: 'cut', push: { from: 1.0, to: 1.04, x: 1100, y: 500 },
+      { at: T.last, name: 'FINAL STATE lights: the template asks for a feeling; you hold your hands to your chest', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t; const r = template(c, 15);
           flyHead(c, r, T.last, 'FINAL STATE', R.x + 25, 140);
@@ -146,9 +154,9 @@
             ['The exact emotional', 'feeling the generation', 'must leave behind, in one', 'or two sentences.'].forEach((ln, i) => MKB.text(g, ln, R.x + 40, 320 + i * 78, { px: 52, weight: i < 2 ? 900 : 700, align: 'left', color: i < 2 ? '#C0562A' : '#2D3340', maxW: 630 }));
             g.restore(); }
           const felt = t > W('feeling', { after: T.last }) - 0.1;
-          MKB.hero(c, { x: 1700, y: 1020, s: 0.64, face: -1, pose: felt ? 'hand_chest' : 'stand', expr: felt ? 'proud' : 'neutral', look: [1, -0.3], turn: 0.45 });
+          MKB.hero(c, { x: 1690, y: 1020, s: 0.64, face: -1, pose: felt ? 'hands_clasped' : 'stand', expr: felt ? 'proud' : 'neutral', look: [1, -0.3], turn: 0.45 });
         } },
-      { at: T.sent, name: 'Q13C as sent scrolls in a terminal; its take plays beside it to the last frame (picture only)', in: { type: 'wipe', dir: 'right' },
+      { at: T.sent, name: 'Q13C as sent scrolls in a terminal; its take plays beside it to the last frame (picture only)', in: 'cut',
         clips: [{ name: 'b_q13c_t1', rect: [1000, 240, 860, 375], srcIn: 0.0, audio: false, from: 0.9 }],
         draw(c) {
           MKB.bg(c, '#2E3440'); const g = c.g, t = c.t;
@@ -158,18 +166,18 @@
           [['1 IMAGE', T.image, 1180], ['5 s', T.five, 1430], ['TAKE 1', T.right, 1660]].forEach(([s, t0, x]) => { const k = MKB.slide(t, t0, 0.35, 50); if (k.on) { g.save(); g.globalAlpha *= k.a; MK.chip(g, s, x, 760 + k.d, { px: 50, color: s === 'TAKE 1' ? '#4FA866' : '#3A8594' }); g.restore(); } });
           if (t > T.right + 0.3) MKB.icon(g, 'check', 1830, 760, 1.0);
         } },
-      { at: T.look, name: 'its last section, enlarged, beside the last frame: a picture, not a feeling', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 420 },
+      { at: T.look, name: 'its last section, enlarged, beside the last frame: a picture, not a feeling', in: 'cut', push: { from: 1.0, to: 1.02, x: 960, y: 520 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
-          MKB.rr(g, 80, 160, 880, 520, 22); MKB.ink(g, '#1F232B', 4.6);
-          MKB.text(g, '## FINAL STATE', 130, 240, { px: 52, weight: 700, font: MKB.MONO, align: 'left', color: '#F2C37A' });
-          ['The sheet without the rock,', 'the lamp beside it, as in the', 'last second of the shot.'].forEach((ln, i) => MKB.text(g, ln, 130, 340 + i * 72, { px: 46, weight: 600, font: MKB.MONO, align: 'left', color: '#E8ECF2' }));
-          const sl = MKB.slide(t, T.look + 0.6, 0.4, 60);
-          MKB.equals(g, 1040, 420, 80, { a: sl.a });
-          MKB.photo(g, 'b_q13c_last', 1130, 260 + sl.d, 720, 314, { rot: 1.5, a: sl.a });
-          const a = MKB.slide(t, T.picture + 0.2, 0.35, 40), b = MKB.slide(t, T.feeling, 0.35, 40);
-          if (a.on) { g.save(); g.globalAlpha *= a.a; MKB.icon(g, 'check', 1260, 790, 1.0); MKB.text(g, 'a picture', 1310, 792, { px: 56, weight: 900, align: 'left' }); g.restore(); }
-          if (b.on) { g.save(); g.globalAlpha *= b.a; MKB.icon(g, 'cross', 1260, 900, 1.0); MKB.text(g, 'a feeling', 1310, 902, { px: 56, weight: 900, align: 'left', color: '#D9443B' }); g.restore(); }
+          MKB.rr(g, 80, 250, 880, 520, 22); MKB.ink(g, '#1F232B', 4.6);   // the pair centred in the frame
+          MKB.text(g, '## FINAL STATE', 130, 330, { px: 52, weight: 700, font: MKB.MONO, align: 'left', color: '#F2C37A' });
+          ['The sheet without the rock,', 'the lamp beside it, as in the', 'last second of the shot.'].forEach((ln, i) => MKB.text(g, ln, 130, 430 + i * 72, { px: 46, weight: 600, font: MKB.MONO, align: 'left', color: '#E8ECF2' }));
+          const sl = MKB.slide(t, W('section', { after: T.look }), 0.4, 60);
+          MKB.equals(g, 1040, 510, 80, { a: sl.a });
+          MKB.photo(g, 'b_q13c_last', 1130, 340 + sl.d, 680, 297, { rot: 1.5, a: sl.a });
+          const a = MKB.slide(t, W('picture', { after: T.picture }), 0.35, 40), b = MKB.slide(t, T.feeling, 0.35, 40);
+          if (a.on) { g.save(); g.globalAlpha *= a.a; MKB.icon(g, 'check', 1260, 750, 1.0); MKB.text(g, 'a picture', 1310, 752, { px: 56, weight: 900, align: 'left' }); g.restore(); }
+          if (b.on) { g.save(); g.globalAlpha *= b.a; MKB.icon(g, 'cross', 1260, 850, 1.0); MKB.text(g, 'a feeling', 1310, 852, { px: 56, weight: 900, align: 'left', color: '#D9443B' }); g.restore(); }
         } },
       { at: T.drift, name: 'thirty prompts from Q05 on, each FINAL STATE a picture: the files fill, each with its red line', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
@@ -184,14 +192,14 @@
       { at: T.pastedBack, name: 'the studio: the template slides back from the author\'s chair onto the desk beside Claude; the author\'s message is typed as the voice asks it; you wince', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 560 },
         draw(c) {
           c.impact(T.pastedBack + 0.6, 0.3, 6); const g = c.g, t = c.t;   // the studio: Claude's terminal on the laptop
-          const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: true, laptop: { cx: 470, sw: 700, screen: (q, r) => MK.term(q, r.x, r.y, r.w, r.h, { title: 'Claude Code', px: 40, typed: (t - T.still + 0.05) * 26, cursor: t > T.still - 0.2, lines: [{ who: 'author', text: 'Are you still using\nthis my prompt!?' }] }) } });
+          const A = MK.studio(c, { shelf: true, book: true, desk: true, chair: true, laptop: { cx: 520, screen: (q, r) => MK.term(q, r.x, r.y, r.w, r.h, { title: 'Claude Code', px: 40, typed: (t - T.still + 0.05) * 26, cursor: t > T.still - 0.2, lines: [{ who: 'author', text: 'Are you still using\nthis my prompt!?' }] }) } });
           const k = seg(t, T.pastedBack + 0.1, T.pastedBack + 0.6, 'outCubic');   // from the author's chair, onto the desk
           g.save(); g.translate(lerp(1250, 850, k), lerp(560, 440, k) - Math.sin(k * Math.PI) * 140); g.rotate(lerp(0.3, -0.03, k)); g.globalAlpha *= clamp(k * 3, 0, 1);
           MK.doc(g, 0, 0, 300, 330, { title: 'TEMPLATE', rows: SECTIONS.slice(1, 5), rowH: 44 }); g.restore();
           const asked = t > T.still + 0.3;
           MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: asked ? 'hand_mouth' : 'stand', expr: asked ? 'surprised' : 'neutral', look: asked ? [1, -0.3] : [1, 0.1], turn: 0.45 });
         } },
-      { at: T.copy, name: 'Copy this: the sixteen sections ticked in both, the template and Q13C as sent; Q13C\'s FINAL STATE fails', in: { type: 'wipe', dir: 'right' },
+      { at: T.copy, name: 'Copy this: the sixteen sections ticked in both, the template and Q13C as sent; Q13C\'s FINAL STATE fails', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t;
           const n = Math.floor(clamp((t - T.copy - 0.5) / 2.4, 0, 1) * 16 + 1e-6);

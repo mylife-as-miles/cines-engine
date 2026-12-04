@@ -1,12 +1,15 @@
 /* C02 · WHAT YOU'LL GET ("First, the engine" to "worth copying.")
    The chapter card, then the video's chapter list on a long board, each chapter with its real start time (read from the
-   sequences themselves, so a re-timed narration re-times the list). You stand beside it and react, a different beat for each
-   group. Each group lights as it is named and the camera travels down to it: the engine (3-4), The Weight of Heaven (5-10),
-   the D-Word (11-16), the two other kinds of film (B01, G01), then the checks, the limits and the cost (17-20). Where the board runs past the frame, its rows fade
-   into the paper. On "Each step ends" the chapter rows fade, the long board closes into one card, and the five group headers
-   gather on it into one readable stack (56 px); on "worth copying" the orange
-   Copy-this star (the one that ends those chapters) lands beside each header, one star for each of its chapters that really
-   ends on a Copy-this card (read from the sequences' own code, so a chapter without one gets no star). */
+   sequences themselves, so a re-timed narration re-times the list). Each group lights as it is named and the camera travels down
+   to it: the engine (3-4), The Weight of Heaven (5-10), the D-Word (11-16), the two other kinds of film (B01, G01), then the
+   checks, the limits and the cost (17-20). Beside the board, a print of what each group is lands on its word: the handbook for the
+   engine, the fleet over the plain (The Weight of Heaven), Stan at his desk (the D-Word), the Blender documentary's two-shot on
+   "documentary" and the game trailer's living chess board on "game trailer", the earshot headphones for the checks; you stand
+   under the print, look up at it as it lands, then back to the board. Where the board runs past the frame, its rows fade into the
+   paper. On "Each step ends" a straight cut to the contents on one card, in two columns (48 px, the group colours down their
+   left), and on "one thing" a small Copy-this mark (a miniature of the card's orange tile and star) lands beside each chapter that
+   really ends on a Copy-this card (read from the sequences' own code, so a chapter without one gets none); "copy this" names the
+   mark on "copying". One mark a chapter: never rows of stars. */
 (function () {
   'use strict';
   const { W } = FILM.from(FILM.W('First the engine'));
@@ -18,7 +21,8 @@
     end: FILM.W("Cine's engine is one"),
   };
   // the line added for the two new chapters (B01, a Blender documentary; G01, a game trailer)
-  T.two = W('two more kinds');
+  T.two = W('two more kinds'); T.doc = W('documentary', { after: T.two }); T.game = W('game', { after: T.two });
+  T.one = W('one thing', { after: T.each }); T.copying = W('copying', { after: T.each });
   // the chapters: each sequence's own chapter title and start (read when the board is first drawn, so a re-titled or re-timed
   // chapter shows as it plays); the script's title and first words stand in for a sequence not built yet
   const CH = {
@@ -46,8 +50,9 @@
   // a chapter earns a star only if its sequence really ends on the Copy-this card (MK.copyCard in one of its shots)
   const hasCard = id => { const q = FILM.lib[id]; return !!(q && q.shots && q.shots.some(s => /copyCard/.test(String(s.draw)))); };
   const G_SOUND = 4, G_TWO = 3;
-  // the board's rows in world space: a group header, then its chapters (laid out on the first draw)
-  const TOP = 380, RH = 76, BX = 150, BW = 1380;
+  // the board's rows in world space: a group header, then its chapters (laid out on the first draw); the board keeps the left of
+  // the frame (its card x 100 to 1280), the prints the right
+  const TOP = 380, RH = 76, BX = 140, BW = 1100;
   let L = null;
   function layout() {
     if (L) return L; const rows = [];
@@ -72,8 +77,8 @@
       else {
         if (on) { MKA.rr(g, BX - 10, r.y + 6, BW + 20, RH - 10, 14); g.fillStyle = 'rgba(255,227,184,' + (0.85 * k) + ')'; g.fill(); }
         g.fillStyle = gp.color; g.fillRect(BX + 10, r.y + 10, 10, RH - 20);
-        if (r.ch.t != null) MKA.text(g, fmt(r.ch.t), BX + 50, r.y + RH / 2 + 2, { px: 50, mono: true, w: 700, color: '#6A7180' });
-        MKA.text(g, r.ch.title, BX + 250, r.y + RH / 2 + 2, { px: 54, w: on ? 900 : 800, color: on ? MKA.C.INK : '#4A5160', maxW: BW - 380 });
+        if (r.ch.t != null) MKA.text(g, fmt(r.ch.t), BX + 40, r.y + RH / 2 + 2, { px: 48, mono: true, w: 700, color: '#6A7180' });
+        MKA.text(g, r.ch.title, BX + 210, r.y + RH / 2 + 2, { px: 48, w: on ? 900 : 800, color: on ? MKA.C.INK : '#4A5160', maxW: BW - 230 });
       }
       g.restore();
     });
@@ -88,8 +93,25 @@
     if (bot > 1080 - band) { const y1 = Math.min(1080, bot - 6), gr = g.createLinearGradient(0, 1080 - band, 0, 1080); gr.addColorStop(0, P(0)); gr.addColorStop(0.65, P(0.85)); gr.addColorStop(1, P(1)); g.fillStyle = gr; g.fillRect(sx0, 1080 - band, sx1 - sx0, y1 - (1080 - band)); }
     g.restore();
   }
-  // you, beside the board: the lit group's beat (o overrides)
-  const hero = (c, gi, o) => c.fig('hero', Object.assign({ x: 1720, y: 1012, s: 0.72, face: -1, pose: 'stand', expr: 'neutral', turn: 0.45, look: [1, -0.1] }, gi >= 0 ? GROUPS[gi].hero : {}, o || {}));
+  // you, beside the board under the print: the lit group's beat (o overrides); for 1.2 s after a print lands (t0) you look up at it
+  const hero = (c, gi, o, t0) => { const up = t0 != null && c.t > t0 + 0.15 && c.t < t0 + 1.35;
+    return c.fig('hero', Object.assign({ x: 1600, y: 1012, s: 0.56, face: -1, pose: 'stand', expr: 'neutral', turn: 0.45, look: [1, -0.1] }, gi >= 0 ? GROUPS[gi].hero : {}, o || {}, up ? { look: [-0.15, -1] } : {})); };
+  // the prints beside the board (screen space): what each group is, landing on its word (a short rise and settle)
+  MK.add({ a_c02_doc: 'out/media/e/e_two_shot.jpg', a_c02_game: 'out/media/f/f_chess.jpg' });
+  function print(g, im, x, y, w, h, rot) {
+    g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(rot || 0); g.translate(-x - w / 2, -y - h / 2);
+    MKA.shadow(g, x - 14, y - 14, w + 28, h + 28, 10, 0.2); MKA.rr(g, x - 14, y - 14, w + 28, h + 28, 10); MKA.fs(g, '#F3E3C8', 4.6);
+    MK.drawImg(g, MK.img[im], x, y, w, h, 'cover'); g.beginPath(); g.rect(x, y, w, h); g.lineWidth = 2.4; g.strokeStyle = MKA.C.INK; g.stroke(); g.restore();
+  }
+  const land = (g, t, t0, fn) => { const u = seg(t, t0, t0 + 0.4); if (u <= 0) return; g.save(); g.globalAlpha *= Math.min(1, u * 2.5); g.translate(0, -(1 - MKA.eo(u)) * 50); fn(); g.restore(); };
+  function picture(c, gi) {
+    const g = c.g, t = c.t;
+    if (gi === 0) land(g, t, T.engine, () => MK.book(g, 1580, 300, 0.9, {}));
+    if (gi === 1) land(g, t, T.live, () => print(g, 'a_c00_fleet', 1330, 190, 500, 218));
+    if (gi === 2) land(g, t, T.cartoon, () => print(g, 'a_stan_typing', 1330, 150, 500, 281));
+    if (gi === 3) { land(g, t, T.doc, () => print(g, 'a_c02_doc', 1310, 110, 440, 248, -0.035)); land(g, t, T.game, () => print(g, 'a_c02_game', 1400, 300, 440, 248, 0.03)); }
+    if (gi === 4) land(g, t, T.sound, () => MK.headphones(g, 1580, 230, 0.95, { anchor: 'top', label: 'earshot', labelAt: 'above', labelPx: 52 }));
+  }
   FILM.seq({
     id: 'C02', title: "What you'll get", chapter: "What you'll get", from: T.first,
     sound(S) {
@@ -104,53 +126,59 @@
           const cy = lerp(300, groupY(0) + 60, u), z = 1.02 + 0.02 * seg(t, T.first, T.live);
           c.camera({ x: 960, y: cy, zoom: z, free: true });
           board(c); c.reset(); edgeFade(c, cy, z);
-          hero(c, t > T.engine ? 0 : -1, { blinks: [T.first + 2.4], look: t > T.engine ? [1, -0.15] : [1, -0.45] });
+          picture(c, 0); hero(c, t > T.engine ? 0 : -1, { blinks: [T.first + 2.4], look: t > T.engine ? [1, -0.15] : [1, -0.45] }, T.engine);
           STAGE.chapterCard(c, T.first, T.first + 1.8, "What you'll get");
         } },
       { at: T.live, name: 'The Weight of Heaven\'s six chapters light', in: { type: 'cut' },
         draw(c) {
           const t = c.t, cy = groupY(1) + 30 * seg(t, T.live, T.cartoon), z = 1.0 + 0.04 * seg(t, T.live, T.cartoon); c.camera({ x: 960, y: cy, zoom: z, free: true });
           board(c); c.reset(); edgeFade(c, cy, z);
-          hero(c, 1, { blinks: [T.live + 1.6], nod: FILM.nod(t, [T.live + 1.2]) * 0.4 });
+          picture(c, 1); hero(c, 1, { blinks: [T.live + 1.6], nod: FILM.nod(t, [T.live + 1.2]) * 0.4 }, T.live);
         } },
       { at: T.cartoon, name: 'the D-Word\'s six chapters light', in: { type: 'cut' },
         draw(c) {
           const t = c.t, cy = groupY(2) + 30 * seg(t, T.cartoon, T.two), z = 1.0 + 0.04 * seg(t, T.cartoon, T.two); c.camera({ x: 960, y: cy, zoom: z, free: true });
           board(c); c.reset(); edgeFade(c, cy, z);
-          hero(c, 2, { blinks: [T.cartoon + 1.2] });
+          picture(c, 2); hero(c, 2, { blinks: [T.cartoon + 1.2] }, T.cartoon);
         } },
       { at: T.two, name: 'also made here: the Blender documentary and the game trailer light, with their times', in: { type: 'cut' },
         draw(c) {
           const t = c.t, cy = groupY(G_TWO) + 20 * seg(t, T.two, T.sound), z = 1.04; c.camera({ x: 960, y: cy, zoom: z, free: true });
           board(c); c.reset(); edgeFade(c, cy, z);
-          hero(c, 3, { blinks: [T.two + 1.6], expr: t > T.two + 1.4 ? 'proud' : 'surprised', pose: t > T.two + 1.4 ? 'point' : 'hand_mouth' });
+          picture(c, 3); hero(c, 3, { blinks: [T.two + 1.6], expr: t > T.two + 1.4 ? 'proud' : 'surprised', pose: t > T.two + 1.4 ? 'point' : 'hand_mouth' }, t > T.game ? T.game : T.doc);
         } },
       { at: T.sound, name: 'the checks, the limits and the cost light; you wince on "falls short"', in: { type: 'cut' },
         draw(c) {
           const t = c.t, cy = groupY(G_SOUND) + 20 * seg(t, T.sound, T.each), z = 1.04; c.camera({ x: 960, y: cy, zoom: z, free: true });
           board(c); c.reset(); edgeFade(c, cy, z);
           const wince = t > T.falls;
-          hero(c, 4, { blinks: [T.sound + 1.4], pose: wince ? 'shrug' : 'think', expr: wince ? 'worried' : 'neutral' });
+          picture(c, 4); hero(c, 4, { blinks: [T.sound + 1.4], pose: wince ? 'shrug' : 'think', expr: wince ? 'worried' : 'neutral' }, T.sound);
         } },
-      { at: T.each, name: 'the rows fade and the five headers gather; on "worth copying" a star for each chapter that ends on a Copy-this card', in: { type: 'cut' },
+      { at: T.each, name: 'the contents on one card, in two columns; on "one thing" a small Copy-this mark lands beside each chapter that ends on one', in: { type: 'cut' }, push: { from: 1.0, to: 1.01, x: 960, y: 540 },
         draw(c) {
-          const t = c.t, g = c.g, u = MKA.eio(seg(t, T.each, T.each + 1.1)), camY = groupY(G_SOUND);
-          c.camera({ x: 960, y: camY, zoom: 1.0, free: true });
-          board(c, { fade: seg(t, T.each, T.each + 0.6), noHeads: true }); c.reset(); edgeFade(c, camY, 1);
-          // the long board closes into one card that holds the stack: its ends come into the frame as the rows go
-          const u2 = seg(t, T.each + 0.4, T.each + 1.1);
-          if (u2 > 0) { g.save(); g.globalAlpha *= u2; g.fillStyle = MKA.C.WALL; g.fillRect(0, 0, 1920, 1080); MKA.shadow(g, BX - 40, 110, BW + 80, 860, 26, 0.18); MKA.rr(g, BX - 40, 110, BW + 80, 860, 26); MKA.fs(g, '#FFFDF6', 5); g.restore(); }
-          // the headers, from their places on the board to a stack (screen space under the shot's push)
-          const heads = layout().rows.filter(r => r.head != null), n = heads.length, gap = 150, y0 = 540 - gap * (n - 1) / 2 - 20;
-          heads.forEach((r, j) => {
-            const gp = GROUPS[r.head], y = lerp(r.y + RH / 2 + 4 - camY + 540, y0 + j * gap, u), px = lerp(48, 56, u);
-            const ch = MK.chip(g, gp.name, BX + 10, y, { px, color: gp.color, align: 'left' });
-            for (let s = 0; s < (gp.stars || 0); s++) {
-              const st = seg(t, T.worth + j * 0.12 + s * 0.06, T.worth + j * 0.12 + s * 0.06 + 0.3);
-              if (st > 0) MKA.star(g, ch.x + ch.w + 60 + s * 86, y, 36 * (0.4 + 0.6 * MKA.eo(st)), { rot: (1 - st) * 0.8 });
-            }
+          const t = c.t, g = c.g; MKA.studio(c);
+          const CX = 84, CY = 84, CW = 1752, CH = 916, PITCH = 76, TOP0 = 122, PX = 48, MARK = 48;
+          MKA.shadow(g, CX, CY, CW, CH, 26, 0.18); MKA.rr(g, CX, CY, CW, CH, 26); MKA.fs(g, '#FFFDF6', 5);
+          // the chapters in the board's order, ten to a column; a title too long for its column takes two lines
+          const chs = layout().rows.filter(r => r.ch).map(r => ({ ch: r.ch, gp: GROUPS[r.gi] })), colW = CW / 2, tx0 = 100, maxW = colW - tx0 - 30;
+          let slot = 0, marks = 0, slots1 = 0; const half = Math.ceil(chs.length / 2);
+          chs.forEach((it, i) => {
+            if (i === half) { slots1 = slot; slot = 0; }
+            const col = i < half ? 0 : 1, x0 = CX + 24 + col * colW, words = it.ch.title.split(' ');
+            let lines = [it.ch.title];
+            if (MKA.measure(g, it.ch.title, PX, 800) > maxW) { let best = null; for (let k = 1; k < words.length; k++) { const a = words.slice(0, k).join(' '), b = words.slice(k).join(' '), w = Math.max(MKA.measure(g, a, PX, 800), MKA.measure(g, b, PX, 800)); if (!best || w < best.w) best = { a, b, w }; } lines = [best.a, best.b]; }
+            const y = TOP0 + slot * PITCH, h = lines.length * PITCH; slot += lines.length;
+            const u = seg(t, T.each + 0.05 + i * 0.03, T.each + 0.35 + i * 0.03); if (u <= 0) return;
+            g.save(); g.globalAlpha *= u; g.translate(-(1 - MKA.eo(u)) * 24, 0);
+            g.fillStyle = it.gp.color; g.fillRect(x0, y + 10, 12, h - 20);
+            lines.forEach((ln, j) => MKA.text(g, ln, x0 + tx0, y + PITCH / 2 + 2 + j * PITCH * 0.78 + (lines.length > 1 ? PITCH * 0.11 : 0), { px: PX, w: 800, color: '#2D3340', maxW }));
+            g.restore();
+            if (it.ch.card) { const t0 = T.one + marks * 0.05; marks++; MKA.copyMark(g, x0 + 50, y + h / 2, MARK, seg(t, t0, t0 + 0.35)); }
           });
-          hero(c, -1, { pose: t > T.worth ? 'thumbs_up' : 'stand', expr: t > T.worth ? 'happy' : 'neutral', look: [1, -0.1], blinks: [T.each + 0.5] });
+          // what the mark is: named on "copying"
+          const lk = seg(t, T.copying, T.copying + 0.35);
+          if (lk > 0) { g.save(); g.globalAlpha *= Math.min(1, lk * 2); const lx = CX + 24, ly = TOP0 + slots1 * PITCH + PITCH / 2 + 4; MKA.copyMark(g, lx + 50, ly, MARK, 1);
+            MKA.text(g, 'copy this', lx + tx0, ly + 2, { px: PX, w: 900, color: MKA.C.ORANGE }); g.restore(); }
         } },
     ],
   });

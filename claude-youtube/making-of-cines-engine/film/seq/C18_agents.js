@@ -53,7 +53,7 @@
   // the team: Seven Days of No's agents (its README: each owns its files): characters, sets, engine, sound, packaging, thumbnails
   const TEAM = MK.agentFaces.map(a => [a.who, a.role]);
   const FILES = ['kit/pov.js', 'kit/sets.js', 'film/', 'audio/', 'publish/', 'thumbs/'];
-  const GRID = [[210, 540], [790, 540], [1370, 540], [210, 810], [790, 810], [1370, 810]], AR = 80, OW = { x: 120, y: 90, w: 1060, h: 300 };
+  const GRID = [[300, 560], [870, 560], [1440, 560], [300, 830], [870, 830], [1440, 830]], AR = 78, OW = { x: 120, y: 80, w: 1080, h: 340 };
   // the six windows, popping in on "team" (each typing its own rows), each with its folder and files on "owning its own files"
   function team(c, dim) {
     const g = c.g, t = c.t;
@@ -169,15 +169,15 @@
         draw(c) {
           const g = c.g, t = c.t; MKD.bg(c, BG);
           // the rule, not a recorded pair: the levels carry no numbers (no real pair of two reviewers' scores exists to show)
-          const P = 0.75, TW = 300, TH = 50, cnt = seg(t, T.counts - 0.05, T.counts + 0.35), pk = seg(t, T.lower + 0.1, T.lower + 0.4);
-          const R = [[REV1, 560, 0.88, C.GREEN], [REV2, 1360, 0.6, C.ORANGE]], WY = 380, LY = 450;
+          const P = 0.75, TW = 340, TH = 54, cnt = seg(t, T.counts - 0.05, T.counts + 0.35), pk = seg(t, T.lower + 0.1, T.lower + 0.4);
+          const R = [[REV1, 560, 0.88, C.GREEN], [REV2, 1360, 0.6, C.ORANGE]], WY = 400, LY = 450;
           R.forEach(([who, x, v, col], i) => {
             g.save(); if (i === 0) g.globalAlpha *= 1 - 0.6 * cnt;
-            MK.reviewer(g, who, x, WY, 1.7, { work: 0 });
+            MK.reviewer(g, who, x, WY, 2.0, { work: 0, role: 'reviewer', px: 48, chipS: 1 });
             const x0 = x - TW / 2, fill = seg(t, T.lower + i * 0.1, T.lower + 0.35 + i * 0.1, 'outCubic');
             MKD.rr(g, x0, LY - TH / 2, TW, TH, 12); MKD.fs(g, '#343A45', 3.4);
             if (fill > 0) { MKD.rr(g, x0, LY - TH / 2, Math.max(TH, TW * v * fill), TH, 12); MKD.fs(g, col, 3.4); }
-            if (pk > 0) { g.globalAlpha *= pk; g.setLineDash([10, 8]); line(g, x0 + TW * P, LY - TH / 2 - 22, x0 + TW * P, LY + TH / 2 + 22, 6, '#FFFFFF'); g.setLineDash([]); }
+            if (pk > 0) { g.globalAlpha *= pk; g.setLineDash([10, 8]); line(g, x0 + TW * P, LY - TH / 2 - 22, x0 + TW * P, LY + TH / 2 + 22, 6, '#7CD08A'); g.setLineDash([]); }
             g.restore();
           });
           // the lower one, ringed in red on "lower"

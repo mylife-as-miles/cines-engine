@@ -21,7 +21,8 @@
      MKC.icon(g, name, x, y, s, o)          camera, lightbox, scissors, speaker, warn, flame, film, coin, ear, headphones, check, cross
      MKC.text(g, text, x, y, o)             a line of text in the kit's font (o.px, o.color, o.weight, o.align, o.mono)
      MKC.wrap(g, text, maxW)                the lines of a wrapped text at the current font
-     MKC.slideIn(t, t0, d)                  0..1 settle for things that slide in */
+     MKC.slideIn(t, t0, d)                  0..1 settle for things that slide in
+     MKC.litChip(g, t, text, x, y, a, b, o) a chip naming a sound clip: dim before it plays (a..b), lit with a speaker while it plays */
 (function () {
   const MKC = {};
   const INK = '#1c1c1c', TEAL = '#3A8594', ORANGE = '#EC9547', CREAM = '#FFF6E6', RED = '#D14A44', PLUM = '#7A3E5C';
@@ -365,6 +366,13 @@
     if (o.yes) { g.save(); g.translate(w / 2 - 110, h / 2 - 50); g.rotate(-0.18); const k = clamp(o.yes, 0, 1), sc = 1 + (1 - k) * 1.2; g.scale(sc, sc); g.globalAlpha *= clamp(k * 2, 0, 1);
       rr(g, -96, -42, 192, 84, 14); g.lineWidth = 8; g.strokeStyle = '#2F8F4E'; g.stroke(); MKC.text(g, 'YES', 0, 3, { px: 56, weight: 900, color: '#2F8F4E', align: 'center' }); g.restore(); }
     g.restore();
+  };
+  // a chip that names a sound: dim until it plays (a..b, global s), lit with a speaker beside it while it plays, then settled
+  MKC.litChip = function (g, t, text, x, y, a, b, o) {
+    const on = t >= a && t < b, k = t < a ? 0.32 : on ? 1 : 0.62, pp = on ? pop(clamp((t - a) / 0.3, 0, 1)) : 1;
+    g.save(); g.globalAlpha *= k; g.translate(x, y); g.scale(pp, pp); const r = MK.chip(g, text, 0, 0, Object.assign({ px: 52 }, o)); g.restore();
+    if (on) MKC.icon(g, 'speaker', x - r.w / 2 - 58, y, 0.36, { on: 0.4 + 0.6 * (0.5 + 0.5 * Math.sin((t - a) * 14)) });
+    return r;
   };
   // a before / after pair of stills side by side, each with its chip; o.k (pop of the after), o.labels, o.w (each), o.gap
   MKC.pair = function (g, a, b, y, o) {
