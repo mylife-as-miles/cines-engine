@@ -8,8 +8,10 @@ commands, before-and-after fixes, the mix.
 
 ## Watch
 
-**The video:** `out/how_we_make_films_1080p.mp4` (1920×1080, 24 fps, about 21:30: a 12 s cold open, the narration, an
-8 s end screen). Renders are not in git; it is sent to the author.
+**The video:** version 1 is `out/v1/How_We_Make_Films_with_Claude_v1.mp4` (1920×1080, 24 fps, 21:46, 400 MB; −14.0 LUFS,
+LRA 3.7: a 12 s cold open, the narration, an 8 s end screen), sent to the author on 4 December 2026. Renders are not in
+git. Version 2 adds four chapters the author asked for on 4 December (Claude Film, the story series, motion graphics,
+and teaching Claude a style from a video): see `design/OUTLINE.md`.
 
 **To rebuild it** (from this folder):
 1. `for x in a b c d e f; do bash tools/media/$x.sh; done` cuts the stills and
@@ -21,7 +23,7 @@ commands, before-and-after fixes, the mix.
 4. `uv run tools/build_mix.py` makes the mix (`out/mix/making_mix.wav`, stems, `report.json`).
 5. `node tools/export.js out/making_picture.mp4 --workers 4 --crf 18 --maxrate 12M --no-audio` renders the drawn picture;
    `python3 tools/inserts.py out/making_picture.mp4 out/making_picture_inserts.mp4 --crf 18 --maxrate 12M` lays the film
-   clips into their screens.
+   clips into their screens, all 56 in one encode (about 13 minutes on four cores; `--batch N` splits it).
 6. Mux: `ffmpeg -i out/making_picture_inserts.mp4 -i out/mix/making_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k
    -ar 48000 -shortest -movflags +faststart out/how_we_make_films_1080p.mp4`.
 
