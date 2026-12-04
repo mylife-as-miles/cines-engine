@@ -2,7 +2,8 @@
 
   python3 tools/inserts.py PICTURE.mp4 OUT.mp4 [--crf 18] [--maxrate 12M]
 Each insert's source is cut from srcIn for its span, scaled to fill its rect (cropped to its aspect), and overlaid for
-exactly t0..t1. Done in batches of 12 inserts per ffmpeg pass so no command grows too large. Picture only (no sound):
+exactly t0..t1. Done in one ffmpeg pass (the filter graph goes in a script file, so the command stays short; one encode
+keeps the picture at a single generation). --batch N splits it into passes of N inserts if memory runs short. Picture only (no sound):
 the inserts' sound is placed by the mix.
 """
 import json, os, subprocess, sys
@@ -19,9 +20,10 @@ def main():
     I = [dict(it, t1=min(it['t1'], plen)) for it in I if it['t0'] < plen - 0.05]      # a partial render takes only its own inserts
     if not I:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pic, '-c', 'copy', out], check=True); print('no inserts in this span; copied'); return
-    cur = pic; tmp = []
-    for k in range(0, max(1, len(I)), 12):
-        batch = I[k:k + 12]
+    B = int(a[a.index('--batch') + 1]) if '--batch' in a else len(I)
+    cur = pic
+    for k in range(0, max(1, len(I)), B):
+        batch = I[k:k + B]
         if not batch:
             break
         inputs, f, last = ['-i', cur], [], '[0:v]'
@@ -34,13 +36,16 @@ def main():
                      f"setpts=PTS-STARTPTS+{it['t0']:.4f}/TB[c{j}]")
             f.append(f"{last}[c{j}]overlay={x}:{y}:enable='between(t,{it['t0']:.4f},{it['t1'] - 1 / 48:.4f})':eof_action=pass[v{j}]")
             last = f'[v{j}]'
-        dst = out if k + 12 >= len(I) else os.path.join(os.path.dirname(out), f'_inserts_pass{k // 12}.mp4')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(f), '-map', last, '-c:v', 'libx264', '-preset', 'medium',
+        dst = out if k + B >= len(I) else os.path.join(os.path.dirname(out), f'_inserts_pass{k // B}.mp4')
+        fscript = os.path.join(os.path.dirname(os.path.abspath(out)), f'_inserts_graph{k // B}.txt')
+        open(fscript, 'w').write(';\n'.join(f))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex_script', fscript, '-map', last, '-c:v', 'libx264', '-preset', 'medium',
                         '-tune', 'animation', '-crf', crf, *cap, '-pix_fmt', 'yuv420p', '-r', '24', dst], check=True)
+        os.remove(fscript)
         if cur != pic:
             os.remove(cur)
         cur = dst
-        print(f'pass {k // 12 + 1}: {len(batch)} inserts')
+        print(f'pass {k // B + 1}: {len(batch)} inserts')
     print('wrote', out)
 
 
