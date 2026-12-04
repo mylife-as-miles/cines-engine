@@ -374,18 +374,27 @@ def main():
     lines = json.load(open(os.path.join(ROOT, 'audio', 'vo', 'lines.json')))['lines']
     vpath = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
     vdur = sf.info(vpath).frames / sf.info(vpath).samplerate
+    T = vdur + MX['end_screen_s']                                    # the video: the narration and its end screen
+    empty = {'total': T, 'seqs': [], 'beds': [], 'cues': [], 'silences': [], 'ducks': []}
+    stale = None
     if os.path.exists(cs_path):
-        cs = normalise(json.load(open(cs_path))); T = cs['total']
+        cs = normalise(json.load(open(cs_path)))
+        if abs(cs['total'] - T) > 0.1:                               # made on another narration: its times cannot be trusted
+            stale = f"{os.path.relpath(cs_path, ROOT)} is {cs['total']:.2f} s long, the narration and end screen {T:.2f} s: ignored (run node tools/cuesheet.js)"
+            print('WARNING:', stale); cs = empty
     else:
-        cs = {'total': vdur + MX['end_screen_s'], 'seqs': [], 'beds': [], 'cues': [], 'silences': [], 'ducks': []}; T = cs['total']
+        cs = empty
     if nofx: cs['cues'] = []
     ip = os.path.abspath(A[A.index('--inserts') + 1]) if '--inserts' in A else os.path.join(ROOT, 'out', 'inserts.json')
-    inserts = json.load(open(ip))['inserts'] if os.path.exists(ip) else []
+    Ij = json.load(open(ip)) if os.path.exists(ip) else {'inserts': []}
+    if Ij.get('total') and abs(float(Ij['total']) - T) > 0.1:
+        raise SystemExit(f"{ip} is for a {Ij['total']:.2f} s video, the narration and end screen {T:.2f} s: run node tools/inserts.js")
+    inserts = Ij['inserts']
     for it in inserts:                                              # sources whose sound is never played
         if it.get('audio') and any(k in it['src'] for k in MX.get('never_play_audio_from', [])):
             it['audio'] = False; it['audio_refused'] = True
     N = int(round(T * SR)); nc = N // HOP + 1; tt = np.arange(nc) / RATE
-    report = {'cuesheet': os.path.relpath(cs_path, ROOT) if os.path.exists(cs_path) else None, 'effects_included': not nofx,
+    report = {'cuesheet': os.path.relpath(cs_path, ROOT) if (os.path.exists(cs_path) and not stale) else None, 'cuesheet_stale': stale, 'effects_included': not nofx,
               'inserts': os.path.relpath(ip, ROOT) if os.path.exists(ip) else None, 'total': T}
     os.makedirs(os.path.join(OUT, 'stems'), exist_ok=True)
 
@@ -435,6 +444,7 @@ def main():
         if nfi: env[:nfi] *= raised(nfi).astype(np.float32)
         if nfo: env[-nfo:] *= raised(nfo, False).astype(np.float32)
         seg *= (env * np.float32(undb(sp.get('gain_db', 0))))[:, None]
+        L_pre = lufs(seg) if (sp.get('lp_hz') or sp.get('hp_hz') or sp.get('shelf_db')) else None
         if sp.get('lp_hz'): seg = signal.sosfiltfilt(signal.butter(2, sp['lp_hz'], 'lowpass', fs=SR, output='sos'), seg, axis=0).astype(np.float32)
         if sp.get('hp_hz'): seg = signal.sosfiltfilt(signal.butter(1, sp['hp_hz'], 'highpass', fs=SR, output='sos'), seg, axis=0).astype(np.float32)
         if sp.get('shelf_db'):                                       # a high shelf (RBJ), zero-phase: half the gain each pass
@@ -442,6 +452,7 @@ def main():
             bq = np.array([A_ * ((A_ + 1) + (A_ - 1) * c_ + r_), -2 * A_ * ((A_ - 1) + (A_ + 1) * c_), A_ * ((A_ + 1) + (A_ - 1) * c_ - r_)])
             aq = np.array([(A_ + 1) - (A_ - 1) * c_ + r_, 2 * ((A_ - 1) - (A_ + 1) * c_), (A_ + 1) - (A_ - 1) * c_ - r_])
             seg = signal.filtfilt(bq / aq[0], aq / aq[0], seg, axis=0).astype(np.float32)
+        if L_pre is not None: seg *= np.float32(undb(L_pre - lufs(seg)))   # the colour changes, the loudness does not (the ducker sets that)
         i0 = int(round(a * SR)); i1 = min(N, i0 + n); music[i0:i1] += seg[: i1 - i0]
         u = float(sp.get('under_db', e.get('under_voice_db', MX['music_under_voice_db'])))
         under[int(a * RATE):int(b * RATE) + 1] = u

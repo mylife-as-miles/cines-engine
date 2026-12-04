@@ -63,7 +63,8 @@
      "src": 0.0,
      "snap": false,
      "fi": 1.2,
-     "why": "C01 the hook and C02 what you will get: the sly marimba from the take's very start (a soft music-box intro), led in very low under the title card that ends the cold open (1.55 s before \"Two films\", after the last D-Word line) and growing under the hook; full by \"Claude can't watch a film\"; one bed through the roadmap"
+     "why": "C01 the hook and C02 what you will get: the sly marimba from the take's very start (a soft music-box intro), led in very low under the title card that ends the cold open (1.55 s before \"Two films\", after the last D-Word line) and growing under the hook; full by \"Claude can't watch a film\"; one bed through the roadmap",
+     "under_db": 11.0
     },
     {
      "bed": "organ",
@@ -77,7 +78,8 @@
       "off": -0.05
      },
      "src": 2.25,
-     "why": "C03 what cines-engine is (a how chapter): the warm organ, guitar and tambourine, crossfaded in on a downbeat on \"cines-engine is one repository\"; it stops for \"Copy this\""
+     "why": "C03 what cines-engine is (a how chapter): the warm organ, guitar and tambourine, crossfaded in on a downbeat on \"cines-engine is one repository\"; it stops for \"Copy this\"",
+     "under_db": 12.7
     },
     {
      "bed": "steady",
@@ -91,7 +93,8 @@
       "off": -0.05
      },
      "src": 1.16,
-     "why": "C04 build your own (the recipe, a how chapter): the steady fingerpicked guitar and kalimba from its soft start, on a downbeat on \"Want your own?\"; out for \"If you copy one step, copy the last\""
+     "why": "C04 build your own (the recipe, a how chapter): the steady fingerpicked guitar and kalimba from its soft start, on a downbeat on \"Want your own?\"; out for \"If you copy one step, copy the last\"",
+     "under_db": 11.7
     },
     {
      "bed": "sly",
@@ -104,7 +107,8 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "why": "C05 the Weight of Heaven story: the sly bed again, from where it stopped after C02 (new bars), on a downbeat on \"Now the first film\""
+     "why": "C05 the Weight of Heaven story: the sly bed again, from where it stopped after C02 (new bars), on a downbeat on \"Now the first film\"",
+     "under_db": 12.6
     },
     {
      "bed": "steady",
@@ -117,7 +121,8 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "why": "C06 look and camera: the steady bed, carried on from C04"
+     "why": "C06 look and camera: the steady bed, carried on from C04",
+     "under_db": 12.9
     },
     {
      "bed": "organ",
@@ -130,7 +135,8 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "why": "C07 references: the warm organ, carried on from C03"
+     "why": "C07 references: the warm organ, carried on from C03",
+     "under_db": 11.8
     },
     {
      "bed": "sly",
@@ -143,7 +149,8 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "why": "C08 the auteur prompt"
+     "why": "C08 the auteur prompt",
+     "under_db": 11.5
     },
     {
      "bed": "steady",
@@ -156,7 +163,8 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "why": "C09 generating the takes: the steady bed"
+     "why": "C09 generating the takes: the steady bed",
+     "under_db": 12.5
     },
     {
      "bed": "organ",
@@ -169,7 +177,8 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "why": "C10 edit, grade, sound: the live-action story ends on the organ; it stops under \"so you won't hear them here\" (the sequence's silence) and comes back on a downbeat"
+     "why": "C10 edit, grade, sound: the live-action story ends on the organ; it stops under \"so you won't hear them here\" (the sequence's silence) and comes back on a downbeat",
+     "under_db": 11.7
     },
     {
      "bed": "cheeky",
@@ -183,7 +192,7 @@
       "off": -0.05
      },
      "src": 0.0,
-     "under_db": 12.9,
+     "under_db": 12.4,
      "why": "C11 the D-Word story (Hell is an office): the lightest take enters for the first time, from its start, on a downbeat on \"The second film\"; the D-Word chapters sit 1 dB lower than the how chapters"
     },
     {
@@ -197,7 +206,7 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "under_db": 13.0,
+     "under_db": 13.2,
      "why": "C12 the 2D look and its references"
     },
     {
@@ -211,7 +220,7 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "under_db": 12.9,
+     "under_db": 12.8,
      "why": "C13 the takes in CapCut"
     },
     {
@@ -225,7 +234,7 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "under_db": 13.0,
+     "under_db": 13.2,
      "why": "C14 the free clean-up"
     },
     {
@@ -239,7 +248,7 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "under_db": 12.9,
+     "under_db": 13.7,
      "why": "C15 sound for the D-Word: the cheeky bed; it stops wherever the film's own sound plays"
     },
     {
@@ -299,7 +308,7 @@
       }
      },
      "src": 58.08,
-     "under_db": 11.4,
+     "under_db": 11.3,
      "shelf_db": 2.0,
      "shelf_hz": 5000,
      "why": "C23 the game trailer: brighter, with more drive: the cheeky bed from its fullest section (the bouncy guitar and talking drum, from 58.1 s of the take), 1.5 dB nearer the voice than the D-Word chapters and 2 dB brighter above 5 kHz"
@@ -314,7 +323,8 @@
       "ch": "C18",
       "off": -0.05
      },
-     "why": "C17 how Claude listens: the sly bed (its steady full section), carried on; crossfades into C18"
+     "why": "C17 how Claude listens: the sly bed (its steady full section), carried on; crossfades into C18",
+     "under_db": 11.4
     },
     {
      "bed": "organ",
@@ -327,7 +337,8 @@
       "at": "Copy this",
       "off": -0.05
      },
-     "why": "C18 skills, agents, reviews: the warm organ, crossfaded in from the sly bed; out for \"Copy this\""
+     "why": "C18 skills, agents, reviews: the warm organ, crossfaded in from the sly bed; out for \"Copy this\"",
+     "under_db": 12.8
     },
     {
      "bed": "steady",
@@ -351,9 +362,11 @@
       "off": -0.05
      },
      "until": "END",
-     "why": "C20 cost and what we would keep, C21 the end card and the 8 s end screen: the closing take, aligned so its final chord lands about 3.2 s into the end screen and rings out to the last frame"
+     "why": "C20 cost and what we would keep, C21 the end card and the 8 s end screen: the closing take, aligned so its final chord lands about 3.2 s into the end screen and rings out to the last frame",
+     "under_db": 13.7
     }
-   ]
+   ],
+   "under_db_note": "under_db per segment: the ducker's distance under the voice, calibrated from a measured mix so each chapter's music sits about 15 dB under the voice in 3 s windows (16 under the D-Word chapters, 15.5 under the documentary, 14.5 under the game trailer, 19 under 'Where it falls short'). The figure differs from the result because the ducker reads the music's louder 1 s level and the voice as mono."
   },
   "crickets_loop": {
    "file": "crickets_loop",
@@ -1952,6 +1965,12 @@
    "rel_db": -21,
    "align": "start",
    "class": "pop"
+  },
+  "check": {
+   "file": "grow",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop"
   }
  },
  "cues_added_here": [
@@ -2299,6 +2318,7 @@
   }
  ],
  "cues_why": {
-  "silent_click": "A rocker switch flicked (C10: \"Osita paused the film\"), a story effect 14 dB under. In C04 the sequence ticks each of the twelve recipe steps: there it is the small synth click instead, 25 dB under the voice (a pop: felt more than heard). keep_every 2 would thin it to six."
+  "silent_click": "A rocker switch flicked (C10: \"Osita paused the film\"), a story effect 14 dB under. In C04 the sequence ticks each of the twelve recipe steps: there it is the small synth click instead, 25 dB under the voice (a pop: felt more than heard). keep_every 2 would thin it to six.",
+  "check": "A check mark landing on a list: the three round rising plucks (E-flat5, G5, B-flat5) of grow, 21 dB under the voice."
  }
 }
