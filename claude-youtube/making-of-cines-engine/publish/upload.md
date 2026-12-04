@@ -13,7 +13,7 @@ The first two lines show above the fold:
 ```
 Two films, one film-maker, and Claude: a live-action film made in six days (on hold) and a cartoon comedy made in 29 hours (finished).
 Here is the whole workflow: the handbook, the prompts, the references, the takes, the clean-up, the sound, and how to build your own.
-Then two more kinds of film from the same engine: a documentary built in Blender, and a game trailer made in code.
+Then more from the same engine: a documentary built in Blender, a game trailer and three short films made in code, a narrated story series, motion graphics, and how to teach Claude a style from a video.
 
 Osita Miles wrote both stories and made every call. Claude wrote the prompts, built the tools, and did the cleaning, mixing and checking, from a handbook it is taught after every film (cines-engine).
 
@@ -27,7 +27,7 @@ What you can copy:
 • Measure the sound, but the author's ear has the last word: send one test line before you pay.
 • After every film, teach the handbook what you learned.
 
-How this video was made: animated in code (the engine, the cartoon kits and every sequence are scripts) with the real material from the two films shown on screens inside it. The narration is Google Gemini text-to-speech (voice Leda). The music is five takes made with Google Lyria 3.5 for this series. The effects are made in code, rendered with earshot or Stable Audio, or CC0 recordings from Freesound (list in the production folder). The clips play with the films' own sound.
+How this video was made: animated in code (the engine, the cartoon kits and every sequence are scripts) with the real material from the films shown on screens inside it. The narration is Google Gemini text-to-speech (voice Leda). The music is five takes made with Google Lyria 3.5 for this series. The effects are made in code, rendered with earshot or Stable Audio, or CC0 recordings from Freesound (list in the production folder). The clips play with the films' own sound.
 
 The Weight of Heaven and The D-Word: written and directed by Osita Miles.
 ```

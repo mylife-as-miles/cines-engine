@@ -1,24 +1,28 @@
 0:00 Two films
 0:11 The hook
 0:47 What you'll get
-1:14 What cines-engine is
-2:14 Build your own
-3:36 The Weight of Heaven: the story
-4:22 Look and camera
-5:36 References
-6:39 The auteur prompt
-7:37 Generating the takes
-8:37 Edit, grade and sound
-9:23 The D-Word: the story
-10:12 A 2D look, and the references
-11:15 Takes in CapCut
-11:59 The free clean-up
-13:05 Sound for the D-Word
-14:22 The voice experiment
-15:11 A documentary built in Blender
-16:47 A game trailer in code
-18:21 How Claude listens and makes sound
-19:34 Skills, agents and reviews
-20:22 Where it falls short
-20:59 Cost, and what we'd keep
-21:31 End card
+1:19 What cines-engine is
+2:19 Build your own
+3:41 The Weight of Heaven: the story
+4:28 Look and camera
+5:41 References
+6:44 The auteur prompt
+7:42 Generating the takes
+8:42 Edit, grade and sound
+9:28 The D-Word: the story
+10:17 A 2D look, and the references
+11:20 Takes in CapCut
+12:04 The free clean-up
+13:10 Sound for the D-Word
+14:28 The voice experiment
+15:16 A documentary built in Blender
+16:52 A game trailer in code
+18:26 Animated shorts made in code
+20:15 A narrated story series
+21:35 Motion graphics
+22:55 Teach Claude a style from a video
+24:13 How Claude listens and makes sound
+25:26 Skills, agents and reviews
+26:15 Where it falls short
+26:52 Cost, and what we'd keep
+27:23 End card

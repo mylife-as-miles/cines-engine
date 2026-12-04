@@ -23,7 +23,7 @@ and teaching Claude a style from a video): see `design/OUTLINE.md`.
 4. `uv run tools/build_mix.py` makes the mix (`out/mix/making_mix.wav`, stems, `report.json`).
 5. `node tools/export.js out/making_picture.mp4 --workers 4 --crf 18 --maxrate 12M --no-audio` renders the drawn picture;
    `python3 tools/inserts.py out/making_picture.mp4 out/making_picture_inserts.mp4 --crf 18 --maxrate 12M` lays the film
-   clips into their screens, all 56 in one encode (about 13 minutes on four cores; `--batch N` splits it).
+   clips into their screens, all 57 in one encode (about 13 minutes on four cores; `--batch N` splits it).
 6. Mux: `ffmpeg -i out/making_picture_inserts.mp4 -i out/mix/making_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k
    -ar 48000 -shortest -movflags +faststart out/how_we_make_films_1080p.mp4`.
 
