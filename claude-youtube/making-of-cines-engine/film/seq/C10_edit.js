@@ -47,25 +47,26 @@
       S.cue('silent_click', T.paused, { x: 960 }); S.cue('lid_creak', T.later + 0.6, { x: 900 }); S.cue('vault_clunk', T.waits + 0.4, { x: 900 });
     },
     shots: [
-      { at: T.open, name: 'thirty recorded cuts stack like cards, I_bell v1 to film v32; the cut script beside them', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04, x: 700, y: 560 },
+      { at: T.open, name: 'thirty recorded cuts stack like cards, I_bell v1 to film v32; the cut script beside them, its recipe lit (v32 = v31 + Q14)', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 700, y: 560 },
         draw(c) {
           MKB.bg(c, BG); const g = c.g, t = c.t;
           const n = Math.floor(clamp((t - T.open - 0.4) / 3.2, 0, 1) * CUTS.length + 1e-6);
           for (let i = 0; i < n; i++) { const top = i === n - 1, x = 130 + i * 12, y = 330 + i * 11;
             MKB.rr(g, x, y, 560, 300, 18); MKB.ink(g, top ? '#FFFFFF' : (i % 2 ? '#F3EDE2' : '#E9E1D2'), 3.4);
-            if (top) { MKB.text(g, CUTS[i], x + 280, y + 120, { px: 72, weight: 900, color: i === CUTS.length - 1 ? '#C0562A' : '#2D3340' }); MKB.text(g, 'script + edit list', x + 280, y + 210, { px: 40, weight: 800, color: '#6A7180' }); } }
+            if (top) { MKB.text(g, CUTS[i], x + 280, y + 120, { px: 72, weight: 900, color: i === CUTS.length - 1 ? '#C0562A' : '#2D3340' }); MKB.text(g, 'script + edit list', x + 280, y + 210, { px: 48, weight: 800, color: '#6A7180' }); } }
           MKB.text(g, n + ' cuts', 500, 230, { px: 80, weight: 900, color: '#FFFFFF', outline: true, a: seg(t, T.open + 2.0, T.open + 2.3) });
-          MK.term(g, 1110, 250, 750, 600, { title: 'the cut script · v32', px: 32, typed: (t - T.open - 0.8) * 44, lines: ['Cut v32: cut v31, then Q14,', 'the fleet comes down, playing', 'whole; …', 'Editing only: every picture is', 'from takes the film already has.', '', 'the fleet comes down  take Q14B …', 'the ports             take Q14A …', 'the signal            take Q14E …', 'the gunners at the port  …'] });
-          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Edit, grade and sound', { x: 960, y: 140, scale: 0.6 });
+          MK.term(g, 1110, 300, 750, 560, { title: 'the cut script · v32', px: 34, typed: (t - T.open - 0.8) * 44, lines: [{ text: 'Cut v32: cut v31, then Q14,', lit: true }, 'the fleet comes down, playing', 'whole; …', 'Editing only: every picture is', 'from takes the film already has.', '', 'the fleet comes down  take Q14B …', 'the ports             take Q14A …', 'the signal            take Q14E …'] });
+          const rb = MKB.slide(t, T.rebuilt + 0.25, 0.4, 40); if (rb.on) { g.save(); g.globalAlpha *= rb.a; MK.chip(g, 'v32 = v31 + Q14', 1485, 930 + rb.d, { px: 56, color: '#C0562A' }); g.restore(); }   // the lit line, enlarged: how a version is rebuilt
+          STAGE.chapterCard(c, T.open + 0.05, T.open + 2.0, 'Edit, grade and sound');
         } },
       { at: T.fixes, name: 'many fixes were free: the stray man painted out (Q03A take 2, before and after)', in: { type: 'slide', dir: 'left' }, push: { from: 1.0, to: 1.03, x: 960, y: 450 },
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t;
           MKB.photo(g, 'b_paint_before', 90, 200, 820, 352, { rot: -1 }); MK.chip(g, 'AS GENERATED', 500, 640, { px: 48, color: '#5B616C' });
           const k = seg(t, T.stray + 0.2, T.stray + 0.6); if (k > 0) { g.save(); g.globalAlpha *= k; g.beginPath(); g.ellipse(385, 486, 60, 80, 0, 0, 7); g.lineWidth = 7; g.strokeStyle = '#D9443B'; g.stroke(); g.restore(); }
-          const sl = MKB.slide(t, T.stray + 0.6, 0.45, 60);
+          const sl = MKB.slide(t, T.painted, 0.45, 60);
           MKB.photo(g, 'b_paint_after', 1010, 200 + sl.d, 820, 352, { rot: 1, a: sl.a }); if (sl.on) { g.save(); g.globalAlpha *= sl.a; MK.chip(g, 'PAINTED OUT', 1420, 640, { px: 48, color: '#4FA866' }); g.restore(); }
-          const tg = MKB.slide(t, T.fixes + 0.3, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.95, '$0', 'fixed in code', { a: tg.a, rot: -2 });
+          const tg = MKB.slide(t, T.free, 0.4, 100); if (tg.on) MKB.tag(g, 960, 880 + tg.d, 0.95, '$0', 'fixed in code', { a: tg.a, rot: -2 });
         } },
       { at: T.cloud, name: 'a frozen cloud made to drift: the cloud bank behind the tower, before and after (picture only), its measured drift', in: 'cut',
         clips: [{ name: 'b_cloud_before_v', rect: [330, 110, 520, 638], srcIn: 0.0, audio: false }, { name: 'b_cloud_after_v', rect: [1070, 110, 520, 638], srcIn: 0.0, audio: false }],
@@ -75,20 +76,16 @@
           MK.chip(g, 'FROZEN · 0 px a second', 590, 840, { px: 48, color: '#5B616C' }); MK.chip(g, 'DRIFTING · +4 px a second', 1330, 840, { px: 48, color: '#4FA866' });   // the cloud bank's drift, tracked (edit/film_v15.md)
           MKB.text(g, '→', 960, 430, { px: 110, weight: 900, color: '#FFFFFF', outline: true });
         } },
-      { at: T.grade, name: 'the grade: the board, then one frame (her seal) in three bands, one look each; built in code; no other film\'s frames', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 480 },
+      { at: T.grade, name: 'the grade: the same crop of her seal three times, one look each (Orison White, Bell Iron, Illuminated Vellum); on "code" each look\'s --look flag', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 480 },
         draw(c) {
-          MKB.bg(c, BG); const g = c.g, t = c.t;
-          const sw = seg(t, T.grade + 1.0, T.grade + 1.5, 'inOutCubic'), fx = 202, fy = 150, fw = 1516, fh = 660;
-          if (sw < 1) MKB.photo(g, 'b_look', 120, 160, 1680, 1680 * 954 / 2000, { border: 12, a: 1 - sw });
-          if (sw > 0) { g.save(); g.globalAlpha *= sw;
-            MKB.rr(g, fx - 14 + 10, fy - 14 + 12, fw + 28, fh + 28, 6); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); MKB.rr(g, fx - 14, fy - 14, fw + 28, fh + 28, 6); MKB.ink(g, '#FFFFFF', 3.4);
-            ['b_seal_or', 'b_seal_bi', 'b_seal_ve'].forEach((n, i) => { const im = MK.img[n]; if (!im) return; g.drawImage(im, im.width * i / 3, 0, im.width / 3, im.height, fx + fw * i / 3, fy, fw / 3, fh); });
-            g.fillStyle = '#FFFFFF'; [1, 2].forEach(i => { g.fillRect(fx + fw * i / 3 - 4, fy, 8, fh); });
-            g.strokeStyle = MKB.INK; g.lineWidth = 2.6; g.strokeRect(fx, fy, fw, fh); g.restore(); }
-          [['ORISON WHITE'], ['BELL IRON'], ['ILLUMINATED', 'VELLUM']].forEach((nm, i) => { const k = MKB.slide(t, T.grade + 1.3 + i * 0.3, 0.35, 40); if (!k.on) return;
-            nm.forEach((ln, j) => MKB.text(g, ln, fx + fw * (i + 0.5) / 3, 878 + j * 62 + k.d, { px: 56, weight: 900, color: '#FFFFFF', outline: true, a: k.a })); });
-          const cd = MKB.slide(t, T.code - 0.1, 0.4, -40); if (cd.on) { g.save(); g.globalAlpha *= cd.a; MK.chip(g, 'BUILT IN CODE', 520, 150 + cd.d, { px: 48, color: '#3A8594' }); g.restore(); }
-          const m = MKB.slide(t, T.matched, 0.4, -40); if (m.on) { g.save(); g.globalAlpha *= m.a; const r = MK.chip(g, 'NO OTHER FILM\'S FRAMES', 1400, 150 + m.d, { px: 48, color: '#5B616C' }); MKB.icon(g, 'cross', r.x - 6, 150 + m.d, 0.85); g.restore(); }
+          MKB.bg(c, BG); const g = c.g, t = c.t; const PW = 540, PH = Math.round(540 * 432 / 496), PY = 120;
+          LOOKS.forEach(([im, nm, flag], i) => { const x = 110 + i * (PW + 40), cx = x + PW / 2;
+            const p = MKB.slide(t, [T.grade + 0.1, T.three, T.looksW][i], 0.4, 50); if (!p.on) return;
+            MKB.photo(g, im, x, PY + p.d, PW, PH, { border: 10, a: p.a, crop: [250 / 992, 0, 496 / 992, 1] });   // the same crop (the seal) in each look
+            nm.forEach((ln, j) => MKB.text(g, ln, cx, PY + PH + 70 + j * 62 + p.d, { px: 56, weight: 900, color: '#FFFFFF', outline: true, a: p.a }));
+            const f = MKB.slide(t, T.codeW + i * 0.15, 0.35, 30); if (!f.on) return;
+            g.save(); g.globalAlpha *= f.a; MKB.rr(g, cx - 230, 812 + f.d, 460, 86, 14); MKB.ink(g, '#1F232B', 3.4);
+            MKB.text(g, flag, cx, 857 + f.d, { px: 48, weight: 700, color: '#F2C37A', font: "'DejaVu Sans Mono', monospace" }); g.restore(); });
         } },
       { at: T.sound, name: 'the video model\'s own sound (a take\'s waveform) greys to a guide', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 640 },
         draw(c) {
@@ -99,53 +96,66 @@
           MK.chip(g, 'THE TAKE\'S OWN SOUND', 960, 840, { px: 48, color: '#5B616C' });
           if (gr > 0.5) { g.save(); g.globalAlpha *= seg(t, T.guide + 0.2, T.guide + 0.5); MK.chip(g, 'GUIDE', 960, 655, { px: 64, color: '#EC9547' }); g.restore(); }
         } },
-      { at: T.asked, name: 'effects made locally with Stable Audio: the 25 of cut v9 drop in as their waveforms', in: { type: 'slide', dir: 'up' },
+      { at: T.asked, name: 'the author asks for effects made locally (a note on their chair); the 25 of cut v9 drop in as their waveforms; Stable Audio, $0', in: { type: 'slide', dir: 'up' },
         draw(c) {
-          MKB.bg(c, BG2); const g = c.g, t = c.t; let n = 0;
-          SFX.forEach((s, i) => { const k = seg(t, T.asked + 0.4 + i * 0.12, T.asked + 0.7 + i * 0.12, 'outCubic'); if (k <= 0) return; n++;
-            const x = 70 + (i % 5) * 360, y = 220 + Math.floor(i / 5) * 150 - (1 - k) * 60;
-            g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); MKB.rr(g, x, y, 340, 130, 12); MKB.ink(g, '#14171C', 3); MKB.wave(g, 'b_wf_' + s, x + 10, y + 10, 320, 110); g.restore(); });
-          const sa = MKB.slide(t, T.stable - 0.05, 0.4, -40); if (sa.on) { g.save(); g.globalAlpha *= sa.a; MK.chip(g, 'STABLE AUDIO · LOCAL · FREE', 960, 125 + sa.d, { px: 48, color: '#3A8594' }); g.restore(); }
+          MKB.bg(c, BG2); const g = c.g, t = c.t;
+          MK.chair(g, 200, 1012, 0.5, { note: seg(t, T.asked + 0.8, T.asked + 1.2) });   // the ask is the author's: their note lands on their chair
+          SFX.forEach((s, i) => { const k = seg(t, T.effects + i * 0.07, T.effects + 0.3 + i * 0.07, 'outCubic'); if (k <= 0) return;
+            const x = 390 + (i % 5) * 296, y = 210 + Math.floor(i / 5) * 150 - (1 - k) * 60;
+            g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); MKB.rr(g, x, y, 280, 130, 12); MKB.ink(g, '#14171C', 3); MKB.wave(g, 'b_wf_' + s, x + 10, y + 10, 260, 110); g.restore(); });
+          const sa = MKB.slide(t, T.stable - 0.05, 0.4, -40); if (sa.on) { g.save(); g.globalAlpha *= sa.a; MK.chip(g, 'STABLE AUDIO · $0', 1122, 128 + sa.d, { px: 52, color: '#3A8594' }); g.restore(); }
         } },
-      { at: T.made, name: '25, each with the ear model\'s verdict (22 pass, 3 fail); the bell landing lit and its verdict typed', in: 'cut', push: { from: 1.0, to: 1.04, x: 1200, y: 480 },
+      { at: T.made, name: '25, each checked by the ear model (22 pass, 3 fail); the bell landing lit: what was asked for (its prompt) and what the ear model heard it as', in: 'cut', push: { from: 1.0, to: 1.02, x: 1200, y: 480 },
         draw(c) {
           MKB.bg(c, BG2); const g = c.g, t = c.t; const FAIL = ['crows_burst', 'bell_ram_clang', 'applause_gloved_vast'], LIT = 'bell_landing_big';
-          SFX.forEach((sn, i) => { const x = 80 + (i % 5) * 160, y = 200 + Math.floor(i / 5) * 124, lit = sn === LIT;
-            MKB.rr(g, x, y, 150, 100, 10); MKB.ink(g, '#14171C', lit ? 0 : 3); if (lit) { MKB.rr(g, x - 6, y - 6, 162, 112, 12); g.lineWidth = 7; g.strokeStyle = '#EC9547'; g.stroke(); }
+          const lk = seg(t, T.made + 0.4, T.made + 0.7);
+          SFX.forEach((sn, i) => { const x = 120 + (i % 5) * 160, y = 200 + Math.floor(i / 5) * 124, lit = sn === LIT;
+            MKB.rr(g, x, y, 150, 100, 10); MKB.ink(g, '#14171C', 3); if (lit && lk > 0) { g.save(); g.globalAlpha *= lk; MKB.rr(g, x - 7, y - 7, 164, 114, 13); g.lineWidth = 8; g.strokeStyle = '#EC9547'; g.stroke(); g.restore(); }
             MKB.wave(g, 'b_wf_' + sn, x + 6, y + 8, 138, 84);
-            const k = seg(t, T.ear + i * 0.03, T.ear + 0.25 + i * 0.03); if (k > 0) MKB.icon(g, FAIL.includes(sn) ? 'cross' : 'check', x + 138, y + 10, 0.5 * k); });
-          const ok = seg(t, T.ear + 0.9, T.ear + 1.2); if (ok > 0) { g.save(); g.globalAlpha *= ok; MK.chip(g, '22 PASS · 3 FAIL', 470, 870, { px: 48, color: '#5B616C' }); g.restore(); }
-          MKB.text(g, '25', 470, 930 - 140 * ok, { px: 150, weight: 900, color: '#FFFFFF', outline: true, a: 1 - ok });
-          MK.term(g, 940, 190, 920, 600, { title: 'the ear model', px: 40, typed: (t - T.made - 0.1) * 80, lines: ['the bell landing:', '', '"An enormous bronze bell', ' weighing many tons dropping', ' onto a massive oak beam …"', '', { text: '98 %   pass', color: '#7CE38B' }] });
+            const k = seg(t, T.checked + i * 0.02, T.checked + 0.25 + i * 0.02); if (k > 0) MKB.icon(g, FAIL.includes(sn) ? 'cross' : 'check', x + 138, y + 10, 0.5 * k); });
+          MKB.text(g, '25', 515, 930, { px: 150, weight: 900, color: '#FFFFFF', outline: true, a: 1 - seg(t, T.checked, T.checked + 0.25) });
+          const ok = seg(t, T.checked + 0.65, T.checked + 0.9); if (ok > 0) { g.save(); g.globalAlpha *= ok; MK.chip(g, '22 PASS · 3 FAIL', 515, 900, { px: 60, color: '#5B616C' }); g.restore(); }
+          // what was asked for: the prompt, on a paper card (orange-edged, like the lit tile)
+          const ak = MKB.slide(t, T.made + 0.5, 0.4, 50); if (ak.on) { g.save(); g.globalAlpha *= ak.a; const ax = 960, ay = 130 + ak.d, aw = 870, lines = MKB.wrap(g, ASKED, aw - 80, 48, 700), ah = 140 + lines.length * 62;
+            MKB.rr(g, ax, ay, aw, ah, 18); MKB.ink(g, '#FFF6E6', 4.6); MKB.rr(g, ax, ay, aw, ah, 18); g.lineWidth = 5; g.strokeStyle = '#EC9547'; g.stroke();
+            MKB.text(g, 'ASKED FOR', ax + 40, ay + 56, { px: 48, weight: 900, color: '#8A6A3C', align: 'left' });
+            lines.forEach((ln, j) => MKB.text(g, ln, ax + 40, ay + 124 + j * 62, { px: 48, weight: 700, color: '#2D3340', align: 'left' })); g.restore(); }
+          // what it was heard as: the ear model's own words, lit, in the terminal
+          const ek = seg(t, T.earW - 0.1, T.earW + 0.15);
+          if (ek > 0) MK.term(g, 960, 560, 870, 340, { k: ek, title: 'the ear model', px: 48, typed: (t - T.earW - 0.05) * 95, lines: [{ text: 'heard as:', color: '#9AA3B2' }, { text: 'a colossal weight landing', lit: true }, { text: '98 %  ·  pass', color: '#7CE38B' }] });
         } },
-      { at: T.lyria, name: 'the song and the string theme: silent sleeves, NOT CLEARED; the mix goes quiet', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.03, x: 960, y: 500 },
+      { at: T.songW, name: 'the song and the string theme: silent sleeves, NOT CLEARED; the mix goes quiet', in: 'cut', push: { from: 1.0, to: 1.03, x: 960, y: 500 },
         draw(c) {
           MKB.bg(c, '#E9DCC4'); const g = c.g, t = c.t;
-          const a = MKB.slide(t, T.lyria + 0.1, 0.45, 80), b = MKB.slide(t, T.lyria + 1.0, 0.45, 80);
+          const a = MKB.slide(t, T.songW, 0.45, 80), b = MKB.slide(t, T.string, 0.45, 80);
           g.save(); g.globalAlpha *= a.a; MKB.sleeve(g, 520, 470 + a.d, 1.0, { label: 'THE SONG', rot: -0.04 }); g.restore();
           if (b.on) { g.save(); g.globalAlpha *= b.a; MKB.sleeve(g, 1300, 470 + b.d, 1.0, { label: 'STRING THEME', rot: 0.04, color: '#D7E3E8', disc: '#3A8594' }); g.restore(); }
           STAGE.stamp(c, 960, 880, T.cleared + 0.1, 'NOT CLEARED', { size: 90, rot: -0.06 });
         } },
-      { at: T.toy, name: 'the cut so far runs into the toy wide (picture only) and pauses: 5:15 of a planned 6:40',
+      { at: T.toy, name: 'the cut so far runs into the toy wide (picture only); a cursor rises from the author\'s chair and pauses it: 5:15 of a planned 6:40',
         clips: [{ name: 'b_sofar_v', rect: [160, 90, 1600, 697], srcIn: 312.4, audio: false, to: T.paused - T.toy + 0.1 }],
         draw(c) {
           MKB.bg(c, DARK); const g = c.g, t = c.t;
           MKB.monitor(c, c.shot.clips[0], t > T.paused ? 'b_sofar' : 'b_v32end');
-          MKB.progress(g, 160, 860, 1600, 315.2 / 400, { left: '5:15', right: '6:40', leftColor: '#FFFFFF' });
+          MKB.progress(g, 160, 860, 1340, 315.2 / 400, { left: '5:15', right: '6:40', leftColor: '#FFFFFF' });
+          const pool = g.createRadialGradient(1690, 1014, 10, 1690, 1014, 200); pool.addColorStop(0, 'rgba(255,255,255,0.42)'); pool.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = pool; g.beginPath(); g.ellipse(1690, 1016, 200, 52, 0, 0, 7); g.fill();
+          const CH = MK.chair(g, 1690, 1022, 0.36, {});   // the author's chair, lit in the dark room: the pause is theirs
           const st = FILM.pop(t, T.paused + 0.1, 0.3); if (st.on) GFX.at(g, 960, 438, st, q => MKB.icon(q, 'pause', 0, 0, 1.4));
+          MK.cursorTap(g, 1010, 488, t, T.paused, { lead: 0.9, hold: T.later - T.paused - 0.4, dx: CH.back[0] - 1010, dy: CH.back[1] - 488, s: 1.2, color: '#FFE08A' });
         } },
-      { at: T.later, name: 'the studio: the reel goes into its can on the desk, the lid on (cut 32); the can goes up onto the shelf; you watch', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
+      { at: T.later, name: 'the studio: on "later" the author\'s note lands on their chair; the reel goes into its can, the lid on, the can up onto the shelf (CUT 32 · 5:15); you look up at it', in: { type: 'slide', dir: 'up' }, push: { from: 1.0, to: 1.03, x: 900, y: 560 },
         draw(c) {
-          const g = c.g, t = c.t, up = seg(t, T.waits + 1.15, T.waits + 1.85, 'inOutCubic'), landed = up >= 1;
-          const A = MK.studio(c, { shelf: true, desk: true, chair: true, shelfCan: landed });
-          const lid = seg(t, T.waits + 0.1, T.waits + 0.5, 'inQuad'), drop = seg(t, T.later + 0.2, T.later + 0.9, 'outCubic');
-          const cs = lerp(0.75, 0.2, up), cx = lerp(620, A.shelf.x + A.shelf.w - 18 - 268 * 0.2, up), base = lerp(A.desk.y, A.shelf.y, up) - Math.sin(up * Math.PI) * 120;
+          const g = c.g, t = c.t, up = seg(t, T.waits + 0.4, T.waits + 1.0, 'inOutCubic'), landed = up >= 1, CS = 0.42, SW = 730;
+          const A = MK.studio(c, { shelf: { w: SW }, book: true, desk: true, chair: { note: seg(t, T.laterW, T.laterW + 0.4) }, shelfCan: landed ? { s: CS } : false });
+          const lid = seg(t, T.waits + 0.05, T.waits + 0.4, 'inQuad'), drop = seg(t, T.later + 0.2, T.later + 0.9, 'outCubic');
+          const cs = lerp(0.75, CS, up), cx = lerp(620, A.shelf.x + A.shelf.w - 18 - 268 * CS, up), base = lerp(A.desk.y, A.shelf.y, up) - Math.sin(up * Math.PI) * 120;
           if (!landed) MK.filmCan(g, cx, base, cs, { base: true, reel: 1, lid, label: lid > 0.9 ? undefined : null });
           if (lid < 0.05) { g.save(); g.translate(620, lerp(260, A.desk.y - 120, drop)); g.scale(0.75, 0.75 * lerp(1, 0.3, drop)); g.beginPath(); g.arc(0, 0, 170, 0, 7); MKB.ink(g, '#2D3340', 4.6);
             for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + t; g.beginPath(); g.arc(Math.cos(a) * 95, Math.sin(a) * 95, 36, 0, 7); g.fillStyle = '#B8BEC6'; g.fill(); } g.beginPath(); g.arc(0, 0, 26, 0, 7); g.fillStyle = '#B8BEC6'; g.fill(); g.restore(); }
-          MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: up > 0 ? 'point' : 'stand', expr: up > 0.5 ? 'hopeful' : 'polite', look: up > 0 ? [1, -0.6] : [1, 0.2], turn: 0.45 });
+          const lb = MKB.slide(t, T.thirty, 0.35, 30); if (lb.on) { g.save(); g.globalAlpha *= lb.a; MK.chip(g, 'CUT 32 · 5:15', A.shelf.x + A.shelf.w - 18 - 268 * CS, 372 + lb.d, { px: 56, color: '#5B616C' }); g.restore(); }   // the can's label, enlarged
+          MKB.hero(c, { x: A.hero.x, y: A.hero.y, s: A.hero.s, face: -1, pose: 'hands_clasped', expr: up > 0.5 ? 'hopeful' : 'polite', look: up > 0 ? [1, -0.7] : [1, 0.2], turn: 0.45 });
         } },
-      { at: T.copy, name: 'Copy this: the stray man painted out again, small: the take as it came, and edited for nothing', in: { type: 'wipe', dir: 'right' },
+      { at: T.copy, name: 'Copy this: the stray man painted out again, small: the take as it came, and edited for nothing', in: 'cut',
         draw(c) {
           MKB.bg(c, BG2); const g = c.g;
           MKB.photo(g, 'b_paint_before', 220, 170, 680, 292, { rot: -1.5 }); MK.chip(g, 'TAKE AS IT CAME', 560, 545, { px: 48, color: '#5B616C' });

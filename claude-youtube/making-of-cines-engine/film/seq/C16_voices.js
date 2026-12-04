@@ -156,13 +156,13 @@
       { at: T.copy, name: 'the studio: one test line, the old voice beside the new on the desk, a go button waiting by the author\'s chair; Copy this', push: { from: 1.0, to: 1.02, x: 900, y: 500 },
         draw(c) {
           const g = c.g, t = c.t;
-          MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: { x: 80, y: 760, w: 1200, floor: 975 }, chair: { x: 1480, y: 1012, s: 0.8, name: 'OSITA MILES' } });
+          MKC.studio(c, { shelf: true, book: true, shelfCan: true, desk: { x: 80, y: 760, w: 1200, floor: 975 }, chair: { x: 1660, y: 1012, s: 0.72 } });
           MKC.lineCard(g, 760, 400, { n: 'L41', who: 'STAN', line: '"Anything that needs doing?"', w: 1000, h: 200, px: 54, lineY: 120, k: seg(t, T.copy + 0.2, T.copy + 0.55) });
           const a = MKC.slideIn(t, T.beside - 0.2, 0.45);
-          if (a > 0) [['OLD', 400, '#2F8F4E'], ['NEW', 760, '#B5483F']].forEach(([n, x, col]) => { g.save(); g.globalAlpha *= Math.min(1, a * 2); MKC.rr(g, x - 140, 540 + (1 - a) * 50, 280, 220, 26); MKC.fs(g, '#FFFDF8', 4.6);
-            MKC.icon(g, 'speaker', x - 10, 630 + (1 - a) * 50, 0.75, { on: 0.5 + 0.5 * Math.sin((t - T.beside) * 4 + (n === 'NEW' ? 1.6 : 0)) }); MK.chip(g, n, x, 720 + (1 - a) * 50, { px: 44, color: col }); g.restore(); });
+          if (a > 0) [['Old', 400, '#2F8F4E'], ['New', 760, '#B5483F']].forEach(([n, x, col]) => { g.save(); g.globalAlpha *= Math.min(1, a * 2); MKC.rr(g, x - 140, 540 + (1 - a) * 50, 280, 220, 26); MKC.fs(g, '#FFFDF8', 4.6);
+            MKC.icon(g, 'speaker', x - 10, 630 + (1 - a) * 50, 0.75, { on: 0.5 + 0.5 * Math.sin((t - T.beside) * 4 + (n === 'New' ? 1.6 : 0)) }); MK.chip(g, n, x, 720 + (1 - a) * 50, { px: 48, color: col }); g.restore(); });
           const b = MKC.slideIn(t, T.pay - 0.3, 0.4);
-          if (b > 0) { g.save(); g.globalAlpha *= b; MKC.icon(g, 'button', 1110, 760 - 90 * 1.1, 1.1, { press: 0 }); MK.chip(g, 'GO ?', 1110, 560, { px: 52, color: '#B07A2A' }); g.restore(); }
+          if (b > 0) { g.save(); g.globalAlpha *= b; MKC.icon(g, 'button', 1110, 760 - 90 * 1.1, 1.1, { press: 0 }); MK.chip(g, 'Go?', 1110, 560, { px: 52, color: '#B07A2A' }); g.restore(); }
           MKC.hero(c, { x: 1770, y: 1012, s: 0.6, face: -1, pose: 'stand', mood: t > T.pay ? 'sober' : 'keen', look: t > T.pay - 0.2 ? [1, 0.25] : [1, -0.2], turn: 0.4 });
           MK.copyCard(c, 'Send one test line, beside the old one, before you pay.', T.copy, T.next);
         } },

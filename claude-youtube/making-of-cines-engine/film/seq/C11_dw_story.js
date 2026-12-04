@@ -160,7 +160,7 @@
           const L = [['L01', 'ANNOUNCER', '"Productivity pills are available at every dispenser. Side effects may include eternity."'], ['L02', 'GARY', '"Don\'t you dare. Don\'t you dare jam on me."'],
             ['L03', 'PIPER', '"—and then he shows up to brunch in a cape."'], ['L04', 'KAREN', '"Intake reports by noon, people!"']];
           L.forEach(([n, who, line], i) => { const t0 = T.four + i * 0.12, gr = seg(t, T.chatter - 0.3 + i * 0.15, T.chatter + 0.3 + i * 0.15);
-            MKC.lineCard(g, 500 + (i % 2 ? 10 : -10), 175 + i * 224, { n, who, line, proposed: true, w: 840, h: 210, px: 46, maxLines: 2, lineY: 112, dim: gr > 0.5, strike: gr, rot: i % 2 ? 0.8 : -0.8, k: seg(t, t0, t0 + 0.35) }); });
+            MKC.lineCard(g, 500 + (i % 2 ? 10 : -10), 175 + i * 224, { n, who, line, proposed: true, w: 840, h: 210, px: 48, maxLines: 2, lineY: 112, dim: gr > 0.5, strike: gr, rot: i % 2 ? 0.8 : -0.8, k: seg(t, t0, t0 + 0.35) }); });
           MKC.clip(c, { bezel: 'monitor', label: 'take 1', stand: true });
         } },
       { at: T.copy, name: 'L55 and what happens if it is refused; the Copy-this card; you think it over', push: { from: 1.0, to: 1.03, x: 960, y: 400 },
