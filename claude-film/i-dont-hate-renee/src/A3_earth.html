@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>A3 THE RIBBON IN THE EARTH — look A, Court Colours</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_a.js"></script>
+<script>
+// EXT. BACK GARDEN, DAWN. The film's last image, held in silence. Dawn is as bright as dusk.
+// The night has shrunk to one flat shape: the opened earth. The frame stands in the bed, at the height of what is in it.
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const g = OTM.stage(), { P, S, fill, line, curve, rrect, blob, band, shadow } = LA;
+  const GY = 470, SKY = P.yellow, SHADE = SKY === P.yellow ? P.amber : P.ochre;
+
+  band(g, -20, GY + 6, SKY, 2);
+  // what is left of the house: a shadow shape, one tone darker than the sky. One gable stands; the roof is rafters.
+  const house = S().poly([[66, 480], [66, 276], [44, 276], [196, 150], [210, 180], [226, 166], [238, 222], [262, 212], [272, 268], [312, 256], [318, 312], [352, 300], [372, 356], [404, 350], [410, 480]]);
+  house.add(rrect(336, 128, 46, 240, 4)).add(rrect(326, 118, 66, 20, 4));
+  [[[240, 224], [262, 160]], [[274, 268], [300, 190]], [[314, 258], [330, 214]]].forEach(r => house.add(line(r, 9, { cap: 'flat' })));
+  fill(g, house, SHADE, { rough: 1.0, seed: 6 });
+  [[100, 318], [216, 330]].forEach((w, i) => fill(g, rrect(w[0], w[1], 62, 84, 5), SKY, { rough: 0.7, seed: 9 + i }));
+  band(g, GY, 1100, P.ochre, 3);
+  fill(g, curve([[1086, GY + 4, 1], [1112, GY - 12], [1160, GY - 16], [1204, GY + 4, 1]]), P.ochre, { rough: 0.8, seed: 12 });
+
+  // the opened earth: one flat blue shape
+  const pit = fill(g, curve([[850, GY - 3, 1], [842, 520], [806, 572], [742, 616], [700, 716], [716, 812], [786, 880], [916, 918], [1126, 920], [1326, 866], [1398, 742], [1340, 624], [1196, 566], [1124, 516], [1096, GY - 3, 1]]), P.blue, { rough: 1.3, seed: 14 });
+
+  // roots and pebbles: white, like everything else that is down here
+  const root = (pts, w, sd) => fill(g, line(pts, [w, 1.2]), P.white, { rough: 0.3, seed: sd });
+  const plants = [[130, 226, 54, -10], [300, 330, 70, 12], [1214, 250, 58, -16], [1372, 372, 74, 8], [1492, 196, 46, 14], [1700, 312, 66, -10], [1840, 178, 44, 10]];
+  plants.forEach((p, i) => { const r = OTM.rng(i + 20), x = p[0], d = i % 2 ? 1 : -1;
+    root([[x, GY], [x + d * 10, GY + 60], [x - d * 12, GY + 120], [x + d * (8 + r() * 26), GY + 160 + r() * 60]], 7, 100 + i);
+    if (i % 3 !== 2) root([[x + d * 6, GY + 44], [x + d * 36, GY + 74], [x + d * (54 + r() * 20), GY + 112 + r() * 30]], 4, 110 + i); });
+  g.save(); g.clip(pit);
+  root([[1240, 572], [1254, 642], [1232, 706], [1246, 782]], 6, 132); root([[1250, 662], [1280, 688], [1292, 728]], 3.5, 133);
+  root([[1110, 480], [1094, 540], [1112, 596], [1100, 640]], 5.5, 134); root([[772, 600], [764, 656], [780, 700]], 5, 135);
+  g.restore();
+  [[1180, 846, 10, 8], [1312, 762, 8, 6], [336, 716, 12, 9], [1580, 650, 10, 8], [1716, 872, 12, 9]].forEach((c, i) => fill(g, blob(c[0], c[1], c[2], c[3], { seed: i + 2, wob: 0.1 }), P.white, { rough: 0.5, seed: 140 + i }));
+
+  // the marigolds, which the fire spared
+  plants.forEach((p, i) => LA.flower(g, p[0], GY + 2, p[1], p[2], { seed: i + 2, lean: p[3] }));
+
+  // the wrist, the hand, and Mom's knot; the arm is still under the earth
+  g.save(); g.clip(pit); LA.bones(g, 956, 750, 1.12, 0.1, { seed: 31 }); g.restore();
+  LA.knot(g, 953, 720, 1.12, { color: P.faded, rot: 0.1, wrist: 50, seed: 71 });
+
+  // Muffins, frozen in mid-scratch; the earth he threw is still in the air
+  LA.cat(g, 'scratch', 738, GY + 4, 1.0);
+  [[1104, 424, 9, 7], [1136, 388, 6, 5], [1070, 396, 5, 4], [1160, 438, 7, 5], [1040, 436, 5, 4]].forEach((c, i) => fill(g, blob(c[0], c[1], c[2], c[3], { seed: i + 5, wob: 0.15, n: 12 }), P.ochre, { rough: 0.4, seed: 150 + i }));
+
+  LA.subtitle(g, '…like me.', 1014);
+  LA.vignette(g);
+  window.FRAME_READY = true;
+})();
+</script>

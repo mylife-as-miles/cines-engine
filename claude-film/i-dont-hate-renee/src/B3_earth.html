@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><title>B3 - THE RIBBON IN THE EARTH</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_b.js"></script>
+<script>
+// I DON'T HATE RENEE - look B "Dusk to Ash" - moment 3: EXT. BACK GARDEN - DAWN (the last image, held in silence)
+// The ground cut open like a diagram: sky / what is left of the house / the marigolds / the earth.
+// Ash and a cold pale blue; only the marigolds (amber and its shade) and the ribbon (red, faded) keep their colour.
+// Six colours: pale, ash, earth, amber, ember, faded red.
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const ctx = OTM.stage(), g = ctx, { W, H, S } = OTM, { P } = LB;
+  const PALE = P.dawn, GREY = P.ash, EARTH = P.char;
+  const GY = 476;                                   // the ground line
+
+  // ----- sky
+  g.fillStyle = PALE; g.fillRect(0, 0, W, H);
+
+  // ----- what is left of the house, far off: one flat ash shape (a gable end, a chimney, two fallen rafters)
+  const HX = 1392, hb = GY + 10;
+  const ruin = S().poly([[HX, hb], [HX + 4, 330], [HX + 30, 318], [HX + 44, 262], [HX + 70, 284], [HX + 128, 196], [HX + 150, 232], [HX + 168, 214], [HX + 196, 300], [HX + 190, 352],
+    [HX + 262, 360], [HX + 268, 172], [HX + 318, 170], [HX + 322, 352], [HX + 372, 362], [HX + 384, 330], [HX + 402, 366], [HX + 410, hb]]);
+  LB.fill(g, ruin, GREY, 1.0, 14);
+  LB.fill(g, S().poly([[HX + 84, 322], [HX + 138, 318], [HX + 140, 386], [HX + 86, 390]]), PALE, 0.8, 15);     // a window with no glass
+  LB.fill(g, LB.band([[HX + 188, 318], [HX + 300, 250]], 13, { smooth: false, cap: 'flat' }), GREY, 0.8, 16);  // a rafter that fell against the chimney
+
+  // ----- the earth, with the scrape the cat has made
+  const NX = 838;                                    // the middle of the scrape
+  const top = LB.spline([[-40, GY + 4], [300, GY - 3], [600, GY + 3], [NX - 84, GY], [NX - 52, GY + 20], [NX - 8, GY + 44], [NX + 40, GY + 36], [NX + 70, GY + 6], [NX + 98, GY - 20], [NX + 142, GY - 24], [NX + 188, GY - 4], [1300, GY + 3], [1620, GY - 3], [W + 40, GY + 2]], false, 5);
+  LB.fill(g, S().poly(top.concat([[W + 40, H + 40], [-40, H + 40]])), EARTH, 1.1, 6);
+
+  // ----- the marigolds the fire spared: low foliage, short stems, heavy heads
+  LB.foliage(g, 1066, W + 60, GY + 4, 86, EARTH, 3);
+  LB.foliage(g, -60, 232, GY + 4, 84, EARTH, 4);
+  const bed = [[1150, 268, 66, -84, 3], [1302, 176, 50, 14, 5], [1452, 250, 58, -10, 7], [1606, 164, 48, 12, 9], [1752, 236, 56, 18, 11], [1890, 180, 52, -8, 13]];
+  bed.forEach(([x, h, r, lean, seed]) => LB.plant(g, x, GY + 6, h, { r, lean, seed, stem: EARTH, leaves: 2 }));
+
+  // ----- under the marigolds: roots, in the ash of everything that is not earth
+  const root = (pts, w0, w1) => LB.fill(g, LB.band(pts, [w0, w1]), GREY, 0.7, 23);
+  bed.slice(1).forEach(([x, , , , seed]) => {
+    const r = OTM.rng('root' + seed), d = 92 + r() * 50;
+    root([[x, GY + 2], [x + (r() - 0.5) * 14, GY + d * 0.55], [x + (r() - 0.5) * 36, GY + d]], 11, 2.5);
+    root([[x - 2, GY + d * 0.22], [x - 26, GY + d * 0.5], [x - 44 - r() * 20, GY + d * 0.9]], 6, 2);
+    root([[x + 2, GY + d * 0.36], [x + 30, GY + d * 0.62], [x + 52 + r() * 20, GY + d * 0.86]], 6, 2);
+  });
+
+  // ----- the ribbon and what it is still tied around
+  const WX = 992, WY = 752, HA = Math.PI + 0.08, BS = 0.84;   // the wrist; the way the small hand points (left, as Renee's did on the table); how small
+  const hc = Math.cos(HA), hs = Math.sin(HA), hq = (u, v) => [WX + (u * hc - v * hs) * BS, WY + (u * hs + v * hc) * BS];   // u along the hand, v across it (+ is up the screen)
+  const bone = (a, b, r0, r1) => LB.fill(g, S().capsule(a[0], a[1], r0 * BS, b[0], b[1], (r1 == null ? r0 : r1) * BS), PALE, 0.6, 41);
+  const KN = hq(-70, 40), KS = 132, RW = 16;        // the knot's size, the ribbon's width
+                               // where the knot sits: on the upper edge of the wrist, as it sat on Renee's
+  // the band of ribbon round the wrist: the far side first
+  LB.fill(g, LB.band([hq(-58, 42), hq(-44, 0), hq(-58, -40)], RW), P.redFaded, 0.5, 44);
+  // the two bones of the forearm, running back into earth that has not been opened
+  bone(hq(-18, 15), hq(-250, 24), 11, 12); bone(hq(-20, -15), hq(-250, -10), 9.5, 10.5);
+  // the wrist: small round bones, like pebbles
+  [[10, 19, 10], [12, -2, 11], [8, -23, 9], [34, 14, 10], [36, -9, 10.5], [31, -29, 8]].forEach(([u, v, r], i) => LB.fill(g, S().ellipse(...hq(u, v), r * 1.18 * BS, r * BS, HA + i * 0.9), PALE, 0.6, 50 + i));
+  // the fingers: each a row of short bones, a little apart, a little out of line. [v at the knuckle, angle, lengths, radius]
+  [[-36, -0.66, [36, 30, 21], 9], [-18, -0.22, [60, 42, 27, 18], 9], [-2, -0.05, [60, 46, 31, 19], 9.2], [14, 0.13, [54, 41, 28, 17], 8.6], [28, 0.32, [46, 31, 19, 14], 7.8]].forEach(([v0, ang, lens, r], fi) => {
+    let a = ang, p = [52, v0];
+    lens.forEach((len, k) => {
+      a += [0.08, -0.07, 0.1, -0.05, 0.07][fi] * (k ? 1 : 0) + (fi === 1 && k === 3 ? -0.7 : 0);
+      const gap = k ? 11 + (fi === 1 && k === 3 ? 8 : 0) : 0, s0 = [p[0] + Math.cos(a) * gap, p[1] + Math.sin(a) * gap], s1 = [s0[0] + Math.cos(a) * len, s0[1] + Math.sin(a) * len];
+      bone(hq(s0[0], s0[1]), hq(s1[0], s1[1]), r * (1 - k * 0.1), r * (0.9 - k * 0.1)); p = s1;
+    });
+  });
+  // earth still lies over part of it: the far fingers, the arm
+  LB.fill(g, LB.blob([hq(120, 22), hq(176, 2), hq(250, 22), hq(270, 70), hq(200, 100), hq(110, 92), hq(84, 56)], 4), EARTH, 1.6, 47);
+  LB.fill(g, LB.blob([hq(-176, 60), hq(-186, 22), hq(-158, -6), hq(-176, -44), hq(-240, -52), hq(-300, -30), hq(-304, 44), hq(-240, 66)], 4), EARTH, 1.8, 48);
+  // the tall marigold's roots come down beside it
+  root([[1150, GY + 2], [1186, GY + 120], [1178, GY + 260], [1204, GY + 380]], 17, 4);
+  root([[1180, GY + 100], [1250, GY + 168], [1330, GY + 214]], 9, 3);
+  root([[1182, GY + 220], [1150, GY + 340], [1160, GY + 430]], 8, 3);
+  // the near side of the band
+  LB.fill(g, LB.band([hq(-70, 42), hq(-82, 0), hq(-70, -40)], RW), P.redFaded, 0.5, 45);
+  // one tail has been pulled up to the light; that is what the claw caught
+  const tailUp = LB.band([KN, [KN[0] - 66, KN[1] + 14], [KN[0] - 136, KN[1] - 20], [NX + 54, GY + 116], [NX + 10, GY + 58], [NX + 18, GY + 4]], RW, { skew: 7 });
+  LB.fill(g, tailUp, P.redFaded, 0.6, 46);
+  // the knot: the same two loops, the same slant-cut tail
+  LB.knot(g, KN[0], KN[1], KS, { color: P.redFaded, rot: 0.16, tails: [[-Math.PI / 2 + 2.3, 0.7, 0.12, 0.05]] });
+
+  // ----- Muffins, frozen. Drained like the rest: an ash shape against the sky.
+  const CX = 262, cq = (x, y) => [CX + x, GY + y];
+  const cat = S();
+  cat.add(LB.blob([cq(26, -150), cq(72, -206), cq(170, -246), cq(296, -224), cq(352, -216), cq(404, -186), cq(426, -128), cq(404, -92), cq(330, -70), cq(200, -64), cq(70, -50), cq(24, -96)], 5));   // rump, spine, shoulder, chest, belly
+  cat.ellipse(...cq(100, -112), 88, 90, 0);                                                                          // thigh
+  cat.capsule(...cq(138, -60), 27, ...cq(60, -36), 17); cat.capsule(...cq(62, -30), 16, ...cq(152, -12), 13);        // down to the hock, and the long foot forward
+  cat.capsule(...cq(372, -120), 34, ...cq(386, -36), 17); cat.ellipse(...cq(400, -13), 25, 13, 0);                   // the planted foreleg
+  cat.capsule(...cq(394, -128), 32, ...cq(440, -92), 20); cat.capsule(...cq(440, -92), 20, ...cq(494, -106), 15); cat.ellipse(...cq(511, -89), 15, 21, -0.35);   // the paw that has stopped in the air
+  cat.ellipse(...cq(456, -194), 80, 72, 0.25);                                                                       // head, lowered
+  cat.ellipse(...cq(521, -163), 28, 23, 0.3);                                                                        // muzzle
+  cat.poly([cq(398, -232), cq(416, -330), cq(470, -258)]); cat.poly([cq(470, -260), cq(512, -318), cq(524, -234)]);  // ears, pricked
+  const tail = [cq(34, -138), cq(-62, -112), cq(-150, -138), cq(-198, -208)];
+  cat.add(LB.band(tail, [36, 22]));                                                                                  // tail, stiff, hooked
+  LB.fill(g, cat, GREY, 1.3, 71);
+  LB.fill(g, S().ellipse(...cq(486, -198), 11, 8, 0.5), PALE, 0.4, 72);                                              // one eye, on the thing in the earth
+  // what is left of his stripes: three seams on the tail, three on the brow
+  g.save(); g.clip(LB.cut(cat, 1.3, 71));
+  const tl = LB.spline(tail, false, 4);
+  [0.42, 0.6, 0.78].forEach(t => { const i = Math.floor(t * (tl.length - 2)), p = tl[i], n = tl[i + 1], a = Math.atan2(n[1] - p[1], n[0] - p[0]) + Math.PI / 2, h = (36 - 14 * t) / 2 + 3;
+    LB.seam(g, [[p[0] - Math.cos(a) * h, p[1] - Math.sin(a) * h], [p[0] + Math.cos(a) * h, p[1] + Math.sin(a) * h]], 9, EARTH, { smooth: false, cap: 'flat' }); });
+  [[430, -262, 438, -236], [452, -268, 456, -240], [474, -264, 474, -240]].forEach(([x0, y0, x1, y1]) => LB.seam(g, [cq(x0, y0), cq(x1, y1)], [7, 4], EARTH, { smooth: false }));
+  g.restore();
+  // the soil it threw, stopped in the air with it
+  [[NX + 70, GY - 70, 12, 8], [NX + 112, GY - 104, 8, 6], [NX + 34, GY - 40, 7, 5]].forEach(([x, y, a, b], i) => LB.fill(g, S().ellipse(x, y, a, b, i), EARTH, 1.2, 80 + i));
+
+  // ----- the narrator's last words
+  LB.subtitle(g, '…like me.', { color: PALE });
+
+  LB.vignette(ctx);
+  window.FRAME_READY = true;
+})();
+</script>

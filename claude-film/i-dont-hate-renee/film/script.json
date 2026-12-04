@@ -1,0 +1,559 @@
+[
+ {
+  "type": "transition",
+  "text": "FADE IN:"
+ },
+ {
+  "type": "scene",
+  "id": "S01",
+  "text": "INT. KITCHEN - DUSK                                     00:00-00:13"
+ },
+ {
+  "type": "action",
+  "id": "A001",
+  "text": "CLOSE ON: a thin RED RIBBON. MOM's hands wind it round the wrist of RENÉE (16) and tie it in a distinctive double-loop knot: two loops side by side, two short tails."
+ },
+ {
+  "type": "line",
+  "id": "L001",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "If you saw what I do to Renée, you'd think I hate my little sister.",
+  "parts": [
+   {
+    "t": "If you saw what I do to Renée, you'd think"
+   },
+   {
+    "t": "I hate my little sister."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A002",
+  "text": "Mom pulls the knot tight."
+ },
+ {
+  "type": "line",
+  "id": "L002",
+  "speaker": "MOM",
+  "ext": null,
+  "dir": null,
+  "text": "For luck.",
+  "parts": [
+   {
+    "t": "For luck."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A003",
+  "text": "Her hands go. One of Renée's fingers hooks under the ribbon and eases it loose."
+ },
+ {
+  "type": "line",
+  "id": "L003",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "She always loosens it. I never thought of that.",
+  "parts": [
+   {
+    "t": "She always loosens it. I never thought of"
+   },
+   {
+    "t": "that."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A004",
+  "text": "The kitchen, from low down, the tabletop high in the picture. Renée lifts MUFFINS, her ginger cat, and kisses the top of his head. Over her arm the cat looks straight at us, and keeps looking. Through the window behind them: a bed of orange marigolds beside a shed. DAD kneels there. Something has scratched at the earth beneath the flowers. He pats it flat with his open hand, looks up and waves, his palm dark with soil."
+ },
+ {
+  "type": "scene",
+  "id": "S02",
+  "text": "INT. KITCHEN / EXT. BACK GARDEN - DUSK                  00:13-00:21"
+ },
+ {
+  "type": "action",
+  "id": "A005",
+  "text": "The back door, from the same low height. It is already ajar: a strip of dusk. No one is seen opening it. Up the door frame run two columns of pencil marks. One, under a letter R, climbs out of the top of the picture. The other has three marks and stops level with our eyes; the letter above it has worn away. Muffins slips out through the gap."
+ },
+ {
+  "type": "line",
+  "id": "L004",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "I didn't let her cat out because I hate her.",
+  "parts": [
+   {
+    "t": "I didn't let her cat out because I hate"
+   },
+   {
+    "t": "her."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A006",
+  "text": "The garden, looking back at the house. We will see this picture three times. Along the bottom, the marigolds and the patch Dad patted flat. At the right, the shed. Behind, the back of the house: the door, and two upstairs windows."
+ },
+ {
+  "type": "action",
+  "id": "A007",
+  "text": "Muffins paws once at the patted earth. Then he pads to the corner of the shed, where kibble lies spilled. He eats."
+ },
+ {
+  "type": "line",
+  "id": "L005",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "I feed him, too.",
+  "parts": [
+   {
+    "t": "I feed him, too."
+   }
+  ]
+ },
+ {
+  "type": "scene",
+  "id": "S03",
+  "text": "INT. BATHROOM - EVENING                                 00:21-00:28"
+ },
+ {
+  "type": "action",
+  "id": "A008",
+  "text": "A shelf under a mirror, high in the picture. Mom's hand sets down a glass of water and, beside it, two white tablets."
+ },
+ {
+  "type": "line",
+  "id": "L006",
+  "speaker": "MOM",
+  "ext": null,
+  "dir": null,
+  "text": "Take these before bed, honey.",
+  "parts": [
+   {
+    "t": "Take these before bed, honey."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A009",
+  "text": "Her hand goes. Her footsteps leave. The tablets wait."
+ },
+ {
+  "type": "action",
+  "id": "A010",
+  "text": "CUT TO: the toilet bowl from above, a white ring, already mid-flush. Two tablets circle it once and are gone."
+ },
+ {
+  "type": "line",
+  "id": "L007",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "I didn't flush her pills because I hate her.",
+  "parts": [
+   {
+    "t": "I didn't flush her pills because I hate"
+   },
+   {
+    "t": "her."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A011",
+  "text": "CUT TO: the shelf. The glass stands alone."
+ },
+ {
+  "type": "scene",
+  "id": "S04",
+  "text": "INT. RENÉE'S BEDROOM - NIGHT                            00:28-00:40"
+ },
+ {
+  "type": "action",
+  "id": "A012",
+  "text": "Her room has a colour of its own; no other room in the house is this colour. A desk. A laptop, its tab reading BIOLOGY FINAL - DUE 11:59 PM over a page of text. Her notebook lies open beside the keys. A full mug stands near the edge. On the floor by her chair, a round cat bed, empty."
+ },
+ {
+  "type": "action",
+  "id": "A013",
+  "text": "Renée types, the ribbon loose at her wrist. She stops. She looks down at the empty bed, gets up and goes out."
+ },
+ {
+  "type": "line",
+  "id": "L008",
+  "speaker": "RENÉE",
+  "ext": "O.S.",
+  "dir": "calling, downstairs",
+  "text": "Muffins?",
+  "parts": [
+   {
+    "t": "Muffins?"
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A014",
+  "text": "CLOSE ON: the screen and the keys. The mug is outside the picture now. It CLUNKS. Water floods in from the edge and across the keyboard. The screen dies."
+ },
+ {
+  "type": "line",
+  "id": "L009",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "I didn't ruin her essay because I hate her.",
+  "parts": [
+   {
+    "t": "I didn't ruin her essay because I hate"
+   },
+   {
+    "t": "her."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A015",
+  "text": "Renée's hand, back again, taps the power button. Again. Nothing."
+ },
+ {
+  "type": "action",
+  "id": "A016",
+  "text": "The notebook is no longer on the desk. It lies shut on the seat of her chair, dry. She snatches it up, and her bag. Her lamp stays on."
+ },
+ {
+  "type": "line",
+  "id": "L010",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "It was good, too.",
+  "parts": [
+   {
+    "t": "It was good, too."
+   }
+  ]
+ },
+ {
+  "type": "scene",
+  "id": "S05",
+  "text": "INT. FRONT HALL / LIVING ROOM - NIGHT                   00:40-00:47"
+ },
+ {
+  "type": "action",
+  "id": "A017",
+  "text": "From the living-room floor, looking through to the front hall. Close to us, low on the wall beneath a long curtain: two sockets side by side. Under the clean one a phone charger lies on the floor where it was pulled out, its cable running away to the hall table. Right beside it: a SCORCHED SOCKET marked with an X of tape and, on the floor beneath, the frayed plug of a lamp."
+ },
+ {
+  "type": "action",
+  "id": "A018",
+  "text": "Renée comes down the stairs in her socks, her shoes hooked on two fingers. Above her, a line of light under a door. She lifts her phone from the hall table."
+ },
+ {
+  "type": "action",
+  "id": "A019",
+  "text": "CUT TO: the phone in her hand. A sliver of battery: 2%. The dead cable slides off the table after it."
+ },
+ {
+  "type": "line",
+  "id": "L011",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "Or unplug her phone.",
+  "parts": [
+   {
+    "t": "Or unplug her phone."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A020",
+  "text": "CUT TO: the first view. Renée opens the front door the width of herself, slips out, and draws it shut without a sound."
+ },
+ {
+  "type": "scene",
+  "id": "S06",
+  "text": "INT. 24-HOUR COPY SHOP - NIGHT                          00:47-00:53"
+ },
+ {
+  "type": "action",
+  "id": "A021",
+  "text": "A dark street, one lit window. A sign reads 24-HOUR COMPUTER ACCESS. We watch from across the street."
+ },
+ {
+  "type": "action",
+  "id": "A022",
+  "text": "Renée at a public computer, her back to us, retyping her essay from the notebook. Her phone lies dark beside the keys."
+ },
+ {
+  "type": "action",
+  "id": "A023",
+  "text": "Beneath her keystrokes, an ELECTRICAL TICK begins -- a sound bridge from the house."
+ },
+ {
+  "type": "scene",
+  "id": "S07",
+  "text": "INT. LIVING ROOM - NIGHT                                00:53-01:09"
+ },
+ {
+  "type": "action",
+  "id": "A024",
+  "text": "THE SAME two sockets, close, as a child kneeling at the wall would see them. The X of tape. The curtain hem. The frayed lamp plug on the floor, a hand's length short. Nobody is here."
+ },
+ {
+  "type": "action",
+  "id": "A025",
+  "text": "Overhead, footsteps cross a floor. A door closes. The electrical tick slows and stops. HOLD."
+ },
+ {
+  "type": "line",
+  "id": "L012",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "Dad says don't touch that one.",
+  "parts": [
+   {
+    "t": "Dad says don't touch that one."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A026",
+  "text": "HOLD. Nothing moves."
+ },
+ {
+  "type": "line",
+  "id": "L013",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "I didn't touch it because I hate Renée.",
+  "parts": [
+   {
+    "t": "I didn't touch it because I hate Renée."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A027",
+  "text": "For the first time, something moves by itself. The plug slides a finger's length across the floor, and stops. Again. It tips up, prongs toward the wall, and wavers under the X. The prongs touch the plate beside the slots: a small tick of metal. It draws back, steadies, and goes in, pushing the tape in with it. Nothing is touching it. It moves the way a small hand would move it."
+ },
+ {
+  "type": "action",
+  "id": "A028",
+  "text": "SNAP. Sparks reach the curtain hem. A small flame takes hold."
+ },
+ {
+  "type": "scene",
+  "id": "S08",
+  "text": "INT. COPY SHOP / FAMILY HOUSE - NIGHT                   01:09-01:22"
+ },
+ {
+  "type": "action",
+  "id": "A029",
+  "text": "Renée's hands on the keys. Her typing becomes the CRACKLE OF FIRE."
+ },
+ {
+  "type": "action",
+  "id": "A030",
+  "text": "HARD CUTS mark the passing minutes. The curtain in flames. LATER, smoke climbing the stairs from the bottom step up."
+ },
+ {
+  "type": "action",
+  "id": "A031",
+  "text": "LATER, the garden picture. The ground floor glows orange, the orange of the marigolds in front of us. Muffins sits among them, out of the fire's reach, watching. Upstairs, one window is dark. The other still shows the colour of Renée's room: her lamp, left on. A light comes on in the dark window. Two shapes cross it and are gone. Then, in Renée's window, TWO FIGURES. They turn one way, then the other. Nobody. One of them lifts a small white rectangle of light to the side of her head."
+ },
+ {
+  "type": "action",
+  "id": "A032",
+  "text": "CUT TO: the copy shop, close on the desk. The monitor reads ESSAY SUBMITTED - 11:58 PM. Renée's forehead is down on her folded arms. By her elbow the phone lights: MOM CALLING. Then it dies. She has not looked up."
+ },
+ {
+  "type": "action",
+  "id": "A033",
+  "text": "CUT TO: Renée's window. The white rectangle comes down and hangs. The other figure hammers at the glass. The blows stop. One palm stays flat on the pane. Smoke covers it."
+ },
+ {
+  "type": "line",
+  "id": "L014",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": "as the blows stop",
+  "text": "I didn't let our mom and dad die--",
+  "parts": [
+   {
+    "t": "I didn't let our mom and dad die--"
+   }
+  ]
+ },
+ {
+  "type": "scene",
+  "id": "S09",
+  "text": "EXT. FAMILY HOUSE - DAWN                                01:22-01:31"
+ },
+ {
+  "type": "action",
+  "id": "A034",
+  "text": "The gutted house, a black shape against a pale sky. Two covered stretchers are wheeled past."
+ },
+ {
+  "type": "line",
+  "id": "L015",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "--because I hate my little sister.",
+  "parts": [
+   {
+    "t": "--because I hate my little sister."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A035",
+  "text": "Renée, a blanket round her shoulders, reaches for the second stretcher, the ribbon still loose on her wrist. A PARAMEDIC gently stops her. She sinks to the kerb. The paramedic follows the stretchers out of the picture."
+ },
+ {
+  "type": "action",
+  "id": "A036",
+  "text": "One corner of the blanket has slipped from her shoulder. Nobody is near her. The corner lifts, slowly, from low down: the same small push that moved the plug. It is laid back over her shoulder. Renée does not look up."
+ },
+ {
+  "type": "scene",
+  "id": "S10",
+  "text": "EXT. BACK GARDEN - DAWN                                 01:31-01:51"
+ },
+ {
+  "type": "action",
+  "id": "A037",
+  "text": "The garden picture. The house behind is black, its windows empty holes. The marigolds escaped the blaze: the only orange left."
+ },
+ {
+  "type": "line",
+  "id": "L016",
+  "speaker": "RENÉE",
+  "ext": "O.S.",
+  "dir": "calling softly, far off",
+  "text": "Muffins?",
+  "parts": [
+   {
+    "t": "Muffins?"
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A038",
+  "text": "He scratches the same patch of earth. His claw catches a strip of faded red and draws it up out of the soil. It will not come free."
+ },
+ {
+  "type": "line",
+  "id": "L017",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "I did it so they couldn't bury her here...",
+  "parts": [
+   {
+    "t": "I did it so they couldn't bury her here..."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A039",
+  "text": "For the first time, the picture itself moves. It sinks, straight down, the depth of a hand. The grass rises to the top of the picture; dark earth fills the rest. The faded ribbon runs down through the earth to a knot: Mom's double-loop, two loops side by side, two short tails. Still pulled tight. Nobody ever loosened this one. It is tied round a few small pale shapes: a SMALL CHILD'S WRIST AND FINGER BONES. Nothing more is shown."
+ },
+ {
+  "type": "line",
+  "id": "L018",
+  "speaker": "NARRATOR",
+  "ext": "V.O.",
+  "dir": null,
+  "text": "...like me.",
+  "parts": [
+   {
+    "t": "...like me."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A040",
+  "text": "The picture stops. At its top edge, Muffins's paw has frozen in the grass. No music. Hold on the bones in silence."
+ },
+ {
+  "type": "line",
+  "id": "L019",
+  "speaker": "RENÉE",
+  "ext": "O.S.",
+  "dir": "nearer",
+  "text": "Muffins?",
+  "parts": [
+   {
+    "t": "Muffins?"
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A041",
+  "text": "Two shoes step onto the grass at the top of the picture, and the hem of a blanket. The cat winds round her ankles. Her hand comes down and strokes his back: the red ribbon, the same knot, hanging loose. It rests a hand's height above the faded one. Her wrist is the bigger of the two."
+ },
+ {
+  "type": "line",
+  "id": "L020",
+  "speaker": "RENÉE",
+  "ext": null,
+  "dir": "low, to the cat",
+  "text": "There you are.",
+  "parts": [
+   {
+    "t": "There you are."
+   }
+  ]
+ },
+ {
+  "type": "action",
+  "id": "A042",
+  "text": "She has not looked down."
+ },
+ {
+  "type": "transition",
+  "text": "CUT TO BLACK."
+ },
+ {
+  "type": "action",
+  "id": "A043",
+  "text": "Two seconds of black and silence. Then, small and still, the film's only title:"
+ },
+ {
+  "type": "title",
+  "text": "I DON'T HATE RENÉE"
+ },
+ {
+  "type": "action",
+  "id": "A044",
+  "text": "It holds for three seconds, and goes."
+ }
+]

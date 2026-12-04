@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>A1 THE KNOT — look A, Court Colours</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_a.js"></script>
+<script>
+// INT. KITCHEN, DUSK. The film's first image. A warm family evening.
+// The frame stands at the height of a small child at the grown-ups' table: the knot is tied at eye level, on the white line.
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const g = OTM.stage(), { P, S, fill, line, curve, rrect, band, put, pt } = LA;
+  const T0 = 460, T1 = 800;                       // the table: the white line
+
+  band(g, -60, 1100, P.amber, 2);
+  g.save(); g.translate(0, 32);
+
+  // the window: the same sky the film will end under, the lawn, the bed beside the shed, Dad
+  const win = fill(g, rrect(250, 40, 1420, 290, 6), P.yellow, { rough: 0.7, seed: 3 });
+  g.save(); g.clip(win);
+  band(g, 222, 340, P.amber, 4);
+  fill(g, rrect(1096, 146, 112, 82, 3), P.ochre, { rough: 0.6, seed: 5 });
+  fill(g, S().poly([[1078, 150], [1152, 100], [1226, 150]]), P.blue, { rough: 0.6, seed: 6 });
+  fill(g, rrect(1138, 176, 30, 52, 3), P.blue, { rough: 0.4, seed: 7 });
+  fill(g, curve([[852, 228, 1], [878, 208], [960, 201], [1042, 208], [1068, 228, 1]]), P.ochre, { rough: 0.6, seed: 8 });
+  [[880, 30, 11, -3], [908, 44, 13, 2], [940, 34, 12, -2], [968, 50, 13, 3], [998, 36, 12, -3], [1026, 46, 12, 2], [1050, 28, 10, 3]].forEach((p, i) => LA.flower(g, p[0], 212, p[1], p[2], { seed: i + 3, lean: p[3], leaves: 1 }));
+  LA.dad(g, 782, 236, 0.86);
+  g.restore();
+  // frame and sill
+  fill(g, S().add(rrect(236, 26, 1448, 318, 8)).add(rrect(250, 40, 1420, 290, 6)), P.white, { rough: 0.6, seed: 9, evenodd: true });
+  fill(g, rrect(222, 328, 1476, 22, 6), P.white, { rough: 0.6, seed: 10 });
+
+  // Renée and Mom, behind the table; each neck goes down into its collar
+  LA.head(g, 'renee', 486, 192, 208, { dir: 1, tilt: 0.2 });
+  fill(g, curve([[452, 316], [402, 324], [376, 362], [368, 414], [368, 490, 1], [628, 490, 1], [620, 428], [596, 378], [556, 340], [506, 318]]), P.yellow, { rough: 1.0, seed: 12 });
+  LA.head(g, 'mom', 1432, 178, 212, { dir: -1, tilt: 0.26 });
+  fill(g, curve([[1474, 304], [1526, 306], [1558, 346], [1568, 410], [1570, 490, 1], [1318, 490, 1], [1324, 428], [1346, 374], [1386, 334], [1430, 308]]), P.blue, { rough: 1.0, seed: 13 });
+
+  // the table and what is under it
+  band(g, T0, T1 + 4, P.white, 14); band(g, T1, 1100, P.amber, 15); band(g, T1, T1 + 26, P.ochre, 16);
+
+  // Muffins, on the table, watching the ribbon
+  const cat = LA.cat(g, 'sit', 740, 658, 0.79);
+
+  const W = [948, 716], E = [586, 662], SH = [498, 378];           // Renée: wrist, elbow, shoulder
+  const hs = 0.95, R = LA.hand('open'), PN = LA.hand('pinch'), HD = LA.hand('hold');
+  const ks = 1.12, knotAt = [953, 688], knotRot = 0.1, loopTip = pt([92, -148], knotAt[0], knotAt[1], ks, knotRot);
+  // Mom's far arm: the hand that tightens
+  const m2rot = Math.PI + 0.16, m2off = pt(PN.tip, 0, 0, hs, m2rot, true), m2w = [loopTip[0] - 8 - m2off[0], loopTip[1] + 8 - m2off[1]], m2e = [1500, 628];
+  fill(g, line([[1440, 392], m2e], [84, 76]), P.blue, { rough: 0.9, seed: 20 });
+  const far = fill(g, line([m2e, m2w], [70, 56]), P.ochre, { rough: 0.9, seed: 21 });
+  // Renée's arm, lying along the white line
+  fill(g, line([SH, E], [84, 72]), P.ochre, { rough: 0.9, seed: 24 });
+  fill(g, line([E, W], [72, 56]), P.ochre, { rough: 0.9, seed: 25, over: cat });
+  const rh = fill(g, put(R.all, W[0], W[1], hs, 0.06), P.ochre, { rough: 0.8, seed: 26 });
+  fill(g, line([SH, [SH[0] + (E[0] - SH[0]) * 0.42, SH[1] + (E[1] - SH[1]) * 0.42]], [98, 90], { cap: 'round' }), P.yellow, { rough: 0.9, seed: 28 });
+  // Mom's near arm: the hand that holds, closed over Renée's fingertips
+  const m1w = [1252, 722], m1e = [1552, 690], m1rot = Math.PI - 0.1;
+  fill(g, line([m1e, m1w], [72, 58]), P.ochre, { rough: 0.9, seed: 22, over: far });
+  fill(g, put(HD.all, m1w[0], m1w[1], 1.0, m1rot, true), P.ochre, { rough: 0.8, seed: 23, over: rh });
+  // the knot, and the fingers on its little loop
+  LA.knot(g, knotAt[0], knotAt[1], ks, { rot: knotRot, wrist: 60, hold: true, seed: 31 });
+  fill(g, put(PN.all, m2w[0], m2w[1], hs, m2rot, true), P.ochre, { rough: 0.8, seed: 29 });
+  fill(g, line([[1452, 396], m1e], [92, 80]), P.blue, { rough: 0.9, seed: 30, over: far });
+
+  g.restore();
+  LA.vignette(g);
+  window.FRAME_READY = true;
+})();
+</script>

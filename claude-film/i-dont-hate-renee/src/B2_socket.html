@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><title>B2 - THE SOCKET</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_b.js"></script>
+<script>
+// I DON'T HATE RENEE - look B "Dusk to Ash" - moment 2: INT. LIVING ROOM - NIGHT
+// The held frame before the only thing in the film that moves by itself.
+// Bands, as in the reference: curtain / wall / skirting line / floor. Six colours: blue, night, haze, cream, amber, red.
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const ctx = OTM.stage(), g = ctx, { W, H, S } = OTM, { P } = LB;
+  const rr = (x, y, w, h, r) => S().M(x + r, y).L(x + w - r, y).Q(x + w, y, x + w, y + r).L(x + w, y + h - r).Q(x + w, y + h, x + w - r, y + h).L(x + r, y + h).Q(x, y + h, x, y + h - r).L(x, y + r).Q(x, y, x + r, y).Z();
+
+  // ----- fields: the wall, the skirting line, the floor
+  const FLOOR = 782;
+  LB.fields(g, [[0, P.blue], [FLOOR - 42, P.haze], [FLOOR, P.night]]);
+
+  // ----- the curtain: the whole top band. Drawn pleat by pleat so the hem is cut, not computed.
+  const HEM = 262, r = OTM.rng('curtain2');
+  const xs = [-80]; while (xs[xs.length - 1] < W + 80) xs.push(xs[xs.length - 1] + 150 + r() * 120);
+  const hemPts = [];
+  xs.forEach((x, i) => { const sag = 10 + r() * 22; hemPts.push([x, HEM - 12 + r() * 8]); if (i + 1 < xs.length) hemPts.push([x + (xs[i + 1] - x) * (0.42 + r() * 0.16), HEM + sag]); });
+  const cur = S().poly([[-80, -40], [W + 80, -40]].concat(LB.spline(hemPts, false, 4).reverse()));
+  LB.fill(g, cur, P.haze, 1.2, 4);
+  xs.forEach((x, i) => {                                   // the folds are seams in the wall's colour
+    if (i === 0) return; const len = HEM - 34 - r() * 56, lean = (r() - 0.5) * 12;
+    LB.seam(g, [[x - lean, -30], [x + lean * 0.4, len * 0.5], [x + lean, len]], [6, 3], P.blue);
+  });
+
+  // ----- the socket: a cream plate low on the wall, two outlets, the upper one burnt out
+  const SX = 1010, SY = 540, PW = 214, PH = 326;
+  LB.fill(g, rr(SX - PW / 2 + 12, SY - PH / 2 + 14, PW, PH, 24), P.night, 1.2, 8);          // the plate's flat shadow
+  LB.fill(g, rr(SX - PW / 2, SY - PH / 2, PW, PH, 24), P.cream, 1.2, 8);
+  [-22, 22].forEach(dx => LB.fill(g, rr(SX + dx - 7, SY + 92 - 28, 14, 56, 4), P.night, 0.4, 2));   // the outlet that still works
+  // soot: one flat tongue, the shape of the flame that made it; it has already climbed off the plate, toward the hem
+  const soot = LB.blob([[SX - 2, SY - 34], [SX - 60, SY - 62], [SX - 74, SY - 112], [SX - 50, SY - 166], [SX - 40, SY - 206], [SX + 2, SY - 250],
+    [SX + 20, SY - 212], [SX + 56, SY - 172], [SX + 76, SY - 118], [SX + 58, SY - 62]], 4);
+  LB.fill(g, soot, P.night, 1.4, 9);
+  // the X of tape, amber: two strips, the second laid over the first
+  const strip = (x0, y0, x1, y1, w, seed, grow) => {
+    const a = Math.atan2(y1 - y0, x1 - x0), ux = Math.cos(a), uy = Math.sin(a), nx = -uy * w / 2, ny = ux * w / 2, q = OTM.rng('tape' + seed), j = () => (q() - 0.5) * 14 - (grow || 0);
+    const a0 = j(), a1 = j(), b0 = -j(), b1 = -j();
+    return S().poly([[x0 + nx + ux * a0, y0 + ny + uy * a0], [x1 + nx + ux * b0, y1 + ny + uy * b0], [x1 - nx + ux * b1, y1 - ny + uy * b1], [x0 - nx + ux * a1, y0 - ny + uy * a1]]);
+  };
+  const A = [SX - 118, SY - 172, SX + 124, SY + 170], B = [SX + 120, SY - 166, SX - 126, SY + 176];
+  const t1 = strip(A[0], A[1], A[2], A[3], 44, 1);
+  LB.fill(g, t1, P.amber, 1.0, 12);
+  g.save(); g.clip(LB.cut(t1, 1.0, 12)); LB.fill(g, strip(B[0], B[1], B[2], B[3], 54, 2, 30), P.cream, 0, 0); g.restore();   // a cut seam where they cross
+  LB.fill(g, strip(B[0], B[1], B[2], B[3], 44, 2), P.amber, 1.0, 13);
+
+  // ----- the plug on the floor, seen from above like everything that lies on a floor in this film; aimed; inches away
+  // (the floor to the right of it, bottom centre, is kept empty: that is where the narrator's line sits)
+  const TIP = [764, 818], PA = -0.66, c = Math.cos(PA), s = Math.sin(PA);
+  const q = (u, v) => [TIP[0] + u * c - v * s, TIP[1] + u * s + v * c];       // u runs back from the prong tips, v across
+  [-22, 22].forEach(v => LB.fill(g, S().poly([q(-64, v - 7.5), q(-6, v - 7.5), q(0, v - 3), q(0, v + 3), q(-6, v + 7.5), q(-64, v + 7.5)]), P.amber, 0.5, 3));
+  const body = S().M(...q(-58, -44)).Q(...q(-54, 0), ...q(-58, 44)).Q(...q(-60, 52), ...q(-72, 52)).L(...q(-112, 52))
+    .C(...q(-150, 52), ...q(-160, 20), ...q(-196, 19)).L(...q(-214, 19)).Q(...q(-222, 0), ...q(-214, -19)).L(...q(-196, -19))
+    .C(...q(-160, -20), ...q(-150, -52), ...q(-112, -52)).L(...q(-72, -52)).Q(...q(-60, -52), ...q(-58, -44)).Z();
+  LB.fill(g, body, P.cream, 0.9, 6);
+  [-92, -110].forEach(u => LB.seam(g, [q(u, -34), q(u, 34)], 6, P.haze, { smooth: false }));     // the grip
+  // the cord is the film's red line. Where it meets the plug it is bare: two amber wires, the red sheath split open.
+  LB.seam(g, [q(-212, -7), q(-242, 7), q(-274, -9), q(-306, 6), q(-318, -1)], 7, P.amber, { smooth: true });
+  LB.seam(g, [q(-212, 7), q(-240, -7), q(-272, 9), q(-304, -6), q(-318, 3)], 7, P.amber, { smooth: true });
+  const CE = q(-312, 0);
+  // it lies slack in two loops
+  const cord = LB.band([CE, q(-352, 2), [452, 1046], [418, 1010], [392, 936], [428, 880], [488, 894], [486, 958], [420, 1006], [318, 1004],
+    [236, 950], [196, 884], [228, 836], [290, 846], [304, 912], [250, 976], [140, 1000], [30, 962], [-70, 960]], 15, { step: 5, capStart: 'flat' });
+  LB.fill(g, cord, P.red, 0.6, 21);
+  [[-1.0, 44, 10], [-0.42, 30, -7], [0.5, 34, 8], [1.08, 48, -11]].forEach(([da, len, bend]) => {       // the frayed sheath: four short red tongues
+    const a = PA + da, e = [CE[0] + Math.cos(a) * len, CE[1] + Math.sin(a) * len], m = [(CE[0] + e[0]) / 2 - Math.sin(a) * bend, (CE[1] + e[1]) / 2 + Math.cos(a) * bend];
+    LB.fill(g, LB.band([[CE[0] - Math.cos(PA) * 8, CE[1] - Math.sin(PA) * 8], m, e], [12, 3.5]), P.red, 0.4, 22);
+  });
+
+  LB.vignette(ctx, 1.1);
+  window.FRAME_READY = true;
+})();
+</script>

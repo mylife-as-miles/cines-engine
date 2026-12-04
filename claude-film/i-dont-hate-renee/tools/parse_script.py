@@ -33,7 +33,7 @@ def main():
         if s.startswith('TITLE:'):
             out.append({'type': 'title', 'text': s[len('TITLE:'):].strip()}); i += 1; continue
         if indent >= 16:                                   # a speaker cue, then indented dialogue until a blank line
-            m = re.match(r'^([A-Z][A-Z .\']+?)(?:\s*\(([^)]+)\))?$', s)
+            m = re.match(r'^([A-ZÀ-Þ][A-ZÀ-Þ .\']+?)(?:\s*\(([^)]+)\))?$', s)   # À-Þ: accented capitals (RENÉE)
             speaker, ext = (m.group(1).strip(), m.group(2)) if m else (s, None)
             i += 1; parts = []
             while i < len(lines) and lines[i].strip():

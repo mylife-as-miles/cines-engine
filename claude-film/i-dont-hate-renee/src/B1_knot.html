@@ -1,0 +1,129 @@
+<!doctype html><meta charset="utf-8"><title>B1 - THE KNOT</title>
+<script src="../kit/otm.js"></script><script src="../kit/look_b.js"></script>
+<script>
+// I DON'T HATE RENEE - look B "Dusk to Ash" - moment 1: INT. KITCHEN - DUSK (the film's first image)
+// Bands: the amber wall with its blue window / the cream table. The knot sits dead centre on the cream.
+// Six colours: amber, ember, cream, blue, umber, red.
+(async () => {
+  await OTM.loadFonts('../fonts/fonts.css');
+  const ctx = OTM.stage(), g = ctx, { W, H, S } = OTM, { P } = LB;
+  const SKIN = P.umber, HAIR = P.blue, TABLE = 636;
+
+  // ----- the wall
+  g.fillStyle = P.amber; g.fillRect(0, 0, W, H);
+
+  // ----- the window: the only blue in the room. Outside it is already the colour the night will be.
+  const WX0 = 652, WX1 = 1268, WY0 = 58, WY1 = 468, FR = 22, GR = 374;
+  LB.fill(g, S().rect(WX0, WY0, WX1 - WX0, WY1 - WY0), P.cream, 0.9, 2);
+  g.save(); g.beginPath(); g.rect(WX0 + FR, WY0 + FR, WX1 - WX0 - 2 * FR, WY1 - WY0 - 2 * FR); g.clip();
+  g.fillStyle = P.blue; g.fillRect(WX0, WY0, WX1 - WX0, WY1 - WY0);
+  // the shed: a lean-to roof, a door
+  LB.fill(g, S().poly([[1078, GR + 10], [1078, 276], [1212, 250], [1212, GR + 10]]).poly([[1056, 272], [1234, 238], [1234, 256], [1056, 290]]), SKIN, 0.8, 3);
+  LB.fill(g, S().rect(1124, 304, 44, 80), P.blue, 0.6, 3);
+  // the garden's earth
+  LB.fill(g, S().poly(LB.spline([[WX0, GR + 2], [800, GR - 2], [960, GR + 2], [1100, GR - 1], [WX1, GR + 2]], false, 6).concat([[WX1, WY1], [WX0, WY1]])), SKIN, 0.8, 4);
+  // the marigold bed beside the shed: low leaves, heavy heads
+  LB.foliage(g, 850, 1062, GR + 2, 36, SKIN, 6);
+  [[872, 20, 13], [900, 34, 14], [930, 20, 12], [958, 36, 14], [988, 22, 13], [1016, 34, 12], [1042, 20, 12]].forEach(([x, h, r], i) => {
+    LB.fill(g, LB.band([[x, GR], [x + (i % 2 ? 2 : -2), GR - h]], 5, { smooth: false }), SKIN, 0.3, i);
+    LB.marigold(g, x + (i % 2 ? 2 : -2), GR - h - r * 0.5, r, { seed: i + 2, rings: 2 });
+  });
+  // Dad, kneeling, patting the soil flat. He has looked up.
+  LB.fill(g, S().capsule(744, GR + 8, 18, 808, GR + 18, 15).capsule(808, GR + 20, 14, 736, GR + 34, 12), P.blue, 0.5, 7);         // legs, folded under him
+  LB.fill(g, LB.band([[748, GR + 6], [760, 346], [778, 314]], [50, 56], { cap: 'flat' }).add(S().ellipse(780, 312, 30, 14, 0.4)), P.cream, 0.6, 8);   // shirt
+  LB.fill(g, LB.band([[768, 318], [760, 350], [776, GR + 4]], [17, 13]), SKIN, 0.4, 9);                                           // the arm at rest on his thigh
+  LB.fill(g, LB.band([[796, 318], [826, 346], [848, GR - 10]], [18, 13]).add(S().ellipse(856, GR - 5, 15, 7, 0.1)), SKIN, 0.4, 9); // the arm that pats, the flat hand
+  LB.fill(g, S().circle(796, 268, 25).circle(771, 270, 6).circle(821, 270, 6), SKIN, 0.6, 10);                                    // his face, turned to the house
+  LB.fill(g, LB.band([[784, 271], [796, 280], [808, 271]], 5), P.cream, 0.3, 11);                                                 // his smile
+  g.restore();
+  LB.fill(g, S().rect(WX0 + FR, 208, WX1 - WX0 - 2 * FR, 12), P.cream, 0.6, 2);                                                    // the glazing bar
+  LB.fill(g, S().rect(WX0 - 26, WY1 - 8, WX1 - WX0 + 52, 34), P.cream, 0.9, 2);                                                        // the sill
+
+  // ----- a head in profile with its own hair. o: {x, y, s, rot, flip, nose, chin}
+  function person(o, hair) {
+    const h = LB.head(o), A = h.at;
+    LB.fill(g, h.face, SKIN, 0.9, 30);
+    hair(A);
+    LB.fill(g, S().ellipse(...A([-0.07, 0.03]), 0.065 * o.s, 0.1 * o.s, o.rot), SKIN, 0.4, 31);                 // ear
+    LB.fill(g, LB.band([A([0.2, -0.105]), A([0.265, -0.07]), A([0.335, -0.095])], 0.034 * o.s), HAIR, 0.3, 32); // the eye, lowered to the knot
+    LB.fill(g, LB.band([A([0.33, 0.325]), A([0.385, 0.318]), A([0.425, 0.292])], 0.022 * o.s), HAIR, 0.3, 33);  // the corner of a smile
+    return A;
+  }
+
+  // ----- Mom, left, leaning in. She wears the warm colour; her sleeves are rolled to the elbow.
+  const MOM = { x: 262, y: 286, s: 208, rot: 0.24, nose: 0.58, chin: 0.52 };
+  LB.fill(g, LB.blob([[-80, 620], [10, 508], [140, 456], [262, 454], [344, 500], [396, 600], [404, 740], [-80, 740]], 6), P.ember, 1.2, 20);
+  LB.fill(g, LB.band([[242, 372], [230, 420], [222, 476]], [70, 84], { cap: 'flat' }), SKIN, 0.8, 21);
+  const mA = person(MOM, A => {
+    LB.fill(g, LB.blob([[0.3, -0.4], [0.16, -0.56], [-0.14, -0.6], [-0.42, -0.46], [-0.56, -0.14], [-0.5, 0.16], [-0.36, 0.3], [-0.22, 0.18], [-0.14, -0.04], [-0.02, -0.2], [0.16, -0.26], [0.3, -0.3]].map(A), 3), HAIR, 0.9, 22);
+    LB.fill(g, S().circle(...A([-0.6, 0.22]), 0.2 * MOM.s), HAIR, 1.2, 23);       // a low bun
+  });
+  const er = mA([-0.08, 0.2]), ring = []; for (let i = 0; i < 24; i++) ring.push([er[0] + Math.cos(i / 24 * 6.2832) * 15, er[1] + 6 + Math.sin(i / 24 * 6.2832) * 17]);
+  ring.push(ring[0]); LB.fill(g, LB.band(ring, 5, { smooth: false }), P.cream, 0.3, 23);                        // her earring
+
+  // ----- Renee, right, leaning in to her. She wears the window's colour.
+  const REN = { x: 1556, y: 300, s: 196, rot: 0.22, flip: true, nose: 0.53, chin: 0.48 };
+  LB.fill(g, LB.blob([[2000, 580], [1864, 484], [1706, 456], [1572, 470], [1492, 540], [1460, 740], [2000, 740]], 6), P.blue, 1.2, 24);
+  LB.fill(g, LB.band([[1578, 384], [1592, 430], [1604, 484]], [66, 80], { cap: 'flat' }), SKIN, 0.8, 25);
+  person(REN, A => {
+    LB.fill(g, LB.blob([[0.27, -0.42], [0.12, -0.56], [-0.16, -0.6], [-0.44, -0.44], [-0.56, -0.12], [-0.48, 0.18], [-0.34, 0.3], [-0.22, 0.16], [-0.14, -0.04], [-0.02, -0.2], [0.14, -0.27], [0.27, -0.31]].map(A), 3), HAIR, 0.9, 26);
+    LB.fill(g, S().ellipse(...A([-0.4, -0.74]), 0.3 * REN.s, 0.27 * REN.s, 0.3), HAIR, 2.2, 27);               // her hair tied up in a puff
+  });
+
+  // ----- the table
+  LB.fill(g, S().rect(-40, TABLE, W + 80, H - TABLE + 40), P.cream, 0.9, 5);
+
+  // ----- Muffins, sitting on the table as he is not allowed to, watching the ribbon
+  const CX = 1676, CB = 986, cq = (x, y) => [CX + x, CB + y];
+  LB.oval(g, CX + 30, CB + 2, 178, 24, P.amber, 0, 61);
+  const cat = S();
+  cat.add(LB.blob([cq(-80, 0), cq(-74, -110), cq(-46, -186), cq(22, -204), cq(84, -150), cq(114, -60), cq(106, 0)], 5));        // chest, back, haunch
+  cat.capsule(...cq(-56, -130), 26, ...cq(-62, -16), 19); cat.ellipse(...cq(-70, -8), 30, 14, 0);                                  // forelegs, straight down
+  cat.ellipse(...cq(-30, -246), 70, 60, -0.1); cat.ellipse(...cq(-88, -228), 24, 20, 0);                                           // head, muzzle
+  cat.poly([cq(-64, -290), cq(-58, -354), cq(-16, -302)]); cat.poly([cq(-12, -304), cq(24, -352), cq(34, -278)]);                  // ears
+  const tail = [cq(96, -22), cq(160, -8), cq(206, -44), cq(196, -104)];
+  cat.add(LB.band(tail, [36, 24]));
+  LB.fill(g, cat, P.ember, 1.3, 62);
+  g.save(); g.clip(LB.cut(cat, 1.3, 62));
+  const tl = LB.spline(tail, false, 4);
+  [0.4, 0.6, 0.8].forEach(t => { const i = Math.floor(t * (tl.length - 2)), p = tl[i], n = tl[i + 1], a = Math.atan2(n[1] - p[1], n[0] - p[0]) + Math.PI / 2, h = 24;
+    LB.seam(g, [[p[0] - Math.cos(a) * h, p[1] - Math.sin(a) * h], [p[0] + Math.cos(a) * h, p[1] + Math.sin(a) * h]], 9, P.amber, { smooth: false, cap: 'flat' }); });
+  [[-52, -302, -46, -278], [-32, -308, -30, -282], [-12, -304, -14, -280]].forEach(([x0, y0, x1, y1]) => LB.seam(g, [cq(x0, y0), cq(x1, y1)], [7, 4], P.amber, { smooth: false }));
+  [[62, -176, 104, -150], [84, -128, 122, -108], [96, -78, 128, -64]].forEach(([x0, y0, x1, y1]) => LB.seam(g, [cq(x0, y0), cq(x1, y1)], [10, 5], P.amber, { smooth: false }));
+  g.restore();
+  LB.fill(g, S().ellipse(...cq(-58, -252), 8, 9, 0), P.blue, 0.3, 63);                                                             // his eye
+
+  // ----- Renee's arm across the table: the sleeve pushed up, the hand resting, palm down
+  const WR = [968, 800];                                    // her wrist
+  const fore = LB.limb([[1296, 808], [1140, 806], [WR[0] - 6, WR[1]]], [104, 84]);
+  const rh = LB.hand('flat', { x: WR[0], y: WR[1], s: 222, rot: Math.PI, flip: true });
+  LB.fill(g, LB.band([[1300, 836], [1100, 834], [930, 836], [800, 828]], [84, 108], { step: 8 }), P.amber, 1.6, 40);   // the arm's flat shadow on the table
+  LB.fill(g, fore, SKIN, 1.0, 42);
+  LB.fill(g, LB.limb([[1516, 548], [1404, 690], [1284, 806]], [108, 104]), P.blue, 1.0, 41);                   // upper arm, in its pushed-up sleeve
+  LB.fill(g, rh.shape, SKIN, 1.0, 43);
+  rh.seams.forEach(sm => LB.seam(g, sm, [5, 3.5], P.cream, { smooth: false }));
+
+  // ----- the ribbon round her wrist
+  const KN = [982, 757], KS = 112, RW = 14;
+  LB.fill(g, LB.band([[KN[0], KN[1] + 2], [KN[0] + 5, WR[1]], [KN[0] - 3, WR[1] + 45]], RW, { cap: 'flat' }), P.red, 0.5, 45);
+
+  // ----- Mom's hands: one holds a loop, one draws the tail
+  const PIN = [812, 912];                                    // where her near hand has the tail
+  const up = -Math.PI / 2, ta = Math.atan2(PIN[1] - KN[1], PIN[0] - KN[0]), tlen = Math.hypot(PIN[0] - KN[0], PIN[1] - KN[1]) + 26;
+  // far arm
+  LB.fill(g, LB.limb([[470, 566], [606, 596], [756, 632]], [92, 74]), SKIN, 1.0, 46);
+  LB.fill(g, LB.limb([[306, 520], [400, 548], [488, 572]], [116, 104]), P.ember, 1.0, 47);
+  const h1 = LB.hand('pinch', { x: 750, y: 630, s: 200, rot: 0.113 });
+  // near arm
+  LB.fill(g, LB.limb([[352, 732], [490, 822], [630, 894]], [96, 74]), SKIN, 1.0, 48);
+  LB.fill(g, LB.limb([[286, 556], [318, 650], [362, 742]], [118, 106]), P.ember, 1.0, 47);
+  const h2 = LB.hand('pinch', { x: 626, y: 892, s: 200, rot: 0.2, flip: true });
+
+  // the knot, under her fingers
+  LB.knot(g, KN[0], KN[1], KS, { tails: [[up + 2.0, 0.66, 0.1, 0.05], [ta, tlen / KS, 0.015, 0.05]] });
+  [h1, h2].forEach((h, i) => { LB.fill(g, h.shape, SKIN, 0.9, 49 + i); h.seams.forEach(sm => LB.seam(g, sm, [4.5, 3], P.cream, { smooth: true })); });
+
+  LB.vignette(ctx);
+  window.FRAME_READY = true;
+})();
+</script>
