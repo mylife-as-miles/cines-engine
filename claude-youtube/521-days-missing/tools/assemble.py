@@ -1,0 +1,820 @@
+#!/usr/bin/env python3
+"""The edit of 521 Days Missing: timing on the voice clock, shot renders, the join, the review copy and the checks.
+
+    <gfx python> tools/assemble.py time      the cut -> design/edit/EDL_<name>.json and .md (whole frames, every shot's source)
+    <gfx python> tools/assemble.py render    every shot -> out/film/shots/<id>.mp4 (cached by a hash of its parameters)
+    <gfx python> tools/assemble.py join      the shots -> out/film/<name>.mp4 (1920x1080, 24 fps, BT.709), the narration under it
+    <gfx python> tools/assemble.py review    the shots -> out/film/<name>_720p.mp4 (the copy to watch), the narration under it
+    <gfx python> tools/assemble.py sheets    contact sheets (a frame every 2 s; frame by frame around every cut) and the checks
+    <gfx python> tools/assemble.py all       time, render, join, review, sheets
+    options: --cut design/edit/test_cut.json (default design/edit/cut.json), --only id,id, --force, --jobs 1|2, --silent,
+             --audio out/audio/<mix>.m4a (join/review: a finished mix in place of the bare narration)
+
+A ported, smaller copy of the last film's tools/assemble.py (../prize-that-became-a-prison): the same anchor language
+and the same cache, BT.709 and frame-exact rules, without that film's special cases. tools/README.md has the cut's fields.
+
+The voice clock. The narration is audio/vo/scratch/lines.json (one entry per line: chapter, index, text, file,
+duration, pause_after). The cut names its lines ("lines": ["01.01", ...] or {"from": "01.01", "to": "01.04"}); each line
+starts where the one before it ended: its speech, then its pause. "holds": {"01.03": 1.5} adds a silence of 1.5 s after
+a line's pause (anchor "01.03h"); "head" is silence before the first line. A shot starts at an anchor:
+
+    "03.02"          the start of line 03.02
+    "03.02@0.45"     45 % of the way through its speech (negative: back into the pause before it)
+    "03.02$"         the end of its speech;   any of them + or - seconds: "03.02$-0.2", "03.02+1.3"
+
+A shot without "at" shares the time between its anchored neighbours (by its weight "w"); each shot ends where the next
+starts; cut points are whole frames. The film ends at the last line's pause (or its hold), plus "tail" seconds.
+
+Shot kinds (each renders at 1920x1080, 24 fps, every frame converted to BT.709 by a named matrix):
+  plate   a Blender frame, frames/raw/<stage>/<cam>.png, else out/stages/<stage>/final_<cam>.png (or "file"); always the
+          raw frame, graded here with scenes/shoot.py's GRADE and fresh grain on every frame. A slow move at constant
+          speed: "move": {"push": 3, "drift": -2, "tilt": 1} in percent over the shot (push > 0 in, < 0 out; drift > 0
+          right; tilt > 0 up); the framing zoom is raised just enough that no edge is ever pulled into frame. No depth
+          warp, no parallax.
+  screen  a plate with a canvas page (or an image) laid on its screen through final_<cam>.corners.json, following the move.
+  page    a plate with a page (a PDF page or an image) laid on its sheet, phrase marks under lines ("marks").
+  photo   a still with a slow push and the archive's light grade.
+  gfx     a canvas page (gfx/<name>.html, window.draw(mode, t)) for the shot's length, over the dark ground.
+  ground  the text system's dark ground.
+Any shot carries "layers": story type (page "type": tools/type.html) and graphics with alpha (page "<gfx name>"), each
+with its own in and out time; a layer whose offset is under a frame starts at 0; a layer that starts or ends inside a
+shot enters and leaves on its own motion (type) or a short alpha fade (graphics), so nothing pops.
+A shot whose frame, pins or page does not exist yet renders as a plain dark ground with nothing on it (EDL "missing").
+Nothing here draws a label, a black frame, a fade to black or a dissolve: every join is a straight cut.
+"""
+import argparse
+import concurrent.futures as cf
+import hashlib
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS = ROOT / "tools"
+LINES = ROOT / "audio/vo/scratch/lines.json"
+FILM_DIR = ROOT / "out/film"
+SHOTS = FILM_DIR / "shots"
+CUT = ROOT / "design/edit/cut.json"
+DEFAULT_PY = "/tmp/claude-0/-home-user-cines-engine/73593c7c-6dfc-5879-82bf-97979958b8ab/scratchpad/gfxenv/bin/python"
+PY = os.environ.get("GFX_PY") or (DEFAULT_PY if os.path.exists(DEFAULT_PY) else sys.executable)
+W, H, FPS = 1920, 1080, 24
+RENDER_VERSION = 1                       # bump to invalidate every cached shot
+TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+ENC = ["-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-threads", "2", *TAGS]
+TYPE_PAGE = "tools/type.html"
+RENDERER = "tools/page_render.js"
+
+
+def paths(cut):
+    name = cut.get("name", "cut")
+    return {"name": name, "edl": ROOT / f"design/edit/EDL_{name}.json", "md": ROOT / f"design/edit/EDL_{name}.md",
+            "film": FILM_DIR / f"{name}.mp4", "review": FILM_DIR / f"{name}_720p.mp4", "vo": FILM_DIR / f"{name}_vo.wav",
+            "sheets": FILM_DIR / f"sheets_{name}"}
+
+
+def run(cmd, **kw):
+    r = subprocess.run([str(c) for c in cmd], cwd=kw.pop("cwd", ROOT), capture_output=True, text=True, **kw)
+    if r.returncode:
+        raise RuntimeError(f"failed: {' '.join(map(str, cmd))}\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
+    return r.stdout
+
+
+def node_env():
+    nr = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    return dict(os.environ, NODE_PATH=nr)
+
+
+def probe_frames(path):
+    out = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+               "stream=nb_read_packets", "-of", "csv=p=0", path])
+    return int(out.strip().split(",")[0])
+
+
+def tc(sec):
+    ms = int(round(sec * 1000)); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+    return f"{m:d}:{s:02d}.{ms // 10:02d}"
+
+
+def rel(p):
+    p = Path(p)
+    return str(p.relative_to(ROOT)) if p.is_absolute() and ROOT in p.parents else str(p)
+
+
+def image_size(path):
+    with open(path, "rb") as f:
+        head = f.read(24)
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        return list(struct.unpack(">II", head[16:24]))
+    import cv2
+    im = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    return [im.shape[1], im.shape[0]]
+
+
+# ------------------------------------------------------------------------------------------------ the voice clock
+
+def load_lines():
+    d = json.load(open(LINES))
+    L = d.get("lines", d) if isinstance(d, dict) else d
+    out = {}
+    for x in L:
+        lid = x.get("id") or f"{int(str(x['chapter'])[:2]):02d}.{int(x['index']):02d}"
+        out[lid] = {"id": lid, "text": x["text"], "speech": float(x["duration"]), "pause": float(x.get("pause_after", 0.45)),
+                    "file": str((LINES.parent / x["file"]).relative_to(ROOT)) if x.get("file") else None}
+    return out
+
+
+def cut_line_ids(cut, lines):
+    sel = cut["lines"]
+    ids = sorted(lines)
+    if isinstance(sel, dict):
+        return [i for i in ids if sel["from"] <= i <= sel["to"]]
+    return list(sel)
+
+
+def build_clock(cut):
+    """Every line and hold with its start, speech and end on the film's clock, in order."""
+    lines = load_lines()
+    holds = cut.get("holds", {})
+    t, segs = float(cut.get("head", 0.0)), {}
+    for lid in cut_line_ids(cut, lines):
+        if lid not in lines:
+            raise SystemExit(f"line {lid} is not in {rel(LINES)}")
+        L = dict(lines[lid]); L["start"] = t; L["end"] = t + L["speech"] + L["pause"]
+        segs[lid] = L; t = L["end"]
+        if lid in holds:
+            segs[lid + "h"] = {"id": lid + "h", "start": t, "speech": 0.0, "end": t + float(holds[lid]), "hold": float(holds[lid])}
+            t += float(holds[lid])
+    return segs, t + float(cut.get("tail", 0.0))
+
+
+ANCHOR = re.compile(r"(\d\d\.[A-Za-z0-9_]+?)(?:@(-?[0-9.]+)|(\$))?([+-][0-9.]+)?$")
+
+
+def anchor_time(a, segs):
+    m = ANCHOR.match(str(a))
+    if not m or m.group(1) not in segs:
+        raise ValueError(f"bad anchor {a!r}")
+    s = segs[m.group(1)]
+    span = s["speech"] or (s["end"] - s["start"])
+    t = s["start"]
+    if m.group(2):
+        t += float(m.group(2)) * span
+    elif m.group(3):
+        t += span
+    if m.group(4):
+        t += float(m.group(4))
+    return max(0.0, t)
+
+
+# ------------------------------------------------------------------------------------------------ sources
+
+def plate_image(s):
+    """The raw frame of a plate shot: "file", frames/raw/<stage>/<cam>.png, or out/stages/<stage>/final_<cam>.png."""
+    if s.get("file"):
+        p = (ROOT / s["file"]).resolve()
+        return p if p.exists() else None
+    stage, cam = s["plate"].split("/")
+    for p in (ROOT / f"frames/raw/{stage}/{cam}.png", ROOT / f"out/stages/{stage}/final_{cam}.png"):
+        if p.exists():
+            return p
+    return None
+
+
+def pins_file(s, img):
+    if s.get("corners"):
+        p = (ROOT / s["corners"]).resolve()
+        return p if p.exists() else None
+    stem = img.with_suffix("")
+    for p in (Path(str(stem) + ".corners.json"), img.parent / f"final_{img.stem}.corners.json"):
+        if p.exists():
+            return p
+    if "plate" in s:                       # a raw frame published apart from its final: the pins beside the final
+        stage, cam = s["plate"].split("/")
+        p = ROOT / f"out/stages/{stage}/final_{cam}.corners.json"
+        if p.exists():
+            return p
+    return None
+
+
+def plan_move(move, n, size, c=(0.5, 0.5), zb=1.0):
+    """A slow move at constant speed: the zoom in log space, the centre on a straight line, both ends clamped so the
+    window never leaves the plate (the region the centre may take grows with the zoom, so the straight path between two
+    allowed ends stays allowed). Returns zoom [z0, z1] and the centre's ends c0, c1 as plate fractions."""
+    pw, ph = size
+    base = max(W / pw, H / ph)
+    push = float(move.get("push", 0.0)) / 100
+    dx, dy = float(move.get("drift", 0.0)) / 100, -float(move.get("tilt", 0.0)) / 100
+    fx = lambda z: W / (base * z * pw)                 # the window's width and height as plate fractions
+    fy = lambda z: H / (base * z * ph)
+    zmin = max(1.0, zb, fx(1.0) * (1 + abs(dx)) * 1.004, fy(1.0) * (1 + abs(dy)) * 1.004)
+    z0, z1 = (zmin, zmin * (1 + push)) if push >= 0 else (zmin * (1 - push), zmin)
+    tx, ty = dx * fx(z0), dy * fy(z0)
+    def end0(cc, t, h0, h1):
+        lo, hi = max(h0, h1 - t), min(1 - h0, 1 - h1 - t)
+        return min(max(cc - t / 2, lo), hi) if lo <= hi else 0.5 - t / 2
+    cx0 = end0(c[0], tx, fx(z0) / 2, fx(z1) / 2)
+    cy0 = end0(c[1], ty, fy(z0) / 2, fy(z1) / 2)
+    return {"zoom": [round(z0, 5), round(z1, 5)], "c0": [round(cx0, 5), round(cy0, 5)],
+            "c1": [round(cx0 + tx, 5), round(cy0 + ty, 5)], "size": [pw, ph]}
+
+
+def move_of(s):
+    m = s.get("move", {"push": 3})
+    return m if isinstance(m, dict) else {"push": 3}
+
+
+def dark(reason):
+    return {"kind": "ground", "seed": 1, "drift": [16, -6], "zoom": [1.0, 1.02], "missing": reason}
+
+
+def resolve_source(s, n, warnings):
+    kind = s.get("kind", "plate")
+    if kind in ("plate", "screen", "page"):
+        img = plate_image(s)
+        if img is None:
+            return dark(f"no frame for {s.get('plate') or s.get('file')}")
+        mv = plan_move(move_of(s), n, image_size(img), s.get("c", [0.5, 0.5]), s.get("z", 1.0))
+        src = {"kind": kind, "image": rel(img), "move": move_of(s), **mv}
+        if kind == "plate":
+            return src
+        pf = pins_file(s, img)
+        if pf is None:
+            return dark(f"no corner pins beside {rel(img)}")
+        src["pins"] = rel(pf)
+        if s.get("which") is not None:
+            src["which"] = s["which"]
+        tex = dict(s.get("tex", {}))
+        if "gfx" in tex:
+            page = ROOT / f"gfx/{tex['gfx']}.html"
+            if not page.exists():
+                return dark(f"no graphic gfx/{tex['gfx']}.html")
+            tex["page"] = rel(page)
+        elif "image" in tex or "pdf" in tex:
+            f = ROOT / (tex.get("image") or tex.get("pdf"))
+            if not f.exists():
+                return dark(f"no page {rel(f)}")
+        else:
+            return dark("a screen or page shot without a texture")
+        src["tex"] = tex
+        for k in ("marks", "soft", "tex_gain", "page_gain", "glow"):
+            if k in s:
+                src[k] = s[k]
+        return src
+    if kind == "photo":
+        f = ROOT / s["photo"]
+        if not f.exists():
+            return dark(f"no photo {s['photo']}")
+        mv = plan_move(move_of(s), n, image_size(f), s.get("c", [0.5, 0.5]), s.get("z", 1.0))
+        return {"kind": "photo", "image": rel(f), "grade": s.get("grade", "archive"), "move": move_of(s), **mv}
+    if kind == "gfx":
+        page = ROOT / f"gfx/{s['gfx']}.html"
+        if not page.exists():
+            return dark(f"no graphic gfx/{s['gfx']}.html")
+        return {"kind": "gfx", "page": rel(page), "mode": s.get("mode", "main"), "in": s.get("in", 0.0),
+                **({"plan": s["plan"]} if "plan" in s else {}), "seed": s.get("seed", 1), "drift": [16, -6], "zoom": [1.0, 1.02]}
+    if kind == "ground":
+        return {"kind": "ground", "seed": s.get("seed", 1), "drift": s.get("drift", [24, -10]), "zoom": s.get("zoom", [1.0, 1.03])}
+    raise SystemExit(f"{s['id']}: unknown kind {kind}")
+
+
+def resolve_layers(s, segs, t0, dur, warnings):
+    """Each layer's page, offset and length in the shot. Type layers get their exit time (`out`) in their parameters."""
+    out = []
+    fr = 1.0 / FPS
+    for k, L in enumerate(s.get("layers", [])):
+        a = anchor_time(L["at"], segs) - t0 if "at" in L else float(L.get("t0", 0.0))
+        if a < fr:                                        # under a frame: from the head of the shot
+            a = 0.0
+        b = anchor_time(L["until"], segs) - t0 if "until" in L else (float(L["t1"]) if "t1" in L else dur)
+        b = min(b, dur)
+        if b - a < 0.4:
+            warnings.append(f"{s['id']}: layer {k} lasts {b - a:.2f} s (dropped)")
+            continue
+        page = L.get("page", "type")
+        d = {"page": TYPE_PAGE if page == "type" else f"gfx/{page}.html", "mode": L["mode"], "t0": round(a, 4),
+             "secs": round(b - a, 4), "in": float(L.get("in", 0.0))}
+        if not (ROOT / d["page"]).exists():
+            warnings.append(f"{s['id']}: no page {d['page']} (layer dropped)")
+            continue
+        if page == "type":
+            p = dict(L.get("params", {}))
+            for k2, v in list(p.items()):                  # a parameter may be a time on the voice clock: {"at": anchor}
+                if isinstance(v, dict) and "at" in v:
+                    p[k2] = round(anchor_time(v["at"], segs) - t0 - a, 3)
+            ends_inside = b < dur - fr
+            # a type layer leaves on its own motion: inside the shot at its `until`, or (by default) finished 6 frames
+            # before the cut, so the shot carries on clean; "hold": true keeps it to the cut
+            if ends_inside or not L.get("hold"):
+                # the exit takes 0.5 s (type.html): it must start no later than that before the layer ends, even when
+                # the layer is short (a floor of 0.6 s used to leave a sub-1.1 s layer on screen at its end: a pop)
+                p["out"] = round(max(0.05, (b - a) - (0.5 if ends_inside else 0.5 + 6 * fr)), 3)
+            d["hash"] = "&".join(f"{k2}={str(v).replace('&', '%26').replace(' ', '%20')}" for k2, v in p.items())
+        else:
+            if "plan" in L:
+                d["plan"] = L["plan"]
+            leaves = b < dur - fr or not L.get("hold")      # like type: gone 6 frames before the cut unless it holds
+            if b >= dur - fr and not L.get("hold"):
+                d["secs"] = round(dur - 6 * fr - a, 4)
+            d["fade"] = [0.25 if a > 0 else 0.0, 0.3 if leaves else 0.0]
+        out.append(d)
+    return out
+
+
+def time_cmd(cut, P):
+    segs, end = build_clock(cut)
+    shots, warnings = cut["shots"], []
+    starts = [anchor_time(s["at"], segs) if "at" in s else None for s in shots]
+    if starts[0] is None or starts[0] > 0:
+        starts[0] = 0.0
+    bounds = starts + [end]
+    i = 0
+    while i < len(shots):                                 # share the time between anchored neighbours, by weight
+        if bounds[i] is None:
+            j = i
+            while bounds[j] is None:
+                j += 1
+            a, b = bounds[i - 1], bounds[j]
+            ws = [shots[k].get("w", 1.0) for k in range(i - 1, j)]
+            acc = a
+            for k in range(i, j):
+                acc += (b - a) * ws[k - i] / sum(ws)
+                bounds[k] = acc
+            i = j
+        i += 1
+    f = [int(round(b * FPS)) for b in bounds]
+    total = f[-1]
+    edl_shots = []
+    for k, s in enumerate(shots):
+        n = f[k + 1] - f[k]
+        if n <= 0:
+            raise SystemExit(f"shot {s['id']} has no frames: check its anchor {s.get('at')}")
+        if n < 12:
+            warnings.append(f"{s['id']}: only {n} frames")
+        t0, dur = f[k] / FPS, n / FPS
+        src = resolve_source(s, n, warnings)
+        if "missing" in src:
+            warnings.append(f"{s['id']}: MISSING {src['missing']} (a plain dark ground)")
+            layers = []
+        else:
+            layers = resolve_layers(s, segs, t0, dur, warnings)
+            if src["kind"] == "gfx":                       # the page itself is the shot's first layer, full length
+                layers.insert(0, {"page": src["page"], "mode": src["mode"], "t0": 0.0, "secs": round(dur, 4), "in": src["in"],
+                                  **({"plan": src["plan"]} if "plan" in src else {}), "fade": [0.0, 0.0]})
+        cov = [v["id"] for v in segs.values() if "text" in v and min(v["start"] + v["speech"], t0 + dur) - max(v["start"], t0) > 0.12]
+        e = {"id": s["id"], "start": round(t0, 4), "start_tc": tc(t0), "start_frame": f[k], "frames": n, "duration": round(dur, 4),
+             "source": src, "layers": layers, "voice": cov}
+        for key in ("note", "see", "line"):
+            if key in s:
+                e[key] = s[key]
+        edl_shots.append(e)
+    voice = [{"id": v["id"], "start": round(v["start"], 3), "speech": round(v["speech"], 3), "end": round(v["end"], 3),
+              **({"text": v["text"], "file": v["file"]} if "text" in v else {"hold": v["hold"]})} for v in segs.values()]
+    edl = {"film": cut.get("film", "521 Days Missing"), "name": P["name"], "cut": rel(CUT), "fps": FPS, "size": [W, H],
+           "total_frames": total, "duration": round(total / FPS, 3), "duration_tc": tc(total / FPS),
+           "timing": f"measured narration, {rel(LINES)}", "shots": edl_shots, "voice": voice, "warnings": warnings}
+    P["edl"].parent.mkdir(parents=True, exist_ok=True)
+    P["edl"].write_text(json.dumps(edl, indent=1, ensure_ascii=False) + "\n")
+    write_md(edl, P)
+    print(f"EDL {rel(P['edl'])}: {len(edl_shots)} shots, {edl['duration_tc']} ({total} frames)")
+    for e in edl_shots:
+        print(f"  {e['id']:<10} {e['start_tc']:>8}  frame {e['start_frame']:>5}  {e['frames']:>4} f  {e['source']['kind']:<7}"
+              f" {len(e['layers'])} layers  {', '.join(e['voice'])}")
+    for w in warnings:
+        print("  WARNING", w)
+    return edl
+
+
+def describe(src):
+    k = src["kind"]
+    if "missing" in src:
+        return f"MISSING ({src['missing']}): dark ground"
+    if k in ("plate", "screen", "page", "photo"):
+        mv = ", ".join(f"{a} {b:+g} %" for a, b in src["move"].items())
+        extra = f", {src['tex'].get('gfx') or src['tex'].get('image') or src['tex'].get('pdf')} on its pins" if k in ("screen", "page") else ""
+        return f"{k} `{src['image']}`, {mv}, framed {src['zoom'][0]:.3f}-{src['zoom'][1]:.3f}x{extra}"
+    if k == "gfx":
+        return f"gfx `{src['page']}` mode {src['mode']}"
+    return "the dark ground"
+
+
+def write_md(edl, P):
+    L = [f"# {edl['film']}: edit decision list `{edl['name']}`", "",
+         f"Generated by `tools/assemble.py time --cut {edl['cut']}`; do not edit by hand. Machine-readable: `{rel(P['edl'])}`.", "",
+         f"**Length {edl['duration_tc']}** ({edl['total_frames']} frames at {FPS} fps, {len(edl['shots'])} shots). Timing: "
+         f"{edl['timing']}. Every join is a straight cut.", "",
+         "| Shot | Starts | Frame | Frames | Picture | Layers | Voice |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for e in edl["shots"]:
+        lay = "; ".join(f"`{Path(x['page']).stem}:{x['mode']}` {x['t0']:.2f}+{x['secs']:.2f} s" for x in e["layers"])
+        L.append(f"| {e['id']} | {e['start_tc']} | {e['start_frame']} | {e['frames']} | {describe(e['source'])} | {lay} | {', '.join(e['voice'])} |")
+    L += ["", "## Narration on the clock", "", "| Line | Starts | Speech | Ends |", "| --- | --- | --- | --- |"]
+    L += [f"| {v['id']} | {tc(v['start'])} | {v['speech']:.2f} s | {tc(v['end'])} |" for v in edl["voice"]]
+    if edl["warnings"]:
+        L += ["", "## Warnings", ""] + [f"- {w}" for w in edl["warnings"]]
+    P["md"].write_text("\n".join(L) + "\n")
+
+
+# ------------------------------------------------------------------------------------------------ rendering
+
+def grade_filter():
+    src = (ROOT / "scenes/shoot.py").read_text()
+    m = re.search(r'GRADE = \((.*?)\)\s*#', src, re.S)
+    return "".join(re.findall(r'"([^"]*)"', m.group(1))).replace("allf=u", "allf=t+u")   # grain fresh on every frame
+
+
+def stamp(p):
+    p = ROOT / p
+    if not p.exists():
+        return None
+    st = p.stat()
+    return [st.st_size, int(st.st_mtime)]
+
+
+def shot_deps(e):
+    src, deps = e["source"], set()
+    for k in ("image", "pins"):
+        if k in src:
+            deps.add(src[k])
+    if "tex" in src:
+        for k in ("page", "image", "pdf"):
+            if k in src["tex"]:
+                deps.add(src["tex"][k])
+        deps.add("tools/composite.py")
+    for L in e["layers"]:
+        deps.add(L["page"])
+    if e["layers"] or "tex" in src:
+        deps.add(RENDERER)
+    if src["kind"] in ("plate", "screen", "page"):
+        deps.add("scenes/shoot.py")
+    return sorted(deps)
+
+
+def shot_hash(e):
+    keep = {"source": e["source"], "layers": e["layers"], "frames": e["frames"], "v": RENDER_VERSION,
+            "deps": {d: stamp(d) for d in shot_deps(e)}}
+    if e["source"]["kind"] in ("plate", "screen", "page"):
+        keep["grade"] = grade_filter()
+    return hashlib.sha1(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def is_current(e):
+    out, side = SHOTS / f"{e['id']}.mp4", SHOTS / f"{e['id']}.json"
+    try:
+        return out.exists() and json.load(open(side))["hash"] == shot_hash(e)
+    except Exception:
+        return False
+
+
+def move_affine(src, i, n):
+    """The plate-to-output affine of frame i (2x3): zoom in log space, the centre on its straight line."""
+    import numpy as np
+    pw, ph = src["size"]
+    u = i / max(1, n - 1)
+    z0, z1 = src["zoom"]
+    z = z0 * (z1 / z0) ** u
+    s = max(W / pw, H / ph) * z
+    cx = src["c0"][0] + (src["c1"][0] - src["c0"][0]) * u
+    cy = src["c0"][1] + (src["c1"][1] - src["c0"][1]) * u
+    hx, hy = W / (2 * s), H / (2 * s)                     # a safety net only: plan_move keeps the path inside
+    x = min(max(cx * pw, hx), pw - hx); y = min(max(cy * ph, hy), ph - hy)
+    return np.float64([[s, 0, W / 2 - s * x], [0, s, H / 2 - s * y]])
+
+
+def read_rgb(path):
+    import cv2
+    return cv2.cvtColor(cv2.imread(str(ROOT / path), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+
+
+def plate_frames(src, n):
+    import cv2
+    img = read_rgb(src["image"])
+    for i in range(n):
+        yield cv2.warpAffine(img, move_affine(src, i, n), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).tobytes()
+
+
+_VIG = {}
+
+
+def media_grade(img, grade):
+    """The archive's light grade (real photographs): saturation 0.78, the shadows a little cooler, a soft vignette."""
+    import numpy as np
+    if grade == "none":
+        return img
+    x = img.astype(np.float32) / 255.0
+    lum = x @ np.float32([0.2126, 0.7152, 0.0722])
+    x = lum[..., None] + (x - lum[..., None]) * 0.78
+    x = (x - 0.5) * 1.04 + 0.5
+    x += np.clip(1.0 - lum / 0.5, 0, 1)[..., None] * np.float32([-0.012, 0.0, 0.022])
+    if "v" not in _VIG:
+        yy, xx = np.ogrid[:H, :W]
+        r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / np.sqrt(2)
+        _VIG["v"] = (1.0 - 0.28 * np.clip((r - 0.35) / 0.65, 0, 1) ** 1.6)[..., None].astype(np.float32)
+    return (np.clip(x * _VIG["v"], 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def photo_frames(src, n):
+    import numpy as np
+    for fr in plate_frames(src, n):
+        yield media_grade(np.frombuffer(fr, np.uint8).reshape(H, W, 3), src["grade"]).tobytes()
+
+
+def ground_frames(src, n):
+    """The text system's dark ground: near black, slow mottling under a lamp, fibre, drifting."""
+    import cv2
+    import numpy as np
+    rs = np.random.RandomState(src["seed"])
+    GW, GH = 2300, 1400
+    g = np.full((GH, GW, 3), (7, 8, 10), np.float32)
+    yy, xx = np.mgrid[0:GH, 0:GW].astype(np.float32)
+    for _ in range(40):
+        x, y, rad, a = rs.rand() * GW, rs.rand() * GH, 140 + rs.rand() * 560, 0.012 + rs.rand() * 0.03
+        g += np.exp(-(((xx - x) ** 2 + (yy - y) ** 2) / (2 * (rad / 2) ** 2)))[..., None] * np.float32([150, 170, 190]) * a
+    g += (rs.rand(GH, GW, 1).astype(np.float32) - 0.5) * 6
+    g = np.clip(g, 0, 255).astype(np.uint8)
+    (dx, dy), (z0, z1) = src["drift"], src["zoom"]
+    for i in range(n):
+        u = i / max(1, n - 1)
+        s = z0 * (z1 / z0) ** u * max(W / (GW - 2 * abs(dx) - 40), H / (GH - 2 * abs(dy) - 40))
+        cx, cy = GW / 2 + dx * (u - 0.5), GH / 2 + dy * (u - 0.5)
+        yield cv2.warpAffine(g, np.float32([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]]), (W, H),
+                             flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).tobytes()
+
+
+def render_page(page, mode, t0, secs, out, hash_=None, plan=None, work=None):
+    c = ["node", RENDERER, page, "seq", mode, f"{t0:.4f}", f"{t0 + secs:.4f}", out, "--fps", str(FPS)]
+    if hash_:
+        c += ["--hash", hash_]
+    if plan is not None:
+        pj = Path(work) / (Path(out).stem + ".plan.json")
+        pj.write_text(json.dumps(plan))
+        c += ["--plan", pj]
+    run(c, env=node_env())
+
+
+def composite_frames(src, n, work):
+    sys.path.insert(0, str(TOOLS))
+    import composite as C
+    import numpy as np
+    plate = read_rgb(src["image"])
+    ph, pw = plate.shape[:2]
+    pins = C.load_pins(ROOT / src["pins"], pw, ph, src.get("which"))
+    tex = page = None
+    T = src["tex"]
+    if "page" in T:                                       # a canvas page, rendered for the shot's length
+        mov = Path(work) / "tex.mov"
+        render_page(T["page"], T.get("mode", "screen"), float(T.get("in", 0.0)), n / FPS + 0.1, mov, plan=T.get("plan"), work=work)
+        tex = C.Texture(str(mov))
+    elif "pdf" in T:
+        page = C.PdfPage(str(ROOT / T["pdf"]), T.get("n", 1), T.get("dpi", 300))
+    elif src["kind"] == "screen":
+        tex = C.Texture(str(ROOT / T["image"]))
+    else:
+        page = C.ImagePage(str(ROOT / T["image"]))
+    comp = C.Composite(plate, pins, src["kind"], tex=tex, page=page, marks=src.get("marks", []), soft=src.get("soft", []),
+                       fps=FPS, tex_gain=src.get("tex_gain", 1.0), page_gain=src.get("page_gain", 1.6), glow=src.get("glow"))
+    for i in range(n):
+        yield comp.frame(i, move_affine(src, i, n)).tobytes()
+
+
+def overlay_chain(layers, fc, last, ins, work):
+    for i, L in enumerate(layers):
+        mov = Path(work) / f"layer{i}.mov"
+        render_page(L["page"], L["mode"], L["in"], L["secs"], mov, hash_=L.get("hash"), plan=L.get("plan"), work=work)
+        ins = ins + ["-i", str(mov)]
+        fi, fo = L.get("fade", [0, 0])
+        fd = (f"fade=t=in:st=0:d={fi:.3f}:alpha=1," if fi else "") + \
+             (f"fade=t=out:st={max(0.0, L['secs'] - fo):.3f}:d={fo:.3f}:alpha=1," if fo else "")
+        fc += (f"[{i + 1}:v]format=rgba,setpts=PTS-STARTPTS,{fd}tpad=start_duration={L['t0']:.4f}:color=0x00000000[t{i}];"
+               f"{last}[t{i}]overlay=eof_action=pass:format=auto[o{i}];")
+        last = f"[o{i}]"
+    return fc, last, ins
+
+
+def render_shot(e):
+    import cv2
+    cv2.setNumThreads(2)
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    (FILM_DIR / "tmp").mkdir(parents=True, exist_ok=True)
+    out, side = SHOTS / f"{e['id']}.mp4", SHOTS / f"{e['id']}.json"
+    h = shot_hash(e)
+    work = Path(tempfile.mkdtemp(prefix=f"shot-{e['id']}-", dir=FILM_DIR / "tmp"))
+    tmp = work / "shot.mp4"
+    src, n = e["source"], e["frames"]
+    try:
+        ins = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+        if src["kind"] in ("plate", "screen", "page"):
+            first = f"[0:v]{grade_filter()}[g];"            # scenes/shoot.py GRADE, its grain fresh every frame, in RGB
+        else:
+            first = "[0:v]format=rgb24,noise=alls=5:allf=t+u[g];"
+        fc, last, ins = overlay_chain(e["layers"], first, "[g]", ins, work)
+        fc += f"{last}{TO_YUV}[v]"                          # the one named BT.709 conversion, after the layers
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-frames:v", str(n),
+                               "-r", str(FPS), *ENC, str(tmp)], stdin=subprocess.PIPE, cwd=ROOT)
+        gen = {"plate": plate_frames, "photo": photo_frames, "ground": ground_frames, "gfx": ground_frames}.get(src["kind"])
+        frames = gen(src, n) if gen else composite_frames(src, n, work)
+        for fr in frames:
+            ff.stdin.write(fr)
+        ff.stdin.close()
+        if ff.wait():
+            raise RuntimeError(f"{e['id']}: ffmpeg failed")
+        got = probe_frames(tmp)
+        if got != n:
+            raise RuntimeError(f"{e['id']}: rendered {got} frames, the edit list has {n}")
+        tmp.rename(out)
+        side.write_text(json.dumps({"hash": h, "frames": n, "source": src, "layers": e["layers"]}, indent=1, ensure_ascii=False))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def render_cmd(cut, P, a):
+    edl = json.load(open(P["edl"]))
+    only = set(a.only.split(",")) if a.only else None
+    todo = [e for e in edl["shots"] if (only is None or e["id"] in only) and (a.force or not is_current(e))]
+    jobs = max(1, min(2, a.jobs))
+    print(f"render: {len(todo)} of {len(edl['shots'])} shots ({jobs} at a time)", flush=True)
+    t0, failed = time.time(), []
+    with cf.ThreadPoolExecutor(jobs) as ex:
+        futs = {ex.submit(subprocess.run, [PY, __file__, "_shot", e["id"], "--cut", rel(CUT)], capture_output=True, text=True): e for e in todo}
+        for k, fu in enumerate(cf.as_completed(futs), 1):
+            e, r = futs[fu], fu.result()
+            if r.returncode:
+                failed.append(e["id"]); print(f"  FAILED {e['id']}: {r.stderr[-1500:]}", flush=True)
+            else:
+                print(f"  {k}/{len(todo)} {e['id']} ({e['frames']} f) {time.time() - t0:.0f} s", flush=True)
+    if failed:
+        raise SystemExit(f"render failed: {failed}")
+
+
+# ------------------------------------------------------------------------------------------------ narration, join
+
+def narration(edl, P):
+    """The narration's lines at their times on the clock, 48 kHz mono, as long as the picture (a plain lay, no mix)."""
+    import numpy as np
+    sr, total = 48000, edl["total_frames"] / FPS
+    buf = np.zeros(int(round(total * sr)), np.float32)
+    for v in edl["voice"]:
+        if not v.get("file"):
+            continue
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / v["file"]), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32)
+        k = int(round(v["start"] * sr))
+        m = min(len(x), len(buf) - k)
+        if m > 0:
+            buf[k:k + m] += x[:m]
+    pk = float(np.abs(buf).max()) if len(buf) else 0
+    if pk > 0.98:
+        buf *= 0.98 / pk
+    pcm = (np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes()
+    p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-", str(P["vo"])], input=pcm)
+    if p.returncode:
+        raise RuntimeError("could not write the narration")
+    return P["vo"]
+
+
+def join_cmd(cut, P, a, review=False):
+    edl = json.load(open(P["edl"]))
+    stale = [e["id"] for e in edl["shots"] if not is_current(e)]
+    if stale:
+        raise SystemExit(f"shots not rendered or out of date: {stale}")
+    lst = FILM_DIR / f"concat_{P['name']}.txt"
+    lst.write_text("".join(f"file '{SHOTS / (e['id'] + '.mp4')}'\n" for e in edl["shots"]))
+    out = P["review"] if review else P["film"]
+    tmp = out.with_suffix(".tmp.mp4")
+    aud, acodec = [], ["-c:a", "aac", "-b:a", "192k" if review else "256k", "-ar", "48000"]
+    if getattr(a, "audio", None):                         # a finished mix (audio/tools/mix.py, made on this cut's EDL)
+        mix = (ROOT / a.audio).resolve()
+        if not mix.exists():
+            raise SystemExit(f"no mix {a.audio}")
+        aud = ["-i", mix]
+        if mix.suffix.lower() in (".m4a", ".aac", ".mp4"):  # already AAC with its true peak measured: copied, not re-encoded
+            acodec = ["-c:a", "copy"]
+    elif not a.silent:
+        vo = narration(edl, P)
+        aud = ["-i", vo]
+    vf ="scale=1280:720:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709,setsar=1,format=yuv420p" if review else "setsar=1,format=yuv420p"
+    q = ["-crf", "21", "-maxrate", "5M", "-preset", "veryfast"] if review else ["-crf", "18", "-maxrate", "14M", "-preset", "medium"]
+    amap = ["-map", "0:v", "-map", "1:a", *acodec] if aud else ["-an"]
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *aud, "-vf", vf, *amap, "-fps_mode", "passthrough",
+         "-frames:v", str(edl["total_frames"]), "-c:v", "libx264", "-profile:v", "high", *q, "-bufsize", "20M", "-pix_fmt", "yuv420p",
+         "-threads", "2", *TAGS, "-shortest", "-movflags", "+faststart", tmp])
+    got = probe_frames(tmp)
+    lst.unlink(missing_ok=True)
+    if got != edl["total_frames"]:
+        raise SystemExit(f"joined {got} frames, the edit list has {edl['total_frames']}")
+    tmp.rename(out)
+    print(f"wrote {rel(out)}: {got} frames ({edl['total_frames']} in the edit list), {tc(got / FPS)}"
+          + (f", the mix {a.audio}" if getattr(a, "audio", None) else "" if a.silent else ", narration 48 kHz AAC"))
+
+
+# ------------------------------------------------------------------------------------------------ sheets and checks
+
+def sheets_cmd(cut, P, a):
+    import cv2
+    import numpy as np
+    edl = json.load(open(P["edl"]))
+    film = P["film"] if P["film"].exists() else P["review"]
+    SH = P["sheets"]
+    SH.mkdir(parents=True, exist_ok=True)
+    for f in SH.glob("*.jpg"):
+        f.unlink()
+    cuts = [s["start_frame"] for s in edl["shots"][1:]]
+    idx = {}
+    for s in edl["shots"]:
+        for k in range(s["start_frame"], s["start_frame"] + s["frames"]):
+            idx[k] = s["id"]
+    every = set(range(0, edl["total_frames"], 2 * FPS))
+    around = {c + d for c in cuts for d in (-2, -1, 0, 1)}
+    cap = cv2.VideoCapture(str(film))
+    grabs, lum, i = {}, [], 0
+    while True:
+        ok, im = cap.read()
+        if not ok:
+            break
+        small = cv2.resize(im, (480, 270), interpolation=cv2.INTER_AREA)
+        lum.append(float(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).mean()))
+        if i in every or i in around:
+            grabs[i] = small
+        i += 1
+    n = i
+
+    def label(img, text):                                  # the sheet's own labels: never in the film
+        img = img.copy(); cv2.rectangle(img, (0, 0), (480, 18), (0, 0, 0), -1)
+        cv2.putText(img, text, (4, 13), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 255), 1)
+        return img
+
+    def grid(tiles, cols, path):
+        rows = [tiles[k:k + cols] + [np.zeros_like(tiles[0])] * (cols - len(tiles[k:k + cols])) for k in range(0, len(tiles), cols)]
+        cv2.imwrite(str(path), np.vstack([np.hstack(r) for r in rows]), [cv2.IMWRITE_JPEG_QUALITY, 82])
+    ev = [label(grabs[k], f"{tc(k / FPS)} f{k} {idx.get(k, '')}") for k in sorted(every) if k in grabs]
+    for p in range(0, len(ev), 36):
+        grid(ev[p:p + 36], 4, SH / f"every2s_{p // 36 + 1:02d}.jpg")
+    tiles = [label(grabs[c + d], f"f{c + d} {idx.get(c + d, '')} {'CUT' if d == 0 else d}") for c in cuts for d in (-2, -1, 0, 1) if c + d in grabs]
+    for p in range(0, len(tiles), 32):
+        grid(tiles[p:p + 32], 4, SH / f"cuts_{p // 32 + 1:02d}.jpg")
+    # the luma check: each shot's first and last frame against black and against a flash (a step from its neighbour)
+    shots = []
+    for s in edl["shots"]:
+        f0, f1 = s["start_frame"], s["start_frame"] + s["frames"] - 1
+        r = {"id": s["id"], "first": round(lum[f0], 1) if f0 < n else None, "last": round(lum[f1], 1) if f1 < n else None}
+        flags = []
+        for k, nm in ((f0, "first"), (f1, "last")):
+            if k < n and lum[k] < 4.0:
+                flags.append(f"{nm} frame black ({lum[k]:.1f})")
+            inner = k + 1 if nm == "first" else k - 1
+            if k < n and 0 <= inner < n and lum[k] - lum[inner] > 12:
+                flags.append(f"{nm} frame flashes ({lum[k]:.1f} against {lum[inner]:.1f} beside it)")
+        r["flags"] = flags
+        shots.append(r)
+    black = [k for k, v in enumerate(lum) if v < 4.0]
+    spikes = [k for k in range(1, n - 1) if lum[k] - max(lum[k - 1], lum[k + 1]) > 12]
+    rep = {"film": rel(film), "frames": n, "expected": edl["total_frames"], "black_frames": black[:50],
+           "one_frame_spikes": spikes[:50], "mean_luma_min": round(min(lum), 1), "mean_luma_median": round(sorted(lum)[n // 2], 1),
+           "shots": shots}
+    (SH / "checks.json").write_text(json.dumps(rep, indent=1))
+    print(f"sheets -> {rel(SH)}: {n} frames read ({edl['total_frames']} in the edit list); black {len(black)}, "
+          f"one-frame spikes {len(spikes)}, luma {rep['mean_luma_min']}..median {rep['mean_luma_median']}")
+    for r in shots:
+        print(f"  {r['id']:<10} first {r['first']:>5}  last {r['last']:>5}  {'; '.join(r['flags']) or 'ok'}")
+
+
+def main():
+    global CUT
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["time", "render", "join", "review", "sheets", "all", "_shot"])
+    ap.add_argument("id", nargs="?")
+    ap.add_argument("--cut", default="design/edit/cut.json")
+    ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--only")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--silent", action="store_true", help="no narration under the picture")
+    ap.add_argument("--audio", help="join/review: lay this finished mix under the picture instead of the bare narration "
+                    "(AAC is copied as it is; mix it with audio/tools/mix.py --edl design/edit/EDL_<name>.json)")
+    a = ap.parse_args()
+    CUT = (ROOT / a.cut).resolve()
+    cut = json.load(open(CUT))
+    P = paths(cut)
+    if a.cmd == "_shot":
+        edl = json.load(open(P["edl"]))
+        return render_shot(next(x for x in edl["shots"] if x["id"] == a.id))
+    if a.cmd in ("time", "all"):
+        time_cmd(cut, P)
+    if a.cmd in ("render", "all"):
+        render_cmd(cut, P, a)
+    if a.cmd in ("join", "all"):
+        join_cmd(cut, P, a)
+    if a.cmd in ("review", "all"):
+        join_cmd(cut, P, a, review=True)
+    if a.cmd in ("sheets", "all"):
+        sheets_cmd(cut, P, a)
+
+
+if __name__ == "__main__":
+    main()

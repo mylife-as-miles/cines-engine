@@ -1,0 +1,193 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>story type</title>
+<style>
+@font-face{font-family:"Archivo";src:url("../gfx/fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"PlexMono";src:url("../gfx/fonts/ibmplexmono/IBMPlexMono-Medium.ttf");font-weight:500}
+@font-face{font-family:"CormLT";src:url("../gfx/fonts/cormorant-lt-300-normal.woff2");font-weight:300}
+@font-face{font-family:"CormLT";src:url("../gfx/fonts/cormorant-lt-400-normal.woff2");font-weight:400}
+@font-face{font-family:"CormLT";src:url("../gfx/fonts/cormorant-lt-500-normal.woff2");font-weight:500}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// Story typography for 521 Days Missing, ported from the last film's gfx/type.html (the text system it shipped with:
+// Archivo, light running words against heavy key words; motion: words rise out of a mask under their baseline, key
+// words land from a slight blur; leaving, they sink back under it). Every frame is a pure function of t.
+// Contract (tools/type_render.js): window.draw(mode, t), window.READY; parameters come in the URL hash.
+//
+// Modes (hash parameters; every mode takes out=<s> for its exit, which ends by out + 0.5 s, and look=sys|B):
+//   super    a place or a date: a=<main line> [b=<line under>] [pre=<line over>] [pos=tl|tr|bl|br|tc|bc] [x=..] [y=..]
+//            [shade=1]. A line that is time (digits, a month) is set heavy; a place is light tracked capitals.
+//   word     one large quiet word: w=<WORD> [size=150] [wt=200] [track=0.12] [pos=c|cl|cr|tc|bc] [x=..] [y=..] [shade=1]
+//   counter  the day counter: to=521 [from=0] [unit=DAYS] [land=<s the count lands>] [run=<s it counts for>] [pos=..]
+//            [size=200]; the numeral counts on lining tabular figures, eased so the last days slow, the unit rises after.
+// look=B sets the last film's cinema serif (Cormorant, lining figures) in place of Archivo; sys (the default) is
+// the system the last film shipped. One colour: ink. This film's amber belongs to the signal graphics, never to type.
+// No labels, no credits, no glow, no fade to black. Supers keep to y 70-900 (YouTube's bottom band starts near 860).
+const W = 1920, H = 1080;
+const P = new URLSearchParams(location.hash.slice(1));
+const g = (k, d) => P.has(k) ? P.get(k) : d, gn = (k, d) => P.has(k) ? +P.get(k) : d;
+const LOOK = g('look', 'sys');
+const INK = a => `rgba(238,240,242,${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => cl((t - a) / (b - a));
+const oExpo = u => u >= 1 ? 1 : 1 - Math.pow(2, -10 * u);
+const oQuint = u => 1 - Math.pow(1 - u, 5);
+const oCubic = u => 1 - Math.pow(1 - u, 3);
+const iQuad = u => u * u;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u));
+
+const SANS = 'Archivo', SERIF = 'CormLT', MONO = 'PlexMono';
+const B = LOOK === 'B';
+const KEY = B ? { fam: SERIF, w: 400, track: 0.02 } : { fam: SANS, w: 800, track: -0.008 };
+const RUN = B ? { fam: SERIF, w: 300, track: 0.04 } : { fam: SANS, w: 300, track: 0 };
+const CAPS = B ? { fam: SERIF, w: 400, track: 0.16 } : { fam: SANS, w: 300, track: 0.26 };
+const CAP = B ? 0.63 : 0.69;
+function font(ctx, st, size, w) { ctx.font = `${w || st.w} ${size.toFixed(2)}px ${st.fam}`; ctx.letterSpacing = `${(size * st.track).toFixed(2)}px`; }
+function wid(ctx, text, st, size, w) { font(ctx, st, size, w); return ctx.measureText(text).width - size * st.track; }
+const MARGIN = 140, LOW = 822, TOP = 196;
+function inkX(ctx, text, st, size, m = MARGIN) { font(ctx, st, size); return m + ctx.measureText(text.charAt(0)).actualBoundingBoxLeft; }
+const MONTHS = /\b(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\b/i;
+const isTime = s => /\d/.test(s) || MONTHS.test(s);
+
+function rise(ctx, text, x, y, size, p, mb = 0.32) {
+  if (p <= 0) return;
+  if (p >= 1) { ctx.fillText(text, x, y); return; }
+  const e = oExpo(p), w = ctx.measureText(text).width;
+  ctx.save(); ctx.beginPath(); ctx.rect(x - size * .4, y - size * 1.3, w + size * .8, size * (1.3 + mb)); ctx.clip();
+  ctx.globalAlpha *= cl(p * 2.4);
+  ctx.fillText(text, x, y + (1 - e) * size * (0.76 + mb));
+  ctx.restore();
+}
+function sink(ctx, text, x, y, size, q, mb = 0.32) {
+  if (q >= 1) return;
+  if (q <= 0) { ctx.fillText(text, x, y); return; }
+  const w = ctx.measureText(text).width;
+  ctx.save(); ctx.beginPath(); ctx.rect(x - size * .4, y - size * 1.3, w + size * .8, size * (1.3 + mb)); ctx.clip();
+  ctx.globalAlpha *= cl((1 - q) * 3);
+  ctx.fillText(text, x, y + iQuad(q) * size * (0.76 + mb));
+  ctx.restore();
+}
+function slam(ctx, text, x, y, size, p, s0 = 1.08, b0 = 14) {
+  if (p <= 0) return;
+  if (p >= 1) { ctx.fillText(text, x, y); return; }
+  const e = oQuint(p), w = ctx.measureText(text).width, s = lerp(s0, 1, e), b = (1 - e) * b0, cy = y - size * CAP / 2;
+  ctx.save(); ctx.globalAlpha *= cl(p * 3.2);
+  if (b > .3) ctx.filter = `blur(${b.toFixed(1)}px)`;
+  ctx.translate(x + w / 2, cy); ctx.scale(s, s); ctx.fillText(text, -w / 2, y - cy);
+  ctx.restore();
+}
+// in: p 0-1 of the entrance; out: q 0-1 of the exit. A word enters (rise or slam) and leaves (sink).
+function word(ctx, text, x, y, size, p, q, heavy) {
+  if (q > 0) { sink(ctx, text, x, y, size, q, 0.04); return; }
+  if (heavy) slam(ctx, text, x, y, size, p); else rise(ctx, text, x, y, size, p, 0.04);
+}
+function shade(ctx, cx, cy, rx, ry, a) {
+  if (a <= 0.002) return;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(rx / 330, ry / 330);
+  const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 330);
+  gr.addColorStop(0, `rgba(3,5,8,${a})`); gr.addColorStop(0.55, `rgba(3,5,8,${a * 0.62})`); gr.addColorStop(1, 'rgba(3,5,8,0)');
+  ctx.fillStyle = gr; ctx.fillRect(-330, -330, 660, 660); ctx.restore();
+}
+// The exit: items leave right to left from out, each over 0.3 s, the stagger (0.05 s, less for many items) held so
+// the last one is gone by out + 0.5 s whatever n is (a 10-letter word used to still show at the layer's end and pop)
+const OUT = gn('out', 0);
+const qOf = (t, k, n) => { if (OUT <= 0) return 0; const st = n > 1 ? Math.min(0.05, 0.2 / (n - 1)) : 0;
+  return ramp(t, OUT + (n - 1 - k) * st, OUT + (n - 1 - k) * st + 0.3); };
+const envOf = t => sm(t / 0.5) * (OUT > 0 ? 1 - sm((t - OUT) / 0.4) : 1);
+
+// A block's anchor from pos (and x, y overrides): returns {x of the block's left ink (or centre), y of its top line}
+function place(pos, wBlock, hBlock) {
+  const left = pos.endsWith('l') || pos === 'cl', right = pos.endsWith('r') || pos === 'cr';
+  const top = pos.startsWith('t'), bottom = pos.startsWith('b');
+  let x = left ? MARGIN : right ? W - MARGIN - wBlock : (W - wBlock) / 2;
+  let y = top ? TOP : bottom ? LOW - hBlock : (H - hBlock) / 2;
+  if (P.has('x')) x = gn('x', 0) * (gn('x', 0) <= 1 ? W : 1);
+  if (P.has('y')) y = gn('y', 0) * (gn('y', 0) <= 1 ? H : 1);
+  return { x, y, align: left ? 'l' : right ? 'r' : 'c' };
+}
+
+const MODES = {
+  super: (ctx, t) => {
+    const a = g('a', ''), b = g('b', ''), pre = g('pre', ''), pos = g('pos', 'tl');
+    const aT = isTime(a), stA = aT ? KEY : CAPS, sB = 46;
+    let sA = aT ? gn('size', 88) : gn('size', 64);
+    const fit = gn('fit', 0.42); sA *= Math.min(1, fit * W / Math.max(1, wid(ctx, a, stA, sA)));
+    const gap = sB * CAP + 30;
+    const wA = wid(ctx, a, stA, sA), wB = b ? wid(ctx, b, CAPS, sB) : 0, wP = pre ? wid(ctx, pre, CAPS, sB) : 0;
+    const wBlock = Math.max(wA, wB, wP), hBlock = (pre ? sB * CAP + 26 : 0) + sA * CAP + (b ? gap : 0);
+    const L = place(pos, wBlock, hBlock);
+    const yP = L.y + sB * CAP, yA = L.y + (pre ? sB * CAP + 26 : 0) + sA * CAP, yB = yA + gap;
+    const xOf = (txt, st, s, w) => L.align === 'l' ? inkX(ctx, txt, st, s, L.x) : L.align === 'r' ? L.x + wBlock - w : L.x + (wBlock - w) / 2;
+    if (P.get('shade')) shade(ctx, L.x + wBlock / 2, L.y + hBlock / 2, wBlock * 0.85 + 120, hBlock * 0.9 + 90, 0.45 * envOf(t));
+    ctx.textBaseline = 'alphabetic'; ctx.fillStyle = INK(1);
+    const n = 1 + (pre ? 1 : 0) + (b ? 1 : 0);
+    let k = 0;
+    if (pre) { font(ctx, CAPS, sB); word(ctx, pre, xOf(pre, CAPS, sB, wP), yP, sB, ramp(t, 0, 0.32), qOf(t, k++, n), false); }
+    const tA = pre ? 0.16 : 0;
+    if (aT && !B && /\s/.test(a)) {
+      // a date on one line: the year heavy, the month and day light (the last film's date super), word by word
+      const ws = a.split(' '), sp = (font(ctx, RUN, sA), ctx.measureText(' ').width) * 1.05;
+      const sts = ws.map(w => /^(19|20)\d\d$/.test(w) ? KEY : RUN);
+      let x = xOf(a, stA, sA, wA); const q = qOf(t, k++, n);
+      ws.forEach((w, i) => { font(ctx, sts[i], sA); const t0 = tA + i * 0.08;
+        word(ctx, w, x, yA, sA, ramp(t, t0, t0 + (sts[i] === KEY ? 0.26 : 0.34)), q, sts[i] === KEY);
+        x += wid(ctx, w, sts[i], sA) + sp; });
+    } else {
+      font(ctx, stA, sA); word(ctx, a, xOf(a, stA, sA, wA), yA, sA, ramp(t, tA, tA + (aT ? 0.26 : 0.36)), qOf(t, k++, n), aT && !B);
+    }
+    if (b) { font(ctx, CAPS, sB); ctx.fillStyle = INK(0.92); word(ctx, b, xOf(b, CAPS, sB, wB), yB, sB, ramp(t, tA + 0.3, tA + 0.62), qOf(t, k++, n), false); }
+  },
+  word: (ctx, t) => {
+    const w = g('w', 'WORD'), pos = g('pos', 'c');
+    const st = { fam: B ? SERIF : SANS, w: gn('wt', B ? 300 : 200), track: gn('track', 0.12) };
+    let size = gn('size', 150), ww = wid(ctx, w, st, size);
+    if (ww > W - 2 * MARGIN) { size *= (W - 2 * MARGIN) / ww; ww = wid(ctx, w, st, size); }   // never past the margins
+    const L = place(pos, ww, size * CAP);
+    if (P.get('shade')) shade(ctx, L.x + ww / 2, L.y + size * CAP / 2, ww * 0.7 + 160, size * 1.2 + 80, 0.4 * envOf(t));
+    ctx.textBaseline = 'alphabetic'; ctx.fillStyle = INK(gn('ink', 0.94)); font(ctx, st, size);
+    // letter by letter out of the mask (prefix widths keep the spacing), leaving right to left
+    const x0 = L.align === 'l' ? inkX(ctx, w, st, size, L.x) : L.x, y = L.y + size * CAP;
+    font(ctx, st, size);
+    for (let i = 0; i < w.length; i++) {
+      if (w[i] === ' ') continue;
+      const x = x0 + ctx.measureText(w.slice(0, i)).width, t0 = 0.05 + i * 0.045;
+      word(ctx, w[i], x, y, size, ramp(t, t0, t0 + 0.5), qOf(t, i, w.length), false);
+    }
+  },
+  counter: (ctx, t) => {
+    const to = gn('to', 521), from = gn('from', 0), land = gn('land', 2.2), run = gn('run', 1.9), unit = g('unit', 'DAYS');
+    const size = gn('size', 200), sU = Math.round(size * 0.24), pos = g('pos', 'c');
+    const u = ramp(t, land - run, land), e = 1 - Math.pow(1 - u, 3.2);   // fast, then the last days slow down
+    const n = Math.round(lerp(from, to, e)), txt = String(n);
+    const NUMST = B ? { fam: SERIF, w: 300, track: 0.01 } : { fam: SANS, w: 200, track: 0.0 };
+    font(ctx, NUMST, size); ctx.fontVariantNumeric = 'tabular-nums';
+    const wMax = wid(ctx, String(to).replace(/\d/g, '0'), NUMST, size), wU = wid(ctx, unit, CAPS, sU);
+    const hBlock = size * CAP + 30 + sU * CAP, L = place(pos, Math.max(wMax, wU), hBlock);
+    if (P.get('shade')) shade(ctx, L.x + wMax / 2, L.y + hBlock / 2, wMax * 0.8 + 160, hBlock + 90, 0.42 * envOf(t));
+    ctx.textBaseline = 'alphabetic';
+    const y = L.y + size * CAP, cx = L.align === 'l' ? L.x : L.align === 'r' ? L.x + Math.max(wMax, wU) - wMax : L.x + (Math.max(wMax, wU) - wMax) / 2;
+    const q = qOf(t, 0, 2), p = ramp(t, Math.max(0, land - run - 0.45), Math.max(0.3, land - run - 0.05));
+    font(ctx, NUMST, size); ctx.fillStyle = INK(0.95);
+    // right-aligned in the widest numeral's box, so the count never shifts sideways
+    const tw = ctx.measureText(txt).width - size * NUMST.track;
+    word(ctx, txt, cx + wMax - tw, y, size, p, q, false);
+    font(ctx, CAPS, sU); ctx.fillStyle = INK(0.85);
+    const xu = cx + wMax - wU;
+    word(ctx, unit, xu, y + 30 + sU * CAP, sU, ramp(t, land - 0.1, land + 0.3), qOf(t, 1, 2), false);
+  },
+};
+
+let bgImg = null;
+window.setBG = url => new Promise(r => { if (!url) { bgImg = null; return r(); } const i = new Image(); i.onload = () => { bgImg = i; r(); }; i.src = url; });
+window.draw = (mode, t) => {
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.letterSpacing = '0px';
+  if (bgImg) ctx.drawImage(bgImg, 0, 0, W, H);
+  ctx.save(); MODES[mode](ctx, t); ctx.restore();
+};
+Promise.all(['200 64px Archivo', '300 64px Archivo', '800 64px Archivo', '300 64px CormLT', '400 64px CormLT', '500 32px PlexMono']
+  .map(f => document.fonts.load(f))).then(() => { window.READY = true; });
+</script></body></html>

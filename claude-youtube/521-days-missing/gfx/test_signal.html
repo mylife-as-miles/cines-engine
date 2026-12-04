@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>test signal</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// A TEST page for the edit pipeline's proof (tools/README.md), not a design: the graphics team owns the real ones.
+// Contract: window.draw(mode, t), window.READY (the skill's canvas_render.js, tools/page_render.js); optional
+// window.PLAN from --plan. Every frame a function of t. Amber only (the signal); no words, no interface, no logos.
+//   link    transparent: two small nodes and an amber line drawn between them (PLAN {a:[x,y], b:[x,y]} in px)
+//   screen  opaque: a dark display with a soft amber glow and a slow ring, to pin onto a screen in a plate
+const W = 1920, H = 1080, AMB = a => `rgba(255,176,72,${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, ramp = (t, a, b) => cl((t - a) / (b - a));
+const oExpo = u => u >= 1 ? 1 : 1 - Math.pow(2, -10 * u), sm = u => (u = cl(u), u * u * (3 - 2 * u));
+const MODES = {
+  link: (ctx, t) => {
+    const P = window.PLAN || {}, a = P.a || [520, 600], b = P.b || [1400, 470];
+    const u = oExpo(ramp(t, 0.4, 1.6)), env = sm(t / 0.4);
+    const node = (p, al) => { ctx.strokeStyle = AMB(0.9 * al); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = AMB(al); ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 6.283); ctx.fill(); };
+    node(a, env); node(b, sm((t - 1.4) / 0.3));
+    const x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
+    ctx.shadowColor = AMB(0.8); ctx.shadowBlur = 10;
+    ctx.strokeStyle = AMB(0.9 * env); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(x, y); ctx.stroke();
+    ctx.shadowBlur = 0;
+    // a pulse travelling the finished line, once a second
+    if (u >= 0.999) { const k = ((t - 1.6) % 1.2) / 1.2; ctx.fillStyle = AMB(0.9 * (1 - k));
+      ctx.beginPath(); ctx.arc(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 4, 0, 6.283); ctx.fill(); }
+  },
+  screen: (ctx, t) => {
+    ctx.fillStyle = '#0b0a09'; ctx.fillRect(0, 0, W, H);
+    const gr = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 700);
+    gr.addColorStop(0, AMB(0.55)); gr.addColorStop(0.5, AMB(0.16)); gr.addColorStop(1, AMB(0));
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 3; i++) { const k = ((t * 0.5 + i / 3) % 1); ctx.strokeStyle = AMB(0.7 * (1 - k)); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, 60 + 420 * k, 0, 6.283); ctx.stroke(); }
+    ctx.fillStyle = AMB(0.95); ctx.beginPath(); ctx.arc(W / 2, H / 2, 22, 0, 6.283); ctx.fill();
+  },
+};
+window.draw = (mode, t) => { const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.save(); MODES[mode](ctx, t); ctx.restore(); };
+window.READY = true;
+</script></body></html>

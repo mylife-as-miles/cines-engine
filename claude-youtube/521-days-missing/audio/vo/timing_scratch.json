@@ -1,7 +1,7 @@
 [
  {
   "id": "01.01",
-  "t0": 0,
+  "t0": 0.0,
   "dur": 9.002,
   "pause_after": 0.45,
   "words": 22,
@@ -9,7 +9,7 @@
  },
  {
   "id": "01.02",
-  "t0": 9.45,
+  "t0": 9.452,
   "dur": 6.222,
   "pause_after": 0.45,
   "words": 20,
@@ -17,15 +17,15 @@
  },
  {
   "id": "01.03",
-  "t0": 16.12,
-  "dur": 11.61,
+  "t0": 16.124,
+  "dur": 11.485,
   "pause_after": 0.45,
   "words": 30,
   "text": "The girl is seventeen. She disappeared from Utah at fifteen. Now she is describing a house in Oregon and a man investigators believe has kept her there against her will."
  },
  {
   "id": "01.04",
-  "t0": 28.18,
+  "t0": 28.059,
   "dur": 13.498,
   "pause_after": 0.45,
   "words": 35,
@@ -33,7 +33,7 @@
  },
  {
   "id": "01.05",
-  "t0": 42.13,
+  "t0": 42.007,
   "dur": 6.413,
   "pause_after": 0.45,
   "words": 18,
@@ -41,7 +41,7 @@
  },
  {
   "id": "01.06",
-  "t0": 48.99,
+  "t0": 48.87,
   "dur": 9.386,
   "pause_after": 0.45,
   "words": 27,
@@ -49,7 +49,7 @@
  },
  {
   "id": "01.07",
-  "t0": 58.83,
+  "t0": 58.707,
   "dur": 2.913,
   "pause_after": 0.45,
   "words": 6,
@@ -57,7 +57,7 @@
  },
  {
   "id": "02.01",
-  "t0": 62.19,
+  "t0": 62.07,
   "dur": 3.914,
   "pause_after": 0.45,
   "words": 6,
@@ -65,7 +65,7 @@
  },
  {
   "id": "02.02",
-  "t0": 66.56,
+  "t0": 66.433,
   "dur": 15.625,
   "pause_after": 0.45,
   "words": 36,
@@ -73,23 +73,23 @@
  },
  {
   "id": "02.03",
-  "t0": 82.63,
-  "dur": 15.619,
+  "t0": 82.508,
+  "dur": 15.523,
   "pause_after": 0.45,
   "words": 40,
   "text": "According to the federal criminal complaint filed after her rescue, the girl had been communicating online with an older man. His name was Adam Hunter Harmel. He was thirty-nine at the time of his arrest and lived in Huntington, Oregon."
  },
  {
   "id": "02.04",
-  "t0": 98.7,
-  "dur": 10.476,
+  "t0": 98.481,
+  "dur": 10.339,
   "pause_after": 0.45,
   "words": 28,
   "text": "Prosecutors allege he had met the girl through a social media application, offered her money connected to traveling to Oregon, and drove into Utah to pick her up."
  },
  {
   "id": "02.05",
-  "t0": 109.63,
+  "t0": 109.27,
   "dur": 13.376,
   "pause_after": 0.45,
   "words": 35,
@@ -97,15 +97,15 @@
  },
  {
   "id": "02.06",
-  "t0": 123.45,
-  "dur": 7.053,
+  "t0": 123.096,
+  "dur": 7.15,
   "pause_after": 0.45,
   "words": 18,
   "text": "Investigators allege that after she entered his vehicle, Harmel threw her phone into a river in Logan Canyon."
  },
  {
   "id": "02.07",
-  "t0": 130.96,
+  "t0": 130.696,
   "dur": 4.285,
   "pause_after": 0.45,
   "words": 15,
@@ -113,15 +113,15 @@
  },
  {
   "id": "02.08",
-  "t0": 135.69,
-  "dur": 8.678,
+  "t0": 135.431,
+  "dur": 8.636,
   "pause_after": 0.45,
   "words": 24,
   "text": "The vehicle continued toward Oregon. And for the people searching in Utah, there was no clear answer to the simplest question: where was she?"
  },
  {
   "id": "03.01",
-  "t0": 144.82,
+  "t0": 144.517,
   "dur": 4.814,
   "pause_after": 0.45,
   "words": 14,
@@ -129,15 +129,15 @@
  },
  {
   "id": "03.02",
-  "t0": 150.08,
-  "dur": 11.575,
+  "t0": 149.781,
+  "dur": 11.449,
   "pause_after": 0.45,
   "words": 28,
   "text": "In Huntington, Oregon, Harmel allegedly told the girl that she was not allowed to leave. Investigators say he kept her isolated inside the home, including in the basement."
  },
  {
   "id": "03.03",
-  "t0": 162.11,
+  "t0": 161.68,
   "dur": 11.816,
   "pause_after": 0.45,
   "words": 28,
@@ -145,7 +145,7 @@
  },
  {
   "id": "03.04",
-  "t0": 174.38,
+  "t0": 173.947,
   "dur": 11.817,
   "pause_after": 0.45,
   "words": 31,
@@ -153,15 +153,15 @@
  },
  {
   "id": "03.05",
-  "t0": 186.64,
-  "dur": 11.564,
+  "t0": 186.214,
+  "dur": 11.539,
   "pause_after": 0.45,
   "words": 30,
   "text": "The distance between the home in Oregon and her family in Utah was not just geographical. It was the distance between a missing-person report and a place nobody could locate."
  },
  {
   "id": "03.06",
-  "t0": 198.66,
+  "t0": 198.203,
   "dur": 3.463,
   "pause_after": 0.45,
   "words": 10,
@@ -169,7 +169,7 @@
  },
  {
   "id": "03.07",
-  "t0": 202.57,
+  "t0": 202.116,
   "dur": 1.963,
   "pause_after": 0.45,
   "words": 7,
@@ -177,7 +177,7 @@
  },
  {
   "id": "03.08",
-  "t0": 204.98,
+  "t0": 204.529,
   "dur": 1.79,
   "pause_after": 0.45,
   "words": 6,
@@ -185,7 +185,7 @@
  },
  {
   "id": "04.01",
-  "t0": 207.22,
+  "t0": 206.768,
   "dur": 17.036,
   "pause_after": 0.45,
   "words": 39,
@@ -193,7 +193,7 @@
  },
  {
   "id": "04.02",
-  "t0": 224.71,
+  "t0": 224.254,
   "dur": 9.332,
   "pause_after": 0.45,
   "words": 27,
@@ -201,7 +201,7 @@
  },
  {
   "id": "04.03",
-  "t0": 234.49,
+  "t0": 234.036,
   "dur": 2.533,
   "pause_after": 0.45,
   "words": 7,
@@ -209,7 +209,7 @@
  },
  {
   "id": "04.04",
-  "t0": 237.47,
+  "t0": 237.019,
   "dur": 5.568,
   "pause_after": 0.45,
   "words": 15,
@@ -217,7 +217,7 @@
  },
  {
   "id": "04.05",
-  "t0": 243.49,
+  "t0": 243.036,
   "dur": 4.121,
   "pause_after": 0.45,
   "words": 12,
@@ -225,7 +225,7 @@
  },
  {
   "id": "04.06",
-  "t0": 248.06,
+  "t0": 247.607,
   "dur": 9.826,
   "pause_after": 0.45,
   "words": 28,
@@ -233,7 +233,7 @@
  },
  {
   "id": "04.07",
-  "t0": 258.34,
+  "t0": 257.883,
   "dur": 11.061,
   "pause_after": 0.45,
   "words": 28,
@@ -241,7 +241,7 @@
  },
  {
   "id": "05.01",
-  "t0": 269.85,
+  "t0": 269.395,
   "dur": 6.031,
   "pause_after": 0.45,
   "words": 15,
@@ -249,7 +249,7 @@
  },
  {
   "id": "05.02",
-  "t0": 276.33,
+  "t0": 275.875,
   "dur": 8.003,
   "pause_after": 0.45,
   "words": 24,
@@ -257,7 +257,7 @@
  },
  {
   "id": "05.03",
-  "t0": 284.78,
+  "t0": 284.328,
   "dur": 2.047,
   "pause_after": 0.45,
   "words": 7,
@@ -265,7 +265,7 @@
  },
  {
   "id": "05.04",
-  "t0": 287.28,
+  "t0": 286.825,
   "dur": 2.901,
   "pause_after": 0.45,
   "words": 9,
@@ -273,7 +273,7 @@
  },
  {
   "id": "05.05",
-  "t0": 290.63,
+  "t0": 290.175,
   "dur": 10.746,
   "pause_after": 0.45,
   "words": 29,
@@ -281,7 +281,7 @@
  },
  {
   "id": "05.06",
-  "t0": 301.83,
+  "t0": 301.372,
   "dur": 9.841,
   "pause_after": 0.45,
   "words": 30,
@@ -289,7 +289,7 @@
  },
  {
   "id": "05.07",
-  "t0": 312.12,
+  "t0": 311.663,
   "dur": 7.446,
   "pause_after": 0.45,
   "words": 19,
@@ -297,7 +297,7 @@
  },
  {
   "id": "05.08",
-  "t0": 320.01,
+  "t0": 319.559,
   "dur": 4.701,
   "pause_after": 0.45,
   "words": 14,
@@ -305,7 +305,7 @@
  },
  {
   "id": "05.09",
-  "t0": 325.17,
+  "t0": 324.711,
   "dur": 1.102,
   "pause_after": 0.45,
   "words": 4,
@@ -313,7 +313,7 @@
  },
  {
   "id": "06.01",
-  "t0": 326.72,
+  "t0": 326.262,
   "dur": 12.482,
   "pause_after": 0.45,
   "words": 32,
@@ -321,7 +321,7 @@
  },
  {
   "id": "06.02",
-  "t0": 339.65,
+  "t0": 339.195,
   "dur": 7.008,
   "pause_after": 0.45,
   "words": 15,
@@ -329,7 +329,7 @@
  },
  {
   "id": "06.03",
-  "t0": 347.11,
+  "t0": 346.653,
   "dur": 6.709,
   "pause_after": 0.45,
   "words": 20,
@@ -337,7 +337,7 @@
  },
  {
   "id": "06.04",
-  "t0": 354.27,
+  "t0": 353.812,
   "dur": 5.189,
   "pause_after": 0.45,
   "words": 10,
@@ -345,15 +345,15 @@
  },
  {
   "id": "06.05",
-  "t0": 359.91,
-  "dur": 19.46,
+  "t0": 359.45,
+  "dur": 19.414,
   "pause_after": 0.45,
   "words": 50,
   "text": "The two young people continued communicating on another social media platform. According to reporting based on the federal complaint, the missing girl revealed who she was, pointed the other player toward information about her disappearance, and said she was being held against her will at a man's home in Oregon."
  },
  {
   "id": "06.06",
-  "t0": 379.82,
+  "t0": 379.314,
   "dur": 4.342,
   "pause_after": 0.45,
   "words": 13,
@@ -361,7 +361,7 @@
  },
  {
   "id": "06.07",
-  "t0": 384.61,
+  "t0": 384.106,
   "dur": 8.947,
   "pause_after": 0.45,
   "words": 29,
@@ -369,7 +369,7 @@
  },
  {
   "id": "06.08",
-  "t0": 394.0,
+  "t0": 393.503,
   "dur": 3.762,
   "pause_after": 0.45,
   "words": 11,
@@ -377,7 +377,7 @@
  },
  {
   "id": "06.09",
-  "t0": 398.22,
+  "t0": 397.716,
   "dur": 4.535,
   "pause_after": 0.45,
   "words": 14,
@@ -385,7 +385,7 @@
  },
  {
   "id": "07.01",
-  "t0": 403.2,
+  "t0": 402.701,
   "dur": 3.444,
   "pause_after": 0.45,
   "words": 12,
@@ -393,7 +393,7 @@
  },
  {
   "id": "07.02",
-  "t0": 407.1,
+  "t0": 406.594,
   "dur": 1.975,
   "pause_after": 0.45,
   "words": 5,
@@ -401,7 +401,7 @@
  },
  {
   "id": "07.03",
-  "t0": 409.52,
+  "t0": 409.019,
   "dur": 6.447,
   "pause_after": 0.45,
   "words": 18,
@@ -409,7 +409,7 @@
  },
  {
   "id": "07.04",
-  "t0": 416.42,
+  "t0": 415.916,
   "dur": 18.415,
   "pause_after": 0.45,
   "words": 45,
@@ -417,7 +417,7 @@
  },
  {
   "id": "07.05",
-  "t0": 435.28,
+  "t0": 434.781,
   "dur": 10.71,
   "pause_after": 0.45,
   "words": 28,
@@ -425,7 +425,7 @@
  },
  {
   "id": "07.06",
-  "t0": 446.44,
+  "t0": 445.941,
   "dur": 2.523,
   "pause_after": 0.45,
   "words": 9,
@@ -433,7 +433,7 @@
  },
  {
   "id": "07.07",
-  "t0": 449.42,
+  "t0": 448.914,
   "dur": 13.621,
   "pause_after": 0.45,
   "words": 37,
@@ -441,7 +441,7 @@
  },
  {
   "id": "07.08",
-  "t0": 463.49,
+  "t0": 462.985,
   "dur": 2.297,
   "pause_after": 0.45,
   "words": 6,
@@ -449,7 +449,7 @@
  },
  {
   "id": "08.01",
-  "t0": 466.23,
+  "t0": 465.732,
   "dur": 7.305,
   "pause_after": 0.45,
   "words": 20,
@@ -457,15 +457,15 @@
  },
  {
   "id": "08.02",
-  "t0": 473.99,
-  "dur": 20.246,
+  "t0": 473.487,
+  "dur": 20.196,
   "pause_after": 0.45,
   "words": 56,
   "text": "According to the account summarized in federal court records, the girl said she had met Harmel online in May 2025. She described being taken from Utah to Oregon. She said her phone had been thrown into a river, that she had been told she could not leave, and that she had experienced violence inside the home."
  },
  {
   "id": "08.03",
-  "t0": 494.68,
+  "t0": 494.133,
   "dur": 11.012,
   "pause_after": 0.45,
   "words": 27,
@@ -473,7 +473,7 @@
  },
  {
   "id": "08.04",
-  "t0": 506.15,
+  "t0": 505.595,
   "dur": 1.516,
   "pause_after": 0.45,
   "words": 5,
@@ -481,7 +481,7 @@
  },
  {
   "id": "08.05",
-  "t0": 508.11,
+  "t0": 507.561,
   "dur": 6.72,
   "pause_after": 0.45,
   "words": 19,
@@ -489,7 +489,7 @@
  },
  {
   "id": "08.06",
-  "t0": 515.28,
+  "t0": 514.731,
   "dur": 11.974,
   "pause_after": 0.45,
   "words": 27,
@@ -497,7 +497,7 @@
  },
  {
   "id": "08.07",
-  "t0": 527.71,
+  "t0": 527.155,
   "dur": 3.406,
   "pause_after": 0.45,
   "words": 10,
@@ -505,7 +505,7 @@
  },
  {
   "id": "08.08",
-  "t0": 531.56,
+  "t0": 531.012,
   "dur": 3.256,
   "pause_after": 0.45,
   "words": 9,
@@ -513,23 +513,23 @@
  },
  {
   "id": "08.09",
-  "t0": 535.27,
-  "dur": 3.561,
+  "t0": 534.718,
+  "dur": 3.487,
   "pause_after": 0.45,
   "words": 7,
   "text": "That afternoon, officers went to Huntington, Oregon."
  },
  {
   "id": "09.01",
-  "t0": 539.28,
-  "dur": 11.476,
+  "t0": 538.655,
+  "dur": 11.404,
   "pause_after": 0.45,
   "words": 22,
   "text": "Oregon State Police, working with the FBI and other law-enforcement partners, recovered the seventeen-year-old from the Huntington home on November 1, 2026."
  },
  {
   "id": "09.02",
-  "t0": 551.21,
+  "t0": 550.509,
   "dur": 4.273,
   "pause_after": 0.45,
   "words": 10,
@@ -537,15 +537,15 @@
  },
  {
   "id": "09.03",
-  "t0": 555.93,
-  "dur": 9.121,
+  "t0": 555.232,
+  "dur": 9.053,
   "pause_after": 0.45,
   "words": 21,
   "text": "Harmel was arrested separately during a traffic stop in Ontario, Oregon. Reporting places that stop roughly thirty miles from the home."
  },
  {
   "id": "09.04",
-  "t0": 565.5,
+  "t0": 564.735,
   "dur": 11.384,
   "pause_after": 0.45,
   "words": 33,
@@ -553,7 +553,7 @@
  },
  {
   "id": "09.05",
-  "t0": 577.33,
+  "t0": 576.57,
   "dur": 3.499,
   "pause_after": 0.45,
   "words": 11,
@@ -561,7 +561,7 @@
  },
  {
   "id": "09.06",
-  "t0": 581.28,
+  "t0": 580.518,
   "dur": 5.134,
   "pause_after": 0.45,
   "words": 10,
@@ -569,7 +569,7 @@
  },
  {
   "id": "09.07",
-  "t0": 586.87,
+  "t0": 586.102,
   "dur": 1.604,
   "pause_after": 0.45,
   "words": 5,
@@ -577,7 +577,7 @@
  },
  {
   "id": "10.01",
-  "t0": 588.92,
+  "t0": 588.156,
   "dur": 14.209,
   "pause_after": 0.45,
   "words": 32,
@@ -585,15 +585,15 @@
  },
  {
   "id": "10.02",
-  "t0": 603.58,
-  "dur": 5.859,
+  "t0": 602.815,
+  "dur": 5.809,
   "pause_after": 0.45,
   "words": 14,
   "text": "On November 4, Harmel made his initial appearance in federal court in Boise, Idaho."
  },
  {
   "id": "10.03",
-  "t0": 609.89,
+  "t0": 609.073,
   "dur": 24.094,
   "pause_after": 0.45,
   "words": 55,
@@ -601,7 +601,7 @@
  },
  {
   "id": "10.04",
-  "t0": 634.43,
+  "t0": 633.617,
   "dur": 16.289,
   "pause_after": 0.45,
   "words": 36,
@@ -609,7 +609,7 @@
  },
  {
   "id": "10.05",
-  "t0": 651.17,
+  "t0": 650.356,
   "dur": 6.959,
   "pause_after": 0.45,
   "words": 19,
@@ -617,7 +617,7 @@
  },
  {
   "id": "10.06",
-  "t0": 658.58,
+  "t0": 657.765,
   "dur": 2.631,
   "pause_after": 0.45,
   "words": 8,
@@ -625,7 +625,7 @@
  },
  {
   "id": "11.01",
-  "t0": 661.66,
+  "t0": 660.846,
   "dur": 5.075,
   "pause_after": 0.45,
   "words": 16,
@@ -633,7 +633,7 @@
  },
  {
   "id": "11.02",
-  "t0": 667.19,
+  "t0": 666.371,
   "dur": 3.217,
   "pause_after": 0.45,
   "words": 11,
@@ -641,7 +641,7 @@
  },
  {
   "id": "11.03",
-  "t0": 670.85,
+  "t0": 670.038,
   "dur": 16.256,
   "pause_after": 0.45,
   "words": 36,
@@ -649,7 +649,7 @@
  },
  {
   "id": "11.04",
-  "t0": 687.56,
+  "t0": 686.745,
   "dur": 5.623,
   "pause_after": 0.45,
   "words": 17,
@@ -657,7 +657,7 @@
  },
  {
   "id": "11.05",
-  "t0": 693.63,
+  "t0": 692.817,
   "dur": 16.954,
   "pause_after": 0.45,
   "words": 44,
@@ -665,7 +665,7 @@
  },
  {
   "id": "11.06",
-  "t0": 711.04,
+  "t0": 710.221,
   "dur": 6.597,
   "pause_after": 0.45,
   "words": 19,
@@ -673,7 +673,7 @@
  },
  {
   "id": "12.01",
-  "t0": 718.08,
+  "t0": 717.268,
   "dur": 2.084,
   "pause_after": 0.45,
   "words": 5,
@@ -681,7 +681,7 @@
  },
  {
   "id": "12.02",
-  "t0": 720.62,
+  "t0": 719.802,
   "dur": 7.215,
   "pause_after": 0.45,
   "words": 14,
@@ -689,7 +689,7 @@
  },
  {
   "id": "12.03",
-  "t0": 728.28,
+  "t0": 727.467,
   "dur": 10.678,
   "pause_after": 0.45,
   "words": 34,
@@ -697,7 +697,7 @@
  },
  {
   "id": "12.04",
-  "t0": 739.41,
+  "t0": 738.595,
   "dur": 12.056,
   "pause_after": 0.45,
   "words": 36,
@@ -705,7 +705,7 @@
  },
  {
   "id": "12.05",
-  "t0": 751.92,
+  "t0": 751.101,
   "dur": 4.598,
   "pause_after": 0.45,
   "words": 15,
@@ -713,7 +713,7 @@
  },
  {
   "id": "12.06",
-  "t0": 756.96,
+  "t0": 756.149,
   "dur": 4.396,
   "pause_after": 0.45,
   "words": 15,
@@ -721,7 +721,7 @@
  },
  {
   "id": "12.07",
-  "t0": 761.81,
+  "t0": 760.994,
   "dur": 4.558,
   "pause_after": 0.45,
   "words": 10,

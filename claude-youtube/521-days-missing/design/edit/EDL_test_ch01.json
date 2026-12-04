@@ -1,0 +1,291 @@
+{
+ "film": "521 Days Missing",
+ "name": "test_ch01",
+ "cut": "design/edit/test_cut.json",
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "total_frames": 1023,
+ "duration": 42.625,
+ "duration_tc": "0:42.62",
+ "timing": "measured narration, audio/vo/scratch/lines.json",
+ "shots": [
+  {
+   "id": "t01-01",
+   "start": 0.0,
+   "start_tc": "0:00.00",
+   "start_frame": 0,
+   "frames": 122,
+   "duration": 5.0833,
+   "source": {
+    "kind": "plate",
+    "image": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/frames/raw/void_stage/pool.png",
+    "move": {
+     "push": 4
+    },
+    "zoom": [
+     1.004,
+     1.04416
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     2560,
+     1440
+    ]
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "super",
+     "t0": 0.3,
+     "secs": 4.3509,
+     "in": 0.0,
+     "hash": "a=NOVEMBER%201,%202026&pos=tl&y=0.44&size=60&out=3.851"
+    }
+   ],
+   "voice": [
+    "01.01"
+   ],
+   "note": "the first shot: the date super in the dark top left"
+  },
+  {
+   "id": "t01-02",
+   "start": 5.0833,
+   "start_tc": "0:05.08",
+   "start_frame": 122,
+   "frames": 146,
+   "duration": 6.0833,
+   "source": {
+    "kind": "plate",
+    "image": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/frames/raw/void_stage/divide.png",
+    "move": {
+     "push": 2,
+     "drift": 2
+    },
+    "zoom": [
+     1.02408,
+     1.04456
+    ],
+    "c0": [
+     0.49024,
+     0.5
+    ],
+    "c1": [
+     0.50976,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "counter",
+     "t0": 0.1,
+     "secs": 5.9833,
+     "in": 0.0,
+     "hash": "to=521&land=3.969&run=2.0&pos=c&out=5.233"
+    }
+   ],
+   "voice": [
+    "01.01",
+    "01.02"
+   ],
+   "note": "the day counter between the two pools, landing on 'five hundred twenty-one days'"
+  },
+  {
+   "id": "t01-03",
+   "start": 11.1667,
+   "start_tc": "0:11.16",
+   "start_frame": 268,
+   "frames": 133,
+   "duration": 5.5417,
+   "source": {
+    "kind": "plate",
+    "image": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/frames/raw/void_stage/bags.png",
+    "move": {
+     "push": 3,
+     "tilt": -1
+    },
+    "zoom": [
+     1.01404,
+     1.04446
+    ],
+    "c0": [
+     0.5,
+     0.49507
+    ],
+    "c1": [
+     0.5,
+     0.50493
+    ],
+    "size": [
+     2560,
+     1440
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/test_signal.html",
+     "mode": "link",
+     "t0": 0.7519,
+     "secs": 4.5397,
+     "in": 0.0,
+     "plan": {
+      "a": [
+       430,
+       330
+      ],
+      "b": [
+       1490,
+       300
+      ]
+     },
+     "fade": [
+      0.25,
+      0.3
+     ]
+    }
+   ],
+   "voice": [
+    "01.02"
+   ],
+   "note": "a canvas graphic with alpha over a plate: the amber link"
+  },
+  {
+   "id": "t01-04",
+   "start": 16.7083,
+   "start_tc": "0:16.70",
+   "start_frame": 401,
+   "frames": 287,
+   "duration": 11.9583,
+   "source": {
+    "kind": "plate",
+    "image": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/frames/raw/void_stage/cell_dawn.png",
+    "move": {
+     "push": 3,
+     "drift": -2
+    },
+    "zoom": [
+     1.02408,
+     1.0548
+    ],
+    "c0": [
+     0.50976,
+     0.5
+    ],
+    "c1": [
+     0.49024,
+     0.5
+    ],
+    "size": [
+     2560,
+     1440
+    ]
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "word",
+     "t0": 7.3661,
+     "secs": 4.5923,
+     "in": 0.0,
+     "hash": "w=OREGON&size=112&pos=cr&out=3.842"
+    }
+   ],
+   "voice": [
+    "01.03"
+   ],
+   "note": "one large quiet word on 'Oregon'"
+  },
+  {
+   "id": "t01-05",
+   "start": 28.6667,
+   "start_tc": "0:28.66",
+   "start_frame": 688,
+   "frames": 335,
+   "duration": 13.9583,
+   "source": {
+    "kind": "screen",
+    "image": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/frames/raw/tim_desk/monitor.png",
+    "move": {
+     "push": 4
+    },
+    "zoom": [
+     1.004,
+     1.04416
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ],
+    "pins": "/home/user/cines-engine/claude-youtube/prize-that-became-a-prison/frames/raw/tim_desk/monitor.corners.json",
+    "tex": {
+     "gfx": "test_signal",
+     "mode": "screen",
+     "page": "gfx/test_signal.html"
+    },
+    "tex_gain": 2.2
+   },
+   "layers": [],
+   "voice": [
+    "01.04"
+   ],
+   "note": "a canvas page on a screen in a plate, through its corner pins, following the push"
+  }
+ ],
+ "voice": [
+  {
+   "id": "01.01",
+   "start": 0.6,
+   "speech": 9.002,
+   "end": 10.052,
+   "text": "On November 1, 2026, the FBI is listening to a video call with a girl who has been missing for 521 days.",
+   "file": "audio/vo/scratch/01_01.wav"
+  },
+  {
+   "id": "01.02",
+   "start": 10.052,
+   "speech": 6.222,
+   "end": 16.724,
+   "text": "The lead that brought them to this call started in a place no one expected: the online game Among Us.",
+   "file": "audio/vo/scratch/01_02.wav"
+  },
+  {
+   "id": "01.03",
+   "start": 16.724,
+   "speech": 11.485,
+   "end": 28.659,
+   "text": "The girl is seventeen. She disappeared from Utah at fifteen. Now she is describing a house in Oregon and a man investigators believe has kept her there against her will.",
+   "file": "audio/vo/scratch/01_03.wav"
+  },
+  {
+   "id": "01.04",
+   "start": 28.659,
+   "speech": 13.498,
+   "end": 42.607,
+   "text": "Another child's parent is on the call. Federal agents are listening. According to the later court account, the girl describes the circumstances of her disappearance and shows evidence of a knife kept in the home.",
+   "file": "audio/vo/scratch/01_04.wav"
+  }
+ ],
+ "warnings": []
+}

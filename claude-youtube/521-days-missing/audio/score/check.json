@@ -1,0 +1,7536 @@
+{
+ "pulse": {
+  "check": "a soft low heartbeat-like pulse, slow, dark",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "pulse.flac: 'a soft low heartbeat-like pulse, slow, dark' -> strong (unvalidated: music / instrument / voice description) (z +3.1; would rank #2 among 322 vocabulary descriptions; cosine 0.34). Forced choice vs your alternatives: 'a soft low heartbeat-like pulse, slow, dark' 98%, 'drums and percussion' 0%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' <1%, 'a ticking clock countdown' 2%. It sounds most like: 'a deep sub bass' (z +3.7), 'a sub bass drop' (z +2.7), 'a bass guitar' (z +2.3), 'a big drum hit' (z +2.2).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/pulse.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a soft low heartbeat-like pulse, slow, dark",
+   "cosine": 0.339,
+   "z": 3.11,
+   "percentile": 99.7,
+   "rank_in_vocab": 2,
+   "p_vs_alts": 0.979,
+   "verdict": "strong",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.005,
+     "z": 1.04,
+     "cosine": 0.201
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 1.26,
+     "cosine": 0.099
+    },
+    {
+     "query": "a choir",
+     "p": 0.0,
+     "z": 1.02,
+     "cosine": 0.136
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.0,
+     "z": -0.08,
+     "cosine": 0.095
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.016,
+     "z": 1.23,
+     "cosine": 0.233
+    }
+   ],
+   "results": [
+    {
+     "query": "a soft low heartbeat-like pulse, slow, dark",
+     "cosine": 0.339,
+     "z": 3.11,
+     "percentile": 99.7,
+     "rank_in_vocab": 2,
+     "vocab_size": 322,
+     "verdict": "strong",
+     "validated": false,
+     "p_vs_alts": 0.979,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.005,
+       "z": 1.04,
+       "cosine": 0.201
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 1.26,
+       "cosine": 0.099
+      },
+      {
+       "query": "a choir",
+       "p": 0.0,
+       "z": 1.02,
+       "cosine": 0.136
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.0,
+       "z": -0.08,
+       "cosine": 0.095
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.016,
+       "z": 1.23,
+       "cosine": 0.233
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 3.74,
+     "cosine": 0.433
+    },
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 2.79,
+     "cosine": 0.331
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 2.34,
+     "cosine": 0.312
+    },
+    {
+     "term": "a big drum hit",
+     "category": "impacts",
+     "z": 2.26,
+     "cosine": 0.248
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/pulse.flac",
+   "start": null,
+   "end": null,
+   "duration": 48.0,
+   "measurements": {
+    "duration": 48.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -15.2,
+    "lufs": -15.2,
+    "lra_lu": 3.4,
+    "attack_ms": 10.0,
+    "brightness_hz": 87,
+    "bandwidth_hz": 507,
+    "noise_floor_dbfs": -21.4,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.98,
+    "f0_hz": 65.2,
+    "onset_count": 39,
+    "onsets_per_s": 0.81,
+    "width": "side/mid -4 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "39 separate events, loudness range 3 LU",
+   "top_tags": [
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 2.79,
+     "cosine": 0.331,
+     "verdict": "plausible"
+    },
+    {
+     "term": "a big drum hit",
+     "category": "impacts",
+     "z": 2.26,
+     "cosine": 0.248,
+     "verdict": "weak"
+    },
+    {
+     "term": "a low rumble",
+     "category": "impacts",
+     "z": 2.24,
+     "cosine": 0.253,
+     "verdict": "weak"
+    },
+    {
+     "term": "a deep cinematic boom",
+     "category": "impacts",
+     "z": 2.22,
+     "cosine": 0.251,
+     "verdict": "weak"
+    },
+    {
+     "term": "an electrical hum",
+     "category": "ambience",
+     "z": 1.87,
+     "cosine": 0.202,
+     "verdict": "no match"
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 1.86,
+     "cosine": 0.194,
+     "verdict": "no match"
+    },
+    {
+     "term": "an airplane flying overhead",
+     "category": "ambience",
+     "z": 1.85,
+     "cosine": 0.221,
+     "verdict": "no match"
+    },
+    {
+     "term": "a kick drum",
+     "category": "impacts",
+     "z": 1.8,
+     "cosine": 0.212,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 3.74,
+     "cosine": 0.433
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 2.34,
+     "cosine": 0.312
+    },
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 2.0,
+     "cosine": 0.26
+    },
+    {
+     "term": "hip hop beat with heavy bass",
+     "category": "music_genre",
+     "z": 1.96,
+     "cosine": 0.245
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 1.58,
+     "cosine": 0.214
+    },
+    {
+     "term": "a punchy kick drum pattern",
+     "category": "instruments",
+     "z": 1.55,
+     "cosine": 0.163
+    },
+    {
+     "term": "a man speaking",
+     "category": "voice",
+     "z": 1.47,
+     "cosine": 0.079
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 1.44,
+     "cosine": 0.284
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a deep cinematic whoosh",
+      "z": 1.27,
+      "cosine": 0.175
+     },
+     {
+      "term": "a rising riser building tension",
+      "z": 0.52,
+      "cosine": 0.146
+     },
+     {
+      "term": "a downlifter falling sweep",
+      "z": 0.33,
+      "cosine": 0.114
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 2.79,
+      "cosine": 0.331
+     },
+     {
+      "term": "a big drum hit",
+      "z": 2.26,
+      "cosine": 0.248
+     },
+     {
+      "term": "a low rumble",
+      "z": 2.24,
+      "cosine": 0.253
+     }
+    ],
+    "ui": [
+     {
+      "term": "an error buzz",
+      "z": 1.3,
+      "cosine": 0.181
+     },
+     {
+      "term": "a soft UI button tap",
+      "z": 1.02,
+      "cosine": 0.168
+     },
+     {
+      "term": "a touchscreen tap",
+      "z": 0.4,
+      "cosine": 0.138
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": 0.13,
+      "cosine": 0.138
+     },
+     {
+      "term": "a soft key release click",
+      "z": -0.17,
+      "cosine": 0.053
+     },
+     {
+      "term": "a clicky mechanical keyboard",
+      "z": -0.33,
+      "cosine": 0.061
+     }
+    ],
+    "foley": [
+     {
+      "term": "footsteps on wood",
+      "z": 1.5,
+      "cosine": 0.152
+     },
+     {
+      "term": "footsteps on gravel",
+      "z": 1.3,
+      "cosine": 0.104
+     },
+     {
+      "term": "high heels walking",
+      "z": 1.27,
+      "cosine": 0.118
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 0.98,
+      "cosine": 0.162
+     },
+     {
+      "term": "a liquid bloop",
+      "z": 0.44,
+      "cosine": 0.152
+     },
+     {
+      "term": "a water drop",
+      "z": 0.2,
+      "cosine": 0.14
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 1.39,
+      "cosine": 0.153
+     },
+     {
+      "term": "a horse galloping",
+      "z": 0.89,
+      "cosine": 0.129
+     },
+     {
+      "term": "insects buzzing",
+      "z": 0.79,
+      "cosine": 0.13
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 1.86,
+      "cosine": 0.194
+     },
+     {
+      "term": "church bells",
+      "z": 0.96,
+      "cosine": 0.147
+     },
+     {
+      "term": "a small bell",
+      "z": 0.59,
+      "cosine": 0.144
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an electrical hum",
+      "z": 1.87,
+      "cosine": 0.202
+     },
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.85,
+      "cosine": 0.221
+     },
+     {
+      "term": "a city street with traffic",
+      "z": 1.35,
+      "cosine": 0.111
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a motorcycle revving",
+      "z": 1.77,
+      "cosine": 0.22
+     },
+     {
+      "term": "a helicopter flying overhead",
+      "z": 1.45,
+      "cosine": 0.208
+     },
+     {
+      "term": "a clock ticking",
+      "z": 1.39,
+      "cosine": 0.204
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "hip hop beat with heavy bass",
+      "z": 1.96,
+      "cosine": 0.245
+     },
+     {
+      "term": "ambient synth pad music",
+      "z": 1.58,
+      "cosine": 0.214
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 1.44,
+      "cosine": 0.284
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "dark and tense music",
+      "z": 1.33,
+      "cosine": 0.241
+     },
+     {
+      "term": "calm and relaxing music",
+      "z": 1.28,
+      "cosine": 0.207
+     },
+     {
+      "term": "sad and melancholic music",
+      "z": 0.86,
+      "cosine": 0.202
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a deep sub bass",
+      "z": 3.74,
+      "cosine": 0.433
+     },
+     {
+      "term": "a bass guitar",
+      "z": 2.34,
+      "cosine": 0.312
+     },
+     {
+      "term": "a warm analog synth pad",
+      "z": 2.0,
+      "cosine": 0.26
+     }
+    ],
+    "voice": [
+     {
+      "term": "a man speaking",
+      "z": 1.47,
+      "cosine": 0.079
+     },
+     {
+      "term": "a voice-over narration",
+      "z": 1.18,
+      "cosine": 0.145
+     },
+     {
+      "term": "a crowd talking",
+      "z": 0.81,
+      "cosine": 0.011
+     }
+    ],
+    "quality": [
+     {
+      "term": "a deep sound",
+      "z": 2.4,
+      "cosine": 0.324
+     },
+     {
+      "term": "a boomy sound",
+      "z": 2.2,
+      "cosine": 0.312
+     },
+     {
+      "term": "a hollow sound",
+      "z": 1.73,
+      "cosine": 0.232
+     }
+    ],
+    "production": [
+     {
+      "term": "a pure sine wave tone",
+      "z": 1.43,
+      "cosine": 0.215
+     },
+     {
+      "term": "a low bitrate mp3 with artifacts",
+      "z": 1.33,
+      "cosine": 0.226
+     },
+     {
+      "term": "a field recording outdoors",
+      "z": 1.1,
+      "cosine": 0.137
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.773
+    },
+    {
+     "label": "Electronic music",
+     "p": 0.176
+    },
+    {
+     "label": "Synthesizer",
+     "p": 0.153
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.121
+    },
+    {
+     "label": "Ambient music",
+     "p": 0.07
+    }
+   ],
+   "character": [],
+   "distinct_windows": [],
+   "summary": "48.00 s 39 separate events, loudness range 3 LU. Music (AudioSet Music 0.77). Unvalidated hints - genre: hip hop beat with heavy bass (z +1.9), ambient synth pad music (z +1.5); mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: a sub bass drop (z +2.7), a big drum hit (z +2.2), a low rumble (z +2.2) [plausible reading]. Other readings: an electrical hum (ambience, z +1.8), a singing bowl (chimes, z +1.8). AudioSet: Music 0.77, Electronic music 0.18, Synthesizer 0.15. peak -3.0 dBFS, -15.2 LUFS, brightness 87 Hz, bandwidth 507 Hz, side/mid -4 dB. Uniform: all 6 analysed 10 s windows read as a sub bass drop."
+  }
+ },
+ "drone": {
+  "check": "a low dark sustained drone",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "drone.flac: 'a low dark sustained drone' -> strong (z +3.3; would rank #2 among 322 vocabulary descriptions; cosine 0.36). Forced choice vs your alternatives: 'a low dark sustained drone' >99%, 'drums and percussion' <1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' <1%, 'a ticking clock countdown' <1%. It sounds most like: 'a singing bowl' (z +3.3), 'an electrical hum' (z +3.1), 'a warm analog synth pad' (z +3.0), 'a computer fan hum' (z +2.5). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/drone.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a low dark sustained drone",
+   "cosine": 0.364,
+   "z": 3.3,
+   "percentile": 99.7,
+   "rank_in_vocab": 2,
+   "p_vs_alts": 0.999,
+   "verdict": "strong",
+   "validated": true,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.0,
+     "z": 0.13,
+     "cosine": 0.126
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.48,
+     "cosine": 0.038
+    },
+    {
+     "query": "a choir",
+     "p": 0.0,
+     "z": 0.74,
+     "cosine": 0.124
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.001,
+     "z": 0.68,
+     "cosine": 0.181
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.0,
+     "z": -0.27,
+     "cosine": 0.1
+    }
+   ],
+   "results": [
+    {
+     "query": "a low dark sustained drone",
+     "cosine": 0.364,
+     "z": 3.3,
+     "percentile": 99.7,
+     "rank_in_vocab": 2,
+     "vocab_size": 322,
+     "verdict": "strong",
+     "validated": true,
+     "p_vs_alts": 0.999,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.0,
+       "z": 0.13,
+       "cosine": 0.126
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.48,
+       "cosine": 0.038
+      },
+      {
+       "query": "a choir",
+       "p": 0.0,
+       "z": 0.74,
+       "cosine": 0.124
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.001,
+       "z": 0.68,
+       "cosine": 0.181
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.0,
+       "z": -0.27,
+       "cosine": 0.1
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.34,
+     "cosine": 0.359
+    },
+    {
+     "term": "an electrical hum",
+     "category": "ambience",
+     "z": 3.19,
+     "cosine": 0.35
+    },
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.01,
+     "cosine": 0.379
+    },
+    {
+     "term": "a computer fan hum",
+     "category": "ambience",
+     "z": 2.55,
+     "cosine": 0.297
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/drone.flac",
+   "start": null,
+   "end": null,
+   "duration": 60.0,
+   "measurements": {
+    "duration": 60.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -15.3,
+    "lufs": -14.3,
+    "lra_lu": 5.7,
+    "attack_ms": 61.0,
+    "brightness_hz": 209,
+    "bandwidth_hz": 1612,
+    "noise_floor_dbfs": -21.6,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.999,
+    "f0_hz": 66.1,
+    "onset_count": 686,
+    "onsets_per_s": 11.43,
+    "width": "side/mid -6 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "busy, 11.4 onsets/s, loudness range 6 LU",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.34,
+     "cosine": 0.359,
+     "verdict": "strong"
+    },
+    {
+     "term": "an electrical hum",
+     "category": "ambience",
+     "z": 3.19,
+     "cosine": 0.35,
+     "verdict": "strong"
+    },
+    {
+     "term": "a computer fan hum",
+     "category": "ambience",
+     "z": 2.55,
+     "cosine": 0.297,
+     "verdict": "plausible"
+    },
+    {
+     "term": "a vacuum cleaner",
+     "category": "everyday",
+     "z": 2.2,
+     "cosine": 0.27,
+     "verdict": "weak"
+    },
+    {
+     "term": "a low rumble",
+     "category": "impacts",
+     "z": 2.08,
+     "cosine": 0.257,
+     "verdict": "weak"
+    },
+    {
+     "term": "a rising riser building tension",
+     "category": "transitions",
+     "z": 1.76,
+     "cosine": 0.282,
+     "verdict": "no match"
+    },
+    {
+     "term": "a deep cinematic whoosh",
+     "category": "transitions",
+     "z": 1.61,
+     "cosine": 0.224,
+     "verdict": "no match"
+    },
+    {
+     "term": "insects buzzing",
+     "category": "nature",
+     "z": 1.57,
+     "cosine": 0.221,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.01,
+     "cosine": 0.379
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 2.11,
+     "cosine": 0.284
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 1.99,
+     "cosine": 0.284
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 1.56,
+     "cosine": 0.292
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 1.49,
+     "cosine": 0.247
+    },
+    {
+     "term": "strings ensemble",
+     "category": "instruments",
+     "z": 1.32,
+     "cosine": 0.247
+    },
+    {
+     "term": "calm and relaxing music",
+     "category": "music_mood",
+     "z": 1.13,
+     "cosine": 0.208
+    },
+    {
+     "term": "bells",
+     "category": "instruments",
+     "z": 1.12,
+     "cosine": 0.232
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a rising riser building tension",
+      "z": 1.76,
+      "cosine": 0.282
+     },
+     {
+      "term": "a deep cinematic whoosh",
+      "z": 1.61,
+      "cosine": 0.224
+     },
+     {
+      "term": "a gust of wind rushing past",
+      "z": 1.44,
+      "cosine": 0.21
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a low rumble",
+      "z": 2.08,
+      "cosine": 0.257
+     },
+     {
+      "term": "a big braam",
+      "z": 1.56,
+      "cosine": 0.25
+     },
+     {
+      "term": "a deep cinematic boom",
+      "z": 1.13,
+      "cosine": 0.161
+     }
+    ],
+    "ui": [
+     {
+      "term": "a phone vibration buzz",
+      "z": 1.39,
+      "cosine": 0.193
+     },
+     {
+      "term": "an error buzz",
+      "z": 1.35,
+      "cosine": 0.202
+     },
+     {
+      "term": "a notification ding",
+      "z": 0.37,
+      "cosine": 0.135
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a soft key release click",
+      "z": -0.74,
+      "cosine": 0.007
+     },
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": -0.81,
+      "cosine": 0.056
+     },
+     {
+      "term": "a single mechanical keyboard key press",
+      "z": -0.94,
+      "cosine": 0.029
+     }
+    ],
+    "foley": [
+     {
+      "term": "a creaking door",
+      "z": 0.62,
+      "cosine": 0.103
+     },
+     {
+      "term": "a metal scrape",
+      "z": 0.31,
+      "cosine": 0.067
+     },
+     {
+      "term": "high heels walking",
+      "z": 0.16,
+      "cosine": 0.024
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 1.53,
+      "cosine": 0.231
+     },
+     {
+      "term": "bubbles underwater",
+      "z": 1.12,
+      "cosine": 0.176
+     },
+     {
+      "term": "a stream flowing",
+      "z": 0.96,
+      "cosine": 0.198
+     }
+    ],
+    "nature": [
+     {
+      "term": "insects buzzing",
+      "z": 1.57,
+      "cosine": 0.221
+     },
+     {
+      "term": "footsteps on grass",
+      "z": 0.43,
+      "cosine": 0.074
+     },
+     {
+      "term": "a bee flying by",
+      "z": 0.18,
+      "cosine": 0.078
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 3.34,
+      "cosine": 0.359
+     },
+     {
+      "term": "a sustained glass harp tone",
+      "z": 1.53,
+      "cosine": 0.182
+     },
+     {
+      "term": "church bells",
+      "z": 1.44,
+      "cosine": 0.209
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an electrical hum",
+      "z": 3.19,
+      "cosine": 0.35
+     },
+     {
+      "term": "a computer fan hum",
+      "z": 2.55,
+      "cosine": 0.297
+     },
+     {
+      "term": "a quiet room tone",
+      "z": 1.47,
+      "cosine": 0.166
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a vacuum cleaner",
+      "z": 2.2,
+      "cosine": 0.27
+     },
+     {
+      "term": "a car driving past",
+      "z": 1.31,
+      "cosine": 0.162
+     },
+     {
+      "term": "a motorcycle revving",
+      "z": 1.25,
+      "cosine": 0.186
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 2.11,
+      "cosine": 0.284
+     },
+     {
+      "term": "epic trailer music",
+      "z": 0.73,
+      "cosine": 0.211
+     },
+     {
+      "term": "cinematic orchestral music",
+      "z": 0.62,
+      "cosine": 0.169
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "calm and relaxing music",
+      "z": 1.13,
+      "cosine": 0.208
+     },
+     {
+      "term": "dreamy and ethereal music",
+      "z": 1.03,
+      "cosine": 0.204
+     },
+     {
+      "term": "suspenseful build-up music",
+      "z": 0.99,
+      "cosine": 0.236
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 3.01,
+      "cosine": 0.379
+     },
+     {
+      "term": "a deep sub bass",
+      "z": 1.99,
+      "cosine": 0.284
+     },
+     {
+      "term": "an electric piano",
+      "z": 1.56,
+      "cosine": 0.292
+     }
+    ],
+    "voice": [
+     {
+      "term": "a person breathing",
+      "z": 0.64,
+      "cosine": 0.106
+     },
+     {
+      "term": "a man speaking",
+      "z": 0.44,
+      "cosine": -0.007
+     },
+     {
+      "term": "a voice-over narration",
+      "z": 0.36,
+      "cosine": 0.079
+     }
+    ],
+    "quality": [
+     {
+      "term": "a deep sound",
+      "z": 2.03,
+      "cosine": 0.307
+     },
+     {
+      "term": "an airy sound",
+      "z": 2.02,
+      "cosine": 0.259
+     },
+     {
+      "term": "a reverberant sound in a large hall",
+      "z": 1.93,
+      "cosine": 0.219
+     }
+    ],
+    "production": [
+     {
+      "term": "a pure sine wave tone",
+      "z": 2.69,
+      "cosine": 0.357
+     },
+     {
+      "term": "white noise",
+      "z": 1.89,
+      "cosine": 0.239
+     },
+     {
+      "term": "a low bitrate mp3 with artifacts",
+      "z": 1.81,
+      "cosine": 0.29
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.555
+    },
+    {
+     "label": "Gong",
+     "p": 0.394
+    },
+    {
+     "label": "Singing bowl",
+     "p": 0.326
+    },
+    {
+     "label": "Sine wave",
+     "p": 0.288
+    },
+    {
+     "label": "Chirp tone",
+     "p": 0.269
+    }
+   ],
+   "character": [],
+   "distinct_windows": [
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top_tag": {
+      "term": "a singing bowl",
+      "category": "chimes",
+      "z": 3.58,
+      "cosine": 0.383,
+      "verdict": "strong"
+     },
+     "audioset": [
+      {
+       "label": "Gong",
+       "p": 0.372
+      },
+      {
+       "label": "Singing bowl",
+       "p": 0.326
+      },
+      {
+       "label": "Music",
+       "p": 0.209
+      }
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top_tag": {
+      "term": "an electrical hum",
+      "category": "ambience",
+      "z": 3.6,
+      "cosine": 0.397,
+      "verdict": "strong"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.328
+      },
+      {
+       "label": "Ambient music",
+       "p": 0.172
+      },
+      {
+       "label": "Hum",
+       "p": 0.111
+      }
+     ]
+    }
+   ],
+   "summary": "60.00 s busy, 11.4 onsets/s, loudness range 6 LU. Music (AudioSet Music 0.56). Unvalidated hints - genre: ambient synth pad music (z +2.1); mood (wrong for ~1 in 5 tracks in a test): calm and relaxing music (z +1.1). Sounds most like: a singing bowl (z +3.3), an electrical hum (z +3.1), a computer fan hum (z +2.5) [clear reading]. Other readings: a vacuum cleaner (everyday, z +2.2), a low rumble (impacts, z +2.0). AudioSet: Music 0.56, Gong 0.39, Singing bowl 0.33. peak -3.0 dBFS, -14.3 LUFS, brightness 209 Hz, bandwidth 1.6 kHz, side/mid -6 dB. Windows that read differently: 0:20.00-0:30.00 a singing bowl (z +3.5; AudioSet Gong 0.37); 0:40.00-0:50.00 an electrical hum (z +3.6; AudioSet Music 0.33)."
+  }
+ },
+ "tick": {
+  "check": "sparse soft high piano notes",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "tick.flac: 'sparse soft high piano notes' -> no match (unvalidated: music / instrument / voice description) (z +1.7; would rank #21 among 322 vocabulary descriptions; cosine 0.10). Forced choice vs your alternatives: 'sparse soft high piano notes' 25%, 'drums and percussion' 0%, 'a person singing' <1%, 'a choir' 2%, 'an electric guitar' 3%, 'a ticking clock countdown' 70%. It sounds most like: 'a singing bowl' (z +3.2), 'ambient synth pad music' (z +3.0), 'a music box melody' (z +2.9), 'a warm analog synth pad' (z +2.7).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/tick.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "sparse soft high piano notes",
+   "cosine": 0.105,
+   "z": 1.76,
+   "percentile": 93.8,
+   "rank_in_vocab": 21,
+   "p_vs_alts": 0.254,
+   "verdict": "no match",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.005,
+     "z": -0.37,
+     "cosine": 0.005
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.12,
+     "cosine": -0.08
+    },
+    {
+     "query": "a choir",
+     "p": 0.016,
+     "z": 0.78,
+     "cosine": 0.033
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.029,
+     "z": 0.18,
+     "cosine": 0.049
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.696,
+     "z": 1.05,
+     "cosine": 0.131
+    }
+   ],
+   "results": [
+    {
+     "query": "sparse soft high piano notes",
+     "cosine": 0.105,
+     "z": 1.76,
+     "percentile": 93.8,
+     "rank_in_vocab": 21,
+     "vocab_size": 322,
+     "verdict": "no match",
+     "validated": false,
+     "p_vs_alts": 0.254,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.005,
+       "z": -0.37,
+       "cosine": 0.005
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.12,
+       "cosine": -0.08
+      },
+      {
+       "query": "a choir",
+       "p": 0.016,
+       "z": 0.78,
+       "cosine": 0.033
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.029,
+       "z": 0.18,
+       "cosine": 0.049
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.696,
+       "z": 1.05,
+       "cosine": 0.131
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.26,
+     "cosine": 0.208
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.06,
+     "cosine": 0.239
+    },
+    {
+     "term": "a music box melody",
+     "category": "chimes",
+     "z": 2.96,
+     "cosine": 0.276
+    },
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 2.74,
+     "cosine": 0.22
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/tick.flac",
+   "start": null,
+   "end": null,
+   "duration": 40.0,
+   "measurements": {
+    "duration": 40.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -17.1,
+    "lufs": -15.1,
+    "lra_lu": 1.6,
+    "attack_ms": 0.0,
+    "brightness_hz": 251,
+    "bandwidth_hz": 5120,
+    "noise_floor_dbfs": -24.8,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.999,
+    "f0_hz": 65.4,
+    "onset_count": 21,
+    "onsets_per_s": 0.53,
+    "width": "side/mid -1 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "21 separate events, loudness range 2 LU",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.26,
+     "cosine": 0.208,
+     "verdict": "strong"
+    },
+    {
+     "term": "a music box melody",
+     "category": "chimes",
+     "z": 2.96,
+     "cosine": 0.276,
+     "verdict": "plausible"
+    },
+    {
+     "term": "a glockenspiel run",
+     "category": "chimes",
+     "z": 2.14,
+     "cosine": 0.237,
+     "verdict": "weak"
+    },
+    {
+     "term": "church bells",
+     "category": "chimes",
+     "z": 2.09,
+     "cosine": 0.153,
+     "verdict": "weak"
+    },
+    {
+     "term": "a success chime",
+     "category": "ui",
+     "z": 2.04,
+     "cosine": 0.226,
+     "verdict": "weak"
+    },
+    {
+     "term": "a small bell",
+     "category": "chimes",
+     "z": 1.86,
+     "cosine": 0.168,
+     "verdict": "no match"
+    },
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 1.67,
+     "cosine": 0.13,
+     "verdict": "no match"
+    },
+    {
+     "term": "wind chimes",
+     "category": "chimes",
+     "z": 1.58,
+     "cosine": 0.145,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.06,
+     "cosine": 0.239
+    },
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 2.74,
+     "cosine": 0.22
+    },
+    {
+     "term": "dreamy and ethereal music",
+     "category": "music_mood",
+     "z": 2.39,
+     "cosine": 0.213
+    },
+    {
+     "term": "a music box",
+     "category": "instruments",
+     "z": 2.38,
+     "cosine": 0.245
+    },
+    {
+     "term": "a glockenspiel",
+     "category": "instruments",
+     "z": 2.22,
+     "cosine": 0.268
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.19,
+     "cosine": 0.233
+    },
+    {
+     "term": "sad and melancholic music",
+     "category": "music_mood",
+     "z": 2.19,
+     "cosine": 0.227
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 2.16,
+     "cosine": 0.18
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a rising riser building tension",
+      "z": 1.02,
+      "cosine": 0.11
+     },
+     {
+      "term": "a downlifter falling sweep",
+      "z": 0.49,
+      "cosine": 0.053
+     },
+     {
+      "term": "an uplifter sweep",
+      "z": 0.19,
+      "cosine": 0.043
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 1.67,
+      "cosine": 0.13
+     },
+     {
+      "term": "a deep cinematic boom",
+      "z": 1.05,
+      "cosine": 0.055
+     },
+     {
+      "term": "a cinematic hit with a long tail",
+      "z": 0.94,
+      "cosine": 0.033
+     }
+    ],
+    "ui": [
+     {
+      "term": "a success chime",
+      "z": 2.04,
+      "cosine": 0.226
+     },
+     {
+      "term": "a notification ding",
+      "z": 1.27,
+      "cosine": 0.12
+     },
+     {
+      "term": "an error buzz",
+      "z": 0.72,
+      "cosine": 0.046
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a laptop keyboard typing",
+      "z": 0.61,
+      "cosine": 0.085
+     },
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": 0.43,
+      "cosine": 0.091
+     },
+     {
+      "term": "a keyboard typing fast",
+      "z": 0.37,
+      "cosine": 0.053
+     }
+    ],
+    "foley": [
+     {
+      "term": "a finger tapping on glass",
+      "z": 1.39,
+      "cosine": 0.135
+     },
+     {
+      "term": "high heels walking",
+      "z": 1.17,
+      "cosine": 0.022
+     },
+     {
+      "term": "footsteps on wood",
+      "z": 1.01,
+      "cosine": 0.021
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 0.46,
+      "cosine": 0.038
+     },
+     {
+      "term": "pouring water",
+      "z": 0.21,
+      "cosine": -0.009
+     },
+     {
+      "term": "a liquid bloop",
+      "z": 0.02,
+      "cosine": 0.044
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 0.68,
+      "cosine": 0.007
+     },
+     {
+      "term": "a horse galloping",
+      "z": 0.62,
+      "cosine": 0.026
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 0.36,
+      "cosine": 0.007
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 3.26,
+      "cosine": 0.208
+     },
+     {
+      "term": "a music box melody",
+      "z": 2.96,
+      "cosine": 0.276
+     },
+     {
+      "term": "a glockenspiel run",
+      "z": 2.14,
+      "cosine": 0.237
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an airplane flying overhead",
+      "z": 0.84,
+      "cosine": 0.043
+     },
+     {
+      "term": "an electrical hum",
+      "z": 0.15,
+      "cosine": -0.033
+     },
+     {
+      "term": "birds singing in the morning",
+      "z": 0.07,
+      "cosine": -0.065
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a police siren",
+      "z": 1.14,
+      "cosine": 0.041
+     },
+     {
+      "term": "an alarm clock beeping",
+      "z": 1.13,
+      "cosine": 0.07
+     },
+     {
+      "term": "a phone ringing",
+      "z": 1.09,
+      "cosine": 0.063
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 3.06,
+      "cosine": 0.239
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 2.1,
+      "cosine": 0.246
+     },
+     {
+      "term": "trap beat",
+      "z": 1.68,
+      "cosine": 0.188
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "dreamy and ethereal music",
+      "z": 2.39,
+      "cosine": 0.213
+     },
+     {
+      "term": "sad and melancholic music",
+      "z": 2.19,
+      "cosine": 0.227
+     },
+     {
+      "term": "dark and tense music",
+      "z": 1.83,
+      "cosine": 0.193
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 2.74,
+      "cosine": 0.22
+     },
+     {
+      "term": "a music box",
+      "z": 2.38,
+      "cosine": 0.245
+     },
+     {
+      "term": "a glockenspiel",
+      "z": 2.22,
+      "cosine": 0.268
+     }
+    ],
+    "voice": [
+     {
+      "term": "a voice-over narration",
+      "z": 1.07,
+      "cosine": 0.05
+     },
+     {
+      "term": "a baby crying",
+      "z": 0.97,
+      "cosine": 0.011
+     },
+     {
+      "term": "someone whispering",
+      "z": 0.53,
+      "cosine": -0.018
+     }
+    ],
+    "quality": [
+     {
+      "term": "a long sound",
+      "z": 1.17,
+      "cosine": 0.147
+     },
+     {
+      "term": "a deep sound",
+      "z": 1.1,
+      "cosine": 0.115
+     },
+     {
+      "term": "a hollow sound",
+      "z": 0.68,
+      "cosine": 0.053
+     }
+    ],
+    "production": [
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 1.77,
+      "cosine": 0.153
+     },
+     {
+      "term": "a square wave chiptune blip",
+      "z": 1.51,
+      "cosine": 0.118
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 1.15,
+      "cosine": 0.103
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Singing bowl",
+     "p": 0.668
+    },
+    {
+     "label": "Music",
+     "p": 0.652
+    },
+    {
+     "label": "New-age music",
+     "p": 0.122
+    },
+    {
+     "label": "Ambient music",
+     "p": 0.073
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.056
+    }
+   ],
+   "character": [],
+   "distinct_windows": [],
+   "summary": "40.00 s 21 separate events, loudness range 2 LU. Music (AudioSet Music 0.65). Unvalidated hints - genre: ambient synth pad music (z +3.0); mood (wrong for ~1 in 5 tracks in a test): dreamy and ethereal music (z +2.3), sad and melancholic music (z +2.1). Sounds most like: a singing bowl (z +3.2), a music box melody (z +2.9), a glockenspiel run (z +2.1) [clear reading]. Other readings: a success chime (ui, z +2.0), a sub bass drop (impacts, z +1.6). AudioSet: Singing bowl 0.67, Music 0.65, New-age music 0.12. peak -3.0 dBFS, -15.1 LUFS, brightness 251 Hz, bandwidth 5.1 kHz, side/mid -1 dB. Uniform: all 6 analysed 10 s windows read as a singing bowl."
+  }
+ },
+ "rhythm": {
+  "check": "a soft low repeated piano rhythm",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "rhythm.flac: 'a soft low repeated piano rhythm' -> weak (unvalidated: music / instrument / voice description) (z +2.3; would rank #6 among 322 vocabulary descriptions; cosine 0.24). Forced choice vs your alternatives: 'a soft low repeated piano rhythm' 97%, 'drums and percussion' <1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' 1%, 'a ticking clock countdown' 2%. It sounds most like: 'a warm analog synth pad' (z +3.6), 'a deep sub bass' (z +3.2), 'a bass guitar' (z +3.0), 'ambient synth pad music' (z +2.8).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/rhythm.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a soft low repeated piano rhythm",
+   "cosine": 0.241,
+   "z": 2.38,
+   "percentile": 98.4,
+   "rank_in_vocab": 6,
+   "p_vs_alts": 0.969,
+   "verdict": "weak",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.004,
+     "z": 0.36,
+     "cosine": 0.097
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.65,
+     "cosine": -0.004
+    },
+    {
+     "query": "a choir",
+     "p": 0.001,
+     "z": 0.85,
+     "cosine": 0.072
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.007,
+     "z": 0.55,
+     "cosine": 0.113
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.019,
+     "z": 0.75,
+     "cosine": 0.14
+    }
+   ],
+   "results": [
+    {
+     "query": "a soft low repeated piano rhythm",
+     "cosine": 0.241,
+     "z": 2.38,
+     "percentile": 98.4,
+     "rank_in_vocab": 6,
+     "vocab_size": 322,
+     "verdict": "weak",
+     "validated": false,
+     "p_vs_alts": 0.969,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.004,
+       "z": 0.36,
+       "cosine": 0.097
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.65,
+       "cosine": -0.004
+      },
+      {
+       "query": "a choir",
+       "p": 0.001,
+       "z": 0.85,
+       "cosine": 0.072
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.007,
+       "z": 0.55,
+       "cosine": 0.113
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.019,
+       "z": 0.75,
+       "cosine": 0.14
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.65,
+     "cosine": 0.313
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 3.29,
+     "cosine": 0.292
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 3.06,
+     "cosine": 0.287
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 2.88,
+     "cosine": 0.248
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/rhythm.flac",
+   "start": null,
+   "end": null,
+   "duration": 58.182,
+   "measurements": {
+    "duration": 58.182,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -16.9,
+    "lufs": -15.5,
+    "lra_lu": 1.6,
+    "attack_ms": 243.0,
+    "brightness_hz": 150,
+    "bandwidth_hz": 806,
+    "noise_floor_dbfs": -22.4,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.996,
+    "f0_hz": 65.5,
+    "onset_count": 64,
+    "onsets_per_s": 1.1,
+    "width": "side/mid -5 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "64 separate events, loudness range 2 LU",
+   "top_tags": [
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 2.38,
+     "cosine": 0.212,
+     "verdict": "weak"
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 2.33,
+     "cosine": 0.16,
+     "verdict": "weak"
+    },
+    {
+     "term": "an error buzz",
+     "category": "ui",
+     "z": 2.03,
+     "cosine": 0.178,
+     "verdict": "weak"
+    },
+    {
+     "term": "a low rumble",
+     "category": "impacts",
+     "z": 1.87,
+     "cosine": 0.148,
+     "verdict": "no match"
+    },
+    {
+     "term": "an airplane flying overhead",
+     "category": "ambience",
+     "z": 1.7,
+     "cosine": 0.141,
+     "verdict": "no match"
+    },
+    {
+     "term": "an electrical hum",
+     "category": "ambience",
+     "z": 1.65,
+     "cosine": 0.116,
+     "verdict": "no match"
+    },
+    {
+     "term": "footsteps on grass",
+     "category": "nature",
+     "z": 1.63,
+     "cosine": 0.112,
+     "verdict": "no match"
+    },
+    {
+     "term": "a deep cinematic boom",
+     "category": "impacts",
+     "z": 1.36,
+     "cosine": 0.11,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.65,
+     "cosine": 0.313
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 3.29,
+     "cosine": 0.292
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 3.06,
+     "cosine": 0.287
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 2.88,
+     "cosine": 0.248
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.73,
+     "cosine": 0.3
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.1,
+     "cosine": 0.273
+    },
+    {
+     "term": "sad and melancholic music",
+     "category": "music_mood",
+     "z": 1.87,
+     "cosine": 0.229
+    },
+    {
+     "term": "calm and relaxing music",
+     "category": "music_mood",
+     "z": 1.73,
+     "cosine": 0.184
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a deep cinematic whoosh",
+      "z": 0.74,
+      "cosine": 0.078
+     },
+     {
+      "term": "an uplifter sweep",
+      "z": 0.46,
+      "cosine": 0.098
+     },
+     {
+      "term": "a rising riser building tension",
+      "z": 0.39,
+      "cosine": 0.095
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 2.38,
+      "cosine": 0.212
+     },
+     {
+      "term": "a low rumble",
+      "z": 1.87,
+      "cosine": 0.148
+     },
+     {
+      "term": "a deep cinematic boom",
+      "z": 1.36,
+      "cosine": 0.11
+     }
+    ],
+    "ui": [
+     {
+      "term": "an error buzz",
+      "z": 2.03,
+      "cosine": 0.178
+     },
+     {
+      "term": "a success chime",
+      "z": 1.03,
+      "cosine": 0.178
+     },
+     {
+      "term": "a soft UI button tap",
+      "z": 0.96,
+      "cosine": 0.111
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a soft key release click",
+      "z": -0.07,
+      "cosine": 0.032
+     },
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": -0.19,
+      "cosine": 0.079
+     },
+     {
+      "term": "an enter key press",
+      "z": -0.21,
+      "cosine": 0.095
+     }
+    ],
+    "foley": [
+     {
+      "term": "footsteps on gravel",
+      "z": 1.24,
+      "cosine": 0.042
+     },
+     {
+      "term": "footsteps on wood",
+      "z": 1.13,
+      "cosine": 0.062
+     },
+     {
+      "term": "high heels walking",
+      "z": 0.95,
+      "cosine": 0.037
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 1.11,
+      "cosine": 0.12
+     },
+     {
+      "term": "bubbles underwater",
+      "z": 0.76,
+      "cosine": 0.08
+     },
+     {
+      "term": "a liquid bloop",
+      "z": 0.65,
+      "cosine": 0.128
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 1.63,
+      "cosine": 0.112
+     },
+     {
+      "term": "insects buzzing",
+      "z": 0.79,
+      "cosine": 0.083
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 0.45,
+      "cosine": 0.048
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 2.33,
+      "cosine": 0.16
+     },
+     {
+      "term": "church bells",
+      "z": 1.27,
+      "cosine": 0.118
+     },
+     {
+      "term": "a music box melody",
+      "z": 0.96,
+      "cosine": 0.149
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.7,
+      "cosine": 0.141
+     },
+     {
+      "term": "an electrical hum",
+      "z": 1.65,
+      "cosine": 0.116
+     },
+     {
+      "term": "a gentle breeze in tall grass",
+      "z": 0.9,
+      "cosine": 0.073
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a motorcycle revving",
+      "z": 1.06,
+      "cosine": 0.099
+     },
+     {
+      "term": "a helicopter flying overhead",
+      "z": 0.95,
+      "cosine": 0.11
+     },
+     {
+      "term": "keys jingling",
+      "z": 0.87,
+      "cosine": 0.086
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 2.88,
+      "cosine": 0.248
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 2.1,
+      "cosine": 0.273
+     },
+     {
+      "term": "hip hop beat with heavy bass",
+      "z": 1.52,
+      "cosine": 0.141
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "sad and melancholic music",
+      "z": 1.87,
+      "cosine": 0.229
+     },
+     {
+      "term": "calm and relaxing music",
+      "z": 1.73,
+      "cosine": 0.184
+     },
+     {
+      "term": "dark and tense music",
+      "z": 1.55,
+      "cosine": 0.2
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 3.65,
+      "cosine": 0.313
+     },
+     {
+      "term": "a deep sub bass",
+      "z": 3.29,
+      "cosine": 0.292
+     },
+     {
+      "term": "a bass guitar",
+      "z": 3.06,
+      "cosine": 0.287
+     }
+    ],
+    "voice": [
+     {
+      "term": "a man speaking",
+      "z": 1.01,
+      "cosine": -0.017
+     },
+     {
+      "term": "a voice-over narration",
+      "z": 0.79,
+      "cosine": 0.061
+     },
+     {
+      "term": "a crowd talking",
+      "z": 0.53,
+      "cosine": -0.058
+     }
+    ],
+    "quality": [
+     {
+      "term": "a deep sound",
+      "z": 2.06,
+      "cosine": 0.219
+     },
+     {
+      "term": "a boomy sound",
+      "z": 1.82,
+      "cosine": 0.208
+     },
+     {
+      "term": "a long sound",
+      "z": 1.16,
+      "cosine": 0.178
+     }
+    ],
+    "production": [
+     {
+      "term": "a pure sine wave tone",
+      "z": 1.95,
+      "cosine": 0.194
+     },
+     {
+      "term": "a square wave chiptune blip",
+      "z": 1.93,
+      "cosine": 0.179
+     },
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 1.76,
+      "cosine": 0.182
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.798
+    },
+    {
+     "label": "Synthesizer",
+     "p": 0.303
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.202
+    },
+    {
+     "label": "Keyboard (musical)",
+     "p": 0.169
+    },
+    {
+     "label": "Electric piano",
+     "p": 0.161
+    }
+   ],
+   "character": [],
+   "distinct_windows": [
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top_tag": {
+      "term": "a sub bass drop",
+      "category": "impacts",
+      "z": 2.5,
+      "cosine": 0.223,
+      "verdict": "plausible"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.784
+      },
+      {
+       "label": "Synthesizer",
+       "p": 0.277
+      },
+      {
+       "label": "Keyboard (musical)",
+       "p": 0.144
+      }
+     ]
+    },
+    {
+     "start": 48.182,
+     "end": 58.182,
+     "top_tag": {
+      "term": "a singing bowl",
+      "category": "chimes",
+      "z": 2.38,
+      "cosine": 0.151,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.787
+      },
+      {
+       "label": "Synthesizer",
+       "p": 0.302
+      },
+      {
+       "label": "Musical instrument",
+       "p": 0.169
+      }
+     ]
+    }
+   ],
+   "summary": "58.18 s 64 separate events, loudness range 2 LU. Music (AudioSet Music 0.80). Unvalidated hints - genre: ambient synth pad music (z +2.8), minimal electronic music (z +2.1); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +1.8), calm and relaxing music (z +1.7). Sounds most like: a sub bass drop (z +2.3), a singing bowl (z +2.3), an error buzz (z +2.0) [weak reading]. Other readings: an airplane flying overhead (ambience, z +1.7), footsteps on grass (nature, z +1.6). AudioSet: Music 0.80, Synthesizer 0.30, Musical instrument 0.20. peak -3.0 dBFS, -15.5 LUFS, brightness 150 Hz, bandwidth 806 Hz, side/mid -5 dB. Windows that read differently: 0:20.00-0:30.00 a sub bass drop (z +2.5; AudioSet Music 0.78); 0:48.18-0:58.18 a singing bowl (z +2.3; AudioSet Music 0.79)."
+  }
+ },
+ "high": {
+  "check": "a fragile sustained high tone",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "high.flac: 'a fragile sustained high tone' -> plausible (z +2.5; would rank #5 among 322 vocabulary descriptions; cosine 0.28). Forced choice vs your alternatives: 'a fragile sustained high tone' 97%, 'drums and percussion' <1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' 3%, 'a ticking clock countdown' <1%. It sounds most like: 'a warm analog synth pad' (z +3.8), 'a singing bowl' (z +3.3), 'ambient synth pad music' (z +3.1), 'a sustained glass harp tone' (z +2.6). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/high.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a fragile sustained high tone",
+   "cosine": 0.278,
+   "z": 2.59,
+   "percentile": 98.8,
+   "rank_in_vocab": 5,
+   "p_vs_alts": 0.973,
+   "verdict": "plausible",
+   "validated": true,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.0,
+     "z": -0.07,
+     "cosine": 0.058
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.18,
+     "cosine": -0.039
+    },
+    {
+     "query": "a choir",
+     "p": 0.001,
+     "z": 0.78,
+     "cosine": 0.086
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.026,
+     "z": 1.13,
+     "cosine": 0.185
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.0,
+     "z": -1.5,
+     "cosine": -0.079
+    }
+   ],
+   "results": [
+    {
+     "query": "a fragile sustained high tone",
+     "cosine": 0.278,
+     "z": 2.59,
+     "percentile": 98.8,
+     "rank_in_vocab": 5,
+     "vocab_size": 322,
+     "verdict": "plausible",
+     "validated": true,
+     "p_vs_alts": 0.973,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.0,
+       "z": -0.07,
+       "cosine": 0.058
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.18,
+       "cosine": -0.039
+      },
+      {
+       "query": "a choir",
+       "p": 0.001,
+       "z": 0.78,
+       "cosine": 0.086
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.026,
+       "z": 1.13,
+       "cosine": 0.185
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.0,
+       "z": -1.5,
+       "cosine": -0.079
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.86,
+     "cosine": 0.439
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.3,
+     "cosine": 0.327
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.16,
+     "cosine": 0.36
+    },
+    {
+     "term": "a sustained glass harp tone",
+     "category": "chimes",
+     "z": 2.6,
+     "cosine": 0.256
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/high.flac",
+   "start": null,
+   "end": null,
+   "duration": 50.0,
+   "measurements": {
+    "duration": 50.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -14.8,
+    "lufs": -12.2,
+    "lra_lu": 4.6,
+    "attack_ms": 41.0,
+    "brightness_hz": 1062,
+    "bandwidth_hz": 8127,
+    "noise_floor_dbfs": -25.5,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.999,
+    "f0_hz": 65.4,
+    "onset_count": 533,
+    "onsets_per_s": 10.66,
+    "width": "side/mid 5 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "busy, 10.7 onsets/s, loudness range 5 LU",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.3,
+     "cosine": 0.327,
+     "verdict": "strong"
+    },
+    {
+     "term": "a sustained glass harp tone",
+     "category": "chimes",
+     "z": 2.6,
+     "cosine": 0.256,
+     "verdict": "plausible"
+    },
+    {
+     "term": "a vacuum cleaner",
+     "category": "everyday",
+     "z": 2.48,
+     "cosine": 0.266,
+     "verdict": "weak"
+    },
+    {
+     "term": "a kettle whistling",
+     "category": "everyday",
+     "z": 2.21,
+     "cosine": 0.191,
+     "verdict": "weak"
+    },
+    {
+     "term": "a rising riser building tension",
+     "category": "transitions",
+     "z": 2.13,
+     "cosine": 0.285,
+     "verdict": "weak"
+    },
+    {
+     "term": "an uplifter sweep",
+     "category": "transitions",
+     "z": 2.05,
+     "cosine": 0.274,
+     "verdict": "weak"
+    },
+    {
+     "term": "an electrical hum",
+     "category": "ambience",
+     "z": 2.0,
+     "cosine": 0.198,
+     "verdict": "weak"
+    },
+    {
+     "term": "a wine glass ring",
+     "category": "chimes",
+     "z": 1.52,
+     "cosine": 0.161,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.86,
+     "cosine": 0.439
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.16,
+     "cosine": 0.36
+    },
+    {
+     "term": "dreamy and ethereal music",
+     "category": "music_mood",
+     "z": 2.38,
+     "cosine": 0.304
+    },
+    {
+     "term": "strings ensemble",
+     "category": "instruments",
+     "z": 1.74,
+     "cosine": 0.251
+    },
+    {
+     "term": "a synthesizer lead",
+     "category": "instruments",
+     "z": 1.62,
+     "cosine": 0.249
+    },
+    {
+     "term": "suspenseful build-up music",
+     "category": "music_mood",
+     "z": 1.51,
+     "cosine": 0.249
+    },
+    {
+     "term": "synthwave music",
+     "category": "music_genre",
+     "z": 1.38,
+     "cosine": 0.227
+    },
+    {
+     "term": "dark and tense music",
+     "category": "music_mood",
+     "z": 1.3,
+     "cosine": 0.215
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a rising riser building tension",
+      "z": 2.13,
+      "cosine": 0.285
+     },
+     {
+      "term": "an uplifter sweep",
+      "z": 2.05,
+      "cosine": 0.274
+     },
+     {
+      "term": "a downlifter falling sweep",
+      "z": 1.04,
+      "cosine": 0.155
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a cinematic hit with a long tail",
+      "z": 0.78,
+      "cosine": 0.072
+     },
+     {
+      "term": "a big braam",
+      "z": 0.47,
+      "cosine": 0.097
+     },
+     {
+      "term": "a hand clap",
+      "z": 0.34,
+      "cosine": 0.112
+     }
+    ],
+    "ui": [
+     {
+      "term": "a success chime",
+      "z": 0.76,
+      "cosine": 0.176
+     },
+     {
+      "term": "a phone vibration buzz",
+      "z": 0.75,
+      "cosine": 0.086
+     },
+     {
+      "term": "a notification ding",
+      "z": 0.45,
+      "cosine": 0.098
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a laptop keyboard typing",
+      "z": -1.39,
+      "cosine": -0.078
+     },
+     {
+      "term": "a keyboard typing fast",
+      "z": -1.41,
+      "cosine": -0.094
+     },
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": -1.54,
+      "cosine": -0.073
+     }
+    ],
+    "foley": [
+     {
+      "term": "a creaking door",
+      "z": 0.18,
+      "cosine": 0.012
+     },
+     {
+      "term": "high heels walking",
+      "z": 0.07,
+      "cosine": -0.032
+     },
+     {
+      "term": "a metal scrape",
+      "z": 0.03,
+      "cosine": -0.008
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 1.13,
+      "cosine": 0.151
+     },
+     {
+      "term": "a stream flowing",
+      "z": 1.02,
+      "cosine": 0.163
+     },
+     {
+      "term": "a waterfall",
+      "z": 1.02,
+      "cosine": 0.167
+     }
+    ],
+    "nature": [
+     {
+      "term": "insects buzzing",
+      "z": 0.5,
+      "cosine": 0.071
+     },
+     {
+      "term": "footsteps on grass",
+      "z": 0.47,
+      "cosine": 0.034
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 0.05,
+      "cosine": 0.015
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 3.3,
+      "cosine": 0.327
+     },
+     {
+      "term": "a sustained glass harp tone",
+      "z": 2.6,
+      "cosine": 0.256
+     },
+     {
+      "term": "a wine glass ring",
+      "z": 1.52,
+      "cosine": 0.161
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an electrical hum",
+      "z": 2.0,
+      "cosine": 0.198
+     },
+     {
+      "term": "a computer fan hum",
+      "z": 1.36,
+      "cosine": 0.139
+     },
+     {
+      "term": "a forest ambience",
+      "z": 0.99,
+      "cosine": 0.125
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a vacuum cleaner",
+      "z": 2.48,
+      "cosine": 0.266
+     },
+     {
+      "term": "a kettle whistling",
+      "z": 2.21,
+      "cosine": 0.191
+     },
+     {
+      "term": "a saw cutting wood",
+      "z": 1.38,
+      "cosine": 0.162
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 3.16,
+      "cosine": 0.36
+     },
+     {
+      "term": "synthwave music",
+      "z": 1.38,
+      "cosine": 0.227
+     },
+     {
+      "term": "uplifting orchestral film score",
+      "z": 1.3,
+      "cosine": 0.193
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "dreamy and ethereal music",
+      "z": 2.38,
+      "cosine": 0.304
+     },
+     {
+      "term": "suspenseful build-up music",
+      "z": 1.51,
+      "cosine": 0.249
+     },
+     {
+      "term": "dark and tense music",
+      "z": 1.3,
+      "cosine": 0.215
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 3.86,
+      "cosine": 0.439
+     },
+     {
+      "term": "strings ensemble",
+      "z": 1.74,
+      "cosine": 0.251
+     },
+     {
+      "term": "a synthesizer lead",
+      "z": 1.62,
+      "cosine": 0.249
+     }
+    ],
+    "voice": [
+     {
+      "term": "a voice-over narration",
+      "z": 0.65,
+      "cosine": 0.065
+     },
+     {
+      "term": "people laughing",
+      "z": 0.62,
+      "cosine": -0.044
+     },
+     {
+      "term": "a woman speaking",
+      "z": 0.59,
+      "cosine": -0.022
+     }
+    ],
+    "quality": [
+     {
+      "term": "an airy sound",
+      "z": 2.04,
+      "cosine": 0.226
+     },
+     {
+      "term": "a long sound",
+      "z": 1.87,
+      "cosine": 0.282
+     },
+     {
+      "term": "a reverberant sound in a large hall",
+      "z": 1.3,
+      "cosine": 0.117
+     }
+    ],
+    "production": [
+     {
+      "term": "a pure sine wave tone",
+      "z": 2.43,
+      "cosine": 0.299
+     },
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 2.08,
+      "cosine": 0.263
+     },
+     {
+      "term": "white noise",
+      "z": 1.62,
+      "cosine": 0.175
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Singing bowl",
+     "p": 0.776
+    },
+    {
+     "label": "Music",
+     "p": 0.358
+    },
+    {
+     "label": "Tuning fork",
+     "p": 0.317
+    },
+    {
+     "label": "Sine wave",
+     "p": 0.274
+    },
+    {
+     "label": "Chirp tone",
+     "p": 0.146
+    }
+   ],
+   "character": [],
+   "distinct_windows": [],
+   "summary": "50.00 s busy, 10.7 onsets/s, loudness range 5 LU. Sounds most like: a singing bowl (z +3.3), a sustained glass harp tone (z +2.6), a vacuum cleaner (z +2.4) [clear reading]. Other readings: a rising riser building tension (transitions, z +2.1), an electrical hum (ambience, z +2.0). Unvalidated hint: a warm analog synth pad (z +3.8). AudioSet: Singing bowl 0.78, Music 0.36, Tuning fork 0.32. peak -3.0 dBFS, -12.2 LUFS, brightness 1.1 kHz, bandwidth 8.1 kHz, side/mid 5 dB. Uniform: all 6 analysed 10 s windows read as a singing bowl."
+  }
+ },
+ "cautious": {
+  "check": "a gentle soft piano melody, hopeful",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "cautious.flac: 'a gentle soft piano melody, hopeful' -> strong (unvalidated: music / instrument / voice description) (z +3.2; would rank #3 among 322 vocabulary descriptions; cosine 0.24). Forced choice vs your alternatives: 'a gentle soft piano melody, hopeful' >99%, 'drums and percussion' <1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' <1%, 'a ticking clock countdown' <1%. It sounds most like: 'a warm analog synth pad' (z +3.9), 'an electric piano' (z +3.5), 'ambient synth pad music' (z +3.1), 'minimal electronic music' (z +2.7).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/cautious.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a gentle soft piano melody, hopeful",
+   "cosine": 0.242,
+   "z": 3.23,
+   "percentile": 99.4,
+   "rank_in_vocab": 3,
+   "p_vs_alts": 0.996,
+   "verdict": "strong",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.0,
+     "z": -0.13,
+     "cosine": 0.04
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.22,
+     "cosine": -0.062
+    },
+    {
+     "query": "a choir",
+     "p": 0.001,
+     "z": 1.14,
+     "cosine": 0.058
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.001,
+     "z": 0.12,
+     "cosine": 0.056
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.002,
+     "z": 0.36,
+     "cosine": 0.084
+    }
+   ],
+   "results": [
+    {
+     "query": "a gentle soft piano melody, hopeful",
+     "cosine": 0.242,
+     "z": 3.23,
+     "percentile": 99.4,
+     "rank_in_vocab": 3,
+     "vocab_size": 322,
+     "verdict": "strong",
+     "validated": false,
+     "p_vs_alts": 0.996,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.0,
+       "z": -0.13,
+       "cosine": 0.04
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.22,
+       "cosine": -0.062
+      },
+      {
+       "query": "a choir",
+       "p": 0.001,
+       "z": 1.14,
+       "cosine": 0.058
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.001,
+       "z": 0.12,
+       "cosine": 0.056
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.002,
+       "z": 0.36,
+       "cosine": 0.084
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.9,
+     "cosine": 0.262
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 3.5,
+     "cosine": 0.294
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.18,
+     "cosine": 0.21
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.78,
+     "cosine": 0.268
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/cautious.flac",
+   "start": null,
+   "end": null,
+   "duration": 60.0,
+   "measurements": {
+    "duration": 60.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -16.9,
+    "lufs": -14.8,
+    "lra_lu": 3.0,
+    "attack_ms": 127.0,
+    "brightness_hz": 359,
+    "bandwidth_hz": 2560,
+    "noise_floor_dbfs": -23.1,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.999,
+    "f0_hz": 77.9,
+    "onset_count": 60,
+    "onsets_per_s": 1.0,
+    "width": "side/mid -3 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "60 separate events, loudness range 3 LU",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 2.34,
+     "cosine": 0.11,
+     "verdict": "weak"
+    },
+    {
+     "term": "a music box melody",
+     "category": "chimes",
+     "z": 2.19,
+     "cosine": 0.192,
+     "verdict": "weak"
+    },
+    {
+     "term": "a success chime",
+     "category": "ui",
+     "z": 1.9,
+     "cosine": 0.197,
+     "verdict": "no match"
+    },
+    {
+     "term": "church bells",
+     "category": "chimes",
+     "z": 1.87,
+     "cosine": 0.119,
+     "verdict": "no match"
+    },
+    {
+     "term": "footsteps on wood",
+     "category": "foley",
+     "z": 1.6,
+     "cosine": 0.055,
+     "verdict": "no match"
+    },
+    {
+     "term": "footsteps on grass",
+     "category": "nature",
+     "z": 1.47,
+     "cosine": 0.06,
+     "verdict": "no match"
+    },
+    {
+     "term": "an error buzz",
+     "category": "ui",
+     "z": 1.38,
+     "cosine": 0.09,
+     "verdict": "no match"
+    },
+    {
+     "term": "walking through dry leaves",
+     "category": "nature",
+     "z": 1.3,
+     "cosine": 0.074,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.9,
+     "cosine": 0.262
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 3.5,
+     "cosine": 0.294
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.18,
+     "cosine": 0.21
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.78,
+     "cosine": 0.268
+    },
+    {
+     "term": "sad and melancholic music",
+     "category": "music_mood",
+     "z": 2.47,
+     "cosine": 0.222
+    },
+    {
+     "term": "solo piano music",
+     "category": "music_genre",
+     "z": 2.47,
+     "cosine": 0.207
+    },
+    {
+     "term": "a grand piano",
+     "category": "instruments",
+     "z": 2.31,
+     "cosine": 0.176
+    },
+    {
+     "term": "a plucked synth arpeggio",
+     "category": "instruments",
+     "z": 2.01,
+     "cosine": 0.208
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "an uplifter sweep",
+      "z": 0.56,
+      "cosine": 0.076
+     },
+     {
+      "term": "a downlifter falling sweep",
+      "z": 0.47,
+      "cosine": 0.058
+     },
+     {
+      "term": "a rising riser building tension",
+      "z": 0.2,
+      "cosine": 0.056
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a wooden knock",
+      "z": 1.14,
+      "cosine": 0.078
+     },
+     {
+      "term": "a sub bass drop",
+      "z": 1.02,
+      "cosine": 0.075
+     },
+     {
+      "term": "a big drum hit",
+      "z": 0.35,
+      "cosine": 0.001
+     }
+    ],
+    "ui": [
+     {
+      "term": "a success chime",
+      "z": 1.9,
+      "cosine": 0.197
+     },
+     {
+      "term": "an error buzz",
+      "z": 1.38,
+      "cosine": 0.09
+     },
+     {
+      "term": "a soft UI button tap",
+      "z": 0.9,
+      "cosine": 0.073
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a laptop keyboard typing",
+      "z": 0.51,
+      "cosine": 0.082
+     },
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": 0.46,
+      "cosine": 0.1
+     },
+     {
+      "term": "slow typing with separate key presses",
+      "z": 0.36,
+      "cosine": 0.076
+     }
+    ],
+    "foley": [
+     {
+      "term": "footsteps on wood",
+      "z": 1.6,
+      "cosine": 0.055
+     },
+     {
+      "term": "high heels walking",
+      "z": 1.05,
+      "cosine": 0.009
+     },
+     {
+      "term": "a page turning",
+      "z": 0.98,
+      "cosine": 0.094
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 0.7,
+      "cosine": 0.059
+     },
+     {
+      "term": "water splashing",
+      "z": 0.22,
+      "cosine": 0.016
+     },
+     {
+      "term": "a stream flowing",
+      "z": 0.01,
+      "cosine": 0.039
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 1.47,
+      "cosine": 0.06
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 1.3,
+      "cosine": 0.074
+     },
+     {
+      "term": "a small animal running through grass",
+      "z": 0.7,
+      "cosine": 0.046
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 2.34,
+      "cosine": 0.11
+     },
+     {
+      "term": "a music box melody",
+      "z": 2.19,
+      "cosine": 0.192
+     },
+     {
+      "term": "church bells",
+      "z": 1.87,
+      "cosine": 0.119
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.13,
+      "cosine": 0.062
+     },
+     {
+      "term": "a crackling fire",
+      "z": 0.67,
+      "cosine": 0.081
+     },
+     {
+      "term": "an office ambience",
+      "z": 0.34,
+      "cosine": -0.028
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a knock on a door",
+      "z": 1.27,
+      "cosine": 0.052
+     },
+     {
+      "term": "a hammer hitting a nail",
+      "z": 0.9,
+      "cosine": 0.095
+     },
+     {
+      "term": "a police siren",
+      "z": 0.78,
+      "cosine": 0.013
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 3.18,
+      "cosine": 0.21
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 2.78,
+      "cosine": 0.268
+     },
+     {
+      "term": "solo piano music",
+      "z": 2.47,
+      "cosine": 0.207
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "sad and melancholic music",
+      "z": 2.47,
+      "cosine": 0.222
+     },
+     {
+      "term": "dreamy and ethereal music",
+      "z": 1.91,
+      "cosine": 0.157
+     },
+     {
+      "term": "uplifting and hopeful music",
+      "z": 1.84,
+      "cosine": 0.2
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 3.9,
+      "cosine": 0.262
+     },
+     {
+      "term": "an electric piano",
+      "z": 3.5,
+      "cosine": 0.294
+     },
+     {
+      "term": "a grand piano",
+      "z": 2.31,
+      "cosine": 0.176
+     }
+    ],
+    "voice": [
+     {
+      "term": "a voice-over narration",
+      "z": 1.08,
+      "cosine": 0.047
+     },
+     {
+      "term": "a baby crying",
+      "z": 0.58,
+      "cosine": -0.016
+     },
+     {
+      "term": "a man speaking",
+      "z": 0.12,
+      "cosine": -0.108
+     }
+    ],
+    "quality": [
+     {
+      "term": "a warm sound",
+      "z": 1.17,
+      "cosine": 0.156
+     },
+     {
+      "term": "a deep sound",
+      "z": 0.89,
+      "cosine": 0.097
+     },
+     {
+      "term": "a hollow sound",
+      "z": 0.87,
+      "cosine": 0.068
+     }
+    ],
+    "production": [
+     {
+      "term": "a square wave chiptune blip",
+      "z": 2.26,
+      "cosine": 0.154
+     },
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 1.43,
+      "cosine": 0.117
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 1.1,
+      "cosine": 0.094
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.831
+    },
+    {
+     "label": "Electric piano",
+     "p": 0.558
+    },
+    {
+     "label": "Piano",
+     "p": 0.442
+    },
+    {
+     "label": "Keyboard (musical)",
+     "p": 0.407
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.255
+    }
+   ],
+   "character": [],
+   "distinct_windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top_tag": {
+      "term": "a singing bowl",
+      "category": "chimes",
+      "z": 2.35,
+      "cosine": 0.121,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.829
+      },
+      {
+       "label": "Electric piano",
+       "p": 0.335
+      },
+      {
+       "label": "Keyboard (musical)",
+       "p": 0.216
+      }
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top_tag": {
+      "term": "a music box melody",
+      "category": "chimes",
+      "z": 2.34,
+      "cosine": 0.194,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.816
+      },
+      {
+       "label": "Electric piano",
+       "p": 0.558
+      },
+      {
+       "label": "Piano",
+       "p": 0.442
+      }
+     ]
+    }
+   ],
+   "summary": "60.00 s 60 separate events, loudness range 3 LU. Music (AudioSet Music 0.83). Unvalidated hints - genre: ambient synth pad music (z +3.1), minimal electronic music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.4). Sounds most like: a singing bowl (z +2.3), a music box melody (z +2.1), a success chime (z +1.9) [weak reading]. Other readings: footsteps on wood (foley, z +1.6), footsteps on grass (nature, z +1.4). AudioSet: Music 0.83, Electric piano 0.56, Piano 0.44. peak -3.0 dBFS, -14.8 LUFS, brightness 359 Hz, bandwidth 2.6 kHz, side/mid -3 dB. Windows that read differently: 0:00.00-0:10.00 a singing bowl (z +2.3; AudioSet Music 0.83); 0:10.00-0:20.00 a music box melody (z +2.3; AudioSet Music 0.82)."
+  }
+ },
+ "forward": {
+  "check": "a gentle moving piano accompaniment",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "forward.flac: 'a gentle moving piano accompaniment' -> plausible (unvalidated: music / instrument / voice description) (z +2.6; would rank #5 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'a gentle moving piano accompaniment' 96%, 'drums and percussion' 0%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' 1%, 'a ticking clock countdown' 2%. It sounds most like: 'a warm analog synth pad' (z +3.6), 'ambient synth pad music' (z +3.3), 'an electric piano' (z +3.2), 'minimal electronic music' (z +2.9).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/forward.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a gentle moving piano accompaniment",
+   "cosine": 0.2,
+   "z": 2.62,
+   "percentile": 98.8,
+   "rank_in_vocab": 5,
+   "p_vs_alts": 0.965,
+   "verdict": "plausible",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.005,
+     "z": 0.14,
+     "cosine": 0.065
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.49,
+     "cosine": -0.035
+    },
+    {
+     "query": "a choir",
+     "p": 0.004,
+     "z": 0.99,
+     "cosine": 0.058
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.006,
+     "z": 0.18,
+     "cosine": 0.068
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.02,
+     "z": 0.46,
+     "cosine": 0.1
+    }
+   ],
+   "results": [
+    {
+     "query": "a gentle moving piano accompaniment",
+     "cosine": 0.2,
+     "z": 2.62,
+     "percentile": 98.8,
+     "rank_in_vocab": 5,
+     "vocab_size": 322,
+     "verdict": "plausible",
+     "validated": false,
+     "p_vs_alts": 0.965,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.005,
+       "z": 0.14,
+       "cosine": 0.065
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.49,
+       "cosine": -0.035
+      },
+      {
+       "query": "a choir",
+       "p": 0.004,
+       "z": 0.99,
+       "cosine": 0.058
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.006,
+       "z": 0.18,
+       "cosine": 0.068
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.02,
+       "z": 0.46,
+       "cosine": 0.1
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.67,
+     "cosine": 0.266
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.37,
+     "cosine": 0.239
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 3.2,
+     "cosine": 0.292
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.92,
+     "cosine": 0.294
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/forward.flac",
+   "start": null,
+   "end": null,
+   "duration": 53.333,
+   "measurements": {
+    "duration": 53.333,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -15.8,
+    "lufs": -14.1,
+    "lra_lu": 2.1,
+    "attack_ms": 51.0,
+    "brightness_hz": 300,
+    "bandwidth_hz": 2560,
+    "noise_floor_dbfs": -20.2,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.995,
+    "f0_hz": 77.8,
+    "onset_count": 84,
+    "onsets_per_s": 1.57,
+    "width": "side/mid -5 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "busy, 1.6 onsets/s, loudness range 2 LU",
+   "top_tags": [
+    {
+     "term": "a music box melody",
+     "category": "chimes",
+     "z": 2.17,
+     "cosine": 0.205,
+     "verdict": "weak"
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 2.03,
+     "cosine": 0.104,
+     "verdict": "weak"
+    },
+    {
+     "term": "footsteps on wood",
+     "category": "foley",
+     "z": 1.71,
+     "cosine": 0.075,
+     "verdict": "no match"
+    },
+    {
+     "term": "footsteps on grass",
+     "category": "nature",
+     "z": 1.65,
+     "cosine": 0.083,
+     "verdict": "no match"
+    },
+    {
+     "term": "church bells",
+     "category": "chimes",
+     "z": 1.47,
+     "cosine": 0.105,
+     "verdict": "no match"
+    },
+    {
+     "term": "a success chime",
+     "category": "ui",
+     "z": 1.46,
+     "cosine": 0.182,
+     "verdict": "no match"
+    },
+    {
+     "term": "walking through dry leaves",
+     "category": "nature",
+     "z": 1.28,
+     "cosine": 0.085,
+     "verdict": "no match"
+    },
+    {
+     "term": "high heels walking",
+     "category": "foley",
+     "z": 1.15,
+     "cosine": 0.027,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.67,
+     "cosine": 0.266
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.37,
+     "cosine": 0.239
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 3.2,
+     "cosine": 0.292
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.92,
+     "cosine": 0.294
+    },
+    {
+     "term": "sad and melancholic music",
+     "category": "music_mood",
+     "z": 2.48,
+     "cosine": 0.237
+    },
+    {
+     "term": "dreamy and ethereal music",
+     "category": "music_mood",
+     "z": 2.14,
+     "cosine": 0.186
+    },
+    {
+     "term": "solo piano music",
+     "category": "music_genre",
+     "z": 2.1,
+     "cosine": 0.197
+    },
+    {
+     "term": "a grand piano",
+     "category": "instruments",
+     "z": 1.98,
+     "cosine": 0.168
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a downlifter falling sweep",
+      "z": 0.31,
+      "cosine": 0.057
+     },
+     {
+      "term": "an uplifter sweep",
+      "z": 0.24,
+      "cosine": 0.065
+     },
+     {
+      "term": "a rising riser building tension",
+      "z": -0.16,
+      "cosine": 0.04
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 0.96,
+      "cosine": 0.082
+     },
+     {
+      "term": "a wooden knock",
+      "z": 0.92,
+      "cosine": 0.075
+     },
+     {
+      "term": "a low rumble",
+      "z": 0.5,
+      "cosine": 0.026
+     }
+    ],
+    "ui": [
+     {
+      "term": "a success chime",
+      "z": 1.46,
+      "cosine": 0.182
+     },
+     {
+      "term": "a soft UI button tap",
+      "z": 0.92,
+      "cosine": 0.085
+     },
+     {
+      "term": "an error buzz",
+      "z": 0.91,
+      "cosine": 0.071
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a laptop keyboard typing",
+      "z": 0.41,
+      "cosine": 0.085
+     },
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": 0.3,
+      "cosine": 0.099
+     },
+     {
+      "term": "slow typing with separate key presses",
+      "z": 0.26,
+      "cosine": 0.078
+     }
+    ],
+    "foley": [
+     {
+      "term": "footsteps on wood",
+      "z": 1.71,
+      "cosine": 0.075
+     },
+     {
+      "term": "high heels walking",
+      "z": 1.15,
+      "cosine": 0.027
+     },
+     {
+      "term": "footsteps on gravel",
+      "z": 1.08,
+      "cosine": 0.006
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 0.95,
+      "cosine": 0.086
+     },
+     {
+      "term": "bubbles underwater",
+      "z": 0.14,
+      "cosine": 0.017
+     },
+     {
+      "term": "water splashing",
+      "z": 0.14,
+      "cosine": 0.019
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 1.65,
+      "cosine": 0.083
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 1.28,
+      "cosine": 0.085
+     },
+     {
+      "term": "a small animal running through grass",
+      "z": 0.79,
+      "cosine": 0.061
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a music box melody",
+      "z": 2.17,
+      "cosine": 0.205
+     },
+     {
+      "term": "a singing bowl",
+      "z": 2.03,
+      "cosine": 0.104
+     },
+     {
+      "term": "church bells",
+      "z": 1.47,
+      "cosine": 0.105
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.11,
+      "cosine": 0.072
+     },
+     {
+      "term": "a crackling fire",
+      "z": 0.83,
+      "cosine": 0.101
+     },
+     {
+      "term": "a busy cafe",
+      "z": 0.51,
+      "cosine": -0.065
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a police siren",
+      "z": 1.11,
+      "cosine": 0.045
+     },
+     {
+      "term": "a knock on a door",
+      "z": 1.0,
+      "cosine": 0.045
+     },
+     {
+      "term": "a helicopter flying overhead",
+      "z": 0.71,
+      "cosine": 0.07
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 3.37,
+      "cosine": 0.239
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 2.92,
+      "cosine": 0.294
+     },
+     {
+      "term": "solo piano music",
+      "z": 2.1,
+      "cosine": 0.197
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "sad and melancholic music",
+      "z": 2.48,
+      "cosine": 0.237
+     },
+     {
+      "term": "dreamy and ethereal music",
+      "z": 2.14,
+      "cosine": 0.186
+     },
+     {
+      "term": "warm and cozy music",
+      "z": 1.8,
+      "cosine": 0.22
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 3.67,
+      "cosine": 0.266
+     },
+     {
+      "term": "an electric piano",
+      "z": 3.2,
+      "cosine": 0.292
+     },
+     {
+      "term": "a grand piano",
+      "z": 1.98,
+      "cosine": 0.168
+     }
+    ],
+    "voice": [
+     {
+      "term": "a baby crying",
+      "z": 1.16,
+      "cosine": 0.032
+     },
+     {
+      "term": "a voice-over narration",
+      "z": 0.73,
+      "cosine": 0.035
+     },
+     {
+      "term": "a person breathing",
+      "z": 0.64,
+      "cosine": 0.028
+     }
+    ],
+    "quality": [
+     {
+      "term": "a warm sound",
+      "z": 1.2,
+      "cosine": 0.169
+     },
+     {
+      "term": "a deep sound",
+      "z": 0.94,
+      "cosine": 0.111
+     },
+     {
+      "term": "a hollow sound",
+      "z": 0.94,
+      "cosine": 0.083
+     }
+    ],
+    "production": [
+     {
+      "term": "a square wave chiptune blip",
+      "z": 1.98,
+      "cosine": 0.15
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 1.13,
+      "cosine": 0.108
+     },
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 1.13,
+      "cosine": 0.109
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.806
+    },
+    {
+     "label": "Electric piano",
+     "p": 0.393
+    },
+    {
+     "label": "Piano",
+     "p": 0.301
+    },
+    {
+     "label": "Keyboard (musical)",
+     "p": 0.274
+    },
+    {
+     "label": "Synthesizer",
+     "p": 0.269
+    }
+   ],
+   "character": [],
+   "distinct_windows": [
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top_tag": {
+      "term": "a music box melody",
+      "category": "chimes",
+      "z": 2.49,
+      "cosine": 0.231,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.806
+      },
+      {
+       "label": "Electric piano",
+       "p": 0.296
+      },
+      {
+       "label": "Piano",
+       "p": 0.177
+      }
+     ]
+    },
+    {
+     "start": 43.333,
+     "end": 53.333,
+     "top_tag": {
+      "term": "a singing bowl",
+      "category": "chimes",
+      "z": 2.33,
+      "cosine": 0.126,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.759
+      },
+      {
+       "label": "Electric piano",
+       "p": 0.393
+      },
+      {
+       "label": "Piano",
+       "p": 0.301
+      }
+     ]
+    }
+   ],
+   "summary": "53.33 s busy, 1.6 onsets/s, loudness range 2 LU. Music (AudioSet Music 0.81). Unvalidated hints - genre: ambient synth pad music (z +3.3), minimal electronic music (z +2.9); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.4), dreamy and ethereal music (z +2.1). Sounds most like: a music box melody (z +2.1), a singing bowl (z +2.0), footsteps on wood (z +1.7) [weak reading]. Other readings: footsteps on grass (nature, z +1.6), a success chime (ui, z +1.4). AudioSet: Music 0.81, Electric piano 0.39, Piano 0.30. peak -3.0 dBFS, -14.1 LUFS, brightness 300 Hz, bandwidth 2.6 kHz, side/mid -5 dB. Windows that read differently: 0:20.00-0:30.00 a music box melody (z +2.4; AudioSet Music 0.81); 0:43.33-0:53.33 a singing bowl (z +2.3; AudioSet Music 0.76)."
+  }
+ },
+ "handoff": {
+  "check": "a single soft low piano note",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "handoff.flac: 'a single soft low piano note' -> strong (unvalidated: music / instrument / voice description) (z +3.0; would rank #4 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'a single soft low piano note' 96%, 'drums and percussion' <1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' 3%, 'a ticking clock countdown' <1%. It sounds most like: 'a sub bass drop' (z +3.6), 'a bass guitar' (z +3.3), 'a deep sub bass' (z +3.1), 'an electric piano' (z +2.3).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/handoff.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a single soft low piano note",
+   "cosine": 0.274,
+   "z": 3.01,
+   "percentile": 99.1,
+   "rank_in_vocab": 4,
+   "p_vs_alts": 0.965,
+   "verdict": "strong",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.0,
+     "z": -0.67,
+     "cosine": 0.011
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.48,
+     "cosine": -0.014
+    },
+    {
+     "query": "a choir",
+     "p": 0.0,
+     "z": -0.45,
+     "cosine": -0.032
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.034,
+     "z": 1.38,
+     "cosine": 0.188
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.0,
+     "z": -0.85,
+     "cosine": 0.01
+    }
+   ],
+   "results": [
+    {
+     "query": "a single soft low piano note",
+     "cosine": 0.274,
+     "z": 3.01,
+     "percentile": 99.1,
+     "rank_in_vocab": 4,
+     "vocab_size": 322,
+     "verdict": "strong",
+     "validated": false,
+     "p_vs_alts": 0.965,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.0,
+       "z": -0.67,
+       "cosine": 0.011
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.48,
+       "cosine": -0.014
+      },
+      {
+       "query": "a choir",
+       "p": 0.0,
+       "z": -0.45,
+       "cosine": -0.032
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.034,
+       "z": 1.38,
+       "cosine": 0.188
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.0,
+       "z": -0.85,
+       "cosine": 0.01
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 3.69,
+     "cosine": 0.347
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 3.33,
+     "cosine": 0.34
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 3.19,
+     "cosine": 0.316
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.32,
+     "cosine": 0.292
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/handoff.flac",
+   "start": null,
+   "end": null,
+   "duration": 7.0,
+   "measurements": {
+    "duration": 7.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -15.6,
+    "lufs": -14.1,
+    "lra_lu": 11.3,
+    "attack_ms": 133.0,
+    "brightness_hz": 192,
+    "bandwidth_hz": 1280,
+    "noise_floor_dbfs": -27.9,
+    "flatness": 0.0,
+    "harmonic_ratio": 1.0,
+    "f0_hz": 116.7,
+    "onset_count": 7,
+    "onsets_per_s": 1.0,
+    "width": "side/mid -10 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "7 separate events, tonal, pitch ~117 Hz (Bb2) (attack 133 ms)",
+   "top_tags": [
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 3.69,
+     "cosine": 0.347,
+     "verdict": "strong"
+    },
+    {
+     "term": "an error buzz",
+     "category": "ui",
+     "z": 2.18,
+     "cosine": 0.21,
+     "verdict": "weak"
+    },
+    {
+     "term": "a big drum hit",
+     "category": "impacts",
+     "z": 2.13,
+     "cosine": 0.181,
+     "verdict": "weak"
+    },
+    {
+     "term": "a cinematic hit with a long tail",
+     "category": "impacts",
+     "z": 2.1,
+     "cosine": 0.173,
+     "verdict": "weak"
+    },
+    {
+     "term": "a punchy impact hit",
+     "category": "impacts",
+     "z": 1.96,
+     "cosine": 0.134,
+     "verdict": "no match"
+    },
+    {
+     "term": "a deep cinematic boom",
+     "category": "impacts",
+     "z": 1.91,
+     "cosine": 0.169,
+     "verdict": "no match"
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 1.84,
+     "cosine": 0.14,
+     "verdict": "no match"
+    },
+    {
+     "term": "a celesta note",
+     "category": "chimes",
+     "z": 1.79,
+     "cosine": 0.251,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 3.33,
+     "cosine": 0.34
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 3.19,
+     "cosine": 0.316
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.32,
+     "cosine": 0.292
+    },
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 1.83,
+     "cosine": 0.193
+    },
+    {
+     "term": "a plucked synth arpeggio",
+     "category": "instruments",
+     "z": 1.76,
+     "cosine": 0.252
+    },
+    {
+     "term": "an acoustic guitar",
+     "category": "instruments",
+     "z": 1.6,
+     "cosine": 0.221
+    },
+    {
+     "term": "an electric guitar",
+     "category": "instruments",
+     "z": 1.38,
+     "cosine": 0.188
+    },
+    {
+     "term": "a man speaking",
+     "category": "voice",
+     "z": 1.24,
+     "cosine": 0.011
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a deep cinematic whoosh",
+      "z": 0.48,
+      "cosine": 0.062
+     },
+     {
+      "term": "a tape stop slowing down",
+      "z": -0.25,
+      "cosine": 0.052
+     },
+     {
+      "term": "a stutter glitch transition",
+      "z": -0.52,
+      "cosine": 0.048
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 3.69,
+      "cosine": 0.347
+     },
+     {
+      "term": "a big drum hit",
+      "z": 2.13,
+      "cosine": 0.181
+     },
+     {
+      "term": "a cinematic hit with a long tail",
+      "z": 2.1,
+      "cosine": 0.173
+     }
+    ],
+    "ui": [
+     {
+      "term": "an error buzz",
+      "z": 2.18,
+      "cosine": 0.21
+     },
+     {
+      "term": "a soft UI button tap",
+      "z": 1.15,
+      "cosine": 0.136
+     },
+     {
+      "term": "a phone vibration buzz",
+      "z": 0.93,
+      "cosine": 0.09
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a spacebar press",
+      "z": 0.13,
+      "cosine": 0.105
+     },
+     {
+      "term": "an enter key press",
+      "z": 0.01,
+      "cosine": 0.11
+     },
+     {
+      "term": "a single mechanical keyboard key press",
+      "z": -0.23,
+      "cosine": 0.058
+     }
+    ],
+    "foley": [
+     {
+      "term": "a small object dropping on a table",
+      "z": 1.29,
+      "cosine": 0.136
+     },
+     {
+      "term": "a finger tapping on glass",
+      "z": 0.7,
+      "cosine": 0.119
+     },
+     {
+      "term": "a plastic object falling on a table",
+      "z": 0.61,
+      "cosine": 0.115
+     }
+    ],
+    "water": [
+     {
+      "term": "a water drop",
+      "z": 1.1,
+      "cosine": 0.181
+     },
+     {
+      "term": "being underwater",
+      "z": 1.03,
+      "cosine": 0.124
+     },
+     {
+      "term": "a liquid bloop",
+      "z": 0.68,
+      "cosine": 0.135
+     }
+    ],
+    "nature": [
+     {
+      "term": "an apple falling on grass",
+      "z": 1.54,
+      "cosine": 0.157
+     },
+     {
+      "term": "a branch snapping",
+      "z": 0.95,
+      "cosine": 0.127
+     },
+     {
+      "term": "a bee flying by",
+      "z": 0.92,
+      "cosine": 0.095
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 1.84,
+      "cosine": 0.14
+     },
+     {
+      "term": "a celesta note",
+      "z": 1.79,
+      "cosine": 0.251
+     },
+     {
+      "term": "a kalimba note",
+      "z": 0.84,
+      "cosine": 0.122
+     }
+    ],
+    "ambience": [
+     {
+      "term": "a busy cafe",
+      "z": 1.58,
+      "cosine": 0.05
+     },
+     {
+      "term": "an electrical hum",
+      "z": 1.51,
+      "cosine": 0.12
+     },
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.27,
+      "cosine": 0.12
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a car horn honking",
+      "z": 1.46,
+      "cosine": 0.093
+     },
+     {
+      "term": "a knock on a door",
+      "z": 1.34,
+      "cosine": 0.106
+     },
+     {
+      "term": "a cow mooing",
+      "z": 1.2,
+      "cosine": 0.081
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "acoustic guitar music",
+      "z": 1.21,
+      "cosine": 0.186
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 1.11,
+      "cosine": 0.208
+     },
+     {
+      "term": "drum and bass music",
+      "z": 1.04,
+      "cosine": 0.118
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "calm and relaxing music",
+      "z": 0.81,
+      "cosine": 0.121
+     },
+     {
+      "term": "confident and cool music",
+      "z": 0.39,
+      "cosine": 0.128
+     },
+     {
+      "term": "sad and melancholic music",
+      "z": 0.28,
+      "cosine": 0.111
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a bass guitar",
+      "z": 3.33,
+      "cosine": 0.34
+     },
+     {
+      "term": "a deep sub bass",
+      "z": 3.19,
+      "cosine": 0.316
+     },
+     {
+      "term": "an electric piano",
+      "z": 2.32,
+      "cosine": 0.292
+     }
+    ],
+    "voice": [
+     {
+      "term": "a man speaking",
+      "z": 1.24,
+      "cosine": 0.011
+     },
+     {
+      "term": "a crowd talking",
+      "z": 0.86,
+      "cosine": -0.025
+     },
+     {
+      "term": "a woman speaking",
+      "z": 0.83,
+      "cosine": -0.01
+     }
+    ],
+    "quality": [
+     {
+      "term": "a deep sound",
+      "z": 2.14,
+      "cosine": 0.245
+     },
+     {
+      "term": "a hollow sound",
+      "z": 1.94,
+      "cosine": 0.2
+     },
+     {
+      "term": "a boomy sound",
+      "z": 1.47,
+      "cosine": 0.195
+     }
+    ],
+    "production": [
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 1.63,
+      "cosine": 0.187
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 1.27,
+      "cosine": 0.154
+     },
+     {
+      "term": "a square wave chiptune blip",
+      "z": 1.21,
+      "cosine": 0.135
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.63
+    },
+    {
+     "label": "Electronic tuner",
+     "p": 0.343
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.296
+    },
+    {
+     "label": "Guitar",
+     "p": 0.247
+    },
+    {
+     "label": "Plucked string instrument",
+     "p": 0.094
+    }
+   ],
+   "character": [],
+   "summary": "7.00 s 7 separate events, tonal, pitch ~117 Hz (Bb2) (attack 133 ms). Music (AudioSet Music 0.63). Unvalidated hints - genre: ; mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: a sub bass drop (z +3.6), an error buzz (z +2.1), a big drum hit (z +2.1) [clear reading]. Other readings: a singing bowl (chimes, z +1.8). AudioSet: Music 0.63, Electronic tuner 0.34, Musical instrument 0.30. peak -3.0 dBFS, -14.1 LUFS, brightness 192 Hz, bandwidth 1.3 kHz, noise floor -28 dBFS, side/mid -10 dB."
+  }
+ },
+ "swell": {
+  "check": "a slow warm swelling string pad",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "swell.flac: 'a slow warm swelling string pad' -> strong (unvalidated: music / instrument / voice description) (z +3.7; would rank #3 among 322 vocabulary descriptions; cosine 0.34). Forced choice vs your alternatives: 'a slow warm swelling string pad' >99%, 'drums and percussion' <1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' <1%, 'a ticking clock countdown' <1%. It sounds most like: 'a warm analog synth pad' (z +4.5), 'ambient synth pad music' (z +3.9), 'a singing bowl' (z +2.9), 'an electric piano' (z +2.9).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/swell.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a slow warm swelling string pad",
+   "cosine": 0.337,
+   "z": 3.75,
+   "percentile": 99.4,
+   "rank_in_vocab": 3,
+   "p_vs_alts": 0.999,
+   "verdict": "strong",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.0,
+     "z": -0.46,
+     "cosine": 0.04
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": -0.05,
+     "cosine": -0.052
+    },
+    {
+     "query": "a choir",
+     "p": 0.0,
+     "z": 1.18,
+     "cosine": 0.106
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.001,
+     "z": 1.0,
+     "cosine": 0.155
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.0,
+     "z": -0.29,
+     "cosine": 0.066
+    }
+   ],
+   "results": [
+    {
+     "query": "a slow warm swelling string pad",
+     "cosine": 0.337,
+     "z": 3.75,
+     "percentile": 99.4,
+     "rank_in_vocab": 3,
+     "vocab_size": 322,
+     "verdict": "strong",
+     "validated": false,
+     "p_vs_alts": 0.999,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.0,
+       "z": -0.46,
+       "cosine": 0.04
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": -0.05,
+       "cosine": -0.052
+      },
+      {
+       "query": "a choir",
+       "p": 0.0,
+       "z": 1.18,
+       "cosine": 0.106
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.001,
+       "z": 1.0,
+       "cosine": 0.155
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.0,
+       "z": -0.29,
+       "cosine": 0.066
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 4.54,
+     "cosine": 0.399
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.97,
+     "cosine": 0.348
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 2.93,
+     "cosine": 0.219
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.93,
+     "cosine": 0.33
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/swell.flac",
+   "start": null,
+   "end": null,
+   "duration": 34.0,
+   "measurements": {
+    "duration": 34.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -16.6,
+    "lufs": -13.7,
+    "lra_lu": 13.6,
+    "attack_ms": 159.0,
+    "decay_ms": 12982.0,
+    "brightness_hz": 247,
+    "bandwidth_hz": 2031,
+    "noise_floor_dbfs": -41.4,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.996,
+    "f0_hz": 52.3,
+    "onset_count": 30,
+    "onsets_per_s": 0.88,
+    "width": "side/mid -4 dB",
+    "digital_silence_frac": 0.0008
+   },
+   "shape": "30 separate events, loudness range 14 LU",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 2.93,
+     "cosine": 0.219,
+     "verdict": "plausible"
+    },
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 1.92,
+     "cosine": 0.189,
+     "verdict": "no match"
+    },
+    {
+     "term": "an uplifter sweep",
+     "category": "transitions",
+     "z": 1.83,
+     "cosine": 0.213,
+     "verdict": "no match"
+    },
+    {
+     "term": "church bells",
+     "category": "chimes",
+     "z": 1.67,
+     "cosine": 0.159,
+     "verdict": "no match"
+    },
+    {
+     "term": "a deep cinematic whoosh",
+     "category": "transitions",
+     "z": 1.59,
+     "cosine": 0.152,
+     "verdict": "no match"
+    },
+    {
+     "term": "a deep cinematic boom",
+     "category": "impacts",
+     "z": 1.53,
+     "cosine": 0.132,
+     "verdict": "no match"
+    },
+    {
+     "term": "an error buzz",
+     "category": "ui",
+     "z": 1.52,
+     "cosine": 0.15,
+     "verdict": "no match"
+    },
+    {
+     "term": "a cinematic hit with a long tail",
+     "category": "impacts",
+     "z": 1.44,
+     "cosine": 0.113,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 4.54,
+     "cosine": 0.399
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.97,
+     "cosine": 0.348
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.93,
+     "cosine": 0.33
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 2.49,
+     "cosine": 0.245
+    },
+    {
+     "term": "dreamy and ethereal music",
+     "category": "music_mood",
+     "z": 2.49,
+     "cosine": 0.26
+    },
+    {
+     "term": "sad and melancholic music",
+     "category": "music_mood",
+     "z": 2.28,
+     "cosine": 0.273
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 2.18,
+     "cosine": 0.233
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.0,
+     "cosine": 0.277
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "an uplifter sweep",
+      "z": 1.83,
+      "cosine": 0.213
+     },
+     {
+      "term": "a deep cinematic whoosh",
+      "z": 1.59,
+      "cosine": 0.152
+     },
+     {
+      "term": "a rising riser building tension",
+      "z": 1.42,
+      "cosine": 0.182
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 1.92,
+      "cosine": 0.189
+     },
+     {
+      "term": "a deep cinematic boom",
+      "z": 1.53,
+      "cosine": 0.132
+     },
+     {
+      "term": "a cinematic hit with a long tail",
+      "z": 1.44,
+      "cosine": 0.113
+     }
+    ],
+    "ui": [
+     {
+      "term": "an error buzz",
+      "z": 1.52,
+      "cosine": 0.15
+     },
+     {
+      "term": "a success chime",
+      "z": 1.07,
+      "cosine": 0.189
+     },
+     {
+      "term": "a crisp interface click",
+      "z": 0.54,
+      "cosine": 0.14
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": 0.09,
+      "cosine": 0.105
+     },
+     {
+      "term": "a single mechanical keyboard key press",
+      "z": -0.15,
+      "cosine": 0.073
+     },
+     {
+      "term": "a laptop keyboard typing",
+      "z": -0.41,
+      "cosine": 0.046
+     }
+    ],
+    "foley": [
+     {
+      "term": "footsteps on wood",
+      "z": 0.59,
+      "cosine": 0.029
+     },
+     {
+      "term": "high heels walking",
+      "z": 0.38,
+      "cosine": 0.001
+     },
+     {
+      "term": "footsteps on gravel",
+      "z": 0.29,
+      "cosine": -0.023
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 1.17,
+      "cosine": 0.134
+     },
+     {
+      "term": "bubbles underwater",
+      "z": 0.7,
+      "cosine": 0.083
+     },
+     {
+      "term": "a stream flowing",
+      "z": 0.32,
+      "cosine": 0.091
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 1.05,
+      "cosine": 0.076
+     },
+     {
+      "term": "insects buzzing",
+      "z": 0.5,
+      "cosine": 0.067
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 0.41,
+      "cosine": 0.052
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 2.93,
+      "cosine": 0.219
+     },
+     {
+      "term": "church bells",
+      "z": 1.67,
+      "cosine": 0.159
+     },
+     {
+      "term": "a celesta note",
+      "z": 1.03,
+      "cosine": 0.185
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.27,
+      "cosine": 0.118
+     },
+     {
+      "term": "an electrical hum",
+      "z": 1.18,
+      "cosine": 0.09
+     },
+     {
+      "term": "a computer fan hum",
+      "z": 0.74,
+      "cosine": 0.064
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a vacuum cleaner",
+      "z": 1.08,
+      "cosine": 0.099
+     },
+     {
+      "term": "a motorcycle revving",
+      "z": 0.53,
+      "cosine": 0.066
+     },
+     {
+      "term": "a car driving past",
+      "z": 0.38,
+      "cosine": 0.023
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 3.97,
+      "cosine": 0.348
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 2.0,
+      "cosine": 0.277
+     },
+     {
+      "term": "synthwave music",
+      "z": 1.58,
+      "cosine": 0.215
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "dreamy and ethereal music",
+      "z": 2.49,
+      "cosine": 0.26
+     },
+     {
+      "term": "sad and melancholic music",
+      "z": 2.28,
+      "cosine": 0.273
+     },
+     {
+      "term": "dark and tense music",
+      "z": 1.87,
+      "cosine": 0.235
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 4.54,
+      "cosine": 0.399
+     },
+     {
+      "term": "an electric piano",
+      "z": 2.93,
+      "cosine": 0.33
+     },
+     {
+      "term": "a deep sub bass",
+      "z": 2.49,
+      "cosine": 0.245
+     }
+    ],
+    "voice": [
+     {
+      "term": "a voice-over narration",
+      "z": 0.4,
+      "cosine": 0.038
+     },
+     {
+      "term": "singing vocals",
+      "z": 0.35,
+      "cosine": 0.047
+     },
+     {
+      "term": "a man speaking",
+      "z": -0.04,
+      "cosine": -0.091
+     }
+    ],
+    "quality": [
+     {
+      "term": "a deep sound",
+      "z": 2.02,
+      "cosine": 0.227
+     },
+     {
+      "term": "a warm sound",
+      "z": 1.52,
+      "cosine": 0.229
+     },
+     {
+      "term": "a long sound",
+      "z": 1.41,
+      "cosine": 0.206
+     }
+    ],
+    "production": [
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 1.89,
+      "cosine": 0.202
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 1.8,
+      "cosine": 0.194
+     },
+     {
+      "term": "a square wave chiptune blip",
+      "z": 1.6,
+      "cosine": 0.165
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.772
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.204
+    },
+    {
+     "label": "Ambient music",
+     "p": 0.178
+    },
+    {
+     "label": "Singing bowl",
+     "p": 0.16
+    },
+    {
+     "label": "Keyboard (musical)",
+     "p": 0.159
+    }
+   ],
+   "character": [],
+   "distinct_windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top_tag": {
+      "term": "a singing bowl",
+      "category": "chimes",
+      "z": 2.54,
+      "cosine": 0.233,
+      "verdict": "plausible"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.69
+      },
+      {
+       "label": "Singing bowl",
+       "p": 0.16
+      },
+      {
+       "label": "Ambient music",
+       "p": 0.151
+      }
+     ]
+    },
+    {
+     "start": 24.0,
+     "end": 34.0,
+     "top_tag": {
+      "term": "a sub bass drop",
+      "category": "impacts",
+      "z": 2.38,
+      "cosine": 0.228,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.756
+      },
+      {
+       "label": "Musical instrument",
+       "p": 0.188
+      },
+      {
+       "label": "Keyboard (musical)",
+       "p": 0.159
+      }
+     ]
+    }
+   ],
+   "summary": "34.00 s 30 separate events, loudness range 14 LU. Music (AudioSet Music 0.77). Unvalidated hints - genre: ambient synth pad music (z +3.9), minimal electronic music (z +2.0); mood (wrong for ~1 in 5 tracks in a test): dreamy and ethereal music (z +2.4), sad and melancholic music (z +2.2). Sounds most like: a singing bowl (z +2.9), a sub bass drop (z +1.9), an uplifter sweep (z +1.8) [plausible reading]. Other readings: an error buzz (ui, z +1.5). AudioSet: Music 0.77, Musical instrument 0.20, Ambient music 0.18. peak -3.0 dBFS, -13.7 LUFS, brightness 247 Hz, bandwidth 2.0 kHz, side/mid -4 dB. Windows that read differently: 0:00.00-0:10.00 a singing bowl (z +2.5; AudioSet Music 0.69); 0:24.00-0:34.00 a sub bass drop (z +2.3; AudioSet Music 0.76)."
+  }
+ },
+ "neutral": {
+  "check": "slow soft sustained chords, ambient",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "neutral.flac: 'slow soft sustained chords, ambient' -> strong (unvalidated: music / instrument / voice description) (z +3.4; would rank #4 among 322 vocabulary descriptions; cosine 0.35). Forced choice vs your alternatives: 'slow soft sustained chords, ambient' >99%, 'drums and percussion' <1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' <1%, 'a ticking clock countdown' <1%. It sounds most like: 'a warm analog synth pad' (z +4.2), 'ambient synth pad music' (z +3.8), 'a singing bowl' (z +3.7), 'a deep sub bass' (z +2.7).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/neutral.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "slow soft sustained chords, ambient",
+   "cosine": 0.352,
+   "z": 3.4,
+   "percentile": 99.1,
+   "rank_in_vocab": 4,
+   "p_vs_alts": 1.0,
+   "verdict": "strong",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.0,
+     "z": -0.6,
+     "cosine": 0.011
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.07,
+     "cosine": -0.054
+    },
+    {
+     "query": "a choir",
+     "p": 0.0,
+     "z": 0.96,
+     "cosine": 0.083
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.0,
+     "z": 0.9,
+     "cosine": 0.141
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.0,
+     "z": -0.7,
+     "cosine": 0.015
+    }
+   ],
+   "results": [
+    {
+     "query": "slow soft sustained chords, ambient",
+     "cosine": 0.352,
+     "z": 3.4,
+     "percentile": 99.1,
+     "rank_in_vocab": 4,
+     "vocab_size": 322,
+     "verdict": "strong",
+     "validated": false,
+     "p_vs_alts": 1.0,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.0,
+       "z": -0.6,
+       "cosine": 0.011
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.07,
+       "cosine": -0.054
+      },
+      {
+       "query": "a choir",
+       "p": 0.0,
+       "z": 0.96,
+       "cosine": 0.083
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.0,
+       "z": 0.9,
+       "cosine": 0.141
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.0,
+       "z": -0.7,
+       "cosine": 0.015
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 4.25,
+     "cosine": 0.399
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.84,
+     "cosine": 0.357
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.7,
+     "cosine": 0.298
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 2.71,
+     "cosine": 0.272
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/neutral.flac",
+   "start": null,
+   "end": null,
+   "duration": 64.0,
+   "measurements": {
+    "duration": 64.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -16.2,
+    "lufs": -14.2,
+    "lra_lu": 5.4,
+    "attack_ms": 32.0,
+    "brightness_hz": 229,
+    "bandwidth_hz": 1280,
+    "noise_floor_dbfs": -24.9,
+    "flatness": 0.0,
+    "width": "side/mid -5 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "long recording, loudness range 5 LU",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.7,
+     "cosine": 0.298,
+     "verdict": "strong"
+    },
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 2.2,
+     "cosine": 0.216,
+     "verdict": "weak"
+    },
+    {
+     "term": "a sustained glass harp tone",
+     "category": "chimes",
+     "z": 2.0,
+     "cosine": 0.153,
+     "verdict": "weak"
+    },
+    {
+     "term": "an electrical hum",
+     "category": "ambience",
+     "z": 1.7,
+     "cosine": 0.132,
+     "verdict": "no match"
+    },
+    {
+     "term": "a deep cinematic whoosh",
+     "category": "transitions",
+     "z": 1.61,
+     "cosine": 0.154,
+     "verdict": "no match"
+    },
+    {
+     "term": "being underwater",
+     "category": "water",
+     "z": 1.59,
+     "cosine": 0.167,
+     "verdict": "no match"
+    },
+    {
+     "term": "a low rumble",
+     "category": "impacts",
+     "z": 1.57,
+     "cosine": 0.135,
+     "verdict": "no match"
+    },
+    {
+     "term": "a deep cinematic boom",
+     "category": "impacts",
+     "z": 1.55,
+     "cosine": 0.134,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 4.25,
+     "cosine": 0.399
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.84,
+     "cosine": 0.357
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 2.71,
+     "cosine": 0.272
+    },
+    {
+     "term": "dreamy and ethereal music",
+     "category": "music_mood",
+     "z": 2.44,
+     "cosine": 0.263
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.38,
+     "cosine": 0.293
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 2.07,
+     "cosine": 0.229
+    },
+    {
+     "term": "sad and melancholic music",
+     "category": "music_mood",
+     "z": 1.83,
+     "cosine": 0.239
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 1.57,
+     "cosine": 0.244
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a deep cinematic whoosh",
+      "z": 1.61,
+      "cosine": 0.154
+     },
+     {
+      "term": "an uplifter sweep",
+      "z": 1.51,
+      "cosine": 0.187
+     },
+     {
+      "term": "a rising riser building tension",
+      "z": 1.5,
+      "cosine": 0.188
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 2.2,
+      "cosine": 0.216
+     },
+     {
+      "term": "a low rumble",
+      "z": 1.57,
+      "cosine": 0.135
+     },
+     {
+      "term": "a deep cinematic boom",
+      "z": 1.55,
+      "cosine": 0.134
+     }
+    ],
+    "ui": [
+     {
+      "term": "an error buzz",
+      "z": 1.42,
+      "cosine": 0.141
+     },
+     {
+      "term": "a success chime",
+      "z": 1.14,
+      "cosine": 0.191
+     },
+     {
+      "term": "a phone vibration buzz",
+      "z": 0.65,
+      "cosine": 0.061
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": -0.1,
+      "cosine": 0.077
+     },
+     {
+      "term": "a single mechanical keyboard key press",
+      "z": -0.37,
+      "cosine": 0.039
+     },
+     {
+      "term": "a laptop keyboard typing",
+      "z": -0.44,
+      "cosine": 0.028
+     }
+    ],
+    "foley": [
+     {
+      "term": "high heels walking",
+      "z": 0.48,
+      "cosine": -0.0
+     },
+     {
+      "term": "footsteps on wood",
+      "z": 0.36,
+      "cosine": 0.0
+     },
+     {
+      "term": "paper rustling",
+      "z": 0.3,
+      "cosine": 0.055
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 1.59,
+      "cosine": 0.167
+     },
+     {
+      "term": "bubbles underwater",
+      "z": 1.27,
+      "cosine": 0.125
+     },
+     {
+      "term": "pouring water",
+      "z": 0.65,
+      "cosine": 0.059
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 0.98,
+      "cosine": 0.066
+     },
+     {
+      "term": "insects buzzing",
+      "z": 0.81,
+      "cosine": 0.085
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 0.28,
+      "cosine": 0.031
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 3.7,
+      "cosine": 0.298
+     },
+     {
+      "term": "a sustained glass harp tone",
+      "z": 2.0,
+      "cosine": 0.153
+     },
+     {
+      "term": "church bells",
+      "z": 1.35,
+      "cosine": 0.132
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an electrical hum",
+      "z": 1.7,
+      "cosine": 0.132
+     },
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.37,
+      "cosine": 0.125
+     },
+     {
+      "term": "a computer fan hum",
+      "z": 1.03,
+      "cosine": 0.083
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a vacuum cleaner",
+      "z": 1.11,
+      "cosine": 0.099
+     },
+     {
+      "term": "a saw cutting wood",
+      "z": 0.61,
+      "cosine": 0.067
+     },
+     {
+      "term": "a helicopter flying overhead",
+      "z": 0.53,
+      "cosine": 0.076
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 3.84,
+      "cosine": 0.357
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 1.57,
+      "cosine": 0.244
+     },
+     {
+      "term": "synthwave music",
+      "z": 1.01,
+      "cosine": 0.166
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "dreamy and ethereal music",
+      "z": 2.44,
+      "cosine": 0.263
+     },
+     {
+      "term": "sad and melancholic music",
+      "z": 1.83,
+      "cosine": 0.239
+     },
+     {
+      "term": "dark and tense music",
+      "z": 1.57,
+      "cosine": 0.212
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 4.25,
+      "cosine": 0.399
+     },
+     {
+      "term": "a deep sub bass",
+      "z": 2.71,
+      "cosine": 0.272
+     },
+     {
+      "term": "an electric piano",
+      "z": 2.38,
+      "cosine": 0.293
+     }
+    ],
+    "voice": [
+     {
+      "term": "a voice-over narration",
+      "z": 0.58,
+      "cosine": 0.044
+     },
+     {
+      "term": "singing vocals",
+      "z": 0.51,
+      "cosine": 0.051
+     },
+     {
+      "term": "a person breathing",
+      "z": 0.13,
+      "cosine": 0.003
+     }
+    ],
+    "quality": [
+     {
+      "term": "a deep sound",
+      "z": 2.11,
+      "cosine": 0.239
+     },
+     {
+      "term": "a long sound",
+      "z": 1.68,
+      "cosine": 0.228
+     },
+     {
+      "term": "a boomy sound",
+      "z": 1.42,
+      "cosine": 0.186
+     }
+    ],
+    "production": [
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 2.34,
+      "cosine": 0.244
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 2.25,
+      "cosine": 0.234
+     },
+     {
+      "term": "a low bitrate mp3 with artifacts",
+      "z": 1.97,
+      "cosine": 0.231
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.688
+    },
+    {
+     "label": "Singing bowl",
+     "p": 0.623
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.126
+    },
+    {
+     "label": "Chirp tone",
+     "p": 0.114
+    },
+    {
+     "label": "Sine wave",
+     "p": 0.095
+    }
+   ],
+   "character": [],
+   "distinct_windows": [],
+   "summary": "64.00 s long recording, loudness range 5 LU. Music (AudioSet Music 0.69). Unvalidated hints - genre: ambient synth pad music (z +3.8), minimal electronic music (z +1.5); mood (wrong for ~1 in 5 tracks in a test): dreamy and ethereal music (z +2.4), sad and melancholic music (z +1.8). Sounds most like: a singing bowl (z +3.7), a sub bass drop (z +2.2), a sustained glass harp tone (z +2.0) [clear reading]. Other readings: an electrical hum (ambience, z +1.7), a deep cinematic whoosh (transitions, z +1.6). AudioSet: Music 0.69, Singing bowl 0.62, Musical instrument 0.13. peak -3.0 dBFS, -14.2 LUFS, brightness 229 Hz, bandwidth 1.3 kHz, side/mid -5 dB. Uniform: all 6 analysed 10 s windows read as a singing bowl."
+  }
+ },
+ "piano": {
+  "check": "gentle soft solo piano, reflective",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "piano.flac: 'gentle soft solo piano, reflective' -> weak (unvalidated: music / instrument / voice description) (z +2.2; would rank #8 among 322 vocabulary descriptions; cosine 0.22). Forced choice vs your alternatives: 'gentle soft solo piano, reflective' 98%, 'drums and percussion' 1%, 'a person singing' <1%, 'a choir' <1%, 'an electric guitar' <1%, 'a ticking clock countdown' 0%. It sounds most like: 'a warm analog synth pad' (z +3.6), 'ambient synth pad music' (z +3.5), 'an electric piano' (z +2.9), 'minimal electronic music' (z +2.8).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/piano.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "gentle soft solo piano, reflective",
+   "cosine": 0.221,
+   "z": 2.24,
+   "percentile": 97.8,
+   "rank_in_vocab": 8,
+   "p_vs_alts": 0.977,
+   "verdict": "weak",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.009,
+     "z": 0.52,
+     "cosine": 0.101
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": 0.54,
+     "cosine": -0.021
+    },
+    {
+     "query": "a choir",
+     "p": 0.004,
+     "z": 1.14,
+     "cosine": 0.081
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.004,
+     "z": 0.23,
+     "cosine": 0.081
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.005,
+     "z": 0.08,
+     "cosine": 0.084
+    }
+   ],
+   "results": [
+    {
+     "query": "gentle soft solo piano, reflective",
+     "cosine": 0.221,
+     "z": 2.24,
+     "percentile": 97.8,
+     "rank_in_vocab": 8,
+     "vocab_size": 322,
+     "verdict": "weak",
+     "validated": false,
+     "p_vs_alts": 0.977,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.009,
+       "z": 0.52,
+       "cosine": 0.101
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": 0.54,
+       "cosine": -0.021
+      },
+      {
+       "query": "a choir",
+       "p": 0.004,
+       "z": 1.14,
+       "cosine": 0.081
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.004,
+       "z": 0.23,
+       "cosine": 0.081
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.005,
+       "z": 0.08,
+       "cosine": 0.084
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.67,
+     "cosine": 0.288
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.5,
+     "cosine": 0.271
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.97,
+     "cosine": 0.296
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.89,
+     "cosine": 0.311
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/piano.flac",
+   "start": null,
+   "end": null,
+   "duration": 64.0,
+   "measurements": {
+    "duration": 64.0,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -17.9,
+    "lufs": -16.0,
+    "lra_lu": 2.9,
+    "attack_ms": 63.0,
+    "brightness_hz": 292,
+    "bandwidth_hz": 3225,
+    "noise_floor_dbfs": -26.7,
+    "flatness": 0.0,
+    "width": "side/mid -5 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "long recording, loudness range 3 LU",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 2.28,
+     "cosine": 0.138,
+     "verdict": "weak"
+    },
+    {
+     "term": "a music box melody",
+     "category": "chimes",
+     "z": 2.05,
+     "cosine": 0.214,
+     "verdict": "weak"
+    },
+    {
+     "term": "church bells",
+     "category": "chimes",
+     "z": 1.64,
+     "cosine": 0.132,
+     "verdict": "no match"
+    },
+    {
+     "term": "footsteps on grass",
+     "category": "nature",
+     "z": 1.6,
+     "cosine": 0.095,
+     "verdict": "no match"
+    },
+    {
+     "term": "footsteps on wood",
+     "category": "foley",
+     "z": 1.59,
+     "cosine": 0.082,
+     "verdict": "no match"
+    },
+    {
+     "term": "walking through dry leaves",
+     "category": "nature",
+     "z": 1.26,
+     "cosine": 0.097,
+     "verdict": "no match"
+    },
+    {
+     "term": "wind chimes",
+     "category": "chimes",
+     "z": 1.24,
+     "cosine": 0.136,
+     "verdict": "no match"
+    },
+    {
+     "term": "a wooden knock",
+     "category": "impacts",
+     "z": 1.15,
+     "cosine": 0.103,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.67,
+     "cosine": 0.288
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 3.5,
+     "cosine": 0.271
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.97,
+     "cosine": 0.296
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.89,
+     "cosine": 0.311
+    },
+    {
+     "term": "sad and melancholic music",
+     "category": "music_mood",
+     "z": 2.6,
+     "cosine": 0.264
+    },
+    {
+     "term": "dreamy and ethereal music",
+     "category": "music_mood",
+     "z": 2.38,
+     "cosine": 0.219
+    },
+    {
+     "term": "a grand piano",
+     "category": "instruments",
+     "z": 2.2,
+     "cosine": 0.2
+    },
+    {
+     "term": "solo piano music",
+     "category": "music_genre",
+     "z": 2.09,
+     "cosine": 0.213
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a downlifter falling sweep",
+      "z": 0.15,
+      "cosine": 0.056
+     },
+     {
+      "term": "an uplifter sweep",
+      "z": 0.08,
+      "cosine": 0.063
+     },
+     {
+      "term": "a rising riser building tension",
+      "z": 0.04,
+      "cosine": 0.063
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a wooden knock",
+      "z": 1.15,
+      "cosine": 0.103
+     },
+     {
+      "term": "a sub bass drop",
+      "z": 0.89,
+      "cosine": 0.09
+     },
+     {
+      "term": "a big drum hit",
+      "z": 0.67,
+      "cosine": 0.042
+     }
+    ],
+    "ui": [
+     {
+      "term": "a success chime",
+      "z": 0.93,
+      "cosine": 0.159
+     },
+     {
+      "term": "a soft UI button tap",
+      "z": 0.76,
+      "cosine": 0.086
+     },
+     {
+      "term": "a notification ding",
+      "z": 0.61,
+      "cosine": 0.092
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": 0.26,
+      "cosine": 0.106
+     },
+     {
+      "term": "a laptop keyboard typing",
+      "z": 0.2,
+      "cosine": 0.081
+     },
+     {
+      "term": "a clicky mechanical keyboard",
+      "z": -0.02,
+      "cosine": 0.053
+     }
+    ],
+    "foley": [
+     {
+      "term": "footsteps on wood",
+      "z": 1.59,
+      "cosine": 0.082
+     },
+     {
+      "term": "footsteps on gravel",
+      "z": 1.1,
+      "cosine": 0.02
+     },
+     {
+      "term": "high heels walking",
+      "z": 1.0,
+      "cosine": 0.029
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 1.09,
+      "cosine": 0.107
+     },
+     {
+      "term": "water splashing",
+      "z": 0.26,
+      "cosine": 0.037
+     },
+     {
+      "term": "a stream flowing",
+      "z": 0.16,
+      "cosine": 0.066
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 1.6,
+      "cosine": 0.095
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 1.26,
+      "cosine": 0.097
+     },
+     {
+      "term": "a small animal running through grass",
+      "z": 0.61,
+      "cosine": 0.06
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 2.28,
+      "cosine": 0.138
+     },
+     {
+      "term": "a music box melody",
+      "z": 2.05,
+      "cosine": 0.214
+     },
+     {
+      "term": "church bells",
+      "z": 1.64,
+      "cosine": 0.132
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an airplane flying overhead",
+      "z": 1.09,
+      "cosine": 0.083
+     },
+     {
+      "term": "a crackling fire",
+      "z": 0.67,
+      "cosine": 0.102
+     },
+     {
+      "term": "a busy cafe",
+      "z": 0.65,
+      "cosine": -0.044
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a knock on a door",
+      "z": 1.14,
+      "cosine": 0.067
+     },
+     {
+      "term": "a police siren",
+      "z": 1.05,
+      "cosine": 0.054
+     },
+     {
+      "term": "a hammer hitting a nail",
+      "z": 0.76,
+      "cosine": 0.107
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 3.5,
+      "cosine": 0.271
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 2.89,
+      "cosine": 0.311
+     },
+     {
+      "term": "solo piano music",
+      "z": 2.09,
+      "cosine": 0.213
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "sad and melancholic music",
+      "z": 2.6,
+      "cosine": 0.264
+     },
+     {
+      "term": "dreamy and ethereal music",
+      "z": 2.38,
+      "cosine": 0.219
+     },
+     {
+      "term": "dark and tense music",
+      "z": 2.0,
+      "cosine": 0.217
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 3.67,
+      "cosine": 0.288
+     },
+     {
+      "term": "an electric piano",
+      "z": 2.97,
+      "cosine": 0.296
+     },
+     {
+      "term": "a grand piano",
+      "z": 2.2,
+      "cosine": 0.2
+     }
+    ],
+    "voice": [
+     {
+      "term": "a baby crying",
+      "z": 1.11,
+      "cosine": 0.041
+     },
+     {
+      "term": "a voice-over narration",
+      "z": 1.03,
+      "cosine": 0.068
+     },
+     {
+      "term": "children laughing",
+      "z": 0.69,
+      "cosine": -0.025
+     }
+    ],
+    "quality": [
+     {
+      "term": "a warm sound",
+      "z": 1.44,
+      "cosine": 0.2
+     },
+     {
+      "term": "a deep sound",
+      "z": 1.16,
+      "cosine": 0.139
+     },
+     {
+      "term": "a hollow sound",
+      "z": 1.12,
+      "cosine": 0.108
+     }
+    ],
+    "production": [
+     {
+      "term": "a square wave chiptune blip",
+      "z": 1.25,
+      "cosine": 0.115
+     },
+     {
+      "term": "a low bitrate mp3 with artifacts",
+      "z": 0.85,
+      "cosine": 0.121
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 0.84,
+      "cosine": 0.1
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.682
+    },
+    {
+     "label": "Electric piano",
+     "p": 0.374
+    },
+    {
+     "label": "Piano",
+     "p": 0.315
+    },
+    {
+     "label": "Keyboard (musical)",
+     "p": 0.302
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.209
+    }
+   ],
+   "character": [],
+   "distinct_windows": [
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top_tag": {
+      "term": "a singing bowl",
+      "category": "chimes",
+      "z": 2.34,
+      "cosine": 0.169,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.682
+      },
+      {
+       "label": "Electric piano",
+       "p": 0.374
+      },
+      {
+       "label": "Keyboard (musical)",
+       "p": 0.302
+      }
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top_tag": {
+      "term": "a music box melody",
+      "category": "chimes",
+      "z": 2.32,
+      "cosine": 0.219,
+      "verdict": "weak"
+     },
+     "audioset": [
+      {
+       "label": "Music",
+       "p": 0.661
+      },
+      {
+       "label": "Electric piano",
+       "p": 0.321
+      },
+      {
+       "label": "Piano",
+       "p": 0.3
+      }
+     ]
+    }
+   ],
+   "summary": "64.00 s long recording, loudness range 3 LU. Music (AudioSet Music 0.68). Unvalidated hints - genre: ambient synth pad music (z +3.5), minimal electronic music (z +2.8); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.6), dreamy and ethereal music (z +2.3). Sounds most like: a singing bowl (z +2.2), a music box melody (z +2.0), church bells (z +1.6) [weak reading]. Other readings: footsteps on grass (nature, z +1.6), footsteps on wood (foley, z +1.5). AudioSet: Music 0.68, Electric piano 0.37, Piano 0.32. peak -3.0 dBFS, -16.0 LUFS, brightness 292 Hz, bandwidth 3.2 kHz, side/mid -5 dB. Windows that read differently: 0:10.00-0:20.00 a singing bowl (z +2.3; AudioSet Music 0.68); 0:20.00-0:30.00 a music box melody (z +2.3; AudioSet Music 0.66)."
+  }
+ },
+ "last": {
+  "check": "a single soft piano chord ringing out",
+  "alts": [
+   "drums and percussion",
+   "a person singing",
+   "a choir",
+   "an electric guitar",
+   "a ticking clock countdown"
+  ],
+  "match": {
+   "summary": "last.flac: 'a single soft piano chord ringing out' -> no match (unvalidated: music / instrument / voice description) (z +1.6; would rank #22 among 322 vocabulary descriptions; cosine 0.18). Forced choice vs your alternatives: 'a single soft piano chord ringing out' 73%, 'drums and percussion' 2%, 'a person singing' <1%, 'a choir' 9%, 'an electric guitar' 4%, 'a ticking clock countdown' 12%. It sounds most like: 'a warm analog synth pad' (z +3.6), 'a singing bowl' (z +3.4), 'ambient synth pad music' (z +2.7), 'a deep sub bass' (z +2.5).",
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/last.flac",
+   "start": null,
+   "end": null,
+   "peak_dbfs": -3.0,
+   "query": "a single soft piano chord ringing out",
+   "cosine": 0.176,
+   "z": 1.65,
+   "percentile": 93.5,
+   "rank_in_vocab": 22,
+   "p_vs_alts": 0.727,
+   "verdict": "no match",
+   "validated": false,
+   "alts": [
+    {
+     "query": "drums and percussion",
+     "p": 0.024,
+     "z": -0.08,
+     "cosine": 0.088
+    },
+    {
+     "query": "a person singing",
+     "p": 0.0,
+     "z": -0.28,
+     "cosine": -0.049
+    },
+    {
+     "query": "a choir",
+     "p": 0.093,
+     "z": 1.32,
+     "cosine": 0.123
+    },
+    {
+     "query": "an electric guitar",
+     "p": 0.038,
+     "z": 0.09,
+     "cosine": 0.1
+    },
+    {
+     "query": "a ticking clock countdown",
+     "p": 0.118,
+     "z": 0.31,
+     "cosine": 0.129
+    }
+   ],
+   "results": [
+    {
+     "query": "a single soft piano chord ringing out",
+     "cosine": 0.176,
+     "z": 1.65,
+     "percentile": 93.5,
+     "rank_in_vocab": 22,
+     "vocab_size": 322,
+     "verdict": "no match",
+     "validated": false,
+     "p_vs_alts": 0.727,
+     "alts": [
+      {
+       "query": "drums and percussion",
+       "p": 0.024,
+       "z": -0.08,
+       "cosine": 0.088
+      },
+      {
+       "query": "a person singing",
+       "p": 0.0,
+       "z": -0.28,
+       "cosine": -0.049
+      },
+      {
+       "query": "a choir",
+       "p": 0.093,
+       "z": 1.32,
+       "cosine": 0.123
+      },
+      {
+       "query": "an electric guitar",
+       "p": 0.038,
+       "z": 0.09,
+       "cosine": 0.1
+      },
+      {
+       "query": "a ticking clock countdown",
+       "p": 0.118,
+       "z": 0.31,
+       "cosine": 0.129
+      }
+     ]
+    }
+   ],
+   "closest_vocab": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.68,
+     "cosine": 0.318
+    },
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.49,
+     "cosine": 0.252
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 2.73,
+     "cosine": 0.246
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 2.59,
+     "cosine": 0.249
+    }
+   ],
+   "verdict_thresholds_z": {
+    "strong": 3.0,
+    "plausible": 2.5,
+    "weak": 2.0
+   },
+   "verdict_evidence": {
+    "strong": {
+     "z": ">= 3",
+     "lr": 1289,
+     "precision_library": 0.98,
+     "precision_even_odds": 1.0,
+     "lr_strict": 51,
+     "precision_library_strict": 0.61,
+     "recall_at_or_above": 0.51
+    },
+    "plausible": {
+     "z": "2.5 - 3",
+     "lr": 21,
+     "precision_library": 0.41,
+     "precision_even_odds": 0.95,
+     "lr_strict": 9.1,
+     "precision_library_strict": 0.22,
+     "recall_at_or_above": 0.63
+    },
+    "weak": {
+     "z": "2 - 2.5",
+     "lr": 12,
+     "precision_library": 0.28,
+     "precision_even_odds": 0.92,
+     "lr_strict": 6.6,
+     "precision_library_strict": 0.17,
+     "recall_at_or_above": 0.76
+    },
+    "no match": {
+     "z": "< 2",
+     "lr": 0.25,
+     "precision_library": 0.008,
+     "precision_even_odds": 0.2,
+     "lr_strict": 0.25,
+     "precision_library_strict": 0.008
+    }
+   }
+  },
+  "describe": {
+   "path": "/home/user/cines-engine/claude-youtube/521-days-missing/audio/score/last.flac",
+   "start": null,
+   "end": null,
+   "duration": 15.5,
+   "measurements": {
+    "duration": 15.5,
+    "peak_dbfs": -3.0,
+    "true_peak_dbtp": -3.0,
+    "rms_dbfs": -20.9,
+    "lufs": -20.2,
+    "lra_lu": 15.3,
+    "attack_ms": 232.0,
+    "decay_ms": 13703.0,
+    "brightness_hz": 186,
+    "bandwidth_hz": 2560,
+    "noise_floor_dbfs": -36.2,
+    "flatness": 0.0,
+    "harmonic_ratio": 0.999,
+    "f0_hz": 58.1,
+    "onset_count": 4,
+    "onsets_per_s": 0.26,
+    "width": "side/mid -10 dB",
+    "digital_silence_frac": 0.0
+   },
+   "shape": "4 separate events, tonal, pitch ~58 Hz (Bb1) (attack 232 ms, decays in 13.7 s)",
+   "top_tags": [
+    {
+     "term": "a singing bowl",
+     "category": "chimes",
+     "z": 3.49,
+     "cosine": 0.252,
+     "verdict": "strong"
+    },
+    {
+     "term": "a sub bass drop",
+     "category": "impacts",
+     "z": 2.41,
+     "cosine": 0.225,
+     "verdict": "weak"
+    },
+    {
+     "term": "a deep cinematic boom",
+     "category": "impacts",
+     "z": 1.99,
+     "cosine": 0.17,
+     "verdict": "no match"
+    },
+    {
+     "term": "church bells",
+     "category": "chimes",
+     "z": 1.98,
+     "cosine": 0.185,
+     "verdict": "no match"
+    },
+    {
+     "term": "a cinematic hit with a long tail",
+     "category": "impacts",
+     "z": 1.84,
+     "cosine": 0.147,
+     "verdict": "no match"
+    },
+    {
+     "term": "an error buzz",
+     "category": "ui",
+     "z": 1.82,
+     "cosine": 0.176,
+     "verdict": "no match"
+    },
+    {
+     "term": "a success chime",
+     "category": "ui",
+     "z": 1.7,
+     "cosine": 0.242,
+     "verdict": "no match"
+    },
+    {
+     "term": "a rising riser building tension",
+     "category": "transitions",
+     "z": 1.67,
+     "cosine": 0.205,
+     "verdict": "no match"
+    }
+   ],
+   "music_hints": [
+    {
+     "term": "a warm analog synth pad",
+     "category": "instruments",
+     "z": 3.68,
+     "cosine": 0.318
+    },
+    {
+     "term": "ambient synth pad music",
+     "category": "music_genre",
+     "z": 2.73,
+     "cosine": 0.246
+    },
+    {
+     "term": "a deep sub bass",
+     "category": "instruments",
+     "z": 2.59,
+     "cosine": 0.249
+    },
+    {
+     "term": "minimal electronic music",
+     "category": "music_genre",
+     "z": 2.39,
+     "cosine": 0.305
+    },
+    {
+     "term": "an electric piano",
+     "category": "instruments",
+     "z": 2.38,
+     "cosine": 0.284
+    },
+    {
+     "term": "a plucked synth arpeggio",
+     "category": "instruments",
+     "z": 1.97,
+     "cosine": 0.265
+    },
+    {
+     "term": "a bass guitar",
+     "category": "instruments",
+     "z": 1.97,
+     "cosine": 0.218
+    },
+    {
+     "term": "dark and tense music",
+     "category": "music_mood",
+     "z": 1.87,
+     "cosine": 0.237
+    }
+   ],
+   "tags": {
+    "transitions": [
+     {
+      "term": "a rising riser building tension",
+      "z": 1.67,
+      "cosine": 0.205
+     },
+     {
+      "term": "a deep cinematic whoosh",
+      "z": 1.34,
+      "cosine": 0.139
+     },
+     {
+      "term": "an uplifter sweep",
+      "z": 0.95,
+      "cosine": 0.154
+     }
+    ],
+    "impacts": [
+     {
+      "term": "a sub bass drop",
+      "z": 2.41,
+      "cosine": 0.225
+     },
+     {
+      "term": "a deep cinematic boom",
+      "z": 1.99,
+      "cosine": 0.17
+     },
+     {
+      "term": "a cinematic hit with a long tail",
+      "z": 1.84,
+      "cosine": 0.147
+     }
+    ],
+    "ui": [
+     {
+      "term": "an error buzz",
+      "z": 1.82,
+      "cosine": 0.176
+     },
+     {
+      "term": "a success chime",
+      "z": 1.7,
+      "cosine": 0.242
+     },
+     {
+      "term": "a notification ding",
+      "z": 1.16,
+      "cosine": 0.16
+     }
+    ],
+    "keyboard": [
+     {
+      "term": "a deep thocky mechanical keyboard",
+      "z": -0.37,
+      "cosine": 0.09
+     },
+     {
+      "term": "an enter key press",
+      "z": -0.57,
+      "cosine": 0.094
+     },
+     {
+      "term": "a spacebar press",
+      "z": -0.69,
+      "cosine": 0.071
+     }
+    ],
+    "foley": [
+     {
+      "term": "a small object dropping on a table",
+      "z": 0.77,
+      "cosine": 0.104
+     },
+     {
+      "term": "footsteps on wood",
+      "z": 0.75,
+      "cosine": 0.053
+     },
+     {
+      "term": "a finger tapping on glass",
+      "z": 0.59,
+      "cosine": 0.125
+     }
+    ],
+    "water": [
+     {
+      "term": "being underwater",
+      "z": 0.85,
+      "cosine": 0.12
+     },
+     {
+      "term": "a liquid bloop",
+      "z": 0.16,
+      "cosine": 0.113
+     },
+     {
+      "term": "a stream flowing",
+      "z": -0.07,
+      "cosine": 0.079
+     }
+    ],
+    "nature": [
+     {
+      "term": "footsteps on grass",
+      "z": 1.26,
+      "cosine": 0.1
+     },
+     {
+      "term": "walking through dry leaves",
+      "z": 0.42,
+      "cosine": 0.067
+     },
+     {
+      "term": "insects buzzing",
+      "z": 0.41,
+      "cosine": 0.075
+     }
+    ],
+    "chimes": [
+     {
+      "term": "a singing bowl",
+      "z": 3.49,
+      "cosine": 0.252
+     },
+     {
+      "term": "church bells",
+      "z": 1.98,
+      "cosine": 0.185
+     },
+     {
+      "term": "a celesta note",
+      "z": 1.42,
+      "cosine": 0.222
+     }
+    ],
+    "ambience": [
+     {
+      "term": "an electrical hum",
+      "z": 1.11,
+      "cosine": 0.093
+     },
+     {
+      "term": "an airplane flying overhead",
+      "z": 0.74,
+      "cosine": 0.088
+     },
+     {
+      "term": "a gentle breeze in tall grass",
+      "z": 0.31,
+      "cosine": 0.051
+     }
+    ],
+    "everyday": [
+     {
+      "term": "a hammer hitting a nail",
+      "z": 1.13,
+      "cosine": 0.163
+     },
+     {
+      "term": "a helicopter flying overhead",
+      "z": 0.76,
+      "cosine": 0.114
+     },
+     {
+      "term": "a knock on a door",
+      "z": 0.71,
+      "cosine": 0.066
+     }
+    ],
+    "music_genre": [
+     {
+      "term": "ambient synth pad music",
+      "z": 2.73,
+      "cosine": 0.246
+     },
+     {
+      "term": "minimal electronic music",
+      "z": 2.39,
+      "cosine": 0.305
+     },
+     {
+      "term": "epic trailer music",
+      "z": 0.91,
+      "cosine": 0.182
+     }
+    ],
+    "music_mood": [
+     {
+      "term": "dark and tense music",
+      "z": 1.87,
+      "cosine": 0.237
+     },
+     {
+      "term": "sad and melancholic music",
+      "z": 1.77,
+      "cosine": 0.236
+     },
+     {
+      "term": "dreamy and ethereal music",
+      "z": 1.48,
+      "cosine": 0.186
+     }
+    ],
+    "instruments": [
+     {
+      "term": "a warm analog synth pad",
+      "z": 3.68,
+      "cosine": 0.318
+     },
+     {
+      "term": "a deep sub bass",
+      "z": 2.59,
+      "cosine": 0.249
+     },
+     {
+      "term": "an electric piano",
+      "z": 2.38,
+      "cosine": 0.284
+     }
+    ],
+    "voice": [
+     {
+      "term": "a voice-over narration",
+      "z": 0.86,
+      "cosine": 0.085
+     },
+     {
+      "term": "a man speaking",
+      "z": 0.27,
+      "cosine": -0.052
+     },
+     {
+      "term": "a baby crying",
+      "z": -0.12,
+      "cosine": -0.015
+     }
+    ],
+    "quality": [
+     {
+      "term": "a deep sound",
+      "z": 1.85,
+      "cosine": 0.216
+     },
+     {
+      "term": "a boomy sound",
+      "z": 1.61,
+      "cosine": 0.207
+     },
+     {
+      "term": "a long sound",
+      "z": 1.27,
+      "cosine": 0.203
+     }
+    ],
+    "production": [
+     {
+      "term": "a computer-generated electronic tone",
+      "z": 2.38,
+      "cosine": 0.239
+     },
+     {
+      "term": "a pure sine wave tone",
+      "z": 2.04,
+      "cosine": 0.213
+     },
+     {
+      "term": "a square wave chiptune blip",
+      "z": 2.02,
+      "cosine": 0.199
+     }
+    ]
+   },
+   "audioset": [
+    {
+     "label": "Music",
+     "p": 0.382
+    },
+    {
+     "label": "Synthesizer",
+     "p": 0.228
+    },
+    {
+     "label": "Musical instrument",
+     "p": 0.13
+    },
+    {
+     "label": "Singing bowl",
+     "p": 0.108
+    },
+    {
+     "label": "Keyboard (musical)",
+     "p": 0.107
+    }
+   ],
+   "character": [],
+   "summary": "15.50 s 4 separate events, tonal, pitch ~58 Hz (Bb1) (attack 232 ms, decays in 13.7 s). Sounds most like: a singing bowl (z +3.4), a sub bass drop (z +2.4), a deep cinematic boom (z +1.9) [clear reading]. Other readings: an error buzz (ui, z +1.8), a rising riser building tension (transitions, z +1.6). Unvalidated hint: a warm analog synth pad (z +3.6). AudioSet: Music 0.38, Synthesizer 0.23, Musical instrument 0.13. peak -3.0 dBFS, -20.2 LUFS, brightness 186 Hz, bandwidth 2.6 kHz, noise floor -36 dBFS, side/mid -10 dB."
+  }
+ }
+}

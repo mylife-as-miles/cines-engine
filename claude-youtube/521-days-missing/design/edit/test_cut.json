@@ -1,0 +1,129 @@
+{
+ "film": "521 Days Missing",
+ "name": "test_ch01",
+ "about": "The edit pipeline's proof, written by hand: chapter 01's first four lines. No stage of this film had a frame yet, so the plates are the last film's stand-ins (void_stage pool, divide, bags, cell_dawn; tim_desk monitor for the screen composite, the only one with corner pins). Not a cut of the film.",
+ "lines": {
+  "from": "01.01",
+  "to": "01.04"
+ },
+ "head": 0.6,
+ "holds": {},
+ "tail": 0.0,
+ "shots": [
+  {
+   "id": "t01-01",
+   "kind": "plate",
+   "file": "../prize-that-became-a-prison/frames/raw/void_stage/pool.png",
+   "move": {
+    "push": 4
+   },
+   "note": "the first shot: the date super in the dark top left",
+   "layers": [
+    {
+     "page": "type",
+     "mode": "super",
+     "t0": 0.3,
+     "until": "01.01@0.45",
+     "params": {
+      "a": "NOVEMBER 1, 2026",
+      "pos": "tl",
+      "y": 0.44,
+      "size": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "t01-02",
+   "at": "01.01@0.5",
+   "kind": "plate",
+   "file": "../prize-that-became-a-prison/frames/raw/void_stage/divide.png",
+   "move": {
+    "push": 2,
+    "drift": 2
+   },
+   "note": "the day counter between the two pools, landing on 'five hundred twenty-one days'",
+   "layers": [
+    {
+     "page": "type",
+     "mode": "counter",
+     "t0": 0.1,
+     "params": {
+      "to": 521,
+      "land": {
+       "at": "01.01@0.95"
+      },
+      "run": 2.0,
+      "pos": "c"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t01-03",
+   "at": "01.02@0.18",
+   "kind": "plate",
+   "file": "../prize-that-became-a-prison/frames/raw/void_stage/bags.png",
+   "move": {
+    "push": 3,
+    "tilt": -1
+   },
+   "note": "a canvas graphic with alpha over a plate: the amber link",
+   "layers": [
+    {
+     "page": "test_signal",
+     "mode": "link",
+     "at": "01.02@0.3",
+     "plan": {
+      "a": [
+       430,
+       330
+      ],
+      "b": [
+       1490,
+       300
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "t01-04",
+   "at": "01.03",
+   "kind": "plate",
+   "file": "../prize-that-became-a-prison/frames/raw/void_stage/cell_dawn.png",
+   "move": {
+    "push": 3,
+    "drift": -2
+   },
+   "note": "one large quiet word on 'Oregon'",
+   "layers": [
+    {
+     "page": "type",
+     "mode": "word",
+     "at": "01.03@0.64",
+     "params": {
+      "w": "OREGON",
+      "size": 112,
+      "pos": "cr"
+     }
+    }
+   ]
+  },
+  {
+   "id": "t01-05",
+   "at": "01.04",
+   "kind": "screen",
+   "file": "../prize-that-became-a-prison/frames/raw/tim_desk/monitor.png",
+   "move": {
+    "push": 4
+   },
+   "tex": {
+    "gfx": "test_signal",
+    "mode": "screen"
+   },
+   "tex_gain": 2.2,
+   "note": "a canvas page on a screen in a plate, through its corner pins, following the push"
+  }
+ ]
+}

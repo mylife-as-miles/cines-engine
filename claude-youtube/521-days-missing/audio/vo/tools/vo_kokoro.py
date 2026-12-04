@@ -16,7 +16,14 @@ from kokoro import KModel, KPipeline
 
 SR = 24000
 # Pronunciation hints in misaki's inline syntax [word](/phonemes/). "Baiyun" otherwise reads "BAY-yun".
-SAY = {'b': {'Baiyun': '[Baiyun](/bˌIjˈuːn/)'}, 'a': {'Baiyun': '[Baiyun](/bˌIjˈun/)'}}
+# 521 Days Missing: the G2P gives "Oregon" a full last vowel (OR-uh-gahn, ˈɔɹəɡˌɑn); people there say OR-ih-gun.
+# It gives "Boise" BOY-zee (bˈYzi); people there say BOY-see. Harmel, Huntington, Ontario, Logan Canyon, Garden City,
+# Among Us and FBI already read right (checked from the phonemes, 3 Dec 2026) and need no hint.
+# "allege": with the G2P's own əlˈɛʤ (one affricate symbol) am_michael drops the final -dge in 02_04 ("Prosecutors
+# are led. He..."). Spelling the affricate as d + ʒ gives the same sound with an audible burst (verifier, 3 Dec 2026).
+SAY = {'b': {'Baiyun': '[Baiyun](/bˌIjˈuːn/)'},
+       'a': {'Baiyun': '[Baiyun](/bˌIjˈun/)', 'Oregon': '[Oregon](/ˈɔɹɪɡən/)', 'Boise': '[Boise](/bˈYsi/)',
+             'allege': '[allege](/əlˈɛdʒ/)'}}
 
 
 def arg(name, default=None):

@@ -1,0 +1,371 @@
+{
+ "film": "521 Days Missing",
+ "about": "Every bed, effect and silence on the film's voice clock, by chapter and line id (anchors as tools/assemble.py writes them: '03.02', '03.02@0.45', '03.02$', '03.02h', +/- seconds). audio/tools/mix.py reads this file and audio/score/placements.json. Levels are pre-master LUFS with the narration at -18 LUFS (so a bed at -42 sits 24 dB under the voice); the master moves everything together to -14 LUFS. audio/SOUND_PLAN.md is the readable form.",
+ "clock": {
+  "head": 1.0,
+  "tail": 12.0,
+  "tail_proof": 3.0,
+  "end_fade_proof": 2.5,
+  "holds": {
+   "02.07": 0.5,
+   "03.02": 0.8,
+   "03.03": 0.8,
+   "06.07": 1.5,
+   "07.01": 0.6,
+   "07.02": 0.6,
+   "09.05": 2.0,
+   "12.05": 1.05
+  },
+  "holds_note": "The holds the sound asks the cut for, after each line's own 0.45 s pause (tools/assemble.py 'holds'). 02.07: the half beat after 'gone'. 03.02, 03.03: space after each allegation. 06.07: the held silence at 'could not leave'. 07.01, 07.02: one clean beat for each hand-off. 09.05: room for the swell to start after 'brought to safety'. 12.05: 0.45 + 1.05 = 1.5 s of silence before the last two sentences. tail 12 s: the last note's natural decay. The mixer uses these only until design/edit/EDL.json exists; then the cut's own holds rule, and the editor should copy these into design/edit/cut.json."
+ },
+ "mix": {
+  "narration_lufs": -18.0,
+  "score_gain_db": 8.5,
+  "duck_db": 16.5,
+  "duck_down_s": 0.8,
+  "duck_up_s": 1.2,
+  "lookahead_s": 0.25,
+  "merge_gap_s": 0.8,
+  "bed_duck_db": 3.0,
+  "bed_xfade_s": 0.4,
+  "loop_xfade_s": 2.0,
+  "air_floor_lufs": -60.0,
+  "lufs": -14.0,
+  "tp_max_wav": -2.0,
+  "tp_max_aac": -1.5,
+  "end_fade_s": 0.0,
+  "note": "The last film's accepted v3.7 settings (tools/v3_7/make_cut_v3_7.py, cut_v3_7.json sound.v35): the score raised 8.5 dB and ducked 16.5 dB under the voice, 0.8 s down and 1.2 s up, so it sits about 8 dB lower under a line than between lines and moves slowly; beds 3 dB under the voice; no digital silence anywhere (the author's no_digital). The film ends on the last note's own decay, so no end fade."
+ },
+ "bed_mode": "script",
+ "stage_beds": {
+  "call_room": "amb_meeting_room",
+  "lake_town": "amb_lake_dusk",
+  "canyon_river": "amb_canyon_river",
+  "girl_room": "amb_house_night",
+  "basement_room": "amb_basement_hum",
+  "gamer_room": "amb_bedroom_fan",
+  "search_desk": "amb_office_night",
+  "desert_road": "amb_desert_wind",
+  "house_exterior": "amb_desert_wind",
+  "courtroom": "amb_courtroom",
+  "game_table": null
+ },
+ "stage_bed_lufs": {
+  "amb_meeting_room": -44,
+  "amb_lake_dusk": -40,
+  "amb_canyon_river": -38,
+  "amb_house_night": -46,
+  "amb_basement_hum": -44,
+  "amb_bedroom_fan": -44,
+  "amb_office_night": -45,
+  "amb_desert_wind": -42,
+  "amb_courtroom": -45
+ },
+ "beds": [
+  {
+   "id": "B01",
+   "chapter": "01",
+   "sound": "amb_meeting_room",
+   "from": "01.01-1.0",
+   "to": "02.01",
+   "lufs": -44,
+   "place": "call_room",
+   "why": "muted room tone: the field office's room on the night of the call (the script: 'muted room tone')"
+  },
+  {
+   "id": "B02a",
+   "chapter": "02",
+   "sound": "amb_lake_dusk",
+   "from": "02.01",
+   "to": "02.02",
+   "lufs": -40,
+   "place": "lake_town",
+   "why": "May 29, 2025, Garden City: the lake shore at dusk"
+  },
+  {
+   "id": "B02b",
+   "chapter": "02",
+   "sound": "amb_house_night",
+   "from": "02.02",
+   "to": "02.06",
+   "lufs": -46,
+   "place": "girl_room",
+   "why": "a phone that goes silent, belongings left behind: the family house, near silence and the clock"
+  },
+  {
+   "id": "B02c",
+   "chapter": "02",
+   "sound": "amb_canyon_river",
+   "from": "02.06",
+   "to": "02.08",
+   "lufs": -38,
+   "place": "canyon_river",
+   "why": "Logan Canyon: the river the phone went into; it carries on through the half beat after 'gone'"
+  },
+  {
+   "id": "B02d",
+   "chapter": "02",
+   "sound": "amb_desert_wind",
+   "from": "02.08",
+   "to": "03.02@0.4",
+   "lufs": -43,
+   "place": "desert_road / house_exterior",
+   "why": "the vehicle continued toward Oregon; the house in the high desert at night"
+  },
+  {
+   "id": "B03a",
+   "chapter": "03",
+   "sound": "amb_basement_hum",
+   "from": "03.02@0.4",
+   "to": "03.05",
+   "lufs": -45,
+   "place": "basement_room",
+   "why": "isolated inside the home, including the basement; the allegations sit on this hum alone"
+  },
+  {
+   "id": "B03b",
+   "chapter": "03",
+   "sound": "amb_desert_wind",
+   "from": "03.05",
+   "to": "03.07",
+   "lufs": -43,
+   "place": "house_exterior",
+   "why": "the distance: a place nobody could locate"
+  },
+  {
+   "id": "B03c",
+   "chapter": "03",
+   "sound": "amb_house_night",
+   "from": "03.07",
+   "to": "03.08",
+   "lufs": -46,
+   "place": "girl_room",
+   "why": "A week. A month. Then a year: the kept room"
+  },
+  {
+   "id": "B03d",
+   "chapter": "03-04",
+   "sound": "amb_office_night",
+   "from": "03.08",
+   "to": "04.04",
+   "lufs": -45,
+   "place": "search_desk",
+   "why": "the search had not stopped: the sheriff's office at night, the FBI's leads"
+  },
+  {
+   "id": "B04a",
+   "chapter": "04",
+   "sound": "amb_house_night",
+   "from": "04.04",
+   "to": "04.05",
+   "lufs": -46,
+   "place": "girl_room",
+   "why": "on one side, investigators and family still searching"
+  },
+  {
+   "id": "B04b",
+   "chapter": "04-05",
+   "sound": "amb_basement_hum",
+   "from": "04.05",
+   "to": "06.01",
+   "lufs": -44,
+   "place": "basement_room",
+   "why": "on the other, a teenager who believes the search has ended; the phone with no cell service"
+  },
+  {
+   "id": "B06a",
+   "chapter": "06",
+   "sound": null,
+   "from": "06.01",
+   "to": "06.02",
+   "lufs": -60,
+   "place": "game_table",
+   "why": "the abstract game table in black space: no room, the score and the air floor"
+  },
+  {
+   "id": "B06b",
+   "chapter": "06-07",
+   "sound": "amb_bedroom_fan",
+   "from": "06.02",
+   "to": "07.03",
+   "lufs": -44,
+   "place": "gamer_room",
+   "why": "the other young player's desk at night: a computer fan; through the disclosure and the hand-off to a parent"
+  },
+  {
+   "id": "B07a",
+   "chapter": "07",
+   "sound": null,
+   "from": "07.03",
+   "to": "07.07",
+   "lufs": -60,
+   "place": "game_table / the chain",
+   "why": "the chain of links: no room"
+  },
+  {
+   "id": "B07b",
+   "chapter": "07",
+   "sound": "amb_office_night",
+   "from": "07.07",
+   "to": "07.08",
+   "lufs": -45,
+   "place": "search_desk",
+   "why": "the FBI receiving a tip"
+  },
+  {
+   "id": "B07c",
+   "chapter": "07-08",
+   "sound": "amb_meeting_room",
+   "from": "07.08",
+   "to": "08.05",
+   "lufs": -44,
+   "place": "call_room",
+   "why": "investigators listened to a call; under the most sensitive allegations the score goes and this room is all there is"
+  },
+  {
+   "id": "B08a",
+   "chapter": "08",
+   "sound": "amb_office_night",
+   "from": "08.05",
+   "to": "08.06",
+   "lufs": -45,
+   "place": "search_desk",
+   "why": "for months, leads that went nowhere visible"
+  },
+  {
+   "id": "B08b",
+   "chapter": "08",
+   "sound": "amb_meeting_room",
+   "from": "08.06",
+   "to": "08.09",
+   "lufs": -44,
+   "place": "call_room",
+   "why": "direct contact; a reason to act"
+  },
+  {
+   "id": "B08c",
+   "chapter": "08-09",
+   "sound": "amb_desert_wind",
+   "from": "08.09",
+   "to": "10.01",
+   "lufs": -43,
+   "place": "desert_road / house_exterior (afternoon)",
+   "why": "officers went to Huntington; the house in daylight, the traffic stop; the wind stays low under the swell"
+  },
+  {
+   "id": "B10",
+   "chapter": "10",
+   "sound": "amb_courtroom",
+   "from": "10.01",
+   "to": "11.01",
+   "lufs": -45,
+   "place": "courtroom",
+   "why": "the court record: an empty courtroom's air"
+  },
+  {
+   "id": "B11",
+   "chapter": "11",
+   "sound": null,
+   "from": "11.01",
+   "to": "12.01",
+   "lufs": -60,
+   "place": "game_table / the chain",
+   "why": "the linked chain, all nodes lit: no room, the piano and the air floor"
+  },
+  {
+   "id": "B12a",
+   "chapter": "12",
+   "sound": "amb_house_night",
+   "from": "12.01",
+   "to": "12.04",
+   "lufs": -46,
+   "place": "girl_room",
+   "why": "five hundred and twenty-one days: the kept room, the clock again"
+  },
+  {
+   "id": "B12b",
+   "chapter": "12",
+   "sound": "amb_lake_dusk",
+   "from": "12.04",
+   "to": "end",
+   "lufs": -41,
+   "place": "lake_town (sunrise)",
+   "why": "found alive: the lake at first light, through the silence and the last note"
+  }
+ ],
+ "effects": [
+  {
+   "id": "E02b",
+   "chapter": "02",
+   "sound": "sfx_car_pass",
+   "at": "02.08@0.05",
+   "peak_db": -28,
+   "why": "the vehicle continued toward Oregon: one car, far off, passing and gone (it stands for him; nothing closer)"
+  },
+  {
+   "id": "E09",
+   "chapter": "09",
+   "sound": "sfx_gravel_arrive",
+   "at": "09.01@0.2",
+   "peak_db": -30,
+   "why": "patrol cars rolling to a stop on the gravel shoulder, engines idling: the arrival, not a breach"
+  }
+ ],
+ "silences": [
+  {
+   "id": "S06",
+   "chapter": "06",
+   "at": "06.07$",
+   "to": "06.08",
+   "kind": "room",
+   "why": "the held silence at the disclosure that she could not leave: the score stops (placements.json), the room drops 6 dB, nothing else"
+  },
+  {
+   "id": "S12",
+   "chapter": "12",
+   "at": "12.05$",
+   "to": "12.06",
+   "kind": "room",
+   "why": "1.5 s of silence before the last two sentences: the lake's air only, 6 dB down"
+  }
+ ],
+ "never": [
+  "No fake radio, 911, call or video-call audio; no recreated voices; no notification, message or ringtone sounds presented as real (the phone, the game and the call are silent).",
+  "No splash for the phone in the river, no door breach, no gavel, no sirens, no impacts or stingers on any reference to abuse.",
+  "No game sounds: the game is never made to sound like anything.",
+  "Never two effects within 150 ms; about one effect every three minutes."
+ ],
+ "not_placed": [
+  {
+   "id": "E02a",
+   "chapter": "02",
+   "sound": "sfx_clock_tick",
+   "at": "02.02@0.15",
+   "peak_db": -34,
+   "kind": "bed",
+   "until": "02.06",
+   "why": "the ordinary details that suddenly become unbearable: a clock in the kept room (a bed, placed as a loop below)",
+   "why_not": "the clock: the score's ticking texture is chapter 2's ticking; two tickings fought, and in chapter 12 it would flam against the piano's 60 bpm"
+  },
+  {
+   "id": "E10",
+   "chapter": "10",
+   "sound": "sfx_door_far",
+   "at": "10.02@0.05",
+   "peak_db": -30,
+   "why": "his initial appearance in federal court: a far door in an empty courtroom, no gavel",
+   "why_not": "the door: all three Stable Audio takes read as a hit (drum, gunshot, explosion)"
+  },
+  {
+   "id": "E12",
+   "chapter": "12",
+   "sound": "sfx_clock_tick",
+   "at": "12.01",
+   "peak_db": -35,
+   "kind": "bed",
+   "until": "12.03$",
+   "why": "the clock from chapter 2's kept room, back under 'Five hundred and twenty-one days', stopping before the lake",
+   "why_not": "the clock: the score's ticking texture is chapter 2's ticking; two tickings fought, and in chapter 12 it would flam against the piano's 60 bpm"
+  }
+ ]
+}
