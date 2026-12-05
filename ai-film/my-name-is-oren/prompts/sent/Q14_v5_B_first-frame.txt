@@ -2,9 +2,7 @@
 
 ## MY NAME IS OREN — Q14 · TAKE B · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON
 
-(DRAFT: rewritten from take A's last frame as it comes back, before it is shown and sent.)
-
-References: @Image 1 — first frame: the last frame of take A: the low wide from the kerb, Oren and Helena on the low red-brick wall under the laundrette window, Oren turned to her, Helena's head bowed and her eyes lifted to him, her boot's toe against the paper bag between his feet
+References: @Image 1 — first frame: the last frame of take A: the low wide from the kerb, Oren and Helena sitting side by side on the low red-brick wall under the laundrette's big window, turned to each other and looking at each other, both mouths closed; Oren just left of centre, his hands resting on his knees; Helena just right of centre, her hands clasped between her knees; the brown paper carrier bag standing on the paving in front of Oren's legs, and Helena's right boot, the one on the left of the picture, resting against the bag's right side
 
 First-frame mode · 14 s · 1 shot · 16:9 · photoreal live action · two speakers · no music
 
@@ -23,7 +21,7 @@ She lets him try, asks for the one assurance she has learned to ask for, gets a 
 
 **Location / environment continuity** — exactly @Image 1: the laundrette's big window in its dark green frame across the upper half, the dryers lit warm behind the glass; the low red-brick wall across the middle; the tall dark green door at the right edge; the damp paving and the kerb across the bottom. Overcast early afternoon.
 
-**Props and temporal state** — the brown paper carrier bag exactly as @Image 1, standing between Oren's feet, her boot's toe resting against its bottom right corner. It does not move.
+**Props and temporal state** — the brown paper carrier bag exactly as @Image 1: standing upright on the paving in front of Oren's legs, its twisted paper handles up, the dark grease stain at its bottom right corner, Helena's right boot resting against its right side, low, beside the stain. The bag and her boot do not move.
 
 ---
 
@@ -62,7 +60,7 @@ The shot opens exactly on @Image 1, the same framing, and holds that framing to 
 ### SHOT 1
 **[TIME]** 0.0–14.0 s
 **[CAM]** the view of @Image 1: the low wide from the kerb, square to the shopfront; one fixed camera, planted at the kerb. The window, the wall, the green door, the bag and the kerb stay exactly where they are in the frame from the first frame to the last.
-**[BLOCK]** Exactly as @Image 1: Oren just left of centre turned to her, Helena just right of centre, the bag between his feet against her boot's toe.
+**[BLOCK]** Exactly as @Image 1: Oren on the wall just left of centre, turned to her; Helena close on his left, just right of centre, turned to him; the bag on the paving in front of his legs with her right boot against it: the three of them a small triangle in the middle of the frame. Their hands stay where they are: his on his knees, hers clasped between her knees.
 **[ACT]** For the first second they hold each other's look; behind the glass the dryer drum keeps turning. At about 1 s Helena speaks, her eyes on him, and only her mouth moves: "You can ask." A short beat. "No promise?" — guarded, the question rising only a little. At about 4 s Oren answers, and only his mouth moves: "No. I cannot approve the appeal." — plainly, calm and even. At about 7 s the corner of Helena's mouth nearer us lifts a little into a small closed half-smile, her eyes still on him, and at about 7.5 s she says, dry and level: "Good. I don't need another congratulations before anything's happened." At about 12.5 s, her lips closed, she looks down at the bag again; Oren keeps his eyes on her, his lips closed. Both still to the end.
 **[DIALOGUE] / V.O.** HELENA: "You can ask. No promise?" — dry, guarded. OREN: "No. I cannot approve the appeal." — plain, at once. HELENA: "Good. I don't need another congratulations before anything's happened." — dry, the one-sided smile.
 **[SFX]** the street bed; the dryers' hum; far footsteps.
