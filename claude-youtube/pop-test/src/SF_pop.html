@@ -112,7 +112,7 @@ function LAY(){
   const P=POPW.dining(DUM,dinOpts(0)),A=P.anchors,tb=A.table;
   const L={seat:{},plate:{},floor:P.floorY};
   ORDER.forEach((n,i)=>{L.seat[n]=A.seats[i];L.plate[n]=A.plates[i].x;});
-  L.TT=(tb.back!=null?tb.back*DK+DYO:tb.y-34*DK); // back edge of the tabletop
+  L.TT=tb.back==null?tb.y-34*DK:(tb.back>tb.y-60*DK?tb.back:tb.back*DK+DYO); // back edge of the tabletop (output px or design units)
   L.TF=tb.y;                                      // front edge
   L.FB=tb.y+tb.h;                                 // bottom of the table's face
   L.PY=L.TF-6;                                    // plates and hands sit here

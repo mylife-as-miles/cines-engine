@@ -1477,399 +1477,796 @@
  },
  "fade_1": {
   "ranking": [
-   "magic_fall",
+   "dash_air",
+   "soft_down",
    "air_fall",
-   "shimmer_air",
+   "deflate",
+   "rev_swell",
+   "swoosh_out",
    "teleport_out",
-   "shimmer",
+   "shimmer_air",
+   "zip_down",
+   "close_drop",
    "heal_rev",
-   "close_drop"
+   "magic_fall",
+   "shimmer"
   ],
   "candidates": {
    "shimmer": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.002,
-    "z": 0.18,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0,
+    "z": -0.48,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.517,
+     "a doorbell": 0.593,
      "a phone notification": 0.003,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.478
+     "a chime": 0.403,
+     "a person sighing": 0.0,
+     "a door creaking": 0.001
     },
     "pass": false,
     "sounds_like": [
      "a success chime",
      "crisp hi-hats",
      "a triangle hit"
-    ]
+    ],
+    "not_a_bell": false
    },
    "teleport_out": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.003,
-    "z": 0.27,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.089,
+    "z": 0.97,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.06,
-     "a phone notification": 0.001,
-     "a whoosh of air": 0.934,
-     "a synthesizer pad": 0.001,
-     "an error beep": 0.002
+     "a doorbell": 0.875,
+     "a phone notification": 0.012,
+     "a chime": 0.023,
+     "a person sighing": 0.0,
+     "a door creaking": 0.001
     },
     "pass": false,
     "sounds_like": [
      "a fast whoosh",
      "a whip pan transition",
      "a quick swipe"
-    ]
+    ],
+    "not_a_bell": false
    },
    "shimmer_air": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.03,
-    "z": 0.84,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.056,
+    "z": 0.85,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.043,
-     "a phone notification": 0.001,
-     "a whoosh of air": 0.052,
-     "a synthesizer pad": 0.001,
-     "an error beep": 0.874
+     "a doorbell": 0.615,
+     "a phone notification": 0.02,
+     "a chime": 0.306,
+     "a person sighing": 0.0,
+     "a door creaking": 0.003
     },
     "pass": false,
     "sounds_like": [
      "a snare hit",
      "a snare roll",
      "crisp hi-hats"
-    ]
+    ],
+    "not_a_bell": false
    },
    "heal_rev": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.001,
-    "z": 1.01,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0,
+    "z": 0.01,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.002,
-     "a phone notification": 0.0,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.996,
-     "an error beep": 0.002
+     "a doorbell": 0.354,
+     "a phone notification": 0.011,
+     "a chime": 0.632,
+     "a person sighing": 0.001,
+     "a door creaking": 0.002
     },
     "pass": false,
     "sounds_like": [
      "a warm analog synth pad",
      "a reverse cymbal swell",
      "a success chime"
-    ]
+    ],
+    "not_a_bell": false
    },
    "close_drop": {
-    "query": "something softly vanishing, a gentle falling magical sound",
+    "query": "a soft falling whoosh, like air let out of something",
     "p": 0,
-    "z": -0.13,
+    "z": 0.83,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.997,
-     "a phone notification": 0.002,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.001
+     "a doorbell": 0.48,
+     "a phone notification": 0.001,
+     "a chime": 0.519,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
     "pass": false,
     "sounds_like": [
      "a kalimba note",
      "a marimba",
      "a glissando on bar chimes"
-    ]
+    ],
+    "not_a_bell": false
    },
    "magic_fall": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.552,
-    "z": 1.76,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0,
+    "z": -0.13,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.438,
-     "a phone notification": 0.009,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.001,
-     "an error beep": 0.001
+     "a doorbell": 0.005,
+     "a phone notification": 0.0,
+     "a chime": 0.995,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
     "pass": false,
     "sounds_like": [
      "a magic sparkle chime",
      "a glissando on bar chimes",
      "a success chime"
-    ]
+    ],
+    "not_a_bell": false
    },
    "air_fall": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.065,
-    "z": 1.4,
-    "verdict": "no match",
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.987,
+    "z": 2.05,
+    "verdict": "weak",
     "alts": {
-     "a doorbell": 0.001,
+     "a doorbell": 0.01,
      "a phone notification": 0.0,
-     "a whoosh of air": 0.9,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.035
+     "a chime": 0.002,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
-    "pass": false,
+    "pass": true,
     "sounds_like": [
      "an explosion",
      "a fast whoosh",
      "a snare roll"
-    ]
+    ],
+    "not_a_bell": true
+   },
+   "swoosh_out": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.163,
+    "z": 0.57,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.522,
+     "a phone notification": 0.013,
+     "a chime": 0.051,
+     "a person sighing": 0.002,
+     "a door creaking": 0.25
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a wooden block hit"
+    ],
+    "not_a_bell": false
+   },
+   "dash_air": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.998,
+    "z": 1.88,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.0,
+     "a phone notification": 0.0,
+     "a chime": 0.001,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a snare hit",
+     "a fast whoosh"
+    ],
+    "not_a_bell": true
+   },
+   "deflate": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.978,
+    "z": 1.51,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.003,
+     "a phone notification": 0.0,
+     "a chime": 0.004,
+     "a person sighing": 0.002,
+     "a door creaking": 0.014
+    },
+    "pass": true,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a snare hit",
+     "a snare roll"
+    ],
+    "not_a_bell": true
+   },
+   "soft_down": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.994,
+    "z": 1.51,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.005,
+     "a phone notification": 0.0,
+     "a chime": 0.001,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a downlifter falling sweep",
+     "a deep cinematic whoosh"
+    ],
+    "not_a_bell": true
+   },
+   "rev_swell": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.916,
+    "z": 1.56,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.021,
+     "a phone notification": 0.001,
+     "a chime": 0.009,
+     "a person sighing": 0.002,
+     "a door creaking": 0.05
+    },
+    "pass": true,
+    "sounds_like": [
+     "a gust of wind rushing past",
+     "a downlifter falling sweep",
+     "a reverse cymbal swell"
+    ],
+    "not_a_bell": true
+   },
+   "zip_down": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.027,
+    "z": 0.64,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.164,
+     "a phone notification": 0.004,
+     "a chime": 0.001,
+     "a person sighing": 0.0,
+     "a door creaking": 0.804
+    },
+    "pass": false,
+    "sounds_like": [
+     "an error buzz",
+     "a snare roll",
+     "a man shouting"
+    ],
+    "not_a_bell": false
    }
   }
  },
  "fade_2": {
   "ranking": [
-   "magic_fall",
+   "dash_air",
+   "rev_swell",
+   "soft_down",
    "air_fall",
-   "teleport_out",
+   "deflate",
    "shimmer_air",
+   "zip_down",
+   "swoosh_out",
+   "teleport_out",
    "shimmer",
-   "close_drop"
+   "close_drop",
+   "magic_fall"
   ],
   "candidates": {
    "shimmer": {
-    "query": "something softly vanishing, a gentle falling magical sound",
+    "query": "a soft falling whoosh, like air let out of something",
     "p": 0.001,
-    "z": 0.46,
+    "z": 0.29,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.095,
-     "a phone notification": 0.001,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.902
+     "a doorbell": 0.857,
+     "a phone notification": 0.01,
+     "a chime": 0.128,
+     "a person sighing": 0.0,
+     "a door creaking": 0.004
     },
     "pass": false,
     "sounds_like": [
      "a success chime",
      "an error buzz",
      "a snare hit"
-    ]
+    ],
+    "not_a_bell": false
    },
    "teleport_out": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.012,
-    "z": 0.65,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.081,
+    "z": 0.87,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.04,
-     "a phone notification": 0.0,
-     "a whoosh of air": 0.948,
-     "a synthesizer pad": 0.001,
-     "an error beep": 0.0
+     "a doorbell": 0.865,
+     "a phone notification": 0.006,
+     "a chime": 0.046,
+     "a person sighing": 0.0,
+     "a door creaking": 0.002
     },
     "pass": false,
     "sounds_like": [
      "a whip pan transition",
      "a fast whoosh",
      "a reverse cymbal swell"
-    ]
+    ],
+    "not_a_bell": false
    },
    "shimmer_air": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.003,
-    "z": 0.13,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.649,
+    "z": 1.03,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.004,
-     "a phone notification": 0.0,
-     "a whoosh of air": 0.055,
-     "a synthesizer pad": 0.001,
-     "an error beep": 0.937
+     "a doorbell": 0.311,
+     "a phone notification": 0.006,
+     "a chime": 0.016,
+     "a person sighing": 0.001,
+     "a door creaking": 0.018
     },
     "pass": false,
     "sounds_like": [
      "a snare hit",
      "a snare roll",
      "an error buzz"
-    ]
+    ],
+    "not_a_bell": false
    },
    "close_drop": {
-    "query": "something softly vanishing, a gentle falling magical sound",
+    "query": "a soft falling whoosh, like air let out of something",
     "p": 0,
-    "z": -0.33,
+    "z": 1.09,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.952,
+     "a doorbell": 0.934,
      "a phone notification": 0.001,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.046
+     "a chime": 0.064,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
     "pass": false,
     "sounds_like": [
      "a kalimba note",
      "a glass ting",
      "a success chime"
-    ]
+    ],
+    "not_a_bell": false
    },
    "magic_fall": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.148,
-    "z": 1.46,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0,
+    "z": -0.19,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.812,
-     "a phone notification": 0.035,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.003,
-     "an error beep": 0.002
+     "a doorbell": 0.02,
+     "a phone notification": 0.001,
+     "a chime": 0.979,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
     "pass": false,
     "sounds_like": [
      "a magic sparkle chime",
      "a success chime",
      "a glissando on bar chimes"
-    ]
+    ],
+    "not_a_bell": false
    },
    "air_fall": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.038,
-    "z": 1.32,
-    "verdict": "no match",
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.987,
+    "z": 2.03,
+    "verdict": "weak",
     "alts": {
-     "a doorbell": 0.001,
+     "a doorbell": 0.01,
      "a phone notification": 0.0,
-     "a whoosh of air": 0.944,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.017
+     "a chime": 0.003,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
-    "pass": false,
+    "pass": true,
     "sounds_like": [
      "an explosion",
      "a snare roll",
      "a fast whoosh"
-    ]
+    ],
+    "not_a_bell": true
+   },
+   "swoosh_out": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.214,
+    "z": 1.02,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.634,
+     "a phone notification": 0.005,
+     "a chime": 0.064,
+     "a person sighing": 0.001,
+     "a door creaking": 0.081
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a fast whoosh"
+    ],
+    "not_a_bell": false
+   },
+   "dash_air": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.999,
+    "z": 2.0,
+    "verdict": "weak",
+    "alts": {
+     "a doorbell": 0.0,
+     "a phone notification": 0.0,
+     "a chime": 0.001,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a fast whoosh",
+     "a snare hit"
+    ],
+    "not_a_bell": true
+   },
+   "deflate": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.985,
+    "z": 1.6,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.002,
+     "a phone notification": 0.0,
+     "a chime": 0.004,
+     "a person sighing": 0.001,
+     "a door creaking": 0.008
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "crisp hi-hats",
+     "a snare roll"
+    ],
+    "not_a_bell": true
+   },
+   "soft_down": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.993,
+    "z": 1.63,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.006,
+     "a phone notification": 0.0,
+     "a chime": 0.001,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a deep cinematic whoosh",
+     "a downlifter falling sweep"
+    ],
+    "not_a_bell": true
+   },
+   "rev_swell": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.996,
+    "z": 2.42,
+    "verdict": "weak",
+    "alts": {
+     "a doorbell": 0.0,
+     "a phone notification": 0.0,
+     "a chime": 0.0,
+     "a person sighing": 0.002,
+     "a door creaking": 0.002
+    },
+    "pass": true,
+    "sounds_like": [
+     "a gust of wind rushing past",
+     "a fast whoosh",
+     "a swoosh passing by"
+    ],
+    "not_a_bell": true
+   },
+   "zip_down": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.476,
+    "z": 1.1,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.203,
+     "a phone notification": 0.029,
+     "a chime": 0.001,
+     "a person sighing": 0.002,
+     "a door creaking": 0.288
+    },
+    "pass": false,
+    "sounds_like": [
+     "an error buzz",
+     "a punchy kick drum pattern",
+     "a cat meowing"
+    ],
+    "not_a_bell": false
    }
   }
  },
  "fade_3": {
   "ranking": [
-   "magic_fall",
+   "soft_down",
+   "rev_swell",
+   "dash_air",
+   "deflate",
    "air_fall",
-   "shimmer",
+   "swoosh_out",
    "shimmer_air",
+   "zip_down",
    "teleport_out",
-   "close_drop"
+   "shimmer",
+   "close_drop",
+   "magic_fall"
   ],
   "candidates": {
    "shimmer": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.055,
-    "z": 1.03,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.105,
+    "z": 1.08,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.049,
-     "a phone notification": 0.0,
-     "a whoosh of air": 0.001,
-     "a synthesizer pad": 0.001,
-     "an error beep": 0.894
+     "a doorbell": 0.651,
+     "a phone notification": 0.004,
+     "a chime": 0.149,
+     "a person sighing": 0.0,
+     "a door creaking": 0.09
     },
     "pass": false,
     "sounds_like": [
      "a snare roll",
      "a snare hit",
      "an error buzz"
-    ]
+    ],
+    "not_a_bell": false
    },
    "teleport_out": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.008,
-    "z": 0.7,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.244,
+    "z": 0.92,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.007,
-     "a phone notification": 0.0,
-     "a whoosh of air": 0.984,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.0
+     "a doorbell": 0.696,
+     "a phone notification": 0.02,
+     "a chime": 0.033,
+     "a person sighing": 0.0,
+     "a door creaking": 0.008
     },
     "pass": false,
     "sounds_like": [
      "a fast whoosh",
      "a whip pan transition",
      "a reverse cymbal swell"
-    ]
+    ],
+    "not_a_bell": false
    },
    "shimmer_air": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.03,
-    "z": 0.89,
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.933,
+    "z": 1.71,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.002,
-     "a phone notification": 0.0,
-     "a whoosh of air": 0.677,
-     "a synthesizer pad": 0.002,
-     "an error beep": 0.289
+     "a doorbell": 0.027,
+     "a phone notification": 0.001,
+     "a chime": 0.037,
+     "a person sighing": 0.0,
+     "a door creaking": 0.002
     },
-    "pass": false,
+    "pass": true,
     "sounds_like": [
      "a snare roll",
      "crisp hi-hats",
      "a snare hit"
-    ]
+    ],
+    "not_a_bell": true
    },
    "close_drop": {
-    "query": "something softly vanishing, a gentle falling magical sound",
+    "query": "a soft falling whoosh, like air let out of something",
     "p": 0,
-    "z": -0.35,
+    "z": 0.13,
     "verdict": "no match",
     "alts": {
-     "a doorbell": 0.999,
+     "a doorbell": 0.982,
      "a phone notification": 0.0,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.001
+     "a chime": 0.017,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
     "pass": false,
     "sounds_like": [
      "a kalimba note",
      "a doorbell",
      "a success chime"
-    ]
+    ],
+    "not_a_bell": false
    },
    "magic_fall": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.366,
-    "z": 2.03,
-    "verdict": "weak",
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0,
+    "z": -0.26,
+    "verdict": "no match",
     "alts": {
-     "a doorbell": 0.518,
-     "a phone notification": 0.114,
-     "a whoosh of air": 0.0,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.001
+     "a doorbell": 0.123,
+     "a phone notification": 0.027,
+     "a chime": 0.85,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
     "pass": false,
     "sounds_like": [
      "a success chime",
      "a magic sparkle chime",
      "a glissando on bar chimes"
-    ]
+    ],
+    "not_a_bell": false
    },
    "air_fall": {
-    "query": "something softly vanishing, a gentle falling magical sound",
-    "p": 0.086,
-    "z": 1.42,
-    "verdict": "no match",
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.981,
+    "z": 2.03,
+    "verdict": "weak",
     "alts": {
-     "a doorbell": 0.002,
+     "a doorbell": 0.014,
      "a phone notification": 0.0,
-     "a whoosh of air": 0.881,
-     "a synthesizer pad": 0.0,
-     "an error beep": 0.031
+     "a chime": 0.005,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
     },
-    "pass": false,
+    "pass": true,
     "sounds_like": [
      "a fast whoosh",
      "an explosion",
      "a snare roll"
-    ]
+    ],
+    "not_a_bell": true
+   },
+   "swoosh_out": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.945,
+    "z": 1.68,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.025,
+     "a phone notification": 0.003,
+     "a chime": 0.003,
+     "a person sighing": 0.0,
+     "a door creaking": 0.024
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a swoosh passing by",
+     "an error buzz"
+    ],
+    "not_a_bell": true
+   },
+   "dash_air": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.996,
+    "z": 1.72,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.001,
+     "a phone notification": 0.0,
+     "a chime": 0.003,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a snare roll",
+     "a snare hit"
+    ],
+    "not_a_bell": true
+   },
+   "deflate": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.995,
+    "z": 1.66,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.001,
+     "a phone notification": 0.0,
+     "a chime": 0.001,
+     "a person sighing": 0.0,
+     "a door creaking": 0.003
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a fast whoosh",
+     "a snare roll"
+    ],
+    "not_a_bell": true
+   },
+   "soft_down": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.998,
+    "z": 1.74,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.001,
+     "a phone notification": 0.0,
+     "a chime": 0.001,
+     "a person sighing": 0.0,
+     "a door creaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a deep cinematic whoosh",
+     "a downlifter falling sweep"
+    ],
+    "not_a_bell": true
+   },
+   "rev_swell": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.997,
+    "z": 2.14,
+    "verdict": "weak",
+    "alts": {
+     "a doorbell": 0.0,
+     "a phone notification": 0.0,
+     "a chime": 0.0,
+     "a person sighing": 0.0,
+     "a door creaking": 0.002
+    },
+    "pass": true,
+    "sounds_like": [
+     "a downlifter falling sweep",
+     "a gust of wind rushing past",
+     "a fast whoosh"
+    ],
+    "not_a_bell": true
+   },
+   "zip_down": {
+    "query": "a soft falling whoosh, like air let out of something",
+    "p": 0.656,
+    "z": 1.2,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.169,
+     "a phone notification": 0.047,
+     "a chime": 0.001,
+     "a person sighing": 0.003,
+     "a door creaking": 0.124
+    },
+    "pass": false,
+    "sounds_like": [
+     "an error buzz",
+     "a punchy kick drum pattern",
+     "a sub bass drop"
+    ],
+    "not_a_bell": false
    }
   }
  },
