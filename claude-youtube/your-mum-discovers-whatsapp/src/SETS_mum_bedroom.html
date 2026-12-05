@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>SETS · Your Mum Discovers WhatsApp · Bedroom at dawn</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOUR MUM DISCOVERS WHATSAPP · Sets kit test page: the bedroom (You've Changed) at dawn, six in the morning (Q02 "Message one, six in the
+   morning"). SETS.bedroom(g, {tod: 'dawn'}): a peach-and-lavender window, a soft pink light, the clock at 6:00 unless o.clock says otherwise;
+   tint S.tint for figures; bedroomFront takes the same tod. o.phoneGlow lights the phone on the bedside table (it buzzes: the Engine's shake).
+   node tools/shoot.js src/SETS_mum_bedroom.html frames/SET_mum_bedroom_dawn.png 1920 1080 300
+   ?o={"phoneGlow":0} the dark phone · ?o={"tod":"night"} the old night for comparison · &fig=0 no figure · &anchors=1 mark the anchors */
+function draw(g, o, q) {
+  o = Object.assign({ tod: 'dawn', phoneGlow: 1 }, o);
+  const S = SETS.bedroom(g, o), A = S.anchors;
+  if (q.get('fig') !== '0') { g.save(); try { POV.figure(g, 'hero', { x: A.lie.x, y: A.lie.y, scale: A.lie.s, facing: A.lie.facing, pose: 'lie', shadow: false, tint: S.tint, expr: 'asleep' }); } catch (e) { console.log(e.message); } g.restore(); }
+  SETS.bedroomFront(g, o);
+  return S;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

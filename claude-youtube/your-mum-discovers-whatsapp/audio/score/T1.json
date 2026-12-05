@@ -1,0 +1,8 @@
+{
+ "id": "T1",
+ "role": "main",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental background music for a warm, funny narrated video about a mum who has just discovered the messaging app on her new phone, about 90 seconds. Light, playful and universal, with no regional flavour: a ukulele strumming a gentle, bouncy pattern, pizzicato strings plucking a cheeky little figure, a soft fingerpicked acoustic guitar, a round upright bass, light brushed percussion with a soft shaker and a woodblock, and a cheeky clarinet adding small playful phrases now and then. Around 104 BPM, bright, warm, affectionate and gently comic, like a sunny morning in a family kitchen. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]\n[[B4]]\n[[E5]]"
+}

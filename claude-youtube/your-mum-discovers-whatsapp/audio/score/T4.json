@@ -1,0 +1,8 @@
+{
+ "id": "T4",
+ "role": "tender",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental background music for the tender, heartfelt part of a warm narrated video about a mother learning to use her phone just to reach her grown-up child, about 90 seconds. Gentle and intimate: a soft fingerpicked nylon-string guitar, a warm felt piano playing simple sparse notes, soft sustained strings underneath, a light celesta touch now and then and a very soft pizzicato pulse. Around 76 BPM. Tender, warm, grateful and quietly hopeful, a little nostalgic but not sad and not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop, no drums. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]"
+}

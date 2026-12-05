@@ -1,0 +1,8 @@
+{
+ "id": "T2",
+ "role": "main",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental background music for a cheeky, comic narrated video about the funny messages mums send on their phones, about 90 seconds. The same light, universal palette: pizzicato strings bouncing in a playful staccato pattern, a light strummed acoustic guitar, a ukulele, a round upright bass, soft brushed percussion and a shaker, a clarinet and a bassoon trading short cheeky comic phrases, and a few glockenspiel sparkles. Around 108 BPM, playful, knowing and warm, a little mischievous, like a gentle comedy about family life. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[B3]]\n[[C4]]\n[[D5]]"
+}

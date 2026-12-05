@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>SETS · Your Mum Discovers WhatsApp · Mum's kitchen</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOUR MUM DISCOVERS WHATSAPP · Sets kit test page: the Seven Days kitchen (SETS.mumKitchen) with this video's options.
+   node tools/shoot.js 'src/SETS_mum_kitchen.html?v=N' frames/SET_mum_kitchen_<name>.png 1920 1080 300
+   v=1 'stove' (Q04: o.stove, o.steam; Mum at anchors.stove)  v=2 'door' (Q06: o.door/o.doorOpen 0.8, o.whistle; a stand-in head leans in,
+   clipped with S.clipDoor)  v=3 'night' (Q08: o.table, o.tod 'night'; Mum at anchors.tableSeat, mumKitchenFront draws the table over her)
+   v=4 'morning' (Q01: o.tod 'morning', o.table, standing)  v=5 'all' (stove, door shut, table, evening; anchors)
+   Query: ?o={...} merged into the set options · &fig=0 no figures · &anchors=1 mark the anchors */
+function draw(g, o, q) {
+  const v = +(q.get('v') || 1);
+  const base = { 1: { stove: true, steam: 1 }, 2: { door: true, doorOpen: 0.8, whistle: 1, stove: true }, 3: { table: true, tod: 'night' }, 4: { tod: 'morning', table: true }, 5: { stove: true, door: true, doorOpen: 0, table: true, tod: 'evening' } }[v] || {};
+  o = Object.assign({}, base, o);
+  const S = SETS.mumKitchen(g, o), A = S.anchors, fig = q.get('fig') !== '0';
+  const F = (who, opts) => { if (!fig) return; g.save(); try { POV.figure(g, who, Object.assign({ shadow: true, tint: S.tint }, opts)); } catch (e) { console.log(e.message); } g.restore(); };
+  if (v === 1) F('mum', { x: A.stove.x, y: A.stove.y, scale: A.stove.s, facing: -1, expr: 'happy', holding: 'spoon' });
+  if (v === 2) { g.save(); S.clipDoor(g); F('boss', { x: A.doorPeek.x + 40, y: A.doorPeek.y, scale: A.doorPeek.s, facing: -1, expr: 'surprised', turn: 0.3 }); g.restore();
+    F('mum', { x: 760, y: 985, scale: 1, facing: 1, holding: 'phone_front', expr: 'happy' }); }
+  if (v === 3) F('mum', { seatAt: A.tableSeat, scale: A.tableSeat.s, pose: 'sit', view: 'front', expr: 'sweet', holding: 'phone_front' });
+  if (v === 4) F('mum', { x: 1180, y: 985, scale: 1, facing: -1, holding: 'phone_out', expr: 'happy' });
+  SETS.mumKitchenFront(g, o);
+  return S;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

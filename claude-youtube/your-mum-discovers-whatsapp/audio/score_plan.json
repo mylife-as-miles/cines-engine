@@ -1,0 +1,141 @@
+{
+ "note": "Your Mum Discovers WhatsApp's music: the series' warm, playful colour made light and universal for an international episode (ukulele, pizzicato strings, a light acoustic guitar, upright bass, brushed percussion and a shaker, a cheeky clarinet and bassoon; no regional flavour, no vocals), a game-show thinking hold for Mum typing, a tender bed for the translation and the three small things, and a closing take that ends on its own chord on the end screen. Six Lyria 3.5 requests of eight (tools/lyria.py; audio/score/requests.json), heard with tools/score_check.py (audio/score/check.json). T3 and T6 (asked for one held note) came back as melodies and are not used; the typing hold H1, a game-show thinking hold, is made in code (tools/score_hold.py). Lyria returned T1 and T2 in C major, T4 in G major and T5 in D major; every bed is moved into the series' key centre, E-flat major (+3, +3, -4, +1 semitones), with rubberband (tempo kept), less each take's measured tuning (librosa, x1200/36 cents per bin fraction). Comic stop-downs (null segments of the timeline in audio/sound_map.json): after \"That was the emergency.\" (the freeze frame and \"Quick pause.\" in dead air), on \"the final boss\" (the 8-bit boss sting in dead air), and the typing hold dropping out on \"Okay.\". Beds: take, pitch_cents (key move plus tuning), windows (take seconds where each fresh span starts, so a downbeat lands on the span's turn: half the 1 s crossfade early where a span meets another, on the turn after a gap), loop, level_db (the bed's integrated loudness re the narration's), under_voice_db (the ducker's target).",
+ "budget_requests": 8,
+ "key_centre": "E-flat major (C minor) at A = 440",
+ "takes": [
+  {
+   "id": "T1",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a warm, funny narrated video about a mum who has just discovered the messaging app on her new phone, about 90 seconds. Light, playful and universal, with no regional flavour: a ukulele strumming a gentle, bouncy pattern, pizzicato strings plucking a cheeky little figure, a soft fingerpicked acoustic guitar, a round upright bass, light brushed percussion with a soft shaker and a woodblock, and a cheeky clarinet adding small playful phrases now and then. Around 104 BPM, bright, warm, affectionate and gently comic, like a sunny morning in a family kitchen. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the hook and message one (Q01-Q02), back for the quick pause (Q05)"
+  },
+  {
+   "id": "T2",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a cheeky, comic narrated video about the funny messages mums send on their phones, about 90 seconds. The same light, universal palette: pizzicato strings bouncing in a playful staccato pattern, a light strummed acoustic guitar, a ukulele, a round upright bass, soft brushed percussion and a shaker, a clarinet and a bassoon trading short cheeky comic phrases, and a few glockenspiel sparkles. Around 108 BPM, playful, knowing and warm, a little mischievous, like a gentle comedy about family life. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "a second playful bed in the same palette, so the five messages do not loop one take: the forward, call me, the voice note (Q03-Q04, Q06)"
+  },
+  {
+   "id": "T3",
+   "role": "suspense",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental comic suspense cue for a narrated video, about 60 seconds: waiting for a very important text message to arrive. One single long held note, E-flat, played by soft tremolo strings, starting very quietly and slowly swelling, with a quiet clock-like pizzicato tick on every beat underneath and a soft low timpani roll creeping in. No melody and no chord changes: one sustained, growing, held note of anticipation, playful rather than scary. Around 90 BPM. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat, in tune at A = 440.",
+   "why": "message five: Mum is typing for four minutes, a held suspenseful note that drops out on \"Okay.\""
+  },
+  {
+   "id": "T4",
+   "role": "tender",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for the tender, heartfelt part of a warm narrated video about a mother learning to use her phone just to reach her grown-up child, about 90 seconds. Gentle and intimate: a soft fingerpicked nylon-string guitar, a warm felt piano playing simple sparse notes, soft sustained strings underneath, a light celesta touch now and then and a very soft pizzicato pulse. Around 76 BPM. Tender, warm, grateful and quietly hopeful, a little nostalgic but not sad and not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop, no drums. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the translation and the three small things (Q08-Q09, 170.8-229 s): tender and gentle, \"Keep one\""
+  },
+  {
+   "id": "T5",
+   "role": "end",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental closing music for the end of a warm, funny and tender narrated video about mums and their phones, about 60 seconds. The same gentle palette brightening into a smile: a fingerpicked nylon-string guitar and a ukulele, pizzicato strings, a warm felt piano, soft strings, a light glockenspiel and a soft shaker. Around 92 BPM, warm, grateful and content, like hanging up after a lovely phone call with your mum. It flows gently, then winds down and ends cleanly on a final held major chord that rings out and stops. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat major, in tune at A = 440.",
+   "why": "keep one (Q10) into the 8 s end screen: ends on its own final chord by 251.6 s"
+  },
+  {
+   "id": "T6",
+   "role": "suspense",
+   "model": "lyria-3.5",
+   "prompt": "Orchestral string tremolo for a comedy, about 40 seconds: violins and violas sustain one single note, E-flat, bowed tremolo, starting pianissimo and growing slowly to mezzo-forte, with a soft timpani roll on E-flat underneath, like the drum roll before an announcement. Completely static: the same held note all the way through, no melody, no rhythm, no chord changes, no other instruments. Purely instrumental: no vocals, no singing, no humming, no choir. In E-flat, in tune at A = 440.",
+   "why": "a second try at the typing hold: T3 came back as a music-box melody, not a held note"
+  },
+  {
+   "id": "H1",
+   "role": "suspense",
+   "model": "code (tools/score_hold.py)",
+   "why": "the typing hold, a game-show thinking hold: Lyria would not hold one note"
+  },
+  {
+   "id": "T7",
+   "role": "woodwind",
+   "model": "lyria-3.5",
+   "prompt": "Solo woodwind duet for a gentle comedy, about 40 seconds: only a clarinet and a bassoon, playing short, staccato, tiptoeing phrases in turn, sneaky and cheeky, like a cartoon character creeping along on tiptoe, with short rests between the phrases. Around 100 BPM. Light and playful, never dark. Only the clarinet and the bassoon: no other instruments, no strings, no piano, no drums, no vocals. In E-flat major, in tune at A = 440.",
+   "why": "the review of preview 2: a cheeky clarinet or bassoon answer over the typing hold (synthesised reeds read as an organ; the clarinet in T1 and T2 is buried under the ukulele)"
+  }
+ ],
+ "beds": {
+  "main_a": {
+   "take": "T1",
+   "pitch_cents": 298.0,
+   "method": "rubberband",
+   "windows": [
+    0.0,
+    49.86
+   ],
+   "loop": [
+    9.22,
+    98.37
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "C major up 3 semitones (less its +2.0 c). The hook and message one (Q01-Q02) from the take's soft ukulele start; message three (Q04) from 49.86 s, so its downbeat at 50.36 s lands on \"Message 3\" after the crossfade; under \"have you eaten?\" the Engine's duck lowers it 10 dB, and it stops dead after \"That was the emergency.\""
+  },
+  "main_b": {
+   "take": "T2",
+   "pitch_cents": 299.3,
+   "method": "rubberband",
+   "windows": [
+    8.63,
+    66.66,
+    29.79
+   ],
+   "loop": [
+    9.13,
+    82.85
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "C major up 3 semitones (less its +0.7 c). Message two (Q03) from 8.63 s (downbeat 9.13 s on \"Message two\"); the quick pause (Q05) back on a downbeat (66.71 s) on \"If your mum has ever sent you\" after the freeze-frame stop-down, stopping dead on \"the final boss\"; the voice note (Q06) back on a downbeat (29.84 s) on \"Message four\" after the boss sting, to \"Anyway, call me.\""
+  },
+  "hold": {
+   "take": "H1",
+   "pitch_cents": 0.0,
+   "windows": [
+    0.0
+   ],
+   "level_db": -12.0,
+   "under_voice_db": 12.5,
+   "why": "made in code in E-flat major (no shift). Mum is typing (Q07): the game-show thinking hold from \"Mum is typing\", ticking and climbing under \"You wait. You sit up. Whatever it is, it is going to be big\"; the Engine's duck hushes it under \"One word.\" and it drops out dead on \"OK\""
+  },
+  "tender": {
+   "take": "T4",
+   "pitch_cents": -401.0,
+   "method": "rubberband",
+   "windows": [
+    -0.66
+   ],
+   "loop": [
+    1.7,
+    87.42
+   ],
+   "level_db": -12.0,
+   "under_voice_db": 12.5,
+   "why": "G major down 4 semitones (and its +1.0 c). The turn: it comes in softly under \"Mum, what did you type and delete?\" as the heartfelt paragraph deletes itself, with a downbeat (1.7 s) on \"But now, let me translate\"; through the four translations, Mum practising at night, the heart, the three small things and \"Keep one.\" (Q08-Q10), 3 dB softer from \"Because one day\" to \"So your mum discovered\", and on through \"\u2026a single one\" to \"Now tell me\""
+  },
+  "end": {
+   "take": "T5",
+   "pitch_cents": 97.0,
+   "method": "rubberband",
+   "align": "end",
+   "end_s": 63.0,
+   "level_db": 2.0,
+   "under_voice_db": 12.5,
+   "why": "D major up 1 semitone (less its +3.0 c). From \"Now tell me\" into the end screen (after the review of preview 2; it used to start on \"So your mum discovered\"): aligned so the take's final chord (59.14 s) lands at 247.74 s and dies away by the last frame (251.6 s); level_db +2 (about 6 LU under the speech on the end screen) because the take is quiet as it ends"
+  }
+ },
+ "takes_heard": {
+  "T1": "main: C major, 103 BPM, +2.0 c; soft ukulele intro to 8 s, full 8-100 s, ends at 107 s. earshot >99 % its description (cheerful ukulele music, playful and quirky); no speech or singing tags in any 8 s window",
+  "T2": "main: C major, 103 BPM, +0.7 c; full from 8 s, ends at 84 s. earshot >99 %; no speech or singing tags",
+  "T3": "rejected: asked for a held note, came back as a music-box melody in E-flat with a soft speech-like tag (0.15) at 40 s",
+  "T4": "tender: G major, 76 BPM, +1.0 c; nylon guitar, harp-like plucks, cello and soft strings, even all through, ends at 89 s. earshot >99 % 'tender, gentle, heartfelt'",
+  "T5": "end: D major, 92 BPM, +3.0 c; ukulele and harp, a ritardando from 55 s and a final chord at 59.1 s that dies by 63 s. earshot >99 % 'ends on a final chord'",
+  "T6": "rejected: asked again for one held tremolo note, came back as a C-major melody with timpani",
+  "H1": "made in code (tools/score_hold.py): a game-show thinking hold in E-flat major at 100 BPM: a wood-block tick-tock, a pizzicato tremolo in thirds climbing E-flat/G -> F/A-flat -> G/B-flat, a light pizzicato bass, rising over 12 s. earshot 99 % 'comedic suspense music', 59 % 'quiz show thinking music' (the first hold, a bowed ensemble on one E-flat, read 98 % a horror score)"
+ }
+}
