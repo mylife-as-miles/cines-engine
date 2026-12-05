@@ -7,7 +7,8 @@ Adapted from claude-youtube/stitch-test/tools/sfx_check.py. Pass rule (the game 
 alternative in the forced choice and is z >= 3, or it holds >= 60 % of the choice and twice the best alternative. A fail
 is evidence, not a veto: the ear decides (audio/README.md). With `cand`, each sound's candidates are ranked: passing
 first, then by their share of the forced choice; the ranking is what audio/sfx/choice.json was written from.
-The crowd's "ohh" is also checked for words: AudioSet's speech labels must stay under 0.3 (`speech`).
+The crowd's "ohh" is also checked for words: AudioSet's speech labels must stay under 0.3 (`speech`). The fade steps
+(round 3) must also keep a doorbell, a chime and a phone notification each under 10 % (`not_a_bell`).
 """
 import json, os, sys
 from earshot import api
@@ -48,7 +49,7 @@ CHECKS = {   # prefix -> (description, alternatives)
     'fork_scrape': ('a fork scraping on a plate', ['a squeaky door', 'chalk on a blackboard', 'a zipper', 'ice cubes in a glass']),
     'fork_stab': ('a fork stabbing food on a plate', ['a knife chopping', 'glass clinking', 'a footstep', 'a door knock']),
     'chair': ('a wooden chair creaking', ['a door creaking', 'a balloon squeak', 'a rubber stretch', 'a cat meowing']),
-    'fade': ('something softly vanishing, a gentle falling magical sound', ['a doorbell', 'a phone notification', 'a whoosh of air', 'a synthesizer pad', 'an error beep']),
+    'fade': ('a soft falling whoosh, like air let out of something', ['a doorbell', 'a phone notification', 'a chime', 'a person sighing', 'a door creaking']),
     'big_pop': ('a big bright cartoon pop', ['a gunshot', 'a hand clap', 'a door slamming', 'glass breaking']),
     'head_turn': ('a short fast swish', ['a gust of wind', 'a zipper', 'a snake hissing', 'a page turned']),
     'crunch': ('a dog crunching food', ['footsteps on gravel', 'paper crumpling', 'a crackling fire', 'ice cubes in a glass']),
@@ -70,6 +71,9 @@ def check(path, key):
     out = {'query': q, 'p': round(m.get('p_vs_alts') or 0, 3), 'z': round(m.get('z') or 0, 2), 'verdict': m.get('verdict'),
            'alts': {a['query']: round(a['p'], 3) for a in m.get('alts', [])}, 'pass': rule(m),
            'sounds_like': [c['term'] for c in (m.get('closest_vocab') or [])[:3]]}
+    if key == 'fade':                       # round 3: colour draining at a lunch table must not read as a doorbell or a chime
+        out['not_a_bell'] = out['alts']['a doorbell'] < 0.1 and out['alts']['a chime'] < 0.1 and out['alts']['a phone notification'] < 0.1
+        out['pass'] = out['pass'] and out['not_a_bell']
     if key == 'ohh':
         lab = {e['label']: e['p'] for e in api.describe(path, top=10).get('audioset', [])}
         out['speech'] = round(max([lab.get(k, 0.0) for k in SPEECH] + [0.0]), 3); out['labels'] = list(lab.items())[:5]

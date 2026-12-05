@@ -147,6 +147,24 @@ def retune(x, f_now, f_want):
     return vs(x, 12 * np.log2(f_want / f_now))
 
 
+def glide(x, st0, st1):
+    """varispeed with the pitch gliding from st0 to st1 semitones across the sound (a tape slowing down)"""
+    n = len(x); r = 2 ** (np.linspace(st0, st1, n) / 12); p = np.cumsum(r); p = p[p < n - 1]
+    return np.interp(p, np.arange(n), x)
+
+
+def deflate(f0=2400.0, dur=0.5, fall=1.6, seed=31):
+    """a tiny deflate: breathy noise through a resonant band whose centre falls `fall` octaves, swelling in for 25 ms
+    and dying away as the air runs out"""
+    rng = np.random.default_rng(seed); n = int(dur * SR); t = np.arange(n) / SR
+    fc = f0 * 2 ** (-fall * (t / dur) ** 0.8); w = rng.standard_normal(n); y = np.zeros(n); hop = 256
+    for i in range(0, n, hop):                                   # a time-varying band-pass, block by block
+        f = fc[i]; sos = signal.butter(2, [f / 1.35, min(f * 1.35, SR / 2 - 100)], 'bandpass', fs=SR, output='sos')
+        y[i:i + hop] = signal.sosfilt(sos, w[max(0, i - 2048):i + hop])[-len(y[i:i + hop]):]
+    env = np.minimum(1, t / 0.025) * np.exp(-t / (0.45 * dur))
+    return fade(y * env, 0.002, 0.08)
+
+
 # ---------------------------------------------------------------- synthesis
 def boing(f0=196.0, dur=0.75, wob=12.0, seed=1):
     """a cartoon spring: a plucked tone that starts a fifth sharp and falls onto f0 with a fast wobble (the
@@ -456,6 +474,23 @@ def candidates(only=None):
             add(f'fade_{k}', 'magic_fall', fade(ma * np.exp(-np.arange(len(ma)) / SR / 0.25), 0.01, 0.1),
                 f'earshot sparkle/magic (its notes C, D, E), 0.9 s, {-st} semitones down, low-passed at 7 kHz, dying away over 0.25 s')
             add(f'fade_{k}', 'air_fall', cut_to(es('downlifter/air_fall', seed=k), 0.6, 0.15), 'earshot downlifter/air_fall (a sinking filtered sweep), first 0.6 s')
+    if want('fade'):                 # round 3 (the coordinator): colour draining, not a chime; one family stepping down
+        STEP = (0, -3, -6)                                       # semitones: each step lower (and a little longer)
+        for k, st in enumerate(STEP, 1):
+            add(f'fade_{k}', 'swoosh_out', vs(es('swoosh/out', seed=0), st) if st else es('swoosh/out', seed=0),
+                f'earshot swoosh/out (a whoosh that starts full and fades away) seed 0, {-st} semitones down')
+            add(f'fade_{k}', 'dash_air', lp(vs(es('dash/air', seed=0), st) if st else es('dash/air', seed=0), 9000),
+                f'earshot dash/air (a short whoosh of air dropping in pitch) seed 0, {-st} semitones down, low-passed at 9 kHz')
+            add(f'fade_{k}', 'deflate', deflate(2600 * 2 ** (st / 12), 0.42 + 0.04 * k, 1.6, seed=31),
+                f'numpy: a tiny deflate, breathy noise in a band falling 1.6 octaves from {2600 * 2 ** (st / 12):.0f} Hz')
+            sw = lp(glide(es('whoosh/soft', seed=1), 0, -7), 7000)
+            add(f'fade_{k}', 'soft_down', vs(sw, st) if st else sw,
+                f'earshot whoosh/soft seed 1, gliding down 7 semitones as it passes, low-passed at 7 kHz, {-st} semitones down')
+            ra = lp(trim_onset(es('whoosh/airy', seed=0))[::-1].copy(), 6000)
+            add(f'fade_{k}', 'rev_swell', vs(ra, st - 2) if st - 2 else ra,
+                f'earshot whoosh/airy seed 0 reversed (a breath swelling in to the step), low-passed at 6 kHz, {2 - st} semitones down')
+            add(f'fade_{k}', 'zip_down', vs(es('pro_zip/down_warm', seed=0), st - 5),
+                f'earshot pro_zip/down_warm (a warm falling synth sweep) seed 0, {5 - st} semitones down')
     if want('bowl_drop'):
         ap = cc0(149418); ph = cc0(412185)
         add('bowl_drop', 'apples', event_at(ap, 0.35, post=0.6, w=0.15), 'cc0 149418 (kvgarlic, "ApplesDroppingThudinaForest"), the first thud')

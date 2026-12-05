@@ -7,69 +7,90 @@
 
    ---- Drawing a character ------------------------------------------------------------
    POPP.figure(g, who, opts) -> info
-     g        CanvasRenderingContext2D
-     who      cast id ('dele' | 'pip' | 'mira' | 'bo' | 'femi' | 'zuzu' | 'biscuit')
-              or a cast spec object (see CAST below; copy one with POPP.variant()).
+     who      cast id: 'dex' (you) 'rosa' (grandma) 'mo' (uncle) 'lena' (auntie) 'pip' (kid)
+              'bo' (teen cousin) 'zuzu' (little one) 'biscuit' (dog), or a spec (POPP.variant()).
+              Round-1 ids still work for this round only: dele→dex, femi→mo, mira→lena (POPP.aliases).
      opts
        x, y       canvas position of the FEET (ground point between the feet).
-       scale      1 = cast height in px (Dele ≈ 660 px tall). Default 1.
+       scale      1 = cast height in px (Dex ≈ 660 px tall). Default 1.
        facing     1 = right (default), -1 = left.
-       pose       'stand' 'lean' 'walk' 'run' 'jump' 'skate' 'skate_push' 'skate_glide'
-                  'sit' 'slouch' 'dance' 'dance_a' 'dance_b' 'phone' 'shrug' 'point'
-                  'hug' 'wave'. The dog knows 'stand' 'walk' 'run' 'sit' 'jump' 'beg'
-                  (other names fall back to 'stand').
+       pose       standing: 'stand' 'lean' 'walk' 'run' 'jump' 'slouch' 'dance' 'dance_a' 'dance_b'
+                  'phone' 'shrug' 'point' 'hug' 'wave' 'ask' (lean in and ask) 'pop' (squash,
+                  stretch + burst, overshoot, settle) 'look' (head turn to camera: profile, ONE smear
+                  drawing, front + overshoot, settle).
+                  seated (take opts.seat / opts.table, below): 'sit' (lounge) 'sit_table' (forearms on
+                  the table) 'sit_eat' (fork at plate, lift + smear, at mouth, chew, chew) 'sit_reach'
+                  (one-shot: reach, stab, lift with potato, back; aim it with reachF) 'sit_chin' (chin on
+                  hand, elbow on table) 'sit_phone' (phone in the lap, under the table) 'sit_ask' (lean
+                  in, palm up) 'sit_offer' (one-shot: slide something across the top) 'sit_pop'.
+                  Legacy, no one owns a board now: 'skate' 'skate_push' 'skate_glide'.
+                  The dog: 'stand' 'walk' 'run' 'sit' 'jump' 'beg' 'catch' (sits up, snaps a potato).
        phase      0..1 — picks the drawing in a cycle (walk: 8 drawings, phase .5 = 5th).
        drawing    integer — picks the drawing directly (wins over phase and t).
-       t          seconds — plays the pose: frame = floor(t*12); cycles loop, one-shots
-                  ('point') play once and hold. Held poses wiggle on their own.
-                  With no phase/drawing/t you get the pose's hero drawing.
+       t          seconds — plays the pose: frame = floor(t*12); cycles loop, one-shots play once
+                  and hold. With no phase/drawing/t you get the pose's hero drawing.
        offset     frames to add to the t clock (desync two people doing the same pose).
-       expr       'neutral' 'smile' 'grin' 'shout' 'o' 'smug' 'bored' 'happy' 'squint'
-                  'meh' 'blank' 'cool' 'wink' (default: the pose's or the character's).
-       absent     true (whole figure) or a part list, string or array:
-                  'legs' 'arms' 'hands' 'shoes' 'body' 'head' 'hair' 'torso' 'hips'
-                  'legB' 'legF' 'armB' 'armF' 'shoeB' 'shoeF' 'prop'.
-                  Absent parts are drawn as OUTLINE ONLY in absentColor, with no fill,
-                  and their interior lines (hems, folds, face) in the same colour.
-       absentColor  '#fff' (default) or any colour (black: '#16121a').
-       holding    'phone' | 'tote' | 'board' | 'cup' — something in the free hand.
-       layer      'back' | 'body' | 'arms' | 'front' — draw only the parts behind the body
-                  plane, the body, the arms in front of it, or body+arms. A hug between
-                  A and B: A back, B back, A body, B body, A arms, B arms.
-       mod        a partial pose deep-merged over the drawing, e.g. { lean: 30,
-                  aB: { h: [.5, .4] } } (same units as the pose table below).
-       seat       (sit) the scene draws the seat; the pelvis sits ~0.5 leg-lengths up.
+       expr       'neutral' 'smile' 'grin' 'shout' 'o' 'smug' 'bored' 'happy' 'squint' 'meh' 'blank'
+                  'cool' 'wink' 'sleepy' 'ask' 'chew' 'chew2' 'mm' (default: the pose's or the cast's).
+       look       0 profile/three-quarter .. 1 to camera on ANY pose; 'smear' (or .5) = the smear drawing.
+       absent     outline-only parts, drawn in absentColor with no fill:
+                  true | 'hand' (the front hand + what it holds) 'hands' 'arms' 'legs' (incl. hips and
+                  shoes) 'shoes' 'body' 'head' 'hair' 'hat' 'mouth' 'torso' 'legB' 'legF' 'armB' 'armF'
+                  'handB' 'handF' 'shoeB' 'shoeF' 'prop', a list of them, or everything EXCEPT some:
+                  'allButMouth' | 'allBut:mouth,hat' | { except: ['mouth'] } (solid parts on top).
+       absentColor  '#fff' (default) or any colour.   absentFill  a colour: absent parts stay opaque
+                  (filled with it, e.g. the field colour) instead of showing what is behind.
+       holding    'phone' | 'tote' | 'cup' | 'fork' | 'forkPotato' | 'board' — in the back hand.
+       fork       true (default: the rig draws the fork) | false (fist only; info.fork* say where)
+                  | (g, f) => {}: draw your own fork between the arm and the fist, f = {grip, tip, rot,
+                  len, scale, potato} in page px; POPW.fork(g, f.grip[0], f.grip[1], f.scale, {rot: f.rot,
+                  potato: f.potato}) fits exactly.
+       layer      'back' | 'body' | 'arms' | 'front' — parts behind the body plane, the body, the arms
+                  in front, or body+arms (a hug: A back, B back, A body, B body, A arms, B arms).
+                  'table' — only arms whose hand is on/above the tabletop, clipped below the table's
+                  back edge: draw the figure, then the table slab, then the figure again with
+                  layer:'table' (plates go between), so forearms and forks sit ON the table and a
+                  phone in the lap stays under it.
+       seat       (seated poses) a number = seat height in px above y, or a seat-top anchor
+                  {x, y, floor?, facing?} such as POPW.dining's anchors.seats[i]: then x, y and facing
+                  come from it, the pelvis sits on it, feet go to the floor and DANGLE when the legs are
+                  too short (Pip, Rosa on boost cushions). With no seat the root is [-.06, -.48] leg
+                  lengths above the ankles, as in round 1 (so POPW.sitAt still lines up).
+       table      { top: canvas y } | { h: px above y } | a POPW table anchor {y: front edge, back}
+                  (+ dx: px from the seat to where the forearms start; depth: x foreshortening of
+                  thighs and reach, default .5 for a POPW far-side table, else 1). NB POPW's
+                  anchors.table.back is in design units: pass {y, back: placeY + back*placeScale}.
+       reachF, reachB   canvas points: that hand (or its fork TIP) goes there (fork reach to a plate).
+       mod        a partial pose deep-merged over the drawing (same units as the pose table below).
        lw         line width in px at this scale (default 2.6 * scale^0.6).
-       noBoard    true: skate poses without the board.
-       smear      false: suppress smear streaks.
-     info (canvas coordinates): { head:[x,y] (top of head), face:[x,y], handB, handF,
-                  footB, footF, hip, chest, top (y of the highest point), drawing, drawings }
+       smear      false: suppress smear streaks.         noBoard   legacy skate poses only.
+     info (canvas coordinates): { head (top of head), face, mouth, handB, handF, footB, footF, hip,
+       chest, top, drawing, drawings; seated: seat, table; with a fork: fork (tip), forkGrip,
+       forkRot (POPW.fork rot: 0 = tines up, clockwise), forkLen, forkScale }
 
    ---- Other calls ---------------------------------------------------------------------
-   POPP.cast                     the cast specs (object by id); POPP.ids = list of ids.
-   POPP.poses                    pose names; POPP.drawings(pose, who) = drawings in it.
-   POPP.stride(who, pose, scale) px the body travels per drawing (walk/run/skate), so
-                                 a walking figure's feet stay planted: x += stride.
-   POPP.hand(g, x, y, shape, {size, angle, skin, facing, t})
-                                 a standalone hand (close-ups, icons). Shapes:
-                                 'open' 'wave' 'palm' 'relax' 'point' 'fist' 'peace'
-                                 'phone' 'grip' 'thumb'.
-   POPP.board(g, x, y, {length, color, angle})   a skateboard (y = ground under wheels).
-   POPP.variant(id, changes)     a deep-merged copy of a cast spec (recolour, re-dress).
-   POPP.PAL                      the palette.
-   POPP.HAND_SHAPES              list of hand shapes.
+   POPP.cast / POPP.ids / POPP.aliases   specs by id; the v2 id list; round-1 aliases.
+   POPP.poses / POPP.dogPoses            pose names. POPP.drawings(pose, who) = drawings in it.
+   POPP.stride(who, pose, scale)  px the body travels per drawing (walk/run), so feet stay planted.
+   POPP.hand(g, x, y, shape, {size, angle, skin, facing, tt, forkAngle, fork}) -> {grip, tip?, rot?,
+                                  len?, scale?}   a standalone hand. Shapes: 'open' 'wave' 'palm'
+                                  'relax' 'point' 'fist' 'peace' 'phone' 'grip' 'thumb' 'fork' 'forkP'.
+   POPP.board(g, x, y, {length, color, angle})   legacy skateboard prop.
+   POPP.variant(id, changes)      a deep-merged copy of a cast spec (recolour, re-dress).
+   POPP.PAL, POPP.HAND_SHAPES, POPP.FORK (fork geometry in hand sizes from the wrist).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
-   two-bone IK for arms (hand targets in arm-length units from the shoulder) and legs
-   (foot targets in leg-length units from the ground origin). Limbs are noodles: a
-   rounded-corner centre line, resampled by arc length, skinned with a width profile
-   (thigh → knee → calf → ankle; trousers flare at the hem). Clothes are silhouette:
-   trousers/sleeves are wider noodles over the limb, tops are spine-lofted outlines,
-   the puffer is a stack of pillows. Line is only on faces, hands, shoes, folds, hems,
-   seams and a few edges; big fills have none. White sheen dashes on shiny fabric/skin.
-   Motion: poses are lists of key drawings (frame-by-frame), with smear drawings
-   (stretched limb + ribbon + speed lines), squash/stretch (sq) and overshoot keys.
+   two-bone IK for arms (hand targets in arm-length units from the shoulder, or in table space:
+   tb = [forward, up] arm lengths from the table edge; at: 'mouth' | 'chin') and legs (foot targets
+   in leg lengths). Limbs are noodles: a rounded centre line, resampled by arc length, skinned with
+   a width profile. Clothes are silhouette: sleeves/trousers are wider noodles over the limb, tops
+   are spine-lofted outlines (cardigan, boiler suit, knit jumper with sleeves past the hands, track
+   top, shirt, hoodie). Line only on faces, hands, shoes, folds, hems, seams; big fills have none.
+   Heads: profile, or a front head for 'look' (one squashed smear drawing in between).
+   Motion: poses are lists of key drawings (frame-by-frame, a key may hold for fr frames), with
+   smear drawings (stretched limb + ribbon + speed lines), squash/stretch (sq), air, burst lines
+   and overshoot keys.
    ===================================================================================== */
 (function (W) {
   'use strict';
@@ -966,11 +987,13 @@
     if (hat) {
       P.set('hat');
       if (hat.type === 'bucket') {
-        const crown = blob(H([[-.46, -.64], [-.42, -1.06], [-.04, -1.18], [.32, -1.08], [.40, -.70]]));
-        const brim = blob(H([[-.72, -.52], [-.54, -.70], [0, -.76], [.50, -.74], [.84, -.58], [.78, -.48], [.36, -.62], [-.30, -.60], [-.66, -.44]]));
+        // a real bucket: flat-topped crown, and a soft brim that goes all the way round and droops at both ends
+        const crown = blob(H([[-.44, -.70], [-.42, -1.02], [-.30, -1.13, 1], [.24, -1.13, 1], [.36, -1.02], [.40, -.72]]));
+        const brim = blob(H([[-.86, -.34], [-.66, -.62], [-.30, -.76], [.10, -.78], [.52, -.72], [.82, -.52], [.92, -.34], [.82, -.32], [.62, -.50], [.24, -.63], [-.22, -.63], [-.58, -.50], [-.80, -.28]]));
         P.shape([crown, brim], hat.color, 0);
-        P.line(curve(H([[-.44, -.76], [0, -.80], [.38, -.78]])), .9);
-        P.line(curve(H([[-.60, -.55], [0, -.68], [.68, -.59]])), .7);
+        P.line(curve(H([[-.44, -.80], [0, -.83], [.40, -.80]])), 1);
+        P.line(curve(H([[-.70, -.40], [-.30, -.62], [.20, -.64], [.72, -.42]])), .7);
+        P.line(curve(H([[-.20, -1.0], [.08, -1.03]])), .7);
       } else if (hat.type === 'bobble') {
         g.save(); g.translate(0, -.1 * h);   // worn above the eyes
         const dome = blob(H([[-.50, -.58], [-.48, -.96], [-.16, -1.14], [.22, -1.08], [.44, -.84], [.46, -.58]]));
@@ -1054,9 +1077,9 @@
     if (hat) {
       P.set('hat');
       if (hat.type === 'bucket') {
-        P.shape([blob(H([[-.40, -.70], [-.36, -1.08], [0, -1.17], [.36, -1.08], [.40, -.70]])), blob(H([[-.72, -.64], [-.46, -.78], [0, -.81], [.46, -.78], [.72, -.64], [.62, -.56], [0, -.62], [-.62, -.56]]))], hat.color, 0);
-        P.line(curve(H([[-.38, -.79], [0, -.83], [.38, -.79]])), .9);
-        P.line(curve(H([[-.58, -.62], [0, -.68], [.58, -.62]])), .7);
+        P.shape([blob(H([[-.40, -.72], [-.38, -1.04], [-.26, -1.14, 1], [.26, -1.14, 1], [.38, -1.04], [.40, -.72]])), blob(H([[-.86, -.40], [-.62, -.72], [0, -.84], [.62, -.72], [.86, -.40], [.74, -.36], [.40, -.58], [0, -.64], [-.40, -.58], [-.74, -.36]]))], hat.color, 0);
+        P.line(curve(H([[-.38, -.81], [0, -.86], [.38, -.81]])), 1);
+        P.line(curve(H([[-.70, -.46], [0, -.72], [.70, -.46]])), .7);
       } else if (hat.type === 'bobble') {
         g.save(); g.translate(0, -.12 * h);
         P.shape([blob(H([[-.47, -.62], [-.44, -.96], [-.20, -1.12], [0, -1.15], [.20, -1.12], [.44, -.96], [.47, -.62]])), blob(H([[-.50, -.50, 1], [.50, -.50, 1], [.50, -.70, 1], [-.50, -.70, 1]]))], hat.color, 0);
@@ -1145,6 +1168,7 @@
       env.depth = tb.depth != null ? tb.depth : o.depth != null ? o.depth : tb.back != null ? .5 : 1;
     }
     const toLocal = c => [(c[0] - ox) / (scale * facing), (c[1] - oy) / scale];
+    const M0 = g.getTransform();
     if (o.reachF) env.reachF = toLocal(o.reachF);
     if (o.reachB) env.reachB = toLocal(o.reachB);
     g.save();
@@ -1157,6 +1181,7 @@
     const S = skeleton(ch, p, env);
     const tclip = o.layer === 'table';
     if (tclip) { g.save(); g.beginPath(); g.rect(-1e4, env.tableH != null ? -env.tableBack : 1e4, 2e4, 2e4); g.clip(); }
+    o_fork = typeof o.fork === 'function' ? o.fork : o.fork !== false; o_M0 = M0;
     const info = drawPerson(P, g, ch, S, p, expr, Object.assign({}, o, { blink, fr }));
     P.end();
     if (tclip) g.restore();
@@ -1166,7 +1191,13 @@
     const out = { head: tp(add(S.headBase, rot([0, -ch.head * 1.05], S.headAng))), face: tp(add(S.headBase, rot([ch.head * .3, -ch.head * .5], S.headAng))),
       handB: tp(info.handB || S.aB.wr), handF: tp(info.handF || S.aF.wr), footB: tp(S.lB.ank), footF: tp(S.lF.ank), hip: tp(S.root), chest: tp(S.chest), drawing: pk.i, drawings: pk.n };
     out.mouth = tp(front ? add(S.headBase, rot([-.02 * ch.head, -.18 * ch.head], S.headAng * .6)) : S.hp(.32, -.18));
-    if (P.extra.fork) out.fork = tp(P.extra.fork);
+    if (P.extra.fork) {
+      // fork: the tip; forkGrip: where the fist closes; forkRot: POPW.fork's rot (0 = tines up, clockwise);
+      // forkScale: the s for POPW.fork(g, grip.x, grip.y, s, {rot}) so its tip lands on info.fork
+      out.fork = tp(P.extra.fork); out.forkGrip = tp(P.extra.forkGrip);
+      const dx = out.fork[0] - out.forkGrip[0], dy = out.fork[1] - out.forkGrip[1];
+      out.forkRot = Math.atan2(dx, -dy); out.forkLen = Math.hypot(dx, dy); out.forkScale = out.forkLen / 96;
+    }
     if (p.seat) { out.seat = tp([S.root[0], -env.seatH]); out.table = tp([env.tableX, -env.tableH]); }
     out.top = out.head[1];
     g.restore();
@@ -1559,6 +1590,7 @@
 
   // ------------------------------------------------------------------ arms, sleeves, hands, props
   // an arm whose wrist is on or above the tabletop belongs to the 'table' layer (redrawn over the table's slab)
+  let o_fork = true, o_M0 = null;   // opts.fork (false: the hand grips, the page draws the fork, e.g. POPW.fork at info.forkGrip)
   function drawArm(P, g, ch, S, k, smears, holding, back) {
     const e = S.env || {};
     P.armTop = e.tableH != null && S[k].wr[1] <= -e.tableH + ch.hand * .35;
@@ -1599,7 +1631,20 @@
       }
       P.set('hand' + side, back, fa);
       if (holding === 'cup' && side === 'B' && shape !== 'phone') drawCup(P, g, add(wr, mul(end.t, H * .45)), H);
-      if (fork) P.extra.fork = drawFork(P, g, wr, A.fdir, H, shape === 'forkP');
+      if (fork) {
+        const tipL = add(wr, mul(A.fdir, FORK.tip * H));
+        if (typeof o_fork === 'function') {
+          // the page draws its own fork (e.g. POPW.fork) here, between the arm and the fist, in page coordinates
+          P.flush(); const M = o_M0.inverse().multiply(g.getTransform());
+          const pt = q => { const r = M.transformPoint(new DOMPoint(q[0], q[1])); return [r.x, r.y]; };
+          const gp = pt(wr), tp2 = pt(tipL), dx = tp2[0] - gp[0], dy = tp2[1] - gp[1], L2 = Math.hypot(dx, dy);
+          g.save(); g.setTransform(o_M0);
+          o_fork(g, { grip: gp, tip: tp2, rot: Math.atan2(dx, -dy), len: L2, scale: L2 / 96, potato: shape === 'forkP' });
+          g.restore();
+        }
+        P.extra.fork = o_fork === true ? drawFork(P, g, wr, A.fdir, H, shape === 'forkP') : tipL;
+        P.extra.forkGrip = wr; P.extra.forkDir = A.fdir; P.extra.forkLen = FORK.tip * H;
+      }
       const hs = fork ? 'grip' : (holding && side === 'B' && ['tote', 'board', 'cup'].includes(holding) ? 'grip' : (holding === 'phone' && side === 'B' ? 'phone' : shape));
       drawHand(P, g, ch.skin, H, wr, ang, hs, { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
       tipInfo = add(wr, mul(end.t, H * .6));
@@ -1856,8 +1901,17 @@
     g.save(); g.translate(x, y); if ((o.facing || 1) < 0) g.scale(-1, 1);
     const P = new Painter(g, o.lw || 2.6, parseAbsent(o.absent), o.absentColor);
     P.set('hand');
-    drawHand(P, g, o.skin || CAST.dex.skin, H, [0, 0], (o.angle || 0) * D2R, shape, { tt: o.tt || 0, flip: o.flip });
+    const ang = (o.angle || 0) * D2R, fk = shape === 'fork' || shape === 'forkP';
+    let out = { grip: [x, y] };
+    if (fk) {   // a fist on a fork; o.forkAngle (deg, default: along the hand) points the tines
+      const fa = (o.forkAngle == null ? (o.angle || 0) : o.forkAngle) * D2R, dir = [Math.cos(fa), Math.sin(fa)];
+      const tip = o.fork === false ? mul(dir, FORK.tip * H) : drawFork(P, g, [0, 0], dir, H, shape === 'forkP');
+      const sx = (o.facing || 1) < 0 ? -1 : 1, T = [x + tip[0] * sx, y + tip[1]];
+      out = { grip: [x, y], tip: T, rot: Math.atan2(T[0] - x, -(T[1] - y)), len: FORK.tip * H, scale: FORK.tip * H / 96 };
+    }
+    drawHand(P, g, o.skin || CAST.dex.skin, H, [0, 0], ang, fk ? 'grip' : shape, { tt: o.tt || 0, flip: o.flip });
     P.end(); g.restore();
+    return out;
   }
   function board(g, x, y, o) {
     o = o || {}; g.save(); g.translate(x, y);
