@@ -2,11 +2,11 @@
 
 *The Weight of Heaven*, written by Osita Miles. A short film of about fourteen minutes made with video generation models: a floating kingdom, sinking under its own weight, is brought down out of the sky by the admiral sent to save it. Eleven scenes, about 140 shots, 2.39:1.
 
-Status: pre-production. The reference set is locked: 64 approved images in `refs/` (locations, props, ships, character sheets, supporting characters, crowds), each with its prompt, every take and its verdict under `prompts/refs/`. Next: voices, then the shot list and the video prompts.
+Status: **on hold since 30 November 2026**, at cut v32 (5:15.2, Q01–Q14; `edit/film_v32.md`), the cut planned at 6:40. Q15's three takes are made and its wide was rejected; Q16–Q26 are not made. TWELVE and The D-Word were made in the meantime, and the author's word on 1 December was to "move to another film before we continue weight of Heaven". The reference set: 64 approved images in `refs/`, each with its prompt and verdict under `prompts/refs/`. Takes and renders are only in the ignored `out/` of the machine that made them; the job ids in each package's take log are the way back. To resume, read the last rows of `design/DECISIONS.md`, Q15's verdict in `prompts/Q15.md`, `edit/film_v32.md`, `LESSONS.md` from row 147, and `../MAGI2.md`; what the film taught is in the handbook's `references/ai-film-weight-of-heaven.md`.
 
 ## Watch
 
-Nothing to watch yet.
+Cut v32 is `out/review/film_v32.mp4` and everything so far with Q15 is `out/review/film_so_far_with_Q15.mp4` (both in the ignored `out/`).
 
 ## How it is built
 
