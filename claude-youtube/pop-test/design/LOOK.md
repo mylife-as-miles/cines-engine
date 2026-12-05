@@ -45,6 +45,7 @@ The full ident renders in about 20 s. Every 24 fps pair (`2d`, `2d+1`) was check
 - **Page's own drawing:**
   - places: the lift interior (lilac line on yellow, with the floor display, the sign and the button panel) and the line-drawn sofa, lamp and plant;
   - props: the crisps and the bag, the headphones, and the leash.
+- **Crowd overlaps:** the lift draws its five in three passes with POPP's `layer` option: everyone's `back`, then everyone's `body`, then everyone's `arms`. Arms that reach across a neighbour (the selfie, the arm's-length phone, Bo's dance hand, the jolt) then read in front.
 - **Absence:** the outline friend is drawn as a background-coloured silhouette, then `POPP`'s `absent` outline on top, so the sofa's lines stop at the body like a real occlusion. The line is 4.2 px so it still reads at 480 px wide.
 
 ## Look decisions
@@ -69,6 +70,9 @@ The full ident renders in about 20 s. Every 24 fps pair (`2d`, `2d+1`) was check
 | Skate: the ollie barely rose | Air doubled; the board follows the feet |
 | End: Dele's waving arm overlapped the end of "chaos" | Title moved left and Dele right |
 | POPP's own board deck is a thin profile, nearly invisible at about 0.8× | The page draws `POPW.skateboard` (Dele's yellow) under him in every drawing |
+| Final kit (17:40): overlapping arms in the crowded lift were hidden or tangled | Layered passes (back, body, arms) |
+| Final kit: Mira's selfie phone covered the lift's floor display, which the ding needs | Display moved right, above Mira and Bo |
+| Final kit's `sit` puts the feet further forward, so the outline friend's shoes ran into Femi's | The friend's feet tucked in and flat; Femi moved 50 px right |
 
 ## Not done or open
 

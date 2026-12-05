@@ -1,4 +1,5 @@
 {
+ "_stale": "ROUND 1 (skater, lift, title): do not mix to this. The ident is being re-choreographed (round 2, Sunday lunch); tools/ident_beats.py is rewritten for the round-2 page once the Look agent locks it.",
  "about": "The ident clock read from the Look agent's page by tools/ident_beats.py (drawing d is on screen from d/12 s); tools/build_mix.py places the sound on it.",
  "page": "src/SF_pop.html",
  "page_mtime": 1796492284.3897977,

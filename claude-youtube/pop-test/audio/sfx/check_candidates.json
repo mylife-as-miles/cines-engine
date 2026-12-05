@@ -1,0 +1,4391 @@
+{
+ "bag": {
+  "ranking": [
+   "packet1",
+   "packet",
+   "packet_thump"
+  ],
+  "candidates": {
+   "packet_thump": {
+    "query": "a crisp packet landing on the floor with a crinkle",
+    "p": 0.005,
+    "z": 1.7,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.0,
+     "a plastic bag": 0.0,
+     "a book dropped": 0.995,
+     "rain": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a snare hit",
+     "an apple falling on grass"
+    ]
+   },
+   "packet": {
+    "query": "a crisp packet landing on the floor with a crinkle",
+    "p": 0.038,
+    "z": 1.99,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.945,
+     "a plastic bag": 0.002,
+     "a book dropped": 0.014,
+     "rain": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a quick swipe",
+     "paper rustling",
+     "a camera shutter click"
+    ]
+   },
+   "packet1": {
+    "query": "a crisp packet landing on the floor with a crinkle",
+    "p": 0.052,
+    "z": 1.89,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.92,
+     "a plastic bag": 0.003,
+     "a book dropped": 0.024,
+     "rain": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a quick swipe",
+     "paper rustling",
+     "a camera shutter click"
+    ]
+   }
+  }
+ },
+ "bark": {
+  "ranking": [
+   "es0",
+   "es2",
+   "es1"
+  ],
+  "candidates": {
+   "es0": {
+    "query": "a dog barking",
+    "p": 0.994,
+    "z": 4.14,
+    "verdict": "strong",
+    "alts": {
+     "a person shouting": 0.0,
+     "a seal barking": 0.004,
+     "a cough": 0.002,
+     "a door knock": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a dog barking",
+     "a single mechanical keyboard key press",
+     "a fast whoosh"
+    ]
+   },
+   "es1": {
+    "query": "a dog barking",
+    "p": 0.949,
+    "z": 3.46,
+    "verdict": "strong",
+    "alts": {
+     "a person shouting": 0.0,
+     "a seal barking": 0.009,
+     "a cough": 0.041,
+     "a door knock": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a dog barking",
+     "a snare hit",
+     "a car horn honking"
+    ]
+   },
+   "es2": {
+    "query": "a dog barking",
+    "p": 0.991,
+    "z": 3.89,
+    "verdict": "strong",
+    "alts": {
+     "a person shouting": 0.0,
+     "a seal barking": 0.004,
+     "a cough": 0.005,
+     "a door knock": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a dog barking",
+     "a fast whoosh",
+     "a quick swipe"
+    ]
+   }
+  }
+ },
+ "big_pop": {
+  "ranking": [
+   "cork",
+   "cork_burst",
+   "balloon",
+   "teleport_in",
+   "party"
+  ],
+  "candidates": {
+   "cork": {
+    "query": "a big bright cartoon pop",
+    "p": 1.0,
+    "z": 3.48,
+    "verdict": "strong",
+    "alts": {
+     "a gunshot": 0.0,
+     "a hand clap": 0.0,
+     "a door slamming": 0.0,
+     "glass breaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a cork pop",
+     "a suction cup pop",
+     "a mouth pop"
+    ]
+   },
+   "party": {
+    "query": "a big bright cartoon pop",
+    "p": 0.404,
+    "z": 1.54,
+    "verdict": "no match",
+    "alts": {
+     "a gunshot": 0.001,
+     "a hand clap": 0.058,
+     "a door slamming": 0.026,
+     "glass breaking": 0.51
+    },
+    "pass": false,
+    "sounds_like": [
+     "an old typewriter",
+     "a punchy impact hit",
+     "a spacebar press"
+    ]
+   },
+   "teleport_in": {
+    "query": "a big bright cartoon pop",
+    "p": 0.937,
+    "z": 3.23,
+    "verdict": "strong",
+    "alts": {
+     "a gunshot": 0.001,
+     "a hand clap": 0.0,
+     "a door slamming": 0.0,
+     "glass breaking": 0.062
+    },
+    "pass": true,
+    "sounds_like": [
+     "a triangle hit",
+     "a sword being drawn",
+     "a snare hit"
+    ]
+   },
+   "cork_burst": {
+    "query": "a big bright cartoon pop",
+    "p": 0.997,
+    "z": 3.16,
+    "verdict": "strong",
+    "alts": {
+     "a gunshot": 0.001,
+     "a hand clap": 0.0,
+     "a door slamming": 0.0,
+     "glass breaking": 0.002
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a triangle hit",
+     "a snare roll"
+    ]
+   },
+   "balloon": {
+    "query": "a big bright cartoon pop",
+    "p": 0.973,
+    "z": 2.44,
+    "verdict": "weak",
+    "alts": {
+     "a gunshot": 0.0,
+     "a hand clap": 0.026,
+     "a door slamming": 0.0,
+     "glass breaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a box lid closing",
+     "a punchy impact hit",
+     "a snare hit"
+    ]
+   }
+  }
+ },
+ "boing": {
+  "ranking": [
+   "spring1",
+   "spring_g3",
+   "synth_g3",
+   "synth_g4"
+  ],
+  "candidates": {
+   "spring_g3": {
+    "query": "a cartoon spring boing, a wobbling doing sound",
+    "p": 1.0,
+    "z": 6.58,
+    "verdict": "strong",
+    "alts": {
+     "a guitar string plucked": 0.0,
+     "a bell": 0.0,
+     "a car horn": 0.0,
+     "a slide whistle": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a kalimba note",
+     "a snare hit",
+     "a marimba"
+    ]
+   },
+   "spring1": {
+    "query": "a cartoon spring boing, a wobbling doing sound",
+    "p": 1.0,
+    "z": 6.74,
+    "verdict": "strong",
+    "alts": {
+     "a guitar string plucked": 0.0,
+     "a bell": 0.0,
+     "a car horn": 0.0,
+     "a slide whistle": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a kalimba note",
+     "a sustained glass harp tone",
+     "a marimba"
+    ]
+   },
+   "synth_g3": {
+    "query": "a cartoon spring boing, a wobbling doing sound",
+    "p": 0.999,
+    "z": 3.95,
+    "verdict": "strong",
+    "alts": {
+     "a guitar string plucked": 0.0,
+     "a bell": 0.0,
+     "a car horn": 0.0,
+     "a slide whistle": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "a kick drum",
+     "a sub bass drop",
+     "a punchy kick drum pattern"
+    ]
+   },
+   "synth_g4": {
+    "query": "a cartoon spring boing, a wobbling doing sound",
+    "p": 0.988,
+    "z": 4.03,
+    "verdict": "strong",
+    "alts": {
+     "a guitar string plucked": 0.0,
+     "a bell": 0.0,
+     "a car horn": 0.0,
+     "a slide whistle": 0.011
+    },
+    "pass": true,
+    "sounds_like": [
+     "bubbles underwater",
+     "a sub bass drop",
+     "trap beat"
+    ]
+   }
+  }
+ },
+ "boop": {
+  "ranking": [
+   "ui_boop",
+   "bubble",
+   "pro_boop"
+  ],
+  "candidates": {
+   "ui_boop": {
+    "query": "a soft cartoon boop",
+    "p": 0.999,
+    "z": 2.53,
+    "verdict": "plausible",
+    "alts": {
+     "a mouse click": 0.0,
+     "a water drop": 0.0,
+     "a doorbell": 0.0,
+     "a car horn": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a balloon squeak",
+     "a fast whoosh",
+     "a snare hit"
+    ]
+   },
+   "pro_boop": {
+    "query": "a soft cartoon boop",
+    "p": 0.899,
+    "z": 1.59,
+    "verdict": "no match",
+    "alts": {
+     "a mouse click": 0.002,
+     "a water drop": 0.099,
+     "a doorbell": 0.0,
+     "a car horn": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a punchy kick drum pattern",
+     "a kick drum",
+     "a punchy impact hit"
+    ]
+   },
+   "bubble": {
+    "query": "a soft cartoon boop",
+    "p": 0.998,
+    "z": 3.23,
+    "verdict": "strong",
+    "alts": {
+     "a mouse click": 0.0,
+     "a water drop": 0.001,
+     "a doorbell": 0.001,
+     "a car horn": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a bubble pop",
+     "a wooden block hit",
+     "a chat message pop"
+    ]
+   }
+  }
+ },
+ "bowl_drop": {
+  "ranking": [
+   "apples",
+   "phone_apples",
+   "phone"
+  ],
+  "candidates": {
+   "apples": {
+    "query": "a phone dropped into a bowl of fruit, a soft thud",
+    "p": 0.956,
+    "z": 3.52,
+    "verdict": "strong",
+    "alts": {
+     "a door slamming": 0.0,
+     "a book dropped": 0.029,
+     "a punch": 0.012,
+     "a drum hit": 0.003
+    },
+    "pass": true,
+    "sounds_like": [
+     "a punchy impact hit",
+     "an apple falling on grass",
+     "footsteps on gravel"
+    ]
+   },
+   "phone": {
+    "query": "a phone dropped into a bowl of fruit, a soft thud",
+    "p": 0.002,
+    "z": 0.79,
+    "verdict": "no match",
+    "alts": {
+     "a door slamming": 0.208,
+     "a book dropped": 0.664,
+     "a punch": 0.1,
+     "a drum hit": 0.027
+    },
+    "pass": false,
+    "sounds_like": [
+     "a plastic object falling on a table",
+     "a snare hit",
+     "a door slam"
+    ]
+   },
+   "phone_apples": {
+    "query": "a phone dropped into a bowl of fruit, a soft thud",
+    "p": 0.016,
+    "z": 1.89,
+    "verdict": "no match",
+    "alts": {
+     "a door slamming": 0.006,
+     "a book dropped": 0.833,
+     "a punch": 0.125,
+     "a drum hit": 0.021
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a heavy thud",
+     "a door slam"
+    ]
+   }
+  }
+ },
+ "catch": {
+  "ranking": [
+   "clap_lp",
+   "tap_soft",
+   "punch_up"
+  ],
+  "candidates": {
+   "clap_lp": {
+    "query": "a hand catching a phone, a soft slap",
+    "p": 0.167,
+    "z": 2.16,
+    "verdict": "weak",
+    "alts": {
+     "a hand clap": 0.6,
+     "a punch": 0.187,
+     "a book dropped": 0.012,
+     "a door knock": 0.034
+    },
+    "pass": false,
+    "sounds_like": [
+     "a wooden block hit",
+     "a punchy impact hit",
+     "a suction cup pop"
+    ]
+   },
+   "punch_up": {
+    "query": "a hand catching a phone, a soft slap",
+    "p": 0.009,
+    "z": 0.83,
+    "verdict": "no match",
+    "alts": {
+     "a hand clap": 0.063,
+     "a punch": 0.909,
+     "a book dropped": 0.02,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy kick drum pattern",
+     "a punchy impact hit",
+     "a kick drum"
+    ]
+   },
+   "tap_soft": {
+    "query": "a hand catching a phone, a soft slap",
+    "p": 0.009,
+    "z": 1.36,
+    "verdict": "no match",
+    "alts": {
+     "a hand clap": 0.047,
+     "a punch": 0.935,
+     "a book dropped": 0.009,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a punchy kick drum pattern",
+     "a kick drum"
+    ]
+   }
+  }
+ },
+ "chair": {
+  "ranking": [
+   "unkle",
+   "purdy",
+   "purdy2",
+   "es_floor"
+  ],
+  "candidates": {
+   "purdy": {
+    "query": "a wooden chair creaking",
+    "p": 0.756,
+    "z": 4.63,
+    "verdict": "strong",
+    "alts": {
+     "a door creaking": 0.0,
+     "a balloon squeak": 0.173,
+     "a rubber stretch": 0.071,
+     "a cat meowing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a balloon squeak",
+     "a rubber stretch",
+     "a wood creak"
+    ]
+   },
+   "purdy2": {
+    "query": "a wooden chair creaking",
+    "p": 0.638,
+    "z": 4.06,
+    "verdict": "strong",
+    "alts": {
+     "a door creaking": 0.0,
+     "a balloon squeak": 0.294,
+     "a rubber stretch": 0.067,
+     "a cat meowing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a balloon squeak",
+     "a rubber stretch",
+     "a wood creak"
+    ]
+   },
+   "unkle": {
+    "query": "a wooden chair creaking",
+    "p": 0.939,
+    "z": 4.05,
+    "verdict": "strong",
+    "alts": {
+     "a door creaking": 0.022,
+     "a balloon squeak": 0.032,
+     "a rubber stretch": 0.007,
+     "a cat meowing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wood creak",
+     "a creaking door",
+     "a balloon squeak"
+    ]
+   },
+   "es_floor": {
+    "query": "a wooden chair creaking",
+    "p": 0,
+    "z": 1.16,
+    "verdict": "no match",
+    "alts": {
+     "a door creaking": 0.0,
+     "a balloon squeak": 0.001,
+     "a rubber stretch": 0.998,
+     "a cat meowing": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a phone vibration buzz",
+     "a rubber stretch",
+     "a zipper"
+    ]
+   }
+  }
+ },
+ "clink": {
+  "ranking": [
+   "ultra12.4",
+   "ultra7.25",
+   "kf121",
+   "ultra18.5",
+   "es_ceramic"
+  ],
+  "candidates": {
+   "kf121": {
+    "query": "a fork tapping a plate, a small clink",
+    "p": 0.857,
+    "z": 3.29,
+    "verdict": "strong",
+    "alts": {
+     "a glass tapped": 0.031,
+     "a coin dropped": 0.11,
+     "a bell": 0.003,
+     "a mouse click": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "a glass ting",
+     "a triangle hit"
+    ]
+   },
+   "ultra18.5": {
+    "query": "a fork tapping a plate, a small clink",
+    "p": 0.604,
+    "z": 2.87,
+    "verdict": "plausible",
+    "alts": {
+     "a glass tapped": 0.001,
+     "a coin dropped": 0.394,
+     "a bell": 0.002,
+     "a mouse click": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a triangle hit",
+     "crisp hi-hats",
+     "ice cubes in a glass"
+    ]
+   },
+   "ultra12.4": {
+    "query": "a fork tapping a plate, a small clink",
+    "p": 0.988,
+    "z": 3.56,
+    "verdict": "strong",
+    "alts": {
+     "a glass tapped": 0.006,
+     "a coin dropped": 0.005,
+     "a bell": 0.001,
+     "a mouse click": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a glass ting",
+     "a triangle hit",
+     "glass clinking"
+    ]
+   },
+   "ultra7.25": {
+    "query": "a fork tapping a plate, a small clink",
+    "p": 0.885,
+    "z": 3.68,
+    "verdict": "strong",
+    "alts": {
+     "a glass tapped": 0.001,
+     "a coin dropped": 0.114,
+     "a bell": 0.0,
+     "a mouse click": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "a triangle hit",
+     "a glass ting"
+    ]
+   },
+   "es_ceramic": {
+    "query": "a fork tapping a plate, a small clink",
+    "p": 0.024,
+    "z": 2.22,
+    "verdict": "weak",
+    "alts": {
+     "a glass tapped": 0.0,
+     "a coin dropped": 0.976,
+     "a bell": 0.0,
+     "a mouse click": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "glass clinking",
+     "a metal scrape"
+    ]
+   }
+  }
+ },
+ "clunk": {
+  "ranking": [
+   "travel",
+   "quiet_stop",
+   "moving",
+   "rumbling",
+   "shield",
+   "synth",
+   "trunk_metal",
+   "trunk"
+  ],
+  "candidates": {
+   "trunk": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0,
+    "z": 0.35,
+    "verdict": "no match",
+    "alts": {
+     "a car door closing": 0.709,
+     "a drum hit": 0.291,
+     "a gunshot": 0.0,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a box lid closing",
+     "a punchy impact hit",
+     "an error buzz"
+    ]
+   },
+   "shield": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0.001,
+    "z": 1.2,
+    "verdict": "no match",
+    "alts": {
+     "a car door closing": 0.003,
+     "a drum hit": 0.993,
+     "a gunshot": 0.001,
+     "a door knock": 0.002
+    },
+    "pass": false,
+    "sounds_like": [
+     "a glass ting",
+     "a triangle hit",
+     "a snare hit"
+    ]
+   },
+   "synth": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0,
+    "z": 1.19,
+    "verdict": "no match",
+    "alts": {
+     "a car door closing": 0.0,
+     "a drum hit": 1.0,
+     "a gunshot": 0.0,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kick drum",
+     "a wooden block hit",
+     "a snare hit"
+    ]
+   },
+   "trunk_metal": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0,
+    "z": 0.48,
+    "verdict": "no match",
+    "alts": {
+     "a car door closing": 0.006,
+     "a drum hit": 0.994,
+     "a gunshot": 0.0,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "an error buzz",
+     "a punchy impact hit"
+    ]
+   },
+   "moving": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0.962,
+    "z": 3.13,
+    "verdict": "strong",
+    "alts": {
+     "a car door closing": 0.0,
+     "a drum hit": 0.001,
+     "a gunshot": 0.0,
+     "a door knock": 0.037
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wine glass ring",
+     "a sustained glass harp tone",
+     "a doorbell"
+    ]
+   },
+   "travel": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0.984,
+    "z": 3.58,
+    "verdict": "strong",
+    "alts": {
+     "a car door closing": 0.011,
+     "a drum hit": 0.0,
+     "a gunshot": 0.002,
+     "a door knock": 0.003
+    },
+    "pass": true,
+    "sounds_like": [
+     "a body falling on the ground",
+     "a microwave beep",
+     "a printer printing"
+    ]
+   },
+   "rumbling": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0.793,
+    "z": 3.78,
+    "verdict": "strong",
+    "alts": {
+     "a car door closing": 0.002,
+     "a drum hit": 0.204,
+     "a gunshot": 0.0,
+     "a door knock": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "a big drum hit",
+     "a body falling on the ground",
+     "a heavy thud"
+    ]
+   },
+   "quiet_stop": {
+    "query": "a lift jolting with a heavy metallic clunk",
+    "p": 0.977,
+    "z": 3.55,
+    "verdict": "strong",
+    "alts": {
+     "a car door closing": 0.022,
+     "a drum hit": 0.0,
+     "a gunshot": 0.0,
+     "a door knock": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a drawer closing",
+     "a microwave beep",
+     "an enter key press"
+    ]
+   }
+  }
+ },
+ "crisp_1": {
+  "ranking": [
+   "synth",
+   "bite"
+  ],
+  "candidates": {
+   "synth": {
+    "query": "a potato crisp dropped on the floor, a tiny crunch",
+    "p": 0.01,
+    "z": 1.47,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.905,
+     "a mouse click": 0.046,
+     "a drop of water": 0.002,
+     "a twig snapping": 0.038
+    },
+    "pass": false,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a soft key release click",
+     "a snare hit"
+    ]
+   },
+   "bite": {
+    "query": "a potato crisp dropped on the floor, a tiny crunch",
+    "p": 0.002,
+    "z": 0.85,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.579,
+     "a mouse click": 0.336,
+     "a drop of water": 0.002,
+     "a twig snapping": 0.08
+    },
+    "pass": false,
+    "sounds_like": [
+     "a camera shutter click",
+     "a soft key release click",
+     "a single mechanical keyboard key press"
+    ]
+   }
+  }
+ },
+ "crisp_2": {
+  "ranking": [
+   "synth",
+   "bite"
+  ],
+  "candidates": {
+   "synth": {
+    "query": "a potato crisp dropped on the floor, a tiny crunch",
+    "p": 0.003,
+    "z": 1.14,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.772,
+     "a mouse click": 0.17,
+     "a drop of water": 0.005,
+     "a twig snapping": 0.049
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "crisp hi-hats",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "bite": {
+    "query": "a potato crisp dropped on the floor, a tiny crunch",
+    "p": 0.001,
+    "z": 0.5,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.324,
+     "a mouse click": 0.378,
+     "a drop of water": 0.029,
+     "a twig snapping": 0.267
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "a camera shutter click",
+     "crisp hi-hats"
+    ]
+   }
+  }
+ },
+ "crisp_3": {
+  "ranking": [
+   "synth",
+   "bite"
+  ],
+  "candidates": {
+   "synth": {
+    "query": "a potato crisp dropped on the floor, a tiny crunch",
+    "p": 0.008,
+    "z": 1.29,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.734,
+     "a mouse click": 0.189,
+     "a drop of water": 0.003,
+     "a twig snapping": 0.066
+    },
+    "pass": false,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a soft key release click",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "bite": {
+    "query": "a potato crisp dropped on the floor, a tiny crunch",
+    "p": 0.007,
+    "z": 1.09,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.328,
+     "a mouse click": 0.464,
+     "a drop of water": 0.004,
+     "a twig snapping": 0.198
+    },
+    "pass": false,
+    "sounds_like": [
+     "a camera shutter click",
+     "a soft key release click",
+     "an error buzz"
+    ]
+   }
+  }
+ },
+ "crunch": {
+  "ranking": [
+   "coffee1.6",
+   "coffee55.75",
+   "coffee41.95",
+   "es_bite",
+   "mew",
+   "bonvivant",
+   "es_bite_low",
+   "bonvivant2"
+  ],
+  "candidates": {
+   "bonvivant": {
+    "query": "a dog crunching food",
+    "p": 0.055,
+    "z": 3.01,
+    "verdict": "strong",
+    "alts": {
+     "footsteps on gravel": 0.0,
+     "paper crumpling": 0.002,
+     "a crackling fire": 0.016,
+     "ice cubes in a glass": 0.927
+    },
+    "pass": false,
+    "sounds_like": [
+     "keys jingling",
+     "ice cubes in a glass",
+     "lego bricks clicking"
+    ]
+   },
+   "bonvivant2": {
+    "query": "a dog crunching food",
+    "p": 0.004,
+    "z": 2.07,
+    "verdict": "weak",
+    "alts": {
+     "footsteps on gravel": 0.0,
+     "paper crumpling": 0.0,
+     "a crackling fire": 0.001,
+     "ice cubes in a glass": 0.996
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "keys jingling",
+     "a ratchet clicking"
+    ]
+   },
+   "mew": {
+    "query": "a dog crunching food",
+    "p": 0.171,
+    "z": 2.46,
+    "verdict": "weak",
+    "alts": {
+     "footsteps on gravel": 0.002,
+     "paper crumpling": 0.046,
+     "a crackling fire": 0.004,
+     "ice cubes in a glass": 0.777
+    },
+    "pass": false,
+    "sounds_like": [
+     "a squishy wet squelch",
+     "a rubber stretch",
+     "ice cubes in a glass"
+    ]
+   },
+   "es_bite": {
+    "query": "a dog crunching food",
+    "p": 0.238,
+    "z": 2.45,
+    "verdict": "weak",
+    "alts": {
+     "footsteps on gravel": 0.0,
+     "paper crumpling": 0.133,
+     "a crackling fire": 0.628,
+     "ice cubes in a glass": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a match being struck",
+     "scissors cutting",
+     "a camera shutter click"
+    ]
+   },
+   "coffee55.75": {
+    "query": "a dog crunching food",
+    "p": 0.919,
+    "z": 3.98,
+    "verdict": "strong",
+    "alts": {
+     "footsteps on gravel": 0.001,
+     "paper crumpling": 0.001,
+     "a crackling fire": 0.001,
+     "ice cubes in a glass": 0.077
+    },
+    "pass": true,
+    "sounds_like": [
+     "a squishy wet squelch",
+     "ice cubes in a glass",
+     "footsteps on gravel"
+    ]
+   },
+   "coffee41.95": {
+    "query": "a dog crunching food",
+    "p": 0.871,
+    "z": 3.5,
+    "verdict": "strong",
+    "alts": {
+     "footsteps on gravel": 0.0,
+     "paper crumpling": 0.005,
+     "a crackling fire": 0.017,
+     "ice cubes in a glass": 0.107
+    },
+    "pass": true,
+    "sounds_like": [
+     "a squishy wet squelch",
+     "a rubber stretch",
+     "ice cubes in a glass"
+    ]
+   },
+   "coffee1.6": {
+    "query": "a dog crunching food",
+    "p": 0.994,
+    "z": 4.33,
+    "verdict": "strong",
+    "alts": {
+     "footsteps on gravel": 0.0,
+     "paper crumpling": 0.001,
+     "a crackling fire": 0.003,
+     "ice cubes in a glass": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "a squishy wet squelch",
+     "footsteps on gravel",
+     "scissors cutting"
+    ]
+   },
+   "es_bite_low": {
+    "query": "a dog crunching food",
+    "p": 0.032,
+    "z": 1.94,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on gravel": 0.0,
+     "paper crumpling": 0.854,
+     "a crackling fire": 0.114,
+     "ice cubes in a glass": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a camera shutter click",
+     "digging in soil",
+     "dominoes falling"
+    ]
+   }
+  }
+ },
+ "cutlery": {
+  "ranking": [
+   "ultra0",
+   "ultra2",
+   "ultra1",
+   "es_sets"
+  ],
+  "candidates": {
+   "ultra0": {
+    "query": "cutlery clinking on plates at a dinner table",
+    "p": 0.98,
+    "z": 5.47,
+    "verdict": "strong",
+    "alts": {
+     "glass clinking": 0.02,
+     "keys jingling": 0.0,
+     "coins dropping": 0.0,
+     "wind chimes": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "glass clinking",
+     "lego bricks clicking"
+    ]
+   },
+   "ultra1": {
+    "query": "cutlery clinking on plates at a dinner table",
+    "p": 0.825,
+    "z": 5.16,
+    "verdict": "strong",
+    "alts": {
+     "glass clinking": 0.175,
+     "keys jingling": 0.0,
+     "coins dropping": 0.0,
+     "wind chimes": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "glass clinking",
+     "ice cubes in a glass",
+     "a triangle hit"
+    ]
+   },
+   "ultra2": {
+    "query": "cutlery clinking on plates at a dinner table",
+    "p": 0.92,
+    "z": 5.14,
+    "verdict": "strong",
+    "alts": {
+     "glass clinking": 0.08,
+     "keys jingling": 0.0,
+     "coins dropping": 0.0,
+     "wind chimes": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "glass clinking",
+     "ice cubes in a glass",
+     "a metal scrape"
+    ]
+   },
+   "es_sets": {
+    "query": "cutlery clinking on plates at a dinner table",
+    "p": 0.001,
+    "z": 3.25,
+    "verdict": "strong",
+    "alts": {
+     "glass clinking": 0.001,
+     "keys jingling": 0.432,
+     "coins dropping": 0.566,
+     "wind chimes": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "keys jingling",
+     "coins dropping",
+     "ice cubes in a glass"
+    ]
+   }
+  }
+ },
+ "ding": {
+  "ranking": [
+   "c6",
+   "colin_c5",
+   "lift",
+   "lift_e6",
+   "desk",
+   "qvantor"
+  ],
+  "candidates": {
+   "lift_e6": {
+    "query": "an elevator arriving with a ding",
+    "p": 0.001,
+    "z": 1.56,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.993,
+     "a microwave beep": 0.002,
+     "a bicycle bell": 0.005,
+     "a phone notification": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "a kalimba note",
+     "a triangle hit"
+    ]
+   },
+   "lift": {
+    "query": "an elevator arriving with a ding",
+    "p": 0.001,
+    "z": 1.62,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.996,
+     "a microwave beep": 0.001,
+     "a bicycle bell": 0.002,
+     "a phone notification": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "a kalimba note",
+     "a triangle hit"
+    ]
+   },
+   "desk": {
+    "query": "an elevator arriving with a ding",
+    "p": 0,
+    "z": 1.27,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.086,
+     "a microwave beep": 0.0,
+     "a bicycle bell": 0.914,
+     "a phone notification": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a triangle hit",
+     "a glass ting",
+     "a bicycle bell"
+    ]
+   },
+   "c6": {
+    "query": "an elevator arriving with a ding",
+    "p": 0.006,
+    "z": 1.04,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.987,
+     "a microwave beep": 0.001,
+     "a bicycle bell": 0.005,
+     "a phone notification": 0.002
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kalimba note",
+     "a glass ting",
+     "a wine glass ring"
+    ]
+   },
+   "qvantor": {
+    "query": "an elevator arriving with a ding",
+    "p": 0,
+    "z": 1.03,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.69,
+     "a microwave beep": 0.001,
+     "a bicycle bell": 0.306,
+     "a phone notification": 0.003
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "a triangle hit",
+     "a magic sparkle chime"
+    ]
+   },
+   "colin_c5": {
+    "query": "an elevator arriving with a ding",
+    "p": 0.002,
+    "z": 2.19,
+    "verdict": "weak",
+    "alts": {
+     "a doorbell": 0.986,
+     "a microwave beep": 0.0,
+     "a bicycle bell": 0.0,
+     "a phone notification": 0.012
+    },
+    "pass": false,
+    "sounds_like": [
+     "a doorbell",
+     "a success chime",
+     "an error buzz"
+    ]
+   }
+  }
+ },
+ "drop_in": {
+  "ranking": [
+   "soft",
+   "fast_rev",
+   "swoosh_in"
+  ],
+  "candidates": {
+   "swoosh_in": {
+    "query": "a whoosh of something dropping in fast",
+    "p": 0.346,
+    "z": 0.95,
+    "verdict": "no match",
+    "alts": {
+     "a gust of wind": 0.644,
+     "a car passing": 0.001,
+     "a jet plane": 0.003,
+     "a zipper": 0.005
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare roll",
+     "a reverse cymbal swell",
+     "a fast whoosh"
+    ]
+   },
+   "soft": {
+    "query": "a whoosh of something dropping in fast",
+    "p": 0.99,
+    "z": 2.4,
+    "verdict": "weak",
+    "alts": {
+     "a gust of wind": 0.01,
+     "a car passing": 0.0,
+     "a jet plane": 0.0,
+     "a zipper": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a swoosh passing by",
+     "a quick swipe"
+    ]
+   },
+   "fast_rev": {
+    "query": "a whoosh of something dropping in fast",
+    "p": 0.97,
+    "z": 2.49,
+    "verdict": "weak",
+    "alts": {
+     "a gust of wind": 0.029,
+     "a car passing": 0.0,
+     "a jet plane": 0.0,
+     "a zipper": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a whip pan transition",
+     "a short swish"
+    ]
+   }
+  }
+ },
+ "exit": {
+  "ranking": [
+   "dash",
+   "out",
+   "pass",
+   "whip"
+  ],
+  "candidates": {
+   "pass": {
+    "query": "something whooshing fast out of sight",
+    "p": 0.933,
+    "z": 1.96,
+    "verdict": "no match",
+    "alts": {
+     "a gust of wind": 0.067,
+     "a car passing": 0.0,
+     "a jet plane": 0.0,
+     "a zipper": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "cloth whipping through the air",
+     "a fast whoosh",
+     "a snare roll"
+    ]
+   },
+   "out": {
+    "query": "something whooshing fast out of sight",
+    "p": 0.986,
+    "z": 1.43,
+    "verdict": "no match",
+    "alts": {
+     "a gust of wind": 0.001,
+     "a car passing": 0.0,
+     "a jet plane": 0.0,
+     "a zipper": 0.013
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a wooden block hit"
+    ]
+   },
+   "whip": {
+    "query": "something whooshing fast out of sight",
+    "p": 0.467,
+    "z": 1.38,
+    "verdict": "no match",
+    "alts": {
+     "a gust of wind": 0.004,
+     "a car passing": 0.0,
+     "a jet plane": 0.004,
+     "a zipper": 0.525
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare roll",
+     "a record scratch",
+     "crisp hi-hats"
+    ]
+   },
+   "dash": {
+    "query": "something whooshing fast out of sight",
+    "p": 0.988,
+    "z": 1.71,
+    "verdict": "no match",
+    "alts": {
+     "a gust of wind": 0.011,
+     "a car passing": 0.0,
+     "a jet plane": 0.0,
+     "a zipper": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a snare roll",
+     "a snare hit"
+    ]
+   }
+  }
+ },
+ "fade_1": {
+  "ranking": [
+   "magic_fall",
+   "air_fall",
+   "shimmer_air",
+   "teleport_out",
+   "shimmer",
+   "heal_rev",
+   "close_drop"
+  ],
+  "candidates": {
+   "shimmer": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.002,
+    "z": 0.18,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.517,
+     "a phone notification": 0.003,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.478
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "crisp hi-hats",
+     "a triangle hit"
+    ]
+   },
+   "teleport_out": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.003,
+    "z": 0.27,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.06,
+     "a phone notification": 0.001,
+     "a whoosh of air": 0.934,
+     "a synthesizer pad": 0.001,
+     "an error beep": 0.002
+    },
+    "pass": false,
+    "sounds_like": [
+     "a fast whoosh",
+     "a whip pan transition",
+     "a quick swipe"
+    ]
+   },
+   "shimmer_air": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.03,
+    "z": 0.84,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.043,
+     "a phone notification": 0.001,
+     "a whoosh of air": 0.052,
+     "a synthesizer pad": 0.001,
+     "an error beep": 0.874
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "crisp hi-hats"
+    ]
+   },
+   "heal_rev": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.001,
+    "z": 1.01,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.002,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.996,
+     "an error beep": 0.002
+    },
+    "pass": false,
+    "sounds_like": [
+     "a warm analog synth pad",
+     "a reverse cymbal swell",
+     "a success chime"
+    ]
+   },
+   "close_drop": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0,
+    "z": -0.13,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.997,
+     "a phone notification": 0.002,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kalimba note",
+     "a marimba",
+     "a glissando on bar chimes"
+    ]
+   },
+   "magic_fall": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.552,
+    "z": 1.76,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.438,
+     "a phone notification": 0.009,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.001,
+     "an error beep": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a magic sparkle chime",
+     "a glissando on bar chimes",
+     "a success chime"
+    ]
+   },
+   "air_fall": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.065,
+    "z": 1.4,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.001,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.9,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.035
+    },
+    "pass": false,
+    "sounds_like": [
+     "an explosion",
+     "a fast whoosh",
+     "a snare roll"
+    ]
+   }
+  }
+ },
+ "fade_2": {
+  "ranking": [
+   "magic_fall",
+   "air_fall",
+   "teleport_out",
+   "shimmer_air",
+   "shimmer",
+   "close_drop"
+  ],
+  "candidates": {
+   "shimmer": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.001,
+    "z": 0.46,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.095,
+     "a phone notification": 0.001,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.902
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "an error buzz",
+     "a snare hit"
+    ]
+   },
+   "teleport_out": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.012,
+    "z": 0.65,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.04,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.948,
+     "a synthesizer pad": 0.001,
+     "an error beep": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a whip pan transition",
+     "a fast whoosh",
+     "a reverse cymbal swell"
+    ]
+   },
+   "shimmer_air": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.003,
+    "z": 0.13,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.004,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.055,
+     "a synthesizer pad": 0.001,
+     "an error beep": 0.937
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "an error buzz"
+    ]
+   },
+   "close_drop": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0,
+    "z": -0.33,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.952,
+     "a phone notification": 0.001,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.046
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kalimba note",
+     "a glass ting",
+     "a success chime"
+    ]
+   },
+   "magic_fall": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.148,
+    "z": 1.46,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.812,
+     "a phone notification": 0.035,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.003,
+     "an error beep": 0.002
+    },
+    "pass": false,
+    "sounds_like": [
+     "a magic sparkle chime",
+     "a success chime",
+     "a glissando on bar chimes"
+    ]
+   },
+   "air_fall": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.038,
+    "z": 1.32,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.001,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.944,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.017
+    },
+    "pass": false,
+    "sounds_like": [
+     "an explosion",
+     "a snare roll",
+     "a fast whoosh"
+    ]
+   }
+  }
+ },
+ "fade_3": {
+  "ranking": [
+   "magic_fall",
+   "air_fall",
+   "shimmer",
+   "shimmer_air",
+   "teleport_out",
+   "close_drop"
+  ],
+  "candidates": {
+   "shimmer": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.055,
+    "z": 1.03,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.049,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.001,
+     "a synthesizer pad": 0.001,
+     "an error beep": 0.894
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare roll",
+     "a snare hit",
+     "an error buzz"
+    ]
+   },
+   "teleport_out": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.008,
+    "z": 0.7,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.007,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.984,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a fast whoosh",
+     "a whip pan transition",
+     "a reverse cymbal swell"
+    ]
+   },
+   "shimmer_air": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.03,
+    "z": 0.89,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.002,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.677,
+     "a synthesizer pad": 0.002,
+     "an error beep": 0.289
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare roll",
+     "crisp hi-hats",
+     "a snare hit"
+    ]
+   },
+   "close_drop": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0,
+    "z": -0.35,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.999,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kalimba note",
+     "a doorbell",
+     "a success chime"
+    ]
+   },
+   "magic_fall": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.366,
+    "z": 2.03,
+    "verdict": "weak",
+    "alts": {
+     "a doorbell": 0.518,
+     "a phone notification": 0.114,
+     "a whoosh of air": 0.0,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "a magic sparkle chime",
+     "a glissando on bar chimes"
+    ]
+   },
+   "air_fall": {
+    "query": "something softly vanishing, a gentle falling magical sound",
+    "p": 0.086,
+    "z": 1.42,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.002,
+     "a phone notification": 0.0,
+     "a whoosh of air": 0.881,
+     "a synthesizer pad": 0.0,
+     "an error beep": 0.031
+    },
+    "pass": false,
+    "sounds_like": [
+     "a fast whoosh",
+     "an explosion",
+     "a snare roll"
+    ]
+   }
+  }
+ },
+ "fork_scrape": {
+  "ranking": [
+   "katzen",
+   "meyer30",
+   "meyer24"
+  ],
+  "candidates": {
+   "katzen": {
+    "query": "a fork scraping on a plate",
+    "p": 0.199,
+    "z": 4.52,
+    "verdict": "strong",
+    "alts": {
+     "a squeaky door": 0.0,
+     "chalk on a blackboard": 0.0,
+     "a zipper": 0.0,
+     "ice cubes in a glass": 0.801
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "a metal scrape",
+     "a can opening"
+    ]
+   },
+   "meyer30": {
+    "query": "a fork scraping on a plate",
+    "p": 0.06,
+    "z": 3.81,
+    "verdict": "strong",
+    "alts": {
+     "a squeaky door": 0.0,
+     "chalk on a blackboard": 0.0,
+     "a zipper": 0.0,
+     "ice cubes in a glass": 0.94
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "a glass ting",
+     "glass clinking"
+    ]
+   },
+   "meyer24": {
+    "query": "a fork scraping on a plate",
+    "p": 0.002,
+    "z": 3.65,
+    "verdict": "strong",
+    "alts": {
+     "a squeaky door": 0.0,
+     "chalk on a blackboard": 0.0,
+     "a zipper": 0.0,
+     "ice cubes in a glass": 0.998
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "glass clinking",
+     "a wine glass ring"
+    ]
+   }
+  }
+ },
+ "fork_stab": {
+  "ranking": [
+   "buzz1.0",
+   "buzz4.0",
+   "buzz2.5"
+  ],
+  "candidates": {
+   "buzz4.0": {
+    "query": "a fork stabbing food on a plate",
+    "p": 0.167,
+    "z": 2.6,
+    "verdict": "plausible",
+    "alts": {
+     "a knife chopping": 0.046,
+     "glass clinking": 0.786,
+     "a footstep": 0.0,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "glass clinking",
+     "a glass ting"
+    ]
+   },
+   "buzz2.5": {
+    "query": "a fork stabbing food on a plate",
+    "p": 0.131,
+    "z": 2.84,
+    "verdict": "plausible",
+    "alts": {
+     "a knife chopping": 0.089,
+     "glass clinking": 0.78,
+     "a footstep": 0.0,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "glass clinking",
+     "ice cubes in a glass",
+     "a glass ting"
+    ]
+   },
+   "buzz1.0": {
+    "query": "a fork stabbing food on a plate",
+    "p": 0.194,
+    "z": 2.35,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping": 0.083,
+     "glass clinking": 0.723,
+     "a footstep": 0.0,
+     "a door knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "a glass ting",
+     "a metallic clang"
+    ]
+   }
+  }
+ },
+ "head_turn": {
+  "ranking": [
+   "tight",
+   "whip",
+   "stack",
+   "swish"
+  ],
+  "candidates": {
+   "swish": {
+    "query": "a short fast swish",
+    "p": 0.769,
+    "z": 2.95,
+    "verdict": "plausible",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.231,
+     "a page turned": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a reverse cymbal swell",
+     "a fast whoosh",
+     "a spray can hissing"
+    ]
+   },
+   "tight": {
+    "query": "a short fast swish",
+    "p": 1.0,
+    "z": 3.82,
+    "verdict": "strong",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.0,
+     "a page turned": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a stick swung fast through the air",
+     "a whip pan transition"
+    ]
+   },
+   "whip": {
+    "query": "a short fast swish",
+    "p": 1.0,
+    "z": 3.59,
+    "verdict": "strong",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.0,
+     "a page turned": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a stick swung fast through the air",
+     "a fast whoosh",
+     "a whip pan transition"
+    ]
+   },
+   "stack": {
+    "query": "a short fast swish",
+    "p": 0.994,
+    "z": 2.81,
+    "verdict": "plausible",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.006,
+     "a page turned": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a whip pan transition",
+     "a spray can hissing"
+    ]
+   }
+  }
+ },
+ "hum": {
+  "ranking": [
+   "moving",
+   "travel",
+   "quiet",
+   "synth",
+   "synth_dark"
+  ],
+  "candidates": {
+   "synth": {
+    "query": "an elevator humming as it moves",
+    "p": 0.047,
+    "z": 2.22,
+    "verdict": "weak",
+    "alts": {
+     "a refrigerator humming": 0.449,
+     "an airplane cabin": 0.415,
+     "wind blowing": 0.001,
+     "a synthesizer drone": 0.088
+    },
+    "pass": false,
+    "sounds_like": [
+     "a vacuum cleaner",
+     "a computer fan hum",
+     "an electrical hum"
+    ]
+   },
+   "synth_dark": {
+    "query": "an elevator humming as it moves",
+    "p": 0.014,
+    "z": 2.2,
+    "verdict": "weak",
+    "alts": {
+     "a refrigerator humming": 0.347,
+     "an airplane cabin": 0.621,
+     "wind blowing": 0.001,
+     "a synthesizer drone": 0.017
+    },
+    "pass": false,
+    "sounds_like": [
+     "a big braam",
+     "a deep sub bass",
+     "an airplane flying overhead"
+    ]
+   },
+   "travel": {
+    "query": "an elevator humming as it moves",
+    "p": 0.993,
+    "z": 4.35,
+    "verdict": "strong",
+    "alts": {
+     "a refrigerator humming": 0.007,
+     "an airplane cabin": 0.0,
+     "wind blowing": 0.0,
+     "a synthesizer drone": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a microwave beep",
+     "a wine glass ring",
+     "a printer printing"
+    ]
+   },
+   "moving": {
+    "query": "an elevator humming as it moves",
+    "p": 0.999,
+    "z": 3.55,
+    "verdict": "strong",
+    "alts": {
+     "a refrigerator humming": 0.0,
+     "an airplane cabin": 0.0,
+     "wind blowing": 0.0,
+     "a synthesizer drone": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wine glass ring",
+     "a sustained glass harp tone",
+     "a singing bowl"
+    ]
+   },
+   "quiet": {
+    "query": "an elevator humming as it moves",
+    "p": 0.917,
+    "z": 3.86,
+    "verdict": "strong",
+    "alts": {
+     "a refrigerator humming": 0.08,
+     "an airplane cabin": 0.003,
+     "wind blowing": 0.0,
+     "a synthesizer drone": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a drawer closing",
+     "a metal scrape",
+     "a creaking door"
+    ]
+   }
+  }
+ },
+ "land": {
+  "ranking": [
+   "nolimit",
+   "nolimit_501",
+   "nolimit_thump",
+   "drop",
+   "sheyvan",
+   "es_concrete",
+   "kickflip"
+  ],
+  "candidates": {
+   "nolimit": {
+    "query": "a skateboard landing on the street, a clack and a thump",
+    "p": 0.081,
+    "z": 2.52,
+    "verdict": "plausible",
+    "alts": {
+     "a door slamming": 0.003,
+     "a snare drum hit": 0.163,
+     "a book dropped": 0.483,
+     "a punch": 0.27
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a plastic object falling on a table"
+    ]
+   },
+   "sheyvan": {
+    "query": "a skateboard landing on the street, a clack and a thump",
+    "p": 0,
+    "z": 2.32,
+    "verdict": "weak",
+    "alts": {
+     "a door slamming": 0.0,
+     "a snare drum hit": 1.0,
+     "a book dropped": 0.0,
+     "a punch": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a wooden block hit"
+    ]
+   },
+   "nolimit_thump": {
+    "query": "a skateboard landing on the street, a clack and a thump",
+    "p": 0.027,
+    "z": 2.45,
+    "verdict": "weak",
+    "alts": {
+     "a door slamming": 0.002,
+     "a snare drum hit": 0.147,
+     "a book dropped": 0.42,
+     "a punch": 0.404
+    },
+    "pass": false,
+    "sounds_like": [
+     "a box lid closing",
+     "a snare hit",
+     "a punchy impact hit"
+    ]
+   },
+   "es_concrete": {
+    "query": "a skateboard landing on the street, a clack and a thump",
+    "p": 0,
+    "z": 1.46,
+    "verdict": "no match",
+    "alts": {
+     "a door slamming": 0.0,
+     "a snare drum hit": 0.064,
+     "a book dropped": 0.892,
+     "a punch": 0.043
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a body falling on the ground",
+     "a kick drum"
+    ]
+   },
+   "kickflip": {
+    "query": "a skateboard landing on the street, a clack and a thump",
+    "p": 0,
+    "z": 1.33,
+    "verdict": "no match",
+    "alts": {
+     "a door slamming": 0.0,
+     "a snare drum hit": 0.839,
+     "a book dropped": 0.025,
+     "a punch": 0.136
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a punchy impact hit",
+     "a gunshot"
+    ]
+   },
+   "nolimit_501": {
+    "query": "a skateboard landing on the street, a clack and a thump",
+    "p": 0.081,
+    "z": 2.52,
+    "verdict": "plausible",
+    "alts": {
+     "a door slamming": 0.003,
+     "a snare drum hit": 0.163,
+     "a book dropped": 0.483,
+     "a punch": 0.27
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a plastic object falling on a table"
+    ]
+   },
+   "drop": {
+    "query": "a skateboard landing on the street, a clack and a thump",
+    "p": 0.002,
+    "z": 1.61,
+    "verdict": "no match",
+    "alts": {
+     "a door slamming": 0.0,
+     "a snare drum hit": 0.924,
+     "a book dropped": 0.069,
+     "a punch": 0.005
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a wooden block hit"
+    ]
+   }
+  }
+ },
+ "ohh": {
+  "ranking": [
+   "gasp_group",
+   "gasp_ooh_up",
+   "es_gasp_stack",
+   "gasp_ooh",
+   "group_ooh",
+   "crowd_gasp"
+  ],
+  "candidates": {
+   "group_ooh": {
+    "query": "a small group of people gasping \"ohh!\" in surprise",
+    "p": 0.962,
+    "z": 4.0,
+    "verdict": "strong",
+    "alts": {
+     "people talking": 0.0,
+     "a crowd cheering": 0.017,
+     "a cow mooing": 0.018,
+     "wind blowing": 0.0,
+     "a choir singing": 0.003
+    },
+    "pass": true,
+    "sounds_like": [
+     "a sustained glass harp tone",
+     "a crowd cheering",
+     "singing vocals"
+    ],
+    "speech": 0.0,
+    "labels": [
+     [
+      "Roar",
+      0.783
+     ],
+     [
+      "Animal",
+      0.359
+     ],
+     [
+      "Roaring cats (lions, tigers)",
+      0.263
+     ],
+     [
+      "Wild animals",
+      0.141
+     ],
+     [
+      "Sound effect",
+      0.129
+     ]
+    ]
+   },
+   "gasp_ooh": {
+    "query": "a small group of people gasping \"ohh!\" in surprise",
+    "p": 0.999,
+    "z": 4.89,
+    "verdict": "strong",
+    "alts": {
+     "people talking": 0.0,
+     "a crowd cheering": 0.0,
+     "a cow mooing": 0.0,
+     "wind blowing": 0.0,
+     "a choir singing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "singing vocals",
+     "a man shouting",
+     "a crowd cheering"
+    ],
+    "speech": 0.0,
+    "labels": [
+     [
+      "Grunt",
+      0.185
+     ],
+     [
+      "Sound effect",
+      0.177
+     ],
+     [
+      "Groan",
+      0.13
+     ],
+     [
+      "Gasp",
+      0.118
+     ],
+     [
+      "Roar",
+      0.069
+     ]
+    ]
+   },
+   "gasp_group": {
+    "query": "a small group of people gasping \"ohh!\" in surprise",
+    "p": 1.0,
+    "z": 5.0,
+    "verdict": "strong",
+    "alts": {
+     "people talking": 0.0,
+     "a crowd cheering": 0.0,
+     "a cow mooing": 0.0,
+     "wind blowing": 0.0,
+     "a choir singing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a man shouting",
+     "a punchy impact hit",
+     "a vocal chop"
+    ],
+    "speech": 0.0,
+    "labels": [
+     [
+      "Sigh",
+      0.548
+     ],
+     [
+      "Gasp",
+      0.457
+     ]
+    ]
+   },
+   "gasp_ooh_up": {
+    "query": "a small group of people gasping \"ohh!\" in surprise",
+    "p": 0.999,
+    "z": 5.08,
+    "verdict": "strong",
+    "alts": {
+     "people talking": 0.0,
+     "a crowd cheering": 0.0,
+     "a cow mooing": 0.0,
+     "wind blowing": 0.0,
+     "a choir singing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a crowd cheering",
+     "singing vocals",
+     "a man shouting"
+    ],
+    "speech": 0.0,
+    "labels": [
+     [
+      "Gasp",
+      0.199
+     ],
+     [
+      "Sound effect",
+      0.116
+     ],
+     [
+      "Groan",
+      0.073
+     ],
+     [
+      "Grunt",
+      0.056
+     ]
+    ]
+   },
+   "crowd_gasp": {
+    "query": "a small group of people gasping \"ohh!\" in surprise",
+    "p": 0.356,
+    "z": 3.02,
+    "verdict": "strong",
+    "alts": {
+     "people talking": 0.0,
+     "a crowd cheering": 0.116,
+     "a cow mooing": 0.062,
+     "wind blowing": 0.0,
+     "a choir singing": 0.467
+    },
+    "pass": false,
+    "sounds_like": [
+     "a cymbal roll",
+     "a choir",
+     "a snare hit"
+    ],
+    "speech": 0.0,
+    "labels": [
+     [
+      "Roar",
+      0.504
+     ],
+     [
+      "Sound effect",
+      0.15
+     ],
+     [
+      "Crowd",
+      0.055
+     ]
+    ]
+   },
+   "es_gasp_stack": {
+    "query": "a small group of people gasping \"ohh!\" in surprise",
+    "p": 0.999,
+    "z": 4.92,
+    "verdict": "strong",
+    "alts": {
+     "people talking": 0.0,
+     "a crowd cheering": 0.0,
+     "a cow mooing": 0.001,
+     "wind blowing": 0.0,
+     "a choir singing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a snare hit",
+     "a man shouting"
+    ],
+    "speech": 0.058,
+    "labels": [
+     [
+      "Sigh",
+      0.545
+     ],
+     [
+      "Gasp",
+      0.252
+     ],
+     [
+      "Sound effect",
+      0.088
+     ],
+     [
+      "Groan",
+      0.059
+     ],
+     [
+      "Male speech, man speaking",
+      0.058
+     ]
+    ]
+   }
+  }
+ },
+ "ollie": {
+  "ranking": [
+   "mbezzola",
+   "es_clapper",
+   "blackneon",
+   "nolimit",
+   "sheyvan",
+   "kickflip",
+   "es_chop"
+  ],
+  "candidates": {
+   "nolimit": {
+    "query": "a skateboard ollie: the tail snapping on the ground",
+    "p": 0.037,
+    "z": 2.09,
+    "verdict": "weak",
+    "alts": {
+     "a snare drum hit": 0.309,
+     "a door slamming": 0.001,
+     "a gunshot": 0.002,
+     "a hand clap": 0.005,
+     "a book dropped": 0.646
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a punchy impact hit"
+    ]
+   },
+   "sheyvan": {
+    "query": "a skateboard ollie: the tail snapping on the ground",
+    "p": 0.006,
+    "z": 1.5,
+    "verdict": "no match",
+    "alts": {
+     "a snare drum hit": 0.988,
+     "a door slamming": 0.0,
+     "a gunshot": 0.001,
+     "a hand clap": 0.003,
+     "a book dropped": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a box lid closing"
+    ]
+   },
+   "mbezzola": {
+    "query": "a skateboard ollie: the tail snapping on the ground",
+    "p": 0.265,
+    "z": 2.27,
+    "verdict": "weak",
+    "alts": {
+     "a snare drum hit": 0.533,
+     "a door slamming": 0.0,
+     "a gunshot": 0.0,
+     "a hand clap": 0.013,
+     "a book dropped": 0.187
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a body falling on the ground"
+    ]
+   },
+   "es_chop": {
+    "query": "a skateboard ollie: the tail snapping on the ground",
+    "p": 0.002,
+    "z": 0.23,
+    "verdict": "no match",
+    "alts": {
+     "a snare drum hit": 0.869,
+     "a door slamming": 0.0,
+     "a gunshot": 0.0,
+     "a hand clap": 0.004,
+     "a book dropped": 0.125
+    },
+    "pass": false,
+    "sounds_like": [
+     "a single mechanical keyboard key press",
+     "a quick swipe",
+     "a camera shutter click"
+    ]
+   },
+   "es_clapper": {
+    "query": "a skateboard ollie: the tail snapping on the ground",
+    "p": 0.106,
+    "z": 0.35,
+    "verdict": "no match",
+    "alts": {
+     "a snare drum hit": 0.538,
+     "a door slamming": 0.001,
+     "a gunshot": 0.081,
+     "a hand clap": 0.258,
+     "a book dropped": 0.016
+    },
+    "pass": false,
+    "sounds_like": [
+     "a camera shutter click",
+     "a single mechanical keyboard key press",
+     "a spacebar press"
+    ]
+   },
+   "kickflip": {
+    "query": "a skateboard ollie: the tail snapping on the ground",
+    "p": 0.004,
+    "z": 2.55,
+    "verdict": "plausible",
+    "alts": {
+     "a snare drum hit": 0.996,
+     "a door slamming": 0.0,
+     "a gunshot": 0.0,
+     "a hand clap": 0.0,
+     "a book dropped": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a wooden block hit",
+     "a box lid closing"
+    ]
+   },
+   "blackneon": {
+    "query": "a skateboard ollie: the tail snapping on the ground",
+    "p": 0.094,
+    "z": 1.8,
+    "verdict": "no match",
+    "alts": {
+     "a snare drum hit": 0.425,
+     "a door slamming": 0.0,
+     "a gunshot": 0.0,
+     "a hand clap": 0.004,
+     "a book dropped": 0.477
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a punchy impact hit",
+     "a box lid closing"
+    ]
+   }
+  }
+ },
+ "ollie_pair": {
+  "ranking": [
+   "nolimit+nolimit",
+   "kickflip+nolimit",
+   "kickflip+kickflip",
+   "nolimit+kickflip"
+  ],
+  "candidates": {
+   "nolimit+nolimit": {
+    "query": "a skateboard ollie: the tail snapping, then the board landing",
+    "p": 1.0,
+    "z": 4.52,
+    "verdict": "strong",
+    "alts": {
+     "a snare drum played twice": 0.0,
+     "a door slamming": 0.0,
+     "a book dropped twice": 0.0,
+     "hands clapping": 0.0,
+     "a knock on a door": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a plastic object falling on a table"
+    ]
+   },
+   "nolimit+kickflip": {
+    "query": "a skateboard ollie: the tail snapping, then the board landing",
+    "p": 0.998,
+    "z": 3.96,
+    "verdict": "strong",
+    "alts": {
+     "a snare drum played twice": 0.0,
+     "a door slamming": 0.0,
+     "a book dropped twice": 0.002,
+     "hands clapping": 0.0,
+     "a knock on a door": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a punchy impact hit"
+    ]
+   },
+   "kickflip+nolimit": {
+    "query": "a skateboard ollie: the tail snapping, then the board landing",
+    "p": 1.0,
+    "z": 4.47,
+    "verdict": "strong",
+    "alts": {
+     "a snare drum played twice": 0.0,
+     "a door slamming": 0.0,
+     "a book dropped twice": 0.0,
+     "hands clapping": 0.0,
+     "a knock on a door": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a wooden block hit"
+    ]
+   },
+   "kickflip+kickflip": {
+    "query": "a skateboard ollie: the tail snapping, then the board landing",
+    "p": 0.999,
+    "z": 3.96,
+    "verdict": "strong",
+    "alts": {
+     "a snare drum played twice": 0.001,
+     "a door slamming": 0.0,
+     "a book dropped twice": 0.001,
+     "hands clapping": 0.0,
+     "a knock on a door": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a wooden block hit"
+    ]
+   }
+  }
+ },
+ "phone": {
+  "ranking": [
+   "vibrate1",
+   "vibrate",
+   "clack_vibrate"
+  ],
+  "candidates": {
+   "vibrate": {
+    "query": "a mobile phone buzzing as it vibrates on the floor",
+    "p": 0.664,
+    "z": 5.17,
+    "verdict": "strong",
+    "alts": {
+     "a bee buzzing": 0.0,
+     "an electric razor": 0.006,
+     "a doorbell buzzer": 0.33,
+     "someone snoring": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a phone vibration buzz",
+     "an error buzz",
+     "a car horn honking"
+    ]
+   },
+   "clack_vibrate": {
+    "query": "a mobile phone buzzing as it vibrates on the floor",
+    "p": 0.18,
+    "z": 4.46,
+    "verdict": "strong",
+    "alts": {
+     "a bee buzzing": 0.0,
+     "an electric razor": 0.001,
+     "a doorbell buzzer": 0.818,
+     "someone snoring": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a phone vibration buzz",
+     "an error buzz",
+     "a car horn honking"
+    ]
+   },
+   "vibrate1": {
+    "query": "a mobile phone buzzing as it vibrates on the floor",
+    "p": 0.921,
+    "z": 5.42,
+    "verdict": "strong",
+    "alts": {
+     "a bee buzzing": 0.0,
+     "an electric razor": 0.008,
+     "a doorbell buzzer": 0.071,
+     "someone snoring": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a phone vibration buzz",
+     "an error buzz",
+     "a car horn honking"
+    ]
+   }
+  }
+ },
+ "pop_1": {
+  "ranking": [
+   "pluck",
+   "mouth",
+   "bubble"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 1.0,
+    "z": 3.76,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.0,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a kalimba note",
+     "a cork pop",
+     "a glass ting"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.967,
+    "z": 2.91,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.024,
+     "a mouse click": 0.0,
+     "a kiss": 0.006
+    },
+    "pass": true,
+    "sounds_like": [
+     "a bubble pop",
+     "an error buzz",
+     "a chat message pop"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.996,
+    "z": 4.0,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.004,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a cork pop",
+     "a mouth pop",
+     "a suction cup pop"
+    ]
+   }
+  }
+ },
+ "pop_10": {
+  "ranking": [
+   "pluck",
+   "bubble",
+   "mouth"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 0.999,
+    "z": 3.71,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.001,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wooden block hit",
+     "a snare hit",
+     "a cork pop"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.642,
+    "z": 2.58,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.126,
+     "a water drop": 0.02,
+     "a mouse click": 0.004,
+     "a kiss": 0.209
+    },
+    "pass": true,
+    "sounds_like": [
+     "a police siren",
+     "a triangle hit",
+     "an alarm clock beeping"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.495,
+    "z": 2.55,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.037,
+     "a water drop": 0.458,
+     "a mouse click": 0.002,
+     "a kiss": 0.007
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a suction cup pop",
+     "a cork pop"
+    ]
+   }
+  }
+ },
+ "pop_2": {
+  "ranking": [
+   "pluck",
+   "mouth",
+   "bubble"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 1.0,
+    "z": 4.17,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.0,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a cork pop",
+     "a kalimba note",
+     "a mouth pop"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.953,
+    "z": 2.88,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.037,
+     "a mouse click": 0.0,
+     "a kiss": 0.008
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wooden block hit",
+     "a bubble pop",
+     "a chat message pop"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.978,
+    "z": 3.73,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.022,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a cork pop",
+     "bubbles underwater",
+     "a suction cup pop"
+    ]
+   }
+  }
+ },
+ "pop_3": {
+  "ranking": [
+   "pluck",
+   "bubble",
+   "mouth"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 1.0,
+    "z": 3.94,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.0,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a cork pop",
+     "a kalimba note",
+     "a glass ting"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.965,
+    "z": 2.84,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.027,
+     "a mouse click": 0.0,
+     "a kiss": 0.005
+    },
+    "pass": true,
+    "sounds_like": [
+     "a bubble pop",
+     "a chat message pop",
+     "a liquid bloop"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.923,
+    "z": 3.09,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.074,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a rubber stretch",
+     "bubbles underwater",
+     "a snare hit"
+    ]
+   }
+  }
+ },
+ "pop_4": {
+  "ranking": [
+   "pluck",
+   "bubble",
+   "mouth"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 0.994,
+    "z": 3.25,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.006,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a kalimba note",
+     "a wooden block hit",
+     "a glass ting"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.978,
+    "z": 3.26,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.003,
+     "a water drop": 0.004,
+     "a mouse click": 0.0,
+     "a kiss": 0.015
+    },
+    "pass": true,
+    "sounds_like": [
+     "a bubble pop",
+     "a wooden block hit",
+     "a chat message pop"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.92,
+    "z": 2.99,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.077,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a kalimba note",
+     "a sustained glass harp tone"
+    ]
+   }
+  }
+ },
+ "pop_5": {
+  "ranking": [
+   "pluck",
+   "bubble",
+   "mouth"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 1.0,
+    "z": 3.93,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.0,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wooden block hit",
+     "a kalimba note",
+     "a snare hit"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.979,
+    "z": 3.23,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.003,
+     "a water drop": 0.002,
+     "a mouse click": 0.0,
+     "a kiss": 0.016
+    },
+    "pass": true,
+    "sounds_like": [
+     "a bubble pop",
+     "a success chime",
+     "a chat message pop"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.942,
+    "z": 3.21,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.056,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a cork pop",
+     "a suction cup pop"
+    ]
+   }
+  }
+ },
+ "pop_6": {
+  "ranking": [
+   "pluck",
+   "bubble",
+   "mouth"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 0.999,
+    "z": 3.67,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.001,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a cork pop",
+     "a wooden block hit",
+     "a kalimba note"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.979,
+    "z": 3.5,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.006,
+     "a water drop": 0.003,
+     "a mouse click": 0.0,
+     "a kiss": 0.012
+    },
+    "pass": true,
+    "sounds_like": [
+     "a bubble pop",
+     "a police siren",
+     "a wooden block hit"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.692,
+    "z": 2.58,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.01,
+     "a water drop": 0.295,
+     "a mouse click": 0.002,
+     "a kiss": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a wooden block hit",
+     "a suction cup pop"
+    ]
+   }
+  }
+ },
+ "pop_7": {
+  "ranking": [
+   "pluck",
+   "bubble",
+   "mouth"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 0.997,
+    "z": 3.48,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.003,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wooden block hit",
+     "a kalimba note",
+     "a cork pop"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.905,
+    "z": 3.08,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.013,
+     "a water drop": 0.017,
+     "a mouse click": 0.0,
+     "a kiss": 0.065
+    },
+    "pass": true,
+    "sounds_like": [
+     "a police siren",
+     "a success chime",
+     "a balloon squeak"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.902,
+    "z": 3.28,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.095,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a suction cup pop",
+     "a cork pop"
+    ]
+   }
+  }
+ },
+ "pop_8": {
+  "ranking": [
+   "pluck",
+   "mouth",
+   "bubble"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 0.997,
+    "z": 3.33,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.002,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wooden block hit",
+     "a cork pop",
+     "a kalimba note"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.649,
+    "z": 2.67,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.029,
+     "a water drop": 0.021,
+     "a mouse click": 0.002,
+     "a kiss": 0.299
+    },
+    "pass": true,
+    "sounds_like": [
+     "a police siren",
+     "a success chime",
+     "a triangle hit"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.806,
+    "z": 3.05,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.006,
+     "a water drop": 0.185,
+     "a mouse click": 0.0,
+     "a kiss": 0.003
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a cork pop",
+     "a suction cup pop"
+    ]
+   }
+  }
+ },
+ "pop_9": {
+  "ranking": [
+   "pluck",
+   "bubble",
+   "mouth"
+  ],
+  "candidates": {
+   "pluck": {
+    "query": "a cartoon pop",
+    "p": 0.996,
+    "z": 3.35,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.0,
+     "a water drop": 0.004,
+     "a mouse click": 0.0,
+     "a kiss": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a kalimba note",
+     "a wooden block hit",
+     "a snare hit"
+    ]
+   },
+   "bubble": {
+    "query": "a cartoon pop",
+    "p": 0.628,
+    "z": 2.63,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.037,
+     "a water drop": 0.02,
+     "a mouse click": 0.002,
+     "a kiss": 0.313
+    },
+    "pass": true,
+    "sounds_like": [
+     "a police siren",
+     "a success chime",
+     "a balloon squeak"
+    ]
+   },
+   "mouth": {
+    "query": "a cartoon pop",
+    "p": 0.621,
+    "z": 3.0,
+    "verdict": "strong",
+    "alts": {
+     "a finger snap": 0.002,
+     "a water drop": 0.375,
+     "a mouse click": 0.0,
+     "a kiss": 0.002
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a cork pop",
+     "a suction cup pop"
+    ]
+   }
+  }
+ },
+ "push": {
+  "ranking": [
+   "street2",
+   "street0",
+   "street3",
+   "street1",
+   "es_scuff",
+   "es_sweep"
+  ],
+  "candidates": {
+   "street0": {
+    "query": "a skateboarder pushing off, a shoe scuffing on the street",
+    "p": 0.998,
+    "z": 4.38,
+    "verdict": "strong",
+    "alts": {
+     "a footstep": 0.0,
+     "a broom sweeping": 0.0,
+     "sandpaper rubbing": 0.001,
+     "a whoosh of air": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a wooden block hit",
+     "a snare hit"
+    ]
+   },
+   "street1": {
+    "query": "a skateboarder pushing off, a shoe scuffing on the street",
+    "p": 0.663,
+    "z": 3.76,
+    "verdict": "strong",
+    "alts": {
+     "a footstep": 0.0,
+     "a broom sweeping": 0.006,
+     "sandpaper rubbing": 0.33,
+     "a whoosh of air": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a snare roll",
+     "a snare hit"
+    ]
+   },
+   "street2": {
+    "query": "a skateboarder pushing off, a shoe scuffing on the street",
+    "p": 0.999,
+    "z": 4.01,
+    "verdict": "strong",
+    "alts": {
+     "a footstep": 0.0,
+     "a broom sweeping": 0.0,
+     "sandpaper rubbing": 0.001,
+     "a whoosh of air": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a horse galloping"
+    ]
+   },
+   "street3": {
+    "query": "a skateboarder pushing off, a shoe scuffing on the street",
+    "p": 0.981,
+    "z": 3.99,
+    "verdict": "strong",
+    "alts": {
+     "a footstep": 0.0,
+     "a broom sweeping": 0.001,
+     "sandpaper rubbing": 0.018,
+     "a whoosh of air": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a snare hit",
+     "a snare roll"
+    ]
+   },
+   "es_scuff": {
+    "query": "a skateboarder pushing off, a shoe scuffing on the street",
+    "p": 0.002,
+    "z": 1.14,
+    "verdict": "no match",
+    "alts": {
+     "a footstep": 0.003,
+     "a broom sweeping": 0.005,
+     "sandpaper rubbing": 0.661,
+     "a whoosh of air": 0.329
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "paper rustling",
+     "a body falling on the ground"
+    ]
+   },
+   "es_sweep": {
+    "query": "a skateboarder pushing off, a shoe scuffing on the street",
+    "p": 0,
+    "z": 0.46,
+    "verdict": "no match",
+    "alts": {
+     "a footstep": 0.0,
+     "a broom sweeping": 0.109,
+     "sandpaper rubbing": 0.161,
+     "a whoosh of air": 0.729
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "crisp hi-hats"
+    ]
+   }
+  }
+ },
+ "roll": {
+  "ranking": [
+   "street0",
+   "es_roll",
+   "street2",
+   "street1",
+   "es_roll1",
+   "slow"
+  ],
+  "candidates": {
+   "street0": {
+    "query": "a skateboard rolling on the street",
+    "p": 1.0,
+    "z": 4.9,
+    "verdict": "strong",
+    "alts": {
+     "rain falling": 0.0,
+     "a car passing": 0.0,
+     "a train on rails": 0.0,
+     "wind blowing": 0.0,
+     "bacon frying": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a snare roll",
+     "a saw cutting wood"
+    ]
+   },
+   "street1": {
+    "query": "a skateboard rolling on the street",
+    "p": 1.0,
+    "z": 4.65,
+    "verdict": "strong",
+    "alts": {
+     "rain falling": 0.0,
+     "a car passing": 0.0,
+     "a train on rails": 0.0,
+     "wind blowing": 0.0,
+     "bacon frying": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a snare roll",
+     "a vacuum cleaner"
+    ]
+   },
+   "street2": {
+    "query": "a skateboard rolling on the street",
+    "p": 1.0,
+    "z": 4.74,
+    "verdict": "strong",
+    "alts": {
+     "rain falling": 0.0,
+     "a car passing": 0.0,
+     "a train on rails": 0.0,
+     "wind blowing": 0.0,
+     "bacon frying": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a snare roll",
+     "a saw cutting wood"
+    ]
+   },
+   "es_roll": {
+    "query": "a skateboard rolling on the street",
+    "p": 1.0,
+    "z": 4.82,
+    "verdict": "strong",
+    "alts": {
+     "rain falling": 0.0,
+     "a car passing": 0.0,
+     "a train on rails": 0.0,
+     "wind blowing": 0.0,
+     "bacon frying": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a vacuum cleaner",
+     "a saw cutting wood",
+     "a bee flying by"
+    ]
+   },
+   "es_roll1": {
+    "query": "a skateboard rolling on the street",
+    "p": 0.999,
+    "z": 3.7,
+    "verdict": "strong",
+    "alts": {
+     "rain falling": 0.0,
+     "a car passing": 0.0,
+     "a train on rails": 0.0,
+     "wind blowing": 0.001,
+     "bacon frying": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a gust of wind rushing past",
+     "cloth whipping through the air",
+     "a stick swung fast through the air"
+    ]
+   },
+   "slow": {
+    "query": "a skateboard rolling on the street",
+    "p": 0.79,
+    "z": 3.11,
+    "verdict": "strong",
+    "alts": {
+     "rain falling": 0.168,
+     "a car passing": 0.0,
+     "a train on rails": 0.0,
+     "wind blowing": 0.008,
+     "bacon frying": 0.033
+    },
+    "pass": true,
+    "sounds_like": [
+     "a gust of wind rushing past",
+     "rain on a window",
+     "a record scratch"
+    ]
+   }
+  }
+ },
+ "scatter_crisps": {
+  "ranking": [
+   "synth0",
+   "synth1"
+  ],
+  "candidates": {
+   "synth0": {
+    "query": "potato crisps scattering on the floor, little crunches",
+    "p": 0.007,
+    "z": 1.04,
+    "verdict": "no match",
+    "alts": {
+     "rain on a window": 0.002,
+     "typing on a keyboard": 0.224,
+     "a clock ticking": 0.486,
+     "popcorn popping": 0.282
+    },
+    "pass": false,
+    "sounds_like": [
+     "crisp hi-hats",
+     "keys jingling",
+     "a ratchet clicking"
+    ]
+   },
+   "synth1": {
+    "query": "potato crisps scattering on the floor, little crunches",
+    "p": 0.001,
+    "z": 0.67,
+    "verdict": "no match",
+    "alts": {
+     "rain on a window": 0.001,
+     "typing on a keyboard": 0.245,
+     "a clock ticking": 0.333,
+     "popcorn popping": 0.421
+    },
+    "pass": false,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a ratchet clicking",
+     "lego bricks clicking"
+    ]
+   }
+  }
+ },
+ "scratch": {
+  "ranking": [
+   "es1",
+   "es3",
+   "es2",
+   "es0"
+  ],
+  "candidates": {
+   "es0": {
+    "query": "a record scratch, a DJ scratching a vinyl record",
+    "p": 0.984,
+    "z": 3.32,
+    "verdict": "strong",
+    "alts": {
+     "a zipper": 0.016,
+     "a squeaky door": 0.0,
+     "a whoosh": 0.0,
+     "a cat screeching": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a rubber stretch",
+     "a record scratch",
+     "a phone vibration buzz"
+    ]
+   },
+   "es1": {
+    "query": "a record scratch, a DJ scratching a vinyl record",
+    "p": 1.0,
+    "z": 4.03,
+    "verdict": "strong",
+    "alts": {
+     "a zipper": 0.0,
+     "a squeaky door": 0.0,
+     "a whoosh": 0.0,
+     "a cat screeching": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a rubber stretch",
+     "a balloon squeak"
+    ]
+   },
+   "es2": {
+    "query": "a record scratch, a DJ scratching a vinyl record",
+    "p": 0.992,
+    "z": 3.48,
+    "verdict": "strong",
+    "alts": {
+     "a zipper": 0.008,
+     "a squeaky door": 0.0,
+     "a whoosh": 0.0,
+     "a cat screeching": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a rubber stretch",
+     "a record scratch",
+     "a phone vibration buzz"
+    ]
+   },
+   "es3": {
+    "query": "a record scratch, a DJ scratching a vinyl record",
+    "p": 1.0,
+    "z": 3.83,
+    "verdict": "strong",
+    "alts": {
+     "a zipper": 0.0,
+     "a squeaky door": 0.0,
+     "a whoosh": 0.0,
+     "a cat screeching": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a rubber stretch",
+     "a balloon squeak"
+    ]
+   }
+  }
+ },
+ "slide": {
+  "ranking": [
+   "plate_set",
+   "sweep_plate",
+   "paper"
+  ],
+  "candidates": {
+   "paper": {
+    "query": "a plate slid across a table",
+    "p": 0,
+    "z": 0.59,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.0,
+     "a whoosh": 0.779,
+     "a broom sweeping": 0.209,
+     "a zipper": 0.012
+    },
+    "pass": false,
+    "sounds_like": [
+     "a quick swipe",
+     "a fast whoosh",
+     "a whip pan transition"
+    ]
+   },
+   "plate_set": {
+    "query": "a plate slid across a table",
+    "p": 0.994,
+    "z": 2.04,
+    "verdict": "weak",
+    "alts": {
+     "paper rustling": 0.0,
+     "a whoosh": 0.002,
+     "a broom sweeping": 0.003,
+     "a zipper": 0.002
+    },
+    "pass": true,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "glass clinking",
+     "a metal scrape"
+    ]
+   },
+   "sweep_plate": {
+    "query": "a plate slid across a table",
+    "p": 0.493,
+    "z": 1.89,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.0,
+     "a whoosh": 0.01,
+     "a broom sweeping": 0.023,
+     "a zipper": 0.474
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "dominoes falling",
+     "coins dropping"
+    ]
+   }
+  }
+ },
+ "sparkle": {
+  "ranking": [
+   "burst",
+   "gem_c7",
+   "twinkle"
+  ],
+  "candidates": {
+   "gem_c7": {
+    "query": "a magical twinkling sparkle",
+    "p": 0.095,
+    "z": 2.09,
+    "verdict": "weak",
+    "alts": {
+     "a doorbell": 0.864,
+     "a phone notification": 0.0,
+     "wind chimes": 0.0,
+     "glass breaking": 0.04
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "a glass ting",
+     "a triangle hit"
+    ]
+   },
+   "burst": {
+    "query": "a magical twinkling sparkle",
+    "p": 0.794,
+    "z": 1.63,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.016,
+     "a phone notification": 0.0,
+     "wind chimes": 0.0,
+     "glass breaking": 0.189
+    },
+    "pass": true,
+    "sounds_like": [
+     "a cat meowing",
+     "a finger squeaking on glass",
+     "a balloon squeak"
+    ]
+   },
+   "twinkle": {
+    "query": "a magical twinkling sparkle",
+    "p": 0.002,
+    "z": 1.08,
+    "verdict": "no match",
+    "alts": {
+     "a doorbell": 0.99,
+     "a phone notification": 0.008,
+     "wind chimes": 0.0,
+     "glass breaking": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kalimba note",
+     "a success chime",
+     "a doorbell"
+    ]
+   }
+  }
+ },
+ "tap": {
+  "ranking": [
+   "tick_wood",
+   "knock_table",
+   "book",
+   "hollow",
+   "step_wood"
+  ],
+  "candidates": {
+   "tick_wood": {
+    "query": "a sneaker stepping onto a skateboard deck, a small wooden tap",
+    "p": 0.071,
+    "z": 1.4,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.0,
+     "a finger snap": 0.048,
+     "a mouse click": 0.003,
+     "a drum hit": 0.878
+    },
+    "pass": false,
+    "sounds_like": [
+     "a wooden block hit",
+     "a kalimba note",
+     "a cork pop"
+    ]
+   },
+   "knock_table": {
+    "query": "a sneaker stepping onto a skateboard deck, a small wooden tap",
+    "p": 0.004,
+    "z": 1.15,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.384,
+     "a finger snap": 0.001,
+     "a mouse click": 0.0,
+     "a drum hit": 0.611
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a box lid closing",
+     "a wooden block hit"
+    ]
+   },
+   "step_wood": {
+    "query": "a sneaker stepping onto a skateboard deck, a small wooden tap",
+    "p": 0,
+    "z": 1.21,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.0,
+     "a finger snap": 0.0,
+     "a mouse click": 0.0,
+     "a drum hit": 1.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a snare hit",
+     "a kick drum"
+    ]
+   },
+   "book": {
+    "query": "a sneaker stepping onto a skateboard deck, a small wooden tap",
+    "p": 0.001,
+    "z": 1.36,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.0,
+     "a finger snap": 0.001,
+     "a mouse click": 0.0,
+     "a drum hit": 0.999
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a punchy kick drum pattern",
+     "a kick drum"
+    ]
+   },
+   "hollow": {
+    "query": "a sneaker stepping onto a skateboard deck, a small wooden tap",
+    "p": 0.001,
+    "z": 0.43,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.198,
+     "a finger snap": 0.0,
+     "a mouse click": 0.001,
+     "a drum hit": 0.8
+    },
+    "pass": false,
+    "sounds_like": [
+     "a wooden block hit",
+     "a single mechanical keyboard key press",
+     "an enter key press"
+    ]
+   }
+  }
+ },
+ "thud": {
+  "ranking": [
+   "sack_lp",
+   "appear",
+   "door",
+   "sack",
+   "boom_short",
+   "hurt",
+   "cut_kick"
+  ],
+  "candidates": {
+   "appear": {
+    "query": "a deep soft thud",
+    "p": 0.464,
+    "z": 1.54,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.0,
+     "a gunshot": 0.032,
+     "a hand clap": 0.501,
+     "glass breaking": 0.002
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a punchy kick drum pattern",
+     "a kick drum"
+    ]
+   },
+   "sack": {
+    "query": "a deep soft thud",
+    "p": 0.398,
+    "z": 1.57,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.145,
+     "a gunshot": 0.398,
+     "a hand clap": 0.04,
+     "glass breaking": 0.019
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a kick drum",
+     "a punchy kick drum pattern"
+    ]
+   },
+   "boom_short": {
+    "query": "a deep soft thud",
+    "p": 0.227,
+    "z": 0.87,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.045,
+     "a gunshot": 0.08,
+     "a hand clap": 0.648,
+     "glass breaking": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a fast whoosh",
+     "a punchy impact hit",
+     "a deep cinematic whoosh"
+    ]
+   },
+   "cut_kick": {
+    "query": "a deep soft thud",
+    "p": 0.004,
+    "z": 0.51,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.027,
+     "a gunshot": 0.013,
+     "a hand clap": 0.956,
+     "glass breaking": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a punchy kick drum pattern",
+     "a kick drum"
+    ]
+   },
+   "hurt": {
+    "query": "a deep soft thud",
+    "p": 0.198,
+    "z": 1.17,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.398,
+     "a gunshot": 0.062,
+     "a hand clap": 0.039,
+     "glass breaking": 0.303
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kick drum",
+     "a punchy kick drum pattern",
+     "a punchy impact hit"
+    ]
+   },
+   "door": {
+    "query": "a deep soft thud",
+    "p": 0.459,
+    "z": 1.98,
+    "verdict": "no match",
+    "alts": {
+     "a door knock": 0.057,
+     "a gunshot": 0.228,
+     "a hand clap": 0.256,
+     "glass breaking": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a kick drum",
+     "a punchy kick drum pattern"
+    ]
+   },
+   "sack_lp": {
+    "query": "a deep soft thud",
+    "p": 0.723,
+    "z": 2.11,
+    "verdict": "weak",
+    "alts": {
+     "a door knock": 0.028,
+     "a gunshot": 0.235,
+     "a hand clap": 0.014,
+     "glass breaking": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a kick drum",
+     "a big drum hit"
+    ]
+   }
+  }
+ },
+ "whoosh": {
+  "ranking": [
+   "stick",
+   "send",
+   "fast_tight",
+   "fast_crisp",
+   "dash"
+  ],
+  "candidates": {
+   "fast_crisp": {
+    "query": "a fast whoosh of air",
+    "p": 0.997,
+    "z": 1.7,
+    "verdict": "no match",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a car passing": 0.0,
+     "a zipper": 0.002,
+     "a snake hissing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a punchy impact hit"
+    ]
+   },
+   "fast_tight": {
+    "query": "a fast whoosh of air",
+    "p": 1.0,
+    "z": 4.32,
+    "verdict": "strong",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a car passing": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a stick swung fast through the air",
+     "a whip pan transition"
+    ]
+   },
+   "send": {
+    "query": "a fast whoosh of air",
+    "p": 1.0,
+    "z": 4.74,
+    "verdict": "strong",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a car passing": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a stick swung fast through the air",
+     "a swoosh passing by"
+    ]
+   },
+   "stick": {
+    "query": "a fast whoosh of air",
+    "p": 1.0,
+    "z": 4.76,
+    "verdict": "strong",
+    "alts": {
+     "a gust of wind": 0.0,
+     "a car passing": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a stick swung fast through the air",
+     "a swoosh passing by"
+    ]
+   },
+   "dash": {
+    "query": "a fast whoosh of air",
+    "p": 0.794,
+    "z": 2.7,
+    "verdict": "plausible",
+    "alts": {
+     "a gust of wind": 0.002,
+     "a car passing": 0.0,
+     "a zipper": 0.0,
+     "a snake hissing": 0.205
+    },
+    "pass": true,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a record scratch",
+     "a snare hit"
+    ]
+   }
+  }
+ },
+ "yip": {
+  "ranking": [
+   "es1",
+   "es0",
+   "es2"
+  ],
+  "candidates": {
+   "es0": {
+    "query": "a small dog yapping",
+    "p": 0.991,
+    "z": 4.17,
+    "verdict": "strong",
+    "alts": {
+     "a squeaky toy": 0.009,
+     "a bird chirping": 0.0,
+     "a person shouting": 0.0,
+     "a cat meowing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a dog barking",
+     "funk music",
+     "a record scratch"
+    ]
+   },
+   "es1": {
+    "query": "a small dog yapping",
+    "p": 0.998,
+    "z": 3.77,
+    "verdict": "strong",
+    "alts": {
+     "a squeaky toy": 0.002,
+     "a bird chirping": 0.0,
+     "a person shouting": 0.0,
+     "a cat meowing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a dog barking",
+     "a record scratch",
+     "a snare hit"
+    ]
+   },
+   "es2": {
+    "query": "a small dog yapping",
+    "p": 0.94,
+    "z": 2.3,
+    "verdict": "weak",
+    "alts": {
+     "a squeaky toy": 0.002,
+     "a bird chirping": 0.0,
+     "a person shouting": 0.0,
+     "a cat meowing": 0.058
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a record scratch",
+     "a quick swipe"
+    ]
+   }
+  }
+ }
+}

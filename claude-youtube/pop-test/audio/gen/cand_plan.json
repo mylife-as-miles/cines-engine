@@ -1,0 +1,1144 @@
+{
+ "roll": {
+  "street0": {
+   "file": "audio/gen/cand_roll__street0.wav",
+   "source": "cc0 478165 (bspiller5, \"BPS-SKATEBOARDING RIDING-City Street-Pushing-Fast-Long Strides-1\"), 58.93-62.93 s",
+   "dur_s": 4.0
+  },
+  "street1": {
+   "file": "audio/gen/cand_roll__street1.wav",
+   "source": "cc0 478165 (bspiller5, \"BPS-SKATEBOARDING RIDING-City Street-Pushing-Fast-Long Strides-1\"), 54.87-58.87 s",
+   "dur_s": 4.0
+  },
+  "street2": {
+   "file": "audio/gen/cand_roll__street2.wav",
+   "source": "cc0 478165 (bspiller5, \"BPS-SKATEBOARDING RIDING-City Street-Pushing-Fast-Long Strides-1\"), 50.8-54.8 s",
+   "dur_s": 4.0
+  },
+  "es_roll": {
+   "file": "audio/gen/cand_roll__es_roll.wav",
+   "source": "earshot skateboard/roll (learned from CC0 recordings), seed 0, first 4 s",
+   "dur_s": 4.0
+  },
+  "es_roll1": {
+   "file": "audio/gen/cand_roll__es_roll1.wav",
+   "source": "earshot skateboard/roll, seed 1, first 4 s",
+   "dur_s": 4.0
+  },
+  "slow": {
+   "file": "audio/gen/cand_roll__slow.wav",
+   "source": "cc0 740125 (FOSSarts, \"skateboard rolling slow 2\"), 0.3-4.3 s",
+   "dur_s": 4.0
+  }
+ },
+ "push": {
+  "street0": {
+   "file": "audio/gen/cand_push__street0.wav",
+   "source": "cc0 478165, a push at 42.01-42.62 s",
+   "dur_s": 0.61
+  },
+  "street1": {
+   "file": "audio/gen/cand_push__street1.wav",
+   "source": "cc0 478165, a push at 38.51-39.09 s",
+   "dur_s": 0.58
+  },
+  "street2": {
+   "file": "audio/gen/cand_push__street2.wav",
+   "source": "cc0 478165, a push at 29.49-30.04 s",
+   "dur_s": 0.55
+  },
+  "street3": {
+   "file": "audio/gen/cand_push__street3.wav",
+   "source": "cc0 478165, a push at 49.01-49.52 s",
+   "dur_s": 0.51
+  },
+  "es_scuff": {
+   "file": "audio/gen/cand_push__es_scuff.wav",
+   "source": "earshot step/concrete (learned) under slide/sweep: a shoe planted and dragged",
+   "dur_s": 0.947
+  },
+  "es_sweep": {
+   "file": "audio/gen/cand_push__es_sweep.wav",
+   "source": "earshot slide/sweep (one dry broom stroke), seed 1",
+   "dur_s": 0.305
+  }
+ },
+ "whoosh": {
+  "fast_crisp": {
+   "file": "audio/gen/cand_whoosh__fast_crisp.wav",
+   "source": "earshot whoosh_fast/crisp (coded), 0.35 s",
+   "dur_s": 0.329
+  },
+  "fast_tight": {
+   "file": "audio/gen/cand_whoosh__fast_tight.wav",
+   "source": "earshot whoosh_fast/tight (coded)",
+   "dur_s": 0.485
+  },
+  "send": {
+   "file": "audio/gen/cand_whoosh__send.wav",
+   "source": "earshot send/swoosh (a thin stick swung fast)",
+   "dur_s": 0.33
+  },
+  "stick": {
+   "file": "audio/gen/cand_whoosh__stick.wav",
+   "source": "earshot whoosh/fast (learned: a stick cutting the air)",
+   "dur_s": 0.305
+  },
+  "dash": {
+   "file": "audio/gen/cand_whoosh__dash.wav",
+   "source": "earshot dash/air (a fast whoosh falling in pitch)",
+   "dur_s": 0.545
+  }
+ },
+ "exit": {
+  "pass": {
+   "file": "audio/gen/cand_exit__pass.wav",
+   "source": "earshot whoosh/pass (an object flying past, falling pitch), 0.8 s",
+   "dur_s": 1.415
+  },
+  "out": {
+   "file": "audio/gen/cand_exit__out.wav",
+   "source": "earshot swoosh/out (starts full and fades away)",
+   "dur_s": 0.959
+  },
+  "whip": {
+   "file": "audio/gen/cand_exit__whip.wav",
+   "source": "earshot whoosh_fast/whip",
+   "dur_s": 0.87
+  },
+  "dash": {
+   "file": "audio/gen/cand_exit__dash.wav",
+   "source": "earshot dash/air, seed 1, 0.6 s",
+   "dur_s": 0.533
+  }
+ },
+ "drop_in": {
+  "swoosh_in": {
+   "file": "audio/gen/cand_drop_in__swoosh_in.wav",
+   "source": "earshot swoosh/in (a whoosh that rises and stops: something arriving)",
+   "dur_s": 1.078
+  },
+  "soft": {
+   "file": "audio/gen/cand_drop_in__soft.wav",
+   "source": "earshot whoosh/soft",
+   "dur_s": 0.368
+  },
+  "fast_rev": {
+   "file": "audio/gen/cand_drop_in__fast_rev.wav",
+   "source": "earshot whoosh_fast/reverse (rising into the landing)",
+   "dur_s": 0.733
+  }
+ },
+ "tap": {
+  "tick_wood": {
+   "file": "audio/gen/cand_tap__tick_wood.wav",
+   "source": "earshot tick/wood (coded), 3 semitones down",
+   "dur_s": 0.173
+  },
+  "knock_table": {
+   "file": "audio/gen/cand_tap__knock_table.wav",
+   "source": "earshot knock/table (learned), one knock",
+   "dur_s": 0.15
+  },
+  "step_wood": {
+   "file": "audio/gen/cand_tap__step_wood.wav",
+   "source": "earshot step/wood (learned), the heel",
+   "dur_s": 0.15
+  },
+  "book": {
+   "file": "audio/gen/cand_tap__book.wav",
+   "source": "earshot thump/book (a heavy book closed, short and low)",
+   "dur_s": 0.149
+  },
+  "hollow": {
+   "file": "audio/gen/cand_tap__hollow.wav",
+   "source": "earshot knock/hollow, 5 semitones down",
+   "dur_s": 0.374
+  }
+ },
+ "ollie": {
+  "nolimit": {
+   "file": "audio/gen/cand_ollie__nolimit.wav",
+   "source": "cc0 515229 (nolimitkid, \"skateboard ollie\"), the pop at 0.05 s",
+   "dur_s": 0.254
+  },
+  "sheyvan": {
+   "file": "audio/gen/cand_ollie__sheyvan.wav",
+   "source": "cc0 568406 (Sheyvan, \"Skateboard Ollie Interior 1\"), the pop at 0.0 s",
+   "dur_s": 0.253
+  },
+  "mbezzola": {
+   "file": "audio/gen/cand_ollie__mbezzola.wav",
+   "source": "cc0 105076 (mbezzola, \"Skateboard_Ollie_Pop_Shove-It\"), the pop at 0.3 s",
+   "dur_s": 0.204
+  },
+  "es_chop": {
+   "file": "audio/gen/cand_ollie__es_chop.wav",
+   "source": "earshot complete/chop (one firm chop on a wooden board)",
+   "dur_s": 0.442
+  },
+  "es_clapper": {
+   "file": "audio/gen/cand_ollie__es_clapper.wav",
+   "source": "earshot clapperboard/clap (learned)",
+   "dur_s": 0.413
+  },
+  "kickflip": {
+   "file": "audio/gen/cand_ollie__kickflip.wav",
+   "source": "cc0 515230 (nolimitkid, \"skateboard kickflip\"), the pop at 0.03 s",
+   "dur_s": 0.254
+  },
+  "blackneon": {
+   "file": "audio/gen/cand_ollie__blackneon.wav",
+   "source": "cc0 348321 (BlackNeon1234, \"Ollie.wav\"), the pop at 1.59 s",
+   "dur_s": 0.254
+  }
+ },
+ "land": {
+  "nolimit": {
+   "file": "audio/gen/cand_land__nolimit.wav",
+   "source": "cc0 515229 (nolimitkid, \"skateboard ollie\"), the landing at 0.55 s",
+   "dur_s": 0.354
+  },
+  "sheyvan": {
+   "file": "audio/gen/cand_land__sheyvan.wav",
+   "source": "cc0 568406 (Sheyvan, \"Skateboard Ollie Interior 1\"), the landing at 0.35 s",
+   "dur_s": 0.404
+  },
+  "nolimit_thump": {
+   "file": "audio/gen/cand_land__nolimit_thump.wav",
+   "source": "cc0 515229 landing with earshot land/soft (a body thump) under it at -4 dB",
+   "dur_s": 0.354
+  },
+  "es_concrete": {
+   "file": "audio/gen/cand_land__es_concrete.wav",
+   "source": "earshot land/concrete (learned: someone landing a jump on concrete)",
+   "dur_s": 0.494
+  },
+  "kickflip": {
+   "file": "audio/gen/cand_land__kickflip.wav",
+   "source": "cc0 515230 (nolimitkid, \"skateboard kickflip\"), the landing at 0.45 s",
+   "dur_s": 0.344
+  },
+  "nolimit_501": {
+   "file": "audio/gen/cand_land__nolimit_501.wav",
+   "source": "cc0 515229 (nolimitkid, \"skateboard ollie\"), the landing at 0.50 s",
+   "dur_s": 0.354
+  },
+  "drop": {
+   "file": "audio/gen/cand_land__drop.wav",
+   "source": "cc0 740121 (FOSSarts, \"skateboard drop 1\"), the landing at 0.29 s",
+   "dur_s": 0.404
+  }
+ },
+ "hum": {
+  "synth": {
+   "file": "audio/gen/cand_hum__synth.wav",
+   "source": "numpy: a 100 Hz motor hum with harmonics, shaft air, a faint whine",
+   "dur_s": 4.0
+  },
+  "synth_dark": {
+   "file": "audio/gen/cand_hum__synth_dark.wav",
+   "source": "numpy: the same, low-passed at 600 Hz",
+   "dur_s": 4.0
+  },
+  "travel": {
+   "file": "audio/gen/cand_hum__travel.wav",
+   "source": "cc0 341196 (Yoyodaman234, \"elevator travel 7b\"), 3.5-7.5 s",
+   "dur_s": 4.0
+  },
+  "moving": {
+   "file": "audio/gen/cand_hum__moving.wav",
+   "source": "cc0 634358 (jchamusantana, \"Elevator Sounds - Elevator Moving\"), 0-4 s",
+   "dur_s": 4.0
+  },
+  "quiet": {
+   "file": "audio/gen/cand_hum__quiet.wav",
+   "source": "cc0 867597 (JoanCalsina, \"Subtle quiet elevator ride\"), 21-25 s",
+   "dur_s": 4.0
+  }
+ },
+ "clunk": {
+  "trunk": {
+   "file": "audio/gen/cand_clunk__trunk.wav",
+   "source": "earshot car_trunk/slam (a heavy hollow thud)",
+   "dur_s": 0.492
+  },
+  "shield": {
+   "file": "audio/gen/cand_clunk__shield.wav",
+   "source": "earshot shield/block (a dull metallic thunk), 4 semitones down",
+   "dur_s": 0.853
+  },
+  "synth": {
+   "file": "audio/gen/cand_clunk__synth.wav",
+   "source": "numpy: a low impact with inharmonic steel-panel modes",
+   "dur_s": 0.58
+  },
+  "trunk_metal": {
+   "file": "audio/gen/cand_clunk__trunk_metal.wav",
+   "source": "earshot car_trunk/slam seed 1 with the numpy steel modes at -6 dB",
+   "dur_s": 0.57
+  },
+  "moving": {
+   "file": "audio/gen/cand_clunk__moving.wav",
+   "source": "cc0 634358 \"Elevator Sounds - Elevator Moving\", the clunk at 1.52-2.45 s",
+   "dur_s": 0.93
+  },
+  "travel": {
+   "file": "audio/gen/cand_clunk__travel.wav",
+   "source": "cc0 341196 \"elevator travel 7b\", 3.85-4.45 s",
+   "dur_s": 0.6
+  },
+  "rumbling": {
+   "file": "audio/gen/cand_clunk__rumbling.wav",
+   "source": "cc0 556696 (NachtmahrTV, \"Rumbling Elevator\"), 0.11-0.97 s",
+   "dur_s": 0.857
+  },
+  "quiet_stop": {
+   "file": "audio/gen/cand_clunk__quiet_stop.wav",
+   "source": "cc0 867597 \"Subtle quiet elevator ride\", the stop at 24.21 s",
+   "dur_s": 1.23
+  }
+ },
+ "scratch": {
+  "es0": {
+   "file": "audio/gen/cand_scratch__es0.wav",
+   "source": "earshot record/scratch (learned from CC0 recordings), seed 0",
+   "dur_s": 1.021
+  },
+  "es1": {
+   "file": "audio/gen/cand_scratch__es1.wav",
+   "source": "earshot record/scratch (learned from CC0 recordings), seed 1",
+   "dur_s": 0.584
+  },
+  "es2": {
+   "file": "audio/gen/cand_scratch__es2.wav",
+   "source": "earshot record/scratch (learned from CC0 recordings), seed 2",
+   "dur_s": 1.036
+  },
+  "es3": {
+   "file": "audio/gen/cand_scratch__es3.wav",
+   "source": "earshot record/scratch (learned from CC0 recordings), seed 3",
+   "dur_s": 0.588
+  }
+ },
+ "ohh": {
+  "group_ooh": {
+   "file": "audio/gen/cand_ohh__group_ooh.wav",
+   "source": "cc0 870650 (CHallSmith, \"Group Ooh 1\"), 0.22-2.3 s",
+   "dur_s": 2.046
+  },
+  "gasp_ooh": {
+   "file": "audio/gen/cand_ohh__gasp_ooh.wav",
+   "source": "cc0 349692 (Mikes-MultiMedia, \"gasp shock group\") 0.78-1.5 s, then cc0 870650 \"Group Ooh 1\" 0.12 s later",
+   "dur_s": 2.155
+  },
+  "gasp_group": {
+   "file": "audio/gen/cand_ohh__gasp_group.wav",
+   "source": "cc0 349692 \"gasp shock group\", 0.78-1.5 s",
+   "dur_s": 0.586
+  },
+  "gasp_ooh_up": {
+   "file": "audio/gen/cand_ohh__gasp_ooh_up.wav",
+   "source": "the gasp and the ooh, both 2 semitones up (smaller, more cartoon)",
+   "dur_s": 1.912
+  },
+  "crowd_gasp": {
+   "file": "audio/gen/cand_ohh__crowd_gasp.wav",
+   "source": "cc0 763993 (ShangusBurger, \"CRWDReac_Crowd Gasping In Surprise, Voiced 02\"), 0.95-2.7 s",
+   "dur_s": 1.731
+  },
+  "es_gasp_stack": {
+   "file": "audio/gen/cand_ohh__es_gasp_stack.wav",
+   "source": "earshot gasp/breath (learned), five takes at -5, -3, 0, +3, +6 semitones, staggered over 50 ms: a cartoon gasp stack",
+   "dur_s": 1.213
+  }
+ },
+ "bark": {
+  "es0": {
+   "file": "audio/gen/cand_bark__es0.wav",
+   "source": "earshot dog/bark (learned), seed 0",
+   "dur_s": 0.454
+  },
+  "es1": {
+   "file": "audio/gen/cand_bark__es1.wav",
+   "source": "earshot dog/bark (learned), seed 1",
+   "dur_s": 0.449
+  },
+  "es2": {
+   "file": "audio/gen/cand_bark__es2.wav",
+   "source": "earshot dog/bark (learned), seed 2",
+   "dur_s": 0.495
+  }
+ },
+ "yip": {
+  "es0": {
+   "file": "audio/gen/cand_yip__es0.wav",
+   "source": "earshot dog/small (learned), seed 0, one yap",
+   "dur_s": 0.35
+  },
+  "es1": {
+   "file": "audio/gen/cand_yip__es1.wav",
+   "source": "earshot dog/small (learned), seed 1, one yap",
+   "dur_s": 0.34
+  },
+  "es2": {
+   "file": "audio/gen/cand_yip__es2.wav",
+   "source": "earshot dog/small (learned), seed 2, one yap",
+   "dur_s": 0.35
+  }
+ },
+ "crisp_1": {
+  "synth": {
+   "file": "audio/gen/cand_crisp_1__synth.wav",
+   "source": "numpy: two or three tiny brittle cracks",
+   "dur_s": 0.07
+  },
+  "bite": {
+   "file": "audio/gen/cand_crisp_1__bite.wav",
+   "source": "earshot apple/bite (learned), seed 1, 7 semitones up, its first crunch",
+   "dur_s": 0.06
+  }
+ },
+ "crisp_2": {
+  "synth": {
+   "file": "audio/gen/cand_crisp_2__synth.wav",
+   "source": "numpy: two or three tiny brittle cracks",
+   "dur_s": 0.064
+  },
+  "bite": {
+   "file": "audio/gen/cand_crisp_2__bite.wav",
+   "source": "earshot apple/bite (learned), seed 2, 7 semitones up, its first crunch",
+   "dur_s": 0.059
+  }
+ },
+ "crisp_3": {
+  "synth": {
+   "file": "audio/gen/cand_crisp_3__synth.wav",
+   "source": "numpy: two or three tiny brittle cracks",
+   "dur_s": 0.07
+  },
+  "bite": {
+   "file": "audio/gen/cand_crisp_3__bite.wav",
+   "source": "earshot apple/bite (learned), seed 3, 7 semitones up, its first crunch",
+   "dur_s": 0.06
+  }
+ },
+ "bag": {
+  "packet_thump": {
+   "file": "audio/gen/cand_bag__packet_thump.wav",
+   "source": "earshot crisp_packet/rustle (learned), its first 0.35 s, over thump/soft",
+   "dur_s": 0.35
+  },
+  "packet": {
+   "file": "audio/gen/cand_bag__packet.wav",
+   "source": "earshot crisp_packet/rustle, first 0.4 s",
+   "dur_s": 0.4
+  },
+  "packet1": {
+   "file": "audio/gen/cand_bag__packet1.wav",
+   "source": "earshot crisp_packet/rustle seed 1, first 0.4 s",
+   "dur_s": 0.4
+  }
+ },
+ "phone": {
+  "vibrate": {
+   "file": "audio/gen/cand_phone__vibrate.wav",
+   "source": "earshot phone/vibrate (learned: a phone vibrating on a table), first 0.75 s",
+   "dur_s": 0.75
+  },
+  "clack_vibrate": {
+   "file": "audio/gen/cand_phone__clack_vibrate.wav",
+   "source": "earshot tick/wood -5 st (the phone hitting the floor), then phone/vibrate 90 ms later",
+   "dur_s": 0.79
+  },
+  "vibrate1": {
+   "file": "audio/gen/cand_phone__vibrate1.wav",
+   "source": "earshot phone/vibrate seed 1, first 0.75 s",
+   "dur_s": 0.75
+  }
+ },
+ "catch": {
+  "clap_lp": {
+   "file": "audio/gen/cand_catch__clap_lp.wav",
+   "source": "earshot clap/hands, low-passed at 1.8 kHz: a muffled slap",
+   "dur_s": 0.273
+  },
+  "punch_up": {
+   "file": "audio/gen/cand_catch__punch_up.wav",
+   "source": "earshot hit/punch, 7 semitones up, 0.12 s",
+   "dur_s": 0.12
+  },
+  "tap_soft": {
+   "file": "audio/gen/cand_catch__tap_soft.wav",
+   "source": "earshot tap/soft",
+   "dur_s": 0.13
+  }
+ },
+ "boop": {
+  "ui_boop": {
+   "file": "audio/gen/cand_boop__ui_boop.wav",
+   "source": "earshot ui_pop/boop (coded)",
+   "dur_s": 0.213
+  },
+  "pro_boop": {
+   "file": "audio/gen/cand_boop__pro_boop.wav",
+   "source": "earshot pro_pop/boop (coded)",
+   "dur_s": 0.11
+  },
+  "bubble": {
+   "file": "audio/gen/cand_boop__bubble.wav",
+   "source": "earshot note/bubble (coded) on G5",
+   "dur_s": 0.286
+  }
+ },
+ "sparkle": {
+  "gem_c7": {
+   "file": "audio/gen/cand_sparkle__gem_c7.wav",
+   "source": "earshot gem/sparkle (coded glockenspiel run) on C7",
+   "dur_s": 1.036
+  },
+  "burst": {
+   "file": "audio/gen/cand_sparkle__burst.wav",
+   "source": "earshot sparkle/burst",
+   "dur_s": 0.787
+  },
+  "twinkle": {
+   "file": "audio/gen/cand_sparkle__twinkle.wav",
+   "source": "earshot like/twinkle (three quick high notes)",
+   "dur_s": 1.772
+  }
+ },
+ "ding": {
+  "lift_e6": {
+   "file": "audio/gen/cand_ding__lift_e6.wav",
+   "source": "earshot elevator/ding (learned from a CC0 recording), retuned from 1327 Hz onto E6",
+   "dur_s": 1.916
+  },
+  "lift": {
+   "file": "audio/gen/cand_ding__lift.wav",
+   "source": "earshot elevator/ding as rendered (E6 +11 cents)",
+   "dur_s": 1.905
+  },
+  "desk": {
+   "file": "audio/gen/cand_ding__desk.wav",
+   "source": "earshot bell/desk (a reception desk bell)",
+   "dur_s": 2.421
+  },
+  "c6": {
+   "file": "audio/gen/cand_ding__c6.wav",
+   "source": "cc0 467299 (XfiXy8, \"Elevator Ding.wav\"), 0-2 s: C6 (+2 cents)",
+   "dur_s": 1.849
+  },
+  "qvantor": {
+   "file": "audio/gen/cand_ding__qvantor.wav",
+   "source": "cc0 879807 (Qvantor, \"Elevator Ding\"): E6",
+   "dur_s": 1.905
+  },
+  "colin_c5": {
+   "file": "audio/gen/cand_ding__colin_c5.wav",
+   "source": "cc0 588718 (collierhs_colinlib, \"Elevator Ding\"), retuned from 550 Hz onto C5",
+   "dur_s": 0.706
+  }
+ },
+ "pop_1": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_1__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on C5",
+   "dur_s": 0.296
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_1__bubble.wav",
+   "source": "earshot note/bubble (coded) on C5",
+   "dur_s": 0.331
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_1__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 0.0 semitones up",
+   "dur_s": 0.582
+  }
+ },
+ "pop_2": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_2__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on D5",
+   "dur_s": 0.295
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_2__bubble.wav",
+   "source": "earshot note/bubble (coded) on D5",
+   "dur_s": 0.328
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_2__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 1.2 semitones up",
+   "dur_s": 0.542
+  }
+ },
+ "pop_3": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_3__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on E5",
+   "dur_s": 0.285
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_3__bubble.wav",
+   "source": "earshot note/bubble (coded) on E5",
+   "dur_s": 0.32
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_3__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 2.4 semitones up",
+   "dur_s": 0.505
+  }
+ },
+ "pop_4": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_4__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on G5",
+   "dur_s": 0.297
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_4__bubble.wav",
+   "source": "earshot note/bubble (coded) on G5",
+   "dur_s": 0.286
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_4__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 3.6 semitones up",
+   "dur_s": 0.471
+  }
+ },
+ "pop_5": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_5__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on A5",
+   "dur_s": 0.282
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_5__bubble.wav",
+   "source": "earshot note/bubble (coded) on A5",
+   "dur_s": 0.271
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_5__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 4.8 semitones up",
+   "dur_s": 0.438
+  }
+ },
+ "pop_6": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_6__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on C6",
+   "dur_s": 0.302
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_6__bubble.wav",
+   "source": "earshot note/bubble (coded) on C6",
+   "dur_s": 0.3
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_6__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 6.0 semitones up",
+   "dur_s": 0.408
+  }
+ },
+ "pop_7": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_7__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on D6",
+   "dur_s": 0.274
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_7__bubble.wav",
+   "source": "earshot note/bubble (coded) on D6",
+   "dur_s": 0.291
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_7__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 7.2 semitones up",
+   "dur_s": 0.39
+  }
+ },
+ "pop_8": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_8__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on E6",
+   "dur_s": 0.268
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_8__bubble.wav",
+   "source": "earshot note/bubble (coded) on E6",
+   "dur_s": 0.281
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_8__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 8.4 semitones up",
+   "dur_s": 0.364
+  }
+ },
+ "pop_9": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_9__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on G6",
+   "dur_s": 0.288
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_9__bubble.wav",
+   "source": "earshot note/bubble (coded) on G6",
+   "dur_s": 0.302
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_9__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 9.6 semitones up",
+   "dur_s": 0.34
+  }
+ },
+ "pop_10": {
+  "pluck": {
+   "file": "audio/gen/cand_pop_10__pluck.wav",
+   "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on A6",
+   "dur_s": 0.275
+  },
+  "bubble": {
+   "file": "audio/gen/cand_pop_10__bubble.wav",
+   "source": "earshot note/bubble (coded) on A6",
+   "dur_s": 0.277
+  },
+  "mouth": {
+   "file": "audio/gen/cand_pop_10__mouth.wav",
+   "source": "earshot pop/mouth (a lip pop), 10.8 semitones up",
+   "dur_s": 0.317
+  }
+ },
+ "thud": {
+  "appear": {
+   "file": "audio/gen/cand_thud__appear.wav",
+   "source": "earshot thump/appear (a short soft low thump)",
+   "dur_s": 0.057
+  },
+  "sack": {
+   "file": "audio/gen/cand_thud__sack.wav",
+   "source": "earshot drop/sack (a heavy bag dropped)",
+   "dur_s": 0.205
+  },
+  "boom_short": {
+   "file": "audio/gen/cand_thud__boom_short.wav",
+   "source": "earshot boom/short",
+   "dur_s": 0.286
+  },
+  "cut_kick": {
+   "file": "audio/gen/cand_thud__cut_kick.wav",
+   "source": "earshot cut_hit/kick (a short sub hit with a kick)",
+   "dur_s": 0.293
+  },
+  "hurt": {
+   "file": "audio/gen/cand_thud__hurt.wav",
+   "source": "earshot hurt/thud (a dull muffled thud)",
+   "dur_s": 0.408
+  },
+  "door": {
+   "file": "audio/gen/cand_thud__door.wav",
+   "source": "earshot thump/door (a door falling shut, deep and short)",
+   "dur_s": 0.186
+  },
+  "sack_lp": {
+   "file": "audio/gen/cand_thud__sack_lp.wav",
+   "source": "earshot drop/sack seed 1, low-passed at 500 Hz",
+   "dur_s": 0.206
+  }
+ },
+ "boing": {
+  "spring_g3": {
+   "file": "audio/gen/cand_boing__spring_g3.wav",
+   "source": "earshot jump/spring (coded), varispeed from 204 Hz onto G3",
+   "dur_s": 0.727
+  },
+  "spring1": {
+   "file": "audio/gen/cand_boing__spring1.wav",
+   "source": "earshot jump/spring seed 1 onto G3",
+   "dur_s": 0.744
+  },
+  "synth_g3": {
+   "file": "audio/gen/cand_boing__synth_g3.wav",
+   "source": "numpy: a plucked tone falling a fifth onto G3 with a 12 Hz wobble",
+   "dur_s": 0.75
+  },
+  "synth_g4": {
+   "file": "audio/gen/cand_boing__synth_g4.wav",
+   "source": "numpy: the same on G4, a 9 Hz wobble",
+   "dur_s": 0.75
+  }
+ },
+ "air": {
+  "floor": {
+   "file": "audio/gen/cand_air__floor.wav",
+   "source": "numpy: noise LP 900 / HP 60, two uncorrelated sides, 12 s seamless loop",
+   "dur_s": 12.0
+  }
+ },
+ "ollie_pair": {
+  "nolimit+nolimit": {
+   "file": "audio/gen/cand_ollie_pair__nolimit+nolimit.wav",
+   "source": "context check: the nolimit pop, then the nolimit landing 1/3 s later",
+   "dur_s": 0.687
+  },
+  "nolimit+kickflip": {
+   "file": "audio/gen/cand_ollie_pair__nolimit+kickflip.wav",
+   "source": "context check: the nolimit pop, then the kickflip landing 1/3 s later",
+   "dur_s": 0.677
+  },
+  "kickflip+nolimit": {
+   "file": "audio/gen/cand_ollie_pair__kickflip+nolimit.wav",
+   "source": "context check: the kickflip pop, then the nolimit landing 1/3 s later",
+   "dur_s": 0.687
+  },
+  "kickflip+kickflip": {
+   "file": "audio/gen/cand_ollie_pair__kickflip+kickflip.wav",
+   "source": "context check: the kickflip pop, then the kickflip landing 1/3 s later",
+   "dur_s": 0.677
+  }
+ },
+ "scatter_crisps": {
+  "synth0": {
+   "file": "audio/gen/cand_scatter_crisps__synth0.wav",
+   "source": "context check: six numpy crisp ticks a drawing apart, as the crisps land",
+   "dur_s": 0.447
+  },
+  "synth1": {
+   "file": "audio/gen/cand_scatter_crisps__synth1.wav",
+   "source": "context check: six numpy crisp ticks a drawing apart, as the crisps land",
+   "dur_s": 0.44
+  }
+ },
+ "cutlery": {
+  "ultra0": {
+   "file": "audio/gen/cand_cutlery__ultra0.wav",
+   "source": "cc0 798366 (Ultra-Edward, \"Cutlery\"), 4.5-7.5 s",
+   "dur_s": 3.0
+  },
+  "ultra1": {
+   "file": "audio/gen/cand_cutlery__ultra1.wav",
+   "source": "cc0 798366 (Ultra-Edward, \"Cutlery\"), 10.5-13.5 s",
+   "dur_s": 3.0
+  },
+  "ultra2": {
+   "file": "audio/gen/cand_cutlery__ultra2.wav",
+   "source": "cc0 798366 (Ultra-Edward, \"Cutlery\"), 0.0-3.0 s",
+   "dur_s": 3.0
+  },
+  "es_sets": {
+   "file": "audio/gen/cand_cutlery__es_sets.wav",
+   "source": "earshot cutlery/plate (learned), four set-downs over 3 s",
+   "dur_s": 3.0
+  }
+ },
+ "clink": {
+  "kf121": {
+   "file": "audio/gen/cand_clink__kf121.wav",
+   "source": "cc0 764659 (getwecked, \"knife and fork\"), the clink at 1.21-1.36 s",
+   "dur_s": 0.354
+  },
+  "ultra18.5": {
+   "file": "audio/gen/cand_clink__ultra18.5.wav",
+   "source": "cc0 798366 \"Cutlery\", the clink nearest 18.5 s",
+   "dur_s": 0.354
+  },
+  "ultra12.4": {
+   "file": "audio/gen/cand_clink__ultra12.4.wav",
+   "source": "cc0 798366 \"Cutlery\", the clink nearest 12.4 s",
+   "dur_s": 0.354
+  },
+  "ultra7.25": {
+   "file": "audio/gen/cand_clink__ultra7.25.wav",
+   "source": "cc0 798366 \"Cutlery\", the clink nearest 7.25 s",
+   "dur_s": 0.354
+  },
+  "es_ceramic": {
+   "file": "audio/gen/cand_clink__es_ceramic.wav",
+   "source": "earshot plate/ceramic (a ceramic plate knocked lightly)",
+   "dur_s": 1.357
+  }
+ },
+ "fork_scrape": {
+  "katzen": {
+   "file": "audio/gen/cand_fork_scrape__katzen.wav",
+   "source": "cc0 444565 (+katzen+, \"scraping-fork\"), 1.0-2.35 s",
+   "dur_s": 1.34
+  },
+  "meyer30": {
+   "file": "audio/gen/cand_fork_scrape__meyer30.wav",
+   "source": "cc0 439586 (WilliamJMeyer, \"FOLEY_Scraping fork on plate\"), 30.4-31.2 s",
+   "dur_s": 0.79
+  },
+  "meyer24": {
+   "file": "audio/gen/cand_fork_scrape__meyer24.wav",
+   "source": "cc0 439586, 23.82-24.51 s",
+   "dur_s": 0.684
+  }
+ },
+ "fork_stab": {
+  "buzz4.0": {
+   "file": "audio/gen/cand_fork_stab__buzz4.0.wav",
+   "source": "cc0 463902 (buzzatsea, \"fork stabbing food eating clinking plate\"), 4.0-5.0 s",
+   "dur_s": 0.831
+  },
+  "buzz2.5": {
+   "file": "audio/gen/cand_fork_stab__buzz2.5.wav",
+   "source": "cc0 463902 (buzzatsea, \"fork stabbing food eating clinking plate\"), 2.5-3.5 s",
+   "dur_s": 0.916
+  },
+  "buzz1.0": {
+   "file": "audio/gen/cand_fork_stab__buzz1.0.wav",
+   "source": "cc0 463902 (buzzatsea, \"fork stabbing food eating clinking plate\"), 1.0-2.0 s",
+   "dur_s": 0.835
+  }
+ },
+ "chair": {
+  "purdy": {
+   "file": "audio/gen/cand_chair__purdy.wav",
+   "source": "cc0 159645 (rightpurdy, \"CHAIR,_WOODEN_SQUEAKS2\"), 0.04-1.9 s",
+   "dur_s": 1.847
+  },
+  "purdy2": {
+   "file": "audio/gen/cand_chair__purdy2.wav",
+   "source": "cc0 159645, 3.4-5.23 s",
+   "dur_s": 1.806
+  },
+  "unkle": {
+   "file": "audio/gen/cand_chair__unkle.wav",
+   "source": "cc0 276473 (unkleceeg, \"Chair creaking back and forth 01\"), 0.73-1.52 s",
+   "dur_s": 0.775
+  },
+  "es_floor": {
+   "file": "audio/gen/cand_chair__es_floor.wav",
+   "source": "earshot floor/creak (an oak floor creaking)",
+   "dur_s": 1.332
+  }
+ },
+ "fade_1": {
+  "shimmer": {
+   "file": "audio/gen/cand_fade_1__shimmer.wav",
+   "source": "numpy: a glassy shimmer on G6+D7, sinking a semitone as it fades",
+   "dur_s": 0.6
+  },
+  "teleport_out": {
+   "file": "audio/gen/cand_fade_1__teleport_out.wav",
+   "source": "earshot teleport/out (a whoosh sucked inward ending in a soft pop), 0 semitones",
+   "dur_s": 0.62
+  },
+  "shimmer_air": {
+   "file": "audio/gen/cand_fade_1__shimmer_air.wav",
+   "source": "numpy shimmer on G6+D7 over earshot whoosh/soft at -9 dB",
+   "dur_s": 0.55
+  },
+  "heal_rev": {
+   "file": "audio/gen/cand_fade_1__heal_rev.wav",
+   "source": "earshot heal/glow (a soft rising shimmer) played backwards: a falling shimmer",
+   "dur_s": 1.277
+  },
+  "close_drop": {
+   "file": "audio/gen/cand_fade_1__close_drop.wav",
+   "source": "earshot close/drop (two soft notes falling a fifth) from G5",
+   "dur_s": 2.855
+  },
+  "magic_fall": {
+   "file": "audio/gen/cand_fade_1__magic_fall.wav",
+   "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 0 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
+   "dur_s": 0.899
+  },
+  "air_fall": {
+   "file": "audio/gen/cand_fade_1__air_fall.wav",
+   "source": "earshot downlifter/air_fall (a sinking filtered sweep), first 0.6 s",
+   "dur_s": 0.599
+  }
+ },
+ "fade_2": {
+  "shimmer": {
+   "file": "audio/gen/cand_fade_2__shimmer.wav",
+   "source": "numpy: a glassy shimmer on E6+B6, sinking a semitone as it fades",
+   "dur_s": 0.6
+  },
+  "teleport_out": {
+   "file": "audio/gen/cand_fade_2__teleport_out.wav",
+   "source": "earshot teleport/out (a whoosh sucked inward ending in a soft pop), -2 semitones",
+   "dur_s": 0.667
+  },
+  "shimmer_air": {
+   "file": "audio/gen/cand_fade_2__shimmer_air.wav",
+   "source": "numpy shimmer on E6+B6 over earshot whoosh/soft at -9 dB",
+   "dur_s": 0.55
+  },
+  "close_drop": {
+   "file": "audio/gen/cand_fade_2__close_drop.wav",
+   "source": "earshot close/drop (two soft notes falling a fifth) from E5",
+   "dur_s": 1.233
+  },
+  "magic_fall": {
+   "file": "audio/gen/cand_fade_2__magic_fall.wav",
+   "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 5 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
+   "dur_s": 1.189
+  },
+  "air_fall": {
+   "file": "audio/gen/cand_fade_2__air_fall.wav",
+   "source": "earshot downlifter/air_fall (a sinking filtered sweep), first 0.6 s",
+   "dur_s": 0.597
+  }
+ },
+ "fade_3": {
+  "shimmer": {
+   "file": "audio/gen/cand_fade_3__shimmer.wav",
+   "source": "numpy: a glassy shimmer on C6+G6, sinking a semitone as it fades",
+   "dur_s": 0.6
+  },
+  "teleport_out": {
+   "file": "audio/gen/cand_fade_3__teleport_out.wav",
+   "source": "earshot teleport/out (a whoosh sucked inward ending in a soft pop), -4 semitones",
+   "dur_s": 0.753
+  },
+  "shimmer_air": {
+   "file": "audio/gen/cand_fade_3__shimmer_air.wav",
+   "source": "numpy shimmer on C6+G6 over earshot whoosh/soft at -9 dB",
+   "dur_s": 0.55
+  },
+  "close_drop": {
+   "file": "audio/gen/cand_fade_3__close_drop.wav",
+   "source": "earshot close/drop (two soft notes falling a fifth) from C5",
+   "dur_s": 1.859
+  },
+  "magic_fall": {
+   "file": "audio/gen/cand_fade_3__magic_fall.wav",
+   "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 12 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
+   "dur_s": 1.757
+  },
+  "air_fall": {
+   "file": "audio/gen/cand_fade_3__air_fall.wav",
+   "source": "earshot downlifter/air_fall (a sinking filtered sweep), first 0.6 s",
+   "dur_s": 0.596
+  }
+ },
+ "big_pop": {
+  "cork": {
+   "file": "audio/gen/cand_big_pop__cork.wav",
+   "source": "earshot cork/bottle (a cork pulled with a hollow pop)",
+   "dur_s": 0.649
+  },
+  "party": {
+   "file": "audio/gen/cand_big_pop__party.wav",
+   "source": "earshot party_popper/pop (a sharp pop with a puff)",
+   "dur_s": 0.602
+  },
+  "teleport_in": {
+   "file": "audio/gen/cand_big_pop__teleport_in.wav",
+   "source": "earshot teleport/in (a sparkle appearing with a soft pop)",
+   "dur_s": 1.116
+  },
+  "cork_burst": {
+   "file": "audio/gen/cand_big_pop__cork_burst.wav",
+   "source": "earshot cork/bottle over thump/soft (-6 dB), with sparkle/burst (-9 dB) 20 ms after: a cartoon POP with colour bursting back",
+   "dur_s": 0.636
+  },
+  "balloon": {
+   "file": "audio/gen/cand_big_pop__balloon.wav",
+   "source": "earshot balloon/burst",
+   "dur_s": 0.34
+  }
+ },
+ "head_turn": {
+  "swish": {
+   "file": "audio/gen/cand_head_turn__swish.wav",
+   "source": "earshot swish/fast (something thin cutting the air)",
+   "dur_s": 0.928
+  },
+  "tight": {
+   "file": "audio/gen/cand_head_turn__tight.wav",
+   "source": "earshot whoosh_fast/tight, seed 1",
+   "dur_s": 0.48
+  },
+  "whip": {
+   "file": "audio/gen/cand_head_turn__whip.wav",
+   "source": "earshot whip/swish",
+   "dur_s": 0.496
+  },
+  "stack": {
+   "file": "audio/gen/cand_head_turn__stack.wav",
+   "source": "earshot swish/fast, five takes at -4..+4 semitones within 30 ms: five heads turning at once",
+   "dur_s": 1.161
+  }
+ },
+ "crunch": {
+  "bonvivant": {
+   "file": "audio/gen/cand_crunch__bonvivant.wav",
+   "source": "cc0 456366 (Bon_Vivant_Pictures, \"Dog Crunching Crackers\"), 0.22-1.1 s",
+   "dur_s": 0.88
+  },
+  "bonvivant2": {
+   "file": "audio/gen/cand_crunch__bonvivant2.wav",
+   "source": "cc0 456366, 2.1-2.95 s",
+   "dur_s": 0.85
+  },
+  "mew": {
+   "file": "audio/gen/cand_crunch__mew.wav",
+   "source": "cc0 265637 (mewpudding101, \"Small dog eating crackers\"), 1.0-1.9 s",
+   "dur_s": 0.9
+  },
+  "es_bite": {
+   "file": "audio/gen/cand_crunch__es_bite.wav",
+   "source": "earshot apple/bite (learned: a crunchy bite into an apple)",
+   "dur_s": 0.558
+  },
+  "coffee55.75": {
+   "file": "audio/gen/cand_crunch__coffee55.75.wav",
+   "source": "cc0 352223 (coffee_kin, \"Dog Eating Individual Treats - Crunch Crunch Crunch\"), 55.75-56.75 s",
+   "dur_s": 0.99
+  },
+  "coffee41.95": {
+   "file": "audio/gen/cand_crunch__coffee41.95.wav",
+   "source": "cc0 352223 (coffee_kin, \"Dog Eating Individual Treats - Crunch Crunch Crunch\"), 41.95-42.95 s",
+   "dur_s": 0.939
+  },
+  "coffee1.6": {
+   "file": "audio/gen/cand_crunch__coffee1.6.wav",
+   "source": "cc0 352223 (coffee_kin, \"Dog Eating Individual Treats - Crunch Crunch Crunch\"), 1.6-2.4 s",
+   "dur_s": 0.79
+  },
+  "es_bite_low": {
+   "file": "audio/gen/cand_crunch__es_bite_low.wav",
+   "source": "earshot apple/bite seed 1, 4 semitones down, low-passed at 5 kHz: a bigger, softer chomp",
+   "dur_s": 1.304
+  }
+ },
+ "bowl_drop": {
+  "apples": {
+   "file": "audio/gen/cand_bowl_drop__apples.wav",
+   "source": "cc0 149418 (kvgarlic, \"ApplesDroppingThudinaForest\"), the first thud",
+   "dur_s": 0.604
+  },
+  "phone": {
+   "file": "audio/gen/cand_bowl_drop__phone.wav",
+   "source": "cc0 412185 (busymaxvictor, \"CroppedPhonedropping\"), 0.08-0.6 s",
+   "dur_s": 0.52
+  },
+  "phone_apples": {
+   "file": "audio/gen/cand_bowl_drop__phone_apples.wav",
+   "source": "cc0 412185 phone drop, low-passed at 3 kHz, onto the cc0 149418 apple thud: a phone landing in fruit",
+   "dur_s": 0.614
+  }
+ },
+ "slide": {
+  "paper": {
+   "file": "audio/gen/cand_slide__paper.wav",
+   "source": "earshot slide/paper (a sheet sliding across a desk)",
+   "dur_s": 0.315
+  },
+  "plate_set": {
+   "file": "audio/gen/cand_slide__plate_set.wav",
+   "source": "earshot plate/set (a plate set down on a table)",
+   "dur_s": 0.672
+  },
+  "sweep_plate": {
+   "file": "audio/gen/cand_slide__sweep_plate.wav",
+   "source": "earshot slide/sweep, then plate/ceramic as it stops: a dish slid across and set",
+   "dur_s": 1.675
+  }
+ }
+}

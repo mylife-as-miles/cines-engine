@@ -1,12 +1,31 @@
 {
- "about": "Pop Test: the music sting under the 10 s ident. Lyria 3.5 via tools/lyria.py; 2 requests at most (about USD 0.08 each; audio/score/requests.json counts every request sent). tools/score_check.py listens to the take (no voice, tempo, key, tuning, the stop-time hits and the button); tools/build_mix.py cuts the 10 s sting from it (the `sting` block) and writes audio/sting.wav.",
+ "about": "Pop Test: the music sting under the 10 s ident. Lyria 3.5 via tools/lyria.py; 2 requests at most (about USD 0.08 each; audio/score/requests.json counts every request sent). tools/score_check.py listens to the take (no voice, tempo, key, tuning, the stop-time hits and the button); tools/build_mix.py (still to write, it waits on round 2's ident_beats.json) cuts the 10 s sting from it (the `sting` block) and writes audio/sting.wav.",
  "budget_requests": 2,
+ "requests_used": 1,
+ "second_request": "reserved, unspent (the coordinator's instruction, round 2): T1 has the material to be edited onto the new ident's hits",
  "takes": [
   {
    "id": "T1",
    "role": "sting",
    "model": "lyria-3.5",
-   "prompt": "Instrumental. A short, bold, cheeky, contemporary funk groove for a playful flat-colour cartoon about everyday chaos. 120 BPM, straight 4/4, in E-flat. A tight, dry, punchy drum groove with a crisp snare, tight sixteenth-note hi-hats and handclaps on the backbeat; a bouncy slap bass line with octave pops; a bright, funky clavinet riff; short Rhodes electric piano chord stabs; and a tight horn section (trumpet, trombone and saxophone) punching short unison horn hits. Playful, confident and very now: modern nu-funk with a clean, close, punchy production. It starts immediately on the downbeat with the full band, with no intro. It has several stop-time breaks where the whole band plays one short staccato hit together and then rests for a beat. It ends with a big, tight unison button: one short staccato full-band chord hit with a horn stab and a choked cymbal, then silence. No vocals, no singing, no choir, no humming, no spoken words, no whistling. In tune at A = 440."
+   "prompt": "Instrumental. A short, bold, cheeky, contemporary funk groove for a playful flat-colour cartoon about everyday chaos. 120 BPM, straight 4/4, in E-flat. A tight, dry, punchy drum groove with a crisp snare, tight sixteenth-note hi-hats and handclaps on the backbeat; a bouncy slap bass line with octave pops; a bright, funky clavinet riff; short Rhodes electric piano chord stabs; and a tight horn section (trumpet, trombone and saxophone) punching short unison horn hits. Playful, confident and very now: modern nu-funk with a clean, close, punchy production. It starts immediately on the downbeat with the full band, with no intro. It has several stop-time breaks where the whole band plays one short staccato hit together and then rests for a beat. It ends with a big, tight unison button: one short staccato full-band chord hit with a horn stab and a choked cymbal, then silence. No vocals, no singing, no choir, no humming, no spoken words, no whistling. In tune at A = 440.",
+   "came_back": {
+    "file": "audio/score/T1.mp3 (62.46 s, 44.1 kHz stereo; SynthID-watermarked by Google)",
+    "measured_by": "tools/score_check.py T1 -> audio/score/check.json",
+    "voice": "none: AudioSet's voice labels 0.00 in every 2.5 s window; the instrumental description wins the forced choice from 5.0 s to the end (77-100 %). 0-2.5 s is a sparse clap count-in (reads 'Clapping', not a band) and 2.5-5.0 s the stop-time (a 'Grunt' label 0.21 over the window); half-second checks of each stop hit give the band 69-99 % against 'a man grunting', the whole 3.9-6.0 s 100 % (Speech label 0.12). Listen before using the hit at 4.47 s on its own (grunting 29 %)",
+    "tempo": "121.0 BPM, steady: beat n at 0.073 + 0.49592 n s (120 tracked beats, 9 ms rms off the grid); bars start on beats 0, 4, 8 ... (0.07, 2.04, 4.04, 6.01, 8.01, 9.99, 11.98, 13.96, 15.95, 17.93, 19.92 s ...). Time-stretching to 120 BPM is 0.8 %",
+    "key": "C major (Krumhansl r 0.81; G major 0.65), not the E-flat asked for; tuned +1 cent of A = 440. The pitched foley follows C major",
+    "sections": [
+     {"s": [0.0, 3.47], "what": "clap count-in, sparse: not for the sting"},
+     {"s": [3.47, 3.95], "what": "a pickup fill into the stop-time"},
+     {"s": [3.995, 5.95], "what": "stop-time: four full-band staccato hits at 3.995, 4.47, 4.985 and 5.46 s, each falling 34-43 dB within 0.35 s (a hit, then a rest)"},
+     {"s": [5.97, 58.4], "what": "the groove, full band; strongest 4 s for 'a tight funky groove' at 13.92-15.90, 17.88-20.36, 26.55-30.02 and 46.00-50.04 s (z +4.3 to +5.0)"},
+     {"s": [58.41, 58.8], "what": "the fill into the button"},
+     {"s": [59.03, 59.75], "what": "the button: one full-band hit at 59.03 s, silent (-53 dB) by 59.75 s"}
+    ],
+    "edit_plan": "the sting is cut, not regenerated: the stop-time hits and the button are the band's one-shots, the groove is a loop on the bar grid; build_mix.py lays them on round 2's beats (the fade steps, the POP, the head-turn, the letters, the shadow) with bar-aligned crossfades, stretched a little (under 3 %) where a hit has to land on a frame"
+   }
   }
- ]
+ ],
+ "sting": "waits on the round-2 audio/ident_beats.json (the Look agent locks the ident first)"
 }

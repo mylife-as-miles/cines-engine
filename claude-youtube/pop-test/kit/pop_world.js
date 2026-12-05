@@ -225,7 +225,8 @@
 
   // ------------------------------------------------------------------ place framework
   const DEFAULTS = {
-    train: { bg: 'butter', ink: 'lilac', accent: 'violet', ink2: 'white' },
+    dining: { bg: 'sky', ink: 'white', accent: 'butter' },
+    train: { bg: 'mint', ink: 'violet', accent: 'violet', ink2: 'white' },
     street: { bg: 'pink', ink: 'white', accent: 'white' },
     park: { bg: 'olive', ink: 'white', accent: 'butter' },
     kitchen: { bg: 'butter', ink: 'tangerine', accent: 'tomato' },
@@ -723,7 +724,130 @@
     return { floorY, anchors: { parapet: { x: 960, y: 770 }, sun: { x: 1390, y: 360, r: 118 }, aerial: { x: 170, y: 470 }, tops } };
   };
 
+  // ------------------------------------------------------------------ DINING (Sunday lunch, side-on)
+  // The table runs across the frame; the cast sits on the FAR side facing camera. Back layer: wall, window,
+  // lamp, far chairs (backs peek round the diners), far table legs, rug. Front layer: the tabletop slab
+  // (surface + edge, filled with bg so laps tuck behind it), near table legs, near chair backs. Under the
+  // table is open, so legs, a dog and a phone in a lap stay visible.
+  const DIN = { floorY: 930, back: 660, front: 694, face: 24, x0: 190, x1: 1730, seatY: 764, nearFloor: 1046 };
+  function diningLayout(o) {
+    const list = Array.isArray(o.seats) ? o.seats : null;
+    const n = list ? list.length : Math.max(1, Math.min(8, o.seats == null ? 5 : o.seats | 0));
+    const xs = list ? list.slice() : Array.from({ length: n }, (_, i) => n === 1 ? 960 : 340 + i * (1240 / (n - 1)));
+    const boost = [].concat(o.boost || []);
+    const seats = xs.map((x, i) => {
+      const b = boost[i] || 0, y = DIN.seatY - b;
+      return { x, y, h: DIN.floorY - y, floor: DIN.floorY, boost: b, facing: x <= 960 ? 1 : -1, side: 'far', i };
+    });
+    const nearL = o.near === false ? [] : [].concat(o.near == null ? [212] : o.near);
+    return { seats, near: nearL.map(v => typeof v === 'number' ? { x: v } : v) };
+  }
+  const diningBack = function (g, o, F, P) {
+    const ink = F.ink, fl = DIN.floorY, L = diningLayout(o), t = o.t || 0;
+    // sparse wall: picture rail, skirting
+    P.line(-10, 92, W + 10, 92);
+    P.line(-10, 846, W + 10, 846); P.line(-10, 860, W + 10, 860);
+    // three plates on the wall, left
+    for (const [px, py, pr, deco] of [[300, 232, 56, 1], [440, 196, 40, 0], [432, 320, 42, 2]]) {
+      P.circle(px, py, pr); P.circle(px, py, pr * 0.62);
+      if (deco === 1) for (let i = 0; i < 5; i++) { const a = i / 5 * TAU - Math.PI / 2; dot(g, px + Math.cos(a) * pr * 0.3, py + Math.sin(a) * pr * 0.3, pr * 0.1, F.accent); }
+      if (deco === 2) P.circle(px, py, pr * 0.3);
+    }
+    // window, with a cloud-tree outside (clipped)
+    const wn = { x: 1330, y: 124, w: 380, h: 300 };
+    g.save(); rr(g, wn.x, wn.y, wn.w, wn.h, 18); g.clip();
+    P.line(wn.x - 10, 396, wn.x + wn.w + 10, 392);
+    for (let i = 0; i < 9; i++) { const fx2 = wn.x + 14 + i * 44; P.line(fx2, 396, fx2, 366); }
+    cloudTree(g, wn.x + 150, 470, 230, { ink, lw: F.lw, fill: F.bg, seed: 61 + (o.seed || 0) });
+    cloudTree(g, wn.x + 318, 420, 74, { ink, lw: F.lw, fill: F.bg, seed: 64, solid: true });
+    blob(g, [[wn.x + 300, 176, 22], [wn.x + 326, 168, 28], [wn.x + 354, 180, 20]], ink, F.lw, F.bg);
+    g.restore();
+    g.strokeStyle = ink;
+    P.rrect(wn.x, wn.y, wn.w, wn.h, 18); P.line(wn.x + wn.w / 2, wn.y, wn.x + wn.w / 2, wn.y + wn.h); P.line(wn.x, wn.y + 132, wn.x + wn.w, wn.y + 132);
+    P.rrect(wn.x - 22, wn.y + wn.h + 2, wn.w + 44, 16, 6);
+    // pendant lamp over the middle (sways a touch with t when swing:true)
+    const sw = o.swing ? Math.sin(F12(t) * 0.5) * 0.035 : 0;
+    g.save(); g.translate(960, -10); g.rotate(sw); g.translate(-960, 10);
+    P.line(960, -10, 960, 208);
+    g.fillStyle = F.accent; g.beginPath(); g.moveTo(850, 300); g.bezierCurveTo(862, 230, 900, 206, 960, 206); g.bezierCurveTo(1020, 206, 1058, 230, 1070, 300); g.closePath(); g.fill(); g.stroke();
+    P.line(842, 300, 1078, 300);
+    g.beginPath(); g.arc(960, 302, 22, 0, Math.PI); g.fillStyle = C.white; g.fill(); g.stroke();
+    if (o.lampOn !== false) for (const [a, r0] of [[0.28, 50], [0.5, 46], [0.72, 50]]) { const ang = Math.PI * a; P.line(960 + Math.cos(ang) * r0, 302 + Math.sin(ang) * r0, 960 + Math.cos(ang) * (r0 + 26), 302 + Math.sin(ang) * (r0 + 26)); }
+    g.restore();
+    // rug under the table
+    P.rrect(120, 896, 1680, 112, 56);
+    for (const rx of [120, 1800]) for (let i = 0; i < 6; i++) { const yy = 914 + i * 15, d = rx < 960 ? -1 : 1; P.line(rx + d * 2, yy, rx + d * 22, yy); }
+    // far table legs (under the slab, behind the diners' legs)
+    for (const lx of [278, 1642]) P.rrect(lx - 11, DIN.front + DIN.face - 4, 22, fl - 12 - (DIN.front + DIN.face - 4), 8);
+    // far chairs: backs rise behind the diners; seat front + legs show under the table
+    for (const s of L.seats) farChair(g, P, s, F, o);
+    // the table's back edge shows between the diners (front() repaints the whole slab over them)
+    P.line(DIN.x0 + 10, DIN.back, DIN.x1 - 10, DIN.back);
+    // anchors (design units; makePlace maps them to output px)
+    const plates = L.seats.map(s => ({ x: s.x + s.facing * 18, y: DIN.front - 10, seat: s.i }));
+    const spots = []; for (let i = 0; i + 1 < L.seats.length; i++) spots.push({ x: (L.seats[i].x + L.seats[i + 1].x) / 2, y: DIN.back + 16 });
+    return {
+      floorY: fl, anchors: {
+        seats: L.seats, plates, spots, centre: { x: 960, y: DIN.back + 18 },
+        table: { x: (DIN.x0 + DIN.x1) / 2, y: DIN.front, w: DIN.x1 - DIN.x0, h: DIN.face, back: DIN.back },
+        under: { x: 960, y: fl, w: DIN.x1 - DIN.x0 - 120, h: fl - DIN.front - DIN.face }, dog: { x: 960, y: 962 },
+        lamp: { x: 960, y: 302 }, window: wn, near: L.near.map(c => ({ x: c.x, y: DIN.nearFloor, top: 694 })),
+      },
+    };
+  };
+  function farChair(g, P, s, F, o) {
+    const x = s.x, top = 534, sy = DIN.seatY, w = 64, odd = s.i === 3 && o.mismatch !== false;
+    g.save(); g.fillStyle = F.bg;
+    if (odd) { // the odd one out: a round balloon back
+      g.beginPath(); g.ellipse(x, top + 56, w + 2, 62, 0, 0, TAU); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(x, top + 56, w - 22, 38, 0, 0, TAU); g.stroke();
+      P.rrect(x - w + 4, top + 100, 14, sy - top - 100, 6, F.bg); P.rrect(x + w - 18, top + 100, 14, sy - top - 100, 6, F.bg);
+    } else {
+      P.rrect(x - w, top + 14, 16, sy - top - 14, 7, F.bg); P.rrect(x + w - 16, top + 14, 16, sy - top - 14, 7, F.bg);
+      g.beginPath(); g.moveTo(x - w - 8, top + 40); g.quadraticCurveTo(x, top - 26, x + w + 8, top + 40); g.lineTo(x + w + 6, top + 62); g.quadraticCurveTo(x, top + 4, x - w - 6, top + 62); g.closePath(); g.fill(); g.stroke();
+      for (const k of [-0.4, 0, 0.4]) P.line(x + k * w * 0.9, top + 30 - (k ? 0 : 8), x + k * w * 0.9, sy);
+    }
+    g.restore();
+    // seat front, legs, and any booster cushions
+    P.rrect(x - w - 6, sy, (w + 6) * 2, 16, 6, F.bg);
+    P.line(x - w + 2, sy + 16, x - w + 8, DIN.floorY - 8); P.line(x + w - 2, sy + 16, x + w - 8, DIN.floorY - 8);
+    P.line(x - w + 6, sy + 82, x + w - 6, sy + 82);
+    if (s.boost > 0) {
+      const n = s.boost > 50 ? 2 : 1, hh = s.boost / n;
+      for (let i = 0; i < n; i++) { P.rrect(x - w + 6 - i * 4, sy - hh * (i + 1), (w - 6 + i * 4) * 2, hh, Math.min(16, hh / 2), F.bg); dot(g, x, sy - hh * (i + 0.5), 3, F.ink); }
+    }
+  }
+  function nearChair(g, P, c, F) {
+    // seen from behind, a little bigger (closer); posts and rails are bg-filled so they hide what is behind
+    const x = c.x, fl = DIN.nearFloor, top = c.top || 694, w = 82, sy = 902;
+    P.line(x - w + 18, sy + 18, x - w + 24, fl - 36); P.line(x + w - 18, sy + 18, x + w - 24, fl - 36); // far legs
+    P.rrect(x - w - 4, sy, (w + 4) * 2, 20, 8, F.bg);
+    for (const k of [-0.36, 0, 0.36]) P.rrect(x + k * w - 6, top + 40, 12, sy - top - 40, 6, F.bg);
+    P.rrect(x - w, top + 10, 20, fl - top - 10, 9, F.bg); P.rrect(x + w - 20, top + 10, 20, fl - top - 10, 9, F.bg);
+    g.fillStyle = F.bg; g.beginPath(); g.moveTo(x - w - 10, top + 30); g.quadraticCurveTo(x, top - 34, x + w + 10, top + 30); g.lineTo(x + w + 8, top + 58); g.quadraticCurveTo(x, top - 2, x - w - 8, top + 58); g.closePath(); g.fill(); g.stroke();
+    P.rrect(x - w + 4, top + 176, (w - 4) * 2, 14, 6, F.bg);
+  }
+  const diningFront = function (g, o, F, P) {
+    const L = diningLayout(o), b = DIN.back, f = DIN.front, fb = DIN.front + DIN.face;
+    // near table legs
+    for (const lx of [232, 1688]) P.rrect(lx - 14, fb - 6, 28, DIN.nearFloor - 64 - fb, 9, F.bg);
+    // the slab: surface seen slightly from above, then the edge
+    g.fillStyle = F.bg; g.beginPath(); g.moveTo(DIN.x0 + 12, b); g.lineTo(DIN.x1 - 12, b); g.lineTo(DIN.x1, f); g.lineTo(DIN.x1, fb); g.lineTo(DIN.x0, fb); g.lineTo(DIN.x0, f); g.closePath(); g.fill();
+    P.poly([[DIN.x0 + 12, b], [DIN.x1 - 12, b], [DIN.x1, f], [DIN.x0, f]], true);
+    P.rrect(DIN.x0, f, DIN.x1 - DIN.x0, DIN.face, 6);
+    if (o.cloth) { // a short cloth over the edge
+      const cy = fb + 46;
+      g.fillStyle = col(o.cloth === true ? F.bg : o.cloth); g.beginPath(); g.moveTo(DIN.x0 - 6, f);
+      g.lineTo(DIN.x1 + 6, f); g.lineTo(DIN.x1 + 10, cy);
+      for (let x = DIN.x1 + 10; x > DIN.x0 - 10; x -= 64) g.quadraticCurveTo(x - 32, cy + 18, Math.max(DIN.x0 - 10, x - 64), cy);
+      g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = F.accent; P.line(DIN.x0 + 4, f + 20, DIN.x1 - 4, f + 20); g.strokeStyle = F.ink;
+    }
+    for (const c of L.near) nearChair(g, P, c, F);
+  };
+
   const places = {
+    dining: makePlace('dining', { back: diningBack, front: diningFront }),
     train: makePlace('train', { back: trainBack, front: trainFront }),
     street: makePlace('street', { back: streetBack }),
     park: makePlace('park', { back: parkBack, front: parkFront }),
@@ -965,7 +1089,188 @@
       }
       return { hand: { x: 0, y: 0 } };
     }),
+
+    // ---- the table (side-on, slightly from above; origin = bottom centre where it sits, unless noted)
+    plate: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      plateShape(g, 0, 0, 70, col(o.colour, 'white'), col(o.rim, null));
+      const items = foodList(o), slots = [-28, 6, 38, -50, 24], out = [], potatoes = [];
+      // draw back to front: greens and carrots first, potatoes over them
+      const order = items.map((k, i) => [k, i]).filter(d => d[0]).sort((a, b) => (a[0] === 'potato') - (b[0] === 'potato'));
+      for (const [k, i] of order) {
+        const fx2 = slots[i % slots.length], fy = -14;
+        if (k === 'potato') { roastPotato(g, fx2, fy, 19, 31 + i * 7); potatoes[i] = { x: fx2, y: fy - 17 }; }
+        else if (k === 'greens') broccoli(g, fx2, fy, 17, lw, 5 + i);
+        else if (k === 'peas') for (let j = 0; j < 5; j++) { dot(g, fx2 - 14 + j * 7, fy - 4 - (j % 2) * 6, 5.5, C.olive); g.beginPath(); g.arc(fx2 - 14 + j * 7, fy - 4 - (j % 2) * 6, 5.5, 0, TAU); g.stroke(); }
+        else if (k === 'carrot') for (let j = 0; j < 2; j++) { g.save(); g.translate(fx2 + j * 10, fy - 6 - j * 4); g.rotate(-0.35 + j * 0.5); g.fillStyle = C.tangerine; rr(g, -18, -5, 36, 10, 5); g.fill(); g.stroke(); g.restore(); }
+        out[i] = { x: fx2, y: fy - 12, kind: k };
+      }
+      return { top: { x: 0, y: -14 }, rim: { x: 0, y: -12, w: 140 }, food: out.filter(Boolean), potatoes: potatoes.filter(Boolean) };
+    }),
+    potato: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o) => { roastPotato(g, 0, 18, 19, o.seed || 3); return { top: { x: 0, y: -16 } }; }),
+    roastDish: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      const dc = col(o.colour, 'tomato');
+      // food first, then the dish front hides its bottom
+      if (o.kind === 'loaf') {
+        g.fillStyle = col(o.food, 'peach'); rr(g, -82, -116, 164, 70, 22); g.fill(); g.stroke();
+        for (const sx of [-40, 0, 40]) seg(g, sx, -112, sx - 4, -52);
+      } else { // a roast bird: body, two drumsticks with paper frills
+        for (const [dx2, dy2, a] of [[52, -84, -0.5], [70, -66, -0.15]]) {
+          g.save(); g.translate(dx2, dy2); g.rotate(a);
+          g.fillStyle = C.peach; g.beginPath(); g.ellipse(14, 0, 30, 17, 0, 0, TAU); g.fill(); g.stroke();
+          g.fillStyle = C.white; rr(g, 40, -6, 18, 12, 4); g.fill(); g.stroke();
+          for (let j = 0; j < 3; j++) seg(g, 58, -5 + j * 5, 66, -7 + j * 6);
+          g.restore();
+        }
+        g.fillStyle = C.peach; g.beginPath(); g.moveTo(-90, -52); g.bezierCurveTo(-98, -132, 40, -150, 74, -84); g.bezierCurveTo(84, -64, 70, -52, 60, -52); g.closePath(); g.fill(); g.stroke();
+        g.save(); g.beginPath(); g.moveTo(-90, -52); g.bezierCurveTo(-98, -132, 40, -150, 74, -84); g.bezierCurveTo(84, -64, 70, -52, 60, -52); g.closePath(); g.clip();
+        g.fillStyle = C.tangerine; g.beginPath(); g.ellipse(-10, -138, 90, 36, 0, 0, TAU); g.fill(); g.restore();
+        g.beginPath(); g.moveTo(-90, -52); g.bezierCurveTo(-98, -132, 40, -150, 74, -84); g.stroke();
+        g.strokeStyle = C.white; g.lineWidth = lw * 1.3; g.beginPath(); g.arc(-30, -96, 26, Math.PI * 1.1, Math.PI * 1.4); g.stroke(); g.strokeStyle = col(o.ink, 'black'); g.lineWidth = lw;
+      }
+      for (const [px, i] of [[-104, 0], [100, 1], [-70, 2]]) roastPotato(g, px, -46, 16, 11 + i * 5);
+      // the dish: rim ellipse, body, handles
+      g.fillStyle = dc; g.beginPath(); g.moveTo(-132, -54); g.lineTo(132, -54); g.bezierCurveTo(128, -6, 110, 0, 90, 0); g.lineTo(-90, 0); g.bezierCurveTo(-110, 0, -128, -6, -132, -54); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = dc; rr(g, -140, -62, 280, 14, 7); g.fill(); g.stroke();
+      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 136, -44); g.quadraticCurveTo(sx * 168, -44, sx * 160, -22); g.lineTo(sx * 128, -22); g.stroke(); }
+      g.strokeStyle = C.white; g.lineWidth = lw * 1.3; seg(g, -100, -36, -60, -36); g.lineWidth = lw;
+      steam(g, o, [-30, 10, 50], -150);
+      return { top: { x: 0, y: -140 }, rim: { x: 0, y: -62, w: 280 }, handles: [{ x: -160, y: -34 }, { x: 160, y: -34 }] };
+    }),
+    potatoBowl: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      const n = o.n == null ? 5 : o.n, pos = [[-44, -62], [44, -62], [0, -64], [-22, -88], [22, -90], [0, -110]], potatoes = [];
+      for (let i = 0; i < Math.min(n, pos.length); i++) { roastPotato(g, pos[i][0], pos[i][1], 21, 51 + i * 9); potatoes.push({ x: pos[i][0], y: pos[i][1] - 18 }); }
+      if (o.spoon !== false) { g.fillStyle = C.white; g.save(); g.translate(70, -96); g.rotate(0.5); rr(g, -5, -40, 10, 56, 5); g.fill(); g.stroke(); g.restore(); }
+      g.fillStyle = col(o.colour, 'pink'); g.beginPath(); g.moveTo(-84, -64); g.lineTo(84, -64); g.bezierCurveTo(80, -14, 50, -6, 30, -6); g.lineTo(-30, -6); g.bezierCurveTo(-50, -6, -80, -14, -84, -64); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = col(o.colour, 'pink'); rr(g, -26, -8, 52, 8, 3); g.fill(); g.stroke();
+      g.strokeStyle = col(o.band, 'white'); g.lineWidth = lw * 1.5; g.beginPath(); g.moveTo(-78, -48); g.quadraticCurveTo(0, -38, 78, -48); g.stroke(); g.lineWidth = lw;
+      g.strokeStyle = col(o.ink, 'black'); seg(g, -86, -64, 86, -64);
+      steam(g, o, [-24, 16], -124);
+      return { top: { x: 0, y: -112 }, rim: { x: 0, y: -64, w: 168 }, potatoes };
+    }),
+    fruitBowl: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      // fruit (back to front), then the bowl hides their bottoms
+      g.fillStyle = C.butter; g.beginPath(); g.moveTo(-96, -96); g.bezierCurveTo(-60, -150, 40, -152, 84, -108); g.lineTo(76, -98); g.bezierCurveTo(30, -130, -50, -126, -86, -88); g.closePath(); g.fill(); g.stroke(); // banana
+      seg(g, 84, -108, 92, -112);
+      for (const [fx2, fy, r, c] of [[44, -92, 30, 'tangerine'], [-46, -88, 30, 'tomato'], [6, -104, 32, 'olive']]) {
+        dot(g, fx2, fy, r, col(c)); g.beginPath(); g.arc(fx2, fy, r, 0, TAU); g.stroke();
+        seg(g, fx2 + 2, fy - r, fx2 + 6, fy - r - 12);
+        g.strokeStyle = C.white; g.lineWidth = lw * 1.3; g.beginPath(); g.arc(fx2, fy, r * 0.66, Math.PI * 1.1, Math.PI * 1.4); g.stroke(); g.strokeStyle = col(o.ink, 'black'); g.lineWidth = lw;
+      }
+      for (const [gx, gy] of [[-86, -76], [-76, -62], [-92, -60], [-82, -48]]) { dot(g, gx, gy, 9, C.violet); g.beginPath(); g.arc(gx, gy, 9, 0, TAU); g.stroke(); }
+      let phoneA = null;
+      if (o.phone) { // face down on top of the fruit: back up, camera bump showing
+        g.save(); g.translate(-2, -132); g.rotate(o.phoneRot == null ? -0.1 : o.phoneRot);
+        g.fillStyle = col(o.phone === true ? 'black' : o.phone, 'black'); rr(g, -52, -8, 104, 16, 7); g.fill(); g.stroke();
+        rr(g, -38, -15, 26, 8, 3); g.fill(); g.stroke();
+        g.restore(); phoneA = { x: -2, y: -132 };
+      }
+      const bc = col(o.colour, 'violet');
+      g.fillStyle = bc; g.beginPath(); g.moveTo(-118, -70); g.lineTo(118, -70); g.bezierCurveTo(112, -26, 60, -18, 30, -18); g.lineTo(-30, -18); g.bezierCurveTo(-60, -18, -112, -26, -118, -70); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(-14, -18); g.lineTo(-12, -8); g.lineTo(-40, 0); g.lineTo(40, 0); g.lineTo(12, -8); g.lineTo(14, -18); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = bc; rr(g, -124, -76, 248, 12, 6); g.fill(); g.stroke();
+      g.strokeStyle = col(o.band, 'white'); g.lineWidth = lw * 1.4; for (const bx2 of [-70, -30, 10, 50]) { g.beginPath(); g.arc(bx2 + 10, -52, 10, 0.2, Math.PI - 0.2); g.stroke(); } g.lineWidth = lw;
+      return { drop: { x: 0, y: -126 }, rim: { x: 0, y: -76, w: 248 }, phone: phoneA, top: { x: 0, y: -150 } };
+    }),
+    glass: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      const lvl = o.fill == null ? 0.6 : o.fill, drink = col(o.drink, 'white');
+      if (o.kind === 'wine') {
+        const top = -128, bot = -60;
+        if (lvl > 0) { g.save(); g.beginPath(); g.moveTo(-30, top); g.bezierCurveTo(-32, -70, 32, -70, 30, top); g.closePath(); g.clip(); g.fillStyle = drink; g.fillRect(-40, top + (bot - top) * (1 - lvl), 80, 200); g.restore(); }
+        g.beginPath(); g.moveTo(-30, top); g.bezierCurveTo(-32, -70, 32, -70, 30, top); g.stroke(); seg(g, -30, top, 30, top);
+        seg(g, -3, -66, -3, -6); seg(g, 3, -66, 3, -6); g.beginPath(); g.ellipse(0, -3, 26, 5, 0, 0, TAU); g.stroke();
+        return { top: { x: 0, y: top }, grip: { x: 0, y: -36 } };
+      }
+      const h = 86, tw = 30, bw = 24;
+      if (lvl > 0) { g.fillStyle = drink; g.beginPath(); const yl = -h * lvl, wl = bw + (tw - bw) * lvl; g.moveTo(-bw, 0); g.lineTo(-wl, yl); g.lineTo(wl, yl); g.lineTo(bw, 0); g.closePath(); g.fill(); g.stroke(); }
+      g.beginPath(); g.moveTo(-tw, -h); g.lineTo(-bw, 0); g.lineTo(bw, 0); g.lineTo(tw, -h); g.stroke(); seg(g, -tw, -h, tw, -h);
+      seg(g, -bw + 2, -8, bw - 2, -8);
+      g.strokeStyle = C.white; g.lineWidth = lw * 1.3; seg(g, -tw + 10, -h + 14, -bw + 8, -h * 0.45); g.lineWidth = lw;
+      return { top: { x: 0, y: -h }, grip: { x: 0, y: -h * 0.45 } };
+    }),
+    fork: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      // origin = the grip (where a fist closes on the handle); tines point up (rotate with rot)
+      const c = col(o.colour, 'white');
+      g.fillStyle = c; g.beginPath(); g.moveTo(-6, 76); g.quadraticCurveTo(0, 84, 6, 76); g.lineTo(5, -36); g.lineTo(-5, -36); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(-5, -34); g.quadraticCurveTo(-14, -44, -14, -58); g.lineTo(14, -58); g.quadraticCurveTo(14, -44, 5, -34); g.closePath(); g.fill(); g.stroke();
+      for (const tx of [-12, -4, 4, 12]) { g.fillStyle = c; rr(g, tx - 2.5, -96, 5, 40, 2.5); g.fill(); g.stroke(); }
+      let pot = null;
+      if (o.potato) { roastPotato(g, 0, -64, 20, o.seed || 7); pot = { x: 0, y: -82 }; for (const tx of [-12, 12]) { g.fillStyle = c; rr(g, tx - 2.5, -100, 5, 14, 2.5); g.fill(); g.stroke(); } }
+      return { grip: { x: 0, y: 0 }, tip: { x: 0, y: -96 }, end: { x: 0, y: 80 }, potato: pot };
+    }),
+    jug: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      const c = col(o.colour, 'butter');
+      g.beginPath(); g.moveTo(-44, -92); g.bezierCurveTo(-92, -96, -92, -30, -44, -36); g.stroke();
+      g.beginPath(); g.moveTo(-46, -84); g.bezierCurveTo(-76, -84, -76, -44, -46, -46); g.stroke();
+      g.fillStyle = c; g.beginPath(); g.moveTo(-36, -112); g.lineTo(30, -112); g.quadraticCurveTo(52, -124, 66, -124); g.quadraticCurveTo(48, -108, 46, -92);
+      g.bezierCurveTo(64, -60, 52, -6, 34, 0); g.lineTo(-34, 0); g.bezierCurveTo(-54, -6, -62, -64, -40, -92); g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = col(o.band, 'tangerine'); g.lineWidth = lw * 3; g.beginPath(); g.moveTo(-50, -64); g.quadraticCurveTo(4, -56, 56, -64); g.stroke(); g.lineWidth = lw;
+      g.strokeStyle = col(o.ink, 'black'); g.beginPath(); g.ellipse(-2, -112, 34, 5, 0, Math.PI, TAU); g.stroke();
+      if (o.pour) { g.strokeStyle = col(o.drink, 'white'); g.lineWidth = lw * 3; g.beginPath(); g.moveTo(66, -122); g.quadraticCurveTo(84, -110, 82, -40); g.stroke(); g.lineWidth = lw; }
+      return { spout: { x: 66, y: -124 }, handle: { x: -72, y: -64 }, top: { x: 0, y: -112 } };
+    }),
+    dessert: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      plateShape(g, 0, 0, 52, col(o.plate, 'white'), null);
+      const sp = col(o.colour, 'butter'), fill2 = col(o.filling, 'pink'), ice = col(o.icing, 'white');
+      const L0 = -40, R0 = 34, B = -14, T = -70;
+      // slice seen side-on: the tall cut face on the left, the wedge narrowing back to the right
+      g.fillStyle = sp; g.beginPath(); g.moveTo(L0, B); g.lineTo(L0, T); g.lineTo(R0, T + 16); g.lineTo(R0, B + 2); g.closePath(); g.fill();
+      g.fillStyle = fill2; g.beginPath(); g.moveTo(L0, -38); g.lineTo(R0, -34); g.lineTo(R0, -26); g.lineTo(L0, -28); g.closePath(); g.fill();
+      g.fillStyle = ice; g.beginPath(); g.moveTo(L0 - 3, T - 4); g.lineTo(R0 + 3, T + 12); g.lineTo(R0 + 3, T + 22);
+      for (let i = 0; i < 4; i++) { const xa = R0 + 3 - (i + 0.5) * 19.5, xb = R0 + 3 - (i + 1) * 19.5; g.quadraticCurveTo(xa, T + 32 - i * 4, xb, T + 18 - i * 4); }
+      g.lineTo(L0 - 3, T - 4); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(L0, T + 6); g.lineTo(L0, B); g.lineTo(R0, B + 2); g.lineTo(R0, T + 22); g.stroke();
+      dot(g, -6, T - 10, 11, col(o.cherry, 'tomato')); g.beginPath(); g.arc(-6, T - 10, 11, 0, TAU); g.stroke();
+      g.beginPath(); g.moveTo(-4, T - 20); g.quadraticCurveTo(2, T - 34, 12, T - 36); g.stroke();
+      if (o.spoon) { g.fillStyle = C.white; g.save(); g.translate(46, -24); g.rotate(-0.6); rr(g, -4, -34, 8, 40, 4); g.fill(); g.stroke(); g.restore(); }
+      return { top: { x: -6, y: T - 22 }, plate: { x: 0, y: -10, w: 104 }, push: { x: -56, y: -10 } };
+    }),
   };
+  // ---- food helpers (prop space, black ink already set)
+  function plateShape(g, x, y, r, fillC, rimC) {
+    g.fillStyle = fillC; g.beginPath(); g.moveTo(x - r * 0.45, y - 9); g.lineTo(x - r * 0.38, y); g.lineTo(x + r * 0.38, y); g.lineTo(x + r * 0.45, y - 9); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(x, y - 12, r, r * 0.19, 0, 0, TAU); g.fill(); g.stroke();
+    if (rimC) { g.save(); g.strokeStyle = rimC; g.lineWidth *= 1.6; g.beginPath(); g.ellipse(x, y - 12, r * 0.86, r * 0.15, 0, 0, TAU); g.stroke(); g.restore(); }
+    g.beginPath(); g.ellipse(x, y - 13, r * 0.62, r * 0.09, 0, Math.PI * 0.05, Math.PI * 0.95, true); g.stroke();
+  }
+  function foodList(o) {
+    if (Array.isArray(o.food)) return o.food;
+    if (o.food === false) return [];
+    const n = o.potatoes == null ? 2 : o.potatoes, list = [];
+    for (let i = 0; i < n; i++) list.push('potato');
+    while (list.length < 2) list.push(null);
+    if (o.greens !== false) list.push(o.greens === 'peas' ? 'peas' : 'greens');
+    if (o.carrots) list.push('carrot');
+    return list;
+  }
+  // a roast potato: a lumpy round with a golden crisp crown; (x, y) = bottom centre, r = size
+  function roastPotato(g, x, y, r, seed) {
+    const R = rng(seed), n = 7, pts = [];
+    for (let i = 0; i < n; i++) { const a = i / n * TAU + R() * 0.3, k = 0.84 + R() * 0.26; pts.push([x + Math.cos(a) * r * 1.18 * k, y - r * 0.86 + Math.sin(a) * r * 0.86 * k]); }
+    const path = () => { g.beginPath(); const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let s0 = m(pts[n - 1], pts[0]); g.moveTo(s0[0], s0[1]); for (let i = 0; i < n; i++) { const e = m(pts[i], pts[(i + 1) % n]); g.quadraticCurveTo(pts[i][0], pts[i][1], e[0], e[1]); } g.closePath(); };
+    g.fillStyle = C.butter; path(); g.fill();
+    g.save(); path(); g.clip(); g.fillStyle = C.tangerine; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 1.7, r * 1.2, r * 0.75, -0.2, 0, TAU); g.fill(); g.restore();
+    path(); g.stroke();
+    g.save(); g.strokeStyle = C.white; g.lineWidth *= 1.1; g.beginPath(); g.arc(x + r * 0.25, y - r * 0.95, r * 0.4, Math.PI * 1.2, Math.PI * 1.5); g.stroke(); g.restore();
+  }
+  function broccoli(g, x, y, r, lw, seed) {
+    g.fillStyle = C.mint; rr(g, x - r * 0.18, y - r * 1.1, r * 0.36, r * 1.1, r * 0.12); g.fill(); g.stroke();
+    const cs = [[x - r * 0.45, y - r * 1.2, r * 0.48], [x + r * 0.42, y - r * 1.25, r * 0.5], [x, y - r * 1.55, r * 0.55]];
+    blob(g, cs, g.strokeStyle, lw, C.olive);
+  }
+  function steam(g, o, xs, y0) {
+    if (o.steam === false || o.t == null && !o.steam) return;
+    const f = F12(o.t || 0); g.save(); g.strokeStyle = col(o.steamColour, 'white'); g.lineWidth *= 1.2;
+    xs.forEach((x0, i) => { const ph = (f + i * 2) % 4, yy = y0 - ph * 6; g.beginPath(); g.moveTo(x0, yy); g.bezierCurveTo(x0 - 10, yy - 12, x0 + 10, yy - 20, x0, yy - 34); g.stroke(); });
+    g.restore();
+  }
+  // Where to put a POPP figure's FEET so its pelvis lands on a seat (a dining seat anchor, or any
+  // {x, y, facing, floor}). spec = a POPP cast spec ({leg, ankle}) or a leg length; scale = the figure's scale.
+  function sitAt(seat, spec, scale) {
+    const k = scale || 1, legU = typeof spec === 'number' ? spec : (spec && spec.leg) || 340;
+    const ankU = spec && typeof spec === 'object' && spec.ankle != null ? spec.ankle : legU * 0.08;
+    const leg = legU * k, facing = seat.facing || 1, yy = seat.y + 0.38 * leg + ankU * k;
+    return { x: seat.x + 0.06 * leg * facing, y: yy, facing, dangle: (seat.floor != null ? seat.floor : yy) - yy };
+  }
   function heartPath(g, x, y, r) {
     g.beginPath(); g.moveTo(x, y + r * 0.9);
     g.bezierCurveTo(x - r * 1.4, y - r * 0.1, x - r * 0.7, y - r * 1.2, x, y - r * 0.45);
@@ -1172,7 +1477,7 @@
     C, col, rng, F12, S12, FONT, loadFonts, bg, DEFAULTS,
     PLACES: Object.keys(places),
     place(name, g, opts) { const k = /^bus ?stop$/i.test(name) ? 'busStop' : name; return places[k](g, opts); },
-    title, label, handwrite, bubble, fx, cloudTree: (g, x, base, size, o) => cloudTree(g, x, base, size, Object.assign({ ink: C.white, lw: 2.75, fill: C.pink, seed: 1 }, o, { ink: col((o || {}).ink, 'white'), fill: col((o || {}).fill, 'pink') })),
+    sitAt, title, label, handwrite, bubble, fx, cloudTree: (g, x, base, size, o) => cloudTree(g, x, base, size, Object.assign({ ink: C.white, lw: 2.75, fill: C.pink, seed: 1 }, o, { ink: col((o || {}).ink, 'white'), fill: col((o || {}).fill, 'pink') })),
     PROPS: Object.keys(PROPS).concat(['bubble']),
   }, places, PROPS);
   POPW.SCRIPT_FONT = `200px "${FONT.script}"`;

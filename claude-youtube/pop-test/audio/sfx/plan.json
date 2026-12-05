@@ -1,0 +1,308 @@
+{
+ "air": {
+  "file": "audio/sfx/air.flac",
+  "variant": "floor",
+  "source": "numpy: noise LP 900 / HP 60, two uncorrelated sides, 12 s seamless loop",
+  "why": "the room floor, about 38 LU under the music, so nothing is digitally dead",
+  "dur_s": 12.0,
+  "peak_s": 9.769,
+  "channels": 2
+ },
+ "bark": {
+  "file": "audio/sfx/bark.flac",
+  "variant": "es0",
+  "source": "earshot dog/bark (learned), seed 0",
+  "why": "99.4 %, z +4.1 'a dog barking'; Biscuit, if the closing beat is his",
+  "dur_s": 0.454,
+  "peak_s": 0.128,
+  "channels": 1
+ },
+ "big_pop": {
+  "file": "audio/sfx/big_pop.flac",
+  "variant": "cork",
+  "source": "earshot cork/bottle (a cork pulled with a hollow pop)",
+  "why": "100 %, z +3.5 'a big bright cartoon pop'; closest word 'a cork pop'. The colour burst is the sparkle, layered in the mix",
+  "dur_s": 0.649,
+  "peak_s": 0.053,
+  "channels": 1
+ },
+ "boing": {
+  "file": "audio/sfx/boing.flac",
+  "variant": "spring1",
+  "source": "earshot jump/spring seed 1 onto G3",
+  "why": "100 %, z +6.7 'a cartoon spring boing', on G3: the closing character beat",
+  "dur_s": 0.744,
+  "peak_s": 0.008,
+  "channels": 1
+ },
+ "boop": {
+  "file": "audio/sfx/boop.flac",
+  "variant": "bubble",
+  "source": "earshot note/bubble (coded) on G5",
+  "why": "99.8 %, z +3.2 'a soft cartoon boop', on G5: Rosa's question bubble appearing",
+  "dur_s": 0.286,
+  "peak_s": 0.008,
+  "channels": 1
+ },
+ "bowl_drop": {
+  "file": "audio/sfx/bowl_drop.flac",
+  "variant": "apples",
+  "source": "cc0 149418 (kvgarlic, \"ApplesDroppingThudinaForest\"), the first thud",
+  "why": "95.6 %, z +3.5 'a phone dropped into a bowl of fruit, a soft thud'; real apples dropping (closest word 'an apple falling on grass'). The phone-drop recordings read as a book dropped",
+  "dur_s": 0.604,
+  "peak_s": 0.022,
+  "channels": 1
+ },
+ "chair": {
+  "file": "audio/sfx/chair.flac",
+  "variant": "unkle",
+  "source": "cc0 276473 (unkleceeg, \"Chair creaking back and forth 01\"), 0.73-1.52 s",
+  "why": "93.9 %, z +4.0 'a wooden chair creaking'; closest word 'a wood creak'",
+  "dur_s": 0.775,
+  "peak_s": 0.206,
+  "channels": 1
+ },
+ "clink_1": {
+  "file": "audio/sfx/clink_1.flac",
+  "variant": "ultra12.4",
+  "source": "cc0 798366 \"Cutlery\", the clink nearest 12.4 s",
+  "why": "98.8 %, z +3.6 'a fork tapping a plate, a small clink'",
+  "dur_s": 0.354,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "clink_2": {
+  "file": "audio/sfx/clink_2.flac",
+  "variant": "ultra7.25",
+  "source": "cc0 798366 \"Cutlery\", the clink nearest 7.25 s",
+  "why": "88.5 %, z +3.7; a second clink from the same table, so repeats differ",
+  "dur_s": 0.354,
+  "peak_s": 0.008,
+  "channels": 1
+ },
+ "clink_3": {
+  "file": "audio/sfx/clink_3.flac",
+  "variant": "kf121",
+  "source": "cc0 764659 (getwecked, \"knife and fork\"), the clink at 1.21-1.36 s",
+  "why": "85.7 %, z +3.3; a third, from another recording",
+  "dur_s": 0.354,
+  "peak_s": 0.006,
+  "channels": 1
+ },
+ "crunch": {
+  "file": "audio/sfx/crunch.flac",
+  "variant": "coffee1.6",
+  "source": "cc0 352223 (coffee_kin, \"Dog Eating Individual Treats - Crunch Crunch Crunch\"), 1.6-2.4 s",
+  "why": "99.4 %, z +4.3 'a dog crunching food': a real dog crunching a treat, Biscuit's potato",
+  "dur_s": 0.79,
+  "peak_s": 0.483,
+  "channels": 1
+ },
+ "cutlery": {
+  "file": "audio/sfx/cutlery.flac",
+  "variant": "ultra0",
+  "source": "cc0 798366 (Ultra-Edward, \"Cutlery\"), 4.5-7.5 s",
+  "why": "98 %, z +5.5 'cutlery clinking on plates at a dinner table'; a real table, 3 s, a bed under the lunch",
+  "dur_s": 3.0,
+  "peak_s": 2.639,
+  "channels": 1
+ },
+ "fade_1": {
+  "file": "audio/sfx/fade_1.flac",
+  "variant": "magic_fall",
+  "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 0 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
+  "why": "accepted fail (55 % against a doorbell's 44 %): every chime reads as a doorbell, and nothing falling or soft read as vanishing; this is earshot's magic sparkle (its closest word 'a magic sparkle chime') on C, dying in 0.25 s. Step 1: the hand",
+  "dur_s": 0.899,
+  "peak_s": 0.049,
+  "channels": 1
+ },
+ "fade_2": {
+  "file": "audio/sfx/fade_2.flac",
+  "variant": "magic_fall",
+  "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 5 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
+  "why": "accepted fail (15 %): the same sparkle a fourth down, on G. Step 2: the legs",
+  "dur_s": 1.189,
+  "peak_s": 0.033,
+  "channels": 1
+ },
+ "fade_3": {
+  "file": "audio/sfx/fade_3.flac",
+  "variant": "magic_fall",
+  "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 12 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
+  "why": "accepted fail (37 %): the same an octave down, on C. Step 3: everything but the mouth",
+  "dur_s": 1.757,
+  "peak_s": 0.156,
+  "channels": 1
+ },
+ "fork_scrape": {
+  "file": "audio/sfx/fork_scrape.flac",
+  "variant": "katzen",
+  "source": "cc0 444565 (+katzen+, \"scraping-fork\"), 1.0-2.35 s",
+  "why": "accepted fail: every real fork-on-plate scrape reads as 'ice cubes in a glass' (80 % here); this one has the highest z (+4.5) and 'a metal scrape' among its closest words. Mo's fork lifting the potato, under the cutlery bed",
+  "dur_s": 1.34,
+  "peak_s": 1.102,
+  "channels": 1
+ },
+ "head_turn": {
+  "file": "audio/sfx/head_turn.flac",
+  "variant": "stack",
+  "source": "earshot swish/fast, five takes at -4..+4 semitones within 30 ms: five heads turning at once",
+  "why": "99.4 %, z +2.8 'a short fast swish': five swishes at -4..+4 semitones within 30 ms, the family turning at once",
+  "dur_s": 1.161,
+  "peak_s": 0.055,
+  "channels": 1
+ },
+ "phone": {
+  "file": "audio/sfx/phone.flac",
+  "variant": "vibrate1",
+  "source": "earshot phone/vibrate seed 1, first 0.75 s",
+  "why": "92 %, z +5.4 'a mobile phone buzzing'; Dex's phone, if it buzzes before it goes in the bowl",
+  "dur_s": 0.75,
+  "peak_s": 0.31,
+  "channels": 1
+ },
+ "pop_1": {
+  "file": "audio/sfx/pop_1.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on C5",
+  "why": "100 %, z +3.8 'a cartoon pop' on C5: the title's letters climb C major's pentatonic",
+  "dur_s": 0.296,
+  "peak_s": 0.008,
+  "channels": 1
+ },
+ "pop_10": {
+  "file": "audio/sfx/pop_10.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on A6",
+  "why": "100 %, A6",
+  "dur_s": 0.275,
+  "peak_s": 0.009,
+  "channels": 1
+ },
+ "pop_2": {
+  "file": "audio/sfx/pop_2.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on D5",
+  "why": "100 %, D5",
+  "dur_s": 0.295,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "pop_3": {
+  "file": "audio/sfx/pop_3.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on E5",
+  "why": "100 %, E5",
+  "dur_s": 0.285,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "pop_4": {
+  "file": "audio/sfx/pop_4.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on G5",
+  "why": "99 %, G5",
+  "dur_s": 0.297,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "pop_5": {
+  "file": "audio/sfx/pop_5.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on A5",
+  "why": "100 %, A5",
+  "dur_s": 0.282,
+  "peak_s": 0.009,
+  "channels": 1
+ },
+ "pop_6": {
+  "file": "audio/sfx/pop_6.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on C6",
+  "why": "100 %, C6",
+  "dur_s": 0.302,
+  "peak_s": 0.009,
+  "channels": 1
+ },
+ "pop_7": {
+  "file": "audio/sfx/pop_7.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on D6",
+  "why": "100 %, D6",
+  "dur_s": 0.274,
+  "peak_s": 0.008,
+  "channels": 1
+ },
+ "pop_8": {
+  "file": "audio/sfx/pop_8.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on E6",
+  "why": "100 %, E6",
+  "dur_s": 0.268,
+  "peak_s": 0.009,
+  "channels": 1
+ },
+ "pop_9": {
+  "file": "audio/sfx/pop_9.flac",
+  "variant": "pluck",
+  "source": "earshot pop/pluck (coded: a soft pop with a short plucked note) on G6",
+  "why": "100 %, G6",
+  "dur_s": 0.288,
+  "peak_s": 0.009,
+  "channels": 1
+ },
+ "scratch": {
+  "file": "audio/sfx/scratch.flac",
+  "variant": "es1",
+  "source": "earshot record/scratch (learned from CC0 recordings), seed 1",
+  "why": "100 %, z +4.0 'a record scratch'; a spare for the freeze when Rosa asks",
+  "dur_s": 0.584,
+  "peak_s": 0.057,
+  "channels": 1
+ },
+ "slide": {
+  "file": "audio/sfx/slide.flac",
+  "variant": "plate_set",
+  "source": "earshot plate/set (a plate set down on a table)",
+  "why": "99.4 %, z +2.0 'a plate slid across a table': Rosa's dessert slid across and set down",
+  "dur_s": 0.672,
+  "peak_s": 0.201,
+  "channels": 1
+ },
+ "sparkle": {
+  "file": "audio/sfx/sparkle.flac",
+  "variant": "burst",
+  "source": "earshot sparkle/burst",
+  "why": "79 %, z +1.6 'a magical twinkling sparkle' (passes: over 60 % and four times glass breaking); the colour bursting back on the POP",
+  "dur_s": 0.787,
+  "peak_s": 0.038,
+  "channels": 1
+ },
+ "thud": {
+  "file": "audio/sfx/thud.flac",
+  "variant": "sack_lp",
+  "source": "earshot drop/sack seed 1, low-passed at 500 Hz",
+  "why": "72 %, z +2.1 'a deep soft thud' (passes: over 60 % and three times a gunshot): the title's shadow popping out",
+  "dur_s": 0.206,
+  "peak_s": 0.028,
+  "channels": 1
+ },
+ "whoosh": {
+  "file": "audio/sfx/whoosh.flac",
+  "variant": "stick",
+  "source": "earshot whoosh/fast (learned: a stick cutting the air)",
+  "why": "100 %, z +4.8 'a fast whoosh of air'; a spare for the title's drop or a smear",
+  "dur_s": 0.305,
+  "peak_s": 0.04,
+  "channels": 1
+ },
+ "yip": {
+  "file": "audio/sfx/yip.flac",
+  "variant": "es1",
+  "source": "earshot dog/small (learned), seed 1, one yap",
+  "why": "99.8 %, z +3.8 'a small dog yapping'; Biscuit's happy yip on the potato",
+  "dur_s": 0.34,
+  "peak_s": 0.108,
+  "channels": 1
+ }
+}
