@@ -387,6 +387,8 @@ edited by hand; the Quest copy comes from the game's own asset sync (`npm run bu
 
 ## 5. Checklist: a new game trailer or in-engine film
 
+**Crownfall's music outside the game.** All six soundtrack tracks are credited "Music by Osita Miles" (the creator confirmed it on 8 November 2026; `claude-game/crownfall-credits/credits/credits-data.md`). Track 3, "La Fêlure Demeure", carries the file tag "made with suno". Suno's terms differ by plan: as last known, songs made on its free plan may not be used commercially, while paid-plan songs belong to their maker. So the trailers, openings and credits made for the game use the soundtrack as before. In a video published elsewhere (YouTube, the making-of explainer), Crownfall's music stays out until the author says which plan made track 3. The explainer played Crownfall's clips silent for this reason (`claude-youtube/making-of-cines-engine/audio/README.md`).
+
 1. **Brief and doctrine**: write `<slug>/README.md` (purpose, the film table, watch/build commands, sources) and
    `LOOK.md` (the idea, rules, palette, known limits). Copy the structure of `claude-game/crownfall-ealdholt-opening/LOOK.md`
    (in-engine) or `claude-game/crownfall-intro/LOOK.md` (painted, with scene briefs).
