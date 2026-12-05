@@ -8,5 +8,24 @@
    "model": "lyria-3.5",
    "prompt": "Instrumental. A short, gentle, warm folk chamber miniature, like the music for a hand-sewn stop-motion film about a tiny embroidered world. A nylon-string guitar picking a simple lilting pattern in 3/4, a celesta and a glockenspiel sharing a small, sweet, original melody, a soft harmonium (a little reed organ) breathing warm chords underneath, and a few music-box notes sparkling on top. Intimate and close, played by hand in a small wooden room: tender, cosy and a little playful, never sad. Moderate waltz tempo, about 100 BPM, in G major, in tune at A = 440. It begins on the first note, with no intro, and ends with a soft, resolved final chord on G that rings out gently. Acoustic instruments only: no drums, no percussion, no bass drops, no synthesizers, no vocals, no choir, no humming, no whistling."
   }
- ]
+ ],
+ "came_back": {
+  "T1": "64.4 s, 44.1 kHz stereo MP3. In F-sharp major (asked G: a semitone low), +5 cents sharp, about 103 BPM in 3/4 (a bar is about 1.72 s). 1.8-3.0 s three clicks (a count-in), 3.55 s a music-box solo bar, 5.29 s the ensemble (guitar, celesta, glockenspiel, a reed sound) in, full to about 59 s; the final F-sharp major chord at 58.98 s rings out to 63.5. No voice anywhere (audio/score/check.json). One request was enough; the second was not spent."
+ },
+ "sting": {
+  "about": "The 10 s sting is one edit of T1 (tools/build_mix.py): the head from a beat of the music-box solo bar, joined on a bar line to the tail, whose final chord lands on `final_at` (a beat of audio/ident_beats.json). Of the joins below, the build takes the one that lands the chord within a frame (1/24 s) with the best `chroma` (the chroma of the bar the head would have played next, against the bar the tail brings in: 1 = the same harmony); if none does, the nearest, with the head time-stretched (rubberband, pitch kept, at most 5 %). Source times are T1 seconds, refined to the nearest onset.",
+  "take": "T1",
+  "starts": [{"src": 3.553, "beat": 1}, {"src": 4.133, "beat": 2}, {"src": 4.714, "beat": 3}],
+  "joins": [
+   {"head_end": 5.294, "tail": 52.106, "chroma": 0.71}, {"head_end": 5.294, "tail": 53.824, "chroma": 0.70}, {"head_end": 5.294, "tail": 55.542, "chroma": 0.82},
+   {"head_end": 6.989, "tail": 52.106, "chroma": 0.62}, {"head_end": 6.989, "tail": 53.824, "chroma": 0.63}, {"head_end": 6.989, "tail": 55.542, "chroma": 0.64},
+   {"head_end": 8.707, "tail": 52.106, "chroma": 0.80}, {"head_end": 8.707, "tail": 53.824, "chroma": 0.79}, {"head_end": 8.707, "tail": 55.542, "chroma": 0.85},
+   {"head_end": 10.426, "tail": 52.106, "chroma": 0.93}, {"head_end": 10.426, "tail": 53.824, "chroma": 0.91}, {"head_end": 10.426, "tail": 55.542, "chroma": 0.84}
+  ],
+  "final_src": 58.98,
+  "final_at": ["caption.t1", 0.0],
+  "head_fade": 0.02,
+  "end_fade": [9.4, 10.0],
+  "why": "The music-box solo opens on the bare linen; the ensemble comes in with the first stitches; the cadence lands on the last stitch of the caption, where the thread is snipped; the final F-sharp major chord rings under the birds and the hold and fades with the picture."
+ }
 }

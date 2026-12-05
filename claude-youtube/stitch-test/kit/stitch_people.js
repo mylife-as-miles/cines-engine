@@ -1,60 +1,87 @@
 /* stitch_people.js — SPEOPLE: the stitched cast of "Stitch Test".
  * ---------------------------------------------------------------------------
  * Six original characters, hand-embroidered in the naive style: satin-stitch
- * skin and clothes (solid or striped threads), black back-stitch outlines,
- * black satin hair masses or French-knot curls, French-knot eyes, a tiny nose
- * stitch and a small mouth stitch. Every body part is a path plus a stitch
- * style, drawn through the Stitch engine (window.STITCH, kit/stitch.js). If the
- * engine is missing, parts fall back to flat fills with dashed outlines.
+ * skin and clothes (solid or striped threads), back-stitch outlines (black on
+ * skin and shoes, a near-black thread of the garment's own colour on clothes),
+ * black satin hair laid from the crown or French-knot curls, French-knot eyes,
+ * a tiny nose stitch and a small mouth stitch. Every body part is a path plus a
+ * stitch style, drawn through the Stitch engine (window.STITCH, kit/stitch.js).
+ * Without the engine, parts fall back to flat fills with dashed outlines.
  *
- * Load order: kit/stitch.js, then this file. Canvas 2D, 1920x1080 frames.
+ * Load order: kit/stitch.js, (kit/stitch_world.js), then this file. Canvas 2D.
+ *
+ * THE CAST (ids; aliases in brackets)
+ *   mira  (lead)                 young adult; black bob with a fringe; rose/brick
+ *                                striped jumper, wide mustard trousers; skin4
+ *   elsa  (gran, older_woman)    short and round; white French-knot curls, round
+ *                                glasses; rose cardigan, long brick skirt; skin1
+ *   joe   (grandad, older_man)   tall, slight stoop; bald, white fringe and
+ *                                moustache; brick waistcoat, pinstripes; skin6
+ *   pip   (child, kid)           bowl cut; mustard raincoat, brick wellies; skin3
+ *   teo   (friend)               tall; French-knot curls; leaf jacket, sky/cream
+ *                                striped trousers; skin5
+ *   bram  (neighbour)            stout; ginger beard, striped beanie; striped
+ *                                shirt, leaf dungarees; skin2
+ *   Skin threads run pale (skin1) to deep brown (skin6).
+ *
+ * SIZE
+ *   SPEOPLE.ADULT_H = 330: at scale 1 the lead stands exactly 330 px tall
+ *   (the World's places use scale 460/330 = 1.39). Others: Elsa 294, Joe 347,
+ *   Pip 201, Teo 359, Bram 337. SPEOPLE.height(who, scale) gives any of them.
+ *   Thread weight stays near real size: a small figure gets fewer threads, not
+ *   thinner ones.
  *
  * API
  *   SPEOPLE.figure(g, who, opts) -> anchors
- *     g      CanvasRenderingContext2D
- *     who    'mira' | 'elsa' | 'joe' | 'pip' | 'teo' | 'bram'
- *            (aliases: lead, gran / older_woman, grandad / older_man, child, friend, neighbour)
- *     opts   x, y      canvas point under the feet (ground line)        [960, 900]
- *            scale     1 = an adult about 330 px tall                    [1]
- *            facing    1 = looks right, -1 = looks left                  [1]
+ *     opts   x, y      canvas point on the ground under the hips      [960, 900]
+ *            scale     1 = the lead is ADULT_H (330) px tall          [1]
+ *            facing    1 = looks right, -1 = looks left               [1]
  *            pose      'stand' 'walk' 'run' 'sit' 'kneel' 'wave' 'point'
- *                      'hug' 'hold' 'look_up'                           ['stand']
+ *                      'hug' 'hold' 'look_up'                        ['stand']
  *            phase     cycles for walk/run/wave (0..1 = one cycle). Held
- *                      drawings, not tweens: walk & run have 4 drawings,
- *                      wave 2. If omitted, phase = t * rate (walk 1/s,
- *                      run 1.5/s, wave 2/s).
+ *                      drawings, not tweens: walk and run have 4 drawings,
+ *                      wave 2. Omitted: phase = t * rate (walk 1/s, run 1.5/s,
+ *                      wave 2/s).
  *            expr      'neutral' 'happy' 'sad' 'surprised' 'worried' 'asleep'
- *            t         seconds; the boil (re-stitching) steps at 12 fps
- *            holding   'cup' | 'letter' | 'basket' (used by 'hold', and by
- *                      any pose: the object sits in the front hand)
- *            seat      for 'sit': 'chair' (hips at knee height; the World
- *                      draws the seat, see anchors.seat) or 'ground'
- *            partner   for 'hug': another cast id -> both are drawn hugging
- *                      (same as SPEOPLE.hug)
- *            zzz       for 'asleep': stitch little z's above the head [false]
- *            wobble    extra boil jitter of parts in px               [0.7]
- *   anchors: { head:[x,y], headTop:[x,y], hands:{front:[x,y], back:[x,y]},
- *              feet:{front:[x,y], back:[x,y]}, hip:[x,y], seat:[x,y],
- *              hold:[x,y] (centre of the held object, if any),
- *              bbox:[x0,y0,x1,y1], height }  — all in canvas pixels.
+ *                      (eyes, brows and the mouth stitch change; sad tilts the
+ *                      head down and adds a sky-blue tear; hug defaults happy)
+ *            t         seconds. The boil re-stitches at 12 fps: same
+ *                      floor(t*12) -> identical pixels.
+ *            holding   'cup' | 'letter' | 'basket'. With pose 'hold' the arms
+ *                      take the object (letter: both hands; basket: hanging);
+ *                      with any other pose it sits in the front hand.
+ *            seat      'ground' (sit on the floor, one knee up) or a chair
+ *                      (default). seatY: canvas y of a seat surface (e.g.
+ *                      SWORLD.chair(...).seatY or a place's anchors.seats[i].y):
+ *                      hips go on it, shins angle forward if it is low, feet
+ *                      dangle if it is high. Without seatY the hips sit at
+ *                      knee height; anchors.seat tells the World where.
+ *            partner   for 'hug': a cast id -> both drawn hugging (SPEOPLE.hug)
+ *            zzz       with 'asleep': little stitched z's above the head
+ *            boil      engine jitter amplitude (1); wobble: part nudge px (0.45)
+ *     anchors (canvas px): { head, headTop, hands:{front, back},
+ *              feet:{front, back}, hip, seat, hold (held object centre or null),
+ *              shoulders:{front, back}, bbox:[x0,y0,x1,y1], height }
  *
  *   SPEOPLE.hug(g, whoA, whoB, {x, y, scale, t, expr, exprB}) -> {a, b}
- *     A (left, facing right) and B (right, facing left) hug at x.
- *   SPEOPLE.bust(g, who, {x, y, scale, facing, expr, t, look}) -> anchors
- *     Head and shoulders only, for close-ups; (x, y) is the chin point.
- *   SPEOPLE.cast            { id: {name, role, skinName, ...} } (read-only use)
- *   SPEOPLE.ids             ['mira','elsa','joe','pip','teo','bram']
- *   SPEOPLE.poses / .expressions   the lists above
- *   SPEOPLE.drawings(pose)  number of held drawings in the pose's cycle
- *   SPEOPLE.layers(who, opts) -> {ops, anchors}   (advanced: draw parts
- *                           yourself with SPEOPLE.drawOps(g, ops, opts))
+ *     A on the left facing right, B on the right facing left, centred on x.
+ *     Each front arm crosses the other's back; heads lean in; eyes happy.
+ *     The shorter one stands in front; an adult kneels to hug a child.
+ *   SPEOPLE.bust(g, who, {x, y, scale, facing, expr, t, look:'up', clipW})
+ *     Head and shoulders for close-ups; (x, y) is the chin point; clipW = clip
+ *     width in px. Returns anchors.
+ *   SPEOPLE.stride(who, 'walk'|'run', scale)  ground covered per cycle in px:
+ *     x = x0 + stride * phase keeps feet from skating.
+ *   SPEOPLE.held(t)        t on the 12 fps stop-motion clock; step positions
+ *                          with it too (x = x0 + speed * SPEOPLE.held(t)).
+ *   SPEOPLE.height(who, scale), SPEOPLE.ADULT_H
+ *   SPEOPLE.cast / .ids / .poses / .expressions / .drawings(pose)
+ *   SPEOPLE.layers(who, opts) -> {ops, anchors}: parts grouped by layer
+ *     (behind, legs, body, head, front, over) for custom compositing;
+ *     draw them with SPEOPLE.drawOps(g, ops, opts) using the same opts.
  *
- * Body parts are built in a figure frame (x forward, y down, origin on the
- * ground under the hips, 1 unit = 1 px at scale 1), then mapped to the canvas.
- * Thread weight stays near real size: a figure drawn small gets fewer threads,
- * not thinner ones. The boil: the engine re-stitches from seed + floor(t*12);
- * this kit also nudges each part by a fraction of a pixel per boil step, so
- * still figures read as "replacement embroidery".
+ * Speed: about 3-30 ms a figure at 1080p (French-knot curls cost most).
+ * Draw order in a place: place -> figures -> SWORLD <place>Front.
  * Deterministic: no Math.random, no clock.
  * ---------------------------------------------------------------------------
  */
@@ -411,6 +438,15 @@
     const k = drawingIndex(pose, o);
     const sp = Object.assign({}, poseSpec(pose, k, P, o));
     if (o._legs) { sp.legs = o._legs; sp.spread = o._spread != null ? o._spread : sp.spread; }
+    // sitting on a given seat surface (canvas y): hips on the seat, shins reach for the floor
+    if (pose === 'sit' && o.seat !== 'ground' && o.seatY != null) {
+      const sH = ((o.y != null ? o.y : 900) - o.seatY) / (o.scale || 1);
+      const hg = P.ankle + 5;
+      const space = sH + P.legW[0] * 0.5 - P.thigh * Math.cos(sp.legs.f[0]);
+      const a2 = space < P.shin + hg ? Math.acos(clamp((space - hg) / P.shin, 0.05, 1)) : 0.04;
+      sp.legs = { f: [sp.legs.f[0], a2 + 0.04], b: [sp.legs.b[0], a2] };
+      sp.hipY = -(sH + P.legW[0] * 0.5);
+    }
     const expr = o.expr || (pose === 'hug' ? 'happy' : 'neutral');
     const rng = mulberry32(hashStr(id + ':shape'));
 
@@ -454,7 +490,7 @@
       maxY = Math.max(maxY, L.knee[1] + P.legW[1] * 0.5, L.hj[1] + P.legW[0] * 0.5);
     }
     const lift = (sp.lift || 0) * P.thigh * 2;
-    const dy = -maxY - lift;
+    const dy = sp.hipY != null ? sp.hipY : -maxY - lift;
     const sh = (p) => [p[0], p[1] + dy];
     const hip = sh([0, 0]);
     for (const s of ['b', 'f']) {
@@ -1005,11 +1041,26 @@
     };
   }
 
+  // ---- size normalisation: at scale 1 the lead (an adult) is exactly ADULT_H px tall
+  const ADULT_H = 330;
+  let UNIT = 0;
+  function rawHeight(id) {
+    const { ops } = construct(id, { pose: 'stand', x: 0, y: 0, scale: 1 });
+    let y0 = 0;
+    for (const k in ops) for (const op of ops[k]) for (const p of (op.poly || op.pts || [op.p])) y0 = Math.min(y0, p[1]);
+    return -y0;
+  }
+  function unit() { if (!UNIT) UNIT = ADULT_H / rawHeight('mira'); return UNIT; }
+  // public opts -> internal opts (scale in kit units)
+  function eff(opts, dflt) { const o = Object.assign({}, dflt || {}, opts || {}); o.scale = (o.scale != null ? o.scale : 1) * unit(); return o; }
+  // height in px of a character standing, at this scale
+  function height(who, scale) { return rawHeight(resolve(who)) * unit() * (scale != null ? scale : 1); }
+
   function figure(g, who, opts) {
-    const o = Object.assign({}, opts || {});
+    const o = eff(opts);
     const id = resolve(who);
     if (o.pose === 'hug' && o.partner) {
-      const r = hug(g, id, o.partner, o);
+      const r = hugInner(g, id, o.partner, o);
       return r.a;
     }
     const { ops, J } = construct(id, o);
@@ -1018,7 +1069,7 @@
   }
 
   function layers(who, opts) {
-    const o = Object.assign({}, opts || {});
+    const o = eff(opts);
     const id = resolve(who);
     const { ops, J } = construct(id, o);
     return { ops, anchors: anchorsOf(J, o), id };
@@ -1027,8 +1078,8 @@
   // two figures hugging: A on the left facing right, B on the right facing left.
   // A is in front. Each front arm crosses the other's back to their far side.
   // An adult kneels (both knees) to hug a child.
-  function hug(g, whoA, whoB, opts) {
-    const o = Object.assign({ x: 960, y: 900, scale: 1, t: 0 }, opts || {});
+  function hug(g, whoA, whoB, opts) { return hugInner(g, whoA, whoB, eff(opts, { x: 960, y: 900, t: 0 })); }
+  function hugInner(g, whoA, whoB, o) {
     const a = resolve(whoA), b = resolve(whoB);
     const PA = CAST[a], PB = CAST[b];
     const s = o.scale;
@@ -1061,7 +1112,7 @@
 
   // head & shoulders close-up; (x,y) = chin point
   function bust(g, who, opts) {
-    const o = Object.assign({ x: 960, y: 540, scale: 3, facing: 1, t: 0 }, opts || {});
+    const o = eff(opts, { x: 960, y: 540, scale: 3, facing: 1, t: 0 });
     const id = resolve(who);
     const P = CAST[id];
     const pose = o.look === 'up' ? 'look_up' : 'stand';
@@ -1070,7 +1121,7 @@
     const oo = Object.assign({}, o, { pose, x: o.x - (o.facing < 0 ? -1 : 1) * chin[0] * o.scale, y: o.y - chin[1] * o.scale });
     const { ops, J } = construct(id, oo);
     g.save();
-    const w = P.shW * 1.5 * o.scale, top = o.y - P.head[1] * 2.2 * o.scale, bottom = o.y + P.torso * 0.55 * o.scale;
+    const w = (o.clipW != null ? o.clipW / 2 : (P.shW / 2 + P.armW * 1.1) * o.scale), top = o.y - P.head[1] * 2.2 * o.scale, bottom = o.y + P.torso * 0.55 * o.scale;
     g.beginPath(); g.rect(o.x - w, top, 2 * w, bottom - top); g.clip();
     drawOps(g, ops.behind.concat(ops.body, ops.head, ops.front, ops.over), oo, id);
     g.restore();
@@ -1082,13 +1133,14 @@
   function stride(who, pose, scale) {
     const id = resolve(who);
     const J = construct(id, { pose: pose === 'run' ? 'run' : 'walk', phase: 0, x: 0, y: 0, scale: 1 }).J;
-    return 2 * Math.abs(J.legs.f.ankle[0] - J.legs.b.ankle[0]) * (scale || 1);
+    return 2 * Math.abs(J.legs.f.ankle[0] - J.legs.b.ankle[0]) * unit() * (scale != null ? scale : 1);
   }
   // time held to the 12 fps stop-motion clock (use it for x positions too)
   const held = (t) => Math.floor((t || 0) * 12 + 1e-6) / 12;
 
   root.SPEOPLE = {
-    figure, hug, bust, layers, stride, held, drawOps: (g, ops, o) => drawOps(g, Array.isArray(ops) ? ops : flat(ops), o, o.who || 'x'),
+    ADULT_H, height, figure, hug, bust, layers, stride, held,
+    drawOps: (g, ops, o) => drawOps(g, Array.isArray(ops) ? ops : flat(ops), eff(o), (o && o.who) || 'x'),
     cast: CAST, ids: IDS.slice(), poses: POSES.slice(), expressions: EXPRS.slice(),
     drawings: (pose) => DRAWINGS[pose] || 1, resolve, colour: col, hasEngine
   };

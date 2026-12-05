@@ -1,7 +1,8 @@
 /* =============================================================================
-   STITCH: hand embroidery on linen, in Canvas 2D            kit/stitch.js
+   STITCH: hand embroidery on linen, in Canvas 2D            kit/stitch.js  v1.1
    Stitch Test. Plain script, attaches the global `STITCH`. Deterministic:
    everything is seeded (mulberry32); there is no Math.random and no clock.
+   Look: design/refs/reference_detail.jpg. Sheet: src/SHEET_stitches.html.
    =============================================================================
 
    CONVENTIONS
@@ -13,96 +14,117 @@
    colour   a key of STITCH.C ('brick', 'rose', 'mustard', ...) or '#rrggbb'.
    t        seconds. The boil steps at 12 fps: step = floor(t*12). The layout of
             threads comes from `seed`; end-point jitter (about 0.5-1.5 px) and the
-            sheen come from (seed, step). The fabric never moves.
-   seed     integer. Defaults to a hash of the geometry; pass one for any shape
-            whose points move, so it keeps its threads.
+            sheen come from (seed, step), so within one step a frame is identical
+            and every step re-stitches slightly. The fabric never moves.
+   seed     integer. Defaults to a hash of the geometry: PASS ONE for any shape
+            whose points move (a posed limb), so it keeps its threads.
    boil     jitter amplitude in px (default 1). 0 freezes the stitching.
    cycle    optional: wrap the boil step (e.g. 4) so cached states repeat.
    sheen    0..1.5 strength of the light along each thread (default 1).
+   Light comes from the upper left; threads across that light shine more.
+   Draw order = stacking order: fills first, then outlines, then details.
 
    FABRIC
-   STITCH.fabric(g, w, h, {seed, tone, weave, hoop, crease, vignette}) -> canvas
-       Cream linen, plain weave with slubs and soft light. Built once per
-       option set, cached, then drawImage'd. tone: 'linen' (default) | 'oat' |
-       'white' | 'natural' | '#rrggbb'. weave: thread pitch px (default 3.2).
-       hoop: true | {cx, cy, r} soft shadow of an embroidery hoop.
-       crease: true | {x0, y0, x1, y1, width} a soft fold.  Pass g = null to only build.
+   STITCH.fabric(g, w, h, {seed, tone, weave, contrast, hoop, crease, vignette}) -> canvas
+       Cream linen: supersampled plain weave (warp ribs), slubs in stretches,
+       soft light. Built once per option set (~0.4 s at 1920x1080), cached,
+       then drawImage'd (~1 ms). tone: 'linen' (default) | 'oat' | 'white' |
+       'natural' | 'grey' | '#rrggbb'. weave: thread pitch px (default 2.7).
+       contrast: weave contrast (default 1.3). vignette: 0..0.2 (default 0.07).
+       hoop: true | {cx, cy, r} soft shadow of an embroidery hoop rim.
+       crease: true | {x0, y0, x1, y1, width} a soft fold. g = null only builds.
 
    COLOUR
-   STITCH.C                    the palette (brick, red, wine, rose, blush, coral,
-                               peach, mustard, yellow, lemon, ochre, brown, maroon,
-                               leaf, sage, moss, teal, sky, denim, black, charcoal,
-                               grey, cream, white).
-   STITCH.thread(colour, tone?) -> {base, light, dark, deep, rgb}  (CSS strings;
-                               tone -1..1 makes a darker/lighter dye lot)
+   STITCH.C   the palette: brick, red, wine, rose, blush, coral, peach,
+              mustard, yellow, lemon, ochre, brown, maroon, leaf (= green), sage,
+              moss, teal, sky, denim, black, charcoal, grey, cream, white.
+              Keep to a few per frame: brick/red/rose, mustard/yellow, leaf, black,
+              cream; sky only now and then.
+   STITCH.thread(colour, tone?) -> {base, light, dark, mid, deep, glow[3], rgb}
+              CSS strings for a thread's sheen; tone -1..1 = darker/lighter dye lot.
 
-   LINE STITCHES  fn(g, pts, {colour, w, len, t, seed, boil, sheen, closed})
-   w = thread width px (default 3.4), len = stitch length px.
-   STITCH.running   dashes with gaps (opt gap = space between dashes)
-   STITCH.back      continuous joined stitches, small hole at each join
-   STITCH.stem      overlapping slanted stitches, rope-like
-   STITCH.chain     loops (len = loop length)
+   LINE STITCHES  fn(g, pts, {colour, w, len, t, seed, boil, sheen, hand, closed})
+   w = thread width px (default 3.4), len = stitch length px, hand = sideways
+   wobble of stitch ends px (default 0.9). Stitches land exactly on sharp corners.
+   STITCH.running   dashes with gaps (gap = space between dashes, default len*0.65)
+   STITCH.back      continuous joined stitches, a small hole at each join. Outlines.
+   STITCH.stem      overlapping slanted stitches, rope-like (slant). Stems, outlines.
+   STITCH.chain     loops (len = loop length, width = loop fatness 1)
    STITCH.split     each stitch pierces the end of the last
-   STITCH.couching  a thick laid thread (lay = its width) tacked down every len
-                    (tack: 'bar' | 'x', tackColour)
-   STITCH.column    satin column along a path (width, gap, slant, taper 0..0.5):
-                    thick outlines, hoops, letters, hair locks
+   STITCH.couching  a thick laid thread (lay = its width, default w*2.3) tacked
+                    every len (tack: 'bar' (default) | 'x', tackColour)
+   STITCH.column    satin column along a path {width, gap, slant, taper 0..0.5,
+                    widthFn(f 0..1)}: thick outlines, arches, letters, hair locks
    STITCH.line(g, pts, {style: 'running'|'back'|'stem'|'chain'|'split'|'couching'|'column', ...})
-   STITCH.outline(g, path, {style, ...})   the same, closed
+   STITCH.outline(g, path, {style, ...})   the same, closed (every ring)
 
    FILLS  fn(g, path, opts) for a closed path
-   STITCH.satin(g, path, {colour, angle | dirField(x,y), gap, t, seed, sheen, edge,
-                maxLen, split, len, gaps, doubles})
-       Parallel threads laid edge to edge; each thread is dark at its edges,
-       base in the middle and has a sheen core. Ends are uneven (edge px), a
-       few threads are missing (gaps) or doubled (doubles).
-       maxLen: spans longer than this become long-and-short (split:'stagger',
-       default) or rows split on the same lines (split:'band', e.g. puffy knits).
+   STITCH.satin(g, path, {colour, angle | dirField, gap, t, seed, sheen, edge,
+                maxLen, split, len, shade, gaps, doubles, tilt, shadow})
+       Threads laid edge to edge across the shape (angle, default 90). Each thread
+       is darker at its edges, lighter in the body, with twisted-floss highlights.
+       gap: thread pitch px (default 3; thread width = gap*1.32). edge: ragged
+       ends px (default 1.8). gaps / doubles: chance of a thin spot where the cloth
+       shows / a doubled thread (0.012 / 0.04). tilt: lean of each stitch (0.55).
+       maxLen (default 64; 0 = never split): longer spans become long-and-short,
+       split:'stagger' (default) or 'band' (rows break on the same lines: knits).
        dirField(x, y) -> degrees or [dx, dy]: directional long-and-short of
-       stitches `len` px long (hair, fur, swirls).
+       stitches about `len` px (default 26) for hair, fur, swirls.
+       shade(x, y) -> -1..1: form shading (lighter dye lot and more sheen where
+       positive), e.g. a puff sleeve or a round fruit.
    STITCH.stripes(g, path, {colours:[...], angle, band, threads:'along'|'across',
-                  divider:{colour, style, w}})
-       Striped satin. angle = direction of the stripes; band = width px or
-       a list of widths (one per colour). 'along': threads run with the stripes.
-   STITCH.fillStitch(g, path, {type:'tatami'|'seed', colour, angle, w, len, gap, density})
-   STITCH.crossStitch(g, path, {colour, cell, w, origin:[x,y]})
+                  phase, divider:{colour, style, w}, ...satin opts})
+       Striped satin. angle = direction of the stripes (default 90, vertical);
+       band = width px or a list of widths (one per colour). 'along': threads
+       run with the stripes (a skirt); 'across': threads cross them and break at
+       each stripe edge (a knit). divider: a stem (or other) line on each edge.
+   STITCH.fillStitch(g, path, {type:'tatami'|'seed', colour, angle, w, len, gap, space, spacing})
+       tatami: rows of offset running stitches (lawns, walls). seed: scattered
+       pairs of tiny stitches (sand, speckle).
+   STITCH.crossStitch(g, path, {colour, cell, w, origin:[x,y]})  cells inside path
    STITCH.crossGrid(g, x, y, cell, rows, map, opts)  rows: ['..x..', ...],
-       map: {x: 'rose', ...}
-   STITCH.lattice(g, path, {colour, spacing, angle, w, tack})  trellis, baskets
+       map: {x: 'rose', ...}. A cross-stitch pattern.
+   STITCH.lattice(g, path, {colour, spacing, angle, angle2, w, tack})  trellis, baskets
    STITCH.fill(g, path, {type:'satin'|'stripes'|'tatami'|'seed'|'cross'|'lattice', ...})
-   STITCH.shape(g, path, {fill:{...}, outline:{...}})   fill then outline
+   STITCH.shape(g, path, {t, seed, fill:{type, ...}, outline:{style, ...}})  both
 
-   SINGLE STITCHES
-   STITCH.frenchKnot(g, x, y, r, {colour, t, seed})
-   STITCH.lazyDaisy(g, x, y, len, angleDeg, {colour, w, width})   petal loop from (x,y)
-   STITCH.fly(g, x, y, size, angleDeg, {colour, w, tail})   V opening toward angle
-   STITCH.straight(g, x0, y0, x1, y1, {colour, w})
-   STITCH.star(g, x, y, r, {colour, w, points})
-   STITCH.cross(g, x, y, size, {colour, w})
-   STITCH.daisy(g, x, y, r, {colour, petals, centre, w})   a lazy-daisy flower
-   STITCH.fern(g, pts, {colour, size, spacing, w})   sprig: stem + paired leaves
+   SINGLE STITCHES  (opts: colour, w, t, seed, boil, sheen)
+   STITCH.frenchKnot(g, x, y, r, opts)     dots, eyes, flower centres
+   STITCH.lazyDaisy(g, x, y, len, angleDeg, {width, ...})   petal loop from (x,y)
+   STITCH.fly(g, x, y, size, angleDeg, {tail, ...})   V opening toward angle (grass)
+   STITCH.straight(g, x0, y0, x1, y1, opts)   one long stitch (loose hair, rays)
+   STITCH.star(g, x, y, r, {points, angle, ...})
+   STITCH.cross(g, x, y, size, opts)
+   STITCH.daisy(g, x, y, r, {petals, centre, knots, angle, ...})   lazy-daisy flower
+   STITCH.fern(g, pts, {size, spacing, spread, ...})   stem stitch + paired leaves
 
-   LETTERING  (own single-stroke font, letters are polylines in code)
+   LETTERING  (own single-stroke font: letters are polylines in code, no font files)
    STITCH.text(g, str, x, y, size, {colour, style:'back'|'chain'|'stem'|'split'|
-               'running'|'satin', align:'left'|'center'|'right', w, track, t, seed})
-       y is the baseline, size the capital height px. Returns the width.
-   STITCH.textWidth(str, size, {track})
+               'running'|'satin', align:'left'|'center'|'right', w, len, track,
+               wobble, t, seed})
+       y = baseline, size = capital height px. A-Z, a-z, 0-9 and . , ; : ! ? ' " - – —
+       · … ‘ ’ “ ” / ( ) + & # * = %. 'satin' is the thick title style. Dots are French knots.
+       Returns the width.  STITCH.textWidth(str, size, {track})
 
    PATHS
    STITCH.smooth(pts, closed, n)   Catmull-Rom through pts
    STITCH.circle(cx, cy, r, n) / ellipse(cx, cy, rx, ry, rotDeg, n) / rect(x, y, w, h)
    STITCH.roundRect(x, y, w, h, r) / arc(cx, cy, rx, ry, a0Deg, a1Deg, n)
-   STITCH.blob(cx, cy, r, {seed, wobble, n})   an organic closed shape
+   STITCH.blob(cx, cy, r, {seed, wobble, n, rx, ry})   an organic closed shape
    STITCH.wave(x0, y0, x1, y1, amp, waves, n)   a wavy line
-   STITCH.move(pts, dx, dy), STITCH.inside(path, x, y), STITCH.bounds(path)
+   STITCH.move(pts, dx, dy), STITCH.inside(path, x, y), STITCH.bounds(path),
+   STITCH.spans(path, angleDeg, x, y) -> [[p0, p1], ...] where a line crosses a path
 
-   SPEED
-   STITCH.cache(key, w, h, drawFn)  -> canvas: drawFn(g) runs once per key (LRU).
+   SPEED  (a satin fill costs about 1 ms per 5000 px2; line stitches are cheap)
+   STITCH.cache(key, w, h, drawFn) -> canvas: drawFn(g, canvas) runs once per key.
    STITCH.cached(g, key, x, y, w, h, t, drawFn, cycle)
-       Draws a stitched shape through a per-boil-step offscreen cache: drawFn(g,
-       tStep) is called in page coordinates for the region (x, y, w, h), once
-       per step (or per step % cycle). Use for still props and repeated shapes.
-   STITCH.step(t, cycle), STITCH.rng(seed), STITCH.hash(...)
+       Draws region (x, y, w, h) through a per-boil-step offscreen cache:
+       drawFn(g, tStep) draws in page coordinates, once per step (or per
+       step % cycle). Use it for sets, props and anything still: with cycle 4
+       a full stitched 1080p set costs ~2 ms a frame after its first 4 steps.
+   STITCH.cacheLimit (pixels, LRU), STITCH.clearCache(), STITCH.quality (1; <= 0.5
+   drops twisted highlights and loose fibres for fast previews),
+   STITCH.step(t, cycle), STITCH.rng(seed), STITCH.hash(...), STITCH.canvas(w, h)
    ========================================================================== */
 (function (root) {
   'use strict';
@@ -985,7 +1007,7 @@
     const lay = pts.map((p, i) => [p[0] + jit(c, 0.35), p[1] + jit(c, 0.35)]);
     g.save();
     threadPath(g, c, lay, W, null, false, true);
-    const tc = Object.assign({}, c, { pal: S.thread(o.tackColour || o.tack_colour || o.colour || 'black', o.tackColour ? 0 : -0.35) });
+    const tc = Object.assign({}, c, { pal: S.thread(o.tackColour || o.colour || 'black', o.tackColour ? 0 : -0.35) });
     const n = Math.max(1, Math.round(m.total / len)), tw = Math.max(1.2, c.w * 0.5);
     for (let i = 0; i <= n; i++) {
       const p = at(m, (i / n) * m.total), nx = -p[3], ny = p[2], h = W * 0.85;
@@ -1226,7 +1248,7 @@
     x: '4.6|0,4 4.6,10;4.6,4 0,10',
     y: '4.8|0,4 2.4,10;4.8,4 1.6,12.4 0.2,13',
     z: '4.4|0,4 4.4,4 0,10 4.4,10',
-    0: '5.4|a:2.7,5,2.7,5,-90,270;4.4,1.6 1,8.4',
+    0: '5.4|a:2.7,5,2.7,5,-90,270',
     1: '3.2|0.4,2.2 2.6,0 2.6,10',
     2: '5.4|a:2.7,2.7,2.6,2.6,-165,25 0,10 5.4,10',
     3: '5.4|a:2.6,2.5,2.4,2.5,-160,90 a:2.6,7.4,2.8,2.6,-90,160',
@@ -1245,11 +1267,20 @@
     "'": '0|0,0 0,2.6',
     '"': '1.6|0,0 0,2.4;1.6,0 1.6,2.4',
     ':': '0|0,5;0,9.6',
+    ';': '0.6|0.6,5;0.6,9.4 0,11.2',
+    '\u00b7': '0.6|0.3,5.6',
+    '\u2013': '5|0,6.2 5,6.2',
+    '\u2014': '8|0,6.2 8,6.2',
+    '\u2018': '0.6|0.6,0 0,2.6',
+    '\u2019': '0.6|0.6,0 0,2.6',
+    '\u201c': '2.2|0.6,0 0,2.6;2.2,0 1.6,2.6',
+    '\u201d': '2.2|0.6,0 0,2.6;2.2,0 1.6,2.6',
+    '\u2026': '4.4|0,9.6;2.2,9.6;4.4,9.6',
     '/': '4|0,10.5 4,-0.5',
     '(': '2|a:3.6,5,3.6,5.6,-130,-230',
     ')': '2|a:-1.6,5,3.6,5.6,-50,50',
     '+': '4|0,6 4,6;2,4 2,8',
-    '&': '6|6,10 1,3.4 a:2.6,2.2,1.7,1.9,150,-60 a:2.3,7.2,2.3,2.7,-80,200 4.4,6.8 5.6,5',
+    '&': '6|6.2,10 2.6,5.4 1.7,3.9 1.6,2.3 2.3,1.1 3.3,0.8 4.2,1.4 4.4,2.6 3.7,3.8 1.6,5.6 0.5,7.1 0.5,8.7 1.6,9.8 3.2,9.9 4.8,8.9 5.9,6.6',
     '#': '5.6|1.6,1 1,10;4.6,1 4,10;0,3.8 5.6,3.8;0,7.2 5.6,7.2',
     '*': '4|2,1 2,6;0,2.2 4,4.8;4,2.2 0,4.8',
     '=': '4|0,4.8 4,4.8;0,7.4 4,7.4',
@@ -1273,16 +1304,17 @@
     GL[ch] = { w: +ws, s: strokes };
   }
   S.FONT = GL;
+  const trackOf = (o) => (o.track != null ? o.track : (o.style === 'satin' || o.style === 'column') ? 2.7 : 1.9);
   S.textWidth = function (str, size, o) {
     o = o || {};
-    const sc = size / 10, tr = o.track != null ? o.track : 1.9;
+    const sc = size / 10, tr = trackOf(o);
     let w = 0;
     for (const ch of str) { const gl = GL[ch] || GL[ch.toUpperCase()] || GL[' ']; w += (gl.w + tr) * sc; }
     return Math.max(0, w - tr * sc);
   };
   S.text = function (g, str, x, y, size, o) {
     o = o || {};
-    const style = o.style || 'back', sc = size / 10, tr = o.track != null ? o.track : 1.9;
+    const style = o.style || 'back', sc = size / 10, tr = trackOf(o);
     const seed = o.seed != null ? o.seed : hash(str, x, y), R = mulberry32(hash(seed, 'txt'));
     const W = S.textWidth(str, size, o);
     let cx = x - (o.align === 'center' ? W / 2 : o.align === 'right' ? W : 0);

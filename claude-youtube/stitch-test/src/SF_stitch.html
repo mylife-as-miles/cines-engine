@@ -23,7 +23,7 @@ window.KITS = new Promise(res => {
 <script>
 'use strict';
 const W = 1920, H = 1080, FPS_STEP = 12;
-const FABRIC_TONE = [238, 233, 219]; // warm off-white linen
+const FABRIC_TONE = [243, 239, 227]; // warm off-white linen
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 
 // ---------------------------------------------------------------- utilities
@@ -37,9 +37,11 @@ const css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 const mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
 const mix = (c, d, k) => [c[0] + (d[0] - c[0]) * k, c[1] + (d[1] - c[1]) * k, c[2] + (d[2] - c[2]) * k];
 const WHITE = [255, 250, 238];
+let WALL;
 
 // The palette: small and warm. Brick, rose, mustard, leaf, ink, cream; sky blue now and then.
 const P = {
+  // (WALL, below, is the house's yellow)
   linen: hex('#efe9da'),
   ink: hex('#221d1d'),
   brick: hex('#a53c30'), wine: hex('#7f2b2b'),
@@ -49,6 +51,7 @@ const P = {
   sky: hex('#8fb3cc'),
   cream: hex('#f7f0e2'),
 };
+WALL = mix(P.straw, P.mustard, 0.45);
 
 // ---------------------------------------------------------------- geometry
 function arc(cx, cy, rx, ry, a0, a1, n) { n = n || Math.max(6, Math.ceil(Math.abs(a1 - a0) / 5)); const o = []; for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * D2R; o.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); } return o; }
@@ -648,32 +651,32 @@ function titleScene() {
   ops.push({ k: 'run', id: 'gnd2', pts: cr([[80, GROUND_Y + 36], [700, GROUND_Y + 32], [1300, GROUND_Y + 38], [1860, GROUND_Y + 33]], false, 10), color: P.rose, len: 9, gap: 12, w: 3, t0: 0.8, t1: 1.8 });
 
   // the house
-  const hx0 = 1236, hx1 = 1566, hTop = 692, hc = (hx0 + hx1) / 2;
+  const hx0 = 1222, hx1 = 1592, hTop = 652, hc = (hx0 + hx1) / 2;
   const wall = rect(hx0, hTop, hx1 - hx0, GROUND_Y - hTop);
-  const roof = [[hx0 - 36, hTop + 4], [hc, 486], [hx1 + 36, hTop + 4]];
-  const door = J(line(1284, GROUND_Y, 1284, 834), arc(1322, 834, 38, 38, 180, 360, 16), line(1360, 834, 1360, GROUND_Y));
-  const win = rect(1430, 758, 94, 86);
-  const chim = rect(1480, 524, 34, 76);
-  const outl = (id, pts, t0, t1, w = 3.4) => ({ k: 'back', id, pts: closed(pts), color: P.ink, w, len: 11, t0, t1, needle: t1 - t0 > 0.1 });
+  const roof = [[hx0 - 40, hTop + 4], [hc, 436], [hx1 + 40, hTop + 4]];
+  const door = J(line(1276, GROUND_Y, 1276, 818), arc(1320, 818, 44, 44, 180, 360, 16), line(1364, 818, 1364, GROUND_Y));
+  const win = rect(1438, 730, 104, 96);
+  const chim = rect(1494, 474, 38, 84);
+  const outl = (id, pts, t0, t1, w = 4.2) => ({ k: 'back', id, pts: closed(pts), color: P.ink, w, len: 12, t0, t1, needle: t1 - t0 > 0.1 });
   ops.push(outl('wall.o', wall, 0.6, 1.5), outl('roof.o', roof, 0.9, 1.7), outl('chim.o', chim, 1.2, 1.5), outl('door.o', door, 1.35, 1.8), outl('win.o', win, 1.55, 1.95));
   // fills, then the outlines are re-laid on top so the satin meets them unevenly
   ops.push(satinO('chim', [chim], P.brick, 0, { t0: 2.0, t1: 2.3 }));
   ops.push(satinO('roof', [roof], P.brick, 90, { t0: 2.1, t1: 2.8 }));
-  ops.push(satinO('wall', [wall], P.straw, 90, { t0: 2.3, t1: 3.0 }));
+  ops.push(satinO('wall', [wall], WALL, 90, { t0: 2.3, t1: 3.0 }));
   ops.push(satinO('door', [door], P.wine, 90, { t0: 2.7, t1: 3.1 }));
   ops.push(satinO('win', [win], P.sky, 0, { t0: 2.9, t1: 3.2 }));
-  for (let r = 0; r < 4; r++) { const y = 548 + r * 36, half = (y - 486) * ((hx1 - hx0) / 2 + 36) / (hTop + 4 - 486) - 16; ops.push({ k: 'run', id: 'tile' + r, pts: [[hc - half, y], [hc + half, y]], color: P.blush, len: 9, gap: 8, w: 3, t0: 3.0 + r * 0.06, t1: 3.2 + r * 0.06 }); }
+  for (let r = 0; r < 5; r++) { const y = 494 + r * 34, half = (y - 436) * ((hx1 - hx0) / 2 + 40) / (hTop + 4 - 436) - 18; ops.push({ k: 'run', id: 'tile' + r, pts: [[hc - half, y], [hc + half, y]], color: P.blush, len: 10, gap: 8, w: 3.2, t0: 3.0 + r * 0.06, t1: 3.2 + r * 0.06 }); }
   ops.push(outl('wall.o2', wall, 3.0, 3.01), outl('roof.o2', roof, 2.8, 2.81), outl('chim.o2', chim, 2.3, 2.31), outl('door.o2', door, 3.1, 3.11), outl('win.o2', win, 3.2, 3.21));
-  ops.push({ k: 'back', id: 'winx', pts: [[1477, 760], [1477, 842]], color: P.ink, w: 3.2, len: 10, t0: 3.2, t1: 3.3 }, { k: 'back', id: 'winy', pts: [[1432, 801], [1522, 801]], color: P.ink, w: 3.2, len: 10, t0: 3.25, t1: 3.35 });
-  ops.push({ k: 'knots', id: 'knob', pts: [[1349, 892, 4.6, P.mustard]], t0: 3.2, t1: 3.25 });
+  ops.push({ k: 'back', id: 'winx', pts: [[1490, 732], [1490, 824]], color: P.ink, w: 3.8, len: 10, t0: 3.2, t1: 3.3 }, { k: 'back', id: 'winy', pts: [[1440, 778], [1540, 778]], color: P.ink, w: 3.8, len: 10, t0: 3.25, t1: 3.35 });
+  ops.push({ k: 'knots', id: 'knob', pts: [[1350, 884, 5.2, P.mustard]], t0: 3.2, t1: 3.25 });
   // a window box with flowers
-  ops.push(satinO('wbox', [rect(1422, 846, 110, 18)], P.brick, 0, { t0: 3.3, t1: 3.4 }), outl('wbox.o', rect(1422, 846, 110, 18), 3.4, 3.41, 3));
-  ops.push({ k: 'knots', id: 'wboxf', pts: [[1436, 838, 6, P.rose], [1456, 834, 6, P.blush], [1476, 838, 6, P.rose], [1496, 834, 6, P.blush], [1516, 838, 6, P.rose]], t0: 3.4, t1: 3.6 });
-  ops.push({ k: 'run', id: 'smoke', pts: cr([[1497, 516], [1482, 482], [1512, 452], [1490, 416], [1516, 384]], false, 8), color: P.sky, len: 7, gap: 6, w: 2.8, t0: 3.5, t1: 4.2 });
+  ops.push(satinO('wbox', [rect(1428, 828, 124, 20)], P.brick, 0, { t0: 3.3, t1: 3.4 }), outl('wbox.o', rect(1428, 828, 124, 20), 3.4, 3.41, 3.4));
+  ops.push({ k: 'knots', id: 'wboxf', pts: [[1444, 820, 6.5, P.rose], [1466, 815, 6.5, P.blush], [1490, 820, 6.5, P.rose], [1514, 815, 6.5, P.blush], [1536, 820, 6.5, P.rose]], t0: 3.4, t1: 3.6 });
+  ops.push({ k: 'run', id: 'smoke', pts: cr([[1513, 466], [1498, 432], [1528, 402], [1506, 366], [1532, 334]], false, 8), color: P.sky, len: 8, gap: 6, w: 3.2, t0: 3.5, t1: 4.2 });
 
   // the tree, right: outline, fill, limbs, then the fern-stitch foliage sprig by sprig
   {
-    const tr = treeOps('tree', 1750, GROUND_Y, 520, { fruit: P.brick, fruit2: P.rose, leaf: 10, sprigs: 46, crown: 0.27, crownH: 0.9, trunk: 0.44, girth: 0.065 });
+    const tr = treeOps('tree', 1772, GROUND_Y, 560, { fruit: P.brick, fruit2: P.rose, leaf: 11, sprigs: 52, crown: 0.25, crownH: 0.92, trunk: 0.44, girth: 0.062 });
     let nf = 0, nl = 0;
     for (const o of tr) {
       if (/\.to$/.test(o.id)) Object.assign(o, { t0: 1.0, t1: 1.6 });
@@ -688,39 +691,39 @@ function titleScene() {
   }
 
   // sky: a cloud and two birds
-  ops.push({ k: 'back', id: 'cloud', pts: J(cloudPts(1240, 330, 0.95), [[1240, 330]]), color: P.sky, w: 3.4, len: 12, t0: 4.0, t1: 4.6 });
-  ops.push({ k: 'run', id: 'cloud.i', pts: [[1290, 316], [1470, 316]], color: P.sky, len: 9, gap: 8, w: 2.8, t0: 4.5, t1: 4.7 });
+  ops.push({ k: 'back', id: 'cloud', pts: J(cloudPts(1250, 290, 0.95), [[1250, 290]]), color: P.sky, w: 3.8, len: 12, t0: 4.0, t1: 4.6 });
+  ops.push({ k: 'run', id: 'cloud.i', pts: [[1300, 276], [1480, 276]], color: P.sky, len: 9, gap: 8, w: 3.2, t0: 4.5, t1: 4.7 });
 
   // ground details: tufts and little flowers
-  [[120, 26], [330, 22], [560, 28], [820, 20], [1040, 26], [1170, 22], [1610, 26], [1868, 24]].forEach(([x, sz], i) => ops.push(Object.assign(tuft('tf' + i, x, GROUND_Y - 2, sz), { t0: 1.5 + i * 0.05, t1: 1.7 + i * 0.05 })));
-  [[1628, 910, P.rose], [1662, 922, P.mustard], [1884, 914, P.rose], [1196, 918, P.rose]].forEach(([x, y, c], i) => {
+  [[120, 26], [330, 22], [560, 28], [820, 20], [1010, 26], [1186, 22], [1622, 26], [1880, 24]].forEach(([x, sz], i) => ops.push(Object.assign(tuft('tf' + i, x, GROUND_Y - 2, sz), { t0: 1.5 + i * 0.05, t1: 1.7 + i * 0.05 })));
+  [[1640, 910, P.rose], [1672, 922, P.mustard], [1890, 914, P.rose], [1202, 918, P.rose]].forEach(([x, y, c], i) => {
     ops.push({ k: 'stem', id: 'fs' + i, pts: [[x, GROUND_Y], [x + 2, y + 6]], color: P.leaf, w: 3, len: 8, t0: 4.2 + i * 0.1, t1: 4.3 + i * 0.1 });
     ops.push(...timed(flower('fl' + i, x, y, 10, c, P.straw, 5, i * 20), 4.3 + i * 0.1, 4.4 + i * 0.1));
   });
 
   // the title, satin columns in brick red, letter by letter
-  const XH = 150;
-  ops.push(...satinText('ttl1', 'small', 168, 362, XH, P.brick, { t0: 3.6, per: 0.2 }).ops);
-  ops.push(...satinText('ttl2', 'stories', 168, 628, XH, P.brick, { t0: 4.65, per: 0.2 }).ops);
+  const XH = 140;
+  ops.push(...satinText('ttl1', 'small', 168, 344, XH, P.brick, { t0: 3.6, per: 0.2 }).ops);
+  ops.push(...satinText('ttl2', 'stories', 168, 596, XH, P.brick, { t0: 4.65, per: 0.2 }).ops);
   // the sprig, right of "small": stems in stem stitch, lazy-daisy leaves, lazy-daisy flowers, knot buds
   {
     const sp = [];
-    sp.push({ k: 'stem', needle: true, id: 'spr.s', pts: cr([[996, 406], [1020, 336], [1008, 262], [1044, 184], [1100, 126]], false, 8), color: P.leaf, w: 3.8, len: 13 });
-    sp.push({ k: 'stem', id: 'spr.s2', pts: cr([[1013, 300], [1060, 274], [1118, 260]], false, 8), color: P.leaf, w: 3.4, len: 11 });
-    sp.push({ k: 'stem', id: 'spr.s3', pts: cr([[1014, 366], [984, 334], [964, 292]], false, 8), color: P.leaf, w: 3.4, len: 11 });
-    sp.push({ k: 'daisies', id: 'spr.lv', list: [[1018, 350, -20, 36, 16, P.leaf], [1016, 344, 196, 34, 15, P.moss], [1010, 238, -35, 32, 15, P.moss], [1012, 232, 170, 32, 15, P.leaf], [1060, 170, -60, 28, 13, P.leaf], [1050, 180, 200, 28, 13, P.moss], [1080, 266, 260, 26, 12, P.leaf], [984, 322, 120, 26, 12, P.leaf]] });
-    sp.push({ k: 'flowers', id: 'spr.fl', list: [[1102, 120, 26, P.rose, P.mustard, 6], [1124, 258, 20, P.mustard, P.brick, 6], [962, 284, 18, P.blush, P.mustard, 5]] });
-    sp.push({ k: 'knots', id: 'spr.bud', pts: [[1074, 196, 7, P.rose], [1052, 288, 6.5, P.rose], [990, 270, 6, P.mustard], [1126, 166, 6, P.blush]] });
+    sp.push({ k: 'stem', needle: true, id: 'spr.s', pts: cr([[926, 384], [950, 314], [938, 240], [974, 162], [1030, 104]], false, 8), color: P.leaf, w: 3.8, len: 13 });
+    sp.push({ k: 'stem', id: 'spr.s2', pts: cr([[943, 278], [990, 252], [1048, 238]], false, 8), color: P.leaf, w: 3.4, len: 11 });
+    sp.push({ k: 'stem', id: 'spr.s3', pts: cr([[944, 344], [914, 312], [894, 270]], false, 8), color: P.leaf, w: 3.4, len: 11 });
+    sp.push({ k: 'daisies', id: 'spr.lv', list: [[948, 328, -20, 36, 16, P.leaf], [946, 322, 196, 34, 15, P.moss], [940, 216, -35, 32, 15, P.moss], [942, 210, 170, 32, 15, P.leaf], [990, 148, -60, 28, 13, P.leaf], [980, 158, 200, 28, 13, P.moss], [1010, 244, 260, 26, 12, P.leaf], [914, 300, 120, 26, 12, P.leaf]] });
+    sp.push({ k: 'flowers', id: 'spr.fl', list: [[1032, 98, 26, P.rose, P.mustard, 6], [1054, 236, 20, P.mustard, P.brick, 6], [892, 262, 18, P.blush, P.mustard, 5]] });
+    sp.push({ k: 'knots', id: 'spr.bud', pts: [[1004, 174, 7, P.rose], [982, 266, 6.5, P.rose], [920, 248, 6, P.mustard], [1056, 144, 6, P.blush]] });
     ops.push(...timed(sp, 6.2, 6.5, 0.12));
   }
   // the caption, backstitched in the engine's own thread lettering
-  ops.push({ k: 'text', id: 'cap', str: 'little films, stitched by hand', x: 172, y: 734, size: 36, color: P.ink, style: 'back', w: 3, t0: 7.0, t1: 8.0, needle: true });
+  ops.push({ k: 'text', id: 'cap', str: 'little films, stitched by hand', x: 172, y: 700, size: 36, color: P.ink, style: 'back', w: 3, t0: 7.0, t1: 8.0, needle: true });
   ops.push(...timed(bird('b1', 1590, 300, 36), 8.3, 8.45), ...timed(bird('b2', 1650, 342, 28), 8.45, 8.6));
   return nsOps(ops, 'T');
 }
 // The walker: enters from the left, walks the ground line (4-drawing cycle, each drawing held 2 steps of the
 // 12 fps clock), stops by the house and waves (2 drawings, each held 3 steps).
-const WALK = { who: 'mira', t0: 1.6, t1: 6.3, x0: -90, x1: 1122, scale: 0.78, hold: 2, waveHold: 3, waveFrom: 6.5 };
+const WALK = { who: 'mira', t0: 1.6, t1: 6.3, x0: -110, x1: 1146, scale: 0.9, hold: 2, waveHold: 3, waveFrom: 6.5 };
 function walkerAt(t, isTimed) {
   const SP = !!(window.SPEOPLE && SPEOPLE.figure);
   if (!isTimed || t >= WALK.t1) {
@@ -746,82 +749,83 @@ function drawTitle(g, t, isTimed) {
 
 // ---------- SF2: the kitchen. Two of the cast at the table with cups; a striped window; the cat on the sill.
 function kitchenScene() {
-  const ops = [], FL = 930, SC = 1.6;
-  const A = { who: 'mira', x: 560, y: FL, scale: SC, pose: 'sit', seat: 'chair', holding: 'cup', facing: 1, expr: 'neutral' };
-  const B = { who: 'elsa', x: 1360, y: FL, scale: SC, pose: 'sit', seat: 'chair', holding: 'cup', facing: -1, expr: 'happy' };
-  const aA = anchorsOf(A.who, A) || { seat: [560, 800], hold: [722, 714] }, aB = anchorsOf(B.who, B) || { seat: [1360, 812], hold: [1207, 742] };
-  const TY = Math.round(aB.hold[1] + 22);
-  // floor and floorboards
-  ops.push({ k: 'back', id: 'floor', pts: [[0, FL], [1920, FL]], color: P.ink, w: 3.4, len: 13 });
-  [[962, 15, 10], [1004, 17, 11], [1056, 19, 12]].forEach(([y, l, gp], i) => ops.push({ k: 'run', id: 'fl' + i, pts: [[0, y], [1920, y + 2]], color: P.rose, len: l, gap: gp, w: 3.2 }));
-  ops.push({ k: 'run', id: 'dado', pts: [[0, 652], [1920, 652]], color: P.mustard, len: 10, gap: 8, w: 3 });
+  const ops = [], FL = 1012, SC = 2.05, k = SC / 1.6;
+  const A = { who: 'mira', x: 470, y: FL, scale: SC, pose: 'sit', seat: 'chair', holding: 'cup', facing: 1, expr: 'neutral' };
+  const B = { who: 'elsa', x: 1450, y: FL, scale: SC, pose: 'sit', seat: 'chair', holding: 'cup', facing: -1, expr: 'happy' };
+  const aA = anchorsOf(A.who, A) || { seat: [470, 845], hold: [678, 735] }, aB = anchorsOf(B.who, B) || { seat: [1450, 860], hold: [1257, 770] };
+  const TY = Math.round(aB.hold[1] + 28);
+  // floor, floorboards, a running-stitch dado
+  ops.push({ k: 'back', id: 'floor', pts: [[0, FL], [1920, FL]], color: P.ink, w: 4, len: 14 });
+  [[1038, 16, 11], [1064, 18, 12]].forEach(([y, l, gp], i) => ops.push({ k: 'run', id: 'fl' + i, pts: [[0, y], [1920, y + 2]], color: P.rose, len: l, gap: gp, w: 3.4 }));
+  ops.push({ k: 'run', id: 'dado', pts: [[0, 706], [1920, 706]], color: P.mustard, len: 11, gap: 8, w: 3.2 });
   // window with sky, hill and a cloud; frame, bars, sill
-  const wx0 = 800, wx1 = 1120, wy0 = 130, wy1 = 450, fw = 20;
+  const wx0 = 790, wx1 = 1130, wy0 = 70, wy1 = 392, fw = 22;
   const outer = rect(wx0, wy0, wx1 - wx0, wy1 - wy0), inner = rect(wx0 + fw, wy0 + fw, wx1 - wx0 - 2 * fw, wy1 - wy0 - 2 * fw);
   ops.push(satinO('wsky', [inner], P.sky, 0, { maxLen: 80 }));
-  const hill = J(cr([[wx0 + fw, 380], [900, 352], [990, 372], [1060, 346], [wx1 - fw, 360]], false, 8), [[wx1 - fw, wy1 - fw], [wx0 + fw, wy1 - fw]]);
+  const hill = J(cr([[wx0 + fw, 318], [890, 290], [990, 310], [1070, 282], [wx1 - fw, 296]], false, 8), [[wx1 - fw, wy1 - fw], [wx0 + fw, wy1 - fw]]);
   ops.push(satinO('whill', [hill], P.leaf, 0, { maxLen: 80 }));
-  ops.push({ k: 'back', id: 'wcloud', pts: cr([[868, 240], [888, 214], [928, 216], [948, 196], [988, 204], [1002, 234], [868, 240]], false, 6), color: P.cream, w: 3.6, len: 9 });
+  ops.push({ k: 'back', id: 'wcloud', pts: cr([[858, 176], [878, 150], [918, 152], [938, 132], [978, 140], [992, 170], [858, 176]], false, 6), color: P.cream, w: 4, len: 9 });
   ops.push(satinO('wframe', [outer, inner], P.mustard, 90, {}));
-  ops.push(satinO('wbarv', [rect(954, wy0 + fw, 12, wy1 - wy0 - 2 * fw)], P.mustard, 0, {}), satinO('wbarh', [rect(wx0 + fw, 284, wx1 - wx0 - 2 * fw, 12)], P.mustard, 90, {}));
-  ops.push(outline('wout', outer), outline('win', inner));
-  const sill = rect(wx0 - 26, wy1, wx1 - wx0 + 52, 22);
-  ops.push(...shape('sill', sill, P.mustard, 0));
+  ops.push(satinO('wbarv', [rect(954, wy0 + fw, 13, wy1 - wy0 - 2 * fw)], P.mustard, 0, {}), satinO('wbarh', [rect(wx0 + fw, 224, wx1 - wx0 - 2 * fw, 13)], P.mustard, 90, {}));
+  ops.push(outline('wout', outer, P.ink, { w: 4 }), outline('win', inner, P.ink, { w: 3.6 }));
+  ops.push(...shape('sill', rect(wx0 - 28, wy1, wx1 - wx0 + 56, 24), P.mustard, 0, {}, { w: 3.8 }));
   // curtains, striped, gathered with a tie
-  const curtL = cr([[700, 108], [800, 108], [806, 230], [772, 310], [820, 500], [690, 500], [722, 310], [700, 230]], true, 6);
+  const curtL = cr([[690, 48], [796, 48], [802, 176], [768, 262], [818, 452], [680, 452], [716, 262], [690, 176]], true, 6);
   const curtR = curtL.map(q => [1920 - q[0], q[1]]);
-  ops.push(satinO('curtL', [curtL], P.rose, 90, { stripes: [P.rose, P.cream, P.rose, P.brick], bandPx: 11 }), outline('curtL.o', curtL));
-  ops.push(satinO('curtR', [curtR], P.rose, 90, { stripes: [P.rose, P.cream, P.rose, P.brick], bandPx: 11 }), outline('curtR.o', curtR));
-  ops.push({ k: 'column', id: 'tieL', pts: [[720, 310], [774, 310]], color: P.mustard, hw: 8, slant: 0 }, { k: 'column', id: 'tieR', pts: [[1146, 310], [1200, 310]], color: P.mustard, hw: 8, slant: 0 });
-  ops.push({ k: 'back', id: 'rod', pts: [[680, 104], [1240, 104]], color: P.ink, w: 3.6, len: 13 }, { k: 'knots', id: 'rodk', pts: [[676, 104, 8], [1244, 104, 8]], color: P.ink });
+  ops.push(satinO('curtL', [curtL], P.rose, 90, { stripes: [P.rose, P.cream, P.rose, P.brick], bandPx: 12 }), outline('curtL.o', curtL, P.ink, { w: 4 }));
+  ops.push(satinO('curtR', [curtR], P.rose, 90, { stripes: [P.rose, P.cream, P.rose, P.brick], bandPx: 12 }), outline('curtR.o', curtR, P.ink, { w: 4 }));
+  ops.push({ k: 'column', id: 'tieL', pts: [[714, 262], [770, 262]], color: P.mustard, hw: 9, slant: 0 }, { k: 'column', id: 'tieR', pts: [[1150, 262], [1206, 262]], color: P.mustard, hw: 9, slant: 0 });
+  ops.push({ k: 'back', id: 'rod', pts: [[668, 44], [1252, 44]], color: P.ink, w: 4.2, len: 14 }, { k: 'knots', id: 'rodk', pts: [[664, 44, 9], [1256, 44, 9]], color: P.ink });
   // the cat on the sill
-  const cx = 1040, cy = wy1;
-  const cat = cr([[cx - 30, cy], [cx - 32, cy - 40], [cx - 22, cy - 66], [cx - 26, cy - 94], [cx - 13, cy - 81], [cx, cy - 83], [cx + 12, cy - 96], [cx + 12, cy - 70], [cx + 6, cy - 50], [cx + 22, cy - 22], [cx + 26, cy]], true, 6);
+  const cx = 1044, cy = wy1, cs = 1.15, CP = (x, y) => [cx + x * cs, cy + y * cs];
+  const cat = cr([CP(-30, 0), CP(-32, -40), CP(-22, -66), CP(-26, -94), CP(-13, -81), CP(0, -83), CP(12, -96), CP(12, -70), CP(6, -50), CP(22, -22), CP(26, 0)], true, 6);
   ops.push(satinO('cat', [cat], P.ink, 80, { maxLen: 40, sheen: 1.3 }));
-  ops.push({ k: 'column', id: 'cattail', pts: cr([[cx + 20, cy - 4], [cx + 46, cy + 8], [cx + 52, cy + 42], [cx + 40, cy + 70]], false, 8), color: P.ink, hw: 5.5, slant: 20 });
-  ops.push({ k: 'knots', id: 'cateye', pts: [[cx - 17, cy - 70, 4], [cx + 1, cy - 70, 4]], color: P.straw });
-  // a picture on the wall: a sprig in a frame
-  const pf = rect(220, 190, 170, 214), pfi = rect(236, 206, 138, 182);
-  ops.push(satinO('pframe', [pf, pfi], P.brick, 0, {}), outline('pf.o', pf), outline('pf.i', pfi));
-  ops.push(...sprig('psp', [305, 380], [[300, 330], [312, 282], [306, 240]], [[302, 342, 200, 24, 11], [303, 338, -20, 24, 11], [310, 294, 210, 22, 10], [311, 290, -30, 22, 10]], [[306, 236, 14, P.rose, P.mustard], [282, 292, 10, P.mustard, P.brick], [330, 312, 10, P.rose, P.straw]]));
-  // a shelf with plates and jars, right
-  ops.push(...shape('shelf', rect(1540, 330, 300, 16), P.mustard, 0));
-  ops.push({ k: 'column', id: 'brk1', pts: [[1580, 346], [1580, 374], [1602, 346]], color: P.ink, hw: 2.4 }, { k: 'column', id: 'brk2', pts: [[1800, 346], [1800, 374], [1778, 346]], color: P.ink, hw: 2.4 });
-  [[1600, 270, 44, P.sky], [1680, 264, 52, P.rose]].forEach(([x, y, r, c], i) => {
-    ops.push({ k: 'back', id: 'pl' + i, pts: closed(arc(x, y + 8, r, r, 0, 360, 40)), color: P.ink, w: 3.2, len: 10 }, { k: 'run', id: 'plr' + i, pts: closed(arc(x, y + 8, r * 0.68, r * 0.68, 0, 360, 36)), color: c, len: 7, gap: 6, w: 3 }, { k: 'knots', id: 'plc' + i, pts: [[x, y + 8, 6]], color: c });
+  ops.push({ k: 'column', id: 'cattail', pts: cr([CP(20, -4), CP(46, 10), CP(52, 46), CP(40, 76)], false, 8), color: P.ink, hw: 6.5, slant: 20 });
+  ops.push({ k: 'knots', id: 'cateye', pts: [[...CP(-17, -70), 4.6], [...CP(1, -70), 4.6]], color: P.straw });
+  // a picture on the wall, a clock, a shelf with plates and a jar
+  const pf = rect(140, 150, 180, 226), pfi = rect(158, 168, 144, 190);
+  ops.push(satinO('pframe', [pf, pfi], P.brick, 0, {}), outline('pf.o', pf, P.ink, { w: 3.8 }), outline('pf.i', pfi, P.ink, { w: 3.4 }));
+  ops.push(...sprig('psp', [230, 350], [[225, 300], [237, 252], [231, 210]], [[227, 312, 200, 26, 12], [228, 308, -20, 26, 12], [235, 264, 210, 24, 11], [236, 260, -30, 24, 11]], [[231, 204, 16, P.rose, P.mustard], [205, 262, 11, P.mustard, P.brick], [257, 284, 11, P.rose, P.straw]]));
+  ops.push({ k: 'world', id: 'clock', fn: (g, t) => SWORLD.clock(g, 500, 236, { r: 50, time: 4.2, t, seed: 2 }) });
+  ops.push(...shape('shelf', rect(1600, 300, 290, 18), P.mustard, 0, {}, { w: 3.8 }));
+  ops.push({ k: 'column', id: 'brk1', pts: [[1640, 318], [1640, 348], [1664, 318]], color: P.ink, hw: 2.8 }, { k: 'column', id: 'brk2', pts: [[1850, 318], [1850, 348], [1826, 318]], color: P.ink, hw: 2.8 });
+  [[1650, 238, 46, P.sky], [1734, 232, 54, P.rose]].forEach(([x, y, r, c], i) => {
+    ops.push({ k: 'back', id: 'pl' + i, pts: closed(arc(x, y + 8, r, r, 0, 360, 40)), color: P.ink, w: 3.6, len: 10 }, { k: 'run', id: 'plr' + i, pts: closed(arc(x, y + 8, r * 0.68, r * 0.68, 0, 360, 36)), color: c, len: 7, gap: 6, w: 3.2 }, { k: 'knots', id: 'plc' + i, pts: [[x, y + 8, 6.5]], color: c });
   });
-  { const jar = J(line(1752, 330, 1746, 278), arc(1770, 278, 24, 9, 180, 360, 10), line(1794, 278, 1788, 330)); ops.push(...shape('jar', jar, P.straw, 90), ...shape('jarlid', rect(1748, 262, 44, 11), P.brick, 0)); }
+  { const jar = J(line(1808, 300, 1802, 246), arc(1828, 246, 26, 10, 180, 360, 10), line(1854, 246, 1848, 300)); ops.push(...shape('jar', jar, P.straw, 90, {}, { w: 3.6 }), ...shape('jarlid', rect(1804, 228, 48, 12), P.brick, 0, {}, { w: 3.4 })); }
+  ops.push({ k: 'world', id: 'plant', fn: (g, t) => SWORLD.pottedPlant(g, 1790, FL, { kind: 'fern', pot: 'brick', band: 'cream', t, s: 1.3, seed: 4 }) });
   // chairs (side view), behind the sitters
   const chair = (id, sx, sy, dir) => {
-    const back = sx - dir * 52, front = sx + dir * 50, o = [];
-    o.push({ k: 'column', id: id + '.seat', pts: [[back - dir * 6, sy + 6], [front + dir * 6, sy + 6]], color: P.mustard, hw: 8, slant: 0 });
-    o.push({ k: 'column', id: id + '.post', pts: [[back, FL], [back, sy - 150]], color: P.mustard, hw: 7, slant: 10 });
-    o.push({ k: 'column', id: id + '.leg', pts: [[front, sy + 12], [front, FL]], color: P.mustard, hw: 6.5, slant: 10 });
-    o.push({ k: 'column', id: id + '.rail1', pts: [[back, sy - 120], [back + dir * 18, sy - 120]], color: P.mustard, hw: 6, slant: 0 }, { k: 'column', id: id + '.rail2', pts: [[back, sy - 80], [back + dir * 18, sy - 80]], color: P.mustard, hw: 6, slant: 0 });
+    const back = sx - dir * 52 * k, front = sx + dir * 50 * k, o = [];
+    o.push({ k: 'column', id: id + '.seat', pts: [[back - dir * 8, sy + 8], [front + dir * 8, sy + 8]], color: P.mustard, hw: 10, slant: 0 });
+    o.push({ k: 'column', id: id + '.post', pts: [[back, FL], [back, sy - 150 * k]], color: P.mustard, hw: 8.5, slant: 10 });
+    o.push({ k: 'column', id: id + '.leg', pts: [[front, sy + 16], [front, FL]], color: P.mustard, hw: 8, slant: 10 });
+    o.push({ k: 'column', id: id + '.rail1', pts: [[back, sy - 120 * k], [back + dir * 24, sy - 120 * k]], color: P.mustard, hw: 7, slant: 0 }, { k: 'column', id: id + '.rail2', pts: [[back, sy - 80 * k], [back + dir * 24, sy - 80 * k]], color: P.mustard, hw: 7, slant: 0 });
     return o;
   };
   ops.push(...chair('chA', aA.seat[0], aA.seat[1], 1), ...chair('chB', aB.seat[0], aB.seat[1], -1));
   // the two at the table
-  ops.push(person(A.who, A, () => ({ k: 'grp', x: 560, y: 650, ops: seatedOps('pA', 600, LOOK_C, 1, 16) })));
-  ops.push(person(B.who, B, () => ({ k: 'grp', x: 1360, y: 650, ops: seatedOps('pB', 600, LOOK_B, -1, -16) })));
+  ops.push(person(A.who, A, () => ({ k: 'grp', x: 470, y: 700, ops: seatedOps('pA', 700, LOOK_C, 1, 16) })));
+  ops.push(person(B.who, B, () => ({ k: 'grp', x: 1450, y: 700, ops: seatedOps('pB', 700, LOOK_B, -1, -16) })));
   // table: a striped cloth with a cross-stitch border and a scalloped hem
-  const tx0 = 690, tx1 = 1232, hemY = 858;
-  const cloth = J([[tx0 + 8, TY], [tx1 - 8, TY], [tx1 + 4, hemY]], (() => { const o = []; for (let x = tx1 + 4; x >= tx0 - 4; x -= 4) o.push([x, hemY + 11 * Math.abs(Math.sin((x - tx0 + 4) / (tx1 - tx0 + 8) * Math.PI * 9))]); return o; })(), [[tx0 - 4, hemY]]);
-  ops.push(satinO('cloth', [cloth], P.cream, 90, { stripes: [P.blush, P.cream], bandPx: 16 }), outline('cloth.o', cloth));
-  { const list = []; for (let x = tx0 + 22; x < tx1 - 14; x += 22) list.push([x - 6, hemY - 30, x + 6, hemY - 18], [x + 6, hemY - 30, x - 6, hemY - 18]); ops.push({ k: 'threads', id: 'xborder', list, color: P.brick, w: 3 }); }
-  ops.push({ k: 'column', id: 'legL', pts: [[tx0 + 30, hemY + 8], [tx0 + 31, FL]], color: P.ink, hw: 6.5, slant: 0 }, { k: 'column', id: 'legR', pts: [[tx1 - 30, hemY + 8], [tx1 - 31, FL]], color: P.ink, hw: 6.5, slant: 0 });
-  // teapot, bread
-  const pc = 948;
-  const pot = cr([[pc - 60, TY - 4], [pc - 76, TY - 58], [pc - 50, TY - 102], [pc, TY - 112], [pc + 50, TY - 102], [pc + 76, TY - 58], [pc + 60, TY - 4]], true, 6);
-  ops.push({ k: 'column', id: 'spout', pts: cr([[pc + 64, TY - 48], [pc + 96, TY - 68], [pc + 114, TY - 102]], false, 6), color: P.wine, hw: 8, slant: 0 });
-  ops.push(satinO('pot', [pot], P.wine, 0, { stripes: [P.wine, P.brick], bandPx: 22 }), outline('pot.o', pot));
-  ops.push(...shape('lid', arc(pc, TY - 110, 34, 15, 180, 360, 12), P.mustard, 90), { k: 'knots', id: 'lidk', pts: [[pc, TY - 130, 7]], color: P.ink });
-  ops.push({ k: 'back', id: 'handle', pts: cr([[pc - 68, TY - 90], [pc - 106, TY - 80], [pc - 108, TY - 38], [pc - 70, TY - 26]], false, 8), color: P.ink, w: 4.4, len: 10 });
-  ops.push({ k: 'knots', id: 'potdots', pts: [[pc - 36, TY - 56, 5, P.cream], [pc, TY - 60, 5, P.cream], [pc + 36, TY - 56, 5, P.cream]] });
-  ops.push(...shape('plate', J(arc(1086, TY - 6, 56, 10, 180, 360, 14), arc(1086, TY - 6, 56, 6, 0, 180, 10)), P.cream, 0));
-  ops.push(...shape('bread', cr([[1046, TY - 12], [1054, TY - 36], [1086, TY - 46], [1118, TY - 36], [1126, TY - 12]], true, 6), P.mustard, 20));
-  ops.push({ k: 'run', id: 'bc1', pts: [[1068, TY - 32], [1076, TY - 18]], color: P.brick, len: 6, gap: 4, w: 2.8 }, { k: 'run', id: 'bc2', pts: [[1094, TY - 36], [1102, TY - 22]], color: P.brick, len: 6, gap: 4, w: 2.8 });
-  ops.push(steamOp('steam', [[aA.hold[0], aA.hold[1] - 34, 2, 110], [aB.hold[0], aB.hold[1] - 34, 2, 100], [pc + 118, TY - 112, 2, 90]]));
+  const tx0 = Math.round(aA.hold[0] - 34), tx1 = Math.round(aB.hold[0] + 34), hemY = TY + 130;
+  const cloth = J([[tx0 + 8, TY], [tx1 - 8, TY], [tx1 + 4, hemY]], (() => { const o = []; for (let x = tx1 + 4; x >= tx0 - 4; x -= 4) o.push([x, hemY + 13 * Math.abs(Math.sin((x - tx0 + 4) / (tx1 - tx0 + 8) * Math.PI * 8))]); return o; })(), [[tx0 - 4, hemY]]);
+  ops.push(satinO('cloth', [cloth], P.cream, 90, { stripes: [P.blush, P.cream], bandPx: 18 }), outline('cloth.o', cloth, P.ink, { w: 4 }));
+  { const list = []; for (let x = tx0 + 26; x < tx1 - 16; x += 26) list.push([x - 7, hemY - 36, x + 7, hemY - 22], [x + 7, hemY - 36, x - 7, hemY - 22]); ops.push({ k: 'threads', id: 'xborder', list, color: P.brick, w: 3.4 }); }
+  ops.push({ k: 'column', id: 'legL', pts: [[tx0 + 36, hemY + 10], [tx0 + 37, FL]], color: P.ink, hw: 8, slant: 0 }, { k: 'column', id: 'legR', pts: [[tx1 - 36, hemY + 10], [tx1 - 37, FL]], color: P.ink, hw: 8, slant: 0 });
+  // teapot and bread
+  const pc = Math.round((tx0 + tx1) / 2 - 40), ps = 1.25, PP = (x, y) => [pc + x * ps, TY + y * ps];
+  const pot = cr([PP(-60, -4), PP(-76, -58), PP(-50, -102), PP(0, -112), PP(50, -102), PP(76, -58), PP(60, -4)], true, 6);
+  ops.push({ k: 'column', id: 'spout', pts: cr([PP(64, -48), PP(96, -68), PP(114, -102)], false, 6), color: P.wine, hw: 10, slant: 0 });
+  ops.push(satinO('pot', [pot], P.wine, 0, { stripes: [P.wine, P.brick], bandPx: 26 }), outline('pot.o', pot, P.ink, { w: 4 }));
+  ops.push(...shape('lid', arc(pc, TY - 110 * ps, 34 * ps, 15 * ps, 180, 360, 12), P.mustard, 90, {}, { w: 3.6 }), { k: 'knots', id: 'lidk', pts: [[pc, TY - 130 * ps, 8]], color: P.ink });
+  ops.push({ k: 'back', id: 'handle', pts: cr([PP(-68, -90), PP(-106, -80), PP(-108, -38), PP(-70, -26)], false, 8), color: P.ink, w: 5, len: 11 });
+  ops.push({ k: 'knots', id: 'potdots', pts: [[...PP(-36, -56), 6, P.cream], [...PP(0, -60), 6, P.cream], [...PP(36, -56), 6, P.cream]] });
+  const bx = pc + 170;
+  ops.push(...shape('plate', J(arc(bx, TY - 6, 62, 11, 180, 360, 14), arc(bx, TY - 6, 62, 7, 0, 180, 10)), P.cream, 0, {}, { w: 3.4 }));
+  ops.push(...shape('bread', cr([[bx - 44, TY - 12], [bx - 36, TY - 40], [bx, TY - 52], [bx + 36, TY - 40], [bx + 44, TY - 12]], true, 6), P.mustard, 20, {}, { w: 3.6 }));
+  ops.push({ k: 'run', id: 'bc1', pts: [[bx - 20, TY - 36], [bx - 12, TY - 20]], color: P.brick, len: 6, gap: 4, w: 3 }, { k: 'run', id: 'bc2', pts: [[bx + 8, TY - 40], [bx + 16, TY - 24]], color: P.brick, len: 6, gap: 4, w: 3 });
+  ops.push(steamOp('steam', [[aA.hold[0], aA.hold[1] - 44, 2, 130], [aB.hold[0], aB.hold[1] - 44, 2, 120], [pc + 118 * ps, TY - 112 * ps, 2, 100]]));
   return nsOps(ops, 'K');
 }
 
@@ -858,8 +862,9 @@ function gardenScene() {
     ops.push(...flower('gf' + i, x, y, 13, c, P.straw, 5, i * 17));
   });
   [40, 260, 400, 600, 900, 1120, 1300, 1500, 1760, 1900].forEach((x, i) => ops.push(tuft('gt' + i, x, 958 + (i % 3) * 12, 24 + (i % 2) * 6)));
+  [[880, 'red'], [1240, 'rose'], [1580, 'red'], [1790, 'rose']].forEach(([x, c], i) => ops.push({ k: 'world', id: 'tul' + i, fn: (g, t) => SWORLD.tulip(g, x, 1000 - (i % 2) * 10, { h: 108, c, t, seed: 11 + i }) }));
   // the walker on the path
-  ops.push(person('joe', { x: 720, y: 878, scale: 1.08, pose: 'walk', phase: 0.625, facing: 1, expr: 'neutral' }, () => ({ k: 'grp', x: 700, y: 880, ops: walkerOps('walk3', 330, 0, LOOK_B) })));
+  ops.push(person('joe', { x: 700, y: 896, scale: 1.42, pose: 'walk', phase: 0.625, facing: 1, expr: 'neutral' }, () => ({ k: 'grp', x: 700, y: 880, ops: walkerOps('walk3', 330, 0, LOOK_B) })));
   ops.push({ k: 'text', id: 'cap3', str: 'the long way home', x: 120, y: 1030, size: 46, color: P.ink, style: 'back', w: 3.4 });
   return nsOps(ops, 'G');
 }
@@ -879,7 +884,7 @@ window.draw = (mode, t) => drawMode(mode, +t || 0);
 
 (async () => {
   await window.KITS;
-  FABRIC = HAS('fabric') ? STITCH.fabric(null, W, H, { tone: FABRIC_TONE, seed: 7 }) : makeFabric(20261205);
+  FABRIC = HAS('fabric') ? STITCH.fabric(null, W, H, { tone: FABRIC_TONE, seed: 7, vignette: 0.045 }) : makeFabric(20261205);
   const q = new URLSearchParams(location.search);
   window.READY = true;
   if (q.get('mode')) { window.draw(q.get('mode'), +(q.get('t') || 0)); window.FRAME_READY = true; }
