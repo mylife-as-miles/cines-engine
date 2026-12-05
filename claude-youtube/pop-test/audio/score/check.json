@@ -1,0 +1,1687 @@
+{
+ "T1": {
+  "facts": {
+   "duration_s": 62.46,
+   "tempo_bpm": 123.05,
+   "beat_period_s": 0.4876,
+   "beats_s": [
+    0.07,
+    0.557,
+    1.068,
+    1.556,
+    2.043,
+    2.554,
+    3.065,
+    3.553,
+    4.04,
+    4.528,
+    5.016,
+    5.503,
+    6.014,
+    6.525,
+    7.012,
+    7.5,
+    8.011,
+    8.522,
+    9.009,
+    9.497,
+    9.985,
+    10.472,
+    10.983,
+    11.494,
+    11.981,
+    12.469,
+    12.957,
+    13.468,
+    13.955,
+    14.466,
+    14.954,
+    15.441,
+    15.952,
+    16.44,
+    16.951,
+    17.438,
+    17.926,
+    18.413,
+    18.924,
+    19.412,
+    19.923,
+    20.41,
+    20.898,
+    21.386,
+    21.896,
+    22.384,
+    22.895,
+    23.382,
+    23.87,
+    24.381,
+    24.869,
+    25.356,
+    25.844,
+    26.355,
+    26.865,
+    27.353,
+    27.864,
+    28.352,
+    28.839,
+    29.327,
+    29.814,
+    30.325,
+    30.813,
+    31.324,
+    31.835,
+    32.322,
+    32.81,
+    33.297,
+    33.785,
+    34.296,
+    34.783,
+    35.271,
+    35.782,
+    36.27,
+    36.78,
+    37.268,
+    37.756,
+    38.266,
+    38.754,
+    39.265,
+    39.753,
+    40.24,
+    40.728,
+    41.239,
+    41.726,
+    42.214,
+    42.725,
+    43.212,
+    43.723,
+    44.211,
+    44.698,
+    45.209,
+    45.697,
+    46.184,
+    46.695,
+    47.183,
+    47.694,
+    48.181,
+    48.669,
+    49.157,
+    49.667,
+    50.155,
+    50.666,
+    51.154,
+    51.664,
+    52.152,
+    52.64,
+    53.127,
+    53.615,
+    54.126,
+    54.637,
+    55.124,
+    55.612,
+    56.123,
+    56.61,
+    57.098,
+    57.585,
+    58.096,
+    58.584,
+    59.072
+   ],
+   "downbeats_s": [
+    0.07,
+    2.043,
+    4.04,
+    6.014,
+    8.011,
+    9.985,
+    11.981,
+    13.955,
+    15.952,
+    17.926,
+    19.923,
+    21.896,
+    23.87,
+    25.844,
+    27.864,
+    29.814,
+    31.835,
+    33.785,
+    35.782,
+    37.756,
+    39.753,
+    41.726,
+    43.723,
+    45.697,
+    47.694,
+    49.667,
+    51.664,
+    53.615,
+    55.612,
+    57.585
+   ],
+   "downbeat_phase_low_flux": [
+    506.96,
+    427.12,
+    471.48,
+    479.02
+   ],
+   "tuning_cents": 1.0,
+   "key": [
+    [
+     0.807,
+     "C major"
+    ],
+    [
+     0.653,
+     "G major"
+    ],
+    [
+     0.492,
+     "E minor"
+    ]
+   ],
+   "key_last_6s": [
+    [
+     0.333,
+     "G major"
+    ],
+    [
+     0.276,
+     "G minor"
+    ],
+    [
+     0.227,
+     "D major"
+    ]
+   ],
+   "hits": [
+    {
+     "t": 0.07,
+     "level_db": -22.8,
+     "drop_db": "42.5"
+    },
+    {
+     "t": 0.546,
+     "level_db": -21.0,
+     "drop_db": "43.1"
+    },
+    {
+     "t": 1.533,
+     "level_db": -19.8,
+     "drop_db": "43.0"
+    },
+    {
+     "t": 2.032,
+     "level_db": -24.2,
+     "drop_db": "43.6"
+    },
+    {
+     "t": 2.531,
+     "level_db": -19.7,
+     "drop_db": "43.3"
+    },
+    {
+     "t": 4.029,
+     "level_db": -8.0,
+     "drop_db": "40.0"
+    },
+    {
+     "t": 4.505,
+     "level_db": -9.5,
+     "drop_db": "43.3"
+    },
+    {
+     "t": 5.016,
+     "level_db": -7.1,
+     "drop_db": "34.4"
+    },
+    {
+     "t": 5.503,
+     "level_db": -9.1,
+     "drop_db": "40.0"
+    },
+    {
+     "t": 8.499,
+     "level_db": -6.7,
+     "drop_db": "19.8"
+    },
+    {
+     "t": 15.952,
+     "level_db": -25.8,
+     "drop_db": "29.5"
+    },
+    {
+     "t": 20.387,
+     "level_db": -6.8,
+     "drop_db": "20.1"
+    }
+   ],
+   "rms_db_250ms": [
+    -29.9,
+    -65.8,
+    -27.8,
+    -64.9,
+    -67.1,
+    -31.3,
+    -26.6,
+    -64.2,
+    -31.2,
+    -69.3,
+    -26.6,
+    -64.8,
+    -42.7,
+    -28.9,
+    -17.2,
+    -20.3,
+    -13.3,
+    -36.2,
+    -14.9,
+    -54.8,
+    -12.8,
+    -26.8,
+    -14.5,
+    -25.5,
+    -10.1,
+    -13.5,
+    -10.3,
+    -12.9,
+    -10.6,
+    -16.1,
+    -13.9,
+    -16.2,
+    -11.4,
+    -14.9,
+    -12.7,
+    -16.8,
+    -12.9,
+    -14.2,
+    -13.7,
+    -14.3,
+    -12.9,
+    -14.1,
+    -15.2,
+    -13.7,
+    -14.0,
+    -13.1,
+    -13.8,
+    -11.7,
+    -14.1,
+    -13.7,
+    -15.2,
+    -13.0,
+    -15.7,
+    -12.6,
+    -16.1,
+    -12.2,
+    -14.9,
+    -12.0,
+    -16.1,
+    -12.4,
+    -15.2,
+    -11.6,
+    -12.7,
+    -18.2,
+    -49.4,
+    -12.3,
+    -15.1,
+    -11.4,
+    -16.6,
+    -12.5,
+    -18.6,
+    -12.3,
+    -16.5,
+    -12.3,
+    -19.0,
+    -11.3,
+    -17.2,
+    -12.7,
+    -15.1,
+    -11.0,
+    -19.8,
+    -11.9,
+    -20.2,
+    -12.1,
+    -21.3,
+    -11.6,
+    -17.9,
+    -11.5,
+    -16.4,
+    -11.4,
+    -18.4,
+    -11.7,
+    -17.1,
+    -10.9,
+    -13.6,
+    -11.4,
+    -16.1,
+    -19.8,
+    -21.9,
+    -31.7,
+    -25.7,
+    -24.6,
+    -20.3,
+    -11.2,
+    -18.8,
+    -26.3,
+    -27.8,
+    -19.7,
+    -21.7,
+    -16.5,
+    -17.8,
+    -10.8,
+    -17.3,
+    -22.9,
+    -23.3,
+    -28.9,
+    -26.1,
+    -23.9,
+    -34.8,
+    -23.6,
+    -28.6,
+    -24.8,
+    -23.6,
+    -10.9,
+    -14.5,
+    -11.1,
+    -15.6,
+    -11.0,
+    -17.8,
+    -12.8,
+    -23.0,
+    -14.1,
+    -26.7,
+    -11.9,
+    -15.9,
+    -11.3,
+    -19.1,
+    -12.7,
+    -23.2,
+    -13.0,
+    -25.7,
+    -12.2,
+    -23.7,
+    -12.9,
+    -19.0,
+    -12.4,
+    -16.9,
+    -12.1,
+    -14.9,
+    -11.9,
+    -13.9,
+    -11.2,
+    -13.0,
+    -11.3,
+    -12.5,
+    -11.9,
+    -15.1,
+    -14.9,
+    -15.0,
+    -11.8,
+    -13.9,
+    -12.9,
+    -14.1,
+    -13.6,
+    -13.2,
+    -14.9,
+    -12.9,
+    -13.4,
+    -14.0,
+    -16.0,
+    -12.2,
+    -15.2,
+    -13.0,
+    -13.9,
+    -11.3,
+    -14.9,
+    -13.3,
+    -16.4,
+    -12.2,
+    -15.8,
+    -12.5,
+    -16.5,
+    -11.8,
+    -15.5,
+    -11.6,
+    -16.7,
+    -12.2,
+    -15.9,
+    -11.9,
+    -15.6,
+    -14.6,
+    -12.9,
+    -10.7,
+    -16.1,
+    -11.6,
+    -16.4,
+    -12.8,
+    -18.9,
+    -11.6,
+    -16.8,
+    -11.7,
+    -18.7,
+    -11.3,
+    -17.2,
+    -12.4,
+    -14.4,
+    -10.6,
+    -20.8,
+    -11.3,
+    -19.3,
+    -11.7,
+    -20.6,
+    -11.3,
+    -16.6,
+    -11.4,
+    -16.2,
+    -11.4,
+    -17.2,
+    -11.5,
+    -17.3,
+    -11.6,
+    -16.0,
+    -10.8,
+    -14.8,
+    -10.8,
+    -14.8,
+    -10.8,
+    -14.2,
+    -10.9,
+    -15.5,
+    -11.0,
+    -12.6,
+    -14.8,
+    -15.2,
+    -15.2,
+    -13.0,
+    -11.1,
+    -17.1,
+    -24.5,
+    -59.3,
+    -77.4,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0
+   ]
+  },
+  "describe": "62.46 s long recording, loudness range 5 LU. Music (AudioSet Music 0.88). Unvalidated hints - genre: funk music (z +4.5), jazz music (z +3.7); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.3), playful and quirky music (z +3.1). No sound-effect description stands out (closest: a quick swipe z +1.7, keys jingling z +1.5; tentative). AudioSet: Music 0.88, Funk 0.31, Disco 0.21. peak 0.5 dBFS, -11.9 LUFS, brightness 2.7 kHz, bandwidth 20.5 kHz, side/mid -14 dB. Windows that read differently: 0:00.00-0:10.00 scissors cutting (z +1.9; AudioSet Music 0.77); 0:10.00-0:20.00 keys jingling (z +1.7; AudioSet Music 0.86); 0:52.46-1:02.46 a quick swipe (z +1.7; AudioSet Music 0.87).",
+  "audioset": [
+   {
+    "label": "Music",
+    "p": 0.882
+   },
+   {
+    "label": "Funk",
+    "p": 0.312
+   },
+   {
+    "label": "Disco",
+    "p": 0.212
+   },
+   {
+    "label": "Swing music",
+    "p": 0.201
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.088
+   }
+  ],
+  "vocal_windows": [
+   0.0,
+   2.5
+  ],
+  "windows": [
+   {
+    "t": 0.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.01,
+     "z": 0.87,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.0
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.987
+      ],
+      [
+       "a choir singing",
+       0.003
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Clapping",
+      0.216
+     ],
+     [
+      "Chopping (food)",
+      0.101
+     ],
+     [
+      "Sound effect",
+      0.064
+     ],
+     [
+      "Chop",
+      0.053
+     ]
+    ],
+    "summary": "2.50 s busy, 2.4 onsets/s (attack 21 ms, decays in 121 ms). Sounds most like: a hand clap (z +3.9), a snare hit (z +3.0), an old typewriter (z +2.8) [clear reading]. Other readings: applause (everyday, z +2.6), dominoes falling (foley, z +2.5). AudioSet: Clapping 0.22, Chopping (food) 0.10, Sound effect 0.06. peak -2.6 dBFS, -24.9 LUFS, brightness 3.7 kHz, bandwidth 20.5 kHz, noise floor -73 dBFS, side/mid -5 dB."
+   },
+   {
+    "t": 2.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.164,
+     "z": 2.83,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.003
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.833
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.583
+     ],
+     [
+      "Grunt",
+      0.209
+     ],
+     [
+      "Fart",
+      0.08
+     ],
+     [
+      "Sound effect",
+      0.079
+     ]
+    ],
+    "summary": "2.50 s busy, 2.8 onsets/s (attack 9 ms, decays in 114 ms). Music (AudioSet Music 0.58). Unvalidated hints - genre: funk music (z +3.1), hip hop beat with heavy bass (z +3.0); mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: a kick drum (z +2.1), a wooden block hit (z +1.8), a phone vibration buzz (z +1.6) [weak reading]. Other readings: digging in soil (nature, z +1.5). AudioSet: Music 0.58, Grunt 0.21, Fart 0.08. peak -2.2 dBFS, -17.1 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -67 dBFS, side/mid -18 dB."
+   },
+   {
+    "t": 5.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.765,
+     "z": 2.83,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.017
+      ],
+      [
+       "a woman singing over a funk band",
+       0.005
+      ],
+      [
+       "rapping over a beat",
+       0.213
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.818
+     ],
+     [
+      "Ringtone",
+      0.053
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s (attack 34 ms). Music (AudioSet Music 0.82). Unvalidated hints - genre: funk music (z +3.7), drum and bass music (z +3.1); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.0), energetic and driving music (z +2.8). No sound-effect description stands out (closest: a match being struck z +1.5, footsteps on wood z +1.2; tentative). AudioSet: Music 0.82, Ringtone 0.05. peak 0.3 dBFS, -10.5 LUFS, brightness 3.1 kHz, bandwidth 20.5 kHz, noise floor -51 dBFS, side/mid -14 dB."
+   },
+   {
+    "t": 7.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.92,
+     "z": 3.15,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.02
+      ],
+      [
+       "a woman singing over a funk band",
+       0.008
+      ],
+      [
+       "rapping over a beat",
+       0.052
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.854
+     ],
+     [
+      "Funk",
+      0.107
+     ],
+     [
+      "Disco",
+      0.102
+     ],
+     [
+      "Musical instrument",
+      0.06
+     ],
+     [
+      "Exciting music",
+      0.053
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s (attack 3 ms). Music (AudioSet Music 0.85). Unvalidated hints - genre: funk music (z +4.3), upbeat corporate pop music (z +3.3); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +3.0), confident and cool music (z +2.8). Sounds most like: a squishy wet squelch (z +2.0), a quick swipe (z +1.6), keys jingling (z +1.4) [weak reading]. AudioSet: Music 0.85, Funk 0.11, Disco 0.10. peak 0.3 dBFS, -11.9 LUFS, brightness 1.9 kHz, bandwidth 20.5 kHz, noise floor -26 dBFS, side/mid -14 dB."
+   },
+   {
+    "t": 10.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.959,
+     "z": 3.98,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.021
+      ],
+      [
+       "a woman singing over a funk band",
+       0.001
+      ],
+      [
+       "rapping over a beat",
+       0.019
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.878
+     ],
+     [
+      "Funk",
+      0.079
+     ],
+     [
+      "Exciting music",
+      0.059
+     ],
+     [
+      "Disco",
+      0.055
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s (attack 0 ms, decays in 399 ms). Music (AudioSet Music 0.88). Unvalidated hints - genre: funk music (z +4.4), house music (z +3.0); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.3), playful and quirky music (z +3.2). No sound-effect description stands out (closest: a rubber stretch z +1.4, keys jingling z +1.4; tentative). AudioSet: Music 0.88, Funk 0.08, Exciting music 0.06. peak 0.4 dBFS, -11.9 LUFS, brightness 1.9 kHz, bandwidth 20.5 kHz, noise floor -29 dBFS, side/mid -15 dB."
+   },
+   {
+    "t": 12.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 4.27,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.001
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.001
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.776
+     ],
+     [
+      "Funk",
+      0.113
+     ],
+     [
+      "Disco",
+      0.088
+     ],
+     [
+      "Swing music",
+      0.076
+     ]
+    ],
+    "summary": "2.50 s busy, 6.4 onsets/s (attack 0 ms). Music (AudioSet Music 0.78). Unvalidated hints - genre: funk music (z +4.5), house music (z +3.4); mood (wrong for ~1 in 5 tracks in a test): confident and cool music (z +3.1). No sound-effect description stands out (closest: a squishy wet squelch z +1.8, keys jingling z +1.5; tentative). AudioSet: Music 0.78, Funk 0.11, Disco 0.09. peak 0.3 dBFS, -12.3 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -27 dBFS, side/mid -18 dB."
+   },
+   {
+    "t": 15.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.988,
+     "z": 3.13,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.0
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.011
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.906
+     ]
+    ],
+    "summary": "2.50 s busy, 3.6 onsets/s (attack 11 ms). Music (AudioSet Music 0.91). Unvalidated hints - genre: funk music (z +3.8), drum and bass music (z +3.0); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +2.9), playful and quirky music (z +2.7). No sound-effect description stands out (closest: a squishy wet squelch z +1.6, a phone vibration buzz z +1.6; tentative). AudioSet: Music 0.91. peak 0.3 dBFS, -11.4 LUFS, brightness 3.0 kHz, bandwidth 20.5 kHz, noise floor -50 dBFS, side/mid -13 dB."
+   },
+   {
+    "t": 17.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.976,
+     "z": 3.81,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.005
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.018
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.813
+     ],
+     [
+      "Funk",
+      0.093
+     ],
+     [
+      "Disco",
+      0.071
+     ],
+     [
+      "Exciting music",
+      0.05
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s (attack 144 ms). Music (AudioSet Music 0.81). Unvalidated hints - genre: funk music (z +4.4), upbeat corporate pop music (z +3.1); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.5), playful and quirky music (z +3.3). No sound-effect description stands out (closest: a quick swipe z +1.1, a squishy wet squelch z +1.0; tentative). AudioSet: Music 0.81, Funk 0.09, Disco 0.07. peak 0.4 dBFS, -12.2 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -26 dBFS, side/mid -15 dB."
+   },
+   {
+    "t": 20.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.983,
+     "z": 4.11,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.01
+      ],
+      [
+       "a woman singing over a funk band",
+       0.001
+      ],
+      [
+       "rapping over a beat",
+       0.007
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.85
+     ],
+     [
+      "Disco",
+      0.194
+     ],
+     [
+      "Funk",
+      0.129
+     ],
+     [
+      "Dance music",
+      0.057
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s (attack 29 ms). Music (AudioSet Music 0.85). Unvalidated hints - genre: funk music (z +4.4), drum and bass music (z +3.1); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +3.3), celebratory and joyful music (z +3.0). Sounds most like: a squishy wet squelch (z +2.2), a quick swipe (z +1.6), a rubber stretch (z +1.2) [weak reading]. Other readings: a kick drum (impacts, z +1.1), digging in soil (nature, z +1.0). AudioSet: Music 0.85, Disco 0.19, Funk 0.13. peak 0.3 dBFS, -12.4 LUFS, brightness 1.9 kHz, bandwidth 20.5 kHz, noise floor -29 dBFS, side/mid -18 dB."
+   },
+   {
+    "t": 22.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.986,
+     "z": 3.55,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.001
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.012
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.78
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s (attack 24 ms, decays in 1478 ms). Music (AudioSet Music 0.78). Unvalidated hints - genre: funk music (z +3.9), upbeat corporate pop music (z +3.1); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.4), playful and quirky music (z +3.2). No sound-effect description stands out (closest: a rubber stretch z +1.3, a squishy wet squelch z +1.2; tentative). AudioSet: Music 0.78. peak 0.2 dBFS, -11.7 LUFS, brightness 2.6 kHz, bandwidth 20.5 kHz, noise floor -30 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 25.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 4.54,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.0
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.001
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.708
+     ],
+     [
+      "Musical instrument",
+      0.077
+     ],
+     [
+      "Swing music",
+      0.076
+     ],
+     [
+      "Funk",
+      0.056
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s (attack 255 ms, decays in 412 ms). Music (AudioSet Music 0.71). Unvalidated hints - genre: funk music (z +4.9), jazz music (z +2.9); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +3.3), celebratory and joyful music (z +3.1). No sound-effect description stands out (closest: a snare hit z +1.7, digging in soil z +1.3; tentative). AudioSet: Music 0.71, Musical instrument 0.08, Swing music 0.08. peak 0.4 dBFS, -14.6 LUFS, brightness 3.0 kHz, bandwidth 20.5 kHz, noise floor -36 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 27.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.962,
+     "z": 3.18,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.001
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.037
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.71
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s (attack 102 ms, decays in 987 ms). Music (AudioSet Music 0.71). Unvalidated hints - genre: tech house music (z +3.7), house music (z +3.5); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +3.1). No sound-effect description stands out (closest: a quick swipe z +1.3, a rubber stretch z +1.2; tentative). AudioSet: Music 0.71. peak 0.1 dBFS, -14.6 LUFS, brightness 3.4 kHz, bandwidth 20.5 kHz, noise floor -39 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 30.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.777,
+     "z": 2.61,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.022
+      ],
+      [
+       "a woman singing over a funk band",
+       0.001
+      ],
+      [
+       "rapping over a beat",
+       0.2
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.823
+     ],
+     [
+      "Ringtone",
+      0.054
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s (attack 265 ms). Music (AudioSet Music 0.82). Unvalidated hints - genre: upbeat corporate pop music (z +3.4), drum and bass music (z +3.2); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.4), energetic and driving music (z +3.1). No sound-effect description stands out (closest: a quick swipe z +1.4, a rubber stretch z +1.2; tentative). AudioSet: Music 0.82, Ringtone 0.05. peak 0.3 dBFS, -11.3 LUFS, brightness 3.3 kHz, bandwidth 20.5 kHz, noise floor -32 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 32.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.628,
+     "z": 2.71,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.139
+      ],
+      [
+       "a woman singing over a funk band",
+       0.003
+      ],
+      [
+       "rapping over a beat",
+       0.229
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.695
+     ],
+     [
+      "Guitar",
+      0.084
+     ],
+     [
+      "Plucked string instrument",
+      0.069
+     ],
+     [
+      "Musical instrument",
+      0.068
+     ]
+    ],
+    "summary": "2.50 s busy, 6.8 onsets/s (attack 274 ms, decays in 1177 ms). Music (AudioSet Music 0.70). Unvalidated hints - genre: upbeat corporate pop music (z +3.5), funk music (z +3.3); mood (wrong for ~1 in 5 tracks in a test): energetic and driving music (z +3.0), confident and cool music (z +2.9). No sound-effect description stands out (closest: a snare hit z +1.1, a quick swipe z +1.1; tentative). AudioSet: Music 0.69, Guitar 0.08, Plucked string instrument 0.07. peak 0.5 dBFS, -12.6 LUFS, brightness 2.7 kHz, bandwidth 20.5 kHz, noise floor -28 dBFS, side/mid -15 dB."
+   },
+   {
+    "t": 35.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.993,
+     "z": 3.97,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.002
+      ],
+      [
+       "a woman singing over a funk band",
+       0.002
+      ],
+      [
+       "rapping over a beat",
+       0.004
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.668
+     ],
+     [
+      "Musical instrument",
+      0.199
+     ],
+     [
+      "Plucked string instrument",
+      0.11
+     ],
+     [
+      "Guitar",
+      0.104
+     ],
+     [
+      "Funk",
+      0.075
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s (attack 271 ms). Music (AudioSet Music 0.67). Unvalidated hints - genre: funk music (z +4.4), house music (z +3.2); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.0). Sounds most like: a phone vibration buzz (z +2.3), a match being struck (z +1.7), a balloon squeak (z +1.2) [weak reading]. Other readings: a summer meadow with insects (ambience, z +1.1). AudioSet: Music 0.67, Musical instrument 0.20, Plucked string instrument 0.11. peak 0.3 dBFS, -12.4 LUFS, brightness 2.6 kHz, bandwidth 20.5 kHz, noise floor -28 dBFS, side/mid -15 dB."
+   },
+   {
+    "t": 37.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.981,
+     "z": 3.21,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.003
+      ],
+      [
+       "a woman singing over a funk band",
+       0.001
+      ],
+      [
+       "rapping over a beat",
+       0.015
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.718
+     ],
+     [
+      "Drum",
+      0.23
+     ],
+     [
+      "Drum kit",
+      0.225
+     ],
+     [
+      "Bass drum",
+      0.184
+     ],
+     [
+      "Snare drum",
+      0.156
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s (attack 244 ms, decays in 1407 ms). Music (AudioSet Music 0.72). Unvalidated hints - genre: funk music (z +3.6), upbeat corporate pop music (z +3.2); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.6), playful and quirky music (z +3.1). No sound-effect description stands out (closest: a rubber stretch z +1.6, a snare hit z +1.4; tentative). AudioSet: Music 0.72, Drum 0.23, Drum kit 0.23. peak 0.3 dBFS, -10.5 LUFS, brightness 3.1 kHz, bandwidth 20.5 kHz, noise floor -23 dBFS, side/mid -13 dB."
+   },
+   {
+    "t": 40.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.98,
+     "z": 3.73,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.006
+      ],
+      [
+       "a woman singing over a funk band",
+       0.001
+      ],
+      [
+       "rapping over a beat",
+       0.012
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.859
+     ],
+     [
+      "Disco",
+      0.119
+     ]
+    ],
+    "summary": "2.50 s busy, 6.4 onsets/s (attack 230 ms, decays in 1863 ms). Music (AudioSet Music 0.86). Unvalidated hints - genre: funk music (z +4.1), drum and bass music (z +3.4); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.3), playful and quirky music (z +3.2). No sound-effect description stands out (closest: a quick swipe z +1.5, a squishy wet squelch z +1.4; tentative). AudioSet: Music 0.86, Disco 0.12. peak 0.2 dBFS, -12.2 LUFS, brightness 2.4 kHz, bandwidth 20.5 kHz, noise floor -25 dBFS, side/mid -17 dB."
+   },
+   {
+    "t": 42.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.921,
+     "z": 3.2,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.019
+      ],
+      [
+       "a woman singing over a funk band",
+       0.001
+      ],
+      [
+       "rapping over a beat",
+       0.059
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.787
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s (attack 233 ms, decays in 1367 ms). Music (AudioSet Music 0.79). Unvalidated hints - genre: funk music (z +4.0), drum and bass music (z +3.3); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +2.9). No sound-effect description stands out (closest: a quick swipe z +1.2, a squishy wet squelch z +1.1; tentative). AudioSet: Music 0.79. peak 0.2 dBFS, -11.6 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, noise floor -28 dBFS, side/mid -16 dB."
+   },
+   {
+    "t": 45.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 3.98,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.001
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.001
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.829
+     ],
+     [
+      "Disco",
+      0.114
+     ],
+     [
+      "Dance music",
+      0.072
+     ]
+    ],
+    "summary": "2.50 s busy, 6.8 onsets/s (attack 141 ms, decays in 1390 ms). Music (AudioSet Music 0.83). Unvalidated hints - genre: funk music (z +3.9), drum and bass music (z +3.5); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.6). No sound-effect description stands out (closest: a squishy wet squelch z +1.4, keys jingling z +1.4; tentative). AudioSet: Music 0.83, Disco 0.11, Dance music 0.07. peak 0.3 dBFS, -11.7 LUFS, brightness 2.4 kHz, bandwidth 20.5 kHz, noise floor -24 dBFS, side/mid -14 dB."
+   },
+   {
+    "t": 47.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.938,
+     "z": 2.92,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.005
+      ],
+      [
+       "a woman singing over a funk band",
+       0.001
+      ],
+      [
+       "rapping over a beat",
+       0.055
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.819
+     ],
+     [
+      "Disco",
+      0.196
+     ],
+     [
+      "Funk",
+      0.064
+     ],
+     [
+      "Electronic music",
+      0.054
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s (attack 165 ms). Music (AudioSet Music 0.82). Unvalidated hints - genre: upbeat corporate pop music (z +3.7), drum and bass music (z +3.6); mood (wrong for ~1 in 5 tracks in a test): energetic and driving music (z +3.3), confident and cool music (z +3.1). No sound-effect description stands out (closest: a quick swipe z +1.6, a squishy wet squelch z +1.3; tentative). AudioSet: Music 0.82, Disco 0.20, Funk 0.06. peak 0.3 dBFS, -11.4 LUFS, brightness 2.8 kHz, bandwidth 20.5 kHz, noise floor -23 dBFS, side/mid -15 dB."
+   },
+   {
+    "t": 50.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.992,
+     "z": 3.85,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.002
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.006
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.869
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s (attack 18 ms). Music (AudioSet Music 0.87). Unvalidated hints - genre: funk music (z +4.1), house music (z +3.4); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.2), confident and cool music (z +3.2). No sound-effect description stands out (closest: a quick swipe z +1.5, a squishy wet squelch z +1.3; tentative). AudioSet: Music 0.87. peak 0.5 dBFS, -11.5 LUFS, brightness 2.7 kHz, bandwidth 20.5 kHz, noise floor -27 dBFS, side/mid -15 dB."
+   },
+   {
+    "t": 52.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.996,
+     "z": 4.13,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.002
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.001
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.81
+     ]
+    ],
+    "summary": "2.50 s busy, 7.2 onsets/s (attack 112 ms). Music (AudioSet Music 0.81). Unvalidated hints - genre: funk music (z +4.1), jazz music (z +3.3); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +3.7), confident and cool music (z +2.9). No sound-effect description stands out (closest: footsteps on wood z +1.6, keys jingling z +1.4; tentative). AudioSet: Music 0.81. peak 0.3 dBFS, -11.6 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, noise floor -23 dBFS, side/mid -16 dB."
+   },
+   {
+    "t": 55.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.971,
+     "z": 3.11,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.002
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.027
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.849
+     ]
+    ],
+    "summary": "2.50 s busy, 2.8 onsets/s (attack 110 ms). Music (AudioSet Music 0.85). Unvalidated hints - genre: funk music (z +3.3), upbeat corporate pop music (z +3.1); mood (wrong for ~1 in 5 tracks in a test): confident and cool music (z +3.1), playful and quirky music (z +3.0). No sound-effect description stands out (closest: a rubber stretch z +1.5, a squishy wet squelch z +1.4; tentative). AudioSet: Music 0.85. peak 0.4 dBFS, -10.0 LUFS, brightness 2.8 kHz, bandwidth 20.5 kHz, noise floor -19 dBFS, side/mid -13 dB."
+   },
+   {
+    "t": 57.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.984,
+     "z": 3.43,
+     "alts": [
+      [
+       "a funk song with a man singing",
+       0.0
+      ],
+      [
+       "a woman singing over a funk band",
+       0.0
+      ],
+      [
+       "rapping over a beat",
+       0.016
+      ],
+      [
+       "a choir singing",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.861
+     ],
+     [
+      "Soundtrack music",
+      0.066
+     ],
+     [
+      "Ringtone",
+      0.06
+     ],
+     [
+      "Television",
+      0.056
+     ],
+     [
+      "Video game music",
+      0.053
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s (attack 57 ms, decays in 596 ms). Music (AudioSet Music 0.86). Unvalidated hints - genre: funk music (z +3.6), upbeat corporate pop music (z +3.0); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +3.6), celebratory and joyful music (z +3.0). No sound-effect description stands out (closest: a squishy wet squelch z +1.4, a rubber stretch z +1.3; tentative). AudioSet: Music 0.86, Soundtrack music 0.07, Ringtone 0.06. peak 0.5 dBFS, -11.3 LUFS, brightness 2.9 kHz, bandwidth 20.5 kHz, noise floor -51 dBFS, side/mid -12 dB."
+   }
+  ],
+  "find_groove_4s": {
+   "summary": "Best moments for 'a tight funky groove: drums, slap bass, clavinet and horn stabs' in T1.mp3 (read as a one-shot query; searched all 62.5 s: 31 windows of ~4.0 s (edges snapped to the sound) + 48 onset-based candidates (two stages: events inside the 6 best windows)): 0:17.88-0:18.36 (0.49 s event, z +5.0 strong); 0:18.36-0:20.36 (2.00 s event, z +4.6 strong); 0:26.55-0:30.02 (3.47 s window, z +4.6 strong); 0:13.92-0:15.90 (1.99 s event, z +4.5 strong); 0:46.00-0:50.04 (4.04 s window, z +4.3 strong). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are snapped to the sound; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-pop/claude-youtube/pop-test/audio/score/T1.mp3",
+   "query": "a tight funky groove: drums, slap bass, clavinet and horn stabs",
+   "query_kind": "event",
+   "query_kind_score": 0.024,
+   "duration": 62.459,
+   "n_candidates": 79,
+   "n_windows": 31,
+   "n_events": 48,
+   "segments": [
+    {
+     "start": 17.877,
+     "end": 18.365,
+     "duration": 0.488,
+     "score": 5.07,
+     "z": 5.07,
+     "cosine": 0.296,
+     "verdict": "strong",
+     "kind": "event",
+     "peak_dbfs": -0.1,
+     "head_db": -20.9,
+     "tail_db": -35.5,
+     "cut": ""
+    },
+    {
+     "start": 18.365,
+     "end": 20.362,
+     "duration": 1.997,
+     "score": 4.67,
+     "z": 4.67,
+     "cosine": 0.316,
+     "verdict": "strong",
+     "kind": "event",
+     "peak_dbfs": 0.4,
+     "head_db": -35.5,
+     "tail_db": -40.0,
+     "cut": ""
+    },
+    {
+     "start": 26.55,
+     "end": 30.02,
+     "duration": 3.47,
+     "score": 4.66,
+     "z": 4.66,
+     "cosine": 0.393,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": 0.1,
+     "head_db": -41.2,
+     "tail_db": -34.8,
+     "cut": ""
+    },
+    {
+     "start": 13.918,
+     "end": 15.904,
+     "duration": 1.986,
+     "score": 4.5,
+     "z": 4.5,
+     "cosine": 0.309,
+     "verdict": "strong",
+     "kind": "event",
+     "peak_dbfs": 0.2,
+     "head_db": -20.3,
+     "tail_db": -18.0,
+     "cut": ""
+    },
+    {
+     "start": 46.0,
+     "end": 50.04,
+     "duration": 4.04,
+     "score": 4.34,
+     "z": 4.34,
+     "cosine": 0.243,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": 0.3,
+     "head_db": -19.0,
+     "tail_db": -24.1,
+     "cut": ""
+    }
+   ]
+  },
+  "find_ending_2s": {
+   "summary": "Best moments for 'a funk band ending on one short staccato final hit, then silence' in T1.mp3 (read as a one-shot query; searched all 62.5 s: 40 windows of ~2.0 s (edges snapped to the sound) + 48 onset-based candidates (two stages: events inside the 6 best windows)): 0:24.80-0:26.55 (1.75 s window, z +2.8 plausible); 0:32.55-0:34.65 (2.10 s window, z +2.6 plausible); 0:36.21-0:36.73 (0.52 s event, z +2.6 plausible). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are snapped to the sound; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-pop/claude-youtube/pop-test/audio/score/T1.mp3",
+   "query": "a funk band ending on one short staccato final hit, then silence",
+   "query_kind": "event",
+   "query_kind_score": -0.001,
+   "duration": 62.459,
+   "n_candidates": 88,
+   "n_windows": 40,
+   "n_events": 48,
+   "segments": [
+    {
+     "start": 24.805,
+     "end": 26.55,
+     "duration": 1.745,
+     "score": 2.8,
+     "z": 2.8,
+     "cosine": 0.288,
+     "verdict": "plausible",
+     "kind": "window",
+     "peak_dbfs": 0.4,
+     "head_db": -24.0,
+     "tail_db": -37.0,
+     "cut": ""
+    },
+    {
+     "start": 32.555,
+     "end": 34.65,
+     "duration": 2.095,
+     "score": 2.61,
+     "z": 2.61,
+     "cosine": 0.185,
+     "verdict": "plausible",
+     "kind": "window",
+     "peak_dbfs": 0.5,
+     "head_db": -17.4,
+     "tail_db": -15.7,
+     "cut": ""
+    },
+    {
+     "start": 36.21,
+     "end": 36.732,
+     "duration": 0.522,
+     "score": 2.6,
+     "z": 2.6,
+     "cosine": 0.219,
+     "verdict": "plausible",
+     "kind": "event",
+     "peak_dbfs": 0.0,
+     "head_db": -18.7,
+     "tail_db": -18.8,
+     "cut": ""
+    }
+   ]
+  }
+ }
+}

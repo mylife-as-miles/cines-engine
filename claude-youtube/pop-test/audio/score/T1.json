@@ -1,0 +1,8 @@
+{
+ "id": "T1",
+ "role": "sting",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A short, bold, cheeky, contemporary funk groove for a playful flat-colour cartoon about everyday chaos. 120 BPM, straight 4/4, in E-flat. A tight, dry, punchy drum groove with a crisp snare, tight sixteenth-note hi-hats and handclaps on the backbeat; a bouncy slap bass line with octave pops; a bright, funky clavinet riff; short Rhodes electric piano chord stabs; and a tight horn section (trumpet, trombone and saxophone) punching short unison horn hits. Playful, confident and very now: modern nu-funk with a clean, close, punchy production. It starts immediately on the downbeat with the full band, with no intro. It has several stop-time breaks where the whole band plays one short staccato hit together and then rests for a beat. It ends with a big, tight unison button: one short staccato full-band chord hit with a horn stab and a choked cymbal, then silence. No vocals, no singing, no choir, no humming, no spoken words, no whistling. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]"
+}
