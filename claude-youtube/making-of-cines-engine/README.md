@@ -1,10 +1,12 @@
 # How We Make Films with Claude
 
-*How We Make Films with Claude*, by Osita Miles. A 21-minute explainer for YouTube, animated in code in the look of the
-author's explainer series, about how two films were made with Claude and the `cines-engine` handbook: *The Weight of
-Heaven* (a live-action AI film, on hold at cut 32) and *The D-Word: Employee of Eternity* (a finished 2D cel-animated
-comedy, 8:44), with two shorter chapters on a documentary built in Blender (*The Prize That Became a Prison*) and a game trailer in code (*Crownfall*). It shows the real material inside the cartoon: takes from both films, reference sheets, prompts as sent,
-commands, before-and-after fixes, the mix.
+*How We Make Films with Claude*, by Osita Miles. A 27:38 explainer for YouTube, animated in code in the look of the
+author's explainer series, about how films are made with Claude and the `cines-engine` handbook, and how to build your own:
+*The Weight of Heaven* (a live-action AI film, on hold at cut 32) and *The D-Word: Employee of Eternity* (a finished 2D
+cel-animated comedy, 8:44), then a documentary built in Blender (*The Prize That Became a Prison*), a game trailer in code
+(*Crownfall*), three animated shorts made in code (*One Too Many*, *Autopilot*, *Long Distance*), the *Beyond the Ordinary*
+story series, motion graphics, and teaching Claude a style from a video. It shows the real material inside the cartoon:
+takes from the films, reference sheets, prompts as sent, commands, before-and-after fixes, the mix.
 
 ## Watch
 
@@ -22,7 +24,10 @@ day. Renders are not in git.
    word with Whisper small.en (`audio/vo/words.json`); `node tools/film.js sync --force` hands both to the engine.
 3. `node tools/cuesheet.js` and `node tools/inserts.js` list every named sound and every real-video insert on the clock.
 4. `uv run tools/build_mix.py` makes the mix (`out/mix/making_mix.wav`, stems, `report.json`).
-5. `node tools/export.js out/making_picture.mp4 --workers 4 --crf 18 --maxrate 12M --no-audio` renders the drawn picture;
+5. `node tools/export.js out/making_picture.mp4 --workers 3 --crf 18 --maxrate 12M --no-audio` renders the drawn picture
+   (`--from`/`--to` render a stretch; the workers split the frames into contiguous segments, each starting on a keyframe,
+   so a changed stretch can be re-rendered from a keyframe and joined to the unchanged head with the concat demuxer and
+   `-c copy`: `tools/finish_v2.sh` has the steps);
    `python3 tools/inserts.py out/making_picture.mp4 out/making_picture_inserts.mp4 --crf 18 --maxrate 12M` lays the film
    clips into their screens, all 57 in one encode (about 13 minutes on four cores; `--batch N` splits it).
 6. Mux: `ffmpeg -i out/making_picture_inserts.mp4 -i out/mix/making_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k
@@ -33,17 +38,20 @@ day. Renders are not in git.
 
 ## How it is built
 
-- **The script** (`design/SCRIPT.md`, `audio/vo/script.json`): 23 chapters, about 3,100 spoken words, every claim traced
-  to the research notes (`research/01–06`: The Weight of Heaven, The D-Word, cines-engine as a system, the whole git
-  history, the Blender documentary, the Crownfall films). The plan is `design/OUTLINE.md`; what was settled with the author is in `design/DECISIONS.md`.
+- **The script** (`design/SCRIPT.md`, `design/SCRIPT_C22.md` … `SCRIPT_C27.md`, `audio/vo/script.json`): 27 narrated
+  chapters, about 4,000 spoken words, every claim traced to the research notes (`research/01–10`: The Weight of Heaven,
+  The D-Word, cines-engine as a system, the whole git history, the Blender documentary, the Crownfall films, the Claude
+  Film shorts, the YouTube series, a style from a video, motion graphics). The plan is `design/OUTLINE.md`; what was settled with the author is in `design/DECISIONS.md`.
 - **The voice:** Gemini TTS, voice Leda (the author's choice). The narration is the clock: every shot and sound is
   anchored to a spoken word.
 - **The look:** the series' flat-cartoon kits (`kit/pov.js`, `kit/sets.js`) and engine (`film/engine.js`,
   `film/FILM.md`), copied from *I Told One Person*, plus the making-of's own graphics: `film/mk.js` (screens that hold a
   real still, the corkboard, the prompt document, the Claude Code terminal, the "Copy this" card, real-video inserts)
-  and each team member's helpers (`film/mk_a.js` … `mk_d.js`).
-- **The sequences** (`film/seq/C00_cold.js` … `C21_end.js`, with `B01_blender.js` and `G01_game.js` after C16), one per chapter, written by a team of six agents from the
-  team note `design/BUILD.md`; another made the soundtrack.
+  and each team member's helpers (`film/mk_a.js` … `mk_j.js`).
+- **The sequences** (`film/seq/C00_cold.js` … `C21_end.js`, with `B01_blender.js`, `G01_game.js`, `F01_film.js`,
+  `Y01_series.js`, `M01_motion.js` and `V01_style.js` after C16), one per chapter, written by a team of agents from the
+  team note `design/BUILD.md`, each owning its own helper file (`film/mk_a.js` … `mk_j.js`); another made the soundtrack.
+  Three review rounds by fresh reviewers (`design/REVIEW_*.md`, `design/FIXES_*.md`).
 - **Real video in the cartoon:** a shot declares its clip (`clips: [...]`), the engine draws the screen's frame, and
   `tools/inserts.py` lays the video in after the render, so the drawn picture stays deterministic.
 - **The sound:** the narration; the series' five Lyria 3.5 music takes, moved into one key and alternated by chapter;
@@ -55,8 +63,8 @@ day. Renders are not in git.
 | Path | What it is |
 | --- | --- |
 | `design/` | DECISIONS, OUTLINE (chapter plan), SCRIPT, BUILD (the team note), the style frames' source |
-| `research/` | The four research notes every fact comes from |
-| `kit/`, `film/` | The series kits and engine; `film/mk*.js` the making-of graphics; `film/seq/` the 24 sequences (`seq_told/`, `seq_youve_changed/` are the earlier videos', kept as examples) |
+| `research/` | The ten research notes every fact comes from |
+| `kit/`, `film/` | The series kits and engine; `film/mk*.js` the making-of graphics; `film/seq/` the 28 sequences (`seq_told/`, `seq_youve_changed/` are the earlier videos', kept as examples) |
 | `audio/` | The script and word times (`vo/`), music takes and plan (`score/`), effects (`sfx/`), sound map, README, CREDITS |
 | `tools/` | Narration, word times, media scripts, cue sheet, inserts, mix, export, frames and strips, captions |
 | `publish/`, `thumbs/` | Captions, chapters, titles, description; the thumbnails |

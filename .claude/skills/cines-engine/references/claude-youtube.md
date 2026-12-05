@@ -154,6 +154,50 @@ This is the style of the author's channel **Beyond the Ordinary**. Its look, rec
 - **Test & Compare:** name the title the three thumbnails run under, and pick one whose words none of them repeat.
 - **Masters:** 137 MB for 4:39 and 108 MB for 3:35, at CRF 18 capped at 12 Mbps. The picture renders in about 7–8 minutes on 4 workers.
 
+### A making-of explainer with the real material inside (*How We Make Films with Claude*)
+
+A 27:38 explainer, December 2026 (`claude-youtube/making-of-cines-engine/`): the series' cartoon look, with the films' real takes, sheets, prompts and commands shown on screens inside it.
+
+**Research and script**:
+- Ten research notes, one per subject (`research/01–10`), each with commit references.
+- The script was written from those notes only: every claim is traced to a note, and the facts were reviewed separately.
+- The author approved the outline, the script and the style frames before anything long was built.
+- For a "how to" film, end each method chapter on a "Copy this" card that gives the steps.
+
+**The narration is the clock**:
+- Gemini TTS, voice Leda (the author's choice), one request per chapter, with the direction sent as speech metadata.
+- Send the first three chapters as a sample before voicing the rest.
+- Words that must be spelled for the ear are sent respelled while the script keeps its spelling ("Sin-eez engine", "Mah-jee two").
+- Every word is timed with Whisper small.en, and every shot and sound is anchored to a word (`W()`, `FILM.from`). A re-voiced chapter moves its pictures with it.
+
+**Real video inside a drawn picture**:
+- A shot declares its clips (`clips: [...]`) and the engine draws the screen's frame.
+- `tools/inserts.py` lays every clip into its screen after the render, all 57 in one encode. The drawn picture stays deterministic and the clips keep their own quality.
+- The `tools/media/<x>.sh` scripts cut every still and clip from the films' own renders, so they can be rebuilt.
+
+**What stays out**:
+- The author is never drawn: the hero is "you", who watches and reacts; the author's decisions land on an empty chair.
+- No frames from other films.
+- No music whose rights are unconfirmed (Crownfall), and no song the author has not released (The Weight of Heaven's).
+- No real names or photographs in a documentary chapter.
+- No source tags or citations. Naming text is allowed (titles under screens, names under sheets).
+
+**A team build**:
+- One sequence per chapter, each written by an agent from a team note (`design/BUILD.md`).
+- Each agent owns its own helper file (`film/mk_a.js` … `mk_j.js`), so no two write the same file.
+- Shared standards are set after the first whole-film review: one studio, one author's chair, one handbook prop, and one terminal rule ('>' the author's typed words, '•' Claude, '$' a shell command).
+- Three review rounds by fresh reviewers on a fixed rubric (bar: a mean of 7.5, nothing under 6). They found the hero acting the author's part, text under 48 px or at the edges, text arriving before the voice, comparisons that do not show their difference, and clips starting on the narrator's last syllable.
+
+**Rendering and sending**:
+- `tools/export.js --workers 3` splits the frames into contiguous segments, each starting on a keyframe. A change late in the film is re-rendered `--from` the nearest segment start, then joined to the untouched head (`-frames:v N -c copy`) with the concat demuxer and `-c copy`, instead of rendering the whole film again (`claude-youtube/making-of-cines-engine/tools/finish_v2.sh` has the steps and the send copy).
+- A master over the 400 MiB send limit goes as a 2-pass x264 copy at a computed bitrate, with the sound copied (version 2: 473 MiB master, 374 MiB sent).
+- Chapters are taken from the final file, and every new chapter is checked on a contact sheet of the finished mp4.
+
+**Engine gotchas**:
+- A `//` comment runs to the end of its line, so code placed after one on the same line silently never draws.
+- Listen to the mix (`listen_mix.py`, in the earshot venv) only when no render is running.
+- earshot's decode cache can fill the disk (15 GB here): clear entries older than a day.
+
 ## 4. Shorts and vertical versions
 
 - **Re-lay out, never crop**: same timeline and soundtrack, one composition per aspect. In code, re-render each scene with a vertical layout or camera; for footage, the Reframe model or `crop` with a keyed `x`. Never letterbox a 16:9 into a Short.
