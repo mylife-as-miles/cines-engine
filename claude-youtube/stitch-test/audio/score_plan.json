@@ -1,0 +1,12 @@
+{
+ "about": "Stitch Test: the music sting under the 10 s embroidered ident. Lyria 3.5 via tools/lyria.py; 2 requests at most (about USD 0.08 each; audio/score/requests.json counts every request sent). tools/score_check.py listens to the take (no voice, tempo, key, tuning, the best windows); tools/build_mix.py cuts the 10 s sting from it (the `sting` block) and writes audio/sting.wav.",
+ "budget_requests": 2,
+ "takes": [
+  {
+   "id": "T1",
+   "role": "sting",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental. A short, gentle, warm folk chamber miniature, like the music for a hand-sewn stop-motion film about a tiny embroidered world. A nylon-string guitar picking a simple lilting pattern in 3/4, a celesta and a glockenspiel sharing a small, sweet, original melody, a soft harmonium (a little reed organ) breathing warm chords underneath, and a few music-box notes sparkling on top. Intimate and close, played by hand in a small wooden room: tender, cosy and a little playful, never sad. Moderate waltz tempo, about 100 BPM, in G major, in tune at A = 440. It begins on the first note, with no intro, and ends with a soft, resolved final chord on G that rings out gently. Acoustic instruments only: no drums, no percussion, no bass drops, no synthesizers, no vocals, no choir, no humming, no whistling."
+  }
+ ]
+}

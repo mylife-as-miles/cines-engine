@@ -1,0 +1,1719 @@
+{
+ "T1": {
+  "facts": {
+   "duration_s": 64.39,
+   "tempo_bpm": 103.4,
+   "beats_s": [
+    1.834,
+    2.415,
+    2.995,
+    3.553,
+    4.133,
+    4.714,
+    5.294,
+    5.851,
+    6.409,
+    6.966,
+    7.546,
+    8.127,
+    8.707,
+    9.265,
+    9.845,
+    10.426,
+    10.983,
+    11.564,
+    12.121,
+    12.701,
+    13.282,
+    13.839,
+    14.42,
+    15.0,
+    15.557,
+    16.138,
+    16.695,
+    17.276,
+    17.856,
+    18.413,
+    18.994,
+    19.574,
+    20.132,
+    20.712,
+    21.269,
+    21.85,
+    22.407,
+    22.988,
+    23.568,
+    24.126,
+    24.706,
+    25.287,
+    25.844,
+    26.401,
+    26.982,
+    27.562,
+    28.143,
+    28.7,
+    29.28,
+    29.861,
+    30.418,
+    30.999,
+    31.556,
+    32.136,
+    32.694,
+    33.274,
+    33.855,
+    34.412,
+    34.992,
+    35.573,
+    36.13,
+    36.688,
+    37.268,
+    37.849,
+    38.429,
+    38.986,
+    39.567,
+    40.147,
+    40.705,
+    41.285,
+    41.866,
+    42.423,
+    42.98,
+    43.561,
+    44.118,
+    44.698,
+    45.279,
+    45.859,
+    46.417,
+    46.997,
+    47.578,
+    48.135,
+    48.692,
+    49.273,
+    49.853,
+    50.411,
+    50.991,
+    51.548,
+    52.129,
+    52.709,
+    53.267
+   ],
+   "tuning_cents": 5.0,
+   "key": [
+    [
+     0.838,
+     "C# major"
+    ],
+    [
+     0.834,
+     "F# major"
+    ],
+    [
+     0.622,
+     "D# minor"
+    ]
+   ],
+   "key_last_6s": [
+    [
+     0.747,
+     "F# major"
+    ],
+    [
+     0.697,
+     "F# minor"
+    ],
+    [
+     0.373,
+     "C# major"
+    ]
+   ],
+   "rms_db_250ms": [
+    -72.5,
+    -71.6,
+    -72.7,
+    -72.6,
+    -70.9,
+    -71.6,
+    -71.3,
+    -40.1,
+    -61.2,
+    -45.5,
+    -66.1,
+    -45.0,
+    -64.2,
+    -66.4,
+    -29.0,
+    -30.4,
+    -29.6,
+    -36.4,
+    -32.2,
+    -35.4,
+    -25.2,
+    -13.9,
+    -17.4,
+    -18.3,
+    -19.9,
+    -22.2,
+    -22.5,
+    -20.2,
+    -15.3,
+    -17.0,
+    -16.3,
+    -16.3,
+    -16.5,
+    -17.3,
+    -15.8,
+    -17.1,
+    -20.2,
+    -19.9,
+    -18.5,
+    -20.3,
+    -20.0,
+    -18.1,
+    -19.0,
+    -17.5,
+    -16.0,
+    -18.5,
+    -19.0,
+    -20.1,
+    -17.6,
+    -16.6,
+    -17.1,
+    -19.8,
+    -18.4,
+    -17.0,
+    -15.0,
+    -17.0,
+    -15.5,
+    -15.7,
+    -16.3,
+    -15.6,
+    -16.9,
+    -18.6,
+    -12.6,
+    -15.6,
+    -14.6,
+    -18.0,
+    -15.0,
+    -15.2,
+    -18.3,
+    -17.0,
+    -17.2,
+    -19.1,
+    -20.3,
+    -22.5,
+    -23.3,
+    -25.7,
+    -25.8,
+    -19.1,
+    -20.8,
+    -16.1,
+    -18.1,
+    -16.4,
+    -15.4,
+    -11.0,
+    -13.0,
+    -11.8,
+    -13.6,
+    -13.2,
+    -13.0,
+    -13.9,
+    -16.2,
+    -14.1,
+    -14.7,
+    -14.7,
+    -13.9,
+    -13.3,
+    -13.8,
+    -14.3,
+    -15.0,
+    -14.0,
+    -15.6,
+    -12.3,
+    -13.8,
+    -15.3,
+    -12.3,
+    -13.1,
+    -15.3,
+    -14.3,
+    -12.3,
+    -15.2,
+    -10.7,
+    -12.8,
+    -13.3,
+    -12.0,
+    -13.8,
+    -16.3,
+    -14.7,
+    -16.4,
+    -12.2,
+    -12.1,
+    -11.9,
+    -14.1,
+    -12.9,
+    -11.5,
+    -12.2,
+    -15.0,
+    -11.1,
+    -13.9,
+    -13.7,
+    -14.9,
+    -13.4,
+    -12.4,
+    -15.1,
+    -13.4,
+    -14.5,
+    -14.1,
+    -14.2,
+    -13.8,
+    -14.4,
+    -12.6,
+    -10.4,
+    -12.9,
+    -15.0,
+    -14.1,
+    -12.6,
+    -14.3,
+    -14.2,
+    -12.4,
+    -15.3,
+    -15.0,
+    -14.4,
+    -14.4,
+    -14.0,
+    -12.3,
+    -13.9,
+    -10.8,
+    -12.5,
+    -15.3,
+    -15.6,
+    -13.6,
+    -15.6,
+    -15.1,
+    -14.6,
+    -16.2,
+    -15.8,
+    -15.0,
+    -11.5,
+    -13.2,
+    -11.9,
+    -13.0,
+    -14.7,
+    -15.4,
+    -12.3,
+    -11.1,
+    -10.9,
+    -8.3,
+    -9.4,
+    -9.7,
+    -11.0,
+    -10.6,
+    -10.8,
+    -11.1,
+    -8.1,
+    -10.3,
+    -10.4,
+    -10.6,
+    -12.8,
+    -12.8,
+    -14.2,
+    -15.3,
+    -14.9,
+    -14.8,
+    -17.0,
+    -18.9,
+    -16.7,
+    -16.4,
+    -19.0,
+    -16.9,
+    -14.3,
+    -14.6,
+    -16.5,
+    -16.1,
+    -13.6,
+    -16.1,
+    -14.2,
+    -16.6,
+    -12.8,
+    -13.1,
+    -11.4,
+    -14.6,
+    -13.9,
+    -11.7,
+    -14.3,
+    -12.6,
+    -16.1,
+    -11.3,
+    -13.9,
+    -13.5,
+    -17.0,
+    -16.3,
+    -17.2,
+    -15.7,
+    -15.9,
+    -16.3,
+    -12.5,
+    -15.9,
+    -14.5,
+    -15.4,
+    -15.4,
+    -14.4,
+    -17.9,
+    -14.5,
+    -13.8,
+    -15.7,
+    -14.7,
+    -12.9,
+    -15.3,
+    -17.8,
+    -19.8,
+    -19.4,
+    -19.9,
+    -20.5,
+    -21.4,
+    -22.5,
+    -24.1,
+    -25.7,
+    -33.5,
+    -43.1,
+    -45.6,
+    -47.6,
+    -50.0,
+    -54.9,
+    -59.4,
+    -67.7,
+    -71.1,
+    -72.1,
+    -74.9,
+    -76.1
+   ]
+  },
+  "describe": "64.39 s long recording, loudness range 8 LU. Music (AudioSet Music 0.73). Unvalidated hints - genre: cheerful ukulele music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.8), sad and melancholic music (z +2.6). Sounds most like: a music box melody (z +3.1), a sustained glass harp tone (z +2.7), a kalimba note (z +2.0) [clear reading]. Other readings: a finger squeaking on glass (foley, z +1.5), ice cubes in a glass (water, z +1.5). AudioSet: Music 0.73, Flute 0.40, Harp 0.27. peak -0.1 dBFS, -11.2 LUFS, brightness 1.0 kHz, bandwidth 16.3 kHz, side/mid -8 dB. Windows that read differently: 0:00.00-0:10.00 a music box melody (z +4.1; AudioSet Music 0.68); 0:54.39-1:04.39 a sustained glass harp tone (z +3.4; AudioSet Music 0.49).",
+  "audioset": [
+   {
+    "label": "Music",
+    "p": 0.727
+   },
+   {
+    "label": "Flute",
+    "p": 0.402
+   },
+   {
+    "label": "Harp",
+    "p": 0.267
+   },
+   {
+    "label": "Wind instrument, woodwind instrument",
+    "p": 0.255
+   },
+   {
+    "label": "Pizzicato",
+    "p": 0.239
+   }
+  ],
+  "vocal_windows": [
+   0.0
+  ],
+  "windows": [
+   {
+    "t": 0.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.005,
+     "z": -0.87,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.022
+      ],
+      [
+       "a choir singing",
+       0.006
+      ],
+      [
+       "a person humming a tune",
+       0.967
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Ping",
+      0.255
+     ],
+     [
+      "Sound effect",
+      0.135
+     ],
+     [
+      "Finger snapping",
+      0.101
+     ],
+     [
+      "Scissors",
+      0.07
+     ]
+    ],
+    "summary": "2.50 s 3 separate events (attack 19 ms, decays in 36 ms). Sounds most like: a plastic toy snapping together (z +3.1), a scroll wheel tick (z +3.0), a fidget toy clicking (z +2.8) [clear reading]. AudioSet: Ping 0.26, Sound effect 0.14, Finger snapping 0.10. peak -13.9 dBFS, -37.7 LUFS, brightness 3.9 kHz, bandwidth 20.5 kHz, noise floor -75 dBFS, side/mid -17 dB."
+   },
+   {
+    "t": 2.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.987,
+     "z": 2.06,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.003
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.009
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.492
+     ],
+     [
+      "Ringtone",
+      0.354
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s (attack 1 ms, decays in 159 ms). Sounds most like: a music box melody (z +3.2), an alarm clock beeping (z +3.0), a glockenspiel run (z +2.5) [clear reading]. Other readings: ice cubes in a glass (water, z +1.9), a scroll wheel tick (ui, z +1.9). Unvalidated hint: a music box (z +3.3). AudioSet: Music 0.49, Ringtone 0.35. peak -12.8 dBFS, -27.6 LUFS, brightness 2.6 kHz, bandwidth 16.3 kHz, noise floor -67 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 5.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 4.04,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.549
+     ],
+     [
+      "Ding",
+      0.059
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~93 Hz (F#2) (attack 272 ms). Music (AudioSet Music 0.55). Unvalidated hints - genre: cheerful ukulele music (z +3.3); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.6), sad and melancholic music (z +2.5). Sounds most like: a music box melody (z +3.8), a glockenspiel run (z +2.8), a kalimba note (z +2.7) [clear reading]. Other readings: a success chime (ui, z +1.8). AudioSet: Music 0.55, Ding 0.06. peak -3.4 dBFS, -14.8 LUFS, brightness 868 Hz, bandwidth 16.3 kHz, noise floor -24 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 7.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.79,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.495
+     ],
+     [
+      "Glockenspiel",
+      0.091
+     ],
+     [
+      "Marimba, xylophone",
+      0.072
+     ],
+     [
+      "Musical instrument",
+      0.058
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~70 Hz (C#2) (attack 16 ms). Sounds most like: a music box melody (z +3.5), a glockenspiel run (z +2.7), a kalimba note (z +2.6) [clear reading]. Unvalidated hint: a music box (z +3.6). AudioSet: Music 0.49, Glockenspiel 0.09, Marimba, xylophone 0.07. peak -1.7 dBFS, -13.8 LUFS, brightness 913 Hz, bandwidth 16.3 kHz, noise floor -21 dBFS, side/mid -5 dB."
+   },
+   {
+    "t": 10.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 4.06,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.501
+     ],
+     [
+      "Marimba, xylophone",
+      0.065
+     ],
+     [
+      "Glockenspiel",
+      0.059
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s, tonal, pitch ~78 Hz (Eb2) (attack 90 ms). Music (AudioSet Music 0.50). Unvalidated hints - genre: cheerful ukulele music (z +3.2), playful children's piano music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.7). Sounds most like: a music box melody (z +3.4), a glockenspiel run (z +2.7), a kalimba note (z +2.4) [clear reading]. AudioSet: Music 0.50, Marimba, xylophone 0.07, Glockenspiel 0.06. peak -3.5 dBFS, -15.0 LUFS, brightness 809 Hz, bandwidth 12.9 kHz, noise floor -21 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 12.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.79,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.573
+     ],
+     [
+      "Marimba, xylophone",
+      0.08
+     ],
+     [
+      "Musical instrument",
+      0.07
+     ],
+     [
+      "Vibraphone",
+      0.064
+     ],
+     [
+      "Glockenspiel",
+      0.061
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~92 Hz (F#2) (attack 4 ms). Music (AudioSet Music 0.57). Unvalidated hints - genre: cheerful ukulele music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.7), sad and melancholic music (z +2.6). Sounds most like: a music box melody (z +3.3), a glockenspiel run (z +2.5), a kalimba note (z +2.4) [clear reading]. Other readings: a success chime (ui, z +1.3). AudioSet: Music 0.57, Marimba, xylophone 0.08, Musical instrument 0.07. peak -3.0 dBFS, -13.6 LUFS, brightness 657 Hz, bandwidth 12.9 kHz, noise floor -21 dBFS, side/mid -7 dB."
+   },
+   {
+    "t": 15.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 4.08,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.605
+     ],
+     [
+      "Marimba, xylophone",
+      0.095
+     ],
+     [
+      "Glockenspiel",
+      0.08
+     ],
+     [
+      "Jingle, tinkle",
+      0.061
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~57 Hz (Bb1) (attack 36 ms). Music (AudioSet Music 0.61). Unvalidated hints - genre: cheerful ukulele music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), romantic music (z +2.9). Sounds most like: a music box melody (z +3.4), a glockenspiel run (z +2.4), a kalimba note (z +2.4) [clear reading]. AudioSet: Music 0.60, Marimba, xylophone 0.10, Glockenspiel 0.08. peak -0.4 dBFS, -12.2 LUFS, brightness 834 Hz, bandwidth 12.9 kHz, noise floor -19 dBFS, side/mid -5 dB."
+   },
+   {
+    "t": 17.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 3.93,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.001
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.555
+     ],
+     [
+      "Musical instrument",
+      0.258
+     ],
+     [
+      "Wind instrument, woodwind instrument",
+      0.201
+     ],
+     [
+      "Harp",
+      0.166
+     ],
+     [
+      "Pizzicato",
+      0.107
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~70 Hz (C#2) (attack 37 ms). Music (AudioSet Music 0.55). Unvalidated hints - genre: cheerful ukulele music (z +2.6), classical string quartet (z +2.5); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +3.3), romantic music (z +3.2). Sounds most like: a sustained glass harp tone (z +2.6), a music box melody (z +1.5), wind chimes (z +1.5) [plausible reading]. Other readings: ice cubes in a glass (water, z +1.0), a quiet countryside morning (ambience, z +1.0). AudioSet: Music 0.56, Musical instrument 0.26, Wind instrument, woodwind instrument 0.20. peak -2.6 dBFS, -17.7 LUFS, brightness 810 Hz, bandwidth 16.3 kHz, noise floor -26 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 20.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.82,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.783
+     ],
+     [
+      "Ringtone",
+      0.089
+     ],
+     [
+      "Video game music",
+      0.074
+     ],
+     [
+      "Background music",
+      0.052
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~114 Hz (Bb2) (attack 249 ms). Music (AudioSet Music 0.78). Unvalidated hints - genre: cheerful ukulele music (z +2.8), inspirational corporate background music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +3.0), sad and melancholic music (z +2.8). Sounds most like: a music box melody (z +2.8), a sustained glass harp tone (z +1.7), a glockenspiel run (z +1.6) [plausible reading]. Other readings: a success chime (ui, z +1.6), a finger squeaking on glass (foley, z +1.4). AudioSet: Music 0.78, Ringtone 0.09, Video game music 0.07. peak -0.2 dBFS, -10.4 LUFS, brightness 1.1 kHz, bandwidth 16.3 kHz, noise floor -19 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 22.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.55,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.67
+     ],
+     [
+      "Musical instrument",
+      0.297
+     ],
+     [
+      "Violin, fiddle",
+      0.291
+     ],
+     [
+      "Pizzicato",
+      0.079
+     ],
+     [
+      "Bowed string instrument",
+      0.063
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~110 Hz (A2) (attack 190 ms). Music (AudioSet Music 0.67). Unvalidated hints - genre: cheerful ukulele music (z +2.7), playful children's piano music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +3.1), sad and melancholic music (z +3.0). Sounds most like: a music box melody (z +2.6), a finger squeaking on glass (z +2.2), a sustained glass harp tone (z +2.0) [plausible reading]. AudioSet: Music 0.67, Musical instrument 0.30, Violin, fiddle 0.29. peak -2.1 dBFS, -11.1 LUFS, brightness 1.0 kHz, bandwidth 16.3 kHz, noise floor -17 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 25.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.81,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.625
+     ],
+     [
+      "Musical instrument",
+      0.124
+     ],
+     [
+      "Wind instrument, woodwind instrument",
+      0.094
+     ],
+     [
+      "Ice cream truck, ice cream van",
+      0.066
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~89 Hz (F2) (attack 254 ms). Music (AudioSet Music 0.63). Unvalidated hints - genre: cheerful ukulele music (z +3.2), playful children's piano music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.8), uplifting and hopeful music (z +2.8). Sounds most like: a music box melody (z +3.0), a sustained glass harp tone (z +2.0), a finger squeaking on glass (z +1.9) [clear reading]. AudioSet: Music 0.62, Musical instrument 0.12, Wind instrument, woodwind instrument 0.09. peak -0.7 dBFS, -10.7 LUFS, brightness 1.0 kHz, bandwidth 12.9 kHz, noise floor -16 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 27.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.82,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.74
+     ],
+     [
+      "Ringtone",
+      0.064
+     ],
+     [
+      "Background music",
+      0.059
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~52 Hz (Ab1) (attack 107 ms). Music (AudioSet Music 0.74). Unvalidated hints - genre: cheerful ukulele music (z +2.7), jazz music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.7), sad and melancholic music (z +2.7). Sounds most like: a sustained glass harp tone (z +2.6), a kalimba note (z +2.3), a finger squeaking on glass (z +1.9) [plausible reading]. AudioSet: Music 0.74, Ringtone 0.06, Background music 0.06. peak -0.2 dBFS, -10.6 LUFS, brightness 857 Hz, bandwidth 10.2 kHz, noise floor -17 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 30.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.79,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.661
+     ],
+     [
+      "Ice cream truck, ice cream van",
+      0.166
+     ],
+     [
+      "Musical instrument",
+      0.129
+     ],
+     [
+      "Plucked string instrument",
+      0.053
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~82 Hz (E2) (attack 17 ms). Music (AudioSet Music 0.66). Unvalidated hints - genre: cheerful ukulele music (z +3.1); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.8), sad and melancholic music (z +2.4). Sounds most like: a music box melody (z +2.6), a sustained glass harp tone (z +1.9), a glockenspiel run (z +1.8) [plausible reading]. AudioSet: Music 0.66, Ice cream truck, ice cream van 0.17, Musical instrument 0.13. peak -0.2 dBFS, -9.6 LUFS, brightness 1.1 kHz, bandwidth 16.3 kHz, noise floor -16 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 32.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.72,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.674
+     ],
+     [
+      "Musical instrument",
+      0.216
+     ],
+     [
+      "Clarinet",
+      0.177
+     ],
+     [
+      "Wind instrument, woodwind instrument",
+      0.131
+     ],
+     [
+      "Flute",
+      0.059
+     ]
+    ],
+    "summary": "2.50 s busy, 4.4 onsets/s, tonal, pitch ~93 Hz (F#2) (attack 240 ms). Music (AudioSet Music 0.67). Unvalidated hints - genre: cheerful ukulele music (z +2.5), playful children's piano music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), romantic music (z +2.9). Sounds most like: a music box melody (z +3.2), a glockenspiel run (z +2.3), a sustained glass harp tone (z +2.0) [clear reading]. Other readings: a success chime (ui, z +1.7). AudioSet: Music 0.67, Musical instrument 0.22, Clarinet 0.18. peak -0.2 dBFS, -11.0 LUFS, brightness 864 Hz, bandwidth 12.9 kHz, noise floor -16 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 35.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.19,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.657
+     ],
+     [
+      "Musical instrument",
+      0.083
+     ],
+     [
+      "Ding",
+      0.06
+     ],
+     [
+      "Jingle, tinkle",
+      0.056
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~70 Hz (C#2) (attack 0 ms). Music (AudioSet Music 0.66). Unvalidated hints - genre: cheerful ukulele music (z +2.5), playful children's piano music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +3.1), romantic music (z +3.0). Sounds most like: a music box melody (z +3.1), a glockenspiel run (z +1.8), a success chime (z +1.7) [clear reading]. AudioSet: Music 0.66, Musical instrument 0.08, Ding 0.06. peak -0.3 dBFS, -10.6 LUFS, brightness 948 Hz, bandwidth 12.9 kHz, noise floor -16 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 37.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.78,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.621
+     ],
+     [
+      "Musical instrument",
+      0.097
+     ],
+     [
+      "Video game music",
+      0.051
+     ],
+     [
+      "Ringtone",
+      0.05
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~78 Hz (Eb2) (attack 36 ms). Music (AudioSet Music 0.62). Unvalidated hints - genre: cheerful ukulele music (z +2.9); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.7), romantic music (z +2.6). Sounds most like: a music box melody (z +3.0), a sustained glass harp tone (z +2.0), a glockenspiel run (z +1.9) [clear reading]. Other readings: a success chime (ui, z +1.6). AudioSet: Music 0.62, Musical instrument 0.10, Video game music 0.05. peak -0.2 dBFS, -10.3 LUFS, brightness 1.0 kHz, bandwidth 12.9 kHz, noise floor -18 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 40.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 2.74,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.001
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.613
+     ],
+     [
+      "Musical instrument",
+      0.118
+     ],
+     [
+      "Marimba, xylophone",
+      0.102
+     ],
+     [
+      "Glockenspiel",
+      0.086
+     ],
+     [
+      "Jingle, tinkle",
+      0.077
+     ]
+    ],
+    "summary": "2.50 s busy, 6.0 onsets/s, tonal, pitch ~124 Hz (B2) (attack 98 ms). Music (AudioSet Music 0.61). Unvalidated hints - genre: playful children's piano music (z +2.8), cheerful ukulele music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): uplifting and hopeful music (z +2.3), mysterious music (z +2.2). Sounds most like: a music box melody (z +2.9), a glockenspiel run (z +2.2), a sustained glass harp tone (z +1.8) [plausible reading]. Other readings: a success chime (ui, z +1.3), ice cubes in a glass (water, z +1.3). AudioSet: Music 0.61, Musical instrument 0.12, Marimba, xylophone 0.10. peak -0.2 dBFS, -10.2 LUFS, brightness 1.1 kHz, bandwidth 12.9 kHz, noise floor -17 dBFS, side/mid -5 dB."
+   },
+   {
+    "t": 42.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 2.95,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.57
+     ],
+     [
+      "Musical instrument",
+      0.099
+     ],
+     [
+      "Flute",
+      0.077
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~104 Hz (Ab2) (attack 184 ms). Music (AudioSet Music 0.57). Unvalidated hints - genre: cheerful ukulele music (z +2.5), chiptune video game music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.3), sad and melancholic music (z +2.2). Sounds most like: a music box melody (z +3.1), a glockenspiel run (z +2.2), a sustained glass harp tone (z +2.2) [clear reading]. Other readings: a success chime (ui, z +1.6). AudioSet: Music 0.57, Musical instrument 0.10, Flute 0.08. peak -0.1 dBFS, -7.6 LUFS, brightness 1.3 kHz, bandwidth 12.9 kHz, noise floor -16 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 45.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 2.96,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.005
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.714
+     ],
+     [
+      "Musical instrument",
+      0.124
+     ],
+     [
+      "Flute",
+      0.121
+     ]
+    ],
+    "summary": "2.50 s busy, 4.4 onsets/s, tonal, pitch ~123 Hz (B2) (attack 153 ms). Music (AudioSet Music 0.71). Unvalidated hints - genre: classical string quartet (z +3.0), cheerful ukulele music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +2.8), romantic music (z +2.8). Sounds most like: a music box melody (z +2.4), a sustained glass harp tone (z +1.9), a finger squeaking on glass (z +1.5) [weak reading]. Other readings: a success chime (ui, z +1.1). AudioSet: Music 0.71, Musical instrument 0.12, Flute 0.12. peak -0.2 dBFS, -8.0 LUFS, brightness 1.2 kHz, bandwidth 12.9 kHz, noise floor -15 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 47.5,
+    "vocal_label": 0.072,
+    "vocal_top": [
+     [
+      "Speech",
+      0.072
+     ]
+    ],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.65,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.532
+     ],
+     [
+      "Musical instrument",
+      0.174
+     ],
+     [
+      "Violin, fiddle",
+      0.102
+     ],
+     [
+      "Speech",
+      0.072
+     ],
+     [
+      "Flute",
+      0.056
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~93 Hz (F#2) (attack 30 ms). Music (AudioSet Music 0.53). Unvalidated hints - genre: cheerful ukulele music (z +3.3), playful children's piano music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.5). Sounds most like: a music box melody (z +2.9), a sustained glass harp tone (z +2.4), a glockenspiel run (z +2.2) [plausible reading]. Other readings: ice cubes in a glass (water, z +1.5). AudioSet: Music 0.53, Musical instrument 0.17, Violin, fiddle 0.10. peak -2.9 dBFS, -13.0 LUFS, brightness 1.1 kHz, bandwidth 16.3 kHz, noise floor -20 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 50.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.99,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.534
+     ],
+     [
+      "Flute",
+      0.211
+     ],
+     [
+      "Musical instrument",
+      0.16
+     ],
+     [
+      "Wind instrument, woodwind instrument",
+      0.077
+     ],
+     [
+      "Ringtone",
+      0.059
+     ]
+    ],
+    "summary": "2.50 s busy, 6.0 onsets/s, tonal, pitch ~91 Hz (F#2) (attack 94 ms). Music (AudioSet Music 0.53). Unvalidated hints - genre: cheerful ukulele music (z +3.7), playful children's piano music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.6). Sounds most like: a music box melody (z +2.7), a sustained glass harp tone (z +2.3), a kalimba note (z +2.0) [plausible reading]. AudioSet: Music 0.53, Flute 0.21, Musical instrument 0.16. peak -1.3 dBFS, -11.0 LUFS, brightness 1.1 kHz, bandwidth 16.3 kHz, noise floor -18 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 52.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.77,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.606
+     ],
+     [
+      "Musical instrument",
+      0.149
+     ],
+     [
+      "Marimba, xylophone",
+      0.116
+     ],
+     [
+      "Glockenspiel",
+      0.111
+     ],
+     [
+      "Mallet percussion",
+      0.08
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~79 Hz (Eb2) (attack 205 ms). Music (AudioSet Music 0.61). Unvalidated hints - genre: cheerful ukulele music (z +3.3), classical string quartet (z +2.4); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.8), warm and cozy music (z +2.4). Sounds most like: a music box melody (z +2.2), a sustained glass harp tone (z +1.9), a kalimba note (z +1.6) [weak reading]. Other readings: ice cubes in a glass (water, z +1.3). AudioSet: Music 0.61, Musical instrument 0.15, Marimba, xylophone 0.12. peak -0.2 dBFS, -10.6 LUFS, brightness 803 Hz, bandwidth 10.2 kHz, noise floor -18 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 55.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.75,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.597
+     ],
+     [
+      "Musical instrument",
+      0.134
+     ],
+     [
+      "Ringtone",
+      0.128
+     ],
+     [
+      "Plucked string instrument",
+      0.058
+     ]
+    ],
+    "summary": "2.50 s busy, 6.0 onsets/s, tonal, pitch ~93 Hz (F#2) (attack 8 ms). Music (AudioSet Music 0.60). Unvalidated hints - genre: cheerful ukulele music (z +3.6), playful children's piano music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): romantic music (z +2.6), uplifting and hopeful music (z +2.4). Sounds most like: a music box melody (z +3.0), a glockenspiel run (z +2.4), a magic sparkle chime (z +2.0) [clear reading]. Other readings: a success chime (ui, z +1.8). AudioSet: Music 0.60, Musical instrument 0.13, Ringtone 0.13. peak -1.5 dBFS, -11.8 LUFS, brightness 1.0 kHz, bandwidth 12.9 kHz, noise floor -18 dBFS, side/mid -7 dB."
+   },
+   {
+    "t": 57.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 1.0,
+     "z": 3.97,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.0
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.0
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.45
+     ],
+     [
+      "Musical instrument",
+      0.107
+     ],
+     [
+      "Harp",
+      0.083
+     ],
+     [
+      "Pizzicato",
+      0.069
+     ],
+     [
+      "Marimba, xylophone",
+      0.05
+     ]
+    ],
+    "summary": "2.50 s busy, 6.4 onsets/s, tonal, pitch ~93 Hz (F#2) (attack 295 ms). Sounds most like: a sustained glass harp tone (z +2.7), a music box melody (z +2.5), a glockenspiel run (z +1.7) [plausible reading]. Unvalidated hint: a ukulele (z +3.6). AudioSet: Music 0.45, Musical instrument 0.11, Harp 0.08. peak -0.2 dBFS, -12.0 LUFS, brightness 1.0 kHz, bandwidth 10.2 kHz, noise floor -20 dBFS, side/mid -6 dB."
+   },
+   {
+    "t": 60.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.977,
+     "z": 1.93,
+     "alts": [
+      [
+       "a folk song with a woman singing softly",
+       0.014
+      ],
+      [
+       "a choir singing",
+       0.0
+      ],
+      [
+       "a person humming a tune",
+       0.009
+      ],
+      [
+       "a man singing with a guitar",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.39
+     ],
+     [
+      "Musical instrument",
+      0.276
+     ],
+     [
+      "Brass instrument",
+      0.105
+     ],
+     [
+      "Clarinet",
+      0.095
+     ],
+     [
+      "Violin, fiddle",
+      0.091
+     ]
+    ],
+    "summary": "2.50 s busy, 6.8 onsets/s, tonal, pitch ~741 Hz (F#5) (attack 0 ms, decays in 2.3 s). Sounds most like: a sustained glass harp tone (z +4.5), a wine glass ring (z +3.9), a singing bowl (z +3.9) [clear reading]. Other readings: a kettle whistling (everyday, z +3.0). AudioSet: Music 0.39, Musical instrument 0.28, Brass instrument 0.10. peak -11.4 dBFS, -19.9 LUFS, brightness 1.2 kHz, bandwidth 6.5 kHz, noise floor -47 dBFS, side/mid -16 dB."
+   }
+  ],
+  "find_10s": {
+   "summary": "Best moments for 'a gentle music box and celesta melody over a nylon-string guitar waltz' in T1.mp3 (read as either a one-shot or a continuous sound; searched all 64.4 s: 12 windows of ~10.0 s + 48 onset-based candidates (two stages: events inside the 6 best windows)): 0:05.00-0:15.00 (10.00 s window, z +4.4 strong); 0:50.00-1:00.00 (10.00 s window, z +3.9 strong); 0:15.00-0:25.00 (10.00 s window, z +3.6 strong); 0:35.00-0:45.00 (10.00 s window, z +3.6 strong); 0:25.00-0:35.00 (10.00 s window, z +3.4 strong). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are plain stretches: crossfade them; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-stitch/claude-youtube/stitch-test/audio/score/T1.mp3",
+   "query": "a gentle music box and celesta melody over a nylon-string guitar waltz",
+   "query_kind": "either",
+   "query_kind_score": -0.261,
+   "duration": 64.392,
+   "n_candidates": 60,
+   "n_windows": 12,
+   "n_events": 48,
+   "segments": [
+    {
+     "start": 5.0,
+     "end": 15.0,
+     "duration": 10.0,
+     "score": 4.41,
+     "z": 4.41,
+     "cosine": 0.345,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -1.7,
+     "head_db": -20.2,
+     "tail_db": -5.4,
+     "cut": ""
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "duration": 10.0,
+     "score": 3.9,
+     "z": 3.9,
+     "cosine": 0.35,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -9.6,
+     "tail_db": -12.0,
+     "cut": ""
+    },
+    {
+     "start": 15.0,
+     "end": 25.0,
+     "duration": 10.0,
+     "score": 3.68,
+     "z": 3.68,
+     "cosine": 0.325,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -12.2,
+     "tail_db": -6.6,
+     "cut": ""
+    },
+    {
+     "start": 35.0,
+     "end": 45.0,
+     "duration": 10.0,
+     "score": 3.65,
+     "z": 3.65,
+     "cosine": 0.34,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.1,
+     "head_db": -3.7,
+     "tail_db": -2.1,
+     "cut": ""
+    },
+    {
+     "start": 25.0,
+     "end": 35.0,
+     "duration": 10.0,
+     "score": 3.43,
+     "z": 3.43,
+     "cosine": 0.304,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -9.5,
+     "tail_db": -0.1,
+     "cut": ""
+    }
+   ]
+  },
+  "find_ending_4s": {
+   "summary": "Best moments for 'a soft final chord of a gentle folk waltz ringing out to silence' in T1.mp3 (read as a one-shot query; searched all 64.4 s: 32 windows of ~4.0 s (edges snapped to the sound) + 48 onset-based candidates (two stages: events inside the 6 best windows)): 0:18.36-0:20.32 (1.95 s event, z +2.6 plausible, head cut, tail cut); 0:28.00-0:32.12 (4.12 s window, z +2.4 weak, head cut, tail cut); 0:22.00-0:26.14 (4.13 s window, z +2.3 weak, head cut, tail cut). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are snapped to the sound; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-stitch/claude-youtube/stitch-test/audio/score/T1.mp3",
+   "query": "a soft final chord of a gentle folk waltz ringing out to silence",
+   "query_kind": "event",
+   "query_kind_score": -0.074,
+   "duration": 64.392,
+   "n_candidates": 80,
+   "n_windows": 32,
+   "n_events": 48,
+   "segments": [
+    {
+     "start": 18.365,
+     "end": 20.315,
+     "duration": 1.95,
+     "score": 2.13,
+     "z": 2.63,
+     "cosine": 0.268,
+     "verdict": "plausible",
+     "kind": "event",
+     "peak_dbfs": -6.5,
+     "head_db": -11.5,
+     "tail_db": -3.5,
+     "cut": "head cut, tail cut"
+    },
+    {
+     "start": 28.0,
+     "end": 32.125,
+     "duration": 4.125,
+     "score": 1.9,
+     "z": 2.4,
+     "cosine": 0.3,
+     "verdict": "weak",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -4.9,
+     "tail_db": -6.5,
+     "cut": "head cut, tail cut"
+    },
+    {
+     "start": 22.0,
+     "end": 26.135,
+     "duration": 4.135,
+     "score": 1.89,
+     "z": 2.39,
+     "cosine": 0.319,
+     "verdict": "weak",
+     "kind": "window",
+     "peak_dbfs": -0.7,
+     "head_db": -4.7,
+     "tail_db": -2.4,
+     "cut": "head cut, tail cut"
+    }
+   ]
+  }
+ }
+}
