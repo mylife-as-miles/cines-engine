@@ -78,13 +78,15 @@ Read the balance just before the call. If the session's worker restarts, check t
 
 After the call, read the job back from the account's list (`show_generations`, `size: 1`, `only_completed: false`) before you say how it was sent. The service's answer to a first-frame submission has listed the frame under `reference_images`; the job itself had it as `start_image`, and the take opened on it.
 
-**The three ways in, and what is known of each here.**
+**The ways in, and what is known of each here** (this table is The Weight of Heaven's; TWELVE, The D-Word and My Name Is Oren later used reference images, a video reference and an audio reference: see the cross-film table at the end of `.claude/skills/cines-engine/references/ai-film-twelve.md`).
 
 | Way in | Used here | What it did |
 | --- | --- | --- |
 | First frame, no last frame | five takes | Holds the picture the author approved and leaves everything in it free to move. This is the one the method rests on |
 | First and last frame | one take | Given two frames that differed in one thing (ten gunports shut, then open), it did that thing in order, bow to stern, close to the written times. But whatever is the same in both frames does not move: the sky was the same pixels in both, and the author said it felt like "pictures" |
-| Reference images, no first frame | **never sent** | Packaged once beside a first-frame version of the same shot (`prompts/sent/Q14B_v3_reference.txt`); the author chose the first frame. Untried: only the words would hold the approved picture. If it is ever used, the reference must be a still made for the shot, not the raw sheets |
+| Reference images, no first frame | not sent on this film | Packaged once beside a first-frame version of the same shot (`prompts/sent/Q14B_v3_reference.txt`); the author chose the first frame. Sent later on other films: TWELVE's singing test, C5 and take 5; The D-Word's T01 (three references, four lines word for word, in sync) and intro (ten); Oren's dialogue. Given raw sheets for six shots at once, Oren's close-ups invented their own places and light: a still made for the shot holds better than the raw sheets |
+| Video reference | not on this film | A remake, never an upscale (TWELVE takes 1 and 2: in time, but a ghost, a new grade, invented shots after about 18 s; The D-Word: kept the reference's off-model cast). 30 s at most (30.04 s failed, uncharged) |
+| Audio reference | not on this film | Holds the voice (Oren: median pitch within 6 Hz); say in the prompt that it is the voice only |
 
 ## 6. Checking a take
 
@@ -99,7 +101,7 @@ Measure, then look, then say what came back beside what was asked.
 
 ## 7. Finishing a take here
 
-- **25 frames a second into a 24-frame film:** show every frame at 24 a second (each take runs 4 % longer) and slow its sound by the same 4 %. Nothing is dropped.
+- **25 frames a second into a 24-frame film:** a wordless take can show every frame at 24 a second (each take runs 4 % longer) with its sound slowed by the same 4 %, nothing dropped. A take with speech goes to 24 fps by dropping frames (`fps=24`), which keeps the words at their own speed and in sync (TWELVE, The D-Word).
 - **Lay in what the model should not be trusted with.** A light that must flash on cue is added afterwards on the take's own frames, timed to the action the take gave (Q14's lamp: `tools/lamp_q14e.py`). A light is far easier to add to 130 frames than to paint out of them.
 - **Mend by editing** when the fault is small and local: two stray ships painted out of a sky; a still sky made to drift.
 - **Sound.** The author prefers effects made here (local Stable Audio, the film's own sound foundry) to the model's own. Treat the take's sound as a guide track, and say plainly which sounds in a cut are still the model's. One exception so far, at the author's word: the take's own chalk, which was in time and read as chalk when no made sound did.
