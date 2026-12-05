@@ -1,0 +1,888 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stitch Test: style frames and ident</title>
+<style>html,body{margin:0;background:#1b1a19}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Stitch Test, Look page (Look agent). Modes: sf1 (title card), sf2 (kitchen), sf3 (garden path), ident (10 s test).
+// Contract (canvas_render.js): canvas #c 1920x1080, window.draw(mode, t), window.READY.
+// For tools/shoot.js: open with ?mode=sf2&t=0 and it draws, then sets window.FRAME_READY.
+// Kits (kit/stitch.js, kit/stitch_people.js, kit/stitch_world.js) are loaded in order; anything missing falls back
+// to the stand-in layer below (LS), so the page always renders.
+window.READY = false;
+window.KITS = new Promise(res => {
+  const files = ['../kit/stitch.js', '../kit/stitch_people.js', '../kit/stitch_world.js'];
+  let n = files.length;
+  for (const f of files) {
+    const s = document.createElement('script'); s.src = f; s.async = false;
+    s.onload = s.onerror = () => { if (--n === 0) res(); };
+    document.head.appendChild(s);
+  }
+});
+</script>
+<script>
+'use strict';
+const W = 1920, H = 1080, FPS_STEP = 12;
+const FABRIC_TONE = [238, 233, 219]; // warm off-white linen
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+// ---------------------------------------------------------------- utilities
+function mk(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+function mb32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hs() { let h = 2166136261 >>> 0; for (const x of arguments) { const s = String(x); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } h ^= 255; h = Math.imul(h, 16777619) >>> 0; } return h; }
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const D2R = Math.PI / 180;
+function hex(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+const mix = (c, d, k) => [c[0] + (d[0] - c[0]) * k, c[1] + (d[1] - c[1]) * k, c[2] + (d[2] - c[2]) * k];
+const WHITE = [255, 250, 238];
+
+// The palette: small and warm. Brick, rose, mustard, leaf, ink, cream; sky blue now and then.
+const P = {
+  linen: hex('#efe9da'),
+  ink: hex('#221d1d'),
+  brick: hex('#a53c30'), wine: hex('#7f2b2b'),
+  rose: hex('#dc8885'), blush: hex('#eeb3a8'),
+  mustard: hex('#d9a52c'), straw: hex('#ecc95e'),
+  leaf: hex('#5f9a5d'), moss: hex('#3e7650'),
+  sky: hex('#8fb3cc'),
+  cream: hex('#f7f0e2'),
+};
+
+// ---------------------------------------------------------------- geometry
+function arc(cx, cy, rx, ry, a0, a1, n) { n = n || Math.max(6, Math.ceil(Math.abs(a1 - a0) / 5)); const o = []; for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * D2R; o.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); } return o; }
+function bez(p0, p1, p2, p3, n = 16) { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]); } return o; }
+function cr(pts, closed = false, n = 8) {
+  const o = [], N = pts.length, g = i => closed ? pts[(i % N + N) % N] : pts[Math.max(0, Math.min(N - 1, i))];
+  const segs = closed ? N : N - 1;
+  for (let i = 0; i < segs; i++) {
+    const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+    for (let j = 0; j < n; j++) {
+      const t = j / n, t2 = t * t, t3 = t2 * t, f = k => 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3);
+      o.push([f(0), f(1)]);
+    }
+  }
+  if (!closed) o.push(pts[N - 1]);
+  return o;
+}
+function J(...parts) { const o = []; for (const p of parts) for (const q of p) { const l = o[o.length - 1]; if (!l || Math.hypot(l[0] - q[0], l[1] - q[1]) > 1e-3) o.push(q); } return o; }
+function T(pts, dx, dy, s = 1, sy) { sy = sy ?? s; return pts.map(p => [dx + p[0] * s, dy + p[1] * sy]); }
+function rect(x, y, w, h) { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
+function closed(p) { return p.concat([p[0]]); }
+function line(...xy) { const o = []; for (let i = 0; i < xy.length; i += 2) o.push([xy[i], xy[i + 1]]); return o; }
+function dens(pts) { const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, cum, L: cum[cum.length - 1] }; }
+function at(d, s) {
+  s = clamp(s, 0, d.L); let lo = 0, hi = d.cum.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (d.cum[m] <= s) lo = m; else hi = m; }
+  const a = d.pts[lo], b = d.pts[hi], sl = (d.cum[hi] - d.cum[lo]) || 1, t = (s - d.cum[lo]) / sl;
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (b[0] - a[0]) / sl, (b[1] - a[1]) / sl];
+}
+function ik(H, A, l1, l2, dir) {
+  const dx = A[0] - H[0], dy = A[1] - H[1]; let d = Math.hypot(dx, dy); d = Math.min(d, l1 + l2 - 0.01);
+  const a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), b = Math.atan2(dy, dx) - dir * a;
+  return [H[0] + l1 * Math.cos(b), H[1] + l1 * Math.sin(b)];
+}
+
+// ---------------------------------------------------------------- fabric (cached; it never moves)
+let FABRIC = null;
+function makeFabric(seed) {
+  const c = mk(W, H), g = c.getContext('2d'), img = g.createImageData(W, H), d = img.data, R = mb32(seed);
+  const threads = N => {
+    const idx = new Int32Array(N), u = new Float32Array(N), sl = []; let pos = 0, i = 0;
+    while (pos < N) {
+      const w = 2.5 + R() * 1.5 + (R() < 0.05 ? 1.8 : 0);
+      sl.push(0.88 + R() * 0.22 - (R() < 0.08 ? 0.14 : 0));
+      const s = Math.round(pos), e = Math.min(N, Math.round(pos + w));
+      for (let x = s; x < e; x++) { idx[x] = i; u[x] = (x - pos + 0.5) / w; }
+      pos += w; i++;
+    }
+    return { idx, u, sl: Float32Array.from(sl) };
+  };
+  const X = threads(W), Y = threads(H);
+  const wobX = new Int8Array(H), wobY = new Int8Array(W);
+  let ph = R() * 6;
+  for (let y = 0; y < H; y++) wobX[y] = Math.round(1.3 * Math.sin(y * 0.011 + ph) + 0.8 * Math.sin(y * 0.047 + ph * 2));
+  ph = R() * 6;
+  for (let x = 0; x < W; x++) wobY[x] = Math.round(1.3 * Math.sin(x * 0.009 + ph) + 0.8 * Math.sin(x * 0.053 + ph * 3));
+  const b = P.linen;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const xx = clamp(x + wobX[y], 0, W - 1), yy = clamp(y + wobY[x], 0, H - 1);
+      const ix = X.idx[xx], iy = Y.idx[yy], ux = X.u[xx], vy = Y.u[yy];
+      const top = (ix + iy) & 1;
+      const sh = top ? Math.pow(Math.sin(Math.PI * ux), 0.7) * X.sl[ix] : Math.pow(Math.sin(Math.PI * vy), 0.7) * Y.sl[iy];
+      const v = 0.915 + 0.085 * sh;
+      const k = (y * W + x) * 4;
+      d[k] = b[0] * v; d[k + 1] = b[1] * v; d[k + 2] = b[2] * Math.pow(v, 1.15); d[k + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  // soft mottling at two scales
+  for (const [cw, a] of [[22, 0.05], [90, 0.05], [300, 0.06]]) {
+    const n = mk(Math.ceil(W / cw) + 1, Math.ceil(H / cw) + 1), ng = n.getContext('2d'), ni = ng.createImageData(n.width, n.height);
+    for (let i = 0; i < ni.data.length; i += 4) { const v = R() * 255; ni.data[i] = ni.data[i + 1] = ni.data[i + 2] = v; ni.data[i + 3] = 255; }
+    ng.putImageData(ni, 0, 0);
+    g.save(); g.globalAlpha = a; g.globalCompositeOperation = 'overlay'; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(n, 0, 0, n.width * cw, n.height * cw); g.restore();
+  }
+  // slubs: thicker, darker or lighter stretches of single threads
+  g.lineCap = 'round';
+  for (let i = 0; i < 520; i++) {
+    const horiz = R() < 0.5, x = R() * W, y = R() * H, L = 15 + R() * 110, dark = R() < 0.7;
+    g.strokeStyle = dark ? `rgba(150,128,96,${0.07 + R() * 0.10})` : `rgba(255,252,244,${0.25 + R() * 0.3})`;
+    g.lineWidth = 1.2 + R() * 1.8; g.beginPath();
+    if (horiz) { g.moveTo(x, y); g.lineTo(x + L, y + (R() - 0.5) * 2); } else { g.moveTo(x, y); g.lineTo(x + (R() - 0.5) * 2, y + L); }
+    g.stroke();
+  }
+  // tiny neps
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(120,100,75,${0.12 + R() * 0.2})`; g.beginPath(); g.arc(R() * W, R() * H, 0.7 + R() * 1.2, 0, 6.3); g.fill(); }
+  // warm, uneven light
+  const vg = g.createRadialGradient(W * 0.48, H * 0.45, H * 0.25, W * 0.5, H * 0.5, H * 1.05);
+  vg.addColorStop(0, 'rgba(255,250,235,0)'); vg.addColorStop(1, 'rgba(120,95,60,0.12)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  return c;
+}
+
+// ---------------------------------------------------------------- the stand-in stitch layer (LS)
+// Used for anything the kits do not (yet) provide. Every stitch is a thread: a shadow, a body and a sheen.
+function seg(g, x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+function thread(g, x1, y1, x2, y2, c, w, R, sheen = 1) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 0.001, ux = dx / L, uy = dy / L;
+  let nx = -uy, ny = ux; if (nx + ny > 0) { nx = -nx; ny = -ny; }
+  g.lineCap = 'round';
+  g.lineWidth = w + 0.8; g.strokeStyle = css(mul(c, 0.42), 0.24); seg(g, x1 + 0.7, y1 + 1.0, x2 + 0.7, y2 + 1.0);
+  g.lineWidth = w; g.strokeStyle = css(mul(c, 0.88 + 0.14 * R())); seg(g, x1, y1, x2, y2);
+  const e = Math.min(L * 0.3, w * 0.9), off = w * 0.16;
+  g.lineWidth = Math.max(0.7, w * 0.3); g.strokeStyle = css(mix(c, WHITE, 0.4), sheen * (0.22 + 0.28 * R()));
+  seg(g, x1 + ux * e + nx * off, y1 + uy * e + ny * off, x2 - ux * e + nx * off, y2 - uy * e + ny * off);
+}
+const MASK = new Map();
+function getMask(key, polys, rule = 'nonzero') {
+  let m = MASK.get(key); if (m) return m;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const p of polys) for (const q of p) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }
+  x0 = Math.floor(x0) - 2; y0 = Math.floor(y0) - 2; const w = Math.ceil(x1) - x0 + 3, h = Math.ceil(y1) - y0 + 3;
+  const c = mk(w, h), g = c.getContext('2d', { willReadFrequently: true });
+  g.translate(-x0, -y0); g.beginPath();
+  for (const p of polys) { g.moveTo(p[0][0], p[0][1]); for (const q of p) g.lineTo(q[0], q[1]); g.closePath(); }
+  g.fillStyle = 'rgb(70,46,26)'; g.fill(rule);
+  const id = g.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) a[i] = id[i * 4 + 3];
+  const sc = mk(w + 24, h + 24), sg = sc.getContext('2d'); sg.filter = 'blur(2.4px)'; sg.drawImage(c, 12, 12);
+  m = { x0, y0, w, h, a, sh: sc }; MASK.set(key, m); return m;
+}
+const LS = {
+  // satin fill: parallel threads across the shape at `angle`, uneven ends, small gaps; stripes = bands of thread colours
+  satin(g, o, R, p = 1) {
+    const m = getMask(o.id, o.polys, o.rule); if (p <= 0) return;
+    g.globalAlpha = (o.shadow ?? 0.34) * clamp(p * 2); g.drawImage(m.sh, m.x0 - 12 + 1.8, m.y0 - 12 + 2.6); g.globalAlpha = 1;
+    const a = (o.angle || 0) * D2R, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
+    let n0 = 1e9, n1 = -1e9, d0 = 1e9, d1 = -1e9;
+    for (const q of [[0, 0], [m.w, 0], [0, m.h], [m.w, m.h]]) { const kn = q[0] * nx + q[1] * ny, kd = q[0] * dx + q[1] * dy; n0 = Math.min(n0, kn); n1 = Math.max(n1, kn); d0 = Math.min(d0, kd); d1 = Math.max(d1, kd); }
+    const sp = o.sp || 3.4, tw = o.tw || sp * 1.5, edge = o.edge ?? 1.6, maxLen = o.maxLen || 150, band = o.band || 3;
+    const ks = []; for (let k = n0 + R() * sp; k < n1; k += sp * (0.8 + 0.4 * R()) + (R() < 0.025 ? sp * 0.8 : 0)) ks.push(k);
+    const lim = p * ks.length;
+    for (let i = 0; i < ks.length && i < lim; i++) {
+      const part = Math.min(1, lim - i), k = ks[i], runs = []; let ins = false, s0 = 0;
+      for (let s = d0; s <= d1; s += 1) {
+        const x = nx * k + dx * s, y = ny * k + dy * s, xi = x | 0, yi = y | 0;
+        const v = xi >= 0 && yi >= 0 && xi < m.w && yi < m.h && m.a[yi * m.w + xi] > 127;
+        if (v !== ins) { if (v) s0 = s; else runs.push([s0, s]); ins = v; }
+      }
+      if (ins) runs.push([s0, d1]);
+      const c = o.stripes ? o.stripes[Math.floor(i / band) % o.stripes.length] : o.color;
+      for (const [r0, r1] of runs) {
+        if (r1 - r0 < 2) continue;
+        const e0 = r0 - (R() * edge * 1.6 - edge * 0.55); let e1 = r1 + (R() * edge * 1.6 - edge * 0.55);
+        if (part < 1) e1 = e0 + (e1 - e0) * part;
+        const Lr = e1 - e0, ns = Math.max(1, Math.ceil(Lr / maxLen));
+        let sa = e0;
+        for (let j = 0; j < ns; j++) {
+          const sb = j === ns - 1 ? e1 : e0 + Lr * (j + 1) / ns + ((i % 2) ? 0.2 : -0.2) * Lr / ns;
+          const w0 = (R() - 0.5) * 0.7, w1 = (R() - 0.5) * 0.7;
+          thread(g, m.x0 + nx * (k + w0) + dx * sa, m.y0 + ny * (k + w0) + dy * sa, m.x0 + nx * (k + w1) + dx * sb, m.y0 + ny * (k + w1) + dy * sb, c, tw, R, o.sheen ?? 1);
+          sa = sb - 0.5;
+        }
+      }
+    }
+  },
+  // satin column along a path (letters, limbs, stems): threads cross the path, slanted
+  column(g, o, R, p = 1) {
+    const d = dens(o.pts); if (d.L < 1 || p <= 0) return;
+    const sp = o.sp || 3.1, n = Math.max(2, Math.round(d.L / sp)), N = Math.min(n, Math.ceil(n * p));
+    const sl = (o.slant ?? 16) * D2R, cs = Math.cos(sl), sn = Math.sin(sl), tw = o.tw || sp * 1.5;
+    g.save(); g.lineCap = 'butt'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(60,40,22,0.10)'; g.lineWidth = o.hw * 2 + 1;
+    g.beginPath(); const q0 = at(d, 0); g.moveTo(q0[0] + 1.8, q0[1] + 2.6);
+    for (let s = 0; s <= d.L * N / n; s += 4) { const q = at(d, s); g.lineTo(q[0] + 1.8, q[1] + 2.6); } g.stroke(); g.restore();
+    for (let i = 0; i <= N; i++) {
+      const s = clamp(i * d.L / n + (R() - 0.5) * 0.7, 0, d.L), q = at(d, s);
+      const nx = -q[3], ny = q[2], rx = nx * cs - ny * sn, ry = nx * sn + ny * cs;
+      const hw = o.hw * (0.95 + 0.1 * R()), e0 = hw + (R() - 0.4) * 1.5, e1 = hw + (R() - 0.4) * 1.5;
+      const c = o.stripes ? o.stripes[Math.floor(i / (o.band || 3)) % o.stripes.length] : o.color;
+      thread(g, q[0] - rx * e0, q[1] - ry * e0, q[0] + rx * e1, q[1] + ry * e1, c, tw, R);
+    }
+  },
+  back(g, o, R, p = 1) {
+    const d = dens(o.pts); if (d.L < 1 || p <= 0) return;
+    const len = o.len || 11, w = o.w || 3, gap = o.gap ?? 1.4, n = Math.max(1, Math.round(d.L / len)), sl = d.L / n, N = Math.ceil(n * p - 1e-9);
+    for (let i = 0; i < N; i++) {
+      const a = at(d, i * sl + gap / 2 + (R() - 0.5) * 0.8), b = at(d, (i + 1) * sl - gap / 2 + (R() - 0.5) * 0.8);
+      thread(g, a[0] + (R() - 0.5) * 0.9, a[1] + (R() - 0.5) * 0.9, b[0] + (R() - 0.5) * 0.9, b[1] + (R() - 0.5) * 0.9, o.color, w, R);
+    }
+  },
+  stem(g, o, R, p = 1) {
+    const d = dens(o.pts); if (d.L < 1 || p <= 0) return;
+    const len = o.len || 13, w = o.w || 3, step = len * 0.5, N = Math.max(1, Math.floor((d.L - len * 0.4) / step) + 1), M = Math.ceil(N * p);
+    for (let i = 0; i < M; i++) {
+      const s = i * step, a = at(d, s), b = at(d, Math.min(d.L, s + len)), off = w * 0.42;
+      thread(g, a[0] - a[3] * off, a[1] + a[2] * off, b[0] + b[3] * off, b[1] - b[2] * off, o.color, w, R);
+    }
+  },
+  run(g, o, R, p = 1) {
+    const d = dens(o.pts); if (d.L < 1 || p <= 0) return;
+    const len = o.len || 10, gap = o.gap || 7, w = o.w || 2.6, tot = d.L * p;
+    for (let s = (o.phase || 0) + R() * 1.5; s < tot; s += len + gap * (0.8 + 0.4 * R())) {
+      const a = at(d, s), b = at(d, Math.min(d.L, s + len * (0.85 + 0.3 * R())));
+      thread(g, a[0] + (R() - 0.5), a[1] + (R() - 0.5), b[0] + (R() - 0.5), b[1] + (R() - 0.5), o.color, w, R);
+    }
+  },
+  knot(g, x, y, r, c, R) {
+    x += (R() - 0.5) * 0.9; y += (R() - 0.5) * 0.9;
+    g.fillStyle = css(mul(c, 0.3), 0.42); g.beginPath(); g.arc(x + 0.9, y + 1.2, r + 0.8, 0, 6.3); g.fill();
+    g.fillStyle = css(mul(c, 0.86 + 0.18 * R())); g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
+    g.lineCap = 'round'; g.strokeStyle = css(mix(c, WHITE, 0.45), 0.5); g.lineWidth = Math.max(0.8, r * 0.34);
+    const a0 = R() * 6.28; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(x, y, r * 0.55, a0 + k * 2.1, a0 + k * 2.1 + 1.3); g.stroke(); }
+  },
+  daisy(g, x, y, ang, L, wd, c, R) {
+    const a = ang * D2R + (R() - 0.5) * 0.14, cx = x + Math.cos(a) * L / 2, cy = y + Math.sin(a) * L / 2, lw = Math.max(2, wd * 0.36);
+    g.lineCap = 'round';
+    g.lineWidth = lw + 1.2; g.strokeStyle = css(mul(c, 0.32), 0.38); g.beginPath(); g.ellipse(cx + 0.8, cy + 1.1, L / 2, wd / 2, a, 0, 6.3); g.stroke();
+    g.lineWidth = lw; g.strokeStyle = css(mul(c, 0.86 + 0.18 * R())); g.beginPath(); g.ellipse(cx, cy, L / 2, wd / 2, a, 0, 6.3); g.stroke();
+    g.lineWidth = lw * 0.36; g.strokeStyle = css(mix(c, WHITE, 0.45), 0.5); g.beginPath(); g.ellipse(cx, cy, L / 2, wd / 2, a, 3.5, 5.7); g.stroke();
+    const tx = x + Math.cos(a) * L, ty = y + Math.sin(a) * L;
+    thread(g, tx - Math.cos(a) * 1.5, ty - Math.sin(a) * 1.5, tx + Math.cos(a) * 3.5, ty + Math.sin(a) * 3.5, c, lw, R);
+  },
+  patch(g, polys) { // fill with bare linen (so a moving figure's face hides what is behind it)
+    g.save(); g.beginPath(); for (const p of polys) { g.moveTo(p[0][0], p[0][1]); for (const q of p) g.lineTo(q[0], q[1]); g.closePath(); }
+    g.clip(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(FABRIC, 0, 0); g.restore();
+  },
+};
+
+// ---------------------------------------------------------------- lettering (single-stroke skeletons; x-height = 1, baseline 0, y down)
+const GL = (() => {
+  const L = line, A = arc, B = (a, b, c, d, e, f, g, h) => bez([a, b], [c, d], [e, f], [g, h], 14);
+  const bowl = (cx = 0.42) => A(cx, -0.5, 0.42, 0.5, -20, 340);
+  const G = {};
+  G.o = { w: .9, s: [A(.45, -.5, .45, .5, -90, 270)] };
+  G.c = { w: .82, s: [A(.45, -.5, .45, .5, -40, -320)] };
+  G.e = { w: .9, s: [J(L(.04, -.5, .9, -.5), A(.45, -.5, .45, .5, 0, -315))] };
+  G.a = { w: .92, s: [bowl(), L(.86, -1, .86, 0)] };
+  G.d = { w: .92, s: [bowl(), L(.86, -1.6, .86, 0)] };
+  G.g = { w: .92, s: [bowl(), J(L(.86, -1, .86, .22), B(.86, .22, .86, .6, .2, .62, .06, .36))] };
+  G.q = { w: .92, s: [bowl(), L(.86, -1, .86, .6)] };
+  G.b = { w: .94, s: [L(.06, -1.6, .06, 0), A(.5, -.5, .42, .5, 160, 520)] };
+  G.p = { w: .94, s: [L(.06, -1, .06, .6), A(.5, -.5, .42, .5, 160, 520)] };
+  G.s = { w: .86, s: [J(B(.78, -.86, .62, -1.04, .12, -1.02, .12, -.74), B(.12, -.74, .12, -.5, .78, -.52, .8, -.27), B(.8, -.27, .82, .02, .2, .06, .04, -.16))] };
+  G.m = { w: 1.14, s: [L(.06, -1, .06, 0), J(B(.06, -.62, .12, -.98, .55, -1.06, .57, -.66), L(.57, -.66, .57, 0)), J(B(.57, -.62, .63, -.98, 1.06, -1.06, 1.08, -.66), L(1.08, -.66, 1.08, 0))] };
+  G.n = { w: .76, s: [L(.06, -1, .06, 0), J(B(.06, -.62, .12, -.98, .68, -1.06, .7, -.62), L(.7, -.62, .7, 0))] };
+  G.h = { w: .76, s: [L(.06, -1.6, .06, 0), J(B(.06, -.62, .12, -.98, .68, -1.06, .7, -.62), L(.7, -.62, .7, 0))] };
+  G.u = { w: .78, s: [J(L(.06, -1, .06, -.36), B(.06, -.36, .06, .04, .68, .06, .72, -.36)), L(.72, -1, .72, 0)] };
+  G.l = { w: .4, s: [J(L(.12, -1.6, .12, -.22), B(.12, -.22, .12, -.02, .25, .02, .36, -.06))] };
+  G.i = { w: .2, s: [L(.1, -1, .1, 0)], d: [[.1, -1.38]] };
+  G.j = { w: .36, s: [J(L(.26, -1, .26, .28), B(.26, .28, .26, .6, -.05, .62, -.14, .42))], d: [[.26, -1.38]] };
+  G.t = { w: .62, s: [J(L(.28, -1.42, .28, -.22), B(.28, -.22, .28, -.02, .45, .02, .6, -.08)), L(.02, -1, .6, -1)] };
+  G.r = { w: .7, s: [L(.06, -1, .06, 0), B(.06, -.58, .12, -.95, .42, -1.06, .7, -.9)] };
+  G.f = { w: .6, s: [J(B(.64, -1.48, .5, -1.64, .2, -1.6, .2, -1.2), L(.2, -1.2, .2, 0)), L(0, -1, .56, -1)] };
+  G.k = { w: .74, s: [L(.06, -1.6, .06, 0), L(.68, -1, .08, -.4), L(.28, -.58, .72, 0)] };
+  G.v = { w: .8, s: [L(0, -1, .4, 0, .8, -1)] };
+  G.w = { w: 1.04, s: [L(0, -1, .24, 0, .52, -.74, .8, 0, 1.04, -1)] };
+  G.x = { w: .76, s: [L(0, -1, .76, 0), L(.76, -1, 0, 0)] };
+  G.y = { w: .84, s: [L(0, -1, .42, -.08), J(L(.84, -1, .38, .3), B(.38, .3, .3, .52, .16, .6, .02, .52))] };
+  G.z = { w: .76, s: [L(0, -1, .74, -1, 0, 0, .76, 0)] };
+  G[','] = { w: .25, s: [L(.12, -.1, .02, .2)] };
+  G['.'] = { w: .2, s: [], d: [[.08, -.06]] };
+  G["'"] = { w: .2, s: [L(.1, -1.55, .08, -1.2)] };
+  return G;
+})();
+function layoutText(str, x, y, xh, track = 0.3) {
+  let cx = x; const out = [];
+  for (const ch of str) {
+    const gd = GL[ch]; if (!gd) { cx += xh * 0.5; continue; }
+    out.push({ ch, strokes: gd.s.map(st => st.map(q => [cx + q[0] * xh, y + q[1] * xh])), dots: (gd.d || []).map(q => [cx + q[0] * xh, y + q[1] * xh]) });
+    cx += (gd.w + track) * xh;
+  }
+  return { glyphs: out, width: cx - x - track * xh };
+}
+
+// ---------------------------------------------------------------- the engine adapter: kits first, stand-ins otherwise
+// Every stitch goes through E. With kit/stitch.js present, E calls STITCH; the ident's draw-on (progress p < 1)
+// is done here: line stitches get a shortened path, fills are revealed thread by thread with a clip that sweeps
+// across the threads.
+const hexOf = c => Array.isArray(c) ? '#' + c.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('') : c;
+const HAS = n => !!(window.STITCH && typeof window.STITCH[n] === 'function');
+const TNOW = () => STEP / FPS_STEP;
+function subPath(pts, p) {
+  if (p >= 1) return pts;
+  const d = dens(pts), L = d.L * p, out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) { if (d.cum[i] <= L) out.push(pts[i]); else { const q = at(d, L); out.push([q[0], q[1]]); break; } }
+  return out;
+}
+function sweepClip(g, rings, angleDeg, p) {
+  const a = angleDeg * D2R, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
+  let n0 = 1e9, n1 = -1e9, d0 = 1e9, d1 = -1e9;
+  for (const r of rings) for (const q of r) { const kn = q[0] * nx + q[1] * ny, kd = q[0] * dx + q[1] * dy; n0 = Math.min(n0, kn); n1 = Math.max(n1, kn); d0 = Math.min(d0, kd); d1 = Math.max(d1, kd); }
+  const k = n0 - 4 + (n1 - n0 + 8) * p, P2 = (d, n) => [dx * d + nx * n, dy * d + ny * n];
+  const c = [P2(d0 - 30, n0 - 30), P2(d1 + 30, n0 - 30), P2(d1 + 30, k), P2(d0 - 30, k)];
+  g.beginPath(); g.moveTo(c[0][0], c[0][1]); for (const q of c.slice(1)) g.lineTo(q[0], q[1]); g.closePath(); g.clip();
+}
+const E = {
+  satin(g, o, R, p) {
+    if (!HAS('satin')) return LS.satin(g, o, R, p);
+    const ang = o.angle || 0, t = TNOW(), seed = hs(o.id);
+    g.save(); if (p < 1) sweepClip(g, o.polys, ang, p);
+    if (o.stripes) STITCH.stripes(g, o.polys, { colours: o.stripes.map(hexOf), angle: ang, band: o.bandPx || (o.band || 3) * 3.4, t, seed, gap: o.gap, maxLen: o.maxLen, sheen: o.sheen });
+    else STITCH.satin(g, o.polys, { colour: hexOf(o.color), angle: ang, t, seed, gap: o.gap, maxLen: o.maxLen, sheen: o.sheen, edge: o.edge });
+    g.restore();
+  },
+  column(g, o, R, p) {
+    if (!HAS('column')) return LS.column(g, o, R, p);
+    const pts = subPath(o.pts, p); if (pts.length < 2) return;
+    STITCH.column(g, pts, { colour: hexOf(o.color), width: o.hw * 2, slant: Math.tan((o.slant ?? 16) * D2R), gap: o.gap, t: TNOW(), seed: hs(o.id), sheen: o.sheen, taper: o.taper });
+  },
+  back(g, o, R, p) { if (!HAS('back')) return LS.back(g, o, R, p); const pts = subPath(o.pts, p); if (pts.length > 1) STITCH.back(g, pts, { colour: hexOf(o.color), w: o.w, len: o.len, t: TNOW(), seed: hs(o.id) }); },
+  stem(g, o, R, p) { if (!HAS('stem')) return LS.stem(g, o, R, p); const pts = subPath(o.pts, p); if (pts.length > 1) STITCH.stem(g, pts, { colour: hexOf(o.color), w: o.w, len: o.len, t: TNOW(), seed: hs(o.id) }); },
+  run(g, o, R, p) { if (!HAS('running')) return LS.run(g, o, R, p); const pts = subPath(o.pts, p); if (pts.length > 1) STITCH.running(g, pts, { colour: hexOf(o.color), w: o.w, len: o.len, gap: o.gap, t: TNOW(), seed: hs(o.id || 'run', o.pts[0][0], o.pts[0][1]) }); },
+  knot(g, x, y, r, c, R) { if (!HAS('frenchKnot')) return LS.knot(g, x, y, r, c, R); STITCH.frenchKnot(g, x, y, r, { colour: hexOf(c), t: TNOW() }); },
+  daisy(g, x, y, a, L, w, c, R) { if (!HAS('lazyDaisy')) return LS.daisy(g, x, y, a, L, w, c, R); STITCH.lazyDaisy(g, x, y, L, a, { colour: hexOf(c), t: TNOW(), width: clamp(w / L * 1.6, 0.6, 1.6) }); },
+  thread(g, x1, y1, x2, y2, c, w, R) { if (!HAS('straight')) return thread(g, x1, y1, x2, y2, c, w, R); STITCH.straight(g, x1, y1, x2, y2, { colour: hexOf(c), w, t: TNOW() }); },
+  fern(g, o, R, p) {
+    const pts = subPath(o.pts, p); if (pts.length < 2) return;
+    if (!HAS('fern')) { LS.stem(g, { pts, color: o.color, w: 3 }, R, 1); return; }
+    STITCH.fern(g, pts, { colour: hexOf(o.color), size: o.size, spacing: o.spacing, w: o.w, spread: o.spread, t: TNOW(), seed: hs(o.id) });
+  },
+  flower(g, x, y, r, c, centre, petals, R) {
+    if (!HAS('daisy')) { runOps(g, flower('f' + x + y, x, y, r, c, centre, petals), 0, false); return; }
+    STITCH.daisy(g, x, y, r, { colour: hexOf(c), centre: hexOf(centre), petals, t: TNOW(), seed: hs('fl', x, y) });
+  },
+  text(g, o, R, p) { // a caption in the engine's own thread lettering, stitched on left to right
+    if (!HAS('text')) { const b = backText(o.id, o.str, o.x, o.y, o.size * 0.72, o.color, {}); runOps(g, b.ops, 0, false); return; }
+    const w = STITCH.textWidth(o.str, o.size, {});
+    g.save(); if (p < 1) { g.beginPath(); g.rect(o.x - 20, o.y - o.size * 2, 40 + w * p, o.size * 3); g.clip(); }
+    STITCH.text(g, o.str, o.x, o.y, o.size, { colour: hexOf(o.color), style: o.style || 'back', align: 'left', w: o.w, t: TNOW(), seed: hs(o.id) });
+    g.restore();
+  },
+};
+
+// ---------------------------------------------------------------- op runner
+// An op is {k, id, t0, t1, ...}. In a timed mode its progress p runs 0..1 between t0 and t1 (on the 12 fps clock).
+let STEP = 0, NEEDLE = null;
+// The needle that leads the stitching in the ident: tip on the newest stitch, the thread trailing from its eye.
+function drawNeedle(g, n) {
+  const R = mb32(hs('needle', STEP)), ang = -1.05 + (R() - 0.5) * 0.12, L = 86, c = n.c || P.ink;
+  g.save(); g.translate(n.x + 2, n.y - 2); g.rotate(ang);
+  const body = (dx, dy) => { g.beginPath(); g.moveTo(dx, dy); g.lineTo(14 + dx, -2.6 + dy); g.lineTo(L - 8 + dx, -2.9 + dy); g.quadraticCurveTo(L + 2 + dx, dy, L - 8 + dx, 2.9 + dy); g.lineTo(14 + dx, 2.6 + dy); g.closePath(); };
+  body(4, 7); g.fillStyle = 'rgba(70,50,30,0.22)'; g.fill();
+  const gr = g.createLinearGradient(0, -3, 0, 3); gr.addColorStop(0, '#f4f2ee'); gr.addColorStop(0.45, '#b9b6b1'); gr.addColorStop(1, '#6f6c69');
+  body(0, 0); g.fillStyle = gr; g.fill(); g.strokeStyle = 'rgba(60,55,52,0.55)'; g.lineWidth = 0.8; g.stroke();
+  g.beginPath(); g.ellipse(L - 11, 0, 5, 1.2, 0, 0, 6.3); g.fillStyle = 'rgba(235,228,212,0.95)'; g.fill();
+  g.restore();
+  // the thread: from the eye, a loose loop back toward the work
+  const ex = n.x + 2 + Math.cos(ang) * (L - 11), ey = n.y - 2 + Math.sin(ang) * (L - 11);
+  const pts = cr([[ex, ey], [ex + 46, ey - 34 + R() * 6], [ex + 96, ey - 6], [ex + 130, ey + 46 + R() * 8]], false, 10);
+  thread(g, pts[0][0], pts[0][1], pts[0][0], pts[0][1], c, 3, R);
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0] + 0.8, q[1] + 1.2) : g.moveTo(q[0] + 0.8, q[1] + 1.2)); g.strokeStyle = 'rgba(60,40,22,0.22)'; g.lineWidth = 3.6; g.stroke();
+  g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.strokeStyle = css(c); g.lineWidth = 3; g.stroke();
+  g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0] - 0.5, q[1] - 0.6) : g.moveTo(q[0] - 0.5, q[1] - 0.6)); g.strokeStyle = css(mix(c, WHITE, 0.45), 0.45); g.lineWidth = 1; g.stroke();
+  g.restore();
+}
+function runOps(g, ops, t, timed) {
+  for (const o of ops) {
+    let p = 1;
+    if (timed && o.t0 != null) { p = clamp((t - o.t0) / Math.max(1e-6, (o.t1 ?? o.t0 + 0.4) - o.t0)); if (p <= 0) continue; }
+    if (timed && o.until != null && t >= o.until) continue;
+    const R = mb32(hs(o.id || o.k, STEP));
+    if (timed && p < 1 && o.needle && (!NEEDLE || o.t0 >= NEEDLE.t0)) {
+      let q = null;
+      if (o.pts) { const sp = subPath(o.pts, p); const a = sp[sp.length - 1], b = sp[Math.max(0, sp.length - 2)]; q = [a[0], a[1], Math.atan2(a[1] - b[1], a[0] - b[0])]; }
+      else if (o.k === 'text') q = [o.x + STITCH.textWidth(o.str, o.size, {}) * p, o.y - o.size * 0.35, 0];
+      if (q) NEEDLE = { x: q[0] + (g.getTransform().e || 0), y: q[1] + (g.getTransform().f || 0), a: q[2], c: o.color, t0: o.t0 };
+    }
+    switch (o.k) {
+      case 'satin': E.satin(g, o, R, p); break;
+      case 'column': E.column(g, o, R, p); break;
+      case 'back': E.back(g, o, R, p); break;
+      case 'stem': E.stem(g, o, R, p); break;
+      case 'run': E.run(g, o, R, p); break;
+      case 'knots': { const n = Math.ceil(o.pts.length * p); for (let i = 0; i < n; i++) { const q = o.pts[i]; E.knot(g, q[0], q[1], q[2] || o.r, q[3] || o.color, R); } break; }
+      case 'daisies': { const n = Math.ceil(o.list.length * p); for (let i = 0; i < n; i++) { const q = o.list[i]; E.daisy(g, q[0], q[1], q[2], q[3], q[4], q[5] || o.color, R); } break; }
+      case 'threads': { const n = Math.ceil(o.list.length * p); for (let i = 0; i < n; i++) { const q = o.list[i]; E.thread(g, q[0], q[1], q[2], q[3], q[4] || o.color, o.w || 2.8, R); } break; }
+      case 'patch': LS.patch(g, o.polys); break;
+      case 'text': E.text(g, o, R, p); break;
+      case 'fern': E.fern(g, o, R, p); break;
+      case 'flowers': { const n = Math.ceil(o.list.length * p); for (let i = 0; i < n; i++) { const q = o.list[i]; E.flower(g, q[0], q[1], q[2], q[3], q[4], q[5] || 6, R); } break; }
+      case 'world': { // a SWORLD drawing, revealed upward (plants growing) or rightward in a timed mode
+        if (!window.SWORLD) break;
+        g.save(); if (p < 1 && o.box) { const [x0, y0, x1, y1] = o.box; g.beginPath(); if (o.reveal === 'right') g.rect(x0, y0, (x1 - x0) * p, y1 - y0); else g.rect(x0, y1 - (y1 - y0) * p, x1 - x0, (y1 - y0) * p); g.clip(); }
+        try { o.fn(g, TNOW()); } catch (e) { console.warn('world', o.id, e.message); }
+        g.restore(); break; }
+      case 'person': if (window.SPEOPLE && SPEOPLE.figure) SPEOPLE.figure(g, o.who, Object.assign({ t: TNOW() }, o.opts)); else if (o.fallback) runOps(g, [o.fallback()], t, false); break;
+      case 'grp': g.save(); g.translate(o.x || 0, o.y || 0); runOps(g, o.ops, t, timed); g.restore(); break;
+      case 'fn': o.fn(g, R, p, t); break;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- small makers
+function satinO(id, polys, color, angle, extra = {}) { return Object.assign({ k: 'satin', id, polys, color, angle }, extra); }
+function outline(id, poly, color = P.ink, extra = {}) { return Object.assign({ k: 'back', id, pts: closed(poly), color, w: 3.1, len: 10 }, extra); }
+function shape(id, poly, color, angle, extra = {}, oe = {}) { return [satinO(id, [poly], color, angle, extra), outline(id + '.o', poly, P.ink, oe)]; }
+function satinText(id, str, x, y, xh, color, opts = {}) {
+  const lay = layoutText(str, x, y, xh, opts.track ?? 0.32), ops = [];
+  const t0 = opts.t0, per = opts.per || 0.2;
+  lay.glyphs.forEach((gl, gi) => {
+    const lt0 = t0 != null ? t0 + gi * per : undefined;
+    const tot = gl.strokes.reduce((a, s) => a + dens(s).L, 0) || 1; let acc = 0;
+    gl.strokes.forEach((s, si) => {
+      const L = dens(s).L, a0 = acc / tot, a1 = (acc + L) / tot; acc += L;
+      ops.push({ k: 'column', id: `${id}.${gi}.${si}`, pts: s, color, hw: xh * (opts.hw || 0.105), sp: opts.sp || 3.0, slant: opts.slant ?? 18, needle: true, t0: lt0 != null ? lt0 + a0 * per * 1.6 : undefined, t1: lt0 != null ? lt0 + a1 * per * 1.6 : undefined });
+    });
+    gl.dots.forEach((q, di) => ops.push({ k: 'satin', id: `${id}.${gi}.d${di}`, polys: [arc(q[0], q[1] + xh * 0.04, xh * (opts.hw || 0.105) * 1.05, xh * (opts.hw || 0.105) * 1.05, 0, 360, 24)], color, angle: 75, t0: lt0 != null ? lt0 + per * 1.6 : undefined, t1: lt0 != null ? lt0 + per * 1.75 : undefined }));
+  });
+  return { ops, width: lay.width };
+}
+function backText(id, str, x, y, xh, color, opts = {}) {
+  const lay = layoutText(str, x, y, xh, opts.track ?? 0.42), ops = [];
+  const t0 = opts.t0, per = opts.per || 0.08;
+  lay.glyphs.forEach((gl, gi) => {
+    const lt0 = t0 != null ? t0 + gi * per : undefined;
+    gl.strokes.forEach((s, si) => ops.push({ k: 'back', id: `${id}.${gi}.${si}`, pts: s, color, w: opts.w || 2.8, len: opts.len || xh * 0.3, gap: 1.6, t0: lt0, t1: lt0 != null ? lt0 + per * 1.5 : undefined }));
+    if (gl.dots.length) ops.push({ k: 'knots', id: `${id}.${gi}.d`, pts: gl.dots.map(q => [q[0], q[1], (opts.w || 2.8) * 0.75]), color, t0: lt0, t1: lt0 != null ? lt0 + per : undefined });
+  });
+  return { ops, width: lay.width };
+}
+function tuft(id, x, y, s, color = P.leaf, n = 5) { // straight-stitch grass
+  const R = mb32(hs(id)), list = [];
+  for (let i = 0; i < n; i++) { const a = (-90 + (i - (n - 1) / 2) * (60 / n) + (R() - 0.5) * 12) * D2R, L = s * (0.6 + 0.5 * R()); list.push([x + (i - (n - 1) / 2) * 2.5, y, x + (i - (n - 1) / 2) * 2.5 + Math.cos(a) * L, y + Math.sin(a) * L]); }
+  return { k: 'threads', id, list, color, w: 2.6 };
+}
+function flower(id, x, y, r, petal, centre, n = 5, rot = 0) {
+  const list = []; for (let i = 0; i < n; i++) list.push([x, y, rot + i * 360 / n, r, r * 0.55, petal]);
+  return [{ k: 'daisies', id: id + '.p', list }, { k: 'knots', id: id + '.c', pts: [[x, y, r * 0.28, centre]] }];
+}
+function sprig(id, base, pts, leaves, flowers, color = P.leaf) {
+  // a stem in stem stitch, leaves as lazy daisies, flowers as lazy daisies round a French knot
+  const ops = [{ k: 'stem', id: id + '.stem', pts: cr([base, ...pts]), color, w: 3.2, len: 13 }];
+  ops.push({ k: 'daisies', id: id + '.lv', list: leaves.map(l => [l[0], l[1], l[2], l[3] || 26, l[4] || 12, color]) });
+  flowers.forEach((f, i) => ops.push(...flower(`${id}.f${i}`, f[0], f[1], f[2], f[3], f[4], f[5] || 5, f[6] || 0)));
+  return ops;
+}
+// An embroidered tree in the open idiom of the style: a satin trunk and limbs, fern-stitch sprigs for foliage,
+// French-knot fruit. Returns ops in drawing order (trunk outline, trunk fill, limbs, sprigs, fruit).
+function treeOps(id, x, y, h, o = {}) {
+  const R = mb32(hs('tree', id)), ops = [], tw = h * (o.girth || 0.07), th = h * (o.trunk || 0.4), lean = o.lean || 0;
+  const bark = o.bark || P.brick;
+  const trunk = closed(cr([[x - tw * 0.85, y + 2], [x - tw * 0.52, y - th * 0.22], [x - tw * 0.42 + lean * 0.5, y - th * 0.65], [x - tw * 0.36 + lean, y - th - 6], [x + tw * 0.36 + lean, y - th - 6], [x + tw * 0.44 + lean * 0.5, y - th * 0.65], [x + tw * 0.55, y - th * 0.22], [x + tw * 0.9, y + 2]], false, 6));
+  const top = [x + lean, y - th];
+  ops.push({ k: 'back', id: id + '.to', pts: trunk, color: P.ink, w: 3.4, len: 11 });
+  ops.push(satinO(id + '.tr', [trunk], bark, 90, { maxLen: 90 }));
+  ops.push({ k: 'back', id: id + '.to2', pts: trunk, color: P.ink, w: 3.4, len: 11 });
+  ops.push({ k: 'stem', id: id + '.bk1', pts: cr([[x - tw * 0.12, y - 14], [x + tw * 0.06, y - th * 0.4], [x - tw * 0.04 + lean * 0.4, y - th * 0.75]], false, 6), color: P.wine, w: 3, len: 10 });
+  // the crown: an ellipse above the trunk
+  const crw = h * (o.crown || 0.36), crh = crw * (o.crownH || 0.78), cx = top[0], cy = top[1] - crh * 0.62;
+  // limbs: two or three, forking once, mostly hidden in the leaves
+  const limbs = o.limbs || [[-38, 0.9], [4, 1.0], [40, 0.88]];
+  limbs.forEach(([a, f], i) => {
+    const ar = a * D2R, e = [cx + Math.sin(ar) * crw * 0.62 * f, cy - Math.cos(ar) * crh * 0.55 * f + crh * 0.1];
+    const m = [top[0] + (e[0] - top[0]) * 0.45 + (R() - 0.5) * 10, top[1] + (e[1] - top[1]) * 0.5];
+    const pts = cr([[top[0] + Math.sin(ar) * 6, top[1] + 8], m, e], false, 8);
+    ops.push({ k: 'column', id: `${id}.l${i}`, pts, color: bark, hw: tw * 0.2, slant: 12, taper: 0.5 });
+    const d = dens(pts), q = at(d, d.L * 0.6), fa = ar + (i % 2 ? 0.7 : -0.7);
+    ops.push({ k: 'column', id: `${id}.lf${i}`, pts: cr([[q[0], q[1]], [q[0] + Math.sin(fa) * crw * 0.22, q[1] - Math.cos(fa) * crh * 0.22], [q[0] + Math.sin(fa) * crw * 0.38, q[1] - Math.cos(fa) * crh * 0.34]], false, 6), color: bark, hw: tw * 0.12, slant: 12, taper: 0.5 });
+  });
+  // foliage: fern sprigs radiating from the inner crown to its edge, back to front
+  const greens = o.greens || [P.leaf, P.moss, P.leaf, mix(P.leaf, P.straw, 0.25)];
+  const n = o.sprigs || 34;
+  for (let k = 0; k < n; k++) {
+    const a = R() * Math.PI * 2, r0 = Math.sqrt(R()) * 0.78, r1 = Math.min(1.06, r0 + 0.2 + R() * 0.16);
+    const a1 = a + (R() - 0.5) * 0.9, p0 = [cx + Math.cos(a) * crw * r0, cy + Math.sin(a) * crh * r0], p1 = [p0[0] + Math.cos(a1) * crw * (r1 - r0), p0[1] + Math.sin(a1) * crh * (r1 - r0) - 4];
+    const bend = (R() - 0.5) * 0.5, pm = [(p0[0] + p1[0]) / 2 - Math.sin(a) * bend * 30, (p0[1] + p1[1]) / 2 + Math.cos(a) * bend * 30 - 6];
+    ops.push({ k: 'fern', id: `${id}.f${k}`, pts: cr([p0, pm, p1], false, 6), color: greens[k % greens.length], size: o.leaf || 14, w: 3, spread: 48 });
+  }
+  if (o.fruit) { const pts = []; for (let k = 0; k < (o.nFruit || 9); k++) { const a = R() * 6.283, r = 0.2 + R() * 0.65; pts.push([cx + Math.cos(a) * crw * r, cy + Math.sin(a) * crh * r, 7.5, k % 3 ? o.fruit : (o.fruit2 || o.fruit)]); } ops.push({ k: 'knots', id: id + '.fruit', pts }); }
+  return ops;
+}
+function bird(id, x, y, s, flap = 0) { // a flying bird: two arcs in backstitch
+  const l = J(arc(x - s * 0.5, y + s * 0.15 + flap, s * 0.5, s * 0.35, 200, 330)), r = J(arc(x + s * 0.5, y + s * 0.15 + flap, s * 0.5, s * 0.35, 210, 340));
+  return [{ k: 'back', id: id + 'l', pts: l, color: P.ink, w: 3, len: 8 }, { k: 'back', id: id + 'r', pts: r, color: P.ink, w: 3, len: 8 }];
+}
+</script>
+<script>
+'use strict';
+// ---------------------------------------------------------------- stand-in figures (used until SPEOPLE lands)
+// Local coordinates: feet at (0,0), height h; u = h/100.
+function headOps(id, u, cx, cy, facing, hair, extra = {}) {
+  // facing: 0 front, 1 three-quarter right, -1 three-quarter left
+  const ops = [], S = (x, y) => [x * u, y * u];
+  const rx = 9.4, ry = 10.8;
+  const face = arc(cx, cy, rx, ry, 0, 360, 48).map(q => S(q[0], q[1]));
+  ops.push({ k: 'patch', polys: [face] });
+  const f = facing;
+  let hp;
+  if (hair === 'bob') {
+    hp = J(arc(cx, cy - 0.5, rx + 2.2, ry + 2.4, 172, 368, 30), line(cx + rx + 2.1, cy + 9, cx + rx - 2 + f * 3, cy + 9), cr([[cx + rx - 1.6 + f * 2, cy + 4], [cx + rx - 2 + f * 1.5, cy - 4], [cx + 4 + f * 3, cy - 6.8], [cx - 3 + f * 3, cy - 6.2], [cx - rx + 1.8 + f * 1.5, cy - 3.5]], false, 6), line(cx - rx + 1.5 + f * 1.5, cy + 9, cx - rx - 2.2, cy + 9));
+  } else if (hair === 'bun') {
+    hp = J(arc(cx, cy - 0.5, rx + 1.6, ry + 1.8, 178, 362, 30), cr([[cx + rx + 0.6, cy + 1], [cx + rx - 2.6 + f * 2, cy - 4.5], [cx + 2 + f * 3, cy - 7.5], [cx - 4 + f * 3, cy - 6.4], [cx - rx + 2.2 + f * 1.5, cy - 2.8], [cx - rx - 0.6, cy + 1]], false, 6));
+    ops.push(satinO(id + '.bun', [arc(cx + f * 2, cy - ry - 5.5, 6.2, 5.2, 0, 360, 30).map(q => S(q[0], q[1]))], P.ink, 30, { sp: 3, sheen: 1.3 }));
+  } else { // short
+    hp = J(arc(cx, cy - 0.5, rx + 1.4, ry + 1.6, 182, 358, 30), cr([[cx + rx + 1.2, cy - 1.5], [cx + rx - 3 + f * 2, cy - 6.5], [cx + 1 + f * 3, cy - 8], [cx - rx + 2 + f * 2, cy - 6], [cx - rx - 1.2, cy - 1.5]], false, 6));
+  }
+  ops.push(satinO(id + '.hair', [hp.map(q => S(q[0], q[1]))], P.ink, hair === 'bob' ? 84 : 70, { sp: 3.0, sheen: 1.4, maxLen: 60 }));
+  ops.push({ k: 'back', id: id + '.face', pts: closed(face), color: P.ink, w: 2.8, len: 8 });
+  const ex = f * 2.6;
+  ops.push({ k: 'knots', id: id + '.eyes', pts: [[(cx - 3.7 + ex) * u, (cy + 0.5) * u, 1.75 * u], [(cx + 3.7 + ex) * u, (cy + 0.5) * u, 1.75 * u]], color: P.ink });
+  ops.push({ k: 'back', id: id + '.nose', pts: [S(cx + ex * 1.3 + 0.2, cy + 2.6), S(cx + ex * 1.3 + 0.9 * (f || 1), cy + 5.0), S(cx + ex * 1.3 - 0.6 * (f || 1), cy + 5.4)], color: P.ink, w: 2.4, len: 5 });
+  if (extra.cheeks !== false) ops.push({ k: 'knots', id: id + '.ch', pts: [[(cx - 6 + ex) * u, (cy + 5) * u, 1.25 * u], [(cx + 6 + ex) * u, (cy + 5) * u, 1.25 * u]], color: P.rose });
+  if (extra.mouth) ops.push({ k: 'back', id: id + '.m', pts: [S(cx + ex - 1.4, cy + 7.4), S(cx + ex + 1.4, cy + 7.4)], color: P.brick, w: 2.4, len: 4 });
+  return ops;
+}
+
+// A walker, facing right, 4-drawing cycle: 0 contact, 1 passing, 2 contact (other foot), 3 passing.
+function walkerOps(id, h, pose, look) {
+  const u = h / 100, S = (x, y) => [x * u, y * u], Ss = a => a.map(q => S(q[0], q[1]));
+  const PS = [
+    { dy: 1.2, nA: [14, -3], fA: [-12, -6], nH: [-11, -49], fH: [12, -50] },
+    { dy: -1.4, nA: [2, -3], fA: [-6, -12], nH: [-1, -46], fH: [3, -47] },
+    { dy: 1.2, nA: [-12, -6], fA: [14, -3], nH: [12, -50], fH: [-11, -49] },
+    { dy: -1.4, nA: [-6, -12], fA: [2, -3], nH: [3, -47], fH: [-1, -46] },
+  ][pose];
+  const dy = PS.dy, ops = [], tag = `${id}.p${pose}`;
+  const hipN = [4, -37 + dy], hipF = [-1, -37 + dy], sh = [1.5, -71 + dy];
+  const arm = (H2, nm, col) => { const el = ik(sh, H2, 15.5, 15, -1); ops.push({ k: 'column', id: `${tag}.${nm}`, pts: Ss([sh, el, H2]), color: col, stripes: [col, look.coat2], band: 2, hw: 2.9 * u, sp: 3, slant: 0 }); const hand = arc(H2[0] + 0.6, H2[1] + 2, 2.6, 3, 0, 360, 20).map(q => S(q[0], q[1])); ops.push({ k: 'patch', polys: [hand] }, { k: 'back', id: `${tag}.${nm}.h`, pts: closed(hand), color: P.ink, w: 2.4, len: 6 }); };
+  const leg = (hip, ank, nm) => { const kn = ik(hip, ank, 18.5, 18.5, 1); ops.push({ k: 'column', id: `${tag}.${nm}`, pts: Ss([hip, kn, ank]), color: P.ink, hw: 2.3 * u, sp: 2.8, slant: 10 }); ops.push(satinO(`${tag}.${nm}.shoe`, [Ss(arc(ank[0] + 2.8, ank[1] + 1.4, 4.8, 2.6, 0, 360, 24))], P.ink, 8, { sp: 2.8, sheen: 1.4 })); };
+  arm(PS.fH, 'af', mul(look.coat, 0.82));
+  leg(hipF, PS.fA, 'lf'); leg(hipN, PS.nA, 'ln');
+  const coat = cr([[-8.5, -74 + dy], [1.5, -76.5 + dy], [11, -74 + dy], [13, -56 + dy], [16.5, -34 + dy], [2, -32.5 + dy], [-13, -34 + dy], [-10.5, -56 + dy]], true, 6);
+  ops.push(satinO(`${tag}.coat`, [Ss(coat)], look.coat, 92, { stripes: [look.coat, look.coat2], band: 3, sp: 3.2 }));
+  ops.push({ k: 'back', id: `${tag}.coat.o`, pts: closed(Ss(coat)), color: P.ink, w: 2.9, len: 9 });
+  ops.push({ k: 'knots', id: `${tag}.btn`, pts: [S(6.5, -66 + dy), S(7.4, -57 + dy), S(8.4, -48 + dy)], r: 1.2 * u, color: P.ink });
+  arm(PS.nH, 'an', look.coat);
+  ops.push(...headOps(tag + '.hd', u, 3, -87 + dy, 1, look.hair));
+  return ops;
+}
+// Standing, front-facing, waving with the right hand: 2 drawings.
+function waverOps(id, h, pose, look) {
+  const u = h / 100, S = (x, y) => [x * u, y * u], Ss = a => a.map(q => S(q[0], q[1]));
+  const ops = [], tag = `${id}.w${pose}`;
+  for (const sx of [-1, 1]) {
+    ops.push({ k: 'column', id: `${tag}.l${sx}`, pts: Ss([[sx * 4.6, -36], [sx * 4.8, -18], [sx * 4.8, -3]]), color: P.ink, hw: 2.3 * u, sp: 2.8, slant: 10 });
+    ops.push(satinO(`${tag}.s${sx}`, [Ss(arc(sx * 6, -1.4, 4.8, 2.6, 0, 360, 24))], P.ink, 8, { sp: 2.8, sheen: 1.4 }));
+  }
+  const sh1 = [-8.8, -71], sh2 = [8.8, -71], hl = [-13.5, -43], hr = pose ? [15, -82] : [21, -80];
+  const el1 = ik(sh1, hl, 15.5, 15, 1), el2 = [17.5, -61];
+  const coat = cr([[-10, -74], [0, -75.8], [10, -74], [12, -56], [15.5, -33], [0, -31.5], [-15.5, -33], [-12, -56]], true, 6);
+  ops.push(satinO(`${tag}.coat`, [Ss(coat)], look.coat, 92, { stripes: [look.coat, look.coat2], band: 3, sp: 3.2 }));
+  ops.push({ k: 'back', id: `${tag}.coat.o`, pts: closed(Ss(coat)), color: P.ink, w: 2.9, len: 9 });
+  ops.push({ k: 'knots', id: `${tag}.btn`, pts: [S(0, -66), S(0, -57), S(0, -48)], r: 1.2 * u, color: P.ink });
+  for (const [s0, e0, h0, nm] of [[sh1, el1, hl, 'a1'], [sh2, el2, hr, 'a2']]) {
+    ops.push({ k: 'column', id: `${tag}.${nm}`, pts: Ss([s0, e0, h0]), color: look.coat, stripes: [look.coat, look.coat2], band: 2, hw: 2.9 * u, sp: 3, slant: 0 });
+    const hand = arc(h0[0], h0[1] + (nm === 'a2' ? -1.5 : 2), 2.7, 3.1, 0, 360, 20).map(q => S(q[0], q[1]));
+    ops.push({ k: 'patch', polys: [hand] }, { k: 'back', id: `${tag}.${nm}.h`, pts: closed(hand), color: P.ink, w: 2.4, len: 6 });
+  }
+  ops.push(...headOps(tag + '.hd', u, 0, -87, 0, look.hair, { mouth: true }));
+  return ops;
+}
+// Seated at a table, bust only, holding a cup: origin at the table edge under the chin.
+function seatedOps(id, h, look, facing, handX) {
+  const u = h / 100, S = (x, y) => [x * u, y * u], Ss = a => a.map(q => S(q[0], q[1]));
+  const ops = [], f = facing;
+  const body = cr([[-15, 0], [-15, -22], [-11, -36], [0, -39], [11, -36], [15, -22], [15, 0]], false, 6);
+  ops.push(satinO(`${id}.body`, [Ss(body)], look.coat, 90, { stripes: [look.coat, look.coat2], band: 3, sp: 3.3 }));
+  ops.push({ k: 'back', id: `${id}.body.o`, pts: Ss(body), color: P.ink, w: 3, len: 10 });
+  ops.push({ k: 'back', id: `${id}.collar`, pts: Ss([[-5, -38.5], [0, -33], [5, -38.5]]), color: P.ink, w: 2.8, len: 7 });
+  // arms: from shoulders forward to the cup
+  for (const sx of [-1, 1]) {
+    const sh = [sx * 12.5, -33], hand = [handX + sx * 4.2, -4.5], el = [sx * 16 + f * 1, -12];
+    ops.push({ k: 'column', id: `${id}.arm${sx}`, pts: Ss([sh, el, hand]), color: look.coat, stripes: [look.coat, look.coat2], band: 2, hw: 3.3 * u, sp: 3, slant: 0 });
+  }
+  ops.push(...headOps(id + '.hd', u, f * 1.5, -52, f, look.hair));
+  return ops;
+}
+function handsOps(id, u, handX) {
+  const ops = [];
+  for (const sx of [-1, 1]) {
+    const hand = arc(handX + sx * 4.6, -4.5, 2.7, 3.2, 0, 360, 20).map(q => [q[0] * u, q[1] * u]);
+    ops.push({ k: 'patch', polys: [hand] }, { k: 'back', id: `${id}.h${sx}`, pts: closed(hand), color: P.ink, w: 2.5, len: 6 });
+  }
+  return ops;
+}
+</script>
+<script>
+'use strict';
+// ================================================================ SCENES
+const LOOK_A = { coat: P.brick, coat2: P.rose, hair: 'bob' };
+const LOOK_B = { coat: P.mustard, coat2: P.straw, hair: 'short' };
+const LOOK_C = { coat: P.rose, coat2: P.blush, hair: 'bun' };
+function nsOps(ops, pre) { for (const o of ops) { if (o.id) o.id = pre + ':' + o.id; if (o.ops) nsOps(o.ops, pre); } return ops; }
+const timed = (ops, t0, t1, dt = 0) => ops.map((o, i) => Object.assign(o, { t0: t0 + i * dt, t1: t1 + i * dt }));
+function person(who, opts, fallback) { return { k: 'person', who, opts, fallback }; }
+function anchorsOf(who, opts) { try { return SPEOPLE.layers(who, Object.assign({ t: 0 }, opts)).anchors; } catch (e) { return null; } }
+function cloudPts(x, y, s) { return cr([[x, y], [x + 30 * s, y - 40 * s], [x + 90 * s, y - 42 * s], [x + 120 * s, y - 80 * s], [x + 190 * s, y - 70 * s], [x + 220 * s, y - 30 * s], [x + 270 * s, y - 20 * s], [x + 280 * s, y]], false, 8); }
+function steamOp(id, list) { // wavy running-stitch steam that drifts with the boil
+  return { k: 'fn', id, fn: (g, R) => {
+    for (const [x, y, n, hgt] of list) for (let i = 0; i < n; i++) {
+      const x0 = x + (i - (n - 1) / 2) * 15, ph = (STEP % 4) * 0.8 + i * 1.7, pts = [];
+      for (let s = 0; s <= 1.0001; s += 0.05) pts.push([x0 + Math.sin(s * 8 + ph) * (4 + 7 * s), y - s * (hgt + i * 16)]);
+      E.run(g, { id: id + i + ':' + x, pts, len: 7, gap: 6, w: 2.6, color: P.sky }, R, 1);
+    }
+  } };
+}
+
+// ---------- SF1 + IDENT: the "small stories" title card. Each op carries its time in the ident (t0..t1).
+const GROUND_Y = 942;
+function titleScene() {
+  const ops = [];
+  // ground: a long running stitch, stitched left to right
+  ops.push({ k: 'run', id: 'gnd', pts: cr([[30, GROUND_Y + 4], [500, GROUND_Y], [1000, GROUND_Y + 5], [1500, GROUND_Y + 1], [1890, GROUND_Y + 4]], false, 10), color: P.mustard, len: 15, gap: 9, w: 3.4, t0: 0.5, t1: 1.5 });
+  ops.push({ k: 'run', id: 'gnd2', pts: cr([[80, GROUND_Y + 36], [700, GROUND_Y + 32], [1300, GROUND_Y + 38], [1860, GROUND_Y + 33]], false, 10), color: P.rose, len: 9, gap: 12, w: 3, t0: 0.8, t1: 1.8 });
+
+  // the house
+  const hx0 = 1236, hx1 = 1566, hTop = 692, hc = (hx0 + hx1) / 2;
+  const wall = rect(hx0, hTop, hx1 - hx0, GROUND_Y - hTop);
+  const roof = [[hx0 - 36, hTop + 4], [hc, 486], [hx1 + 36, hTop + 4]];
+  const door = J(line(1284, GROUND_Y, 1284, 834), arc(1322, 834, 38, 38, 180, 360, 16), line(1360, 834, 1360, GROUND_Y));
+  const win = rect(1430, 758, 94, 86);
+  const chim = rect(1480, 524, 34, 76);
+  const outl = (id, pts, t0, t1, w = 3.4) => ({ k: 'back', id, pts: closed(pts), color: P.ink, w, len: 11, t0, t1, needle: t1 - t0 > 0.1 });
+  ops.push(outl('wall.o', wall, 0.6, 1.5), outl('roof.o', roof, 0.9, 1.7), outl('chim.o', chim, 1.2, 1.5), outl('door.o', door, 1.35, 1.8), outl('win.o', win, 1.55, 1.95));
+  // fills, then the outlines are re-laid on top so the satin meets them unevenly
+  ops.push(satinO('chim', [chim], P.brick, 0, { t0: 2.0, t1: 2.3 }));
+  ops.push(satinO('roof', [roof], P.brick, 90, { t0: 2.1, t1: 2.8 }));
+  ops.push(satinO('wall', [wall], P.straw, 90, { t0: 2.3, t1: 3.0 }));
+  ops.push(satinO('door', [door], P.wine, 90, { t0: 2.7, t1: 3.1 }));
+  ops.push(satinO('win', [win], P.sky, 0, { t0: 2.9, t1: 3.2 }));
+  for (let r = 0; r < 4; r++) { const y = 548 + r * 36, half = (y - 486) * ((hx1 - hx0) / 2 + 36) / (hTop + 4 - 486) - 16; ops.push({ k: 'run', id: 'tile' + r, pts: [[hc - half, y], [hc + half, y]], color: P.blush, len: 9, gap: 8, w: 3, t0: 3.0 + r * 0.06, t1: 3.2 + r * 0.06 }); }
+  ops.push(outl('wall.o2', wall, 3.0, 3.01), outl('roof.o2', roof, 2.8, 2.81), outl('chim.o2', chim, 2.3, 2.31), outl('door.o2', door, 3.1, 3.11), outl('win.o2', win, 3.2, 3.21));
+  ops.push({ k: 'back', id: 'winx', pts: [[1477, 760], [1477, 842]], color: P.ink, w: 3.2, len: 10, t0: 3.2, t1: 3.3 }, { k: 'back', id: 'winy', pts: [[1432, 801], [1522, 801]], color: P.ink, w: 3.2, len: 10, t0: 3.25, t1: 3.35 });
+  ops.push({ k: 'knots', id: 'knob', pts: [[1349, 892, 4.6, P.mustard]], t0: 3.2, t1: 3.25 });
+  // a window box with flowers
+  ops.push(satinO('wbox', [rect(1422, 846, 110, 18)], P.brick, 0, { t0: 3.3, t1: 3.4 }), outl('wbox.o', rect(1422, 846, 110, 18), 3.4, 3.41, 3));
+  ops.push({ k: 'knots', id: 'wboxf', pts: [[1436, 838, 6, P.rose], [1456, 834, 6, P.blush], [1476, 838, 6, P.rose], [1496, 834, 6, P.blush], [1516, 838, 6, P.rose]], t0: 3.4, t1: 3.6 });
+  ops.push({ k: 'run', id: 'smoke', pts: cr([[1497, 516], [1482, 482], [1512, 452], [1490, 416], [1516, 384]], false, 8), color: P.sky, len: 7, gap: 6, w: 2.8, t0: 3.5, t1: 4.2 });
+
+  // the tree, right: outline, fill, limbs, then the fern-stitch foliage sprig by sprig
+  {
+    const tr = treeOps('tree', 1750, GROUND_Y, 520, { fruit: P.brick, fruit2: P.rose, leaf: 10, sprigs: 46, crown: 0.27, crownH: 0.9, trunk: 0.44, girth: 0.065 });
+    let nf = 0, nl = 0;
+    for (const o of tr) {
+      if (/\.to$/.test(o.id)) Object.assign(o, { t0: 1.0, t1: 1.6 });
+      else if (/\.tr$/.test(o.id)) Object.assign(o, { t0: 2.5, t1: 2.9 });
+      else if (/\.to2$/.test(o.id)) Object.assign(o, { t0: 2.9, t1: 2.91 });
+      else if (/\.bk1$/.test(o.id)) Object.assign(o, { t0: 2.9, t1: 3.1 });
+      else if (o.k === 'column') { Object.assign(o, { t0: 1.3 + nl * 0.08, t1: 1.6 + nl * 0.08 }); nl++; }
+      else if (o.k === 'fern') { Object.assign(o, { t0: 3.0 + nf * 0.035, t1: 3.2 + nf * 0.035 }); nf++; }
+      else if (o.k === 'knots') Object.assign(o, { t0: 4.3, t1: 4.6 });
+      ops.push(o);
+    }
+  }
+
+  // sky: a cloud and two birds
+  ops.push({ k: 'back', id: 'cloud', pts: J(cloudPts(1240, 330, 0.95), [[1240, 330]]), color: P.sky, w: 3.4, len: 12, t0: 4.0, t1: 4.6 });
+  ops.push({ k: 'run', id: 'cloud.i', pts: [[1290, 316], [1470, 316]], color: P.sky, len: 9, gap: 8, w: 2.8, t0: 4.5, t1: 4.7 });
+
+  // ground details: tufts and little flowers
+  [[120, 26], [330, 22], [560, 28], [820, 20], [1040, 26], [1170, 22], [1610, 26], [1868, 24]].forEach(([x, sz], i) => ops.push(Object.assign(tuft('tf' + i, x, GROUND_Y - 2, sz), { t0: 1.5 + i * 0.05, t1: 1.7 + i * 0.05 })));
+  [[1628, 910, P.rose], [1662, 922, P.mustard], [1884, 914, P.rose], [1196, 918, P.rose]].forEach(([x, y, c], i) => {
+    ops.push({ k: 'stem', id: 'fs' + i, pts: [[x, GROUND_Y], [x + 2, y + 6]], color: P.leaf, w: 3, len: 8, t0: 4.2 + i * 0.1, t1: 4.3 + i * 0.1 });
+    ops.push(...timed(flower('fl' + i, x, y, 10, c, P.straw, 5, i * 20), 4.3 + i * 0.1, 4.4 + i * 0.1));
+  });
+
+  // the title, satin columns in brick red, letter by letter
+  const XH = 150;
+  ops.push(...satinText('ttl1', 'small', 168, 362, XH, P.brick, { t0: 3.6, per: 0.2 }).ops);
+  ops.push(...satinText('ttl2', 'stories', 168, 628, XH, P.brick, { t0: 4.65, per: 0.2 }).ops);
+  // the sprig, right of "small": stems in stem stitch, lazy-daisy leaves, lazy-daisy flowers, knot buds
+  {
+    const sp = [];
+    sp.push({ k: 'stem', needle: true, id: 'spr.s', pts: cr([[996, 406], [1020, 336], [1008, 262], [1044, 184], [1100, 126]], false, 8), color: P.leaf, w: 3.8, len: 13 });
+    sp.push({ k: 'stem', id: 'spr.s2', pts: cr([[1013, 300], [1060, 274], [1118, 260]], false, 8), color: P.leaf, w: 3.4, len: 11 });
+    sp.push({ k: 'stem', id: 'spr.s3', pts: cr([[1014, 366], [984, 334], [964, 292]], false, 8), color: P.leaf, w: 3.4, len: 11 });
+    sp.push({ k: 'daisies', id: 'spr.lv', list: [[1018, 350, -20, 36, 16, P.leaf], [1016, 344, 196, 34, 15, P.moss], [1010, 238, -35, 32, 15, P.moss], [1012, 232, 170, 32, 15, P.leaf], [1060, 170, -60, 28, 13, P.leaf], [1050, 180, 200, 28, 13, P.moss], [1080, 266, 260, 26, 12, P.leaf], [984, 322, 120, 26, 12, P.leaf]] });
+    sp.push({ k: 'flowers', id: 'spr.fl', list: [[1102, 120, 26, P.rose, P.mustard, 6], [1124, 258, 20, P.mustard, P.brick, 6], [962, 284, 18, P.blush, P.mustard, 5]] });
+    sp.push({ k: 'knots', id: 'spr.bud', pts: [[1074, 196, 7, P.rose], [1052, 288, 6.5, P.rose], [990, 270, 6, P.mustard], [1126, 166, 6, P.blush]] });
+    ops.push(...timed(sp, 6.2, 6.5, 0.12));
+  }
+  // the caption, backstitched in the engine's own thread lettering
+  ops.push({ k: 'text', id: 'cap', str: 'little films, stitched by hand', x: 172, y: 734, size: 36, color: P.ink, style: 'back', w: 3, t0: 7.0, t1: 8.0, needle: true });
+  ops.push(...timed(bird('b1', 1590, 300, 36), 8.3, 8.45), ...timed(bird('b2', 1650, 342, 28), 8.45, 8.6));
+  return nsOps(ops, 'T');
+}
+// The walker: enters from the left, walks the ground line (4-drawing cycle, each drawing held 2 steps of the
+// 12 fps clock), stops by the house and waves (2 drawings, each held 3 steps).
+const WALK = { who: 'mira', t0: 1.6, t1: 6.3, x0: -90, x1: 1122, scale: 0.78, hold: 2, waveHold: 3, waveFrom: 6.5 };
+function walkerAt(t, isTimed) {
+  const SP = !!(window.SPEOPLE && SPEOPLE.figure);
+  if (!isTimed || t >= WALK.t1) {
+    const settle = isTimed && t < WALK.waveFrom;
+    const k = isTimed ? Math.floor((t - WALK.waveFrom) * 12 / WALK.waveHold) % 2 : 0;
+    if (!SP) return { k: 'grp', x: WALK.x1, y: GROUND_Y, ops: waverOps('fig', 236, settle ? 0 : k, LOOK_A) };
+    return person(WALK.who, settle ? { x: WALK.x1, y: GROUND_Y, scale: WALK.scale, pose: 'stand', facing: -1, expr: 'happy' } : { x: WALK.x1, y: GROUND_Y, scale: WALK.scale, pose: 'wave', phase: (k + 0.5) / 2, facing: -1, expr: 'happy' });
+  }
+  if (t < WALK.t0) return null;
+  const s = Math.floor((t - WALK.t0) * 12 + 1e-6);
+  const d = Math.floor(s / WALK.hold) % 4;
+  const x = WALK.x0 + (WALK.x1 - WALK.x0) * (s / ((WALK.t1 - WALK.t0) * 12));
+  if (!SP) return { k: 'grp', x, y: GROUND_Y, ops: walkerOps('fig', 236, d, LOOK_A) };
+  return person(WALK.who, { x, y: GROUND_Y, scale: WALK.scale, pose: 'walk', phase: (d + 0.5) / 4, facing: 1, expr: 'neutral' });
+}
+let TITLE_OPS = null;
+function drawTitle(g, t, isTimed) {
+  TITLE_OPS = TITLE_OPS || titleScene(); NEEDLE = null;
+  runOps(g, TITLE_OPS, t, isTimed);
+  const w = walkerAt(t, isTimed); if (w) runOps(g, [w], t, false);
+  if (NEEDLE) drawNeedle(g, NEEDLE);
+}
+
+// ---------- SF2: the kitchen. Two of the cast at the table with cups; a striped window; the cat on the sill.
+function kitchenScene() {
+  const ops = [], FL = 930, SC = 1.6;
+  const A = { who: 'mira', x: 560, y: FL, scale: SC, pose: 'sit', seat: 'chair', holding: 'cup', facing: 1, expr: 'neutral' };
+  const B = { who: 'elsa', x: 1360, y: FL, scale: SC, pose: 'sit', seat: 'chair', holding: 'cup', facing: -1, expr: 'happy' };
+  const aA = anchorsOf(A.who, A) || { seat: [560, 800], hold: [722, 714] }, aB = anchorsOf(B.who, B) || { seat: [1360, 812], hold: [1207, 742] };
+  const TY = Math.round(aB.hold[1] + 22);
+  // floor and floorboards
+  ops.push({ k: 'back', id: 'floor', pts: [[0, FL], [1920, FL]], color: P.ink, w: 3.4, len: 13 });
+  [[962, 15, 10], [1004, 17, 11], [1056, 19, 12]].forEach(([y, l, gp], i) => ops.push({ k: 'run', id: 'fl' + i, pts: [[0, y], [1920, y + 2]], color: P.rose, len: l, gap: gp, w: 3.2 }));
+  ops.push({ k: 'run', id: 'dado', pts: [[0, 652], [1920, 652]], color: P.mustard, len: 10, gap: 8, w: 3 });
+  // window with sky, hill and a cloud; frame, bars, sill
+  const wx0 = 800, wx1 = 1120, wy0 = 130, wy1 = 450, fw = 20;
+  const outer = rect(wx0, wy0, wx1 - wx0, wy1 - wy0), inner = rect(wx0 + fw, wy0 + fw, wx1 - wx0 - 2 * fw, wy1 - wy0 - 2 * fw);
+  ops.push(satinO('wsky', [inner], P.sky, 0, { maxLen: 80 }));
+  const hill = J(cr([[wx0 + fw, 380], [900, 352], [990, 372], [1060, 346], [wx1 - fw, 360]], false, 8), [[wx1 - fw, wy1 - fw], [wx0 + fw, wy1 - fw]]);
+  ops.push(satinO('whill', [hill], P.leaf, 0, { maxLen: 80 }));
+  ops.push({ k: 'back', id: 'wcloud', pts: cr([[868, 240], [888, 214], [928, 216], [948, 196], [988, 204], [1002, 234], [868, 240]], false, 6), color: P.cream, w: 3.6, len: 9 });
+  ops.push(satinO('wframe', [outer, inner], P.mustard, 90, {}));
+  ops.push(satinO('wbarv', [rect(954, wy0 + fw, 12, wy1 - wy0 - 2 * fw)], P.mustard, 0, {}), satinO('wbarh', [rect(wx0 + fw, 284, wx1 - wx0 - 2 * fw, 12)], P.mustard, 90, {}));
+  ops.push(outline('wout', outer), outline('win', inner));
+  const sill = rect(wx0 - 26, wy1, wx1 - wx0 + 52, 22);
+  ops.push(...shape('sill', sill, P.mustard, 0));
+  // curtains, striped, gathered with a tie
+  const curtL = cr([[700, 108], [800, 108], [806, 230], [772, 310], [820, 500], [690, 500], [722, 310], [700, 230]], true, 6);
+  const curtR = curtL.map(q => [1920 - q[0], q[1]]);
+  ops.push(satinO('curtL', [curtL], P.rose, 90, { stripes: [P.rose, P.cream, P.rose, P.brick], bandPx: 11 }), outline('curtL.o', curtL));
+  ops.push(satinO('curtR', [curtR], P.rose, 90, { stripes: [P.rose, P.cream, P.rose, P.brick], bandPx: 11 }), outline('curtR.o', curtR));
+  ops.push({ k: 'column', id: 'tieL', pts: [[720, 310], [774, 310]], color: P.mustard, hw: 8, slant: 0 }, { k: 'column', id: 'tieR', pts: [[1146, 310], [1200, 310]], color: P.mustard, hw: 8, slant: 0 });
+  ops.push({ k: 'back', id: 'rod', pts: [[680, 104], [1240, 104]], color: P.ink, w: 3.6, len: 13 }, { k: 'knots', id: 'rodk', pts: [[676, 104, 8], [1244, 104, 8]], color: P.ink });
+  // the cat on the sill
+  const cx = 1040, cy = wy1;
+  const cat = cr([[cx - 30, cy], [cx - 32, cy - 40], [cx - 22, cy - 66], [cx - 26, cy - 94], [cx - 13, cy - 81], [cx, cy - 83], [cx + 12, cy - 96], [cx + 12, cy - 70], [cx + 6, cy - 50], [cx + 22, cy - 22], [cx + 26, cy]], true, 6);
+  ops.push(satinO('cat', [cat], P.ink, 80, { maxLen: 40, sheen: 1.3 }));
+  ops.push({ k: 'column', id: 'cattail', pts: cr([[cx + 20, cy - 4], [cx + 46, cy + 8], [cx + 52, cy + 42], [cx + 40, cy + 70]], false, 8), color: P.ink, hw: 5.5, slant: 20 });
+  ops.push({ k: 'knots', id: 'cateye', pts: [[cx - 17, cy - 70, 4], [cx + 1, cy - 70, 4]], color: P.straw });
+  // a picture on the wall: a sprig in a frame
+  const pf = rect(220, 190, 170, 214), pfi = rect(236, 206, 138, 182);
+  ops.push(satinO('pframe', [pf, pfi], P.brick, 0, {}), outline('pf.o', pf), outline('pf.i', pfi));
+  ops.push(...sprig('psp', [305, 380], [[300, 330], [312, 282], [306, 240]], [[302, 342, 200, 24, 11], [303, 338, -20, 24, 11], [310, 294, 210, 22, 10], [311, 290, -30, 22, 10]], [[306, 236, 14, P.rose, P.mustard], [282, 292, 10, P.mustard, P.brick], [330, 312, 10, P.rose, P.straw]]));
+  // a shelf with plates and jars, right
+  ops.push(...shape('shelf', rect(1540, 330, 300, 16), P.mustard, 0));
+  ops.push({ k: 'column', id: 'brk1', pts: [[1580, 346], [1580, 374], [1602, 346]], color: P.ink, hw: 2.4 }, { k: 'column', id: 'brk2', pts: [[1800, 346], [1800, 374], [1778, 346]], color: P.ink, hw: 2.4 });
+  [[1600, 270, 44, P.sky], [1680, 264, 52, P.rose]].forEach(([x, y, r, c], i) => {
+    ops.push({ k: 'back', id: 'pl' + i, pts: closed(arc(x, y + 8, r, r, 0, 360, 40)), color: P.ink, w: 3.2, len: 10 }, { k: 'run', id: 'plr' + i, pts: closed(arc(x, y + 8, r * 0.68, r * 0.68, 0, 360, 36)), color: c, len: 7, gap: 6, w: 3 }, { k: 'knots', id: 'plc' + i, pts: [[x, y + 8, 6]], color: c });
+  });
+  { const jar = J(line(1752, 330, 1746, 278), arc(1770, 278, 24, 9, 180, 360, 10), line(1794, 278, 1788, 330)); ops.push(...shape('jar', jar, P.straw, 90), ...shape('jarlid', rect(1748, 262, 44, 11), P.brick, 0)); }
+  // chairs (side view), behind the sitters
+  const chair = (id, sx, sy, dir) => {
+    const back = sx - dir * 52, front = sx + dir * 50, o = [];
+    o.push({ k: 'column', id: id + '.seat', pts: [[back - dir * 6, sy + 6], [front + dir * 6, sy + 6]], color: P.mustard, hw: 8, slant: 0 });
+    o.push({ k: 'column', id: id + '.post', pts: [[back, FL], [back, sy - 150]], color: P.mustard, hw: 7, slant: 10 });
+    o.push({ k: 'column', id: id + '.leg', pts: [[front, sy + 12], [front, FL]], color: P.mustard, hw: 6.5, slant: 10 });
+    o.push({ k: 'column', id: id + '.rail1', pts: [[back, sy - 120], [back + dir * 18, sy - 120]], color: P.mustard, hw: 6, slant: 0 }, { k: 'column', id: id + '.rail2', pts: [[back, sy - 80], [back + dir * 18, sy - 80]], color: P.mustard, hw: 6, slant: 0 });
+    return o;
+  };
+  ops.push(...chair('chA', aA.seat[0], aA.seat[1], 1), ...chair('chB', aB.seat[0], aB.seat[1], -1));
+  // the two at the table
+  ops.push(person(A.who, A, () => ({ k: 'grp', x: 560, y: 650, ops: seatedOps('pA', 600, LOOK_C, 1, 16) })));
+  ops.push(person(B.who, B, () => ({ k: 'grp', x: 1360, y: 650, ops: seatedOps('pB', 600, LOOK_B, -1, -16) })));
+  // table: a striped cloth with a cross-stitch border and a scalloped hem
+  const tx0 = 690, tx1 = 1232, hemY = 858;
+  const cloth = J([[tx0 + 8, TY], [tx1 - 8, TY], [tx1 + 4, hemY]], (() => { const o = []; for (let x = tx1 + 4; x >= tx0 - 4; x -= 4) o.push([x, hemY + 11 * Math.abs(Math.sin((x - tx0 + 4) / (tx1 - tx0 + 8) * Math.PI * 9))]); return o; })(), [[tx0 - 4, hemY]]);
+  ops.push(satinO('cloth', [cloth], P.cream, 90, { stripes: [P.blush, P.cream], bandPx: 16 }), outline('cloth.o', cloth));
+  { const list = []; for (let x = tx0 + 22; x < tx1 - 14; x += 22) list.push([x - 6, hemY - 30, x + 6, hemY - 18], [x + 6, hemY - 30, x - 6, hemY - 18]); ops.push({ k: 'threads', id: 'xborder', list, color: P.brick, w: 3 }); }
+  ops.push({ k: 'column', id: 'legL', pts: [[tx0 + 30, hemY + 8], [tx0 + 31, FL]], color: P.ink, hw: 6.5, slant: 0 }, { k: 'column', id: 'legR', pts: [[tx1 - 30, hemY + 8], [tx1 - 31, FL]], color: P.ink, hw: 6.5, slant: 0 });
+  // teapot, bread
+  const pc = 948;
+  const pot = cr([[pc - 60, TY - 4], [pc - 76, TY - 58], [pc - 50, TY - 102], [pc, TY - 112], [pc + 50, TY - 102], [pc + 76, TY - 58], [pc + 60, TY - 4]], true, 6);
+  ops.push({ k: 'column', id: 'spout', pts: cr([[pc + 64, TY - 48], [pc + 96, TY - 68], [pc + 114, TY - 102]], false, 6), color: P.wine, hw: 8, slant: 0 });
+  ops.push(satinO('pot', [pot], P.wine, 0, { stripes: [P.wine, P.brick], bandPx: 22 }), outline('pot.o', pot));
+  ops.push(...shape('lid', arc(pc, TY - 110, 34, 15, 180, 360, 12), P.mustard, 90), { k: 'knots', id: 'lidk', pts: [[pc, TY - 130, 7]], color: P.ink });
+  ops.push({ k: 'back', id: 'handle', pts: cr([[pc - 68, TY - 90], [pc - 106, TY - 80], [pc - 108, TY - 38], [pc - 70, TY - 26]], false, 8), color: P.ink, w: 4.4, len: 10 });
+  ops.push({ k: 'knots', id: 'potdots', pts: [[pc - 36, TY - 56, 5, P.cream], [pc, TY - 60, 5, P.cream], [pc + 36, TY - 56, 5, P.cream]] });
+  ops.push(...shape('plate', J(arc(1086, TY - 6, 56, 10, 180, 360, 14), arc(1086, TY - 6, 56, 6, 0, 180, 10)), P.cream, 0));
+  ops.push(...shape('bread', cr([[1046, TY - 12], [1054, TY - 36], [1086, TY - 46], [1118, TY - 36], [1126, TY - 12]], true, 6), P.mustard, 20));
+  ops.push({ k: 'run', id: 'bc1', pts: [[1068, TY - 32], [1076, TY - 18]], color: P.brick, len: 6, gap: 4, w: 2.8 }, { k: 'run', id: 'bc2', pts: [[1094, TY - 36], [1102, TY - 22]], color: P.brick, len: 6, gap: 4, w: 2.8 });
+  ops.push(steamOp('steam', [[aA.hold[0], aA.hold[1] - 34, 2, 110], [aB.hold[0], aB.hold[1] - 34, 2, 100], [pc + 118, TY - 112, 2, 90]]));
+  return nsOps(ops, 'K');
+}
+
+// ---------- SF3: the long way home. A figure on a garden path, past a tree; birds, clouds, a caption.
+function gardenScene() {
+  const ops = [];
+  ops.push(satinO('sun', [arc(150, 140, 46, 46, 0, 360, 40)], P.mustard, 30, {}));
+  { const list = []; for (let i = 0; i < 14; i++) { const a = i * 360 / 14 * D2R; list.push([150 + Math.cos(a) * 60, 140 + Math.sin(a) * 60, 150 + Math.cos(a) * 84, 140 + Math.sin(a) * 84]); } ops.push({ k: 'threads', id: 'rays', list, color: P.mustard, w: 3.4 }); }
+  const cloud = (id, x, y, s) => [{ k: 'back', id, pts: J(cloudPts(x, y, s), [[x, y]]), color: P.sky, w: 3.4, len: 12 }, { k: 'run', id: id + 'i', pts: [[x + 50 * s, y - 16 * s], [x + 240 * s, y - 16 * s]], color: P.sky, len: 9, gap: 8, w: 3 }];
+  ops.push(...cloud('cl1', 330, 270, 1.0), ...cloud('cl2', 820, 170, 0.8));
+  ops.push({ k: 'stem', id: 'hz', pts: cr([[0, 560], [260, 520], [520, 548], [800, 506], [1100, 540], [1280, 524]], false, 10), color: P.leaf, w: 3.6, len: 15 });
+  ops.push({ k: 'run', id: 'hz2', pts: cr([[60, 588], [360, 568], [700, 582], [1000, 564], [1240, 576]], false, 10), color: P.leaf, len: 9, gap: 10, w: 3 });
+  // fence
+  { const list = []; for (let x = 40; x < 1250; x += 46) list.push([x, 714, x + 1, 632]); ops.push({ k: 'threads', id: 'pick', list, color: P.brick, w: 3.6 }); }
+  ops.push({ k: 'back', id: 'rail1', pts: [[20, 654], [1262, 652]], color: P.brick, w: 3.4, len: 12 }, { k: 'back', id: 'rail2', pts: [[20, 694], [1262, 692]], color: P.brick, w: 3.4, len: 12 });
+  ops.push({ k: 'world', id: 'bush1', fn: (g, t) => SWORLD.bush(g, 250, 716, { w: 250, h: 130, berries: 'brick', t, seed: 3 }) });
+  ops.push({ k: 'world', id: 'bush2', fn: (g, t) => SWORLD.bush(g, 1040, 716, { w: 200, h: 110, t, seed: 5 }) });
+  // path edges and stepping stones
+  ops.push({ k: 'run', id: 'pe1', pts: cr([[0, 770], [400, 764], [800, 772], [1200, 762], [1920, 770]], false, 10), color: P.mustard, len: 13, gap: 8, w: 3.4 });
+  ops.push({ k: 'run', id: 'pe2', pts: cr([[0, 922], [400, 932], [800, 920], [1200, 930], [1920, 922]], false, 10), color: P.mustard, len: 13, gap: 8, w: 3.4 });
+  [[90, 862], [300, 822], [520, 882], [960, 826], [1170, 874], [1420, 832], [1650, 880], [1840, 828]].forEach(([x, y], i) => { const st = cr([[x - 44, y], [x - 30, y - 18], [x + 10, y - 22], [x + 40, y - 10], [x + 42, y + 10], [x + 6, y + 20], [x - 34, y + 16]], true, 6); ops.push(satinO('st' + i, [st], P.blush, 20 + i * 13, {}), { k: 'back', id: 'st.o' + i, pts: closed(st), color: P.rose, w: 3, len: 9 }); });
+  // the tree
+  ops.push(...treeOps('gtree', 1460, 800, 780, { fruit: P.brick, fruit2: P.rose, leaf: 13, sprigs: 120, crown: 0.46, crownH: 0.7, trunk: 0.46, girth: 0.08, nFruit: 16 }));
+  // birds: three in the air, one on a branch
+  ops.push(...bird('bA', 720, 300, 36), ...bird('bB', 790, 336, 28), ...bird('bC', 664, 352, 24));
+  const tx = 1450;
+  ops.push({ k: 'column', id: 'branch', pts: cr([[tx + 20, 610], [tx + 120, 596], [tx + 270, 600]], false, 6), color: P.brick, hw: 6, slant: 10, taper: 0.4 });
+  const perched = cr([[tx + 196, 588], [tx + 214, 572], [tx + 236, 574], [tx + 250, 558], [tx + 262, 564], [tx + 256, 582], [tx + 236, 596], [tx + 206, 596]], true, 6);
+  ops.push(satinO('pbird', [perched], P.ink, 10, { sheen: 1.3 }), { k: 'knots', id: 'pbeak', pts: [[tx + 266, 564, 3.8, P.mustard]] });
+  // flowers and grass along the path
+  [[60, 750, P.rose], [180, 746, P.mustard], [330, 752, P.rose], [470, 744, P.brick], [1060, 748, P.mustard], [1200, 742, P.rose], [1560, 750, P.rose], [1700, 744, P.mustard], [1820, 750, P.brick]].forEach(([x, y, c], i) => {
+    ops.push({ k: 'stem', id: 'gs' + i, pts: cr([[x, 768], [x + 4, y + 30], [x, y + 8]], false, 6), color: P.leaf, w: 3, len: 8 });
+    ops.push({ k: 'daisies', id: 'gl' + i, list: [[x + 2, y + 36, -30, 22, 10, P.leaf], [x + 2, y + 36, 210, 22, 10, P.leaf]] });
+    ops.push(...flower('gf' + i, x, y, 13, c, P.straw, 5, i * 17));
+  });
+  [40, 260, 400, 600, 900, 1120, 1300, 1500, 1760, 1900].forEach((x, i) => ops.push(tuft('gt' + i, x, 958 + (i % 3) * 12, 24 + (i % 2) * 6)));
+  // the walker on the path
+  ops.push(person('joe', { x: 720, y: 878, scale: 1.08, pose: 'walk', phase: 0.625, facing: 1, expr: 'neutral' }, () => ({ k: 'grp', x: 700, y: 880, ops: walkerOps('walk3', 330, 0, LOOK_B) })));
+  ops.push({ k: 'text', id: 'cap3', str: 'the long way home', x: 120, y: 1030, size: 46, color: P.ink, style: 'back', w: 3.4 });
+  return nsOps(ops, 'G');
+}
+
+// ================================================================ draw
+const CACHE = {};
+function drawMode(mode, t) {
+  const ts = Math.floor(t * FPS_STEP + 1e-6) / FPS_STEP; STEP = Math.round(ts * FPS_STEP);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(FABRIC, 0, 0);
+  if (mode === 'sf1') { STEP = 0; drawTitle(ctx, 99, false); }
+  else if (mode === 'sf2') { STEP = 0; runOps(ctx, CACHE.k || (CACHE.k = kitchenScene()), 0, false); }
+  else if (mode === 'sf3') { STEP = 0; runOps(ctx, CACHE.g || (CACHE.g = gardenScene()), 0, false); }
+  else if (mode === 'ident') { drawTitle(ctx, ts, true); }
+}
+window.draw = (mode, t) => drawMode(mode, +t || 0);
+
+(async () => {
+  await window.KITS;
+  FABRIC = HAS('fabric') ? STITCH.fabric(null, W, H, { tone: FABRIC_TONE, seed: 7 }) : makeFabric(20261205);
+  const q = new URLSearchParams(location.search);
+  window.READY = true;
+  if (q.get('mode')) { window.draw(q.get('mode'), +(q.get('t') || 0)); window.FRAME_READY = true; }
+})();
+</script>
+</body></html>

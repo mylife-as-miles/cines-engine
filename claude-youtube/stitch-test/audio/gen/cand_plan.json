@@ -1,0 +1,580 @@
+{
+ "needle_1": {
+  "pin": {
+   "file": "audio/gen/cand_needle_1__pin.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 1.46 s",
+   "dur_s": 0.114
+  },
+  "pin_skin": {
+   "file": "audio/gen/cand_needle_1__pin_skin.wav",
+   "source": "cc0 456772 pierce at 1.46 s + numpy membrane (the hoop's linen as a drum skin) at -10 dB",
+   "dur_s": 0.114
+  },
+  "synth": {
+   "file": "audio/gen/cand_needle_1__synth.wav",
+   "source": "numpy: a fibre tick, the linen membrane and a short scrape",
+   "dur_s": 0.12
+  },
+  "pin_soft": {
+   "file": "audio/gen/cand_needle_1__pin_soft.wav",
+   "source": "cc0 456772 pierce at 1.46 s, low-passed at 6 kHz",
+   "dur_s": 0.114
+  }
+ },
+ "needle_2": {
+  "pin": {
+   "file": "audio/gen/cand_needle_2__pin.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 3.47 s",
+   "dur_s": 0.114
+  },
+  "pin_skin": {
+   "file": "audio/gen/cand_needle_2__pin_skin.wav",
+   "source": "cc0 456772 pierce at 3.47 s + numpy membrane (the hoop's linen as a drum skin) at -10 dB",
+   "dur_s": 0.114
+  },
+  "synth": {
+   "file": "audio/gen/cand_needle_2__synth.wav",
+   "source": "numpy: a fibre tick, the linen membrane and a short scrape",
+   "dur_s": 0.12
+  },
+  "pin_soft": {
+   "file": "audio/gen/cand_needle_2__pin_soft.wav",
+   "source": "cc0 456772 pierce at 3.47 s, low-passed at 6 kHz",
+   "dur_s": 0.114
+  }
+ },
+ "needle_3": {
+  "pin": {
+   "file": "audio/gen/cand_needle_3__pin.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 6.05 s",
+   "dur_s": 0.114
+  },
+  "pin_skin": {
+   "file": "audio/gen/cand_needle_3__pin_skin.wav",
+   "source": "cc0 456772 pierce at 6.05 s + numpy membrane (the hoop's linen as a drum skin) at -10 dB",
+   "dur_s": 0.114
+  },
+  "synth": {
+   "file": "audio/gen/cand_needle_3__synth.wav",
+   "source": "numpy: a fibre tick, the linen membrane and a short scrape",
+   "dur_s": 0.12
+  },
+  "pin_soft": {
+   "file": "audio/gen/cand_needle_3__pin_soft.wav",
+   "source": "cc0 456772 pierce at 6.05 s, low-passed at 6 kHz",
+   "dur_s": 0.114
+  }
+ },
+ "thread_draw": {
+  "brd85": {
+   "file": "audio/gen/cand_thread_draw__brd85.wav",
+   "source": "cc0 563779 (joesgarage, \"point broderie\"), 85.50-86.05 s: one pull of the thread",
+   "dur_s": 0.548
+  },
+  "brd22": {
+   "file": "audio/gen/cand_thread_draw__brd22.wav",
+   "source": "cc0 563779, 22.55-23.10 s: one pull of the thread",
+   "dur_s": 0.505
+  },
+  "brd_long": {
+   "file": "audio/gen/cand_thread_draw__brd_long.wav",
+   "source": "cc0 563779, two pulls of one stitch (85.50-86.00, 86.27-86.72 s) run into one long draw",
+   "dur_s": 0.848
+  },
+  "pull409": {
+   "file": "audio/gen/cand_thread_draw__pull409.wav",
+   "source": "cc0 409164 (alisss77, \"pull the thread\"), 0.50-1.05 s",
+   "dur_s": 0.55
+  },
+  "synth": {
+   "file": "audio/gen/cand_thread_draw__synth.wav",
+   "source": "numpy: stick-slip friction noise rising with the speed of the draw, a resonance, the tug",
+   "dur_s": 0.791
+  },
+  "pull409_vs": {
+   "file": "audio/gen/cand_thread_draw__pull409_vs.wav",
+   "source": "cc0 409164 \"pull the thread\", 0.50-1.05 s, 4 semitones slower (a longer, heavier draw)",
+   "dur_s": 0.693
+  },
+  "pull409_st": {
+   "file": "audio/gen/cand_thread_draw__pull409_st.wav",
+   "source": "cc0 409164 \"pull the thread\", 0.50-1.05 s, stretched 1.7x with the pitch kept (rubberband)",
+   "dur_s": 0.93
+  },
+  "pull409_brd": {
+   "file": "audio/gen/cand_thread_draw__pull409_brd.wav",
+   "source": "cc0 409164 \"pull the thread\" with the end of a cc0 563779 pull (85.62-86.05 s) at -7 dB carrying it on",
+   "dur_s": 0.65
+  }
+ },
+ "stitch_run_s": {
+  "pfr": {
+   "file": "audio/gen/cand_stitch_run_s__pfr.wav",
+   "source": "cc0 188178 pulls, one every 1/6 s (two frames at 12 fps)",
+   "dur_s": 0.648
+  },
+  "pin_pfr": {
+   "file": "audio/gen/cand_stitch_run_s__pin_pfr.wav",
+   "source": "cc0 456772 pierces at -12 dB, each followed 45 ms later by a cc0 188178 pull; one stitch every 1/6 s",
+   "dur_s": 0.685
+  },
+  "pin_brd": {
+   "file": "audio/gen/cand_stitch_run_s__pin_brd.wav",
+   "source": "cc0 456772 pierces at -10 dB, each followed by the first 0.17 s of a cc0 563779 pull; one stitch every 1/6 s",
+   "dur_s": 0.71
+  },
+  "synth": {
+   "file": "audio/gen/cand_stitch_run_s__synth.wav",
+   "source": "numpy: synthetic pierces and short draws, one stitch every 1/6 s",
+   "dur_s": 0.69
+  },
+  "pfr_q": {
+   "file": "audio/gen/cand_stitch_run_s__pfr_q.wav",
+   "source": "cc0 188178 pulls, one every 0.25 s (three frames at 12 fps)",
+   "dur_s": 0.659
+  },
+  "pfr_orig": {
+   "file": "audio/gen/cand_stitch_run_s__pfr_orig.wav",
+   "source": "cc0 188178 as recorded (one stitch every 0.6 s or so)",
+   "dur_s": 1.83
+  }
+ },
+ "stitch_run_l": {
+  "pfr": {
+   "file": "audio/gen/cand_stitch_run_l__pfr.wav",
+   "source": "cc0 188178 pulls, one every 1/6 s (two frames at 12 fps)",
+   "dur_s": 1.325
+  },
+  "pin_pfr": {
+   "file": "audio/gen/cand_stitch_run_l__pin_pfr.wav",
+   "source": "cc0 456772 pierces at -12 dB, each followed 45 ms later by a cc0 188178 pull; one stitch every 1/6 s",
+   "dur_s": 1.362
+  },
+  "pin_brd": {
+   "file": "audio/gen/cand_stitch_run_l__pin_brd.wav",
+   "source": "cc0 456772 pierces at -10 dB, each followed by the first 0.17 s of a cc0 563779 pull; one stitch every 1/6 s",
+   "dur_s": 1.377
+  },
+  "synth": {
+   "file": "audio/gen/cand_stitch_run_l__synth.wav",
+   "source": "numpy: synthetic pierces and short draws, one stitch every 1/6 s",
+   "dur_s": 1.357
+  },
+  "pfr_q": {
+   "file": "audio/gen/cand_stitch_run_l__pfr_q.wav",
+   "source": "cc0 188178 pulls, one every 0.25 s (three frames at 12 fps)",
+   "dur_s": 1.158
+  },
+  "pfr_orig": {
+   "file": "audio/gen/cand_stitch_run_l__pfr_orig.wav",
+   "source": "cc0 188178 as recorded (one stitch every 0.6 s or so)",
+   "dur_s": 3.063
+  }
+ },
+ "snip": {
+  "es_snip0": {
+   "file": "audio/gen/cand_snip__es_snip0.wav",
+   "source": "earshot scissors/snip (coded), +3 st",
+   "dur_s": 0.356
+  },
+  "es_snip1": {
+   "file": "audio/gen/cand_snip__es_snip1.wav",
+   "source": "earshot scissors/snip (coded), seed 1, +3 st",
+   "dur_s": 0.356
+  },
+  "es_delete": {
+   "file": "audio/gen/cand_snip__es_delete.wav",
+   "source": "earshot delete/snip (built from a learned scissors recording), +2 st",
+   "dur_s": 0.576
+  },
+  "es_cut1": {
+   "file": "audio/gen/cand_snip__es_cut1.wav",
+   "source": "earshot scissors/cut (learned: BigSoundBank \"Scissors\"), its first stroke, +3 st",
+   "dur_s": 0.146
+  },
+  "es_delete1": {
+   "file": "audio/gen/cand_snip__es_delete1.wav",
+   "source": "earshot delete/snip, seed 1, at pitch",
+   "dur_s": 0.635
+  },
+  "es_delete2": {
+   "file": "audio/gen/cand_snip__es_delete2.wav",
+   "source": "earshot delete/snip, seed 2, at pitch",
+   "dur_s": 0.634
+  },
+  "es_delete0_0": {
+   "file": "audio/gen/cand_snip__es_delete0_0.wav",
+   "source": "earshot delete/snip, seed 0, at pitch",
+   "dur_s": 0.648
+  },
+  "es_cut2": {
+   "file": "audio/gen/cand_snip__es_cut2.wav",
+   "source": "earshot scissors/cut (learned: BigSoundBank \"Scissors\"), its second stroke",
+   "dur_s": 0.267
+  }
+ },
+ "hoop_tighten": {
+  "screw_squeak": {
+   "file": "audio/gen/cand_hoop_tighten__screw_squeak.wav",
+   "source": "cc0 689920 (Sadiquecat, \"RC-N1 - Thumbscrew\") 1.80-3.05 s, under two squeaks of cc0 520914 (jmarcosfer, \"Wood-squeak\") at -9/-10 dB",
+   "dur_s": 1.244
+  },
+  "screw": {
+   "file": "audio/gen/cand_hoop_tighten__screw.wav",
+   "source": "cc0 689920 thumbscrew turned, 1.80-3.05 s",
+   "dur_s": 1.245
+  },
+  "squeaks": {
+   "file": "audio/gen/cand_hoop_tighten__squeaks.wav",
+   "source": "cc0 520914 wood squeaks (2.45-2.80, 4.55-4.82 s)",
+   "dur_s": 0.648
+  },
+  "es_screw": {
+   "file": "audio/gen/cand_hoop_tighten__es_screw.wav",
+   "source": "earshot screwdriver/screw (learned from CC0 recordings), 0.8-2.1 s",
+   "dur_s": 1.29
+  }
+ },
+ "thimble": {
+  "cc0_2": {
+   "file": "audio/gen/cand_thimble__cc0_2.wav",
+   "source": "cc0 216761 (snikpohneb, \"Thimble\"), its first strike, twice (tap-tap)",
+   "dur_s": 0.363
+  },
+  "cc0_1": {
+   "file": "audio/gen/cand_thimble__cc0_1.wav",
+   "source": "cc0 216761 first strike",
+   "dur_s": 0.203
+  },
+  "es_metal2": {
+   "file": "audio/gen/cand_thimble__es_metal2.wav",
+   "source": "earshot tick/metal (coded), +4 st, twice",
+   "dur_s": 0.499
+  },
+  "cc0_dry": {
+   "file": "audio/gen/cand_thimble__cc0_dry.wav",
+   "source": "cc0 216761 \"Thimble\", the first strike cut to 80 ms",
+   "dur_s": 0.083
+  },
+  "cc0_dry2": {
+   "file": "audio/gen/cand_thimble__cc0_dry2.wav",
+   "source": "cc0 216761, the first strike cut to 80 ms, twice",
+   "dur_s": 0.233
+  },
+  "tap_metal": {
+   "file": "audio/gen/cand_thimble__tap_metal.wav",
+   "source": "earshot tap/fingertip (learned) under tick/metal (coded) +5 st: a thimbled fingertip tapping wood",
+   "dur_s": 0.733
+  }
+ },
+ "button_drop": {
+  "cc0_a": {
+   "file": "audio/gen/cand_button_drop__cc0_a.wav",
+   "source": "cc0 97893 (moxobna, \"button_drop\"), 0.95-2.05 s",
+   "dur_s": 1.071
+  },
+  "cc0_b": {
+   "file": "audio/gen/cand_button_drop__cc0_b.wav",
+   "source": "cc0 97893, 10.55-11.80 s",
+   "dur_s": 1.234
+  },
+  "cc0_c": {
+   "file": "audio/gen/cand_button_drop__cc0_c.wav",
+   "source": "cc0 97893, 15.10-16.60 s",
+   "dur_s": 1.488
+  },
+  "es_coin": {
+   "file": "audio/gen/cand_button_drop__es_coin.wav",
+   "source": "earshot coin/drop (coded), +2 st",
+   "dur_s": 0.858
+  },
+  "cc0_a_short": {
+   "file": "audio/gen/cand_button_drop__cc0_a_short.wav",
+   "source": "cc0 97893 \"button_drop\", 0.95-1.50 s (the drop and first bounces)",
+   "dur_s": 0.531
+  },
+  "cc0_c_short": {
+   "file": "audio/gen/cand_button_drop__cc0_c_short.wav",
+   "source": "cc0 97893, 15.10-15.75 s",
+   "dur_s": 0.648
+  }
+ },
+ "rustle": {
+  "ienba_a": {
+   "file": "audio/gen/cand_rustle__ienba_a.wav",
+   "source": "cc0 850705 (IENBA, \"Soft Fabric Rustle\"), 6.45-7.70 s",
+   "dur_s": 1.244
+  },
+  "ienba_b": {
+   "file": "audio/gen/cand_rustle__ienba_b.wav",
+   "source": "cc0 850705, 1.45-2.70 s",
+   "dur_s": 1.241
+  },
+  "ienba2": {
+   "file": "audio/gen/cand_rustle__ienba2.wav",
+   "source": "cc0 850704 (IENBA, \"Soft Fabric Rustle 2\"), 1.0-2.2 s",
+   "dur_s": 1.198
+  },
+  "es_cloth": {
+   "file": "audio/gen/cand_rustle__es_cloth.wav",
+   "source": "earshot cloth/rustle (learned: Kenney rpg-audio cloth1, CC0)",
+   "dur_s": 0.78
+  },
+  "es_cloth1": {
+   "file": "audio/gen/cand_rustle__es_cloth1.wav",
+   "source": "earshot cloth/rustle (learned: Kenney rpg-audio, CC0), seed 1",
+   "dur_s": 0.677
+  },
+  "es_cloth2": {
+   "file": "audio/gen/cand_rustle__es_cloth2.wav",
+   "source": "earshot cloth/rustle (learned: Kenney rpg-audio, CC0), seed 2",
+   "dur_s": 0.481
+  },
+  "es_velvet": {
+   "file": "audio/gen/cand_rustle__es_velvet.wav",
+   "source": "earshot swipe/velvet (built from learned cloth)",
+   "dur_s": 1.153
+  },
+  "es_swipecloth": {
+   "file": "audio/gen/cand_rustle__es_swipecloth.wav",
+   "source": "earshot swipe/cloth",
+   "dur_s": 0.642
+  },
+  "cotton1": {
+   "file": "audio/gen/cand_rustle__cotton1.wav",
+   "source": "cc0 481075 (khenshom, \"Foley - Cotton clothes rustling\"), 32.48-33.68 s",
+   "dur_s": 1.184
+  },
+  "cotton2": {
+   "file": "audio/gen/cand_rustle__cotton2.wav",
+   "source": "cc0 481075 (khenshom, \"Foley - Cotton clothes rustling\"), 26.75-27.95 s",
+   "dur_s": 1.192
+  },
+  "cotton3": {
+   "file": "audio/gen/cand_rustle__cotton3.wav",
+   "source": "cc0 481075 (khenshom, \"Foley - Cotton clothes rustling\"), 15.28-16.48 s",
+   "dur_s": 1.189
+  },
+  "ruffle": {
+   "file": "audio/gen/cand_rustle__ruffle.wav",
+   "source": "cc0 641383 (WhiteFire43, \"Clothing Ruffle 01\"), 4.49-5.80 s",
+   "dur_s": 1.278
+  }
+ },
+ "step_walk": {
+  "lawn": {
+   "file": "audio/gen/cand_step_walk__lawn.wav",
+   "source": "earshot step/lawn (learned: Kenney footstep_grass_001, CC0), 4 takes",
+   "dur_s": 1.982
+  },
+  "powder": {
+   "file": "audio/gen/cand_step_walk__powder.wav",
+   "source": "earshot step/powder (learned: BigSoundBank \"Footstep in the Snow #2\", CC0)",
+   "dur_s": 2.119
+  },
+  "floor_lp": {
+   "file": "audio/gen/cand_step_walk__floor_lp.wav",
+   "source": "earshot step/floorboard (learned: BigSoundBank, CC0), low-passed at 1.8 kHz",
+   "dur_s": 1.966
+  },
+  "felt": {
+   "file": "audio/gen/cand_step_walk__felt.wav",
+   "source": "numpy: padded thuds with a fabric scuff",
+   "dur_s": 1.42
+  },
+  "grass": {
+   "file": "audio/gen/cand_step_walk__grass.wav",
+   "source": "earshot step/grass, 4 takes",
+   "dur_s": 1.845
+  },
+  "wood": {
+   "file": "audio/gen/cand_step_walk__wood.wav",
+   "source": "earshot step/wood, 4 takes",
+   "dur_s": 1.819
+  },
+  "floor": {
+   "file": "audio/gen/cand_step_walk__floor.wav",
+   "source": "earshot step/floorboard (learned), 4 takes",
+   "dur_s": 2.216
+  },
+  "lawn_lp": {
+   "file": "audio/gen/cand_step_walk__lawn_lp.wav",
+   "source": "earshot step/lawn (learned), low-passed at 2.5 kHz",
+   "dur_s": 2.212
+  }
+ },
+ "bird": {
+  "robin0": {
+   "file": "audio/gen/cand_bird__robin0.wav",
+   "source": "earshot chirp/robin (learned from CC0 recordings), seed 0, first 0.75 s",
+   "dur_s": 0.75
+  },
+  "robin1": {
+   "file": "audio/gen/cand_bird__robin1.wav",
+   "source": "earshot chirp/robin (learned from CC0 recordings), seed 1, first 0.75 s",
+   "dur_s": 0.75
+  },
+  "robin2": {
+   "file": "audio/gen/cand_bird__robin2.wav",
+   "source": "earshot chirp/robin (learned from CC0 recordings), seed 2, first 0.75 s",
+   "dur_s": 0.75
+  },
+  "cc0": {
+   "file": "audio/gen/cand_bird__cc0.wav",
+   "source": "cc0 233254 (alegemaate, \"Single Bird Chirp 2\")",
+   "dur_s": 0.749
+  }
+ },
+ "steam": {
+  "cc0_lp": {
+   "file": "audio/gen/cand_steam__cc0_lp.wav",
+   "source": "cc0 234782 (wubitog, \"Steam/hiss\"), low-passed at 6.5 kHz",
+   "dur_s": 1.222
+  },
+  "es_swell": {
+   "file": "audio/gen/cand_steam__es_swell.wav",
+   "source": "earshot swell/air (learned from CC0 recordings), 1.6 s, low-passed at 7 kHz",
+   "dur_s": 3.059
+  },
+  "wisp": {
+   "file": "audio/gen/cand_steam__wisp.wav",
+   "source": "numpy: a soft curling hiss",
+   "dur_s": 1.576
+  }
+ },
+ "tick": {
+  "es_tick2": {
+   "file": "audio/gen/cand_tick__es_tick2.wav",
+   "source": "earshot clock/tick (coded), tick and a lower tock half a second apart",
+   "dur_s": 0.674
+  },
+  "es_mech": {
+   "file": "audio/gen/cand_tick__es_mech.wav",
+   "source": "earshot clock/mechanical (learned from a CC0 recording)",
+   "dur_s": 0.427
+  },
+  "ticktock": {
+   "file": "audio/gen/cand_tick__ticktock.wav",
+   "source": "earshot clock/ticktock (coded), 2 s",
+   "dur_s": 1.974
+  },
+  "mech4": {
+   "file": "audio/gen/cand_tick__mech4.wav",
+   "source": "earshot clock/mechanical (learned: BigSoundBank \"Clock\"), four ticks half a second apart",
+   "dur_s": 1.79
+  },
+  "tick4": {
+   "file": "audio/gen/cand_tick__tick4.wav",
+   "source": "earshot clock/tick (coded), four ticks half a second apart",
+   "dur_s": 1.645
+  },
+  "mech1": {
+   "file": "audio/gen/cand_tick__mech1.wav",
+   "source": "earshot clock/mechanical (learned: BigSoundBank \"Clock\"), one tick",
+   "dur_s": 0.29
+  }
+ },
+ "chime": {
+  "mb_4th": {
+   "file": "audio/gen/cand_chime__mb_4th.wav",
+   "source": "earshot note/music_box (coded): C#6 then F#6, +5 cents (the sting's key and tuning)",
+   "dur_s": 1.794
+  },
+  "mb_arp": {
+   "file": "audio/gen/cand_chime__mb_arp.wav",
+   "source": "earshot note/music_box: F#5 A#5 C#6 F#6 rolled, +5 cents",
+   "dur_s": 2.099
+  },
+  "cel_mb": {
+   "file": "audio/gen/cand_chime__cel_mb.wav",
+   "source": "earshot note/celesta F#5 under music box C#6-F#6, +5 cents",
+   "dur_s": 2.588
+  },
+  "glock": {
+   "file": "audio/gen/cand_chime__glock.wav",
+   "source": "earshot note/glockenspiel (coded) C#6-F#6, +5 cents",
+   "dur_s": 4.399
+  }
+ },
+ "air": {
+  "floor": {
+   "file": "audio/gen/cand_air__floor.wav",
+   "source": "numpy: noise LP 900 / HP 60, two uncorrelated sides, 12 s seamless loop",
+   "dur_s": 12.0
+  }
+ },
+ "needle": {
+  "pin1.46": {
+   "file": "audio/gen/cand_needle__pin1.46.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 1.46 s",
+   "dur_s": 0.114
+  },
+  "pin1.46_slide": {
+   "file": "audio/gen/cand_needle__pin1.46_slide.wav",
+   "source": "cc0 456772, the pierce at 1.46 s with the pin sliding through after it",
+   "dur_s": 0.344
+  },
+  "pin3.47": {
+   "file": "audio/gen/cand_needle__pin3.47.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 3.47 s",
+   "dur_s": 0.114
+  },
+  "pin3.47_slide": {
+   "file": "audio/gen/cand_needle__pin3.47_slide.wav",
+   "source": "cc0 456772, the pierce at 3.47 s with the pin sliding through after it",
+   "dur_s": 0.354
+  },
+  "pin6.05": {
+   "file": "audio/gen/cand_needle__pin6.05.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 6.05 s",
+   "dur_s": 0.114
+  },
+  "pin6.05_slide": {
+   "file": "audio/gen/cand_needle__pin6.05_slide.wav",
+   "source": "cc0 456772, the pierce at 6.05 s with the pin sliding through after it",
+   "dur_s": 0.354
+  },
+  "pin8.52": {
+   "file": "audio/gen/cand_needle__pin8.52.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 8.52 s",
+   "dur_s": 0.114
+  },
+  "pin8.52_slide": {
+   "file": "audio/gen/cand_needle__pin8.52_slide.wav",
+   "source": "cc0 456772, the pierce at 8.52 s with the pin sliding through after it",
+   "dur_s": 0.334
+  },
+  "pin10.4": {
+   "file": "audio/gen/cand_needle__pin10.4.wav",
+   "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 10.4 s",
+   "dur_s": 0.114
+  },
+  "pin10.4_slide": {
+   "file": "audio/gen/cand_needle__pin10.4_slide.wav",
+   "source": "cc0 456772, the pierce at 10.4 s with the pin sliding through after it",
+   "dur_s": 0.334
+  }
+ },
+ "step": {
+  "floor0": {
+   "file": "audio/gen/cand_step__floor0.wav",
+   "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 0",
+   "dur_s": 0.618
+  },
+  "floor1": {
+   "file": "audio/gen/cand_step__floor1.wav",
+   "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 1",
+   "dur_s": 0.551
+  },
+  "floor2": {
+   "file": "audio/gen/cand_step__floor2.wav",
+   "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 2",
+   "dur_s": 0.541
+  },
+  "floor3": {
+   "file": "audio/gen/cand_step__floor3.wav",
+   "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 3",
+   "dur_s": 0.716
+  }
+ }
+}

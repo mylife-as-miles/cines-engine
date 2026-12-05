@@ -1,0 +1,191 @@
+{
+ "air": {
+  "file": "audio/sfx/air.flac",
+  "variant": "floor",
+  "source": "numpy: noise LP 900 / HP 60, two uncorrelated sides, 12 s seamless loop",
+  "why": "the room-tone floor under everything, so nothing is digitally dead",
+  "dur_s": 12.0,
+  "peak_s": 9.769,
+  "channels": 2
+ },
+ "bird": {
+  "file": "audio/sfx/bird.flac",
+  "variant": "robin0",
+  "source": "earshot chirp/robin (learned from CC0 recordings), seed 0, first 0.75 s",
+  "why": "94 %, z +3.0 against a squeaky toy, a balloon squeak, a whistle and a squeaky door",
+  "dur_s": 0.75,
+  "peak_s": 0.601,
+  "channels": 1
+ },
+ "button_drop": {
+  "file": "audio/sfx/button_drop.flac",
+  "variant": "cc0_c_short",
+  "source": "cc0 97893, 15.10-15.75 s",
+  "why": "91 %, z +3.2 against coins, dominoes, a ping pong ball and dice: the recorded button's drop and first bounces. The longer cuts (the whole clatter) read as dominoes",
+  "dur_s": 0.648,
+  "peak_s": 0.049,
+  "channels": 1
+ },
+ "chime": {
+  "file": "audio/sfx/chime.flac",
+  "variant": "mb_4th",
+  "source": "earshot note/music_box (coded): C#6 then F#6, +5 cents (the sting's key and tuning)",
+  "why": "88 %, z +3.3 against a doorbell, a phone notification, a bicycle bell and a microwave beep: two music-box notes, C#6 then F#6, in the sting's key and tuning. The four-note roll read as a doorbell (76 %)",
+  "dur_s": 1.794,
+  "peak_s": 0.115,
+  "channels": 1
+ },
+ "hoop_tighten": {
+  "file": "audio/sfx/hoop_tighten.flac",
+  "variant": "screw",
+  "source": "cc0 689920 thumbscrew turned, 1.80-3.05 s",
+  "why": "72 % against a ratchet wrench, a door creak, a clock and a balloon squeak: the recorded thumbscrew turned. Every build with a wood squeak read as a balloon squeak (94-99 %)",
+  "dur_s": 1.245,
+  "peak_s": 1.132,
+  "channels": 1
+ },
+ "needle_1": {
+  "file": "audio/sfx/needle_1.flac",
+  "variant": "pin3.47_slide",
+  "source": "cc0 456772, the pierce at 3.47 s with the pin sliding through after it",
+  "why": "94 % against a knife on a board, a mouse click, a finger snap and a water drop (best of 22 builds); the pin's slide through the weave after the pierce is what made it read",
+  "dur_s": 0.354,
+  "peak_s": 0.008,
+  "channels": 1
+ },
+ "needle_2": {
+  "file": "audio/sfx/needle_2.flac",
+  "variant": "pin10.4_slide",
+  "source": "cc0 456772, the pierce at 10.4 s with the pin sliding through after it",
+  "why": "81 %; a second recorded pierce with its slide",
+  "dur_s": 0.334,
+  "peak_s": 0.009,
+  "channels": 1
+ },
+ "needle_3": {
+  "file": "audio/sfx/needle_3.flac",
+  "variant": "pin10.4",
+  "source": "cc0 456772 (WavJunction.com, \"Sewing Pin Through Fabric\"), the pierce at 10.4 s",
+  "why": "78 %; the bare pierce, short, for fast stitches",
+  "dur_s": 0.114,
+  "peak_s": 0.009,
+  "channels": 1
+ },
+ "rustle": {
+  "file": "audio/sfx/rustle.flac",
+  "variant": "cotton2",
+  "source": "cc0 481075 (khenshom, \"Foley - Cotton clothes rustling\"), 26.75-27.95 s",
+  "why": "accepted fail: earshot's own first reading is 'cloth rustling' (z +2.9), but paper rustling wins the forced choice (70 %); every one of 12 builds lost to paper or a whoosh",
+  "dur_s": 1.192,
+  "peak_s": 0.452,
+  "channels": 1
+ },
+ "snip": {
+  "file": "audio/sfx/snip.flac",
+  "variant": "es_delete",
+  "source": "earshot delete/snip (built from a learned scissors recording), +2 st",
+  "why": "accepted fail: 62 % against a camera shutter's 35 % (the rule wants twice), and its own first reading is 'scissors cutting'; best of eight builds",
+  "dur_s": 0.576,
+  "peak_s": 0.353,
+  "channels": 1
+ },
+ "steam": {
+  "file": "audio/sfx/steam.flac",
+  "variant": "cc0_lp",
+  "source": "cc0 234782 (wubitog, \"Steam/hiss\"), low-passed at 6.5 kHz",
+  "why": "68 %, z +4.0 against a spray can, wind, a breath, white noise and a snake: a recorded steam hiss, low-passed; the synthetic wisp scored higher (90 %) but the recording was preferred",
+  "dur_s": 1.222,
+  "peak_s": 0.491,
+  "channels": 1
+ },
+ "step_1": {
+  "file": "audio/sfx/step_1.flac",
+  "variant": "floor0",
+  "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 0",
+  "why": "the walk of these four takes (step_walk__floor) read 99 % as footsteps, z +3.2, against a heartbeat, a knock, a clock and a drum; the grass, snow and synthetic felt steps read as a drum or a heartbeat",
+  "dur_s": 0.618,
+  "peak_s": 0.06,
+  "channels": 1
+ },
+ "step_2": {
+  "file": "audio/sfx/step_2.flac",
+  "variant": "floor1",
+  "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 1",
+  "why": "as step_1",
+  "dur_s": 0.551,
+  "peak_s": 0.098,
+  "channels": 1
+ },
+ "step_3": {
+  "file": "audio/sfx/step_3.flac",
+  "variant": "floor2",
+  "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 2",
+  "why": "as step_1",
+  "dur_s": 0.541,
+  "peak_s": 0.019,
+  "channels": 1
+ },
+ "step_4": {
+  "file": "audio/sfx/step_4.flac",
+  "variant": "floor3",
+  "source": "earshot step/floorboard (learned: BigSoundBank \"Man Footsteps on the Wooden Floor\" / \"feet (slipper on floor)\", CC0), seed 3",
+  "why": "as step_1",
+  "dur_s": 0.716,
+  "peak_s": 0.103,
+  "channels": 1
+ },
+ "stitch_run_l": {
+  "file": "audio/sfx/stitch_run_l.flac",
+  "variant": "pfr",
+  "source": "cc0 188178 pulls, one every 1/6 s (two frames at 12 fps)",
+  "why": "accepted fail (55 %, best alt footsteps on grass 30 %): best of six builds, from the same recording",
+  "dur_s": 1.325,
+  "peak_s": 0.542,
+  "channels": 1
+ },
+ "stitch_run_s": {
+  "file": "audio/sfx/stitch_run_s.flac",
+  "variant": "pfr",
+  "source": "cc0 188178 pulls, one every 1/6 s (two frames at 12 fps)",
+  "why": "accepted fail (31 %, best alt footsteps on grass 39 %): the best of six builds, from a recording of hand stitching; earshot does not know the sound of hand sewing",
+  "dur_s": 0.648,
+  "peak_s": 0.542,
+  "channels": 1
+ },
+ "thimble": {
+  "file": "audio/sfx/thimble.flac",
+  "variant": "cc0_dry2",
+  "source": "cc0 216761, the first strike cut to 80 ms, twice",
+  "why": "accepted fail: every build reads as 'a coin dropped' (90-100 %) - a thimble tap is a small metal tick; this is the recorded thimble, its first strike cut to 80 ms, tapped twice",
+  "dur_s": 0.233,
+  "peak_s": 0.007,
+  "channels": 1
+ },
+ "thread_draw": {
+  "file": "audio/sfx/thread_draw.flac",
+  "variant": "pull409_vs",
+  "source": "cc0 409164 \"pull the thread\", 0.50-1.05 s, 4 semitones slower (a longer, heavier draw)",
+  "why": "87 %, z +3.3 against a jacket zipper, a whoosh, paper tearing and a balloon squeak: the recorded pull, 4 semitones slower, so the draw is longer and the thread heavier. The embroidery recording's own pulls read as a jacket zipper (74-98 %)",
+  "dur_s": 0.693,
+  "peak_s": 0.298,
+  "channels": 1
+ },
+ "tick": {
+  "file": "audio/sfx/tick.flac",
+  "variant": "mech4",
+  "source": "earshot clock/mechanical (learned: BigSoundBank \"Clock\"), four ticks half a second apart",
+  "why": "67 % against a typewriter key, a finger snap, footsteps and a woodpecker: a recorded clock's ticks, four, half a second apart. A single tick reads as a typewriter key (100 %)",
+  "dur_s": 1.79,
+  "peak_s": 0.064,
+  "channels": 1
+ },
+ "tick_1": {
+  "file": "audio/sfx/tick_1.flac",
+  "variant": "mech1",
+  "source": "earshot clock/mechanical (learned: BigSoundBank \"Clock\"), one tick",
+  "why": "one tick of the same clock, for placing on a beat (heard as a clock only in a row: see tick)",
+  "dur_s": 0.29,
+  "peak_s": 0.064,
+  "channels": 1
+ }
+}

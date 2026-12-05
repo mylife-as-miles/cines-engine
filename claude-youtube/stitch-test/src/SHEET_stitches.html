@@ -1,0 +1,193 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stitch engine sheet</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1600"></canvas>
+<script src="../kit/stitch.js"></script>
+<script>
+// SHEET_stitches: every stitch of kit/stitch.js on linen. ?t=seconds sets the boil step.
+const S = STITCH, cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 1920, H = 1600, T0 = +(new URLSearchParams(location.search).get('t') || 0);
+const times = {};
+function timed(name, fn) { const a = performance.now(); fn(); times[name] = Math.round(performance.now() - a); }
+// pattern-transfer pen labels (washable blue marker, as on a real sampler)
+function label(x, y, s, size) {
+  g.save(); g.font = (size || 15) + 'px "DejaVu Sans", Arial, sans-serif'; g.fillStyle = 'rgba(58,86,150,0.78)';
+  g.fillText(s, x, y); g.restore();
+}
+function rule(y) {
+  g.save(); g.strokeStyle = 'rgba(58,86,150,0.35)'; g.setLineDash([6, 7]); g.lineWidth = 1.2;
+  g.beginPath(); g.moveTo(40, y); g.lineTo(W - 40, y); g.stroke(); g.restore();
+}
+
+timed('fabric(first build)', () => S.fabric(g, W, H, { seed: 3 }));
+timed('fabric(cached)', () => S.fabric(g, W, H, { seed: 3 }));
+
+// ---------------------------------------------------------------- title
+timed('title', () => {
+  S.text(g, 'stitch engine', 60, 112, 70, { style: 'satin', colour: 'maroon', t: T0, seed: 5 });
+  S.text(g, 'KIT/STITCH.JS  -  STITCH TEST', 1860, 104, 26, { style: 'back', colour: 'brick', align: 'right', t: T0, seed: 6 });
+});
+
+// ---------------------------------------------------------------- line stitches
+rule(150);
+label(60, 178, 'LINE STITCHES  (w 2.4 / w 5, same path)');
+const kinds = [
+  ['running', 'running', 'brick'], ['back', 'back', 'black'], ['stem', 'stem', 'leaf'],
+  ['chain', 'chain', 'rose'], ['split', 'split', 'mustard'], ['couching', 'couching', 'sky']
+];
+kinds.forEach(([name, style, col], i) => {
+  const x = 70 + i * 305;
+  label(x, 205, name);
+  timed('line ' + name, () => {
+    const p1 = S.wave(x, 240, x + 255, 240, 9, 1.5, 50);
+    S.line(g, p1, { style, colour: col, w: 2.4, t: T0, seed: 100 + i });
+    const p2 = S.wave(x, 315, x + 255, 315, 16, 1, 50);
+    S.line(g, p2, { style, colour: col, w: 5, t: T0, seed: 200 + i, tackColour: style === 'couching' ? 'brick' : undefined });
+    const p3 = S.smooth([[x + 10, 420], [x + 60, 370], [x + 130, 395], [x + 190, 360], [x + 250, 410], [x + 210, 450], [x + 120, 440]], false, 10);
+    S.line(g, p3, { style, colour: col, w: 3.4, t: T0, seed: 300 + i, tack: style === 'couching' ? 'x' : undefined, tackColour: style === 'couching' ? 'black' : undefined });
+  });
+});
+
+// ---------------------------------------------------------------- satin fills
+rule(478);
+label(60, 506, 'SATIN FILLS  (angle 0, 45, 90, -30; long-and-short; dirField)          STRIPES (along + divider; across + shade)');
+const sx = (i) => 70 + i * 228;
+const sy = 530;
+timed('satin 0', () => {
+  const leaf = S.smooth([[sx(0) + 10, sy + 150], [sx(0) + 80, sy + 40], [sx(0) + 190, sy + 20], [sx(0) + 170, sy + 120], [sx(0) + 70, sy + 230]], true, 10);
+  S.satin(g, leaf, { colour: 'leaf', angle: 0, t: T0, seed: 11 });
+  S.back(g, S.smooth([[sx(0) + 30, sy + 200], [sx(0) + 100, sy + 110], [sx(0) + 175, sy + 40]], false, 8), { colour: 'moss', w: 2.6, t: T0, seed: 12 });
+});
+timed('satin 45', () => {
+  const c = S.circle(sx(1) + 100, sy + 125, 92);
+  S.satin(g, c, { colour: 'mustard', angle: 45, t: T0, seed: 21 });
+  S.stem(g, c, { colour: 'brick', w: 3, closed: true, t: T0, seed: 22 });
+});
+timed('satin 90', () => {
+  const r = S.roundRect(sx(2) + 15, sy + 25, 175, 205, 24);
+  S.satin(g, r, { colour: 'rose', angle: 90, t: T0, seed: 31, maxLen: 300 });
+  S.back(g, r, { colour: 'black', w: 3, closed: true, t: T0, seed: 32 });
+});
+timed('satin -30', () => {
+  const b = S.blob(sx(3) + 100, sy + 125, 95, { seed: 4, wobble: 0.2 });
+  S.satin(g, b, { colour: 'sky', angle: -30, t: T0, seed: 41 });
+});
+timed('satin long-short', () => {
+  // a dress-like shape: long-and-short (maxLen) for a big area
+  const d = S.smooth([[sx(4) + 70, sy + 10], [sx(4) + 130, sy + 10], [sx(4) + 150, sy + 80], [sx(4) + 200, sy + 240], [sx(4) + 0, sy + 240], [sx(4) + 50, sy + 80]], true, 6);
+  S.satin(g, d, { colour: 'wine', angle: 90, maxLen: 60, t: T0, seed: 51 });
+  S.back(g, d, { colour: 'black', w: 3, closed: true, t: T0, seed: 52 });
+});
+timed('satin dirField', () => {
+  const cx = sx(5) + 100, cy = sy + 125;
+  const c = S.circle(cx, cy, 95);
+  S.satin(g, c, { colour: 'black', dirField: (x, y) => Math.atan2(y - cy, x - cx) * 180 / Math.PI + 70, len: 30, t: T0, seed: 61 });
+});
+timed('stripes along', () => {
+  const r = S.smooth([[sx(6) + 50, sy + 10], [sx(6) + 150, sy + 10], [sx(6) + 195, sy + 240], [sx(6) + 5, sy + 240]], true, 2);
+  S.stripes(g, r, { colours: ['mustard', 'yellow'], angle: 90, band: [20, 14], t: T0, seed: 71, divider: { colour: 'red', w: 2.6 } });
+});
+timed('stripes across', () => {
+  // a puffy knit: horizontal stripes, threads across them, each row shaded light-to-dark
+  const r = S.roundRect(sx(7) + 10, sy + 15, 180, 220, 30), top = sy + 15;
+  S.stripes(g, r, { colours: ['red', 'rose'], angle: 0, band: 31, threads: 'across', t: T0, seed: 81,
+    shade: (x, y) => 0.75 - 1.5 * (((y - top) % 31) / 31) });
+  S.back(g, r, { colour: 'black', w: 3, closed: true, t: T0, seed: 82 });
+});
+
+// ---------------------------------------------------------------- other fills and singles
+rule(800);
+label(60, 828, 'TATAMI        SEED        CROSS-STITCH        LATTICE + CHAIN');
+const fy = 850;
+timed('tatami', () => S.fillStitch(g, S.roundRect(70, fy, 170, 200, 16), { type: 'tatami', colour: 'leaf', angle: 15, t: T0, seed: 91 }));
+timed('seed', () => S.fillStitch(g, S.circle(345, fy + 100, 95), { type: 'seed', colour: 'brick', t: T0, seed: 92 }));
+timed('cross', () => {
+  const heart = S.smooth([[540, fy + 50], [590, fy + 5], [640, fy + 40], [540, fy + 200], [440, fy + 40], [490, fy + 5]], true, 8);
+  S.crossStitch(g, heart, { colour: 'red', cell: 11, origin: [0, 0], t: T0, seed: 93 });
+  S.crossGrid(g, 455, fy + 210, 9, ['x.x.x.x.x.x', '.o.o.o.o.o.'], { x: 'leaf', o: 'mustard' }, { t: T0, seed: 94 });
+});
+timed('lattice basket', () => {
+  const bx = 690, by = fy + 80;
+  const basket = [[bx, by], [bx + 190, by], [bx + 165, by + 140], [bx + 25, by + 140]];
+  S.lattice(g, basket, { colour: 'wine', spacing: 15, angle: 50, angle2: 130, w: 3, t: T0, seed: 95 });
+  S.stem(g, basket, { colour: 'wine', w: 3.4, closed: true, t: T0, seed: 96 });
+  S.chain(g, S.arc(bx + 95, by, 80, 75, 180, 360, 30), { colour: 'wine', w: 3.4, t: T0, seed: 97 });
+});
+
+label(930, 828, 'SINGLE STITCHES  (two sizes): french knot, lazy daisy, fly, straight, star, cross');
+timed('singles', () => {
+  const y1 = fy + 50, y2 = fy + 150;
+  S.frenchKnot(g, 950, y1, 3.5, { colour: 'black', t: T0, seed: 1 });
+  S.frenchKnot(g, 985, y1, 7, { colour: 'brick', t: T0, seed: 2 });
+  S.lazyDaisy(g, 1040, y1 + 18, 34, -90, { colour: 'rose', w: 2.6, t: T0, seed: 3 });
+  S.lazyDaisy(g, 1090, y1 + 30, 60, -90, { colour: 'rose', w: 4.2, t: T0, seed: 4 });
+  S.fly(g, 1150, y1 + 10, 30, -90, { colour: 'leaf', w: 2.6, t: T0, seed: 5 });
+  S.fly(g, 1210, y1 + 20, 56, -90, { colour: 'leaf', w: 4.2, t: T0, seed: 6 });
+  S.straight(g, 1260, y1 - 30, 1275, y1 + 30, { colour: 'mustard', w: 2.6, t: T0, seed: 7 });
+  S.straight(g, 1295, y1 - 30, 1325, y1 + 40, { colour: 'mustard', w: 5, t: T0, seed: 8 });
+  S.star(g, 1370, y1, 20, { colour: 'sky', w: 2.4, t: T0, seed: 9 });
+  S.star(g, 1440, y1, 34, { colour: 'denim', w: 4, t: T0, seed: 10 });
+  S.cross(g, 1500, y1, 14, { colour: 'red', w: 2.6, t: T0, seed: 12 });
+  S.cross(g, 1545, y1, 30, { colour: 'red', w: 4.4, t: T0, seed: 13 });
+  // hair: loose long threads
+  label(950, y2 - 30, 'loose threads (hair)');
+  // a bunch of hair: long loose straight stitches falling from a knot
+  const kx = 1030, ky = y2 + 15, hr = S.rng(77);
+  for (let i = 0; i < 17; i++) {
+    const f = i / 16 - 0.5, ex = kx + f * 150 + (hr() - 0.5) * 10, ey = ky + 85 + (1 - Math.abs(f) * 1.6) * 30 + hr() * 14;
+    S.straight(g, kx + f * 14, ky + 4, ex, ey, { colour: 'black', w: 2.8, t: T0, seed: 400 + i });
+  }
+  S.frenchKnot(g, kx, ky, 8, { colour: 'black', t: T0, seed: 499 });
+  // satin column: a thick couched-looking arch
+  label(1150, y2 - 30, 'column (satin along a path; tapered locks)');
+  S.column(g, S.arc(1245, y2 + 135, 80, 105, 180, 360, 40), { colour: 'mustard', width: 22, t: T0, seed: 501 });
+  for (let i = 0; i < 4; i++) {
+    const x0 = 1380 + i * 34;
+    S.column(g, S.smooth([[x0, y2 - 5], [x0 + 18, y2 + 40], [x0 + 4, y2 + 85], [x0 + 22, y2 + 125]], false, 8), { colour: i % 2 ? 'charcoal' : 'black', width: 16, taper: 0.45, t: T0, seed: 502 + i });
+  }
+});
+
+label(1620, 828, 'FLOWER + FERN');
+timed('flower', () => {
+  // stem stitch stem, lazy daisy leaves, daisy flower
+  const stem = S.smooth([[1700, 1110], [1690, 1020], [1712, 950], [1705, 900]], false, 10);
+  S.stem(g, stem, { colour: 'leaf', w: 3.2, t: T0, seed: 601 });
+  S.lazyDaisy(g, 1695, 1030, 36, -150, { colour: 'leaf', w: 3, t: T0, seed: 602 });
+  S.lazyDaisy(g, 1700, 990, 34, -35, { colour: 'leaf', w: 3, t: T0, seed: 603 });
+  S.daisy(g, 1706, 890, 34, { colour: 'rose', w: 3, centre: 'mustard', t: T0, seed: 604 });
+  S.fern(g, S.smooth([[1800, 1110], [1790, 1020], [1815, 940], [1850, 880]], false, 10), { colour: 'leaf', size: 22, w: 2.6, t: T0, seed: 605 });
+  S.daisy(g, 1860, 1080, 16, { colour: 'blush', w: 2.2, petals: 5, centre: 'brick', t: T0, seed: 606 });
+});
+
+// ---------------------------------------------------------------- lettering and boil
+rule(1138);
+label(60, 1166, 'LETTERING  (own single-stroke font: back, chain, satin)');
+timed('lettering', () => {
+  S.text(g, 'hello stitch test', 70, 1250, 56, { style: 'back', colour: 'black', t: T0, seed: 701 });
+  S.text(g, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 70, 1330, 40, { style: 'chain', colour: 'brick', t: T0, seed: 702 });
+  S.text(g, 'abcdefghijklmnopqrstuvwxyz', 70, 1400, 36, { style: 'back', colour: 'leaf', t: T0, seed: 703 });
+  S.text(g, '0123456789', 70, 1520, 72, { style: 'satin', colour: 'mustard', t: T0, seed: 704 });
+  S.text(g, 'Sew & Tell!', 640, 1520, 72, { style: 'satin', colour: 'maroon', t: T0, seed: 705 });
+  S.text(g, 'stem: a quiet garden?', 770, 1250, 30, { style: 'stem', colour: 'wine', t: T0, seed: 706 });
+});
+
+label(1180, 1166, 'THE BOIL: one satin shape at t = 0, 1/12, 2/12 s (12 fps steps)');
+timed('boil x3', () => {
+  for (let k = 0; k < 3; k++) {
+    const t = T0 + k / 12, x = 1215 + k * 230, y = 1200;
+    const apple = S.smooth([[x + 100, y + 60], [x + 160, y + 30], [x + 200, y + 110], [x + 150, y + 230], [x + 100, y + 210], [x + 50, y + 230], [x + 0, y + 110], [x + 40, y + 30]], true, 8);
+    S.satin(g, apple, { colour: 'red', angle: 80, t, seed: 900,
+      shade: (px, py) => 0.75 - 1.6 * Math.hypot(px - (x + 70), py - (y + 90)) / 170 });
+    S.stem(g, apple, { colour: 'black', w: 3, closed: true, t, seed: 901 });
+    S.stem(g, S.smooth([[x + 100, y + 62], [x + 96, y + 30], [x + 110, y + 5]], false, 6), { colour: 'brown', w: 3.4, t, seed: 902 });
+    S.lazyDaisy(g, x + 104, y + 28, 40, -20, { colour: 'leaf', w: 3, t, seed: 903 });
+    label(x + 80, y + 262, 't = ' + k + '/12', 14);
+  }
+});
+
+console.log('TIMES ' + JSON.stringify(times));
+window.TIMES = times;
+window.FRAME_READY = true;
+</script>
+</body></html>

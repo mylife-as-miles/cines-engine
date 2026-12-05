@@ -1,0 +1,173 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SHEET world: Stitch Test</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #d8cfbc; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1800"></canvas>
+<script src="../kit/stitch.js" onerror="this.remove()"></script>
+<script src="../kit/stitch_people.js" onerror="this.remove()"></script>
+<script src="../kit/stitch_world.js"></script>
+<script>
+// SHEET_world: every plant, object, place and lettering of kit/stitch_world.js.
+// Render: node tools/shoot.js src/SHEET_world.html frames/SHEET_world.png 1920 1800 600
+// Page contract: canvas #c, window.draw(mode, t), window.READY / window.FRAME_READY. ?t=1.5 picks the time.
+// draw('sheet', t) is the 1920x1800 sheet; draw('<place>', t) (kitchen, garden, street, bedroom, busStop,
+// room) is that place full frame at 1920x1080 with a test figure, e.g.
+//   node .claude/skills/cines-engine/scripts/canvas_render.js src/SHEET_world.html seq garden 0 3 out.mp4 --size 1920x1080
+// ?place=garden opens on a place.
+(function () {
+  const W = 1920, H = 1800;
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const SW = window.SWORLD, K = SW.K, S = window.STITCH;
+  const q = new URLSearchParams(location.search);
+  const T0 = +(q.get('t') || 0);
+
+  // fabric: STITCH.fabric when present, otherwise a quick linen stand-in
+  function fabric(ctx, w, h) {
+    if (S && typeof S.fabric === 'function') { S.fabric(ctx, w, h, { seed: 3 }); return; }
+    ctx.fillStyle = '#efe6d3'; ctx.fillRect(0, 0, w, h);
+    const r = SW.rng(9);
+    ctx.globalAlpha = 0.07; ctx.lineWidth = 1;
+    for (let y = 0; y < h; y += 3) { ctx.strokeStyle = r() < 0.5 ? '#8a7b5c' : '#fffaf0'; ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5 + (r() - 0.5) * 2); ctx.stroke(); }
+    for (let x = 0; x < w; x += 3) { ctx.strokeStyle = r() < 0.5 ? '#8a7b5c' : '#fffaf0'; ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5 + (r() - 0.5) * 2, h); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  function label(text, x, y, align) {
+    g.save(); g.font = '500 15px "DejaVu Sans", sans-serif'; g.fillStyle = 'rgba(92,66,52,0.78)';
+    g.textAlign = align || 'center'; g.textBaseline = 'top'; g.fillText(text, x, y); g.restore();
+  }
+  function band(text, y) {
+    g.save(); g.font = '600 13px "DejaVu Sans", sans-serif'; g.fillStyle = 'rgba(92,66,52,0.6)';
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(text.toUpperCase(), 22, y); g.restore();
+  }
+
+  const FIGS = {
+    kitchen: { who: 'mira', o: r => ({ x: 960, y: 850, pose: 'stand', expr: 'happy' }) },
+    garden: { who: 'pip', o: r => ({ x: 760, y: 980, pose: 'walk', facing: 1 }) },
+    street: { who: 'joe', o: r => ({ x: 1000, y: 970, pose: 'walk', facing: -1 }) },
+    bedroom: { who: 'teo', o: r => ({ x: 1500, y: 950, pose: 'stand', facing: -1 }) },
+    busStop: { who: 'bram', o: r => ({ x: 980, y: r.floorY, pose: 'sit', seat: 'chair', facing: 1 }) },
+    room: { who: 'elsa', o: r => ({ x: 1250, y: 800, pose: 'wave', facing: -1 }) },
+  };
+  // places render into an offscreen 1920x1080 (transparent), then scale onto the sheet fabric
+  const off = document.createElement('canvas'); off.width = 1920; off.height = 1080;
+  const og = off.getContext('2d');
+  function placeTile(name, x, y, sc, o) {
+    og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, 1920, 1080);
+    const t0 = performance.now();
+    const res = SW.place(name, og, o);
+    // a figure from the Characters kit between the place and its front layer, to test the layering
+    const fig = FIGS[name];
+    if (window.SPEOPLE && fig) {
+      try { SPEOPLE.figure(og, fig.who, Object.assign({ scale: res.anchors.figScale, t: o.t }, fig.o(res))); } catch (e) { console.log('figure', name, e.message); }
+    }
+    SW.front(name, og, o);
+    const ms = performance.now() - t0;
+    g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(off, x, y, 1920 * sc, 1080 * sc); g.restore();
+    K.running(g, SW.G.rect(x - 6, y - 6, 1920 * sc + 12, 1080 * sc + 12), { c: 'grey', closed: true, w: 2.2, len: 12, gap: 7, seed: 5 });
+    label(name + '(g, o)  /  ' + name + 'Front(g, o)', x + 1920 * sc / 2, y + 1080 * sc + 12);
+    return ms;
+  }
+
+  function drawPlace(name, t) {
+    if (cv.width !== 1920 || cv.height !== 1080) { cv.width = 1920; cv.height = 1080; }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    fabric(g, 1920, 1080);
+    const o = { t, seed: 1, figure: q.get('fig') !== '0' };
+    const t0 = performance.now();
+    const res = SW.place(name, g, o);
+    const fig = FIGS[name];
+    if (window.SPEOPLE && fig && o.figure) { try { SPEOPLE.figure(g, fig.who, Object.assign({ scale: res.anchors.figScale, t }, fig.o(res))); } catch (e) { console.log('figure', e.message); } }
+    SW.front(name, g, o);
+    window.LAST_MS = performance.now() - t0;
+    return res;
+  }
+
+  function draw(mode, t) {
+    t = t == null ? T0 : t;
+    if (mode && SW.PLACES.indexOf(mode) >= 0) return drawPlace(mode, t);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    fabric(g, W, H);
+    const o = (seed, extra) => Object.assign({ t, seed }, extra || {});
+
+    // ---------------------------------------------------------------- band A: lettering
+    band('lettering', 14);
+    SW.title(g, 'stitch test', 520, 150, 110, o(1));
+    label('title(g, "stitch test", x, y, 110)', 520, 172);
+    SW.sign(g, 'bus stop', 1130, 70, o(2, { size: 30, mount: 'post', postH: 70, board: 'white', frame: 'brick' }));
+    label('sign: post', 1130, 168);
+    SW.sign(g, 'open', 1420, 100, o(3, { size: 30, mount: 'hang', board: 'mustard', frame: 'brick', ink: 'black' }));
+    label('sign: hang', 1420, 168);
+    SW.sign(g, 'kitchen', 1710, 100, o(4, { size: 30, mount: 'none', board: null, frame: 'leaf', ink: 'brick' }));
+    label('sign: on the fabric', 1710, 168);
+
+    // ---------------------------------------------------------------- band B: plants
+    band('plants', 200);
+    const pb = 590;
+    SW.tree(g, 165, pb, o(10, { h: 340 })); label('tree', 160, pb + 8);
+    SW.bush(g, 400, pb, o(11, { w: 210, h: 130, berries: 'red' })); label('bush', 400, pb + 8);
+    SW.grass(g, 520, pb, 180, o(12)); label('grass', 610, pb + 8);
+    SW.flower(g, 745, pb, o(13, { h: 120, c: 'rose' }));
+    SW.flower(g, 805, pb, o(14, { h: 95, c: 'yellow', center: 'brick' }));
+    SW.flower(g, 865, pb, o(15, { h: 130, c: 'pink', r: 17 })); label('flower', 805, pb + 8);
+    SW.tulip(g, 930, pb, o(16, { c: 'red' })); SW.tulip(g, 975, pb, o(17, { c: 'rose', h: 80 })); SW.tulip(g, 1020, pb, o(18, { c: 'red', h: 110 })); label('tulip', 975, pb + 8);
+    SW.pottedPlant(g, 1120, pb, o(19, { kind: 'fern' })); label('pottedPlant fern', 1120, pb + 8);
+    SW.pottedPlant(g, 1265, pb, o(20, { kind: 'flowers', pot: 'mustard', band: 'brick' })); label('flowers', 1265, pb + 8);
+    SW.pottedPlant(g, 1400, pb, o(21, { kind: 'cactus', pot: 'rose', stripes: ['rose', 'brick'] })); label('cactus', 1400, pb + 8);
+    SW.vine(g, [[1490, 580], [1560, 470], [1520, 370], [1620, 300], [1730, 360], [1700, 470], [1800, 520], [1880, 430], [1860, 280]], o(22, { flower: 'rose', every: 28 })); label('vine(path)', 1690, pb + 8);
+
+    // ---------------------------------------------------------------- band C: objects
+    band('objects', 632);
+    const cb = 820;
+    SW.cup(g, 90, cb, o(30, { s: 2, c: 'rose' })); label('cup (steam)', 90, cb + 10);
+    SW.teapot(g, 250, cb, o(31, { s: 1.6, steam: true })); label('teapot', 250, cb + 10);
+    SW.letter(g, 420, cb - 40, o(32, { s: 1.5, rot: -0.08 })); label('letter', 420, cb + 10);
+    SW.letter(g, 580, cb - 30, o(33, { s: 1.4, open: true, rot: 0.05 })); label('letter open', 580, cb + 10);
+    SW.basket(g, 740, cb, o(34, { s: 1.4, fill: 'apples' })); label('basket', 740, cb + 10);
+    SW.phone(g, 900, cb, o(35, { s: 1.5, kind: 'old', ringing: true })); label('phone old (ringing)', 905, cb + 10);
+    SW.phone(g, 1045, cb, o(36, { s: 1.7, kind: 'mobile' })); label('phone mobile', 1045, cb + 10);
+    SW.clock(g, 1165, cb - 70, o(37, { r: 56, time: 10.15 })); label('clock (ticks)', 1165, cb + 10);
+    SW.lamp(g, 1300, cb, o(38, { s: 1.3, kind: 'table', on: true })); label('lamp table, on', 1300, cb + 10);
+    SW.lamp(g, 1430, 640, o(39, { s: 1.0, kind: 'hanging', len: 50, shade: ['mustard', 'brick'] })); label('lamp hanging', 1430, cb + 10);
+    SW.chair(g, 1580, cb, o(40, { s: 0.75, view: 'side', dir: 1 })); label('chair side', 1580, cb + 10);
+    SW.chair(g, 1730, cb, o(41, { s: 0.75, view: 'front', c: 'brick' })); label('chair front', 1730, cb + 10);
+    SW.basket(g, 1860, cb, o(42, { s: 1.1, fill: 'bread' })); label('basket bread', 1860, cb + 10);
+
+    const db = 1030;
+    SW.table(g, 150, db, o(50, { s: 0.75, w: 300, cloth: 'check' })); label('table (cloth)', 150, db + 8);
+    SW.window(g, 420, 950, o(51, { s: 0.52, curtains: ['rose', 'cream'] })); label('window', 420, db + 14);
+    SW.cloud(g, 660, 920, o(52, { w: 200, drift: 20 })); label('cloud (drifts)', 660, db + 8);
+    SW.sun(g, 860, 930, o(53, { r: 42 })); label('sun', 860, db + 8);
+    SW.moon(g, 1000, 930, o(54, { r: 42 })); label('moon', 1000, db + 8);
+    SW.stars(g, 1070, 870, 170, 130, o(55, { n: 9 })); label('stars', 1155, db + 8);
+    SW.rain(g, 1270, 860, 150, 160, o(56)); label('rain', 1345, db + 8);
+    SW.birds(g, 1510, 930, o(57, { n: 3, spread: 60, speed: 0 })); label('birds', 1510, db + 8);
+    SW.lamp(g, 1660, db, o(58, { s: 0.55, kind: 'floor', shade: ['sky', 'cream'] })); label('lamp floor', 1660, db + 8);
+    SW.window(g, 1830, 925, o(59, { s: 0.5, curtains: false, sky: 'night', w: 220, h: 220 })); label('window night', 1830, db + 8);
+
+    // ---------------------------------------------------------------- band E: places
+    band('places (each 1920x1080, scaled)', 1066);
+    const sc = 0.29, tw = 1920 * sc, th = 1080 * sc, gx = (W - 3 * tw) / 4;
+    let row = 0, col = 0, worst = 0;
+    for (const name of SW.PLACES) {
+      const x = gx + col * (tw + gx), y = 1100 + row * (th + 46);
+      worst = Math.max(worst, placeTile(name, x, y, sc, { t, seed: 1 }));
+      if (++col === 3) { col = 0; row++; }
+    }
+    label('SWORLD  ·  kit/stitch_world.js  ·  engine: ' + SW.engine() + '  ·  t = ' + t.toFixed(2) + ' s', W - 22, 14, 'right');
+  }
+
+  window.draw = draw;
+  try { draw(q.get('place') || 'sheet', T0); } catch (e) { console.error(e && e.stack || e); }
+  window.READY = true; window.FRAME_READY = true;
+})();
+</script>
+</body>
+</html>

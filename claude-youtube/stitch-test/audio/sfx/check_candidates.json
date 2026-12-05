@@ -1,0 +1,2045 @@
+{
+ "bird": {
+  "ranking": [
+   "robin0",
+   "robin2",
+   "robin1",
+   "cc0"
+  ],
+  "candidates": {
+   "robin0": {
+    "query": "a small bird chirping",
+    "p": 0.937,
+    "z": 3.02,
+    "verdict": "strong",
+    "alts": {
+     "a squeaky toy": 0.039,
+     "a balloon squeak": 0.017,
+     "a whistle": 0.007,
+     "a squeaky door": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "birds singing in the morning",
+     "a bird chirping",
+     "skylarks over a meadow"
+    ]
+   },
+   "robin1": {
+    "query": "a small bird chirping",
+    "p": 0.249,
+    "z": 2.66,
+    "verdict": "plausible",
+    "alts": {
+     "a squeaky toy": 0.561,
+     "a balloon squeak": 0.162,
+     "a whistle": 0.015,
+     "a squeaky door": 0.012
+    },
+    "pass": false,
+    "sounds_like": [
+     "birds singing in the morning",
+     "a bird chirping",
+     "a record scratch"
+    ]
+   },
+   "robin2": {
+    "query": "a small bird chirping",
+    "p": 0.369,
+    "z": 2.5,
+    "verdict": "plausible",
+    "alts": {
+     "a squeaky toy": 0.522,
+     "a balloon squeak": 0.072,
+     "a whistle": 0.024,
+     "a squeaky door": 0.013
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a rooster crowing",
+     "a bird chirping"
+    ]
+   },
+   "cc0": {
+    "query": "a small bird chirping",
+    "p": 0,
+    "z": 0.27,
+    "verdict": "no match",
+    "alts": {
+     "a squeaky toy": 0.001,
+     "a balloon squeak": 0.996,
+     "a whistle": 0.0,
+     "a squeaky door": 0.003
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a balloon squeak",
+     "a finger squeaking on glass"
+    ]
+   }
+  }
+ },
+ "button_drop": {
+  "ranking": [
+   "cc0_a_short",
+   "cc0_c_short",
+   "cc0_a",
+   "cc0_c",
+   "es_coin",
+   "cc0_b"
+  ],
+  "candidates": {
+   "cc0_a": {
+    "query": "a small button dropped on a table, bouncing",
+    "p": 0.242,
+    "z": 2.51,
+    "verdict": "plausible",
+    "alts": {
+     "coins dropping": 0.065,
+     "dominoes falling": 0.614,
+     "a ping pong ball bouncing": 0.06,
+     "dice thrown on a table": 0.019
+    },
+    "pass": false,
+    "sounds_like": [
+     "dominoes falling",
+     "an old typewriter",
+     "coins dropping"
+    ]
+   },
+   "cc0_b": {
+    "query": "a small button dropped on a table, bouncing",
+    "p": 0.004,
+    "z": 1.75,
+    "verdict": "no match",
+    "alts": {
+     "coins dropping": 0.03,
+     "dominoes falling": 0.779,
+     "a ping pong ball bouncing": 0.0,
+     "dice thrown on a table": 0.186
+    },
+    "pass": false,
+    "sounds_like": [
+     "dominoes falling",
+     "lego bricks clicking",
+     "coins dropping"
+    ]
+   },
+   "cc0_c": {
+    "query": "a small button dropped on a table, bouncing",
+    "p": 0.231,
+    "z": 2.95,
+    "verdict": "plausible",
+    "alts": {
+     "coins dropping": 0.019,
+     "dominoes falling": 0.633,
+     "a ping pong ball bouncing": 0.047,
+     "dice thrown on a table": 0.07
+    },
+    "pass": false,
+    "sounds_like": [
+     "dominoes falling",
+     "an old typewriter",
+     "coins dropping"
+    ]
+   },
+   "es_coin": {
+    "query": "a small button dropped on a table, bouncing",
+    "p": 0.027,
+    "z": 1.89,
+    "verdict": "no match",
+    "alts": {
+     "coins dropping": 0.896,
+     "dominoes falling": 0.053,
+     "a ping pong ball bouncing": 0.023,
+     "dice thrown on a table": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "coins dropping",
+     "a triangle hit",
+     "ice cubes in a glass"
+    ]
+   },
+   "cc0_a_short": {
+    "query": "a small button dropped on a table, bouncing",
+    "p": 0.933,
+    "z": 2.26,
+    "verdict": "weak",
+    "alts": {
+     "coins dropping": 0.001,
+     "dominoes falling": 0.009,
+     "a ping pong ball bouncing": 0.055,
+     "dice thrown on a table": 0.002
+    },
+    "pass": true,
+    "sounds_like": [
+     "a snare hit",
+     "a box lid closing",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "cc0_c_short": {
+    "query": "a small button dropped on a table, bouncing",
+    "p": 0.907,
+    "z": 3.17,
+    "verdict": "strong",
+    "alts": {
+     "coins dropping": 0.001,
+     "dominoes falling": 0.016,
+     "a ping pong ball bouncing": 0.073,
+     "dice thrown on a table": 0.004
+    },
+    "pass": true,
+    "sounds_like": [
+     "dominoes falling",
+     "an old typewriter",
+     "a box lid closing"
+    ]
+   }
+  }
+ },
+ "chime": {
+  "ranking": [
+   "mb_4th",
+   "glock",
+   "cel_mb",
+   "mb_arp"
+  ],
+  "candidates": {
+   "mb_4th": {
+    "query": "a music box chime",
+    "p": 0.882,
+    "z": 3.28,
+    "verdict": "strong",
+    "alts": {
+     "a doorbell": 0.118,
+     "a phone notification": 0.0,
+     "a bicycle bell": 0.0,
+     "a microwave beep": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a success chime",
+     "a kalimba note",
+     "a marimba"
+    ]
+   },
+   "mb_arp": {
+    "query": "a music box chime",
+    "p": 0.238,
+    "z": 2.81,
+    "verdict": "plausible",
+    "alts": {
+     "a doorbell": 0.761,
+     "a phone notification": 0.001,
+     "a bicycle bell": 0.0,
+     "a microwave beep": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "a kalimba note",
+     "a doorbell"
+    ]
+   },
+   "cel_mb": {
+    "query": "a music box chime",
+    "p": 0.358,
+    "z": 2.93,
+    "verdict": "plausible",
+    "alts": {
+     "a doorbell": 0.64,
+     "a phone notification": 0.0,
+     "a bicycle bell": 0.002,
+     "a microwave beep": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kalimba note",
+     "a success chime",
+     "a marimba"
+    ]
+   },
+   "glock": {
+    "query": "a music box chime",
+    "p": 0.667,
+    "z": 3.23,
+    "verdict": "strong",
+    "alts": {
+     "a doorbell": 0.332,
+     "a phone notification": 0.0,
+     "a bicycle bell": 0.001,
+     "a microwave beep": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a success chime",
+     "a magic sparkle chime",
+     "a glissando on bar chimes"
+    ]
+   }
+  }
+ },
+ "hoop_tighten": {
+  "ranking": [
+   "screw",
+   "screw_squeak",
+   "squeaks",
+   "es_screw"
+  ],
+  "candidates": {
+   "screw_squeak": {
+    "query": "a small screw turned tight on a wooden embroidery hoop, creaks and clicks",
+    "p": 0.034,
+    "z": 2.12,
+    "verdict": "weak",
+    "alts": {
+     "a door creaking": 0.006,
+     "a ratchet wrench": 0.0,
+     "a clock ticking": 0.0,
+     "a balloon squeak": 0.96
+    },
+    "pass": false,
+    "sounds_like": [
+     "a squishy wet squelch",
+     "a zipper",
+     "a balloon squeak"
+    ]
+   },
+   "screw": {
+    "query": "a small screw turned tight on a wooden embroidery hoop, creaks and clicks",
+    "p": 0.715,
+    "z": 2.1,
+    "verdict": "weak",
+    "alts": {
+     "a door creaking": 0.001,
+     "a ratchet wrench": 0.282,
+     "a clock ticking": 0.001,
+     "a balloon squeak": 0.002
+    },
+    "pass": true,
+    "sounds_like": [
+     "a soft key release click",
+     "a single mechanical keyboard key press",
+     "a camera shutter click"
+    ]
+   },
+   "squeaks": {
+    "query": "a small screw turned tight on a wooden embroidery hoop, creaks and clicks",
+    "p": 0.003,
+    "z": 2.19,
+    "verdict": "weak",
+    "alts": {
+     "a door creaking": 0.004,
+     "a ratchet wrench": 0.0,
+     "a clock ticking": 0.0,
+     "a balloon squeak": 0.994
+    },
+    "pass": false,
+    "sounds_like": [
+     "a balloon squeak",
+     "a record scratch",
+     "a finger squeaking on glass"
+    ]
+   },
+   "es_screw": {
+    "query": "a small screw turned tight on a wooden embroidery hoop, creaks and clicks",
+    "p": 0.003,
+    "z": 2.1,
+    "verdict": "weak",
+    "alts": {
+     "a door creaking": 0.0,
+     "a ratchet wrench": 0.054,
+     "a clock ticking": 0.0,
+     "a balloon squeak": 0.944
+    },
+    "pass": false,
+    "sounds_like": [
+     "a spray can hissing",
+     "a balloon squeak",
+     "a snare roll"
+    ]
+   }
+  }
+ },
+ "needle": {
+  "ranking": [
+   "pin3.47_slide",
+   "pin10.4_slide",
+   "pin10.4",
+   "pin3.47",
+   "pin6.05_slide",
+   "pin8.52_slide",
+   "pin8.52",
+   "pin1.46",
+   "pin1.46_slide",
+   "pin6.05"
+  ],
+  "candidates": {
+   "pin1.46": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.455,
+    "z": 2.4,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.008,
+     "a mouse click": 0.007,
+     "a finger snap": 0.421,
+     "a drop of water falling": 0.109
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "a punchy impact hit",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "pin1.46_slide": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.405,
+    "z": 2.12,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.405,
+     "a mouse click": 0.02,
+     "a finger snap": 0.148,
+     "a drop of water falling": 0.022
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a box lid closing",
+     "an apple falling on grass"
+    ]
+   },
+   "pin3.47": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.576,
+    "z": 2.31,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.018,
+     "a mouse click": 0.003,
+     "a finger snap": 0.276,
+     "a drop of water falling": 0.127
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a box lid closing",
+     "a rubber stretch"
+    ]
+   },
+   "pin3.47_slide": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.941,
+    "z": 2.22,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.02,
+     "a mouse click": 0.014,
+     "a finger snap": 0.008,
+     "a drop of water falling": 0.017
+    },
+    "pass": true,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a soft key release click",
+     "a soft UI button tap"
+    ]
+   },
+   "pin6.05": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.214,
+    "z": 2.42,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.005,
+     "a mouse click": 0.007,
+     "a finger snap": 0.769,
+     "a drop of water falling": 0.005
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "a punchy impact hit",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "pin6.05_slide": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.576,
+    "z": 2.16,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.16,
+     "a mouse click": 0.105,
+     "a finger snap": 0.143,
+     "a drop of water falling": 0.016
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "a punchy impact hit",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "pin8.52": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.522,
+    "z": 2.31,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.003,
+     "a mouse click": 0.006,
+     "a finger snap": 0.27,
+     "a drop of water falling": 0.198
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "a box lid closing",
+     "a punchy impact hit"
+    ]
+   },
+   "pin8.52_slide": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.526,
+    "z": 2.36,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.01,
+     "a mouse click": 0.014,
+     "a finger snap": 0.242,
+     "a drop of water falling": 0.208
+    },
+    "pass": false,
+    "sounds_like": [
+     "a rubber stretch",
+     "a punchy impact hit",
+     "a soft key release click"
+    ]
+   },
+   "pin10.4": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.777,
+    "z": 2.36,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.009,
+     "a mouse click": 0.001,
+     "a finger snap": 0.131,
+     "a drop of water falling": 0.082
+    },
+    "pass": true,
+    "sounds_like": [
+     "a box lid closing",
+     "a punchy impact hit",
+     "a digital glitch"
+    ]
+   },
+   "pin10.4_slide": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.811,
+    "z": 2.41,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.024,
+     "a mouse click": 0.005,
+     "a finger snap": 0.043,
+     "a drop of water falling": 0.117
+    },
+    "pass": true,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a soft key release click",
+     "a kick drum"
+    ]
+   }
+  }
+ },
+ "needle_1": {
+  "ranking": [
+   "pin",
+   "pin_soft",
+   "pin_skin",
+   "synth"
+  ],
+  "candidates": {
+   "pin": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.455,
+    "z": 2.4,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.008,
+     "a mouse click": 0.007,
+     "a finger snap": 0.421,
+     "a drop of water falling": 0.109
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "a punchy impact hit",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "pin_skin": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.205,
+    "z": 1.69,
+    "verdict": "no match",
+    "alts": {
+     "a knife chopping on a board": 0.139,
+     "a mouse click": 0.001,
+     "a finger snap": 0.134,
+     "a drop of water falling": 0.52
+    },
+    "pass": false,
+    "sounds_like": [
+     "a wooden block hit",
+     "a punchy impact hit",
+     "a snare hit"
+    ]
+   },
+   "synth": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.013,
+    "z": 0.57,
+    "verdict": "no match",
+    "alts": {
+     "a knife chopping on a board": 0.029,
+     "a mouse click": 0.004,
+     "a finger snap": 0.74,
+     "a drop of water falling": 0.214
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy kick drum pattern",
+     "a kick drum",
+     "a snare hit"
+    ]
+   },
+   "pin_soft": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.415,
+    "z": 2.11,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.135,
+     "a mouse click": 0.002,
+     "a finger snap": 0.384,
+     "a drop of water falling": 0.065
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a hammer hitting a nail",
+     "a wooden block hit"
+    ]
+   }
+  }
+ },
+ "needle_2": {
+  "ranking": [
+   "pin",
+   "pin_soft",
+   "pin_skin",
+   "synth"
+  ],
+  "candidates": {
+   "pin": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.576,
+    "z": 2.31,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.018,
+     "a mouse click": 0.003,
+     "a finger snap": 0.276,
+     "a drop of water falling": 0.127
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a box lid closing",
+     "a rubber stretch"
+    ]
+   },
+   "pin_skin": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.103,
+    "z": 1.02,
+    "verdict": "no match",
+    "alts": {
+     "a knife chopping on a board": 0.383,
+     "a mouse click": 0.004,
+     "a finger snap": 0.045,
+     "a drop of water falling": 0.465
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a kick drum",
+     "a punchy kick drum pattern"
+    ]
+   },
+   "synth": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.009,
+    "z": 0.48,
+    "verdict": "no match",
+    "alts": {
+     "a knife chopping on a board": 0.185,
+     "a mouse click": 0.006,
+     "a finger snap": 0.747,
+     "a drop of water falling": 0.054
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy kick drum pattern",
+     "a snare hit",
+     "a wooden block hit"
+    ]
+   },
+   "pin_soft": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.382,
+    "z": 2.05,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.429,
+     "a mouse click": 0.0,
+     "a finger snap": 0.14,
+     "a drop of water falling": 0.049
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a wooden block hit",
+     "a hammer hitting a nail"
+    ]
+   }
+  }
+ },
+ "needle_3": {
+  "ranking": [
+   "pin_soft",
+   "pin",
+   "pin_skin",
+   "synth"
+  ],
+  "candidates": {
+   "pin": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.214,
+    "z": 2.42,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.005,
+     "a mouse click": 0.007,
+     "a finger snap": 0.769,
+     "a drop of water falling": 0.005
+    },
+    "pass": false,
+    "sounds_like": [
+     "a soft key release click",
+     "a punchy impact hit",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "pin_skin": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.166,
+    "z": 1.52,
+    "verdict": "no match",
+    "alts": {
+     "a knife chopping on a board": 0.137,
+     "a mouse click": 0.011,
+     "a finger snap": 0.421,
+     "a drop of water falling": 0.265
+    },
+    "pass": false,
+    "sounds_like": [
+     "a wooden block hit",
+     "a cork pop",
+     "a punchy impact hit"
+    ]
+   },
+   "synth": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.008,
+    "z": 0.48,
+    "verdict": "no match",
+    "alts": {
+     "a knife chopping on a board": 0.071,
+     "a mouse click": 0.003,
+     "a finger snap": 0.789,
+     "a drop of water falling": 0.128
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a punchy kick drum pattern",
+     "a kick drum"
+    ]
+   },
+   "pin_soft": {
+    "query": "a sewing needle piercing tight fabric, a tiny soft pop",
+    "p": 0.451,
+    "z": 2.36,
+    "verdict": "weak",
+    "alts": {
+     "a knife chopping on a board": 0.401,
+     "a mouse click": 0.001,
+     "a finger snap": 0.146,
+     "a drop of water falling": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a wooden block hit",
+     "a hammer hitting a nail"
+    ]
+   }
+  }
+ },
+ "rustle": {
+  "ranking": [
+   "ruffle",
+   "cotton2",
+   "cotton3",
+   "cotton1",
+   "ienba_b",
+   "es_cloth2",
+   "ienba_a",
+   "es_cloth",
+   "ienba2",
+   "es_cloth1",
+   "es_velvet",
+   "es_swipecloth"
+  ],
+  "candidates": {
+   "ienba_a": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.019,
+    "z": 0.42,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.028,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.032,
+     "a whoosh": 0.921
+    },
+    "pass": false,
+    "sounds_like": [
+     "a ukulele",
+     "a snare hit",
+     "a squishy wet squelch"
+    ]
+   },
+   "ienba_b": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.031,
+    "z": 0.89,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.024,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.02,
+     "a whoosh": 0.925
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a snare roll",
+     "a ukulele"
+    ]
+   },
+   "ienba2": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.005,
+    "z": 0.74,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.84,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.092,
+     "a whoosh": 0.063
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a squishy wet squelch",
+     "a spray can hissing"
+    ]
+   },
+   "es_cloth": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.009,
+    "z": 0.02,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.729,
+     "wind blowing": 0.001,
+     "leaves rustling": 0.143,
+     "a whoosh": 0.118
+    },
+    "pass": false,
+    "sounds_like": [
+     "coins dropping",
+     "dominoes falling",
+     "ice cubes in a glass"
+    ]
+   },
+   "es_cloth1": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.004,
+    "z": 1.17,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.656,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.0,
+     "a whoosh": 0.34
+    },
+    "pass": false,
+    "sounds_like": [
+     "cloth whipping through the air",
+     "a whip pan transition",
+     "a fast whoosh"
+    ]
+   },
+   "es_cloth2": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.03,
+    "z": 1.54,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.122,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.0,
+     "a whoosh": 0.847
+    },
+    "pass": false,
+    "sounds_like": [
+     "cloth whipping through the air",
+     "a fast whoosh",
+     "a body falling on the ground"
+    ]
+   },
+   "es_velvet": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.001,
+    "z": 0.51,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.001,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.0,
+     "a whoosh": 0.999
+    },
+    "pass": false,
+    "sounds_like": [
+     "an explosion",
+     "a punchy impact hit",
+     "a heavy thud"
+    ]
+   },
+   "es_swipecloth": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.001,
+    "z": 0.28,
+    "verdict": "no match",
+    "alts": {
+     "paper rustling": 0.006,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.0,
+     "a whoosh": 0.993
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a fast whoosh",
+     "a heavy thud"
+    ]
+   },
+   "cotton1": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.042,
+    "z": 2.48,
+    "verdict": "weak",
+    "alts": {
+     "paper rustling": 0.931,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.007,
+     "a whoosh": 0.02
+    },
+    "pass": false,
+    "sounds_like": [
+     "cloth rustling",
+     "paper rustling",
+     "a record scratch"
+    ]
+   },
+   "cotton2": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.238,
+    "z": 2.89,
+    "verdict": "plausible",
+    "alts": {
+     "paper rustling": 0.703,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.049,
+     "a whoosh": 0.011
+    },
+    "pass": false,
+    "sounds_like": [
+     "cloth rustling",
+     "a body falling on the ground",
+     "an apple falling on grass"
+    ]
+   },
+   "cotton3": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.11,
+    "z": 2.48,
+    "verdict": "weak",
+    "alts": {
+     "paper rustling": 0.792,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.037,
+     "a whoosh": 0.061
+    },
+    "pass": false,
+    "sounds_like": [
+     "cloth rustling",
+     "cloth whipping through the air",
+     "a fast whoosh"
+    ]
+   },
+   "ruffle": {
+    "query": "cloth rustling, soft fabric moving",
+    "p": 0.524,
+    "z": 2.12,
+    "verdict": "weak",
+    "alts": {
+     "paper rustling": 0.12,
+     "wind blowing": 0.0,
+     "leaves rustling": 0.0,
+     "a whoosh": 0.356
+    },
+    "pass": false,
+    "sounds_like": [
+     "a body falling on the ground",
+     "cloth whipping through the air",
+     "a record scratch"
+    ]
+   }
+  }
+ },
+ "snip": {
+  "ranking": [
+   "es_delete",
+   "es_delete0_0",
+   "es_snip1",
+   "es_delete1",
+   "es_delete2",
+   "es_cut1",
+   "es_snip0",
+   "es_cut2"
+  ],
+  "candidates": {
+   "es_snip0": {
+    "query": "small scissors snipping a thread",
+    "p": 0.004,
+    "z": 0.85,
+    "verdict": "no match",
+    "alts": {
+     "a camera shutter click": 0.933,
+     "a stapler": 0.03,
+     "a light switch": 0.012,
+     "a finger snap": 0.023
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "lego bricks clicking",
+     "a can opening"
+    ]
+   },
+   "es_snip1": {
+    "query": "small scissors snipping a thread",
+    "p": 0.231,
+    "z": 1.83,
+    "verdict": "no match",
+    "alts": {
+     "a camera shutter click": 0.522,
+     "a stapler": 0.129,
+     "a light switch": 0.053,
+     "a finger snap": 0.064
+    },
+    "pass": false,
+    "sounds_like": [
+     "ice cubes in a glass",
+     "lego bricks clicking",
+     "a can opening"
+    ]
+   },
+   "es_delete": {
+    "query": "small scissors snipping a thread",
+    "p": 0.624,
+    "z": 2.02,
+    "verdict": "weak",
+    "alts": {
+     "a camera shutter click": 0.349,
+     "a stapler": 0.027,
+     "a light switch": 0.0,
+     "a finger snap": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "scissors cutting",
+     "a record scratch",
+     "a metal scrape"
+    ]
+   },
+   "es_cut1": {
+    "query": "small scissors snipping a thread",
+    "p": 0.11,
+    "z": 0.62,
+    "verdict": "no match",
+    "alts": {
+     "a camera shutter click": 0.35,
+     "a stapler": 0.074,
+     "a light switch": 0.087,
+     "a finger snap": 0.379
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a record scratch",
+     "an error buzz"
+    ]
+   },
+   "es_delete1": {
+    "query": "small scissors snipping a thread",
+    "p": 0.156,
+    "z": 1.66,
+    "verdict": "no match",
+    "alts": {
+     "a camera shutter click": 0.796,
+     "a stapler": 0.047,
+     "a light switch": 0.0,
+     "a finger snap": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "scissors cutting",
+     "a rubber stretch"
+    ]
+   },
+   "es_delete2": {
+    "query": "small scissors snipping a thread",
+    "p": 0.116,
+    "z": 1.76,
+    "verdict": "no match",
+    "alts": {
+     "a camera shutter click": 0.869,
+     "a stapler": 0.015,
+     "a light switch": 0.0,
+     "a finger snap": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "scissors cutting",
+     "a rubber stretch"
+    ]
+   },
+   "es_delete0_0": {
+    "query": "small scissors snipping a thread",
+    "p": 0.496,
+    "z": 1.86,
+    "verdict": "no match",
+    "alts": {
+     "a camera shutter click": 0.496,
+     "a stapler": 0.009,
+     "a light switch": 0.0,
+     "a finger snap": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "scissors cutting",
+     "a record scratch",
+     "a metal scrape"
+    ]
+   },
+   "es_cut2": {
+    "query": "small scissors snipping a thread",
+    "p": 0.002,
+    "z": 0.41,
+    "verdict": "no match",
+    "alts": {
+     "a camera shutter click": 0.943,
+     "a stapler": 0.054,
+     "a light switch": 0.002,
+     "a finger snap": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a printer printing",
+     "a snare roll"
+    ]
+   }
+  }
+ },
+ "steam": {
+  "ranking": [
+   "es_swell",
+   "wisp",
+   "cc0_lp"
+  ],
+  "candidates": {
+   "cc0_lp": {
+    "query": "steam rising from a hot cup, a soft hiss",
+    "p": 0.677,
+    "z": 3.96,
+    "verdict": "strong",
+    "alts": {
+     "a spray can": 0.168,
+     "wind": 0.0,
+     "a breath": 0.006,
+     "white noise": 0.0,
+     "a snake hissing": 0.149
+    },
+    "pass": true,
+    "sounds_like": [
+     "a spray can hissing",
+     "a snare roll",
+     "crisp hi-hats"
+    ]
+   },
+   "es_swell": {
+    "query": "steam rising from a hot cup, a soft hiss",
+    "p": 0.952,
+    "z": 2.94,
+    "verdict": "plausible",
+    "alts": {
+     "a spray can": 0.009,
+     "wind": 0.001,
+     "a breath": 0.004,
+     "white noise": 0.0,
+     "a snake hissing": 0.034
+    },
+    "pass": true,
+    "sounds_like": [
+     "a kettle whistling",
+     "a cow mooing",
+     "a vacuum cleaner"
+    ]
+   },
+   "wisp": {
+    "query": "steam rising from a hot cup, a soft hiss",
+    "p": 0.904,
+    "z": 3.98,
+    "verdict": "strong",
+    "alts": {
+     "a spray can": 0.031,
+     "wind": 0.0,
+     "a breath": 0.005,
+     "white noise": 0.004,
+     "a snake hissing": 0.056
+    },
+    "pass": true,
+    "sounds_like": [
+     "a spray can hissing",
+     "a snare roll",
+     "crisp hi-hats"
+    ]
+   }
+  }
+ },
+ "step_walk": {
+  "ranking": [
+   "floor",
+   "floor_lp",
+   "powder",
+   "lawn_lp",
+   "lawn",
+   "wood",
+   "felt",
+   "grass"
+  ],
+  "candidates": {
+   "lawn": {
+    "query": "footsteps, someone walking softly",
+    "p": 0.003,
+    "z": 0.9,
+    "verdict": "no match",
+    "alts": {
+     "a heartbeat": 0.133,
+     "a knock on a door": 0.011,
+     "a clock ticking": 0.001,
+     "a drum beat": 0.852
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a snare hit",
+     "a kick drum"
+    ]
+   },
+   "powder": {
+    "query": "footsteps, someone walking softly",
+    "p": 0.053,
+    "z": -0.2,
+    "verdict": "no match",
+    "alts": {
+     "a heartbeat": 0.164,
+     "a knock on a door": 0.002,
+     "a clock ticking": 0.065,
+     "a drum beat": 0.716
+    },
+    "pass": false,
+    "sounds_like": [
+     "walking through dry leaves",
+     "a squishy wet squelch",
+     "a snare roll"
+    ]
+   },
+   "floor_lp": {
+    "query": "footsteps, someone walking softly",
+    "p": 0.626,
+    "z": 2.84,
+    "verdict": "plausible",
+    "alts": {
+     "a heartbeat": 0.012,
+     "a knock on a door": 0.049,
+     "a clock ticking": 0.002,
+     "a drum beat": 0.312
+    },
+    "pass": true,
+    "sounds_like": [
+     "footsteps on wood",
+     "high heels walking",
+     "a body falling on the ground"
+    ]
+   },
+   "felt": {
+    "query": "footsteps, someone walking softly",
+    "p": 0,
+    "z": 0.21,
+    "verdict": "no match",
+    "alts": {
+     "a heartbeat": 0.0,
+     "a knock on a door": 0.0,
+     "a clock ticking": 0.0,
+     "a drum beat": 1.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare hit",
+     "a punchy kick drum pattern",
+     "a kick drum"
+    ]
+   },
+   "grass": {
+    "query": "footsteps, someone walking softly",
+    "p": 0,
+    "z": -0.24,
+    "verdict": "no match",
+    "alts": {
+     "a heartbeat": 0.0,
+     "a knock on a door": 0.001,
+     "a clock ticking": 0.016,
+     "a drum beat": 0.983
+    },
+    "pass": false,
+    "sounds_like": [
+     "crisp hi-hats",
+     "a snare hit",
+     "a snare roll"
+    ]
+   },
+   "wood": {
+    "query": "footsteps, someone walking softly",
+    "p": 0.001,
+    "z": 1.72,
+    "verdict": "no match",
+    "alts": {
+     "a heartbeat": 0.022,
+     "a knock on a door": 0.005,
+     "a clock ticking": 0.0,
+     "a drum beat": 0.972
+    },
+    "pass": false,
+    "sounds_like": [
+     "a kick drum",
+     "a punchy kick drum pattern",
+     "footsteps on wood"
+    ]
+   },
+   "floor": {
+    "query": "footsteps, someone walking softly",
+    "p": 0.986,
+    "z": 3.25,
+    "verdict": "strong",
+    "alts": {
+     "a heartbeat": 0.006,
+     "a knock on a door": 0.003,
+     "a clock ticking": 0.001,
+     "a drum beat": 0.004
+    },
+    "pass": true,
+    "sounds_like": [
+     "footsteps on wood",
+     "high heels walking",
+     "footsteps on gravel"
+    ]
+   },
+   "lawn_lp": {
+    "query": "footsteps, someone walking softly",
+    "p": 0.003,
+    "z": 1.46,
+    "verdict": "no match",
+    "alts": {
+     "a heartbeat": 0.0,
+     "a knock on a door": 0.026,
+     "a clock ticking": 0.002,
+     "a drum beat": 0.968
+    },
+    "pass": false,
+    "sounds_like": [
+     "a punchy impact hit",
+     "a snare hit",
+     "a kick drum"
+    ]
+   }
+  }
+ },
+ "stitch_run_l": {
+  "ranking": [
+   "pfr",
+   "pfr_q",
+   "pin_pfr",
+   "pin_brd",
+   "synth",
+   "pfr_orig"
+  ],
+  "candidates": {
+   "pfr": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.553,
+    "z": 1.5,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.297,
+     "typing on a keyboard": 0.004,
+     "paper rustling": 0.109,
+     "a stick swung through the air": 0.037
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a rubber stretch",
+     "a squishy wet squelch"
+    ]
+   },
+   "pin_pfr": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.233,
+    "z": 1.62,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.02,
+     "typing on a keyboard": 0.294,
+     "paper rustling": 0.45,
+     "a stick swung through the air": 0.003
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a rubber stretch",
+     "a single mechanical keyboard key press"
+    ]
+   },
+   "pin_brd": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.086,
+    "z": 0.68,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.0,
+     "typing on a keyboard": 0.884,
+     "paper rustling": 0.029,
+     "a stick swung through the air": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a stutter glitch transition",
+     "a digital glitch"
+    ]
+   },
+   "synth": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.063,
+    "z": -0.16,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.138,
+     "typing on a keyboard": 0.066,
+     "paper rustling": 0.457,
+     "a stick swung through the air": 0.276
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare roll",
+     "a snare hit",
+     "a record scratch"
+    ]
+   },
+   "pfr_q": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.301,
+    "z": 1.21,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.064,
+     "typing on a keyboard": 0.001,
+     "paper rustling": 0.156,
+     "a stick swung through the air": 0.479
+    },
+    "pass": false,
+    "sounds_like": [
+     "a squishy wet squelch",
+     "a quick swipe",
+     "a spray can hissing"
+    ]
+   },
+   "pfr_orig": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.001,
+    "z": 1.05,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.001,
+     "typing on a keyboard": 0.0,
+     "paper rustling": 0.002,
+     "a stick swung through the air": 0.995
+    },
+    "pass": false,
+    "sounds_like": [
+     "a quick swipe",
+     "a short swish",
+     "a stick swung fast through the air"
+    ]
+   }
+  }
+ },
+ "stitch_run_s": {
+  "ranking": [
+   "pfr",
+   "pfr_q",
+   "pin_pfr",
+   "pin_brd",
+   "synth",
+   "pfr_orig"
+  ],
+  "candidates": {
+   "pfr": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.307,
+    "z": 1.21,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.387,
+     "typing on a keyboard": 0.005,
+     "paper rustling": 0.108,
+     "a stick swung through the air": 0.193
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a squishy wet squelch",
+     "a rubber stretch"
+    ]
+   },
+   "pin_pfr": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.075,
+    "z": 1.01,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.031,
+     "typing on a keyboard": 0.341,
+     "paper rustling": 0.543,
+     "a stick swung through the air": 0.01
+    },
+    "pass": false,
+    "sounds_like": [
+     "a single mechanical keyboard key press",
+     "a record scratch",
+     "a soft key release click"
+    ]
+   },
+   "pin_brd": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.071,
+    "z": 0.3,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.001,
+     "typing on a keyboard": 0.886,
+     "paper rustling": 0.041,
+     "a stick swung through the air": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a stutter glitch transition",
+     "a snare roll"
+    ]
+   },
+   "synth": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.051,
+    "z": -0.33,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.181,
+     "typing on a keyboard": 0.057,
+     "paper rustling": 0.175,
+     "a stick swung through the air": 0.537
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare roll",
+     "a snare hit",
+     "a record scratch"
+    ]
+   },
+   "pfr_q": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.087,
+    "z": 1.06,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.015,
+     "typing on a keyboard": 0.001,
+     "paper rustling": 0.04,
+     "a stick swung through the air": 0.856
+    },
+    "pass": false,
+    "sounds_like": [
+     "a squishy wet squelch",
+     "a quick swipe",
+     "a fast whoosh"
+    ]
+   },
+   "pfr_orig": {
+    "query": "hand sewing: a needle and thread stitching through fabric",
+    "p": 0.017,
+    "z": 1.03,
+    "verdict": "no match",
+    "alts": {
+     "footsteps on grass": 0.014,
+     "typing on a keyboard": 0.0,
+     "paper rustling": 0.035,
+     "a stick swung through the air": 0.934
+    },
+    "pass": false,
+    "sounds_like": [
+     "a quick swipe",
+     "a squishy wet squelch",
+     "a short swish"
+    ]
+   }
+  }
+ },
+ "thimble": {
+  "ranking": [
+   "cc0_dry2",
+   "tap_metal",
+   "cc0_1",
+   "cc0_2",
+   "cc0_dry",
+   "es_metal2"
+  ],
+  "candidates": {
+   "cc0_2": {
+    "query": "a metal thimble tapped, a small bright metallic tick",
+    "p": 0.005,
+    "z": 1.02,
+    "verdict": "no match",
+    "alts": {
+     "a glass tapped": 0.0,
+     "a coin dropped": 0.994,
+     "a bell ringing": 0.001,
+     "a wooden knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "ice cubes in a glass",
+     "cheerful ukulele music"
+    ]
+   },
+   "cc0_1": {
+    "query": "a metal thimble tapped, a small bright metallic tick",
+    "p": 0.008,
+    "z": 1.39,
+    "verdict": "no match",
+    "alts": {
+     "a glass tapped": 0.0,
+     "a coin dropped": 0.991,
+     "a bell ringing": 0.0,
+     "a wooden knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "ice cubes in a glass",
+     "bubbles underwater"
+    ]
+   },
+   "es_metal2": {
+    "query": "a metal thimble tapped, a small bright metallic tick",
+    "p": 0.002,
+    "z": 2.29,
+    "verdict": "weak",
+    "alts": {
+     "a glass tapped": 0.0,
+     "a coin dropped": 0.998,
+     "a bell ringing": 0.0,
+     "a wooden knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a glass ting",
+     "a triangle hit",
+     "coins dropping"
+    ]
+   },
+   "cc0_dry": {
+    "query": "a metal thimble tapped, a small bright metallic tick",
+    "p": 0.004,
+    "z": 1.23,
+    "verdict": "no match",
+    "alts": {
+     "a glass tapped": 0.0,
+     "a coin dropped": 0.996,
+     "a bell ringing": 0.0,
+     "a wooden knock": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "an error buzz",
+     "a snare hit",
+     "a success chime"
+    ]
+   },
+   "cc0_dry2": {
+    "query": "a metal thimble tapped, a small bright metallic tick",
+    "p": 0.043,
+    "z": 1.34,
+    "verdict": "no match",
+    "alts": {
+     "a glass tapped": 0.0,
+     "a coin dropped": 0.956,
+     "a bell ringing": 0.0,
+     "a wooden knock": 0.001
+    },
+    "pass": false,
+    "sounds_like": [
+     "a success chime",
+     "a snare hit",
+     "a wooden block hit"
+    ]
+   },
+   "tap_metal": {
+    "query": "a metal thimble tapped, a small bright metallic tick",
+    "p": 0.015,
+    "z": 0.44,
+    "verdict": "no match",
+    "alts": {
+     "a glass tapped": 0.009,
+     "a coin dropped": 0.905,
+     "a bell ringing": 0.0,
+     "a wooden knock": 0.07
+    },
+    "pass": false,
+    "sounds_like": [
+     "a rubber stretch",
+     "a record scratch",
+     "a phone vibration buzz"
+    ]
+   }
+  }
+ },
+ "thread_draw": {
+  "ranking": [
+   "pull409_vs",
+   "pull409",
+   "synth",
+   "brd22",
+   "pull409_brd",
+   "brd_long",
+   "brd85",
+   "pull409_st"
+  ],
+  "candidates": {
+   "brd85": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.012,
+    "z": 2.13,
+    "verdict": "weak",
+    "alts": {
+     "a jacket zipper": 0.982,
+     "a whoosh of air": 0.0,
+     "paper tearing": 0.001,
+     "a balloon squeak": 0.004
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a zipper",
+     "a rubber stretch"
+    ]
+   },
+   "brd22": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.061,
+    "z": 2.48,
+    "verdict": "weak",
+    "alts": {
+     "a jacket zipper": 0.854,
+     "a whoosh of air": 0.0,
+     "paper tearing": 0.002,
+     "a balloon squeak": 0.083
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a rubber stretch",
+     "a zipper"
+    ]
+   },
+   "brd_long": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.015,
+    "z": 2.0,
+    "verdict": "weak",
+    "alts": {
+     "a jacket zipper": 0.738,
+     "a whoosh of air": 0.0,
+     "paper tearing": 0.007,
+     "a balloon squeak": 0.24
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a rubber stretch",
+     "a snare roll"
+    ]
+   },
+   "pull409": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.469,
+    "z": 3.12,
+    "verdict": "strong",
+    "alts": {
+     "a jacket zipper": 0.126,
+     "a whoosh of air": 0.0,
+     "paper tearing": 0.402,
+     "a balloon squeak": 0.003
+    },
+    "pass": true,
+    "sounds_like": [
+     "a record scratch",
+     "a rubber stretch",
+     "a quick swipe"
+    ]
+   },
+   "synth": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.119,
+    "z": 1.03,
+    "verdict": "no match",
+    "alts": {
+     "a jacket zipper": 0.397,
+     "a whoosh of air": 0.051,
+     "paper tearing": 0.004,
+     "a balloon squeak": 0.429
+    },
+    "pass": false,
+    "sounds_like": [
+     "a snare roll",
+     "an error buzz",
+     "a snare hit"
+    ]
+   },
+   "pull409_vs": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.873,
+    "z": 3.33,
+    "verdict": "strong",
+    "alts": {
+     "a jacket zipper": 0.082,
+     "a whoosh of air": 0.0,
+     "paper tearing": 0.044,
+     "a balloon squeak": 0.001
+    },
+    "pass": true,
+    "sounds_like": [
+     "a quick swipe",
+     "a phone vibration buzz",
+     "a record scratch"
+    ]
+   },
+   "pull409_st": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.011,
+    "z": 2.36,
+    "verdict": "weak",
+    "alts": {
+     "a jacket zipper": 0.001,
+     "a whoosh of air": 0.0,
+     "paper tearing": 0.988,
+     "a balloon squeak": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a quick swipe",
+     "scissors cutting"
+    ]
+   },
+   "pull409_brd": {
+    "query": "a thread pulled through fabric, a soft zipping rasp",
+    "p": 0.035,
+    "z": 2.23,
+    "verdict": "weak",
+    "alts": {
+     "a jacket zipper": 0.179,
+     "a whoosh of air": 0.0,
+     "paper tearing": 0.78,
+     "a balloon squeak": 0.006
+    },
+    "pass": false,
+    "sounds_like": [
+     "a record scratch",
+     "a quick swipe",
+     "a squishy wet squelch"
+    ]
+   }
+  }
+ },
+ "tick": {
+  "ranking": [
+   "tick4",
+   "mech4",
+   "ticktock",
+   "es_tick2",
+   "es_mech"
+  ],
+  "candidates": {
+   "es_tick2": {
+    "query": "a clock ticking",
+    "p": 0.04,
+    "z": 1.52,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.0,
+     "a typewriter key": 0.0,
+     "footsteps": 0.0,
+     "a woodpecker": 0.96
+    },
+    "pass": false,
+    "sounds_like": [
+     "a wooden block hit",
+     "a kalimba note",
+     "a snare hit"
+    ]
+   },
+   "es_mech": {
+    "query": "a clock ticking",
+    "p": 0.005,
+    "z": 1.13,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.0,
+     "a typewriter key": 0.995,
+     "footsteps": 0.0,
+     "a woodpecker": 0.0
+    },
+    "pass": false,
+    "sounds_like": [
+     "a spacebar press",
+     "an error buzz",
+     "a printer printing"
+    ]
+   },
+   "ticktock": {
+    "query": "a clock ticking",
+    "p": 0.349,
+    "z": 1.5,
+    "verdict": "no match",
+    "alts": {
+     "a finger snap": 0.0,
+     "a typewriter key": 0.0,
+     "footsteps": 0.002,
+     "a woodpecker": 0.648
+    },
+    "pass": false,
+    "sounds_like": [
+     "a wooden block hit",
+     "ice cubes in a glass",
+     "a kalimba note"
+    ]
+   },
+   "mech4": {
+    "query": "a clock ticking",
+    "p": 0.666,
+    "z": 2.55,
+    "verdict": "plausible",
+    "alts": {
+     "a finger snap": 0.0,
+     "a typewriter key": 0.331,
+     "footsteps": 0.0,
+     "a woodpecker": 0.003
+    },
+    "pass": true,
+    "sounds_like": [
+     "an old typewriter",
+     "a clock ticking",
+     "a stutter glitch transition"
+    ]
+   },
+   "tick4": {
+    "query": "a clock ticking",
+    "p": 0.684,
+    "z": 2.19,
+    "verdict": "weak",
+    "alts": {
+     "a finger snap": 0.0,
+     "a typewriter key": 0.0,
+     "footsteps": 0.001,
+     "a woodpecker": 0.315
+    },
+    "pass": true,
+    "sounds_like": [
+     "a wooden block hit",
+     "a kalimba note",
+     "a ukulele"
+    ]
+   }
+  }
+ }
+}
