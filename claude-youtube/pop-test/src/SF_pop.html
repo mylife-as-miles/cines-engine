@@ -18,7 +18,7 @@ const C=POPW.C;
 const COL={violet:C.violet,pink:C.pink,butter:C.butter,tomato:C.tomato,tangerine:C.tangerine,olive:C.olive,bottle:C.bottle,
   sky:C.sky,black:C.black,white:C.white,lilac:C.lilac,blush:C.blush,cream:C.cream,mint:C.mint,peach:C.peach,coral:C.coral,
   potato:'#F7C04A',crust:'#D9822B',glow:'#BFEFFF'};
-const FIELD={lunch:COL.violet,title:COL.bottle,sofa:COL.pink};
+const FIELD={lunch:COL.sky,title:COL.bottle,sofa:COL.pink};
 
 // ---------- small maths ----------
 function hash(a,b=0,c=0){let h=(a*374761393+b*668265263+c*2147483647)|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296;}
@@ -66,32 +66,64 @@ function silhouette(g,who,key,o,bgc){
 function absentFig(g,who,key,o,bgc){silhouette(g,who,key,o,bgc);return pk(g,who,key,Object.assign({lw:4.2},o,{absent:true}));}
 
 // =====================================================================================
-// TIMING (drawings at 12 per second; drawing d is on 24 fps frames 2d and 2d+1).
-// A beat every 6 drawings (120 bpm): the fades, the pop, the head-turn and the dessert land on beats.
+// TIMING. The page runs on drawing indices (12 a second; drawing d is on 24 fps frames 2d and 2d+1).
+// A beat is 6 drawings (0.5 s): the fades, the pop, the head-turn and the dessert land on beats.
+// window.TL gives the same events in SECONDS for Sound; window.TL_X gives screen x for panning.
 // =====================================================================================
-const TL={
+const TD={
   buzz:6, drop:10, fade1:12, fade2:24,
   windup:25, reach:26, spear:28, lift:30, spudApex:31, back:32, chomp:33, snap:34, fade3:36,
   lean:42, ask:43, mmhm:[48,50], squint:51, toss:54, bowl:57, squash:59, pop:60, turnSmear:65, turn:66,
   push:70, dessert:72, cut:78,
   letters:[80,82,84,86,88, 92,94,96,98,100], stackPop:102, dogIn:104, dogLand:106, dogSit:108, tagline:110, end:120,
 };
-window.TL=TL;
+const TL=TD; // the page's own clock (drawings)
+const sec=d=>+(d/12).toFixed(4);
+window.TL_D=TD;
+window.TL=Object.assign({
+  buzz:sec(TD.buzz), handDrop:sec(TD.drop), fadeHand:sec(TD.fade1), fadeLegs:sec(TD.fade2),
+  forkReach:sec(TD.reach), fork:sec(TD.spear), forkLift:sec(TD.lift), crunch:sec(TD.chomp), dogSnap:sec(TD.snap),
+  fadeAllButMouth:sec(TD.fade3), lean:sec(TD.lean), question:sec(TD.ask), mmhm1:sec(TD.mmhm[0]), mmhm2:sec(TD.mmhm[1]),
+  phoneToss:sec(TD.toss), bowlDrop:sec(TD.bowl), squash:sec(TD.squash), pop:sec(TD.pop),
+  headTurnSmear:sec(TD.turnSmear), headTurn:sec(TD.turn), dessertPush:sec(TD.push), dessertSlide:sec(TD.dessert),
+  cut:sec(TD.cut), shadowPop:sec(TD.stackPop), dogIn:sec(TD.dogIn), dogLand:sec(TD.dogLand), tagline:sec(TD.tagline), end:sec(TD.end),
+},Object.fromEntries(TD.letters.map((d,i)=>['letter'+(i+1),sec(d)])));
 
 // =====================================================================================
-// LUNCH SET: a side-on table on violet, everyone on the far side facing us, Biscuit underneath.
+// LUNCH SET: POPW.dining (side-on, the cast on the far side facing us, open under the table), on sky.
+// The place is drawn at 1.12x so the cast can be big enough for the gags to read at phone size;
+// everyone sits on World's booster cushions so their chests clear the table.
 // =====================================================================================
-const LU={FY:1050,TT:650,HEM:800,X0:140,X1:1780};
-// x, scale, and where the chest sits (the seat height is solved from it, so a short person perches higher)
-const SEAT={lena:{x:300,s:1.4,cy:470},mo:{x:640,s:1.5,cy:462},dex:{x:975,s:1.42,cy:458},rosa:{x:1292,s:1.34,cy:520},pip:{x:1612,s:1.36,cy:500}};
-const PLATE={lena:356,mo:592,dex:1012,rosa:1318,pip:1580};
-const BOWL=[806,LU.TT];
-const DOG=[792,LU.FY];
+const DK=1.12, DXO=Math.round(960-960*DK), DYO=-32;
+const ORDER=['lena','mo','dex','rosa','pip'];
+const SEATS={lena:{x:330,s:1.2,b:70},mo:{x:650,s:1.28,b:56},dex:{x:1130,s:1.24,b:62},rosa:{x:1450,s:1.2,b:96},pip:{x:1712,s:1.18,b:78}};
+const dinOpts=t=>({t,bg:FIELD.lunch,scale:DK,x:DXO,y:DYO,seats:ORDER.map(n=>(SEATS[n].x-DXO)/DK),boost:ORDER.map(n=>SEATS[n].b),near:[(40-DXO)/DK],swing:true});
+let _LAY=null;
+function LAY(){
+  if(_LAY)return _LAY;
+  const P=POPW.dining(DUM,dinOpts(0)),A=P.anchors,tb=A.table;
+  const L={seat:{},plate:{},floor:P.floorY};
+  ORDER.forEach((n,i)=>{L.seat[n]=A.seats[i];L.plate[n]=A.plates[i].x;});
+  L.TT=(tb.back!=null?tb.back*DK+DYO:tb.y-34*DK); // back edge of the tabletop
+  L.TF=tb.y;                                      // front edge
+  L.FB=tb.y+tb.h;                                 // bottom of the table's face
+  L.PY=L.TF-6;                                    // plates and hands sit here
+  L.FY=L.floor+22;                                // feet land on the rug, just in front of the chair legs
+  L.bowl=[915,L.PY+2];
+  L.plate.rosa=null;                              // Rosa has finished: just her dessert
+  L.dessert0=SEATS.rosa.x-26; L.dessert1=L.plate.dex+138;
+  L.dog=[1012,L.FY];
+  _LAY=L;
+  window.TL_X={lena:SEATS.lena.x,mo:SEATS.mo.x,dex:SEATS.dex.x,rosa:SEATS.rosa.x,pip:SEATS.pip.x,biscuit:L.dog[0],
+    plateLena:Math.round(L.plate.lena),plateMo:Math.round(L.plate.mo),plateDex:Math.round(L.plate.dex),platePip:Math.round(L.plate.pip),
+    bowl:L.bowl[0],dessertStart:L.dessert0,dessertEnd:L.dessert1,titleBiscuit:300,title:960};
+  return L;
+}
 
-// a seated drawing, facing us across the table: pelvis solved from the chest height, knees set
-// explicitly so the shins drop straight under the cloth (front view), feet dangle if the seat is high
-function seatK(who,over){const ch=CH(who),S=SEAT[who],L=ch.leg;
-  const h=clamp(((LU.FY-S.cy)/S.s-ch.torso-ch.ankle)/L,.3,1.1), ky=-(h-.03), fy=Math.min(0,-(h-.56));
+// a seated drawing, facing us across the table: the pelvis sits on the seat (cushions included),
+// knees set explicitly so the shins drop straight under the table (front view); feet dangle on a high seat
+function seatK(who,over){const ch=CH(who),S=SEATS[who],L=ch.leg,Y=LAY();
+  const h=clamp(((Y.FY-(Y.seat[who].y+4))/S.s-ch.ankle)/L,.3,1.2), ky=-(h-.03), fy=Math.min(0,-(h-.53));
   return M({turn:.3,root:[0,-h],lean:0,ptilt:0,tilt:0,head:{tilt:0},expr:'neutral',legs:'FB',
     lB:{f:[-.13,fy],k:[-.14,ky],a:-6,b:1},lF:{f:[.17,fy],k:[.16,ky],a:6,b:1},
     aB:am(.2,.7,'relax',-1,0,'front'),aF:am(.3,.6,'relax',1,0,'front')},over||{});}
@@ -106,11 +138,9 @@ function fork(g,x,y,s,ang){g.save();g.translate(x,y);g.rotate(ang);g.scale(s,s);
   g.beginPath();g.roundRect(-6,-4,64,8,4);g.fillStyle=COL.white;g.fill();wline(g,COL.black,LW/s);g.stroke();
   g.beginPath();g.moveTo(-6,-9);g.lineTo(-6,9);for(const yy of [-8,-2.7,2.7,8]){g.moveTo(-6,yy);g.lineTo(-34,yy);}g.lineWidth=3.2/s;g.stroke();g.restore();}
 function fruitBowl(g,x,y,s,f,bounce){g.save();g.translate(x,y);g.scale(s,s);
-  // fruit behind the rim
   const fr=(cx,cy,r,c)=>{g.beginPath();g.arc(cx,cy,r,0,7);g.fillStyle=c;g.fill();wline(g,COL.black,LW/s);g.stroke();};
   g.beginPath();g.moveTo(-20,-62);g.quadraticCurveTo(30,-112,74,-66);g.quadraticCurveTo(36,-84,-6,-50);g.closePath();g.fillStyle=COL.butter;g.fill();wline(g,COL.black,LW/s);g.stroke();
   fr(-36,-56,30,COL.tangerine);if(!bounce)fr(30,-58,28,COL.tangerine);fr(-4,-70,26,COL.mint);
-  // the bowl
   g.beginPath();g.moveTo(-92,-48);g.lineTo(92,-48);g.quadraticCurveTo(86,6,0,8);g.quadraticCurveTo(-86,6,-92,-48);g.closePath();g.fillStyle=COL.tomato;g.fill();
   g.beginPath();g.moveTo(-26,8);g.lineTo(-30,0);g.lineTo(30,0);g.lineTo(26,8);g.closePath();g.fill();
   wline(g,COL.black,LW/s);g.beginPath();g.moveTo(-92,-48);g.lineTo(92,-48);g.stroke();
@@ -127,165 +157,146 @@ function dessert(g,x,y,s,f,wob){g.save();g.translate(x,y);g.scale(s,s);
 function phoneAt(g,x,y,s,rot,f,faceDown){
   POPW.phone(g,x,y,s,{rot,screen:faceDown?undefined:((gg,w,h)=>{gg.fillStyle=COL.glow;gg.fillRect(0,0,w,h);gg.fillStyle='#7FD3F5';const o=(f*9)%26;for(let i=-1;i<6;i++){gg.fillRect(w*.14,h*.1+i*26+o,w*.72,9);}})});
 }
-// the place: a sparse dining room in white line, and the table
-function lunchRoom(g,f){
-  bg(g,FIELD.lunch);wline(g,COL.white,LW*1.1);
-  g.beginPath();g.moveTo(0,LU.FY);g.lineTo(W,LU.FY);g.stroke();
-  // hanging lamp over the bowl
-  g.beginPath();g.moveTo(BOWL[0],-10);g.lineTo(BOWL[0],96);g.moveTo(BOWL[0]-70,160);g.quadraticCurveTo(BOWL[0]-62,96,BOWL[0],96);g.quadraticCurveTo(BOWL[0]+62,96,BOWL[0]+70,160);g.closePath();g.stroke();
-  g.beginPath();g.arc(BOWL[0],164,12,0,Math.PI);g.stroke();
-  // a window at the right, a frame at the left
-  g.beginPath();g.roundRect(1650,120,220,300,10);g.moveTo(1760,120);g.lineTo(1760,420);g.moveTo(1650,270);g.lineTo(1870,270);g.stroke();
-  g.beginPath();g.roundRect(70,150,150,190,8);g.roundRect(92,172,106,146,4);g.stroke();
-  // chair legs under the table (behind everyone)
-  for(const n in SEAT){const x=SEAT[n].x;g.beginPath();g.moveTo(x-70,LU.FY);g.lineTo(x-62,LU.HEM+30);g.moveTo(x+70,LU.FY);g.lineTo(x+62,LU.HEM+30);g.stroke();}
-}
-function tableFront(g){
-  // a flat white cloth (no outline), its hem a soft wave; the table legs below it
-  g.fillStyle=COL.white;g.beginPath();g.moveTo(LU.X0,LU.TT);g.lineTo(LU.X1,LU.TT);g.lineTo(LU.X1+8,LU.HEM);
-  for(let x=LU.X1+8;x>=LU.X0-8;x-=40){g.quadraticCurveTo(x-20,LU.HEM+12,x-40,LU.HEM);}g.closePath();g.fill();
-  wline(g,COL.white,LW*1.1);g.beginPath();for(const x of [LU.X0+40,LU.X1-40]){g.moveTo(x,LU.HEM);g.lineTo(x,LU.FY);}g.stroke();
-  g.fillStyle=COL.white;g.fillRect(LU.X0+30,LU.HEM,20,LU.FY-LU.HEM);g.fillRect(LU.X1-50,LU.HEM,20,LU.FY-LU.HEM);
-}
 
 // --- who does what, per drawing ---
-function lunchCast(f,o){
-  o=o||{};
-  const T=LU.TT, d=f, P={};
-  const popped=d>=TL.pop, turned=d>=TL.turn;
+function lunchCast(d){
+  const Y=LAY(), T=Y.PY, P={}, PD=Y.plate.dex;
+  const turned=d>=TL.turn;
+  const op=(n,fc)=>({x:SEATS[n].x,y:Y.FY,scale:SEATS[n].s,facing:fc});
   // Lena: chatting with Mo, hands busy
-  { const S=SEAT.lena, op={x:S.x,y:LU.FY,scale:S.s,facing:1};
+  { const S=SEATS.lena,o=op('lena',1);
     const talk=(d>>2)%2, ex=turned?(d<TL.turn+3?'o':'grin'):(d>=TL.pop?'o':(talk?'grin':'happy'));
     let k=seatK('lena',{expr:ex,head:{tilt:turned?-6:(talk?-4:2)},lean:turned?14:(talk?4:0)});
-    k=hands('lena',k,op,talk&&!turned?[S.x+110,T-70]:[S.x+92,T-8],[S.x+20,T-6]);
+    k=hands('lena',k,o,talk&&!turned?[S.x+110,T-70]:[S.x+92,T-4],[S.x-40,T-2]);
     k=M(k,{aF:{s:talk&&!turned?'open':'grip'},aB:{s:'relax'}});
-    P.lena={key:k,o:op}; }
+    P.lena={key:k,o}; }
   // Mo: turned to Lena, chatting; his other arm collects the tax behind his back
-  { const S=SEAT.mo, fc=turned||d===TL.turnSmear?1:-1, op={x:S.x,y:LU.FY,scale:S.s,facing:fc};
-    let tB=[S.x+72,T-8], shapeB='grip', smearB=null, tF=[S.x-90,T-12];
+  { const S=SEATS.mo, fc=turned||d===TL.turnSmear?1:-1, o=op('mo',fc);
+    let tB=[S.x+84,T-4], smearB=null, tF=[S.x-90,T-6];
     const chew=d>=TL.chomp&&d<TL.pop?((d>>1)%2?'smug':'grin'):null;
     if(fc===-1){
-      if(d===TL.windup)tB=[S.x+60,T-60];
-      else if(d===TL.reach){tB=[880,560];smearB={limb:'aB',from:[.6,.1]};}
-      else if(d===TL.reach+1)tB=[966,566];
-      else if(d>=TL.spear&&d<TL.lift)tB=[976,588];
-      else if(d===TL.lift)tB=[950,520];
-      else if(d===TL.spudApex)tB=[880,470];
-      else if(d===TL.back){tB=[720,430];smearB={limb:'aB',from:[-.7,.3]};}
-      else if(d>=TL.chomp&&d<TL.chomp+2)tB=[S.x-58,420];
+      const mf=anc('mo',seatK('mo',{}),o).face;
+      if(d===TL.windup)tB=[S.x+70,T-70];
+      else if(d===TL.reach){tB=[(S.x+PD)/2,T-190];smearB={limb:'aB',from:[.7,.2]};}
+      else if(d===TL.reach+1)tB=[PD-70,T-120];
+      else if(d>=TL.spear&&d<TL.lift)tB=[PD-36,T-62];
+      else if(d===TL.lift)tB=[PD-70,T-150];
+      else if(d===TL.spudApex)tB=[PD-200,T-230];
+      else if(d===TL.back){tB=[S.x+150,mf[1]-40];smearB={limb:'aB',from:[-.8,.3]};}
+      else if(d>=TL.chomp&&d<TL.chomp+2)tB=[mf[0]+40,mf[1]+60];
     }
     const ex=turned?(d<TL.turn+3?'o':'smile'):(d===TL.pop||d===TL.pop+1?'o':(chew||((d>>2)%2?'grin':'smile')));
     let k=seatK('mo',{expr:ex,head:{tilt:turned?-4:-2},lean:fc===-1&&d>=TL.reach&&d<TL.back?-8:0});
-    if(fc===1){tF=[S.x+90,T-8];tB=[S.x+10,T-6];}
-    k=hands('mo',k,op,tF,tB);k=M(k,{aF:{s:'grip'},aB:{s:shapeB}});
+    if(fc===1){tF=[S.x+90,T-4];tB=[S.x-20,T-2];}
+    k=hands('mo',k,o,tF,tB);k=M(k,{aF:{s:'grip'},aB:{s:'grip'}});
     if(smearB)k.smear=[smearB];
-    P.mo={key:k,o:op,forkB:fc===-1&&d>=TL.windup&&d<TL.chomp+2,forkF:true}; }
+    P.mo={key:k,o,forkB:fc===-1&&d>=TL.windup&&d<TL.chomp+2}; }
   // Dex: eating, the buzz, the phone under the table, the fades, the toss, the pop
-  { const S=SEAT.dex, op={x:S.x,y:LU.FY,scale:S.s,facing:1};
-    let tF=[S.x+64,T-14], tB=[S.x-40,T-6], sF='grip', sB='relax', ex='smile', head={tilt:2}, under=false, sq=null, smear=null, absent=null;
-    if(d>=TL.buzz&&d<TL.drop){ex='o';head={tilt:10};}
-    if(d===TL.drop){tF=[S.x+40,T+90];tB=[S.x-20,T+110];smear={limb:'aF',from:[.2,-.6]};under=true;ex='blank';head={tilt:20};}
-    if(d>TL.drop&&d<TL.toss){tF=[S.x+38,LU.HEM+38];tB=[S.x-8,LU.HEM+44];sF='phone';sB='grip';under=true;ex='blank';head={tilt:26,dx:.04};}
-    if(d>=TL.toss&&d<TL.pop){tF=[S.x+90,T-250];tB=[S.x-80,T-210];sF='open';sB='open';ex='o';head={tilt:-6};}
-    if(d===TL.squash){sq=[1.1,.9];tF=[S.x+70,T-150];tB=[S.x-60,T-130];}
-    if(d===TL.pop){sq=[.9,1.14];tF=[S.x+120,T-300];tB=[S.x-110,T-270];sF='open';sB='open';ex='grin';head={tilt:-8};}
-    if(d===TL.pop+1){sq=[1.06,.95];tF=[S.x+90,T-120];tB=[S.x-70,T-110];sF='open';sB='open';ex='grin';}
-    if(d>=TL.pop+2){ex=d>=TL.dessert?'grin':'smile';head={tilt:d>=TL.dessert?6:-2};tF=[S.x+70,T-10];tB=[S.x-36,T-6];}
+  { const S=SEATS.dex, o=op('dex',1), lap=Y.seat.dex.y+48;
+    let tF=[S.x+70,T-8], tB=[S.x-50,T-2], sF='grip', sB='relax', ex='smile', head={tilt:2}, under=false, sq=null, smear=null, absent=null;
+    if(d>=TL.buzz&&d<TL.drop){ex='o';head={tilt:12};}
+    if(d===TL.drop){tF=[S.x+44,(T+lap)/2];tB=[S.x-24,(T+lap)/2+16];smear={limb:'aF',from:[.2,-.6]};under=true;ex='blank';head={tilt:20};}
+    if(d>TL.drop&&d<TL.toss){tF=[S.x+40,lap];tB=[S.x-4,lap+8];sF='phone';sB='grip';under=true;ex='blank';head={tilt:26,dx:.04};}
+    if(d>=TL.toss&&d<TL.pop){tF=[S.x+100,T-260];tB=[S.x-90,T-220];sF='open';sB='open';ex='o';head={tilt:-6};}
+    if(d===TL.squash){sq=[1.1,.9];tF=[S.x+80,T-160];tB=[S.x-70,T-140];}
+    if(d===TL.pop){sq=[.9,1.14];tF=[S.x+130,T-320];tB=[S.x-120,T-290];sF='open';sB='open';ex='grin';head={tilt:-8};}
+    if(d===TL.pop+1){sq=[1.06,.95];tF=[S.x+100,T-130];tB=[S.x-80,T-120];sF='open';sB='open';ex='grin';}
+    if(d>=TL.pop+2){ex=d>=TL.dessert?'grin':'smile';head={tilt:d>=TL.dessert?6:-2};tF=[S.x+84,T-6];tB=[S.x-46,T-2];}
     if(d>=TL.fade1&&d<TL.pop)absent=['arms','hands'];
     if(d>=TL.fade2&&d<TL.pop)absent=['arms','hands','legs','shoes','hips'];
     if(d>=TL.fade3&&d<TL.pop)absent=true;
     let k=seatK('dex',{expr:ex,head,lean:d>TL.drop&&d<TL.toss?8:0});if(sq)k.sq=sq;
-    k=hands('dex',k,op,tF,tB);k=M(k,{aF:{s:sF},aB:{s:sB}});if(smear)k.smear=[smear];
-    P.dex={key:k,o:op,under,absent,mouthOnly:absent===true,fork:d<TL.drop}; }
+    k=hands('dex',k,o,tF,tB);k=M(k,{aF:{s:sF},aB:{s:sB}});if(smear)k.smear=[smear];
+    P.dex={key:k,o,under,absent,mouthOnly:absent===true,fork:d<TL.drop}; }
   // Rosa: watching Dex; leans in and asks; slides her dessert across
-  { const S=SEAT.rosa, op={x:S.x,y:LU.FY,scale:S.s,facing:-1};
-    let lean=0,ex='smile',head={tilt:-2},tF=[S.x-60,T-6],tB=[S.x+30,T-6],sF='relax';
-    if(d>=TL.lean&&d<TL.toss){lean=d===TL.lean?22:16;ex=d>=TL.squint?'squint':'smile';head={tilt:-8,dx:.1};}
+  { const S=SEATS.rosa, o=op('rosa',-1);
+    let lean=0,ex='smile',head={tilt:-2},tF=[S.x-70,T-2],tB=[S.x+40,T-2],sF='relax';
+    if(d>=TL.lean&&d<TL.toss){lean=d===TL.lean?24:18;ex=d>=TL.squint?'squint':'smile';head={tilt:-8,dx:.1};}
     if(d>=TL.toss&&d<TL.pop){ex='o';lean=-4;}
-    if(d>=TL.pop){ex='happy';}
-    if(d>=TL.push&&d<TL.dessert+2){lean=d===TL.push+1?20:14;tF=d===TL.push?[1196,T-16]:(d===TL.push+1?[1140,T-16]:[1120,T-16]);sF='palm';}
-    let k=seatK('rosa',{expr:ex,lean,head});k=hands('rosa',k,op,tF,tB);k=M(k,{aF:{s:sF}});
+    if(d>=TL.pop)ex='happy';
+    const dxp=dessertX(d);
+    if(d>=TL.push&&d<TL.dessert+2){lean=d===TL.push+1?22:16;tF=[dxp+40,T-30];sF='palm';}
+    let k=seatK('rosa',{expr:ex,lean,head});k=hands('rosa',k,o,tF,tB);k=M(k,{aF:{s:sF}});
     if(d===TL.push+1)k.smear=[{limb:'aF',from:[-.5,0]}];
-    P.rosa={key:k,o:op}; }
+    P.rosa={key:k,o}; }
   // Pip: eating with total commitment
-  { const S=SEAT.pip, fc=turned||d===TL.turnSmear?-1:1, op={x:S.x,y:LU.FY,scale:S.s,facing:fc};
+  { const S=SEATS.pip, fc=turned||d===TL.turnSmear?-1:1, o=op('pip',fc);
     const bite=(d%6)<3&&!turned&&!(d>=TL.pop&&d<TL.turn);
     const ex=turned?(d<TL.turn+3?'o':'smile'):(d>=TL.pop?'o':(bite?'o':'happy'));
     let k=seatK('pip',{expr:ex,head:{tilt:bite?-6:4}});
-    const tF=fc===1?(bite?[S.x+60,T-170]:[S.x+70,T-10]):[S.x-70,T-8];
-    k=hands('pip',k,op,tF,fc===1?[S.x-30,T-6]:[S.x+30,T-6]);k=M(k,{aF:{s:'grip'}});
-    P.pip={key:k,o:op,forkF:true}; }
+    const tF=fc===1?(bite?[S.x+60,T-180]:[S.x+80,T-4]):[S.x-80,T-4];
+    k=hands('pip',k,o,tF,fc===1?[S.x-40,T-2]:[S.x+40,T-2]);k=M(k,{aF:{s:'grip'}});
+    P.pip={key:k,o}; }
   return P;
 }
+function dessertX(d){const Y=LAY();if(d<TL.push)return Y.dessert0;if(d===TL.push)return Y.dessert0-14;if(d===TL.push+1)return lerp(Y.dessert0,Y.dessert1,.75);return Y.dessert1;}
 
-function lunchScene(g,f,o){
-  o=o||{};const d=f,T=LU.TT;{const Q=new URLSearchParams(location.search);if(Q.get('lb'))FIELD.lunch=POPW.col(Q.get('lb'));}
-  lunchRoom(g,d);
-  const P=lunchCast(d,o);
-  const order=['lena','mo','dex','rosa','pip'];
-  // head-turn smear: speed lines across the heads that whip round
-  // 1) everyone's back and body; Dex whole if his hands are under the table
-  for(const n of order){const p=P[n];if(n==='dex'&&p.absent){silhouette(g,'dex',p.key,p.o,FIELD.lunch);}
+function lunchScene(g,f){
+  const d=f,Y=LAY(),T=Y.PY,PD=Y.plate.dex;
+  {const Q=new URLSearchParams(location.search);if(Q.get('lb'))FIELD.lunch=POPW.col(Q.get('lb'));}
+  const place=POPW.dining(g,dinOpts(d/12));
+  const P=lunchCast(d);
+  // 1) everyone's back and body (Dex whole while his hands are under the table)
+  for(const n of ORDER){const p=P[n];if(n==='dex'&&p.absent)silhouette(g,'dex',p.key,p.o,FIELD.lunch);
     pk(g,n,p.key,Object.assign({layer:'back',absent:p.absent},p.o));}
-  for(const n of order){const p=P[n];pk(g,n,p.key,Object.assign({layer:'body',absent:p.absent},p.o));}
-  if(P.dex.under){P.dex.info=pk(g,'dex',P.dex.key,Object.assign({layer:'arms',absent:P.dex.absent},P.dex.o));}
+  for(const n of ORDER){const p=P[n];pk(g,n,p.key,Object.assign({layer:'body',absent:p.absent},p.o));}
+  if(P.dex.under)P.dex.info=pk(g,'dex',P.dex.key,Object.assign({layer:'arms',absent:P.dex.absent},P.dex.o));
   // Biscuit under the table
   dogUnder(g,d);
-  // the phone in Dex's lap (in colour while he fades: the phone is the only thing that stays)
-  if(P.dex.under&&d>TL.drop){const a=anc('dex',P.dex.key,P.dex.o);const px=(a.handF[0]+a.handB[0])/2,py=(a.handF[1]+a.handB[1])/2-6;phoneAt(g,px,py,.66,-.35,d);}
-  if(d>=TL.buzz&&d<TL.drop){const bx=SEAT.dex.x+30,by=LU.HEM+50;wline(g,COL.white,LW*1.2);for(const s of [-1,1]){g.beginPath();for(let i=0;i<3;i++){g.moveTo(bx+s*(40+i*14),by-14+((d+i)%2)*4);g.lineTo(bx+s*(52+i*14),by+((d+i)%2)*4);}g.stroke();}}
-  // 2) the table
-  tableFront(g);
+  // the phone in Dex's lap: it stays in colour while he fades
+  if(P.dex.under&&d>TL.drop){const a=anc('dex',P.dex.key,P.dex.o);phoneAt(g,(a.handF[0]+a.handB[0])/2,(a.handF[1]+a.handB[1])/2-8,.66,-.35,d);}
+  if(d>=TL.buzz&&d<TL.drop){const bx=SEATS.dex.x+20,by=Y.seat.dex.y+40;wline(g,COL.white,LW*1.3);for(const s of [-1,1]){g.beginPath();for(let i=0;i<3;i++){g.moveTo(bx+s*(46+i*14),by-14+((d+i)%2)*4);g.lineTo(bx+s*(58+i*14),by+((d+i)%2)*4);}g.stroke();}}
+  // 2) the tabletop slab, near legs, near chair
+  place.front();
   // 3) on the table
-  for(const n of ['lena','mo','rosa','pip'])plate(g,PLATE[n],T,74);
-  plate(g,PLATE.dex,T,78);
-  // potatoes: Dex's three; one goes to Mo, one to Biscuit
+  for(const n of ['lena','mo','pip'])plate(g,Y.plate[n],T,72);
+  plate(g,PD,T,78);
   const spudA=d<TL.spear, spudB=d<TL.lift;
-  if(spudB)potato(g,PLATE.dex-34,T-22,.95,.2);
-  if(spudA)potato(g,PLATE.dex+4,T-26,1,-.1);
-  potato(g,PLATE.dex+38,T-22,.95,.4);
-  for(const n of ['lena','mo','rosa','pip'])potato(g,PLATE[n]+(n==='mo'?-10:6),T-22,.9,hash(n.length,3));
+  if(spudB)potato(g,PD-34,T-22,.95,.2);
+  if(spudA)potato(g,PD+4,T-26,1,-.1);
+  potato(g,PD+38,T-22,.95,.4);
+  potato(g,Y.plate.lena+6,T-22,.9,.3);potato(g,Y.plate.mo-10,T-22,.9,.1);potato(g,Y.plate.pip+4,T-22,.9,.5);
   const bounce=d>=TL.bowl&&d<TL.bowl+3;
-  fruitBowl(g,BOWL[0],BOWL[1],1,d,bounce);
-  if(d>=TL.bowl){phoneAt(g,BOWL[0]+18,T-74,.62,2.5,d,true);}
-  if(bounce){const k=d-TL.bowl,pos=[[BOWL[0]+40,T-150],[BOWL[0]+52,T-196],[BOWL[0]+44,T-120]][k];g.beginPath();g.arc(pos[0],pos[1],28,0,7);g.fillStyle=COL.tangerine;g.fill();wline(g,COL.black,LW);g.stroke();}
-  // dessert: Rosa's, until she slides it across
-  const dx=d<TL.push?1196:(d===TL.push?1180:(d===TL.push+1?1120:1104));
-  dessert(g,dx,T,.9,d,d>=TL.dessert&&d<TL.dessert+4?[1,-.7,.4,0][d-TL.dessert]:0);
-  if(d===TL.push+1)POPW.fx.speedLines(g,1150,T-80,140,60,0,{colour:'white',n:3,seed:71});
+  fruitBowl(g,Y.bowl[0],Y.bowl[1],1,d,bounce);
+  if(d>=TL.bowl)phoneAt(g,Y.bowl[0]+18,T-74,.62,2.5,d,true);
+  if(bounce){const k=d-TL.bowl,pos=[[Y.bowl[0]+40,T-150],[Y.bowl[0]+52,T-200],[Y.bowl[0]+44,T-120]][k];g.beginPath();g.arc(pos[0],pos[1],28,0,7);g.fillStyle=COL.tangerine;g.fill();wline(g,COL.black,LW);g.stroke();}
+  dessert(g,dessertX(d),T,.9,d,d>=TL.dessert&&d<TL.dessert+4?[1,-.7,.4,0][d-TL.dessert]:0);
+  if(d===TL.push+1)POPW.fx.speedLines(g,dessertX(d)+60,T-90,160,60,0,{colour:'white',n:3,seed:71});
   // 4) arms over the table
-  for(const n of order){const p=P[n];if(n==='dex'&&p.under)continue;p.info=pk(g,n,p.key,Object.assign({layer:'arms',absent:p.absent},p.o));}
+  for(const n of ORDER){const p=P[n];if(n==='dex'&&p.under)continue;p.info=pk(g,n,p.key,Object.assign({layer:'arms',absent:p.absent},p.o));}
   // forks in hands
   const mo=P.mo.info;
-  if(P.mo.forkB){const tgt=d>=TL.spear&&d<TL.lift?0.9:(d>=TL.lift&&d<TL.back?-0.6:(d>=TL.back?-2.4:0.5));fork(g,mo.handB[0]+10,mo.handB[1]+4,1,tgt);
-    if(d>=TL.spear&&d<TL.chomp+1){const fx=mo.handB[0]+10+Math.cos(tgt)*44,fy=mo.handB[1]+4+Math.sin(tgt)*44;potato(g,fx,fy,1,-.1);}}
-  else fork(g,P.mo.info.handB[0],P.mo.info.handB[1],1,P.mo.o.facing===1?.6:2.5);
+  if(P.mo.forkB){const ang=d>=TL.spear&&d<TL.lift?0.9:(d>=TL.lift&&d<TL.back?-0.6:(d>=TL.back?-2.4:0.5));fork(g,mo.handB[0]+10,mo.handB[1]+4,1,ang);
+    if(d>=TL.spear&&d<TL.chomp+1)potato(g,mo.handB[0]+10+Math.cos(ang)*44,mo.handB[1]+4+Math.sin(ang)*44,1,-.1);}
+  else fork(g,mo.handB[0],mo.handB[1],1,P.mo.o.facing===1?.6:2.5);
   if(P.dex.fork)fork(g,P.dex.info.handF[0],P.dex.info.handF[1],1,.7);
   fork(g,P.pip.info.handF[0],P.pip.info.handF[1],1,P.pip.o.facing===1?-1.2:2.6);
   fork(g,P.lena.info.handF[0],P.lena.info.handF[1],1,.6);
   // the second potato: pops off Dex's plate as Mo yanks, falls to Biscuit
-  if(d>=TL.lift&&d<TL.snap){const tr=[[PLATE.dex-40,T-60],[PLATE.dex-96,T-110],[PLATE.dex-150,T-40],[PLATE.dex-180,T+120]][d-TL.lift];potato(g,tr[0],tr[1],.95,d*.9);}
+  if(d>=TL.lift&&d<TL.snap){const dm=dogMouth(),tr=[[PD-44,T-70],[PD-90,T-130],[lerp(PD-90,dm[0],.6),T-40],[dm[0]+10,lerp(T,dm[1],.7)]][d-TL.lift];potato(g,tr[0],tr[1],.95,d*.9);}
   // Dex, mouth only: the one part of him still in colour
   if(P.dex.mouthOnly){const a=P.dex.info,open=d===TL.mmhm[0]||d===TL.mmhm[1];
-    const mx=a.face[0]+18,my=a.face[1]+30;g.beginPath();if(open)g.ellipse(mx,my,15,11,0,0,7);else{g.ellipse(mx,my,18,6,0,0,7);}g.fillStyle=COL.tomato;g.fill();wline(g,COL.black,LW);g.stroke();
-    if(d>=TL.mmhm[0]&&d<TL.toss)label(g,'mm-hm',mx+34,my+12,34,COL.white);}
+    const mx=a.face[0]+16,my=a.face[1]+28;g.beginPath();if(open)g.ellipse(mx,my,15,12,0,0,7);else g.ellipse(mx,my,18,6,0,0,7);g.fillStyle=COL.tomato;g.fill();wline(g,COL.black,LW);g.stroke();
+    if(d>=TL.mmhm[0]&&d<TL.toss)label(g,'mm-hm',mx+32,my+12,36,COL.white);}
   // the pop: a burst of white lines round Dex
-  if(d>=TL.pop&&d<TL.pop+3){POPW.fx.burst(g,P.dex.info.chest[0],P.dex.info.chest[1]-40,230,(d-TL.pop)/12,{colours:['white','white'],points:12,seed:60});}
+  if(d>=TL.pop&&d<TL.pop+3)POPW.fx.burst(g,P.dex.info.chest[0],P.dex.info.chest[1]-40,240,(d-TL.pop)/12,{colours:['white','white'],points:12,seed:60});
   // the phone's arc into the bowl
-  if(d>=TL.toss&&d<TL.bowl){const tr=[[SEAT.dex.x+10,T-140],[SEAT.dex.x-80,T-330],[BOWL[0]+60,T-260]][d-TL.toss];phoneAt(g,tr[0],tr[1],.62,(d-TL.toss)*2.1,d);
-    POPW.fx.speedLines(g,tr[0]+30,tr[1]-40,120,80,0,{colour:'white',n:3,seed:80+d});}
+  if(d>=TL.toss&&d<TL.bowl){const tr=[[SEATS.dex.x,T-150],[lerp(SEATS.dex.x,Y.bowl[0],.5),T-340],[Y.bowl[0]+50,T-250]][d-TL.toss];phoneAt(g,tr[0],tr[1],.62,(d-TL.toss)*2.1,d);
+    POPW.fx.speedLines(g,tr[0]+40,tr[1]-40,120,80,0,{colour:'white',n:3,seed:80+d});}
   // head-turn whip lines
-  if(d===TL.turnSmear){for(const n of ['lena','mo','pip']){const h=P[n].info.face;POPW.fx.speedLines(g,h[0]-80,h[1]-60,160,90,0,{colour:'white',n:3,seed:90+n.length});}}
+  if(d===TL.turnSmear)for(const n of ['lena','mo','pip']){const h=P[n].info.face;POPW.fx.speedLines(g,h[0]-80,h[1]-60,160,90,0,{colour:'white',n:3,seed:90+n.length});}
   // Rosa's question
-  if(d>=TL.ask&&d<TL.toss){const a=P.rosa.info;bubble(g,a.head[0]-120,a.head[1]-70,'and you, Dex?',38,[a.face[0]-40,a.head[1]-10]);}
+  if(d>=TL.ask&&d<TL.toss){const a=P.rosa.info;bubble(g,a.head[0]-250,a.head[1]-60,'and you, Dex?',38,[a.face[0]-30,a.head[1]]);}
   return P;
 }
+let _dogMouth=null;
+function dogMouth(){if(!_dogMouth){const Y=LAY();const inf=POPP.figure(DUM,'biscuit',{x:Y.dog[0],y:Y.dog[1],scale:.82,pose:'beg',t:0});_dogMouth=[inf.face[0]+22,inf.face[1]+20];}return _dogMouth;}
 function dogUnder(g,d){
-  let pose='sit',y=DOG[1],t=d/12,ex;
-  if(d>=TL.lift&&d<TL.snap){pose='beg';}
+  const Y=LAY();let pose='sit',y=Y.dog[1],t=d/12,ex;
+  if(d>=TL.lift&&d<TL.snap)pose='beg';
   if(d===TL.snap){pose='jump';y-=30;ex='shout';}
-  const inf=POPP.figure(g,'biscuit',{x:DOG[0],y,scale:.82,pose,t,expr:ex});
-  if(d>TL.snap){potato(g,inf.face[0]+22,inf.face[1]+20,.75,.3);}
+  const inf=POPP.figure(g,'biscuit',{x:Y.dog[0],y,scale:.82,pose,t,expr:ex});
+  if(d>TL.snap)potato(g,inf.face[0]+22,inf.face[1]+20,.75,.3);
   return inf;
 }
 

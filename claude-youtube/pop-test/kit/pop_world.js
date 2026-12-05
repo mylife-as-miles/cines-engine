@@ -16,7 +16,7 @@
  *
  * PLACES   const P = POPW.train(g, opts)   (or POPW.place('train', g, opts))
  *   -> { floorY, anchors, front(g?), hasFront, bg, ink }   draw characters, then P.front() for the Front layer.
- *   train street park kitchen bedroom office bar busStop skyline horizon      (POPW.PLACES lists them)
+ *   dining train street park kitchen bedroom office bar busStop skyline horizon   (POPW.PLACES lists them)
  *   opts (all optional):
  *     x, y        top-left in px (default 0, 0)        scale   1 = 1920×1080
  *     lw          line width in output px (default 2.75·scale, never under 1.15)
@@ -25,11 +25,25 @@
  *     seed        varies the generated layouts       fill:false skips the bg     clip:false draws outside the box
  *     wobble      how much straight lines bow, as if drawn (default 1; 0 = ruler-straight)
  *   street, horizon:  scroll  (design px, seamless at any value; + = camera travelling right)
- *   train:   streaks (default true), speed (px/s, default 2600), sway (bool), frontPole (x or false)
+ *   train:   streaks (default true), speed (px/s, default 2600), sway (bool), frontPole (x or false); default bg mint
  *   park:    frameTree (front tree, default true)      horizon: horizonY (560), clouds (true), floorY (930)
  *   kitchen: front = island counter                     bedroom: inBed:true moves the blanket to the front layer
  *   office:  front = desk panel + monitor, clock (hours, default 10.1)
  *   bar:     counter:'front' (bartender behind it, default) | 'back' (counter + stools behind the cast)
+ *   dining:  Sunday lunch, a long table side-on; the cast sits on the FAR side facing camera.
+ *            seats (count, default 5, or an array of design x), boost ([px per seat]: cushions for small sitters),
+ *            near (x or [x] of empty near-side chairs seen from behind, default [212]; false = none),
+ *            cloth (true | colour: a short cloth over the edge; clothStripe), swing (lamp sways with t), lampOn, mismatch:false
+ *            back = wall, window + cloud-tree, lamp, far chairs, rug. front() = tabletop slab (bg-filled, so laps
+ *            tuck behind it), near table legs, near chair backs. Under the table stays open (legs, dog, phone).
+ *            Layers: place -> cast -> P.front() -> table props (plates etc. sit ON the slab, so draw them last).
+ *            anchors: seats [{x, y: seat top, h: seat height, floor, facing (toward the middle), boost, i}]
+ *                     plates [{x, y, seat}] (plate base, one per seat)   spots [{x, y}] (between seats)
+ *                     centre {x, y}   table {x, y: front edge, w, h, back}   under {x, y, w, h}   dog {x, y}
+ *                     lamp, window, near [{x, y: floor, top}]
+ *            POPW.sitAt(seat, POPP.cast[id] | legLength, scale) -> {x, y, facing, dangle}: the FEET position for
+ *            POPP.figure(g, id, {x, y, scale, facing, pose:'sit'}) so the pelvis lands on the seat; dangle > 0
+ *            means the feet hang above the floor (kids, Grandma), < 0 means legs too long for that seat.
  *   floorY is where feet stand. anchors are {x,y} points or {x,y,w,h} rects, already in output px.
  *   POPW.cloudTree(g, x, groundY, size, {ink, fill (the bg colour), solid, seed, lw})   one tree, for your own sets
  *
@@ -40,12 +54,21 @@
  *   guitar   plant {sway}   tote {print}   sunglasses {lens}   bicycle {ride}   scooter   chair   sofa
  *   tv {screen}   laptop {view:'back'|'front', screen}   burger   noodles {steam}   balloons {n, colours}
  *   bubble(g, x, y, w, h, {text, tail:[x,y], font:'sans'|'hand', size, t})   (x, y = centre)
+ *   TABLE (side-on, a touch from above; origin = bottom centre where it sits on the table):
+ *   plate {food:['potato','potato','greens'] (slots left to right; null leaves a gap, also 'peas' 'carrot'),
+ *          or potatoes:n, greens:bool|'peas', carrots; colour, rim}  -> {top, rim, food[], potatoes[]}
+ *   potato (one roast potato, for a dog or a fork)   roastDish {kind:'bird'|'loaf', colour, steam|t}
+ *   potatoBowl {n (0-6), colour, spoon, steam|t} -> potatoes[]   glass {fill 0-1, drink, kind:'tumbler'|'wine'}
+ *   fruitBowl {phone: true|colour (lies face down on the fruit), phoneRot, colour} -> {drop, rim, phone, top}
+ *   fork {potato:true} origin = the grip (tines up; turn it with rot) -> {grip, tip, end, potato}
+ *   jug {colour, band, pour} -> {spout, handle}   dessert {colour, filling, icing, cherry, spoon} -> {top, plate, push}
  *   Origins: hand-held props at their centre (phone, coffee base, sunglasses bridge, tote handle top,
  *   balloons where the strings meet); floor props at the bottom centre.
  *
  * LETTERING
  *   POPW.title(g, text, x, y, size, {colours:[face, s1, s2, s3], stripes, shadowDepth, dir:[dx,dy],
- *              near, tilt, t, stagger, delay, outline, font:'script'|'sub'|'hand', align, boil})
+ *              (default colours: white face, violet near shadow, black far; reads on sky, tomato, pink,
+ *              tangerine, olive, bottle)  near, tilt, t, stagger, delay, outline, font:'script'|'sub'|'hand', align, boil})
  *     a 70s script with stacked offset shadows: s1 near, then s2 far with `stripes` bands of s3 (default 1);
  *     with t, letters drop in one by one (12 fps: stretch, squash, overshoot, settle) and then boil.
  *   POPW.label(g, text, x, y, size, {colour, weight, align, spacing, upper})   small clean sans (Inter)
@@ -266,7 +289,7 @@
       if (o.fill !== false) { g.fillStyle = F.bg; g.fillRect(0, 0, W, H); }
       A = def.back(g, o, F, mkPen(g, 101 + F.seed + name.length * 13, o.wobble));
       g.restore();
-      const xf = p => { const q = Object.assign({}, p); q.x = x + p.x * k; q.y = y + p.y * k; if (q.w != null) q.w *= k; if (q.h != null) q.h *= k; if (q.r != null) q.r *= k; return q; };
+      const xf = p => { const q = Object.assign({}, p); q.x = x + p.x * k; q.y = y + p.y * k; if (q.w != null) q.w *= k; if (q.h != null) q.h *= k; if (q.r != null) q.r *= k; if (q.floor != null) q.floor = y + p.floor * k; if (q.top != null) q.top = y + p.top * k; return q; };
       const res = { name, floorY: y + A.floorY * k, anchors: mapAnchors(A.anchors || {}, xf), bg: F.bg, ink: F.ink, hasFront: !!def.front };
       res.front = function (g2) {
         if (!def.front) return;
@@ -811,7 +834,7 @@
     // seat front, legs, and any booster cushions
     P.rrect(x - w - 6, sy, (w + 6) * 2, 16, 6, F.bg);
     P.line(x - w + 2, sy + 16, x - w + 8, DIN.floorY - 8); P.line(x + w - 2, sy + 16, x + w - 8, DIN.floorY - 8);
-    P.line(x - w + 6, sy + 82, x + w - 6, sy + 82);
+    P.line(x - w + 7, sy + 116, x + w - 7, sy + 116);
     if (s.boost > 0) {
       const n = s.boost > 50 ? 2 : 1, hh = s.boost / n;
       for (let i = 0; i < n; i++) { P.rrect(x - w + 6 - i * 4, sy - hh * (i + 1), (w - 6 + i * 4) * 2, hh, Math.min(16, hh / 2), F.bg); dot(g, x, sy - hh * (i + 0.5), 3, F.ink); }
@@ -841,7 +864,7 @@
       g.lineTo(DIN.x1 + 6, f); g.lineTo(DIN.x1 + 10, cy);
       for (let x = DIN.x1 + 10; x > DIN.x0 - 10; x -= 64) g.quadraticCurveTo(x - 32, cy + 18, Math.max(DIN.x0 - 10, x - 64), cy);
       g.closePath(); g.fill(); g.stroke();
-      g.strokeStyle = F.accent; P.line(DIN.x0 + 4, f + 20, DIN.x1 - 4, f + 20); g.strokeStyle = F.ink;
+      g.strokeStyle = col(o.clothStripe, 'tomato'); P.line(DIN.x0 + 4, f + 20, DIN.x1 - 4, f + 20); g.strokeStyle = F.ink;
     }
     for (const c of L.near) nearChair(g, P, c, F);
   };
@@ -1159,10 +1182,12 @@
       for (const [gx, gy] of [[-86, -76], [-76, -62], [-92, -60], [-82, -48]]) { dot(g, gx, gy, 9, C.violet); g.beginPath(); g.arc(gx, gy, 9, 0, TAU); g.stroke(); }
       let phoneA = null;
       if (o.phone) { // face down on top of the fruit: back up, camera bump showing
-        g.save(); g.translate(-2, -132); g.rotate(o.phoneRot == null ? -0.1 : o.phoneRot);
-        g.fillStyle = col(o.phone === true ? 'black' : o.phone, 'black'); rr(g, -52, -8, 104, 16, 7); g.fill(); g.stroke();
-        rr(g, -38, -15, 26, 8, 3); g.fill(); g.stroke();
-        g.restore(); phoneA = { x: -2, y: -132 };
+        g.save(); g.translate(-4, -128); g.rotate(o.phoneRot == null ? -0.2 : o.phoneRot);
+        const pc = col(o.phone === true ? 'black' : o.phone, 'black');
+        g.fillStyle = pc; rr(g, -54, -11, 108, 22, 8); g.fill(); g.stroke();
+        g.fillStyle = C.white; rr(g, -50, -3, 100, 4, 2); g.fill();
+        g.fillStyle = pc; rr(g, -40, -21, 30, 12, 5); g.fill(); g.stroke(); dot(g, -31, -15, 3, C.white); dot(g, -19, -15, 3, C.white);
+        g.restore(); phoneA = { x: -4, y: -128 };
       }
       const bc = col(o.colour, 'violet');
       g.fillStyle = bc; g.beginPath(); g.moveTo(-118, -70); g.lineTo(118, -70); g.bezierCurveTo(112, -26, 60, -18, 30, -18); g.lineTo(-30, -18); g.bezierCurveTo(-60, -18, -112, -26, -118, -70); g.closePath(); g.fill(); g.stroke();
@@ -1244,13 +1269,26 @@
   }
   // a roast potato: a lumpy round with a golden crisp crown; (x, y) = bottom centre, r = size
   function roastPotato(g, x, y, r, seed) {
-    const R = rng(seed), n = 7, pts = [];
-    for (let i = 0; i < n; i++) { const a = i / n * TAU + R() * 0.3, k = 0.84 + R() * 0.26; pts.push([x + Math.cos(a) * r * 1.18 * k, y - r * 0.86 + Math.sin(a) * r * 0.86 * k]); }
-    const path = () => { g.beginPath(); const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let s0 = m(pts[n - 1], pts[0]); g.moveTo(s0[0], s0[1]); for (let i = 0; i < n; i++) { const e = m(pts[i], pts[(i + 1) % n]); g.quadraticCurveTo(pts[i][0], pts[i][1], e[0], e[1]); } g.closePath(); };
-    g.fillStyle = C.butter; path(); g.fill();
-    g.save(); path(); g.clip(); g.fillStyle = C.tangerine; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 1.7, r * 1.2, r * 0.75, -0.2, 0, TAU); g.fill(); g.restore();
-    path(); g.stroke();
-    g.save(); g.strokeStyle = C.white; g.lineWidth *= 1.1; g.beginPath(); g.arc(x + r * 0.25, y - r * 0.95, r * 0.4, Math.PI * 1.2, Math.PI * 1.5); g.stroke(); g.restore();
+    // a chunky cut roast potato: straight-ish sides, rounded corners, a crisp edge on the upper side
+    const R = rng(seed), n = 6, pts = [], a0 = R() * TAU;
+    for (let i = 0; i < n; i++) { const a = a0 + i / n * TAU + (R() - 0.5) * 0.5, k = 0.82 + R() * 0.3; pts.push([Math.cos(a) * r * 1.2 * k, Math.sin(a) * r * 0.86 * k]); }
+    const by = Math.max(...pts.map(p => p[1]));
+    for (const p of pts) { p[0] += x; p[1] += y - by - r * 0.06; }
+    const path = (dx, dy) => {
+      g.beginPath();
+      for (let i = 0; i < n; i++) {
+        const p = pts[i], q = pts[(i + 1) % n], pr = pts[(i + n - 1) % n];
+        const A = [pr[0] + (p[0] - pr[0]) * 0.7 + dx, pr[1] + (p[1] - pr[1]) * 0.7 + dy], B = [p[0] + (q[0] - p[0]) * 0.3 + dx, p[1] + (q[1] - p[1]) * 0.3 + dy];
+        if (i) g.lineTo(A[0], A[1]); else g.moveTo(A[0], A[1]);
+        g.quadraticCurveTo(p[0] + dx, p[1] + dy, B[0], B[1]);
+      }
+      g.closePath();
+    };
+    g.fillStyle = C.tangerine; path(0, 0); g.fill();
+    g.save(); path(0, 0); g.clip(); g.fillStyle = C.butter; path(r * 0.16, r * 0.34); g.fill(); g.restore();
+    path(0, 0); g.stroke();
+    g.save(); g.strokeStyle = C.white; g.lineWidth *= 1.1; const c0 = pts.reduce((m, p) => [m[0] + p[0] / n, m[1] + p[1] / n], [0, 0]);
+    seg(g, c0[0] + r * 0.1, c0[1] + r * 0.05, c0[0] + r * 0.42, c0[1] - r * 0.12); g.restore();
   }
   function broccoli(g, x, y, r, lw, seed) {
     g.fillStyle = C.mint; rr(g, x - r * 0.18, y - r * 1.1, r * 0.36, r * 1.1, r * 0.12); g.fill(); g.stroke();
@@ -1310,7 +1348,7 @@
 
   function title(g, text, x, y, size, o) {
     o = o || {};
-    const cols = (o.colours || ['butter', 'coral', 'black']).map(c => col(c));
+    const cols = (o.colours || ['white', 'violet', 'black']).map(c => col(c));   // reads on sky, tomato, pink, tangerine, olive, bottle
     const face = cols[0], s1 = cols[1] || cols[0], s2 = cols[2] || s1, s3 = cols[3] || s1;
     const depth = o.shadowDepth == null ? Math.round(size * 0.23) : o.shadowDepth;
     const dir = o.dir || [0.42, 1]; const dl = Math.hypot(dir[0], dir[1]); const dx = dir[0] / dl, dy = dir[1] / dl;

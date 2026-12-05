@@ -81,7 +81,7 @@
     ink: INK, white: '#ffffff', cream: '#fff1d6', yellow: '#ffe27a', pink: '#ff9ac3',
     bubble: '#ff7fb6', violet: '#9263d1', lilac: '#c6a2f5', tomato: '#f8483a',
     tangerine: '#f8862f', olive: '#717f1c', darkolive: '#3d4613', bottle: '#14704a',
-    sky: '#7fd0ff', brown: '#7b4126'
+    sky: '#7fd0ff', brown: '#7b4126', gold: '#f5b50f', sun: '#ffd21f', potato: '#f0a531'
   };
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
   const mul = (a, s) => [a[0] * s, a[1] * s], len = a => Math.hypot(a[0], a[1]);
@@ -271,15 +271,23 @@
   function Painter(g, lw, absent, acol, layer) {
     this.g = g; this.lw = lw; this.ab = absent; this.acol = acol || '#fff';
     this.on = false; this.dirty = false; this.layer = layer || 'all'; this.skip = false; this.part = '';
+    // 'all but X': the solid parts are queued and painted after every outline, so outlines stay one clean union
+    this.defer = !!(absent && absent.except); this.deferring = false; this.queue = []; this.extra = {};
   }
   // back: the part is behind the body plane; arm: an arm/hand in front of the body plane
   Painter.prototype.set = function (part, back, arm) {
     const on = this.ab === true || !!(this.ab && this.ab.has(part));
-    if (!on && this.dirty) this.flush();
+    this.deferring = !on && this.defer;
+    if (!on && !this.deferring && this.dirty) this.flush();
     this.part = part; this.on = on;
     const L = this.layer;
     this.skip = L === 'all' ? false : L === 'back' ? !back : L === 'front' ? !!back : L === 'body' ? (!!back || !!arm) : L === 'arms' ? !arm : false;
   };
+  Painter.prototype._q = function (m, args) {
+    const T = this.g.getTransform(), a = Array.prototype.slice.call(args);
+    this.queue.push(() => { this.g.save(); this.g.setTransform(T); this.on = false; this.deferring = false; this.skip = false; this[m].apply(this, a); this.g.restore(); });
+  };
+  Painter.prototype.end = function () { this.flush(); const q = this.queue; this.queue = []; for (const f of q) f(); };
   Painter.prototype.A = function () {
     const c = scratch(this.g.canvas.width, this.g.canvas.height), x = c._ctx;
     if (!this.dirty) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); }
@@ -295,6 +303,7 @@
   // filled shape(s), drawn as a union. ol = outline weight (0 = none).
   Painter.prototype.shape = function (paths, col, ol) {
     if (this.skip || !paths) return;
+    if (this.deferring) return this._q('shape', arguments);
     if (!Array.isArray(paths)) paths = [paths];
     paths = paths.filter(Boolean);
     if (this.on) {
@@ -312,6 +321,7 @@
   // an ink line (detail). w = weight multiplier.
   Painter.prototype.line = function (path, w, col) {
     if (this.skip || !path) return;
+    if (this.deferring) return this._q('line', arguments);
     const x = this.on ? this.A() : this.g;
     x.strokeStyle = this.on ? this.acol : (col || INK); x.lineWidth = this.lw * (w || 1); x.lineCap = 'round'; x.lineJoin = 'round';
     x.stroke(path);
@@ -321,76 +331,55 @@
   // white sheen dash; skipped when absent
   Painter.prototype.hl = function (path, w, col) {
     if (this.skip || this.on || !path) return;
+    if (this.deferring) return this._q('hl', arguments);
     const g = this.g; g.strokeStyle = col || 'rgba(255,255,255,0.95)'; g.lineWidth = this.lw * (w || 1.2); g.lineCap = 'round'; g.stroke(path);
   };
   // small solid dot (eyes, buttons)
   Painter.prototype.dot = function (x, y, r, col) {
     if (this.skip) return;
+    if (this.deferring) return this._q('dot', arguments);
     const p = circ(x, y, r);
     if (this.on) { const a = this.A(); a.fillStyle = this.acol; a.fill(p); return; }
     this.g.fillStyle = col || INK; this.g.fill(p);
   };
   // fill that is simply skipped when absent (pattern prints)
-  Painter.prototype.deco = function (fn) { if (this.skip || this.on) return; fn(this.g); };
+  Painter.prototype.deco = function (fn) { if (this.skip || this.on) return; if (this.deferring) return this._q('deco', arguments); fn(this.g); };
 
   // ------------------------------------------------------------------ the cast
   const CAST = {
-    dele: {
-      id: 'dele', name: 'Dele', role: 'the skater', seed: 3, expr: 'smug',
-      head: 64, neck: 30, neckW: 25, torso: 178, leg: 352, arm: 306, ankle: 26, hipW: 24, shW: 44, hand: 72, shoe: 104,
+    // "you": the lanky one. Bucket hat, oversized cardigan, cropped wide black trousers, white socks, big loafers.
+    dex: {
+      id: 'dex', name: 'Dex', role: 'you', seed: 3, expr: 'smug',
+      head: 64, neck: 30, neckW: 25, torso: 178, leg: 352, arm: 306, ankle: 26, hipW: 24, shW: 44, hand: 72, shoe: 112,
       body: { hip: 44, waist: 36, chest: 46, sh: 50, belly: 0, bust: 0 },
       legW: { thigh: 46, knee: 30, calf: 34, ankle: 20 }, armW: { up: 37, el: 27, fo: 29, wr: 22 },
-      skin: '#7b4126', face: { nose: 'long', ear: 1, brow: 1 },
-      hair: { type: 'hightop', color: INK },
-      top: { type: 'crop', color: PAL.tomato, sleeve: 0.34, ease: 16, hem: 0.44 },
-      bottom: { type: 'wide', color: PAL.olive, w: [92, 82, 104], cuff: 1 },
-      shoes: { type: 'trainer', color: '#ffffff', sole: '#ffffff', stripe: PAL.tomato },
-      acc: { board: PAL.violet, wheels: '#ffffff', earring: 1 },
-      over: { stand: {} }
-    },
-    pip: {
-      id: 'pip', name: 'Pip', role: 'small, in a giant puffer', seed: 11, expr: 'blank',
-      head: 60, neck: 34, neckW: 20, torso: 120, leg: 196, arm: 196, ankle: 22, hipW: 18, shW: 46, hand: 62, shoe: 88,
-      body: { hip: 36, waist: 32, chest: 38, sh: 42 },
-      legW: { thigh: 30, knee: 20, calf: 22, ankle: 14 }, armW: { up: 24, el: 20, fo: 20, wr: 16 },
-      skin: '#f7b088', face: { nose: 'button', ear: 0, brow: 1, cheek: '#ff7f86' },
-      hair: { type: 'bob', color: INK },
-      top: { type: 'puffer', color: '#ffffff', rows: 5, w: 112, low: -1.05, collar: 1 },
-      bottom: { type: 'tights', color: INK },
-      socks: { color: PAL.tangerine, h: 0.16 },
-      shoes: { type: 'chunky', color: PAL.tomato, sole: '#ffffff' },
+      skin: '#b4673a', face: { nose: 'long', ear: 1, brow: 1 },
+      hair: { type: 'curls', color: INK },
+      hat: { type: 'bucket', color: PAL.tomato },
+      top: { type: 'cardigan', color: PAL.violet, inner: PAL.cream, sleeve: .97, ease: 30, hem: -.24, buttons: '#ffffff', pocket: 1 },
+      bottom: { type: 'wide', color: INK, w: [86, 78, 96], crop: .8, cuff: 1, lines: '#ffffff' },
+      socks: { color: '#ffffff', h: .34 },
+      shoes: { type: 'loafer', color: INK, sole: INK },
       acc: {},
-      over: { stand: { root: [0, -.975], lean: 2, ptilt: 0, tilt: 0, head: { tilt: -12 }, lB: { f: [-.16, 0], a: -8 }, lF: { f: [.13, 0], a: 8 }, aB: { h: [-.14, .86], s: 'relax', b: -1, r: 0 }, aF: { h: [.16, .84], s: 'relax', b: 1, r: 0 } } }
+      over: { stand: { aF: { s: 'pocket', h: [.10, .62], b: 1, r: 0 } } }
     },
-    mira: {
-      id: 'mira', name: 'Mira', role: 'slip dress and heels', seed: 23, expr: 'cool',
-      head: 58, neck: 34, neckW: 20, torso: 164, leg: 336, arm: 274, ankle: 40, hipW: 22, shW: 40, hand: 64, shoe: 70,
-      body: { hip: 50, waist: 30, chest: 40, sh: 42, bust: 8, butt: 10 },
-      legW: { thigh: 54, knee: 27, calf: 35, ankle: 15 }, armW: { up: 29, el: 21, fo: 23, wr: 16 },
-      skin: '#f24d3c', face: { nose: 'pointy', ear: 0, brow: 1, lips: '#a3172b', lash: 1 },
-      hair: { type: 'long', color: INK },
-      top: { type: 'slip', color: PAL.bubble, hem: -1.02, sheen: 1 },
-      bottom: { type: 'bare', shine: 1 },
-      shoes: { type: 'heel', color: INK },
-      acc: { glasses: 'sun', tote: PAL.tangerine, earring: 1 },
-      over: { stand: { root: [.05, -.965], ptilt: 13, tilt: -9, lean: -4, lB: { f: [-.20, 0], a: -4 }, lF: { f: [.06, 0], a: 14, b: 1 }, legs: 'BF', head: { tilt: -14 } } }
+    // Grandma: tiny and round, huge round glasses, white bun, cardigan, slippers.
+    rosa: {
+      id: 'rosa', name: 'Rosa', role: 'grandma', seed: 71, expr: 'smile',
+      head: 62, neck: 8, neckW: 24, torso: 126, leg: 168, arm: 178, ankle: 18, hipW: 22, shW: 40, hand: 56, shoe: 78,
+      body: { hip: 58, waist: 62, chest: 58, sh: 46, belly: 22, bust: 12 },
+      legW: { thigh: 36, knee: 24, calf: 27, ankle: 16 }, armW: { up: 27, el: 22, fo: 23, wr: 17 },
+      skin: '#ff9cb6', face: { nose: 'button', ear: 1, brow: 1, cheek: '#ff6f9a', fw: 1.08 },
+      hair: { type: 'bun', color: '#ffffff' },
+      top: { type: 'cardigan', color: PAL.olive, inner: PAL.tomato, sleeve: .9, ease: 12, hem: -.1, buttons: PAL.cream, pocket: 1 },
+      bottom: { type: 'skirt', color: PAL.tomato, hem: .6 },
+      shoes: { type: 'slipper', color: PAL.lilac, fluff: '#ffffff' },
+      acc: { glasses: 'huge' },
+      over: { stand: { root: [0, -.95], lean: 3, ptilt: 0, tilt: 0, head: { tilt: -8 }, lB: { f: [-.30, 0], a: -10 }, lF: { f: [.28, 0], a: 10 }, aB: { h: [.16, .80], s: 'relax', b: 1, r: 0 }, aF: { h: [.30, .70], s: 'relax', b: 1, r: -30 } } }
     },
-    bo: {
-      id: 'bo', name: 'Bo', role: 'the gym type', seed: 37, expr: 'grin',
-      head: 54, neck: 20, neckW: 40, torso: 206, leg: 344, arm: 284, ankle: 26, hipW: 26, shW: 70, hand: 74, shoe: 100,
-      body: { hip: 46, waist: 44, chest: 80, sh: 86, pecs: 1 },
-      legW: { thigh: 58, knee: 32, calf: 46, ankle: 24 }, armW: { up: 58, el: 34, fo: 44, wr: 26, bicep: 1 },
-      skin: '#ff9dc4', face: { nose: 'bulb', ear: 1, brow: 1 },
-      hair: { type: 'crew', color: INK },
-      top: { type: 'tank', color: PAL.tangerine },
-      bottom: { type: 'shorts', color: PAL.bottle, len: 0.34, w: 74, stripe: '#ffffff', shine: 1 },
-      socks: { color: '#ffffff', h: 0.26, stripe: PAL.tomato },
-      shoes: { type: 'hightop', color: INK, sole: '#ffffff' },
-      acc: { cap: PAL.tomato, capBack: 1 },
-      over: { stand: { root: [0, -.95], lean: -2, ptilt: 0, tilt: 0, head: { tilt: -10 }, lB: { f: [-.34, 0], a: -6 }, lF: { f: [.30, 0], a: 6 }, aB: { h: [-.34, .74], s: 'fist', b: -1, r: 0, c: -.12 }, aF: { h: [.34, .74], s: 'fist', b: 1, r: 0, c: .12 } } }
-    },
-    femi: {
-      id: 'femi', name: 'Uncle Femi', role: 'the uncle', seed: 41, expr: 'smile',
+    // Uncle Mo (round 1's Femi): leaf-print shirt, cream trousers, moustache, glasses, socks and sandals.
+    mo: {
+      id: 'mo', name: 'Uncle Mo', role: 'the uncle', seed: 41, expr: 'smile',
       head: 66, neck: 14, neckW: 30, torso: 184, leg: 282, arm: 262, ankle: 22, hipW: 26, shW: 50, hand: 70, shoe: 92,
       body: { hip: 52, waist: 56, chest: 54, sh: 52, belly: 30 },
       legW: { thigh: 46, knee: 32, calf: 34, ankle: 22 }, armW: { up: 36, el: 29, fo: 31, wr: 24 },
@@ -403,17 +392,62 @@
       acc: { glasses: 'round' },
       over: { stand: { root: [-.02, -.96], lean: -7, arch: .1, ptilt: 4, tilt: -3, head: { tilt: -4, dx: .1 }, lB: { f: [-.26, 0], a: -10 }, lF: { f: [.24, 0], a: 10 }, aF: { h: [.24, .52], s: 'relax', b: 1, r: 70 }, aB: { h: [-.20, .80], s: 'relax', b: -1, r: 10 } } }
     },
+    // Lena: big round afro puff, boiler suit with rolled sleeves, chunky trainers, gold hoops.
+    lena: {
+      id: 'lena', name: 'Lena', role: 'the auntie', seed: 23, expr: 'cool',
+      head: 58, neck: 34, neckW: 21, torso: 168, leg: 332, arm: 282, ankle: 24, hipW: 24, shW: 44, hand: 66, shoe: 100,
+      body: { hip: 48, waist: 38, chest: 44, sh: 46, bust: 6 },
+      legW: { thigh: 50, knee: 28, calf: 33, ankle: 17 }, armW: { up: 29, el: 22, fo: 24, wr: 17 },
+      skin: '#5e2f1c', face: { nose: 'pointy', ear: 1, brow: 1, lash: 1 },
+      hair: { type: 'afro', color: INK },
+      top: { type: 'boiler', color: PAL.bubble, sleeve: .46, roll: 1, ease: 18 },
+      bottom: { type: 'wide', color: PAL.bubble, w: [76, 66, 72], crop: .93, cuff: 1 },
+      socks: { color: PAL.tomato, h: .2 },
+      shoes: { type: 'chunky', color: '#ffffff', sole: '#ffffff', stripe: PAL.violet },
+      acc: { hoops: PAL.gold },
+      over: { stand: { ptilt: 12, tilt: -8, lean: -4, head: { tilt: -12 } } }
+    },
+    // Pip, the kid: hand-knit jumper with sleeves past the hands, bobble hat, shorts, big wellies.
+    pip: {
+      id: 'pip', name: 'Pip', role: 'the kid', seed: 11, expr: 'blank',
+      head: 62, neck: 12, neckW: 20, torso: 116, leg: 176, arm: 182, ankle: 22, hipW: 18, shW: 38, hand: 56, shoe: 96,
+      body: { hip: 34, waist: 32, chest: 34, sh: 36 },
+      legW: { thigh: 28, knee: 20, calf: 22, ankle: 15 }, armW: { up: 22, el: 18, fo: 19, wr: 15 },
+      skin: '#f7a77e', face: { nose: 'button', ear: 0, brow: 1, cheek: '#ff7f86' },
+      hair: { type: 'bob', color: INK },
+      hat: { type: 'bobble', color: PAL.violet, pom: '#ffffff' },
+      top: { type: 'jumper', color: PAL.tangerine, band: PAL.cream, ease: 30, low: -.46, long: .75 },
+      bottom: { type: 'shorts', color: PAL.bottle, len: .36, w: 40 },
+      shoes: { type: 'welly', color: PAL.sun, h: .44, sole: INK },
+      acc: {},
+      over: { stand: { root: [0, -.975], lean: 2, ptilt: 0, tilt: 0, head: { tilt: -12 }, lB: { f: [-.20, 0], a: -8 }, lF: { f: [.18, 0], a: 8 }, aB: { h: [-.24, .84], s: 'relax', b: -1, r: 0 }, aF: { h: [.26, .80], s: 'relax', b: 1, r: 0 } } }
+    },
+    // Bo, the teen cousin: tall and sleepy, tracksuit with side stripes, socks and slides.
+    bo: {
+      id: 'bo', name: 'Bo', role: 'the teen cousin', seed: 37, expr: 'sleepy',
+      head: 56, neck: 36, neckW: 20, torso: 196, leg: 376, arm: 304, ankle: 24, hipW: 22, shW: 42, hand: 68, shoe: 104,
+      body: { hip: 40, waist: 36, chest: 40, sh: 42 },
+      legW: { thigh: 40, knee: 26, calf: 28, ankle: 16 }, armW: { up: 25, el: 20, fo: 21, wr: 16 },
+      skin: '#f1c7a3', face: { nose: 'long', ear: 1, brow: 0, eyeY: -.42 },
+      hair: { type: 'mop', color: INK },
+      top: { type: 'track', color: PAL.tomato, stripe: '#ffffff', sleeve: 1, ease: 22 },
+      bottom: { type: 'wide', color: PAL.tomato, w: [66, 54, 48], crop: .9, gather: 1, stripe: '#ffffff' },
+      socks: { color: '#ffffff', h: .24 },
+      shoes: { type: 'slide', color: INK, sock: '#ffffff', stripe: '#ffffff' },
+      acc: {},
+      over: { stand: { turn: .3, root: [.06, -.95], lean: -8, arch: -.14, ptilt: -4, tilt: 6, shrug: .35, head: { tilt: 20, dx: .22, dy: .06 }, lB: { f: [-.14, 0], a: -4 }, lF: { f: [.18, 0], a: 6 }, aB: { h: [-.02, .62], s: 'pocket', b: -1, r: 0 }, aF: { h: [.06, .62], s: 'pocket', b: 1, r: 0 } } }
+    },
     zuzu: {
-      id: 'zuzu', name: 'Zuzu', role: 'the kid', seed: 53, expr: 'grin',
+      id: 'zuzu', name: 'Zuzu', role: 'the little one', seed: 53, expr: 'grin',
       head: 64, neck: 10, neckW: 22, torso: 112, leg: 178, arm: 168, ankle: 20, hipW: 18, shW: 36, hand: 58, shoe: 88,
       body: { hip: 32, waist: 30, chest: 32, sh: 34 },
       legW: { thigh: 30, knee: 21, calf: 24, ankle: 15 }, armW: { up: 22, el: 18, fo: 19, wr: 15 },
       skin: '#3e2116', face: { nose: 'button', ear: 1, brow: 1 },
       hair: { type: 'puffs', color: INK },
-      top: { type: 'hoodie', color: PAL.violet, low: -0.62, ease: 44 },
+      top: { type: 'hoodie', color: PAL.olive, low: -0.62, ease: 44 },
       bottom: { type: 'bare' },
       socks: { color: PAL.tangerine, h: 0.24 },
-      shoes: { type: 'trainer', color: '#ffffff', sole: '#ffffff', stripe: PAL.violet, big: 1 },
+      shoes: { type: 'trainer', color: '#ffffff', sole: '#ffffff', stripe: PAL.tomato, big: 1 },
       acc: {},
       over: { stand: { root: [0, -.96], lean: -4, ptilt: -4, tilt: 4, head: { tilt: -16 }, lB: { f: [-.30, 0], a: -6 }, lF: { f: [.28, 0], a: 6 }, aB: { h: [-.30, .80], s: 'open', b: -1, r: 10 }, aF: { h: [.32, .78], s: 'open', b: 1, r: -10 } } }
     },
@@ -423,7 +457,10 @@
       color: PAL.tangerine, patch: '#ffffff', ear: INK, collar: PAL.violet, nose: INK
     }
   };
-  const IDS = Object.keys(CAST);
+  const IDS = ['dex', 'rosa', 'mo', 'lena', 'pip', 'bo', 'zuzu', 'biscuit'];
+  // round-1 ids, kept as aliases for this round only so older pages still draw
+  const ALIASES = { dele: 'dex', femi: 'mo', mira: 'lena' };
+  for (const a in ALIASES) CAST[a] = CAST[ALIASES[a]];
 
   // ------------------------------------------------------------------ poses
   // Units: root & feet in leg lengths (y up is negative, 0 = ankle at its standing height);
@@ -520,8 +557,8 @@
     skate_push: { loop: true, hold: 1, hero: 2, stride: .16, keys: [SP0, SP1, SP2, SP3] },
     skate_glide: { loop: true, hold: 3, stride: .16, keys: [SG0, SG1] },
     sit: { loop: true, hold: 9, keys: [
-      { turn: .3, root: [-.06, -.48], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.52, -.16, 18, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -6 }, expr: 'smile', seat: 1 },
-      { turn: .3, root: [-.06, -.48], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.54, -.20, 26, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -9 }, expr: 'smile', seat: 1 }] },
+      { seat: 1, turn: .3, root: [0, 0], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.52, -.16, 18, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -6 }, expr: 'smile' },
+      { seat: 1, turn: .3, root: [0, 0], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.54, -.20, 26, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -9 }, expr: 'smile' }] },
     slouch: { loop: true, hold: 10, keys: [
       { turn: .25, root: [.09, -.92], lean: -9, arch: -.16, head: { tilt: 20, dx: .30, dy: .12 }, shrug: -.2, expr: 'bored', lB: lg(-.16, 0, 0, 1), lF: lg(.26, -.02, 10, 1), aB: am(.04, 1.04, 'relax', 1, 0), aF: am(.06, .62, 'pocket', 1) },
       { turn: .25, root: [.09, -.92], lean: -9, arch: -.16, head: { tilt: 22, dx: .30, dy: .14 }, shrug: -.25, expr: 'bored', lB: lg(-.16, 0, 0, 1), lF: lg(.26, -.02, 10, 1), aB: am(.06, 1.05, 'relax', 1, 6), aF: am(.06, .62, 'pocket', 1) }] },
@@ -544,12 +581,64 @@
   };
   POSES.dance = { loop: true, hold: 2, keys: POSES.dance_a.keys.concat(POSES.dance_a.keys, POSES.dance_b.keys, POSES.dance_b.keys) };
 
+  // ---- at the table. opts.seat = seat height in px above y (the floor); opts.table = { y: table-top height
+  //      in px above y, x: px from the seat point (opts.x) to the table's near edge }. Hands given as tb: [x, y]
+  //      sit in table space (arm lengths from the near edge, y negative = above the top); fl: 1 lays the forearm
+  //      flat on the top; at: 'chin' | 'mouth' puts the hand there; fa = fork angle (deg, 0 = forward, 90 = down).
+  const SB = { seat: 1, turn: .35, root: [0, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }), head: { tilt: 4 } };
+  const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y] }, x2));
+  const ST = X(SB, { lean: 6, tilt: 2, expr: 'neutral', aB: ON(.30, -.03, 'relax', -6, 'back', { fl: 1 }), aF: ON(.44, -.03, 'relax', -6, 'front', { fl: 1 }) });
+  const SE = X(ST, { lean: 9, head: { tilt: 12 }, aF: { fl: 0, s: 'fork', b: 1, r: 0 } });
+  const SPH = X(SB, { lean: 12, arch: -.12, tilt: 6, head: { tilt: 34, dx: .06 }, expr: 'blank',
+    aF: ON(-.04, .30, 'phone', -60, 'front', { tt: 0 }), aB: ON(-.12, .36, 'relax', 20, 'back') });
+  const SA = X(SB, { lean: 20, tilt: 4, head: { tilt: -12, dx: .1 }, expr: 'ask',
+    aF: am(.42, -.26, 'palm', -1, -70), aB: ON(.30, -.03, 'relax', -6, 'back', { fl: 1 }) });
+  const SCH = X(SB, { lean: 20, tilt: 4, arch: -.04, head: { tilt: 12, dx: .04 }, expr: 'bored',
+    aF: am(0, 0, 'fist', 1, 0, 'front', { at: 'chin', tk: [.12, -.02] }), aB: ON(.30, -.03, 'relax', -6, 'back', { fl: 1 }) });
+  // standing: lean in and ask; pop; turn to camera
+  const AK = X(STAND, { lean: 14, ptilt: 2, tilt: 6, head: { tilt: -10, dx: .12 }, expr: 'ask', aF: am(.44, -.20, 'palm', -1, -70), aB: am(-.10, .56, 'fist', 1, 150) });
+  Object.assign(POSES, {
+    sit_table: { loop: true, hold: 8, keys: [ST, X(ST, { head: { tilt: 6 }, aF: { r: -2 } })] },
+    sit_eat: { loop: true, hold: 2, keys: [
+      X(SE, { aF: { tb: [.40, -.10], fa: 80 }, fr: 3 }),
+      X(SE, { lean: 6, head: { tilt: 2 }, aF: { tb: null, h: [.42, -.10], fa: -30 }, expr: 'o', smear: [{ limb: 'aF', from: [.46, .34] }], fr: 1 }),
+      X(SE, { lean: 4, head: { tilt: -4 }, aF: { tb: null, at: 'mouth', fa: -160 }, expr: 'o', fr: 2 }),
+      X(SE, { lean: 4, head: { tilt: -6 }, aF: { tb: null, h: [.34, .14], fa: 50 }, expr: 'chew', fr: 3 }),
+      X(SE, { lean: 5, head: { tilt: -2, dy: .02 }, aF: { tb: null, h: [.36, .16], fa: 60 }, expr: 'chew2', fr: 3 })] },
+    sit_reach: { loop: false, hold: 2, hero: 1, keys: [
+      X(ST, { lean: 12, head: { tilt: 8, dx: .05 }, expr: 'smug', aF: { tb: [.86, -.16], fl: 0, s: 'fork', fa: 70, b: 1, r: 0 }, fr: 3 }),
+      X(ST, { lean: 15, head: { tilt: 10, dx: .05 }, expr: 'smug', aF: { tb: [.90, -.06], fl: 0, s: 'fork', fa: 86, b: 1, r: 0 }, fr: 2 }),
+      X(ST, { lean: 11, head: { tilt: 4 }, expr: 'smile', aF: { tb: [.74, -.30], fl: 0, s: 'forkP', fa: 70, b: 1, r: 0 }, fr: 2 }),
+      X(ST, { lean: 6, head: { tilt: -2 }, expr: 'smug', aF: { tb: [.44, -.28], fl: 0, s: 'forkP', fa: 60, b: 1, r: 0 }, fr: 6 })] },
+    sit_chin: { loop: true, hold: 10, keys: [SCH, X(SCH, { head: { tilt: 14 }, expr: 'meh' })] },
+    sit_phone: { loop: true, hold: 3, keys: [SPH, X(SPH, { aF: { tt: .5 } }), X(SPH, { aF: { tt: 1 } }), X(SPH, { aF: { tt: .5 }, head: { tilt: 36 } })] },
+    sit_ask: { loop: true, hold: 3, hero: 1, keys: [X(SA, { lean: 14, aF: { h: [.34, -.14] } }), SA, X(SA, { aF: { h: [.46, -.34] }, head: { tilt: -15 } })] },
+    sit_offer: { loop: false, hold: 2, hero: 1, keys: [
+      X(ST, { lean: 14, expr: 'smile', aF: ON(.62, -.03, 'palm', 6, 'front', { fl: 1 }) }),
+      X(ST, { lean: 22, expr: 'smile', head: { tilt: -4 }, aF: ON(.94, -.03, 'palm', 6, 'front', { fl: 1 }) })] },
+    sit_pop: { loop: false, hold: 1, hero: 1, keys: [
+      X(ST, { sq: [1.16, .86], lean: 2, head: { tilt: 10 }, expr: 'squint', fr: 1 }),
+      X(SB, { sq: [.86, 1.18], lean: -6, tilt: -4, head: { tilt: -16 }, expr: 'o', burst: 1, aF: am(.40, -.74, 'open', -1, -10), aB: am(-.30, -.70, 'open', 1, 10, 'back'), fr: 1 }),
+      X(ST, { sq: [1.05, .96], lean: 2, head: { tilt: -6 }, expr: 'grin', fr: 2 }),
+      X(ST, { expr: 'grin', fr: 6 })] },
+    ask: { loop: true, hold: 3, hero: 1, keys: [X(AK, { lean: 10, aF: { h: [.36, -.08] } }), AK, X(AK, { aF: { h: [.46, -.30] }, head: { tilt: -13 } })] },
+    pop: { loop: false, hold: 1, hero: 1, keys: [
+      X(STAND, { sq: [1.2, .82], root: [0, -.84], lean: 0, ptilt: 0, tilt: 0, lB: lg(-.24, 0), lF: lg(.24, 0), aB: am(-.18, .56, 'fist', 1, 0), aF: am(.18, .56, 'fist', -1, 0), head: { tilt: 10 }, expr: 'squint', fr: 1 }),
+      X(STAND, { sq: [.84, 1.2], root: [0, -1.0], air: .05, lean: 0, ptilt: 0, tilt: 0, lB: lg(-.08, 0, 24), lF: lg(.08, 0, -24), aB: am(-.46, -.70, 'open', 1, 10), aF: am(.48, -.72, 'open', -1, -10), head: { tilt: -16 }, expr: 'o', burst: 1, fr: 1 }),
+      X(STAND, { sq: [1.06, .95], root: [0, -.94], lean: 0, ptilt: 2, tilt: 0, lB: lg(-.22, 0), lF: lg(.22, 0), aB: am(-.40, .30, 'open', 1, 20), aF: am(.40, .28, 'open', -1, -20), head: { tilt: -6 }, expr: 'grin', fr: 2 }),
+      X(STAND, { expr: 'grin', fr: 6 })] },
+    // head turn to camera: profile, ONE smear drawing, front with overshoot, settle (opts.look does it on any pose)
+    look: { loop: false, hold: 1, hero: 2, keys: [X(STAND, { fr: 3 }), X(STAND, { head: { front: .5 }, fr: 1 }), X(STAND, { head: { front: 1, tilt: -10 }, expr: 'o', fr: 1 }), X(STAND, { head: { front: 1, tilt: -3 }, fr: 6 })] }
+  });
+
   // ------------------------------------------------------------------ skeleton
-  function skeleton(ch, p) {
+  const FORK = { back: .35, len: 1.18, tip: 1.5 };            // fork geometry in hand sizes from the wrist
+  function skeleton(ch, p, env) {
+    env = env || {};
     const L = ch.leg, A = ch.arm, T = ch.torso * (p.tsy || 1);
     const turn = p.turn == null ? .2 : p.turn;
     const rn = p.root || [0, -.97];
-    const root = [rn[0] * L, rn[1] * L - ch.ankle];
+    const root = p.seat && env.seatH != null ? [rn[0] * L, -env.seatH - ch.legW.thigh * .5 + (rn[1] || 0) * L] : [rn[0] * L, rn[1] * L - ch.ankle];
     const lean = (p.lean || 0) * D2R;
     const up = [Math.sin(lean), -Math.cos(lean)], fw = [Math.cos(lean), Math.sin(lean)];
     const chest = add(root, mul(up, T));
@@ -572,20 +661,44 @@
     const nDir = [Math.sin(nAng), -Math.cos(nAng)];
     const neckLen = ch.neck * (hd.nl == null ? 1 : hd.nl) * (1 - clamp(p.shrug || 0, 0, 1) * .5);
     const headBase = add(add(neckBase, mul(nDir, neckLen)), [(hd.dx || 0) * ch.head, (hd.dy || 0) * ch.head]);
+    const headAng = lean + hT;
+    const hp = (x, y) => add(headBase, rot([x * ch.head, y * ch.head], headAng));   // a point on the (profile) head
     const leg = (q, hip) => {
       q = q || {}; const f = q.f || [0, 0];
-      const ank = [f[0] * L, f[1] * L - ch.ankle];
-      const knee = q.k ? [q.k[0] * L, q.k[1] * L - ch.ankle] : ik(hip, ank, L * .5, L * .5, q.b == null ? 1 : q.b);
+      let ank = [f[0] * L, f[1] * L - ch.ankle], knee;
+      if (q.k) knee = [q.k[0] * L, q.k[1] * L - ch.ankle];
+      else if (p.seat && dist(hip, ank) > L * .985) {
+        // the seat is too high to reach the floor: thigh rests forward, the shin dangles
+        const sx = Math.sign(ank[0] - hip[0]) || 1;
+        knee = add(hip, [sx * L * .49, L * .08]);
+        ank = add(knee, [sx * L * (.08 + (q.sw || 0)), L * .49]);
+      } else knee = ik(hip, ank, L * .5, L * .5, q.b == null ? 1 : q.b);
       return { hip, knee, ank, a: (q.a || 0) * D2R, q };
     };
-    const arm = (q, sh) => {
-      q = q || {}; const h = q.h || [0, .95];
-      const wr = add(sh, [h[0] * A, h[1] * A]);
-      const el = q.k ? add(sh, [q.k[0] * A, q.k[1] * A]) : ik(sh, wr, A * .5, A * .5, q.b == null ? -1 : q.b);
-      return { sh, el, wr, q };
+    const hasT = env.tableH != null;
+    const tbl = v => [env.tableX + v[0] * A, -env.tableH + v[1] * A];
+    const arm = (q, sh, side) => {
+      q = q || {};
+      const H = ch.hand, fk = q.s === 'fork' || q.s === 'forkP';
+      const fa = (q.fa == null ? 70 : q.fa) * D2R, fdir = [Math.cos(fa), Math.sin(fa)];
+      const reach = env['reach' + side];
+      let wr;
+      if (reach) wr = fk ? sub(reach, mul(fdir, H * FORK.tip)) : reach.slice();
+      else if (q.at === 'mouth') wr = fk ? sub(hp(.32, -.18), mul(fdir, H * FORK.tip * .96)) : add(hp(.34, -.10), [H * .1, H * .5]);
+      else if (q.at === 'chin') { const ao = q.ao || [-.05, .6]; wr = add(hp(.16, .04), [ao[0] * H, ao[1] * H]); }
+      else if (q.tb && hasT) wr = tbl(q.tb);
+      else { const h = q.h || [0, .95]; wr = add(sh, [h[0] * A, h[1] * A]); }
+      let el;
+      if (q.k) el = add(sh, [q.k[0] * A, q.k[1] * A]);
+      else if (q.tk && hasT) el = tbl(q.tk);
+      else if (q.fl && hasT) {
+        const e = [wr[0] - A * .46, -env.tableH - A * .03];
+        el = dist(sh, e) < A * .6 ? e : ik(sh, wr, A * .5, A * .5, q.b == null ? 1 : q.b);
+      } else el = ik(sh, wr, A * .5, A * .5, q.b == null ? -1 : q.b);
+      return { sh, el, wr, q, fdir };
     };
-    return { L, A, T, turn, lean, up, fw, root, chest, spine, sn, shB, shF, hipB, hipF, neckBase, headBase, headAng: lean + hT,
-      lB: leg(p.lB, hipB), lF: leg(p.lF || { f: [.1, 0] }, hipF), aB: arm(p.aB, shB), aF: arm(p.aF, shF), p };
+    return { L, A, T, turn, lean, up, fw, root, chest, spine, sn, shB, shF, hipB, hipF, neckBase, headBase, headAng, hp,
+      lB: leg(p.lB, hipB), lF: leg(p.lF || { f: [.1, 0] }, hipF), aB: arm(p.aB, shB, 'B'), aF: arm(p.aF, shF, 'F'), p, env };
   }
 
   // ------------------------------------------------------------------ width profiles
@@ -825,8 +938,14 @@
   // ------------------------------------------------------------------ the figure
   function parseAbsent(a) {
     if (!a) return null; if (a === true || a === 'all') return true;
-    const AL = { legs: ['legB', 'legF', 'hips'], arms: ['armB', 'armF'], hands: ['handB', 'handF'], shoes: ['shoeB', 'shoeF'],
-      body: ['torso', 'neck', 'armB', 'armF', 'legB', 'legF', 'hips', 'handB', 'handF', 'collar', 'hood'], head: ['head', 'hair', 'face'], top: ['torso', 'collar', 'hood'] };
+    // everything except some parts: 'allButMouth', 'allBut:mouth', { except: ['mouth'] }
+    if (isObj(a) && a.except) { const ex = new Set([].concat(a.except)); return { has: q => !ex.has(q), except: true }; }
+    if (typeof a === 'string' && /^allbut/i.test(a)) {
+      const ex = new Set(a.replace(/^allbut[: ]*/i, '').split(/[ ,+]+/).filter(Boolean).map(k => k.toLowerCase()));
+      return { has: q => !ex.has(q), except: true };
+    }
+    const AL = { legs: ['legB', 'legF', 'hips'], arms: ['armB', 'armF'], hand: ['handF'], hands: ['handB', 'handF'], shoes: ['shoeB', 'shoeF'],
+      body: ['torso', 'neck', 'armB', 'armF', 'legB', 'legF', 'hips', 'handB', 'handF', 'collar', 'hood'], head: ['head', 'hair', 'face', 'hat', 'mouth'], top: ['torso', 'collar', 'hood'] };
     const s = new Set(); (Array.isArray(a) ? a : String(a).split(/[ ,]+/)).forEach(k => (AL[k] || [k]).forEach(x => s.add(x)));
     return s;
   }
@@ -841,6 +960,11 @@
       while (i < n - 1 && f >= durs[i]) { f -= durs[i]; i++; }
     } else i = def.hero || 0;
     return { key: def.keys[i], i, n };
+  }
+  // 0 = profile/three-quarter head, 1 = to camera, anything between = the one smear drawing
+  function headView(S, o) {
+    if (o.look != null) return o.look === 'smear' ? .5 : (+o.look || 0);
+    return (S.p.head || {}).front || 0;
   }
 
   function figure(g, who, o) {
@@ -857,20 +981,35 @@
     const fr = o.t != null ? Math.floor(o.t * 12 + 1e-6) + (o.offset || 0) : 0;
     const expr = o.expr || p.expr || ch.expr || 'neutral';
     const blink = o.t != null && ((fr + ch.seed * 7) % 43 === 0);
+    // scene geometry, in the figure's own units
+    const env = {};
+    if (p.seat) {
+      env.seatH = typeof o.seat === 'number' ? o.seat / scale : ch.leg * .48 + ch.ankle - ch.legW.thigh * .5;
+      const tb = o.table || {};
+      env.tableH = tb.y != null ? tb.y / scale : env.seatH + ch.torso * .5 + 12;
+      env.tableX = tb.x != null ? tb.x / scale : ch.leg * .3;
+    }
+    const toLocal = c => [(c[0] - (o.x || 0)) / (scale * facing), (c[1] - (o.y || 0)) / scale];
+    if (o.reachF) env.reachF = toLocal(o.reachF);
+    if (o.reachB) env.reachB = toLocal(o.reachB);
     g.save();
     g.translate(o.x || 0, o.y || 0);
     g.scale(scale * facing, scale);
     if (p.air) g.translate(0, -p.air * ch.leg);
-    if (p.sq) g.scale(p.sq[0], p.sq[1]);
+    if (p.sq) { const py = p.seat ? -env.seatH : 0; g.translate(0, py); g.scale(p.sq[0], p.sq[1]); g.translate(0, -py); }
     const lw = (o.lw || 2.6 * Math.pow(scale, .6)) / scale;
     const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer);
-    const S = skeleton(ch, p);
+    const S = skeleton(ch, p, env);
     const info = drawPerson(P, g, ch, S, p, expr, Object.assign({}, o, { blink, fr }));
-    P.flush();
+    P.end();
     const M = g.getTransform();
     const tp = q => { const r = M.transformPoint(new DOMPoint(q[0], q[1])); return [r.x, r.y]; };
+    const front = headView(S, o) > .01;
     const out = { head: tp(add(S.headBase, rot([0, -ch.head * 1.05], S.headAng))), face: tp(add(S.headBase, rot([ch.head * .3, -ch.head * .5], S.headAng))),
       handB: tp(info.handB || S.aB.wr), handF: tp(info.handF || S.aF.wr), footB: tp(S.lB.ank), footF: tp(S.lF.ank), hip: tp(S.root), chest: tp(S.chest), drawing: pk.i, drawings: pk.n };
+    out.mouth = tp(front ? add(S.headBase, rot([-.02 * ch.head, -.18 * ch.head], S.headAng * .6)) : S.hp(.32, -.18));
+    if (P.extra.fork) out.fork = tp(P.extra.fork);
+    if (p.seat) { out.seat = tp([0, -env.seatH]); out.table = tp([env.tableX, -env.tableH]); }
     out.top = out.head[1];
     g.restore();
     return out;
@@ -882,7 +1021,8 @@
     const info = {};
     const smears = o.smear === false ? [] : [].concat(p.smear || []);
     const holding = o.holding;
-    // skateboard
+    if (p.burst && o.burst !== false) drawBurst(P, g, ch, S);
+    // skateboard (legacy: no character owns a board)
     if (p.board && !o.noBoard) { P.set('prop'); drawBoard(P, g, [p.board.x * ch.leg, 0], ch.leg * .96, acc.board || PAL.lilac, acc.wheels || '#fff', 0); }
     if (p.seat && o.seat) { /* seats are drawn by the scene */ }
     // long hair & hood behind the body
@@ -904,6 +1044,16 @@
     return info;
   }
 
+  // the "pop": a ring of white strokes around the figure
+  function drawBurst(P, g, ch, S) {
+    P.set('fx');
+    const c = lerp2(S.root, S.headBase, .55), R = (S.T + ch.head + ch.neck) * .78, rnd = mulberry32(ch.seed * 13 + 5);
+    for (let i = 0; i < 14; i++) {
+      const a = -Math.PI * .5 + (i / 13 - .5) * Math.PI * 1.7 + (rnd() - .5) * .12;
+      const r0 = R * (.86 + rnd() * .1), r1 = r0 + R * (.16 + (i % 2) * .14);
+      P.line(seg(add(c, [Math.cos(a) * r0, Math.sin(a) * r0]), add(c, [Math.cos(a) * r1, Math.sin(a) * r1])), 1.8, '#ffffff');
+    }
+  }
   function drawHairBack(P, g, ch, S) {
     const h = ch.head;
     g.save(); g.translate(S.headBase[0], S.headBase[1]); g.rotate(S.headAng);
