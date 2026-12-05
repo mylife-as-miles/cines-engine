@@ -1,131 +1,177 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Pop Test — people sheet</title>
-<!-- Model sheet for kit/pop_people.js (POPP). Render:
+<html><head><meta charset="utf-8"><title>Pop Test — people sheet (cast v2)</title>
+<!-- Model sheet for kit/pop_people.js (POPP), cast v2. The lunch panel also loads kit/pop_world.js (read only)
+     to show the cast seated in POPW.dining. Render:
      node tools/shoot.js src/SHEET_people.html frames/SHEET_people.png 1920 1800 600 -->
 <style>html,body{margin:0;background:#16121a}canvas{display:block}</style>
 </head><body>
 <canvas id="c" width="1920" height="1800"></canvas>
+<script src="../kit/pop_world.js"></script>
 <script src="../kit/pop_people.js"></script>
 <script>
-(function () {
+(async function () {
   const C = document.getElementById('c'), g = C.getContext('2d');
-  const PAL = POPP.PAL, INK = PAL.ink;
+  const PAL = POPP.PAL, INK = PAL.ink, WHITE = '#ffffff';
   const Y = PAL.yellow, PK = PAL.pink, VI = PAL.violet;
   const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+  const DRY = document.createElement('canvas').getContext('2d');   // dry runs: read a figure's info without drawing
+  try { await POPW.ready; } catch (e) {}
 
   function panel(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
-  function label(x, y, name, role, col, align) {
-    g.textAlign = align || 'center'; g.fillStyle = col || INK;
-    g.font = `700 17px ${SANS}`; g.fillText(name, x, y);
-    if (role) { g.font = `400 14px ${SANS}`; g.fillText(role, x, y + 18); }
+  function label(x, y, name, role, col) {
+    g.textAlign = 'center'; g.fillStyle = col || INK;
+    g.font = `700 16px ${SANS}`; g.fillText(name, x, y);
+    if (role) { g.font = `400 13px ${SANS}`; g.fillText(role, x, y + 17); }
   }
   function title(x, y, t, sub, col) {
     g.textAlign = 'left'; g.fillStyle = col || INK;
     g.font = `800 20px ${SANS}`; g.fillText(t, x, y);
-    if (sub) { g.font = `400 14px ${SANS}`; g.globalAlpha = .8; g.fillText(sub, x, y + 20); g.globalAlpha = 1; }
+    if (sub) { g.font = `400 14px ${SANS}`; g.globalAlpha = .85; g.fillText(sub, x, y + 20); g.globalAlpha = 1; }
   }
-  function ground(x0, x1, y, col, a) { g.save(); g.strokeStyle = col || '#fff'; g.globalAlpha = a == null ? 1 : a; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.restore(); }
+  function ln(pts, col, w) { g.save(); g.strokeStyle = col; g.lineWidth = w || 2.2; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.restore(); }
   function shadow(x, y, w, col) { g.save(); g.fillStyle = col; g.beginPath(); g.ellipse(x, y, w, w * .12, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
-  // a line-drawn seat (background style: single weight, no fill)
-  function stool(x, y, h, w, col) {
-    g.save(); g.strokeStyle = col || '#fff'; g.lineWidth = 2.4; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(x - w / 2, y - h); g.lineTo(x + w / 2, y - h);
-    g.moveTo(x - w / 2 + 8, y - h); g.lineTo(x - w / 2 + 2, y); g.moveTo(x + w / 2 - 8, y - h); g.lineTo(x + w / 2 - 2, y);
-    g.moveTo(x - w / 2 + 6, y - h * .35); g.lineTo(x + w / 2 - 6, y - h * .35); g.stroke(); g.restore();
+  // a line-drawn stool and side table for seated poses (background style: one weight, no fill)
+  function seatSet(o, col, tableToo) {
+    const inf = POPP.figure(DRY, o.w, o), s = o.scale;
+    const sx = inf.seat[0], sy = inf.seat[1], fy = o.y, w = 70 * s;
+    ln([[sx - w, sy], [sx + w * .9, sy]], col); ln([[sx - w + 6, sy], [sx - w + 2, fy]], col); ln([[sx + w * .9 - 6, sy], [sx + w * .9 - 2, fy]], col);
+    if (tableToo) {
+      const f = o.facing || 1, tx = inf.table[0] - f * 14 * s, ty = inf.table[1] + 3, tw = 230 * s;
+      ln([[tx, ty], [tx + f * tw, ty]], col); ln([[tx + f * tw * .78, ty], [tx + f * tw * .78, fy]], col);
+    }
+    return inf;
   }
 
-  // ------------------------------------------------------------------ A: the cast (yellow)
-  const A_Y = 0, A_H = 480;
+  // =========================================================== A: the cast v2 (yellow)
+  const A_Y = 0, A_H = 430;
   panel(0, A_Y, 1920, A_H, Y);
-  title(36, A_Y + 40, 'POP TEST — THE CAST', 'POPP.figure(g, who, opts)');
-  const base = A_Y + 414, sc = .58;
+  title(36, A_Y + 40, 'POP TEST — THE CAST', 'POPP.figure(g, who, opts) · v2: dex rosa mo lena pip bo zuzu biscuit');
+  const base = A_Y + 368, sc = .54;
   const cast = [
-    ['dele', 350, { holding: 'board' }, 'DELE', 'the skater'],
-    ['pip', 560, { holding: 'phone' }, 'PIP', 'small, giant puffer'],
-    ['mira', 755, {}, 'MIRA', 'slip dress, heels'],
-    ['bo', 985, { mod: { aF: { h: [.40, -.40], s: 'fist', b: -1, r: -10, c: 0 }, head: { tilt: -4 } } }, 'BO', 'the gym type'],
-    ['femi', 1215, { holding: 'cup' }, 'UNCLE FEMI', 'short sleeves, sandals'],
-    ['zuzu', 1420, { mod: { aF: { h: [.26, -.52], s: 'peace', b: -1, r: -6 } } }, 'ZUZU', 'the kid, big hoodie'],
-    ['biscuit', 1610, { pose: 'stand' }, 'BISCUIT', 'the dog']
+    ['dex', 250, {}, 'DEX', '“you” — bucket hat, cardigan'],
+    ['rosa', 455, {}, 'ROSA', 'grandma — tiny, huge glasses'],
+    ['mo', 640, {}, 'UNCLE MO', 'leaf shirt, socks & sandals'],
+    ['lena', 850, {}, 'LENA', 'afro puff, boiler suit, hoops'],
+    ['pip', 1045, {}, 'PIP', 'the kid — jumper, wellies'],
+    ['bo', 1225, {}, 'BO', 'teen cousin — tracksuit, slides'],
+    ['zuzu', 1410, { mod: { aF: { h: [.26, -.52], s: 'peace', b: -1, r: -6 } } }, 'ZUZU', 'the little one — hoodie'],
+    ['biscuit', 1580, { pose: 'stand' }, 'BISCUIT', 'the dog']
   ];
   for (const [id, x, o, n, r] of cast) {
-    const dx = id === 'biscuit' ? 20 : 0;
-    shadow(x + dx, base + 4, id === 'biscuit' ? 130 : 70, 'rgba(22,18,26,.08)');
-    POPP.figure(g, id, Object.assign({ x, y: base, scale: id === 'biscuit' ? .66 : sc, pose: 'stand' }, o));
-    label(x + dx, base + 32, n, r);
+    const dog = id === 'biscuit', dx = dog ? 20 : 0;
+    shadow(x + dx, base + 4, dog ? 120 : 62, 'rgba(22,18,26,.08)');
+    POPP.figure(g, id, Object.assign({ x, y: base, scale: dog ? .62 : sc, pose: 'stand' }, o));
+    label(x + dx, base + 30, n, r);
   }
-  // hand shapes
-  const hands = [['open', -90], ['point', -90], ['fist', -90], ['peace', -90], ['phone', -60], ['wave', -90], ['palm', -40]];
-  hands.forEach(([s, a], i) => {
-    const x = 1790 + (i % 2) * 70, y = A_Y + 130 + Math.floor(i / 2) * 84;
-    if (i === 6) { POPP.hand(g, 1825, y, s, { size: 58, angle: a, skin: '#3e2116', lw: 2.2 }); return; }
-    POPP.hand(g, x, y, s, { size: 58, angle: a, skin: ['#7b4126', '#f24d3c', '#ff9dc4', '#f7b088', '#a35a32', '#3e2116'][i], lw: 2.2 });
-  });
+  // skin tones + hands
+  const hands = [['open', -90, '#b4673a'], ['point', -90, '#ff9cb6'], ['fist', -90, '#a35a32'], ['peace', -90, '#5e2f1c'],
+    ['phone', -60, '#f7a77e'], ['wave', -90, '#f1c7a3'], ['palm', -40, '#3e2116'], ['grip', -90, '#b4673a']];
+  hands.forEach(([s, a, k], i) => POPP.hand(g, 1770 + (i % 2) * 72, A_Y + 120 + Math.floor(i / 2) * 76, s, { size: 54, angle: a, skin: k, lw: 2.2 }));
   g.font = `700 13px ${SANS}`; g.fillStyle = INK; g.textAlign = 'center';
-  g.fillText('HANDS', 1825, A_Y + 64);
-  g.font = `400 12px ${SANS}`; g.fillText('open · point · fist', 1825, A_Y + 430); g.fillText('peace · phone · wave · palm', 1825, A_Y + 446);
+  g.fillText('HANDS', 1806, A_Y + 62);
+  g.font = `400 12px ${SANS}`; g.fillText('open · point · fist · peace', 1806, A_Y + 412); g.fillText('phone · wave · palm · grip', 1806, A_Y + 427);
 
-  // ------------------------------------------------------------------ B: the skater in every pose (pink)
-  const B_Y = 480, B_H = 800;
+  // =========================================================== B: Dex in every pose (pink)
+  const B_Y = A_Y + A_H, B_H = 610;
   panel(0, B_Y, 1920, B_H, PK);
-  title(36, B_Y + 40, 'DELE — EVERY POSE', 'held poses wiggle on their own · cycles are frame-by-frame drawings on 12 fps');
-  const s2 = .4;
-  const row1 = B_Y + 404, row2 = B_Y + 768;
-  const poses = [
-    ['stand', {}, 'stand'], ['lean', {}, 'lean'], ['walk', { drawing: 0 }, 'walk'], ['run', { drawing: 0 }, 'run'],
-    ['skate_push', { drawing: 3 }, 'skate · push'], ['skate_glide', { drawing: 0 }, 'skate · glide'], ['sit', {}, 'sit'], ['jump', { drawing: 4 }, 'jump'],
-    ['slouch', {}, 'slouch'], ['dance_a', { drawing: 0 }, 'dance · point & pop'], ['dance_b', { drawing: 0 }, 'dance · noodle shuffle'], ['phone', {}, 'phone · scrolling'],
-    ['shrug', {}, 'shrug'], ['wave', {}, 'wave'], ['hug', {}, 'hug'], ['point', {}, 'point']
+  title(36, B_Y + 38, 'DEX — EVERY POSE', 'held poses wiggle on their own · cycles are frame-by-frame drawings at 12 fps · seated poses take opts.seat / opts.table');
+  const s2 = .36, r1 = B_Y + 300, r2 = B_Y + 580;
+  const standing = [
+    ['stand', {}, 'stand'], ['lean', {}, 'lean'], ['walk', { drawing: 1 }, 'walk'], ['run', { drawing: 1 }, 'run'],
+    ['jump', { drawing: 4 }, 'jump'], ['slouch', {}, 'slouch'], ['dance_a', { drawing: 2 }, 'dance A · smear'], ['dance_b', { drawing: 0 }, 'dance B'],
+    ['phone', {}, 'phone'], ['shrug', {}, 'shrug'], ['point', {}, 'point'], ['wave', {}, 'wave'], ['hug', {}, 'hug'],
+    ['ask', {}, 'ask · lean in'], ['pop', { drawing: 1 }, 'pop · stretch'], ['look', { drawing: 2 }, 'look · to camera']
   ];
-  poses.forEach(([p, o, n], i) => {
-    const col = i % 8, x = i < 8 ? 128 + col * 236 : 112 + col * 226, y = i < 8 ? row1 : row2;
-    if (p === 'sit') stool(x - 28, y, 138, 90, '#fff');
-    if (p === 'lean') { g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 58, y - 300); g.lineTo(x - 58, y); g.stroke(); g.restore(); }
-    if (p === 'jump') shadow(x, y + 2, 56, 'rgba(22,18,26,.16)');
-    POPP.figure(g, 'dele', Object.assign({ x, y, scale: s2, pose: p }, o));
-    label(x, y + 28, n.toUpperCase(), null);
+  const n1 = standing.length, w1 = (1920 - 120) / n1;
+  standing.forEach(([p, o, n], i) => {
+    const x = 70 + w1 * i + w1 * .4;
+    POPP.figure(g, 'dex', Object.assign({ x, y: r1, scale: s2, pose: p }, o));
+    label(x, r1 + 26, n, null);
   });
-  ground(24, 1896, row1 + 1, '#fff', .55); ground(24, 1896, row2 + 1, '#fff', .55);
+  ln([[40, r1 + 2], [1880, r1 + 2]], 'rgba(255,255,255,.9)', 2);
+  const seated = [
+    ['sit', {}, 'sit'], ['sit_table', {}, 'sit · table'], ['sit_eat', { drawing: 0 }, 'eat · fork down'], ['sit_eat', { drawing: 1 }, 'eat · lift (smear)'],
+    ['sit_eat', { drawing: 2 }, 'eat · to mouth'], ['sit_eat', { drawing: 3 }, 'eat · chew'], ['sit_chin', {}, 'chin on hand'], ['sit_phone', {}, 'phone under table'],
+    ['sit_ask', {}, 'lean in & ask'], ['sit_reach', { drawing: 2 }, 'fork reach'], ['sit_offer', {}, 'slide it over'], ['sit_pop', { drawing: 1 }, 'pop (seated)']
+  ];
+  const n2 = seated.length, w2 = (1920 - 100) / n2;
+  seated.forEach(([p, o, n], i) => {
+    const x = 50 + w2 * i + w2 * .28;
+    const fo = Object.assign({ w: 'dex', x, y: r2, scale: s2, pose: p }, o);
+    if (p !== 'sit') { fo.seat = 172 * s2; fo.table = { h: 268 * s2 }; seatSet(fo, WHITE, true); }
+    else { fo.seat = 172 * s2; seatSet(fo, WHITE, false); }
+    POPP.figure(g, 'dex', fo);
+    label(x + 20, r2 + 26, n, null);
+  });
 
-  // ------------------------------------------------------------------ C1: walk cycle (violet)
-  const C_Y = 1280, C_H = 520, cb = C_Y + 462;
-  panel(0, C_Y, 750, C_H, VI);
-  title(36, C_Y + 40, 'WALK — 8 DRAWINGS', 'contact · down · passing · up, ×2 · POPP.stride()', '#fff');
-  ground(24, 726, cb + 1, '#fff', .8);
-  for (let i = 0; i < 8; i++) {
-    const x = 80 + i * 84;
-    POPP.figure(g, 'bo', { x, y: cb, scale: .42, pose: 'walk', drawing: i });
-    g.font = `700 15px ${SANS}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(String(i + 1), x, cb + 28);
+  // =========================================================== C1: Sunday lunch in POPW.dining (yellow)
+  const C_Y = B_Y + B_H, C_H = 470, CW = 1120;
+  panel(0, C_Y, CW, C_H, Y);
+  const k = .58, py = C_Y + 34 - 330 * k;
+  g.save(); g.beginPath(); g.rect(0, C_Y, CW, C_H); g.clip();
+  const ORDER = ['lena', 'mo', 'dex', 'rosa', 'pip'];
+  const D = POPW.place('dining', g, { x: 0, y: py, scale: k, bg: Y, ink: WHITE, seats: [330, 640, 900, 1210, 1500], boost: [0, 0, 0, 56, 44], near: false, fill: true });
+  const A = D.anchors;
+  // World's table anchor keeps .back in design units: map it to output px here
+  const TB = Object.assign({}, A.table, { back: py + A.table.back * k });
+  const plateFood = { lena: ['potato', 'potato', 'greens'], mo: ['potato', null, 'greens'], dex: ['potato', null, 'greens'], rosa: [null, null, 'peas'], pip: ['potato', 'potato', 'carrot'] };
+  const platePos = {};
+  ORDER.forEach((id, i) => { const p = A.plates[i]; platePos[id] = POPW.plate(DRY, p.x, p.y + 10 * k, k, { food: plateFood[id] }); });
+  const dexPlate = A.plates[2];
+  const lunch = {
+    lena: { pose: 'sit_chin' },
+    mo: { pose: 'sit_reach', drawing: 2, reachF: [dexPlate.x + 2 * k, dexPlate.y - 30 * k] },
+    dex: { pose: 'sit_phone' },
+    rosa: { pose: 'sit_ask' },
+    pip: { pose: 'sit_eat', drawing: 2 }
+  };
+  const figs = ORDER.map((id, i) => [id, Object.assign({ seat: A.seats[i], table: TB, scale: k }, lunch[id])]);
+  // Biscuit under the table, catching the potato that fell
+  POPP.figure(g, 'biscuit', { x: 780, y: py + 962 * k, scale: .5, pose: 'catch', drawing: 2, facing: -1 });
+  for (const [id, o] of figs) POPP.figure(g, id, o);            // whole figures (laps, the phone in Dex's lap)
+  D.front();                                                    // the tabletop slab
+  for (const [id, o] of figs) POPP.figure(g, id, Object.assign({}, o, { layer: 'table' }));   // forearms and forks on the table
+  ORDER.forEach((id, i) => { const p = A.plates[i]; POPW.plate(g, p.x, p.y + 10 * k, k, { food: plateFood[id] }); });
+  g.restore();
+  title(36, C_Y + 40, 'SUNDAY LUNCH — seated in POPW.dining', 'seat: anchor, table: anchor · figure, then D.front(), then layer:"table" · Mo’s fork takes Dex’s potato (reachF)', INK);
+  const lab = (id, i, t) => { const s = A.seats[i]; label(s.x + (i > 2 ? -10 : 10), C_Y + C_H - 16, t, null); };
+  ['LENA · chin on hand', 'MO · fork reach', 'DEX · phone under table', 'ROSA · leans in, asks', 'PIP · eats'].forEach((t, i) => lab(ORDER[i], i, t));
+
+  // =========================================================== C2: turn to camera (violet)
+  panel(CW, C_Y, 1920 - CW, C_H, VI);
+  title(CW + 36, C_Y + 40, 'HEAD TURN TO CAMERA', 'profile · ONE smear drawing · front + overshoot · settle  (pose "look", or opts.look on any pose)', WHITE);
+  const looks = ['profile', 'smear', 'front · overshoot', 'settle'];
+  for (let d = 0; d < 4; d++) {
+    const x = CW + 120 + d * 190, y = C_Y + C_H - 50;
+    POPP.figure(g, 'rosa', { x, y, scale: .92, pose: 'look', drawing: d });
+    label(x, y + 30, looks[d], null, WHITE);
   }
 
-  // ------------------------------------------------------------------ C2: motion (pink): squash, stretch + smear, overshoot
-  panel(750, C_Y, 550, C_H, PK);
-  title(780, C_Y + 40, 'SQUASH · STRETCH · SMEAR', 'jump drawings 2, 3, 8 · point drawing 2');
-  ground(770, 1280, cb + 1, '#fff', .55);
-  const mo = [['jump', 1, 'ANTICIPATE', 830], ['jump', 2, 'STRETCH', 922], ['jump', 7, 'SQUASH', 1012], ['point', 1, 'SMEAR', 1092]];
-  for (const [p, d, n, x] of mo) {
-    POPP.figure(g, 'dele', { x, y: cb, scale: .36, pose: p, drawing: d });
-    g.font = `700 12px ${SANS}`; g.fillStyle = INK; g.textAlign = 'center'; g.fillText(n, x, cb + 26);
-  }
+  // =========================================================== D1: walk cycle (violet)
+  const D_Y = C_Y + C_H, D_H = 1800 - D_Y, DW = 880;
+  panel(0, D_Y, DW, D_H, VI);
+  title(36, D_Y + 36, 'WALK — 8 DRAWINGS', 'Bo, POPP.stride() px per drawing keeps the feet planted', WHITE);
+  const wy = D_Y + D_H - 34, ws = .3;
+  ln([[30, wy + 2], [DW - 30, wy + 2]], 'rgba(255,255,255,.8)', 2);
+  for (let d = 0; d < 8; d++) POPP.figure(g, 'bo', { x: 80 + d * 100, y: wy, scale: ws, pose: 'walk', drawing: d });
 
-  // ------------------------------------------------------------------ C3: absence (yellow)
-  panel(1300, C_Y, 300, C_H, Y);
-  title(1326, C_Y + 40, 'ABSENT', "outline only, no fill");
-  POPP.figure(g, 'femi', { x: 1372, y: cb, scale: .46, pose: 'stand', absent: 'legs' });
-  POPP.figure(g, 'pip', { x: 1524, y: cb, scale: .46, pose: 'shrug', absent: true, absentColor: INK });
-  g.font = `700 12px ${SANS}`; g.fillStyle = INK; g.textAlign = 'center';
-  g.fillText("absent: 'legs'", 1372, cb + 26); g.fillText('absent: true, black', 1524, cb + 26);
-
-  // ------------------------------------------------------------------ C4: together (violet)
-  panel(1600, C_Y, 320, C_H, VI);
-  title(1624, C_Y + 40, 'TOGETHER', "layers: back · body · arms", '#fff');
-  const M = { x: 1676, y: cb, scale: .5, pose: 'stand', mod: { root: [.02, -.96], lean: 6, tilt: 8, ptilt: 6, head: { tilt: 16, dx: .1 }, aF: { h: [.62, .60], s: 'relax', b: 1, r: 40, z: 'front' }, lF: { f: [.20, 0] }, lB: { f: [-.22, 0] }, expr: 'happy' } };
-  const Pp = { x: 1806, y: cb, scale: .5, pose: 'phone', facing: -1, mod: { head: { tilt: -16, dx: -.05 }, aF: { h: [.40, .06], tt: .5 }, expr: 'grin' } };
-  POPP.figure(g, 'mira', Object.assign({}, M, { layer: 'back' }));
-  POPP.figure(g, 'mira', Object.assign({}, M, { layer: 'body' }));
-  POPP.figure(g, 'pip', Pp);
-  POPP.figure(g, 'mira', Object.assign({}, M, { layer: 'arms' }));
-  g.font = `700 12px ${SANS}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('MIRA + PIP', 1760, cb + 26);
+  // =========================================================== D2: absent in steps + pop (pink)
+  panel(DW, D_Y, 1920 - DW, D_H, PK);
+  title(DW + 36, D_Y + 36, 'ABSENT — OUTLINE ONLY, IN STEPS', 'absent: "hand" → ["hand","legs"] → "allButMouth" (absentFill: a colour keeps it opaque)', INK);
+  const ay = D_Y + D_H - 34, as = .4;
+  const steps = [[null, 'solid'], ['hand', '"hand"'], [['hand', 'legs'], '+ "legs"'], ['allButMouth', '"allButMouth"']];
+  steps.forEach(([ab, n], i) => {
+    const x = DW + 70 + i * 165;
+    const fo = { w: 'dex', x, y: ay, scale: as, pose: 'sit_phone', seat: 172 * as, table: { h: 268 * as } };
+    if (ab) fo.absent = ab;
+    seatSet(fo, WHITE, false);
+    POPP.figure(g, 'dex', fo);
+    label(x + 20, ay + 26, n, null);
+  });
+  title(DW + 740, D_Y + 36, 'POP', 'squash · stretch + burst · settle', INK);
+  const pops = [0, 1, 2];
+  pops.forEach((d, i) => POPP.figure(g, 'pip', { x: DW + 790 + i * 105, y: ay, scale: .56, pose: 'pop', drawing: d }));
+  ln([[DW + 730, ay + 2], [1890, ay + 2]], 'rgba(255,255,255,.9)', 2);
 
   window.FRAME_READY = true;
 })();

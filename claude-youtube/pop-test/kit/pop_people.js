@@ -268,9 +268,9 @@
     }
     return SCR;
   }
-  function Painter(g, lw, absent, acol, layer) {
-    this.g = g; this.lw = lw; this.ab = absent; this.acol = acol || '#fff';
-    this.on = false; this.dirty = false; this.layer = layer || 'all'; this.skip = false; this.part = '';
+  function Painter(g, lw, absent, acol, layer, afill) {
+    this.g = g; this.lw = lw; this.ab = absent; this.acol = acol || '#fff'; this.afill = afill || null;
+    this.on = false; this.dirty = false; this.layer = layer || 'all'; this.skip = false; this.part = ''; this.armTop = false;
     // 'all but X': the solid parts are queued and painted after every outline, so outlines stay one clean union
     this.defer = !!(absent && absent.except); this.deferring = false; this.queue = []; this.extra = {};
   }
@@ -281,7 +281,7 @@
     if (!on && !this.deferring && this.dirty) this.flush();
     this.part = part; this.on = on;
     const L = this.layer;
-    this.skip = L === 'all' ? false : L === 'back' ? !back : L === 'front' ? !!back : L === 'body' ? (!!back || !!arm) : L === 'arms' ? !arm : false;
+    this.skip = L === 'table' ? !this.armTop : L === 'all' ? false : L === 'back' ? !back : L === 'front' ? !!back : L === 'body' ? (!!back || !!arm) : L === 'arms' ? !arm : false;
   };
   Painter.prototype._q = function (m, args) {
     const T = this.g.getTransform(), a = Array.prototype.slice.call(args);
@@ -310,7 +310,8 @@
       const x = this.A();
       x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; for (const p of paths) x.fill(p);
       x.globalCompositeOperation = 'source-over'; x.strokeStyle = this.acol; x.lineWidth = this.lw * 2; for (const p of paths) x.stroke(p);
-      x.globalCompositeOperation = 'destination-out'; for (const p of paths) x.fill(p);
+      if (this.afill) { x.globalCompositeOperation = 'source-over'; x.fillStyle = this.afill; for (const p of paths) x.fill(p); }
+      else { x.globalCompositeOperation = 'destination-out'; for (const p of paths) x.fill(p); }
       x.globalCompositeOperation = 'source-over';
       return;
     }
@@ -410,13 +411,13 @@
     // Pip, the kid: hand-knit jumper with sleeves past the hands, bobble hat, shorts, big wellies.
     pip: {
       id: 'pip', name: 'Pip', role: 'the kid', seed: 11, expr: 'blank',
-      head: 62, neck: 12, neckW: 20, torso: 116, leg: 176, arm: 182, ankle: 22, hipW: 18, shW: 38, hand: 56, shoe: 96,
+      head: 62, neck: 12, neckW: 20, torso: 116, leg: 176, arm: 160, ankle: 22, hipW: 18, shW: 38, hand: 56, shoe: 96,
       body: { hip: 34, waist: 32, chest: 34, sh: 36 },
       legW: { thigh: 28, knee: 20, calf: 22, ankle: 15 }, armW: { up: 22, el: 18, fo: 19, wr: 15 },
       skin: '#f7a77e', face: { nose: 'button', ear: 0, brow: 1, cheek: '#ff7f86' },
       hair: { type: 'bob', color: INK },
       hat: { type: 'bobble', color: PAL.violet, pom: '#ffffff' },
-      top: { type: 'jumper', color: PAL.tangerine, band: PAL.cream, ease: 30, low: -.46, long: .75 },
+      top: { type: 'jumper', color: PAL.tomato, band: PAL.cream, ease: 30, low: -.46, long: .66 },
       bottom: { type: 'shorts', color: PAL.bottle, len: .36, w: 40 },
       shoes: { type: 'welly', color: PAL.sun, h: .44, sole: INK },
       acc: {},
@@ -430,8 +431,8 @@
       legW: { thigh: 40, knee: 26, calf: 28, ankle: 16 }, armW: { up: 25, el: 20, fo: 21, wr: 16 },
       skin: '#f1c7a3', face: { nose: 'long', ear: 1, brow: 0, eyeY: -.42 },
       hair: { type: 'mop', color: INK },
-      top: { type: 'track', color: PAL.tomato, stripe: '#ffffff', sleeve: 1, ease: 22 },
-      bottom: { type: 'wide', color: PAL.tomato, w: [66, 54, 48], crop: .9, gather: 1, stripe: '#ffffff' },
+      top: { type: 'track', color: PAL.sky, stripe: PAL.tomato, sleeve: 1, ease: 22 },
+      bottom: { type: 'wide', color: PAL.sky, w: [66, 54, 48], crop: .9, gather: 1, stripe: PAL.tomato },
       socks: { color: '#ffffff', h: .24 },
       shoes: { type: 'slide', color: INK, sock: '#ffffff', stripe: '#ffffff' },
       acc: {},
@@ -557,8 +558,8 @@
     skate_push: { loop: true, hold: 1, hero: 2, stride: .16, keys: [SP0, SP1, SP2, SP3] },
     skate_glide: { loop: true, hold: 3, stride: .16, keys: [SG0, SG1] },
     sit: { loop: true, hold: 9, keys: [
-      { seat: 1, turn: .3, root: [0, 0], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.52, -.16, 18, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -6 }, expr: 'smile' },
-      { seat: 1, turn: .3, root: [0, 0], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.54, -.20, 26, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -9 }, expr: 'smile' }] },
+      { seat: 1, turn: .3, root: [-.06, 0], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.52, -.16, 18, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -6 }, expr: 'smile' },
+      { seat: 1, turn: .3, root: [-.06, 0], lean: -9, tilt: 4, legs: 'FB', lF: lg(.44, 0, -10, 1), lB: lg(.54, -.20, 26, 1, { r: .7 }), aB: am(-.36, .66, 'open', 1, 70), aF: am(.40, .42, 'relax', -1, 10), head: { tilt: -9 }, expr: 'smile' }] },
     slouch: { loop: true, hold: 10, keys: [
       { turn: .25, root: [.09, -.92], lean: -9, arch: -.16, head: { tilt: 20, dx: .30, dy: .12 }, shrug: -.2, expr: 'bored', lB: lg(-.16, 0, 0, 1), lF: lg(.26, -.02, 10, 1), aB: am(.04, 1.04, 'relax', 1, 0), aF: am(.06, .62, 'pocket', 1) },
       { turn: .25, root: [.09, -.92], lean: -9, arch: -.16, head: { tilt: 22, dx: .30, dy: .14 }, shrug: -.25, expr: 'bored', lB: lg(-.16, 0, 0, 1), lF: lg(.26, -.02, 10, 1), aB: am(.06, 1.05, 'relax', 1, 6), aF: am(.06, .62, 'pocket', 1) }] },
@@ -585,14 +586,14 @@
   //      in px above y, x: px from the seat point (opts.x) to the table's near edge }. Hands given as tb: [x, y]
   //      sit in table space (arm lengths from the near edge, y negative = above the top); fl: 1 lays the forearm
   //      flat on the top; at: 'chin' | 'mouth' puts the hand there; fa = fork angle (deg, 0 = forward, 90 = down).
-  const SB = { seat: 1, turn: .35, root: [0, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }), head: { tilt: 4 } };
+  const SB = { seat: 1, turn: .35, root: [-.06, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }), head: { tilt: 4 } };
   const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y] }, x2));
   const ST = X(SB, { lean: 6, tilt: 2, expr: 'neutral', aB: ON(.30, -.03, 'relax', -6, 'back', { fl: 1 }), aF: ON(.44, -.03, 'relax', -6, 'front', { fl: 1 }) });
-  const SE = X(ST, { lean: 9, head: { tilt: 12 }, aF: { fl: 0, s: 'fork', b: 1, r: 0 } });
+  const SE = X(ST, { lean: 9, head: { tilt: 12 }, aF: { fl: 0, s: 'fork', b: -1, r: 0 } });
   const SPH = X(SB, { lean: 12, arch: -.12, tilt: 6, head: { tilt: 34, dx: .06 }, expr: 'blank',
     aF: ON(-.04, .30, 'phone', -60, 'front', { tt: 0 }), aB: ON(-.12, .36, 'relax', 20, 'back') });
   const SA = X(SB, { lean: 20, tilt: 4, head: { tilt: -12, dx: .1 }, expr: 'ask',
-    aF: am(.42, -.26, 'palm', -1, -70), aB: ON(.30, -.03, 'relax', -6, 'back', { fl: 1 }) });
+    aF: am(.56, -.14, 'palm', -1, -70), aB: ON(.30, -.03, 'relax', -6, 'back', { fl: 1 }) });
   const SCH = X(SB, { lean: 20, tilt: 4, arch: -.04, head: { tilt: 12, dx: .04 }, expr: 'bored',
     aF: am(0, 0, 'fist', 1, 0, 'front', { at: 'chin', tk: [.12, -.02] }), aB: ON(.30, -.03, 'relax', -6, 'back', { fl: 1 }) });
   // standing: lean in and ask; pop; turn to camera
@@ -600,19 +601,19 @@
   Object.assign(POSES, {
     sit_table: { loop: true, hold: 8, keys: [ST, X(ST, { head: { tilt: 6 }, aF: { r: -2 } })] },
     sit_eat: { loop: true, hold: 2, keys: [
-      X(SE, { aF: { tb: [.40, -.10], fa: 80 }, fr: 3 }),
+      X(SE, { aF: { tb: [.36, -.01], fa: 80 }, fr: 3 }),
       X(SE, { lean: 6, head: { tilt: 2 }, aF: { tb: null, h: [.42, -.10], fa: -30 }, expr: 'o', smear: [{ limb: 'aF', from: [.46, .34] }], fr: 1 }),
       X(SE, { lean: 4, head: { tilt: -4 }, aF: { tb: null, at: 'mouth', fa: -160 }, expr: 'o', fr: 2 }),
-      X(SE, { lean: 4, head: { tilt: -6 }, aF: { tb: null, h: [.34, .14], fa: 50 }, expr: 'chew', fr: 3 }),
-      X(SE, { lean: 5, head: { tilt: -2, dy: .02 }, aF: { tb: null, h: [.36, .16], fa: 60 }, expr: 'chew2', fr: 3 })] },
+      X(SE, { lean: 4, head: { tilt: -6 }, aF: { tb: null, h: [.30, .12], fa: -50 }, expr: 'chew', fr: 3 }),
+      X(SE, { lean: 5, head: { tilt: -2, dy: .02 }, aF: { tb: null, h: [.32, .15], fa: -44 }, expr: 'chew2', fr: 3 })] },
     sit_reach: { loop: false, hold: 2, hero: 1, keys: [
-      X(ST, { lean: 12, head: { tilt: 8, dx: .05 }, expr: 'smug', aF: { tb: [.86, -.16], fl: 0, s: 'fork', fa: 70, b: 1, r: 0 }, fr: 3 }),
-      X(ST, { lean: 15, head: { tilt: 10, dx: .05 }, expr: 'smug', aF: { tb: [.90, -.06], fl: 0, s: 'fork', fa: 86, b: 1, r: 0 }, fr: 2 }),
-      X(ST, { lean: 11, head: { tilt: 4 }, expr: 'smile', aF: { tb: [.74, -.30], fl: 0, s: 'forkP', fa: 70, b: 1, r: 0 }, fr: 2 }),
-      X(ST, { lean: 6, head: { tilt: -2 }, expr: 'smug', aF: { tb: [.44, -.28], fl: 0, s: 'forkP', fa: 60, b: 1, r: 0 }, fr: 6 })] },
+      X(ST, { lean: 12, head: { tilt: 8, dx: .05 }, expr: 'smug', aF: { tb: [.90, -.10], fl: 0, s: 'fork', fa: 70, b: -1, r: 0 }, fr: 3 }),
+      X(ST, { lean: 15, head: { tilt: 10, dx: .05 }, expr: 'smug', aF: { tb: [.92, 0], fl: 0, s: 'fork', fa: 86, b: -1, r: 0 }, fr: 2 }),
+      X(ST, { lean: 11, head: { tilt: 4 }, expr: 'smile', aF: { tb: [.80, -.24], fl: 0, s: 'forkP', fa: 70, b: -1, r: 0 }, fr: 2 }),
+      X(ST, { lean: 6, head: { tilt: -2 }, expr: 'smug', aF: { tb: [.48, -.40], fl: 0, s: 'forkP', fa: 60, b: -1, r: 0 }, fr: 6 })] },
     sit_chin: { loop: true, hold: 10, keys: [SCH, X(SCH, { head: { tilt: 14 }, expr: 'meh' })] },
     sit_phone: { loop: true, hold: 3, keys: [SPH, X(SPH, { aF: { tt: .5 } }), X(SPH, { aF: { tt: 1 } }), X(SPH, { aF: { tt: .5 }, head: { tilt: 36 } })] },
-    sit_ask: { loop: true, hold: 3, hero: 1, keys: [X(SA, { lean: 14, aF: { h: [.34, -.14] } }), SA, X(SA, { aF: { h: [.46, -.34] }, head: { tilt: -15 } })] },
+    sit_ask: { loop: true, hold: 3, hero: 1, keys: [X(SA, { lean: 14, aF: { h: [.44, -.04] } }), SA, X(SA, { aF: { h: [.58, -.26] }, head: { tilt: -15 } })] },
     sit_offer: { loop: false, hold: 2, hero: 1, keys: [
       X(ST, { lean: 14, expr: 'smile', aF: ON(.62, -.03, 'palm', 6, 'front', { fl: 1 }) }),
       X(ST, { lean: 22, expr: 'smile', head: { tilt: -4 }, aF: ON(.94, -.03, 'palm', 6, 'front', { fl: 1 }) })] },
@@ -673,10 +674,12 @@
         knee = add(hip, [sx * L * .49, L * .08]);
         ank = add(knee, [sx * L * (.08 + (q.sw || 0)), L * .49]);
       } else knee = ik(hip, ank, L * .5, L * .5, q.b == null ? 1 : q.b);
+      if (p.seat && kD !== 1) { const fs = v => [hip[0] + (v[0] - hip[0]) * kD, v[1]]; knee = fs(knee); ank = fs(ank); }
       return { hip, knee, ank, a: (q.a || 0) * D2R, q };
     };
     const hasT = env.tableH != null;
-    const tbl = v => [env.tableX + v[0] * A, -env.tableH + v[1] * A];
+    const kD = env.depth || 1;   // < 1: the table runs toward camera, so reach and thighs foreshorten in x
+    const tbl = v => [env.tableX + v[0] * A * kD, -env.tableH + v[1] * A];
     const arm = (q, sh, side) => {
       q = q || {};
       const H = ch.hand, fk = q.s === 'fork' || q.s === 'forkP';
@@ -686,13 +689,13 @@
       if (reach) wr = fk ? sub(reach, mul(fdir, H * FORK.tip)) : reach.slice();
       else if (q.at === 'mouth') wr = fk ? sub(hp(.32, -.18), mul(fdir, H * FORK.tip * .96)) : add(hp(.34, -.10), [H * .1, H * .5]);
       else if (q.at === 'chin') { const ao = q.ao || [-.05, .6]; wr = add(hp(.16, .04), [ao[0] * H, ao[1] * H]); }
-      else if (q.tb && hasT) wr = tbl(q.tb);
+      else if (q.tb && hasT) wr = fk ? sub(tbl(q.tb), mul(fdir, H * FORK.tip)) : tbl(q.tb);   // a fork's tb is where its TIP goes
       else { const h = q.h || [0, .95]; wr = add(sh, [h[0] * A, h[1] * A]); }
       let el;
       if (q.k) el = add(sh, [q.k[0] * A, q.k[1] * A]);
       else if (q.tk && hasT) el = tbl(q.tk);
       else if (q.fl && hasT) {
-        const e = [wr[0] - A * .46, -env.tableH - A * .03];
+        const e = [wr[0] - A * .46 * kD, -env.tableH - A * .03];
         el = dist(sh, e) < A * .6 ? e : ik(sh, wr, A * .5, A * .5, q.b == null ? 1 : q.b);
       } else el = ik(sh, wr, A * .5, A * .5, q.b == null ? -1 : q.b);
       return { sh, el, wr, q, fdir };
@@ -813,6 +816,30 @@
       P.ink([sole]);
       P.line(curve([[.18 * k, G - .34 * k], [.30 * k, G - .14 * k], [.36 * k, G - .06 * k]]), 2.6);
       P.line(curve([[-.12 * k, G - .30 * k], [-.06 * k, G - .14 * k], [-.04 * k, G - .06 * k]]), 2.6);
+    } else if (sh.type === 'loafer') {
+      const sT = .07 * k, gy = G - sT, col = -.05 * k, lc = '#ffffff';
+      const up = blob([[-.27 * k, gy + 1, 1], [-.30 * k, (gy + col) * .5], [-.22 * k, col], [.04 * k, col + .06 * k], [.20 * k, gy - .21 * k], [.50 * k, gy - .21 * k], [.70 * k, gy - .11 * k], [.76 * k, gy + 1, 1]]);
+      const sole = blob([[-.29 * k, gy, 1], [.66 * k, gy, 1], [.78 * k, gy - .02 * k], [.78 * k, G - .02 * k], [.70 * k, G, 1], [-.28 * k, G, 1]]);
+      P.shape([up, sole], sh.color, 1);
+      P.line(seg([-.27 * k, gy + .012 * k], [.72 * k, gy + .012 * k]), .8, lc);
+      P.line(curve([[.08 * k, col + .1 * k], [.24 * k, gy - .17 * k], [.42 * k, gy - .17 * k]]), .9, lc);
+      P.line(curve([[.20 * k, gy - .12 * k], [.30 * k, gy - .15 * k], [.40 * k, gy - .12 * k]]), .9, lc);
+      P.hl(curve([[.50 * k, gy - .16 * k], [.64 * k, gy - .10 * k]]), 1.4);
+    } else if (sh.type === 'slipper') {
+      const gy = G - .06 * k;
+      const up = blob([[-.26 * k, gy + 1, 1], [-.28 * k, gy - .14 * k], [-.10 * k, gy - .20 * k], [.30 * k, gy - .26 * k], [.60 * k, gy - .19 * k], [.75 * k, gy - .04 * k], [.75 * k, gy + 1, 1]]);
+      const sole = blob([[-.28 * k, gy, 1], [.77 * k, gy, 1], [.77 * k, G, 1], [-.28 * k, G, 1]]);
+      P.shape([up], sh.color, 1);
+      P.shape([sole], sh.sole || PAL.cream, 1);
+      const fl = []; for (let i = 0; i < 5; i++) { const t = i / 4; fl.push(circ(lerp(.0, .44, t) * k, lerp(gy - .20 * k, gy - .27 * k, Math.sin(t * Math.PI)), .075 * k)); }
+      P.shape(fl, sh.fluff || '#ffffff', .6);
+    } else if (sh.type === 'slide') {
+      const gy = G - .1 * k;
+      const sock = blob([[-.24 * k, gy + .02 * k], [-.24 * k, -.18 * k], [.04 * k, -.16 * k], [.30 * k, gy - .22 * k], [.62 * k, gy - .14 * k], [.70 * k, gy + .02 * k]]);
+      P.shape([sock], sh.sock || '#ffffff', 1);
+      P.ink([blob([[-.30 * k, gy, 1], [.70 * k, gy, 1], [.78 * k, gy + .04 * k], [.74 * k, G, 1], [-.30 * k, G, 1]])], sh.sole || INK);
+      P.shape([blob([[.06 * k, gy + .01 * k, 1], [.10 * k, gy - .24 * k], [.32 * k, gy - .31 * k], [.56 * k, gy - .22 * k], [.60 * k, gy + .01 * k, 1]])], sh.color, 1);
+      P.line(curve([[.16 * k, gy - .17 * k], [.32 * k, gy - .23 * k], [.48 * k, gy - .16 * k]]), 1.8, sh.stripe || '#ffffff');
     } else {
       const chunky = sh.type === 'chunky', hi = sh.type === 'hightop';
       const sT = (chunky ? .16 : .085) * k, gy = G - sT;         // top of the sole
@@ -843,18 +870,59 @@
   };
   function headShape(ch) {
     const s = [[-.20, .02], [-.42, -.28], [-.44, -.62], [-.28, -.92], [.02, -1.02], [.28, -.92], [.38, -.72], [.40, -.56], [.39, -.32], [.38, -.16], [.30, -.03], [.08, .05]];
-    if (ch.id === 'femi') return s.map(p => [p[0] * 1.06, p[1] * (p[1] < -.6 ? 1.02 : 1)]);
-    if (ch.id === 'bo') return s.map(p => [p[0] * .95 + (p[1] > -.3 ? .04 : 0), p[1]]);
+    if (ch.id === 'mo') return s.map(p => [p[0] * 1.06, p[1] * (p[1] < -.6 ? 1.02 : 1)]);
+    if (ch.id === 'rosa') return s.map(p => [p[0] * 1.08, p[1] * (p[1] > -.2 ? .94 : 1)]);
+    if (ch.id === 'bo') return s.map(p => [p[0] * .94, p[1] * 1.05]);
     return s;
   }
+  // eyes: 'dot' 'wide' 'arc' 'lid' 'half' 'squint' 'shut' ('line'); sx mirrors for the left eye of a front face
+  const EYE = { happy: 'arc', grin: 'arc', squint: 'squint', smug: 'lid', bored: 'lid', blank: 'dot', meh: 'lid', cool: 'dot', wink: 'arc', focus: 'squint',
+    sleepy: 'half', chew: 'arc', chew2: 'shut', mm: 'lid', ask: 'wide', o: 'wide', shout: 'squint' };
+  function drawEye(P, x, y, h, E, sx) {
+    sx = sx || 1; const X_ = d => x + sx * d * h;
+    if (E === 'dot') P.dot(x, y, .052 * h);
+    else if (E === 'wide') P.dot(x, y, .064 * h);
+    else if (E === 'arc') P.line(arcP(x, y + .03 * h, .07 * h, Math.PI * 1.1, Math.PI * 1.9), 1.1);
+    else if (E === 'lid') { P.dot(X_(.01), y + .02 * h, .045 * h); P.line(seg([X_(-.08), y - .01 * h], [X_(.09), y - .01 * h]), 1.1); }
+    else if (E === 'half') { P.dot(X_(.01), y + .035 * h, .04 * h); P.line(curve([[X_(-.08), y + .012 * h], [X_(0), y - .004 * h], [X_(.09), y + .016 * h]]), 1.25); }
+    else if (E === 'squint') P.line(curve([[X_(-.07), y - .04 * h], [X_(.05), y], [X_(-.06), y + .04 * h]]), 1.1);
+    else P.line(seg([X_(-.07), y], [X_(.07), y + .01 * h]), 1.1);
+  }
+  function browLift(expr) { return expr === 'meh' || expr === 'o' ? -.08 : expr === 'ask' ? -.12 : expr === 'focus' || expr === 'shout' ? .03 : expr === 'sleepy' ? .03 : 0; }
+  function mouthProfile(P, h, expr) {
+    const H = pts => S_(pts, h);
+    if (expr === 'grin') P.shape([blob(H([[.16, -.24], [.38, -.25], [.34, -.12], [.22, -.10]]))], '#ffffff', 1);
+    else if (expr === 'shout' || expr === 'o' || expr === 'ask') {
+      const mp = expr === 'shout' ? blob(H([[.18, -.25], [.38, -.26], [.36, -.08], [.24, -.06]])) : ell(.30 * h, -.17 * h, (expr === 'ask' ? .04 : .05) * h, (expr === 'ask' ? .05 : .065) * h, 0);
+      P.shape([mp], '#5b1020', 1);
+    } else if (expr === 'smile' || expr === 'happy' || expr === 'cool') P.line(curve(H([[.18, -.20], [.27, -.15], [.36, -.20]])), 1.1);
+    else if (expr === 'smug') P.line(curve(H([[.20, -.17], [.30, -.16], [.37, -.21]])), 1.1);
+    else if (expr === 'chew' || expr === 'chew2') { P.line(curve(H([[.21, -.18], [.26, -.15], [.31, -.19], [.36, -.16]])), 1.1); P.line(arcP(.13 * h, -.24 * h, .08 * h, -1.1, 1.1), .9); }
+    else if (expr === 'mm') { P.line(curve(H([[.21, -.18], [.30, -.17], [.36, -.19]])), 1.4); P.line(seg(H([[.35, -.215]])[0], H([[.375, -.18]])[0]), .9); }
+    else P.line(seg([.22 * h, -.17 * h], [.35 * h, -.18 * h]), 1.1);
+  }
+  function mouthFront(P, h, expr) {
+    const H = pts => S_(pts, h);
+    if (expr === 'grin') P.shape([blob(H([[-.13, -.25, 1], [.13, -.25, 1], [.08, -.12], [-.08, -.12]]))], '#ffffff', 1);
+    else if (expr === 'shout' || expr === 'o' || expr === 'ask') P.shape([expr === 'shout' ? blob(H([[-.12, -.26], [.12, -.26], [.08, -.07], [-.08, -.07]])) : ell(0, -.18 * h, (expr === 'ask' ? .045 : .055) * h, (expr === 'ask' ? .05 : .07) * h, 0)], '#5b1020', 1);
+    else if (expr === 'smile' || expr === 'happy' || expr === 'cool') P.line(curve(H([[-.11, -.21], [0, -.15], [.11, -.21]])), 1.1);
+    else if (expr === 'smug') P.line(curve(H([[-.09, -.18], [.02, -.17], [.11, -.22]])), 1.1);
+    else if (expr === 'chew' || expr === 'chew2') P.line(curve(H([[-.09, -.18], [-.03, -.15], [.03, -.19], [.09, -.16]])), 1.1);
+    else P.line(seg([-.07 * h, -.18 * h], [.07 * h, -.18 * h]), 1.1);
+  }
   function drawHead(P, g, ch, S, expr, o) {
+    const fv = headView(S, o);
+    if (fv > .01) return drawHeadFront(P, g, ch, S, expr, o, fv < .99);
     const h = ch.head, base = S.headBase, ang = S.headAng;
-    const f = ch.face || {}, hair = ch.hair || {}, acc = ch.acc || {};
+    const f = ch.face || {}, hair = ch.hair || {}, acc = ch.acc || {}, hat = ch.hat;
     g.save(); g.translate(base[0], base[1]); g.rotate(ang);
     const H = pts => S_(pts, h);
     // hair behind the head
-    if (hair.type === 'long') { P.set('hair'); P.ink(blob(H([[-.2, -.5], [-.30, -.94], [-.62, -.78], [-.64, -.2], [-.60, .5], [-.72, 1.3], [-.60, 1.9], [-.34, 1.7], [-.36, .9], [-.24, .2]]))); }
-    if (hair.type === 'puffs') { P.set('hair'); P.ink([circ(-.36 * h, -.98 * h, .30 * h), circ(.12 * h, -1.14 * h, .27 * h)]); }
+    P.set('hair');
+    if (hair.type === 'long') P.ink(blob(H([[-.2, -.5], [-.30, -.94], [-.62, -.78], [-.64, -.2], [-.60, .5], [-.72, 1.3], [-.60, 1.9], [-.34, 1.7], [-.36, .9], [-.24, .2]])));
+    if (hair.type === 'puffs') P.ink([circ(-.36 * h, -.98 * h, .30 * h), circ(.12 * h, -1.14 * h, .27 * h)]);
+    if (hair.type === 'afro') P.ink(circ(-.18 * h, -1.04 * h, .74 * h));
+    if (hair.type === 'bun') { P.shape([circ(-.36 * h, -1.02 * h, .25 * h)], hair.color, .5); P.line(arcP(-.36 * h, -1.02 * h, .14 * h, 2.4, 4.4), .8); }
     P.set('head');
     const head = blob(H(headShape(ch)));
     const nose = blob(H(NOSE[f.nose] || NOSE.long));
@@ -866,37 +934,14 @@
     P.line(curve(H([nz[nz.length - 2], nz[nz.length - 1], [.34, -.34]])), .9);
     if (ear) { P.shape([ear], ch.skin, 0); P.line(arcP(-.05 * h, -.44 * h, .07 * h, -1.2, 1.4, false), .9); }
     if (f.cheek) P.deco(gg => { gg.fillStyle = f.cheek; gg.fill(ell(.20 * h, -.30 * h, .08 * h, .05 * h, 0)); });
-    // eyes
-    const ey = [.22 * h, -.56 * h];
-    const blink = o.blink;
-    const E = blink ? 'shut' : ({ happy: 'arc', grin: 'arc', squint: 'squint', smug: 'lid', bored: 'lid', blank: 'dot', meh: 'lid', cool: 'dot', wink: 'arc', focus: 'squint' }[expr] || 'dot');
-    if (!(acc.glasses === 'sun')) {
-      if (E === 'dot') P.dot(ey[0], ey[1], .052 * h);
-      else if (E === 'arc') P.line(arcP(ey[0], ey[1] + .03 * h, .07 * h, Math.PI * 1.1, Math.PI * 1.9), 1.1);
-      else if (E === 'lid') { P.dot(ey[0] + .01 * h, ey[1] + .02 * h, .045 * h); P.line(seg([ey[0] - .08 * h, ey[1] - .01 * h], [ey[0] + .09 * h, ey[1] - .01 * h]), 1.1); }
-      else if (E === 'squint') P.line(curve([[ey[0] - .07 * h, ey[1] - .04 * h], [ey[0] + .05 * h, ey[1]], [ey[0] - .06 * h, ey[1] + .04 * h]]), 1.1);
-      else P.line(seg([ey[0] - .07 * h, ey[1]], [ey[0] + .07 * h, ey[1] + .01 * h]), 1.1);
+    const ey = [.22 * h, (f.eyeY || -.56) * h];
+    const E = o.blink ? 'shut' : (EYE[expr] || 'dot');
+    if (acc.glasses !== 'sun') {
+      drawEye(P, ey[0], ey[1], h, E, 1);
       if (f.lash) P.line(seg([ey[0] + .03 * h, ey[1] - .04 * h], [ey[0] + .10 * h, ey[1] - .09 * h]), .9);
     }
-    if (f.brow) {
-      const bl = expr === 'meh' || expr === 'o' ? -.08 : expr === 'focus' || expr === 'shout' ? .03 : 0;
-      P.line(curve(H([[.10, -.70 + bl], [.20, -.74 + bl], [.32, -.70 + bl * .4]])), f.brow > 1 ? 2.6 : 1.3);
-    }
-    // mouth
-    const m = [.30 * h, -.18 * h];
-    if (expr === 'grin' || expr === 'happy' && false) {
-      const mp = blob(H([[.16, -.24], [.38, -.25], [.34, -.12], [.22, -.10]]));
-      P.shape([mp], '#ffffff', 1);
-    } else if (expr === 'shout' || expr === 'o') {
-      const mp = expr === 'o' ? ell(.30 * h, -.17 * h, .05 * h, .06 * h, 0) : blob(H([[.18, -.25], [.38, -.26], [.36, -.08], [.24, -.06]]));
-      P.shape([mp], '#5b1020', 1);
-    } else if (expr === 'smile' || expr === 'happy' || expr === 'cool') {
-      P.line(curve(H([[.18, -.20], [.27, -.15], [.36, -.20]])), 1.1);
-    } else if (expr === 'smug') {
-      P.line(curve(H([[.20, -.17], [.30, -.16], [.37, -.21]])), 1.1);
-    } else {
-      P.line(seg([.22 * h, -.17 * h], [.35 * h, -.18 * h]), 1.1);
-    }
+    if (f.brow) { const bl = browLift(expr); P.line(curve(H([[.10, -.70 + bl], [.20, -.74 + bl], [.32, -.70 + bl * .4]])), f.brow > 1 ? 2.6 : 1.3); }
+    P.set('mouth'); mouthProfile(P, h, expr); P.set('face');
     if (f.lips && expr !== 'shout' && expr !== 'o' && expr !== 'grin') P.deco(gg => { gg.fillStyle = f.lips; gg.fill(blob(H([[.24, -.20], [.37, -.22], [.36, -.15], [.26, -.14]]))); });
     // hair on top
     P.set('hair');
@@ -910,11 +955,36 @@
       P.hl(arcP(-.02 * h, -.62 * h, .32 * h, -2.2, -1.5), 1.2);
     }
     else if (HT === 'puffs') P.ink(blob(H([[-.42, -.50], [-.38, -.88], [.06, -1.04], [.34, -.88], [.34, -.78], [.04, -.80], [-.24, -.62]])));
+    else if (HT === 'curls') P.ink([circ(-.40 * h, -.36 * h, .11 * h), circ(-.47 * h, -.52 * h, .12 * h), circ(-.35 * h, -.23 * h, .09 * h), circ(-.45 * h, -.68 * h, .11 * h), circ(-.30 * h, -.78 * h, .1 * h)]);
+    else if (HT === 'bun') { P.shape([blob(H([[-.44, -.34], [-.48, -.70], [-.30, -.98], [.04, -1.06], [.30, -.94], [.40, -.76], [.24, -.78], [.04, -.72], [-.14, -.58], [-.24, -.36]]))], hair.color, .5); P.line(curve(H([[.22, -.88], [-.06, -.94], [-.30, -.82]])), .8); }
+    else if (HT === 'afro') P.ink(blob(H([[-.40, -.40], [-.42, -.84], [-.14, -1.0], [.22, -.96], [.38, -.80], [.18, -.80], [-.02, -.68], [-.22, -.44]])));
+    else if (HT === 'mop') P.ink(blob(H([[-.44, -.34], [-.50, -.80], [-.26, -1.08], [.12, -1.12], [.42, -.98], [.56, -.70], [.48, -.50, 1], [.38, -.60], [.30, -.50, 1], [.20, -.64], [.02, -.64], [-.20, -.40]])));
     if (f.tache) P.ink(blob(H([[.24, -.28], [.50, -.30], [.50, -.20], [.40, -.22], [.26, -.20]])));
     if (acc.earring) P.dot(-.04 * h, -.30 * h, .045 * h, PAL.yellow);
-    // accessories
+    if (acc.hoops) { P.set('face'); P.line(circ(-.05 * h, -.19 * h, .10 * h), 2.4, acc.hoops); }
+    // hats
+    if (hat) {
+      P.set('hat');
+      if (hat.type === 'bucket') {
+        const crown = blob(H([[-.46, -.64], [-.42, -1.06], [-.04, -1.18], [.32, -1.08], [.40, -.70]]));
+        const brim = blob(H([[-.72, -.52], [-.54, -.70], [0, -.76], [.50, -.74], [.84, -.58], [.78, -.48], [.36, -.62], [-.30, -.60], [-.66, -.44]]));
+        P.shape([crown, brim], hat.color, 0);
+        P.line(curve(H([[-.44, -.76], [0, -.80], [.38, -.78]])), .9);
+        P.line(curve(H([[-.60, -.55], [0, -.68], [.68, -.59]])), .7);
+      } else if (hat.type === 'bobble') {
+        g.save(); g.translate(0, -.1 * h);   // worn above the eyes
+        const dome = blob(H([[-.50, -.58], [-.48, -.96], [-.16, -1.14], [.22, -1.08], [.44, -.84], [.46, -.58]]));
+        const band = blob(H([[-.53, -.48, 1], [.49, -.52, 1], [.48, -.70, 1], [-.52, -.68, 1]]));
+        P.shape([dome, band], hat.color, 0);
+        P.line(curve(H([[-.52, -.68], [0, -.72], [.48, -.70]])), .9);
+        for (let i = 0; i < 6; i++) { const x = -.42 + i * .17; P.line(seg(H([[x, -.53]])[0], H([[x + .01, -.65]])[0]), .7); }
+        P.shape([circ(-.12 * h, -1.22 * h, .17 * h)], hat.pom || '#fff', .5);
+        P.line(curve(H([[-.20, -1.24], [-.12, -1.18], [-.04, -1.25]])), .7);
+        g.restore();
+      }
+    }
     if (acc.cap) {
-      P.set('hair');
+      P.set('hat');
       const back = acc.capBack ? -1 : 1;
       const crown = blob(H([[-.46, -.68], [-.40, -1.0], [.02, -1.13], [.34, -1.0], [.42, -.72]]));
       const brim = blob(H([[.30 * back, -.70], [.86 * back, -.70], [.84 * back, -.62], [.30 * back, -.60]]));
@@ -931,8 +1001,78 @@
     } else if (acc.glasses === 'round') {
       P.set('face');
       P.line(circ(.25 * h, -.55 * h, .12 * h), 1.2); P.line(seg(H([[.13, -.56]])[0], H([[-.10, -.52]])[0]), 1.2);
+    } else if (acc.glasses === 'huge') {
+      P.set('face');
+      P.line(circ(.25 * h, -.54 * h, .21 * h), 1.9); P.line(seg(H([[.04, -.58]])[0], H([[-.12, -.50]])[0]), 1.5);
+      P.hl(arcP(.25 * h, -.54 * h, .15 * h, -2.5, -1.9), 1.2);
     }
     g.restore();
+  }
+  // the head turned to camera (or, with smear, the one in-between drawing: stretched, speed lines)
+  function drawHeadFront(P, g, ch, S, expr, o, smear) {
+    const h = ch.head, f = ch.face || {}, hair = ch.hair || {}, acc = ch.acc || {}, hat = ch.hat;
+    const fw = (f.fw || 1) * (ch.id === 'mo' ? 1.06 : 1);
+    const H = pts => pts.map(q => [q[0] * fw * h, q[1] * h, q[2]]);
+    g.save(); g.translate(S.headBase[0], S.headBase[1]); g.rotate(S.headAng * .6); g.translate(-.02 * h, 0);
+    if (smear) { g.translate(.12 * h, 0); g.scale(1.3, .94); }
+    const E = smear ? 'line' : (o.blink ? 'shut' : (EYE[expr] || 'dot'));
+    const ex = .15 * h * fw, ey = (f.eyeY || -.54) * h;
+    P.set('hair');
+    if (hair.type === 'afro') P.ink(circ(0, -1.0 * h, .76 * h));
+    if (hair.type === 'bun') P.shape([circ(0, -1.16 * h, .22 * h)], hair.color, .5);
+    if (hair.type === 'puffs') P.ink([circ(-.40 * fw * h, -.98 * h, .27 * h), circ(.40 * fw * h, -.98 * h, .27 * h)]);
+    P.set('head');
+    const head = blob(H([[-.30, .02], [-.40, -.24], [-.43, -.60], [-.32, -.92], [0, -1.03], [.32, -.92], [.43, -.60], [.40, -.24], [.30, .02], [0, .10]]));
+    const ears = f.ear ? [ell(-.43 * fw * h, -.44 * h, .09 * h, .13 * h, 0), ell(.43 * fw * h, -.44 * h, .09 * h, .13 * h, 0)] : [];
+    P.shape([head].concat(ears), ch.skin, 0);
+    P.set('face');
+    if (f.ear) { P.line(arcP(-.43 * fw * h, -.44 * h, .05 * h, 1.8, 4.5), .8); P.line(arcP(.43 * fw * h, -.44 * h, .05 * h, -1.4, 1.4), .8); }
+    if (f.cheek) P.deco(gg => { gg.fillStyle = f.cheek; gg.fill(ell(-.25 * fw * h, -.30 * h, .07 * h, .045 * h, 0)); gg.fill(ell(.25 * fw * h, -.30 * h, .07 * h, .045 * h, 0)); });
+    if (acc.glasses !== 'sun') for (const sx of [-1, 1]) drawEye(P, sx * ex, ey, h, E, sx);
+    if (f.brow) { const bl = browLift(expr) * h; for (const sx of [-1, 1]) P.line(curve([[sx * (ex - .07 * h), ey - .14 * h + bl], [sx * ex, ey - .18 * h + bl], [sx * (ex + .08 * h), ey - .15 * h + bl * .4]]), f.brow > 1 ? 2.6 : 1.3); }
+    if (f.nose === 'big' || f.nose === 'bulb') { P.shape([ell(0, -.33 * h, .1 * h, .085 * h, 0)], ch.skin, 0); P.line(arcP(0, -.33 * h, .1 * h, .35, Math.PI - .35), 1); }
+    else if (f.nose === 'button') P.line(arcP(0, -.36 * h, .045 * h, .3, Math.PI - .3), 1);
+    else P.line(curve([[.02 * h, -.50 * h], [.06 * h, -.36 * h], [-.03 * h, -.32 * h]]), 1);
+    P.set('mouth'); mouthFront(P, h, smear ? 'o' : expr); P.set('face');
+    if (f.tache) P.ink(blob(H([[-.20, -.24], [-.04, -.30], [0, -.27], [.04, -.30], [.20, -.24], [.16, -.19], [0, -.23], [-.16, -.19]])));
+    if (acc.glasses === 'round' || acc.glasses === 'huge') {
+      const r = (acc.glasses === 'huge' ? .2 : .12) * h, w = acc.glasses === 'huge' ? 1.8 : 1.2;
+      for (const sx of [-1, 1]) { P.line(circ(sx * ex, ey, r), w); P.line(seg([sx * (ex + r), ey - .02 * h], [sx * .43 * fw * h, ey + .04 * h]), w * .8); P.hl(arcP(sx * ex, ey, r * .7, -2.4, -1.8), 1.1); }
+      P.line(curve([[-ex + r, ey], [0, ey - .04 * h], [ex - r, ey]]), w);
+    } else if (acc.glasses === 'sun') { P.ink([ell(-ex, ey, .14 * h, .1 * h, 0), ell(ex, ey, .14 * h, .1 * h, 0)]); P.line(seg([-ex + .1 * h, ey - .03 * h], [ex - .1 * h, ey - .03 * h]), 1.4); }
+    if (acc.hoops) for (const sx of [-1, 1]) P.line(circ(sx * .45 * fw * h, -.22 * h, .1 * h), 2.4, acc.hoops);
+    P.set('hair');
+    const T = hair.type;
+    if (T === 'curls') P.ink([-1, 1].reduce((a, sx) => a.concat([circ(sx * .42 * fw * h, -.52 * h, .1 * h), circ(sx * .44 * fw * h, -.67 * h, .11 * h), circ(sx * .38 * fw * h, -.38 * h, .08 * h)]), []));
+    else if (T === 'bob') P.ink([blob(H([[-.48, -.08], [-.52, -.56], [-.42, -.80], [-.22, -.72], [-.30, -.30], [-.34, -.08]])), blob(H([[.48, -.08], [.52, -.56], [.42, -.80], [.22, -.72], [.30, -.30], [.34, -.08]])), blob(H([[-.40, -.72], [0, -.84], [.40, -.72], [.30, -.62], [.10, -.66], [-.10, -.60], [-.30, -.64]]))]);
+    else if (T === 'bun') { P.shape([blob(H([[-.44, -.46], [-.44, -.80], [-.26, -1.0], [0, -1.06], [.26, -1.0], [.44, -.80], [.44, -.46], [.36, -.64], [.14, -.76], [0, -.70], [-.14, -.76], [-.36, -.64]]))], hair.color, .5); P.line(seg([0, -.78 * h], [0, -.98 * h]), .8); }
+    else if (T === 'afro') P.ink(blob(H([[-.42, -.56], [-.40, -.86], [-.20, -.98], [0, -1.0], [.20, -.98], [.40, -.86], [.42, -.56], [.30, -.70], [0, -.78], [-.30, -.70]])));
+    else if (T === 'bald') { for (const sx of [-1, 1]) P.ink(blob(H([[sx * .44, -.28], [sx * .47, -.56], [sx * .40, -.68], [sx * .35, -.58], [sx * .40, -.32]]))); P.hl(arcP(0, -.70 * h, .30 * h, -2.4, -1.7), 1.2); }
+    else if (T === 'mop') P.ink(blob(H([[-.46, -.36], [-.50, -.78], [-.32, -1.06], [0, -1.12], [.32, -1.06], [.50, -.78], [.46, -.36], [.40, -.50], [.28, -.48, 1], [.20, -.58], [.08, -.48, 1], [-.02, -.60], [-.14, -.48, 1], [-.24, -.58], [-.36, -.46, 1], [-.42, -.50]])));
+    else if (T === 'puffs') P.ink(blob(H([[-.42, -.56], [-.36, -.88], [0, -.98], [.36, -.88], [.42, -.56], [.30, -.72], [0, -.80], [-.30, -.72]])));
+    else if (T && T !== 'none') P.ink(blob(H([[-.44, -.50], [-.38, -.90], [0, -1.06], [.38, -.90], [.44, -.50], [.30, -.70], [0, -.80], [-.30, -.70]])));
+    if (hat) {
+      P.set('hat');
+      if (hat.type === 'bucket') {
+        P.shape([blob(H([[-.40, -.70], [-.36, -1.08], [0, -1.17], [.36, -1.08], [.40, -.70]])), blob(H([[-.72, -.64], [-.46, -.78], [0, -.81], [.46, -.78], [.72, -.64], [.62, -.56], [0, -.62], [-.62, -.56]]))], hat.color, 0);
+        P.line(curve(H([[-.38, -.79], [0, -.83], [.38, -.79]])), .9);
+        P.line(curve(H([[-.58, -.62], [0, -.68], [.58, -.62]])), .7);
+      } else if (hat.type === 'bobble') {
+        g.save(); g.translate(0, -.12 * h);
+        P.shape([blob(H([[-.47, -.62], [-.44, -.96], [-.20, -1.12], [0, -1.15], [.20, -1.12], [.44, -.96], [.47, -.62]])), blob(H([[-.50, -.50, 1], [.50, -.50, 1], [.50, -.70, 1], [-.50, -.70, 1]]))], hat.color, 0);
+        P.line(curve(H([[-.50, -.70], [0, -.72], [.50, -.70]])), .9);
+        for (let i = 0; i < 7; i++) { const x = -.42 + i * .14; P.line(seg([x * fw * h, -.53 * h], [x * fw * h, -.67 * h]), .7); }
+        P.shape([circ(0, -1.24 * h, .17 * h)], hat.pom || '#fff', .5);
+        g.restore();
+      }
+    }
+    g.restore();
+    if (smear) {
+      g.save(); g.translate(S.headBase[0], S.headBase[1]); g.rotate(S.headAng * .6);
+      P.set('face');
+      for (let i = 0; i < 3; i++) { const y = (-.30 - i * .26) * h; P.line(seg([.66 * h, y], [(1.02 - i * .1) * h, y]), 1.1); }
+      g.restore();
+    }
   }
 
   // ------------------------------------------------------------------ the figure
@@ -944,7 +1084,7 @@
       const ex = new Set(a.replace(/^allbut[: ]*/i, '').split(/[ ,+]+/).filter(Boolean).map(k => k.toLowerCase()));
       return { has: q => !ex.has(q), except: true };
     }
-    const AL = { legs: ['legB', 'legF', 'hips'], arms: ['armB', 'armF'], hand: ['handF'], hands: ['handB', 'handF'], shoes: ['shoeB', 'shoeF'],
+    const AL = { legs: ['legB', 'legF', 'hips', 'shoeB', 'shoeF'], arms: ['armB', 'armF'], hand: ['handF'], hands: ['handB', 'handF'], shoes: ['shoeB', 'shoeF'],
       body: ['torso', 'neck', 'armB', 'armF', 'legB', 'legF', 'hips', 'handB', 'handF', 'collar', 'hood'], head: ['head', 'hair', 'face', 'hat', 'mouth'], top: ['torso', 'collar', 'hood'] };
     const s = new Set(); (Array.isArray(a) ? a : String(a).split(/[ ,]+/)).forEach(k => (AL[k] || [k]).forEach(x => s.add(x)));
     return s;
@@ -977,31 +1117,49 @@
     const pn = POSES[o.pose] ? o.pose : 'stand';
     let p = ch.over && ch.over[pn] ? merge(pk.key, ch.over[pn]) : pk.key;
     if (o.mod) p = merge(p, o.mod);
-    const scale = o.scale == null ? 1 : o.scale, facing = (o.facing || 1) < 0 ? -1 : 1;
+    const scale = o.scale == null ? 1 : o.scale;
+    let facing = (o.facing || 1) < 0 ? -1 : 1, ox = o.x || 0, oy = o.y || 0;
     const fr = o.t != null ? Math.floor(o.t * 12 + 1e-6) + (o.offset || 0) : 0;
     const expr = o.expr || p.expr || ch.expr || 'neutral';
     const blink = o.t != null && ((fr + ch.seed * 7) % 43 === 0);
     // scene geometry, in the figure's own units
     const env = {};
     if (p.seat) {
-      env.seatH = typeof o.seat === 'number' ? o.seat / scale : ch.leg * .48 + ch.ankle - ch.legW.thigh * .5;
+      // seat: a height in px above y, or a seat-top anchor {x, y, floor?, facing?} (e.g. a POPW dining seat):
+      // then the pelvis sits on (x, y), the feet go to the floor and dangle if they cannot reach it
+      const st = o.seat;
+      if (isObj(st)) {
+        if (o.facing == null && st.facing) facing = st.facing < 0 ? -1 : 1;
+        if (o.y == null) oy = st.floor != null ? st.floor : st.y + (ch.leg * .48 + ch.ankle - ch.legW.thigh * .5) * scale;
+        if (o.x == null) ox = st.x + .06 * ch.leg * scale * facing;
+        env.seatH = (oy - st.y) / scale;
+      } else env.seatH = typeof st === 'number' ? st / scale : ch.leg * .48 + ch.ankle - ch.legW.thigh * .5;
+      // table: { top: canvas y of the top } | { h: height px above y } | a POPW table anchor { y: front edge, back };
+      //        dx = px from the seat point to where the forearms start
       const tb = o.table || {};
-      env.tableH = tb.y != null ? tb.y / scale : env.seatH + ch.torso * .5 + 12;
-      env.tableX = tb.x != null ? tb.x / scale : ch.leg * .3;
+      const top = tb.top != null ? tb.top : tb.back != null ? tb.back + (tb.y - tb.back) * .45 : null;
+      env.tableH = top != null ? (oy - top) / scale : tb.h != null ? tb.h / scale : env.seatH + ch.torso * .5 + 12;
+      env.tableBack = tb.back != null ? (oy - tb.back) / scale : env.tableH + 4;   // where the 'table' layer's clip starts
+      env.tableX = tb.dx != null ? tb.dx / scale : (tb.back != null ? ch.leg * .04 : ch.leg * .3);
+      // depth: x foreshortening of thighs and table reach. A POPW far-side table (it has .back) runs toward camera.
+      env.depth = tb.depth != null ? tb.depth : o.depth != null ? o.depth : tb.back != null ? .5 : 1;
     }
-    const toLocal = c => [(c[0] - (o.x || 0)) / (scale * facing), (c[1] - (o.y || 0)) / scale];
+    const toLocal = c => [(c[0] - ox) / (scale * facing), (c[1] - oy) / scale];
     if (o.reachF) env.reachF = toLocal(o.reachF);
     if (o.reachB) env.reachB = toLocal(o.reachB);
     g.save();
-    g.translate(o.x || 0, o.y || 0);
+    g.translate(ox, oy);
     g.scale(scale * facing, scale);
     if (p.air) g.translate(0, -p.air * ch.leg);
     if (p.sq) { const py = p.seat ? -env.seatH : 0; g.translate(0, py); g.scale(p.sq[0], p.sq[1]); g.translate(0, -py); }
     const lw = (o.lw || 2.6 * Math.pow(scale, .6)) / scale;
-    const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer);
+    const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer, o.absentFill);
     const S = skeleton(ch, p, env);
+    const tclip = o.layer === 'table';
+    if (tclip) { g.save(); g.beginPath(); g.rect(-1e4, env.tableH != null ? -env.tableBack : 1e4, 2e4, 2e4); g.clip(); }
     const info = drawPerson(P, g, ch, S, p, expr, Object.assign({}, o, { blink, fr }));
     P.end();
+    if (tclip) g.restore();
     const M = g.getTransform();
     const tp = q => { const r = M.transformPoint(new DOMPoint(q[0], q[1])); return [r.x, r.y]; };
     const front = headView(S, o) > .01;
@@ -1009,7 +1167,7 @@
       handB: tp(info.handB || S.aB.wr), handF: tp(info.handF || S.aF.wr), footB: tp(S.lB.ank), footF: tp(S.lF.ank), hip: tp(S.root), chest: tp(S.chest), drawing: pk.i, drawings: pk.n };
     out.mouth = tp(front ? add(S.headBase, rot([-.02 * ch.head, -.18 * ch.head], S.headAng * .6)) : S.hp(.32, -.18));
     if (P.extra.fork) out.fork = tp(P.extra.fork);
-    if (p.seat) { out.seat = tp([0, -env.seatH]); out.table = tp([env.tableX, -env.tableH]); }
+    if (p.seat) { out.seat = tp([S.root[0], -env.seatH]); out.table = tp([env.tableX, -env.tableH]); }
     out.top = out.head[1];
     g.restore();
     return out;
@@ -1067,8 +1225,10 @@
     const bot = ch.bottom || { type: 'bare' }, type = bot.type;
     const lwf = legWF(ch);
     const wide = type === 'wide';
+    const crop = wide ? (bot.crop || 0) : 0;
+    const lc = bot.lines || INK;                                   // detail lines on dark trousers are white
     const tw = bot.w ? wkeys([[0, bot.w[0]], [.5, bot.w[1]], [.88, bot.w[2]], [1, bot.w[2] * 1.02]]) : null;
-    const nd = {}, skn = {};
+    const nd = {};
     for (const s of order) {
       const Lg = S['l' + s], q = Lg.q || {};
       nd[s] = noodle(Lg.hip, Lg.knee, Lg.ank, q.r == null ? (wide ? .5 : .78) : q.r, q.c || 0);
@@ -1082,46 +1242,46 @@
       pelvis = blob(torsoPts(S, [[-.24, b.hip + e - 6], [-.06, b.hip + e], [.08, b.hip + e - 1], [.17, b.waist + e, 1]], ch));
     }
     const legCol = type === 'tights' ? (bot.color || INK) : ch.skin;
+    const socks = s => {
+      if (!ch.socks) return;
+      const so = skin(nd[s], u => lwf(u) * 1.12, 1 - ch.socks.h, 1, 'flat', 'round');
+      P.shape([so.path], ch.socks.color, 0);
+      P.line(across(so, .02, 0), .9);
+      if (ch.socks.stripe) P.line(across(so, .22, 0), 2.2, ch.socks.stripe);
+    };
+    const shoe = s => { const Lg = S['l' + s]; P.set('shoe' + s); if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, ch, Lg.ank, Lg.a, {}); };
     for (const s of order) {
       const isNear = s === near, Lg = S['l' + s], part = 'leg' + s;
+      const other = isNear ? farKnee : nearKnee;
       const sm = smears.find(z => z.limb === 'l' + s);
       if (sm && !P.skip) drawLimbSmear(P, g, ch, S, 'l' + s, sm, wide ? bot.color : legCol, wide ? bot.w[2] * .8 : ch.legW.ankle * 2.2);
       if (wide) {
-        P.set('shoe' + s); drawShoe(P, g, ch, Lg.ank, Lg.a, {}); // trousers fall over the shoe
+        if (crop) { P.set(part); P.shape([skin(nd[s], lwf, .45, 1, 'flat', 'round').path], ch.skin, 0); socks(s); }
+        shoe(s); // trousers fall over the shoe
         P.set(part);
-        const sk = skin(nd[s], tw, 0, 1, 'round', 'flat', ch.ankle * .72);
+        const sk = skin(nd[s], tw, 0, crop || 1, 'round', 'flat', crop ? 0 : ch.ankle * .72);
         P.shape(isNear && pelvis ? [sk.path, pelvis] : [sk.path], bot.color, 0);
-        // lines: inner edge, crease, hem/cuff, knee folds
-        const other = isNear ? farKnee : nearKnee;
-        const side = sideToward(sk, other);
-        if (isNear) P.line(edge(sk, side, .16, .97, 0), 1);
-        const opp = side === 'L' ? 'R' : 'L';
-        const cr = edge(sk, opp, .58, .9, bot.w[1] * .36); if (cr) P.line(cr, .9);
-        if (bot.cuff) { P.line(across(sk, .90, 3), 1); }
-        else P.line(across(sk, .985, 2), .9);
+        const side = sideToward(sk, other), opp = side === 'L' ? 'R' : 'L';
+        if (isNear) P.line(edge(sk, side, .16, .97, 0), 1, lc);
+        const cr = edge(sk, opp, .58, .9, bot.w[1] * .36); if (cr) P.line(cr, .9, lc);
+        if (bot.gather) {
+          const cb = skin(nd[s], () => ch.legW.ankle * 2.3, crop - .07, crop, 'flat', 'flat');
+          P.shape([cb.path], bot.color, 0); P.line(across(cb, 0, 0), .9, lc);
+        } else if (bot.cuff) P.line(across(sk, crop ? .94 : .90, 3), 1, lc);
+        else P.line(across(sk, .985, 2), .9, lc);
+        if (bot.stripe) { const e1 = bot.gather ? .88 : .97; P.line(edge(sk, opp, .05, e1, 6), 1.7, bot.stripe); P.line(edge(sk, opp, .05, e1, 12), 1.7, bot.stripe); }
         if (nd[s].bend > .45) { const kn = nAt(nd[s], .5); const n = perp(kn.t); const sgn = dot(n, sub(nd[s].K, lerp2(nd[s].S, nd[s].E, .5))) > 0 ? -1 : 1;
-          for (let i = 0; i < 2; i++) { const c = add(kn.p, mul(n, sgn * bot.w[1] * (.12 + i * .16))); P.line(curve([add(c, mul(kn.t, -10)), add(c, mul(n, sgn * 4)), add(c, mul(kn.t, 10))]), .9); } }
+          for (let i = 0; i < 2; i++) { const c = add(kn.p, mul(n, sgn * bot.w[1] * (.12 + i * .16))); P.line(curve([add(c, mul(kn.t, -10)), add(c, mul(n, sgn * 4)), add(c, mul(kn.t, 10))]), .9, lc); } }
         if (bot.shine) P.hl(edge(sk, opp, .22, .34, 7), 1.3);
       } else {
         P.set(part);
         const sk = skin(nd[s], lwf, 0, 1, 'round', 'round');
         P.shape(isNear && pelvis ? [sk.path, pelvis] : [sk.path], legCol, 0);
-        const other = isNear ? farKnee : nearKnee;
         const side = sideToward(sk, other);
         if (isNear) P.line(edge(sk, side, .04, .42, 0), 1);
-        if (type === 'bare' && !isNear) { /* far leg: knee line */ }
-        // sheen on bare skin
-        if (bot.shine || type === 'bare') { const opp = side === 'L' ? 'R' : 'L'; P.hl(edge(sk, opp, .62, .74, ch.legW.calf * .22), 1.2); P.hl(edge(sk, opp, .16, .24, ch.legW.thigh * .2), 1.2); }
+        if (bot.shine || type === 'bare' || type === 'shorts' || type === 'skirt') { const opp = side === 'L' ? 'R' : 'L'; P.hl(edge(sk, opp, .62, .74, ch.legW.calf * .22), 1.2); P.hl(edge(sk, opp, .16, .24, ch.legW.thigh * .2), 1.2); }
         if (type === 'tights') { const opp = side === 'L' ? 'R' : 'L'; P.hl(edge(sk, opp, .58, .70, ch.legW.calf * .2), 1.1, 'rgba(255,255,255,.55)'); }
-        // socks
-        if (ch.socks) {
-          const sw = wkeys([[0, ch.legW.ankle * 1.25], [1, ch.legW.ankle * 1.3]]);
-          const so = skin(nd[s], u => lwf(u) * 1.12, 1 - ch.socks.h, 1, 'flat', 'round');
-          P.shape([so.path], ch.socks.color, 0);
-          P.line(across(so, .02, 0), .9);
-          if (ch.socks.stripe) P.line(across(so, .22, 0), 2.2, ch.socks.stripe);
-        }
-        // shorts
+        socks(s);
         if (type === 'shorts') {
           P.set('hips');
           const sw = wkeys([[0, bot.w], [1, bot.w * 1.06]]);
@@ -1131,19 +1291,52 @@
           if (bot.stripe) P.line(edge(sh, sideToward(sh, other) === 'L' ? 'R' : 'L', .1, .9, 5), 2.2, bot.stripe);
           if (isNear) P.line(edge(sh, sideToward(sh, other), .3, .95, 0), 1);
         }
-        P.set('shoe' + s); drawShoe(P, g, ch, Lg.ank, Lg.a, {});
+        shoe(s);
       }
-      // shoe part label is used for absence of shoes (drawn inside drawShoe under current part)
     }
+    if (type === 'skirt') drawSkirt(P, ch, S, nd, order, bot);
     // waistband, pocket, belt
     if (wide || type === 'shorts') {
       P.set('hips');
       const b = ch.body, e = 10;
-      P.line(curve([atS(S, .15, -(b.waist + e) * (1 - .38 * S.turn)), atS(S, .13, 0), atS(S, .15, (b.waist + e) * (1 - .2 * S.turn))]), .9);
+      P.line(curve([atS(S, .15, -(b.waist + e) * (1 - .38 * S.turn)), atS(S, .13, 0), atS(S, .15, (b.waist + e) * (1 - .2 * S.turn))]), .9, lc);
       if (bot.belt) P.line(curve([atS(S, .12, -(b.waist + e) * (1 - .38 * S.turn)), atS(S, .10, 0), atS(S, .12, (b.waist + e) * (1 - .2 * S.turn))]), 3, bot.belt);
       const pw = (b.hip + e) * (1 - .2 * S.turn);
-      P.line(curve([atS(S, .12, pw * .5), atS(S, .0, pw * .72), atS(S, -.06, pw * .98)]), .9);
+      P.line(curve([atS(S, .12, pw * .5), atS(S, .0, pw * .72), atS(S, -.06, pw * .98)]), .9, lc);
     }
+  }
+  function convexHull(pts) {
+    const Q = pts.map(q => [q[0], q[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of Q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = Q.length - 1; i >= 0; i--) { const q = Q[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    up.pop(); lo.pop();
+    const h = lo.concat(up), out = [];
+    for (const q of h) if (!out.length || dist(out[out.length - 1], q) > 7) out.push(q);
+    return out;
+  }
+  // an A-line skirt: the hull of the waist, hips and both thighs down to the hem (works standing and seated)
+  function drawSkirt(P, ch, S, nd, order, bot) {
+    P.set('hips');
+    const b = ch.body, hem = bot.hem || .55, pts = [], kB = 1 - .38 * S.turn, kF = 1 - .2 * S.turn;
+    for (const s of order) { const sk = skin(nd[s], wkeys([[0, ch.legW.thigh + 22], [hem, ch.legW.thigh + 40]]), 0, hem, 'flat', 'flat'); pts.push(...sk.L, ...sk.R); }
+    pts.push(atS(S, .26, -(b.waist + 2) * kB), atS(S, .26, (b.waist + 2) * kF), atS(S, .02, -(b.hip + 8) * kB), atS(S, .02, (b.hip + 8) * kF));
+    const sp = blob(convexHull(pts), null, .5);
+    P.shape(sp, bot.color, 0);
+    for (const s of order) { const e = nAt(nd[s], hem * .92).p; P.line(curve([lerp2(S.root, e, .5), lerp2(S.root, e, .88)]), .9); }
+  }
+  // a wellington boot: shaft over the shin and the foot as one shape, tread sole
+  function drawWelly(P, g, ch, nd, Lg) {
+    const sh = ch.shoes, k = ch.shoe, G = ch.ankle, u0 = 1 - (sh.h || .4);
+    const shaft = skin(nd, wkeys([[u0, ch.legW.calf * 1.6], [1, ch.legW.ankle * 2.3]]), u0, 1, 'flat', 'flat');
+    const m = new DOMMatrix().translate(Lg.ank[0], Lg.ank[1]).rotate(Lg.a / D2R);
+    const foot = new Path2D(); foot.addPath(blob([[-.30 * k, G, 1], [-.32 * k, -.06 * k], [-.20 * k, -.22 * k], [.14 * k, -.20 * k], [.46 * k, G - .27 * k], [.70 * k, G - .17 * k], [.76 * k, G, 1]]), m);
+    P.shape([shaft.path, foot], sh.color, 1);
+    const sole = new Path2D(); sole.addPath(blob([[-.32 * k, G - .08 * k, 1], [.76 * k, G - .08 * k, 1], [.78 * k, G, 1], [-.32 * k, G, 1]]), m);
+    P.ink([sole], sh.sole || INK);
+    P.line(across(shaft, 0, -4), 1); P.line(across(shaft, .14, 0), .8);
+    P.hl(edge(shaft, 'L', .25, .7, 6), 1.3);
   }
 
   // ------------------------------------------------------------------ torso + tops
@@ -1203,6 +1396,66 @@
       const pw = (b.waist + e) * .55;
       P.line(blob([atS(S, .32, -pw), atS(S, .32, pw), atS(S, lo + .22, pw * 1.15, 1), atS(S, lo + .22, -pw * 1.15, 1)]), .9);
       P.line(seg(atS(S, 1.0, -6), atS(S, .74, -8)), 1.4, '#ffffff'); P.line(seg(atS(S, 1.0, 6), atS(S, .76, 10)), 1.4, '#ffffff');
+    } else if (top.type === 'cardigan') {
+      const e = top.ease || 24, lo = top.hem == null ? -.16 : top.hem;
+      const rows = [[lo, b.hip + e, 1, belly * .9], [lo + .22, b.hip + e - 2, 0, belly], [.45, b.waist + e, 0, belly * 1.1], [.76, b.chest + e, 0, bust], [.94, b.sh + e * .6], [1.02, b.sh * .74], [1.05, ch.neckW * .6]];
+      const cp = blob(torsoPts(S, rows, ch));
+      P.shape(cp, top.color, 0);
+      // the V shows what is underneath; front edge, big buttons, rib hem, patch pocket
+      const off = b.sh * .5 * S.turn, vb = .5;
+      const V = [atS(S, 1.045, -ch.neckW * .62), atS(S, 1.045, ch.neckW * .62 + off * .4), atS(S, vb, off + belly * .6 + bust * .4)];
+      P.shape(blob([[V[0][0], V[0][1], 1], [V[1][0], V[1][1], 1], [V[2][0], V[2][1], 1]]), top.inner || PAL.cream, 0);
+      P.line(curve([V[0], V[2]]), .9); P.line(curve([V[1], V[2]]), .9);
+      P.line(curve([V[2], atS(S, .2, off + belly * .9), atS(S, lo + .02, off + belly * .6)]), .9);
+      const nb = 3; for (let i = 0; i < nb; i++) { const sb = vb - .08 - i * (vb - .02 - lo - .12) / (nb - .5); P.shape(circ(...atS(S, sb, off + 6 + belly * .7), Math.max(3.5, b.sh * .09)), top.buttons || '#ffffff', .45); }
+      const hw = b.hip + e;
+      P.line(curve([atS(S, lo + .08, -hw * (1 - .38 * S.turn)), atS(S, lo + .065, 0), atS(S, lo + .08, hw * (1 - .2 * S.turn))]), .9);
+      for (let i = -2; i <= 2; i++) { const x = i * hw * .32 + off * .3; P.line(seg(atS(S, lo + .015, x), atS(S, lo + .065, x)), .7); }
+      if (top.pocket) { const px = off + hw * .38, pw = hw * .3; P.line(poly([atS(S, .28, px - pw * .5), atS(S, .06, px - pw * .5), atS(S, .06, px + pw * .5), atS(S, .28, px + pw * .5)]), .9); }
+    } else if (top.type === 'boiler') {
+      const e = top.ease || 16;
+      const rows = [[-.22, b.hip + e + 4, 1], [.14, b.waist + e], [.5, b.waist + e + 2], [.8, b.chest + e, 0, bust], [.95, b.sh + e * .5], [1.02, b.sh * .66], [1.05, ch.neckW * .62]];
+      const bp = blob(torsoPts(S, rows, ch));
+      P.shape(bp, top.color, 0);
+      const off = b.sh * .5 * S.turn, bw = b.waist + e;
+      // self belt, zip, chest pocket, pointed collar
+      P.shape(blob(torsoPts(S, [[.13, bw + 1, 1], [.21, bw + 1, 1]], ch)), shade(top.color, -.14), 0);
+      P.line(curve([atS(S, .17, off - 2), atS(S, .10, off + 10), atS(S, .03, off + 6)]), 1.2);
+      P.line(curve([atS(S, 1.0, off), atS(S, .5, off + 2), atS(S, -.2, off * .8)]), .9);
+      const px = off + (b.chest + e) * .45;
+      P.line(poly([atS(S, .78, px - 10), atS(S, .64, px - 10), atS(S, .64, px + 10), atS(S, .78, px + 10)], true), .9);
+      P.line(seg(atS(S, .82, px - 3), atS(S, .70, px - 2)), 1.6, PAL.tomato);
+      const cl = blob([atS(S, 1.06, -ch.neckW * .7), atS(S, .92, -ch.neckW * .2), atS(S, .98, -ch.neckW * 1.4)]);
+      const cr = blob([atS(S, 1.06, ch.neckW * .7), atS(S, .92, ch.neckW * .3 + off), atS(S, .98, ch.neckW * 1.5)]);
+      P.shape([cl, cr], top.color, 1);
+    } else if (top.type === 'jumper') {
+      const e = top.ease || 30, lo = top.low || -.5;
+      const rows = [[lo, b.hip + e - 4, 1], [lo + .16, b.hip + e + 2], [.4, b.waist + e + 4], [.78, b.chest + e], [.95, b.sh + e * .6], [1.03, b.sh * .78], [1.07, ch.neckW * .8]];
+      const jp = blob(torsoPts(S, rows, ch));
+      P.shape(jp, top.color, 0);
+      // a hand-knit zigzag band, rib hem and neck, a few stitches
+      if (top.band) P.deco(gg => {
+        gg.save(); gg.clip(jp); gg.strokeStyle = top.band; gg.lineWidth = 7; gg.lineJoin = 'miter'; gg.lineCap = 'butt';
+        gg.beginPath(); const W2 = b.chest + e + 20;
+        for (let i = 0, x = -W2; x <= W2; i++, x += 13) { const q = atS(S, i % 2 ? .62 : .70, x); i ? gg.lineTo(q[0], q[1]) : gg.moveTo(q[0], q[1]); }
+        gg.stroke(); gg.restore();
+      });
+      const hw = b.hip + e;
+      P.line(curve([atS(S, lo + .1, -hw * (1 - .38 * S.turn)), atS(S, lo + .085, 0), atS(S, lo + .1, hw * (1 - .2 * S.turn))]), .9);
+      for (let i = -2; i <= 2; i++) { const x = i * hw * .3; P.line(seg(atS(S, lo + .02, x), atS(S, lo + .08, x)), .7); }
+      P.line(curve([atS(S, 1.02, -ch.neckW * .72), atS(S, .97, 0), atS(S, 1.02, ch.neckW * .72)]), .9);
+      const rnd = mulberry32(ch.seed * 31 + 3);
+      for (let i = 0; i < 5; i++) { const c = atS(S, .1 + rnd() * .4, (rnd() * 2 - 1) * (b.waist + e) * .6), d = 4; P.line(poly([[c[0] - d, c[1] - d], [c[0], c[1] + d * .6], [c[0] + d, c[1] - d]]), .7); }
+    } else if (top.type === 'track') {
+      const e = top.ease || 22;
+      const rows = [[-.14, b.hip + e - 6, 1], [.06, b.waist + e - 2], [.5, b.waist + e], [.8, b.chest + e], [.95, b.sh + e * .6], [1.04, b.sh * .74], [1.13, ch.neckW * .8, 1]];
+      const tp = blob(torsoPts(S, rows, ch));
+      P.shape(tp, top.color, 0);
+      const off = b.sh * .5 * S.turn, hw = b.hip + e - 6;
+      P.line(curve([atS(S, 1.12, off * .6), atS(S, .5, off + 2), atS(S, -.14, off)]), 1);
+      P.line(curve([atS(S, 1.04, -ch.neckW * .8), atS(S, 1.0, 0), atS(S, 1.04, ch.neckW * .8)]), .9);
+      P.line(curve([atS(S, -.06, -hw * (1 - .38 * S.turn)), atS(S, -.075, 0), atS(S, -.06, hw * (1 - .2 * S.turn))]), .9);
+      P.line(seg(atS(S, .14, off + hw * .3), atS(S, .02, off + hw * .5)), .9);
     } else if (top.type === 'puffer') {
       drawPuffer(P, g, ch, S);
     } else if (top.type === 'slip') {
@@ -1285,7 +1538,14 @@
   function drawNeckHead(P, g, ch, S, expr, o) {
     const top = ch.top || {};
     // hood behind the head
-    if (top.type === 'hoodie') {
+    if (top.type === 'hoodie' && headView(S, o) > .01) {
+      P.set('hood');
+      const h = ch.head;
+      g.save(); g.translate(S.headBase[0], S.headBase[1]); g.rotate(S.lean);
+      P.shape(blob(S_([[-.62, .30], [-.72, -.40], [-.52, -.98], [0, -1.14], [.52, -.98], [.72, -.40], [.62, .30], [0, .22]], h)), top.color, 0);
+      P.line(curve(S_([[-.50, .10], [-.58, -.50], [-.30, -.94], [0, -1.0], [.30, -.94], [.58, -.50], [.50, .10]], h)), 1);
+      g.restore();
+    } else if (top.type === 'hoodie') {
       P.set('hood');
       const h = ch.head;
       g.save(); g.translate(S.headBase[0], S.headBase[1]); g.rotate(S.lean);
@@ -1298,9 +1558,16 @@
   }
 
   // ------------------------------------------------------------------ arms, sleeves, hands, props
+  // an arm whose wrist is on or above the tabletop belongs to the 'table' layer (redrawn over the table's slab)
   function drawArm(P, g, ch, S, k, smears, holding, back) {
+    const e = S.env || {};
+    P.armTop = e.tableH != null && S[k].wr[1] <= -e.tableH + ch.hand * .35;
+    const r = drawArm0(P, g, ch, S, k, smears, holding, back);
+    P.armTop = false; return r;
+  }
+  function drawArm0(P, g, ch, S, k, smears, holding, back) {
     const A = S[k], q = A.q || {}, side = k[1], top = ch.top || {};
-    const shape = q.s || 'relax';
+    let shape = q.s || 'relax';
     const part = 'arm' + side;
     const sm = smears.find(z => z.limb === k);
     // stretch on a smear drawing
@@ -1311,20 +1578,36 @@
     }
     const nd = noodle(A.sh, el, wr, q.rr == null ? .85 : q.rr, q.c == null ? (q.b || -1) * .03 : q.c);
     const end = nAt(nd, 1), ang = Math.atan2(end.t[1], end.t[0]) + (q.r || 0) * D2R;
-    // hand flip so the thumb sits on the body's front side when the arm hangs
-    const flip = q.flip != null ? q.flip : (side === 'B') !== (end.t[1] > 0 ? false : true) ? false : true;
-    const sleeveCol = top.color;
+    const sleeveCol = top.color, t = top.type;
     const fa = !back;
-    if (sm) { P.set(part, back, fa); if (!P.skip) drawLimbSmear(P, g, ch, S, k, sm, ['puffer', 'hoodie'].includes(top.type) ? sleeveCol : ch.skin, ch.hand * .7); }
-    // held things behind the hand
-    const isFree = holding && ((side === 'B' && shape !== 'phone') || false);
+    const full = ['puffer', 'hoodie', 'jumper', 'cardigan', 'track'].includes(t);
+    if (sm) { P.set(part, back, fa); if (!P.skip) drawLimbSmear(P, g, ch, S, k, sm, full ? sleeveCol : ch.skin, ch.hand * .7); }
+    // held things behind the hand (holding applies to the back hand)
+    const isFree = holding && side === 'B' && shape !== 'phone';
     if (isFree && holding === 'tote') { P.set('prop', back, fa); drawToteHand(P, g, ch, wr); }
     if (isFree && holding === 'board') { P.set('prop', back, fa); drawBoard(P, g, add(wr, [ch.hand * .2, ch.leg * .3]), ch.leg * .9, (ch.acc || {}).board || PAL.lilac, '#fff', -78 * D2R, true); }
+    if (isFree && (holding === 'fork' || holding === 'forkPotato')) shape = holding === 'fork' ? 'fork' : 'forkP';
+    const fork = shape === 'fork' || shape === 'forkP';
+    const H = ch.hand * (sm ? 1.06 : 1);
+    let tipInfo = wr;
+    const drawTheHand = () => {
+      if (shape === 'pocket') {
+        P.set(part, back, fa);
+        const e = nAt(nd, .9); const n = perp(e.t);
+        P.line(curve([add(e.p, mul(n, ch.armW.wr * .9)), add(e.p, mul(e.t, 3)), add(e.p, mul(n, -ch.armW.wr * .9))]), 1);
+        return;
+      }
+      P.set('hand' + side, back, fa);
+      if (holding === 'cup' && side === 'B' && shape !== 'phone') drawCup(P, g, add(wr, mul(end.t, H * .45)), H);
+      if (fork) P.extra.fork = drawFork(P, g, wr, A.fdir, H, shape === 'forkP');
+      const hs = fork ? 'grip' : (holding && side === 'B' && ['tote', 'board', 'cup'].includes(holding) ? 'grip' : (holding === 'phone' && side === 'B' ? 'phone' : shape));
+      drawHand(P, g, ch.skin, H, wr, ang, hs, { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
+      tipInfo = add(wr, mul(end.t, H * .6));
+    };
     P.set(part, back, fa);
     const awf = armWF(ch);
     const ends = shape === 'pocket' ? .9 : 1;
     const sk = skin(nd, awf, 0, ends, 'round', shape === 'pocket' ? 'flat' : 'round');
-    const t = top.type;
     if (t === 'puffer') {
       drawPufferSleeve(P, nd, ch, sleeveCol);
     } else if (t === 'hoodie') {
@@ -1334,35 +1617,54 @@
       P.shape(sl.path, sleeveCol, 0);
       P.line(across(sl, .86, 0), .9);
       if (nd.bend > .5) { const kn = nAt(nd, .5); P.line(curve([add(kn.p, rot(mul(kn.t, 8), .9)), add(kn.p, rot(mul(kn.t, -6), .9))]), .9); }
+    } else if (t === 'jumper') {
+      // sleeves run past the hands: an idle hand disappears inside, a busy one pokes its fingers out
+      const show = !['relax', 'open', 'wave', 'palm'].includes(shape);
+      if (show) drawTheHand();
+      P.set(part, back, fa);
+      const sw = wkeys([[0, ch.armW.up + 24], [.5, ch.armW.el + 22], [1, ch.armW.wr + 30]]);
+      const ext = shape === 'pocket' ? 0 : show ? H * .1 : H * (top.long || .7);
+      const sl = skin(nd, sw, 0, ends, 'round', shape === 'pocket' ? 'flat' : 'round', ext);
+      P.shape(sl.path, sleeveCol, 0);
+      if (shape !== 'pocket') P.line(across(sl, show ? .9 : .84, -2), .9);
+      if (nd.bend > .5) { const kn = nAt(nd, .5); P.line(curve([add(kn.p, rot(mul(kn.t, 8), .9)), add(kn.p, rot(mul(kn.t, -6), .9))]), .9); }
+      return show ? tipInfo : add(wr, mul(end.t, ext));
     } else {
       P.shape(sk.path, ch.skin, 0);
       if (ch.armW.bicep) P.line(curve([nAt(nd, .2).p, nAt(nd, .3).p].map((p2, i) => add(p2, mul(perp(nAt(nd, .25).t), ch.armW.up * .2 * (i ? 1 : .6))))), .8);
-      if (t === 'crop' || t === 'tee' || t === 'shirt') {
-        const e = top.ease || 14, L = top.sleeve || .3;
-        const sw = wkeys([[0, ch.armW.up + e + 6], [L * .6, ch.armW.up + e], [L, ch.armW.up + e + 6]]);
+      if (['crop', 'tee', 'shirt', 'cardigan', 'track', 'boiler'].includes(t)) {
+        const e = top.ease || 14, L = Math.min(top.sleeve || .3, ends), long = L > .8;
+        const sw = long ? wkeys([[0, ch.armW.up + e * .8 + 6], [.5, ch.armW.el + e * .7], [L - .1, ch.armW.wr + e * .6], [L, ch.armW.wr + e * .5]])
+          : wkeys([[0, ch.armW.up + e + 6], [L * .6, ch.armW.up + e], [L, ch.armW.up + e + 6]]);
         const sl = skin(nd, sw, 0, L, 'round', 'flat');
         P.shape(sl.path, sleeveCol, 0);
-        P.line(across(sl, .97, 0), .9);
-        P.line(edge(sl, 'R', .55, .9, 6), .8);
+        if (top.roll) { const rb = skin(nd, u => sw(u) + 9, L - .09, L + .01, 'flat', 'flat'); P.shape(rb.path, sleeveCol, 0); P.line(across(rb, 0, 0), .9); P.line(across(rb, 1, 0), .9); }
+        else if (long && shape !== 'pocket') P.line(across(sl, (L - .07) / L, 0), .9);
+        else if (!long) P.line(across(sl, .97, 0), .9);
+        P.line(edge(sl, 'R', .55, long ? .7 : .9, 6), .8);
+        if (top.stripe) { const e1 = long ? .86 : .95; P.line(edge(sl, 'L', .04, e1, 6), 1.6, top.stripe); P.line(edge(sl, 'L', .04, e1, 11), 1.6, top.stripe); }
         if (t === 'shirt' && top.print) P.deco(gg => { gg.save(); gg.clip(sl.path); drawPrint(gg, S, ch, top.print); gg.restore(); });
       }
-      if (shape !== 'pocket') P.hl(edge(sk, 'L', .62, .72, ch.armW.fo * .2), 1.1);
+      if (shape !== 'pocket' && !full) P.hl(edge(sk, 'L', .62, .72, ch.armW.fo * .2), 1.1);
     }
-    // the hand
-    const hPart = 'hand' + side;
-    let tipInfo = wr;
-    if (shape === 'pocket') {
-      P.set(part, back, fa);
-      const e = nAt(nd, .9); const n = perp(e.t);
-      P.line(curve([add(e.p, mul(n, ch.armW.wr * .9)), add(e.p, mul(e.t, 3)), add(e.p, mul(n, -ch.armW.wr * .9))]), 1);
-    } else {
-      P.set(hPart, back, fa);
-      const H = ch.hand * (sm ? 1.06 : 1);
-      if (holding === 'cup' && side === 'B' && shape !== 'phone') drawCup(P, g, add(wr, mul(end.t, H * .45)), H);
-      drawHand(P, g, ch.skin, H, wr, ang, holding && side === 'B' && ['tote', 'board', 'cup'].includes(holding) ? 'grip' : (holding === 'phone' && side === 'B' ? 'phone' : shape), { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
-      tipInfo = add(wr, mul(end.t, H * .6));
-    }
+    drawTheHand();
     return tipInfo;
+  }
+  // a fork gripped in the fist, tines along dir (canvas-local); with a roast potato speared on it
+  function drawFork(P, g, wr, dir, H, potato) {
+    const n = perp(dir), a = add(wr, mul(dir, -FORK.back * H)), b = add(wr, mul(dir, FORK.len * H)), tip = add(wr, mul(dir, FORK.tip * H)), w = .05 * H;
+    const neck = add(b, mul(dir, .1 * H));
+    const head = blob([add(b, mul(n, -w * .8)), add(b, mul(n, w * .8)), add(neck, mul(n, w * 2.1)), [...add(tip, mul(n, w * 2.1)), 1], [...add(tip, mul(n, -w * 2.1)), 1], add(neck, mul(n, -w * 2.1))]);
+    P.shape([capsule(a, b, w * 1.25, w * .7), head], '#ffffff', .55);
+    for (const j of [-1, 1]) P.line(seg(add(add(b, mul(dir, .2 * H)), mul(n, j * w * .7)), add(tip, mul(n, j * w * .7))), .8);
+    if (potato) {
+      const c = add(wr, mul(dir, (FORK.tip - .02) * H));
+      const P2 = (u, v) => add(c, add(mul(dir, u * H), mul(n, v * H)));
+      P.shape([blob([P2(-.22, -.14), P2(-.02, -.23), P2(.2, -.16), P2(.25, .04), P2(.12, .21), P2(-.14, .19), P2(-.25, .04)])], PAL.potato, .6);
+      P.line(curve([P2(-.08, -.1), P2(.06, .02)]), .8);
+      P.hl(curve([P2(-.15, .07), P2(-.05, .13)]), 1.2);
+    }
+    return tip;
   }
   function drawPufferSleeve(P, nd, ch, col) {
     const segs = 4, paths = [], seps = [], w0 = ch.armW.up * 2.3;
@@ -1442,6 +1744,12 @@
       DP(.14, 0, [[.1, .7], [-.04, .74], [.12, .72], [.02, .7]], -8, 16, { mouth: 'open', ear: 1.3 })] },
     sit: { loop: true, hold: 8, keys: [DP(-.2, 30, [[.04, 1.2], [.12, 1.2], [.5, .30], [.58, .34]], 24, 120, { mouth: 'open', sit: 1 }), DP(-.2, 30, [[.04, 1.2], [.12, 1.2], [.5, .30], [.58, .34]], 30, 150, { mouth: 'open', sit: 1 })] },
     jump: { loop: true, hold: 2, keys: [DP(.55, 24, [[.36, .5], [.48, .44], [-.55, .9], [-.45, .95]], 14, -20, { mouth: 'open', ear: 2 }), DP(.62, 20, [[.42, .4], [.55, .36], [-.5, .84], [-.4, .9]], 12, -10, { mouth: 'open', ear: 2.2 })] },
+    // sitting up (fits under a dining table at ~.6 scale), mouth wide, SNAP with a potato, happy chew. info.mouth = the target
+    catch: { loop: false, hold: 2, hero: 1, keys: [
+      DP(-.2, 58, [[.36, .55], [.46, .5], [.5, .3], [.6, .34]], 40, 130, { mouth: 'smile', sit: 1, fr: 4 }),
+      DP(-.18, 62, [[.40, .48], [.52, .42], [.5, .3], [.6, .34]], 66, 150, { mouth: 'wide', sit: 1, ear: 1.3, fr: 2 }),
+      DP(-.22, 54, [[.36, .55], [.46, .5], [.5, .3], [.6, .34]], 44, 170, { mouth: 'shut', potato: 1, sit: 1, eye: 'squint', sq: [1.08, .93], fr: 2 }),
+      DP(-.2, 58, [[.36, .55], [.46, .5], [.5, .3], [.6, .34]], 38, 120, { mouth: 'smile', chew: 1, sit: 1, eye: 'arc', fr: 8 })] },
     beg: { loop: true, hold: 6, keys: [DP(-.2, 58, [[.36, .55], [.46, .5], [.5, .3], [.6, .34]], 40, 130, { mouth: 'open', sit: 1 }), DP(-.2, 58, [[.38, .45], [.5, .4], [.5, .3], [.6, .34]], 46, 150, { mouth: 'open', sit: 1 })] }
   };
   function dogFigure(g, ch, o) {
@@ -1450,8 +1758,9 @@
     g.save(); g.translate(o.x || 0, o.y || 0); g.scale(scale * facing, scale);
     if (p.sq) g.scale(p.sq[0], p.sq[1]);
     const lw = (o.lw || 2.6 * Math.pow(scale, .6)) / scale;
-    const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer);
+    const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer, o.absentFill);
     const Ld = ch.leg, Bl = ch.body, Bh = ch.bodyH, tl = (p.tilt || 0) * D2R, h = ch.head, sn = ch.snout;
+    let dogMouth = null;
     const mid = [0, -(Ld + Bh * .2) - (p.y || 0) * Ld];
     const ax = [Math.cos(-tl), Math.sin(-tl)], ay = perp(ax);        // ax: tail→chest, ay: points down (belly)
     const at = (c, a, b2) => add(add(c, mul(ax, a)), mul(ay, b2));
@@ -1499,9 +1808,20 @@
     P.deco(gg => { gg.save(); gg.clip(head); gg.fillStyle = ch.patch; gg.fill(ell(h * .42 + sn * .55, -h * .3, sn * .62, h * .17, 0)); gg.restore(); });
     P.set('face');
     P.shape(blob(Hh([[.34 + sn / h, -.68], [.5 + sn / h, -.66], [.52 + sn / h, -.52], [.40 + sn / h, -.5]])), ch.nose, 0);
-    P.dot(h * .26, -h * .64, h * .058);
+    if (p.eye === 'arc') P.line(arcP(h * .26, -h * .61, h * .07, Math.PI * 1.1, Math.PI * 1.9), 1.1);
+    else if (p.eye === 'squint') P.line(curve(Hh([[.19, -.69], [.31, -.64], [.20, -.59]])), 1.1);
+    else P.dot(h * .26, -h * .64, h * .058);
     P.line(curve(Hh([[.16, -.76], [.28, -.80], [.38, -.74]])), 1.1);
-    if (p.mouth === 'open') {
+    const mo = g.getTransform().transformPoint(new DOMPoint(h * (.36 + sn / h * .75), -h * .26));
+    dogMouth = [mo.x, mo.y];
+    if (p.mouth === 'wide') {
+      P.shape(blob(Hh([[.28, -.30], [.40 + sn / h * .95, -.37], [.36 + sn / h * .8, .14], [.24, -.02]])), '#5b1020', 1);
+      P.shape(capsule(Hh([[.30 + sn / h * .3, .0]])[0], Hh([[.30 + sn / h * .6, .06]])[0], h * .1, h * .1), PAL.pink, 0);
+    } else if (p.mouth === 'shut' || p.mouth === 'smile') {
+      P.line(curve(Hh([[.28, -.25], [.40 + sn / h * .5, p.mouth === 'smile' ? -.21 : -.26], [.40 + sn / h * .95, -.32]])), 1.1);
+      if (p.potato) { const c = Hh([[.42 + sn / h * .9, -.27]])[0]; P.shape([blob([[c[0] - h * .16, c[1] - h * .04], [c[0] - h * .02, c[1] - h * .16], [c[0] + h * .15, c[1] - h * .08], [c[0] + h * .14, c[1] + h * .1], [c[0] - h * .08, c[1] + h * .14]])], PAL.potato, .6); }
+      if (p.chew || p.potato) P.line(arcP(h * .22, -h * .30, h * .1, -1.1, 1.1), .9);
+    } else if (p.mouth === 'open') {
       const m = blob(Hh([[.30, -.26], [.40 + sn / h * .95, -.32], [.30 + sn / h * .7, -.12], [.28, -.16]]));
       P.shape(m, '#5b1020', 1);
       P.shape(capsule(Hh([[.30 + sn / h * .5, -.16]])[0], Hh([[.34 + sn / h * .5, .08]])[0], h * .1, h * .11), PAL.pink, 1);
@@ -1517,9 +1837,9 @@
     const c0 = at(sh, Bh * .22, -Bh * .36), c1 = at(sh, Bh * .5, -Bh * .14);
     P.shape(capsule(c0, c1, 8, 8), ch.collar, 0);
     P.shape(circ(...add(lerp2(c0, c1, .6), [0, 12]), 7), PAL.yellow, 1);
-    P.flush();
+    P.end();
     const M = g.getTransform(), tp = q => { const r = M.transformPoint(new DOMPoint(q[0], q[1])); return [r.x, r.y]; };
-    const out = { head: tp(add(hb, [0, -h])), face: tp(add(hb, [h * .5, -h * .5])), hip: tp(hp), chest: tp(sh), footB: tp(legs[3].f), footF: tp(legs[1].f), handB: tp(legs[0].f), handF: tp(legs[1].f), drawing: pk.i, drawings: pk.n };
+    const out = { mouth: dogMouth, head: tp(add(hb, [0, -h])), face: tp(add(hb, [h * .5, -h * .5])), hip: tp(hp), chest: tp(sh), footB: tp(legs[3].f), footF: tp(legs[1].f), handB: tp(legs[0].f), handF: tp(legs[1].f), drawing: pk.i, drawings: pk.n };
     out.top = out.head[1];
     g.restore();
     return out;
@@ -1536,8 +1856,8 @@
     g.save(); g.translate(x, y); if ((o.facing || 1) < 0) g.scale(-1, 1);
     const P = new Painter(g, o.lw || 2.6, parseAbsent(o.absent), o.absentColor);
     P.set('hand');
-    drawHand(P, g, o.skin || CAST.dele.skin, H, [0, 0], (o.angle || 0) * D2R, shape, { tt: o.tt || 0, flip: o.flip });
-    P.flush(); g.restore();
+    drawHand(P, g, o.skin || CAST.dex.skin, H, [0, 0], (o.angle || 0) * D2R, shape, { tt: o.tt || 0, flip: o.flip });
+    P.end(); g.restore();
   }
   function board(g, x, y, o) {
     o = o || {}; g.save(); g.translate(x, y);
@@ -1552,5 +1872,5 @@
   function drawings(pose, who) { const ch = who ? (typeof who === 'string' ? CAST[who] : who) : null; const d = (ch && ch.dog ? DOGPOSES : POSES)[pose]; return d ? d.keys.length : 0; }
   function variant(id, changes) { return merge(CAST[id], changes); }
 
-  W.POPP = { figure, hand, board, stride, drawings, variant, cast: CAST, ids: IDS, poses: Object.keys(POSES), dogPoses: Object.keys(DOGPOSES), PAL, HAND_SHAPES: Object.keys(GEST), _POSES: POSES };
+  W.POPP = { figure, hand, board, stride, drawings, variant, cast: CAST, ids: IDS, aliases: ALIASES, poses: Object.keys(POSES), dogPoses: Object.keys(DOGPOSES), PAL, HAND_SHAPES: Object.keys(GEST).concat(['fork', 'forkP']), FORK, _POSES: POSES };
 })(typeof window !== 'undefined' ? window : globalThis);

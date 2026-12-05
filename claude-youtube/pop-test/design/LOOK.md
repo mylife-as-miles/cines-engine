@@ -1,127 +1,126 @@
-# Pop Test: look, style frames and the ident
+# Pop Test: look, style frames and the ident (round 2)
 
-Owner: Look agent. One page, `src/SF_pop.html`, draws all three style frames and the 10 s ident from the two kits: `kit/pop_people.js` (`POPP`, the cast) and `kit/pop_world.js` (`POPW`, places, props, lettering, fx). Everything is in Canvas 2D, seeded, and stepped to 12 fps.
+Owner: Look agent. One page, `src/SF_pop.html`, draws the three style frames and the 10 s ident from the two kits: `kit/pop_people.js` (`POPP`, cast v2) and `kit/pop_world.js` (`POPW`: the dining place, the table props, the lettering and fx). Everything is Canvas 2D, seeded, and stepped to 12 drawings a second. Round 1 (skater, lift, violet title) is gone.
 
 ## Outputs
 
 | File | What it is |
 |---|---|
-| `frames/SF_pop_1.png` | Title card: "small chaos" in the stacked-shadow script on violet. Pip in the white puffer is mid-jump at the left and Dele mid-air grab at the right; small sans tagline "everyday life, slightly wrong". |
-| `frames/SF_pop_2.png` | The crowded lift on butter yellow, five crammed in with five attitudes: Uncle Femi holds his phone at arm's length to read it, Pip eats crisps, Mira takes a selfie, Bo nods along in headphones, and Biscuit the dog begs for the crisps. A "MAX 8 PERSONS" sign, though five of them already fill it. |
-| `frames/SF_pop_3.png` | The absence idea on bubblegum pink: Uncle Femi, solid, slumped on the sofa, scrolling; his phone says "omw!! 5 mins"; the seat beside him holds only an outline of Dele, the friend who is "on his way". Label: "saved you a seat". |
-| `out/pop_ident_test.mp4` | The 10 s ident: 1920×1080, 24 fps, H.264 High, CRF 16, BT.709, silent, 240 frames. |
+| `frames/SF_pop_1.png` | Title card on **bottle green**: "small chaos" with a bubblegum-pink face and a tomato and white striped stack. Biscuit sits bottom left with the stolen roast potato; Uncle Mo pops up bottom right with an empty fork and a "!". Tagline "everyday life, slightly wrong". |
+| `frames/SF_pop_2.png` | Sunday lunch on **sky blue** (World's `dining`, butter cloth): Dex mid-fade (hands and legs already outline, phone under the table in colour); Mo, still chatting to Lena, has his fork in Dex's potato behind his own back. |
+| `frames/SF_pop_3.png` | "saved you a seat" on **bubblegum pink**: Mo solid on the sofa, scrolling, "omw!! 5 mins"; Dex in outline in the seat beside him. |
+| `out/pop_ident_test.mp4` | The 10 s ident: 1920×1080, 24 fps, H.264 High, CRF 16, yuv420p, BT.709, silent, 240 frames, on 2s. |
 | `frames/SHEET_ident.jpg` | Contact sheet, one frame every 0.5 s (0.25, 0.75 … 9.75). |
-| `out/pop_ident_test_sound.mp4` | The ident with `audio/ident_mix.wav` (when Sound delivers): video copied, AAC 256 k. |
+| `out/pop_ident_test_sound.mp4` | The ident with `audio/ident_mix.wav` once Sound delivers it (video copied, AAC 256 k). |
 
 ## Render
 
 ```
 cd claude-youtube/pop-test
-# stills (the page draws the mode named in ?m= and sets FRAME_READY)
 for i in 1 2 3; do node tools/shoot.js "src/SF_pop.html?m=sf$i" frames/SF_pop_$i.png 1920 1080 600; done
-# ident (page contract: canvas #c, window.draw(mode, t), window.READY)
 node ../../.claude/skills/cines-engine/scripts/canvas_render.js src/SF_pop.html seq ident 0 10 out/pop_ident_raw.mp4
 ffmpeg -i out/pop_ident_raw.mp4 -c:v libx264 -profile:v high -preset slow -crf 16 -pix_fmt yuv420p \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -an -movflags +faststart out/pop_ident_test.mp4
 python3 ../../.claude/skills/cines-engine/scripts/contact_sheet.py out/pop_ident_test.mp4 frames/SHEET_ident.jpg \
   $(python3 -c "print(' '.join(f'{0.25+0.5*i:.2f}' for i in range(20)))") --cols 5 --width 384
-# with sound
 ffmpeg -i out/pop_ident_test.mp4 -i audio/ident_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart out/pop_ident_test_sound.mp4
 ```
 
-The full ident renders in about 20 s. Every 24 fps pair (`2d`, `2d+1`) was checked pixel-identical at the source, so the whole film is on 2s.
+Page modes: `?m=sf1|sf2|sf3|ident`, plus test modes `lunch` and `title` (with `&t=` seconds). Test overrides: `&lb=` lunch field colour, `&cl=cloth,stripe`, `&tb=` title field, `&tc=face,shadow1,shadow2,shadow3`.
+
+## Storyboard (on 2s; a beat = 6 drawings = 0.5 s)
+
+1. **0–6.5 s, Sunday lunch** (one wide, World's `dining` at 1.12×, sky field, white line, butter cloth). Far side, left to right: Lena, Mo, Dex, Rosa, Pip; Biscuit sits at the near edge of the table, in front of the cloth, between Mo and Dex.
+   - 0.5 s Dex's lap buzzes; 0.83 s his hands drop under the table (smear).
+   - **Fade 1** (1.0 s): the hand goes. **Fade 2** (2.0 s): the legs go. **Fade 3** (3.0 s): everything but the mouth.
+   - **The tax** (2.08–2.83 s): Mo, still facing Lena and talking, sends his back arm the long way round (wind-up, smear reach, spear, lift, apex, smear back, chomp). The lift knocks Dex's second potato off the plate; it arcs over the edge and Biscuit jumps and snaps it out of the air (2.83 s).
+   - 3.5 s Rosa leans in: "and you, Dex?" Only his red mouth answers: "mm-hm" (4.0 s, 4.17 s). She squints.
+2. **The pop.** 4.5 s Dex tosses the phone; 4.75 s it lands face down in the fruit bowl (bowl squashes, an orange jumps out). 4.92 s squash, **5.0 s POP**: one stretch drawing, arms up, white burst behind him, all colour back. 5.42 s whip-line smear, **5.5 s every head turns to Dex at once**. 5.83 s Rosa's palm push (smear), 6.0 s her dessert lands at Dex's plate and wobbles. He grins.
+3. **6.5–10 s, the title** on bottle green. Letters drop one per 2 drawings (a one-step gap for the space), the striped stack pops at 8.5 s. Biscuit hops in with the potato (8.67, lands 8.83, sits). 9.17 s the tagline, and Mo rises from the bottom edge, fork up, smug; 9.5 s he sees the dog has his potato: "!", the fork droops.
+
+## Ident timing for Sound (`window.TL`, seconds; `window.TL_D` the same in drawings)
+
+Drawing `d` is on 24 fps frames `2d` and `2d+1`, from `t = d / 12`. The page's beat grid is 0.5 s; at 121 BPM (0.496 s) the drift is under 0.05 s by 6.5 s, so the fades, the pop and the head-turn sit on the score's beats 2, 4, 6, 10 and 11 within a frame or so.
+
+| `TL` key | t (s) | Frame (24) | Drawing | Event |
+|---|---|---|---|---|
+| `buzz` | 0.500 | 12 | 6 | Phone buzzes in Dex's lap (white buzz marks) |
+| `handDrop` | 0.833 | 20 | 10 | Dex's hands drop under the table (smear) |
+| `fadeHand` | 1.000 | 24 | 12 | **Fade 1**: arms and hands to outline |
+| `fadeLegs` | 2.000 | 48 | 24 | **Fade 2**: legs, hips, shoes to outline |
+| — | 2.083 | 50 | 25 | Mo's wind-up (fork up behind him) |
+| `forkReach` | 2.167 | 52 | 26 | Reach: arm smear across the table |
+| `fork` | 2.333 | 56 | 28 | **Fork spears Dex's potato** (jab lines), held 2 drawings |
+| `forkLift` | 2.500 | 60 | 30 | Lift; the second potato pops off the plate and falls |
+| — | 2.583 | 62 | 31 | Apex: potato high over the fruit bowl |
+| — | 2.667 | 64 | 32 | Smear back to Mo |
+| `crunch` | 2.750 | 66 | 33 | **Mo chomps** the potato (then chews to 5.0 s) |
+| `dogSnap` | 2.833 | 68 | 34 | Biscuit jumps and snaps the falling potato |
+| `fadeAllButMouth` | 3.000 | 72 | 36 | **Fade 3**: all of Dex outline except his mouth |
+| `lean` | 3.500 | 84 | 42 | Rosa leans in |
+| `question` | 3.583 | 86 | 43 | Bubble: "and you, Dex?" (to 4.5 s) |
+| `mmhm1`, `mmhm2` | 4.000, 4.167 | 96, 100 | 48, 50 | The mouth opens: "mm-hm" |
+| — | 4.250 | 102 | 51 | Rosa squints |
+| `phoneToss` | 4.500 | 108 | 54 | Dex (outline) throws the phone up (arc, 3 drawings) |
+| `bowlDrop` | 4.750 | 114 | 57 | **Phone lands face down in the fruit bowl**; bowl squash, an orange jumps (3 drawings) |
+| `squash` | 4.917 | 118 | 59 | Dex squashes (anticipation) |
+| `pop` | 5.000 | 120 | 60 | **POP**: stretch drawing, colour back, white burst (4 drawings) |
+| `headTurnSmear` | 5.417 | 130 | 65 | Whip lines on Lena, Mo, Pip |
+| `headTurn` | 5.500 | 132 | 66 | **All heads turn to Dex** |
+| `dessertPush` | 5.833 | 140 | 70 | Rosa's palm on the dessert; 5.917 push smear |
+| `dessertSlide` | 6.000 | 144 | 72 | **Dessert lands** at Dex's plate; wobble 4 drawings |
+| `cut` | 6.500 | 156 | 78 | Hard cut to the title; `s` already falling |
+| `letter1`…`letter5` | 6.667, 6.833, 7.000, 7.167, 7.333 | 160…176 | 80…88 | `s m a l l` land (squash) |
+| `letter6`…`letter10` | 7.667, 7.833, 8.000, 8.167, 8.333 | 184…200 | 92…100 | `c h a o s` land (one-step gap for the space) |
+| `shadowPop` | 8.500 | 204 | 102 | Striped stack pops out (3 drawings) with a burst |
+| `dogIn` | 8.667 | 208 | 104 | Biscuit hops in bottom left, potato in mouth |
+| `dogLand` | 8.833 | 212 | 106 | Biscuit lands (squash, dust), then sits at 9.0 |
+| `tagline`, `moIn` | 9.167 | 220 | 110 | Tagline; Mo rises from the bottom right (overshoot 9.25, settle 9.33) |
+| `moSee` | 9.500 | 228 | 114 | Mo sees the dog's potato: "!", fork droops |
+| `end` | 10.000 | 240 | 120 | End |
+
+Each title letter falls over the two drawings before it lands, squashes on the landing drawing, overshoots on `d+1` and settles on `d+2`.
+
+### `window.TL_X` (screen x, px of 1920, for panning)
+
+| Key | x | Key | x |
+|---|---|---|---|
+| `lena` | 330 | `plateLena` | 350 |
+| `mo` | 650 | `plateMo` | 670 |
+| `dex` | 1130 | `plateDex` | 1110 |
+| `rosa` | 1450 | `platePip` | 1692 |
+| `pip` | 1712 | `bowl` | 915 |
+| `biscuit` (at the table) | 968 | `dessertStart` → `dessertEnd` | 1424 → 1248 |
+| `titleBiscuit` | 300 | `title` | 960 (Mo's peek at 1660) |
 
 ## How the page is built
 
-- **Modes:** `sf1`, `sf2` and `sf3` are the stills (t ignored); `ident` runs from 0 to 10 s. The whole page reads one drawing index `d = floor(t × 12)`, and every kit call gets `d / 12`, so nothing moves between drawings.
-- **Cast (POPP):** the kit's poses are used where they fit: `skate` push and glide drawings (with its own smear), `jump`, `phone`, `sit`, `dance_b`, `wave`, and the dog's `beg`, `jump`, `stand` and `sit`. The moments the kit has no pose for are extra key drawings in the kit's own units, registered from the page into `POPP._POSES` without editing the kit:
-  - the skate: crouch, ollie pop, three air drawings, landing squash, a second kick drawing and a leg return;
-  - the lift: the far-sighted phone read, crisps, the selfie, the lurch, the four reaction drawings, the shaky hold, and the stiff "nothing happened" stance at the ding;
-  - SF1 and the end: the air grab, and a wave standing on the board.
-- **World (POPW):**
-  - places and props: the horizon place at 1.5× scale, scrolling, for the skate; the skateboard; phones; the bubble;
-  - lettering: the title with `stripes: 1`, the drop-in clock, and a shadow depth that grows at the stack pop; labels;
-  - fx: speed lines, dust, burst, sparkle, and the music notes.
-- **Page's own drawing:**
-  - places: the lift interior (lilac line on yellow, with the floor display, the sign and the button panel) and the line-drawn sofa, lamp and plant;
-  - props: the crisps and the bag, the headphones, and the leash.
-- **Crowd overlaps:** the lift draws its five in three passes with POPP's `layer` option: everyone's `back`, then everyone's `body`, then everyone's `arms`. Arms that reach across a neighbour (the selfie, the arm's-length phone, Bo's dance hand, the jolt) then read in front.
-- **Absence:** the outline friend is drawn as a background-coloured silhouette, then `POPP`'s `absent` outline on top, so the sofa's lines stop at the body like a real occlusion. The line is 4.2 px so it still reads at 480 px wide.
+- **Place and props (POPW):** `dining` with `seats`, `boost` (cushions so the short sitters clear the table), `near`, `swing` and a butter `cloth`; draw order place → cast → `front()` → table props. Props are World's: `plate {food}` (Dex's plate loses slot 1 at the spear and slot 0 at the lift), `potato`, `fork {potato}` (grip in the fist), `fruitBowl {phone}`, `dessert` (flipped so Rosa pushes from her side), `potatoBowl`, `jug`, `phone`, `bubble`, `title`, `label`, `fx` (burst, speed lines, dust).
+- **Cast (POPP v2):** `lena`, `mo`, `dex`, `rosa`, `pip`, `biscuit` (old ids work as aliases). Seated key drawings are built in the kit's units from the dining seat anchors (knees set so the shins drop under the cloth); hands are placed on canvas targets (plates, the bowl, Dex's lap, Mo's mouth) by a small damped solver, so the staging survives rig changes. Three passes per drawing: everyone's `back`, `body`, then `arms` after the props, so Mo's arm crosses the table in front of the bowl.
+- **Absence:** Dex's absent parts use POPP's `absent` (a part list, then `true`); a field-coloured silhouette first hides what is behind him, so the chair and wall lines stop at his outline. The mouth is drawn back in tomato when only it is left.
+- **SF3** uses the kit's own `sit` with `seat` heights.
 
-## Look decisions
+## Look decisions (round 2)
 
-- Flat fields only: butter yellow, bubblegum pink and violet from `POPW.C`; no gradients.
-- Line at about 2.6 px, on faces, hands, folds and props only. Backgrounds are a single lilac or white line, kept sparse.
-- The jokes carry the frames: the sign that says 8 when five of them fill the lift; the uncle reading his phone at arm's length; everyone snapping to face front at the ding, with crisps on the floor and the dog wearing the headphones; "omw!! 5 mins" beside the outline in the saved seat.
+- **No echo of the reference's beats or mapping.** The reference runs crowd on yellow → title on violet → figure on pink. Ours: a family at a table on **sky** → title on **bottle green** (style frame 3 on pink is a still, a sofa with two people, not a travelling figure).
+- **Title colours:** pink face, tomato and white striped stack, on bottle green. No yellow letters, no violet field, no orange-red shadow pair.
+- **One wide shot for the lunch:** every gag reads in the same frame (fork, plate, bowl, mouth, dog), so the eye can follow the tax and the fade together. The butter cloth closes the table so they read seated; the open space under it keeps the phone, Dex's legs and the dog.
+- **Line:** about 2.6 px on faces, hands, props; absent outline 4.2 px for Dex on the sofa, kit default at the table.
 
-## Review round (full size, 480 px wide beside `reference_cast.jpg`, and per-drawing strips)
+## Review (full size, 480 px, beside `reference_frames.jpg` and `reference_cast.jpg`)
 
-| Found | Fix |
+| Checked | Result |
 |---|---|
-| Stand-ins (before the kits landed) were stick-thin and stiff | Swapped to POPP; the stand-in code stays only as a fallback |
-| SF2 crowd too small, too much air above | Scaled the cast to about 1.3–1.5×, so heads sit at about 22% of the height and the five touch both walls |
-| Reaction stretched everyone off the top of the frame | Capped the jump `air` and the stretch; only the one smear drawing (d55) breaks the top edge, for 1/12 s |
-| Bo's headphones did not read at 480 px | Larger cans with a tomato centre, plus music notes while he nods |
-| SF1: Zuzu's violet hoodie vanished on violet; the burst covered his face; Dele was cropped | Pip (white puffer) instead; title moved right; Dele lowered |
-| SF1: the speed lines crossed the title | Moved them above it |
-| SF3: lots of empty pink; the outline friend too faint at 480 px | Zoomed the set 1.22×; absent line 4.2 px |
-| SF3: Femi sat off the end of the sofa | Re-seated him, with seat heights computed per character |
-| Skate: the kick was held for 3 identical drawings (read static) | Added a second kick drawing and a leg-return drawing |
-| Skate: the ollie barely rose | Air doubled; the board follows the feet |
-| End: Dele's waving arm overlapped the end of "chaos" | Title moved left and Dele right |
-| POPP's own board deck is a thin profile, nearly invisible at about 0.8× | The page draws `POPW.skateboard` (Dele's yellow) under him in every drawing |
-| Final kit (17:40): overlapping arms in the crowded lift were hidden or tangled | Layered passes (back, body, arms) |
-| Final kit: Mira's selfie phone covered the lift's floor display, which the ding needs | Display moved right, above Mira and Bo |
-| Final kit's `sit` puts the feet further forward, so the outline friend's shoes ran into Femi's | The friend's feet tucked in and flat; Femi moved 50 px right |
+| Beats and colour mapping | Reference: crowd on yellow → title on violet → one figure on pink over a line horizon. Ours: a seated family at a table on sky → title on bottle green. No crowd-with-phones, no travelling figure, no violet. |
+| Title | Same technique the brief asks for (script, stacked striped shadow), but pink face, tomato and white stack, green field; no yellow letters, no orange and red pair. |
+| Cast | No puffer, slip or red dress, cowboy, muscle man, skater or white-tee-green-trousers. Stylised skin on Rosa (pink) and Pip (peach), neither an archetype echo. Dex's red bucket hat is red, not a white cowboy hat. |
+| SF3 on pink | The one pink field is a still sofa scene (kept by the brief), not a figure crossing a horizon. |
+| At 480 px | Fork across the table, the outline Dex, the phone in the bowl, the pop and Biscuit all read. Plate potatoes are small, so the tax is sold by the arm and the potato on the fork. |
+| Found and fixed this round | Cast read as standing behind a counter → World's cloth (butter) closes the table, knees spread. Pop drawing hid Dex's face under his sleeves → elbows out (the kit's `sit_pop` bend). Burst covered his face → drawn behind him, big on the pop drawing. Hand solver oscillated near the shoulder → damped solver; the chomp fork is aimed at Mo's actual mouth. Biscuit's head hidden by the cloth → he sits in front of it. Bubble over Dex's head → raised above both heads. Dog's title hop crossed the `s` → lowered. |
+| On 2s | Decoded pairs (2d, 2d+1) differ by at most 0.008 mean grey level (codec noise); BT.709 tagged; 240 frames. |
 
 ## Not done or open
 
-- No independent subagent review (none was available to this agent); my own checks are listed above.
-- Mira (long black hair, slip dress, red skin with a pink dress) sits close to the reference's red-dress woman. The Characters agent could change her hair or the colour pair. She appears in SF2 and the lift.
-- Bo's pink skin matches the bubblegum background, so keep him off pink fields.
-
-## Ident timing (10.000 s, 240 frames at 24 fps; drawn on 2s = 12 drawings a second)
-
-Drawing `d` is shown on 24 fps frames `2d` and `2d+1`, from `t = d / 12`. All times are exact multiples of 1/12 s.
-
-| t (s) | 24 fps frame | Drawing | Event | Sound idea |
-|---|---|---|---|---|
-| 0.000 | 0 | 0 | Open on pink: Dele glides in from the left; the line-drawn horizon scrolls past | rolling wheels start |
-| 0.583 | 14 | 7 | Push 1: back foot strikes the ground | scuff / push |
-| 0.667 | 16 | 8 | Push 1 smear drawing (leg stretched with streaks, speed lines) | whoosh |
-| 1.000 | 24 | 12 | Foot back on the board | tap |
-| 1.417 | 34 | 17 | Push 2: foot strike | scuff |
-| 1.500 | 36 | 18 | Push 2 smear frame | whoosh |
-| 1.833 | 44 | 22 | Foot back on the board | tap |
-| 2.167 | 52 | 26 | Ollie crouch (anticipation) | |
-| 2.333 | 56 | 28 | Ollie pop (tail snap) | pop / clack |
-| 2.667 | 64 | 32 | Ollie landing (squash, dust puff) | landing clack |
-| 3.083 | 74 | 37 | Skater whooshes out to the right | whoosh |
-| **3.500** | **84** | **42** | **Hard cut** to the yellow lift: five crammed in, idling (Pip chewing crisps, Bo nodding in headphones, Mira's selfie, Femi's phone at arm's length, Biscuit begging) | lift hum, crunch, tinny music from the headphones |
-| 4.500 | 108 | 54 | Lift lurches: frame drops, everyone squashes (anticipation) | clunk |
-| 4.583 | 110 | 55 | **Everyone reacts at once** (stretch smear): arms up, crisps, both phones and the headphones fly, the dog jumps | group gasp / crash, bark |
-| 4.833 | 116 | 58 | Everyone lands from the jump (squash); a shaky shocked hold follows on 2s; things fall | thump; crisps land one by one, 5.083 to 5.500 |
-| 5.250 | 126 | 63 | Crisp bag lands (small burst) | crinkle thump |
-| 5.417 | 130 | 65 | Uncle's phone lands on the floor | small clatter |
-| 5.500 | 132 | 66 | Mira catches her phone and goes straight back to scrolling | catch |
-| 5.750 | 138 | 69 | The headphones land on the dog's head | tiny boop |
-| 6.000 | 144 | 72 | **Lift ding**: floor 4 to 5; everyone snaps to face front, stiff, as if nothing happened | ding, then silence |
-| **6.500** | **156** | **78** | **Hard cut** to violet; the `s` is already dropping in from above | |
-| 6.667 | 160 | 80 | Title letter 1 lands: `s` | letter hit 1 |
-| 6.833 | 164 | 82 | `m` | 2 |
-| 7.000 | 168 | 84 | `a` | 3 |
-| 7.167 | 172 | 86 | `l` | 4 |
-| 7.333 | 176 | 88 | `l` | 5 |
-| 7.667 | 184 | 92 | `c` (one-beat gap for the word space) | 6 |
-| 7.833 | 188 | 94 | `h` | 7 |
-| 8.000 | 192 | 96 | `a` | 8 |
-| 8.167 | 196 | 98 | `o` | 9 |
-| 8.333 | 200 | 100 | `s` | 10 |
-| 8.500 | 204 | 102 | The stacked, striped shadow pops out behind the title (3 drawings) | thud / bass hit |
-| 8.667 | 208 | 104 | The skater drops in from the top right | whoosh |
-| 8.833 | 212 | 106 | **Dele lands** on his board beside the title (squash, dust); Biscuit jumps up | landing clack, yip |
-| 9.000 | 216 | 108 | Final pose: Dele waves from the board (POPP `wave`, on 2s, with an arm smear every other pair); the title boils; Biscuit pants | |
-| 9.167 | 220 | 110 | Tagline appears: "everyday life, slightly wrong" | |
-| 10.000 | 240 | 120 | End | |
-
-Each letter falls over the two drawings before it lands (`d-2`, `d-1`), squashes on the landing drawing, overshoots up on `d+1`, and settles on `d+2`.
+- Characters' table poses (`sit_eat`, `sit_reach` with `fork`/`forkP`, `sit_ask`, `sit_offer`, `sit_pop`, `look`) are not used yet: the kit's fork hand shape draws no fork yet, and the page's own seated keys already hit the canvas targets. They can replace the page keys later without changing `TL`.
+- The page keeps test overrides (`lb`, `cl`, `tb`, `tc`, and the `lunch`/`title` modes); they do nothing unless set in the URL.
+- No sound mux yet: `audio/ident_mix.wav` does not exist.
