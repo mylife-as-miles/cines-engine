@@ -27,3 +27,9 @@ What this film taught, and how to make the next 2D film this way: `.claude/skill
 ## Credits
 
 Every credit is Osita Miles. In association with Fairground AI TV. Made with free credits from @CapCut. A Cines Production. The score's sampled instruments are credited in `../twelve/audio/score/bank/CREDITS.md`, and the stings use the FluidR3_GM soundfont (`audio/stings/STINGS.md`).
+
+**For the video's description.** Two of the sample libraries are CC BY 3.0, which asks for credit where the film is published; the author keeps source credits off the picture, so they go in the description (settled 5 December). Paste with the film:
+
+> Music samples: piano, Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0); double bass, tonejs-instruments by Nicholaus P. Brosowsky (CC BY 3.0), recorded by Versilian Studios; cello, VSCO 2 Community Edition by Versilian Studios (CC0). Stings played on the Fluid R3 GM soundfont by Frank Wen (MIT).
+
+Cue A uses the piano and cello, cue B the piano, cello and double bass (`audio/score/cueA_events.json`, `cueB_events.json`).

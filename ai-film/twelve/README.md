@@ -36,3 +36,7 @@ What this film taught: `.claude/skills/cines-engine/references/ai-film-twelve.md
 ## Credits
 
 Every credit is Osita Miles. The score's sampled instruments are listed with their licences in `audio/score/bank/CREDITS.md`.
+
+**For the video's description.** Two of the sample libraries are CC BY 3.0, which asks for credit where the film is published; the author keeps source credits off the picture, so they go in the description (settled 5 December). Paste with the film:
+
+> Music samples: piano, Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0); double bass, organ and trumpet, tonejs-instruments by Nicholaus P. Brosowsky (CC BY 3.0), recorded by Versilian Studios; cello, upright piano and brass, VSCO 2 Community Edition by Versilian Studios (CC0).
