@@ -289,7 +289,7 @@
       if (o.fill !== false) { g.fillStyle = F.bg; g.fillRect(0, 0, W, H); }
       A = def.back(g, o, F, mkPen(g, 101 + F.seed + name.length * 13, o.wobble));
       g.restore();
-      const xf = p => { const q = Object.assign({}, p); q.x = x + p.x * k; q.y = y + p.y * k; if (q.w != null) q.w *= k; if (q.h != null) q.h *= k; if (q.r != null) q.r *= k; if (q.floor != null) q.floor = y + p.floor * k; if (q.top != null) q.top = y + p.top * k; return q; };
+      const xf = p => { const q = Object.assign({}, p); q.x = x + p.x * k; q.y = y + p.y * k; if (q.w != null) q.w *= k; if (q.h != null) q.h *= k; if (q.r != null) q.r *= k; if (q.floor != null) q.floor = y + p.floor * k; if (q.top != null) q.top = y + p.top * k; if (q.back != null) q.back = y + p.back * k; if (q.boost != null) q.boost *= k; return q; };
       const res = { name, floorY: y + A.floorY * k, anchors: mapAnchors(A.anchors || {}, xf), bg: F.bg, ink: F.ink, hasFront: !!def.front };
       res.front = function (g2) {
         if (!def.front) return;

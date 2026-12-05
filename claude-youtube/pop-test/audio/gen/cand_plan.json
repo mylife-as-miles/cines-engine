@@ -950,6 +950,36 @@
    "file": "audio/gen/cand_fade_1__air_fall.wav",
    "source": "earshot downlifter/air_fall (a sinking filtered sweep), first 0.6 s",
    "dur_s": 0.599
+  },
+  "swoosh_out": {
+   "file": "audio/gen/cand_fade_1__swoosh_out.wav",
+   "source": "earshot swoosh/out (a whoosh that starts full and fades away) seed 0, 0 semitones down",
+   "dur_s": 0.959
+  },
+  "dash_air": {
+   "file": "audio/gen/cand_fade_1__dash_air.wav",
+   "source": "earshot dash/air (a short whoosh of air dropping in pitch) seed 0, 0 semitones down, low-passed at 9 kHz",
+   "dur_s": 0.545
+  },
+  "deflate": {
+   "file": "audio/gen/cand_fade_1__deflate.wav",
+   "source": "numpy: a tiny deflate, breathy noise in a band falling 1.6 octaves from 2600 Hz",
+   "dur_s": 0.46
+  },
+  "soft_down": {
+   "file": "audio/gen/cand_fade_1__soft_down.wav",
+   "source": "earshot whoosh/soft seed 1, gliding down 7 semitones as it passes, low-passed at 7 kHz, 0 semitones down",
+   "dur_s": 0.361
+  },
+  "rev_swell": {
+   "file": "audio/gen/cand_fade_1__rev_swell.wav",
+   "source": "earshot whoosh/airy seed 0 reversed (a breath swelling in to the step), low-passed at 6 kHz, 2 semitones down",
+   "dur_s": 2.976
+  },
+  "zip_down": {
+   "file": "audio/gen/cand_fade_1__zip_down.wav",
+   "source": "earshot pro_zip/down_warm (a warm falling synth sweep) seed 0, 5 semitones down",
+   "dur_s": 0.489
   }
  },
  "fade_2": {
@@ -982,6 +1012,36 @@
    "file": "audio/gen/cand_fade_2__air_fall.wav",
    "source": "earshot downlifter/air_fall (a sinking filtered sweep), first 0.6 s",
    "dur_s": 0.597
+  },
+  "swoosh_out": {
+   "file": "audio/gen/cand_fade_2__swoosh_out.wav",
+   "source": "earshot swoosh/out (a whoosh that starts full and fades away) seed 0, 3 semitones down",
+   "dur_s": 1.142
+  },
+  "dash_air": {
+   "file": "audio/gen/cand_fade_2__dash_air.wav",
+   "source": "earshot dash/air (a short whoosh of air dropping in pitch) seed 0, 3 semitones down, low-passed at 9 kHz",
+   "dur_s": 0.648
+  },
+  "deflate": {
+   "file": "audio/gen/cand_fade_2__deflate.wav",
+   "source": "numpy: a tiny deflate, breathy noise in a band falling 1.6 octaves from 2186 Hz",
+   "dur_s": 0.5
+  },
+  "soft_down": {
+   "file": "audio/gen/cand_fade_2__soft_down.wav",
+   "source": "earshot whoosh/soft seed 1, gliding down 7 semitones as it passes, low-passed at 7 kHz, 3 semitones down",
+   "dur_s": 0.429
+  },
+  "rev_swell": {
+   "file": "audio/gen/cand_fade_2__rev_swell.wav",
+   "source": "earshot whoosh/airy seed 0 reversed (a breath swelling in to the step), low-passed at 6 kHz, 5 semitones down",
+   "dur_s": 3.538
+  },
+  "zip_down": {
+   "file": "audio/gen/cand_fade_2__zip_down.wav",
+   "source": "earshot pro_zip/down_warm (a warm falling synth sweep) seed 0, 8 semitones down",
+   "dur_s": 0.583
   }
  },
  "fade_3": {
@@ -1014,6 +1074,36 @@
    "file": "audio/gen/cand_fade_3__air_fall.wav",
    "source": "earshot downlifter/air_fall (a sinking filtered sweep), first 0.6 s",
    "dur_s": 0.596
+  },
+  "swoosh_out": {
+   "file": "audio/gen/cand_fade_3__swoosh_out.wav",
+   "source": "earshot swoosh/out (a whoosh that starts full and fades away) seed 0, 6 semitones down",
+   "dur_s": 1.36
+  },
+  "dash_air": {
+   "file": "audio/gen/cand_fade_3__dash_air.wav",
+   "source": "earshot dash/air (a short whoosh of air dropping in pitch) seed 0, 6 semitones down, low-passed at 9 kHz",
+   "dur_s": 0.77
+  },
+  "deflate": {
+   "file": "audio/gen/cand_fade_3__deflate.wav",
+   "source": "numpy: a tiny deflate, breathy noise in a band falling 1.6 octaves from 1838 Hz",
+   "dur_s": 0.54
+  },
+  "soft_down": {
+   "file": "audio/gen/cand_fade_3__soft_down.wav",
+   "source": "earshot whoosh/soft seed 1, gliding down 7 semitones as it passes, low-passed at 7 kHz, 6 semitones down",
+   "dur_s": 0.509
+  },
+  "rev_swell": {
+   "file": "audio/gen/cand_fade_3__rev_swell.wav",
+   "source": "earshot whoosh/airy seed 0 reversed (a breath swelling in to the step), low-passed at 6 kHz, 8 semitones down",
+   "dur_s": 4.207
+  },
+  "zip_down": {
+   "file": "audio/gen/cand_fade_3__zip_down.wav",
+   "source": "earshot pro_zip/down_warm (a warm falling synth sweep) seed 0, 11 semitones down",
+   "dur_s": 0.695
   }
  },
  "big_pop": {
