@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pop Test — people sheet</title>
+<!-- Model sheet for kit/pop_people.js (POPP). Render:
+     node tools/shoot.js src/SHEET_people.html frames/SHEET_people.png 1920 1800 600 -->
+<style>html,body{margin:0;background:#16121a}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1800"></canvas>
+<script src="../kit/pop_people.js"></script>
+<script>
+(function () {
+  const C = document.getElementById('c'), g = C.getContext('2d');
+  const PAL = POPP.PAL, INK = PAL.ink;
+  const Y = PAL.yellow, PK = PAL.pink, VI = PAL.violet;
+  const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+
+  function panel(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
+  function label(x, y, name, role, col, align) {
+    g.textAlign = align || 'center'; g.fillStyle = col || INK;
+    g.font = `700 17px ${SANS}`; g.fillText(name, x, y);
+    if (role) { g.font = `400 14px ${SANS}`; g.fillText(role, x, y + 18); }
+  }
+  function title(x, y, t, sub, col) {
+    g.textAlign = 'left'; g.fillStyle = col || INK;
+    g.font = `800 20px ${SANS}`; g.fillText(t, x, y);
+    if (sub) { g.font = `400 14px ${SANS}`; g.globalAlpha = .8; g.fillText(sub, x, y + 20); g.globalAlpha = 1; }
+  }
+  function ground(x0, x1, y, col, a) { g.save(); g.strokeStyle = col || '#fff'; g.globalAlpha = a == null ? 1 : a; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.restore(); }
+  function shadow(x, y, w, col) { g.save(); g.fillStyle = col; g.beginPath(); g.ellipse(x, y, w, w * .12, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+  // a line-drawn seat (background style: single weight, no fill)
+  function stool(x, y, h, w, col) {
+    g.save(); g.strokeStyle = col || '#fff'; g.lineWidth = 2.4; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(x - w / 2, y - h); g.lineTo(x + w / 2, y - h);
+    g.moveTo(x - w / 2 + 8, y - h); g.lineTo(x - w / 2 + 2, y); g.moveTo(x + w / 2 - 8, y - h); g.lineTo(x + w / 2 - 2, y);
+    g.moveTo(x - w / 2 + 6, y - h * .35); g.lineTo(x + w / 2 - 6, y - h * .35); g.stroke(); g.restore();
+  }
+
+  // ------------------------------------------------------------------ A: the cast (yellow)
+  const A_Y = 0, A_H = 480;
+  panel(0, A_Y, 1920, A_H, Y);
+  title(36, A_Y + 40, 'POP TEST — THE CAST', 'kit/pop_people.js · POPP.figure(g, who, opts)');
+  const base = A_Y + 414, sc = .58;
+  const cast = [
+    ['dele', 300, {}, 'DELE', 'the skater'],
+    ['pip', 510, { holding: 'phone' }, 'PIP', 'small, giant puffer'],
+    ['mira', 710, {}, 'MIRA', 'slip dress, heels'],
+    ['bo', 935, {}, 'BO', 'the gym type'],
+    ['femi', 1170, { holding: 'cup' }, 'UNCLE FEMI', 'short sleeves, sandals'],
+    ['zuzu', 1390, {}, 'ZUZU', 'the kid, big hoodie'],
+    ['biscuit', 1590, { pose: 'stand' }, 'BISCUIT', 'the dog']
+  ];
+  for (const [id, x, o, n, r] of cast) {
+    const dx = id === 'biscuit' ? 20 : 0;
+    shadow(x + dx, base + 4, id === 'biscuit' ? 130 : 70, 'rgba(22,18,26,.08)');
+    POPP.figure(g, id, Object.assign({ x, y: base, scale: id === 'biscuit' ? .66 : sc, pose: 'stand' }, o));
+    label(x + dx, base + 32, n, r);
+  }
+  // hand shapes
+  const hands = [['open', -90], ['point', -90], ['fist', -90], ['peace', -90], ['phone', -60], ['wave', -90], ['palm', -40]];
+  hands.forEach(([s, a], i) => {
+    const x = 1790 + (i % 2) * 70, y = A_Y + 130 + Math.floor(i / 2) * 84;
+    if (i === 6) { POPP.hand(g, 1825, y, s, { size: 58, angle: a, skin: '#3e2116', lw: 2.2 }); return; }
+    POPP.hand(g, x, y, s, { size: 58, angle: a, skin: ['#7b4126', '#f24d3c', '#ff9dc4', '#f7b088', '#a35a32', '#3e2116'][i], lw: 2.2 });
+  });
+  g.font = `700 13px ${SANS}`; g.fillStyle = INK; g.textAlign = 'center';
+  g.fillText('HANDS', 1825, A_Y + 64);
+  g.font = `400 12px ${SANS}`; g.fillText('open · point · fist', 1825, A_Y + 430); g.fillText('peace · phone · wave · palm', 1825, A_Y + 446);
+
+  // ------------------------------------------------------------------ B: the skater in every pose (pink)
+  const B_Y = 480, B_H = 800;
+  panel(0, B_Y, 1920, B_H, PK);
+  title(36, B_Y + 40, 'DELE — EVERY POSE', 'held poses wiggle on their own · cycles are frame-by-frame drawings on 12 fps');
+  const s2 = .4;
+  const row1 = B_Y + 404, row2 = B_Y + 768;
+  const poses = [
+    ['stand', {}, 'stand'], ['lean', {}, 'lean'], ['walk', { drawing: 0 }, 'walk'], ['run', { drawing: 0 }, 'run'],
+    ['skate_push', { drawing: 3 }, 'skate · push'], ['skate_glide', { drawing: 0 }, 'skate · glide'], ['sit', {}, 'sit'], ['jump', { drawing: 4 }, 'jump'],
+    ['slouch', {}, 'slouch'], ['dance_a', { drawing: 0 }, 'dance · point & pop'], ['dance_b', { drawing: 0 }, 'dance · noodle shuffle'], ['phone', {}, 'phone · scrolling'],
+    ['shrug', {}, 'shrug'], ['wave', {}, 'wave'], ['hug', {}, 'hug'], ['point', {}, 'point']
+  ];
+  poses.forEach(([p, o, n], i) => {
+    const col = i % 8, x = 128 + col * 236, y = i < 8 ? row1 : row2;
+    if (p === 'sit') stool(x - 28, y, 138, 90, '#fff');
+    if (p === 'lean') { g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 58, y - 300); g.lineTo(x - 58, y); g.stroke(); g.restore(); }
+    if (p === 'jump') shadow(x, y + 2, 56, 'rgba(22,18,26,.16)');
+    POPP.figure(g, 'dele', Object.assign({ x, y, scale: s2, pose: p }, o));
+    label(x, y + 28, n.toUpperCase(), null);
+  });
+  ground(24, 1896, row1 + 1, '#fff', .55); ground(24, 1896, row2 + 1, '#fff', .55);
+
+  // ------------------------------------------------------------------ C1: walk cycle (violet)
+  const C_Y = 1280, C_H = 520, cb = C_Y + 462;
+  panel(0, C_Y, 780, C_H, VI);
+  title(36, C_Y + 40, 'WALK — 8 DRAWINGS', 'contact · down · passing · up, ×2 · POPP.stride()', '#fff');
+  ground(24, 756, cb + 1, '#fff', .8);
+  for (let i = 0; i < 8; i++) {
+    const x = 84 + i * 90;
+    POPP.figure(g, 'bo', { x, y: cb, scale: .46, pose: 'walk', drawing: i });
+    g.font = `700 15px ${SANS}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(String(i + 1), x, cb + 28);
+  }
+
+  // ------------------------------------------------------------------ C2: motion (pink): squash, stretch + smear, overshoot
+  panel(780, C_Y, 520, C_H, PK);
+  title(810, C_Y + 40, 'SQUASH · STRETCH · SMEAR', 'jump drawings 2, 3, 8 · point drawing 2');
+  ground(800, 1280, cb + 1, '#fff', .55);
+  const mo = [['jump', 1, 'ANTICIPATE', 850], ['jump', 2, 'TAKE-OFF · STRETCH', 958], ['jump', 7, 'LAND · SQUASH', 1068], ['point', 1, 'POINT · SMEAR', 1186]];
+  for (const [p, d, n, x] of mo) {
+    POPP.figure(g, 'dele', { x, y: cb, scale: .38, pose: p, drawing: d, facing: p === 'point' ? 1 : 1 });
+    g.font = `700 12px ${SANS}`; g.fillStyle = INK; g.textAlign = 'center'; g.fillText(n, x, cb + 26);
+  }
+
+  // ------------------------------------------------------------------ C3: absence (yellow)
+  panel(1300, C_Y, 300, C_H, Y);
+  title(1326, C_Y + 40, 'ABSENT', "outline only, no fill");
+  POPP.figure(g, 'femi', { x: 1390, y: cb, scale: .5, pose: 'stand', absent: 'legs' });
+  POPP.figure(g, 'pip', { x: 1528, y: cb, scale: .5, pose: 'shrug', absent: true, absentColor: INK });
+  g.font = `700 12px ${SANS}`; g.fillStyle = INK; g.textAlign = 'center';
+  g.fillText("absent: 'legs'", 1390, cb + 26); g.fillText('absent: true, black', 1528, cb + 26);
+
+  // ------------------------------------------------------------------ C4: together (violet)
+  panel(1600, C_Y, 320, C_H, VI);
+  title(1624, C_Y + 40, 'TOGETHER', "layers: back · body · arms", '#fff');
+  const M = { x: 1690, y: cb, scale: .5, pose: 'stand', mod: { root: [.02, -.96], lean: 6, tilt: 8, ptilt: 6, head: { tilt: 16, dx: .1 }, aF: { h: [.50, .66], s: 'relax', b: 1, r: 40, z: 'front' }, lF: { f: [.20, 0] }, lB: { f: [-.22, 0] }, expr: 'happy' } };
+  const Pp = { x: 1800, y: cb, scale: .5, pose: 'phone', facing: -1, mod: { head: { tilt: -16, dx: -.05 }, aF: { h: [.28, -.18], tt: .5 }, expr: 'grin' } };
+  POPP.figure(g, 'mira', Object.assign({}, M, { layer: 'back' }));
+  POPP.figure(g, 'mira', Object.assign({}, M, { layer: 'body' }));
+  POPP.figure(g, 'pip', Pp);
+  POPP.figure(g, 'mira', Object.assign({}, M, { layer: 'arms' }));
+  g.font = `700 12px ${SANS}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('MIRA + PIP', 1760, cb + 26);
+
+  window.FRAME_READY = true;
+})();
+</script>
+</body></html>

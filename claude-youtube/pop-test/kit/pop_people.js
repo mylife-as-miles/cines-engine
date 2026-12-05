@@ -33,8 +33,12 @@
                   and their interior lines (hems, folds, face) in the same colour.
        absentColor  '#fff' (default) or any colour (black: '#16121a').
        holding    'phone' | 'tote' | 'board' | 'cup' — something in the free hand.
-       layer      'back' | 'front' — draw only the parts behind / in front of the body
-                  plane (for two characters interleaved: A back, B, A front = a hug).
+       layer      'back' | 'body' | 'arms' | 'front' — draw only the parts behind the body
+                  plane, the body, the arms in front of it, or body+arms. A hug between
+                  A and B: A back, B back, A body, B body, A arms, B arms.
+       mod        a partial pose deep-merged over the drawing, e.g. { lean: 30,
+                  aB: { h: [.5, .4] } } (same units as the pose table below).
+       seat       (sit) the scene draws the seat; the pelvis sits ~0.5 leg-lengths up.
        lw         line width in px at this scale (default 2.6 * scale^0.6).
        noBoard    true: skate poses without the board.
        smear      false: suppress smear streaks.
@@ -268,11 +272,13 @@
     this.g = g; this.lw = lw; this.ab = absent; this.acol = acol || '#fff';
     this.on = false; this.dirty = false; this.layer = layer || 'all'; this.skip = false; this.part = '';
   }
-  Painter.prototype.set = function (part, back) {
+  // back: the part is behind the body plane; arm: an arm/hand in front of the body plane
+  Painter.prototype.set = function (part, back, arm) {
     const on = this.ab === true || !!(this.ab && this.ab.has(part));
     if (!on && this.dirty) this.flush();
     this.part = part; this.on = on;
-    this.skip = (this.layer === 'back' && !back) || (this.layer === 'front' && back);
+    const L = this.layer;
+    this.skip = L === 'all' ? false : L === 'back' ? !back : L === 'front' ? !!back : L === 'body' ? (!!back || !!arm) : L === 'arms' ? !arm : false;
   };
   Painter.prototype.A = function () {
     const c = scratch(this.g.canvas.width, this.g.canvas.height), x = c._ctx;
@@ -331,19 +337,20 @@
   const CAST = {
     dele: {
       id: 'dele', name: 'Dele', role: 'the skater', seed: 3, expr: 'smug',
-      head: 64, neck: 30, neckW: 25, torso: 178, leg: 352, arm: 306, ankle: 26, hipW: 24, shW: 44, hand: 58, shoe: 96,
+      head: 64, neck: 30, neckW: 25, torso: 178, leg: 352, arm: 306, ankle: 26, hipW: 24, shW: 44, hand: 72, shoe: 104,
       body: { hip: 44, waist: 36, chest: 46, sh: 50, belly: 0, bust: 0 },
-      legW: { thigh: 46, knee: 30, calf: 34, ankle: 20 }, armW: { up: 29, el: 22, fo: 24, wr: 17 },
+      legW: { thigh: 46, knee: 30, calf: 34, ankle: 20 }, armW: { up: 33, el: 24, fo: 26, wr: 19 },
       skin: '#7b4126', face: { nose: 'long', ear: 1, brow: 1 },
       hair: { type: 'hightop', color: INK },
       top: { type: 'crop', color: PAL.tomato, sleeve: 0.34, ease: 16, hem: 0.44 },
       bottom: { type: 'wide', color: PAL.olive, w: [92, 82, 104], cuff: 1 },
       shoes: { type: 'trainer', color: '#ffffff', sole: '#ffffff', stripe: PAL.tomato },
-      acc: { board: PAL.yellow, wheels: '#ffffff', earring: 1 }
+      acc: { board: PAL.violet, wheels: '#ffffff', earring: 1 },
+      over: { stand: {} }
     },
     pip: {
       id: 'pip', name: 'Pip', role: 'small, in a giant puffer', seed: 11, expr: 'blank',
-      head: 60, neck: 8, neckW: 20, torso: 120, leg: 196, arm: 196, ankle: 22, hipW: 18, shW: 46, hand: 50, shoe: 82,
+      head: 60, neck: 34, neckW: 20, torso: 120, leg: 196, arm: 196, ankle: 22, hipW: 18, shW: 46, hand: 62, shoe: 88,
       body: { hip: 36, waist: 32, chest: 38, sh: 42 },
       legW: { thigh: 30, knee: 20, calf: 22, ankle: 14 }, armW: { up: 22, el: 18, fo: 18, wr: 14 },
       skin: '#f7b088', face: { nose: 'button', ear: 0, brow: 1, cheek: '#ff7f86' },
@@ -352,11 +359,12 @@
       bottom: { type: 'tights', color: INK },
       socks: { color: PAL.tangerine, h: 0.16 },
       shoes: { type: 'chunky', color: PAL.tomato, sole: '#ffffff' },
-      acc: {}
+      acc: {},
+      over: { stand: { root: [0, -.975], lean: 2, ptilt: 0, tilt: 0, head: { tilt: -12 }, lB: { f: [-.16, 0], a: -8 }, lF: { f: [.13, 0], a: 8 }, aB: { h: [-.14, .86], s: 'relax', b: -1, r: 0 }, aF: { h: [.16, .84], s: 'relax', b: 1, r: 0 } } }
     },
     mira: {
       id: 'mira', name: 'Mira', role: 'slip dress and heels', seed: 23, expr: 'cool',
-      head: 58, neck: 34, neckW: 20, torso: 164, leg: 336, arm: 274, ankle: 40, hipW: 22, shW: 40, hand: 52, shoe: 66,
+      head: 58, neck: 34, neckW: 20, torso: 164, leg: 336, arm: 274, ankle: 40, hipW: 22, shW: 40, hand: 64, shoe: 70,
       body: { hip: 50, waist: 30, chest: 40, sh: 42, bust: 8, butt: 10 },
       legW: { thigh: 50, knee: 26, calf: 32, ankle: 15 }, armW: { up: 24, el: 17, fo: 19, wr: 13 },
       skin: '#f24d3c', face: { nose: 'pointy', ear: 0, brow: 1, lips: '#a3172b', lash: 1 },
@@ -364,24 +372,26 @@
       top: { type: 'slip', color: PAL.bubble, hem: -1.02, sheen: 1 },
       bottom: { type: 'bare', shine: 1 },
       shoes: { type: 'heel', color: INK },
-      acc: { glasses: 'sun', tote: PAL.tangerine, earring: 1 }
+      acc: { glasses: 'sun', tote: PAL.tangerine, earring: 1 },
+      over: { stand: { root: [.05, -.965], ptilt: 13, tilt: -9, lean: -4, lB: { f: [-.20, 0], a: -4 }, lF: { f: [.06, 0], a: 14, b: 1 }, legs: 'BF', head: { tilt: -14 } } }
     },
     bo: {
       id: 'bo', name: 'Bo', role: 'the gym type', seed: 37, expr: 'grin',
-      head: 54, neck: 20, neckW: 38, torso: 206, leg: 344, arm: 300, ankle: 26, hipW: 26, shW: 70, hand: 62, shoe: 92,
+      head: 54, neck: 20, neckW: 40, torso: 206, leg: 344, arm: 284, ankle: 26, hipW: 26, shW: 70, hand: 74, shoe: 100,
       body: { hip: 46, waist: 44, chest: 80, sh: 86, pecs: 1 },
-      legW: { thigh: 58, knee: 32, calf: 44, ankle: 24 }, armW: { up: 46, el: 30, fo: 36, wr: 22, bicep: 1 },
+      legW: { thigh: 58, knee: 32, calf: 46, ankle: 24 }, armW: { up: 58, el: 34, fo: 44, wr: 26, bicep: 1 },
       skin: '#ff9dc4', face: { nose: 'bulb', ear: 1, brow: 1 },
       hair: { type: 'crew', color: INK },
       top: { type: 'tank', color: PAL.tangerine },
       bottom: { type: 'shorts', color: PAL.bottle, len: 0.34, w: 74, stripe: '#ffffff', shine: 1 },
       socks: { color: '#ffffff', h: 0.26, stripe: PAL.tomato },
       shoes: { type: 'hightop', color: INK, sole: '#ffffff' },
-      acc: { cap: PAL.tomato, capBack: 1 }
+      acc: { cap: PAL.tomato, capBack: 1 },
+      over: { stand: { root: [0, -.95], lean: -2, ptilt: 0, tilt: 0, head: { tilt: -10 }, lB: { f: [-.34, 0], a: -6 }, lF: { f: [.30, 0], a: 6 }, aB: { h: [-.34, .74], s: 'fist', b: -1, r: 0, c: -.12 }, aF: { h: [.34, .74], s: 'fist', b: 1, r: 0, c: .12 } } }
     },
     femi: {
       id: 'femi', name: 'Uncle Femi', role: 'the uncle', seed: 41, expr: 'smile',
-      head: 66, neck: 14, neckW: 30, torso: 184, leg: 282, arm: 262, ankle: 22, hipW: 26, shW: 50, hand: 58, shoe: 86,
+      head: 66, neck: 14, neckW: 30, torso: 184, leg: 282, arm: 262, ankle: 22, hipW: 26, shW: 50, hand: 70, shoe: 92,
       body: { hip: 52, waist: 56, chest: 54, sh: 52, belly: 30 },
       legW: { thigh: 46, knee: 32, calf: 34, ankle: 22 }, armW: { up: 30, el: 24, fo: 26, wr: 20 },
       skin: '#a35a32', face: { nose: 'big', ear: 1, brow: 2, tache: 1 },
@@ -390,11 +400,12 @@
       bottom: { type: 'wide', color: PAL.cream, w: [88, 74, 78], cuff: 0, belt: INK },
       socks: { color: '#ffffff', h: 0.14 },
       shoes: { type: 'sandal', color: INK, sock: '#ffffff' },
-      acc: { glasses: 'round' }
+      acc: { glasses: 'round' },
+      over: { stand: { root: [-.02, -.96], lean: -7, arch: .1, ptilt: 4, tilt: -3, head: { tilt: -4, dx: .1 }, lB: { f: [-.26, 0], a: -10 }, lF: { f: [.24, 0], a: 10 }, aF: { h: [.24, .52], s: 'relax', b: 1, r: 70 }, aB: { h: [-.20, .80], s: 'relax', b: -1, r: 10 } } }
     },
     zuzu: {
       id: 'zuzu', name: 'Zuzu', role: 'the kid', seed: 53, expr: 'grin',
-      head: 64, neck: 8, neckW: 22, torso: 112, leg: 178, arm: 168, ankle: 20, hipW: 18, shW: 36, hand: 48, shoe: 84,
+      head: 64, neck: 10, neckW: 22, torso: 112, leg: 178, arm: 168, ankle: 20, hipW: 18, shW: 36, hand: 58, shoe: 88,
       body: { hip: 32, waist: 30, chest: 32, sh: 34 },
       legW: { thigh: 28, knee: 20, calf: 22, ankle: 15 }, armW: { up: 20, el: 16, fo: 17, wr: 13 },
       skin: '#3e2116', face: { nose: 'button', ear: 1, brow: 1 },
@@ -403,11 +414,12 @@
       bottom: { type: 'bare' },
       socks: { color: PAL.tangerine, h: 0.24 },
       shoes: { type: 'trainer', color: '#ffffff', sole: '#ffffff', stripe: PAL.violet, big: 1 },
-      acc: {}
+      acc: {},
+      over: { stand: { root: [0, -.96], lean: -4, ptilt: -4, tilt: 4, head: { tilt: -16 }, lB: { f: [-.30, 0], a: -6 }, lF: { f: [.28, 0], a: 6 }, aB: { h: [-.30, .80], s: 'open', b: -1, r: 10 }, aF: { h: [.32, .78], s: 'open', b: 1, r: -10 } } }
     },
     biscuit: {
       id: 'biscuit', name: 'Biscuit', role: 'the dog', seed: 61, dog: true, expr: 'happy',
-      body: 250, bodyH: 92, leg: 128, head: 74, snout: 58, paw: 30, legW: 26,
+      body: 236, bodyH: 88, leg: 132, head: 76, snout: 54, paw: 30, legW: 24,
       color: PAL.tangerine, patch: '#ffffff', ear: INK, collar: PAL.violet, nose: INK
     }
   };
@@ -459,8 +471,8 @@
   const J = {
     j0: { turn: .2, root: [0, -.95], lB: lg(-.2, 0), lF: lg(.2, 0), aB: am(-.1, .9), aF: am(.1, .9), expr: 'neutral' },
     j1: { turn: .25, root: [-.02, -.66], lean: 30, sq: [1.07, .93], lF: lg(.25, 0, 0), lB: lg(-.18, 0, 0), aB: am(-.60, .40, 'open', 1, 30), aF: am(-.48, .52, 'open', 1, 30), head: { tilt: 14 }, expr: 'focus', fr: 2 },
-    j2: { turn: .2, root: [0, -1.06], air: .14, lean: -4, sq: [.88, 1.14], lF: lg(.06, .06, 58), lB: lg(-.04, .07, 62), aB: am(.14, -1.0, 'open', 1, 0), aF: am(.32, -.92, 'open', 1, 0),
-      smear: [{ limb: 'aB', from: [-.60, .40] }, { limb: 'aF', from: [-.48, .52] }], head: { tilt: -12 }, expr: 'grin' },
+    j2: { turn: .2, root: [0, -1.04], air: .12, lean: 4, sq: [.92, 1.08], lF: lg(.08, .04, 52), lB: lg(-.06, .05, 58), aB: am(.42, -.78, 'open', 1, 0), aF: am(.56, -.66, 'open', 1, 0),
+      head: { tilt: -14 }, expr: 'grin' },
     j3: { turn: .2, root: [0, -.92], air: .46, lean: 6, lF: lg(.30, -.40, -15, 1), lB: lg(-.12, -.30, 34, 1), aB: am(-.56, -.36, 'open', 1, 10), aF: am(.62, -.40, 'open', -1, -10), expr: 'grin' },
     j4: { turn: .2, root: [0, -.95], air: .62, lean: 2, lF: lg(.54, -.24, -22, 1), lB: lg(-.52, -.40, 46, 1), aB: am(-.64, -.50, 'open', 1, 10), aF: am(.64, -.56, 'open', -1, -10), head: { tilt: -14 }, expr: 'grin', fr: 2 },
     j5: { turn: .2, root: [0, -.95], air: .64, lean: 0, lF: lg(.56, -.20, -26, 1), lB: lg(-.54, -.36, 50, 1), aB: am(-.66, -.44, 'open', 1, 20), aF: am(.66, -.50, 'open', -1, -20), head: { tilt: -16 }, expr: 'grin' },
@@ -487,11 +499,12 @@
   const SH = { turn: .1, root: [0, -.95], shrug: 1, lean: -2, ptilt: -7, tilt: 4, head: { tilt: 12, nl: .25 }, expr: 'meh',
     lF: lg(.22, 0, 4), lB: lg(-.25, 0, -4), aF: am(.52, .40, 'palm', -1, -40), aB: am(-.52, .42, 'palm', 1, 40) };
   // point (one-shot: wind-up, smear, overshoot, settle, held)
-  const PT = { turn: .3, root: [.02, -.93], lean: 8, lF: lg(.32, 0, -4), lB: lg(-.26, 0, 4), aB: am(-.06, .52, 'fist', 1, 150), head: { tilt: -4 }, expr: 'shout' };
+  const PT = { turn: .3, root: [.02, -.93], lean: 8, lF: lg(.32, 0, -4), lB: lg(-.26, 0, 4), aB: am(-.10, .54, 'fist', -1, -20), head: { tilt: -4 }, expr: 'shout' };
   // hug (arms around someone standing ~0.5 leg-lengths ahead)
   const HG = { turn: .55, root: [.06, -.94], lean: 10, lF: lg(.16, 0, 0), lB: lg(-.34, -.34, 64, 1), aF: am(.50, .12, 'relax', -1, 60, 'back'), aB: am(.56, .16, 'relax', 1, -50, 'front'), head: { tilt: -6, dx: .05 }, expr: 'happy' };
   // wave
   const WV = { turn: .1, root: [.02, -.95], ptilt: 8, lean: -4, tilt: -6, lB: lg(-.26, 0, -4), lF: lg(.22, 0, 4), aB: am(-.12, .92, 'relax', -1, 6), head: { tilt: -6 }, expr: 'smile' };
+  // (wave keys keep the hand at about head height so it reads in a crowd)
 
   const POSES = {
     stand: { loop: true, hold: 8, keys: [STAND, X(STAND, { head: { tilt: -4 }, aB: { h: [-.13, .93], r: 2 } }), X(STAND, { tilt: -6, head: { tilt: -8, dy: -.02 }, aF: { r: 36 } })] },
@@ -524,10 +537,10 @@
       X(PT, { aF: am(.98, -.08, 'point', 1, 4), head: { tilt: -6 } })] },
     hug: { loop: true, hold: 6, keys: [HG, X(HG, { lean: 12, lB: { f: [-.38, -.40], a: 70 }, head: { tilt: -9 } })] },
     wave: { loop: true, hold: 2, keys: [
-      X(WV, { aF: am(.28, -.88, 'wave', -1, -20) }),
-      X(WV, { aF: am(.48, -.76, 'wave', -1, 22), smear: [{ limb: 'aF', from: [.28, -.88] }] }),
-      X(WV, { aF: am(.52, -.72, 'wave', -1, 34) }),
-      X(WV, { aF: am(.32, -.86, 'wave', -1, -14), smear: [{ limb: 'aF', from: [.52, -.72] }] })], hero: 0 }
+      X(WV, { aF: am(.30, -.78, 'wave', -1, -20) }),
+      X(WV, { aF: am(.50, -.66, 'wave', -1, 22), smear: [{ limb: 'aF', from: [.30, -.78] }] }),
+      X(WV, { aF: am(.54, -.62, 'wave', -1, 34) }),
+      X(WV, { aF: am(.34, -.76, 'wave', -1, -14), smear: [{ limb: 'aF', from: [.54, -.62] }] })], hero: 0 }
   };
   POSES.dance = { loop: true, hold: 2, keys: POSES.dance_a.keys.concat(POSES.dance_a.keys, POSES.dance_b.keys, POSES.dance_b.keys) };
 
@@ -594,26 +607,28 @@
   const atS = (S, s, w) => add(S.spine(s), mul(S.sn(s), w));
 
   // ------------------------------------------------------------------ hands
+  // fingers: [index, middle, ring, pinky], each a chain of [angle deg (+ = toward palm side), length in H]
+  const CURL = [[[8, .13], [96, .11]], [[10, .14], [98, .11]], [[12, .13], [100, .1]], [[14, .11], [102, .09]]];
   const GEST = {
-    open: { f: [[[-26, .40]], [[-8, .45]], [[9, .42]], [[26, .34]]], t: [[-62, .2], [-84, .16]], tu: 1 },
-    wave: { f: [[[-12, .41]], [[-3, .46]], [[6, .42]], [[15, .34]]], t: [[-55, .2], [-78, .15]], tu: 1 },
-    palm: { f: [[[-16, .40], [-6, .06]], [[-4, .44]], [[8, .41]], [[20, .34]]], t: [[-58, .2], [-74, .15]], tu: 1 },
-    relax: { f: [[[-4, .22], [34, .18]], [[0, .25], [40, .17]], [[4, .23], [44, .15]], [[8, .19], [48, .13]]], t: [[-34, .18], [-6, .15]], tu: 1, sep: 1 },
-    point: { f: [[[-4, .50]], [[14, .16], [104, .13]], [[18, .15], [108, .12]], [[22, .13], [112, .1]]], t: [[-30, .16], [24, .16]], sep: 1 },
-    fist: { f: [[[14, .15], [108, .12]], [[16, .16], [110, .12]], [[18, .15], [112, .11]], [[20, .13], [114, .1]]], t: [[-24, .14], [48, .17]], sep: 1, palm: .9 },
-    grip: { f: [[[14, .15], [108, .12]], [[16, .16], [110, .12]], [[18, .15], [112, .11]], [[20, .13], [114, .1]]], t: [[-24, .14], [48, .17]], sep: 1, palm: .9 },
-    peace: { f: [[[-18, .47]], [[7, .47]], [[18, .15], [108, .12]], [[22, .13], [112, .1]]], t: [[-30, .16], [26, .16]], sep: 1 },
-    thumb: { f: [[[14, .15], [108, .12]], [[16, .16], [110, .12]], [[18, .15], [112, .11]], [[20, .13], [114, .1]]], t: [[-86, .2], [-94, .14]], sep: 1, palm: .9 },
+    open: { f: [[[-30, .25], [-26, .17]], [[-10, .27], [-6, .19]], [[9, .25], [13, .17]], [[27, .2], [31, .13]]], t: [[-66, .2], [-86, .16]], tu: 1 },
+    wave: { f: [[[-16, .25], [-14, .18]], [[-5, .27], [-3, .19]], [[6, .25], [8, .17]], [[17, .2], [19, .13]]], t: [[-58, .2], [-80, .15]], tu: 1 },
+    palm: { f: [[[-20, .25], [-8, .16]], [[-6, .27], [4, .17]], [[8, .25], [18, .16]], [[22, .2], [30, .12]]], t: [[-60, .2], [-76, .15]], tu: 1 },
+    relax: { f: [[[-8, .23], [26, .17]], [[-1, .26], [32, .17]], [[6, .24], [40, .15]], [[13, .19], [48, .12]]], t: [[-42, .19], [-16, .15]], tu: 1 },
+    point: { ball: 1, f: [[[-6, .28], [-4, .22]]], t: [[18, .2]], sep: 2 },
+    fist: { ball: 1, f: [], t: [[22, .26]], sep: 3 },
+    grip: { ball: 1, f: [], t: [[30, .24]], sep: 3 },
+    peace: { ball: 1, f: [[[-22, .27], [-20, .2]], [[0, .28], [2, .2]]], t: [[24, .22]], sep: 1 },
+    thumb: { ball: 1, f: [], t: [[-84, .2], [-92, .14]], sep: 3 },
     phone: { f: [], t: [], phone: 1 }
   };
-  const FB = [-.135, -.045, .045, .135];
+  const FB = [[.43, -.125], [.47, -.042], [.46, .042], [.42, .124]];
   function fingerChain(base, segs, r, H) {
-    const caps = []; let p = base, ang = 0; const out = [];
+    const caps = []; let p = base;
     for (let i = 0; i < segs.length; i++) {
-      ang = segs[i][0] * D2R; const l = segs[i][1] * H;
+      const ang = segs[i][0] * D2R, l = segs[i][1] * H;
       const q = add(p, [Math.cos(ang) * l, Math.sin(ang) * l]);
-      caps.push(capsule(p, q, r * (i ? .92 : 1), r * (i ? .88 : .96)));
-      out.push(q); p = q;
+      caps.push(capsule(p, q, r * (i ? .94 : 1), r * (i ? .9 : .97)));
+      p = q;
     }
     return { caps, tip: p };
   }
@@ -623,8 +638,8 @@
     if (shape === 'pocket' || shape === 'none') return;
     const G = GEST[shape] || GEST.relax;
     g.save(); g.translate(w[0], w[1]); g.rotate(ang); if (opt.flip) g.scale(1, -1);
-    const r = .072 * H, pk = (G.palm || 1);
-    const palm = blob(S_([[-.06, -.12], [.18, -.19], [.42 * pk, -.19], [.50 * pk, -.04], [.48 * pk, .16], [.24, .2], [-.06, .12]], H));
+    const r = .07 * H, pk = (G.palm || 1);
+    const palm = blob(S_([[-.05, -.12], [.14, -.17], [.40 * pk, -.17], [.48 * pk, -.07], [.47 * pk, .1], [.40 * pk, .17], [.14, .17], [-.05, .12]], H));
     if (G.phone) {
       // palm behind the phone, fingertips over the far edge, thumb on the screen
       const tt = opt.tt || 0;
@@ -642,14 +657,25 @@
       g.restore();
       g.restore(); return;
     }
-    const fingers = [], seps = [];
-    G.f.forEach((segs, i) => { const fc = fingerChain([.44 * H * pk, FB[i] * H * (pk < 1 ? .95 : 1)], segs, r, H); fingers.push(...fc.caps); });
-    const th = fingerChain([.12 * H, -.16 * H], G.t, r * 1.08, H);
+    const fingers = [];
+    if (G.ball) {
+      // a cartoon fist: one rounded knuckle block, any extended fingers, thumb laid over the top
+      const ball = blob(S_([[-.05, -.12], [.14, -.17], [.44, -.18], [.58, -.10], [.60, .06], [.53, .18], [.14, .17], [-.05, .12]], H));
+      G.f.forEach((segs, i) => { const fc = fingerChain([.48 * H, (-.10 + i * .085) * H], segs, r, H); fingers.push(...fc.caps); });
+      P.shape([ball].concat(fingers), skinCol, 1);
+      for (let i = 0; i < G.sep; i++) { const y = (.12 - i * .085) * H; P.line(curve([[.60 * H, y - .01 * H], [.50 * H, y + .005 * H]]), .85); }
+      const th = fingerChain([.14 * H, -.15 * H], G.t, r * 1.12, H);
+      P.shape(th.caps, skinCol, 1);
+      g.restore(); return;
+    }
+    G.f.forEach((segs, i) => { const fc = fingerChain([FB[i][0] * H * pk, FB[i][1] * H], segs, r, H); fingers.push(...fc.caps); });
+    const th = fingerChain([.1 * H, -.15 * H], G.t, r * 1.1, H);
     if (G.tu) P.shape([palm].concat(th.caps, fingers), skinCol, 1);
     else { P.shape([palm].concat(fingers), skinCol, 1); P.shape(th.caps, skinCol, 1); }
-    if (G.sep) for (let i = 0; i < 3; i++) {
-      const y = (FB[i] + FB[i + 1]) / 2 * H;
-      P.line(seg([.42 * H * pk, y], [.56 * H * pk, y]), .8);
+    // knuckle creases between curled fingers
+    if (G.sep) for (let i = 4 - G.sep; i < 3; i++) {
+      const y = (FB[i][1] + FB[i + 1][1]) / 2 * H, x = .5 * H * pk + .1 * H;
+      P.line(curve([[x - .02 * H, y], [x + .05 * H, y + .01 * H]]), .8);
     }
     g.restore();
   }
@@ -676,17 +702,20 @@
       P.line(curve([[-.12 * k, G - .30 * k], [-.06 * k, G - .14 * k], [-.04 * k, G - .06 * k]]), 2.6);
     } else {
       const chunky = sh.type === 'chunky', hi = sh.type === 'hightop';
-      const sT = chunky ? .22 : .15;
-      const sole = blob([[-.30 * k, G - sT * k], [.66 * k, G - (sT + .03) * k], [.80 * k, G - .09 * k], [.76 * k, G, 1], [-.28 * k, G, 1]]);
-      const up = blob([[-.28 * k, G - (sT - .02) * k], [-.27 * k, hi ? -.52 * k : -.16 * k], [-.06 * k, hi ? -.56 * k : -.22 * k], [.10 * k, hi ? -.20 * k : -.08 * k],
-        [.44 * k, G - (sT + .2) * k], [.70 * k, G - (sT + .1) * k], [.76 * k, G - (sT - .01) * k]]);
+      const sT = (chunky ? .16 : .085) * k, gy = G - sT;         // top of the sole
+      const col = hi ? -.42 * k : -.13 * k;                      // collar height (ankle = 0)
+      const up = blob([[-.26 * k, gy + 1, 1], [-.30 * k, (gy + col) * .5], [-.24 * k, col], [-.06 * k, col + .05 * k], [.06 * k, col - .02 * k],
+        [.14 * k, col + .06 * k], [.30 * k, gy - .21 * k], [.52 * k, gy - .19 * k], [.68 * k, gy - .11 * k], [.72 * k, gy + 1, 1]]);
+      const sole = blob([[-.29 * k, gy, 1], [.62 * k, gy, 1], [.76 * k, gy - .03 * k], [.78 * k, G - .03 * k], [.70 * k, G, 1], [-.28 * k, G, 1]]);
       P.shape([up], sh.color, 1);
       P.shape([sole], sh.sole || '#fff', 1);
-      // laces, collar, side stripe
-      for (let i = 0; i < 3; i++) { const x = (.10 + i * .1) * k, y = (hi ? -.12 : -.04) * k + i * .07 * k + (G - .2 * k) * (i * .18); P.line(seg([x - .03 * k, y - .05 * k], [x + .05 * k, y + .04 * k]), .9); }
-      if (sh.stripe) P.line(curve([[-.20 * k, G - (sT + .02) * k], [.05 * k, G - (sT + .16) * k], [.28 * k, G - (sT + .06) * k]]), 2.4, sh.stripe);
-      if (hi) P.line(curve([[-.24 * k, -.30 * k], [-.10 * k, -.32 * k], [.02 * k, -.28 * k]]), .9);
-      if (chunky) P.line(curve([[-.22 * k, G - .11 * k], [.3 * k, G - .12 * k], [.7 * k, G - .1 * k]]), .9);
+      // laces, toe cap, side stripe
+      const l0 = [.11 * k, col + .1 * k], l1 = [.30 * k, gy - .19 * k];
+      for (let i = 0; i < 3; i++) { const c = lerp2(l0, l1, .1 + i * .36); P.line(seg(add(c, [-.045 * k, -.02 * k]), add(c, [.03 * k, .05 * k])), .9); }
+      P.line(curve([[.46 * k, gy], [.50 * k, gy - .12 * k], [.62 * k, gy - .14 * k]]), .9);
+      if (sh.stripe) P.line(curve([[-.20 * k, gy - .03 * k], [.0 * k, gy - .13 * k], [.24 * k, gy - .03 * k]]), 2.6, sh.stripe);
+      if (hi) { P.line(curve([[-.27 * k, col + .26 * k], [-.10 * k, col + .22 * k], [.08 * k, col + .26 * k]]), .9); P.dot(-.17 * k, col + .14 * k, .022 * k, '#fff'); }
+      if (chunky) P.line(curve([[-.26 * k, G - .08 * k], [.3 * k, G - .085 * k], [.74 * k, G - .08 * k]]), .9);
     }
     g.restore();
   }
@@ -764,7 +793,7 @@
     else if (HT === 'long') P.ink(blob(H([[-.22, -.40], [-.04, -.70], [.30, -.78], [.42, -.84], [.24, -1.04], [-.12, -1.08], [-.48, -.92], [-.58, -.56], [-.44, -.30]])));
     else if (HT === 'crew') P.ink(blob(H([[-.42, -.50], [-.38, -.90], [-.02, -1.08], [.30, -.98], [.38, -.82], [.20, -.84], [-.10, -.74], [-.28, -.50]])));
     else if (HT === 'bald') {
-      P.ink(blob(H([[-.44, -.22], [-.48, -.56], [-.38, -.68], [-.22, -.56], [-.20, -.30]])));
+      P.ink(blob(H([[-.42, -.18], [-.47, -.50], [-.40, -.66], [-.33, -.60], [-.37, -.42], [-.30, -.20]])));
       P.hl(arcP(-.02 * h, -.62 * h, .32 * h, -2.2, -1.5), 1.2);
     }
     else if (HT === 'puffs') P.ink(blob(H([[-.42, -.50], [-.38, -.88], [.06, -1.04], [.34, -.88], [.34, -.78], [.04, -.80], [-.24, -.62]])));
@@ -821,7 +850,9 @@
     if (ch.dog) return dogFigure(g, ch, o);
     const def = POSES[o.pose || 'stand'] || POSES.stand;
     const pk = pickKey(def, o);
-    const p = pk.key;
+    const pn = POSES[o.pose] ? o.pose : 'stand';
+    let p = ch.over && ch.over[pn] ? merge(pk.key, ch.over[pn]) : pk.key;
+    if (o.mod) p = merge(p, o.mod);
     const scale = o.scale == null ? 1 : o.scale, facing = (o.facing || 1) < 0 ? -1 : 1;
     const fr = o.t != null ? Math.floor(o.t * 12 + 1e-6) + (o.offset || 0) : 0;
     const expr = o.expr || p.expr || ch.expr || 'neutral';
@@ -906,7 +937,7 @@
       const sm = smears.find(z => z.limb === 'l' + s);
       if (sm && !P.skip) drawLimbSmear(P, g, ch, S, 'l' + s, sm, wide ? bot.color : legCol, wide ? bot.w[2] * .8 : ch.legW.ankle * 2.2);
       if (wide) {
-        drawShoe(P, g, ch, Lg.ank, Lg.a, {}); // trousers fall over the shoe
+        P.set('shoe' + s); drawShoe(P, g, ch, Lg.ank, Lg.a, {}); // trousers fall over the shoe
         P.set(part);
         const sk = skin(nd[s], tw, 0, 1, 'round', 'flat', ch.ankle * .72);
         P.shape(isNear && pelvis ? [sk.path, pelvis] : [sk.path], bot.color, 0);
@@ -950,8 +981,7 @@
           if (bot.stripe) P.line(edge(sh, sideToward(sh, other) === 'L' ? 'R' : 'L', .1, .9, 5), 2.2, bot.stripe);
           if (isNear) P.line(edge(sh, sideToward(sh, other), .3, .95, 0), 1);
         }
-        drawShoe(P, g, ch, Lg.ank, Lg.a, {});
-        P.set('shoe' + s);
+        P.set('shoe' + s); drawShoe(P, g, ch, Lg.ank, Lg.a, {});
       }
       // shoe part label is used for absence of shoes (drawn inside drawShoe under current part)
     }
@@ -974,6 +1004,10 @@
     P.set('torso');
     const bodyRows = [[-.08, b.hip * .9], [0, b.hip], [.42, b.waist, 0, belly], [.74, b.chest, 0, bust], [.9, b.sh], [1.0, b.sh * .78], [1.06, ch.neckW * .6]];
     if (top.type !== 'puffer' && top.type !== 'hoodie') P.shape(blob(torsoPts(S, bodyRows, ch)), ch.skin, 0);
+    // the neck sits under the garment's neckline
+    P.set('neck');
+    P.shape(capsule(S.neckBase, add(S.headBase, mul(sub(S.neckBase, S.headBase), .05)), ch.neckW * .5, ch.neckW * .46), ch.skin, 0);
+    P.set('torso');
     const kF = 1 - .2 * S.turn;
     const frontX = s => atS(S, s, 0);
     if (top.type === 'crop' || top.type === 'tee') {
@@ -992,7 +1026,6 @@
       P.shape(blob(torsoPts(S, rows, ch)), top.color, 0);
       P.line(curve([atS(S, .95, -ch.neckW * .55), atS(S, .86, 0), atS(S, .95, ch.neckW * .55)]), .9);
       if (b.pecs) { P.line(curve([atS(S, .76, -b.chest * .55), atS(S, .66, -b.chest * .1), atS(S, .72, b.chest * .05)]), .9); P.line(curve([atS(S, .72, b.chest * .15), atS(S, .66, b.chest * .4), atS(S, .74, b.chest * .7)]), .9); }
-      P.line(curve([atS(S, -.1, b.hip * .2), atS(S, .2, b.hip * .25)]), .8);
       // armhole edges
       P.line(curve([atS(S, .92, -b.sh * .5), atS(S, .80, -b.chest * .88), atS(S, .66, -b.chest * .98)]), .9);
       P.line(curve([atS(S, .92, b.sh * .5), atS(S, .80, b.chest * .86), atS(S, .66, b.chest * .96)]), .9);
@@ -1033,7 +1066,7 @@
       // sheen + a side seam + hem line
       P.hl(curve([atS(S, .3, b.waist * .5), atS(S, .0, b.hip * .62), atS(S, -.3, b.hip * .7)]), 1.4);
       P.hl(curve([atS(S, .55, -b.chest * .55), atS(S, .5, -b.chest * .5)]), 1.4);
-      P.line(curve([atS(S, -.1, (b.hip + 4) * .1), atS(S, hem + .1, (b.hip + 20) * .16)]), .9);
+      P.line(curve([atS(S, hem + .32, (b.hip + 10) * .22), atS(S, hem + .06, (b.hip + 22) * .3)]), .9);
       P.line(curve([atS(S, .76, -b.chest * .9), atS(S, .79, 0), atS(S, .76, b.chest * .9)]), .9);
     }
   }
@@ -1052,36 +1085,28 @@
   }
   function drawPuffer(P, g, ch, S) {
     const b = ch.body, top = ch.top, W0 = top.w || 100, lo = top.low || -.9, rows = top.rows || 5;
-    const kF = 1 - .2 * S.turn, kB = 1 - .3 * S.turn;
-    const hiS = 1.04;
-    // outline: scalloped sides
+    const kF = 1 - .2 * S.turn, kB = 1 - .3 * S.turn, hiS = 1.0, N = rows * 2;
+    const wAt = s => { const u = clamp((s - lo) / (hiS - lo), 0, 1); return W0 * (.8 + .2 * Math.sin(u * Math.PI * .95 + .15)); };
+    // outline: pillows pinched at every seam
     const F = [], Bk = [];
-    for (let i = 0; i <= rows * 2; i++) {
-      const s = lo + (hiS - lo) * i / (rows * 2);
-      const prof = Math.sin(clamp((s - lo) / (hiS - lo), 0, 1) * Math.PI * .92 + .18);
-      const bump = i % 2 ? 10 : -4;
-      const w = W0 * (.78 + .22 * prof) + bump;
+    for (let i = 0; i <= N; i++) {
+      const s = lo + (hiS - lo) * i / N, w = wAt(s) + (i % 2 ? 13 : -6);
       F.push(atS(S, s, w * kF)); Bk.push(atS(S, s, -w * kB));
     }
-    const top2 = atS(S, hiS + .1, 0);
-    const pts = F.concat([top2], Bk.reverse());
+    const pts = F.concat([atS(S, hiS + .1, W0 * .5 * kF), atS(S, hiS + .13, 0), atS(S, hiS + .1, -W0 * .5 * kB)], Bk.reverse());
     pts[0][2] = 1; pts[pts.length - 1][2] = 1;
-    const path = blob(pts);
-    P.shape(path, top.color, 0);
-    // row seams, cells and zip
+    P.shape(blob(pts), top.color, 0);
+    // seams across, cell seams down, zip
     for (let i = 1; i < rows; i++) {
-      const s = lo + (hiS - lo) * i / rows;
-      P.line(curve([atS(S, s + .02, -W0 * .86 * kB), atS(S, s - .05, 0), atS(S, s + .02, W0 * .86 * kF)]), 1);
-      for (let j = -1; j <= 1; j += 2) {
-        const off = ((i % 2) ? .45 : .2) * j * W0;
-        const sA = lo + (hiS - lo) * (i - 1) / rows, sB = s;
-        if (i % 2) P.line(curve([atS(S, sA + .03, off), atS(S, (sA + sB) / 2, off * 1.05), atS(S, sB - .03, off)]), .9);
-      }
+      const s = lo + (hiS - lo) * i / rows, w = wAt(s) - 6;
+      P.line(curve([atS(S, s, -w * kB), atS(S, s - .045, -w * .4 * kB), atS(S, s - .05, 0), atS(S, s - .045, w * .4 * kF), atS(S, s, w * kF)]), 1);
     }
-    P.line(curve([atS(S, lo + .02, -W0 * .9 * kB), atS(S, lo - .02, 0), atS(S, lo + .02, W0 * .9 * kF)]), 1);
-    const zx = W0 * .42 * S.turn;
-    P.line(curve([atS(S, hiS, zx), atS(S, .4, zx + 6), atS(S, lo + .02, zx)]), 1);
-    P.hl(curve([atS(S, .7, W0 * .55), atS(S, .62, W0 * .62)]), 1.4); P.hl(curve([atS(S, .1, W0 * .7), atS(S, .02, W0 * .74)]), 1.4);
+    for (let i = 0; i < rows; i++) {
+      const sA = lo + (hiS - lo) * i / rows, sB = lo + (hiS - lo) * (i + 1) / rows;
+      for (const j of [-1, 1]) { const x = j * W0 * (.5 + (i % 2) * .08) * (j < 0 ? kB : kF); P.line(curve([atS(S, sA + .05, x), atS(S, (sA + sB) / 2, x * 1.06), atS(S, sB - .06, x)]), .9); }
+    }
+    const zx = W0 * .45 * S.turn;
+    P.line(curve([atS(S, hiS + .1, zx), atS(S, .4, zx + 4), atS(S, lo + .01, zx)]), 1);
   }
   function drawPufferCollar(P, g, ch, S) {
     const b = ch.body, top = ch.top, W0 = top.w || 100;
@@ -1109,10 +1134,6 @@
 
   function drawNeckHead(P, g, ch, S, expr, o) {
     const top = ch.top || {};
-    // neck
-    P.set('neck');
-    const nk = capsule(S.neckBase, S.headBase, ch.neckW * .5, ch.neckW * .46);
-    if (top.type !== 'puffer' || !top.collar) P.shape(nk, ch.skin, 0); else P.shape(nk, ch.skin, 0);
     // hood behind the head
     if (top.type === 'hoodie') {
       P.set('hood');
@@ -1143,12 +1164,13 @@
     // hand flip so the thumb sits on the body's front side when the arm hangs
     const flip = q.flip != null ? q.flip : (side === 'B') !== (end.t[1] > 0 ? false : true) ? false : true;
     const sleeveCol = top.color;
-    if (sm && !P.skip) { P.set(part, back); drawLimbSmear(P, g, ch, S, k, sm, ['puffer', 'hoodie'].includes(top.type) ? sleeveCol : ch.skin, ch.hand * .7); }
+    const fa = !back;
+    if (sm) { P.set(part, back, fa); if (!P.skip) drawLimbSmear(P, g, ch, S, k, sm, ['puffer', 'hoodie'].includes(top.type) ? sleeveCol : ch.skin, ch.hand * .7); }
     // held things behind the hand
     const isFree = holding && ((side === 'B' && shape !== 'phone') || false);
-    if (isFree && holding === 'tote') { P.set('prop', back); drawToteHand(P, g, ch, wr); }
-    if (isFree && holding === 'board') { P.set('prop', back); drawBoard(P, g, add(wr, [ch.hand * .2, ch.leg * .3]), ch.leg * .9, (ch.acc || {}).board || PAL.lilac, '#fff', -78 * D2R, true); }
-    P.set(part, back);
+    if (isFree && holding === 'tote') { P.set('prop', back, fa); drawToteHand(P, g, ch, wr); }
+    if (isFree && holding === 'board') { P.set('prop', back, fa); drawBoard(P, g, add(wr, [ch.hand * .2, ch.leg * .3]), ch.leg * .9, (ch.acc || {}).board || PAL.lilac, '#fff', -78 * D2R, true); }
+    P.set(part, back, fa);
     const awf = armWF(ch);
     const ends = shape === 'pocket' ? .9 : 1;
     const sk = skin(nd, awf, 0, ends, 'round', shape === 'pocket' ? 'flat' : 'round');
@@ -1180,11 +1202,11 @@
     const hPart = 'hand' + side;
     let tipInfo = wr;
     if (shape === 'pocket') {
-      P.set(part, back);
+      P.set(part, back, fa);
       const e = nAt(nd, .9); const n = perp(e.t);
       P.line(curve([add(e.p, mul(n, ch.armW.wr * .9)), add(e.p, mul(e.t, 3)), add(e.p, mul(n, -ch.armW.wr * .9))]), 1);
     } else {
-      P.set(hPart, back);
+      P.set(hPart, back, fa);
       const H = ch.hand * (sm ? 1.06 : 1);
       if (holding === 'cup' && side === 'B' && shape !== 'phone') drawCup(P, g, add(wr, mul(end.t, H * .45)), H);
       drawHand(P, g, ch.skin, H, wr, ang, holding && side === 'B' && ['tote', 'board', 'cup'].includes(holding) ? 'grip' : (holding === 'phone' && side === 'B' ? 'phone' : shape), { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
@@ -1202,34 +1224,31 @@
     }
     const sk = skin(nd, armWF(ch), 0, 1, 'round', 'round');
     P.shape(sk.path, ch.skin, 0);
-    P.shape(paths, col, 0);
+    P.shape(paths, col, col === '#ffffff' ? .55 : 0);
     for (const i of seps) { const u = i / segs * .86, s = nAt(nd, u), n = perp(s.t), w = w0 * (1 - i * .08) * .46;
       P.line(curve([add(s.p, mul(n, w)), add(s.p, mul(s.t, -4)), add(s.p, mul(n, -w))]), 1); }
     const e = nAt(nd, .86), n = perp(e.t);
     P.line(curve([add(e.p, mul(n, w0 * .3)), add(e.p, mul(e.t, 6)), add(e.p, mul(n, -w0 * .3))]), 1);
   }
   function drawLimbSmear(P, g, ch, S, k, sm, col, width) {
-    // ribbon from where the hand/foot was to where it is, plus speed lines
+    // a tapered ribbon in the limb's colour from where the hand/foot was to where it is, plus speed lines
     const isLeg = k[0] === 'l';
     const now = isLeg ? S[k].ank : S[k].wr;
-    const from = isLeg ? [sm.from[0] * S.L, sm.from[1] * S.L - ch.ankle] : add(S[k].sh, mul(sm.from, S.A));
-    const root = isLeg ? S[k].hip : S[k].sh;
-    // arc between the two positions around the joint root
-    const a0 = Math.atan2(from[1] - root[1], from[0] - root[0]), a1 = Math.atan2(now[1] - root[1], now[0] - root[0]);
-    let da = a1 - a0; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU;
-    const r0 = dist(from, root), r1 = dist(now, root);
-    const pts = [], N = 10;
-    for (let i = 0; i <= N; i++) { const t = i / N, a = a0 + da * t, r = lerp(r0, r1, t) * 1.04; pts.push([root[0] + Math.cos(a) * r, root[1] + Math.sin(a) * r]); }
-    const Lp = [], Rp = [];
-    for (let i = 0; i <= N; i++) {
-      const t = i / N, c = pts[i], tn = norm(sub(pts[Math.min(N, i + 1)], pts[Math.max(0, i - 1)])), n = perp(tn), w = width * (.08 + .5 * t * t);
+    const toW = q => isLeg ? [q[0] * S.L, q[1] * S.L - ch.ankle] : add(S[k].sh, mul(q, S.A));
+    const from = toW(sm.from), root = isLeg ? S[k].hip : S[k].sh;
+    const m = lerp2(from, now, .5);
+    const via = sm.via ? toW(sm.via) : add(m, mul(sub(m, root), .3));
+    const N = 14, pts = [];
+    for (let i = 0; i <= N; i++) pts.push(quad(from, via, now, i / N));
+    const t0 = .3, Lp = [], Rp = [], tan = i => norm(sub(pts[Math.min(N, i + 1)], pts[Math.max(0, i - 1)]));
+    for (let i = Math.round(N * t0); i <= N; i++) {
+      const t = (i / N - t0) / (1 - t0), c = pts[i], n = perp(tan(i)), w = width * .5 * Math.pow(t, 1.6);
       Lp.push(add(c, mul(n, w))); Rp.push(add(c, mul(n, -w)));
     }
-    P.shape(poly(Lp.concat(Rp.reverse()), true), col, 0);
-    // speed lines behind
+    P.shape(blob(Lp.concat(Rp.reverse())), col, 0);
     for (let j = -1; j <= 1; j++) {
-      const off = j * width * .42, sub0 = 2 + Math.abs(j), q = [];
-      for (let i = sub0; i <= N - 2; i++) { const c = pts[i], tn = norm(sub(pts[Math.min(N, i + 1)], pts[Math.max(0, i - 1)])), n = perp(tn); q.push(add(c, mul(n, off - width * .75 * Math.sign(da)))); }
+      const q = [];
+      for (let i = Math.round(N * (.12 + Math.abs(j) * .12)); i <= Math.round(N * (.62 - Math.abs(j) * .06)); i++) q.push(add(pts[i], mul(perp(tan(i)), j * width * .3)));
       if (q.length > 1) P.line(curve(q), .9);
     }
   }
@@ -1248,7 +1267,7 @@
   }
   function drawBoard(P, g, at, Lb, col, wheel, ang, vertical) {
     g.save(); g.translate(at[0], at[1]); if (ang) g.rotate(ang);
-    const t = Lb * .045, wr = Lb * .055, y = vertical ? 0 : -(wr * 2 + Lb * .02);
+    const t = Lb * .05, wr = Lb * .055, y = vertical ? 0 : -(wr * 2 + Lb * .03);
     const deck = blob([[-Lb * .5, y - t * 2.4], [-Lb * .40, y - t * .6], [Lb * .40, y - t * .6], [Lb * .5, y - t * 2.4], [Lb * .52, y - t * 1.2], [Lb * .42, y + t * .5], [-Lb * .42, y + t * .5], [-Lb * .52, y - t * 1.2]]);
     P.shape([poly([[-Lb * .3, y + t * .4], [-Lb * .26, y + t * .4 + wr * .9], [-Lb * .22, y + t * .4]], true), poly([[Lb * .3, y + t * .4], [Lb * .26, y + t * .4 + wr * .9], [Lb * .22, y + t * .4]], true)], INK, 0);
     P.shape([circ(-Lb * .27, y + t * .5 + wr, wr), circ(Lb * .27, y + t * .5 + wr, wr)], wheel, 1);
@@ -1271,9 +1290,9 @@
       DP(.18, 0, [[.2, .62], [.06, .66], [-.1, .62], [-.2, .64]], -10, 20, { mouth: 'open', ear: 1.6, sq: [.9, 1.05] }),
       DP(.06, 6, [[-.40, .86], [-.28, .92], [.42, .80], [.30, .86]], -4, 30, { mouth: 'open', ear: 1, sq: [1.08, .95] }),
       DP(.14, 0, [[.1, .7], [-.04, .74], [.12, .72], [.02, .7]], -8, 16, { mouth: 'open', ear: 1.3 })] },
-    sit: { loop: true, hold: 8, keys: [DP(-.12, 34, [[.0, 1.18], [.08, 1.18], [.55, .20], [.62, .26]], -30, 120, { mouth: 'open', sit: 1 }), DP(-.12, 34, [[.0, 1.18], [.08, 1.18], [.55, .20], [.62, .26]], -24, 150, { mouth: 'open', sit: 1 })] },
-    jump: { loop: true, hold: 2, keys: [DP(.55, 24, [[.36, .5], [.48, .44], [-.55, .9], [-.45, .95]], -12, -20, { mouth: 'open', ear: 2 }), DP(.62, 20, [[.42, .4], [.55, .36], [-.5, .84], [-.4, .9]], -14, -10, { mouth: 'open', ear: 2.2 })] },
-    beg: { loop: true, hold: 6, keys: [DP(-.12, 62, [[.36, .55], [.46, .5], [.5, .1], [.6, .14]], -50, 130, { mouth: 'open', sit: 1 }), DP(-.12, 62, [[.38, .45], [.5, .4], [.5, .1], [.6, .14]], -46, 150, { mouth: 'open', sit: 1 })] }
+    sit: { loop: true, hold: 8, keys: [DP(-.2, 30, [[.04, 1.2], [.12, 1.2], [.5, .30], [.58, .34]], 24, 120, { mouth: 'open', sit: 1 }), DP(-.2, 30, [[.04, 1.2], [.12, 1.2], [.5, .30], [.58, .34]], 30, 150, { mouth: 'open', sit: 1 })] },
+    jump: { loop: true, hold: 2, keys: [DP(.55, 24, [[.36, .5], [.48, .44], [-.55, .9], [-.45, .95]], 14, -20, { mouth: 'open', ear: 2 }), DP(.62, 20, [[.42, .4], [.55, .36], [-.5, .84], [-.4, .9]], 12, -10, { mouth: 'open', ear: 2.2 })] },
+    beg: { loop: true, hold: 6, keys: [DP(-.2, 58, [[.36, .55], [.46, .5], [.5, .3], [.6, .34]], 40, 130, { mouth: 'open', sit: 1 }), DP(-.2, 58, [[.38, .45], [.5, .4], [.5, .3], [.6, .34]], 46, 150, { mouth: 'open', sit: 1 })] }
   };
   function dogFigure(g, ch, o) {
     const def = DOGPOSES[o.pose] || DOGPOSES.stand, pk = pickKey(def, o), p = pk.key;
@@ -1282,68 +1301,75 @@
     if (p.sq) g.scale(p.sq[0], p.sq[1]);
     const lw = (o.lw || 2.6 * Math.pow(scale, .6)) / scale;
     const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer);
-    const Ld = ch.leg, Bl = ch.body, Bh = ch.bodyH, tl = (p.tilt || 0) * D2R;
-    const mid = [0, -(Ld + Bh * .25) - (p.y || 0) * Ld];
-    const ax = [Math.cos(-tl), Math.sin(-tl)], ay = perp(ax);
-    const sh = add(mid, mul(ax, Bl * .34)), hp = add(mid, mul(ax, -Bl * .36));
+    const Ld = ch.leg, Bl = ch.body, Bh = ch.bodyH, tl = (p.tilt || 0) * D2R, h = ch.head, sn = ch.snout;
+    const mid = [0, -(Ld + Bh * .2) - (p.y || 0) * Ld];
+    const ax = [Math.cos(-tl), Math.sin(-tl)], ay = perp(ax);        // ax: tail→chest, ay: points down (belly)
+    const at = (c, a, b2) => add(add(c, mul(ax, a)), mul(ay, b2));
+    const sh = at(mid, Bl * .36, 0), hp = at(mid, -Bl * .36, 0);
     const legAt = (root, pw, b) => { const f = add(root, [pw[0] * Ld, pw[1] * Ld]); return { root, f, k: ik(root, f, Ld * .5, Ld * .5, b) }; };
-    const legs = [legAt(add(sh, mul(ax, -8)), p.paws[0], -1), legAt(sh, p.paws[1], -1), legAt(add(hp, mul(ax, -8)), p.paws[2], 1), legAt(hp, p.paws[3], 1)];
-    const lwf = wkeys([[0, ch.legW * 1.5], [.4, ch.legW], [1, ch.legW * .8]]);
-    const paw = (lgx, near) => {
-      const nd = noodle(lgx.root, lgx.k, lgx.f, .85, 0), sk = skin(nd, lwf, 0, 1, 'round', 'round');
-      P.shape(sk.path, near ? ch.color : shade(ch.color, -.12), 0);
-      const pp = ell(lgx.f[0] + ch.paw * .32, lgx.f[1] + 2, ch.paw * .62, ch.paw * .38, 0);
-      P.shape(pp, near ? ch.patch : shade(ch.patch, -.08), 1);
-      P.line(seg([lgx.f[0] + ch.paw * .4, lgx.f[1] - 2], [lgx.f[0] + ch.paw * .4, lgx.f[1] + 8]), .8);
+    const legs = [legAt(at(sh, -10, 0), p.paws[0], -1), legAt(at(sh, 6, 4), p.paws[1], -1), legAt(at(hp, -6, 0), p.paws[2], 1), legAt(at(hp, 8, 4), p.paws[3], 1)];
+    const lwf = wkeys([[0, ch.legW * 1.7], [.35, ch.legW * 1.05], [.6, ch.legW * .95], [1, ch.legW * .8]]);
+    const dark = shade(ch.color, -.14);
+    const paw = (lgx, near, part) => {
+      P.set(part);
+      const nd = noodle(lgx.root, lgx.k, lgx.f, .8, 0), sk = skin(nd, lwf, 0, 1, 'round', 'round');
+      P.shape(sk.path, near ? ch.color : dark, 0);
+      const pp = blob([[lgx.f[0] - ch.paw * .45, lgx.f[1] - ch.paw * .3], [lgx.f[0] + ch.paw * .5, lgx.f[1] - ch.paw * .28], [lgx.f[0] + ch.paw * .9, lgx.f[1] + ch.paw * .25], [lgx.f[0] + ch.paw * .7, lgx.f[1] + ch.paw * .4, 1], [lgx.f[0] - ch.paw * .45, lgx.f[1] + ch.paw * .4, 1]]);
+      P.shape(pp, near ? ch.patch : shade(ch.patch, -.1), 0);
+      P.line(seg([lgx.f[0] + ch.paw * .45, lgx.f[1] + ch.paw * .05], [lgx.f[0] + ch.paw * .42, lgx.f[1] + ch.paw * .38]), .85);
+      P.line(seg([lgx.f[0] + ch.paw * .15, lgx.f[1] + ch.paw * .02], [lgx.f[0] + ch.paw * .12, lgx.f[1] + ch.paw * .38]), .85);
+      if (near) P.hl(edge(sk, 'R', .45, .6, ch.legW * .2), 1.1);
     };
-    P.set('legF'); paw(legs[0], false); paw(legs[2], false);
-    // tail
+    paw(legs[0], false, 'legF'); paw(legs[2], false, 'legF');
+    // tail: a noodle that curls up and wags on the t clock
     P.set('torso');
-    const ta = (p.tail == null ? 40 : p.tail) * D2R;
-    const tb = add(hp, mul(ax, -Bh * .3)), tdir = rot([-1, 0], ta * (facing ? 1 : 1));
-    const tk = add(tb, add(mul(tdir, Ld * .45), mul(ay, -Ld * .1))), te = add(tk, rot(mul(tdir, Ld * .45), .5));
-    const tn = noodle(tb, tk, te, 1, .1);
-    P.shape(skin(tn, wkeys([[0, 22], [1, 8]]), 0, 1, 'round', 'round').path, ch.color, 0);
-    // body
-    const body = blob([add(hp, mul(ay, -Bh * .5)), add(mid, mul(ay, -Bh * .44)), add(sh, mul(ay, -Bh * .56)), add(add(sh, mul(ax, Bh * .42)), mul(ay, -Bh * .05)), add(add(sh, mul(ax, Bh * .22)), mul(ay, Bh * .52)),
-      add(mid, mul(ay, Bh * .36)), add(add(hp, mul(ax, -Bh * .22)), mul(ay, Bh * .42)), add(add(hp, mul(ax, -Bh * .48)), mul(ay, -Bh * .05))]);
+    const wag = o.t != null ? (Math.floor(o.t * 12) % 2 ? 14 : -10) : 0;
+    const ta = ((p.tail == null ? 40 : p.tail) + wag) * D2R;
+    const tb = at(hp, -Bh * .36, -Bh * .18), tdir = rot(mul(ax, -1), ta);
+    const tk = add(tb, mul(tdir, Ld * .42)), te = add(tk, rot(mul(tdir, Ld * .38), .7));
+    P.shape(skin(noodle(tb, tk, te, 1, .06), wkeys([[0, 20], [.7, 12], [1, 8]]), 0, 1, 'round', 'round').path, ch.color, 0);
+    // body: a deep chest, tucked waist, round rump
+    const body = blob([at(hp, -Bh * .5, -Bh * .12), at(hp, -Bh * .2, -Bh * .5), at(mid, 0, -Bh * .44), at(sh, -Bh * .1, -Bh * .56), at(sh, Bh * .4, -Bh * .3), at(sh, Bh * .44, Bh * .14),
+      at(sh, Bh * .1, Bh * .56), at(mid, -Bl * .05, Bh * .22), at(hp, Bh * .1, Bh * .4), at(hp, -Bh * .36, Bh * .32)]);
     P.shape(body, ch.color, 0);
-    P.deco(gg => { gg.save(); gg.clip(body); gg.fillStyle = ch.patch; gg.fill(ell(sh[0] + Bh * .3, sh[1] + Bh * .4, Bh * .5, Bh * .42, 0)); gg.restore(); });
-    if (p.sit) P.line(curve([add(hp, mul(ay, -Bh * .1)), add(add(hp, mul(ax, Bh * .3)), mul(ay, Bh * .3)), add(add(hp, mul(ax, Bh * .1)), mul(ay, Bh * .5))]), 1);
-    P.hl(curve([add(mid, mul(ay, -Bh * .3)), add(add(mid, mul(ax, Bh * .4)), mul(ay, -Bh * .34))]), 1.3);
-    P.set('legB'); paw(legs[1], true); paw(legs[3], true);
-    // head
+    P.deco(gg => { gg.save(); gg.clip(body); gg.fillStyle = ch.patch; gg.fill(ell(...at(sh, Bh * .36, Bh * .4), Bh * .42, Bh * .5, -tl)); gg.restore(); });
+    if (p.sit) P.line(curve([at(hp, -Bh * .1, -Bh * .1), at(hp, Bh * .26, Bh * .16), at(hp, Bh * .1, Bh * .4)]), .9);
+    P.line(curve([at(mid, -Bl * .1, Bh * .26), at(mid, Bl * .05, Bh * .2)]), .8);
+    P.hl(curve([at(mid, -Bl * .2, -Bh * .3), at(mid, Bl * .05, -Bh * .34)]), 1.3);
+    paw(legs[1], true, 'legB'); paw(legs[3], true, 'legB');
+    // neck + head
     P.set('head');
-    const hb = add(add(sh, mul(ax, Bh * .32)), mul(ay, -Bh * .46));
+    const hb = at(sh, Bh * .5, -Bh * .62);
     const ha = -tl + (p.head || 0) * D2R;
+    P.shape(capsule(at(sh, Bh * .12, -Bh * .12), hb, Bh * .36, h * .3), ch.color, 0);
     g.save(); g.translate(hb[0], hb[1]); g.rotate(ha);
-    const h = ch.head, sn = ch.snout;
-    const neck = capsule([-h * .1, h * .3], [h * .05, -h * .3], h * .36, h * .32);
-    P.shape(neck, ch.color, 0);
-    const skull = blob([[-h * .38, -h * .55], [-h * .1, -h * .86], [h * .3, -h * .8], [h * .45, -h * .55], [h * .45 + sn, -h * .44], [h * .48 + sn, -h * .24], [h * .3 + sn * .6, -h * .1], [h * .2, -h * .06], [-h * .2, -h * .2]]);
-    P.shape(skull, ch.color, 0);
-    P.deco(gg => { gg.save(); gg.clip(skull); gg.fillStyle = ch.patch; gg.fill(ell(h * .5 + sn * .6, -h * .22, sn * .7, h * .22, 0)); gg.restore(); });
-    P.shape(ell(h * .48 + sn, -h * .42, h * .1, h * .08, 0), ch.nose, 0);
-    P.dot(h * .2, -h * .56, h * .055);
-    P.line(curve([[h * .1, -h * .68], [h * .22, -h * .7]]), 1.1);
+    const Hh = pts => S_(pts, h);
+    const head = blob(Hh([[-.42, -.46], [-.32, -.84], [.04, -.96], [.34, -.82], [.46, -.66], [.7 + sn / h * .3, -.64], [.38 + sn / h, -.6], [.46 + sn / h, -.44], [.40 + sn / h, -.28], [.26 + sn / h * .6, -.22], [.3, -.14], [-.06, -.06], [-.36, -.18]]));
+    P.shape(head, ch.color, 0);
+    P.deco(gg => { gg.save(); gg.clip(head); gg.fillStyle = ch.patch; gg.fill(ell(h * .42 + sn * .55, -h * .3, sn * .62, h * .17, 0)); gg.restore(); });
+    P.set('face');
+    P.shape(blob(Hh([[.34 + sn / h, -.68], [.5 + sn / h, -.66], [.52 + sn / h, -.52], [.40 + sn / h, -.5]])), ch.nose, 0);
+    P.dot(h * .26, -h * .64, h * .058);
+    P.line(curve(Hh([[.16, -.76], [.28, -.80], [.38, -.74]])), 1.1);
     if (p.mouth === 'open') {
-      const m = blob([[h * .26, -h * .2], [h * .42 + sn * .9, -h * .26], [h * .3 + sn * .6, -h * .06], [h * .3, -h * .1]]);
+      const m = blob(Hh([[.30, -.26], [.40 + sn / h * .95, -.32], [.30 + sn / h * .7, -.12], [.28, -.16]]));
       P.shape(m, '#5b1020', 1);
-      P.shape(blob([[h * .32 + sn * .3, -h * .12], [h * .38 + sn * .5, -h * .12], [h * .4 + sn * .46, h * .1], [h * .32 + sn * .32, h * .08]]), PAL.pink, 1);
-    } else P.line(curve([[h * .3, -h * .2], [h * .42 + sn * .9, -h * .26]]), 1);
-    // ear (flops with motion)
-    const ef = (p.ear || 1);
-    const ear = blob([[-h * .26, -h * .74], [-h * .02, -h * .8], [-h * .08, -h * .4 + ef * 6], [-h * .32 - ef * 6, -h * .1 + ef * 4], [-h * .44 - ef * 4, -h * .3]]);
-    P.ink(ear, ch.ear);
+      P.shape(capsule(Hh([[.30 + sn / h * .5, -.16]])[0], Hh([[.34 + sn / h * .5, .08]])[0], h * .1, h * .11), PAL.pink, 1);
+      P.line(seg(Hh([[.32 + sn / h * .5, -.08]])[0], Hh([[.33 + sn / h * .5, .04]])[0]), .8);
+    } else P.line(curve(Hh([[.30, -.24], [.40 + sn / h * .95, -.32]])), 1);
+    // floppy ear: flies up when moving fast
+    P.set('hair');
+    const ef = (p.ear || 1) - 1;
+    P.ink(blob(Hh([[-.10, -.92], [.12, -.84], [.04 - ef * .2, -.5 - ef * .4], [-.14 - ef * .5, -.14 - ef * .7], [-.36 - ef * .4, -.12 - ef * .5], [-.38, -.52], [-.28, -.84]])), ch.ear);
     g.restore();
-    // collar
+    // collar with a tag
     P.set('prop');
-    const cc = add(add(sh, mul(ax, Bh * .32)), mul(ay, -Bh * .3));
-    P.shape(capsule(add(cc, rot([-h * .32, -h * .06], ha)), add(cc, rot([h * .28, h * .06], ha)), 7, 7), ch.collar, 0);
-    P.dot(...add(cc, rot([h * .05, h * .1], ha)), 6, PAL.yellow);
+    const c0 = at(sh, Bh * .22, -Bh * .36), c1 = at(sh, Bh * .5, -Bh * .14);
+    P.shape(capsule(c0, c1, 8, 8), ch.collar, 0);
+    P.shape(circ(...add(lerp2(c0, c1, .6), [0, 12]), 7), PAL.yellow, 1);
     P.flush();
     const M = g.getTransform(), tp = q => { const r = M.transformPoint(new DOMPoint(q[0], q[1])); return [r.x, r.y]; };
-    const out = { head: tp(add(hb, [0, -h])), face: tp(add(hb, [h * .5, -h * .4])), hip: tp(hp), chest: tp(sh), footB: tp(legs[3].f), footF: tp(legs[1].f), handB: tp(legs[0].f), handF: tp(legs[1].f), drawing: pk.i, drawings: pk.n };
+    const out = { head: tp(add(hb, [0, -h])), face: tp(add(hb, [h * .5, -h * .5])), hip: tp(hp), chest: tp(sh), footB: tp(legs[3].f), footF: tp(legs[1].f), handB: tp(legs[0].f), handF: tp(legs[1].f), drawing: pk.i, drawings: pk.n };
     out.top = out.head[1];
     g.restore();
     return out;
