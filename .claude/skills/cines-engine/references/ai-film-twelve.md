@@ -79,7 +79,7 @@ Images 84. MAGI-2: 10 each for the singing test and the Girl's part C5; 75 per 3
 
 ## Left open (`STATUS.md`)
 
-The film with the credits over the picture was never rendered (one command on `edit/cut_fallback.json`, about 2:37 with its black); take 4; the score's weak spots; `design/SHOTS.md` is empty (the README was written on 5 December); take 1's ring is on his right hand. The takes exist only in the ignored `out/takes/drafts/`, and which file the author entered is not recorded.
+The film with the credits over the picture was rendered on 5 December (`out/review/TWELVE_full_4k.mp4`, 2:37.3; `STATUS.md`); take 4; the score's weak spots; `design/SHOTS.md` is empty (the README was written on 5 December); take 1's ring is on his right hand. The takes exist only in the ignored `out/takes/drafts/`, and which file the author entered is not recorded.
 
 ## Mistakes not to repeat
 
@@ -87,6 +87,7 @@ The film with the credits over the picture was never rendered (one command on `e
 2. **Reading "upscale" literally.** Take 1's MAGI-2 pass kept time (within 0.02 s) but grew a ghost, a greener grade, pinker boxes and a moved feather, and lost the speech from its sound; take 2's left the reference from about 18 s and invented its own shots. (Both found on sampled frames afterwards.) Compare side by side, keep the take's own sound, splice.
 3. **Stills on taps nobody typed** (§2 rules 3, 9), and not saying that a take made from a first frame takes its whole look from it.
 4. **After a check take, show it and ask again.** On "you need my permission for everything!?" and "let's proceed" the Girl's part C5 went as a check; the other four were sent on the session's own reading of it, and the author stopped them before they ran.
+5. **A take's sound shorter than its place in the cut.** Take 1's sound file is 29.95 s and its place in the cut 30.04 s (the last frame held three frames). `assemble_film.py` padded the gap with zeros: a click and an 80 ms dropout at the cut into take 2, in every cut it built, found only on 5 December by reading the joins in 5 ms steps (WoH 56). Now a short sound goes on with its own last moments played backwards, and each take runs 10 ms past its cut so the fades overlap. Check every join at 5 ms before sending a cut.
 
 ## MAGI-2 across the films
 

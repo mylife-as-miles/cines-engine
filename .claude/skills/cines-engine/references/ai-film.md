@@ -172,7 +172,9 @@ Every package keeps two lists apart:
 
 ## 7. Sound
 
-Model-generated audio is a guide track at most, but keep it on in every take: in TWELVE and The D-Word the takes' own voices were the film's voices, and a paid re-voice of all 42 lines of The D-Word was rejected ("This new voices are bad... Pls I prefer the old"). Effects are made locally with Stable Audio (the author: "I prefer you generate with your own stable audio"), score with Lyria or in code (TWELVE's whole score is made in code), voices from the takes or Gemini TTS, mixed with the music leading. Everything, with commands and numbers: `sound.md` §12 (score and sound made in code) and §13 (what the three films taught).
+Model-generated audio is a guide track at most, but keep it on in every take: in TWELVE and The D-Word the takes' own voices were the film's voices, and a paid re-voice of 42 of The D-Word's 57 lines (the other 15 were already in their reference voice) was rejected ("This new voices are bad... Pls I prefer the old"). Effects are made locally with Stable Audio (the author: "I prefer you generate with your own stable audio"), score with Lyria or in code (TWELVE's whole score is made in code), voices from the takes or Gemini TTS, mixed with the music leading. Everything, with commands and numbers: `sound.md` §12 (score and sound made in code) and §13 (what the three films taught).
+
+**Loudness** (settled 5 December, from the next film on): master the film at −16 LUFS integrated, true peak no higher than −1.5 dBTP, measured on the delivered file after the AAC encode (`earshot measure`, or ffmpeg's `ebur128=peak=true`). The finished films keep their own levels (`sound.md` §13).
 
 ## 8. Finish, free fixes and credits
 
@@ -186,7 +188,7 @@ Model-generated audio is a guide track at most, but keep it on in every take: in
 ## 9. Honesty and rights
 
 - Do not generate real, identifiable people (or their voices) without their consent; no imitation of a specific film, studio style or copyrighted character; reference frames from other films are studied, never fed in or committed.
-- **No on-screen labels in the author's films**: no source tags, citations, "AI-generated" or "Reconstruction" tags; attribution goes in the narration or the description, and a platform's disclosure goes in the platform's own setting (YouTube's altered or synthetic content disclosure for realistic footage). Corporate and product work keeps its notice card (the FloWell "Visual simulation notice" pattern) when the client wants it.
+- **No on-screen labels in the author's films**: no source tags, citations, "AI-generated" or "Reconstruction" tags; attribution goes in the narration or the description (CC BY sample libraries too: each film's README holds the line to paste), and a platform's disclosure goes in the platform's own setting (YouTube's altered or synthetic content disclosure for realistic footage). Corporate and product work keeps its notice card (the FloWell "Visual simulation notice" pattern) when the client wants it.
 - Product claims in AI footage follow `motion-graphics.md` (every claim sourced; illustrative shots labelled as such).
 - A challenge film follows the challenge's rules and deadline (TWELVE: Contra's "4K for Seedance 2.5", closing 07:59 UTC on 1 December 2026).
 

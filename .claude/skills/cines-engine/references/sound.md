@@ -87,7 +87,7 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 - **Beds**: normalise each to its map level, loop with 0.6 s equal-power crossfades from a seeded offset (keep the seed when re-cutting, or untouched scenes change), an air floor (noise LP 900 / HP 60 at −60 LUFS) so nothing is digitally dead.
 - **Ducking**: music under the voice only where they compete — AI films: the music leads and carries on under dialogue, lower while anyone talks (the author's ask, WoH 28 Nov); the depth and speed were found by test, about 25 dB under full while anyone speaks and 17 dB between lines, moves over a second (§13); code-film beds: 9 dB bed duck in the cue-sheet mixer; narrated games: −19 dB, lines closer than 1.4 s merged, attack 0.45 s, release 1.1 s; ads: target 12 dB under the voice's one-second level, at most 10 dB, 60 ms attack, 450 ms release at 1 ms control rate. Stop-downs (the music stopping for a beat) often beat ducking.
 - **The cue-sheet mixer**: `uv run ~/bodila51/opus-sound-layer/scripts/mix.py audio/cues.json --out out/audio` places each effect by peak or start, levels it in its own band against the bed, adds one shared room, ducks under the voice and masters. Story beats the "just audible" levelling would bury are played at a designed level instead.
-- **Loudness targets**: YouTube, social and web −14 LUFS, true peak −1 (to −1.5) dBTP; game films −16 LUFS, −1 to −1.5 dBTP; Claude Film masters −18 LUFS with a −2 dBTP limiter, then a −3 dBFS sample-peak hold before AAC (the encode overshoots bright transients by about 1.5 dB). Two-pass `loudnorm` (measure, then apply linear) for short pieces.
+- **Loudness targets**: YouTube, social and web −14 LUFS, true peak −1 (to −1.5) dBTP; AI films −16 LUFS, −1.5 dBTP on the delivered file (§13); game films −16 LUFS, −1 to −1.5 dBTP; Claude Film masters −18 LUFS with a −2 dBTP limiter, then a −3 dBFS sample-peak hold before AAC (the encode overshoots bright transients by about 1.5 dB). Two-pass `loudnorm` (measure, then apply linear) for short pieces.
 - Mux with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart`.
 - Never run a long mix, a render and an earshot or Stable Audio batch at the same time on this machine (15 GB RAM, 4 cores, no swap): Autopilot's mix and render together ran out of memory.
 
@@ -357,7 +357,9 @@ The D-Word's `assemble_film.py` uses the same numbers (−25/−17 dB, gaps unde
 
 **Gemini key checks** cost money against a monthly cap. Use local Whisper for words (28 Nov).
 
-**Loudness has no single target yet:**
+**Loudness: one target for AI films, settled 5 December.** The author left it to this session ("Do what suit"). From the next film on, master at **−16 LUFS integrated, true peak no higher than −1.5 dBTP, measured on the delivered file after the AAC encode**. Why −16: the films go online, where YouTube turns loud uploads down to −14 but never turns quiet ones up, so TWELVE at −20 plays 6 dB under its neighbours. −16 keeps 2 LU more room for quiet drama than −14, and needs little limiting for a mix built with the dialogue at the front. It is also where The D-Word (−15.3) and the game films (−16) already sit. Get there with gain first, and a true-peak limiter only for what gain alone would clip; if more than about 3 dB of limiting is needed, lower the music under the dialogue rather than squeeze the whole.
+
+The finished films keep the levels they were delivered at:
 
 | Film | Loudness | Peak |
 |---|---|---|
@@ -366,9 +368,9 @@ The D-Word's `assemble_film.py` uses the same numbers (−25/−17 dB, gaps unde
 | WoH v32a | −19.6 LUFS | −1.9 dBTP |
 | Explainer | −14 LUFS | −2.2 dBTP ceiling |
 
-Settle one target with the author.
+The explainer is a YouTube video, not an AI film, and keeps YouTube's −14. TWELVE's `assemble_film.py` normalises to −20 LUFS; for a new film made with it, change its target to −16.
 
-**Credits** (`ai-film.md` §8): Salamander and tonejs-instruments are CC-BY 3.0, recorded in TWELVE's `CREDITS.md`. The D-Word's end credits do not name them, though its cues use that bank. Raise this with the author.
+**Credits for sample libraries go in the video's description** (settled 5 December): Salamander Grand Piano and tonejs-instruments are CC BY 3.0, which asks for credit where the film is published, and the author keeps source credits off the picture. TWELVE's and The D-Word's READMEs each hold a line ready to paste, naming only the libraries that film's cues used (read the cue events for the instruments); CC0 and MIT sources are credited there too, though they do not require it.
 
 ### The Weight of Heaven's mixing lessons (numbers are `ai-film/the-weight-of-heaven/LESSONS.md` rows)
 
