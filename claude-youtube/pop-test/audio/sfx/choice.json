@@ -43,8 +43,8 @@
   "why": "99.8 %, z +1.7; the same swish 6 semitones lower and longer. Step 3: everything but the mouth"
  },
  "big_pop": {
-  "variant": "cork",
-  "why": "100 %, z +3.5 'a big bright cartoon pop'; closest word 'a cork pop'. The colour burst is the sparkle, layered in the mix"
+  "variant": "cork_burst",
+  "why": "round 3 (the coordinator: the POP is the brightest sound in the piece): 99.7 %, z +3.2 'a big bright cartoon pop' (gunshot, clap, door, glass 0 %): earshot's cork pop over a soft thump, with its sparkle burst 20 ms after, 13 dB brighter for its loudness than the bare cork (100 %, but its top is 24 dB under its body)"
  },
  "head_turn": {
   "variant": "stack",
@@ -76,7 +76,7 @@
  },
  "sparkle": {
   "variant": "burst",
-  "why": "79 %, z +1.6 'a magical twinkling sparkle' (passes: over 60 % and four times glass breaking); the colour bursting back on the POP"
+  "why": "79 %, z +1.6 'a magical twinkling sparkle' (passes: over 60 % and four times glass breaking); the colour bursting back on the POP; a spare since round 3 (the POP carries its own burst)"
  },
  "bark": {
   "variant": "es0",

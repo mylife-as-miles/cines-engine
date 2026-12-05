@@ -4,68 +4,68 @@
  "samples": 480000,
  "sample_rate": 48000,
  "channels": 2,
- "integrated_lufs": -14.01,
+ "integrated_lufs": -14.02,
  "true_peak_dbtp": -2.0,
  "sample_peak_dbfs": -2.01,
  "ffmpeg_ebur128": {
   "integrated_lufs": -14.0,
-  "lra_lu": 3.6,
+  "lra_lu": 3.5,
   "true_peak_dbtp": -2.0
  },
- "master_gain_db": -2.34,
- "limiter_max_db": 2.1,
+ "master_gain_db": -2.38,
+ "limiter_max_db": 1.82,
  "limiter_deepest": [
   {
-   "t": 8.001,
-   "db": 2.1,
+   "t": 7.998,
+   "db": 1.82,
    "nearest_cue": "pop_8",
    "cue_t": 8.0
   },
   {
-   "t": 8.504,
-   "db": 1.7,
+   "t": 8.506,
+   "db": 1.43,
    "nearest_cue": "thud",
    "cue_t": 8.5
   },
   {
-   "t": 8.051,
-   "db": 1.07,
+   "t": 8.048,
+   "db": 0.97,
    "nearest_cue": "pop_8",
    "cue_t": 8.0
   },
   {
-   "t": 7.007,
-   "db": 1.01,
-   "nearest_cue": "pop_3",
-   "cue_t": 7.0
-  },
-  {
-   "t": 8.554,
-   "db": 0.91,
+   "t": 8.556,
+   "db": 0.75,
    "nearest_cue": "thud",
    "cue_t": 8.5
   },
   {
-   "t": 7.057,
-   "db": 0.66,
+   "t": 7.006,
+   "db": 0.73,
    "nearest_cue": "pop_3",
    "cue_t": 7.0
+  },
+  {
+   "t": 1.03,
+   "db": 0.59,
+   "nearest_cue": "fade_1",
+   "cue_t": 1.0
   }
  ],
- "fx_peak_governor_max_db": 0.55,
+ "fx_peak_governor_max_db": 0.59,
  "mono_downmix_lufs": -14.32,
  "lr_correlation": 0.924,
  "stems_lufs": {
-  "music": -14.46,
-  "fx": -22.51,
-  "bed": -52.4
+  "music": -14.5,
+  "fx": -22.25,
+  "bed": -52.44
  },
  "brightness": {
-  "mix_brightest_100ms_at_s": 9.552,
-  "mix_brightest_db": -22.8,
-  "pop_is_brightest_moment": false,
-  "pop_is_brightest_effect": false,
-  "pop_is_loudest_effect": false,
+  "mix_brightest_100ms_at_s": 5.045,
+  "mix_brightest_db": -19.7,
+  "pop_is_brightest_moment": true,
+  "pop_is_brightest_effect": true,
+  "pop_is_loudest_effect": true,
   "mix_loudest_100ms_at_s": 6.044
  },
  "sting": {
@@ -160,17 +160,17 @@
    "t": 0.0,
    "start": 0.0,
    "align": "start",
-   "class": "texture",
-   "rel_db": -18.0,
-   "gain_db": -15.9,
+   "class": "small",
+   "rel_db": -13.0,
+   "gain_db": -10.9,
    "peak_capped": false,
    "quiet_music": false,
    "x": 960,
    "why": "the table's cutlery under the lunch; it ends (3.0) as Rosa leans in",
-   "fx_loud_db": -53.7,
-   "fx_bright_db": -57.8,
-   "as_heard_db": -41.4,
-   "bright_over_music_db": -28.4
+   "fx_loud_db": -22.3,
+   "fx_bright_db": -29.9,
+   "as_heard_db": -8.1,
+   "bright_over_music_db": -3.5
   },
   {
    "sound": "phone",
@@ -178,17 +178,17 @@
    "t": 0.5,
    "start": 0.5,
    "align": "start",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -11.6,
+   "class": "hero",
+   "rel_db": -5.0,
+   "gain_db": -7.6,
    "peak_capped": false,
    "quiet_music": false,
    "x": "dex",
    "why": "Dex's phone buzzes in his lap",
-   "fx_loud_db": -31.1,
-   "fx_bright_db": -60.4,
-   "as_heard_db": -16.7,
-   "bright_over_music_db": -33.2
+   "fx_loud_db": -16.4,
+   "fx_bright_db": -47.2,
+   "as_heard_db": -2.5,
+   "bright_over_music_db": -20.0
   },
   {
    "sound": "whoosh",
@@ -203,10 +203,10 @@
    "quiet_music": false,
    "x": "dex",
    "why": "his hands drop under the table (smear)",
-   "fx_loud_db": -14.7,
-   "fx_bright_db": -38.4,
-   "as_heard_db": -0.7,
-   "bright_over_music_db": -5.6
+   "fx_loud_db": -23.7,
+   "fx_bright_db": -50.1,
+   "as_heard_db": -9.6,
+   "bright_over_music_db": -22.9
   },
   {
    "sound": "fade_1",
@@ -221,10 +221,10 @@
    "quiet_music": false,
    "x": "dex",
    "why": "fade 1: the hands go; a soft downward swish",
-   "fx_loud_db": -14.7,
-   "fx_bright_db": -38.4,
-   "as_heard_db": -1.2,
-   "bright_over_music_db": -8.5
+   "fx_loud_db": -15.6,
+   "fx_bright_db": -38.7,
+   "as_heard_db": -1.8,
+   "bright_over_music_db": -9.8
   },
   {
    "sound": "fade_2",
@@ -240,9 +240,9 @@
    "x": "dex",
    "why": "fade 2: the legs go; the same swish 3 semitones lower",
    "fx_loud_db": -14.8,
-   "fx_bright_db": -40.2,
+   "fx_bright_db": -40.3,
    "as_heard_db": -2.0,
-   "bright_over_music_db": -11.7
+   "bright_over_music_db": -11.8
   },
   {
    "sound": "whoosh",
@@ -260,10 +260,10 @@
     "plateDex"
    ],
    "why": "Mo's arm smears across the table",
-   "fx_loud_db": -20.7,
-   "fx_bright_db": -27.0,
-   "as_heard_db": -7.3,
-   "bright_over_music_db": 2.4
+   "fx_loud_db": -22.8,
+   "fx_bright_db": -53.2,
+   "as_heard_db": -10.0,
+   "bright_over_music_db": -24.7
   },
   {
    "sound": "clink_1",
@@ -278,10 +278,10 @@
    "quiet_music": false,
    "x": "plateDex",
    "why": "the fork spears Dex's potato and hits the plate",
-   "fx_loud_db": -20.7,
-   "fx_bright_db": -27.0,
-   "as_heard_db": -6.5,
-   "bright_over_music_db": -0.5
+   "fx_loud_db": -19.4,
+   "fx_bright_db": -24.9,
+   "as_heard_db": -6.0,
+   "bright_over_music_db": 1.6
   },
   {
    "sound": "clink_2",
@@ -296,10 +296,10 @@
    "quiet_music": false,
    "x": "plateDex",
    "why": "the lift knocks the second potato off the plate",
-   "fx_loud_db": -20.8,
-   "fx_bright_db": -29.3,
-   "as_heard_db": -6.6,
-   "bright_over_music_db": -2.9
+   "fx_loud_db": -24.2,
+   "fx_bright_db": -32.2,
+   "as_heard_db": -10.0,
+   "bright_over_music_db": -5.7
   },
   {
    "sound": "crunch",
@@ -314,10 +314,10 @@
    "quiet_music": false,
    "x": "mo",
    "why": "Mo chomps the stolen potato",
-   "fx_loud_db": -16.1,
-   "fx_bright_db": -30.7,
-   "as_heard_db": -1.9,
-   "bright_over_music_db": 2.8
+   "fx_loud_db": -22.1,
+   "fx_bright_db": -30.4,
+   "as_heard_db": -7.8,
+   "bright_over_music_db": -4.0
   },
   {
    "sound": "yip",
@@ -332,10 +332,10 @@
    "quiet_music": false,
    "x": "biscuit",
    "why": "Biscuit jumps and snaps the falling potato",
-   "fx_loud_db": -16.1,
-   "fx_bright_db": -31.1,
-   "as_heard_db": -1.0,
-   "bright_over_music_db": 2.1
+   "fx_loud_db": -20.1,
+   "fx_bright_db": -41.5,
+   "as_heard_db": -5.9,
+   "bright_over_music_db": -15.1
   },
   {
    "sound": "fade_3",
@@ -350,10 +350,10 @@
    "quiet_music": false,
    "x": "dex",
    "why": "fade 3: everything but the mouth; the swish 6 semitones lower",
-   "fx_loud_db": -16.1,
+   "fx_loud_db": -16.2,
    "fx_bright_db": -44.6,
-   "as_heard_db": -1.1,
-   "bright_over_music_db": -12.7
+   "as_heard_db": -2.0,
+   "bright_over_music_db": -12.8
   },
   {
    "sound": "chair",
@@ -368,10 +368,10 @@
    "quiet_music": false,
    "x": "rosa",
    "why": "Rosa's chair creaks as she leans in",
-   "fx_loud_db": -23.0,
-   "fx_bright_db": -37.7,
-   "as_heard_db": -4.9,
-   "bright_over_music_db": -4.6
+   "fx_loud_db": -25.0,
+   "fx_bright_db": -37.8,
+   "as_heard_db": -8.1,
+   "bright_over_music_db": -6.0
   },
   {
    "sound": "boop",
@@ -386,10 +386,10 @@
    "quiet_music": false,
    "x": 1290,
    "why": "the question bubble appears (\"and you, Dex?\")",
-   "fx_loud_db": -23.0,
-   "fx_bright_db": -37.7,
-   "as_heard_db": -5.0,
-   "bright_over_music_db": -4.6
+   "fx_loud_db": -22.2,
+   "fx_bright_db": -80.5,
+   "as_heard_db": -6.0,
+   "bright_over_music_db": -48.7
   },
   {
    "sound": "whoosh",
@@ -407,10 +407,10 @@
     "bowl"
    ],
    "why": "Dex throws the phone up",
-   "fx_loud_db": -25.3,
-   "fx_bright_db": -34.8,
-   "as_heard_db": -7.1,
-   "bright_over_music_db": -4.0
+   "fx_loud_db": -26.9,
+   "fx_bright_db": -56.1,
+   "as_heard_db": -10.0,
+   "bright_over_music_db": -25.3
   },
   {
    "sound": "bowl_drop",
@@ -425,10 +425,10 @@
    "quiet_music": false,
    "x": "bowl",
    "why": "the phone lands face down in the fruit bowl",
-   "fx_loud_db": -15.3,
+   "fx_loud_db": -22.4,
    "fx_bright_db": -31.9,
-   "as_heard_db": 1.1,
-   "bright_over_music_db": 0.4
+   "as_heard_db": -5.9,
+   "bright_over_music_db": -1.0
   },
   {
    "sound": "suck",
@@ -446,49 +446,28 @@
    "quiet_music": false,
    "x": "dex",
    "why": "Dex squashes (4.917): a breath in, ending just before the POP",
-   "fx_loud_db": -15.3,
-   "fx_bright_db": -26.6,
-   "as_heard_db": 1.0,
-   "bright_over_music_db": 5.0
+   "fx_loud_db": -26.3,
+   "fx_bright_db": -51.4,
+   "as_heard_db": -9.9,
+   "bright_over_music_db": -19.7
   },
   {
    "sound": "big_pop",
    "at": "pop",
    "t": 5.0,
-   "start": 4.9465,
+   "start": 4.9876,
    "align": "peak",
    "class": "pop",
-   "rel_db": -1.0,
-   "gain_db": -6.3,
+   "rel_db": 1.0,
+   "gain_db": -4.7,
    "peak_capped": false,
    "quiet_music": false,
    "x": "dex",
-   "why": "POP: colour back, the brightest sound in the piece, on the take's loudest stop hit",
-   "fx_loud_db": -15.3,
-   "fx_bright_db": -26.6,
-   "as_heard_db": 1.0,
-   "bright_over_music_db": 5.0
-  },
-  {
-   "sound": "sparkle",
-   "at": [
-    "pop",
-    0.02
-   ],
-   "t": 5.02,
-   "start": 5.02,
-   "align": "start",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -14.8,
-   "peak_capped": false,
-   "quiet_music": false,
-   "x": "dex",
-   "why": "the white burst: colour bursting back",
-   "fx_loud_db": -15.3,
-   "fx_bright_db": -26.6,
-   "as_heard_db": 1.0,
-   "bright_over_music_db": 5.0
+   "why": "POP: colour back with its white burst (cork pop, thump and sparkle in one), the brightest sound in the piece, on the take's loudest stop hit",
+   "fx_loud_db": -12.3,
+   "fx_bright_db": -18.3,
+   "as_heard_db": 4.1,
+   "bright_over_music_db": 13.4
   },
   {
    "sound": "head_turn",
@@ -506,10 +485,10 @@
    "quiet_music": false,
    "x": 960,
    "why": "five heads whip round at once: the swish peaks on the smear drawing, the band's hit lands on the turn (5.5)",
-   "fx_loud_db": -19.4,
-   "fx_bright_db": -26.6,
-   "as_heard_db": -2.2,
-   "bright_over_music_db": 0.4
+   "fx_loud_db": -18.3,
+   "fx_bright_db": -24.8,
+   "as_heard_db": -5.7,
+   "bright_over_music_db": 2.2
   },
   {
    "sound": "whoosh",
@@ -530,10 +509,10 @@
     "dessertEnd"
    ],
    "why": "Rosa's palm push (smear)",
-   "fx_loud_db": -17.5,
-   "fx_bright_db": -27.2,
-   "as_heard_db": -5.7,
-   "bright_over_music_db": 0.4
+   "fx_loud_db": -21.5,
+   "fx_bright_db": -53.6,
+   "as_heard_db": -9.8,
+   "bright_over_music_db": -25.9
   },
   {
    "sound": "slide",
@@ -549,7 +528,7 @@
    "x": "dessertEnd",
    "why": "the dessert lands at Dex's plate",
    "fx_loud_db": -17.5,
-   "fx_bright_db": -31.6,
+   "fx_bright_db": -31.7,
    "as_heard_db": -6.0,
    "bright_over_music_db": -4.0
   },
@@ -559,17 +538,17 @@
    "t": 6.6667,
    "start": 6.6666,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -6.8,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -7.8,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter1",
    "why": "s",
-   "fx_loud_db": -18.9,
-   "fx_bright_db": -53.3,
-   "as_heard_db": -7.7,
-   "bright_over_music_db": -27.4
+   "fx_loud_db": -18.1,
+   "fx_bright_db": -51.4,
+   "as_heard_db": -7.0,
+   "bright_over_music_db": -27.0
   },
   {
    "sound": "pop_2",
@@ -577,17 +556,17 @@
    "t": 6.8333,
    "start": 6.8262,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -7.8,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -8.8,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter2",
    "why": "m",
-   "fx_loud_db": -18.9,
-   "fx_bright_db": -54.6,
-   "as_heard_db": -7.4,
-   "bright_over_music_db": -31.8
+   "fx_loud_db": -18.1,
+   "fx_bright_db": -52.7,
+   "as_heard_db": -7.0,
+   "bright_over_music_db": -30.0
   },
   {
    "sound": "pop_3",
@@ -595,17 +574,17 @@
    "t": 7.0,
    "start": 6.9928,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -8.7,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -9.7,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter3",
    "why": "a",
-   "fx_loud_db": -19.5,
-   "fx_bright_db": -49.2,
-   "as_heard_db": -7.8,
-   "bright_over_music_db": -26.4
+   "fx_loud_db": -18.7,
+   "fx_bright_db": -55.3,
+   "as_heard_db": -7.5,
+   "bright_over_music_db": -32.6
   },
   {
    "sound": "pop_4",
@@ -613,16 +592,16 @@
    "t": 7.1667,
    "start": 7.1597,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -8.3,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -9.3,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter4",
    "why": "l",
-   "fx_loud_db": -19.5,
-   "fx_bright_db": -49.2,
-   "as_heard_db": -7.7,
+   "fx_loud_db": -18.4,
+   "fx_bright_db": -47.2,
+   "as_heard_db": -6.9,
    "bright_over_music_db": -24.5
   },
   {
@@ -631,17 +610,17 @@
    "t": 7.3333,
    "start": 7.3244,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -8.5,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -9.5,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter5",
    "why": "l",
-   "fx_loud_db": -19.5,
-   "fx_bright_db": -51.4,
-   "as_heard_db": -6.0,
-   "bright_over_music_db": -25.5
+   "fx_loud_db": -18.5,
+   "fx_bright_db": -49.5,
+   "as_heard_db": -6.7,
+   "bright_over_music_db": -26.8
   },
   {
    "sound": "pop_6",
@@ -649,17 +628,17 @@
    "t": 7.6667,
    "start": 7.6577,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -10.6,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -11.6,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter6",
    "why": "c",
-   "fx_loud_db": -20.5,
-   "fx_bright_db": -49.2,
-   "as_heard_db": -6.6,
-   "bright_over_music_db": -20.1
+   "fx_loud_db": -19.8,
+   "fx_bright_db": -51.2,
+   "as_heard_db": -6.2,
+   "bright_over_music_db": -23.4
   },
   {
    "sound": "pop_7",
@@ -667,17 +646,17 @@
    "t": 7.8333,
    "start": 7.8249,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -8.8,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -9.8,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter7",
    "why": "h",
-   "fx_loud_db": -20.5,
-   "fx_bright_db": -48.8,
-   "as_heard_db": -7.5,
-   "bright_over_music_db": -22.9
+   "fx_loud_db": -18.9,
+   "fx_bright_db": -47.3,
+   "as_heard_db": -6.3,
+   "bright_over_music_db": -21.5
   },
   {
    "sound": "pop_8",
@@ -685,17 +664,17 @@
    "t": 8.0,
    "start": 7.9909,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -8.1,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -9.1,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter8",
    "why": "a",
-   "fx_loud_db": -19.9,
-   "fx_bright_db": -48.1,
-   "as_heard_db": -7.9,
-   "bright_over_music_db": -22.2
+   "fx_loud_db": -20.0,
+   "fx_bright_db": -46.6,
+   "as_heard_db": -8.0,
+   "bright_over_music_db": -20.8
   },
   {
    "sound": "pop_9",
@@ -703,17 +682,17 @@
    "t": 8.1667,
    "start": 8.1575,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -7.6,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -8.6,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter9",
    "why": "o",
-   "fx_loud_db": -19.6,
-   "fx_bright_db": -46.6,
-   "as_heard_db": -7.6,
-   "bright_over_music_db": -19.0
+   "fx_loud_db": -18.6,
+   "fx_bright_db": -46.1,
+   "as_heard_db": -6.6,
+   "bright_over_music_db": -20.3
   },
   {
    "sound": "pop_10",
@@ -721,17 +700,17 @@
    "t": 8.3333,
    "start": 8.3244,
    "align": "peak",
-   "class": "story",
-   "rel_db": -9.0,
-   "gain_db": -8.5,
+   "class": "letter",
+   "rel_db": -10.0,
+   "gain_db": -9.5,
    "peak_capped": false,
    "quiet_music": false,
    "x": "letter10",
    "why": "s",
-   "fx_loud_db": -16.6,
-   "fx_bright_db": -46.6,
-   "as_heard_db": -4.0,
-   "bright_over_music_db": -17.7
+   "fx_loud_db": -18.4,
+   "fx_bright_db": -44.7,
+   "as_heard_db": -6.4,
+   "bright_over_music_db": -18.9
   },
   {
    "sound": "thud",
@@ -739,17 +718,17 @@
    "t": 8.5,
    "start": 8.4648,
    "align": "peak",
-   "class": "hero",
-   "rel_db": -5.0,
-   "gain_db": -2.0,
+   "class": "shadow",
+   "rel_db": -6.0,
+   "gain_db": -3.0,
    "peak_capped": false,
    "quiet_music": false,
    "x": 960,
    "why": "the striped stack pops out",
-   "fx_loud_db": -16.6,
-   "fx_bright_db": -56.8,
+   "fx_loud_db": -15.4,
+   "fx_bright_db": -70.3,
    "as_heard_db": -3.4,
-   "bright_over_music_db": -27.9
+   "bright_over_music_db": -41.3
   },
   {
    "sound": "whoosh",
@@ -764,10 +743,10 @@
    "quiet_music": false,
    "x": "titleBiscuit",
    "why": "Biscuit hops in",
-   "fx_loud_db": -23.7,
-   "fx_bright_db": -57.2,
-   "as_heard_db": -9.5,
-   "bright_over_music_db": -28.9
+   "fx_loud_db": -23.3,
+   "fx_bright_db": -55.4,
+   "as_heard_db": -10.0,
+   "bright_over_music_db": -27.1
   },
   {
    "sound": "bowl_drop",
@@ -782,10 +761,10 @@
    "quiet_music": false,
    "x": "titleBiscuit",
    "why": "Biscuit lands (squash, dust): a soft thud",
-   "fx_loud_db": -26.2,
-   "fx_bright_db": -57.2,
-   "as_heard_db": -13.0,
-   "bright_over_music_db": -28.9
+   "fx_loud_db": -23.3,
+   "fx_bright_db": -54.2,
+   "as_heard_db": -10.0,
+   "bright_over_music_db": -25.9
   },
   {
    "sound": "boing",
@@ -800,10 +779,10 @@
    "quiet_music": false,
    "x": 1650,
    "why": "Mo springs up from the bottom edge (overshoot 9.25)",
-   "fx_loud_db": -19.4,
-   "fx_bright_db": -40.5,
-   "as_heard_db": -8.0,
-   "bright_over_music_db": -13.9
+   "fx_loud_db": -17.4,
+   "fx_bright_db": -37.6,
+   "as_heard_db": -5.9,
+   "bright_over_music_db": -10.9
   }
  ]
 }

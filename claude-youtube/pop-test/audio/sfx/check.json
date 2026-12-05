@@ -19,20 +19,20 @@
  },
  "big_pop": {
   "query": "a big bright cartoon pop",
-  "p": 1.0,
-  "z": 3.48,
+  "p": 0.997,
+  "z": 3.16,
   "verdict": "strong",
   "alts": {
-   "a gunshot": 0.0,
+   "a gunshot": 0.001,
    "a hand clap": 0.0,
    "a door slamming": 0.0,
-   "glass breaking": 0.0
+   "glass breaking": 0.002
   },
   "pass": true,
   "sounds_like": [
-   "a cork pop",
-   "a suction cup pop",
-   "a mouth pop"
+   "a snare hit",
+   "a triangle hit",
+   "a snare roll"
   ]
  },
  "boing": {

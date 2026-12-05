@@ -254,11 +254,13 @@ def main():
     bed = np.zeros((N, 2)); bed[:, 0] = np.resize(bx[:, 0], N); bed[:, 1] = np.resize(bx[:, -1], N)
     bed *= undb(L_music + bed_spec['rel_lu'] - lufs(bed))
 
-    fx = np.zeros((N, 2)); rows = []; ceil = np.full(N, 0.0)        # per-sample ceiling for the governor
+    fx = np.zeros((N, 2)); rows = []; placed = []; ceil = np.full(N, 0.0)        # per-sample ceiling for the governor
     mp_local = np.maximum(maximum_filter1d(mpk, size=SR) * undb(-PEAK_UNDER), pk_music * undb(-6)); ceil[:] = mp_local
     for c in sorted(cues['cues'], key=lambda c: beat(c['at'], B)):
         e = sfx[c['sound']]; x = sf.read(A(e['file']), always_2d=True)[0].mean(axis=1)
         if c.get('lp'): x = signal.sosfiltfilt(signal.butter(2, c['lp'], 'lowpass', fs=SR, output='sos'), x)
+        if c.get('shelf'):                                         # [f, dB]: lift everything above f (the POP's brightness)
+            x = x + (undb(c['shelf'][1]) - 1) * signal.sosfiltfilt(signal.butter(2, c['shelf'][0], 'highpass', fs=SR, output='sos'), x)
         hpf = c.get('hp', cues.get('hp_default'))
         if hpf: x = signal.sosfiltfilt(signal.butter(2, hpf, 'highpass', fs=SR, output='sos'), x)
         if c.get('dur'):
@@ -289,7 +291,7 @@ def main():
             pp = np.linspace(xpan(xof(xs[0], B)), xpan(xof(xs[1], B)), len(x)); th = (np.clip(pp, -0.3, 0.3) + 1) * np.pi / 4
             y = np.stack([x * np.cos(th), x * np.sin(th)], axis=1) * np.sqrt(2) * undb(g_db)
         else: y = pan(x * undb(g_db), xpan(xof(xs, B)))
-        fx[i0:i0 + len(y)] += y
+        fx[i0:i0 + len(y)] += y; placed.append((i0, y))
         rows.append({'sound': c['sound'], 'at': c['at'], 't': round(t, 4), 'start': round(t0, 4), 'align': c.get('align', 'peak'), 'class': c.get('class'), 'rel_db': rel,
                      'gain_db': round(float(g_db), 1), 'peak_capped': bool(capped), 'quiet_music': bool(quiet), 'x': xs, 'why': c.get('why', '')})
     fx_pk = np.abs(fx).max(axis=1); need = np.minimum(1.0, ceil / (fx_pk + 1e-12))
@@ -305,13 +307,14 @@ def main():
     sf.write(A('audio', 'sting.wav'), st, SR, subtype='PCM_24')
     for k, v in stems.items(): sf.write(A('audio', 'stems', k + '.flac'), v, SR, subtype='PCM_24')
 
-    mc = loud_curve(stems['music'], 0.4); fc = loud_curve(stems['fx'], 0.1); fb = bright_curve(stems['fx']); mb = bright_curve(stems['music'])
-    for r in rows:
-        i = int(r['t'] * SR); w0, w1 = max(0, i - int(0.1 * SR)), min(N, i + int(0.25 * SR))
-        r['fx_loud_db'] = round(float(fc[w0:w1].max()), 1)
-        r['fx_bright_db'] = round(float(fb[w0:w1].max()), 1)
-        r['as_heard_db'] = round(float(fc[w0:w1].max() - mc[w0:w1].max()), 1) if mc[w0:w1].max() > -60 else None
-        r['bright_over_music_db'] = round(float(fb[w0:w1].max() - mb[w0:w1].max()), 1)
+    mc = loud_curve(stems['music'], 0.4); mb = bright_curve(stems['music'])
+    for r, (i0, y) in zip(rows, placed):                            # each effect on its own, as it plays in the master
+        n = len(y); ym = y * undb(gain_db) * (g[i0:i0 + n] * g_fx[i0:i0 + n])[:, None]
+        lc = loud_curve(ym, 0.1); bc = bright_curve(ym); k = int(np.argmax(lc)); i = i0 + k
+        w0, w1 = max(0, i - int(0.3 * SR)), min(N, i + int(0.3 * SR))
+        r['fx_loud_db'] = round(float(lc.max()), 1); r['fx_bright_db'] = round(float(bc.max()), 1)
+        r['as_heard_db'] = round(float(lc.max() - mc[w0:w1].max()), 1) if mc[w0:w1].max() > -60 else None
+        r['bright_over_music_db'] = round(float(bc.max() - mb[w0:w1].max()), 1)
     mixb = bright_curve(out); ib = int(np.argmax(mixb)); mixl = loud_curve(out, 0.1)
     brightest = {'mix_brightest_100ms_at_s': round(ib / SR, 3), 'mix_brightest_db': round(float(mixb[ib]), 1),
                  'pop_is_brightest_moment': bool(abs(ib / SR - beat('pop', B)) < 0.15),

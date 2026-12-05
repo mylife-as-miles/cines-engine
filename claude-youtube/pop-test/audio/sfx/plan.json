@@ -19,11 +19,11 @@
  },
  "big_pop": {
   "file": "audio/sfx/big_pop.flac",
-  "variant": "cork",
-  "source": "earshot cork/bottle (a cork pulled with a hollow pop)",
-  "why": "100 %, z +3.5 'a big bright cartoon pop'; closest word 'a cork pop'. The colour burst is the sparkle, layered in the mix",
-  "dur_s": 0.649,
-  "peak_s": 0.053,
+  "variant": "cork_burst",
+  "source": "earshot cork/bottle over thump/soft (-6 dB), with sparkle/burst (-9 dB) 20 ms after: a cartoon POP with colour bursting back",
+  "why": "round 3 (the coordinator: the POP is the brightest sound in the piece): 99.7 %, z +3.2 'a big bright cartoon pop' (gunshot, clap, door, glass 0 %): earshot's cork pop over a soft thump, with its sparkle burst 20 ms after, 13 dB brighter for its loudness than the bare cork (100 %, but its top is 24 dB under its body)",
+  "dur_s": 0.636,
+  "peak_s": 0.019,
   "channels": 1
  },
  "boing": {

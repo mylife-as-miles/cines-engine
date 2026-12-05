@@ -1,0 +1,1839 @@
+{
+ "spec": {
+  "mix": {
+   "file": "audio/ident_mix.wav",
+   "dur_s": 10.0,
+   "sr": 48000,
+   "channels": 2,
+   "lufs": -14.02,
+   "true_peak_dbtp": -2.0,
+   "sample_peak_dbfs": -2.01,
+   "pass": true
+  },
+  "sting": {
+   "file": "audio/sting.wav",
+   "dur_s": 10.0,
+   "sr": 48000,
+   "channels": 2,
+   "lufs": -14.03,
+   "true_peak_dbtp": -2.0,
+   "sample_peak_dbfs": -2.01,
+   "pass": true
+  }
+ },
+ "sting": [
+  {
+   "t": 0.0,
+   "vocal_label": 0.0,
+   "p_instrumental": 0.997,
+   "alts": {
+    "a funk song with a man singing": 0.002,
+    "a woman singing over a funk band": 0.0,
+    "rapping over a beat": 0.001
+   },
+   "labels": [
+    [
+     "Music",
+     0.777
+    ],
+    [
+     "Funk",
+     0.089
+    ],
+    [
+     "Disco",
+     0.089
+    ],
+    [
+     "Musical instrument",
+     0.065
+    ]
+   ]
+  },
+  {
+   "t": 1.25,
+   "vocal_label": 0.0,
+   "p_instrumental": 0.94,
+   "alts": {
+    "a funk song with a man singing": 0.004,
+    "a woman singing over a funk band": 0.0,
+    "rapping over a beat": 0.056
+   },
+   "labels": [
+    [
+     "Music",
+     0.788
+    ]
+   ]
+  },
+  {
+   "t": 2.5,
+   "vocal_label": 0.095,
+   "p_instrumental": 0.935,
+   "alts": {
+    "a funk song with a man singing": 0.044,
+    "a woman singing over a funk band": 0.001,
+    "rapping over a beat": 0.021
+   },
+   "labels": [
+    [
+     "Music",
+     0.633
+    ],
+    [
+     "Speech",
+     0.095
+    ]
+   ]
+  },
+  {
+   "t": 3.75,
+   "vocal_label": 0.113,
+   "p_instrumental": 0.038,
+   "alts": {
+    "a funk song with a man singing": 0.178,
+    "a woman singing over a funk band": 0.008,
+    "rapping over a beat": 0.776
+   },
+   "labels": [
+    [
+     "Music",
+     0.64
+    ],
+    [
+     "Sheep",
+     0.116
+    ],
+    [
+     "Grunt",
+     0.113
+    ],
+    [
+     "Speech",
+     0.078
+    ]
+   ]
+  },
+  {
+   "t": 5.0,
+   "vocal_label": 0.0,
+   "p_instrumental": 0.437,
+   "alts": {
+    "a funk song with a man singing": 0.264,
+    "a woman singing over a funk band": 0.054,
+    "rapping over a beat": 0.245
+   },
+   "labels": [
+    [
+     "Music",
+     0.815
+    ]
+   ]
+  },
+  {
+   "t": 6.25,
+   "vocal_label": 0.0,
+   "p_instrumental": 0.999,
+   "alts": {
+    "a funk song with a man singing": 0.0,
+    "a woman singing over a funk band": 0.0,
+    "rapping over a beat": 0.001
+   },
+   "labels": [
+    [
+     "Music",
+     0.69
+    ],
+    [
+     "Video game music",
+     0.053
+    ]
+   ]
+  },
+  {
+   "t": 7.5,
+   "vocal_label": 0.0,
+   "p_instrumental": 0.997,
+   "alts": {
+    "a funk song with a man singing": 0.0,
+    "a woman singing over a funk band": 0.0,
+    "rapping over a beat": 0.003
+   },
+   "labels": [
+    [
+     "Music",
+     0.762
+    ],
+    [
+     "Video game music",
+     0.186
+    ],
+    [
+     "Soundtrack music",
+     0.09
+    ],
+    [
+     "Background music",
+     0.057
+    ]
+   ]
+  },
+  {
+   "t": 8.75,
+   "vocal_label": 0.0,
+   "p_instrumental": 1.0,
+   "alts": {
+    "a funk song with a man singing": 0.0,
+    "a woman singing over a funk band": 0.0,
+    "rapping over a beat": 0.0
+   },
+   "labels": [
+    [
+     "Music",
+     0.889
+    ],
+    [
+     "Television",
+     0.065
+    ],
+    [
+     "Soundtrack music",
+     0.051
+    ]
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "sound": "cutlery",
+   "t": 0.0,
+   "window": [
+    0.0,
+    0.7
+   ],
+   "query": "cutlery clinking on plates",
+   "p": 0.257,
+   "z": 4.55,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.247,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.496
+   }
+  },
+  {
+   "sound": "fade_1",
+   "t": 1.0,
+   "window": [
+    0.9,
+    1.5
+   ],
+   "query": "a soft downward whoosh",
+   "p": 0.304,
+   "z": 4.71,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.341,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.355
+   }
+  },
+  {
+   "sound": "clink_1",
+   "t": 2.3333,
+   "window": [
+    2.233,
+    2.833
+   ],
+   "query": "a fork tapping a plate",
+   "p": 0.371,
+   "z": 3.45,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.272,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.357
+   }
+  },
+  {
+   "sound": "crunch",
+   "t": 2.75,
+   "window": [
+    2.65,
+    3.25
+   ],
+   "query": "a dog crunching food",
+   "p": 0.525,
+   "z": 4.66,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.329,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.146
+   }
+  },
+  {
+   "sound": "fade_3",
+   "t": 3.0,
+   "window": [
+    2.9,
+    3.5
+   ],
+   "query": "a soft downward whoosh",
+   "p": 0.646,
+   "z": 5.34,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.194,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.16
+   }
+  },
+  {
+   "sound": "chair",
+   "t": 3.5,
+   "window": [
+    3.4,
+    4.0
+   ],
+   "query": "a wooden chair creaking",
+   "p": 0.629,
+   "z": 3.35,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.182,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.189
+   }
+  },
+  {
+   "sound": "bowl_drop",
+   "t": 4.75,
+   "window": [
+    4.65,
+    5.25
+   ],
+   "query": "something dropped with a soft thud",
+   "p": 0.461,
+   "z": 2.05,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.078,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.461
+   }
+  },
+  {
+   "sound": "big_pop",
+   "t": 5.0,
+   "window": [
+    4.9,
+    5.5
+   ],
+   "query": "a big cartoon pop",
+   "p": 0.99,
+   "z": 3.17,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.002,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.008
+   }
+  },
+  {
+   "sound": "head_turn",
+   "t": 5.4587,
+   "window": [
+    5.359,
+    5.959
+   ],
+   "query": "a fast whoosh",
+   "p": 0.812,
+   "z": 1.54,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.071,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.117
+   }
+  },
+  {
+   "sound": "slide",
+   "t": 6.0,
+   "window": [
+    5.9,
+    6.5
+   ],
+   "query": "a plate set down on a table",
+   "p": 0.358,
+   "z": 2.63,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.153,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.489
+   }
+  },
+  {
+   "sound": "pop_1",
+   "t": 6.6667,
+   "window": [
+    6.567,
+    7.167
+   ],
+   "query": "a cartoon pop",
+   "p": 0.844,
+   "z": 2.72,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.071,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.086
+   }
+  },
+  {
+   "sound": "thud",
+   "t": 8.5,
+   "window": [
+    8.4,
+    9.0
+   ],
+   "query": "a deep soft thud",
+   "p": 0.418,
+   "z": 3.41,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.263,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.319
+   }
+  },
+  {
+   "sound": "boing",
+   "t": 9.1667,
+   "window": [
+    9.117,
+    9.867
+   ],
+   "query": "a cartoon spring boing",
+   "p": 0.903,
+   "z": 4.42,
+   "alts": {
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs alone": 0.035,
+    "tight instrumental funk with drums, slap bass, clavinet and horn stabs and a drum hit": 0.062
+   }
+  }
+ ],
+ "describe": "10.00 s busy, 4.6 onsets/s (attack 19 ms, decays in 421 ms). Music (AudioSet Music 0.63). Unvalidated hints - genre: funk music (z +3.5), jazz music (z +2.8); mood (wrong for ~1 in 5 tracks in a test): playful and quirky music (z +2.1), celebratory and joyful music (z +2.1). Sounds most like: a squishy wet squelch (z +2.6), ice cubes in a glass (z +2.2), digging in soil (z +2.2) [plausible reading]. Other readings: a sword being drawn (everyday, z +2.2), a quick swipe (transitions, z +2.2). AudioSet: Music 0.63, Speech 0.11. peak -2.0 dBFS, -14.0 LUFS, brightness 2.7 kHz, bandwidth 20.5 kHz, noise floor -33 dBFS, side/mid -14 dB.",
+ "timeline": "ident_mix.wav: 0:00.00-0:10.00 (10.0 s). Loudness -14.0 LUFS integrated, true peak -2.0 dBTP, LRA 3.4 LU; loudest 0:06.00-0:09.00 (-12.6 LUFS short-term). 1 stop-down(s)/gap(s): 0:04.15 0.3 s drop. Beat grid: ~120 BPM (weak pulse, clarity 0.23, 20 beats). 1 section(s): 0:00.00-0:10.00 upbeat corporate pop music, orchestral percussion, celebratory and joyful. 59 events (5.9/s); 20 tagged (8 note, 5 drum, 3 foley, 2 hit, 1 riser, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:04.49 +41 dB, 0:04.99 +25 dB, 0:00.01 +21 dB (kick drum). Sync to 6 cuts: 67% have an onset within 1 frame (chance 48%), 100% within 100 ms, median |offset| 20 ms; 17% land on a strong accent (>= 12 dB over the bed) within 1 frame (chance 9%); 50% on the beat grid (chance 20%).",
+ "sync": {
+  "cuts": {
+   "items": [
+    {
+     "t": 2.0,
+     "offset_ms": 50.0,
+     "status": "near",
+     "event_t": 2.05,
+     "event_prominence_db": 5.6,
+     "event": "plucked string note",
+     "accent_offset_ms": null,
+     "beat_offset_ms": 0.0
+    },
+    {
+     "t": 5.0,
+     "offset_ms": -6.0,
+     "status": "OK",
+     "event_t": 4.994,
+     "event_prominence_db": 25.4,
+     "accent_offset_ms": -6.0,
+     "beat_offset_ms": 10.0
+    },
+    {
+     "t": 6.5,
+     "offset_ms": 0.0,
+     "status": "OK",
+     "event_t": 6.5,
+     "event_prominence_db": 8.2,
+     "event": "orchestral stab",
+     "accent_offset_ms": null,
+     "beat_offset_ms": 10.0
+    },
+    {
+     "t": 6.833,
+     "offset_ms": 6.0,
+     "status": "OK",
+     "event_t": 6.839,
+     "event_prominence_db": 5.8,
+     "event": "orchestral stab",
+     "accent_offset_ms": null,
+     "beat_offset_ms": -147.0
+    },
+    {
+     "t": 8.667,
+     "offset_ms": -53.0,
+     "status": "near",
+     "event_t": 8.614,
+     "event_prominence_db": 4.6,
+     "event": "snare drum hit",
+     "accent_offset_ms": null,
+     "beat_offset_ms": 167.0
+    },
+    {
+     "t": 8.833,
+     "offset_ms": 34.0,
+     "status": "OK",
+     "event_t": 8.867,
+     "event_prominence_db": 10.4,
+     "event": "snare drum hit",
+     "accent_offset_ms": null,
+     "beat_offset_ms": -157.0
+    }
+   ],
+   "stats": {
+    "n": 6,
+    "hit_within_1_frame": 0.667,
+    "hit_within_100ms": 1.0,
+    "median_abs_offset_ms": 20.0,
+    "answered_by_swell": 0,
+    "answered_by_level_peak": 0,
+    "no_sound": [],
+    "frame_ms": 41.7,
+    "chance_within_1_frame": 0.477,
+    "chance_within_100ms": 0.88,
+    "accent_min_db": 11.7,
+    "accent_within_1_frame": 0.167,
+    "accent_chance_within_1_frame": 0.094,
+    "accent_within_100ms": 0.167,
+    "accent_chance_within_100ms": 0.211,
+    "on_beat": 0.5,
+    "on_beat_chance": 0.2
+   }
+  }
+ },
+ "cuts": [
+  2.0,
+  5.0,
+  6.5,
+  6.833,
+  8.667,
+  8.833
+ ],
+ "events": [
+  {
+   "t": 0.013,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 13.9,
+   "z": 3.8,
+   "length_ms": 177,
+   "prominence_db": 20.6,
+   "bed_db": -26.9,
+   "peak_dbfs": -2.7,
+   "local_lufs": -14.7,
+   "centroid_hz": 108,
+   "tags": [
+    {
+     "tag": "a kick drum",
+     "kind": "DRUM",
+     "z": 2.3
+    },
+    {
+     "tag": "a drum hit",
+     "kind": "DRUM",
+     "z": 2.21
+    },
+    {
+     "tag": "a punchy impact hit",
+     "kind": "HIT",
+     "z": 1.8
+    }
+   ],
+   "kind": "DRUM",
+   "label": "kick drum",
+   "exposed": true,
+   "beat_offset_ms": -477.0
+  },
+  {
+   "t": 0.159,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 3.1,
+   "z": 5.9,
+   "length_ms": 1,
+   "prominence_db": 0.0,
+   "bed_db": -11.9,
+   "peak_dbfs": -9.8,
+   "local_lufs": -14.7,
+   "centroid_hz": 434,
+   "beat_offset_ms": -331.0
+  },
+  {
+   "t": 0.259,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 9.1,
+   "z": 17.2,
+   "length_ms": 46,
+   "prominence_db": 0.5,
+   "bed_db": -15.0,
+   "peak_dbfs": -8.6,
+   "local_lufs": -18.2,
+   "centroid_hz": 220,
+   "beat_offset_ms": -231.0
+  },
+  {
+   "t": 0.496,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 37.0,
+   "z": 35.3,
+   "length_ms": 958,
+   "prominence_db": 20.2,
+   "bed_db": -24.9,
+   "peak_dbfs": -2.4,
+   "local_lufs": -14.5,
+   "centroid_hz": 247,
+   "tags": [
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 2.29
+    },
+    {
+     "tag": "a drum hit",
+     "kind": "DRUM",
+     "z": 1.79
+    },
+    {
+     "tag": "a hi-hat",
+     "kind": "DRUM",
+     "z": 1.69
+    }
+   ],
+   "kind": "NOTE",
+   "label": "orchestral stab",
+   "exposed": true,
+   "beat_offset_ms": 6.0
+  },
+  {
+   "t": 0.802,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 12.0,
+   "z": 17.3,
+   "length_ms": 383,
+   "prominence_db": 6.3,
+   "bed_db": -17.6,
+   "peak_dbfs": -2.0,
+   "local_lufs": -15.3,
+   "centroid_hz": 248,
+   "tags": [
+    {
+     "tag": "a kick drum",
+     "kind": "DRUM",
+     "z": 3.04
+    },
+    {
+     "tag": "a punchy impact hit",
+     "kind": "HIT",
+     "z": 2.13
+    },
+    {
+     "tag": "a drum hit",
+     "kind": "DRUM",
+     "z": 1.95
+    }
+   ],
+   "kind": "DRUM",
+   "label": "kick drum",
+   "exposed": false,
+   "beat_offset_ms": -198.0
+  },
+  {
+   "t": 0.908,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 12.4,
+   "z": 5.5,
+   "length_ms": 223,
+   "prominence_db": 9.2,
+   "bed_db": -17.7,
+   "peak_dbfs": -2.0,
+   "local_lufs": -12.7,
+   "centroid_hz": 444,
+   "beat_offset_ms": -92.0
+  },
+  {
+   "t": 1.003,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 19.3,
+   "z": 11.4,
+   "length_ms": 35,
+   "prominence_db": 9.1,
+   "bed_db": -14.5,
+   "peak_dbfs": -2.0,
+   "local_lufs": -12.5,
+   "centroid_hz": 179,
+   "beat_offset_ms": 3.0
+  },
+  {
+   "t": 1.248,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 18.3,
+   "z": 17.6,
+   "length_ms": 174,
+   "prominence_db": 2.9,
+   "bed_db": -13.4,
+   "peak_dbfs": -4.5,
+   "local_lufs": -15.0,
+   "centroid_hz": 952,
+   "beat_offset_ms": -242.0
+  },
+  {
+   "t": 1.4,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 6.6,
+   "z": 8.6,
+   "length_ms": 44,
+   "prominence_db": 0.0,
+   "bed_db": -16.0,
+   "peak_dbfs": -11.8,
+   "local_lufs": -13.9,
+   "centroid_hz": 317,
+   "beat_offset_ms": -90.0
+  },
+  {
+   "t": 1.5,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 23.4,
+   "z": 21.9,
+   "length_ms": 681,
+   "prominence_db": 11.8,
+   "bed_db": -17.4,
+   "peak_dbfs": -2.4,
+   "local_lufs": -13.7,
+   "centroid_hz": 204,
+   "tags": [
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 2.45
+    },
+    {
+     "tag": "a reverse cymbal swell",
+     "kind": "RISER",
+     "z": 1.83
+    },
+    {
+     "tag": "a bubble pop",
+     "kind": "FOLEY",
+     "z": 1.74
+    }
+   ],
+   "kind": "NOTE",
+   "label": "orchestral stab",
+   "exposed": false,
+   "beat_offset_ms": 10.0
+  },
+  {
+   "t": 1.668,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 9.6,
+   "z": 7.1,
+   "length_ms": 154,
+   "prominence_db": 6.3,
+   "bed_db": -16.7,
+   "peak_dbfs": -4.4,
+   "local_lufs": -13.0,
+   "centroid_hz": 865,
+   "beat_offset_ms": 178.0
+  },
+  {
+   "t": 1.787,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 6.2,
+   "z": 3.1,
+   "length_ms": 389,
+   "prominence_db": 0.0,
+   "bed_db": -13.1,
+   "peak_dbfs": -2.5,
+   "local_lufs": -14.2,
+   "centroid_hz": 690,
+   "beat_offset_ms": -213.0
+  },
+  {
+   "t": 2.05,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 16.1,
+   "z": 11.3,
+   "length_ms": 126,
+   "prominence_db": 5.6,
+   "bed_db": -13.5,
+   "peak_dbfs": -2.5,
+   "local_lufs": -12.8,
+   "centroid_hz": 144,
+   "tags": [
+    {
+     "tag": "a plucked string note",
+     "kind": "NOTE",
+     "z": 3.55
+    },
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 2.22
+    },
+    {
+     "tag": "a reverse cymbal swell",
+     "kind": "RISER",
+     "z": 1.83
+    }
+   ],
+   "kind": "NOTE",
+   "label": "plucked string note",
+   "exposed": false,
+   "beat_offset_ms": 50.0
+  },
+  {
+   "t": 2.282,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 8.2,
+   "z": 10.1,
+   "length_ms": 7,
+   "prominence_db": 0.0,
+   "bed_db": -14.4,
+   "peak_dbfs": -13.1,
+   "local_lufs": -17.9,
+   "centroid_hz": 891,
+   "beat_offset_ms": -208.0
+  },
+  {
+   "t": 2.334,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 22.3,
+   "z": 3.0,
+   "length_ms": 126,
+   "prominence_db": 2.6,
+   "bed_db": -17.7,
+   "peak_dbfs": -9.2,
+   "local_lufs": -16.3,
+   "centroid_hz": 5734,
+   "beat_offset_ms": -156.0
+  },
+  {
+   "t": 2.493,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 35.0,
+   "z": 22.1,
+   "length_ms": 673,
+   "prominence_db": 16.3,
+   "bed_db": -21.0,
+   "peak_dbfs": -2.0,
+   "local_lufs": -13.9,
+   "centroid_hz": 248,
+   "beat_offset_ms": 3.0
+  },
+  {
+   "t": 2.633,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 4.6,
+   "z": 5.5,
+   "length_ms": 30,
+   "prominence_db": 2.6,
+   "bed_db": -16.3,
+   "peak_dbfs": -9.0,
+   "local_lufs": -13.6,
+   "centroid_hz": 1926,
+   "beat_offset_ms": 143.0
+  },
+  {
+   "t": 2.746,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 13.4,
+   "z": 9.6,
+   "length_ms": 85,
+   "prominence_db": 1.1,
+   "bed_db": -14.7,
+   "peak_dbfs": -5.1,
+   "local_lufs": -15.9,
+   "centroid_hz": 2039,
+   "beat_offset_ms": -254.0
+  },
+  {
+   "t": 3.004,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 21.2,
+   "z": 12.1,
+   "length_ms": 147,
+   "prominence_db": 12.2,
+   "bed_db": -17.8,
+   "peak_dbfs": -2.2,
+   "local_lufs": -14.0,
+   "centroid_hz": 107,
+   "tags": [
+    {
+     "tag": "a reverse cymbal swell",
+     "kind": "RISER",
+     "z": 2.39
+    },
+    {
+     "tag": "a plucked string note",
+     "kind": "NOTE",
+     "z": 2.39
+    },
+    {
+     "tag": "a hi-hat",
+     "kind": "DRUM",
+     "z": 1.86
+    }
+   ],
+   "kind": "RISER",
+   "label": "reverse cymbal swell",
+   "exposed": true,
+   "beat_offset_ms": 4.0
+  },
+  {
+   "t": 3.257,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 23.4,
+   "z": 24.4,
+   "length_ms": 88,
+   "prominence_db": 0.0,
+   "bed_db": -15.4,
+   "peak_dbfs": -9.5,
+   "local_lufs": -17.4,
+   "centroid_hz": 617,
+   "beat_offset_ms": -233.0
+  },
+  {
+   "t": 3.421,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 15.7,
+   "z": 8.4,
+   "length_ms": 169,
+   "prominence_db": 13.1,
+   "bed_db": -23.8,
+   "peak_dbfs": -5.1,
+   "local_lufs": -18.1,
+   "centroid_hz": 343,
+   "tags": [
+    {
+     "tag": "a plucked string note",
+     "kind": "NOTE",
+     "z": 2.19
+    },
+    {
+     "tag": "a wooden block hit",
+     "kind": "FOLEY",
+     "z": 2.16
+    },
+    {
+     "tag": "a celesta note",
+     "kind": "NOTE",
+     "z": 1.67
+    }
+   ],
+   "kind": "NOTE",
+   "label": "plucked string note",
+   "exposed": true,
+   "beat_offset_ms": -69.0
+  },
+  {
+   "t": 3.492,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 23.5,
+   "z": 19.6,
+   "length_ms": 401,
+   "prominence_db": 11.4,
+   "bed_db": -22.2,
+   "peak_dbfs": -5.1,
+   "local_lufs": -18.0,
+   "centroid_hz": 472,
+   "beat_offset_ms": 2.0
+  },
+  {
+   "t": 3.571,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 6.1,
+   "z": 6.9,
+   "length_ms": 49,
+   "prominence_db": 3.6,
+   "bed_db": -18.6,
+   "peak_dbfs": -8.3,
+   "local_lufs": -17.8,
+   "centroid_hz": 524,
+   "beat_offset_ms": 81.0
+  },
+  {
+   "t": 3.649,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 7.0,
+   "z": 19.2,
+   "length_ms": 8,
+   "prominence_db": 0.2,
+   "bed_db": -17.7,
+   "peak_dbfs": -12.0,
+   "local_lufs": -18.2,
+   "centroid_hz": 144,
+   "beat_offset_ms": 159.0
+  },
+  {
+   "t": 3.776,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 9.2,
+   "z": 7.4,
+   "length_ms": 5,
+   "prominence_db": 0.7,
+   "bed_db": -18.7,
+   "peak_dbfs": -14.3,
+   "local_lufs": -20.7,
+   "centroid_hz": 112,
+   "beat_offset_ms": -214.0
+  },
+  {
+   "t": 3.921,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 9.5,
+   "z": 4.2,
+   "length_ms": 26,
+   "prominence_db": 9.4,
+   "bed_db": -20.0,
+   "peak_dbfs": -18.9,
+   "local_lufs": -16.1,
+   "centroid_hz": 168,
+   "beat_offset_ms": -69.0
+  },
+  {
+   "t": 4.001,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 37.6,
+   "z": 21.9,
+   "length_ms": 119,
+   "prominence_db": 14.2,
+   "bed_db": -21.3,
+   "peak_dbfs": -4.7,
+   "local_lufs": -16.3,
+   "centroid_hz": 117,
+   "tags": [
+    {
+     "tag": "a punchy impact hit",
+     "kind": "HIT",
+     "z": 3.05
+    },
+    {
+     "tag": "a kick drum",
+     "kind": "DRUM",
+     "z": 2.14
+    },
+    {
+     "tag": "a drum hit",
+     "kind": "DRUM",
+     "z": 2.14
+    }
+   ],
+   "kind": "HIT",
+   "label": "punchy impact hit",
+   "exposed": true,
+   "beat_offset_ms": 11.0
+  },
+  {
+   "t": 4.274,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 5.2,
+   "z": 6.6,
+   "length_ms": 10,
+   "prominence_db": 0.0,
+   "bed_db": -23.1,
+   "peak_dbfs": -38.6,
+   "local_lufs": -24.4,
+   "centroid_hz": 314,
+   "beat_offset_ms": -206.0
+  },
+  {
+   "t": 4.489,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 55.6,
+   "z": 29.2,
+   "length_ms": 150,
+   "prominence_db": 41.1,
+   "bed_db": -49.9,
+   "peak_dbfs": -5.5,
+   "local_lufs": -18.2,
+   "centroid_hz": 135,
+   "beat_offset_ms": 9.0
+  },
+  {
+   "t": 4.734,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 36.7,
+   "z": 36.3,
+   "length_ms": 43,
+   "prominence_db": 6.9,
+   "bed_db": -24.6,
+   "peak_dbfs": -12.8,
+   "local_lufs": -21.0,
+   "centroid_hz": 750,
+   "tags": [
+    {
+     "tag": "a punchy impact hit",
+     "kind": "HIT",
+     "z": 1.85
+    },
+    {
+     "tag": "a whip pan whoosh transition",
+     "kind": "WHOOSH",
+     "z": 1.75
+    },
+    {
+     "tag": "a kick drum",
+     "kind": "DRUM",
+     "z": 1.61
+    }
+   ],
+   "kind": "HIT",
+   "label": "punchy impact hit",
+   "exposed": false,
+   "beat_offset_ms": 254.0
+  },
+  {
+   "t": 4.776,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 35.3,
+   "z": 4.8,
+   "length_ms": 589,
+   "prominence_db": 0.0,
+   "bed_db": -19.8,
+   "peak_dbfs": -2.1,
+   "local_lufs": -22.9,
+   "centroid_hz": 845,
+   "beat_offset_ms": -214.0
+  },
+  {
+   "t": 4.926,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 22.7,
+   "z": 4.3,
+   "length_ms": 405,
+   "prominence_db": 27.4,
+   "bed_db": -34.8,
+   "peak_dbfs": -2.1,
+   "local_lufs": -14.7,
+   "centroid_hz": 3615,
+   "tags": [
+    {
+     "tag": "a snare drum hit",
+     "kind": "DRUM",
+     "z": 1.72
+    },
+    {
+     "tag": "a kick drum",
+     "kind": "DRUM",
+     "z": 1.67
+    },
+    {
+     "tag": "a hi-hat",
+     "kind": "DRUM",
+     "z": 1.66
+    }
+   ],
+   "kind": "DRUM",
+   "label": "snare drum hit",
+   "exposed": true,
+   "ast": [
+    [
+     "Music",
+     0.118
+    ],
+    [
+     "Clang",
+     0.086
+    ],
+    [
+     "Coin (dropping)",
+     0.083
+    ],
+    [
+     "Sound effect",
+     0.078
+    ]
+   ],
+   "beat_offset_ms": -64.0
+  },
+  {
+   "t": 4.994,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 40.7,
+   "z": 22.4,
+   "length_ms": 199,
+   "prominence_db": 25.4,
+   "bed_db": -31.1,
+   "peak_dbfs": -2.1,
+   "local_lufs": -14.6,
+   "centroid_hz": 454,
+   "beat_offset_ms": 4.0
+  },
+  {
+   "t": 5.244,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 8.5,
+   "z": 15.8,
+   "length_ms": 40,
+   "prominence_db": 0.0,
+   "bed_db": -18.7,
+   "peak_dbfs": -11.7,
+   "local_lufs": -18.7,
+   "centroid_hz": 2457,
+   "beat_offset_ms": -236.0
+  },
+  {
+   "t": 5.445,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 48.2,
+   "z": 4.8,
+   "length_ms": 510,
+   "prominence_db": 22.6,
+   "bed_db": -30.6,
+   "peak_dbfs": -5.0,
+   "local_lufs": -16.5,
+   "centroid_hz": 688,
+   "tags": [
+    {
+     "tag": "a fast air whoosh",
+     "kind": "WHOOSH",
+     "z": 2.8
+    },
+    {
+     "tag": "a whip pan whoosh transition",
+     "kind": "WHOOSH",
+     "z": 2.69
+    },
+    {
+     "tag": "a swoosh passing by",
+     "kind": "WHOOSH",
+     "z": 1.88
+    }
+   ],
+   "kind": "WHOOSH",
+   "label": "fast air whoosh",
+   "exposed": true,
+   "beat_offset_ms": -35.0
+  },
+  {
+   "t": 5.874,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 16.4,
+   "z": 6.2,
+   "length_ms": 2000,
+   "prominence_db": 3.8,
+   "bed_db": -18.8,
+   "peak_dbfs": -2.1,
+   "local_lufs": -13.6,
+   "centroid_hz": 514,
+   "beat_offset_ms": -116.0
+  },
+  {
+   "t": 5.991,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 44.4,
+   "z": 22.4,
+   "length_ms": 1387,
+   "prominence_db": 14.9,
+   "bed_db": -19.3,
+   "peak_dbfs": -2.1,
+   "local_lufs": -12.4,
+   "centroid_hz": 205,
+   "tags": [
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 3.11
+    },
+    {
+     "tag": "a bubble pop",
+     "kind": "FOLEY",
+     "z": 1.97
+    },
+    {
+     "tag": "a notification ding",
+     "kind": "UI",
+     "z": 1.91
+    }
+   ],
+   "kind": "NOTE",
+   "label": "orchestral stab",
+   "exposed": true,
+   "beat_offset_ms": 1.0
+  },
+  {
+   "t": 6.214,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 12.8,
+   "z": 3.1,
+   "length_ms": 79,
+   "prominence_db": 2.7,
+   "bed_db": -12.2,
+   "peak_dbfs": -4.6,
+   "local_lufs": -11.7,
+   "centroid_hz": 451,
+   "beat_offset_ms": 224.0
+  },
+  {
+   "t": 6.372,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 8.5,
+   "z": 8.4,
+   "length_ms": 24,
+   "prominence_db": 0.9,
+   "bed_db": -12.8,
+   "peak_dbfs": -4.2,
+   "local_lufs": -12.1,
+   "centroid_hz": 905,
+   "beat_offset_ms": -118.0
+  },
+  {
+   "t": 6.5,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 14.4,
+   "z": 18.8,
+   "length_ms": 138,
+   "prominence_db": 8.2,
+   "bed_db": -13.2,
+   "peak_dbfs": -2.4,
+   "local_lufs": -11.6,
+   "centroid_hz": 299,
+   "tags": [
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 2.51
+    },
+    {
+     "tag": "a snare drum hit",
+     "kind": "DRUM",
+     "z": 2.18
+    },
+    {
+     "tag": "a drum hit",
+     "kind": "DRUM",
+     "z": 1.98
+    }
+   ],
+   "kind": "NOTE",
+   "label": "orchestral stab",
+   "exposed": false,
+   "beat_offset_ms": 10.0
+  },
+  {
+   "t": 6.668,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 6.4,
+   "z": 17.1,
+   "length_ms": 96,
+   "prominence_db": 4.9,
+   "bed_db": -12.6,
+   "peak_dbfs": -2.8,
+   "local_lufs": -11.1,
+   "centroid_hz": 866,
+   "beat_offset_ms": 178.0
+  },
+  {
+   "t": 6.839,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 11.3,
+   "z": 10.9,
+   "length_ms": 132,
+   "prominence_db": 5.8,
+   "bed_db": -12.2,
+   "peak_dbfs": -2.4,
+   "local_lufs": -11.6,
+   "centroid_hz": 1212,
+   "tags": [
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 2.74
+    },
+    {
+     "tag": "a snare drum hit",
+     "kind": "DRUM",
+     "z": 1.93
+    },
+    {
+     "tag": "a spacebar press",
+     "kind": "KEY",
+     "z": 1.33
+    }
+   ],
+   "kind": "NOTE",
+   "label": "orchestral stab",
+   "exposed": false,
+   "beat_offset_ms": -141.0
+  },
+  {
+   "t": 7.009,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 12.1,
+   "z": 8.5,
+   "length_ms": 290,
+   "prominence_db": 6.2,
+   "bed_db": -12.4,
+   "peak_dbfs": -2.0,
+   "local_lufs": -11.5,
+   "centroid_hz": 376,
+   "beat_offset_ms": 29.0
+  },
+  {
+   "t": 7.247,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 13.7,
+   "z": 10.6,
+   "length_ms": 3,
+   "prominence_db": 5.2,
+   "bed_db": -12.1,
+   "peak_dbfs": -3.1,
+   "local_lufs": -13.5,
+   "centroid_hz": 235,
+   "beat_offset_ms": -243.0
+  },
+  {
+   "t": 7.493,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 27.8,
+   "z": 33.2,
+   "length_ms": 1069,
+   "prominence_db": 10.7,
+   "bed_db": -17.1,
+   "peak_dbfs": -2.4,
+   "local_lufs": -14.7,
+   "centroid_hz": 795,
+   "tags": [
+    {
+     "tag": "a bubble pop",
+     "kind": "FOLEY",
+     "z": 2.2
+    },
+    {
+     "tag": "a glockenspiel note",
+     "kind": "NOTE",
+     "z": 2.15
+    },
+    {
+     "tag": "a notification ding",
+     "kind": "UI",
+     "z": 2.06
+    }
+   ],
+   "kind": "FOLEY",
+   "label": "bubble pop",
+   "exposed": false,
+   "beat_offset_ms": 3.0
+  },
+  {
+   "t": 7.612,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 13.2,
+   "z": 6.0,
+   "length_ms": 344,
+   "prominence_db": 6.7,
+   "bed_db": -17.7,
+   "peak_dbfs": -6.0,
+   "local_lufs": -14.1,
+   "centroid_hz": 281,
+   "beat_offset_ms": 122.0
+  },
+  {
+   "t": 7.662,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 10.8,
+   "z": 3.7,
+   "length_ms": 230,
+   "prominence_db": 5.0,
+   "bed_db": -16.6,
+   "peak_dbfs": -6.6,
+   "local_lufs": -13.9,
+   "centroid_hz": 269,
+   "beat_offset_ms": 172.0
+  },
+  {
+   "t": 7.733,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 8.8,
+   "z": 14.2,
+   "length_ms": 3,
+   "prominence_db": 1.9,
+   "bed_db": -13.2,
+   "peak_dbfs": -6.6,
+   "local_lufs": -15.0,
+   "centroid_hz": 180,
+   "beat_offset_ms": 243.0
+  },
+  {
+   "t": 7.827,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 11.1,
+   "z": 13.7,
+   "length_ms": 28,
+   "prominence_db": 1.3,
+   "bed_db": -13.9,
+   "peak_dbfs": -6.7,
+   "local_lufs": -14.1,
+   "centroid_hz": 785,
+   "beat_offset_ms": -153.0
+  },
+  {
+   "t": 7.985,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 26.9,
+   "z": 21.9,
+   "length_ms": 564,
+   "prominence_db": 11.6,
+   "bed_db": -16.5,
+   "peak_dbfs": -2.0,
+   "local_lufs": -13.2,
+   "centroid_hz": 321,
+   "tags": [
+    {
+     "tag": "a bubble pop",
+     "kind": "FOLEY",
+     "z": 2.27
+    },
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 1.76
+    },
+    {
+     "tag": "a celesta note",
+     "kind": "NOTE",
+     "z": 1.7
+    }
+   ],
+   "kind": "FOLEY",
+   "label": "bubble pop",
+   "exposed": false,
+   "beat_offset_ms": 5.0
+  },
+  {
+   "t": 8.254,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 19.3,
+   "z": 12.7,
+   "length_ms": 299,
+   "prominence_db": 6.6,
+   "bed_db": -12.6,
+   "peak_dbfs": -2.1,
+   "local_lufs": -12.5,
+   "centroid_hz": 413,
+   "tags": [
+    {
+     "tag": "a wooden block hit",
+     "kind": "FOLEY",
+     "z": 2.24
+    },
+    {
+     "tag": "a plucked string note",
+     "kind": "NOTE",
+     "z": 1.65
+    },
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 1.64
+    }
+   ],
+   "kind": "FOLEY",
+   "label": "wooden block hit",
+   "exposed": false,
+   "beat_offset_ms": -246.0
+  },
+  {
+   "t": 8.366,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 15.5,
+   "z": 12.1,
+   "length_ms": 94,
+   "prominence_db": 6.1,
+   "bed_db": -13.0,
+   "peak_dbfs": -4.2,
+   "local_lufs": -12.6,
+   "centroid_hz": 673,
+   "beat_offset_ms": -134.0
+  },
+  {
+   "t": 8.504,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 13.7,
+   "z": 8.4,
+   "length_ms": 4,
+   "prominence_db": 4.3,
+   "bed_db": -12.8,
+   "peak_dbfs": -2.1,
+   "local_lufs": -13.1,
+   "centroid_hz": 428,
+   "beat_offset_ms": 4.0
+  },
+  {
+   "t": 8.614,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 12.7,
+   "z": 27.4,
+   "length_ms": 119,
+   "prominence_db": 4.6,
+   "bed_db": -13.3,
+   "peak_dbfs": -5.7,
+   "local_lufs": -14.6,
+   "centroid_hz": 714,
+   "tags": [
+    {
+     "tag": "a snare drum hit",
+     "kind": "DRUM",
+     "z": 2.79
+    },
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 1.79
+    },
+    {
+     "tag": "a chat message pop",
+     "kind": "UI",
+     "z": 1.61
+    }
+   ],
+   "kind": "DRUM",
+   "label": "snare drum hit",
+   "exposed": false,
+   "beat_offset_ms": 114.0
+  },
+  {
+   "t": 8.867,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 21.0,
+   "z": 31.0,
+   "length_ms": 140,
+   "prominence_db": 10.4,
+   "bed_db": -17.4,
+   "peak_dbfs": -2.4,
+   "local_lufs": -15.6,
+   "centroid_hz": 397,
+   "tags": [
+    {
+     "tag": "a snare drum hit",
+     "kind": "DRUM",
+     "z": 2.26
+    },
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 1.97
+    },
+    {
+     "tag": "a drum hit",
+     "kind": "DRUM",
+     "z": 1.66
+    }
+   ],
+   "kind": "DRUM",
+   "label": "snare drum hit",
+   "exposed": false,
+   "beat_offset_ms": -123.0
+  },
+  {
+   "t": 9.138,
+   "shape": "hit",
+   "band": "low",
+   "contrast_db": 21.3,
+   "z": 13.1,
+   "length_ms": 725,
+   "prominence_db": 9.6,
+   "bed_db": -17.1,
+   "peak_dbfs": -2.0,
+   "local_lufs": -13.2,
+   "centroid_hz": 541,
+   "beat_offset_ms": 148.0
+  },
+  {
+   "t": 9.249,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 15.9,
+   "z": 15.6,
+   "length_ms": 68,
+   "prominence_db": 9.4,
+   "bed_db": -16.3,
+   "peak_dbfs": -2.0,
+   "local_lufs": -12.9,
+   "centroid_hz": 435,
+   "tags": [
+    {
+     "tag": "an orchestral stab",
+     "kind": "NOTE",
+     "z": 2.51
+    },
+    {
+     "tag": "a celesta note",
+     "kind": "NOTE",
+     "z": 2.0
+    },
+    {
+     "tag": "a snare drum hit",
+     "kind": "DRUM",
+     "z": 1.88
+    }
+   ],
+   "kind": "NOTE",
+   "label": "orchestral stab",
+   "exposed": false,
+   "beat_offset_ms": -231.0
+  },
+  {
+   "t": 9.487,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 21.3,
+   "z": 18.8,
+   "length_ms": 317,
+   "prominence_db": 9.1,
+   "bed_db": -13.4,
+   "peak_dbfs": -2.0,
+   "local_lufs": -11.8,
+   "centroid_hz": 399,
+   "beat_offset_ms": 7.0
+  },
+  {
+   "t": 9.75,
+   "shape": "hit",
+   "band": "high",
+   "contrast_db": 5.3,
+   "z": 7.7,
+   "length_ms": 22,
+   "prominence_db": 0.0,
+   "bed_db": -12.9,
+   "peak_dbfs": -8.1,
+   "local_lufs": -15.5,
+   "centroid_hz": 2339,
+   "beat_offset_ms": -230.0
+  }
+ ],
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 10.0,
+   "windows": 5,
+   "coherence": 0.922,
+   "music_genre": [
+    {
+     "tag": "upbeat corporate pop music",
+     "cat": "music_genre",
+     "z": 3.5,
+     "cos": 0.28
+    },
+    {
+     "tag": "inspirational corporate background music",
+     "cat": "music_genre",
+     "z": 3.01,
+     "cos": 0.237
+    }
+   ],
+   "music_mood": [
+    {
+     "tag": "celebratory and joyful music",
+     "cat": "music_mood",
+     "z": 2.67,
+     "cos": 0.205
+    },
+    {
+     "tag": "confident and cool music",
+     "cat": "music_mood",
+     "z": 2.59,
+     "cos": 0.198
+    }
+   ],
+   "instruments": [
+    {
+     "tag": "orchestral percussion",
+     "cat": "instruments",
+     "z": 1.63,
+     "cos": 0.112
+    },
+    {
+     "tag": "crisp hi-hats",
+     "cat": "instruments",
+     "z": 1.14,
+     "cos": 0.068
+    }
+   ],
+   "ambience": [
+    {
+     "tag": "ocean waves",
+     "cat": "ambience",
+     "z": -0.04,
+     "cos": -0.04
+    },
+    {
+     "tag": "a crackling fire",
+     "cat": "ambience",
+     "z": -0.33,
+     "cos": -0.066
+    }
+   ],
+   "voice": [
+    {
+     "tag": "a voice-over narration",
+     "cat": "voice",
+     "z": -0.73,
+     "cos": -0.102
+    },
+    {
+     "tag": "a baby crying",
+     "cat": "voice",
+     "z": -1.09,
+     "cos": -0.134
+    }
+   ],
+   "lufs": -14.0,
+   "digital_silence": false,
+   "ast": {
+    "Music": 0.522,
+    "Speech": 0.146,
+    "Silence": 0.003
+   },
+   "ast_top": [
+    [
+     "Music",
+     0.522
+    ],
+    [
+     "Speech",
+     0.146
+    ]
+   ],
+   "label": "upbeat corporate pop music, orchestral percussion, celebratory and joyful"
+  }
+ ]
+}
