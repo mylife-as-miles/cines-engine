@@ -1,0 +1,108 @@
+# AUTEUR VIDEO PROMPT
+
+## MY NAME IS OREN — Q14 · SHOT 4 · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON · NO PROMISE
+
+References: @Image 1 — first frame: Helena's close-up over Oren's shoulder on the low wall, her head bowed, her face turned toward him, her eyes lowered; the soft back of his head and his navy shoulder at the left; the laundrette's green window frame and the street behind her
+
+First-frame mode · 8 s · 1 shot · 16:9 · photoreal live action · one speaker · no music
+
+---
+
+## SCENE INTENT
+
+Oren is finishing what he is telling her, off-screen: the clinic has a benefits adviser today; may he ask them? Helena listens with her head bowed. At his question a small hope rises in her and she holds it down. She lifts her eyes to him and answers, guarded: "You can ask. No promise?" One fixed camera on her face.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — Helena exactly as @Image 1: a woman of 33, tired, freckles, no make-up, dark hair pulled back in a short ponytail with loose strands, an olive canvas field jacket with the collar up. Oren only as the soft, out-of-focus back of his head and his navy shoulder at the left edge.
+**Wardrobe override** — none: exactly as @Image 1.
+
+**Location / environment continuity** — exactly @Image 1: outdoors, Helena sits on the low wall with the laundrette's window behind her; behind her, far out of focus, the dark green window frame, the glass and the street beyond. Overcast early afternoon, soft grey daylight on her face.
+
+**Props and temporal state** — exactly @Image 1. Nothing beside her on the wall. The window frame and Oren's shoulder stay where they are.
+
+---
+
+## MOVIE COLOR
+
+Exactly as @Image 1: overcast England, 2041, never sci-fi; muted greys, clean and sharp, fine detail. The olive of her jacket, the deep navy of his shoulder, the dark green window frame. The light does not change.
+
+**Influences, each with its purpose** — the film's own frames, as @Image 1: plain daylight on an ordinary face, nothing made beautiful.
+
+**Camera package** — Alexa XT, 1.5x anamorphic, as the whole film; 85 mm. The camera is planted and does not move.
+
+---
+
+## VOICE DNA (immutable)
+
+HELENA: A woman of 33, English, with northern working-class vowels (Greater Manchester) flattened by army years. Low-mid pitch, with a dry rasp of tiredness. She talks dryly and unhurried, one breath per sentence, leaning on one word in each: every word lands clearly, and she deflects with dry humour; her sentences sometimes stop short ("so I can't even —"). When her back bites, her breath catches mid-phrase. Her laugh escapes through her nose before she can stop it. "Buddy" is light and habitual. Emotion leaks as swallowed endings and a thicker voice; she stays composed. She swears plainly, without venom. Never posh, never cockney, never American.
+
+---
+
+## AUDIO DESIGN
+
+A low overcast street: distant traffic, footsteps passing on the damp pavement, the dryers' soft hum behind the glass. For the first four seconds only the street is heard. Then, close and clear over it, Helena's voice. Nobody else speaks. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+The shot opens exactly on @Image 1, the same framing, and holds that framing to the end.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–8.0 s
+**[CAM]** the view of @Image 1: Helena's close-up over Oren's shoulder, 85 mm, at their seated eye height; one fixed camera, planted. The window frame and Oren's shoulder stay where they are in the frame from the first frame to the last.
+**[BLOCK]** Exactly as @Image 1: Helena right of centre, her face turned toward frame left, toward him; the soft back of his head and his navy shoulder at the left edge.
+**[ACT]** For the first two seconds Helena is still, listening, her head bowed and her eyes on the bag at his feet, exactly as in @Image 1. At about 2.5 s her lips press together a little and she swallows: a small hope, held down. At about 3.5 s she lifts her eyes to him, without raising her head much. At about 4.5 s she speaks, and only her mouth moves: "You can ask." A short beat. "No promise?" — the question guarded, rising only a little. After it she keeps her eyes on him, her mouth closed, waiting, to the end. She blinks once at about 7 s. Her head moves only a little; her shoulders stay still.
+**[DIALOGUE] / V.O.** HELENA: "You can ask. No promise?" — dry, guarded, unhurried; every word lands clearly.
+**[SFX]** the street bed; footsteps passing; the dryers' hum.
+**[STATE OUT]** @Image 1, with her eyes raised to him, her mouth closed, waiting.
+
+---
+
+## PERFORMANCE ARC
+
+Helena: listening, head bowed → a small hope, held down → eyes up to him → "You can ask. No promise?" → waiting for his answer. Restraint: nothing big on her face.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+She lets him try, and asks the one thing she has learned to ask: no promise.
+
+---
+
+## PHYSICS LOCKS
+
+Normal speed and real weight. A still woman sitting; only her eyes, lips, a swallow, a small lift of her head and one blink move. Daylight steady.
+
+---
+
+## AUDIO LOCKS
+
+Lip-sync to the exact words only, once and in this order: "You can ask. No promise?" These are the only words spoken in the shot: the quoted words in VOICE DNA describe how she speaks and are not said. For the first four seconds nobody speaks. No other voice, no music, no laughter.
+
+---
+
+## CONTINUITY LOCKS
+
+[POSITIVE] the frame of @Image 1: Helena's face, hair and jacket; her face toward him; Oren's soft shoulder at the left · silence for the first four seconds · her eyes lifting to him at about 3.5 s · her line from about 4.5 s · one blink at about 7 s
+[NEGATIVE] a cut · camera movement · a second speaker · captions or lettering · music · the paper bag in the frame
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The frame of @Image 1: Helena's face and place unchanged  2. Her line, word for word, once, in her dry, guarded voice  3. Silence before it; her eyes lifting to him first  4. One fixed camera  5. Sound: the street, footsteps, the dryers; no music
+
+---
+
+## FINAL STATE
+
+@Image 1, her eyes on him, her mouth closed, waiting.
