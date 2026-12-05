@@ -33,6 +33,127 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 - Narration and on-screen text say different things: text names, numbers and labels; the voice tells. Titles add; captions repeat.
 - End: the end screen needs a clean, quiet background for its last 5–20 s; keep important picture and captions out of that area.
 
+### POV explainers animated in code (the *Seven Days of No* method)
+
+This is the style of the author's channel **Beyond the Ordinary**. Its look, recurring cast, recipe and episode list are in `beyond-the-ordinary.md`; read that first for any video for the channel.
+
+*What If You Said No to Everyone for 7 Days?* (`claude-youtube/seven-days-of-no/`) is a 3:45 narrated POV explainer: "you" are the hero. It is drawn in the author's flat-cartoon references on the Claude Film engine. Later videos in the same look copy its kits and engine.
+
+- **The narration is the clock.**
+  - Use the author's take whole. Cut only what was read into it that isn't narration, such as a spoken slate, and ask first (`CUTS` in `tools/vo_edit.py`).
+  - Get word times from Whisper small.en in 25 s windows, then drop the duplicate words at window seams.
+  - Drop a repeated word only when it starts inside the previous one. A looser rule cost *Firstborn* two real "You"s (`claude-youtube/firstborn/tools/vo_edit.py`).
+  - Anchor every shot and sound cue to a word (`W('photo', 2)`, `Wend` for the end of a word), so a re-cut retimes the video.
+  - Add an 8 s end screen after the last word.
+- **Kits before sequences.**
+  - `kit/pov.js` (`POV.figure(g, who, opts)`) is a posable rig: joint angles, about 12 expressions, about 20 poses and props. Age and outfit variants are dot-ids (`hero.kid`).
+  - `kit/sets.js` sets return `{floorY, anchors}`. A `<set>Front` layer draws what stands in front of the figures, such as counters and cots.
+  - Draw sheets and style frames from the kits and look at them before writing sequences.
+  - A later video copies the kits and adds to them, never breaking them: old sheets must still render pixel-identical.
+- **Eyelines are the acting.** Make `turn` and `look` relative to the figure's facing, and give it a `lookAt` point; the first review found who-looks-at-whom unreadable. Check every pointing pose too: the thumbs-up first came out pointing down.
+- **On screen:**
+  - Text names, labels or shows a screen; it never repeats the narration.
+  - Text must read on a phone. Letters should be at least 44 px tall at 1080p, which takes about a 64 px font for titles. Check frames scaled to 480 px wide.
+  - Something changes every 4–8 s, and no frame holds still: breath, blinks seeded per character, a slow push.
+- **Sound** (with `sound.md`):
+  - Lyria beds transposed into one key.
+  - Story effects 12–15 dB under the voice, so they carry on phone speakers.
+  - Pops 20 dB or more under, and few of them: 57 became 25.
+  - Effects panned to their place on screen from the cue sheet's `x`.
+  - A burst lands at the end of its word (`Wend`), not the start.
+  - Check the mix is stereo (the first one was mono) and that its mono downmix holds up.
+- **A team of agents** makes it faster.
+  - Characters, sets, engine, sound, packaging and thumbnails each own their own files, guided by one shared team note (paths, rules, who owns what).
+  - The orchestrator relays requests between agents, commits snapshots and runs the reviews.
+- **Reviews:**
+  - Three independent reviews on a fixed rubric scored 7.2, 7.0 and 7.4, each followed by a fix round. That is under the 7.5 bar, so the author got the video with what was still short said plainly, and signed it off.
+  - The rubric: beat clarity (picture alone), sync to the words, picture adds to the words, characters and acting, staging, motion, phone text, pacing, tone, polish.
+- **Export:**
+  - Render the picture with `--no-audio` at CRF 18, capped at 12 Mbps, then mux the mix.
+  - Flat cartoon with no grain stays small: 75 MB for 3:45.
+
+### The next video in the same look (*Firstborn in an African Home*)
+
+*Firstborn in an African Home* (`claude-youtube/firstborn/`) is the series' second video: 6:50, with a new cast and twelve new sets on the *Seven Days* kits.
+
+- **What carries over and what's new:**
+  - Copy the kits, the engine, the tools and the effects library from the last video, then add to them.
+  - The author asked for the hero exactly as he was. His younger ages are the same design made smaller, and the parents get `young` variants for the flashbacks.
+  - Settle the cast in DECISIONS. Here that was an African family drawn with warmth and dignity, never caricatured, in everyday Nigerian-flavoured dress.
+  - Side characters must not share a design with the family: the first review mistook the cousins for the siblings.
+  - On-screen text: naira amounts, no real brands or banks, neutral banners with no school names.
+- **The sequence of work:**
+  - Sheets for the cast and sets first.
+  - Then the full timeline with real kits.
+  - Then a preview with the narration alone. Send it while music is still being made.
+  - Then the mix, an independent review, and a fix round with all agents at once.
+  - Then a fresh reviewer on the fixed cut, polish fixes and the master.
+  - The scores were 7.3 (fail), then 7.8 (pass).
+- **What reviewers catch in kit-drawn explainers.** Check for these before the first review:
+  - Figures behind counters with their feet showing below: clip the figure at the counter top and draw the front layer after.
+  - Glass or tints washing out a face.
+  - Dissolves stacking two faces: use the orange wipe or a hard cut between character shots.
+  - Bubbles or labels covering faces.
+  - A wall clock behind a head reading as a hat.
+  - Kids and adults at the wrong scale.
+  - Continuity slips, such as a sneeze in the hospital before the rush to the hospital.
+  - Too much plain ground in the sincere part: stage sincere beats in a softened set, and keep the plain ground for one or two moments.
+  - A speech-bubble flip that squashes the text for long: at most about 0.3 s.
+  - Cards that shrink text to fit: they should grow or widen instead (titles at least 64 px, other lines at least 48 px).
+- **Sound:**
+  - Five Lyria takes:
+    - two comedy beds alternating by chapter, so five minutes don't loop one take;
+    - a party take;
+    - a guitar and kalimba bed for the sincere third;
+    - a closing take whose last chord lands on the end screen.
+  - Every sound action on screen needs a sound: the review found 18 silent cues.
+  - Impacts sit about 9 dB under the voice as heard (7–12). Nudge them a few frames off stressed syllables rather than lowering them.
+- **Previews and the master:**
+  - Previews: CRF 23, capped at 4 Mbps, about 110 MB.
+  - The master: 242 MB for 6:50. The picture takes about 10 minutes to render on 4 workers.
+- **Thumbnails:** three posters drawn with the kits, each paired with a title from `publish/titles.md`: "CARRYING EVERYONE", "CAN'T RESIGN", "THE FAMILY BANK".
+
+### Cameos from the series' faces (*You've Changed*, *I Told One Person*)
+
+*You've Changed* (`claude-youtube/youve-changed/`, 4:39) and *I Told One Person* (`claude-youtube/i-told-one-person/`, 3:35) are the series' third and fourth videos. They were made with the same kits and agent team, the second built on the side while the first was finished.
+
+- **Cast from the series' faces, on a casting sheet first.**
+  - The author sends a list of roles. Draw every role with a face the kits already have, mark what must be drawn new, and send the sheet before building (`src/SHEET_cameos.html` in both).
+  - "Most of the comedy comes from the same few faces reacting": the recurring cast is a feature, so reuse it.
+  - If the author refers to something that isn't in the session or the repo ("your stickman", "your cameo sheet", "the secret video"), say so and offer the series' faces, rather than guessing.
+- **When the script makes "you" someone else, offer a counterpart.**
+  - *I Told One Person*'s narration makes "you" a woman ("one of our daughters", "a husband").
+  - The Characters agent drew `heroine`: the hero's face, line and teal hoodie, with three hair options, on a sheet beside him. The author picked one in a single question.
+  - Draw "you" only through a role (`ART.YOU` in `film/art.js`), so the choice is one line and the timeline can be built before it's made.
+- **A running gag is one card with one entrance.**
+  - The tracking card slides up the same way at every stop with the same ding, lights one more stop each time, and pays off on NOTHING TO TRACK.
+  - Fix its width from the first appearance (`wide: true`), so a later stamp can't push it off frame.
+- **More of what reviewers catch,** on top of the *Firstborn* list:
+  - A seated figure's legs through a glass coffee table: frame seated shots from the knees up.
+  - A hand over the eye in every phone call and whisper. `phone_ear` sits at the side of the head, and the `whisper` hand cups beside the mouth; check both in a close call panel.
+  - A cameo recognisable in two roles, such as the doorway silhouette and the stranger, by his hat: recast one of them.
+  - A red X across a parent's face reads as unkind. Strike the label and fade the portrait.
+  - Anything that turns see-through reads as crossfade ghosting: the YES button, a "freeze" overlay. Make it opaque, or make it plainly ice.
+  - Props that float: a hand places the parcel in the drawer.
+  - A mirror reflection must line up with the figure.
+  - A "tell" needs a face the viewer hasn't seen in another role.
+  - Signs and heads cut by the top of the frame.
+  - Vehicles idling before they move.
+  - Text that's only on screen for a few frames.
+  - Phones cropped through the status bar.
+  - The ring and the gavel must be seen as well as heard: shake the phone on "ring", and strike on the word.
+- **Reviews:** *You've Changed* scored 7.4 (fail), then 7.7. *I Told One Person* scored 7.55, then 7.7. Each round was followed by a fix pass before the master.
+- **Building two at once:** start the second production in its own git worktree (`git worktree add -b <slug> /home/user/cines-<x> origin/main`), so neither checkout disturbs the other.
+  - Transcribe at low priority (`nice`, 2 torch threads) while the other video renders.
+  - Watch memory: a render, a mix and an earshot batch must not run at the same time.
+- **Uncertain words in the captions.** When three Whisper models agree on a word that makes no sense ("so it is knockout"):
+  - check the phonemes and the speaker's habits (how they say "not" elsewhere);
+  - caption the best reading;
+  - record it in DECISIONS;
+  - ask the author to listen.
+- **Test & Compare:** name the title the three thumbnails run under, and pick one whose words none of them repeat.
+- **Masters:** 137 MB for 4:39 and 108 MB for 3:35, at CRF 18 capped at 12 Mbps. The picture renders in about 7–8 minutes on 4 workers.
+
 ## 4. Shorts and vertical versions
 
 - **Re-lay out, never crop**: same timeline and soundtrack, one composition per aspect. In code, re-render each scene with a vertical layout or camera; for footage, the Reframe model or `crop` with a keyed `x`. Never letterbox a 16:9 into a Short.
@@ -55,6 +176,8 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 - One idea: a face or a single object with emotion, and 2–4 words. Keep text out of the bottom-right corner (the timestamp covers it) and usually out of the bottom; the author preferred the line at the top ("NOBODY ANSWERED." over the mirror).
 - Make three variants for YouTube's Test & Compare and let the platform pick; keep all of them in `thumbs/` with a note of which won.
 - The thumbnail and the title work as a pair: the title should not repeat the thumbnail's words.
+- Offer more than frame grabs: for *Long Distance* the author rejected *Autopilot*-style frame grabs and chose illustrated posters in *One Too Many*'s idiom (`claude-film/long-distance/src/THUMB_youtube2.html`).
+- A video drawn with kits gets posters drawn with the same kits. *Seven Days of No* has `src/THUMB_youtube.html?v=a|b|c`: one big, bold expression, 2–4 words at the top, and a title idea paired with each in `publish/titles.md`.
 
 ## 7. Packaging
 

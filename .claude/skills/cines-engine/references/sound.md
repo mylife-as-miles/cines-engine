@@ -73,7 +73,7 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 
 ## 7. Score
 
-- **Lyria 3.5** (Gemini key; POST `v1beta/interactions` with `{"model": "lyria-3.5", "input": prompt}`; the MP3 comes base64 in the `model_output` step; about USD 0.08 a cue; SynthID-watermarked). Prompts: "instrumental film-score cue, about N seconds … No drums, no vocals, no choir. In tune at A = 440." Quirks: it returns roughly 60–90 s whatever you ask and ignores timestamps in the prompt (window each take with earshot `find`), takes drift 0 to +36 cents (measure and retune), some prompts are blocked (reword neutrally, do not retry), connections drop mid-response (retry). Lyria 3.5 also sings: give lyrics with timestamps and it places the lines close to them, but it sings anything written inside the lyric lines, stage directions included ("(group shout)" came out sung as "Group shout!" on THE D-WORD, 1 Dec 2026), so put directions in the style text, never in a lyric line; and it still runs long (57 s for a 30 s request), so cut it to length by whole bars. Plan in `audio/score_plan.json` (motifs, key map, arc, cues with start/end, level, prompt, why); `audio/SCORE.md` is its readable form. Tools: `claude-film/*/tools/lyria.py`, `score_check.py`, `score_window.py`, `score_place.py`.
+- **Lyria 3.5** (Gemini key; POST `v1beta/interactions` with `{"model": "lyria-3.5", "input": prompt}`; the MP3 comes base64 in the `model_output` step; about USD 0.08 a cue; SynthID-watermarked). Prompts: "instrumental film-score cue, about N seconds … No drums, no vocals, no choir. In tune at A = 440." Quirks: it returns roughly 60–90 s whatever you ask and ignores timestamps in the prompt (window each take with earshot `find`), takes drift 0 to +36 cents (measure and retune), some prompts are blocked (reword neutrally, do not retry), connections drop mid-response (retry). Lyria 3.5 also sings: give lyrics with timestamps and it places the lines close to them, but it sings anything written inside the lyric lines, stage directions included ("(group shout)" came out sung as "Group shout!" on THE D-WORD, 1 Dec 2026), so put directions in the style text, never in a lyric line; and it still runs long (57 s for a 30 s request), so cut it to length by whole bars. Plan in `audio/score_plan.json` (motifs, key map, arc, cues with start/end, level, prompt, why); `audio/SCORE.md` is its readable form. Tools: `claude-film/*/tools/lyria.py`, `score_check.py`, `score_window.py`, `score_place.py`. For a sparse score, cut every cue from one chosen take of several (`takes` and a cue's `take` in `claude-film/long-distance/audio/score_plan.json`) so the cues share instrument, key and room.
 - **Stable Audio Music** for game cues and beds (§3); **Higgsfield** `generate_audio` is another option (quote cost first).
 - One piece shaped to an edit works for ads: a low problem, a lift where the product enters, a peak on the proof, thinning before the end card, a resolve.
 - Licensed human tracks are the house rule in some launch-film traditions (cinetic); here the author's own music or generated scores are both used — follow DECISIONS.
@@ -101,3 +101,27 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 - Crowd walla read as chanting — cut it. Title typing read as footsteps — replaced.
 - `np.convolve` with a 24,000-tap window took half an hour a take; use running sums.
 - Put every sound decision in data (the sound map, the plan) so a re-cut or a re-time rebuilds the mix instead of chopping it.
+- Keep the score a hook in the mix (an empty `score_plan.json` builds the film without music): *Long Distance*'s author chose a sparse score after the mix was locked, and only the bed changed. Silences the story needs go in the plan too, so no cue lands on them.
+- **Measuring tuning:** `librosa.estimate_tuning(..., bins_per_octave=36)` returns a fraction of a bin, and a bin is 1200/36 cents. Multiply by 1200/36, not 100; the old `score_check.py` read drift three times too large.
+- **Transposing Lyria takes into one key** (*Seven Days of No*):
+  - Lyria's takes come back in whatever key they like.
+  - Pick the key needing the smallest shifts across the takes.
+  - Use rubberband to keep the tempo; plain resampling is fine for a semitone or two where a slower, warmer take helps.
+  - Re-pitch any pitched effects into that key too.
+- **Explainer effects for phone speakers:**
+  - Story effects 12–15 dB under the voice; pops 20 dB or more under, and thinned out.
+  - Pan each effect to its x on screen.
+  - Land a burst at the end of its word.
+  - The first *Seven Days* mix was mono by mistake: check the channel count and the mono downmix every time.
+- **Impacts and silent cues** (*Firstborn*): the review found the gavel and the stamps inaudible and 18 cues silent.
+  - Every on-screen sound action gets a sound. Leave a cue silent only when the silence is the joke.
+  - Impacts sit about 9 dB under the voice as heard.
+  - Where an impact falls on a stressed syllable, move it up to 0.16 s off the syllable rather than lowering it.
+  - `build_mix.py` needs `pyloudnorm`, which the earshot venv lacks, so run it with `uv run`.
+- **Sounds that must read as themselves** (*You've Changed*, *I Told One Person*):
+  - A phone ring is a synthesised mobile ringtone burst; a doorbell-like ding read wrong.
+  - A gavel is one wooden bang with a short room tail; a rattle read as a typewriter.
+  - A bird's wing flutter pitched up reads as a record scratch. Keep the wings at their natural pitch and add short tweets on the landing.
+  - Chalk strokes and other textures go in the pauses, not under the words.
+- **Loudness after the encode:** a limiter at −1.5 dBTP came out at −1.2 after AAC. Set it to −2.0 so the uploaded file stays at or under −1.5.
+- **One key across a series:** keeping the Lyria takes in E-flat across videos keeps the effects library's pitched sounds in tune with no re-pitching.
