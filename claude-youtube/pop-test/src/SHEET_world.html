@@ -1,0 +1,186 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pop Test: world sheet</title>
+<style>html,body{margin:0;background:#F3EEE6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1800"></canvas>
+<script src="../kit/pop_world.js"></script>
+<script>
+// SHEET_world: every place, the props, three title treatments and the motion bits from kit/pop_world.js (POPW).
+// Render: node tools/shoot.js src/SHEET_world.html frames/SHEET_world.png 1920 1800 600
+// Also follows the canvas_render contract: window.draw('sheet', t), window.READY.
+const g = document.getElementById('c').getContext('2d');
+const { C } = POPW;
+const DARK = ['violet', 'bottle', 'tomato', 'black'];
+const PAPER = '#F3EEE6', INK = C.black, M = 78;
+
+function clipBox(x, y, w, h, r, fn) { g.save(); g.beginPath(); g.roundRect(x, y, w, h, r || 0); g.clip(); fn(); g.restore(); }
+function cap(text, x, y, o) { POPW.label(g, text, x, y, 14, Object.assign({ colour: INK, weight: 600 }, o || {})); }
+function sub(text, x, y, o) { POPW.label(g, text, x, y, 12.5, Object.assign({ colour: '#6d6670', weight: 500 }, o || {})); }
+function head(text, x, y) { POPW.label(g, text, x, y, 15, { colour: INK, weight: 800, spacing: 1.6, upper: true }); }
+
+function header() {
+  POPW.title(g, 'pop world', M + 150, 74, 56, { colours: ['butter', 'coral', 'black', 'coral'], tilt: -0.05, shadowDepth: 10, stripes: 2, outline: 'black' });
+  const x = M + 330;
+  POPW.label(g, 'POPW  ·  kit/pop_world.js  ·  places, props, lettering, motion bits  ·  Canvas 2D 1920×1080, seeded, 12 fps', x, 34, 16, { weight: 700 });
+  sub('P = POPW.train(g, {x, y, scale, lw, bg, ink, accent, t, seed})  →  {floorY, anchors, front()}  ·  street/horizon take {scroll}  ·  draw cast, then P.front()', x, 56);
+  sub('POPW.phone(g, x, y, s, {rot, flip, screen:(g,w,h,t)=>…})  →  anchors  ·  POPW.title(g, text, x, y, size, {colours, stripes, shadowDepth, t})  ·  POPW.label / handwrite / bubble  ·  POPW.fx.burst(g, x, y, r, t)…', x, 74);
+  sub('await POPW.loadFonts()  ·  fonts/: Pacifico (OFL), Yellowtail (Apache 2.0), Caveat Brush (OFL); Inter system  ·  line 2.75 px at 1080p, white or a tint, on flat colour', x, 92);
+  // palette
+  const names = ['butter', 'pink', 'violet', 'tangerine', 'tomato', 'olive', 'bottle', 'sky', 'black', 'white'];
+  names.forEach((n, i) => { const cx = 1920 - M - 16 - (names.length - 1 - i) * 40; g.fillStyle = C[n]; g.beginPath(); g.arc(cx, 40, 15, 0, 7); g.fill(); if (n === 'white') { g.strokeStyle = '#d8d0c4'; g.lineWidth = 1; g.stroke(); } });
+  sub('palette  POPW.C', 1920 - M, 78, { align: 'right' });
+}
+
+const CW = 420, CH = 236, GAP = 28, RY0 = 112, RP = CH + 36;
+function cell(i) { return { x: M + (i % 4) * (CW + GAP), y: RY0 + Math.floor(i / 4) * RP }; }
+const PLACE_CELLS = [
+  ['train', {}, 'train', 'butter · lilac line · violet rail · front: pole + strap'],
+  ['street', { scroll: 0 }, 'street', 'pink · white · scrolls seamlessly (opts.scroll)'],
+  ['park', {}, 'park', 'olive · white · front: framing tree'],
+  ['kitchen', {}, 'kitchen', 'butter · tangerine · front: island counter'],
+  ['bedroom', {}, 'bedroom', 'violet · blush · inBed moves blanket to front'],
+  ['office', {}, 'office', 'sky · white · front: desk panel + monitor'],
+  ['bar', {}, 'bar', 'bottle · pink · counter: front | back'],
+  ['busStop', {}, 'bus stop', 'tomato · white · bench + sign anchors'],
+  ['skyline', {}, 'skyline', 'violet · butter · rooftop parapet'],
+  ['horizon', { scroll: 0 }, 'horizon', 'pink · white · one ground line, scrolls'],
+];
+function places(t) {
+  PLACE_CELLS.forEach(([name, o, title, note], i) => {
+    const { x, y } = cell(i), k = CW / 1920;
+    clipBox(x, y, CW, CH, 6, () => {
+      const opts = Object.assign({ x, y, scale: k, t }, o);
+      if (name === 'street' || name === 'horizon') opts.scroll = (o.scroll || 0) + t * 900;
+      const P = POPW.place(name, g, opts); P.front();
+    });
+    cap(title, x, y + CH + 19); sub(note, x + measure(title) + 12, y + CH + 19);
+  });
+  // cell 11: 1:1 detail of the train (true line weight)
+  { const { x, y } = cell(10);
+    clipBox(x, y, CW, CH, 6, () => { const P = POPW.train(g, { x: x - 430, y: y - 110, scale: 1, t }); P.front(); });
+    cap('train at 1:1', x, y + CH + 19); sub('the real 2.75 px line, unscaled', x + measure('train at 1:1') + 12, y + CH + 19); }
+  // cell 12: horizon scrolled across its tile seam, with a debug look at anchors
+  { const { x, y } = cell(11), k = CW / 1920;
+    clipBox(x, y, CW, CH, 6, () => {
+      const P = POPW.horizon(g, { x, y, scale: k, scroll: 5760 - 960, t });
+      g.strokeStyle = C.tomato; g.setLineDash([4, 4]); g.lineWidth = 1; g.beginPath(); g.moveTo(x, P.floorY); g.lineTo(x + CW, P.floorY); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.moveTo(x + CW / 2, y + 8); g.lineTo(x + CW / 2, y + CH - 8); g.setLineDash([2, 5]); g.stroke(); g.setLineDash([]);
+      POPW.label(g, 'tile seam', x + CW / 2 + 6, y + 22, 12, { colour: C.tomato, weight: 700 });
+      POPW.label(g, 'floorY', x + 8, P.floorY - 6, 12, { colour: C.tomato, weight: 700 });
+    });
+    cap('horizon · scroll 4800', x, y + CH + 19); sub('tile edge mid-frame · dashed = floorY', x + measure('horizon · scroll 4800') + 12, y + CH + 19); }
+}
+function measure(t) { g.save(); g.font = '600 14px Inter'; const w = g.measureText(t).width; g.restore(); return w; }
+
+// ---------------------------------------------------------------- props
+const PY = RY0 + 3 * RP + 22;
+function props(t) {
+  head('Props', M, PY - 4);
+  sub('flat colour, thin black line on details only  ·  POPW.<prop>(g, x, y, s, opts)', M + 70, PY - 4);
+  const rowA = [
+    ['phone', 'pink', (x, y) => POPW.phone(g, x, y - 6, 1, { t, rot: -0.12 })],
+    ['coffee', 'sky', (x, y) => POPW.coffee(g, x, y + 56, 1, { t })],
+    ['sunglasses', 'butter', (x, y) => POPW.sunglasses(g, x, y, 1.05, { rot: -0.08 })],
+    ['tote', 'violet', (x, y) => POPW.tote(g, x + 6, y - 64, 0.56, { rot: 0.06 })],
+    ['burger', 'sky', (x, y) => POPW.burger(g, x, y + 50, 1)],
+    ['noodles', 'butter', (x, y) => POPW.noodles(g, x - 10, y + 60, 0.72, { t })],
+    ['plant', 'pink', (x, y) => POPW.plant(g, x, y + 70, 0.5, { t })],
+    ['guitar', 'violet', (x, y) => POPW.guitar(g, x - 4, y + 16, 0.3, { rot: 0.62 })],
+    ['skateboard', 'pink', (x, y) => POPW.skateboard(g, x, y + 30, 0.42, { rot: -0.08 })],
+    ['balloons', 'butter', (x, y) => POPW.balloons(g, x, y + 70, 0.3, { t })],
+    ['bubble', 'tangerine', (x, y) => POPW.bubble(g, x, y - 8, 120, 64, { text: 'hey!', tail: [x - 36, y + 50] })],
+  ];
+  const rowB = [
+    ['bicycle', 'butter', (x, y) => POPW.bicycle(g, x + 8, y + 64, 0.33, { t, ride: true, basket: true })],
+    ['scooter', 'pink', (x, y) => POPW.scooter(g, x, y + 72, 0.37)],
+    ['chair', 'sky', (x, y) => POPW.chair(g, x + 10, y + 68, 0.27)],
+    ['sofa', 'butter', (x, y) => POPW.sofa(g, x, y + 66, 0.31)],
+    ['tv', 'sky', (x, y) => POPW.tv(g, x, y + 76, 0.27, { t })],
+    ['laptop (back)', 'pink', (x, y) => POPW.laptop(g, x, y + 50, 0.5)],
+    ['laptop (front)', 'butter', (x, y) => POPW.laptop(g, x, y + 50, 0.5, { view: 'front' })],
+  ];
+  const row = (items, y0, h) => {
+    const n = items.length, gap = 12, w = (1920 - 2 * M - (n - 1) * gap) / n;
+    items.forEach(([name, bgc, fn], i) => {
+      const x = M + i * (w + gap);
+      clipBox(x, y0, w, h, 6, () => { g.fillStyle = C[bgc]; g.fillRect(x, y0, w, h); fn(x + w / 2, y0 + h / 2 + 4); });
+      POPW.label(g, name, x + 8, y0 + 18, 12, { colour: DARK.includes(bgc) ? C.white : INK, weight: 700 });
+    });
+  };
+  row(rowA, PY + 12, 140);
+  row(rowB, PY + 12 + 140 + 12, 146);
+}
+
+// ---------------------------------------------------------------- titles
+const TY = PY + 12 + 140 + 12 + 146 + 40;
+const TITLES = [
+  { text: 'pop test', bg: 'violet', size: 98, o: { colours: ['butter', 'coral', 'black', 'coral'], stripes: 1 }, note: "face butter · coral, then black with a coral stripe" },
+  { text: 'small chaos', bg: 'pink', size: 88, o: { colours: ['white', 'tomato', 'violet', 'butter'], stripes: 2, shadowDepth: 22, tilt: -0.09 }, note: "face white · tomato, then violet with 2 butter stripes" },
+  { text: 'and more', bg: 'bottle', size: 104, o: { font: 'sub', colours: ['coral', 'black', 'butter'], stripes: 0, shadowDepth: 14, near: 0.5, outline: false, tilt: -0.05 }, note: "Yellowtail · coral face · black, then butter · no stripes" },
+];
+function titles(t) {
+  head('Lettering', M, TY - 4);
+  sub('POPW.title(g, text, x, y, size, {colours:[face, near, far, stripe], stripes, shadowDepth, t})  ·  letters drop in one by one at 12 fps', M + 104, TY - 4);
+  const n = 3, gap = 28, w = (1920 - 2 * M - (n - 1) * gap) / n, h = 190;
+  TITLES.forEach((T, i) => {
+    const x = M + i * (w + gap), y = TY + 12;
+    clipBox(x, y, w, h, 6, () => { g.fillStyle = C[T.bg]; g.fillRect(x, y, w, h); POPW.title(g, T.text, x + w / 2 - 10, y + h / 2 + T.size * 0.16, T.size, Object.assign({}, T.o, t ? { t: t + 2 } : {})); });
+    // drop-in strip
+    const fs = [0.0, 1 / 12, 2 / 12, 4 / 12, 6 / 12, 2], mw = (w - 5 * 8) / 6, mh = 48;
+    fs.forEach((ft, j) => {
+      const mx = x + j * (mw + 8), my = y + h + 10;
+      clipBox(mx, my, mw, mh, 4, () => {
+        g.fillStyle = C[T.bg]; g.fillRect(mx, my, mw, mh);
+        g.save(); g.translate(mx + mw / 2, my + mh / 2 + 6); const sc = mw / 560; g.scale(sc, sc);
+        POPW.title(g, T.text, -10, T.size * 0.16, T.size, Object.assign({}, T.o, { t: ft }));
+        g.restore();
+      });
+      POPW.label(g, j === 5 ? 'settled' : 'f' + Math.round(ft * 12), mx + mw - 5, my + 13, 10, { colour: C.white, weight: 700, align: 'right' });
+    });
+    sub(T.note, x + 2, y + h + 10 + mh + 17, { colour: INK, weight: 600 });
+  });
+  // label + handwrite samples
+  const lx = M, ly = TY + 12 + 190 + 10 + 48 + 52;
+  return ly;
+}
+
+// ---------------------------------------------------------------- motion bits
+function motion(t, y0) {
+  head('Motion bits', M, y0);
+  sub('POPW.fx.*  ·  stepped at 12 fps; three frames of each  ·  + POPW.label (Inter) and POPW.handwrite (Caveat Brush)', M + 136, y0);
+  const bits = [
+    ['speed lines', 'sky', (x, y, f) => POPW.fx.speedLines(g, x - 36, y - 34, 72, 68, f / 12, { n: 6 })],
+    ['impact burst', 'violet', (x, y, f) => POPW.fx.burst(g, x, y, 26, f / 12)],
+    ['sweat drops', 'butter', (x, y, f) => POPW.fx.sweat(g, x - 22, y + 18, 0.9, f / 12)],
+    ['sparkles', 'tangerine', (x, y, f) => POPW.fx.sparkle(g, x, y, 0.5, f / 12, { n: 4 })],
+    ['hearts', 'pink', (x, y, f) => POPW.fx.hearts(g, x - 4, y + 28, 0.6, f / 12, { n: 3, colour: 'tomato', loop: false })],
+    ['music notes', 'butter', (x, y, f) => POPW.fx.notes(g, x - 18, y + 36, 0.5, f / 12, { n: 2, colour: 'violet', loop: false })],
+    ['landing dust', 'pink', (x, y, f) => POPW.fx.dust(g, x, y + 20, 0.33, f / 12, { bg: 'pink' })],
+  ];
+  const frames = { 'speed lines': [0, 1, 2], 'impact burst': [0, 1, 4], 'sweat drops': [1, 3, 5], 'sparkles': [1, 3, 5], 'hearts': [1, 5, 8], 'music notes': [1, 5, 8], 'landing dust': [1, 2, 3] };
+  const n = bits.length, gap = 12, w = (1920 - 2 * M - (n - 1) * gap) / n, h = 92, y = y0 + 12;
+  bits.forEach(([name, bgc, fn], i) => {
+    const x = M + i * (w + gap), fw = w / 3;
+    clipBox(x, y, w, h, 6, () => {
+      g.fillStyle = C[bgc]; g.fillRect(x, y, w, h);
+      frames[name].forEach((f, j) => { g.save(); g.beginPath(); g.rect(x + j * fw, y, fw, h); g.clip(); fn(x + j * fw + fw / 2, y + h / 2, f + Math.floor((t || 0) * 12)); g.restore(); if (j) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x + j * fw, y + 10, 1, h - 20); } });
+    });
+    POPW.label(g, name, x + 8, y + h - 8, 12, { colour: DARK.includes(bgc) ? C.white : INK, weight: 700 });
+  });
+  // lettering samples
+  const ly = y + h + 18;
+  g.fillStyle = C.black; g.beginPath(); g.roundRect(M, ly - 4, 1920 - 2 * M, 60, 6); g.fill();
+  POPW.label(g, 'STUDIO', M + 24, ly + 34, 18, { colour: C.tangerine, weight: 800, spacing: 1 });
+  POPW.label(g, 'presents', M + 24 + 78, ly + 34, 18, { colour: C.tangerine, weight: 500 });
+  POPW.label(g, 'POPW.label · Inter, small and clean', M + 260, ly + 34, 18, { colour: C.white, weight: 600 });
+  POPW.handwrite(g, 'quick doodle notes, written on at 12 fps', M + 700, ly + 38, 36, { colour: C.butter, rot: -0.02 });
+  POPW.handwrite(g, 'and more', M + 1340, ly + 40, 44, { colour: C.pink, font: 'sub' });
+  POPW.label(g, '→ POPW.handwrite', 1920 - M - 24, ly + 34, 14, { colour: '#a79fb0', weight: 600, align: 'right' });
+}
+
+window.draw = function (mode, t) {
+  t = t || 0;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = PAPER; g.fillRect(0, 0, 1920, 1800);
+  header(); places(t); props(t); const ly = titles(t); motion(t, ly - 8);
+};
+POPW.loadFonts().then(() => { window.draw('sheet', 0); window.READY = true; window.FRAME_READY = true; });
+</script></body></html>
