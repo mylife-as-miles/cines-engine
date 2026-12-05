@@ -100,7 +100,7 @@ CapCut takes arrive 1280×720, 24 fps, 30.04 s (721 frames). Logged before any f
 
 ## Sound
 
-The takes' own CapCut voices are the film's voices (v4). The Lyria theme (with lyrics) carries the intro, cut bar-exact; the score cues A and B (Acts IV–VI and the credits) are written in Python (`tools/score_compose.py`) and played by TWELVE's sampler (`../twelve/tools/score_render.py`); eight stings after the last lines of five takes are free (fluidsynth with FluidR3_GM, and cuts from the theme; `audio/stings/STINGS.md`); the announcer through a PA speaker made in code (`tools/pa_voice.py`), the takes' beds lowered between lines so the music leads (`tools/shape_bed.py`), the music ducked about 25 dB under lines and 17 dB between them (`tools/final_fast.py`). Commands and numbers: `sound.md`, "Score and sound made in code" and "Sound for AI films".
+The takes' own CapCut voices are the film's voices (v4). The Lyria theme (with lyrics) carries the intro, cut bar-exact; the score cues A and B (Acts IV–VI and the credits) are written in Python (`tools/score_compose.py`) and played by TWELVE's sampler (`../twelve/tools/score_render.py`); eight stings after the last lines of five takes are free (fluidsynth with FluidR3_GM, and cuts from the theme; `audio/stings/STINGS.md`); the announcer through a PA speaker made in code (`tools/pa_voice.py`), the takes' beds lowered between lines so the music leads (`tools/shape_bed.py`), the music ducked about 25 dB under lines and 17 dB between them (`tools/final_fast.py`). Commands and numbers: `sound.md` §12 and §13.
 
 ## MAGI-2 on a 2D film (adds to `ai-film/MAGI2.md`)
 

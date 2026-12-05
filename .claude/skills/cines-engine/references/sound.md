@@ -2,7 +2,7 @@
 
 Every studio's soundtrack is built the same way: name every sound on the film's own clock, make or find each sound, **check it by ear-model (earshot) and by ear**, place it from data rather than by hand, and master to the deliverable's loudness. Claude cannot hear; earshot and measurements are how it listens, and the author's ears decide.
 
-Contents: 1 Tool setup · 2 Plan sounds on the clock · 3 Effects: Stable Audio · 4 earshot · 5 Other sources · 6 Voice · 7 Score · 8 Mix and loudness · 9 QA · 10 Credits and licences · 11 Lessons
+Contents: 1 Tool setup · 2 Plan sounds on the clock · 3 Effects: Stable Audio · 4 earshot · 5 Other sources · 6 Voice · 7 Score · 8 Mix and loudness · 9 QA · 10 Credits and licences · 11 Lessons · 12 Score and sound made in code · 13 Sound for AI films
 
 ## 1. Tool setup (a fresh container has none of this)
 
@@ -10,11 +10,12 @@ Keep tools outside the repo, at these paths (the films' tools default to them; e
 
 | Tool | Get it | Path / env var |
 | --- | --- | --- |
-| **earshot** (MIT) | `git clone https://github.com/Leonxlnx/earshot ~/leonxlnx/earshot && cd ~/leonxlnx/earshot && python3 -m venv .venv && .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu && .venv/bin/pip install -e ".[mcp]" && .venv/bin/earshot doctor --load` | `/home/user/leonxlnx/earshot/.venv/bin/earshot`, `EARSHOT`, `EARSHOT_THREADS` |
+| **earshot** (MIT) | `git clone https://github.com/Leonxlnx/earshot ~/leonxlnx/earshot && cd ~/leonxlnx/earshot && python3 -m venv .venv && .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu && .venv/bin/pip install -e ".[mcp]" && .venv/bin/earshot doctor --load` | `~/leonxlnx/earshot/.venv/bin/earshot` (in this container `~` is `/root`), `EARSHOT`, `EARSHOT_THREADS` |
 | **audio.cpp** (Stable Audio on CPU) | `git clone https://github.com/0xShug0/audio.cpp ~/0xshug0/audio.cpp && cd ~/0xshug0/audio.cpp && scripts/build_linux.sh --backend cpu --target audiocpp_cli` | `build/linux-cpu-release/bin/audiocpp_cli`, `AUDIOCPP_CLI`, `SOUNDBOX_AUDIOCPP_BIN` |
-| **Soundbox** (model manager and CLI over audio.cpp) | `git clone https://github.com/HamSanders/soundbox ~/hamsanders/soundbox`, `npm install` and build per its README; install weights **before** running (it prompts for the download and declines with stdin closed): `node server/dist/cli.js model install audiocpp-stable-audio-3-sfx` (and `…-small-music` for music) | `SOUNDBOX_CLI`, `SOUNDBOX_DATA_DIR` (default `~/.soundbox`; the SFX GGUF is about 1.6 GB) |
+| **Soundbox** (model manager and CLI over audio.cpp) | `git clone https://github.com/HamSanders/soundbox ~/hamsanders/soundbox`, `npm install` and build per its README; install weights **before** running (it prompts for the download and declines with stdin closed): `node server/dist/cli.js pull audiocpp-stable-audio-3-sfx` (and `…-small-music` for music; older versions said `model install`) | `SOUNDBOX_CLI`, `SOUNDBOX_DATA_DIR` (default `~/.soundbox`; the SFX GGUF is about 1.6 GB) |
 | **opus-sound-layer** (CC0 library, cue-sheet mixer, QA) | `git clone https://github.com/Bodila51/opus-sound-layer ~/bodila51/opus-sound-layer`; `uv run scripts/sfx.py kit` builds the 1,139-sound CC0 library | `SOUND_LAYER_MIX` |
 | Demucs (stem separation) | `uv run --with demucs …` or a venv; `htdemucs --two-stems vocals` | — |
+| fluidsynth + FluidR3_GM (General MIDI soundfont) | `apt-get install fluidsynth fluid-soundfont-gm` (installed here in December 2026); `mido` for writing MIDI is not: `uv run --with mido …` | `/usr/share/sounds/sf2/FluidR3_GM.sf2` |
 
 Check disk before installing (torch, weights and Blender together run to several GB). If `uv` fails on TLS behind the proxy, set `UV_NATIVE_TLS=1`.
 
@@ -36,7 +37,7 @@ Check disk before installing (torch, weights and Blender together run to several
 
 ## 4. earshot: how Claude listens
 
-earshot (github.com/Leonxlnx/earshot, MIT, v0.4) runs locally on CPU (CLAP and an AudioSet tagger). It ships its own skill (`skills/earshot/SKILL.md` in its repo) — read it for the full command set. The commands used here:
+earshot (github.com/Leonxlnx/earshot, MIT, v1.0.0 here in December 2026) runs locally on CPU (CLAP and an AudioSet tagger). It ships its own skill (`skills/earshot/SKILL.md` in its repo) — read it for the full command set. The commands used here:
 
 | Command | Use here |
 | --- | --- |
@@ -47,6 +48,7 @@ earshot (github.com/Leonxlnx/earshot, MIT, v0.4) runs locally on CPU (CLAP and a
 | `earshot timeline FILE --video V` / `sheet FILE -o x.png` | A listening transcript / annotated picture of a whole mix, with sync to picture cuts. |
 | `earshot critique FILE --video V` | Scorecard against professional launch films, with timestamped fixes (motion graphics, launches). |
 | `earshot measure FILE` | LUFS, true peak, LRA, tempo/key, no models. |
+| `earshot make --sound family/name --n N --seed S [--pitch] [--voice] -o x.wav` | A sound from a request in words, made in code (v1.0); the explainer's `es()` wrapper in `claude-youtube/making-of-cines-engine/tools/synth_sfx.py` uses it. |
 | `earshot sfx list` / `sfx render ID -o x.wav --dur --apex` / `kit init|render|check` | 252 sounds made in code, rendered by id and aimed at the picture; the `launch` kit preset places roles against the music and the cut. Good for UI pops, knocks, swishes, risers in motion graphics. |
 
 - Each CLI call loads models (20–40 s): for batches use the Python API (`from earshot import api`; `api.describe`, `api.match(text, alts=[...])`) or `earshot mcp`.
@@ -70,10 +72,12 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 - Treatments: radio (HP 320 Hz, LP 3.4 kHz, a 1.6 kHz presence peak, soft saturation, −8 dB); phone line (300 Hz–3.4 kHz, compression, soft clip); a cold reverb for a voice from nowhere (FFT convolution, RT 2.4 s, wet 0.42).
 - A child's voice or anything synthetic that would sound wrong stays as type on screen (Autopilot's Emily).
 - Replacing a voice in someone's video: separate it with Demucs (`htdemucs`, two stems), keep the accompaniment as the effects bed.
+- **In AI films the takes' own voices are usually the film's voices** (TWELVE, The D-Word). A paid re-voice is tested on one line, old beside new, for the author's ear before any batch: The D-Word's 42 re-voiced lines matched their references better by every number and were rejected ("This new voices are bad... Pls I prefer the old"). Never change a voice's speed unasked. PA, phone and radio voices made in code: §12.
 
 ## 7. Score
 
 - **Lyria 3.5** (Gemini key; POST `v1beta/interactions` with `{"model": "lyria-3.5", "input": prompt}`; the MP3 comes base64 in the `model_output` step; about USD 0.08 a cue; SynthID-watermarked). Prompts: "instrumental film-score cue, about N seconds … No drums, no vocals, no choir. In tune at A = 440." Quirks: it returns roughly 60–90 s whatever you ask and ignores timestamps in the prompt (window each take with earshot `find`), takes drift 0 to +36 cents (measure and retune), some prompts are blocked (reword neutrally, do not retry), connections drop mid-response (retry). Lyria 3.5 also sings: give lyrics with timestamps and it places the lines close to them, but it sings anything written inside the lyric lines, stage directions included ("(group shout)" came out sung as "Group shout!" on THE D-WORD, 1 Dec 2026), so put directions in the style text, never in a lyric line; and it still runs long (57 s for a 30 s request), so cut it to length by whole bars. Plan in `audio/score_plan.json` (motifs, key map, arc, cues with start/end, level, prompt, why); `audio/SCORE.md` is its readable form. Tools: `claude-film/*/tools/lyria.py`, `score_check.py`, `score_window.py`, `score_place.py`. For a sparse score, cut every cue from one chosen take of several (`takes` and a cue's `take` in `claude-film/long-distance/audio/score_plan.json`) so the cues share instrument, key and room.
+- **A score made in code** (a note list in Python, played by a sampler built from CC0 and CC-BY recordings, with synthesised textures and a modelled church): TWELVE's whole score and The D-Word's cues A and B. §12 has the method.
 - **Stable Audio Music** for game cues and beds (§3); **Higgsfield** `generate_audio` is another option (quote cost first).
 - One piece shaped to an edit works for ads: a low problem, a lift where the product enters, a peak on the proof, thinning before the end card, a resolve.
 - Licensed human tracks are the house rule in some launch-film traditions (cinetic); here the author's own music or generated scores are both used — follow DECISIONS.
@@ -81,7 +85,7 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 ## 8. Mix and loudness
 
 - **Beds**: normalise each to its map level, loop with 0.6 s equal-power crossfades from a seeded offset (keep the seed when re-cutting, or untouched scenes change), an air floor (noise LP 900 / HP 60 at −60 LUFS) so nothing is digitally dead.
-- **Ducking**: music under the voice only where they compete — film: 9 dB bed duck in the cue-sheet mixer; narrated games: −19 dB, lines closer than 1.4 s merged, attack 0.45 s, release 1.1 s; ads: target 12 dB under the voice's one-second level, at most 10 dB, 60 ms attack, 450 ms release at 1 ms control rate. Stop-downs (the music stopping for a beat) often beat ducking.
+- **Ducking**: music under the voice only where they compete — AI films (the author's rule): the music leads and carries on under dialogue, about 25 dB under full while anyone speaks and 17 dB between lines, moves over a second (§13); code-film beds: 9 dB bed duck in the cue-sheet mixer; narrated games: −19 dB, lines closer than 1.4 s merged, attack 0.45 s, release 1.1 s; ads: target 12 dB under the voice's one-second level, at most 10 dB, 60 ms attack, 450 ms release at 1 ms control rate. Stop-downs (the music stopping for a beat) often beat ducking.
 - **The cue-sheet mixer**: `uv run ~/bodila51/opus-sound-layer/scripts/mix.py audio/cues.json --out out/audio` places each effect by peak or start, levels it in its own band against the bed, adds one shared room, ducks under the voice and masters. Story beats the "just audible" levelling would bury are played at a designed level instead.
 - **Loudness targets**: YouTube, social and web −14 LUFS, true peak −1 (to −1.5) dBTP; game films −16 LUFS, −1 to −1.5 dBTP; Claude Film masters −18 LUFS with a −2 dBTP limiter, then a −3 dBFS sample-peak hold before AAC (the encode overshoots bright transients by about 1.5 dB). Two-pass `loudnorm` (measure, then apply linear) for short pieces.
 - Mux with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart`.
@@ -94,7 +98,7 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 
 ## 10. Credits and licences
 
-`audio/CREDITS.md` lists every sound with source and licence (CC0 with Freesound IDs, Stable Audio community licence, Lyria with SynthID, ElevenLabs and Gemini voices, the author's tracks). Do not put credits in the picture unless the author asks.
+`audio/CREDITS.md` lists every sound with source and licence (CC0 with Freesound IDs, Stable Audio community licence, Lyria with SynthID, ElevenLabs and Gemini voices, the author's tracks). Do not put credits in the picture unless the author asks. CC-BY sample banks (Salamander Grand, tonejs-instruments) must be credited wherever their notes are used: TWELVE's bank lists them in `audio/score/bank/CREDITS.md`, but The D-Word's end credits, whose cues use that bank, do not name them yet (raise it with the author before the film is published).
 
 ## 11. Lessons
 
@@ -125,3 +129,265 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
   - Chalk strokes and other textures go in the pauses, not under the words.
 - **Loudness after the encode:** a limiter at −1.5 dBTP came out at −1.2 after AAC. Set it to −2.0 so the uploaded file stays at or under −1.5.
 - **One key across a series:** keeping the Lyria takes in E-flat across videos keeps the effects library's pitched sounds in tune with no re-pitching.
+
+## 12. Score and sound made in code
+
+When a cue must follow the picture to the frame, carry the film's own material and stay out of the voices' band, write it as data and render it here, free. TWELVE's whole score was made this way and The D-Word's cues reuse its renderer.
+
+### TWELVE: the score as data (`ai-film/twelve/`)
+
+1. **Material from the film, methods from references.** The carol the child sings (Austin 1909, public domain) gives two cells:
+   - **PARTRIDGE**, G A F E. Its fifth note, the home C, is held back until the music box plays C5 as the ring is seated.
+   - **RINGS**, the G/F♯ semitone.
+
+   `design/SCORE_REFERENCES.md` takes methods from Prisoners, Eyes Wide Shut, Longlegs and Get Out: "We take their methods, never their notes." Still owed: checking the carol's notes against IMSLP's Novello score.
+2. **Film time.**
+   - In `tools/score_compose.py`, `BEAT` is in film seconds. It is re-timed from `edit/beats.json` (`{"no_t4": true, "t5": 91.29, "t6": 120.29}`) when that file exists.
+   - `VOICES` lists `(start, end, who)` for every line.
+3. **Events and beds.**
+   - Notes use `ev(t, dur, inst, note, vel, attack, release, gain_db, pan, rs, **kw)`.
+   - Textures use `bed(inst, t0, t1, gain_db, fade_in, fade_out, note=None, reverse=None, rate=None, **kw)`.
+   - `python tools/score_compose.py [--key N]` writes `audio/score/score_events.json`. `--key` transposes, with octave floors for bass, cello and sub.
+   - The score has six sections, about 60 notes in 3 minutes and 10 beds. It has no drums, hits or crescendo (`audio/score/SCORE_PLAN.md`).
+4. **Automation.**
+   - An `ALL` lane dips 6–7 dB under lines (5 dB under singing), with 1.0–1.4 s moves.
+   - It has designed cuts to −120 dB at the white, the corner, the soft sound and 2:56.
+   - Per-instrument lanes cut the reverb tails at the same points.
+5. **Checks in code.** The script prints `checks: all clear` or the problems it found. It fails on any of these:
+   - sound after 2:56;
+   - a note below MIDI 59, or the sub, near the phone buzzes;
+   - a `child_*` bed over a line not in `APPROVED_OVER_LINES`;
+   - the home note sounding other than once, on the music box;
+   - a music box under the child;
+   - from take 4 on, anything but the sub between MIDI 55 and 90 (196–1480 Hz) under speech.
+6. **The bank.** It lives in `audio/score/bank/` (157 files, 82 MB, committed, with `bank.json` and `CREDITS.md`). Rebuild it with `python tools/score_bank.py --vsco DIR --tonejs DIR --salamander DIR [--only samples,beds,child,radio]`. Every file is levelled to −20 dBFS RMS. Sources:
+   - **VSCO-2-CE (CC0):** cello and upright piano, from npm `@minicut/music-samples-1/-2`, SHA-checked.
+   - **tonejs-instruments 1.1.0 (CC-BY 3.0):** contrabass, organ, trumpet.
+   - **Salamander Grand V3 (CC-BY 3.0):** from npm `@audio-samples/piano-velocity4/8/12`, every minor third from C2 to C7, with a fitted stretch-tuning curve.
+   - **Stable Audio beds** (`audio/gen/score/sa_plan_*.json`):
+     - bowed steel sheet, seeds 31 and 32;
+     - crotale, seed 81;
+     - bowed cymbal, seed 12;
+     - winter wind, seeds 51–53, chained into a 45 s loop with the right channel half a loop late;
+     - fluorescent hum, seeds 41 and 42.
+
+     Rejected: the tam-tam, which was heard as a gong struck, and the music model's organ drone, a fixed A–E♭–D cluster.
+7. **Synths and room** (`tools/score_dsp.py`).
+   - **Sampled notes** are extended by 0.6 s crossfaded stretches of their own loop region.
+   - **`music_box_note`** builds a tine from:
+     - clamped-bar modes 1, 6.267, 17.55 and 34.39 × f0, as beating pairs;
+     - a 2 ms pluck at 2.5–9 kHz, with the pin click 12 ms before it;
+     - a wooden body at 310–3600 Hz;
+     - a fixed detune of up to ±11 cents per tine;
+     - a t60 of 0.9–3.2 s.
+   - **`sub_drone`** is two sines 0.11–0.23 Hz apart, plus the octave at −26 dB, a ±18 % drift and an LP at 140 Hz.
+   - **`church_ir`** is image-source reflections in a 42×17×16 m nave to the 5th order, plus an octave-band noise tail (lows about 5.2 s).
+   - **Presets:** `church` (5.2 s), `church_far` (6.0 s) and `room` (0.8 s).
+8. **The production's own voice as score.** These textures come from the child's takes (`T01_girl_voice.mp3`, `CHILD_C5_t1.mp4`):
+   - a ghost at half speed, with pitch kept by phase vocoder;
+   - the take reversed at 2/3 speed;
+   - slow tape;
+   - a 24 s grain-cloud smear;
+   - "whisperise" (a cepstral envelope on noise);
+   - "hum" (a vowel freeze).
+
+   **The radio band** is "Silent Night" for four brass instruments, in B♭ at dotted crotchet = 48. It runs as a jittered 20 s loop through `tools/radio_far.py IN OUT VOICE_END MUSIC_END` (300–3400 Hz, about 0.7 s corridor).
+9. **Render and mix.**
+   ```
+   python tools/score_render.py audio/score/score_events.json <score.wav> --stems <dir>
+   python tools/mix_takes.py <score.wav> <out_dir> --score_lu 11
+   python tools/assemble_film.py <cut.json> <out.mp4> --score <score.wav>
+   ```
+   - Gain is vel^1.5.
+   - Each stem is its dry signal plus its own convolution, then its lane, then `ALL`.
+   - If the mix goes above −1 dBTP, it is turned down, never up.
+   - Output is 24-bit, 48 kHz, and the stems sum to the mix.
+
+   The first mix put the score 11 LU under the dialogue, at −20.0 LUFS and −1.8 dBTP overall.
+
+**What earshot heard, and the fixes now in the code:**
+
+| Heard as | Cause | Fix |
+|---|---|---|
+| "ambient synth pad" | 3 s fades, 0.5 send | 1.2 s attacks, recorded bow lift, send 0.3 |
+| "an airplane overhead" | E1 beating about 5 Hz against the F♯1 sub | bass to E2, in bow strokes |
+| organ as pad | not recorded | an octave over the bass; attack 0.1, send 0.3, dry 0.8 |
+| "orchestral stab" | soft-bow cello swelling 12 dB | full-bow samples, `lp_hz` 2400 |
+| words masked | radio band at −20 | −31 |
+| trailer | sub at −16 | −21 |
+
+Still open (`STATUS.md`): the radio band and the organ under the grief partly read as a pad.
+
+**Other TWELVE tools**
+- **`remove_held_music.py IN OUT FROM TO`** strips the model's held music (whatever holds about 0.75 s above 250 Hz). Skip it where it blurs words.
+- **`phone_voice.py IN OUT --from S --to S`** builds the far side of a call:
+  1. cleaning;
+  2. a 300–3400 Hz send;
+  3. GSM → μ-law → GSM through ffmpeg (`--codec gsm-tandem|gsm|opus|none`);
+  4. an earpiece (HP 450, peaks at 1.1 and 2.8 kHz, 2–3 % distortion);
+  5. street reflections.
+
+  L08 used `--codec gsm --drive 0.6`. Whisper then heard "the song" for "the whole song".
+
+### The D-Word (`ai-film/d-word/`)
+
+**Cues on TWELVE's renderer** (`audio/score/SCORE.md`):
+- **Theme:** the intro song's vocal hook, taken by a harmonic-salience pitch track on the centre channel because pYIN failed. The key is C minor by chroma (r = 0.88).
+- **Tempo:** slowed from 120 to 64 BPM, so a bar is 3.75 s.
+- **Humanising:**
+  - onset jitter N(0, 8 ms);
+  - chords rolled over 45 ms;
+  - top notes ×1.08;
+  - legato 1.15.
+- **Entrances** are written into `ALL`: A from −32 dB over 11 s, B from −26 dB over 20 s.
+
+Build with `python -I tools/score_compose.py`, then `python -I ../twelve/tools/score_render.py audio/score/cueA_events.json <raw.wav>`. Each cue gets one gain to −18.0 LUFS, with no limiter. The cues are written in whole bars and laid in at 0 dB.
+
+**Stings** (`audio/stings/`):
+- `src/make_stings_midi.py OUTDIR` writes the MIDI with mido: 120 BPM, swing 2/3, GM brass, sax, bass, piano and timpani.
+- Render each with `fluidsynth -ni -q -g 0.7 -r 48000 -R 1 -C 0 -F out.wav /usr/share/sounds/sf2/FluidR3_GM.sf2 in.mid`.
+- `finish_stings.py RAWDIR THEME.mp3 DSTDIR` trims at zero crossings and normalises to about −16 LUFS short-term, with peaks at or below −3 dBFS.
+- 5 of 8 stings were used, at −6 to −10 dB, each placed after the last word. Move a sting later, never earlier.
+
+**PA voice** ("Make the announcer voice seem like it's from a broadcast"): `tools/pa_voice.py IN.mp4 OUT.mp4 T0-T1[,...]`.
+- band 380–3600 Hz with a lift at 1.3–2.6 kHz;
+- tanh drive at k = 2.2;
+- echoes at 95, 190 and 310 ms, at −8, −14 and −20 dB, alternating L/R;
+- a band-limited 1.4 s reverb at −11 dB.
+
+**Bed shaping:** `shape_bed.py IN OUT`. Under K08–K12 the bed sits at −14 dB, with lines padded 0.4 s at full level and 0.6 s ramps.
+
+**Removing what the model added:**
+- `fix_k07_v2.py` subtracted fitted sinusoids to remove a faint C-major bed (−31 to −36 dBFS) that the model laid under "no music".
+- `fix_k01_chatter.py` muffled clear words in background chatter.
+
+**Final mix:** `final_fast.py` used `sidechaincompress=threshold=0.04:ratio=20:attack=300:release=1500` with `alimiter` at 0.84. That was a deadline shortcut. Next time use the designed envelope in `assemble_film.py`:
+- −25 dB under speech and −17 dB between lines;
+- gaps under 2.5 s held;
+- 1.2 s ramps that finish before the line.
+
+### The explainer and WoH
+
+**The explainer's synth effects** are in `claude-youtube/making-of-cines-engine/tools/synth_sfx.py`.
+- Building blocks:
+  - `bell(f, dur, decay, partials)`, `glass` and `glide`;
+  - `swept_air`, a band-pass whoosh;
+  - `buzz_pulse`, odd harmonics of 175 Hz with a 31 Hz rattle.
+- `KEY = 2**(3/12)` moves C-major sketches into E♭.
+- `es()` wraps `earshot make`.
+- `varispeed` changes pitch and speed together: a sneeze raised 4 semitones reads as a child's.
+- `sfx_gen.py` prompts say what is wanted, never "no music".
+- `build_mix.py` ducks with a 0.35 s attack and 0.9 s release and masters to −14 LUFS at −2.2 dBTP, so the 256k AAC stays under −1.5.
+
+**WoH's effects tools:**
+- `tools/sfx_make.py` uses four sources:
+  - Stable Audio through audio.cpp (`--threads 2`, float32, counting clamped samples);
+  - numpy synthesis;
+  - CC0 files;
+  - `earshot make`.
+- The choir read as a synth pad until the prompt said "human voices, monastery, humming".
+- `foundry_v9.py`: the same prompt and seed at another length gives a different sound, and a take's first second is never used.
+- `stretch.py IN OUT --stretch 8 --window 0.25 --tape -12` (Paulstretch):
+  - stretched wind became "a synthesizer pad";
+  - the stretched bell, with its stroke first, read as "a bell struck far away and ringing on" (LESSONS 159).
+- Word checks run locally: `/root/leonxlnx/earshot/.venv/bin/python tools/hear.py file [openai/whisper-small]`.
+
+## 13. Sound for AI films: what the three films taught
+
+**Voices come from the takes.** TWELVE ("We work with voice Bible") spoke every voice in its take from the Voice DNA, both sides of a call in one take.
+
+The D-Word re-voiced its lines with Seed Audio 1.5 on Higgsfield:
+- The prompt was `@Audio 1, <delivery>: "<line>"`, at 0.32–0.88 credits a line; 17.76 credits were spent in all.
+- Whisper heard all 42 lines, and the WavLM match rose from 0.86 to 0.90.
+- The author said: "This new voices are bad... Pls I prefer the old". The new takes are kept in `audio/voices/new/`.
+- The pipeline is kept: `separate_dialogue.py` (Demucs `htdemucs_ft`) and `lay_in_voices.py` (rubberband, formants kept).
+
+Better numbers are not a better voice. Before batching any paid voice replacement, send one test line beside the old one for the author to hear (2 Dec). Never change a voice's speed unasked: WoH 92 restored a Hierophant line slowed to 0.84.
+
+**Directions get read aloud.**
+- The video model read its sound notes aloud (WoH 114).
+- Gemini TTS read its direction for 20 s; how it was sent is not recorded.
+- Lyria sang "(group shout)".
+
+**The child's carol (TWELVE):** ElevenLabs Music at 40 s (5.82 credits, 3 of 5 parts back), then 60 s (8.72 credits): "The song doesn't work". Lyria refused it (not reworded). A 4 s MAGI-2 take with sound on: "This was great".
+
+**The take's own sound is a guide track.**
+- Generate with sound on (WoH 8, 25).
+- Plan to keep the take's voices and rebuild its bed and effects locally. "No drone, no boom" did not stop the drone (WoH 166).
+- The models add music under "no music".
+- 26 Nov: "there's some sound that [the video model] generated that I do not like, that I prefer you generate with your own stable audio" (WoH `edit/reviews/I_bell_v8_sound_brief.md:33`).
+
+**The Sounds of Dune** (WoH `LESSONS.md`):
+- one recordist's perspective per shot;
+- no trailer hits or whooshes on cuts;
+- real recordings first, generated sound last;
+- a vast place is quiet, so no wind by habit;
+- at a turn, take sound away.
+
+**BOOM's free Cinematic Series sampler** (667 sounds, 96 kHz/24-bit, 2.3 GB) is $0.00, but only the author can check it out. It is free to use without credit; keep the raw files out of the repo.
+
+**Stable Audio cannot make** gloved applause or a steady wind (WoH 35). Test every placed effect by forced choice with several listeners, on clips with a 0.25 s fade-in; an abrupt start is heard as "a sharp metallic impact" (WoH 158).
+
+**Music leads.** For these films this replaces §8's 9 dB. The D-Word v2 note was: "the background voice or effect outshadowed the music ... Especially the part whereby Stan is lonely".
+
+The rule (28 Nov):
+- music about 25 dB under full while anyone speaks;
+- about 17 dB between lines;
+- moves longer than 1 s, starting about 0.4 s early;
+- gaps under 2.5 s held down.
+
+WoH 167 confirmed it:
+- At 22 dB, two soft lines scored 3 of 5; at 25 dB, all scored 5.
+- Moves of 0.5 s "pump"; moves of 1.4 s don't.
+- Go down 0.9 s before a line and back up 0.8 s after it.
+- Roll off above 1.2 kHz under voices.
+
+**Music montage** (27 Nov): the normal edit with music carried over it. The music enters softly under the end of the previous scene and rises slowly, with no beat cutting (`below_montage.py` was rejected).
+
+**Lyria 3.5:**
+- `lyria_theme.py` POSTs `{"model":"lyria-3.5","input":PROMPT}` to `v1beta/interactions`, with the lyrics timestamped. Send one request; if it is blocked, report it rather than retry.
+- `gemini_song.py` saves the raw response first.
+- It sings every line: demo 1 ran 3:03 at −12 LUFS.
+- Asked for E♭ minor, it returned E major, which was lowered by speed (5.6 %).
+- Cut its mistakes by whole bars located with Whisper (`audio/theme/take1_edit.json`):
+  - a bar at 120 BPM is 1.997 s;
+  - "Group shout!" sat at 21.66–22.90 s;
+  - crossfades of 0.025 s.
+- Open: WoH's Richter-style theme A or B; Lyria's commercial terms (unchecked).
+
+**A named reference gets no stand-in.** If the free tool cannot make that kind of music, say what it needs and its price, then wait (27 Nov; WoH 140, the Arcane montage).
+
+**Panel audits** (WoH): one brief to five reviewers (music editor, effects supervisor, design against Villeneuve, story against Cameron, re-recording mixer). Each layer was played alone on the film's clock (`stems_v8.py`) and scored per axis out of 10, with every fault tagged by owner. The average was 3.7, and the sound was rebuilt as v9.
+
+**Gemini key checks** cost money against a monthly cap. Use local Whisper for words (28 Nov).
+
+**Loudness has no single target yet:**
+
+| Film | Loudness | Peak |
+|---|---|---|
+| TWELVE | −20.0 LUFS | −1.8 dBTP |
+| D-Word v4 | −15.3 LUFS | −1.3 |
+| WoH v32a | −19.6 LUFS | −1.9 dBTP |
+| Explainer | −14 LUFS | −2.2 dBTP ceiling |
+
+Settle one target with the author.
+
+**Credits** (`ai-film.md` §8): Salamander and tonejs-instruments are CC-BY 3.0, recorded in TWELVE's `CREDITS.md`. The D-Word's end credits do not name them, though its cues use that bank. Raise this with the author.
+
+### Mistakes not to repeat
+
+- Cutting a montage to the beat.
+- A stand-in for a named reference.
+- A paid re-voice batched before one line was heard.
+- A voice slowed unasked.
+- Directions inside voiced text.
+- Music sunk under a lonely stretch.
+- 0.5 s duck moves.
+- A sidechain compressor where the envelope belonged.
+- Long fades and big sends, which read as a pad.
+- A bass beating against the sub, which reads as an airplane.
+- A take's first second used in a bed.
+- Paulstretch on air.
+- An unfaded test clip.
+- Silent takes.
+- Gemini used for word checks.

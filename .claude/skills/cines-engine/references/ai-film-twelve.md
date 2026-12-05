@@ -52,7 +52,7 @@ Case file for `ai-film.md` (read that first). What *TWELVE* taught, with the too
 - `drain_rope.py` (dark red-purple low in frame, timed, never skin); `red_drain.py` (saturated red in dark surroundings to grey-blue, faces left; `--white_head` dissolves our first frames in, as MAGI-2 does not open out of the white flash the join cuts on).
 - `photo_*.py` (eight scripts): the portrait tracked into the Mother's frame for 292 frames, matched, her gloves kept in front; superseded when the author asked MAGI-2 to "fix things that it got wrong... Like the photo she was holding".
 - `magi_splice.py`: MAGI to the fault, a half-second dissolve, then our frames scaled up, warped onto MAGI's framing by ECC and colour-matched by per-channel histograms. `magi_compare.py` sets a take beside its MAGI version and measures the lag.
-- Sound tools and the score written in code: `sound.md`.
+- Sound tools and the score written in code: `sound.md` §12 and §13.
 
 ## The grade (`look_grade.py`)
 

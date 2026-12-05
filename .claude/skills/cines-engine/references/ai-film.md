@@ -172,7 +172,7 @@ Every package keeps two lists apart:
 
 ## 7. Sound
 
-Model-generated audio is a guide track at most, but keep it on in every take: in TWELVE and The D-Word the takes' own voices were the film's voices, and a paid re-voice of all 42 lines of The D-Word was rejected ("This new voices are bad... Pls I prefer the old"). Effects are made locally with Stable Audio (the author: "I prefer you generate with your own stable audio"), score with Lyria or in code (TWELVE's whole score is made in code), voices from the takes or Gemini TTS, mixed with the music leading. Everything, with commands and numbers: `sound.md` §7 and "Score and sound made in code".
+Model-generated audio is a guide track at most, but keep it on in every take: in TWELVE and The D-Word the takes' own voices were the film's voices, and a paid re-voice of all 42 lines of The D-Word was rejected ("This new voices are bad... Pls I prefer the old"). Effects are made locally with Stable Audio (the author: "I prefer you generate with your own stable audio"), score with Lyria or in code (TWELVE's whole score is made in code), voices from the takes or Gemini TTS, mixed with the music leading. Everything, with commands and numbers: `sound.md` §12 (score and sound made in code) and §13 (what the three films taught).
 
 ## 8. Finish, free fixes and credits
 
