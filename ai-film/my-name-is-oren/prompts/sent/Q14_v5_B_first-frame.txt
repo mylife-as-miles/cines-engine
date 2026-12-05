@@ -1,16 +1,18 @@
 # AUTEUR VIDEO PROMPT
 
-## MY NAME IS OREN — Q14 · TAKE B · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON · NO PROMISE
+## MY NAME IS OREN — Q14 · TAKE B · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON
+
+(DRAFT: rewritten from take A's last frame as it comes back, before it is shown and sent.)
 
 References: @Image 1 — first frame: the last frame of take A: the low wide from the kerb, Oren and Helena on the low red-brick wall under the laundrette window, Oren turned to her, Helena's head bowed and her eyes lifted to him, her boot's toe against the paper bag between his feet
 
-First-frame mode · 11 s · 1 shot · 16:9 · photoreal live action · two speakers · no music
+First-frame mode · 14 s · 1 shot · 16:9 · photoreal live action · two speakers · no music
 
 ---
 
 ## SCENE INTENT
 
-She lets him ask, and asks the one thing she has learned to ask: no promise? He answers at once and plainly: no, he cannot approve the appeal. She answers with a dry, one-sided smile at the system, not at him: good, she doesn't need another congratulations before anything has happened. The scene ends in the same wide frame.
+She lets him try, asks for the one assurance she has learned to ask for, gets a plain answer at once, and meets it with dry relief, at the way things are rather than at him. The scene ends in the same wide frame.
 
 ---
 
@@ -27,9 +29,9 @@ She lets him ask, and asks the one thing she has learned to ask: no promise? He 
 
 ## MOVIE COLOR
 
-MY NAME IS OREN: one overcast English afternoon, about 2041, grounded and never sci-fi. Muted slate and wet-concrete greys, faded red brick and warm-neutral blacks. The laundrette's warm cream light is the only warm source. Helena's olive and Oren's navy stay muted; the blue tape on his slipper is the only clean blue. Felt, never displayed: never neon, never glossy, never teal-and-orange.
+MY NAME IS OREN: one overcast English afternoon, about 2041, grounded and never sci-fi. Muted slate and wet-concrete greys, faded red brick and warm-neutral blacks. The laundrette's warm cream light is the only warm source. Helena's olive and Oren's navy stay muted. Felt, never displayed: never neon, never glossy, never teal-and-orange.
 
-**Influences, each with its purpose** — Lenny Abrahamson, Frank: two people held small and still on a seat in a deadpan wide. Ken Loach, I, Daniel Blake: plain coverage of people up against the benefits system, nothing made beautiful. Clio Barnard, The Selfish Giant: tenderness without sentiment in northern English light. Kogonada, After Yang: a synthetic person's stillness and courtesy. Influence is grammar, never imitation of shots, characters or frames.
+**Influences, each with its purpose** — Lenny Abrahamson, Frank: two people held small and still on a seat in a deadpan wide. Ken Loach, I, Daniel Blake: plain coverage of people up against the benefits system, nothing made beautiful. Clio Barnard, The Selfish Giant: tenderness without sentiment in northern English light. Kogonada, After Yang: a quiet person's stillness and courtesy. Influence is grammar, never imitation of shots, characters or frames.
 
 **Camera package** — ARRI Alexa XT · 16:9 · restrained 1.5× anamorphic · Cooke Speed Panchro-inspired rendering. Soft, low-contrast, motivated light: the overcast sky, the laundrette's warm spill behind them. The camera is planted at the kerb, low, and does not move.
 
@@ -58,10 +60,10 @@ The shot opens exactly on @Image 1, the same framing, and holds that framing to 
 ## SHOT-BY-SHOT BREAKDOWN
 
 ### SHOT 1
-**[TIME]** 0.0–11.0 s
+**[TIME]** 0.0–14.0 s
 **[CAM]** the view of @Image 1: the low wide from the kerb, square to the shopfront; one fixed camera, planted at the kerb. The window, the wall, the green door, the bag and the kerb stay exactly where they are in the frame from the first frame to the last.
 **[BLOCK]** Exactly as @Image 1: Oren just left of centre turned to her, Helena just right of centre, the bag between his feet against her boot's toe.
-**[ACT]** For the first second nobody moves. At about 1 s Helena speaks, her eyes on him, and only her mouth moves: "You can ask." A short beat. "No promise?" — guarded, the question rising only a little. At once, at about 4 s, Oren answers, and only his mouth moves: "No. I cannot approve the appeal." — plainly, calm and even. At about 6.5 s one corner of Helena's mouth lifts in a dry, one-sided smile, aimed past him at the system, and she says: "Good. I don't need another congratulations before anything's happened." After it she looks down at the bag again; Oren keeps his eyes on her. Both still to the end. Behind the glass a dryer drum turns slowly.
+**[ACT]** For the first second they hold each other's look; behind the glass the dryer drum keeps turning. At about 1 s Helena speaks, her eyes on him, and only her mouth moves: "You can ask." A short beat. "No promise?" — guarded, the question rising only a little. At about 4 s Oren answers, and only his mouth moves: "No. I cannot approve the appeal." — plainly, calm and even. At about 7 s the corner of Helena's mouth nearer us lifts a little into a small closed half-smile, her eyes still on him, and at about 7.5 s she says, dry and level: "Good. I don't need another congratulations before anything's happened." At about 12.5 s, her lips closed, she looks down at the bag again; Oren keeps his eyes on her, his lips closed. Both still to the end.
 **[DIALOGUE] / V.O.** HELENA: "You can ask. No promise?" — dry, guarded. OREN: "No. I cannot approve the appeal." — plain, at once. HELENA: "Good. I don't need another congratulations before anything's happened." — dry, the one-sided smile.
 **[SFX]** the street bed; the dryers' hum; far footsteps.
 **[STATE OUT]** @Image 1: Helena looking down at the bag, Oren's eyes on her.
@@ -70,7 +72,7 @@ The shot opens exactly on @Image 1, the same framing, and holds that framing to 
 
 ## PERFORMANCE ARC
 
-Helena: eyes on him → "You can ask. No promise?" → the no lands, and she meets it with a dry, one-sided smile → "Good…" → eyes back to the bag.
+Helena: eyes on him → her question → the no lands, and she meets it with a small, dry half-smile, at the system, not at him → her last line → eyes back to the bag.
 Oren: eyes on her → "No. I cannot approve the appeal." at once → still, his eyes on her.
 
 ---

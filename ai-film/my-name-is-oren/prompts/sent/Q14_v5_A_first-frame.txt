@@ -1,16 +1,16 @@
 # AUTEUR VIDEO PROMPT
 
-## MY NAME IS OREN — Q14 · TAKE A · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON · NO PROMISE
+## MY NAME IS OREN — Q14 · TAKE A · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON
 
 References: @Image 1 — first frame: the last frame of the film so far: the low wide from the kerb, Oren (navy collarless shirt, grey trousers, grey felt slippers) and Helena (olive cropped field jacket, dark trousers, black boots) sitting side by side on the low red-brick wall under the laundrette's big window, the brown paper carrier bag standing on the pavement between his feet, the tall dark green door at the right, and a passer-by in a dark green padded coat and jeans walking past in the foreground at the left
 
-First-frame mode · 14 s · 1 shot · 16:9 · photoreal live action · one speaker · no music
+First-frame mode · 17 s · 1 shot · 16:9 · photoreal live action · one speaker · no music
 
 ---
 
 ## SCENE INTENT
 
-Helena has just been smiling at him. Her smile goes; she looks down, and her boot is touching the lunch bag again. Oren does not laugh. He turns to her and tells her plainly what he can and cannot do: he cannot add to her appeal, it needs a person to open it, the clinic has a benefits adviser today, and he asks if he may ask them. The whole scene plays in the one wide frame the film has just reached.
+Helena has been looking at Oren. Her face settles; she looks down, and her boot is touching the paper bag again. Oren stays calm and even. He turns to her and tells her plainly what he can and cannot do: he cannot add to her appeal, it needs a person to open it, the clinic has a benefits adviser today, and he asks if he may ask them. The whole scene plays in the one wide frame the film has just reached.
 
 ---
 
@@ -27,9 +27,9 @@ Helena has just been smiling at him. Her smile goes; she looks down, and her boo
 
 ## MOVIE COLOR
 
-MY NAME IS OREN: one overcast English afternoon, about 2041, grounded and never sci-fi. Muted slate and wet-concrete greys, faded red brick and warm-neutral blacks. The laundrette's warm cream light is the only warm source. Helena's olive and Oren's navy stay muted; the blue tape on his slipper is the only clean blue. Felt, never displayed: never neon, never glossy, never teal-and-orange.
+MY NAME IS OREN: one overcast English afternoon, about 2041, grounded and never sci-fi. Muted slate and wet-concrete greys, faded red brick and warm-neutral blacks. The laundrette's warm cream light is the only warm source. Helena's olive and Oren's navy stay muted. Felt, never displayed: never neon, never glossy, never teal-and-orange.
 
-**Influences, each with its purpose** — Lenny Abrahamson, Frank: two people held small and still on a seat in a deadpan wide, the street's ordinary life crossing in front of them. Ken Loach, I, Daniel Blake: plain, unshowy coverage of people up against the benefits system, nothing made beautiful. Clio Barnard, The Selfish Giant: tenderness without sentiment in northern English light, on real streets. Kogonada, After Yang: a synthetic person's stillness and courtesy, filmed with patience. Influence is grammar, never imitation of shots, characters or frames.
+**Influences, each with its purpose** — Lenny Abrahamson, Frank: two people held small and still on a seat in a deadpan wide. Ken Loach, I, Daniel Blake: plain, unshowy coverage of people up against the benefits system, nothing made beautiful. Clio Barnard, The Selfish Giant: tenderness without sentiment in northern English light, on real streets. Kogonada, After Yang: a quiet person's stillness and courtesy, filmed with patience. Influence is grammar, never imitation of shots, characters or frames.
 
 **Camera package** — ARRI Alexa XT · 16:9 · restrained 1.5× anamorphic · Cooke Speed Panchro-inspired rendering: gentle softness, moderate microcontrast, organic falloff, smooth highlight roll-off. Soft, low-contrast, motivated light: the overcast sky as the primary source, the laundrette window's warm spill behind them as the secondary. The camera is planted at the kerb, low, and does not move.
 
@@ -56,38 +56,38 @@ The shot opens exactly on @Image 1, the same framing, and holds that framing to 
 ## SHOT-BY-SHOT BREAKDOWN
 
 ### SHOT 1
-**[TIME]** 0.0–14.0 s
+**[TIME]** 0.0–17.0 s
 **[CAM]** the view of @Image 1: a low wide from the kerb, square to the shopfront, the laundrette window across the upper half, the wall across the middle, the kerb across the bottom; one fixed camera, planted at the kerb. The window, the wall, the green door, the bag and the kerb stay exactly where they are in the frame from the first frame to the last.
 **[BLOCK]** Exactly as @Image 1: Oren on the wall just left of centre, Helena close on his left just right of centre, the bag on the paving between Oren's feet, level with her boots: the three of them a small triangle in the middle of the frame. The passer-by in the green coat walks from the left of the foreground to the right, between the camera and the two of them.
-**[ACT]** The passer-by keeps walking to the right at an even walking pace, the same stride as in @Image 1: he passes in front of Oren and then of Helena and is gone off the right edge of the frame by about 4 s. Nothing else moves in the first second. Once he has passed her, at about 3 s, Helena's smile goes and she looks down at the bag. At about 4 s her nearer boot, the one at the left of her pair, slides a little to the left along the paving until its toe rests against the bag's bottom right corner, and stops there. At about 4.5 s Oren, who has been looking down at the bag, turns his head to her; he does not smile. At about 5 s he speaks, and only his mouth moves: "I can't add to the appeal. It needs a person to open it." He is silent for about one second, his eyes on her. Then: "The clinic has a benefits adviser today. May I ask them?" — the question rising only slightly. All the while Helena listens with her head bowed and her mouth closed, her eyes on the bag. At his question, at about 12 s, she lifts her eyes to him without raising her head much. To the end both are still: his eyes on her, hers on him. Behind the glass a dryer drum turns slowly.
+**[ACT]** From the first frame the passer-by is already walking to the right at an even pace, the same stride as in @Image 1: he passes in front of Oren and then of Helena and is gone off the right edge of the frame by about 2.5 s. Nothing else moves in the first second. At about 2.5 s Helena's face settles and she looks down at the bag. At about 3 s her right boot, the one on the left of the picture, nearer the bag, slides about a hand's breadth along the paving toward the bag until its inner side rests against the bag's right side, low, beside the grease stain, by about 4 s; the bag stays upright, exactly where it is. At about 4.5 s Oren, who has been looking down at the bag, turns his head to her; his face stays calm and even. At about 5.5 s he speaks, and only his mouth moves: "I can't add to the appeal. It needs a person to open it." He is silent for about one second, his eyes on her. At about 11.3 s: "The clinic has a benefits adviser today. May I ask them?" — the question rising only slightly. All the while Helena listens with her head bowed and her lips closed, her eyes on the bag. At his question, at about 14.5 s, she raises her head and looks at him, her lips closed. To the end both are still: his eyes on her, hers on him, both mouths closed. Behind the glass a dryer drum turns slowly.
 **[DIALOGUE] / V.O.** OREN: "I can't add to the appeal. It needs a person to open it. The clinic has a benefits adviser today. May I ask them?" — plainly, calm and even, every sentence finished.
 **[SFX]** the passer-by's footsteps going away to the right; the street bed; the dryers' hum.
-**[STATE OUT]** @Image 1 without the passer-by: Oren turned to Helena, Helena's head still bowed and her eyes lifted to him, her boot's toe against the bag's corner.
+**[STATE OUT]** @Image 1 without the passer-by: Oren turned to Helena, Helena's head raised and turned to him, both mouths closed, her right boot against the bag's right side.
 
 ---
 
 ## PERFORMANCE ARC
 
-Helena: a smile → it goes; she looks down at the bag, and her boot finds it → she listens, head bowed → at his question her eyes come up to him.
+Helena: her face settles; she looks down at the bag, and her boot finds it → she listens, head bowed → at his question she raises her head to him.
 Oren: looking at the bag → he turns to her → he tells her what he cannot do and what he can, and asks → he waits for her answer. Nothing on his face changes but his mouth.
 
 ---
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
 
-The triangle of him, her and the bag tightens: her boot touches the lunch she will not ask for, while he offers the one real thing he can.
+The triangle of him, her and the bag tightens: her boot touches the bag she will not ask about, while he offers the one real thing he can.
 
 ---
 
 ## PHYSICS LOCKS
 
-Normal speed and real weight. The passer-by walks at an ordinary pace, heel to toe, his coat swinging. The bag stays standing where it is; her boot's toe stops against its corner and does not push it. Two people sitting on a wall; only heads, eyes, mouths and one foot move. Daylight steady.
+Normal speed and real weight. The passer-by walks at an ordinary pace, heel to toe, his coat swinging. Her boot stops against the bag's right side, low; the bag stays upright, exactly where it is. Two people sitting on a wall; only heads, eyes, mouths and one foot move. Daylight steady.
 
 ---
 
 ## AUDIO LOCKS
 
-Lip-sync to the exact words only, once and in this order, from Oren's mouth: "I can't add to the appeal. It needs a person to open it. The clinic has a benefits adviser today. May I ask them?" These are the only words spoken in the shot: the quoted words in VOICE DNA describe how he speaks and are not said. Helena does not speak. No other voice, no music, no laughter.
+Lip-sync to the exact words only, once and in this order, from Oren's mouth: "I can't add to the appeal. It needs a person to open it. The clinic has a benefits adviser today. May I ask them?" These are the only words spoken in the shot: the quoted words in VOICE DNA describe how he speaks and are not said. Helena's lips stay closed. No other voice, no music, no laughter.
 
 ---
 
@@ -96,11 +96,11 @@ Lip-sync to the exact words only, once and in this order, from Oren's mouth: "I 
 **[POSITIVE]**
 - the frame of @Image 1: the window, the wall, the green door, the kerb and the bag fixed in the frame
 - Oren and Helena's faces, hair and clothes as @Image 1; the bag between his feet
-- the passer-by walking on to the right and out by about 4 s
-- his four sentences from about 5 s, with a silence of about one second after the second; her eyes rising to him at about 12 s
+- the passer-by walking on to the right and out by about 2.5 s
+- his four sentences from about 5.5 s, with a silence of about one second after the second; her head rising to him at about 14.5 s
 
 **[NEGATIVE]**
-- a cut · camera movement · a second speaker · captions or lettering · music · anyone else walking into the frame · the passer-by turning back
+- a cut · camera movement · a second speaker · captions or lettering · music · anyone else walking into the frame
 
 ---
 
@@ -116,4 +116,4 @@ Lip-sync to the exact words only, once and in this order, from Oren's mouth: "I 
 
 ## FINAL STATE
 
-He has offered her the one real thing he can, with no promise in it, and she is deciding whether to let herself want it.
+A small, careful hope, offered plainly and held very still by both of them.
