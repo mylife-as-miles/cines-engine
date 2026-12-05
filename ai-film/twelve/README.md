@@ -4,7 +4,7 @@
 
 ## Watch
 
-The takes and review cuts are in the ignored `out/` (`out/takes/drafts/`, `out/review/`). The full film with the credits over the last picture has not been rendered yet. Render the score, then the film:
+The takes and review cuts are in the ignored `out/` (`out/takes/drafts/`, `out/review/`). The full film with the credits over the last picture was rendered on 5 December: `out/review/TWELVE_full_4k.mp4`, 2:37.3 (2 s of black, the five takes, the credits over take 6's five rings, 7 s of black), 3840×1646 at 24 fps (3,776 frames), −20.1 LUFS, true peak −1.0 dBTP, 380 MiB. To render it again, render the score, then the film (the score renderer needs `soundfile`; in a fresh container the earshot virtualenv's Python has it):
 
 ```
 python tools/score_compose.py && python tools/score_render.py audio/score/score_events.json <score.wav>
