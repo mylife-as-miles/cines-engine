@@ -16,5 +16,6 @@ The author's channel of narrated POV cartoon explainers: "you" as the teal-hoodi
 | Firstborn in an African Home | `firstborn/` |
 | You've Changed | `youve-changed/` |
 | I Told One Person | `i-told-one-person/` |
+| Your Mum Discovers WhatsApp | `your-mum-discovers-whatsapp/` |
 
-A new episode copies its kits from the latest one (now `i-told-one-person/`).
+A new episode copies its kits from the latest one (now `your-mum-discovers-whatsapp/`).

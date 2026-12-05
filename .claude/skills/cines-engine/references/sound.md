@@ -129,6 +129,13 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
   - Chalk strokes and other textures go in the pauses, not under the words.
 - **Loudness after the encode:** a limiter at −1.5 dBTP came out at −1.2 after AAC. Set it to −2.0 so the uploaded file stays at or under −1.5.
 - **One key across a series:** keeping the Lyria takes in E-flat across videos keeps the effects library's pitched sounds in tune with no re-pitching.
+- **What *Your Mum Discovers WhatsApp* taught:**
+  - Lyria won't hold one note: two takes asked for a held note came back as melodies. Build a hold in code, and lay a Lyria line on top.
+  - A suspense hold under a comic beat must read as playful. A drone read half as horror; a game-show "thinking" hold (a ticking pulse, a soft tremolo, a staccato clarinet and bassoon) read as comic suspense.
+  - A chime that announces a spoken word ("Message") lands just before the word, never on it.
+  - Let the music come up 2–4 dB in narration pauses of 0.6 s or more, and duck back under the next word, so the bed doesn't sit flat for four minutes.
+  - A repeating notification is a short original two-note pop; a single bright ding read as a doorbell.
+  - Short effects that vanish under the voice (a kettle, a meow, a cheer) go in the nearest pause and up to the impact level. Check the cheer by ear: earshot rarely picks it out.
 
 ## 12. Score and sound made in code
 

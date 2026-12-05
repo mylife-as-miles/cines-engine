@@ -24,7 +24,7 @@
   - Since *Your Mum Discovers WhatsApp* (2026-12-03), the author has asked for the characters and setting to be international, not African or Nigerian.
   - Use the Seven Days cast and sets, and draw any new characters in that contemporary, international style, with nothing region-specific (no gele, agbada or naira).
   - The African family of *Firstborn* stays in the kit for an episode the author sets there; only use it when they ask.
-- **Real apps and brands:** a title or the narration may name one, as in "WhatsApp". On screen, though, the app is always a generic, original chat app: no real logo, icon, name or signature styling. The description notes the video isn't affiliated with the app's maker.
+- **Real apps and brands:** a title or the narration may name one, as in "WhatsApp". On screen, though, the app is always a generic, original chat app: no real logo, icon, name or signature styling. The description notes the video isn't affiliated with the app's maker. The checklist of what reviewers caught is in `claude-youtube.md` ("A real app on screen").
 - **The episodes so far** (each folder holds its README, DECISIONS, plan, reviews and packaging):
 
 | Episode | Folder | Length | Running gag |
@@ -33,6 +33,7 @@
 | Firstborn in an African Home | `claude-youtube/firstborn/` | 6:50 | the job you never applied for (FIRSTBORN v1.0, the family bank) |
 | You've Changed | `claude-youtube/youve-changed/` | 4:39 | the four-stage meter, the ATM going out of service |
 | I Told One Person | `claude-youtube/i-told-one-person/` | 3:35 | the secret as a parcel, the TRACKING UPDATE card |
+| Your Mum Discovers WhatsApp | `claude-youtube/your-mum-discovers-whatsapp/` | 4:12 | the MESSAGE n card, and Mum's chat thread growing across the video (the first international episode) |
 
 ## The look
 
@@ -60,7 +61,8 @@
 | Id | Who | Played so far |
 | --- | --- | --- |
 | `friend` | red tee, black cap | the friend (Seven Days), the asker (You've Changed), the best friend "I am a vault" (I Told One Person) |
-| `boss`, `coworker`, `stranger`, `mum` | the Seven Days cast, international: the default cast now | the boss, the coworker and quick adjuster, the stranger, the first customer; `mum` (bun, round glasses, orange cardigan) is "your mum", the star of *Your Mum Discovers WhatsApp* |
+| `boss`, `coworker`, `stranger`, `mum` | the Seven Days cast, international: the default cast now | the boss, the coworker and quick adjuster, the stranger (the first customer; "that man is now very blessed"); `mum` (bun, round glasses, orange cardigan) is "your mum", the star of *Your Mum Discovers WhatsApp* |
+| `dad`, `sis`, `aunt`, `cousin` | the international family, drawn for *Your Mum Discovers WhatsApp*: Dad in a navy jumper with a moustache (`pose:'lean_in'` round a door frame), a sister in her twenties with a black bob, an aunt with auburn curls, a cousin in an orange beanie | Dad asking about rice, the family group chat's avatars, the family crowding round Mum's phone |
 | `fb_mum`, `fb_dad` | Firstborn's parents (`.young` for flashbacks); the `fb_` family is the African family, used only when the author sets an episode there | Mum in *Firstborn*, *You've Changed* and *I Told One Person* |
 | `fb_sister`, `fb_brother` | the siblings (`.baby`/`.toddler`, `.kid`, `.grown`) | the doorway silhouette and the listener with the "tell" (`fb_sister.grown`) |
 | `fb_auntie`, `fb_auntie2`, `fb_auntie3` | three distinct aunties: pink gele, tall in emerald, short in purple with cat-eye glasses | the committee, the friend's spouse, the guilt aunty, the pastor's wife, the prayer group |
@@ -76,7 +78,7 @@
 1. **Branch and folder.**
    - Branch `<slug>` from `origin/main`; use a separate worktree if another episode is in progress.
    - Then `python3 .claude/skills/cines-engine/scripts/new_production.py claude-youtube <slug> "<Title>"`.
-2. **Copy the kit from the latest episode,** currently `claude-youtube/i-told-one-person/`:
+2. **Copy the kit from the latest episode,** currently `claude-youtube/your-mum-discovers-whatsapp/`:
    - `kit/`;
    - `film/` (keep the last episode's `film/seq/` as `seq_<last>/` for reference);
    - `tools/`;

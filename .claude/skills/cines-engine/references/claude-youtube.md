@@ -154,6 +154,33 @@ This is the style of the author's channel **Beyond the Ordinary**. Its look, rec
 - **Test & Compare:** name the title the three thumbnails run under, and pick one whose words none of them repeat.
 - **Masters:** 137 MB for 4:39 and 108 MB for 3:35, at CRF 18 capped at 12 Mbps. The picture renders in about 7–8 minutes on 4 workers.
 
+### A real app on screen, an international cast (*Your Mum Discovers WhatsApp*)
+
+*Your Mum Discovers WhatsApp* (`claude-youtube/your-mum-discovers-whatsapp/`, 4:12, December 2026) is the first Beyond the Ordinary episode set internationally, and the first about a real app.
+
+- **A real app on screen.** The title and narration name the app; the screen never shows it. Build the app as the series' own ("Chat": cream and soft-blue bubbles), then check for every trait the reviews caught, in the kits as well as the new code:
+  - a handset inside a speech bubble (an old Seven Days `notif` icon was the logo motif recoloured): call icons are a plain handset in an orange badge;
+  - the signature green: no green call icons or screens (the teal call screen was warmed to dusk), and no green or double ticks;
+  - the app's own wording: "Forwarded many times" and its double arrow became a "Shared ×999" pill;
+  - its layouts: the voice note's avatar-with-mic badge and speed pill became a plain player;
+  - an italic label styled like the app's.
+  - Search the code for the brand's phrases before each review, and add a not-affiliated line to the description.
+- **Call semantics.** A finger on the red button reads as hanging up. For "call her first", show the tap on a call key on her contact card, then "Calling…" with no finger.
+- **International cast.** "Your mum" was the Seven Days `mum`, the stranger played "that man", and a new family (`dad`, `sis`, `aunt`, `cousin`) was drawn in the same contemporary style. The casting sheet went to the author before building.
+- **A thread that grows.** Alongside the MESSAGE n card, Mum's chat thread on the phone gains one message per chapter, so the five messages pile up into the gallery at the end.
+- **Narration from a WAV.** Keep it losslessly as FLAC. Whisper can re-transcribe a whole phrase with earlier timestamps where two windows overlap: drop any word whose start time runs backwards (`tools/vo_edit.py`), as well as the overlapping repeats.
+- **Send the sound as soon as it exists.** The first preview went out with narration only, and the author asked where the music was. Mux the first full mix onto the same picture and send it, without waiting for the review's fixes.
+- **What the reviews caught** (7.5, then 7.6), on top of the earlier lists:
+  - a hook with no person in it for 10 s;
+  - more than about 4 s anywhere without a person;
+  - the hero holding one pose on the sofa without ever reading his phone (`holding:'phone_read'`, amused, puzzled, touched);
+  - a slump with no chair under it, and a phone that vanishes;
+  - a tender beat ("Keep one") landing on a phone close-up with a "success" ting: end on the face, with one soft note;
+  - a deleted paragraph too small and quick to read: fill the frame, hold it whole, delete slowly;
+  - eyebrows drawn over a hat brim;
+  - Mum in one pose through a 30-second voice note (five `phone_sandwich` variants);
+  - a glass over an eye on a sip.
+
 ### A making-of explainer with the real material inside (*How We Make Films with Claude*)
 
 A 27:38 explainer, December 2026 (`claude-youtube/making-of-cines-engine/`): the series' cartoon look, with the films' real takes, sheets, prompts and commands shown on screens inside it.
