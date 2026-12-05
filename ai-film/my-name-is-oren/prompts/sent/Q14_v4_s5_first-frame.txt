@@ -1,0 +1,108 @@
+# AUTEUR VIDEO PROMPT
+
+## MY NAME IS OREN — Q14 · SHOT 5 · THE LOW WALL UNDER THE LAUNDRETTE WINDOW, OVERCAST EARLY AFTERNOON · NO PROMISE
+
+References: @Image 1 — first frame: Oren's close-up in right profile on the low wall, his head turned to Helena beside him; the laundrette's window behind him; the edge of her olive jacket and dark hair at the right
+
+First-frame mode · 5 s · 1 shot · 16:9 · photoreal live action · one speaker · no music
+
+---
+
+## SCENE INTENT
+
+Helena has just asked him, guarded: "No promise?" Oren answers at once and plainly: "No. I cannot approve the appeal." It is not unkind; it is simply true. One fixed camera on his face.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — Oren exactly as @Image 1: a man who passes for forty, clean-shaven, short black hair, a calm face, seen in right profile; his right ear; one fine skin-coloured line running down his neck from below his right ear to his collar; his right temple plain skin.
+**Wardrobe override** — none: exactly as @Image 1, a navy band-collar shirt, its top button open, the top edge of a small plain grey badge at the bottom of the frame.
+
+**Location / environment continuity** — exactly @Image 1: outdoors, Oren sits on the low wall with the laundrette's big window behind him; behind him, far out of focus, round cream dryer doors, the street's soft reflection over the glass, and a dark green window post right of the middle of the frame. Beside him, nearer than the window, at the right edge: Helena's olive jacket and her dark hair. Overcast early afternoon, soft grey daylight on the right side of his face.
+
+**Props and temporal state** — exactly @Image 1. The dryers, the window post and Helena's jacket and hair stay where they are.
+
+---
+
+## MOVIE COLOR
+
+Exactly as @Image 1: overcast England, 2041, never sci-fi; muted greys, clean and sharp, fine detail. The deep navy of his shirt, the warm cream of the dryers behind the glass, the dark green post, the olive of her jacket. The light does not change.
+
+**Influences, each with its purpose** — the film's own frames, as @Image 1: plain daylight on an ordinary face, nothing made beautiful.
+
+**Camera package** — Alexa XT, 1.5x anamorphic, as the whole film; 85 mm. The camera is planted and does not move.
+
+---
+
+## VOICE DNA (immutable)
+
+OREN: A man's voice of no fixed age (he passes for forty), neutral southern English. Mid-low pitch, warm but even: the same calm at every line. Unhurried, with precise consonants and every sentence finished; questions rise only slightly. He takes no audible breaths between phrases and makes no filler sounds ("um", "er"). He says time exactly ("one thirty-one"). Even his bluntest line comes in the same calm, factual tone as everything else. Never robotic, never a vocoder, no metallic or synthetic processing. The only tell is that every line has the same slow, even tempo; he finishes every sentence and never laughs. He says his name OR-en, the first syllable stressed, like "foreign" without the F.
+
+---
+
+## AUDIO DESIGN
+
+A low overcast street: distant traffic, footsteps passing on the damp pavement, the dryers' soft hum behind the glass. Close and clear over it, Oren's voice. Nobody else speaks. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+The shot opens exactly on @Image 1, the same framing, and holds that framing to the end.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–5.0 s
+**[CAM]** the view of @Image 1: a close-up in right profile, 85 mm, at his eye height; one fixed camera, planted. The dryers, the window post and Helena's jacket and hair stay where they are in the frame from the first frame to the last.
+**[BLOCK]** Exactly as @Image 1: Oren's head on the left of the frame, his face turned to frame right, toward her; Helena's edge at the right.
+**[ACT]** For the first half second Oren is still, his eyes on her, exactly as in @Image 1. At about 0.6 s he speaks, and only his mouth moves: "No." A short beat. "I cannot approve the appeal." — plainly, at once, in the same calm, even tempo. After it he is still, his eyes on her, his mouth closed and level, to the end. He blinks once, slowly, at about 3.5 s. His head keeps the angle it has in the first frame; his shoulders and chest stay still. Behind him, soft passers-by slide through the reflection in the glass.
+**[DIALOGUE] / V.O.** OREN: "No. I cannot approve the appeal." — plainly, calm and even; every word finished.
+**[SFX]** the street bed; footsteps passing; the dryers' hum.
+**[STATE OUT]** @Image 1: Oren still, his eyes on her, his mouth closed.
+
+---
+
+## PERFORMANCE ARC
+
+Oren: he hears her question → he answers it at once, plainly → he waits. Nothing on his face changes but his mouth and one slow blink.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+He will not promise what he cannot do: the honesty she has not had from anyone.
+
+---
+
+## PHYSICS LOCKS
+
+Normal speed and real weight. A still man sitting; only his lips and eyelids move. Reflections slide across the glass at walking pace. Daylight steady.
+
+---
+
+## AUDIO LOCKS
+
+Lip-sync to the exact words only, once and in this order: "No. I cannot approve the appeal." These are the only words spoken in the shot: the quoted words in VOICE DNA describe how he speaks and are not said. No other voice, no breath sounds, no music, no laughter.
+
+---
+
+## CONTINUITY LOCKS
+
+[POSITIVE] the frame of @Image 1: Oren in right profile, calm; the line on his neck; the dryers, the post and Helena's edge fixed in the frame · his line from about 0.6 s · one slow blink at about 3.5 s · passers-by moving soft in the reflection
+[NEGATIVE] a cut · camera movement · a second speaker · captions or lettering · music
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The frame of @Image 1: Oren's face, profile and place unchanged  2. His line, word for word, once, in his calm, even voice  3. Nothing on him moves but his mouth and one slow blink  4. One fixed camera  5. Sound: the street, footsteps, the dryers; no music
+
+---
+
+## FINAL STATE
+
+@Image 1, Oren still, his eyes on her, his mouth closed.
