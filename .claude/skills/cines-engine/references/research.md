@@ -84,6 +84,18 @@ An MCP connector (`mcp__Framethrower__*`; load with ToolSearch `+Framethrower`),
 
 **From The D-Word**: the author's Western TV references (BoJack Horseman, Archer, Inside Job, Helluva Boss) were not in the library; the nearest titles were named as nearest, weak searches written down as "weak results", and picks made from captions alone (K06, image host refused) marked "open the links before relying on any one of them".
 
+### Other animation reference libraries
+
+For a 2D or animated film, StillsLab is for still frames (composition, light, backgrounds) and FrameThrower's animation library for searchable clips; for movement, timing and acting the author also keeps these (The D-Word, 1 December: "dont forget this"; `ai-film/d-word/design/TREATMENT.md`, `design/DECISIONS.md`):
+
+| Platform | Best for |
+| --- | --- |
+| [Animation Reference](https://animationreference.org/resources/character-acting-animation-reference) | Facial expressions, posing and character acting |
+| [Sakugabooru](https://www.sakugabooru.com/) | Hand-drawn animation techniques, cut by cut |
+| [Kisto 2D Animation](https://kisto.app/inspiration/2d-animation) | Professional 2D animation and independent shorts |
+
+Study them as you study film frames: in your own words, nothing fed to a model and nothing committed. The author's own research could not confirm StillsLab galleries for the Western TV titles named in The D-Word's treatment; say so when a library lacks a title rather than naming a near one as the thing asked for.
+
 ### Composition lists
 
 Three reels the author sent without comment, studied frame by frame; they name what a shot's composition is chosen from.

@@ -140,3 +140,12 @@ The author's environment and prop templates carry *YELLOW*'s locks. For this fil
 - **Colour identity**: the grounds, lights and accents above, by hex, with the accent rule (each accent belongs to one thing and appears nowhere else). Cool and muted; whites hold their detail; the only warm sky is the dusk of scenes 8 to 10. Never teal-and-orange, never neon, never glossy.
 - **Lighting design**: above, cloud light from every side, no cast shadows, a face is never the brightest thing; below, grey day low under a dark roof, from the side, never from above; the hall, what Karst lets in or carries. No glow, beams or shimmer anywhere.
 - **Camera / optical language**: 2.39:1 composition (generated 21:9); float above, plant below, meet at the landing; the lenses, focus and holds above; no flare, no bloom; signal lamps clip cleanly to white. Camera package words: pending the open question above.
+
+## Recorded on 5 December from the session's notes of the author's words
+
+These were said in the session, kept in its notes and not written here at the time; recorded now so the handbook (`.claude/skills/cines-engine/references/ai-film.md` §2, §3) can point to them.
+
+| Decision | Choice |
+| --- | --- |
+| Approval before any paid generation (25 November) | After a prop batch made two of each: "you have to show me everything till I approve it", "No only one candidate", "We are not generate to 1080p". Every paid generation waits for the full package (board, references in `@Image` order, the exact prompt, parameters, cost); one candidate; takes stay at 480p, only MAGI-2 at 1080p. |
+| The screenplay is not law (27 November) | After two paid rounds on Q08 staged shot for shot: "you don't need to follow what that screenplay have said... If you see what is bad, do it. Look at Dune's own screenplay, look at Dune's own frames"; "this part could be a montage"; "it will be better in the off-screen voiceover". |

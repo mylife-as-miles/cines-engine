@@ -32,3 +32,11 @@ Settled with the author. Started 2026-11-30.
 - **Voices.** No ElevenLabs key is in this session's environment.
 
 - **Completed and parked (1 December).** The author: "So we are done... With this... Note completed and left for modification in future let's move to another film before we continue weight of Heaven". What exists and what is left open: `STATUS.md`.
+
+## Recorded on 5 December from the session's notes of the author's words
+
+Said in the session and kept in its notes; recorded now so the handbook (`.claude/skills/cines-engine/references/ai-film.md` §2, `ai-film-twelve.md`) can point to them.
+
+| Decision | Choice |
+| --- | --- |
+| Take 1 re-run on MAGI-2 (1 December) | To my offer to re-run take 1: "Again... But use this opportunity to fix things that it got wrong... Like the photo she was holding etc...". I ran take 1 with a prompt about its coat, cards and grade (75 credits), though its ghost and grade were already fixed for free and the photograph is in take 2. The author: "Wait why are you doing this isn't it something you can color grade for free!?" and "Never assume again". Since then: free fixes before paid ones, and where any part of a paid call is my own reading, ask about that part. |

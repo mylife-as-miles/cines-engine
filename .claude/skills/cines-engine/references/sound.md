@@ -48,7 +48,7 @@ earshot (github.com/Leonxlnx/earshot, MIT, v1.0.0 here in December 2026) runs lo
 | `earshot timeline FILE --video V` / `sheet FILE -o x.png` | A listening transcript / annotated picture of a whole mix, with sync to picture cuts. |
 | `earshot critique FILE --video V` | Scorecard against professional launch films, with timestamped fixes (motion graphics, launches). |
 | `earshot measure FILE` | LUFS, true peak, LRA, tempo/key, no models. |
-| `earshot make --sound family/name --n N --seed S [--pitch] [--voice] -o x.wav` | A sound from a request in words, made in code (v1.0); the explainer's `es()` wrapper in `claude-youtube/making-of-cines-engine/tools/synth_sfx.py` uses it. |
+| `earshot make "<the request in words>" -o x.wav`, or `earshot make --sound <design id> --n N --seed S [--pitch C5\|440] [--voice marimba\|harp\|felt_piano\|…] -o x.wav` | A sound made in code from words or from a catalogue design id (`earshot sounds` lists them); with `--n` above 1 it writes `x_1.wav` … `x_N.wav`. `--pitch` takes a note or Hz, `--voice` names the instrument of a tonal sound, `--dur` sets seconds (v1.0; `earshot make --help`). The explainer's `es()` wrapper in `claude-youtube/making-of-cines-engine/tools/synth_sfx.py` uses the `--sound` form. |
 | `earshot sfx list` / `sfx render ID -o x.wav --dur --apex` / `kit init|render|check` | 252 sounds made in code, rendered by id and aimed at the picture; the `launch` kit preset places roles against the music and the cut. Good for UI pops, knocks, swishes, risers in motion graphics. |
 
 - Each CLI call loads models (20–40 s): for batches use the Python API (`from earshot import api`; `api.describe`, `api.match(text, alts=[...])`) or `earshot mcp`.
@@ -85,7 +85,7 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 ## 8. Mix and loudness
 
 - **Beds**: normalise each to its map level, loop with 0.6 s equal-power crossfades from a seeded offset (keep the seed when re-cutting, or untouched scenes change), an air floor (noise LP 900 / HP 60 at −60 LUFS) so nothing is digitally dead.
-- **Ducking**: music under the voice only where they compete — AI films (the author's rule): the music leads and carries on under dialogue, about 25 dB under full while anyone speaks and 17 dB between lines, moves over a second (§13); code-film beds: 9 dB bed duck in the cue-sheet mixer; narrated games: −19 dB, lines closer than 1.4 s merged, attack 0.45 s, release 1.1 s; ads: target 12 dB under the voice's one-second level, at most 10 dB, 60 ms attack, 450 ms release at 1 ms control rate. Stop-downs (the music stopping for a beat) often beat ducking.
+- **Ducking**: music under the voice only where they compete — AI films: the music leads and carries on under dialogue, lower while anyone talks (the author's ask, WoH 28 Nov); the depth and speed were found by test, about 25 dB under full while anyone speaks and 17 dB between lines, moves over a second (§13); code-film beds: 9 dB bed duck in the cue-sheet mixer; narrated games: −19 dB, lines closer than 1.4 s merged, attack 0.45 s, release 1.1 s; ads: target 12 dB under the voice's one-second level, at most 10 dB, 60 ms attack, 450 ms release at 1 ms control rate. Stop-downs (the music stopping for a beat) often beat ducking.
 - **The cue-sheet mixer**: `uv run ~/bodila51/opus-sound-layer/scripts/mix.py audio/cues.json --out out/audio` places each effect by peak or start, levels it in its own band against the bed, adds one shared room, ducks under the voice and masters. Story beats the "just audible" levelling would bury are played at a designed level instead.
 - **Loudness targets**: YouTube, social and web −14 LUFS, true peak −1 (to −1.5) dBTP; game films −16 LUFS, −1 to −1.5 dBTP; Claude Film masters −18 LUFS with a −2 dBTP limiter, then a −3 dBFS sample-peak hold before AAC (the encode overshoots bright transients by about 1.5 dB). Two-pass `loudnorm` (measure, then apply linear) for short pieces.
 - Mux with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart`.
@@ -160,7 +160,7 @@ When a cue must follow the picture to the frame, carry the film's own material a
    - the home note sounding other than once, on the music box;
    - a music box under the child;
    - from take 4 on, anything but the sub between MIDI 55 and 90 (196–1480 Hz) under speech.
-6. **The bank.** It lives in `audio/score/bank/` (157 files, 82 MB, committed, with `bank.json` and `CREDITS.md`). Rebuild it with `python tools/score_bank.py --vsco DIR --tonejs DIR --salamander DIR [--only samples,beds,child,radio]`. Every file is levelled to −20 dBFS RMS. Sources:
+6. **The bank.** It lives in `audio/score/bank/` (154 files, 82 MB, committed: 151 samples with `bank.json`, `CREDITS.md` and `demo_events.json`). Rebuild it with `python tools/score_bank.py --vsco DIR --tonejs DIR --salamander DIR [--only samples,beds,child,radio]`. Every file is levelled to −20 dBFS RMS. Sources:
    - **VSCO-2-CE (CC0):** cello and upright piano, from npm `@minicut/music-samples-1/-2`, SHA-checked.
    - **tonejs-instruments 1.1.0 (CC-BY 3.0):** contrabass, organ, trumpet.
    - **Salamander Grand V3 (CC-BY 3.0):** from npm `@audio-samples/piano-velocity4/8/12`, every minor third from C2 to C7, with a fitted stretch-tuning curve.
@@ -261,8 +261,8 @@ Build with `python -I tools/score_compose.py`, then `python -I ../twelve/tools/s
 - `fix_k07_v2.py` subtracted fitted sinusoids to remove a faint C-major bed (−31 to −36 dBFS) that the model laid under "no music".
 - `fix_k01_chatter.py` muffled clear words in background chatter.
 
-**Final mix:** `final_fast.py` used `sidechaincompress=threshold=0.04:ratio=20:attack=300:release=1500` with `alimiter` at 0.84. That was a deadline shortcut. Next time use the designed envelope in `assemble_film.py`:
-- −25 dB under speech and −17 dB between lines;
+**Final mix:** the finals (v1–v4) were mixed by `final_fast.py`, which ducks the music with a sidechain compressor keyed on the dialogue's speech band (300–3400 Hz): `sidechaincompress=threshold=0.04:ratio=20:attack=300:release=1500:knee=4`, then `alimiter` at 0.84 (v2–v4 ran it with `--duck-thr 0.04 --music-db 4 --sting-db 4`). How deep that ducking went was not measured. That was a deadline shortcut. The designed envelope is in `assemble_film.py`, used only for the music preview (`edit/cut_final.json`); next time use it for the film:
+- −25 dB under speech and −17 dB between lines (`duck.speech_db`, `duck.between_db`);
 - gaps under 2.5 s held;
 - 1.2 s ramps that finish before the line.
 
@@ -285,7 +285,7 @@ Build with `python -I tools/score_compose.py`, then `python -I ../twelve/tools/s
   - numpy synthesis;
   - CC0 files;
   - `earshot make`.
-- The choir read as a synth pad until the prompt said "human voices, monastery, humming".
+- Two choir candidates' first takes read to earshot as a synthesizer pad; the second wordings name "human voices", "a cappella", a monastery choir or closed-mouth humming (`CHOIR_B` in `tools/sfx_make.py`). Whether those passed is not recorded there.
 - `foundry_v9.py`: the same prompt and seed at another length gives a different sound, and a take's first second is never used.
 - `stretch.py IN OUT --stretch 8 --window 0.25 --tape -12` (Paulstretch):
   - stretched wind became "a synthesizer pad";
@@ -306,7 +306,6 @@ Better numbers are not a better voice. Before batching any paid voice replacemen
 
 **Directions get read aloud.**
 - The video model read its sound notes aloud (WoH 114).
-- Gemini TTS read its direction for 20 s; how it was sent is not recorded.
 - Lyria sang "(group shout)".
 
 **The child's carol (TWELVE):** ElevenLabs Music at 40 s (5.82 credits, 3 of 5 parts back), then 60 s (8.72 credits): "The song doesn't work". Lyria refused it (not reworded). A 4 s MAGI-2 take with sound on: "This was great".
@@ -330,17 +329,14 @@ Better numbers are not a better voice. Before batching any paid voice replacemen
 
 **Music leads.** For these films this replaces §8's 9 dB. The D-Word v2 note was: "the background voice or effect outshadowed the music ... Especially the part whereby Stan is lonely".
 
-The rule (28 Nov):
-- music about 25 dB under full while anyone speaks;
-- about 17 dB between lines;
-- moves longer than 1 s, starting about 0.4 s early;
-- gaps under 2.5 s held down.
-
-WoH 167 confirmed it:
-- At 22 dB, two soft lines scored 3 of 5; at 25 dB, all scored 5.
-- Moves of 0.5 s "pump"; moves of 1.4 s don't.
-- Go down 0.9 s before a line and back up 0.8 s after it.
+What the author asked (WoH, 28 Nov, `edit/film_v27.md`): "I want the background music to continue, but now the volume should reduce whenever they are talking ... It helps to stitch things together". The numbers are not the author's; they were set in cut v27 (`edit/film_v27.md`, `tools/combine_film_v27.py`) and tested over three builds (WoH 167):
+- At 22 dB under full, two soft lines scored 3 of 5 with a listening model; at 25 dB, every line scored 5.
+- 17 dB under full where nobody speaks, and 13 dB under where something is seen without words.
+- Moves of 0.5 s "pump" to both listening models; moves of 1.4 s don't.
+- Go down 0.9 s before a line and back up 0.8 s after it; lines under 2.6 s apart are held down together.
 - Roll off above 1.2 kHz under voices.
+
+The D-Word's `assemble_film.py` uses the same numbers (−25/−17 dB, gaps under 2.5 s held); its finals used a sidechain compressor instead (§12).
 
 **Music montage** (27 Nov): the normal edit with music carried over it. The music enters softly under the end of the previous scene and rises slowly, with no beat cutting (`below_montage.py` was rejected).
 
@@ -373,6 +369,38 @@ WoH 167 confirmed it:
 Settle one target with the author.
 
 **Credits** (`ai-film.md` §8): Salamander and tonejs-instruments are CC-BY 3.0, recorded in TWELVE's `CREDITS.md`. The D-Word's end credits do not name them, though its cues use that bank. Raise this with the author.
+
+### The Weight of Heaven's mixing lessons (numbers are `ai-film/the-weight-of-heaven/LESSONS.md` rows)
+
+Mixing:
+- **Hierarchy is measured** [34]. The biggest event must measure biggest: the bell's stroke now sits 7 LU over the loudest line (it was 0.2 under). A bell needs its own partials: a 48 Hz hum alone reads as a gong and vanishes on a phone, so check a phone-band version too. Use one long pass of a choir, never a looped phrase.
+- **A model's drone comes out with a ruler** [50]. At each frequency, subtract the level the track holds for most of two seconds, high-pass what is left, lay a clean bed under it, and mute it where the design asks for silence.
+- **Removing a fault is not designing its absence** [58]. With the drone gone the valley had no low end; decide what the world sounds like without it.
+- **Quiet needs a floor** [67]. Hold a bed about 17 dB down rather than at zero; digital silence is heard as the sound switching off.
+- **A room-tone loop shorter than the scene is heard** [156]. Make room tone as noise shaped to the take's own spectrum.
+- **Lay a spiky sound by its peak, or tame it first** [253]. The armies' gear, set by its average level, came out 30 dB over; hold its knocks to 13 dB above its own level. Close each shot's made sound at its cut, in its own buffer.
+
+Joins and cuts:
+- **Check a join at the scale of a fault** [56]. Read levels in 5 ms steps, not 100 ms: that found a 20 ms hole, an 82 ms gap, a one-sample click and a notch inside a word. Fades laid end to end leave holes, so overlap them.
+- **Music does not wait for the picture** [57]. Never pause a cue when the film leaves a place and resume it from the same bar. Keep it on the film's clock and change its perspective, or cut it on its own breaths.
+- **A struck bell needs its first second** [59]. Cut 0.42 s after the blow, it stopped reading as a bell (91 % to 57 %). Hold a struck sound across the cut, then let it fall.
+- **Know where each cue ends** [191]. Write its last second in film time in the cut's notes as soon as it is laid.
+
+Sounds in company:
+- **A sound that passes alone can fail in company** [61]. The hoe and the child's steps together read as "a sword drawn". Test in the combination they play in, and lower the lesser one until both survive.
+- **A miss in the full mix does not say which layer is at fault** [62]. Test a sound on its own world's layers when another world's tail lies over it.
+- **What enters beside a sound changes what it is** [63]. The stroke read as a doorbell with the valley's air under it. Bringing the air in 0.8 s later and ducking the cathedral's air 6 dB gave the bell back.
+- **A short window of a sound is another sound** [84]. Two far bells in 2.3 s read as a doorbell; over ten seconds they read as church bells. Say which stretch was tested.
+
+Voices:
+- **A voice paragraph does not set pitch** [80]. Asked for a reedy tenor and a bass-baritone, the model gave two voices within a semitone. Measure pitch on every take.
+- **Measure voice continuity** [180]. Measure pitch phrase by phrase (librosa's `pyin`). Ask a model only as a same-speaker forced choice with a control pair.
+- **A slowed voice is another voice** [92]. Offer a time-stretch as a sample to hear. Clean a deep voice lightly or not at all.
+- **Check the finished mix with the speech model** [190]. Every line was right in its take, but in the mix Whisper heard "fall" as "full". Run `tools/hear.py` on every cut.
+
+Listening models:
+- **A listening model asked about a drone will find one** [85]. Ask what is heard, not whether a named thing is there, and settle it by measurement.
+- **The phrase can lose, not the sound** [254]. "Wind across an open plain" lost to "white noise hiss" while the model's own first words were "a gust of wind". Ask what it hears before asking it to choose. Test a single knock in its place as well as the row.
 
 ### Mistakes not to repeat
 

@@ -79,7 +79,7 @@ Images 84. MAGI-2: 10 each for the singing test and the Girl's part C5; 75 per 3
 
 ## Left open (`STATUS.md`)
 
-The film with the credits over the picture was never rendered (one command on `edit/cut_fallback.json`, about 2:37 with its black); take 4; the score's weak spots; the README is still the template and `design/SHOTS.md` empty; take 1's ring is on his right hand. The takes exist only in the ignored `out/takes/drafts/`, and which file the author entered is not recorded.
+The film with the credits over the picture was never rendered (one command on `edit/cut_fallback.json`, about 2:37 with its black); take 4; the score's weak spots; `design/SHOTS.md` is empty (the README was written on 5 December); take 1's ring is on his right hand. The takes exist only in the ignored `out/takes/drafts/`, and which file the author entered is not recorded.
 
 ## Mistakes not to repeat
 
