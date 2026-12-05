@@ -1,0 +1,18 @@
+[
+ {"name": "bowed_cymbal_s11", "model": "sfx", "seed": 11, "dur": 12,
+  "prompt": "A large crash cymbal bowed slowly with a double bass bow, an eerie sustained metallic singing tone that swells up slowly and rings on, shimmering inharmonic overtones, close recording in a quiet room."},
+ {"name": "bowed_vibes_s21", "model": "sfx", "seed": 21, "dur": 12,
+  "prompt": "A vibraphone bar bowed with a cello bow, one pure sustained glassy metallic tone that swells in slowly and hangs in the air, eerie and quiet, close recording in a quiet studio."},
+ {"name": "bowed_sheet_s31", "model": "sfx", "seed": 31, "dur": 12,
+  "prompt": "A thin steel sheet bowed slowly with a violin bow, a high eerie singing metallic drone with shifting inharmonic overtones, a slow swell, in a dark reverberant room."},
+ {"name": "fluoro_hum_s41", "model": "sfx", "seed": 41, "dur": 20,
+  "prompt": "The steady electrical hum and faint buzz of old fluorescent tube lights in an empty corridor at night, constant and unchanging, close."},
+ {"name": "winter_wind_s51", "model": "sfx", "seed": 51, "dur": 20,
+  "prompt": "Cold winter wind blowing softly outside a building at night, low gentle gusts brushing against windows, snow falling, distant and steady."},
+ {"name": "church_organ_drone_s61", "model": "music", "seed": 61, "dur": 20,
+  "prompt": "A distant church pipe organ holding one low soft sustained minor chord, dark and solemn, heard from far away at the back of a vast stone church, very slow, quiet, reverberant."},
+ {"name": "bowed_cymbal_s12", "model": "sfx", "seed": 12, "dur": 12,
+  "prompt": "A large crash cymbal bowed slowly with a double bass bow, an eerie sustained metallic singing tone that swells up slowly and rings on, shimmering inharmonic overtones, close recording in a quiet room."},
+ {"name": "bowed_vibes_s22", "model": "sfx", "seed": 22, "dur": 12,
+  "prompt": "A vibraphone bar bowed with a cello bow, one pure sustained glassy metallic tone that swells in slowly and hangs in the air, eerie and quiet, close recording in a quiet studio."}
+]

@@ -1,0 +1,68 @@
+{
+ "frames": 5975,
+ "seconds": 248.9583,
+ "picture": "cut v29, copied",
+ "theme": "audio/score/THEME_demo1.mp3",
+ "theme_played": "a semitone lower by speed (5.6 % slower): E major to E-flat major",
+ "theme_gain_under_a_voice_db": -23.1,
+ "comes_up_in_a_gap_db": 6.0,
+ "comes_up_where_something_is_seen_db": 13.0,
+ "song_out_of_cut_v29_check": {
+  "160-166 s": [
+   0.117,
+   -0.0001
+  ],
+  "202-204 s": [
+   0.983,
+   -0.0223
+  ],
+  "224-227 s": [
+   0.652,
+   -0.0079
+  ]
+ },
+ "versions": {
+  "a": {
+   "file": "out/review/film_v30a.mp4",
+   "theme_starts_at_s": 200.95,
+   "song_leaves_between_s": [
+    198.4,
+    201.0
+   ],
+   "theme_db_at_s": {
+    "156.0": null,
+    "170.0": null,
+    "203.0": -10.1,
+    "210.0": -23.1,
+    "216.0": -17.1,
+    "232.0": -23.1,
+    "244.5": -23.1,
+    "247.6": -10.7
+   },
+   "peak_dbfs": -1.89,
+   "sound_unchanged_before_s": 198.2,
+   "largest_difference_there": 2.9802322387695312e-08
+  },
+  "b": {
+   "file": "out/review/film_v30b.mp4",
+   "theme_starts_at_s": 153.6,
+   "song_leaves_between_s": [
+    150.0,
+    155.2
+   ],
+   "theme_db_at_s": {
+    "156.0": -10.3,
+    "170.0": -23.1,
+    "203.0": -10.1,
+    "210.0": -23.1,
+    "216.0": -17.1,
+    "232.0": -23.1,
+    "244.5": -23.1,
+    "247.6": -10.7
+   },
+   "peak_dbfs": -1.89,
+   "sound_unchanged_before_s": 149.8,
+   "largest_difference_there": 2.9802322387695312e-08
+  }
+ }
+}

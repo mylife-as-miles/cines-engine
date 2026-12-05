@@ -1,0 +1,175 @@
+{
+ "lines": [
+  {
+   "id": "C22_01",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Those were two films. The same engine makes other kinds of film.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Drawn in the kit: back outside the building from chapter 3. The AI Film door closes on the two posters. Two other doors light, Claude YouTube and Claude Blender, and the view goes in through them to a dark room with one big screen. (Why two doors: the film's folder is origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/, a Claude YouTube production made by driving Blender.)"
+  },
+  {
+   "id": "C22_02",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "The Prize That Became a Prison is a true-story documentary, built in Blender.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "On the big screen, a slow push on the 1920×1080 frame origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/checkin_hall/wide.jpg: one lit check-in desk in a dark hall, two grey statues. The film's title sits under the screen as naming text. Then the airport contact sheet slides in beside it: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/sheets/1_airport.jpg. Stills only: no video of this film is in git. Never in this chapter: the names or photographs of the real people, news footage, frames of the reference films."
+  },
+  {
+   "id": "C22_03",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "It isn't finished. Here's how you make one.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "Under the screen a progress strip stops short of its end: animatic v3.7 · 14:49 · 186 shots (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/edit/EDL_v3_7.md). Chapter 3's branch drawing comes back small: this film's branch line (tip 47a49e82, 30 Nov) has not joined main. Then a numbered clipboard like chapter 4's, with no step titles: one line ticks per step below."
+  },
+  {
+   "id": "C22_04",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Blender installs as a Python package, and runs with no window.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A Claude Code terminal. Typed: pip install bpy==5.3.0 (from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/setup_container.sh: Blender 5.3 as a Python package, about 300 MB, Python 3.13, plus MakeHuman's add-on MPFB 2). Then typed: ~/bpyenv/bin/python -I scenes/shoot.py -- checkin_hall wide out/stages/checkin_hall/wide.png --res 960x540 --spp 24 (the form given in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/HANDOFF.md). No application window opens: the frame simply appears on the screen beside the terminal."
+  },
+  {
+   "id": "C22_05",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Every scene is a Python script.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A code page scrolls: the head of origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/stages/detention_corridor.py, its paragraph in plain words on what the place is and what each camera shows, then build(cast=True). Beside it, the frame that file makes: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/detention_corridor/corridor.jpg. At the end of the line a .blend file drops out as the output (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/blend/ holds 13 .blend files, the cast and 12 of the 19 sets; \"The code is the source\", origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/blend/README.md). Counter: 64 Python files · 47,906 lines (the files in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/stages/ alone, which build the 19 sets)."
+  },
+  {
+   "id": "C22_06",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "The people are free MakeHuman bodies, finished as grey stone statues.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A slow pan along the 2400×820 line-up origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/cast_lineup_graded.jpg: the ten statues in a row, in rest pose. A code chip: person(name, gender, height_cm, age, hair), the short form of the function in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/noir-kit/cast.py (its full signature has more arguments: weight, muscle, proportions, location, facing). Do not show a real call from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/people.py: each one carries a real person's first name. Do not caption the figures with the real people's names."
+  },
+  {
+   "id": "C22_07",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Osita chose statues, so the picture reads as reconstruction without a label.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/inspection_room/two_shot.jpg: three statues at a steel table. A drawn caption tag drifts toward the frame and is flicked away (the author's rule of 26 Nov, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/DECISIONS.md). Then origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/hongkong_street/wide.jpg: a wet street where every sign is a blank glowing panel."
+  },
+  {
+   "id": "C22_08",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Props come from Tripo, which turns text into 3D models, after Osita's go.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/TRIPO_PACKAGE.md as a document, cropped to four things: one prop's prompt (prompt 9, the luggage trolley, a standard prop), the settings line (hd · v3.1 · PBR · delight on · 20,000 faces), its cost (30 credits), and the author's \"Proceed\". Keep off screen the file's settings block and the suitcase rows: they carry a real person's first name. Then what came back, lit by the film, the 2560×1440 frame origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/inspection_room/handbags.jpg: the three handbags, the only colour in the frame. The handbags are hero props (4K textures, 40,000 faces, 40 credits each), so do not set the 20,000 chip beside them. Counter: 26 props · 830 credits (Tripo's price-list figure, which the file calls reference credits; it is not a bill)."
+  },
+  {
+   "id": "C22_09",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Single objects work. A check-in desk came back as loose parts.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Drawn in the kit (no picture of the failed model is in the research set): a check-in desk drops onto the floor and falls apart into separate pieces; beside it, a queue post with no belt. A tally from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/TRIPO_PACKAGE.md: 22 good · 2 usable with care · 2 misses."
+  },
+  {
+   "id": "C22_10",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "So rooms are built in code: one module per set, cameras included.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The desk, rebuilt in code, stands in its set: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/boards/latest_checkin_hall.jpg, one set seen by four of its cameras. Then a camera as one line of data, the real one from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/stages/detention_corridor.py: \"corridor\": dict(loc=(0.0, -2.6, 1.36), aim=(0.0, 13.0, 1.36), lens=28, focus=\"fx_corridor\", fstop=8.0, ...). Keep two things off screen: the check-in file's own camera lines, and any list of the stage names. Each carries a real person's first name."
+  },
+  {
+   "id": "C22_11",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Blender's Cycles engine renders a still in one to three minutes, on Claude's four cores.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Chapter 4's small machine, with its empty graphics slot. A frame clears from noise (drawn over the 1280×720 raw frame origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/raw/detention_corridor/corridor.png; no in-progress renders exist) while a clock runs. Not the check-in wide here: that frame is 1920×1080 and would not match the chip. Settings chip: Cycles · CPU · 1280×720 · 64 samples (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/HANDOFF.md, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/noir-kit/setkit.py). Then the grade, added afterwards by one ffmpeg filter chain (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/shoot.py), as a wipe on the same frame from origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/raw/detention_corridor/corridor.png to origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/detention_corridor/corridor.jpg."
+  },
+  {
+   "id": "C22_12",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Claude and Codex, OpenAI's coding agent, built the sets. A fresh agent scored each one.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Three desks: two Claude Code terminals and one terminal titled Codex (no logos), with three mailbox files between them: claude.md, codex.md, lead.md (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/coordination/). One header flies across, the example in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/coordination/README.md: ### 2026-11-27 03:10 UTC · REQUEST C3 · to CLAUDE · critique. A fourth kit face, the critic, holds a card of eight rows: composition, lighting, materials, set dressing, grounding and scale, cast, story read, technical; bar 7.5, nothing under 6 (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/agent_loop/stage_loop.js). Read any mailbox passage before showing it: some quote the case in detail."
+  },
+  {
+   "id": "C22_13",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Nineteen sets, seventy saved critiques. Not one passed.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "A chart: one unlabelled score line per set climbs, then flattens under a dashed bar at 7.5 (the table in research/05 §2.10, from the JSON files in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/coordination/critiques/ and origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/agent_loop/). The highest point lights, 7.0 (detention_corridor, 27 Nov), then falls to 5.75 on its next critique (28 Nov, a different critic session). No count on screen: the voice says it."
+  },
+  {
+   "id": "C22_14",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "On day three, Osita said: I don't want this thing to be still pictures.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Stills in a row, each with the same slow push: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/sheets/3_arrest.jpg cut into its frames. The row of 28 November in origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/DECISIONS.md lights (\"The author rejects still plates with 2D pushes\"; show that clause only: other rows of the file name the real people). The pushes stop. An empty director's chair turns away from the screen."
+  },
+  {
+   "id": "C22_15",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Osita had picked two reference films, and asked Claude to watch them. Claude measured both.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "One line of origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/REFERENCE_DECISION.md comes up as a document line, the author's question as typed: \"Pls watch those my reference videos and give me a decision.\" Crop to that line. The file's heading and table name the two reference films and their maker, and its decision section names the real people: keep them off screen. Then two blank grey film strips, each with a ruler laid along it (both films were measured shot by shot). Frames of the reference films are never shown, and neither film is named on screen."
+  },
+  {
+   "id": "C22_16",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "In one, the figure stays still in fourteen of sixteen sampled 3D shots. Only the camera moves.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "One of the two strips opens into sixteen numbered grey placeholders with no picture in them. Fourteen of the sixteen tick. Then a kit diagram, seen from above: a posed figure stays still while a camera icon slides along a dotted path past it."
+  },
+  {
+   "id": "C22_17",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "So the statues stay posed, the camera moves, and only a few moments are animated.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The same dotted camera path laid over a real set, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/frames/graded/checkin_hall/wide.jpg, with a slow push on the still standing in for the move (no rendered move is in git). Then the animated beats of origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/GPU_PACKAGE_2.md as small drawn icons, no words: typing hands, rain, dust in a corridor, bags on a belt, a door shutting. A code chip: one camera key per frame (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/scenes/anim_moves/moves.py)."
+  },
+  {
+   "id": "C22_18",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Those shots rendered on rented graphics cards: just under five hundred Higgsfield credits, tests included.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The small machine's empty graphics slot: a rented card slides in from outside the building. A credit meter adds three runs: 120.41 (setup and three two-second test shots) + 257.52 (16 shots, 2,500 frames) + 118.69 (17 shots, 2,726 frames) = 496.62 (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/PRODUCTION_PLAN_ANIMATION.md, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/GPU_PACKAGE_2.md, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/GPU_PACKAGE_3.md). Beside it, the author's ceiling: 300 to 500 credits."
+  },
+  {
+   "id": "C22_19",
+   "chapter": 22,
+   "chapter_title": "A documentary built in Blender",
+   "text": "Copy this: measure your reference first. Show a moving minute before you polish a still.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "The pin icon from chapter 2. On the desk, two things, no words: a ruler lying along the strip of blank placeholders, and a one-minute strip of film with a play mark, set down in front of the stack of sets."
+  }
+ ]
+}

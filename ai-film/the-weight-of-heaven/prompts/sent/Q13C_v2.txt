@@ -1,0 +1,59 @@
+# AUTEUR VIDEO PROMPT
+## THE WEIGHT OF HEAVEN — Q13C · THE TREATY HOUSE, THE HALL · THE GLOVED HAND
+References: @Image 1 — first frame: the shard on the last sheet, the lamp beside it
+Reference mode · 5 s · 1 shot · 2.35:1 · photoreal live action · no speech · no music
+
+## SCENE INTENT
+A woman in white gloves picks up a broken piece of grey rock from a sheet of paper on the floor and takes it away with her. One held shot.
+
+## GLOBAL LOCKS
+Character identity — one hand only is seen: a woman's left hand in a thin white cloth dress glove, close-fitting, a seam along each finger; her wrist is in the white cuff of a long white coat sleeve. No bare skin, no face and no body are in the frame.
+Wardrobe override — none.
+Location / environment continuity — exactly @Image 1 from the first frame to the last: one pale sheet of paper on dark stone paving, a piece of grey rock lying on the sheet, a brass oil lamp alight at the right edge of the frame, other pale sheets soft beyond. The sheet, the lamp and the paving do not change place.
+Props and temporal state — the rock is hard stone, smaller than her hand and as tall as her hand is wide. It leaves the paper the size and the height it has in @Image 1. When it has been lifted away, the sheet is left where it was, with the fine grey dust that lay around the rock still on it.
+
+## MOVIE COLOR
+Exactly as @Image 1: pale paper and grey rock in soft cool daylight, the lamp's small warm light from the right, the paving dark. The white glove is lit by the same two lights: cool from above, warm from the right; the flame stays the brightest thing in the frame.
+Influences, each with its purpose — Denis Villeneuve, Arrival: a hand and one small object, large in the frame, and held. James Cameron: real weight; the rock is heavy in the hand.
+Camera package — ARRI Alexa 65, large format, spherical prime, fine grain, shallow focus on the rock. The camera is planted and does not move.
+
+## VOICE DNA (immutable)
+No voice.
+
+## AUDIO DESIGN
+Lamp hiss. Cloth on stone; stone leaving paper. Quiet room.
+
+## FIRST-FRAME ANCHOR
+The shot opens exactly on @Image 1, the same framing. At the first frame no hand is in the frame.
+
+## SHOT-BY-SHOT BREAKDOWN
+### SHOT 1
+[TIME] 0.0–5.0 s
+[CAM] the view of @Image 1: close, 50 mm, from a forearm's height above the floor, looking down at the sheet; shallow focus on the rock; the camera holds still.
+[BLOCK] Exactly as @Image 1. The hand comes in from the top left of the frame, above the rock.
+[ACT] For the first half second nothing moves but the flame. Then, from the top left of the frame, her left hand in a white glove comes down, slowly, and stops on the top of the rock, a hand's breadth above the paper; the palm never comes lower. The fingers close over its far side and the thumb under its near edge; the near face of the rock, with its pale vein, stays in view under the fingers. By 2.4 s she has it. She lifts it back the way the hand came, slowly, with its weight; by 4.2 s glove and rock have left the frame. To the end the frame holds the sheet, the dust where the rock lay, and the lamp.
+[DIALOGUE] / V.O. none.
+[SFX] lamp hiss; cloth on stone; a small grate of stone on paper as it lifts.
+[STATE OUT] The sheet without the rock; the lamp.
+
+## PERFORMANCE ARC
+The hand takes the rock without haste and without hesitation, and is gone.
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+One shot: the gloved hand takes what the bare hand touched.
+
+## PHYSICS LOCKS
+Normal speed and real weight. Five fingers, one hand. The rock is rigid stone: as tall in the glove as on the paper. The paper does not lift with it. The flame is small and steady.
+
+## AUDIO LOCKS
+No speech and no voice of any kind. No narration. No music or singing.
+
+## CONTINUITY LOCKS
+[POSITIVE] the first frame is @Image 1 · the sheet and the lamp where @Image 1 has them · one hand in a white glove, from the top left, a white cuff at the wrist · the rock as tall under the glove as in @Image 1 · the frame without the rock from 4.2 s to the end
+[NEGATIVE] a second hand · bare skin · a face or a body in the frame · the palm pressed down to the paper · the paper lifted or moved · camera movement · captions or legible lettering · a voice
+
+## GENERATION PRIORITY ORDER
+1. The first frame is @Image 1  2. One gloved hand closes on the rock, lifts it and carries it out of the frame the way it came; the rock keeps its height  3. The sheet and the lamp stay  4. No voice, no music
+
+## FINAL STATE
+The sheet without the rock, the lamp beside it, as in the last second of the shot.

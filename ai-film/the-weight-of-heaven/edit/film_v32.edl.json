@@ -1,0 +1,262 @@
+{
+ "frames": 7564,
+ "seconds": 315.1667,
+ "is": "cut v31 (frames 0 to 6913), then Q14's five shots, each whole",
+ "shots_added": [
+  {
+   "name": "the fleet comes down",
+   "file": "out/edits/Q14B_t1_clear.mp4",
+   "frames": 154,
+   "starts_at_s": 288.083
+  },
+  {
+   "name": "the ports",
+   "file": "out/edits/Q14A_t1_cloud.mp4",
+   "frames": 130,
+   "starts_at_s": 294.5
+  },
+  {
+   "name": "the signal",
+   "file": "out/edits/Q14E_t1_lamp.mp4",
+   "frames": 130,
+   "starts_at_s": 299.917
+  },
+  {
+   "name": "the gunners at the port",
+   "file": "out/takes/Q14C_t1.mp4",
+   "frames": 106,
+   "starts_at_s": 305.333
+  },
+  {
+   "name": "the armies look up",
+   "file": "out/takes/Q14D_t1.mp4",
+   "frames": 130,
+   "starts_at_s": 309.75
+  }
+ ],
+ "made_sound": [
+  {
+   "what": "the wind on the plain",
+   "at_s": 0.0,
+   "seconds": 6.42,
+   "peak_dbfs": -20.9
+  },
+  {
+   "what": "the armies, a mass of gear, far",
+   "at_s": 0.0,
+   "seconds": 6.42,
+   "peak_dbfs": -19.3
+  },
+  {
+   "what": "the fleet's timber, far and low",
+   "at_s": 0.9,
+   "seconds": 8.75,
+   "peak_dbfs": -25.0
+  },
+  {
+   "what": "the wind at altitude",
+   "at_s": 6.42,
+   "seconds": 5.42,
+   "peak_dbfs": -22.1
+  },
+  {
+   "what": "the hull's timber, close",
+   "at_s": 6.57,
+   "seconds": 5.2,
+   "peak_dbfs": -21.0
+  },
+  {
+   "what": "lid 1",
+   "at_s": 7.26,
+   "seconds": 1.13,
+   "peak_dbfs": -11.0
+  },
+  {
+   "what": "lid 2",
+   "at_s": 7.68,
+   "seconds": 1.23,
+   "peak_dbfs": -11.9
+  },
+  {
+   "what": "lid 3",
+   "at_s": 8.14,
+   "seconds": 1.16,
+   "peak_dbfs": -12.8
+  },
+  {
+   "what": "lid 4",
+   "at_s": 8.51,
+   "seconds": 1.13,
+   "peak_dbfs": -13.7
+  },
+  {
+   "what": "lid 5",
+   "at_s": 8.8,
+   "seconds": 1.17,
+   "peak_dbfs": -14.6
+  },
+  {
+   "what": "lid 6",
+   "at_s": 9.18,
+   "seconds": 1.19,
+   "peak_dbfs": -15.5
+  },
+  {
+   "what": "lid 7",
+   "at_s": 9.51,
+   "seconds": 1.15,
+   "peak_dbfs": -16.4
+  },
+  {
+   "what": "lid 8",
+   "at_s": 9.84,
+   "seconds": 1.16,
+   "peak_dbfs": -17.3
+  },
+  {
+   "what": "lid 9",
+   "at_s": 10.3,
+   "seconds": 1.21,
+   "peak_dbfs": -18.2
+  },
+  {
+   "what": "lid 10",
+   "at_s": 10.72,
+   "seconds": 1.18,
+   "peak_dbfs": -19.1
+  },
+  {
+   "what": "the wind at altitude, on deck",
+   "at_s": 11.83,
+   "seconds": 5.42,
+   "peak_dbfs": -20.7
+  },
+  {
+   "what": "cloth, his hand rising",
+   "at_s": 12.92,
+   "seconds": 1.05,
+   "peak_dbfs": -31.0
+  },
+  {
+   "what": "cloth, his hand rising",
+   "at_s": 15.06,
+   "seconds": 1.05,
+   "peak_dbfs": -31.0
+  },
+  {
+   "what": "chalk, stroke 1 (the take's own sound)",
+   "at_s": 13.83,
+   "seconds": 0.58,
+   "peak_dbfs": -12.4
+  },
+  {
+   "what": "chalk, stroke 2 (the take's own sound)",
+   "at_s": 15.71,
+   "seconds": 0.62,
+   "peak_dbfs": -15.3
+  },
+  {
+   "what": "the wind, heard through the port",
+   "at_s": 17.25,
+   "seconds": 4.42,
+   "peak_dbfs": -25.6
+  },
+  {
+   "what": "timber, the deck",
+   "at_s": 17.6,
+   "seconds": 1.9,
+   "peak_dbfs": -25.6
+  },
+  {
+   "what": "cloth, he leans",
+   "at_s": 17.92,
+   "seconds": 1.05,
+   "peak_dbfs": -28.0
+  },
+  {
+   "what": "rope, straining",
+   "at_s": 19.02,
+   "seconds": 1.8,
+   "peak_dbfs": -24.0
+  },
+  {
+   "what": "timber, the deck",
+   "at_s": 20.38,
+   "seconds": 1.3,
+   "peak_dbfs": -28.8
+  },
+  {
+   "what": "the wind on the plain",
+   "at_s": 21.67,
+   "seconds": 5.42,
+   "peak_dbfs": -21.5
+  },
+  {
+   "what": "the hull overhead, deep",
+   "at_s": 21.92,
+   "seconds": 5.17,
+   "peak_dbfs": -19.0
+  },
+  {
+   "what": "the rank's gear as they look up",
+   "at_s": 22.6,
+   "seconds": 3.6,
+   "peak_dbfs": -12.9
+  },
+  {
+   "what": "the banner",
+   "at_s": 23.97,
+   "seconds": 1.5,
+   "peak_dbfs": -30.0
+  }
+ ],
+ "strings": {
+  "gain_db_through_the_scene": [
+   -10.1,
+   -7.1
+  ],
+  "come_up_over_s": [
+   287.58,
+   293.58
+  ],
+  "go_out_over_s": [
+   313.57,
+   315.12
+  ]
+ },
+ "versions": {
+  "a": {
+   "file": "out/review/film_v32a.mp4",
+   "peak_dbfs": -1.89,
+   "same_as_cut_v31_before_s": 286.48,
+   "largest_difference_there": 0.0,
+   "level_dbfs": {
+    "the hand, before the cut": -27.8,
+    "the fleet comes down": -23.6,
+    "the ports": -19.8,
+    "the signal": -20.8,
+    "the gunners at the port": -20.7,
+    "the armies look up": -20.1
+   }
+  },
+  "b": {
+   "file": "out/review/film_v32b.mp4",
+   "peak_dbfs": -1.89,
+   "same_as_cut_v31_before_s": 286.48,
+   "largest_difference_there": 0.0,
+   "level_dbfs": {
+    "the hand, before the cut": -23.4,
+    "the fleet comes down": -20.7,
+    "the ports": -19.3,
+    "the signal": -18.3,
+    "the gunners at the port": -19.7,
+    "the armies look up": -20.5
+   }
+  }
+ },
+ "scene": {
+  "file": "out/review/Q14_scene.mp4",
+  "starts_at_film_s": 283.042,
+  "seconds": 32.12
+ }
+}

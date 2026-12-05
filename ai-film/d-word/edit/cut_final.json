@@ -1,0 +1,194 @@
+{
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "target_lufs": -16.0,
+ "parts": [
+  {
+   "kind": "video",
+   "id": "intro",
+   "candidates": [
+    "out/intro/D-WORD_intro_v5_original.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K01",
+   "candidates": [
+    "out/takes/K01_cel.mp4"
+   ],
+   "note": "K01_cel_v2.mp4 (the chatter fix) goes first here once its check is recorded as passed in prompts/K01_another-miserable-day.md or tools/fix_k01_chatter.py; not recorded on 2 Dec 06:55, so K01_cel.mp4"
+  },
+  {
+   "kind": "video",
+   "id": "K02",
+   "candidates": [
+    "out/takes/K02_cel_v3.mp4",
+    "out/takes/K02_cel_v2.mp4",
+    "out/takes/K02_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K03",
+   "candidates": [
+    "out/takes/K03_cel_v3.mp4",
+    "out/takes/K03_cel_v2.mp4",
+    "out/takes/K03_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K04",
+   "candidates": [
+    "out/takes/K04_cel_v3.mp4",
+    "out/takes/K04_cel_v2.mp4",
+    "out/takes/K04_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K05",
+   "candidates": [
+    "out/takes/K05_cel_v3.mp4",
+    "out/takes/K05_cel_v2.mp4",
+    "out/takes/K05_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K06",
+   "candidates": [
+    "out/takes/K06_cel_v3.mp4",
+    "out/takes/K06_cel_v2.mp4",
+    "out/takes/K06_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K07",
+   "candidates": [
+    "out/takes/K07_cel_v3.mp4",
+    "out/takes/K07_cel_v2.mp4",
+    "out/takes/K07_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K08",
+   "candidates": [
+    "out/takes/K08_cel_v3.mp4",
+    "out/takes/K08_cel_v2.mp4",
+    "out/takes/K08_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K09",
+   "candidates": [
+    "out/takes/K09_cel_v3.mp4",
+    "out/takes/K09_cel_v2.mp4",
+    "out/takes/K09_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K10",
+   "candidates": [
+    "out/takes/K10_cel_v3.mp4",
+    "out/takes/K10_cel_v2.mp4",
+    "out/takes/K10_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K11",
+   "candidates": [
+    "out/takes/K11_cel_v3.mp4",
+    "out/takes/K11_cel_v2.mp4",
+    "out/takes/K11_cel.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K12",
+   "candidates": [
+    "out/takes/K12_cel_v3.mp4",
+    "out/takes/K12_cel_v2.mp4",
+    "out/takes/K12_cel.mp4",
+    "out/takes/K12_cel_v1.mp4"
+   ]
+  },
+  {
+   "kind": "video",
+   "id": "K13",
+   "candidates": [
+    "out/takes/K13_cel_v3.mp4",
+    "out/takes/K13_cel_v2.mp4",
+    "out/takes/K13_cel.mp4"
+   ],
+   "status": "pending"
+  },
+  {
+   "kind": "video",
+   "id": "K14",
+   "candidates": [
+    "out/takes/K14_cel_v3.mp4",
+    "out/takes/K14_cel_v2.mp4",
+    "out/takes/K14_cel.mp4"
+   ],
+   "note": "set status to ready when the author's take 14 is in and checked; the preview black below then drops out and cue B starts at K14 + 19.0 s",
+   "status": "pending"
+  },
+  {
+   "kind": "black",
+   "id": "black",
+   "dur": 4.04,
+   "only_if_missing": "K14",
+   "full_music": true,
+   "note": "preview only: the cut to black and the music's way in while take 14 is missing"
+  },
+  {
+   "kind": "video",
+   "id": "credits",
+   "candidates": [
+    "out/credits/D-WORD_end_credits.mp4"
+   ],
+   "full_music": true,
+   "note": "title card 0-4 s, the roll 4-74 s (tools/make_end_credits.py)"
+  }
+ ],
+ "stings": "audio/stings/placements.json",
+ "score": [
+  {
+   "file": "audio/score/cueA_somewhere-to-be.wav",
+   "part": "K08",
+   "at": 26.0,
+   "cut_at_end_of": "K12",
+   "note": "rises from nothing under the end of take 8; cut by take 13's alarm (here by the cut to black)"
+  },
+  {
+   "file": "audio/score/cueB_ending-and-credits.wav",
+   "part": "credits",
+   "at": -11.04,
+   "not_before_part": "black",
+   "fade_in": 2.0,
+   "note": "file 11.04 s on the first frame of the title card; with take 14 in (30.04 s) the cue starts at K14 + 19.0 s, its first note under 'I don't know.'"
+  }
+ ],
+ "duck": {
+  "speech_db": -25,
+  "between_db": -17,
+  "full_gain_db": 2.0,
+  "ramp_s": 1.2,
+  "hold_gap_s": 2.5,
+  "note": "dB under the score's full level; full level = the cue files (-18 LUFS) + 2 dB, only over the black, title and credits"
+ },
+ "sting_overrides": {
+  "K07": {
+   "play_s": 1.5,
+   "fade_out": 0.5,
+   "note": "ends 0.2 s before Karen's 'Any questions?' at K08 + 0.6 s (Whisper-checked); the placement's 2.3 s ran 0.57 s into it"
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "frames": 6914,
+ "seconds": 288.0833,
+ "is": "cut v29 (frames 0 to 5974), then Q13 take A, take B and take C, each whole",
+ "take_gain_db": {
+  "A": -2.67,
+  "B": -4.68,
+  "C": 0.0
+ },
+ "theme_gain_under_a_voice_db": -23.1,
+ "versions": {
+  "a": {
+   "file": "out/review/film_v31a.mp4",
+   "theme_starts_at_s": 200.95,
+   "song_leaves_between_s": [
+    198.4,
+    201.0
+   ],
+   "peak_dbfs": -1.89,
+   "same_as_cut_v30_before_s": 245.36,
+   "largest_difference_there": 1.18974980978237e-07,
+   "theme_db_at_s": {
+    "249.3": -20.1,
+    "255.0": -23.1,
+    "259.7": -10.1,
+    "265.7": -23.1,
+    "272.0": -23.1,
+    "281.7": -10.1,
+    "285.5": -10.1,
+    "287.8": -33.3
+   }
+  },
+  "b": {
+   "file": "out/review/film_v31b.mp4",
+   "theme_starts_at_s": 153.6,
+   "song_leaves_between_s": [
+    150.0,
+    155.2
+   ],
+   "peak_dbfs": -1.89,
+   "same_as_cut_v30_before_s": 245.36,
+   "largest_difference_there": 1.1897100193891674e-07,
+   "theme_db_at_s": {
+    "249.3": -20.1,
+    "255.0": -23.1,
+    "259.7": -10.1,
+    "265.7": -23.1,
+    "272.0": -23.1,
+    "281.7": -10.1,
+    "285.5": -10.1,
+    "287.8": -33.3
+   }
+  }
+ },
+ "shots_added": [
+  {
+   "name": "Karst: \"A truce.\" \"No hand raised against anyone who comes down unarmed, until the harvest is in.\"",
+   "starts_at_s": 248.958,
+   "frames": 221
+  },
+  {
+   "name": "the new sheet: its seals and the empty place",
+   "starts_at_s": 258.167,
+   "frames": 72
+  },
+  {
+   "name": "Karst: \"Ten.\" \"The eleventh is in the courtyard, handing out spears.\"",
+   "starts_at_s": 261.167,
+   "frames": 188
+  },
+  {
+   "name": "Serath: \"Give me time.\" \"I will put it to the Council.\"",
+   "starts_at_s": 269.0,
+   "frames": 135
+  },
+  {
+   "name": "Karst: \"We gave you time once.\" \"You are still spending it.\"",
+   "starts_at_s": 274.625,
+   "frames": 121
+  },
+  {
+   "name": "Serath, silent",
+   "starts_at_s": 279.667,
+   "frames": 81
+  },
+  {
+   "name": "her gloved hand takes the shard",
+   "starts_at_s": 283.042,
+   "frames": 121
+  }
+ ],
+ "spoken_at_s": [
+  [
+   250.06,
+   251.11
+  ],
+  [
+   252.86,
+   257.21
+  ],
+  [
+   262.06,
+   262.46
+  ],
+  [
+   264.81,
+   267.51
+  ],
+  [
+   270.45,
+   271.15
+  ],
+  [
+   272.65,
+   273.95
+  ],
+  [
+   275.7,
+   276.95
+  ],
+  [
+   278.2,
+   279.4
+  ]
+ ],
+ "scene": {
+  "file": "out/review/Q13_scene.mp4",
+  "frames": 1019,
+  "starts_at_film_s": 245.625
+ },
+ "scene_other_version": {
+  "file": "out/review/Q13_scene_alt.mp4",
+  "frames": 1007,
+  "seals_framed_from": [
+   150.0,
+   95.0,
+   850.0,
+   399.8
+  ],
+  "frames_of_take_B_left_out": [
+   129,
+   141
+  ],
+  "spoken_at_s": [
+   [
+    250.06,
+    251.11
+   ],
+   [
+    252.86,
+    257.21
+   ],
+   [
+    262.06,
+    262.46
+   ],
+   [
+    264.81,
+    267.51
+   ],
+   [
+    270.45,
+    271.15
+   ],
+   [
+    272.65,
+    273.95
+   ],
+   [
+    275.2,
+    276.45
+   ],
+   [
+    277.7,
+    278.9
+   ]
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "model": "lyria-3.5",
+ "prompt": "A 30-second theme song for an adult animated sitcom set in a corporate office in Hell. Upbeat big-band swing at about 120 BPM: brass section hits, swing drums, walking upright bass, piano stabs. A cheeky, confident male lead vocal with clear diction, every word intelligible, and a group of voices shouting the title. Sung exactly as written, in this order and at these times:\n[0:00-0:03] Ron's on the phone,\n[0:03-0:05] Chaz is laughing on his own,\n[0:05-0:09] Stan's the boss with a heart of stone,\n[0:09-0:11] Karen's on the case,\n[0:11-0:12] Gary pulls a face,\n[0:12-0:15] Piper strikes a pose,\n[0:15-0:20] Nine to five forever, that's how eternity goes!\n[0:20-0:22] (group shout) The D-Word!\n[0:22-0:30] Instrumental brass button, building, ending on one big final brass hit at 0:29 with a short ring-out.\nTotal length 30 seconds. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[0.0:] Ron's on the phone,\n[3.0:] Chaz is laughing on his own,\n[5.0:] Stan's the boss with a heart of stone,\n[9.0:] Karen's on the case,\n[11.0:] Gary pulls a face,\n[12.0:] Piper strikes a pose,\n[[B1]]\n[15.0:] Nine to five forever, that's how eternity goes!\n[20.0:] (group shout) The D-Word!\n[[C2]]"
+}

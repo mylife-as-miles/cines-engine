@@ -1,0 +1,318 @@
+{
+ "lid": {
+  "prompt": "Close-up foley: a heavy wooden hatch on iron hinges swung open, an iron latch thrown and one deep wooden thump as the lid stops. A single hit, dry, outdoors.",
+  "asked_seconds": 2.0,
+  "seed": 201,
+  "model": "Stable Audio 3.0 Small SFX, local (audio.cpp, CPU)",
+  "kept_seconds": 1.2,
+  "gain_db": 4.48,
+  "ear_model": {
+   "asked": "a heavy wooden hatch or door thudding open",
+   "against": [
+    "a gunshot",
+    "a metal clang",
+    "a footstep",
+    "a drum hit"
+   ],
+   "pass": true,
+   "result": "strong (z +3.5, 100% of the choice)",
+   "sounds_like": [
+    "a box lid closing (z +3.9)",
+    "a door slam (z +3.2)",
+    "a body falling on the ground (z +2.9)",
+    "an old typewriter (z +2.8)"
+   ],
+   "describe": "1.20 s short swell (attack 217 ms, decays in 212 ms). Sounds most like: a box lid closing (z +3.8), a door slam (z +3.1), a body falling on the ground (z +2.8) [clear reading]. Other readings: an old typewriter (keyboard, z +2.7). AudioSet: Door 0.31, Knock 0.14, Slam 0.11. peak -1.0 dBFS, -16.1 LUFS, brightness 2.2 kHz, bandwidth 20.5 kHz, noise floor -90 dBFS, mono."
+  },
+  "takes_tried": [
+   {
+    "seed": 201,
+    "pass": true,
+    "result": "strong (z +3.5, 100% of the choice)",
+    "sounds_like": [
+     "a box lid closing (z +3.9)",
+     "a door slam (z +3.2)",
+     "a body falling on the ground (z +2.9)"
+    ],
+    "raw_peak_dbfs": -5.49,
+    "raw_clipped_samples": 0
+   },
+   {
+    "seed": 202,
+    "pass": true,
+    "result": "strong (z +3.2, 99% of the choice)",
+    "sounds_like": [
+     "a box lid closing (z +4.0)",
+     "a door slam (z +3.3)",
+     "a microwave beep (z +2.8)"
+    ],
+    "raw_peak_dbfs": -6.66,
+    "raw_clipped_samples": 0
+   },
+   {
+    "seed": 203,
+    "pass": true,
+    "result": "clear margin (z +2.9, 83% of the choice)",
+    "sounds_like": [
+     "a door slam (z +3.4)",
+     "a punchy impact hit (z +3.1)",
+     "a body falling on the ground (z +2.8)"
+    ],
+    "raw_peak_dbfs": -3.74,
+    "raw_clipped_samples": 0
+   },
+   {
+    "seed": 204,
+    "pass": true,
+    "result": "clear margin (z +2.9, 75% of the choice)",
+    "sounds_like": [
+     "a box lid closing (z +3.5)",
+     "a door slam (z +3.4)",
+     "a punchy impact hit (z +3.1)"
+    ],
+    "raw_peak_dbfs": -5.31,
+    "raw_clipped_samples": 0
+   }
+  ]
+ },
+ "hull": {
+  "prompt": "A huge old wooden ship's hull under strain: slow, deep, long creaks and groans of massive oak timbers, low and heavy, close, no water, no voices.",
+  "asked_seconds": 8.0,
+  "seed": 211,
+  "model": "Stable Audio 3.0 Small SFX, local (audio.cpp, CPU)",
+  "kept_seconds": 7.0,
+  "gain_db": 8.71,
+  "ear_model": {
+   "asked": "a large wooden ship creaking",
+   "against": [
+    "a door creaking",
+    "wind blowing",
+    "thunder",
+    "an engine"
+   ],
+   "pass": true,
+   "result": "strong (z +3.4, 97% of the choice)",
+   "sounds_like": [
+    "a wood creak (z +3.4)",
+    "a balloon squeak (z +3.3)",
+    "a creaking door (z +3.0)",
+    "a rubber stretch (z +2.8)"
+   ],
+   "describe": "7.00 s busy, 4.1 onsets/s (attack 210 ms, decays in 254 ms). Sounds most like: a wood creak (z +3.4), a balloon squeak (z +3.3), a creaking door (z +3.0) [clear reading]. AudioSet tagger unsure (Mechanisms 0.14, Knock 0.08, Coin (dropping) 0.07). peak -1.0 dBFS, -17.3 LUFS, brightness 1.7 kHz, bandwidth 16.3 kHz, noise floor -48 dBFS, mono."
+  },
+  "takes_tried": [
+   {
+    "seed": 211,
+    "pass": true,
+    "result": "strong (z +3.4, 97% of the choice)",
+    "sounds_like": [
+     "a wood creak (z +3.4)",
+     "a balloon squeak (z +3.3)",
+     "a creaking door (z +3.0)"
+    ],
+    "raw_peak_dbfs": -9.81,
+    "raw_clipped_samples": 0
+   },
+   {
+    "seed": 212,
+    "pass": true,
+    "result": "strong (z +3.0, 90% of the choice)",
+    "sounds_like": [
+     "a balloon squeak (z +3.1)",
+     "a creaking door (z +3.0)",
+     "a wood creak (z +2.9)"
+    ],
+    "raw_peak_dbfs": -5.8,
+    "raw_clipped_samples": 0
+   },
+   {
+    "seed": 213,
+    "pass": true,
+    "result": "strong (z +3.0, 96% of the choice)",
+    "sounds_like": [
+     "a balloon squeak (z +3.1)",
+     "a wood creak (z +3.1)",
+     "a plastic object falling on a table (z +2.9)"
+    ],
+    "raw_peak_dbfs": -5.9,
+    "raw_clipped_samples": 0
+   }
+  ]
+ },
+ "chalk": {
+  "made_by": "earshot's design from words (computed, no model; MIT)",
+  "words": "one short stroke of chalk on a slate blackboard, a dry scrape",
+  "seed": 1,
+  "kept_seconds": 0.4,
+  "gain_db": 2.43,
+  "ear_model": {
+   "asked": "chalk scraping on a blackboard",
+   "against": [
+    "a pencil writing on paper",
+    "a zipper",
+    "a match being struck",
+    "sandpaper on wood"
+   ],
+   "pass": false,
+   "result": "lost to 'sandpaper on wood' (85% against 14%; z +3.1)",
+   "sounds_like": [
+    "a saw cutting wood (z +2.7)",
+    "scissors cutting (z +2.7)",
+    "a record scratch (z +2.6)",
+    "an old typewriter (z +2.5)"
+   ],
+   "describe": "0.40 s busy, 12.5 onsets/s (attack 296 ms, decays in 81 ms). Sounds most like: a saw cutting wood (z +2.7), scissors cutting (z +2.6), a record scratch (z +2.6) [plausible reading]. Other readings: an old typewriter (keyboard, z +2.5), digging in soil (nature, z +2.4). AudioSet tagger unsure (Scrape 0.08, Crackle 0.06). peak -1.0 dBFS, -14.4 LUFS, brightness 4.7 kHz, bandwidth 20.5 kHz, mono."
+  },
+  "also_tried": [
+   "Stable Audio, 'one short firm stroke of chalk drawn across a slate blackboard', four seeds: each heard as a zipper (78 to 98 % of the choice)",
+   "Stable Audio, 'writing on a chalkboard with a piece of chalk', two seeds: as a whole, chalk stands high among everything the ear model knows (z +4.0, +3.8) but loses to 'a pencil writing on paper' or 'sandpaper on wood'; single strokes cut from it lose to sandpaper (z +1.6 to +2.3)",
+   "computed here, band-limited noise with a catch-and-slip roughness, four settings: each heard as a match being struck or a zipper",
+   "earshot's own design from the words above, three seeds: each heard as sandpaper on wood (80 to 96 %), chalk second (4 to 18 %, z +2.8 to +2.9). The best of these is kept",
+   "for comparison only, the video take's own sound at its second stroke: passes as chalk (94 % of the choice). Not used: the author prefers effects made here"
+  ]
+ },
+ "gear": {
+  "prompt": "A rank of soldiers shifting their weight where they stand: leather straps creaking, iron buckles and wooden spear shafts knocking softly, cloth, many men, outdoors, quiet, no voices.",
+  "asked_seconds": 6.0,
+  "seed": 231,
+  "model": "Stable Audio 3.0 Small SFX, local (audio.cpp, CPU)",
+  "kept_seconds": 5.0,
+  "gain_db": 4.26,
+  "ear_model": {
+   "asked": "people shifting in leather and metal gear",
+   "against": [
+    "footsteps on gravel",
+    "coins jingling",
+    "wind blowing",
+    "horses walking"
+   ],
+   "pass": true,
+   "result": "clear margin (z +2.8, 99% of the choice)",
+   "sounds_like": [
+    "footsteps on wood (z +2.9)",
+    "cloth rustling (z +2.7)",
+    "a body falling on the ground (z +2.5)",
+    "a box lid closing (z +2.5)"
+   ],
+   "describe": "5.00 s busy, 4.0 onsets/s (attack 106 ms, decays in 39 ms). Sounds most like: footsteps on wood (z +2.8), cloth rustling (z +2.7), a body falling on the ground (z +2.5) [plausible reading]. Other readings: a small animal running through grass (nature, z +2.1). AudioSet tagger unsure (Walk, footsteps 0.10, Tap 0.06). peak -1.0 dBFS, -31.9 LUFS, brightness 3.5 kHz, bandwidth 20.5 kHz, noise floor -63 dBFS, mono."
+  },
+  "takes_tried": [
+   {
+    "seed": 231,
+    "pass": true,
+    "result": "clear margin (z +2.8, 99% of the choice)",
+    "sounds_like": [
+     "footsteps on wood (z +2.9)",
+     "cloth rustling (z +2.7)",
+     "a body falling on the ground (z +2.5)"
+    ],
+    "raw_peak_dbfs": -5.32,
+    "raw_clipped_samples": 0
+   },
+   {
+    "seed": 232,
+    "pass": true,
+    "result": "clear margin (z +1.6, 81% of the choice)",
+    "sounds_like": [
+     "footsteps on wood (z +3.3)",
+     "a box lid closing (z +2.6)",
+     "a kick drum (z +2.5)"
+    ],
+    "raw_peak_dbfs": -4.08,
+    "raw_clipped_samples": 0
+   },
+   {
+    "seed": 233,
+    "pass": true,
+    "result": "clear margin (z +1.9, 95% of the choice)",
+    "sounds_like": [
+     "footsteps on wood (z +3.6)",
+     "a box lid closing (z +3.2)",
+     "a body falling on the ground (z +2.7)"
+    ],
+    "raw_peak_dbfs": -1.02,
+    "raw_clipped_samples": 0
+   }
+  ]
+ },
+ "lid_b": {
+  "prompt": "Close-up foley: a heavy wooden hatch on iron hinges swung open, an iron latch thrown and one deep wooden thump as the lid stops. A single hit, dry, outdoors.",
+  "asked_seconds": 2.0,
+  "seed": 202,
+  "model": "Stable Audio 3.0 Small SFX, local (audio.cpp, CPU)",
+  "kept_seconds": 1.2,
+  "gain_db": 5.63,
+  "ear_model": {
+   "asked": "a heavy wooden hatch or door thudding open",
+   "against": [
+    "a gunshot",
+    "a metal clang",
+    "a footstep",
+    "a drum hit"
+   ],
+   "pass": true,
+   "result": "strong (z +3.2, 99% of the choice)",
+   "sounds_like": [
+    "a box lid closing (z +4.0)",
+    "a door slam (z +3.3)",
+    "a microwave beep (z +2.8)",
+    "a drawer closing (z +2.8)"
+   ],
+   "describe": "1.20 s short swell (attack 208 ms, decays in 224 ms). Sounds most like: a box lid closing (z +3.9), a door slam (z +3.2), a microwave beep (z +2.7) [clear reading]. AudioSet: Knock 0.44, Door 0.34, Slam 0.12. peak -1.0 dBFS, -16.8 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -65 dBFS, mono."
+  },
+  "takes_tried": [
+   {
+    "seed": 202,
+    "pass": true,
+    "result": "strong (z +3.2, 99% of the choice)",
+    "sounds_like": [
+     "a box lid closing (z +4.0)",
+     "a door slam (z +3.3)",
+     "a microwave beep (z +2.8)"
+    ],
+    "raw_peak_dbfs": -6.66,
+    "raw_clipped_samples": 0
+   }
+  ]
+ },
+ "lid_c": {
+  "prompt": "Close-up foley: a heavy wooden hatch on iron hinges swung open, an iron latch thrown and one deep wooden thump as the lid stops. A single hit, dry, outdoors.",
+  "asked_seconds": 2.0,
+  "seed": 204,
+  "model": "Stable Audio 3.0 Small SFX, local (audio.cpp, CPU)",
+  "kept_seconds": 1.2,
+  "gain_db": 4.31,
+  "ear_model": {
+   "asked": "a heavy wooden hatch or door thudding open",
+   "against": [
+    "a gunshot",
+    "a metal clang",
+    "a footstep",
+    "a drum hit"
+   ],
+   "pass": true,
+   "result": "clear margin (z +2.9, 75% of the choice)",
+   "sounds_like": [
+    "a box lid closing (z +3.5)",
+    "a door slam (z +3.4)",
+    "a punchy impact hit (z +3.1)",
+    "a body falling on the ground (z +2.7)"
+   ],
+   "describe": "1.20 s short transient (attack 10 ms, decays in 160 ms). Sounds most like: a box lid closing (z +3.5), a door slam (z +3.3), a punchy impact hit (z +3.0) [clear reading]. Other readings: a microwave beep (everyday, z +2.6), a single mechanical keyboard key press (keyboard, z +2.3). AudioSet: Knock 0.51, Door 0.47, Slam 0.12. peak -1.0 dBFS, -18.1 LUFS, brightness 1.9 kHz, bandwidth 20.5 kHz, noise floor -90 dBFS, mono."
+  },
+  "takes_tried": [
+   {
+    "seed": 204,
+    "pass": true,
+    "result": "clear margin (z +2.9, 75% of the choice)",
+    "sounds_like": [
+     "a box lid closing (z +3.5)",
+     "a door slam (z +3.4)",
+     "a punchy impact hit (z +3.1)"
+    ],
+    "raw_peak_dbfs": -5.31,
+    "raw_clipped_samples": 0
+   }
+  ]
+ }
+}

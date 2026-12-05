@@ -1,0 +1,303 @@
+# THE WEIGHT OF HEAVEN — ENVIRONMENT REFERENCE PROMPT
+
+## THE PORTS: A SHIP OF THE LINE HANGING AT DUSK, ITS GUNPORTS SHUT (shot plate, the first frame of the shot)
+
+Create one photorealistic frame of a feature film: a huge white wooden ship that flies, hanging in the air at dusk under a ceiling of cloud, seen from far below and to one side on a long lens, every gunport along its side shut.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+---
+
+# REFERENCE IMAGES
+
+@Image 1 — the ship, a model photograph on a grey studio backdrop. Use it only for the ship's design: its hull, its church, its tower and spire, its banner, its signal post, its row of gunports. Do not copy the backdrop, the shadow on the floor, the even light or the viewpoint: draw this ship in the air, lit by the dusk, seen from below. In @Image 1 every gunport stands open with a gun in it; in the new picture every gunport is shut and no gun is seen.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+The open air above the basalt plain, under the cloud that Orison floats in
+
+COUNTRY / REGION:
+The sky of an invented world: a floating kingdom above, a black volcanic plain far below. This frame holds only air, cloud and ships.
+
+SETTING:
+high open air at dusk, under a low ceiling of cloud
+
+TIME PERIOD:
+Year 800 of the Ascension. Pre-industrial: timber, slate, brass, iron, cloth. No electricity, no electric light, no engines.
+
+SOCIAL / ECONOMIC CHARACTER:
+The fleet of a kingdom that has not fought for eight hundred years: its warships are built like its churches.
+
+OVERALL FEEL:
+Vast, slow, silent. A cathedral hanging in the air.
+
+The location should feel like a place that existed before the camera arrived.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+A photograph taken from the ground, a mile below the ship and well off to one side, through a very long lens, looking up at it at a shallow angle. The ground is not in the frame. No horizon is in the frame.
+
+The near ship:
+
+- one ship, exactly the design of @Image 1: a long hull of white-painted planks with a deep rounded belly and a straight keel; on its deck a long white timber church with a grey slate roof and a row of tall pointed windows; at the front of the church a square white tower with a slate spire and a long plain white banner; at the bow a short white bowsprit and a white signal post carrying a brass arrow-shaped arm and a brass lantern, the lantern dark
+- it hangs level in the air, bow to the left, and fills the frame from side to side: its bowsprit reaches almost to the left edge and its stern runs out of the right edge
+- we see it from below and from its side: its whole near side, and under it the curve of its belly down to the keel; its deck is hidden by the hull; the church wall, the tower and the spire rise above the rail, and the top of the spire runs out of the top of the frame
+- one row of square gunports runs along its near side below the rail, evenly spaced, about a dozen in view. EVERY PORT IS SHUT: each is closed by a square lid of dark weathered wood, flush with the white planks, with two iron hinge straps on its top edge. No port is open. No gun is seen
+- nobody is seen on it. It has no sails, wings, balloon, engine, smoke or light. It touches nothing: there is open air all round it and under its whole keel
+
+Beyond it:
+
+- three more ships of the same design, far off, higher in the frame and to the left, each much smaller than the near one and pale in the haze, bows to the left; the farthest is only a shape
+- behind everything, the underside of the cloud: a low ceiling of heavy cloud filling the frame from edge to edge
+
+There is no ground, no sea, no water, no bird and no person in the frame.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- country
+- building age
+- social class
+- function
+- climate
+
+Specify:
+
+WALLS:
+The ship's side: white-painted timber planking, weathered. The church on its deck: white timber walls with tall pointed windows.
+
+CEILING:
+Open-air: the underside of the cloud.
+
+FLOOR:
+None in the frame.
+
+WINDOWS:
+The church's tall pointed windows, dark.
+
+DOORS:
+The gunports: square, each shut by a lid of dark weathered wood.
+
+TRIM / MOULDING:
+A white rail along the deck; a slate spire.
+
+FIXTURES:
+The signal post at the bow with its brass arm and its dark brass lantern.
+
+Architectural details should feel ordinary and regionally credible.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, photorealistic materials.
+
+For this location:
+
+- white-painted oak planking, the paint thin and weathered, seams and nail heads showing, grey streaks under the rail
+- dark weathered wood for the gunport lids; dark iron hinges
+- grey slate on the church roof and spire
+- dull brass on the signal post
+- heavy cloud: grey-brown above, amber underneath
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- the near ship, with every gunport shut
+- three far ships of the same design
+
+SECONDARY LIVED-IN DETAILS:
+
+- weather stains down the planking
+- the banner hanging nearly still
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props unless specifically requested.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+LIGHT ABOVE, HEAVY BELOW — COOL, MUTED.
+
+Permanent THE WEIGHT OF HEAVEN palette:
+
+- marble #E9E6DE (never pure white)
+- cloud #AEB4B8
+- slate #4B5258
+- rock dust #8A857B
+- basalt #141517 (dark, never pure black)
+
+Accents, each belonging to one thing only: dusk amber #D98A3D (the underside of the cloud at dusk, and its light on the bellies of the ships).
+
+For this environment specifically:
+
+DOMINANT:
+dusk amber #D98A3D, dim and dusty, in the cloud
+
+SECONDARY:
+slate #4B5258 in the shade of the ships and at the top of the frame
+
+ACCENT:
+the ships' marble white #E9E6DE, warm where the dusk reaches it and cool where it does not
+
+NEUTRALS:
+grey-brown cloud; dark weathered wood
+
+The palette should be FELT rather than displayed: muted, whites holding their detail.
+
+Never neon.
+
+Never saturated.
+
+Never generic teal-and-orange cinema grading: the cold side is slate grey, not blue.
+
+---
+
+# LIGHTING DESIGN
+
+AMBER FROM BELOW, COLD FROM ABOVE.
+
+Primary motivated source:
+
+the last daylight, coming in level under the cloud from the left of the frame and reflected up from the cloud's own underside: warm, low, soft. It lies on the belly of each hull and along its lower planks.
+
+Secondary motivated source:
+
+the grey of the cloud above: cold, soft, shadowless. The rail, the church, the tower and the roofs are in it.
+
+Maintain:
+
+- every hull warm underneath and cold on top, the change between them gradual, half-way up the side
+- the near ship about a stop under the sky behind it; the gunport lids dark but readable
+- strong separation of near and far by haze: the near ship sharp, each far ship a step paler and lower in contrast
+- gentle highlight roll-off; believable exposure, as a large-format film camera exposed for the sky
+
+No sun disc. No blue sky. No beams or shafts of light. No light on board any ship.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+ARRI Alexa 65, large format, on the ground on a heavy tripod, looking up at a shallow angle
+
+ASPECT RATIO:
+21:9
+
+ANAMORPHIC CHARACTER:
+none: spherical
+
+LENS CHARACTER:
+a very long lens, 300 mm: the ship flattened by distance, its lines nearly level, no wide-angle distortion; the near ship in focus, the far ships softened by haze
+
+A frame from a feature film photographed with restraint: exposed for the sky, low in contrast in the distance, fine grain. Not a matte painting, not concept art, not a game render, not a model photograph.
+
+---
+
+# COMPOSITION
+
+One frame of a film, made to be held on screen: not a master reference.
+
+- the near hull is one long level shape across the whole frame, its row of gunport lids a level line of dark squares about two fifths of the way down the frame
+- the tower and spire stand left of centre and run out of the top
+- below the keel, the bottom fifth of the frame is open amber cloud and haze: air, nothing else
+- the three far ships sit in the upper left, above the near ship's bow, small
+
+Scale: the ship is as long as a cathedral and hangs a mile up; each gunport lid is the size of a door.
+
+---
+
+# ATMOSPHERE
+
+Heavy, still air at the end of a day. Dust and haze in it, amber. Depth is told in layers of haze: the near ship clear, each thing behind it a step paler, the farthest almost lost. Nothing moves fast here. It is silent and very large.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Regionally credible.
+
+Lived-in.
+
+Understated.
+
+No impossible reflections.
+
+No floating props.
+
+No excessive depth-of-field blur that hides the ship.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- the ship's design, exactly as @Image 1
+- the state of its gunports: all shut
+- the light: warm underneath, cold on top
+- the camera: far below and to the side, long lens, bow to the left
+
+Future generations should be able to reproduce this exact frame.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- an open gunport, a gun, a cannon muzzle
+- people
+- sails, wings, balloons, propellers, engines
+- water, sea, waves, a shoreline, the ground
+- a grey studio backdrop, a floor, a shadow on a floor
+- a model or miniature look, a toy look
+- glossy architectural visualization
+- extreme HDR
+- oversaturation
+- neon
+- fisheye or wide-angle distortion
+- dramatic concept-art composition
+- glow, beams, god rays, visible light shafts
+- lens flare, bloom, halation
+- a sun disc, open blue sky
+- readable text, lettering, numbers, words on the banner
+- electric light, modern objects
+- fire, smoke, explosions
+- fantasy-game styling, magic effects
+- teal-and-orange grading

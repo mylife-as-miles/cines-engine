@@ -1,0 +1,148 @@
+{
+ "lines": [
+  {
+   "id": "C26_01",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "The last of the six studios is Motion Graphics.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The row of six door icons; five are already lit from the chapters before. The Motion Graphics door lights last."
+  },
+  {
+   "id": "C26_02",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "It makes the words on the picture: labels, captions, data cards, end cards and small print.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/sheet_template_modes.jpg, the template's five modes, each lighting as it is named: supers (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/supers_3.png), captions (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/subs_3.png), the title card (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/title_3.png), the end card (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/endcard_3.png), the notice card (/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/notice_3.png). Placeholder copy only."
+  },
+  {
+   "id": "C26_03",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Honestly, on the main line it's one README, plus a method in the handbook.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Behind the door, a near-empty room: one sheet of paper on the floor (motion-graphics/README.md, its first line \"Motion Graphics\" readable). The handbook (MK.book) opens at its page beside it (.claude/skills/cines-engine/references/motion-graphics.md, 106 lines)."
+  },
+  {
+   "id": "C26_04",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "That method was learned from one eighty-four-second ad, which isn't in the repository.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "MK.withheld (frosted padlock card): \"one ad · 84 s\". No frame, logo or name of the ad (note 4)."
+  },
+  {
+   "id": "C26_05",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "One plan file holds every word and every timing.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A JSON page builds line by line, the shape of .claude/skills/cines-engine/references/motion-graphics.md's example plan: \"fps\": 24, \"total\": 84.375, one super with its in and out. Two arrows leave it: one to a graphics page, one to the mix."
+  },
+  {
+   "id": "C26_06",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Voice first: captions are timed from the measured speech, and a label lands with its word.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A take's waveform; a bracket marks where speech starts and stops (chip: speech span, .claude/skills/cines-engine/references/motion-graphics.md line 30). A caption bar snaps to the bracket, not to the line's slot. Then a super (the template's \"Representative flowline\" chip from /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/composite_supers_subs_on_gradient.png) lands on the waveform at the word \"flowline\"."
+  },
+  {
+   "id": "C26_07",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "A web page draws any frame at any moment, on a see-through background.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A code line from the template: window.draw(mode, t). A time slider scrubs: the supers on a checkerboard (transparency) jump to each moment, back and forth (from /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/clip/supers_0-2s_alpha.mov)."
+  },
+  {
+   "id": "C26_08",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "The renderer keeps it see-through, and it's laid over the footage, frame for frame.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Typed: node scripts/canvas_render.js ... (.claude/skills/cines-engine/references/motion-graphics.md), then ffmpeg ... overlay=format=auto:eof_action=pass,split[c][s] (the line from .claude/skills/cines-engine/references/motion-graphics.md, shortened). The checkerboard clip slides onto colour: /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/clip/supers_0-2s_over_colour.mp4. The split forks into two files: _subtitled and _clean."
+  },
+  {
+   "id": "C26_09",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Every number on screen carries its source. A notice card goes out exactly as approved.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A data card (drawn in the template's style) with a number and, under it, a small source line (.claude/skills/cines-engine/references/motion-graphics.md line 73; placeholder words, not the ad's). Then /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/notice_3.png: a cursor tap from the empty chair approves it, and a padlock locks the wording."
+  },
+  {
+   "id": "C26_10",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "One lesson from that ad: an upscaler rewrote the text on screen.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Big type: 1,000 ppm. A drawn upscaler box passes over it; it comes out 1.000 ppn (the handbook's own example, .claude/skills/cines-engine/references/ai-film.md line 103). The two wrong characters flash."
+  },
+  {
+   "id": "C26_11",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "So upscale first, and put the words on last.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Two layers stack in order: the picture goes through the upscaler alone, then the text layer drops on top, crisp: 1,000 ppm."
+  },
+  {
+   "id": "C26_12",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "So far, its only use is the Blender documentary's graphics, on a branch.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Chapter 3's branch drawing, small: one side branch that has not joined main. On it, /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/prize_route_leg1_5s.png (the route graphic only: CHICAGO, HONG KONG, 9 DAYS). Nothing else from that film."
+  },
+  {
+   "id": "C26_13",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Eight fresh reviewers scored eight reels. The best got seven point seven; the bar was eight point five.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Eight small Claude Code windows in a row, each seeing only its own reel. A line of scores rises under a dashed bar at 8.5: 6.4 · 7.0 · 7.5 · 7.2 · 7.2 · 7.7 · 7.5 · 7.3 (reels 2 to 9, origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/reviews/GFX_REVIEW_01.md; show the numbers only). The 7.7 lights. No reel passes."
+  },
+  {
+   "id": "C26_14",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "To make your own: write the plan, record the voice, and time the captions from it.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook page ticks its first rows: plan · voice · captions from speech."
+  },
+  {
+   "id": "C26_15",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Draw each frame from the plan, and check it at phone size over the real footage.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Next rows tick: draw(mode, t) · phone-size check. Beside the page, /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/motion-graphics/stills/composite_supers_subs_on_gradient.png shrinks to a phone outline and stays readable."
+  },
+  {
+   "id": "C26_16",
+   "chapter": 26,
+   "chapter_title": "Motion graphics",
+   "text": "Copy this: upscale first, words last.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Upscale first. Words last.\" over the crisp 1,000 ppm."
+  }
+ ]
+}

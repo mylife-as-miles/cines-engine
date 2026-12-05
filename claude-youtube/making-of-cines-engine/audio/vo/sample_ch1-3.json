@@ -1,0 +1,266 @@
+{
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "C01_01",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "Two films, one film-maker, and Claude.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The two films side by side as posters on the wall of the kit's flat-cartoon studio: The Weight of Heaven (art: ai-film/the-weight-of-heaven/refs/ENV_E01_cathedral.jpg) and THE D-WORD (art: ai-film/d-word/refs/X01_title-art.png)."
+  },
+  {
+   "id": "C01_02",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "Osita Miles wrote both stories.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The screenplay's title page (ai-film/the-weight-of-heaven/design/source/The_Weight_of_Heaven_Screenplay_Draft3.pdf, \"Written by Osita Miles\") slides in."
+  },
+  {
+   "id": "C01_03",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "Claude wrote the prompts, built the tools, and did the cleaning, mixing and checking.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Beside it, the D-Word treatment's logline (ai-film/d-word/design/TREATMENT.md); then a desk of real working files: a prompt (ai-film/d-word/prompts/K05_whats-funny.md), a fix script (ai-film/d-word/tools/fix_k10.py), a mix lane view."
+  },
+  {
+   "id": "C01_04",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "The first is live action, made in six days.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Under the first poster, counters roll up: 36 takes \u00b7 489 s of video \u00b7 about $102 on fal \u00b7 about 267 Higgsfield credits quoted. (Not \"six days\": the voice says it.)"
+  },
+  {
+   "id": "C01_05",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "Some scenes work. The film is on hold.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "The council plays (ai-film/the-weight-of-heaven/out/takes/Q05_t1.mp4, picture only), then a pause icon settles over the frame."
+  },
+  {
+   "id": "C01_06",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "The second is a cartoon comedy, made in twenty-nine hours.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Under the second poster: 14 takes in CapCut on free credits \u00b7 174 Higgsfield credits \u00b7 runs 8:44."
+  },
+  {
+   "id": "C01_07",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "It's finished.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "The D-Word's last hold, Stan typing, at 7:26 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4."
+  },
+  {
+   "id": "C01_08",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "Here's the twist.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Kit: a desk with a laptop, the film playing on it."
+  },
+  {
+   "id": "C01_09",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "Claude can't watch a film or hear a song the way you do.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "On the laptop, the moving film turns into what Claude actually gets: a grid of stills and a flat waveform. No sound icon."
+  },
+  {
+   "id": "C01_10",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "So we gave it eyes, ears and a handbook.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "Three things drop onto the desk: a contact sheet of the D-Word (made with .claude/skills/cines-engine/scripts/contact_sheet.py), a pair of headphones marked earshot, and a book marked cines-engine."
+  },
+  {
+   "id": "C01_11",
+   "chapter": 1,
+   "chapter_title": "The hook",
+   "text": "Here's how all three work, and how to build your own.",
+   "pause_after": 1.0,
+   "speed": 1.0,
+   "screen": "The camera of the drawing pulls back: the desk sits inside a small building with six doors (chapter 3's set)."
+  },
+  {
+   "id": "C02_01",
+   "chapter": 2,
+   "chapter_title": "What you'll get",
+   "text": "First, the engine, and a recipe to build one.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Chapter card (the times are estimates on the narration clock; recompute them from the rendered narration): 1:10 What cines-engine is; 2:15 Build your own; 3:36 The Weight of Heaven: the story; 4:25 Look and camera; 5:34 References; 6:32 The auteur prompt; 7:31 Generating the takes; 8:27 Edit, grade and sound; 9:15 The D-Word: the story; 10:04 A 2D look, and the references; 11:04 Takes in CapCut; 11:46 The free clean-up; 12:52 Sound for the D-Word; 14:03 The voice experiment; 14:49 How Claude listens and makes sound; 16:04 Skills, agents and reviews; 16:52 Where it falls short; 17:27 Cost, and what we'd keep. The first group (3-4) lights."
+  },
+  {
+   "id": "C02_02",
+   "chapter": 2,
+   "chapter_title": "What you'll get",
+   "text": "Then the live-action film, from script to the day we stopped.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The chapter card: the Weight of Heaven group (5-10) lights."
+  },
+  {
+   "id": "C02_03",
+   "chapter": 2,
+   "chapter_title": "What you'll get",
+   "text": "Then the cartoon, from script to final mix.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The D-Word group (11-16) lights."
+  },
+  {
+   "id": "C02_04",
+   "chapter": 2,
+   "chapter_title": "What you'll get",
+   "text": "Then the sound, the reviews, and where it all falls short.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Chapters 17-20 light."
+  },
+  {
+   "id": "C02_05",
+   "chapter": 2,
+   "chapter_title": "What you'll get",
+   "text": "Each step ends with one thing worth copying.",
+   "pause_after": 1.0,
+   "speed": 1.0,
+   "screen": "A small pin icon (no text) appears beside every chapter: it returns at each chapter's last line."
+  },
+  {
+   "id": "C03_01",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "cines-engine is one repository: a single folder, kept in git, that holds every film.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The repository drawn as a building. Up its side runs a strip of 1,803 commit ticks, 5 Nov to 3 Dec 2026."
+  },
+  {
+   "id": "C03_02",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Inside are six studios, one for each kind of video.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Six doors, named as in the root README: Claude Film \u00b7 Claude Game \u00b7 Claude YouTube \u00b7 Motion Graphics \u00b7 AI Film \u00b7 Claude Blender."
+  },
+  {
+   "id": "C03_03",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Films drawn in code live behind one door. Films made with video models, behind another.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The Claude Film door opens on a frame of One Too Many (claude-film/one-too-many/frames/S01_cast.jpg, from origin/main); the AI Film door opens on the D-Word at 0:58 of ai-film/d-word/out/cuts/D-WORD_final_v4_old-voices.mp4."
+  },
+  {
+   "id": "C03_04",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Each production gets its own folder, built the same way every time.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A folder opens: README.md \u00b7 design/DECISIONS.md \u00b7 tools/ \u00b7 audio/ \u00b7 out/ (greyed: kept out of git). The starter command is typed: python3 .claude/skills/cines-engine/scripts/new_production.py <studio> <slug> \"<Title>\"."
+  },
+  {
+   "id": "C03_05",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "A decisions file holds every choice the author settles, with its reason, so later sessions start from it.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "ai-film/d-word/design/DECISIONS.md opens: a two-column table, Decision | Choice. Rows scroll; the row where Stan becomes \"Level 9-B Manager\" (commit b25eff3e) is lit."
+  },
+  {
+   "id": "C03_06",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Each production also lives on its own branch.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A branch line leaves main carrying the-weight-of-heaven, twelve and d-word (branch ccr-0244e8fe-7z8rbw)."
+  },
+  {
+   "id": "C03_07",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "When the author says it's finished, it merges into the main line.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Merge commits land on main: 730a3bf6 Long Distance \u00b7 e2109e9f Seven Days of No \u00b7 2bbf429d Firstborn."
+  },
+  {
+   "id": "C03_08",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Then comes the step that makes it an engine: Claude writes down what that film taught.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "After each merge, its skill commit: 89b94b8d \"what Long Distance taught\" \u00b7 cf8ede1a \"what Seven Days of No taught\" \u00b7 ff28a26c \"what Firstborn ... taught\"."
+  },
+  {
+   "id": "C03_09",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "The handbook is a Claude Code skill.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The book opens on its contents: .claude/skills/cines-engine/SKILL.md (73 lines), .claude/skills/cines-engine/references/ (one per studio, plus sound.md, environment.md, research.md, external.md), .claude/skills/cines-engine/scripts/, .claude/skills/cines-engine/assets/ai-film/ (the author's templates)."
+  },
+  {
+   "id": "C03_10",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Claude loads it for any video job, even if nobody says its name.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "SKILL.md's description line, lit: \"...even if 'skill' or 'cines-engine' is never said\"."
+  },
+  {
+   "id": "C03_11",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "To use it, Osita simply asks for a film.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The first row of ai-film/d-word/design/DECISIONS.md: the author's brief of 1 Dec, \"We will be working on D Word: Employee of Eternity\"."
+  },
+  {
+   "id": "C03_12",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Claude restates the brief, starts the branch and folder, and asks only what it can't decide.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The new folder appears inside the AI Film door; a single question card goes to the author."
+  },
+  {
+   "id": "C03_13",
+   "chapter": 3,
+   "chapter_title": "What cines-engine is",
+   "text": "Copy this: the handbook only describes finished, accepted work.",
+   "pause_after": 1.0,
+   "speed": 0.92,
+   "screen": "The book goes back on a shelf beside thumbnails of the merged films (claude-youtube/*/thumbs/thumb_a.jpg on origin/main)."
+  }
+ ]
+}

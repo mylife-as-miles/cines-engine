@@ -1,0 +1,1540 @@
+WEBVTT
+
+00:00:04.470 --> 00:00:05.670
+Karen: Jesus Christ.
+
+00:00:06.070 --> 00:00:07.270
+Karen: That's depressing.
+
+00:00:09.000 --> 00:00:10.200
+Stan: I don't know.
+
+00:00:11.950 --> 00:00:16.140
+Two films, one film-maker, and Claude.
+
+00:00:16.230 --> 00:00:18.390
+Osita Miles wrote both stories.
+
+00:00:18.430 --> 00:00:20.630
+Claude wrote the prompts, built the tools,
+
+00:00:20.670 --> 00:00:23.250
+and did the cleaning, mixing and checking.
+
+00:00:23.290 --> 00:00:26.810
+The first is live action,
+made in six days.
+
+00:00:26.850 --> 00:00:29.610
+Some scenes work. The film is on hold.
+
+00:00:29.650 --> 00:00:34.290
+The second is a cartoon comedy,
+made in twenty-nine hours.
+
+00:00:34.330 --> 00:00:35.460
+It's finished.
+
+00:00:35.500 --> 00:00:37.500
+Here's the twist.
+
+00:00:37.540 --> 00:00:40.660
+Claude can't watch a film or
+hear a song the way you do.
+
+00:00:40.700 --> 00:00:44.380
+So we gave it eyes, ears and a handbook.
+
+00:00:44.420 --> 00:00:47.110
+Here's how all three work,
+and how to build your own.
+
+00:00:47.888 --> 00:00:51.088
+First, the engine, and
+a recipe to build one.
+
+00:00:51.128 --> 00:00:55.148
+Then the live-action film, from
+script to the day we stopped.
+
+00:00:55.188 --> 00:00:58.588
+Then the cartoon, from
+script to final mix.
+
+00:00:58.628 --> 00:01:01.588
+Then more kinds of film:
+a Blender documentary,
+
+00:01:01.628 --> 00:01:06.328
+a game trailer, shorts drawn
+in code, and a story series.
+
+00:01:06.368 --> 00:01:10.718
+Then motion graphics, and how to
+teach Claude a style from a video.
+
+00:01:10.758 --> 00:01:15.558
+Then the sound, the reviews,
+and where it all falls short.
+
+00:01:15.598 --> 00:01:18.368
+Each step ends with one
+thing worth copying.
+
+00:01:19.142 --> 00:01:25.542
+cines-engine is one repository: a single
+folder, kept in git, that holds every film.
+
+00:01:25.582 --> 00:01:30.102
+Inside are six studios, one
+for each kind of video.
+
+00:01:30.142 --> 00:01:32.742
+Films drawn in code live behind one door.
+
+00:01:32.782 --> 00:01:35.842
+Films made with video
+models, behind another.
+
+00:01:35.882 --> 00:01:39.512
+Each production gets its own folder,
+built the same way every time.
+
+00:01:39.552 --> 00:01:43.292
+A decisions file holds every
+choice the author settles,
+
+00:01:43.332 --> 00:01:46.632
+with its reason, so later
+sessions start from it.
+
+00:01:46.672 --> 00:01:49.632
+Each production also
+lives on its own branch.
+
+00:01:49.672 --> 00:01:53.532
+When the author says it's finished,
+it merges into the main line.
+
+00:01:53.572 --> 00:01:56.512
+Then comes the step that
+makes it an engine:
+
+00:01:56.552 --> 00:01:59.212
+Claude writes down what that film taught.
+
+00:01:59.252 --> 00:02:01.507
+The handbook is a Claude Code skill.
+
+00:02:01.547 --> 00:02:05.847
+Claude loads it for any video job,
+even if nobody says its name.
+
+00:02:05.887 --> 00:02:09.187
+To use it, Osita simply asks for a film.
+
+00:02:09.227 --> 00:02:12.047
+Claude restates the brief,
+starts the branch and folder,
+
+00:02:12.087 --> 00:02:14.647
+and asks only what it can't decide.
+
+00:02:14.687 --> 00:02:19.017
+Copy this: the handbook only
+describes finished, accepted work.
+
+00:02:19.797 --> 00:02:22.917
+Want your own? Here's the recipe.
+
+00:02:22.957 --> 00:02:29.317
+Start with one repository, sorted by kind
+of video, one folder per production.
+
+00:02:29.357 --> 00:02:33.817
+Write a skill whose description
+makes it load on any video request.
+
+00:02:33.857 --> 00:02:39.617
+Write one reference per studio, only
+from finished work, with exact commands.
+
+00:02:39.657 --> 00:02:41.772
+Ship a few small scripts with it.
+
+00:02:41.812 --> 00:02:45.972
+The most useful one turns a video
+into a single page of frames.
+
+00:02:46.012 --> 00:02:48.312
+That's how Claude looks at a film.
+
+00:02:48.352 --> 00:02:54.892
+Write the way of working down, in
+order: decide, look, build, check.
+
+00:02:54.932 --> 00:02:57.932
+Build the picture in
+code wherever you can.
+
+00:02:57.972 --> 00:03:02.252
+Seed every random number, so
+every frame repeats exactly.
+
+00:03:02.292 --> 00:03:05.322
+Install the sound tools,
+so Claude has ears.
+
+00:03:05.362 --> 00:03:10.282
+Connect the paid services, and keep
+every key out of the repository.
+
+00:03:10.322 --> 00:03:14.382
+Quote the cost first. Nothing paid
+runs without the author's go.
+
+00:03:14.422 --> 00:03:18.502
+Have fresh reviewers judge the
+work before the author sees it.
+
+00:03:18.542 --> 00:03:23.322
+Split big jobs across a team of
+agents, each owning its own files.
+
+00:03:23.362 --> 00:03:28.807
+And when a film is done, deliver it,
+document it, merge it, and teach the skill.
+
+00:03:28.847 --> 00:03:32.027
+Claude's machine is small: four cores,
+
+00:03:32.067 --> 00:03:35.447
+about fifteen gigabytes of
+memory, no graphics card.
+
+00:03:35.487 --> 00:03:40.737
+If you copy one step, copy the last. Every
+film should make the handbook better.
+
+00:03:41.503 --> 00:03:44.243
+Now the first film, The Weight of Heaven.
+
+00:03:44.283 --> 00:03:47.763
+A floating kingdom is sinking
+under its own weight.
+
+00:03:47.803 --> 00:03:52.303
+The admiral sent to save
+it brings it down instead.
+
+00:03:52.343 --> 00:03:55.843
+Osita wrote the screenplay
+and the visual bible.
+
+00:03:55.883 --> 00:04:00.063
+Claude broke the script into
+beats. A beat is one change.
+
+00:04:00.103 --> 00:04:03.283
+Then into shots, one paid generation each.
+
+00:04:03.323 --> 00:04:07.083
+At the bible's pace, the
+film ran fourteen minutes.
+
+00:04:07.123 --> 00:04:09.923
+Osita cut it to six minutes forty.
+
+00:04:09.963 --> 00:04:14.663
+Two paid rounds of one scene, staged
+just as written, came back wrong.
+
+00:04:14.703 --> 00:04:17.703
+Osita's note: remove what is not good.
+
+00:04:17.743 --> 00:04:21.323
+The screenplay may have them
+tripping, but remove that.
+
+00:04:21.363 --> 00:04:24.403
+Copy this: the screenplay is not law.
+
+00:04:24.443 --> 00:04:27.233
+Cut what won't work on screen
+before you pay for it.
+
+00:04:28.002 --> 00:04:33.642
+Osita's bible sets the look in four
+words: light above, heavy below.
+
+00:04:33.682 --> 00:04:37.222
+Each accent colour belongs
+to one thing only.
+
+00:04:37.262 --> 00:04:43.352
+For the camera, Osita chose Denis Villeneuve.
+For the storytelling, James Cameron.
+
+00:04:43.462 --> 00:04:46.702
+Borrow the method. Never copy a frame.
+
+00:04:46.742 --> 00:04:52.917
+From one, a small figure in a huge
+frame. From the other, real weight.
+
+00:04:52.957 --> 00:04:59.057
+Osita sent composition reels too. Since
+then, every shot names one composition.
+
+00:04:59.097 --> 00:05:03.557
+And every shot has a person in
+it, or a written reason why not.
+
+00:05:03.597 --> 00:05:07.837
+Midway, Osita asked: does this
+pass for a Villeneuve film?
+
+00:05:07.877 --> 00:05:10.177
+Three independent critics compared it with
+
+00:05:10.217 --> 00:05:13.017
+about two hundred and forty of his frames.
+
+00:05:13.057 --> 00:05:14.602
+All three said no.
+
+00:05:14.642 --> 00:05:16.922
+Their rules became the standard:
+
+00:05:16.962 --> 00:05:20.942
+one light plan per scene, and
+nobody looks into the lens.
+
+00:05:20.982 --> 00:05:26.762
+At the very end, Claude designed a
+wide: square on, centred, balanced.
+
+00:05:26.802 --> 00:05:28.962
+It passed every measurement.
+
+00:05:29.002 --> 00:05:31.182
+Osita said it looked like a toy.
+
+00:05:31.222 --> 00:05:34.102
+Nothing stood in front of anything.
+
+00:05:34.142 --> 00:05:40.797
+Copy this: depth before symmetry. A
+foreground, an angle, a person near the lens.
+
+00:05:41.565 --> 00:05:47.845
+Osita's order: references before
+video, and places before people.
+
+00:05:47.885 --> 00:05:49.845
+Locations took five rounds.
+
+00:05:49.885 --> 00:05:54.005
+Later rounds kept the winners
+attached, so every place agrees.
+
+00:05:54.045 --> 00:05:55.305
+There are no actors.
+
+00:05:55.345 --> 00:06:00.905
+So each character was first cast as
+an original person, in one still.
+
+00:06:00.945 --> 00:06:04.420
+Once Osita approved the
+face, it became a sheet.
+
+00:06:04.460 --> 00:06:10.680
+One candidate per image: Osita's rule,
+after Claude made a batch in pairs.
+
+00:06:10.720 --> 00:06:15.100
+A take gets at most eight
+images, in a stated order.
+
+00:06:15.140 --> 00:06:18.840
+And the model takes its light
+from the picture you attach.
+
+00:06:18.880 --> 00:06:22.500
+A flat green reference
+gave a flat green shot.
+
+00:06:22.540 --> 00:06:25.695
+So Claude relit references
+first, for free.
+
+00:06:25.735 --> 00:06:30.635
+For study, Claude read StillsLab,
+a library of film stills.
+
+00:06:30.675 --> 00:06:36.615
+Its terms forbid bulk copying, so none
+of its frames went into the repository.
+
+00:06:36.655 --> 00:06:40.075
+Copy this: whatever you attach comes back.
+
+00:06:40.115 --> 00:06:43.445
+Crop each reference to the
+one thing the shot needs.
+
+00:06:44.206 --> 00:06:49.866
+Every take is driven by Osita's own
+template: the auteur video prompt.
+
+00:06:49.906 --> 00:06:55.626
+Its first rule: no generic prose. Every
+line names this film's own things.
+
+00:06:55.666 --> 00:06:57.926
+It opens with what the scene does.
+
+00:06:57.966 --> 00:07:02.846
+Then locks: who each person is, what
+they wear, where everything stands.
+
+00:07:02.886 --> 00:07:08.696
+Each speaker's voice is one fixed paragraph,
+pasted unchanged into every prompt.
+
+00:07:08.736 --> 00:07:12.996
+Then every shot, second by
+second, down to how it ends.
+
+00:07:13.036 --> 00:07:16.496
+And last, the feeling the
+take must leave behind.
+
+00:07:16.536 --> 00:07:21.196
+Here's one as sent: a gloved hand
+lifts a stone off a sheet of paper.
+
+00:07:21.236 --> 00:07:25.316
+One image, five seconds. It
+came back right first time.
+
+00:07:25.356 --> 00:07:29.666
+But look at its last section. It
+describes a picture, not a feeling.
+
+00:07:29.706 --> 00:07:32.646
+That drift ran for thirty prompts.
+
+00:07:32.686 --> 00:07:37.406
+Then Osita pasted the template back and
+asked: are you still using my prompt?
+
+00:07:37.446 --> 00:07:41.776
+Copy this: check every prompt against
+the template, section by section.
+
+00:07:42.538 --> 00:07:46.298
+Nothing is generated
+before Osita has seen it.
+
+00:07:46.338 --> 00:07:48.358
+Claude builds a package: storyboard,
+
+00:07:48.398 --> 00:07:52.478
+images in order, exact
+prompt, settings and price.
+
+00:07:52.518 --> 00:07:58.918
+An independent reviewer reads it
+cold. Then Osita says go, or doesn't.
+
+00:07:58.958 --> 00:08:05.143
+One take each, at draft size. Osita
+ruled out paying for the top resolution.
+
+00:08:05.183 --> 00:08:10.403
+The early takes ran on Seedance, paid
+by the second: about twenty-two cents.
+
+00:08:10.443 --> 00:08:14.703
+Then, mid-film, the account
+answered: exhausted balance.
+
+00:08:14.743 --> 00:08:19.803
+Osita moved the work to Higgsfield, and
+asked to try a model called MAGI-2.
+
+00:08:19.843 --> 00:08:24.783
+It animates a still you've approved, and
+gives about twice the movement asked.
+
+00:08:24.823 --> 00:08:28.058
+One early take had a rough
+block-out video attached.
+
+00:08:28.098 --> 00:08:31.498
+The model copied its flat, centred frames.
+
+00:08:31.538 --> 00:08:36.238
+Osita: it's not cinematic.
+Only use image references.
+
+00:08:36.278 --> 00:08:38.398
+Copy this: try anything new alone,
+
+00:08:38.438 --> 00:08:41.348
+in a short take, before
+paying for the whole scene.
+
+00:08:42.127 --> 00:08:47.587
+Every cut is a script and an edit
+list, so any version can be rebuilt.
+
+00:08:47.627 --> 00:08:54.267
+Many fixes were free: a stray man painted
+out, a frozen cloud made to drift.
+
+00:08:54.307 --> 00:08:59.707
+The grade is three looks, built in code.
+No other film's frames were matched.
+
+00:08:59.747 --> 00:09:02.577
+The video model's own
+sound is only a guide.
+
+00:09:02.617 --> 00:09:07.117
+Osita asked for effects made
+locally, with Stable Audio.
+
+00:09:07.157 --> 00:09:10.397
+Claude made twenty-five, and
+checked them with an ear model.
+
+00:09:10.437 --> 00:09:15.757
+Its Lyria song and string theme aren't
+cleared, so you won't hear them here.
+
+00:09:15.797 --> 00:09:19.877
+Then the toy wide came back,
+and Osita paused the film.
+
+00:09:19.917 --> 00:09:24.297
+Osita said we'd continue it later.
+It waits at cut thirty-two.
+
+00:09:24.337 --> 00:09:27.342
+Copy this: edit before
+you pay for another take.
+
+00:09:28.121 --> 00:09:34.301
+The second film, The D-Word. Hell is an
+office, and nobody on Earth is dying.
+
+00:09:34.341 --> 00:09:41.361
+So the work stops, and Stan, the manager,
+finds out everyone has a life except him.
+
+00:09:41.401 --> 00:09:44.901
+Osita wrote the treatment and the
+screenplay, and sent the sheets.
+
+00:09:44.941 --> 00:09:49.281
+The treatment's aim: laugh at
+Stan before understanding him.
+
+00:09:49.321 --> 00:09:54.431
+And Hell stays bright. Stan is
+lonely in a world still having fun.
+
+00:09:54.471 --> 00:09:57.731
+On day one, Osita made Stan the boss.
+
+00:09:57.771 --> 00:10:01.751
+Osita's reason: he has
+authority, but he has no life.
+
+00:10:01.791 --> 00:10:06.791
+A line Claude proposes stays marked
+proposed until Osita says yes.
+
+00:10:06.831 --> 00:10:11.801
+Four never got a yes, so that
+scene plays as wordless chatter.
+
+00:10:11.841 --> 00:10:16.741
+Copy this: for every proposed line,
+write what happens if it's refused.
+
+00:10:17.510 --> 00:10:22.530
+This film is drawn, not
+shot: 2D cel animation.
+
+00:10:22.570 --> 00:10:27.850
+Osita stopped Claude early: no
+camera words. This is not 3D.
+
+00:10:27.890 --> 00:10:33.930
+So Claude rewrote the template in an
+animator's words. Same sections, same order.
+
+00:10:33.970 --> 00:10:38.510
+A shot is described by what
+fills the frame, not by a lens.
+
+00:10:38.550 --> 00:10:41.185
+One painted light plan for the whole film:
+
+00:10:41.225 --> 00:10:45.705
+cream ceiling light, lava
+glowing behind the windows.
+
+00:10:45.745 --> 00:10:51.085
+For study, Claude looked through nearly
+three thousand frames in StillsLab.
+
+00:10:51.125 --> 00:10:57.085
+Each pick says what it's for: a grin
+held too long, for Stan's forced laugh.
+
+00:10:57.125 --> 00:11:02.040
+Osita also connected FrameThrower, or,
+in their words, the flame throwers.
+
+00:11:02.080 --> 00:11:05.920
+It found an anime where
+Hell is a bureaucracy.
+
+00:11:05.960 --> 00:11:10.780
+None of these is ever attached. Only the
+film's own pictures go to the model.
+
+00:11:10.820 --> 00:11:13.100
+And once the model has drawn a place,
+
+00:11:13.140 --> 00:11:16.220
+its last frame becomes the
+next take's reference.
+
+00:11:16.260 --> 00:11:19.970
+Copy this: match what was
+drawn, not what was planned.
+
+00:11:20.731 --> 00:11:24.911
+Who pressed the button? For
+the story takes, Osita did.
+
+00:11:24.951 --> 00:11:30.531
+All fourteen were made in CapCut, on its
+free credits, from Claude's packages.
+
+00:11:30.571 --> 00:11:35.651
+Each take is one thirty-second
+generation with its own cuts inside,
+
+00:11:35.691 --> 00:11:37.651
+so a scene plays whole.
+
+00:11:37.691 --> 00:11:43.021
+A package holds the dialogue, word for word,
+and the images in their numbered order.
+
+00:11:43.061 --> 00:11:48.981
+It lists Claude's choices for Osita to
+overrule, and names every earlier fault.
+
+00:11:49.021 --> 00:11:53.101
+It even flags what a content
+filter might refuse.
+
+00:11:53.141 --> 00:11:58.429
+In take five, all eight lines came back
+word for word, in order, once each.
+
+00:11:58.469 --> 00:11:59.461
+Stan: Fuck you both.
+
+00:11:59.501 --> 00:12:04.191
+Copy this: write the last take's
+mistakes into the next prompt.
+
+00:12:04.955 --> 00:12:10.135
+Every take came back with faults.
+Most were fixed for free, in code.
+
+00:12:10.175 --> 00:12:12.715
+First, the watermark in the corner.
+
+00:12:12.755 --> 00:12:15.315
+Filling it in smeared nearby lines.
+
+00:12:15.355 --> 00:12:20.355
+So Claude worked out how the see-through
+mark was blended, and took it back out.
+
+00:12:20.395 --> 00:12:25.150
+Then the cel pass. Osita asked
+for it to feel more hand-drawn.
+
+00:12:25.190 --> 00:12:31.210
+Each drawing is held two frames, like hand
+animation, and every line is inked again.
+
+00:12:31.250 --> 00:12:35.890
+Flattening the shading afterwards broke
+faces and turned eye whites blue.
+
+00:12:35.930 --> 00:12:39.970
+The flat look has to be in the
+drawing the model is given.
+
+00:12:40.010 --> 00:12:43.590
+Then the faults, with a
+fix script for most takes.
+
+00:12:43.630 --> 00:12:49.120
+A character drawn twice. Stan mixed
+with Gary. A countdown counting up.
+
+00:12:49.160 --> 00:12:53.640
+Stan's name typed wrong. Karen
+dissolving as she walks out.
+
+00:12:53.680 --> 00:12:56.280
+Each take was checked cut by cut:
+
+00:12:56.320 --> 00:13:00.280
+every character against its
+sheet, every word by Whisper.
+
+00:13:00.320 --> 00:13:05.280
+Only where code couldn't fix it did
+Claude pay, after Osita said go.
+
+00:13:05.320 --> 00:13:09.850
+Copy this: free first. Pay
+only for what free can't do.
+
+00:13:10.619 --> 00:13:15.279
+For the intro, Osita asked for
+a new song from Google's Lyria.
+
+00:13:15.319 --> 00:13:18.139
+After Osita approved the
+lyrics, one request,
+
+00:13:18.179 --> 00:13:21.519
+about eight cents, made big-band swing.
+
+00:13:21.559 --> 00:13:26.247
+The singer also sang Claude's stage
+direction, group shout. That bar was cut.
+
+00:13:26.287 --> 00:13:27.189
+♪ The D-Word! ♪
+
+00:13:27.229 --> 00:13:30.649
+The stings after each joke were
+written as notes in Python,
+
+00:13:30.689 --> 00:13:32.569
+then played through a free synthesizer.
+
+00:13:32.609 --> 00:13:36.219
+A sting starts after the
+last word, never on it.
+
+00:13:36.259 --> 00:13:37.389
+Stan: Fuck you both.
+
+00:13:37.429 --> 00:13:38.999
+[laughter]
+
+00:13:39.039 --> 00:13:41.269
+[muted trumpet sting]
+
+00:13:41.369 --> 00:13:44.629
+Some jokes get none. The
+silence is the joke.
+
+00:13:44.669 --> 00:13:48.609
+The score uses the method of
+Osita's earlier film, Twelve.
+
+00:13:48.649 --> 00:13:51.989
+Notes are written in code, then
+played on free sampled instruments.
+
+00:13:52.029 --> 00:13:55.669
+The tune is the song's hook,
+slowed right down, in a minor key.
+
+00:13:55.709 --> 00:13:59.938
+It enters when Stan starts to be
+lonely, on solo piano. No swells.
+
+00:13:59.978 --> 00:14:04.139
+♪ solo piano ♪
+
+00:14:04.179 --> 00:14:08.679
+On the first final mix, Osita said
+the effects buried the music.
+
+00:14:08.719 --> 00:14:11.979
+So Claude lowered the takes'
+own sound between lines,
+
+00:14:12.019 --> 00:14:15.139
+kept every line full,
+and let the music lead.
+
+00:14:15.179 --> 00:14:18.687
+The announcer was made to sound
+like office speakers, for free.
+
+00:14:18.727 --> 00:14:22.427
+Announcer: We sincerely apologize for
+the continued survival of humanity.
+
+00:14:22.779 --> 00:14:27.249
+Copy this: let the music lead the
+feeling, but never lose a word.
+
+00:14:28.024 --> 00:14:31.324
+Each CapCut take invents its own voices,
+
+00:14:31.364 --> 00:14:35.024
+so Stan could sound different
+from scene to scene.
+
+00:14:35.064 --> 00:14:40.604
+Osita asked to fix it with Higgsfield's
+Seed Audio, and approved twenty credits.
+
+00:14:40.644 --> 00:14:44.164
+Osita picked one reference
+voice per character.
+
+00:14:44.204 --> 00:14:49.794
+Claude split each take into voice and room,
+and had forty-two lines spoken again.
+
+00:14:49.834 --> 00:14:53.434
+Every measurement said it
+worked: every word right,
+
+00:14:53.474 --> 00:14:55.589
+every voice closer to its reference.
+
+00:14:55.629 --> 00:14:56.769
+Stan (new voice): Anything
+that needs doing?
+
+00:14:56.809 --> 00:14:57.914
+Stan (old voice): Anything
+that needs doing?
+
+00:14:57.954 --> 00:14:59.814
+Nobody had listened.
+
+00:14:59.854 --> 00:15:04.974
+Osita did. The new voices were bad,
+they said. They preferred the old.
+
+00:15:05.014 --> 00:15:09.334
+The film went back to its own
+voices, and kept every picture fix.
+
+00:15:09.374 --> 00:15:10.214
+Stan: I don't know.
+
+00:15:10.254 --> 00:15:15.654
+Copy this: send one test line, beside the
+old one, before you pay for the rest.
+
+00:15:16.427 --> 00:15:20.347
+Those were two films. The same
+engine makes other kinds of film.
+
+00:15:20.387 --> 00:15:25.687
+The Prize That Became a Prison is a
+true-story documentary, built in Blender.
+
+00:15:25.727 --> 00:15:28.787
+It isn't finished.
+Here's how you make one.
+
+00:15:28.827 --> 00:15:32.647
+Blender installs as a Python
+package, and runs with no window.
+
+00:15:32.687 --> 00:15:34.847
+Every scene is a Python script.
+
+00:15:34.887 --> 00:15:39.137
+The people are free MakeHuman bodies,
+finished as grey stone statues.
+
+00:15:39.177 --> 00:15:44.757
+Osita chose statues, so the picture
+reads as reconstruction without a label.
+
+00:15:44.797 --> 00:15:50.157
+Props come from Tripo, which turns
+text into 3D models, after Osita's go.
+
+00:15:50.197 --> 00:15:54.397
+Single objects work. A check-in
+desk came back as loose parts.
+
+00:15:54.437 --> 00:15:59.737
+So rooms are built in code: one
+module per set, cameras included.
+
+00:15:59.777 --> 00:16:03.417
+Blender's Cycles engine renders
+a still in one to three minutes,
+
+00:16:03.457 --> 00:16:05.337
+on Claude's four cores.
+
+00:16:05.377 --> 00:16:08.457
+Claude and Codex, OpenAI's coding agent,
+
+00:16:08.497 --> 00:16:12.317
+built the sets. A fresh
+agent scored each one.
+
+00:16:12.357 --> 00:16:16.857
+Nineteen sets, seventy saved
+critiques. Not one passed.
+
+00:16:16.897 --> 00:16:21.637
+On day three, Osita said: I don't
+want this thing to be still pictures.
+
+00:16:21.677 --> 00:16:23.732
+Osita had picked two reference films,
+
+00:16:23.772 --> 00:16:27.112
+and asked Claude to watch
+them. Claude measured both.
+
+00:16:27.152 --> 00:16:32.492
+In one, the figure stays still in
+fourteen of sixteen sampled 3D shots.
+
+00:16:32.532 --> 00:16:34.232
+Only the camera moves.
+
+00:16:34.272 --> 00:16:39.812
+So the statues stay posed, the camera
+moves, and only a few moments are animated.
+
+00:16:39.852 --> 00:16:42.192
+Those shots rendered on
+rented graphics cards:
+
+00:16:42.232 --> 00:16:46.032
+just under five hundred Higgsfield
+credits, tests included.
+
+00:16:46.072 --> 00:16:48.987
+Copy this: measure your reference first.
+
+00:16:49.027 --> 00:16:51.917
+Show a moving minute
+before you polish a still.
+
+00:16:52.684 --> 00:16:56.244
+The same engine also
+makes films for games.
+
+00:16:56.284 --> 00:17:00.344
+Crownfall is Osita's game. Its
+films get their picture two ways.
+
+00:17:00.384 --> 00:17:03.264
+One film is shot inside the game itself.
+
+00:17:03.304 --> 00:17:08.044
+A hook sets the camera and the clock,
+and the game draws every frame.
+
+00:17:08.084 --> 00:17:10.724
+The one true trailer was wanted fast.
+
+00:17:10.764 --> 00:17:14.994
+With no graphics card, Claude's machine
+drew about one and a half frames a second.
+
+00:17:15.034 --> 00:17:18.094
+So what shipped was a
+trailer made of stills.
+
+00:17:18.134 --> 00:17:20.914
+Osita then asked for real moving footage.
+
+00:17:20.954 --> 00:17:24.734
+Neither trailer is in our repository,
+so you won't see one here.
+
+00:17:24.774 --> 00:17:29.714
+The other way draws the picture in code:
+the game's four-minute opening film.
+
+00:17:29.754 --> 00:17:33.874
+First, write the script as
+data, every line numbered.
+
+00:17:33.914 --> 00:17:39.719
+Voice it with Kokoro, a free local voice.
+Tighten the words while it costs nothing.
+
+00:17:39.759 --> 00:17:43.199
+A tool reads each take's length
+and writes the timeline.
+
+00:17:43.239 --> 00:17:46.559
+No line's time is typed by hand.
+
+00:17:46.599 --> 00:17:50.179
+Claude draws on a web
+canvas: one file per scene,
+
+00:17:50.219 --> 00:17:52.699
+every beat tied to a narration line.
+
+00:17:52.739 --> 00:17:57.349
+Next, a paid ElevenLabs voice called
+George reads the final narration.
+
+00:17:57.389 --> 00:18:01.709
+Rebuild the timeline, and the
+whole film re-times itself.
+
+00:18:01.749 --> 00:18:05.569
+The music is Osita's own,
+from the game's soundtrack.
+
+00:18:05.609 --> 00:18:10.289
+Claude made thirty-three sound effects.
+Osita found them too many, and too loud.
+
+00:18:10.329 --> 00:18:14.529
+The game ships the earlier cut,
+with eight sounds written in code.
+
+00:18:14.569 --> 00:18:19.009
+Last, a browser with no
+window renders every frame.
+
+00:18:19.049 --> 00:18:25.414
+Copy this: voice first. Tie every picture
+to a spoken line, never to a time.
+
+00:18:26.187 --> 00:18:30.907
+Three of Osita's short films
+are drawn entirely in code:
+
+00:18:30.947 --> 00:18:34.467
+One Too Many, Autopilot and Long Distance.
+
+00:18:34.507 --> 00:18:36.727
+Each starts from Osita's screenplay.
+
+00:18:36.767 --> 00:18:40.847
+It goes in word for word, and
+a tool numbers every line.
+
+00:18:40.887 --> 00:18:44.847
+Claude never changes a word.
+A cut is Osita's call.
+
+00:18:44.887 --> 00:18:48.192
+Then three rival looks draw
+the same three moments.
+
+00:18:48.232 --> 00:18:52.272
+For One Too Many, three
+independent judges scored them.
+
+00:18:52.312 --> 00:18:55.112
+Negative Space won, and Osita chose it.
+
+00:18:55.152 --> 00:19:01.492
+For Autopilot, Osita chose Through Glass:
+every shot is framed through a pane.
+
+00:19:01.532 --> 00:19:05.592
+Voices come early, because each
+take's length sets the timing.
+
+00:19:05.632 --> 00:19:11.432
+For Long Distance, five voices auditioned
+for each role. Osita cast both by ear.
+
+00:19:11.472 --> 00:19:17.572
+In One Too Many, the friends speak in moving
+type. Only the dispatcher speaks aloud.
+
+00:19:17.612 --> 00:19:23.172
+Autopilot voices a father and a radio.
+A small child's lines stay as type.
+
+00:19:23.212 --> 00:19:27.612
+A generated child's voice would more
+likely sound wrong than moving.
+
+00:19:27.652 --> 00:19:30.822
+Long Distance voices
+everyone, with no narrator.
+
+00:19:30.862 --> 00:19:35.682
+A spoken subtitle stays up for its
+take, plus about a third of a second.
+
+00:19:35.722 --> 00:19:40.642
+In Long Distance, the mouths follow
+each take, twelve times a second.
+
+00:19:40.682 --> 00:19:43.502
+Independent reviewers
+watched three rough cuts.
+
+00:19:43.542 --> 00:19:46.662
+The third still got: not ready to lock.
+
+00:19:46.702 --> 00:19:49.502
+One more round of fixes,
+and the picture locked.
+
+00:19:49.542 --> 00:19:55.187
+It was mixed with no music. Three days
+later, Osita chose a sparse piano score.
+
+00:19:55.227 --> 00:20:00.167
+To make your own: the screenplay goes
+in word for word, every line numbered.
+
+00:20:00.207 --> 00:20:05.427
+Three looks of the same moments.
+Voices early, subtitles on the takes.
+
+00:20:05.467 --> 00:20:09.667
+Review with fresh eyes, lock the
+picture, then mix the sound.
+
+00:20:09.707 --> 00:20:14.577
+Copy this: compare looks on the same
+moments, before you build a single scene.
+
+00:20:15.338 --> 00:20:20.558
+Osita also makes a narrated cartoon
+series, and calls it Beyond the Ordinary.
+
+00:20:20.598 --> 00:20:23.438
+Four videos so far: Seven Days of No,
+
+00:20:23.478 --> 00:20:29.078
+Firstborn in an African Home, You've
+Changed, and I Told One Person.
+
+00:20:29.118 --> 00:20:32.078
+Each starts from a narration
+recording Osita sends:
+
+00:20:32.118 --> 00:20:34.558
+a real voice, not a generated one.
+
+00:20:34.598 --> 00:20:37.938
+It is final, and it sets every timing.
+
+00:20:37.978 --> 00:20:43.543
+Whisper, a free transcription model, runs
+locally and gives every word its time.
+
+00:20:43.583 --> 00:20:49.063
+Every shot and every sound is pinned
+to a word, so a re-cut retimes itself.
+
+00:20:49.103 --> 00:20:54.203
+The look was rebuilt in code from references
+Osita sent. We'll come back to how.
+
+00:20:54.243 --> 00:20:56.723
+The engine came from the short films.
+
+00:20:56.763 --> 00:20:59.708
+Between videos, only its
+title and length changed.
+
+00:20:59.748 --> 00:21:04.028
+Each video copies the last
+one's kits, and adds to them.
+
+00:21:04.068 --> 00:21:07.888
+Old drawings must still render
+the same, pixel for pixel.
+
+00:21:07.928 --> 00:21:11.128
+The first video's commits
+ran over sixteen hours.
+
+00:21:11.168 --> 00:21:13.788
+Each later one, under two and a half.
+
+00:21:13.828 --> 00:21:17.948
+This explainer runs on that series'
+engine, with its kits copied.
+
+00:21:17.988 --> 00:21:22.138
+To make your own: record the
+narration first, and time every word.
+
+00:21:22.178 --> 00:21:26.618
+Build the look as a kit, and check
+a style frame before going on.
+
+00:21:26.658 --> 00:21:28.658
+Pin every shot to a word.
+
+00:21:28.698 --> 00:21:34.348
+Copy this: copy the kit, add to it, and
+check every old drawing still matches.
+
+00:21:35.118 --> 00:21:38.658
+The last of the six studios
+is Motion Graphics.
+
+00:21:38.698 --> 00:21:41.458
+It makes the words on the picture: labels,
+
+00:21:41.498 --> 00:21:45.178
+captions, data cards, end
+cards and small print.
+
+00:21:45.218 --> 00:21:50.158
+Honestly, on the main line it's one
+README, plus a method in the handbook.
+
+00:21:50.198 --> 00:21:53.598
+That method was learned from
+one eighty-four-second ad,
+
+00:21:53.638 --> 00:21:55.358
+which isn't in the repository.
+
+00:21:55.398 --> 00:21:59.948
+One plan file holds every
+word and every timing.
+
+00:22:00.038 --> 00:22:03.298
+Voice first: captions are timed
+from the measured speech,
+
+00:22:03.338 --> 00:22:05.618
+and a label lands with its word.
+
+00:22:05.658 --> 00:22:10.118
+A web page draws any frame at any
+moment, on a see-through background.
+
+00:22:10.158 --> 00:22:14.978
+The renderer keeps it see-through, and it's
+laid over the footage, frame for frame.
+
+00:22:15.018 --> 00:22:17.823
+Every number on screen carries its source.
+
+00:22:17.863 --> 00:22:21.103
+A notice card goes out
+exactly as approved.
+
+00:22:21.143 --> 00:22:25.743
+One lesson from that ad: an upscaler
+rewrote the text on screen.
+
+00:22:25.783 --> 00:22:29.303
+So upscale first, and
+put the words on last.
+
+00:22:29.343 --> 00:22:34.303
+So far, its only use is the Blender
+documentary's graphics, on a branch.
+
+00:22:34.343 --> 00:22:36.743
+Eight fresh reviewers scored eight reels.
+
+00:22:36.783 --> 00:22:40.503
+The best got seven point seven;
+the bar was eight point five.
+
+00:22:40.543 --> 00:22:46.078
+To make your own: write the plan, record
+the voice, and time the captions from it.
+
+00:22:46.118 --> 00:22:51.198
+Draw each frame from the plan, and check
+it at phone size over the real footage.
+
+00:22:51.238 --> 00:22:54.488
+Copy this: upscale first, words last.
+
+00:22:55.258 --> 00:22:59.558
+Can you hand Claude a video and
+say: make it look like this?
+
+00:22:59.598 --> 00:23:03.938
+Send the file itself. From the
+cloud, a YouTube link fails.
+
+00:23:03.978 --> 00:23:06.318
+Claude takes it apart and measures it.
+
+00:23:06.358 --> 00:23:09.858
+First, a page of frames,
+each stamped with its time.
+
+00:23:09.898 --> 00:23:14.358
+Then it counts the cuts, times the
+words, and samples the colours.
+
+00:23:14.398 --> 00:23:18.848
+Next, the style is written down in
+words, each claim pinned to a frame.
+
+00:23:18.888 --> 00:23:25.088
+For Seven Days of No, Osita sent twelve
+stills and a forty-five-second animatic.
+
+00:23:25.128 --> 00:23:28.188
+The animatic became a
+page of sixteen frames.
+
+00:23:28.228 --> 00:23:31.948
+Its colours were sampled, and
+the look rebuilt in code.
+
+00:23:31.988 --> 00:23:36.528
+The references are targets. Nothing
+from them is in the picture.
+
+00:23:36.568 --> 00:23:39.728
+Frames from other people's films
+stay out of the repository,
+
+00:23:39.768 --> 00:23:41.588
+and never go to a generator.
+
+00:23:41.628 --> 00:23:43.708
+It can miss. Once,
+
+00:23:43.748 --> 00:23:47.628
+Claude kept a study's light but
+dropped what made those films special.
+
+00:23:47.668 --> 00:23:52.888
+It came back a pleasant golden-hour
+painting. Osita asked again.
+
+00:23:52.928 --> 00:23:57.408
+Numbers say what a style
+does, not why. Osita decides.
+
+00:23:57.448 --> 00:24:01.988
+To make your own: send the file,
+measure it, and write the style down.
+
+00:24:02.028 --> 00:24:04.843
+Then build to that page,
+never to the frames.
+
+00:24:04.883 --> 00:24:08.903
+Copy this: borrow the
+method, never the frame.
+
+00:24:08.943 --> 00:24:10.723
+That's how Claude watches.
+
+00:24:10.763 --> 00:24:12.573
+Next, how it listens.
+
+00:24:13.338 --> 00:24:16.118
+Mostly, Claude listens with earshot:
+
+00:24:16.158 --> 00:24:19.938
+free ear models that run
+on an ordinary processor.
+
+00:24:19.978 --> 00:24:23.918
+Ask it if a sound is a car door
+closing, and it gives a verdict.
+
+00:24:23.958 --> 00:24:28.488
+It ranks several takes, and finds
+the best window in a long one.
+
+00:24:28.558 --> 00:24:34.058
+Bells for a game film were heard as a
+doorbell, until a deeper prompt passed.
+
+00:24:34.098 --> 00:24:38.778
+Effects come from Stable Audio, run
+locally on the processor, for free.
+
+00:24:38.818 --> 00:24:41.838
+Describe the texture, the
+source and the space.
+
+00:24:41.878 --> 00:24:45.778
+Never ask it for no music.
+It doesn't hear the no.
+
+00:24:45.818 --> 00:24:49.998
+Tiny clicks and latches come
+from free recordings instead.
+
+00:24:50.038 --> 00:24:54.518
+Score and songs can come from Google's
+Lyria, about eight cents a cue.
+
+00:24:54.558 --> 00:24:58.398
+It comes back in any key, so
+Claude measures it and shifts it.
+
+00:24:58.438 --> 00:25:05.018
+Voices come from Gemini, reading this
+to you now, or Kokoro, or ElevenLabs.
+
+00:25:05.058 --> 00:25:09.638
+A separator splits voice from
+music. Whisper times every word.
+
+00:25:09.678 --> 00:25:13.998
+And every mix is measured: louder
+for YouTube, quieter for film.
+
+00:25:14.038 --> 00:25:17.518
+Its limits: it calls
+synthetic voices robotic,
+
+00:25:17.558 --> 00:25:20.278
+and misses quiet music under loud sound.
+
+00:25:20.318 --> 00:25:25.773
+So the handbook's rule is plain: Claude
+measures. The author's ears decide.
+
+00:25:26.541 --> 00:25:30.801
+The handbook has changed twenty
+times since it was born.
+
+00:25:30.841 --> 00:25:34.861
+Big jobs go to a team of agents,
+each owning its own files.
+
+00:25:34.901 --> 00:25:40.441
+One orchestrator passes messages,
+saves snapshots, and runs the reviews.
+
+00:25:40.481 --> 00:25:43.721
+Reviewers are fresh agents
+who have never seen the work.
+
+00:25:43.761 --> 00:25:49.506
+They see the picture alone first, score a
+fixed list, and name five fixes at most.
+
+00:25:49.546 --> 00:25:51.646
+The lower score counts.
+
+00:25:51.686 --> 00:25:56.706
+Seven Days of No, the first explainer
+in the series, failed three rounds.
+
+00:25:56.746 --> 00:26:01.446
+It shipped with its gaps said
+plainly, and Osita signed it off.
+
+00:26:01.486 --> 00:26:05.306
+Between sessions, Claude keeps
+short notes of Osita's rules,
+
+00:26:05.346 --> 00:26:08.126
+like: the screenplay is not law.
+
+00:26:08.166 --> 00:26:11.646
+Copy this: when two rounds stop improving,
+
+00:26:11.686 --> 00:26:14.381
+stop, and tell the author
+what's still short.
+
+00:26:15.148 --> 00:26:18.088
+So where does it fall short?
+
+00:26:18.128 --> 00:26:22.548
+Claude can't watch or listen
+the way you do. It measures.
+
+00:26:22.588 --> 00:26:30.208
+The new voices measured better and sounded
+worse. The toy wide passed every number.
+
+00:26:30.248 --> 00:26:33.168
+Paid takes went wrong.
+Two rounds of one scene,
+
+00:26:33.208 --> 00:26:36.308
+about ten dollars, were both refused.
+
+00:26:36.348 --> 00:26:41.643
+The money ran out mid-film, and a
+Gemini key hit its monthly cap.
+
+00:26:41.683 --> 00:26:45.863
+The handbook has drifted
+apart across branches.
+
+00:26:45.903 --> 00:26:49.503
+Two hundred and seventy-four lessons from
+The Weight of Heaven aren't in it yet.
+
+00:26:49.543 --> 00:26:51.313
+And that film is on hold.
+
+00:26:52.085 --> 00:26:54.045
+What did it all cost?
+
+00:26:54.085 --> 00:26:57.445
+The Weight of Heaven: about a hundred
+and two dollars of generation,
+
+00:26:57.485 --> 00:26:59.725
+plus Higgsfield credits.
+
+00:26:59.765 --> 00:27:04.725
+The D-Word: free CapCut credits,
+Higgsfield credits for the intro,
+
+00:27:04.765 --> 00:27:08.785
+redraws and voices, and
+eight cents of music.
+
+00:27:08.825 --> 00:27:12.805
+What we'd keep: nothing paid without a go.
+
+00:27:12.845 --> 00:27:16.780
+Image references only. Free fixes first.
+
+00:27:16.820 --> 00:27:20.000
+The author's ear has the last word.
+
+00:27:20.040 --> 00:27:23.210
+And after every film, teach the handbook.
+
+00:27:23.981 --> 00:27:29.091
+Osita tells the stories. Claude keeps
+the handbook. Thanks for watching.
+

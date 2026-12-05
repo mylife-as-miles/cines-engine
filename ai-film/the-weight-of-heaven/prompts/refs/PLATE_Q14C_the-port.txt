@@ -1,0 +1,325 @@
+# THE WEIGHT OF HEAVEN — ENVIRONMENT REFERENCE PROMPT
+
+## NEVER SEEN THE GROUND: ONE GUNPORT ON THE GUN DECK OF A SHIP OF THE FLEET, TWO YOUNG GUNNERS AT IT, THE GROUND FAR BELOW (shot plate)
+
+Create one photorealistic frame of a feature film: inside the dark gun deck of a great white wooden ship that flies, the camera looks straight out through one open square gunport. A black iron gun runs out through the port. Two young gunners in white smocks kneel at the port, one on each side of the gun, seen from behind, dark against the light. Through the port, very far below: a vast plain of black rock at dusk, and small white ships hanging in the air above it.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+---
+
+# REFERENCE IMAGES
+
+@Image 1 — the gun deck, two parts of the same deck laid side by side: on the left one black iron gun on its wooden carriage, with its heavy ropes, a wooden bucket, a rammer and the worn planks of the deck; on the right a stretch of the deck's white-painted boarded wall. Use it for what the deck is made of: the timber, the gun, its carriage, the ropes, the planks, and how dark and quiet the place is. Do not copy the framing of either part, and do not copy the split in two: the new picture is one view, with the camera facing the ship's side squarely.
+
+@Image 2 — two of the gun crew, photographed on grey. On the left a young gunner seen from behind: dark brown skin, close-cropped black hair, a white smock with the sleeves rolled, a dark leather belt, white trousers, soft white shoes. On the right a young woman of the same crew, shown from the collar down: dark brown skin, the same white smock and dark belt, a pale rope lanyard worn across her body. Her hair, which the picture does not show, is black and drawn tightly back into a small knot. Use it for who the two gunners are and what they wear. Do not copy the grey backdrop, the even studio light or the standing poses. In the new picture both are seen from behind and both are kneeling.
+
+@Image 3 — what lies under the ship, two pictures laid side by side. On the left the plain seen from the air: black six-sided basalt, stacks of broken columns, mist lying in streaks, and far off the Weir, a long dark wall with a row of arches. On the right two ships of the fleet far off in the air at dusk: white hulls, each with a church and a spire on its deck. Use the left for what the plain and the Weir are, seen from high up; use the right for what a far ship of the fleet looks like, and for the colour of this dusk. Do not copy the left picture's grey daylight or the green seen through its arches: in the new picture it is dusk and the arches hold only pale light. Do not copy the split in two.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+A gun deck inside a ship of the line of the fleet of Orison, at one gunport, at dusk
+
+COUNTRY / REGION:
+The fleet of Orison: white ships that sail the air, built by the same hands as the cathedral (an invented world). The fleet has come down out of the cloud and hangs over the ground, which its crews have never seen.
+
+SETTING:
+the inside of the ship's side at one open gunport, a gun run out through it
+
+TIME PERIOD:
+Year 800 of the Ascension. Pre-industrial: oak, iron, rope, cloth. No electricity, no electric light, no engines.
+
+SOCIAL / ECONOMIC CHARACTER:
+Gun crews who have never seen the ground. They are young. This is the first time.
+
+OVERALL FEEL:
+Dark, low, close, held breath; and through one square of light, a very long way down.
+
+The location should feel like a place that existed before the camera arrived.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+A photograph taken on the gun deck, from behind the gun, at the height of a kneeling man's head. The camera faces the ship's side squarely, on the centre line of one gunport, tilted down a little, the horizon level.
+
+From the centre of the frame outward:
+
+- at the centre of the frame: the gunport. One square opening cut through the white timber of the ship's side, with a plain heavy timber frame as thick as a hand is long. It is two thirds as tall as the frame and three tenths as wide, and stands on the frame's centre line with a little dark timber above it and more below. It is the only opening in the picture and the only bright thing in it
+- through the port, from its top edge to its bottom edge: the top quarter of the opening is heavy grey storm cloud. Under the cloud the horizon runs level across the opening, with one thin band of pale warm light lying along it. Below the horizon, filling the other three quarters of the opening, is the plain of @Image 3, very far below: black rock, pale grey with haze where it is far off and darker beneath us. On the plain, small and far, a little under the horizon: the Weir of @Image 3, one long straight dark line with a row of tiny arches full of pale light. Nearer than the Weir, lower in the opening: three long thin dark lines of men, far too small for any one man to be seen
+- in the air between us and the plain, well below us and all to the left of the port's centre line: two white ships of @Image 3, seen from above, side on, their bows to the left. The nearer one is a quarter as wide as the port and hangs in the lower left of the opening; the farther one is half that size, higher and further left
+- on the centre line, under the port: one gun of @Image 1, seen from behind and above. Its round black breech is at the bottom of the frame; its barrel runs straight away from the camera, up the frame, to the port's sill and out over it. The barrel covers only the bottom centre of the opening. Its wooden carriage is under it, and a heavy rope runs from each side of the carriage to an iron ring in the ship's side
+- at the left of the gun: the first gunner, the young woman of @Image 2. She kneels on the deck close against the ship's side, bent forward, both forearms on the port's sill, her head in the lower left corner of the opening, bowed, looking down through it at the ground. She is seen from behind: her black hair drawn back into a small knot, her rope lanyard a pale line slanting across her back
+- at the right of the gun: the second gunner, the young man seen from behind in @Image 2. He kneels with his back straight, a head taller than she is. His shoulders are outside the opening, against the dark timber to the right of it. His left hand rests on the port's right-hand edge, in the warm light. His head is level with the pale band on the horizon and overlaps the opening's right edge. He is seen from behind
+- between the two heads the whole middle of the port is clear, and the plain and the two ships are seen through it
+- left and right of the port: the inside of the ship's side, the white-painted boards and heavy upright ribs of @Image 1 in deep shadow, an iron ring, a coil of rope on a peg. A rammer leans at the far left. A wooden bucket stands at the far right
+- across the top of the frame: one low white-painted beam, in shadow
+- across the bottom of the frame: the worn planks of the deck, and the gun's carriage
+
+There are two people in the picture and no more. There is one opening and no more: no door, no hatch, no ladder, no second port.
+
+The geography must be easy to understand and remain reproducible from different camera angles.
+
+Do not create impossible architecture.
+
+Do not create a room that changes scale from one side to another.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- country
+- building age
+- social class
+- function
+- climate
+
+Specify:
+
+WALLS:
+The ship's side from within: white-painted oak, heavy upright ribs and planking, old and worn, as @Image 1. One square gunport through it.
+
+CEILING:
+Low white-painted beams, as @Image 1.
+
+FLOOR:
+Bare worn deck planks, grey-brown, as @Image 1.
+
+WINDOWS:
+None. The gunport is a square hole with a plain heavy timber frame, a flat sill, square corners.
+
+DOORS:
+None in frame.
+
+TRIM / MOULDING:
+None. Shipwright's work: pegs, iron rings, iron bolts.
+
+FIXTURES:
+Iron ring-bolts for the gun's ropes. No lamp.
+
+Architectural details should feel ordinary and regionally credible.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, photorealistic materials.
+
+For this location:
+
+- white paint on oak, rubbed, chipped and grey with handling around the port
+- black cast iron on the gun, dull, pitted
+- worn wood on the carriage and the deck
+- thick hemp rope
+- coarse white cotton on the smocks, creased and marked with powder; dark worn leather on the belts
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- the gunport and what is seen through it
+- the gun
+- the two gunners
+
+SECONDARY LIVED-IN DETAILS:
+
+- the gun's two ropes and their iron rings
+- a rammer, a wooden bucket, a coil of rope on a peg
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props unless specifically requested.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+LIGHT ABOVE, HEAVY BELOW — COOL, MUTED.
+
+Permanent THE WEIGHT OF HEAVEN palette:
+
+- marble #E9E6DE (never pure white)
+- cloud #AEB4B8
+- slate #4B5258
+- rock dust #8A857B
+- basalt #141517 (dark, never pure black)
+
+Accent, belonging to this dusk only: dusk amber #D98A3D, in the thin band on the horizon and on the few edges the low light touches inside.
+
+For this environment specifically:
+
+DOMINANT:
+basalt #141517 and slate #4B5258: the dark deck and the shadowed white timber
+
+SECONDARY:
+cloud #AEB4B8 and rock dust #8A857B in the view through the port: the haze over the plain
+
+ACCENT:
+dusk amber #D98A3D, small: the band on the horizon, the port's right-hand inner face, the lit edges of the gun and of the gunner on the right, the hulls of the two far ships. Their upper works are marble #E9E6DE gone slate grey in the cloud's light.
+
+NEUTRALS:
+worn wood; hemp
+
+The palette should be FELT rather than displayed: muted, whites holding their detail.
+
+Never neon.
+
+Never saturated.
+
+Never generic teal-and-orange cinema grading: the cold side is slate grey, not blue.
+
+---
+
+# LIGHTING DESIGN
+
+ONE SQUARE OF DUSK IN A DARK DECK.
+
+The light of this dusk, the same in every frame of the scene: the dusk is in the west, which is the left of the frame, coming in level under the cloud. Warm amber from the west and from below; cold slate grey from the cloud above. Every hull is warm underneath and cold on top.
+
+Primary motivated source:
+
+that dusk, coming in through the one gunport. It is the only light on the deck. The picture is exposed for the view through the port, and the deck is about five stops under it: dark, with detail still readable in the dark.
+
+- the warm light comes in level from the left: it lies on the port's right-hand inner face (the thickness of the timber), on the left hand and forearm of the gunner on the right where they rest on that edge, on his left shoulder and along the rim of his ear and the side of his neck, and along the left side of the gun's barrel
+- the cold grey light of the cloud comes in from above the horizon: it lies on the sill, on the forearms and the tops of the shoulders of the gunner on the left, and along the top of the barrel
+- from below, the pale plain sends up a faint warm light: it lies on the underside of the port's top timber
+- outside, each of the two far ships is cold slate grey on its roofs and upper works and warm on its hull
+
+Secondary motivated source:
+
+none.
+
+Maintain:
+
+- both gunners as dark shapes against the port: their backs are to the camera and away from the light, their white smocks a deep slate grey, and only those thin edges lit
+- the white timber of the ship's side falling off to near black within an arm's length of the port, its boards and its ribs still just readable
+- the view through the port holding all its detail: the band on the horizon the brightest thing in the frame and not burnt out
+- gentle highlight roll-off; blacks that are neither empty nor grey; believable exposure, as a large-format film camera exposed for the view outside
+
+No sun disc. No blue sky. No beams or shafts of light through the port. No glow around it.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+ARRI Alexa 65, large format, on a tripod on the deck behind the gun, at the height of a kneeling man's head, square to the ship's side, tilted down a little, the horizon level
+
+ASPECT RATIO:
+21:9
+
+ANAMORPHIC CHARACTER:
+none: spherical
+
+LENS CHARACTER:
+40 mm: natural, no distortion, straight lines straight. The gun, the gunners and the port sharp; the plain and the ships softened only by distance and haze
+
+A frame from a feature film photographed with restraint: exposed for the highlights, deep quiet shadow, fine grain. Not a matte painting, not concept art, not a game render.
+
+---
+
+# COMPOSITION
+
+One frame of a film, made to be held on screen: not a master reference.
+
+- a frame within a frame: the gunport is the inner frame, on the centre line of the picture, two thirds of its height and three tenths of its width
+- what the port shows is the subject: three quarters of it is the ground, far below
+- the gun's barrel is a dark line from the bottom centre of the picture up to the port's sill
+- one gunner at each side of that line, both beside the opening and neither in the middle of it: her head low in its left corner, his head higher at its right edge, level with the horizon
+- the left third and the right third of the picture are dark timber
+- people large and near, seen from behind from the hips up
+
+Scale: the port is as wide as a man's arm is long; the plain is a mile below it; each far ship is as long as a cathedral.
+
+---
+
+# ATMOSPHERE
+
+Still, close air inside, cold. Outside, haze over the plain and heavy cloud above it. Depth is told in layers: the black gun and the dark backs near, the lit edge of the port, the small white ships below, the grey plain far under them, the pale band on the horizon. It is silent and very high.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Regionally credible.
+
+Lived-in.
+
+Understated.
+
+No impossible reflections.
+
+No floating props.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- the deck's timber, planks, gun, carriage and ropes, exactly as @Image 1
+- the two gunners as @Image 2: their skin, their smocks and belts, his cropped hair, her rope lanyard
+- the plain, the Weir and the far ships as @Image 3; the dusk as its right-hand picture
+- the gunport: square, plain, heavy timber
+- the camera: on the port's centre line, square to the ship's side, tilted down a little, the horizon level
+
+Future generations should be able to reproduce this exact frame.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- a face turned to the camera, anyone looking at the camera
+- a third person, a crowd
+- a pointed, arched or tall opening; a window; a second gunport; a doorway; a ladder
+- a split picture, two panels, a border
+- a lamp, a lantern, a candle
+- the ground close below, the ship on the ground
+- sails, masts with sails, wings, balloons, propellers, engines
+- water, sea, waves, a shoreline
+- green hills, trees, a road, a town
+- a grey studio backdrop
+- a model or miniature look, a toy look
+- glossy architectural visualization
+- extreme HDR
+- oversaturation
+- neon
+- fisheye or wide-angle distortion
+- glow, beams, god rays, visible light shafts
+- lens flare, bloom, halation
+- a sun disc, open blue sky
+- readable text, lettering, numbers
+- electric light, modern objects
+- fantasy-game styling, magic effects
+- teal-and-orange grading

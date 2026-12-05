@@ -1,0 +1,35 @@
+{
+ "source": "out/takes/drafts/take3_nomusic.wav",
+ "source_phrases": [
+  {
+   "start": 24.986,
+   "end": 25.85
+  },
+  {
+   "start": 27.266,
+   "end": 29.15
+  }
+ ],
+ "phrases": [
+  {
+   "start": 0.05,
+   "end": 0.914
+  },
+  {
+   "start": 1.314,
+   "end": 3.198
+  }
+ ],
+ "duration": 3.248,
+ "sample_rate": 48000,
+ "chain": {
+  "codec": "gsm",
+  "drops": 0,
+  "drive": 0.6,
+  "gap": 0.4,
+  "line_noise_db": -52.0,
+  "air_db": -30.0,
+  "peak_dbfs": -6.0,
+  "cleaned": true
+ }
+}

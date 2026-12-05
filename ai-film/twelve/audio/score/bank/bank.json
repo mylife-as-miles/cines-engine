@@ -1,0 +1,2186 @@
+{
+ "sr": 48000,
+ "made_by": "tools/score_bank.py",
+ "level": "every file is normalised so that its steady part (a sustained note's loop, a struck note's first second, a bed's whole) sits at -20 dBFS RMS",
+ "files": "paths are relative to this folder; sampled notes are <midi>.flac or <midi>_<layer>.flac",
+ "instruments": {
+  "cello": {
+   "kind": "sampled",
+   "sustain": true,
+   "layers": [
+    [
+     "p",
+     0.6
+    ],
+    [
+     "f",
+     1.01
+    ]
+   ],
+   "samples": {
+    "57": {
+     "file": "cello/57_p.flac",
+     "root_midi": 57,
+     "tune_cents": -0.4,
+     "loop_s": [
+      0.6,
+      7.4
+     ],
+     "release_at_s": 7.65,
+     "len_s": 8.818,
+     "source": "susvib_A2_v1_1.wav",
+     "source_sha256_16": "c97a003184fdcb15",
+     "layers": {
+      "p": {
+       "file": "cello/57_p.flac",
+       "root_midi": 57,
+       "tune_cents": -0.4,
+       "loop_s": [
+        0.6,
+        7.4
+       ],
+       "release_at_s": 7.65,
+       "len_s": 8.818,
+       "source": "susvib_A2_v1_1.wav",
+       "source_sha256_16": "c97a003184fdcb15"
+      },
+      "f": {
+       "file": "cello/57_f.flac",
+       "root_midi": 57,
+       "tune_cents": -0.9,
+       "loop_s": [
+        0.3,
+        9.95
+       ],
+       "release_at_s": 10.2,
+       "len_s": 11.65,
+       "source": "susvib_A2_v3_1.wav",
+       "source_sha256_16": "b7f226f19b9616ab"
+      }
+     }
+    },
+    "47": {
+     "file": "cello/47_p.flac",
+     "root_midi": 47,
+     "tune_cents": 0.5,
+     "loop_s": [
+      0.65,
+      7.75
+     ],
+     "release_at_s": 8.0,
+     "len_s": 8.928,
+     "source": "susvib_B1_v1_1.wav",
+     "source_sha256_16": "4f95c087c4b8d87e",
+     "layers": {
+      "p": {
+       "file": "cello/47_p.flac",
+       "root_midi": 47,
+       "tune_cents": 0.5,
+       "loop_s": [
+        0.65,
+        7.75
+       ],
+       "release_at_s": 8.0,
+       "len_s": 8.928,
+       "source": "susvib_B1_v1_1.wav",
+       "source_sha256_16": "4f95c087c4b8d87e"
+      },
+      "f": {
+       "file": "cello/47_f.flac",
+       "root_midi": 47,
+       "tune_cents": -0.1,
+       "loop_s": [
+        0.3,
+        10.8
+       ],
+       "release_at_s": 11.05,
+       "len_s": 12.0,
+       "source": "susvib_B1_v3_1.wav",
+       "source_sha256_16": "8331a0e13f41243e"
+      }
+     }
+    },
+    "71": {
+     "file": "cello/71_p.flac",
+     "root_midi": 71,
+     "tune_cents": -0.4,
+     "loop_s": [
+      0.55,
+      5.25
+     ],
+     "release_at_s": 5.5,
+     "len_s": 6.387,
+     "source": "susvib_B3_v1_1.wav",
+     "source_sha256_16": "bd25d66c1c4e73f5",
+     "layers": {
+      "p": {
+       "file": "cello/71_p.flac",
+       "root_midi": 71,
+       "tune_cents": -0.4,
+       "loop_s": [
+        0.55,
+        5.25
+       ],
+       "release_at_s": 5.5,
+       "len_s": 6.387,
+       "source": "susvib_B3_v1_1.wav",
+       "source_sha256_16": "bd25d66c1c4e73f5"
+      },
+      "f": {
+       "file": "cello/71_f.flac",
+       "root_midi": 71,
+       "tune_cents": 0.6,
+       "loop_s": [
+        0.3,
+        9.1
+       ],
+       "release_at_s": 9.35,
+       "len_s": 10.828,
+       "source": "susvib_B3_v3_1.wav",
+       "source_sha256_16": "1c8b571516ac503d"
+      }
+     }
+    },
+    "36": {
+     "file": "cello/36_p.flac",
+     "root_midi": 36,
+     "tune_cents": -0.0,
+     "loop_s": [
+      1.65,
+      6.45
+     ],
+     "release_at_s": 6.7,
+     "len_s": 8.821,
+     "source": "susvib_C1_v1_1.wav",
+     "source_sha256_16": "abdcea431f384e13",
+     "layers": {
+      "p": {
+       "file": "cello/36_p.flac",
+       "root_midi": 36,
+       "tune_cents": -0.0,
+       "loop_s": [
+        1.65,
+        6.45
+       ],
+       "release_at_s": 6.7,
+       "len_s": 8.821,
+       "source": "susvib_C1_v1_1.wav",
+       "source_sha256_16": "abdcea431f384e13"
+      },
+      "f": {
+       "file": "cello/36_f.flac",
+       "root_midi": 36,
+       "tune_cents": 0.1,
+       "loop_s": [
+        0.45,
+        10.1
+       ],
+       "release_at_s": 10.35,
+       "len_s": 12.0,
+       "source": "susvib_C1_v3_1.wav",
+       "source_sha256_16": "19195ab85ab71626"
+      }
+     }
+    },
+    "60": {
+     "file": "cello/60_p.flac",
+     "root_midi": 60,
+     "tune_cents": 0.2,
+     "loop_s": [
+      0.65,
+      7.8
+     ],
+     "release_at_s": 8.05,
+     "len_s": 9.237,
+     "source": "susvib_C3_v1_1.wav",
+     "source_sha256_16": "a614ee7ca821b446",
+     "layers": {
+      "p": {
+       "file": "cello/60_p.flac",
+       "root_midi": 60,
+       "tune_cents": 0.2,
+       "loop_s": [
+        0.65,
+        7.8
+       ],
+       "release_at_s": 8.05,
+       "len_s": 9.237,
+       "source": "susvib_C3_v1_1.wav",
+       "source_sha256_16": "a614ee7ca821b446"
+      },
+      "f": {
+       "file": "cello/60_f.flac",
+       "root_midi": 60,
+       "tune_cents": 0.3,
+       "loop_s": [
+        0.3,
+        9.65
+       ],
+       "release_at_s": 9.9,
+       "len_s": 11.411,
+       "source": "susvib_C3_v3_1.wav",
+       "source_sha256_16": "51e884d54eea3bf4"
+      }
+     }
+    },
+    "50": {
+     "file": "cello/50_p.flac",
+     "root_midi": 50,
+     "tune_cents": 0.8,
+     "loop_s": [
+      1.5,
+      6.85
+     ],
+     "release_at_s": 7.1,
+     "len_s": 9.624,
+     "source": "susvib_D2_v1_1.wav",
+     "source_sha256_16": "e8640dec9febc6e3",
+     "layers": {
+      "p": {
+       "file": "cello/50_p.flac",
+       "root_midi": 50,
+       "tune_cents": 0.8,
+       "loop_s": [
+        1.5,
+        6.85
+       ],
+       "release_at_s": 7.1,
+       "len_s": 9.624,
+       "source": "susvib_D2_v1_1.wav",
+       "source_sha256_16": "e8640dec9febc6e3"
+      },
+      "f": {
+       "file": "cello/50_f.flac",
+       "root_midi": 50,
+       "tune_cents": -1.0,
+       "loop_s": [
+        0.3,
+        10.3
+       ],
+       "release_at_s": 10.55,
+       "len_s": 12.0,
+       "source": "susvib_D2_v3_1.wav",
+       "source_sha256_16": "fc946615cd655057"
+      }
+     }
+    },
+    "74": {
+     "file": "cello/74_p.flac",
+     "root_midi": 74,
+     "tune_cents": 1.2,
+     "loop_s": [
+      0.7,
+      6.05
+     ],
+     "release_at_s": 6.3,
+     "len_s": 8.012,
+     "source": "susvib_D4_v1_1.wav",
+     "source_sha256_16": "b4aa3a7fec1f0e78",
+     "layers": {
+      "p": {
+       "file": "cello/74_p.flac",
+       "root_midi": 74,
+       "tune_cents": 1.2,
+       "loop_s": [
+        0.7,
+        6.05
+       ],
+       "release_at_s": 6.3,
+       "len_s": 8.012,
+       "source": "susvib_D4_v1_1.wav",
+       "source_sha256_16": "b4aa3a7fec1f0e78"
+      },
+      "f": {
+       "file": "cello/74_f.flac",
+       "root_midi": 74,
+       "tune_cents": 0.9,
+       "loop_s": [
+        0.3,
+        8.4
+       ],
+       "release_at_s": 8.65,
+       "len_s": 10.586,
+       "source": "susvib_D4_v3_1.wav",
+       "source_sha256_16": "2ea7f580738dbcf1"
+      }
+     }
+    },
+    "40": {
+     "file": "cello/40_p.flac",
+     "root_midi": 40,
+     "tune_cents": -4.1,
+     "loop_s": [
+      0.9,
+      7.8
+     ],
+     "release_at_s": 8.05,
+     "len_s": 9.312,
+     "source": "susvib_E1_v1_1.wav",
+     "source_sha256_16": "de31a61b02d4e1d5",
+     "layers": {
+      "p": {
+       "file": "cello/40_p.flac",
+       "root_midi": 40,
+       "tune_cents": -4.1,
+       "loop_s": [
+        0.9,
+        7.8
+       ],
+       "release_at_s": 8.05,
+       "len_s": 9.312,
+       "source": "susvib_E1_v1_1.wav",
+       "source_sha256_16": "de31a61b02d4e1d5"
+      },
+      "f": {
+       "file": "cello/40_f.flac",
+       "root_midi": 40,
+       "tune_cents": -2.7,
+       "loop_s": [
+        0.3,
+        10.1
+       ],
+       "release_at_s": 10.35,
+       "len_s": 11.642,
+       "source": "susvib_E1_v3_1.wav",
+       "source_sha256_16": "ee190b95be4f2416"
+      }
+     }
+    },
+    "64": {
+     "file": "cello/64_p.flac",
+     "root_midi": 64,
+     "tune_cents": -0.9,
+     "loop_s": [
+      0.5,
+      7.85
+     ],
+     "release_at_s": 8.1,
+     "len_s": 9.281,
+     "source": "susvib_E3_v1_1.wav",
+     "source_sha256_16": "d2f961e30bf64021",
+     "layers": {
+      "p": {
+       "file": "cello/64_p.flac",
+       "root_midi": 64,
+       "tune_cents": -0.9,
+       "loop_s": [
+        0.5,
+        7.85
+       ],
+       "release_at_s": 8.1,
+       "len_s": 9.281,
+       "source": "susvib_E3_v1_1.wav",
+       "source_sha256_16": "d2f961e30bf64021"
+      },
+      "f": {
+       "file": "cello/64_f.flac",
+       "root_midi": 64,
+       "tune_cents": 0.2,
+       "loop_s": [
+        0.3,
+        9.6
+       ],
+       "release_at_s": 9.85,
+       "len_s": 12.0,
+       "source": "susvib_E3_v3_1.wav",
+       "source_sha256_16": "24a7ffdc23087026"
+      }
+     }
+    },
+    "53": {
+     "file": "cello/53_p.flac",
+     "root_midi": 53,
+     "tune_cents": 1.1,
+     "loop_s": [
+      1.0,
+      6.8
+     ],
+     "release_at_s": 7.05,
+     "len_s": 8.261,
+     "source": "susvib_F2_v1_1.wav",
+     "source_sha256_16": "162054eab4ba1189",
+     "layers": {
+      "p": {
+       "file": "cello/53_p.flac",
+       "root_midi": 53,
+       "tune_cents": 1.1,
+       "loop_s": [
+        1.0,
+        6.8
+       ],
+       "release_at_s": 7.05,
+       "len_s": 8.261,
+       "source": "susvib_F2_v1_1.wav",
+       "source_sha256_16": "162054eab4ba1189"
+      },
+      "f": {
+       "file": "cello/53_f.flac",
+       "root_midi": 53,
+       "tune_cents": 0.5,
+       "loop_s": [
+        0.3,
+        9.6
+       ],
+       "release_at_s": 9.85,
+       "len_s": 11.575,
+       "source": "susvib_F2_v3_1.wav",
+       "source_sha256_16": "d965197faf2e6ab8"
+      }
+     }
+    },
+    "43": {
+     "file": "cello/43_p.flac",
+     "root_midi": 43,
+     "tune_cents": -0.1,
+     "loop_s": [
+      0.8,
+      6.55
+     ],
+     "release_at_s": 6.8,
+     "len_s": 8.161,
+     "source": "susvib_G1_v1_1.wav",
+     "source_sha256_16": "9e5d24e8e28d6c7f",
+     "layers": {
+      "p": {
+       "file": "cello/43_p.flac",
+       "root_midi": 43,
+       "tune_cents": -0.1,
+       "loop_s": [
+        0.8,
+        6.55
+       ],
+       "release_at_s": 6.8,
+       "len_s": 8.161,
+       "source": "susvib_G1_v1_1.wav",
+       "source_sha256_16": "9e5d24e8e28d6c7f"
+      },
+      "f": {
+       "file": "cello/43_f.flac",
+       "root_midi": 43,
+       "tune_cents": 0.3,
+       "loop_s": [
+        0.3,
+        10.55
+       ],
+       "release_at_s": 10.8,
+       "len_s": 12.0,
+       "source": "susvib_G1_v3_1.wav",
+       "source_sha256_16": "e4c61d4ab855ec20"
+      }
+     }
+    },
+    "67": {
+     "file": "cello/67_p.flac",
+     "root_midi": 67,
+     "tune_cents": 1.4,
+     "loop_s": [
+      1.3,
+      7.4
+     ],
+     "release_at_s": 7.65,
+     "len_s": 9.188,
+     "source": "susvib_G3_v1_1.wav",
+     "source_sha256_16": "8d658346b8d2054f",
+     "layers": {
+      "p": {
+       "file": "cello/67_p.flac",
+       "root_midi": 67,
+       "tune_cents": 1.4,
+       "loop_s": [
+        1.3,
+        7.4
+       ],
+       "release_at_s": 7.65,
+       "len_s": 9.188,
+       "source": "susvib_G3_v1_1.wav",
+       "source_sha256_16": "8d658346b8d2054f"
+      },
+      "f": {
+       "file": "cello/67_f.flac",
+       "root_midi": 67,
+       "tune_cents": 1.7,
+       "loop_s": [
+        0.3,
+        9.4
+       ],
+       "release_at_s": 9.65,
+       "len_s": 12.0,
+       "source": "susvib_G3_v3_1.wav",
+       "source_sha256_16": "17df597c259a8498"
+      }
+     }
+    }
+   },
+   "licence": "CC0 1.0 (VSCO-2-CE, Versilian Studios: recorded by Sam Gossner and Simon Dalzell)",
+   "what": "VSCO-2-CE Cello Section, sustain with vibrato (susvib), two bow weights",
+   "defaults": {
+    "send": 0.35,
+    "dry": 1.0,
+    "lp_vel": true,
+    "width": 0.8
+   }
+  },
+  "contrabass": {
+   "kind": "sampled",
+   "sustain": true,
+   "samples": {
+    "30": {
+     "file": "contrabass/30.flac",
+     "root_midi": 30,
+     "tune_cents": 0.4,
+     "loop_s": [
+      0.3,
+      8.25
+     ],
+     "release_at_s": 8.5,
+     "len_s": 9.055,
+     "source": "Fs1.wav",
+     "source_sha256_16": "0d75361dc8dc2780"
+    },
+    "34": {
+     "file": "contrabass/34.flac",
+     "root_midi": 34,
+     "tune_cents": 0.9,
+     "loop_s": [
+      0.45,
+      6.05
+     ],
+     "release_at_s": 6.3,
+     "len_s": 7.578,
+     "source": "As1.wav",
+     "source_sha256_16": "0d20e4f23a0f0dbb"
+    },
+    "36": {
+     "file": "contrabass/36.flac",
+     "root_midi": 36,
+     "tune_cents": 0.7,
+     "loop_s": [
+      0.3,
+      9.4
+     ],
+     "release_at_s": 9.65,
+     "len_s": 10.406,
+     "source": "C2.wav",
+     "source_sha256_16": "6431a777b4fb96e3"
+    },
+    "38": {
+     "file": "contrabass/38.flac",
+     "root_midi": 38,
+     "tune_cents": 0.6,
+     "loop_s": [
+      0.3,
+      11.45
+     ],
+     "release_at_s": 11.7,
+     "len_s": 12.0,
+     "source": "D2.wav",
+     "source_sha256_16": "8d6d71c9f823a2ff"
+    },
+    "40": {
+     "file": "contrabass/40.flac",
+     "root_midi": 40,
+     "tune_cents": 0.8,
+     "loop_s": [
+      0.55,
+      11.3
+     ],
+     "release_at_s": 11.55,
+     "len_s": 12.0,
+     "source": "E2.wav",
+     "source_sha256_16": "56b0506932d3c71f"
+    },
+    "42": {
+     "file": "contrabass/42.flac",
+     "root_midi": 42,
+     "tune_cents": 0.5,
+     "loop_s": [
+      0.75,
+      5.35
+     ],
+     "release_at_s": 5.6,
+     "len_s": 6.539,
+     "source": "Fs2.wav",
+     "source_sha256_16": "a58584d80850daef"
+    },
+    "45": {
+     "file": "contrabass/45.flac",
+     "root_midi": 45,
+     "tune_cents": 0.6,
+     "loop_s": [
+      0.55,
+      7.0
+     ],
+     "release_at_s": 7.25,
+     "len_s": 12.0,
+     "source": "A2.wav",
+     "source_sha256_16": "2e5751f6e584ec27"
+    },
+    "49": {
+     "file": "contrabass/49.flac",
+     "root_midi": 49,
+     "tune_cents": 0.0,
+     "loop_s": [
+      0.3,
+      6.65
+     ],
+     "release_at_s": 6.9,
+     "len_s": 7.647,
+     "source": "Cs3.wav",
+     "source_sha256_16": "e49c7fcb3bbf9fcb"
+    },
+    "52": {
+     "file": "contrabass/52.flac",
+     "root_midi": 52,
+     "tune_cents": 0.4,
+     "loop_s": [
+      0.45,
+      7.05
+     ],
+     "release_at_s": 7.3,
+     "len_s": 8.693,
+     "source": "E3.wav",
+     "source_sha256_16": "a35de7466bbe688f"
+    },
+    "56": {
+     "file": "contrabass/56.flac",
+     "root_midi": 56,
+     "tune_cents": 0.6,
+     "loop_s": [
+      0.3,
+      6.0
+     ],
+     "release_at_s": 6.25,
+     "len_s": 7.667,
+     "source": "Gs3.wav",
+     "source_sha256_16": "f2c294a248583a75"
+    }
+   },
+   "licence": "CC-BY 3.0 (tonejs-instruments by Nicholaus Brosowsky; these notes from VSCO 2, Versilian Studios)",
+   "what": "tonejs-instruments contrabass (VSCO 2), arco sustain",
+   "defaults": {
+    "send": 0.3,
+    "dry": 1.0,
+    "lp_vel": true
+   }
+  },
+  "organ": {
+   "kind": "sampled",
+   "sustain": true,
+   "samples": {
+    "24": {
+     "file": "organ/24.flac",
+     "root_midi": 24,
+     "tune_cents": 2.0,
+     "loop_s": [
+      0.3,
+      10.1
+     ],
+     "release_at_s": 10.35,
+     "len_s": 11.0,
+     "source": "C1.wav",
+     "source_sha256_16": "960370219c491af6"
+    },
+    "27": {
+     "file": "organ/27.flac",
+     "root_midi": 27,
+     "tune_cents": 5.0,
+     "loop_s": [
+      0.55,
+      9.85
+     ],
+     "release_at_s": 10.1,
+     "len_s": 11.0,
+     "source": "Ds1.wav",
+     "source_sha256_16": "f120470b495e188d"
+    },
+    "30": {
+     "file": "organ/30.flac",
+     "root_midi": 30,
+     "tune_cents": 1.6,
+     "loop_s": [
+      0.45,
+      10.05
+     ],
+     "release_at_s": 10.3,
+     "len_s": 11.0,
+     "source": "Fs1.wav",
+     "source_sha256_16": "bae5d1e54e9f5eeb"
+    },
+    "33": {
+     "file": "organ/33.flac",
+     "root_midi": 33,
+     "tune_cents": 1.0,
+     "loop_s": [
+      0.3,
+      10.0
+     ],
+     "release_at_s": 10.25,
+     "len_s": 11.0,
+     "source": "A1.wav",
+     "source_sha256_16": "0111e0a376cf749a"
+    },
+    "36": {
+     "file": "organ/36.flac",
+     "root_midi": 36,
+     "tune_cents": 2.8,
+     "loop_s": [
+      0.3,
+      9.85
+     ],
+     "release_at_s": 10.1,
+     "len_s": 11.0,
+     "source": "C2.wav",
+     "source_sha256_16": "1a20cd2758f0e4fa"
+    },
+    "39": {
+     "file": "organ/39.flac",
+     "root_midi": 39,
+     "tune_cents": 1.7,
+     "loop_s": [
+      0.45,
+      9.9
+     ],
+     "release_at_s": 10.15,
+     "len_s": 11.0,
+     "source": "Ds2.wav",
+     "source_sha256_16": "fcbcf0ba062deb1f"
+    },
+    "42": {
+     "file": "organ/42.flac",
+     "root_midi": 42,
+     "tune_cents": 2.8,
+     "loop_s": [
+      0.3,
+      9.95
+     ],
+     "release_at_s": 10.2,
+     "len_s": 11.0,
+     "source": "Fs2.wav",
+     "source_sha256_16": "a2b212d6a0c4ea42"
+    },
+    "45": {
+     "file": "organ/45.flac",
+     "root_midi": 45,
+     "tune_cents": -0.4,
+     "loop_s": [
+      0.3,
+      9.85
+     ],
+     "release_at_s": 10.1,
+     "len_s": 11.0,
+     "source": "A2.wav",
+     "source_sha256_16": "60b86a089d7081e9"
+    },
+    "48": {
+     "file": "organ/48.flac",
+     "root_midi": 48,
+     "tune_cents": -0.6,
+     "loop_s": [
+      0.55,
+      9.85
+     ],
+     "release_at_s": 10.1,
+     "len_s": 11.0,
+     "source": "C3.wav",
+     "source_sha256_16": "78e7cd7704edcee2"
+    },
+    "51": {
+     "file": "organ/51.flac",
+     "root_midi": 51,
+     "tune_cents": -3.1,
+     "loop_s": [
+      0.3,
+      9.8
+     ],
+     "release_at_s": 10.05,
+     "len_s": 11.0,
+     "source": "Ds3.wav",
+     "source_sha256_16": "99dddcd2786f72da"
+    },
+    "54": {
+     "file": "organ/54.flac",
+     "root_midi": 54,
+     "tune_cents": -0.7,
+     "loop_s": [
+      0.3,
+      9.85
+     ],
+     "release_at_s": 10.1,
+     "len_s": 11.0,
+     "source": "Fs3.wav",
+     "source_sha256_16": "c816a8905d42b157"
+    },
+    "57": {
+     "file": "organ/57.flac",
+     "root_midi": 57,
+     "tune_cents": 0.1,
+     "loop_s": [
+      0.3,
+      10.05
+     ],
+     "release_at_s": 10.3,
+     "len_s": 11.0,
+     "source": "A3.wav",
+     "source_sha256_16": "05ead937bd00a559"
+    },
+    "60": {
+     "file": "organ/60.flac",
+     "root_midi": 60,
+     "tune_cents": -1.2,
+     "loop_s": [
+      0.3,
+      10.0
+     ],
+     "release_at_s": 10.25,
+     "len_s": 11.0,
+     "source": "C4.wav",
+     "source_sha256_16": "ef9508f65efe6180"
+    },
+    "63": {
+     "file": "organ/63.flac",
+     "root_midi": 63,
+     "tune_cents": -1.7,
+     "loop_s": [
+      0.3,
+      9.9
+     ],
+     "release_at_s": 10.15,
+     "len_s": 11.0,
+     "source": "Ds4.wav",
+     "source_sha256_16": "d97ae0c4695db716"
+    },
+    "66": {
+     "file": "organ/66.flac",
+     "root_midi": 66,
+     "tune_cents": 0.2,
+     "loop_s": [
+      0.3,
+      9.8
+     ],
+     "release_at_s": 10.05,
+     "len_s": 11.0,
+     "source": "Fs4.wav",
+     "source_sha256_16": "6ac201eadd111a69"
+    },
+    "69": {
+     "file": "organ/69.flac",
+     "root_midi": 69,
+     "tune_cents": -1.1,
+     "loop_s": [
+      0.3,
+      10.0
+     ],
+     "release_at_s": 10.25,
+     "len_s": 11.0,
+     "source": "A4.wav",
+     "source_sha256_16": "77b0c3602c2aa121"
+    },
+    "72": {
+     "file": "organ/72.flac",
+     "root_midi": 72,
+     "tune_cents": -0.6,
+     "loop_s": [
+      0.3,
+      9.85
+     ],
+     "release_at_s": 10.1,
+     "len_s": 11.0,
+     "source": "C5.wav",
+     "source_sha256_16": "539ef28c2100197e"
+    }
+   },
+   "licence": "CC-BY 3.0 (tonejs-instruments by Nicholaus Brosowsky; these notes from VSCO 2, Versilian Studios)",
+   "what": "tonejs-instruments organ (VSCO 2), one registration; the renderer puts it at the far end of the church: low-passed, mostly reverb, with the same note an octave down as a soft 16-foot stop. It reads as an organ when it speaks quickly (attack up to 0.3 s) and stops short (release up to 1 s, the church carries the tail); slow swells make it sound like a pad",
+   "defaults": {
+    "send": 1.0,
+    "dry": 0.35,
+    "lp_hz": 3000,
+    "sub_octave_db": -10,
+    "width": 1.0
+   }
+  },
+  "piano": {
+   "kind": "sampled",
+   "sustain": false,
+   "layers": [
+    [
+     "p",
+     0.42
+    ],
+    [
+     "mf",
+     0.75
+    ],
+    [
+     "f",
+     1.01
+    ]
+   ],
+   "samples": {
+    "36": {
+     "file": "piano/36_mf.flac",
+     "root_midi": 36,
+     "tune_cents": 3.6,
+     "len_s": 14.0,
+     "source": "C2v8.ogg",
+     "source_sha256_16": "80af2088e4071cfd",
+     "layers": {
+      "p": {
+       "file": "piano/36_p.flac",
+       "root_midi": 36,
+       "tune_cents": 0.5,
+       "len_s": 14.0,
+       "source": "C2v4.ogg",
+       "source_sha256_16": "53a4dc4e0a11b990"
+      },
+      "mf": {
+       "file": "piano/36_mf.flac",
+       "root_midi": 36,
+       "tune_cents": 3.6,
+       "len_s": 14.0,
+       "source": "C2v8.ogg",
+       "source_sha256_16": "80af2088e4071cfd"
+      },
+      "f": {
+       "file": "piano/36_f.flac",
+       "root_midi": 36,
+       "tune_cents": 5.8,
+       "len_s": 14.0,
+       "source": "C2v12.ogg",
+       "source_sha256_16": "3c3c364907d0673f"
+      }
+     }
+    },
+    "39": {
+     "file": "piano/39_mf.flac",
+     "root_midi": 39,
+     "tune_cents": 4.7,
+     "len_s": 13.625,
+     "source": "D#2v8.ogg",
+     "source_sha256_16": "2525436d82153e8c",
+     "layers": {
+      "p": {
+       "file": "piano/39_p.flac",
+       "root_midi": 39,
+       "tune_cents": 2.0,
+       "len_s": 13.625,
+       "source": "D#2v4.ogg",
+       "source_sha256_16": "3e85b81936ac5aaa"
+      },
+      "mf": {
+       "file": "piano/39_mf.flac",
+       "root_midi": 39,
+       "tune_cents": 4.7,
+       "len_s": 13.625,
+       "source": "D#2v8.ogg",
+       "source_sha256_16": "2525436d82153e8c"
+      },
+      "f": {
+       "file": "piano/39_f.flac",
+       "root_midi": 39,
+       "tune_cents": 6.3,
+       "len_s": 13.625,
+       "source": "D#2v12.ogg",
+       "source_sha256_16": "48a907d8732d4e13"
+      }
+     }
+    },
+    "42": {
+     "file": "piano/42_mf.flac",
+     "root_midi": 42,
+     "tune_cents": 0.9,
+     "len_s": 13.25,
+     "source": "F#2v8.ogg",
+     "source_sha256_16": "cbbfb533c7280220",
+     "layers": {
+      "p": {
+       "file": "piano/42_p.flac",
+       "root_midi": 42,
+       "tune_cents": -0.5,
+       "len_s": 13.25,
+       "source": "F#2v4.ogg",
+       "source_sha256_16": "c010d5cc67a54f8d"
+      },
+      "mf": {
+       "file": "piano/42_mf.flac",
+       "root_midi": 42,
+       "tune_cents": 0.9,
+       "len_s": 13.25,
+       "source": "F#2v8.ogg",
+       "source_sha256_16": "cbbfb533c7280220"
+      },
+      "f": {
+       "file": "piano/42_f.flac",
+       "root_midi": 42,
+       "tune_cents": 2.5,
+       "len_s": 13.25,
+       "source": "F#2v12.ogg",
+       "source_sha256_16": "aa128ba1c16de19e"
+      }
+     }
+    },
+    "45": {
+     "file": "piano/45_mf.flac",
+     "root_midi": 45,
+     "tune_cents": 2.2,
+     "len_s": 12.875,
+     "source": "A2v8.ogg",
+     "source_sha256_16": "098e2a5848ba9435",
+     "layers": {
+      "p": {
+       "file": "piano/45_p.flac",
+       "root_midi": 45,
+       "tune_cents": 0.7,
+       "len_s": 12.875,
+       "source": "A2v4.ogg",
+       "source_sha256_16": "81d7ec03975f55d2"
+      },
+      "mf": {
+       "file": "piano/45_mf.flac",
+       "root_midi": 45,
+       "tune_cents": 2.2,
+       "len_s": 12.875,
+       "source": "A2v8.ogg",
+       "source_sha256_16": "098e2a5848ba9435"
+      },
+      "f": {
+       "file": "piano/45_f.flac",
+       "root_midi": 45,
+       "tune_cents": 4.3,
+       "len_s": 12.875,
+       "source": "A2v12.ogg",
+       "source_sha256_16": "cbc6ff66de4fcb1d"
+      }
+     }
+    },
+    "48": {
+     "file": "piano/48_mf.flac",
+     "root_midi": 48,
+     "tune_cents": -1.9,
+     "len_s": 12.5,
+     "source": "C3v8.ogg",
+     "source_sha256_16": "a768ecc807a36131",
+     "layers": {
+      "p": {
+       "file": "piano/48_p.flac",
+       "root_midi": 48,
+       "tune_cents": -2.4,
+       "len_s": 12.5,
+       "source": "C3v4.ogg",
+       "source_sha256_16": "5850772fd961cb7f"
+      },
+      "mf": {
+       "file": "piano/48_mf.flac",
+       "root_midi": 48,
+       "tune_cents": -1.9,
+       "len_s": 12.5,
+       "source": "C3v8.ogg",
+       "source_sha256_16": "a768ecc807a36131"
+      },
+      "f": {
+       "file": "piano/48_f.flac",
+       "root_midi": 48,
+       "tune_cents": -1.3,
+       "len_s": 12.5,
+       "source": "C3v12.ogg",
+       "source_sha256_16": "1e60b5a82deefcc3"
+      }
+     }
+    },
+    "51": {
+     "file": "piano/51_mf.flac",
+     "root_midi": 51,
+     "tune_cents": 0.0,
+     "len_s": 12.125,
+     "source": "D#3v8.ogg",
+     "source_sha256_16": "1572a50a9dbdcc11",
+     "layers": {
+      "p": {
+       "file": "piano/51_p.flac",
+       "root_midi": 51,
+       "tune_cents": -0.4,
+       "len_s": 12.125,
+       "source": "D#3v4.ogg",
+       "source_sha256_16": "c22f685ee8cad26c"
+      },
+      "mf": {
+       "file": "piano/51_mf.flac",
+       "root_midi": 51,
+       "tune_cents": 0.0,
+       "len_s": 12.125,
+       "source": "D#3v8.ogg",
+       "source_sha256_16": "1572a50a9dbdcc11"
+      },
+      "f": {
+       "file": "piano/51_f.flac",
+       "root_midi": 51,
+       "tune_cents": 0.6,
+       "len_s": 12.125,
+       "source": "D#3v12.ogg",
+       "source_sha256_16": "17c8ec6265802a20"
+      }
+     }
+    },
+    "54": {
+     "file": "piano/54_mf.flac",
+     "root_midi": 54,
+     "tune_cents": -0.1,
+     "len_s": 11.75,
+     "source": "F#3v8.ogg",
+     "source_sha256_16": "215377a98d4538fb",
+     "layers": {
+      "p": {
+       "file": "piano/54_p.flac",
+       "root_midi": 54,
+       "tune_cents": -1.3,
+       "len_s": 11.75,
+       "source": "F#3v4.ogg",
+       "source_sha256_16": "31b539dbd1424551"
+      },
+      "mf": {
+       "file": "piano/54_mf.flac",
+       "root_midi": 54,
+       "tune_cents": -0.1,
+       "len_s": 11.75,
+       "source": "F#3v8.ogg",
+       "source_sha256_16": "215377a98d4538fb"
+      },
+      "f": {
+       "file": "piano/54_f.flac",
+       "root_midi": 54,
+       "tune_cents": 0.7,
+       "len_s": 11.75,
+       "source": "F#3v12.ogg",
+       "source_sha256_16": "0b951825e9764284"
+      }
+     }
+    },
+    "57": {
+     "file": "piano/57_mf.flac",
+     "root_midi": 57,
+     "tune_cents": 4.5,
+     "len_s": 11.375,
+     "source": "A3v8.ogg",
+     "source_sha256_16": "6347638258cdf4ba",
+     "layers": {
+      "p": {
+       "file": "piano/57_p.flac",
+       "root_midi": 57,
+       "tune_cents": 2.4,
+       "len_s": 11.375,
+       "source": "A3v4.ogg",
+       "source_sha256_16": "1b9c6b14dc5dd569"
+      },
+      "mf": {
+       "file": "piano/57_mf.flac",
+       "root_midi": 57,
+       "tune_cents": 4.5,
+       "len_s": 11.375,
+       "source": "A3v8.ogg",
+       "source_sha256_16": "6347638258cdf4ba"
+      },
+      "f": {
+       "file": "piano/57_f.flac",
+       "root_midi": 57,
+       "tune_cents": 7.9,
+       "len_s": 11.375,
+       "source": "A3v12.ogg",
+       "source_sha256_16": "dccc45f7b55236d5"
+      }
+     }
+    },
+    "60": {
+     "file": "piano/60_mf.flac",
+     "root_midi": 60,
+     "tune_cents": 2.4,
+     "len_s": 11.0,
+     "source": "C4v8.ogg",
+     "source_sha256_16": "a8e3af0f32e8d12b",
+     "layers": {
+      "p": {
+       "file": "piano/60_p.flac",
+       "root_midi": 60,
+       "tune_cents": 1.3,
+       "len_s": 11.0,
+       "source": "C4v4.ogg",
+       "source_sha256_16": "c1b321238e833978"
+      },
+      "mf": {
+       "file": "piano/60_mf.flac",
+       "root_midi": 60,
+       "tune_cents": 2.4,
+       "len_s": 11.0,
+       "source": "C4v8.ogg",
+       "source_sha256_16": "a8e3af0f32e8d12b"
+      },
+      "f": {
+       "file": "piano/60_f.flac",
+       "root_midi": 60,
+       "tune_cents": 5.3,
+       "len_s": 11.0,
+       "source": "C4v12.ogg",
+       "source_sha256_16": "72c0a8a153bab9cd"
+      }
+     }
+    },
+    "63": {
+     "file": "piano/63_mf.flac",
+     "root_midi": 63,
+     "tune_cents": 5.3,
+     "len_s": 10.5,
+     "source": "D#4v8.ogg",
+     "source_sha256_16": "d55c41b7351b6e98",
+     "layers": {
+      "p": {
+       "file": "piano/63_p.flac",
+       "root_midi": 63,
+       "tune_cents": 4.5,
+       "len_s": 10.5,
+       "source": "D#4v4.ogg",
+       "source_sha256_16": "4d99ad68de30707c"
+      },
+      "mf": {
+       "file": "piano/63_mf.flac",
+       "root_midi": 63,
+       "tune_cents": 5.3,
+       "len_s": 10.5,
+       "source": "D#4v8.ogg",
+       "source_sha256_16": "d55c41b7351b6e98"
+      },
+      "f": {
+       "file": "piano/63_f.flac",
+       "root_midi": 63,
+       "tune_cents": 5.7,
+       "len_s": 10.5,
+       "source": "D#4v12.ogg",
+       "source_sha256_16": "3a07cf94e1e9b287"
+      }
+     }
+    },
+    "66": {
+     "file": "piano/66_mf.flac",
+     "root_midi": 66,
+     "tune_cents": 0.1,
+     "len_s": 10.0,
+     "source": "F#4v8.ogg",
+     "source_sha256_16": "d8d462505820563b",
+     "layers": {
+      "p": {
+       "file": "piano/66_p.flac",
+       "root_midi": 66,
+       "tune_cents": -0.4,
+       "len_s": 10.0,
+       "source": "F#4v4.ogg",
+       "source_sha256_16": "e6772c3053a2ef32"
+      },
+      "mf": {
+       "file": "piano/66_mf.flac",
+       "root_midi": 66,
+       "tune_cents": 0.1,
+       "len_s": 10.0,
+       "source": "F#4v8.ogg",
+       "source_sha256_16": "d8d462505820563b"
+      },
+      "f": {
+       "file": "piano/66_f.flac",
+       "root_midi": 66,
+       "tune_cents": 0.8,
+       "len_s": 10.0,
+       "source": "F#4v12.ogg",
+       "source_sha256_16": "3dece8d2f128bfb3"
+      }
+     }
+    },
+    "69": {
+     "file": "piano/69_mf.flac",
+     "root_midi": 69,
+     "tune_cents": 8.7,
+     "len_s": 9.5,
+     "source": "A4v8.ogg",
+     "source_sha256_16": "8a6e3ea98243fad8",
+     "layers": {
+      "p": {
+       "file": "piano/69_p.flac",
+       "root_midi": 69,
+       "tune_cents": 5.7,
+       "len_s": 9.5,
+       "source": "A4v4.ogg",
+       "source_sha256_16": "7539da664e02943f"
+      },
+      "mf": {
+       "file": "piano/69_mf.flac",
+       "root_midi": 69,
+       "tune_cents": 8.7,
+       "len_s": 9.5,
+       "source": "A4v8.ogg",
+       "source_sha256_16": "8a6e3ea98243fad8"
+      },
+      "f": {
+       "file": "piano/69_f.flac",
+       "root_midi": 69,
+       "tune_cents": 12.1,
+       "len_s": 9.5,
+       "source": "A4v12.ogg",
+       "source_sha256_16": "869b4f6220da7918"
+      }
+     }
+    },
+    "72": {
+     "file": "piano/72_mf.flac",
+     "root_midi": 72,
+     "tune_cents": 8.9,
+     "len_s": 9.0,
+     "source": "C5v8.ogg",
+     "source_sha256_16": "092df850b8959f17",
+     "layers": {
+      "p": {
+       "file": "piano/72_p.flac",
+       "root_midi": 72,
+       "tune_cents": 8.5,
+       "len_s": 9.0,
+       "source": "C5v4.ogg",
+       "source_sha256_16": "a8d69aeb9f444c2f"
+      },
+      "mf": {
+       "file": "piano/72_mf.flac",
+       "root_midi": 72,
+       "tune_cents": 8.9,
+       "len_s": 9.0,
+       "source": "C5v8.ogg",
+       "source_sha256_16": "092df850b8959f17"
+      },
+      "f": {
+       "file": "piano/72_f.flac",
+       "root_midi": 72,
+       "tune_cents": 9.0,
+       "len_s": 9.0,
+       "source": "C5v12.ogg",
+       "source_sha256_16": "087e35b7fef25da7"
+      }
+     }
+    },
+    "75": {
+     "file": "piano/75_mf.flac",
+     "root_midi": 75,
+     "tune_cents": 5.2,
+     "len_s": 8.5,
+     "source": "D#5v8.ogg",
+     "source_sha256_16": "da4852f8e44e59e0",
+     "layers": {
+      "p": {
+       "file": "piano/75_p.flac",
+       "root_midi": 75,
+       "tune_cents": 4.6,
+       "len_s": 8.5,
+       "source": "D#5v4.ogg",
+       "source_sha256_16": "9ef915e99fee990a"
+      },
+      "mf": {
+       "file": "piano/75_mf.flac",
+       "root_midi": 75,
+       "tune_cents": 5.2,
+       "len_s": 8.5,
+       "source": "D#5v8.ogg",
+       "source_sha256_16": "da4852f8e44e59e0"
+      },
+      "f": {
+       "file": "piano/75_f.flac",
+       "root_midi": 75,
+       "tune_cents": 6.3,
+       "len_s": 8.5,
+       "source": "D#5v12.ogg",
+       "source_sha256_16": "081082da96a48b21"
+      }
+     }
+    },
+    "78": {
+     "file": "piano/78_mf.flac",
+     "root_midi": 78,
+     "tune_cents": 5.1,
+     "len_s": 8.0,
+     "source": "F#5v8.ogg",
+     "source_sha256_16": "1b32e45f2017a29b",
+     "layers": {
+      "p": {
+       "file": "piano/78_p.flac",
+       "root_midi": 78,
+       "tune_cents": 4.8,
+       "len_s": 8.0,
+       "source": "F#5v4.ogg",
+       "source_sha256_16": "4f528760a95f5513"
+      },
+      "mf": {
+       "file": "piano/78_mf.flac",
+       "root_midi": 78,
+       "tune_cents": 5.1,
+       "len_s": 8.0,
+       "source": "F#5v8.ogg",
+       "source_sha256_16": "1b32e45f2017a29b"
+      },
+      "f": {
+       "file": "piano/78_f.flac",
+       "root_midi": 78,
+       "tune_cents": 5.5,
+       "len_s": 8.0,
+       "source": "F#5v12.ogg",
+       "source_sha256_16": "38e24c170619a539"
+      }
+     }
+    },
+    "81": {
+     "file": "piano/81_mf.flac",
+     "root_midi": 81,
+     "tune_cents": 8.6,
+     "len_s": 7.5,
+     "source": "A5v8.ogg",
+     "source_sha256_16": "7064beb6b213d9f0",
+     "layers": {
+      "p": {
+       "file": "piano/81_p.flac",
+       "root_midi": 81,
+       "tune_cents": 9.3,
+       "len_s": 6.866,
+       "source": "A5v4.ogg",
+       "source_sha256_16": "f1d59a99b978db2d"
+      },
+      "mf": {
+       "file": "piano/81_mf.flac",
+       "root_midi": 81,
+       "tune_cents": 8.6,
+       "len_s": 7.5,
+       "source": "A5v8.ogg",
+       "source_sha256_16": "7064beb6b213d9f0"
+      },
+      "f": {
+       "file": "piano/81_f.flac",
+       "root_midi": 81,
+       "tune_cents": 8.6,
+       "len_s": 7.5,
+       "source": "A5v12.ogg",
+       "source_sha256_16": "0454519b22b048c5"
+      }
+     }
+    },
+    "84": {
+     "file": "piano/84_mf.flac",
+     "root_midi": 84,
+     "tune_cents": 12.6,
+     "len_s": 6.229,
+     "source": "C6v8.ogg",
+     "source_sha256_16": "a57c280342cbfda0",
+     "layers": {
+      "p": {
+       "file": "piano/84_p.flac",
+       "root_midi": 84,
+       "tune_cents": 14.1,
+       "len_s": 5.447,
+       "source": "C6v4.ogg",
+       "source_sha256_16": "1ce5458c5ec6e2d7"
+      },
+      "mf": {
+       "file": "piano/84_mf.flac",
+       "root_midi": 84,
+       "tune_cents": 12.6,
+       "len_s": 6.229,
+       "source": "C6v8.ogg",
+       "source_sha256_16": "a57c280342cbfda0"
+      },
+      "f": {
+       "file": "piano/84_f.flac",
+       "root_midi": 84,
+       "tune_cents": 13.9,
+       "len_s": 6.252,
+       "source": "C6v12.ogg",
+       "source_sha256_16": "ea3bb10356652096"
+      }
+     }
+    },
+    "87": {
+     "file": "piano/87_mf.flac",
+     "root_midi": 87,
+     "tune_cents": 13.0,
+     "len_s": 6.25,
+     "source": "D#6v8.ogg",
+     "source_sha256_16": "0c27bec1b29c5aa4",
+     "layers": {
+      "p": {
+       "file": "piano/87_p.flac",
+       "root_midi": 87,
+       "tune_cents": 13.2,
+       "len_s": 6.25,
+       "source": "D#6v4.ogg",
+       "source_sha256_16": "4d9c03e57187fbb5"
+      },
+      "mf": {
+       "file": "piano/87_mf.flac",
+       "root_midi": 87,
+       "tune_cents": 13.0,
+       "len_s": 6.25,
+       "source": "D#6v8.ogg",
+       "source_sha256_16": "0c27bec1b29c5aa4"
+      },
+      "f": {
+       "file": "piano/87_f.flac",
+       "root_midi": 87,
+       "tune_cents": 13.7,
+       "len_s": 6.25,
+       "source": "D#6v12.ogg",
+       "source_sha256_16": "de70e58ceaac9906"
+      }
+     }
+    },
+    "90": {
+     "file": "piano/90_mf.flac",
+     "root_midi": 90,
+     "tune_cents": 17.6,
+     "len_s": 5.5,
+     "source": "F#6v8.ogg",
+     "source_sha256_16": "2ab129beec61d71f",
+     "layers": {
+      "p": {
+       "file": "piano/90_p.flac",
+       "root_midi": 90,
+       "tune_cents": 17.9,
+       "len_s": 5.5,
+       "source": "F#6v4.ogg",
+       "source_sha256_16": "ec2f8a04759b5b87"
+      },
+      "mf": {
+       "file": "piano/90_mf.flac",
+       "root_midi": 90,
+       "tune_cents": 17.6,
+       "len_s": 5.5,
+       "source": "F#6v8.ogg",
+       "source_sha256_16": "2ab129beec61d71f"
+      },
+      "f": {
+       "file": "piano/90_f.flac",
+       "root_midi": 90,
+       "tune_cents": 17.5,
+       "len_s": 5.5,
+       "source": "F#6v12.ogg",
+       "source_sha256_16": "8365bbe16e1eb4f9"
+      }
+     }
+    },
+    "93": {
+     "file": "piano/93_mf.flac",
+     "root_midi": 93,
+     "tune_cents": 14.5,
+     "len_s": 4.75,
+     "source": "A6v8.ogg",
+     "source_sha256_16": "a3d1ef163d33831b",
+     "layers": {
+      "p": {
+       "file": "piano/93_p.flac",
+       "root_midi": 93,
+       "tune_cents": 14.9,
+       "len_s": 4.75,
+       "source": "A6v4.ogg",
+       "source_sha256_16": "7adb30ce7956d167"
+      },
+      "mf": {
+       "file": "piano/93_mf.flac",
+       "root_midi": 93,
+       "tune_cents": 14.5,
+       "len_s": 4.75,
+       "source": "A6v8.ogg",
+       "source_sha256_16": "a3d1ef163d33831b"
+      },
+      "f": {
+       "file": "piano/93_f.flac",
+       "root_midi": 93,
+       "tune_cents": 14.1,
+       "len_s": 4.75,
+       "source": "A6v12.ogg",
+       "source_sha256_16": "5dd0ac6b7443d16f"
+      }
+     }
+    },
+    "96": {
+     "file": "piano/96_mf.flac",
+     "root_midi": 96,
+     "tune_cents": 29.3,
+     "len_s": 4.0,
+     "source": "C7v8.ogg",
+     "source_sha256_16": "b0632accfce9af5a",
+     "layers": {
+      "p": {
+       "file": "piano/96_p.flac",
+       "root_midi": 96,
+       "tune_cents": 29.9,
+       "len_s": 4.0,
+       "source": "C7v4.ogg",
+       "source_sha256_16": "a93c8c2b145b4fa6"
+      },
+      "mf": {
+       "file": "piano/96_mf.flac",
+       "root_midi": 96,
+       "tune_cents": 29.3,
+       "len_s": 4.0,
+       "source": "C7v8.ogg",
+       "source_sha256_16": "b0632accfce9af5a"
+      },
+      "f": {
+       "file": "piano/96_f.flac",
+       "root_midi": 96,
+       "tune_cents": 28.2,
+       "len_s": 4.0,
+       "source": "C7v12.ogg",
+       "source_sha256_16": "4f41bb7b07cc83c0"
+      }
+     }
+    }
+   },
+   "licence": "CC-BY 3.0 (Salamander Grand Piano V3 by Alexander Holm)",
+   "what": "Salamander Grand Piano V3 (Yamaha C5), velocity layers 4, 8 and 12 of 16",
+   "defaults": {
+    "send": 0.4,
+    "dry": 1.0,
+    "release": 0.35,
+    "width": 0.9
+   },
+   "stretch_poly": [
+    0.01127671,
+    -1.17523562,
+    31.63717555
+   ]
+  },
+  "music_box": {
+   "kind": "synth",
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "what": "comb-and-pin music box, synthesised per note (tools/score_dsp.py music_box_note): a clamped tine's four bending modes as beating pairs, a 2 ms pluck, the pin's click, a small wooden box; every tine a fixed few cents off (an old comb). Rings 1 to 2.5 s by register; dur longer than that is not held",
+   "defaults": {
+    "send": 0.0,
+    "dry": 1.0
+   }
+  },
+  "sub": {
+   "kind": "synth",
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "what": "sub-bass drone, synthesised (score_dsp.sub_drone): two sines a fifth of a hertz apart, a trace of the octave, a slow drift; meant for 30 to 60 Hz (MIDI 23 to 35)",
+   "defaults": {
+    "send": 0.0,
+    "dry": 1.0,
+    "attack": 3.0,
+    "release": 3.0
+   }
+  },
+  "winter_wind": {
+   "kind": "bed",
+   "file": "beds/winter_wind.flac",
+   "loop": true,
+   "licence": "Stability AI Community License (Stable Audio 3.0 Small, generated here; free below USD 1M revenue a year)",
+   "made_from": [
+    {
+     "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+     "prompt": "Cold winter wind blowing softly outside a building at night, low gentle gusts brushing against windows, snow falling, distant and steady.",
+     "seed": 51,
+     "asked_s": 20,
+     "take": "audio/gen/score/winter_wind_s51.f32.wav",
+     "sha256_16": "b52bf4243c1e6396"
+    },
+    {
+     "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+     "prompt": "Cold winter wind blowing softly outside a building at night, low gentle gusts brushing against windows, snow falling, distant and steady.",
+     "seed": 52,
+     "asked_s": 20,
+     "take": "audio/gen/score/winter_wind_s52.f32.wav",
+     "sha256_16": "4ce8ec5fe8ecae5d"
+    },
+    {
+     "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+     "prompt": "Cold winter wind blowing softly outside a building at night, low gentle gusts brushing against windows, snow falling, distant and steady.",
+     "seed": 53,
+     "asked_s": 20,
+     "take": "audio/gen/score/winter_wind_s53.f32.wav",
+     "sha256_16": "2ec287164040ca4a"
+    }
+   ],
+   "what": "soft winter wind outside a building, 45.0 s seamless loop, wide",
+   "defaults": {
+    "send": 0.08,
+    "dry": 1.0
+   }
+  },
+  "fluorescent_hum": {
+   "kind": "bed",
+   "file": "beds/fluorescent_hum.flac",
+   "loop": true,
+   "licence": "Stability AI Community License (Stable Audio 3.0 Small, generated here; free below USD 1M revenue a year)",
+   "made_from": [
+    {
+     "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+     "prompt": "The steady electrical hum and faint buzz of old fluorescent tube lights in an empty corridor at night, constant and unchanging, close.",
+     "seed": 41,
+     "asked_s": 20,
+     "take": "audio/gen/score/fluoro_hum_s41.f32.wav",
+     "sha256_16": "0a2d823790e378af"
+    },
+    {
+     "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+     "prompt": "The steady electrical hum and faint buzz of old fluorescent tube lights in an empty corridor at night, constant and unchanging, close.",
+     "seed": 42,
+     "asked_s": 20,
+     "take": "audio/gen/score/fluoro_hum_s42.f32.wav",
+     "sha256_16": "29626f7c33843481"
+    }
+   ],
+   "what": "old fluorescent tubes, 100 Hz hum and ballast buzz, 34.8 s seamless loop, mono",
+   "defaults": {
+    "send": 0.0,
+    "dry": 1.0
+   }
+  },
+  "bowed_metal": {
+   "kind": "sampled",
+   "sustain": true,
+   "samples": {
+    "69": {
+     "file": "bowed_metal/69.flac",
+     "root_midi": 69,
+     "tune_cents": 29.3,
+     "loop_s": [
+      1.5,
+      10.95
+     ],
+     "release_at_s": 11.2,
+     "len_s": 12.0,
+     "strongest_partial_hz": 447.5,
+     "made_from": {
+      "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+      "prompt": "A thin steel sheet bowed slowly with a violin bow, a high eerie singing metallic drone with shifting inharmonic overtones, a slow swell, in a dark reverberant room.",
+      "seed": 31,
+      "asked_s": 12,
+      "take": "audio/gen/score/bowed_sheet_s31.f32.wav",
+      "sha256_16": "22e0dae11b4a9304"
+     }
+    },
+    "76": {
+     "file": "bowed_metal/76.flac",
+     "root_midi": 76,
+     "tune_cents": 17.6,
+     "loop_s": [
+      0.75,
+      10.4
+     ],
+     "release_at_s": 10.65,
+     "len_s": 12.0,
+     "strongest_partial_hz": 666.0,
+     "made_from": {
+      "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+      "prompt": "A thin steel sheet bowed slowly with a violin bow, a high eerie singing metallic drone with shifting inharmonic overtones, a slow swell, in a dark reverberant room.",
+      "seed": 32,
+      "asked_s": 12,
+      "take": "audio/gen/score/bowed_sheet_s32.f32.wav",
+      "sha256_16": "9e96a8fc1079d8ff"
+     }
+    },
+    "82": {
+     "file": "bowed_metal/82.flac",
+     "root_midi": 82,
+     "tune_cents": 22.0,
+     "loop_s": [
+      1.3,
+      11.75
+     ],
+     "release_at_s": 11.95,
+     "len_s": 12.0,
+     "strongest_partial_hz": 944.2,
+     "made_from": {
+      "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+      "prompt": "A small brass crotale disc bowed with a violin bow, a high pure ringing metallic tone that swells in slowly and hangs, eerie, close recording in a quiet room.",
+      "seed": 81,
+      "asked_s": 12,
+      "take": "audio/gen/score/crotale_bowed_s81.f32.wav",
+      "sha256_16": "dde396852e77a883"
+     }
+    }
+   },
+   "bed_file": "bowed_metal/bed.flac",
+   "bed_made_from": {
+    "model": "Stable Audio 3.0 Small SFX (q8_0 GGUF, audio.cpp, CPU, 8 steps, guidance 1.0)",
+    "prompt": "A large crash cymbal bowed slowly with a double bass bow, an eerie sustained metallic singing tone that swells up slowly and rings on, shimmering inharmonic overtones, close recording in a quiet room.",
+    "seed": 12,
+    "asked_s": 12,
+    "take": "audio/gen/score/bowed_cymbal_s12.f32.wav",
+    "sha256_16": "5e800b4d839c79e9"
+   },
+   "licence": "Stability AI Community License (Stable Audio 3.0 Small, generated here; free below USD 1M revenue a year)",
+   "what": "bowed metal (generated takes: bowed_sheet_s31, bowed_sheet_s32, crotale_bowed_s81), each rooted on its strongest partial; with no midi a bed plays the bowed cymbal (bowed_cymbal_s12) as it is",
+   "defaults": {
+    "send": 0.5,
+    "dry": 0.9,
+    "attack": 1.5,
+    "release": 2.5
+   }
+  },
+  "child_ghost_partridge": {
+   "kind": "bed",
+   "file": "child/child_ghost_partridge.flac",
+   "loop": false,
+   "root_midi": 63.73,
+   "what": "\"and a partridge in a pear tree\" at half speed, her pitch kept, far away under a long dark reverb",
+   "len_s": 12.45,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/T01_girl_voice.mp3"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_ghost_rings": {
+   "kind": "bed",
+   "file": "child/child_ghost_rings.flac",
+   "loop": false,
+   "root_midi": 66.94,
+   "what": "\"Five gold rings\" at half speed, pitch kept, far away",
+   "len_s": 10.9,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/CHILD_C5_t1.mp4"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_reverse_partridge": {
+   "kind": "bed",
+   "file": "child/child_reverse_partridge.flac",
+   "loop": false,
+   "root_midi": null,
+   "what": "the partridge phrase reversed, at two-thirds speed, far away",
+   "len_s": 11.25,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/T01_girl_voice.mp3"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_reverse_rings": {
+   "kind": "bed",
+   "file": "child/child_reverse_rings.flac",
+   "loop": false,
+   "root_midi": null,
+   "what": "\"Five gold rings\" reversed, at two-thirds speed, far away",
+   "len_s": 9.4,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/CHILD_C5_t1.mp4"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_slow_partridge": {
+   "kind": "bed",
+   "file": "child/child_slow_partridge.flac",
+   "loop": false,
+   "root_midi": 51.73,
+   "what": "the partridge phrase at half speed like slowed tape (an octave lower), dark and far",
+   "len_s": 12.45,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/T01_girl_voice.mp3"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_stretch_rings": {
+   "kind": "bed",
+   "file": "child/child_stretch_rings.flac",
+   "loop": false,
+   "root_midi": 66.94,
+   "what": "\"Five gold rings\" stretched to a quarter speed with her pitch kept: three long held vowels, far",
+   "len_s": 16.2,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/CHILD_C5_t1.mp4"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_low_partridge": {
+   "kind": "bed",
+   "file": "child/child_low_partridge.flac",
+   "loop": false,
+   "root_midi": 58.73,
+   "what": "the partridge phrase at a third of its speed and a fourth lower, far",
+   "len_s": 14.45,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/T01_girl_voice.mp3"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_smear_partridge": {
+   "kind": "bed",
+   "file": "child/child_smear_partridge.flac",
+   "loop": true,
+   "root_midi": 63.73,
+   "what": "a slow cloud of grains of her voice (the partridge phrase), the words dissolved, 24 s seamless loop",
+   "len_s": 24.0,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/T01_girl_voice.mp3"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_smear_rings": {
+   "kind": "bed",
+   "file": "child/child_smear_rings.flac",
+   "loop": true,
+   "root_midi": 66.94,
+   "what": "a slow cloud of grains of her voice (\"Five gold rings\"), the words dissolved, 24 s seamless loop",
+   "len_s": 24.0,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/CHILD_C5_t1.mp4"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_whisper_partridge": {
+   "kind": "bed",
+   "file": "child/child_whisper_partridge.flac",
+   "loop": false,
+   "root_midi": null,
+   "what": "the partridge phrase as breath only, no voice, at two-thirds speed, a little room",
+   "len_s": 8.35,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/T01_girl_voice.mp3"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_whisper_rings": {
+   "kind": "bed",
+   "file": "child/child_whisper_rings.flac",
+   "loop": false,
+   "root_midi": null,
+   "what": "\"Five gold rings\" as breath only, two-thirds speed",
+   "len_s": 7.6,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/CHILD_C5_t1.mp4"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_hum_tree": {
+   "kind": "bed",
+   "file": "child/child_hum_tree.flac",
+   "loop": true,
+   "root_midi": 59.94,
+   "what": "the \"ee\" of \"pear tree\" held on, about middle C, 24 s seamless loop, far",
+   "len_s": 24.0,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/T01_girl_voice.mp3"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "child_hum_rings": {
+   "kind": "bed",
+   "file": "child/child_hum_rings.flac",
+   "loop": true,
+   "root_midi": 65.1,
+   "what": "the \"i\" of \"rings\" held on, about F above middle C, 24 s seamless loop, far",
+   "len_s": 24.0,
+   "licence": "the production's own (made here from TWELVE's own takes or synthesised in code)",
+   "made_from": [
+    "out/takes/CHILD_C5_t1.mp4"
+   ],
+   "defaults": {
+    "send": 0.25,
+    "dry": 1.0
+   }
+  },
+  "radio_band": {
+   "kind": "bed",
+   "file": "beds/radio_band.flac",
+   "loop": true,
+   "licence": "CC0 1.0 (VSCO-2-CE, Versilian Studios: recorded by Sam Gossner and Simon Dalzell); trumpet CC-BY 3.0 (tonejs-instruments by Nicholaus Brosowsky; these notes from VSCO 2, Versilian Studios)",
+   "what": "\"Silent Night\" (Gruber, public domain; harmony written here) for trumpet, horn, trombone and tuba from samples, B flat, dotted crotchet 48, eight bars, 20.0 s seamless loop, through a cheap radio's speaker and down a hard corridor (tools/radio_far.py), mono",
+   "defaults": {
+    "send": 0.0,
+    "dry": 1.0
+   }
+  },
+  "piano_upright": {
+   "kind": "sampled",
+   "sustain": false,
+   "samples": {
+    "33": {
+     "file": "piano_upright/33.flac",
+     "root_midi": 33,
+     "tune_cents": -2.3,
+     "len_s": 14.0,
+     "source": "Player_dyn2_rr1_006.wav",
+     "source_sha256_16": "80ade36a6030d83d"
+    },
+    "37": {
+     "file": "piano_upright/37.flac",
+     "root_midi": 37,
+     "tune_cents": -5.2,
+     "len_s": 13.875,
+     "source": "Player_dyn2_rr1_008.wav",
+     "source_sha256_16": "52be11ac2a57389f"
+    },
+    "41": {
+     "file": "piano_upright/41.flac",
+     "root_midi": 41,
+     "tune_cents": 6.3,
+     "len_s": 13.375,
+     "source": "Player_dyn2_rr1_010.wav",
+     "source_sha256_16": "324c53abf03b2b32"
+    },
+    "45": {
+     "file": "piano_upright/45.flac",
+     "root_midi": 45,
+     "tune_cents": -5.7,
+     "len_s": 12.875,
+     "source": "Player_dyn2_rr1_012.wav",
+     "source_sha256_16": "9accd92b77998573"
+    },
+    "49": {
+     "file": "piano_upright/49.flac",
+     "root_midi": 49,
+     "tune_cents": -0.3,
+     "len_s": 12.375,
+     "source": "Player_dyn2_rr1_014.wav",
+     "source_sha256_16": "0bdf66b89c2cd804"
+    },
+    "53": {
+     "file": "piano_upright/53.flac",
+     "root_midi": 53,
+     "tune_cents": 1.1,
+     "len_s": 11.875,
+     "source": "Player_dyn2_rr1_016.wav",
+     "source_sha256_16": "87b90b8161b5ddac"
+    },
+    "57": {
+     "file": "piano_upright/57.flac",
+     "root_midi": 57,
+     "tune_cents": 2.2,
+     "len_s": 11.375,
+     "source": "Player_dyn2_rr1_018.wav",
+     "source_sha256_16": "fb39ae501f7dde4a"
+    },
+    "61": {
+     "file": "piano_upright/61.flac",
+     "root_midi": 61,
+     "tune_cents": 2.9,
+     "len_s": 10.833,
+     "source": "Player_dyn2_rr1_020.wav",
+     "source_sha256_16": "dc314226819e7af0"
+    },
+    "65": {
+     "file": "piano_upright/65.flac",
+     "root_midi": 65,
+     "tune_cents": 1.5,
+     "len_s": 10.167,
+     "source": "Player_dyn2_rr1_022.wav",
+     "source_sha256_16": "9a4e03fa389b7e59"
+    },
+    "69": {
+     "file": "piano_upright/69.flac",
+     "root_midi": 69,
+     "tune_cents": 3.2,
+     "len_s": 9.5,
+     "source": "Player_dyn2_rr1_024.wav",
+     "source_sha256_16": "a00ae1a2b2a78c15"
+    },
+    "73": {
+     "file": "piano_upright/73.flac",
+     "root_midi": 73,
+     "tune_cents": 5.0,
+     "len_s": 8.833,
+     "source": "Player_dyn2_rr1_026.wav",
+     "source_sha256_16": "4e668e75c3922c79"
+    },
+    "77": {
+     "file": "piano_upright/77.flac",
+     "root_midi": 77,
+     "tune_cents": 4.3,
+     "len_s": 8.167,
+     "source": "Player_dyn2_rr1_028.wav",
+     "source_sha256_16": "84fe87bd24dc93d3"
+    },
+    "81": {
+     "file": "piano_upright/81.flac",
+     "root_midi": 81,
+     "tune_cents": 7.6,
+     "len_s": 7.5,
+     "source": "Player_dyn2_rr1_030.wav",
+     "source_sha256_16": "4b558995c108f7f1"
+    },
+    "85": {
+     "file": "piano_upright/85.flac",
+     "root_midi": 85,
+     "tune_cents": 13.6,
+     "len_s": 6.75,
+     "source": "Player_dyn2_rr1_032.wav",
+     "source_sha256_16": "8a4b127b8420c276"
+    },
+    "89": {
+     "file": "piano_upright/89.flac",
+     "root_midi": 89,
+     "tune_cents": 17.0,
+     "len_s": 5.75,
+     "source": "Player_dyn2_rr1_034.wav",
+     "source_sha256_16": "c5305eb820902b66"
+    },
+    "93": {
+     "file": "piano_upright/93.flac",
+     "root_midi": 93,
+     "tune_cents": 18.4,
+     "len_s": 4.75,
+     "source": "Player_dyn2_rr1_036.wav",
+     "source_sha256_16": "87ef3cb2e7f234b5"
+    }
+   },
+   "licence": "CC0 1.0 (VSCO-2-CE, Versilian Studios: recorded by Sam Gossner and Simon Dalzell)",
+   "what": "VSCO-2-CE upright piano, one dynamic (the renderer darkens it for soft notes), every major third A1 to A6",
+   "defaults": {
+    "send": 0.4,
+    "dry": 1.0,
+    "release": 0.35,
+    "width": 0.9,
+    "lp_vel": true
+   },
+   "stretch_poly": [
+    0.00728729,
+    -0.60481618,
+    11.05248687
+   ]
+  }
+ }
+}

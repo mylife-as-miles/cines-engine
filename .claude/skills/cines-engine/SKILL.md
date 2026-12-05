@@ -16,10 +16,10 @@ Six studios, one way of working. Every production is a folder `<studio>/<slug>/`
 | A video for YouTube: long-form, Short, a YouTube cut, chapters, captions, thumbnails, post copy | `claude-youtube/` | `references/claude-youtube.md` |
 | Anything for **Beyond the Ordinary**, the author's channel: narrated POV explainers in the flat cartoon style, with "you" as the teal-hoodie hero and the series' recurring cast | `claude-youtube/<slug>/` | `references/beyond-the-ordinary.md` first (the channel's look, cast and recipe), then `references/claude-youtube.md` |
 | Product launch, ad, explainer: graphics layers over footage or previs, VO, score | `motion-graphics/` | `references/motion-graphics.md` |
-| Film made with video generation models (Seedance, Kling, …): treatment → prompts → selects → edit | `ai-film/` | `references/ai-film.md` |
+| Film made with video generation models (Seedance, MAGI-2, Kling, …; live action or 2D cel): treatment → references → approval package → takes → free fixes → edit | `ai-film/` | `references/ai-film.md`, then the closest case file: `ai-film-weight-of-heaven.md` (live-action epic), `ai-film-twelve.md` (a challenge film, mixed models, score in code), `ai-film-d-word.md` (2D cel from video takes) |
 | Animation made by Claude driving Blender (bpy scenes, cameras, lights, renders) | `claude-blender/` | `references/claude-blender.md` |
 
-Always also read `references/sound.md` when the job has any audio (it almost always does), and `references/environment.md` before the first render in a session (headless browser, GPU-less WebGL, memory, disk and size limits). `references/research.md` is how to look things up (built-in web search first, then Agent Reach for YouTube, Reddit, GitHub, X and clean page reading) without leaking private details. `references/external.md` summarises the outside skill libraries this handbook learned from, with pointers for deeper techniques (three.js graphics, Blender, cinematic camera language, motion design).
+Always also read `references/sound.md` when the job has any audio (it almost always does), and `references/environment.md` before the first render in a session (headless browser, GPU-less WebGL, memory, disk and size limits). `references/research.md` is how to look things up (built-in web search first, then Agent Reach for YouTube, Reddit, GitHub, X and clean page reading) without leaking private details, and how to study films: StillsLab galleries, the FrameThrower connector (film, animation and commercials libraries) and the composition lists. `references/external.md` summarises the outside skill libraries this handbook learned from, with pointers for deeper techniques (three.js graphics, Blender, cinematic camera language, motion design).
 
 A job can span studios: a game trailer for YouTube is Claude Game for the picture and Claude YouTube for the packaging; a product video with AI shots is AI Film for the shots and Motion Graphics for the graphics. File it under the studio of its main deliverable.
 
@@ -42,6 +42,10 @@ A job can span studios: a game trailer for YouTube is Claude Game for the pictur
 - **Upscalers rewrite text.** Upscale the clean picture, then add graphics. If a texted video was upscaled, repair it with the mask recipe in `motion-graphics.md` §9.
 - **Fix the cause, cut nothing silently.** A YouTube cut rebuilds the soundtrack on its new clock rather than chopping the mix; a re-voiced line gets three takes ranked before one is chosen.
 - **Honesty.** Sources on every claim; "illustrative" where it is; a notice card for simulated or AI visuals; YouTube's synthetic-content disclosure for realistic generated footage; no real person's likeness or voice without consent; no recreation of someone else's film, game or characters.
+- **Show everything before spending, and never assume.** Every paid generation waits for the author's go on the full package (references, the exact prompt, model, parameters, cost); one candidate; where any part of a paid call is your own reading, ask about that part ("Never assume again", TWELVE). An approval covers only what was shown.
+- **Free fixes before paid ones.** A grade, a paint-out, a recolour, a redrawn counter or a splice costs nothing; pay a model only for what must be drawn again (`ai-film.md` §2, §8). "Use your edit" means the free edit.
+- **Measurements do not replace eyes and ears.** A wide that measured perfectly looked like a toy; 42 re-voiced lines that matched their references better by every number were rejected by ear. Watch the take playing at full size; send the author one test line beside the old before batching any voice or sound replacement.
+- **Play scenes whole; carry criticism forward.** A scene re-cut on critics' notes read to the author as "so rushed as if it's a trailer". Keep the cut, and put the critics' rules into the design of what is made next.
 - **Speed when the author is under deadline, quality otherwise.** Under a hard deadline, ship the best version that fits (a stills trailer beat no trailer) and say plainly what a fuller version would take. When the deadline lifts, do it properly.
 
 ## Review before the author sees it
@@ -56,9 +60,9 @@ For anything the author will judge (looks, a cut, a thumbnail set), get an indep
 | `scripts/contact_sheet.py video out.jpg [times] [--crop] [--scale]` | Look at a render: evenly spaced or chosen frames, or one crop at full size. |
 | `scripts/canvas_render.js page.html stills|seq …` | Render a graphics page frame by frame (stills to review, `.mov` with alpha or opaque `.mp4`). |
 | `assets/gfx_template.html` + `assets/plan_example.json` | Supers, route bar, captions, product title, end card and notice card, all driven by one JSON plan. |
-| `assets/ai-film/` | The author's AI Film templates: environment reference, character sheet, prop reference, auteur video prompt. |
+| `assets/ai-film/` | The author's AI Film templates: environment reference, character sheet, prop reference, auteur video prompt, and its 2D cel-animation version. |
 | `scripts/blender/camrig/` | Blender camera rigs from a `shots.json` (vendored from anyshot, MIT): framing sheets, lens charts, previews, finals. |
-| `references/*.md` | One per studio, plus `beyond-the-ordinary.md` (the author's YouTube channel), `sound.md`, `environment.md`, `research.md`, `external.md`. |
+| `references/*.md` | One per studio, plus `beyond-the-ordinary.md` (the author's YouTube channel), the AI film case files (`ai-film-weight-of-heaven.md`, `ai-film-twelve.md`, `ai-film-d-word.md`), `sound.md`, `environment.md`, `research.md`, `external.md`. |
 | `THIRD_PARTY.md` | Licences of the outside work this skill adapts. |
 
 ## Keys, privacy and private assets

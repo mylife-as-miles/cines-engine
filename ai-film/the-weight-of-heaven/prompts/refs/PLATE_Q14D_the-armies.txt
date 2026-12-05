@@ -1,0 +1,309 @@
+# THE WEIGHT OF HEAVEN — ENVIRONMENT REFERENCE PROMPT
+
+## THE ARMIES LOOK UP: FROM AMONG THE LAST RANK, HELMETS AND SPEARS BLACK AGAINST THE LAST OF THE DAY, THE FLEET OVERHEAD (shot plate)
+
+Create one photorealistic frame of a feature film: dusk on a plain of black rock. The camera stands among an army, close behind five men and women seen from behind, their helmets and shoulders black against one pale band of light on the horizon. Over them, filling most of the sky, hangs one huge white wooden ship that flies, seen from below.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+---
+
+# REFERENCE IMAGES
+
+@Image 1 — a few of the armies, seen from behind, from their helmets to their belts, enlarged from a frame of this film: round iron helmets with a narrow brim, belted quilted coats, tall spears. Use it for who the armies are from behind and what they wear and carry. In the new picture such people are nearer still and are black shapes against the sky.
+
+@Image 2 — one ship of the fleet, in a frame of this film: a white planked hull seen from below and from its side, hanging level, its bow to the left; a row of square gunports with their dark lids swung up and a gun at each; a church on its deck; a tower with a slate spire; two small ships far off at the left; heavy storm cloud with warm low light. Use it for the ship that hangs over the armies, for how it sits in the frame, and for the sky and the light.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+The basalt plain beneath Orison, before the Weir, among the armies
+
+COUNTRY / REGION:
+The ground of an invented world, built from real northern volcanic country: columnar basalt, slate, heavy cloud.
+
+SETTING:
+the last rank of an army standing on a dead plain at dusk, under a fleet
+
+TIME PERIOD:
+Year 800 of the Ascension. Pre-industrial: stone, timber, iron, cloth. No electricity, no engines.
+
+SOCIAL / ECONOMIC CHARACTER:
+The armies of the eleven nations of the ground: farmers and fighters with spears and old iron, standing under the fleet of the kingdom above them.
+
+OVERALL FEEL:
+Small dark people, standing still, under more ship than sky.
+
+The location should feel like a place that existed before the camera arrived.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+A photograph taken from among the last rank of the armies. The camera is at the height of their shoulders, close behind them, a little to the right of the line to the Weir, tilted up, the horizon level.
+
+From the bottom of the frame to the top:
+
+- across the bottom of the frame: five people of the armies of @Image 1, seen from behind, near and large, from the shoulder blades up. They stand a pace apart and not in a line: two are a step nearer the camera than the others, and the backs of those two are two fifths of the frame's height. Three wear round iron helmets with a narrow brim; one wears a cloth hood; one is bare-headed with a long braid down her back. Nobody stands on the centre line of the frame. They hold their heads level and look ahead, toward the Weir. Each of them is black against the sky and is told from the next by outline only: a brim, a hood, a braid
+- beyond them: the spears of the rank ahead, four of them, upright, black, their iron heads inside the frame against the sky. A ragged blank banner hangs from one
+- behind their necks and heads, a quarter of the way up the frame: the horizon, with one level band of pale warm light lying on it, brightest toward the left, the brightest thing in the frame. The helmets and shoulders stand up across this band
+- on the horizon, in the left third of the frame only: the Weir, far off and small, a thin dark wall with a row of small arches full of pale light. No arch is on the centre line
+- above the band: the sky, and there is more ship in it than sky. One huge hull of @Image 2 hangs level over the armies, seen from below, as @Image 2 frames it: it reaches from the right edge of the frame to past the centre, its keel horizontal, its bow to the left, its row of open gunports along its side, its upper parts out of the top of the frame. Far off at the left of the sky, two small ships. No ship is under another, and there is clear air under every keel
+- the rest of the sky is heavy grey storm cloud
+
+Nobody faces the camera. There is no lamp and no fire.
+
+The geography must be easy to understand and remain reproducible from different camera angles.
+
+Do not create impossible architecture.
+
+Do not create a room that changes scale from one side to another.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- country
+- building age
+- social class
+- function
+- climate
+
+Specify:
+
+WALLS:
+The Weir on the horizon, far off: fused dark stone, a row of round-headed arches.
+
+CEILING:
+Open-air: the hull of the ship overhead, and storm cloud.
+
+FLOOR:
+Black basalt, out of sight below the frame.
+
+WINDOWS:
+None.
+
+DOORS:
+The Weir's arches, far off.
+
+TRIM / MOULDING:
+None.
+
+FIXTURES:
+None.
+
+Architectural details should feel ordinary and regionally credible.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, photorealistic materials.
+
+For this location:
+
+- dull iron helmets, dented, rust at the rims
+- quilted and patched wool and linen coats, leather belts
+- ash spear shafts, iron heads
+- white-painted oak planking on the ships, weathered; dark wooden gunport lids; black iron guns; grey slate roofs
+- heavy cloud
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- five of the armies, from behind
+- the spears of the rank ahead
+- the hull overhead
+
+SECONDARY LIVED-IN DETAILS:
+
+- one ragged blank banner on a spear
+- the Weir and its arches, far off
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props unless specifically requested.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+LIGHT ABOVE, HEAVY BELOW — COOL, MUTED.
+
+Permanent THE WEIGHT OF HEAVEN palette:
+
+- marble #E9E6DE (never pure white)
+- cloud #AEB4B8
+- slate #4B5258
+- rock dust #8A857B
+- basalt #141517 (dark, never pure black)
+
+Accent, belonging to this dusk only: dusk amber #D98A3D, in the pale band on the horizon, on the bow of the ship and the side it turns to the band, and in a thin edge on the left of each helmet and shoulder.
+
+For this environment specifically:
+
+DOMINANT:
+basalt #141517: the armies, black against the sky; slate #4B5258: the cloud
+
+SECONDARY:
+marble #E9E6DE gone grey in the cloud's shade: the hull
+
+ACCENT:
+dusk amber #D98A3D, pale: the band on the horizon, the ship's bow, the lit edges of the helmets
+
+NEUTRALS:
+rock dust; dark wool
+
+The palette should be FELT rather than displayed: muted, whites holding their detail.
+
+Never neon.
+
+Never saturated.
+
+Never generic teal-and-orange cinema grading: the cold side is slate grey, not blue.
+
+---
+
+# LIGHTING DESIGN
+
+BLACK SHAPES AGAINST THE LAST OF THE DAY.
+
+The light of this dusk, the same in every frame of the scene: the dusk is in the west, which is the left of the frame, coming in level under the cloud. Warm amber from the west and from below; cold slate grey from the cloud above. Every hull is warm underneath and cold on top.
+
+Primary motivated source:
+
+the last daylight, low, in one level band along the horizon behind the Weir, brightest toward the left. It is the brightest thing in the frame and the picture is exposed for it.
+
+Secondary motivated source:
+
+the grey of the storm cloud: cold, soft, shadowless.
+
+Maintain:
+
+- the five black against the band and the sky: black, not lit, told apart by outline only
+- a thin warm edge on the left side of each helmet, each shoulder and each spear, where the low light from the left touches it; nothing else on them is lit
+- the hull grey in the cloud's shade, warm on its bow and on the side it turns to the band, as @Image 2
+- the hull clear and heavy; the two far ships pale and soft with haze
+- gentle highlight roll-off; blacks that are neither empty nor grey; believable exposure, as a large-format film camera exposed for the band
+
+No sun disc. No blue sky. No beams or shafts of light. No glow.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+ARRI Alexa 65, large format, on a tripod among the armies, at the height of their shoulders, tilted up, the horizon level
+
+ASPECT RATIO:
+21:9
+
+ANAMORPHIC CHARACTER:
+none: spherical
+
+LENS CHARACTER:
+35 mm: wide, no distortion. The five and the hull sharp; the Weir and the far ships softened only by distance and haze
+
+A frame from a feature film photographed with restraint: exposed for the highlights, deep quiet shadow, fine grain. Not a matte painting, not concept art, not a game render.
+
+---
+
+# COMPOSITION
+
+One frame of a film, made to be held on screen: not a master reference.
+
+- a silhouette: five black backs across the bottom of the frame, cut out against the pale band
+- off the axis: nobody and no arch on the centre line; the Weir low in the left third; the hull over the right two thirds
+- the horizon a quarter of the way up, the band behind their heads
+- the spears: black uprights with their heads in the frame
+- people large and near: the two nearest backs two fifths of the frame's height
+
+Scale: the ship is as long as a cathedral; the Weir is a mile long and far away; a spear is twice the height of a man.
+
+---
+
+# ATMOSPHERE
+
+Cold, still air at the end of a day; the sky closing. Depth is told in layers: the black backs near, the thin wall far, the hull huge overhead, the far ships pale. It is silent.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Regionally credible.
+
+Lived-in.
+
+Understated.
+
+No impossible reflections.
+
+No floating props.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- the armies from behind, their helmets, coats and spears, as @Image 1
+- the ship's design, its open gunports, how it hangs in the frame, the sky and the light, as @Image 2
+- the camera: among the last rank at shoulder height, off the axis, tilted up, the horizon level
+
+Future generations should be able to reproduce this exact frame.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- a face turned to the camera, anyone looking at the camera
+- sails, masts with sails, wings, balloons, propellers, engines
+- a ship touching the ground or another ship
+- water, sea, waves, a shoreline
+- green hills, trees, a road, a town
+- a lamp, a torch, a fire
+- a grey studio backdrop
+- a model or miniature look, a toy look
+- glossy architectural visualization
+- extreme HDR
+- oversaturation
+- neon
+- fisheye or wide-angle distortion
+- glow, beams, god rays, visible light shafts
+- lens flare, bloom, halation
+- a sun disc, open blue sky
+- readable text, lettering, numbers, words on the banner
+- electric light, modern objects
+- fantasy-game styling, magic effects
+- teal-and-orange grading

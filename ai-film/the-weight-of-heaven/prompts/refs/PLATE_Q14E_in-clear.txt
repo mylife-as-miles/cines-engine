@@ -1,0 +1,325 @@
+# THE WEIGHT OF HEAVEN — ENVIRONMENT REFERENCE PROMPT
+
+## PAST AN OFFICER'S DARK SHOULDER, A SAILOR CHALKS ON A SLATE AT THE SHIP'S SIDE; FAR OFF, THE FLAGSHIP (shot plate)
+
+Create one photorealistic frame of a feature film: dusk, on the open deck of a white wooden ship that flies, high in the air under storm cloud, over a plain of black rock. The camera stands close behind two men of the ship, who stand at the ship's side. At the left edge of the frame, nearest the lens, is the dark soft shoulder and the back of the head of an officer. Beyond him a sailor, seen from behind, chalks marks on a slate that stands on the ship's side. Far off across the air, small, hangs one other ship: the flagship of the fleet.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+---
+
+# REFERENCE IMAGES
+
+@Image 1 — what the two men wear, from this film's costume sheets, shown without heads. On the left a sailor's soft flat cap of off-white canvas, and beside it the collar and shoulders of his off-white canvas jacket, seen from the front. On the right the standing collar and the shoulders of an officer's white wool coat, seen from behind. Use it for the cloth and the cut of what the two men wear. In the new picture both men are seen from behind, in the open air at dusk, and are dark against the sky.
+
+@Image 2 — the flagship of the fleet, seen from its side, its bow to the left: a long white planked hull; on its deck one long white hall with a row of pointed windows and a grey slate roof; one tall thin white spire at the middle of the hall, a long white pennant flying from it; a small house of glass and brass at the bow; two thin bare masts. Use it for the design of the far ship. In the new picture this ship is far off and small, in the air, and the grey backdrop is not there.
+
+@Image 3 — the sky of this scene: heavy grey storm cloud and one pale warm band of light on the horizon; under it the plain as the film has shown it from the air: black rock, small stacks of broken columns, pale mist. Not its grey daylight. Use it for the sky, the band and the colour of the light, and for what the plain far below is made of.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+The open deck of a ship of the line of Orison's fleet, at its side, in the air above the basalt plain
+
+COUNTRY / REGION:
+The sky of an invented world, built from real northern weather and volcanic country: heavy cloud, a low band of last light, haze, black rock.
+
+SETTING:
+the open deck of a white wooden warship that flies, at dusk, a plain of black rock far below
+
+TIME PERIOD:
+Year 800 of the Ascension. Pre-industrial: timber, canvas, wool, slate and chalk. No electricity, no engines.
+
+SOCIAL / ECONOMIC CHARACTER:
+The fleet of the kingdom of the sky: white ships, white uniforms, old drill. An officer and a sailor at their work.
+
+OVERALL FEEL:
+Two dark men, very near, and one small white ship a long way off.
+
+The location should feel like a place that existed before the camera arrived.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+A photograph taken on the deck of the ship, from close behind the two men, at the height of their shoulders, looking out over the ship's side across the open air. The horizon is level.
+
+The two men stand at the ship's side: a bulwark of white-painted oak, chest high, level across the frame, its flat top a little more than a third of the way up the frame.
+
+From the left of the frame to the right:
+
+- the left fifth of the frame, from its top to its bottom: the officer, nearest the lens, cut off by the left edge of the frame. We see the back of his head with cropped grey hair, the standing collar of his white wool coat and his right shoulder. He is so near the lens that he is soft, out of focus, and he is a dark shape
+- to the right of him and a pace farther from the lens: the sailor, seen from behind and a little from his right side, from the waist up. His head is a third of the way across the frame and a quarter of the frame's height tall. We see the back of his soft flat cap, short black hair under it, his right ear, and the line of his brown cheek and jaw; his canvas jacket's collar, his shoulders, his back. He looks out toward the far ship
+- on the bulwark's flat top, right of his body, just right of the middle of the frame, its left edge clear of his right arm: a slate, a small chalkboard of dark grey stone in a thin white wooden frame, as tall as his head and neck. It stands on its long edge, leaning back a little, its face toward us. The fingers of his left hand hold its left edge. Its top stands well above the horizon
+- on the slate's upper half: two rows of chalk strokes, short dashes and long dashes side by side, level. The lower half of the slate is clean
+- his right elbow is bent out to the right of his body, his forearm level; his right hand holds a short stick of white chalk, its tip on the slate at the left end of the empty lower half
+- to the right of the slate: clear sky, a slate's width wide, between the slate and the far ship's bow
+- then the flagship of @Image 2, far off and small, hanging level in the air, seen from its side, its bow to the left. Its whole length is one seventh of the frame's width: it is smaller than the sailor's head and shoulders together. Its keel is above the horizon. Every window is dark, and its glass house is dark
+
+From the bottom of the frame to the top, behind the two men:
+
+- from the bottom of the frame to a little more than a third of the way up: the bulwark, white-painted oak planks, weathered, with a flat wooden rail along its top
+- between the bulwark's top and the horizon, a narrow strip: the plain far below, as @Image 3 has it: dark rock under slate haze; small dark stacks of broken rock stand on it, pale mist between them; one thin dark wall with a row of small arches far off on it
+- a little below the middle of the frame: the horizon, with one level band of pale warm light lying on it, brightest at the left, behind the two men
+- above the band, to the top of the frame: heavy grey storm cloud
+
+Nobody faces the camera. There are two people and no more. There is one far ship and no other.
+
+The geography must be easy to understand and remain reproducible from different camera angles.
+
+Do not create impossible architecture.
+
+Do not create a room that changes scale from one side to another.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- country
+- building age
+- social class
+- function
+- climate
+
+Specify:
+
+WALLS:
+The ship's side: a chest-high bulwark of white-painted oak planks with a flat rail on top. Far below on the plain, a long wall of fused dark stone with a row of round-headed arches.
+
+CEILING:
+Open-air: storm cloud.
+
+FLOOR:
+The ship's deck, out of sight below the frame.
+
+WINDOWS:
+None near. On the far flagship, the row of pointed windows of its hall, dark, too small to count.
+
+DOORS:
+None.
+
+TRIM / MOULDING:
+None.
+
+FIXTURES:
+None.
+
+Architectural details should feel ordinary and regionally credible.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, photorealistic materials.
+
+For this location:
+
+- off-white canvas, worn and washed: the sailor's cap and jacket
+- heavy white wool: the officer's coat and its standing collar
+- a slate of dark grey stone in a thin white-painted wooden frame, chalk dust on it; a stub of white chalk
+- white-painted oak planking, weathered, the paint thin at the edges: the bulwark and its rail
+- skin, hair
+- heavy cloud, haze, black rock far below
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- the slate, the chalk, the sailor's two hands
+- the far flagship
+
+SECONDARY LIVED-IN DETAILS:
+
+- the officer's collar and shoulder at the edge of the frame
+- the bulwark and its rail
+- the wall and its arches, far below
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props unless specifically requested.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+LIGHT ABOVE, HEAVY BELOW — COOL, MUTED.
+
+Permanent THE WEIGHT OF HEAVEN palette:
+
+- marble #E9E6DE (never pure white)
+- cloud #AEB4B8
+- slate #4B5258
+- rock dust #8A857B
+- basalt #141517 (dark, never pure black)
+
+Accent, belonging to this dusk only: dusk amber #D98A3D, in the pale band on the horizon, along the flat top of the bulwark's rail, on the bow of the far flagship, and in a thin edge on the left of the sailor's cap.
+
+For this environment specifically:
+
+DOMINANT:
+slate #4B5258: the storm cloud; basalt #141517: the plain, and the two men dark against the sky
+
+SECONDARY:
+marble #E9E6DE gone grey in the cloud's shade: the flagship, the bulwark, the white of the uniforms
+
+ACCENT:
+dusk amber #D98A3D, pale: the band and the lit edges
+
+NEUTRALS:
+the dark grey of the slate; pale chalk; brown skin
+
+The palette should be FELT rather than displayed: muted, whites holding their detail.
+
+Never neon.
+
+Never saturated.
+
+Never generic teal-and-orange cinema grading: the cold side is slate grey, not blue.
+
+---
+
+# LIGHTING DESIGN
+
+TWO DARK MEN AGAINST THE LAST OF THE DAY.
+
+The light of this dusk, the same in every frame of the scene: the dusk is in the west, which is the left of the frame, coming in level under the cloud. Warm amber from the west; cold slate grey from the cloud above.
+
+Primary motivated source:
+
+the last daylight, low, in one level band along the horizon, brightest at the left. It is the brightest thing in the frame and the picture is exposed for it.
+
+Secondary motivated source:
+
+the grey of the storm cloud: cold, soft, shadowless.
+
+Maintain:
+
+- the two men dark against the band and the cloud: their white clothes are deep grey in shade, with the weave still readable
+- a thin warm edge on the left side of the sailor's cap and along the flat top of the bulwark's rail
+- the slate in the cold light of the cloud, its chalk strokes pale and clear
+- the sailor's right hand deep grey-brown in the same cold light, every finger readable
+- the far flagship grey in the cloud's shade, warm on its bow, as @Image 3's light
+- gentle highlight roll-off; blacks that are neither empty nor grey; believable exposure, as a large-format film camera exposed for the band
+
+No sun disc. No blue sky. No beams or shafts of light.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+ARRI Alexa 65, large format, on a tripod on the deck close behind the two men, at the height of their shoulders, the horizon level
+
+ASPECT RATIO:
+21:9
+
+ANAMORPHIC CHARACTER:
+none: spherical
+
+LENS CHARACTER:
+50 mm, no distortion. Deep focus beyond the officer: the sailor, the slate and the far ship are sharp. Only the officer's head and shoulder, nearest the lens, are soft
+
+A frame from a feature film photographed with restraint: exposed for the highlights, deep quiet shadow, fine grain. Not a matte painting, not concept art, not a game render.
+
+---
+
+# COMPOSITION
+
+One frame of a film, made to be held on screen: not a master reference.
+
+- depth: a large dark near thing tied to a small far one. The sailor's head, the slate and the far ship lie almost on one level line across the frame, from left to right
+- past a shoulder: the officer's dark soft shoulder closes the left edge of the frame; what he looks at is beyond it
+- the left half of the frame is two dark men; the right half is sky, with one small ship in it
+- nobody on the centre line of the frame, and nobody looking at the lens
+- the horizon a little below the middle; the bulwark's top a little more than a third of the way up
+
+Scale: the flagship is longer than a cathedral and a mile off; the slate is as tall as a man's head and neck; the wall on the plain is a mile long and far below.
+
+---
+
+# ATMOSPHERE
+
+Cold moving air high above the ground at the end of a day; the sky closing. Depth is told in layers: a dark shoulder very near, a head and a hand near, the slate, the plain far below, one small ship, cloud. It is quiet.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Regionally credible.
+
+Lived-in.
+
+Understated.
+
+No impossible reflections.
+
+No floating props.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- the two men from behind and what they wear, as @Image 1
+- the far flagship's design, as @Image 2: level, its bow to the left, its windows dark
+- the sky, the band, the plain and the light, as @Image 3
+- the slate standing on the bulwark, its two rows of chalk strokes, the chalk at the start of a third
+- the camera: close behind the two men at shoulder height, the horizon level
+
+Future generations should be able to reproduce this exact frame.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- a face turned to the camera, anyone looking at the camera
+- a third person
+- letters, numbers, words or readable writing on the slate or anywhere
+- a lamp, a torch, a fire
+- sails, masts with sails, wings, balloons, propellers, engines
+- water, sea, waves, a shoreline
+- green hills, trees, a town
+- a grey studio backdrop
+- a model or miniature look, a toy look
+- glossy architectural visualization
+- extreme HDR
+- oversaturation
+- neon
+- fisheye or wide-angle distortion
+- glow, beams, god rays, visible light shafts
+- lens flare, bloom, halation
+- a sun disc, open blue sky
+- electric light, modern objects
+- fantasy-game styling, magic effects
+- teal-and-orange grading

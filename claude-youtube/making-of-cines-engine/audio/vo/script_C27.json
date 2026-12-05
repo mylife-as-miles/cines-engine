@@ -1,0 +1,166 @@
+{
+ "lines": [
+  {
+   "id": "C27_01",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Can you hand Claude a video and say: make it look like this?",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "Back at the desk from chapter 1. A video file (a grey card with a play triangle, no picture) slides toward a Claude Code window. Typed in it: \"make it look like this\"."
+  },
+  {
+   "id": "C27_02",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Send the file itself. From the cloud, a YouTube link fails.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A link chip marked YouTube flies at a small cloud machine and bounces off (YouTube blocks cloud servers: origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/REFERENCES.md). A file card marked Drive (a direct download) goes in. No logos."
+  },
+  {
+   "id": "C27_03",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Claude takes it apart and measures it.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The grey file card splits into three layers: a strip of blank frames, a waveform, a row of empty colour swatches."
+  },
+  {
+   "id": "C27_04",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "First, a page of frames, each stamped with its time.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Typed: python3 contact_sheet.py video.mp4 sheet.jpg --n 16 (the handbook's script). A 4×4 grid of drawn blank frames builds, each stamped with its time (0:00, 0:03, 0:06 ...). No picture in any frame. This is the contact sheet from chapter 1's desk, shown as its idea."
+  },
+  {
+   "id": "C27_05",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Then it counts the cuts, times the words, and samples the colours.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Counters on the three layers, real numbers from one of the Blender documentary's two references (unnamed, nothing of it shown): 334 shots · median shot 2.4 s · 163 words a minute. The second reference beside it, smaller: 198 shots · 1.8 s · 157. The swatches fill with colour as an eyedropper passes over the blank frames."
+  },
+  {
+   "id": "C27_06",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Next, the style is written down in words, each claim pinned to a frame.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A written page drawn in the kit: short lines, each ending in a frame tag [04] [11] [16] that links back to a cell of the blank grid. Then one real line, as a document line: \"What we borrow is grammar (pace, framing habits, labelling, palette logic), never shots, characters, text, music or footage.\" (origin/ccr-1ecbd2a4-3qp65v:claude-youtube/prize-that-became-a-prison/design/REFERENCES.md line 3; that line only: the file's table names the reference films.)"
+  },
+  {
+   "id": "C27_07",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "For Seven Days of No, Osita sent twelve stills and a forty-five-second animatic.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "MK.withheld: \"12 stills · 1 animatic\", the frosted padlock card. The cursor taps it from the empty director's chair (Osita sent them). Nothing of them shows through the frost."
+  },
+  {
+   "id": "C27_08",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "The animatic became a page of sixteen frames. Its colours were sampled, and the look rebuilt in code.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A 4×4 grid of blank frames (the shape of the sheet, not its pictures). Then code from claude-youtube/seven-days-of-no/kit/pov.js, three real lines: line 31 \"palette (sampled from design/refs)\", line 35 hoodie: '#3A8594' with a teal swatch, and line 620 \"a run: long strides, a flight phase, arms pumping ... (the reference animatic's 0:26)\". The teal swatch flows into the hoodie of the code-drawn hero: /tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/extra/youtube-series/frames/seven_days_w-photo.png (the hero and a laughing stranger on an orange street)."
+  },
+  {
+   "id": "C27_09",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "The references are targets. Nothing from them is in the picture.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The padlock card and the code-drawn frame side by side, a dotted line between them marked \"target\". The frame is redrawn from code in front of us, layer by layer (outline, flat fill, one shadow tone); the card stays locked."
+  },
+  {
+   "id": "C27_10",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Frames from other people's films stay out of the repository, and never go to a generator.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "A drawn image-generator box with an input slot. A frame card heads for it and stops at a barrier; it turns aside into a drawer marked \"kept outside git\". No real frame on the card: a blank with a film-strip edge."
+  },
+  {
+   "id": "C27_11",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "It can miss. Once, Claude kept a study's light but dropped what made those films special.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The AI Film door (Oren's film, on its branch). A written study page drawn in the kit; two of its lines, marked as the films' signatures, are struck out (lesson 72 in origin/ccr-a1ca9fd6-0m96vq:ai-film/my-name-is-oren/LESSONS.md: saturated colour, teal against orange). No frames from the study or from the film."
+  },
+  {
+   "id": "C27_12",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "It came back a pleasant golden-hour painting. Osita asked again.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "A quote card: \"a pleasant, natural golden-hour painting\" over a soft warm gradient (drawn, not the generated picture). The cursor taps from the empty chair: a request card goes back."
+  },
+  {
+   "id": "C27_13",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Numbers say what a style does, not why. Osita decides.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The counters from C27_05 dim. The empty director's chair turns toward the screen; its tick lands."
+  },
+  {
+   "id": "C27_14",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "To make your own: send the file, measure it, and write the style down.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "The handbook (MK.book) opens at its research page. Rows tick: the file · the page of frames · the counts · the written style."
+  },
+  {
+   "id": "C27_15",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Then build to that page, never to the frames.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "screen": "The last row ticks: build in code. The written page from C27_06 slides onto the kit's drawing board; the blank grid slides away."
+  },
+  {
+   "id": "C27_16",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Copy this: borrow the method, never the frame.",
+   "pause_after": 0.5,
+   "speed": 0.92,
+   "screen": "MK.copyCard: \"Borrow the method, never the frame.\""
+  },
+  {
+   "id": "C27_17",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "That's how Claude watches.",
+   "pause_after": 0.25,
+   "speed": 1.0,
+   "screen": "Back at the desk from chapter 1: the contact sheet lies there and glows."
+  },
+  {
+   "id": "C27_18",
+   "chapter": 27,
+   "chapter_title": "Teach Claude a style from a video",
+   "text": "Next, how it listens.",
+   "pause_after": 1.0,
+   "speed": 1.0,
+   "screen": "The glow passes to the headphones marked earshot. Into chapter 17."
+  }
+ ]
+}
