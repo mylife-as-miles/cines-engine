@@ -115,6 +115,16 @@ Takes:
 
 Each take's package names the films it learns from and, per shot, the reference frames studied (StillsLab galleries, FrameThrower frames, a composition from the composition lists), with links recorded in `design/REFERENCES_*.md`. These frames are for study only: never attached to a generation, never committed. How to find and record them: `research.md` (StillsLab, FrameThrower, composition lists, studying a reference video). How each of the three films used them: the case files (§11).
 
+Every package keeps two lists apart:
+
+1. **References, in this order**: what is attached as `@Image N`: the film's own sheets, plates and earlier frames. Images only (an attached previs video made the model copy its grey block-out; The Weight of Heaven, lesson 38).
+2. **Inspiration for each cut (study only, never attached)**: frames from other films, with their links; in a table per cut (The D-Word's `| Cut | StillsLab | FrameThrower (animation library) |`, The Weight of Heaven's "What recurs in his frames | In Qnn").
+
+- **Study before the board**, and say in the package what was looked at (the author once asked "Did you search stills ... for inspiration!?" and the answer was no; WoH lesson 103). A summary of a look is not a look: study again for each package.
+- **The Influences line** in each prompt names each film with what it lends, and ends "Grammar, never imitation."
+- **A composition per shot**, named on purpose from the composition lists (`research.md`) and said in picture terms in [CAM] and [BLOCK]: "on the left third, looking into the empty right of the frame". A person in every shot, or a written reason for none; each wide's horizon height written; parallels planned across packages. The model drifts to the symmetrical frame its reference suggests: if off-centre matters, draw it and attach it (WoH lesson 108). Never use the lists to re-frame existing shots.
+- **Before showing a take**, put its frames beside the frames it claims to follow (WoH lesson 40).
+- **New influences from the author replace the old** (TWELVE, 1 December: Cameron, Cuarón and Sicario out when the author named Athena, Get Out and Prisoners).
 - **Name the director's frame the take must stand beside** (The Weight of Heaven: Denis Villeneuve for the camera, James Cameron for the storytelling, Dune for scale and sound) and judge the picture against it before showing it.
 - **Light belongs to the location** (TWELVE, from a text on Roger Deakins' *Prisoners* the author pasted, 1 December 2026): every light has a source the audience understands and each place its own; ordinary things are shot as seriously as the plot; the place of safety stays warm; darkness keeps the information (name the few things that must be read and light them on purpose).
 - **Research a named reference's real making before building.** An Arcane music sequence is a scene chosen and storyboarded for its song, with pictures made for it; it is not a beat recut of old shots (27 November).
