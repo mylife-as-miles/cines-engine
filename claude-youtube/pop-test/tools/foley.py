@@ -26,7 +26,9 @@ library (the skate and the lift are gone from the ident):
   chair         a wooden chair creaking                     fade_1..3    a soft shimmer for each step of the fade to outline
   big_pop       the POP back into colour                    head_turn    five heads turning at once, a swish stack
   crunch        the dog crunching a potato                  bowl_drop    the phone dropped into the fruit bowl
-  slide         a dish slid across the table
+  slide         a dish slid across the table                suck         Dex's squash before the POP, a breath in
+Round 3 (the coordinator): the fades are colour draining, not chimes: fade_1..3 are one soft downward swish, a step
+lower each time (`soft_down`).
 
 Round 1:
   roll          skateboard wheels rolling (a 4 s bed)         push       a sneaker's push scuff on the street
@@ -491,6 +493,10 @@ def candidates(only=None):
                 f'earshot whoosh/airy seed 0 reversed (a breath swelling in to the step), low-passed at 6 kHz, {2 - st} semitones down')
             add(f'fade_{k}', 'zip_down', vs(es('pro_zip/down_warm', seed=0), st - 5),
                 f'earshot pro_zip/down_warm (a warm falling synth sweep) seed 0, {5 - st} semitones down')
+    if want('suck'):                 # round 3: Dex's squash before the POP, a breath in
+        add('suck', 'es0', es('suck/in', seed=0), 'earshot suck/in (a short inward suck of air) seed 0')
+        add('suck', 'es1', es('suck/in', seed=1), 'earshot suck/in seed 1')
+        add('suck', 'es0_up', vs(es('suck/in', seed=0), 4), 'earshot suck/in seed 0, 4 semitones up (smaller, quicker)')
     if want('bowl_drop'):
         ap = cc0(149418); ph = cc0(412185)
         add('bowl_drop', 'apples', event_at(ap, 0.35, post=0.6, w=0.15), 'cc0 149418 (kvgarlic, "ApplesDroppingThudinaForest"), the first thud')

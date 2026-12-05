@@ -55,6 +55,7 @@ CHECKS = {   # prefix -> (description, alternatives)
     'crunch': ('a dog crunching food', ['footsteps on gravel', 'paper crumpling', 'a crackling fire', 'ice cubes in a glass']),
     'bowl_drop': ('a phone dropped into a bowl of fruit, a soft thud', ['a door slamming', 'a book dropped', 'a punch', 'a drum hit']),
     'slide': ('a plate slid across a table', ['paper rustling', 'a whoosh', 'a broom sweeping', 'a zipper']),
+    'suck': ('a short quick inward suck of air', ['a whoosh', 'a person gasping', 'a vacuum cleaner', 'a snake hissing']),
     'boing': ('a cartoon spring boing, a wobbling doing sound', ['a guitar string plucked', 'a bell', 'a car horn', 'a slide whistle']),
 }
 

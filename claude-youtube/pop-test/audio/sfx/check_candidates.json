@@ -4381,6 +4381,69 @@
    }
   }
  },
+ "suck": {
+  "ranking": [
+   "es1",
+   "es0",
+   "es0_up"
+  ],
+  "candidates": {
+   "es0": {
+    "query": "a short quick inward suck of air",
+    "p": 0.714,
+    "z": 3.11,
+    "verdict": "strong",
+    "alts": {
+     "a whoosh": 0.282,
+     "a person gasping": 0.0,
+     "a vacuum cleaner": 0.0,
+     "a snake hissing": 0.004
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a whip pan transition",
+     "a stick swung fast through the air"
+    ]
+   },
+   "es1": {
+    "query": "a short quick inward suck of air",
+    "p": 0.841,
+    "z": 3.57,
+    "verdict": "strong",
+    "alts": {
+     "a whoosh": 0.159,
+     "a person gasping": 0.0,
+     "a vacuum cleaner": 0.0,
+     "a snake hissing": 0.0
+    },
+    "pass": true,
+    "sounds_like": [
+     "a fast whoosh",
+     "a swoosh passing by",
+     "a reverse cymbal swell"
+    ]
+   },
+   "es0_up": {
+    "query": "a short quick inward suck of air",
+    "p": 0.441,
+    "z": 2.91,
+    "verdict": "plausible",
+    "alts": {
+     "a whoosh": 0.556,
+     "a person gasping": 0.0,
+     "a vacuum cleaner": 0.0,
+     "a snake hissing": 0.004
+    },
+    "pass": false,
+    "sounds_like": [
+     "a fast whoosh",
+     "a stick swung fast through the air",
+     "a whip pan transition"
+    ]
+   }
+  }
+ },
  "tap": {
   "ranking": [
    "tick_wood",

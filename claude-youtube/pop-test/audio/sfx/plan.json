@@ -109,29 +109,29 @@
  },
  "fade_1": {
   "file": "audio/sfx/fade_1.flac",
-  "variant": "magic_fall",
-  "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 0 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
-  "why": "accepted fail (55 % against a doorbell's 44 %): every chime reads as a doorbell, and nothing falling or soft read as vanishing; this is earshot's magic sparkle (its closest word 'a magic sparkle chime') on C, dying in 0.25 s. Step 1: the hand",
-  "dur_s": 0.899,
-  "peak_s": 0.049,
+  "variant": "soft_down",
+  "source": "earshot whoosh/soft seed 1, gliding down 7 semitones as it passes, low-passed at 7 kHz, 0 semitones down",
+  "why": "round 3 (the coordinator: colour draining, not a doorbell): 99.4 %, z +1.5 'a soft falling whoosh, like air let out of something'; doorbell, chime and phone notification each 0-1 %; its own closest words 'a fast whoosh, a downlifter falling sweep'. A soft swish gliding down 7 semitones. Step 1: the hand. The sparkle chimes (round 2) read as a doorbell and are dropped",
+  "dur_s": 0.361,
+  "peak_s": 0.29,
   "channels": 1
  },
  "fade_2": {
   "file": "audio/sfx/fade_2.flac",
-  "variant": "magic_fall",
-  "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 5 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
-  "why": "accepted fail (15 %): the same sparkle a fourth down, on G. Step 2: the legs",
-  "dur_s": 1.189,
-  "peak_s": 0.033,
+  "variant": "soft_down",
+  "source": "earshot whoosh/soft seed 1, gliding down 7 semitones as it passes, low-passed at 7 kHz, 3 semitones down",
+  "why": "99.3 %, z +1.6; the same swish 3 semitones lower. Step 2: the legs",
+  "dur_s": 0.429,
+  "peak_s": 0.347,
   "channels": 1
  },
  "fade_3": {
   "file": "audio/sfx/fade_3.flac",
-  "variant": "magic_fall",
-  "source": "earshot sparkle/magic (its notes C, D, E), 0.9 s, 12 semitones down, low-passed at 7 kHz, dying away over 0.25 s",
-  "why": "accepted fail (37 %): the same an octave down, on C. Step 3: everything but the mouth",
-  "dur_s": 1.757,
-  "peak_s": 0.156,
+  "variant": "soft_down",
+  "source": "earshot whoosh/soft seed 1, gliding down 7 semitones as it passes, low-passed at 7 kHz, 6 semitones down",
+  "why": "99.8 %, z +1.7; the same swish 6 semitones lower and longer. Step 3: everything but the mouth",
+  "dur_s": 0.509,
+  "peak_s": 0.411,
   "channels": 1
  },
  "fork_scrape": {
@@ -276,6 +276,15 @@
   "why": "79 %, z +1.6 'a magical twinkling sparkle' (passes: over 60 % and four times glass breaking); the colour bursting back on the POP",
   "dur_s": 0.787,
   "peak_s": 0.038,
+  "channels": 1
+ },
+ "suck": {
+  "file": "audio/sfx/suck.flac",
+  "variant": "es1",
+  "source": "earshot suck/in seed 1",
+  "why": "84 %, z +3.6 'a short quick inward suck of air' (earshot suck/in seed 1): Dex's squash, a breath in before the POP",
+  "dur_s": 0.608,
+  "peak_s": 0.473,
   "channels": 1
  },
  "thud": {

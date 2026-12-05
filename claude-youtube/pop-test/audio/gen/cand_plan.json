@@ -1230,5 +1230,22 @@
    "source": "earshot slide/sweep, then plate/ceramic as it stops: a dish slid across and set",
    "dur_s": 1.675
   }
+ },
+ "suck": {
+  "es0": {
+   "file": "audio/gen/cand_suck__es0.wav",
+   "source": "earshot suck/in (a short inward suck of air) seed 0",
+   "dur_s": 0.702
+  },
+  "es1": {
+   "file": "audio/gen/cand_suck__es1.wav",
+   "source": "earshot suck/in seed 1",
+   "dur_s": 0.608
+  },
+  "es0_up": {
+   "file": "audio/gen/cand_suck__es0_up.wav",
+   "source": "earshot suck/in seed 0, 4 semitones up (smaller, quicker)",
+   "dur_s": 0.566
+  }
  }
 }

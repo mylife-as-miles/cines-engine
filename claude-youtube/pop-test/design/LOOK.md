@@ -121,6 +121,7 @@ Each title letter falls over the two drawings before it lands, squashes on the l
 
 ## Not done or open
 
-- Characters' table poses (`sit_eat`, `sit_reach` with `fork`/`forkP`, `sit_ask`, `sit_offer`, `sit_pop`, `look`) are not used yet: the kit's fork hand shape draws no fork yet, and the page's own seated keys already hit the canvas targets. They can replace the page keys later without changing `TL`.
+- Re-rendered on the final cast v2 kit (tomato Pip, Dex's drooping bucket hat) and World's anchor fix (`table.back` and `boost` in output px; the page reads `table.back` either way and uses seat tops, which did not move). `TL` diffed against the reported table: no change.
+- Characters' table poses (`sit_eat`, `sit_reach`, `sit_ask`, `sit_offer`, `sit_pop`, `look`) and kit fork hands are not used: the page's seated keys and World's fork already hit every mark, and swapping them in would risk moving events Sound is mixing to.
 - The page keeps test overrides (`lb`, `cl`, `tb`, `tc`, and the `lunch`/`title` modes); they do nothing unless set in the URL.
 - No sound mux yet: `audio/ident_mix.wav` does not exist.

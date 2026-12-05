@@ -1,37 +1,159 @@
 {
  "_about": "Which candidate each sound is (audio/gen/cand_plan.json), chosen on tools/sfx_check.py's ranking (audio/sfx/check_candidates.json); tools/foley.py final writes them to audio/sfx/<name>.flac. `from` names the candidate set when it differs from the sound's own name. Round 2 (the Sunday-lunch ident): the skate and lift sounds of round 1 are dropped; their candidates stay in tools/foley.py.",
- "cutlery": {"variant": "ultra0", "why": "98 %, z +5.5 'cutlery clinking on plates at a dinner table'; a real table, 3 s, a bed under the lunch"},
- "clink_1": {"from": "clink", "variant": "ultra12.4", "why": "98.8 %, z +3.6 'a fork tapping a plate, a small clink'"},
- "clink_2": {"from": "clink", "variant": "ultra7.25", "why": "88.5 %, z +3.7; a second clink from the same table, so repeats differ"},
- "clink_3": {"from": "clink", "variant": "kf121", "why": "85.7 %, z +3.3; a third, from another recording"},
- "fork_scrape": {"variant": "katzen", "why": "accepted fail: every real fork-on-plate scrape reads as 'ice cubes in a glass' (80 % here); this one has the highest z (+4.5) and 'a metal scrape' among its closest words. Mo's fork lifting the potato, under the cutlery bed"},
- "chair": {"variant": "unkle", "why": "93.9 %, z +4.0 'a wooden chair creaking'; closest word 'a wood creak'"},
- "fade_1": {"from": "fade_1", "variant": "magic_fall", "why": "accepted fail (55 % against a doorbell's 44 %): every chime reads as a doorbell, and nothing falling or soft read as vanishing; this is earshot's magic sparkle (its closest word 'a magic sparkle chime') on C, dying in 0.25 s. Step 1: the hand"},
- "fade_2": {"from": "fade_2", "variant": "magic_fall", "why": "accepted fail (15 %): the same sparkle a fourth down, on G. Step 2: the legs"},
- "fade_3": {"from": "fade_3", "variant": "magic_fall", "why": "accepted fail (37 %): the same an octave down, on C. Step 3: everything but the mouth"},
- "big_pop": {"variant": "cork", "why": "100 %, z +3.5 'a big bright cartoon pop'; closest word 'a cork pop'. The colour burst is the sparkle, layered in the mix"},
- "head_turn": {"variant": "stack", "why": "99.4 %, z +2.8 'a short fast swish': five swishes at -4..+4 semitones within 30 ms, the family turning at once"},
- "crunch": {"variant": "coffee1.6", "why": "99.4 %, z +4.3 'a dog crunching food': a real dog crunching a treat, Biscuit's potato"},
- "bowl_drop": {"variant": "apples", "why": "95.6 %, z +3.5 'a phone dropped into a bowl of fruit, a soft thud'; real apples dropping (closest word 'an apple falling on grass'). The phone-drop recordings read as a book dropped"},
- "slide": {"variant": "plate_set", "why": "99.4 %, z +2.0 'a plate slid across a table': Rosa's dessert slid across and set down"},
- "whoosh": {"variant": "stick", "why": "100 %, z +4.8 'a fast whoosh of air'; a spare for the title's drop or a smear"},
- "boop": {"variant": "bubble", "why": "99.8 %, z +3.2 'a soft cartoon boop', on G5: Rosa's question bubble appearing"},
- "phone": {"variant": "vibrate1", "why": "92 %, z +5.4 'a mobile phone buzzing'; Dex's phone, if it buzzes before it goes in the bowl"},
- "sparkle": {"variant": "burst", "why": "79 %, z +1.6 'a magical twinkling sparkle' (passes: over 60 % and four times glass breaking); the colour bursting back on the POP"},
- "bark": {"variant": "es0", "why": "99.4 %, z +4.1 'a dog barking'; Biscuit, if the closing beat is his"},
- "yip": {"variant": "es1", "why": "99.8 %, z +3.8 'a small dog yapping'; Biscuit's happy yip on the potato"},
- "scratch": {"variant": "es1", "why": "100 %, z +4.0 'a record scratch'; a spare for the freeze when Rosa asks"},
- "pop_1": {"from": "pop_1", "variant": "pluck", "why": "100 %, z +3.8 'a cartoon pop' on C5: the title's letters climb C major's pentatonic"},
- "pop_2": {"from": "pop_2", "variant": "pluck", "why": "100 %, D5"},
- "pop_3": {"from": "pop_3", "variant": "pluck", "why": "100 %, E5"},
- "pop_4": {"from": "pop_4", "variant": "pluck", "why": "99 %, G5"},
- "pop_5": {"from": "pop_5", "variant": "pluck", "why": "100 %, A5"},
- "pop_6": {"from": "pop_6", "variant": "pluck", "why": "100 %, C6"},
- "pop_7": {"from": "pop_7", "variant": "pluck", "why": "100 %, D6"},
- "pop_8": {"from": "pop_8", "variant": "pluck", "why": "100 %, E6"},
- "pop_9": {"from": "pop_9", "variant": "pluck", "why": "100 %, G6"},
- "pop_10": {"from": "pop_10", "variant": "pluck", "why": "100 %, A6"},
- "thud": {"variant": "sack_lp", "why": "72 %, z +2.1 'a deep soft thud' (passes: over 60 % and three times a gunshot): the title's shadow popping out"},
- "boing": {"variant": "spring1", "why": "100 %, z +6.7 'a cartoon spring boing', on G3: the closing character beat"},
- "air": {"variant": "floor", "why": "the room floor, about 38 LU under the music, so nothing is digitally dead"}
+ "cutlery": {
+  "variant": "ultra0",
+  "why": "98 %, z +5.5 'cutlery clinking on plates at a dinner table'; a real table, 3 s, a bed under the lunch"
+ },
+ "clink_1": {
+  "from": "clink",
+  "variant": "ultra12.4",
+  "why": "98.8 %, z +3.6 'a fork tapping a plate, a small clink'"
+ },
+ "clink_2": {
+  "from": "clink",
+  "variant": "ultra7.25",
+  "why": "88.5 %, z +3.7; a second clink from the same table, so repeats differ"
+ },
+ "clink_3": {
+  "from": "clink",
+  "variant": "kf121",
+  "why": "85.7 %, z +3.3; a third, from another recording"
+ },
+ "fork_scrape": {
+  "variant": "katzen",
+  "why": "accepted fail: every real fork-on-plate scrape reads as 'ice cubes in a glass' (80 % here); this one has the highest z (+4.5) and 'a metal scrape' among its closest words. Mo's fork lifting the potato, under the cutlery bed"
+ },
+ "chair": {
+  "variant": "unkle",
+  "why": "93.9 %, z +4.0 'a wooden chair creaking'; closest word 'a wood creak'"
+ },
+ "fade_1": {
+  "from": "fade_1",
+  "variant": "soft_down",
+  "why": "round 3 (the coordinator: colour draining, not a doorbell): 99.4 %, z +1.5 'a soft falling whoosh, like air let out of something'; doorbell, chime and phone notification each 0-1 %; its own closest words 'a fast whoosh, a downlifter falling sweep'. A soft swish gliding down 7 semitones. Step 1: the hand. The sparkle chimes (round 2) read as a doorbell and are dropped"
+ },
+ "fade_2": {
+  "from": "fade_2",
+  "variant": "soft_down",
+  "why": "99.3 %, z +1.6; the same swish 3 semitones lower. Step 2: the legs"
+ },
+ "fade_3": {
+  "from": "fade_3",
+  "variant": "soft_down",
+  "why": "99.8 %, z +1.7; the same swish 6 semitones lower and longer. Step 3: everything but the mouth"
+ },
+ "big_pop": {
+  "variant": "cork",
+  "why": "100 %, z +3.5 'a big bright cartoon pop'; closest word 'a cork pop'. The colour burst is the sparkle, layered in the mix"
+ },
+ "head_turn": {
+  "variant": "stack",
+  "why": "99.4 %, z +2.8 'a short fast swish': five swishes at -4..+4 semitones within 30 ms, the family turning at once"
+ },
+ "crunch": {
+  "variant": "coffee1.6",
+  "why": "99.4 %, z +4.3 'a dog crunching food': a real dog crunching a treat, Biscuit's potato"
+ },
+ "bowl_drop": {
+  "variant": "apples",
+  "why": "95.6 %, z +3.5 'a phone dropped into a bowl of fruit, a soft thud'; real apples dropping (closest word 'an apple falling on grass'). The phone-drop recordings read as a book dropped"
+ },
+ "slide": {
+  "variant": "plate_set",
+  "why": "99.4 %, z +2.0 'a plate slid across a table': Rosa's dessert slid across and set down"
+ },
+ "whoosh": {
+  "variant": "stick",
+  "why": "100 %, z +4.8 'a fast whoosh of air'; a spare for the title's drop or a smear"
+ },
+ "boop": {
+  "variant": "bubble",
+  "why": "99.8 %, z +3.2 'a soft cartoon boop', on G5: Rosa's question bubble appearing"
+ },
+ "phone": {
+  "variant": "vibrate1",
+  "why": "92 %, z +5.4 'a mobile phone buzzing'; Dex's phone, if it buzzes before it goes in the bowl"
+ },
+ "sparkle": {
+  "variant": "burst",
+  "why": "79 %, z +1.6 'a magical twinkling sparkle' (passes: over 60 % and four times glass breaking); the colour bursting back on the POP"
+ },
+ "bark": {
+  "variant": "es0",
+  "why": "99.4 %, z +4.1 'a dog barking'; Biscuit, if the closing beat is his"
+ },
+ "yip": {
+  "variant": "es1",
+  "why": "99.8 %, z +3.8 'a small dog yapping'; Biscuit's happy yip on the potato"
+ },
+ "scratch": {
+  "variant": "es1",
+  "why": "100 %, z +4.0 'a record scratch'; a spare for the freeze when Rosa asks"
+ },
+ "pop_1": {
+  "from": "pop_1",
+  "variant": "pluck",
+  "why": "100 %, z +3.8 'a cartoon pop' on C5: the title's letters climb C major's pentatonic"
+ },
+ "pop_2": {
+  "from": "pop_2",
+  "variant": "pluck",
+  "why": "100 %, D5"
+ },
+ "pop_3": {
+  "from": "pop_3",
+  "variant": "pluck",
+  "why": "100 %, E5"
+ },
+ "pop_4": {
+  "from": "pop_4",
+  "variant": "pluck",
+  "why": "99 %, G5"
+ },
+ "pop_5": {
+  "from": "pop_5",
+  "variant": "pluck",
+  "why": "100 %, A5"
+ },
+ "pop_6": {
+  "from": "pop_6",
+  "variant": "pluck",
+  "why": "100 %, C6"
+ },
+ "pop_7": {
+  "from": "pop_7",
+  "variant": "pluck",
+  "why": "100 %, D6"
+ },
+ "pop_8": {
+  "from": "pop_8",
+  "variant": "pluck",
+  "why": "100 %, E6"
+ },
+ "pop_9": {
+  "from": "pop_9",
+  "variant": "pluck",
+  "why": "100 %, G6"
+ },
+ "pop_10": {
+  "from": "pop_10",
+  "variant": "pluck",
+  "why": "100 %, A6"
+ },
+ "thud": {
+  "variant": "sack_lp",
+  "why": "72 %, z +2.1 'a deep soft thud' (passes: over 60 % and three times a gunshot): the title's shadow popping out"
+ },
+ "boing": {
+  "variant": "spring1",
+  "why": "100 %, z +6.7 'a cartoon spring boing', on G3: the closing character beat"
+ },
+ "air": {
+  "variant": "floor",
+  "why": "the room floor, about 38 LU under the music, so nothing is digitally dead"
+ },
+ "suck": {
+  "variant": "es1",
+  "why": "84 %, z +3.6 'a short quick inward suck of air' (earshot suck/in seed 1): Dex's squash, a breath in before the POP"
+ }
 }

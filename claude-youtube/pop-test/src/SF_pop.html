@@ -380,6 +380,7 @@ window.draw=function(mode,t){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H
   try{await (POPW.ready||POPW.loadFonts());}catch(e){console.warn('POPW fonts',e);}
   try{if(document.fonts)await document.fonts.ready;}catch(e){}
   try{if(POPP.ready)await POPP.ready;}catch(e){}
+  try{LAY();}catch(e){console.warn('layout',e);} // fills window.TL_X before READY
   const q=new URLSearchParams(location.search);const m=q.get('m');
   if(m){window.draw(m,+(q.get('t')||0));window.FRAME_READY=true;}
   window.READY=true;
