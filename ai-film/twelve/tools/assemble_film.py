@@ -98,10 +98,17 @@ def main():
             x, sr = sf.read(t['sound'], always_2d=True); assert sr == SR
             if x.shape[1] == 1: x = np.repeat(x, 2, axis=1)
             s0, s1 = int(round(t['first'] / FPS * SR)), int(round((t['last'] + 1 + int(t.get('pad_frames', 0))) / FPS * SR))
-            seg = x[s0:s1]
-            if len(seg) < s1 - s0: seg = np.vstack([seg, np.zeros((s1 - s0 - len(seg), 2))])
+            # A take followed by another runs xf past its cut, so its fade-out overlaps the next take's fade-in
+            # (fades laid end to end leave a notch; WoH LESSONS 56). Where the take's sound file is shorter than
+            # its place in the cut (a held last frame), it goes on with its own last moments played backwards
+            # rather than zeros: zeros left a click and an 80 ms hole at take 1's end (5 December 2026).
+            want = s1 - s0 + (xf if k < len(cut['takes']) - 1 else 0)
+            seg = x[s0:s0 + want]
+            while len(seg) < want:
+                m = min(want - len(seg), len(seg))
+                seg = np.vstack([seg, seg[-m:][::-1]])
             w = np.ones(len(seg)); w[:xf] = np.linspace(0, 1, xf); w[-xf:] = np.linspace(1, 0, xf)
-            p = int(round(pos * SR)); dia[p:p + len(seg)] += seg * w[:, None]
+            p = int(round(pos * SR)); seg = seg[:N - p]; dia[p:p + len(seg)] += seg * w[:len(seg), None]
             pos += span(t)
         mix = dia.copy()
         sf.write(td + '/dia.wav', dia, SR, subtype='PCM_24')
