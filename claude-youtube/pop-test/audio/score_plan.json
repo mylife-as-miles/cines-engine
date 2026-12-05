@@ -1,5 +1,5 @@
 {
- "about": "Pop Test: the music sting under the 10 s ident. Lyria 3.5 via tools/lyria.py; 2 requests at most (about USD 0.08 each; audio/score/requests.json counts every request sent). tools/score_check.py listens to the take (no voice, tempo, key, tuning, the stop-time hits and the button); tools/build_mix.py (still to write, it waits on round 2's ident_beats.json) cuts the 10 s sting from it (the `sting` block) and writes audio/sting.wav.",
+ "about": "Pop Test: the music sting under the 10 s ident. Lyria 3.5 via tools/lyria.py; 2 requests at most (about USD 0.08 each; audio/score/requests.json counts every request sent). tools/score_check.py listens to the take (no voice, tempo, key, tuning, the stop-time hits and the button); tools/build_mix.py cuts the 10 s sting from it (the `sting` block) and writes audio/sting.wav.",
  "budget_requests": 2,
  "requests_used": 1,
  "second_request": "reserved, unspent (the coordinator's instruction, round 2): T1 has the material to be edited onto the new ident's hits",
@@ -16,16 +16,94 @@
     "tempo": "121.0 BPM, steady: beat n at 0.073 + 0.49592 n s (120 tracked beats, 9 ms rms off the grid); bars start on beats 0, 4, 8 ... (0.07, 2.04, 4.04, 6.01, 8.01, 9.99, 11.98, 13.96, 15.95, 17.93, 19.92 s ...). Time-stretching to 120 BPM is 0.8 %",
     "key": "C major (Krumhansl r 0.81; G major 0.65), not the E-flat asked for; tuned +1 cent of A = 440. The pitched foley follows C major",
     "sections": [
-     {"s": [0.0, 3.47], "what": "clap count-in, sparse: not for the sting"},
-     {"s": [3.47, 3.95], "what": "a pickup fill into the stop-time"},
-     {"s": [3.995, 5.95], "what": "stop-time: four full-band staccato hits at 3.995, 4.47, 4.985 and 5.46 s, each falling 34-43 dB within 0.35 s (a hit, then a rest)"},
-     {"s": [5.97, 58.4], "what": "the groove, full band; strongest 4 s for 'a tight funky groove' at 13.92-15.90, 17.88-20.36, 26.55-30.02 and 46.00-50.04 s (z +4.3 to +5.0)"},
-     {"s": [58.41, 58.8], "what": "the fill into the button"},
-     {"s": [59.03, 59.75], "what": "the button: one full-band hit at 59.03 s, silent (-53 dB) by 59.75 s"}
+     {
+      "s": [
+       0.0,
+       3.47
+      ],
+      "what": "clap count-in, sparse: not for the sting"
+     },
+     {
+      "s": [
+       3.47,
+       3.95
+      ],
+      "what": "a pickup fill into the stop-time"
+     },
+     {
+      "s": [
+       3.995,
+       5.95
+      ],
+      "what": "stop-time: four full-band staccato hits at 3.995, 4.47, 4.985 and 5.46 s, each falling 34-43 dB within 0.35 s (a hit, then a rest)"
+     },
+     {
+      "s": [
+       5.97,
+       58.4
+      ],
+      "what": "the groove, full band; strongest 4 s for 'a tight funky groove' at 13.92-15.90, 17.88-20.36, 26.55-30.02 and 46.00-50.04 s (z +4.3 to +5.0)"
+     },
+     {
+      "s": [
+       58.41,
+       58.8
+      ],
+      "what": "the fill into the button"
+     },
+     {
+      "s": [
+       59.03,
+       59.75
+      ],
+      "what": "the button: one full-band hit at 59.03 s, silent (-53 dB) by 59.75 s"
+     }
     ],
     "edit_plan": "the sting is cut, not regenerated: the stop-time hits and the button are the band's one-shots, the groove is a loop on the bar grid; build_mix.py lays them on round 2's beats (the fade steps, the POP, the head-turn, the letters, the shadow) with bar-aligned crossfades, stretched a little (under 3 %) where a hit has to land on a frame"
    }
   }
  ],
- "sting": "waits on the round-2 audio/ident_beats.json (the Look agent locks the ident first)"
+ "sting": {
+  "about": "The 10 s sting is three pieces of T1 (tools/build_mix.py), the whole take first time-stretched to 120 BPM (rubberband, pitch kept: 0.49592 s a beat becomes 0.5 s, 0.82 % longer) so its bars sit on the page's 0.5 s beat grid. Each piece runs from the onset of its first beat to the next piece's start; its anchor (a band attack, found in the stretched take near the grid) lands on a beat of audio/ident_beats.json. Joins are 6 ms equal-power crossfades, 8 ms before the earlier of the two attacks, so no attack is doubled. Source beats: T1 beat n at 0.035 + 0.49592 n s (the band's attacks, within 15 ms).",
+  "take": "T1",
+  "period_s": 0.49592,
+  "origin_s": 0.035,
+  "stretch_to_bpm": 120.0,
+  "pieces": [
+   {
+    "name": "lunch groove",
+    "src_beats": [
+     36,
+     43
+    ],
+    "anchor_beat": 36,
+    "anchor_at": 0.004,
+    "why": "two bars of the full groove from a downbeat (earshot's strongest groove, 17.88 s, z +5.0): it starts at once on the downbeat under the lunch; the fades at 1.0, 2.0 and 3.0 fall on beats 3, 1 and 3 (the kick); its 8th beat is replaced by the take's own pickup fill (chroma of that beat against the fill 0.98)"
+   },
+   {
+    "name": "pickup, stop-time, re-entry",
+    "src_beats": [
+     7,
+     16
+    ],
+    "anchor_beat": 10,
+    "anchor_at": "pop",
+    "why": "T1 3.49-7.98 as it is: the pickup fill under Rosa's question (3.5), then the four stop-time hits on mm-hm (4.0), the toss (4.5), the POP (5.0, the take's loudest hit) and the head-turn (5.5), each a hit and a rest; the groove comes back on the downbeat with the dessert (6.0) and runs through the cut (6.5) and the first letters"
+   },
+   {
+    "name": "ending",
+    "src_beats": [
+     116,
+     null
+    ],
+    "anchor_src": 59.035,
+    "anchor_at": "moSee",
+    "why": "T1's own last bar, joined on the bar line at 8.0 (chroma of the bar against the one it replaces 0.99): the downbeat at 8.0, beat 2 on the shadow pop (8.5), the fill under the dog's hop, and the button on Mo's '!' (9.5)"
+   }
+  ],
+  "end_fade": [
+   9.75,
+   10.0
+  ]
+ }
 }
