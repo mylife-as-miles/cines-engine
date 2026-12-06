@@ -1770,6 +1770,40 @@
     X(GD, { head: { tilt: -15 }, aF: FRP(.30, .30, -40, 'relax'), fr: 1 }),
     X(GD, { aF: am(-.08, .66, 'fist', 1, 4, 'back'), fr: 1 }),                                                      // behind his back again
     X(GD, { fr: 4, settle: 1 })] };                                                                                // = guard_stand 0
+  // Ep01 §19 item 7 (P6, act 5 F1, Look B): the street. stroll_v2, an easy Tuesday walk in the new shoes, in place (the
+  // pavement scrolls under him at POPP.stride): 12 drawings on 2s, 6 a step, stride .11 leg a drawing. Every foot on the
+  // ground is planted: the heel strikes (toe up), the foot rolls flat, the heel peels up and it leaves off the toe, and
+  // the sole point that touches travels exactly -stride a drawing. The sole points are Sam's (leg 318, ankle 24, hero
+  // shoe), so it is a Sam pose. Drawing 0: leg F's heel strike (leg F is the far leg facing +1, his left).
+  const SVS = .11, SVA = .34, SVL = 318, SVH = [-34.5, 24], SVT = [92, 21];   // stride; leg F's flat ankle x on drawing 0; the sole's heel corner and toe (ankle px: its lowest points tipped back, tipped forward)
+  const SVP = (C, a, X) => { const r = a * D2R, c = Math.cos(r), s = Math.sin(r); return [X - (C[0] * c - C[1] * s) / SVL, (24 - (C[0] * s + C[1] * c)) / SVL]; };   // the ankle that puts sole point C on the ground at x X
+  const SVG = (C, i) => SVA + C[0] / SVL - i * SVS;                                                                     // C's ground x on stance drawing i
+  const SVC = (C, a, i) => lg(...SVP(C, a, SVG(C, i)), a);
+  const SVF = [SVC(SVH, -16, 0), SVC(SVH, -5, 1), lg(SVA - 2 * SVS, 0, 0), lg(SVA - 3 * SVS, 0, 0), lg(SVA - 4 * SVS, 0, 0),   // heel strike, down, flat (3 passing, 4 up)
+    SVC(SVT, 10, 5), SVC(SVT, 24, 6), SVC(SVT, 36, 7),                                                                // the heel peels up, on the toe, off it
+    lg(-.24, -.20, 40), lg(.01, -.13, 16), lg(.24, -.075, -6), lg(.34, -.045, -20)];                                 // the swing (9 passing: the toe skims low)
+  const SVR = [-.955, -.93, -.94, -.958, -.975, -.962], SVPT = [4, 3, 0, -2, -4, -1], SVHT = [-2, 1, 0, -2, -3, -2];   // per step: root y, pelvis tilt, head
+  const SVW = i => Math.cos(2 * Math.PI * (i - 1) / 12);                                                               // the arm swing, a drawing behind the legs
+  const SVK = i => { const j = i % 6, w = SVW(i);
+    return { turn: .8, lean: 3, tilt: -2, root: [0, SVR[j]], ptilt: SVPT[j], head: { tilt: SVHT[j] }, expr: 'calm', lF: SVF[i], lB: SVF[(i + 6) % 12],
+      aB: am(.04 + .20 * w, .91 - .05 * Math.max(0, w), 'relax', -1, -8 * w, 'front'), aF: am(.04 - .20 * w, .91 - .05 * Math.max(0, -w), 'relax', -1, 8 * w, 'back'), fr: 1 }; };
+  V2.stroll_v2 = { loop: true, follow: true, stride: SVS, keys: [...Array(12).keys()].map(SVK) };
+  // toe_catch_v2: stroll_v2 with the first scuff in it, 25 drawings on 2s at the same stride (loop false). 0-9 =
+  // stroll_v2 0-9. 10 THE CATCH: leg F (the far leg, the scuffed shoe) swings through low and its toe stubs the lip
+  // (info.toeF 8 px up at scale 1). 11 the hitch: the toe held at the lip (it travels with the pavement), the heel kicks
+  // up, the knee goes on, he pitches forward, the hands flick open. 12 the foot comes free, up over the lip. 13 it lands
+  // a drawing late (a flatter heel strike) while the other foot rolls off its toe. 14 that foot leaves. 15-24 =
+  // stroll_v2 2-11 (the catch costs one drawing), then stroll_v2 0 again. Every planted foot stays planted.
+  const TCK = (i, x2) => X(SVK(i), x2);
+  V2.toe_catch_v2 = { loop: false, follow: true, after: 'stroll_v2', stride: SVS, hero: 11, keys: [...Array(10).keys()].map(i => SVK(i)).concat([
+    TCK(10, { lF: lg(.167, -.045, 8), lean: 5, root: [0, -.962], aB: { s: 'open' }, aF: { s: 'open' } }),                                                     // 10 the catch
+    TCK(11, { lF: lg(.14, -.17, 38), lean: 12, bend: 4, root: [0, -.93], shrug: .12, head: { tilt: 6 }, expr: 'o',
+      aB: am(.30, .75, 'open', -1, -30, 'front', { splay: 1.3 }), aF: am(-.30, .78, 'open', -1, 20, 'back', { splay: 1.3 }) }),                                   // 11 the hitch
+    TCK(0, { lF: lg(.20, -.18, 8), lean: 9, bend: 2, root: [0, -.945], shrug: .06, head: { tilt: 3 }, expr: 'notice',
+      aB: am(.24, .80, 'open', -1, -16, 'front'), aF: am(-.20, .84, 'relax', -1, 12, 'back') }),                                                                 // 12 free, over the lip
+    TCK(1, { lF: SVC(SVH, -10, 0), lean: 6, root: [0, -.925], expr: 'notice' }),                                                                               // 13 lands
+    TCK(1, { lB: lg(-.29, -.19, 40), lean: 4 })],                                                                                                              // 14 the other foot leaves
+    [...Array(10).keys()].map(i => SVK(i + 2))) };
   V2.heel_clicks_v2 = { loop: false, follow: true, hero: 2, keys: [
     X(GD, { expr: 'deadpan', fr: 2 }),
     X(GD, { root: [0, -.92], tst: .93, expr: 'proud', ones: 2 }),                                                  // dip
