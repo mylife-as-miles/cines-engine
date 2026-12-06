@@ -55,40 +55,31 @@ B.pullN = 18;                                  // drawings (on 2s)
 B.snap = q24(B.counted);                       // the lid lands as "...counted." ends
 B.fall = q24(B.snap - 5 / 24);                     // POPW.boxSnap {settle}: 5 drawings down on 1s, impact, bounce, settle, shut
 B.cutG = q24(B.snap + 8 / 24);                     // cut on the snap to the 07:05 master (as the 00:48 snap)
-// §18: the action starts under the narration; the tail (~9 s, foley only) is the sitting, the laces, the standing, the exit
+// §18: the action starts under the narration; the tail (~9 s, foley only) is the sitting, the laces, the standing, the exit.
+// Characters' P5: tuesday_go_v2 from WA.mark (the hand lands on the shut lid's front on B.reach), lid_open_v2 at the lid
+// mark (B.lid0), lift_v2 there (B.lean: he leans in; the hands go in on B.handsIn; CONTACT on B.touch, held; the pair
+// comes up on B.lift; he looks at it 1 s), lace_v2 on the bench (B.lace0, 88 frames). Every beat is q12 (exact frame times).
 B.look = q12(B.tuesday + 0.25);
-B.walkIn = q12(B.nothing + 0.1);
 B.reach = q12(B.weather);
-B.lid0 = q12(w0(18, 'unremarkable')), B.lidN = 6;   // a beat with the hand on the lid, then it opens on "unremarkable"
-B.peer = q12(B.somewhere + 0.3);
-B.lean = q12(w0(18, 'to be'));                     // he leans in a touch closer (no hold over ~2 s before the insert)
-B.insH = q12(B.yellow - 0.17);                 // G2: the hand closes on the pair on "still there"
-B.touch = q12(B.stillThere);
-B.lift = q12(Math.max(B.end18, B.touch + 0.75));   // the pair comes up as the sentence ends (main: the action starts under the line)
-B.carry = q12(B.lift + 8 / 12), B.carryN = 8;   // (every derived beat re-snapped with q12: exact frame times, no float drift)         // 8 walk drawings to the bench
+B.T4 = q12(B.reach - 1);                            // tuesday_go_v2 4 (the first step): 24 frames later 10, the hand on the lid
+B.lid0 = q12(w0(18, 'unremarkable'));               // a beat with the hand on the lid, then it opens on "unremarkable"
+B.peer = q12(B.somewhere + 0.3);                    // lid_open_v2 4 held: the head goes in a touch on "somewhere"
+B.lean = q12(w0(18, 'to be'));                      // lift_v2 0: he leans in
+B.insH = q12(B.yellow - 0.17);                      // G2: the insert, before the hands go in
+B.touch = q12(B.stillThere);                        // lift_v2 3, CONTACT (the 00:26 hand-short resolved)
+B.handsIn = q12(B.touch - 8 / 24);                  // lift_v2 1, 2: the hands go in, hover
+B.lift = q12(Math.max(B.end18, B.touch + 0.75));    // lift_v2 4: the pair comes up as the sentence ends
+B.carry = q12(B.lift + 40 / 24);                    // lift_v2 7 (he looks at it, small and private) held 1 s, then he turns
+B.carryN = Math.ceil((EP.WA.seat.x - 130 - 1170) / POPP.stride('sam', 'walk', EP.S));   // walk drawings, lid mark to the bench
 B.sit = q12(B.carry + B.carryN / 12);
 B.shoesOn = q12(B.sit + 0.5);
-// the laces, both shoes: foot-relative hand keys on sit_lace (its arms aim at a foot: ft 'B' | 'F', fo offset), on 2s.
-// Per shoe: pinch the ends, pull them up, cross, the loop, pull tight (a small nod); then the hands go to the other
-// shoe, the same again, and a pat on both. [drawings, aF fo, aB fo, hand shape, head tilt, laces: 1 held | 2 taut]
-const LACE_SHOE = [[4, [.18, -.42], [.06, -.52], 'grip', 30, 1], [3, [.30, -.80], [-.12, -.80], 'fist', 27, 2], [4, [.12, -.60], [.14, -.58], 'grip', 31, 1],
-  [3, [.24, -.70], [.02, -.56], 'grip', 30, 1], [5, [.52, -.86], [-.26, -.86], 'fist', 24, 2]];
-const LACE_SEQ = (() => {
-  const q = [], add = (n, ft, aF, aB, s, tilt, held, tied, ftB) => q.push({ n, ft, ftB: ftB || ft, aF, aB, s, tilt, held, tied: Object.assign({}, tied) });
-  for (const k of LACE_SHOE) add(k[0], 'B', k[1], k[2], k[3], k[4], k[5], {});
-  add(3, 'F', [.30, -.75], [.02, -.75], 'open', 26, 0, { B: 1 });                 // over to the other shoe
-  for (const k of LACE_SHOE) add(k[0], 'F', k[1], k[2], k[3], k[4] - 2, k[5], { B: 1 });
-  add(4, 'F', [.24, -.50], [.20, -.50], 'relax', 20, 0, { B: 1, F: 1 }, 'B');     // a hand on each shoe: done
-  let d = 0; for (const k of q) { k.d0 = d; d += k.n; }
-  q.total = d; return q;
-})();
 B.lace0 = q12(B.shoesOn + 0.25);
-B.laceEnd = q12(B.lace0 + LACE_SEQ.total / 12);
-B.insL = q12(B.lace0 + LACE_SEQ[0].n / 12);         // G3: cut in on the first pull (on the action)
-B.insLOut = B.laceEnd;                         // back to the wide on the pat
+B.laceEnd = q12(B.lace0 + 88 / 24);                 // lace_v2: both shoes, then the hands on his knees (held)
+B.insL = q12(B.lace0 + 8 / 24);                     // G3: cut in on the first pull (snug), on the action
+B.insLOut = q12(B.lace0 + 66 / 24);                 // back to the wide on the second pat
 B.stand = q12(B.laceEnd + 4 / 12);
-B.exit = q12(B.s19 - 1.5);                          // he is out of frame right just before §19 (no empty room)
-B.glance = q12(Math.max(B.stand + 6 / 12, B.exit - 10 / 12));
+B.glance = q12(B.stand + 6 / 12);
+B.exit = q12(Math.max(B.s19 - 1.5, B.glance + 8 / 12));   // he walks out right; the cut to the street lands as he clears the frame
 B.toe = q12(B.s19 + 2.5);                           // the toe catches the paving lip: the first scuff
 
 // ------------------------------------------------------------------ shots (cuts), in order
@@ -103,11 +94,11 @@ const SHOTS = [
   { id: 'E8', t0: q12((B.end16 + B.s17) / 2), what: 'the hall: track past the tiny guard, dwarfed; hat 5 deg crooked' },
   { id: 'E9', t0: q12(B.shoesNever - 0.08), what: 'hold on the pristine yellow shoes (2.4x on SHOE_SPOT)' },
   { id: 'E10', t0: q12(B.deciding - 0.08), what: 'match cut: the bedroom today, same pixels, box open; the lid drops shut' },
-  { id: 'G1', t0: B.cutG, what: 'the 00:18 wardrobe master (box shut, no guard): Sam opens the box' },
-  { id: 'G2', t0: B.insH, what: 'insert (2.6x): the hand closes on the pair' },
-  { id: 'G1b', t0: B.lift, what: 'master: he lifts the pair, carries it to the bench, sits, puts them on' },
-  { id: 'G3', t0: B.insL, what: 'insert: the laces' },
-  { id: 'G1c', t0: B.insLOut, what: 'master: he stands, glances at the battered pair, goes out right' },
+  { id: 'G1', t0: B.cutG, what: 'the 00:18 wardrobe master (box shut, no guard): he looks at the box, two steps, opens it, leans in' },
+  { id: 'G2', t0: B.insH, what: 'insert (2.6x): the hands go in and close on the pair (the first touch)' },
+  { id: 'G1b', t0: B.lift, what: 'master: the pair comes up to his chest, he looks at it, carries it to the bench, sits, puts them on' },
+  { id: 'G3', t0: B.insL, what: 'insert: the laces, both shoes (the bow pulls on 1s)' },
+  { id: 'G1c', t0: B.insLOut, what: 'master: the pat, hands on his knees; he stands, glances at the battered pair, goes out right' },
   { id: 'F1', t0: B.s19, what: 'street: the yellow shoes walking; one toe picks up a tiny scuff' },
   { id: 'F2', t0: B.ped, what: 'match cut: the empty velvet pedestal; the guard fixes his hat, looks at the vacancy, holds' },
   { id: 'F3', t0: B.mark, what: 'the Brain Dose wordmark on paper (cut in, no animation)' },
@@ -216,45 +207,35 @@ function shotE10(t, g) {
 
 // ------------------------------------------------------------------ G: the 07:05 wardrobe master (= the 00:18 composition; box shut; no guard)
 const S = EP.S, WA = EP.WA, SEAT = { x: WA.seat.x - 120, y: WA.seat.y, floor: 930 };   // the laced foot clears the resting battered pair
-const REACH_X = 1377;                                   // reach_shoes drawing 2 puts his hand on the shut lid's front from here
 const STRIDE = POPP.stride('sam', 'walk', S);
-const lidAt = t => t < B.lid0 ? 0 : clamp((dr(t, B.lid0) + 1) / B.lidN, 0, 1);
-const HAND_LID = [[0.98, 0.32], [0.97, 0.24], [0.95, 0.12], [0.93, 0.02], [0.9, -0.08], [0.88, -0.14], [0.86, -0.18]];
+// Characters' P5 clocks (seconds into each pose, from fl12(t): every drawing change on an even frame of the act)
+const LID_X = 1170;                                     // the lid mark: tuesday_go_v2 ends with his root here; lid_open_v2 and lift_v2 play here
+const LID = POPP._POSES.lid_open_v2.lid;                // the lid value per lid_open_v2 drawing (POPW.wardrobe {box})
+const lidAt = t => t < B.lid0 ? 0 : t >= B.lean ? 1 : LID[POPP.drawingAt('lid_open_v2', fl12(t) - B.lid0).drawing];
+const goT = t => { t = fl12(t); return t < B.look ? 0 : t < B.T4 ? Math.min(t - B.look, 31 / 24) : 32 / 24 + (t - B.T4); };   // 3 held: he decides
+const liftT = t => { t = fl12(t); return t < B.handsIn ? 0 : t < B.touch ? 8 / 24 + (t - B.handsIn) : t < B.lift ? 16 / 24 : 22 / 24 + (t - B.lift); };   // 3 held
+const inBox = t => t >= B.handsIn && t < B.lift + 8 / 24;   // lift_v2 1-5: the hands in the box, so the box front goes over them
 function samG(t) {   // -> figure opts (x, y, pose ...) in master set px
   const base = { y: 930, scale: S, follow: false };
-  if (t < B.walkIn) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'stand_v2', t: fl12(t) - SH.G1.t0, shoes: 'socks',
-    mod: t >= B.look ? { head: { tilt: 10 }, expr: 'calm' } : undefined });
-  if (t < B.reach) {   // a few steps to the dresser
-    const d = dr(t, B.walkIn), n = Math.ceil((WA.mark.x - REACH_X) / STRIDE), k = Math.min(d, n);
-    if (d < n) return Object.assign(base, { x: WA.mark.x - (WA.mark.x - REACH_X) * (k / n), facing: -1, pose: 'walk', drawing: d % 8, shoes: 'socks' });
-    return Object.assign(base, { x: REACH_X, facing: -1, pose: 'stand_v2', drawing: 0, shoes: 'socks', mod: { head: { tilt: 12 }, expr: 'calm' } });
-  }
-  if (t < B.lift) {   // the hand on the lid; it opens; he looks in
-    const L = lidAt(t), hi = Math.round(L * (HAND_LID.length - 1)), h = HAND_LID[hi];
-    const peer = t >= B.peer, lean = t >= B.lean;
-    return Object.assign(base, { x: REACH_X, facing: -1, pose: 'reach_shoes', drawing: 2, shoes: 'socks',
-      mod: { aF: { h: lean ? [0.7, 0.52] : peer ? [0.62, 0.62] : h, s: peer ? 'relax' : 'grip' }, expr: 'calm', head: { tilt: lean ? 26 : peer ? 22 : 18 } } });
-  }
-  if (t < B.carry) return Object.assign(base, { x: REACH_X - 60, facing: -1, pose: 'lift_pair', drawing: 0, shoes: 'socks', carry: true });
-  if (t < B.sit) {   // turns, carries the pair to the bench
+  if (t < B.lid0) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'tuesday_go_v2', t: goT(t), shoes: 'socks' });   // the travel is in the drawings
+  if (t < B.lean) return Object.assign(base, { x: LID_X, facing: -1, pose: 'lid_open_v2', t: fl12(t) - B.lid0, shoes: 'socks',
+    mod: t >= B.peer ? { head: { tilt: 25, dx: 0.06 } } : undefined });
+  if (t < B.carry) return Object.assign(base, { x: LID_X, facing: -1, pose: 'lift_v2', t: liftT(t), shoes: 'socks', inBox: inBox(t), pair: t >= B.lift });
+  if (t < B.sit) {   // turns, carries the pair to the bench (stand-in: Characters' carry_sit is not built)
     const d = dr(t, B.carry), u = clamp(d / B.carryN, 0, 1);
-    return Object.assign(base, { x: lerp(REACH_X - 20, SEAT.x - 10, u), facing: 1, pose: 'walk', drawing: d % 8, shoes: 'socks', carry: true,
+    return Object.assign(base, { x: lerp(LID_X, SEAT.x - 10, u), facing: 1, pose: 'walk', drawing: d % 8, shoes: 'socks', carry: true,
       mod: { aF: { h: [0.42, 0.3], s: 'grip' }, aB: { h: [0.34, 0.36], s: 'grip' } } });
   }
-  if (t < B.stand) {   // sits; the shoes go on; the laces, both shoes; a pat
-    const on = t >= B.shoesOn, o = Object.assign(base, { seat: SEAT, facing: 1, pose: 'sit_lace', shoes: on ? 'yellow' : 'socks', floorPair: !on });
-    if (t < B.lace0) { o.t = t - B.sit; if (on) o.laces = { held: null, tied: {} }; return o; }
-    const d = dr(t, B.lace0); let k = LACE_SEQ[LACE_SEQ.length - 1];
-    for (const x of LACE_SEQ) if (d >= x.d0) k = x;
-    o.drawing = 0;
-    o.mod = { head: { tilt: k.tilt }, aF: { ft: k.ft, fo: k.aF, s: k.s }, aB: { ft: k.ftB, fo: k.aB, s: k.s } };
-    o.laces = { held: k.held ? k.ft : null, taut: k.held === 2, tied: k.tied };
-    return o;
+  if (t < B.stand) {   // sits; the shoes go on (laces undone); lace_v2: both shoes, a pat, the hands on his knees
+    if (t >= B.lace0) return Object.assign(base, { seat: SEAT, facing: 1, pose: 'lace_v2', t: fl12(t) - B.lace0, shoes: 'yellow', laces: true });
+    const on = t >= B.shoesOn;
+    return Object.assign(base, { seat: SEAT, facing: 1, pose: 'sit_lace', t: fl12(t) - B.sit, shoes: on ? 'yellow' : 'socks', floorPair: !on,
+      shoeLaces: on ? 'loose' : undefined });
   }
-  if (t < B.exit) return Object.assign(base, { x: SEAT.x + 20, facing: 1, pose: 'stand_v2', t: fl12(t) - B.stand, shoes: 'yellow',
+  if (t < B.exit) return Object.assign(base, { x: SEAT.x + 20, facing: 1, pose: 'stand_v2', t: fl12(t) - B.stand, shoes: 'yellow', shoeLaces: 'tied',
     mod: t >= B.glance ? { head: { tilt: 24 }, expr: 'calm' } : { expr: 'calm' } });
   const d = dr(t, B.exit);
-  return Object.assign(base, { x: SEAT.x + 20 + d * STRIDE, facing: 1, pose: 'stroll', drawing: d % 8, shoes: 'yellow' });
+  return Object.assign(base, { x: SEAT.x + 20 + d * STRIDE, facing: 1, pose: 'stroll', drawing: d % 8, shoes: 'yellow', shoeLaces: 'tied' });
 }
 function wardrobeMaster(g, t, cam) {
   cam = cam || { x: 0, y: 0, scale: 1 };
@@ -262,54 +243,41 @@ function wardrobeMaster(g, t, cam) {
   const Wd = POPW.wardrobe(g, { x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, box: L <= 0 ? 'closed' : L, contents: lifted ? 'empty' : 'shoes', battered: 'resting', t: fl12(t) });
   const o = samG(t), map = p => ({ x: cam.x + p.x * k, y: cam.y + p.y * k });
   const fo = Object.assign({}, o, { scale: o.scale * k });
-  delete fo.carry; delete fo.floorPair; delete fo.laces;
+  for (const n of ['carry', 'floorPair', 'laces', 'inBox', 'pair']) delete fo[n];
   if (o.seat) { fo.seat = { x: cam.x + o.seat.x * k, y: cam.y + o.seat.y * k, floor: cam.y + o.seat.floor * k }; fo.y = fo.seat.floor; }   // y too: it is the floor
   else { const m = map({ x: o.x, y: o.y }); fo.x = m.x; fo.y = m.y; }
+  if (o.pair) fo.holdF = (gg, a) => { if (a.pair) POPW.shoes(gg, a.pair[0], a.pair[1], k, { pose: 'display', lw: 2.75 * k }); return a.pair; };   // the box's pair, in his hands
   if (o.floorPair) POPW.shoes(g, cam.x + (SEAT.x + 96) * k, cam.y + 930 * k, S * E01.SAM_SHOE * k, { pose: 'display', lw: 2.75 * k });
+  if (Wd.front && !o.inBox) Wd.front();   // hands on or over the box: the box first
   const info = POPP.figure(g, 'sam', fo);
-  if (o.laces) lacesDraw(g, info, o.laces, S * k, cam.y + 930 * k);
-  if (o.carry) { const hF = P(info.handF), hB = P(info.handB); POPW.shoes(g, (hF.x + hB.x) / 2, Math.max(hF.y, hB.y) + 24 * k, S * E01.SAM_SHOE * k, { pose: 'display', lw: 2.75 * k }); }
-  if (Wd.front) Wd.front();
+  if (o.laces) heldLaces(g, info, fl12(t) - B.lace0, k);
+  if (o.carry) { const hF = P(info.handF), hB = P(info.handB); POPW.shoes(g, (hF.x + hB.x) / 2, Math.max(hF.y, hB.y) + 24 * k, k, { pose: 'display', lw: 2.75 * k }); }
+  if (Wd.front && o.inBox) Wd.front();    // hands in the box: its front over them
   return Wd;
 }
-// the yellow pair's laces while they go on (ink, as on the display pair): loose ends on the floor, held to the hands,
-// then a bow. Staging until World's laces states land (the ask is in).
-function lacesDraw(g, info, L, s, floorY) {
-  const lw = 2.4 * s / S * (s > 2 ? 0.9 : 1);
-  g.save(); g.strokeStyle = INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = lw;
+// lace_v2's 'held' laces: the two ends (in the bow pull, the loops) from the shoe's knot to each palm, in ink like the
+// hero shoe's laces; a sag while pinched, straight on the pulled drawings (lace_v2.taut)
+const LACE_V2 = POPP._POSES.lace_v2;
+function heldLaces(g, info, tt, k) {
+  const d = POPP.drawingAt('lace_v2', tt).drawing, key = LACE_V2.keys[d], taut = LACE_V2.taut.includes(d);
+  if (!key || !key.laces) return;
+  g.save(); g.strokeStyle = INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = LACE_LW * k;
   for (const ft of ['B', 'F']) {
-    const f = P(info['foot' + ft]), toe = P(info['toe' + ft]); if (!f || !toe) continue;
-    const len = Math.hypot(toe.x - f.x, toe.y - f.y), ins = { x: lerp(f.x, toe.x, 0.42), y: lerp(f.y, toe.y, 0.42) - 0.16 * len };
-    if (L.tied[ft]) {   // the bow: two loops and two short tails
-      for (const sg of [-1, 1]) { g.beginPath(); g.ellipse(ins.x + sg * 0.1 * len, ins.y - 0.05 * len, 0.1 * len, 0.05 * len, sg * -0.5, 0, TAU); g.stroke(); }
-      g.beginPath(); g.moveTo(ins.x, ins.y); g.quadraticCurveTo(ins.x - 0.06 * len, ins.y + 0.1 * len, ins.x - 0.14 * len, ins.y + 0.13 * len);
-      g.moveTo(ins.x, ins.y); g.quadraticCurveTo(ins.x + 0.08 * len, ins.y + 0.1 * len, ins.x + 0.15 * len, ins.y + 0.12 * len); g.stroke();
-    } else if (L.held === ft) {   // to the fingers: a sag while held, straight when pulled
-      for (const hk of ['handF', 'handB']) { const h = P(info[hk]); if (!h) continue;
-        const mx = (ins.x + h.x) / 2, my = (ins.y + h.y) / 2 + (L.taut ? 0 : 0.18 * len);
-        g.beginPath(); g.moveTo(ins.x, ins.y); g.quadraticCurveTo(mx, my, h.x, h.y); g.stroke(); }
-    } else {   // loose: the two ends lying on the floor beside the shoe
-      for (const sg of [-1, 1]) { g.beginPath(); g.moveTo(ins.x, ins.y);
-        g.quadraticCurveTo(ins.x + sg * 0.22 * len, ins.y + 0.2 * len, ins.x + sg * 0.3 * len + 0.12 * len, floorY - lw);
-        g.lineTo(ins.x + sg * 0.3 * len + 0.3 * len, floorY - lw); g.stroke(); }
-    }
+    if (key.laces[ft] !== 'held') continue;
+    const sh = info['shoe' + ft], kn = sh && P(sh.knot); if (!kn) continue;
+    for (const hk of ['handF', 'handB']) { const h = P(info[hk]); if (!h) continue;
+      const len = Math.hypot(h.x - kn.x, h.y - kn.y), my = (kn.y + h.y) / 2 + (taut ? 0 : 0.25 * len);
+      g.beginPath(); g.moveTo(kn.x, kn.y); g.quadraticCurveTo((kn.x + h.x) / 2, my, h.x, h.y); g.stroke(); }
   }
   g.restore();
 }
+const LACE_LW = 2.75;   // = the hero shoe's loose laces at 3x (8 px)
 function shotG1(t, g) { wardrobeMaster(g, t); }
-// G2: the insert (2.6x, the 00:26 framing): this time the hand arrives and closes on the pair
-const INS_H = POPW.frameOn(990, 645, 2.6);
-function shotG2(t, g) {
-  const k = INS_H.scale, cam = { x: INS_H.x, y: INS_H.y, scale: k };
-  const Wd = POPW.wardrobe(g, { x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, box: 1, contents: 'shoes', battered: 'resting', t: fl12(t) });
-  const touch = t >= B.touch, d = dr(t, B.insH);
-  const h = touch ? [0.9, 0.36] : d < 3 ? [0.6, 0.5] : [0.7, 0.3];   // solved on the probe: [0.9, 0.4] = the hand on the near shoe
-  POPP.figure(g, 'sam', { x: cam.x + REACH_X * k, y: cam.y + 930 * k, scale: S * k, facing: -1, pose: 'reach_shoes', drawing: 2, shoes: 'socks', follow: false,
-    mod: { aF: { h, s: touch ? 'grip' : 'open' }, head: { tilt: 22 } } });
-  if (Wd.front) Wd.front();
-}
-// G3: the laces (a close on his feet at the bench)
-function shotG3(t, g) { const f = POPW.frameOn(SEAT.x + 170, 885, 3.0); wardrobeMaster(g, t, { x: f.x, y: f.y, scale: 3.0 }); }
+// G2: the insert (2.6x, the 00:26 framing): the master at 2.6x, so the hands go in and close on the pair on the same clock
+const INS_H = POPW.frameOn(990, 590, 2.6);   // up from the 00:26 y 645: lift_v2 leans his face into the insert, so it is whole, not cut at the eyes
+function shotG2(t, g) { wardrobeMaster(g, t, { x: INS_H.x, y: INS_H.y, scale: INS_H.scale }); }
+// G3: the laces (a close on his feet at the bench; the floor three quarters down)
+function shotG3(t, g) { const f = POPW.frameOn(SEAT.x + 170, 845, 3.0); wardrobeMaster(g, t, { x: f.x, y: f.y, scale: 3.0 }); }
 
 // ------------------------------------------------------------------ F1: the street: World's pavement (§19), low on the walking line
 // Sam strolls in place (screen x F1.x), the pavement scrolls under him at his stride; the front toe meets the lifted slab
@@ -332,7 +300,7 @@ function shotF1(t, g) {
   const d = dr(t, B.s19);
   POPW.pavement(g, Object.assign({ scroll: f1Scroll(d), lip: F1LIP, lw: 2.75 * F1.z }, F1CAM));
   const caught = t >= B.toe, hitch = caught && t < B.toe + 2 / 12;
-  POPP.figure(g, 'sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: caught ? 'scuffed' : 'yellow',
+  POPP.figure(g, 'sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: caught ? 'scuffed' : 'yellow', shoeLaces: 'tied',
     scuff: caught ? 1 + (d % 2) : 0, follow: false, mod: hitch ? { lF: { a: -14 } } : undefined });
 }
 const F2FIX0 = 2 / 24;   // the hat fix (1.58 s) and the look (2 drawings) finish inside the first 2 s; the last 3 s hold
@@ -387,19 +355,21 @@ function buildCues() {
   C.cue('match.bedroom', SH.E10.t0, 'cut', 'match cut museum > bedroom (same pixels): room tone replaces the hall');
   C.cue('lid.fall', B.fall, 'foley', 'the lid drops on its own (quiet, matter-of-fact)');
   C.cue('lid.snap', B.snap, 'foley', 'soft lid snap (rhymes with the 00:48 snap), lands as "counted" ends');
-  C.cue('tuesday.look', B.look, 'sync', 'Sam looks at the box');
-  C.cue('tuesday.steps', B.walkIn, 'foley', 'three sock steps on the floor');
-  C.cue('lid.open', B.lid0, 'foley', 'he lifts the lid (cardboard, a tissue rustle)');
-  C.cue('hand.touch', B.touch, 'foley', 'the hand closes on the pair (the first touch): tissue, leather');
-  C.cue('lift', B.lift, 'foley', 'he lifts the pair out (box rustle)');
+  C.cue('tuesday.look', B.look, 'sync', 'Sam looks at the box; a breath in; he decides');
+  C.cue('tuesday.steps', q12(B.T4 + 8 / 24), 'foley', 'sock step 1 of 2 (the near foot)');
+  C.cue('tuesday.step2', q12(B.T4 + 16 / 24), 'foley', 'sock step 2 of 2 (the far foot)');
+  C.cue('lid.hand', B.reach, 'foley', 'his hand on the shut lid (a soft touch on cardboard)');
+  C.cue('lid.open', q12(B.lid0 + 4 / 24), 'foley', 'the lid leaves the box (cardboard, a tissue rustle)');
+  C.cue('hands.in', B.handsIn, 'foley', 'both hands go into the box (tissue)');
+  C.cue('hand.touch', B.touch, 'foley', 'the hands close on the pair (the first touch): tissue, leather');
+  C.cue('lift', B.lift, 'foley', 'he lifts the pair out (box rustle), up to his chest');
   C.cue('carry', B.carry, 'foley', 'steps to the bench');
   C.cue('sit', B.sit, 'foley', 'he sits on the bench (soft creak)');
   C.cue('shoes.on', B.shoesOn, 'foley', 'the shoes go on (heel in, leather)');
-  C.cue('laces', B.lace0, 'foley', 'the laces, both shoes, unhurried: pinch, pull, cross, loop, pull tight; then the other shoe', { dur: +(B.laceEnd - B.lace0).toFixed(3) });
-  LACE_SEQ.forEach((k, i) => { const t = B.lace0 + k.d0 / 12;
-    if (k.held === 2) C.cue('lace.pull.' + k.ft + i, t, 'foley', 'a lace pull (' + (k.ft === 'B' ? 'first' : 'second') + ' shoe)');
-    if (k.aF[1] === -0.86) C.cue('lace.tight.' + k.ft, t, 'foley', 'pulled tight: the bow (' + (k.ft === 'B' ? 'first' : 'second') + ' shoe)'); });
-  C.cue('lace.pat', B.lace0 + LACE_SEQ[LACE_SEQ.length - 1].d0 / 12, 'foley', 'a hand on each shoe: done');
+  C.cue('laces', B.lace0, 'foley', 'the laces, both shoes, unhurried: pinch, pull snug, cross, loop, through, the bow pull, a pat; then the other shoe', { dur: +(B.laceEnd - B.lace0).toFixed(3) });
+  for (const [id, f, what] of [['lace.pull.B', 8, 'the ends pulled snug (first shoe)'], ['lace.tight.B', 24, 'the bow pull (first shoe)'], ['lace.pat.B', 28, 'a pat (first shoe)'],
+    ['lace.pull.F', 46, 'the ends pulled snug (second shoe)'], ['lace.tight.F', 62, 'the bow pull (second shoe)'], ['lace.pat', 66, 'a pat (second shoe)'],
+    ['lace.done', 72, 'his hands on his knees: done']]) C.cue(id, q12(B.lace0 + f / 24), 'foley', what);
   C.cue('stand', B.stand, 'foley', 'he stands (bench creak)');
   C.cue('glance', B.glance, 'sync', 'a glance at the battered pair');
   C.cue('exit', B.exit, 'foley', 'steps out of frame right; room ambience');
