@@ -56,7 +56,7 @@
    POPP.short03.samSeat(g, o)   default s03_sam_sit_look, facing 1; no x, y, seat: Sets' seat (300, 1330), table top 1230,
        scale 1.3. Rest hands on his own side of the table: F (432, 1219), B (404, 1219); opts.aimF / aimB move them.
    POPP.short03.examiner(g, o)  default s03_exam_hold, facing -1; no x, y, seat: Sets' seat (800, 1330), table top 1230,
-       scale 1.3. Rest hand B (690, 1219) (and F (680, 1219) when it is not holding the card).
+       scale 1.3. Rest hand B (690, 1216) (and F (679, 1217) when it is not holding the card).
    POPP.short03.worker(g, o)    o.who 'clerk_a'..'clerk_d' or o.n 0-3; default s03_clerk_sort, scale .48.
    POPP.short03.samFlatEye(g, info, {pupil, pupils, blink, pose, drawing, mod}) -> {eyeL, eyeR, eyes}   flat eyes over a
        Sam already drawn (info from samConv / figure).
