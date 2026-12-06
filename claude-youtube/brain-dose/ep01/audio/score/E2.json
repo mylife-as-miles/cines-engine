@@ -1,0 +1,8 @@
+{
+ "id": "E2",
+ "role": "wardrobe",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A quieter, warmer continuation of a stately Baroque-style chamber minuet, for an intimate, gently comic scene at a man's bedroom wardrobe: the same key of D major and the same 76 BPM in 3/4, now pared down to a solo cello playing a tender, slightly wistful melody over a soft felt piano and light pizzicato violin. Low, even dynamics and lots of space, so a calm spoken narration sits clearly on top: no lead line in the voice's register, no build, no crescendo, no drop, no percussion. Warm, close, intimate production in a small room. It starts softly on the downbeat with no intro, keeps one gentle feel for about fifty seconds, and ends with a quiet final chord that rings out. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]"
+}
