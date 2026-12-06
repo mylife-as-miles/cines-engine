@@ -39,7 +39,7 @@ const B = {
   suddenly: w0(12, 'Suddenly'), generous: w0(12, 'generous'), inhabited: w0(12, 'Next month is apparently'),
   version: w0(12, 'a version of you'), noResp: w0(12, 'no responsibilities'), meet: w0(12, 'Meet Future Sam'), end12: sec(12).t1,
   // §13
-  s13: sec(13).t0, names: w0(13, 'Gal Zauberman'), slack: w0(13, 'resource slack'), oneExp: w0(13, 'In one experiment'),
+  s13: sec(13).t0, names: w0(13, 'Gal Zauberman'), slack: w0(13, 'resource slack'), thinkOf: w0(13, 'Think of it'), spare: w0(13, 'you can spare'), oneExp: w0(13, 'In one experiment'),
   rated: w0(13, 'students rated'), monthFrom: w0(13, 'a month from now'), more: w0(13, 'more of both'),
   both: say(13, 'more of both').words[2].t0, especially: w0(13, 'especially time'), general: w0(13, 'general pattern'),
   today: w0(13, 'Today you can see'), appointments: w0(13, 'appointments'), inconv: w0(13, 'inconveniences'), end13: sec(13).t1,
@@ -141,23 +141,36 @@ function shotA1(t, g) {
 // ------------------------------------------------------------------ A2: Sam at home, wedged between chores
 const A2 = { x: 900, s: EP.S * 1.1 };
 const am = (x, y, s, b, r, z) => ({ h: [x, y], s: s || 'relax', b: b == null ? -1 : b, r: r || 0, z: z || 'front' });
-const HOLDPHONE = (g, o) => { const f = P(o.fist); phoneIn(g, f.x, f.y - 6, A2.s * 0.95, (o.angle || 0) - Math.PI / 2, true); };
-const PH_UP = am(0.34, 0.3, 'grip', -1, -70), PH_DOWN = am(-0.02, 0.9, 'grip', -1, 8);
-const SAM_A2 = EP.perform([
-  EP.HOLD(SHOTS[1].t0, 'stand_v2', 0, { aF: PH_UP, head: { tilt: 16 }, expr: 'calm' }),
-  EP.HOLD(q12(B.remember + 0.5), 'stand_v2', 0, { aF: PH_UP, head: { tilt: 2 }, expr: 'notice' }),
-  EP.HOLD(q12(B.laundry), 'wedged', 0, { aF: PH_DOWN }),
-  EP.HOLD(q12(B.groceries), 'wedged', 1, { aF: PH_DOWN }),
-  EP.HOLD(q12(B.emails), 'wedged', 0, { aF: PH_DOWN, shrug: 0.36, head: { tilt: 14 } }),
-  EP.HOLD(q12(B.eaten), 'wedged', 1, { aF: PH_DOWN, shrug: 0.3, aB: am(0.2, 0.62, 'open', 1, 30, 'front'), expr: 'guilty' }),
-  EP.HOLD(q12(B.ask), 'wedged', 0, { aF: am(0.3, 0.32, 'grip', -1, -70), shrug: 0.25, head: { tilt: 14 }, expr: 'notice' }),
-  EP.HOLD(q12(B.nextMonth + 0.2), 'wedged', 1, { aF: am(0.3, 0.32, 'grip', -1, -70), shrug: 0.12, head: { tilt: 4 }, expr: 'hopeful' }),
-  EP.HOLD(q12(B.generous - 0.17), 'wedged', 0, { aF: PH_DOWN, shrug: 0.3, expr: 'hopeful' }),                     // the dip
-  EP.HOLD(q12(B.generous), 'wedged', 1, { aF: PH_DOWN, shrug: 0, lean: -5, head: { tilt: -14 }, expr: 'proud',
-    aB: am(0.62, 0.3, 'palm', 1, -100, 'front') }),                                                               // magnanimous: palm up, offered
-  EP.HOLD(q12(B.generous + 0.5), 'wedged', 0, { aF: PH_DOWN, shrug: 0, lean: -4, head: { tilt: -12 }, expr: 'proud',
-    aB: am(0.6, 0.34, 'palm', 1, -96, 'front') }),
-], { facing: 1, shoes: 'battered', holdF: HOLDPHONE });
+// Characters' §12 Present Sam (phone_v2, wedged_v2, generous_v2): the phone is the rig's, in his near hand, every drawing.
+// SEG plays a stretch of a pose on its own exposures (d0 .. d1, then holds d1 settled; loop: cycle those drawings after),
+// so each hit starts on its cue and the hold lasts as long as the gap needs (Characters: hold a hold drawing).
+const SEG = (t0, pose, d0, d1, o) => Object.assign({ t0, pose, d0, d1 }, o || {});
+const A2_SEGS = () => {
+  const hit = t => q12(t) + 2 / 12;   // the chores land on the 3rd drop drawing (dropIn): the impact frame
+  return [
+    SEG(SHOTS[1].t0, 'phone_v2', 4, 5),                                                   // he settles in to read it
+    SEG(q12(B.remember + 0.33), 'phone_v2', 4, 4, { mod: { head: { tilt: 6 }, expr: 'notice' } }),   // and remembers
+    SEG(hit(B.laundry), 'wedged_v2', 0, 2),                                               // H1 the laundry
+    SEG(hit(B.groceries), 'wedged_v2', 3, 5),                                             // H2 the groceries
+    SEG(q12(B.emails) + 2 / 12, 'wedged_v2', 6, 8),                                       // H3 the envelopes
+    SEG(q12(B.eaten), 'wedged_v2', 9, 11, { loop: [12, 13] }),                            // H4 the stomach, then the wedged breath
+    SEG(q12(B.nextMonth + 0.2), 'wedged_v2', 12, 13, { loop: [12, 13], mod: { expr: 'hopeful', head: { tilt: 8 } } }),
+    SEG(q12(B.generous - 0.25), 'generous_v2', 0, 3),                                     // magnanimous: chin up, the phone on his palm
+  ];
+};
+let A2S = null;
+function SAM_A2(t) {
+  const segs = A2S || (A2S = A2_SEGS());
+  let e = segs[0]; for (const x of segs) if (t >= x.t0 - 1e-6) e = x;
+  const X = EP.expo(e.pose), a = EP.frameOfDrawing(e.pose, e.d0), b = EP.frameOfDrawing(e.pose, e.d1) + X[e.d1].frames - 1;
+  let f = a + Math.max(0, Math.floor((t - e.t0) * 24 + 1e-6));
+  if (f > b) {
+    if (e.loop) { const l0 = EP.frameOfDrawing(e.pose, e.loop[0]), l1 = EP.frameOfDrawing(e.pose, e.loop[1]) + X[e.loop[1]].frames; f = l0 + (f - b - 1) % (l1 - l0); }
+    else f = b;
+  }
+  return { facing: 1, shoes: 'battered', pose: e.pose, t: f / 24 + 1e-4, mod: e.mod };
+}
+const A2_ONES = () => A2S || (A2S = A2_SEGS());
 // the card above him: today tab, flips to next month, floats up and away
 function cardA2(t, g) {
   let x = 1330, y = 380, rot = -4 * Math.PI / 180;
@@ -175,10 +188,11 @@ function sceneA2(t, g) {
   POPW.home(g, {});
   // behind him: the laundry
   dropIn(g, t, q12(B.laundry), 610, FLOOR, g2 => POPW.laundryHeap(g2, 0, 0, 1.0));
+  // the groceries against his front (H2), behind him in depth so the generous palm and phone stay clean
+  dropIn(g, t, q12(B.groceries), 1095, FLOOR, g2 => POPW.groceryBags(g2, 0, 0, 1.0));
   const o = SAM_A2(t);
   const info = POPP.figure(g, 'sam', Object.assign(o, { x: A2.x, y: FLOOR, scale: A2.s }));
-  // in front: the groceries, the emails piling up, the empty plate on top of them
-  dropIn(g, t, q12(B.groceries), 1150, FLOOR, g2 => POPW.groceryBags(g2, 0, 0, 1.0));
+  // in front: the emails piling up, the empty plate on top of them
   const de = dr(t, q12(B.emails));
   if (de >= 0) {
     const n = [5, 11, 16, 18][Math.min(de, 3)], lean = de >= 3 ? 3 : 0;
@@ -268,7 +282,19 @@ function board(g, t, o) {
   if (o.src != null) BDR.sourceCard(g, 96, 54, Object.assign({}, SRC4, { t: o.src }));
   if (o.caption) BDR.label(g, 'RESOURCE SLACK = PERCEIVED SPARE CAPACITY', 960, 1004, { role: 'caption', align: 'center', colour: BT.forest, size: 36 });
 }
-function shotB1(t, g) { board(g, t, { src: t >= B.names ? t - B.names : null, caption: t >= q12(B.slack) }); }
+// "the time or money you believe you can spare": next month's empty days brighten, a row per step (on 2s, 4 drawings a row)
+function spareWash(g, t) {
+  const d = dr(t, q12(B.thinkOf + 0.2)); if (d < 0) return;
+  const rows = Math.min(5, Math.floor(d / 4) + 1), cw = CAL.w / 7, rh = (CAL.h - 114) / 5;
+  g.save(); g.translate(BOARD.R.x, BOARD.R.y); g.fillStyle = BT.white; g.globalAlpha = 0.62;
+  for (let day = 1; day <= CAL.days; day++) {
+    if (day === NM_BLOCK.day) continue;
+    const i = CAL.first + day - 1, r = Math.floor(i / 7); if (r >= rows) continue;
+    g.beginPath(); g.roundRect((i % 7) * cw + 5, 114 + r * rh + 30, cw - 10, rh - 36, 5); g.fill();
+  }
+  g.restore();
+}
+function shotB1(t, g) { board(g, t, { src: t >= B.names ? t - B.names : null, caption: t >= q12(B.slack) }); spareWash(g, t); }
 function shotB2(t, g) {
   const t0 = SH.B2.t0;
   BDR.scale(g, null, { t: t - t0, cues: { caption: 0, axis: B.rated - t0, mid: B.monthFrom - t0, a: B.more - t0, b: B.both - t0, source: 0.17 } });
@@ -303,15 +329,9 @@ function fsC1(t) {
   }
   return { pose: 'pour', t: t - B.pour0 };
 }
-function teaStream(g, info, t, toSet) {   // the tea, frozen mid-air while he looks at us
-  if (t < B.pour0 + 0.5 || t >= B.clink + 0.5) return;
-  const a = toSet(info.propB), b = toSet(info.propF); if (!a || !b) return;
-  g.save(); g.strokeStyle = BT.ochre; g.lineWidth = 7; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo((a.x + b.x) / 2, Math.min(a.y, b.y) - 6, b.x, b.y - 4); g.stroke(); g.restore();
-}
 function camC1() { const C = cloudAnchors(), a = POPW.frameOn(C.seat.x + 150, C.seat.y - 90, 1.45); return { x: a.x, y: a.y, scale: 1.45 }; }
 function shotC1(t, g) {
-  cloudScene(g, t, { cam: camC1(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: (g2, C, info, toSet) => { stackDraw(g2, t, lapAt(info, toSet)); teaStream(g2, info, t, toSet); } });
+  cloudScene(g, t, { cam: camC1(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: (g2, C, info, toSet) => stackDraw(g2, t, lapAt(info, toSet)) });   // the pour pose carries the tea (no drawn stream)
 }
 
 // ------------------------------------------------------------------ C2: the NEXT MONTH page flips toward camera (hinged at its binding)
@@ -414,7 +434,12 @@ function shotD3(t, g) {
       g.restore(); }
   });
 }
-const PUSH_END = { x: 960, y: 540, z: 9 };   // provisional: re-aimed on act 5's first frame (the shoes in the gallery track)
+// the push ends where act 5's first frame (the gallery track at its start, EP01 TRACK) has the yellow shoes: same place, same size
+const PUSH_END = (() => {
+  const z = 1.35, c = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d');
+  const sp = POPW.museum(c, { pan: 470 - 960, x: 960 - 960 * z, y: 540 - 640 * z, scale: z }).anchors.shoeSpot;
+  return { x: sp.x, y: sp.y - 40 * sp.scale, z: 130 * sp.scale / 37 };   // the plan's pair is ~37 px wide at PAGE.k; the case pair ~130 px at s = 1
+})();
 let PLAN_SHOES = null;
 function planShoes() {   // the plan's yellow spot in page px
   if (!PLAN_SHOES) { const r = POPW.floorPlan(probeCtx(), 0, 0, CAL.w, CAL.h, { stage: 3, k: 1, first: CAL.first, days: CAL.days }); PLAN_SHOES = { x: PAGE.x + r.shoes.x * PAGE.k, y: PAGE.y + r.shoes.y * PAGE.k }; }
@@ -432,6 +457,7 @@ function drawAct(t, g) {
 function buildCues() {
   const C = EP.cueSheet({ act: ACT_N });
   for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
+  for (const e of A2_ONES()) if (e.pose === 'wedged_v2' && e.d0 % 3 === 0 && e.d0 < 12) C.window1s('wedged_v2 impact (2o)', e.t0, e.t0 + 2 / 24);
   C.cue('phone.pop', B.move, 'foley', 'the notification card pops out of the phone screen (paper pop)');
   C.cue('chore.laundry', q12(B.laundry) + 2 / 12, 'foley', 'the laundry heap lands behind Sam (soft fabric thump)');
   C.cue('chore.groceries', q12(B.groceries) + 2 / 12, 'foley', 'the grocery bags land (paper crunch)');

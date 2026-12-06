@@ -76,7 +76,10 @@ def norm_words(s):
 
 
 vo.norm_words = norm_words
-vo.SOUNDALIKE.update({'favour': {'favor'}})
+vo.SOUNDALIKE.update({'favour': {'favor'},
+                      # the researchers' names: every take of P10_4 is heard the same way, so these are Whisper's spellings
+                      # of the same sounds (Shu as "Hsu", Gneezy as "Gnisi"/"Gnezzi"), not misreads
+                      'shu': {'hsu'}, 'gneezy': {'gnisi', 'gnezzi'}})
 _spell = vo.ctc_spell
 vo.ctc_spell = lambda w: _spell(plain(w))          # "café" -> CAFE for the CTC alignment (no accents in its vocabulary)
 PILOT = ('P1', 'P2')                               # the pilot's paragraphs: assembled by `assemble` + `trim`, then frozen
@@ -340,16 +343,31 @@ PACE_CUE = 'at a relaxed, measured pace'
 RETAKES = (4, 5, 6)
 
 
+# After the drift screen, the lines whose every take still ran fast or high get takes 7-9 with a style of their own
+# (`retake2`): the questions and the long fast lines a slower, lower read ("slow, deliberate" over-slows a plain line but
+# suits these), the two lines that rose in pitch a low, even read.
+SLOW, LOW = 'at a slow, deliberate pace', 'low and even'
+QUIET_Q = 'gentle, a quiet question to the listener'
+RESTYLE = {'P3_2': f'gentle, inviting, {SLOW}', 'P3_5': f'{QUIET_Q}, {LOW}, {PACE_CUE}', 'P4_4': f'{QUIET_Q}, {LOW}, {SLOW}',
+           'P9_1': f'{QUIET_Q}, {LOW}, {SLOW}', 'P10_2': f'clear, matter-of-fact, {LOW}, {PACE_CUE}',
+           'P13_2': f'calm, matter-of-fact, {LOW}, {PACE_CUE}',
+           # the museum's return, read as calmly as its opening (M1 was the pilot's slowest line)
+           'P16_1': f'calm, observational, {SLOW}', 'P16_2': f'calm, observational, listing them evenly, {SLOW}'}
+RETAKES2 = (7, 8, 9)
+
+
 def cmd_retake():
-    """takes 4-6 of the episode lines (or the ids given), with PACE_CUE added to the line's style"""
+    """takes 4-6 of the episode lines (or the ids given), with PACE_CUE added to the line's style; with `retake2`,
+    takes 7-9 of the RESTYLE lines in their own style"""
     from concurrent.futures import ThreadPoolExecutor
-    only = set(sys.argv[2:])
+    second = sys.argv[1] == 'retake2'
+    only = set(sys.argv[2:]) or (set(RESTYLE) if second else set())
     jobs = []
     for l in ep_lines():
         if only and l['id'] not in only:
             continue
-        l = dict(l); l['style'] = l['style'] + ', ' + PACE_CUE
-        jobs += [(l, n) for n in RETAKES]
+        l = dict(l); l['style'] = RESTYLE[l['id']] if second else l['style'] + ', ' + PACE_CUE
+        jobs += [(l, n) for n in (RETAKES2 if second else RETAKES)]
     with ThreadPoolExecutor(3) as ex:
         futs = {ex.submit(vo.speak_one, l, n): (l['id'], n) for l, n in jobs}
         for f, (lid, n) in futs.items():
@@ -399,20 +417,23 @@ def cmd_check_ep():
                           'f0_p90_p10': spread and round(spread, 2), 'peak': round(float(np.max(np.abs(vo.load(p, 24000)))), 3)})
             measure(t, len(ref), R); t['style'] = styles.get((lid, n))
             takes.append(t)
-        out = subprocess.run([ear, 'rank', vo.RANK_QUERY, *[os.path.join(EP01, t['file']) for t in takes], '--json'],
-                             capture_output=True, text=True)
-        try:
-            for it in json.loads(out.stdout).get('results', []):
-                f = os.path.relpath(it.get('path') or it.get('file'), EP01)
-                for t in takes:
-                    if t['file'] == f:
-                        t['rank_z'] = it.get('z'); t['rank_verdict'] = it.get('verdict'); t['rank_like'] = it.get('sounds_most_like')
-        except Exception:
-            print('earshot failed', lid, out.stderr[-300:])
+        if any('rank_z' not in t for t in takes):           # earshot ranks the line's takes against each other: all again
+            out = subprocess.run([ear, 'rank', vo.RANK_QUERY, *[os.path.join(EP01, t['file']) for t in takes], '--json'],
+                                 capture_output=True, text=True)
+            try:
+                for it in json.loads(out.stdout).get('results', []):
+                    f = os.path.relpath(it.get('path') or it.get('file'), EP01)
+                    for t in takes:
+                        if t['file'] == f:
+                            t['rank_z'] = it.get('z'); t['rank_verdict'] = it.get('verdict'); t['rank_like'] = it.get('sounds_most_like')
+            except Exception:
+                print('earshot failed', lid, out.stderr[-300:])
         for t in takes:
             t['pre_score'] = pre_score(t, R)
+            if 'heard' in t:                                   # re-score what Whisper heard with today's word rules
+                t['word_errors'], t['ops'] = vo.word_errors(ref, norm_words(t['heard']))
         for t in sorted(takes, key=lambda t: -t['pre_score']):
-            if 'word_errors' not in t:
+            if 'heard' not in t:
                 r = vo.transcribe(vo.load(os.path.join(EP01, t['file']), 16000))
                 t['heard'] = r['text'].strip(); t['word_errors'], t['ops'] = vo.word_errors(ref, norm_words(r['text']))
                 print(lid, os.path.basename(t['file']), t['word_errors'], t['ops'], t['rate_wps'], 'w/s', t['f0_median'], 'Hz',
@@ -550,7 +571,8 @@ def measure(t, nwords, R):
 def pre_score(t, R):
     """everything but the words: 3 points for each drift flag, earshot's z, then closeness in pace, pitch and timbre"""
     s = -3.0 * len(t['flags']) + float(t.get('rank_z') or 0)
-    s -= 6.0 * abs(t['rate_wps'] / R['rate_wps'] - 1) + 0.04 * abs((t.get('f0_median') or R['f0_median']) - R['f0_median'])
+    d = abs((t.get('f0_median') or R['f0_median']) - R['f0_median'])
+    s -= 6.0 * abs(t['rate_wps'] / R['rate_wps'] - 1) + 0.04 * d + 0.15 * max(0.0, d - 10)   # a big pitch jump costs more
     return round(s - 0.5 * t['timbre_dist'], 3)
 
 
@@ -592,7 +614,9 @@ def pilot_level(PL, pil):
         l = next(x for x in PL['lines'] if x['id'] == lid)
         seg, _ = vo.tighten(cut_take(os.path.join(EP01, l['take'])), longest=CAP[0], keep=CAP[1])
         seg = fade(seg)
-        i0 = int(round(l['t0'] * SR)); y = pil[i0:i0 + len(seg)].astype(np.float64) / 2 ** 31
+        i0 = int(round(l['t0'] * SR))                         # t0 is rounded to 1 ms: find the exact sample
+        lag = max(range(-48, 49), key=lambda d: np.dot(pil[i0 + d:i0 + d + len(seg)].astype(np.float64), seg))
+        y = pil[i0 + lag:i0 + lag + len(seg)].astype(np.float64) / 2 ** 31
         k = float(np.dot(y, seg) / np.dot(seg, seg))
         out[lid] = {'gain': k, 'level_db': float(np.percentile(vo.env_db(seg, SR), 95)),
                     'residual_db': round(float(20 * np.log10(np.sqrt(np.mean((y - k * seg) ** 2)) / np.sqrt(np.mean(y ** 2)))), 1),
@@ -700,4 +724,4 @@ def cmd_episode():
 if __name__ == '__main__':
     os.makedirs(vo.TAKES, exist_ok=True)
     {'speak': vo.cmd_speak, 'check': vo.cmd_check, 'assemble': cmd_assemble, 'trim': cmd_trim,
-     'retake': cmd_retake, 'check_ep': cmd_check_ep, 'episode': cmd_episode}[sys.argv[1]]()
+     'retake': cmd_retake, 'retake2': cmd_retake, 'check_ep': cmd_check_ep, 'episode': cmd_episode}[sys.argv[1]]()

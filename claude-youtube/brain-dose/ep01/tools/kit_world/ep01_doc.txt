@@ -25,6 +25,11 @@
  *                seats, hobby supplies, then empty cases with plaques only); the shoes far away at the end.
  *                exhibits:false, items [{name, X, Z, plaque}], shoes:false. anchors: exhibits [{name, x, y, scale,
  *                item, plaque}], shoes {x,y,scale}, guard {x,y,scale} (draw him at that scale: dwarfed), vp
+ *                cam {x}: the camera trucks sideways (hall units; ±700 is a good range): everything parallaxes by depth,
+ *                anchors included (vp stays put). farWall: (g, r) => {} paints the far wall: called right after its
+ *                fill, clipped to it, before the exhibits; r = the wall below the springing line {x, y, w, h} in place px,
+ *                plus k (px per hall unit there) and arch {x, y, r} (the lunette). With it: no doorway, no far case
+ *                (anchors.shoes is still where it would stand). Without either, the hall draws exactly as before.
  *   wardrobe     slate; the LOCKED master (00:18 and 07:05): wardrobe open (left), dresser with the shoe box (centre),
  *                bench (right), window, switch. box:'open' (00:18, default) | 'closed' (07:05) | 0-1 (the lid: the
  *                soft snap) | false; contents 'shoes' | 'empty'; battered (07:05: the pair kicked off by the bench;
@@ -35,18 +40,30 @@
  *                his hand stops 55 px short of the box), guard (00:30: POPP 'rope' pose, facing -1, hand on the right
  *                post), seat (he laces here: pass POPP seat {x: seat.x - 60, y, floor}), box {x,y,lidFront,gripL,gripR}, shoeSpot,
  *                battered, rope, cards {x,y,w} (invitations pass along this line), switch, dresser, wardrobe, rail, window
+ *   pavement     §19, slate, side-on line art: a one-point pavement (eye level 430) with the walking line at y 930,
+ *                two rows of 120 slabs (back edge 880), the kerb (960, face to 1002), a low railing on the back edge (top
+ *                rail ~686, posts every 240). scroll (+ = camera follows right; at y 930 screen x = world x - scroll,
+ *                nearer/farther lines parallax); seamless, each piece's pen seeded by its world index. lip: world x
+ *                of a front-row joint (snapped to 120; default 2400; false = none) where the next slab is lifted lipH
+ *                (default 9) at the joint; holds up at zoom 3 (scale 3). anchors: floor, kerb, railing, vp, lip {x, y
+ *                (top of the raised edge on the walking line: the toe stops here), h, ground {x, y}, wx, scroll (the
+ *                scroll that puts the lip at x 960)}. (The base street place is unchanged.)
  *   bedroomToday the 06:47 match cut: the wardrobe set framed on SHOE_SPOT at EP01.MATCH_ZOOM (zoom), box open
  *   POPW.foldPanels(g, drawA, drawB, u, {x, y, w, h, n:5, strips, stagger, persp, gap, edge}) the 00:18 fold:
  *     the frame splits into n panels that turn on their centre hinges, outside-in, face = drawA(g2) (the museum),
  *     back = drawB(g2) (the wardrobe), both drawing the whole w×h frame. u 0-1, step it at 12 fps. -> {panels}
  *   POPW.floorPlan(g, x, y, w, h, {stage 0-3, k, first, days, blockColours, ink, paper, seed}) 06:04: Look's month
- *     grid -> the museum plan (walls thicken, rooms merge, doors open, cases, the pedestal's spot of yellow)
+ *     grid -> the museum plan (walls thicken, rooms merge, doors open, cases, the pedestal's spot of yellow);
+ *     shoeScale (default 1) grows the stage-3 mark (ring + pair) about its centre
  *   POPW.standIn(g, x, y, h, {kind:'sam'|'guard'|'worker', hatTilt, facing, colour, label}) dashed staging marker
  *     for animatics and extras (h = height in px). Sam and the guard themselves: POPP.figure at EP01.SAM_SCALE.
  *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
  *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
  *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
  *        s = 1: 124 px heel to toe (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top, scuff}
+ *        laces (side view, §18): 'tied' (= the default bow, pixel for pixel) | 'loop' (one bunny ear, the other end
+ *        loose) | 'loose' (undone: both ends down the side and out along the floor past the heel and the toe, aglets);
+ *        with laces given it also returns knot, and laceA / laceB (the loose ends' tips) when they're loose
  *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the near one, as POPP leg F), t}
  *        'display' is THE pose: the museum case, the box, the 06:47 match cut. -> {left, right, scuff}
  *   batteredShoes {pose:'kicked'}   shoeBox {lid 0 closed .. 1 open (hinged at the back), contents 'shoes'|'battered'|
@@ -135,6 +152,8 @@
  *            plates [far, near], candle, flower, table}
  *            bleed: true (dinnerTop and corkToTable) runs the floor (or the field) and its boards to the canvas edge
  *            instead of stopping at the box; inside the box nothing changes.
+ *            forkF: false leaves out the far setting's fork (the friend's; right of the far plate on screen);
+ *            glassL: false leaves out glassL (anchors.glassL still returns its spot).
  *   corkToTable {u, t, floor, field, fill} same box and origin. u 0 = the museum wine bottle side-on in silhouette,
  *            neck and cork filling the upper half; the camera tilts over it (done by u .7) as it shrinks onto its
  *            place; from u .45 the dinner opens round it in a widening circle. u >= 1 = dinnerTop({variant: 'plain',
@@ -172,3 +191,37 @@
  *            (flat-pack box, allen key, hammer), invite_birthday, invite_dinner, invite_wedding, books (three blank
  *            hardbacks), voucher, shoebox (the closed box, lid ajar ~14 deg: a sliver of the yellow pair).
  *   POPW.lapStack(g, x, y, s, {items [kinds], n, seed, rot}) piles them with a seeded scatter -> {top, items}.
+ *   §7-8 the wing, the cake, the café
+ *   museumWing additions (without them it draws exactly as before):
+ *     pop 0-1   a 2-drawing pop for the stage's new pieces: < .5 squashed in (x 1.1, y .72 about their footing), < 1
+ *               overshoot (.96, 1.07), >= 1 settled. Stage 1: stylobate, bases, scaffold, drill, bucket; 2: shafts,
+ *               capitals, architrave, the second scaffold; 3: entablature and pediment.
+ *     drillT    s since the drill starts: a 1 s rattle in 6 drawings (stages 1-2) -> anchors.drill.bit.
+ *     invite: true  the tiny wordless wedding card on a small lectern at x 1180 (inviteX) -> anchors.invite {x, y (the
+ *               card's top centre: stamp it there), centre, w, h, lectern}.
+ *   columnCarry {rot, fill, line} a column drum, 150 x 64, set line art, lying on a shoulder; origin = the shoulder
+ *            contact -> {gripF, gripB, left, right, top}.
+ *   drill {t} the wing's drill on its own (origin = ground point), the same rattle -> {bit, grip}.
+ *   cakeTrolley {t, wheels (revs/s, default 1; false = still), cake: false, sag} 300 wide, top shelf 262 high, the
+ *            two-tier cake on it; origin = ground centre, handle at the back (left; flip to push left) -> {handleF,
+ *            handleB (grip, ~320 up: the guard at EP01.SAM_SCALE), top, cake, front}.
+ *   cakeDisplay {dome 0 (held 320 px up) .. 1 (down) | false, sag 0-1 (in 6 steps), t, fill, line, plaque} the cake
+ *            on a plinth like the shoes' case (set line art, field forest by default), origin = the floor; Look's spot
+ *            (1380, 930). Line weight defaults to the wing's (2.75). -> {top, cake, dome, domeKnob}
+ *   cake {sag, board: false} (origin = the board's middle) and glassDome {line, t} (origin = the rim): the parts.
+ *   museumToCafe(g, {u, t, sag (the cake's at u 0, default 1), keepSag, dome, x, y, scale}) the experimental morph.
+ *            u 0 = museumWing({stage: 3}) + cakeDisplay(1380, 930, 1, {dome: 1, sag: 1}), call for call. Then the wing
+ *            sags like the icing: the entablature into a scalloped awning, the pediment drooping onto its rail, the
+ *            columns softening into shelf uprights, the cake's plinth stretching into the counter (point for point)
+ *            while the shoes' case sinks into it, and a salmon flood spreading from the cake turns forest into the
+ *            café. The icing sets again by u .9 (keepSag: true keeps it). Goods, a slice on a plate and the bell pop
+ *            in from u .7; the rope fades by u .3. u 1 = cafe(). Step u yourself (on 2s).
+ *   cafe(g, {t}) the café: cream wall, salmon floor, a striped scalloped awning, pastry shelves (buns, cookies,
+ *            muffins, round loaves), the salmon counter with its salmonDeep front, the cake under its dome, the bell,
+ *            a slice on a plate. Anchors (both places): counterTop {x, y, w}, bell, dome, cake, voucherSpots [2], fork
+ *            (above the slice), plate, floor, guard. Salmon (#EC9A7F, #D27B63) is café-only; nothing French.
+ *   voucher {fade 0-1, rot} 360 x 198, wordless (a stub, a cake slice, a cup); every call draws the same card; fade
+ *            washes it grey and away -> {centre, stub, stamp (where a stamp reads best), w, h}.
+ *   counterBell {ring 0-1} 124 wide, brass dome on a dark base, origin = base bottom; ring = one ring in 6 drawings
+ *            (plunger down, wobble, ring lines out) -> {top, dome, base, lines}.
+ *   slicePlate (-> {fork, top}), pastry {kind 'bun' | 'cookies' | 'muffin' | 'loaf'}: the café's things.

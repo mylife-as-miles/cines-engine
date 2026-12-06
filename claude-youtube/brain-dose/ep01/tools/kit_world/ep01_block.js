@@ -170,7 +170,12 @@
     if (V.edges) for (const d of V.edges) epStroke(g, d, { w: lw * 0.75 });
     if (V.eyelets) for (const e of V.eyelets) { g.beginPath(); g.arc(e[0], e[1], 1.3, 0, TAU); g.fillStyle = cl.shade; g.fill(); g.lineWidth = lw * 0.45; g.stroke(); g.lineWidth = lw; }
     for (const d of V.laces || []) epLace(g, d, cl.lace, lw);
-    if (V.bow && o.bow !== false) {
+    const lz = o.laces && o.laces !== 'tied' ? o.laces : null, lzS = lz && view === 'side';
+    if (lzS) {   // §18 (side view): 'loose' = undone, both ends down the side and on the floor; 'loop' = one bunny ear made, the other end loose
+      const E = SHOE_LZ;
+      if (lz === 'loop') { const L = SHOE_V.side.bow.loops[0]; g.beginPath(); g.ellipse(L[0], L[1], L[2], L[3], L[4], 0, TAU); g.fillStyle = cl.up; g.fill(); g.save(); g.lineWidth = lw * 1.3; g.strokeStyle = cl.lace; g.stroke(); g.restore(); epLace(g, E.short, cl.lace, lw); epLace(g, E.b, cl.lace, lw); shoeAglet(g, E.tipB, cl.lace, lw); }
+      else { epLace(g, E.a, cl.lace, lw); epLace(g, E.b, cl.lace, lw); shoeAglet(g, E.tipA, cl.lace, lw); shoeAglet(g, E.tipB, cl.lace, lw); }
+    } else if (V.bow && o.bow !== false) {
       for (const L of V.bow.loops) { g.beginPath(); g.ellipse(L[0], L[1], L[2], L[3], L[4], 0, TAU); g.fillStyle = cl.up; g.fill(); g.save(); g.lineWidth = lw * 1.3; g.strokeStyle = cl.lace; g.stroke(); g.restore(); }   // lace loops: rings of ink
       if (worn && worn.lace) epLace(g, worn.lace, cl.lace, lw); else for (const d of V.bow.ends) epLace(g, d, cl.lace, lw);
     }
@@ -178,8 +183,14 @@
       epShape(g, 'M -61 -128 L -57 -84 Q -32 -78 -7 -84 L -3 -128 Z', col(o.trouser, '#3D3F45'));   // his charcoal trousers
       epStroke(g, 'M -56.6 -92 Q -32 -86.5 -7.4 -92', { w: lw * 0.55, alpha: 0.5 });
     }
+    if (o.laces && view === 'side') return Object.assign({}, V.a, { knot: [-4, -50] }, lzS ? (lz === 'loop' ? { laceB: SHOE_LZ.tipB, loop: [-1.5, -53.5] } : { laceA: SHOE_LZ.tipA, laceB: SHOE_LZ.tipB }) : {});
     return V.a;
   }
+  // undone laces (side view): from the knot over the upper, down the sides and out along the floor; aglet tips
+  // (the floor in front of the shoe is a few px below its sole line, so the ends trail out past the heel and the toe)
+  const SHOE_LZ = { a: 'M -4 -50 C -13 -45 -22 -34 -24 -19 Q -26 -3 -38 3.5 Q -52 7 -69 5.5', b: 'M -4 -50 C 6 -46 12 -36 11 -22 Q 10 -6 24 3.5 Q 40 8 73 6',
+    short: 'M -4 -50 Q -10 -44 -13 -38', tipA: [-69, 5.5], tipB: [73, 6] };
+  function shoeAglet(g, p, c, lw) { const d = p[0] < 0 ? 1 : -1; g.save(); g.lineCap = 'round'; g.strokeStyle = C.black; g.lineWidth = lw * 2.3; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] + d * 4.5, p[1] + 0.2); g.stroke(); g.restore(); }
   const ptA = (p, dx, dy, k, fy) => ({ x: dx + p[0] * k, y: dy + p[1] * k * (fy || 1) });
   function shoeAnchors(a, dx, dy, k, fy) { const out = {}; for (const n in a) out[n] = ptA(a[n], dx, dy, k, fy); return out; }
   // pair poses (origin = the near shoe's ground point); the LEFT shoe is the near one (the scuff goes on its toe)
@@ -1065,7 +1076,7 @@
         sub('napkinTop', nx, py, DT.cs, { rot, colour: o.napkin || 'sky', stripe: 'cream' });
         if (lift) { g.save(); g.translate(nx + sgn * 23, py + sgn * 42); g.rotate(rot); epPoly(g, [[0, 0], [-12 - 6 * lift, 0], [0, -10 - 7 * lift]], col(o.napkin, 'sky')); g.restore(); }
       }
-      sub('forkTop', px - sgn * 100, py, DT.cs, { rot });
+      if (!(sgn < 0 && o.forkF === false)) sub('forkTop', px - sgn * 100, py, DT.cs, { rot });   // forkF: false = the far (friend's) fork left out
       sub('knifeTop', px + sgn * 100, py, DT.cs, { rot });
       plates.push(sub('plateTop', px, py, k, { rot: rot + r() * 0.6, rim: nicer ? 'sky' : null, food: nicer ? ['greens', 'potato', 'potato'] : ['potato', 'greens'] }));
       if (o.steam !== false) {   // two wisps rising off the plate, drifting, on 2s
@@ -1076,7 +1087,7 @@
     }
     out.plates = [{ x: DT.plateF[0], y: DT.plateF[1] }, { x: DT.plateN[0], y: DT.plateN[1] }];
     const pour = bot === 'open' ? (o.pour == null ? 0.55 : o.pour) : (o.pour || 0);
-    out.glassL = sub('glassTop', DT.glassL[0], DT.glassL[1], DT.ps, { fill: pour, drink: col(o.wine, 'violet') }).centre;
+    { const hide = o.glassL === false; if (hide) { g.save(); g.globalAlpha = 0; } out.glassL = sub('glassTop', DT.glassL[0], DT.glassL[1], DT.ps, { fill: pour, drink: col(o.wine, 'violet') }).centre; if (hide) g.restore(); }   // glassL: false = lifted away (its spot still returned)
     out.glassR = sub('glassTop', DT.glassR[0], DT.glassR[1], DT.ps, { fill: pour, drink: col(o.wine, 'violet') }).centre;
     if (nicer) { out.candle = sub('candleTop', DT.candle[0], DT.candle[1], DT.ps, { t }).centre; out.flower = sub('flowerTop', DT.flower[0], DT.flower[1], 1, { rot: 0.4 }).centre; }
     // the bottle (and the cushion under it)
@@ -1101,7 +1112,7 @@
   // it as a widening circle. u >= 1 is exactly dinnerTop({variant: 'plain', bottle: 'corked', cushion: 0}).
   // field (behind the silhouette; default the floor colour), fill (the silhouette; default ink).
   function corkToTableDraw(g, o, lw) {
-    const u = Math.max(0, +o.u || 0), base = { variant: 'plain', bottle: 'corked', cushion: 0, t: o.t, seed: o.seed, floor: o.floor, bleed: o.bleed };
+    const u = Math.max(0, +o.u || 0), base = { variant: 'plain', bottle: 'corked', cushion: 0, t: o.t, seed: o.seed, floor: o.floor, bleed: o.bleed, forkF: o.forkF, glassL: o.glassL };
     if (u >= 1) return dinnerTopDraw(g, base, lw);
     const hw = DT.W / 2, hh = DT.H / 2, ez = x => x * x * (3 - 2 * x), BB = dtBounds(g, o);
     g.save(); g.beginPath(); g.rect(BB.x0, BB.y0, BB.x1 - BB.x0, BB.y1 - BB.y0); g.clip();
@@ -1310,6 +1321,165 @@
     for (let i = 0; i < n; i++) { const rot = (r() - 0.5) * 0.12 + (o.rot || 0), dx = (r() - 0.5) * 22 * s, it = stackItem(g, items[i], cx + dx, cy, s, { rot }); out.push({ kind: items[i], x: cx + dx, y: cy, rot }); cx = it.top.x; cy = it.top.y; }
     return { top: { x: cx, y: cy }, items: out };
   }
+  // ------------------------------------------------------------------ EPISODE: §7-8 THE WING, THE CAKE, THE CAFÉ
+  const SAL = { salmon: '#EC9A7F', deep: '#D27B63' };   // café-only
+  const cl01 = v => Math.max(0, Math.min(1, +v || 0)), ez01 = v => { v = cl01(v); return v * v * (3 - 2 * v); };
+  // a column drum carried on a shoulder (§7): the wing's set line art (place ink on the field), lying along x, 150 x 64.
+  // origin = the shoulder contact under its middle. -> {gripF, gripB, left, right, top}
+  function columnCarryDraw(g, o, lw) {
+    const L = 75, r = 32, fill = col(o.fill, 'bottle'), line = col(o.line, 'white');
+    g.strokeStyle = line; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-L, -2 * r); g.lineTo(L, -2 * r); g.lineTo(L, 0); g.lineTo(-L, 0); g.ellipse(-L, -r, 13, r, 0, Math.PI / 2, Math.PI * 1.5); g.closePath(); g.fillStyle = fill; g.fill(); g.stroke();
+    g.save(); g.globalAlpha *= 0.55; g.lineWidth = lw * 0.8; for (const d of [-22, -11, 0, 11, 22]) seg(g, -L - 6 * Math.cos(d / r * 1.4), -r + d, L - 4, -r + d); g.restore();
+    g.beginPath(); g.ellipse(L, -r, 13, r, 0, 0, TAU); g.fillStyle = fill; g.fill(); g.stroke();
+    g.save(); g.globalAlpha *= 0.55; g.lineWidth = lw * 0.7; g.beginPath(); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; g.moveTo(L + Math.cos(a) * 9, -r + Math.sin(a) * 26); g.arc(L + Math.cos(a) * 10.5, -r + Math.sin(a) * 28, 1.6, 0, TAU); } g.stroke(); g.restore();
+    return { contact: { x: 0, y: 0 }, gripF: { x: 40, y: -62 }, gripB: { x: -48, y: -60 }, left: { x: -L - 13, y: -r }, right: { x: L + 13, y: -r }, top: { x: 0, y: -2 * r } };
+  }
+  // the drill on the wing's floor (§7), origin = its ground point. t (s): a 1 s rattle in 6 drawings (hops and twitches,
+  // the bit a blur, dust puffs off the tip, rattle marks); outside 0..1 it lies still exactly as before.
+  const DRILL_J = [[1.5, -2, 0.035], [-1.5, 0, -0.03], [1, -2.5, 0.025], [-2, -0.5, -0.035], [2, -1.5, 0.03], [-1, 0, -0.02]];
+  function drillDraw(g, o, lw) {
+    const t = o.t, on = t != null && t >= 0 && t < 1, d = on ? Math.min(5, Math.floor(t * 6 + 1e-6)) : -1;
+    if (on) { const J = DRILL_J[d]; g.translate(J[0], J[1]); g.rotate(J[2]); }
+    epPoly(g, [[-40, -6], [10, -6], [10, -34], [-40, -34]], col(o.colour, 'olive')); epPoly(g, [[-30, -6], [-14, -6], [-18, 0], [-30, 0]], col('black'));
+    epPoly(g, [[10, -26], [26, -26], [26, -14], [10, -14]], col('black'));
+    if (!on) { g.beginPath(); g.moveTo(26, -20); g.lineTo(52, -20); g.stroke(); }
+    else {
+      g.save(); g.fillStyle = C.white; g.globalAlpha *= 0.4; g.beginPath(); g.moveTo(26, -25); g.lineTo(55, -24); g.lineTo(55, -16); g.lineTo(26, -15); g.closePath(); g.fill(); g.restore();
+      g.save(); g.lineWidth = lw * 0.7; const sg = d % 2 ? 1 : -1; for (const dy of [-3, 0, 3]) seg(g, 26, -20 + dy * 0.6 * sg, 54, -20 + dy); g.restore();
+      for (let i = 0; i < 3; i++) { const a = ((d + i * 2) % 6) / 6, px = 60 + a * 30 + i * 5, py = -18 - a * 24 - i * 4, pr = 4 + a * 9; g.save(); g.globalAlpha *= 0.85 * (1 - a * 0.55); g.fillStyle = col(o.dust, 'cream'); g.beginPath(); g.arc(px, py, pr, 0, TAU); g.fill(); g.restore(); }
+      g.save(); g.strokeStyle = col(o.marks, 'white'); g.lineWidth = lw * 0.9; const sm = d % 2 ? 1 : -1; for (const mx of [-30, -8]) { g.beginPath(); g.moveTo(mx, -42); g.lineTo(mx + 5 * sm, -49); g.lineTo(mx - 3 * sm, -57); g.stroke(); } g.restore();
+    }
+    return { bit: { x: 52, y: -20 }, grip: { x: -22, y: -3 } };
+  }
+  // the two-tier cake (§8), origin = the middle of its board. sag 0 fresh .. 1 slumped: the tiers bulge and sink, the top
+  // tier slides and tilts, the drips run down and pool on the board. -> {top, w}
+  function cakeDraw(g, o, lw) {
+    const a = cl01(o.sag), r = rng(613 + (o.seed || 0)), ice = col(o.icing, 'white'), sponge = col(o.sponge, 'butter');
+    g.strokeStyle = C.black; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    let y0 = 0;
+    if (o.board !== false) { g.fillStyle = col(o.board, 'white'); g.beginPath(); g.ellipse(0, -5, 100, 9, 0, 0, TAU); g.fill(); g.stroke(); y0 = -8; }
+    if (a > 0) { g.fillStyle = ice; g.beginPath(); g.ellipse(6 + a * 6, y0 + 1, 76 + a * 18, 2 + a * 4, 0, 0, TAU); g.fill(); g.stroke(); }
+    const l1 = [], l2 = []; for (let i = 0; i < 9; i++) l1.push([5 + r() * 7, r()]); for (let i = 0; i < 6; i++) l2.push([5 + r() * 6, r()]);
+    const tier = (w, h, b, lens, cap) => {
+      g.beginPath(); g.moveTo(-w / 2 - b, 0); g.quadraticCurveTo(-w / 2 - b * 1.7, -h * 0.5, -w / 2, -h); g.lineTo(w / 2, -h); g.quadraticCurveTo(w / 2 + b * 1.7, -h * 0.5, w / 2 + b, 0); g.closePath(); g.fillStyle = sponge; g.fill(); g.stroke();
+      g.save(); g.strokeStyle = col(o.jam, 'tomato'); g.lineWidth = lw * 1.5; seg(g, -w / 2 - b * 1.2 + 3, -h * 0.4, w / 2 + b * 1.2 - 3, -h * 0.4); g.restore();
+      const n = lens.length, x0 = -w / 2 - 3, dw = (w + 6) / n, yc = -h + cap;
+      g.beginPath(); g.moveTo(x0, -h - 4); g.quadraticCurveTo(0, -h - 9, -x0, -h - 4); g.lineTo(-x0, yc);
+      for (let i = n - 1; i >= 0; i--) { const xa = x0 + i * dw, Ld = Math.min(h - cap - 3, lens[i][0] + a * (10 + lens[i][1] * 36)); g.lineTo(xa + dw * 0.86, yc); g.lineTo(xa + dw * 0.86, yc + Ld - dw * 0.3); g.quadraticCurveTo(xa + dw * 0.5, yc + Ld + dw * 0.4, xa + dw * 0.14, yc + Ld - dw * 0.3); g.lineTo(xa + dw * 0.14, yc); }
+      g.lineTo(x0, yc); g.closePath(); g.fillStyle = ice; g.fill(); g.stroke();
+    };
+    const h1 = 66 * (1 - 0.16 * a), h2 = 54 * (1 - 0.18 * a);
+    g.save(); g.translate(0, y0); tier(156, h1, 12 * a, l1, 14); g.restore();
+    g.save(); g.translate(a * 16, y0 - h1 + 1); g.rotate(a * 0.2); tier(104, h2, 8 * a, l2, 12);
+    for (const [bx, by] of [[-24, -h2 - 7], [0, -h2 - 10], [24, -h2 - 7]]) { g.fillStyle = col(o.berry, 'tomato'); g.beginPath(); g.arc(bx + a * 6, by + 1, 8, 0, TAU); g.fill(); g.stroke(); }
+    epShape(g, `M 4 ${-h2 - 18} Q 14 ${-h2 - 30} 22 ${-h2 - 22} Q 14 ${-h2 - 16} 4 ${-h2 - 18} Z`, col('olive'));
+    g.restore();
+    return { top: { x: a * 16, y: y0 - h1 - h2 - 20 }, w: 200 };
+  }
+  // a glass dome (cloche), origin = the rim's centre, 216 x 200 + knob. line: the glass edge colour (place ink in the sets).
+  function glassDomeDraw(g, o, lw) {
+    const w = (o.w || 216) / 2, h = o.h || 200, line = col(o.line, 'white'), f = Math.floor((o.t || 0) * 12 + 1e-6);
+    const bell = () => { g.beginPath(); g.moveTo(-w, 0); g.lineTo(-w, -h * 0.42); g.bezierCurveTo(-w, -h * 0.92, -w * 0.5, -h, 0, -h); g.bezierCurveTo(w * 0.5, -h, w, -h * 0.92, w, -h * 0.42); g.lineTo(w, 0); };
+    g.save(); g.strokeStyle = line; g.lineWidth = lw;
+    bell(); g.closePath(); g.fillStyle = hexA(C.white, 0.1); g.fill(); bell(); g.stroke();
+    g.save(); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.7; g.beginPath(); g.ellipse(0, 0, w, 7, 0, Math.PI, TAU); g.stroke(); g.restore();
+    g.beginPath(); g.ellipse(0, 0, w, 7, 0, 0, Math.PI); g.stroke();
+    g.fillStyle = line; g.beginPath(); g.moveTo(-5, -h + 1); g.lineTo(-4, -h - 5); g.lineTo(4, -h - 5); g.lineTo(5, -h + 1); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, -h - 11, 11, 8, 0, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.strokeStyle = C.white; g.lineWidth = lw * 1.4; g.globalAlpha *= 0.5 + 0.12 * Math.sin(TAU * (f % 24) / 24); g.beginPath(); g.moveTo(-w + 18, -h * 0.28); g.quadraticCurveTo(-w + 16, -h * 0.78, -w * 0.42, -h * 0.93); g.stroke(); g.beginPath(); g.moveTo(-w + 34, -h * 0.36); g.lineTo(-w + 33, -h * 0.5); g.stroke(); g.restore();
+    g.restore();
+    return { rim: { x: 0, y: 0 }, knob: { x: 0, y: -h - 11 }, top: { x: 0, y: -h - 19 } };
+  }
+  // the cake's display in the wing (§8): a plinth like the shoes' case (set line art), the cake, and its glass dome.
+  // origin = the floor under the plinth. dome 0 (held up 320 px) .. 1 (down on the plinth), false = none; sag 0-1 in 6
+  // steps. -> {top, cake, dome, domeKnob}
+  function cakeDisplayDraw(g, o, lw) {
+    const pl = plinthDraw(g, { h: EP01.PLINTH_H, w: 220, line: o.line, fill: o.fill == null ? 'bottle' : o.fill, panel: o.panel }, lw), top = pl.top.y;
+    const sag = Math.ceil(cl01(o.sag) * 6 - 1e-6) / 6;
+    g.save(); g.translate(0, top); const ck = cakeDraw(g, { sag, seed: o.seed }, lw); g.restore();
+    const out = { top: { x: 0, y: top }, cake: { x: ck.top.x, y: top + ck.top.y } };
+    if (o.dome !== false) { const dm = o.dome == null || o.dome === true ? 1 : cl01(o.dome), dy = top - (1 - dm) * 320; g.save(); g.translate(0, dy); const d = glassDomeDraw(g, { line: o.line, t: o.t }, lw); g.restore(); out.dome = { x: 0, y: dy }; out.domeKnob = { x: 0, y: dy + d.knob.y }; }
+    if (o.plaque) { g.save(); g.translate(pl.plaque.x, pl.plaque.y); plaqueDraw(g, Object.assign({ size: PLAQUE_SET }, o.plaque), lw); g.restore(); out.plaque = { x: pl.plaque.x, y: pl.plaque.y }; }
+    return out;
+  }
+  // the cake trolley (§8), origin = the ground centre, handle at the back (left; flip to push left). t: wheels turn on 2s
+  // (wheels: revs/s, default 1; false = still). -> {handleF, handleB, top (the shelf), cake, front}
+  function cakeTrolleyDraw(g, o, lw) {
+    const f = Math.floor((o.t || 0) * 12 + 1e-6), rps = o.wheels === false ? 0 : (typeof o.wheels === 'number' ? o.wheels : 1), ang = f / 12 * TAU * rps;
+    g.strokeStyle = C.black; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    const frame = col(o.frame, 'white'), shelf = col(o.shelf, 'cream'), sT = -262, sB = -112, L = 150;
+    for (const x of [-140, 140]) epPoly(g, [[x - 5, -40], [x + 5, -40], [x + 5, sT], [x - 5, sT]], frame);
+    g.save(); g.lineWidth = lw * 4.4; g.beginPath(); g.moveTo(-140, sT + 6); g.quadraticCurveTo(-146, sT - 40, -172, sT - 56); g.stroke(); g.lineWidth = lw * 2.4; g.strokeStyle = frame; g.stroke(); g.restore();
+    g.fillStyle = frame; g.beginPath(); g.arc(-174, sT - 58, 11, 0, TAU); g.fill(); g.stroke();
+    for (const y of [sB, sT]) { rr(g, -L, y - 7, 2 * L, 14, 4); g.fillStyle = shelf; g.fill(); g.stroke(); }
+    for (const x of [-124, 124]) {
+      epPoly(g, [[x - 7, -40], [x + 7, -40], [x + 5, -26], [x - 5, -26]], frame);
+      g.fillStyle = C.black; g.beginPath(); g.arc(x, -22, 22, 0, TAU); g.fill(); g.stroke();
+      g.save(); g.strokeStyle = frame; g.lineWidth = lw * 0.9; for (let i = 0; i < 3; i++) { const a2 = ang + i * TAU / 3; seg(g, x, -22, x + Math.cos(a2) * 16, -22 + Math.sin(a2) * 16); } g.restore();
+      g.fillStyle = frame; g.beginPath(); g.arc(x, -22, 5, 0, TAU); g.fill(); g.stroke();
+    }
+    let ck = null; if (o.cake !== false) { g.save(); g.translate(8, sT - 7); ck = cakeDraw(g, { sag: o.sag || 0, seed: o.seed }, lw); g.restore(); }
+    return { handleF: { x: -176, y: sT - 58 }, handleB: { x: -168, y: sT - 62 }, top: { x: 8, y: sT - 7 }, cake: ck ? { x: 8 + ck.top.x, y: sT - 7 + ck.top.y } : null, front: { x: L, y: -22 } };
+  }
+  // the voucher (§8, §11): wordless, cream, a perforated stub, a cake slice and a cup; 360 x 198, origin = its centre.
+  // fade 0-1 washes it grey and away (expiry). Every call draws the same card. -> {centre, stub, stamp, w, h}
+  function voucherDraw(g, o, lw) {
+    const k = 1.2, f = cl01(o.fade), [cw, ch] = CARD_SIZE.voucher;
+    const paint = q => { q.save(); q.scale(k, k); q.strokeStyle = C.black; inviteCardDraw(q, { kind: 'voucher' }, lw / k); q.restore(); };
+    if (f <= 0) paint(g);
+    else if (f < 1) {
+      const m = g.getTransform(), sc = Math.max(1, Math.hypot(m.a, m.b)), pd = 8 + lw * 2, W2 = cw * k / 2 + pd, H2 = ch * k / 2 + pd;
+      const bw = Math.ceil(2 * W2 * sc), bh = Math.ceil(2 * H2 * sc), buf = epBuf(4, bw, bh), q = buf._g;
+      q.setTransform(sc, 0, 0, sc, W2 * sc, H2 * sc); q.lineCap = 'round'; q.lineJoin = 'round'; paint(q);
+      g.save(); g.globalAlpha *= 1 - f; if ('filter' in g) g.filter = `grayscale(${Math.min(1, f * 1.6).toFixed(3)})`; g.drawImage(buf, -W2, -H2, 2 * W2, 2 * H2); g.restore();
+    }
+    return { centre: { x: 0, y: 0 }, stub: { x: (-cw / 2 + 37) * k, y: 0 }, stamp: { x: 40 * k, y: 0 }, w: cw * k, h: ch * k };
+  }
+  // the counter bell (§8-11), origin = the base's bottom centre, 124 wide. ring 0-1 = one ring in 6 drawings (the
+  // plunger down, the dome wobbling, two ring lines each side going out and fading); outside 0..1 it sits. -> {top, dome, base, lines}
+  function bellDraw(g, o, lw) {
+    const rg = o.ring, on = rg != null && rg >= 0 && rg < 1, d = on ? Math.min(5, Math.floor(rg * 6 + 1e-6)) : -1;
+    const brass = col(o.colour, 'butter'), base = col(o.base, 'black'), press = d === 0 ? 5 : d === 1 ? 2 : 0, wob = on ? [-0.09, 0.075, -0.055, 0.035, -0.018, 0.006][d] : 0;
+    g.strokeStyle = C.black; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    rr(g, -62, -18, 124, 18, 7); g.fillStyle = base; g.fill(); g.stroke();
+    g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.35; g.lineWidth = lw * 0.8; seg(g, -50, -12, 40, -12); g.restore();
+    g.save(); g.translate(0, -18); g.rotate(wob);
+    g.beginPath(); g.ellipse(0, 0, 52, 48, 0, Math.PI, TAU); g.closePath(); g.fillStyle = brass; g.fill(); g.stroke();
+    g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.55; g.lineWidth = lw * 1.4; g.beginPath(); g.ellipse(0, 0, 38, 36, 0, Math.PI * 1.17, Math.PI * 1.42); g.stroke(); g.restore();
+    rr(g, -3.5, -60 + press, 7, 13, 2); g.fillStyle = brass; g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(0, -61 + press, 11, 4.5, 0, 0, TAU); g.fill(); g.stroke();
+    g.restore();
+    const lines = [];
+    if (on) {
+      g.save(); g.strokeStyle = col(o.lines, 'black'); g.lineWidth = lw * 1.2; g.globalAlpha *= 1 - d / 7;
+      for (const c of [-0.62, -Math.PI + 0.62]) for (let i = 0; i < 2; i++) { const R = 66 + d * 11 + i * 16; g.beginPath(); g.arc(0, -40, R, c - 0.2, c + 0.2); g.stroke(); lines.push({ x: Math.cos(c) * R, y: -40 + Math.sin(c) * R }); }
+      g.restore();
+    }
+    return { top: { x: 0, y: -66 + press }, dome: { x: 0, y: -66 }, base: { x: 0, y: 0 }, lines };
+  }
+  // a plate with a slice of cake, a little from above (the café counter; the fork's spot is above it). -> {fork, top}
+  function slicePlateDraw(g, o, lw) {
+    const rx = 85, ry = 30;
+    g.fillStyle = col('white'); g.beginPath(); g.ellipse(0, -ry - 4, rx, ry, 0, 0, Math.PI); g.lineTo(-rx, -ry - 4); g.fill();
+    g.beginPath(); g.ellipse(0, -ry, rx * 0.86, 4, 0, 0, Math.PI); g.stroke();
+    g.beginPath(); g.ellipse(0, -ry - 4, rx, ry, 0, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.lineWidth = lw * 0.7; g.globalAlpha *= 0.55; g.beginPath(); g.ellipse(0, -ry - 4, rx * 0.62, ry * 0.6, 0, 0, TAU); g.stroke(); g.restore();
+    epPoly(g, [[-48, -36], [44, -36], [44, -86], [-48, -52]], col('butter'));
+    g.save(); g.strokeStyle = col('tomato'); g.lineWidth = lw * 1.5; seg(g, -44, -45, 42, -62); g.restore();
+    epPoly(g, [[-48, -52], [44, -86], [56, -92], [-40, -60]], col('white'));
+    epPoly(g, [[44, -36], [56, -42], [56, -92], [44, -86]], col('cream'));
+    g.fillStyle = col('tomato'); g.beginPath(); g.arc(30, -96, 8, 0, TAU); g.fill(); g.stroke();
+    return { fork: { x: 0, y: -128 }, top: { x: 0, y: -104 } };
+  }
+  // shelf goods, wordless and plain (nothing French): a bun, a stack of cookies, a muffin, a round loaf. origin = shelf top
+  function pastryDraw(g, kind, lw) {
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    if (kind === 'bun') { g.beginPath(); g.ellipse(0, 0, 24, 20, 0, Math.PI, TAU); g.closePath(); g.fillStyle = col('butter'); g.fill(); g.stroke(); g.save(); g.strokeStyle = col('white'); g.lineWidth = lw * 1.4; g.globalAlpha *= 0.8; g.beginPath(); g.ellipse(0, -2, 15, 11, 0, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); g.restore(); }
+    else if (kind === 'cookies') { for (let i = 0; i < 3; i++) { rr(g, -22, -9 - i * 9, 44, 9, 4); g.fillStyle = col('cream'); g.fill(); g.stroke(); } g.fillStyle = col('black'); for (const [dx, dy] of [[-10, -22], [4, -23], [13, -21]]) { g.beginPath(); g.arc(dx, dy, 1.6, 0, TAU); g.fill(); } }
+    else if (kind === 'muffin') { epPoly(g, [[-16, 0], [16, 0], [20, -26], [-20, -26]], col('white')); g.save(); g.globalAlpha *= 0.5; g.lineWidth = lw * 0.7; for (const dx of [-10, -3, 4, 11]) seg(g, dx, -3, dx * 1.2, -23); g.restore(); g.beginPath(); g.moveTo(-23, -26); g.bezierCurveTo(-26, -52, 26, -52, 23, -26); g.closePath(); g.fillStyle = col('butter'); g.fill(); g.stroke(); g.fillStyle = col('violet'); for (const [dx, dy] of [[-9, -34], [6, -39], [12, -30], [-2, -30]]) { g.beginPath(); g.arc(dx, dy, 2.6, 0, TAU); g.fill(); } }
+    else { g.beginPath(); g.moveTo(-44, 0); g.lineTo(44, 0); g.bezierCurveTo(52, -8, 46, -38, 26, -40); g.lineTo(-26, -40); g.bezierCurveTo(-46, -38, -52, -8, -44, 0); g.closePath(); g.fillStyle = col('butter'); g.fill(); g.stroke(); g.save(); g.lineWidth = lw * 0.9; for (const dx of [-20, 0, 20]) seg(g, dx - 7, -16, dx + 7, -32); g.restore(); }
+  }
+
   // rubber stamp, Look's construction (sheet 07, as BDR.stamp): terracotta double rule, Lato Black caps +8%, seeded
   // wear cut out of the ink; with t (s since it lands) it slams in over 3 drawings (135% faint, 92%, 100%) and holds.
   // size = cap px: 56 is the on-screen read size at 1080p. rot (rad) or angle (deg, keep within -10..+6).
@@ -1382,6 +1552,16 @@
     emptyPlate: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => emptyPlateDraw(g, o, lw)),
     movingCard: (g, x, y, s, o) => { const p = o && o.pose; return prop(g, x, y, s, Object.assign({}, p ? Object.assign({}, o, { rot: (o.rot || 0) + p.rot, sx: p.sx, sy: p.sy, skew: p.skew }) : o, { kind: 'moving' }), (g, o, lw) => inviteCardDraw(g, o, lw)); },
     cloud: (g, x, y, s, o) => { const a = prop(g, x, y, s, o, (g, o, lw) => lavenderCloudDraw(g, o, lw)); a.seat.floor = a.seat.y + a.seat.floorDy * (s || 1); delete a.seat.floorDy; return a; },
+    columnCarry: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => columnCarryDraw(g, o, lw)),
+    drill: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drillDraw(g, o, lw)),
+    cake: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => cakeDraw(g, o, lw)),
+    glassDome: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => glassDomeDraw(g, o, lw)),
+    cakeDisplay: (g, x, y, s, o) => prop(g, x, y, s, Object.assign({ lw: 2.75 }, o), (g, o, lw) => cakeDisplayDraw(g, o, lw)),
+    cakeTrolley: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => cakeTrolleyDraw(g, o, lw)),
+    voucher: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => voucherDraw(g, o, lw)),
+    counterBell: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => bellDraw(g, o, lw)),
+    slicePlate: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => slicePlateDraw(g, o, lw)),
+    pastry: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => { pastryDraw(g, o.kind || 'bun', lw); return { top: { x: 0, y: -40 } }; }),
     tuesdayPage: (g, x, y, s, o) => popProp(tuesdayPageDraw)(g, x, y, s, o && o.lw == null ? Object.assign({}, o, { lw: 2.5 * Math.max(1, 0.6 * (s || 1)) }) : o),
   };
   Object.assign(PROPS, EP_PROPS);
@@ -1537,7 +1717,11 @@
   // ------------------------------------------------------------------ MUSEUM WING (02:22): the neoclassical wing in 4 stages
   const wingBack = function (g, o, F, P) {
     const stage = Math.max(0, Math.min(3, Math.floor(o.stage == null ? 3 : o.stage))), lw = F.lw, fl = 930, bg = F.bg;
+    if (o.cafe != null && +o.cafe > 0) return wingCafe(g, o, F, P, Math.min(1, +o.cafe));
     const cols = [606, 760, 1160, 1314], colTop = 330, archY = 300, entTop = 196, pedTop = 74, x0 = 520, x1 = 1400;
+    // pop (0-1, 2 drawings): this stage's new pieces squash in (< .5), overshoot (< 1), then sit; null / >= 1 = as before
+    const pk = o.pop == null || !(+o.pop >= 0) || +o.pop >= 1 ? null : (+o.pop < 0.5 ? [1.1, 0.72] : [0.96, 1.07]);
+    const popped = (isNew, ax, ay, fn) => { if (!pk || !isNew) return fn(); g.save(); g.translate(ax, ay); g.scale(pk[0], pk[1]); g.translate(-ax, -ay); fn(); g.restore(); };
     P.line(0, fl, 1920, fl); P.line(0, fl - 28, 1920, fl - 28);
     g.save(); g.globalAlpha *= 0.5; for (const fx0 of [192, 576, 1344, 1728]) P.line(fx0, fl, 960 + (fx0 - 960) * 1.9, 1080); g.restore();
     const dashed = (fn) => { g.save(); g.setLineDash([10, 9]); g.globalAlpha *= 0.65; fn(); g.restore(); };
@@ -1547,44 +1731,158 @@
       if (stage < 2) for (const cx of cols) P.line(cx, fl - 30, cx, colTop);
     });
     // stylobate
-    if (stage >= 1) { P.rect(x0 - 40, fl - 28, x1 - x0 + 80, 28); P.rect(x0 - 20, fl - 52, x1 - x0 + 40, 24); }
-    const column = (cx, built) => {
+    if (stage >= 1) popped(stage === 1, 960, fl, () => { P.rect(x0 - 40, fl - 28, x1 - x0 + 80, 28); P.rect(x0 - 20, fl - 52, x1 - x0 + 40, 24); });
+    const colBase = (cx) => {
       g.fillStyle = bg;
       const bw = 44, base = fl - 52;
       P.poly([[cx - bw, base], [cx + bw, base], [cx + bw, base - 14], [cx + bw - 8, base - 22], [cx - bw + 8, base - 22], [cx - bw, base - 14]], true, bg);
-      if (!built) return;
+    };
+    const colShaft = (cx) => {
+      const base = fl - 52;
       P.poly([[cx - 32, base - 22], [cx + 32, base - 22], [cx + 28, colTop + 22], [cx - 28, colTop + 22]], true, bg);
       g.save(); g.globalAlpha *= 0.55; for (const d of [-14, 0, 14]) P.line(cx + d, base - 30, cx + d * 0.88, colTop + 30); g.restore();
       P.poly([[cx - 40, colTop + 22], [cx + 40, colTop + 22], [cx + 46, colTop + 6], [cx + 46, colTop], [cx - 46, colTop], [cx - 46, colTop + 6]], true, bg);
       for (const s of [-1, 1]) { g.beginPath(); g.arc(cx + s * 38, colTop + 14, 9, 0, TAU); g.stroke(); }
     };
-    if (stage >= 1) for (const cx of cols) column(cx, stage >= 2);
-    if (stage >= 2) { P.rect(x0 - 20, archY, x1 - x0 + 40, colTop - archY); }
-    if (stage >= 3) {
+    if (stage >= 1) for (const cx of cols) { popped(stage === 1, cx, fl - 52, () => colBase(cx)); if (stage >= 2) popped(stage === 2, cx, fl - 74, () => colShaft(cx)); }
+    if (stage >= 2) popped(stage === 2, 960, fl - 74, () => P.rect(x0 - 20, archY, x1 - x0 + 40, colTop - archY));
+    if (stage >= 3) popped(stage === 3, 960, archY, () => {
       P.rect(x0 - 20, entTop + 20, x1 - x0 + 40, archY - entTop - 20); P.rect(x0 - 34, entTop, x1 - x0 + 68, 20);
       g.save(); g.globalAlpha *= 0.6; for (let x = x0 - 4; x < x1 + 10; x += 26) P.line(x, entTop + 20, x, entTop + 30); g.restore();
       P.poly([[x0 - 40, entTop], [960, pedTop], [x1 + 40, entTop]], true, bg); P.poly([[x0 + 10, entTop - 8], [960, pedTop + 26], [x1 - 10, entTop - 8]], true);
       for (const [ax, ay] of [[x0 - 40, entTop], [960, pedTop], [x1 + 40, entTop]]) P.poly([[ax - 12, ay], [ax, ay - 22], [ax + 12, ay]], true, bg);
-    }
+    });
     // scaffolds, tools (stages 1-2)
     const scaffold = (sx, w) => { g.save(); g.globalAlpha *= 0.85; P.line(sx, fl, sx, 250); P.line(sx + w, fl, sx + w, 250); for (let y = fl - 120; y > 260; y -= 150) { P.line(sx - 10, y, sx + w + 10, y); P.line(sx, y + 150 > fl ? fl : y + 150, sx + w, y); } g.restore(); };
-    if (stage === 1) scaffold(430, 64);
-    if (stage === 2) { scaffold(430, 64); scaffold(1426, 64); }
+    if (stage === 1) popped(true, 462, fl, () => scaffold(430, 64));
+    if (stage === 2) { scaffold(430, 64); popped(true, 1458, fl, () => scaffold(1426, 64)); }
     let drill = null;
     if (stage === 1 || stage === 2) {
       const dx = stage === 1 ? 1560 : 1500, dy = fl - 2; drill = { x: dx, y: dy };
-      g.save(); g.translate(dx, dy); g.strokeStyle = C.black; g.lineWidth = lw;
-      epPoly(g, [[-40, -6], [10, -6], [10, -34], [-40, -34]], col('olive')); epPoly(g, [[-30, -6], [-14, -6], [-18, 22 - 22], [-30, 0]], col('black'));
-      epPoly(g, [[10, -26], [26, -26], [26, -14], [10, -14]], col('black')); g.beginPath(); g.moveTo(26, -20); g.lineTo(52, -20); g.stroke(); g.restore();
-      g.save(); g.translate(1700, fl); g.strokeStyle = C.black; g.lineWidth = lw; epPoly(g, [[-26, 0], [26, 0], [32, -52], [-32, -52]], col('olive')); g.beginPath(); g.ellipse(0, -52, 32, 6, 0, 0, TAU); g.fillStyle = col('olive'); g.fill(); g.stroke(); g.restore();
+      popped(stage === 1, dx, fl, () => { g.save(); g.translate(dx, dy); g.strokeStyle = C.black; g.lineWidth = lw; const da = drillDraw(g, { t: o.drillT }, lw); g.restore(); drill.bit = { x: dx + da.bit.x, y: dy + da.bit.y }; });
+      popped(stage === 1, 1700, fl, () => { g.save(); g.translate(1700, fl); g.strokeStyle = C.black; g.lineWidth = lw; epPoly(g, [[-26, 0], [26, 0], [32, -52], [-32, -52]], col('olive')); g.beginPath(); g.ellipse(0, -52, 32, 6, 0, 0, TAU); g.fillStyle = col('olive'); g.fill(); g.stroke(); g.restore(); });
     }
     // the exhibit at the centre, untouched by all of it
     const lw2 = lw;
     g.save(); g.translate(960, fl); const a = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, cushion: true, glass: o.glass == null ? 1 : o.glass, contents: exhibitContents('shoes', o), plaque: o.plaques === false ? null : PLAQUES.shoes }, lw2); g.restore();
-    return { floorY: fl, anchors: { shoeSpot: { x: 960, y: fl + a.item.y }, drill, workers: stage === 1 || stage === 2 ? [{ x: 470, y: fl }, { x: 1440, y: fl }] : [], guard: { x: 1240, y: fl + 40 }, rope: { x: 790, y: 1002, w: 340 }, stage,
-      pediment: { x: 960, y: pedTop }, columns: cols.map(cx => ({ x: cx, y: fl - 52 })) } };
+    // §7: the tiny wordless wedding invitation, on a small lectern beside the case (invite: true)
+    let invite = null;
+    if (o.invite) invite = wingLectern(g, o.inviteX || 1180, fl, F, lw);
+    const anchors = { shoeSpot: { x: 960, y: fl + a.item.y }, drill, workers: stage === 1 || stage === 2 ? [{ x: 470, y: fl }, { x: 1440, y: fl }] : [], guard: { x: 1240, y: fl + 40 }, rope: { x: 790, y: 1002, w: 340 }, stage,
+      pediment: { x: 960, y: pedTop }, columns: cols.map(cx => ({ x: cx, y: fl - 52 })) };
+    if (invite) anchors.invite = invite;
+    if (o.cafe != null) Object.assign(anchors, cafeAnchors(0, o));   // museumToCafe at u 0
+    return { floorY: fl, anchors };
   };
-  const wingFront = function (g, o, F) { const st = Math.floor(o.stage == null ? 3 : o.stage); if (st >= 3 && o.rope !== false) { g.save(); g.translate(790, 1002); velvetRopeDraw(g, { span: 340 }, F.lw); g.restore(); } };
+  const wingFront = function (g, o, F) {
+    const st = Math.floor(o.stage == null ? 3 : o.stage), cu = o.cafe != null && +o.cafe > 0 ? cl01(+o.cafe / 0.3) : 0;
+    if (st >= 3 && o.rope !== false && cu < 1) { g.save(); if (cu) g.globalAlpha *= 1 - cu; g.translate(790, 1002); velvetRopeDraw(g, { span: 340 }, F.lw); g.restore(); }
+  };
+  // the lectern (set line art, place ink on the field) with the wedding card standing on its lip, leaning on the board
+  function wingLectern(g, lx, fl, F, lw) {
+    const bt = fl - 252;   // the board's front edge
+    g.save(); g.strokeStyle = F.ink; g.lineWidth = lw;
+    epPoly(g, [[lx - 50, fl], [lx + 50, fl], [lx + 38, fl - 14], [lx - 38, fl - 14]], F.bg);
+    epPoly(g, [[lx - 10, fl - 14], [lx + 10, fl - 14], [lx + 8, bt], [lx - 8, bt]], F.bg);
+    epPoly(g, [[lx - 70, bt], [lx + 70, bt], [lx + 60, bt - 40], [lx - 60, bt - 40]], F.bg);
+    epPoly(g, [[lx - 74, bt - 8], [lx + 74, bt - 8], [lx + 74, bt + 3], [lx - 74, bt + 3]], F.bg);
+    g.restore();
+    const ks = 0.5, sq = 0.92, [cw, ch] = CARD_SIZE.wedding, hh = ch * ks * sq, cy = bt - 8 - hh / 2;
+    g.save(); g.translate(lx, cy); g.scale(ks, ks * sq); inviteCardDraw(g, { kind: 'wedding' }, lw / ks); g.restore();
+    return { x: lx, y: cy - hh / 2, centre: { x: lx, y: cy }, w: cw * ks, h: hh, lectern: { x: lx, y: bt - 40 } };
+  }
+
+  // the morph (§8): the wing sags like the icing into the café. u 0-1; see museumToCafe.
+  const CAFE = { L: 400, R: 1640, top: 612, slab: 22, awnY: 150, awnB: 250, awn0: 384, awn1: 1656, nSc: 22, shelves: [404, 514], shX: [586, 1334], cake: 1380, bell: 1180, plate: 520, vouch: [720, 960] };
+  const CAFE_GOODS = [[404, 'bun', 652], [404, 'bun', 712], [404, 'cookies', 820], [404, 'cookies', 874], [404, 'loaf', 990], [404, 'muffin', 1080], [404, 'muffin', 1124], [404, 'muffin', 1212], [404, 'muffin', 1262],
+    [514, 'muffin', 655], [514, 'muffin', 707], [514, 'loaf', 840], [514, 'cookies', 950], [514, 'bun', 1060], [514, 'bun', 1112], [514, 'loaf', 1237]];
+  function cafeAnchors(u, o) {
+    const kC = ez01((u - 0.2) / 0.6), plTop = 930 - EP01.PLINTH_H, cx = o.cakeX || CAFE.cake, top = plTop + (CAFE.top - plTop) * kC;
+    const cl = cx - 124 + (CAFE.L - 16 - (cx - 124)) * kC, cr = cx + 124 + (CAFE.R + 16 - (cx + 124)) * kC;
+    return { counterTop: { x: cl, y: top, w: cr - cl }, bell: { x: CAFE.bell, y: top }, dome: { x: cx, y: top }, cake: { x: cx, y: top },
+      voucherSpots: CAFE.vouch.map(x => ({ x, y: top })), fork: { x: CAFE.plate, y: top - 128 }, plate: { x: CAFE.plate, y: top }, floor: { x: 960, y: 930 } };
+  }
+  function wingCafe(g, o, F, P, u) {
+    const fl = 930, cols = [606, 760, 1160, 1314], colTop = 330, archY = 300, entTop = 196, pedTop = 74, x0 = 520, x1 = 1400, lw = F.lw;
+    const lerp = (a, b, t) => a + (b - a) * t, bump = t => Math.sin(Math.PI * cl01(t));
+    const kS = ez01(u / 0.6), kC = ez01((u - 0.2) / 0.6), kV = ez01((u - 0.45) / 0.35);
+    const cx = o.cakeX || CAFE.cake, ph = EP01.PLINTH_H, plTop = fl - ph, top = lerp(plTop, CAFE.top, kC);
+    const fx = cx, fy = plTop - 70, Rmax = Math.max(...[[0, 0], [1920, 0], [0, 1080], [1920, 1080]].map(([a, b]) => Math.hypot(a - fx, b - fy))) + 60, R = ez01((u - 0.04) / 0.8) * Rmax;
+    const MUS = { line: F.ink, fill: F.bg, post: F.bg, cafe: false }, CAF = { line: SAL.deep, fill: col('cream'), post: SAL.salmon, cafe: true };
+    const pw = 110, L = CAFE.L, Rr = CAFE.R, T = CAFE.top, S = CAFE.slab;
+    const plPts = [[-pw - 14, 0], [pw + 14, 0], [pw + 14, -24], [pw, -30], [pw, -ph + 24], [pw + 14, -ph + 18], [pw + 14, -ph], [-pw - 14, -ph], [-pw - 14, -ph + 18], [-pw, -ph + 24], [-pw, -30], [-pw - 14, -24]].map(([a, b]) => [cx + a, fl + b]);
+    const coPts = [[L + 12, fl], [Rr - 12, fl], [Rr - 12, fl - 24], [Rr, fl - 30], [Rr, T + S + 6], [Rr + 16, T + S], [Rr + 16, T], [L - 16, T], [L - 16, T + S], [L, T + S + 6], [L, fl - 30], [L + 12, fl - 24]];
+    const ctr = plPts.map((p, i) => [lerp(p[0], coPts[i][0], kC), lerp(p[1], coPts[i][1], kC)]);
+    const scene = (pal, Pn) => {
+      g.save(); g.strokeStyle = pal.line; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
+      if (pal.cafe) { g.fillStyle = pal.fill; g.fillRect(-20, -20, 1960, fl + 20); g.fillStyle = SAL.salmon; g.fillRect(-20, fl, 1960, 200); }
+      Pn.line(0, fl, 1920, fl); Pn.line(0, fl - 28, 1920, fl - 28);
+      g.save(); g.globalAlpha *= 0.5; for (const fx0 of [192, 576, 1344, 1728]) Pn.line(fx0, fl, 960 + (fx0 - 960) * 1.9, 1080); g.restore();
+      Pn.rect(x0 - 40, fl - 28, x1 - x0 + 80, 28); Pn.rect(x0 - 20, fl - 52, x1 - x0 + 40, 24);
+      // the columns soften into shelf uprights (they slump as they go)
+      for (const c of cols) {
+        const base = fl - 52, bw = lerp(44, 16, kS), sl = bump(kS) * 12, n8 = 8 * (1 - kS);
+        Pn.poly([[c - bw, base], [c + bw, base], [c + bw, base - 14], [c + bw - n8, base - 22], [c - bw + n8, base - 22], [c - bw, base - 14]], true, pal.post);
+        const tY = lerp(colTop + 22, CAFE.awnB, kS), wb = lerp(32, 9, kS), wt = lerp(28, 9, kS), my = lerp(base - 22, tY, 0.62);
+        Pn.poly([[c - wb - sl, base - 22], [c + wb + sl, base - 22], [c + (wb + wt) / 2 + sl * 0.5, my], [c + wt, tY], [c - wt, tY], [c - (wb + wt) / 2 - sl * 0.5, my]], true, pal.post);
+        g.save(); g.globalAlpha *= 0.55 * (1 - kS); for (const d of [-14, 0, 14]) Pn.line(c + d * (1 - kS), base - 30, c + d * 0.88 * (1 - kS), tY + 8); g.restore();
+        const cT = lerp(colTop, CAFE.awnB - 4, kS), c1 = lerp(40, 12, kS), c2 = lerp(46, 14, kS), cH = lerp(22, 10, kS);
+        Pn.poly([[c - c1, cT + cH], [c + c1, cT + cH], [c + c2, cT + cH * 0.27], [c + c2, cT], [c - c2, cT], [c - c2, cT + cH * 0.27]], true, pal.post);
+        g.save(); g.globalAlpha *= 1 - kS; for (const sd of [-1, 1]) { g.beginPath(); g.arc(c + sd * 38 * (1 - kS * 0.6), cT + 14 + bump(kS) * 14, Math.max(0.1, 9 * (1 - kS)), 0, TAU); g.stroke(); } g.restore();
+      }
+      // the pastry shelves
+      const ws = ez01((kS - 0.45) / 0.55);
+      g.save(); g.globalAlpha *= pal.cafe ? ws : 0; for (const sy of CAFE.shelves) Pn.rect(CAFE.shX[0], sy + (1 - ws) * 18, CAFE.shX[1] - CAFE.shX[0], 12, pal.post); g.restore();   // café only: they fade in, settling
+      // the entablature sags into a scalloped awning; the pediment droops onto its rail
+      const aT = lerp(entTop, CAFE.awnY, kS), aS = lerp(entTop + 20, CAFE.awnY + 16, kS), aB = lerp(colTop, CAFE.awnB, kS);
+      const aL = lerp(x0 - 34, CAFE.awn0, kS), aR = lerp(x1 + 34, CAFE.awn1, kS), aL2 = lerp(x0 - 20, CAFE.awn0, kS), aR2 = lerp(x1 + 20, CAFE.awn1, kS), amp = 26 * kS, dr = bump(kS) * 34, N = CAFE.nSc * 6;
+      const edge = []; for (let j = 0; j <= N; j++) { const fr = j / N; edge.push([lerp(aR2, aL2, fr), aB + amp * Math.sin(Math.PI * (j % 6) / 6) + dr * Math.sin(Math.PI * fr)]); }
+      const band = [[aL, aT], [aR, aT], [aR, aS], [aR2, aS]].concat(edge, [[aL2, aS], [aL, aS]]);
+      if (pal.cafe) {
+        g.save(); g.beginPath(); band.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = col('white'); g.fill(); g.clip();
+        const sw = (aR2 - aL2) / CAFE.nSc; g.fillStyle = SAL.salmon; for (let i = 0; i < CAFE.nSc; i += 2) g.fillRect(aL2 + i * sw, aS, sw, 420);
+        g.fillStyle = SAL.deep; g.fillRect(aL - 6, aT - 6, aR - aL + 12, aS - aT + 6); g.restore();
+        Pn.poly(band, true, null);
+      } else Pn.poly(band, true, pal.fill);
+      Pn.line(aL2, aS, aR2, aS);
+      g.save(); g.globalAlpha *= 1 - kS; const yA = lerp(archY, CAFE.awnB - 20, kS); Pn.line(aL2, yA, aR2, yA); g.restore();
+      g.save(); g.globalAlpha *= 0.6 * (1 - kS); for (let x = x0 - 4; x < x1 + 10; x += 26) Pn.line(lerp(x, 960 + (x - 960) * (aR2 - aL2) / (x1 - x0 + 40), kS), aS, lerp(x, 960 + (x - 960) * (aR2 - aL2) / (x1 - x0 + 40), kS), aS + 10); g.restore();
+      const apY = lerp(pedTop, CAFE.awnY, kS), pL = [lerp(x0 - 40, CAFE.awn0, kS), aT], pR = [lerp(x1 + 40, CAFE.awn1, kS), aT], sgP = bump(kS) * 30;
+      Pn.poly([pL, [lerp(pL[0], 960, 0.5), lerp(aT, apY, 0.5) + sgP], [960, apY], [lerp(pR[0], 960, 0.5), lerp(aT, apY, 0.5) + sgP], pR], true, pal.fill);
+      g.save(); g.globalAlpha *= 1 - kS; Pn.poly([[lerp(x0 + 10, CAFE.awn0 + 40, kS), aT - 8 * (1 - kS)], [960, lerp(pedTop + 26, CAFE.awnY - 2, kS) + sgP * 0.6], [lerp(x1 - 10, CAFE.awn1 - 40, kS), aT - 8 * (1 - kS)]], true); g.restore();
+      g.save(); g.globalAlpha *= 1 - kS; const s1 = 1 - kS; for (const [ax, ay] of [pL, [960, apY], pR]) Pn.poly([[ax - 12 * s1, ay], [ax, ay - 22 * s1 + 0.01], [ax + 12 * s1, ay]], true, pal.fill); g.restore();
+      // the shoes' case sinks into the counter once the counter has reached it
+      g.save(); g.beginPath(); g.rect(-20, -20, 1960, fl + 20); g.clip(); g.translate(960, fl + kV * 470);
+      vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: pal.line, fill: pal.cafe ? SAL.salmon : pal.fill, cushion: true, glass: o.glass == null ? 1 : o.glass, contents: exhibitContents('shoes', o), plaque: o.plaques === false ? null : PLAQUES.shoes }, lw);
+      g.restore();
+      // the display plinth becomes the counter (plinth outline -> counter outline, point for point)
+      g.save(); g.strokeStyle = pal.line; g.lineWidth = lw;
+      epPoly(g, ctr, pal.cafe ? SAL.deep : pal.fill);
+      if (pal.cafe) { epPoly(g, [ctr[7], ctr[6], ctr[5], ctr[8]], SAL.salmon); g.save(); epPoly(g, [ctr[0], ctr[1], ctr[2], ctr[11]], null, false); shade(g, 0.18); g.restore(); }
+      g.beginPath(); for (const [i, j] of [[2, 11], [3, 10], [4, 9], [5, 8]]) { g.moveTo(ctr[i][0], ctr[i][1]); g.lineTo(ctr[j][0], ctr[j][1]); } g.stroke();
+      const ix = lerp(cx - pw + 16, L + 24, kC), iy = lerp(plTop + 40, T + S + 26, kC), iw = lerp(2 * pw - 32, Rr - L - 48, kC), ih = lerp(ph - 92, fl - 30 - 22 - (T + S + 26), kC);
+      g.save(); g.globalAlpha *= 0.55; g.lineWidth = lw * 0.7; if (pal.cafe) { g.strokeStyle = SAL.salmon; g.globalAlpha = 0.9; } rr(g, ix, iy, iw, ih, 4); g.stroke();
+      g.globalAlpha *= kC; for (let i = 1; i < 8; i++) seg(g, ix + iw * i / 8, iy, ix + iw * i / 8, iy + ih); g.restore();
+      g.restore();
+      g.restore();
+    };
+    const covered = R - 22 > Rmax - 60;
+    if (!covered) scene(MUS, P);
+    if (R > 0) {
+      const wavy = (rad) => { g.beginPath(); for (let i = 0; i <= 120; i++) { const a = i / 120 * TAU, q = rad + Math.sin(a * 9 + rad * 0.013) * 9; i ? g.lineTo(fx + Math.cos(a) * q, fy + Math.sin(a) * q) : g.moveTo(fx + Math.cos(a) * q, fy + Math.sin(a) * q); } g.closePath(); };
+      g.save(); if (!covered) { wavy(Math.max(0.1, R - 22)); g.clip(); } scene(CAF, mkPen(g, 101 + F.seed + 'museumWing'.length * 13, o.wobble)); g.restore();
+      if (!covered) { g.save(); g.strokeStyle = SAL.salmon; g.lineWidth = 44; wavy(R); g.stroke(); g.restore(); }
+    }
+    // the café's things: goods on the shelves, a plate with a slice (the fork's spot), the bell; then the cake and its dome
+    const popIn = (u0, x, y, fn) => { if (u < u0) return; const pp = (u - u0) < 0.025 ? [1.12, 0.7] : (u - u0) < 0.05 ? [0.95, 1.08] : null; g.save(); g.translate(x, y); if (pp && u < 1) g.scale(pp[0], pp[1]); g.strokeStyle = C.black; g.lineWidth = lw; fn(); g.restore(); };
+    CAFE_GOODS.forEach(([sy, kind, gx], i) => popIn(0.7 + i * 0.012, gx, sy, () => pastryDraw(g, kind, lw)));
+    popIn(0.78, CAFE.plate, top, () => slicePlateDraw(g, {}, lw));
+    popIn(0.86, CAFE.bell, top, () => bellDraw(g, {}, lw));
+    const sag0 = o.sag == null ? 1 : +o.sag, sagNow = Math.ceil(sag0 * (o.keepSag ? 1 : 1 - ez01((u - 0.5) / 0.4)) * 6 - 1e-6) / 6;   // the icing sets again as the café arrives
+    g.save(); g.translate(cx, top); g.strokeStyle = C.black; g.lineWidth = lw; cakeDraw(g, { sag: sagNow }, lw); g.restore();
+    if (o.dome !== false) { const dm = o.dome == null ? 1 : cl01(o.dome === true ? 1 : o.dome), dy = top - (1 - dm) * 320; g.save(); g.translate(cx, dy); glassDomeDraw(g, { line: R > 130 ? SAL.deep : F.ink, t: o.t }, lw); g.restore(); }
+    return { floorY: fl, anchors: Object.assign({ guard: { x: 1240, y: fl + 40 } }, cafeAnchors(u, o)) };
+  }
 
   // ------------------------------------------------------------------ MUSEUM HALL (06:19 / 06:47): enormous, mostly empty
   const HALL = { f: 900, cx: 960, hz: 520, camH: 300, half: 1600, spring: 1800, zFar: 12000, bays: [2000, 3600, 5200, 6800, 8400, 10000] };
@@ -1592,7 +1890,7 @@
   const HALL_EX = [
     { name: 'notebook', X: -1040, Z: 1750, plaque: { title: 'A Notebook', line: 'For ideas, once things calm down' } },
     { name: 'ticket', X: 1040, Z: 2500, plaque: { title: 'A Trip', line: 'Dates to be confirmed' } },
-    { name: 'conversation', X: -980, Z: 3500, plaque: { title: 'The Conversation', line: 'Two chairs, for a less busy week' } },
+    { name: 'conversation', X: -980, Z: 3500, plaque: { title: 'The Conversation', line: 'For when things are less complicated' } },
     { name: 'hobby', X: 1000, Z: 4700, plaque: { title: 'A Hobby', line: 'Supplies, still sealed' } },
     { name: 'empty', X: -1060, Z: 6200, plaque: { title: 'Someday', line: 'Details to follow' } },
     { name: 'empty', X: 1060, Z: 7600, plaque: { title: 'Later', line: 'When there is time' } },
@@ -1600,6 +1898,8 @@
   ];
   const hallBack = function (g, o, F, P) {
     const lw = F.lw, bg = F.bg, z0 = 380, zF = HALL.zFar, hf = HALL.half, sp = HALL.spring;
+    const camX = o.cam && o.cam.x ? +o.cam.x : 0;   // §? Look B: the camera trucks sideways (hall units); everything parallaxes by depth
+    const hp = (X, Y, Z) => [HALL.cx + (X - camX) * HALL.f / Z, HALL.hz - (Y - HALL.camH) * HALL.f / Z];
     const L = (a, b) => P.line(a[0], a[1], b[0], b[1]);
     const thin = (a, fn) => { g.save(); g.globalAlpha *= a; fn(); g.restore(); };
     // floor joints, springing lines, crown
@@ -1613,8 +1913,14 @@
     }
     // the far wall and its doorway
     { const fl = hp(-hf, 0, zF), fr = hp(hf, 0, zF), sl = hp(-hf, sp, zF);
-      g.fillStyle = bg; g.beginPath(); g.moveTo(fl[0], fl[1]); g.lineTo(sl[0], sl[1]); for (let i = 0; i <= 32; i++) { const t = Math.PI - Math.PI * i / 32, p = hp(Math.cos(t) * hf, sp + Math.sin(t) * hf, zF); g.lineTo(p[0], p[1]); } g.lineTo(fr[0], fr[1]); g.closePath(); g.fill(); g.stroke();
-      g.beginPath(); const d0 = hp(-520, 0, zF); g.moveTo(d0[0], d0[1]); const d1 = hp(-520, 1300, zF); g.lineTo(d1[0], d1[1]); for (let i = 0; i <= 24; i++) { const t = Math.PI - Math.PI * i / 24, p = hp(Math.cos(t) * 520, 1300 + Math.sin(t) * 520, zF); g.lineTo(p[0], p[1]); } const d2 = hp(520, 0, zF); g.lineTo(d2[0], d2[1]); g.stroke(); }
+      g.fillStyle = bg; g.beginPath(); g.moveTo(fl[0], fl[1]); g.lineTo(sl[0], sl[1]); for (let i = 0; i <= 32; i++) { const t = Math.PI - Math.PI * i / 32, p = hp(Math.cos(t) * hf, sp + Math.sin(t) * hf, zF); g.lineTo(p[0], p[1]); } g.lineTo(fr[0], fr[1]); g.closePath(); g.fill();
+      if (typeof o.farWall === 'function') {   // the caller paints the far wall (clipped to it); no doorway, no far vitrine
+        const wall = new Path2D(); wall.moveTo(fl[0], fl[1]); wall.lineTo(sl[0], sl[1]); for (let i = 0; i <= 32; i++) { const t = Math.PI - Math.PI * i / 32, p = hp(Math.cos(t) * hf, sp + Math.sin(t) * hf, zF); wall.lineTo(p[0], p[1]); } wall.lineTo(fr[0], fr[1]); wall.closePath();
+        const ac = hp(0, sp, zF);
+        g.save(); g.clip(wall); o.farWall(g, { x: fl[0], y: sl[1], w: fr[0] - fl[0], h: fl[1] - sl[1], k: HALL.f / zF, arch: { x: ac[0], y: ac[1], r: hf * HALL.f / zF } }); g.restore();
+        g.stroke(wall);   // the outline in the place's line, over the caller's paint
+      } else { g.stroke();
+      g.beginPath(); const d0 = hp(-520, 0, zF); g.moveTo(d0[0], d0[1]); const d1 = hp(-520, 1300, zF); g.lineTo(d1[0], d1[1]); for (let i = 0; i <= 24; i++) { const t = Math.PI - Math.PI * i / 24, p = hp(Math.cos(t) * 520, 1300 + Math.sin(t) * 520, zF); g.lineTo(p[0], p[1]); } const d2 = hp(520, 0, zF); g.lineTo(d2[0], d2[1]); g.stroke(); } }
     // exhibits along the walls: scaled by depth; most cases hold nothing
     const sAt = Z => HALL.f / Z;
     const ex = [];
@@ -1642,9 +1948,12 @@
     }
     // the shoes, far away at the end of the hall: the one spot of yellow
     const sp0 = hp(0, 0, 11300), ks = sAt(11300);
-    g.save(); g.translate(sp0[0], sp0[1]); g.scale(ks, ks);
-    const sa = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, cushion: true, contents: o.shoes === false ? null : exhibitContents('shoes', o), plaque: null }, lw / ks);
-    g.restore();
+    let sa = { item: { y: 0 } };
+    if (typeof o.farWall !== 'function') {
+      g.save(); g.translate(sp0[0], sp0[1]); g.scale(ks, ks);
+      sa = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, cushion: true, contents: o.shoes === false ? null : exhibitContents('shoes', o), plaque: null }, lw / ks);
+      g.restore();
+    }
     const gz = 3000, gp = hp(260, 0, gz);   // mid-aisle, alone on the floor: about 95 px tall at 1080p
     return { floorY: hp(0, 0, z0)[1], anchors: { exhibits: ex, shoes: { x: sp0[0], y: sp0[1] + sa.item.y * ks, scale: ks }, guard: { x: gp[0], y: gp[1], scale: sAt(gz) },
       vp: { x: HALL.cx, y: HALL.hz }, floorAt: [hp(0, 0, 900), hp(0, 0, 2000), hp(0, 0, 4000)].map(p => ({ x: p[0], y: p[1] })) } };
@@ -1828,8 +2137,8 @@
     g.globalAlpha = 1;
     if (st === 3) {
       const u = Math.min(cw, ch), P2 = (i, j) => [gx(i), gy(j)], sq = (i, j) => { const [px, py] = P2(i, j); g.lineWidth = thin * 1.3; g.strokeRect(px - u * 0.15, py - u * 0.15, u * 0.3, u * 0.3); };
-      const [cx, cy] = P2(3.5, 2.4); g.lineWidth = thin * 1.3; g.beginPath(); g.arc(cx, cy, u * 0.3, 0, TAU); g.stroke();
-      g.fillStyle = C.shoe; g.strokeStyle = C.black; for (const s2 of [-1, 1]) { g.beginPath(); g.ellipse(cx + s2 * u * 0.08, cy, u * 0.06, u * 0.15, 0, 0, TAU); g.fill(); g.lineWidth = thin * 0.8; g.stroke(); }
+      const [cx, cy] = P2(3.5, 2.4), ss = o.shoeScale || 1; g.lineWidth = thin * 1.3; g.beginPath(); g.arc(cx, cy, u * 0.3 * ss, 0, TAU); g.stroke();   // shoeScale: the mark (ring + pair) grows about its centre
+      g.fillStyle = C.shoe; g.strokeStyle = C.black; for (const s2 of [-1, 1]) { g.beginPath(); g.ellipse(cx + s2 * u * 0.08 * ss, cy, u * 0.06 * ss, u * 0.15 * ss, 0, 0, TAU); g.fill(); g.lineWidth = thin * 0.8; g.stroke(); }
       g.strokeStyle = ink;
       g.save(); g.strokeStyle = col('tomato'); g.lineWidth = thin * 2; g.setLineDash([u * 0.08, u * 0.06]); g.beginPath(); g.moveTo(gx(3), gy(3.2)); g.lineTo(gx(4), gy(3.2)); g.stroke(); g.restore();
       for (const [i, j] of [[2.45, 0.5], [4.55, 0.5], [2.45, 1.6], [4.55, 1.6], [2.45, 4.25], [4.55, 4.25], [0.5, 0.6], [1.5, 1.6], [0.5, 2.4], [1.4, 4.25], [5.7, 3.6], [6.4, 4.4]]) sq(i, j);
@@ -1844,7 +2153,7 @@
   // places: registered with the others (POPW.museum(g, opts) etc.); portrait:true re-stages museum and wardrobe for 9:16
   Object.assign(DEFAULTS, {
     museum: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumWing: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumHall: { bg: 'bottle', ink: 'white', accent: 'tomato' },
-    wardrobe: { bg: 'sky', ink: 'white', accent: 'cream' }, home: { bg: 'sky', ink: 'white', accent: 'cream' }, bedroomToday: { bg: 'sky', ink: 'white', accent: 'cream' },
+    wardrobe: { bg: 'sky', ink: 'white', accent: 'cream' }, home: { bg: 'sky', ink: 'white', accent: 'cream' }, pavement: { bg: 'sky', ink: 'white', accent: 'cream' }, bedroomToday: { bg: 'sky', ink: 'white', accent: 'cream' },
   });
   // makePlace maps an anchor point to page px but not the points nested inside it (a case's item and plaque, the
   // box's grips); the Ep01 places map those too, so every anchor they return is in page px.
@@ -1878,12 +2187,96 @@
     P.poly([[hx - 26, hy + 24], [hx - 14, hy + 24], [hx - 8, hy + 170], [hx - 22, hy + 176], [hx - 30, hy + 120]], true);
     return { floorY: fl, anchors: { door: { x: (d0 + d1) / 2, y: fl }, doorTop: { x: (d0 + d1) / 2, y: top }, hook: { x: hx + 20, y: hy + 26 }, floor: { x: 960, y: fl } } };
   };
+  // §19 pavement (Look B): side-on line art on slate. A one-point pavement (eye level y 430): back edge 880, the walking
+  // line y 930 (feet), kerb 960, road 1002. Slabs 120 long in two rows, kerb stones 240, a low railing on the back edge
+  // (top rail ~686, posts every 240). scroll = camera x (+ follows right); at y 930, screen x = world x - scroll, and
+  // nearer/farther lines move faster/slower (parallax). Every piece has its own pen seeded by its world index, so the
+  // scroll is seamless and the lines don't swim. lip: world x of a front-row joint (snapped to 120; default 2400;
+  // false = none) where the next slab is lifted lipH (default 9) at the joint, tilting back to flush.
+  // -> anchors floor, kerb, railing, lip {x, y (top of the raised edge on the walking line), h, ground, wx, scroll (the
+  // scroll that puts it at x 960)}.
+  const PAVE = { vpy: 430, d: 500, fb: 0.9, fj: 0.96, fk: 1.06, fk2: 1.08, kh: 30, slab: 120, kerb: 240, post: 240, bal: 40, rh: 215 };
+  const pavementBack = function (g, o, F, P0) {
+    const s = o.scroll || 0, Q = PAVE, lw = F.lw, seed = 7001 + F.seed;
+    const X = (wx, f) => 960 + (wx - s - 960) * f, Y = (f, h) => Q.vpy + (Q.d - (h || 0)) * f, pt = (wx, f, h) => [X(wx, f), Y(f, h)];
+    const pen = i => mkPen(g, seed + i * 31, o.wobble), L = (P, a, b) => P.line(a[0], a[1], b[0], b[1]);
+    const thin = (a, fn) => { g.save(); g.globalAlpha *= a; fn(); g.restore(); };
+    const range = (step, f, off) => { const a = Math.floor((s + 960 - (960 + 80) / f - off) / step), b = Math.ceil((s + 960 + (960 + 80) / f - off) / step); const out = []; for (let n = a; n <= b; n++) out.push(n); return out; };
+    const lipOn = o.lip !== false, lipW = Math.round((o.lip == null ? 2400 : +o.lip) / Q.slab) * Q.slab, lh = o.lipH == null ? 9 : +o.lipH;
+    // the railing (behind): balusters, then rails, then posts over them
+    const fr = Q.fb, rt = Q.rh, rb = 34;
+    g.save(); g.lineWidth = lw * 0.8;
+    for (const n of range(Q.bal, fr, 0)) { if (((n * Q.bal) % Q.post + Q.post) % Q.post === 0) continue; L(pen(n * 7 + 1), pt(n * Q.bal, fr, rb), pt(n * Q.bal, fr, rt - 12)); }
+    g.restore();
+    for (const n of range(Q.post, fr, 0)) {
+      const x0 = n * Q.post, P = pen(n * 7 + 2);
+      for (const h of [rt, rt - 12, rb + 10, rb]) L(P, pt(x0, fr, h), pt(x0 + Q.post, fr, h));
+    }
+    for (const n of range(Q.post, fr, 0)) {
+      const x0 = n * Q.post, P = pen(n * 7 + 3), a = pt(x0 - 9, fr, 0), b = pt(x0 + 9, fr, rt + 14);
+      P.rect(a[0], b[1], b[0] - a[0], a[1] - b[1], F.bg);
+      const c = pt(x0, fr, rt + 28); P.circle(c[0], c[1], 12 * fr, F.bg);   // ball finial
+      L(P, pt(x0 - 13, fr, rt + 14), pt(x0 + 13, fr, rt + 14));
+    }
+    // the pavement: back edge, the long joint, the kerb edge (drawn slab by slab), cross joints (back row staggered)
+    for (const n of range(Q.slab, Q.fj, 0)) {
+      const x0 = n * Q.slab, P = pen(n * 7 + 4);
+      L(P, pt(x0, fr, 0), pt(x0 + Q.slab, fr, 0));
+      thin(0.8, () => { L(P, pt(x0, Q.fj, 0), pt(x0 + Q.slab, Q.fj, 0)); L(P, pt(x0 + Q.slab / 2, fr, 0), pt(x0 + Q.slab / 2, Q.fj, 0)); L(P, pt(x0, Q.fj, 0), pt(x0, Q.fk, 0)); });
+      L(P, pt(x0, Q.fk, 0), pt(x0 + Q.slab, Q.fk, 0));
+      const r = rng(seed + n * 131), k = r();   // a speck or a hairline crack on some slabs, for the close-ups
+      if (k < 0.3) thin(0.45, () => { const u = 0.2 + r() * 0.6, f = Q.fj + 0.015 + r() * 0.07, a = pt(x0 + u * Q.slab, f, 0); g.save(); g.lineWidth = lw * 0.6; P.curve([a, [a[0] + 9, a[1] - 2], [a[0] + 16, a[1] + 3], [a[0] + 26, a[1] + 1]]); g.restore(); });
+      else if (k < 0.55) thin(0.5, () => { const a = pt(x0 + (0.2 + r() * 0.6) * Q.slab, Q.fj + 0.02 + r() * 0.06, 0); g.fillStyle = F.ink; g.beginPath(); g.arc(a[0], a[1], lw * 0.6, 0, TAU); g.arc(a[0] + 7, a[1] + 2, lw * 0.45, 0, TAU); g.fill(); });
+    }
+    // the kerb: a narrow top, the face, the gutter line; stones every 240
+    for (const n of range(Q.kerb, Q.fk2, 60)) {
+      const x0 = n * Q.kerb + 60, P = pen(n * 7 + 5), x1 = x0 + Q.kerb;
+      L(P, pt(x0, Q.fk2, 0), pt(x1, Q.fk2, 0)); L(P, pt(x0, Q.fk2, -Q.kh), pt(x1, Q.fk2, -Q.kh));
+      thin(0.8, () => { L(P, pt(x0, Q.fk, 0), pt(x0, Q.fk2, 0)); L(P, pt(x0, Q.fk2, 0), pt(x0, Q.fk2, -Q.kh)); });
+      thin(0.35, () => L(P, pt(x0, Q.fk2 + 0.03, -Q.kh), pt(x1, Q.fk2 + 0.03, -Q.kh)));   // the gutter
+    }
+    // the lip: the front-row slab after the joint, lifted lh at the joint and tilting back to flush
+    let lip = null;
+    if (lipOn) {
+      const P = pen(99991), x0 = lipW, x1 = lipW + Q.slab, poly = (pts, a) => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); if (a) shade(g, a); };
+      const face = [pt(x0, Q.fj, 0), pt(x0, Q.fk, 0), pt(x0, Q.fk, lh), pt(x0, Q.fj, lh)], wedge = [pt(x0, Q.fk, 0), pt(x0, Q.fk, lh), pt(x1, Q.fk, 0)];
+      const top = [pt(x0, Q.fj, lh), pt(x0, Q.fk, lh), pt(x1, Q.fk, 0), pt(x1, Q.fj, 0)];
+      poly(face); g.fillStyle = F.bg; g.fill(); shade(g, 0.42); g.stroke();
+      poly(top); g.fillStyle = F.bg; g.fill(); g.stroke();
+      poly(wedge); g.fillStyle = F.bg; g.fill(); shade(g, 0.3); g.stroke();
+      thin(0.55, () => { g.save(); g.lineWidth = lw * 0.6; const a = pt(x0 + 14, Q.fj + 0.035, lh * 0.88); P.curve([a, [a[0] + 10, a[1] + 3], [a[0] + 18, a[1] - 1], [a[0] + 30, a[1] + 2], [a[0] + 37, a[1] + 7]]); g.restore(); });   // a hairline crack
+      thin(0.6, () => { g.fillStyle = F.ink; for (const [u, f, r0] of [[-5, 0.985, 0.7], [-9, 1.02, 0.5], [-4, 1.045, 0.55]]) { const a = pt(x0 + u, f, 0); g.beginPath(); g.arc(a[0], a[1], lw * r0, 0, TAU); g.fill(); } });   // grit at the step
+      const e = pt(x0, 1, lh), gr = pt(x0, 1, 0);
+      lip = { x: e[0], y: e[1], h: lh, ground: { x: gr[0], y: gr[1] }, wx: lipW, scroll: lipW - 960 };
+    }
+    const top = Y(fr, rt);
+    return { floorY: 930, anchors: { floor: { x: 960, y: 930 }, kerb: { x: 960, y: Y(Q.fk, 0) }, railing: { x: 960, y: top }, lip, vp: { x: 960, y: Q.vpy } } };
+  };
+  const pavePlace = epPlace('pavement', { back: pavementBack });
   const wardrobePlace = epPlace('wardrobe', { back: wardrobeBack, front: wardrobeFront, portrait: true });
   Object.assign(places, {
     museum: epPlace('museum', { back: museumBack, front: museumFront, portrait: true }),
     museumWing: epPlace('museumWing', { back: wingBack, front: wingFront }),
     museumHall: epPlace('museumHall', { back: hallBack }),
     home: epPlace('home', { back: homeBack }),
+    // below: place px of road drawn under the 1080 frame (default 400 when scale > 1, else 0), so a zoomed framing
+    // with the walking line mid-frame never runs off the place's bottom edge
+    pavement: function (g, opts) {
+      const o = Object.assign({}, opts || {}), k = o.scale || 1, below = o.below != null ? +o.below : (k > 1 ? 400 : 0);
+      if (!(below > 0) || o.clip === false) return pavePlace(g, o);
+      const x = o.x || 0, y = o.y || 0; g.save(); g.beginPath(); g.rect(x, y, 1920 * k, (1080 + below) * k); g.clip();
+      if (o.fill !== false) { g.fillStyle = col(o.bg, DEFAULTS.pavement.bg); g.fillRect(x, y, 1920 * k, (1080 + below) * k); }
+      const res = pavePlace(g, Object.assign({}, o, { clip: false, fill: false })); g.restore(); return res;
+    },
+    // §8: the wing (stage 3) and the cake display sag into the café. u 0 = museumWing({stage: 3}) + cakeDisplay(1380, 930,
+    // {dome: 1, sag: 1}); u 1 = cafe(). Anchors: counterTop {x, y, w}, bell, dome, cake, voucherSpots [2], fork, plate.
+    museumToCafe: function (g, opts) {
+      const o = Object.assign({}, opts || {}), u = cl01(o.u), k = o.scale || 1, x = o.x || 0, y = o.y || 0;
+      const res = places.museumWing(g, Object.assign({}, o, { stage: 3, cafe: u, pop: null, invite: u > 0 ? false : o.invite }));
+      if (u <= 0) PROPS.cakeDisplay(g, x + (o.cakeX || CAFE.cake) * k, y + 930 * k, k, { dome: o.dome == null ? 1 : o.dome, sag: o.sag == null ? 1 : o.sag, t: o.t, lw: o.lw != null ? o.lw : Math.max(1.15, 2.75 * k), fill: o.bg });
+      res.name = 'museumToCafe'; return res;
+    },
+    cafe: function (g, opts) { const res = places.museumToCafe(g, Object.assign({}, opts || {}, { u: 1 })); res.name = 'cafe'; return res; },
     wardrobe: wardrobePlace,
     // the 06:47 match cut: the wardrobe set framed close on SHOE_SPOT (same zoom as the museum hold), box open
     bedroomToday: function (g, opts) {

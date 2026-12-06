@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep01 Act 5</title>
+<!--
+  Brain Dose Ep01, ACT 5 (§16-19, the Museum of Someday, Tuesday, the end card). Owner: Look B. Built on Look's template.
+  Contract: canvas #c 1920x1080; window.draw('act5', t) with t on the EPISODE clock; window.CUES; window.READY.
+  Span: frames [f0, f1) of EP.act(5). Every narrated beat hangs on EP.say(section, phrase); §19 (no voice-over) is the
+  act's last 12 s: 4 s walk + 5 s pedestal + 3 s wordmark.
+  Shots: E1 the opening gallery track again > E2 the pull out: the gallery becomes the far wall of an enormous hall
+         > E3-E7 the new exhibits (notebook, ticket, THE CONVERSATION, the empty cases, a sign) > E8 the hall: track past
+         the tiny guard (hat 5 deg) > E9 hold on the pristine shoes (2.4x) > E10 match cut: the bedroom, same pixels; the
+         lid drops shut, the cut on the snap > G1 the 00:18 wardrobe master (box shut, no guard): Sam opens the box > G2 insert:
+         the hand closes on the pair > G1 he carries it to the bench, sits, laces > G3 insert: the laces > G1 stands, goes
+         > F1 street: the walk, the first scuff > F2 match cut: the empty velvet pedestal; the guard fixes his hat, looks
+         > F3 the wordmark on paper.
+  Kits (read-only): POPW (World), POPP (Characters), BDR (Look). Stand-ins: EP.standin (none in a delivery part).
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="vo_timing.js"></script>
+<script src="ep01_common.js"></script>
+<script>
+'use strict';
+const ACT_N = 5;
+const A = EP.act(ACT_N), { fl12, fl24, q12, q24, clamp, lerp, smooth, easeOut, easeIn, say, sec } = EP;
+POPW.setPalette('editorial');
+const BT = BDR.T, INK = BT.ink, TAU = Math.PI * 2, E01 = POPW.EP01;
+const dr = (t, t0) => Math.floor((t - t0) * 12 + 1e-6);   // drawings (on 2s) since t0
+const P = v => !v ? null : Array.isArray(v) ? { x: v[0], y: v[1] } : v;
+function fill(g, c) { g.fillStyle = c; g.fillRect(0, 0, 1920, 1080); }
+function withCam(g, cam, fn) { g.save(); g.translate(cam.x, cam.y); g.scale(cam.scale, cam.scale); const r = fn(); g.restore(); return r; }
+let PC = null; const probeCtx = () => PC || (PC = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d'));
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word
+const w0 = (n, p, k) => say(n, p, k).t0, w1 = (n, p, k) => say(n, p, k).t1;
+const B = {
+  welcome: w0(16, 'Welcome back'), added: w0(16, 'added a few'), notebook: w0(16, 'A notebook'), ticket: w0(16, 'A ticket'),
+  conversation: w0(16, 'A conversation'), some: w0(16, 'Some exhibits'), signs: w0(16, 'Just little signs'), end16: sec(16).t1,
+  s17: sec(17).t0, admission: w0(17, 'Admission is free'), rule: w0(17, 'one rule'), noTouch: w0(17, 'please do not touch'),
+  shoesNever: w0(17, 'The shoes were never'), deciding: w0(17, 'Sam was deciding'), counted: w1(17, 'counted'), end17: sec(17).t1,
+  s18: sec(18).t0, tuesday: w0(18, 'Its Tuesday'), nothing: w0(18, 'Nothing is being'), weather: w0(18, 'The weather'),
+  somewhere: w0(18, 'Sam has somewhere'), yellow: w0(18, 'The yellow shoes'), stillThere: w0(18, 'still there'), end18: sec(18).t1,
+};
+B.s19 = q12(A.t1 - 12);                       // §19: the act's last 12 s (acts.json: §18 + the lacing gap + 12 s)
+B.ped = B.s19 + 4, B.mark = q12(A.t1 - 3);   // 4 s walk, 5 s pedestal, 3 s wordmark
+B.pull = q12(B.added);                         // the pull out starts on "We've added..."
+B.pullN = 18;                                  // drawings (on 2s)
+B.snap = q24(B.counted);                       // the lid lands as "...counted." ends
+B.fall = B.snap - 5 / 24;                      // POPW.boxSnap {settle}: 5 drawings down on 1s, impact, bounce, settle, shut
+B.cutG = B.snap + 8 / 24;                      // cut on the snap to the 07:05 master (as the 00:48 snap)
+// §18: the action starts under the narration; the tail (~9 s, foley only) is the sitting, the laces, the standing, the exit
+B.look = q12(B.tuesday + 0.25);
+B.walkIn = q12(B.nothing + 0.1);
+B.reach = q12(B.weather);
+B.lid0 = q12(B.weather + 0.75), B.lidN = 6;
+B.peer = q12(B.somewhere + 0.3);
+B.insH = q12(B.yellow - 0.17);                 // G2: the hand closes on the pair on "still there"
+B.touch = q12(B.stillThere);
+B.lift = q12(Math.max(B.end18, B.touch + 0.75));   // the pair comes up as the sentence ends (main: the action starts under the line)
+B.carry = B.lift + 0.67, B.carryN = 8;         // 8 walk drawings to the bench
+B.sit = B.carry + B.carryN / 12;
+B.shoesOn = B.sit + 0.5;
+// the laces, both shoes: foot-relative hand keys on sit_lace (its arms aim at a foot: ft 'B' | 'F', fo offset), on 2s.
+// Per shoe: pinch the ends, pull them up, cross, the loop, pull tight (a small nod); then the hands go to the other
+// shoe, the same again, and a pat on both. [drawings, aF fo, aB fo, hand shape, head tilt, laces: 1 held | 2 taut]
+const LACE_SHOE = [[4, [.18, -.42], [.06, -.52], 'grip', 30, 1], [3, [.30, -.80], [-.12, -.80], 'fist', 27, 2], [4, [.12, -.60], [.14, -.58], 'grip', 31, 1],
+  [3, [.24, -.70], [.02, -.56], 'grip', 30, 1], [5, [.52, -.86], [-.26, -.86], 'fist', 24, 2]];
+const LACE_SEQ = (() => {
+  const q = [], add = (n, ft, aF, aB, s, tilt, held, tied, ftB) => q.push({ n, ft, ftB: ftB || ft, aF, aB, s, tilt, held, tied: Object.assign({}, tied) });
+  for (const k of LACE_SHOE) add(k[0], 'B', k[1], k[2], k[3], k[4], k[5], {});
+  add(3, 'F', [.30, -.75], [.02, -.75], 'open', 26, 0, { B: 1 });                 // over to the other shoe
+  for (const k of LACE_SHOE) add(k[0], 'F', k[1], k[2], k[3], k[4] - 2, k[5], { B: 1 });
+  add(4, 'F', [.24, -.50], [.20, -.50], 'relax', 20, 0, { B: 1, F: 1 }, 'B');     // a hand on each shoe: done
+  let d = 0; for (const k of q) { k.d0 = d; d += k.n; }
+  q.total = d; return q;
+})();
+B.lace0 = q12(B.shoesOn + 0.25);
+B.laceEnd = B.lace0 + LACE_SEQ.total / 12;
+B.insL = B.lace0 + LACE_SEQ[0].n / 12;         // G3: cut in on the first pull (on the action)
+B.insLOut = B.laceEnd;                         // back to the wide on the pat
+B.stand = B.laceEnd + 0.33;
+B.exit = B.s19 - 1.5;                          // he is out of frame right just before §19 (no empty room)
+B.glance = Math.max(B.stand + 0.5, B.exit - 0.83);
+B.toe = B.s19 + 2.5;                           // the toe catches the paving lip: the first scuff
+
+// ------------------------------------------------------------------ shots (cuts), in order
+const SHOTS = [
+  { id: 'E1', t0: A.t0, what: 'the opening gallery track again (museum, 1.35x, trucking right)' },
+  { id: 'E2', t0: B.pull, what: 'the pull out, stepped on 2s: the gallery becomes the far wall of an enormous echoing hall' },
+  { id: 'E3', t0: q12(B.notebook - 0.08), what: 'exhibit: a blank notebook' },
+  { id: 'E4', t0: q12(B.ticket - 0.08), what: 'exhibit: the unbooked trip (illustrative mock ticket)' },
+  { id: 'E5', t0: q12(B.conversation - 0.08), what: 'exhibit: two empty seats, THE CONVERSATION' },
+  { id: 'E6', t0: q12(B.some - 0.08), what: 'the hobby supplies, then cases with nothing in them' },
+  { id: 'E7', t0: q12(B.signs - 0.08), what: 'an empty case: only its little sign' },
+  { id: 'E8', t0: q12((B.end16 + B.s17) / 2), what: 'the hall: track past the tiny guard, dwarfed; hat 5 deg crooked' },
+  { id: 'E9', t0: q12(B.shoesNever - 0.08), what: 'hold on the pristine yellow shoes (2.4x on SHOE_SPOT)' },
+  { id: 'E10', t0: q12(B.deciding - 0.08), what: 'match cut: the bedroom today, same pixels, box open; the lid drops shut' },
+  { id: 'G1', t0: B.cutG, what: 'the 00:18 wardrobe master (box shut, no guard): Sam opens the box' },
+  { id: 'G2', t0: B.insH, what: 'insert (2.6x): the hand closes on the pair' },
+  { id: 'G1b', t0: B.lift, what: 'master: he lifts the pair, carries it to the bench, sits, puts them on' },
+  { id: 'G3', t0: B.insL, what: 'insert: the laces' },
+  { id: 'G1c', t0: B.insLOut, what: 'master: he stands, glances at the battered pair, goes out right' },
+  { id: 'F1', t0: B.s19, what: 'street: the yellow shoes walking; one toe picks up a tiny scuff' },
+  { id: 'F2', t0: B.ped, what: 'match cut: the empty velvet pedestal; the guard fixes his hat, looks at the vacancy, holds' },
+  { id: 'F3', t0: B.mark, what: 'the Brain Dose wordmark on paper (cut in, no animation)' },
+];
+const SH = {}; SHOTS.forEach(s => SH[s.id] = s);
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ E1: the gallery track, as at 00:00 (EP01.html TRACK)
+const TRACK = { z: 1.35, cy: 640, cx0: 470, cx1: 1290, ease: 2.0 };
+const TRACK_T1 = fl12(EP.W('M2', 'pair').t0);               // the pilot's track length: same speed here
+function trackCx(u) {   // u = s since the track starts
+  const e = TRACK.ease, v = (TRACK.cx1 - TRACK.cx0) / (TRACK_T1 - e / 2);
+  return TRACK.cx0 + (u < e ? v * u * u / (2 * e) : v * (u - e / 2));
+}
+const trackCam = cx => ({ pan: cx - 960, x: 960 - 960 * TRACK.z, y: 540 - TRACK.cy * TRACK.z, scale: TRACK.z });
+function gallery(g, t, cx) { const P = POPW.museum(g, Object.assign({ t: fl12(t), lw: 2.75 * TRACK.z }, trackCam(cx))); P.front(); return P; }
+function shotE1(t, g) { gallery(g, t, trackCx(fl24(t) - A.t0)); }   // the camera on 1s, as the pilot's (a declared window)
+
+// ------------------------------------------------------------------ the hall (World's museumHall): the gallery is its far wall
+const HALL = { f: 900, cx: 960, hz: 520, camH: 300, half: 1600, spring: 1800, zFar: 12000 };
+const FW = (() => { const k = HALL.f / HALL.zFar, x0 = HALL.cx - HALL.half * k, y1 = HALL.hz + HALL.camH * k, y0 = HALL.hz - (HALL.spring - HALL.camH) * k; return { x: x0, y: y0, w: 2 * HALL.half * k, h: y1 - y0 }; })();
+let GBUF = null;   // the gallery at the moment the pull starts (the far wall from then on)
+function galleryBuf() {
+  if (!GBUF) {
+    GBUF = Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 });
+    const q = GBUF.getContext('2d'); q.fillStyle = BT.forest; q.fillRect(0, 0, 1920, 1080);
+    gallery(q, B.pull, trackCx(B.pull - A.t0));
+  }
+  return GBUF;
+}
+function hall(g, t, cam, o) {   // cam in set px; returns the hall's anchors (in device px through the cam)
+  o = o || {};
+  fill(g, BT.forest);
+  return withCam(g, cam, () => {
+    const H = POPW.museumHall(g, Object.assign({ t: fl12(t), shoes: false, lw: 2.75 }, o));
+    g.drawImage(galleryBuf(), FW.x, FW.y, FW.w, FW.h);
+    g.save(); g.strokeStyle = BT.white; g.lineWidth = 2.75 / Math.max(1, cam.scale) * 0.8; g.strokeRect(FW.x, FW.y, FW.w, FW.h); g.restore();
+    return H.anchors || H;
+  });
+}
+let HA = null; const hallAnchors = () => HA || (HA = (() => { const H = POPW.museumHall(probeCtx(), { shoes: false }); return H.anchors || H; })());
+const camOn = (px, py, z) => { const f = POPW.frameOn(px, py, z); return { x: f.x, y: f.y, scale: z }; };
+// E2: the pull out (on 2s): log zoom from the far wall filling the frame to the hall wide
+function camPull(t) {
+  const d = clamp(dr(t, B.pull), 0, B.pullN), u = easeOut(d / B.pullN);
+  const z0 = 1920 / FW.w, z = Math.exp(lerp(Math.log(z0), 0, u));
+  const fx = FW.x + FW.w / 2, fy = FW.y + FW.h / 2;              // the far wall's centre
+  const sx = 960, sy = lerp(540, fy, u);                          // where it sits on screen
+  return { x: sx - fx * z, y: sy - fy * z, scale: z };
+}
+function shotE2(t, g) { if (dr(t, B.pull) <= 0) { g.drawImage(galleryBuf(), 0, 0); return; } hall(g, t, camPull(t)); }
+// E3-E7: the exhibits, close (cuts on their words)
+function exhibitCam(name, k, z, dy) { const e = hallAnchors().exhibits.filter(x => x.name === name)[k || 0]; return camOn(e.item.x, (e.item.y + e.plaque.y) / 2 + (dy || 0), z); }
+function shotE3(t, g) { hall(g, t, exhibitCam('notebook', 0, 3.2, 10)); }
+function shotE4(t, g) { hall(g, t, exhibitCam('ticket', 0, 4.0, 6)); }
+function shotE5(t, g) { hall(g, t, exhibitCam('conversation', 0, 6.2, 2)); }
+// the cases along the wall, side on (the hall's panels, line art in the place ink); plaques are World's (HALL_EX)
+const ROW = [
+  { x: 470, plaque: { title: 'A Hobby', line: 'Supplies, still sealed' }, contents: (g, lw) => POPW.hobbySupplies(g, 0, 0, 0.9, { lw }) },
+  { x: 960, plaque: { title: 'Someday', line: 'Details to follow' } },
+  { x: 1450, plaque: { title: 'Later', line: 'When there is time' } },
+];
+function caseRow(g, t, cam) {
+  fill(g, BT.forest);
+  withCam(g, cam, () => {
+    g.save(); g.strokeStyle = BT.white; g.lineWidth = 2.75; g.globalAlpha = 0.9;
+    for (const y of [905, 935]) { g.beginPath(); g.moveTo(-200, y); g.lineTo(2120, y); g.stroke(); }   // skirting
+    g.globalAlpha = 0.5; for (const x of [215, 715, 1205, 1705]) { g.strokeRect(x - 10, 120, 20, 785); }  // pilasters
+    g.beginPath(); g.moveTo(-200, 160); g.lineTo(2120, 160); g.stroke(); g.restore();
+    for (const r of ROW) POPW.vitrine(g, r.x, 935, 1.25, { h: 300, glass: 1, cushion: !r.contents, dent: false, contents: r.contents, plaque: r.plaque, lw: 2.75 });
+  });
+}
+function shotE6(t, g) { caseRow(g, t, { x: 0, y: 0, scale: 1 }); }
+function shotE7(t, g) { caseRow(g, t, camOn(960, 690, 2.6)); }
+
+// E8: the hall wide, a lateral track past the tiny guard (World's cam.x with parallax is coming; a flat truck until then)
+function guardHall(g, t, anchors, o) {
+  const ga = anchors.guard, touch = t >= q12(B.noTouch) && t < q12(B.noTouch) + 1.5;
+  const mod = touch ? { aF: { h: [0.3, -0.62], s: 'point', b: 1, r: -95, z: 'front' }, expr: 'deadpan' } : undefined;
+  POPP.figure(g, 'guard', Object.assign({ x: ga.x, y: ga.y, scale: EP.S * ga.scale, facing: -1, pose: 'guard_stand', t, hatTilt: 5, mod, follow: false }, o || {}));
+}
+function camE8(t) {
+  const t0 = SH.E8.t0, t1 = SH.E9.t0, u = clamp((fl12(t) - t0) / (t1 - t0), 0, 1), z = 1.25;
+  const ga = hallAnchors().guard, px = lerp(ga.x + 300, ga.x - 260, smooth(u));
+  return camOn(px, 560, z);
+}
+function shotE8(t, g) {
+  const cam = camE8(t);
+  hall(g, t, cam);
+  withCam(g, cam, () => guardHall(g, t, hallAnchors()));
+}
+// E9: hold on the pristine shoes, framed on SHOE_SPOT at MATCH_ZOOM (the bedroom frames the same point at the same zoom)
+const MATCH = camOn(E01.SHOE_SPOT.x, E01.SHOE_SPOT.y, E01.MATCH_ZOOM);
+const BLANK = { bottle: { title: '', line: '' }, notebook: { title: '', line: '' } };
+function shotE9(t, g) { const M = POPW.museum(g, { x: MATCH.x, y: MATCH.y, scale: MATCH.scale, lw: 2.75 * 1.25, plaqueText: BLANK, t: fl12(t) }); M.front(); }
+// E10: the bedroom today, box open; the lid drops shut on its own, quiet, matter-of-fact (a soft snap), as "...counted." ends
+function shotE10(t, g) {
+  const snap = t >= B.fall ? POPW.boxSnap(t - B.fall, { settle: true }) : null;
+  const R = POPW.bedroomToday(g, { box: snap ? snap.box : 'open', boxImpact: snap ? snap.impact : false, contents: 'shoes', battered: 'resting', t: fl12(t) });
+  if (R.front) R.front();
+}
+
+// ------------------------------------------------------------------ G: the 07:05 wardrobe master (= the 00:18 composition; box shut; no guard)
+const S = EP.S, WA = EP.WA, SEAT = { x: WA.seat.x - 120, y: WA.seat.y, floor: 930 };   // the laced foot clears the resting battered pair
+const REACH_X = 1377;                                   // reach_shoes drawing 2 puts his hand on the shut lid's front from here
+const STRIDE = POPP.stride('sam', 'walk', S);
+const lidAt = t => t < B.lid0 ? 0 : clamp((dr(t, B.lid0) + 1) / B.lidN, 0, 1);
+const HAND_LID = [[0.98, 0.32], [0.97, 0.24], [0.95, 0.12], [0.93, 0.02], [0.9, -0.08], [0.88, -0.14], [0.86, -0.18]];
+function samG(t) {   // -> figure opts (x, y, pose ...) in master set px
+  const base = { y: 930, scale: S, follow: false };
+  if (t < B.walkIn) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'stand_v2', t: t - SH.G1.t0, shoes: 'socks',
+    mod: t >= B.look ? { head: { tilt: 10 }, expr: 'calm' } : undefined });
+  if (t < B.reach) {   // a few steps to the dresser
+    const d = dr(t, B.walkIn), n = Math.ceil((WA.mark.x - REACH_X) / STRIDE), k = Math.min(d, n);
+    if (d < n) return Object.assign(base, { x: WA.mark.x - (WA.mark.x - REACH_X) * (k / n), facing: -1, pose: 'walk', drawing: d % 8, shoes: 'socks' });
+    return Object.assign(base, { x: REACH_X, facing: -1, pose: 'stand_v2', drawing: 0, shoes: 'socks', mod: { head: { tilt: 12 }, expr: 'calm' } });
+  }
+  if (t < B.lift) {   // the hand on the lid; it opens; he looks in
+    const L = lidAt(t), hi = Math.round(L * (HAND_LID.length - 1)), h = HAND_LID[hi];
+    const peer = t >= B.peer;
+    return Object.assign(base, { x: REACH_X, facing: -1, pose: 'reach_shoes', drawing: 2, shoes: 'socks',
+      mod: { aF: { h: peer ? [0.62, 0.62] : h, s: peer ? 'relax' : 'grip' }, expr: peer ? 'calm' : 'calm', head: { tilt: peer ? 22 : 18 } } });
+  }
+  if (t < B.carry) return Object.assign(base, { x: REACH_X - 60, facing: -1, pose: 'lift_pair', drawing: 0, shoes: 'socks', carry: true });
+  if (t < B.sit) {   // turns, carries the pair to the bench
+    const d = dr(t, B.carry), u = clamp(d / B.carryN, 0, 1);
+    return Object.assign(base, { x: lerp(REACH_X - 20, SEAT.x - 10, u), facing: 1, pose: 'walk', drawing: d % 8, shoes: 'socks', carry: true,
+      mod: { aF: { h: [0.42, 0.3], s: 'grip' }, aB: { h: [0.34, 0.36], s: 'grip' } } });
+  }
+  if (t < B.stand) {   // sits; the shoes go on; the laces, both shoes; a pat
+    const on = t >= B.shoesOn, o = Object.assign(base, { seat: SEAT, facing: 1, pose: 'sit_lace', shoes: on ? 'yellow' : 'socks', floorPair: !on });
+    if (t < B.lace0) { o.t = t - B.sit; if (on) o.laces = { held: null, tied: {} }; return o; }
+    const d = dr(t, B.lace0); let k = LACE_SEQ[LACE_SEQ.length - 1];
+    for (const x of LACE_SEQ) if (d >= x.d0) k = x;
+    o.drawing = 0;
+    o.mod = { head: { tilt: k.tilt }, aF: { ft: k.ft, fo: k.aF, s: k.s }, aB: { ft: k.ftB, fo: k.aB, s: k.s } };
+    o.laces = { held: k.held ? k.ft : null, taut: k.held === 2, tied: k.tied };
+    return o;
+  }
+  if (t < B.exit) return Object.assign(base, { x: SEAT.x + 20, facing: 1, pose: 'stand_v2', t: t - B.stand, shoes: 'yellow',
+    mod: t >= B.glance ? { head: { tilt: 24 }, expr: 'calm' } : { expr: 'calm' } });
+  const d = dr(t, B.exit);
+  return Object.assign(base, { x: SEAT.x + 20 + d * STRIDE, facing: 1, pose: 'stroll', drawing: d % 8, shoes: 'yellow' });
+}
+function wardrobeMaster(g, t, cam) {
+  cam = cam || { x: 0, y: 0, scale: 1 };
+  const k = cam.scale, L = lidAt(t), lifted = t >= B.lift;
+  const Wd = POPW.wardrobe(g, { x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, box: L <= 0 ? 'closed' : L, contents: lifted ? 'empty' : 'shoes', battered: 'resting', t: fl12(t) });
+  const o = samG(t), map = p => ({ x: cam.x + p.x * k, y: cam.y + p.y * k });
+  const fo = Object.assign({}, o, { scale: o.scale * k });
+  delete fo.carry; delete fo.floorPair; delete fo.laces;
+  if (o.seat) { fo.seat = { x: cam.x + o.seat.x * k, y: cam.y + o.seat.y * k, floor: cam.y + o.seat.floor * k }; fo.y = fo.seat.floor; }   // y too: it is the floor
+  else { const m = map({ x: o.x, y: o.y }); fo.x = m.x; fo.y = m.y; }
+  if (o.floorPair) POPW.shoes(g, cam.x + (SEAT.x + 96) * k, cam.y + 930 * k, S * E01.SAM_SHOE * k, { pose: 'display', lw: 2.75 * k });
+  const info = POPP.figure(g, 'sam', fo);
+  if (o.laces) lacesDraw(g, info, o.laces, S * k, cam.y + 930 * k);
+  if (o.carry) { const hF = P(info.handF), hB = P(info.handB); POPW.shoes(g, (hF.x + hB.x) / 2, Math.max(hF.y, hB.y) + 24 * k, S * E01.SAM_SHOE * k, { pose: 'display', lw: 2.75 * k }); }
+  if (Wd.front) Wd.front();
+  return Wd;
+}
+// the yellow pair's laces while they go on (ink, as on the display pair): loose ends on the floor, held to the hands,
+// then a bow. Staging until World's laces states land (the ask is in).
+function lacesDraw(g, info, L, s, floorY) {
+  const lw = 2.4 * s / S * (s > 2 ? 0.9 : 1);
+  g.save(); g.strokeStyle = INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = lw;
+  for (const ft of ['B', 'F']) {
+    const f = P(info['foot' + ft]), toe = P(info['toe' + ft]); if (!f || !toe) continue;
+    const len = Math.hypot(toe.x - f.x, toe.y - f.y), ins = { x: lerp(f.x, toe.x, 0.42), y: lerp(f.y, toe.y, 0.42) - 0.16 * len };
+    if (L.tied[ft]) {   // the bow: two loops and two short tails
+      for (const sg of [-1, 1]) { g.beginPath(); g.ellipse(ins.x + sg * 0.1 * len, ins.y - 0.05 * len, 0.1 * len, 0.05 * len, sg * -0.5, 0, TAU); g.stroke(); }
+      g.beginPath(); g.moveTo(ins.x, ins.y); g.quadraticCurveTo(ins.x - 0.06 * len, ins.y + 0.1 * len, ins.x - 0.14 * len, ins.y + 0.13 * len);
+      g.moveTo(ins.x, ins.y); g.quadraticCurveTo(ins.x + 0.08 * len, ins.y + 0.1 * len, ins.x + 0.15 * len, ins.y + 0.12 * len); g.stroke();
+    } else if (L.held === ft) {   // to the fingers: a sag while held, straight when pulled
+      for (const hk of ['handF', 'handB']) { const h = P(info[hk]); if (!h) continue;
+        const mx = (ins.x + h.x) / 2, my = (ins.y + h.y) / 2 + (L.taut ? 0 : 0.18 * len);
+        g.beginPath(); g.moveTo(ins.x, ins.y); g.quadraticCurveTo(mx, my, h.x, h.y); g.stroke(); }
+    } else {   // loose: the two ends lying on the floor beside the shoe
+      for (const sg of [-1, 1]) { g.beginPath(); g.moveTo(ins.x, ins.y);
+        g.quadraticCurveTo(ins.x + sg * 0.22 * len, ins.y + 0.2 * len, ins.x + sg * 0.3 * len + 0.12 * len, floorY - lw);
+        g.lineTo(ins.x + sg * 0.3 * len + 0.3 * len, floorY - lw); g.stroke(); }
+    }
+  }
+  g.restore();
+}
+function shotG1(t, g) { wardrobeMaster(g, t); }
+// G2: the insert (2.6x, the 00:26 framing): this time the hand arrives and closes on the pair
+const INS_H = POPW.frameOn(990, 645, 2.6);
+function shotG2(t, g) {
+  const k = INS_H.scale, cam = { x: INS_H.x, y: INS_H.y, scale: k };
+  const Wd = POPW.wardrobe(g, { x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, box: 1, contents: 'shoes', battered: 'resting', t: fl12(t) });
+  const touch = t >= B.touch, d = dr(t, B.insH);
+  const h = touch ? [0.9, 0.36] : d < 3 ? [0.6, 0.5] : [0.7, 0.3];   // solved on the probe: [0.9, 0.4] = the hand on the near shoe
+  POPP.figure(g, 'sam', { x: cam.x + REACH_X * k, y: cam.y + 930 * k, scale: S * k, facing: -1, pose: 'reach_shoes', drawing: 2, shoes: 'socks', follow: false,
+    mod: { aF: { h, s: touch ? 'grip' : 'open' }, head: { tilt: 22 } } });
+  if (Wd.front) Wd.front();
+}
+// G3: the laces (a close on his feet at the bench)
+function shotG3(t, g) { const f = POPW.frameOn(SEAT.x + 170, 885, 3.0); wardrobeMaster(g, t, { x: f.x, y: f.y, scale: 3.0 }); }
+
+// ------------------------------------------------------------------ F1: the street (World's street is coming: a stand-in pavement until then)
+const F1 = { scale: S * 2.2, footY: 540, x: 560 };   // x: the caught toe lands where F2's cushion keeps the guard in frame
+function shotF1(t, g) {
+  const d = dr(t, B.s19), st = POPP.stride('sam', 'stroll', F1.scale), scroll = d * st;
+  fill(g, BT.slate);
+  // stand-in pavement: kerb line, flags scrolling left, a paving lip where the toe catches
+  g.fillStyle = BT.cream; g.fillRect(0, F1.footY, 1920, 1080 - F1.footY);
+  g.strokeStyle = INK; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(0, F1.footY); g.lineTo(1920, F1.footY); g.stroke();
+  for (let x = -((scroll % 420) + 420); x < 2200; x += 420) { g.beginPath(); g.moveTo(x, F1.footY); g.lineTo(x - 160, 1080); g.stroke(); }
+  EP.standin(g, 'street (World ask 9)', 1700, 40, 180, 90);
+  const caught = t >= B.toe, hitch = caught && t < B.toe + 2 / 12;
+  POPP.figure(g, 'sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: caught ? 'scuffed' : 'yellow',
+    scuff: caught ? 1 + (d % 2) : 0, follow: false, mod: hitch ? { lF: { a: -14 } } : undefined });
+}
+// F2: the empty velvet pedestal (07:27): POPW.museum {shoes: false, shoeGlass: 0}; the guard fixes his hat from 5 deg, looks at the vacancy, holds
+let F2C = null;
+function f2Cam() {   // the empty cushion where the scuffed toe was on F1's last frame (zoom 1.3: the guard in frame)
+  if (F2C) return F2C;
+  const tl = B.ped - 1 / 24, d = dr(tl, B.s19);
+  const r = EP.probe('sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: 'scuffed', follow: false });
+  const toe = P(r.toeF), z = 1.3, spot = { x: E01.SHOE_SPOT.x + 34, y: E01.SHOE_SPOT.y - 8 };
+  return (F2C = { x: toe.x - spot.x * z, y: toe.y - spot.y * z, scale: z, toe });
+}
+function shotF2(t, g) {
+  const cam = f2Cam(), M = POPW.museum(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: 2.75 * cam.scale, shoes: false, shoeGlass: 0, t: fl12(t) });
+  const ga = M.anchors.guard, u = t - B.ped, fix0 = 0.33, fixLen = EP.poseLen('hat_fix_v2') / 24;
+  let o;
+  if (u < fix0) o = { pose: 'guard_stand', drawing: 0, hatTilt: 5 };
+  else if (u < fix0 + fixLen) o = { pose: 'hat_fix_v2', t: u - fix0 };
+  else o = { pose: 'guard_stand', drawing: 0, hatTilt: 0, mod: { head: { tilt: -4 }, expr: 'wistful' } };   // looks at the vacancy, holds
+  POPP.figure(g, 'guard', Object.assign({ x: ga.x, y: ga.y, scale: S * ga.scale, facing: -1, follow: false }, o));
+  M.front();
+}
+// F3: the wordmark: small, centred on paper, cut in, no animation (BDR.wordmark, 72 px)
+function shotF3(t, g) { fill(g, BT.paper); BDR.wordmark(g, 960, 540, 72, { align: 'center' }); }
+
+// ------------------------------------------------------------------ the act
+const DRAW = { E1: shotE1, E2: shotE2, E3: shotE3, E4: shotE4, E5: shotE5, E6: shotE6, E7: shotE7, E8: shotE8, E9: shotE9, E10: shotE10,
+  G1: shotG1, G2: shotG2, G1b: shotG1, G3: shotG3, G1c: shotG1, F1: shotF1, F2: shotF2, F3: shotF3 };
+function drawAct(t, g) {
+  const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;
+  DRAW[shotAt(t).id](t, g);
+}
+
+// ------------------------------------------------------------------ cues for Sound (design/cues_act5.json)
+function buildCues() {
+  const C = EP.cueSheet({ act: ACT_N });
+  for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
+  C.window1s('gallery track (camera on 1s, as the 00:00 track)', A.t0, B.pull);
+  C.window1s('lid snap (box snap on 1s)', B.fall, B.cutG);
+  C.onesOf('hat_fix_v2', B.ped + 0.33, 'guard hat fix');
+  C.cue('track', A.t0, 'camera', 'the opening gallery track repeats (same speed)');
+  C.cue('pull', B.pull, 'music', 'the pull out reveals the enormous echoing hall: music grows sparse, room reverb opens up');
+  C.cue('ex.notebook', SH.E3.t0, 'sync', 'a blank notebook');
+  C.cue('ex.ticket', SH.E4.t0, 'sync', 'the illustrative mock ticket');
+  C.cue('ex.conversation', SH.E5.t0, 'sync', 'two empty chairs, THE CONVERSATION');
+  C.cue('ex.empty', SH.E6.t0, 'sync', 'the hobby supplies, then cases with nothing in them');
+  C.cue('ex.sign', SH.E7.t0, 'sync', 'an empty case: just its little sign');
+  C.cue('guard.track', SH.E8.t0, 'camera', 'track past the tiny guard (hat 5 deg); footsteps echo far off; no sad score');
+  C.cue('guard.finger', q12(B.noTouch), 'sync', 'the guard raises one finger on "please do not touch"');
+  C.cue('shoes.hold', SH.E9.t0, 'sync', 'hold on the pristine shoes');
+  C.cue('match.bedroom', SH.E10.t0, 'cut', 'match cut museum > bedroom (same pixels): room tone replaces the hall');
+  C.cue('lid.fall', B.fall, 'foley', 'the lid drops on its own (quiet, matter-of-fact)');
+  C.cue('lid.snap', B.snap, 'foley', 'soft lid snap (rhymes with the 00:48 snap), lands as "counted" ends');
+  C.cue('tuesday.look', B.look, 'sync', 'Sam looks at the box');
+  C.cue('tuesday.steps', B.walkIn, 'foley', 'three sock steps on the floor');
+  C.cue('lid.open', B.lid0, 'foley', 'he lifts the lid (cardboard, a tissue rustle)');
+  C.cue('hand.touch', B.touch, 'foley', 'the hand closes on the pair (the first touch): tissue, leather');
+  C.cue('lift', B.lift, 'foley', 'he lifts the pair out (box rustle)');
+  C.cue('carry', B.carry, 'foley', 'steps to the bench');
+  C.cue('sit', B.sit, 'foley', 'he sits on the bench (soft creak)');
+  C.cue('shoes.on', B.shoesOn, 'foley', 'the shoes go on (heel in, leather)');
+  C.cue('laces', B.lace0, 'foley', 'the laces, both shoes, unhurried: pinch, pull, cross, loop, pull tight; then the other shoe', { dur: +(B.laceEnd - B.lace0).toFixed(3) });
+  LACE_SEQ.forEach((k, i) => { const t = B.lace0 + k.d0 / 12;
+    if (k.held === 2) C.cue('lace.pull.' + k.ft + i, t, 'foley', 'a lace pull (' + (k.ft === 'B' ? 'first' : 'second') + ' shoe)');
+    if (k.aF[1] === -0.86) C.cue('lace.tight.' + k.ft, t, 'foley', 'pulled tight: the bow (' + (k.ft === 'B' ? 'first' : 'second') + ' shoe)'); });
+  C.cue('lace.pat', B.lace0 + LACE_SEQ[LACE_SEQ.length - 1].d0 / 12, 'foley', 'a hand on each shoe: done');
+  C.cue('stand', B.stand, 'foley', 'he stands (bench creak)');
+  C.cue('glance', B.glance, 'sync', 'a glance at the battered pair');
+  C.cue('exit', B.exit, 'foley', 'steps out of frame right; room ambience');
+  C.cue('street', B.s19, 'foley', 'street ambience; footsteps in the yellow shoes (no voice-over)');
+  C.cue('scuff', B.toe, 'foley', 'the toe catches the paving lip: a tiny scuff');
+  C.cue('pedestal', B.ped, 'cut', 'match cut from the scuffed toe to the empty velvet pedestal: the museum hush');
+  C.cue('hatfix', B.ped + 0.33, 'foley', 'the guard adjusts his hat (cloth, a click of the peak)');
+  C.cue('vacancy.hold', B.ped + 2, 'sync', 'hold the empty pedestal (3 s)');
+  C.cue('wordmark', B.mark, 'music', 'the wordmark cuts in; one soft closing note');
+  return C.export();
+}
+
+window.T = { start: A.t0, end: A.t1, B }; window.SHOTS = SHOTS;
+EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues });
+</script>
+</body>
+</html>

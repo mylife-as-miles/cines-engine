@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>World Ep01 sheet</title>
+<!-- World: contact sheet for the Episode 01 additions (§3-4, §7-8, §12-14, §15-19) in POPW. Render:
+     node ../../../../pop-test/tools/shoot.js sheet_ep01.html sheet_ep01.png 1920 1710 600 -->
+<style>html,body{margin:0;background:#1B1820}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1710"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script>
+(async () => {
+  POPW.setPalette('editorial'); POPP.setPalette('editorial'); await POPW.loadEp01Fonts(); await document.fonts.ready;
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  g.fillStyle = '#E9E2D2'; g.fillRect(0, 0, 1920, 1710);
+  const cell = (x, y, w, h, fill, fn) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); if (fill) { g.fillStyle = fill; g.fillRect(x, y, w, h); } fn(); g.restore(); g.save(); g.strokeStyle = '#1B1820'; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, w - 2, h - 2); g.restore(); };
+  const F = POPW.C.bottle, S = '#5F7FA0', CR = '#F6EEDC';
+  // row 1: §3-4 and §6
+  cell(0, 0, 480, 360, null, () => POPW.dinnerTop(g, 240, 180, 0.5, { variant: 'plain', bottle: 'corked', t: 0.2 }));
+  cell(480, 0, 480, 360, null, () => POPW.dinnerTop(g, 720, 180, 0.5, { variant: 'nicer', bottle: 'corked', cushion: 0.3, t: 0.4, bleed: true }));
+  cell(960, 0, 480, 360, null, () => POPW.corkToTable(g, 1200, 180, 0.5, { u: 0.62 }));
+  cell(1440, 0, 480, 360, S, () => { POPW.velvetCushion(g, 1560, 250, 1, { view: 'threeQuarter' }); POPW.bottleTurn(g, 1790, 300, 0.9, { u: 0.4, cork: 'in' }); });
+  // row 2: §7-8 places
+  cell(0, 360, 480, 270, null, () => POPW.museumWing(g, { stage: 2, pop: 0.7, drillT: 0.5, scale: 0.25, x: 0, y: 360 }).front());
+  cell(480, 360, 480, 270, null, () => { const P = POPW.museumWing(g, { stage: 3, invite: true, scale: 0.25, x: 480, y: 360 }); POPW.cakeDisplay(g, 480 + 1380 * 0.25, 360 + 930 * 0.25, 0.25, { dome: 0.5, sag: 0.5 }); P.front(); });
+  cell(960, 360, 480, 270, null, () => POPW.museumToCafe(g, { u: 0.35, scale: 0.25, x: 960, y: 360 }).front());
+  cell(1440, 360, 480, 270, null, () => POPW.cafe(g, { scale: 0.25, x: 1440, y: 360 }).front());
+  // row 3: §7-8 props
+  cell(0, 630, 960, 300, F, () => {
+    POPW.cakeDisplay(g, 90, 920, 0.5, { sag: 0, dome: false }); POPW.cakeDisplay(g, 250, 920, 0.5, { sag: 1, dome: 1 });
+    POPW.cakeTrolley(g, 470, 915, 0.62, { t: 0.3 }); POPW.columnCarry(g, 760, 760, 1, { rot: -0.06 }); POPW.drill(g, 740, 880, 1.6, { t: 0.4 });
+  });
+  cell(960, 630, 960, 300, CR, () => {
+    POPW.voucher(g, 1110, 720, 0.6, {}); POPW.voucher(g, 1110, 850, 0.6, { fade: 0.45 });
+    [0.05, 0.35, 0.7].forEach((r, i) => POPW.counterBell(g, 1400 + i * 150, 760, 0.8, { ring: r }));
+    POPW.slicePlate(g, 1420, 910, 0.8, {}); ['bun', 'cookies', 'muffin', 'loaf'].forEach((k, i) => POPW.pastry(g, 1580 + i * 85, 905, 1, { kind: k }));
+  });
+  // row 4: §12-14
+  cell(0, 930, 960, 510, null, () => {
+    const P = POPW.home(g, { scale: 0.5, x: 0, y: 930 });
+    POPP.figure(g, 'sam', { x: 330, y: 1395, scale: 0.465, pose: 'stand_v2', facing: 1 });
+    POPW.laundryHeap(g, 470, 1395, 0.5, {}); POPW.groceryBags(g, 600, 1395, 0.5, {}); POPW.emailStack(g, 730, 1395, 0.5, { n: 22, lean: 8 }); POPW.emptyPlate(g, 870, 1395, 0.5, {});
+  });
+  cell(960, 930, 960, 510, CR, () => {
+    const C = POPW.cloud(g, 1260, 1200, 0.5, { t: 0.5 });
+    POPP.figure(g, 'futuresam', { x: C.seat.x, y: C.seat.y, scale: 0.465, pose: 'sip', facing: 1, seat: C.seat });
+    POPW.cloud(g, 1720, 1060, 0.22, { sink: 0.5 }); POPW.cloud(g, 1720, 1140, 0.22, { sink: 1 });
+    POPW.movingCard(g, 1720, 1250, 0.5, { when: 'nextMonth', signed: 0.7 });
+    POPW.lapStack(g, 1590, 1430, 0.45, { n: 9 });
+    POPW.stackItem(g, 'shoebox', 1840, 1420, 0.5, {});
+  });
+  // row 5: §15-19 (Look B batch 4): pavement + lip, the lip at zoom 3, hall trucked with a painted far wall, laces + plan mark
+  cell(0, 1440, 480, 270, null, () => POPW.pavement(g, { scroll: 1500, scale: 0.25, x: 0, y: 1440 }));
+  cell(480, 1440, 480, 270, null, () => { const z = 0.75; POPW.pavement(g, { scroll: 1440, scale: z, x: 720 - 960 * z, y: 1575 - 930 * z, below: 400 }); });
+  cell(960, 1440, 480, 270, null, () => POPW.museumHall(g, { cam: { x: 600 }, scale: 0.25, x: 960, y: 1440, farWall: (g2, r) => { g2.fillStyle = POPW.C.white; g2.fillRect(r.x, r.y - r.arch.r, r.w, r.h + r.arch.r); } }));
+  cell(1440, 1440, 480, 270, S, () => {
+    ['tied', 'loop', 'loose'].forEach((l, i) => POPW.shoe(g, 1530 + i * 150, 1580, 0.85, { view: 'side', foot: true, laces: l }));
+    POPW.floorPlan(g, 1600, 1595, 160, 108, { stage: 3, shoeScale: 1.6, ink: 'white', paper: 'bottle' });
+  });
+  window.FRAME_READY = true;
+})();
+</script></body></html>

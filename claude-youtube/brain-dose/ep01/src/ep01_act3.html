@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep01 Act 3</title>
+<!--
+  Brain Dose Ep01, ACT 3 (§9-11, 03:06-04:36 in the script; Look). Built on src/ep01_act_template.html: window.draw('act3', t)
+  with t on the EPISODE clock; frames [f0, f1) of design/acts.json; every beat hangs on a word (EP.say). Deterministic.
+  Shots (continuous):
+    3A  from Act 2's last frame: the two vouchers (3 WEEKS / 2 MONTHS) in the café; "Which group...": a dessert fork
+        hovers between them (the prediction, held 1.75 s), settles over 2 MONTHS, taps it on "hungry"
+    3B  "A separate group of eighty students": the café slides up and away; BDR.sample: PREDICTION PANEL n = 80 (outline),
+        then FIELD EXPERIMENT n = 64 dividing into two groups of 32, stamped 3 WEEKS / 2 MONTHS; source [3], Experiment 4
+    3C  §10: push across to BDR.bars, ACTUAL REDEMPTION: 3 WEEKS 10 of 32 (31%), 2 MONTHS 2 of 32 (6%), equal axis 0-100%,
+        the café bell dings as each value lands; both held >= 4 s; the caveat; source [3], p. 940, Fig. 5
+    3D  §11: the chart page flips up like a calendar page onto the month (wordless: no letters, no dates); blocks fill
+        it ("work", "busy"); the café appointment sits on a Saturday; the source stays until the example
+    3E  "Sam moves his café visit": the Saturday column peels out of the month and lays itself down as a floor; Sam
+        shoves the café block from Saturday to Saturday until there are none left; the voucher fades; the guard puts
+        an empty plate under glass
+    3F  "Where, exactly...": an enormous blank future month (lavender pale) unfolds behind him; the café bell rings and
+        becomes a phone notification (the ~04:30 glow), handed to Act 4 (Look B)
+  Stand-ins (EP.standin) until the kit pieces land: the café, the fork, the counter bell, the appointment block, the
+  plate under glass, bell-to-phone, Sam's push_block_v2 (his v1 push meanwhile) and the guard's place_plate_v2.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="vo_timing.js"></script>
+<script src="ep01_common.js"></script>
+<script>
+'use strict';
+const ACT_N = 3;
+const A = EP.act(ACT_N), { fl12, fl24, q12, q24, c12, clamp, lerp, smooth, easeOut, easeIn, say } = EP;
+POPW.setPalette('editorial');
+const BT = BDR.T, W = 1920, H = 1080, S = EP.S;
+const w0 = (n, p, k) => say(n, p, k).t0, w1 = (n, p, k) => say(n, p, k).t1;
+const D12 = t => Math.floor(t * 12 + 1e-6);
+const dk = (t, t0) => D12(t) - D12(t0);
+const ramp = (t, t0, n, ease) => { const k = dk(t, t0); if (k < 0) return 0; if (k >= n) return 1; return (ease || smooth)((k + 1) / n); };
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word
+const T = { start: A.t0, end: A.t1 };
+// §9 03:06
+T.fork = q12(w0(9, 'Which'));                       // the fork hovers in, wavering between the two
+T.safer = q12(w0(9, 'Two months'));                 // it drifts over 2 MONTHS
+T.relax = q12(w0(9, 'less pressure'));              // the 2 MONTHS voucher settles, relaxed
+T.tap = q12(w0(9, 'hungry'));                       // the fork taps it twice
+T.panelIn = q12(w0(9, 'A separate'));               // the café slides up and away; the sample graphic comes up (6 drawings)
+const C9 = { panel: q12(w0(9, 'eighty')) - T.panelIn, field: q12(w0(9, 'real vouchers')) - T.panelIn,
+  split: q12(w0(9, 'sixty-four')) - T.panelIn, labels: q12(w0(9, 'other students') + 0.2) - T.panelIn, source: q12(w0(9, 'eighty')) - T.panelIn };
+// §10 03:36
+T.bars = EP.even(Math.round(((w1(9, 'students') + w0(10, 'Of')) / 2) * 24)) / 24;   // push across to the bars, mid-silence
+const C10 = { axis: 0, title: 2 / 12, source: 0, bar1: q12(w0(10, 'ten')) - T.bars, bar2: q12(w0(10, 'only two')) - T.bars,
+  caveat: q12(w0(10, 'small experiment')) - T.bars };
+T.ding1 = T.bars + C10.bar1 + 4 / 12; T.ding2 = T.bars + C10.bar2 + 4 / 12;   // the bell as each value lands
+T.actual = q12(w0(10, 'Actual'));
+// §11 04:06
+T.flip = EP.even(Math.round(((w1(10, 'striking') + w0(11, 'They')) / 2) * 24)) / 24;   // the chart page flips up (6 drawings)
+T.flipEnd = T.flip + 6 / 12;
+T.cafeBlock = q12(w0(11, 'pleasure'));              // the café appointment on a Saturday
+T.work = q12(w0(11, 'work'));                       // work blocks
+T.busy = q12(w0(11, 'busy'));                       // more: the month fills
+T.later = q12(w0(11, 'later'));                     // the café block shudders
+T.sam = q12(w0(11, 'Sam'));                         // the example begins: the source goes; the Saturday column peels out (10 drawings)
+T.floor = T.sam + 10 / 12;
+T.push = [q12(w0(11, 'from Saturday')), q12(w0(11, 'next Saturday')), q12(w0(11, 'until')), q12(w0(11, 'any Saturdays'))];
+T.fade = q12(w0(11, 'left'));                       // the voucher fades at expiry
+T.plate = q12(w0(11, 'left') - 0.4);                // the guard places an empty plate under glass
+T.month = q12(w0(11, 'Where'));                     // the enormous blank future month unfolds (8 + 8 drawings)
+T.ring = q12(w0(11, 'extra time'));                 // the café bell rings ...
+T.phone = T.ring + 6 / 12;                          // ... and becomes the phone's notification (8 drawings)
+
+const SHOTS = [
+  { id: '3A', t0: A.t0, what: 'the two vouchers in the café; the fork hovers (the prediction, held)' },
+  { id: '3B', t0: T.panelIn, what: 'the café slides away: PREDICTION PANEL n = 80, FIELD EXPERIMENT n = 64, 32 / 32 ([3], Experiment 4)' },
+  { id: '3C', t0: T.bars, what: 'push across to ACTUAL REDEMPTION: 31% (10 of 32) and 6% (2 of 32), equal axis; the bell' },
+  { id: '3D', t0: T.flip, what: 'the chart flips up like a calendar page onto the month; blocks fill it; the café block on a Saturday' },
+  { id: '3E', t0: T.sam, what: 'the Saturday column lays itself down as a floor; Sam shoves the café block Saturday to Saturday' },
+  { id: '3F', t0: T.month, what: 'an enormous blank future month unfolds; the café bell becomes a phone notification' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ 3A: the café and the two vouchers (Act 2's last layout)
+// Act 2's last layout exactly (ep01_act2.html VOU2 and its stamps): World voucher, wordless, stamped below the pictogram
+const VOU = [{ x: 560, y: 540, s: 1.25, rot: -0.04, text: '3 WEEKS' }, { x: 1360, y: 540, s: 1.25, rot: 0.03, text: '2 MONTHS' }];
+function voucher(g, v, i, o) {
+  o = o || {}; g.save();
+  if (o.sy) { g.translate(v.x, v.y + 99 * 1.2 * v.s); g.scale(1, o.sy); g.translate(-v.x, -(v.y + 99 * 1.2 * v.s)); }   // squash about its bottom edge
+  const a = POPW.voucher(g, v.x, v.y, v.s, { rot: v.rot, fade: o.fade || 0, lw: 2.75 });
+  if (!(o.fade >= 1)) { g.globalAlpha *= 1 - (o.fade || 0); BDR.stamp(g, v.text, a.stamp.x + 6 * v.s, a.stamp.y + 54 * v.s, { size: 46 * v.s / 1.25, angle: i ? 7 : -8, colour: BT.terracotta, seed: 3 + i }); }
+  g.restore();
+}
+function cafe(g, t) { return POPW.cafe(g, { t: fl12(t) }); }   // World: the café (salmon is the café's)
+function forkAt(t) {   // the hovering fork's tines (screen px): wavers, then settles over 2 MONTHS and taps
+  if (t < T.fork) return null;
+  const d = dk(t, T.fork), inK = ramp(t, T.fork, 6, easeOut);
+  let x = 960 + Math.sin(d * 0.55) * 300, y = 210 - (1 - inK) * 420 + Math.sin(d * 1.1) * 18;
+  if (t >= T.safer) { const k = ramp(t, T.safer, 8, easeOut); x = lerp(x, 1360, k); y = lerp(y, 300, k); }
+  if (t >= T.tap) { const p = dk(t, T.tap); y = 300 + (p < 8 ? [0, 40, 70, 30, 0, 40, 70, 30][p] : 0); }
+  return { x, y };
+}
+function shot3A(t, g) {
+  cafe(g, t);
+  VOU.forEach((v, i) => voucher(g, v, i, i === 1 && t >= T.relax ? { sy: [1, 0.96, 1.02, 1][Math.min(3, dk(t, T.relax))] } : {}));
+  const f = forkAt(t); if (f) EP.standin(g, 'forkHover (World 9)', f.x - 30, f.y - 250, 60, 260);
+}
+
+// ------------------------------------------------------------------ 3B: the sample; 3C: the bars
+function sampleAt(g, t) { BDR.sample(g, null, { t: t - T.panelIn, cues: C9 }); }
+function barsAt(g, t) {
+  BDR.bars(g, null, { t: t - T.bars, cues: C10 });
+  for (const [td, i] of [[T.ding1, 0], [T.ding2, 1]]) if (t >= td) {   // World 10 counterBell {ring}: by each value as it lands
+    const x = 640 + (1460 - 640) / 2 * (i + 0.5) + 130, y = i ? 700 : 520;
+    POPW.counterBell(g, x, y, 0.8, { ring: dk(t, td) < 6 ? dk(t, td) / 6 + 1 / 12 : null, lw: 2.75 });
+  }
+}
+function shot3B(t, g) {
+  const k = ramp(t, T.panelIn, 6, easeIn);
+  if (k < 1) { g.save(); g.translate(0, -k * H); shot3A(T.panelIn - 1 / 24, g); g.restore(); }
+  g.save(); g.translate(0, (1 - k) * H); sampleAt(g, t); g.restore();
+}
+function shot3C(t, g) {
+  const k = ramp(t, T.bars, 6, smooth);
+  if (k < 1) { g.save(); g.translate(-k * W, 0); sampleAt(g, t); g.restore(); }
+  g.save(); g.translate((1 - k) * W, 0); barsAt(g, t); g.restore();
+}
+
+// ------------------------------------------------------------------ 3D: the month (wordless); 3E: the Saturday floor
+const CAL = { x: 360, y: 170, w: 1200, h: 800, first: 0, days: 30 };   // Monday first: Saturdays are column 5 (days 6, 13, 20, 27)
+const SATS = [6, 13, 20, 27];
+const WORK = [1, 2, 3, 4, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 29, 30];
+const BUSY = [7, 14, 21, 28, 5, 13, 20];
+function monthBlocks(t) {
+  const b = [];
+  WORK.forEach((d, i) => b.push({ day: d, colour: BT.slate, h: 0.36 + (i % 3) * 0.12, t: T.work + (i % 6) / 12 }));
+  BUSY.forEach((d, i) => b.push({ day: d, colour: i % 2 ? BT.forest : BT.moss, h: 0.3, t: T.busy + i / 12 }));
+  return b;
+}
+const SAT_COL = 5;
+function cafeBlockCell(t) { return SATS[0]; }
+function monthAt(g, t, o) {
+  o = o || {};
+  const R = BDR.calendar(g, CAL.x, CAL.y, CAL.w, CAL.h, { first: CAL.first, days: CAL.days, weekdays: false, numbers: false, t,
+    blocks: o.blocks === false ? [] : monthBlocks(t), shade: [{ col: SAT_COL, colour: BT.ochre, alpha: 0.22 }], fill: o.fill });
+  return R;
+}
+function sourceStay(g, t) {   // [3] stays from the bars to the example (static: no re-entry)
+  if (t < T.sam) BDR.sourceCard(g, 96, 54, { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5' });
+}
+function appointment(g, x, y, w, h, t, o) {   // World 13 appointmentBlock: a salmon block with a cake pictogram (stand-in)
+  o = o || {}; g.fillStyle = BT.salmon; g.beginPath(); g.roundRect(x, y, w, h, 8); g.fill();
+  EP.standin(g, 'appointmentBlock (World 13)', x, y, w, h);
+  if (o.voucher != null) POPW.voucher(g, x + w / 2, y - 30 * (w / 220), 0.36 * (w / 220), { rot: -0.08, fade: o.voucher, lw: 2 });   // World voucher {fade}: washes grey and away at expiry
+}
+function shot3D(t, g) {
+  // the chart page flips up about its top edge (a calendar page), the month underneath
+  g.fillStyle = BT.cream; g.fillRect(0, 0, W, H);
+  const R = monthAt(g, t);
+  if (t >= T.cafeBlock) {   // the café appointment pops onto the first Saturday; shudders on "later"
+    const c = R.cell(cafeBlockCell(t)), pop = [1.25, 0.92, 1][Math.min(2, dk(t, T.cafeBlock))], sh = t >= T.later && dk(t, T.later) < 6 ? (dk(t, T.later) % 2 ? 5 : -5) : 0;
+    const w = (R.cw - 16) * pop, h = R.chh * 0.62 * pop;
+    appointment(g, c.cx + R.cw / 2 - w / 2 + sh, c.cy + R.chh - h - 8, w, h, t, {});
+  }
+  const u = clamp((fl12(t) - T.flip) / (T.flipEnd - T.flip), 0, 1);
+  if (u < 1) {   // the bars page, hinged at the top: squashes up (cos) with a shade, then gone
+    const c = Math.cos(u * Math.PI / 2);
+    g.save(); g.translate(0, 0); g.scale(1, Math.max(0.001, c)); barsAt(g, T.flip - 1 / 24); g.fillStyle = 'rgba(0,0,0,' + (0.3 * (1 - c)).toFixed(3) + ')'; g.fillRect(0, 0, W, H); g.restore();
+    g.fillStyle = BT.forest; g.fillRect(0, H * c - 3, W, 6);
+  }
+  sourceStay(g, t);
+}
+// 3E: the Saturday column peels out of the month and lays itself down as a floor of four tiles
+const FLOOR = { y: 880, x0: 150, w: 360, gap: 26, h: 46 };
+const tileAt = i => ({ x: FLOOR.x0 + i * (FLOOR.w + FLOOR.gap), y: FLOOR.y, w: FLOOR.w, h: FLOOR.h });
+const BLOCK = { w: 230, h: 160 };
+function blockX(t) {   // the café block's left edge: one tile per push, moved on push drawing 1 (the shove), 3 steps on 2s
+  let i = 0, x = tileAt(0).x + (FLOOR.w - BLOCK.w) / 2;
+  T.push.forEach((tp, k) => { const sh = tp + EP.frameOfDrawing('push', 1) / 24; if (t >= sh) { const u = ramp(t, sh, 3, easeOut); x += u * (FLOOR.w + FLOOR.gap); } });
+  return x;
+}
+function shot3E(t, g) {
+  g.fillStyle = BT.cream; g.fillRect(0, 0, W, H);
+  const k = ramp(t, T.sam, 10, smooth);
+  // the month slides down and away as the column peels out
+  if (k < 1) { g.save(); g.globalAlpha = 1; g.translate(0, k * 700); const R = monthAt(g, t); g.restore(); }
+  const R0 = BDR.calendar(document.createElement('canvas').getContext('2d'), CAL.x, CAL.y, CAL.w, CAL.h, { first: CAL.first, days: CAL.days, weekdays: false, numbers: false });
+  SATS.forEach((d, i) => {   // each Saturday cell travels from its column spot to its floor tile (staggered by a drawing)
+    const c = R0.cell(d), from = { x: c.cx + 6, y: c.cy + 6, w: R0.cw - 12, h: R0.chh - 12 }, to = tileAt(i);
+    const kk = clamp(k * 1.3 - i * 0.1, 0, 1), e = smooth(kk);
+    const r = { x: lerp(from.x, to.x, e), y: lerp(from.y, to.y, e), w: lerp(from.w, to.w, e), h: lerp(from.h, to.h, e) };
+    g.fillStyle = BT.white; g.strokeStyle = BT.forest; g.lineWidth = 3; g.beginPath(); g.roundRect(r.x, r.y, r.w, r.h, 8); g.fill(); g.stroke();
+    g.save(); g.globalAlpha = 0.22; g.fillStyle = BT.ochre; g.fillRect(r.x + 4, r.y + 4, r.w - 8, r.h - 8); g.restore();
+  });
+  if (k < 1) {   // the block rides its cell down
+    const c = R0.cell(SATS[0]), e = smooth(clamp(k * 1.3, 0, 1)), w = lerp(R0.cw - 16, BLOCK.w, e), h = lerp(R0.chh * 0.62, BLOCK.h, e);
+    const x = lerp(c.cx + 8, tileAt(0).x + (FLOOR.w - BLOCK.w) / 2, e), y = lerp(c.cy + R0.chh - R0.chh * 0.62 - 8, FLOOR.y - BLOCK.h, e);
+    appointment(g, x, y, w, h, t, { voucher: 0 });
+    return;
+  }
+  const bx = blockX(t), fade = ramp(t, T.fade, 8);
+  // past the last tile there is no Saturday: the block tips over the edge on the fourth push
+  const last = tileAt(SATS.length - 1), over = bx + BLOCK.w - (last.x + last.w);
+  g.save(); if (over > 0) { const a = Math.min(0.5, over / 260); g.translate(last.x + last.w, FLOOR.y); g.rotate(a); g.translate(-(last.x + last.w), -FLOOR.y); }
+  appointment(g, bx, FLOOR.y - BLOCK.h, BLOCK.w, BLOCK.h, t, { voucher: fade });
+  g.restore();
+  // Sam (Characters E push_block_v2; his v1 'push' meanwhile): behind the block, his hands on its left face
+  let e = null; T.push.forEach(tp => { if (t >= tp) e = tp; });
+  const samX = bx - 120, opts = e == null ? { pose: 'stand_v2', drawing: 0, follow: false, t }
+    : { pose: 'push', t: t - e };
+  POPP.figure(g, 'sam', Object.assign({ x: samX, y: FLOOR.y, scale: S * 0.78, facing: 1, shoes: 'battered' }, opts));
+  if (e != null) EP.standin(g, 'Sam push_block_v2 (Characters E)', samX - 90, FLOOR.y - 520, 180, 520);
+  // the guard and the empty plate under glass, past the end of the floor (World 12, Characters F: stand-ins)
+  if (t >= T.plate) {
+    const gx = 1760, k2 = cleanK(t);
+    POPP.figure(g, 'guard', { x: gx + 70, y: FLOOR.y + 30, scale: S * 0.78, facing: -1, pose: 'place', t: t - T.plate });
+    EP.standin(g, 'plateUnderGlass {dome} (World 12) + guard place_plate_v2 (Characters F)', gx - 90, FLOOR.y - 220, 150, 220 + 30);
+  }
+  // the café bell sits at the start of the floor; it dings as each Saturday passes
+  bell(g, 80, FLOOR.y, t);
+}
+const cleanK = t => 1;
+function bell(g, x, y, t) {   // World counterBell: one ring (6 drawings) as each Saturday is shoved past
+  let ring = null; T.push.forEach(tp => { const sh = tp + EP.frameOfDrawing('push', 1) / 24; if (t >= sh && dk(t, sh) < 6) ring = dk(t, sh) / 6 + 1 / 12; });
+  return POPW.counterBell(g, x, y, 0.9, { ring, lw: 2.75 });
+}
+// 3F: the enormous blank future month unfolds (lavender pale: next month); the bell becomes the phone
+const PHONE = { x: 1500, y: 600, s: 3.2 };   // where the phone lands on Act 3's last frame (for Look B's §12)
+function shot3F(t, g) {
+  shot3E(Math.min(t, T.month - 1 / 24), g);
+  // unfold: first across (8 drawings), then down (8 drawings), from the end of the floor
+  const ux = ramp(t, T.month, 8, easeOut), uy = ramp(t, T.month + 8 / 12, 8, easeOut);
+  const big = { x: 120, y: 80, w: 1680, h: 920 }, x0 = 1400, y0 = 820;
+  const r = { x: lerp(x0, big.x, ux), w: lerp(60, big.w, ux), y: lerp(y0, big.y, uy), h: lerp(80, big.h, uy) };
+  g.save(); g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
+  BDR.calendar(g, big.x, big.y, big.w, big.h, { first: 3, days: 31, weekdays: false, numbers: false, fill: BT.lavenderPale, ink: BT.lavenderDeep, line: BT.lavenderDeep, blocks: [] });
+  g.restore();
+  // Sam, small in front of it (redrawn over the month), looking up at it
+  const bx = blockX(T.month - 1 / 24);
+  POPP.figure(g, 'sam', { x: bx - 120, y: FLOOR.y, scale: S * 0.78, facing: 1, shoes: 'battered', pose: 'look_up', t: t - T.month });
+  // the bell rings and becomes the phone with its notification (World 11 bellToPhone; the glow is the ~04:30 notification)
+  if (t >= T.ring) {
+    const u = ramp(t, T.phone, 8, easeOut), x = lerp(80, PHONE.x, u), y = lerp(FLOOR.y - 30, PHONE.y, u), s = lerp(0.9, PHONE.s, u);
+    if (u <= 0) POPW.counterBell(g, 80, FLOOR.y, 0.9, { ring: dk(t, T.ring) / 6 + 1 / 12, lw: 2.75 });
+    else {
+      POPW.phone(g, x, y, s, { t: fl12(t), screen: (gg, sw, sh) => { gg.fillStyle = BT.slate; gg.fillRect(0, 0, sw, sh);
+        if (u >= 1) { gg.fillStyle = BT.glow2; gg.globalAlpha = 0.85; gg.beginPath(); gg.roundRect(3, 12, sw - 6, 22, 4); gg.fill(); gg.globalAlpha = 1; gg.fillStyle = BT.white; gg.beginPath(); gg.roundRect(5, 14, sw - 10, 18, 3); gg.fill(); } } });
+      EP.standin(g, 'bellToPhone {u} + phone notif (World 11)', x - 26 * s, y - 50 * s, 52 * s, 100 * s);
+    }
+  }
+}
+
+function drawAct(t, g) {
+  const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;
+  t = f / 24 + 1e-7;   // sample just after the frame time, so a beat on frame F (T.x + n/12 in floats) starts ON F, never F+1
+  const s = shotAt(t).id;
+  if (s === '3A') shot3A(t, g);
+  else if (s === '3B') shot3B(t, g);
+  else if (s === '3C') shot3C(t, g);
+  else if (s === '3D') shot3D(t, g);
+  else if (s === '3E') shot3E(t, g);
+  else if (s === '3F') shot3F(t, g);
+}
+
+function buildCues() {
+  const C = EP.cueSheet({ act: ACT_N });
+  for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
+  C.cue('fork.in', T.fork, 'foley', '"Which group": the dessert fork hovers in, wavering (café ambience under)');
+  C.cue('fork.safer', T.safer, 'sync', '"Two months": it drifts over 2 MONTHS');
+  C.cue('voucher.relax', T.relax, 'foley', '"less pressure": the 2 MONTHS voucher settles');
+  C.cue('fork.tap', T.tap + 2 / 12, 'foley', '"hungry": tink (and a second 4 drawings later)');
+  C.cue('sample.in', T.panelIn, 'foley', 'the café slides up and away (ambience out); the sample graphic comes up');
+  C.cue('sample.panel', T.panelIn + C9.panel, 'sync', '"eighty": PREDICTION PANEL n = 80; source [3], Experiment 4');
+  C.cue('sample.field', T.panelIn + C9.field, 'sync', '"real vouchers": FIELD EXPERIMENT n = 64');
+  C.cue('sample.split', T.panelIn + C9.split, 'sync', '"sixty-four": the 64 divide into 32 / 32');
+  C.cue('sample.stamps', T.panelIn + C9.labels, 'foley', '3 WEEKS / 2 MONTHS stamps on the groups');
+  C.cue('bars.in', T.bars, 'foley', 'push across to the bars; ACTUAL REDEMPTION');
+  C.cue('bars.bar1', T.bars + C10.bar1, 'sync', '"ten used it": the 3 WEEKS bar grows');
+  C.cue('bell.1', T.ding1, 'foley', 'café bell: 31% lands');
+  C.cue('bars.bar2', T.bars + C10.bar2, 'sync', '"only two used it": the 2 MONTHS bar grows');
+  C.cue('bell.2', T.ding2, 'foley', 'café bell: 6% lands');
+  C.cue('bars.caveat', T.bars + C10.caveat, 'sync', 'Small study, not a universal rate');
+  C.cue('page.flip', T.flip, 'foley', 'the chart page flips up like a calendar page (6 drawings)');
+  C.cue('cal.cafe', T.cafeBlock, 'foley', '"pleasure": the café appointment pops onto a Saturday');
+  C.cue('cal.work', T.work, 'foley', '"work": work blocks tick in');
+  C.cue('cal.busy', T.busy, 'foley', '"busy": the month fills');
+  C.cue('cal.later', T.later, 'foley', '"later": the café block shudders');
+  C.cue('floor', T.sam, 'music', '"Sam": the source goes; the Saturday column lays itself down as a floor');
+  T.push.forEach((p, i) => { C.cue('push.' + (i + 1), p + EP.frameOfDrawing('push', 1) / 24, 'foley', 'Sam shoves the café block to the next Saturday (bell ding)'); });
+  C.cue('voucher.fade', T.fade, 'sync', '"left": the voucher fades at expiry');
+  C.cue('guard.plate', T.plate, 'foley', 'the guard places an empty plate under glass');
+  C.cue('month.unfold', T.month, 'music', '"Where, exactly": the enormous blank future month unfolds');
+  C.cue('bell.ring', T.ring, 'foley', '"extra time": the café bell rings ...');
+  C.cue('phone.notif', T.phone + 8 / 12, 'sync', '... and is a phone notification (the ~04:30 glow); Act 4 picks it up');
+  return C.export({ handoff: { phone: Object.assign({ t: T.phone + 8 / 12 }, PHONE), note: 'POPW.phone at {x, y, s} on Act 3\'s last frame; screen: slate with the glow notification' } });
+}
+
+window.T = T; window.SHOTS = SHOTS; window.PHONE = PHONE;
+EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues });
+</script>
+</body>
+</html>

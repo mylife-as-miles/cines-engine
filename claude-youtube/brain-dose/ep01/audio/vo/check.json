@@ -718,8 +718,8 @@
      "rank_z": 4.09,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": -5.123,
-     "pick_score": -5.123
+     "pre_score": -5.663,
+     "pick_score": -5.663
     },
     {
      "file": "audio/vo/takes/P3_1_t2.wav",
@@ -826,7 +826,7 @@
      "rank_z": 3.71,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": -5.825
+     "pre_score": -7.7
     }
    ],
    "pick": 5,
@@ -882,8 +882,8 @@
      "rank_z": 3.58,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.3)",
-     "pre_score": -6.315,
-     "pick_score": -6.315
+     "pre_score": -7.89,
+     "pick_score": -7.89
     },
     {
      "file": "audio/vo/takes/P3_2_t3.wav",
@@ -907,8 +907,8 @@
      "rank_z": 3.93,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.0)",
-     "pre_score": -6.936,
-     "pick_score": -6.936
+     "pre_score": -8.121,
+     "pick_score": -8.121
     },
     {
      "file": "audio/vo/takes/P3_2_t4.wav",
@@ -929,11 +929,11 @@
      "rank_z": 3.85,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.5)",
-     "pre_score": -6.092,
+     "pre_score": -6.947,
      "heard": "Imagine you have a $12 bottle of wine. Tonight, a friend comes over for dinner.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -6.092
+     "pick_score": -6.947
     },
     {
      "file": "audio/vo/takes/P3_2_t5.wav",
@@ -982,10 +982,72 @@
      "word_errors": 0,
      "ops": [],
      "pick_score": -2.357
+    },
+    {
+     "file": "audio/vo/takes/P3_2_t7.wav",
+     "speech_s": 6.26,
+     "lead_s": 0.0,
+     "trail_s": 0.46,
+     "wps": 2.56,
+     "f0_median": 88.9,
+     "f0_p90_p10": 1.7,
+     "peak": 0.865,
+     "rate_wps": 3.17,
+     "timbre_dist": 5.32,
+     "flags": [
+      "pace 3.17 w/s"
+     ],
+     "style": "gentle, inviting, at a slow, deliberate pace",
+     "rank_z": 2.98,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -3.724
+    },
+    {
+     "file": "audio/vo/takes/P3_2_t8.wav",
+     "speech_s": 6.59,
+     "lead_s": 0.0,
+     "trail_s": 0.29,
+     "wps": 2.43,
+     "f0_median": 98.6,
+     "f0_p90_p10": 2.4,
+     "peak": 0.854,
+     "rate_wps": 3.11,
+     "timbre_dist": 4.52,
+     "flags": [
+      "pace 3.11 w/s"
+     ],
+     "style": "gentle, inviting, at a slow, deliberate pace",
+     "rank_z": 3.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -2.545
+    },
+    {
+     "file": "audio/vo/takes/P3_2_t9.wav",
+     "speech_s": 7.67,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 2.09,
+     "f0_median": 93.6,
+     "f0_p90_p10": 2.22,
+     "peak": 0.86,
+     "rate_wps": 2.77,
+     "timbre_dist": 3.77,
+     "flags": [],
+     "style": "gentle, inviting, at a slow, deliberate pace",
+     "rank_z": 3.9,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 1.911,
+     "heard": "Imagine you have a $12 bottle of wine. Tonight, a friend comes over for dinner.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.911
     }
    ],
-   "pick": 6,
-   "retake": true
+   "pick": 9,
+   "retake": false
   },
   "P3_3": {
    "text": "There's food on the table, nothing particularly remarkable about the evening.",
@@ -1145,8 +1207,8 @@
      "rank_z": 4.22,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": -7.772,
-     "pick_score": -7.772
+     "pre_score": -8.132,
+     "pick_score": -8.132
     },
     {
      "file": "audio/vo/takes/P3_4_t2.wav",
@@ -1286,8 +1348,8 @@
      "rank_z": 4.41,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.3)",
-     "pre_score": -6.398,
-     "pick_score": -6.398
+     "pre_score": -7.883,
+     "pick_score": -7.883
     },
     {
      "file": "audio/vo/takes/P3_5_t2.wav",
@@ -1311,8 +1373,8 @@
      "rank_z": 4.32,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.3)",
-     "pre_score": -5.814,
-     "pick_score": -5.814
+     "pre_score": -8.394,
+     "pick_score": -8.394
     },
     {
      "file": "audio/vo/takes/P3_5_t3.wav",
@@ -1336,8 +1398,8 @@
      "rank_z": 4.09,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.6)",
-     "pre_score": -5.58,
-     "pick_score": -5.58
+     "pre_score": -7.605,
+     "pick_score": -7.605
     },
     {
      "file": "audio/vo/takes/P3_5_t4.wav",
@@ -1358,11 +1420,11 @@
      "rank_z": 4.09,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.8)",
-     "pre_score": -4.732,
+     "pre_score": -6.307,
      "heard": "Would you open it, or save it for something better?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.732
+     "pick_score": -6.307
     },
     {
      "file": "audio/vo/takes/P3_5_t5.wav",
@@ -1383,11 +1445,11 @@
      "rank_z": 4.04,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.5)",
-     "pre_score": -6.368,
+     "pre_score": -7.283,
      "heard": "Would you open it, or save it for something better?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -6.368
+     "pick_score": -7.283
     },
     {
      "file": "audio/vo/takes/P3_5_t6.wav",
@@ -1408,14 +1470,87 @@
      "rank_z": 4.45,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.4)",
-     "pre_score": -5.023,
+     "pre_score": -7.498,
      "heard": "Would you open it? Or save it for something better?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.023
+     "pick_score": -7.498
+    },
+    {
+     "file": "audio/vo/takes/P3_5_t7.wav",
+     "speech_s": 4.07,
+     "lead_s": 0.0,
+     "trail_s": 0.38,
+     "wps": 2.46,
+     "f0_median": 110.0,
+     "f0_p90_p10": 1.85,
+     "peak": 0.689,
+     "rate_wps": 3.53,
+     "timbre_dist": 2.46,
+     "flags": [
+      "pitch 110.0 Hz",
+      "pace 3.53 w/s"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+     "rank_z": 3.42,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -7.413,
+     "heard": "Would you open it or save it for something better?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.413
+    },
+    {
+     "file": "audio/vo/takes/P3_5_t8.wav",
+     "speech_s": 3.6,
+     "lead_s": 0.0,
+     "trail_s": 0.61,
+     "wps": 2.78,
+     "f0_median": 96.4,
+     "f0_p90_p10": 1.38,
+     "peak": 0.677,
+     "rate_wps": 3.8,
+     "timbre_dist": 2.42,
+     "flags": [
+      "pace 3.8 w/s"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+     "rank_z": 3.89,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -2.783,
+     "heard": "Would you open it, or save it for something better?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.783
+    },
+    {
+     "file": "audio/vo/takes/P3_5_t9.wav",
+     "speech_s": 4.27,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.34,
+     "f0_median": 116.6,
+     "f0_p90_p10": 1.48,
+     "peak": 0.806,
+     "rate_wps": 3.02,
+     "timbre_dist": 3.01,
+     "flags": [
+      "pitch 116.6 Hz"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+     "rank_z": 4.18,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -4.069,
+     "heard": "Would you open it or save it for something better?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.069
     }
    ],
-   "pick": 4,
+   "pick": 8,
    "retake": true
   },
   "P4_1": {
@@ -1443,8 +1578,8 @@
      "rank_z": 5.66,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +6.3)",
-     "pre_score": 0.407,
-     "pick_score": 0.407
+     "pre_score": -0.088,
+     "pick_score": -0.088
     },
     {
      "file": "audio/vo/takes/P4_1_t2.wav",
@@ -1510,7 +1645,7 @@
      "rank_z": 4.68,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.3)",
-     "pre_score": -0.87
+     "pre_score": -1.785
     },
     {
      "file": "audio/vo/takes/P4_1_t5.wav",
@@ -1582,8 +1717,8 @@
      "rank_z": 4.06,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": -5.207,
-     "pick_score": -5.207
+     "pre_score": -5.372,
+     "pick_score": -5.372
     },
     {
      "file": "audio/vo/takes/P4_2_t2.wav",
@@ -1631,8 +1766,8 @@
      "rank_z": 4.77,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.3)",
-     "pre_score": -4.056,
-     "pick_score": -4.056
+     "pre_score": -4.416,
+     "pick_score": -4.416
     },
     {
      "file": "audio/vo/takes/P4_2_t4.wav",
@@ -1675,7 +1810,7 @@
      "rank_z": 3.98,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.4)",
-     "pre_score": -4.674
+     "pre_score": -4.944
     },
     {
      "file": "audio/vo/takes/P4_2_t6.wav",
@@ -1695,7 +1830,7 @@
      "rank_z": 4.15,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": -1.446
+     "pre_score": -2.166
     }
    ],
    "pick": 4,
@@ -1724,7 +1859,7 @@
      "rank_z": 2.57,
      "rank_verdict": "plausible",
      "rank_like": "a voice-over narration (z +3.6)",
-     "pre_score": -6.579
+     "pre_score": -6.759
     },
     {
      "file": "audio/vo/takes/P4_3_t2.wav",
@@ -1804,7 +1939,7 @@
      "rank_z": 4.1,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.4)",
-     "pre_score": -1.092
+     "pre_score": -1.362
     },
     {
      "file": "audio/vo/takes/P4_3_t6.wav",
@@ -1855,11 +1990,11 @@
      "rank_z": 4.78,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.6)",
-     "pre_score": -6.754,
+     "pre_score": -7.564,
      "heard": "Are you more inclined to open it this time, or does it feel like this evening needs to be a little more special?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -6.754
+     "pick_score": -7.564
     },
     {
      "file": "audio/vo/takes/P4_4_t2.wav",
@@ -1880,13 +2015,13 @@
      "rank_z": 4.64,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.1)",
-     "pre_score": -6.016,
+     "pre_score": -6.826,
      "heard": "Are you more inclined to open at this time? Or does it feel like this evening needs to be a little more special?",
      "word_errors": 1,
      "ops": [
       "it->at"
      ],
-     "pick_score": -16.016
+     "pick_score": -16.826
     },
     {
      "file": "audio/vo/takes/P4_4_t3.wav",
@@ -1931,13 +2066,13 @@
      "rank_z": 5.07,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.8)",
-     "pre_score": -3.684,
+     "pre_score": -4.314,
      "heard": "Are you more inclined to open at this time, or does it feel like this evening needs to be a little more special?",
      "word_errors": 1,
      "ops": [
       "it->at"
      ],
-     "pick_score": -13.684
+     "pick_score": -14.314
     },
     {
      "file": "audio/vo/takes/P4_4_t5.wav",
@@ -1983,16 +2118,91 @@
      "rank_z": 4.84,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.6)",
-     "pre_score": -6.601,
+     "pre_score": -10.036,
      "heard": "Are you more inclined to open at this time, or does it feel like this evening needs to be a little more special?",
      "word_errors": 1,
      "ops": [
       "it->at"
      ],
-     "pick_score": -16.601
+     "pick_score": -20.036
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t7.wav",
+     "speech_s": 9.1,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.53,
+     "f0_median": 92.5,
+     "f0_p90_p10": 1.53,
+     "peak": 0.647,
+     "rate_wps": 3.16,
+     "timbre_dist": 2.32,
+     "flags": [
+      "pace 3.16 w/s"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "rank_z": 4.62,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -0.451,
+     "heard": "Are you more inclined to open it this time? Or does it feel like this evening needs to be a little more special?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.451
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t8.wav",
+     "speech_s": 10.19,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 2.26,
+     "f0_median": 99.7,
+     "f0_p90_p10": 2.02,
+     "peak": 0.725,
+     "rate_wps": 3.26,
+     "timbre_dist": 2.51,
+     "flags": [
+      "pace 3.26 w/s"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "rank_z": 4.85,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -0.822,
+     "heard": "Are you more inclined to open it this time? Or does it feel like this evening needs to be a little more special?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.822
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t9.wav",
+     "speech_s": 9.86,
+     "lead_s": 0.0,
+     "trail_s": 0.54,
+     "wps": 2.33,
+     "f0_median": 106.9,
+     "f0_p90_p10": 1.76,
+     "peak": 0.815,
+     "rate_wps": 3.16,
+     "timbre_dist": 2.71,
+     "flags": [
+      "pitch 106.9 Hz",
+      "pace 3.16 w/s"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "rank_z": 5.9,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.9)",
+     "pre_score": -3.662,
+     "heard": "Are you more inclined to open at this time? Or does it feel like this evening needs to be a little more special?",
+     "word_errors": 1,
+     "ops": [
+      "it->at"
+     ],
+     "pick_score": -13.662
     }
    ],
-   "pick": 3,
+   "pick": 7,
    "retake": true
   },
   "P5_1": {
@@ -2017,7 +2227,7 @@
      "rank_z": 4.03,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.2)",
-     "pre_score": -0.759
+     "pre_score": -1.209
     },
     {
      "file": "audio/vo/takes/P5_1_t2.wav",
@@ -2116,7 +2326,7 @@
      "rank_z": 4.91,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.7)",
-     "pre_score": -3.565
+     "pre_score": -5.245
     }
    ],
    "pick": 5,
@@ -2393,7 +2603,7 @@
      "rank_z": 5.11,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.1)",
-     "pre_score": -4.073
+     "pre_score": -5.258
     },
     {
      "file": "audio/vo/takes/P5_4_t2.wav",
@@ -2414,7 +2624,7 @@
      "rank_z": 4.68,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.1)",
-     "pre_score": -4.751
+     "pre_score": -6.131
     },
     {
      "file": "audio/vo/takes/P5_4_t3.wav",
@@ -2646,7 +2856,7 @@
      "rank_z": 3.68,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.3)",
-     "pre_score": -2.874
+     "pre_score": -7.239
     },
     {
      "file": "audio/vo/takes/P6_2_t2.wav",
@@ -2666,7 +2876,7 @@
      "rank_z": 3.98,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +3.7)",
-     "pre_score": -2.383
+     "pre_score": -4.963
     },
     {
      "file": "audio/vo/takes/P6_2_t3.wav",
@@ -2686,7 +2896,7 @@
      "rank_z": 3.77,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.3)",
-     "pre_score": -2.622
+     "pre_score": -6.537
     },
     {
      "file": "audio/vo/takes/P6_2_t4.wav",
@@ -2706,7 +2916,7 @@
      "rank_z": 3.96,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": -1.7
+     "pre_score": -3.32
     },
     {
      "file": "audio/vo/takes/P6_2_t5.wav",
@@ -2726,7 +2936,7 @@
      "rank_z": 3.84,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +3.9)",
-     "pre_score": -2.806
+     "pre_score": -6.781
     },
     {
      "file": "audio/vo/takes/P6_2_t6.wav",
@@ -2796,7 +3006,7 @@
      "rank_z": 4.19,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.3)",
-     "pre_score": -0.965
+     "pre_score": -1.085
     },
     {
      "file": "audio/vo/takes/P6_3_t3.wav",
@@ -2836,7 +3046,7 @@
      "rank_z": 4.42,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.8)",
-     "pre_score": -1.157
+     "pre_score": -2.537
     },
     {
      "file": "audio/vo/takes/P6_3_t5.wav",
@@ -3032,7 +3242,7 @@
      "rank_z": 4.37,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.4)",
-     "pre_score": -0.38
+     "pre_score": -0.47
     },
     {
      "file": "audio/vo/takes/P7_1_t2.wav",
@@ -3092,7 +3302,7 @@
      "rank_z": 4.18,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.2)",
-     "pre_score": -0.832
+     "pre_score": -1.327
     },
     {
      "file": "audio/vo/takes/P7_1_t5.wav",
@@ -3205,11 +3415,11 @@
      "rank_z": 4.7,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.5)",
-     "pre_score": -3.764,
+     "pre_score": -3.944,
      "heard": "There are perfectly good reasons to save something. Maybe it's fragile, expensive to replace, or genuinely meaningful.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.764
+     "pick_score": -3.944
     },
     {
      "file": "audio/vo/takes/P8_1_t4.wav",
@@ -3230,11 +3440,11 @@
      "rank_z": 4.58,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": -4.346,
+     "pre_score": -4.706,
      "heard": "There are perfectly good reasons to save something. Maybe it's fragile, expensive to replace, or genuinely meaningful.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.346
+     "pick_score": -4.706
     },
     {
      "file": "audio/vo/takes/P8_1_t5.wav",
@@ -3255,11 +3465,11 @@
      "rank_z": 5.42,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.7)",
-     "pre_score": -3.374,
+     "pre_score": -3.464,
      "heard": "There are perfectly good reasons to save something. Maybe it's fragile, expensive to replace, or genuinely meaningful.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.374
+     "pick_score": -3.464
     },
     {
      "file": "audio/vo/takes/P8_1_t6.wav",
@@ -3312,7 +3522,7 @@
      "rank_z": 4.63,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": -7.235
+     "pre_score": -9.71
     },
     {
      "file": "audio/vo/takes/P8_2_t2.wav",
@@ -3333,7 +3543,7 @@
      "rank_z": 4.87,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.4)",
-     "pre_score": -7.009
+     "pre_score": -11.209
     },
     {
      "file": "audio/vo/takes/P8_2_t3.wav",
@@ -3354,7 +3564,7 @@
      "rank_z": 5.52,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.0)",
-     "pre_score": -5.729
+     "pre_score": -6.449
     },
     {
      "file": "audio/vo/takes/P8_2_t4.wav",
@@ -3375,7 +3585,7 @@
      "rank_z": 4.35,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.5)",
-     "pre_score": -5.022
+     "pre_score": -7.392
     },
     {
      "file": "audio/vo/takes/P8_2_t5.wav",
@@ -3418,7 +3628,7 @@
      "rank_z": 4.94,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.6)",
-     "pre_score": -5.015
+     "pre_score": -6.59
     }
    ],
    "pick": 5,
@@ -3446,7 +3656,7 @@
      "rank_z": 2.64,
      "rank_verdict": "plausible",
      "rank_like": "a voice-over narration (z +3.9)",
-     "pre_score": -2.819
+     "pre_score": -3.494
     },
     {
      "file": "audio/vo/takes/P8_3_t2.wav",
@@ -3467,7 +3677,7 @@
      "rank_z": 3.11,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.1)",
-     "pre_score": -6.054
+     "pre_score": -8.424
     },
     {
      "file": "audio/vo/takes/P8_3_t3.wav",
@@ -3488,7 +3698,7 @@
      "rank_z": 2.62,
      "rank_verdict": "plausible",
      "rank_like": "a voice-over narration (z +3.8)",
-     "pre_score": -6.176
+     "pre_score": -7.316
     },
     {
      "file": "audio/vo/takes/P8_3_t4.wav",
@@ -3530,7 +3740,7 @@
      "rank_z": 3.01,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.1)",
-     "pre_score": -2.374
+     "pre_score": -4.699
     },
     {
      "file": "audio/vo/takes/P8_3_t6.wav",
@@ -3577,7 +3787,7 @@
      "rank_z": 3.55,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": -5.466
+     "pre_score": -5.691
     },
     {
      "file": "audio/vo/takes/P8_4_t2.wav",
@@ -3657,7 +3867,7 @@
      "rank_z": 3.05,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.4)",
-     "pre_score": -2.028
+     "pre_score": -3.408
     },
     {
      "file": "audio/vo/takes/P8_4_t6.wav",
@@ -3704,11 +3914,11 @@
      "rank_z": 3.99,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.1)",
-     "pre_score": -7.819,
+     "pre_score": -13.174,
      "heard": "Which group do you think will actually eat the cake?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -7.819
+     "pick_score": -13.174
     },
     {
      "file": "audio/vo/takes/P9_1_t2.wav",
@@ -3801,11 +4011,11 @@
      "rank_z": 3.82,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": -7.749,
+     "pre_score": -10.119,
      "heard": "Which group do you think will actually eat the cake?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -7.749
+     "pick_score": -10.119
     },
     {
      "file": "audio/vo/takes/P9_1_t6.wav",
@@ -3826,15 +4036,75 @@
      "rank_z": 3.17,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": -7.246,
+     "pre_score": -8.731,
      "heard": "Which group do you think will actually eat the cake?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -7.246
+     "pick_score": -8.731
+    },
+    {
+     "file": "audio/vo/takes/P9_1_t7.wav",
+     "speech_s": 3.93,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 2.54,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.4,
+     "peak": 0.826,
+     "rate_wps": 3.14,
+     "timbre_dist": 4.04,
+     "flags": [
+      "pace 3.14 w/s"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "rank_z": 3.1,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": -3.171
+    },
+    {
+     "file": "audio/vo/takes/P9_1_t8.wav",
+     "speech_s": 3.89,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.57,
+     "f0_median": 82.2,
+     "f0_p90_p10": 1.25,
+     "peak": 0.808,
+     "rate_wps": 2.99,
+     "timbre_dist": 3.48,
+     "flags": [],
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "rank_z": 3.22,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": 0.56
+    },
+    {
+     "file": "audio/vo/takes/P9_1_t9.wav",
+     "speech_s": 3.84,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.6,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.45,
+     "peak": 0.589,
+     "rate_wps": 2.79,
+     "timbre_dist": 3.96,
+     "flags": [],
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "rank_z": 3.31,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 1.051,
+     "heard": "Which group do you think will actually eat the cake?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.051
     }
    ],
-   "pick": 3,
-   "retake": true
+   "pick": 9,
+   "retake": false
   },
   "P9_2": {
    "text": "Two months sounds like the safer bet. More chances to go, less pressure. You can even choose a day when you're particularly hungry.",
@@ -3859,7 +4129,7 @@
      "rank_z": 5.23,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.3)",
-     "pre_score": -3.378
+     "pre_score": -3.918
     },
     {
      "file": "audio/vo/takes/P9_2_t2.wav",
@@ -3900,7 +4170,7 @@
      "rank_z": 4.32,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.2)",
-     "pre_score": -4.567
+     "pre_score": -5.662
     },
     {
      "file": "audio/vo/takes/P9_2_t4.wav",
@@ -3963,7 +4233,7 @@
      "rank_z": 4.67,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.0)",
-     "pre_score": -3.755
+     "pre_score": -4.565
     }
    ],
    "pick": 4,
@@ -4119,7 +4389,7 @@
      "rank_z": 4.64,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.5)",
-     "pre_score": -0.39
+     "pre_score": -1.245
     },
     {
      "file": "audio/vo/takes/P9_4_t2.wav",
@@ -4157,7 +4427,7 @@
      "rank_z": 4.71,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.2)",
-     "pre_score": -0.043
+     "pre_score": -0.493
     },
     {
      "file": "audio/vo/takes/P9_4_t4.wav",
@@ -4216,6 +4486,4391 @@
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.4)",
      "pre_score": 2.763
+    }
+   ],
+   "pick": 4,
+   "retake": false
+  },
+  "P10_1": {
+   "text": "Of the thirty-two people with three weeks, ten used it. About thirty-one percent.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P10_1_t1.wav",
+     "speech_s": 4.54,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 3.3,
+     "f0_median": 109.4,
+     "f0_p90_p10": 1.95,
+     "peak": 0.849,
+     "rate_wps": 3.46,
+     "timbre_dist": 2.52,
+     "flags": [
+      "pitch 109.4 Hz",
+      "pace 3.46 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.73,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -5.866,
+     "heard": "Of the 32 people with three weeks, 10 used it, about 31%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.866
+    },
+    {
+     "file": "audio/vo/takes/P10_1_t2.wav",
+     "speech_s": 4.72,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 3.18,
+     "f0_median": 108.2,
+     "f0_p90_p10": 1.78,
+     "peak": 0.852,
+     "rate_wps": 3.63,
+     "timbre_dist": 2.42,
+     "flags": [
+      "pitch 108.2 Hz",
+      "pace 3.63 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -7.339,
+     "heard": "Of the 32 people with three weeks, 10 used it. About 31%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.339
+    },
+    {
+     "file": "audio/vo/takes/P10_1_t3.wav",
+     "speech_s": 4.77,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 3.14,
+     "f0_median": 103.9,
+     "f0_p90_p10": 1.72,
+     "peak": 0.871,
+     "rate_wps": 3.45,
+     "timbre_dist": 2.43,
+     "flags": [
+      "pitch 103.9 Hz",
+      "pace 3.45 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.07,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -5.414,
+     "heard": "Of the 32 people with three weeks, 10 used it, about 31%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.414
+    },
+    {
+     "file": "audio/vo/takes/P10_1_t4.wav",
+     "speech_s": 5.63,
+     "lead_s": 0.0,
+     "trail_s": 0.45,
+     "wps": 2.66,
+     "f0_median": 95.2,
+     "f0_p90_p10": 1.61,
+     "peak": 0.89,
+     "rate_wps": 3.09,
+     "timbre_dist": 2.74,
+     "flags": [
+      "pace 3.09 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.58,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -0.656,
+     "heard": "Of the 32 people with three weeks, 10 used it, about 31%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.656
+    },
+    {
+     "file": "audio/vo/takes/P10_1_t5.wav",
+     "speech_s": 5.35,
+     "lead_s": 0.0,
+     "trail_s": 0.41,
+     "wps": 2.8,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.81,
+     "peak": 0.843,
+     "rate_wps": 3.69,
+     "timbre_dist": 1.61,
+     "flags": [
+      "pitch 103.3 Hz",
+      "pace 3.69 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 2.99,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -6.494,
+     "heard": "Of the 32 people with three weeks, 10 used it. About 31%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.494
+    },
+    {
+     "file": "audio/vo/takes/P10_1_t6.wav",
+     "speech_s": 4.93,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 3.04,
+     "f0_median": 99.2,
+     "f0_p90_p10": 1.54,
+     "peak": 0.867,
+     "rate_wps": 3.59,
+     "timbre_dist": 1.85,
+     "flags": [
+      "pace 3.59 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -2.612,
+     "heard": "Of the 32 people with three weeks, 10 used it, about 31%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.612
+    }
+   ],
+   "pick": 4,
+   "retake": true
+  },
+  "P10_2": {
+   "text": "Of the thirty-two people with two months, only two used it. About six percent.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P10_2_t1.wav",
+     "speech_s": 4.84,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 3.1,
+     "f0_median": 106.3,
+     "f0_p90_p10": 1.65,
+     "peak": 1.0,
+     "rate_wps": 3.66,
+     "timbre_dist": 2.73,
+     "flags": [
+      "pitch 106.3 Hz",
+      "pace 3.66 w/s",
+      "clipped"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.37,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -10.178,
+     "heard": "Of the 32 people with two months, only two used it. About 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.178
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t2.wav",
+     "speech_s": 4.71,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 3.18,
+     "f0_median": 113.3,
+     "f0_p90_p10": 1.53,
+     "peak": 0.921,
+     "rate_wps": 3.42,
+     "timbre_dist": 1.99,
+     "flags": [
+      "pitch 113.3 Hz",
+      "pace 3.42 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.59,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -7.395,
+     "heard": "Of the 32 people with two months, only two used it, about 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.395
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t3.wav",
+     "speech_s": 4.79,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 3.13,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.76,
+     "peak": 0.827,
+     "rate_wps": 3.86,
+     "timbre_dist": 1.59,
+     "flags": [
+      "pitch 103.3 Hz",
+      "pace 3.86 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.25,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -5.595,
+     "heard": "Of the 32 people with two months, only two used it, about 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.595
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t4.wav",
+     "speech_s": 5.78,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.6,
+     "f0_median": 115.9,
+     "f0_p90_p10": 1.58,
+     "peak": 0.884,
+     "rate_wps": 3.14,
+     "timbre_dist": 2.39,
+     "flags": [
+      "pitch 115.9 Hz",
+      "pace 3.14 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.27,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -6.798,
+     "heard": "Of the 32 people with two months, only two used it. About 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.798
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t5.wav",
+     "speech_s": 6.38,
+     "lead_s": 0.0,
+     "trail_s": 0.26,
+     "wps": 2.35,
+     "f0_median": 108.8,
+     "f0_p90_p10": 1.59,
+     "peak": 0.862,
+     "rate_wps": 2.81,
+     "timbre_dist": 2.63,
+     "flags": [
+      "pitch 108.8 Hz"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.1,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -2.019,
+     "heard": "Of the 32 people with two months, only two used it. About 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.019
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t6.wav",
+     "speech_s": 5.55,
+     "lead_s": 0.0,
+     "trail_s": 0.27,
+     "wps": 2.7,
+     "f0_median": 112.0,
+     "f0_p90_p10": 1.73,
+     "peak": 0.922,
+     "rate_wps": 3.18,
+     "timbre_dist": 1.87,
+     "flags": [
+      "pitch 112.0 Hz",
+      "pace 3.18 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 2.72,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -7.434,
+     "heard": "Of the 32 people with two months, only two used it, about 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.434
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t7.wav",
+     "speech_s": 6.01,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.5,
+     "f0_median": 98.0,
+     "f0_p90_p10": 1.58,
+     "peak": 0.882,
+     "rate_wps": 3.2,
+     "timbre_dist": 2.11,
+     "flags": [
+      "pace 3.2 w/s"
+     ],
+     "style": "clear, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 4.0,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -1.273,
+     "heard": "Of the 32 people with two months, only two used it. About 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.273
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t8.wav",
+     "speech_s": 6.46,
+     "lead_s": 0.0,
+     "trail_s": 0.34,
+     "wps": 2.32,
+     "f0_median": 103.6,
+     "f0_p90_p10": 1.91,
+     "peak": 0.838,
+     "rate_wps": 3.21,
+     "timbre_dist": 1.73,
+     "flags": [
+      "pitch 103.6 Hz",
+      "pace 3.21 w/s"
+     ],
+     "style": "clear, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 3.85,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -4.704,
+     "heard": "Of the 32 people with two months, only two used it. About 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.704
+    },
+    {
+     "file": "audio/vo/takes/P10_2_t9.wav",
+     "speech_s": 5.91,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 2.54,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.41,
+     "peak": 0.862,
+     "rate_wps": 3.14,
+     "timbre_dist": 1.96,
+     "flags": [
+      "pace 3.14 w/s"
+     ],
+     "style": "clear, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 3.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -1.287,
+     "heard": "Of the 32 people with two months, only two used it, about 6%.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.287
+    }
+   ],
+   "pick": 7,
+   "retake": true
+  },
+  "P10_3": {
+   "text": "The group with more time was less likely to get the cake.",
+   "style": "calm, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P10_3_t1.wav",
+     "speech_s": 3.95,
+     "lead_s": 0.0,
+     "trail_s": 0.16,
+     "wps": 3.04,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.71,
+     "peak": 0.831,
+     "rate_wps": 3.21,
+     "timbre_dist": 2.42,
+     "flags": [
+      "pace 3.21 w/s"
+     ],
+     "style": "calm, matter-of-fact",
+     "rank_z": 5.0,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -0.274
+    },
+    {
+     "file": "audio/vo/takes/P10_3_t2.wav",
+     "speech_s": 3.69,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 3.25,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.36,
+     "peak": 0.808,
+     "rate_wps": 3.25,
+     "timbre_dist": 2.45,
+     "flags": [
+      "pace 3.25 w/s"
+     ],
+     "style": "calm, matter-of-fact",
+     "rank_z": 5.21,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": -0.166
+    },
+    {
+     "file": "audio/vo/takes/P10_3_t3.wav",
+     "speech_s": 3.38,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 3.55,
+     "f0_median": 98.6,
+     "f0_p90_p10": 1.35,
+     "peak": 0.897,
+     "rate_wps": 3.55,
+     "timbre_dist": 3.24,
+     "flags": [
+      "pace 3.55 w/s"
+     ],
+     "style": "calm, matter-of-fact",
+     "rank_z": 4.39,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -2.235
+    },
+    {
+     "file": "audio/vo/takes/P10_3_t4.wav",
+     "speech_s": 4.85,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 2.47,
+     "f0_median": 103.9,
+     "f0_p90_p10": 1.95,
+     "peak": 0.821,
+     "rate_wps": 2.59,
+     "timbre_dist": 2.11,
+     "flags": [
+      "pitch 103.9 Hz"
+     ],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.07,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -1.076
+    },
+    {
+     "file": "audio/vo/takes/P10_3_t5.wav",
+     "speech_s": 4.7,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 2.55,
+     "f0_median": 109.4,
+     "f0_p90_p10": 1.47,
+     "peak": 0.854,
+     "rate_wps": 3.06,
+     "timbre_dist": 2.46,
+     "flags": [
+      "pitch 109.4 Hz"
+     ],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.29,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -3.403
+    },
+    {
+     "file": "audio/vo/takes/P10_3_t6.wav",
+     "speech_s": 4.55,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 2.64,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.74,
+     "peak": 0.857,
+     "rate_wps": 2.96,
+     "timbre_dist": 2.1,
+     "flags": [],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 5.21,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 3.51,
+     "heard": "The group with more time was less likely to get the cake.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.51
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P10_4": {
+   "text": "This was a real field experiment by Suzanne Shu and Ayelet Gneezy, published in 2010.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P10_4_t1.wav",
+     "speech_s": 5.35,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 2.99,
+     "f0_median": 98.3,
+     "f0_p90_p10": 1.7,
+     "peak": 0.831,
+     "rate_wps": 3.29,
+     "timbre_dist": 1.95,
+     "flags": [
+      "pace 3.29 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.47,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -0.931,
+     "heard": "This was A Real Field Experiment by Suzanne Hsu and Ayelet Gnisi, published in 2010.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.931
+    },
+    {
+     "file": "audio/vo/takes/P10_4_t2.wav",
+     "speech_s": 5.37,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 2.98,
+     "f0_median": 95.0,
+     "f0_p90_p10": 1.68,
+     "peak": 0.859,
+     "rate_wps": 2.98,
+     "timbre_dist": 1.54,
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.54,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": 3.152,
+     "heard": "This was a real field experiment by Suzanne Hsu and Ayelet Gnisi, published in 2010.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.152
+    },
+    {
+     "file": "audio/vo/takes/P10_4_t3.wav",
+     "speech_s": 5.28,
+     "lead_s": 0.0,
+     "trail_s": 0.48,
+     "wps": 3.03,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.56,
+     "peak": 0.821,
+     "rate_wps": 3.35,
+     "timbre_dist": 2.11,
+     "flags": [
+      "pace 3.35 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.68,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -0.9,
+     "heard": "This was a real field experiment by Suzanne Hsu and Ayelet Gnezzi, published in 2010.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.9
+    },
+    {
+     "file": "audio/vo/takes/P10_4_t4.wav",
+     "speech_s": 6.42,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.49,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.7,
+     "peak": 0.823,
+     "rate_wps": 2.74,
+     "timbre_dist": 1.73,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.7,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 3.621,
+     "heard": "This was a real field experiment by Suzanne Hsu and Ayelet Gnisi, published in 2010.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.621
+    },
+    {
+     "file": "audio/vo/takes/P10_4_t5.wav",
+     "speech_s": 6.11,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.62,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.4,
+     "peak": 0.826,
+     "rate_wps": 2.75,
+     "timbre_dist": 1.76,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.7,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.5)",
+     "pre_score": 2.732,
+     "heard": "This was a real field experiment by Suzanne Hsu and Ayelet Gnisi, published in 2010.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.732
+    },
+    {
+     "file": "audio/vo/takes/P10_4_t6.wav",
+     "speech_s": 6.4,
+     "lead_s": 0.0,
+     "trail_s": 0.34,
+     "wps": 2.5,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.5,
+     "peak": 0.828,
+     "rate_wps": 2.94,
+     "timbre_dist": 1.95,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.28,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": 2.674,
+     "heard": "This was a real field experiment by Suzanne Hsu and Ayelet Gnisi, published in 2010.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.674
+    }
+   ],
+   "pick": 4,
+   "retake": false
+  },
+  "P10_5": {
+   "text": "Not a prediction. Actual voucher redemptions. It's a small experiment, but the reversal is striking.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P10_5_t1.wav",
+     "speech_s": 6.73,
+     "lead_s": 0.0,
+     "trail_s": 0.27,
+     "wps": 2.23,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.72,
+     "peak": 0.85,
+     "rate_wps": 2.65,
+     "timbre_dist": 2.29,
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.81,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 2.387,
+     "heard": "Not a prediction. Actual voucher redemptions. It's a small experiment, but the reversal is striking.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.387
+    },
+    {
+     "file": "audio/vo/takes/P10_5_t2.wav",
+     "speech_s": 7.37,
+     "lead_s": 0.0,
+     "trail_s": 0.24,
+     "wps": 2.04,
+     "f0_median": 96.4,
+     "f0_p90_p10": 1.29,
+     "peak": 0.863,
+     "rate_wps": 2.78,
+     "timbre_dist": 2.56,
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.8,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 2.283
+    },
+    {
+     "file": "audio/vo/takes/P10_5_t3.wav",
+     "speech_s": 6.62,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.27,
+     "f0_median": 105.4,
+     "f0_p90_p10": 1.82,
+     "peak": 0.852,
+     "rate_wps": 2.75,
+     "timbre_dist": 2.51,
+     "flags": [
+      "pitch 105.4 Hz"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.8,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": -0.482
+    },
+    {
+     "file": "audio/vo/takes/P10_5_t4.wav",
+     "speech_s": 8.02,
+     "lead_s": 0.0,
+     "trail_s": 0.29,
+     "wps": 1.87,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.93,
+     "peak": 0.861,
+     "rate_wps": 2.38,
+     "timbre_dist": 2.83,
+     "flags": [
+      "pace 2.38 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.05,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -1.196
+    },
+    {
+     "file": "audio/vo/takes/P10_5_t5.wav",
+     "speech_s": 6.98,
+     "lead_s": 0.0,
+     "trail_s": 0.27,
+     "wps": 2.15,
+     "f0_median": 98.0,
+     "f0_p90_p10": 2.32,
+     "peak": 0.857,
+     "rate_wps": 2.65,
+     "timbre_dist": 2.71,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.79,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 1.981
+    },
+    {
+     "file": "audio/vo/takes/P10_5_t6.wav",
+     "speech_s": 6.99,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 2.15,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.53,
+     "peak": 0.885,
+     "rate_wps": 2.73,
+     "timbre_dist": 2.43,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.98,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 2.321
+    }
+   ],
+   "pick": 1,
+   "retake": false
+  },
+  "P11_1": {
+   "text": "They call the broader pattern procrastination of enjoyable experiences. Apparently, we can procrastinate on pleasure as well as work.",
+   "style": "clear, matter-of-fact, then dry",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P11_1_t1.wav",
+     "speech_s": 9.41,
+     "lead_s": 0.0,
+     "trail_s": 0.49,
+     "wps": 2.02,
+     "f0_median": 88.9,
+     "f0_p90_p10": 1.46,
+     "peak": 0.861,
+     "rate_wps": 2.5,
+     "timbre_dist": 2.58,
+     "flags": [],
+     "style": "clear, matter-of-fact, then dry",
+     "rank_z": 3.97,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 2.007
+    },
+    {
+     "file": "audio/vo/takes/P11_1_t2.wav",
+     "speech_s": 8.16,
+     "lead_s": 0.0,
+     "trail_s": 0.29,
+     "wps": 2.33,
+     "f0_median": 82.0,
+     "f0_p90_p10": 1.62,
+     "peak": 0.867,
+     "rate_wps": 2.51,
+     "timbre_dist": 3.43,
+     "flags": [
+      "pitch 82.0 Hz"
+     ],
+     "style": "clear, matter-of-fact, then dry",
+     "rank_z": 4.27,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -1.388
+    },
+    {
+     "file": "audio/vo/takes/P11_1_t3.wav",
+     "speech_s": 8.69,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.19,
+     "f0_median": 86.1,
+     "f0_p90_p10": 1.71,
+     "peak": 0.871,
+     "rate_wps": 2.59,
+     "timbre_dist": 2.51,
+     "flags": [],
+     "style": "clear, matter-of-fact, then dry",
+     "rank_z": 4.42,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 2.576,
+     "heard": "They call the broader pattern procrastination of enjoyable experiences. Apparently we can procrastinate on pleasure as well as work.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.576
+    },
+    {
+     "file": "audio/vo/takes/P11_1_t4.wav",
+     "speech_s": 9.35,
+     "lead_s": 0.0,
+     "trail_s": 0.57,
+     "wps": 2.03,
+     "f0_median": 87.8,
+     "f0_p90_p10": 1.58,
+     "peak": 0.865,
+     "rate_wps": 2.38,
+     "timbre_dist": 3.61,
+     "flags": [
+      "pace 2.38 w/s"
+     ],
+     "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
+     "rank_z": 4.89,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -0.894
+    },
+    {
+     "file": "audio/vo/takes/P11_1_t5.wav",
+     "speech_s": 8.89,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.14,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.52,
+     "peak": 0.873,
+     "rate_wps": 2.39,
+     "timbre_dist": 2.6,
+     "flags": [
+      "pace 2.39 w/s"
+     ],
+     "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
+     "rank_z": 4.37,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -0.783
+    },
+    {
+     "file": "audio/vo/takes/P11_1_t6.wav",
+     "speech_s": 8.58,
+     "lead_s": 0.0,
+     "trail_s": 0.5,
+     "wps": 2.21,
+     "f0_median": 86.3,
+     "f0_p90_p10": 1.49,
+     "peak": 0.852,
+     "rate_wps": 2.37,
+     "timbre_dist": 2.47,
+     "flags": [
+      "pace 2.37 w/s"
+     ],
+     "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
+     "rank_z": 4.13,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -1.166
+    }
+   ],
+   "pick": 3,
+   "retake": false
+  },
+  "P11_2": {
+   "text": "In a follow-up, people who hadn't redeemed their vouchers tended to report being busy and thinking they could still go later.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P11_2_t1.wav",
+     "speech_s": 6.1,
+     "lead_s": 0.0,
+     "trail_s": 0.45,
+     "wps": 3.61,
+     "f0_median": 92.5,
+     "f0_p90_p10": 1.8,
+     "peak": 0.934,
+     "rate_wps": 3.74,
+     "timbre_dist": 2.71,
+     "flags": [
+      "pace 3.74 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.0,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -2.531
+    },
+    {
+     "file": "audio/vo/takes/P11_2_t2.wav",
+     "speech_s": 6.6,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 3.33,
+     "f0_median": 95.0,
+     "f0_p90_p10": 1.57,
+     "peak": 0.849,
+     "rate_wps": 3.44,
+     "timbre_dist": 3.13,
+     "flags": [
+      "pace 3.44 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.15,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -2.036
+    },
+    {
+     "file": "audio/vo/takes/P11_2_t3.wav",
+     "speech_s": 6.53,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 3.37,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.92,
+     "peak": 0.837,
+     "rate_wps": 3.37,
+     "timbre_dist": 2.19,
+     "flags": [
+      "pace 3.37 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 5.38,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -0.468
+    },
+    {
+     "file": "audio/vo/takes/P11_2_t4.wav",
+     "speech_s": 7.52,
+     "lead_s": 0.0,
+     "trail_s": 0.59,
+     "wps": 2.93,
+     "f0_median": 101.5,
+     "f0_p90_p10": 1.7,
+     "peak": 0.883,
+     "rate_wps": 3.01,
+     "timbre_dist": 2.66,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 2.487
+    },
+    {
+     "file": "audio/vo/takes/P11_2_t5.wav",
+     "speech_s": 8.0,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.75,
+     "f0_median": 92.0,
+     "f0_p90_p10": 2.28,
+     "peak": 0.884,
+     "rate_wps": 3.08,
+     "timbre_dist": 2.68,
+     "flags": [
+      "pace 3.08 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.77,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -0.294
+    },
+    {
+     "file": "audio/vo/takes/P11_2_t6.wav",
+     "speech_s": 8.08,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 2.72,
+     "f0_median": 101.8,
+     "f0_p90_p10": 1.95,
+     "peak": 0.88,
+     "rate_wps": 2.9,
+     "timbre_dist": 2.21,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 5.73,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.2)",
+     "pre_score": 3.91,
+     "heard": "In a follow-up, people who hadn't redeemed their vouchers tended to report being busy and thinking they could still go later.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.91
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P11_3": {
+   "text": "Sam moves his caf\u00e9 visit from Saturday to the next Saturday, until there aren't any Saturdays left.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P11_3_t1.wav",
+     "speech_s": 7.48,
+     "lead_s": 0.0,
+     "trail_s": 0.12,
+     "wps": 2.27,
+     "f0_median": 84.1,
+     "f0_p90_p10": 1.52,
+     "peak": 0.832,
+     "rate_wps": 2.44,
+     "timbre_dist": 3.6,
+     "flags": [],
+     "style": "dry, a small smile",
+     "rank_z": 4.13,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": 1.334
+    },
+    {
+     "file": "audio/vo/takes/P11_3_t2.wav",
+     "speech_s": 6.27,
+     "lead_s": 0.0,
+     "trail_s": 0.29,
+     "wps": 2.71,
+     "f0_median": 82.4,
+     "f0_p90_p10": 1.21,
+     "peak": 0.842,
+     "rate_wps": 3.02,
+     "timbre_dist": 3.04,
+     "flags": [],
+     "style": "dry, a small smile",
+     "rank_z": 4.23,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": 1.733
+    },
+    {
+     "file": "audio/vo/takes/P11_3_t3.wav",
+     "speech_s": 7.8,
+     "lead_s": 0.0,
+     "trail_s": 0.19,
+     "wps": 2.18,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.4,
+     "peak": 0.864,
+     "rate_wps": 2.69,
+     "timbre_dist": 2.74,
+     "flags": [],
+     "style": "dry, a small smile",
+     "rank_z": 4.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 2.825,
+     "heard": "Sam moves his cafe visit from Saturday to the next Saturday until there aren't any Saturdays left.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.825
+    },
+    {
+     "file": "audio/vo/takes/P11_3_t4.wav",
+     "speech_s": 8.87,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 1.92,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.8,
+     "peak": 0.83,
+     "rate_wps": 2.22,
+     "timbre_dist": 2.2,
+     "flags": [
+      "pace 2.22 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 5.05,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -0.314
+    },
+    {
+     "file": "audio/vo/takes/P11_3_t5.wav",
+     "speech_s": 8.3,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.05,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.31,
+     "peak": 0.905,
+     "rate_wps": 2.41,
+     "timbre_dist": 1.95,
+     "flags": [
+      "pace 2.41 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 4.14,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -0.645
+    },
+    {
+     "file": "audio/vo/takes/P11_3_t6.wav",
+     "speech_s": 9.09,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 1.87,
+     "f0_median": 82.9,
+     "f0_p90_p10": 1.5,
+     "peak": 0.817,
+     "rate_wps": 2.33,
+     "timbre_dist": 2.78,
+     "flags": [
+      "pace 2.33 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 3.89,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -1.784
+    }
+   ],
+   "pick": 3,
+   "retake": false
+  },
+  "P11_4": {
+   "text": "Where, exactly, does Sam think he's getting all this extra time?",
+   "style": "dry, a light question",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P11_4_t1.wav",
+     "speech_s": 4.25,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.59,
+     "f0_median": 100.9,
+     "f0_p90_p10": 1.99,
+     "peak": 0.868,
+     "rate_wps": 2.83,
+     "timbre_dist": 2.94,
+     "flags": [],
+     "style": "dry, a light question",
+     "rank_z": 5.23,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 3.233,
+     "heard": "Where exactly does Sam think he's getting all this extra time?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.233
+    },
+    {
+     "file": "audio/vo/takes/P11_4_t2.wav",
+     "speech_s": 4.62,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.38,
+     "f0_median": 100.9,
+     "f0_p90_p10": 2.89,
+     "peak": 0.84,
+     "rate_wps": 2.92,
+     "timbre_dist": 2.56,
+     "flags": [],
+     "style": "dry, a light question",
+     "rank_z": 4.49,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 2.487
+    },
+    {
+     "file": "audio/vo/takes/P11_4_t3.wav",
+     "speech_s": 3.64,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 3.02,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.96,
+     "peak": 0.82,
+     "rate_wps": 3.33,
+     "timbre_dist": 2.6,
+     "flags": [
+      "pace 3.33 w/s"
+     ],
+     "style": "dry, a light question",
+     "rank_z": 5.13,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -0.543
+    },
+    {
+     "file": "audio/vo/takes/P11_4_t4.wav",
+     "speech_s": 4.64,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.37,
+     "f0_median": 105.1,
+     "f0_p90_p10": 2.16,
+     "peak": 0.838,
+     "rate_wps": 2.53,
+     "timbre_dist": 2.4,
+     "flags": [
+      "pitch 105.1 Hz"
+     ],
+     "style": "dry, a light question, at a relaxed, measured pace",
+     "rank_z": 4.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -0.89
+    },
+    {
+     "file": "audio/vo/takes/P11_4_t5.wav",
+     "speech_s": 4.9,
+     "lead_s": 0.0,
+     "trail_s": 0.51,
+     "wps": 2.24,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.9,
+     "peak": 0.843,
+     "rate_wps": 2.77,
+     "timbre_dist": 2.72,
+     "flags": [],
+     "style": "dry, a light question, at a relaxed, measured pace",
+     "rank_z": 3.58,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 2.136
+    },
+    {
+     "file": "audio/vo/takes/P11_4_t6.wav",
+     "speech_s": 4.26,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.58,
+     "f0_median": 105.7,
+     "f0_p90_p10": 1.79,
+     "peak": 0.824,
+     "rate_wps": 2.78,
+     "timbre_dist": 2.79,
+     "flags": [
+      "pitch 105.7 Hz"
+     ],
+     "style": "dry, a light question, at a relaxed, measured pace",
+     "rank_z": 4.82,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": -0.724
+    }
+   ],
+   "pick": 1,
+   "retake": false
+  },
+  "P12_1": {
+   "text": "Imagine a friend asks you to help them move house this afternoon.",
+   "style": "gentle, inviting",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P12_1_t1.wav",
+     "speech_s": 3.74,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 3.21,
+     "f0_median": 90.9,
+     "f0_p90_p10": 2.7,
+     "peak": 0.876,
+     "rate_wps": 3.21,
+     "timbre_dist": 2.7,
+     "flags": [
+      "pace 3.21 w/s"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 3.3,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -2.102
+    },
+    {
+     "file": "audio/vo/takes/P12_1_t2.wav",
+     "speech_s": 3.84,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 3.12,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.64,
+     "peak": 0.836,
+     "rate_wps": 3.31,
+     "timbre_dist": 2.02,
+     "flags": [
+      "pace 3.31 w/s"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 3.85,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": -1.486
+    },
+    {
+     "file": "audio/vo/takes/P12_1_t3.wav",
+     "speech_s": 3.33,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 3.6,
+     "f0_median": 100.9,
+     "f0_p90_p10": 2.73,
+     "peak": 0.827,
+     "rate_wps": 3.6,
+     "timbre_dist": 2.46,
+     "flags": [
+      "pace 3.6 w/s"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 4.17,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -2.267
+    },
+    {
+     "file": "audio/vo/takes/P12_1_t4.wav",
+     "speech_s": 3.91,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 3.07,
+     "f0_median": 88.9,
+     "f0_p90_p10": 1.6,
+     "peak": 0.805,
+     "rate_wps": 3.07,
+     "timbre_dist": 2.97,
+     "flags": [],
+     "style": "gentle, inviting, at a relaxed, measured pace",
+     "rank_z": 4.36,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 2.049
+    },
+    {
+     "file": "audio/vo/takes/P12_1_t5.wav",
+     "speech_s": 4.07,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.95,
+     "f0_median": 96.4,
+     "f0_p90_p10": 2.55,
+     "peak": 0.89,
+     "rate_wps": 2.95,
+     "timbre_dist": 2.87,
+     "flags": [],
+     "style": "gentle, inviting, at a relaxed, measured pace",
+     "rank_z": 4.23,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": 2.187,
+     "heard": "Imagine a friend asks you to help them move house this afternoon.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.187
+    },
+    {
+     "file": "audio/vo/takes/P12_1_t6.wav",
+     "speech_s": 4.14,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.9,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.93,
+     "peak": 0.845,
+     "rate_wps": 2.9,
+     "timbre_dist": 3.09,
+     "flags": [],
+     "style": "gentle, inviting, at a relaxed, measured pace",
+     "rank_z": 3.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 1.686
+    }
+   ],
+   "pick": 5,
+   "retake": false
+  },
+  "P12_2": {
+   "text": "You immediately remember the laundry, the groceries, the emails, and the fact that you haven't eaten.",
+   "style": "calm, listing them evenly",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P12_2_t1.wav",
+     "speech_s": 7.32,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 2.19,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.29,
+     "peak": 0.826,
+     "rate_wps": 3.02,
+     "timbre_dist": 2.71,
+     "flags": [],
+     "style": "calm, listing them evenly",
+     "rank_z": 4.03,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 1.982
+    },
+    {
+     "file": "audio/vo/takes/P12_2_t2.wav",
+     "speech_s": 8.53,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 1.88,
+     "f0_median": 99.2,
+     "f0_p90_p10": 1.3,
+     "peak": 0.846,
+     "rate_wps": 2.69,
+     "timbre_dist": 2.63,
+     "flags": [],
+     "style": "calm, listing them evenly",
+     "rank_z": 3.89,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.16,
+     "heard": "you immediately remember the laundry, the groceries, the emails, and the fact that you haven't eaten.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.16
+    },
+    {
+     "file": "audio/vo/takes/P12_2_t3.wav",
+     "speech_s": 9.0,
+     "lead_s": 0.0,
+     "trail_s": 0.34,
+     "wps": 1.78,
+     "f0_median": 98.0,
+     "f0_p90_p10": 1.42,
+     "peak": 0.834,
+     "rate_wps": 2.74,
+     "timbre_dist": 4.64,
+     "flags": [],
+     "style": "calm, listing them evenly",
+     "rank_z": 4.41,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": 1.832
+    },
+    {
+     "file": "audio/vo/takes/P12_2_t4.wav",
+     "speech_s": 9.14,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 1.75,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.42,
+     "peak": 0.818,
+     "rate_wps": 2.64,
+     "timbre_dist": 3.45,
+     "flags": [],
+     "style": "calm, listing them evenly, at a relaxed, measured pace",
+     "rank_z": 4.32,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": 2.051
+    },
+    {
+     "file": "audio/vo/takes/P12_2_t5.wav",
+     "speech_s": 9.31,
+     "lead_s": 0.0,
+     "trail_s": 0.66,
+     "wps": 1.72,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.32,
+     "peak": 0.848,
+     "rate_wps": 2.28,
+     "timbre_dist": 2.73,
+     "flags": [
+      "pace 2.28 w/s"
+     ],
+     "style": "calm, listing them evenly, at a relaxed, measured pace",
+     "rank_z": 4.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -0.822
+    },
+    {
+     "file": "audio/vo/takes/P12_2_t6.wav",
+     "speech_s": 9.03,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 1.77,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.31,
+     "peak": 0.811,
+     "rate_wps": 2.36,
+     "timbre_dist": 2.93,
+     "flags": [
+      "pitch 104.5 Hz",
+      "pace 2.36 w/s"
+     ],
+     "style": "calm, listing them evenly, at a relaxed, measured pace",
+     "rank_z": 4.33,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -4.842
+    }
+   ],
+   "pick": 2,
+   "retake": false
+  },
+  "P12_3": {
+   "text": "Then they ask if you can do it next month instead. Suddenly, you're a very generous person.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P12_3_t1.wav",
+     "speech_s": 6.09,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.79,
+     "f0_median": 87.6,
+     "f0_p90_p10": 1.67,
+     "peak": 0.882,
+     "rate_wps": 3.21,
+     "timbre_dist": 2.73,
+     "flags": [
+      "pace 3.21 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 4.56,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -0.989
+    },
+    {
+     "file": "audio/vo/takes/P12_3_t2.wav",
+     "speech_s": 6.32,
+     "lead_s": 0.0,
+     "trail_s": 0.52,
+     "wps": 2.69,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.31,
+     "peak": 0.853,
+     "rate_wps": 3.39,
+     "timbre_dist": 2.04,
+     "flags": [
+      "pace 3.39 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 4.34,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -1.18
+    },
+    {
+     "file": "audio/vo/takes/P12_3_t3.wav",
+     "speech_s": 6.29,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 2.7,
+     "f0_median": 87.6,
+     "f0_p90_p10": 1.49,
+     "peak": 0.891,
+     "rate_wps": 3.37,
+     "timbre_dist": 2.06,
+     "flags": [
+      "pace 3.37 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 3.5,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -2.063
+    },
+    {
+     "file": "audio/vo/takes/P12_3_t4.wav",
+     "speech_s": 7.02,
+     "lead_s": 0.0,
+     "trail_s": 0.21,
+     "wps": 2.42,
+     "f0_median": 93.9,
+     "f0_p90_p10": 1.51,
+     "peak": 0.855,
+     "rate_wps": 3.14,
+     "timbre_dist": 2.21,
+     "flags": [
+      "pace 3.14 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 4.59,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -0.438
+    },
+    {
+     "file": "audio/vo/takes/P12_3_t5.wav",
+     "speech_s": 7.41,
+     "lead_s": 0.0,
+     "trail_s": 0.49,
+     "wps": 2.29,
+     "f0_median": 108.8,
+     "f0_p90_p10": 1.62,
+     "peak": 0.839,
+     "rate_wps": 3.19,
+     "timbre_dist": 1.72,
+     "flags": [
+      "pitch 108.8 Hz",
+      "pace 3.19 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 3.96,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -5.533
+    },
+    {
+     "file": "audio/vo/takes/P12_3_t6.wav",
+     "speech_s": 7.02,
+     "lead_s": 0.0,
+     "trail_s": 0.23,
+     "wps": 2.42,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.5,
+     "peak": 0.844,
+     "rate_wps": 3.05,
+     "timbre_dist": 1.72,
+     "flags": [],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 4.56,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 2.961,
+     "heard": "Then they ask if you can do it next month instead. Suddenly, you're a very generous person.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.961
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P12_4": {
+   "text": "Next month is apparently inhabited by a version of you with no responsibilities. Meet Future Sam.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P12_4_t1.wav",
+     "speech_s": 8.65,
+     "lead_s": 0.0,
+     "trail_s": 0.63,
+     "wps": 1.85,
+     "f0_median": 86.6,
+     "f0_p90_p10": 1.19,
+     "peak": 0.832,
+     "rate_wps": 2.23,
+     "timbre_dist": 2.76,
+     "flags": [
+      "pace 2.23 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 5.02,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -0.715
+    },
+    {
+     "file": "audio/vo/takes/P12_4_t2.wav",
+     "speech_s": 6.34,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.52,
+     "f0_median": 86.3,
+     "f0_p90_p10": 1.43,
+     "peak": 0.865,
+     "rate_wps": 2.94,
+     "timbre_dist": 1.55,
+     "flags": [],
+     "style": "dry, a small smile",
+     "rank_z": 4.42,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.998
+    },
+    {
+     "file": "audio/vo/takes/P12_4_t3.wav",
+     "speech_s": 6.53,
+     "lead_s": 0.0,
+     "trail_s": 0.26,
+     "wps": 2.45,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.62,
+     "peak": 0.846,
+     "rate_wps": 2.73,
+     "timbre_dist": 1.69,
+     "flags": [],
+     "style": "dry, a small smile",
+     "rank_z": 4.34,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": 3.235,
+     "heard": "Next month is apparently inhabited by a version of you with no responsibilities. Meet future Sam.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.235
+    },
+    {
+     "file": "audio/vo/takes/P12_4_t4.wav",
+     "speech_s": 7.64,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.09,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.75,
+     "peak": 0.815,
+     "rate_wps": 2.42,
+     "timbre_dist": 1.87,
+     "flags": [],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 4.73,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": 3.071
+    },
+    {
+     "file": "audio/vo/takes/P12_4_t5.wav",
+     "speech_s": 8.28,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 1.93,
+     "f0_median": 90.9,
+     "f0_p90_p10": 1.37,
+     "peak": 0.863,
+     "rate_wps": 2.25,
+     "timbre_dist": 1.49,
+     "flags": [
+      "pace 2.25 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 3.78,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -1.104
+    },
+    {
+     "file": "audio/vo/takes/P12_4_t6.wav",
+     "speech_s": 7.3,
+     "lead_s": 0.0,
+     "trail_s": 0.46,
+     "wps": 2.19,
+     "f0_median": 82.4,
+     "f0_p90_p10": 1.51,
+     "peak": 0.848,
+     "rate_wps": 2.59,
+     "timbre_dist": 2.51,
+     "flags": [],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 3.64,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": 1.648
+    }
+   ],
+   "pick": 3,
+   "retake": false
+  },
+  "P13_1": {
+   "text": "Psychologists Gal Zauberman and John Lynch studied this kind of expectation in a series of seven experiments.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P13_1_t1.wav",
+     "speech_s": 6.32,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.69,
+     "f0_median": 102.7,
+     "f0_p90_p10": 1.85,
+     "peak": 0.836,
+     "rate_wps": 2.69,
+     "timbre_dist": 2.64,
+     "flags": [
+      "pitch 102.7 Hz"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.99,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 0.025
+    },
+    {
+     "file": "audio/vo/takes/P13_1_t2.wav",
+     "speech_s": 5.82,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 2.92,
+     "f0_median": 98.6,
+     "f0_p90_p10": 1.64,
+     "peak": 0.819,
+     "rate_wps": 2.92,
+     "timbre_dist": 2.84,
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.0,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 1.949
+    },
+    {
+     "file": "audio/vo/takes/P13_1_t3.wav",
+     "speech_s": 6.38,
+     "lead_s": 0.0,
+     "trail_s": 0.26,
+     "wps": 2.66,
+     "f0_median": 98.6,
+     "f0_p90_p10": 1.64,
+     "peak": 0.842,
+     "rate_wps": 2.66,
+     "timbre_dist": 2.55,
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 5.32,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": 3.589,
+     "heard": "Psychologists Gal Zauberman and John Lynch studied this kind of expectation in a series of seven experiments.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.589
+    },
+    {
+     "file": "audio/vo/takes/P13_1_t4.wav",
+     "speech_s": 7.53,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.26,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.58,
+     "peak": 0.838,
+     "rate_wps": 2.37,
+     "timbre_dist": 2.28,
+     "flags": [
+      "pace 2.37 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.85,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -0.187
+    },
+    {
+     "file": "audio/vo/takes/P13_1_t5.wav",
+     "speech_s": 7.34,
+     "lead_s": 0.0,
+     "trail_s": 0.5,
+     "wps": 2.32,
+     "f0_median": 96.4,
+     "f0_p90_p10": 1.72,
+     "peak": 0.865,
+     "rate_wps": 2.44,
+     "timbre_dist": 3.0,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.46,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 2.112
+    },
+    {
+     "file": "audio/vo/takes/P13_1_t6.wav",
+     "speech_s": 7.57,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.25,
+     "f0_median": 94.4,
+     "f0_p90_p10": 1.73,
+     "peak": 0.855,
+     "rate_wps": 2.25,
+     "timbre_dist": 2.34,
+     "flags": [
+      "pace 2.25 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.72,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -0.633
+    }
+   ],
+   "pick": 3,
+   "retake": false
+  },
+  "P13_2": {
+   "text": "Their framework is called resource slack.",
+   "style": "clear, matter-of-fact, naming it",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P13_2_t1.wav",
+     "speech_s": 2.77,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 2.17,
+     "f0_median": 106.0,
+     "f0_p90_p10": 1.85,
+     "peak": 0.83,
+     "rate_wps": 2.17,
+     "timbre_dist": 3.43,
+     "flags": [
+      "pitch 106.0 Hz",
+      "pace 2.17 w/s"
+     ],
+     "style": "clear, matter-of-fact, naming it",
+     "rank_z": 3.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": -6.371,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.371
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t2.wav",
+     "speech_s": 2.47,
+     "lead_s": 0.0,
+     "trail_s": 0.34,
+     "wps": 2.43,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.66,
+     "peak": 0.879,
+     "rate_wps": 2.43,
+     "timbre_dist": 2.82,
+     "flags": [
+      "pitch 103.3 Hz"
+     ],
+     "style": "clear, matter-of-fact, naming it",
+     "rank_z": 2.68,
+     "rank_verdict": "plausible",
+     "rank_like": "a dog barking (z +3.4)",
+     "pre_score": -3.056,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.056
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t3.wav",
+     "speech_s": 2.34,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 2.56,
+     "f0_median": 124.2,
+     "f0_p90_p10": 1.54,
+     "peak": 0.818,
+     "rate_wps": 2.8,
+     "timbre_dist": 2.99,
+     "flags": [
+      "pitch 124.2 Hz"
+     ],
+     "style": "clear, matter-of-fact, naming it",
+     "rank_z": 3.92,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": -5.283,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.283
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t4.wav",
+     "speech_s": 2.86,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.1,
+     "f0_median": 105.7,
+     "f0_p90_p10": 1.77,
+     "peak": 0.794,
+     "rate_wps": 2.1,
+     "timbre_dist": 3.49,
+     "flags": [
+      "pitch 105.7 Hz",
+      "pace 2.1 w/s"
+     ],
+     "style": "clear, matter-of-fact, naming it, at a relaxed, measured pace",
+     "rank_z": 3.48,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": -6.767,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.767
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t5.wav",
+     "speech_s": 2.56,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.34,
+     "f0_median": 114.6,
+     "f0_p90_p10": 1.9,
+     "peak": 0.899,
+     "rate_wps": 2.62,
+     "timbre_dist": 3.45,
+     "flags": [
+      "pitch 114.6 Hz"
+     ],
+     "style": "clear, matter-of-fact, naming it, at a relaxed, measured pace",
+     "rank_z": 2.83,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -4.954,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.954
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t6.wav",
+     "speech_s": 2.76,
+     "lead_s": 0.0,
+     "trail_s": 0.51,
+     "wps": 2.17,
+     "f0_median": 109.4,
+     "f0_p90_p10": 1.47,
+     "peak": 0.888,
+     "rate_wps": 2.17,
+     "timbre_dist": 2.8,
+     "flags": [
+      "pitch 109.4 Hz",
+      "pace 2.17 w/s"
+     ],
+     "style": "clear, matter-of-fact, naming it, at a relaxed, measured pace",
+     "rank_z": 4.87,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -5.582,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.582
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t7.wav",
+     "speech_s": 3.53,
+     "lead_s": 0.0,
+     "trail_s": 0.56,
+     "wps": 1.7,
+     "f0_median": 90.7,
+     "f0_p90_p10": 1.41,
+     "peak": 0.897,
+     "rate_wps": 1.7,
+     "timbre_dist": 2.6,
+     "flags": [
+      "pace 1.7 w/s"
+     ],
+     "style": "calm, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 2.66,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.3)",
+     "pre_score": -3.987,
+     "heard": "Their framework is called Resource Slack,",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.987
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t8.wav",
+     "speech_s": 3.04,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 1.97,
+     "f0_median": 86.8,
+     "f0_p90_p10": 1.36,
+     "peak": 0.828,
+     "rate_wps": 1.97,
+     "timbre_dist": 3.05,
+     "flags": [
+      "pace 1.97 w/s"
+     ],
+     "style": "calm, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 3.53,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.5)",
+     "pre_score": -2.909,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.909
+    },
+    {
+     "file": "audio/vo/takes/P13_2_t9.wav",
+     "speech_s": 2.87,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.09,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.36,
+     "peak": 0.814,
+     "rate_wps": 2.31,
+     "timbre_dist": 3.8,
+     "flags": [
+      "pitch 103.3 Hz",
+      "pace 2.31 w/s"
+     ],
+     "style": "calm, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 2.92,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.6)",
+     "pre_score": -6.568,
+     "heard": "Their framework is called Resource Slack.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.568
+    }
+   ],
+   "pick": 8,
+   "retake": true
+  },
+  "P13_3": {
+   "text": "Think of it as the time or money you believe you can spare without neglecting something else.",
+   "style": "calm, explaining",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P13_3_t1.wav",
+     "speech_s": 5.91,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 2.88,
+     "f0_median": 93.3,
+     "f0_p90_p10": 1.79,
+     "peak": 0.871,
+     "rate_wps": 2.99,
+     "timbre_dist": 2.87,
+     "flags": [],
+     "style": "calm, explaining",
+     "rank_z": 4.31,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 2.303
+    },
+    {
+     "file": "audio/vo/takes/P13_3_t2.wav",
+     "speech_s": 7.09,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.4,
+     "f0_median": 89.1,
+     "f0_p90_p10": 1.85,
+     "peak": 0.855,
+     "rate_wps": 2.97,
+     "timbre_dist": 3.05,
+     "flags": [],
+     "style": "calm, explaining",
+     "rank_z": 4.01,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": 1.885
+    },
+    {
+     "file": "audio/vo/takes/P13_3_t3.wav",
+     "speech_s": 6.73,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 2.53,
+     "f0_median": 92.5,
+     "f0_p90_p10": 1.9,
+     "peak": 0.866,
+     "rate_wps": 2.61,
+     "timbre_dist": 2.9,
+     "flags": [],
+     "style": "calm, explaining",
+     "rank_z": 4.7,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": 2.929
+    },
+    {
+     "file": "audio/vo/takes/P13_3_t4.wav",
+     "speech_s": 7.46,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 2.28,
+     "f0_median": 100.3,
+     "f0_p90_p10": 1.76,
+     "peak": 0.856,
+     "rate_wps": 2.85,
+     "timbre_dist": 2.6,
+     "flags": [],
+     "style": "calm, explaining, at a relaxed, measured pace",
+     "rank_z": 4.78,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.934
+    },
+    {
+     "file": "audio/vo/takes/P13_3_t5.wav",
+     "speech_s": 6.89,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 2.47,
+     "f0_median": 101.2,
+     "f0_p90_p10": 1.86,
+     "peak": 0.833,
+     "rate_wps": 2.86,
+     "timbre_dist": 2.42,
+     "flags": [],
+     "style": "calm, explaining, at a relaxed, measured pace",
+     "rank_z": 4.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 2.936,
+     "heard": "Think of it as the time or money you believe you can spare without neglecting something else.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.936
+    },
+    {
+     "file": "audio/vo/takes/P13_3_t6.wav",
+     "speech_s": 7.34,
+     "lead_s": 0.0,
+     "trail_s": 0.45,
+     "wps": 2.32,
+     "f0_median": 98.6,
+     "f0_p90_p10": 1.59,
+     "peak": 0.872,
+     "rate_wps": 2.46,
+     "timbre_dist": 2.3,
+     "flags": [],
+     "style": "calm, explaining, at a relaxed, measured pace",
+     "rank_z": 4.74,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 2.697
+    }
+   ],
+   "pick": 5,
+   "retake": false
+  },
+  "P13_4": {
+   "text": "In one experiment, students rated how much spare time and spare money they expected to have a month from now.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P13_4_t1.wav",
+     "speech_s": 5.86,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 3.41,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.45,
+     "peak": 0.887,
+     "rate_wps": 3.56,
+     "timbre_dist": 2.01,
+     "flags": [
+      "pace 3.56 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.72,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -2.452
+    },
+    {
+     "file": "audio/vo/takes/P13_4_t2.wav",
+     "speech_s": 5.68,
+     "lead_s": 0.0,
+     "trail_s": 0.26,
+     "wps": 3.52,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.88,
+     "peak": 0.864,
+     "rate_wps": 3.52,
+     "timbre_dist": 2.12,
+     "flags": [
+      "pace 3.52 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.1,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.4)",
+     "pre_score": -2.744
+    },
+    {
+     "file": "audio/vo/takes/P13_4_t3.wav",
+     "speech_s": 5.69,
+     "lead_s": 0.0,
+     "trail_s": 0.46,
+     "wps": 3.51,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.94,
+     "peak": 0.839,
+     "rate_wps": 3.65,
+     "timbre_dist": 2.13,
+     "flags": [
+      "pitch 103.3 Hz",
+      "pace 3.65 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.66,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": -5.997
+    },
+    {
+     "file": "audio/vo/takes/P13_4_t4.wav",
+     "speech_s": 7.58,
+     "lead_s": 0.0,
+     "trail_s": 0.45,
+     "wps": 2.64,
+     "f0_median": 95.2,
+     "f0_p90_p10": 1.61,
+     "peak": 0.872,
+     "rate_wps": 2.8,
+     "timbre_dist": 2.1,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.9,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": 2.617
+    },
+    {
+     "file": "audio/vo/takes/P13_4_t5.wav",
+     "speech_s": 7.68,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 2.6,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.62,
+     "peak": 0.873,
+     "rate_wps": 3.02,
+     "timbre_dist": 2.3,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.69,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 2.647,
+     "heard": "In one experiment, students rated how much spare time and spare money they expected to have a month from now.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.647
+    },
+    {
+     "file": "audio/vo/takes/P13_4_t6.wav",
+     "speech_s": 7.15,
+     "lead_s": 0.0,
+     "trail_s": 0.2,
+     "wps": 2.8,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.78,
+     "peak": 0.809,
+     "rate_wps": 3.11,
+     "timbre_dist": 2.93,
+     "flags": [
+      "pace 3.11 w/s"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.23,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -1.024
+    }
+   ],
+   "pick": 5,
+   "retake": false
+  },
+  "P13_5": {
+   "text": "They expected more of both\u2014but especially time. That was the general pattern across their research.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P13_5_t1.wav",
+     "speech_s": 6.01,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 2.66,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.34,
+     "peak": 0.881,
+     "rate_wps": 3.08,
+     "timbre_dist": 2.65,
+     "flags": [
+      "pace 3.08 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.83,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -1.255
+    },
+    {
+     "file": "audio/vo/takes/P13_5_t2.wav",
+     "speech_s": 5.77,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 2.77,
+     "f0_median": 88.9,
+     "f0_p90_p10": 1.77,
+     "peak": 0.84,
+     "rate_wps": 3.16,
+     "timbre_dist": 2.31,
+     "flags": [
+      "pace 3.16 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.02,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -1.158
+    },
+    {
+     "file": "audio/vo/takes/P13_5_t3.wav",
+     "speech_s": 6.2,
+     "lead_s": 0.0,
+     "trail_s": 0.29,
+     "wps": 2.58,
+     "f0_median": 99.2,
+     "f0_p90_p10": 1.81,
+     "peak": 0.903,
+     "rate_wps": 3.35,
+     "timbre_dist": 2.12,
+     "flags": [
+      "pace 3.35 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.73,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -1.923
+    },
+    {
+     "file": "audio/vo/takes/P13_5_t4.wav",
+     "speech_s": 6.77,
+     "lead_s": 0.0,
+     "trail_s": 0.26,
+     "wps": 2.36,
+     "f0_median": 110.0,
+     "f0_p90_p10": 1.91,
+     "peak": 0.852,
+     "rate_wps": 2.65,
+     "timbre_dist": 2.2,
+     "flags": [
+      "pitch 110.0 Hz"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -1.869
+    },
+    {
+     "file": "audio/vo/takes/P13_5_t5.wav",
+     "speech_s": 7.29,
+     "lead_s": 0.0,
+     "trail_s": 0.27,
+     "wps": 2.19,
+     "f0_median": 102.7,
+     "f0_p90_p10": 1.49,
+     "peak": 0.844,
+     "rate_wps": 2.72,
+     "timbre_dist": 2.62,
+     "flags": [
+      "pitch 102.7 Hz"
+     ],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.11,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -0.779
+    },
+    {
+     "file": "audio/vo/takes/P13_5_t6.wav",
+     "speech_s": 6.14,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 2.61,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.76,
+     "peak": 0.896,
+     "rate_wps": 2.9,
+     "timbre_dist": 2.19,
+     "flags": [],
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.47,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 1.964,
+     "heard": "They expected more of both, but especially time. That was the general pattern across their research.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.964
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P13_6": {
+   "text": "Today, you can see the appointments. Next month's inconveniences haven't introduced themselves yet.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P13_6_t1.wav",
+     "speech_s": 6.36,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 2.04,
+     "f0_median": 105.1,
+     "f0_p90_p10": 1.54,
+     "peak": 0.87,
+     "rate_wps": 2.32,
+     "timbre_dist": 1.55,
+     "flags": [
+      "pitch 105.1 Hz",
+      "pace 2.32 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 4.37,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -4.313
+    },
+    {
+     "file": "audio/vo/takes/P13_6_t2.wav",
+     "speech_s": 6.7,
+     "lead_s": 0.0,
+     "trail_s": 0.53,
+     "wps": 1.94,
+     "f0_median": 87.3,
+     "f0_p90_p10": 1.4,
+     "peak": 0.843,
+     "rate_wps": 2.15,
+     "timbre_dist": 2.85,
+     "flags": [
+      "pace 2.15 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 4.73,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -1.196
+    },
+    {
+     "file": "audio/vo/takes/P13_6_t3.wav",
+     "speech_s": 7.34,
+     "lead_s": 0.0,
+     "trail_s": 0.67,
+     "wps": 1.77,
+     "f0_median": 88.4,
+     "f0_p90_p10": 2.22,
+     "peak": 0.765,
+     "rate_wps": 2.08,
+     "timbre_dist": 2.34,
+     "flags": [
+      "pace 2.08 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 3.98,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -1.8
+    },
+    {
+     "file": "audio/vo/takes/P13_6_t4.wav",
+     "speech_s": 7.11,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 1.83,
+     "f0_median": 93.3,
+     "f0_p90_p10": 1.58,
+     "peak": 0.831,
+     "rate_wps": 2.36,
+     "timbre_dist": 2.03,
+     "flags": [
+      "pace 2.36 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 4.61,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -0.304
+    },
+    {
+     "file": "audio/vo/takes/P13_6_t5.wav",
+     "speech_s": 6.59,
+     "lead_s": 0.0,
+     "trail_s": 0.18,
+     "wps": 1.97,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.72,
+     "peak": 0.89,
+     "rate_wps": 2.39,
+     "timbre_dist": 3.35,
+     "flags": [
+      "pace 2.39 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 4.26,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": -1.268
+    },
+    {
+     "file": "audio/vo/takes/P13_6_t6.wav",
+     "speech_s": 5.94,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.19,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.64,
+     "peak": 0.868,
+     "rate_wps": 2.69,
+     "timbre_dist": 2.37,
+     "flags": [],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 3.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 2.034,
+     "heard": "Today, you can see the appointments. Next month's inconveniences haven't introduced themselves yet.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.034
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P14_1": {
+   "text": "So Future Sam accepts the moving day. He accepts another favour, a weekend project, and three completely unrelated invitations.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P14_1_t1.wav",
+     "speech_s": 9.65,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 1.97,
+     "f0_median": 87.3,
+     "f0_p90_p10": 1.59,
+     "peak": 0.854,
+     "rate_wps": 2.2,
+     "timbre_dist": 1.9,
+     "flags": [
+      "pace 2.2 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 4.56,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -0.782,
+     "heard": "So future Sam accepts the moving day, he accepts another favor, a weekend project, and three completely unrelated invitations.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.782
+    },
+    {
+     "file": "audio/vo/takes/P14_1_t2.wav",
+     "speech_s": 11.11,
+     "lead_s": 0.0,
+     "trail_s": 0.6,
+     "wps": 1.71,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.58,
+     "peak": 0.807,
+     "rate_wps": 2.04,
+     "timbre_dist": 1.46,
+     "flags": [
+      "pace 2.04 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 5.17,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -0.149,
+     "heard": "So future Sam accepts the moving day. He accepts another favor, a weekend project, and three completely unrelated invitations.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.149
+    },
+    {
+     "file": "audio/vo/takes/P14_1_t3.wav",
+     "speech_s": 10.26,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 1.85,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.69,
+     "peak": 0.837,
+     "rate_wps": 2.16,
+     "timbre_dist": 1.52,
+     "flags": [
+      "pace 2.16 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 5.6,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.9)",
+     "pre_score": 0.249,
+     "heard": "So future Sam accepts the moving day, he accepts another favor, a weekend project, and three completely unrelated invitations.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.249
+    },
+    {
+     "file": "audio/vo/takes/P14_1_t4.wav",
+     "speech_s": 10.41,
+     "lead_s": 0.0,
+     "trail_s": 0.56,
+     "wps": 1.83,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.38,
+     "peak": 0.852,
+     "rate_wps": 2.19,
+     "timbre_dist": 2.61,
+     "flags": [
+      "pace 2.19 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 5.07,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -0.461,
+     "heard": "So future Sam accepts the moving day. He accepts another favor, a weekend project, and three completely unrelated invitations.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.461
+    },
+    {
+     "file": "audio/vo/takes/P14_1_t5.wav",
+     "speech_s": 10.81,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 1.76,
+     "f0_median": 95.2,
+     "f0_p90_p10": 1.69,
+     "peak": 0.883,
+     "rate_wps": 2.1,
+     "timbre_dist": 1.45,
+     "flags": [
+      "pace 2.1 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 5.58,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": 0.313,
+     "heard": "So future Sam accepts the moving day. He accepts another favor, a weekend project, and three completely unrelated invitations.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.313
+    },
+    {
+     "file": "audio/vo/takes/P14_1_t6.wav",
+     "speech_s": 11.31,
+     "lead_s": 0.0,
+     "trail_s": 0.22,
+     "wps": 1.68,
+     "f0_median": 82.9,
+     "f0_p90_p10": 1.66,
+     "peak": 0.861,
+     "rate_wps": 2.02,
+     "timbre_dist": 1.51,
+     "flags": [
+      "pace 2.02 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 5.63,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": -0.086,
+     "heard": "So future Sam accepts the moving day, he accepts another favor, a weekend project, and three completely unrelated invitations.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.086
+    }
+   ],
+   "pick": 5,
+   "retake": true
+  },
+  "P14_2": {
+   "text": "He's also going to read those books, use that voucher, and finally wear the shoes.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P14_2_t1.wav",
+     "speech_s": 6.4,
+     "lead_s": 0.0,
+     "trail_s": 0.48,
+     "wps": 2.34,
+     "f0_median": 80.3,
+     "f0_p90_p10": 1.09,
+     "peak": 0.86,
+     "rate_wps": 3.21,
+     "timbre_dist": 2.41,
+     "flags": [
+      "pitch 80.3 Hz",
+      "pace 3.21 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 3.11,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -5.841
+    },
+    {
+     "file": "audio/vo/takes/P14_2_t2.wav",
+     "speech_s": 5.63,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.66,
+     "f0_median": 90.9,
+     "f0_p90_p10": 1.28,
+     "peak": 0.869,
+     "rate_wps": 3.21,
+     "timbre_dist": 2.15,
+     "flags": [
+      "pace 3.21 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 4.64,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -0.487
+    },
+    {
+     "file": "audio/vo/takes/P14_2_t3.wav",
+     "speech_s": 6.2,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.42,
+     "f0_median": 87.8,
+     "f0_p90_p10": 1.8,
+     "peak": 0.843,
+     "rate_wps": 2.86,
+     "timbre_dist": 1.91,
+     "flags": [],
+     "style": "dry, a small smile",
+     "rank_z": 4.2,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": 2.833,
+     "heard": "He's also going to read those books, use that voucher, and finally wear the shoes.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.833
+    },
+    {
+     "file": "audio/vo/takes/P14_2_t4.wav",
+     "speech_s": 6.15,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 2.44,
+     "f0_median": 85.8,
+     "f0_p90_p10": 1.53,
+     "peak": 0.843,
+     "rate_wps": 3.21,
+     "timbre_dist": 2.5,
+     "flags": [
+      "pace 3.21 w/s"
+     ],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 3.96,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -1.546
+    },
+    {
+     "file": "audio/vo/takes/P14_2_t5.wav",
+     "speech_s": 5.75,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.61,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.46,
+     "peak": 0.86,
+     "rate_wps": 3.01,
+     "timbre_dist": 1.81,
+     "flags": [],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 4.39,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 2.614
+    },
+    {
+     "file": "audio/vo/takes/P14_2_t6.wav",
+     "speech_s": 6.14,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.44,
+     "f0_median": 87.3,
+     "f0_p90_p10": 1.28,
+     "peak": 0.826,
+     "rate_wps": 2.75,
+     "timbre_dist": 2.66,
+     "flags": [],
+     "style": "dry, a small smile, at a relaxed, measured pace",
+     "rank_z": 2.8,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": 1.278
+    }
+   ],
+   "pick": 3,
+   "retake": false
+  },
+  "P14_3": {
+   "text": "He's doing remarkably well, considering he hasn't arrived yet.",
+   "style": "dry, deadpan, no lift at the end",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P14_3_t1.wav",
+     "speech_s": 4.53,
+     "lead_s": 0.0,
+     "trail_s": 0.38,
+     "wps": 1.99,
+     "f0_median": 85.8,
+     "f0_p90_p10": 1.5,
+     "peak": 0.83,
+     "rate_wps": 2.51,
+     "timbre_dist": 3.27,
+     "flags": [],
+     "style": "dry, deadpan, no lift at the end",
+     "rank_z": 3.42,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 1.009,
+     "heard": "He's doing remarkably well, considering he hasn't arrived yet.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.009
+    },
+    {
+     "file": "audio/vo/takes/P14_3_t2.wav",
+     "speech_s": 5.36,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 1.68,
+     "f0_median": 85.8,
+     "f0_p90_p10": 1.45,
+     "peak": 0.805,
+     "rate_wps": 2.24,
+     "timbre_dist": 3.39,
+     "flags": [
+      "pace 2.24 w/s"
+     ],
+     "style": "dry, deadpan, no lift at the end",
+     "rank_z": 3.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -2.63
+    },
+    {
+     "file": "audio/vo/takes/P14_3_t3.wav",
+     "speech_s": 3.96,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 2.27,
+     "f0_median": 83.9,
+     "f0_p90_p10": 1.47,
+     "peak": 0.816,
+     "rate_wps": 2.27,
+     "timbre_dist": 2.82,
+     "flags": [
+      "pace 2.27 w/s"
+     ],
+     "style": "dry, deadpan, no lift at the end",
+     "rank_z": 2.68,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +2.9)",
+     "pre_score": -3.105
+    },
+    {
+     "file": "audio/vo/takes/P14_3_t4.wav",
+     "speech_s": 4.67,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 1.93,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.6,
+     "peak": 0.874,
+     "rate_wps": 2.14,
+     "timbre_dist": 3.32,
+     "flags": [
+      "pace 2.14 w/s"
+     ],
+     "style": "dry, deadpan, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 3.29,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.3)",
+     "pre_score": -2.809
+    },
+    {
+     "file": "audio/vo/takes/P14_3_t5.wav",
+     "speech_s": 4.68,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 1.92,
+     "f0_median": 83.9,
+     "f0_p90_p10": 1.17,
+     "peak": 0.856,
+     "rate_wps": 2.23,
+     "timbre_dist": 3.93,
+     "flags": [
+      "pace 2.23 w/s"
+     ],
+     "style": "dry, deadpan, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 2.12,
+     "rank_verdict": "weak",
+     "rank_like": "a voice-over narration (z +3.1)",
+     "pre_score": -4.308
+    },
+    {
+     "file": "audio/vo/takes/P14_3_t6.wav",
+     "speech_s": 5.5,
+     "lead_s": 0.0,
+     "trail_s": 0.06,
+     "wps": 1.64,
+     "f0_median": 84.9,
+     "f0_p90_p10": 1.38,
+     "peak": 0.857,
+     "rate_wps": 1.94,
+     "timbre_dist": 3.0,
+     "flags": [
+      "pace 1.94 w/s"
+     ],
+     "style": "dry, deadpan, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 3.03,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -3.525
+    }
+   ],
+   "pick": 1,
+   "retake": false
+  },
+  "P15_1": {
+   "text": "Then next month becomes this month.",
+   "style": "calm, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P15_1_t1.wav",
+     "speech_s": 2.68,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.24,
+     "f0_median": 97.8,
+     "f0_p90_p10": 1.34,
+     "peak": 0.843,
+     "rate_wps": 2.5,
+     "timbre_dist": 3.05,
+     "flags": [],
+     "style": "calm, matter-of-fact",
+     "rank_z": 3.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 1.462
+    },
+    {
+     "file": "audio/vo/takes/P15_1_t2.wav",
+     "speech_s": 2.67,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 2.25,
+     "f0_median": 93.3,
+     "f0_p90_p10": 1.22,
+     "peak": 0.841,
+     "rate_wps": 2.43,
+     "timbre_dist": 3.26,
+     "flags": [],
+     "style": "calm, matter-of-fact",
+     "rank_z": 4.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": 1.974,
+     "heard": "Then next month becomes this month.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.974
+    },
+    {
+     "file": "audio/vo/takes/P15_1_t3.wav",
+     "speech_s": 1.96,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 3.06,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.25,
+     "peak": 0.848,
+     "rate_wps": 3.06,
+     "timbre_dist": 2.81,
+     "flags": [],
+     "style": "calm, matter-of-fact",
+     "rank_z": 3.66,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 1.179
+    },
+    {
+     "file": "audio/vo/takes/P15_1_t4.wav",
+     "speech_s": 2.67,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.25,
+     "f0_median": 107.5,
+     "f0_p90_p10": 1.44,
+     "peak": 0.864,
+     "rate_wps": 2.25,
+     "timbre_dist": 2.83,
+     "flags": [
+      "pitch 107.5 Hz",
+      "pace 2.25 w/s"
+     ],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.4,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -5.532
+    },
+    {
+     "file": "audio/vo/takes/P15_1_t5.wav",
+     "speech_s": 2.95,
+     "lead_s": 0.0,
+     "trail_s": 0.38,
+     "wps": 2.03,
+     "f0_median": 100.0,
+     "f0_p90_p10": 1.28,
+     "peak": 0.863,
+     "rate_wps": 2.4,
+     "timbre_dist": 2.53,
+     "flags": [
+      "pace 2.4 w/s"
+     ],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.3,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -1.045
+    },
+    {
+     "file": "audio/vo/takes/P15_1_t6.wav",
+     "speech_s": 2.92,
+     "lead_s": 0.0,
+     "trail_s": 0.45,
+     "wps": 2.05,
+     "f0_median": 95.2,
+     "f0_p90_p10": 1.16,
+     "peak": 0.842,
+     "rate_wps": 2.23,
+     "timbre_dist": 2.03,
+     "flags": [
+      "pace 2.23 w/s"
+     ],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.24,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -1.034
+    }
+   ],
+   "pick": 2,
+   "retake": false
+  },
+  "P15_2": {
+   "text": "The shoes feel more special than ever, and the day worthy of them is somehow still somewhere ahead.",
+   "style": "calm, quiet, no lift at the end",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P15_2_t1.wav",
+     "speech_s": 8.61,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.09,
+     "f0_median": 92.3,
+     "f0_p90_p10": 1.6,
+     "peak": 0.864,
+     "rate_wps": 2.69,
+     "timbre_dist": 1.61,
+     "flags": [],
+     "style": "calm, quiet, no lift at the end",
+     "rank_z": 5.02,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": 4.076,
+     "heard": "The shoes feel more special than ever, and the day worthy of them is somehow still somewhere ahead.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.076
+    },
+    {
+     "file": "audio/vo/takes/P15_2_t2.wav",
+     "speech_s": 7.5,
+     "lead_s": 0.0,
+     "trail_s": 0.34,
+     "wps": 2.4,
+     "f0_median": 89.1,
+     "f0_p90_p10": 1.18,
+     "peak": 0.816,
+     "rate_wps": 3.05,
+     "timbre_dist": 2.5,
+     "flags": [],
+     "style": "calm, quiet, no lift at the end",
+     "rank_z": 3.9,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": 1.875
+    },
+    {
+     "file": "audio/vo/takes/P15_2_t3.wav",
+     "speech_s": 7.5,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 2.4,
+     "f0_median": 86.6,
+     "f0_p90_p10": 1.53,
+     "peak": 0.773,
+     "rate_wps": 3.12,
+     "timbre_dist": 2.49,
+     "flags": [
+      "pace 3.12 w/s"
+     ],
+     "style": "calm, quiet, no lift at the end",
+     "rank_z": 3.55,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -1.722
+    },
+    {
+     "file": "audio/vo/takes/P15_2_t4.wav",
+     "speech_s": 7.6,
+     "lead_s": 0.0,
+     "trail_s": 0.41,
+     "wps": 2.37,
+     "f0_median": 95.8,
+     "f0_p90_p10": 1.41,
+     "peak": 0.832,
+     "rate_wps": 2.78,
+     "timbre_dist": 3.46,
+     "flags": [],
+     "style": "calm, quiet, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 4.55,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 2.607
+    },
+    {
+     "file": "audio/vo/takes/P15_2_t5.wav",
+     "speech_s": 7.7,
+     "lead_s": 0.0,
+     "trail_s": 0.46,
+     "wps": 2.34,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.66,
+     "peak": 0.811,
+     "rate_wps": 2.84,
+     "timbre_dist": 3.01,
+     "flags": [],
+     "style": "calm, quiet, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 5.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": 3.581
+    },
+    {
+     "file": "audio/vo/takes/P15_2_t6.wav",
+     "speech_s": 9.27,
+     "lead_s": 0.0,
+     "trail_s": 0.25,
+     "wps": 1.94,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.46,
+     "peak": 0.848,
+     "rate_wps": 2.31,
+     "timbre_dist": 2.07,
+     "flags": [
+      "pace 2.31 w/s"
+     ],
+     "style": "calm, quiet, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 4.25,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -0.937
+    }
+   ],
+   "pick": 1,
+   "retake": false
+  },
+  "P16_1": {
+   "text": "Welcome back to the museum. We've added a few new exhibits.",
+   "style": "calm, observational",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P16_1_t1.wav",
+     "speech_s": 3.68,
+     "lead_s": 0.0,
+     "trail_s": 0.53,
+     "wps": 2.99,
+     "f0_median": 103.9,
+     "f0_p90_p10": 1.82,
+     "peak": 0.848,
+     "rate_wps": 3.74,
+     "timbre_dist": 2.69,
+     "flags": [
+      "pitch 103.9 Hz",
+      "pace 3.74 w/s"
+     ],
+     "style": "calm, observational",
+     "rank_z": 4.97,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": -5.007,
+     "heard": "Welcome back to the museum. We've added a few new exhibits.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.007
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t2.wav",
+     "speech_s": 4.07,
+     "lead_s": 0.0,
+     "trail_s": 0.12,
+     "wps": 2.7,
+     "f0_median": 102.7,
+     "f0_p90_p10": 1.72,
+     "peak": 0.809,
+     "rate_wps": 3.72,
+     "timbre_dist": 3.19,
+     "flags": [
+      "pitch 102.7 Hz",
+      "pace 3.72 w/s"
+     ],
+     "style": "calm, observational",
+     "rank_z": 4.77,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.9)",
+     "pre_score": -5.365,
+     "heard": "Welcome back to the museum. We've added a few new exhibits.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.365
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t3.wav",
+     "speech_s": 3.99,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.76,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.47,
+     "peak": 0.872,
+     "rate_wps": 3.46,
+     "timbre_dist": 2.88,
+     "flags": [
+      "pace 3.46 w/s"
+     ],
+     "style": "calm, observational",
+     "rank_z": 5.3,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": -0.881,
+     "heard": "Welcome back to the museum. We've added a few new exhibits.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.881
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t4.wav",
+     "speech_s": 3.41,
+     "lead_s": 0.0,
+     "trail_s": 0.41,
+     "wps": 3.23,
+     "f0_median": 96.6,
+     "f0_p90_p10": 1.5,
+     "peak": 0.869,
+     "rate_wps": 3.96,
+     "timbre_dist": 2.76,
+     "flags": [
+      "pace 3.96 w/s"
+     ],
+     "style": "calm, observational, at a relaxed, measured pace",
+     "rank_z": 4.36,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -2.84,
+     "heard": "Welcome back to the museum. We've added a few new exhibits.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.84
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t5.wav",
+     "speech_s": 3.81,
+     "lead_s": 0.0,
+     "trail_s": 0.24,
+     "wps": 2.89,
+     "f0_median": 99.5,
+     "f0_p90_p10": 1.94,
+     "peak": 0.89,
+     "rate_wps": 3.54,
+     "timbre_dist": 2.33,
+     "flags": [
+      "pace 3.54 w/s"
+     ],
+     "style": "calm, observational, at a relaxed, measured pace",
+     "rank_z": 5.07,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -1.115,
+     "heard": "Welcome back to the museum. We've added a few new exhibits.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.115
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t6.wav",
+     "speech_s": 4.16,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 2.64,
+     "f0_median": 101.2,
+     "f0_p90_p10": 1.65,
+     "peak": 0.823,
+     "rate_wps": 3.19,
+     "timbre_dist": 2.14,
+     "flags": [
+      "pace 3.19 w/s"
+     ],
+     "style": "calm, observational, at a relaxed, measured pace",
+     "rank_z": 4.55,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": -0.844,
+     "heard": "Welcome back to the museum. We've added a few new exhibits.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.844
+    }
+   ],
+   "pick": 6,
+   "retake": true
+  },
+  "P16_2": {
+   "text": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+   "style": "calm, observational, listing them evenly",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P16_2_t1.wav",
+     "speech_s": 16.2,
+     "lead_s": 0.0,
+     "trail_s": 0.51,
+     "wps": 2.04,
+     "f0_median": 77.4,
+     "f0_p90_p10": 1.48,
+     "peak": 0.842,
+     "rate_wps": 2.65,
+     "timbre_dist": 2.38,
+     "flags": [
+      "pitch 77.4 Hz"
+     ],
+     "style": "calm, observational, listing them evenly",
+     "rank_z": 5.13,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.8)",
+     "pre_score": 0.134,
+     "heard": "A notebook for the ideas Sam was going to write down, a ticket for the trip he was going to take, a conversation he was going to have when things were less complicated.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.134
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t2.wav",
+     "speech_s": 13.57,
+     "lead_s": 0.0,
+     "trail_s": 0.38,
+     "wps": 2.43,
+     "f0_median": 81.0,
+     "f0_p90_p10": 1.23,
+     "peak": 0.906,
+     "rate_wps": 3.22,
+     "timbre_dist": 2.44,
+     "flags": [
+      "pitch 81.0 Hz",
+      "pace 3.22 w/s"
+     ],
+     "style": "calm, observational, listing them evenly",
+     "rank_z": 4.15,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -4.539,
+     "heard": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.539
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t3.wav",
+     "speech_s": 13.08,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.52,
+     "f0_median": 90.9,
+     "f0_p90_p10": 1.34,
+     "peak": 0.868,
+     "rate_wps": 3.5,
+     "timbre_dist": 2.09,
+     "flags": [
+      "pace 3.5 w/s"
+     ],
+     "style": "calm, observational, listing them evenly",
+     "rank_z": 5.51,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.8)",
+     "pre_score": -0.219,
+     "heard": "a notebook for the ideas Sam was going to write down, a ticket for the trip he was going to take, a conversation he was going to have when things were less complicated.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.219
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t4.wav",
+     "speech_s": 15.92,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.07,
+     "f0_median": 84.4,
+     "f0_p90_p10": 1.26,
+     "peak": 0.834,
+     "rate_wps": 3.12,
+     "timbre_dist": 2.51,
+     "flags": [
+      "pace 3.12 w/s"
+     ],
+     "style": "calm, observational, listing them evenly, at a relaxed, measured pace",
+     "rank_z": 4.88,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -0.49,
+     "heard": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.49
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t5.wav",
+     "speech_s": 14.43,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.29,
+     "f0_median": 90.9,
+     "f0_p90_p10": 1.51,
+     "peak": 0.859,
+     "rate_wps": 3.19,
+     "timbre_dist": 1.94,
+     "flags": [
+      "pace 3.19 w/s"
+     ],
+     "style": "calm, observational, listing them evenly, at a relaxed, measured pace",
+     "rank_z": 5.65,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.1)",
+     "pre_score": 0.672,
+     "heard": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.672
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t6.wav",
+     "speech_s": 12.85,
+     "lead_s": 0.0,
+     "trail_s": 0.59,
+     "wps": 2.57,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.57,
+     "peak": 0.808,
+     "rate_wps": 3.26,
+     "timbre_dist": 2.29,
+     "flags": [
+      "pace 3.26 w/s"
+     ],
+     "style": "calm, observational, listing them evenly, at a relaxed, measured pace",
+     "rank_z": 5.08,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": -0.286,
+     "heard": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.286
+    }
+   ],
+   "pick": 5,
+   "retake": true
+  },
+  "P16_3": {
+   "text": "Some exhibits don't even have objects in them. Just little signs explaining what was supposed to happen.",
+   "style": "calm, quiet",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P16_3_t1.wav",
+     "speech_s": 7.34,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.32,
+     "f0_median": 92.5,
+     "f0_p90_p10": 1.29,
+     "peak": 0.809,
+     "rate_wps": 3.0,
+     "timbre_dist": 3.49,
+     "flags": [],
+     "style": "calm, quiet",
+     "rank_z": 4.66,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": 2.354
+    },
+    {
+     "file": "audio/vo/takes/P16_3_t2.wav",
+     "speech_s": 8.18,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.08,
+     "f0_median": 85.3,
+     "f0_p90_p10": 1.44,
+     "peak": 0.83,
+     "rate_wps": 2.66,
+     "timbre_dist": 3.51,
+     "flags": [],
+     "style": "calm, quiet",
+     "rank_z": 4.65,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": 2.427,
+     "heard": "Some exhibits don't even have objects in them, just little signs explaining what was supposed to happen.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.427
+    },
+    {
+     "file": "audio/vo/takes/P16_3_t3.wav",
+     "speech_s": 6.83,
+     "lead_s": 0.0,
+     "trail_s": 0.47,
+     "wps": 2.49,
+     "f0_median": 85.3,
+     "f0_p90_p10": 1.81,
+     "peak": 0.82,
+     "rate_wps": 3.09,
+     "timbre_dist": 3.77,
+     "flags": [
+      "pace 3.09 w/s"
+     ],
+     "style": "calm, quiet",
+     "rank_z": 4.39,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -1.509
+    },
+    {
+     "file": "audio/vo/takes/P16_3_t4.wav",
+     "speech_s": 8.3,
+     "lead_s": 0.0,
+     "trail_s": 0.68,
+     "wps": 2.05,
+     "f0_median": 95.5,
+     "f0_p90_p10": 1.75,
+     "peak": 0.796,
+     "rate_wps": 2.4,
+     "timbre_dist": 2.83,
+     "flags": [
+      "pace 2.4 w/s"
+     ],
+     "style": "calm, quiet, at a relaxed, measured pace",
+     "rank_z": 3.13,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -2.185
+    },
+    {
+     "file": "audio/vo/takes/P16_3_t5.wav",
+     "speech_s": 8.19,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.08,
+     "f0_median": 103.9,
+     "f0_p90_p10": 1.5,
+     "peak": 0.831,
+     "rate_wps": 2.71,
+     "timbre_dist": 3.22,
+     "flags": [
+      "pitch 103.9 Hz"
+     ],
+     "style": "calm, quiet, at a relaxed, measured pace",
+     "rank_z": 4.29,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -0.879
+    },
+    {
+     "file": "audio/vo/takes/P16_3_t6.wav",
+     "speech_s": 8.41,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.02,
+     "f0_median": 85.8,
+     "f0_p90_p10": 1.39,
+     "peak": 0.829,
+     "rate_wps": 2.61,
+     "timbre_dist": 2.83,
+     "flags": [],
+     "style": "calm, quiet, at a relaxed, measured pace",
+     "rank_z": 3.73,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": 1.758
+    }
+   ],
+   "pick": 2,
+   "retake": false
+  },
+  "P17_1": {
+   "text": "Welcome to the Museum of Someday. Admission is free.",
+   "style": "calm, observational",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P17_1_t1.wav",
+     "speech_s": 4.31,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.09,
+     "f0_median": 88.6,
+     "f0_p90_p10": 1.64,
+     "peak": 0.847,
+     "rate_wps": 2.83,
+     "timbre_dist": 2.74,
+     "flags": [],
+     "style": "calm, observational",
+     "rank_z": 4.56,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.875,
+     "heard": "Welcome to the Museum of Someday. Admission is free.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.875
+    },
+    {
+     "file": "audio/vo/takes/P17_1_t2.wav",
+     "speech_s": 4.13,
+     "lead_s": 0.0,
+     "trail_s": 0.22,
+     "wps": 2.18,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.65,
+     "peak": 0.819,
+     "rate_wps": 2.72,
+     "timbre_dist": 2.87,
+     "flags": [
+      "pitch 104.5 Hz"
+     ],
+     "style": "calm, observational",
+     "rank_z": 5.3,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": 0.304
+    },
+    {
+     "file": "audio/vo/takes/P17_1_t3.wav",
+     "speech_s": 3.81,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.36,
+     "f0_median": 82.9,
+     "f0_p90_p10": 1.77,
+     "peak": 0.837,
+     "rate_wps": 3.0,
+     "timbre_dist": 2.94,
+     "flags": [],
+     "style": "calm, observational",
+     "rank_z": 4.27,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": 1.887
+    },
+    {
+     "file": "audio/vo/takes/P17_1_t4.wav",
+     "speech_s": 4.61,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 1.95,
+     "f0_median": 100.3,
+     "f0_p90_p10": 1.46,
+     "peak": 0.84,
+     "rate_wps": 2.62,
+     "timbre_dist": 2.97,
+     "flags": [],
+     "style": "calm, observational, at a relaxed, measured pace",
+     "rank_z": 4.64,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 2.543
+    },
+    {
+     "file": "audio/vo/takes/P17_1_t5.wav",
+     "speech_s": 4.09,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.2,
+     "f0_median": 107.5,
+     "f0_p90_p10": 1.46,
+     "peak": 0.825,
+     "rate_wps": 2.81,
+     "timbre_dist": 2.92,
+     "flags": [
+      "pitch 107.5 Hz"
+     ],
+     "style": "calm, observational, at a relaxed, measured pace",
+     "rank_z": 4.97,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -0.237
+    },
+    {
+     "file": "audio/vo/takes/P17_1_t6.wav",
+     "speech_s": 4.56,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 1.97,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.59,
+     "peak": 0.89,
+     "rate_wps": 2.63,
+     "timbre_dist": 3.27,
+     "flags": [],
+     "style": "calm, observational, at a relaxed, measured pace",
+     "rank_z": 4.55,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": 2.253
+    }
+   ],
+   "pick": 1,
+   "retake": false
+  },
+  "P17_2": {
+   "text": "The exhibits have one rule: please do not touch.",
+   "style": "calm, dry",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P17_2_t1.wav",
+     "speech_s": 4.07,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 2.21,
+     "f0_median": 87.1,
+     "f0_p90_p10": 1.38,
+     "peak": 0.828,
+     "rate_wps": 2.64,
+     "timbre_dist": 2.62,
+     "flags": [],
+     "style": "calm, dry",
+     "rank_z": 3.98,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": 2.23
+    },
+    {
+     "file": "audio/vo/takes/P17_2_t2.wav",
+     "speech_s": 3.46,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.6,
+     "f0_median": 83.9,
+     "f0_p90_p10": 1.09,
+     "peak": 0.768,
+     "rate_wps": 3.38,
+     "timbre_dist": 3.11,
+     "flags": [
+      "pace 3.38 w/s"
+     ],
+     "style": "calm, dry",
+     "rank_z": 2.61,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -3.648
+    },
+    {
+     "file": "audio/vo/takes/P17_2_t3.wav",
+     "speech_s": 4.31,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 2.09,
+     "f0_median": 89.6,
+     "f0_p90_p10": 1.37,
+     "peak": 0.811,
+     "rate_wps": 2.59,
+     "timbre_dist": 2.0,
+     "flags": [],
+     "style": "calm, dry",
+     "rank_z": 3.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.301
+    },
+    {
+     "file": "audio/vo/takes/P17_2_t4.wav",
+     "speech_s": 4.31,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.09,
+     "f0_median": 87.8,
+     "f0_p90_p10": 1.33,
+     "peak": 0.802,
+     "rate_wps": 2.82,
+     "timbre_dist": 2.27,
+     "flags": [],
+     "style": "calm, dry, at a relaxed, measured pace",
+     "rank_z": 3.57,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 2.11
+    },
+    {
+     "file": "audio/vo/takes/P17_2_t5.wav",
+     "speech_s": 4.28,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.1,
+     "f0_median": 94.4,
+     "f0_p90_p10": 1.37,
+     "peak": 0.838,
+     "rate_wps": 2.69,
+     "timbre_dist": 2.7,
+     "flags": [],
+     "style": "calm, dry, at a relaxed, measured pace",
+     "rank_z": 3.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 2.177
+    },
+    {
+     "file": "audio/vo/takes/P17_2_t6.wav",
+     "speech_s": 4.48,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 2.01,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.25,
+     "peak": 0.771,
+     "rate_wps": 2.54,
+     "timbre_dist": 2.24,
+     "flags": [],
+     "style": "calm, dry, at a relaxed, measured pace",
+     "rank_z": 4.49,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.824,
+     "heard": "The exhibits have one rule. Please do not touch.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.824
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P17_3": {
+   "text": "The shoes were never waiting for a better day on their own. Sam was deciding which days counted.",
+   "style": "calm, quiet, plain, no lift at the end",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P17_3_t1.wav",
+     "speech_s": 6.5,
+     "lead_s": 0.0,
+     "trail_s": 0.27,
+     "wps": 2.77,
+     "f0_median": 84.9,
+     "f0_p90_p10": 1.34,
+     "peak": 0.829,
+     "rate_wps": 3.24,
+     "timbre_dist": 3.55,
+     "flags": [
+      "pace 3.24 w/s"
+     ],
+     "style": "calm, quiet, plain, no lift at the end",
+     "rank_z": 3.17,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -2.962
+    },
+    {
+     "file": "audio/vo/takes/P17_3_t2.wav",
+     "speech_s": 7.43,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.42,
+     "f0_median": 86.8,
+     "f0_p90_p10": 1.17,
+     "peak": 0.825,
+     "rate_wps": 2.71,
+     "timbre_dist": 2.95,
+     "flags": [],
+     "style": "calm, quiet, plain, no lift at the end",
+     "rank_z": 4.31,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": 2.536
+    },
+    {
+     "file": "audio/vo/takes/P17_3_t3.wav",
+     "speech_s": 7.2,
+     "lead_s": 0.0,
+     "trail_s": 0.19,
+     "wps": 2.5,
+     "f0_median": 84.9,
+     "f0_p90_p10": 1.4,
+     "peak": 0.804,
+     "rate_wps": 2.85,
+     "timbre_dist": 4.37,
+     "flags": [],
+     "style": "calm, quiet, plain, no lift at the end",
+     "rank_z": 3.72,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": 1.029
+    },
+    {
+     "file": "audio/vo/takes/P17_3_t4.wav",
+     "speech_s": 7.78,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.31,
+     "f0_median": 90.7,
+     "f0_p90_p10": 1.62,
+     "peak": 0.827,
+     "rate_wps": 2.6,
+     "timbre_dist": 3.01,
+     "flags": [],
+     "style": "calm, quiet, plain, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 4.24,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 2.352
+    },
+    {
+     "file": "audio/vo/takes/P17_3_t5.wav",
+     "speech_s": 8.84,
+     "lead_s": 0.0,
+     "trail_s": 0.36,
+     "wps": 2.04,
+     "f0_median": 82.0,
+     "f0_p90_p10": 1.38,
+     "peak": 0.845,
+     "rate_wps": 2.52,
+     "timbre_dist": 3.84,
+     "flags": [
+      "pitch 82.0 Hz"
+     ],
+     "style": "calm, quiet, plain, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 3.53,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -2.296
+    },
+    {
+     "file": "audio/vo/takes/P17_3_t6.wav",
+     "speech_s": 7.51,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.4,
+     "f0_median": 92.5,
+     "f0_p90_p10": 1.29,
+     "peak": 0.825,
+     "rate_wps": 2.79,
+     "timbre_dist": 3.1,
+     "flags": [],
+     "style": "calm, quiet, plain, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 4.86,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 3.207,
+     "heard": "The shoes were never waiting for a better day on their own. Sam was deciding which days counted.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.207
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P18_1": {
+   "text": "It's Tuesday. Nothing is being celebrated. The weather is fairly unremarkable.",
+   "style": "calm, plain, quiet",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P18_1_t1.wav",
+     "speech_s": 6.8,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 1.62,
+     "f0_median": 92.8,
+     "f0_p90_p10": 1.4,
+     "peak": 0.865,
+     "rate_wps": 2.22,
+     "timbre_dist": 2.18,
+     "flags": [
+      "pace 2.22 w/s"
+     ],
+     "style": "calm, plain, quiet",
+     "rank_z": 3.98,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -1.294
+    },
+    {
+     "file": "audio/vo/takes/P18_1_t2.wav",
+     "speech_s": 6.66,
+     "lead_s": 0.0,
+     "trail_s": 0.24,
+     "wps": 1.65,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.3,
+     "peak": 0.822,
+     "rate_wps": 2.44,
+     "timbre_dist": 2.89,
+     "flags": [],
+     "style": "calm, plain, quiet",
+     "rank_z": 4.31,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.185,
+     "heard": "It's Tuesday. Nothing is being celebrated. The weather is fairly unremarkable.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.185
+    },
+    {
+     "file": "audio/vo/takes/P18_1_t3.wav",
+     "speech_s": 6.22,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 1.77,
+     "f0_median": 85.8,
+     "f0_p90_p10": 1.57,
+     "peak": 0.804,
+     "rate_wps": 2.61,
+     "timbre_dist": 2.06,
+     "flags": [],
+     "style": "calm, plain, quiet",
+     "rank_z": 3.13,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": 1.543
+    },
+    {
+     "file": "audio/vo/takes/P18_1_t4.wav",
+     "speech_s": 7.34,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 1.5,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.18,
+     "peak": 0.827,
+     "rate_wps": 2.08,
+     "timbre_dist": 2.51,
+     "flags": [
+      "pace 2.08 w/s"
+     ],
+     "style": "calm, plain, quiet, at a relaxed, measured pace",
+     "rank_z": 4.15,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -1.591
+    },
+    {
+     "file": "audio/vo/takes/P18_1_t5.wav",
+     "speech_s": 7.0,
+     "lead_s": 0.0,
+     "trail_s": 0.45,
+     "wps": 1.57,
+     "f0_median": 86.8,
+     "f0_p90_p10": 1.26,
+     "peak": 0.838,
+     "rate_wps": 2.35,
+     "timbre_dist": 2.2,
+     "flags": [
+      "pace 2.35 w/s"
+     ],
+     "style": "calm, plain, quiet, at a relaxed, measured pace",
+     "rank_z": 3.52,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -1.665
+    },
+    {
+     "file": "audio/vo/takes/P18_1_t6.wav",
+     "speech_s": 7.74,
+     "lead_s": 0.0,
+     "trail_s": 0.34,
+     "wps": 1.42,
+     "f0_median": 85.3,
+     "f0_p90_p10": 1.47,
+     "peak": 0.824,
+     "rate_wps": 1.95,
+     "timbre_dist": 2.04,
+     "flags": [
+      "pace 1.95 w/s"
+     ],
+     "style": "calm, plain, quiet, at a relaxed, measured pace",
+     "rank_z": 3.18,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -2.857
+    }
+   ],
+   "pick": 2,
+   "retake": false
+  },
+  "P18_2": {
+   "text": "Sam has somewhere to be. The yellow shoes are still there.",
+   "style": "calm, plain, quiet, no lift at the end",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P18_2_t1.wav",
+     "speech_s": 4.15,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.65,
+     "f0_median": 92.5,
+     "f0_p90_p10": 1.19,
+     "peak": 0.839,
+     "rate_wps": 3.33,
+     "timbre_dist": 2.49,
+     "flags": [
+      "pace 3.33 w/s"
+     ],
+     "style": "calm, plain, quiet, no lift at the end",
+     "rank_z": 2.78,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.6)",
+     "pre_score": -2.746
+    },
+    {
+     "file": "audio/vo/takes/P18_2_t2.wav",
+     "speech_s": 3.66,
+     "lead_s": 0.0,
+     "trail_s": 0.23,
+     "wps": 3.01,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.55,
+     "peak": 0.812,
+     "rate_wps": 3.82,
+     "timbre_dist": 2.7,
+     "flags": [
+      "pace 3.82 w/s"
+     ],
+     "style": "calm, plain, quiet, no lift at the end",
+     "rank_z": 4.3,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -2.409
+    },
+    {
+     "file": "audio/vo/takes/P18_2_t3.wav",
+     "speech_s": 3.69,
+     "lead_s": 0.0,
+     "trail_s": 0.59,
+     "wps": 2.98,
+     "f0_median": 95.2,
+     "f0_p90_p10": 1.32,
+     "peak": 0.878,
+     "rate_wps": 3.82,
+     "timbre_dist": 1.5,
+     "flags": [
+      "pace 3.82 w/s"
+     ],
+     "style": "calm, plain, quiet, no lift at the end",
+     "rank_z": 3.22,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": -2.989
+    },
+    {
+     "file": "audio/vo/takes/P18_2_t4.wav",
+     "speech_s": 4.64,
+     "lead_s": 0.0,
+     "trail_s": 0.51,
+     "wps": 2.37,
+     "f0_median": 96.1,
+     "f0_p90_p10": 1.52,
+     "peak": 0.831,
+     "rate_wps": 3.07,
+     "timbre_dist": 2.45,
+     "flags": [],
+     "style": "calm, plain, quiet, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 3.01,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 0.927,
+     "heard": "Sam has somewhere to be. The yellow shoes are still there.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.927
+    },
+    {
+     "file": "audio/vo/takes/P18_2_t5.wav",
+     "speech_s": 4.49,
+     "lead_s": 0.0,
+     "trail_s": 0.42,
+     "wps": 2.45,
+     "f0_median": 102.7,
+     "f0_p90_p10": 1.87,
+     "peak": 0.831,
+     "rate_wps": 3.24,
+     "timbre_dist": 2.81,
+     "flags": [
+      "pitch 102.7 Hz",
+      "pace 3.24 w/s"
+     ],
+     "style": "calm, plain, quiet, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 4.57,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -4.328
+    },
+    {
+     "file": "audio/vo/takes/P18_2_t6.wav",
+     "speech_s": 4.52,
+     "lead_s": 0.0,
+     "trail_s": 0.4,
+     "wps": 2.43,
+     "f0_median": 88.9,
+     "f0_p90_p10": 1.44,
+     "peak": 0.869,
+     "rate_wps": 3.22,
+     "timbre_dist": 3.46,
+     "flags": [
+      "pace 3.22 w/s"
+     ],
+     "style": "calm, plain, quiet, no lift at the end, at a relaxed, measured pace",
+     "rank_z": 4.41,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -1.473
     }
    ],
    "pick": 4,

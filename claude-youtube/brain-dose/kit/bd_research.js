@@ -22,7 +22,8 @@
  *   BDR.plaque(g, x, y, {title, line, w, t})                           museum plaque: Marcellus title + Lato italic
  *   BDR.sourceCard(g, x, y, {n, authors, year, journal, detail, t, align})  "[n] Author & Author (Year), Journal"
  *   BDR.calendar(g, x, y, w, h, {title, fill, ink, line, blocks:[{day, colour, h}], first (0 = Monday),
- *        days, today, t})                                             month grid, single-letter weekdays
+ *        days, today, t, weekdays (false = no letters), numbers (false = no dates), shade [{col, colour, alpha}]})
+ *        month grid, single-letter weekdays -> {x, y, w, h, cell(day) -> {cx, cy}, cw, chh, rows, top}
  *   BDR.person(g, x, y, h, {fill, line, outline, lw})                   one pictogram person (feet at x, y)
  *
  * EXPERIMENT BUILDERS  BDR.<name>(g, box, opts)   box = {x, y, w, h} (default the 1920×1080 frame)
@@ -31,7 +32,7 @@
  *               = earlier)} two conditions; one bracket over both
  *               later cards (SAME LATER OCCASION); no numbers
  *   loop        {steps[], term, kicker (false = none), source, t, cues, turns, token(g, x, y, t, {landing, step, more,
- *               scroll}), under(g, t) (drawn on the background, under the stair), more (false = stop at the last
+ *               scroll}), under(g, t, {scroll, more}) (on the background, under the stair; scrolls with it), more (false = stop at the last
  *               landing), moreEvery (3)}   spiral staircase: one landing per step; after cues.again it keeps climbing
  *   sample      {panel:{n, label}, field:{n, label, groups:[{n, label}]}, source, t, cues}  pictogram samples
  *   bars        {title, bars:[{label, k, n}], caveat, source, t, cues}  equal axis 0-100%, percent = k / n
@@ -260,8 +261,9 @@
     // binding rings
     g.fillStyle = ink; for (let i = 0; i < 2; i++) { const rx = x + w * (0.3 + i * 0.4); rr(g, rx - 6, y - 14, 12, 30, 6); g.fill(); }
     if (o.title) { font(g, 'calHead'); g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(up('calHead', o.title), x + 26, y + 54); }
+    (o.shade || []).forEach(sh => { g.save(); g.globalAlpha = sh.alpha == null ? 0.35 : sh.alpha; g.fillStyle = sh.colour || T.ochre; g.fillRect(x + sh.col * cw + 4, y + headH + dayH + 4, cw - 8, rows * chh - 12); g.restore(); });
     font(g, 'calDay'); g.textAlign = 'center'; g.fillStyle = ink;
-    'MTWTFSS'.split('').forEach((c, i) => g.fillText(c, x + cw * (i + 0.5), y + headH + 28));
+    if (o.weekdays !== false) 'MTWTFSS'.split('').forEach((c, i) => g.fillText(c, x + cw * (i + 0.5), y + headH + 28));
     g.globalAlpha = 0.5; g.lineWidth = 1.5; g.strokeStyle = line;
     for (let r = 0; r <= rows; r++) { const yy = y + headH + dayH + r * chh; g.beginPath(); g.moveTo(x + 10, yy); g.lineTo(x + w - 10, yy); g.stroke(); }
     for (let c = 1; c < cols; c++) { const xx = x + c * cw; g.beginPath(); g.moveTo(xx, y + headH + dayH); g.lineTo(xx, y + h - 10); g.stroke(); }
@@ -274,9 +276,9 @@
     });
     if (o.today) { const c = cell(o.today); g.strokeStyle = o.todayColour || T.terracotta; g.lineWidth = 4; g.beginPath(); g.arc(c.cx + 26, c.cy + 24, 19, 0, TAU); g.stroke(); }
     font(g, 'calNum'); g.textAlign = 'left'; g.fillStyle = ink;
-    for (let dd = 1; dd <= days; dd++) { const c = cell(dd); g.fillText(String(dd), c.cx + 14, c.cy + 32); }
+    if (o.numbers !== false) for (let dd = 1; dd <= days; dd++) { const c = cell(dd); g.fillText(String(dd), c.cx + 14, c.cy + 32); }
     ls(g, 0); g.restore();
-    return { x, y, w, h, cell };
+    return { x, y, w, h, cell, cw, chh, rows, top: y + headH + dayH };
   }
 
   // ------------------------------------------------------------------ props the builders need (kept simple;
@@ -432,7 +434,6 @@
     const n = steps.length, turns = o.turns || 1.75, cx = o.cx || 980, baseY = 990, R = 300, r = 46, ry = 0.3, rise = 640 / (turns * TAU);
     within(g, box, () => {
       g.fillStyle = o.bg || T.cream; g.fillRect(0, 0, W, H);
-      if (o.under) { g.save(); o.under(g, t); g.restore(); }
       const grow = t == null ? 1 : prog(t, c.stair, 8);
       const per = 16, total = Math.round(turns * per), built = Math.round(total * grow);
       // after `again` the stair keeps going (it is a loop): one more step every o.moreEvery drawings (3), and the view
@@ -440,6 +441,7 @@
       const more = t != null && o.more !== false && c.again != null && on(t, c.again) ? Math.floor((D(t) - D(c.again)) / (o.moreEvery || 3)) + 1 : 0;
       const shown = built + more, scroll = more * TAU / per * rise;
       g.save(); g.translate(0, scroll);
+      if (o.under) { g.save(); o.under(g, t, { scroll, more }); g.restore(); }   // on the background, scrolling with the stair
       const landAt = steps.map((s, i) => Math.round((i + 0.6) * total / (n + 0.25)));
       const P = (th, rad, lift) => [cx + Math.cos(th) * rad, baseY - th * rise - lift + Math.sin(th) * rad * ry];
       const items = [];

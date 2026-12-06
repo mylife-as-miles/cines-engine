@@ -87,14 +87,16 @@
        shoes      Sam: 'battered' (default) | 'yellow' | 'scuffed' (yellow + the toe scuff on leg F, his left when he
                   walks screen right; last shot only).
        scuff      0 | 1 | 2  the scuff's two drawings (ink at 60%), on any shoe state.
-       holdF/holdB  a prop in that hand: 'stamp' 'pen' 'card' 'plate' 'teacup' 'teapot', or a function
+       holdF/holdB  a prop in that hand: 'stamp' 'pen' 'card' 'plate' 'teacup' 'teapot', 'phone' (lying on an open
+                    palm, drawn over the hand; Ep01 §12), or a function
                   (g, {wrist, fist, angle, H, side}) drawn in page px. Keys may set q.cupTilt, q.potTilt,
                   q.spout (-1 = spout back toward the body).
        hatTilt    the guard's kepi tilt in degrees (0 straight; 4-6 "slightly crooked"; 9 knocked).
    Blazer fields (the guard's spec): top.badge (brass shield on his left breast) and top.radio (black two-way radio
        at the belt, short antenna); unset = not drawn. They are what make him read "security", not "doorman".
-   Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip),
-       hatTop, view.
+   Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip,
+       phone screen centre: a 'phone' hand whose key sets aX.glint, or holdF 'phone'), hatTop, view; extents (opts.extents
+       or a pose with extents: true: {hip, shoulder} = {y, x0, x1}, the silhouette's edges on those lines).
    Poses (v2 versions below): turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
        wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
@@ -223,6 +225,62 @@
    Changed v2 renders (hashed both facings, battered and socks): every socks drawing; think_v2 all; hesitate_v2 all;
        reach_v2 0-4; retreat_v2 3-5; shoe_on_v3 0-5 (socks) and shoe_on_v2 0-1 (follow-through after retreat_v2).
        Guard poses unchanged.
+
+   ---- Ep01 full production, §3-4: the friend, seen from directly above ---------------------------------------
+   POPP.cast.friend (new; not in POPP.ids or POPP.ep01, so nothing that lists the cast changes): the editorial dinner
+       guest. Green-grey jumper #8C9E92 (shade #78897E, cream collar #E9DFCA under it), hair near-black #231A17 in a top
+       bun (highlight #3A2C26), skin #8A573A, dark lace-ups. No salmon, lavender, shoe yellow, navy or forest on her.
+       The side rig draws her too (figure(g, 'friend', ...)); her front head is what td_look_up shows.
+   POPP.topdown(g, who, o) -> info. The diner from straight overhead at a POPW.dinnerTop seat: o.seat = the anchor
+       {x, y, s, rot} (dinnerTop(...).friendSeat: rot π; youSeat works too), or o.x / o.y / o.s / o.rot; o.scale
+       multiplies s (built for s .75-1.6). Draws the shoulders and back, both arms (sleeves pushed up), hands (palm down,
+       a top-down hand), the head (the crown and bun; the face in td_look_up). The chair and table are World's.
+       o.pose (a name below), o.drawing or o.t (seconds; POPP.exposure / drawingAt / drawings take these names).
+       o.fork: true (default: the kit's fork in her left fist) | false (none drawn; info.fork still set) |
+       fn(g, {grip, tip, rot, len, scale}) in page px. o.glass: fn(g, {x, y, s, lift}) draws the glass she lifts in
+       td_clink, under her fingers (POPW.glassTop(g, x, y, .8 * s, ...) matches the table's glass, s includes the
+       lift's 1 + .25 lift); without it none is drawn.
+       o.up 0 | .5 | 1 overrides the head (1 = her face up to camera in any pose, e.g. a wave after td_look_up).
+       World's table still draws the friend's own fork (left of her plate) and glassL: hide them while she holds them.
+       info (page px): hands {L, R} (hand centres; L = her left = screen right at rot π), wristL, wristR, fork (the
+       tines' tip), forkGrip, glass {x, y, s, lift} (td_clink only), head (crown centre), face (when the face is up),
+       drawing, drawings.
+       Poses (24 fps; frames per drawing; 1s marked o):
+       td_idle      12, 12 (loop)                    a breath; fork in her left hand resting on the plate's edge.
+       td_fork_tap  4, 4, 4 (loop)                   the fork lifts and taps the plate: tap = drawing 1 -> 2.
+       td_glance    6, 4, 4, 16, 4, 8                the head turns to the bottle (her left, screen right) and back; on
+                                                     it at drawing 3 (16 frames).
+       td_look_up   6, 4, 24, 2, 24                  0 crown, 1 the in-between (face tipping up), 2 face to camera,
+                                                     deadpan, 3 a blink, 4 deadpan again (hold or loop 4).
+       td_wave      4, 4 (loop)                      the right hand raised by her face, palm up to camera, rocking.
+       td_pea_push  4, 4, 4, 8                       the fork tip slides across the plate (info.fork for the pea).
+       td_clink     4, 4, 1o, 1o, 12                 her right hand takes glassL (drawing 0 at the glass's spot), lifts
+                                                     it over the table's middle (1), clinks at 2 (the 1s pair 2-3,
+                                                     parity-safe), holds 4 (she leans in, head over her plate).
+
+   ---- Ep01 full production, §12: Present Sam wedged (Look B, P1) -------------------------------------------------
+   Staged at the mark (620, 930), facing +1, scale EP01's SAM_SCALE (.93); shoes as the page passes them. The phone
+   is in his near hand (aF) in every drawing: a dark slab with a cool glint #CDD5DE (the round-1 phone hand's lilac
+   glint stays for the pop-test cast; lavender is Future Sam's). info.propF = the screen centre (generous_v2: the
+   phone lying on his palm, screen up). Exposures at 24 fps (o = on 1s; all 1s sums even, parity-safe):
+   phone_v2     8, 6, 2o, 2o, 4, 16                  0 scrolling, 1 the thumb flicks, 2 the BUZZ (startle: the phone
+                                                     jerks up, shoulders up, eyes wide, the far hand flinches), 3 the
+                                                     overshoot, 4 settles, 5 reads it (hold). 38 frames.
+   wedged_v2    H1 2o,4,12  H2 2o,4,12  H3 2o,4,12  H4 2o,4,12  hold 8,8
+                drawings 0-2 H1 laundry on his back (shoved forward, squashed); 3-5 H2 groceries on his front
+                (squeezed narrow and tall: tst 1.1-1.13, shrug .3, the far elbow pinned, the phone up at the chin);
+                6-8 H3 envelopes on his head and back shoulder (ducks: shrug .5, neck .3-.5, 'wince' = one eye
+                screwed shut); 9-11 H4 his far hand to his stomach, a hollow sag (bend -6 to -8); 12-13 the wedged
+                hold (a breath; the eye darts forward 'strain' / back 'strainb'): loop 12-13. Impacts 0, 3, 6, 9;
+                holds 2, 5, 8, 11. Each hit's hold is where the next hit starts.
+                info.extents {hip, shoulder}: {y, x0, x1}, the silhouette's left and right edge on the hip (pelvis)
+                and the near shoulder joint's line, device px; body and hands, props left out. Any pose gives it
+                with opts.extents: true (wedged_v2 always does).
+   generous_v2  6, 6, 6, 18 (1.5 s)                  0 a small gather from the phone hold, 1-2 the chin comes up,
+                                                     eyes closed ('serene'), the phone hand opens palm up with the
+                                                     phone lying on it, 3 the hold. holdF 'phone' = that palm phone.
+   New expressions (any Ep01 cast): strain / strainb (worried brows, the eye to the front / back corner, the tight
+   wavy mouth), wince (one eye screwed shut, brows pinched, a pulled mouth).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -427,6 +485,22 @@
 
   // ------------------------------------------------------------------ painter (fills, line, absence)
   let SCR = null;
+  // Ep01 (info.extents): the drawn silhouette's left and right edge on each horizontal line (device px), props left
+  // out: the shapes the painter recorded, filled into a 1 px strip at each y. -> {name: {y, x0, x1}} (null if empty)
+  let EXC = null;
+  function bodyExtents(rec, lines, W) {
+    if (!EXC || EXC.width !== W) { EXC = (typeof OffscreenCanvas !== 'undefined') ? new OffscreenCanvas(W, 1) : Object.assign(document.createElement('canvas'), { width: W, height: 1 }); EXC._ctx = EXC.getContext('2d', { willReadFrequently: true }); }
+    const x = EXC._ctx, out = {};
+    for (const k of Object.keys(lines)) {
+      const y = lines[k];
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, 1); x.fillStyle = '#000';
+      for (const [T, ps] of rec) { x.setTransform(new DOMMatrix().translate(0, .5 - y).multiply(T)); for (const q of [].concat(ps)) if (q) x.fill(q); }
+      const d = x.getImageData(0, 0, W, 1).data; let a = -1, b = -1;
+      for (let i = 0; i < W; i++) if (d[i * 4 + 3] > 127) { if (a < 0) a = i; b = i + 1; }
+      out[k] = a < 0 ? null : { y: Math.round(y * 10) / 10, x0: a, x1: b };
+    }
+    return out;
+  }
   function scratch(w, h) {
     if (!SCR || SCR.width !== w || SCR.height !== h) {
       SCR = (typeof OffscreenCanvas !== 'undefined') ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -469,6 +543,7 @@
   // filled shape(s), drawn as a union. ol = outline weight (0 = none).
   Painter.prototype.shape = function (paths, col, ol) {
     if (this.skip || !paths) return;
+    if (this.rec && this.part !== 'prop') this.rec.push([this.g.getTransform(), paths]);   // Ep01: info.extents
     col = pc(col);
     if (this.tint) col = this.tint.fill(col);
     if (this.deferring) return this._q('shape', arguments);
@@ -967,6 +1042,31 @@
     shoes: { type: 'lace', color: '#4a3f3a', sole: '#2e2724', shade: '#3a312d', lace: INK },
     td: { top: '#8c9e92', topShade: '#78897e', collar: '#e9dfca', hairHi: '#3a2c26', sleeve: .55 }
   });
+  // Ep01 full production, §7: the two workers who build the wing round the shoes. Big beside the guard; overalls (the
+  // boiler suit, no pocket pen, no logos) and plain caps; editorial colours that keep off terracotta, ochre, salmon,
+  // lavender, shoe yellow and Sam's navy. Not in POPP.ids / POPP.ep01. worker_a: broad, a moustache, sky overalls, a
+  // white cap; worker_b: lanky, a beard, mint overalls, a plum cap.
+  const WORKER = { ep: 1, expr: 'neutral', cloth: { hem: .6, sleeve: .8, flap: 1 }, over: {}, socks: { color: '#3a3430', h: .12 } };
+  CAST.worker_a = merge(WORKER, { id: 'worker_a', name: 'Worker A', role: 'Brain Dose Ep01 §7', seed: 103,
+    head: 66, neck: 16, neckW: 34, torso: 206, leg: 318, arm: 298, ankle: 26, hipW: 30, shW: 64, hand: 80, shoe: 128,
+    body: { hip: 60, waist: 62, chest: 64, sh: 62, belly: 30 },
+    legW: { thigh: 54, knee: 38, calf: 40, ankle: 25 }, armW: { up: 36, el: 30, fo: 34, wr: 26 },
+    skin: '#e2ad86', headK: [1.04, 1.0, 1.0], face: { nose: 'button', ear: 1, brow: 2, tache: 'walrus' },
+    hair: { type: 'trim', color: '#4a3328' },
+    top: { type: 'boiler', color: '#5f7fa0', sleeve: .52, roll: 1, ease: 22, pen: false },
+    bottom: { type: 'wide', color: '#5f7fa0', w: [72, 64, 64], cuff: 1, lines: '#4a6787' },
+    shoes: { type: 'lace', color: '#5a4436', sole: '#2e2724', shade: '#46352b', lace: '#2e2724' },
+    acc: { cap: '#f6eedc' } });
+  CAST.worker_b = merge(WORKER, { id: 'worker_b', name: 'Worker B', role: 'Brain Dose Ep01 §7', seed: 107,
+    head: 62, neck: 24, neckW: 26, torso: 198, leg: 350, arm: 312, ankle: 22, hipW: 24, shW: 50, hand: 76, shoe: 120,
+    body: { hip: 44, waist: 42, chest: 46, sh: 50, belly: 6 },
+    legW: { thigh: 44, knee: 30, calf: 33, ankle: 20 }, armW: { up: 28, el: 23, fo: 27, wr: 21 },
+    skin: '#7a4e36', headK: [.98, 1.04, 1.0], face: { nose: 'long', ear: 1, brow: 1, beard: '#2a1d17' },
+    hair: { type: 'trim', color: '#1f1714' },
+    top: { type: 'boiler', color: '#a9c9b5', sleeve: .5, roll: 1, ease: 18, pen: false },
+    bottom: { type: 'wide', color: '#a9c9b5', w: [60, 52, 52], cuff: 1, lines: '#86a593' },
+    shoes: { type: 'lace', color: '#4a3f3a', sole: '#2e2724', shade: '#3a312d', lace: '#2e2724' },
+    acc: { cap: '#7b5e8c' } });
 
   // ---- Ep01 poses (any character can use them; written for Sam, the guard and Future Sam)
   const NEUT = { root: [0, -.97], lean: 0, ptilt: 0, tilt: 0, head: { tilt: 0 }, expr: 'neutral' };
@@ -1265,6 +1365,62 @@
       aF: am(.56, .30, 'palm', -1, -80, 'front', { splay: 1.2 }), aB: am(.26, .56, 'fist', 1, 150, 'front'), fr: 3 }),   // disdain
     RC({ root: [-.05, -.97], lean: -6, bend: -3, shrug: .28, expr: 'deadpan', head: { tilt: 12, dx: -.03 }, lB: lg(-.24, 0, -4), lF: lg(.11, 0, 0),
       aF: am(.58, .30, 'palm', -1, -80, 'front'), aB: am(-.06, .93, 'relax', -1, 4, 'back'), fr: 6, settle: 1 })] };   // the hand stays up
+  // ---- Ep01 full production, §12: Present Sam (mark (620, 930), facing +1). The phone stays in his near hand (aF)
+  // throughout: a dark slab with a cool glint (PGL; no lilac on Present Sam), info.propF = the screen centre.
+  const PGL = '#cdd5de';
+  const PHN = (x, y, r, x2) => am(x, y, 'phone', -1, r, 'front', Object.assign({ tt: 0, glint: PGL }, x2 || {}));
+  const PS = (x2) => X(SAM1, X({ turn: .32, expr: 'blank', head: { tilt: 22, dx: .05 }, aF: PHN(.36, .34, -34), aB: am(-.06, .94, 'relax', -1, 3, 'back') }, x2));
+  // phone_v2: scrolling; the buzz (a startle on 1s: the phone jerks up, shoulders up, eyes wide), an overshoot, reads it
+  V2.phone_v2 = { loop: false, follow: true, hero: 2, keys: [
+    PS({ lean: 3, fr: 4 }),                                                                                             // scrolling
+    PS({ lean: 3, head: { tilt: 24 }, aF: PHN(.36, .33, -36, { tt: .8 }), fr: 3 }),                                   // the thumb flicks
+    PS({ root: [-.01, -.995], tst: 1.05, shrug: .36, lean: -4, skew: -3, head: { tilt: 6, dx: .02 }, expr: 'notice',
+      aF: PHN(.42, .20, -52), aB: am(-.12, .84, 'open', 1, 20, 'back', { splay: 1.3 }), ones: 2 }),                  // BZZT
+    PS({ root: [-.012, -.998], tst: 1.07, shrug: .44, lean: -6, skew: -4, head: { tilt: 2, dx: .01 }, expr: 'o',
+      aF: PHN(.44, .15, -58), aB: am(-.14, .80, 'open', 1, 26, 'back', { splay: 1.4 }), ones: 2 }),                  // overshoot
+    PS({ root: [0, -.988], tst: 1.01, shrug: .18, head: { tilt: 16, dx: .04 }, expr: 'notice', aF: PHN(.38, .28, -42), fr: 2 }),   // settles
+    PS({ shrug: .1, head: { tilt: 22, dx: .05 }, expr: 'meh', aF: PHN(.36, .33, -36, { tt: .3 }), fr: 8, settle: 1 })] };   // reads it
+  // wedged_v2: four hits, each an impact on 1s (2 frames), a settle on 2s and a hold; they pile up (H1 laundry on his
+  // back: shoved forward, squashed; H2 groceries on his front: squeezed narrow and tall, elbows pinned, the phone up;
+  // H3 envelopes on his head and back shoulder: ducks, the neck sinks, one eye screwed shut; H4 his back hand to his
+  // stomach: a hollow sag), then the wedged hold (12-13: a breath, the eyes dart; loop it). info.extents = the
+  // silhouette's x at hip and shoulder height (props left out), for the chores pressing on him.
+  const WG = (x2) => PS(X({ expr: 'strain', head: { tilt: 14, dx: .03 } }, x2));
+  const PIN = am(.0, .70, 'fist', 1, 10, 'back');                                                                       // the far elbow pinned to his side
+  const WH4 = { root: [-.006, -.968], tst: 1.03, sq: [.97, 1], bend: -6, lean: 1, shrug: .38, head: { tilt: 16, dx: .03, nl: .62 },
+    aF: PHN(.26, .12, -70), aB: am(.25, .47, 'relax', 1, -84, 'front') };
+  V2.wedged_v2 = { loop: false, follow: true, extents: true, hero: 12, keys: [
+    WG({ root: [.05, -.962], lean: 11, bend: 7, tst: .92, sq: [1.04, .96], shrug: .22, skew: 5, head: { tilt: 12, dx: .07 }, expr: 'o',
+      lB: lg(-.20, -.015, 12), lF: lg(.16, 0, -4), aF: PHN(.42, .38, -26), aB: am(-.22, .82, 'open', 1, 24, 'back', { splay: 1.3 }), ones: 2 }),   // H1: laundry
+    WG({ root: [.04, -.968], lean: 8, bend: 5, tst: .95, sq: [1.02, .98], shrug: .17, skew: 2, head: { tilt: 16, dx: .07 }, expr: 'notice',
+      lB: lg(-.17, -.01, 8), lF: lg(.14, 0, 0), aF: PHN(.38, .38, -30), aB: am(-.18, .86, 'relax', 1, 14, 'back'), fr: 2 }),
+    WG({ root: [.03, -.972], lean: 7, bend: 4, tst: .97, shrug: .15, head: { tilt: 18, dx: .07 }, expr: 'meh',
+      lB: lg(-.16, 0, 4), lF: lg(.13, 0, 0), aF: PHN(.37, .37, -32), aB: am(-.12, .90, 'relax', -1, 6, 'back'), fr: 6, settle: 1 }),
+    WG({ root: [-.02, -.992], lean: -6, bend: -2, tst: 1.13, sq: [.95, 1], shrug: .34, skew: -4, head: { tilt: -4, dx: -.02 }, expr: 'notice',
+      lB: lg(-.10, 0, 0), lF: lg(.08, 0, 0), aF: PHN(.26, .06, -76), aB: PIN, ones: 2 }),                            // H2: groceries
+    WG({ root: [-.01, -.99], lean: -3, tst: 1.09, sq: [.96, 1], shrug: .30, head: { tilt: 2, dx: 0 }, lB: lg(-.10, 0, 0), lF: lg(.08, 0, 0),
+      aF: PHN(.26, .08, -74), aB: PIN, fr: 2 }),
+    WG({ root: [-.01, -.99], lean: -2, tst: 1.10, sq: [.96, 1], shrug: .30, head: { tilt: 4, dx: .01 }, lB: lg(-.10, 0, 0), lF: lg(.08, 0, 0),
+      aF: PHN(.26, .09, -73), aB: PIN, fr: 6, settle: 1 }),
+    WG({ root: [0, -.975], lean: 4, bend: 2, skew: 4, tst: 1.0, sq: [.97, 1], shrug: .56, head: { tilt: 20, dx: .03, nl: .3 }, expr: 'wince',
+      lB: lg(-.10, 0, 0), lF: lg(.08, 0, 0), aF: PHN(.26, .11, -71), aB: PIN, ones: 2 }),                            // H3: envelopes
+    WG({ root: [0, -.98], lean: 2, skew: 2, tst: 1.04, sq: [.97, 1], shrug: .5, head: { tilt: 15, dx: .03, nl: .42 }, expr: 'wince',
+      lB: lg(-.10, 0, 0), lF: lg(.08, 0, 0), aF: PHN(.26, .11, -71), aB: PIN, fr: 2 }),
+    WG({ root: [0, -.982], lean: 1, tst: 1.05, sq: [.97, 1], shrug: .48, head: { tilt: 13, dx: .03, nl: .48 },
+      lB: lg(-.10, 0, 0), lF: lg(.08, 0, 0), aF: PHN(.26, .11, -71), aB: PIN, fr: 6, settle: 1 }),
+    WG(X(WH4, { root: [-.012, -.962], bend: -8, tst: .98, shrug: .42, head: { tilt: 20 }, expr: 'o', lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2),
+      aB: am(.27, .45, 'open', 1, -76, 'front', { splay: 1.15 }), ones: 2 })),                                           // H4: the stomach
+    WG(X(WH4, { root: [-.008, -.966], bend: -7, tst: 1.01, head: { tilt: 18 }, expr: 'guilty', lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2), fr: 2 })),
+    WG(X(WH4, { lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2), expr: 'guilty', fr: 6, settle: 1 })),
+    WG(X(WH4, { root: [-.006, -.966], tst: 1.04, lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2), expr: 'strain', fr: 4 })),       // wedged: breath in, eyes forward
+    WG(X(WH4, { root: [-.006, -.969], tst: 1.025, shrug: .40, lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2), expr: 'strainb', head: { tilt: 17 }, fr: 4 }))] };   // out, eyes back
+  // generous_v2: chin up, eyes closed, the phone hand opens palm up with the phone lying on it; eased on 2s, then held
+  const GEN = (x2) => PS(X({ holdF: 'phone', expr: 'serene' }, x2));
+  V2.generous_v2 = { loop: false, follow: true, hero: 3, keys: [
+    PS({ root: [0, -.978], tst: .99, shrug: .24, head: { tilt: 12, dx: .03 }, expr: 'calm', aF: PHN(.34, .30, -40), fr: 3 }),   // a small gather
+    GEN({ root: [0, -.986], tst: 1.02, shrug: .08, lean: -2, head: { tilt: -4, dx: .02 }, aF: am(.46, .50, 'palm', -1, -4, 'front', { hs: 'palm', flip: false, glint: PGL }), fr: 3 }),
+    GEN({ root: [-.005, -.99], tst: 1.04, lean: -4, bend: -3, head: { tilt: -16, dx: .01 }, aF: am(.60, .48, 'palm', -1, -10, 'front', { hs: 'palm', flip: false, glint: PGL }), fr: 3 }),
+    GEN({ root: [-.005, -.99], tst: 1.035, lean: -4, bend: -3, head: { tilt: -14, dx: .01 }, aF: am(.61, .49, 'palm', -1, -10, 'front', { hs: 'palm', flip: false, glint: PGL }), fr: 9, settle: 1 })] };   // held
   // ---- the guard
   const HATU = (r, up) => Object.assign(HAT(r), { up: up == null ? .4 : up });
   V2.hat_fix_v2 = { loop: false, follow: true, hero: 6, keys: [
@@ -1390,6 +1546,7 @@
     const fslArm = q => !!(env.fsl && q && q.z === 'back' && !q.at && !q.ft && !q.tb && !q.k && !q.tk && !q.fl && !env['reach' + (q === p.aF ? 'F' : 'B')] && (q.h || [0, .95])[1] >= .55);
     const kD = env.depth || 1;   // < 1: the table runs toward camera, so reach and thighs foreshorten in x
     const tbl = v => [env.tableX + v[0] * A * kD, -env.tableH + v[1] * A];
+    const carryAt = () => add(shB, [0, -ch.armW.up * .62]);   // Ep01: the far shoulder's top (the column's contact)
     const arm = (q, sh, side) => {
       q = q || {};
       // v2 aX.st: the arm stretches (0.15-0.25 = a reach that grows 15-25%): bones and the hand target both lengthen
@@ -1402,6 +1559,9 @@
       else if (q.at === 'mouth') wr = fk ? sub(hp(.32, -.18), mul(fdir, H * FORK.tip * .96)) : add(hp(.34, -.10), [H * .1, H * .5]);
       else if (q.at === 'chin') { const ao = q.ao || [-.05, .6]; wr = add(hp(.16, .04), [ao[0] * H, ao[1] * H]); }
       else if (q.at === 'hat') { const ao = q.ao || [.05, .25]; wr = add(hp(.62, -.74), rot([ao[0] * H, ao[1] * H], headAng)); }   // fingers on the brim
+      else if (q.at === 'carry') {   // Ep01 §7: a hand on the column drum lying on the far shoulder (POPW.columnCarry, origin = carryAt)
+        const ck = env.carryK || 1, c0 = carryAt(), co = q.co || (side === 'F' ? [70, -6] : [-48, -60]), wo = q.wo || (side === 'F' ? [-.32, .12] : [0, .32]);
+        wr = add(c0, [co[0] * ck + wo[0] * H, co[1] * ck + wo[1] * H]); }
       else if (q.ft && LG) { const fo = q.fo || [0, -.5]; wr = add(LG[q.ft].ank, [fo[0] * H, fo[1] * H]); }                // at a shoe (lacing)
       else if (q.tb && hasT) wr = fk ? sub(tbl(q.tb), mul(fdir, H * FORK.tip)) : tbl(q.tb);   // a fork's tb is where its TIP goes
       else { const h = q.h || [0, .95]; wr = add(sh, [h[0] * A, h[1] * A]); }
@@ -1425,6 +1585,7 @@
     const out = { L, A, T, turn, lean, up, fw, root, chest, spine, sn, shB, shF, hipB, hipF, neckBase, headBase, headAng, hp,
       lB: LB, lF: LF, aB: arm(p.aB, shB, 'B'), aF: arm(p.aF, shF, 'F'), p, env };
     if (env.fsl) out.fsl = { B: fslArm(p.aB), F: fslArm(p.aF) };
+    if (p.carry) out.carry = carryAt();
     // v2: where the shoulders sat before lead/up; a shoulder that only drops sinks into the torso and needs no mass
     const massFrom = (s0, s1, q) => (q && (q.lead || q.up > 0)) ? s0 : s1;
     if (shB !== shB0 || shF !== shF0) out.sh0 = { B: massFrom(shB0, shB, p.aB), F: massFrom(shF0, shF, p.aF) };
@@ -1493,7 +1654,7 @@
       g.save(); g.translate(.42 * H, -.02 * H); g.rotate(-.18);
       const rr = .07 * H; ph.roundRect ? ph.roundRect(-plh / 2, -pw / 2, plh, pw, rr) : ph.rect(-plh / 2, -pw / 2, plh, pw);
       P.shape([ph], INK, 0);
-      P.line(seg([-plh * .3, -pw * .28], [plh * .2, -pw * .28]), 1, PAL.lilac);
+      P.line(seg([-plh * .3, -pw * .28], [plh * .2, -pw * .28]), 1, opt.glint || PAL.lilac);
       const tips = [];
       for (let i = 0; i < 3; i++) tips.push(capsule([-plh * .12 + i * plh * .17, pw * .42], [-plh * .12 + i * plh * .17 + .02 * H, pw * .62], r * .9, r * .85));
       P.shape(tips, skinCol, 1);
@@ -1631,11 +1792,13 @@
     sleepy: 'half', chew: 'arc', chew2: 'shut', mm: 'lid', ask: 'wide', o: 'wide', shout: 'squint',
     // Brain Dose Ep01 expressions (Sam, the guard, Future Sam)
     longing: 'soft', guilty: 'side', polite: 'arc', hopeful: 'bright', calm: 'calm', serene: 'closed', deadpan: 'flat',
-    proud: 'closed', fussy: 'flat', wistful: 'flat', notice: 'wide', disgust: 'flat' };
+    proud: 'closed', fussy: 'flat', wistful: 'flat', notice: 'wide', disgust: 'flat',
+    // Ep01 full production (§12 wedged): strain / strainb (the eye darts forward / back), wince (one eye screwed shut)
+    strain: 'fwd', strainb: 'bk', wince: 'squint' };
   // brows for the Ep01 expressions: [outer, middle, inner] lift in head heights (negative = up)
   const XBROW = Object.assign(Object.create(null), { longing: [.01, -.03, -.10], guilty: [.02, -.01, -.08], polite: [-.05, -.07, -.05], hopeful: [-.09, -.11, -.09],
     calm: [.01, .0, .01], serene: [-.03, -.04, -.02], deadpan: [.03, .03, .03], proud: [-.03, -.05, -.02], fussy: [-.01, .02, .06],
-    wistful: [.02, .0, -.04], notice: [-.06, -.09, -.06], disgust: [-.03, .03, .08] });
+    wistful: [.02, .0, -.04], notice: [-.06, -.09, -.06], disgust: [-.03, .03, .08], strain: [.03, -.02, -.10], strainb: [.03, -.02, -.10], wince: [.04, .05, .09] });
   function drawEye(P, x, y, h, E, sx) {
     sx = sx || 1; const X_ = d => x + sx * d * h;
     if (E === 'dot') P.dot(x, y, .052 * h);
@@ -1651,6 +1814,7 @@
     else if (E === 'calm') { lidDot(P, X_(.01), y + .02 * h, .05 * h, -.022 * h); P.line(curve([[X_(-.08), y + .0 * h], [X_(.01), y - .006 * h], [X_(.09), y + .002 * h]]), 1.1); }
     else if (E === 'closed') P.line(arcP(x, y - .03 * h, .07 * h, Math.PI * .15, Math.PI * .85), 1.15);
     else if (E === 'flat') { lidDot(P, X_(.01), y + .022 * h, .054 * h, -.004 * h); P.line(seg([X_(-.095), y + .018 * h], [X_(.095), y + .018 * h]), 1.6); }
+    else if (E === 'fwd' || E === 'bk') { const dx = E === 'fwd' ? .04 : -.045; P.dot(X_(dx), y + .008 * h, .05 * h); P.line(curve([[X_(-.09), y - .03 * h], [X_(0), y - .062 * h], [X_(.09), y - .05 * h]]), 1); }
     else P.line(seg([X_(-.07), y], [X_(.07), y + .01 * h]), 1.1);
   }
   // a pupil under a lid: the part of a disc below a chord d px from its centre (negative = above the centre)
@@ -1677,9 +1841,12 @@
     wistful: { pr: (P, h, H) => P.line(curve(H([[.22, -.168], [.30, -.173], [.35, -.164]])), 1.05), fr: (P, h, H) => P.line(curve(H([[-.08, -.17], [0, -.176], [.08, -.168]])), 1.05) },
     notice: { pr: (P, h, H) => P.shape([ell(.30 * h, -.17 * h, .032 * h, .042 * h, 0)], DARK, 1), fr: (P, h, H) => P.shape([ell(0, -.18 * h, .036 * h, .046 * h, 0)], DARK, 1) },
     // rev 2: disgust (Sam's "Absolutely not."): a sneer, the mouth pulled down and back with the lip curled, a cheek crease
+    wince: { pr: (P, h, H) => P.line(curve(H([[.21, -.172], [.26, -.184], [.31, -.168], [.36, -.178]])), 1.15),
+      fr: (P, h, H) => P.line(curve(H([[-.10, -.17], [-.03, -.186], [.04, -.168], [.10, -.18]])), 1.15) },
     disgust: { pr: (P, h, H) => { P.line(curve(H([[.20, -.15], [.25, -.168], [.31, -.176], [.35, -.168], [.37, -.18]])), 1.25); P.line(curve(H([[.27, -.235], [.29, -.22], [.30, -.205]])), .9); },
       fr: (P, h, H) => { P.line(curve(H([[-.10, -.16], [-.04, -.182], [.03, -.176], [.08, -.186], [.11, -.172]])), 1.25); P.line(curve(H([[.10, -.235], [.12, -.215]])), .9); } }
   });
+  XMOUTH.strain = XMOUTH.strainb = XMOUTH.guilty;   // Ep01 §12: the tight wavy mouth
   function mouthProfile(P, h, expr) {
     const H = pts => S_(pts, h);
     if (XMOUTH[expr]) return XMOUTH[expr].pr(P, h, H);
@@ -1874,6 +2041,13 @@
         P.shape([circ(0, -1.24 * h, .17 * h)], hat.pom || '#fff', .5);
         g.restore();
       } else if (hat.type === 'kepi') drawKepi(P, g, hat, h, 'front', hatTiltOf(S, o, hat), fw, hatLiftOf(S));
+    }
+    if (acc.cap) {   // Ep01 §7: the workers' plain cap from the front: crown, button, the peak seen edge-on over the brow
+      P.set('hat');
+      P.shape([blob(H([[-.47, -.66], [-.45, -.96], [-.22, -1.11], [.22, -1.11], [.45, -.96], [.47, -.66]])), blob(H([[-.52, -.70, 1], [.52, -.70, 1], [.46, -.58], [0, -.55], [-.46, -.58]]))], acc.cap, 0);
+      P.line(curve(H([[-.50, -.69], [0, -.72], [.50, -.69]])), .9);
+      P.line(curve(H([[0, -1.11], [-.02, -.90], [0, -.72]])), .7);
+      P.dot(0, -1.12 * h, .05 * h);
     }
     g.restore();
     if (smear) {
@@ -2121,6 +2295,13 @@
       P.line(blob([L(.38, .18, 1), L(1.16, .18, 1), L(1.16, .70, 1), L(.38, .70, 1)]), .6);
       return L(.77, .44);
     }
+    if (kind === 'phone') {   // Ep01 §12: the phone lying flat on an open palm (hs 'palm'), screen up; -> the screen centre
+      const c = add(wr, [d[0] * .44 * H, d[1] * .44 * H - .20 * H]), an = Math.atan2(d[1], d[0]) + (d[0] < 0 ? Math.PI : 0), u = [Math.cos(an), Math.sin(an)], v = perp(u);
+      const Q = (a, b, k) => { const r = add(c, add(mul(u, a * H), mul(v, b * H))); return k ? [r[0], r[1], 1] : r; };
+      P.shape([blob([Q(-.44, -.08, 1), Q(.44, -.08, 1), Q(.44, .08, 1), Q(-.44, .08, 1)])], INK, 0);
+      P.line(seg(Q(-.32, v[1] > 0 ? -.035 : .035), Q(.20, v[1] > 0 ? -.035 : .035)), 1.1, q.glint || '#cdd5de');
+      return c;
+    }
     if (kind === 'plate') {
       const c = d[1] < -.6 ? add(wr, [d[0] * H, d[1] * H - .12 * H]) : add(wr, [d[0] * .45 * H, -.16 * H]);   // hands up: balanced on the fingertips
       P.shape([ell(c[0], c[1], .95 * H, .2 * H, 0)], PROP_WHITE, 1); P.line(ell(c[0], c[1] - .02 * H, .62 * H, .12 * H, 0), .7);
@@ -2278,6 +2459,7 @@
     const blink = o.t != null && ((fr + ch.seed * 7) % 43 === 0);
     // scene geometry, in the figure's own units
     const env = {};
+    if (o.carryK) env.carryK = o.carryK;
     if (p.seat) {
       // seat: a height in px above y, or a seat-top anchor {x, y, floor?, facing?} (e.g. a POPW dining seat):
       // then the pelvis sits on (x, y), the feet go to the floor and dangle if they cannot reach it
@@ -2326,6 +2508,7 @@
     if (tclip) { g.save(); g.beginPath(); g.rect(-1e4, env.tableH != null ? -env.tableBack : 1e4, 2e4, 2e4); g.clip(); }
     o_fork = typeof o.fork === 'function' ? o.fork : o.fork !== false; o_M0 = M0;
     o_hold = { F: o.holdF !== undefined ? o.holdF : (p.holdF || null), B: o.holdB !== undefined ? o.holdB : (p.holdB || null) };
+    if (o.extents || def.extents) P.rec = [];
     const info = drawPerson(P, g, ch, S, p, expr, Object.assign({}, o, { blink, fr }));
     P.end();
     if (tclip) g.restore();
@@ -2345,6 +2528,7 @@
     if (p.seat) { out.seat = tp([S.root[0], -env.seatH]); out.table = tp([env.tableX, -env.tableH]); }
     if (P.extra.propF) out.propF = tp(P.extra.propF);
     if (P.extra.propB) out.propB = tp(P.extra.propB);
+    if (S.carry) { out.carry = tp(S.carry); out.carryScale = scale * (o.carryK || 1); out.carryFlip = facing < 0; }   // Ep01 §7
     if (V2_NAMES.includes(pn) || o.tips) for (const sd of ['F', 'B']) if (P.extra['tip' + sd]) out['tip' + sd] = tp(P.extra['tip' + sd]);   // v2: a pointing fingertip (finger_push)
     if (ch.ep) {   // Ep01 cast: toe tips (for World's shoe props and the scuff) and the hat top
       const toe = Lg => tp(add(Lg.ank, rot([.74 * ch.shoe, ch.ankle - .05 * ch.shoe], Lg.a)));
@@ -2352,6 +2536,7 @@
       if (ch.hat) out.hatTop = tp(add(S.headBase, rot([0, -ch.head * 1.55], S.headAng)));
     }
     out.top = out.head[1];
+    if (P.rec && g.canvas) out.extents = bodyExtents(P.rec, { hip: tp(S.root)[1], shoulder: tp(S.aF.sh)[1] }, g.canvas.width);
     if (S.fol) out.follow = S.fol;   // v2: the follow-through this drawing got (local px / deg)
     if (ch.id === 'sam' && ch.ep && (o.pair || p.feet)) {   // v2: the waiting pair's marks (each shoe's ground point under the ankle) and where he stands after shoe_on_v3
       const Lq = ch.leg;
@@ -2636,7 +2821,7 @@
       P.line(curve([atS(S, 1.0, off), atS(S, .5, off + 2), atS(S, -.2, off * .8)]), .9);
       const px = off + (b.chest + e) * .45;
       P.line(poly([atS(S, .78, px - 10), atS(S, .64, px - 10), atS(S, .64, px + 10), atS(S, .78, px + 10)], true), .9);
-      P.line(seg(atS(S, .82, px - 3), atS(S, .70, px - 2)), 1.6, PAL.tomato);
+      if (top.pen !== false) P.line(seg(atS(S, .82, px - 3), atS(S, .70, px - 2)), 1.6, top.pen || PAL.tomato);   // Ep01: top.pen false = none
       const cl = blob([atS(S, 1.06, -ch.neckW * .7), atS(S, .92, -ch.neckW * .2), atS(S, .98, -ch.neckW * 1.4)]);
       const cr = blob([atS(S, 1.06, ch.neckW * .7), atS(S, .92, ch.neckW * .3 + off), atS(S, .98, ch.neckW * 1.5)]);
       P.shape([cl, cr], top.color, 1);
@@ -2961,9 +3146,11 @@
         P.extra.forkGrip = wr; P.extra.forkDir = A.fdir; P.extra.forkLen = FORK.tip * H;
       }
       const held = o_hold[side];
-      if (held) { P.set('prop', back, fa); P.extra['prop' + side] = drawHeld(P, g, ch, held, wr, ang, H, q, side); P.set('hand' + side, back, fa); }
+      if (held && held !== 'phone') { P.set('prop', back, fa); P.extra['prop' + side] = drawHeld(P, g, ch, held, wr, ang, H, q, side); P.set('hand' + side, back, fa); }
       const hs = held ? (q.hs || 'grip') : fork ? 'grip' : (holding && side === 'B' && ['tote', 'board', 'cup'].includes(holding) ? 'grip' : (holding === 'phone' && side === 'B' ? 'phone' : shape));
-      drawHand(P, g, ch.gloves || ch.skin, H, wr, ang, hs, q.splay || q.fing ? { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt, splay: q.splay, fl: q.fing } : { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
+      drawHand(P, g, ch.gloves || ch.skin, H, wr, ang, hs, q.splay || q.fing ? { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt, splay: q.splay, fl: q.fing, glint: q.glint } : { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt, glint: q.glint });
+      if (held === 'phone') { P.set('prop', back, fa); P.extra['prop' + side] = drawHeld(P, g, ch, held, wr, ang, H, q, side); P.set('hand' + side, back, fa); }   // Ep01: on top of the palm
+      if (hs === 'phone' && q.glint) P.extra['prop' + side] = add(wr, rot([.42 * H, ((q.flip != null ? q.flip : side === 'F') ? .02 : -.02) * H], ang));   // Ep01: the screen centre
       if (hs === 'point') P.extra['tip' + side] = add(wr, rot([.98 * H, ((q.flip != null ? q.flip : side === 'F') ? .145 : -.145) * H], ang));   // v2: the index fingertip
       tipInfo = add(wr, mul(end.t, H * .6));
     };
@@ -3335,8 +3522,8 @@
     TDK({ fr: 3 }), TDK({ head: { up: .5, y: -22 }, sh: [0, 2], fr: 2 }), TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'deadpan', fr: 12 }),
     TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'calm', fr: 1 }), TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'deadpan', fr: 12 })] };
   TDP.td_wave = { loop: true, keys: [                                                                                          // a small wave, right hand
-    TDK({ R: { h: [70, -96], lift: .6, s: 'open', r: -10, splay: 1.3, palm: 1 }, head: { y: -23 }, fr: 2 }),
-    TDK({ R: { h: [74, -98], lift: .62, s: 'open', r: 14, splay: 1.3, palm: 1 }, head: { y: -23 }, fr: 2 })] };
+    TDK({ R: { h: [64, -34], lift: .9, s: 'open', r: -16, splay: 1.2, palm: 1 }, head: { y: -23, x: -2 }, fr: 2 }),
+    TDK({ R: { h: [68, -36], lift: .92, s: 'open', r: 12, splay: 1.2, palm: 1 }, head: { y: -23, x: -2 }, fr: 2 })] };
   TDP.td_pea_push = { loop: false, hero: 2, keys: [                                                                            // the fork nudges a pea across the plate
     TDK({ L: { h: [-66, -76], fd: 30 }, head: { y: -27, x: -2 }, fr: 2 }),
     TDK({ L: { h: [-58, -80], fd: 36 }, head: { y: -28, x: -3, turn: -4 }, fr: 2 }),
@@ -3346,9 +3533,9 @@
   TDP.td_clink = { loop: false, hero: 2, keys: [
     TDK({ sh: [4, -22], R: { h: [118, -168], s: 'grip', r: -30, glass: [134, -191, 0] }, head: { y: -30, x: 3, turn: 8 }, fr: 2 }),
     TDK({ sh: [3, -26], R: { h: [74, -186], lift: .45, s: 'grip', r: -40, glass: [92, -208, .45] }, head: { y: -30, x: 2, turn: 4 }, fr: 2 }),
-    TDK({ sh: [2, -32], R: { h: [30, -206], lift: .55, s: 'grip', r: -48, glass: [46, -229, .55] }, head: { y: -33, x: 1 }, ones: 1 }),
-    TDK({ sh: [2, -30], R: { h: [36, -199], lift: .58, s: 'grip', r: -46, glass: [52, -222, .58] }, head: { y: -32, x: 1 }, ones: 1 }),
-    TDK({ sh: [2, -28], R: { h: [40, -196], lift: .55, s: 'grip', r: -44, glass: [56, -219, .55] }, head: { y: -31, x: 1 }, fr: 6 })] };
+    TDK({ sh: [2, -34], R: { h: [26, -182], lift: .55, s: 'grip', r: -48, glass: [42, -205, .55] }, head: { y: -33, x: 1 }, ones: 1 }),
+    TDK({ sh: [2, -32], R: { h: [32, -176], lift: .58, s: 'grip', r: -46, glass: [48, -199, .58] }, head: { y: -32, x: 1 }, ones: 1 }),
+    TDK({ sh: [2, -30], R: { h: [36, -173], lift: .55, s: 'grip', r: -44, glass: [52, -196, .55] }, head: { y: -31, x: 1 }, fr: 6 })] };
   const TD_NAMES = Object.keys(TDP);
   let TD_FACE = null;   // the friend's front head, measured once: where figure() puts the face at x = y = 0, scale 1
   function topdown(g, who, o) {
@@ -3394,7 +3581,7 @@
         if (typeof o.glass === 'function') { P.flush(); g.save(); g.setTransform(M0); o.glass(g, info.glass); g.restore(); }
       }
       P.set('hand' + side, false, true);
-      tdHand(P, skinC, wr, ang, H, q.s || 'relax', -sg, q);
+      tdHand(P, skinC, wr, ang, H, q.s || 'relax', q.palm ? sg : -sg, q);
       info.hands[side] = tp(add(wr, rot2([.42 * H, 0], ang))); info['wrist' + side] = tp(wr);
     };
     const low = ['L', 'R'].filter(sd => (p[sd].lift || 0) < .35), high = ['L', 'R'].filter(sd => (p[sd].lift || 0) >= .35);
@@ -3409,7 +3596,7 @@
     P.line(curve([atC([-48, 30]), atC([0, 35]), atC([48, 30])]), .8, topSh);
     for (const sd of high) arm(sd);
     // head
-    const hd = p.head || {}, hc = atC([hd.x || 0, hd.y == null ? -24 : hd.y]), up = hd.up || 0, ht = tw + (hd.turn || 0) * D2R;
+    const hd = p.head || {}, hc = atC([hd.x || 0, hd.y == null ? -24 : hd.y]), up = o.up != null ? o.up : hd.up || 0, ht = tw + (hd.turn || 0) * D2R;
     P.set('head');
     g.save(); g.translate(hc[0], hc[1]); g.rotate(ht);
     if (up < .25) {
@@ -3421,22 +3608,32 @@
       P.shape([ell(0, 8, 13.5, 13, 0)], hair, 1);
       for (const [y0, y1] of [[3, 1], [10, 8], [16, 15]]) P.line(curve([[-11, y0 + 1], [-1, y0 - 2], [10, y1 + 1]]), .7, td.hairHi || shade(hair, .25));   // the wound strands
       P.hl(curve([[-14, -14], [-8, -20], [2, -22]]), 1.1, 'rgba(255,255,255,.35)');
+    } else if (up < 1) {
+      // the in-between: the face tipping up, foreshortened; brows, shut-ish eyes and the nose tip in the crescent
+      const hi = td.hairHi || shade(hair, .25);
+      P.shape([ell(0, -7, 26, 33, 0)], skinC, 0);
+      P.shape([ell(-26, 4, 6, 8, 0), ell(26, 4, 6, 8, 0)], skinC, 0);
+      P.shape([ell(0, 12, 27, 23, 0)], hair, 0);
+      P.shape([ell(0, 20, 12, 9.5, 0)], hair, 1);
+      for (const sx of [-1, 1]) { P.line(curve([[sx * 15, -14], [sx * 9, -16.5], [sx * 3.5, -15]]), 1.1); P.line(curve([[sx * 14, -21], [sx * 9, -22.5], [sx * 4.5, -21]]), .9); }
+      P.shape([ell(0, -31, 4.5, 4, 0)], shade(skinC, -.12), 0);
+      P.line(seg([-5, -37], [5, -37]), .8);
+      P.line(curve([[-14, -1], [0, -6], [14, -1]]), .7, hi);
     } else {
-      // the face tips up to camera: the side rig's front head (her own face), chin toward the table (-y)
+      // the face up to camera: the side rig's front head (her own face), chin toward the table (-y), the back of the
+      // head behind it
       if (!TD_FACE) { const c = (typeof OffscreenCanvas !== 'undefined') ? new OffscreenCanvas(8, 8) : Object.assign(document.createElement('canvas'), { width: 8, height: 8 });
         const r = figure(c.getContext('2d'), ch, { x: 0, y: 0, scale: 1, pose: 'turnaround', drawing: 0, follow: false }); TD_FACE = { face: r.face, head: r.head }; }
-      const kf = .86, fy = up < 1 ? .58 : 1, F0 = TD_FACE.face, Hh = dist(TD_FACE.face, TD_FACE.head);
+      const kf = .86, F0 = TD_FACE.face, Hh = dist(TD_FACE.face, TD_FACE.head);
+      P.shape([ell(0, 6, 28, 30, 0)], hair, 0);
       P.flush();
-      g.save(); g.rotate(Math.PI); g.scale(kf, kf * fy); g.translate(0, -4);
+      g.save(); g.rotate(Math.PI); g.scale(kf, kf); g.translate(0, -4);
       g.beginPath(); g.ellipse(0, -Hh * .4, ch.head * .64, Hh * 1.36, 0, 0, TAU); g.clip();
-      const r = figure(g, ch, { x: -F0[0], y: -F0[1], scale: 1, pose: 'turnaround', drawing: 0, follow: false, expr: p.expr || hd.expr || 'deadpan' });
-      info.face = tp(add(hc, [0, 0]));
+      figure(g, ch, { x: -TD_FACE.head[0], y: -F0[1], scale: 1, pose: 'turnaround', drawing: 0, follow: false, expr: p.expr || hd.expr || 'deadpan' });
       g.restore();
-      if (up < 1) { P.shape([ell(0, 14, 26, 18, 0)], hair, 0); P.shape([ell(0, 20, 12, 9, 0)], hair, 1); }   // the crown still showing on the tip drawing
-      void r;
     }
     g.restore();
-    info.head = tp(hc);
+    info.head = tp(hc); if (up >= .25) info.face = info.head;
     P.end(); g.restore();
     return info;
   }

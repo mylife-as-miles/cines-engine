@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep01 Act 2</title>
+<!--
+  Brain Dose Ep01, ACT 2 (§3-8, 00:45-03:06 in the script; Look). Built on src/ep01_act_template.html: window.draw('act2', t)
+  with t on the EPISODE clock; frames [f0, f1) of design/acts.json; every beat hangs on a word (EP.say). Deterministic.
+  Shots (continuous unless marked CUT):
+    2A  CUT from the lid snap: the museum bottle's cork, side-on in silhouette; it squeaks on "borrow"; the camera
+        tilts over it as it shrinks onto an overhead dinner table (World corkToTable, bleed)
+    2B  the plain dinner from above; the friend (Characters A) arrives, taps, pushes peas, looks up; the bottle glints
+    2C  "Would you open it...": the table divides like a cell into two halves: OPEN TONIGHT (cork out, pour) / SAVE IT
+        (the bottle hops onto a side table); IMAGINED SCENARIO; held >= 1.5 s with the dinner still moving
+    2D  "Now imagine you saved it": the SAVE IT half takes the frame; "Another dinner comes along": the bottle hops back
+        to its spot and the table becomes the nicer dinner around it (the match: the bottle never moves)
+    2E  "Same bottle": push in; a sliver of velvet appears under it; a faded SAVE IT card swings in (the first decision,
+        kept explicit as imagined); the friend glances at the bottle
+    2F  "Are you more inclined...": divides again: OPEN TONIGHT (clinks) / SAVE IT (the cushion plumps up); held 1.5 s
+    2G  the two halves fold over like the 00:18 panels into PRIOR PASS / NO PRIOR PASS (BDR.conditions, [1, 2])
+    2H  push into the PRIOR PASS bottle; a velvet cushion slides under it; the cushion swells into a spiral staircase
+        (BDR.loop: SAVE IT / FEELS MORE SPECIAL / FEWER OCCASIONS FEEL RIGHT / SAVE IT AGAIN, then it keeps climbing);
+        push in on the bottle on its cushion
+    2I  MATCH CUT cushion to cushion: Sam's shoes in the museum wing; four dry phrases; workers build the wing in the
+        gaps (setting out, columns, pediment); the guard ushers them out and stamps a tiny wedding invitation NOT TODAY;
+        §8: he wheels in a cake and puts it under glass; the icing sags
+    2J  the wing sags into the salmon café (World museumToCafe); a voucher is handed to camera; it divides into two
+        identical vouchers stamped 3 WEEKS / 2 MONTHS (continues into Act 3)
+  Stand-ins (EP.standin) until the kit pieces land: the friend, the workers, the lectern, the cake trolley and display,
+  museumToCafe / cafe. render_ep.js refuses a delivery part that drew one.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="vo_timing.js"></script>
+<script src="ep01_common.js"></script>
+<script>
+'use strict';
+const ACT_N = 2;
+const A = EP.act(ACT_N), { fl12, fl24, q12, q24, c12, clamp, lerp, smooth, easeOut, easeIn, say } = EP;
+POPW.setPalette('editorial');
+const BT = BDR.T, W = 1920, H = 1080, S = EP.S;
+const w0 = (n, p, k) => say(n, p, k).t0, w1 = (n, p, k) => say(n, p, k).t1;
+const D12 = t => Math.floor(t * 12 + 1e-6);
+const dk = (t, t0) => D12(t) - D12(t0);                                   // drawings since t0 (on 2s)
+const ramp = (t, t0, n, ease) => { const k = dk(t, t0); if (k < 0) return 0; if (k >= n) return 1; return (ease || smooth)((k + 1) / n); };
+const probeG = (() => { const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(4, 4) : Object.assign(document.createElement('canvas'), { width: 4, height: 4 }); return c.getContext('2d'); })();
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word
+const T = { start: A.t0, end: A.t1 };
+// §3 00:45 "Let's borrow something from the collection." ...
+T.borrow = q12(w0(3, 'borrow'));                     // the cork squeaks and wiggles
+T.tilt0 = q12(w0(3, 'Imagine') + 0.25);              // the tilt over the bottle onto the table ...
+T.tilt1 = q12(w0(3, 'bottle'));                      // ... lands on "bottle"
+T.tagIn = T.tilt1 + 4 / 12;                          // IMAGINED SCENARIO (stays to the fold)
+T.friendIn = q12(w0(3, 'friend'));                   // the friend slides into the far chair
+T.fork = q12(w0(3, 'food'));                         // fork tap
+T.peas = q12(w0(3, 'nothing'));                      // pea push
+T.lookUp = q12(w0(3, 'Your friend'));                // looks up at us (face up 10 f later), a small wave after "already there"
+T.wave = q12(w1(3, 'already') + 0.1);
+T.glint = q12(w0(3, 'enjoy'));                       // the bottle glints
+T.split1 = q12(w0(3, 'Would'));                      // the table divides (6 drawings)
+T.L1 = q12(w0(3, 'open'));                           // OPEN TONIGHT
+T.R1 = q12(w0(3, 'save'));                           // SAVE IT
+T.out1 = q12(w1(3, 'better') + 1.5);                 // hold 1.5 s, then the cards go up on their strings
+T.clink1 = q12(w1(3, 'better') + 0.25);              // in the hold: the friend toasts us (OPEN TONIGHT half; td_clink, 1s pair at +8 f)
+// §4 01:10 "Now imagine you saved it. Another dinner comes along. ..."
+T.now4 = q12(w0(4, 'Now'));                          // the SAVE IT half takes the frame (8 drawings)
+T.hop = q12(w0(4, 'Another'));                       // the bottle hops back to its spot (3 drawings) ...
+T.nicer = T.hop + 3 / 12;                            // ... and the nicer dinner is there round it
+T.ooh = q12(w0(4, 'nicer'));
+T.same = q12(w0(4, 'Same'));                         // push in on the bottle
+T.sliver = q12(w0(4, 'bottle'));                     // a barely visible velvet cushion
+T.remember = q12(w0(4, 'remember'));                 // the faded SAVE IT card swings in
+T.glance = q12(w0(4, 'turning'));                    // the friend glances at the bottle
+T.split2 = q12(w0(4, 'Are'));                        // pull back, divide again
+T.L2 = q12(w0(4, 'open'));
+T.R2 = q12(w0(4, 'feel'));
+T.plump = q12(w0(4, 'special'));                     // the saved bottle's cushion plumps up
+T.out2 = q12(w1(4, 'special') + 1.5);
+T.clink2 = q12(w1(4, 'special') + 0.25);             // in the hold: the friend's clink (OPEN TONIGHT half)
+T.clinks = [T.clink1 + 8 / 24, T.clink2 + 8 / 24];     // the clinks land on td_clink drawing 2
+// §5 01:30 the study: the halves fold over into the two conditions
+T.fold = T.out2 + 3 / 12;                            // 10 drawings
+T.foldEnd = T.fold + 10 / 12;
+const C5 = {   // BDR.conditions cues, relative to T.fold
+  split: 0, left: T.foldEnd - T.fold, right: T.foldEnd + 2 / 12 - T.fold,
+  source: q12(w0(5, 'Jacqueline')) - T.fold, earlier: q12(w0(5, 'deciding')) - T.fold, earlierR: q12(w0(5, 'comparison')) - T.fold,
+  later: q12(w0(5, 'another')) - T.fold, same: q12(w1(5, 'opportunity') + 0.2) - T.fold, caption: q12(w0(5, 'were more inclined')) - T.fold,
+};
+// §6 01:58 the specialness spiral
+T.push6 = q12(w0(6, 'Across'));                      // push into the PRIOR PASS bottle (12 drawings)
+T.cushion6 = q12(w0(6, 'more special'));             // a velvet cushion slides under it
+T.spiral = q12(w0(6, 'They'));                       // everything else drops away; the cushion swells (6 drawings) ...
+T.stair = T.spiral + 6 / 12;                         // ... and the stair grows out of it
+const C6 = {   // BDR.loop cues, relative to T.spiral
+  stair: T.stair - T.spiral, term: q12(w0(6, 'specialness')) - T.spiral, source: q12(w0(6, 'specialness')) + 2 / 12 - T.spiral,
+  steps: [q12(w1(6, 'spiral') + 0.15), q12(w0(6, 'more special', 2)), q12(w0(6, 'fewer')), q12(w0(6, 'save it again'))].map(x => x - T.spiral),
+  again: q12(w0(6, 'One tiny')) - T.spiral,
+};
+T.cut7 = EP.even(Math.round(((w1(6, 'continues') + w0(7, 'Nothing')) / 2) * 24)) / 24;   // MATCH CUT, mid-silence
+T.push6b = T.cut7 - 1.0;                             // the stair stops; push in on the bottle on its cushion (ease in)
+// §7 02:22 "Nothing about Sam's shoes has changed. Not the material. Not the stitching. Not even the price."
+T.pull7 = q12(w0(7, 'Nothing'));                     // pull back to the whole wing (ease out) ...
+T.pull7b = q12(w0(7, 'changed'));
+T.s1 = q12(w1(7, 'changed') + 0.35);                 // stage 1: setting out, stylobate, scaffold, drill
+T.drill = T.s1 + 6 / 12;                             // the drill rattles (1s, 6 frames)
+T.s2 = q12(w1(7, 'material') + 0.25);                // stage 2: columns
+T.hammer = T.s2 + 4 / 12;
+T.s3 = q12(w1(7, 'stitching') + 0.25);               // stage 3: pediment, rope
+T.usher = q12(w1(7, 'price') + 0.15);                // the guard ushers the workers out (2 cycles)
+T.invIn = T.usher + 12 / 12;                         // a tiny wedding invitation flutters onto the lectern (6 drawings)
+T.stamp7 = T.invIn + 8 / 12;                         // guard: stamp
+// §8 02:36 the cake, then the café
+T.walkOff = q12(w0(8, 'There'));                     // he walks off right ...
+T.trolley = q12(w0(8, 'save something'));            // ... and wheels a cake trolley in
+T.place = q12(w0(8, 'fragile'));                     // the dome goes over the cake
+T.proud = q12(w0(8, 'meaningful'));
+T.sag = q12(w0(8, 'isnt'));                          // the icing sags (6 steps on 2s)
+T.cafe = q12(w0(8, 'Imagine'));                      // the wing sags into the café (World museumToCafe, 18 drawings)
+T.cafeEnd = T.cafe + 18 / 12;
+T.vIn = q12(w0(8, 'hands'));                         // a voucher is handed to camera (6 drawings)
+T.vSplit = q12(w0(8, 'One group'));                  // it divides into two identical vouchers (6 drawings)
+T.st3w = q12(w1(8, 'weeks'));                        // 3 WEEKS
+T.st2m = q12(w1(8, 'months'));                       // 2 MONTHS
+
+// ------------------------------------------------------------------ shots
+const SHOTS = [
+  { id: '2A', t0: A.t0, what: 'CUT from the lid snap: the museum bottle cork in silhouette; tilt over it onto the dinner table' },
+  { id: '2B', t0: T.tilt1, what: 'the plain dinner from above; the friend arrives' },
+  { id: '2C', t0: T.split1, what: 'the table divides: OPEN TONIGHT / SAVE IT, IMAGINED SCENARIO (hold 1.5 s)' },
+  { id: '2D', t0: T.now4, what: 'the SAVE IT half takes the frame; the bottle hops back, the nicer dinner forms round it' },
+  { id: '2E', t0: T.nicer, what: 'the nicer dinner; push in on the same bottle; a sliver of velvet; the faded SAVE IT card' },
+  { id: '2F', t0: T.split2, what: 'divides again: OPEN TONIGHT / SAVE IT (hold 1.5 s, clinks)' },
+  { id: '2G', t0: T.fold, what: 'the halves fold over into PRIOR PASS / NO PRIOR PASS ([1, 2])' },
+  { id: '2H', t0: T.spiral, what: 'the cushion swells into the specialness spiral; push in on the bottle on its cushion' },
+  { id: '2I', t0: T.cut7, what: 'MATCH CUT cushion to cushion: the shoes in the museum wing; the build, the stamp, the cake' },
+  { id: '2J', t0: T.cafe, what: 'the wing sags into the café; the voucher; two vouchers 3 WEEKS / 2 MONTHS' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ shared drawing helpers
+const DIN = { x: 960, y: 450, s: 1.4 };                       // the full-frame dinner (the near chair clears the tag)
+const HALF = [{ x: 480, y: 620, s: 1.0 }, { x: 1440, y: 620, s: 1.0 }];   // the two halves of a choice
+const lwOf = s => 2.75 * s;
+function dinner(g, at, o, t) {   // World's overhead dinner (or the cork morph) at {x, y, s}; returns its anchors
+  const opts = Object.assign({ bleed: true, t: fl12(t), lw: lwOf(at.s) }, o);
+  return o.u != null ? POPW.corkToTable(g, at.x, at.y, at.s, opts) : POPW.dinnerTop(g, at.x, at.y, at.s, opts);
+}
+// the friend (Characters A: POPP.topdown) at the far seat. A performance is a list of [t0, pose, drawing (a hold) |
+// null (play from t0), extra opts]; arrive 0..1 slides her in from the top edge. World's table still draws her fork and
+// glassL (asked: forkF / glassL false); the options are passed already and take effect when they land.
+const F_ = (t0, pose, d, x) => [t0, pose, d == null ? null : d, x || null];
+const FRIEND = {
+  main: [F_(-1, 'td_idle'), F_(T.fork, 'td_fork_tap'), F_(T.peas, 'td_pea_push'), F_(T.peas + 20 / 24, 'td_idle'),
+    F_(T.lookUp, 'td_look_up'), F_(T.wave, 'td_wave', null, { up: 1 }), F_(T.wave + 24 / 24, 'td_look_up', 4),
+    F_(T.glint, 'td_glance'), F_(T.glint + 42 / 24, 'td_idle')],
+  left1: [F_(-1, 'td_idle'), F_(T.clink1, 'td_clink'), F_(T.clink1 + 22 / 24, 'td_clink', 4)],
+  right1: [F_(-1, 'td_idle'), F_(T.R1 + 2 / 12, 'td_glance'), F_(T.R1 + 2 / 12 + 42 / 24, 'td_idle'), F_(T.hop, 'td_glance'), F_(T.hop + 42 / 24, 'td_idle')],
+  nicer: [F_(-1, 'td_idle'), F_(T.ooh, 'td_fork_tap'), F_(T.ooh + 24 / 24, 'td_idle'), F_(T.glance, 'td_glance'), F_(T.glance + 42 / 24, 'td_idle')],
+  left2: [F_(-1, 'td_idle'), F_(T.clink2, 'td_clink'), F_(T.clink2 + 22 / 24, 'td_clink', 4)],
+  right2: [F_(-1, 'td_idle'), F_(T.plump, 'td_glance'), F_(T.plump + 42 / 24, 'td_idle')],
+};
+function friend(g, an, at, o) {
+  o = o || {}; const fs = an.friendSeat; if (!fs) return null;
+  const list = FRIEND[o.list || 'main'], t = o.t; let e = list[0]; for (const x of list) if (t >= x[0] - 1e-6) e = x;
+  const dy = -(1 - (o.arrive == null ? 1 : o.arrive)) * 420 * at.s;
+  const opts = Object.assign({ seat: Object.assign({}, fs, { y: fs.y + dy }), pose: e[1] }, e[2] != null ? { drawing: e[2] } : { t: t - e[0] }, e[3] || {});
+  if (e[1] === 'td_clink') opts.glass = (gg, gl) => POPW.glassTop(gg, gl.x, gl.y, 0.8 * gl.s, { fill: o.pour == null ? 0.55 : o.pour, drink: POPW.C.violet, lw: lwOf(at.s) });
+  return POPP.topdown(g, 'friend', opts);
+}
+// World's options for the friend's place setting (the friend holds her own fork; glassL leaves the table in td_clink 1+)
+const fset = (list, t) => { const L = FRIEND[list]; let e = L[0]; for (const x of L) if (t >= x[0] - 1e-6) e = x;
+  const lifted = e[1] === 'td_clink' && (e[2] != null ? e[2] >= 1 : POPP.drawingAt('td_clink', t - e[0]).drawing >= 1); return { forkF: false, glassL: !lifted }; };
+function imaginedTag(g, t) {   // IMAGINED SCENARIO, outline (= imagined), bottom centre, from T.tagIn to the fold
+  if (t < T.tagIn || t >= T.fold) return;
+  g.fillStyle = BT.plum; g.beginPath(); g.roundRect(W / 2 - 230, 898, 460, 64, 32); g.fill();
+  BDR.tag(g, 'IMAGINED SCENARIO', W / 2, 930, { kind: 'outline', colour: BT.white, align: 'center', t: t - T.tagIn });
+}
+function seam(g, x) { g.fillStyle = BT.white; g.fillRect(x - 4, 0, 8, H); }
+// a choice card hanging on its string (as BDR.choice draws them); faded: the remembered first decision
+function hangCard(g, text, cx, cy, t, t0, o) {
+  o = o || {}; const d = Math.max(0, dk(t, t0)), drop = [-260, -40, 12, -4, 0][Math.min(4, d)];
+  const sway = (Math.floor(D12(t) / 8) % 2 ? 1 : -1) * 1.6 * Math.PI / 180;
+  g.save(); g.globalAlpha *= o.alpha == null ? 1 : o.alpha; g.translate(cx, cy + drop - 60); g.rotate(sway); g.translate(0, 60);
+  BDR.font(g, 'label', o.size); const s = text.toUpperCase(), w = g.measureText(s).width + 76 * (o.size || 44) / 44, h = 92 * (o.size || 44) / 44;
+  g.strokeStyle = BT.white; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -h / 2); g.lineTo(0, -cy - drop - 40); g.stroke();
+  g.fillStyle = BT.white; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 14); g.fill();
+  if (o.dashed) { g.strokeStyle = BT.forest; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.roundRect(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 10); g.stroke(); g.setLineDash([]); }
+  g.fillStyle = BT.forest; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 3, 3);
+  g.restore(); if ('letterSpacing' in g) g.letterSpacing = '0px';
+}
+
+// ------------------------------------------------------------------ 2A / 2B: the cork, the tilt, the plain dinner
+function shot2AB(t, g) {
+  let u = null;
+  if (t < T.tilt1) u = t < T.tilt0 ? 0 : clamp((fl12(t) - T.tilt0) / (T.tilt1 - T.tilt0), 0, 1);
+  // the squeak: the bottle (and its cork) wiggles for 4 drawings on "borrow"
+  const wig = t >= T.borrow && dk(t, T.borrow) < 4 ? [0.012, -0.016, 0.01, -0.005][dk(t, T.borrow)] : 0;
+  g.save(); if (wig) { g.translate(DIN.x, DIN.y + 300); g.rotate(wig); g.translate(-DIN.x, -DIN.y - 300); }
+  const seated = t >= T.friendIn;
+  const an = dinner(g, DIN, u != null && u < 1 ? { u } : Object.assign({ variant: 'plain', bottle: 'corked' }, seated ? fset('main', t) : {}), t);
+  g.restore();
+  if (u == null || u >= 1) {
+    if (seated) friend(g, an, DIN, { t, arrive: ramp(t, T.friendIn, 4, easeOut) });
+    if (t >= T.glint && dk(t, T.glint) < 10 && POPW.fx && POPW.fx.sparkle) POPW.fx.sparkle(g, an.bottle.x, an.bottle.y - 10, 0.9, t - T.glint, { colour: 'white', n: 3, seed: 4 });
+  }
+  imaginedTag(g, t);
+}
+
+// ------------------------------------------------------------------ 2C / 2F: a choice (the table divides)
+// side 0 = OPEN TONIGHT (cork out, pour), side 1 = SAVE IT (2C: the bottle hops to the side table; 2F: the cushion plumps)
+function halfOpts(side, t, k, round) {
+  const L = round === 1 ? T.L1 : T.L2, R = round === 1 ? T.R1 : T.R2, o = { variant: round === 1 ? 'plain' : 'nicer', bottle: 'corked', cushion: round === 1 ? 0 : 0.2 };
+  if (side === 0 && t >= L + 2 / 12) { o.bottle = 'open'; o.pour = 0.55 * ramp(t, L + 4 / 12, 5, easeOut); if (round === 2) o.cushion = 0.2; }
+  if (side === 1 && round === 1 && t >= R + 2 / 12) o.bottle = dk(t, R + 2 / 12) < 2 ? false : 'aside';
+  if (side === 1 && round === 2) o.cushion = 0.2 + 0.8 * ramp(t, T.plump, 4, easeOut);
+  return o;
+}
+function drawChoice(t, g, round) {
+  const t0 = round === 1 ? T.split1 : T.split2, k = ramp(t, t0, 6);
+  const cues = round === 1
+    ? { split: 6 / 12, left: T.L1 - t0, right: T.R1 - t0, tag: T.R1 - t0, out: T.out1 - t0 }
+    : { split: 6 / 12, left: T.L2 - t0, right: T.R2 - t0, tag: T.R2 - t0, out: T.out2 - t0 };
+  BDR.choice(g, null, { t: t - t0, cues, tag: false, bg: false, line: BT.white,
+    scene(gg, side) {   // the mitosis: one table at DIN becomes the two halves; each copy clipped to its side of the seam
+      const i = side === 'left' ? 0 : 1, at = { x: lerp(DIN.x, HALF[i].x, k), y: lerp(DIN.y, HALF[i].y, k), s: lerp(DIN.s, HALF[i].s, k) };
+      gg.save(); gg.beginPath(); i === 0 ? gg.rect(0, 0, W / 2, H) : gg.rect(W / 2, 0, W / 2, H); gg.clip();
+      const list = (i === 0 ? 'left' : 'right') + round;
+      const o = Object.assign(k < 1 ? { variant: round === 1 ? 'plain' : 'nicer', bottle: 'corked', cushion: round === 1 ? 0 : 0.2 } : halfOpts(i, t, k, round), fset(list, t));
+      const an = dinner(gg, at, o, t);
+      if (i === 1 && round === 1 && t >= T.R1 + 2 / 12 && dk(t, T.R1 + 2 / 12) < 2) {   // the hop: the bottle in the air, between its spot and the side table
+        const u = (dk(t, T.R1 + 2 / 12) + 1) / 3, lx = lerp(196, 372, u), ly = lerp(-22, -262, u) - 40 * Math.sin(u * Math.PI);
+        POPW.bottleTurn(gg, at.x + lx * at.s, at.y + ly * at.s, 0.95 * at.s * 1.12, { u: 1, cork: 'in', lw: lwOf(at.s) });
+      }
+      friend(gg, an, at, { t, list, pour: o.pour });
+      gg.restore();
+    } });
+  if (k > 0) seam(g, W / 2);   // the seam stays (BDR's divider grows under it)
+  imaginedTag(g, t);
+}
+
+// ------------------------------------------------------------------ 2D / 2E: saved; the nicer dinner
+function shot2D(t, g) {   // the SAVE IT half takes the frame (8 drawings); then the bottle hops home
+  const k = ramp(t, T.now4, 8), sx = lerp(W / 2, -40, k);
+  const R = { x: lerp(HALF[1].x, DIN.x, k), y: lerp(HALF[1].y, DIN.y, k), s: lerp(HALF[1].s, DIN.s, k) }, L = { x: HALF[0].x - (W / 2 + 40) * k, y: HALF[0].y, s: HALF[0].s };
+  g.save(); g.beginPath(); g.rect(0, 0, Math.max(0, sx), H); g.clip(); const oL = Object.assign(halfOpts(0, t, 1, 1), fset('left1', t)); const anL = dinner(g, L, oL, t); friend(g, anL, L, { t, list: 'left1', pour: oL.pour }); g.restore();
+  g.save(); g.beginPath(); g.rect(Math.max(0, sx), 0, W, H); g.clip();
+  const hopping = t >= T.hop, hu = hopping ? (dk(t, T.hop) + 1) / 3 : 0;
+  const an = dinner(g, R, Object.assign({ variant: 'plain', bottle: hopping ? false : 'aside' }, fset('right1', t)), t);
+  if (hopping) { const lx = lerp(372, 196, hu), ly = lerp(-262, -22, hu) - 60 * Math.sin(hu * Math.PI); POPW.bottleTurn(g, R.x + lx * R.s, R.y + ly * R.s, 0.95 * R.s * (1 + 0.15 * Math.sin(hu * Math.PI)), { u: 1, cork: 'in', lw: lwOf(R.s) }); }
+  friend(g, an, R, { t, list: 'right1' });
+  g.restore();
+  if (k < 1) seam(g, sx);
+  imaginedTag(g, t);
+}
+function camNicer(t) {   // full frame -> push in on the bottle ("Same bottle") -> back out for the split
+  const F = { x: 196, y: -22 }, A0 = { s: DIN.s, x: DIN.x + F.x * DIN.s, y: DIN.y + F.y * DIN.s }, A1 = { s: 2.0, x: 1180, y: 560 };
+  const e = ramp(t, T.same, 14) * (1 - ramp(t, T.split2 - 6 / 12, 6));
+  const s = lerp(A0.s, A1.s, e), px = lerp(A0.x, A1.x, e), py = lerp(A0.y, A1.y, e);
+  return { x: px - F.x * s, y: py - F.y * s, s };
+}
+function shot2E(t, g) {
+  const at = camNicer(t), cu = t >= T.sliver ? [0.1, 0.2][Math.min(1, dk(t, T.sliver))] : 0;
+  const an = dinner(g, at, Object.assign({ variant: 'nicer', bottle: 'corked', cushion: cu }, fset('nicer', t)), t);
+  friend(g, an, at, { t, list: 'nicer' });
+  if (t >= T.remember && t < T.split2) hangCard(g, 'SAVE IT', 1580, 220, t, T.remember, { alpha: 0.78, dashed: true });
+  imaginedTag(g, t);
+}
+
+// ------------------------------------------------------------------ 2G: the fold into the two conditions; 2H: the spiral
+function conditionsAt(g, t) { BDR.conditions(g, null, { t: t - T.fold, cues: C5 }); }
+// the PRIOR PASS bottle (the left later card: BDR.conditions draws it at (650, 622), s 1.05) and the cushion that slides under it
+const PB = { x: 650, y: 622, s: 1.05, card: { x: 530, y: 340, w: 240, h: 300 } };
+const CU_S = 0.78, CU = POPW.cushionShape(CU_S);                 // velvetCushion 3/4 at s 0.78 (148 wide)
+function zoom6(t) { const e = ramp(t, T.push6, 12); return { z: lerp(1, Z6.z, e), cx: lerp(960, Z6.cx, e), cy: lerp(540, Z6.cy, e) }; }
+function withZoom(g, Z, fn) { g.save(); g.translate(960 - Z.cx * Z.z, 540 - Z.cy * Z.z); g.scale(Z.z, Z.z); fn(); g.restore(); }
+const Z6 = { z: 2.1, cx: PB.x, cy: PB.y - 90 }, toScreen6 = (x, y) => ({ x: 960 + (x - Z6.cx) * Z6.z, y: 540 + (y - Z6.cy) * Z6.z });
+function bottleOnCushion(g, x, y, k, t) {   // k = the cushion's slide (0 off left .. 1 under); x, y = the card floor point
+  const cx = x - (1 - k) * 360, top = { x: cx + CU.top.cx, y: y + CU.top.cy };
+  POPW.velvetCushion(g, cx, y + 8, CU_S, { view: 'threeQuarter', lw: 2.5 });
+  const by = k >= 1 ? y + CU.top.cy + 6 : y;
+  BDR.bottle(g, x, by - (k > 0 && k < 1 ? 10 : 0), PB.s, { colour: BT.forest });
+  return { x, y: by };
+}
+function shot2G(t, g) {
+  if (t < T.foldEnd) {   // the 00:18 fold, two panels: the choice (face) turns over to the conditions (back)
+    const u = clamp((fl12(t) - T.fold) / (T.foldEnd - T.fold), 0, 1);
+    POPW.foldPanels(g, gA => drawChoice(T.out2 + 3 / 12 - 1 / 24, gA, 2), gB => conditionsAt(gB, t), u, { n: 2, gap: BT.forest, edge: 'white', stagger: 0.25 });
+    return;
+  }
+  const Z = zoom6(t);
+  withZoom(g, Z, () => {
+    conditionsAt(g, t);
+    if (t >= T.cushion6) {   // paint the card clean behind the bottle, then the cushion slides in and the bottle rides up on it
+      g.fillStyle = BT.white; g.beginPath(); g.roundRect(PB.card.x + 2, PB.card.y + 2, PB.card.w - 4, PB.card.h - 4, 16); g.fill();
+      g.save(); g.beginPath(); g.roundRect(PB.card.x, PB.card.y - 200, PB.card.w, PB.card.h + 200, 16); g.clip();
+      bottleOnCushion(g, PB.x, PB.y + 18, ramp(t, T.cushion6, 4, easeOut), t); g.restore();
+    }
+  });
+}
+// 2H: the cushion swells (6 drawings) into the stair's base; the stair grows out of it; the token climbs
+const BASE = { x: 980, y: 1010 }, BASE_S = 330 / CU.top.rx * CU_S;   // the cushion top ellipse ~ the stair's radius
+const TOK_S = [0.34, 0.42, 0.5, 0.58];                                // the token's cushion grows a little per landing
+function token(g, x, y, t, info) {
+  const s = TOK_S[Math.min(3, info.landing)];
+  POPW.velvetCushion(g, x, y + 24 * s, s, { lw: 2.5 });   // side view, as in the vitrine: its top (where things stand) 24 above its origin
+  BDR.bottle(g, x, y, 0.5 + 0.05 * info.landing, { colour: BT.forest });
+}
+function loopAt(g, t, extra) {
+  return BDR.loop(g, null, Object.assign({ t: t - T.spiral, cues: C6, kicker: false, token, moreEvery: 3,
+    under(gg, tt) {
+      // from where 2G left it (zoomed 2.1 on the PRIOR PASS card) to the stair's base, 6 drawings
+      const sw = ramp(t, T.spiral, 6, easeOut), s = lerp(CU_S * Z6.z, BASE_S, sw), o0 = toScreen6(PB.x, PB.y + 18 + 8);
+      const x = lerp(o0.x, BASE.x, sw), y = lerp(o0.y, BASE.y - CU.top.cy / CU_S * s, sw);   // its front-of-base point
+      POPW.velvetCushion(gg, x, y, s, { view: 'threeQuarter', lw: 2.5 * Math.max(1, s / 1.4) });
+      if (tt < C6.steps[0]) {   // the bottle rides on it, then steps aside for the stair; it hops to the first landing
+        const ty = y + CU.top.cy / CU_S * s - 2 * sw + 6 * (1 - sw) * Z6.z, bx = x - (t >= T.stair ? 210 * ramp(t, T.stair, 4) : 0);
+        BDR.bottle(gg, bx, ty, lerp(PB.s * Z6.z, 0.6, sw), { colour: BT.forest });
+      }
+    } }, extra || {}));
+}
+function tokenAt(t) {   // where the token's cushion top is this frame (design px), from a probe draw
+  let p = null; loopAt(probeG, t, { token: (gg, x, y, tt, info) => { p = { x, y: y + info.scroll, s: TOK_S[Math.min(3, info.landing)] }; } }); return p;
+}
+const T6_FREEZE = T.push6b;
+function shot2H(t, g) {
+  const tl = Math.min(t, T6_FREEZE);   // the climb stops for the push in
+  if (t < T6_FREEZE) { loopAt(g, tl); return; }
+  const p = tokenAt(tl), e = easeIn(clamp((fl12(t) - T6_FREEZE) / (T.cut7 - 1 / 12 - T6_FREEZE), 0, 1));
+  // the token's cushion top travels in a straight line to where the shoes' cushion top will be, growing to the same size
+  const Z = Math.pow(MATCH_Z / p.s, e), sx = lerp(p.x, WING_SPOT.x, e), sy = lerp(p.y, WING_SPOT.y, e);
+  g.save(); g.translate(sx - p.x * Z, sy - p.y * Z); g.scale(Z, Z); loopAt(g, tl); g.restore();
+}
+
+// ------------------------------------------------------------------ 2I: the museum wing (§7, §8 up to the café)
+const MATCH_Z = POPW.EP01.MATCH_ZOOM;
+const WING_A = (() => POPW.museumWing(probeG, { stage: 0 }).anchors)();
+const WING_SPOT = (() => { const f = EP.frameIn(WING_A.shoeSpot.x, WING_A.shoeSpot.y, MATCH_Z); return { x: f.x + WING_A.shoeSpot.x * MATCH_Z, y: f.y + WING_A.shoeSpot.y * MATCH_Z }; })();
+function camWing(t) {
+  const e = t < T.pull7 ? 0 : easeOut(clamp((fl12(t) - T.pull7) / (T.pull7b - T.pull7), 0, 1));
+  return EP.frameIn(WING_A.shoeSpot.x, lerp(WING_A.shoeSpot.y, 540, e), lerp(MATCH_Z, 1, e));
+}
+const stageAt = t => t >= T.s3 ? 3 : t >= T.s2 ? 2 : t >= T.s1 ? 1 : 0;
+const GUARD_AT = { x: 1240, y: 970 };
+// the guard's stamp face on stamp drawing 2 (the contact): the invitation sits there
+const STAMP_PT = EP.pt(POPP.figure(probeG, 'guard', { x: GUARD_AT.x, y: GUARD_AT.y, scale: S, facing: -1, pose: 'stamp', drawing: 2, follow: false, t: 0 }).propF);
+const STAMP_HIT = T.stamp7 + EP.frameOfDrawing('stamp', 2) / 24;
+const INV_S = 0.42;
+function guardOpts(t) {   // -> POPP.figure opts for the guard in the wing (page px at scale 1)
+  const base = { x: GUARD_AT.x, y: GUARD_AT.y, facing: -1 };
+  if (t < T.s3) return Object.assign(base, { pose: 'guard_stand', t });
+  if (t < T.usher) return Object.assign(base, { pose: 'look_up', t: t - T.s3 });
+  if (t < T.stamp7) return Object.assign(base, { pose: 'usher', facing: 1, t: t - T.usher, x: GUARD_AT.x + Math.min(1, (fl12(t) - T.usher) / 1.2) * 90 });
+  if (t < T.walkOff) return Object.assign(base, { pose: 'stamp', t: t - T.stamp7 });
+  if (t < T.trolley) { const d = fl12(t) - T.walkOff; return Object.assign(base, { pose: 'walk', facing: 1, t: d, x: GUARD_AT.x + d * 560 }); }
+  const b8 = Object.assign(base, { y: TROL.y });   // §8: in front of the display, on the trolley's line
+  if (t < T.stopT) return Object.assign(b8, { pose: 'trolley', t: fl12(t) - T.trolley, x: trolleyX(t) + GUARD_DX });
+  if (t < T.place) return Object.assign(b8, { pose: 'guard_stand', t: t - T.stopT, x: GUARD8 });
+  if (t < T.proud) return Object.assign(b8, { pose: 'place', t: t - T.place, x: GUARD8 });   // Characters D place_v2: on tiptoe, reaching for the dome
+  if (t < T.sag) return Object.assign(b8, { pose: 'hat_fix', t: t - T.proud, x: GUARD8 });
+  if (t < T.cafe) return Object.assign(b8, { pose: 'look_up', t: t - T.sag, x: GUARD8, expr: 'deadpan' });
+  const d = fl12(t) - T.cafe; return Object.assign(b8, { pose: 'walk', facing: 1, t: d, x: GUARD8 + d * 560 });   // off right as the café comes
+}
+// §8: the trolley rolls in from the right in front of the empty display plinth, the guard's hands on its back upright; it
+// stops under the plinth's front edge, the cake hops up onto the plinth (4 drawings, a squash) on "fragile"; the empty
+// trolley rolls away left on its own; the glass dome comes down from above while the guard reaches up on tiptoe; then
+// the icing sags under the glass. World: cakeTrolley, plinth (as cakeDisplay draws it), cake, glassDome, cakeDisplay.
+const PL = { x: 1380, y: 930 }, PL_O = { h: POPW.EP01.PLINTH_H, w: 220, fill: 'bottle', lw: 2.75 }, PL_TOP = PL.y - POPW.EP01.PLINTH_H;
+const TROL = { from: 2140, v: 640, away: 560, y: 970 };   // the trolley runs in front of the plinth (its floor line 970, as the guard's)
+const GUARD_DX = 140 + 105;                               // the trolley's back upright (flipped: +140) + the guard's reach (trolley pose)
+const GUARD8 = PL.x + GUARD_DX;
+T.stopT = T.trolley + Math.ceil((TROL.from - PL.x) / TROL.v * 12 - 1e-6) / 12;   // the trolley arrives (on a drawing)
+T.cakeHop = T.stopT;                                        // the cake hops up onto the plinth (4 drawings + squash)
+T.rollAway = T.cakeHop + 6 / 12;                              // the empty trolley rolls off left
+T.domeIn = T.place + EP.frameOfDrawing('place', 1) / 24;  // the dome comes down from above (8 drawings)
+T.domeDown = T.domeIn + 8 / 12;
+function trolleyX(t) {
+  if (t < T.rollAway) return Math.max(PL.x, TROL.from - (fl12(t) - T.trolley) * TROL.v);
+  return PL.x - (fl12(t) - T.rollAway) * TROL.away;
+}
+function cake8(g, t, cam) {   // the plinth (pops with stage 3), the trolley, the hopping cake, the dome, the sag
+  if (t < T.s3) return;
+  const k = cam.scale, X = x => cam.x + x * k, Y = y => cam.y + y * k, lw = 2.75 * k;
+  const pd = dk(t, T.s3), pop = pd === 0 ? [1.1, 0.72] : pd === 1 ? [0.96, 1.07] : null;   // the same pop as the wing's stage 3 pieces
+  g.save(); if (pop) { g.translate(X(PL.x), Y(PL.y)); g.scale(pop[0], pop[1]); g.translate(-X(PL.x), -Y(PL.y)); }
+  const landed = t >= T.cakeHop + 4 / 12, sag = t >= T.sag ? clamp((dk(t, T.sag) + 1) / 6, 0, 1) : 0;
+  if (!landed) POPW.plinth(g, X(PL.x), Y(PL.y), k, Object.assign({}, PL_O, { lw }));
+  else POPW.cakeDisplay(g, X(PL.x), Y(PL.y), k, { dome: t >= T.domeDown ? 1 : false, sag, t: fl12(t), lw });
+  g.restore();
+  if (landed && t >= T.domeIn && t < T.domeDown) {   // the dome lowers from out of frame, slowing to land (on 2s)
+    const u = easeOut((dk(t, T.domeIn) + 1) / 8), rim = lerp(-260, PL_TOP, u);
+    POPW.glassDome(g, X(PL.x), Y(rim), k, { t: fl12(t), lw });
+  }
+  if (t >= T.trolley && trolleyX(t) > -200) {
+    const hopping = t >= T.cakeHop && !landed, tx = trolleyX(t), jolt = t >= T.stopT && dk(t, T.stopT) < 2 ? [-6, 3][dk(t, T.stopT)] : 0;
+    POPW.cakeTrolley(g, X(tx + jolt), Y(TROL.y), k, { flip: true, t: fl12(t), wheels: t < T.stopT || t >= T.rollAway ? 1 : false, cake: t < T.cakeHop ? undefined : false, lw });
+    if (hopping) {   // trolley shelf (x - 8, 661) -> the plinth top, an arc; squash on the last drawing
+      const h = dk(t, T.cakeHop), u = (h + 1) / 4, cx = lerp(PL.x - 8, PL.x, u), cy = lerp(TROL.y - 269, PL_TOP, u) - 90 * Math.sin(u * Math.PI);
+      g.save(); g.translate(X(cx), Y(cy)); g.scale([0.94, 0.98, 1.02, 1.12][h], [1.08, 1.03, 0.98, 0.84][h]); POPW.cake(g, 0, 0, k, { sag: 0, lw }); g.restore();
+    }
+  }
+}
+function workers(g, t, cam) {   // Characters B: two workers (stand-ins), in from stage 1, out with the usher; a column drum each (World)
+  if (t < T.s1 - 6 / 12 || t >= T.invIn + 6 / 12) return;
+  const inK = ramp(t, T.s1 - 6 / 12, 6, easeOut), outK = ramp(t, T.usher + 2 / 12, 12, easeIn);
+  const P = [{ x: 470, from: -200 }, { x: 1440, from: 2120 }].map(w => ({ x: lerp(w.from, w.x, inK) + outK * (2300 - w.x) }));
+  P.forEach((w, i) => {
+    const x = cam.x + w.x * cam.scale, y = cam.y + 930 * cam.scale, h = 230 * cam.scale;
+    POPW.standIn(g, x, y, h, { kind: 'worker', colour: 'white', facing: i ? -1 : 1 });
+    POPW.columnCarry(g, x + (i ? -6 : 6) * cam.scale, y - h * 0.82, 0.62 * cam.scale, { rot: (i ? 0.06 : -0.06) + (D12(t) % 2 ? 0.02 : 0), lw: 2.75 * cam.scale });
+    EP.standin(g, 'worker ' + (i + 1) + ' (Characters B)', x - 50 * cam.scale, y - h, 100 * cam.scale, h);
+  });
+}
+function invitation(g, t, cam) {   // the tiny wedding invitation: flutters onto the lectern, stamped NOT TODAY by the guard
+  if (t < T.invIn || t >= T.walkOff + 1.0) return;
+  const k = cam.scale, u = ramp(t, T.invIn, 6, easeOut), x = lerp(-120, STAMP_PT.x, u), y = lerp(STAMP_PT.y - 260, STAMP_PT.y + 2, u) + Math.sin(u * Math.PI) * -60;
+  EP.standin(g, 'lectern (World 3)', cam.x + (STAMP_PT.x - 34) * k, cam.y + (STAMP_PT.y + 22) * k, 68 * k, (930 - STAMP_PT.y - 22) * k);
+  POPW.invitation(g, cam.x + x * k, cam.y + y * k, INV_S * k, { kind: 'wedding', rot: (1 - u) * 0.5 * Math.cos(D12(t) * 1.7), stamp: t >= STAMP_HIT ? { t: t - STAMP_HIT, size: 13, angle: -10 } : false, lw: 2.5 });
+}
+function shot2I(t, g) {
+  const cam = t < T.pull7b ? camWing(t) : { x: 0, y: 0, scale: 1 };
+  const st = stageAt(t), k = cam.scale;
+  const ts = [0, T.s1, T.s2, T.s3][st], pd = dk(t, ts), pop = st > 0 && pd < 2 ? (pd ? 0.75 : 0.25) : null;   // World's 2-drawing pop
+  const P = POPW.museumWing(g, { x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, stage: st, t: fl12(t), pop, drillT: t >= T.drill ? t - T.drill : null });
+  // the build pops (2 drawings of dust at the new pieces)
+  for (const [ts, pts] of [[T.s1, [[606, 878], [1314, 878], [1560, 920]]], [T.s2, [[606, 330], [760, 330], [1160, 330], [1314, 330]]], [T.s3, [[960, 90], [520, 200], [1400, 200]]]])
+    if (t >= ts && dk(t, ts) < 4 && POPW.fx && POPW.fx.dust) for (const [px, py] of pts) POPW.fx.dust(g, cam.x + px * k, cam.y + py * k, 0.8 * k, t - ts, { colour: 'white' });
+  if (t >= T.drill && t < T.drill + 6 / 24 && P.anchors.drill) {   // the rattle (1s): dust spits off the bit every frame
+    const f = Math.floor((t - T.drill) * 24 + 1e-6), d = P.anchors.drill; g.save(); g.fillStyle = BT.white;
+    for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(d.x + (56 + ((f * 7 + i * 13) % 22)) * k, d.y + (-20 - ((f * 5 + i * 11) % 18)) * k, (3 + (f + i) % 3) * k, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+  }
+  workers(g, t, cam);
+  cake8(g, t, cam);
+  const go = guardOpts(t);
+  const gi = POPP.figure(g, 'guard', Object.assign({}, go, { x: cam.x + go.x * k, y: cam.y + go.y * k, scale: S * k }));
+  if (go.pose === 'place') EP.standin(g, 'guard place_v2 (Characters D)', cam.x + (go.x - 80) * k, cam.y + (go.y - 360) * k, 160 * k, 360 * k);
+  invitation(g, t, cam);
+  P.front && P.front();
+}
+
+// ------------------------------------------------------------------ 2J: the café, the voucher, the two vouchers
+function shot2J(t, g) {
+  // World museumToCafe: the wing sags like the icing into the café (u on 2s over 18 drawings); u 0 is 2I's last frame
+  const u = clamp((fl12(t) - T.cafe) / (T.cafeEnd - T.cafe), 0, 1);
+  const P = u < 1 ? POPW.museumToCafe(g, { u, t: fl12(t), sag: 1, dome: 1 }) : POPW.cafe(g, { t: fl12(t) });
+  const go = guardOpts(t);   // he walks off right as it comes
+  if (go.x < 2100) POPP.figure(g, 'guard', Object.assign({}, go, { scale: S }));
+  P.front && P.front();
+  // the voucher, handed to camera from the counter, then two identical ones (World voucher: wordless, 360 x 198)
+  if (t >= T.vIn) {
+    const vs = vouchers2J(t);
+    vs.forEach((v, i) => {
+      const a = POPW.voucher(g, v.x, v.y, v.s, { rot: v.rot, lw: 2.75 });
+      const ts = i === 0 ? T.st3w : T.st2m;
+      if (vs.length === 2 && t >= ts) BDR.stamp(g, i === 0 ? '3 WEEKS' : '2 MONTHS', a.stamp.x + 6 * v.s, a.stamp.y + 54 * v.s, { size: 46, angle: i ? 7 : -8, colour: BT.terracotta, seed: 3 + i, t: t - ts });
+    });
+  }
+}
+// where the vouchers are (Act 3 picks up VOU2 exactly): from the counter's voucher spot to camera, then two
+const VOU2 = [{ x: 560, y: 540, s: 1.25, rot: -0.04 }, { x: 1360, y: 540, s: 1.25, rot: 0.03 }];
+function vouchers2J(t) {
+  const a = ramp(t, T.vIn, 6, easeOut), sp = ramp(t, T.vSplit, 6);
+  const base = { x: lerp(960, 960, a), y: lerp(600, 520, a), s: lerp(0.3, 1.6, a), rot: lerp(-0.4, -0.03, a) };
+  return t < T.vSplit ? [base] : VOU2.map(v => ({ x: lerp(base.x, v.x, sp), y: lerp(base.y, v.y, sp), s: lerp(base.s, v.s, sp), rot: lerp(base.rot, v.rot, sp) }));
+}
+
+function drawAct(t, g) {
+  const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;   // outside this act: black
+  t = f / 24 + 1e-7;   // sample just after the frame time, so a beat that falls on frame F (T.x + n/12 in floats) starts ON F, never F+1
+  const s = shotAt(t).id;
+  if (s === '2A' || s === '2B') shot2AB(t, g);
+  else if (s === '2C') drawChoice(t, g, 1);
+  else if (s === '2D') shot2D(t, g);
+  else if (s === '2E') shot2E(t, g);
+  else if (s === '2F') drawChoice(t, g, 2);
+  else if (s === '2G') shot2G(t, g);
+  else if (s === '2H') shot2H(t, g);
+  else if (s === '2I') shot2I(t, g);
+  else if (s === '2J') shot2J(t, g);
+}
+
+// ------------------------------------------------------------------ cues for Sound (design/cues_act2.json)
+function buildCues() {
+  const C = EP.cueSheet({ act: ACT_N });
+  for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
+  C.cue('cork.squeak', T.borrow, 'foley', '"borrow": the cork squeaks, the bottle wiggles (4 drawings)');
+  C.cue('cam.tilt', T.tilt0, 'camera', 'the camera tilts over the bottle onto the table (lands on "bottle")');
+  C.cue('table.land', T.tilt1, 'sync', '"bottle": the overhead dinner is complete');
+  C.cue('tag.imagined', T.tagIn, 'sync', 'IMAGINED SCENARIO tag (stays through §4)');
+  C.cue('friend.in', T.friendIn, 'foley', '"a friend": the friend slides into the far chair (chair scrape)');
+  C.cue('friend.fork', T.fork, 'foley', '"food": fork tap on the plate');
+  C.cue('friend.peas', T.peas, 'foley', '"nothing particularly remarkable": pea push');
+  C.cue('friend.look', T.lookUp, 'sync', '"Your friend": she looks up at us, deadpan (face up 10 frames later)');
+  C.cue('friend.wave', T.wave, 'sync', 'after "already there": a small wave');
+  C.cue('bottle.glint', T.glint, 'music', '"enjoy it": the bottle glints');
+  C.cue('split1', T.split1, 'sync', '"Would you open it": the table divides like a cell (6 drawings)');
+  C.cue('card.open1', T.L1, 'sync', 'OPEN TONIGHT card drops in on "open"');
+  C.cue('cork.pop1', T.L1 + 2 / 12, 'foley', 'left half: the cork comes out; then the pour');
+  C.cue('card.save1', T.R1, 'sync', 'SAVE IT card drops in on "save"');
+  C.cue('bottle.hop1', T.R1 + 2 / 12, 'foley', 'right half: the bottle hops onto a side table');
+  C.cue('cards.up1', T.out1, 'foley', 'the cards are pulled up on their strings (after the 1.5 s hold)');
+  C.cue('half.take', T.now4, 'camera', '"Now imagine you saved it": the SAVE IT half takes the frame');
+  C.cue('bottle.hop2', T.hop, 'foley', '"Another dinner": the bottle hops back to its spot ...');
+  C.cue('table.nicer', T.nicer, 'sync', '... the nicer dinner is there round it (cloth, runner, candle)');
+  C.cue('cam.same', T.same, 'camera', '"Same bottle": push in');
+  C.cue('cushion.sliver', T.sliver, 'music', '"bottle": a barely visible velvet cushion');
+  C.cue('card.memory', T.remember, 'sync', '"remember": a faded SAVE IT card swings in');
+  C.cue('friend.glance', T.glance, 'sync', '"turning it down": the friend glances at the bottle');
+  C.cue('split2', T.split2, 'sync', '"Are you more inclined": divides again');
+  C.cue('card.open2', T.L2, 'sync', 'OPEN TONIGHT on "open"');
+  C.cue('cork.pop2', T.L2 + 2 / 12, 'foley', 'left half: cork out, pour');
+  C.cue('card.save2', T.R2, 'sync', 'SAVE IT on "feel"');
+  C.cue('cushion.plump', T.plump, 'foley', '"special": the saved bottle\'s cushion plumps up');
+  T.clinks.forEach((c, i) => C.cue('clink.' + (i + 1), c, 'foley', 'the friend clinks her glass toward us (OPEN TONIGHT half), in the 1.5 s hold (1s pair)'));
+  C.onesOf('td_clink', T.clink1, 'friend clink'); C.onesOf('td_clink', T.clink2, 'friend clink');
+  C.cue('cards.up2', T.out2, 'foley', 'the cards go up');
+  C.cue('fold', T.fold, 'foley', 'the two halves fold over (10 drawings) into PRIOR PASS / NO PRIOR PASS');
+  C.cue('cond.source', T.fold + C5.source, 'sync', '"Jacqueline Rifkin": source [1, 2]');
+  C.cue('cond.earlier', T.fold + C5.earlier, 'sync', '"deciding not to open": PRIOR PASS: the passed bottle');
+  C.cue('cond.earlierR', T.fold + C5.earlierR, 'sync', '"The comparison group": NO PRIOR PASS: an empty slot');
+  C.cue('cond.later', T.fold + C5.later, 'sync', '"another opportunity": the identical bottle drops into both halves');
+  C.cue('cond.same', T.fold + C5.same, 'sync', 'SAME LATER OCCASION bracket');
+  C.cue('cond.caption', T.fold + C5.caption, 'sync', 'HYPOTHETICAL CHOICES / LOWER INTENDED USE AFTER A PRIOR PASS');
+  C.cue('cam.push6', T.push6, 'camera', '"Across six studies": push into the PRIOR PASS bottle');
+  C.cue('cushion.slide', T.cushion6, 'foley', '"more special": a velvet cushion slides under it, the bottle rides up');
+  C.cue('spiral.swell', T.spiral, 'music', '"They call this": the cushion swells into the stair base');
+  C.cue('spiral.term', T.spiral + C6.term, 'sync', 'SPECIALNESS SPIRAL + source [1, 2]');
+  C6.steps.forEach((s, i) => C.cue('spiral.landing' + (i + 1), T.spiral + s, 'music', 'plucked note: the bottle hops to landing ' + (i + 1)));
+  C.cue('spiral.again', T.spiral + C6.again, 'music', '"One tiny decision": the stair keeps climbing (a plucked note every 3 drawings)');
+  C.cue('cam.push6b', T.push6b, 'camera', 'the climb stops; push in on the bottle on its cushion (ease in) to the match cut');
+  C.cue('wing.pull', T.pull7, 'camera', '"Nothing about Sam\'s shoes": pull back to the wing');
+  C.cue('wing.stage1', T.s1, 'foley', 'workers in; setting out, stylobate, scaffold');
+  C.cue('wing.drill', T.drill, 'foley', 'the drill rattles (1s, 6 frames)');
+  C.window1s('drill rattle', T.drill, T.drill + 6 / 24);
+  C.cue('wing.stage2', T.s2, 'foley', 'columns up');
+  C.cue('wing.hammer', T.hammer, 'foley', 'hammer on the scaffold');
+  C.cue('wing.stage3', T.s3, 'foley', 'the pediment lands (thunk); the rope');
+  C.cue('guard.usher', T.usher, 'foley', 'the guard ushers the workers out');
+  C.cue('invite.in', T.invIn, 'foley', 'a tiny wedding invitation flutters onto the lectern');
+  C.cue('guard.stamp', STAMP_HIT, 'foley', 'NOT TODAY: the stamp lands');
+  C.cue('guard.off', T.walkOff, 'foley', '"There are": the guard walks off right');
+  C.cue('trolley.in', T.trolley, 'foley', 'the cake trolley rolls in from the right (wheels)');
+  C.cue('trolley.stop', T.stopT, 'foley', 'the trolley bumps to a stop under the plinth');
+  C.cue('cake.hop', T.cakeHop + 4 / 12, 'sync', '"fragile": the cake lands on the plinth (a soft squash)');
+  C.cue('trolley.away', T.rollAway, 'foley', 'the empty trolley rolls away left on its own');
+  C.cue('dome.in', T.domeIn, 'foley', 'the glass dome lowers from above (the guard on tiptoe)');
+  C.cue('dome.down', T.domeDown, 'foley', 'the dome lands over the cake (glass)');
+  C.cue('guard.proud', T.proud, 'sync', '"meaningful": he adjusts his hat');
+  C.cue('icing.sag', T.sag, 'foley', '"isn\'t a thing at all": the icing sags');
+  C.cue('cafe.morph', T.cafe, 'music', '"Imagine": the wing sags into the salmon café; café ambience in');
+  C.cue('voucher.in', T.vIn, 'foley', '"hands you": a voucher comes to camera');
+  C.cue('voucher.split', T.vSplit, 'foley', '"One group": two identical vouchers');
+  C.cue('stamp.3w', T.st3w, 'foley', '3 WEEKS stamp');
+  C.cue('stamp.2m', T.st2m, 'foley', '2 MONTHS stamp');
+  return C.export();
+}
+
+window.T = T; window.SHOTS = SHOTS;
+EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues });
+</script>
+</body>
+</html>
