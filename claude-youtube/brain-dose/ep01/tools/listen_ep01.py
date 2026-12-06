@@ -52,7 +52,7 @@ EP_WHAT = {'bell_1': 'a small cafe counter bell ringing', 'bell_2': 'a small caf
            'stamp': 'a rubber stamp thumped onto paper', 'stamp_2': 'a rubber stamp thumped onto paper', 'thunk': 'a heavy wooden block landing',
            'flip': 'a large paper page flipping', 'swing_page': 'a large paper page whooshing past', 'box': 'a cardboard shoe box lid snapping shut',
            'scuff': 'a shoe scuffing on a pavement', 'fold': 'a large sheet of card being folded with a soft whoosh', 'loom': 'a slow rising whoosh',
-           'bounce': 'a cardboard box landing'}
+           'bounce': 'a cardboard box landing', 'slam': 'a big rubber stamp slammed down hard on a desk'}
 
 
 def context(stems, t):
