@@ -190,6 +190,11 @@ def main():
             off = {'peak': peak_time(x), 'start': 0.0, 'end': end_time(x), 'onset': attack(x)}[al]
             t0 = t - off; i0 = int(round(t0 * SR))
             if i0 < 0: x = x[-i0:].copy(); i0 = 0
+            if c.get('until'):                                      # stop it on another cue, with a 15 ms fade
+                n = max(1, int(round((ev(c['until'], E) - i0 / SR) * SR))); x = x[:n].copy(); f = min(int(0.015 * SR), n)
+                x[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
+            if c.get('dur'):
+                n = int(c['dur'] * SR); x = x[:n].copy(); f = min(int(0.03 * SR), n // 4); x[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
             x = x[:N - i0]
             if not len(x): continue
             rel = C['classes'][c['class']] + c.get('trim_db', 0.0)
@@ -257,8 +262,9 @@ def main():
         for ci, i0, y in placed:
             k = i0 + int(np.argmax(np.abs(y).max(axis=1)))
             d = float(gr[max(0, k - 480):k + 480].max())
-            if d > LIM_FX and float(np.abs(y[max(0, k - i0 - 240):k - i0 + 240]).max()) * undb(gain_db) > 0.3 * undb(bx.CEIL):
-                gov[ci] = gov.get(ci, 0.0) + (d - LIM_FX + 0.2); worst = max(worst, d)
+            lim = cues[ci].get('lim_fx', LIM_FX)                 # a transient on a loud word may be allowed deeper
+            if d > lim and float(np.abs(y[max(0, k - i0 - 240):k - i0 + 240]).max()) * undb(gain_db) > 0.3 * undb(bx.CEIL):
+                gov[ci] = gov.get(ci, 0.0) + (d - lim + 0.2); worst = max(worst, d)
         if worst == 0.0: break
     # ---- the delivery: the AAC encode overshoots the wav's true peak, so the ceiling comes down until the encode
     # itself (decoded, 4x oversampled, and ffmpeg's meter) is at or under AAC_MAX

@@ -11,12 +11,15 @@ Reads out/reach_v2_joints.json (node extract_pose.js: POPP's own joints for each
     smooth    the same keys with 'clamped' waypoints (Synfig Studio's default smooth interpolation)
 
 How the rig is built (all of it plain Synfig, nothing baked):
-  * <bones>: a skeleton of 47 bones (pelvis > spine > chest > neck > head; clavicles > upper arm > forearm > hand >
+  * <bones>: a skeleton of 51 bones (pelvis > spine > chest > neck > head; clavicles > upper arm > forearm > hand >
     two-segment fingers and thumb; thighs > shins > feet), plus 'twin' bones for the cloth lag (vest hem, shirt
-    tails, sleeve ends, trouser hems). A Skeleton layer lists them so Studio shows and edits them.
+    tails, sleeve ends, trouser hems) and a shoulder-mass anchor per side. A Skeleton layer lists them so Studio
+    shows and edits them. Elbow and knee joints sit halfway along POPP's rounded 'noodle' limb (what it skins),
+    not at the IK joint it rounds off, so the two-bone limbs bend like rig v2's.
   * Artwork: regions and outlines whose vertices are bone-linked. A vertex near a joint is a Weighted Average of
-    Bone Links (what Studio's "Link to Skeleton" writes), so elbows, knees, the spine and the shoulders bend
-    smoothly; hands, head and shoes are rigid on one bone each. Region and outline share one exported spline.
+    Bone Links (what Studio's "Link to Skeleton" writes), so elbows, knees and the spine bend smoothly; the torso
+    follows the spine only (as POPP's torsoPts does) and a shoulder-mass capsule carries the leading shoulder; hands,
+    head and shoes are rigid on one bone each. Region and outline share one exported spline.
   * Each drawing's pose is POPP's: bone angle, origin and Local Length Scale (stretch) are solved from the joints.
   * The back arm swaps from in front of the torso (drawings 0-2) to behind it (3-6), as in POPP: two copies of the
     arm group whose Opacity switches (a step in both files; layer order cannot tween).
@@ -589,7 +592,7 @@ def build_art():
     line('eyelid', [V(add(HEADR, p), {'head': 1}) for p in [(ey[0] - .09 * h, ey[1] - .02 * h), (ey[0], ey[1] - .075 * h), (ey[0] + .09 * h, ey[1] - .04 * h)]], 1)
     line('brow', HD([[.10, -.70 + .01], [.20, -.74 - .03], [.32, -.70 - .10]]), 1.3)
     union('beard', [HD(BEARD), HD(TACHE)], C['face']['beard'], 0)
-    shape('mouth', [V(add(HEADR, q.p), {'head': 1}) for q in ellipse((.30 * h, -.165 * h), .03 * h, .038 * h, 0, {'head': 1}, n=6)], '#3a2228')
+    shape('mouth', [V(add(HEADR, q.p), {'head': 1}) for q in ellipse((.30 * h, -.165 * h), .03 * h, .038 * h, 0, {'head': 1}, n=6)], '#5b1020', 1)   # 'longing': POPP DARK, inked
     hc = C['hair']['color']
     union('hair', [HD(HAIR_SIDE), HD(COWLICK)], hc, 0)
     line('hair shine', HD([[.30, -.98], [.12, -1.0], [-.06, -.96]]), .8, shade(hc, .28))

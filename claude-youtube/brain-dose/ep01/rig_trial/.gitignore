@@ -1,2 +1,7 @@
+# rig trial: renders, frame sequences and logs are rebuilt by run_trial.sh
 out/
-frames/
+frames*/
+*.png
+!stage.png
+*.mp4
+*.log

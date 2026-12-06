@@ -1,68 +1,660 @@
 {
- "about": "Brain Dose Ep01 pilot mix (00:00 to the box snap and its black tail, 49.542 s = 1189 frames at 24 fps). Read by tools/mix_ep01.py. Times are cue ids from design/cues.json (Look), [id, offset in s], or seconds. Levels are against the narrator: an effect class is its loudest 100 ms (K-weighted) against the voice's integrated loudness after the voice chain; an effect whose loudest moment falls on a word drops by over_words_db more. Pan is constant power, -0.3 (left) to +0.3 (right). align: which part of the sound sits on the cue: its loudest sample (peak, the default), its attack (onset: the first ms within 12 dB of its loudest, the main transient; every heel and the hook, so the click is on the drawing), its start. word: false keeps a sound at its class even when a word is near (the guard's steps stay even under the narration; the insert's first click sits 30 ms after \"rare.\").",
+ "about": "Brain Dose Ep01 pilot mix, revision 2 (00:00 to the lid cut and 0.5 s of black: 48.167 s = 1156 frames at 24 fps; the narration trimmed to 48.747 s, its silent tail past the picture dropped). Read by tools/mix_ep01.py. Times are cue ids from design/cues.json (Look), [id, offset in s], or seconds. Levels are against the narrator: an effect class is its loudest 100 ms (K-weighted) against the voice's integrated loudness after the voice chain; an effect whose loudest moment falls on a word drops by over_words_db more. Pan is constant power, -0.3 (left) to +0.3 (right). align: which part of the sound sits on the cue: its loudest sample (peak, the default), its attack (onset: the first ms within 12 dB of its loudest, the main transient; every heel and the hook, so the click is on the drawing), its start. word: false keeps a sound at its class even when a word is near (the guard's steps stay even under the narration; the insert's first click sits 30 ms after \"rare.\").",
  "duration_from": "design/cues.json duration (the picture: 1189 frames)",
- "classes": {"hero": -4.0, "story": -7.0, "small": -12.0, "texture": -19.0},
+ "classes": {
+  "hero": -4.0,
+  "story": -7.0,
+  "small": -12.0,
+  "texture": -19.0
+ },
  "over_words_db": -5.0,
  "hp_default": 80,
- "voice": {"hp": 70, "comp_ratio": 3.0, "comp_below_p95_db": 7.0, "attack_s": 0.004, "release_s": 0.12, "plr_db": 10.0,
-           "deess": {"f": 4500, "pct": 80, "ratio": 1.0, "max_db": 10},
-           "why": "the brain sample's chain (same narrator, model and style annotation); revision 2 sets plr_db 10.0 (was 11.0) so the voice's own limiter takes its peaks, as the master ceiling now sits at -2.3 dBTP to keep the AAC encode at or under -2.0"},
+ "voice": {
+  "hp": 70,
+  "comp_ratio": 3.0,
+  "comp_below_p95_db": 7.0,
+  "attack_s": 0.004,
+  "release_s": 0.12,
+  "plr_db": 10.0,
+  "deess": {
+   "f": 4500,
+   "pct": 80,
+   "ratio": 1.0,
+   "max_db": 10
+  },
+  "why": "the brain sample's chain (same narrator, model and style annotation); revision 2 sets plr_db 10.0 (was 11.0) so the voice's own limiter takes its peaks, as the master ceiling now sits at -2.3 dBTP to keep the AAC encode at or under -2.0"
+ },
  "music": {
-  "under_voice_lu": 15.0, "gap_swell_db": 3.0, "ride": 0.3,
-  "dyn": {"ratio": 2.0, "below_p95": 6.0, "att": 0.005, "rel": 0.15, "plr": 10.0},
-  "hold": [["guard.proud.click", "end", 0.0, "no swell into the last chord: it rings at the under-voice level, then fades with the tail"]],
+  "under_voice_lu": 15.0,
+  "gap_swell_db": 3.0,
+  "ride": 0.3,
+  "dyn": {
+   "ratio": 2.0,
+   "below_p95": 6.0,
+   "att": 0.005,
+   "rel": 0.15,
+   "plr": 10.0
+  },
+  "hold": [
+   [
+    "guard.proud.click",
+    "end",
+    0.0,
+    "no swell into the last chord: it rings at the under-voice level and fades over the black"
+   ]
+  ],
   "pieces": [
-   {"name": "museum", "take": "E1", "src": [0.0, 30.0], "anchor_src": 0.929, "snap": true, "at": 0.42,
-    "cut_at": "switch.click", "cut": "dead",
-    "why": "E1 from its first downbeat, 10 drawings after the first frame so the museum hush is heard alone first; cut dead (3 ms) on the switch's attack, mid-bar, mid-phrase: the gag"},
-   {"name": "wardrobe A", "take": "E2", "src": [0.0, 12.568], "splice_to": "wardrobe B", "fade_in_s": 0.35, "trim_db": -1.0,
-    "why": "E2 bars 1-4 from its soft pizzicato opening; enters on \"Sam's wardrobe\" so that, nine bars on, its final chord falls on the box snap"},
-   {"name": "wardrobe B", "take": "E2", "src": [40.944, 62.2], "anchor_src": 56.783, "snap": true, "at": "box.snap", "trim_db": -1.0,
-    "fade_out": ["cut.black", "end"],
-    "why": "E2 bars 14-18 and the final chord: the bar after the splice is the closest in harmony to the one cut (chroma 0.84; the bar before, 0.78); the final chord lands with the box snap and rings into the black"}
+   {
+    "name": "museum",
+    "take": "E1",
+    "src": [
+     0.0,
+     30.0
+    ],
+    "anchor_src": 0.929,
+    "snap": true,
+    "at": 0.42,
+    "cut_at": "switch.click",
+    "cut": "dead",
+    "why": "E1 from its first downbeat, 10 drawings after the first frame so the museum hush is heard alone first; cut dead (3 ms) on the switch's attack, mid-bar, mid-phrase: the gag"
+   },
+   {
+    "name": "wardrobe A",
+    "take": "E2",
+    "src": [
+     0.0,
+     12.568
+    ],
+    "splice_to": "wardrobe B",
+    "fade_in_s": 0.35,
+    "trim_db": -1.0,
+    "why": "E2 bars 1-4 from its soft pizzicato opening; enters on \"Sam's wardrobe\" so that, nine bars on, its final chord falls on the box snap"
+   },
+   {
+    "name": "wardrobe B",
+    "take": "E2",
+    "src": [
+     40.944,
+     62.2
+    ],
+    "anchor_src": 56.783,
+    "snap": true,
+    "at": "box.snap",
+    "trim_db": -1.0,
+    "fade_out": [
+     "cut.black",
+     "end"
+    ],
+    "why": "E2 bars 14-18 and the final chord: the bar after the splice is the closest in harmony to the one cut (chroma 0.84; the bar before, 0.78); the final chord lands with the box snap and rings into the black"
+   }
   ],
   "splice_rule": "a piece with splice_to ends on the attack its src end names (E2 bar 5) and that attack is put where the next piece's src start attack (E2 bar 14) falls; so the wardrobe music's entry follows from the box snap: nine bars before the final chord"
  },
  "beds": [
-  {"sound": "hush", "from": 0.0, "to": "switch.click", "cut": "dead", "rel_lu": -30.0, "why": "the museum's big still room; it dies with the lights and the music"},
-  {"sound": "room", "from": "fold.1", "fade_in_to": "fold.12", "to": "cut.black", "rel_lu": -38.0, "why": "Sam's bedroom: smaller and quieter; it rises under the fold and stops at the cut to black"}
+  {
+   "sound": "hush",
+   "from": 0.0,
+   "to": "switch.click",
+   "cut": "dead",
+   "rel_lu": -30.0,
+   "why": "the museum's big still room; it dies with the lights and the music"
+  },
+  {
+   "sound": "room",
+   "from": "fold.1",
+   "fade_in_to": "fold.12",
+   "to": "cut.black",
+   "rel_lu": -38.0,
+   "why": "Sam's bedroom: smaller and quieter; it rises under the fold and stops at the cut to black"
+  }
  ],
- "reverb": {"museum": {"rt60_s": 1.6, "predelay_s": 0.022, "lp_hz": 5000, "hp_hz": 250, "why": "a synthetic marble-hall tail for the guard's heels in the museum only; the wardrobe is dry"}},
+ "reverb": {
+  "museum": {
+   "rt60_s": 1.6,
+   "predelay_s": 0.022,
+   "lp_hz": 5000,
+   "hp_hz": 250,
+   "why": "a synthetic marble-hall tail for the guard's heels in the museum only; the wardrobe is dry"
+  }
+ },
  "cues": [
-  {"at": "guard.heel.click1", "sound": "heel_1", "align": "onset", "word": false, "class": "story", "pan": 0.0, "verb": ["museum", -9], "why": "little heel click 1 (the insert on his feet)"},
-  {"at": "guard.heel.land1", "sound": "heel_2", "align": "onset", "word": false, "class": "small", "pan": 0.0, "verb": ["museum", -9], "lp": 3000, "why": "lands"},
-  {"at": "guard.heel.click2", "sound": "heel_1", "align": "onset", "word": false, "class": "story", "pan": 0.0, "verb": ["museum", -9], "trim_db": -1.0, "why": "little heel click 2"},
-  {"at": "guard.heel.land2", "sound": "heel_2", "align": "onset", "word": false, "class": "small", "pan": 0.0, "verb": ["museum", -9], "lp": 3000, "why": "lands"},
-  {"at": "guard.step.p1.1", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.02, "verb": ["museum", -7], "why": "he marches off right"},
-  {"at": "guard.step.p1.2", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "pan": 0.06, "verb": ["museum", -7], "trim_db": -3.0},
-  {"at": "guard.step.p1.3", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.10, "verb": ["museum", -7]},
-  {"at": "guard.step.p1.4", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "pan": 0.14, "verb": ["museum", -7], "trim_db": -3.0},
-  {"at": "guard.step.p1.5", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "pan": 0.18, "verb": ["museum", -7], "trim_db": -2.5},
-  {"at": "guard.step.p1.6", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "pan": 0.22, "verb": ["museum", -6], "trim_db": -3.5},
-  {"at": "guard.step.p1.7", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "pan": 0.27, "verb": ["museum", -5], "trim_db": -5.0, "lp": 4000, "why": "off screen"},
-  {"at": "guard.step.p1.8", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "pan": 0.30, "verb": ["museum", -4], "trim_db": -6.5, "lp": 3500, "why": "off screen"},
-  {"at": "switch.click", "sound": "switch", "class": "hero", "pan": 0.0, "align": "onset", "delay_s": 0.0, "why": "the light switch: lights out on this frame; the music and the hush die on its attack"},
-  {"at": "fold.1", "sound": "fold", "class": "story", "pan": 0.0, "align": "start", "why": "the marble walls fold into the wardrobe panels; one big card turn, its loudest part on the outer panels landing"},
-  {"at": "sam.shoe.stomp", "sound": "heel_2", "align": "onset", "class": "small", "pan": 0.0, "lp": 900, "trim_db": 2.0, "why": "Sam's battered shoe goes on: a dull stomp, nothing like the guard's heels"},
-  {"at": "card1.in", "sound": "card_1", "class": "small", "align": "start", "pan": [0.3, 0.05], "trim_db": 2.0, "why": "card 1 (birthday) flutters in from the right"},
-  {"at": "card2.in", "sound": "card_2", "class": "small", "align": "start", "pan": [0.3, 0.05], "trim_db": 2.0, "why": "card 2 (Friday)"},
-  {"at": "card3.in", "sound": "card_3", "class": "small", "align": "start", "pan": [0.3, 0.05], "trim_db": 2.0, "why": "card 3 (Tuesday)"},
-  {"at": "card3.zip", "sound": "card_2", "class": "small", "align": "start", "pan": [0.0, -0.3], "rate": 1.6, "trim_db": 1.0, "why": "card 3 zips off left on \"Absolutely\" (1s): the second card's take, played 1.6x"},
-  {"at": "guard.step.p2.1", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "pan": 0.30, "trim_db": -6.0, "lp": 4000, "why": "the guard marches in from the right (off screen)"},
-  {"at": "guard.step.p2.2", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "pan": 0.28, "trim_db": -3.0},
-  {"at": "guard.step.p2.3", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "pan": 0.26, "trim_db": -3.0},
-  {"at": "guard.step.p2.4", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.24},
-  {"at": "guard.step.p2.5", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.22},
-  {"at": "guard.step.p2.6", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.20},
-  {"at": "guard.step.p2.7", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.18},
-  {"at": "guard.step.p2.8", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.16},
-  {"at": "guard.step.p2.9", "sound": "heel_1", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.14},
-  {"at": "guard.step.p2.10", "sound": "heel_2", "align": "onset", "word": false, "class": "texture", "trim_db": -2.0, "pan": 0.12},
-  {"at": "guard.heel.click3", "sound": "heel_1", "align": "onset", "class": "story", "pan": 0.1, "why": "heel click: the brass posts pop up"},
-  {"at": "guard.heel.click4", "sound": "heel_2", "align": "onset", "class": "story", "pan": 0.1, "why": "heel click: the rope pops in"},
-  {"at": "rope.hook", "sound": "hook", "class": "story", "pan": 0.15, "align": "onset", "trim_db": 2.0, "why": "the velvet rope's clip snaps onto the right post, on \"shoes\""},
-  {"at": "guard.proud.click", "sound": "heel_1", "align": "onset", "class": "hero", "pan": 0.1, "trim_db": 2.0, "peak_over": 1.0, "why": "the proud heel click on \"pro-MO-ted\": it lands inside the word, so its peak may reach 1 dB over the voice's (the others stop 1 dB under)"},
-  {"at": "guard.proud.land", "sound": "heel_2", "align": "onset", "class": "small", "pan": 0.1, "lp": 3000, "why": "lands"},
-  {"at": "box.snap", "sound": "box", "class": "hero", "pan": 0.0, "why": "the shoe box lid snaps shut: the cut"}
+  {
+   "at": "guard.heel.click1",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "story",
+   "pan": 0.0,
+   "verb": [
+    "museum",
+    -9
+   ],
+   "why": "little heel click 1 (the insert on his feet)"
+  },
+  {
+   "at": "guard.heel.land1",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "small",
+   "pan": 0.0,
+   "verb": [
+    "museum",
+    -9
+   ],
+   "lp": 3000,
+   "why": "lands"
+  },
+  {
+   "at": "guard.heel.click2",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "story",
+   "pan": 0.0,
+   "verb": [
+    "museum",
+    -9
+   ],
+   "trim_db": -1.0,
+   "why": "little heel click 2"
+  },
+  {
+   "at": "guard.heel.land2",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "small",
+   "pan": 0.0,
+   "verb": [
+    "museum",
+    -9
+   ],
+   "lp": 3000,
+   "why": "lands"
+  },
+  {
+   "at": "guard.step.p1.1",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -2.0,
+   "pan": 0.02,
+   "verb": [
+    "museum",
+    -7
+   ],
+   "why": "he marches off right"
+  },
+  {
+   "at": "guard.step.p1.2",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "pan": 0.06,
+   "verb": [
+    "museum",
+    -7
+   ],
+   "trim_db": -3.0
+  },
+  {
+   "at": "guard.step.p1.3",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -2.0,
+   "pan": 0.1,
+   "verb": [
+    "museum",
+    -7
+   ]
+  },
+  {
+   "at": "guard.step.p1.4",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "pan": 0.14,
+   "verb": [
+    "museum",
+    -7
+   ],
+   "trim_db": -3.0
+  },
+  {
+   "at": "guard.step.p1.5",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "pan": 0.18,
+   "verb": [
+    "museum",
+    -7
+   ],
+   "trim_db": -2.5
+  },
+  {
+   "at": "guard.step.p1.6",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "pan": 0.22,
+   "verb": [
+    "museum",
+    -6
+   ],
+   "trim_db": -3.5
+  },
+  {
+   "at": "guard.step.p1.7",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "pan": 0.27,
+   "verb": [
+    "museum",
+    -5
+   ],
+   "trim_db": -5.0,
+   "lp": 4000,
+   "why": "off screen"
+  },
+  {
+   "at": "guard.step.p1.8",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "pan": 0.3,
+   "verb": [
+    "museum",
+    -4
+   ],
+   "trim_db": -6.5,
+   "lp": 3500,
+   "why": "off screen"
+  },
+  {
+   "at": "switch.click",
+   "sound": "switch",
+   "class": "hero",
+   "pan": 0.0,
+   "align": "onset",
+   "delay_s": 0.0,
+   "why": "the light switch: lights out on this frame; the music and the hush die on its attack"
+  },
+  {
+   "at": "fold.1",
+   "sound": "fold",
+   "class": "story",
+   "pan": 0.0,
+   "align": "start",
+   "why": "the marble walls fold into the wardrobe panels; one big card turn, its loudest part on the outer panels landing"
+  },
+  {
+   "at": "sam.rock",
+   "sound": "sock_1",
+   "align": "onset",
+   "class": "small",
+   "word": false,
+   "trim_db": -3.0,
+   "pan": 0.0,
+   "why": "Sam rocks heel-to-toe in his socks: one soft pad"
+  },
+  {
+   "at": "sam.shoe.back",
+   "sound": "sock_2",
+   "align": "onset",
+   "class": "small",
+   "word": false,
+   "trim_db": -3.0,
+   "pan": 0.0,
+   "why": "two sock steps back to the pair: the first"
+  },
+  {
+   "at": [
+    "sam.shoe.back",
+    0.125
+   ],
+   "sound": "sock_1",
+   "align": "onset",
+   "class": "small",
+   "word": false,
+   "trim_db": -4.0,
+   "pan": 0.02,
+   "why": "the second sock step, three frames on (halfway to the toe-in)"
+  },
+  {
+   "at": "sam.shoe.toein1",
+   "sound": "shoe_on",
+   "align": "onset",
+   "class": "small",
+   "trim_db": 2.0,
+   "pan": 0.02,
+   "why": "toe into the first battered shoe: soft old leather"
+  },
+  {
+   "at": "sam.shoe.stomp",
+   "sound": "heel_2",
+   "align": "onset",
+   "class": "small",
+   "lp": 900,
+   "trim_db": 2.0,
+   "pan": 0.0,
+   "why": "the heel stomped in: a dull thud, nothing like the guard's heels"
+  },
+  {
+   "at": "sam.shoe.toein2",
+   "sound": "shoe_on",
+   "align": "onset",
+   "class": "small",
+   "rate": 1.15,
+   "trim_db": 0.0,
+   "pan": -0.02,
+   "why": "the other toe in: the same leather, a touch quicker"
+  },
+  {
+   "at": "card.birthday.in",
+   "sound": "card_1",
+   "align": "start",
+   "class": "small",
+   "trim_db": 2.0,
+   "pan": [
+    -0.3,
+    -0.05
+   ],
+   "why": "the birthday card flutters in from frame left"
+  },
+  {
+   "at": "card.birthday.pop",
+   "sound": "popup_1",
+   "align": "onset",
+   "class": "story",
+   "word": false,
+   "pan": -0.05,
+   "why": "POP: the party stands up (in the beat after \"birthday?\")"
+  },
+  {
+   "at": "card.birthday.pop",
+   "sound": "confetti",
+   "align": "onset",
+   "class": "small",
+   "word": false,
+   "trim_db": -2.0,
+   "pan": -0.05,
+   "why": "the confetti puff, with the pop"
+  },
+  {
+   "at": "party.fold",
+   "sound": "card_3",
+   "align": "onset",
+   "class": "small",
+   "rate": 1.3,
+   "pan": -0.05,
+   "why": "the brush-off on \"Too casual.\": the party knocked flat, a quick papery swish"
+  },
+  {
+   "at": "card.friday.in",
+   "sound": "card_2",
+   "align": "start",
+   "class": "small",
+   "trim_db": 2.0,
+   "pan": [
+    -0.3,
+    -0.05
+   ],
+   "why": "the Friday card flutters in from frame left"
+  },
+  {
+   "at": "card.friday.pop",
+   "sound": "popup_2",
+   "align": "onset",
+   "class": "story",
+   "word": false,
+   "pan": -0.05,
+   "why": "POP: candle up, legs unfold (in the beat after \"Friday?\")"
+  },
+  {
+   "at": [
+    "card.friday.pop",
+    0.042
+   ],
+   "sound": "cloth",
+   "align": "onset",
+   "class": "small",
+   "word": false,
+   "pan": -0.05,
+   "why": "the tablecloth drops, one drawing after the pop"
+  },
+  {
+   "at": "table.slide",
+   "sound": "slide",
+   "align": "start",
+   "class": "story",
+   "pan": [
+    -0.05,
+    -0.3
+   ],
+   "why": "released on \"nicer\": the table slides away and out of frame left"
+  },
+  {
+   "at": "card.tuesday.in",
+   "sound": "card_3",
+   "align": "start",
+   "class": "small",
+   "trim_db": 2.0,
+   "pan": [
+    -0.3,
+    -0.05
+   ],
+   "why": "the Tuesday page flutters in from frame left"
+  },
+  {
+   "at": "card.tuesday.loom",
+   "sound": "loom",
+   "align": "start",
+   "class": "story",
+   "word": false,
+   "rate": 1.206,
+   "until": "tuesday.zip",
+   "pan": 0.0,
+   "why": "the page grows and looms: a papery rising whoosh, sped 1.206x so it peaks as Sam freezes (42.5), cut by the zip"
+  },
+  {
+   "at": "tuesday.zip",
+   "sound": "zip",
+   "align": "onset",
+   "class": "story",
+   "pan": [
+    0.0,
+    0.1
+   ],
+   "why": "the page zips off upward on \"Absolutely\""
+  },
+  {
+   "at": "guard.step.p2.1",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.5,
+   "pan": 0.3,
+   "lp": 4000,
+   "why": "the guard marches in from the right, off screen"
+  },
+  {
+   "at": "guard.step.p2.2",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.0,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.3",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.5,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.4",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.0,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.5",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.5,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.6",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.0,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.7",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.5,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.8",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.0,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.9",
+   "sound": "heel_1",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -5.5,
+   "pan": 0.3,
+   "lp": 4000
+  },
+  {
+   "at": "guard.step.p2.10",
+   "sound": "heel_2",
+   "align": "onset",
+   "word": false,
+   "class": "texture",
+   "trim_db": -2.0,
+   "pan": 0.25,
+   "why": "on screen"
+  },
+  {
+   "at": "guard.heel.click3",
+   "sound": "heel_1",
+   "align": "onset",
+   "class": "story",
+   "pan": 0.1,
+   "why": "heel click: the brass posts pop up"
+  },
+  {
+   "at": "guard.heel.click4",
+   "sound": "heel_2",
+   "align": "onset",
+   "class": "story",
+   "pan": 0.1,
+   "why": "heel click: the rope pops in"
+  },
+  {
+   "at": "rope.hook",
+   "sound": "hook",
+   "align": "onset",
+   "class": "story",
+   "trim_db": 2.0,
+   "pan": 0.15,
+   "why": "the velvet rope's clip snaps onto the right post, on \"shoes\""
+  },
+  {
+   "at": "guard.proud.click",
+   "sound": "heel_1",
+   "align": "onset",
+   "class": "hero",
+   "trim_db": 2.0,
+   "peak_over": 0.0,
+   "pan": 0.1,
+   "why": "the proud heel click on \"pro-MO-ted\"; inside the word, so its peak may reach the voice's It lands on the voice's loudest syllable, so the limiter governor takes it down about 4 dB; the salute's high snap (5 kHz, clear of the voice) carries the accent with it."
+  },
+  {
+   "at": "guard.salute",
+   "sound": "salute",
+   "align": "onset",
+   "class": "small",
+   "pan": 0.1,
+   "why": "the salute to the box, on the click: a sleeve swish and glove snap, under the click"
+  },
+  {
+   "at": "guard.proud.land",
+   "sound": "heel_2",
+   "align": "onset",
+   "class": "small",
+   "lp": 3000,
+   "pan": 0.1,
+   "why": "lands, the salute held"
+  },
+  {
+   "at": "box.snap",
+   "sound": "box",
+   "class": "hero",
+   "dur": 0.32,
+   "pan": 0.0,
+   "why": "THE BOX SNAP: the lid lands (its loudest moment on the impact drawing); trimmed before the recording's own later knocks"
+  },
+  {
+   "at": "box.bounce",
+   "sound": "bounce",
+   "align": "onset",
+   "class": "story",
+   "pan": 0.0,
+   "why": "the lid bounces once (half accent), one drawing on"
+  },
+  {
+   "at": "box.settle",
+   "sound": "settle",
+   "align": "onset",
+   "class": "small",
+   "pan": 0.0,
+   "why": "settles, then shut"
+  }
  ]
 }

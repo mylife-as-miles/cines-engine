@@ -5,7 +5,7 @@
 <title>Ep01 Pilot Picture</title>
 <!--
   Brain Dose Ep01: the picture page (Look). Modes:
-    pilot     00:00 to the box snap, cut to black, 0.5 s of black (revision 2: frames 0-449 as approved, the wardrobe half restaged)
+    pilot     00:00 to the box snap, cut to black, 0.5 s of black (revision 2: frames 0-433 as approved; the fold's wardrobe face 434-449 and the wardrobe half restaged)
     movetest  movement test v2 (rig v2)
   Contract: canvas #c 1920x1080, window.draw(mode, t), window.READY. Deterministic: no Math.random, no clock.
   Clock: drawings on 2s (floor(t*12)); inside a ones window, on 1s (floor(t*24)). 24 fps delivery.
@@ -213,21 +213,31 @@ T.zip = T.recoil + frameOfDrawing(R2.recoil, 1) / 24;           // recoil_v2's s
 T.watch = q12(W('W4', 'apparently').t0);
 // finger_push's fingertip (info.tipF) in drawings 2-5, aimed with mod aF.h (solved here) so the table floats clear of
 // the open lid: a touch at chin height, a short push, then it glides off up and away on its own
-const PUSH_KEYS = POPP._POSES[R2.push].keys;
+const PUSH_KEYS = POPP._POSES[R2.push].keys, PUSH_R = 46;   // the hand turned so the finger points level at the table
 const PUSH_AIM = { 2: { x: 1420, y: 386 }, 3: { x: 1408, y: 391 }, 4: { x: 1392, y: 397 }, 5: { x: 1372, y: 402 } };
 const PUSH_H = {};
 for (const d in PUSH_AIM) {
   let h = PUSH_KEYS[d].aF.h.slice();
   for (let i = 0; i < 12; i++) {
-    const tip = pt(probe('sam', { x: SAM2.x, y: SAM2.y, scale: S, facing: -1, pose: R2.push, drawing: +d, mod: { aF: { h } }, follow: false, t: 0 }).tipF);
+    const tip = pt(probe('sam', { x: SAM2.x, y: SAM2.y, scale: S, facing: -1, pose: R2.push, drawing: +d, mod: { aF: { h, r: PUSH_KEYS[d].aF.r + PUSH_R } }, follow: false, t: 0 }).tipF);
     h = [h[0] + (tip.x - PUSH_AIM[d].x) / 280, h[1] + (PUSH_AIM[d].y - tip.y) / 280];
   }
   PUSH_H[d] = h.map(v => Math.round(v * 1000) / 1000);
 }
-const pushMod = d => PUSH_H[d] ? { aF: { h: PUSH_H[d] } } : null;
+const pushMod = d => PUSH_H[d] ? { aF: { h: PUSH_H[d], r: PUSH_KEYS[d].aF.r + PUSH_R } } : null;
+// recoil_v2 toned 25% and his hips kept 0.08 leg forward in the snap and the shudder, so from SAM2 his head stays inside
+// the set's right edge (x 1920) on every drawing: the smear 1908, the extreme and shudder <= 1881
+const RECOIL_KEYS = POPP._POSES[R2.recoil].keys, RECOIL_FIT = { 1: [.08, .75], 2: [.08, .75], 3: [.08, .75], 4: [.08, .75], 5: [.08, .75], 6: [.04, .85], 7: [.02, 1] };
+const recoilMod = d => { const f = RECOIL_FIT[d], k = RECOIL_KEYS[d]; return f ? { root: [k.root[0] + f[0], k.root[1]], lean: (k.lean || 0) * f[1], skew: (k.skew || 0) * f[1] } : null; };
 // holds between the gags: stand_v2 drawing 0 (SAM1) with a look, [start, pose, drawing | null (play from start), mod]
 const HOLD = (t0, mod) => [t0, R2.stand, 0, mod];
-const PLAY = (t0, pose, modOf) => [t0, pose, null, modOf || null];
+// After a pose's run of 1s, the first 2s drawing has to start on an even frame. recoil_v2's single smear frame (o1)
+// makes its run 11 frames long, so its last 1s drawing is held one frame more (local frame `slip`) and the 2s after it
+// stay on 2s. Only the drawing choice slips; the 1s window and every sound cue are unchanged.
+const slipOf = (pose, t0) => { const f0 = Math.round(t0 * 24); let f = 0, run = null;
+  for (const e of expo(pose)) { if (e.ones) run = f + e.frames; else if (run != null) return (f0 + run) % 2 ? run : null; f += e.frames; }
+  return null; };
+const PLAY = (t0, pose, modOf) => [t0, pose, null, modOf || null, slipOf(pose, t0)];
 const LOOKUP = { expr: 'notice', head: { tilt: -10, dx: .03 } };                    // eyes up to a card as it flies in
 const GAG = [
   HOLD(T.cutJ, { shrug: -.12, head: { tilt: 9, dx: .03 }, expr: 'meh' }),          // = shoe_on_v3's last drawing, at SAM2
@@ -236,12 +246,12 @@ const GAG = [
   PLAY(T.brushT0, R2.brush),                                                        // "Too casual.": the flick
   HOLD(q12(T.q[1].q0), LOOKUP),
   HOLD(q12(T.q[1].q1), { lean: 4, expr: 'notice', head: { tilt: 2, dx: .04 } }),   // considers the table
-  HOLD(T.plan, { expr: 'hopeful', head: { tilt: -10, dx: .02 }, aF: { at: 'chin', ao: [.1, .5], s: 'point', b: 1, r: -95, z: 'front' } }),   // "Maybe ...": finger to chin
+  HOLD(T.plan, { expr: 'hopeful', head: { tilt: -10, dx: .02 }, aF: { at: 'chin', ao: [.12, .3], s: 'point', b: 1, r: -85, z: 'front' } }),   // "Maybe ...": finger to chin
   PLAY(T.pushT0, R2.push, pushMod),                                                 // "... somewhere nicer.": one fingertip
   HOLD(q12(T.q[2].q0), { expr: 'notice', head: { tilt: -14, dx: .03 } }),          // the page comes in, high
   HOLD(q12(T.q[2].q1) - 4 / 12, { root: [-.01, -.982], lean: -3, bend: -2, shrug: .25, expr: 'notice', head: { tilt: -12, dx: -.01 } }),   // it grows: he leans away
   HOLD(q12(T.q[2].q1) + 4 / 12, { root: [-.02, -.98], lean: -5, bend: -3, shrug: .35, expr: 'notice', head: { tilt: -10, dx: -.02 } }),
-  PLAY(T.recoil, R2.recoil),                                                        // "Absolutely not." (1s)
+  PLAY(T.recoil, R2.recoil, recoilMod),                                             // "Absolutely not." (1s)
   HOLD(T.watch - 2 / 12, { lean: -3, shrug: .3, expr: 'deadpan', head: { tilt: 14, dx: -.02 }, aF: am(.34, .62, 'relax', -1, -40) }),   // the hand comes down
   HOLD(T.watch, { lean: 1, shrug: .25, expr: 'deadpan', head: { tilt: 20, dx: .02 } }),   // watches the guard
 ];
@@ -258,7 +268,9 @@ function samP2(t) {   // -> POPP.figure opts for Sam, with .mark (frame px at sc
     return Object.assign(base, { pose: R2.shoeOn, t: t - T.shoeOn });   // per-foot states and the pair on the floor come from its keys
   }
   const base = { facing: -1, mark: SAM2, shoes: 'battered' }, e = seg(GAG, t);
-  if (e[2] == null) { const d = POPP.drawingAt(e[1], t - e[0]).drawing, m = e[3] ? e[3](d) : null; return Object.assign(base, { pose: e[1], t: t - e[0], mod: m || undefined }); }
+  if (e[2] == null) {   // a slip picks the drawing a frame late; t (his blink and line clock, 12 fps) stays on the even frames
+    const tl = t - e[0], sl = e[4] != null && tl >= e[4] / 24 - 1e-6, d = POPP.drawingAt(e[1], sl ? tl - 1 / 24 : tl).drawing, m = e[3] ? e[3](d) : null;
+    return Object.assign(base, { pose: e[1], t: tl, mod: m || undefined }, e[4] != null ? { drawing: d } : {}); }
   return Object.assign(base, { pose: e[1], drawing: e[2], mod: e[3] || undefined, follow: false, t });
 }
 const figOpts = (o, x, y, scale) => { const r = Object.assign({}, o, { x, y, scale }); delete r.mark; return r; };
@@ -350,12 +362,13 @@ const mkCanvas = () => (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCa
 // Sam's fingertip (POPP info.tipF) in finger_push drawings 2-5, as aimed above
 const pushTip = d => pt(probe('sam', { x: SAM2.x, y: SAM2.y, scale: S, facing: -1, pose: R2.push, drawing: d, mod: pushMod(d) || undefined, follow: false, t: 0 }).tipF);
 const TIP = { 2: pushTip(2), 3: pushTip(3), 4: pushTip(4), 5: pushTip(5) };
-// the table: its front right corner (dinnerPop's onTop(140, 0) at the pop scale) under his fingertip in drawing 2
-const FRI_S = 0.75, FRI_CORNER = { x: 140, y: 120 };
+// the table: his fingertip on the right side of its front edge (dinnerPop: the front corner at (140, 120), the drape
+// below it) in drawing 2
+const FRI_S = 0.75, FRI_CORNER = { x: 142, y: 128 };
 const OCC = [
   { kind: 'birthday', s: 0.85, at: { x: 1405, y: 318 }, exit: 'fold', out: T.brush },   // the cake at his squint (inspect: face to ~(1595, 412))
-  { kind: 'friday', s: FRI_S, at: { x: TIP[2].x - FRI_CORNER.x * FRI_S + 2, y: TIP[2].y - FRI_CORNER.y * FRI_S + 2 }, exit: 'slide', out: T.release },
-  { kind: 'tuesday', s: 0.9, at: { x: 1180, y: 300 }, exit: 'zip', out: T.zip, loom: { x: 1360, y: 324, s: 1.6 } },
+  { kind: 'friday', s: FRI_S, at: { x: TIP[2].x - FRI_CORNER.x * FRI_S, y: TIP[2].y - FRI_CORNER.y * FRI_S }, exit: 'slide', out: T.release },
+  { kind: 'tuesday', s: 0.9, at: { x: 1205, y: 295 }, exit: 'zip', out: T.zip, loom: { x: 1360, y: 324, s: 1.6 } },
 ];
 OCC.forEach((o, i) => Object.assign(o, T.card[i]));
 const FOLD1S = [0.7, 0.42, 0.2, 0];                           // the party knocked flat by the flick (1s), then it flutters off
@@ -382,8 +395,9 @@ function occState(o, t) {   // -> {phase, x, y, s, rot, open, pop, loom, skid} o
     return p.x < 200 ? null : p;
   }
   // friday: open on the table; his fingertip takes it along in finger_push drawings 3 and 4, then it slides away up-left
-  if (t < T.push - 4 / 24) return Object.assign(base, { phase: 'pop', open: r.open });
-  if (t < o.out) { const d = t < T.push ? 3 : 4, dx = TIP[d].x - TIP[2].x, dy = TIP[d].y - TIP[2].y;
+  // (frame-exact: the switches land on finger_push's own drawing frames, 3 on f934, 4 on f938, away on f940)
+  if (t < T.push - 4 / 24 - 1e-6) return Object.assign(base, { phase: 'pop', open: r.open });
+  if (t < o.out - 1e-6) { const d = t < T.push - 1e-6 ? 3 : 4, dx = TIP[d].x - TIP[2].x, dy = TIP[d].y - TIP[2].y;
     return Object.assign(base, { phase: 'pop', open: 1, x: o.at.x + dx, y: o.at.y + dy, skid: d === 3 ? -0.3 : -0.7 }); }
   const d = Math.floor((t - o.out) * 24 + 1e-6) / 24, x4 = o.at.x + TIP[4].x - TIP[2].x, y4 = o.at.y + TIP[4].y - TIP[2].y;
   const run = 70 + 600 * d + 5200 * d * d, k = Math.min(1, run / 700);   // on 1s: it goes, picking up speed, up and away
@@ -644,7 +658,7 @@ function buildCues() {
       cue('party.out', off(o.out), 'foley', 'the flat card flutters out of frame (on 2s)');
     }
     if (o.exit === 'slide') {
-      cue('table.touch', at(R2.push, T.pushT0, 2), 'sync', 'a fingertip on the table\'s corner, on "somewhere"');
+      cue('table.touch', at(R2.push, T.pushT0, 2), 'sync', 'a fingertip on the side of the table\'s front edge, on "somewhere"');
       cue('table.push', T.push, 'foley', 'the push, on "nicer" (1s)');
       cue('table.slide', o.out, 'foley', 'released: the table slides away up and out of frame left (1s, crockery rattle)');
       window1s('table slides off', o.out, off(o.out) || o.out + 0.5);
