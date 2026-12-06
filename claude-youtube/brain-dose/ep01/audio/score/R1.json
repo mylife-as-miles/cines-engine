@@ -1,0 +1,8 @@
+{
+ "id": "R1",
+ "role": "dinner",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. Warm, lightly comic chamber pop for an ordinary weeknight dinner with a friend in a deadpan animated essay: a soft felt piano, pizzicato strings, an upright bass and a mellow clarinet playing short, friendly phrases. 92 BPM in 4/4, in F major. Homely, easy and a touch playful, quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one easy feel for about a minute, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]"
+}
