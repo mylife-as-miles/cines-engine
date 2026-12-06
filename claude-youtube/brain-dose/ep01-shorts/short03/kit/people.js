@@ -332,7 +332,7 @@
   const SB0 = { seat: 1, turn: .35, root: [-.06, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }) };
   const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y], fl: 1 }, x2));
   const ST0 = X(SB0, { lean: 10, tilt: 2, tuck: .4, head: { tilt: -14, dx: .05 }, expr: 'neutral',
-    aF: ON(.30, -.03, 'relax', -6, 'front'), aB: ON(.18, -.03, 'relax', -6, 'back') });
+    aF: ON(-.08, -.03, 'relax', -6, 'front'), aB: ON(-.18, -.03, 'relax', -6, 'back') });   // rest hands on his own side of the table
   NEW.s03_sam_sit_look = { loop: true, follow: true, keys: [X(ST0, { fr: 6 }), X(ST0, { tst: 1.01, head: { tilt: -15 }, fr: 6 })] };
   NEW.s03_sam_glance_aside = { loop: false, follow: true, hero: 0, keys: [
     X(ST0, { fr: 2 }),
@@ -359,7 +359,7 @@
   const EP = (tag, td) => { const T = t => PAGE_AIMS[t]; const p = Array.isArray(tag) ? lerp2(T(tag[0]), T(tag[1]), tag[2]) : T(tag); return EAP(td ? add(p, td) : p); };
   const EH = (tag, td, s, x2) => Object.assign({ at: 'aim', ap: EP(tag, td), ao: [0, 0], hi: 'aim', tag, td: td || null, s: s || 'grip', b: -1, r: 0, z: 'front' }, x2);
   const EB = X(SB0, { turn: .4, lean: 2, arch: -.02, tilt: -2, tuck: .5, head: { tilt: -4, dx: .02 }, expr: 'deadpan',
-    aB: ON(.18, -.03, 'relax', -6, 'back'), aF: ON(.30, -.03, 'relax', -6, 'front') });
+    aB: ON(-.18, -.03, 'relax', -6, 'back'), aF: ON(-.10, -.03, 'relax', -6, 'front') });   // rest hands on his own side
   NEW.s03_exam_next = { loop: false, follow: true, hero: 2, keys: [
     X(EB, { head: { tilt: 4 }, aF: EH(['pile', 'stack', .7], [0, -70], 'open', { ra: 40, ao: [0, -.6], tb: null, fl: 0 }), fr: 2 }),   // 0 the hand back to the stack
     X(EB, { lean: -2, head: { tilt: 10 }, aF: EH('stack', [0, -10], 'grip', { ra: 80, ao: [0, -.25], tb: null, fl: 0 }), card: 1, fr: 2 }),   // 1 takes the top card
@@ -845,6 +845,11 @@
         else p = P2(A[tg]);
         if (p) o['aim' + sd] = q.td ? add(p, q.td) : p;
       } }
+    // opts.aimF / aimB move a table-space (tb) hand too: the key's tb gives way to the page's aim
+    for (const sd of ['F', 'B']) {
+      const q = k['a' + sd];
+      if (o['aim' + sd] && q && q.tb && q.at !== 'aim') o.mod = merge(o.mod || {}, { ['a' + sd]: { at: 'aim', tb: null, fl: 0 } });
+    }
     // held cards: keys mark card (F) / cardB (B); the page's holdF / holdB functions draw them, else the default card
     const cs = ch === CAST.examiner ? CARD_SIZE.examiner : CARD_SIZE.clerk;
     if (k.card && typeof o.holdF !== 'string') o.holdF = holdCard(typeof o.holdF === 'function' ? o.holdF : null, cs, !!k.cardFlat);
