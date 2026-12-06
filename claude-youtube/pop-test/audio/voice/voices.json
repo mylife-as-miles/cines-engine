@@ -1,0 +1,18 @@
+{
+  "us": {
+    "id": "voice_6hu17124neiz",
+    "key": "us",
+    "display_name": "Quiet Essayist (US)",
+    "language_code": "en-US"
+  },
+  "gb": {
+    "id": "voice_53eg6smb5t49",
+    "key": "gb",
+    "display_name": "Quiet Essayist (GB)",
+    "language_code": "en-GB"
+  },
+  "description": "A calm, articulate man in his late 20s to early 30s with a warm, slightly dry baritone and subtle vocal texture, speaking like an observant essayist sharing a quiet realization over coffee. Conversational, unhurried and grounded, with crisp diction that is never broadcast-polished, zero hype, and natural downward inflections at the end of thoughts.",
+  "model": "gemini-3.8-flash-tts",
+  "chosen": "us",
+  "chosen_note": "Author picked the US voice on 2026-12-06 as the narrator for the Pop Test channel (Brain Dose)."
+}
