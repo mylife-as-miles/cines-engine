@@ -321,6 +321,7 @@ function shotF1(t, g) {
   POPP.figure(g, 'sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: caught ? 'scuffed' : 'yellow', shoeLaces: 'tied',
     scuff: caught ? 1 + (d % 2) : 0, follow: false, mod: hitch ? { lF: { a: -14 } } : undefined });
 }
+const VAC_HOLD = 16 / 24;   // look_vacancy_v2 exposures 4, 6, 6, 24: drawing 3 (the held one) from local frame 16
 const F2FIX0 = 2 / 24;   // Characters' P7: hat_fix_v3 (from 5 deg, no pop) then look_vacancy_v2; its held drawing starts inside the first 2 s, the last 3 s hold
 // F2: the empty velvet pedestal (07:27): POPW.museum {shoes: false, shoeGlass: 0}; the guard fixes his hat from 5 deg, looks at the vacancy, holds
 let F2C = null;
@@ -337,7 +338,8 @@ function shotF2(t, g) {
   let o;
   if (u < fix0) o = { pose: 'guard_stand', drawing: 0, hatTilt: 5 };
   else if (u < fix0 + fixLen) o = { pose: 'hat_fix_v3', t: u - fix0 };
-  else o = { pose: 'look_vacancy_v2', t: u - fix0 - fixLen };   // looks at the empty cushion, the chest goes out of him, held still
+  else if (u < fix0 + fixLen + VAC_HOLD) o = { pose: 'look_vacancy_v2', t: u - fix0 - fixLen };   // looks at the empty cushion, the chest goes out of him
+  else o = { pose: 'look_vacancy_v2', drawing: 3 };   // the held drawing with no t: no blink clock, so no retime can put a blink in the script hold
   POPP.figure(g, 'guard', Object.assign({ x: ga.x, y: ga.y, scale: S * ga.scale, facing: -1, follow: false }, o));
   M.front();
 }
