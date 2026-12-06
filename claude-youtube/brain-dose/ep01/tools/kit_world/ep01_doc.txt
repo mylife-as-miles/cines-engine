@@ -133,6 +133,8 @@
  *            bottle base, 1 = clearly under it (124 wide). t: on 2s, candle flicker, steam off both plates, a napkin
  *            corner lifting. -> {bottle, cork, glassL, glassR, friendSeat {x, y, s, rot, chairW}, youSeat, cushion,
  *            plates [far, near], candle, flower, table}
+ *            bleed: true (dinnerTop and corkToTable) runs the floor (or the field) and its boards to the canvas edge
+ *            instead of stopping at the box; inside the box nothing changes.
  *   corkToTable {u, t, floor, field, fill} same box and origin. u 0 = the museum wine bottle side-on in silhouette,
  *            neck and cork filling the upper half; the camera tilts over it (done by u .7) as it shrinks onto its
  *            place; from u .45 the dinner opens round it in a widening circle. u >= 1 = dinnerTop({variant: 'plain',
@@ -143,3 +145,30 @@
  *   velvetCushion view: 'threeQuarter' = the cushion from ~25 deg above (same width; origin = the front of the base).
  *   POPW.cushionShape(s, {w, h}) its outline at scale s: {top, base: {cx, cy, rx, ry}, front [[x, y]], outline
  *            [[x, y]], tassels, colours {velvet, shade, shadeAlpha, sheen, sheenAlpha, tassel, ink}} for tweening.
+ *   §12-14 home, chores, the moving card, the cloud, the lap stack (sizes in 1080p px at s = 1, beside Sam at 0.93)
+ *   place home: slate line art in the lower-left third only (floor 930, skirting 912, a doorway x 80-300 with its
+ *            threshold, a coat-hook rail with a scarf); the rest of the frame is empty field. anchors {door, doorTop,
+ *            hook, floor}.
+ *   chores, side-on, origin = the ground point, each -> {top, left, right} (+ extras):
+ *     laundryHeap   ~300 x 380: a mound of folds and a trouser leg over a woven basket (+ rim).
+ *     groceryBags   ~240 x 340: two crimped paper bags, a leek and celery in the back one, a loaf in the front one.
+ *     emailStack {n 1-30, lean deg, seed} 180 wide, 14 px an envelope, the top one face-on with a stamp; lean
+ *                   bends the pile progressively (+ base, h).
+ *     emptyPlate {view 'edge'} ~170 wide, a fork and three crumbs; edge = the thin edge-on ellipse.
+ *   inviteCard kinds (wordless, like the others; -> {centre, w, h} plus the extras listed):
+ *     'moving' 300 x 210 (= movingCard): a taped cream box with an up-arrow pair, a date tab behind the top
+ *            right corner (when 'today' = white with a low sun, 'nextMonth' = lavender pale with a month grid),
+ *            a sign-here line; signed 0-1 draws the pen squiggle on -> {pen, tab}. Reads at s 0.35 (phone bubble).
+ *     'favour' 300 x 200: a handshake (sky and forest sleeves) under a small heart.
+ *     'voucher' 300 x 165: cream, a perforated stub, a cake slice and a cup.
+ *     'wedding' 220 x 160: a scalloped border, two linked rings, a bow.
+ *   cloud {t, sink 0-1, stand, saucer, w, h} the lavender cloud, origin = the middle of its top line, 1000 x 300,
+ *            spotless. t: bobs 4 px over 24 drawings on 2s. sink steps over 4 drawings (.25 .5 .75 1): it drops and
+ *            breaks into separate little puffs, fading; lavender only. -> {seat {x, y, floor} (pass to POPP as the
+ *            seat), calendar {x, y, w, h} (300 x 260 on a lavender stand: draw BDR.calendar there), saucer, top, left,
+ *            right, bob}. The stand and saucer are gone from sink .5.
+ *   POPW.stackItem(g, kind, x, y, s, {rot, when, signed, lid}) -> {w, h, top}: one item of the lap stack, ~200 wide,
+ *            origin = its bottom centre, top = where the next item's origin goes. Kinds: moving, favour, project
+ *            (flat-pack box, allen key, hammer), invite_birthday, invite_dinner, invite_wedding, books (three blank
+ *            hardbacks), voucher, shoebox (the closed box, lid ajar ~14 deg: a sliver of the yellow pair).
+ *   POPW.lapStack(g, x, y, s, {items [kinds], n, seed, rot}) piles them with a seeded scatter -> {top, items}.

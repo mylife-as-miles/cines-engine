@@ -1008,15 +1008,32 @@
   // youSeat, cushion, plates [far, near], candle, flower, table {x, y, w, h}.
   const DT = { W: 960, H: 720, tw: 580, th: 330, ps: 0.8, cs: 0.72, bs: 0.95, bottle: [196, -22], aside: [372, -262], glassL: [-134, -14], glassR: [134, 14],
     plateF: [0, -92], plateN: [0, 92], candle: [-200, 18], flower: [0, 0], corkOut: [236, 34] };
+  // bleed: the box grown to cover the whole canvas (local coords), so the floor runs to the frame edge
+  function dtBounds(g, o) {
+    const hw = DT.W / 2, hh = DT.H / 2, B = { x0: -hw, y0: -hh, x1: hw, y1: hh };
+    if (!o.bleed || !g.canvas) return B;
+    const iv = g.getTransform().inverse(), W2 = g.canvas.width, H2 = g.canvas.height;
+    for (const [px, py] of [[0, 0], [W2, 0], [0, H2], [W2, H2]]) { const q = iv.transformPoint(new DOMPoint(px, py)); B.x0 = Math.min(B.x0, q.x - 2); B.x1 = Math.max(B.x1, q.x + 2); B.y0 = Math.min(B.y0, q.y - 2); B.y1 = Math.max(B.y1, q.y + 2); }
+    return B;
+  }
   function dinnerTopDraw(g, o, lw) {
     const nicer = o.variant === 'nicer', bot = o.bottle == null ? 'corked' : o.bottle, t = o.t || 0, f = Math.floor(t * 12 + 1e-6), r = rng(97 + (o.seed || 0));
     const hw = DT.W / 2, hh = DT.H / 2, tw = DT.tw / 2, th = DT.th / 2, ink = C.black, place = col(o.ink, 'white');
     const sub = (name, x, y, s2, oo) => PROPS[name](g, x, y, s2, Object.assign({ lw }, oo));
-    g.save(); g.beginPath(); g.rect(-hw, -hh, DT.W, DT.H); g.clip();
+    const BB = dtBounds(g, o);
+    g.save(); g.beginPath(); g.rect(BB.x0, BB.y0, BB.x1 - BB.x0, BB.y1 - BB.y0); g.clip();
     // the floor: boards seen from above, place-ink lines
-    g.fillStyle = col(o.floor, 'sky'); g.fillRect(-hw, -hh, DT.W, DT.H);
+    g.fillStyle = col(o.floor, 'sky'); g.fillRect(BB.x0, BB.y0, BB.x1 - BB.x0, BB.y1 - BB.y0);
     g.save(); g.strokeStyle = place; g.globalAlpha *= 0.28; g.lineWidth = lw * 0.8;
     for (let x = -hw + 64; x < hw; x += 96) { seg(g, x, -hh, x, hh); const yj = -hh + ((x * 7 + 300) % 410); seg(g, x, yj, x + 96, yj); }
+    if (o.bleed) {   // the same boards beyond the box (the box itself is untouched)
+      const inBox = x => x >= -hw + 64 && x < hw;
+      for (let x = -hw + 64 - 96 * Math.ceil((-hw + 64 - BB.x0) / 96); x < BB.x1; x += 96) {
+        const yj = -hh + ((x * 7 + 300) % 410), own = inBox(x);
+        if (own) { if (BB.y0 < -hh) seg(g, x, BB.y0, x, -hh); if (BB.y1 > hh) seg(g, x, hh, x, BB.y1); } else seg(g, x, BB.y0, x, BB.y1);
+        for (let k = Math.floor((BB.y0 - yj) / 410); yj + k * 410 <= BB.y1; k++) { const yy = yj + k * 410; if (own && yy >= -hh && yy <= hh) continue; seg(g, x, yy, x + 96, yy); }
+      }
+    }
     g.restore();
     // a rug (nicer only) and the chairs (backs beyond the table edge)
     if (o.rug) { g.save(); g.fillStyle = col(o.rug, 'olive'); g.strokeStyle = place; g.lineWidth = lw; rr(g, -tw - 70, -th - 120, DT.tw + 140, DT.th + 240, 10); g.fill(); g.stroke(); g.globalAlpha *= 0.5; rr(g, -tw - 56, -th - 106, DT.tw + 112, DT.th + 212, 6); g.stroke(); g.restore(); }
@@ -1084,16 +1101,16 @@
   // it as a widening circle. u >= 1 is exactly dinnerTop({variant: 'plain', bottle: 'corked', cushion: 0}).
   // field (behind the silhouette; default the floor colour), fill (the silhouette; default ink).
   function corkToTableDraw(g, o, lw) {
-    const u = Math.max(0, +o.u || 0), base = { variant: 'plain', bottle: 'corked', cushion: 0, t: o.t, seed: o.seed, floor: o.floor };
+    const u = Math.max(0, +o.u || 0), base = { variant: 'plain', bottle: 'corked', cushion: 0, t: o.t, seed: o.seed, floor: o.floor, bleed: o.bleed };
     if (u >= 1) return dinnerTopDraw(g, base, lw);
-    const hw = DT.W / 2, hh = DT.H / 2, ez = x => x * x * (3 - 2 * x);
-    g.save(); g.beginPath(); g.rect(-hw, -hh, DT.W, DT.H); g.clip();
-    g.fillStyle = col(o.field, o.floor || 'sky'); g.fillRect(-hw, -hh, DT.W, DT.H);
+    const hw = DT.W / 2, hh = DT.H / 2, ez = x => x * x * (3 - 2 * x), BB = dtBounds(g, o);
+    g.save(); g.beginPath(); g.rect(BB.x0, BB.y0, BB.x1 - BB.x0, BB.y1 - BB.y0); g.clip();
+    g.fillStyle = col(o.field, o.floor || 'sky'); g.fillRect(BB.x0, BB.y0, BB.x1 - BB.x0, BB.y1 - BB.y0);
     const a = ez(Math.min(1, u / 0.7)), B0 = 4.7, b = B0 * Math.pow(DT.bs / B0, a);
     const x0 = 0, y0 = 565, [x1, y1] = DT.bottle, bx = x0 + (x1 - x0) * a, by = y0 + (y1 - y0) * a;
     let out = {};
     if (u > 0.45) {   // the dinner opens out round the bottle
-      const R = ez((u - 0.45) / 0.55) * Math.hypot(hw + x1, hh + Math.abs(y1)) * 1.02;
+      const R = ez((u - 0.45) / 0.55) * (o.bleed ? Math.max(...[[BB.x0, BB.y0], [BB.x1, BB.y0], [BB.x0, BB.y1], [BB.x1, BB.y1]].map(([cx, cy]) => Math.hypot(cx - x1, cy - y1))) : Math.hypot(hw + x1, hh + Math.abs(y1))) * 1.02;
       g.save(); g.beginPath(); g.arc(x1, y1, Math.max(0.01, R), 0, TAU); g.clip(); out = dinnerTopDraw(g, Object.assign({}, base, { bottle: a >= 1 ? 'corked' : false }), lw); g.restore();
       g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.6; g.lineWidth = lw * 1.4; g.beginPath(); g.arc(x1, y1, Math.max(0.01, R), 0, TAU); g.stroke(); g.restore();
     }

@@ -955,6 +955,18 @@
   EPCAST.futuresam.propCol = EP01.lavenderPale;
   const EP_IDS = ['sam', 'guard', 'futuresam'];
   for (const id of EP_IDS) CAST[id] = EPCAST[id];
+  // Ep01 full production, §3-4: the friend at the overhead dinner (POPP.topdown; the side rig draws her face for
+  // td_look_up). An ordinary adult, not Sam's model: deep-brown skin, near-black hair in a low bun (darker than the top,
+  // so the head reads from above), a green-grey jumper. Editorial family; clear of salmon, lavender, shoe yellow,
+  // the guard's terracotta, Sam's navy and the forest runner. Not in POPP.ep01 (the pilot's cast list).
+  CAST.friend = merge(EPCAST.sam, {
+    id: 'friend', name: 'The friend', seed: 101, expr: 'neutral', headK: [1.0, 1.0, 1.0],
+    skin: '#8a573a', face: { nose: 'button', ear: 1, brow: 1, lash: 1, beard: null, eyeY: -.5 },
+    hair: { type: 'bun', color: '#231a17' },
+    top: { type: 'jumper', color: '#8c9e92', sleeve: 1, ease: 16, long: .2 }, cloth: null, over: {}, shoeStates: null,
+    shoes: { type: 'lace', color: '#4a3f3a', sole: '#2e2724', shade: '#3a312d', lace: INK },
+    td: { top: '#8c9e92', topShade: '#78897e', collar: '#e9dfca', hairHi: '#3a2c26', sleeve: .55 }
+  });
 
   // ---- Ep01 poses (any character can use them; written for Sam, the guard and Future Sam)
   const NEUT = { root: [0, -.97], lean: 0, ptilt: 0, tilt: 0, head: { tilt: 0 }, expr: 'neutral' };
@@ -3296,7 +3308,141 @@
     const ch = typeof who === 'string' ? CAST[who] : who, def = (ch.dog ? DOGPOSES : POSES)[pose];
     return def && def.stride ? def.stride * (ch.dog ? ch.leg : ch.leg) * (scale == null ? 1 : scale) : 0;
   }
-  function drawings(pose, who) { const ch = who ? (typeof who === 'string' ? CAST[who] : who) : null; const d = (ch && ch.dog ? DOGPOSES : POSES)[pose]; return d ? d.keys.length : 0; }
+  // ------------------------------------------------------------------ Ep01 §3-4: a diner seen from directly above
+  // POPP.topdown(g, who, o) draws a seated diner from straight overhead at a POPW.dinnerTop seat: o.seat = the anchor
+  // {x, y, s, rot} (friendSeat: rot π, the far side; youSeat: rot 0), or o.x / o.y / o.s / o.rot. Local frame (s 1,
+  // rot 0): the chair centre at the origin, the diner faces up the page (-y), +x = the diner's right. dinnerTop's
+  // places in it: table edge y -40, own plate (0, -113), fork (-100, -113), knife (100, -113), the right-hand glass
+  // (134, -191) (the friend's = glassL), the bottle (-196, -183) (on her left). Head, shoulders, both arms and hands;
+  // the chair is World's. Poses: POPP.tdPoses (below); o.pose, o.drawing or o.t (POPP.exposure / drawingAt take them).
+  // o.fork: true (the kit draws the fork in her left fist) | false (not drawn; info only) | fn(g, {grip, tip, rot, len,
+  // scale}) page px, like opts.fork. o.glass: fn(g, {x, y, s, lift}) draws the glass she lifts in td_clink (World's
+  // glassTop at x, y, scale s) under her fingers; without it the kit draws none (info.glass says where it is).
+  // info: hands {L, R} (hand centres), wristL / wristR, fork (tip), forkGrip, glass {x, y, s, lift} (td_clink),
+  // head (crown centre), face (td_look_up), all page px; drawing, drawings.
+  const TDP = {};
+  const TDK = (x2) => X({ sh: [0, 0], twist: 0, breath: 0, head: { x: 0, y: -24, turn: 0, up: 0 }, expr: 'neutral',
+    L: { h: [-70, -72], lift: 0, s: 'grip', r: 0, fork: 1, fd: 28 }, R: { h: [76, -70], lift: 0, s: 'relax', r: -8 } }, x2 || {});
+  TDP.td_idle = { loop: true, keys: [TDK({ fr: 6 }), TDK({ breath: 1, sh: [0, -1], head: { y: -25 }, fr: 6 })] };                 // a breath, 1 s
+  TDP.td_fork_tap = { loop: true, keys: [                                                                                      // tap, tap (loop)
+    TDK({ L: { h: [-62, -78], fd: 24 }, fr: 2 }),
+    TDK({ L: { h: [-60, -84], lift: .22, fd: 20 }, head: { y: -25 }, fr: 2 }),
+    TDK({ L: { h: [-61, -80], lift: .05, fd: 23 }, fr: 2 })] };
+  TDP.td_glance = { loop: false, hero: 3, keys: [                                                                              // to the bottle (her left) and back
+    TDK({ fr: 3 }), TDK({ head: { turn: -18, x: -2 }, fr: 2 }), TDK({ head: { turn: -46, x: -5 }, twist: -4, fr: 2 }),
+    TDK({ head: { turn: -52, x: -6 }, twist: -5, fr: 8 }), TDK({ head: { turn: -22, x: -2 }, twist: -2, fr: 2 }), TDK({ fr: 4 })] };
+  TDP.td_look_up = { loop: false, hero: 2, keys: [                                                                             // the face tips up to camera, deadpan
+    TDK({ fr: 3 }), TDK({ head: { up: .5, y: -22 }, sh: [0, 2], fr: 2 }), TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'deadpan', fr: 12 }),
+    TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'calm', fr: 1 }), TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'deadpan', fr: 12 })] };
+  TDP.td_wave = { loop: true, keys: [                                                                                          // a small wave, right hand
+    TDK({ R: { h: [70, -96], lift: .6, s: 'open', r: -10, splay: 1.3 }, head: { y: -23 }, fr: 2 }),
+    TDK({ R: { h: [74, -98], lift: .62, s: 'open', r: 14, splay: 1.3 }, head: { y: -23 }, fr: 2 })] };
+  TDP.td_pea_push = { loop: false, hero: 2, keys: [                                                                            // the fork nudges a pea across the plate
+    TDK({ L: { h: [-66, -76], fd: 30 }, head: { y: -27, x: -2 }, fr: 2 }),
+    TDK({ L: { h: [-58, -80], fd: 36 }, head: { y: -28, x: -3, turn: -4 }, fr: 2 }),
+    TDK({ L: { h: [-48, -82], fd: 44 }, head: { y: -28, x: -2, turn: -2 }, fr: 2 }),
+    TDK({ L: { h: [-38, -82], fd: 52 }, head: { y: -27, x: -1 }, fr: 4 })] };
+  // td_clink: her right hand takes the glass (134, -191), lifts it toward the middle of the table, clinks (1s pair), holds
+  TDP.td_clink = { loop: false, hero: 2, keys: [
+    TDK({ sh: [4, -22], R: { h: [118, -168], s: 'grip', r: -30, glass: [134, -191, 0] }, head: { y: -30, x: 3, turn: 8 }, fr: 2 }),
+    TDK({ sh: [3, -26], R: { h: [74, -186], lift: .45, s: 'grip', r: -40, glass: [92, -208, .45] }, head: { y: -30, x: 2, turn: 4 }, fr: 2 }),
+    TDK({ sh: [2, -32], R: { h: [30, -206], lift: .55, s: 'grip', r: -48, glass: [46, -229, .55] }, head: { y: -33, x: 1 }, ones: 1 }),
+    TDK({ sh: [2, -30], R: { h: [36, -199], lift: .58, s: 'grip', r: -46, glass: [52, -222, .58] }, head: { y: -32, x: 1 }, ones: 1 }),
+    TDK({ sh: [2, -28], R: { h: [40, -196], lift: .55, s: 'grip', r: -44, glass: [56, -219, .55] }, head: { y: -31, x: 1 }, fr: 6 })] };
+  const TD_NAMES = Object.keys(TDP);
+  let TD_FACE = null;   // the friend's front head, measured once: where figure() puts the face at x = y = 0, scale 1
+  function topdown(g, who, o) {
+    o = o || {};
+    const ch = typeof who === 'string' ? CAST[who] : who; if (!ch) throw new Error('POPP.topdown: unknown character ' + who);
+    const def = TDP[o.pose] || TDP.td_idle, pk = pickKey(def, o), p = pk.key, td = ch.td || {};
+    const st = o.seat || {}, s = (o.s != null ? o.s : st.s != null ? st.s : 1) * (o.scale || 1), rot = o.rot != null ? o.rot : (st.rot || 0);
+    const ox = o.x != null ? o.x : (st.x || 0), oy = o.y != null ? o.y : (st.y || 0);
+    const M0 = g.getTransform();
+    g.save(); g.translate(ox, oy); g.rotate(rot); g.scale(s, s);
+    const lw = (o.lw || 2.6 * Math.pow(s, .6)) / s, P = new Painter(g, lw, null, null, null, null);
+    const top = td.top || (ch.top || {}).color || '#8c9e92', topSh = td.topShade || shade(top, -.12), hair = (ch.hair || {}).color || INK, skinC = ch.skin;
+    const shc = [p.sh[0], 20 + p.sh[1]], tw = (p.twist || 0) * D2R, bk = 1 + .015 * (p.breath || 0);
+    const atC = v => add(shc, rot2(v, tw));
+    const H0 = 50, info = { hands: {}, drawing: pk.i, drawings: pk.n };
+    const tp = q => { const M = g.getTransform(), r = M0.inverse().multiply(M).transformPoint(new DOMPoint(q[0], q[1])); return [r.x, r.y]; };
+    const arm = (side) => {
+      const q = p[side] || {}, sg = side === 'L' ? -1 : 1, lift = q.lift || 0, k = 1 + .25 * lift;
+      const sh = atC([sg * 60 * bk, 0]), wr = q.h.slice();
+      const d = sub(wr, sh), dl = Math.max(1, len(d)), n = [-d[1] / dl, d[0] / dl], out = n[0] * sg > 0 ? n : mul(n, -1);
+      const el = add(lerp2(sh, wr, .4 - .06 * lift), mul(out, 14 + 6 * lift));
+      const nd = noodle(sh, el, wr, .6, 0);
+      const ue = .4, sl = ue + (1 - ue) * (td.sleeve || .55);
+      P.set('arm' + side, false, true);
+      P.shape(skin(nd, wkeys([[0, 30 * k], [ue, 27 * k], [.8, 23 * k], [1, 20 * k]]), 0, 1, 'round', 'round').path, skinC, 0);
+      const slv = skin(nd, wkeys([[0, 38 * k], [ue, 33 * k], [sl - .02, 32 * k], [sl, 33 * k]]), 0, sl, 'round', 'flat');
+      P.shape(slv.path, top, 0);
+      P.line(across(slv, .985, 0), .9); P.line(across(slv, .93, 1), .7, topSh);   // the pushed-up cuff
+      P.line(edge(slv, sideToward(slv, [0, 40]), .1, .45, 5), .8, topSh);
+      const end = nAt(nd, 1), fa = Math.atan2(end.t[1], end.t[0]), H = H0 * k;
+      let ang = fa + (q.r || 0) * D2R;
+      if (q.fork) {
+        const fd = [Math.sin((q.fd || 0) * D2R), -Math.cos((q.fd || 0) * D2R)]; ang = Math.atan2(fd[1], fd[0]);
+        const grip = add(wr, mul(fd, .3 * H)), tip = add(grip, mul(fd, FORK.tip * H));
+        if (typeof o.fork === 'function') { P.flush(); const gp = tp(grip), tq = tp(tip), dx = tq[0] - gp[0], dy = tq[1] - gp[1], L2 = Math.hypot(dx, dy);
+          g.save(); g.setTransform(M0); o.fork(g, { grip: gp, tip: tq, rot: Math.atan2(dx, -dy), len: L2, scale: L2 / 96 }); g.restore(); }
+        else if (o.fork !== false) { P.set('prop'); drawFork(P, g, grip, fd, H, false); }
+        info.fork = tp(tip); info.forkGrip = tp(grip);
+      }
+      if (q.glass) {
+        const gq = { x: q.glass[0], y: q.glass[1], lift: q.glass[2] || 0 }, gs = 1 + .25 * gq.lift;
+        const pg = tp([gq.x, gq.y]); info.glass = { x: pg[0], y: pg[1], s: gs * s, lift: gq.lift };
+        if (typeof o.glass === 'function') { P.flush(); g.save(); g.setTransform(M0); o.glass(g, info.glass); g.restore(); }
+      }
+      P.set('hand' + side, false, true);
+      drawHand(P, g, skinC, H, wr, ang, q.s || 'relax', { flip: side === 'R', splay: q.splay, fl: q.fing });
+      info.hands[side] = tp(add(wr, rot2([.42 * H, 0], ang))); info['wrist' + side] = tp(wr);
+    };
+    const low = ['L', 'R'].filter(sd => (p[sd].lift || 0) < .35), high = ['L', 'R'].filter(sd => (p[sd].lift || 0) >= .35);
+    for (const sd of low) arm(sd);
+    // shoulders and back (a jumper from above), the collar ring behind the head, shoulder seams
+    P.set('body');
+    const tor = [[-74, -2], [-68, -17], [-34, -26], [0, -28], [34, -26], [68, -17], [74, -2], [71, 18], [52, 31], [0, 37], [-52, 31], [-71, 18]].map(v => atC([v[0] * bk, v[1]]));
+    P.shape(blob(tor), top, 0);
+    P.shape(ell(...atC([p.head.x * .4, -4]), 23, 16, tw), td.collar || '#e9dfca', 0);
+    P.line(curve([atC([-23, -2]), atC([0, 12]), atC([23, -2])]), .9, topSh);
+    for (const sg of [-1, 1]) P.line(curve([atC([sg * 30, 8]), atC([sg * 50, 6]), atC([sg * 64, -4])]), .8, topSh);
+    P.line(curve([atC([-48, 30]), atC([0, 35]), atC([48, 30])]), .8, topSh);
+    for (const sd of high) arm(sd);
+    // head
+    const hd = p.head || {}, hc = atC([hd.x || 0, hd.y == null ? -24 : hd.y]), up = hd.up || 0, ht = tw + (hd.turn || 0) * D2R;
+    P.set('head');
+    g.save(); g.translate(hc[0], hc[1]); g.rotate(ht);
+    if (up < .25) {
+      // the crown: forehead and nose tip just showing in front (-y), the ears, the hair and her top bun
+      P.shape([ell(0, -9, 25, 31, 0), ell(0, -35, 5.5, 5, 0)], skinC, 0);
+      P.shape([ell(-26, 3, 6, 9, 0), ell(26, 3, 6, 9, 0)], skinC, 0);
+      P.shape([ell(0, 3, 27, 30, 0)], hair, 0);
+      for (const sx of [-1, -.4, .4, 1]) P.line(curve([[sx * 17, -21], [sx * 13, -6], [sx * 6, 6]]), .8, td.hairHi || shade(hair, .25));
+      P.shape([ell(0, 8, 13.5, 13, 0)], hair, 1);
+      P.line(curve([[-6, 4], [2, 1], [7, 8], [1, 14], [-5, 10]]), .8, td.hairHi || shade(hair, .25));
+      P.hl(curve([[-14, -14], [-8, -20], [2, -22]]), 1.1, 'rgba(255,255,255,.35)');
+    } else {
+      // the face tips up to camera: the side rig's front head (her own face), chin toward the table (-y)
+      if (!TD_FACE) { const c = (typeof OffscreenCanvas !== 'undefined') ? new OffscreenCanvas(8, 8) : Object.assign(document.createElement('canvas'), { width: 8, height: 8 });
+        const r = figure(c.getContext('2d'), ch, { x: 0, y: 0, scale: 1, pose: 'turnaround', drawing: 0, follow: false }); TD_FACE = { face: r.face, head: r.head }; }
+      const kf = .86, fy = up < 1 ? .58 : 1, F0 = TD_FACE.face, Hh = dist(TD_FACE.face, TD_FACE.head);
+      P.flush();
+      g.save(); g.rotate(Math.PI); g.scale(kf, kf * fy); g.translate(0, -4);
+      g.beginPath(); g.ellipse(0, -Hh * .4, ch.head * .64, Hh * 1.36, 0, 0, TAU); g.clip();
+      const r = figure(g, ch, { x: -F0[0], y: -F0[1], scale: 1, pose: 'turnaround', drawing: 0, follow: false, expr: p.expr || hd.expr || 'deadpan' });
+      info.face = tp(add(hc, [0, 0]));
+      g.restore();
+      if (up < 1) { P.shape([ell(0, 14, 26, 18, 0)], hair, 0); P.shape([ell(0, 20, 12, 9, 0)], hair, 1); }   // the crown still showing on the tip drawing
+      void r;
+    }
+    g.restore();
+    info.head = tp(hc);
+    P.end(); g.restore();
+    return info;
+  }
+  const rot2 = (v, a) => a ? rot(v, a) : v;
+
+  function drawings(pose, who) { const ch = who ? (typeof who === 'string' ? CAST[who] : who) : null; if (TDP[pose]) return TDP[pose].keys.length; const d = (ch && ch.dog ? DOGPOSES : POSES)[pose]; return d ? d.keys.length : 0; }
   function variant(id, changes) { return merge(CAST[id], changes); }
 
   W.POPP = { figure, hand, board, stride, drawings, variant, cast: CAST, ids: IDS, aliases: ALIASES, poses: Object.keys(POSES), dogPoses: Object.keys(DOGPOSES), PAL, HAND_SHAPES: Object.keys(GEST).concat(['fork', 'forkP']), FORK, _POSES: POSES,
@@ -3304,10 +3450,12 @@
     ep01: EP_IDS.slice(), EP01, shoeYellow,
     // v2 (rig v2): ones-aware timing. exposure(pose) = [{drawing, frames (at 24 fps), ones, hold}];
     // drawingAt(pose, t, offset) = {drawing, ones, frame, frames, done, total} for t seconds into the pose.
-    exposure: (pose) => POSES[pose] ? exposureOf(POSES[pose]) : [],
+    exposure: (pose) => POSES[pose] ? exposureOf(POSES[pose]) : TDP[pose] ? exposureOf(TDP[pose]) : [],
     // rev 2: the shoe states a cast member can wear (opts.shoes / opts.feet), e.g. shoeStates('sam') -> [... 'socks']
     shoeStates: (id) => { const c = CAST[ALIASES[id] || id]; return c && c.shoeStates ? Object.keys(c.shoeStates) : []; },
-    drawingAt: (pose, t, offset) => POSES[pose] ? drawingAt(POSES[pose], t, offset) : null,
+    drawingAt: (pose, t, offset) => POSES[pose] ? drawingAt(POSES[pose], t, offset) : TDP[pose] ? drawingAt(TDP[pose], t, offset) : null,
+    // Ep01 full production: diners from directly above (§3-4), see the header
+    topdown, tdPoses: TD_NAMES.slice(),
     // Ep01 full production: per-drawing shoe state without drawing anything. feetAt('shoe_on_v3', d) = {B, F, pair}:
     // what each foot wears ('socks' | 'battered_half' | 'battered' ...; null = the cast default) and which of the waiting
     // pair are still on the floor ('BF' | 'B' | ''; B = World's far shoe, F = the near one). A page that draws the pair
