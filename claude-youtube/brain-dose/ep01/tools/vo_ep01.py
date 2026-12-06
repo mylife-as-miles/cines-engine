@@ -332,8 +332,20 @@ EP_SPLIT = {             # gaps at the sentence breaks inside a take, in order; 
     'P18_1': [1.10, 1.20],           # Tuesday: slower; the box and the room carry it (the lacing follows the last line)
     'P18_2': [1.60],
 }
-EP_PICKS = {}            # overrides of the scored pick, with the reasons below
-EP_PICK_WHY = {}
+EP_PICKS = {'P6_2': 9}   # overrides of the scored pick, with the reasons below
+EP_PICK_WHY = {          # the override, and the scored picks kept with a flag (each within reach of the pilot's range)
+    'P6_2': 'pyin reads every take of this line high (113-175 Hz; the term is stressed) and finds no voicing in t6, the scored '
+            'pick; a second estimator (YIN on the loud frames) puts t9, read "low and even", at 92.7 Hz, the pilot\'s pitch '
+            '(M1 94.4, W2 95.4), and t6 at 101; t9 is word-perfect at 2.51 w/s',
+    'P3_5': 'a question: its comma pause is taken out of the voiced-time pace (3.8), but its pace over the whole line is 2.78 w/s; '
+            'the "quiet question" retake brings the pitch down to 96 Hz (the first six takes read 108-119)',
+    'P4_4': 'the long question, 3.16 w/s voiced (2.53 over the line), 92.5 Hz: the "slow, deliberate" retake; the first six ran up to 3.9',
+    'P8_1': 'a little slower than the pilot (2.18 w/s voiced) because of the list\'s commas; word-perfect, 97.8 Hz, the closest timbre',
+    'P10_1': '3.09 w/s voiced, at the edge of the pilot\'s pace band (3.08); 95.2 Hz; the slowest and lowest of six word-perfect takes',
+    'P10_2': '3.2 w/s voiced (2.5 over the line), 98 Hz: the "low and even" retake, so it matches P10_1 (the first six read 103-116 Hz)',
+    'P13_2': 'slow (1.97 w/s) for a six-word line that names the term; 86.8 Hz, the "low and even" retake (the first six read 103-124 Hz)',
+    'P14_1': 'deliberately dry and slow (2.1 w/s voiced) as it lists what Future Sam accepts; 95.2 Hz, word-perfect',
+}
 SPOKEN = {'2010': 'twenty ten'}     # how a written token is said, for the CTC alignment only
 # The first three takes of the episode lines ran about 20 % faster than the pilot (3.07 vs 2.54 words a second of voiced
 # time, all takes) and often higher (94-112 Hz against the pilot picks' 92). A test on four lines (8 requests) with a pace

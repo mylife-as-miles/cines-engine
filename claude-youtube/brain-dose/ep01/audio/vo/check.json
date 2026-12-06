@@ -2856,7 +2856,11 @@
      "rank_z": 3.68,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.3)",
-     "pre_score": -7.239
+     "pre_score": -7.239,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.239
     },
     {
      "file": "audio/vo/takes/P6_2_t2.wav",
@@ -2876,7 +2880,11 @@
      "rank_z": 3.98,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +3.7)",
-     "pre_score": -4.963
+     "pre_score": -4.963,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.963
     },
     {
      "file": "audio/vo/takes/P6_2_t3.wav",
@@ -2896,7 +2904,11 @@
      "rank_z": 3.77,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.3)",
-     "pre_score": -6.537
+     "pre_score": -6.537,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.537
     },
     {
      "file": "audio/vo/takes/P6_2_t4.wav",
@@ -2916,7 +2928,11 @@
      "rank_z": 3.96,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": -3.32
+     "pre_score": -3.32,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.32
     },
     {
      "file": "audio/vo/takes/P6_2_t5.wav",
@@ -2936,7 +2952,11 @@
      "rank_z": 3.84,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +3.9)",
-     "pre_score": -6.781
+     "pre_score": -6.781,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.781
     },
     {
      "file": "audio/vo/takes/P6_2_t6.wav",
@@ -2949,20 +2969,96 @@
      "peak": 0.884,
      "rate_wps": 2.79,
      "timbre_dist": 4.19,
-     "flags": [],
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)"
+     ],
      "style": "clear, matter-of-fact, naming it, at a relaxed, measured pace",
      "rank_z": 4.24,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.9)",
-     "pre_score": 2.058,
+     "pre_score": -0.942,
      "heard": "They call this the specialness spiral.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.058
+     "pick_score": -0.942
+    },
+    {
+     "file": "audio/vo/takes/P6_2_t7.wav",
+     "speech_s": 2.62,
+     "lead_s": 0.0,
+     "trail_s": 0.5,
+     "wps": 2.29,
+     "f0_median": 126.4,
+     "f0_p90_p10": 1.51,
+     "peak": 0.856,
+     "rate_wps": 2.29,
+     "timbre_dist": 4.97,
+     "flags": [
+      "pitch 126.4 Hz",
+      "pace 2.29 w/s"
+     ],
+     "style": "calm, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 3.92,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -10.586,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.586
+    },
+    {
+     "file": "audio/vo/takes/P6_2_t8.wav",
+     "speech_s": 2.91,
+     "lead_s": 0.0,
+     "trail_s": 0.51,
+     "wps": 2.06,
+     "f0_median": 175.2,
+     "f0_p90_p10": 1.07,
+     "peak": 0.835,
+     "rate_wps": 2.06,
+     "timbre_dist": 4.87,
+     "flags": [
+      "pitch 175.2 Hz",
+      "pace 2.06 w/s"
+     ],
+     "style": "calm, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 4.08,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -20.149,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -20.149
+    },
+    {
+     "file": "audio/vo/takes/P6_2_t9.wav",
+     "speech_s": 2.39,
+     "lead_s": 0.0,
+     "trail_s": 0.26,
+     "wps": 2.51,
+     "f0_median": 113.3,
+     "f0_p90_p10": 2.33,
+     "peak": 0.879,
+     "rate_wps": 2.51,
+     "timbre_dist": 3.32,
+     "flags": [
+      "pitch 113.3 Hz"
+     ],
+     "style": "calm, matter-of-fact, low and even, at a relaxed, measured pace",
+     "rank_z": 4.12,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -3.592,
+     "heard": "They call this the specialness spiral.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.592
     }
    ],
-   "pick": 6,
-   "retake": false
+   "pick": 9,
+   "retake": true
   },
   "P6_3": {
    "text": "The more special it feels, the fewer occasions seem worthy of it. So we save it again.",

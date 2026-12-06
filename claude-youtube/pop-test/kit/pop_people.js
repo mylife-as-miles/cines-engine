@@ -1477,6 +1477,78 @@
     SAL({ tst: 1.05, bend: -6, head: { tilt: -20 }, ones: 2 }),                                                 // the chest comes up
     SAL({ bend: -5, head: { tilt: -19 }, fr: 10, settle: 1 })] };                                               // held
   V2.promoted_v3 = { loop: false, follow: true, hero: 3, keys: V2.promoted_v2.keys.slice(0, 3).concat(V2.salute_v2.keys) };
+  // ---- Ep01 full production, §7: the guard against the builders. usher_v2 (loop) then usher_wobble_v2; stamp_v2 aims
+  // with opts.aimF (the stamp's face lands on it in the slam and press drawings).
+  const UG = (x2) => X(GD, X({ lean: 2, head: { tilt: -8 }, expr: 'fussy' }, x2));
+  const PALM = (x, y, r, z, x2) => am(x, y, 'palm', -1, r, z || 'back', x2);
+  V2.usher_v2 = { loop: true, follow: true, stride: .06, keys: [
+    UG({ root: [0, -.958], lB: lg(-.06, 0, -6), lF: lg(.06, 0, 4), aF: PALM(.52, .28, -84, 'back', { splay: 1.2 }), aB: PALM(.40, .36, -84), fr: 2 }),   // palms out
+    UG({ root: [.02, -.95], lean: 8, bend: 3, head: { tilt: -4 }, lB: lg(0, -.05, 18), lF: lg(0, 0, 0), aF: PALM(.80, .14, -88, 'back', { splay: 1.4 }), aB: PALM(.68, .22, -88, 'back', { splay: 1.3 }),
+      smear: [{ limb: 'aF', from: [.52, .28], type: 'brush', n: 4 }], ones: 2 }),                                         // shoo (1s), the back foot steps
+    UG({ root: [0, -.958], lB: lg(.06, 0, 4), lF: lg(-.06, 0, -6), aF: PALM(.50, .30, -84, 'back', { splay: 1.2 }), aB: PALM(.38, .38, -84), fr: 2 }),
+    UG({ root: [.02, -.95], lean: 8, bend: 3, head: { tilt: -4 }, lB: lg(0, 0, 0), lF: lg(0, -.05, 18), aF: PALM(.80, .14, -88, 'back', { splay: 1.4 }), aB: PALM(.68, .22, -88, 'back', { splay: 1.3 }),
+      smear: [{ limb: 'aF', from: [.50, .30], type: 'brush', n: 4 }], ones: 2 })] };                                      // shoo, the front foot steps
+  V2.usher_wobble_v2 = { loop: false, follow: true, after: 'usher_v2', hero: 3, keys: [
+    UG({ hatTilt: 7, root: [0, -.955], lB: lg(-.06, 0, -6), lF: lg(.06, 0, 4), aF: PALM(.44, .40, -70), aB: PALM(.32, .46, -70), ones: 2 }),   // stops: the kepi tips on
+    UG({ hatTilt: -5, root: [0, -.96], lB: lg(-.06, 0, -8), lF: lg(.07, 0, 8), head: { tilt: -12 }, expr: 'deadpan', aF: am(-.06, .72, 'fist', 1, 10, 'back'), aB: am(-.16, .70, 'fist', 1, 0, 'back'), ones: 2 }),
+    X(GD, { hatTilt: 3, head: { tilt: -14 }, fr: 2 }),
+    X(GD, { hatTilt: 0, head: { tilt: -16 }, expr: 'proud', fr: 6, settle: 1 })] };                                     // settled
+  const STP = (x2) => X(GD, X({ holdF: 'stamp', expr: 'fussy' }, x2));
+  V2.stamp_v2 = { loop: false, follow: true, hero: 3, keys: [
+    STP({ head: { tilt: -6 }, aF: am(.34, .46, 'grip', -1, 40, 'back'), fr: 3 }),                                       // eyes the card
+    STP({ root: [-.01, -.985], lean: -14, bend: -5, tst: 1.05, head: { tilt: -18 }, aF: am(.46, -.86, 'grip', -1, 90, 'back'), fr: 3 }),   // raised, clear of the face
+    STP({ lean: 6, bend: 2, head: { tilt: -2 }, expr: 'deadpan', aF: { at: 'aim', h: [.72, .22], ao: [0, -1.5], s: 'grip', b: -1, r: 70, z: 'back' },
+      smear: [{ limb: 'aF', from: [.46, -.86], via: [.70, -.40], type: 'brush', n: 5 }], ones: 1 }),                  // the smear
+    STP({ root: [0, -.93], lean: 12, bend: 4, sq: [1.05, .95], head: { tilt: 2 }, expr: 'deadpan', aF: { at: 'aim', h: [.72, .36], ao: [0, -1.27], s: 'grip', b: -1, r: 70, z: 'back' }, ones: 1 }),   // SLAM (1s)
+    STP({ root: [0, -.945], lean: 10, bend: 3, head: { tilt: 0 }, expr: 'deadpan', aF: { at: 'aim', h: [.72, .36], ao: [0, -1.27], s: 'grip', b: -1, r: 70, z: 'back' }, fr: 3 }),   // pressed
+    STP({ lean: 2, head: { tilt: -10 }, expr: 'proud', aF: { at: 'aim', h: [.66, .16], ao: [-.1, -1.9], s: 'grip', b: -1, r: 60, z: 'back' }, fr: 2 }),   // lift
+    STP({ lean: -6, head: { tilt: -18 }, expr: 'proud', aF: am(.40, .40, 'grip', -1, 40, 'back'), fr: 8, settle: 1 })] };   // proud
+  // ---- Ep01 full production, §7: the workers (CAST.worker_a / worker_b; any facing). WS: their stand.
+  const WS = { turn: .5, root: [0, -.965], lean: 2, ptilt: 3, tilt: -2, head: { tilt: 4, dx: .02 }, expr: 'neutral',
+    lB: lg(-.16, 0, -3), lF: lg(.14, 0, 4), aF: am(.04, .94, 'relax', -1, 4), aB: am(-.06, .94, 'relax', -1, 3, 'back') };
+  // walk keys with shorter steps (sx: feet and knees in x, sy: lift, ax: arm swing), the root raised to match
+  const STEP = (k, sx, sy, ax) => {
+    const q = Object.assign({}, k, { root: [k.root[0] * sx, -.975 + (k.root[1] + .975) * sx] });
+    for (const l of ['lB', 'lF']) { q[l] = Object.assign({}, k[l], { f: [k[l].f[0] * sx, k[l].f[1] * sy], a: (k[l].a || 0) * sy }); if (k[l].k) q[l].k = [k[l].k[0] * sx, k[l].k[1]]; }
+    for (const a of ['aB', 'aF']) if (k[a] && k[a].h) q[a] = Object.assign({}, k[a], { h: [k[a].h[0] * ax, k[a].h[1]] });
+    return q;
+  };
+  V2.work_stand_v2 = { loop: true, keys: [X(WS, { fr: 12 }), X(WS, { root: [0, -.968], head: { tilt: 2, dx: .02 }, fr: 12 })] };
+  // carry_v2: a walk on 2s under a column drum on the FAR shoulder: info.carry = the drum's origin (World's columnCarry
+  // contact), carryScale its s, carryFlip true when facing -1 (draw it mirrored); draw the drum BEFORE the figure.
+  V2.carry_v2 = { loop: true, follow: true, stride: .15, keys: POSES.walk.keys.map(k => X(STEP(k, .75, .7, 1), { turn: .5, lean: 4, shrug: .12, carry: 1,
+    head: { tilt: 6, dx: .02 }, expr: 'focus', aF: { at: 'carry', s: 'grip', b: -1, r: -10, z: 'front' }, aB: { at: 'carry', s: 'grip', b: 1, r: 0, z: 'back' } })) };
+  // drill_v2: kneels at the drill (World's POPW.drill / museumWing drill; aimF = its grip), a 6-drawing rattle on 1s
+  // (1 s at 12 fps: pass drillT = t - .25 s so the drill rattles with him), then a hold
+  const KN = { turn: .5, root: [-.05, -.52], lean: 34, bend: 10, head: { tilt: 12, dx: .04 }, expr: 'focus',
+    lB: lg(-.48, -.12, 55, 1, { k: [-.10, 0] }), lF: lg(.28, 0, 0, 1, { k: [.32, -.48] }),
+    aF: { at: 'aim', h: [.46, .98], ao: [-.1, -.25], s: 'grip', b: -1, r: -20, z: 'front' }, aB: am(.26, .66, 'open', 1, -40, 'back') };
+  const RJ = [[1, -1, 3], [-1, 0, -2], [1, -1, 2], [-1, 0, -3], [1, -1, 2], [-1, 0, -1]];   // the rattle: x, y, head (deg)
+  V2.drill_v2 = { loop: false, follow: true, hero: 1, keys: [X(KN, { fr: 3 })].concat(RJ.map(([jx, jy, jh], i) => X(KN, {
+    root: [-.05 + jx * .006, -.52 + jy * .006], shrug: i % 2 ? .18 : .28, head: { tilt: 12 + jh }, expr: 'strain', aF: { ao: [-.1 + jx * .04, -.25 + jy * .04] }, ones: 1 })),
+    [X(KN, { expr: 'neutral', head: { tilt: 8 }, fr: 6, settle: 1 })]) };
+  // hammer_v2: a loop of blows on the scaffold, one every .5 s; info.propF = the hammer's striking face (aimF: where the
+  // impact drawing lands it)
+  const HM = (x2) => X(WS, X({ turn: .55, holdF: 'hammer', expr: 'focus', lB: lg(-.20, 0, -4), lF: lg(.20, 0, 4), aB: am(.36, .40, 'open', 1, -70, 'back') }, x2));
+  V2.hammer_v2 = { loop: true, follow: true, hero: 2, keys: [
+    HM({ lean: -5, bend: -4, head: { tilt: -2 }, aF: am(-.06, -.80, 'grip', 1, -160, 'front'), fr: 3 }),                // up and back
+    HM({ lean: 5, bend: 2, aF: am(.56, -.34, 'grip', -1, -100, 'front'), smear: [{ limb: 'aF', from: [-.06, -.80], via: [.30, -.74], type: 'brush', n: 5 }], ones: 1 }),
+    HM({ lean: 9, bend: 4, root: [.01, -.955], sq: [1.03, .97], expr: 'strain', aF: { at: 'aim', h: [.66, .16], ao: [0, 0], s: 'grip', b: -1, r: -90, z: 'front' }, ones: 1 }),   // impact
+    HM({ lean: 7, bend: 3, aF: am(.58, .04, 'grip', -1, -110, 'front'), fr: 2 })] };                                   // rebound
+  // startled_v2: a jolt on 1s (off the ground, arms up, fingers spread), an overshoot, the landing, a guilty hold
+  V2.startled_v2 = { loop: false, follow: true, hero: 2, keys: [
+    X(WS, { fr: 2 }),
+    X(WS, { root: [-.02, -.99], air: .04, tst: 1.08, shrug: .5, lean: -8, bend: -4, skew: -4, head: { tilt: -6, dx: -.02 }, expr: 'o', lB: lg(-.16, -.04, 10), lF: lg(.12, -.05, 10),
+      aF: am(.30, .30, 'open', -1, -40, 'front', { splay: 1.5 }), aB: am(-.30, .34, 'open', 1, 40, 'back', { splay: 1.5 }), ones: 2 }),
+    X(WS, { root: [-.03, -.99], air: .07, tst: 1.1, shrug: .6, lean: -10, bend: -5, skew: -5, head: { tilt: -8, dx: -.03 }, expr: 'o', lB: lg(-.16, -.06, 14), lF: lg(.12, -.07, 14),
+      aF: am(.34, .12, 'open', -1, -60, 'front', { splay: 1.7 }), aB: am(-.34, .16, 'open', 1, 60, 'back', { splay: 1.7 }), ones: 2 }),
+    X(WS, { root: [-.03, -.93], sq: [1.05, .95], tst: .94, shrug: .4, lean: -4, head: { tilt: 0 }, expr: 'notice', lB: lg(-.18, 0, -2), lF: lg(.14, 0, 2),
+      aF: am(.26, .40, 'open', -1, -30, 'front', { splay: 1.3 }), aB: am(-.26, .44, 'open', 1, 30, 'back', { splay: 1.3 }), ones: 2 }),
+    X(WS, { root: [-.02, -.96], shrug: .3, lean: -3, head: { tilt: 2 }, expr: 'notice', aF: am(.20, .56, 'open', -1, -20), aB: am(-.18, .60, 'open', 1, 20, 'back'), fr: 2 }),
+    X(WS, { root: [-.02, -.962], shrug: .26, lean: -2, head: { tilt: 4 }, expr: 'guilty', aF: am(.16, .64, 'relax', -1, -10), aB: am(-.14, .68, 'relax', 1, 14, 'back'), fr: 8, settle: 1 })] };
+  // shuffle_off_v2: small guilty steps on 2s, head down, hands low
+  V2.shuffle_off_v2 = { loop: true, follow: true, stride: .1, keys: POSES.walk.keys.map(k => X(STEP(k, .5, .45, .35), { turn: .6, lean: 8, bend: 4, shrug: .3,
+    head: { tilt: 18, dx: .03 }, expr: 'guilty' })) };
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton
