@@ -5,3 +5,8 @@
 # episode-length WAV masters exceed GitHub's 100 MB limit: commit FLAC, keep WAV local
 */audio/*mix*.wav
 !*/audio/ep01_pilot_mix.wav
+
+# companion Shorts: renders and generated audio stay local
+*/*/out/
+*/*/audio/gen/
+*/audio/gen/

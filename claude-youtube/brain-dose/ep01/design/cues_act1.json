@@ -4,7 +4,7 @@
   "page": "src/EP01.html",
   "fps": 24,
   "frames": 1144,
-  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 48.747 s)",
+  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 464.75 s)",
   "clock": "drawings on 2s (floor(t*12)); inside a ones window on 1s (floor(t*24)); the gallery track moves on 1s (camera)",
   "note": "frame = round(t*24) from the first frame of the picture = 0.000 s of vo.wav (trimmed, 48.747 s). The picture ends 0.5 s after the cut to black (shorter than vo.wav). kind foley = a sound to sync; sync = an action on a word; cut = picture edit.",
   "act": 1,

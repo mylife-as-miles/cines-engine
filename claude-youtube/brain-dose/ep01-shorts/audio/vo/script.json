@@ -1,0 +1,235 @@
+{
+ "source": "Shorts 01-02: script/Brain_Dose_Episode_01_Companion_Shorts_Locked.pdf (locked revision, 06 Dec 2026), page 3 (Recording & production handoff). Short 03: script/Brain_Dose_Short_03_Gaze_Aversion_Locked.txt (locked revision, 06 Dec 2026), page 2, CLEAN VOICEOVER. Verbatim: clean narration only, no timing, directions, holds or citations. Cut at sentences as on Ep01; the setup-and-answer pairs are voiced as pairs (one take each), with their beat set in the edit; the real questions to the listener stand alone, as Ep01's did. Curly apostrophes are written straight (as in Ep01's script.json, so the word check reads them); the em dash and the year's digits are kept (2016 is aligned as 'twenty sixteen', as Ep01's 2010 was).",
+ "voice": "Quiet Essayist (US), voice_6hu17124neiz, gemini-3.8-flash-tts; the direction goes in a speech_metadata style annotation, as on Ep01, so it is never spoken",
+ "pace": "Ep01's style words, without Ep01's episode pace cue: 'at a relaxed, measured pace' slowed the read to 2.73 words a second of voiced time (Ep01's takes 4-6), and the PDF's 150-155 WPM needs about 3.0. Ep01's first-round takes, with no pace cue, read 3.04 (median, the 162 statement takes). The rest of the speed comes from the edit: shorter gaps between lines and sentences than Ep01's (tools/vo_shorts.py).",
+ "shorts": {
+  "short01": {
+   "title": "Stop Saving the Good Stuff for Later",
+   "target_s": 48,
+   "words": 108
+  },
+  "short02": {
+   "title": "The Illusion of Future You",
+   "target_s": 54,
+   "words": 123
+  },
+  "short03": {
+   "title": "Why Eye Contact Makes Your Mind Go Blank",
+   "target_s": 48,
+   "words": 103,
+   "standalone": true,
+   "hold": "the editorial hold after the arithmetic question is 2.0 s at most"
+  }
+ },
+ "pauses": [],
+ "lines": [
+  {
+   "id": "S1_1",
+   "short": "short01",
+   "row": "00:00-00:10",
+   "kind": "explain",
+   "text": "Imagine needing permission to use something you already own.",
+   "style": "gentle, inviting"
+  },
+  {
+   "id": "S1_2",
+   "short": "short01",
+   "row": "00:00-00:10",
+   "kind": "explain",
+   "text": "Every time you save something for later, you're quietly filing that exact paperwork.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "S1_3",
+   "short": "short01",
+   "row": "00:10-00:19",
+   "kind": "explain",
+   "text": "Researchers Jacqueline Rifkin and Jonah Berger found that saving an ordinary object can make it feel more special—and harder to use.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S1_4",
+   "short": "short01",
+   "row": "00:19-00:23",
+   "kind": "explain",
+   "text": "It's called the specialness spiral. Here's how to interrupt it.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "S1_5",
+   "short": "short01",
+   "row": "00:23-00:28",
+   "kind": "explain",
+   "text": "Pick something you've been saving.",
+   "style": "gentle, matter-of-fact"
+  },
+  {
+   "id": "S1_6",
+   "short": "short01",
+   "row": "00:23-00:28",
+   "kind": "question",
+   "text": "What exact occasion are you waiting for?",
+   "style": "gentle, a quiet question to the listener, low and even"
+  },
+  {
+   "id": "S1_7",
+   "short": "short01",
+   "row": "00:28-00:36",
+   "kind": "explain",
+   "text": "If you can't name one, choose an ordinary day. Give it a date. Make it easy to use.",
+   "style": "calm, plain, matter-of-fact"
+  },
+  {
+   "id": "S1_8",
+   "short": "short01",
+   "row": "00:36-00:44",
+   "kind": "explain",
+   "text": "You don't have to stop appreciating special things. Just stop waiting for every moment to be special enough.",
+   "style": "gentle, plain, no lift at the end"
+  },
+  {
+   "id": "S1_9",
+   "short": "short01",
+   "row": "00:44-00:48",
+   "kind": "pair",
+   "text": "They're shoes. Not the crown jewels.",
+   "style": "dry, deadpan: a plain statement, a beat, then a flat answer, no lift at the end"
+  },
+  {
+   "id": "S2_1",
+   "short": "short02",
+   "row": "00:00-00:05",
+   "kind": "pair",
+   "text": "There's someone you've been exploiting your entire life. And unfortunately, it's you.",
+   "style": "dry, a small smile: a setup, a beat, then a flat answer"
+  },
+  {
+   "id": "S2_2",
+   "short": "short02",
+   "row": "00:05-00:13",
+   "kind": "explain",
+   "text": "You'll work out next week. Read that book next month. Take that trip when things finally settle down.",
+   "style": "dry, listing them evenly"
+  },
+  {
+   "id": "S2_3",
+   "short": "short02",
+   "row": "00:13-00:22",
+   "kind": "explain",
+   "text": "Across seven experiments, researchers Zauberman and Lynch found that we tend to expect more spare time in the future than we have today.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S2_4",
+   "short": "short02",
+   "row": "00:22-00:27",
+   "kind": "explain",
+   "text": "This is explained by something called resource slack. But here's the problem.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "S2_5",
+   "short": "short02",
+   "row": "00:27-00:33",
+   "kind": "question",
+   "text": "Before postponing something, ask yourself one question: what will actually be different then?",
+   "style": "gentle, a quiet question to the listener, low and even"
+  },
+  {
+   "id": "S2_6",
+   "short": "short02",
+   "row": "00:33-00:43",
+   "kind": "explain",
+   "text": "If nothing is changing, make room for it now. Move another commitment, start smaller, or give it a realistic place in your calendar.",
+   "style": "calm, plain, matter-of-fact"
+  },
+  {
+   "id": "S2_7",
+   "short": "short02",
+   "row": "00:43-00:49",
+   "kind": "explain",
+   "text": "Because tomorrow isn't inhabited by a more organized, less exhausted version of you.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "S2_8",
+   "short": "short02",
+   "row": "00:49-00:54",
+   "kind": "pair",
+   "text": "It's just you. With another day's worth of problems.",
+   "style": "dry, deadpan: a plain statement, a beat, then a flat answer, quiet, no lift at the end"
+  },
+  {
+   "id": "S3_1",
+   "short": "short03",
+   "row": "00:00-00:08",
+   "kind": "direct",
+   "text": "Stare straight into these eyes. Don't look away.",
+   "style": "dry, deadpan, two plain instructions, low and even"
+  },
+  {
+   "id": "S3_2",
+   "short": "short03",
+   "row": "00:00-00:08",
+   "kind": "question",
+   "text": "What is seventeen times nineteen?",
+   "style": "dry, a plain question to the listener, low and even"
+  },
+  {
+   "id": "S3_3",
+   "short": "short03",
+   "row": "00:08-00:14",
+   "kind": "question",
+   "text": "Did your eyes just try to escape?",
+   "style": "dry, a light question"
+  },
+  {
+   "id": "S3_4",
+   "short": "short03",
+   "row": "00:08-00:14",
+   "kind": "explain",
+   "text": "Eye contact can make thinking harder.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S3_5",
+   "short": "short03",
+   "row": "00:14-00:24",
+   "kind": "explain",
+   "text": "Across five experiments, people looked away more often as questions got harder. In some of those tests, looking away even improved their performance.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S3_6",
+   "short": "short03",
+   "row": "00:24-00:33",
+   "kind": "explain",
+   "text": "In a 2016 study, direct gaze slowed people down, but only when finding and choosing the right word were both difficult.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S3_7",
+   "short": "short03",
+   "row": "00:33-00:38",
+   "kind": "explain",
+   "text": "That looking away is called gaze aversion. It can help reduce distractions.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "S3_8",
+   "short": "short03",
+   "row": "00:38-00:45",
+   "kind": "explain",
+   "text": "So the next time someone looks away while answering you, don't assume they're nervous, lying, or bored.",
+   "style": "calm, plain, matter-of-fact"
+  },
+  {
+   "id": "S3_9",
+   "short": "short03",
+   "row": "00:45-00:48",
+   "kind": "closer",
+   "text": "Sometimes, they're just thinking.",
+   "style": "dry, plain, quiet, no lift at the end"
+  }
+ ]
+}

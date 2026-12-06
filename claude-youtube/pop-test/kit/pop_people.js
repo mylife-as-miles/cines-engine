@@ -613,6 +613,28 @@
                    since B.s19 and c0 = d(B.toe) - 10: d < c0: stroll_v2 drawing (d - c0) mod 12; c0 <= d < c0 + 25:
                    toe_catch_v2 drawing d - c0; after: stroll_v2 drawing (d - c0 - 25) mod 12. Scroll d x stride all along.
 
+   ---- Ep01 v2.1 patch (the author's notes; act 1 is EP01.html, Look) ------------------------------------------------
+   1 think_v2 19 (act 1 frames 554-557, the turn back toward profile): aF h [.22, .93] r 5 (was [.22, .90] r 6). The
+                   near (screen-left) elbow bent enough to turn the rolled cuff into a wide round flare standing off the
+                   arm for 2 drawings; now the sleeve and its squared cuff follow the arm, as on 18 and 20.
+   2 shoe_on_v3 2-5, the shoe count (act 1 frames 734-749; 720-733 and the resting pair before them unchanged). On
+                   screen there were two brown shoes on every drawing except the stomp, but the far shoe left alone on
+                   the pair's spot read as the whole pair, so 740-747 looked like three. Now: 2 (toe in) the near foot
+                   draws its shoe out of the pair, forward and nearer (lF (-.74, .03), was (-.862, -.008)); lB -.34 (was
+                   -.36). 3-5 the standing sock foot at -.32 (was -.38), so from 740 the waiting shoe sits alone with
+                   floor around it. 5 (the stomp) pair 'B' again (undoes §19 item 4, which left one shoe on screen at
+                   748-749): the shod near foot lands in front of the waiting shoe, whose heel shows behind it. Count:
+                   2 on every drawing (720-733 the pair; 734-749 one on or in the near foot plus the waiting shoe; then
+                   both on his feet). POPP.feetAt follows the keys (d2-5 pair 'B').
+   3 hero shoes: a scuff of 'smudge' (opts.scuff 'smudge') reaches POPW.shoe as o.scuff 'smudge' (World's opt-in
+                   grey-brown smudge; Look B's F1). Any other scuff still passes true, and leg B still gets scuff 0;
+                   the kit's own shoe (absent, skip and tint drawings) treats 'smudge' as scuff 1.
+   Changed renders (v2all, both facings, socks and battered): think_v2 19-21 and shoe_on_v3 2-7 (think_v2 20-21 and
+   shoe_on_v3 6-7 by follow-through only). Act 1 frames touched: 554-569 and 734-755; every other frame, 0-487
+   included, the same pixels. Every other pose unchanged (allposes, the strip, the pop-test frames). Acts 2-4 hashed:
+   the same pixels. Act 5 differs only at 10932-10961 (F1 after the catch, where its page passes scuff 'smudge'):
+   World's smudge on the toe cap, the intended change; every other act 5 frame the same pixels.
+
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
    two-bone IK for arms (hand targets in arm-length units from the shoulder, or in table space:

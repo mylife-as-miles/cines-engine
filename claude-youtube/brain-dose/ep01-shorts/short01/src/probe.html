@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>S01 probe</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="s01_common.js"></script>
+<script>
+'use strict';
+POPW.setPalette('editorial');
+const E = POPW.EP01, S = E.SAM_SCALE;
+function dot(g, p, c, label) { if (!p) return; g.save(); g.fillStyle = c; g.beginPath(); g.arc(p.x, p.y, 7, 0, 7); g.fill(); g.font = '18px sans-serif'; g.fillText(label, p.x + 9, p.y - 6); g.restore(); }
+const g = S01.boot({ modes: {
+  short01(t, g) {
+    const P = POPW.wardrobe(g, { portrait: true, x: 0, y: 0, scale: 1, lw: 2.75, box: 'open', contents: 'shoes', rope: false, t: 0 });
+    const A = P.anchors; window.PA = A;
+    const sam = POPP.figure(g, 'sam', { x: A.mark.x, y: A.mark.y, scale: S, facing: -1, pose: 'stand_v2', drawing: 0 });
+    const gd = POPP.figure(g, 'guard', { x: A.guard.x, y: A.guard.y, scale: S, facing: -1, pose: 'guard_stand', drawing: 0 });
+    if (P.front) P.front();
+    window.INFO = { sam, gd };
+    for (const k of Object.keys(A)) { const v = A[k]; if (v && typeof v.x === 'number') dot(g, v, '#f0f', k); }
+    if (A.box) { dot(g, A.box.lidFront && S01.pt(A.box.lidFront), '#0ff', 'lidFront'); }
+    g.strokeStyle = '#ff0'; g.lineWidth = 2; g.strokeRect(60, 240, 890, 1260); g.strokeStyle = '#f00'; g.strokeRect(950, 1000, 130, 920);
+  },
+}, cues: () => ({ frames: 1 }) });
+</script></body></html>

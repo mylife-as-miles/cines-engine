@@ -1,0 +1,87 @@
+BRAIN DOSE                                                                                                                                                                      STANDALONE / SHORT 03
+
+
+
+SHORT 03 / GAZE AVERSION
+
+
+Why Eye Contact Makes Your Mind Go Blank
+ALT: The Hidden Psychology of Eye Contact
+48 s target • 103 spoken words • 9:16 vertical • Sam + conversation partner + examiner + inner-office workers
+
+  TIMECODE               VOICEOVER NARRATION                                                     ANIMATION / VISUAL DIRECTION
+
+  00:00–00:08            Stare straight into these eyes. Don’t look away. What is                CONVERSATION / EXTREME CLOSE-UP. Two enormous flat eyes face the viewer. Reveal 17 × 19
+                         seventeen times nineteen?                                               by 00:05. Hold for 2 seconds maximum; tiny blink and quiet room-tone tick. Do not reveal the
+                                                                                                 answer.
+
+  00:08–00:14            Did your eyes just try to escape? Eye contact can make thinking         PUPIL ESCAPE. Pull back to waist-up Sam facing a new conversation partner. His speech bubble
+                         harder.                                                                 empties; his pupils slip out and duck behind a thin line-art wall. Snap back to his face.
+
+  00:14–00:24            Across five experiments, people looked away more often as               EXAMINER SET. A separate examiner presents progressively harder question cards. Sam glances
+                         questions got harder. In some of those tests, looking away even         aside and responds. Show source card [1]; label the scene ILLUSTRATIVE RECONSTRUCTION. No
+                         improved their performance.                                             invented scores or sample sizes.
+
+  00:24–00:33            In a 2016 study, direct gaze slowed people down, but only when          EXAMINER → INNER OFFICE. Briefly compare a screen with direct versus averted gaze; both
+                         finding and choosing the right word were both difficult.                word tasks are demanding. Match cut inside Sam’s head to miniature workers searching and
+                                                                                                 selecting word cards as giant eyes obstruct the filing cabinets. Source [2]; label the office
+                                                                                                 CONCEPTUAL METAPHOR.
+
+  00:33–00:38            That looking away is called gaze aversion. It can help reduce           INNER OFFICE. The eyes withdraw; workers calmly resume sorting. Integrate the label GAZE
+                         distractions.                                                           AVERSION: looking away. Use the office as a metaphor, not a literal brain diagram.
+
+  00:38–00:45            So the next time someone looks away while answering you, don’t          CONVERSATION. Return to the original staging. Sam looks aside, retrieves his empty speech
+                         assume they’re nervous, lying, or bored.                                bubble, then returns his attention to the conversation partner. No camera glance.
+
+  00:45–00:48            Sometimes, they’re just thinking.                                       The bubble snaps into place: 323. A tiny beat of recognition; hard cut. No spoken CTA or logo
+                                                                                                 bumper.
+
+DIRECTION / SOUND
+Dry baritone; 150–155 WPM on explanatory beats. Keep the arithmetic hold ≤ 2 s. Use a quiet tick, pupil-slip sound, card shuffle and final speech-bubble snap. Flat fills; no saturated shoe yellow. Timing
+is an animatic target, not a recorded duration.
+
+
+
+
+SHORT 03 / LOCKED REVISION / 06 DEC 2026                                                                                                                                                            01 / 02
+BRAIN DOSE                                                                                                                                                 STANDALONE / SHORT 03
+
+
+
+RECORDING / ART DIRECTION / EVIDENCE
+
+
+Narration and production handoff
+                                                                     FOUR VISUAL SETUPS — RETAINED
+   CLEAN VOICEOVER                                                   1. Conversation: waist-up Sam and a new counterpart; slate or plum. 2. Examiner: separate
+                                                                     question-card staging and screen for gaze conditions. 3. Pupil escape: distinct surreal wall composition.
+   Stare straight into these eyes. Don’t look away. What is          4. Inside Sam’s head: an original miniature filing-cabinet office, with word cards and exaggerated eye
+   seventeen times nineteen?                                         shapes. All four remain in the production plan.
+                                                                     STYLE / CONTINUITY
+   Editorial hold: maximum 2.0 seconds after the question.
+                                                                     Flat editorial Pop aesthetic, expressive silhouettes, 2.75 px ink lines at 1080p, generally on twos,
+   Did your eyes just try to escape? Eye contact can make thinking   selective holds and smears. Keep #F8CC00 reserved for the Episode 01 shoes; do not use it here.
+   harder.                                                           Re-stage for 1080 × 1920 with safe zones, not a center crop. Use BDR source cards and cream research
+                                                                     accents.
+   Across five experiments, people looked away more often as         RESEARCH GUARDRAILS
+   questions got harder. In some of those tests, looking away even   The arithmetic question is a playful thought exercise, not a controlled replication. The 1998 paper
+   improved their performance.                                       reports five experiments linking gaze aversion to task difficulty and performance. The 2016 experiment
+                                                                     used videos of direct/averted gaze during verb generation; the slowdown appeared only with high
+   In a 2016 study, direct gaze slowed people down, but only         retrieval and selection demands. Eye movements alone do not establish someone’s motives. The inner
+   when finding and choosing the right word were both difficult.     office is a metaphor.
+                                                                     ON-SCREEN SOURCE CARDS / PRIMARY REFERENCES
+   That looking away is called gaze aversion. It can help reduce
+                                                                     [1] Glenberg, A. M., Schroeder, J. L., & Robertson, D. A. (1998). Averting the gaze disengages the environment and
+   distractions.
+                                                                     facilitates remembering. Memory & Cognition, 26, 651–658.
+                                                                     https://doi.org/10.3758/BF03211385
+   So the next time someone looks away while answering you,
+   don’t assume they’re nervous, lying, or bored.                    [2] Kajimura, S., & Nomura, M. (2016). When we cannot speak: Eye contact disrupts resources available to
+                                                                     cognitive control processes during verb generation. Cognition, 157, 352–357.
+   Sometimes, they’re just thinking.                                 https://doi.org/10.1016/j.cognition.2016.10.002
+
+
+
+
+SHORT 03 / LOCKED REVISION / 06 DEC 2026                                                                                                                                        02 / 02
+
