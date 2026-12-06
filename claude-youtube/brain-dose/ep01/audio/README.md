@@ -266,3 +266,103 @@ The settle is 2 dB clear.
 
 earshot hears the evenly spaced steps as "a clock ticking", over the narrator in the museum and over the pizzicato in
 the wardrobe.
+
+## The whole episode: music, foley and mix
+
+`tools/mix_ep01_full.py` mixes acts 1-5 on the picture's clock: 11154 frames = 464.75 s. The clock comes from
+`design/acts.json` and the locked cue sheets `design/cues_act1-5.json` (Look, Look B). Every cue is placed on its sheet's
+frame number by id, so a re-exported sheet moves its sounds with it. The mixer prints STALE CLOCK if a sheet's frames
+or its vo.wav length disagree with `acts.json` and `vo/vo.wav`. Act 1 is the pilot's own plan, `mix_plan.json`, as it
+stands; the picture now cuts from the lid snap straight into section 3, and E2's last chord fades over the first second
+of act 2. Acts 2-5 are `mix_plan_ep01.json`. Everything else is the pilot mixer's model, unchanged:
+- the voice chain;
+- effect classes against the voice's loudness;
+- the limiter governor;
+- the music ride 15 LU under the voice and 3 dB up in pauses;
+- the true-peak master and the AAC loop.
+
+### Music (Lyria 3.5: 7 of the 8 authorised requests; R6 unspent)
+
+R1-R5 all passed `score_check` except in a few 2.5 s windows where its voice labels or forced choice wavered. Only the
+passing windows are used:
+- R2: 0-45 s;
+- R3: all except 27.5-30 s;
+- R4: 7.5-20 s and from 30 s;
+- R5: 0-20 s and from 30 s.
+
+So no retake was needed. Each piece is cut on bar attacks (librosa beats, the downbeat phase with the strongest low
+band) and placed by one anchor bar on a picture cue. The spans are in `mix_report_ep01.json` (`music_pieces`) and
+`score/sources.json` (`mix`).
+
+| Episode | Take (s) | Where | How |
+|---|---|---|---|
+| 0:47.6-1:42.0 | R1 0-29.8 + 37.6-62.2 | sections 3-4, the dinners | from the cut out of act 1; bars 11-13 cut (chroma 0.97) so that bar 21 lands on the fold (1:35.67); out under "Jonah Berger" |
+| 1:40.8-2:13.0 | R2 0-32.3 | sections 5-6, the study | comes in on "Berger"; bar 13 on the cushion swelling into the spiral |
+| 2:13.3-2:26.8 | (effects) | the spiral | earshot pizzicato notes in R2's C minor: G, C, E flat, G on the four landings, then 23 notes, one every 3 drawings, climbing in three-note steps to D |
+| 2:27.6-2:31.5 | E1 0-3.9 | section 7, the wing | the museum theme again, its first downbeat on the pull back; cut dead on the drill's attack (the switch gag once more); the build is dry |
+| 2:55.9-3:23.4 | R3 0-27.5 | sections 8-9, the café | the café's own music: low-passed at 5 kHz, a small room, 4 dB down, under the café murmur; it leaves with the café |
+| 3:26.7-4:11.2 | R2 0-44.5 | sections 9-10, the sample and the bars | bar 5 on the push across to the bars; ducked 12 dB from 0.12 s before each café bell to 1.6 s after (31 % on "ten", 6 % on "only two") |
+| 4:11.3-4:29.7 | R3 32.1-50.6 | section 11, the calendar | full range from the page flip; out as the Saturday column becomes a floor; the shoves and dings are dry |
+| 5:01.4-5:08.8 | R4 8.2-15.6 | section 12, the cloud | a downbeat on the cut to the cloud |
+| 5:08.9-5:48.1 | R2 2.4-41.6 | section 13, resource slack | bars 1-17 fill the match to the calendars and the cut back to the cloud almost exactly (39.24 s of music for 39.25 s) |
+| 5:48.1-6:07.8 | R4 30.9-50.7 | section 14, the cloud | cut dead on the cut to the deadpan close (frame 8828); then 1.5 s of silence, the one teacup clink at frame 8882, and the page whoosh peaking on the cut to TODAY (8904) |
+| 6:20.6-6:31.6 | E1 0-11.0 | sections 15-16 | the opening theme comes in on the museum plan through a wall (1.2 kHz low-pass, 8 dB down); in full on the act 5 cut; from the pull out it opens into a 3 s hall and thins away over 4 s |
+| 6:32.3-7:04.2 | R5 0-12.3 + 41.4-61.0 | sections 16-17, the hall | the sparse minuet; bars 1-4 spliced to bar 17 (chroma 0.98), which also drops both flagged windows; its open final chord lands on the hold on the shoes (7:01.33) and is gone by the match cut to the bedroom; held 2 dB under the pause level, so it never swells |
+| 7:41.75-7:44.75 | E2 56.8-59.8 | section 19 | the one soft closing note: the chord that closed the pilot, on the wordmark, ringing to the last frame |
+
+Section 18 and the lacing have no music.
+
+### Foley and ambiences
+
+There are 371 placed sounds: 50 in act 1 (the pilot's) and 321 in acts 2-5. For the episode the library (`tools/foley_ep01.py`)
+adds 62 earshot effect designs, 3 ambiences and the spiral's 10 plucked notes. Each effect and ambience was ranked
+against wrong answers (`gen/rank.json`), and the picks are listed with their reasons in `sfx/plan.json`. Some sounds read as something else in the ranking and are kept small:
+- the stamps read as a drum;
+- the icing reads as mud;
+- the lid and the tissue read as a crisp packet.
+
+The punch-like thuds were dropped: the stack falls on paper slaps and pats.
+
+Pilot sounds return in the episode:
+- the heels, for the guard and the far-off steps in the hall;
+- the box, bounce and settle, for the lid snap in section 17 and the shoebox;
+- the cards, for OPEN TONIGHT and SAVE IT;
+- the fold, loom and zip, for the diagrams and calendars;
+- the socks, for section 18. Beds, each in LU against the voice:
+
+| Bed | LU | Span |
+|---|---|---|
+| dinner room | −36 | rises under the tilt onto the table; out with the fold |
+| museum hush | −30 | the wing, sections 7-8 |
+| café murmur | −32 | sections 8-9 |
+| bedroom tone | −40 | Sam at home, section 12 |
+| hush | −31 | the gallery |
+| hush, darker | −27 | the hall, low-passed at 3.5 kHz; cut on the match to the bedroom |
+| bedroom tone | −38 | section 18 |
+| street | −30 | 4 s; cut on the picture's cuts |
+| hush | −30 | the pedestal; out under the wordmark |
+
+Steps are on the contact drawings of each walk: every 4 drawings, 1/3 s. They cover the workers, the guard, the sock
+steps, the carry, the exit and the street; the scuff is on its own drawing. The ticks fall one per drawing, or one
+every 2 drawings, as each sheet says. Every effect aligned on its attack has that attack inside its cue frame.
+
+### Mix (`mix_report_ep01.json`)
+
+- Loudness: −14.0 LUFS integrated (ffmpeg −14.0), LRA 4.2 LU.
+- By act: −14.24, −13.82, −14.14, −13.82 and −14.38 LUFS.
+- True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.14 dBTP** decoded and
+  4x oversampled (ffmpeg −2.1). The first try passed.
+- Master limiter: at most 1.97 dB, at the pilot's proud click (46.33 s). It is over 1 dB for 129 ms in all.
+- The governor turns down one effect, the pilot's proud click (3.5 dB). No effect in acts 2-5 needed it, and none
+  hits its peak cap.
+- The music sits a median 16.0 LU under the voice while he speaks (11.7-22.1 LU from the 10th to the 90th
+  percentile); by act the medians run 15.0-16.7 LU.
+- Mono loudness −14.0; left–right correlation 0.993.
+- Effects in acts 2-5 stand a median 10 dB clear of the rest of the mix in their strongest third-octave band. 78 % are
+  clear (> 0 dB). The 11 % under −6 dB are under words. Most are texture: the tick runs, the first worker steps, the
+  far-off hall steps, the pea. Also under −6 dB: two paper stamps, two of the climbing plucks and the first sock step.
+- The bells are 34 and 49 dB clear at 10 kHz.
+- Files:
+  - `ep01_full_mix.flac`: the master, 70 MB, for git;
+  - `stems/ep01_full_{vo,music,fx,bed}.flac`: 14-44 MB each, and they sum to the mix;
+  - `ep01_full_mix.wav`: 134 MB, gitignored.
