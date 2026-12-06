@@ -105,7 +105,7 @@
     "class": "hero",
     "x": "fadeHand",
     "why": "Dex's hand drains to outline on 'Mostly.'",
-    "trim_db": 1
+    "trim_db": -1
    },
    {
     "at": "fadeLegs",
@@ -265,19 +265,25 @@
     "why": "the same table a moment later, so the right side keeps eating"
    },
    {
-    "at": "studyDishServe",
+    "at": [
+     "studyDishServe",
+     0.0833
+    ],
     "sound": "clink_3",
     "class": "small",
     "x": "studyDishServe",
-    "why": "a fork into the shared dish (right)"
+    "why": "a fork into the shared dish (right): on contact, the drawing after the key (frame 702)"
    },
    {
-    "at": "studyDishHome",
+    "at": [
+     "studyDishHome",
+     0.0833
+    ],
     "sound": "clink_1",
     "class": "small",
     "x": "studyDishServe",
     "trim_db": -3,
-    "why": "the potato comes home (right)"
+    "why": "the potato comes home (right): on the plate, the drawing after the key (frame 714)"
    },
    {
     "at": "studyPhoneBuzz",
