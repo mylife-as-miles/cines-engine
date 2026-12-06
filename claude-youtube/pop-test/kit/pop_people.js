@@ -948,14 +948,14 @@
       aF: am(.02, .90, 'relax', -1, 10), fr: 3 }),                                                                // sinks back: anticipation
     X(SAM0, { turn: .5, root: [.05, -.955], lean: 8, bend: 4, tst: 1.03, head: { tilt: 14, dx: .05 }, lB: lg(-.32, 0, 10), lF: lg(.26, 0, -2),
       aF: am(.56, .44, 'open', -1, -12, 'front', { lead: .3, up: .15 }), aB: am(-.20, .84, 'relax', 1, 20), fr: 2 }),     // the shoulder goes first
-    X(SAM0, X(RCH, { root: [.10, -.96], lean: 15, bend: 9, tst: 1.09, head: { tilt: 18, dx: .07 }, lB: lg(-.40, -.03, 30), lF: lg(.32, 0, -6),
-      aF: am(.90, .20, 'open', -1, -8, 'front', { lead: .55, up: .3, st: .14, hk: 1.15, splay: 1.35, fing: 1.12 }), fr: 2 })),
-    X(SAM0, X(RCH, { root: [.13, -.97], lean: 19, bend: 13, tst: 1.14, head: { tilt: 20, dx: .08 }, lB: lg(-.46, -.07, 50), lF: lg(.34, 0, -6),
-      aF: am(1.0, .14, 'open', -1, -6, 'front', { lead: .7, up: .4, st: .22, hk: 1.3, splay: 1.7, fing: 1.25 }), aB: am(-.46, .54, 'open', 1, 52, 'back'), fr: 1 })),   // extreme
-    X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 19, dx: .08 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
-      aF: am(.97, .16, 'open', -1, -6, 'front', { lead: .62, up: .35, st: .18, hk: 1.25, splay: 1.5, fing: 1.2 }), fr: 6, settle: 1 })),   // a hand short: hold
-    X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 20, dx: .08 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
-      aF: am(.96, .17, 'palm', -1, -2, 'front', { lead: .6, up: .33, st: .17, hk: 1.22, splay: 1.25, fing: 1.12 }), fr: 6, settle: 1 }))] };   // the fingers hover
+    X(SAM0, X(RCH, { root: [.10, -.96], lean: 15, bend: 9, tst: 1.09, head: { tilt: 11, dx: .08 }, lB: lg(-.40, -.03, 30), lF: lg(.32, 0, -6),
+      aF: am(.90, .20, 'open', -1, -8, 'front', { lead: .55, up: .14, st: .14, hk: 1.15, splay: 1.35, fing: 1.12 }), fr: 2 })),
+    X(SAM0, X(RCH, { root: [.13, -.97], lean: 19, bend: 13, tst: 1.14, head: { tilt: 8, dx: .10 }, lB: lg(-.46, -.07, 50), lF: lg(.34, 0, -6),
+      aF: am(1.0, .14, 'open', -1, -6, 'front', { lead: .7, up: .18, st: .22, hk: 1.3, splay: 1.7, fing: 1.25 }), aB: am(-.46, .54, 'open', 1, 52, 'back'), fr: 1 })),   // extreme
+    X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 9, dx: .10 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
+      aF: am(.97, .16, 'open', -1, -6, 'front', { lead: .62, up: .16, st: .18, hk: 1.25, splay: 1.5, fing: 1.2 }), fr: 6, settle: 1 })),   // a hand short: hold
+    X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 11, dx: .10 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
+      aF: am(.96, .17, 'palm', -1, -2, 'front', { lead: .6, up: .15, st: .17, hk: 1.22, splay: 1.25, fing: 1.12 }), fr: 6, settle: 1 }))] };   // the fingers hover
   // the snap retreat, on 1s: two smear drawings (multiples, then a brush trail) carry the arm back along its arc to the
   // hip; the body recoils past rest, overshoots forward, settles guilty. Pure recoil: nothing comes up to the chin.
   V2.retreat_v2 = { loop: false, follow: true, after: 'reach_v2', hero: 2, keys: [

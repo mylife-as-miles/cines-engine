@@ -1,0 +1,8 @@
+{
+ "id": "E1",
+ "role": "museum",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. Pretentious, self-important chamber music for the opening of a deadpan animated essay set in a very serious, hushed museum gallery: a string quartet with harpsichord continuo playing a stately Baroque-style minuet, far too grand for the ordinary objects on display. 76 BPM in 3/4, in D major. A measured harpsichord continuo; a poised first violin with small trills and turns; second violin and viola in neat parallel thirds; a cello on the bass line. Precise, ornamented and a little pompous, but quiet and even in level so a calm spoken narration sits clearly on top: no build, no crescendo, no drop, no percussion. It starts at once on the downbeat with the full ensemble, no fade-in, and keeps the same stately feel for about forty seconds. A dry, close chamber recording in a small hall. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]"
+}
