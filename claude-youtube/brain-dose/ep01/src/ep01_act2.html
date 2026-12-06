@@ -383,7 +383,7 @@ const Z6 = { z: 2.1, cx: PB.x, cy: PB.y - 90 }, Z6E = { z: Z6.z * (1 + DRIFT.z),
 const toScreen6 = (x, y) => ({ x: 960 + (x - Z6E.cx) * Z6E.z, y: 540 + (y - Z6E.cy) * Z6E.z });
 // v2 (retention): the long board's one character beat. As the caption lands, the guard (the keeper of saved things)
 // walks in at the bottom right, under everything, stops and fixes his kepi at it, proud; the push leaves him behind.
-const G6 = { x: 1790, y: 1105, s: 0.62, from: 2020 };
+const G6 = { x: 1750, y: 1075, s: 0.68, from: 2040 };
 G6.v = 560 / S * G6.s;   // 2I's walk speed, at this scale
 T.g6In = C5abs.caption + 8 / 12;
 T.g6Stop = T.g6In + Math.ceil((G6.from - G6.x) / G6.v * 12 - 1e-6) / 12;

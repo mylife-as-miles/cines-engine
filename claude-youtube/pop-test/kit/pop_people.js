@@ -110,7 +110,8 @@
        the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
        place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
        push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below;
-       §19 the v2 fix round: Sam's look_up_v2, fixes to phone_v2 4, wedged_v2 9-13, think_v2 6-20, shoe_on_v3 5). New exprs: longing guilty polite hopeful calm serene
+       §19 the v2 fix round: Sam's look_up_v2, fixes to phone_v2 4, wedged_v2 9-13, think_v2 6-20, shoe_on_v3 5; the
+       guard's polish_v2, polish_rub_v2; head.flip). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -559,6 +560,21 @@
                    Act 1 frames touched: 488-575 (21-22 change by follow-through only); 0-487 the same pixels.
    4 shoe_on_v3 5 (the stomp, act 1 frames 748-749): pair '' (was 'B'). The newly shod foot stamped down in front of
                    the waiting shoe; the floor pair now goes one drawing earlier (B is half on at 6, as before).
+   5 polish_v2 (NEW, the guard; act 3C, Look): the café's attendant polishes the 6% bell for customers who don't come.
+                   16 drawings on 2s: 0-12 and 15 fr 1 (2 frames each), 13 fr 4 (8), 14 fr 3 (6) = 42 frames, loop. 0-3 one circle of the near glove on the dome (it goes round about (1397, 671),
+                   radius ~9 px, at the mark below), three times (0-11), the far glove steadying it; 12 the head comes round
+                   (the front smear), 13 a hopeful glance off behind him, toward camera right (head.flip, held 8 frames),
+                   14 no one ('wistful', 6), 15 back round (smear), and 0 again. Wordless, no props: the glove is the cloth.
+                   Staging it was built for: (1492, 770), facing -1, scale EP.S x .75 (.6975, ~208 px tall); the bell
+                   POPW.counterBell(1385, 700, .8). At EP.S x .62 the dome is at his shoulder and he has to reach up and out:
+                   use .75. His front edge stays right of x 1452 (the bell's base ends at 1434.5) and nothing reaches left of
+                   the dome. The keys carry their own aim points (ap = aimF (1400, 668), aimB (1372, 676) at that mark), so
+                   the call needs no aims; opts.aimF / aimB move the gloves. info.handF / handB at 0: (1388.6, 678.6) /
+                   (1409.3, 669.4) (the far glove stops at its reach). polish_rub_v2 = drawings 0-3 alone (loop, 8 frames),
+                   to space the glances out (play it between runs of polish_v2).
+                   NEW for any pose: head.flip true = the profile head mirrored about the neck, a look back over the near
+                   shoulder (head.tilt keeps its sense, + = chin down; head.fx shifts it along the new look, head heights).
+                   Old keys have no flip: the same pixels.
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -2033,6 +2049,28 @@
       aF: am(.01, .95, 'relax', -1, -1, 'front'), aB: am(-.08, .95, 'relax', -1, 5, 'back'), fr: 3 }),                             // 5 a breath in
     LUK({ root: [-.008, -.981], lean: -4, head: { tilt: -31, dx: .005 }, shrug: .03, expr: 'blank',
       aF: am(.01, .95, 'relax', -1, -1, 'front'), aB: am(-.08, .95, 'relax', -1, 5, 'back'), fr: 12, settle: 1 })] };             // 6 out: small under it (held)
+  // polish_v2 (Ep01 §19, act 3C, Look): the guard, the café's attendant, polishes the counter bell for customers who
+  // don't come. Facing -1 beside the bell; opts.aimF / aimB on the dome. The near glove rubs small circles (4 drawings
+  // a circle, on 2s), the far one steadies the dome; after the third circle a hopeful glance off behind him (head.flip:
+  // over the near shoulder, toward where customers would come from), then back to the bell. Loop.
+  // Built at Look's 3C mark: (1492, 770), scale EP.S x .75 (.6975), the bell POPW.counterBell(1385, 700, .8): the keys'
+  // own aim points (ap) are opts.aimF (1400, 668) and aimB (1372, 676) there, so the call needs no aims (the far glove
+  // stops at its reach, about (1410, 671)); pass opts.aimF / aimB to move the gloves (the wrists go there + ao, hand sizes).
+  const PAF = [131.9, -146.2], PAB = [172.0, -134.8];
+  const PLF = (o) => ({ at: 'aim', ap: PAF, ao: o, s: 'palm', b: -1, r: -28, z: 'front' });
+  const PLB = (o) => ({ at: 'aim', ap: PAB, ao: o, s: 'palm', b: -1, r: -36, z: 'back' });
+  const POL = (x2) => X(GD, X({ turn: .6, root: [0, -.95], lean: 10, bend: 4, arch: 0, ptilt: 2, tilt: 0, head: { tilt: 22, dx: .03 }, expr: 'calm',
+    lB: lg(-.10, 0, -6), lF: lg(.10, 0, 8), aB: PLB([-.55, .05]) }, x2));
+  const PCIR = [[.34, .04], [.04, -.30], [-.30, .0], [.0, .32]];   // the near glove's circle (ao offsets, hand sizes, about PC0)
+  const PC0 = [-.5, .1];
+  const PRUB = i => { const c = PCIR[i % 4], u = [.004, 0, -.004, 0][i % 4];
+    return POL({ root: [u, -.95 + (i % 2 ? .002 : 0)], aF: PLF([PC0[0] + c[0], PC0[1] + c[1]]), aB: PLB([-.55 + c[0] * .12, .05 + c[1] * .12]), fr: 1 }); };
+  V2.polish_v2 = { loop: true, follow: true, hero: 0, keys: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3].map(PRUB).concat([
+    POL({ root: [0, -.953], lean: 9, head: { tilt: 4, front: .5 }, expr: 'notice', aF: PLF(PC0), fr: 1 }),                                    // 12 the head comes round
+    POL({ root: [-.005, -.957], lean: 6, bend: 3, head: { tilt: -6, flip: true, fx: .04 }, expr: 'hopeful', aF: PLF(PC0), fr: 4 }),               // 13 anyone? (held)
+    POL({ root: [-.004, -.955], lean: 7, bend: 3, head: { tilt: 2, flip: true, fx: .04 }, expr: 'wistful', aF: PLF(PC0), fr: 3 }),                // 14 no one
+    POL({ root: [0, -.952], lean: 10, head: { tilt: 10, front: .5 }, expr: 'deadpan', aF: PLF(PC0), fr: 1 })]) };                               // 15 back to the bell
+  V2.polish_rub_v2 = { loop: true, follow: true, hero: 0, keys: [0, 1, 2, 3].map(PRUB) };   // the circles alone (= polish_v2 0-3)
   // ---- Ep01 §18 (Look B, act 5 G1/G2): Tuesday. Calm, no guilt. Staged in World's wardrobe master at scale 1 (box
   // 'closed' on the dresser, the pair inside at SHOE_SPOT (960, 606.9)), Sam facing -1 at EP01.SAM_SCALE .93, in socks.
   // tuesday_go_v2 plays at WA.mark (1520, 930) and ends with his root on the lid mark TG.M (1170, 930); lid_open_v2 and
@@ -2560,7 +2598,11 @@
     if (fv > .01) return drawHeadFront(P, g, ch, S, expr, o, fv < .99);
     const h = ch.head, base = S.headBase, ang = S.headAng;
     const f = ch.face || {}, hair = ch.hair || {}, acc = ch.acc || {}, hat = ch.hat;
-    g.save(); g.translate(base[0], base[1]); g.rotate(ang);
+    g.save(); g.translate(base[0], base[1]);
+    // Ep01 §19: head.flip, a glance back over the near shoulder: the profile head mirrored about the neck (its tilt kept:
+    // + = chin down for the way it now looks; head.fx shifts it, in head heights, along the new look)
+    const hfl = (S.p.head || {}).flip;
+    if (hfl) { const ht = ((S.p.head || {}).tilt || 0) * D2R; g.rotate(ang - 2 * ht); g.translate(-((S.p.head || {}).fx || 0) * h, 0); g.scale(-1, 1); } else g.rotate(ang);
     const H = pts => S_(pts, h);
     // hair behind the head
     P.set('hair');

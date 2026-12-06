@@ -58,6 +58,10 @@ const D12 = t => Math.floor(t * 12 + 1e-6);
 const dk = (t, t0) => D12(t) - D12(t0);
 const probeG = (() => Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d'))();
 const ramp = (t, t0, n, ease) => { const k = dk(t, t0); if (k < 0) return 0; if (k >= n) return 1; return (ease || smooth)((k + 1) / n); };
+// v2 (retention): the research boards are never quite still. A slow drift on 2s, at most 3% (about a point that keeps
+// every label inside the edge guard); the source cards are drawn screen-fixed outside it. Nothing new is drawn.
+const driftE = (t, a, b) => clamp((fl12(t) - a) / (b - a), 0, 1);
+function drift(g, z, px, py) { if (z !== 1) { g.translate(px, py); g.scale(z, z); g.translate(-px, -py); } }
 
 // ------------------------------------------------------------------ the timeline: every beat hangs on a word
 const T = { start: A.t0, end: A.t1 };
@@ -174,8 +178,15 @@ function shot3A(t, g) {
 }
 
 // ------------------------------------------------------------------ 3B: the sample; 3C: the bars
-function sampleAt(g, t) {
-  BDR.sample(g, null, { t: t - T.panelIn, cues: C9 });
+const SRC3B = { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'Experiment 4' };
+function sampleAt(g, t) {   // v2: the board drifts (3% from the slide-in to the push across); its source card stays put
+  g.save(); drift(g, 1 + 0.03 * driftE(t, T.panelIn + 6 / 12, T.bars), 960, 540);
+  sampleBoard(g, t);
+  g.restore();
+  BDR.sourceCard(g, 96, 54, Object.assign({}, SRC3B, { t: t - T.panelIn - C9.source }));
+}
+function sampleBoard(g, t) {
+  BDR.sample(g, null, { t: t - T.panelIn, cues: C9, source: false });
   // "They thought the longer deadline ...": the panel's prediction as a thought (an illustration, not a result): puffs
   // rise from the grid, then a bubble with a 2 MONTHS voucher; it pops away as the field experiment arrives
   if (t < T.think || t >= T.panelIn + C9.field + 2 / 12) return;
@@ -197,8 +208,32 @@ function thought(g, cx, cy, k, lw, vh) {   // lw: its line in local px (3 = as i
   BDR.stamp(g, '2 MONTHS', v.stamp.x + 4, v.stamp.y + 28, { size: 26, angle: 6, colour: BT.terracotta, seed: 4 });
   g.restore();
 }
-function barsAt(g, t, o) {
-  BDR.bars(g, null, { t: t - T.bars, cues: o && o.noSource ? Object.assign({}, C10, { source: 1e6 }) : C10, beats: B10 });
+const SRC3C = { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5' };
+// 3C, v2: the chart drifts 3% from the push across to the flip (3D's flip draws its last state); its source card stays
+// put (pulsing on the authors and on "published", as before) and so is exactly 3D's sourceStay
+const chartZ = t => 1 + 0.03 * driftE(t, T.bars + 6 / 12, T.flip - 1 / 12);
+function chartAt(g, t, o) {
+  g.save(); drift(g, chartZ(t), 1050, 500); barsAt(g, t); attendant(g, t); g.restore();
+  if (!(o && o.noSource)) {
+    let pulse = 1; B10.source.forEach(c => { const d = dk(t, T.bars + c); if (d >= 0 && d < 2) pulse = [1.05, 1.015][d]; });
+    BDR.sourceCard(g, 96, 54, Object.assign({}, SRC3C, { t: t - T.bars - C10.source, pulse }));
+  }
+}
+// 3C, v2: the one character beat on the long chart. After the second bell, the guard comes in as the café's attendant
+// and stands by the 6% bell, polishing it for customers who don't come (Characters polish_v2; look_up until it lands)
+const ATT = { x: 1505, y: 770, s: S * 0.62, from: 2010 };
+ATT.v = 560 / S * ATT.s;
+T.attIn = q12(w0(10, 'six percent')) - Math.ceil((ATT.from - ATT.x) / ATT.v * 12 - 1e-6) / 12;
+T.attAt = q12(w0(10, 'six percent'));
+function attendant(g, t) {
+  if (t < T.attIn) return;
+  const d = fl12(t) - T.attIn, polish = POPP.poses.includes('polish_v2');
+  const o = t < T.attAt ? { pose: 'walk', t: d, x: ATT.from - d * ATT.v }
+    : polish ? { pose: 'polish_v2', t: t - T.attAt, x: ATT.x } : { pose: 'look_up', t: t - T.attAt, x: ATT.x };
+  POPP.figure(g, 'guard', Object.assign({ y: ATT.y, scale: ATT.s, facing: -1 }, o));
+}
+function barsAt(g, t) {
+  BDR.bars(g, null, { t: t - T.bars, cues: Object.assign({}, C10, { source: 1e6 }), beats: B10 });
   for (const [td, i] of [[T.ding1, 0], [T.ding2, 1]]) if (t >= td) {   // World 10 counterBell {ring}: by each value as it lands
     const x = 640 + (1460 - 640) / 2 * (i + 0.5) + 130, y = i ? 700 : 520;
     POPW.counterBell(g, x, y, 0.8, { ring: dk(t, td) < 6 ? dk(t, td) / 6 + 1 / 12 : null, lw: 2.75 });
@@ -221,7 +256,7 @@ function shot3B(t, g) {
 function shot3C(t, g) {
   const k = ramp(t, T.bars, 6, smooth);
   if (k < 1) { g.save(); g.translate(-k * W, 0); sampleAt(g, t); g.restore(); }
-  g.save(); g.translate((1 - k) * W, 0); barsAt(g, t); g.restore();
+  g.save(); g.translate((1 - k) * W, 0); chartAt(g, t); g.restore();
 }
 
 // ------------------------------------------------------------------ 3D: the month (wordless); 3E: the Saturday floor
@@ -254,9 +289,13 @@ function appointment(g, x, y, w, h, t, o) {   // World appointmentBlock (x, y he
   if (o.voucher != null) { const vs = 0.36 * (w / 230); POPW.voucher(g, a.top.x, a.top.y - 99 * vs - (o.vhop || 0), vs, { rot: -0.08, fade: o.voucher, lw: 2 }); }   // World voucher {fade}: washes grey and away at expiry
   return a;
 }
+// v2: the month breathes: in 3% and back out by "Sam" (3E peels the column from the month as it was); the café block
+// rides with it; the source card stays put
+const monthZ = t => 1 + 0.03 * Math.sin(Math.PI * driftE(t, T.flipEnd, T.sam - 1 / 12));
 function shot3D(t, g) {
   // the chart page flips up about its top edge (a calendar page), the month underneath
   g.fillStyle = BT.cream; g.fillRect(0, 0, W, H);
+  g.save(); drift(g, monthZ(t), 960, 570);
   const R = monthAt(g, t);
   if (t >= T.cafeBlock) {   // the café appointment pops onto the first Saturday; shudders on "later"
     const c = R.cell(cafeBlockCell(t)), pop = [1.25, 0.92, 1][Math.min(2, dk(t, T.cafeBlock))], sh = t >= T.later && dk(t, T.later) < 6 ? (dk(t, T.later) % 2 ? 5 : -5) : 0;
@@ -266,10 +305,11 @@ function shot3D(t, g) {
     const w = (R.cw - 16) * pop, h = R.chh * 0.62 * pop;
     appointment(g, c.cx + R.cw / 2 - w / 2 + sh, c.cy + R.chh - h - 8 - hop + dip, w, h, t, { voucher: 0, vhop });
   }
+  g.restore();
   const u = clamp((fl12(t) - T.flip) / (T.flipEnd - T.flip), 0, 1);
   if (u < 1) {   // the bars page, hinged at the top: squashes up (cos) with a shade, then gone
     const c = Math.cos(u * Math.PI / 2);
-    g.save(); g.translate(0, 0); g.scale(1, Math.max(0.001, c)); barsAt(g, T.flip - 1 / 24, { noSource: true }); g.fillStyle = 'rgba(0,0,0,' + (0.3 * (1 - c)).toFixed(3) + ')'; g.fillRect(0, 0, W, H); g.restore();
+    g.save(); g.translate(0, 0); g.scale(1, Math.max(0.001, c)); chartAt(g, T.flip - 1 / 24, { noSource: true }); g.fillStyle = 'rgba(0,0,0,' + (0.3 * (1 - c)).toFixed(3) + ')'; g.fillRect(0, 0, W, H); g.restore();
     g.fillStyle = BT.forest; g.fillRect(0, H * c - 3, W, 6);
   }
   sourceStay(g, t);
@@ -433,6 +473,8 @@ function buildCues() {
   C.cue('bell.1', T.ding1, 'foley', 'café bell: 31% lands');
   C.cue('bars.bar2', T.bars + C10.bar2, 'sync', '"only two used it": the 2 MONTHS bar grows');
   C.cue('bell.2', T.ding2, 'foley', 'café bell: 6% lands');
+  C.cue('attendant.in', T.attIn, 'foley', 'after the bell: the guard walks in from the right as the café\'s attendant (small footsteps) ...');
+  C.cue('attendant.polish', T.attAt, 'foley', '... "six percent": he stands by the 6% bell and polishes it (a soft cloth squeak, looping) to the flip');
   B10.cat.forEach(([i, c]) => C.cue('bars.cat' + (i + 1), T.bars + c, 'sync', (i ? '2 MONTHS' : '3 WEEKS') + ' pops as it is named'));
   B10.value.forEach(([i, c]) => C.cue('bars.value' + (i + 1), T.bars + c, 'sync', (i ? '6%' : '31%') + ' pops as it is said'));
   C.cue('bars.settle', T.bars + B10.bar[0][1], 'foley', '"percent": the 31% bar settles (a small squash)');
