@@ -241,15 +241,14 @@ def cmd_check():
                 res = json.loads(out.stdout)
             except Exception:
                 print('earshot failed', lid, out.stderr[-400:]); continue
-            L[key + '_raw'] = res
-            items = res.get('results') or res.get('ranking') or res.get('files') or []
+            L[key + '_summary'] = res.get('summary')
+            items = res.get('results', [])
             for it in items:
                 f = os.path.relpath(it.get('path') or it.get('file'), ROOT)
                 for t in L['takes']:
                     if t['file'] == f:
-                        for k in ('score', 'share', 'z', 'prob', 'p'):
-                            if k in it:
-                                t[f'{key}_{k}'] = it[k]
+                        t[f'{key}_z'] = it.get('z'); t[f'{key}_verdict'] = it.get('verdict')
+                        t[f'{key}_like'] = it.get('sounds_most_like')
         print(lid, [(os.path.basename(t['file']), {k: v for k, v in t.items() if k.startswith(('rank_', 'glitch_'))}) for t in L['takes']], flush=True)
         json.dump(rep, open(os.path.join(VO, 'check.json'), 'w'), indent=1)
     pick(rep)
@@ -264,8 +263,8 @@ def pick(rep):
         best, bs = None, -1e9
         for n, t in enumerate(L['takes'], 1):
             s = -10.0 * t['word_errors']
-            s += 3.0 * float(t.get('rank_score', t.get('rank_share', 0)) or 0)
-            s -= 2.0 * float(t.get('glitch_score', t.get('glitch_share', 0)) or 0)
+            s += 1.0 * float(t.get('rank_z') or 0)
+            s -= 0.7 * float(t.get('glitch_z') or 0)
             if len(norm_words(L['text'])) > 3:
                 s -= 1.5 * abs(t['wps'] - 2.3)
             if t.get('f0_median'):

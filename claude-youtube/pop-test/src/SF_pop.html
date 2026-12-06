@@ -61,7 +61,11 @@ const M=(a,b)=>{const o=Object.assign({},a);for(const k in b)o[k]=isO(b[k])&&isO
 const lg=(x,y,a,b,x2)=>Object.assign({f:[x,y],a:a||0,b:b==null?1:b},x2);
 const am=(x,y,s,b,r,z,x2)=>Object.assign({h:[x,y],s:s||'relax',b:b==null?-1:b,r:r||0,z:z||'front'},x2);
 // draw one key drawing through the kit
-function pk(g,who,key,o){POPP._POSES.__sf={loop:true,hold:1,keys:[key]};return POPP.figure(g,cid(who),Object.assign({},o,{pose:'__sf',drawing:0,t:undefined}));}
+// POPP returns anchors in device px; map them back into the caller's user space (a camera may be applied)
+function userPts(g,info){const m=g.getTransform();if(m.isIdentity)return info;const inv=m.inverse(),o=Object.assign({},info);
+  for(const k in info){const v=info[k];if(Array.isArray(v)&&v.length===2&&typeof v[0]==='number'){const q=inv.transformPoint(new DOMPoint(v[0],v[1]));o[k]=[q.x,q.y];}}
+  return o;}
+function pk(g,who,key,o){POPP._POSES.__sf={loop:true,hold:1,keys:[key]};return userPts(g,POPP.figure(g,cid(who),Object.assign({},o,{pose:'__sf',drawing:0,t:undefined})));}
 const DUM=document.createElement('canvas').getContext('2d');
 const anc=(who,key,o)=>pk(DUM,who,key,{x:o.x,y:o.y,scale:o.scale,facing:o.facing});
 // solve a hand onto a canvas point (so the staging survives a redesigned rig)
@@ -145,7 +149,7 @@ const SETS={
     near:[40],bowl:[915,1],dessert:[-26,138],dog:968,props:true},
   duo:{name:'duo',ORDER:['mo','dex','rosa'],
     SEATS:{mo:{x:560,s:1.28,b:56},dex:{x:960,s:1.24,b:62},rosa:{x:1200,s:1.2,b:96}},
-    near:false,bowl:[1080,.62],dessert:[-24,122],dog:1112,props:false,pullDx:100,plateDx:-80},
+    near:false,bowl:[1080,.62],dessert:[-24,122],dog:1196,props:false,pullDx:100,plateDx:-80},
 };
 const DK=1.12, DXO=Math.round(960-960*DK), DYO=-32, PS=DK;
 let SET=SETS.wide, ORDER=SET.ORDER, SEATS=SET.SEATS;
@@ -196,6 +200,7 @@ const DEX_SPUD={A:1,B:0};
 const spudPos=(slot)=>{const Y=LAY();return [Y.plate.dex+[-28,6,38,-50,24][slot]*PS, Y.PY-14*PS-17*PS];};
 // Mo's tax arm, per drawing: where the fork's grip goes and how it is turned (rot 0 = tines up)
 function taxFork(d){
+  if(inW(d,TL.wiggle)){const Y=LAY(),T=Y.PY,PD=Y.plate.dex,w=(d>>1)%2;return {h:[PD-150+w*3,T-118-w*7],rot:2.25+w*.06};}
   if(TL.arm2!=null&&d>=TL.arm2&&d<=TL.arm2out){
     const Y=LAY(),T=Y.PY,S=SEATS.mo,tip=[Y.dessert1,T-16*PS];
     const at=(r,len)=>{const v=forkDir(r,len);return [tip[0]-v[0],tip[1]-v[1]];};
@@ -220,24 +225,31 @@ function taxFork(d){
 }
 
 // --- who does what, per drawing ---
+// idle clock: the ident runs its loops on d; the brain sample slows them 3x and freezes them in still windows
+function IDLE(d){if(!TL.still)return d;let n=0;for(let i=0;i<d;i++)if(!TL.still.some(w=>i>=w[0]&&i<w[1]))n++;return Math.floor(n/3);}
+const inW=(d,w)=>!!w&&d>=w[0]&&d<w[1];
 function lunchCast(d){
-  const Y=LAY(), T=Y.PY, P={}, PD=Y.plate.dex;
+  const Y=LAY(), T=Y.PY, P={}, PD=Y.plate.dex, I=IDLE(d);
   const turned=d>=TL.turn;
   const op=(n,fc)=>({x:SEATS[n].x,y:Y.FY,scale:SEATS[n].s,facing:fc});
   // Lena: chatting with Mo, hands busy
   if(SEATS.lena){ const S=SEATS.lena,o=op('lena',1);
-    const talk=(d>>2)%2, ex=turned?(d<TL.turn+3?'o':'grin'):(d>=TL.pop?'o':(talk?'grin':'happy'));
-    let k=seatK('lena',{expr:ex,head:{tilt:turned?-6:(talk?-4:2)},lean:turned?14:(talk?4:0)});
+    const ask=inW(d,TL.lenaAsk), gl=inW(d,TL.glanceEach)?1:inW(d-2*0,TL.glanceDex)?2:0;
+    const talk=TL.still?(I>>2)%2&&!gl&&!ask:(d>>2)%2;
+    let ex=turned?(d<TL.turn+3?'o':'grin'):(d>=TL.pop?'o':(talk?'grin':'happy'));
+    if(ask)ex='ask';else if(gl===1)ex='meh';else if(gl===2)ex='blank';
+    let k=seatK('lena',{expr:ex,head:{tilt:turned?-6:ask?-10:gl===2?6:(talk?-4:2),dx:ask?.08:0},lean:turned?14:ask?16:gl===2?8:(talk?4:0)});
     k=M(k,{aF:{s:talk&&!turned?'open':'grip'},aB:{s:'relax'}});
     k=hands('lena',k,o,talk&&!turned?[S.x+110,T-70]:[S.x+92,T-4],[S.x-40,T-2]);
     P.lena={key:k,o}; }
   // Mo: turned to Lena, chatting; his other arm collects the tax behind his back
-  { const S=SEATS.mo, fc=turned||d===TL.turnSmear?1:-1, o=op('mo',fc);
+  { const S=SEATS.mo, glD=inW(d,TL.glanceDex&&[TL.glanceDex[0]+2,TL.glanceDex[1]]), fc=turned||d===TL.turnSmear||glD?1:-1, o=op('mo',fc);
     let tB=[S.x+84,T-4], smearB=null, tF=[S.x-90,T-6];
-    const chew=d>=TL.chomp&&d<TL.pop?((d>>1)%2?'smug':'grin'):null;
+    const chew=d>=TL.chomp&&d<Math.min(TL.pop,TL.chewLen?TL.chomp+TL.chewLen:1e9)?((d>>1)%2?'smug':'grin'):null;
     const tx=fc===-1?taxFork(d):null;
     if(tx){tB=tx.h;if(tx.smear)smearB={limb:'aB',from:tx.smear};}
-    const ex=turned?(d<TL.turn+3?'o':'smile'):(d===TL.pop||d===TL.pop+1?'o':(chew||((d>>2)%2?'grin':'smile')));
+    let ex=turned?(d<TL.turn+3?'o':'smile'):(d===TL.pop||d===TL.pop+1?'o':(chew||(((TL.still?I:d)>>2)%2?'grin':'smile')));
+    if(glD)ex='blank';else if(inW(d,TL.glanceEach&&[TL.glanceEach[0]+2,TL.glanceEach[1]]))ex='meh';
     let k=seatK('mo',{expr:ex,head:{tilt:turned?-4:-2},lean:fc===-1&&d>=TL.reach&&d<TL.back?-8:0});
     if(fc===1){tF=[S.x+90,T-4];tB=[S.x-20,T-2];}
     k=M(k,{aF:{s:'grip'},aB:{s:'grip'}});k=hands('mo',k,o,tF,tB);
@@ -258,6 +270,7 @@ function lunchCast(d){
     if(d>=TL.fade2&&d<TL.pop)absent=['arms','hands','legs','shoes','hips'];
     if(d>=TL.fade3&&d<TL.pop)absent=true;
     let look=null;
+    if(TL.lookUp!=null&&d>=TL.lookUp&&d<TL.toss){head={tilt:-4};ex='o';}
     if(TL.look!=null&&d>=TL.look){look=d===TL.look?'smear':1;ex=d===TL.look+1?'o':(TL.arm2out!=null&&d>=TL.arm2out+4?'smile':'neutral');head={tilt:d===TL.look+1?-8:-2};}
     if(TL.pull!=null&&d>=TL.pull-1&&d<TL.pull+3){tF=[dessertX(d)-58*PS,T-16];sF='palm';}
     let k=seatK('dex',{expr:ex,head,lean:d>TL.drop&&d<TL.toss?8:0});if(sq)k.sq=sq;
@@ -277,9 +290,10 @@ function lunchCast(d){
     if(d===TL.push+1)k.smear=[{limb:'aF',from:[-.5,0]}];
     P.rosa={key:k,o}; }
   // Pip: eating with total commitment
-  if(SEATS.pip){ const S=SEATS.pip, fc=turned||d===TL.turnSmear?-1:1, o=op('pip',fc);
-    const bite=(d%6)<3&&!turned&&!(d>=TL.pop&&d<TL.turn);
-    const ex=turned?(d<TL.turn+3?'o':'smile'):(d>=TL.pop?'o':(bite?'o':'happy'));
+  if(SEATS.pip){ const gE=inW(d,TL.glanceEach&&[TL.glanceEach[0]+4,TL.glanceEach[1]]), gD=inW(d,TL.glanceDex&&[TL.glanceDex[0]+4,TL.glanceDex[1]]);
+    const S=SEATS.pip, fc=turned||d===TL.turnSmear||gE||gD?-1:1, o=op('pip',fc);
+    const bite=((TL.still?I:d)%6)<3&&!turned&&!(d>=TL.pop&&d<TL.turn)&&!gE&&!gD;
+    let ex=turned?(d<TL.turn+3?'o':'smile'):(d>=TL.pop?'o':(bite?'o':'happy'));if(gE)ex='meh';if(gD)ex='blank';
     let k=seatK('pip',{expr:ex,head:{tilt:bite?-6:4}});
     const tF=fc===1?(bite?[S.x+60,T-180]:[S.x+80,T-4]):[S.x-80,T-4];
     k=M(k,{aF:{s:'grip'}});k=hands('pip',k,o,tF,fc===1?[S.x-40,T-2]:[S.x+40,T-2]);
@@ -348,14 +362,15 @@ function lunchScene(g,f){
   // Dex, mouth only: the one part of him still in colour
   if(P.dex.mouthOnly){const a=P.dex.info,open=d===TL.mmhm[0]||d===TL.mmhm[1];
     const mx=a.face[0]+16,my=a.face[1]+28;g.beginPath();if(open)g.ellipse(mx,my,15,12,0,0,7);else g.ellipse(mx,my,18,6,0,0,7);g.fillStyle=COL.tomato;g.fill();wline(g,COL.black,LW);g.stroke();
-    if(d>=TL.mmhm[0]&&d<TL.toss)label(g,'mm-hm',mx-96,my+12,36,COL.white,'right');}
+    if(d>=TL.mmhm[0]&&d<Math.min(TL.toss,TL.mmhmHold?TL.mmhm[1]+TL.mmhmHold:1e9)){if(SET.name==='wide')label(g,'mm-hm',mx-96,my+12,36,COL.white,'right');else label(g,'mm-hm',mx-20,my+96,34,COL.white,'center');}}
   // the phone's arc into the bowl
   if(d>=TL.toss&&d<TL.bowl){const tr=[[SEATS.dex.x,T-150],[lerp(SEATS.dex.x,Y.bowl[0],.5),T-340],[Y.bowl[0]+50,T-250]][d-TL.toss];phoneAt(g,tr[0],tr[1],.62,(d-TL.toss)*2.1,d);
     POPW.fx.speedLines(g,tr[0]+40,tr[1]-40,120,80,0,{colour:'white',n:3,seed:80+d});}
   // head-turn whip lines
   if(d===TL.turnSmear)for(const n of ['lena','mo','pip'].filter(n=>P[n])){const h=P[n].info.face;POPW.fx.speedLines(g,h[0]-80,h[1]-60,160,90,0,{colour:'white',n:3,seed:90+n.length});}
+  if(P.lena&&inW(d,TL.lenaAsk)){const a=P.lena.info;bubble(g,a.head[0]+30,a.head[1]-30,'...',40,[a.head[0]+40,a.head[1]+10]);}
   // Rosa's question
-  if(d>=TL.ask&&d<TL.toss){const a=P.rosa.info;bubble(g,a.head[0]-230,Math.min(a.head[1]-70,392),'and you, Dex?',38,[a.head[0]-16,a.head[1]-8]);}
+  if(d>=TL.ask&&d<TL.toss){const a=SET.name==='wide'?P.rosa.info:anc('rosa',P.rosa.key,P.rosa.o);if(TL.askText)bubble(g,a.head[0]-150,Math.min(a.head[1]-70,392),TL.askText,64,[a.head[0]-16,a.head[1]-8]);else bubble(g,a.head[0]-230,Math.min(a.head[1]-70,392),'and you, Dex?',38,[a.head[0]-16,a.head[1]-8]);}
   return P;
 }
 function dogMouth(){if(!SET._dm){const Y=LAY();const inf=POPP.figure(DUM,'biscuit',{x:Y.dog[0],y:Y.dog[1],scale:.82,pose:'beg',t:0});SET._dm=[inf.face[0]+22,inf.face[1]+20];}return SET._dm;}
@@ -363,7 +378,7 @@ function dogUnder(g,d){
   const Y=LAY();let pose='sit',y=Y.dog[1],t=d/12,ex;
   if(d>=TL.lift&&d<TL.snap)pose='beg';
   if(d===TL.snap){pose='jump';y-=30;ex='shout';}
-  const inf=POPP.figure(g,'biscuit',{x:Y.dog[0],y,scale:.82,pose,t,expr:ex});
+  const inf=userPts(g,POPP.figure(g,'biscuit',{x:Y.dog[0],y,scale:.82,pose,t,expr:ex}));
   if(d>=TL.snap)spud(g,inf.face[0]+22,inf.face[1]+14,.8,.3,11);
   return inf;
 }
@@ -422,7 +437,7 @@ function sf3(g){
   const kF=sitKey('mo',{lean:-16,aF:am(.24,.06,'phone',-1,-50,'front',{tt:.5}),aB:am(.20,.28,'relax',1,10),head:{tilt:24},expr:'blank'});
   const inf=pk(g,'mo',kF,{x:1240,y:FY,scale:sF,facing:-1,seat:FY-seat-16});
   g.restore();
-  const hp=inf.handF;
+  const hp=[980+(inf.handF[0]-980)*1.22,1045+(inf.handF[1]-1045)*1.22]; // back to device px (the set is zoomed 1.22x)
   bubble(g,hp[0]-400,hp[1]-120,'omw!! 5 mins',38,[hp[0]-30,hp[1]-52]);
   label(g,'saved you a seat',110,140,40,COL.black);
 }
@@ -433,7 +448,7 @@ function sf3(g){
 function ident(g,t){const f=Math.floor(t*FPS+1e-6);if(f<TL.cut)lunchScene(g,f);else titleScene(g,f);}
 function dinTest(g,t){const Q=new URLSearchParams(location.search);const k=+(Q.get('k')||1),y=+(Q.get('y')||0),x=+(Q.get('x')||0);const P=POPW.dining(g,{t,scale:k,x,y,cloth:Q.get('cloth')||undefined});P.front();window.__din=P;}
 // the Short's camera on the duo staging (scene units -> 1080x1920)
-const SHORT_CAM={k:2.0,X0:800,Y0:130};
+const SHORT_CAM={k:2.0,X0:770,Y0:130};
 function withSet(st,clock,fn){const s0=SET,t0=TL;useSet(st);TL=clock;try{return fn();}finally{useSet(s0);TL=t0;}}
 function shortScene(g,t){
   const f=Math.floor(t*FPS+1e-6),c=SHORT_CAM;
