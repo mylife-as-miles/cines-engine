@@ -38,9 +38,10 @@
     },
     {
       "id": "B07",
-      "text": "Then Grandma asks a question that mm-hmm can't answer.",
+      "text": "Then Grandma asks a question Dex can't answer.",
       "style": "warmer, slowing",
-      "beat": "Rosa leans in with a '?' bubble. Dex looks up and drops the phone face down into the fruit bowl."
+      "beat": "Rosa leans in with a '?' bubble. Dex looks up and drops the phone face down into the fruit bowl.",
+      "note": "Round 4: was \"…a question that mm-hmm can't answer\" (mm-hmm standing in for Dex). It played as a TTS stumble, and it left Dex unnamed until the last line. Dex's mm-hm is now his own murmur, not the narrator's."
     },
     {
       "id": "B08",
@@ -65,5 +66,9 @@
       "s": 1.4,
       "for": "the pop: colour snaps back into Dex in one squash-and-stretch drawing with a burst of white lines; the whole family turns their heads at once, on the beat"
     }
-  ]
+  ],
+  "round4": {
+    "opening_gaps": "trim the pauses in B01 and between B01 and B02 by about 25-30%, so 'Mostly.' lands around 3.2-3.5 s and the dissolve starts on it",
+    "study_cutaway": "B05-B06: one overhead cutaway showing the experiment (phones on the table vs put away)"
+  }
 }
