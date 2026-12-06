@@ -3335,8 +3335,8 @@
     TDK({ fr: 3 }), TDK({ head: { up: .5, y: -22 }, sh: [0, 2], fr: 2 }), TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'deadpan', fr: 12 }),
     TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'calm', fr: 1 }), TDK({ head: { up: 1, y: -18 }, sh: [0, 3], expr: 'deadpan', fr: 12 })] };
   TDP.td_wave = { loop: true, keys: [                                                                                          // a small wave, right hand
-    TDK({ R: { h: [70, -96], lift: .6, s: 'open', r: -10, splay: 1.3 }, head: { y: -23 }, fr: 2 }),
-    TDK({ R: { h: [74, -98], lift: .62, s: 'open', r: 14, splay: 1.3 }, head: { y: -23 }, fr: 2 })] };
+    TDK({ R: { h: [70, -96], lift: .6, s: 'open', r: -10, splay: 1.3, palm: 1 }, head: { y: -23 }, fr: 2 }),
+    TDK({ R: { h: [74, -98], lift: .62, s: 'open', r: 14, splay: 1.3, palm: 1 }, head: { y: -23 }, fr: 2 })] };
   TDP.td_pea_push = { loop: false, hero: 2, keys: [                                                                            // the fork nudges a pea across the plate
     TDK({ L: { h: [-66, -76], fd: 30 }, head: { y: -27, x: -2 }, fr: 2 }),
     TDK({ L: { h: [-58, -80], fd: 36 }, head: { y: -28, x: -3, turn: -4 }, fr: 2 }),
@@ -3394,7 +3394,7 @@
         if (typeof o.glass === 'function') { P.flush(); g.save(); g.setTransform(M0); o.glass(g, info.glass); g.restore(); }
       }
       P.set('hand' + side, false, true);
-      drawHand(P, g, skinC, H, wr, ang, q.s || 'relax', { flip: side === 'R', splay: q.splay, fl: q.fing });
+      tdHand(P, skinC, wr, ang, H, q.s || 'relax', -sg, q);
       info.hands[side] = tp(add(wr, rot2([.42 * H, 0], ang))); info['wrist' + side] = tp(wr);
     };
     const low = ['L', 'R'].filter(sd => (p[sd].lift || 0) < .35), high = ['L', 'R'].filter(sd => (p[sd].lift || 0) >= .35);
@@ -3419,7 +3419,7 @@
       P.shape([ell(0, 3, 27, 30, 0)], hair, 0);
       for (const sx of [-1, -.4, .4, 1]) P.line(curve([[sx * 17, -21], [sx * 13, -6], [sx * 6, 6]]), .8, td.hairHi || shade(hair, .25));
       P.shape([ell(0, 8, 13.5, 13, 0)], hair, 1);
-      P.line(curve([[-6, 4], [2, 1], [7, 8], [1, 14], [-5, 10]]), .8, td.hairHi || shade(hair, .25));
+      for (const [y0, y1] of [[3, 1], [10, 8], [16, 15]]) P.line(curve([[-11, y0 + 1], [-1, y0 - 2], [10, y1 + 1]]), .7, td.hairHi || shade(hair, .25));   // the wound strands
       P.hl(curve([[-14, -14], [-8, -20], [2, -22]]), 1.1, 'rgba(255,255,255,.35)');
     } else {
       // the face tips up to camera: the side rig's front head (her own face), chin toward the table (-y)
@@ -3441,6 +3441,32 @@
     return info;
   }
   const rot2 = (v, a) => a ? rot(v, a) : v;
+  // a hand seen from above, palm down: origin = the wrist, ang = the hand's direction, ts = the thumb's side (+1 = the
+  // left of the direction of travel on screen). relax (fingers out, a little curled), grip (a fist, knuckle bumps; the
+  // fork or the glass sits in it), open (fingers spread, the wave; q.palm shows the palm side)
+  function tdHand(P, col, wr, ang, H, shape, ts, q) {
+    q = q || {};
+    const u = [Math.cos(ang), Math.sin(ang)], n = [-u[1] * ts, u[0] * ts];
+    const at = (a, b) => add(wr, add(mul(u, a * H), mul(n, b * H)));
+    const grip = shape === 'grip', open = shape === 'open', sp = q.splay || 1;
+    const palm = blob([at(-.04, .15), at(.20, .20), at(.44, .19), at(.53, .08), at(.53, -.06), at(.46, -.19), at(.20, -.18), at(-.04, -.14)]);
+    const F = [[.14, .35, .10], [.045, .38, .03], [-.05, .35, -.04], [-.14, .28, -.11]];   // [v at the knuckle, length, splay]
+    const paths = [palm], seps = [];
+    F.forEach(([v, L, a], i) => {
+      const b = at(.47, v), r = .052 - .004 * i;
+      if (grip) { paths.push(capsule(b, at(.57, v * 1.02), r * H, r * H * .95)); if (i) seps.push(seg(at(.50, v + .048), at(.58, v + .047))); return; }
+      const ln = open ? L * 1.15 : L * .85, aa = (open ? a * 2.6 * sp : a);
+      const d = [Math.cos(aa), Math.sin(aa)], tip = at(.47 + d[0] * ln, v + d[1] * ln);
+      paths.push(capsule(b, tip, r * H, (r - .006) * H));
+      if (i) seps.push(seg(at(.49, v + .048), at(.47 + d[0] * ln * .45, v + .048 + d[1] * ln * .45)));
+    });
+    const th = grip ? [at(.12, .17), at(.42, .21)] : open ? [at(.10, .17), at(.30, .45)] : [at(.12, .17), at(.36, .30)];
+    paths.push(capsule(th[0], th[1], .07 * H, .055 * H));
+    P.shape(paths, col, 1);
+    if (open && q.palm) P.shape([blob([at(.06, .10), at(.40, .13), at(.42, -.13), at(.08, -.10)])], shade(col, .12), 0);
+    for (const sp2 of seps) P.line(sp2, .6, shade(col, -.3));
+    if (grip) P.line(curve([at(.40, .16), at(.47, .02), at(.44, -.16)]), .55, shade(col, -.25));   // the knuckle row
+  }
 
   function drawings(pose, who) { const ch = who ? (typeof who === 'string' ? CAST[who] : who) : null; if (TDP[pose]) return TDP[pose].keys.length; const d = (ch && ch.dog ? DOGPOSES : POSES)[pose]; return d ? d.keys.length : 0; }
   function variant(id, changes) { return merge(CAST[id], changes); }

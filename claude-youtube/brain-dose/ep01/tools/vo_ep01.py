@@ -307,7 +307,7 @@ EP_HOLD = {              # after this line: (gap, why). The script's holds, and 
     'P3_5': (1.50, 'script hold: the choice OPEN TONIGHT / SAVE IT sways, 1.5 s, music and the dinner go on'),
     'P4_4': (1.50, 'script hold: the second choice, 1.5 s, glass clinks'),
     'P6_4': (1.20, 'the spiral match-cuts to Sam\'s shoes'),
-    'P7_1': (3.00, 'after "Not even the price.": the drill, the guard ushering the workers out, the NOT TODAY stamp; do not rush'),
+    'P7_1': (3.60, 'after "Not even the price." (Look asked 3.6 s): the guard ushers the workers out, a tiny wedding invitation slides in, the NOT TODAY stamp'),
     'P9_1': (1.80, 'script hold: the prediction, 1.5-2 s, the fork and the café'),
     'P10_1': (0.90, 'the first bar lands (3 weeks, 31%)'),
     'P10_2': (1.20, 'the second bar lands (2 months, 6%) with the café bell'),

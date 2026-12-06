@@ -27,9 +27,12 @@
  *
  * EXPERIMENT BUILDERS  BDR.<name>(g, box, opts)   box = {x, y, w, h} (default the 1920×1080 frame)
  *   choice      {left, right, tag, t, cues, bg, scene(g, side, t)}    two choices that sway, IMAGINED SCENARIO
- *   conditions  {left, right, kicker, caption, same, source, t, cues} two conditions; one bracket over both
+ *   conditions  {left, right, kicker, caption, same, source, t, cues (earlierR: the right half's earlier slot, default
+ *               = earlier)} two conditions; one bracket over both
  *               later cards (SAME LATER OCCASION); no numbers
- *   loop        {steps[], term, source, t, cues, turns, token}        spiral staircase: one landing per step
+ *   loop        {steps[], term, kicker (false = none), source, t, cues, turns, token(g, x, y, t, {landing, step, more,
+ *               scroll}), under(g, t) (drawn on the background, under the stair), more (false = stop at the last
+ *               landing), moreEvery (3)}   spiral staircase: one landing per step; after cues.again it keeps climbing
  *   sample      {panel:{n, label}, field:{n, label, groups:[{n, label}]}, source, t, cues}  pictogram samples
  *   bars        {title, bars:[{label, k, n}], caveat, source, t, cues}  equal axis 0-100%, percent = k / n
  *   scale       {title, unit, min, max, mid, midLabel, items:[{label, v}], caption, source, t, cues}
@@ -384,7 +387,7 @@
         const ex = cx - 230, lx = cx + 170, by = 640;
         g.strokeStyle = T.forest; g.lineWidth = 3; g.globalAlpha = 0.6;
         g.beginPath(); g.moveTo(ex - 120, by + 4); g.lineTo(ex + 120, by + 4); g.moveTo(lx - 130, by + 4); g.lineTo(lx + 130, by + 4); g.stroke(); g.globalAlpha = 1;
-        if (t == null || on(t, c.earlier)) {
+        if (t == null || on(t, i === 0 ? c.earlier : (c.earlierR != null ? c.earlierR : c.earlier))) {
           if (i === 0) {
             bottle(g, ex, by, 0.95, { outline: true, line: T.forest });
             g.strokeStyle = T.terracotta; g.lineWidth = 7; g.lineCap = 'round';
@@ -429,8 +432,14 @@
     const n = steps.length, turns = o.turns || 1.75, cx = o.cx || 980, baseY = 990, R = 300, r = 46, ry = 0.3, rise = 640 / (turns * TAU);
     within(g, box, () => {
       g.fillStyle = o.bg || T.cream; g.fillRect(0, 0, W, H);
+      if (o.under) { g.save(); o.under(g, t); g.restore(); }
       const grow = t == null ? 1 : prog(t, c.stair, 8);
-      const per = 16, total = Math.round(turns * per), shown = Math.round(total * grow);
+      const per = 16, total = Math.round(turns * per), built = Math.round(total * grow);
+      // after `again` the stair keeps going (it is a loop): one more step every o.moreEvery drawings (3), and the view
+      // scrolls down by the rise so the top stays in frame; the token keeps climbing on the newest step
+      const more = t != null && o.more !== false && c.again != null && on(t, c.again) ? Math.floor((D(t) - D(c.again)) / (o.moreEvery || 3)) + 1 : 0;
+      const shown = built + more, scroll = more * TAU / per * rise;
+      g.save(); g.translate(0, scroll);
       const landAt = steps.map((s, i) => Math.round((i + 0.6) * total / (n + 0.25)));
       const P = (th, rad, lift) => [cx + Math.cos(th) * rad, baseY - th * rise - lift + Math.sin(th) * rad * ry];
       const items = [];
@@ -465,13 +474,18 @@
         g.strokeStyle = T.forest; g.lineWidth = 2.5; rr(g, x0, p[1] - h / 2, w, h, 10); g.stroke();
         g.fillStyle = hot ? T.white : T.forest; g.globalAlpha = hot ? 1 : 0.45; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(str, x0 + 20, p[1] + 2); g.globalAlpha = 1; ls(g, 0);
       });
-      if (arrived > 0 && landAt[Math.min(arrived, n) - 1] < shown) {
+      if (more > 0) {   // climbing on past the last landing: the newest step, a small hop each time
+        const it = items[shown - 1], mid = (it.a0 + it.a1) / 2, p = P(mid, (R + r) / 2 + 30, 0);
+        const hop = [-14, 0, 0][Math.min(2, (D(t) - D(c.again)) % (o.moreEvery || 3))];
+        if (o.token) o.token(g, p[0], p[1] + hop, t, { landing: n - 1, step: shown - 1, more, scroll }); else { cushion(g, p[0], p[1] + hop - 8, 0.55); bottle(g, p[0], p[1] + hop - 6, 0.42, { colour: T.forest }); }
+      } else if (arrived > 0 && landAt[Math.min(arrived, n) - 1] < shown) {
         const it = items[landAt[arrived - 1]], mid = (it.a0 + it.a1) / 2, p = P(mid, (R + r) / 2 + 30, 0);
         const hop = t == null ? 0 : [-26, -10, 0][Math.min(2, D(t) - D(c.steps[arrived - 1]))];
-        if (o.token) o.token(g, p[0], p[1] + hop, t); else { cushion(g, p[0], p[1] + hop - 8, 0.55); bottle(g, p[0], p[1] + hop - 6, 0.42, { colour: T.forest }); }
+        if (o.token) o.token(g, p[0], p[1] + hop, t, { landing: arrived - 1, step: landAt[arrived - 1], more: 0, scroll }); else { cushion(g, p[0], p[1] + hop - 8, 0.55); bottle(g, p[0], p[1] + hop - 6, 0.42, { colour: T.forest }); }
       }
+      g.restore();   // end of the scrolled stair
       if (t == null || on(t, c.term)) {
-        label(g, o.kicker || 'THE', 120, 190, { role: 'kicker', colour: T.plum });
+        if (o.kicker !== false) label(g, o.kicker || 'THE', 120, 190, { role: 'kicker', colour: T.plum });
         label(g, o.term || 'SPECIALNESS SPIRAL', 120, 250, { role: 'label', colour: T.forest, size: 56 });
       }
       if (o.source !== false && (t == null || on(t, c.source))) sourceCard(g, 120, 290, Object.assign({ n: '1, 2', authors: 'Rifkin & Berger', year: 2021, journal: 'JACR' }, o.source || {}, { t: t == null ? null : t - c.source }));

@@ -25,6 +25,7 @@ const TARGET = { 3: [45, 70], 4: [70, 90], 5: [90, 118], 6: [118, 142], 7: [142,
 const HOLD_AFTER = [   // [section, sentence start (normalised prefix), seconds of silence after that sentence]
   [3, 'would you open it', 1.5], [4, 'are you more inclined', 1.5],
   [7, 'nothing about sams shoes', 1.5], [7, 'not the material', 1.5], [7, 'not the stitching', 1.5],
+  [7, 'not even the price', 2.4],   // + PARA_GAP = 3.6 s: the usher, the invitation and the NOT TODAY stamp (Look's ask to Sound)
   [9, 'which group do you think', 1.75], [14, 'hes doing remarkably well', 1.5],
 ];
 const norm = s => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();

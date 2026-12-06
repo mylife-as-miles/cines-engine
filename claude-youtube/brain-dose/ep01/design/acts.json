@@ -1,8 +1,8 @@
 {
   "episode": "ep01",
   "fps": 24,
-  "frames": 10642,
-  "duration": 443.417,
+  "frames": 10686,
+  "duration": 445.25,
   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 48.747 s)",
   "provisional_sections": [
     3,
@@ -54,10 +54,10 @@
       "page": "src/ep01_act2.html",
       "mode": "act2",
       "f0": 1144,
-      "f1": 4380,
+      "f1": 4424,
       "t0": 47.667,
-      "t1": 182.5,
-      "frames": 3236,
+      "t1": 184.333,
+      "frames": 3280,
       "part": "out/parts/ep01_act2.mkv"
     },
     {
@@ -70,11 +70,11 @@
       "owner": "Look",
       "page": "src/ep01_act3.html",
       "mode": "act3",
-      "f0": 4380,
-      "f1": 6570,
-      "t0": 182.5,
-      "t1": 273.75,
-      "frames": 2190,
+      "f0": 4424,
+      "f1": 6612,
+      "t0": 184.333,
+      "t1": 275.5,
+      "frames": 2188,
       "part": "out/parts/ep01_act3.mkv"
     },
     {
@@ -88,10 +88,10 @@
       "owner": "Look B",
       "page": "src/ep01_act4.html",
       "mode": "act4",
-      "f0": 6570,
-      "f1": 8894,
-      "t0": 273.75,
-      "t1": 370.583,
+      "f0": 6612,
+      "f1": 8936,
+      "t0": 275.5,
+      "t1": 372.333,
       "frames": 2324,
       "part": "out/parts/ep01_act4.mkv"
     },
@@ -106,11 +106,11 @@
       "owner": "Look B",
       "page": "src/ep01_act5.html",
       "mode": "act5",
-      "f0": 8894,
-      "f1": 10642,
-      "t0": 370.583,
-      "t1": 443.417,
-      "frames": 1748,
+      "f0": 8936,
+      "f1": 10686,
+      "t0": 372.333,
+      "t1": 445.25,
+      "frames": 1750,
       "part": "out/parts/ep01_act5.mkv"
     }
   ]
