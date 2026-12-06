@@ -799,7 +799,7 @@
   const NEUT = { root: [0, -.97], lean: 0, ptilt: 0, tilt: 0, head: { tilt: 0 }, expr: 'neutral' };
   const GD = { turn: .7, root: [0, -.96], lean: -8, arch: .06, ptilt: -4, tilt: -6, head: { tilt: -14 }, expr: 'deadpan',
     lB: lg(-.06, 0, -10), lF: lg(.08, 0, 10), aB: am(-.24, .70, 'fist', 1, 0, 'back'), aF: am(-.18, .72, 'fist', 1, 0, 'back') };
-  const HAT = (r, ao) => ({ at: 'hat', s: 'grip', b: 1, r: r || 0, z: 'front', ao });
+  const HAT = (r, ao) => ({ at: 'hat', s: 'grip', b: 1, r: r || 0, z: 'front', ao: ao || [-1.65, .15] });   // fingers on the back of the band: the arm stays off the face
   const FS = X(SB, { seat: 1, turn: .4, lean: -5, tilt: -3, head: { tilt: -8 }, expr: 'serene',
     lF: { f: [.5, 0], a: -14, b: 1, sw: .07 }, lB: { f: [.5, 0], a: -8, b: 1, sw: -.02 },
     aF: am(.42, .62, 'relax', 1, 40), aB: am(-.34, .78, 'open', 1, 70, 'back') });
@@ -875,9 +875,9 @@
     trolley: { loop: true, hold: 1, stride: .14, keys: POSES.walk.keys.map(k => X(k, { lean: 14, turn: .8, head: { tilt: -10 }, expr: 'proud',
       aF: am(.56, .46, 'grip', -1, -20, 'front'), aB: am(.58, .48, 'grip', -1, -20, 'back') })) },
     place: { loop: false, hold: 3, hero: 2, keys: [
-      X(GD, { holdF: 'plate', lean: -4, head: { tilt: -22 }, aF: am(.40, -.66, 'palm', 1, -70, 'front', { hs: 'palm' }), aB: am(.30, -.62, 'palm', 1, -70, 'back'), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'plate', lean: 4, head: { tilt: -24 }, root: [.02, -1.0], lB: lg(-.06, -.05, 40), lF: lg(.08, -.05, 40), aF: am(.62, -.70, 'palm', 1, -60, 'front', { hs: 'palm' }), aB: am(.52, -.66, 'palm', 1, -60, 'back'), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'plate', lean: 8, head: { tilt: -20 }, root: [.02, -1.0], lB: lg(-.06, -.05, 40), lF: lg(.08, -.05, 40), aF: am(.80, -.52, 'palm', 1, -50, 'front', { hs: 'palm' }), aB: am(.70, -.48, 'palm', 1, -50, 'back'), expr: 'proud', fr: 8 })] },
+      X(GD, { holdF: 'plate', lean: -4, head: { tilt: 2 }, aF: am(.52, .16, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.44, .20, 'palm', 1, -80, 'back'), expr: 'fussy', fr: 4 }),
+      X(GD, { holdF: 'plate', lean: 6, head: { tilt: -2 }, root: [.02, -.99], lB: lg(-.08, -.03, 30), lF: lg(.08, -.03, 30), aF: am(.76, .02, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.68, .06, 'palm', 1, -80, 'back'), expr: 'fussy', fr: 4 }),
+      X(GD, { holdF: 'plate', lean: 10, head: { tilt: -6 }, root: [.02, -.98], lB: lg(-.08, -.02, 20), lF: lg(.08, -.02, 20), aF: am(.90, .00, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.82, .04, 'palm', 1, -80, 'back'), expr: 'proud', fr: 8 })] },
     look_up: { loop: true, hold: 10, keys: [
       X(GD, { hatTilt: 6, head: { tilt: -34 }, expr: 'wistful', aF: HAT(10) }),
       X(GD, { hatTilt: 6, head: { tilt: -30 }, expr: 'wistful' })] },
