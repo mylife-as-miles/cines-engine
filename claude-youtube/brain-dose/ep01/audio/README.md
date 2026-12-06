@@ -346,6 +346,13 @@ Steps are on the contact drawings of each walk: every 4 drawings, 1/3 s. They co
 steps, the carry, the exit and the street; the scuff is on its own drawing. The ticks fall one per drawing, or one
 every 2 drawings, as each sheet says. Every effect aligned on its attack has that attack inside its cue frame.
 
+The cork pops align on the pop itself (`"align": "main"`: the attack of the sound's loudest 10 ms). The cork's twist,
+11 dB under the pop, plays in the 5 frames before the cue as anticipation. On its first attack the pop landed 5 frames
+late. Each pour starts 4 frames after its pop, on the frame the glasses fill. Of the other 288 cues aligned on their
+attack, 29 have their loudest 10 ms more than 2 frames after the first attack. All of these are double or triple hits
+(the pats, slaps and plate ticks) or the pilot's pops and zip. In each, the first hit is no more than 1 dB quieter
+than the loudest, and sometimes louder. That first hit is a full hit, so it stays on the cue.
+
 ### Mix (`mix_report_ep01.json`)
 
 - Loudness: −14.0 LUFS integrated (ffmpeg −14.0), LRA 4.2 LU.

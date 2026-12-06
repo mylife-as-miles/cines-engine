@@ -22,6 +22,9 @@ voice, the true-peak master and the AAC loop. Added here:
 - music `hold`: [from, to, dB, why] keeps the under-voice level (no swell in the pause), or sets another;
 - effect cues may `repeat` ({n, every, sounds, step_db, alt_db, pan_step}), `mark` their attack for a dead cut, and
   `skip_s` a long run-up in the sound (the laundry's heap lands 2.4 s into its file);
+- align "main" puts the sound's main transient (the attack of its loudest 10 ms) on the cue, for a sound whose quieter
+  run-up should play before the frame (the cork's twist before the pop); every cue's report row carries main_s /
+  main_frame beside attack_s / attack_frame;
 - the plan's `clock_checked` {act: why} turns a sheet's vo-length note into a checked note (a sheet synced to an older
   vo.wav whose words in that act did not move); anything else stale is printed and reported as STALE CLOCK.
 - beds take fade_in_s / fade_out_s, lp, and cut_at like the music.
@@ -58,6 +61,13 @@ def true_peaks(x, pad=256, block=SR * 20):
 
 
 build_mix.true_peaks = true_peaks                       # the limiter (build_mix.tp_limiter_gain) calls it by name
+
+
+def main_attack(x, pre=0.06):
+    """the attack of a sound's loudest 10 ms: its main transient after any quieter run-up (the cork's twist before
+    the pop); align "main" puts this on the cue, where align "onset" puts the first attack within 12 dB of the peak"""
+    p = peak_time(x); a = max(0, int((p - pre) * SR)); b = min(len(x), int((p + 0.01) * SR))
+    return a / SR + attack(x[a:b])
 
 
 def plain(s): return ''.join(c for c in unicodedata.normalize('NFKD', s.lower()) if c.isalnum() or c in "'-")
@@ -265,7 +275,7 @@ def main():
             if hpf: x = bx.hp(x, hpf)
             t = ev(c['at'], E) + c.get('delay_s', 0.0)
             al = c.get('align', 'peak')
-            off = {'peak': peak_time(x), 'start': 0.0, 'end': end_time(x), 'onset': attack(x)}[al]
+            off = {'peak': peak_time(x), 'start': 0.0, 'end': end_time(x), 'onset': attack(x), 'main': main_attack(x)}[al]
             t0 = t - off; i0 = int(round(t0 * SR))
             if i0 < 0: x = x[-i0:].copy(); i0 = 0
             if c.get('until'):
@@ -387,6 +397,8 @@ def main():
         r['over_voice_or_music_db'] = round(float(lc.max() - ref), 1) if ref > -60 else None
         ta = r['start'] + attack(ym.mean(axis=1)); r['attack_s'] = round(ta, 4)
         r['attack_frame'] = int(np.floor(ta * FPS + 0.01))
+        tm = r['start'] + main_attack(ym.mean(axis=1)); r['main_s'] = round(tm, 4)       # its main transient, after any run-up
+        r['main_frame'] = int(np.floor(tm * FPS + 0.01))
         r['unmasked_db'], r['unmasked_band_hz'] = unmasked(ym, i0, out, k)
     gr = -20 * np.log10(g); lim = []
     for i in np.argsort(gr)[::-1][:20000]:

@@ -168,7 +168,7 @@ def episode():
         res['mp4'] = mp4_checks(video, rep, mixf)
         # the timeline on the mp4 itself (its AAC and its picture cuts), with every onset-aligned effect as a cue
         sheet = {'fps': 24, 'events': [{'f': c['frame'], 'kind': 'foley', 'id': f"{c['at'] if isinstance(c['at'], str) else c['at'][0]}:{c['sound']}"}
-                                       for c in rep['cues'] if c['align'] == 'onset']}
+                                       for c in rep['cues'] if c['align'] in ('onset', 'main')]}
         tl = api.timeline(video, cues=sheet)
         res['timeline'] = tl.get('summary') if isinstance(tl, dict) else str(tl)
         if isinstance(tl, dict):
