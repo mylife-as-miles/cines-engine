@@ -1,0 +1,341 @@
+BRAIN DOSE                                                                  EPISODE 01 / CONTINUOUS PRODUCTION SCRIPT
+
+
+EPISODE 01 / PRODUCTION SCRIPT
+
+
+Why You Keep Saving the
+Good Stuff for Later
+07:39 target runtime • 928 spoken words • Animated psychological essay
+
+
+ TIME          VOICEOVER / SPOKEN                                      ANIMATION / SOUND / TEXT
+
+
+ 00:00         This is a very unusual museum. Its collection           Open on museum hush, slow gallery track.
+ – 00:18       includes a twelve-dollar bottle of wine, a              Bottle, blank notebook and immaculate yellow
+                                                                       shoes under glass. Tiny guard straightens his
+               notebook containing absolutely nothing, and a
+                                                                       hat. Pretentious chamber music; little heel
+               pair of yellow shoes. None of these things is           clicks. At 00:17, a light switch clicks.
+               rare. None is particularly expensive.
+
+
+ 00:18         And this is Sam's wardrobe. Somewhere in                At 00:18 the marble walls fold into line-art
+ – 00:45       your house, there's probably something you              wardrobe panels. Sam reaches for the new
+                                                                       shoes, retreats and puts on his battered pair.
+               bought because you loved it, and now refuse
+                                                                       Three invitation cards pass; guard installs a
+               to use. Sam is saving these shoes for a special         velvet rope. Cut on the soft snap of a shoe box.
+               occasion. A friend's birthday? Too casual.              No logo.
+               Dinner on Friday? Maybe somewhere nicer.
+               An ordinary Tuesday? Absolutely not.
+               Apparently, the shoes have been promoted.
+
+
+ 00:45         Let's borrow something from the collection.             Cork and bottle silhouette become an overhead
+ – 01:10       Imagine you have a twelve-dollar bottle of              dinner scene. Screen divides into OPEN
+                                                                       TONIGHT / SAVE IT. Let the two choices sway
+               wine. Tonight, a friend comes over for dinner.
+                                                                       gently; cork squeaks. Hold the choice for 1.5
+               There's food on the table, nothing particularly         seconds while music and background activity
+               remarkable about the evening. Your friend is            continue. Label: IMAGINED SCENARIO.
+               already there. You bought the bottle to enjoy
+               it. Would you open it, or save it for something
+               better?
+
+
+ 01:10         Now imagine you saved it. Another dinner                Match cut to a slightly nicer dinner; identical
+ – 01:30       comes along. The food's a little nicer. Same            bottle. A barely visible velvet cushion appears.
+                                                                       Keep the imagined first decision explicit; no
+               bottle. You remember turning it down last
+                                                                       assumption about which choice the viewer
+               time. Are you more inclined to open it this             actually made. Hold choice for 1.5 seconds, with
+               time, or does it feel like this evening needs to        glass clinks.
+               be a little more special?
+
+
+  Production rule: page breaks are for the crew only. No chapter cards, act headings or spoken source labels. The
+  museum reveal happens at 00:18.
+
+
+
+
+DRAFT 02 - LOCKED / 06 DEC 2026                                                                                     01 / 06
+BRAIN DOSE                                                              EPISODE 01 / CONTINUOUS PRODUCTION SCRIPT
+
+
+
+Why You Keep Saving the Good Stuff for Later
+01:30 – 03:06 / continued
+
+ TIME          VOICEOVER / SPOKEN                                  ANIMATION / SOUND / TEXT
+
+
+ 01:30         That little scenario is inspired by an              Split screen: PRIOR PASS / NO PRIOR PASS.
+ – 01:58       experiment from consumer researchers                Both groups see the same later opportunity; the
+                                                                   improved dinner was only our illustration.
+               Jacqueline Rifkin and Jonah Berger. In their
+                                                                   On-screen source: Rifkin & Berger (2021),
+               actual study, one group imagined deciding not       JACR; [1, 2]. Caption: HYPOTHETICAL
+               to open the wine on a previous occasion. The        CHOICES / LOWER INTENDED USE AFTER A
+               comparison group wasn't given that earlier          PRIOR PASS. No percentage or fabricated data.
+               decision. When presented with another
+               opportunity, the people who had imagined
+               passing it up were more inclined to pass it up
+               again.
+
+
+ 01:58         Across six studies, the researchers found that      The bottle's cushion turns into a spiral staircase.
+ – 02:22       deciding not to use something can make it feel      Each landing: SAVE IT / FEELS MORE SPECIAL
+                                                                   / FEWER OCCASIONS FEEL RIGHT / SAVE IT
+               more special, particularly when we're saving it
+                                                                   AGAIN. Match cut to Sam's shoes. Show the
+               for later. They call this the specialness spiral.   term and source [1, 2]. Restrained plucked
+               The more special it feels, the fewer occasions      rhythm follows the loop.
+               seem worthy of it. So we save it again. One
+               tiny decision becomes the reason for the next.
+               And the spiral continues.
+
+
+ 02:22         Nothing about Sam's shoes has changed. Not          Four dry phrases, with 1.5-second gaps
+ – 02:36       the material. Not the stitching. Not even the       between them. Workers erect a neoclassical
+                                                                   wing around the shoes; a drill rattles, the guard
+               price.
+                                                                   ushers workers away, and a tiny wedding
+                                                                   invitation gets a polite NOT TODAY stamp.
+                                                                   Stage each gag sequentially; do not rush.
+
+
+ 02:36         There are perfectly good reasons to save            Guard wheels in a fresh cake and tries to put it
+ – 03:06       something: maybe it's fragile, expensive to         under glass. The icing sags; the display morphs
+                                                                   into a café counter. Warm salmon set. Two
+               replace, or genuinely meaningful. But what if
+                                                                   identical vouchers, stamped 3 WEEKS and 2
+               the thing you're saving isn't a thing at all?       MONTHS. No implication the café was in
+               Imagine someone hands you a voucher for             France.
+               free cake and a drink at a French pastry café.
+               One group gets three weeks to use it. Another
+               gets two months.
+
+
+
+
+DRAFT 02 - LOCKED / 06 DEC 2026                                                                                  02 / 06
+BRAIN DOSE                                                            EPISODE 01 / CONTINUOUS PRODUCTION SCRIPT
+
+
+
+Why You Keep Saving the Good Stuff for Later
+03:06 – 04:36 / continued
+
+ TIME          VOICEOVER / SPOKEN                                 ANIMATION / SOUND / TEXT
+
+
+ 03:06         Which group do you think will actually eat the     Hold the prediction for 1.5–2 seconds with an
+ – 03:36       cake? Two months sounds like the safer bet.        animated fork and café ambience. Show the
+                                                                  prediction panel as a separate sample, n = 80.
+               More chances to go, less pressure. You can
+                                                                  The scene divides into two groups of 32.
+               even choose a day when you're particularly         Graphic: FIELD EXPERIMENT / n = 64.
+               hungry. A separate group of eighty students        On-screen source [3], Experiment 4.
+               made predictions about this very choice. They
+               thought the longer deadline gave them a
+               better chance of using the voucher. Then the
+               researchers gave real vouchers to sixty-four
+               other students.
+
+
+ 03:36         Of the thirty-two people with three weeks,         Reveal equal-axis bars in sequence: 3 weeks, 10
+ – 04:06       ten used it. About thirty-one percent. Of the      of 32 (31%); 2 months, 2 of 32 (6%). Axis starts
+                                                                  at zero and ends at 100%. Keep both results
+               thirty-two people with two months, only two
+                                                                  visible for at least four seconds; café bell
+               used it. About six percent. The group with         punctuates reveal. Source [3], p. 940, Fig. 5.
+               more time was less likely to get the cake. This    Label ACTUAL REDEMPTION; small study, not
+               was a real field experiment by Suzanne Shu         a universal rate.
+               and Ayelet Gneezy, published in 2010. Not a
+               prediction. Actual voucher redemptions. It's a
+               small experiment, but the reversal is striking.
+
+
+ 04:06         They call the broader pattern procrastination      Sam pushes a calendar appointment from
+ – 04:36       of enjoyable experiences. Apparently, we can       square to square; the voucher fades at expiry.
+                                                                  Guard places an empty plate under glass.
+               procrastinate on pleasure as well as work. In a
+                                                                  Research citation remains until the example
+               follow-up, people who hadn't redeemed their        begins. Calendar unfolds into an enormous
+               vouchers tended to report being busy and           blank future month. The café bell morphs into a
+               thinking they could still go later. Sam moves      phone notification.
+               his café visit from Saturday to the next
+               Saturday, until there aren't any Saturdays left.
+               Where, exactly, does Sam think he's getting all
+               this extra time?
+
+
+
+
+DRAFT 02 - LOCKED / 06 DEC 2026                                                                               03 / 06
+BRAIN DOSE                                                            EPISODE 01 / CONTINUOUS PRODUCTION SCRIPT
+
+
+
+Why You Keep Saving the Good Stuff for Later
+04:36 – 06:19 / continued
+
+ TIME          VOICEOVER / SPOKEN                                ANIMATION / SOUND / TEXT
+
+
+ 04:36         Imagine a friend asks you to help them move       Present Sam is wedged between chores. On a
+ – 05:06       house this afternoon. You immediately             spotless lavender cloud, Future Sam sips tea and
+                                                                 happily signs a moving-day invitation. No
+               remember the laundry, the groceries, the
+                                                                 dialogue or fourth-wall interaction yet. Soft
+               emails, and the fact that you haven't eaten.      signing sounds. The cloud contains an almost
+               Then they ask if you can do it next month         empty calendar.
+               instead. Suddenly, you're a very generous
+               person. Next month is apparently inhabited by
+               a version of you with no responsibilities. Meet
+               Future Sam.
+
+
+ 05:06         Psychologists Gal Zauberman and John Lynch        Two calendars: TODAY / NEXT MONTH.
+ – 05:42       studied this kind of expectation in a series of   Source [4], Zauberman & Lynch (2005), JEP:
+                                                                 General. Caption: RESOURCE SLACK =
+               seven experiments. Their framework is called
+                                                                 PERCEIVED SPARE CAPACITY. Experiment 1, n
+               resource slack. Think of it as the time or        = 76; expected slack gain, 1–10 scale: time 8.2,
+               money you believe you can spare without           money 7.0; midpoint 5.5 = no difference. Label
+               neglecting something else. In one experiment,     ratings, never hours or dollars. Competing
+               students rated how much spare time and            obligations materialize only on today’s calendar.
+               spare money they expected to have a month
+               from now. They expected more of both—but
+               especially time. That was the general pattern
+               across their research. Today, you can see the
+               appointments. Next month's inconveniences
+               haven't introduced themselves yet.
+
+
+ 05:42         So Future Sam accepts the moving day. He          Invitations stack in his lap. Future Sam freezes
+ – 06:04       accepts another favour, a weekend project,        mid-pour and looks straight into camera once,
+                                                                 deadpan. Hold 1.5 seconds; one teacup clink.
+               and three completely unrelated invitations.
+                                                                 Do not add dialogue. Next month's page flips
+               He's also going to read those books, use that     toward camera and becomes today.
+               voucher, and finally wear the shoes. He's
+               doing remarkably well, considering he hasn't
+               arrived yet.
+
+
+ 06:04         Then next month becomes this month. The           Calendar fills with chore blocks. Future Sam
+ – 06:19       shoes feel more special than ever, and the day    merges with present Sam under the falling
+                                                                 stack. The calendar grid becomes a museum
+               worthy of them is somehow still somewhere
+                                                                 floor plan. Music drops into a quieter version of
+               ahead.                                            the opening theme. This combined explanation
+                                                                 is interpretive, not a tested joint mechanism.
+
+
+
+
+DRAFT 02 - LOCKED / 06 DEC 2026                                                                               04 / 06
+BRAIN DOSE                                                           EPISODE 01 / CONTINUOUS PRODUCTION SCRIPT
+
+
+
+Why You Keep Saving the Good Stuff for Later
+06:19 – 07:39 / continued
+
+ TIME          VOICEOVER / SPOKEN                               ANIMATION / SOUND / TEXT
+
+
+ 06:19         Welcome back to the museum. We've added a        Repeat opening museum track, but expand the
+ – 06:47       few new exhibits. A notebook for the ideas       frame to reveal an enormous echoing hall. Blank
+                                                                notebook, unbooked trip (illustrative mock
+               Sam was going to write down. A ticket for the
+                                                                ticket, not a purchased ticket), empty seats
+               trip he was going to take. A conversation he     labelled THE CONVERSATION, unused hobby
+               was going to have when things were less          supplies. Plaques suggest possibilities rather
+               complicated. Some exhibits don't even have       than facts about a real person. Music grows
+               objects in them. Just little signs explaining    sparse.
+               what was supposed to happen.
+
+
+ 06:47         Welcome to the Museum of Someday.                Track past the tiny guard, now dwarfed by the
+ – 07:05       Admission is free. The exhibits have one rule:   gallery. His hat is slightly crooked. Do not
+                                                                dramatize with crying or a swelling sad score.
+               please do not touch. The shoes were never
+                                                                Hold on the pristine yellow shoes, then match
+               waiting for a better day on their own. Sam was   cut to the same pose in the present-day
+               deciding which days counted.                     bedroom. The first scuff comes only after Sam
+                                                                leaves.
+
+
+ 07:05         It's Tuesday. Nothing is being celebrated. The   Return to the exact wardrobe composition from
+ – 07:27       weather is fairly unremarkable. Sam has          00:18. No speech from Sam. He opens the box,
+                                                                lifts the pair, sits and laces them. Let the laces,
+               somewhere to be. The yellow shoes are still
+                                                                box rustle and room ambience carry the beat.
+               there.                                           Guard is not visible in the wardrobe shot.
+
+
+ 07:27         [No narration]                                   NO VOICEOVER. First 4s: Sam walks in the
+ – 07:39                                                        yellow shoes; one toe picks up a tiny scuff. Next
+                                                                5s: match cut to the empty velvet pedestal;
+                                                                guard adjusts his hat, looks at the vacancy. Hold
+                                                                the empty pedestal for the last 3s of this shot.
+                                                                Final 3s: small Brain Dose wordmark. Street
+                                                                ambience and one soft closing note.
+
+
+
+
+DRAFT 02 - LOCKED / 06 DEC 2026                                                                               05 / 06
+BRAIN DOSE                                                                        EPISODE 01 / RESEARCH + EDITORIAL NOTES
+
+
+
+
+Evidence & production notes
+[1] PRIMARY RESEARCH / SPECIALNESS SPIRAL
+Rifkin, J. R., & Berger, J. (2021). How Nonconsumption Can Turn Ordinary Items into Perceived Treasures. Journal
+of the Association for Consumer Research, 6(3), 350–361.
+doi.org/10.1086/714363
+Six studies; prior nonuse can increase perceived specialness and reduce later intended use. [1] checked against the
+publisher’s abstract; the full paper was not accessible in this review.
+
+[2] RESEARCHER INTERVIEW / WINE SCENARIO
+Penn Today / Knowledge at Wharton (2 Dec 2021). Why do we hold on to things we never use? Co-author Jonah
+Berger describes the imagined 12-dollar wine decision and the comparison condition.
+Read the researcher interview (Penn Today)
+The slightly nicer dinner and viewer choices are our dramatic adaptation, not the paper’s exact protocol. Do not present
+the audience exercise as a test result.
+
+[3] PRIMARY RESEARCH / PROCRASTINATION OF ENJOYABLE EXPERIENCES
+Shu, S. B., & Gneezy, A. (2010). Procrastination of Enjoyable Experiences. Journal of Marketing Research, 47(5),
+933–944. Experiment 4, pp. 939–940, Fig. 5.
+doi.org/10.1509/jmkr.47.5.933
+Full paper (UCLA Anderson)
+Prediction sample: 80. Actual voucher sample: 64; 10 of 32 (31%) versus 2 of 32 (6%). Follow-up respondents: 33 of 64.
+Verified against pp. 939–940. Avoid generalizing these percentages to everyone.
+
+[4] PRIMARY RESEARCH / RESOURCE SLACK
+Zauberman, G., & Lynch, J. G., Jr. (2005). Resource Slack and Propensity to Discount Delayed Investments of Time
+Versus Money. Journal of Experimental Psychology: General, 134(1), 23–37.
+doi.org/10.1037/0096-3445.134.1.23
+Full paper (APA)
+Seven experiments. Experiment 1 (pp. 25–26): 76 complete responses; mean expected slack gain 8.2 (time) vs. 7.0
+(money), 1–10 rating scale, midpoint 5.5. Checked method and results. The moving-day scene is illustrative.
+
+HANDOFF / NOT SPOKEN
+Sam and the museum are fictional. Keep the three signature devices: museum frame, participatory thought experiments,
+and visual counterpoint. Use flat retro-modern colours, oversized silhouettes, line-art sets, selective movement and dry
+sound cues. No diagnoses or invented effect sizes. Sam’s ending is a fictional interpretation, not a scientifically tested
+intervention. Target 150–155 WPM on explanation; allow visual holds elsewhere. Timecodes are editorial targets;
+conform to actual TTS. Pinned comment: What’s currently sitting in your Museum of Someday?
+
+
+
+
+DRAFT 02 - LOCKED / 06 DEC 2026                                                                                    06 / 06
+

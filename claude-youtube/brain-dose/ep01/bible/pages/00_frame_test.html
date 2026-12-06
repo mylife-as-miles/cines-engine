@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Bible frame test</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script>
+(async function () {
+  const g = document.getElementById('c').getContext('2d');
+  await SHEET.ready();
+  const R = SHEET.frame(g, { no: 0, kicker: 'Frame test', title: 'Sheet frame', sub: 'the shared header, footer and helpers' });
+  SHEET.panel(g, R.x, R.y, 1500, R.h, { label: 'Panel label', fill: POPW.C.cream });
+  POPP.figure(g, 'dex', { x: R.x + 750, y: R.y + R.h - 60, scale: 0.9 });
+  SHEET.notes(g, R.x + 1560, R.y + 30, R.w - 1560, [
+    'Notes wrap inside their column and keep a steady rhythm between items.',
+    'Every bible page uses this frame, so the nine sheets read as one document.',
+  ], { head: 'Notes' });
+  SHEET.swatch(g, R.x + 1560, R.y + 520, POPW.C.butter, 'Ochre', 'butter in the kits');
+  SHEET.done();
+})();
+</script>
+</body></html>
