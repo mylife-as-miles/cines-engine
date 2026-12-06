@@ -1,0 +1,8 @@
+{
+ "id": "T2",
+ "role": "bed",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A calm, wry, understated small-group jazz bed to sit quietly under a deadpan spoken narration about everyday human behaviour, for a flat-colour cartoon on a visual-psychology channel. 90 BPM, a relaxed, lightly swung feel in 4/4, in F major. A soft upright bass playing a gentle, unhurried walking line; a brushed drum kit (brushes on the snare, a soft ride cymbal, a light feathered kick); a felt piano with sparse, warm, slightly lopsided chords and the odd dry little grace-note figure, like a raised eyebrow; a mellow Rhodes electric piano underneath. Low, even dynamics; sparse and spacious, with nothing busy in the middle and upper-middle register, so a voice sits clearly on top; no lead melody, no solos, no build, no drops. Close, warm, intimate production. It starts softly on the downbeat with no intro, keeps one steady feel for about a minute, and ends with a quiet final piano-and-bass chord that rings out. No vocals, no singing, no choir, no humming, no spoken words, no whistling. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[B3]]\n[[D4]]"
+}

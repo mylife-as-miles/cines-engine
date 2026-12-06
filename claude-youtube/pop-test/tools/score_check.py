@@ -23,6 +23,12 @@ VOCAL = ('Singing', 'Speech', 'Shout', 'Male singing', 'Female singing', 'Child 
          'Narration, monologue', 'A capella', 'Rapping', 'Beatboxing')
 INSTR = 'instrumental funk: drums, slap bass, clavinet, electric piano and a horn section, no voice'
 ALTS = ['a funk song with a man singing', 'a woman singing over a funk band', 'rapping over a beat', 'a choir singing']
+BY_TAKE = {   # per-take descriptions (T1 the funk sting, T2 the calm jazz bed of round 3)
+    'T2': {'instr': 'instrumental jazz: brushed drums, upright bass, felt piano and electric piano, no voice',
+           'alts': ['a jazz song with a man singing', 'a woman singing over a jazz trio', 'a man humming over a piano', 'scat singing'],
+           'groove': 'a calm jazz trio: brushed drums, walking upright bass and soft piano chords',
+           'ending': 'a jazz trio ending on a soft final piano chord that rings out', 'start_bpm': 90},
+}
 NAMES = 'C C# D D# E F F# G G# A A# B'.split()
 MAJ = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88])
 MIN = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17])
@@ -58,9 +64,9 @@ def hits(y, sr, top=12):
     return sorted(out[:top], key=lambda h: h['t'])
 
 
-def music_facts(p):
+def music_facts(p, start_bpm=120):
     y, sr = librosa.load(p, sr=22050, mono=True)
-    tempo, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=120, tightness=200)
+    tempo, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=start_bpm, tightness=200)
     bt = librosa.frames_to_time(beats, sr=sr)
     period = float(np.median(np.diff(bt))) if len(bt) > 2 else 0.5
     tun = float(librosa.estimate_tuning(y=y, sr=sr, bins_per_octave=36)) * 1200 / 36
@@ -86,7 +92,9 @@ def main():
     res = json.load(open(out_p)) if os.path.exists(out_p) else {}
     for tid in ids:
         p = os.path.join(D, tid + '.mp3')
-        facts = music_facts(p); dur = facts['duration_s']
+        bt = BY_TAKE.get(tid, {})
+        instr, alts = bt.get('instr', INSTR), bt.get('alts', ALTS)
+        facts = music_facts(p, bt.get('start_bpm', 120)); dur = facts['duration_s']
         print(tid, {k: v for k, v in facts.items() if k not in ('beats_s', 'downbeats_s', 'rms_db_250ms', 'hits')}, flush=True)
         print('hits', facts['hits'], flush=True)
         whole = api.describe(p)
@@ -95,7 +103,7 @@ def main():
             d = api.describe(p, start=t, end=t + 2.5, top=6)
             lab = labels(d)
             voc = max([lab.get(k, 0.0) for k in VOCAL] + [0.0])
-            mt = api.match(p, INSTR, alts=ALTS, start=t, end=t + 2.5)
+            mt = api.match(p, instr, alts=alts, start=t, end=t + 2.5)
             mt = {'p_instrumental': mt.get('p_vs_alts'), 'z': mt.get('z'), 'alts': [(a['query'], round(a['p'], 3)) for a in mt.get('alts', [])]}
             wins.append({'t': round(t, 2), 'vocal_label': round(voc, 3),
                          'vocal_top': sorted(((k, round(v, 3)) for k, v in lab.items() if k in VOCAL), key=lambda kv: -kv[1])[:3],
@@ -103,8 +111,8 @@ def main():
                          'summary': d.get('summary')})
             print(f"{tid} {t:5.1f}s vocal {voc:.2f} instr {100 * (mt['p_instrumental'] or 0):3.0f} %", wins[-1]['top_labels'][:3], flush=True)
             t += 2.5
-        best = api.find(p, 'a tight funky groove: drums, slap bass, clavinet and horn stabs', win=4.0, top=5)
-        ending = api.find(p, 'a funk band ending on one short staccato final hit, then silence', win=2.0, top=3)
+        best = api.find(p, bt.get('groove', 'a tight funky groove: drums, slap bass, clavinet and horn stabs'), win=4.0, top=5)
+        ending = api.find(p, bt.get('ending', 'a funk band ending on one short staccato final hit, then silence'), win=2.0, top=3)
         bad = [w['t'] for w in wins if w['vocal_label'] >= 0.15 or (w['match']['p_instrumental'] or 0) < 0.5]
         res[tid] = {'facts': facts, 'describe': whole.get('summary'), 'audioset': whole.get('audioset'),
                     'vocal_windows': bad, 'windows': wins, 'find_groove_4s': best, 'find_ending_2s': ending}
