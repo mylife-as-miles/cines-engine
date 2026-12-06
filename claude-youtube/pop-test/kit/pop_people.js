@@ -764,7 +764,7 @@
   };
   const EPCAST = {
     // Sam: an ordinary man. Side-parted hair with a cowlick, a short beard, navy V-neck vest over a cream shirt with
-    // rolled sleeves, straight charcoal trousers, slate socks, big hands and feet. Three shoe states (opts.shoes).
+    // rolled sleeves, straight charcoal trousers, oatmeal socks, big hands and feet. Three shoe states (opts.shoes).
     // His clothes stay clear of yellow, ochre, lavender and salmon (Look), and dark below the knee so the shoes read.
     sam: {
       id: 'sam', name: 'Sam', role: 'Brain Dose Ep01', ep: 1, seed: 89, expr: 'neutral',
@@ -775,7 +775,7 @@
       hair: { type: 'side', color: '#3b2a22' },
       top: { type: 'vest', color: '#2f4160', shirt: '#f3e6c8', sleeve: .6, roll: 1, ease: 18, sleeveEase: 3 },
       bottom: { type: 'wide', color: '#3d3f45', w: [62, 54, 50], cuff: 0, lines: '#25272b', spotless: 1 },
-      socks: { color: '#5f7fa0', h: .16 },
+      socks: { color: '#cfc8bc', h: .16 },   // oatmeal: reads on the slate wardrobe and the forest museum
       shoes: SAM_SHOES.battered, shoeStates: SAM_SHOES,
       acc: {},
       over: { stand: { turn: .25, root: [.03, -.955], lean: 2, arch: -.06, ptilt: 5, tilt: -3, shrug: .15, head: { tilt: 5, dx: .04 },
