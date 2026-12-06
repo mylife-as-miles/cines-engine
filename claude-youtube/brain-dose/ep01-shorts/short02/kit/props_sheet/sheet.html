@@ -41,10 +41,10 @@
   {
     const gy = A.y + 330, show = (kind, x, o, label) => { floorLine(x - 130, x + 130, gy); const r = S2.stackItem(g, kind, x, gy, 1, o); dot({ x, y: gy }); g.save(); g.strokeStyle = PAPER; g.lineWidth = 2; g.beginPath(); g.arc(r.top.x, r.top.y, 7, 0, 7); g.stroke(); g.restore(); cap(label, x, gy + 50); return r; };
     show('gymbag', A.x + 160, {}, "gymbag · terracotta · lay 1");
-    show('gymbag', A.x + 440, { colour: 'plum' }, "gymbag · plum · lay 1");
+    show('gymbag', A.x + 440, { colour: 'forest' }, "gymbag · forest · lay 1");
     show('gymbag', A.x + 720, { lay: 0, rot: -0.25 }, "gymbag · lay 0 (air), rot -.25");
-    show('tickets', A.x + 980, {}, "tickets · lay 1");
-    show('tickets', A.x + 1210, { lay: 0, rot: 0.3 }, "tickets · lay 0, rot .3");
+    show('hardbacks', A.x + 975, {}, "hardbacks · 3");
+    show('tickets', A.x + 1215, { lay: 0, rot: 0.3 }, "tickets · lay 0, rot .3 (lay 1 in B)");
     show('paperwork', A.x + 1450, {}, "paperwork · lay 1, n 5");
     show('paperwork', A.x + 1700, { lay: 0, n: 3, rot: -0.35 }, "paperwork · lay 0, n 3");
   }
@@ -53,25 +53,25 @@
   const B = { x: 40, y: 550, w: 930, h: 560 };
   panel(B.x, B.y, B.w, B.h, 'B · the pile at s .40 (play size) · the toss, 10 drawings on 2s');
   {
-    const items = ['paperwork', 'books', 'gymbag', 'tickets', 'invite_birthday', 'project', 'paperwork', 'gymbag'];
+    const items = ['paperwork', 'hardbacks', 'gymbag', 'paperwork', 'tickets', 'gymbag'];
     const base = { x: B.x + 700, y: B.y + 500 };
     floorLine(base.x - 120, base.x + 120, base.y);
     const all = S2.lapStack(document.createElement('canvas').getContext('2d'), base.x, base.y, 0.4, { items, seed: 2 }).items;
     const it = all[all.length - 1], from = { x: B.x + 140, y: B.y + 470 }, to = { x: it.x, y: it.y };
     for (let d = 0; d < 10; d++) {   // the flight, every drawing ghosted
       const p = S2.toss(d / 12, { from, to, n: 10, apex: 130, rot: it.rot });
-      g.save(); g.globalAlpha = 0.4; S2.stackItem(g, it.kind, p.x, p.y, 0.4, { rot: p.rot, lay: p.lay, colour: 'plum' }); g.restore();
+      g.save(); g.globalAlpha = 0.4; S2.stackItem(g, it.kind, p.x, p.y, 0.4, { rot: p.rot, lay: p.lay, colour: 'forest' }); g.restore();
       txt(String(d), p.x, p.y + 22, { size: 14, colour: PAPER, align: 'center' });
     }
     S2.lapStack(g, base.x, base.y, 0.4, { items, n: items.length - 1, seed: 2 });
     const pl = S2.toss(10 / 12, { from, to, n: 10, apex: 130, rot: it.rot });
-    S2.stackItem(g, it.kind, pl.x, pl.y, 0.4, { rot: pl.rot, lay: pl.lay, sx: pl.sx, sy: pl.sy, colour: 'plum' });
+    S2.stackItem(g, it.kind, pl.x, pl.y, 0.4, { rot: pl.rot, lay: pl.lay, sx: pl.sx, sy: pl.sy, colour: 'forest' });
     dot(from, '#D8A84E'); cap('hands', from.x, from.y + 34);
-    cap('pile (bottom up): paperwork, books, gymbag, tickets, birthday, project, paperwork; a plum gymbag tossed in', B.x + B.w / 2, B.y + B.h - 46);
+    cap('the script\'s items only (bottom up): paperwork, hardbacks, gymbag, paperwork, tickets; a second (forest) gymbag tossed in', B.x + B.w / 2, B.y + B.h - 46);
     cap('toss(t, {from, to, n: 10, apex 130, rot}): one turn on the way, lands on 10 with a squash (lay 0 -> 1)', B.x + B.w / 2, B.y + B.h - 20);
     // play-size singles: air poses
     const y2 = B.y + 150;
-    [['gymbag', 0, -0.3], ['tickets', 0, 0.4], ['paperwork', 0, -0.2], ['gymbag', 1, 0], ['tickets', 1, 0], ['paperwork', 1, 0]].forEach(([k, lay, r], i) => { const x = B.x + 90 + i * 130; S2.stackItem(g, k, x, y2, 0.4, { lay, rot: r }); cap(k + ' · lay ' + lay, x, y2 + 38); });
+    [['gymbag', 0, -0.3], ['tickets', 0, 0.4], ['paperwork', 0, -0.2], ['hardbacks', 1, 0.25], ['tickets', 1, 0], ['paperwork', 1, 0]].forEach(([k, lay, r], i) => { const x = B.x + 90 + i * 130; S2.stackItem(g, k, x, y2, 0.4, { lay, rot: r }); cap(k + ' · lay ' + lay, x, y2 + 38); });
   }
 
   // ===================================================== C. the book
@@ -135,11 +135,11 @@
     const fi = POPP.figure(g, 'futuresam', { seat: Cl.seat, scale: 0.76, facing: 1, pose: 'accept_v2', drawing: 3, follow: false });
     const inv = g.getTransform().inverse(), P = v => { const q = Array.isArray(v) ? { x: v[0], y: v[1] } : v; const r = inv.transformPoint(new DOMPoint(q.x, q.y)); return { x: r.x, y: r.y }; };
     const lap = { x: P(fi.hip).x + 92 * 0.76 / 0.93, y: Cl.seat.y - 26 * 0.76 / 0.93 };   // act 4's lapAt, at .76
-    const pile = S2.lapStack(g, lap.x, lap.y, 0.4, { items: ['paperwork', 'books', 'gymbag', 'tickets', 'paperwork'], seed: 2 });
+    const pile = S2.lapStack(g, lap.x, lap.y, 0.4, { items: ['paperwork', 'hardbacks', 'gymbag', 'tickets', 'paperwork'], seed: 2 });
     // Present Sam, his wall calendar, the floor stack with the phone
     BDR.calendar(g, 470, 960, 470, 410, { fill: T.white, weekdays: false, numbers: false, first: 2, days: 30, blocks: [3, 4, 5, 6, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 23, 24, 25, 26, 27].map((d, i) => ({ day: d, colour: [T.burnt, T.slate, T.terracotta][i % 3], h: 0.3 + (i * 37 % 5) / 10 })) });
     POPP.figure(g, 'sam', { x: 330, y: 1480, scale: 0.76, facing: 1, pose: 'stand_v2', drawing: 0, shoes: 'battered', follow: false });
-    const fl = S2.lapStack(g, 560, 1480, 0.55, { items: ['books', 'paperwork'], seed: 4 });
+    const fl = S2.lapStack(g, 560, 1480, 0.55, { items: ['hardbacks', 'paperwork'], seed: 4 });
     S2.phoneFlat(g, fl.top.x, fl.top.y + 4, 1.2, { notif: { u: 1 }, t: 0 });
     // the note card mid-fall
     const p = S2.noteDrop(8 / 12, {});

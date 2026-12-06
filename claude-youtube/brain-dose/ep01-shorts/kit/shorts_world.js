@@ -25,13 +25,15 @@
  *   through {x, y, w, h}: the window's glass rect (windowOpen(...).glass). Past the sill (above the rect's bottom) the
  *   ribbon is outside: drawn only inside that rect, so it shows through the opening and the panes and is gone above
  *   the head. Draw windowOpen 'front' after the form, so the raised sash sits over it.
- *   zip 0-1: the end, 3 drawings (.33 .67 1): the whole ribbon whips up the path and out (speed lines on the first
- *   two), then it is gone; left 'sheet' (default: one sheet stays on the board) | 'empty'.
+ *   zip 0-1: the end, 3 drawings (0-.33, .33-.67, .67-1): the whole ribbon whips up the path and out, its tail
+ *   22% then 70% of the way along (speed lines behind it), then it is gone; left 'sheet' (default: one sheet stays on
+ *   the board) | 'empty' (applies at zip 1).
  *   stamped: a wordless terracotta double-rule mark on the sheet: true = down; a number 0-1 = the slam over 3 drawings
  *   (135%, 92%, 100%, as BDR.stamp), 1 = down.
  *   -> {clip, face {x, y, w, h} (the sheet on the board), bottom, gripL, gripR, ribbonEnd}
  * W2 windowOpen(g, layer, {open 0-1, x, y, scale, window, bg, ink, lw})   the portrait wardrobe's window (110-430 x
- *   420-770 at scale 1) with its lower sash raised by open (open 1 = fully up). layer 'back' (draw right after
+ *   420-770 at scale 1) with its lower sash raised by open (open 1 = fully up; open 0 draws nothing, so the window is
+ *   the wardrobe's own; the sash's inner bead, tint and glare fade in by open .25). layer 'back' (draw right after
  *   POPW.wardrobe: clears the lower sash where it was) | 'front' (after the ribbon: the raised sash and frame bars).
  *   -> {opening {x, y, w, h}, glass {x, y, w, h} (pass to form as `through`), sash {x, y, w, h}}
  * W3 glassHood(g, x, y, s, {w, h, glass, lock, key, impact, line, t})   a bottomless glass case: base frame, top frame,
@@ -65,7 +67,7 @@
   const C = POPW.C, col = POPW.col, TAU = Math.PI * 2, DEG = Math.PI / 180;
   const D2 = t => Math.floor((t || 0) * 12 + 1e-6);   // drawing index, on 2s at 24 fps
   const cl01 = v => Math.max(0, Math.min(1, +v || 0));
-  const TOK = { forest: '#23432F', ochre: '#D8A84E', paper: '#FAF6EC', terracotta: '#C4553D', brass: '#B8873A', brassDeep: '#8A6530', rule: '#8C8578' };
+  const TOK = { forest: '#23432F', ochre: '#D8A84E', paper: '#FAF6EC', terracotta: '#C4553D', terracottaDeep: '#8F3B2B', brass: '#B8873A', brassDeep: '#8A6530', rule: '#8C8578' };
 
   // ------------------------------------------------------------------ helpers (local copies of POPW's conventions)
   function mapA(a, f) {
@@ -171,7 +173,7 @@
       if (Math.hypot(pts[0][0] - c.x, pts[0][1] - c.y) < 40 * s) pts[0] = [c.x, c.y]; else pts.unshift([c.x, c.y]);
       if (pts.length < 2) pts.push([c.x, c.y - 1]);
       const pathLen = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
-      const shift = zd === 1 ? 0.45 * pathLen : zd === 2 ? pathLen + feed * 0.6 : 0;
+      const shift = zd === 1 ? 0.22 * pathLen : zd === 2 ? 0.7 * pathLen : 0;   // the tail: off the clip, then in the opening
       const { line } = ribbonLine(pts, shift, feed, 6 * s, zd ? 0 : 40 * s);
       const hw = PAPER.w / 2 * s * (zd ? 0.88 : 1), pitch = 15 * s, lwp = (o.lw || 2.5);
       // rows are counted from the free end, so they ride up with feed: row k0 at the free end side
@@ -196,19 +198,20 @@
   // ------------------------------------------------------------------ W2 the window, lower sash raised
   const WIN = { x0: 110, x1: 430, y0: 420, y1: 770 };   // POPW.wardrobe({portrait: true}) at scale 1
   function windowOpen(g, layer, o) {
-    o = o || {}; const k = o.scale || 1, ox = o.x || 0, oy = o.y || 0, w = o.window || WIN, open = cl01(o.open == null ? 1 : o.open);
+    o = o || {}; const k = o.scale || 1, ox = o.x || 0, oy = o.y || 0, w = o.window || WIN, open = cl01(o.open == null ? 1 : o.open), fa = Math.min(1, open * 4);
     const xi0 = w.x0 + 14, xi1 = w.x1 - 14, yi0 = w.y0 + 14, yi1 = w.y1 - 14, mid = (w.y0 + w.y1) / 2 + 20, dy = open * (mid - yi0);
     const lw = (o.lw != null ? o.lw : Math.max(1.15, 2.75 * k)) / k, bg = col(o.bg, 'sky'), ink = col(o.ink, 'white');
     g.save(); g.translate(ox, oy); g.scale(k, k); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = ink; g.lineWidth = lw;
-    if (layer === 'back') {   // clear the lower sash where it stood (its rail and lower mullion); the view through is the field
+    if (open <= 0) { /* shut: the wardrobe's own window, untouched */ }
+    else if (layer === 'back') {   // clear the lower sash where it stood (its rail and lower mullion); the view through is the field
       g.fillStyle = bg; g.fillRect(xi0 + 1.5, mid - lw * 1.2, xi1 - xi0 - 3, yi1 - mid + lw * 1.2 - 1.5);
     } else {
       const sy0 = mid - dy, sy1 = yi1 - dy;
-      g.save(); g.fillStyle = hexA(C.white, 0.06); g.fillRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.restore();
-      g.strokeRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.strokeRect(xi0 + 8, sy0 + 8, xi1 - xi0 - 16, sy1 - sy0 - 16);
-      seg(g, (xi0 + xi1) / 2, sy0 + 8, (xi0 + xi1) / 2, sy1 - 8);
-      g.save(); g.lineWidth = lw * 2; seg(g, xi0, sy1, xi1, sy1); g.restore();   // the sash's bottom rail, now up
-      faint(g, 0.55, () => { g.lineWidth = lw * 1.1; seg(g, xi0 + 20, sy1 - 18, xi0 + 20 + 40, sy0 + 22); });   // a glare stroke
+      g.save(); g.fillStyle = hexA(C.white, 0.06 * fa); g.fillRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.restore();
+      g.strokeRect(xi0, sy0, xi1 - xi0, sy1 - sy0); faint(g, fa, () => g.strokeRect(xi0 + 8, sy0 + 8, xi1 - xi0 - 16, sy1 - sy0 - 16));
+      seg(g, (xi0 + xi1) / 2, sy0, (xi0 + xi1) / 2, sy1);
+      g.save(); g.lineWidth = lw * (1 + fa); seg(g, xi0, sy1, xi1, sy1); g.restore();   // the sash's bottom rail, now up
+      faint(g, 0.55 * fa, () => { g.lineWidth = lw * 1.1; seg(g, xi0 + 20, sy1 - 18, xi0 + 20 + 40, sy0 + 22); });   // a glare stroke
       // the frame's head and jambs, over anything passing behind them
       seg(g, xi0, yi0, xi1, yi0); seg(g, xi0, yi0, xi0, yi1); seg(g, xi1, yi0, xi1, yi1);
     }
@@ -273,7 +276,7 @@
   function keyDraw(g, o, lw) {
     g.save(); g.strokeStyle = C.black; g.lineWidth = lw * 0.8;
     poly(g, [[5, -1.9], [27, -1.9], [27, 3.6], [24, 3.6], [24, 1.9], [21, 1.9], [21, 4.2], [18, 4.2], [18, 1.9], [5, 1.9]], TOK.ochre);   // shaft and bit
-    g.beginPath(); g.arc(0, 0, 7, 0, TAU); g.arc(0, 0, 2.6, 0, TAU, true); g.fillStyle = TOK.ochre; g.fill('evenodd'); g.stroke(); circ(g, 0, 0, 2.6, null);
+    g.beginPath(); g.arc(0, 0, 7, 0, TAU); g.moveTo(2.6, 0); g.arc(0, 0, 2.6, 0, TAU, true); g.fillStyle = TOK.ochre; g.fill('evenodd'); g.stroke(); circ(g, 0, 0, 2.6, null);
     faint(g, 0.5, () => { g.strokeStyle = TOK.brassDeep; g.lineWidth = lw * 0.6; g.beginPath(); g.arc(0, 0, 4.8, 0.3, 1.6); g.stroke(); });
     g.restore();
     return { bow: { x: 0, y: 0 }, grip: { x: 0, y: 0 }, tip: { x: 27, y: 0 } };
@@ -297,9 +300,9 @@
     for (let i = 0; i <= n; i++) { const u = i / n, [x, y, nx, ny] = at(u), b = 2.2 * Math.cos(u * bumps * TAU); P.push([x + nx * b, y + ny * b]); }
     faint(g, 0.6, () => { g.lineWidth = lw * 0.7; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke(); });
   }
-  function crownPicto(g, cx, cy, k, lw) {   // a pictogram crown: band, terracotta cap, ochre arches, a cross on top
+  function crownPicto(g, cx, cy, k, lw, cap) {   // a pictogram crown: band, terracotta cap, ochre arches, a cross on top
     g.save(); g.translate(cx, cy); g.scale(k, k); g.lineWidth = lw / k; g.strokeStyle = C.black;
-    g.beginPath(); g.moveTo(-38, -14); g.bezierCurveTo(-40, -50, 40, -50, 38, -14); g.closePath(); g.fillStyle = C.tomato; g.fill(); g.stroke();   // the cap
+    g.beginPath(); g.moveTo(-38, -14); g.bezierCurveTo(-40, -50, 40, -50, 38, -14); g.closePath(); g.fillStyle = cap || C.tomato; g.fill(); g.stroke();   // the cap
     for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 40, -10); g.bezierCurveTo(sx * 42, -50, sx * 8, -60, 0, -56); g.lineWidth = lw * 2.6 / k; g.strokeStyle = C.black; g.stroke(); g.lineWidth = lw * 1.4 / k; g.strokeStyle = TOK.ochre; g.stroke(); }
     g.strokeStyle = C.black; g.lineWidth = lw / k;
     rr(g, -44, -16, 88, 22, 4); g.fillStyle = TOK.ochre; g.fill(); g.stroke();
@@ -321,37 +324,37 @@
     rr(g, -hw, -hh, CARD.w, CARD.h, 12); g.fillStyle = col(o.colour, 'cream'); g.fill(); g.stroke();
     scallopBorder(g, hw, hh, 16, lw);
     // the pictogram, left; the caption, right
-    const px = -hw + 150, py = 6;
+    const px = -hw + 140, py = 6;
     if (kind === 'royal') {
       crownPicto(g, px, py - 32, 1.05, lw);
       g.save(); for (const [stroke, w2] of [[C.black, 3.2], [TOK.ochre, 1.6]]) { g.strokeStyle = stroke; g.lineWidth = lw * w2; for (const dx of [-20, 20]) { g.beginPath(); g.arc(px + dx, py + 50, 30, 0, TAU); g.stroke(); } } g.restore();
     } else if (kind === 'inauguration') {
       // bunting: a sagging string of plain pennants (no flags, seals or emblems)
-      const bx0 = px - 100, bx1 = px + 100, by = x => py - 92 + 16 * (1 - ((x - px) / 100) ** 2);
+      const bx0 = px - 100, bx1 = px + 100, by = x => py - 104 + 14 * (1 - ((x - px) / 100) ** 2);
       g.save(); g.lineWidth = lw * 0.8; g.beginPath(); for (let x = bx0; x <= bx1; x += 4) { x === bx0 ? g.moveTo(x, by(x)) : g.lineTo(x, by(x)); } g.stroke(); g.restore();
       const pc = [C.tomato, TOK.ochre, TOK.forest, C.white, C.tomato, TOK.ochre, TOK.forest];
-      pc.forEach((c, i) => { const x = bx0 + 14 + i * 28.6, y = by(x); poly(g, [[x - 11, y], [x + 11, y + 1], [x, y + 24]], c); });
+      pc.forEach((c, i) => { const x = bx0 + 14 + i * 28.6, y = by(x); poly(g, [[x - 11, y], [x + 11, y + 1], [x, y + 21]], c); });
       // the lectern: a slanted top on a tapered stand, a plain front panel, a microphone on a short stalk
       poly(g, [[px - 52, py - 14], [px + 52, py - 14], [px + 42, py + 2], [px - 42, py + 2]], TOK.ochre);
       poly(g, [[px - 36, py + 2], [px + 36, py + 2], [px + 30, py + 104], [px - 30, py + 104]], TOK.forest);
       rr(g, px - 46, py + 104, 92, 10, 3); g.fillStyle = TOK.forest; g.fill(); g.stroke();
       faint(g, 0.55, () => { g.strokeStyle = C.cream; g.lineWidth = lw * 0.9; rr(g, px - 20, py + 22, 40, 60, 4); g.stroke(); });
-      g.save(); g.lineWidth = lw * 1.6; g.beginPath(); g.moveTo(px + 18, py - 14); g.quadraticCurveTo(px + 26, py - 40, px + 12, py - 52); g.stroke(); g.restore();
-      g.save(); g.translate(px + 10, py - 56); g.rotate(-0.5); rr(g, -6, -11, 12, 20, 6); g.fillStyle = C.black; g.fill(); g.restore();
+      g.save(); g.lineWidth = lw * 1.6; g.beginPath(); g.moveTo(px + 22, py - 14); g.quadraticCurveTo(px + 26, py - 30, px + 14, py - 38); g.stroke(); g.restore();
+      g.save(); g.translate(px + 11, py - 41); g.rotate(-0.9); rr(g, -5, -9, 10, 16, 5); g.fillStyle = C.black; g.fill(); g.restore();
     } else if (kind === 'planets') {
-      g.save(); g.lineWidth = lw * 0.9; g.globalAlpha *= 0.8; seg(g, px - 118, py, px + 118, py); g.restore();
-      faint(g, 0.45, () => { for (const [sx, sy2] of [[-110, -80], [-40, -96], [60, -86], [104, -40], [-96, 70], [20, 92], [96, 76]]) circ(g, px + sx, py + sy2, 2.2, C.black, false); });
-      const P = [[-88, 22, C.tomato], [-30, 30, C.olive], [36, 20, C.sky], [92, 26, TOK.forest]];
+      g.save(); g.lineWidth = lw * 0.9; g.globalAlpha *= 0.8; seg(g, px - 108, py, px + 108, py); g.restore();
+      faint(g, 0.45, () => { for (const [sx, sy2] of [[-96, -74], [-34, -92], [52, -84], [98, -44], [-88, 66], [16, 88], [90, 72]]) circ(g, px + sx, py + sy2, 2.2, C.black, false); });
+      const P = [[-78, 16, C.tomato], [-26, 22, C.olive], [28, 15, C.sky], [80, 19, TOK.forest]];
       P.forEach(([dx, r, c], i) => {
         const x = px + dx;
-        if (i === 2) { g.save(); g.lineWidth = lw * 2.4; g.strokeStyle = C.black; g.beginPath(); g.ellipse(x, py, r * 1.9, r * 0.5, -0.22, Math.PI, TAU); g.stroke(); g.lineWidth = lw * 1.1; g.strokeStyle = TOK.ochre; g.stroke(); g.restore(); }
+        if (i === 2) { g.save(); g.lineWidth = lw * 2.4; g.strokeStyle = C.black; g.beginPath(); g.ellipse(x, py, r * 1.75, r * 0.5, -0.22, Math.PI, TAU); g.stroke(); g.lineWidth = lw * 1.1; g.strokeStyle = TOK.ochre; g.stroke(); g.restore(); }
         circ(g, x, py, r, c);
         faint(g, 0.25, () => { g.fillStyle = C.white; g.beginPath(); g.arc(x - r * 0.3, py - r * 0.3, r * 0.42, 0, TAU); g.fill(); });
-        if (i === 2) { g.save(); g.lineWidth = lw * 2.4; g.strokeStyle = C.black; g.beginPath(); g.ellipse(x, py, r * 1.9, r * 0.5, -0.22, 0, Math.PI); g.stroke(); g.lineWidth = lw * 1.1; g.strokeStyle = TOK.ochre; g.stroke(); g.restore(); }
+        if (i === 2) { g.save(); g.lineWidth = lw * 2.4; g.strokeStyle = C.black; g.beginPath(); g.ellipse(x, py, r * 1.75, r * 0.5, -0.22, 0, Math.PI); g.stroke(); g.lineWidth = lw * 1.1; g.strokeStyle = TOK.ochre; g.stroke(); g.restore(); }
       });
     }
     // the caption: Lato Black caps, 44 px at s 1 (shrunk only to fit), centred in the right part
-    const lines = CAPTION[kind] || [], cx = -hw + 300 + 135, maxW = 300;
+    const lines = CAPTION[kind] || [], cx = (-hw + 260 + hw - 34) / 2, maxW = 2 * hw - 294;
     g.save(); g.fillStyle = C.black; g.textAlign = 'center'; g.textBaseline = 'middle';
     let size = 44; const setF = () => { g.font = `900 ${size}px "Lato", Arial, sans-serif`; if ('letterSpacing' in g) g.letterSpacing = (size * 0.03).toFixed(2) + 'px'; };
     setF(); const widest = Math.max(...lines.map(l => g.measureText(l).width)); if (widest > maxW) { size = Math.floor(44 * maxW / widest); setF(); }
@@ -386,16 +389,16 @@
     g.save(); g.lineWidth = lw * 3; seg(g, ox, oy - orr, ox, oy - orr - 22); seg(g, ox - 8, oy - orr - 14, ox + 8, oy - orr - 14); g.lineWidth = lw * 1.5; g.strokeStyle = TOK.ochre; seg(g, ox, oy - orr - 1, ox, oy - orr - 21); seg(g, ox - 7, oy - orr - 14, ox + 7, oy - orr - 14); g.restore();
     faint(g, 0.3, () => { g.fillStyle = C.white; g.beginPath(); g.arc(ox - 9, oy - 10, 7, 0, TAU); g.fill(); });
     // the crown, right of centre
-    crownPicto(g, 30, -2, 1.0, lw);
+    crownPicto(g, 30, -2, 1.0, lw, TOK.terracottaDeep);
     // the sceptre, lying across the front of the cushion
-    g.save(); g.translate(-94, -6); g.rotate(-0.07);
+    g.save(); g.translate(-100, 12); g.rotate(-0.035);
     rr(g, 0, -4, 168, 8, 4); g.fillStyle = TOK.brass; g.fill(); g.stroke();
     for (const bx of [30, 100]) { rr(g, bx, -6, 10, 12, 2); g.fillStyle = TOK.ochre; g.fill(); g.stroke(); }
     circ(g, -2, 0, 6, TOK.ochre);
     poly(g, [[166, -9], [180, 0], [166, 9]], TOK.ochre); circ(g, 186, 0, 9, TOK.ochre); circ(g, 186, 0, 3.6, C.tomato);
     g.lineWidth = lw * 2.4; seg(g, 195, 0, 208, 0); seg(g, 202, -6, 202, 6); g.lineWidth = lw * 1.2; g.strokeStyle = TOK.ochre; seg(g, 196, 0, 207, 0); seg(g, 202, -5, 202, 5);
     g.restore();
-    return { top: { x: 30, y: -86 }, crown: { x: 30, y: -40 }, orb: { x: ox, y: oy }, sceptre: { x: -6, y: -12 } };
+    return { top: { x: 30, y: -86 }, crown: { x: 30, y: -40 }, orb: { x: ox, y: oy }, sceptre: { x: -2, y: 9 } };
   }
   function jewelsInCase(g, res, o) {
     o = o || {}; const a = res && res.anchors, v = a && a.vitrines && a.vitrines.find(q => q.item === 'shoes'); if (!v) return null;

@@ -14,21 +14,27 @@
  *   s = 1 suits a cast member ~700 px tall; Look B's set has both Sams at POPP scale .76.
  *   Deterministic: no Math.random, no clock; motion steps on 2s (12 drawings a second).
  *   Colours: the editorial palette (POPW.C, read at draw time) and Ep01's forest #23432F, ochre #D8A84E, paper #FAF6EC.
- *   No shoe yellow, no salmon, no lavender; #86CFEA only on the phone's notification. Wordless: no brands, logos, apps,
- *   words or numbers anywhere.
+ *   No shoe yellow, no salmon, no plum; lavender only on Future Sam's note card; #86CFEA only on the phone's notification.
+ *   Wordless: no brands, logos, apps, words or numbers anywhere, except the note card's script text.
  *
  * STACK ITEMS
- *   stackItem(g, kind, x, y, s, {rot, flip, lay, colour})  -> {w, h, top}   origin = bottom centre, ~200-240 wide at s 1;
- *            top = where the next item's origin goes. Three new kinds; every other kind (moving, favour, project, books,
+ *   stackItem(g, kind, x, y, s, {rot, flip, lay, sx, sy, colour})  -> {w, h, top}   origin = bottom centre, ~200-240 wide
+ *            at s 1; top = where the next item's origin goes; sx, sy squash about the origin (the landing). Four new kinds; every other kind (moving, favour, project, books,
  *            voucher, shoebox, invite_*) goes straight to POPW.stackItem, untouched.
  *            lay: 1 = lying on the pile (default; seen from ~37 deg above, like Ep01's lap stack), 0 = in the air (the toss:
  *            face-on, for flying with rot). Anything between eases one into the other (the toss's landing drawing).
  *            view: 'stack' = lay 1, 'air' = lay 0 (World's draft names; still accepted).
  *     'gymbag'     a duffel, 240 x 104 body, handles up to 130 (stack: flopped over the top) or 150 (air: standing).
- *                  colour 'terracotta' (default, #C4553D) | 'plum' (#7B5E8C) | any hex; cream webbing, a zip; no logo.
+ *                  colour 'terracotta' (default, #C4553D) | 'forest' | 'slate' (a second bag); cream webbing, a zip; no
+ *                  logo. Never plum: in Ep01 and its Shorts plum is the wine scenario's only.
  *                  -> + handle (the handles' top)
  *     'tickets'    two of POPW.mockTicket fanned (slate and terracotta bands; no words, numbers or codes). colour, colour2.
  *     'paperwork'  a loose sheaf, 196 x 140 sheets, ruled lines on the top one only. n (1-8 sheets, default 5).
+ *     'hardbacks'  Short 02's books: three plain hardbacks lying flat, blank spines toward us, Ep01's 'books' shape (200 x 84)
+ *                  in forest, ochre and terracotta (Ep01's own 'books' has a plum middle book: don't use it in Short 02).
+ *                  n 1-3 (from the bottom), colours [3] to override.
+ *   Short 02's pile is the script's items only: paperwork, gymbag, hardbacks, tickets. Ep01's other kinds still pass
+ *   through, but 'shoebox' shows a sliver of the shoe yellow and 'books' a plum book: keep them out of Short 02.
  *   lapStack(g, x, y, s, {items, n, seed, rot})  POPW.lapStack's pile (the same seeded scatter, call for call), able to
  *            take the new kinds. With only Ep01 kinds it draws exactly what POPW.lapStack draws. -> {top, items [{kind, x, y,
  *            rot}]} (each item's origin: draw the newest yourself with stackItem to drop it in).
@@ -87,10 +93,11 @@
   const D2 = t => Math.floor((t || 0) * 12 + 1e-6);   // drawing index, on 2s at 24 fps
   const cl01 = v => Math.max(0, Math.min(1, +v || 0));
   const lerp = (a, b, u) => a + (b - a) * u;
-  const TOK = { forest: '#23432F', ochre: '#D8A84E', paper: '#FAF6EC', terracotta: '#C4553D', terracottaShade: '#9C4231',
-    plum: '#7B5E8C', plumShade: '#5E4870', slate: '#5F7FA0', glow: '#86CFEA', screen: '#26323F', rule: '#8C8578',
+  const TOK = { forest: '#23432F', forestShade: '#162B1E', ochre: '#D8A84E', paper: '#FAF6EC', terracotta: '#C4553D', terracottaShade: '#9C4231',
+    slate: '#5F7FA0', slateShade: '#486480', glow: '#86CFEA', screen: '#26323F', rule: '#8C8578', cream: '#F3E6C8',
     edge: '#3A3540', bump: '#34303A', bar: '#9A958C' };
-  const BAG = { terracotta: [TOK.terracotta, TOK.terracottaShade], plum: [TOK.plum, TOK.plumShade] };
+  // no plum anywhere: in Ep01 and its Shorts plum belongs to the wine scenario only
+  const BAG = { terracotta: [TOK.terracotta, TOK.terracottaShade], forest: [TOK.forest, TOK.forestShade], slate: [TOK.slate, TOK.slateShade] };
 
   // ------------------------------------------------------------------ helpers (POPW's own conventions)
   function mapA(a, f) {
@@ -174,7 +181,21 @@
     const hTot = H * k + 4 + n * lift;
     return { w: W, h: hTot, top: { x: 0, y: -hTot + H * k * 0.45 * lay } };
   }
-  const NEW_KINDS = { gymbag: gymBagDraw, tickets: ticketsDraw, paperwork: paperworkDraw };
+  // three plain hardbacks lying flat, blank spines toward us: Ep01's 'books' geometry (196 / 184 / 200 x 28, the same
+  // offsets) in Short 02's colours (Ep01's middle book is editorial violet = plum, the wine scenario's colour). n 1-3.
+  const HARDBACKS = [[196, TOK.forest], [184, TOK.ochre], [200, TOK.terracotta]];
+  function hardbacksDraw(g, o, lw) {
+    const n = Math.max(1, Math.min(3, Math.round(o.n == null ? 3 : o.n))), cs = o.colours || [];
+    let y = 0;
+    for (let i = 0; i < n; i++) {
+      const [bw, c0] = HARDBACKS[i], dx = [0, 6, -4][i];
+      rr(g, dx - bw / 2, y - 28, bw, 28, 4); g.fillStyle = cs[i] ? col(cs[i]) : c0; g.fill(); g.stroke();
+      g.save(); g.strokeStyle = TOK.cream; g.lineWidth = lw * 1.2; g.globalAlpha *= 0.7; seg(g, dx - bw / 2 + 18, y - 22, dx - bw / 2 + 18, y - 6); seg(g, dx + bw / 2 - 18, y - 22, dx + bw / 2 - 18, y - 6); g.restore();
+      y -= 28;
+    }
+    return { w: 200, h: -y, top: { x: 0, y } };
+  }
+  const NEW_KINDS = { gymbag: gymBagDraw, tickets: ticketsDraw, paperwork: paperworkDraw, hardbacks: hardbacksDraw };
   function stackItem(g, kind, x, y, s, o) {
     o = o || {};
     if (!NEW_KINDS[kind]) {   // an Ep01 kind: POPW draws it (a squash goes round it)
