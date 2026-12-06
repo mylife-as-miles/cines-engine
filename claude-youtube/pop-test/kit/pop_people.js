@@ -399,7 +399,7 @@
       bottom: { type: 'skirt', color: PAL.tomato, hem: .6 },
       shoes: { type: 'slipper', color: PAL.lilac, fluff: '#ffffff' },
       acc: { glasses: 'huge' },
-      over: { stand: { root: [0, -.95], lean: 3, ptilt: 0, tilt: 0, head: { tilt: -8 }, lB: { f: [-.30, 0], a: -10 }, lF: { f: [.28, 0], a: 10 }, aB: { h: [.16, .80], s: 'relax', b: 1, r: 0 }, aF: { h: [.30, .70], s: 'relax', b: 1, r: -30 } } }
+      over: { stand: { root: [0, -.95], lean: -7, ptilt: -3, tilt: 7, head: { tilt: -18, dx: .03 }, expr: 'smug', lB: { f: [-.26, 0], a: -14 }, lF: { f: [.30, 0], a: 16 }, aB: { h: [-.14, .50], s: 'fist', b: -1, r: -30, z: 'back' }, aF: { h: [.30, -.30], s: 'point', b: -1, r: -84 } } }
     },
     // Uncle Mo (round 1's Femi): leaf-print shirt, cream trousers, moustache, glasses, socks and sandals.
     mo: {
@@ -444,7 +444,7 @@
       bottom: { type: 'shorts', color: PAL.bottle, len: .36, w: 40 },
       shoes: { type: 'welly', color: PAL.sun, h: .44, sole: INK },
       acc: {},
-      over: { stand: { root: [0, -.975], lean: 2, ptilt: 0, tilt: 0, head: { tilt: -12 }, lB: { f: [-.20, 0], a: -8 }, lF: { f: [.18, 0], a: 8 }, aB: { h: [-.24, .84], s: 'relax', b: -1, r: 0 }, aF: { h: [.26, .80], s: 'relax', b: 1, r: 0 } } }
+      over: { stand: { root: [0, -.97], lean: 5, ptilt: 5, tilt: -6, head: { tilt: 8 }, lB: { f: [-.16, 0], a: -6 }, lF: { f: [.14, -.06], a: 40, b: 1 }, aB: { h: [-.12, .86], s: 'relax', b: -1, r: 0 }, aF: { h: [.30, .06], s: 'relax', b: -1, r: 0, k: [.26, .52] } } }
     },
     // Bo, the teen cousin: tall and sleepy, tracksuit with side stripes, socks and slides.
     bo: {
@@ -473,7 +473,7 @@
       socks: { color: PAL.tangerine, h: 0.24 },
       shoes: { type: 'trainer', color: '#ffffff', sole: '#ffffff', stripe: PAL.tomato, big: 1 },
       acc: {},
-      over: { stand: { root: [0, -.96], lean: -4, ptilt: -4, tilt: 4, head: { tilt: -16 }, lB: { f: [-.30, 0], a: -6 }, lF: { f: [.28, 0], a: 6 }, aB: { h: [-.30, .80], s: 'open', b: -1, r: 10 }, aF: { h: [.32, .78], s: 'open', b: 1, r: -10 } } }
+      over: { stand: { root: [0, -.96], lean: -9, ptilt: -8, tilt: 6, head: { tilt: -20 }, lB: { f: [-.30, 0], a: -6 }, lF: { f: [.30, 0], a: 10 }, aB: { h: [-.36, .66], s: 'open', b: -1, r: 30 }, aF: { h: [.12, .48], s: 'fist', b: 1, r: 30 } } }
     },
     biscuit: {
       id: 'biscuit', name: 'Biscuit', role: 'the dog', seed: 61, dog: true, expr: 'happy',
@@ -724,9 +724,9 @@
     ask: { loop: true, hold: 3, hero: 1, keys: [X(AK, { lean: 10, aF: { h: [.36, -.08] } }), AK, X(AK, { aF: { h: [.46, -.30] }, head: { tilt: -13 } })] },
     pop: { loop: false, hold: 1, hero: 1, keys: [
       X(STAND, { sq: [1.2, .82], root: [0, -.84], lean: 0, ptilt: 0, tilt: 0, lB: lg(-.24, 0), lF: lg(.24, 0), aB: am(-.18, .56, 'fist', 1, 0), aF: am(.18, .56, 'fist', -1, 0), head: { tilt: 10 }, expr: 'squint', fr: 1 }),
-      X(STAND, { sq: [.84, 1.2], root: [0, -1.0], air: .05, lean: 0, ptilt: 0, tilt: 0, lB: lg(-.08, 0, 24), lF: lg(.08, 0, -24), aB: am(-.46, -.70, 'open', 1, 10), aF: am(.48, -.72, 'open', -1, -10), head: { tilt: -16 }, expr: 'o', burst: 1, fr: 1 }),
-      X(STAND, { sq: [1.06, .95], root: [0, -.94], lean: 0, ptilt: 2, tilt: 0, lB: lg(-.22, 0), lF: lg(.22, 0), aB: am(-.40, .30, 'open', 1, 20), aF: am(.40, .28, 'open', -1, -20), head: { tilt: -6 }, expr: 'grin', fr: 2 }),
-      X(STAND, { expr: 'grin', fr: 6 })] },
+      X(STAND, { sq: [.84, 1.2], root: [0, -1.0], air: .05, lean: -4, ptilt: 4, tilt: 7, lB: lg(-.12, -.07, 34), lF: lg(.08, 0, -18), aB: am(-.30, -.80, 'open', 1, 20), aF: am(.58, -.46, 'open', -1, -34), head: { tilt: -22 }, expr: 'o', burst: 1, fr: 1 }),
+      X(STAND, { sq: [1.06, .95], root: [0, -.94], lean: 8, ptilt: -4, tilt: 4, lB: lg(-.26, 0, -6), lF: lg(.20, -.03, 20), aB: am(-.18, .66, 'relax', 1, 0), aF: am(.50, -.08, 'open', -1, -40), head: { tilt: 6 }, expr: 'smug', fr: 2 }),
+      X(STAND, { lean: 2, head: { tilt: 2 }, aF: am(.30, .40, 'relax', 1, 0), expr: 'blank', fr: 6 })] },
     // head turn to camera: profile, ONE smear drawing, front with overshoot, settle (opts.look does it on any pose)
     look: { loop: false, hold: 1, hero: 2, keys: [X(STAND, { fr: 3 }), X(STAND, { head: { front: .5 }, fr: 1 }), X(STAND, { head: { front: 1, tilt: -10 }, expr: 'o', fr: 1 }), X(STAND, { head: { front: 1, tilt: -3 }, fr: 6 })] }
   });

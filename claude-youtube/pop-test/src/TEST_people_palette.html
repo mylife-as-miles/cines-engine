@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pop Test — palette round trip</title>
+<!-- Test for POPP.setPalette: draws the same scene in bright, editorial, bright again.
+     PASS = the two bright renders are pixel-identical AND editorial differs from bright.
+     Run: node tools/shoot.js src/TEST_people_palette.html /tmp/palette_test.png 1600 900 300
+     (the result is printed on the image and left in window.TEST_RESULT / document.title) -->
+<style>html,body{margin:0;background:#16121a}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="../kit/pop_people.js"></script>
+<script>
+(function () {
+  const out = document.getElementById('c'), og = out.getContext('2d');
+  const W = 1600, H = 300;
+  function scene() {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'), P = POPP.PAL;
+    g.fillStyle = P.yellow; g.fillRect(0, 0, W / 2, H); g.fillStyle = P.violet; g.fillRect(W / 2, 0, W / 2, H);
+    const s = .36, y = H - 20;
+    ['dex', 'rosa', 'mo', 'lena', 'pip', 'bo', 'zuzu'].forEach((id, i) => POPP.figure(g, id, { x: 60 + i * 100, y, scale: s, pose: 'stand' }));
+    POPP.figure(g, 'biscuit', { x: 760, y, scale: .4, pose: 'catch', drawing: 2 });
+    POPP.figure(g, 'dex', { x: 900, y, scale: s, pose: 'sit_phone', seat: 60, absent: ['hand', 'legs'] });
+    POPP.figure(g, 'dex', { x: 1010, y, scale: s, pose: 'sit_table', seat: 60, absent: 'allButMouth' });
+    POPP.figure(g, 'rosa', { x: 1130, y, scale: .5, pose: 'look', drawing: 1 });
+    POPP.figure(g, 'mo', { x: 1240, y, scale: s, pose: 'sit_reach', drawing: 2, seat: 60 });
+    POPP.figure(g, 'pip', { x: 1380, y, scale: .45, pose: 'pop', drawing: 1 });
+    POPP.figure(g, 'lena', { x: 1520, y, scale: s, pose: 'stand', absent: true, absentFill: '#9263d1' });
+    POPP.hand(g, 1560, 60, 'forkP', { size: 50, angle: -70, skin: '#ff9cb6' });
+    return c;
+  }
+  POPP.setPalette('bright'); const a = scene();
+  POPP.setPalette('editorial'); const b = scene();
+  POPP.setPalette('bright'); const c = scene();
+  const px = cv => cv.getContext('2d').getImageData(0, 0, W, H).data;
+  const A = px(a), B = px(b), Cc = px(c);
+  let diffAC = 0, diffAB = 0;
+  for (let i = 0; i < A.length; i++) { if (A[i] !== Cc[i]) diffAC++; if (A[i] !== B[i]) diffAB++; }
+  const pass = diffAC === 0 && diffAB > 0;
+  og.drawImage(a, 0, 0); og.drawImage(b, 0, H); og.drawImage(c, 0, 2 * H);
+  og.fillStyle = pass ? '#14704a' : '#f8483a'; og.fillRect(0, 0, 560, 40);
+  og.fillStyle = '#fff'; og.font = '700 18px Helvetica, Arial, sans-serif';
+  og.fillText((pass ? 'PASS' : 'FAIL') + ` · bright vs bright again: ${diffAC} bytes differ · bright vs editorial: ${diffAB}`, 10, 26);
+  window.TEST_RESULT = { pass, diffAC, diffAB }; document.title = (pass ? 'PASS ' : 'FAIL ') + JSON.stringify(window.TEST_RESULT);
+  console.log(document.title);
+  window.FRAME_READY = true;
+})();
+</script>
+</body></html>

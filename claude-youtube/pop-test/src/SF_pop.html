@@ -12,20 +12,40 @@
 // Page contract (canvas_render.js): canvas #c 1920x1080, window.draw(mode,t), window.READY.
 // Stills via tools/shoot.js: SF_pop.html?m=sf1 (sets window.FRAME_READY).
 // Everything is drawn from the drawing index d = floor(t*12): the film is on 2s at 24 fps.
-const W=1920,H=1080,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W=1920,H=1080;const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+function setCanvas(w,h){if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}W=w;H=h;}
 const FPS=12,LW=2.6;
 const C=POPW.C;
 const COL={violet:C.violet,pink:C.pink,butter:C.butter,tomato:C.tomato,tangerine:C.tangerine,olive:C.olive,bottle:C.bottle,
   sky:C.sky,black:C.black,white:C.white,lilac:C.lilac,blush:C.blush,cream:C.cream,mint:C.mint,peach:C.peach,coral:C.coral,
   potato:'#F7C04A',crust:'#D9822B',glow:'#BFEFFF'};
 const FIELD={lunch:COL.sky,title:COL.bottle,sofa:COL.pink};
+// ---------- palettes: ?pal=bright|editorial (or a mode suffix, e.g. draw('brain@editorial', t)) ----------
+// Calls the kits' setPalette when they have it. Until then World's colour table is swapped in place (page-side
+// fallback, runtime only); POPP keeps its own colours. Page-only colours have their own pair below.
+const PAL_EDITORIAL={butter:'#D8A84E',pink:'#D9957F',violet:'#7B5E8C',tangerine:'#D9783F',tomato:'#C4553D',olive:'#8A8A45',bottle:'#23432F',
+  sky:'#5F7FA0',cream:'#F3E6C8',white:'#F6EEDC',lilac:'#9C8AB0',lilacPale:'#DCD3E3',blush:'#E8C2B4',coral:'#D8775C',peach:'#E2A47F',mint:'#A9C9B5'};
+const PAL_BRIGHT=Object.fromEntries(Object.keys(PAL_EDITORIAL).map(k=>[k,C[k]]));
+const PAGE_PAL={bright:{potato:'#F7C04A',crust:'#D9822B',glow:'#BFEFFF',glow2:'#7FD3F5'},editorial:{potato:'#D8A84E',crust:'#B8743A',glow:'#D3DCE3',glow2:'#93A9BF'}};
+let PAL='bright';
+function applyPalette(name){
+  name=name==='editorial'?'editorial':'bright';
+  if(name===PAL)return;
+  if(typeof POPW.setPalette==='function')POPW.setPalette(name);
+  else{const t=name==='editorial'?PAL_EDITORIAL:PAL_BRIGHT;for(const k in t)if(k in C&&t[k])C[k]=t[k];}
+  if(typeof POPP.setPalette==='function')POPP.setPalette(name);
+  for(const k in COL)if(k in POPW.C)COL[k]=POPW.C[k];
+  Object.assign(COL,PAGE_PAL[name]);
+  FIELD.lunch=COL.sky;FIELD.title=COL.bottle;FIELD.sofa=COL.pink;
+  PAL=name;
+}
 
 // ---------- small maths ----------
 function hash(a,b=0,c=0){let h=(a*374761393+b*668265263+c*2147483647)|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296;}
 const lerp=(a,b,u)=>a+(b-a)*u, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
 const ease={out:u=>1-(1-u)*(1-u),in:u=>u*u,io:u=>u<.5?2*u*u:1-2*(1-u)*(1-u)};
-function bg(g,col){g.fillStyle=col;g.fillRect(0,0,W,H);}
+function bg(g,col){g.fillStyle=col;g.fillRect(0,0,1920,1080);}
 function wline(g,col,w){g.strokeStyle=col;g.lineWidth=w||LW;g.lineCap='round';g.lineJoin='round';}
 function label(g,txt,x,y,size,col,align){POPW.label(g,txt,x,y,size,{colour:col||COL.black,align:align||'left',weight:600});}
 function bubble(g,x,y,txt,size,tail){g.font=`700 ${size}px Inter`;const w=g.measureText(txt).width+size*1.6,h=size*2.1;POPW.bubble(g,x+w/2,y-h/2,w,h,{text:txt,size,tail:tail||[x+w*0.85,y+size*0.9]});return {w,h};}
@@ -65,9 +85,9 @@ function hands(who,key,o,tF,tB){let k=key;if(tF)k=handTo(who,k,o,'aF',tF);if(tB)
 // an absent figure (or absent parts) that still hides what is behind it: a field-coloured silhouette first
 let _off=null;
 function silhouette(g,who,key,o,bgc){
-  if(!_off){_off=document.createElement('canvas');_off.width=W;_off.height=H;}
-  const x=_off.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
-  pk(x,who,key,Object.assign({},o,{absent:undefined}));x.globalCompositeOperation='source-in';x.fillStyle=bgc;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+  if(!_off){_off=document.createElement('canvas');_off.width=1920;_off.height=1200;} // scene space (not the output canvas)
+  const x=_off.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,1920,1200);
+  pk(x,who,key,Object.assign({},o,{absent:undefined}));x.globalCompositeOperation='source-in';x.fillStyle=bgc;x.fillRect(0,0,1920,1200);x.globalCompositeOperation='source-over';
   g.drawImage(_off,0,0);
 }
 function absentFig(g,who,key,o,bgc){silhouette(g,who,key,o,bgc);return pk(g,who,key,Object.assign({lw:4.2},o,{absent:true}));}
@@ -84,7 +104,7 @@ const TD={
   push:70, dessert:72, cut:78,
   letters:[80,82,84,86,88, 92,94,96,98,100], stackPop:102, dogIn:104, dogLand:106, dogSit:108, tagline:110, moIn:110, moSee:114, end:120,
 };
-const TL=TD; // the page's own clock (drawings)
+let TL=TD; // the clock the lunch code reads (drawings): TD for the ident, TS for the Short, TB for the brain sample
 const sec=d=>+(d/12).toFixed(4);
 window.TL_D=TD;
 window.TL=Object.assign({
@@ -101,14 +121,26 @@ window.TL=Object.assign({
 // The place is drawn at 1.12x so the cast can be big enough for the gags to read at phone size;
 // everyone sits on World's booster cushions so their chests clear the table.
 // =====================================================================================
-const DK=1.12, DXO=Math.round(960-960*DK), DYO=-32;
-const ORDER=['lena','mo','dex','rosa','pip'];
-const SEATS={lena:{x:330,s:1.2,b:70},mo:{x:650,s:1.28,b:56},dex:{x:1130,s:1.24,b:62},rosa:{x:1450,s:1.2,b:96},pip:{x:1712,s:1.18,b:78}};
+// Two stagings of the same set, both in the wide's scene units (1920x1080, place at 1.12x):
+//  wide  the five at the table (ident, brain sample)
+//  duo   the Short: Dex and Rosa seated close, Mo off-frame left (only his arm reaches in), Biscuit under the bowl;
+//        a vertical camera frames this staging, so nothing is a crop of the wide.
+const SETS={
+  wide:{name:'wide',ORDER:['lena','mo','dex','rosa','pip'],
+    SEATS:{lena:{x:330,s:1.2,b:70},mo:{x:650,s:1.28,b:56},dex:{x:1130,s:1.24,b:62},rosa:{x:1450,s:1.2,b:96},pip:{x:1712,s:1.18,b:78}},
+    near:[40],bowl:[915,1],dessert:[-26,138],dog:968,props:true},
+  duo:{name:'duo',ORDER:['mo','dex','rosa'],
+    SEATS:{mo:{x:470,s:1.28,b:56},dex:{x:880,s:1.24,b:62},rosa:{x:1250,s:1.2,b:96}},
+    near:false,bowl:[1062,.74],dessert:[-30,104],dog:1080,props:false},
+};
+const DK=1.12, DXO=Math.round(960-960*DK), DYO=-32, PS=DK;
+let SET=SETS.wide, ORDER=SET.ORDER, SEATS=SET.SEATS;
+function useSet(st){SET=st;ORDER=st.ORDER;SEATS=st.SEATS;}
 let CLOTH=['butter','white'];
-const dinOpts=t=>({t,bg:FIELD.lunch,scale:DK,x:DXO,y:DYO,seats:ORDER.map(n=>(SEATS[n].x-DXO)/DK),boost:ORDER.map(n=>SEATS[n].b),near:[(40-DXO)/DK],swing:true,cloth:CLOTH[0],clothStripe:CLOTH[1]});
-let _LAY=null;
+const dinOpts=t=>({t,bg:FIELD.lunch,scale:DK,x:DXO,y:DYO,seats:ORDER.map(n=>(SEATS[n].x-DXO)/DK),boost:ORDER.map(n=>SEATS[n].b),
+  near:SET.near===false?false:SET.near.map(v=>(v-DXO)/DK),swing:true,cloth:CLOTH[0],clothStripe:CLOTH[1]});
 function LAY(){
-  if(_LAY)return _LAY;
+  if(SET._lay)return SET._lay;
   const P=POPW.dining(DUM,dinOpts(0)),A=P.anchors,tb=A.table;
   const L={seat:{},plate:{},floor:P.floorY};
   ORDER.forEach((n,i)=>{L.seat[n]=A.seats[i];L.plate[n]=A.plates[i].x;});
@@ -117,12 +149,12 @@ function LAY(){
   L.FB=tb.y+tb.h;                                 // bottom of the table's face
   L.PY=L.TF-6;                                    // plates and hands sit here
   L.FY=L.floor+22;                                // feet land on the rug, just in front of the chair legs
-  L.bowl=[915,L.PY+2];
+  L.bowl=[SET.bowl[0],L.PY+2];L.bowlS=SET.bowl[1];
   L.plate.rosa=null;                              // Rosa has finished: just her dessert
-  L.dessert0=SEATS.rosa.x-26; L.dessert1=L.plate.dex+138;
-  L.dog=[968,L.FY+10];
-  _LAY=L;
-  window.TL_X={lena:SEATS.lena.x,mo:SEATS.mo.x,dex:SEATS.dex.x,rosa:SEATS.rosa.x,pip:SEATS.pip.x,biscuit:L.dog[0],
+  L.dessert0=SEATS.rosa.x+SET.dessert[0]; L.dessert1=L.plate.dex+SET.dessert[1];
+  L.dog=[SET.dog,L.FY+10];
+  SET._lay=L;
+  if(SET.name==='wide')window.TL_X={lena:SEATS.lena.x,mo:SEATS.mo.x,dex:SEATS.dex.x,rosa:SEATS.rosa.x,pip:SEATS.pip.x,biscuit:L.dog[0],
     plateLena:Math.round(L.plate.lena),plateMo:Math.round(L.plate.mo),plateDex:Math.round(L.plate.dex),platePip:Math.round(L.plate.pip),
     bowl:L.bowl[0],dessertStart:L.dessert0,dessertEnd:L.dessert1,titleBiscuit:300,title:960};
   return L;
@@ -137,13 +169,12 @@ function seatK(who,over){const ch=CH(who),S=SEATS[who],L=ch.leg,Y=LAY();
     aB:am(.2,.7,'relax',-1,0,'front'),aF:am(.3,.6,'relax',1,0,'front')},over||{});}
 
 // --- table props: World's (POPW.plate / potato / fork / fruitBowl / dessert / jug / potatoBowl), at the set's scale ---
-const PS=DK;
 const spud=(g,x,y,s,rot,seed)=>POPW.potato(g,x,y,PS*(s||1),{rot:rot||0,seed:seed||3});
 // fork held at a grip point; rot 0 = tines up (canvas radians, clockwise)
 const forkAt=(g,x,y,rot,pot)=>POPW.fork(g,x,y,PS*.9,{rot,potato:!!pot,seed:9});
 const forkDir=(rot,len)=>[Math.sin(rot)*len*PS*.9,-Math.cos(rot)*len*PS*.9];
 function phoneAt(g,x,y,s,rot,f,faceDown){
-  POPW.phone(g,x,y,s,{rot,screen:faceDown?undefined:((gg,w,h)=>{gg.fillStyle=COL.glow;gg.fillRect(0,0,w,h);gg.fillStyle='#7FD3F5';const o=(f*9)%26;for(let i=-1;i<6;i++){gg.fillRect(w*.14,h*.1+i*26+o,w*.72,9);}})});
+  POPW.phone(g,x,y,s,{rot,screen:faceDown?undefined:((gg,w,h)=>{gg.fillStyle=COL.glow;gg.fillRect(0,0,w,h);gg.fillStyle=COL.glow2;const o=(f*9)%26;for(let i=-1;i<6;i++){gg.fillRect(w*.14,h*.1+i*26+o,w*.72,9);}})});
 }
 // Dex's plate: slot 0 = potato B (falls to Biscuit), slot 1 = potato A (the tax), slot 2 stays, slot 4 greens
 const DEX_SPUD={A:1,B:0};
@@ -298,8 +329,7 @@ function lunchScene(g,f){
   if(d>=TL.ask&&d<TL.toss){const a=P.rosa.info;bubble(g,a.head[0]-230,Math.min(a.head[1]-70,392),'and you, Dex?',38,[a.head[0]-16,a.head[1]-8]);}
   return P;
 }
-let _dogMouth=null;
-function dogMouth(){if(!_dogMouth){const Y=LAY();const inf=POPP.figure(DUM,'biscuit',{x:Y.dog[0],y:Y.dog[1],scale:.82,pose:'beg',t:0});_dogMouth=[inf.face[0]+22,inf.face[1]+20];}return _dogMouth;}
+function dogMouth(){if(!SET._dm){const Y=LAY();const inf=POPP.figure(DUM,'biscuit',{x:Y.dog[0],y:Y.dog[1],scale:.82,pose:'beg',t:0});SET._dm=[inf.face[0]+22,inf.face[1]+20];}return SET._dm;}
 function dogUnder(g,d){
   const Y=LAY();let pose='sit',y=Y.dog[1],t=d/12,ex;
   if(d>=TL.lift&&d<TL.snap)pose='beg';

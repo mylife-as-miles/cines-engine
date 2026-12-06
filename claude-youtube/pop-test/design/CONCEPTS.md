@@ -40,6 +40,7 @@ Concepts 1 and 2 are in the author's world: observational, relatable, POV explai
   - Distinct silhouettes, bold everyday outfits and varied skin tones, including stylised pink, peach and red.
   - Nothing like the reference's cast: no orange puffer with a hood, no red slip dress, no skater, no cowboy.
   - Names and settings are international: Lena, Mo, Ines, Ray, Dex, Rosa. No region-specific dress, food or money.
+  - Round 2's cast v2 now uses Dex ("you"), Rosa (Grandma), Mo (Uncle Mo), Lena, Pip, Bo, Zuzu and Biscuit for the Sunday-lunch family, and the Characters agent's designs win. In concepts 4 and 5 the names are placeholders, to be renamed if a video goes ahead.
 - **Lettering.**
   - The retro script with stacked, striped drop shadows is the channel's punctuation: the title, each episode title in the anthology and each number in the list. It is never used for running text.
   - Labels are small simple sans, at least 44 px tall at 1080p.
@@ -254,7 +255,7 @@ The author could record the crowd's non-verbal sounds (the hums, a "hm?", a tut,
 **The flatmates (new, original):**
 - **Lena:** very tall, slicked black bun, tangerine tracksuit; owns a label maker.
 - **Mo:** wide olive trousers, bucket hat, cooks elaborate meals at 2 a.m.
-- **Ines:** butter-yellow slip dress over a white T-shirt, forty plants, talks to all of them.
+- **Ines:** butter-yellow dungarees over a striped long-sleeve top, forty plants, talks to all of them.
 - **Ray:** never seen. Ray exists only as outline: a coat on a hook, a mug in the sink, rent always paid on time, a door that never opens.
 
 **The episodes:**
