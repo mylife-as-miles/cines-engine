@@ -887,21 +887,22 @@
       X(GD, { root: [0, -.98], air: .14, lB: lg(.01, -.16, -30, 1), lF: lg(.02, -.16, 30, 1), expr: 'proud', fr: 2 }),
       X(GD, { root: [0, -.92], sq: [1.04, .96], expr: 'proud', fr: 1 }),
       X(GD, { expr: 'proud', head: { tilt: -18 }, fr: 8 })] },
+    // the guard's working arm (F, his left) passes BEHIND the chest in these gags, so his badge stays in view
     rope: { loop: true, hold: 4, keys: [
-      X(GD, { turn: .75, lean: 32, arch: .1, root: [-.02, -.93], head: { tilt: 14 }, expr: 'fussy', lB: lg(-.22, 0, 0), lF: lg(.20, 0, 0), aF: am(.62, .52, 'grip', -1, -50), aB: am(.56, .58, 'grip', -1, -40) }),
-      X(GD, { turn: .75, lean: 36, arch: .1, root: [-.02, -.92], head: { tilt: 16 }, expr: 'fussy', lB: lg(-.22, 0, 0), lF: lg(.20, 0, 0), aF: am(.60, .66, 'grip', -1, -60), aB: am(.54, .70, 'grip', -1, -50) })] },
+      X(GD, { turn: .75, lean: 32, arch: .1, root: [-.02, -.93], head: { tilt: 14 }, expr: 'fussy', lB: lg(-.22, 0, 0), lF: lg(.20, 0, 0), aF: am(.62, .52, 'grip', -1, -50, 'back'), aB: am(.56, .58, 'grip', -1, -40) }),
+      X(GD, { turn: .75, lean: 36, arch: .1, root: [-.02, -.92], head: { tilt: 16 }, expr: 'fussy', lB: lg(-.22, 0, 0), lF: lg(.20, 0, 0), aF: am(.60, .66, 'grip', -1, -60, 'back'), aB: am(.54, .70, 'grip', -1, -50) })] },
     usher: { loop: true, hold: 2, keys: [
-      X(GD, { lean: 2, lB: lg(-.18, 0, 0), lF: lg(.20, -.03, -6), aF: am(.46, .30, 'palm', -1, -70), expr: 'deadpan' }),
-      X(GD, { lean: 4, lB: lg(-.10, -.04, 14), lF: lg(.10, 0, 0), aF: am(.86, .06, 'palm', -1, -50), smear: [{ limb: 'aF', from: [.46, .30] }], expr: 'deadpan' }),
-      X(GD, { lean: 2, lB: lg(.18, -.03, -6), lF: lg(-.18, 0, 0), aF: am(.80, -.04, 'palm', -1, -40), expr: 'deadpan' }),
-      X(GD, { lean: 4, lB: lg(.10, 0, 0), lF: lg(-.10, -.04, 14), aF: am(.50, .26, 'palm', -1, -70), smear: [{ limb: 'aF', from: [.80, -.04] }], expr: 'deadpan' })] },
+      X(GD, { lean: 2, lB: lg(-.18, 0, 0), lF: lg(.20, -.03, -6), aF: am(.46, .30, 'palm', -1, -70, 'back'), expr: 'deadpan' }),
+      X(GD, { lean: 4, lB: lg(-.10, -.04, 14), lF: lg(.10, 0, 0), aF: am(.86, .06, 'palm', -1, -50, 'back'), smear: [{ limb: 'aF', from: [.46, .30] }], expr: 'deadpan' }),
+      X(GD, { lean: 2, lB: lg(.18, -.03, -6), lF: lg(-.18, 0, 0), aF: am(.80, -.04, 'palm', -1, -40, 'back'), expr: 'deadpan' }),
+      X(GD, { lean: 4, lB: lg(.10, 0, 0), lF: lg(-.10, -.04, 14), aF: am(.50, .26, 'palm', -1, -70, 'back'), smear: [{ limb: 'aF', from: [.80, -.04] }], expr: 'deadpan' })] },
     stamp: { loop: false, hold: 2, hero: 3, keys: [
-      X(GD, { holdF: 'stamp', lean: -12, aF: am(.36, -.66, 'grip', 1, 200), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'stamp', lean: 10, aF: am(.70, .30, 'grip', -1, 60), smear: [{ limb: 'aF', from: [.36, -.66] }], expr: 'deadpan', fr: 1 }),
-      X(GD, { holdF: 'stamp', lean: 12, sq: [1.04, .96], root: [0, -.94], aF: am(.72, .36, 'grip', -1, 66), expr: 'proud', fr: 2 }),
-      X(GD, { holdF: 'stamp', lean: 4, aF: am(.62, .14, 'grip', -1, 70), expr: 'proud', fr: 8 })] },
+      X(GD, { holdF: 'stamp', lean: -12, aF: am(.36, -.66, 'grip', 1, 200, 'back'), expr: 'fussy', fr: 4 }),
+      X(GD, { holdF: 'stamp', lean: 10, aF: am(.70, .30, 'grip', -1, 60, 'back'), smear: [{ limb: 'aF', from: [.36, -.66] }], expr: 'deadpan', fr: 1 }),
+      X(GD, { holdF: 'stamp', lean: 12, sq: [1.04, .96], root: [0, -.94], aF: am(.72, .36, 'grip', -1, 66, 'back'), expr: 'proud', fr: 2 }),
+      X(GD, { holdF: 'stamp', lean: 4, aF: am(.62, .14, 'grip', -1, 70, 'back'), expr: 'proud', fr: 8 })] },
     trolley: { loop: true, hold: 1, stride: .14, keys: POSES.walk.keys.map(k => X(k, { lean: 14, turn: .8, head: { tilt: -10 }, expr: 'proud',
-      aF: am(.56, .46, 'grip', -1, -20, 'front'), aB: am(.58, .48, 'grip', -1, -20, 'back') })) },
+      aF: am(.56, .46, 'grip', -1, -20, 'back'), aB: am(.58, .48, 'grip', -1, -20, 'back') })) },
     place: { loop: false, hold: 3, hero: 2, keys: [
       X(GD, { holdF: 'plate', lean: -4, head: { tilt: 10 }, aF: am(.56, .42, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.48, .46, 'palm', 1, -80, 'back'), expr: 'fussy', fr: 4 }),
       // up on tiptoe: the glass is above his head, so both arms go up behind it and the face stays clear

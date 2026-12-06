@@ -13,7 +13,7 @@
   const g = document.getElementById('c').getContext('2d');
   await SHEET.ready(); try { await BDR.fonts(); } catch (e) { /* frame fonts still work */ }
   const S = SHEET.T, C = CH.C;
-  const R = SHEET.frame(g, { no: 2, kicker: 'Character reference', title: 'The guard', sub: 'tiny, fussy, proud and deadpan; museum only; never speaks' });
+  const R = SHEET.frame(g, { no: 2, kicker: 'Character reference', title: 'The guard', sub: 'tiny, fussy, proud and deadpan; never speaks' });
   const BG = '#E3E7DF';   // a pale sage panel (the museum is forest): his white gloves and shirt front need a ground that isn't cream
   const P = (x, y, w, h, label) => SHEET.panel(g, x, y, w, h, { label, fill: BG });
   const fig = (o) => POPP.figure(g, 'guard', o);
@@ -120,7 +120,7 @@
     // 7. adjusts his hat, looks at the vacancy
     { const px = X(6) + 64; CH.pedestal(g, px, gy, 76, samH * 0.55); fig({ x: X(6) - 40, y: gy, scale: s, pose: 'look_up', drawing: 0 }); }
     const caps = [
-      ['Straightens his hat', '00:00 · little heel clicks'], ['Installs a velvet rope', '00:18 · a stretch to the post'], ['Ushers workers away', '02:22 · one smear, then hold'],
+      ['Straightens his hat', '00:00 · little heel clicks'], ['Installs a velvet rope', '00:18 · in Sam\'s wardrobe'], ['Ushers workers away', '02:22 · one smear, then hold'],
       ['NOT TODAY', '02:22 · a tiny wedding invitation'], ['Wheels in a fresh cake', '02:36 · then tries the glass'], ['An empty plate', '04:06 · under glass, on tiptoe'], ['Looks at the vacancy', '07:27 · adjusts hat; hold'],
     ];
     caps.forEach((c, i) => CH.cap(g, c, X(i), gy + 38, { size: 16 }));
@@ -146,10 +146,10 @@
   P(F.x, F.y, F.w, F.h, 'Colour');
   {
     const rows = [
-      ['#c4553d', 'Blazer · kepi crown', '#C4553D terracotta'], ['#d8a84e', 'Braid · buttons · stripe', '#D8A84E ochre'],
+      ['#c4553d', 'Blazer · kepi crown', '#C4553D terracotta'], ['#d8a84e', 'Badge · braid · buttons', '#D8A84E ochre · stripe'],
       ['#16121a', 'Kepi band · shoes', 'ink, polished'], ['#f6eedc', 'Gloves · shirt front', '#F6EEDC'],
       ['#2a2f3a', 'Trousers', '#2A2F3A ink navy'], ['#e3a882', 'Skin', '#E3A882'],
-      ['#cfc6b6', 'Hair', '#CFC6B6 · tache ink'], [null, null, null],
+      ['#cfc6b6', 'Hair', '#CFC6B6 · tache ink'], ['#1e1c24', 'Radio', '#1E1C24 black'],
     ];
     rows.forEach(([h, n, v], i) => { if (!h) return; const col = i % 2, row = Math.floor(i / 2); CH.chip(g, F.x + 22 + col * 268, F.y + 52 + row * 39, h, n, v, { s: 30, size: 15 }); });
   }
@@ -161,7 +161,7 @@
     'Quick and fussy: snaps in 1–2 drawings, then holds 8 or more.',
     'Deadpan and proud: chin up, chest out. Never speaks.',
     'A little heel click closes each job. Works on tiptoe.',
-    'Museum only: never in the wardrobe or bedroom shots.',
+    'Museum, plus one visit to the wardrobe at 00:18–00:45 to rope off the shoes. Never at 07:05 or in the bedroom match.',
     'Terracotta uniform: forest would vanish on the hall.',
   ], { size: 16 });
 

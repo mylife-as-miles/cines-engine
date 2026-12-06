@@ -129,10 +129,12 @@
  *   wardrobe     slate; the LOCKED master (00:18 and 07:05): wardrobe open (left), dresser with the shoe box (centre),
  *                bench (right), window, switch. box:'open' (00:18, default) | 'closed' (07:05) | 0-1 (the lid: the
  *                soft snap) | false; contents 'shoes' | 'empty'; battered (07:05: the pair kicked off by the bench;
- *                at 00:18 Sam is wearing it); rope (00:30 gag, front layer).
+ *                at 00:18 Sam is wearing it); rope (00:30: the guard walks in and hooks it post to post in shot; it
+ *                stays to the cut; front layer; none at 07:05).
  *                front() draws the box's front face (hands reach in behind it) and the rope.
  *                anchors: mark (Sam's root for the 00:18 reach: POPP reach_shoes drawing 2, facing -1, SAM_SCALE;
- *                his hand stops 55 px short of the box), seat (he laces here: pass POPP seat {x: seat.x - 60, y, floor}), box {x,y,lidFront,gripL,gripR}, shoeSpot,
+ *                his hand stops 55 px short of the box), guard (00:30: POPP 'rope' pose, facing -1, hand on the right
+ *                post), seat (he laces here: pass POPP seat {x: seat.x - 60, y, floor}), box {x,y,lidFront,gripL,gripR}, shoeSpot,
  *                battered, rope, cards {x,y,w} (invitations pass along this line), switch, dresser, wardrobe, rail, window
  *   bedroomToday the 06:47 match cut: the wardrobe set framed on SHOE_SPOT at EP01.MATCH_ZOOM (zoom), box open
  *   POPW.foldPanels(g, drawA, drawB, u, {x, y, w, h, n:5, strips, stagger, persp, gap, edge}) the 00:18 fold:
@@ -145,7 +147,7 @@
  *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
  *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
  *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
- *        s = 1: 121 px long (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top}
+ *        s = 1: 121 px long (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top, scuff}
  *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the near one, as POPP leg F), t}
  *        'display' is THE pose: the museum case, the box, the 06:47 match cut. -> {left, right, scuff}
  *   batteredShoes {pose:'kicked'}   shoeBox {lid 0 closed .. 1 open (hinged at the back), contents 'shoes'|'battered'|
@@ -1981,7 +1983,7 @@
   }
   const ptA = (p, dx, dy, k, fy) => ({ x: dx + p[0] * k, y: dy + p[1] * k * (fy || 1) });
   function shoeAnchors(a, dx, dy, k, fy) { const out = {}; for (const n in a) out[n] = ptA(a[n], dx, dy, k, fy); return out; }
-  // pair poses (origin = the near shoe's ground point); the LEFT shoe is the far one (the scuff goes on its toe)
+  // pair poses (origin = the near shoe's ground point); the LEFT shoe is the near one (the scuff goes on its toe)
   const PAIR = {
     display: { view: 'threeQuarter', far: [18, -20, 0.96] },
     box: { view: 'threeQuarter', far: [15, -17, 0.96] },
@@ -2304,7 +2306,12 @@
 
   // ------------------------------------------------------------------ props: registered like the others (s, rot, flip, lw)
   const EP_PROPS = {
-    shoe: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawShoe(g, o.view || 'side', o, lw)),
+    shoe: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {   // anchors as {x, y} (page px), plus where the scuff goes
+      const v = o.view || 'side', a = drawShoe(g, v, o, lw), out = {};
+      for (const n in a) out[n] = { x: a[n][0], y: a[n][1] };
+      const sc = SHOE_V[v] && SHOE_V[v].scuff; if (sc) out.scuff = { x: sc[0], y: sc[1] };
+      return out;
+    }),
     shoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: o.battered ? 'kicked' : 'display' }, o), lw)),
     batteredShoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: 'kicked' }, o, { battered: true }), lw)),
     shoeBox: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawShoeBox(g, o, lw)),
@@ -2554,11 +2561,12 @@
     // 9:16 re-staged (not a crop): window over the dresser on the left, the wardrobe behind Sam on the right
     if (o.portrait) return { PW: 1080, PH: 1920, floorY: 1480, ward: { x0: 600, x1: 1120, top: 700 }, doorL: { free: 492 }, doorR: null,
       dresser: { x0: 110, x1: 390, top: 1190 }, window: { x0: 110, x1: 430, y0: 420, y1: 770 }, sw: { x: 62, y: 960 }, mark: { x: 812, y: 1480 },
-      bench: { x0: 640, x1: 1000, seat: 1330 }, battered: { x: 520, y: 1480 }, rope: { x0: 90, x1: 410, y: 1560 }, cards: { y: 980 }, keys: { x: 352, y: 1190 } };
+      bench: { x0: 640, x1: 1000, seat: 1330 }, battered: { x: 520, y: 1480 }, rope: { x0: 90, x1: 410, y: 1490 }, guard: { x: 547, y: 1490 }, cards: { y: 980 }, keys: { x: 352, y: 1190 } };
+    // guard = where the guard stands to hook the rope on the right post at 00:30 (POPP pose 'rope', facing -1, SAM_SCALE)
     // mark = Sam's root for the 00:18 reach (POPP reach_shoes drawing 2, facing -1, EP01.SAM_SCALE): his hand stops 55 px short of the box
     return { PW: 1920, PH: 1080, floorY: 930, ward: { x0: 170, x1: 690, top: 150 }, doorL: { free: 62 }, doorR: { free: 800 },
       dresser: { x0: 820, x1: 1100, top: EP01.DRESSER_TOP }, window: { x0: 1340, x1: 1660, y0: 170, y1: 520 }, sw: { x: 1836, y: 560 }, mark: { x: 1520, y: 930 },
-      bench: { x0: 1310, x1: 1690, seat: 780 }, battered: { x: 1220, y: 930 }, rope: { x0: 800, x1: 1120, y: 990 }, cards: { y: 500 }, keys: { x: 1062, y: EP01.DRESSER_TOP } };
+      bench: { x0: 1310, x1: 1690, seat: 780 }, battered: { x: 1220, y: 930 }, rope: { x0: 800, x1: 1120, y: 956 }, guard: { x: 1256, y: 956 }, cards: { y: 500 }, keys: { x: 1062, y: EP01.DRESSER_TOP } };
   }
   function garment(g, P, x, y, len, kind, r) {
     // hanger + a line-art garment: shirt, jacket, sweater, trousers
@@ -2623,7 +2631,7 @@
     return { floorY: fl, L, boxAt, boxState, anchors: {
       mark: { x: L.mark.x, y: L.mark.y }, seat: { x: (L.bench.x0 + L.bench.x1) / 2, y: L.bench.seat, w: L.bench.x1 - L.bench.x0, h: fl - L.bench.seat },
       box: { x: boxAt.x, y: boxAt.y, lidFront: boxA ? { x: boxAt.x + boxA.lidFront.x, y: boxAt.y + boxA.lidFront.y } : null, gripL: boxA ? { x: boxAt.x + boxA.gripL.x, y: boxAt.y + boxA.gripL.y } : null, gripR: boxA ? { x: boxAt.x + boxA.gripR.x, y: boxAt.y + boxA.gripR.y } : null },
-      shoeSpot, battered: { x: L.battered.x, y: L.battered.y }, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0 }, cards: { x: -140, y: L.cards.y, w: L.PW + 280 },
+      shoeSpot, battered: { x: L.battered.x, y: L.battered.y }, guard: { x: L.guard.x, y: L.guard.y }, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0 }, cards: { x: -140, y: L.cards.y, w: L.PW + 280 },
       switch: { x: L.sw.x, y: L.sw.y }, dresser: { x: L.dresser.x0, y: L.dresser.top, w: L.dresser.x1 - L.dresser.x0, h: fl - L.dresser.top },
       wardrobe: { x: x0, y: top, w: x1 - x0, h: fl - top }, rail: { x: x0 + 16, y: railY, w: x1 - x0 - 32 }, window: { x: L.window.x0, y: L.window.y0, w: L.window.x1 - L.window.x0, h: L.window.y1 - L.window.y0 } } };
   };

@@ -64,24 +64,37 @@
     g.beginPath(); g.moveTo(ss.x - 16, ss.y); g.lineTo(ss.x + 16, ss.y); g.moveTo(ss.x, ss.y - 16); g.lineTo(ss.x, ss.y + 16); g.stroke(); g.restore();
     const marks = [
       [1, P(70, 70)], [2, P(430, 120)], [3, P(1140, 760)], [4, P(838, 470)], [5, [ss.x + 26, ss.y + 30]], [6, [a.mark.x + 40, a.mark.y + 28]],
-      [7, P(1700, 760)], [8, P(1836, 500)], [9, P(1500, 140)], [10, P(1160, 990)],
+      [7, P(1700, 760)], [8, P(1836, 500)], [9, P(1500, 140)], [10, P(760, 956)], [11, [a.guard.x + 34, a.guard.y + 24]],
     ];
-    g.save(); g.strokeStyle = T.ochre; g.lineWidth = 2.5; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(ox + 800 * k, oy + 990 * k); g.lineTo(ox + 1120 * k, oy + 990 * k); g.stroke(); g.restore();
+    g.save(); g.strokeStyle = C.tomato; g.lineWidth = 4; g.lineCap = 'round';   // the guard's tape mark (00:30)
+    g.beginPath(); g.moveTo(a.guard.x - 16, a.guard.y + 8); g.lineTo(a.guard.x + 16, a.guard.y + 8); g.moveTo(a.guard.x, a.guard.y); g.lineTo(a.guard.x, a.guard.y + 16); g.stroke(); g.restore();
+    g.save(); g.strokeStyle = T.ochre; g.lineWidth = 2.5; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(ox + 800 * k, oy + 956 * k); g.lineTo(ox + 1120 * k, oy + 956 * k); g.stroke(); g.restore();
     marks.forEach(([n, p]) => num(p[0], p[1], n));
-    cap('caption band', ox + 1440 * k - 8, oy + 960 * k + 22, { colour: '#FAF6EC', size: 12, align: 'right' });
+    cap('caption band', ox + 480 * k + 8, oy + 1026 * k - 8, { colour: '#FAF6EC', size: 12 });
   }
 
   // ================================================================== B. 07:05 in the same frame + the pin list
   const B = { x: A.x + A.w + 20, y: R.y, w: 600, h: 650 };
-  SHEET.panel(g, B.x, B.y, B.w, B.h, { label: '07:05 · the same frame, nothing moved' });
-  frame16(B.x + 20, B.y + 50, 560, (k, x, y) => {
-    const P = POPW.wardrobe(g, { x, y, scale: k, box: 'open', contents: 'empty', battered: true });
-    const st = P.anchors.seat;
-    sam({ scale: S * k, pose: 'sit_lace', drawing: 1, shoes: 'yellow', seat: { x: st.x - 60 * k, y: st.y, floor: P.floorY } });
-    P.front();
-  });
+  SHEET.panel(g, B.x, B.y, B.w, B.h, { label: 'Same frame · 00:30 and 07:05' });
   {
-    let y = B.y + 50 + 315 + 34;
+    const fw = 270, fy = B.y + 50, xs = [B.x + 20, B.x + 310];
+    frame16(xs[0], fy, fw, (k, x, y) => {       // 00:30: the museum's logic moves in; the guard ropes off the box
+      const P = POPW.wardrobe(g, { x, y, scale: k, box: 'open', rope: 1 });
+      sam({ x: P.anchors.mark.x, y: P.anchors.mark.y, scale: S * k, pose: 'retreat', drawing: 2, facing: -1 });
+      POPP.figure(g, 'guard', { x: P.anchors.guard.x, y: P.anchors.guard.y, scale: S * k, pose: 'rope', facing: -1 });
+      P.front();
+    });
+    frame16(xs[1], fy, fw, (k, x, y) => {       // 07:05: Tuesday. No guard, no rope
+      const P = POPW.wardrobe(g, { x, y, scale: k, box: 'open', contents: 'empty', battered: true });
+      const st = P.anchors.seat;
+      sam({ scale: S * k, pose: 'sit_lace', drawing: 1, shoes: 'yellow', seat: { x: st.x - 60 * k, y: st.y, floor: P.floorY } });
+      P.front();
+    });
+    cap('00:30 · guard ropes it off', xs[0], fy + 152 + 24, { colour: T.plum, size: 13 });
+    cap('07:05 · no guard, no rope', xs[1], fy + 152 + 24, { colour: T.plum, size: 13 });
+  }
+  {
+    let y = B.y + 50 + 152 + 66;
     const rows = [
       ['1', 'Camera: locked 16:9, no move, no zoom. Floor line y 930.'],
       ['2', 'Wardrobe x 170-690, top 150; both doors open, mirror right.'],
@@ -93,7 +106,9 @@
       ['7', 'Bench, seat y 780: he laces here at 07:05.'],
       ['8', "Switch (1836, 560): the museum's switch, same place."],
       ['9', 'Window, one flat cloud: unremarkable Tuesday weather.'],
-      ['10', 'Rope line y 990 (00:30): slides in, guard out of shot.'],
+      ['10', 'Rope x 800-1120, y 956: the guard walks in at 00:30, hooks it'],
+      ['', 'post to post, heel clicks; it stays to the cut. Gone by 07:05.'],
+      ['11', "Guard's mark (1256, 956): pose 'rope', hand on the right post."],
     ];
     rows.forEach(([n, t]) => {
       if (n) { g.save(); g.fillStyle = T.plum; g.font = `800 16px ${SHEET.SANS}`; g.textAlign = 'right'; g.fillText(n, B.x + 46, y); g.restore(); }
@@ -108,8 +123,9 @@
   {
     const th = 580, k = th / 1920, tw = 1080 * k, tx = Cp.x + 20, ty = Cp.y + 52;
     g.save(); g.beginPath(); g.rect(tx, ty, tw, th); g.clip();
-    const P = POPW.wardrobe(g, { x: tx, y: ty, scale: k, portrait: true, box: 'open' });
-    sam({ x: P.anchors.mark.x, y: P.anchors.mark.y, scale: S * k, pose: 'reach_shoes', drawing: 2, facing: -1 });
+    const P = POPW.wardrobe(g, { x: tx, y: ty, scale: k, portrait: true, box: 'open', rope: 1 });
+    sam({ x: P.anchors.mark.x, y: P.anchors.mark.y, scale: S * k, pose: 'retreat', drawing: 2, facing: -1 });
+    POPP.figure(g, 'guard', { x: P.anchors.guard.x, y: P.anchors.guard.y, scale: S * k, pose: 'rope', facing: -1 });
     P.front();
     // app chrome and safe areas (Look, sheet 07)
     g.fillStyle = 'rgba(27,24,32,0.30)'; g.fillRect(tx, ty, tw, 240 * k); g.fillRect(tx, ty + 1500 * k, tw, 420 * k);
@@ -120,8 +136,8 @@
     const nx = tx + tw + 22, nw = Cp.x + Cp.w - nx - 18;
     SHEET.notes(g, nx, Cp.y + 80, nw, [
       'Same room, stacked: window over the dresser, wardrobe behind Sam.',
-      'The box sits low centre-left, clear of the top 240 and the bottom 420 of app chrome.',
-      'Sam reaches right to left, as in 16:9; the hand still stops a hand short.',
+      '00:30 shown: the guard hooks the rope in front of the box; Sam, guilty, keeps his distance.',
+      'Box low centre-left, clear of the top 240 and the bottom 420 of app chrome.',
       'Right rail (130 px from y 1000) holds only the wardrobe door: nothing to read there.',
       'Same scale as 16:9: SAM_SCALE 0.93, box shoes at s = 1.',
       'POPW.wardrobe(g, {portrait: true}).',
@@ -171,7 +187,7 @@
     POPW.shoes(g, fx + 330, fy + fh + 84, 0.9, { lw: 1.6, pose: 'side' });
     ['Closed · 07:05', 'Soft snap · the cut', 'Open · 00:18'].forEach((t, i) => cap(t, xs[i], fy + fh - 14, { align: 'center', colour: '#FAF6EC', size: 13 }));
     cap('Battered · on his feet at 00:18, kicked off at 07:05', fx, fy + fh + 124, { size: 13, colour: T.ink });
-    sub('Cream card, no logo, no print · POPP Sam\'s own pair · detail on sheet 06', fx, fy + fh + 146, fw);
+    sub('No logo, no print · detail on sheet 06', fx, fy + fh + 146, fw);
   }
 
   // ================================================================== F. the 06:47 match cut
