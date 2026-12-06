@@ -17,7 +17,7 @@ that attack where the next piece's first attack falls (the next piece is placed 
 under_voice_lu under the voice while he speaks, gap_swell_db up in pauses, ridden by `ride` of its own 3 s loudness;
 `hold` spans keep the under-voice level (no swell).
 Effects: the loudest 100 ms at the class against the voice (over_words_db more on a word), the sample peak at most
-1 dB under the voice's peak; a limiter governor turns down any effect that drives the master limiter past 2 dB.
+1 dB under the voice's peak (peak_over sets another margin); a limiter governor turns down any effect that drives the master limiter past 2 dB.
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -194,7 +194,7 @@ def main():
             on_word = bool(voiced[max(0, int((tl - 0.1) * SR)):min(N, int((tl + 0.1) * SR))].any()) if 'word' not in c else bool(c['word'])
             if on_word: rel += C['over_words_db']
             g_db = Lv + rel - float(lc.max()) - gov.get(ci, 0.0)
-            cap = db(vpk) - 1.0
+            cap = db(vpk) + c.get('peak_over', -1.0)
             pk_fx = db(np.abs(x).max()) + g_db; capped = pk_fx > cap
             if capped: g_db -= pk_fx - cap
             pp = c.get('pan', 0.0)

@@ -79,9 +79,11 @@ def main():
     # the switch: music before, silence after
     sw = rep['band']['switch attack']
     pre = api.match(mixf, 'pompous baroque chamber music with strings and harpsichord', alts=['silence', 'a quiet empty room'], start=sw - 2.0, end=sw - 0.05)
-    post = api.match(mixf, 'pompous baroque chamber music with strings and harpsichord', alts=['silence', 'a quiet empty room'], start=sw + 0.02, end=sw + 0.08 + 0.3)
-    res['switch'] = {'music_before_p': round(pre['p_vs_alts'], 3), 'music_after_p': round(post['p_vs_alts'], 3)}
-    print('switch: music before', res['switch']['music_before_p'], 'after', res['switch']['music_after_p'], flush=True)
+    i = int((sw + 0.006) * mx.SR)                          # after it: read from the stems (the fold starts 83 ms on)
+    res['switch'] = {'music_before_p': round(pre['p_vs_alts'], 3),
+                     'music_stem_peak_after_dbfs': round(float(mx.db(np.abs(stems['music'][i:int((sw + 2.0) * mx.SR)]).max() + 1e-12)), 1),
+                     'bed_stem_peak_until_fold_dbfs': rep['band']['bed peak between the switch and the fold (dBFS)']}
+    print('switch:', res['switch'], flush=True)
     try:
         tl = api.timeline(mixf, video=video if os.path.exists(video) else None)
     except ValueError as e:

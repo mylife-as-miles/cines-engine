@@ -61,7 +61,7 @@
   {"at": "guard.heel.click3", "sound": "heel_1", "align": "onset", "class": "story", "pan": 0.1, "why": "heel click: the brass posts pop up"},
   {"at": "guard.heel.click4", "sound": "heel_2", "align": "onset", "class": "story", "pan": 0.1, "why": "heel click: the rope pops in"},
   {"at": "rope.hook", "sound": "hook", "class": "story", "pan": 0.15, "align": "onset", "trim_db": 2.0, "why": "the velvet rope's clip snaps onto the right post, on \"shoes\""},
-  {"at": "guard.proud.click", "sound": "heel_1", "align": "onset", "class": "hero", "pan": 0.1, "trim_db": 2.0, "why": "the proud heel click on \"pro-MO-ted\""},
+  {"at": "guard.proud.click", "sound": "heel_1", "align": "onset", "class": "hero", "pan": 0.1, "trim_db": 2.0, "peak_over": 1.0, "why": "the proud heel click on \"pro-MO-ted\": it lands inside the word, so its peak may reach 1 dB over the voice's (the others stop 1 dB under)"},
   {"at": "guard.proud.land", "sound": "heel_2", "align": "onset", "class": "small", "pan": 0.1, "lp": 3000, "why": "lands"},
   {"at": "box.snap", "sound": "box", "class": "hero", "pan": 0.0, "why": "the shoe box lid snaps shut: the cut"}
  ]
