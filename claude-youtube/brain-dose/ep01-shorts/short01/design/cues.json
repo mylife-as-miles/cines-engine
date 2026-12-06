@@ -354,17 +354,17 @@
   },
   {
    "label": "lace pulls",
-   "t0": 37.75,
-   "t1": 37.917,
-   "f0": 906,
-   "f1": 910
+   "t0": 38.083,
+   "t1": 38.25,
+   "f0": 914,
+   "f1": 918
   },
   {
    "label": "lace pulls",
-   "t0": 39.333,
-   "t1": 39.5,
-   "f0": 944,
-   "f1": 948
+   "t0": 39.667,
+   "t1": 39.833,
+   "f0": 952,
+   "f1": 956
   },
   {
    "label": "hat fix",
@@ -657,22 +657,22 @@
   },
   {
    "id": "s01.shoes.floor",
-   "t": 35.333,
-   "frame": 848,
+   "t": 35.75,
+   "frame": 858,
    "kind": "foley",
    "what": "he sets the pair on the floor by the bench"
   },
   {
    "id": "s01.lace.pull1",
-   "t": 37.75,
-   "frame": 906,
+   "t": 38.083,
+   "frame": 914,
    "kind": "foley",
    "what": "shoelace pull: the first bow pulled tight"
   },
   {
    "id": "s01.lace.pull2",
-   "t": 39.333,
-   "frame": 944,
+   "t": 39.667,
+   "frame": 952,
    "kind": "foley",
    "what": "shoelace pull: the second bow"
   },

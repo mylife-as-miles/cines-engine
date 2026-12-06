@@ -33,6 +33,9 @@
          anchor 'waist'   x, y = the waist (pelvis) point of the pose's drawing 0 instead of the feet (waist-up shots).
          seat, table      seated poses: POPP's own (seat {x, y} = the seat top, or a height above y; table {top} | {h});
                           hands on the table are POPP table-space hands, so they land on the top at any staging.
+                          opts.aimF / aimB move a table hand: with a seat (object, or x) and table {top} the aim is
+                          turned into table space, the hand's centre (info.handX) lands on it and the forearm lies on
+                          the top behind it; otherwise the hand is aimed (info.handX = the aim).
          aims {tag: [x, y]}  page targets for tagged hands. Page tags default to Sets' anchors: grab (107, 684) and place
                           (430, 605) = the bubble's grip held from below (speechBubble gripAngle 90) at its lost and home
                           anchors; show (600, 760), stack (900, 1228), pile (560, 1228). Clerk tags drawer, trayA, trayB
@@ -51,9 +54,9 @@
        | 'calm' = her smile, 'o'; recog n (no pose given) = s03_partner_recognise drawing n.
    POPP.short03.samConv(g, o)   default s03_sam_listen, facing 1 (flat / pupil / pupils / gaze as above).
    POPP.short03.samSeat(g, o)   default s03_sam_sit_look, facing 1; no x, y, seat: Sets' seat (300, 1330), table top 1230,
-       scale 1.3. Rest hands land on his own side (x about 430 / 400); opts.aimF / aimB move them (the tb gives way).
+       scale 1.3. Rest hands on his own side of the table: F (432, 1219), B (404, 1219); opts.aimF / aimB move them.
    POPP.short03.examiner(g, o)  default s03_exam_hold, facing -1; no x, y, seat: Sets' seat (800, 1330), table top 1230,
-       scale 1.3. Rest hands on his own side (x about 680 / 690).
+       scale 1.3. Rest hand B (690, 1219) (and F (680, 1219) when it is not holding the card).
    POPP.short03.worker(g, o)    o.who 'clerk_a'..'clerk_d' or o.n 0-3; default s03_clerk_sort, scale .48.
    POPP.short03.samFlatEye(g, info, {pupil, pupils, blink, pose, drawing, mod}) -> {eyeL, eyeR, eyes}   flat eyes over a
        Sam already drawn (info from samConv / figure).
@@ -332,9 +335,13 @@
   // Hands on the table are POPP's table-space hands (tb: arm lengths from the table's near edge; opts.table sets its top),
   // so they land on the top at any seat, scale and table height.
   const SB0 = { seat: 1, turn: .35, root: [-.06, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }) };
-  const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y], fl: 1 }, x2));
+  // A rest hand: tb = the wrist; tk = the elbow on the top behind it, by a forearm that foreshortens as the hand comes in
+  // toward the body (the elbow goes out to the side, toward camera, never back through the body). figure() uses the same
+  // rule when opts.aimF / aimB move a table hand.
+  const FORE = x => Math.min(.46, Math.max(.16, .16 + .8 * (x + .3)));
+  const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y], tk: [x - FORE(x), y], fl: 0 }, x2));
   const ST0 = X(SB0, { lean: 10, tilt: 2, tuck: .4, head: { tilt: -14, dx: .05 }, expr: 'neutral',
-    aF: ON(-.23, -.03, 'relax', -6, 'front'), aB: ON(-.30, -.03, 'relax', -6, 'back') });   // rest hands on his own side of the table
+    aF: ON(-.195, -.03, 'relax', -6, 'front'), aB: ON(-.27, -.03, 'relax', -6, 'back') });   // rest hands on his own side of the table
   NEW.s03_sam_sit_look = { loop: true, follow: true, keys: [X(ST0, { fr: 6 }), X(ST0, { tst: 1.01, head: { tilt: -15 }, fr: 6 })] };
   NEW.s03_sam_glance_aside = { loop: false, follow: true, hero: 0, keys: [
     X(ST0, { fr: 2 }),
@@ -346,8 +353,8 @@
     X(ST0, { lean: 6, head: { tilt: -16, flip: true, fx: .06 }, gaze: [.6, -.8], fr: 2 }),
     X(ST0, { lean: 5, shrug: .06, head: { tilt: -24, flip: true, fx: .08 }, gaze: [.7, -.9], expr: 'neutral', fr: 8, settle: 1 })] };
   NEW.s03_sam_answer = { loop: true, follow: true, keys: [
-    X(ST0, { lean: 12, head: { tilt: -10 }, expr: 'ask', aF: am(.40, .20, 'palm', -1, -40, 'front', { tb: null, fl: 0 }), fr: 2 }),
-    X(ST0, { lean: 11, head: { tilt: -12 }, expr: 'neutral', aF: am(.38, .25, 'open', -1, -30, 'front', { tb: null, fl: 0 }), fr: 2 })] };
+    X(ST0, { lean: 12, head: { tilt: -10 }, expr: 'ask', aF: am(.40, .20, 'palm', -1, -40, 'front', { tb: null, tk: null, fl: 0 }), fr: 2 }),
+    X(ST0, { lean: 11, head: { tilt: -12 }, expr: 'neutral', aF: am(.38, .25, 'open', -1, -30, 'front', { tb: null, tk: null, fl: 0 }), fr: 2 })] };
   NEW.s03_sam_watch_screen = { loop: false, follow: true, hero: 1, keys: [
     X(ST0, { head: { tilt: -26 }, gaze: [.4, -.6], fr: 2 }),
     X(ST0, { lean: 4, head: { tilt: -38, dx: .02 }, gaze: [.5, -.8], expr: 'neutral', fr: 8, settle: 1 })] };
@@ -361,13 +368,13 @@
   const EP = (tag, td) => { const T = t => PAGE_AIMS[t]; const p = Array.isArray(tag) ? lerp2(T(tag[0]), T(tag[1]), tag[2]) : T(tag); return EAP(td ? add(p, td) : p); };
   const EH = (tag, td, s, x2) => Object.assign({ at: 'aim', ap: EP(tag, td), ao: [0, 0], hi: 'aim', tag, td: td || null, s: s || 'grip', b: -1, r: 0, z: 'front' }, x2);
   const EB = X(SB0, { turn: .4, lean: 2, arch: -.02, tilt: -2, tuck: .5, head: { tilt: -4, dx: .02 }, expr: 'deadpan',
-    aB: ON(-.30, -.03, 'relax', -6, 'back'), aF: ON(-.28, -.03, 'relax', -6, 'front') });   // rest hands on his own side
+    aB: ON(-.27, -.03, 'relax', -6, 'back'), aF: ON(-.245, -.03, 'relax', -6, 'front') });   // rest hands on his own side
   NEW.s03_exam_next = { loop: false, follow: true, hero: 2, keys: [
-    X(EB, { head: { tilt: 4 }, aF: EH(['pile', 'stack', .7], [0, -70], 'open', { ra: 40, ao: [0, -.6], tb: null, fl: 0 }), fr: 2 }),   // 0 the hand back to the stack
-    X(EB, { lean: -2, head: { tilt: 10 }, aF: EH('stack', [0, -10], 'grip', { ra: 80, ao: [0, -.25], tb: null, fl: 0 }), card: 1, fr: 2 }),   // 1 takes the top card
-    X(EB, { lean: 0, head: { tilt: 6 }, aF: EH(['stack', 'show', .35], null, 'grip', { ra: -60, tb: null, fl: 0 }), card: 1, fr: 2 }),   // 2 brings it in
-    X(EB, { lean: 2, head: { tilt: 2 }, aF: EH(['stack', 'show', .5], null, 'grip', { ra: -80, tb: null, fl: 0 }), card: 1, fr: 2 })] };   // 3 ready
-  const EHU = (tag, td, s, x2) => EH(tag, td, s, Object.assign({ tb: null, fl: 0 }, x2));
+    X(EB, { head: { tilt: 4 }, aF: EH(['pile', 'stack', .7], [0, -70], 'open', { ra: 40, ao: [0, -.6], tb: null, tk: null, fl: 0 }), fr: 2 }),   // 0 the hand back to the stack
+    X(EB, { lean: -2, head: { tilt: 10 }, aF: EH('stack', [0, -10], 'grip', { ra: 80, ao: [0, -.25], tb: null, tk: null, fl: 0 }), card: 1, fr: 2 }),   // 1 takes the top card
+    X(EB, { lean: 0, head: { tilt: 6 }, aF: EH(['stack', 'show', .35], null, 'grip', { ra: -60, tb: null, tk: null, fl: 0 }), card: 1, fr: 2 }),   // 2 brings it in
+    X(EB, { lean: 2, head: { tilt: 2 }, aF: EH(['stack', 'show', .5], null, 'grip', { ra: -80, tb: null, tk: null, fl: 0 }), card: 1, fr: 2 })] };   // 3 ready
+  const EHU = (tag, td, s, x2) => EH(tag, td, s, Object.assign({ tb: null, tk: null, fl: 0 }, x2));
   NEW.s03_exam_present = { loop: false, follow: true, hero: 3, keys: [
     X(EB, { lean: 3, head: { tilt: 0 }, aF: EHU(['stack', 'show', .55], null, 'grip', { ra: -80 }), card: 1, fr: 2 }),                   // 0 low, ready
     X(EB, { lean: -2, tst: 1.03, head: { tilt: -6 }, aF: EHU(['stack', 'show', .9], null, 'grip', { ra: -95, st: .05 }), card: 1,
@@ -823,6 +830,23 @@
   }
   const CARD_SIZE = { examiner: [150, 106], clerk: [96, 64] };
 
+  // a point in the call's coordinates -> POPP table space for this call (the inverse of POPP's tbl(): x = arm lengths x
+  // depth from the near edge, y = arm lengths below the top), with POPP's own defaults for the edge (table.dx, back) and
+  // depth. Needs table {top} (or {h} with y) and x or a seat {x}; else null.
+  function tableSpace(ch, o, scale, facing, q) {
+    const tb = o.table, st = o.seat;
+    if (!isObj(tb) || !ch.arm || !ch.leg) return null;
+    const top = tb.top != null ? tb.top : tb.h != null && o.y != null ? o.y - tb.h : null;
+    const ox = o.x != null ? o.x : isObj(st) && st.x != null ? st.x + .06 * ch.leg * scale * facing : null;
+    if (top == null || ox == null) return null;
+    const tX = tb.dx != null ? tb.dx / scale : tb.back != null ? ch.leg * .04 : ch.leg * .3;
+    const kD = tb.depth != null ? tb.depth : o.depth != null ? o.depth : tb.back != null ? .5 : 1;
+    const A = ch.arm * (q && q.st ? 1 + q.st : 1);
+    const f = p => [((p[0] - ox) * facing / scale - tX) / (A * kD), (p[1] - top) / (A * scale)];
+    f.unit = A * kD; f.edge = [ox + facing * scale * tX, top];
+    return f;
+  }
+
   // ================================================================== the wrapper
   function figure(g, who, o) {
     o = Object.assign({}, o || {});
@@ -847,10 +871,15 @@
         else p = P2(A[tg]);
         if (p) o['aim' + sd] = q.td ? add(p, q.td) : p;
       } }
-    // opts.aimF / aimB move a table-space (tb) hand too: the key's tb gives way to the page's aim
+    // opts.aimF / aimB move a table-space (tb) hand too. With a seat and a table top the aim goes into table space (the
+    // wrist .6 hand behind it, so info.handX lands on it, the elbow on the top behind by FORE); else POPP's aim does it.
     for (const sd of ['F', 'B']) {
-      const q = k['a' + sd];
-      if (o['aim' + sd] && q && q.tb && q.at !== 'aim') o.mod = merge(o.mod || {}, { ['a' + sd]: { at: 'aim', tb: null } });
+      const q = k['a' + sd], a0 = o['aim' + sd];
+      if (!a0 || !q || !q.tb || q.at === 'aim') continue;
+      const T = tableSpace(ch, o, scale, facing, q);
+      let m = { at: 'aim', tb: null, tk: null, fl: 0, ao: [-.6, 0], hi: 'aim' };
+      if (T) { const v = T(Array.isArray(a0) ? a0 : [a0.x, a0.y]), x = v[0] - .6 * ch.hand / T.unit; m = { tb: [x, v[1]], tk: [x - FORE(x), v[1]], fl: 0 }; }
+      o.mod = merge(o.mod || {}, { ['a' + sd]: m });
     }
     // held cards: keys mark card (F) / cardB (B); the page's holdF / holdB functions draw them, else the default card
     const cs = ch === CAST.examiner ? CARD_SIZE.examiner : CARD_SIZE.clerk;
