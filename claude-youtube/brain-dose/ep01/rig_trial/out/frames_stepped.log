@@ -1,0 +1,38 @@
+No LADSPA plugins were found!
+
+Check your LADSPA_PATH environment variable.
+synfig(20388) [13:15:08] info: rendering threads 4
+synfig(20388) [13:15:08] info: Loading lyr_std..
+synfig(20388) [13:15:08] info: Loading lyr_freetype..
+synfig(20388) [13:15:08] info: Loading mod_geometry..
+synfig(20388) [13:15:08] info: Loading mod_gradient..
+synfig(20388) [13:15:08] info: Loading mod_particle..
+synfig(20388) [13:15:08] info: Loading mod_example..
+synfig(20388) [13:15:08] info: Loading mod_gif..
+synfig(20388) [13:15:08] info: Loading mod_imagemagick..
+synfig(20388) [13:15:08] info: Loading mod_magickpp..
+synfig(20388) [13:15:08] info: Loading mod_mng..
+synfig(20388) [13:15:08] info: Loading mod_noise..
+synfig(20388) [13:15:08] info: Loading mod_filter..
+synfig(20388) [13:15:08] info: Loading mod_ffmpeg..
+synfig(20388) [13:15:08] info: Loading mod_bmp..
+synfig(20388) [13:15:08] info: Loading mod_dv..
+synfig(20388) [13:15:08] info: Loading mod_png..
+synfig(20388) [13:15:08] info: Loading mod_ppm..
+synfig(20388) [13:15:08] info: Loading mod_openexr..
+synfig(20388) [13:15:08] info: Loading mod_jpeg..
+synfig(20388) [13:15:08] info: Loading mod_libavcodec..
+synfig(20388) [13:15:08] info: Loading mod_yuv420p..
+synfig(20388) [13:15:08] info: Loading mod_svg..
+synfig(20388) [13:15:08] info: Loading file: sam_reach_stepped.sif
+synfig(20388) [13:15:10] info: 	w: 1920, h: 1080, a: 1, pxaspect: 1.000000, imaspect: 1.777778, span: 22.029072
+synfig(20388) [13:15:10] info: 	tl: [-9.600000,5.400000], br: [9.600000,-5.400000], focus: [0.000000,0.000000]
+synfig(20388) [13:15:10] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 2 of 72 (2%). Remaining time: 28s synfig(20388) [13:15:11] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 3 of 72 (4%). Remaining time: 48s synfig(20388) [13:15:13] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 4 of 72 (5%). Remaining time: 57s synfig(20388) [13:15:14] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 5 of 72 (6%). Remaining time: 58s synfig(20388) [13:15:15] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 6 of 72 (8%). Remaining time: 1m 0s synfig(20388) [13:15:16] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 7 of 72 (9%). Remaining time: 1m 2s synfig(20388) [13:15:17] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 8 of 72 (11%). Remaining time: 1m 3s synfig(20388) [13:15:19] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_stepped.sif ==> out/frames_stepped/f.png: Frame 9 of 72 (12%). Remaining time: 1m 4s 

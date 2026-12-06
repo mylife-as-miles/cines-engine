@@ -4,9 +4,9 @@
  "classes": {"hero": -4.0, "story": -7.0, "small": -12.0, "texture": -19.0},
  "over_words_db": -5.0,
  "hp_default": 80,
- "voice": {"hp": 70, "comp_ratio": 3.0, "comp_below_p95_db": 7.0, "attack_s": 0.004, "release_s": 0.12, "plr_db": 11.0,
+ "voice": {"hp": 70, "comp_ratio": 3.0, "comp_below_p95_db": 7.0, "attack_s": 0.004, "release_s": 0.12, "plr_db": 10.0,
            "deess": {"f": 4500, "pct": 80, "ratio": 1.0, "max_db": 10},
-           "why": "the brain sample's chain, unchanged: same narrator, same model, same style annotation"},
+           "why": "the brain sample's chain (same narrator, model and style annotation); revision 2 sets plr_db 10.0 (was 11.0) so the voice's own limiter takes its peaks, as the master ceiling now sits at -2.3 dBTP to keep the AAC encode at or under -2.0"},
  "music": {
   "under_voice_lu": 15.0, "gap_swell_db": 3.0, "ride": 0.3,
   "dyn": {"ratio": 2.0, "below_p95": 6.0, "att": 0.005, "rel": 0.15, "plr": 10.0},

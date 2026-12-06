@@ -51,7 +51,8 @@ const POSE = { reach: 'reach_v2', retreat: 'retreat_v2', shoeOn: 'shoe_on_v2', h
   hatFix: 'hat_fix_v2', heelClicks: 'heel_clicks_v2', rope: 'rope_v2', promoted: 'promoted_v2' };
 for (const k in POSE) if (!POPP.poses.includes(POSE[k])) throw new Error('EP01: rig v2 pose missing: ' + POSE[k]);
 const EXPO = {}; for (const k in POSE) EXPO[POSE[k]] = POPP.exposure(POSE[k]);
-const frameOfDrawing = (pose, d) => EXPO[pose].slice(0, d).reduce((a, e) => a + e.frames, 0);   // 24 fps frames from the pose start
+const expo = pose => EXPO[pose] || (EXPO[pose] = POPP.exposure(pose));   // any pose, cached (the rev-2 pieces too)
+const frameOfDrawing = (pose, d) => expo(pose).slice(0, d).reduce((a, e) => a + e.frames, 0);   // 24 fps frames from the pose start
 const probeCtx = (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(4, 4) : Object.assign(document.createElement('canvas'), { width: 4, height: 4 })).getContext('2d');
 const probe = (who, o) => POPP.figure(probeCtx, who, o);
 const GSTRIDE = POPP.stride('guard', 'walk', S);                 // px per walk drawing at SAM_SCALE (feet planted)
@@ -108,7 +109,7 @@ T.marchX0 = GX + 40 * GSTRIDE;
 T.promoted = q12(W('W4', 'promoted').t0 + 0.15 - frameOfDrawing(POSE.promoted, 3) / 24);   // the proud click on "pro-MO-ted"
 T.proud = T.promoted + frameOfDrawing(POSE.promoted, 3) / 24; // ... and the salute to the box lands on the click
 T.snap = q24(T.proud + 1.0);                                  // the box snap (impact drawing)
-T.fall = T.snap - 5 / 24;                                     // POPW.boxSnap: 5 drawings down on 1s, then impact
+T.fall = T.snap - 5 / 24;                                     // POPW.boxSnap {settle}: 5 drawings down on 1s, impact, bounce, settle, shut
 T.black = T.snap + 8 / 24;                                    // the lid lands, bounces, settles: held 4 drawings, then the cut
 T.end = T.black + 12 / 24;                                    // 0.5 s of black after the cut (the pilot's end)
 
@@ -122,15 +123,15 @@ const SHOTS = [
   { id: 'F', t0: T.click, what: 'switch click, lights out, the fold (12 drawings)' },
   { id: 'G', t0: T.fold1, what: 'wardrobe master (the fold lands): Sam in socks glances at the box, looks away' },
   { id: 'M', t0: T.cutM, what: 'medium on Sam (1.55x), the box at frame left: rock, vest tug, second look, lean, catch, the reach starts' },
-  { id: 'H', t0: T.insH, what: 'insert (2.5x): the hand stops short of the box, visible air; the snap back' },
-  { id: 'I', t0: T.insHOut, what: 'wardrobe master: he puts on the battered pair' },
+  { id: 'H', t0: T.insH, what: 'insert (2.6x): the hand stops short of the box, visible air; the snap back' },
+  { id: 'I', t0: T.insHOut, what: 'wardrobe master: he backs into the battered pair by the bench and puts it on' },
   { id: 'J', t0: T.cutJ, what: 'two-shot (1.6x): birthday pops into a party, brush-off; Friday pops into a table, fingertip slide' },
   { id: 'J2', t0: T.cutJ2, what: 'closer (2x): the Tuesday page looms; "Absolutely not." recoil, it zips off' },
   { id: 'L', t0: T.cutL, what: 'wardrobe master: the guard ropes off the shoes, proud click + salute, the lid snaps' },
   { id: 'K', t0: T.black, what: 'black (0.5 s, the end)' },
 ];
 const CAM = {   // the wardrobe-half framings (POPW.frameOn: centre px, zoom), all inside the 1920x1080 set
-  M: POPW.frameOn(1290, 595, 1.55), J: POPW.frameOn(1220, 352, 1.6), J2: POPW.frameOn(1300, 400, 2.0),
+  M: POPW.frameOn(1290, 595, 1.55), J: POPW.frameOn(1310, 380, 1.6), J2: POPW.frameOn(1400, 380, 2.0),
 };
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
 
@@ -172,129 +173,93 @@ function shotF(t) {
     foldBack, u, {});
   POPW.shoes(g, E.SHOE_SPOT.x, E.SHOE_SPOT.y + 3, 1, { lw: 2.75, pose: 'display' });   // the pair never moves
 }
-// The fold's back face, frozen as approved (revision 1, frames 426-449 pixel-identical): the wardrobe as it stood at
-// the landing in the first pilot cut. The revision-2 wardrobe (Sam in socks, the pair by the bench) starts on frame 450.
+// The fold's back face: the wardrobe as it stands when the fold lands (revision 2: Sam in socks, think_v2's first
+// drawing, the battered pair waiting by the bench end), so the landing runs straight on into frame 450. The museum face
+// and the shoes are as approved.
 function foldBack(gB) {
   const P = POPW.wardrobe(gB, { x: 0, y: 0, scale: 1, lw: 2.75, box: 'open', boxImpact: false, contents: 'empty', rope: false, ropeEnd: null, t: fl12(T.fold1) });
-  POPP.figure(gB, 'sam', { facing: -1, shoes: 'battered', pose: POSE.hesitate, t: 0, x: WA.mark.x, y: WA.mark.y, scale: S });
+  POPP.figure(gB, 'sam', figOpts(samP2(T.fold1), WA.mark.x, WA.mark.y, S));
   P.front();
 }
 
-// ------------------------------------------------------------------ Sam (P2, revision 2)
+// ------------------------------------------------------------------ Sam (P2, revision 2: Characters' rig pieces)
+// think_v2 (fold landing to the reach, in socks), reach_v2 / retreat_v2 (the hand stops short), shoe_on_v3 (backs into
+// the waiting pair and puts it on), then the card gags from where that leaves him: inspect, brushoff, finger_push,
+// recoil_v2, with short holds on stand_v2's drawing 0 (SAM1, the straightened idle) between them.
 const am = (x, y, s, b, r, z, x2) => Object.assign({ h: [x, y], s: s || 'relax', b: b == null ? -1 : b, r: r || 0, z: z || 'front' }, x2);
-// Rig pieces still landing (Characters): used when the rig has them, else the stand-ins below.
-const HASP = p => POPP.poses.includes(p);
-const R2 = { think: HASP('think_v2') ? 'think_v2' : null, shoeOn: HASP('shoe_on_v3') ? 'shoe_on_v3' : null,
-  recoil: HASP('recoil_v2') ? 'recoil_v2' : null, salute: HASP('salute_v2') ? 'salute_v2' : null };
-const SOCKS = (POPP.shoeStates && POPP.shoeStates('sam') || []).includes('socks') ? 'socks' : null;   // Sam's feet before the pair goes on
-// Stand-in drawings: [start (s), pose, drawing, mod, ones]. A segment holds until the next one starts.
+const R2 = { think: 'think_v2', shoeOn: 'shoe_on_v3', inspect: 'inspect', brush: 'brushoff', push: 'finger_push', recoil: 'recoil_v2', stand: 'stand_v2', promoted: 'promoted_v3' };
+for (const k in R2) if (!POPP.poses.includes(R2[k])) throw new Error('EP01: rig revision-2 pose missing: ' + R2[k]);
+if (!(((POPP.cast || {}).sam || {}).shoeStates || {}).socks) throw new Error('EP01: Sam has no socks state');
+const poseLen = pose => expo(pose).reduce((a, e) => a + e.frames, 0);
 const c12 = t => Math.ceil(t * 12 - 1e-6) / 12;                 // the next 12 fps drawing boundary
 const seg = (list, t) => { let e = list[0]; for (const x of list) if (t >= x[0] - 1e-6) e = x; return e; };
-const UPR = { root: [0, -.955], lean: -1, bend: 0, shrug: .1 };     // standing tall (the idle fix: knees straight, arms in)
-const ARMS_IN = { aF: am(.04, .93, 'relax', -1, 4), aB: am(-.06, .93, 'relax', -1, 4) };
-const ROCK = (k) => [   // heel-to-toe in his socks, on 2s: flat, up on the toes, flat, back on the heels
-  { ...UPR, ...ARMS_IN, expr: 'polite', head: { tilt: 2, front: 1 } },
-  { ...UPR, ...ARMS_IN, root: [0, -.975], lF: { f: [.18, -.012], a: 22 }, lB: { f: [-.22, -.012], a: 18 }, expr: 'polite', head: { tilt: -2, front: 1 } },
-  { ...UPR, ...ARMS_IN, expr: 'polite', head: { tilt: 2, front: 1 } },
-  { ...UPR, ...ARMS_IN, root: [-.01, -.948], lF: { f: [.18, 0], a: -14 }, lB: { f: [-.22, 0], a: -12 }, lean: -3, expr: 'polite', head: { tilt: 4, front: 1 } },
-][k % 4];
-const THINK_X = [];
-{ const R = POSE.reach;   // reach_v2 drawing 0 is the stance with his eyes on the box
-  THINK_X.push([T.fold1, POSE.hesitate, 0, null]);                                                         // the landing: as the fold left him
-  THINK_X.push([T.glance, R, 0, { ...UPR, ...ARMS_IN, expr: 'neutral', head: { tilt: 6, dx: .02 } }]);     // a glance at the box
-  THINK_X.push([T.glance + 2 / 12, R, 0, { ...UPR, ...ARMS_IN, expr: 'longing', head: { tilt: 10, dx: .03 } }]);
-  THINK_X.push([T.away, R, 0, { ...UPR, ...ARMS_IN, turn: .15, skew: 4, expr: 'o', head: { front: .5, tilt: -10, dx: -.02 } }, 1]);   // the rig's in-between (smear) head   // looks away (1s)
-  THINK_X.push([T.away + 2 / 24, R, 0, { ...UPR, ...ARMS_IN, turn: .2, shrug: .22, expr: 'polite', head: { front: 1, tilt: -8 } }]);   // to camera, as if he hadn't
-  for (let i = 0, t = Math.ceil(T.cutM * 12 - 1e-6) / 12; t < T.tug - 1e-6; i++, t += (i % 2 ? 2 : 3) / 12) THINK_X.push([t, R, 0, ROCK(i)]);
-  THINK_X.push([T.tug, R, 0, { ...UPR, shrug: .25, expr: 'polite', head: { tilt: 14, front: 1 }, aF: am(.16, .66, 'grip', 1, -30), aB: am(.04, .66, 'grip', 1, 30, 'back') }]);   // hands to the hem
-  THINK_X.push([T.tug + 2 / 12, R, 0, { ...UPR, root: [0, -.948], shrug: -.15, tst: .97, expr: 'polite', head: { tilt: 18, front: 1 }, aF: am(.16, .74, 'grip', 1, -24), aB: am(.04, .74, 'grip', 1, 26, 'back') }]);   // tug
-  THINK_X.push([T.tug + 3 / 12, R, 0, { ...UPR, ...ARMS_IN, expr: 'polite', head: { tilt: 8, front: 1 } }]);
-  THINK_X.push([T.look2, R, 0, { ...UPR, ...ARMS_IN, expr: 'longing', head: { tilt: 10, dx: .04 } }]);     // a second look, longer
-  THINK_X.push([T.lean, R, 0, { ...ARMS_IN, root: [.03, -.955], lean: 7, bend: 3, expr: 'longing', head: { tilt: 12, dx: .05 } }]);   // leans ...
-  THINK_X.push([T.lean + 2 / 12, R, 0, { ...ARMS_IN, root: [.05, -.958], lean: 12, bend: 6, tst: 1.03, expr: 'longing', head: { tilt: 14, dx: .07 }, aF: am(.16, .84, 'relax', -1, -8) }]);
-  THINK_X.push([T.catch, R, 0, { ...ARMS_IN, root: [-.03, -.955], lean: -9, bend: -5, skew: -6, shrug: .35, expr: 'o', head: { tilt: -2, dx: -.04 } }, 1]);   // ... catches himself (1s)
-  THINK_X.push([c12(T.catch + 2 / 24), R, 0, { ...ARMS_IN, root: [-.02, -.955], lean: -4, bend: -2, shrug: .28, expr: 'guilty', head: { tilt: 6, dx: -.02 } }]);
-}
-// the reach stops short: the hand ends ~28 px (70 px in the 2.5x insert) clear of the open lid's right edge
+// the waiting pair is drawn with him (POPP opts.pair, on World's L.rest by the bench end); shoe_on_v3 leaves him at SAM2
+const SAM2 = pt(probe('sam', { x: WA.mark.x, y: WA.mark.y, scale: S, facing: -1, pose: R2.shoeOn, t: 0, pair: true }).afterShoes);
+T.shoeEnd = T.shoeOn + poseLen(R2.shoeOn) / 24;
+// the reach stops short: the hand ends ~28 px (70 px in the insert) clear of the open lid's right edge
 const REACH_FIT = { 3: .62, 4: .565, 5: .66, 6: .685 };
 const REACH_BASE = { 3: [.90, .20, .55, .14], 4: [1.0, .14, .7, .22], 5: [.97, .16, .62, .18], 6: [.96, .17, .6, .17] };   // reach_v2 aF: h, lead, st
 const reachMod = d => { const f = REACH_FIT[d]; if (!f) return null; const [hx, hy, ld, st] = REACH_BASE[d]; return { aF: { h: [hx * f, hy + (1 - f) * .3], lead: ld * f, st: st * f } }; };
 const RETREAT_MOD = { 0: { smear: [{ limb: 'aF', from: [.97 * .66, .16 + .34 * .3], via: [.62, .62], type: 'multi', n: 2 }] } };   // the smear starts where the hand stopped
-// "Absolutely not.": custom drawings on 1s over hesitate_v2's stance (skew/tst/bend: rig v2 fields)
-const RECOIL = [
-  { f: 1, mod: { skew: -12, tst: 1.1, lean: -12, bend: -8, root: [-.05, -.955], shrug: .8, head: { tilt: -4, dx: -.05 }, expr: 'o',
-    aF: am(.20, .30, 'open', 1, 150, 'front', { splay: 1.6 }), aB: am(.14, .36, 'open', 1, 140, 'back', { splay: 1.5 }) } },
-  { f: 1, mod: { skew: -5, tst: .95, lean: -9, bend: -5, root: [-.04, -.955], shrug: .55, head: { tilt: 4, dx: -.04 }, expr: 'deadpan',
-    aF: am(.50, .30, 'palm', -1, -76, 'front', { splay: 1.3 }), aB: am(.10, .44, 'relax', 1, 140, 'back') } },
-  { f: 2, mod: { skew: -2, lean: -7, bend: -3, root: [-.04, -.955], shrug: .35, head: { tilt: 8, dx: -.03 }, expr: 'deadpan',
-    aF: am(.60, .28, 'palm', -1, -80, 'front'), aB: am(-.06, .90, 'relax', -1, 4) } },
-];
-const RECOIL_HOLD = { lean: -5, bend: -2, root: [-.04, -.955], shrug: .3, head: { tilt: 10, dx: -.03 }, expr: 'deadpan', aF: am(.58, .30, 'palm', -1, -80, 'front'), aB: am(-.06, .90, 'relax', -1, 4) };
-const WATCH = { lean: 2, root: [-.02, -.955], shrug: .25, head: { tilt: 22, dx: .02 }, expr: 'deadpan', aF: am(.04, .93, 'relax', -1, 4), aB: am(-.08, .93, 'relax', -1, 4) };
-T.recoilLen = RECOIL.reduce((a, r) => a + r.f, 0) / 24;
+// the cards' clock (the occasions below use it too): each flies in for `fly` drawings, then opens where it stops
+T.card = [{ enter: q12(T.q[0].q0 + 0.15), fly: 6 }, { enter: q12(T.q[1].q0 + 0.1), fly: 6 }, { enter: q12(T.q[2].q0 + 0.1), fly: 5 }];
+T.card.forEach(c => { c.arrive = c.enter + c.fly / 12; c.pop = c.arrive + 8 / 24; });
+T.inspect = T.card[0].arrive + 4 / 24;                          // inspect's pull-back lands on the party's pop
+T.brushT0 = T.brush - frameOfDrawing(R2.brush, 2) / 24;         // brushoff: the flick (drawing 2) on "Too casual."
+T.pushT0 = T.slide - frameOfDrawing(R2.push, 2) / 24;           // finger_push: the fingertip on the table's edge on "somewhere"
+T.push = T.pushT0 + frameOfDrawing(R2.push, 4) / 24;            // ... the push (1s) on "nicer"
+T.release = T.pushT0 + frameOfDrawing(R2.push, 5) / 24;         // ... his finger follows through past it: the table is away
+T.zip = T.recoil + frameOfDrawing(R2.recoil, 1) / 24;           // recoil_v2's snap back: the page zips off on the same frame
 T.watch = q12(W('W4', 'apparently').t0);
-// the card gags (stand-ins for the rig's acting): [start, pose, drawing, mod, ones]
-const CARD_ACT = [];
-{ const R = POSE.reach, H = POSE.hesitate, q = T.q.map(x => ({ q0: q12(x.q0), q1: q12(x.q1), a0: q12(x.a0) }));   // drawings change on the 12 fps grid
-  const LOOKUP = { ...UPR, ...ARMS_IN, expr: 'notice', head: { tilt: -8, dx: .03 } };    // eyes up to the card as it flies in
-  CARD_ACT.push([T.cutJ, H, 0, null]);
-  CARD_ACT.push([T.cutJ + 6 / 12, R, 0, LOOKUP]);
-  CARD_ACT.push([q[0].q1, R, 0, { root: [.04, -.958], lean: 11, bend: 5, expr: 'notice', head: { tilt: 6, dx: .06 }, aF: am(-.16, .60, 'fist', 1, 30, 'back'), aB: am(-.22, .58, 'fist', 1, 30, 'back') }]);   // leans in, hands behind: inspects
-  CARD_ACT.push([q[0].q1 + 4 / 12, R, 0, { root: [.05, -.958], lean: 13, bend: 6, expr: 'notice', head: { tilt: 12, dx: .07 }, aF: am(-.16, .60, 'fist', 1, 30, 'back'), aB: am(-.22, .58, 'fist', 1, 30, 'back') }]);
-  CARD_ACT.push([T.brush, R, 0, { ...UPR, lean: 2, expr: 'meh', head: { tilt: 4 }, aF: am(.34, .40, 'palm', -1, -70), aB: am(-.06, .93, 'relax', -1, 4, 'back') }, 1]);   // brush-off: hand up (1s)
-  CARD_ACT.push([T.brush + 2 / 24, R, 0, { ...UPR, lean: -2, expr: 'meh', head: { tilt: 0, front: .5 }, aF: am(.74, .56, 'palm', -1, -120, 'front', { splay: 1.3 }), aB: am(-.06, .93, 'relax', -1, 4, 'back'),
-    smear: [{ limb: 'aF', from: [.34, .40], type: 'brush', n: 4 }] }, 1]);                                 // the flick (1s)
-  CARD_ACT.push([c12(T.brush + 4 / 24), R, 0, { ...UPR, lean: -2, expr: 'meh', head: { tilt: -4, front: 1 }, aF: am(.62, .66, 'relax', -1, -100), aB: am(-.06, .93, 'relax', -1, 4, 'back') }]);
-  CARD_ACT.push([c12(T.brush + 10 / 24), R, 0, { ...UPR, ...ARMS_IN, expr: 'meh', head: { tilt: -2, front: 1 } }]);
-  CARD_ACT.push([q[1].q0, R, 0, LOOKUP]);
-  CARD_ACT.push([q[1].q1, R, 0, { ...UPR, ...ARMS_IN, lean: 4, expr: 'notice', head: { tilt: 10, dx: .04 } }]);                     // considers the table
-  CARD_ACT.push([T.plan, R, 0, { ...UPR, lean: -3, expr: 'hopeful', head: { tilt: -10, dx: .02 }, aF: { at: 'chin', ao: [.1, .5], s: 'point', b: 1, r: -95, z: 'front' }, aB: am(-.06, .93, 'relax', -1, 4, 'back') }]);   // "Maybe ..." finger to chin
-  CARD_ACT.push([T.slide, R, 0, { root: [.04, -.956], lean: 8, bend: 3, expr: 'polite', head: { tilt: 8, dx: .05 }, aF: am(.78, -.02, 'point', -1, -6, 'front', { lead: .3, st: .05 }), aB: am(-.06, .93, 'relax', -1, 4, 'back') }]);   // a fingertip on the table's edge
-  CARD_ACT.push([T.slide + 2 / 12, R, 0, { root: [.06, -.958], lean: 12, bend: 5, expr: 'polite', head: { tilt: 6, dx: .06 }, aF: am(.92, -.04, 'point', -1, -4, 'front', { lead: .45, st: .1 }), aB: am(-.06, .93, 'relax', -1, 4, 'back') }]);   // ... and slides it away
-  CARD_ACT.push([T.slide + 5 / 12, R, 0, { ...UPR, ...ARMS_IN, expr: 'polite', head: { tilt: 2, front: 1 } }]);
-  CARD_ACT.push([q[2].q0, R, 0, LOOKUP]);
-  CARD_ACT.push([q[2].q1 - 4 / 12, R, 0, { ...ARMS_IN, root: [-.02, -.955], lean: -4, bend: -3, shrug: .3, expr: 'notice', head: { tilt: -4, dx: -.02 } }]);   // the page looms: he leans away
-  CARD_ACT.push([q[2].q1 + 4 / 12, R, 0, { ...ARMS_IN, root: [-.03, -.955], lean: -7, bend: -5, shrug: .45, expr: 'o', head: { tilt: -6, dx: -.03 } }]);
+// finger_push's hand target (drawings 2-5, shoulder height in the rig) raised so the table floats clear of the open lid
+const PUSH_KEYS = POPP._POSES[R2.push].keys, PUSH_UP = -0.26;
+const pushMod = d => (d >= 2 && d <= 5) ? { aF: { h: [PUSH_KEYS[d].aF.h[0] - 0.04, PUSH_KEYS[d].aF.h[1] + PUSH_UP], r: PUSH_KEYS[d].aF.r - 14 } } : null;
+// holds between the gags: stand_v2 drawing 0 (SAM1) with a look, [start, pose, drawing | null (play from start), mod]
+const HOLD = (t0, mod) => [t0, R2.stand, 0, mod];
+const PLAY = (t0, pose, modOf) => [t0, pose, null, modOf || null];
+const LOOKUP = { expr: 'notice', head: { tilt: -10, dx: .03 } };                    // eyes up to a card as it flies in
+const GAG = [
+  HOLD(T.cutJ, { shrug: -.12, head: { tilt: 9, dx: .03 }, expr: 'meh' }),          // = shoe_on_v3's last drawing, at SAM2
+  HOLD(q12(T.cutJ + 0.5), LOOKUP),
+  PLAY(T.inspect, R2.inspect),                                                      // the party: leans in, hands behind, squints
+  PLAY(T.brushT0, R2.brush),                                                        // "Too casual.": the flick
+  HOLD(q12(T.q[1].q0), LOOKUP),
+  HOLD(q12(T.q[1].q1), { lean: 4, expr: 'notice', head: { tilt: 2, dx: .04 } }),   // considers the table
+  HOLD(T.plan, { expr: 'hopeful', head: { tilt: -10, dx: .02 }, aF: { at: 'chin', ao: [.1, .5], s: 'point', b: 1, r: -95, z: 'front' } }),   // "Maybe ...": finger to chin
+  PLAY(T.pushT0, R2.push, pushMod),                                                 // "... somewhere nicer.": one fingertip
+  HOLD(q12(T.q[2].q0), { expr: 'notice', head: { tilt: -14, dx: .03 } }),          // the page comes in, high
+  HOLD(q12(T.q[2].q1) - 4 / 12, { root: [-.01, -.982], lean: -3, bend: -2, shrug: .25, expr: 'notice', head: { tilt: -12, dx: -.01 } }),   // it grows: he leans away
+  HOLD(q12(T.q[2].q1) + 4 / 12, { root: [-.02, -.98], lean: -5, bend: -3, shrug: .35, expr: 'notice', head: { tilt: -10, dx: -.02 } }),
+  PLAY(T.recoil, R2.recoil),                                                        // "Absolutely not." (1s)
+  HOLD(T.watch - 2 / 12, { lean: -3, shrug: .3, expr: 'deadpan', head: { tilt: 14, dx: -.02 }, aF: am(.34, .62, 'relax', -1, -40) }),   // the hand comes down
+  HOLD(T.watch, { lean: 1, shrug: .25, expr: 'deadpan', head: { tilt: 20, dx: .02 } }),   // watches the guard
+];
+function samP2(t) {   // -> POPP.figure opts for Sam, with .mark (frame px at scale 1) where they stand
+  if (t < T.cutJ) {
+    const base = { facing: -1, mark: WA.mark, shoes: 'socks', pair: true };   // in socks; the pair waits by the bench end
+    if (t < T.reach) return Object.assign(base, { pose: R2.think, t: t - T.fold1 });
+    if (t < T.retreat) {
+      if (t < T.reachDone) { const d = POPP.drawingAt(POSE.reach, t - T.reach).drawing; return Object.assign(base, { pose: POSE.reach, drawing: d, mod: reachMod(d) || undefined, t }); }
+      const n = Math.floor((t - T.reachDone) * 2 + 1e-6);        // the fingers hover: open / palm, every half second
+      const d = n % 2 ? 5 : 6; return Object.assign(base, { pose: POSE.reach, drawing: d, mod: reachMod(d), t });
+    }
+    if (t < T.shoeOn) { const d = POPP.drawingAt(POSE.retreat, t - T.retreat).drawing; return Object.assign(base, { pose: POSE.retreat, drawing: d, mod: RETREAT_MOD[d], t }); }
+    return Object.assign(base, { pose: R2.shoeOn, t: t - T.shoeOn });   // per-foot states and the pair on the floor come from its keys
+  }
+  const base = { facing: -1, mark: SAM2, shoes: 'battered' }, e = seg(GAG, t);
+  if (e[2] == null) { const d = POPP.drawingAt(e[1], t - e[0]).drawing, m = e[3] ? e[3](d) : null; return Object.assign(base, { pose: e[1], t: t - e[0], mod: m || undefined }); }
+  return Object.assign(base, { pose: e[1], drawing: e[2], mod: e[3] || undefined, follow: false, t });
 }
-function samP2(t) {   // -> POPP.figure opts for Sam at the mark
-  const shod = t >= T.shod, base = { facing: -1, shoes: shod || !SOCKS ? 'battered' : SOCKS };
-  if (t < T.reach) {
-    if (R2.think) return Object.assign(base, { pose: R2.think, t: t - T.fold1 });
-    const e = seg(THINK_X, t); return Object.assign(base, { pose: e[1], drawing: e[2], mod: e[3] || undefined, follow: false, t });
-  }
-  if (t < T.retreat) {
-    if (t < T.reachDone) { const d = POPP.drawingAt(POSE.reach, t - T.reach).drawing; return Object.assign(base, { pose: POSE.reach, drawing: d, mod: reachMod(d) || undefined, t }); }
-    const n = Math.floor((t - T.reachDone) * 2 + 1e-6);        // the fingers hover: open / palm, every half second
-    const d = n % 2 ? 5 : 6; return Object.assign(base, { pose: POSE.reach, drawing: d, mod: reachMod(d), t });
-  }
-  if (t < T.shoeOn) { const d = POPP.drawingAt(POSE.retreat, t - T.retreat).drawing; return Object.assign(base, { pose: POSE.retreat, drawing: d, mod: RETREAT_MOD[d], t }); }
-  if (t < T.cutJ) return Object.assign(base, { pose: R2.shoeOn || POSE.shoeOn, t: t - T.shoeOn });
-  if (t < T.recoil) {
-    const e = seg(CARD_ACT, t);
-    if (e[1] === 'plan') return Object.assign(base, { pose: 'plan', t: t - e[0] });
-    return Object.assign(base, { pose: e[1], drawing: e[2], mod: e[3] || undefined, follow: false, t });
-  }
-  if (R2.recoil) return Object.assign(base, { pose: R2.recoil, t: t - T.recoil });
-  const f = Math.floor((t - T.recoil) * 24 + 1e-6);
-  let k = 0, i = 0; while (i < RECOIL.length && f >= k + RECOIL[i].f) { k += RECOIL[i].f; i++; }
-  if (i < RECOIL.length) return Object.assign(base, { pose: POSE.hesitate, drawing: 1, follow: false, mod: RECOIL[i].mod, t });
-  return Object.assign(base, { pose: POSE.hesitate, drawing: 1, follow: false, mod: t < T.watch ? RECOIL_HOLD : WATCH, t });
-}
-// the battered pair rests by the bench until it goes on (stand-in: on shoe_on_v2's weight-onto-one-foot drawing)
-T.shod = T.shoeOn + frameOfDrawing(R2.shoeOn || POSE.shoeOn, 1) / 24;
+const figOpts = (o, x, y, scale) => { const r = Object.assign({}, o, { x, y, scale }); delete r.mark; return r; };
 
 // ------------------------------------------------------------------ the guard (P2)
-// the salute to the box lands on the proud click (stand-in until Characters' salute: a flat hand at the kepi's brim)
-const SALUTE = { aF: { at: 'hat', s: 'open', b: 1, r: -150, z: 'front', ao: [.95, .55] }, head: { tilt: -6 } };
 function guardP2(t) {   // -> figure opts at frame px (scale 1), or null when he is not in the room yet
   if (t < T.march) return null;
   if (t < T.clicks) { const n = Math.floor((t - T.march) * 12 + 1e-6); return { pose: 'walk', drawing: n % 8, t, facing: -1, x: T.marchX0 - n * GSTRIDE, y: WA.guard.y, scale: S }; }
   const o = { facing: -1, x: GX, y: WA.guard.y, scale: S };
   if (t < T.rope) return Object.assign(o, { pose: POSE.heelClicks, t: t - T.clicks });
   if (t < T.promoted) return Object.assign(o, { pose: POSE.rope, t: t - T.rope });
-  if (t >= T.proud && R2.salute) return Object.assign(o, { pose: R2.salute, t: t - T.proud });
-  const d = POPP.drawingAt(POSE.promoted, t - T.promoted).drawing;
-  return Object.assign(o, { pose: POSE.promoted, drawing: d, mod: t >= T.proud ? SALUTE : undefined, t });
+  return Object.assign(o, { pose: R2.promoted, t: t - T.promoted });   // promoted_v3: the proud click, the salute to the box on it
 }
 
 function ropeState(t) {
@@ -316,9 +281,9 @@ function popPosts(gg, t) {   // the posts arrive on his heel click (on 1s), draw
   return true;
 }
 
-// ------------------------------------------------------------------ the invitation cards (pictograms only, no words)
-// birthday: World's POPW.inviteCard. friday / tuesday: drawn here at World's sizes and colours, but wordless (the
-// brief: the cards carry pictograms only; World's versions letter the week and TUESDAY).
+// ------------------------------------------------------------------ the invitation cards (movement test v2 only: frozen as rendered)
+// birthday: World's POPW.inviteCard. friday / tuesday: drawn here at World's sizes and colours, but wordless. The pilot
+// uses World's wordless cards and pop-ups (POPW.inviteCard words: false, birthdayPop, dinnerPop, tuesdayPage) below.
 function rrect(gg, x, y, w, h, r) { gg.beginPath(); gg.moveTo(x + r, y); gg.arcTo(x + w, y, x + w, y + h, r); gg.arcTo(x + w, y + h, x, y + h, r); gg.arcTo(x, y + h, x, y, r); gg.arcTo(x, y, x + w, y, r); gg.closePath(); }
 function weekStrip(gg, cx, y, cell, mark, how, lw) {   // seven blank day cells; one ringed (friday) or filled (tuesday)
   const C = POPW.C, x0 = cx - cell * 3.5;
@@ -363,122 +328,71 @@ function drawCard(gg, kind, p, s, extra) {
   else { gg.restore(); POPW.inviteCard(gg, p.x, p.y, s, { kind, pose: Object.assign({}, p, { sx: (p.sx || 1) * extra.stretch, sy: (p.sy || 1) / Math.sqrt(extra.stretch) }), lw }); return; }
   gg.restore();
 }
-const ZIP = [0, 40, 150, 380, 760, 1300, 2000];               // the Tuesday page's exit on 1s: px left of where it was
-const ZIP_STRETCH = [1, 1.12, 1.32, 1.5, 1.6, 1.6, 1.6];
 
-// ------------------------------------------------------------------ the three occasions (pictograms only, no words)
-// Each card flies in from frame left, stops in the upper-middle space above the dresser (clear of the open lid and of
-// Sam's silhouette, in front of him in z-order) and pops open into its occasion: a party, a restaurant table, a calendar
-// page that looms. Stand-ins drawn here (World's palette, no shoe yellow, salmon or lavender) until World's pop-up props.
-const LID_TOP = 464;                                          // the open lid's top edge (frame px): nothing floats below it over the box
-const SLIDE_TIP = (() => {   // where his fingertip meets the table's right edge (the slide drawing's front hand)
-  const e = CARD_ACT.find(x => x[0] === T.slide);
-  const i = probe('sam', { x: WA.mark.x, y: WA.mark.y, scale: S, facing: -1, pose: e[1], drawing: e[2], mod: e[3] });
-  const h = pt(i.handF); return { x: h.x - 26, y: h.y - 6 };
-})();
+// ------------------------------------------------------------------ the three occasions (World's wordless pop-ups)
+// Each card flies in from frame left (on 2s), stops in the space above the dresser between the box and Sam, in front of
+// him in z-order, and opens where it stops with POPW.popOpen (opening on 2s, the pop on 1s): a party (POPW.birthdayPop),
+// a restaurant table (POPW.dinnerPop), a calendar page that looms (POPW.tuesdayPage). No card, smear or speed line comes
+// within CLEAR px of the box or its open lid, and none crosses his head or torso (measured on every frame).
+const LID_TOP = 464, CLEAR = 30;
+const mkCanvas = () => (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(1920, 1080) : Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 })).getContext('2d', { willReadFrequently: true });
+// Sam's fingertip in finger_push drawing d: the leftmost inked pixel near his front hand (he faces screen left)
+const pushTip = d => {
+  const c = mkCanvas(), o = figOpts({ facing: -1, shoes: 'battered', pose: R2.push, drawing: d, mod: pushMod(d) || undefined, follow: false, t: 0 }, SAM2.x, SAM2.y, S);
+  const h = pt(POPP.figure(c, 'sam', o).handF), D = c.getImageData(0, 0, 1920, 1080).data;
+  let best = null;
+  for (let y = Math.round(h.y) - 40; y <= Math.round(h.y) + 40; y++) for (let x = 0; x < Math.round(h.x); x++) if (D[(y * 1920 + x) * 4 + 3] > 128) { if (!best || x < best.x) best = { x, y }; break; }
+  return best;
+};
+const TIP = { 2: pushTip(2), 3: pushTip(3), 4: pushTip(4), 5: pushTip(5) };
+// the table: its front right corner (dinnerPop's onTop(140, 0) at the pop scale) under his fingertip in drawing 2
+const FRI_S = 0.75, FRI_CORNER = { x: 140, y: 120 };
 const OCC = [
-  { kind: 'birthday', at: { x: 1010, y: 424 }, enter: q12(T.q[0].q0 + 0.15), fly: 6, out: T.brush + 2 / 24, exit: 'fold' },
-  { kind: 'friday', at: { x: SLIDE_TIP.x - 128, y: Math.min(SLIDE_TIP.y + 34, LID_TOP - 16) }, enter: q12(T.q[1].q0 + 0.1), fly: 6, out: T.slide + 2 / 12, exit: 'slide' },
-  { kind: 'tuesday', at: { x: 1040, y: 300 }, enter: q12(T.q[2].q0 + 0.1), fly: 5, out: T.recoil, exit: 'zip', loom: { x: 1255, y: 345, s: 1.5 } },
+  { kind: 'birthday', s: 0.85, at: { x: 1040, y: 268 }, exit: 'fold', out: T.brush },
+  { kind: 'friday', s: FRI_S, at: { x: TIP[2].x - FRI_CORNER.x * FRI_S + 2, y: TIP[2].y - FRI_CORNER.y * FRI_S + 2 }, exit: 'slide', out: T.release },
+  { kind: 'tuesday', s: 0.9, at: { x: 1180, y: 300 }, exit: 'zip', out: T.zip, loom: { x: 1380, y: 205, s: 1.7 } },
 ];
-OCC.forEach(o => { o.arrive = o.enter + o.fly / 12; });
-const POPK = [[1.18, .5], [.86, 1.26], [1.06, .92], [1, 1]];   // the pop on 1s: squash, stretch up, settle, rest [sx, sy]
-const lcg = seed => () => ((seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff);   // deterministic scatter
-function inkStyle(gg, lw) { gg.strokeStyle = POPW.C.black; gg.lineWidth = lw; gg.lineJoin = 'round'; gg.lineCap = 'round'; }
-function tri(gg, a, b, c, fill) { gg.beginPath(); gg.moveTo(a[0], a[1]); gg.lineTo(b[0], b[1]); gg.lineTo(c[0], c[1]); gg.closePath(); gg.fillStyle = fill; gg.fill(); gg.stroke(); }
-function partyDraw(gg, lw) {   // origin: the open card lying flat (its base); everything stands on it
-  const C = POPW.C;
-  gg.fillStyle = C.tangerine; rrect(gg, -150, -14, 300, 14, 4); gg.fill(); gg.stroke();
-  // bunting on two little poles
-  gg.beginPath(); gg.moveTo(-136, -14); gg.lineTo(-136, -190); gg.moveTo(136, -14); gg.lineTo(136, -190); gg.stroke();
-  const flag = [C.tomato, C.sky, C.pink, C.white, C.tomato, C.sky, C.pink];
-  gg.beginPath(); gg.moveTo(-136, -186); gg.quadraticCurveTo(0, -140, 136, -186); gg.stroke();
-  for (let i = 0; i < 7; i++) { const u = (i + 0.5) / 7, x = -136 + 272 * u, y = -186 + 46 * 4 * u * (1 - u) * 0.5 * 2 / 2 + 2; tri(gg, [x - 14, y], [x + 14, y + 1], [x, y + 28], flag[i]); }
-  // the cake: two tiers, drips, three candles
-  gg.fillStyle = C.white; rrect(gg, -62, -70, 124, 56, 6); gg.fill(); gg.stroke();
-  gg.fillStyle = C.pink; gg.beginPath(); gg.moveTo(-62, -70); gg.lineTo(62, -70); gg.lineTo(62, -56);
-  for (let i = 0; i < 6; i++) { const x = 62 - (i + 0.5) * 124 / 6; gg.quadraticCurveTo(x + 8, -56, x, -46 - (i % 2) * 6); gg.quadraticCurveTo(x - 8, -56, x - 124 / 12, -56); }
-  gg.lineTo(-62, -56); gg.closePath(); gg.fill(); gg.stroke();
-  gg.fillStyle = C.white; rrect(gg, -40, -108, 80, 40, 6); gg.fill(); gg.stroke();
-  gg.fillStyle = C.pink; rrect(gg, -40, -108, 80, 12, 5); gg.fill(); gg.stroke();
-  for (const x of [-20, 0, 20]) { gg.fillStyle = C.sky; gg.fillRect(x - 3, -132, 6, 24); gg.strokeRect(x - 3, -132, 6, 24); gg.fillStyle = C.tangerine; gg.beginPath(); gg.ellipse(x, -140, 5, 8, 0, 0, Math.PI * 2); gg.fill(); gg.stroke(); }
-  // two party hats
-  for (const [x, c, r] of [[-104, C.sky, -0.12], [104, C.tomato, 0.14]]) {
-    gg.save(); gg.translate(x, -14); gg.rotate(r); tri(gg, [-24, 0], [24, 0], [0, -66], c);
-    gg.strokeStyle = C.white; gg.lineWidth = lw * 1.4; gg.beginPath(); gg.moveTo(-15, -20); gg.lineTo(15, -20); gg.moveTo(-8, -42); gg.lineTo(8, -42); gg.stroke();
-    inkStyle(gg, lw); gg.fillStyle = C.pink; gg.beginPath(); gg.arc(0, -70, 8, 0, Math.PI * 2); gg.fill(); gg.stroke(); gg.restore();
-  }
-}
-function tableDraw(gg, lw) {   // origin: the open card (base); a small restaurant table stands on it, cloth, candle, two plates
-  const C = POPW.C;
-  gg.fillStyle = C.cream; rrect(gg, -140, -14, 280, 14, 4); gg.fill(); gg.stroke();
-  gg.beginPath(); for (const x of [-80, 80]) { gg.moveTo(x, -14); gg.lineTo(x + (x < 0 ? -8 : 8), -96); } gg.stroke();   // legs
-  // the cloth: top plane + a scalloped drape
-  gg.fillStyle = C.white; gg.beginPath(); gg.moveTo(-124, -150); gg.lineTo(124, -150); gg.lineTo(132, -96);
-  for (let i = 0; i < 6; i++) { const x0 = 132 - i * 264 / 6, x1 = x0 - 264 / 6; gg.quadraticCurveTo((x0 + x1) / 2, -84, x1, -96); }
-  gg.lineTo(-124, -150); gg.closePath(); gg.fill(); gg.stroke();
-  gg.save(); gg.globalAlpha *= 0.5; gg.beginPath(); gg.moveTo(-124, -150); gg.lineTo(-118, -130); gg.lineTo(118, -130); gg.lineTo(124, -150); gg.stroke(); gg.restore();
-  // two plates, a candle between
-  for (const x of [-70, 70]) { gg.fillStyle = C.white; gg.beginPath(); gg.ellipse(x, -142, 34, 9, 0, 0, Math.PI * 2); gg.fill(); gg.stroke(); gg.save(); gg.globalAlpha *= 0.5; gg.beginPath(); gg.ellipse(x, -142, 22, 5, 0, 0, Math.PI * 2); gg.stroke(); gg.restore(); }
-  gg.fillStyle = C.bottle; rrect(gg, -14, -150, 28, 8, 3); gg.fill(); gg.stroke();
-  gg.fillStyle = C.cream; gg.fillRect(-5, -196, 10, 46); gg.strokeRect(-5, -196, 10, 46);
-  gg.fillStyle = C.tangerine; gg.beginPath(); gg.moveTo(0, -222); gg.quadraticCurveTo(9, -206, 0, -198); gg.quadraticCurveTo(-9, -206, 0, -222); gg.fill(); gg.stroke();
-}
-function confetti(gg, x, y, f, seed) {   // a puff on the pop (1s), falling on 2s after
-  const r = lcg(seed), C = POPW.C, cols = [C.tomato, C.sky, C.pink, C.white, C.tangerine];
-  const k = Math.min(f, 4) / 4, fall = Math.max(0, f - 4) / 2;
-  gg.save(); inkStyle(gg, 1.6);
-  for (let i = 0; i < 22; i++) {
-    const a = -Math.PI * (0.1 + 0.8 * r()), d = (90 + 110 * r()) * (0.4 + 0.6 * k), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * 0.9 + fall * fall * 6 + fall * 10;
-    gg.save(); gg.translate(px, py); gg.rotate(r() * 6 + fall * 0.5); gg.fillStyle = cols[i % cols.length]; gg.fillRect(-5, -3, 10, 6); gg.strokeRect(-5, -3, 10, 6); gg.restore();
-  }
-  gg.restore();
-}
-function occState(o, t) {   // -> {phase, x, y, s, rot, sx, sy, popF} or null (off frame)
+OCC.forEach((o, i) => Object.assign(o, T.card[i]));
+const FOLD1S = [0.7, 0.42, 0.2, 0];                           // the party knocked flat by the flick (1s), then it flutters off
+function occState(o, t) {   // -> {phase, x, y, s, rot, open, pop, loom, skid} or null (not in frame)
   if (t < o.enter) return null;
-  const d12 = Math.floor((t - o.enter) * 12 + 1e-6);
-  if (t < o.arrive) {   // the flight in (on 2s): ease out to the spot, fluttering
-    const u = Math.min(1, (d12 + 1) / o.fly), e = 1 - (1 - u) * (1 - u) * (1 - u);
-    return { phase: 'fly', x: o.at.x - 760 * (1 - e), y: o.at.y - 150 - 190 * (1 - e) + 60 * Math.sin(e * Math.PI), s: 0.8, rot: 0.32 * (1 - e) * Math.cos(d12 * 1.9) - 0.05 };
+  if (t < o.arrive) {   // the flight in (on 2s): eases out to the spot, fluttering
+    const d12 = Math.floor((t - o.enter) * 12 + 1e-6), u = Math.min(1, (d12 + 1) / o.fly), e = 1 - (1 - u) ** 3;
+    return { phase: 'fly', x: o.at.x - 760 * (1 - e), y: o.at.y - 190 * (1 - e) + 60 * Math.sin(e * Math.PI) * (1 - e), s: o.s, rot: 0.32 * (1 - e) * Math.cos(d12 * 1.9) };
   }
-  const pf = Math.floor((t - o.arrive) * 24 + 1e-6);
-  const base = { x: o.at.x, y: o.at.y, s: 1, rot: 0, sx: 1, sy: 1, popF: pf };
-  if (o.kind === 'tuesday') {   // no pop: the plain page grows enormous and looms toward him (on 2s, slow then fast)
+  const base = { x: o.at.x, y: o.at.y, s: o.s, rot: 0 };
+  if (o.kind === 'tuesday') {   // no pop: the plain page grows and looms toward him (on 2s, slow then fast), then zips off up (1s)
     if (t < o.out) { const u = clamp((fl12(t) - o.arrive) / (o.out - o.arrive), 0, 1), e = u * u * (3 - 2 * u) * 0.35 + u * u * 0.65;
-      return Object.assign(base, { phase: 'loom', x: o.at.x + (o.loom.x - o.at.x) * e, y: o.at.y + (o.loom.y - o.at.y) * e, s: 0.9 + (o.loom.s - 0.9) * e, rot: -0.04 + 0.05 * e }); }
-    const f = Math.floor((t - o.out) * 24 + 1e-6); if (f >= ZIP.length) return null;   // zips off (1s)
-    const hw = 120 * o.loom.s;   // stretch leftward from the trailing edge: nothing crosses his face
-    return Object.assign(base, { phase: 'zip', x: o.loom.x - ZIP[f] * 1.2 - (ZIP_STRETCH[f] - 1) * hw, y: o.loom.y - f * 8, s: o.loom.s, rot: 0.01 + 0.05 * Math.min(f, 3), stretch: ZIP_STRETCH[f] });
+      return Object.assign(base, { phase: 'loom', loom: e, x: o.at.x + (o.loom.x - o.at.x) * e, y: o.at.y + (o.loom.y - o.at.y) * e, s: o.s + (o.loom.s - o.s) * e }); }
+    if (Math.floor((t - o.out) * 24 + 1e-6) >= 1) return null;
+    return Object.assign(base, { phase: 'zip', x: o.loom.x, y: o.loom.y, s: o.loom.s });
   }
-  if (t < o.out) { const k = POPK[Math.min(pf, POPK.length - 1)]; return Object.assign(base, { phase: pf === 0 ? 'squash' : 'open', sx: k[0], sy: k[1] }); }
-  const xf = Math.floor((t - o.out) * 24 + 1e-6), x12 = fl12(t) - o.out;
-  if (o.exit === 'fold') {   // folds flat on 1s, then flutters off up and left (on 2s)
-    if (xf < 3) return Object.assign(base, { phase: 'fold', sy: [0.55, 0.22, 0.06][xf], sx: [1.04, 1.06, 1.0][xf] });
-    const d = Math.max(0, x12 - 3 / 24);
-    const p = { phase: 'flutter', x: o.at.x - 520 * d - 1500 * d * d, y: o.at.y - 120 - 260 * d + 40 * Math.sin(d * 14), s: 0.8, rot: -0.2 + 0.35 * Math.sin(d * 11) };
-    return p.x < -400 ? null : p;
+  const r = POPW.popOpen(t - o.arrive);
+  if (o.kind === 'birthday') {
+    if (t < o.out) return Object.assign(base, { phase: 'pop', open: r.open, pop: r.pop });
+    const f = Math.floor((t - o.out) * 24 + 1e-6);
+    if (f < FOLD1S.length) return Object.assign(base, { phase: 'pop', open: FOLD1S[f], pop: r.pop });
+    const d = Math.max(0, fl12(t) - (o.out + FOLD1S.length / 24));   // flat: flutters off up and left (on 2s)
+    const p = { phase: 'flutter', x: o.at.x - 520 * d - 1500 * d * d, y: o.at.y - 260 * d + 40 * Math.sin(d * 14), s: o.s, rot: -0.2 + 0.35 * Math.sin(d * 11) - 0.2 * Math.cos(d * 11) * (1 - Math.min(1, d * 8)) };
+    return p.x < 200 ? null : p;
   }
-  // slide: the whole table goes, picking up speed (on 2s)
-  const d = Math.max(0, x12); const x = o.at.x - 160 * d - 2600 * d * d;
-  return x < -400 ? null : Object.assign(base, { phase: 'slide', x, rot: -0.02 * Math.min(1, d * 4) });
+  // friday: open on the table; his fingertip takes it along in finger_push drawings 3 and 4, then it slides away up-left
+  if (t < T.push - 4 / 24) return Object.assign(base, { phase: 'pop', open: r.open });
+  if (t < o.out) { const d = t < T.push ? 3 : 4, dx = TIP[d].x - TIP[2].x, dy = TIP[d].y - TIP[2].y;
+    return Object.assign(base, { phase: 'pop', open: 1, x: o.at.x + dx, y: o.at.y + dy, skid: d === 3 ? -0.3 : -0.7 }); }
+  const d = Math.floor((t - o.out) * 24 + 1e-6) / 24, x4 = o.at.x + TIP[4].x - TIP[2].x, y4 = o.at.y + TIP[4].y - TIP[2].y;
+  const run = 70 + 600 * d + 5200 * d * d, k = Math.min(1, run / 700);   // on 1s: it goes, picking up speed, up and away
+  const p = { phase: 'pop', open: 1, x: x4 - run, y: y4 - 0.42 * run, s: o.s * (1 - 0.28 * k), skid: -1 };
+  return p.x < 200 ? null : p;
 }
 function drawOccasions(gg, t) {
   for (const o of OCC) {
     const st = occState(o, t); if (!st) continue;
-    if (st.phase === 'fly' || st.phase === 'flutter' || o.kind === 'tuesday') {   // a card in the air
-      if (st.phase === 'zip') {
-        gg.save(); inkStyle(gg, 3); const hw = 120 * st.s * (st.stretch || 1);
-        for (const [dy, a, b] of [[-80, 30, 260], [-10, 70, 380], [60, 20, 220]]) { const x0 = st.x + hw + a, x1 = Math.min(st.x + hw + b, 1390); if (x1 - x0 < 30) continue; gg.beginPath(); gg.moveTo(x0, st.y + dy * st.s / 1.5); gg.lineTo(x1, st.y + dy * st.s / 1.5); gg.stroke(); }
-        gg.restore();
-      }
-      drawCard(gg, o.kind === 'friday' ? 'friday' : o.kind, { x: st.x, y: st.y, rot: st.rot }, st.s, { stretch: st.stretch });
-      continue;
-    }
-    gg.save(); gg.translate(st.x, st.y); gg.rotate(st.rot || 0); gg.scale(st.sx, st.sy); inkStyle(gg, 2.6);
-    if (st.phase === 'squash') { gg.restore(); drawCard(gg, o.kind, { x: st.x, y: st.y - 60, rot: 0, sx: st.sx, sy: st.sy }, 0.8); continue; }
-    if (o.kind === 'birthday') partyDraw(gg, 2.6); else tableDraw(gg, 2.6);
-    gg.restore();
-    if (o.kind === 'birthday' && st.phase === 'open' && st.popF < 20) confetti(gg, st.x, st.y - 90, st.popF < 4 ? st.popF : 4 + Math.floor((st.popF - 4) / 2), 7);
+    if (st.phase === 'fly' || st.phase === 'flutter') { POPW.inviteCard(gg, st.x, st.y, st.s, { kind: o.kind, words: false, pose: { rot: st.rot, sx: 1, sy: 1, skew: 0 } }); continue; }
+    if (o.kind === 'birthday') POPW.birthdayPop(gg, st.x, st.y, st.s, { open: st.open, pop: st.pop, seed: 7 });
+    else if (o.kind === 'friday') POPW.dinnerPop(gg, st.x, st.y, st.s, { open: st.open, skid: st.skid || 0 });
+    else if (st.phase === 'loom') POPW.tuesdayPage(gg, st.x, st.y, st.s, { loom: st.loom, dir: 1 });
+    else POPW.tuesdayPage(gg, st.x, st.y, st.s, { zip: 1, zipDir: 'up' });
   }
 }
 
@@ -487,14 +401,14 @@ function wardrobeMaster(gg, t, o) {
   o = o || {};
   const k = o.scale || 1, ox = o.x || 0, oy = o.y || 0, map = p => ({ x: ox + p.x * k, y: oy + p.y * k });
   const gs = o.noGuard ? null : guardP2(t), rs = ropeState(t), popping = rs.rope === 'posts' && Math.floor(rs.pop * 24 + 1e-6) < POP.length;
-  const snap = t >= T.fall ? POPW.boxSnap(t - T.fall) : null;
+  const snap = t >= T.fall ? POPW.boxSnap(t - T.fall, { settle: true }) : null;   // 5 drawings down, impact, bounce, settle, shut (1s)
   let ropeEnd = null;
   if (gs && rs.rope === 'hooked') ropeEnd = pt(probe('guard', Object.assign({}, gs, { x: ox + gs.x * k, y: oy + gs.y * k, scale: gs.scale * k })).handF);
   const ropeNow = rs.rope === 'posts' && popping ? false : rs.rope;   // the posts pop on 1s; the rope is simply there on its click
-  const P = POPW.wardrobe(gg, { x: ox, y: oy, scale: k, lw: 2.75 * k, box: snap ? snap.lid : 'open', boxImpact: snap ? snap.impact : false,
-    contents: 'shoes', rope: ropeNow, ropeEnd, battered: t < T.shod, t: fl12(t) });
-  const m = map(WA.mark);
-  POPP.figure(gg, 'sam', Object.assign({}, samP2(t), { x: m.x, y: m.y, scale: S * k }));
+  const P = POPW.wardrobe(gg, { x: ox, y: oy, scale: k, lw: 2.75 * k, box: snap ? snap.box : 'open', boxImpact: snap ? snap.impact : false,
+    contents: 'shoes', rope: ropeNow, ropeEnd, t: fl12(t) });
+  const sp = samP2(t), m = map(sp.mark);
+  POPP.figure(gg, 'sam', figOpts(sp, m.x, m.y, S * k));
   if (gs) POPP.figure(gg, 'guard', Object.assign({}, gs, { x: ox + gs.x * k, y: oy + gs.y * k, scale: gs.scale * k }));
   P.front();
   gg.save(); gg.translate(ox, oy); gg.scale(k, k);
@@ -503,7 +417,7 @@ function wardrobeMaster(gg, t, o) {
   gg.restore();
   return P;
 }
-const INS_H = POPW.frameOn(990, 645, 2.6);   // the box left of centre, the air in the middle, the hand from the right (his head and the pair on the floor out of frame)
+const INS_H = POPW.frameOn(990, 645, 2.6);   // the box left of centre, the air in the middle, the hand from the right (his head and the pair out of frame)
 const camShot = (t, cam, o) => wardrobeMaster(g, t, Object.assign({ x: cam.x, y: cam.y, scale: cam.scale }, o));
 
 // ------------------------------------------------------------------ the pilot
@@ -658,7 +572,7 @@ function buildCues() {
   const cue = (id, t, kind, what, x) => cues.push(Object.assign({ id, t: r3(t), frame: fr(t), kind, what }, x || {}));
   const onesOf = (pose, t0, label) => {   // the 1s windows inside a rig v2 performance (runs of ones keys)
     let f = 0, run = null;
-    for (const e of EXPO[pose]) {
+    for (const e of expo(pose)) {
       if (e.ones) { if (run && run.f1 === f) run.f1 = f + e.frames; else { run = { f0: f, f1: f + e.frames }; window1s(label, t0 + run.f0 / 24, t0 + run.f1 / 24, run); } }
       f += e.frames;
     }
@@ -686,38 +600,61 @@ function buildCues() {
   // P2 (revision 2)
   const shotOf = t => shotAt(t).id;
   for (const s of SHOTS) if (['M', 'H', 'I', 'J', 'J2', 'L'].includes(s.id)) cue('cut.' + s.id, s.t0, 'cut', s.what);
-  cue('sam.glance', T.glance, 'sync', 'Sam (in socks) glances at the box, on "this"');
-  cue('sam.lookaway', T.away, 'foley', 'he looks away as if he hadn\'t (1s): a small cloth flick');
-  window1s('Sam looks away', T.away, T.away + 2 / 24);
-  cue('sam.rock', c12(T.cutM), 'foley', 'rocks heel-to-toe in his socks (soft floor creaks, on 2s)');
-  cue('sam.vest.tug', T.tug + 2 / 12, 'foley', 'tugs his vest down (cloth)');
-  cue('sam.look2', T.look2, 'sync', 'sneaks a second look at the box, on "probably"');
-  cue('sam.lean', T.lean, 'foley', 'leans toward the box (cloth)');
-  cue('sam.catch', T.catch, 'foley', 'catches himself (1s): a startled little shift');
-  window1s('Sam catches himself', T.catch, c12(T.catch + 2 / 24));
+  const TH = R2.think;   // think_v2 from the fold landing, in socks
+  cue('sam.glance', at(TH, T.fold1, 2), 'sync', 'Sam (in socks) glances at the box, on "this" (1s)');
+  cue('sam.lookaway', at(TH, T.fold1, 5), 'foley', 'he looks away as if he hadn\'t (1s): a small cloth flick, hands behind his back');
+  cue('sam.rock', at(TH, T.fold1, 9), 'foley', 'rocks heel-to-toe in his socks (soft floor creaks, on 2s)');
+  cue('sam.vest.tug', at(TH, T.fold1, 18), 'foley', 'tugs his vest down (1s, cloth)');
+  cue('sam.look2', at(TH, T.fold1, 21), 'sync', 'sneaks a second look at the box, on "probably"');
+  cue('sam.lean', at(TH, T.fold1, 22), 'foley', 'leans toward the box (cloth)');
+  cue('sam.catch', at(TH, T.fold1, 25), 'foley', 'catches himself (1s): a startled little shift');
+  onesOf(TH, T.fold1, 'Sam thinks');
   cue('sam.reach.start', T.reach, 'foley', 'Sam sinks back, then reaches (cloth)');
   cue('sam.reach.extreme', at(POSE.reach, T.reach, 4), 'sync', 'reach extreme on "loved": the hand stops short, visible air (never touches)');
   onesOf(POSE.reach, T.reach, 'Sam reach');
   cue('sam.retreat.snap', T.retreat, 'foley', 'the snap back on "refuse" (two smear drawings on 1s)');
   onesOf(POSE.retreat, T.retreat, 'Sam retreat');
-  const SO = R2.shoeOn || POSE.shoeOn;
-  cue('sam.shoe.sigh', T.shoeOn, 'foley', 'sigh; the battered pair goes on (from beside the bench)');
-  cue('sam.shoe.tug', at(SO, T.shoeOn, 2), 'foley', 'tug at the battered heel');
+  const SO = R2.shoeOn;   // shoe_on_v3: he backs into the waiting pair by the bench end
+  cue('sam.shoe.sigh', T.shoeOn, 'foley', 'sigh, on "saving"; eyes still on the box');
+  cue('sam.shoe.back', at(SO, T.shoeOn, 1), 'foley', 'two sock steps back to the pair by the bench end');
+  cue('sam.shoe.toein1', at(SO, T.shoeOn, 2), 'foley', 'toe into the first battered shoe');
+  cue('sam.shoe.tug', at(SO, T.shoeOn, 3), 'foley', 'tug at the battered heel');
   cue('sam.shoe.heelin', at(SO, T.shoeOn, 4), 'foley', 'heel goes in (1s)');
-  cue('sam.shoe.stomp', at(SO, T.shoeOn, 5), 'foley', 'stomp');
+  cue('sam.shoe.stomp', at(SO, T.shoeOn, 5), 'foley', 'stomp (1s)');
+  cue('sam.shoe.toein2', at(SO, T.shoeOn, 6), 'foley', 'the other toe in');
+  cue('sam.shoe.wiggle', at(SO, T.shoeOn, 7), 'foley', 'wiggled in (1s): both on');
   onesOf(SO, T.shoeOn, 'Sam shoe on');
+  const NAME = { birthday: 'birthday card', friday: 'Friday card', tuesday: 'Tuesday page' };
   for (const o of OCC) {
     const n = o.kind, off = tt => { for (let f = fr(tt); f < fr(tt + 3); f++) if (!occState(o, f / 24)) return f / 24; return null; };
-    cue('card.' + n + '.in', o.enter, 'foley', 'the ' + n + ' card flutters in from frame left');
-    if (n !== 'tuesday') { cue('card.' + n + '.pop', o.arrive, 'foley', n === 'birthday' ? 'pops open into a tiny party (confetti puff, 1s)' : 'unfolds into a small restaurant table (1s)'); window1s(n + ' pop', o.arrive, o.arrive + POPK.length / 24); }
-    else cue('card.tuesday.loom', o.arrive, 'foley', 'the plain calendar page starts to grow and loom toward him (on 2s)');
-    if (o.exit === 'fold') { cue('party.brush', T.brush, 'sync', 'the brush-off, on "Too casual." (1s)'); window1s('brush-off', T.brush, c12(T.brush + 4 / 24));
-      cue('party.fold', o.out, 'foley', 'the party folds flat (1s)'); window1s('party folds', o.out, o.out + 3 / 24); cue('party.out', off(o.out), 'foley', 'the folded card flutters out of frame'); }
-    if (o.exit === 'slide') { cue('table.touch', T.slide, 'sync', 'a fingertip on the table, on "somewhere nicer"'); cue('table.slide', o.out, 'foley', 'the whole table slides away (crockery rattle)'); cue('table.out', off(o.out), 'foley', 'the table leaves frame left'); }
-    if (o.exit === 'zip') { cue('tuesday.zip', o.out, 'foley', 'the page zips off left on "Absolutely" (1s)'); window1s('Tuesday zip + recoil', o.out, o.out + Math.max(ZIP.length, RECOIL.reduce((a, r) => a + r.f, 0)) / 24); }
+    cue('card.' + n + '.in', o.enter, 'foley', 'the ' + NAME[n] + ' flutters in from frame left (on 2s)');
+    if (n !== 'tuesday') {
+      cue('card.' + n + '.open', o.arrive, 'foley', n === 'birthday' ? 'the cover swings down (on 2s)' : 'the card tips back into a tabletop (on 2s)');
+      cue('card.' + n + '.pop', o.pop, 'foley', n === 'birthday' ? 'POP: the party stands up, puff and confetti (1s)' : 'POP: candle up, cloth drops, legs unfold (1s)');
+      window1s(n + ' pop', o.pop, o.pop + 3 / 24);
+    } else cue('card.tuesday.loom', o.arrive, 'foley', 'the plain calendar page starts to grow and loom toward him (on 2s)');
+    if (o.exit === 'fold') {
+      cue('party.brush', T.brush, 'sync', 'the brush-off flick, on "Too casual." (1s): the party is knocked flat');
+      cue('party.fold', o.out, 'foley', 'the party folds flat (1s)'); window1s('party folds', o.out, o.out + FOLD1S.length / 24);
+      cue('party.out', off(o.out), 'foley', 'the flat card flutters out of frame (on 2s)');
+    }
+    if (o.exit === 'slide') {
+      cue('table.touch', at(R2.push, T.pushT0, 2), 'sync', 'a fingertip on the table\'s corner, on "somewhere"');
+      cue('table.push', T.push, 'foley', 'the push, on "nicer" (1s)');
+      cue('table.slide', o.out, 'foley', 'released: the table slides away up and out of frame left (1s, crockery rattle)');
+      window1s('table slides off', o.out, off(o.out) || o.out + 0.5);
+      cue('table.out', off(o.out), 'foley', 'the table leaves frame left');
+    }
+    if (o.exit === 'zip') cue('tuesday.zip', o.out, 'foley', 'the page zips off upward (one smear drawing, 1s) on recoil_v2\'s snap back');
   }
-  cue('sam.recoil', T.recoil, 'foley', 'Sam recoils, palm up: "Absolutely not." (1s)');
+  cue('sam.inspect', T.inspect, 'foley', 'he pulls back on the pop, then leans in, hands behind his back, and squints');
+  onesOf(R2.inspect, T.inspect, 'Sam inspects');
+  onesOf(R2.brush, T.brushT0, 'Sam brush-off');
   cue('sam.plan', T.plan, 'sync', 'finger to chin: "Maybe..."');
+  onesOf(R2.push, T.pushT0, 'Sam finger push');
+  cue('sam.recoil.freeze', T.recoil, 'sync', '"Absolutely not.": Sam freezes (1s)');
+  cue('sam.recoil.snap', T.zip, 'foley', 'he snaps back (smear, 1s), hand up to fend it off');
+  onesOf(R2.recoil, T.recoil, 'Sam recoil');
   for (let n = 0; n < 40; n += 4) { const ts = T.march + n / 12, x = T.marchX0 - n * GSTRIDE, on = shotOf(ts) === 'L' && x - 60 <= 1920;
     cue('guard.step.p2.' + (n / 4 + 1), ts, 'foley', 'guard heel step (marching in from the right)' + (on ? '' : ', off screen'), { onscreen: on }); }
   cue('guard.heel.click3', at(POSE.heelClicks, T.clicks, 2), 'foley', 'heel click: both rope posts pop up (1s)');
@@ -730,12 +667,13 @@ function buildCues() {
   cue('rope.hook', T.ropeHook, 'foley', 'rope clip snaps onto the right post, on "shoes"');
   onesOf(POSE.rope, T.rope, 'rope hook');
   cue('guard.proud.click', T.proud, 'foley', 'the proud heel click, on "pro-MO-ted"');
-  cue('guard.salute', T.proud, 'foley', 'a crisp salute to the box, on the click (glove snap)');
-  cue('guard.proud.land', at(POSE.promoted, T.promoted, 4), 'foley', 'lands (squash), the salute held');
-  onesOf(POSE.promoted, T.promoted, 'proud heel click');
+  cue('guard.salute', T.proud, 'foley', 'a crisp salute to the box, on the click (glove snap, brush smear)');
+  cue('guard.proud.land', at(R2.promoted, T.promoted, 4), 'foley', 'lands (squash), the salute held');
+  onesOf(R2.promoted, T.promoted, 'proud click + salute');
   cue('box.fall', T.fall, 'foley', 'the lid starts to fall by itself (1s)');
   cue('box.snap', T.snap, 'foley', 'THE BOX SNAP: lid lands (impact drawing)');
-  cue('box.bounce', T.snap + 1 / 24, 'foley', 'the lid bounces once and settles');
+  cue('box.bounce', T.snap + 1 / 24, 'foley', 'the lid bounces once (half accent)');
+  cue('box.settle', T.snap + 2 / 24, 'foley', 'settles (a puff of dust), then shut');
   window1s('box snap', T.fall, T.fall + 8 / 24);
   cue('cut.black', T.black, 'cut', 'cut to black after the lid has landed, bounced and settled');
   cue('end', T.end, 'end', 'end of picture: 0.5 s of black after the cut');

@@ -34,6 +34,7 @@ A = lambda *p: os.path.join(EP01, *p)
 FPS = 24
 LIM_FX = 2.0
 AAC_MAX = -2.0         # the delivered mp4's true peak, measured on the AAC encode itself
+WAV_CEIL = -2.3        # the wav's true-peak ceiling to start from: AAC 256k overshoots it by 0.15-0.3 dB
 
 
 def ev(spec, E):
@@ -144,6 +145,7 @@ def place_music(P, takes, E, N):
 # ------------------------------------------------------------------ the mix
 def main():
     a = sys.argv[1:]
+    bx.CEIL = WAV_CEIL                              # the governor and the master work to the wav's ceiling
     C = json.load(open(A('audio', 'mix_plan.json')))
     K = json.load(open(a[a.index('--cues') + 1] if '--cues' in a else A('design', 'cues.json')))   # --cues: a provisional clock, for tests
     words = json.load(open(A('audio', 'vo', 'words.json')))
@@ -260,9 +262,9 @@ def main():
         if worst == 0.0: break
     # ---- the delivery: the AAC encode overshoots the wav's true peak, so the ceiling comes down until the encode
     # itself (decoded, 4x oversampled, and ffmpeg's meter) is at or under AAC_MAX
-    pre = voice2 + music + fx + bed; ceil = bx.CEIL; enc = []
+    pre = voice2 + music + fx + bed; ceil = WAV_CEIL; enc = []
     p = A('audio', 'ep01_pilot_mix.wav'); m4a = A('out', 'ep01_pilot_audio.tmp.m4a'); os.makedirs(A('out'), exist_ok=True)
-    for _try in range(5):
+    for _try in range(8):
         bx.CEIL = ceil
         out, gain_db, g = bx.master(pre)
         sf.write(p, out, SR, subtype='PCM_24')
@@ -273,8 +275,7 @@ def main():
         enc.append({'wav_ceiling_dbtp': round(ceil, 2), 'aac_true_peak_dbtp': round(tp_dec, 2), 'aac_ffmpeg_peak_dbtp': tp_ff})
         print('   AAC check', enc[-1], flush=True)
         if max(tp_dec, tp_ff) <= AAC_MAX: break
-        ceil -= max(tp_dec, tp_ff) - AAC_MAX + 0.05
-    bx.CEIL = -2.0
+        ceil -= 0.1                                 # small steps: the encoder's overshoot is not monotonic in level
     S = {k: v * undb(gain_db) * g[:, None] for k, v in (('vo', voice2), ('music', music), ('fx', fx), ('bed', bed))}
     # ---- measure
     vc = loud_curve(S['vo'], 0.4); mc = loud_curve(S['music'], 0.4)
