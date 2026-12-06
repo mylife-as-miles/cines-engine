@@ -64,10 +64,11 @@
     g.beginPath(); g.moveTo(ss.x - 16, ss.y); g.lineTo(ss.x + 16, ss.y); g.moveTo(ss.x, ss.y - 16); g.lineTo(ss.x, ss.y + 16); g.stroke(); g.restore();
     const marks = [
       [1, P(70, 70)], [2, P(430, 120)], [3, P(1140, 760)], [4, P(838, 470)], [5, [ss.x + 26, ss.y + 30]], [6, [a.mark.x + 40, a.mark.y + 28]],
-      [7, P(1700, 760)], [8, P(1836, 500)], [9, P(1500, 140)], [10, P(560, 990)],
+      [7, P(1700, 760)], [8, P(1836, 500)], [9, P(1500, 140)], [10, P(1160, 990)],
     ];
+    g.save(); g.strokeStyle = T.ochre; g.lineWidth = 2.5; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(ox + 800 * k, oy + 990 * k); g.lineTo(ox + 1120 * k, oy + 990 * k); g.stroke(); g.restore();
     marks.forEach(([n, p]) => num(p[0], p[1], n));
-    cap('caption band', ox + 480 * k + 8, oy + 960 * k + 22, { colour: '#FAF6EC', size: 12 });
+    cap('caption band', ox + 1440 * k - 8, oy + 960 * k + 22, { colour: '#FAF6EC', size: 12, align: 'right' });
   }
 
   // ================================================================== B. 07:05 in the same frame + the pin list
@@ -159,18 +160,18 @@
   const Ep = { x: D.x + D.w + 20, y: D.y, w: 500, h: D.h };
   SHEET.panel(g, Ep.x, Ep.y, Ep.w, Ep.h, { label: 'Shoe box · battered pair' });
   {
-    const fx = Ep.x + 20, fy = Ep.y + 50, fw = Ep.w - 40, fh = 196;
+    const fx = Ep.x + 20, fy = Ep.y + 50, fw = Ep.w - 40, fh = 184;
     g.fillStyle = C.sky; g.fillRect(fx, fy, fw, fh);
-    const base = fy + 150, s = 0.62, xs = [fx + 78, fx + 230, fx + 382];
+    const base = fy + 142, s = 0.62, xs = [fx + 78, fx + 230, fx + 382];
     POPW.shoeBox(g, xs[0], base, s, { lid: 0, lw: 1.6 });
     POPW.shoeBox(g, xs[1], base, s, { lid: 0.3, lw: 1.6 });
     POPW.shoeBox(g, xs[2], base, s, { lid: 1, lw: 1.6 });
-    g.fillStyle = C.sky; g.fillRect(fx, fy + fh + 6, fw, 104);
-    POPW.batteredShoes(g, fx + 132, fy + fh + 92, 0.95, { lw: 1.6 });
-    POPW.shoes(g, fx + 330, fy + fh + 92, 0.95, { lw: 1.6, pose: 'side' });
+    g.fillStyle = C.sky; g.fillRect(fx, fy + fh + 6, fw, 92);
+    POPW.batteredShoes(g, fx + 132, fy + fh + 84, 0.9, { lw: 1.6 });
+    POPW.shoes(g, fx + 330, fy + fh + 84, 0.9, { lw: 1.6, pose: 'side' });
     ['Closed · 07:05', 'Soft snap · the cut', 'Open · 00:18'].forEach((t, i) => cap(t, xs[i], fy + fh - 14, { align: 'center', colour: '#FAF6EC', size: 13 }));
-    cap('Battered · on his feet at 00:18, kicked off at 07:05', fx + 10, fy + fh + 128, { size: 13, colour: T.ink });
-    sub('Cream card, no logo, no print. The everyday pair matches POPP Sam (#7D6B5D, sole #4F443C); full turnaround on sheet 06.', fx + 10, fy + fh + 152, fw - 10);
+    cap('Battered · on his feet at 00:18, kicked off at 07:05', fx, fy + fh + 124, { size: 13, colour: T.ink });
+    sub('Cream card, no logo, no print · POPP Sam\'s own pair · detail on sheet 06', fx, fy + fh + 146, fw);
   }
 
   // ================================================================== F. the 06:47 match cut

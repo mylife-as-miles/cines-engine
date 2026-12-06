@@ -114,7 +114,8 @@
  *     {x, y, scale} to pass to any place (centres that point at that zoom).
  *   PLACES (opts as above; portrait:true re-stages museum and wardrobe for 9:16, a 1080×1920 frame):
  *   museum       forest; five marble panels, three cases (bottle, the shoes on velvet, the notebook), plaques, ceiling
- *                spots, switch plate. exhibits, shoes:false (empty cushion with a dent), glass (0-1), plaques,
+ *                spots, switch plate. exhibits, shoes:false (empty cushion with a dent), glass (0-1), shoeGlass (0-1, the
+ *                shoes' case only: shoes:false + shoeGlass:0 = the empty velvet pedestal, 07:27), plaques,
  *                plaqueText {shoes|bottle|notebook: {title, line}}, lights:false, rope (front layer; false | 0-1)
  *                anchors: vitrines [{x, y (where the item stands), item, top, plaque}], shoeSpot {x,y,scale},
  *                rope {x,y,w,scale}, guard {x,y,scale}, switch, panels [{x,y,w,h}]
@@ -2374,7 +2375,7 @@
       panels: [[170, 910]], vit: [{ x: 520, item: 'shoes' }], rope: { x0: 300, x1: 740, y: 1560 }, guard: { x: 800, y: 1520 }, sw: { x: 62, y: 960 }, arch: { cx: 540, r: 370, y: 190 } };
     return { PW: 1920, PH: 1080, floorY: 930, ex: 1, cornice: 92, panelTop: 148, panelBot: 884,
       panels: [[24, 360], [408, 744], [792, 1128], [1176, 1512], [1560, 1896]], vit: [{ x: 576, item: 'bottle' }, { x: 960, item: 'shoes' }, { x: 1344, item: 'notebook' }],
-      rope: { x0: 790, x1: 1130, y: 1002 }, guard: { x: 1262, y: 990 }, sw: { x: 1836, y: 560 } };
+      rope: { x0: 790, x1: 1130, y: 1002 }, guard: { x: 1590, y: 990 }, sw: { x: 1836, y: 560 } };
   }
   function exhibitContents(item, o) {
     if (item === 'shoes') return o.shoes === false ? null : (g, lw) => { g.translate(0, 3); return drawPair(g, { pose: 'display', t: o.t }, lw); };
@@ -2417,7 +2418,7 @@
       const showing = o.exhibits !== false;
       g.save(); g.translate(v.x, L.floorY); g.scale(ex, ex);
       const a = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: F.bg, cushion: v.item === 'shoes', dent: v.item === 'shoes' && o.shoes === false,
-        glass: o.glass == null ? 1 : o.glass, contents: showing ? exhibitContents(v.item, o) : null, plaque: o.plaques === false ? null : (o.plaqueText && o.plaqueText[v.item]) || PLAQUES[v.item] }, lw / ex);
+        glass: v.item === 'shoes' && o.shoeGlass != null ? o.shoeGlass : (o.glass == null ? 1 : o.glass), contents: showing ? exhibitContents(v.item, o) : null, plaque: o.plaques === false ? null : (o.plaqueText && o.plaqueText[v.item]) || PLAQUES[v.item] }, lw / ex);
       g.restore();
       vAnch.push({ x: v.x, y: L.floorY + a.item.y * ex, item: v.item, top: L.floorY + a.top.y * ex, plaque: { x: v.x, y: L.floorY + a.plaque.y * ex } });
     }

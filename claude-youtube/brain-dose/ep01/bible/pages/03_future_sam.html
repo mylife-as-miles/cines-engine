@@ -1,0 +1,150 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>03 Future Sam</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="../chars.js"></script>
+<script>
+(async function () {
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  await SHEET.ready(); try { await BDR.fonts(); } catch (e) { /* frame fonts still work */ }
+  const S = SHEET.T, C = CH.C;
+  const R = SHEET.frame(g, { no: 3, kicker: 'Character continuity', title: 'Future Sam', sub: 'next month\'s Sam: the same man one month ahead, never older' });
+  const BG = '#CBD3DC';   // a mid slate panel: both the cream shirt and the lavender-pale shirt read on it
+  const P = (x, y, w, h, label) => SHEET.panel(g, x, y, w, h, { label, fill: BG });
+  const fut = (o) => POPP.figure(g, 'futuresam', o), sam = (o) => POPP.figure(g, 'sam', o);
+  // a figure drawn at an alpha as one layer (no inner overlaps), for the merge
+  const off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height; const og = off.getContext('2d');
+  function ghost(who, o, a) { og.clearRect(0, 0, off.width, off.height); POPP.figure(og, who, o); g.save(); g.globalAlpha = a; g.drawImage(off, 0, 0); g.restore(); }
+  // invitation cards: a stack in the lap, or a fall
+  function stack(x, y, n, s, seed, lean) {
+    const r = BDR.rng(seed);
+    for (let i = 0; i < n; i++) CH.card(g, x + (r() - 0.5) * 8 * s + i * (lean || 0), y - i * 9 * s, 64 * s, 26 * s, (r() - 0.5) * 10, null, { lw: 1.6 });
+  }
+  function fall(x0, y0, w, h, n, s, seed) {
+    const r = BDR.rng(seed);
+    for (let i = 0; i < n; i++) CH.card(g, x0 + r() * w, y0 + r() * h, 58 * s, 40 * s, (r() - 0.5) * 80, r() < 0.5 ? 'rings' : 'box', { lw: 1.6, noLines: true });
+  }
+
+  // ================================================================== A. continuity
+  const A = { x: R.x, y: R.y, w: 1040, h: 440 };
+  P(A.x, A.y, A.w, A.h, 'Continuity · one model, one month ahead');
+  {
+    const s = 0.52, gy = A.y + A.h - 54, x1 = A.x + 210, x2 = A.x + 390;
+    const m = CH.measure('sam', { pose: 'turnaround', drawing: 1, scale: s, y: gy });
+    const top = m.top - 6 * s, chin = m.mouth[1] + 26 * s;
+    [[top, 'top'], [chin, 'chin'], [m.hip[1], 'belt'], [gy, 'ground']].forEach(([y, t]) => CH.hline(g, A.x + 22, A.x + 500, y, t));
+    sam({ x: x1, y: gy, scale: s, pose: 'turnaround', drawing: 1 });
+    fut({ x: x2, y: gy, scale: s, pose: 'turnaround', drawing: 1 });
+    SHEET.tag(g, 'Sam · today', x1, gy + 32, { colour: S.ink, size: 15, align: 'center' });
+    SHEET.tag(g, 'Future Sam', x2, gy + 32, { colour: C.lavenderDeep, size: 15, align: 'center' });
+    // the same face
+    const hx = A.x + 540, cw = 220, chh = 176;
+    [['sam', 'neutral', 'Sam'], ['futuresam', 'serene', 'Future Sam']].forEach(([who, e, t], i) => {
+      const x = hx + i * (cw + 14), y = A.y + 56;
+      CH.clip(g, x, y, cw, chh, () => CH.head(g, who, x + cw / 2, y + chh / 2 + 8, 1.35, { pose: 'turnaround', drawing: 0, expr: e }), S.paper);
+      CH.cap(g, [t], x + cw / 2, y + chh + 22, { size: 15, colour: i ? C.lavenderDeep : S.ink });
+    });
+    const ny = A.y + 290, cw2 = 222;
+    SHEET.notes(g, hx, ny, cw2, ['Model, rig, scale', 'Face, beard, hair', 'Height, big hands'], { head: 'Same', size: 15 });
+    SHEET.notes(g, hx + cw2 + 12, ny, cw2, ['Lavender family only', 'Spotless: no creases', 'Serene; hands empty'], { head: 'Different', size: 15, headColour: C.lavenderDeep, bullet: C.lavender });
+  }
+
+  // ================================================================== B. treatment
+  const B = { x: A.x + A.w + 20, y: R.y, w: 500, h: 440 };
+  P(B.x, B.y, B.w, B.h, 'Treatment');
+  {
+    const rows = [
+      [C.lavender, 'Vest', '#B7A6E3 lavender'], [C.lavenderPale, 'Shirt · socks · shoes', '#E4DCF6 · also the cloud, cup'],
+      [C.lavenderDeep, 'Trousers · shadow tone', '#8F7CC2 lavender deep'], ['#5e4f8f', 'Body line', '#5E4F8F'],
+      [['#c98b62', '#c5907c'], 'Skin · 20% lavender', '#C98B62 → #C5907C'], [['#3b2a22', '#3c2b25'], 'Hair · beard stay dark', 'never grey: he is not older'],
+    ];
+    rows.forEach(([h, n, v], i) => CH.chip(g, B.x + 22, B.y + 54 + i * 42, h, n, v, { s: 32, size: 15 }));
+    SHEET.notes(g, B.x + 22, B.y + 330, B.w - 44, [
+      'Unhurried: on 2s, every move eased; no smears, no squash.',
+      'His one snap: head to camera in 2 drawings, hold 18 (1.5 s).',
+      'Never: grey hair, wrinkles, stoop, a halo or a glow.',
+    ], { size: 15 });
+  }
+
+  // ================================================================== C. the cloud
+  const Cc = { x: B.x + B.w + 20, y: R.y, w: R.x + R.w - (B.x + B.w + 20), h: 440 };
+  P(Cc.x, Cc.y, Cc.w, Cc.h, 'The cloud · 04:36');
+  {
+    const cx = Cc.x + 330, ctop = Cc.y + 300;
+    CH.cloud(g, cx + 30, ctop, 560, 110);
+    const cal = CH.calendar(g, cx + 150, ctop - 160, 150, 172, { k: 0.26, ink: C.lavenderDeep, line: C.lavenderDeep, first: 1, blocks: [{ day: 24, colour: C.lavender, h: 0.35 }] });
+    fut({ scale: 0.6, pose: 'sip', seat: { x: cx - 70, y: ctop + 6, floor: ctop + 600 } });
+    CH.cap(g, ['Sips tea on a spotless lavender cloud;', 'the calendar beside him is almost empty.', 'The cloud bobs 4 px over 24 drawings.'], Cc.x + Cc.w - 22, Cc.y + 36, { align: 'right', size: 15, weight: 700, colour: S.ink, sub: S.soft });
+  }
+
+  // ================================================================== D. beats
+  const D = { x: R.x, y: A.y + A.h + 20, w: 1960, h: 300 };
+  P(D.x, D.y, D.w, D.h, 'Beats');
+  {
+    const s = 0.42, widths = [380, 380, 380, 380, 400], cx = [];
+    widths.reduce((acc, w) => { cx.push(acc + w / 2); return acc + w; }, D.x + 20);
+    const ctop = D.y + 178, seat = x => ({ x, y: ctop + 4, floor: ctop + 54 });
+    widths.forEach((w, i) => CH.cloud(g, cx[i] + 10, ctop, w - 110, 56));
+    // 1. happily signs a moving-day invitation
+    fut({ scale: s, pose: 'sign', drawing: 0, seat: seat(cx[0] - 40) });
+    // 2. invitations stack in his lap
+    { const m = fut({ scale: s, pose: 'cloud_sit', drawing: 0, expr: 'happy', seat: seat(cx[1] - 40) }); stack(m.hip[0] + 58 * s * 2.2, m.hip[1] - 10, 9, s * 1.5, 7, 0.6); }
+    // 3-5. the pour, the look, back
+    [0, 2, 3].forEach((d, j) => fut({ scale: s, pose: 'pour', drawing: d, seat: seat(cx[2 + j] - 40) }));
+    const caps = [
+      ['Signs a moving-day invitation', '04:36 · happily; soft signing sounds'], ['Invitations stack in his lap', '05:42 · a favour, a project, three more'],
+      ['Pouring', '05:42 · serene, 6 drawings'], ['Freezes, looks to camera', '2 drawings, hold 18 = 1.5 s · one clink'], ['Back to the pour', 'as if nothing happened'],
+    ];
+    caps.forEach((c, i) => CH.cap(g, c, cx[i], D.y + D.h - 30, { size: 16 }));
+  }
+
+  // ================================================================== E. the merge
+  const E = { x: R.x, y: D.y + D.h + 20, w: 1960, h: R.y + R.h - (D.y + D.h + 20) };
+  P(E.x, E.y, E.w, E.h, 'The merge · 06:04 · six drawings');
+  {
+    const s = 0.26, gy = E.y + E.h - 50, slot = (E.w - 40) / 6;
+    const X = i => E.x + 20 + slot * (i + 0.5);
+    for (let i = 0; i < 6; i++) { CH.floor(g, X(i) - slot / 2 + 14, X(i) + slot / 2 - 14, gy); CH.cap(g, [String(i + 1)], X(i) - slot / 2 + 30, E.y + 76, { size: 18, colour: S.plum }); }
+    const ps = (x, o) => sam(Object.assign({ x, y: gy, scale: s, pose: 'wedged', drawing: 0 }, o));
+    // 1. today below, next month above with the stack
+    { const x = X(0); ps(x - 60); CH.cloud(g, x + 76, gy - 66, 150, 40); const m = fut({ scale: s, pose: 'cloud_sit', seat: { x: x + 56, y: gy - 64, floor: gy - 20 } }); stack(m.hip[0] + 30, m.hip[1] - 6, 10, s * 1.3, 3); }
+    // 2. the cloud sinks; he stands up; the stack teeters
+    { const x = X(1); ps(x - 60); CH.cloud(g, x + 56, gy - 30, 120, 30); fut({ x: x + 50, y: gy - 30, scale: s, pose: 'stand' }); stack(x + 92, gy - 120, 10, s * 1.3, 4, 3); }
+    // 3. he slides into Sam's place; the cards start to fall
+    { const x = X(2); ps(x - 30); ghost('futuresam', { x: x - 6, y: gy, scale: s, pose: 'wedged', drawing: 0 }, 0.6); fall(x - 70, E.y + 56, 120, 50, 7, s * 1.3, 5); }
+    // 4. one place, two outlines
+    { const x = X(3); ps(x - 20); ghost('futuresam', { x: x - 14, y: gy, scale: s, pose: 'wedged', drawing: 0 }, 0.35); fall(x - 80, E.y + 70, 130, 60, 9, s * 1.3, 6); }
+    // 5. just Sam; the cards land
+    { const x = X(4); ps(x - 20, { expr: 'notice' }); fall(x - 80, gy - 176, 140, 60, 9, s * 1.3, 8); }
+    // 6. under the stack
+    { const x = X(5); ps(x - 20, { expr: 'guilty', drawing: 1 }); const r = BDR.rng(9);
+      for (let i = 0; i < 16; i++) CH.card(g, x - 80 + r() * 130, gy - 8 - r() * 40, 58 * s * 1.3, 40 * s * 1.3, (r() - 0.5) * 70, null, { lw: 1.6 });
+      CH.card(g, x - 18, gy - 172, 58 * s * 1.3, 40 * s * 1.3, -14, null, { lw: 1.6 }); }
+    const caps = ['Next month: free', 'The cloud sinks', 'He slides into place', 'Two outlines, one place', 'Just Sam', 'Under the stack'];
+    caps.forEach((c, i) => CH.cap(g, [c], X(i), gy + 30, { size: 15 }));
+  }
+
+  // ================================================================== F. 9:16 re-staging
+  const Hh = { x: D.x + D.w + 20, y: D.y, w: R.x + R.w - (D.x + D.w + 20), h: R.y + R.h - D.y };
+  P(Hh.x, Hh.y, Hh.w, Hh.h, '9:16 · re-staged');
+  {
+    const th = Hh.h - 108, tw = th * 9 / 16, tx = Hh.x + (Hh.w - tw) / 2, ty = Hh.y + 52;
+    CH.thumb(g, tx, ty, th, q => {
+      // 04:36, stacked: next month floats above, today is crammed below
+      CH.cloud(q, 560, 620, 780, 160);
+      POPP.figure(q, 'futuresam', { scale: 0.95, pose: 'sip', seat: { x: 460, y: 626, floor: 1500 } });
+      CH.basket(q, 300, 1480, 1.25); CH.bag(q, 790, 1480, 1.2); CH.laptop(q, 290, 1356, 0.9, 6);
+      POPP.figure(q, 'sam', { x: 545, y: 1480, scale: 0.95, pose: 'wedged', drawing: 0 });
+    });
+    CH.cap(g, ['04:36 next month above, today below:', 'a vertical split; not a crop'], Hh.x + Hh.w / 2, ty + th + 26, { size: 14 });
+  }
+
+  SHEET.done();
+})();
+</script>
+</body></html>
