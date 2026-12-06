@@ -413,9 +413,11 @@ function camWing(t) {
 }
 const stageAt = t => t >= T.s3 ? 3 : t >= T.s2 ? 2 : t >= T.s1 ? 1 : 0;
 // the guard (Characters C: usher_v2, usher_wobble_v2, stamp_v2). He stands at 1270, clear of the case and of the lectern
-// at World's default 1180 (it pops in with stage 3: museumWing invite, inviteTop 824 so the card is at his stamp height)
-const GUARD_AT = { x: 1270, y: 970 };
-const INV = { x: 1180, top: 824 };
+// at World's default 1180 (it pops in with stage 3: museumWing invite, inviteTop 784 so the card is at his stamp height).
+// He stands on the wing's floor line (930, as the workers and the lectern), so at the match zoom the frame's bottom edge
+// crops him at the thigh, never through his chest or face; the card sits 40 px higher to keep stamp_v2's natural reach.
+const GUARD_AT = { x: 1270, y: 930 };
+const INV = { x: 1180, top: 784 };
 const INV_A = (() => POPW.museumWing(probeG, { stage: 3, invite: true, inviteX: INV.x, inviteTop: INV.top }).anchors.invite)();
 const STAMP_PT = { x: INV_A.centre.x, y: INV_A.centre.y };     // stamp_v2 lands its face here (opts.aimF), 90 px in front, 109 up
 const STAMP_HIT = T.stamp7 + EP.frameOfDrawing('stamp_v2', 3) / 24;   // the SLAM drawing
@@ -512,7 +514,8 @@ function workers(g, t, cam) {
     if (o.aimF) opts.aimF = { x: cam.x + o.aimF.x * k, y: cam.y + o.aimF.y * k };
     if (o.pose === 'carry_v2') {   // the drum goes on before the figure (its origin bobs with the walk)
       const info = POPP.figure(probeG, w.who, opts);
-      if (info.carry) POPW.columnCarry(g, info.carry.x, info.carry.y, info.carryScale, { flip: info.carryFlip, lw: 2.75 * k });
+      const c = Array.isArray(info.carry) ? { x: info.carry[0], y: info.carry[1] } : info.carry;   // the kit returns [x, y] (its header says .x/.y)
+      if (c) POPW.columnCarry(g, c.x, c.y, info.carryScale, { flip: info.carryFlip, lw: 2.75 * k });
     }
     POPP.figure(g, w.who, opts);
   });

@@ -4409,5 +4409,49 @@
     }
    }
   ]
+ },
+ "glint": {
+  "want": "a tiny bright sparkle, a glint of light on glass",
+  "alts": [
+   "a bell ringing",
+   "a glass breaking",
+   "a phone notification",
+   "keys jingling"
+  ],
+  "ranked": [
+   {
+    "variant": "glint2",
+    "p": 0.999,
+    "z": 3.98,
+    "alts": {
+     "a bell ringing": 0.0,
+     "a glass breaking": 0.001,
+     "a phone notification": 0.0,
+     "keys jingling": 0.0
+    }
+   },
+   {
+    "variant": "glint1",
+    "p": 0.996,
+    "z": 3.87,
+    "alts": {
+     "a bell ringing": 0.0,
+     "a glass breaking": 0.004,
+     "a phone notification": 0.0,
+     "keys jingling": 0.0
+    }
+   },
+   {
+    "variant": "air1",
+    "p": 0.052,
+    "z": -0.85,
+    "alts": {
+     "a bell ringing": 0.001,
+     "a glass breaking": 0.018,
+     "a phone notification": 0.02,
+     "keys jingling": 0.91
+    }
+   }
+  ]
  }
 }

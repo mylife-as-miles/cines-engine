@@ -4,6 +4,7 @@
     /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py cand [names]   -> audio/gen/cand_<name>__<variant>.wav
     /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py rank [names]   -> audio/gen/rank.json
     /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py final [names]  -> audio/sfx/<name>.flac, audio/sfx/plan.json
+    /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py notes          -> audio/sfx/pluck_<note>.flac (section 6's spiral)
 
 Every candidate is an earshot design (`earshot sounds`: procedural, or learned from CC0 recordings; no network, no paid
 generation), in two to six variants (seeds and axes). `rank` gives each name a forced choice per candidate: what the
@@ -399,6 +400,94 @@ FINAL = {
     'bounce': ('bounce', 'fs364740b', 'the lid bounces: a real cardboard tap (88 %, z +2.5), next to the real lid shut'),
     'settle': ('settle', 'fs711721d', 'the lid settles: from the same recording as the shut (100 %, z +3.4)'),
 }
+EP_LIB['glint'] = ("a tiny bright sparkle, a glint of light on glass",
+                   ['a bell ringing', 'a glass breaking', 'a phone notification', 'keys jingling'],
+                   [('glint1', S('shine/glint')), ('glint2', S('shine/glint', 2)), ('air1', S('shine/air'))], False)
+LIB['glint'] = EP_LIB['glint']
+# the episode (sections 3-19): earshot's pick unless the reason says otherwise
+EP_FINAL = {
+    'cork_squeak': ('cork_squeak', 'words2', 'the cork squeaks on "borrow" (100 %, z +3.5)'),
+    'cork_pop': ('cork_pop', 'bottle1', 'a wine cork out (92 %, z +3.7), not a champagne cork'),
+    'pour': ('pour', 'drink2', 'wine into a glass (100 %, z +4.7)'),
+    'bottle_hop': ('bottle_hop', 'set2', 'the bottle hops onto the side table (98 %, z +3.5)'),
+    'bottle_hop_2': ('bottle_hop', 'set1', 'the hop back: another take (98 %, z +3.2)'),
+    'clink_1': ('clink', 'clink2', 'the friend\'s toast toward us (100 %, z +5.6)'),
+    'clink_2': ('clink', 'clink1', 'the second toast: another take (100 %, z +5.2)'),
+    'chair': ('chair', 'panel3', 'the friend slides into the chair (100 %, z +3.4); the drawer design is a drawer'),
+    'fork_tap': ('fork_tap', 'tick1', 'a fork on a plate (97 %, z +3.5); the cutlery designs read as coins'),
+    'pea': ('pea', 'words2', 'the pea nudged across the plate (94 %, z +2.2)'),
+    'cushion': ('cushion', 'sofa1', 'the velvet cushion plumps (99 %, z +3.3)'),
+    'cushion_slide': ('cushion_slide', 'words1', 'the cushion slides under the bottle (56 %, z +1.7; the rest read as a whip or tearing): kept small'),
+    'drill': ('drill', 'drill1', 'a cordless drill, short (92 %, z +5.2); its attack cuts E1 dead'),
+    'hammer': ('hammer', 'nail2', 'the hammer on the scaffold (99 %, z +3.3)'),
+    'thunk': ('thunk', 'wood1', 'the pediment set down (68 %, z +3.6; a third hear a drum)'),
+    'flutter': ('flutter', 'card4', 'the tiny invitation flutters in (96 %, z +1.4)'),
+    'stamp': ('stamp', 'press3', 'NOT TODAY: a rubber stamp (z +3.6; every stamp also reads half as a drum hit, as a thump does)'),
+    'stamp_2': ('stamp', 'press2', 'the vouchers\' stamps: another take (z +3.1)'),
+    'trolley': ('trolley', 'chair1', 'the cake trolley\'s little wheels (100 %, z +4.4)'),
+    'bump': ('bump', 'rattle1', 'the trolley bumps to a stop (77 %, z +1.6)'),
+    'dome_whoosh': ('dome_whoosh', 'swin3', 'the dome lowered (51 %, z +2.2; half read as a sword swing): kept low'),
+    'dome': ('dome', 'set3', 'the glass dome set down (51 %, z +2.6)'),
+    'icing': ('icing', 'mud1', 'the icing sags: a small squelch (heard as a step in mud, z +1.6; no design read as icing): texture level'),
+    'paper_slide': ('paper_slide', 'card5', 'paper cards sliding (99 %, z +2.7)'),
+    'bubble': ('bubble', 'bubble2', 'the thought bubble pops up (z +3.3; reads as a cork as much as a bubble)'),
+    'bell_1': ('bell', 'desk2', 'the café bell (100 %, z +4.4): one bright ding'),
+    'bell_2': ('bell', 'desk1', 'the café bell, another take (100 %, z +4.0)'),
+    'bell_shop': ('bell', 'shop1', 'the café bell rung (100 %, z +3.9): it becomes the phone'),
+    'cal_pop': ('cal_pop', 'words1', 'a block pops onto the calendar (98 %, z +2.0); also the panel\'s thought puffs'),
+    'tick_1': ('tick', 'soft1', 'a paper block ticks into place (100 %, z +3.3)'),
+    'tick_2': ('tick', 'wood3', 'another tick, so runs alternate (100 %, z +3.2)'),
+    'shudder': ('shudder', 'crumple1', 'the café block shudders (90 %, z +3.0)'),
+    'scrape': ('scrape', 'panel2', 'the block shoved to the next Saturday (98 %, z +3.8)'),
+    'tumble': ('tumble', 'words1', 'the block tips off the end (100 %, z +3.1)'),
+    'flip': ('flip', 'turn1', 'the chart flips like a calendar page (97 %, z +3.8)'),
+    'whoosh_soft': ('whoosh_soft', 'soft3', 'a picture slides away (90 %, z +3.2)'),
+    'buzz': ('buzz', 'vib1', 'the phone buzzes (100 %, z +6.1)'),
+    'laundry': ('laundry', 'sofa2', 'the laundry heap lands (94 %, z +4.2)'),
+    'groceries': ('groceries', 'crisp1', 'the grocery bags (87 %, z +4.3)'),
+    'slap_1': ('slap', 'words1', 'an envelope slapped on the pile (100 %, z +2.9)'),
+    'slap_2': ('slap', 'card7', 'another envelope (99 %, z +2.3)'),
+    'slap_3': ('slap', 'place1', 'another, duller (97 %, z +2.5); also the stack falling into his arms (every soft-thud design read as a punch)'),
+    'plate_tick': ('plate_tick', 'set2', 'the empty plate (99 %, z +4.2)'),
+    'pen': ('pen', 'write2', 'Future Sam signs (100 %, z +5.5)'),
+    'sip': ('sip', 'words2', 'a sip of tea (93 %, z +2.2)'),
+    'pat': ('pat', 'words1', 'into his lap (74 %, z +1.0)'),
+    'tea_pour': ('tea_pour', 'drink3', 'the tea pour (100 %, z +5.0)'),
+    'teacup': ('teacup', 'words1', 'ONE teacup clink (99 %, z +4.8)'),
+    'swing_page': ('swing_page', 'rise1', 'the NEXT MONTH page swings at the lens, accelerating (100 %, z +2.6)'),
+    'deflate': ('deflate', 'puff3', 'the cloud sinks into puffs (36 %, z +1.4; half read as a hissing tyre): texture level'),
+    'lid_open': ('lid_open', 'crisp2', 'the tissue under the lid (z +2.7; reads as a crisp packet, which tissue paper is close to)'),
+    'tissue': ('tissue', 'crumple3', 'the hand on the wrapped pair (z +1.8; reads as a crisp packet): small'),
+    'creak': ('creak', 'sofa3', 'the bench as he sits and stands (98 %, z +1.6)'),
+    'lace_1': ('lace', 'words2', 'a lace pulled through (100 %, z +3.4)'),
+    'lace_2': ('lace', 'words1', 'another pull (100 %, z +3.3)'),
+    'bow': ('bow', 'snap3', 'the bow pulled tight (100 %, z +2.5)'),
+    'step_shoe': ('step_shoe', 'board3', 'a step in shoes on the bedroom floor (83 %, z +2.2)'),
+    'street_step_1': ('street_step', 'concrete2', 'the yellow shoes on the pavement (91 %, z +2.8)'),
+    'street_step_2': ('street_step', 'concrete3', 'the other foot (z +3.2)'),
+    'scuff': ('scuff', 'words1', 'the toe catches the paving lip (67 %, z +0.7)'),
+    'hat': ('hat', 'rustle6', 'the guard fixes his hat (60 %, z +1.1)'),
+    'dinner_room': ('dinner_room', 'rt3', 'the dinners\' small room (82 %, z +2.6)'),
+    'cafe': ('cafe', 'busy2', 'the café (89 %, z +5.0): a quiet murmur, cups; nothing in it says France'),
+    'street': ('street', 'street1', 'the street (89 %, z +3.2)'),
+}
+# the spiral's plucked notes (section 6), earshot's pizzicato note design at each pitch; not ranked
+NOTES = ['G3', 'C4', 'D4', 'Eb4', 'F4', 'G4', 'Ab4', 'Bb4', 'C5', 'D5']
+SHARP = {'Eb4': 'D#4', 'Ab4': 'G#4', 'Bb4': 'A#4'}
+FINAL.update(EP_FINAL)
+
+
+def notes():
+    from earshot import api
+    pp = os.path.join(SFX, 'plan.json'); plan = json.load(open(pp))
+    for n in NOTES:
+        tmp = os.path.join(GEN, f'note_{n}.wav'); api.make(out=tmp, mono=True, sound='note/pizzicato', pitch=SHARP.get(n, n), seed=1)
+        y = finish(mono(tmp)); out = os.path.join(SFX, f'pluck_{n}.flac'); sf.write(out, y, SR, subtype='PCM_24')
+        plan[f'pluck_{n}'] = {'file': os.path.relpath(out, EP01), 'variant': f'note/pizzicato {n}', 'made_by': {'sound': 'note/pizzicato', 'pitch': n, 'seed': 1},
+                              'source': 'earshot make (no network, no paid generation)', 'want': 'a plucked string note',
+                              'why': "the spiral's landings and climb (section 6), in R2's C minor", 'dur_s': round(len(y) / SR, 3), 'peak_s': round(peak_time(y), 3), 'bed': False}
+        print(n, plan[f'pluck_{n}']['dur_s'], flush=True)
+    json.dump(plan, open(pp, 'w'), indent=1)
 
 
 def mono(p):
@@ -503,4 +592,5 @@ def final(names):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]; names = sys.argv[2:] or (list(FINAL) if cmd == 'final' else list(LIB))
-    {'cand': cand, 'rank': rank, 'final': final}[cmd](names)
+    if cmd == 'notes': notes()
+    else: {'cand': cand, 'rank': rank, 'final': final}[cmd](names)
