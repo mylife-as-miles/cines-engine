@@ -567,23 +567,6 @@
      ]
     },
     {
-     "id": "00-02",
-     "at": "00.01@0.45",
-     "plate": "checkin_hall/scale",
-     "move": "tilt_up",
-     "anim": "ANIMATED BEAT: the bags onto the scale (Eevee)",
-     "speed": 5.5,
-     "pace": "fast",
-     "gain": 0.745,
-     "parallax": false,
-     "type": [
-      {
-       "mode": "place_2014",
-       "t0": 0.1
-      }
-     ]
-    },
-    {
      "id": "00-03",
      "at": "00.02",
      "plate": "checkin_hall/profile",
@@ -596,7 +579,13 @@
      ],
      "speed": 5.5,
      "pace": "fast",
-     "parallax": false
+     "parallax": false,
+     "type": [
+      {
+       "mode": "place_2014",
+       "t0": 0.1
+      }
+     ]
     },
     {
      "id": "00-05",
@@ -670,7 +659,7 @@
     },
     {
      "id": "00-13",
-     "at": "00.T1+3.46",
+     "at": "00.T1+3.74",
      "piece": "yes",
      "max": 2.95,
      "row": "0:16 YES lands on his word"
@@ -745,6 +734,27 @@
       "maxw": 520
      },
      "row": "0:58 the real man; FREEZE on his full stop (fallback B)"
+    },
+    {
+     "id": "00-29n",
+     "at": "00.14",
+     "clip": "IN-23",
+     "sync": "00.14",
+     "crop": [
+      220,
+      0,
+      1220
+     ],
+     "crop1": [
+      260,
+      12,
+      1140
+     ],
+     "freeze": "00.14$+0.22",
+     "card": {
+      "maxw": 520
+     },
+     "row": "his own voice in sync (NTD's camera), frozen on his full stop"
     },
     {
      "id": "00-30",

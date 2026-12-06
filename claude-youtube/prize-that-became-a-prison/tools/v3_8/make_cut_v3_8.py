@@ -60,5 +60,25 @@ for s in c0["shots"]:
     if s["id"] == "00-30":
         s["row"] = "the title, 4.0 s (complete at 2.45 s), the music under it"
 
+# 4. The fresh review of this open (6 December 2026), the edit faults only; nothing here moves a voice or the timeline.
+shots = {s["id"]: s for s in c0["shots"]}
+# a. OVERWEIGHT under "overweight": the cut to the same plate's blank display (00-02) came just as the word was said, a
+#    jump between two near-identical angles. The display piece now runs to "There's a small fee", and the place-and-year
+#    super moves onto the check-in desk with it.
+shots["00-03"]["type"] = shots["00-02"]["type"]
+c0["shots"].remove(shots["00-02"])
+# b. YES on the word: the narrator's "yes" begins at 19.27 s (its level rises out of the comma's pause); the card came
+#    0.3 s early, while "responded" was still being said.
+shots["00-13"]["at"] = "00.T1+3.74"
+# c. His voice in his own mouth: "She keeps asking me the same question" (NTD's replay, IN-23 199.0-202.3) played over the
+#    commission feed frozen at his previous line, so his lips were still while he spoke (the rule of v3.6: his face only
+#    where his own voice plays). NTD's camera shows him saying it; the freeze on his full stop moves onto that frame.
+#    The crop is chapter 09's (09-08 follows on from 202.3 s in the same take), clear of NTD's bug.
+j = c0["shots"].index(shots["00-29"]) + 1
+c0["shots"].insert(j, {"id": "00-29n", "at": "00.14", "clip": "IN-23", "sync": "00.14", "crop": [220, 0, 1220],
+                       "crop1": [260, 12, 1140], "freeze": "00.14$+0.22", "card": {"maxw": 520},
+                       "row": "his own voice in sync (NTD's camera), frozen on his full stop"})
+# (the quote that dropped "had won a" at 0:54 was the card builder's, film-wide: tools/assemble.py card_layout)
+
 (ROOT / "design/edit/cut_v3_8.json").write_text(json.dumps(cut, indent=1, ensure_ascii=False) + "\n")
 print("cut_v3_8.json:", sum(len(c["shots"]) for c in cut["chapters"]), "shots; ch00 voice", [v["id"] for v in c0["voice"]])

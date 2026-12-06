@@ -705,6 +705,8 @@ def card_layout(words, keys, rec_at=None, run_chars=24, key_chars=11, rec_chars=
         if line:
             sl.append((kind, line))
         cap = 8 if any(k == "rec" for k, _ in sl) else max_lines
+        if len(sl) == cap + 1:   # v3.8: one line over the cap stays on the page; an orphan page ("contest.") cleared the words
+            cap += 1             # before it ("had won a") before they ever showed
         for c in range(0, len(sl), cap):
             for kind, ln in sl[c:c + cap]:
                 lines.append({"seg": seg, "key": int(kind == "key"), "rec": int(kind == "rec"),
@@ -713,7 +715,11 @@ def card_layout(words, keys, rec_at=None, run_chars=24, key_chars=11, rec_chars=
     seg_end = []
     for k in range(seg - 1):
         first = next(L for L in lines if L["seg"] == k + 1)["words"][0][1]
-        seg_end.append(round(first - 2 / FPS - 0.3, 3))
+        last = max(w[1] for L in lines if L["seg"] == k for w in L["words"])
+        # a page clears 0.38 s before the next one, but never before its own last word has been up 0.35 s; where the next
+        # page comes sooner than that, it replaces this one a frame before its first word (v3.8: twelve pages across the
+        # film cleared before their last words showed, among them Tim's "had won a" and "bring both")
+        seg_end.append(round(min(max(first - 2 / FPS - 0.3, last + 0.35), first - 1 / FPS), 3))
     return lines, seg_end + [1e9]
 
 
