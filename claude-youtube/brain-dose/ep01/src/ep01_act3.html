@@ -387,13 +387,13 @@ function shot3F(t, g) {
   g.restore();
   floorScene(g, t, { sam: false, bell: false });
   // Sam at the end of the floor, small in front of it, looking up
-  POPP.figure(g, 'sam', { x: SAM_END, y: FLOOR.y, scale: SAM_S, facing: 1, shoes: 'battered', pose: 'look_up', t: t - T.month });
+  POPP.figure(g, 'sam', { x: SAM_END, y: FLOOR.y, scale: SAM_S, facing: 1, shoes: 'battered', pose: 'look_up_v2', t: t - T.month });   // Characters §19.1: arms loose, chin up, a breath to blank
   // "extra time?": the bell rings (6 drawings), then becomes the phone and comes up to Act 4's framing (8 drawings)
   // World bellToPhone (ring: false, it has rung): u = i/8, one drawing each; at u 1 it is exactly Look B's A1 phone call
   if (t < T.phone) { bell(g, t, t >= T.ring ? dk(t, T.ring) / 6 + 1 / 12 : null); return; }
   const u = Math.min(1, (dk(t, T.phone) + 1) / 8);
-  if (u < 1) POPW.bellToPhone(g, BELL.x, BELL.y, BELL.s, { u, to: { x: PHONE.x, y: PHONE.y, s: PHONE.s }, ring: false, t: fl12(t), bloom: 0.42 * u });
-  else POPW.phone(g, PHONE.x, PHONE.y, PHONE.s, { notif: { u: 1 }, rot: 0, t: fl12(t), bloom: 0.42 });   // = ep01_act4 A1, call for call
+  if (u < 1) POPW.bellToPhone(g, BELL.x, BELL.y, BELL.s, { u, to: { x: PHONE.x, y: PHONE.y, s: PHONE.s }, ring: false, t: fl12(t) });   // World v2: the glow is flat (rings + buzz lines)
+  else POPW.phone(g, PHONE.x, PHONE.y, PHONE.s, { notif: { u: 1 }, rot: 0, t: fl12(t) });   // = ep01_act4 A1, call for call
 }
 
 function drawAct(t, g) {
@@ -465,7 +465,7 @@ function buildCues() {
   C.cue('month.unfold', T.month, 'music', '"Where, exactly": the enormous blank future month unfolds');
   C.cue('bell.ring', T.ring, 'foley', '"extra time": the café bell rings ...');
   C.cue('phone.notif', T.phone + 4 / 12, 'sync', '... and becomes a phone: the notification lights (the ~04:30 glow); it comes up to Act 4\'s framing');
-  return C.export({ handoff: { phone: Object.assign({ t: T.phone + 7 / 12 }, PHONE), note: 'POPW.phone(g, 960, 650, 5, {notif: {u: 1}, rot: 0, t: fl12(t), bloom: .42}) from this time to Act 3\'s last frame: Act 4 A1 cuts in on the same call' } });
+  return C.export({ handoff: { phone: Object.assign({ t: T.phone + 7 / 12 }, PHONE), note: 'POPW.phone(g, 960, 650, 5, {notif: {u: 1}, rot: 0, t: fl12(t)}) from this time to Act 3\'s last frame: Act 4 A1 cuts in on the same call' } });
 }
 
 window.T = T; window.SHOTS = SHOTS; window.PHONE = PHONE;
