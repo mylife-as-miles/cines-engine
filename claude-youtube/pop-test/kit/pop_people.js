@@ -109,7 +109,7 @@
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
        the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
        place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
-       push_block_v2, push_end_v2 below). New exprs: longing guilty polite hopeful calm serene
+       push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -479,6 +479,60 @@
                    At mark 0 (145.9) his back shoe spans x 47-133: act 3's bell (x 84, s .9: 28-140) is under it.
    New for any pose (old poses are unchanged): aX.hi 'palm' (info.handX at the drawn palm's centre, wrist + .3 hand
    along the hand, instead of .6 hand along the forearm); def.tired + opts.tired (see push_block_v2).
+
+   ---- Ep01 full production, §18 Tuesday: the box, the lift, the laces (Look B, act 5 G1 / G2 / G3) -----------------
+   Built in World's wardrobe master at scale 1 (floor y 930; the box at (954.4, 640), its pair at SHOE_SPOT (960, 606.9)),
+   Sam facing -1 at EP01.SAM_SCALE .93 in socks. Calm throughout: no guilt, no grin. Sheet: bible/sheets/ep01_s18_tuesday.png.
+   tuesday_go_v2   4, 2, 4, 6, 2, 2, 2, 2, 2, 2, 8 in fr (8, 4, 8, 12, 4, 4, 4, 4, 4, 4, 16 frames = 72; loop false)
+                   Play at WA.mark x 1520. 0 standing (= stand_v2 0, calm), 1 the eyes go to the closed box, 2 on it, a
+                   breath in, 3 held: he decides (hold 3 as long as the cut needs: settle), 4-8 two steps left (the
+                   near foot lands on 6, f40; the far one on 8, f48), 9 arrives, 10 the front hand on the closed lid's
+                   front (953.8, 590) (held). The travel is in the drawings (def.travel 1.1835 leg = 350 px at .93): keep
+                   x at 1520 through the pose; from 9 his root is on the lid mark x 1170, where the next two poses play.
+                   info.handF: 8 (1075, 604) beside the box, 9 (962, 568) over the lid, 10 (953.8, 590) its front.
+   lid_open_v2     2, 2, 2, 2, 8 in fr (4, 4, 4, 4, 16 = 32 frames; loop false). Play at x 1170.
+                   0 fingers under the lip, 1 lifting, 2 pushed back, 3 lets go, 4 a hand on the dresser top beside
+                   the box, looking in (held). World's lid is driven from the drawing: POPP._POSES.lid_open_v2.lid =
+                   [0, .45, 1, 1, 1] (POPW.wardrobe {box}); info.handF on 0-2 = the lid front at that value (953.8, 591),
+                   (962.4, 513.8), (987.5, 465.9); 3 (1046, 596), 4 (1072, 632).
+   lift_v2         4, 2, 2, 3, 2, 2, 4, 12 in fr (8, 4, 4, 6, 4, 4, 8, 24 = 62 frames; loop false). Play at x 1170, lid 1.
+                   0 leans in a touch (a hand on the dresser), 1 both hands go in, open, 2 hovering just over the pair,
+                   3 CONTACT (6 frames, the first touch: the 00:26 hand-short resolved), 4 up out of the box, 5 toward
+                   him, 6 cradled at his chest, 7 he looks at it, small and private (held). On 3, info.handF / handB =
+                   (960, 560.9) / (978, 542.7): World's display-pair laces in the box (SHOE_SPOT + (0, -46) / (18, -64.2)).
+                   The pair: World's in the box on 0-3 (contents 'shoes'); from 4 the page's (contents 'empty'), drawn at
+                   info.pairHeld, its ground point (1012, 592), (960, 586), (960, 606.4), (972, 560), (1030, 550),
+                   (1058, 566), (1059, 564) on 1-7, with POPW.shoes(g, x, y, k, {pose: 'display'}) at the wardrobe's
+                   scale k. Between his arms: pass holdF as a function, it gets arg.pair (the same point, page px) and
+                   draws in the prop layer, between the far arm and the near hand (return arg.pair: info.propF). 1-5:
+                   both hands on the laces (a top grip); 6-7: the palms up under the soles.
+   Draw order (POPW.wardrobe returns front(), which draws the box or the open box's front face): front() BEFORE the
+   figure for hands on or over the box (tuesday_go 9-10, lid_open 0-4, lift 0 and 6-7), AFTER it for hands in the box
+   (lift 1-5). Any other drawing: either.
+   lace_v2         2, 2, 2, 2, 2, 2, 2 (1s), 2 (1s), 3 | 2 | the same nine | 8 in fr (4, 4, 4, 4, 4, 4, 2o, 2o, 6, 4,
+                   4, 4, 4, 4, 4, 4, 2o, 2o, 6, 16 = 88 frames; loop false). Seated: opts.seat (Look B's SEAT (1380, 780),
+                   floor 930), facing +1, shoes 'yellow'. The far foot's shoe (B), 0-8: reach, pinch the ends, pull them
+                   snug, cross, the loop, through, THE BOW PULL (6, on 1s, f24), pulled tight (7, 1s), a pat (8, f28);
+                   9 over to the near shoe (F); 10-18 the same nine (the bow pull 16 at f62, the pat 18 at f66);
+                   19 the hands on his knees, a look at them (held). Hero shoes on (def.heroShoes), the hem lifted.
+                   Each key carries laces {B, F}: 'loose' | 'held' | 'loop' | 'tied' (opts.shoeLaces overrides). 'held'
+                   = the ends (in the bow pull, the loops) in his hands, drawn as 'tied' without the bow: the page draws
+                   the two ends from info.shoeX.knot to info.handF and info.handB (both at the palms: hi 'palm'), a sag
+                   while pinched, straight on the drawings in POPP._POSES.lace_v2.taut = [2, 6, 7, 12, 16, 17].
+                   At SEAT: the far toe at x 1640.6 (the battered pair rests from 1658.6), the knots at (1570.3, 878.9)
+                   (B) and (1453.9, 880.2) (F).
+   Hero shoes (opt-in: old calls draw the same pixels). opts.shoeLaces 'tied' | 'loop' | 'loose' | 'held' or {B, F},
+   or opts.heroShoes true ('tied'), or a pose with def.heroShoes: a lace shoe in yellow (or worn / scuffed) is drawn with
+   World's construction, POPW.shoe {view: 'side', laces, battered, scuff} (sole line, toe cap, eyelets, per-foot laces),
+   inside the figure's transform at s = HERO.s (1.07) x the kit shoe / 122, centred on the kit shoe, on its ground.
+   heroShoes: false turns it off. Socks, the half-on state, absent / skip / tint drawings keep the kit shoe. Any pose,
+   any scale (G1 and G3 match). info.shoeB / shoeF = World's anchors in page px: {toe, heel, ankle, collar, laces, top,
+   knot, scuff}, + laceA, laceB (the two loose ends' tips) when 'loose', + laceB, loop when 'loop'.
+   Hem: opts.hem (shoe units above the ankle; a number or {B, F}; false = off), else key.hem, else HERO.hem .34 when
+   seated with hero shoes: the trouser stops higher and a sock band (3 ribs, the sock colour) shows under it.
+   New for any pose (old poses are unchanged): aX.hi 'aim' (info.handX = the aimed point itself: wrist - ao x H);
+   aX.po (an offset, in the aim's local px, from that hand's info point to info.pairHeld and holdF's arg.pair);
+   a holdF function's arg.pair; def.heroShoes, opts.shoeLaces / heroShoes / hem, key.laces, key.hem.
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1974,7 +2028,7 @@
     X(SAM1, X(TGH(-.30), { root: [.46, -.94], lean: 4, head: { tilt: 14, dx: .04 }, expr: 'calm', lB: lg(-.10, -.04, 26), lF: TGF(-.30, 0, -8), fr: 2 })),    // 6 step 1 lands
     X(SAM1, X(TGH(.12), { root: [.80, -.985], lean: 6, head: { tilt: 15, dx: .04 }, expr: 'calm', lF: TGF(-.30), lB: lg(.78, -.10, -6), fr: 2 })),            // 7 passing
     X(SAM1, { root: [1.06, -.95], lean: 8, head: { tilt: 18, dx: .05 }, expr: 'calm', lF: TGF(-.30, -.02, 16), lB: TGF(.26, 0, -6),
-      aF: am(.40, .52, 'relax', -1, -16), aB: am(-.18, .90, 'relax', -1, 8, 'back'), fr: 2 }),                                          // 8 step 2 lands; the hand comes up
+      aF: { at: 'aim', ap: TGP(TG.M0, 1075, 604), ao: [-.55, .14], s: 'relax', b: -1, r: 0, ra: -14, hi: 'aim', z: 'front' }, aB: am(-.18, .90, 'relax', -1, 8, 'back'), fr: 2 }),   // 8 step 2 lands; the hand comes up beside the box (clear of it)
     X(SAM1, { root: [TG.T - .01, -.965], lean: 11, bend: 3, turn: .36, tuck: .55, head: { tilt: 20, dx: .05 }, expr: 'calm', lF: TGF(-.30, 0, -4), lB: TGF(.26, 0, 6),
       aF: { at: 'aim', ap: TGP(TG.M0, 962, 568), ao: [-.62, .14], s: 'relax', b: -1, r: 0, ra: -8, hi: 'aim', z: 'front' }, aB: am(-.06, .94, 'relax', -1, 3, 'back'), fr: 2 }),   // 9 arrives
     X(SAM1, { root: [TG.T, -.97], lean: 10, bend: 4, turn: .36, tuck: .55, head: { tilt: 21, dx: .05 }, expr: 'calm', lF: TGF(-.30, 0, -4), lB: TGF(.26, 0, 6),
