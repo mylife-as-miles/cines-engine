@@ -83,6 +83,7 @@ function buildT() {
   T.selA = q12(Wd('S3_6', 'slowed'));                   // averted panel: the word is circled
   T.selD = q12(We('S3_6', 'people', 1));                // direct panel: the same, a beat or two later (gentle)
   T.push = q12(Math.max(Wd('S3_6', 'but'), T.selD + 4 / 12));   // push into Sam's head
+  T.tagOff = T.push - 2 / 12;                           // the reconstruction tag wipes off (2 drawings), gone as the push starts
   T.office = T.push + 5 / 12;                           // match cut: the office opens out of his head (iris)
   T.find = q12(Wd('S3_6', 'finding'));
   T.choose = q12(Wd('S3_6', 'choosing'));
@@ -477,7 +478,8 @@ function shotCMP(t, g) {
   fig(g, 'sam', { anchor: 'waist', x: CMP_SAM.x, y: CMP_SAM.y, scale: CMP_SAM.scale, facing: 1, pose: 's03_sam_listen', drawing: 0, lw,
     mod: { head: { tilt: -14 } }, expr: bl ? 'sleepy' : 'neutral', gaze: bl ? null : [.75, -.75] });
   g.restore();
-  research(g, t, { src: 2, srcT: T.src2, tag: 'reconstruction', tagT: -1 });
+  // the tag wipes off before the push so the growing monitor never sits behind text mid-read; the card stays on top
+  research(g, t, { src: 2, srcT: T.src2, tag: 'reconstruction', tagT: -1, tagOff: T.tagOff });
 }
 
 // ---- the office inside Sam's head (a metaphor, never anatomy)
