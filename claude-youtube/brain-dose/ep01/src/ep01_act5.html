@@ -80,7 +80,9 @@ B.insLOut = q12(B.lace0 + 66 / 24);                 // back to the wide on the s
 B.stand = q12(B.laceEnd + 4 / 12);
 B.glance = q12(B.stand + 6 / 12);
 B.exit = q12(Math.max(B.s19 - 1.5, B.glance + 8 / 12));   // he walks out right; the cut to the street lands as he clears the frame
-B.toe = q12(B.s19 + 2.5);                           // the toe catches the paving lip: the first scuff
+B.toe = q12(B.s19 + 2.75);                          // the toe catches the paving lip: the first scuff. (P6) 2.75 s, so F1's last
+                                                     // frame is toe_catch_v2 24: leg F (the scuffed toe) high in its swing, where F2's
+                                                     // cushion match needs it (a planted toe would drop the museum off the frame's top)
 
 // ------------------------------------------------------------------ shots (cuts), in order
 const SHOTS = [
