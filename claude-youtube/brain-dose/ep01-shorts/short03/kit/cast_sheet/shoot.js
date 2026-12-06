@@ -15,12 +15,14 @@ async function page(b, w, h, url) {
   return { p, errs };
 }
 async function sheet(b) {
-  const { p, errs } = await page(b, 2160, 1200, 'sheet.html');
+  const { p, errs } = await page(b, 2160, 1200, 'sheet.html'), audit = {};
   for (const [n, out] of [['conversation', 'short03_cast_1_conversation.png'], ['gag', 'short03_cast_2_gag.png'], ['examiner', 'short03_cast_3_examiner.png'], ['office', 'short03_cast_4_office.png']]) {
     const d = await p.evaluate(n => { window.render(n); return document.getElementById('c').toDataURL('image/png'); }, n);
     fs.writeFileSync(path.join(DIR, out), Buffer.from(d.split(',')[1], 'base64'));
-    console.log('ok ' + out);
+    audit[out] = await p.evaluate(() => window.audit());
+    console.log('ok ' + out, JSON.stringify(audit[out]));
   }
+  fs.writeFileSync(path.join(DIR, 'sheet_audit.json'), JSON.stringify({ note: 'shoe yellow #F8CC00 on the cast sheets: exact count and pixels within 40 per channel (both must be 0)', sheets: audit }, null, 1));
   if (errs.length) console.log('ERRORS ' + errs.join(' | '));
   await p.close();
 }

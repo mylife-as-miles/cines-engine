@@ -73,7 +73,7 @@ function conversation() {
     sam(g, { pose: 's03_sam_listen', t: 0 }); part(g, { pose: 's03_partner_listen', t: 0 });
   });
   // expressions (head close-ups)
-  const ex = [['listen', 's03_partner_listen', 0, {}], ['blink: half', 's03_partner_listen', 0, { hx: { blink: 1 } }], ['blink: shut', 's03_partner_listen', 2, {}],
+  const ex = [['listen', 's03_partner_listen', 0, {}], ['blink: half', 's03_partner_listen', 0, { hx: { blink: 1 } }], ['blink: shut', 's03_partner_listen', 0, { hx: { blink: 2 } }],
     ['wait: head tilt', 's03_partner_wait', 2, {}], ['recognise: brows up', 's03_partner_recognise', 1, {}], ['recognise: nod, smile', 's03_partner_recognise', 2, {}],
     ['held', 's03_partner_recognise', 3, {}]];
   ex.forEach(([l, p, d, x], i) => cell(630 + i * 212, 850, 200, 220, { win: [775, 880, 330], label: l, sub: p.replace('s03_partner_', '') + ' ' + d, marks: MK }, g =>
@@ -276,6 +276,12 @@ function office() {
 }
 
 window.render = function (n) { ({ conversation, gag, examiner, office })[n](); };
+// the shoe-yellow audit of the sheet just rendered: #F8CC00 exactly, and within 40 per channel
+window.audit = function () {
+  const d = G.getImageData(0, 0, CV.width, CV.height).data; let exact = 0, near = 0;
+  for (let k = 0; k < d.length; k += 4) { const m = Math.max(Math.abs(d[k] - 0xF8), Math.abs(d[k + 1] - 0xCC), d[k + 2]); if (!m) exact++; if (m <= 40) near++; }
+  return { pixels: d.length / 4, exactF8CC00: exact, within40: near };
+};
 Promise.all([POPW.ready, BDR.fonts()]).then(() => { POPW.setPalette('editorial'); window.READY = true; });
 </script>
 </body></html>
