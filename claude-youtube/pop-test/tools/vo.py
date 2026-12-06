@@ -37,14 +37,22 @@ SR = 48000
 HEAD = 0.50          # silence before the first word
 TAIL = 2.20          # "hold to the end, with room after the line"
 GAP = 0.55           # between lines where the script names no pause
-GAP_AFTER = {'B01': 0.95}   # "Mostly." is "a beat late"
+GAP_AFTER = {}       # per-line gap overrides (round 3 had B01: 0.95; round 4 lands "Mostly." by time instead, see LAND)
+# Round 4, the opening: "Sunday lunch. / Everyone is here. / Mostly." was 4.49 s to "Mostly."; the review asked for
+# about 3.2-3.5 s. Only silence is cut (zero crossings, 5 ms fades), never a word, a breath or a word's decay.
+TIGHTEN = {'B01': (0.30, 0.20)}   # (longest, keep) for the silence between "lunch." and "Everyone" (0.69 s quiet -> 0.20)
+LEAD = {'B02': 0.10}              # keep only this much of B02's leading silence before the "M" of "Mostly."
+LAND = {'B02': 3.45}              # first-word onset (s in vo.wav): the gap before the line is sized to land it here
+MIN_GAP = 0.20                    # digital silence between two lines never goes below this
+OPEN_WAS = {'lunch_to_everyone_s': 0.71, 'here_to_mostly_s': 1.43, 'mostly_t0': 4.49}   # round 3, for the record
+FADE = 0.005
 RANK_QUERY = 'a calm, warm male narrator speaking clearly and unhurried, close to the microphone'
 RANK_BAD = 'a glitchy, robotic or distorted synthetic voice'
 CTC_MODEL = 'facebook/wav2vec2-base-960h'   # character CTC, for word timings (safetensors, cached locally)
 PICKS = {'B01': 1, 'B08': 1}      # overrides of the scored pick, with the reasons below
 PICK_WHY = {
     'B01': 'falls at the end (t3 lifts +2.7 st on "here", which reads as a question); pitch at the voice median',
-    'B07': 'the only take whose "mm-hmm" reads as a closed-mouth murmur (earshot forced choice 61 %; t2 = throat clear 96 %, t3 = a word 70 %, Whisper hears "Tom")',
+    'B07': 'round 4 line, scored pick: word-perfect, strongest narration match (earshot z 3.35 vs 2.25/3.33), slows from 2.3 to 1.5 w/s with a 0.65 s beat before "Dex" (t1 stalls 0.5 s after "Then"; t3 is choppy throughout and lifts +2.4 st at the end)',
     'B08': 'slowest (2.09 w/s) and falls at the end as the script asks (t2 2.65 w/s, t3 lifts +8.8 st)',
 }
 
@@ -387,8 +395,25 @@ def refine(words, seg, sr=SR):
     return W
 
 
+def zc(x, i, sr=SR, w=0.005):
+    """the zero crossing nearest sample i (within w s), so a cut never clicks"""
+    a, b = max(1, i - int(w * sr)), min(len(x) - 1, i + int(w * sr))
+    sg = np.signbit(x[a - 1:b]); z = np.where(sg[1:] != sg[:-1])[0] + a
+    return int(z[np.argmin(np.abs(z - i))]) if len(z) else int(i)
+
+
+def onset(seg, sr=SR, rel=-40.0, skip=0.030):
+    """first 10 ms frame (after `skip`, past any click at the file's start) that starts 3 frames above loud level + rel"""
+    e = env_db(seg, sr); ref = np.percentile(e, 95); on = e > ref + rel
+    for f in range(int(skip / 0.010), len(on) - 3):
+        if on[f:f + 3].all():
+            return f * 0.010
+    return 0.0
+
+
 def tighten(seg, sr=SR, longest=0.65, keep=0.50):
-    """shorten silences inside a take longer than `longest` s to `keep` s (cut in the middle of the silence)"""
+    """shorten silences inside a take longer than `longest` s to `keep` s (cut in the middle of the silence, at zero
+    crossings, with 5 ms fades either side of each cut)"""
     e = env_db(seg, sr); ref = np.percentile(e, 95); quiet = e < ref - 45
     cuts, f = [], 0
     while f < len(quiet):
@@ -401,13 +426,21 @@ def tighten(seg, sr=SR, longest=0.65, keep=0.50):
             f = g
         else:
             f += 1
-    out, pos, log = [], 0, []
+    bounds, log, nf = [0], [], int(FADE * sr)
     for a, b in cuts:
         mid = (a + b) / 2; drop = (b - a) - keep
-        c0, c1 = int((mid - drop / 2) * sr), int((mid + drop / 2) * sr)
-        out.append(seg[pos:c0]); pos = c1
-        log.append({'at': round(a, 3), 'was_s': round(b - a, 3), 'now_s': keep})
-    out.append(seg[pos:])
+        c0, c1 = zc(seg, int((mid - drop / 2) * sr), sr), zc(seg, int((mid + drop / 2) * sr), sr)
+        bounds += [c0, c1]
+        log.append({'at': round(a, 3), 'was_s': round(b - a, 3), 'now_s': round(b - a - (c1 - c0) / sr, 3)})
+    bounds.append(len(seg))
+    out = []
+    for k in range(0, len(bounds), 2):
+        q = seg[bounds[k]:bounds[k + 1]].copy()
+        if k > 0:
+            q[:nf] *= np.linspace(0, 1, nf)
+        if k + 2 < len(bounds):
+            q[-nf:] *= np.linspace(1, 0, nf)
+        out.append(q)
     return np.concatenate(out), log
 
 
@@ -426,8 +459,11 @@ def cmd_assemble():
         x = load(p, SR)
         a, b = speech_span(x, SR, rel=-42.0)
         a = max(0.0, a - 0.040); b = min(len(x) / SR, b + 0.120)
-        seg = x[int(a * SR):int(b * SR)].copy()
-        seg, tight = tighten(seg)
+        if lid in LEAD:                               # cut the take's leading silence down to LEAD s before the voice
+            a = max(a, zc(x, int((onset(x) - LEAD[lid]) * SR)) / SR)
+        seg = x[int(round(a * SR)):int(b * SR)].copy()
+        lg, kp = TIGHTEN.get(lid, (0.65, 0.50))
+        seg, tight = tighten(seg, longest=lg, keep=kp)
         fi, fo = int(0.010 * SR), int(0.040 * SR)
         seg[:fi] *= np.linspace(0, 1, fi); seg[-fo:] *= np.linspace(1, 0, fo)
         picked.append((line, n, p, seg, tight))
@@ -438,11 +474,18 @@ def cmd_assemble():
         lid = line['id']
         g = 10 ** ((ref - l) / 20 * 0.7)
         seg = (seg * g).astype(np.float32)
-        t0 = t
-        pieces.append(seg); t += len(seg) / SR
         x16 = soxr.resample(seg, SR, 16000).astype(np.float32)
         al = ctc_align(line['text'], x16)
         W = refine(al, seg)
+        if lid in LAND:                               # resize the silence before this line so its first word lands on time
+            prev_gap = len(pieces[-1]) / SR
+            new_gap = max(MIN_GAP, prev_gap + (LAND[lid] - W[0][1]) - t)
+            t += new_gap - prev_gap
+            pieces[-1] = np.zeros(int(round(new_gap * SR)), np.float32)
+            if lines and 'pause_after' in lines[-1]:
+                raise SystemExit(f'LAND on {lid} would change a script pause')
+        t0 = t
+        pieces.append(seg); t += len(seg) / SR
         for (w, a, b), (_, _, _, sc) in zip(W, al):
             words.append({'w': w, 't0': round(t0 + a, 3), 't1': round(t0 + b, 3), 'line': lid})
         L = {'id': lid, 'text': line['text'], 'style': line['style'], 'beat': line.get('beat'),
@@ -462,9 +505,14 @@ def cmd_assemble():
     y *= 10 ** (-3.0 / 20) / np.max(np.abs(y))    # VO stem peaks at -3 dBFS; the mix sets its level
     sf.write(os.path.join(VO, 'vo.wav'), y, SR, subtype='PCM_24')
     json.dump(words, open(os.path.join(VO, 'words.json'), 'w'), indent=0)
+    wd = {w['w'].strip('.,').lower(): w for w in words if w['line'] in ('B01', 'B02')}
+    opening = {'was': OPEN_WAS, 'now': {'lunch_to_everyone_s': round(wd['everyone']['t0'] - wd['lunch']['t1'], 3),
+                                        'here_to_mostly_s': round(wd['mostly']['t0'] - wd['here']['t1'], 3),
+                                        'mostly_t0': wd['mostly']['t0']},
+               'how': 'silence only: zero-crossing cuts with 5 ms fades; head, words and every later pause unchanged'}
     json.dump({'file': 'audio/vo/vo.wav', 'sr': SR, 'duration': round(len(y) / SR, 3), 'voice': VOICE, 'model': MODEL,
                'head_s': HEAD, 'tail_s': TAIL, 'word_timing': f'CTC forced alignment ({CTC_MODEL}) + energy refine',
-               'lines': lines}, open(os.path.join(VO, 'lines.json'), 'w'), indent=1)
+               'opening': opening, 'lines': lines}, open(os.path.join(VO, 'lines.json'), 'w'), indent=1)
     print('vo.wav', round(len(y) / SR, 3), 's,', len(words), 'words')
     # word check on the assembled file
     r = transcribe(load(os.path.join(VO, 'vo.wav'), 16000))
