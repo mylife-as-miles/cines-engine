@@ -538,6 +538,7 @@ function buildCues() {
   const C = EP.cueSheet({ act: ACT_N });
   for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
   for (const e of A2_ONES()) if (e.pose === 'wedged_v2' && e.d0 % 3 === 0 && e.d0 < 12) C.window1s('wedged_v2 impact (2o)', e.t0, e.t0 + 2 / 24);
+  C.cue('phone.buzz', q12(B.asks), 'foley', 'the phone buzzes on "asks" (4 drawings of shake, ' + (BUZZ.length / 12).toFixed(2) + ' s)', { dur: +(BUZZ.length / 12).toFixed(3) });
   C.cue('phone.pop', B.move, 'foley', 'the notification card pops out of the phone screen (paper pop)');
   C.cue('chore.laundry', q12(B.laundry) + 2 / 12, 'foley', 'the laundry heap lands behind Sam (soft fabric thump)');
   C.cue('chore.groceries', q12(B.groceries) + 2 / 12, 'foley', 'the grocery bags land (paper crunch)');
@@ -551,14 +552,17 @@ function buildCues() {
   C.cue('cal.block', B.sign1, 'foley', 'the moving day appears on next month (tiny pop)');
   C.cue('sip', B.meet, 'foley', 'a sip of tea');
   C.cue('src4.in', B.names, 'sync', 'source card [4] wipes in');
+  C.cue('brace', q12(B.framework), 'sync', 'a forest brace draws out under both calendars ("Their framework")');
   C.cue('caption.slack', q12(B.slack), 'sync', 'caption RESOURCE SLACK = PERCEIVED SPARE CAPACITY');
+  C.cue('wash.spare', q12(B.theTime), 'sync', 'next month\'s empty days brighten row by row, the last on "spare"', { dur: +(q12(B.spareW) - q12(B.theTime)).toFixed(3) });
+  C.cue('ring.else', q12(B.somethingElse), 'sync', 'a terracotta outline round the moving day on next month ("something else")');
   C.cue('scale.time', B.more, 'sync', 'TIME slides from the midpoint to 8.2');
   C.cue('scale.money', B.both, 'sync', 'MONEY slides to 7.0');
   C.cue('scale.especially', q12(B.especially + 0.25), 'sync', 'underline swipes under TIME');
-  C.cue('blocks.today', q12(B.appointments), 'foley', 'obligations land on TODAY, one per drawing (paper ticks, ' + (TODAY_ORDER.length / 12).toFixed(2) + ' s)');
+  C.cue('blocks.today', q12(B.appointments), 'foley', 'obligations land on TODAY, one every 2 drawings (paper ticks, ' + (TODAY_ORDER.length / 6).toFixed(2) + ' s)', { dur: +(TODAY_ORDER.length / 6).toFixed(3) });
   ITEMS.forEach(([k, tt]) => C.cue('lap.' + k, tt + 2 / 12, 'foley', 'into his lap: ' + k.replace('_', ' ') + ' (soft pat)'));
   C.cue('pour', B.pour0, 'foley', 'tea pouring');
-  C.cue('freeze', B.freeze, 'sync', 'Future Sam freezes mid-pour and looks into camera, deadpan; hold 1.5 s (silence under it)');
+  C.cue('freeze', B.freeze, 'sync', 'Future Sam freezes mid-pour and looks into camera, deadpan, under "considering he hasn\'t arrived yet"; held ' + (B.clink - B.freeze).toFixed(2) + ' s', { dur: +(B.clink - B.freeze).toFixed(3) });
   C.cue('clink', B.clink, 'foley', 'ONE teacup clink as he goes back to the pour');
   C.cue('page.flip', B.flip + 2 / 12, 'foley', 'the NEXT MONTH page lifts and swings at the lens, accelerating; the whoosh peaks on the cut to TODAY', { dur: +(q12(B.s15) - B.flip - 2 / 12).toFixed(3) });
   C.cue('blocks.fill', q12(B.thisMonth - 0.17), 'foley', 'TODAY fills with chore blocks, two per drawing (rapid ticks)');
