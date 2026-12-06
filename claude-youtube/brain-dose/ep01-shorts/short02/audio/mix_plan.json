@@ -109,6 +109,15 @@
  ],
  "cues": [
   {
+   "at": "s02.sip",
+   "sound": "sip",
+   "class": "small",
+   "align": "onset",
+   "delay_s": 0.06,
+   "trim_db": -2.0,
+   "why": "Future Sam's opening sip: the cup at his lip, the sip a moment after (Ep01's sip)"
+  },
+  {
    "at": "s02.paper.land",
    "sound": "slap_2",
    "class": "story",
