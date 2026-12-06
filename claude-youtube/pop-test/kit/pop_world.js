@@ -13,6 +13,10 @@
  *   POPW.C  butter pink violet tangerine tomato olive bottle sky black white
  *           tints: lilac lilacPale blush cream coral peach mint
  *   POPW.col(nameOrHex) -> hex          POPW.bg(g, colour [, x, y, w, h])  flat fill, whole canvas by default
+ *   POPW.setPalette('editorial' | 'bright')   swaps POPW.C in place (the Round 3 shared map); every later draw
+ *     uses it: place bgs/inks, prop colours, title and fx defaults, and bright hexes passed in directly.
+ *     White line art becomes #F6EEDC; black stays. 'bright' restores the original values exactly.
+ *     POPW.palette = current name; POPW.PALETTES = the two frozen maps.
  *
  * PLACES   const P = POPW.train(g, opts)   (or POPW.place('train', g, opts))
  *   -> { floorY, anchors, front(g?), hasFront, bg, ink }   draw characters, then P.front() for the Front layer.
@@ -90,7 +94,30 @@
     lilac: '#B08FEA', lilacPale: '#E6D6FF', blush: '#FFC9DF', cream: '#FFF3C9', coral: '#FF7C62',
     peach: '#FFB48A', mint: '#9FE3C8',
   };
-  const col = (c, d) => { if (c == null || c === true) c = d; return (c && C[c]) || c; };
+  // Palettes (Round 3 shared map). setPalette() swaps the values inside C in place, so every draw (places,
+  // props, titles, fx, defaults: all look colours up through C / col at draw time) follows the switch.
+  const PALETTES = {
+    bright: Object.freeze(Object.assign({}, C)),
+    editorial: Object.freeze({
+      butter: '#D8A84E', pink: '#D9957F', violet: '#7B5E8C', tangerine: '#D9783F', tomato: '#C4553D',
+      olive: '#8A8A45', bottle: '#23432F', sky: '#5F7FA0', black: '#1B1820', white: '#F6EEDC',
+      lilac: '#9C8AB0', lilacPale: '#DCD3E3', blush: '#E8C2B4', cream: '#F3E6C8', coral: '#D8775C',
+      peach: '#E2A47F', mint: '#A9C9B5',
+    }),
+  };
+  const BRIGHT_HEX = {}; for (const k in PALETTES.bright) BRIGHT_HEX[PALETTES.bright[k].toUpperCase()] = k;
+  let paletteName = 'bright';
+  function setPalette(name) {
+    const p = PALETTES[name]; if (!p) throw new Error('POPW.setPalette: unknown palette "' + name + '" (bright | editorial)');
+    Object.assign(C, p); paletteName = name; return name;
+  }
+  // names resolve through C; a bright palette hex passed in directly is remapped too
+  const col = (c, d) => {
+    if (c == null || c === true) c = d;
+    if (c && C[c]) return C[c];
+    if (typeof c === 'string' && c[0] === '#') { const k = BRIGHT_HEX[c.toUpperCase()]; if (k) return C[k]; }
+    return c;
+  };
 
   // ------------------------------------------------------------------ determinism
   function rng(seed) {
@@ -1512,13 +1539,14 @@
   };
 
   const POPW = Object.assign({
-    C, col, rng, F12, S12, FONT, loadFonts, bg, DEFAULTS,
+    C, col, rng, F12, S12, FONT, loadFonts, bg, DEFAULTS, setPalette, PALETTES,
     PLACES: Object.keys(places),
     place(name, g, opts) { const k = /^bus ?stop$/i.test(name) ? 'busStop' : name; return places[k](g, opts); },
     sitAt, title, label, handwrite, bubble, fx, cloudTree: (g, x, base, size, o) => cloudTree(g, x, base, size, Object.assign({ ink: C.white, lw: 2.75, fill: C.pink, seed: 1 }, o, { ink: col((o || {}).ink, 'white'), fill: col((o || {}).fill, 'pink') })),
     PROPS: Object.keys(PROPS).concat(['bubble']),
   }, places, PROPS);
   POPW.SCRIPT_FONT = `200px "${FONT.script}"`;
+  Object.defineProperty(POPW, 'palette', { get: () => paletteName, enumerable: true });
   // fonts start loading as soon as the kit loads; POPW.ready resolves true (or false if they could not load)
   POPW.ready = (typeof document !== 'undefined' && typeof FontFace !== 'undefined')
     ? loadFonts().catch(e => { console.warn('POPW: fonts did not load', e); return false; }) : Promise.resolve(false);

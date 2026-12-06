@@ -7,15 +7,22 @@
 // SHEET_world: every place (dining large, with its anchors and the table props laid out), the props,
 // three title treatments and the motion bits from kit/pop_world.js (POPW).
 // Render: node tools/shoot.js src/SHEET_world.html frames/SHEET_world.png 1920 1800 600
+// Editorial (Round 3): node tools/shoot.js "src/SHEET_world.html?palette=editorial" frames/SHEET_world_editorial.png 1920 1660 600
+//   -> POPW.setPalette('editorial'): the dining place large, with the table laid, and every prop.
 // Also follows the canvas_render contract: window.draw('sheet', t), window.READY.
 const g = document.getElementById('c').getContext('2d');
 const { C } = POPW;
 const DARK = ['violet', 'bottle', 'tomato', 'black'];
-const PAPER = '#F3EEE6', INK = C.black, M = 78;
+const EDITORIAL = new URLSearchParams(location.search).get('palette') === 'editorial';
+if (EDITORIAL) POPW.setPalette('editorial');
+// the page's own four colours (paper, caption grey, swatch ring, tag grey), warm versions for editorial
+const PAPER = EDITORIAL ? '#ECE3D2' : '#F3EEE6', GREY = EDITORIAL ? '#6B6157' : '#6d6670', RING = EDITORIAL ? '#CDBFA8' : '#d8d0c4', TAG = EDITORIAL ? '#A3967F' : '#a79fb0';
+const INK = C.black, M = 78;
+const SH = EDITORIAL ? 1660 : 1800; document.getElementById('c').height = SH;
 
 function clipBox(x, y, w, h, r, fn) { g.save(); g.beginPath(); g.roundRect(x, y, w, h, r || 0); g.clip(); fn(); g.restore(); }
 function cap(text, x, y, o) { POPW.label(g, text, x, y, 14, Object.assign({ colour: INK, weight: 600 }, o || {})); }
-function sub(text, x, y, o) { POPW.label(g, text, x, y, 12.5, Object.assign({ colour: '#6d6670', weight: 500 }, o || {})); }
+function sub(text, x, y, o) { POPW.label(g, text, x, y, 12.5, Object.assign({ colour: GREY, weight: 500 }, o || {})); }
 function head(text, x, y) { POPW.label(g, text, x, y, 15, { colour: INK, weight: 800, spacing: 1.6, upper: true }); }
 
 function header() {
@@ -27,7 +34,7 @@ function header() {
   sub('await POPW.loadFonts()  ·  fonts/: Pacifico (OFL), Yellowtail (Apache 2.0), Caveat Brush (OFL); Inter system  ·  line 2.75 px at 1080p, white or a tint, on flat colour', x, 92);
   // palette
   const names = ['butter', 'pink', 'violet', 'tangerine', 'tomato', 'olive', 'bottle', 'sky', 'black', 'white'];
-  names.forEach((n, i) => { const cx = 1920 - M - 16 - (names.length - 1 - i) * 40; g.fillStyle = C[n]; g.beginPath(); g.arc(cx, 40, 15, 0, 7); g.fill(); if (n === 'white') { g.strokeStyle = '#d8d0c4'; g.lineWidth = 1; g.stroke(); } });
+  names.forEach((n, i) => { const cx = 1920 - M - 16 - (names.length - 1 - i) * 40; g.fillStyle = C[n]; g.beginPath(); g.arc(cx, 40, 15, 0, 7); g.fill(); if (n === 'white') { g.strokeStyle = RING; g.lineWidth = 1; g.stroke(); } });
   sub('palette  POPW.C', 1920 - M, 78, { align: 'right' });
 }
 
@@ -100,8 +107,8 @@ function places(t) {
 function measure(t) { g.save(); g.font = '600 14px Inter'; const w = g.measureText(t).width; g.restore(); return w; }
 
 // ---------------------------------------------------------------- props
-const PY = RY0 + 3 * RP + 18;
-function props(t) {
+const PROPS_Y = RY0 + 3 * RP + 18;
+function props(t, PY) {
   head('Props', M, PY - 4);
   sub('flat colour, thin black line on details only  ·  POPW.<prop>(g, x, y, s, opts)', M + 70, PY - 4);
   const rowA = [
@@ -152,7 +159,7 @@ function props(t) {
 }
 
 // ---------------------------------------------------------------- titles
-const TY = PY + 10 + 304 + 140 + 38;
+const TY = PROPS_Y + 10 + 304 + 140 + 38;
 const TITLES = [
   { text: 'small chaos', bg: 'tomato', size: 86, o: {}, note: 'default colours: white face · violet near · black far' },
   { text: 'pop test', bg: 'sky', size: 96, o: { stripes: 2, shadowDepth: 24 }, note: 'the same default on sky · stripes: 2' },
@@ -215,13 +222,45 @@ function motion(t, y0) {
   POPW.label(g, 'POPW.label · Inter, small and clean', M + 260, ly + 34, 18, { colour: C.white, weight: 600 });
   POPW.handwrite(g, 'quick doodle notes, written on at 12 fps', M + 700, ly + 38, 36, { colour: C.butter, rot: -0.02 });
   POPW.handwrite(g, 'and more', M + 1340, ly + 40, 44, { colour: C.pink, font: 'sub' });
-  POPW.label(g, '→ POPW.handwrite', 1920 - M - 24, ly + 34, 14, { colour: '#a79fb0', weight: 600, align: 'right' });
+  POPW.label(g, '→ POPW.handwrite', 1920 - M - 24, ly + 34, 14, { colour: TAG, weight: 600, align: 'right' });
+}
+
+// ---------------------------------------------------------------- editorial sheet (Round 3)
+function editorial(t) {
+  POPW.title(g, 'pop world', M + 150, 74, 56, { tilt: -0.05, shadowDepth: 10, stripes: 2, outline: 'black' });
+  const x = M + 330;
+  POPW.label(g, "POPW.setPalette('editorial')  ·  the Round 3 shared map  ·  dining + table, and every prop", x, 34, 16, { weight: 700 });
+  sub('swaps POPW.C in place: place bgs and inks, prop colours, title and fx defaults follow  ·  white line art → #F6EEDC, ink unchanged', x, 56);
+  sub("setPalette('bright') restores today's colours exactly  ·  swatches: top row bright, bottom row editorial", x, 76);
+  const names = ['butter', 'pink', 'violet', 'tangerine', 'tomato', 'olive', 'bottle', 'sky', 'cream', 'white'];
+  names.forEach((n, i) => {
+    const cx = 1920 - M - 16 - (names.length - 1 - i) * 40;
+    [[POPW.PALETTES.bright[n], 30], [POPW.PALETTES.editorial[n], 66]].forEach(([hex, cy]) => { g.fillStyle = hex; g.beginPath(); g.arc(cx, cy, 15, 0, 7); g.fill(); if (n === 'white' || n === 'cream') { g.strokeStyle = RING; g.lineWidth = 1; g.stroke(); } });
+  });
+  // the dining place, large, table laid as in the ident (Dex's plate, seat 4, has lost a potato)
+  const w = 1920 - 2 * M, k = w / 1920, h = 1080 * k, y = 112;
+  clipBox(M, y, w, h, 8, () => {
+    const P = POPW.dining(g, { x: M, y, scale: k, t, swing: true, boost: [44, 0, 0, 40, 0] });
+    P.front();
+    const A = P.anchors, s = k * 0.95;
+    POPW.potatoBowl(g, A.spots[0].x, A.spots[0].y, s * 0.85, { t });
+    POPW.jug(g, A.spots[1].x + 6, A.spots[1].y, s * 0.85);
+    POPW.roastDish(g, A.centre.x, A.centre.y, s * 0.95, { t });
+    POPW.fruitBowl(g, A.spots[2].x + 30 * k, A.spots[2].y, s * 0.85, { phone: true });
+    POPW.glass(g, A.spots[3].x, A.spots[3].y, s, { fill: 0.6 });
+    A.plates.forEach((pl, i) => POPW.plate(g, pl.x, pl.y, s, { food: i === 4 ? ['potato', null, 'greens'] : (i === 0 ? ['potato', 'greens'] : undefined) }));
+    POPW.dessert(g, A.plates[0].x + 128 * k, A.plates[0].y + 4 * k, s);
+    POPW.potato(g, A.dog.x + 40 * k, A.dog.y + 20 * k, s);
+  });
+  cap('dining · editorial', M, y + h + 22); sub('slate field · cream line (#F6EEDC) · ochre lamp · terracotta, plum, moss, burnt orange on the table · no cast (kit only)', M + measure('dining · editorial') + 12, y + h + 22);
+  props(t, y + h + 60);
 }
 
 window.draw = function (mode, t) {
   t = t || 0;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = PAPER; g.fillRect(0, 0, 1920, 1800);
-  header(); places(t); props(t); const ly = titles(t); motion(t, ly - 8);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = PAPER; g.fillRect(0, 0, 1920, SH);
+  if (EDITORIAL) { editorial(t); return; }
+  header(); places(t); props(t, PROPS_Y); const ly = titles(t); motion(t, ly - 8);
 };
 POPW.loadFonts().then(() => { window.draw('sheet', 0); window.READY = true; window.FRAME_READY = true; });
 </script></body></html>
