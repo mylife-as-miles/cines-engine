@@ -1,9 +1,9 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Short 01 props</title></head>
 <body style="margin:0;background:#ddd">
-<!-- World's prop sheet for Ep01 Short 01 (POPW.shorts, kit/shorts_world.js). Render:
-     chromium_turn.sh node <scratch>/shoot_long.js <abs path>/sheet_short01.html sheet_short01.png 2200 3000 -->
-<canvas id="c" width="2200" height="3000"></canvas>
+<!-- World's prop sheet for Ep01 Short 01 (POPW.shorts, kit/shorts_world.js). Render (one Chromium at a time):
+     chromium_turn.sh node shoot_long.js <abs path>/sheet_short01.html sheet_short01.png 2200 3120 -->
+<canvas id="c" width="2200" height="3120"></canvas>
 <script src="../../../../pop-test/kit/pop_world.js"></script>
 <script src="../shorts_world.js"></script>
 <script>
@@ -11,58 +11,64 @@
   const cv = document.getElementById('c'), g = cv.getContext('2d');
   try {
     POPW.setPalette('editorial'); await POPW.loadEp01Fonts(); await document.fonts.ready;
-    const S = POPW.shorts, C = POPW.C;
+    const S = POPW.shorts, C = POPW.C, INK = '#1B1820';
     g.fillStyle = '#E9E6DF'; g.fillRect(0, 0, cv.width, cv.height);
-    const T = (t, x, y, sz = 22, w = 700) => { g.save(); g.fillStyle = '#1B1820'; g.font = `${w} ${sz}px Lato, Arial`; g.fillText(t, x, y); g.restore(); };
+    const T = (t, x, y, sz = 22, w = 700, c = INK) => { g.save(); g.fillStyle = c; g.font = `${w} ${sz}px Lato, Arial`; g.fillText(t, x, y); g.restore(); };
     T('Brain Dose Ep01, Short 01: World props, first pass (POPW.shorts, kit/shorts_world.js)', 40, 50, 34, 800);
-    T('Panels 1-4: POPW.wardrobe({portrait: true}) at half size, with form + windowOpen. Below: each prop at read size.', 40, 84, 22, 400);
-    // ---- 1-4: the form in the portrait wardrobe, the window opening, feed and zip
-    const RIB = [[250, 990], [250, 400]];
-    const panel = (px, py, label, f) => { g.save(); g.translate(px, py); g.scale(0.5, 0.5); g.beginPath(); g.rect(0, 0, 1080, 1920); g.clip(); f(); g.restore(); g.strokeStyle = '#1B1820'; g.lineWidth = 1; g.strokeRect(px + 0.5, py + 0.5, 540, 960); T(label, px, py + 990, 20); };
-    const scene = (o) => { const res = POPW.wardrobe(g, { portrait: true, box: 'open' }); const win = S.windowOpen(g, 'back', { open: o.open });
-      const f = S.form(g, 250, 1190, 0.93, Object.assign({ pose: 'standing', lean: 14, ribbon: RIB, through: win.glass }, o.form)); S.windowOpen(g, 'front', { open: o.open }); return { res, win, f }; };
-    panel(40, 110, '1  form standing, feed 0; window open 0', () => scene({ open: 0, form: {} }));
-    panel(600, 110, '2  window open 1; feed 900 (rows scroll), curl', () => scene({ open: 1, form: { feed: 900 } }));
-    panel(1160, 110, '3  zip .5 (drawing 2 of 3): whips out', () => scene({ open: 1, form: { feed: 900, zip: 0.5 } }));
-    panel(1720, 110, '4  zip 1: gone, one sheet left; stamped', () => scene({ open: 1, form: { feed: 900, zip: 1, stamped: true } }));
-    // ---- the form held, big
-    const y2 = 1150;
-    g.fillStyle = C.sky; g.fillRect(40, y2, 2120, 560);
-    T('W1 form held at s 2 (feed 0) / stamped / standing lean 14 at s 1.4', 60, y2 + 34, 22, 700);
-    S.form(g, 220, y2 + 520, 2, { pose: 'held', stamped: true });
-    S.form(g, 470, y2 + 520, 1.4, { pose: 'standing', lean: 14 });
-    T('W3 glassHood A 230x220 (lock), B 255x275, C 280x330, at s 1 on one line; key in A turned .5', 700, y2 + 34, 22, 700);
-    g.strokeStyle = C.white; g.lineWidth = 2.75; g.beginPath(); g.moveTo(640, y2 + 500); g.lineTo(1640, y2 + 500); g.stroke();
-    S.glassHood(g, 790, y2 + 500, 1, { w: 230, h: 220, lock: true });
-    S.glassHood(g, 1100, y2 + 500, 1, { w: 255, h: 275, lock: true, key: 0.5 });
-    S.glassHood(g, 1430, y2 + 500, 1, { w: 280, h: 330 });
-    T('impact 0 / .5 (the clink)', 1700, y2 + 34, 22, 700);
-    S.glassHood(g, 1790, y2 + 300, 0.6, { w: 230, h: 220, impact: 0 }); S.glassHood(g, 2010, y2 + 300, 0.6, { w: 230, h: 220, impact: 0.5 });
-    T('W4 key s 4 and s .93', 1700, y2 + 380, 22, 700);
-    S.key(g, 1730, y2 + 450, 4, {}); S.key(g, 2050, y2 + 450, 0.93, { rot: -0.6 });
-    S.glassHood(g, 1100, y2 + 500, 1, { w: 255, h: 275, glass: 0, lock: true, key: 0.5 });
-    // ---- cards
-    const y3 = 1760;
-    T('W5 card (600 x 300 at s 1, shown at s .62): royal, inauguration, planets, back; last: a cardPass pose mid-flip (sx .45)', 40, y3, 22, 700);
-    const kinds = ['royal', 'inauguration', 'planets', 'back'];
-    kinds.forEach((k, i) => S.card(g, 240 + (i % 2) * 420 + Math.floor(i / 2) * 0, y3 + 130 + Math.floor(i / 2) * 210, 0.62, { kind: k }));
-    S.card(g, 1060, y3 + 130, 0.62, { kind: 'planets', pose: { rot: 0.12, sx: 0.45, sy: 1, skew: 0.05 } });
-    S.card(g, 1600, y3 + 200, 1, { kind: 'royal' });
-    T('royal at s 1 (read size 44 px)', 1310, y3 + 380, 18, 400);
-    // ---- the crown jewels
-    const y4 = 2230;
-    g.fillStyle = C.bottle; g.fillRect(40, y4, 1000, 720);
-    T('W6 crownJewels on its cushion, s 2.2', 60, y4 + 34, 22, 700); g.fillStyle = '#E9E6DF';
-    S.crownJewels(g, 540, y4 + 520, 2.2, { cushion: true });
-    g.save(); g.translate(1100, y4); g.scale(0.375, 0.375); g.beginPath(); g.rect(0, 0, 1080, 1920); g.clip();
-    const mus = POPW.museum(g, { portrait: true, shoes: false, shoeGlass: 0 }); S.jewelsInCase(g, mus); if (mus.front) mus.front(g);
-    g.restore(); g.strokeRect(1100.5, y4 + 0.5, 405, 720);
-    T('jewelsInCase in POPW.museum portrait', 1100, y4 + 750, 18, 400);
-    g.save(); g.translate(1560, y4); g.scale(0.75, 0.75); g.beginPath(); g.rect(260, 660, 520, 560); g.clip(); g.translate(0, 0);
-    const mus2 = POPW.museum(g, { portrait: true, shoes: false, shoeGlass: 0 }); S.jewelsInCase(g, mus2); g.restore();
-    T('the same, close (x .75 crop)', 1760, y4 + 750, 18, 400);
-    window.ANCH = { form: S.form(document.createElement('canvas').getContext('2d'), 250, 1190, 0.93, { pose: 'standing' }), win: S.windowOpen(document.createElement('canvas').getContext('2d'), 'back', { open: 1 }), mus: mus.anchors.vitrines.find(v => v.item === 'shoes') };
-  } catch (e) { g.fillStyle = 'red'; g.font = '30px sans-serif'; g.fillText('ERR ' + e.message + ' ' + (e.stack || '').split('\n')[1], 40, 2990); console.log('ERR ' + e.message + ' ' + e.stack); }
+    T('Top row: POPW.wardrobe({portrait: true}) at .325 with POPW.shorts. Sam and the guard are not drawn. Sheet labels are not on-screen words.', 40, 84, 22, 400);
+    // ---- row 1: six portrait panels
+    const RIB = [[250, 990], [250, 400]], PS = 0.325, PW = 1080 * PS, PH = 1920 * PS;
+    const panel = (px, py, k, rect, label, f) => { const [rx, ry, rw, rh] = rect; g.save(); g.translate(px, py); g.scale(k, k); g.translate(-rx, -ry); g.beginPath(); g.rect(rx, ry, rw, rh); g.clip(); f(); g.restore(); g.save(); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(px + 0.5, py + 0.5, rw * k, rh * k); g.restore(); if (label) label.split('|').forEach((l, i) => T(l, px, py + rh * k + 26 + i * 24, 19, i ? 400 : 700)); };
+    const scene = (o) => { POPW.wardrobe(g, { portrait: true, box: 'open' }); const glass = S.windowOpen(g, 'back', { open: o.open }).glass;
+      if (o.form !== false) S.form(g, 250, 1190, 0.93, Object.assign({ pose: 'standing', lean: 14, ribbon: RIB, through: glass }, o.form));
+      S.windowOpen(g, 'front', { open: o.open }); if (o.after) o.after(); };
+    const FULL = [0, 0, 1080, 1920], X0 = 24, GAP = 12;
+    const PX = i => X0 + i * (PW + GAP), Y1 = 110;
+    panel(PX(0), Y1, PS, FULL, '1  the slam: form standing, feed 0|window shut (open 0 = the set as is)', () => scene({ open: 0, form: {} }));
+    panel(PX(1), Y1, PS, FULL, '2  open .6, feed 330|the free end curls', () => scene({ open: 0.6, form: { feed: 330 } }));
+    panel(PX(2), Y1, PS, FULL, '3  open 1, feed 900|rows scroll with feed; out the window', () => scene({ open: 1, form: { feed: 900 } }));
+    panel(PX(3), Y1, PS, FULL, '4  zip .2 (drawing 1 of 3)|tail off the clip, speed lines', () => scene({ open: 1, form: { feed: 900, zip: 0.2 } }));
+    panel(PX(4), Y1, PS, FULL, '5  zip .5 (drawing 2)|tail in the opening; zip 1 = gone', () => scene({ open: 1, form: { feed: 900, zip: 0.5 } }));
+    panel(PX(5), Y1, PS, FULL, '6  glassHood A, B, C nested at x 250|over the open box, A locked, key .5', () => { POPW.wardrobe(g, { portrait: true, box: 'open' });
+      S.glassHood(g, 250, 1190, 1, { w: 280, h: 330 }); S.glassHood(g, 250, 1190, 1, { w: 255, h: 275 }); S.glassHood(g, 250, 1190, 1, { w: 230, h: 220, lock: true, key: 0.5 }); });
+    // ---- row 2: window close-up at scale 1, the forms, hoods, key
+    const Y2 = Y1 + PH + 80;
+    panel(24, Y2, 1, [60, 380, 440, 840], 'close-up at scale 1: open 1, feed 600|windowOpen back / form (through) / front', () => scene({ open: 1, form: { feed: 600 } }));
+    const BX = 500, BW = 2176 - BX; g.fillStyle = C.sky; g.fillRect(BX, Y2, BW, 840);
+    T('W1 form: held at s 2, stamped / standing lean 14 at s 1.4, stamped .2 (slam drawing 1)', BX + 20, Y2 + 34, 21, 700, C.white);
+    S.form(g, BX + 190, Y2 + 470, 2, { pose: 'held', stamped: true });
+    S.form(g, BX + 430, Y2 + 470, 1.4, { pose: 'standing', stamped: 0.2 });
+    T('W3 glassHood at s 1: A 230 x 220 (lock), B 255 x 275 (key in, turned .5), C 280 x 330', BX + 640, Y2 + 34, 21, 700, C.white);
+    g.strokeStyle = C.white; g.lineWidth = 2.75; g.beginPath(); g.moveTo(BX + 600, Y2 + 460); g.lineTo(BX + 1650, Y2 + 460); g.stroke();
+    S.glassHood(g, BX + 760, Y2 + 460, 1, { w: 230, h: 220, lock: true });
+    S.glassHood(g, BX + 1060, Y2 + 460, 1, { w: 255, h: 275, lock: true, key: 0.5 });
+    S.glassHood(g, BX + 1390, Y2 + 460, 1, { w: 280, h: 330 });
+    T('impact .2 / .7 (the clink, 2 drawings) at s .7', BX + 20, Y2 + 560, 21, 700, C.white);
+    S.glassHood(g, BX + 160, Y2 + 800, 0.7, { w: 230, h: 220, impact: 0.2 }); S.glassHood(g, BX + 400, Y2 + 800, 0.7, { w: 230, h: 220, impact: 0.7 });
+    T('lock close-up, s 3: key none / 0 / .5 / 1', BX + 640, Y2 + 560, 21, 700, C.white);
+    [null, 0, 0.5, 1].forEach((k, i) => { g.save(); g.beginPath(); g.rect(BX + 640 + i * 190, Y2 + 590, 170, 220); g.clip(); S.glassHood(g, BX + 640 + i * 190 + 170 - (115 - 29) * 3 - 60, Y2 + 780, 3, { w: 230, h: 220, lock: true, key: k == null ? undefined : k }); g.restore(); });
+    T('W4 key: s 5 / s .93 (30 px)', BX + 1440, Y2 + 560, 21, 700, C.white);
+    S.key(g, BX + 1490, Y2 + 690, 5, {}); S.key(g, BX + 1580, Y2 + 780, 0.93, {}); S.key(g, BX + 1660, Y2 + 780, 0.93, { rot: -0.7 });
+    // ---- row 3: cards
+    const Y3 = Y2 + 900;
+    T('W5 card, 600 x 300 at s 1 (here s .6): royal, inauguration, planets, back; then cardPass-style poses; right: royal at s 1 (caption 44 px)', 40, Y3, 21, 700);
+    ['royal', 'inauguration', 'planets', 'back'].forEach((k, i) => S.card(g, 230 + i * 380, Y3 + 130, 0.6, { kind: k }));
+    S.card(g, 230, Y3 + 340, 0.6, { kind: 'inauguration', rot: -0.08 });
+    S.card(g, 560, Y3 + 340, 0.6, { kind: 'planets', pose: { rot: 0.1, sx: 0.45, sy: 1, skew: 0.04 } });
+    S.card(g, 800, Y3 + 340, 0.6, { kind: 'back', pose: { rot: -0.05, sx: 0.15, sy: 1 } });
+    S.card(g, 1830, Y3 + 230, 1, { kind: 'royal' });
+    // ---- row 4: crown jewels
+    const Y4 = Y3 + 500;
+    g.fillStyle = C.bottle; g.fillRect(24, Y4, 900, 560);
+    T('W6 crownJewels at s 2.2, its own cushion (cushion: true)', 44, Y4 + 34, 21, 700, C.white);
+    S.crownJewels(g, 470, Y4 + 400, 2.2, { cushion: true });
+    const museumJ = () => { const m = POPW.museum(g, { portrait: true, shoes: false, shoeGlass: 0, plaqueText: { shoes: { title: '', line: '' } } }); S.jewelsInCase(g, m); return m; };
+    let mus; panel(944, Y4, 0.29, FULL, 'jewelsInCase in POPW.museum portrait|(shoes:false, shoeGlass:0, blank plaque)', () => { mus = museumJ(); });
+    panel(1290, Y4, 1, [330, 780, 380, 560], 'the case at scale 1 (crop)', () => museumJ());
+    panel(1690, Y4, 1, [330, 780, 380, 560], 'for reference: the same case with the shoes', () => POPW.museum(g, { portrait: true }));
+    window.ANCH = { form: S.form(document.createElement('canvas').getContext('2d'), 250, 1190, 0.93, { pose: 'standing' }), win: S.windowOpen(document.createElement('canvas').getContext('2d'), 'back', { open: 1 }), mus: mus.anchors.vitrines.find(v => v.item === 'shoes'),
+      card: S.card(document.createElement('canvas').getContext('2d'), 0, 0, 1, { kind: 'inauguration' }) };
+  } catch (e) { g.fillStyle = 'red'; g.font = '30px sans-serif'; g.fillText('ERR ' + e.message + ' ' + (e.stack || '').split('\n')[1], 40, 3100); console.log('ERR ' + e.message + ' ' + e.stack); }
   console.log(JSON.stringify(window.ANCH || {}));
   window.FRAME_READY = true;
 })();
