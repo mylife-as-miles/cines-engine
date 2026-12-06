@@ -3474,7 +3474,7 @@
 
   // ------------------------------------------------------------------ §9-11 (Look): fork, bell -> phone, plate under glass,
   // the appointment block, and the phone's notification
-  const NOTIF = { body: '#1B1820', screen: '#2E4256', glow: '#86CFEA', tape: '#D9783F', bar: '#B8B0A4' };   // glow: this notification only
+  const NOTIF = { body: '#1B1820', screen: '#26323F', glow: '#86CFEA', tape: '#D9783F', bar: '#B8B0A4' };   // glow: this notification only
   const lerpHex = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
   function devScale(g) { const m = g.getTransform(); return Math.max(1e-6, Math.hypot(m.a, m.b)); }
   // a soft glow: the path filled in the glow colour through a blur sized in local units (falls back to plain alpha)

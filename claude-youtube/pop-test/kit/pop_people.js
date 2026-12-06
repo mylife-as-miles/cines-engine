@@ -88,15 +88,16 @@
                   walks screen right; last shot only).
        scuff      0 | 1 | 2  the scuff's two drawings (ink at 60%), on any shoe state.
        holdF/holdB  a prop in that hand: 'stamp' 'pen' 'card' 'plate' 'teacup' 'teapot', 'phone' (lying on an open
-                    palm, drawn over the hand; Ep01 §12), or a function
+                    palm, drawn over the hand; Ep01 §12), 'hammer' (Ep01 §7), or a function
                   (g, {wrist, fist, angle, H, side}) drawn in page px. Keys may set q.cupTilt, q.potTilt,
                   q.spout (-1 = spout back toward the body).
        hatTilt    the guard's kepi tilt in degrees (0 straight; 4-6 "slightly crooked"; 9 knocked).
    Blazer fields (the guard's spec): top.badge (brass shield on his left breast) and top.radio (black two-way radio
        at the belt, short antenna); unset = not drawn. They are what make him read "security", not "doorman".
    Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip,
-       phone screen centre: a 'phone' hand whose key sets aX.glint, or holdF 'phone'), hatTop, view; extents (opts.extents
-       or a pose with extents: true: {hip, shoulder} = {y, x0, x1}, the silhouette's edges on those lines).
+       phone screen centre: a 'phone' hand whose key sets aX.glint, or holdF 'phone'; the hammer's striking face), hatTop,
+       view; extents (opts.extents or a pose with extents: true: {hip, shoulder} = {y, x0, x1}, the silhouette's edges on
+       those lines); carry, carryScale, carryFlip (a key with carry: 1; Ep01 §7).
    Poses (v2 versions below): turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
        wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
@@ -281,6 +282,50 @@
                                                      phone lying on it, 3 the hold. holdF 'phone' = that palm phone.
    New expressions (any Ep01 cast): strain / strainb (worried brows, the eye to the front / back corner, the tight
    wavy mouth), wince (one eye screwed shut, brows pinched, a pulled mouth).
+
+   ---- Ep01 full production, §7: the workers and the guard (Look, B + C) ------------------------------------------
+   CAST.worker_a (broad, walrus moustache, sky boiler suit, white cap) and CAST.worker_b (lanky, beard, mint boiler
+   suit, plum cap): editorial colours clear of terracotta, ochre, salmon, lavender, shoe yellow and Sam's navy. No
+   logos: top.pen false (no pocket pen), a plain cap in profile and front view (acc.cap), top.armShade (a front
+   sleeve's tone, so the near arm reads over a one-colour suit). At EP01.SAM_SCALE (.93) worker_a is 576 px to the
+   top of his head, worker_b 597; the guard is 274 to his kepi top. Not in POPP.ids / POPP.ep01. Exposures at 24 fps
+   (o = on 1s; every 1s sum even, parity-safe):
+   work_stand_v2   24, 24 (loop)             the workers' idle.
+   carry_v2        2 x 8 (a walk on 2s)      a column drum on the FAR shoulder, the far hand over it, the near arm
+                   swinging. stride .15 leg (44 px worker_a, 49 px worker_b per drawing at .93). info.carry = World's
+                   columnCarry origin (the top of the far shoulder; it bobs with the walk), carryScale its s (opts.carryK
+                   scales the drum against him), carryFlip true when facing -1. Draw POPW.columnCarry(g, carry.x,
+                   carry.y, carryScale, {flip: carryFlip}) BEFORE the figure.
+   drill_v2        6, 1o x 6, 12             kneels at a drill lying on the floor: the near hand on its grip, the far
+                   hand pressing on its top; 1-6 the rattle on 1s (pass World's drillT = t - .25 s, so his drawing i
+                   rattles with the drill's drawing i), 7 the hold. opts.aimF = the drill's grip, aimB = the top of its
+                   body (origin + (-14, -34) x its s). Without them he holds a drill drawn at s = 2.37 x his scale, its
+                   origin at (269 x scale x facing, -2 x scale) from his mark (the set's s-1 drill is smaller than his hand).
+   hammer_v2       6, 1o, 1o, 4 (loop, .5 s) cocked back, the swing (brush smear), the impact (sq), the rebound.
+                   holdF 'hammer'; info.propF = the striking face. The impact puts propF on opts.aimF; with no aim, at
+                   (280 x scale x facing, -500 x scale) from his mark = (+260, -465) at .93.
+   startled_v2     4, 2o, 2o, 2o, 4, 16      a jolt off the floor (arms flung out, fingers spread), the overshoot,
+                   the landing, a guilty hold. Pass holdF 'hammer' if he still has it.
+   shuffle_off_v2  2 x 8 (a walk on 2s)      small guilty steps, head down, hands low. stride .1 leg (30 / 33 px at .93).
+   usher_v2        4, 2o, 4, 2o (loop, .5 s) the guard's palms-out shoo: palms out, the shoo (1s) as one foot steps,
+                   palms out, the shoo as the other steps. stride .06 leg (5.1 px per drawing at .93): tiny steps.
+   usher_wobble_v2 2o, 2o, 4, 12             after usher_v2: he stops, the kepi tips 7, -5, 3, 0 degrees, hands
+                   behind his back, proud.
+   stamp_v2        6, 6, 1o, 1o, 6, 4, 16    0 eyes the card, 1 the stamp raised up in front, clear of his face,
+                   2 the smear (a brush trail in his sleeve's colour), 3 SLAM (sq), 4 pressed, 5 lift, 6 proud.
+                   info.propF = the stamp's face. Drawings 3-4 land it exactly on opts.aimF (any point 50-110 px in
+                   front and 105-150 px up at .93 is in reach); with no aim, at (88 x scale x facing, -129 x scale) from
+                   his mark = 82 px in front, 120 px up at .93 (from the guard mark (1240, 970) facing -1: (1158, 850)).
+                   The smear ends 9 px above the contact, the lift 27 px above.
+   New for any pose (old poses are unchanged):
+     aX.at 'aim' + opts.aimF / aimB (canvas points or World anchors {x, y}): the wrist goes there + aX.ao (hand sizes),
+         through this drawing's own air / sq / skew, so it lands exactly. aX.ap = the aim without opts (px at scale 1
+         from the mark, +x = facing, the same transform). Never past the arm's reach: it stops short (propF / handF
+         say where it got to). aX.h is used when neither is there.
+     aX.ra: an absolute hand angle (degrees in the figure's frame: 0 = forward, 90 = down, -90 = up), so a held
+         prop's working point sits a fixed offset from the wrist (the stamp: 1.27 hands straight down).
+     aX.at 'carry' (aX.co: a point on the drum in its own px, aX.wo: an offset in hand sizes; key carry: 1); smear
+         col: 'sleeve' | a colour (a brush trail in the sleeve's colour, for a gloved, long-sleeved arm).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1483,11 +1528,9 @@
   const PALM = (x, y, r, z, x2) => am(x, y, 'palm', -1, r, z || 'back', x2);
   V2.usher_v2 = { loop: true, follow: true, stride: .06, keys: [
     UG({ root: [0, -.958], lB: lg(-.06, 0, -6), lF: lg(.06, 0, 4), aF: PALM(.52, .28, -84, 'back', { splay: 1.2 }), aB: PALM(.42, .52, -80), fr: 2 }),   // palms out
-    UG({ root: [.02, -.95], lean: 8, bend: 3, head: { tilt: -4 }, lB: lg(0, -.05, 18), lF: lg(0, 0, 0), aF: PALM(.80, .14, -88, 'back', { splay: 1.4 }), aB: PALM(.70, .42, -86, 'back', { splay: 1.3 }),
-      smear: [{ limb: 'aF', from: [.52, .28], type: 'brush', n: 4 }], ones: 2 }),                                         // shoo (1s), the back foot steps
+    UG({ root: [.02, -.95], lean: 8, bend: 3, head: { tilt: -4 }, lB: lg(0, -.05, 18), lF: lg(0, 0, 0), aF: PALM(.80, .14, -88, 'back', { splay: 1.4 }), aB: PALM(.70, .42, -86, 'back', { splay: 1.3 }), ones: 2 }),   // shoo (1s), the back foot steps
     UG({ root: [0, -.958], lB: lg(.06, 0, 4), lF: lg(-.06, 0, -6), aF: PALM(.50, .30, -84, 'back', { splay: 1.2 }), aB: PALM(.40, .54, -80), fr: 2 }),
-    UG({ root: [.02, -.95], lean: 8, bend: 3, head: { tilt: -4 }, lB: lg(0, 0, 0), lF: lg(0, -.05, 18), aF: PALM(.80, .14, -88, 'back', { splay: 1.4 }), aB: PALM(.70, .42, -86, 'back', { splay: 1.3 }),
-      smear: [{ limb: 'aF', from: [.50, .30], type: 'brush', n: 4 }], ones: 2 })] };                                      // shoo, the front foot steps
+    UG({ root: [.02, -.95], lean: 8, bend: 3, head: { tilt: -4 }, lB: lg(0, 0, 0), lF: lg(0, -.05, 18), aF: PALM(.80, .14, -88, 'back', { splay: 1.4 }), aB: PALM(.70, .42, -86, 'back', { splay: 1.3 }), ones: 2 })] };   // shoo, the front foot steps
   V2.usher_wobble_v2 = { loop: false, follow: true, after: 'usher_v2', hero: 3, keys: [
     UG({ hatTilt: 7, root: [0, -.955], lB: lg(-.06, 0, -6), lF: lg(.06, 0, 4), aF: PALM(.44, .40, -70), aB: PALM(.32, .46, -70), ones: 2 }),   // stops: the kepi tips on
     UG({ hatTilt: -5, root: [0, -.96], lB: lg(-.06, 0, -8), lF: lg(.07, 0, 8), head: { tilt: -12 }, expr: 'deadpan', aF: am(-.06, .72, 'fist', 1, 10, 'back'), aB: am(-.16, .70, 'fist', 1, 0, 'back'), ones: 2 }),
@@ -1498,7 +1541,7 @@
     STP({ head: { tilt: -6 }, aF: am(.34, .46, 'grip', -1, 40, 'back'), fr: 3 }),                                       // eyes the card
     STP({ root: [-.01, -.985], lean: -14, bend: -5, tst: 1.05, head: { tilt: -18 }, aF: am(.46, -.86, 'grip', -1, 150, 'back'), fr: 3 }),   // raised, clear of the face
     STP({ lean: 6, bend: 2, head: { tilt: -10, dx: -.04 }, expr: 'deadpan', aF: { at: 'aim', ap: [88, -129], ao: [-.25, -1.7], s: 'grip', b: -1, ra: 80, z: 'back' },
-      smear: [{ limb: 'aF', from: [.46, -.86], via: [.86, -.36], type: 'brush', n: 5 }], ones: 1 }),                  // the smear
+      smear: [{ limb: 'aF', from: [.46, -.86], via: [.86, -.36], type: 'brush', n: 5, col: 'sleeve' }], ones: 1 }),                  // the smear
     STP({ root: [0, -.93], lean: 12, bend: 2, sq: [1.05, .95], head: { tilt: -8, dx: -.05 }, expr: 'deadpan', aF: { at: 'aim', ap: [88, -129], ao: [0, -1.27], s: 'grip', b: -1, ra: 90, z: 'back' }, ones: 1 }),   // SLAM (1s)
     STP({ root: [0, -.945], lean: 10, bend: 1, head: { tilt: -8, dx: -.05 }, expr: 'deadpan', aF: { at: 'aim', ap: [88, -129], ao: [0, -1.27], s: 'grip', b: -1, ra: 90, z: 'back' }, fr: 3 }),   // pressed
     STP({ lean: 2, head: { tilt: -16, dx: -.03 }, expr: 'proud', aF: { at: 'aim', ap: [88, -129], ao: [-.12, -1.95], s: 'grip', b: -1, ra: 84, z: 'back' }, fr: 2 }),   // lift
@@ -3206,7 +3249,7 @@
     const t = top.type, sleeveCol = t === 'vest' ? top.shirt : (top.armShade && !back ? top.armShade : top.color);   // Ep01 §7: armShade = a front sleeve's tone
     const fa = !back;
     const full = ['puffer', 'hoodie', 'jumper', 'cardigan', 'track'].includes(t);
-    if (sm && sm.type === 'brush') { P.set(part, back, fa); if (!P.skip) drawBrushTrail(P, ch, S, k, sm, full ? sleeveCol : ch.skin, ch.hand * .8); }
+    if (sm && sm.type === 'brush') { P.set(part, back, fa); if (!P.skip) drawBrushTrail(P, ch, S, k, sm, sm.col === 'sleeve' ? sleeveCol : sm.col || (full ? sleeveCol : ch.skin), ch.hand * .8); }   // Ep01: sm.col 'sleeve' | a colour
     else if (sm && sm.type !== 'multi' && sm.type !== 'stretch') { P.set(part, back, fa); if (!P.skip) drawLimbSmear(P, g, ch, S, k, sm, full ? sleeveCol : ch.skin, ch.hand * .7); }
     else if (sm && sm.type === 'stretch' && sm.lines !== false) { P.set(part, back, fa); if (!P.skip) smearLines(P, ch, S, k, sm); }
     // held things behind the hand (holding applies to the back hand)

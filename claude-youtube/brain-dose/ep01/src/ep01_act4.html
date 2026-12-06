@@ -73,7 +73,7 @@ const SHOTS = [
   { id: 'B2', t0: q12(B.oneExp - 0.08), what: 'expected slack gain, 1-10 ratings: TIME 8.2, MONEY 7.0, midpoint 5.5' },
   { id: 'B3', t0: q12(B.today - 0.08), what: 'the calendars again: obligations land on TODAY only' },
   { id: 'C1', t0: q12((B.end13 + B.s14) / 2), what: 'the cloud medium: the lap stack grows, each item on its word; the pour' },
-  { id: 'C1b', t0: B.freeze, what: 'Future Sam close (2.2x): frozen mid-pour, he looks into camera, deadpan, 1.5 s; one clink' },
+  { id: 'C1b', t0: B.freeze, what: 'Future Sam close (2.2x): frozen mid-pour, he looks into camera, deadpan, under "considering he hasn\'t arrived yet"; one clink' },
   { id: 'C2', t0: B.flip, what: 'the NEXT MONTH page flips toward camera, filling the frame' },
   { id: 'D1', t0: q12(B.s15), what: 'TODAY: the page fills with chore blocks' },
   { id: 'D2', t0: 0, what: 'the merge: the cloud sinks, Future Sam slides into Sam, the stack falls into his arms' },
@@ -104,27 +104,10 @@ function dropIn(g, t, t0, x, y, draw, o) {
   const k = (o && o.k) || 1, [dy, sx, sy] = d < DROP.length ? DROP[d] : [0, 1, 1];
   g.save(); g.translate(x, y + dy * k); g.scale(sx, sy); draw(g); g.restore(); return true;
 }
-function glow(g, x, y, r, a) {
-  const gr = g.createRadialGradient(x, y, 0, x, y, r);
-  gr.addColorStop(0, 'rgba(134,207,234,' + a + ')'); gr.addColorStop(1, 'rgba(134,207,234,0)');
-  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-}
 
-// ------------------------------------------------------------------ the phone (staging until World's shared POPW.phone notif lands)
-// dark slate screen; the notification: a white card with the moving-box pictogram (cream, burnt tape), a soft cyan halo
-function phoneScreen(notif) {
-  return (g, w, h) => {
-    g.fillStyle = '#26323F'; g.fillRect(0, 0, w, h);
-    if (!notif) return;
-    const y = 7;
-    g.fillStyle = 'rgba(134,207,234,.55)'; g.beginPath(); g.roundRect(1.5, y - 2, w - 3, 25, 6); g.fill();
-    g.fillStyle = BT.white; g.beginPath(); g.roundRect(3.5, y, w - 7, 21, 5); g.fill();
-    g.fillStyle = BT.cream; g.strokeStyle = INK; g.lineWidth = 0.7; g.beginPath(); g.rect(7, y + 5, 11, 11); g.fill(); g.stroke();
-    g.fillStyle = BT.burnt; g.fillRect(11.4, y + 5, 2.2, 11);
-    g.fillStyle = 'rgba(27,24,32,.22)'; g.beginPath(); g.roundRect(21, y + 6, 12, 3, 1.5); g.fill(); g.beginPath(); g.roundRect(21, y + 12, 9, 3, 1.5); g.fill();
-  };
-}
-const phoneIn = (g, x, y, s, rot, notif) => POPW.phone(g, x, y, s, { rot: rot || 0, screen: phoneScreen(notif) });
+// ------------------------------------------------------------------ the phone: World's shared notification phone (the same call as act 3's last shot)
+// notif u 1 = the card in place (u 0 = the dark screen, no card); bloom = the wide #86CFEA glow (.42 at A1); the halo breathes on t
+const phoneIn = (g, x, y, s, rot, notif, t, bloom) => POPW.phone(g, x, y, s, { notif: { u: notif ? 1 : 0 }, rot: rot || 0, t: fl12(t), bloom });
 
 // ------------------------------------------------------------------ A1: the phone close
 const A1 = { x: 960, y: 650, s: 5 };
@@ -140,8 +123,7 @@ const BUZZ = [[-7, -1.5], [7, 1.5], [-5, -1], [3, 0.5]];
 function shotA1(t, g) {
   fill(g, SLATE);
   const c = cardPop(t), bd = dr(t, q12(B.asks)), bz = bd >= 0 && bd < BUZZ.length ? BUZZ[bd] : [0, 0];
-  glow(g, A1.x, A1.y - 160, 520, c && c.d >= 2 ? 0.28 : 0.42);
-  phoneIn(g, A1.x + bz[0], A1.y, A1.s, bz[1] * Math.PI / 180, !c || c.d < 1);
+  phoneIn(g, A1.x + bz[0], A1.y, A1.s, bz[1] * Math.PI / 180, !c || c.d < 1, t, c && c.d >= 2 ? 0.28 : 0.42);
   if (c) POPW.movingCard(g, c.x, c.y, c.s, { when: 'today', rot: c.rot });
 }
 

@@ -2353,6 +2353,17 @@
    },
    "check_W4_db": 0.0
   },
-  "new_peak_dbfs": -2.65
+  "new_peak_dbfs": -2.65,
+  "whisper": {
+   "word_errors": 5,
+   "words": 936,
+   "ops": [
+    "jacqueline->jaclyn",
+    "+some",
+    "someday->day",
+    "+thank",
+    "+you"
+   ]
+  }
  }
 }

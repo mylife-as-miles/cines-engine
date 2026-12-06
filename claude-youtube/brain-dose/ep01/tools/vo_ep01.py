@@ -316,7 +316,8 @@ EP_HOLD = {              # after this line: (gap, why). The script's holds, and 
     'P10_2': (1.20, 'the second bar lands (2 months, 6%) with the café bell'),
     'P11_4': (1.50, 'the calendar unfolds into a blank future month; the bell becomes a phone notification'),
     'P12_4': (1.50, 'Future Sam on his cloud: the tea, the signing'),
-    'P14_3': (1.80, 'script hold: Future Sam freezes and looks to camera once, 1.5 s, the teacup clink; the page flips to today'),
+    'P14_3': (1.50, 'script hold: Future Sam freezes and looks to camera once, 1.5 s of silence (the music stops on the cut to '
+                    'the closer framing), one teacup clink at its end; the page flips to today'),
     'P15_2': (2.00, 'the calendar fills, the two Sams merge, the grid becomes the museum floor plan; the opening theme returns quieter'),
     'P16_3': (1.20, 'track past the tiny guard, dwarfed by the hall'),
     'P17_3': (2.00, 'hold on the pristine shoes; match cut to the bedroom'),
@@ -694,6 +695,19 @@ def cmd_episode():
     for s0, seg in pieces:
         q = np.clip(np.round(seg * 2 ** 23), -2 ** 23, 2 ** 23 - 1).astype(np.int64)
         y[s0:s0 + len(seg)] = (q << 8).astype(np.int32)
+    carried = None
+    if 'keep-whisper' in sys.argv[2:]:
+        # only the silences changed: the speech must be the same samples in the same order as in the vo.wav Whisper
+        # last heard, and then that word check carries over instead of a second full CPU transcription
+        old, _ = sf.read(os.path.join(VO, 'vo.wav'), dtype='int32')
+        prev_w = json.load(open(os.path.join(VO, 'lines.json'))).get('episode', {}).get('whisper')
+        assert prev_w, 'no Whisper result on the previous vo.wav to carry over'
+        assert np.array_equal(old[old != 0], y[y != 0]), 'the speech changed, not just the silences: run Whisper again'
+        carried = dict(prev_w, carried_over={
+            'from_seconds': round(len(old) / SR, 3), 'from_md5_int32': hashlib.md5(old.tobytes()).hexdigest(),
+            'why': 'only the digital silence between lines changed (every non-zero sample identical and in the same order), '
+                   'so the full-file Whisper check on the previous vo.wav stands for this one'})
+        del old
     sf.write(os.path.join(VO, 'vo.wav'), y, SR, subtype='PCM_24')
     back, _ = sf.read(os.path.join(VO, 'vo.wav'), dtype='int32')
     same = bool(np.array_equal(back[:len(pil)], pil))
@@ -726,10 +740,15 @@ def cmd_episode():
         w = next(x for x in words_all if x['para'] == para)
         print(f'  {para}: first word "{w["w"]}" at {w["t0"]:.3f} s ({int(w["t0"] // 60)}:{w["t0"] % 60:05.2f})')
     for h in holds: print('  hold after', h['after'], h['word'], h['gap_s'], 's', h['why'] or '')
+    if carried:
+        out['episode']['whisper'] = carried
+        json.dump(out, open(os.path.join(VO, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
+        print('whisper on vo.wav (carried over, speech identical):', carried['word_errors'], 'of', carried['words'], carried['ops'], flush=True)
+        return
     r = vo.transcribe(vo.load(os.path.join(VO, 'vo.wav'), 16000))
     ref_w = [w for l in script['lines'] for w in norm_words(l['text'])]
     errs, ops = vo.word_errors(ref_w, norm_words(r['text']))
-    out['episode']['whisper'] = {'word_errors': errs, 'words': len(ref_w), 'ops': ops}
+    out['episode']['whisper'] = {'word_errors': errs, 'words': len(ref_w), 'ops': ops, 'text': r['text'].strip()}
     json.dump(out, open(os.path.join(VO, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
     print('whisper on vo.wav:', errs, 'of', len(ref_w), ops, flush=True)
 

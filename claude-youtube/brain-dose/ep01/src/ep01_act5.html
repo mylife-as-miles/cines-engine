@@ -59,8 +59,9 @@ B.cutG = B.snap + 8 / 24;                      // cut on the snap to the 07:05 m
 B.look = q12(B.tuesday + 0.25);
 B.walkIn = q12(B.nothing + 0.1);
 B.reach = q12(B.weather);
-B.lid0 = q12(B.weather + 0.75), B.lidN = 6;
+B.lid0 = q12(w0(18, 'unremarkable')), B.lidN = 6;   // a beat with the hand on the lid, then it opens on "unremarkable"
 B.peer = q12(B.somewhere + 0.3);
+B.lean = q12(w0(18, 'to be'));                     // he leans in a touch closer (no hold over ~2 s before the insert)
 B.insH = q12(B.yellow - 0.17);                 // G2: the hand closes on the pair on "still there"
 B.touch = q12(B.stillThere);
 B.lift = q12(Math.max(B.end18, B.touch + 0.75));   // the pair comes up as the sentence ends (main: the action starts under the line)
@@ -222,9 +223,9 @@ function samG(t) {   // -> figure opts (x, y, pose ...) in master set px
   }
   if (t < B.lift) {   // the hand on the lid; it opens; he looks in
     const L = lidAt(t), hi = Math.round(L * (HAND_LID.length - 1)), h = HAND_LID[hi];
-    const peer = t >= B.peer;
+    const peer = t >= B.peer, lean = t >= B.lean;
     return Object.assign(base, { x: REACH_X, facing: -1, pose: 'reach_shoes', drawing: 2, shoes: 'socks',
-      mod: { aF: { h: peer ? [0.62, 0.62] : h, s: peer ? 'relax' : 'grip' }, expr: peer ? 'calm' : 'calm', head: { tilt: peer ? 22 : 18 } } });
+      mod: { aF: { h: lean ? [0.7, 0.52] : peer ? [0.62, 0.62] : h, s: peer ? 'relax' : 'grip' }, expr: 'calm', head: { tilt: lean ? 26 : peer ? 22 : 18 } } });
   }
   if (t < B.carry) return Object.assign(base, { x: REACH_X - 60, facing: -1, pose: 'lift_pair', drawing: 0, shoes: 'socks', carry: true });
   if (t < B.sit) {   // turns, carries the pair to the bench

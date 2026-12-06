@@ -1,7 +1,6 @@
 {
- "about": "Brain Dose Ep01 pilot (00:00-00:45): the museum's chamber music and the wardrobe's quieter continuation. Lyria 3.5 via tools/lyria_ep01.py (pop-test/tools/lyria.py with this folder's paths). The pilot may use 3 requests at most, from the episode's budget of about 8; audio/score/requests.json counts every request sent, kept or not.",
- "budget_requests": 3,
- "episode_budget_requests": 8,
+ "about": "Brain Dose Ep01, the whole episode. E1 (the museum) and E2 (the wardrobe) are the pilot's; R1-R5 are the episode's new takes and R6 is held back for one retake. Lyria 3.5 via tools/lyria_ep01.py (pop-test/tools/lyria.py with this folder's paths). The author authorised 6 requests for the episode on top of the pilot's 2; audio/score/requests.json counts every request sent, kept or not, so budget_requests = 2 + 6. R6 is a retake only, for one of R1-R5 failing its check; if more than one fails, stop and report: there is no further request without the author's say-so. Prompt rules as E1/E2: no artist, composer, song, film or brand names; no vocals.",
+ "budget_requests": 8,
  "takes": [
   {
    "id": "E1",
@@ -14,6 +13,60 @@
    "role": "wardrobe",
    "model": "lyria-3.5",
    "prompt": "Instrumental. A quieter, warmer continuation of a stately Baroque-style chamber minuet, for an intimate, gently comic scene at a man's bedroom wardrobe: the same key of D major and the same 76 BPM in 3/4, now pared down to a solo cello playing a tender, slightly wistful melody over a soft felt piano and light pizzicato violin. Low, even dynamics and lots of space, so a calm spoken narration sits clearly on top: no lead line in the voice's register, no build, no crescendo, no drop, no percussion. Warm, close, intimate production in a small room. It starts softly on the downbeat with no intro, keeps one gentle feel for about fifty seconds, and ends with a quiet final chord that rings out. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "R1",
+   "role": "dinner",
+   "model": "lyria-3.5",
+   "use": "sections 3-4 (0:47.7-1:35.7): the two dinners, playing on through both 1.5 s holds",
+   "prompt": "Instrumental. Warm, lightly comic chamber pop for an ordinary weeknight dinner with a friend in a deadpan animated essay: a soft felt piano, pizzicato strings, an upright bass and a mellow clarinet playing short, friendly phrases. 92 BPM in 4/4, in F major. Homely, easy and a touch playful, quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one easy feel for about a minute, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "R2",
+   "role": "inquiry",
+   "model": "lyria-3.5",
+   "use": "sections 5-6 (the study, the specialness spiral with a plucked note on each landing); reused under section 10 (the results) and section 13 (resource slack)",
+   "prompt": "Instrumental. A restrained, curious plucked rhythm for the explanation scenes of a deadpan animated essay about a psychology study: pizzicato strings, a harp and a soft marimba playing a quiet circling figure that keeps stepping upward, like a staircase turning back on itself. 100 BPM in 4/4, in D minor. Sparse for the first twenty seconds, just the plucked figure, then a pizzicato cello and a light bass join. Even, low dynamics and plenty of space so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close, clean recording. It starts at once on the downbeat with no intro, keeps one steady feel for about ninety seconds, and ends cleanly on a single plucked note. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "R3",
+   "role": "cafe",
+   "model": "lyria-3.5",
+   "use": "from the museum-to-café morph (2:55.9) through section 9 in the café, low inside the café ambience as if from the café's own small speakers; back under section 11's calendar (4:11-4:36)",
+   "prompt": "Instrumental. Soft, easygoing background music for a cosy neighbourhood café, as if playing quietly from the café's own small speakers: a nylon-string guitar picking gentle chords, an upright bass and very soft brushed drums, with a light vibraphone now and then. 96 BPM in 4/4, in G major. Relaxed, warm and unobtrusive, low and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no accordion. A simple, intimate small-room recording. It starts at once on the downbeat with no intro, keeps one relaxed feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "R4",
+   "role": "cloud",
+   "model": "lyria-3.5",
+   "use": "Future Sam on his lavender cloud: section 12 from the cloud (4:54.8) and section 14, stopped dead on the cut to the deadpan look to camera",
+   "prompt": "Instrumental. Serene, smug, gently comic easy-listening music for a daydream: a man lounging on a lavender cloud, sipping tea, certain he has all the time in the world. Harp, celesta, vibraphone and a soft, warm pad, floating and a little self-satisfied. 72 BPM in 4/4, in B-flat major. Low and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A smooth, airy studio recording. It starts at once on the downbeat with no intro, keeps one dreamy feel for about a minute, and ends on a soft chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "R5",
+   "role": "hall",
+   "model": "lyria-3.5",
+   "use": "sections 16-17: the museum returns; E1 in the hall thins into this sparse minuet; it ends on its open chord on the hold after \"counted.\"",
+   "prompt": "Instrumental. A pared-down, sparse version of a stately Baroque-style chamber minuet heard in a vast, nearly empty museum hall: a solo harpsichord and a single violin playing short fragments of the minuet with long rests between the phrases. 76 BPM in 3/4, in G major. Quiet, poised and a little hollow, reflective but not sad: no swelling strings, no build, no crescendo, no drop, no percussion. A natural, spacious hall sound with a long, soft reverb tail. It starts at once on the downbeat with no intro, keeps this sparse feel for about a minute, and ends on a soft, open final chord that rings out into the hall. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "R6",
+   "role": "reserve",
+   "use": "held back: one retake of whichever of R1-R5 fails its check (vocals, wrong feel, an intro or a swell, a French cliché). No prompt until then."
   }
- ]
+ ],
+ "reuse": {
+  "E1": [
+   "section 7 (2:28): one pompous phrase as the wing goes up, cut dead by the drill",
+   "section 15 (6:11): the quieter opening theme, low-passed and distant under the calendar turning into the floor plan",
+   "section 16 (6:24): back at museum level in a long hall reverb, thinning into R5"
+  ],
+  "E2": [
+   "section 19: its final chord (the box-snap chord) as the one soft closing note under the street ambience"
+  ],
+  "none": [
+   "section 12's chores (busy foley only)",
+   "section 18 and the lacing (laces, box, room tone)"
+  ]
+ }
 }
