@@ -11,25 +11,36 @@
         tilts over it as it shrinks onto an overhead dinner table (World corkToTable, bleed)
     2B  the plain dinner from above; the friend (Characters A) arrives, taps, pushes peas, looks up; the bottle glints
     2C  "Would you open it...": the table divides like a cell into two halves: OPEN TONIGHT (cork out, pour) / SAVE IT
-        (the bottle hops onto a side table); IMAGINED SCENARIO; held >= 1.5 s with the dinner still moving
+        (the bottle hops onto a little round side table: rim and cast shadow); IMAGINED SCENARIO; through Sound's 1.5 s
+        hold the cards swing on their strings (a pendulum, counter-phase) with the dinner still moving
     2D  "Now imagine you saved it": the SAVE IT half takes the frame; "Another dinner comes along": the bottle hops back
         to its spot and the table becomes the nicer dinner around it (the match: the bottle never moves)
     2E  "Same bottle": push in; a sliver of velvet appears under it; a faded SAVE IT card swings in (the first decision,
         kept explicit as imagined); the friend glances at the bottle
-    2F  "Are you more inclined...": divides again: OPEN TONIGHT (clinks) / SAVE IT (the cushion plumps up); held 1.5 s
-    2G  the two halves fold over like the 00:18 panels into PRIOR PASS / NO PRIOR PASS (BDR.conditions, [1, 2])
+    2F  "Are you more inclined...": divides again: OPEN TONIGHT (clinks) / SAVE IT (the cushion plumps up); the 1.5 s
+        hold swings the cards again
+    2G  the two halves fold over like the 00:18 panels into the study (BDR.conditions), one build per clause: the divider
+        ("experiment"), the source [1, 2] on the names (screen-fixed, it stays whole through the push), a ripple hop
+        ("actual study"), PRIOR PASS + the passed bottle, crossed ("one group imagined deciding"), its arrow, NO PRIOR
+        PASS + the empty slot ("comparison group ... earlier decision"), the later bottle in both halves ("presented"),
+        SAME LATER OCCASION ("another opportunity"), the PRIOR PASS group hops ("the people who had imagined"), the
+        caption ("were more inclined": 3.5 s whole before the push); §6: push in, the X re-strikes ("deciding not to
+        use"), the cushion ("more special"), a glint ("saving it for later")
     2H  push into the PRIOR PASS bottle; a velvet cushion slides under it; the cushion swells into a spiral staircase
         (BDR.loop: SAVE IT / FEELS MORE SPECIAL / FEWER OCCASIONS FEEL RIGHT / SAVE IT AGAIN, then it keeps climbing);
         push in on the bottle on its cushion
-    2I  MATCH CUT cushion to cushion: Sam's shoes in the museum wing; four dry phrases; workers build the wing in the
-        gaps (setting out, columns, pediment); the guard ushers them out and stamps a tiny wedding invitation NOT TODAY;
+    2I  MATCH CUT cushion to cushion: Sam's shoes in the museum wing; the two workers carry column drums in on the pull
+        back; one gag per 1.5 s gap: stage 1 + worker A's drill, stage 2 + worker B's hammer, stage 3 (and the lectern)
+        + both jump; "Not even the price": the guard shoos them off; the 3.6 s after it is the clean final gag: a tiny
+        wedding invitation flutters onto the lectern and he stamps it NOT TODAY, held;
         §8: he wheels in the cake trolley (in front of the empty display plinth); it stops and the cake hops up onto
         the plinth on "fragile"; the trolley rolls away; the glass dome comes down from above while he reaches up on
         tiptoe (he "tries": the plinth is his height); hat on "meaningful"; the icing sags under the glass
     2J  the wing sags into the salmon café (World museumToCafe, 18 drawings) as the guard walks off; a voucher (World)
         comes to camera; it divides into two identical vouchers stamped 3 WEEKS / 2 MONTHS (Act 3 opens on this frame)
-  Stand-ins (EP.standin) until the kit pieces land: the workers (Characters B), the lectern at the guard's stamp height
-  (World), the guard's place_v2 (Characters D). render_ep.js refuses a delivery part that drew one.
+  Type never crosses a frame edge: BDR.setEdge(32) fades a word out before an edge reaches it (pushes, the match cut).
+  Stand-ins (EP.standin) until the kit pieces land: the guard's place_v2 (Characters D; trolley_v2 too, his v1 trolley
+  pose meanwhile). render_ep.js refuses a delivery part that drew one.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -45,6 +56,7 @@
 const ACT_N = 2;
 const A = EP.act(ACT_N), { fl12, fl24, q12, q24, c12, clamp, lerp, smooth, easeOut, easeIn, say } = EP;
 POPW.setPalette('editorial');
+BDR.setEdge(32);   // never a partial word: type fades out before a frame edge reaches it (pushes, slides, the match cut)
 const BT = BDR.T, W = 1920, H = 1080, S = EP.S;
 const w0 = (n, p, k) => say(n, p, k).t0, w1 = (n, p, k) => say(n, p, k).t1;
 const D12 = t => Math.floor(t * 12 + 1e-6);
@@ -68,6 +80,7 @@ T.glint = q12(w0(3, 'enjoy'));                       // the bottle glints
 T.split1 = q12(w0(3, 'Would'));                      // the table divides (6 drawings)
 T.L1 = q12(w0(3, 'open'));                           // OPEN TONIGHT
 T.R1 = q12(w0(3, 'save'));                           // SAVE IT
+T.hold1 = q12(w1(3, 'better'));                      // Sound's 1.5 s hold: the cards swing on their strings through it
 T.out1 = q12(w1(3, 'better') + 1.5);                 // hold 1.5 s, then the cards go up on their strings
 T.clink1 = q12(w1(3, 'better') + 0.25);              // in the hold: the friend toasts us (OPEN TONIGHT half; td_clink, 1s pair at +8 f)
 // §4 01:10 "Now imagine you saved it. Another dinner comes along. ..."
@@ -83,17 +96,33 @@ T.split2 = q12(w0(4, 'Are'));                        // pull back, divide again
 T.L2 = q12(w0(4, 'open'));
 T.R2 = q12(w0(4, 'feel'));
 T.plump = q12(w0(4, 'special'));                     // the saved bottle's cushion plumps up
+T.hold2 = q12(w1(4, 'special'));                     // the second 1.5 s hold: the same swing
 T.out2 = q12(w1(4, 'special') + 1.5);
 T.clink2 = q12(w1(4, 'special') + 0.25);             // in the hold: the friend's clink (OPEN TONIGHT half)
 T.clinks = [T.clink1 + 8 / 24, T.clink2 + 8 / 24];     // the clinks land on td_clink drawing 2
 // §5 01:30 the study: the halves fold over into the two conditions
 T.fold = T.out2 + 3 / 12;                            // 10 drawings
 T.foldEnd = T.fold + 10 / 12;
-const C5 = {   // BDR.conditions cues, relative to T.fold
-  split: 0, left: T.foldEnd - T.fold, right: T.foldEnd + 2 / 12 - T.fold,
-  source: q12(w0(5, 'Jacqueline')) - T.fold, earlier: q12(w0(5, 'deciding')) - T.fold, earlierR: q12(w0(5, 'comparison')) - T.fold,
-  later: q12(w0(5, 'another')) - T.fold, same: q12(w1(5, 'opportunity') + 0.2) - T.fold, caption: q12(w0(5, 'were more inclined')) - T.fold,
+// one visible build per clause (BDR.conditions cues, relative to T.fold); nothing is held much past 3 s without a beat
+const C5abs = {
+  split: q12(w0(5, 'experiment')),                   // the divider wipes down between the two groups
+  source: q12(w0(5, 'Jacqueline')),                  // the source card on the researchers' names
+  wave: q12(w0(5, 'actual study')),                  // the people hop in a ripple (the study's participants)
+  left: q12(w0(5, 'one group')),                     // PRIOR PASS ...
+  earlier: q12(w0(5, 'imagined')),                   // ... the passed bottle (outline) ...
+  cross: q12(w0(5, 'deciding')),                     // ... crossed out (one stroke, then the other)
+  arrow: q12(w0(5, 'previous occasion')),            // earlier -> later
+  right: q12(w0(5, 'comparison')),                   // NO PRIOR PASS ...
+  earlierR: q12(w0(5, 'earlier decision')),          // ... an empty slot, and its arrow
+  later: q12(w0(5, 'presented')),                    // the identical bottle drops into both halves ...
+  same: q12(w0(5, 'another')),                       // ... SAME LATER OCCASION across both groups
+  hop: q12(w0(5, 'people who had')),                 // the PRIOR PASS group hops: "the people who had imagined passing it up"
+  caption: q12(w0(5, 'were more inclined')),         // the caption (fully in frame >= 3 s before the push)
+  pulse: [q12(w0(6, 'deciding not to use'))],        // §6: the X re-strikes on "deciding not to use something"
 };
+C5abs.arrowR = C5abs.earlierR + 2 / 12;
+const C5 = {}; for (const k in C5abs) C5[k] = Array.isArray(C5abs[k]) ? C5abs[k].map(x => x - T.fold) : C5abs[k] - T.fold;
+T.sparkle6 = q12(w0(6, 'saving it'));                // the bottle on its cushion glints: "when we're saving it for later"
 // §6 01:58 the specialness spiral
 T.push6 = q12(w0(6, 'Across'));                      // push into the PRIOR PASS bottle (12 drawings)
 T.cushion6 = q12(w0(6, 'more special'));             // a velvet cushion slides under it
@@ -107,16 +136,21 @@ const C6 = {   // BDR.loop cues, relative to T.spiral
 T.cut7 = EP.even(Math.round(((w1(6, 'continues') + w0(7, 'Nothing')) / 2) * 24)) / 24;   // MATCH CUT, mid-silence
 T.push6b = T.cut7 - 1.0;                             // the stair stops; push in on the bottle on its cushion (ease in)
 // §7 02:22 "Nothing about Sam's shoes has changed. Not the material. Not the stitching. Not even the price."
+// Sound's holds: 1.5 s between the four dry phrases, 3.6 s after "price.". One wing gag per gap, in order, unhurried;
+// the 3.6 s is the clean final gag (the invitation, NOT TODAY, held).
 T.pull7 = q12(w0(7, 'Nothing'));                     // pull back to the whole wing (ease out) ...
-T.pull7b = q12(w0(7, 'changed'));
-T.s1 = q12(w1(7, 'changed') + 0.35);                 // stage 1: setting out, stylobate, scaffold, drill
-T.drill = T.s1 + 6 / 12;                             // the drill rattles (1s, 6 frames)
-T.s2 = q12(w1(7, 'material') + 0.25);                // stage 2: columns
-T.hammer = T.s2 + 4 / 12;
-T.s3 = q12(w1(7, 'stitching') + 0.25);               // stage 3: pediment, rope
-T.usher = q12(w1(7, 'price') + 0.15);                // the guard ushers the workers out (2 cycles)
-T.invIn = T.usher + 12 / 12;                         // a tiny wedding invitation flutters onto the lectern (6 drawings)
-T.stamp7 = T.invIn + 8 / 12;                         // guard: stamp
+T.pull7b = q12(w0(7, 'changed'));                    // ... as the two workers carry column drums in (Characters B carry_v2)
+T.s1 = q12(w1(7, 'changed') + 0.35);                 // gap 1: stage 1 pops (setting out, stylobate, scaffold); worker A
+T.drill = T.s1;                                      //   kneels at his drill (drill_v2): a 1s rattle
+T.s2 = q12(w1(7, 'material') + 0.25);                // gap 2: the columns pop; worker B hammers the new scaffold (2 blows)
+T.hammer = T.s2 + 2 / 12;
+T.s3 = q12(w1(7, 'stitching') + 0.25);               // gap 3: the pediment lands (and the lectern): both workers jump
+T.usher = q12(w0(7, 'Not even'));                    // "Not even the price": the guard shoos them (usher_v2, 2 loops) ...
+T.shuffle = T.usher + 4 / 12;                        // ... and they shuffle off, heads down (shuffle_off_v2)
+T.wobble = T.usher + 24 / 24;                        // the 3.6 s: he stops, proud (usher_wobble_v2) ...
+T.invIn = T.wobble + 4 / 12;                         // ... a tiny wedding invitation flutters down onto the lectern (6 drawings) ...
+T.invLand = T.invIn + 6 / 12;
+T.stamp7 = T.invLand + 2 / 12;                       // ... he stamps it NOT TODAY (stamp_v2) and holds, proud, to "There"
 // §8 02:36 the cake, then the café
 T.walkOff = q12(w0(8, 'There'));                     // he walks off right ...
 T.trolley = q12(w0(8, 'save something'));            // ... and wheels a cake trolley in
@@ -223,18 +257,42 @@ function halfOpts(side, t, k, round) {
   if (side === 1 && round === 2) o.cushion = 0.2 + 0.8 * ramp(t, T.plump, 4, easeOut);
   return o;
 }
+// the cards' sway (BDR's default, counter-phase) and, through Sound's 1.5 s hold, a pendulum from the string's anchor
+function holdSway(t, t0, phase, hold) {
+  if (t < hold) return (Math.floor(D12(t - t0) / 8) % 2 ? 1 : -1) * (phase ? -1 : 1) * 1.2 * Math.PI / 180;
+  const d = dk(t, hold), amp = 2.6 * Math.min(1, (d + 2) / 4);
+  return (phase ? -1 : 1) * amp * Math.sin(2 * Math.PI * (d + 1) / 12) * Math.PI / 180;
+}
+// note 5: the side table, from above: World draws a cream disc (r 58) under the 'aside' bottle; round it a wooden rim and
+// a soft cast shadow so it reads as a little round table (and stays while the bottle is in the air). at = the dinner's
+// {x, y, s}; own: also its top (when World is not drawing the disc); pop: a 2-drawing pop as it arrives
+const SIDE = { x: 372, y: -262, r: 58, rim: 76 };
+function sideTable(g, at, own, pop) {
+  const k = at.s * (pop || 1), x = at.x + SIDE.x * at.s, y = at.y + SIDE.y * at.s, lw = lwOf(at.s), ink = POPW.C.black;
+  g.save();
+  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.arc(x, y, SIDE.rim * k, 0, Math.PI * 2, true); g.clip();   // the shadow, outside the table only
+  g.globalAlpha = 0.22; g.fillStyle = BT.ink; g.beginPath(); g.arc(x + 12 * k, y + 16 * k, (SIDE.rim + 4) * k, 0, Math.PI * 2); g.fill(); g.restore();
+  g.fillStyle = '#9C6B3F'; g.beginPath(); g.arc(x, y, SIDE.rim * k, 0, Math.PI * 2);                       // the rim (wood)
+  if (!own) g.arc(x, y, SIDE.r * k + lw / 2, 0, Math.PI * 2, true);                                            // (round World's disc)
+  g.fill('evenodd');
+  g.strokeStyle = ink; g.lineWidth = lw; g.beginPath(); g.arc(x, y, SIDE.rim * k, 0, Math.PI * 2); g.stroke();
+  g.globalAlpha = 0.35; g.lineWidth = lw * 0.6; g.beginPath(); g.arc(x, y, (SIDE.rim - 8) * k, -2.4, -0.9); g.stroke(); g.globalAlpha = 1;   // a sheen on the rim
+  if (own) { g.fillStyle = POPW.col('cream'); g.beginPath(); g.arc(x, y, SIDE.r * k, 0, Math.PI * 2); g.fill(); g.lineWidth = lw; g.stroke(); }
+  g.restore();
+}
 function drawChoice(t, g, round) {
-  const t0 = round === 1 ? T.split1 : T.split2, k = ramp(t, t0, 6);
+  const t0 = round === 1 ? T.split1 : T.split2, k = ramp(t, t0, 6), hold = round === 1 ? T.hold1 : T.hold2;
   const cues = round === 1
     ? { split: 6 / 12, left: T.L1 - t0, right: T.R1 - t0, tag: T.R1 - t0, out: T.out1 - t0 }
     : { split: 6 / 12, left: T.L2 - t0, right: T.R2 - t0, tag: T.R2 - t0, out: T.out2 - t0 };
-  BDR.choice(g, null, { t: t - t0, cues, tag: false, bg: false, line: BT.white,
+  BDR.choice(g, null, { t: t - t0, cues, tag: false, bg: false, line: BT.white, sway: (tt, ph) => holdSway(tt + t0, t0, ph, hold),
     scene(gg, side) {   // the mitosis: one table at DIN becomes the two halves; each copy clipped to its side of the seam
       const i = side === 'left' ? 0 : 1, at = { x: lerp(DIN.x, HALF[i].x, k), y: lerp(DIN.y, HALF[i].y, k), s: lerp(DIN.s, HALF[i].s, k) };
       gg.save(); gg.beginPath(); i === 0 ? gg.rect(0, 0, W / 2, H) : gg.rect(W / 2, 0, W / 2, H); gg.clip();
       const list = (i === 0 ? 'left' : 'right') + round;
       const o = Object.assign(k < 1 ? { variant: round === 1 ? 'plain' : 'nicer', bottle: 'corked', cushion: round === 1 ? 0 : 0.2 } : halfOpts(i, t, k, round), fset(list, t));
       const an = dinner(gg, at, o, t);
+      if (i === 1 && round === 1 && k >= 1 && t >= T.R1) sideTable(gg, at, o.bottle !== 'aside', dk(t, T.R1) < 2 ? [1.15, 0.95][dk(t, T.R1)] : 1);   // it arrives with SAVE IT
       if (i === 1 && round === 1 && t >= T.R1 + 2 / 12 && dk(t, T.R1 + 2 / 12) < 2) {   // the hop: the bottle in the air, between its spot and the side table
         const u = (dk(t, T.R1 + 2 / 12) + 1) / 3, lx = lerp(196, 372, u), ly = lerp(-22, -262, u) - 40 * Math.sin(u * Math.PI);
         POPW.bottleTurn(gg, at.x + lx * at.s, at.y + ly * at.s, 0.95 * at.s * 1.12, { u: 1, cork: 'in', lw: lwOf(at.s) });
@@ -254,6 +312,7 @@ function shot2D(t, g) {   // the SAVE IT half takes the frame (8 drawings); then
   g.save(); g.beginPath(); g.rect(Math.max(0, sx), 0, W, H); g.clip();
   const hopping = t >= T.hop, hu = hopping ? (dk(t, T.hop) + 1) / 3 : 0;
   const an = dinner(g, R, Object.assign({ variant: 'plain', bottle: hopping ? false : 'aside' }, fset('right1', t)), t);
+  sideTable(g, R, hopping);
   if (hopping) { const lx = lerp(372, 196, hu), ly = lerp(-262, -22, hu) - 60 * Math.sin(hu * Math.PI); POPW.bottleTurn(g, R.x + lx * R.s, R.y + ly * R.s, 0.95 * R.s * (1 + 0.15 * Math.sin(hu * Math.PI)), { u: 1, cork: 'in', lw: lwOf(R.s) }); }
   friend(g, an, R, { t, list: 'right1' });
   g.restore();
@@ -275,7 +334,9 @@ function shot2E(t, g) {
 }
 
 // ------------------------------------------------------------------ 2G: the fold into the two conditions; 2H: the spiral
-function conditionsAt(g, t) { BDR.conditions(g, null, { t: t - T.fold, cues: C5 }); }
+// the source card is drawn in screen space (sourceAt), so it stays put and whole while the push goes in
+function conditionsAt(g, t) { BDR.conditions(g, null, { t: t - T.fold, cues: C5, source: false, popHeads: true, popEarlier: true }); }
+function sourceAt(g, t) { if (t < T.spiral) BDR.sourceCard(g, 96, 54, { n: '1, 2', authors: 'Rifkin & Berger', year: 2021, journal: 'JACR', t: t - T.fold - C5.source }); }
 // the PRIOR PASS bottle (the left later card: BDR.conditions draws it at (650, 622), s 1.05) and the cushion that slides under it
 const PB = { x: 650, y: 622, s: 1.05, card: { x: 530, y: 340, w: 240, h: 300 } };
 const CU_S = 0.78, CU = POPW.cushionShape(CU_S);                 // velvetCushion 3/4 at s 0.78 (148 wide)
@@ -303,7 +364,10 @@ function shot2G(t, g) {
       g.save(); g.beginPath(); g.roundRect(PB.card.x, PB.card.y - 200, PB.card.w, PB.card.h + 200, 16); g.clip();
       bottleOnCushion(g, PB.x, PB.y + 18, ramp(t, T.cushion6, 4, easeOut), t); g.restore();
     }
+    if (t >= T.sparkle6 && dk(t, T.sparkle6) < 10 && POPW.fx && POPW.fx.sparkle)   // "saving it for later": the bottle glints
+      POPW.fx.sparkle(g, PB.x + 14, PB.y - 150, 0.7, t - T.sparkle6, { colour: 'white', n: 3, seed: 6 });
   });
+  sourceAt(g, t);
 }
 // 2H: the cushion swells (6 drawings) into the stair's base; the stair grows out of it; the token climbs
 const BASE = { x: 980, y: 1010 }, BASE_S = 330 / CU.top.rx * CU_S;   // the cushion top ellipse ~ the stair's radius
@@ -348,17 +412,20 @@ function camWing(t) {
   return EP.frameIn(WING_A.shoeSpot.x, lerp(WING_A.shoeSpot.y, 540, e), lerp(MATCH_Z, 1, e));
 }
 const stageAt = t => t >= T.s3 ? 3 : t >= T.s2 ? 2 : t >= T.s1 ? 1 : 0;
-const GUARD_AT = { x: 1240, y: 970 };
-// the guard's stamp face on stamp drawing 2 (the contact): the invitation sits there
-const STAMP_PT = EP.pt(POPP.figure(probeG, 'guard', { x: GUARD_AT.x, y: GUARD_AT.y, scale: S, facing: -1, pose: 'stamp', drawing: 2, follow: false, t: 0 }).propF);
-const STAMP_HIT = T.stamp7 + EP.frameOfDrawing('stamp', 2) / 24;
-const INV_S = 0.42;
+// the guard (Characters C: usher_v2, usher_wobble_v2, stamp_v2). He stands at 1270, clear of the case and of the lectern
+// at World's default 1180 (it pops in with stage 3: museumWing invite, inviteTop 824 so the card is at his stamp height)
+const GUARD_AT = { x: 1270, y: 970 };
+const INV = { x: 1180, top: 824 };
+const INV_A = (() => POPW.museumWing(probeG, { stage: 3, invite: true, inviteX: INV.x, inviteTop: INV.top }).anchors.invite)();
+const STAMP_PT = { x: INV_A.centre.x, y: INV_A.centre.y };     // stamp_v2 lands its face here (opts.aimF), 90 px in front, 109 up
+const STAMP_HIT = T.stamp7 + EP.frameOfDrawing('stamp_v2', 3) / 24;   // the SLAM drawing
 function guardOpts(t) {   // -> POPP.figure opts for the guard in the wing (page px at scale 1)
   const base = { x: GUARD_AT.x, y: GUARD_AT.y, facing: -1 };
   if (t < T.s3) return Object.assign(base, { pose: 'guard_stand', t });
   if (t < T.usher) return Object.assign(base, { pose: 'look_up', t: t - T.s3 });
-  if (t < T.stamp7) return Object.assign(base, { pose: 'usher', facing: 1, t: t - T.usher, x: GUARD_AT.x + Math.min(1, (fl12(t) - T.usher) / 1.2) * 90 });
-  if (t < T.walkOff) return Object.assign(base, { pose: 'stamp', t: t - T.stamp7 });
+  if (t < T.wobble) return Object.assign(base, { pose: 'usher_v2', facing: 1, t: t - T.usher });          // the shoo, on the spot
+  if (t < T.stamp7) return Object.assign(base, { pose: 'usher_wobble_v2', facing: 1, t: t - T.wobble });  // stops; the kepi wobbles; proud
+  if (t < T.walkOff) return Object.assign(base, { pose: 'stamp_v2', t: t - T.stamp7, aimF: STAMP_PT });
   if (t < T.trolley) { const d = fl12(t) - T.walkOff; return Object.assign(base, { pose: 'walk', facing: 1, t: d, x: GUARD_AT.x + d * 560 }); }
   const b8 = Object.assign(base, { y: TROL.y });   // §8: in front of the display, on the trolley's line
   if (t < T.stopT) return Object.assign(b8, { pose: 'trolley', t: fl12(t) - T.trolley, x: trolleyX(t) + GUARD_DX });
@@ -407,40 +474,87 @@ function cake8(g, t, cam) {   // the plinth (pops with stage 3), the trolley, th
     }
   }
 }
-function workers(g, t, cam) {   // Characters B: two workers (stand-ins), in from stage 1, out with the usher; a column drum each (World)
-  if (t < T.s1 - 6 / 12 || t >= T.invIn + 6 / 12) return;
-  const inK = ramp(t, T.s1 - 6 / 12, 6, easeOut), outK = ramp(t, T.usher + 2 / 12, 12, easeIn);
-  const P = [{ x: 470, from: -200 }, { x: 1440, from: 2120 }].map(w => ({ x: lerp(w.from, w.x, inK) + outK * (2300 - w.x) }));
-  P.forEach((w, i) => {
-    const x = cam.x + w.x * cam.scale, y = cam.y + 930 * cam.scale, h = 230 * cam.scale;
-    POPW.standIn(g, x, y, h, { kind: 'worker', colour: 'white', facing: i ? -1 : 1 });
-    POPW.columnCarry(g, x + (i ? -6 : 6) * cam.scale, y - h * 0.82, 0.62 * cam.scale, { rot: (i ? 0.06 : -0.06) + (D12(t) % 2 ? 0.02 : 0), lw: 2.75 * cam.scale });
-    EP.standin(g, 'worker ' + (i + 1) + ' (Characters B)', x - 50 * cam.scale, y - h, 100 * cam.scale, h);
+// Characters B: worker A (left, kneels at his drill in gap 1) and worker B (right, hammers the second scaffold in gap 2)
+// carry column drums in (carry_v2, World columnCarry on the far shoulder) during "has changed", arriving on stage 1; both
+// jump when the pediment lands (startled_v2); on "Not even the price" they shuffle off, heads down (shuffle_off_v2)
+const WK = [
+  { who: 'worker_a', mark: 420, facing: 1, carry: POPP.stride('worker_a', 'carry_v2', S), shuffle: POPP.stride('worker_a', 'shuffle_off_v2', S) },
+  { who: 'worker_b', mark: 1760, facing: -1, carry: POPP.stride('worker_b', 'carry_v2', S), shuffle: POPP.stride('worker_b', 'shuffle_off_v2', S) },
+];
+WK.forEach(w => { w.n = Math.ceil((w.who === 'worker_a' ? w.mark + 220 : 2160 - w.mark) / w.carry); w.in = T.s1 - w.n / 12; });
+const DRILL = { x: WK[0].mark + 269 * S, y: 930 - 2 * S, s: 2.37 * S };   // worker A's drill (World drill, at his hands)
+const HAMMER_AIM = { x: 1490, y: 520 };                                       // the second scaffold's rail
+function workerOpts(w, i, t) {   // -> POPP.figure opts in set px (scale 1)
+  const o = { x: w.mark, y: 930, facing: w.facing };
+  if (t < T.s1) { const d = dk(t, w.in); return Object.assign(o, { pose: 'carry_v2', t: t - w.in, x: w.mark - w.facing * (w.n - d) * w.carry }); }
+  if (t < T.s3) {
+    if (i === 0) return Object.assign(o, t < T.s2 ? { pose: 'drill_v2', t: t - T.drill } : { pose: 'work_stand_v2', t: t - T.s2 });
+    if (t >= T.hammer && t < T.hammer + 24 / 24) return Object.assign(o, { pose: 'hammer_v2', t: t - T.hammer, aimF: HAMMER_AIM });
+    return Object.assign(o, { pose: 'work_stand_v2', t, holdF: t >= T.hammer ? 'hammer' : undefined });
+  }
+  if (t < T.shuffle) return Object.assign(o, { pose: 'startled_v2', t: t - T.s3, holdF: i ? 'hammer' : undefined });
+  const d = dk(t, T.shuffle);   // off: A to the left, B to the right
+  return Object.assign(o, { pose: 'shuffle_off_v2', facing: -w.facing, t: t - T.shuffle, x: w.mark - w.facing * (d + 1) * w.shuffle, holdF: i ? 'hammer' : undefined });
+}
+function workers(g, t, cam) {
+  if (t < Math.min(WK[0].in, WK[1].in)) return;
+  const k = cam.scale;
+  if (t >= T.s1 && t < T.s3) {   // worker A's drill, on the floor at his hands; it rattles with him (drillT = his t - .25 s)
+    const a = POPW.drill(g, cam.x + DRILL.x * k, cam.y + DRILL.y * k, DRILL.s * k, { t: t < T.s2 ? t - T.drill - 0.25 : null, lw: 2.75 * k });
+    const f = Math.floor((t - T.drill - 0.25) * 24 + 1e-6);
+    if (f >= 0 && f < 6 && a && a.bit) { g.save(); g.fillStyle = BT.white;   // the rattle (1s): dust spits off the bit every frame
+      for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(a.bit.x + (10 + ((f * 7 + j * 13) % 22)) * k, a.bit.y + (-12 - ((f * 5 + j * 11) % 18)) * k, (3 + (f + j) % 3) * k, 0, Math.PI * 2); g.fill(); }
+      g.restore(); }
+  }
+  WK.forEach((w, i) => {
+    const o = workerOpts(w, i, t); if (o.x < -320 || o.x > 2240) return;
+    const opts = Object.assign({}, o, { x: cam.x + o.x * k, y: cam.y + o.y * k, scale: S * k });
+    if (o.aimF) opts.aimF = { x: cam.x + o.aimF.x * k, y: cam.y + o.aimF.y * k };
+    if (o.pose === 'carry_v2') {   // the drum goes on before the figure (its origin bobs with the walk)
+      const info = POPP.figure(probeG, w.who, opts);
+      if (info.carry) POPW.columnCarry(g, info.carry.x, info.carry.y, info.carryScale, { flip: info.carryFlip, lw: 2.75 * k });
+    }
+    POPP.figure(g, w.who, opts);
   });
 }
-function invitation(g, t, cam) {   // the tiny wedding invitation: flutters onto the lectern, stamped NOT TODAY by the guard
-  if (t < T.invIn || t >= T.walkOff + 1.0) return;
-  const k = cam.scale, u = ramp(t, T.invIn, 6, easeOut), x = lerp(-120, STAMP_PT.x, u), y = lerp(STAMP_PT.y - 260, STAMP_PT.y + 2, u) + Math.sin(u * Math.PI) * -60;
-  EP.standin(g, 'lectern (World 3)', cam.x + (STAMP_PT.x - 34) * k, cam.y + (STAMP_PT.y + 22) * k, 68 * k, (930 - STAMP_PT.y - 22) * k);
-  POPW.invitation(g, cam.x + x * k, cam.y + y * k, INV_S * k, { kind: 'wedding', rot: (1 - u) * 0.5 * Math.cos(D12(t) * 1.7), stamp: t >= STAMP_HIT ? { t: t - STAMP_HIT, size: 13, angle: -10 } : false, lw: 2.5 });
+// the tiny wedding invitation: flutters down onto the lectern (World museumWing invite: its card on its lectern, from the
+// landing on), and is stamped NOT TODAY. Before the landing the lectern stands empty: drawn here as World's wingLectern
+// draws it (its four pieces; museumWing has no lectern-without-card option yet), pixel for pixel.
+const INV_BT = Math.min(930 - 24, INV.top + 8 + 160 * 0.5 * 0.92);
+function emptyLectern(g, cam, pop) {
+  const k = cam.scale, lx = INV.x, fl = 930, bt = INV_BT;
+  g.save(); g.translate(cam.x, cam.y); g.scale(k, k);
+  if (pop) { g.translate(lx, fl); g.scale(pop[0], pop[1]); g.translate(-lx, -fl); }
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 2.75; g.strokeStyle = POPW.col('white'); g.fillStyle = POPW.col('bottle');
+  for (const pts of [[[lx - 50, fl], [lx + 50, fl], [lx + 38, fl - 14], [lx - 38, fl - 14]], [[lx - 10, fl - 14], [lx + 10, fl - 14], [lx + 8, bt], [lx - 8, bt]],
+    [[lx - 70, bt], [lx + 70, bt], [lx + 60, bt - 40], [lx - 60, bt - 40]], [[lx - 74, bt - 8], [lx + 74, bt - 8], [lx + 74, bt + 3], [lx - 74, bt + 3]]]) {
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let j = 1; j < pts.length; j++) g.lineTo(pts[j][0], pts[j][1]); g.closePath(); g.fill(); g.stroke();
+  }
+  g.restore();
+}
+function invitation(g, t, cam) {   // the card in flight (before the landing) and the stamp (after it)
+  const k = cam.scale;
+  if (t >= T.invIn && t < T.invLand) {   // flutters down from the top left, rocking, onto the lectern
+    const u = ramp(t, T.invIn, 6, easeOut), x = lerp(INV_A.centre.x - 300, INV_A.centre.x, u), y = lerp(-80, INV_A.centre.y, u) - Math.sin(u * Math.PI) * 40;
+    g.save(); g.translate(cam.x + x * k, cam.y + y * k); g.rotate((1 - u) * 0.6 * Math.cos(D12(t) * 1.7)); g.scale(1, 0.92);
+    POPW.inviteCard(g, 0, 0, 0.5 * k, { kind: 'wedding', lw: 2.75 * k }); g.restore();   // = the card World stands on the lectern
+  }
+  if (t >= STAMP_HIT && t < T.cafe) BDR.stamp(g, 'NOT TODAY', cam.x + STAMP_PT.x * k, cam.y + (STAMP_PT.y + 4) * k, { size: 13 * k, angle: -10, colour: BT.terracotta, seed: 9, t: t - STAMP_HIT });
 }
 function shot2I(t, g) {
   const cam = t < T.pull7b ? camWing(t) : { x: 0, y: 0, scale: 1 };
   const st = stageAt(t), k = cam.scale;
   const ts = [0, T.s1, T.s2, T.s3][st], pd = dk(t, ts), pop = st > 0 && pd < 2 ? (pd ? 0.75 : 0.25) : null;   // World's 2-drawing pop
-  const P = POPW.museumWing(g, { x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, stage: st, t: fl12(t), pop, drillT: t >= T.drill ? t - T.drill : null });
-  // the build pops (2 drawings of dust at the new pieces)
-  for (const [ts, pts] of [[T.s1, [[606, 878], [1314, 878], [1560, 920]]], [T.s2, [[606, 330], [760, 330], [1160, 330], [1314, 330]]], [T.s3, [[960, 90], [520, 200], [1400, 200]]]])
+  const inv = t >= T.invLand ? { invite: true, inviteX: INV.x, inviteTop: INV.top } : {};   // World's lectern + card, once it has landed
+  const P = POPW.museumWing(g, Object.assign({ x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, stage: st, t: fl12(t), pop, drillT: null }, inv));
+  if (t >= T.s3 && t < T.invLand) emptyLectern(g, cam, pd < 2 && st === 3 ? (pd ? [0.96, 1.07] : [1.1, 0.72]) : null);   // pops in with stage 3
+  // the build pops (2 drawings of dust at the new pieces; at stage 1 also where the drums come off the shoulders)
+  for (const [ts, pts] of [[T.s1, [[606, 878], [1314, 878], [1560, 920], [WK[0].mark + 40, 470], [WK[1].mark - 40, 470]]], [T.s2, [[606, 330], [760, 330], [1160, 330], [1314, 330]]], [T.s3, [[960, 90], [520, 200], [1400, 200], [INV.x, 880]]]])
     if (t >= ts && dk(t, ts) < 4 && POPW.fx && POPW.fx.dust) for (const [px, py] of pts) POPW.fx.dust(g, cam.x + px * k, cam.y + py * k, 0.8 * k, t - ts, { colour: 'white' });
-  if (t >= T.drill && t < T.drill + 6 / 24 && P.anchors.drill) {   // the rattle (1s): dust spits off the bit every frame
-    const f = Math.floor((t - T.drill) * 24 + 1e-6), d = P.anchors.drill; g.save(); g.fillStyle = BT.white;
-    for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(d.x + (56 + ((f * 7 + i * 13) % 22)) * k, d.y + (-20 - ((f * 5 + i * 11) % 18)) * k, (3 + (f + i) % 3) * k, 0, Math.PI * 2); g.fill(); }
-    g.restore();
-  }
   workers(g, t, cam);
   cake8(g, t, cam);
   const go = guardOpts(t);
-  const gi = POPP.figure(g, 'guard', Object.assign({}, go, { x: cam.x + go.x * k, y: cam.y + go.y * k, scale: S * k }));
+  POPP.figure(g, 'guard', Object.assign({}, go, { x: cam.x + go.x * k, y: cam.y + go.y * k, scale: S * k }, go.aimF ? { aimF: { x: cam.x + go.aimF.x * k, y: cam.y + go.aimF.y * k } } : {}));
   if (go.pose === 'place') EP.standin(g, 'guard place_v2 (Characters D)', cam.x + (go.x - 80) * k, cam.y + (go.y - 360) * k, 160 * k, 360 * k);
   invitation(g, t, cam);
   P.front && P.front();
@@ -506,6 +620,8 @@ function buildCues() {
   C.cue('cork.pop1', T.L1 + 2 / 12, 'foley', 'left half: the cork comes out; then the pour');
   C.cue('card.save1', T.R1, 'sync', 'SAVE IT card drops in on "save"');
   C.cue('bottle.hop1', T.R1 + 2 / 12, 'foley', 'right half: the bottle hops onto a side table');
+  C.cue('cards.swing1', T.hold1, 'music', 'the 1.5 s hold after "better?": the two cards swing on their strings, counter-phase');
+  C.cue('side.table', T.R1, 'foley', 'SAVE IT: a little round side table pops in (the bottle hops onto it)');
   C.cue('cards.up1', T.out1, 'foley', 'the cards are pulled up on their strings (after the 1.5 s hold)');
   C.cue('half.take', T.now4, 'camera', '"Now imagine you saved it": the SAVE IT half takes the frame');
   C.cue('bottle.hop2', T.hop, 'foley', '"Another dinner": the bottle hops back to its spot ...');
@@ -521,14 +637,24 @@ function buildCues() {
   C.cue('cushion.plump', T.plump, 'foley', '"special": the saved bottle\'s cushion plumps up');
   T.clinks.forEach((c, i) => C.cue('clink.' + (i + 1), c, 'foley', 'the friend clinks her glass toward us (OPEN TONIGHT half), in the 1.5 s hold (1s pair)'));
   C.onesOf('td_clink', T.clink1, 'friend clink'); C.onesOf('td_clink', T.clink2, 'friend clink');
+  C.cue('cards.swing2', T.hold2, 'music', 'the 1.5 s hold after "special?": the cards swing');
   C.cue('cards.up2', T.out2, 'foley', 'the cards go up');
   C.cue('fold', T.fold, 'foley', 'the two halves fold over (10 drawings) into PRIOR PASS / NO PRIOR PASS');
-  C.cue('cond.source', T.fold + C5.source, 'sync', '"Jacqueline Rifkin": source [1, 2]');
-  C.cue('cond.earlier', T.fold + C5.earlier, 'sync', '"deciding not to open": PRIOR PASS: the passed bottle');
-  C.cue('cond.earlierR', T.fold + C5.earlierR, 'sync', '"The comparison group": NO PRIOR PASS: an empty slot');
-  C.cue('cond.later', T.fold + C5.later, 'sync', '"another opportunity": the identical bottle drops into both halves');
-  C.cue('cond.same', T.fold + C5.same, 'sync', 'SAME LATER OCCASION bracket');
-  C.cue('cond.caption', T.fold + C5.caption, 'sync', 'HYPOTHETICAL CHOICES / LOWER INTENDED USE AFTER A PRIOR PASS');
+  C.cue('cond.split', C5abs.split, 'foley', '"an experiment": the divider wipes down between the two groups');
+  C.cue('cond.source', C5abs.source, 'sync', '"Jacqueline Rifkin": source [1, 2] (stays, in place, through the push)');
+  C.cue('cond.wave', C5abs.wave, 'foley', '"In their actual study": the people hop in a ripple');
+  C.cue('cond.prior', C5abs.left, 'sync', '"one group": PRIOR PASS');
+  C.cue('cond.earlier', C5abs.earlier, 'sync', '"imagined": the passed bottle (outline) ...');
+  C.cue('cond.cross', C5abs.cross, 'foley', '"deciding": ... crossed out, stroke, stroke');
+  C.cue('cond.arrow', C5abs.arrow, 'sync', '"previous occasion": the arrow to the later slot');
+  C.cue('cond.noprior', C5abs.right, 'sync', '"The comparison group": NO PRIOR PASS');
+  C.cue('cond.earlierR', C5abs.earlierR, 'sync', '"earlier decision": an empty slot, and its arrow');
+  C.cue('cond.later', C5abs.later, 'foley', '"presented": the identical bottle drops into both halves');
+  C.cue('cond.same', C5abs.same, 'sync', '"another opportunity": SAME LATER OCCASION across both groups');
+  C.cue('cond.hop', C5abs.hop, 'foley', '"the people who had imagined": the PRIOR PASS group hops');
+  C.cue('cond.caption', C5abs.caption, 'sync', '"were more inclined": HYPOTHETICAL CHOICES / LOWER INTENDED USE AFTER A PRIOR PASS (3.5 s in full)');
+  C.cue('cond.restrike', C5abs.pulse[0], 'foley', '"deciding not to use": the X re-strikes');
+  C.cue('bottle.glint6', T.sparkle6, 'music', '"saving it for later": the bottle on its cushion glints');
   C.cue('cam.push6', T.push6, 'camera', '"Across six studies": push into the PRIOR PASS bottle');
   C.cue('cushion.slide', T.cushion6, 'foley', '"more special": a velvet cushion slides under it, the bottle rides up');
   C.cue('spiral.swell', T.spiral, 'music', '"They call this": the cushion swells into the stair base');
@@ -537,15 +663,24 @@ function buildCues() {
   C.cue('spiral.again', T.spiral + C6.again, 'music', '"One tiny decision": the stair keeps climbing (a plucked note every 3 drawings)');
   C.cue('cam.push6b', T.push6b, 'camera', 'the climb stops; push in on the bottle on its cushion (ease in) to the match cut');
   C.cue('wing.pull', T.pull7, 'camera', '"Nothing about Sam\'s shoes": pull back to the wing');
-  C.cue('wing.stage1', T.s1, 'foley', 'workers in; setting out, stylobate, scaffold');
-  C.cue('wing.drill', T.drill, 'foley', 'the drill rattles (1s, 6 frames)');
-  C.window1s('drill rattle', T.drill, T.drill + 6 / 24);
-  C.cue('wing.stage2', T.s2, 'foley', 'columns up');
-  C.cue('wing.hammer', T.hammer, 'foley', 'hammer on the scaffold');
-  C.cue('wing.stage3', T.s3, 'foley', 'the pediment lands (thunk); the rope');
-  C.cue('guard.usher', T.usher, 'foley', 'the guard ushers the workers out');
-  C.cue('invite.in', T.invIn, 'foley', 'a tiny wedding invitation flutters onto the lectern');
-  C.cue('guard.stamp', STAMP_HIT, 'foley', 'NOT TODAY: the stamp lands');
+  C.cue('workers.in', Math.min(WK[0].in, WK[1].in), 'foley', 'two workers carry column drums in from both sides (footsteps under weight)');
+  C.cue('wing.stage1', T.s1, 'foley', 'gap 1: setting out, stylobate, scaffold pop in; the drums come off the shoulders');
+  C.cue('wing.drill', C.at('drill_v2', T.drill, 1), 'foley', 'worker A kneels at his drill: it rattles (1s, 6 frames)');
+  C.onesOf('drill_v2', T.drill, 'drill rattle');
+  C.cue('wing.stage2', T.s2, 'foley', 'gap 2: the columns pop up');
+  [0, 1].forEach(i => { C.cue('wing.hammer' + (i + 1), C.at('hammer_v2', T.hammer + i * 12 / 24, 2), 'foley', 'worker B hammers the new scaffold: blow ' + (i + 1));
+    C.onesOf('hammer_v2', T.hammer + i * 12 / 24, 'hammer swing'); });
+  C.cue('wing.stage3', T.s3, 'foley', 'gap 3: the pediment lands (thunk), the rope and the lectern pop in; both workers jump');
+  C.onesOf('startled_v2', T.s3, 'workers startled');
+  C.cue('guard.usher', T.usher, 'foley', '"Not even the price": the guard shoos them (two shoos on 1s)');
+  [0, 1].forEach(i => C.onesOf('usher_v2', T.usher + i * 12 / 24, 'guard shoo'));
+  C.cue('workers.off', T.shuffle, 'foley', 'the workers shuffle off, heads down, A left and B right');
+  C.cue('guard.wobble', T.wobble, 'foley', 'after "price.": the guard stops, his kepi wobbles; proud');
+  C.onesOf('usher_wobble_v2', T.wobble, 'kepi wobble');
+  C.cue('invite.in', T.invIn, 'foley', 'a tiny wedding invitation flutters down ...');
+  C.cue('invite.land', T.invLand, 'foley', '... onto the lectern (a paper tick)');
+  C.cue('guard.stamp', STAMP_HIT, 'foley', 'NOT TODAY: the stamp slams (the clean final gag; held, proud, to "There")');
+  C.onesOf('stamp_v2', T.stamp7, 'stamp');
   C.cue('guard.off', T.walkOff, 'foley', '"There are": the guard walks off right');
   C.cue('trolley.in', T.trolley, 'foley', 'the cake trolley rolls in from the right (wheels)');
   C.cue('trolley.stop', T.stopT, 'foley', 'the trolley bumps to a stop under the plinth');

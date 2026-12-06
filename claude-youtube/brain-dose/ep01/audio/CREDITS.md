@@ -1,9 +1,9 @@
-# Ep01 pilot sound credits
+# Ep01 sound credits
 
 | What | Source | Licence / terms | Requests |
 |---|---|---|---|
-| Narration | Gemini TTS `gemini-3.8-flash-tts`, voice Quiet Essayist (US) `voice_6hu17124neiz` | Google generative AI terms | 33 (30 takes, plus 3 for M2 re-voiced); ledger `vo/takes/requests.jsonl` |
-| Music E1 (museum), E2 (wardrobe) | Lyria 3.5 (watermarked with SynthID) | Google generative AI terms | 2 of the pilot's 3; ledger `score/requests.json` |
+| Narration | Gemini TTS `gemini-3.8-flash-tts`, voice Quiet Essayist (US) `voice_6hu17124neiz` | Google generative AI terms | 416 in all; ledger `vo/takes/requests.jsonl`. The pilot used 33: 30 takes, plus 3 for M2 re-voiced. Sections 3-18 used 383: 58 lines × 6 takes, 9 restyled lines × 3 takes, and 8 pace tests |
+| Music E1 (museum), E2 (wardrobe); R1 (dinner), R2 (inquiry), R3 (café), R4 (cloud), R5 (hall) | Lyria 3.5 (watermarked with SynthID) | Google generative AI terms | 7 of the 8 authorised (2 for the pilot, 6 for the episode). R6 is held back for one retake and is unspent. The ledger is `score/requests.json`. Each request, its prompt hash, its result and its check are in `score/sources.json`; the prompts are in `score_plan.json` |
 | Heels and steps (`sfx/heel_1`, `heel_2`) | Freesound 118984, "female-foot-run-walk-marble.wav", by ragamuffin (preview cut) | CC0 1.0 | none |
 | Box snap and lid settle (`sfx/box`, `settle`) | Freesound 711721, "SFXBox_EXT_Box Opens and Closes2_Group15_OWSFX", by MulisaNdou (two preview cuts) | CC0 1.0 | none |
 | Lid bounce (`sfx/bounce`) | Freesound 364740, "open-cardboard-box-compartment.wav", by newagesoup (preview cut) | CC0 1.0 | none |

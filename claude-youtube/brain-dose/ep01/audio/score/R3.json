@@ -1,0 +1,8 @@
+{
+ "id": "R3",
+ "role": "cafe",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. Soft, easygoing background music for a cosy neighbourhood caf\u00e9, as if playing quietly from the caf\u00e9's own small speakers: a nylon-string guitar picking gentle chords, an upright bass and very soft brushed drums, with a light vibraphone now and then. 96 BPM in 4/4, in G major. Relaxed, warm and unobtrusive, low and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no accordion. A simple, intimate small-room recording. It starts at once on the downbeat with no intro, keeps one relaxed feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]"
+}

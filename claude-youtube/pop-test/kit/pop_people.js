@@ -90,18 +90,22 @@
        holdF/holdB  a prop in that hand: 'stamp' 'pen' 'card' 'plate' 'teacup' 'teapot', 'phone' (lying on an open
                     palm, drawn over the hand; Ep01 §12), 'hammer' (Ep01 §7), or a function
                   (g, {wrist, fist, angle, H, side}) drawn in page px. Keys may set q.cupTilt, q.potTilt,
-                  q.spout (-1 = spout back toward the body).
+                  q.spout (-1 = spout back toward the body); a 'card' key may set q.cs / cv / cu / csy (Ep01 §12).
+                  A function may return the prop's centre ([x, y] or {x, y}, page px): that becomes info.propF/B.
        hatTilt    the guard's kepi tilt in degrees (0 straight; 4-6 "slightly crooked"; 9 knocked).
    Blazer fields (the guard's spec): top.badge (brass shield on his left breast) and top.radio (black two-way radio
        at the belt, short antenna); unset = not drawn. They are what make him read "security", not "doorman".
    Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip,
        phone screen centre: a 'phone' hand whose key sets aX.glint, or holdF 'phone'; the hammer's striking face), hatTop,
        view; extents (opts.extents or a pose with extents: true: {hip, shoulder} = {y, x0, x1}, the silhouette's edges on
-       those lines); carry, carryScale, carryFlip (a key with carry: 1; Ep01 §7).
+       those lines); carry, carryScale, carryFlip (a key with carry: 1; Ep01 §7); spout / cupRim (the same points as
+       propB / propF whenever the teapot / teacup is held; Ep01 §14); lap (every seated pose: the top of the near thigh's
+       trouser line, 55% of the way from hip to knee; Ep01 §12).
    Poses (v2 versions below): turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
        wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
-       the legs dangle). New exprs: longing guilty polite hopeful calm serene deadpan proud fussy wistful notice.
+       the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below). New exprs: longing guilty polite hopeful calm serene
+       deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
    ---- Rig v2: deformation, 1s and follow-through (added; every older call draws the same pixels) ----------
@@ -326,6 +330,48 @@
          prop's working point sits a fixed offset from the wrist (the stamp: 1.27 hands straight down).
      aX.at 'carry' (aX.co: a point on the drum in its own px, aX.wo: an offset in hand sizes; key carry: 1); smear
          col: 'sleeve' | a colour (a brush trail in the sleeve's colour, for a gloved, long-sleeved arm).
+
+   ---- Ep01 full production, §12-14: Future Sam on the cloud (Look B, P2 + P3) ------------------------------------
+   Seated: opts.seat = POPW.cloud's seat {x, y, floor}, facing +1 as staged (-1 mirrors). Checked at .93, 1.04 (act 4's
+   FS_S) and 1.6. Smear-free, all on 2s, every move eased (in-betweens sit near the extremes). Exposures at 24 fps:
+   catch_sign_v2   6, 4, 10, 4, 8, 6, 4, 4, 4, 2 x 6, 4, 4, 8, 4, 24 (106 frames, 4.4 s; loop false)
+                   0 looks up at the card drifting down (eyes open), 1 the hand rises, 2 reaches up, palm open: waits
+                   (extend it until the card arrives; frame 10), 3 the CATCH (holdF 'card' from here; frame 20), 4 brings
+                   it down and looks at it, 5 lays it on his near knee, 6 the far hand to his vest, 7 the pen out (holdB
+                   'pen' from here), 8 the pen set on the line, 9-11 the SCRIBBLE LOOP (repeat 9-11 as often as needed),
+                   12-14 the same loop further along the line, 15 the flourish up and off the end, 16 the TAP (frame 66),
+                   17 pen up, satisfied, 18 lowers the card, 19 the card lying flat in his lap, the palm on it (hold).
+                   The pen arm crosses IN FRONT of the body, elbow down (never over his head). info.propF = the card's
+                   centre, info.propB = the pen's tip. Card and pen are both placed from the near knee, so the tip is
+                   on the card's signing line at any seat height; opts.aimB (page px, e.g. World's card {pen} anchor as
+                   its squiggle draws on) puts the tip there instead, the loop's small offsets kept.
+                   The kit's card is 150 x 108 px at scale 1 = World's movingCard at s .5 x scale, white with a signing
+                   line. For World's card pass holdF as a function: it also gets card {x, y, rot, s, sy, w, h}; draw
+                   POPW.movingCard(g, card.x, card.y, card.s, {rot: card.rot, pose: {rot: 0, sy: card.sy}, ...}) (sy
+                   .62 in 18, .3 in 19 = lying flat) and return [card.x, card.y] for info.propF.
+   accept_v2       4, 6, 4, 20 (34 frames, 1.4 s; loop false)
+                   0 the nod goes down, 1 the bottom (pleased), 2 back up, 3 rest (hold). Re-trigger it: t = the time
+                   since the trigger (it holds 3 after); before the first trigger, drawing 3. The cup in his near hand
+                   (holdF 'teacup', held by its handle; info.cupRim 90 px right of and 124 px above info.lap at scale 1,
+                   so the cup clears an 84 px stack centred there), the pot resting on the cloud behind him (holdB).
+   pour_v2         4, 6, 4, 8, 8, 4, 36, 4, 12, 6, 4, 6, 16 (118 frames, 4.9 s; loop false)
+                   0 the pot comes round, 1 out beside the cup, level, 2 tips, 3 pouring, 4 pouring with a slow nod (loop
+                   3-4), 5 the FREEZE: the eye slides to camera, 6 the head to camera, deadpan: the hold (36 = 18 drawings
+                   on 2s, 1.5 s; extend it), 7 the head back, the eye last, 8 pouring as if nothing happened, 9 the pot
+                   tips back up, 10 the cup goes down, 11 CLINK: on the saucer (frame 96), 12 settled.
+                   The head reaches camera in two drawings and no smear (5 the eye, 6 the head). info.spout (the spout's
+                   tip) and info.cupRim (the rim's centre) are identical in 3-8, so a frozen stream stays joined: the
+                   spout 16 px left of and 55 px above the rim at scale 1. The set-down: the cup's bottom lands on
+                   opts.aimF (World's cloud saucer anchor); without it, where that saucer sits on POPW.cloud at s 1.06 x
+                   his scale (act 4's staging).
+   New for any pose (old poses are unchanged):
+     info.lap on every seated pose (see Extra info). On act 4's cloud at FS_S it sits 9 px right of and 14 px above the
+         (hip.x + 92 x k, seat.y - 26 x k) point act 4 uses now.
+     aX.kn 'F' | 'B': the hand at that knee + aX.ko (hand sizes; default [0, -.5]), never past the arm's reach; with
+         at 'aim' it is the fallback when there is no aim.
+     A 'card' key with aX.cs (size: 1 = the round-1 card), cv (its centre across the hand), cu (along the hand from the
+         fist, hand sizes; default: held by its near edge) and csy (< 1: lying flat) draws a card with a signing line.
+     expr 'deadpanb': deadpan with the eye at the back corner (a three-quarter head looking at camera).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1605,28 +1651,61 @@
   // that card at (cu, cv) + e (hand sizes), the pen at angle ra (opts.aimB: the tip goes there, + e)
   const CARDK = (c, ra, x2) => Object.assign({ kn: 'F', ko: sub(c, cardPt(ra, 0, 0)), ra, cs: FCS, s: 'grip', b: 1, r: 0, z: 'front' }, x2);
   const PENK = (c, cra, cu, cv, e, ra, x2) => { const t = add(add(c, sub(cardPt(cra, cu, cv), cardPt(cra, 0, 0))), e || [0, 0]), w = penTip(ra).map(v => -v);
-    return Object.assign({ at: 'aim', kn: 'F', ko: add(t, w), ao: add(w, e || [0, 0]), ra, s: 'grip', b: 1, r: 0, z: 'front' }, x2); };
-  const KC = [-.25, -1.25], KRA = -10;   // the card on the knee: its centre, its angle
+    return Object.assign({ at: 'aim', kn: 'F', ko: add(t, w), ao: add(w, e || [0, 0]), ra, s: 'grip', b: -1, r: 0, z: 'front' }, x2); };
+  const KC = [-.30, -1.10], KRA = 2;   // the card on the knee: its centre, its angle
+  // LAPK: the card lying flat in the lap (csy .3), its centre at the near knee + c, the palm resting on its middle
+  const LAPK = (c, ra, x2) => Object.assign({ kn: 'F', ko: sub(c, FD(ra).map(v => v * .36)), ra, cs: FCS, csy: .3, cu: .06, s: 'relax', hs: 'relax', b: 1, r: 0, z: 'front' }, x2);
+  const LC = [-.70, -.62];
   const SG = x2 => X(FS, X({ holdF: 'card', expr: 'happy', aF: CARDK(KC, KRA) }, x2));
-  const SCR = [[-.10, -.12], [.14, -.05], [-.02, .10]];   // the scribble loop's three tip offsets (hand sizes)
-  const SCRIB = (cu, i) => SG({ holdB: 'pen', lean: 7 + [0, 1, .5][i], head: { tilt: 18 + [0, 1, 2][i] }, aB: PENK(KC, KRA, cu, .6, SCR[i], 62 + [0, 4, -3][i]), fr: 1 });
+  const SCL = [[-.10, -.12], [.14, -.05], [-.02, .10]];   // the scribble loop's three tip offsets (hand sizes)
+  const SCRIB = (cu, i) => SG({ holdB: 'pen', lean: 7 + [0, 1, .5][i], head: { tilt: 18 + [0, 1, 2][i] }, aB: PENK(KC, KRA, cu, .6, SCL[i], 62 + [0, 4, -3][i]), fr: 1 });
   V2.catch_sign_v2 = { loop: false, hero: 10, keys: [
-    X(FS, { head: { tilt: -22 }, expr: 'happy', aF: am(.44, .56, 'relax', 1, 30), fr: 3 }),                           // 0 looks up (the card drifting down)
-    X(FS, { lean: -6, head: { tilt: -26 }, expr: 'happy', aF: am(.54, .14, 'open', 1, -20), fr: 2 }),                   // 1 the hand rises (near the start: eased)
-    X(FS, { lean: -9, head: { tilt: -32 }, expr: 'happy', aF: am(.60, -.60, 'open', -1, -70), fr: 5 }),                 // 2 reaches up, palm open: waits
+    X(FS, { head: { tilt: -22 }, expr: 'smile', aF: am(.44, .56, 'relax', 1, 30), fr: 3 }),                           // 0 looks up (the card drifting down)
+    X(FS, { lean: -5, head: { tilt: -26 }, expr: 'smile', aF: am(.50, .34, 'open', 1, -10), fr: 2 }),                   // 1 the hand rises (near the start: eased)
+    X(FS, { lean: -9, head: { tilt: -32 }, expr: 'smile', aF: am(.60, -.60, 'open', -1, -70), fr: 5 }),                 // 2 reaches up, palm open: waits
     X(FS, { lean: -8, head: { tilt: -30 }, expr: 'happy', holdF: 'card', aF: am(.60, -.54, 'grip', -1, 0, 'front', { ra: -40, cs: FCS }), fr: 2 }),   // 3 the catch
     X(FS, { lean: 2, head: { tilt: 8 }, expr: 'happy', holdF: 'card', aF: am(.52, .22, 'grip', 1, 0, 'front', { ra: -24, cs: FCS }), fr: 4 }),     // 4 brings it down, looks at it
     SG({ lean: 6, head: { tilt: 16 }, fr: 3 }),                                                                         // 5 lays it on his knee
-    SG({ lean: 6, head: { tilt: 12 }, aB: am(.26, .30, 'relax', 1, -60, 'front'), fr: 2 }),                              // 6 the far hand to the vest
-    SG({ lean: 5, head: { tilt: 14 }, holdB: 'pen', aB: am(.44, .22, 'grip', 1, 0, 'front', { ra: -70 }), fr: 2 }),       // 7 the pen out, across
+    SG({ lean: 6, head: { tilt: 12 }, aB: am(.26, .30, 'relax', -1, -60, 'front'), fr: 2 }),                              // 6 the far hand to the vest
+    SG({ lean: 5, head: { tilt: 14 }, holdB: 'pen', aB: am(.44, .22, 'grip', -1, 0, 'front', { ra: -70 }), fr: 2 }),       // 7 the pen out, across
     SG({ lean: 7, head: { tilt: 18 }, holdB: 'pen', aB: PENK(KC, KRA, -.40, .6, [0, -.25], 62), fr: 2 }),                 // 8 the pen set on the line
     SCRIB(-.30, 0), SCRIB(-.30, 1), SCRIB(-.30, 2),                                                                     // 9-11 the scribble loop
     SCRIB(.05, 0), SCRIB(.05, 1), SCRIB(.05, 2),                                                                        // 12-14 the loop, further along
     SG({ lean: 4, head: { tilt: 10 }, holdB: 'pen', aB: PENK(KC, KRA, .70, .2, [.2, -.6], 40), fr: 2 }),                 // 15 the flourish (up and off the end)
     SG({ lean: 7, head: { tilt: 18 }, holdB: 'pen', aB: PENK(KC, KRA, .72, .6, [0, 0], 66), fr: 2 }),                     // 16 the tap
     SG({ lean: 2, head: { tilt: 6 }, expr: 'serene', holdB: 'pen', aB: PENK(KC, KRA, .72, .6, [.1, -.7], 56), fr: 4 }),    // 17 pen up: satisfied
-    X(FS, { lean: 0, head: { tilt: 4 }, expr: 'serene', holdF: 'card', holdB: 'pen', aF: CARDK([-.95, -1.10], 6, { hs: 'relax' }), aB: am(.36, .56, 'grip', 1, 0, 'front', { ra: 10 }), fr: 4 }),   // 18 sets it in his lap
-    X(FS, { head: { tilt: -6 }, expr: 'serene', holdF: 'card', holdB: 'pen', aF: CARDK([-.95, -1.10], 6, { hs: 'relax' }), aB: am(.34, .60, 'grip', 1, 0, 'front', { ra: 14 }), fr: 10, settle: 1 })] };   // 19 settled
+    X(FS, { lean: 1, head: { tilt: 8 }, expr: 'serene', holdF: 'card', holdB: 'pen', aF: LAPK([-.55, -.86], 5, { csy: .62, hs: 'grip' }), aB: am(.38, .50, 'grip', -1, 0, 'front', { ra: 20 }), fr: 2 }),   // 18 lowers it (eased: near the end)
+    X(FS, { head: { tilt: -6 }, expr: 'serene', holdF: 'card', holdB: 'pen', aF: LAPK(LC, 9), aB: am(.34, .60, 'grip', -1, 0, 'front', { ra: 14 }), fr: 12, settle: 1 })] };   // 19 in his lap, lying flat: settled
+  // the cup set down: its bottom at the saucer (opts.aimF: World's cloud saucer anchor; by default where it sits beside
+  // the near knee on POPW.cloud at 1.06 x his scale) + e (hand sizes). CUPAO: the wrist from the cup's bottom (ra 0).
+  const CUPAO = e => [-.96 + e[0], -.24 + e[1]], SAUCER = e => add([.37, .03], CUPAO(e));
+  // ---- Ep01 full production, §14: Future Sam's tea (Look B, P3). The cup (holdF 'teacup') is held by its handle, the fist
+  // to its left (ra 0), beside a stack in his lap; the pot (holdB 'teapot') in the far hand, the arm out to the right.
+  // info.cupRim = the cup's rim centre, info.spout = the spout's tip (both on every drawing that holds them).
+  const CUP = (h, x2) => am(h[0], h[1], 'grip', -1, 0, 'front', Object.assign({ ra: 0 }, x2));
+  const POT = (h, tilt, x2) => am(h[0], h[1], 'grip', 1, 0, 'back', Object.assign({ ra: 0, potTilt: tilt, spout: -1 }, x2));
+  const TA = X(FS, { holdF: 'teacup', holdB: 'teapot', lean: -3, expr: 'serene', aF: CUP([.29, .17]), aB: POT([-.24, .80], 0, { ra: -10 }) });
+  const TAC = X(TA, { aF: CUP([.36, .18]) });   // accept_v2: the cup a little further out, clear of the stack
+  V2.accept_v2 = { loop: false, hero: 1, keys: [
+    X(TAC, { head: { tilt: 4 }, fr: 2 }),                                                                // 0 the nod goes down
+    X(TAC, { lean: -2, head: { tilt: 13, dx: .02 }, expr: 'happy', fr: 3 }),                            // 1 the bottom: pleased
+    X(TAC, { head: { tilt: 0 }, fr: 2 }),                                                                // 2 back up
+    X(TAC, { head: { tilt: -8 }, fr: 10, settle: 1 })] };                                                // 3 rest (hold)
+  const PO = [.98, -.22], PST = .12, POUR = (x2) => X(TA, X({ lean: 4, head: { tilt: 12 }, aB: POT(PO, 34, { st: PST }) }, x2));
+  V2.pour_v2 = { loop: false, hero: 6, keys: [
+    X(TA, { lean: 0, head: { tilt: 2 }, aB: POT([.62, .30], 0), fr: 2 }),                               // 0 the pot comes round (eased: near the start)
+    X(TA, { lean: 3, head: { tilt: 8 }, aB: POT(PO, 4, { st: PST }), fr: 3 }),                          // 1 out beside the cup, level
+    X(TA, { lean: 4, head: { tilt: 10 }, aB: POT(PO, 22, { st: PST }), fr: 2 }),                        // 2 tips (eased: near the end)
+    POUR({ fr: 4 }),                                                                                     // 3 pouring
+    POUR({ head: { tilt: 16 }, fr: 4 }),                                                                 // 4 pouring, a slow nod (loop 3-4)
+    POUR({ head: { tilt: 8 }, expr: 'deadpanb', fr: 2 }),                                                // 5 FREEZE: the eye slides to camera
+    POUR({ head: { tilt: 0, front: 1 }, expr: 'deadpan', fr: 18 }),                                      // 6 the head to camera: hold (18 on 2s)
+    POUR({ head: { tilt: 8 }, expr: 'deadpanb', fr: 2 }),                                                // 7 the head back, the eye last
+    POUR({ fr: 6 }),                                                                                     // 8 pouring, as if nothing happened
+    X(TA, { lean: 3, head: { tilt: 10 }, aB: POT([.94, -.12], 4, { st: PST }), fr: 3 }),               // 9 the pot tips back up: the pour ends
+    X(TA, { lean: 8, head: { tilt: 14 }, aB: POT([.92, .04], 0, { st: .06 }), aF: { at: 'aim', kn: 'F', ko: SAUCER([0, -.5]), ao: CUPAO([0, -.5]), ra: 0 }, fr: 2 }),   // 10 the cup down (eased: near the end)
+    X(TA, { lean: 10, head: { tilt: 16 }, aB: POT([.92, .04], 0, { st: .06 }), aF: { at: 'aim', kn: 'F', ko: SAUCER([0, 0]), ao: CUPAO([0, 0]), ra: 0 }, fr: 3 }),         // 11 CLINK: on the saucer
+    X(TA, { lean: 6, head: { tilt: 6 }, aB: POT([.92, .04], 0, { st: .06 }), aF: { at: 'aim', kn: 'F', ko: SAUCER([0, 0]), ao: CUPAO([0, 0]), ra: 0 }, fr: 8, settle: 1 })] };   // 12 settled
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton
@@ -1954,11 +2033,12 @@
     longing: 'soft', guilty: 'side', polite: 'arc', hopeful: 'bright', calm: 'calm', serene: 'closed', deadpan: 'flat',
     proud: 'closed', fussy: 'flat', wistful: 'flat', notice: 'wide', disgust: 'flat',
     // Ep01 full production (§12 wedged): strain / strainb (the eye darts forward / back), wince (one eye screwed shut)
-    strain: 'fwd', strainb: 'bk', wince: 'squint' };
+    strain: 'fwd', strainb: 'bk', wince: 'squint',
+    deadpanb: 'flatb' };   // Ep01 §14: deadpan, the eye slid to the back corner (a three-quarter head looking at camera)
   // brows for the Ep01 expressions: [outer, middle, inner] lift in head heights (negative = up)
   const XBROW = Object.assign(Object.create(null), { longing: [.01, -.03, -.10], guilty: [.02, -.01, -.08], polite: [-.05, -.07, -.05], hopeful: [-.09, -.11, -.09],
     calm: [.01, .0, .01], serene: [-.03, -.04, -.02], deadpan: [.03, .03, .03], proud: [-.03, -.05, -.02], fussy: [-.01, .02, .06],
-    wistful: [.02, .0, -.04], notice: [-.06, -.09, -.06], disgust: [-.03, .03, .08], strain: [.03, -.02, -.10], strainb: [.03, -.02, -.10], wince: [.04, .05, .09] });
+    wistful: [.02, .0, -.04], notice: [-.06, -.09, -.06], disgust: [-.03, .03, .08], strain: [.03, -.02, -.10], strainb: [.03, -.02, -.10], wince: [.04, .05, .09], deadpanb: [.03, .03, .03] });
   function drawEye(P, x, y, h, E, sx) {
     sx = sx || 1; const X_ = d => x + sx * d * h;
     if (E === 'dot') P.dot(x, y, .052 * h);
@@ -1974,6 +2054,7 @@
     else if (E === 'calm') { lidDot(P, X_(.01), y + .02 * h, .05 * h, -.022 * h); P.line(curve([[X_(-.08), y + .0 * h], [X_(.01), y - .006 * h], [X_(.09), y + .002 * h]]), 1.1); }
     else if (E === 'closed') P.line(arcP(x, y - .03 * h, .07 * h, Math.PI * .15, Math.PI * .85), 1.15);
     else if (E === 'flat') { lidDot(P, X_(.01), y + .022 * h, .054 * h, -.004 * h); P.line(seg([X_(-.095), y + .018 * h], [X_(.095), y + .018 * h]), 1.6); }
+    else if (E === 'flatb') { lidDot(P, X_(-.04), y + .022 * h, .054 * h, -.004 * h); P.line(seg([X_(-.095), y + .018 * h], [X_(.095), y + .018 * h]), 1.6); }
     else if (E === 'fwd' || E === 'bk') { const dx = E === 'fwd' ? .04 : -.045; P.dot(X_(dx), y + .008 * h, .05 * h); P.line(curve([[X_(-.09), y - .03 * h], [X_(0), y - .062 * h], [X_(.09), y - .05 * h]]), 1); }
     else P.line(seg([X_(-.07), y], [X_(.07), y + .01 * h]), 1.1);
   }
@@ -2430,16 +2511,17 @@
   function drawHeld(P, g, ch, kind, wr, ang, H, q, side) {
     const d = [Math.cos(ang), Math.sin(ang)], n = perp(d), fc = add(wr, mul(d, .30 * H));
     const L = (u, v, c) => { const r = add(fc, add(mul(d, u * H), mul(n, v * H))); return c ? [r[0], r[1], 1] : r; };
-    const cardFrame = () => { const w = .94 * q.cs, h = .68 * q.cs, u = .22 + w / 2, v = q.cv || 0; return { u, v, w: w * H, h: h * H, c: L(u, v) }; };
+    const cardFrame = () => { const w = .94 * q.cs, h = .68 * q.cs * (q.csy || 1), u = q.cu != null ? q.cu : .22 + w / 2, v = q.cv || 0; return { u, v, w: w * H, h: h * H, c: L(u, v) }; };
     if (typeof kind === 'function') {
       P.flush(); const M = o_M0.inverse().multiply(g.getTransform());
       const pt = v => { const r = M.transformPoint(new DOMPoint(v[0], v[1])); return [r.x, r.y]; };
       const a = pt(fc), b = pt(add(fc, d)), arg = { wrist: pt(wr), fist: a, angle: Math.atan2(b[1] - a[1], b[0] - a[0]), H: dist(a, pt(add(fc, mul(d, H)))), side };
       // Ep01 §12: on a key with q.cs (a card held by its edge), the card's frame in page px, for World's movingCard
-      // (origin = its centre, 300 wide): card {x, y, rot, s, w, h}. The card's x axis runs away from the fist.
+      // (origin = its centre, 300 wide): card {x, y, rot, s, sy, w, h} (sy < 1: lying flat; World's pose {sy}). The card's x
+      // axis runs away from the fist.
       const cc = q.cs ? cardFrame() : null;
       if (cc) { const c = pt(cc.c), ex = sub(pt(add(cc.c, d)), c), mir = M.a * M.d - M.b * M.c < 0, w = cc.w * dist(a, pt(add(fc, mul(d, H)))) / H;
-        arg.card = { x: c[0], y: c[1], rot: Math.atan2(mir ? -ex[1] : ex[1], mir ? -ex[0] : ex[0]), s: w / 300, w, h: w * cc.h / cc.w }; }
+        arg.card = { x: c[0], y: c[1], rot: Math.atan2(mir ? -ex[1] : ex[1], mir ? -ex[0] : ex[0]), s: w / 300, sy: q.csy || 1, w, h: w * cc.h / cc.w }; }
       g.save(); g.setTransform(o_M0); const r = kind(g, arg); g.restore();
       // the function may return the prop's centre (page px, [x, y] or {x, y}): that becomes info.propF / propB
       if (r && (Array.isArray(r) || r.x != null)) { const v = M.inverse().transformPoint(new DOMPoint(Array.isArray(r) ? r[0] : r.x, Array.isArray(r) ? r[1] : r.y)); return [v.x, v.y]; }
@@ -2465,9 +2547,9 @@
       return L(.76, -.02);
     }
     if (kind === 'card' && q.cs) {   // Ep01 §12: a bigger card held by its near edge (q.cs size, q.cv its centre across the hand)
-      const cc = cardFrame(), w = cc.w / 2 / H, h = cc.h / 2 / H, u = cc.u, v = cc.v, i = .07 * q.cs;
+      const cc = cardFrame(), w = cc.w / 2 / H, h = cc.h / 2 / H, u = cc.u, v = cc.v, i = .07 * q.cs, j = i * (q.csy || 1);   // q.csy < 1: lying flat
       P.shape([blob([L(u - w, v - h, 1), L(u + w, v - h, 1), L(u + w, v + h, 1), L(u - w, v + h, 1)])], PROP_WHITE, .7);
-      P.line(blob([L(u - w + i, v - h + i, 1), L(u + w - i, v - h + i, 1), L(u + w - i, v + h - i, 1), L(u - w + i, v + h - i, 1)]), .6);
+      P.line(blob([L(u - w + i, v - h + j, 1), L(u + w - i, v - h + j, 1), L(u + w - i, v + h - j, 1), L(u - w + i, v + h - j, 1)]), .6);
       P.line(seg(L(u - w * .47, v + h * .6), L(u + w * .8, v + h * .6)), .9);   // the line to sign on (where World's card has it)
       return cc.c;
     }

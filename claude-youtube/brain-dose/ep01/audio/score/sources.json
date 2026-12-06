@@ -1,0 +1,184 @@
+{
+ "about": "Every Lyria request for Ep01, in the order sent (ledger audio/score/requests.json), with its prompt (score_plan.json, hashed here), its result and its check (score/check.json). Budget: 2 for the pilot + 6 for the episode; R6 is held back for one retake.",
+ "budget_requests": 8,
+ "used": 7,
+ "requests": [
+  {
+   "request": 1,
+   "id": "E1",
+   "role": "museum",
+   "use": "pilot",
+   "model": "lyria-3.5",
+   "sent_at": "2026-12-06T11:43:35",
+   "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
+   "terms": "Google generative AI terms",
+   "prompt_sha256": "0d8144736a025a7ac089de8d6296a490e4fa695f0f3ad2d02495653c06766a86",
+   "result": "audio returned",
+   "file": "score/E1.mp3",
+   "file_sha256": "0e7f5d1ad8277aab3608f162e6006eeb35df89cb00f3e48990889b4c37dab84b",
+   "duration_s": 64.86,
+   "check": {
+    "tempo_bpm": 76.0,
+    "key": "G major",
+    "voice_windows_s": [],
+    "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
+   },
+   "status": "kept"
+  },
+  {
+   "request": 2,
+   "id": "E2",
+   "role": "wardrobe",
+   "use": "pilot",
+   "model": "lyria-3.5",
+   "sent_at": "2026-12-06T11:44:00",
+   "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
+   "terms": "Google generative AI terms",
+   "prompt_sha256": "50ae92d817e7096c2e995912827998146b3a36c1887da8b2d6083cabf176b7f3",
+   "result": "audio returned",
+   "file": "score/E2.mp3",
+   "file_sha256": "c9cd77fff04f55caf475350d63bcadebd857ec337b79c2e9aeaaa1b129d3cad6",
+   "duration_s": 62.2,
+   "check": {
+    "tempo_bpm": 76.0,
+    "key": "F major",
+    "voice_windows_s": [
+     0.0
+    ],
+    "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
+   },
+   "status": "kept"
+  },
+  {
+   "request": 3,
+   "id": "R1",
+   "role": "dinner",
+   "use": "sections 3-4 (0:47.7-1:35.7): the two dinners, playing on through both 1.5 s holds",
+   "model": "lyria-3.5",
+   "sent_at": "2026-12-06T15:42:55",
+   "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
+   "terms": "Google generative AI terms",
+   "prompt_sha256": "957259f4e7c8ed5870ad3fc26f7fcd9a788cf5e8c936788e8c9e6fc660f3a537",
+   "result": "audio returned",
+   "file": "score/R1.mp3",
+   "file_sha256": "fd3211ab12baf47cb9f8f4b25d808481aaf838c2db8c850230d07a2c7426a65b",
+   "duration_s": 64.76,
+   "check": {
+    "tempo_bpm": 92.29,
+    "key": "C major",
+    "voice_windows_s": [],
+    "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
+   },
+   "status": "kept"
+  },
+  {
+   "request": 4,
+   "id": "R2",
+   "role": "inquiry",
+   "use": "sections 5-6 (the study, the specialness spiral with a plucked note on each landing); reused under section 10 (the results) and section 13 (resource slack)",
+   "model": "lyria-3.5",
+   "sent_at": "2026-12-06T15:43:12",
+   "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
+   "terms": "Google generative AI terms",
+   "prompt_sha256": "b7d05224fc448b227874fe05ffd8f7cd90607be5e0037615c0434cded9f7e253",
+   "result": "audio returned",
+   "file": "score/R2.mp3",
+   "file_sha256": "e42c8421237ea33574a0c7b81ceaae50d6f54acda6b5a8d80be572b96f00db19",
+   "duration_s": 93.83,
+   "check": {
+    "tempo_bpm": 103.36,
+    "key": "C minor",
+    "voice_windows_s": [
+     45.0,
+     55.0,
+     57.5,
+     60.0,
+     65.0,
+     67.5,
+     77.5,
+     80.0,
+     85.0
+    ],
+    "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
+   },
+   "status": "kept"
+  },
+  {
+   "request": 5,
+   "id": "R3",
+   "role": "cafe",
+   "use": "from the museum-to-caf\u00e9 morph (2:55.9) through section 9 in the caf\u00e9, low inside the caf\u00e9 ambience as if from the caf\u00e9's own small speakers; back under section 11's calendar (4:11-4:36)",
+   "model": "lyria-3.5",
+   "sent_at": "2026-12-06T15:43:32",
+   "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
+   "terms": "Google generative AI terms",
+   "prompt_sha256": "8f355fb3d3510b0ed15c945c1e4a472a695301503d6a61ab290d982fd4a466c0",
+   "result": "audio returned",
+   "file": "score/R3.mp3",
+   "file_sha256": "e3edbf5d086c92cea64e0fea58a31f4048761fa9e0ac905bfd4adda5f8777084",
+   "duration_s": 62.72,
+   "check": {
+    "tempo_bpm": 89.1,
+    "key": "D major",
+    "voice_windows_s": [
+     27.5
+    ],
+    "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
+   },
+   "status": "kept"
+  },
+  {
+   "request": 6,
+   "id": "R4",
+   "role": "cloud",
+   "use": "Future Sam on his lavender cloud: section 12 from the cloud (4:54.8) and section 14, stopped dead on the cut to the deadpan look to camera",
+   "model": "lyria-3.5",
+   "sent_at": "2026-12-06T15:44:03",
+   "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
+   "terms": "Google generative AI terms",
+   "prompt_sha256": "83628701a18b883c1a38b74fdaab3f5f6070f4a49e9223396b2cf4df8fb712b3",
+   "result": "audio returned",
+   "file": "score/R4.mp3",
+   "file_sha256": "d8c59351c13c7050ef3bd1bda3dfa8c9eaeee830cd5b858a2e53c4044aa1eca8",
+   "duration_s": 59.45,
+   "check": {
+    "tempo_bpm": 73.83,
+    "key": "G major",
+    "voice_windows_s": [
+     0.0,
+     2.5,
+     5.0,
+     20.0,
+     27.5
+    ],
+    "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
+   },
+   "status": "kept"
+  },
+  {
+   "request": 7,
+   "id": "R5",
+   "role": "hall",
+   "use": "sections 16-17: the museum returns; E1 in the hall thins into this sparse minuet; it ends on its open chord on the hold after \"counted.\"",
+   "model": "lyria-3.5",
+   "sent_at": "2026-12-06T15:44:21",
+   "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
+   "terms": "Google generative AI terms",
+   "prompt_sha256": "176a8339828c3c3a3c6720e014dc477baa30fb3058d7c47d54bd8bd64cb312c3",
+   "result": "audio returned",
+   "file": "score/R5.mp3",
+   "file_sha256": "c7940432ffc0e935d187b13e433bf496a8d9f1463a4d537e9d5692956d361981",
+   "duration_s": 61.0,
+   "check": {
+    "tempo_bpm": 71.78,
+    "key": "D# major",
+    "voice_windows_s": [
+     20.0,
+     27.5
+    ],
+    "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
+   },
+   "status": "kept"
+  }
+ ]
+}

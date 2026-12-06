@@ -61,7 +61,7 @@ B.freeze = q12(w0(14, 'considering'));         // C1b cut: pour drawing 2, the l
 B.clink = q12(Math.max(B.freeze + 1.5, B.end14)); // pour drawing 3: back to the pour; one teacup clink as the line ends
 B.flip = q12(B.clink + 0.25);                   // C2: the page lifts and swings at the lens, faster and faster; its last drawing is the cut to D1 on "Then"
 B.catch = q12(B.version + 0.42);              // Future Sam catches the moving-day card
-B.sign0 = q12(B.noResp - 0.08), B.sign1 = B.sign0 + 1.25;   // he signs (soft signing sounds)
+B.sign0 = q12(B.noResp - 0.08), B.sign1 = q12(B.sign0 + 1.25);   // he signs (soft signing sounds)
 
 // ------------------------------------------------------------------ shots (cuts), in order
 const SHOTS = [
@@ -355,7 +355,7 @@ function shotB3(t, g) {
 const NOUN = p => { const w = say(14, p).words; return w[w.length - 1].t0; };
 const ITEMS = [['moving', NOUN('the moving')], ['favour', NOUN('another favour')], ['project', NOUN('weekend project')], ['invite_birthday', NOUN('three')],
   ['invite_dinner', NOUN('unrelated')], ['invite_wedding', NOUN('invitations')], ['books', NOUN('those books')], ['voucher', NOUN('that voucher')],
-  ['shoebox', NOUN('the shoes')]].map(([k, tt]) => [k, q12(tt) - 2 / 12]);
+  ['shoebox', NOUN('the shoes')]].map(([k, tt]) => [k, q12(q12(tt) - 2 / 12)]);   // q12 again: exact frame times (no float drift)
 const STACK_S = 0.42;
 let PROBE_CTX = null; const probeCtx = () => PROBE_CTX || (PROBE_CTX = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d'));
 function lapAt(info, toSet) { const h = toSet(info.hip), st = toSet(info.seat); return { x: h.x + 92 * FS_S / 0.93, y: st.y - 26 * FS_S / 0.93 }; }
@@ -371,7 +371,7 @@ function stackDraw(g, t, base, n0) {   // items landed by t, the newest dropping
 function fsC1(t) {
   if (t < B.pour0) {
     let last = -9; for (const [, tt] of ITEMS) if (t >= tt) last = tt;
-    const nod = t - last < 3 / 12 && t - last >= 1 / 12;   // a serene nod as each one lands
+    const kn = dr(t, last), nod = kn >= 1 && kn < 3;   // a serene nod as each one lands
     return { pose: 'sip', drawing: 0, holdB: 'teapot', mod: nod ? { head: { tilt: 4 } } : undefined, t: fl12(t) - SH.C1.t0 };
   }
   // the pour: drawing 0, then 1 held (pouring) to the freeze with a slow nod; 2 the look (C1b); 3 back to the pour (the clink)

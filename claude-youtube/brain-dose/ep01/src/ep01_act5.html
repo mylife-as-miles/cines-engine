@@ -49,12 +49,12 @@ const B = {
   somewhere: w0(18, 'Sam has somewhere'), yellow: w0(18, 'The yellow shoes'), stillThere: w0(18, 'still there'), end18: sec(18).t1,
 };
 B.s19 = q12(A.t1 - 12);                       // §19: the act's last 12 s (acts.json: §18 + the lacing gap + 12 s)
-B.ped = B.s19 + 4, B.mark = q12(A.t1 - 3);   // 4 s walk, 5 s pedestal, 3 s wordmark
+B.ped = q12(B.s19 + 4), B.mark = q12(A.t1 - 3);   // 4 s walk, 5 s pedestal, 3 s wordmark
 B.pull = q12(B.added);                         // the pull out starts on "We've added..."
 B.pullN = 18;                                  // drawings (on 2s)
 B.snap = q24(B.counted);                       // the lid lands as "...counted." ends
-B.fall = B.snap - 5 / 24;                      // POPW.boxSnap {settle}: 5 drawings down on 1s, impact, bounce, settle, shut
-B.cutG = B.snap + 8 / 24;                      // cut on the snap to the 07:05 master (as the 00:48 snap)
+B.fall = q24(B.snap - 5 / 24);                     // POPW.boxSnap {settle}: 5 drawings down on 1s, impact, bounce, settle, shut
+B.cutG = q24(B.snap + 8 / 24);                     // cut on the snap to the 07:05 master (as the 00:48 snap)
 // §18: the action starts under the narration; the tail (~9 s, foley only) is the sitting, the laces, the standing, the exit
 B.look = q12(B.tuesday + 0.25);
 B.walkIn = q12(B.nothing + 0.1);
@@ -65,9 +65,9 @@ B.lean = q12(w0(18, 'to be'));                     // he leans in a touch closer
 B.insH = q12(B.yellow - 0.17);                 // G2: the hand closes on the pair on "still there"
 B.touch = q12(B.stillThere);
 B.lift = q12(Math.max(B.end18, B.touch + 0.75));   // the pair comes up as the sentence ends (main: the action starts under the line)
-B.carry = B.lift + 8 / 12, B.carryN = 8;         // 8 walk drawings to the bench
-B.sit = B.carry + B.carryN / 12;
-B.shoesOn = B.sit + 0.5;
+B.carry = q12(B.lift + 8 / 12), B.carryN = 8;   // (every derived beat re-snapped with q12: exact frame times, no float drift)         // 8 walk drawings to the bench
+B.sit = q12(B.carry + B.carryN / 12);
+B.shoesOn = q12(B.sit + 0.5);
 // the laces, both shoes: foot-relative hand keys on sit_lace (its arms aim at a foot: ft 'B' | 'F', fo offset), on 2s.
 // Per shoe: pinch the ends, pull them up, cross, the loop, pull tight (a small nod); then the hands go to the other
 // shoe, the same again, and a pat on both. [drawings, aF fo, aB fo, hand shape, head tilt, laces: 1 held | 2 taut]
@@ -83,13 +83,13 @@ const LACE_SEQ = (() => {
   q.total = d; return q;
 })();
 B.lace0 = q12(B.shoesOn + 0.25);
-B.laceEnd = B.lace0 + LACE_SEQ.total / 12;
-B.insL = B.lace0 + LACE_SEQ[0].n / 12;         // G3: cut in on the first pull (on the action)
+B.laceEnd = q12(B.lace0 + LACE_SEQ.total / 12);
+B.insL = q12(B.lace0 + LACE_SEQ[0].n / 12);         // G3: cut in on the first pull (on the action)
 B.insLOut = B.laceEnd;                         // back to the wide on the pat
-B.stand = B.laceEnd + 4 / 12;
-B.exit = B.s19 - 1.5;                          // he is out of frame right just before §19 (no empty room)
-B.glance = Math.max(B.stand + 6 / 12, B.exit - 10 / 12);
-B.toe = B.s19 + 2.5;                           // the toe catches the paving lip: the first scuff
+B.stand = q12(B.laceEnd + 4 / 12);
+B.exit = q12(B.s19 - 1.5);                          // he is out of frame right just before §19 (no empty room)
+B.glance = q12(Math.max(B.stand + 6 / 12, B.exit - 10 / 12));
+B.toe = q12(B.s19 + 2.5);                           // the toe catches the paving lip: the first scuff
 
 // ------------------------------------------------------------------ shots (cuts), in order
 const SHOTS = [

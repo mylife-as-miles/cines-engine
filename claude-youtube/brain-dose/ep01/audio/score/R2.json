@@ -1,0 +1,8 @@
+{
+ "id": "R2",
+ "role": "inquiry",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A restrained, curious plucked rhythm for the explanation scenes of a deadpan animated essay about a psychology study: pizzicato strings, a harp and a soft marimba playing a quiet circling figure that keeps stepping upward, like a staircase turning back on itself. 100 BPM in 4/4, in D minor. Sparse for the first twenty seconds, just the plucked figure, then a pizzicato cello and a light bass join. Even, low dynamics and plenty of space so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close, clean recording. It starts at once on the downbeat with no intro, keeps one steady feel for about ninety seconds, and ends cleanly on a single plucked note. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]"
+}

@@ -37,6 +37,15 @@
  *   sample      {panel:{n, label}, field:{n, label, groups:[{n, label}]}, source, t, cues}  pictogram samples
  *   bars        {title, bars:[{label, k, n}], caveat, source, t, cues}  equal axis 0-100%, percent = k / n
  *   scale       {title, unit, min, max, mid, midLabel, items:[{label, v}], caption, source, t, cues}
+ *   (added for Ep01 full production; without them every builder draws exactly as before)
+ *   choice      sway(t, phase) -> radians: the cards swing as a pendulum from their string's anchor (a hold)
+ *   conditions  cues cross, arrow, arrowR, wave, hop, pulse [..]; popHeads, popEarlier: one visible build per clause
+ *   bars        beats {cat: [[i, cue]], value: [[i, cue]], bar: [[i, cue]], title: [cue], source: [cue]} (2-drawing
+ *               pops on what is already there) and cues.gap (a dashed level line from bar 1's top to bar 2, a bracket)
+ *   sourceCard  pulse: a scale for a beat (1 = none)
+ *   BDR.setEdge(margin) the edge guard: any BDR type whose box comes within margin px of the frame edge (through
+ *               the current transform) fades out, gone before the edge reaches it: never a partial word. Off by default.
+ *               BDR.textLog = [] records every guarded piece in device px (an edge sweep reads it).
  *   Every builder accepts cues: {stepName: seconds} to retime its build to the voice-over; the defaults
  *   (BDR.CUES[name]) already respect the script's holds. BDR.BUILD[name] lists the build order in words and
  *   BDR.checkHolds(name, cues, endT) returns the holds the cues would break ([] = fine).
@@ -376,7 +385,9 @@
     const sc = d === 0 ? 1.12 : d === 1 ? 0.96 : 1;
     // o.sway(t, phase) -> radians overrides the default counter-phase sway (e.g. a pendulum through a hold)
     const sway = t == null ? 0 : o.sway ? o.sway(t, phase) : (Math.floor(D(t) / 8) % 2 ? 1 : -1) * (phase ? -1 : 1) * 1.2 * Math.PI / 180;
-    g.save(); g.translate(cx, cy - 60); g.rotate(sway); g.scale(sc, sc); g.translate(0, 60);
+    g.save();
+    if (o.sway) { g.translate(cx, -40); g.rotate(sway); g.translate(0, cy - 20); g.scale(sc, sc); g.translate(0, 60); }   // a pendulum from the string's anchor
+    else { g.translate(cx, cy - 60); g.rotate(sway); g.scale(sc, sc); g.translate(0, 60); }
     font(g, 'label'); const s = up('label', text), w = tw(g, s) + 76, h = 92;
     const ea = edgeAlpha(g, -w / 2 + 38, -h / 2 + 24, w - 76, h - 48, s); if (ea <= 0) { ls(g, 0); g.restore(); return; }
     g.globalAlpha *= ea;
@@ -626,10 +637,10 @@
       });
       if (c.gap != null && t != null && on(t, c.gap) && data.length >= 2) {   // the gap: level line from bar 1's top, a bracket at bar 2
         const p0 = Math.round(100 * data[0].k / data[0].n), p1 = Math.round(100 * data[1].k / data[1].n), ya = pct(p0), yb = pct(p1);
-        const xa = x0 + step * 0.5 + bw / 2, xb = x0 + step * 1.5 + bw / 2 + 34, kL = prog(t, c.gap, 3), kB = prog(t, c.gap + 3 / 12, 2);
+        const xa = x0 + step * 0.5 + bw / 2 + 6, xe = x0 + step * 1.5 + bw / 2, xb = x0 + step * 1.5 - bw / 2 - 24, kL = prog(t, c.gap, 3), kB = prog(t, c.gap + 3 / 12, 2);
         g.save(); g.strokeStyle = T.terracotta; g.lineWidth = 4; g.lineCap = 'round'; g.setLineDash([14, 12]);
-        g.beginPath(); g.moveTo(xa + 6, ya); g.lineTo(xa + 6 + (xb - xa - 6) * kL, ya); g.stroke(); g.setLineDash([]);
-        if (on(t, c.gap + 3 / 12)) { const ym = ya + (yb - ya) * kB; g.lineWidth = 5; g.beginPath(); g.moveTo(xb - 12, ya); g.lineTo(xb, ya); g.lineTo(xb, ym); if (kB >= 1) g.lineTo(xb - 12, yb); g.stroke(); }
+        g.beginPath(); g.moveTo(xa, ya); g.lineTo(xa + (xe - xa) * kL, ya); g.stroke(); g.setLineDash([]);
+        if (on(t, c.gap + 3 / 12)) { const ym = ya + (yb - ya) * kB; g.lineWidth = 5; g.beginPath(); g.moveTo(xb, ya); g.lineTo(xb, ym); if (kB >= 1) g.lineTo(xb + 14, yb); g.stroke(); }
         g.restore();
       }
       if (t == null || on(t, c.title)) { const tk = beatK(t, B.title); g.save(); if (tk !== 1) scaleAbout(g, 1050, 150, tk); tag(g, o.title || 'ACTUAL REDEMPTION', 1050, 150, { kind: 'solid', colour: T.forest, align: 'center', t: t == null ? null : t - c.title }); g.restore(); }

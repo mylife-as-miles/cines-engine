@@ -8,13 +8,18 @@
   with t on the EPISODE clock; frames [f0, f1) of design/acts.json; every beat hangs on a word (EP.say). Deterministic.
   Shots (continuous):
     3A  from Act 2's last frame (pixel-identical): the two vouchers (3 WEEKS / 2 MONTHS) in World's café; "Which
-        group...": a dessert fork hovers between them through the prediction hold, settles over 2 MONTHS, taps on "hungry"
+        group...": World's dessert fork hovers between them (a dip on "eat"), swings through the 1.8 s hold, drifts over
+        2 MONTHS; the camera pushes toward it on "safer bet", the fork bobs on "chances", voucher and camera settle on
+        "less pressure", the tines slide on "choose a day", two taps on "hungry"
     3B  "A separate group of eighty students": the café slides up and away; BDR.sample: PREDICTION PANEL n = 80; on
         "longer deadline" the panel's prediction as a thought bubble (a 2 MONTHS voucher: an illustration, not a result);
         FIELD EXPERIMENT n = 64 dividing into two groups of 32, stamped 3 WEEKS / 2 MONTHS; source [3], Experiment 4
     3C  §10 (mid-silence after "other students"): push across to BDR.bars, ACTUAL REDEMPTION: 3 WEEKS 10 of 32 (31%),
         2 MONTHS 2 of 32 (6%), equal axis 0-100%, World's counter bell rings as each value lands; both held >= 4 s;
-        the caveat; source [3], p. 940, Fig. 5
+        the caveat; source [3], p. 940, Fig. 5. Beats on what is there: each category and value pops as it is said,
+        the 6% bar squashes on "less likely to get the cake", the source pulses on "Suzanne Shu", 3B's thought bubble
+        comes back small and is set aside on "Not a prediction", ACTUAL REDEMPTION pops on "Actual", and on "the
+        reversal is striking" a dashed level line from 31% across to the 6% bar, with a bracket on the gap
     3D  §11: the chart page flips up like a calendar page onto the month (wordless: no letters, no dates); the café
         appointment pops onto a Saturday ("procrastination"), treats on Sundays ("enjoyable"), a hop ("pleasure"), work
         blocks ("work"), the busy overflow ("busy"), a shudder ("later"); the source stays until "Sam"
@@ -23,9 +28,10 @@
         voucher is left on the last Saturday and fades on "left"; the guard puts an empty plate under glass on the first
     3F  "Where, exactly...": an enormous blank future month (lavender pale) unfolds behind; the café bell rings ("extra")
         and becomes the phone notification (#86CFEA), landing on Look B's Act 4 A1 framing (960, 650, s 5): a match cut
-  Stand-ins (EP.standin) until the kit pieces land: World forkHover, appointmentBlock, plateUnderGlass, bellToPhone (+ the
-  shared phone notification; Look B's screen copied meanwhile); Characters E push_block_v2 (his v1 push meanwhile) and
-  F place_plate_v2.
+  Type never crosses a frame edge: BDR.setEdge(32) fades a word out before an edge reaches it (the slides).
+  Stand-ins (EP.standin) until the kit pieces land: Characters E push_block_v2 (his v1 push meanwhile) and F
+  place_plate_v2 (the guard's v1 place meanwhile). World's §9-11 pieces are in (forkHover, appointmentBlock,
+  plateUnderGlass, bellToPhone, the notification phone).
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -41,6 +47,7 @@
 const ACT_N = 3;
 const A = EP.act(ACT_N), { fl12, fl24, q12, q24, c12, clamp, lerp, smooth, easeOut, easeIn, say } = EP;
 POPW.setPalette('editorial');
+BDR.setEdge(32);   // never a partial word: type fades out before a frame edge reaches it (the slides)
 const BT = BDR.T, W = 1920, H = 1080, S = EP.S;
 const w0 = (n, p, k) => say(n, p, k).t0, w1 = (n, p, k) => say(n, p, k).t1;
 const D12 = t => Math.floor(t * 12 + 1e-6);
@@ -51,9 +58,15 @@ const ramp = (t, t0, n, ease) => { const k = dk(t, t0); if (k < 0) return 0; if 
 // ------------------------------------------------------------------ the timeline: every beat hangs on a word
 const T = { start: A.t0, end: A.t1 };
 // §9 03:06
-T.fork = q12(w0(9, 'Which'));                       // the fork hovers in, wavering between the two
+// 3A, ~15 s with only the fork: a camera or build beat every 2-3 s, on the words (no new text, no data)
+T.fork = q12(w0(9, 'Which'));                       // World forkHover comes down and wavers between the two ...
+T.eat = q12(w0(9, 'eat'));                          // ... a little dip on "eat" ...
+T.hold9 = q12(w1(9, 'cake'));                       // ... and swings between them, undecided, through the 1.8 s hold
 T.safer = q12(w0(9, 'Two months'));                 // it drifts over 2 MONTHS
-T.relax = q12(w0(9, 'less pressure'));              // the 2 MONTHS voucher settles, relaxed
+T.bet = q12(w0(9, 'safer bet'));                    // the camera pushes toward 2 MONTHS (8 drawings)
+T.chances = q12(w0(9, 'chances'));                  // the fork bobs
+T.relax = q12(w0(9, 'less pressure'));              // the 2 MONTHS voucher settles, relaxed, and so does the camera
+T.choose = q12(w0(9, 'choose'));                    // the tines slide along the voucher, choosing
 T.tap = q12(w0(9, 'hungry'));                       // the fork taps it twice
 T.panelIn = q12(w0(9, 'A separate'));               // the café slides up and away; the sample graphic comes up (6 drawings)
 const C9 = { panel: q12(w0(9, 'eighty')) - T.panelIn, field: q12(w0(9, 'real vouchers')) - T.panelIn,
@@ -63,7 +76,20 @@ T.think = q12(w0(9, 'longer deadline'));             // the panel's prediction a
 T.bars = EP.even(Math.round(((w1(9, 'other students') + w0(10, 'Of')) / 2) * 24)) / 24;   // push across to the bars, mid-silence
 const C10 = { axis: 0, title: 2 / 12, source: 0, bar1: q12(w0(10, 'ten')) - T.bars, bar2: q12(w0(10, 'only two')) - T.bars,
   caveat: q12(w0(10, 'small experiment')) - T.bars };
-T.ding1 = T.bars + C10.bar1 + 4 / 12; T.ding2 = T.bars + C10.bar2 + 4 / 12;   // the bell as each value lands
+T.ding1 = T.bars + C10.bar1 + 4 / 12; T.ding2 = T.bars + C10.bar2 + 4 / 12;   // the bell as each value lands (Sound: 222.083, 228.417)
+// 3C, ~33 s with both values up: beats on what is there (no new numbers, no new text)
+const B10 = {
+  cat: [[0, q12(w0(10, 'three weeks'))], [1, q12(w0(10, 'two months'))], [1, q12(w0(10, 'more time'))]],   // the category pops as it is named
+  value: [[0, q12(w0(10, 'thirty-one'))], [1, q12(w0(10, 'six percent'))]],                             // the value pops as it is said
+  bar: [[1, q12(w0(10, 'less likely'))]],                                                                // "less likely to get the cake": the 6% bar
+  title: [q12(w0(10, 'Actual'))], source: [q12(w0(10, 'Suzanne'))],
+};
+T.notPred = q12(w0(10, 'Not a prediction'));        // the 3B thought bubble comes back, small, and is set aside
+T.aside = q12(w1(10, 'prediction'));
+T.gap = q12(w0(10, 'reversal'));                    // "the reversal is striking": the gap (a level line from 31%, a bracket)
+for (const k of ['cat', 'value', 'bar']) B10[k] = B10[k].map(([i, c]) => [i, c - T.bars]);
+B10.title = B10.title.map(c => c - T.bars); B10.source = B10.source.map(c => c - T.bars);
+C10.gap = T.gap - T.bars;
 T.actual = q12(w0(10, 'Actual'));
 // §11 04:06
 T.flip = EP.even(Math.round(((w1(10, 'striking') + w0(11, 'They')) / 2) * 24)) / 24;   // the chart page flips up (6 drawings)
@@ -105,18 +131,35 @@ function voucher(g, v, i, o) {
   g.restore();
 }
 function cafe(g, t) { return POPW.cafe(g, { t: fl12(t) }); }   // World: the café (salmon is the café's)
-function forkAt(t) {   // the hovering fork's tines (screen px): wavers, then settles over 2 MONTHS and taps
+// the hovering fork (World forkHover: origin = the tines' tips, s 1.5 = 228 long, the handle up and right): wavers
+// between the two through "Which group ... cake?" and the hold, dips on "eat", drifts over 2 MONTHS, bobs on "chances",
+// slides along it on "choose", taps it twice on "hungry"
+const FORK_S = 1.5;
+function forkAt(t) {   // -> {x, y, rot, o} in set px, or null
   if (t < T.fork) return null;
   const d = dk(t, T.fork), inK = ramp(t, T.fork, 6, easeOut);
-  let x = 960 + Math.sin(d * 0.55) * 300, y = 380 - (1 - inK) * 520 + Math.sin(d * 1.1) * 18;
-  if (t >= T.safer) { const k = ramp(t, T.safer, 8, easeOut); x = lerp(x, 1360, k); y = lerp(y, 400, k); }
-  if (t >= T.tap) { const p = dk(t, T.tap); y = 400 + (p < 8 ? [0, 30, 50, 20, 0, 30, 50, 20][p] : 0); }
-  return { x, y };
+  let x = 960 + Math.sin(d * 0.55) * 300, y = 380 - (1 - inK) * 520 + Math.sin(d * 1.1) * 18, rot = Math.cos(d * 0.55) * 0.12;
+  const o = { t: fl12(t) - T.fork };
+  const bump = (t0, ks) => { if (t >= t0 && dk(t, t0) < ks.length) o.dip = ks[dk(t, t0)]; };
+  bump(T.eat, [0.45, 0.9, 0.45]);
+  if (t >= T.safer) { const k = ramp(t, T.safer, 8, easeOut); x = lerp(x, 1360, k); y = lerp(y, 470, k); rot = lerp(rot, -0.05, k); }
+  bump(T.chances, [0.35, 0.7, 0.35]);
+  if (t >= T.choose && dk(t, T.choose) < 7) x += [-30, -60, -40, 0, 36, 20, 0][dk(t, T.choose)];
+  if (t >= T.tap && dk(t, T.tap) < 8) { const p = dk(t, T.tap); o.tap = ((p % 4) + 1) / 4; o.dip = 0; }   // two taps, 4 drawings each
+  return { x, y, rot, o };
+}
+// the camera: a push toward 2 MONTHS on "safer bet" (8 drawings), its settle on "less pressure" (kept inside the set)
+function cam3A(t) {
+  const a = ramp(t, T.bet, 8, easeOut), b = ramp(t, T.relax, 8, smooth);
+  return { z: lerp(lerp(1, 1.18, a), 1.1, b), cx: lerp(lerp(960, 1100, a), 1040, b), cy: lerp(lerp(540, 560, a), 552, b) };
 }
 function shot3A(t, g) {
+  const c = cam3A(t);
+  g.save(); g.translate(960 - c.cx * c.z, 540 - c.cy * c.z); g.scale(c.z, c.z);
   cafe(g, t);
   VOU.forEach((v, i) => voucher(g, v, i, i === 1 && t >= T.relax ? { sy: [1, 0.96, 1.02, 1][Math.min(3, dk(t, T.relax))] } : {}));
-  const f = forkAt(t); if (f) EP.standin(g, 'forkHover (World 9)', f.x - 30, f.y - 250, 60, 260);
+  const f = forkAt(t); if (f) POPW.forkHover(g, f.x, f.y, FORK_S, Object.assign({ rot: f.rot, lw: 2.75 }, f.o));
+  g.restore();
 }
 
 // ------------------------------------------------------------------ 3B: the sample; 3C: the bars
@@ -128,22 +171,34 @@ function sampleAt(g, t) {
   const d = dk(t, T.think), out = t >= T.panelIn + C9.field ? dk(t, T.panelIn + C9.field) + 1 : 0, sc = out ? [0.8, 0.4][out - 1] : 1;
   g.save(); g.fillStyle = BT.white; g.strokeStyle = BT.forest; g.lineWidth = 3;
   [[600, 560, 12], [650, 505, 18], [715, 445, 26]].forEach(([x, y, r], i) => { if (d >= i) { g.beginPath(); g.arc(x, y, r * sc, 0, Math.PI * 2); g.fill(); g.stroke(); } });
-  if (d >= 3) {
-    const b = d === 3 ? 0.7 : d === 4 ? 1.06 : 1, k = b * sc, cx = 880, cy = 330;
-    g.translate(cx, cy); g.scale(k, k);
-    g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.moveTo(Math.cos(a) * 190 + 56, Math.sin(a) * 110); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, 0, Math.PI * 2); } g.fill();
-    g.beginPath(); g.ellipse(0, 0, 215, 135, 0, 0, Math.PI * 2); g.fill();
-    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, a - 1.2, a + 1.2); g.stroke(); }
-    const v = POPW.voucher(g, 0, -6, 0.62, { rot: 0.04, lw: 2.5 });
-    BDR.stamp(g, '2 MONTHS', v.stamp.x + 4, v.stamp.y + 28, { size: 26, angle: 6, colour: BT.terracotta, seed: 4 });
-  }
+  if (d >= 3) thought(g, 880, 330, (d === 3 ? 0.7 : d === 4 ? 1.06 : 1) * sc);
+  g.restore();
+}
+// the panel's prediction: a cloud bubble with a 2 MONTHS voucher in it (an illustration, not a result), centre cx, cy
+function thought(g, cx, cy, k, lw) {   // lw: its line in local px (3 = as in 3B, scaled with it)
+  g.save(); g.fillStyle = BT.white; g.strokeStyle = BT.forest; g.lineWidth = lw || 3;
+  g.translate(cx, cy); g.scale(k, k);
+  g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.moveTo(Math.cos(a) * 190 + 56, Math.sin(a) * 110); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, 0, Math.PI * 2); } g.fill();
+  g.beginPath(); g.ellipse(0, 0, 215, 135, 0, 0, Math.PI * 2); g.fill();
+  for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, a - 1.2, a + 1.2); g.stroke(); }
+  const v = POPW.voucher(g, 0, -6, 0.62, { rot: 0.04, lw: 2.5 });
+  BDR.stamp(g, '2 MONTHS', v.stamp.x + 4, v.stamp.y + 28, { size: 26, angle: 6, colour: BT.terracotta, seed: 4 });
   g.restore();
 }
 function barsAt(g, t, o) {
-  BDR.bars(g, null, { t: t - T.bars, cues: o && o.noSource ? Object.assign({}, C10, { source: 1e6 }) : C10 });
+  BDR.bars(g, null, { t: t - T.bars, cues: o && o.noSource ? Object.assign({}, C10, { source: 1e6 }) : C10, beats: B10 });
   for (const [td, i] of [[T.ding1, 0], [T.ding2, 1]]) if (t >= td) {   // World 10 counterBell {ring}: by each value as it lands
     const x = 640 + (1460 - 640) / 2 * (i + 0.5) + 130, y = i ? 700 : 520;
     POPW.counterBell(g, x, y, 0.8, { ring: dk(t, td) < 6 ? dk(t, td) / 6 + 1 / 12 : null, lw: 2.75 });
+  }
+  // "Not a prediction": the panel's thought comes back, small, beside the 2 MONTHS bar (3 drawings) ... and on "prediction"'s
+  // end it is set aside: it slides down and away to the right, shrinking, and pops (5 drawings)
+  if (t >= T.notPred && (t < T.aside || dk(t, T.aside) < 5)) {
+    const a = dk(t, T.notPred), out = t >= T.aside ? dk(t, T.aside) : -1;
+    let k = 0.4 * (a < 3 ? [0.6, 1.12, 1][a] : 1), x = 1520, y = 360;
+    if (out >= 0) { const u = (out + 1) / 5; x = lerp(1520, 1700, u); y = lerp(360, 560, u); k = 0.4 * lerp(1, 0.35, u); }
+    if (out < 4) thought(g, x, y, k, 2.6 / k);
+    else if (POPW.fx && POPW.fx.dust) POPW.fx.dust(g, x, y, 0.6, 1 / 12, { colour: 'white' });
   }
 }
 function shot3B(t, g) {
@@ -181,10 +236,10 @@ function monthAt(g, t, o) {
 function sourceStay(g, t) {   // [3] stays from the bars to the example (static: no re-entry)
   if (t < T.sam) BDR.sourceCard(g, 96, 54, { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5' });
 }
-function appointment(g, x, y, w, h, t, o) {   // World 13 appointmentBlock: a salmon block with a cake pictogram (stand-in)
-  o = o || {}; g.fillStyle = BT.salmon; g.beginPath(); g.roundRect(x, y, w, h, 8); g.fill();
-  EP.standin(g, 'appointmentBlock (World 13)', x, y, w, h);
-  if (o.voucher != null) POPW.voucher(g, x + w / 2, y - 30 * (w / 220), 0.36 * (w / 220), { rot: -0.08, fade: o.voucher, lw: 2 });   // World voucher {fade}: washes grey and away at expiry
+function appointment(g, x, y, w, h, t, o) {   // World appointmentBlock (x, y here = its top left), the mini voucher standing on it
+  o = o || {}; const a = POPW.appointmentBlock(g, x + w / 2, y + h, w, h, { lw: 2.5, skew: o.skew || 0 });
+  if (o.voucher != null) { const vs = 0.36 * (w / 230); POPW.voucher(g, a.top.x, a.top.y - 99 * vs, vs, { rot: -0.08, fade: o.voucher, lw: 2 }); }   // World voucher {fade}: washes grey and away at expiry
+  return a;
 }
 function shot3D(t, g) {
   // the chart page flips up about its top edge (a calendar page), the month underneath
@@ -212,6 +267,8 @@ const BLOCK = { w: 230, h: 160 };
 const BELL = { x: 84, y: FLOOR.y, s: 0.9 };                // the café bell at the start of the floor (it becomes the phone)
 const SHOVE = T.shove;                                     // the shove drawing of each push
 T.fall = SHOVE[3] + 3 / 12;                               // the fourth shove puts it past the last Saturday: it tips and drops
+const PLATE = { x: 507, y: FLOOR.y, s: 0.7 };
+T.domePlate = T.plate + 6 / 12;                           // the dome comes down over the empty plate
 T.plateWalk = T.plate - 14 / 12;                          // the guard walks in from the left to the first Saturday
 function blockX(t) {   // the café block's left edge: one tile per shove, 3 drawings on 2s
   let x = tileAt(0).x + (FLOOR.w - BLOCK.w) / 2;
@@ -243,18 +300,21 @@ function floorScene(g, t, o) {
     appointment(g, x, y, w, h, t, { voucher: 0 });
     return;
   }
-  // the guard brings an empty plate to the first Saturday and puts it under glass (World 12, Characters F: stand-ins)
+  // the guard brings an empty plate to the first Saturday and puts it under glass (World plateUnderGlass at the tile's
+  // (507, 880), s .7: the dome held at his reach (domeFrom 140), then down over 6 drawings; Characters F place_plate_v2)
+  if (t >= T.plate) POPW.plateUnderGlass(g, PLATE.x, PLATE.y, PLATE.s, { dome: ramp(t, T.domePlate, 6, easeIn), domeFrom: 140, lw: 2.75 });
   if (t >= T.plateWalk) {
     const gx = 380, walking = t < T.plate, x = walking ? lerp(-140, gx, (fl12(t) - T.plateWalk) / (T.plate - T.plateWalk)) : gx;
     POPP.figure(g, 'guard', { x, y: FLOOR.y, scale: S * 0.78, facing: 1, pose: walking ? 'walk' : 'place', t: walking ? fl12(t) - T.plateWalk : t - T.plate });
-    if (!walking) EP.standin(g, 'plateUnderGlass {dome} (World 12) + guard place_plate_v2 (Characters F)', gx - 60, FLOOR.y - 260, 240, 260);
+    if (!walking) EP.standin(g, 'guard place_plate_v2 (Characters F)', gx - 75, FLOOR.y - 235, 150, 235);
   }
   // the café block: shoved Saturday to Saturday; the fourth shove puts it past the last one: it tips over the edge and drops
   const bx = blockX(t), over = bx + BLOCK.w - FLOOR_END, fd = t >= T.fall ? dk(t, T.fall) : -1;
   if (fd < 8) {
     g.save();
     if (over > 0) { const a = Math.min(0.45, over / 300) + (fd >= 0 ? 0.25 * (fd + 1) : 0); g.translate(FLOOR_END, FLOOR.y + (fd >= 0 ? 26 * (fd + 1) * (fd + 1) : 0)); g.rotate(a); g.translate(-FLOOR_END, -FLOOR.y); }
-    appointment(g, bx, FLOOR.y - BLOCK.h, BLOCK.w, BLOCK.h, t, fd >= 0 ? {} : { voucher: 0 });
+    let skew = 0; SHOVE.forEach(sh => { if (t >= sh && dk(t, sh) < 2) skew = [0.08, 0.03][dk(t, sh)]; });   // the lean as it is shoved
+    appointment(g, bx, FLOOR.y - BLOCK.h, BLOCK.w, BLOCK.h, t, fd >= 0 ? { skew } : { voucher: 0, skew });
     g.restore();
   }
   if (fd >= 0) {   // the voucher slides off as it goes, and is left on the last Saturday; it fades at expiry ("left")
@@ -279,23 +339,6 @@ function shot3E(t, g) {
 // 3F: the enormous blank future month (lavender pale: next month) unfolds behind the floor; the bell becomes the phone.
 // The phone lands where Look B's Act 4 opens (A1: POPW.phone at 960, 650, s 5, the moving-day notification + its glow).
 const PHONE = { x: 960, y: 650, s: 5 };
-function phoneScreen(notif) {   // = Look B's ep01_act4 phoneScreen (until World's shared phone notification lands)
-  return (g, w, h) => {
-    g.fillStyle = '#26323F'; g.fillRect(0, 0, w, h);
-    if (!notif) return;
-    const y = 7;
-    g.fillStyle = 'rgba(134,207,234,.55)'; g.beginPath(); g.roundRect(1.5, y - 2, w - 3, 25, 6); g.fill();
-    g.fillStyle = BT.white; g.beginPath(); g.roundRect(3.5, y, w - 7, 21, 5); g.fill();
-    g.fillStyle = BT.cream; g.strokeStyle = BT.ink; g.lineWidth = 0.7; g.beginPath(); g.rect(7, y + 5, 11, 11); g.fill(); g.stroke();
-    g.fillStyle = BT.burnt; g.fillRect(11.4, y + 5, 2.2, 11);
-    g.fillStyle = 'rgba(27,24,32,.22)'; g.beginPath(); g.roundRect(21, y + 6, 12, 3, 1.5); g.fill(); g.beginPath(); g.roundRect(21, y + 12, 9, 3, 1.5); g.fill();
-  };
-}
-function glow(g, x, y, r, a) {   // = Look B's halo (#86CFEA: the ~04:30 notification only)
-  const gr = g.createRadialGradient(x, y, 0, x, y, r);
-  gr.addColorStop(0, 'rgba(134,207,234,' + a + ')'); gr.addColorStop(1, 'rgba(134,207,234,0)');
-  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-}
 function shot3F(t, g) {
   g.fillStyle = BT.cream; g.fillRect(0, 0, W, H);
   // unfold: first across (8 drawings), then down (8 drawings), from the end of the floor
@@ -309,11 +352,11 @@ function shot3F(t, g) {
   // Sam at the end of the floor, small in front of it, looking up
   POPP.figure(g, 'sam', { x: FLOOR_END - BLOCK.w + 40 - 120, y: FLOOR.y, scale: S * 0.78, facing: 1, shoes: 'battered', pose: 'look_up', t: t - T.month });
   // "extra time?": the bell rings (6 drawings), then becomes the phone and comes up to Act 4's framing (8 drawings)
+  // World bellToPhone (ring: false, it has rung): u = i/8, one drawing each; at u 1 it is exactly Look B's A1 phone call
   if (t < T.phone) { bell(g, t, t >= T.ring ? dk(t, T.ring) / 6 + 1 / 12 : null); return; }
-  const u = ramp(t, T.phone, 8, easeOut), x = lerp(BELL.x, PHONE.x, u), y = lerp(BELL.y - 40, PHONE.y, u), s = lerp(0.9, PHONE.s, u);
-  if (u >= 1) glow(g, PHONE.x, PHONE.y - 160, 520, 0.42);
-  POPW.phone(g, x, y, s, { rot: (1 - u) * -0.5, screen: phoneScreen(u >= 0.5) });
-  EP.standin(g, 'bellToPhone {u} (World 11)', x - 26 * s, y - 50 * s, 52 * s, 100 * s);
+  const u = Math.min(1, (dk(t, T.phone) + 1) / 8);
+  if (u < 1) POPW.bellToPhone(g, BELL.x, BELL.y, BELL.s, { u, to: { x: PHONE.x, y: PHONE.y, s: PHONE.s }, ring: false, t: fl12(t), bloom: 0.42 * u });
+  else POPW.phone(g, PHONE.x, PHONE.y, PHONE.s, { notif: { u: 1 }, rot: 0, t: fl12(t), bloom: 0.42 });   // = ep01_act4 A1, call for call
 }
 
 function drawAct(t, g) {
@@ -331,9 +374,14 @@ function drawAct(t, g) {
 function buildCues() {
   const C = EP.cueSheet({ act: ACT_N });
   for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
-  C.cue('fork.in', T.fork, 'foley', '"Which group": the dessert fork hovers in, wavering (café ambience under)');
+  C.cue('fork.in', T.fork, 'foley', '"Which group": the dessert fork hovers in, wavering between the two (café ambience under)');
+  C.cue('fork.dip', T.eat, 'foley', '"eat": a little dip');
+  C.cue('fork.hold', T.hold9, 'music', 'the 1.8 s hold after "cake?": the fork swings between them, undecided');
   C.cue('fork.safer', T.safer, 'sync', '"Two months": it drifts over 2 MONTHS');
-  C.cue('voucher.relax', T.relax, 'foley', '"less pressure": the 2 MONTHS voucher settles');
+  C.cue('cam.bet', T.bet, 'camera', '"safer bet": the camera pushes toward 2 MONTHS (8 drawings)');
+  C.cue('fork.bob', T.chances, 'foley', '"chances": the fork bobs');
+  C.cue('voucher.relax', T.relax, 'foley', '"less pressure": the 2 MONTHS voucher settles, and the camera with it');
+  C.cue('fork.slide', T.choose, 'foley', '"choose a day": the tines slide along the voucher');
   C.cue('fork.tap', T.tap + 2 / 12, 'foley', '"hungry": tink (and a second 4 drawings later)');
   C.cue('sample.in', T.panelIn, 'foley', 'the café slides up and away (ambience out); the sample graphic comes up');
   C.cue('sample.panel', T.panelIn + C9.panel, 'sync', '"eighty": PREDICTION PANEL n = 80; source [3], Experiment 4');
@@ -346,7 +394,15 @@ function buildCues() {
   C.cue('bell.1', T.ding1, 'foley', 'café bell: 31% lands');
   C.cue('bars.bar2', T.bars + C10.bar2, 'sync', '"only two used it": the 2 MONTHS bar grows');
   C.cue('bell.2', T.ding2, 'foley', 'café bell: 6% lands');
+  B10.cat.forEach(([i, c]) => C.cue('bars.cat' + (i + 1), T.bars + c, 'sync', (i ? '2 MONTHS' : '3 WEEKS') + ' pops as it is named'));
+  B10.value.forEach(([i, c]) => C.cue('bars.value' + (i + 1), T.bars + c, 'sync', (i ? '6%' : '31%') + ' pops as it is said'));
+  C.cue('bars.less', T.bars + B10.bar[0][1], 'foley', '"less likely to get the cake": the 6% bar squashes down and back (a dull thunk)');
+  C.cue('bars.source', T.bars + B10.source[0], 'sync', '"Suzanne Shu": the source card pulses');
+  C.cue('bars.notpred', T.notPred, 'foley', '"Not a prediction": the panel\'s thought bubble comes back, small ...');
+  C.cue('bars.aside', T.aside, 'foley', '... and is set aside (it slides away and pops)');
+  C.cue('bars.title', T.bars + B10.title[0], 'sync', '"Actual voucher redemptions": ACTUAL REDEMPTION pops');
   C.cue('bars.caveat', T.bars + C10.caveat, 'sync', 'Small study, not a universal rate');
+  C.cue('bars.gap', T.gap, 'foley', '"the reversal is striking": a dashed level line from 31% across to the 6% bar, a bracket on the gap');
   C.cue('page.flip', T.flip, 'foley', 'the chart page flips up like a calendar page (6 drawings)');
   C.cue('cal.cafe', T.cafeBlock, 'foley', '"procrastination": the café appointment (and its voucher) pops onto a Saturday');
   C.cue('cal.joy', T.joy, 'foley', '"enjoyable experiences": two nice things pop onto Sundays');
@@ -358,12 +414,13 @@ function buildCues() {
   SHOVE.forEach((p, i) => { C.cue('push.' + (i + 1), p, 'foley', 'Sam shoves the café block to the next Saturday; the bell dings'); });
   C.cue('block.fall', T.fall, 'foley', 'past the last Saturday: the block tips off the end and drops out of frame; the voucher slides off');
   C.cue('guard.in', T.plateWalk, 'foley', 'the guard walks in from the left with an empty plate');
-  C.cue('guard.plate', T.plate, 'foley', 'he puts the empty plate under glass on the first Saturday');
+  C.cue('guard.plate', T.plate, 'foley', 'he sets an empty plate on the first Saturday ...');
+  C.cue('plate.dome', T.domePlate + 5 / 12, 'foley', '... and the glass dome comes down over it (glass)');
   C.cue('voucher.fade', T.fade, 'sync', '"left": the voucher, left on the last Saturday, fades at expiry');
   C.cue('month.unfold', T.month, 'music', '"Where, exactly": the enormous blank future month unfolds');
   C.cue('bell.ring', T.ring, 'foley', '"extra time": the café bell rings ...');
   C.cue('phone.notif', T.phone + 4 / 12, 'sync', '... and becomes a phone: the notification lights (the ~04:30 glow); it comes up to Act 4\'s framing');
-  return C.export({ handoff: { phone: Object.assign({ t: T.phone + 8 / 12 }, PHONE), note: 'POPW.phone at {x, y, s} from this time to Act 3\'s last frame, screen = Look B\'s phoneScreen(true), glow(960, 490, 520, .42): Act 4 A1 cuts in on the same phone' } });
+  return C.export({ handoff: { phone: Object.assign({ t: T.phone + 7 / 12 }, PHONE), note: 'POPW.phone(g, 960, 650, 5, {notif: {u: 1}, rot: 0, t: fl12(t), bloom: .42}) from this time to Act 3\'s last frame: Act 4 A1 cuts in on the same call' } });
 }
 
 window.T = T; window.SHOTS = SHOTS; window.PHONE = PHONE;

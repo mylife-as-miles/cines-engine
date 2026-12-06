@@ -14,7 +14,8 @@ rather than copying them.
 
 | Step | Command | Writes |
 |---|---|---|
-| Narration | `tools/vo_ep01.py speak`, then `check`, `assemble`, `trim` | `vo/takes/`, `vo/check.json`, `vo/vo.wav`, `words.json`, `lines.json` (and the `*_untrimmed` copies) |
+| Narration, pilot | `tools/vo_ep01.py speak`, then `check`, `assemble`, `trim` (all refuse once `vo_pilot.wav` exists) | `vo/takes/`, `vo/check.json`, `vo/vo.wav`, `words.json`, `lines.json` (and the `*_untrimmed` copies) |
+| Narration, episode | `tools/vo_ep01.py speak`, `retake`, `retake2`, then `check_ep`, then `episode` (`episode keep-whisper` when only silences changed) | `vo/takes/P*`, `vo/check.json`, `vo/vo.wav`, `words.json`, `lines.json` (the pilot kept as `*_pilot.*`) |
 | Music (paid; ledger) | `tools/lyria_ep01.py`, then `tools/score_check_ep01.py` | `score/E1.mp3`, `E2.mp3`, `requests.json`, `check.json` |
 | CC0 foley | `tools/fetch_cc0_ep01.py search/add/fetch_all` | `sfx/sources.json`, `gen/cc0_<id>.wav` |
 | Foley library | `tools/foley_ep01.py cand`, then `rank`, then `final` | `gen/cand_*.wav`, `gen/rank.json`, `sfx/*.flac`, `sfx/plan.json` |
@@ -60,6 +61,89 @@ still hears it with 0 errors.
 Unchanged: the words, their durations, the question-to-answer beats, the 1.40 s gap before "And" and the 1.25 s gap
 before "Apparently". The assembly is kept as `vo_untrimmed.wav`, `words_untrimmed.json` and `lines_untrimmed.json`,
 and `lines.json` records the cuts under `trim`.
+
+### The whole episode (sections 3-18)
+
+`vo/vo.wav` is now the whole episode: 464.75 s (11154 frames). The last word ends at 443.75 s, followed by 21.0 s of
+digital silence: the lacing (about 9 s) and section 19's 12 s, which have no narration.
+
+The pilot's 0-48.747 s are copied sample for sample from `vo_pilot.wav`, and `episode` asserts it. `vo_pilot.wav`,
+`words_pilot.json` and `lines_pilot.json` keep the pilot-only versions.
+
+**Takes.** Sections 3-18 are 58 lines (`vo/script.json`, P3_1-P18_2, each tagged with its `para`), spoken with the same
+voice, model and style annotation, one line per request.
+- The first three takes of every line ran about 20 % fast and high. Every line got takes 4-6 with "at a relaxed,
+  measured pace" added.
+- Nine lines that still drifted got takes 7-9 restyled (slower, lower or quieter; `RESTYLE` in the tool).
+- That makes 383 requests for the episode (375 takes and 8 pace tests); the ledger is `vo/takes/requests.jsonl`.
+
+**Picks** (`check_ep`). Each take is measured against the pilot's picks:
+- pitch: median f0 92.1 Hz;
+- pace: articulation rate 2.75 words/s on voiced time;
+- timbre: third-octave long-term spectrum.
+
+Takes are screened on those, then Whisper transcribes in screening order until one is word-perfect and unflagged.
+- The episode's picks have a median pitch of 95.2 Hz and an articulation rate of 2.79 words/s.
+- Seven kept picks carry a small flag. One pick (P6_2) overrides the score after a second pitch estimator.
+- The reasons are in `EP_PICK_WHY` in `tools/vo_ep01.py` and in `lines.json`.
+
+**Level.** Each new line is levelled the way `assemble` levelled the pilot. M1's gain is recovered from `vo_pilot.wav`
+(residual −121.6 dB; W4 is predicted within 0.0 dB), and each line is moved 70 % of the way to it. New lines peak at
+−2.65 dBFS.
+
+**Timing.** Lines sit at speech-to-speech gaps, with digital silence between them:
+- 0.6 s within a paragraph;
+- 1.1 s between paragraphs;
+- 0.50-0.75 s at sentence breaks inside a take (the read's own pause).
+
+The holds (speech end to next speech start; `lines.json` → `episode.holds` and `holds_inside_takes`):
+
+| Where | Hold | Why |
+|---|---|---|
+| "promoted." → "Let's" | 2.283 s | lands section 3 at 49.00 s; the lid snap cuts straight to the cork |
+| "better?" / "special?" | 1.5 s each | script holds; the music and the dinner carry on |
+| §6 "continues." | 1.2 s | the spiral's match cut |
+| §7's four phrases | 1.5 s × 3 | script: four dry phrases |
+| §7 "price." | 3.6 s | Look: the guard, the invitation, the NOT TODAY stamp |
+| §9 "cake?" | 1.8 s | script hold: the prediction |
+| §10 "used it." → "About…" | 0.7 s × 2 | the bars |
+| §10 "percent." | 0.9 s, 1.2 s | the bars land with the café bell |
+| §11 "time?" | 1.5 s | the blank future month |
+| §12 before "Suddenly…" / "Meet Future Sam." | 0.8 s each | the beat |
+| §12 "Sam." | 1.5 s | Future Sam on his cloud |
+| §14 "arrived yet." | 1.5 s | script: the look to camera, one teacup clink |
+| §15 "ahead." | 2.0 s | the merge, the floor plan, the quieter theme |
+| §16 exhibits | 0.8 s × 2 | one exhibit at a time |
+| §16 "happen." | 1.2 s | the tiny guard |
+| §17 "counted." | 2.0 s | the shoes; the match cut to the bedroom |
+| §18 | 1.1, 1.2, 1.5, 1.6 s | Tuesday, slower; the box and the room carry it |
+
+**Section first words.**
+- §3 0:49.00
+- §4 1:13.84
+- §5 1:35.40
+- §6 2:01.10
+- §7 2:28.46
+- §8 2:41.62
+- §9 3:08.23
+- §10 3:38.91
+- §11 4:11.85
+- §12 4:42.20
+- §13 5:09.62
+- §14 5:48.62
+- §15 6:11.01
+- §16 6:24.14
+- §17 6:52.46
+- §18 7:10.28
+
+**Whisper on the whole file.** It finds 5 differences in 936 words, and none is a real error:
+- "Jaclyn" for "Jacqueline";
+- "some day" for "Someday";
+- "Thank you", invented in the silent tail. A timestamped pass hears it only while the 21 s of digital silence is
+  included.
+
+The §14 hold was shortened from 1.8 s to 1.5 s after that pass. `episode keep-whisper` checked that every non-zero
+sample is unchanged and in the same order, then carried the result over.
 
 ## Music (Lyria 3.5: 2 of the pilot's 3 requests; the episode budget is about 8)
 

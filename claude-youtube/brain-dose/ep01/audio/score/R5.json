@@ -1,0 +1,8 @@
+{
+ "id": "R5",
+ "role": "hall",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A pared-down, sparse version of a stately Baroque-style chamber minuet heard in a vast, nearly empty museum hall: a solo harpsichord and a single violin playing short fragments of the minuet with long rests between the phrases. 76 BPM in 3/4, in G major. Quiet, poised and a little hollow, reflective but not sad: no swelling strings, no build, no crescendo, no drop, no percussion. A natural, spacious hall sound with a long, soft reverb tail. It starts at once on the downbeat with no intro, keeps this sparse feel for about a minute, and ends on a soft, open final chord that rings out into the hall. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[A1]]"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "R4",
+ "role": "cloud",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. Serene, smug, gently comic easy-listening music for a daydream: a man lounging on a lavender cloud, sipping tea, certain he has all the time in the world. Harp, celesta, vibraphone and a soft, warm pad, floating and a little self-satisfied. 72 BPM in 4/4, in B-flat major. Low and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A smooth, airy studio recording. It starts at once on the downbeat with no intro, keeps one dreamy feel for about a minute, and ends on a soft chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[A1]]\n[[B2]]"
+}
