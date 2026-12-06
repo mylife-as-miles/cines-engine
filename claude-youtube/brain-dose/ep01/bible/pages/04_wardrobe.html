@@ -1,0 +1,202 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>04 The wardrobe</title>
+<!-- Environment sheet: Sam's wardrobe, the locked master for 00:18 and 07:05.
+     Everything is drawn by the kits: POPW.wardrobe / bedroomToday / museum / foldPanels / shoeBox / shoes, POPP Sam.
+     Render (from ep01/bible/): node ../../../pop-test/tools/shoot.js pages/04_wardrobe.html sheets/04_wardrobe.png 2560 1440 600 -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script>
+(async function () {
+  const g = document.getElementById('c').getContext('2d');
+  await SHEET.ready();
+  try { await POPW.loadEp01Fonts(); await document.fonts.ready; } catch (e) { /* plaques fall back */ }
+  const T = SHEET.T, C = POPW.C, E = POPW.EP01, S = E.SAM_SCALE;
+  const R = SHEET.frame(g, { no: 4, kicker: 'Environment', title: 'The wardrobe', sub: "Sam's room · one locked master for 00:18 and 07:05" });
+
+  // ------------------------------------------------------------------ helpers
+  const lwAt = k => Math.max(1.15, 2.75 * k);
+  function frame16(x, y, w, fn) {                       // a 16:9 frame: fn(k, x, y) draws in output px
+    const k = w / 1920, h = 1080 * k;
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); fn(k, x, y); g.restore();
+    g.save(); g.strokeStyle = T.ink; g.globalAlpha = 0.25; g.lineWidth = 1; g.strokeRect(x - 0.5, y - 0.5, w + 1, h + 1); g.restore();
+    return { k, h };
+  }
+  function num(x, y, n) {
+    g.save(); g.fillStyle = T.plum; g.beginPath(); g.arc(x, y, 14, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#FAF6EC'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#FFFFFF'; g.font = `800 15px ${SHEET.SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), x, y + 1); g.restore();
+  }
+  function bracket(x, y, w, h, len) {
+    g.save(); g.strokeStyle = T.plum; g.lineWidth = 3; g.lineCap = 'square';
+    for (const [cx, cy, sx, sy] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]]) {
+      g.beginPath(); g.moveTo(cx + sx * len, cy); g.lineTo(cx, cy); g.lineTo(cx, cy + sy * len); g.stroke();
+    }
+    g.restore();
+  }
+  function cap(t, x, y, o) { SHEET.tag(g, t, x, y, Object.assign({ colour: T.ink, size: 15 }, o)); }
+  function sub(t, x, y, w, o) { return SHEET.text(g, t, x, y, w, Object.assign({ size: 16, colour: T.soft, lh: 21 }, o)); }
+  const sam = (o) => POPP.figure(g, 'sam', o);
+
+  // ================================================================== A. the locked master, 00:18
+  const A = { x: R.x, y: R.y, w: 1100, h: 650 };
+  SHEET.panel(g, A.x, A.y, A.w, A.h, { label: 'Master · 00:18 · locked camera, pinned props and marks' });
+  let PA;
+  const FA = frame16(A.x + 20, A.y + 50, 1060, (k, x, y) => {
+    PA = POPW.wardrobe(g, { x, y, scale: k, box: 'open' });
+    sam({ x: PA.anchors.mark.x, y: PA.anchors.mark.y, scale: S * k, pose: 'reach_shoes', drawing: 2, facing: -1 });
+    PA.front();
+    // the 16:9 caption band stays clear of the set's story points
+    g.save(); g.strokeStyle = '#FAF6EC'; g.globalAlpha = 0.5; g.setLineDash([6, 6]); g.lineWidth = 1.2;
+    g.strokeRect(x + 480 * k, y + 960 * k, 960 * k, 66 * k); g.restore();
+  });
+  {
+    const k = FA.k, ox = A.x + 20, oy = A.y + 50, P = (px, py) => [ox + px * k, oy + py * k], a = PA.anchors;
+    bracket(ox + 8, oy + 8, 1060 - 16, FA.h - 16, 34);
+    // tape mark on the floor at Sam's mark, seat line on the bench
+    g.save(); g.strokeStyle = T.ochre; g.lineWidth = 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(a.mark.x - 22, a.mark.y + 14); g.lineTo(a.mark.x + 22, a.mark.y + 14); g.moveTo(a.mark.x, a.mark.y + 4); g.lineTo(a.mark.x, a.mark.y + 24); g.stroke(); g.restore();
+    // shoe spot crosshair
+    g.save(); g.strokeStyle = T.plum; g.lineWidth = 2; const ss = a.shoeSpot;
+    g.beginPath(); g.moveTo(ss.x - 16, ss.y); g.lineTo(ss.x + 16, ss.y); g.moveTo(ss.x, ss.y - 16); g.lineTo(ss.x, ss.y + 16); g.stroke(); g.restore();
+    const marks = [
+      [1, P(70, 70)], [2, P(430, 120)], [3, P(1140, 760)], [4, P(838, 470)], [5, [ss.x + 26, ss.y + 30]], [6, [a.mark.x + 40, a.mark.y + 28]],
+      [7, P(1700, 760)], [8, P(1836, 500)], [9, P(1500, 140)], [10, P(560, 990)],
+    ];
+    marks.forEach(([n, p]) => num(p[0], p[1], n));
+    cap('caption band', ox + 480 * k + 8, oy + 960 * k + 22, { colour: '#FAF6EC', size: 12 });
+  }
+
+  // ================================================================== B. 07:05 in the same frame + the pin list
+  const B = { x: A.x + A.w + 20, y: R.y, w: 600, h: 650 };
+  SHEET.panel(g, B.x, B.y, B.w, B.h, { label: '07:05 · the same frame, nothing moved' });
+  frame16(B.x + 20, B.y + 50, 560, (k, x, y) => {
+    const P = POPW.wardrobe(g, { x, y, scale: k, box: 'open', contents: 'empty', battered: true });
+    const st = P.anchors.seat;
+    sam({ scale: S * k, pose: 'sit_lace', drawing: 1, shoes: 'yellow', seat: { x: st.x - 60 * k, y: st.y, floor: P.floorY } });
+    P.front();
+  });
+  {
+    let y = B.y + 50 + 315 + 34;
+    const rows = [
+      ['1', 'Camera: locked 16:9, no move, no zoom. Floor line y 930.'],
+      ['2', 'Wardrobe x 170-690, top 150; both doors open, mirror right.'],
+      ['3', "Dresser x 820-1100, top 640: the shoes' plinth at home."],
+      ['4', 'Shoe box, no logo, lid hinged at the back. Open at 00:18;'],
+      ['', 'lid back on by 07:05, Sam opens it. Soft snap = the cut.'],
+      ['5', 'SHOE_SPOT (960, 606.9): the museum case, same pixels.'],
+      ['6', "Sam's mark x 1520: the reach stops a hand short of the box."],
+      ['7', 'Bench, seat y 780: he laces here at 07:05.'],
+      ['8', "Switch (1836, 560): the museum's switch, same place."],
+      ['9', 'Window, one flat cloud: unremarkable Tuesday weather.'],
+      ['10', 'Rope line y 990 (00:30): slides in, guard out of shot.'],
+    ];
+    rows.forEach(([n, t]) => {
+      if (n) { g.save(); g.fillStyle = T.plum; g.font = `800 16px ${SHEET.SANS}`; g.textAlign = 'right'; g.fillText(n, B.x + 46, y); g.restore(); }
+      SHEET.text(g, t, B.x + 58, y, B.w - 70, { size: 17, colour: T.ink });
+      y += 23;
+    });
+  }
+
+  // ================================================================== C. 9:16 re-staging
+  const Cp = { x: B.x + B.w + 20, y: R.y, w: R.x + R.w - (B.x + B.w + 20), h: 650 };
+  SHEET.panel(g, Cp.x, Cp.y, Cp.w, Cp.h, { label: '9:16 · re-staged, not cropped' });
+  {
+    const th = 580, k = th / 1920, tw = 1080 * k, tx = Cp.x + 20, ty = Cp.y + 52;
+    g.save(); g.beginPath(); g.rect(tx, ty, tw, th); g.clip();
+    const P = POPW.wardrobe(g, { x: tx, y: ty, scale: k, portrait: true, box: 'open' });
+    sam({ x: P.anchors.mark.x, y: P.anchors.mark.y, scale: S * k, pose: 'reach_shoes', drawing: 2, facing: -1 });
+    P.front();
+    // app chrome and safe areas (Look, sheet 07)
+    g.fillStyle = 'rgba(27,24,32,0.30)'; g.fillRect(tx, ty, tw, 240 * k); g.fillRect(tx, ty + 1500 * k, tw, 420 * k);
+    g.fillStyle = 'rgba(27,24,32,0.18)'; g.fillRect(tx + 950 * k, ty + 1000 * k, 130 * k, 500 * k);
+    g.strokeStyle = '#FAF6EC'; g.globalAlpha = 0.6; g.setLineDash([5, 5]); g.lineWidth = 1; g.strokeRect(tx + 60 * k, ty + 240 * k, 890 * k, 1260 * k);
+    g.restore();
+    g.save(); g.strokeStyle = T.ink; g.globalAlpha = 0.25; g.strokeRect(tx - 0.5, ty - 0.5, tw + 1, th + 1); g.restore();
+    const nx = tx + tw + 22, nw = Cp.x + Cp.w - nx - 18;
+    SHEET.notes(g, nx, Cp.y + 80, nw, [
+      'Same room, stacked: window over the dresser, wardrobe behind Sam.',
+      'The box sits low centre-left, clear of the top 240 and the bottom 420 of app chrome.',
+      'Sam reaches right to left, as in 16:9; the hand still stops a hand short.',
+      'Right rail (130 px from y 1000) holds only the wardrobe door: nothing to read there.',
+      'Same scale as 16:9: SAM_SCALE 0.93, box shoes at s = 1.',
+      'POPW.wardrobe(g, {portrait: true}).',
+    ], { size: 17, head: 'Thumbnail rules' });
+  }
+
+  // ================================================================== D. the fold, 00:17 -> 00:18
+  const D = { x: R.x, y: R.y + 650 + 20, w: 1330, h: R.h - 650 - 20 };
+  SHEET.panel(g, D.x, D.y, D.w, D.h, { label: 'The fold · 00:17 to 00:18 · 12 frames at 12 fps' });
+  {
+    const fw = 300, gap = 22, fy = D.y + 50, steps = [
+      [0, 'fr 0 · 00:17', 'The switch clicks. Museum, shoes under glass.'],
+      [4 / 12, 'fr 4', 'Outer marble panels turn on centre hinges.'],
+      [8 / 12, 'fr 8', 'The centre turns last; the shoes never move.'],
+      [1, 'fr 12 · 00:18', "Sam's wardrobe. Box front closes over the soles."],
+    ];
+    steps.forEach(([u, t, d], i) => {
+      const x = D.x + 20 + i * (fw + gap);
+      frame16(x, fy, fw, (k, X, Y) => {
+        const lw = lwAt(k);
+        if (u >= 1) { const P = POPW.wardrobe(g, { x: X, y: Y, scale: k, box: 'open' }); P.front(); return; }
+        POPW.foldPanels(g, g2 => POPW.museum(g2, { scale: k, shoes: false }), g2 => POPW.wardrobe(g2, { scale: k, box: 'open', contents: 'empty' }), u, { x: X, y: Y, w: fw, h: 1080 * k });
+        POPW.shoes(g, X + E.SHOE_SPOT.x * k, Y + (E.SHOE_SPOT.y + 3) * k, k, { lw });
+      });
+      if (i < 3) { g.save(); g.fillStyle = T.plum; g.beginPath(); const ax = x + fw + gap / 2, ay = fy + 84; g.moveTo(ax - 5, ay - 8); g.lineTo(ax + 6, ay); g.lineTo(ax - 5, ay + 8); g.fill(); g.restore(); }
+      cap(t, x, fy + 169 + 28, { colour: T.plum, size: 15 });
+      sub(d, x, fy + 169 + 52, fw);
+    });
+    SHEET.notes(g, D.x + 20, D.y + D.h - 70, D.w - 40, [
+      'POPW.foldPanels(g, museum, wardrobe, u): five panels, outside-in, stagger 0.45. Step u = frame / 12; one drawing per frame, no tweening between.',
+      'The pair is drawn above the fold at SHOE_SPOT the whole time: the museum case and the box put it on the same pixels. Guard out of shot before the click.',
+    ], { size: 16 });
+  }
+
+  // ================================================================== E. the box and the battered pair
+  const Ep = { x: D.x + D.w + 20, y: D.y, w: 500, h: D.h };
+  SHEET.panel(g, Ep.x, Ep.y, Ep.w, Ep.h, { label: 'Shoe box · battered pair' });
+  {
+    const fx = Ep.x + 20, fy = Ep.y + 50, fw = Ep.w - 40, fh = 196;
+    g.fillStyle = C.sky; g.fillRect(fx, fy, fw, fh);
+    const base = fy + 150, s = 0.62, xs = [fx + 78, fx + 230, fx + 382];
+    POPW.shoeBox(g, xs[0], base, s, { lid: 0, lw: 1.6 });
+    POPW.shoeBox(g, xs[1], base, s, { lid: 0.3, lw: 1.6 });
+    POPW.shoeBox(g, xs[2], base, s, { lid: 1, lw: 1.6 });
+    g.fillStyle = C.sky; g.fillRect(fx, fy + fh + 6, fw, 104);
+    POPW.batteredShoes(g, fx + 132, fy + fh + 92, 0.95, { lw: 1.6 });
+    POPW.shoes(g, fx + 330, fy + fh + 92, 0.95, { lw: 1.6, pose: 'side' });
+    ['Closed · 07:05', 'Soft snap · the cut', 'Open · 00:18'].forEach((t, i) => cap(t, xs[i], fy + fh - 14, { align: 'center', colour: '#FAF6EC', size: 13 }));
+    cap('Battered · on his feet at 00:18, kicked off at 07:05', fx + 10, fy + fh + 128, { size: 13, colour: T.ink });
+    sub('Cream card, no logo, no print. The everyday pair matches POPP Sam (#7D6B5D, sole #4F443C); full turnaround on sheet 06.', fx + 10, fy + fh + 152, fw - 10);
+  }
+
+  // ================================================================== F. the 06:47 match cut
+  const Fp = { x: Ep.x + Ep.w + 20, y: D.y, w: R.x + R.w - (Ep.x + Ep.w + 20), h: D.h };
+  SHEET.panel(g, Fp.x, Fp.y, Fp.w, Fp.h, { label: 'Match cut · 06:47' });
+  {
+    const fw = (Fp.w - 52) / 2, fy = Fp.y + 50, fr = POPW.frameOn(E.SHOE_SPOT.x, E.SHOE_SPOT.y, E.MATCH_ZOOM);
+    const xs = [Fp.x + 20, Fp.x + 32 + fw];
+    xs.forEach((x, i) => {
+      const f = frame16(x, fy, fw, (k, X, Y) => {
+        const lw = lwAt(k) * 1.25;
+        if (i === 0) { const P = POPW.museum(g, { x: X + fr.x * k, y: Y + fr.y * k, scale: fr.scale * k, lw }); P.front(); }
+        else { const P = POPW.bedroomToday(g, { x: X, y: Y, scale: k, lw }); P.front(); }
+      });
+      g.save(); g.strokeStyle = T.plum; g.lineWidth = 1.5; const cx = x + fw / 2, cy = fy + f.h / 2;
+      g.beginPath(); g.moveTo(cx - 10, cy); g.lineTo(cx + 10, cy); g.moveTo(cx, cy - 10); g.lineTo(cx, cy + 10); g.stroke(); g.restore();
+      cap(i === 0 ? 'Museum · hold' : 'Bedroom · today', x, fy + f.h + 26, { colour: T.plum, size: 14 });
+    });
+    SHEET.notes(g, Fp.x + 20, fy + 1080 * fw / 1920 + 62, Fp.w - 40, [
+      'Both frames centre SHOE_SPOT at 2.4x (POPW.frameOn). Same pose, same pixels: only the room changes.',
+      'POPW.bedroomToday(g) = this set, box open. Plaques read at 34 px only at this zoom.',
+      'Sam is not in the shot. The scuff waits for 07:27.',
+    ], { size: 16 });
+  }
+
+  SHEET.done();
+})();
+</script>
+</body></html>
