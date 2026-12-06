@@ -347,9 +347,14 @@
   {"at": "a5.stand", "sound": "creak", "class": "small", "skip_s": 2.0, "dur": 1.0, "trim_db": -2.0, "why": "he stands"},
   {"at": "a5.exit", "sound": "step_shoe", "class": "small", "align": "onset", "word": false, "trim_db": -2.0, "pan": 0.1,
    "repeat": {"n": 3, "every": 0.333333333, "step_db": -2.0, "pan_step": 0.05}, "why": "steps out of frame right (the third contact is the last before the street cut)"},
-  {"at": "a5.street", "sound": "street_step_1", "class": "small", "align": "onset", "word": false,
-   "repeat": {"n": 12, "every": 0.333333333, "sounds": ["street_step_1", "street_step_2"], "alt_db": -1.0}, "why": "the yellow shoes on the pavement (each contact of the stroll)"},
-  {"at": "a5.scuff", "sound": "scuff", "class": "story", "align": "onset", "why": "the toe catches the paving lip: a tiny scuff"},
+  {"at": "a5.step.05", "sound": "street_step_1", "class": "small", "align": "onset", "word": false, "why": "v2 (P6 stroll_v2): the yellow shoes on the paving, heel strike 1 (one every 12 frames)"},
+  {"at": "a5.step.11", "sound": "street_step_2", "class": "small", "align": "onset", "word": false, "trim_db": -1.0, "why": "heel strike 2"},
+  {"at": "a5.step.17", "sound": "street_step_1", "class": "small", "align": "onset", "word": false, "why": "heel strike 3"},
+  {"at": "a5.step.23", "sound": "street_step_2", "class": "small", "align": "onset", "word": false, "trim_db": -1.0, "why": "heel strike 4"},
+  {"at": "a5.step.29", "sound": "street_step_1", "class": "small", "align": "onset", "word": false, "why": "heel strike 5 (the toe catches 8 frames later)"},
+  {"at": "a5.scuff", "sound": "scuff", "class": "story", "align": "onset", "why": "toe_catch: the toe stubs the paving lip (10932; the hitch 10934, free over the lip 10936)"},
+  {"at": "a5.step.36", "sound": "street_step_2", "class": "small", "align": "onset", "word": false, "trim_db": 1.0, "lp": 3500, "why": "the late landing after the catch, a drawing late: flatter and a touch heavier"},
+  {"at": "a5.step.42", "sound": "street_step_1", "class": "small", "align": "onset", "word": false, "trim_db": -1.0, "why": "the last heel strike; the foot is in the air on the cut to the pedestal"},
   {"at": ["a5.hatfix", 0.166666667], "sound": "hat", "class": "small", "align": "start", "skip_s": 0.04, "dur": 0.34, "why": "the guard adjusts his hat (hat_fix_v3: no pop at 10964; the cloth on the 1s run 10968-10971)"},
   {"at": ["a5.hatfix", 0.5], "sound": "tick_2", "class": "small", "align": "onset", "trim_db": -3.0, "why": "a click of the peak (the 1s pair 10976-10977)"}
  ]
