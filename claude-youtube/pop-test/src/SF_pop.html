@@ -18,7 +18,7 @@ const FPS=12,LW=2.6;
 const C=POPW.C;
 const COL={violet:C.violet,pink:C.pink,butter:C.butter,tomato:C.tomato,tangerine:C.tangerine,olive:C.olive,bottle:C.bottle,
   sky:C.sky,black:C.black,white:C.white,lilac:C.lilac,blush:C.blush,cream:C.cream,mint:C.mint,peach:C.peach,coral:C.coral,
-  potato:'#F7C04A',crust:'#D9822B',glow:'#BFEFFF'};
+  potato:'#F7C04A',crust:'#D9822B',glow:'#BFEFFF',glow2:'#7FD3F5'};
 const FIELD={lunch:COL.sky,title:COL.bottle,sofa:COL.pink};
 // ---------- palettes: ?pal=bright|editorial (or a mode suffix, e.g. draw('brain@editorial', t)) ----------
 // Calls the kits' setPalette when they have it. Until then World's colour table is swapped in place (page-side
@@ -116,6 +116,20 @@ window.TL=Object.assign({
   cut:sec(TD.cut), shadowPop:sec(TD.stackPop), dogIn:sec(TD.dogIn), dogLand:sec(TD.dogLand), tagline:sec(TD.tagline), moIn:sec(TD.moIn), moSee:sec(TD.moSee), end:sec(TD.end),
 },Object.fromEntries(TD.letters.map((d,i)=>['letter'+(i+1),sec(d)])));
 
+// SHORT (9:16, 12 s): the pop beat re-staged as a two-hander. Same event names as TD so the lunch code runs on it.
+// Dex starts with his hands already gone; the off-frame uncle's arm takes the tax; the pop; then Dex turns to camera
+// and, without looking, slides the dessert out from under Mo's second fork.
+const TS={
+  buzz:-20, drop:-14, fade1:-10, fade2:12,
+  windup:22, reach:23, spear:25, lift:27, spudApex:28, back:29, chomp:30, snap:31, fade3:36,
+  lean:48, ask:49, mmhm:[60,62], squint:66, toss:78, bowl:81, squash:83, pop:84, turnSmear:9999, turn:9999,
+  push:96, dessert:98, look:108, arm2:118, pull:126, stab:127, arm2out:133, end:144,
+};
+window.TL_SHORT=Object.assign({fadeLegs:sec(TS.fade2),forkReach:sec(TS.reach),fork:sec(TS.spear),forkLift:sec(TS.lift),dogSnap:sec(TS.snap),
+  fadeAllButMouth:sec(TS.fade3),lean:sec(TS.lean),question:sec(TS.ask),mmhm1:sec(TS.mmhm[0]),mmhm2:sec(TS.mmhm[1]),phoneToss:sec(TS.toss),
+  bowlDrop:sec(TS.bowl),squash:sec(TS.squash),pop:sec(TS.pop),dessertPush:sec(TS.push),dessertSlide:sec(TS.dessert),lookToCamera:sec(TS.look),
+  fork2In:sec(TS.arm2),dessertPull:sec(TS.pull),forkStab:sec(TS.stab),fork2Out:sec(TS.arm2out),end:sec(TS.end)});
+
 // =====================================================================================
 // LUNCH SET: POPW.dining (side-on, the cast on the far side facing us, open under the table), on sky.
 // The place is drawn at 1.12x so the cast can be big enough for the gags to read at phone size;
@@ -130,8 +144,8 @@ const SETS={
     SEATS:{lena:{x:330,s:1.2,b:70},mo:{x:650,s:1.28,b:56},dex:{x:1130,s:1.24,b:62},rosa:{x:1450,s:1.2,b:96},pip:{x:1712,s:1.18,b:78}},
     near:[40],bowl:[915,1],dessert:[-26,138],dog:968,props:true},
   duo:{name:'duo',ORDER:['mo','dex','rosa'],
-    SEATS:{mo:{x:470,s:1.28,b:56},dex:{x:880,s:1.24,b:62},rosa:{x:1250,s:1.2,b:96}},
-    near:false,bowl:[1062,.74],dessert:[-30,104],dog:1080,props:false,pullDx:110},
+    SEATS:{mo:{x:560,s:1.28,b:56},dex:{x:960,s:1.24,b:62},rosa:{x:1200,s:1.2,b:96}},
+    near:false,bowl:[1080,.62],dessert:[-24,122],dog:1112,props:false,pullDx:100,plateDx:-80},
 };
 const DK=1.12, DXO=Math.round(960-960*DK), DYO=-32, PS=DK;
 let SET=SETS.wide, ORDER=SET.ORDER, SEATS=SET.SEATS;
@@ -144,6 +158,7 @@ function LAY(){
   const P=POPW.dining(DUM,dinOpts(0)),A=P.anchors,tb=A.table;
   const L={seat:{},plate:{},floor:P.floorY};
   ORDER.forEach((n,i)=>{L.seat[n]=A.seats[i];L.plate[n]=A.plates[i].x;});
+  if(SET.plateDx)L.plate.dex+=SET.plateDx;          // duo: Dex's plate on his uncle's side
   L.TT=tb.back==null?tb.y-34*DK:(tb.back>tb.y-60*DK?tb.back:tb.back*DK+DYO); // back edge of the tabletop (output px or design units)
   L.TF=tb.y;                                      // front edge
   L.FB=tb.y+tb.h;                                 // bottom of the table's face
@@ -417,8 +432,24 @@ function sf3(g){
 // =====================================================================================
 function ident(g,t){const f=Math.floor(t*FPS+1e-6);if(f<TL.cut)lunchScene(g,f);else titleScene(g,f);}
 function dinTest(g,t){const Q=new URLSearchParams(location.search);const k=+(Q.get('k')||1),y=+(Q.get('y')||0),x=+(Q.get('x')||0);const P=POPW.dining(g,{t,scale:k,x,y,cloth:Q.get('cloth')||undefined});P.front();window.__din=P;}
-const MODES={din:dinTest,sf1:(g)=>sf1(g),sf2:(g)=>sf2(g),sf3:(g)=>sf3(g),ident,lunch:(g,t)=>lunchScene(g,Math.floor(t*FPS+1e-6)),title:(g,t)=>titleScene(g,Math.floor(t*FPS+1e-6))};
-window.draw=function(mode,t){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);(MODES[mode]||ident)(ctx,+t||0);};
+// the Short's camera on the duo staging (scene units -> 1080x1920)
+const SHORT_CAM={k:2.0,X0:800,Y0:130};
+function withSet(st,clock,fn){const s0=SET,t0=TL;useSet(st);TL=clock;try{return fn();}finally{useSet(s0);TL=t0;}}
+function shortScene(g,t){
+  const f=Math.floor(t*FPS+1e-6),c=SHORT_CAM;
+  g.fillStyle=FIELD.lunch;g.fillRect(0,0,1080,1920);
+  g.save();g.setTransform(c.k,0,0,c.k,-c.k*c.X0,-c.k*c.Y0);
+  try{withSet(SETS.duo,TS,()=>lunchScene(g,Math.min(f,TS.end-1)));}finally{g.restore();}
+}
+window.TL_SHORT_X=(()=>{const c=SHORT_CAM,X=x=>Math.round((x-c.X0)*c.k);return {dex:X(SETS.duo.SEATS.dex.x),rosa:X(SETS.duo.SEATS.rosa.x),moArm:0,bowl:X(SETS.duo.bowl[0]),biscuit:X(SETS.duo.dog),width:1080};})();
+const MODES={short:shortScene,din:dinTest,sf1:(g)=>sf1(g),sf2:(g)=>sf2(g),sf3:(g)=>sf3(g),ident,lunch:(g,t)=>lunchScene(g,Math.floor(t*FPS+1e-6)),title:(g,t)=>titleScene(g,Math.floor(t*FPS+1e-6))};
+const VERTICAL=new Set(['short']);
+window.draw=function(mode,t){
+  mode=String(mode||'ident');let pal=new URLSearchParams(location.search).get('pal')||'bright';
+  const at=mode.indexOf('@');if(at>=0){pal=mode.slice(at+1);mode=mode.slice(0,at);}
+  applyPalette(pal);
+  if(VERTICAL.has(mode))setCanvas(1080,1920);else setCanvas(1920,1080);
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);(MODES[mode]||ident)(ctx,+t||0);};
 
 (async()=>{
   try{await (POPW.ready||POPW.loadFonts());}catch(e){console.warn('POPW fonts',e);}

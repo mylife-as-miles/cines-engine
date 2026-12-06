@@ -117,8 +117,8 @@
   const ORDER = ['lena', 'mo', 'dex', 'rosa', 'pip'];
   const D = POPW.place('dining', g, { x: px, y: py, scale: k, bg: Y, ink: WHITE, seats: [330, 640, 900, 1210, 1500], boost: [0, 0, 0, 56, 44], near: false, fill: true });
   const A = D.anchors;
-  // World's table anchor keeps .back in design units: map it to output px here
-  const TB = Object.assign({}, A.table, { back: py + A.table.back * k });
+  // POPW now maps anchors.table.back to output px; older copies left it in design units (mapped here if so)
+  const bk = A.table.back, TB = Object.assign({}, A.table, { back: bk < A.table.y && bk > A.table.y - 100 * k ? bk : py + bk * k });
   const plateFood = { lena: ['potato', 'potato', 'greens'], mo: ['potato', null, 'greens'], dex: ['potato', null, 'greens'], rosa: [null, null, 'peas'], pip: ['potato', 'potato', 'carrot'] };
   const platePos = {};
   ORDER.forEach((id, i) => { const p = A.plates[i]; platePos[id] = POPW.plate(DRY, p.x, p.y + 10 * k, k, { food: plateFood[id] }); });

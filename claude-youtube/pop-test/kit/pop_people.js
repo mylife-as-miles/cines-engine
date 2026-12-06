@@ -58,8 +58,8 @@
                   lengths above the ankles, as in round 1 (so POPW.sitAt still lines up).
        table      { top: canvas y } | { h: px above y } | a POPW table anchor {y: front edge, back}
                   (+ dx: px from the seat to where the forearms start; depth: x foreshortening of
-                  thighs and reach, default .5 for a POPW far-side table, else 1). NB POPW's
-                  anchors.table.back is in design units: pass {y, back: placeY + back*placeScale}.
+                  thighs and reach, default .5 for a POPW far-side table, else 1). Pass
+                  D.anchors.table as it is (POPW maps .back to output px).
        reachF, reachB   canvas points: that hand (or its fork TIP) goes there (fork reach to a plate).
        mod        a partial pose deep-merged over the drawing (same units as the pose table below).
        lw         line width in px at this scale (default 2.6 * scale^0.6).
