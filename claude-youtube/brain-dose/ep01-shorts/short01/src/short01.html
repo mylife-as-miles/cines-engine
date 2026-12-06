@@ -43,6 +43,9 @@ const has = p => !!(POPP._POSES && POPP._POSES[p]);                   // the liv
 const WS = POPW.shorts || {};                                         // World's Short 01 props (shorts_world.js)
 const kit = n => typeof WS[n] === 'function';
 const expo = S01.expo, fod = S01.frameOfDrawing, plen = S01.poseLen;
+// a pose played from t0 keeps drawings on 2s after an odd run of 1s by holding the run's last drawing one frame more
+const slipT = (pose, t0, tl) => { const sl = S01.slipOf(pose, t0); return sl != null && tl >= sl / 24 - 1e-6 ? tl - 1 / 24 : tl; };
+const atD = (pose, t0, d) => { const sl = S01.slipOf(pose, t0), f = fod(pose, d); return t0 + (f + (sl != null && f >= sl ? 1 : 0)) / 24; };
 // a pose that is not delivered yet: the nearest existing pose, recorded as a stand-in (never in a delivery render)
 const STAND_POSE = new Set();
 function poseOr(want, fallback) { if (has(want)) return want; STAND_POSE.add(want); return fallback; }
@@ -139,14 +142,18 @@ const SLAM_POSE = 'form_slam_v2', STAMP_POSE = 'stamp_high_v2';
 const SLAM_AT = 5, STAMP_AT = 3;                               // Characters: form_slam_v2 5 = SLAM, stamp_high_v2 3 = STAMP (both on 1s)
 const FORM_REL = (POPP.shorts && POPP.shorts.release(SLAM_POSE)) || 7;   // the drawing on which he lets go: the form stands on its own
 B.slam0 = q12(B.slam - fod(SLAM_POSE, SLAM_AT) / 24);         // the pose starts so its SLAM lands on B.slam
-B.formDown = B.slam0 + fod(SLAM_POSE, FORM_REL) / 24, B.slamEnd = B.slam0 + plen(SLAM_POSE) / 24;
+B.formDown = atD(SLAM_POSE, B.slam0, FORM_REL), B.slamEnd = atD(SLAM_POSE, B.slam0, POPP._POSES[SLAM_POSE].keys.length - 1) + 1 / 12;
 B.stamp0 = B.stamp, B.stampHit = B.stamp + fod(STAMP_POSE, STAMP_AT) / 24;   // frame-exact (the STAMP drawing is on 1s)
-B.formTake = q12(B.stamp0 + fod(STAMP_POSE, 6) / 24 + 4 / 24);  // then he takes his board back (at his side; until Characters' take drawings)
+const TAKE_OFF = 10;                                           // stamp_high_v2 10: the board comes off the dresser in his near hand (9 = CONTACT)
+B.formTake = atD(STAMP_POSE, B.stamp0, TAKE_OFF);
 B.winClose = q12(B.zip + 6 / 12);                              // and the sash comes down
 function guardA(t) {
   const base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1 };
-  if (t >= B.slam0 && t < B.slamEnd) { const tl = t - B.slam0; return Object.assign(base, { pose: poseOr(SLAM_POSE, 'guard_stand'), t: tl, holdF: formInHands(tl, CAM_W.scale) }); }
-  if (t >= B.stamp0 && t < B.formTake) return Object.assign(base, { pose: poseOr(STAMP_POSE, 'guard_stand'), t: t - B.stamp0 });
+  if (t >= B.slam0 && t < B.slamEnd) { const tl = slipT(SLAM_POSE, B.slam0, t - B.slam0); return Object.assign(base, { pose: poseOr(SLAM_POSE, 'guard_stand'), t: tl, holdF: formInHands(tl, CAM_W.scale) }); }
+  if (t >= B.stamp0) {   // the stamp, then the take: from drawing 10 the board is in his near hand (info.pairHeld = its bottom centre); he keeps it, and the stamp, through shot A
+    const tl = slipT(STAMP_POSE, B.stamp0, t - B.stamp0), d = POPP.drawingAt(STAMP_POSE, tl).drawing;
+    return Object.assign(base, { pose: poseOr(STAMP_POSE, 'guard_stand'), t: tl, holdF: d >= TAKE_OFF ? boardInHand(d, CAM_W.scale) : undefined });
+  }
   return Object.assign(base, { pose: 'guard_stand', t, expr: t < B.slam0 ? 'proud' : 'deadpan' });
 }
 
@@ -172,12 +179,10 @@ function drawForm(g, t, win) {
   if (feed > 0 && !(zip >= 1)) { const top = Math.max(WIN.y0 - 40, CLIP.y - feed); S01.standin(g, 'form ribbon', CLIP.x - FORM.w * 0.45, top, FORM.w * 0.9, CLIP.y - top); }
   return null;
 }
-function heldForm(g, t, info, k) {   // the board back in the guard's near hand, at his side (one sheet on it, stamped)
-  if (t < B.formTake || !info) return;
-  const h = P(info.handF); if (!h) return;
-  const s = S * k * 0.8;
-  if (kit('form')) WS.form(g, h.x + 75 * s * 0.9, h.y + 100 * s * 0.55, s, { pose: 'held', stamped: true, rot: -0.1, lw: 2.75 * k });
-  else S01.standin(g, 'form (held)', h.x, h.y - 60 * k, 120 * k, 160 * k);
+function boardInHand(d, k) {   // stamp_high_v2 10-11: World's board 'held' by its bottom edge (one stamped sheet left on it)
+  const h = POPP.shorts && POPP.shorts.held(STAMP_POSE, d, 1);
+  return (gg, a) => { if (!a || !a.pair) return a && a.pair; const q = P(a.pair);
+    if (kit('form')) WS.form(gg, q.x, q.y, S * k, { pose: 'held', stamped: true, rot: h ? h.rot : 0, lw: 2.75 * k }); return a.pair; };
 }
 function windowOpen(g, t, layer) {   // the lower sash goes up as the paper starts to feed (4 drawings) and comes down after the zip
   const up = t < B.feed - 0.5 ? 0 : clamp((dr(t, B.feed - 0.5) + 1) / 4, 0, 1), down = t < B.winClose ? 0 : clamp((dr(t, B.winClose) + 1) / 4, 0, 1);
@@ -238,8 +243,7 @@ function shotA(t, g) {
   if (W.front && sam.inBox) W.front();
   // the cases: over the box and the hands (glass in front of the box); the morph takes them up into the stair
   withCam(g, cam, () => { if (t < B.morph) for (let i = 0; i < 3; i++) { const y = caseY(i, t); if (y != null) drawCase(g, i, y, t); } else morph(g, t); });
-  const gi = figure(g, 'guard', gd, cam);
-  heldForm(g, t, gi, cam.scale);
+  figure(g, 'guard', gd, cam);
   sourceCard(g, t);
 }
 // the cases stretch up into a spiral stair over 8 drawings (custom drawings, on 2s), then the cut to B
@@ -512,7 +516,7 @@ function cues() {
   C.cue('sam.reach', B.reach, 'sync', 'Sam reaches for the yellow pair; his hand stops short');
   C.cue('form.slam', B.slam, 'foley', 'the guard slams the form down on the dresser: a flat paper slap, hard (the stamp family; no words)');
   C.onesOf(SLAM_POSE, B.slam0, 'form slam'); C.onesOf(STAMP_POSE, B.stamp0, 'stamp'); C.window1s('stamp mark', B.stampHit, B.stampHit + 3 / 24);
-  C.onesOf('retreat_v2', B.recoil, 'retreat'); C.cue('sam.recoil', B.recoil, 'foley', 'Sam snaps his hand back (a small cloth whip)');
+  C.onesOf('retreat_v2', B.recoil, 'retreat'); C.onesOf('retreat_v2', B.retreat2, 'retreat 2'); C.cue('sam.recoil', B.recoil, 'foley', 'Sam snaps his hand back (a small cloth whip)');
   C.cue('paper.unroll', B.feed, 'foley', 'the form starts to unroll up out of the clip as he writes (a soft paper unroll, continuous to the zip)');
   C.cue('paper.window', B.feed + (CLIP.y - WIN.y1) / 14 / 12, 'foley', 'the paper reaches the open window and goes out through it');
   C.cue('guard.stamp', B.stampHit, 'foley', 'the guard stamps the form (rubber stamp, a wordless mark)');
@@ -551,7 +555,7 @@ function cues() {
 }
 
 const g = S01.boot({
-  modes: { short01(t, g) { const s = shotAt(t); ({ A: shotA, B: shotB, C: shotC, D: shotD, E: shotE })[s.id](t, g); } },
+  modes: { short01(t, g) { t = (Math.round(t * 24) + 1e-3) / 24; const s = shotAt(t); ({ A: shotA, B: shotB, C: shotC, D: shotD, E: shotE })[s.id](t, g); } },
   cues,
 });
 </script>

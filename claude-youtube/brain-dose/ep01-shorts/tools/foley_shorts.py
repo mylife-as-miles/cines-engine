@@ -194,24 +194,62 @@ LIB = {
                      ('pluck1', S('pop/pluck', 1)), ('words1', W('a speech bubble snapping into place, a crisp light cartoon pop'))], False),
 }
 
-# the chosen take of each name, with the reason; filled from rank.json once ranked (name: (lib, variant, why))
-FINAL = {}
+# the chosen take of each name, with the reason (name: (lib, variant, why)). Scores are earshot's forced choice alone,
+# against the alternatives in LIB; four kinds stay low however they are made (a glass tink reads as glass breaking, a
+# page or a cover as paper torn or a slam, one tick as a drip), as Ep01's tissue and lid did: they are kept small, and the
+# in-context check (tools/mix_shorts.py --listen) is the one that counts. `rush` is not used: every whoosh read as a
+# sword swing (as on Ep01), so the Shorts reuse Ep01's whoosh_soft (90 %, z +3.2, against the same four).
+FINAL = {
+    # short01
+    'unroll': ('unroll', 'long2', 'the form unrolls out of the clip and through the window: 3.1 s (100 %, z +4.9)'),
+    'unroll_2': ('unroll', 'long1', 'the unroll carried on to the zip, so the 4.9 s run never repeats itself (99 %, z +4.7)'),
+    'key': ('key', 'key2', 'the reluctant key turn, the longer of the two best (100 %, z +4.3): the turn before the click'),
+    'glass_lift': ('glass_lift', 'glint_up', 'the case lifted: Ep01\'s dome clink 4 dB down under its air whoosh reversed (3 %, z +1.6: '
+                                             'alone it reads as glass breaking, 97 %; every glass tink did): kept small'),
+    'case_down': ('case_down', 'knock2', 'a glass case lands over the box (28 %, z +1.9; 69 % a coin dropped): the PDF\'s glass clink; '
+                                         'the mixer plays it a size bigger for cases 2 and 3 (rate)'),
+    'glass_tap': ('glass_tap', 'tick1', 'his fingertips stop on the glass (100 %, z +3.4)'),
+    'whip': ('whip', 'cloth1', 'Sam snaps his hand back, a small cloth whip (96 %, z +2.7)'),
+    'shoes_down': ('shoes_down', 'wood2', 'the pair set on the floor by the bench, two soft taps (65 %, z +2.8; 30 % a drum hit)'),
+    # short02
+    'birds': ('birds', 'forest3', 'soft birdsong outside the window (96 %, z +4.3)'),
+    'cloud_down': ('cloud_down', 'words1', 'the cloud descends: a soft downward shimmer (100 %, z +3.5)'),
+    'phone_ring': ('phone_ring', 'ring2', 'the phone rings: a plain electronic ring, earshot\'s own design, no real app\'s tone (100 %, z +5.3)'),
+    'book_open': ('book_open', 'turn2', 'he opens his book: a page turned, quiet (4 %, z +2.1; 96 % paper torn, as every page and cover did): small'),
+    'book_land': ('book_land', 'place2', 'a book lands on the pile (60 %, z +2.4; 32 % a punch)'),
+    # short03
+    'clock_tick': ('clock_tick', 'tick3', 'the blink\'s quiet tick (0 %, z +0.3; 97 % a drip of water, as every single tick did): very low, in the room tone'),
+    'clock_tt': ('clock_tick', 'tt2', 'a tick-tock through the arithmetic hold, if one tick is not enough (13 %, z +2.3; 82 % a drip)'),
+    'pupil_slip': ('pupil_slip', 'words3', 'the pupils pop out and hop away (100 %, z +6.6)'),
+    'scurry': ('scurry', 'patter', 'two pupils scurry in on tiny feet: eight small wooden steps 65 ms apart (84 %, z +4.5)'),
+    'zip_in': ('zip_in', 'up_ping', 'the pupils zip back in, a little ping (100 %, z +3.8)'),
+    'shuffle': ('shuffle', 'shuffle1', 'the examiner\'s card shuffle (86 %, z +2.4)'),
+    'drawer': ('drawer', 'open2', 'a worker pulls a filing drawer (100 %, z +5.6)'),
+    'office': ('office', 'quiet1', 'the filing room\'s tone inside Sam\'s head (96 %, z +4.2)'),
+    'bubble_snap': ('bubble_snap', 'boop1', 'the speech bubble snaps into place: 323 (98 %, z +3.5)'),
+}
 
 # Ep01's library, reused as it is (the mixer reads ep01/audio/sfx/<name>.flac): name -> what it is for here
 REUSE = {
-    'stamp': 'short01: the guard stamps the form', 'slam': 'short01: the weight under the guard\'s stamp',
+    'stamp': 'short01: the guard stamps the form', 'slam': 'short01: the weight under the form slammed down',
     'slap_1': 'short01: the form slammed down; short02: paperwork lands', 'slap_2': 'short02: paperwork lands',
-    'slap_3': 'short02: a duller landing', 'card_1': 'short01: the guard deals the three invitation cards',
-    'card_2': 'short01: the second card', 'card_3': 'short01: the third card', 'pen': 'short01: Sam fills in the form, circles Tuesday',
-    'lace_1': 'short01: the shoelace pull', 'lace_2': 'short01: the other lace', 'bow': 'short01: the bow pulled tight',
-    'creak': 'short01: the bench as Sam sits', 'step_shoe': 'short01: Sam walks out', 'heel_1': 'short01: the guard',
-    'heel_2': 'short01: the guard', 'clink_1': 'short01: a glass clink, if a case reads better as a wine-glass ring',
-    'dome': 'short01: a glass case set down (Ep01\'s glass dome)', 'room': 'short01 and short03: the room tone',
-    'hush': 'short01: the crown jewels\' hall', 'teacup': 'short02: the one teacup clink', 'sip': 'short02: Future Sam sips',
+    'slap_3': 'short02: a duller landing', 'card_1': 'short01: the guard flicks the three invitation cards',
+    'card_2': 'short01: the second card', 'card_3': 'short01: the third card', 'pat': 'short01: a card lands, soft',
+    'pen': 'short01: Sam rings Tuesday; short03: a word circled', 'zip': 'short01: the paper whips out of the window',
+    'tissue': 'short01: the pair out of and back into its tissue', 'lace_1': 'short01: the shoelace pull', 'lace_2': 'short01: the other lace',
+    'bow': 'short01: the bow pulled tight', 'creak': 'short01: the bench as Sam stands', 'step_shoe': 'short01: Sam walks out',
+    'heel_1': 'short01: the guard', 'heel_2': 'short01: the guard', 'hat': 'short01: the guard fixes his hat',
+    'clink_1': 'short01: a glass clink, if a case reads better as a ring', 'dome': 'short01: the case lowered over the empty box, soft',
+    'room': 'short01 and short03: the room tone', 'hush': 'short01: the crown jewels\' hall',
+    'teacup': 'short02: the one teacup clink', 'sip': 'short02: Future Sam sips',
     'thunk': 'short02: a prop lands', 'bounce': 'short02: a prop lands', 'laundry': 'short02: the gym bag lands',
-    'flutter': 'short02: the mock tickets flutter down; the note card drops', 'paper_slide': 'short02: the calendar square cleared',
+    'flutter': 'short02: the mock tickets flutter down', 'paper_slide': 'short02: the calendar square cleared; short03: a card to the done pile',
     'cal_pop': 'short02: the book placed in the square', 'deflate': 'short02: the cloud settles lower', 'buzz': 'short02: the phone buzzes',
-    'tick_1': 'short03: a quiet tick', 'tick_2': 'short03: another tick', 'flip': 'short03: a question card turned',
+    'whoosh_soft': 'short03: the eyes rush away; the pupils duck; the giant eyes withdraw',
+    'tick_1': 'short03: a tiny tick', 'tick_2': 'short03: another tick', 'flip': 'short03: the board flips to GAZE AVERSION',
+    'cork_squeak': 'short03: Sam grabs his bubble (a soft squeak)',
+    'pluck_D5': 'short03: the first of the three dots falls (in R2\'s C minor)', 'pluck_C5': 'short03: the second dot',
+    'pluck_Bb4': 'short03: the third dot',
 }
 
 

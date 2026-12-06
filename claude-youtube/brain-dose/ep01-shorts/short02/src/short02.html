@@ -291,7 +291,7 @@ function hangCard(c) { const myH = 180 * CARD_S, d = rotV({ x: 0, y: (myH - c.h)
 
 // ------------------------------------------------------------------ Present Sam
 function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
-  const base = { x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow' };
+  const base = { x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'battered' };
   // §1-2: the gym bag in his hands from the start (toss_up 0, looking up at the cloud), the three tosses; after each, watching
   if (t < B.s3) {
     let x = null; for (const s of TOSSES) if (t >= s.start - 1e-6) x = s;
@@ -458,7 +458,7 @@ function shotBD(t, g) {
     // whose is whose: Future Sam sits on his page's top edge, sipping; Sam stands at his, looking at it
     const fsSeat = { x: BD.x + 470, y: BD.yN - 2, floor: BD.yN + 160 };
     POPP.figure(g, 'futuresam', { seat: fsSeat, scale: 0.34, facing: -1, pose: 'sip_loop', t: fl12(t), follow: false });
-    POPP.figure(g, 'sam', { x: BD.x - 62, y: BD.yT + 499, scale: 0.34, facing: 1, pose: 'stand_v2', t: fl12(t), follow: false, shoes: 'yellow', mod: { head: { tilt: 4 }, expr: 'meh' } });
+    POPP.figure(g, 'sam', { x: BD.x - 62, y: BD.yT + 499, scale: 0.34, facing: 1, pose: 'stand_v2', t: fl12(t), follow: false, shoes: 'battered', mod: { head: { tilt: 4 }, expr: 'meh' } });
   });
   sourceCard2(g, 74, 262, t - B.names);
 }
@@ -503,7 +503,7 @@ function shotMerge(t, g) {   // M: sheet 03's merge, re-staged vertically (the s
     if (sink === 0 && C.calendar) { const cb = C.calendar, k = cb.w / CAL.w; calPage(g, cb.x, cb.y + cb.h - CAL.h * k, k, { fill: BT.lavenderPale, blocks: NEXT_BLOCKS }); }
   }
   const samO = kd >= 0 ? { pose: 'stack_catch_v2', t: fl12(t) - M.stack0 } : t >= M.overlap ? { pose: 'stack_catch_v2', drawing: 0 } : { pose: 'calendar_clear', drawing: 12 };
-  const sinfo = POPP.figure(g, 'sam', Object.assign({ x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow' }, samO));
+  const sinfo = POPP.figure(g, 'sam', Object.assign({ x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'battered' }, samO));
   if (t < M.just) {
     const sd = dr(t, M.slide);
     if (t < M.sink) POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'accept_s2', t: fl12(t) - B.lighter, aimF: C.saucer, follow: false });
@@ -537,7 +537,7 @@ function shotP(t, g) {   // P: the floor pile, the phone on top: rings; face dow
     const pr = K.phoneFlat(PROBE(), ph.x, ph.y, PHONE_S, {});
     const pf = K.phoneFlat(g, ph.x, ph.y, PHONE_S, { face: 'up', turn: h.flip, notif: ring ? { u: clamp((dr(t, B.ring) + 1) / 6, 0, 1) } : null, t: fl12(t) - B.ring });
     void pf;
-    const fo = { x: SAMX + 40, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow', pose: 'phone_down_read', drawing: d, aimF: pt(pr.centre) || ph };
+    const fo = { x: SAMX + 40, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'battered', pose: 'phone_down_read', drawing: d, aimF: pt(pr.centre) || ph };
     fo.holdF = (gg, arg) => { const c = arg && pt(arg.pair); if (!c) return; bookAt(gg, c, BOOK_S, { rot: h.rot || 0, open: h.open, view: h.open > 0 ? 'threeQuarter' : 'side' }); return [c.x, c.y]; };
     POPP.figure(g, 'sam', fo);
   });

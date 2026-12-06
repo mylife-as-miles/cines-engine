@@ -1,0 +1,512 @@
+{
+ "short": "ep01-short02",
+ "title": "The Illusion of Future You",
+ "page": "src/short02.html",
+ "mode": "short02",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "f0": 0,
+ "f1": 1296,
+ "frames": 1296,
+ "t1": 54,
+ "timing": "provisional: the PDF rows at ~152 WPM (src/s02_timing.js); to be rebuilt from Sound's words.json",
+ "clock": "Short clock: t = 0 is the first frame (= 0.000 s of the Short's narration once recorded); drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
+ "note": "frames = round(t*24). kind foley = a sound to sync; sync = an action on a word; amb = an ambience in/out; cut = picture edit. Every time comes from the narration timing (src/s02_timing.js) through the beats, so the whole sheet re-times with words.json.",
+ "cuts": [
+  {
+   "shot": "A2",
+   "t": 3.25,
+   "frame": 78,
+   "what": "Future Sam medium: the eye, then the head to camera on \"it's you\" (his one look), held"
+  },
+  {
+   "shot": "W1",
+   "t": 5,
+   "frame": 120,
+   "what": "wide: Sam tosses up the gym bag, the books, the tickets; they land round the teacup; Future Sam nods"
+  },
+  {
+   "shot": "BD",
+   "t": 13,
+   "frame": 312,
+   "what": "board: Future Sam's almost empty month above, Sam's crowded month below; the source card"
+  },
+  {
+   "shot": "W2",
+   "t": 22,
+   "frame": 528,
+   "what": "wide: the pile grows, the cloud slowly descends; RESOURCE SLACK; the clink; the note card falls"
+  },
+  {
+   "shot": "C",
+   "t": 30.167,
+   "frame": 724,
+   "what": "Sam medium: the card in his hands, WHAT WILL BE DIFFERENT THEN?"
+  },
+  {
+   "shot": "E",
+   "t": 33,
+   "frame": 792,
+   "what": "Sam at his calendar: a block moved a week on, one book in the cleared square; Future Sam's pile lighter"
+  },
+  {
+   "shot": "E2",
+   "t": 41,
+   "frame": 984,
+   "what": "wide: the hardbacks leave Future Sam's pile, the cloud rises a step (the same wide runs on into the merge)"
+  },
+  {
+   "shot": "P",
+   "t": 49,
+   "frame": 1176,
+   "what": "Sam medium: the phone rings on the pile; face down; the book opens. Hard cut"
+  },
+  {
+   "shot": "end",
+   "t": 53.958,
+   "frame": 1295,
+   "what": "the last frame: hard cut (no fade)"
+  }
+ ],
+ "ones": [
+  {
+   "label": "stack_catch_v2 1-2",
+   "t0": 47.583,
+   "t1": 47.75,
+   "f0": 1142,
+   "f1": 1146
+  }
+ ],
+ "cues": [
+  {
+   "id": "s02.amb.birds",
+   "t": 0,
+   "frame": 0,
+   "kind": "amb",
+   "what": "soft birdsong in (the cloud scenes: A, A2, W1, W2, E); it can dip under the board and the close-ups"
+  },
+  {
+   "id": "s02.paper.land",
+   "t": 1.583,
+   "frame": 38,
+   "kind": "foley",
+   "what": "the paperwork lands beside his cup (a soft paper slap)"
+  },
+  {
+   "id": "s02.cut.A2",
+   "t": 3.25,
+   "frame": 78,
+   "kind": "cut",
+   "what": "Future Sam medium: the eye, then the head to camera on \"it's you\" (his one look), held"
+  },
+  {
+   "id": "s02.look.eye",
+   "t": 3.917,
+   "frame": 94,
+   "kind": "sync",
+   "what": "Future Sam: the eye slides to camera"
+  },
+  {
+   "id": "s02.look.head",
+   "t": 4.25,
+   "frame": 102,
+   "kind": "sync",
+   "what": "Future Sam: the head to camera on \"it's you\"; held 1.5 s (the only look to camera)"
+  },
+  {
+   "id": "s02.cut.W1",
+   "t": 5,
+   "frame": 120,
+   "kind": "cut",
+   "what": "wide: Sam tosses up the gym bag, the books, the tickets; they land round the teacup; Future Sam nods"
+  },
+  {
+   "id": "s02.toss1.up",
+   "t": 5.5,
+   "frame": 132,
+   "kind": "foley",
+   "what": "Sam tosses the gym bag up (a soft whoosh)"
+  },
+  {
+   "id": "s02.toss1.land",
+   "t": 6.333,
+   "frame": 152,
+   "kind": "foley",
+   "what": "the gym bag lands on the pile by the teacup (a soft fabric thump)"
+  },
+  {
+   "id": "s02.toss2.up",
+   "t": 8.083,
+   "frame": 194,
+   "kind": "foley",
+   "what": "Sam tosses the books up (a soft whoosh)"
+  },
+  {
+   "id": "s02.toss2.land",
+   "t": 8.917,
+   "frame": 214,
+   "kind": "foley",
+   "what": "the books land on the pile by the teacup (books, a muffled thud)"
+  },
+  {
+   "id": "s02.toss3.up",
+   "t": 10.25,
+   "frame": 246,
+   "kind": "foley",
+   "what": "Sam tosses the tickets up (a soft whoosh)"
+  },
+  {
+   "id": "s02.toss3.land",
+   "t": 11.083,
+   "frame": 266,
+   "kind": "foley",
+   "what": "the tickets land on the pile by the teacup (paper, light)"
+  },
+  {
+   "id": "s02.cut.BD",
+   "t": 13,
+   "frame": 312,
+   "kind": "cut",
+   "what": "board: Future Sam's almost empty month above, Sam's crowded month below; the source card"
+  },
+  {
+   "id": "s02.board.cards",
+   "t": 13.167,
+   "frame": 316,
+   "kind": "foley",
+   "what": "the commitments land on Sam's month, one a drawing for 2.5 s (soft paper ticks, optional)"
+  },
+  {
+   "id": "s02.board.source",
+   "t": 14.583,
+   "frame": 350,
+   "kind": "sync",
+   "what": "the source card wipes on (Zauberman & Lynch (2005), Journal of Experimental Psychology: General)"
+  },
+  {
+   "id": "s02.board.spare",
+   "t": 18.417,
+   "frame": 442,
+   "kind": "sync",
+   "what": "next month's empty days brighten, row by row"
+  },
+  {
+   "id": "s02.board.today",
+   "t": 21.5,
+   "frame": 516,
+   "kind": "sync",
+   "what": "a ring round today on Sam's month"
+  },
+  {
+   "id": "s02.cut.W2",
+   "t": 22,
+   "frame": 528,
+   "kind": "cut",
+   "what": "wide: the pile grows, the cloud slowly descends; RESOURCE SLACK; the clink; the note card falls"
+  },
+  {
+   "id": "s02.cloud.descend",
+   "t": 22.333,
+   "frame": 536,
+   "kind": "foley",
+   "what": "the subtle descending-cloud cue: the cloud sinks slowly under the pile (to 26.417 s)"
+  },
+  {
+   "id": "s02.drop1.land",
+   "t": 22.667,
+   "frame": 544,
+   "kind": "foley",
+   "what": "more lands on the pile: paperwork (paper)"
+  },
+  {
+   "id": "s02.drop2.land",
+   "t": 23.417,
+   "frame": 562,
+   "kind": "foley",
+   "what": "more lands on the pile: two hardbacks (a soft thud)"
+  },
+  {
+   "id": "s02.drop3.land",
+   "t": 24.333,
+   "frame": 584,
+   "kind": "foley",
+   "what": "more lands on the pile: tickets (paper, light)"
+  },
+  {
+   "id": "s02.label.slack",
+   "t": 24.333,
+   "frame": 584,
+   "kind": "sync",
+   "what": "RESOURCE SLACK on (off at 27.083 s)"
+  },
+  {
+   "id": "s02.drop4.land",
+   "t": 25.5,
+   "frame": 612,
+   "kind": "foley",
+   "what": "more lands on the pile: paperwork (paper)"
+  },
+  {
+   "id": "s02.cup.clink",
+   "t": 25.833,
+   "frame": 620,
+   "kind": "foley",
+   "what": "the teacup set down on its saucer: the one CLINK"
+  },
+  {
+   "id": "s02.card.out",
+   "t": 27.083,
+   "frame": 650,
+   "kind": "sync",
+   "what": "the lavender note card out of his vest (no stamping)"
+  },
+  {
+   "id": "s02.card.release",
+   "t": 28,
+   "frame": 672,
+   "kind": "foley",
+   "what": "he lets it go: a paper flutter down (1.667 s)"
+  },
+  {
+   "id": "s02.card.catch",
+   "t": 29.667,
+   "frame": 712,
+   "kind": "foley",
+   "what": "Sam catches it at his chest (paper)"
+  },
+  {
+   "id": "s02.cut.C",
+   "t": 30.167,
+   "frame": 724,
+   "kind": "cut",
+   "what": "Sam medium: the card in his hands, WHAT WILL BE DIFFERENT THEN?"
+  },
+  {
+   "id": "s02.cut.E",
+   "t": 33,
+   "frame": 792,
+   "kind": "cut",
+   "what": "Sam at his calendar: a block moved a week on, one book in the cleared square; Future Sam's pile lighter"
+  },
+  {
+   "id": "s02.cal.lift",
+   "t": 36.833,
+   "frame": 884,
+   "kind": "foley",
+   "what": "the block lifts out of its square (a light card slide)"
+  },
+  {
+   "id": "s02.cal.moved",
+   "t": 37.917,
+   "frame": 910,
+   "kind": "foley",
+   "what": "the block set a week later (a soft tap)"
+  },
+  {
+   "id": "s02.cal.book",
+   "t": 40.833,
+   "frame": 980,
+   "kind": "foley",
+   "what": "the book stood in the cleared square (a soft book tap)"
+  },
+  {
+   "id": "s02.cut.E2",
+   "t": 41,
+   "frame": 984,
+   "kind": "cut",
+   "what": "wide: the hardbacks leave Future Sam's pile, the cloud rises a step (the same wide runs on into the merge)"
+  },
+  {
+   "id": "s02.pile.lighter",
+   "t": 41.167,
+   "frame": 988,
+   "kind": "foley",
+   "what": "the hardbacks leave Future Sam's pile; the cloud rises a step (a soft lift, optional)"
+  },
+  {
+   "id": "s02.merge.sink",
+   "t": 43.583,
+   "frame": 1046,
+   "kind": "foley",
+   "what": "the cloud sinks and breaks into puffs (the descending-cloud cue again, softer and shorter)"
+  },
+  {
+   "id": "s02.merge.slide",
+   "t": 44.417,
+   "frame": 1066,
+   "kind": "sync",
+   "what": "Future Sam slides down into Sam"
+  },
+  {
+   "id": "s02.merge.overlap",
+   "t": 45.917,
+   "frame": 1102,
+   "kind": "sync",
+   "what": "two outlines, one place"
+  },
+  {
+   "id": "s02.merge.just",
+   "t": 46.417,
+   "frame": 1114,
+   "kind": "sync",
+   "what": "just Sam (the pile still on the last puffs above him)"
+  },
+  {
+   "id": "s02.merge.item1",
+   "t": 47.583,
+   "frame": 1142,
+   "kind": "foley",
+   "what": "item 1 of 6 falls off the last puffs into his arms (paperwork); his knees give (stack_catch_v2 IMPACT)"
+  },
+  {
+   "id": "s02.merge.item2",
+   "t": 47.667,
+   "frame": 1144,
+   "kind": "foley",
+   "what": "item 2 of 6 falls off the last puffs into his arms (gymbag)"
+  },
+  {
+   "id": "s02.merge.item3",
+   "t": 47.75,
+   "frame": 1146,
+   "kind": "foley",
+   "what": "item 3 of 6 falls off the last puffs into his arms (tickets)"
+  },
+  {
+   "id": "s02.merge.item4",
+   "t": 47.833,
+   "frame": 1148,
+   "kind": "foley",
+   "what": "item 4 of 6 falls off the last puffs into his arms (paperwork)"
+  },
+  {
+   "id": "s02.merge.item5",
+   "t": 47.917,
+   "frame": 1150,
+   "kind": "foley",
+   "what": "item 5 of 6 falls off the last puffs into his arms (tickets)"
+  },
+  {
+   "id": "s02.merge.item6",
+   "t": 48,
+   "frame": 1152,
+   "kind": "foley",
+   "what": "item 6 of 6 falls off the last puffs into his arms (paperwork) (the last, on \"you\")"
+  },
+  {
+   "id": "s02.cut.P",
+   "t": 49,
+   "frame": 1176,
+   "kind": "cut",
+   "what": "Sam medium: the phone rings on the pile; face down; the book opens. Hard cut"
+  },
+  {
+   "id": "s02.phone.ring",
+   "t": 49.167,
+   "frame": 1180,
+   "kind": "foley",
+   "what": "the phone rings, face up on the pile (a plain ring, no brand tone)"
+  },
+  {
+   "id": "s02.phone.ringOff",
+   "t": 51.75,
+   "frame": 1242,
+   "kind": "foley",
+   "what": "he turns it over: the ring stops"
+  },
+  {
+   "id": "s02.phone.down",
+   "t": 51.833,
+   "frame": 1244,
+   "kind": "foley",
+   "what": "face down on the pile (a soft tap)"
+  },
+  {
+   "id": "s02.book.open",
+   "t": 52.583,
+   "frame": 1262,
+   "kind": "foley",
+   "what": "the quiet book opening"
+  },
+  {
+   "id": "s02.cut.end",
+   "t": 53.958,
+   "frame": 1295,
+   "kind": "cut",
+   "what": "the last frame: hard cut (no fade)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "A",
+   "t0": 0,
+   "frame": 0,
+   "cut": true,
+   "what": "wide: Future Sam sips on his cloud (next month, above); Present Sam below with his gym bag; the paperwork lands beside the cup"
+  },
+  {
+   "id": "A2",
+   "t0": 3.25,
+   "frame": 78,
+   "cut": true,
+   "what": "Future Sam medium: the eye, then the head to camera on \"it's you\" (his one look), held"
+  },
+  {
+   "id": "W1",
+   "t0": 5,
+   "frame": 120,
+   "cut": true,
+   "what": "wide: Sam tosses up the gym bag, the books, the tickets; they land round the teacup; Future Sam nods"
+  },
+  {
+   "id": "BD",
+   "t0": 13,
+   "frame": 312,
+   "cut": true,
+   "what": "board: Future Sam's almost empty month above, Sam's crowded month below; the source card"
+  },
+  {
+   "id": "W2",
+   "t0": 22,
+   "frame": 528,
+   "cut": true,
+   "what": "wide: the pile grows, the cloud slowly descends; RESOURCE SLACK; the clink; the note card falls"
+  },
+  {
+   "id": "C",
+   "t0": 30.167,
+   "frame": 724,
+   "cut": true,
+   "what": "Sam medium: the card in his hands, WHAT WILL BE DIFFERENT THEN?"
+  },
+  {
+   "id": "E",
+   "t0": 33,
+   "frame": 792,
+   "cut": true,
+   "what": "Sam at his calendar: a block moved a week on, one book in the cleared square; Future Sam's pile lighter"
+  },
+  {
+   "id": "E2",
+   "t0": 41,
+   "frame": 984,
+   "cut": true,
+   "what": "wide: the hardbacks leave Future Sam's pile, the cloud rises a step (the same wide runs on into the merge)"
+  },
+  {
+   "id": "M",
+   "t0": 43,
+   "frame": 1032,
+   "cut": false,
+   "what": "the merge, in the same wide (no cut): the cloud sinks, Future Sam slides into Sam, the rest of the pile falls into his arms"
+  },
+  {
+   "id": "P",
+   "t0": 49,
+   "frame": 1176,
+   "cut": true,
+   "what": "Sam medium: the phone rings on the pile; face down; the book opens. Hard cut"
+  }
+ ]
+}
