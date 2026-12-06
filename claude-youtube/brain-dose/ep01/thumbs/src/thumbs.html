@@ -1,0 +1,174 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ep01 thumbnails</title></head>
+<body style="margin:0;background:#2b2b2b">
+<!-- Brain Dose Ep01 thumbnails, look board round 1. Kits read-only: POPW museum / museumWing / museumHall, POPP Sam and
+     the guard in existing poses, BDR stamp + type. Each concept draws in the 1920 x 1080 design space and is output at
+     1280 x 720. Words only from the locked script's on-screen text (NOT TODAY, SOMEDAY), at most 3, in the episode's
+     stamp lettering (BDR.stamp, Lato 900) or Lato 800 (BDR wordmark role). No Math.random, no clock.
+     Render: node render.js (writes ../out/: the PNGs, BOARD_thumbs.jpg, check/). -->
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script>
+(async () => {
+  const OUT = {}, CHECK = { words: [] };
+  const TW = 1280, TH = 720, K = TW / 1920, TAU = Math.PI * 2, DEG = Math.PI / 180;
+  const TITLE = 'Why You Keep Saving the Good Stuff for Later';
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const Q = new URLSearchParams(location.search);
+  try {
+    await BDR.fonts(); await POPW.loadEp01Fonts(); await document.fonts.ready;
+    POPW.setPalette('editorial');
+    const T = BDR.T, E = POPW.EP01, SS = E.SAM_SCALE, SPOT = E.SHOE_SPOT;
+    const EP_DARK = '#5E6878';   // the museum's own lights-out multiply (00:17, POPW museum dark)
+
+    // a word on the thumbnail: its device box (1280 px), the colours it sits between and its size, for the checks
+    function logWord(g, piece, s, x0, y0, x1, y1, ink, field, cap) { const m = g.getTransform(); const P = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+      CHECK.words.push({ piece, s, x0: Math.min(...P.map(p => p[0])), y0: Math.min(...P.map(p => p[1])), x1: Math.max(...P.map(p => p[0])), y1: Math.max(...P.map(p => p[1])), ink, field, capPx1280: cap * m.a }); }
+    // a flat light cone from above onto x (design px): the museum's own ceiling spot, one flat fill
+    function cone(g, x, top, bot, w0, w1, a) { g.save(); g.fillStyle = T.white; g.globalAlpha = a; g.beginPath(); g.moveTo(x - w0, top); g.lineTo(x + w0, top); g.lineTo(x + w1, bot); g.lineTo(x - w1, bot); g.closePath(); g.fill(); g.restore(); }
+    // the wing set placed so its case stands at (cx, floor) at zoom z (wing: case at x 960, floor 930)
+    const wingAt = (cx, floor, z) => ({ x: cx - 960 * z, y: floor - 930 * z, scale: z });
+
+    // ---------------------------------------------------------------- A. NOT TODAY: the pair, big and close, stamped
+    // card: true = the stamp lands on a plain cream card held to the glass (the episode's stamped card, wordless);
+    // false = straight onto the glass, as briefed (terracotta on forest: weaker at 168).
+    function conceptA(g, card) {
+      const z = 4.4, fr = POPW.frameOn(SPOT.x, SPOT.y, z, 960, 800);
+      POPW.museum(g, Object.assign({}, fr, { plaques: false, rope: false, lw: 8 }));
+      const sz = 210, sx = 960, sy = 330, ang = -7, opt = { size: sz, angle: ang, seed: 9 };
+      if (card) {   // sized to the stamp's own box (BDR.stamp: text + 1.1 s by 1.55 s) plus a paper margin
+        const pb = BDR.stamp(mk(8, 8).getContext('2d'), 'NOT TODAY', -9999, -9999, opt), m = sz * 0.24, w = pb.w + 2 * m, h = pb.h + 2 * m;
+        g.save(); g.translate(sx, sy); g.rotate(ang * DEG);
+        g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.roundRect(-w / 2 + 14, -h / 2 + 16, w, h, 10); g.fill();   // flat drop, one tone
+        g.fillStyle = T.paper; g.strokeStyle = T.ink; g.lineWidth = 6; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 10); g.fill(); g.stroke();
+        g.restore();
+      }
+      const b = BDR.stamp(g, 'NOT TODAY', sx, sy, opt);
+      // the box returned is unrotated about the centre: log the rotated outer rule's extent
+      const c = Math.cos(ang * DEG), s = Math.abs(Math.sin(ang * DEG)), hw = (b.w * c + b.h * s) / 2, hh = (b.w * s + b.h * c) / 2;
+      logWord(g, card ? 'A' : 'A2', 'NOT TODAY', sx - hw, sy - hh, sx + hw, sy + hh, T.terracotta, card ? T.paper : '#2F5140', sz * 0.72);
+      return { box: b };
+    }
+
+    // ---------------------------------------------------------------- B0. (dropped) the hall, the case, the tiny guard
+    function conceptB0(g) {
+      const z = 2.6, probe = POPW.museumHall(mk(8, 8).getContext('2d'), { exhibits: false, plaques: false });
+      const sh = probe.anchors.shoes, fr = POPW.frameOn(sh.x, sh.y, z, 960, 600);
+      POPW.museumHall(g, Object.assign({}, fr, { exhibits: false, plaques: false, lw: 4 }));
+      POPP.figure(g, 'guard', { x: 1180, y: 880, scale: SS * 0.5, pose: 'guard_stand', drawing: 0, facing: -1 });
+    }
+
+    // ---------------------------------------------------------------- B. scale, wordless: the pair outsized, Sam small beside it
+    // replaces the hall (it dies at 168: the case and the guard go to specks). The wing's empty room for the field and
+    // floor; the case is the kit's own vitrine on a low plinth at 3.2x with the kit's pair on its cushion, so the pair
+    // is wider than Sam is tall; Sam at a little over half his set scale behind his rope, chin up (look_up_v2 hero).
+    function conceptB(g) {
+      const floor = 1040, z = +(Q.get('bz') || 3.2), cx = +(Q.get('bx') || 800), ph = +(Q.get('bh') || 80);
+      // the wing's empty room, as its stage 0 draws it (field, skirting, floor, the four floor lines), without its case
+      g.fillStyle = T.forest; g.fillRect(0, 0, 1920, 1080); g.strokeStyle = T.white; g.lineWidth = 4.5; g.lineCap = 'round';
+      const ln = (a, b, c, d) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
+      ln(0, floor, 1920, floor); ln(0, floor - 28, 1920, floor - 28);
+      g.save(); g.globalAlpha = 0.5; for (const fx0 of [192, 576, 1344, 1728]) ln(fx0, floor, 960 + (fx0 - 960) * 1.9, floor + 150); g.restore();
+      const top = floor - ph * z;
+      cone(g, cx, -20, top, 80, 430, 0.075);
+      POPW.vitrine(g, cx, floor, z, { h: ph, w: 220, line: 'white', fill: T.forest, cushion: true, glass: 1, contents: (q, lw) => { q.translate(0, 3); POPW.shoes(q, 0, 0, 1, {}); } });
+      const sk = +(Q.get('bk') || 0.56), ss = SS * sk, sxp = +(Q.get('bs') || 1460);
+      POPW.velvetRope(g, sxp - 250, floor - 2, 0.92 * sk, { span: 300 });
+      POPP.figure(g, 'sam', { x: sxp, y: floor, scale: ss, pose: 'look_up_v2', drawing: 4, facing: -1 });
+      return { z, sk };
+    }
+
+    // ---------------------------------------------------------------- C. odd one out: Sam behind the rope, the pair under glass
+    function conceptC(g, words) {
+      const z = 1.7, floor = 1062, fr = wingAt(1390, floor, z);
+      POPW.museumWing(g, Object.assign({}, fr, { stage: 0, plaques: false, lw: 4.5 }));
+      cone(g, 1390, -20, floor - 299.1 * z, 60, 250, 0.07);
+      POPW.velvetRope(g, 800, floor - 4, z * 0.92, { span: 300 });
+      POPP.figure(g, 'sam', { x: 520, y: floor, scale: SS * z, pose: 'stand_v2', drawing: 0, facing: 1, expr: 'wistful' });
+      if (words) { const s = 176, x = 1872, y = 196; g.save(); BDR.font(g, 'wordmark', s); g.fillStyle = T.white; g.textAlign = 'right'; const m = g.measureText('SOMEDAY'); g.fillText('SOMEDAY', x, y);
+        logWord(g, 'C2', 'SOMEDAY', x - m.actualBoundingBoxLeft, y - m.actualBoundingBoxAscent, x + m.actualBoundingBoxRight, y + m.actualBoundingBoxDescent, T.white, T.forest, m.actualBoundingBoxAscent); g.letterSpacing = '0px'; g.restore(); }
+      return { floor };
+    }
+
+    // ---------------------------------------------------------------- D. absence, wordless: the empty cushion, lights out, the guard
+    function conceptD(g) {
+      const z = +(Q.get('dz') || 2.3), cx = +(Q.get('dx') || 720), floor = +(Q.get('df') || 1200), fr = wingAt(cx, floor, z);
+      POPW.museumWing(g, Object.assign({}, fr, { stage: 0, plaques: false, shoes: false, lw: 5.5 }));
+      // the guard nearer the camera, at the case's scale, cropped at the chest: his head at hy
+      const gs = SS * z * +(Q.get('dk') || 1.4), hy = +(Q.get('dh') || 300), gx = +(Q.get('dg') || 1560);
+      const probe = POPP.figure(mk(8, 8).getContext('2d'), 'guard', { x: 0, y: 0, scale: gs, pose: 'look_vacancy_v2', drawing: 3, facing: -1 });
+      const gy = hy - (Array.isArray(probe.head) ? probe.head[1] : probe.head.y);
+      POPP.figure(g, 'guard', { x: gx, y: gy, scale: gs, pose: 'look_vacancy_v2', drawing: 3, facing: -1 });
+      // lights out round the one spot: the museum's flat multiply everywhere but a hard-edged cone onto the case
+      const top = -20, bot = floor - 299.1 * z + 40, w0 = 70, w1 = 330;
+      g.save(); g.beginPath(); g.rect(0, 0, 1920, 1080); g.moveTo(cx - w0, top); g.lineTo(cx - w1, bot); g.lineTo(cx + w1, bot); g.lineTo(cx + w0, top); g.closePath(); g.clip('evenodd');
+      g.globalCompositeOperation = 'multiply'; g.fillStyle = EP_DARK; g.fillRect(0, 0, 1920, 1080); g.restore();
+      cone(g, cx, top, bot, w0, w1, 0.06);
+      return { floor, gy };
+    }
+
+    const concepts = [
+      ['A', 'thumb_A_not_today', g => conceptA(g, true)],
+      ['A2', 'thumb_A2_not_today_on_glass', g => conceptA(g, false)],
+      ['B', 'thumb_B_scale', g => conceptB(g)],
+      ['C', 'thumb_C_odd_one_out', g => conceptC(g, false)],
+      ['C2', 'thumb_C2_odd_one_out_someday', g => conceptC(g, true)],
+      ['D', 'thumb_D_absence', g => conceptD(g)],
+      ['B0', 'check/thumb_B0_hall_dropped', g => conceptB0(g)]];
+    const TH_ = {};
+    for (const [id, name, fn] of concepts) {
+      if (Q.get('only') && !Q.get('only').split(',').includes(id)) continue;
+      const c = mk(TW, TH), g = c.getContext('2d'); g.save(); g.scale(K, K); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip();
+      try { CHECK[id] = fn(g); } catch (e) { CHECK[id] = 'ERR ' + e.message + ' ' + (e.stack || '').split('\n')[1]; }
+      g.restore(); TH_[id] = c; OUT[name + '.png'] = c.toDataURL('image/png');
+    }
+    // good downscale: halve step by step, then the last step (what a feed's resampler does, near enough)
+    function shrink(src, w, h) { let c = src; while (c.width / 2 >= w * 1.0001 && c.width / 2 >= w) { const n = mk(Math.round(c.width / 2), Math.round(c.height / 2)), q = n.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, n.width, n.height); c = n; }
+      const o = mk(w, h), q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, w, h); return o; }
+    // the 168 x 94 crops of each word, blown up 4x nearest-neighbour, for the whole-and-readable check
+    { const ws = CHECK.words.filter(w => TH_[w.piece]); if (ws.length) { const k = 168 / TW, cards = ws.map(w => ({ w, s: shrink(TH_[w.piece], 168, 94) })), c = mk(4 * 168 + 20, cards.length * (4 * 94 + 20)), q = c.getContext('2d'); q.fillStyle = '#888'; q.fillRect(0, 0, c.width, c.height); q.imageSmoothingEnabled = false;
+      cards.forEach(({ s }, i) => q.drawImage(s, 10, 10 + i * (4 * 94 + 20), 4 * 168, 4 * 94)); OUT['check/words_168_x4.png'] = c.toDataURL('image/png');
+      ws.forEach(w => { w.inFrame = w.x0 >= 0 && w.y0 >= 0 && w.x1 <= TW && w.y1 <= TH; w.capPx168 = +(w.capPx1280 * k).toFixed(1); w.box168 = [w.x0, w.y0, w.x1, w.y1].map(v => +(v * k).toFixed(1)); }); } }
+
+    if (!Q.get('only')) {
+      // ---------------------------------------------------------------- the board
+      const order = [['A', 'A  NOT TODAY (stamp on the card)'], ['A2', 'A2  NOT TODAY (stamp on the glass, as briefed)'], ['B', 'B  Scale: the pair outsized, Sam small (replaces the hall)'], ['C', 'C  Odd one out (wordless)'], ['C2', 'C2  Odd one out + SOMEDAY'], ['D', 'D  Absence (wordless)']];
+      const BW = 2680, M = 40, FULL_H = 720, ROWH = FULL_H + 70;
+      const fullRows = Math.ceil(order.length / 2), gridY = M + 90 + fullRows * ROWH + 30;
+      const PANEL_W = (BW - 3 * M) / 2, CARD_W = 360, CARD_H = 202, GAP = 26, COLS = 3, CARDROW = CARD_H + 92;
+      const gridRows = Math.ceil(order.length / COLS), sideRowH = 94 + 22, gridH = 70 + gridRows * CARDROW + 30 + 40 + Math.ceil(order.length / 2) * sideRowH + 30;
+      const c = mk(BW, gridY + gridH + M), g = c.getContext('2d');
+      g.fillStyle = '#E9E6DF'; g.fillRect(0, 0, c.width, c.height);
+      const font = (w, s) => `${w} ${s}px Lato, Arial, sans-serif`;
+      g.fillStyle = '#1B1820'; g.font = font(800, 40); g.fillText('Brain Dose Ep01: thumbnails, round 1', M, M + 40);
+      g.font = font(400, 24); g.fillStyle = '#4a4650'; g.fillText('1280 x 720 each, full size; below, each in a self-drawn feed grid at 360 x 202 and in a side list at 168 x 94, light and dark. Title in plain text, as locked.', M, M + 76);
+      order.forEach(([id, label], i) => { const x = M + (i % 2) * (1280 + M), y = M + 110 + Math.floor(i / 2) * ROWH; g.fillStyle = '#1B1820'; g.font = font(800, 28); g.fillText(label, x, y + 2); g.drawImage(TH_[id], x, y + 18); g.strokeStyle = '#1B1820'; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 18.5, 1279, 719); });
+      // wrap a title into lines of at most w px
+      const wrap = (q, t, w) => { const out = []; let line = ''; for (const word of t.split(' ')) { const tr = line ? line + ' ' + word : word; if (q.measureText(tr).width > w && line) { out.push(line); line = word; } else line = tr; } out.push(line); return out; };
+      for (const [pi, dark] of [[0, false], [1, true]]) {
+        const px = M + pi * (PANEL_W + M), py = gridY, bg = dark ? '#0F0F0F' : '#FFFFFF', fg = dark ? '#F1F1F1' : '#0F0F0F', sub = dark ? '#AAAAAA' : '#606060';
+        g.fillStyle = bg; g.fillRect(px, py, PANEL_W, gridH); g.fillStyle = sub; g.font = font(700, 22); g.fillText(dark ? 'DARK  (mock feed, not any real UI)' : 'LIGHT  (mock feed, not any real UI)', px + 30, py + 44);
+        const gx0 = px + (PANEL_W - (COLS * CARD_W + (COLS - 1) * GAP)) / 2;
+        order.forEach(([id], i) => { const x = gx0 + (i % COLS) * (CARD_W + GAP), y = py + 70 + Math.floor(i / COLS) * CARDROW;
+          g.save(); g.beginPath(); g.roundRect(x, y, CARD_W, CARD_H, 12); g.clip(); g.drawImage(shrink(TH_[id], CARD_W, CARD_H), x, y); g.restore();
+          g.fillStyle = fg; g.font = font(700, 17); wrap(g, TITLE, CARD_W - 8).slice(0, 2).forEach((l, k) => g.fillText(l, x + 2, y + CARD_H + 28 + k * 23));
+          g.fillStyle = sub; g.font = font(400, 15); g.fillText(id, x + 2, y + CARD_H + 78); });
+        const sy0 = py + 70 + gridRows * CARDROW + 30; g.fillStyle = sub; g.font = font(700, 18); g.fillText('side list, 168 x 94', px + 30, sy0 + 12);
+        order.forEach(([id], i) => { const x = px + 30 + (i % 2) * 610, y = sy0 + 34 + Math.floor(i / 2) * sideRowH;
+          g.save(); g.beginPath(); g.roundRect(x, y, 168, 94, 8); g.clip(); g.drawImage(shrink(TH_[id], 168, 94), x, y); g.restore();
+          g.fillStyle = fg; g.font = font(700, 15); wrap(g, TITLE, 400).slice(0, 2).forEach((l, k) => g.fillText(l, x + 180, y + 20 + k * 20)); g.fillStyle = sub; g.font = font(400, 13); g.fillText(id, x + 180, y + 66); });
+      }
+      OUT['BOARD_thumbs.jpg'] = c.toDataURL('image/jpeg', 0.9);
+      // a 640-wide look at the board, for the 640 px check
+      { const s = shrink(c, 640, Math.round(c.height * 640 / c.width)); OUT['check/BOARD_thumbs_640.png'] = s.toDataURL('image/png'); }
+    }
+    // quick preview strip: each at 640 and at 168
+    { const ids = Object.keys(TH_), c = mk(860, ids.length * 370), g = c.getContext('2d'); g.fillStyle = '#ddd'; g.fillRect(0, 0, c.width, c.height);
+      ids.forEach((id, i) => { g.drawImage(shrink(TH_[id], 640, 360), 0, i * 370); g.drawImage(shrink(TH_[id], 168, 94), 660, i * 370 + 40); });
+      OUT['check/_preview.png'] = c.toDataURL('image/png'); }
+  } catch (e) { CHECK.err = e.message + ' | ' + (e.stack || '').split('\n').slice(0, 3).join(' | '); }
+  window.OUT = OUT; window.CHECK = CHECK; window.FRAME_READY = true;
+})();
+</script>
+</body></html>
