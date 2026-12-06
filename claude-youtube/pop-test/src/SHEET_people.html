@@ -2,7 +2,8 @@
 <html><head><meta charset="utf-8"><title>Pop Test — people sheet (cast v2)</title>
 <!-- Model sheet for kit/pop_people.js (POPP), cast v2. The lunch panel also loads kit/pop_world.js (read only)
      to show the cast seated in POPW.dining. Render:
-     node tools/shoot.js src/SHEET_people.html frames/SHEET_people.png 1920 1800 600 -->
+     node tools/shoot.js src/SHEET_people.html frames/SHEET_people.png 1920 1800 600
+     node tools/shoot.js "src/SHEET_people.html?pal=editorial" frames/SHEET_people_editorial.png 1920 1800 600 -->
 <style>html,body{margin:0;background:#16121a}canvas{display:block}</style>
 </head><body>
 <canvas id="c" width="1920" height="1800"></canvas>
@@ -11,7 +12,11 @@
 <script>
 (async function () {
   const C = document.getElementById('c'), g = C.getContext('2d');
-  const PAL = POPP.PAL, INK = PAL.ink, WHITE = '#ffffff';
+  // ?pal=editorial renders the Round 3 editorial palette (both kits switch; POPP.mapColor maps this page's own colours)
+  const PALN = new URLSearchParams(location.search).get('pal') || 'bright';
+  POPP.setPalette(PALN); if (POPW.setPalette) POPW.setPalette(PALN);
+  const MC = POPP.mapColor;
+  const PAL = POPP.PAL, INK = PAL.ink, WHITE = MC('#ffffff');
   const Y = PAL.yellow, PK = PAL.pink, VI = PAL.violet;
   const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
   const DRY = document.createElement('canvas').getContext('2d');   // dry runs: read a figure's info without drawing
@@ -64,7 +69,7 @@
     label(x + dx, base + 30, n, r);
   }
   // skin tones + hands
-  const hands = [['open', -90, '#b4673a'], ['point', -90, '#ff9cb6'], ['fist', -90, '#a35a32'], ['peace', -90, '#5e2f1c'],
+  const hands = [['open', -90, '#b4673a'], ['point', -90, POPP.cast.rosa.skin], ['fist', -90, '#a35a32'], ['peace', -90, '#5e2f1c'],
     ['phone', -60, '#f7a77e'], ['wave', -90, '#f1c7a3'], ['palm', -40, '#3e2116'], ['grip', -90, '#b4673a']];
   hands.forEach(([s, a, k], i) => POPP.hand(g, 1770 + (i % 2) * 72, A_Y + 120 + Math.floor(i / 2) * 76, s, { size: 54, angle: a, skin: k, lw: 2.2 }));
   g.font = `700 13px ${SANS}`; g.fillStyle = INK; g.textAlign = 'center';
@@ -88,7 +93,7 @@
     POPP.figure(g, 'dex', Object.assign({ x, y: r1, scale: s2, pose: p }, o));
     label(x, r1 + 24, n, null);
   });
-  ln([[40, r1 + 2], [1880, r1 + 2]], 'rgba(255,255,255,.9)', 2);
+  ln([[40, r1 + 2], [1880, r1 + 2]], MC('rgba(255,255,255,.9)'), 2);
   const seated = [
     ['sit', {}, 'sit'], ['sit_table', {}, 'sit · table'], ['sit_eat', { drawing: 0 }, 'eat · fork'], ['sit_eat', { drawing: 1 }, 'eat · smear'],
     ['sit_eat', { drawing: 2 }, 'eat · mouth'], ['sit_eat', { drawing: 3 }, 'eat · chew'], ['sit_chin', {}, 'chin on hand'], ['sit_phone', {}, 'phone in lap'],
@@ -153,7 +158,7 @@
   panel(0, D_Y, DW, D_H, VI);
   title(36, D_Y + 36, 'WALK — 8 DRAWINGS', 'Bo, POPP.stride() px per drawing keeps the feet planted', WHITE);
   const wy = D_Y + D_H - 30, ws = .26;
-  ln([[30, wy + 2], [DW - 30, wy + 2]], 'rgba(255,255,255,.8)', 2);
+  ln([[30, wy + 2], [DW - 30, wy + 2]], MC('rgba(255,255,255,.8)'), 2);
   for (let d = 0; d < 8; d++) POPP.figure(g, 'bo', { x: 90 + d * 100, y: wy, scale: ws, pose: 'walk', drawing: d });
 
   // =========================================================== D2: absent in steps + pop (pink)
@@ -171,7 +176,7 @@
   });
   title(DW + 690, D_Y + 36, 'POP', null, INK);
   ['squash', 'stretch', 'settle'].forEach((n, i) => { const x = DW + 770 + i * 100; POPP.figure(g, 'pip', { x, y: ay, scale: .36, pose: 'pop', drawing: i }); label(x, ay + 26, n, null); });
-  ln([[DW + 690, ay + 2], [1900, ay + 2]], 'rgba(255,255,255,.9)', 2);
+  ln([[DW + 690, ay + 2], [1900, ay + 2]], MC('rgba(255,255,255,.9)'), 2);
 
   window.FRAME_READY = true;
 })();

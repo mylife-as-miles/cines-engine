@@ -433,3 +433,114 @@ The author could record the crowd's non-verbal sounds (the hums, a "hm?", a tut,
 - It is the hardest test of the motion: a dozen distinct walk-ins and a queue that moves on the beat.
 - It is the closest to the reference's music-led genre.
 - It gives a vertical Short from the same timeline.
+
+---
+
+## Brain Dose (round 3)
+
+The look is now being weighed for **Brain Dose**, the author's visual-psychology channel.
+- **The narrator is locked:** a calm, warm, slightly dry US baritone at about 2.1 words a second, with zero hype.
+- **The voice is an essay, not a lecture.** It observes, names the idea, says how sure the science is, and leaves room for the picture.
+
+**The sourcing rule for every Brain Dose script:**
+- no invented statistics;
+- every claim traceable to a named study listed here;
+- replication doubts noted;
+- soft evidence hedged in the script ("studies suggest", "in one experiment").
+
+### The cold-open sample: phubbing at Sunday lunch
+
+**File:** `design/brain_sample_script.json`.
+- 8 lines and 85 words: about 40 s of speech at 2.1 words a second.
+- Three silent beats add 4.2 s: the mm-hmm (1.2 s), the potato theft (1.6 s) and the pop (1.4 s). That makes about 45 s in all.
+- "Phubbing" is said "FUB-ing"; B03's style note says so.
+
+**Why phubbing, not continuous partial attention:**
+- **Phubbing (phone plus snubbing) is exactly what the picture shows:** one person at a shared table attending to a phone instead of the people there. It also has a body of studies behind it, experiments included.
+- **Continuous partial attention** is Linda Stone's coinage from the late 1990s. It's a useful description of a state, but an essayist's term rather than a construct with controlled studies behind it. A later essay could use it, labelled as an idea, not a finding.
+
+**Claims in the script, and their sources:**
+
+| Line | Claim | Source | How sure |
+| --- | --- | --- | --- |
+| B03 | "Researchers call it phubbing. Phone, plus snubbing." | Chotpitayasunondh, V., & Douglas, K. M. (2016). How "phubbing" becomes the norm: The antecedents and consequences of snubbing via smartphone. *Computers in Human Behavior*, 63, 9–18. | Solid as a definition. The word was coined in 2012 by an advertising agency for a Macquarie Dictionary campaign, not by researchers, who later adopted it. |
+| B04 | "Studies suggest the people being phubbed feel it: a little less heard, a little less close." | Chotpitayasunondh, V., & Douglas, K. M. (2018). The effects of "phubbing" on social interaction. *Journal of Applied Social Psychology*, 48(6), 304–316. Vanden Abeele, M. M. P., Antheunis, M. L., & Schouten, A. P. (2016). The effect of mobile messaging during a conversation on impression formation and interaction quality. *Computers in Human Behavior*, 62, 562–569. Roberts, J. A., & David, M. E. (2016). My life has become a major distraction from my cell phone: Partner phubbing and relationship satisfaction among romantic partners. *Computers in Human Behavior*, 54, 134–141. | Moderate, hence "studies suggest" and "a little". **Chotpitayasunondh & Douglas:** participants watched a three-minute animated conversation with no, partial or extensive phubbing. More phubbing lowered perceived communication quality and relationship satisfaction, through a weaker sense of belonging. The sample was small and mostly young female students, and the scenario was imagined. **Vanden Abeele et al.:** in lab experiments, a partner who texted during a conversation was seen as less polite and attentive, and the conversation as lower in quality, with no effect on social attraction. **Roberts & David** is a survey: correlational and self-reported. |
+| B05–B06 | "In one experiment, people ate out with friends or family, phones on the table or put away. With phones out, they felt more distracted, and enjoyed it a little less." | Dwyer, R. J., Kushlev, K., & Dunn, E. W. (2018). Smartphone use undermines enjoyment of face-to-face social interactions. *Journal of Experimental Social Psychology*, 78, 233–239. | One field experiment (Study 1, a shared restaurant meal) plus an experience-sampling study (Study 2). The effects were modest, hence "a little less". We know of no direct replication, so treat it as one well-designed study, not settled fact. |
+| B08 | "Nobody needed Dex to be interesting. Only to be here." | None needed. | An essayist's observation, not an empirical claim. |
+
+**Left out on purpose:**
+- **The "mere presence" of a phone**, the claim that a phone on the table drains attention or conversation quality just by being there (Przybylski & Weinstein, 2013, *Journal of Social and Personal Relationships*; Ward, Duke, Gneezy & Bos, 2017, "Brain drain", *Journal of the Association for Consumer Research*).
+  - The brain-drain result failed a pre-registered direct replication: Ruiz Pardo, A. C., & Minda, J. P. (2022). Reexamining the "brain drain" effect: A replication of Ward et al. (2017). *Acta Psychologica*, 230, 103717.
+  - So the script never says the phone harms anyone by being there. It only shows what Dex does with it.
+- **Any number:** how often people phub, or minutes a day on a phone. None is needed, and survey figures vary widely.
+
+### Four Brain Dose episode ideas
+
+Each uses the absence device ("colour means here") or a close relative of it, under the same sourcing rule.
+
+#### 1. Your Brain Has Too Many Tabs Open
+
+**Premise:** Why a half-finished task keeps following you around, and why writing down the next step can quiet it.
+
+**Visual device:**
+- Every unfinished task leaves behind an outline copy of the character, still doing it: one at the sink, one mid-email, one by the laundry basket.
+- The coloured self thins as the outline crowd grows.
+- Writing a plan pops one outline away, like closing a tab.
+
+**Sources:**
+- Leroy, S. (2009). Why is it so hard to do my work? The challenge of attention residue when switching between work tasks. *Organizational Behavior and Human Decision Processes*, 109(2), 168–181. These are lab studies; "attention residue" is a widely used term, but most of the evidence comes from this line of work.
+- Masicampo, E. J., & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. *Journal of Personality and Social Psychology*, 101(4), 667–683. Small lab samples from before pre-registration was common, and we found no independent replication, so the script says "one set of studies suggests".
+- **A caution:** the popular "Zeigarnik effect" (that we remember unfinished tasks better) did not hold up as a general rule in a 2025 meta-analysis. The urge to go back to an interrupted task (the Ovsiankina effect) did: Ghibellini, R., & Meier, B. (2025). Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects. *Humanities and Social Sciences Communications*, 12. So the script says "the pull to go back", never "you remember it better".
+
+#### 2. You Got Home. Who Was Driving?
+
+**Premise:** Everyday autopilot (arriving somewhere with no memory of the trip), and what the mind was doing instead.
+
+**Visual device:**
+- The absence device flipped: the body, drawn in outline, does the commute on its own, catching the bus and tapping in.
+- The coloured self floats somewhere else entirely: an argument from years ago, a beach, a shopping list.
+- At the front door, the colour drops back into the body with a thud.
+
+**Sources:**
+- Killingsworth, M. A., & Gilbert, D. T. (2010). A wandering mind is an unhappy mind. *Science*, 330(6006), 932. Experience sampling by phone app found minds wandering in about 47% of samples. The sample was self-selected app users, so give the figure with that caveat or not at all.
+- Bernstein, E. M., & Putnam, F. W. (1986). Development, reliability, and validity of a dissociation scale. *Journal of Nervous and Mental Disease*, 174(12), 727–735. The Dissociative Experiences Scale includes ordinary experiences, such as not remembering part of a journey.
+
+**Care:**
+- Keep it to everyday absorption and mind-wandering.
+- Say plainly that persistent detachment (depersonalisation or derealisation) is different, and worth raising with a professional.
+- Never play clinical dissociation for laughs.
+
+#### 3. The Party Version of You
+
+**Premise:** Why some people perform a version of themselves in company, and what it costs to keep it switched on.
+
+**Visual device:**
+- At the party, the character's outfit, smile and gestures are in full colour, but the person inside is a thin outline, working the costume like a puppeteer.
+- At home they step out of the coloured shell, which stays standing by the door, still smiling.
+
+**Sources:**
+- Snyder, M. (1974). Self-monitoring of expressive behavior. *Journal of Personality and Social Psychology*, 30(4), 526–537.
+- Goffman, E. (1959). *The Presentation of Self in Everyday Life*. A sociological framework, not an experiment; quote it as an idea.
+- Hull, L., Petrides, K. V., Allison, C., Smith, P., Baron-Cohen, S., Lai, M.-C., & Mandy, W. (2017). "Putting on my best normal": Social camouflaging in adults with autism spectrum conditions. *Journal of Autism and Developmental Disorders*, 47(8), 2519–2534. Qualitative interviews, in which participants described camouflaging as exhausting.
+
+**Care:**
+- "Masking" in the autistic sense has its own research and community language, distinct from everyday impression management.
+- The evidence linking camouflaging to poorer mental health is mostly self-reported and cross-sectional.
+- Either keep the episode to everyday impression management, or make it with autistic contributors. Don't blur the two.
+
+#### 4. Burnout Doesn't Look Tired. It Looks Faded.
+
+**Premise:** What burnout is and isn't, shown as colour draining away over weeks rather than in one bad day.
+
+**Visual device:**
+- Colour drains slowly from the edges in, a little with every demand (the inbox, the call, the "quick favour"), until the character is an outline still doing the job perfectly well.
+- Each of ICD-11's three signs gets a picture:
+  - exhaustion: the colour going;
+  - mental distance: the outline;
+  - reduced efficacy: the work landing on the desk in outline too.
+- **Recovery is not a pop.** Unlike the phubbing cold open, the colour comes back slowly, in patches.
+
+**Sources:**
+- World Health Organization (2019). *ICD-11*, QD85, burn-out: an occupational phenomenon, not a medical condition. It is defined by exhaustion, mental distance or cynicism about one's job, and reduced professional efficacy.
+- Maslach, C., & Jackson, S. E. (1981). The measurement of experienced burnout. *Journal of Occupational Behaviour*, 2(2), 99–113.
+- Bianchi, R., Schonfeld, I. S., & Laurent, E. (2015). Burnout–depression overlap: A review. *Clinical Psychology Review*, 36, 28–41. Whether burnout is distinct from depression is debated. Say so, and point viewers to help if the fading isn't limited to work.
