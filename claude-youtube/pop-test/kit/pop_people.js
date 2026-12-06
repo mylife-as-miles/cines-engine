@@ -2289,6 +2289,13 @@
       P.shape([blob([L(.86, -.42, 1), L(.86, .42, 1), L(.97, .42, 1), L(.97, -.42, 1)])], INK, 0);
       return L(.97, 0);
     }
+    if (kind === 'hammer') {   // Ep01 §7: a claw hammer, the head across the handle's end; -> the striking face (on the +n side:
+      const wood = '#9a6b45', steel = '#5d5b63';   // the leading side of an overhand, forward-and-down swing)
+      P.shape([capsule(L(-.16, 0), L(1.36, 0), .11 * H, .09 * H)], wood, .6);
+      P.shape([blob([L(1.22, -.34, 1), L(1.24, -.08), L(1.46, -.08), L(1.46, .40, 1), L(1.22, .40, 1)]), capsule(L(1.30, -.16), L(1.18, -.42), .08 * H, .05 * H)], steel, .6);
+      P.shape([blob([L(1.20, .40, 1), L(1.48, .40, 1), L(1.48, .48, 1), L(1.20, .48, 1)])], INK, 0);
+      return L(1.34, .48);
+    }
     if (kind === 'pen') {
       P.shape([capsule(L(-.34, .02), L(.70, -.02), .06 * H, .045 * H)], INK, 0);
       P.line(seg(L(-.30, .06), L(-.05, .06)), 1.2, PROP_WHITE);
