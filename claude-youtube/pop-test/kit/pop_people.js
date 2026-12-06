@@ -1881,7 +1881,7 @@
   // follow-through, and back under them from the arrival.
   const PBR = 340, PBT = 355 / .7254, PBS = 197.2 / .7254, PBL = PBT / 318, PBYF = -138, PBYB = -144;
   const PBP = (x, y, z, x2) => Object.assign({ at: 'aim', ap: [x, y], ao: [-.18, .30], s: 'palm', b: -1, r: 0, ra: -84, hi: 'palm', z }, x2);
-  const PB2 = (x, x2) => ({ aF: PBP(x, PBYF, 'front', Object.assign({ flip: false }, x2)), aB: PBP(x, PBYB, 'back', Object.assign({ flip: true }, x2)) });   // the thumbs back, off the face
+  const PB2 = (x, x2) => ({ aF: PBP(x, PBYF, 'front', x2), aB: PBP(x, PBYB, 'back', x2) });
   const PBK = (x2) => X(SAM1, X({ turn: .5, tuck: .3, ptilt: 0, tilt: 0 }, x2));
   const PBH = (dx, x2) => PBK(X({ root: [.10 + dx, -.66], lean: 62, bend: 4, head: { tilt: 4, dx: .04 }, expr: 'strain',
     lB: lg(-.32 + dx, 0, 12), lF: lg(.26 + dx, 0, -4) }, X(PB2(PBR + dx * 318), x2)));   // hands on the face, the stance (dx: leg units on)
@@ -1891,7 +1891,7 @@
     PBK({ root: [.75, -.62], lean: 70, tst: 1.04, head: { tilt: 0, dx: .05 }, expr: 'strainb', lB: lg(.08, -.12, 50), lF: lg(.98, -.06, -14), ...PB2(PBR + PBS, { st: .08 }), ones: 2, fol: .3 }),   // 2 SHOVE (1s)
     PBK({ root: [1.0, -.76], lean: 48, head: { tilt: -2 }, expr: 'o', lB: lg(.55, -.14, 30), lF: lg(1.05, 0, 0), aF: am(.82, .40, 'palm', -1, -40, 'front'), aB: am(.72, .46, 'palm', -1, -40, 'back'), ones: 2, fol: .3 }),   // 3 follow-through: the block leaves his hands
     PBK({ root: [1.25, -.82], lean: 36, head: { tilt: 2 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.05, -.02, 24), aF: am(.70, .52, 'palm', -1, -50, 'front'), aB: am(.58, .60, 'palm', -1, -50, 'back'), fr: 2, fol: .3 }),   // 4 a step after it
-    PBK({ root: [1.48, -.78], lean: 46, head: { tilt: 4 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.58, -.10, -10), aF: am(.84, .52, 'palm', -1, -66, 'front'), aB: am(.74, .58, 'palm', -1, -66, 'back'), fr: 2, fol: .3 }),   // 5 the second step, reaching
+    PBK({ root: [1.48, -.78], lean: 46, head: { tilt: 4 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.58, -.10, -10), aF: am(.80, .66, 'palm', -1, -70, 'front'), aB: am(.70, .72, 'palm', -1, -70, 'back'), fr: 2, fol: .3 }),   // 5 the second step, reaching
     PBH(PBL, { root: [PBL + .12, -.64], lean: 64, sq: [1.02, .98], fr: 1 }),                                          // 6 ARRIVE: the hands land on the face
     PBH(PBL, { head: { tilt: 10 }, expr: 'meh', fr: 4 }),                                                               // 7 hold (= 0, one tile on)
     PBH(PBL, { shrug: .12, head: { tilt: 14 }, expr: 'meh', fr: 2 }),                                                    // 8 a breath
@@ -2841,7 +2841,7 @@
       const d2 = def.after && POSES[def.after];
       return d2 ? { d: d2, j: Math.max(0, d2.keys.length + j), pn: def.after } : { d: def, j: 0, pn };
     };
-    const res = r => { let q = ch0.over && ch0.over[r.pn] ? merge(r.d.keys[r.j], ch0.over[r.pn]) : r.d.keys[r.j]; if (o.mod) q = merge(q, o.mod); return q; };
+    const res = r => { let q = ch0.over && ch0.over[r.pn] ? merge(r.d.keys[r.j], ch0.over[r.pn]) : r.d.keys[r.j]; if (o.mod) q = merge(q, o.mod); if (r.d.tired && o.tired) q = tiredKey(q, r.d.tired, +o.tired); return q; };
     const sk = q => { const c2 = q.tst ? stretchCh(ch0, q.tst) : ch0; return { S: skeleton(c2, q.tst ? Object.assign({}, q, { tsy: (q.tsy || 1) * q.tst }) : q, env), q }; };
     const A = { S, q: p }, B = sk(res(back(1))), C = sk(res(back(2)));
     const lift = (X, v) => [v[0], v[1] - (X.q.air || 0) * X.S.L];          // the jump height counts as motion
@@ -2866,6 +2866,14 @@
       fol.hatLift = clamp(-hb[1] * cl.hat * .8, -ch0.head * .04, ch0.head * .22);
     }
     return fol;
+  }
+  // Ep01 §11: a pose with def.tired {lean, head, drop, shrug} (per unit) takes opts.tired (0, 1, 2 ...): each unit leans the
+  // body on by lean deg, drops the head by head deg and the hips by drop leg, and adds shrug; aimed hands stay where they are
+  function tiredKey(q, t, k) {
+    if (!k) return q;
+    const rt = q.root || [0, -.97];
+    return Object.assign({}, q, { lean: (q.lean || 0) + (t.lean || 0) * k, shrug: (q.shrug || 0) + (t.shrug || 0) * k,
+      head: Object.assign({}, q.head, { tilt: ((q.head || {}).tilt || 0) + (t.head || 0) * k }), root: [rt[0], rt[1] + (t.drop || 0) * k] });
   }
   function pickKey(def, o) {
     const n = def.keys.length; let i;
@@ -2899,6 +2907,7 @@
     const pn = POSES[o.pose] ? o.pose : 'stand';
     let p = ch.over && ch.over[pn] ? merge(pk.key, ch.over[pn]) : pk.key;
     if (o.mod) p = merge(p, o.mod);
+    if (def.tired && o.tired) p = tiredKey(p, def.tired, +o.tired);
     // Ep01: opts.view 'front' | 'back' (or a pose key's view) squares the body to camera; opts.shoes picks a shoe state
     const view = o.view || p.view || null;
     if (view === 'front' || view === 'back') { p = merge(p, { turn: 0 }); o = Object.assign({}, o, { view }, view === 'front' && o.look == null ? { look: 1 } : {}); }
