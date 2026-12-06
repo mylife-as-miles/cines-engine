@@ -53,10 +53,10 @@ const WP = POPW.wardrobe(S01.ctx4(), { portrait: true }).anchors;
 const FLOOR = 1480, DTOP = 1190, BOX = { x: WP.box.x, y: DTOP };      // (244.4, 1190)
 const GUARD = { x: 300, y: 1490 };                                  // his post: on the floor in front of the dresser, facing Sam
 const MARK = { x: WP.mark.x, y: FLOOR };                            // Sam's 00:18 reach mark (812)
-const WRITE_X = 470, LIFT_X = 460, BACK_X = 640, SHOW_X = 540;      // Sam's marks: at the form, the box, stepped back, showing
+const WRITE_X = 470, LIFT_X = 460, BACK_X = 640, SHOW_X = 520;      // Sam's marks: at the form, the box, stepped back, showing
 // the bench: Sam sits FACING LEFT (toward the box and the guard), so the lacing stays clear of the right rail at 1.3x
 const SEAT = { x: WP.seat.x - 60, y: WP.seat.y, floor: FLOOR };    // (760, 1330): Look B's G1 seat, mirrored
-const SEAT_FACE = -1, SET_X = SEAT.x + 10, UP_X = SEAT.x - 20;     // where he stands to set the pair down; where he stands up
+const SEAT_FACE = -1, SET_X = SEAT.x, UP_X = SEAT.x - 20;          // where he sets the pair down (set_down_v2 is built at the seat's x); where he stands up
 const FLOOR_PAIR = { x: SEAT.x - 96, y: FLOOR };
 const STRIDE = POPP.stride('sam', 'walk', S), STROLL = POPP.stride('sam', 'stroll_v2', S);
 const FORM = { x: 250, y: DTOP, w: 150 * S, h: 200 * S, lean: 14 }; // World's board, standing on the dresser top in front of the box
@@ -214,10 +214,10 @@ function wardrobeSet(g, t, cam, o) {
 }
 function figOpts(o, cam) {
   const k = cam.scale, fo = Object.assign({}, o, { x: cam.x + o.x * k, y: cam.y + o.y * k, scale: o.scale * k });
-  for (const n of ['standin', 'inBox', 'pair', 'carry', 'floorPair', 'laces']) delete fo[n];
+  for (const n of ['standin', 'inBox', 'pair', 'pairFlip', 'carry', 'floorPair', 'laces', 'slipD', 'unlockD', 'liftD']) delete fo[n];
   if (o.seat) { fo.seat = { x: cam.x + o.seat.x * k, y: cam.y + o.seat.y * k, floor: cam.y + o.seat.floor * k }; fo.y = fo.seat.floor; delete fo.x; }
   if (o.aimF) fo.aimF = [cam.x + o.aimF[0] * k, cam.y + o.aimF[1] * k];
-  if (o.pair) fo.holdF = (gg, a) => { if (a.pair) POPW.shoes(gg, a.pair[0], a.pair[1], k, { pose: 'display', lw: 2.75 * k }); return a.pair; };
+  if (o.pair) fo.holdF = (gg, a) => { if (a.pair) { const q = P(a.pair); POPW.shoes(gg, q.x, q.y, k, { pose: 'display', lw: 2.75 * k, flip: !!o.pairFlip }); } return a.pair; };
   return fo;
 }
 function figure(g, who, o, cam) {
@@ -379,18 +379,38 @@ function shotC(t, g) {
 }
 
 // ------------------------------------------------------------------ D: the wardrobe again: Tuesday, the key, the pair to the bench
-B.circleEnd = q12(B.circle + 8 / 12);
+// Characters' poses, timed to the script: the ring on 'choose'; the slip down; the nod on 'day'; the key's click on 'date'
+const CIRCLE = 'circle_tuesday_v2', READ = 'read_slip_v2', UNLOCK = 'unlock_v2', LIFTG = 'lift_glass_v2', SETD = 'set_down_v2';
+B.circle0 = q12(B.circle - fod(CIRCLE, 1) / 24);                 // drawing 1 (the pen starts round) on B.circle
+B.showDown = B.circle0 + fod(CIRCLE, 6) / 24;                    // drawing 6: he bends, the slip down to the guard
+B.read0 = Math.max(B.showDown, q12(B.nod - fod(READ, 4) / 24));  // read_slip_v2's nod (drawing 4) on B.nod
+B.nodAt = B.read0 + fod(READ, 4) / 24;
+B.unlock0 = Math.max(B.read0 + fod(READ, 5) / 24, q12(B.glassLift - fod(UNLOCK, 8) / 24));   // the click (drawing 8) on 'date'
+B.keyIn = B.unlock0 + fod(UNLOCK, 4) / 24, B.turn1 = B.unlock0 + fod(UNLOCK, 6) / 24, B.turn2 = B.unlock0 + fod(UNLOCK, 7) / 24;
+B.click = B.unlock0 + fod(UNLOCK, 8) / 24, B.keyOut = B.unlock0 + fod(UNLOCK, 9) / 24;
+B.straight = B.unlock0;                                          // Sam straightens (circle 6, 5: the slip back at his chest) as the guard goes for the key
+B.lift0 = B.unlock0 + fod(UNLOCK, 11) / 24;                      // the key back on his belt: the glass
+B.hoodUp = B.lift0 + fod(LIFTG, 3) / 24;                         // lift_glass_v2 3: held up (the strain loop 3-4)
+B.samLift = q12(B.hoodUp - 8 / 24);                              // Sam's hands reach the box as the glass is up
 B.handsIn = q12(B.samLift + 8 / 24), B.touch = q12(B.samLift + 16 / 24), B.pairUp = q12(B.samLift + fod('lift_v2', 4) / 24);
+B.hoodDown = B.pairUp + 8 / 24;                                  // the pair clear: he lowers the glass (lift_glass_v2 5-8)
+B.carry = Math.max(B.carry, q12(B.samLift + fod('lift_v2', 7) / 24));   // from the cradle
 B.carryN = Math.max(1, Math.round((SET_X - LIFT_X) / STRIDE));
 B.carryEnd = B.carry + B.carryN / 12;
+B.pairDown = B.carryEnd + fod(SETD, 3) / 24;                     // set_down_v2 3: CONTACT, the pair on the floor
+B.sit = Math.max(B.sit, B.carryEnd + fod(SETD, 6) / 24);
+B.shoesOn = Math.max(B.shoesOn, q12(B.sit + 0.5));
+B.lace = Math.max(B.lace, q12(B.sit + plen('sit_lace') / 24));
 B.laceEnd = q12(B.lace + plen('lace_v2') / 24);
 B.glance = q12(B.stand + 6 / 12);
 B.exitN = Math.ceil((1180 - UP_X) / STROLL);
+const ringOf = d => d < 1 ? 0 : d >= 5 ? 1 : [0.12, 0.38, 0.64, 0.88][d - 1];   // the pen ring, drawn with the pen (circle 1-4)
 function samD(t) {
   const base = { y: FLOOR, scale: S, shoes: 'socks' };
-  if (t < B.samLift) {   // the TUESDAY slip: circled, shown down to the guard
-    const p = poseOr('circle_tuesday_v2', 'stand_v2');
-    return Object.assign(base, { x: SHOW_X, facing: -1, pose: p, t: t - B.wide, expr: 'calm', slip: true, standin: p !== 'circle_tuesday_v2' ? 'circle_tuesday_v2' : null });
+  if (t < B.samLift) {   // the TUESDAY slip: circled, shown down to the guard; he straightens while the guard unlocks
+    const p = poseOr(CIRCLE, 'stand_v2'); let d;
+    if (t < B.straight) d = POPP.drawingAt(CIRCLE, Math.max(0, t - B.circle0)).drawing; else d = dr(t, B.straight) < 1 ? 6 : 5;
+    return Object.assign(base, { x: SHOW_X, facing: -1, pose: p, drawing: d, t: t - B.circle0, slipD: d, standin: p !== CIRCLE ? CIRCLE : null });
   }
   if (t < B.carry) {
     const tl = t - B.samLift;
@@ -398,7 +418,8 @@ function samD(t) {
   }
   if (t < B.carryEnd) { const d = dr(t, B.carry), u = clamp(d / B.carryN, 0, 1);
     return Object.assign(base, { x: lerp(LIFT_X, SET_X, u), facing: 1, pose: 'walk', drawing: d % 8, carry: true, mod: { aF: { h: [0.42, 0.3], s: 'grip' }, aB: { h: [0.34, 0.36], s: 'grip' } } }); }
-  if (t < B.sit) { const p = poseOr('set_down_v2', 'stand_v2'); return Object.assign(base, { x: SET_X, facing: SEAT_FACE, pose: p, t: t - B.carryEnd, floorPair: true, standin: p !== 'set_down_v2' ? 'set_down_v2' : null }); }
+  if (t < B.sit) { const p = poseOr(SETD, 'stand_v2'), tl = t - B.carryEnd, d = POPP.drawingAt(p, tl).drawing;
+    return Object.assign(base, { x: SET_X, facing: SEAT_FACE, pose: p, t: tl, pair: d <= 3, pairFlip: SEAT_FACE < 0, floorPair: d > 3, standin: p !== SETD ? SETD : null }); }
   if (t < B.stand) {
     if (t >= B.lace) return Object.assign(base, { seat: SEAT, facing: SEAT_FACE, pose: 'lace_v2', t: fl12(t) - B.lace, shoes: 'yellow', laces: true });
     const on = t >= B.shoesOn;
@@ -408,43 +429,55 @@ function samD(t) {
   const d = dr(t, B.exit);
   return Object.assign(base, { x: UP_X + d * STROLL, facing: 1, pose: 'stroll_v2', drawing: d % 12, shoes: 'yellow', shoeLaces: 'tied', expr: 'calm' });
 }
+function liftDrawing(t) {   // lift_glass_v2: up, the strain loop (3-4) until the pair is clear, then down and back on his heels
+  if (t < B.hoodUp) return POPP.drawingAt(LIFTG, t - B.lift0).drawing;
+  if (t < B.hoodDown) return 3 + (dr(t, B.hoodUp) % 2);
+  return POPP.drawingAt(LIFTG, t - B.hoodDown + fod(LIFTG, 5) / 24).drawing;
+}
 function guardD(t) {
   const base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1 };
-  if (t >= B.show + 4 / 12 && t < B.unlock) { const p = poseOr('read_slip_v2', 'guard_stand'); return Object.assign(base, { pose: p, t: t - (B.show + 4 / 12), expr: 'deadpan', standin: p !== 'read_slip_v2' ? 'read_slip_v2' : null }); }
-  if (t >= B.unlock && t < B.glassLift) { const p = poseOr('unlock_v2', 'place_v2'); return Object.assign(base, { pose: p, t: t - B.unlock, facing: LOCK.x >= GUARD.x ? 1 : -1, aimF: [LOCK.x, LOCK.y], standin: p !== 'unlock_v2' ? 'unlock_v2' : null }); }
-  if (t >= B.glassLift && t < B.glassDown + 0.75) {
-    if (has('lift_glass_v2')) return Object.assign(base, { pose: 'lift_glass_v2', t: t - B.glassLift, facing: -1 });
-    return Object.assign(base, { pose: 'place_v2', drawing: t < B.glassDown ? 4 + (dr(t, B.glassLift) % 2) : 9, facing: -1, follow: false, standin: 'lift_glass_v2' });
-  }
+  if (t >= B.read0 && t < B.unlock0) { const p = poseOr(READ, 'guard_stand'); return Object.assign(base, { pose: p, t: t - B.read0, standin: p !== READ ? READ : null }); }
+  if (t >= B.unlock0 && t < B.lift0) { const p = poseOr(UNLOCK, 'guard_stand'), tl = t - B.unlock0; return Object.assign(base, { pose: p, t: tl, unlockD: POPP.drawingAt(UNLOCK, tl).drawing, standin: p !== UNLOCK ? UNLOCK : null }); }
+  if (t >= B.lift0 && t < B.hoodDown + (plen(LIFTG) - fod(LIFTG, 5)) / 24) { const p = poseOr(LIFTG, 'guard_stand'), d = liftDrawing(t); return Object.assign(base, { pose: p, drawing: d, t: t - B.lift0, liftD: d, standin: p !== LIFTG ? LIFTG : null }); }
   return Object.assign(base, { pose: 'guard_stand', t, expr: 'deadpan' });
 }
-function hoodLiftY(t) {   // the case's base while the guard lifts it (stand-in: from the clock; then from his hands)
-  if (t < B.glassLift || t >= B.glassDown + 4 / 12) return DTOP;
-  if (t < B.glassDown) return DTOP - 110 * easeOut(Math.min(1, (dr(t, B.glassLift) + 1) / 3));
-  return DTOP - 110 * (1 - Math.min(1, (dr(t, B.glassDown) + 1) / 4));
+function hoodLiftY(gd) {   // the case's base: on the dresser, or in the guard's hands (lift_glass_v2's held lift, set px)
+  const h = gd.liftD != null && POPP.shorts ? POPP.shorts.held(LIFTG, gd.liftD, 1) : null;
+  return DTOP - (h && h.lift ? h.lift : 0);
 }
-// the key: in the lock from B.unlock + .5; two stiff part-turns, then the click (key.turn) at B.unlock + 1
-function keyIn(t) { if (t < B.unlock + 0.5) return undefined; const d = dr(t, B.unlock + 0.5); return d < 2 ? 0.3 : d < 4 ? 0.45 : d < 6 ? 0.55 : 1; }
+function keyInLock(gd) {   // unlock_v2 4-8: the key in the lock; its turn (of a full turn) -> glassHood's 0-90 deg (180 reads as 0)
+  if (gd.unlockD == null || gd.unlockD < 4 || gd.unlockD > 8) return undefined;
+  const h = POPP.shorts && POPP.shorts.held(UNLOCK, gd.unlockD, 1), turn = h ? h.turn || 0 : 0;
+  return Math.round(turn * 4) % 2 ? 1 : 0;
+}
 function shotD(t, g) {
   const cam = CAM_W, k = cam.scale, sam = samD(t), gd = guardD(t);
   const lifted = t >= B.pairUp;
   const W = wardrobeSet(g, t, cam, { contents: lifted ? 'empty' : 'shoes' });
   if (sam.floorPair) withCam(g, cam, () => POPW.shoes(g, FLOOR_PAIR.x, FLOOR_PAIR.y, S * E.SAM_SHOE, { pose: 'display', lw: 2.75, flip: SEAT_FACE < 0 }));
   if (W.front && !sam.inBox) W.front();
+  if (sam.slipD != null) sam.holdB = slipInHand(t, sam.slipD, k);
   const si = figure(g, 'sam', sam, cam);
   if (sam.laces) heldLaces(g, si, fl12(t) - B.lace, k);
   if (sam.carry) { const hF = P(si.handF), hB = P(si.handB); POPW.shoes(g, (hF.x + hB.x) / 2, Math.max(hF.y, hB.y) + 24 * k, k, { pose: 'display', lw: 2.75 * k }); }
   if (W.front && sam.inBox) W.front();
-  if (sam.slip) drawSlip(g, t, si, k);
-  withCam(g, cam, () => drawCase(g, 0, hoodLiftY(t), t, { key: keyIn(t) }));
-  const gi = figure(g, 'guard', gd, cam);
-  if (t >= B.unlock && t < B.unlock + 0.5 && kit('key')) { const h = P(gi.propF) || P(gi.handF); if (h) WS.key(g, h.x, h.y, 0.93 * k, { rot: -0.4, lw: 2.2 * k }); }   // the key in his fingers, on its way to the lock
+  withCam(g, cam, () => drawCase(g, 0, hoodLiftY(gd), t, { key: keyInLock(gd) }));
+  if (gd.unlockD != null && !(gd.unlockD >= 4 && gd.unlockD <= 8)) gd.holdF = keyInHand(gd.unlockD, k);
+  figure(g, 'guard', gd, cam);
 }
-function drawSlip(g, t, info, k) {   // the TUESDAY slip in his far hand (World's inviteCard 'tuesday', with its word); the pen ring
-  const at = P(info.propB) || { x: P(info.handB).x, y: P(info.handB).y - 40 * k };
-  const s = 0.55 * k, ring = clamp((dr(t, B.circle) + 1) / 4, 0, 1) * (t >= B.circle ? 1 : 0);
-  POPW.inviteCard(g, at.x, at.y, s, { kind: 'tuesday', lw: 2.6 * k });
-  if (ring > 0) { g.save(); g.strokeStyle = BT.terracotta || '#C4553D'; g.lineWidth = 4 * k; g.lineCap = 'round'; g.beginPath(); g.ellipse(at.x, at.y - 270 * s * 0.18, 240 * s * 0.42, 270 * s * 0.13, -0.08, -1.2, -1.2 + TAU * 1.08 * ring); g.stroke(); g.restore(); }
+function keyInHand(d, k) {   // unlock_v2 1-3 and 9-10: World's key in his fingers (info.pairHeld = its tip; held.deg its angle)
+  const h = POPP.shorts && POPP.shorts.held(UNLOCK, d, 1);
+  return (gg, a) => { if (!a || !a.pair || !h || !kit('key')) return a && a.pair; const tip = P(a.pair), s = 0.93 * k, L = 27 * s;
+    WS.key(gg, tip.x - Math.cos(h.rot) * L, tip.y - Math.sin(h.rot) * L, s, { rot: h.rot, lw: 2.2 * k }); return a.pair; };
+}
+function slipInHand(t, d, k) {   // circle_tuesday_v2: World's TUESDAY slip at info.pairHeld (held.deg its angle), the pen ring round the word
+  const h = POPP.shorts && POPP.shorts.held(CIRCLE, d, -1), ring = t < B.straight ? ringOf(d) : 1;
+  return (gg, a) => { if (!a || !a.pair) return a && a.pair; const c = P(a.pair), s = 0.55 * k;
+    gg.save(); gg.translate(c.x, c.y); gg.rotate(h ? h.rot : 0);
+    POPW.inviteCard(gg, 0, 0, s, { kind: 'tuesday', lw: 2.6 * k });
+    if (ring > 0) { gg.strokeStyle = BT.terracotta || '#C4553D'; gg.lineWidth = 4 * k; gg.lineCap = 'round'; gg.beginPath();
+      gg.ellipse(0, -270 * s * 0.18, 240 * s * 0.42, 270 * s * 0.13, -0.08, 0.25, 0.25 - TAU * 1.08 * ring, true); gg.stroke(); }
+    gg.restore(); return a.pair; };
 }
 const LACE_V2 = POPP._POSES.lace_v2, LACE_LW = 2.75;
 function heldLaces(g, info, tt, k) {   // Look B's: the two ends from the shoe's knot to each palm, in ink; a sag while pinched
@@ -493,14 +526,17 @@ function cues() {
   C.cue('spiral.term', B.term, 'sync', 'THE SPECIALNESS SPIRAL appears');
   C.cue('sam.lookUp', B.lookUp, 'sync', 'Sam, winded, looks up the stair');
   CARDS.forEach((c, i) => { C.cue('card.deal' + (i + 1), c.seg0 + (DEAL_FR(i) - 1) / 24, 'foley', 'the guard flicks card ' + (i + 1) + ' (' + c.text + ') off the deck: the RELEASE (on 1s)'); C.cue('card.land' + (i + 1), c.t + (CARD.fly - 1) / 12, 'foley', c.text + ' lands (card slap, soft)'); C.window1s('deal flick', c.seg0 + fod(DEAL_POSE, 6 * i + 1) / 24 - fod(DEAL_POSE, 6 * i) / 24, c.seg0 + DEAL_FR(i) / 24); });
-  C.cue('pen.circle', B.circle, 'foley', 'Sam rings TUESDAY with a pen (one quick scribble)');
-  C.cue('slip.show', B.show, 'sync', 'Sam shows the guard the slip; the guard reads it');
-  C.cue('guard.nod', B.nod, 'sync', 'one small reluctant nod');
-  C.cue('key.turn', B.unlock + 1.0, 'foley', 'the reluctant key turn: the key goes in at -0.5 s, two stiff part-turns (-0.42, -0.25 s), then the click here');
-  C.cue('glass.lift', B.glassLift, 'foley', 'the guard lifts the glass case off the box (glass lift)');
-  C.cue('glass.down', B.glassDown, 'foley', 'he lowers it back over the empty box (soft)');
+  C.cue('pen.circle', B.circle0 + fod(CIRCLE, 1) / 24, 'foley', 'Sam rings TUESDAY with a pen (one quick round scribble, 4 drawings)');
+  C.cue('slip.show', B.showDown, 'sync', 'Sam bends and holds the slip down to the guard');
+  C.cue('guard.nod', B.nodAt, 'sync', 'one small reluctant nod');
+  C.cue('key.in', B.keyIn, 'foley', 'the key goes into the lock');
+  C.cue('key.turn1', B.turn1, 'foley', 'the reluctant key turn: the first stiff quarter');
+  C.cue('key.turn2', B.turn2, 'foley', 'the second quarter');
+  C.cue('key.click', B.click, 'foley', 'the lock clicks open');
+  C.cue('glass.lift', B.lift0 + fod(LIFTG, 2) / 24, 'foley', 'the guard lifts the glass case (on his toes, straining)');
+  C.cue('glass.down', B.hoodDown + (fod(LIFTG, 6) - fod(LIFTG, 5)) / 24, 'foley', 'he sets it back down over the empty box (soft)');
   C.cue('shoes.lift2', B.pairUp, 'foley', 'Sam lifts the pair out');
-  C.cue('shoes.floor', B.carryEnd + 0.4, 'foley', 'he sets the pair on the floor by the bench');
+  C.cue('shoes.floor', B.pairDown, 'foley', 'he sets the pair on the floor by the bench');
   C.cue('lace.pull1', B.lace + fod('lace_v2', 6) / 24, 'foley', 'shoelace pull: the first bow pulled tight');
   C.cue('lace.pull2', B.lace + fod('lace_v2', 16) / 24, 'foley', 'shoelace pull: the second bow');
   C.onesOf('lace_v2', B.lace, 'lace pulls');

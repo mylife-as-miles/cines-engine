@@ -49,7 +49,8 @@
  *            table {x 120, y 1230, w 840, h 24}, piles {todo {900, 1228}, done {560, 1228}}, source {60, 252},
  *            tag {60, 372} (BDR.tag's y is its middle).
  *   office(g, {t, drawers: [16 x 0-1], rattle, inN, outN, hatch})   forest; inside Sam's head, a metaphor (no anatomy).
- *            A ceiling line y 340 with the hatch x 300-780, y 280-340 (dark shaft); four filing cabinets x 80-1000,
+ *            A ceiling line y 340 with the hatch x 300-780, y 280-340 (dark shaft; opts.hatch {x0, x1, y0, y1} moves it
+ *            and the ceiling line follows its y1); four filing cabinets x 80-1000,
  *            y 620-1180 (220 wide, 4 drawers each at a 140 px pitch: fronts 204 x 130, an ochre brass handle, a blank label
  *            slot); the floor line y 1180 and three floor seams to y 1500. drawers[i], i = cabinet * 4 + drawer (cabinets
  *            left to right, drawers top to bottom): 0 shut .. 1 pulled out (the front comes 120 px toward camera: it drops
@@ -58,11 +59,13 @@
  *            (top y 1380, x 160-760, legs to y 1500) with the in tray (x 260, terracotta, inN cards) and the out tray
  *            (x 640, slate, outN cards). res.hatchFront(g): covers everything above the ceiling line except the shaft,
  *            then redraws the lip: draw it after the eyes so they withdraw behind it (and before any label up there).
- *            Keeps x 60-700 / y 240-420 clear of everything but the hatch (NB: the hatch spec overlaps it at x 300-700,
- *            y 280-340). anchors: cabinets [rects], drawers [{i, c, d, x, y (front centre), w, h, handle, pick}],
+ *            Keeps x 60-700 / y 240-420 clear of everything but the hatch (the hatch spec overlaps it at x 300-700,
+ *            y 280-340; resolved by the director's camera, which frames the set 150 px lower). anchors: cabinets [rects], drawers [{i, c, d, x, y (front centre), w, h, handle, pick}],
  *            eyes {x 80, y 620, w 920, h 560, cx, cy} (the bank the eyes cover; TOP-LEFT + centre), floorY 1180,
  *            table {x 160, y 1380, w 600}, trays {in {x, y, drop}, out {...}}, hatch (rect), board {510, 470},
- *            workers [{x, y}] (floor marks: at the cabinets and behind the table), source {60, 252}, tag {60, 372}.
+ *            workers [{x, y}] (floor marks: at the cabinets and behind the table), source {60, 252}, tag {60, 372},
+ *            sourceAlt {60, 366} / tagAlt {60, 470} (under the ceiling line, clear of the hatch, for an unshifted frame;
+ *            the director frames the office 150 px lower and uses source / tag), ceilingY 340.
  *
  * PROPS
  *   speechBubble(g, x, y, w, h, {tail: [x, y], rot, squash: [sx, sy], lw, hold: [x, y], gripAngle, fill, ink})
@@ -75,21 +78,25 @@
  *   questionCard(g, x, y, s, {level 0-4, rot, turn 0-1})  centre origin, 300 x 210, cream, ink marks only: 0 = one rule +
  *            one "?"; 1 = 2 rules + 1 "?"; 2 = 4 rules + small marks + 2 "?"; 3 = 6 rules + denser marks + 3 "?";
  *            4 = 9 tight rules + dense scribble + 5 "?". No letters, numbers, scores or ticks. turn foreshortens it
- *            about its vertical axis (0 face-on .. 1 edge-on). -> {centre, grip (bottom edge), top, w, h}
- *   stack(g, x, y, s, {n 0-6, seed})  the cards lying flat on the table, seen edge-on (5 px each, seeded offsets);
+ *            about its vertical axis (0 face-on .. 1 edge-on). Rules break round each "?" and no mark touches one.
+ *            -> {centre, grip (bottom edge), top, w, h}
+ *   stack(g, x, y, s, {n 0-6, seed})  the cards lying flat on the table, seen edge-on (cream blocks 6 px each, an
+ *            ink edge round each, seeded offsets);
  *            origin = the table top under the pile's centre. -> {top (where the next card lands), n}
  *   gazeScreen(g, x, y, s, {t, select: {direct 0-1, averted 0-1}})  centre origin, 820 x 1060 at s 1 (body 820 x 920 +
  *            the stand); a plain monitor, no brand. TOP panel = DIRECT gaze (the eyes look straight out), BOTTOM = AVERTED
  *            (the same face, the eyes look aside); each: a pictogram face (left 40%) and the same dense word-task card
- *            (right 60%: 7 rules, 3 "?"). select draws an ink loop round one rule (the chosen word) over 3 drawings
- *            (u .01-.33, .34-.66, .67-1). -> {topEyes {x, y, w}, bottomEyes, cardTop (rect), cardBottom, panelTop,
- *            panelBottom (rects), loopTop {x, y}, loopBottom}
+ *            (right 60%: 8 rows of wordless "words" = rule segments, 3 "?"). select draws an ink loop round one word
+ *            (row 4 word 2 on top, row 5 word 2 below) over 3 drawings (u .01-.33, .34-.66, .67-1).
+ *            -> {topEyes {x, y, w}, bottomEyes, cardTop (rect), cardBottom, panelTop, panelBottom (rects),
+ *                loopTop {x, y, w} (the circled word's centre and the loop's width), loopBottom}
  *   wordCard(g, x, y, s, {rot, lines 2-3})  centre origin, 70 x 50, cream, ruled lines only. -> {centre, top, w, h}
  *   tray(g, x, y, s, {n 0-12, colour})  a desk letter tray, 170 wide, origin = bottom centre on the table top.
  *            -> {drop (where a card goes in), top (the pile's top), front}
  *   gazeBoard(g, {t, x 510, y 470, cordY 340, cords [x0, x1], lw})  the term "GAZE AVERSION:" (Lato Black 64, caps)
  *            over "looking away" (Lato Bold 52, as written) on a cream board with an ink edge, forest type, hung on two
- *            cream cords from the hatch lip. Inside x 90-930, y 380-570. t = s since the cue: nothing before 0, then a
+ *            cream cords from the hatch lip (cords default to inside the hatch: x0 + 36 .. x1 - 36, or the board's
+ *            edges less 34, whichever is narrower). About 660 x 182; inside x 90-930, y 380-570. t = s since the cue: nothing before 0, then a
  *            3-drawing swing-in-and-settle (rot 7, -3, 1 deg; drop 24 px on the first), at rest from drawing 3;
  *            t null = at rest. -> {x, y, w, h (board rect), lines [{x, y}] (baselines' centres)}
  *   cup(g, x, y, s, {colour, steam, t})  a plain mug on a saucer, origin = the saucer's base (spare, for a table beat).
@@ -473,10 +480,10 @@
     { q: [[-84, -6, 96]], rules: [[-22, -28, 112], [-22, 22, 84]] },
     { q: [[-98, -32, 70], [104, 62, 44]], rules: [[-52, -58, 118], [-52, -30, 96], [-52, -2, 118], [-118, 34, 70]], boxes: [[-110, 70, 16], [-84, 70, 16]], dots: [[-40, 70], [-24, 70], [-8, 70]] },
     { q: [[-104, -50, 54], [108, -2, 40], [36, 68, 38]], rules: [[-66, -70, 120], [-66, -46, 84], [-66, -22, 120], [-118, 2, 80], [-118, 26, 120], [-118, 50, 6]],
-      boxes: [[-110, 72, 15], [-88, 72, 15], [-66, 72, 15]], dots: [[-30, 72], [-16, 72], [-2, 72], [28, 50], [42, 50]], brackets: [[124, 26, 52, -1]] },
+      boxes: [[-110, 72, 15], [-88, 72, 15], [-66, 72, 15]], dots: [[-30, 72], [-16, 72], [-2, 72], [64, 72], [78, 72]], brackets: [[124, 26, 52, -1]] },
     { q: [[-110, -58, 40], [114, -46, 32], [-20, 2, 30], [110, 36, 32], [-4, 72, 30]],
-      rules: [[-80, -74, 120], [-80, -57, 92], [-80, -40, 124], [-124, -23, 64], [-124, -6, 98], [-124, 11, 124], [-124, 28, 58], [-124, 45, 90], [-124, 62, -30]],
-      boxes: [[-116, 78, 12], [-98, 78, 12], [-80, 78, 12], [80, 78, 12], [96, 78, 12]], dots: [[-56, 78], [-44, 78], [-32, 78], [26, 78], [38, 78], [50, 78], [12, 62], [24, 62]],
+      rules: [[-80, -74, 120], [-80, -57, 92], [-80, -40, 124], [-124, -23, 64], [-124, -6, 98], [-124, 11, 114], [-124, 28, 58], [-124, 45, 90], [-124, 62, -30]],
+      boxes: [[-116, 78, 12], [-98, 78, 12], [-80, 78, 12], [80, 78, 12], [96, 78, 12]], dots: [[-56, 78], [-44, 78], [-32, 78], [26, 78], [38, 78], [50, 78]],
       brackets: [[-132, -40, 40, 1], [128, 2, 46, -1]], scribble: [[-40, -57, 70], [10, 28, 64], [-60, 45, 50]] },
   ];
   function questionCardDraw(g, o, lw) {

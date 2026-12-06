@@ -9,7 +9,7 @@
 <script>
 'use strict';
 // Short 03 set sheet: the four setups at 9:16 (stand-ins dashed, Cast draws the real cast) + the props.
-// ?guides=1 overlays the sheet-07 safe areas on the set panels.
+// ?guides=1 overlays the sheet-07 safe areas on the set panels. ?frame=0..6 draws one setup alone at 1:1 (1080 x 1920).
 const Q = new URLSearchParams(location.search), GUIDES = Q.get('guides') === '1';
 const S3 = POPW.short03, T = S3.TOK, FW = 1080, FH = 1920;
 const cv = document.getElementById('c'), G = cv.getContext('2d');
@@ -85,6 +85,20 @@ async function main() {
     S3.wordCard(g, A.trays.out.drop.x + 30, A.trays.out.drop.y - 70, 1, { rot: 0.2 });
   })]);
 
+  // the gaze screen CU, as a 9:16 frame
+  const gs = frame(g => {
+    g.fillStyle = T.slate; g.fillRect(0, 0, FW, FH);
+    const a = S3.gazeScreen(g, 560, 860, 1, { select: { direct: 1, averted: 0.5 } });
+    g.save(); g.strokeStyle = '#C4553D'; g.lineWidth = 3; for (const e of [a.topEyes, a.bottomEyes]) { g.strokeRect(e.x - e.w / 2, e.y - 24, e.w, 48); } g.restore();
+  });
+
+  // ?frame=0..6: one setup at 1:1 (0 ECU, 1 two-shot, 2 pupil wall, 3 examiner, 4 office loom, 5 office board, 6 gaze screen)
+  if (Q.has('frame')) {
+    const all = panels.map(p => p[2]).concat([gs]), c = all[Math.max(0, Math.min(all.length - 1, +Q.get('frame') || 0))];
+    cv.width = FW; cv.height = FH; G.drawImage(c, 0, 0);
+    window.FRAME_READY = true; return;
+  }
+
   const k = 0.4, pw = FW * k, ph = FH * k, gap = 20, x0 = 60, y0 = 300;
   panels.forEach(([t1, t2, c], i) => {
     const x = x0 + i * (pw + gap);
@@ -97,12 +111,6 @@ async function main() {
   const py = y0 + ph + 100;
   txt('PROPS', 60, py, 30, { w: 900, c: '#7B5E8C', sp: 2 });
   const box = (x, y, w, h, c) => { G.fillStyle = c; G.beginPath(); G.roundRect(x, y, w, h, 10); G.fill(); };
-  // the gaze screen CU, as a 9:16 frame
-  const gs = frame(g => {
-    g.fillStyle = T.slate; g.fillRect(0, 0, FW, FH);
-    const a = S3.gazeScreen(g, 560, 860, 1, { select: { direct: 1, averted: 0.5 } });
-    g.save(); g.strokeStyle = '#C4553D'; g.lineWidth = 3; for (const e of [a.topEyes, a.bottomEyes]) { g.strokeRect(e.x - e.w / 2, e.y - 24, e.w, 48); } g.restore();
-  });
   const gy = py + 30; G.drawImage(gs, 60, gy, pw, ph);
   txt('gazeScreen · top DIRECT, bottom AVERTED', 60, gy + ph + 34, 21, { w: 700, c: '#6B6470' });
   txt('select: loop round the chosen word (3 drawings)', 60, gy + ph + 62, 21, { w: 400, c: '#6B6470' });

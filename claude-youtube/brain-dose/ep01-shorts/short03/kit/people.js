@@ -40,7 +40,8 @@
    POPP.short03.giantEyes(g, x, y, s, {n, gap, look, lid, blink, dilate, squash, streak, iris, brows, skin, lw})
        -> {eyes: [{x, y, w, h, iris: [x, y], r}]}   flat almond eyes, 400 x 250 page px each at s 1 (page px, g's
        transform). n 1 | 2, gap = centre to centre (page px, default 520 s), look [-1..1, -1..1] (screen),
-       lid 0-1, blink 0 | 1 (half) | 2 (shut), dilate 0-1, squash q (+ squashed, - stretched) or [sx, sy],
+       lid 0-1, blink 0 | 1 (half) | 2 (shut) (a blink on 2s: 1, 2, 1), dilate 0-1, squash = the height factor (1 none,
+       < 1 squashed and wider, > 1 stretched and narrower; volume kept) or [sx, sy] about each eye's centre,
        streak [dx, dy] (speed lines trailing a fast move, page px).
    POPP.short03.pupilBug(g, x, y, s, {pose, t, drawing, facing, dir, lw}) -> {x, y, r, top, hands}
        Sam's escaped pupil as a creature: an ink disc 26 px across at s 1 with two line legs. (x, y) = the ground point
@@ -265,8 +266,7 @@
   NEW.s03_sam_look_aside = { loop: false, follow: true, hero: 2, keys: [
     X(SC, { head: { tilt: -8, dx: .02 }, expr: 'neutral', gaze: [-.9, -.6], fr: 2 }),                                          // 0 the eyes go first
     X(SC, { lean: -1, head: { tilt: -12, flip: true, fx: .06 }, tilt: -2, expr: 'neutral', gaze: [.6, -.8], fr: 2 }),         // 1 the head turns
-    X(SC, { lean: -2, shrug: .06, head: { tilt: -20, flip: true, fx: .08 }, tilt: -3, expr: 'neutral', gaze: [.7, -.9],
-      aF: am(.12, .80, 'relax', 1, 30, 'front'), fr: 8, settle: 1 })] };                                                        // 2 thinking (held)
+    X(SC, { lean: -2, shrug: .06, head: { tilt: -20, flip: true, fx: .08 }, tilt: -3, expr: 'neutral', gaze: [.7, -.9], fr: 8, settle: 1 })] };   // 2 thinking (held)
   // reach_bubble: the far hand (B) goes up-left (behind him) to the bubble's grip, takes it, pulls it in over the gap
   const RB = (x2) => X(SC, X({ head: { tilt: -18, flip: true, fx: .08 }, tilt: -3, expr: 'neutral', gaze: [.6, -.6] }, x2));
   const GRAB_AP = SAP(STG.bubble.grab), PLACE_AP = SAP(STG.bubble.place);
@@ -292,13 +292,13 @@
     X(SC, { head: { tilt: 10, dx: .035 }, lean: 4, expr: 'calm', fr: 2 }),                                                     // the chin dips, a closed smile
     X(SC, { head: { tilt: 7 }, expr: 'calm', fr: 8, settle: 1 })] };
 
-  // ---- Sam, examiner table (seated, facing +1): forearms on the table, the head up toward the raised card
+  // ---- Sam, examiner table (seated, facing +1): forearms on the table, the head up toward the raised card.
+  // Hands on the table are POPP's table-space hands (tb: arm lengths from the table's near edge; opts.table sets its top),
+  // so they land on the top at any seat, scale and table height.
   const SB0 = { seat: 1, turn: .35, root: [-.06, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }) };
-  const STM = seatMark(POPP.cast.sam, STG.samTable.seat, STG.samTable.scale, 1);
-  const STAP = p => apOf(STM, STG.samTable.scale, 1, p);
-  const TBL = (dx, s, x2) => Object.assign({ at: 'aim', ap: STAP([STG.samTable.seat[0] + dx, STG.samTable.table - 6]), ao: [-.35, -.05], s: s || 'relax', b: 1, r: 0, ra: 4, z: 'front' }, x2);
+  const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y], fl: 1 }, x2));
   const ST0 = X(SB0, { lean: 10, tilt: 2, tuck: .4, head: { tilt: -14, dx: .05 }, expr: 'neutral',
-    aF: TBL(150, 'relax'), aB: TBL(112, 'relax', { z: 'back' }) });
+    aF: ON(.42, -.03, 'relax', -6, 'front'), aB: ON(.28, -.03, 'relax', -6, 'back') });
   NEW.s03_sam_sit_look = { loop: true, follow: true, keys: [X(ST0, { fr: 6 }), X(ST0, { tst: 1.01, head: { tilt: -15 }, fr: 6 })] };
   NEW.s03_sam_glance_aside = { loop: false, follow: true, hero: 0, keys: [
     X(ST0, { fr: 2 }),
@@ -310,41 +310,42 @@
     X(ST0, { lean: 6, head: { tilt: -16, flip: true, fx: .06 }, gaze: [.6, -.8], fr: 2 }),
     X(ST0, { lean: 5, shrug: .06, head: { tilt: -24, flip: true, fx: .08 }, gaze: [.7, -.9], expr: 'neutral', fr: 8, settle: 1 })] };
   NEW.s03_sam_answer = { loop: true, follow: true, keys: [
-    X(ST0, { lean: 12, head: { tilt: -10 }, expr: 'ask', aF: am(.44, .22, 'palm', -1, -40, 'front'), fr: 2 }),
-    X(ST0, { lean: 11, head: { tilt: -12 }, expr: 'neutral', aF: am(.42, .26, 'palm', -1, -36, 'front'), fr: 2 })] };
+    X(ST0, { lean: 12, head: { tilt: -10 }, expr: 'ask', aF: am(.40, .20, 'palm', -1, -40, 'front', { tb: null, fl: 0 }), fr: 2 }),
+    X(ST0, { lean: 11, head: { tilt: -12 }, expr: 'neutral', aF: am(.38, .25, 'open', -1, -30, 'front', { tb: null, fl: 0 }), fr: 2 })] };
   NEW.s03_sam_watch_screen = { loop: false, follow: true, hero: 1, keys: [
     X(ST0, { head: { tilt: -26 }, gaze: [.4, -.6], fr: 2 }),
     X(ST0, { lean: 4, head: { tilt: -38, dx: .02 }, gaze: [.5, -.8], expr: 'neutral', fr: 8, settle: 1 })] };
 
   // ---- the examiner (seated, facing -1). The near hand (F) holds the card; the far hand (B) rests on the table.
+  // The card hand is aimed at page targets by tag (show / stack / pile, from Sets' anchors; opts.aims moves them; td =
+  // a page-px offset); the baked ap is the same point for the default seat (800, 1330) at 1.3, a fallback only.
   const EXC = CAST.examiner, EXS = STG.examiner;
   const EXM = seatMark(EXC, EXS.seat, EXS.scale, -1);
   const EAP = p => apOf(EXM, EXS.scale, -1, p);
-  const ETBL = (x) => EAP([x, EXS.table - 6]);
-  const EH = (tag, p, s, x2) => Object.assign({ at: 'aim', ap: p, ao: [0, 0], hi: 'aim', tag, s: s || 'grip', b: -1, r: 0, z: 'front' }, x2);
+  const EP = (tag, td) => { const T = t => PAGE_AIMS[t]; const p = Array.isArray(tag) ? lerp2(T(tag[0]), T(tag[1]), tag[2]) : T(tag); return EAP(td ? add(p, td) : p); };
+  const EH = (tag, td, s, x2) => Object.assign({ at: 'aim', ap: EP(tag, td), ao: [0, 0], hi: 'aim', tag, td: td || null, s: s || 'grip', b: -1, r: 0, z: 'front' }, x2);
   const EB = X(SB0, { turn: .4, lean: 2, arch: -.02, tilt: -2, tuck: .5, head: { tilt: -4, dx: .02 }, expr: 'deadpan',
-    aB: { at: 'aim', ap: ETBL(EXS.seat[0] - 150), ao: [-.35, -.05], s: 'relax', b: 1, r: 0, ra: 6, z: 'back' },
-    aF: EH(null, ETBL(EXS.seat[0] - 190), 'relax', { ra: 6, ao: [-.35, -.05], hi: null }) });
-  const SHOW = EAP(EXS.show), STACK = EAP(EXS.stack), PILE = EAP(EXS.pile);
+    aB: ON(.30, -.03, 'relax', -6, 'back'), aF: ON(.46, -.03, 'relax', -6, 'front') });
   NEW.s03_exam_next = { loop: false, follow: true, hero: 2, keys: [
-    X(EB, { head: { tilt: 4 }, aF: EH('stack', lerp2(ETBL(EXS.seat[0] - 120), STACK, .5), 'open', { ra: 40, ao: [0, -.6] }), fr: 2 }),   // 0 the hand back to the stack
-    X(EB, { lean: -2, head: { tilt: 10 }, aF: EH('stack', STACK, 'grip', { ra: 80, ao: [0, -.25] }), card: 1, fr: 2 }),                  // 1 takes the top card
-    X(EB, { lean: 0, head: { tilt: 6 }, aF: EH(['stack', 'show', .35], lerp2(STACK, SHOW, .35), 'grip', { ra: -60 }), card: 1, fr: 2 }),  // 2 brings it in
-    X(EB, { lean: 2, head: { tilt: 2 }, aF: EH(['stack', 'show', .5], lerp2(STACK, SHOW, .5), 'grip', { ra: -80 }), card: 1, fr: 2 })] };  // 3 ready
+    X(EB, { head: { tilt: 4 }, aF: EH(['pile', 'stack', .7], [0, -70], 'open', { ra: 40, ao: [0, -.6], tb: null, fl: 0 }), fr: 2 }),   // 0 the hand back to the stack
+    X(EB, { lean: -2, head: { tilt: 10 }, aF: EH('stack', [0, -10], 'grip', { ra: 80, ao: [0, -.25], tb: null, fl: 0 }), card: 1, fr: 2 }),   // 1 takes the top card
+    X(EB, { lean: 0, head: { tilt: 6 }, aF: EH(['stack', 'show', .35], null, 'grip', { ra: -60, tb: null, fl: 0 }), card: 1, fr: 2 }),   // 2 brings it in
+    X(EB, { lean: 2, head: { tilt: 2 }, aF: EH(['stack', 'show', .5], null, 'grip', { ra: -80, tb: null, fl: 0 }), card: 1, fr: 2 })] };   // 3 ready
+  const EHU = (tag, td, s, x2) => EH(tag, td, s, Object.assign({ tb: null, fl: 0 }, x2));
   NEW.s03_exam_present = { loop: false, follow: true, hero: 3, keys: [
-    X(EB, { lean: 3, head: { tilt: 0 }, aF: EH(['stack', 'show', .55], lerp2(STACK, SHOW, .55), 'grip', { ra: -80 }), card: 1, fr: 2 }),   // 0 low, ready
-    X(EB, { lean: -2, tst: 1.03, head: { tilt: -6 }, aF: EH(['stack', 'show', .9], lerp2(STACK, SHOW, .9), 'grip', { ra: -95, st: .05 }), card: 1,
+    X(EB, { lean: 3, head: { tilt: 0 }, aF: EHU(['stack', 'show', .55], null, 'grip', { ra: -80 }), card: 1, fr: 2 }),                   // 0 low, ready
+    X(EB, { lean: -2, tst: 1.03, head: { tilt: -6 }, aF: EHU(['stack', 'show', .9], null, 'grip', { ra: -95, st: .05 }), card: 1,
       smear: [{ limb: 'aF', from: [.20, .40], type: 'brush', n: 3, col: 'sleeve' }], ones: 2 }),                                        // 1 the lift (1s)
-    X(EB, { lean: -3, tst: 1.04, head: { tilt: -8 }, aF: EH('show', add(SHOW, [0, -14]), 'grip', { ra: -95, st: .06 }), card: 1, ones: 2 }),   // 2 overshoot (1s)
-    X(EB, { lean: -1, head: { tilt: -5 }, aF: EH('show', SHOW, 'grip', { ra: -92 }), card: 1, fr: 2 }),                                  // 3 presented
-    X(EB, { lean: -1, head: { tilt: -4 }, aF: EH('show', SHOW, 'grip', { ra: -92 }), card: 1, fr: 4, settle: 1 })] };                     // 4 held
+    X(EB, { lean: -3, tst: 1.04, head: { tilt: -8 }, aF: EHU('show', [0, -14], 'grip', { ra: -95, st: .06 }), card: 1, ones: 2 }),       // 2 overshoot (1s)
+    X(EB, { lean: -1, head: { tilt: -5 }, aF: EHU('show', null, 'grip', { ra: -92 }), card: 1, fr: 2 }),                                  // 3 presented
+    X(EB, { lean: -1, head: { tilt: -4 }, aF: EHU('show', null, 'grip', { ra: -92 }), card: 1, fr: 4, settle: 1 })] };                     // 4 held
   NEW.s03_exam_hold = { loop: true, follow: true, keys: [
-    X(EB, { lean: -1, head: { tilt: -4 }, aF: EH('show', SHOW, 'grip', { ra: -92 }), card: 1, fr: 6 }),
-    X(EB, { lean: -1, head: { tilt: 2, dx: .03 }, aF: EH('show', SHOW, 'grip', { ra: -92 }), card: 1, fr: 6 })] };
+    X(EB, { lean: -1, head: { tilt: -4 }, aF: EHU('show', null, 'grip', { ra: -92 }), card: 1, fr: 6 }),
+    X(EB, { lean: -1, head: { tilt: 2, dx: .03 }, aF: EHU('show', null, 'grip', { ra: -92 }), card: 1, fr: 6 })] };
   NEW.s03_exam_file = { loop: false, follow: true, hero: 3, keys: [
-    X(EB, { lean: 2, head: { tilt: 4 }, aF: EH(['show', 'pile', .5], lerp2(SHOW, PILE, .5), 'grip', { ra: -40 }), card: 1, fr: 2 }),      // 0 down
-    X(EB, { lean: 6, head: { tilt: 10 }, aF: EH('pile', add(PILE, [0, -30]), 'grip', { ra: 60, ao: [0, -.2] }), card: 1, cardFlat: .5, fr: 2 }),   // 1 over the pile
-    X(EB, { lean: 6, head: { tilt: 10 }, aF: EH('pile', PILE, 'open', { ra: 70, ao: [0, -.35] }), fr: 2 }),                              // 2 laid down, lets go
+    X(EB, { lean: 2, head: { tilt: 4 }, aF: EHU(['show', 'pile', .5], null, 'grip', { ra: -40 }), card: 1, fr: 2 }),                      // 0 down
+    X(EB, { lean: 6, head: { tilt: 10 }, aF: EHU('pile', [0, -30], 'grip', { ra: 60, ao: [0, -.2] }), card: 1, cardFlat: .5, fr: 2 }),   // 1 over the pile
+    X(EB, { lean: 6, head: { tilt: 10 }, aF: EHU('pile', null, 'open', { ra: 70, ao: [0, -.35] }), fr: 2 }),                              // 2 laid down, lets go
     X(EB, { fr: 4, settle: 1 })] };                                                                                                       // 3 rest
   REL.s03_exam_file = 2;
   NEW.s03_exam_nod = { loop: false, follow: true, hero: 0, keys: [
@@ -501,7 +502,7 @@
     o = o || {}; s = s == null ? 1 : s;
     const n = o.n === 1 ? 1 : 2, gap = o.gap != null ? o.gap : 520 * s, w = 400 * s, h = 250 * s;
     const bl = o.blink === 2 || o.blink === true ? 1 : o.blink === 1 ? .55 : 0, lid = Math.max(o.lid || 0, bl);
-    const q = o.squash || 0, sx = Array.isArray(q) ? q[0] : 1 + q * .5, sy = Array.isArray(q) ? q[1] : 1 - q;
+    const q = o.squash == null ? 1 : o.squash, sx = Array.isArray(q) ? q[0] : 1 / Math.max(.2, q), sy = Array.isArray(q) ? q[1] : Math.max(.2, q);
     const look = o.look || [0, 0], lw = o.lw || LW, out = [];
     const cs = n === 2 ? [[x - gap / 2, y, -1], [x + gap / 2, y, 1]] : [[x, y, 1]];
     g.save(); g.lineCap = 'round';
@@ -614,8 +615,8 @@
   }
   const at = (F, u, v) => [F.O[0] + u * F.U[0] + v * F.V[0], F.O[1] + u * F.U[1] + v * F.V[1]];
   const unit = F => Math.hypot(F.U[0], F.U[1]);
-  function eyeFrame(info, who, o) {
-    o = o || {}; const k = keyOf(o.pose, o).key || {}, hd = k.head || {};
+  function eyeFrame(info, who, o, key) {
+    o = o || {}; const k = key || (o.mod ? merge(keyOf(o.pose, o).key || {}, o.mod) : keyOf(o.pose, o).key) || {}, hd = k.head || {};
     const front = o.view === 'front' || (o.look != null ? +o.look >= .99 : (hd.front || 0) >= .99);
     if (front) return Object.assign(frameFront(info, o.facing || 1), { front: true });
     let F = frameProfile(info);
@@ -626,7 +627,7 @@
 
   // ---- Sam's eyes: dot gaze and flat-eye mode
   function samEyes(g, info, ch, o, k) {
-    const F = eyeFrame(info, ch, o), eyY = (ch.face || {}).eyeY || (F.front ? -.54 : -.56), h1 = unit(F);
+    const F = eyeFrame(info, ch, o, k), eyY = (ch.face || {}).eyeY || (F.front ? -.54 : -.56), h1 = unit(F);
     const flat = o.flat != null ? !!o.flat : !!k.flat;
     const gz = o.gaze !== undefined ? o.gaze : k.gaze;
     const pts = F.front ? [[-.15, eyY], [.15, eyY]] : [[.22, eyY]];
@@ -788,7 +789,7 @@
     o = Object.assign({}, o || {});
     const ch = castOf(who); if (!ch) throw new Error('short03: unknown character ' + who);
     const pose = o.pose || 'stand';
-    const K = keyOf(pose, o), k = K.key || {};
+    const K = keyOf(pose, o), k = o.mod ? merge(K.key || {}, o.mod) : (K.key || {});
     const scale = o.scale == null ? 1 : o.scale, facing = (o.facing || 1) < 0 ? -1 : 1;
     if (o.lw == null) o.lw = ch.lw || LW;
     // waist anchor: x, y = the pelvis of the pose's drawing 0
@@ -796,13 +797,17 @@
       const r0 = (K.def.keys[0].root) || [0, -.97];
       const m = waistMark(ch, [o.x || 0, o.y || 0], r0, scale, facing); o.x = m[0]; o.y = m[1];
     }
-    // tagged aims -> POPP's aimF / aimB (page px), with in-between tags [a, b, t]
-    if (o.aims) for (const sd of ['F', 'B']) {
-      const q = k['a' + sd]; if (!q || !q.tag || o['aim' + sd]) continue;
-      const tg = q.tag, A = o.aims;
-      if (Array.isArray(tg)) { const a = A[tg[0]], b = A[tg[1]]; if (a && b) o['aim' + sd] = lerp2(a, b, tg[2]); }
-      else if (A[tg]) o['aim' + sd] = A[tg];
-    }
+    // tagged aims -> POPP's aimF / aimB (page px), with in-between tags [a, b, t] and a key's td offset (page px).
+    // Page tags (grab, place, show, stack, pile) default to Sets' anchors; others only when opts.aims names them.
+    { const A = Object.assign({}, PAGE_AIMS, o.aims || {});
+      const P2 = v => v == null ? null : Array.isArray(v) ? v : [v.x, v.y];
+      for (const sd of ['F', 'B']) {
+        const q = k['a' + sd]; if (!q || !q.tag || q.at !== 'aim' || o['aim' + sd]) continue;
+        const tg = q.tag; let p = null;
+        if (Array.isArray(tg)) { const a = P2(A[tg[0]]), b = P2(A[tg[1]]); if (a && b) p = lerp2(a, b, tg[2]); }
+        else p = P2(A[tg]);
+        if (p) o['aim' + sd] = q.td ? add(p, q.td) : p;
+      } }
     // held cards: keys mark card (F) / cardB (B); the page's holdF / holdB functions draw them, else the default card
     const cs = ch === CAST.examiner ? CARD_SIZE.examiner : CARD_SIZE.clerk;
     if (k.card && typeof o.holdF !== 'string') o.holdF = holdCard(typeof o.holdF === 'function' ? o.holdF : null, cs, !!k.cardFlat);
@@ -845,8 +850,57 @@
     return info;
   }
 
+  // ================================================================== hooks for the director's page
+  // figure() with each role's defaults. Info points come back in the CALL's coordinates (the user space of g's transform
+  // at the call, as the page's own fig() returns them); info.device keeps POPP's device px.
+  function userInfo(g, info) {
+    const inv = g.getTransform().inverse(), sc = Math.sqrt(Math.abs(inv.a * inv.d - inv.b * inv.c));
+    const cv = (x, y) => { const q = inv.transformPoint(new DOMPoint(x, y)); return [q.x, q.y]; };
+    const conv = v => {
+      if (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && typeof v[1] === 'number') return cv(v[0], v[1]);
+      if (v && typeof v === 'object' && !Array.isArray(v) && typeof v.x === 'number' && typeof v.y === 'number') {
+        const q = cv(v.x, v.y), r = Object.assign({}, v, { x: q[0], y: q[1] });
+        for (const f of ['r', 'w', 'h']) if (typeof v[f] === 'number') r[f] = v[f] * sc;
+        return r;
+      }
+      return v;
+    };
+    const out = { device: info };
+    for (const kk in info) out[kk] = kk === 'eyes' && Array.isArray(info.eyes) ? info.eyes.map(conv) : kk === 'frame' ? info.frame : conv(info[kk]);
+    return out;
+  }
+  const hook = (who, defPose, fix) => (g, o) => {
+    o = Object.assign({}, o || {});
+    const posed = !!o.pose; if (!posed) o.pose = defPose;
+    if (fix) fix(o, posed);
+    return userInfo(g, figure(g, typeof who === 'function' ? who(o) : who, o));
+  };
+  // the partner: expr maps onto her own head (sleepy = a shut blink, smile / happy / calm = the soft smile, o = 'o');
+  // recog n >= 0 (no pose given) = s03_partner_recognise's drawing n
+  const partnerHook = hook('partner', 's03_partner_listen', (o, posed) => {
+    const hx = Object.assign({}, o.hx || {});
+    if (!posed && o.recog != null && o.recog >= 0) { o.pose = 's03_partner_recognise'; o.drawing = Math.min(3, o.recog | 0); }
+    if (o.expr === 'sleepy') hx.blink = 2;
+    else if (o.expr === 'smile' || o.expr === 'happy' || o.expr === 'calm') hx.mouth = 'smile';
+    else if (o.expr === 'o') hx.mouth = 'o';
+    o.hx = hx; delete o.expr;
+  });
+  const seatDefault = (seat, table) => o => { if (o.seat == null && o.x == null && o.y == null) { o.seat = { x: seat[0], y: seat[1] }; if (o.table == null) o.table = { top: table }; } };
+  const samSeatHook = hook('sam', 's03_sam_sit_look', seatDefault(STG.samTable.seat, STG.samTable.table));
+  const examinerHook = hook('examiner', 's03_exam_hold', seatDefault(STG.examiner.seat, STG.examiner.table));
+  const workerHook = hook(o => o.who || CLERKS[((o.n || 0) % 4 + 4) % 4], 's03_clerk_sort', o => { if (o.scale == null) o.scale = STG.clerk.scale; });
+  // Sam's flat eyes over a Sam already drawn (info from samConv / figure); o: pupil, pupils, blink, pose, drawing, mod
+  function samFlatEye(g, info, o) {
+    o = Object.assign({ pose: 's03_sam_pupils' }, o || {});
+    const d = info.device || info, k = Object.assign({}, keyOf(o.pose, o).key || {}, o.mod || {}, { flat: 1 });
+    const e = samEyes(g, d, POPP.cast.sam, Object.assign({}, o, { flat: true }), k);
+    return userInfo(g, { eyeL: e.eyeL, eyeR: e.eyeR, eyes: e.eyes });
+  }
+
   POPP.short03 = {
     figure, giantEyes, pupilBug, card, eyeFrame, drawingAt,
+    partner: partnerHook, samConv: hook('sam', 's03_sam_listen'), samSeat: samSeatHook, examiner: examinerHook, worker: workerHook,
+    samFlatEye, userInfo,
     flatEye,                        // (g, w, h, o): the eye itself, at the origin of g's transform
     cast: CAST, clerks: CLERKS.slice(), poses: names.slice(), staging: copy(STG), colors: Object.assign({}, C),
     release: pose => REL[pose] == null ? null : REL[pose],

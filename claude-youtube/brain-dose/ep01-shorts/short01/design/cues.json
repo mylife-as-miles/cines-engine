@@ -304,11 +304,46 @@
  ],
  "ones": [
   {
-   "label": "retreat",
-   "t0": 2.333,
+   "label": "form slam + retreat",
+   "t0": 2.25,
    "t1": 2.583,
-   "f0": 56,
+   "f0": 54,
    "f1": 62
+  },
+  {
+   "label": "form slam",
+   "t0": 2.667,
+   "t1": 2.917,
+   "f0": 64,
+   "f1": 70
+  },
+  {
+   "label": "stamp + stamp mark",
+   "t0": 8.667,
+   "t1": 8.833,
+   "f0": 208,
+   "f1": 212
+  },
+  {
+   "label": "deal flick",
+   "t0": 23.417,
+   "t1": 23.5,
+   "f0": 562,
+   "f1": 564
+  },
+  {
+   "label": "deal flick",
+   "t0": 24.75,
+   "t1": 24.833,
+   "f0": 594,
+   "f1": 596
+  },
+  {
+   "label": "deal flick",
+   "t0": 25.75,
+   "t1": 25.833,
+   "f0": 618,
+   "f1": 620
   },
   {
    "label": "lace pulls",
@@ -384,8 +419,8 @@
   },
   {
    "id": "s01.guard.stamp",
-   "t": 8.917,
-   "frame": 214,
+   "t": 8.708,
+   "frame": 209,
    "kind": "foley",
    "what": "the guard stamps the form (rubber stamp, a wordless mark)"
   },
@@ -482,43 +517,43 @@
   },
   {
    "id": "s01.card.deal1",
-   "t": 23.5,
-   "frame": 564,
+   "t": 23.458,
+   "frame": 563,
    "kind": "foley",
-   "what": "the guard flicks card 1 (ROYAL WEDDING) off the deck"
+   "what": "the guard flicks card 1 (ROYAL WEDDING) off the deck: the RELEASE (on 1s)"
   },
   {
    "id": "s01.card.land1",
-   "t": 24,
-   "frame": 576,
+   "t": 23.917,
+   "frame": 574,
    "kind": "foley",
    "what": "ROYAL WEDDING lands (card slap, soft)"
   },
   {
    "id": "s01.card.deal2",
-   "t": 24.833,
-   "frame": 596,
+   "t": 24.792,
+   "frame": 595,
    "kind": "foley",
-   "what": "the guard flicks card 2 (INAUGURATION) off the deck"
+   "what": "the guard flicks card 2 (INAUGURATION) off the deck: the RELEASE (on 1s)"
   },
   {
    "id": "s01.card.land2",
-   "t": 25.333,
-   "frame": 608,
+   "t": 25.25,
+   "frame": 606,
    "kind": "foley",
    "what": "INAUGURATION lands (card slap, soft)"
   },
   {
    "id": "s01.card.deal3",
-   "t": 25.833,
-   "frame": 620,
+   "t": 25.792,
+   "frame": 619,
    "kind": "foley",
-   "what": "the guard flicks card 3 (PLANETARY ALIGNMENT) off the deck"
+   "what": "the guard flicks card 3 (PLANETARY ALIGNMENT) off the deck: the RELEASE (on 1s)"
   },
   {
    "id": "s01.card.land3",
-   "t": 26.333,
-   "frame": 632,
+   "t": 26.25,
+   "frame": 630,
    "kind": "foley",
    "what": "PLANETARY ALIGNMENT lands (card slap, soft)"
   },
@@ -534,14 +569,14 @@
    "t": 28.417,
    "frame": 682,
    "kind": "foley",
-   "what": "Sam rings TUESDAY with a pen (one quick scribble)"
+   "what": "Sam rings TUESDAY with a pen (one quick round scribble, 4 drawings)"
   },
   {
    "id": "s01.slip.show",
-   "t": 29.167,
-   "frame": 700,
+   "t": 29.25,
+   "frame": 702,
    "kind": "sync",
-   "what": "Sam shows the guard the slip; the guard reads it"
+   "what": "Sam bends and holds the slip down to the guard"
   },
   {
    "id": "s01.guard.nod",
@@ -551,36 +586,57 @@
    "what": "one small reluctant nod"
   },
   {
-   "id": "s01.key.turn",
-   "t": 31.75,
-   "frame": 762,
+   "id": "s01.key.in",
+   "t": 31.167,
+   "frame": 748,
    "kind": "foley",
-   "what": "the reluctant key turn: the key goes in at -0.5 s, two stiff part-turns (-0.42, -0.25 s), then the click here"
+   "what": "the key goes into the lock"
   },
   {
-   "id": "s01.glass.lift",
+   "id": "s01.key.turn1",
+   "t": 31.667,
+   "frame": 760,
+   "kind": "foley",
+   "what": "the reluctant key turn: the first stiff quarter"
+  },
+  {
+   "id": "s01.key.turn2",
+   "t": 32,
+   "frame": 768,
+   "kind": "foley",
+   "what": "the second quarter"
+  },
+  {
+   "id": "s01.key.click",
    "t": 32.167,
    "frame": 772,
    "kind": "foley",
-   "what": "the guard lifts the glass case off the box (glass lift)"
+   "what": "the lock clicks open"
+  },
+  {
+   "id": "s01.glass.lift",
+   "t": 33,
+   "frame": 792,
+   "kind": "foley",
+   "what": "the guard lifts the glass case (on his toes, straining)"
   },
   {
    "id": "s01.shoes.lift2",
-   "t": 33.167,
-   "frame": 796,
+   "t": 33.75,
+   "frame": 810,
    "kind": "foley",
    "what": "Sam lifts the pair out"
   },
   {
    "id": "s01.glass.down",
-   "t": 33.833,
-   "frame": 812,
+   "t": 34.25,
+   "frame": 822,
    "kind": "foley",
-   "what": "he lowers it back over the empty box (soft)"
+   "what": "he sets it back down over the empty box (soft)"
   },
   {
    "id": "s01.shoes.floor",
-   "t": 35.067,
+   "t": 35.083,
    "frame": 842,
    "kind": "foley",
    "what": "he sets the pair on the floor by the bench"

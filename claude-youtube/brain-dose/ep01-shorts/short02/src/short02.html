@@ -121,7 +121,12 @@ M.slide = B.inhabited;                                    // 3 he slides down in
 M.overlap = q12(B.organized + 0.17);                      // 4 two outlines, one place
 M.just = B.exhausted;                                     // 5 just Sam
 const REST = ['paper1', 'bag', 'tix', 'paper2', 'tix2', 'paper3'];
-M.stack0 = q12(B.you7 - (REST.length - 1) / 12);          // 6 under the stack: one item a drawing, the last on "you"
+// 6 under the stack: what he left on the cloud falls into Sam's arms, one item a drawing from the bottom, each 3 drawings
+// in the air; stack_catch_v2 from M.stack0, its IMPACT (drawing 1, frame 4) with the first, the last on "you"
+const FALL_N = 3;
+M.stack0 = q12(B.you7 - (4 + 2 * (REST.length - 1)) / 24);
+M.landT = i => M.stack0 + (4 + 2 * i) / 24;
+M.leaveT = i => M.landT(i) - FALL_N / 12;
 // §8 phone_down_read: 0-1 watches it ring, 2 the hand over it, 3 takes it, 4 on edge (the ring stops), 5 face down,
 // 6 the hand back, 7 the book up, 8 it opens, 9-10 reading, held to the hard cut
 B.ring = q12(B.s8 + 0.08);
@@ -173,9 +178,11 @@ function pileLayout(base, ids, s) {
   for (const id of ids) { const [dx, rot] = SCAT[id] || [0, 0], x = base.x + dx * s * 2, it = itemDraw(PROBE(), id, x, y, s, { rot }); out.push({ id, x, y, rot }); y = it.top.y; }
   return { items: out, top: { x: base.x, y } };
 }
+// an item's height in page px at scale s (the kit's {w, h} are design px, unscaled: only its anchors are mapped)
+const itemH = (id, s, lay) => itemDraw(PROBE(), id, 0, 0, s, { rot: 0, lay }).h * s;
 // an item held in a hand, centred on c (info.pairHeld) at rot: its origin (bottom centre) is half its height below
 function itemAt(g, kind, c, rot, s, lay) {
-  const r = itemDraw(PROBE(), kind, 0, 0, s, { rot: 0, lay }), o = rotV({ x: 0, y: r.h / 2 }, rot);
+  const o = rotV({ x: 0, y: itemH(kind, s, lay) / 2 }, rot);
   return itemDraw(g, kind, c.x + o.x, c.y + o.y, s, { rot, lay });
 }
 function bookAt(g, c, s, o) {   // the book centred on c (closed: 124 x 170 at s 1, origin = the spine's bottom)
@@ -288,8 +295,8 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
     let x = null; for (const s of TOSSES) if (t >= s.start - 1e-6) x = s;
     const pk = TOSSES.find(s => s.pick != null && t >= s.pick - 1e-6 && t < s.start - 1e-6);
     if (pk) {   // bends to the heap, grips, rises (the item held from the grip)
-      const d = segDrawing(PICK, [[pk.pick, 0]], t), it = heapItem(pk.id), probe = itemDraw(PROBE(), pk.id, 0, 0, PILE_S, {});
-      return Object.assign(base, { pose: PICK, drawing: d, aimF: { x: it.x, y: it.y - probe.h / 2 }, held: t >= pk.grab - 1e-6 ? pk.id : null, heldRot: 0 });
+      const d = segDrawing(PICK, [[pk.pick, 0]], t), it = heapItem(pk.id);
+      return Object.assign(base, { pose: PICK, drawing: d, aimF: { x: it.x, y: it.y - itemH(pk.id, PILE_S) / 2 }, held: t >= pk.grab - 1e-6 ? pk.id : null, heldRot: 0 });
     }
     if (!x) return Object.assign(base, { pose: 'toss_up', drawing: 0, mod: { head: { tilt: -16 } }, held: 'bag' });
     const d = segDrawing(x.pose, [[x.start, 0]], t), h = PS.held(x.pose, d, 1);
@@ -304,8 +311,11 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
   // §6: at the calendar: pulls a block, sets it a week later, the book into the cleared square, a step back
   if (t < B.s7 - 0.1) {
     const d = segDrawing('calendar_clear', [[q12(B.s6), 0, 0], [B.reach, 1, 2], [B.lift, 3, 3], [q12(B.lift + 4 / 24), 4, 4], [B.moved, 5, 5], [B.book, 6, 6], [B.up, 7, 7], [B.placed, 8, 9], [B.stepBack, 10]], t);
-    const h = PS.held('calendar_clear', d, 1), aim = d === 4 ? calCell(MOVE_TO) : calCell(CLEAR);
-    const mod = d === 4 ? { aF: { at: 'aim', ao: [-.30, 0], s: 'grip', b: -1, r: 0, ra: -10, hi: 'aim', z: 'front', po: [0, 0] } } : undefined;
+    // 4-5 re-aimed: the block goes a week later (one row down, at his waist), so he stays upright (the pose's 'aside, low'
+    // crouch is for a block set down below the page): a small lean, the hand into MOVE_TO's square, sets it, lets go
+    const h = PS.held('calendar_clear', d, 1), aim = d === 4 || d === 5 ? calCell(MOVE_TO) : calCell(CLEAR);
+    const mod = d === 4 ? { root: [0.01, -0.975], lean: 6, bend: 0, head: { tilt: 14 }, aF: { at: 'aim', ao: [-.30, 0], s: 'grip', b: -1, r: 0, ra: -10, hi: 'aim', z: 'front', po: [0, 0] } }
+      : d === 5 ? { root: [0.01, -0.975], lean: 5, bend: 0, head: { tilt: 12 }, aF: { at: 'aim', ao: [-.34, .12], s: 'open', b: -1, r: -10, ra: -10, hi: 'aim', z: 'front' } } : undefined;
     return Object.assign(base, { pose: 'calendar_clear', drawing: d, aimF: aim, mod, held: h ? h.item : null, heldRot: h ? h.rot : 0 });
   }
   return Object.assign(base, { pose: 'stand_v2', t: fl12(t) });
@@ -313,7 +323,7 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
 
 // ------------------------------------------------------------------ the set (portrait): the slate room, the wall calendar
 function room(g) {
-  fill(g, SLATE);
+  g.fillStyle = SLATE; g.fillRect(-2000, -2000, 5080, 5920);
   g.save(); g.fillStyle = INK; g.globalAlpha = 0.10; g.fillRect(-200, FLOOR, 1480, 900); g.restore();
   g.strokeStyle = LINE; g.lineWidth = 2.75; g.lineCap = 'round';
   g.beginPath(); g.moveTo(-200, FLOOR); g.lineTo(1280, FLOOR); g.stroke();
@@ -366,7 +376,7 @@ let REL = {};
 function releaseFrom(x) {   // the tossed item's origin as it leaves his hands (its centre on the release drawing, laid as held)
   if (REL[x.id]) return REL[x.id];
   const d = PS.release(x.pose), r = S02.probe('sam', { x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, pose: x.pose, drawing: d });
-  const h = PS.held(x.pose, d, 1) || { rot: 0 }, c = pt(r.pairHeld), it = itemDraw(PROBE(), x.id, 0, 0, PILE_S, { lay: 0 }), o = rotV({ x: 0, y: it.h / 2 }, h.rot);
+  const h = PS.held(x.pose, d, 1) || { rot: 0 }, c = pt(r.pairHeld), o = rotV({ x: 0, y: itemH(x.id, PILE_S, 0) / 2 }, h.rot);
   return (REL[x.id] = { x: c.x + o.x, y: c.y + o.y, rot: h.rot });
 }
 function arrivals(g, t, res) {
@@ -459,7 +469,7 @@ function cams() {
   const h = pt(r.head), cc = catchPoint();
   return (CAMS = {
     A2: camOn(h.x + 30, h.y + 130, 2.0, 505, 860),           // Future Sam medium: head and cup, the head on the upper third
-    C: camOn(cc.x, cc.y - 70, 1.9, 505, 1020),                // Sam and the card in his hands
+    C: camOn(cc.x, cc.y - 70, 2.1, 505, 1000),                // Sam and the card in his hands, the cloud's underside above
     E: camOn(600, 1200, 1.45, 540, 1010),                     // Sam and his calendar; the cloud's underside above
     P: camOn(480, 1240, 2.0, 520, 1000),                      // Sam medium, the pile on the floor, the phone
   });
@@ -468,38 +478,52 @@ function label(g, t) {   // RESOURCE SLACK: caps label (sheet 07: Lato Black 44)
   if (t < B.slack || t >= B.cardOut) return;
   BDR.label(g, 'RESOURCE SLACK', 505, 330, { role: 'label', align: 'center', colour: PAPER });
 }
-function shotMerge(t, g) {   // M: sheet 03's merge, re-staged vertically: the cloud sinks under him, he slides down into Sam
+const sinkAt = t => { const d = dr(t, M.sink); return d < 0 ? 0 : [0.33, 0.33, 0.67, 0.67, 1, 1][Math.min(d, 5)]; };
+// the kit's sink drops the cloud 200 px (at s .8): held 130 of it back, so the thinning puffs stay above Sam's head and
+// his calendar (it still goes down 70 as it breaks up)
+const mergeCloudY = t => CLOUD.y + cloudDy(t) - 130 * sinkAt(t);
+// the last puffs fade as the pile falls off them, a step a drawing, gone as the last item lands
+const puffAlpha = t => t < M.leaveT(0) ? 1 : clamp(1 - (dr(t, M.leaveT(0)) + 1) / (REST.length + 2), 0, 1);
+function shotMerge(t, g) {   // M: sheet 03's merge, re-staged vertically (the same wide as E2, no cut)
+  // the cloud sinks and thins; Future Sam stands, leaves what is left of his pile on it, slides down into Sam (two
+  // outlines, one place), and is gone; then the pile falls off the last puffs into Sam's arms, one item a drawing
   room(g);
   wallCalendar(g, t);
-  const toSet = toSetOf(g), sinkD = dr(t, M.sink), sink = sinkD < 0 ? 0 : [0.33, 0.33, 0.67, 0.67, 1, 1][Math.min(sinkD, 5)] || 1;
+  const toSet = toSetOf(g), sink = sinkAt(t);
   const armsBase = info => { const hF = toSet(info.handF), hB = toSet(info.handB); return { x: (hF.x + hB.x) / 2 + 8, y: Math.max(hF.y, hB.y) + 8 }; };
-  const od = dr(t, M.overlap), kd = dr(t, M.stack0), carry = kd >= 0;
-  const samO = carry ? { pose: 'stack_catch_v2', t: fl12(t) - M.stack0 } : t >= M.overlap ? { pose: 'stack_catch_v2', drawing: 0 } : { pose: 'calendar_clear', drawing: 12 };
+  const od = dr(t, M.overlap), kd = dr(t, M.stack0);
+  const left = REST.filter((id, i) => t < M.leaveT(i) - 1e-6);            // still on the cloud (a suffix of REST)
+  let C = null;
+  if (t < M.just || puffAlpha(t) > 0) {
+    g.save(); g.globalAlpha = puffAlpha(t);
+    C = POPW.cloud(g, CLOUD.x, mergeCloudY(t), CLOUD.s, { t: fl12(t), sink, stand: sink === 0, saucer: sink === 0 });
+    g.restore();
+    if (sink === 0 && C.calendar) { const cb = C.calendar, k = cb.w / CAL.w; calPage(g, cb.x, cb.y + cb.h - CAL.h * k, k, { fill: BT.lavenderPale, blocks: NEXT_BLOCKS }); }
+  }
+  const samO = kd >= 0 ? { pose: 'stack_catch_v2', t: fl12(t) - M.stack0 } : t >= M.overlap ? { pose: 'stack_catch_v2', drawing: 0 } : { pose: 'calendar_clear', drawing: 12 };
   const sinfo = POPP.figure(g, 'sam', Object.assign({ x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow' }, samO));
   if (t < M.just) {
-    const C = POPW.cloud(g, CLOUD.x, CLOUD.y + cloudDy(t), CLOUD.s, { t: fl12(t), sink, stand: sink === 0, saucer: sink === 0 });
-    if (sink === 0 && C.calendar) { const cb = C.calendar, k = cb.w / CAL.w; calPage(g, cb.x, cb.y + cb.h - CAL.h * k, k, { fill: BT.lavenderPale, blocks: NEXT_BLOCKS }); }
-    const sd = dr(t, M.slide); let fi;
-    if (t < M.sink) fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'accept_s2', t: fl12(t) - B.lighter, aimF: C.saucer, follow: false });
+    const sd = dr(t, M.slide);
+    if (t < M.sink) POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'accept_s2', t: fl12(t) - B.lighter, aimF: C.saucer, follow: false });
     else if (sd < 0) {
       const f = Math.round((t - M.sink) * 24), d = f < 4 ? 0 : f < 8 ? 1 : 2;   // he rises as the cloud sinks
-      fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: d, expr: 'serene', follow: false });
+      POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: d, expr: 'serene', follow: false });
     } else if (od < 0) {
       const n = Math.max(4, Math.round((M.overlap - M.slide) * 12)), u = easeIn(clamp((sd + 1) / n, 0, 1));
-      fi = POPP.figure(g, 'futuresam', { x: lerp(C.seat.x, SAMX, u), y: lerp(C.seat.y, FLOOR, u), scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', follow: false });
-    } else fi = POPP.figure(g, 'futuresam', { x: SAMX, y: FLOOR, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', absent: true, absentColor: BT.lavenderDeep, follow: false });
-    if (!carry) {   // what is left of his pile: in his lap, then in his arms
-      const b = t < M.sink ? pileBase(C) : armsBase(fi);
-      pileLayout(b, REST, PILE_S).items.forEach(it => itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot }));
-    }
+      POPP.figure(g, 'futuresam', { x: lerp(C.seat.x, SAMX, u), y: lerp(C.seat.y, FLOOR, u), scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', follow: false });
+    } else POPP.figure(g, 'futuresam', { x: SAMX, y: FLOOR, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', absent: true, absentColor: BT.lavenderDeep, follow: false });
   }
-  if (carry) {   // it falls into Sam's arms, one item a drawing (the last on "you")
-    const base = armsBase(sinfo), n = clamp(kd + 1, 0, REST.length), lay = pileLayout(base, REST.slice(0, n), PILE_S);
-    lay.items.forEach((it, i) => {
-      if (i === n - 1 && dr(t, M.stack0 + i / 12) < 3) { const p = K.toss(t - (M.stack0 + i / 12) + 6 / 12, { from: { x: it.x, y: it.y - 300 }, to: it, n: 6, apex: 0, spin: 0, rot0: it.rot, rot: it.rot }); itemDraw(g, it.id, p.x, p.y, PILE_S, { rot: p.rot, sx: p.sx, sy: p.sy }); }
-      else itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot });
-    });
-  }
+  const draw = it => itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot });
+  if (C && left.length) pileLayout(pileBase(C), left, PILE_S).items.forEach(draw);   // on the cloud, where he sat
+  const arms = armsBase(sinfo), landed = REST.filter((id, i) => t >= M.landT(i) - 1e-6);
+  if (landed.length) pileLayout(arms, landed, PILE_S).items.forEach(draw);
+  REST.forEach((id, i) => {   // in the air
+    if (t < M.leaveT(i) - 1e-6 || t >= M.landT(i) - 1e-6) return;
+    const tl = M.leaveT(i), Cl = POPW.cloud(PROBE(), CLOUD.x, mergeCloudY(tl), CLOUD.s, { t: fl12(tl), sink: sinkAt(tl) });
+    const from = pileLayout(pileBase(Cl), REST.slice(i), PILE_S).items[0], to = pileLayout(arms, REST.slice(0, i + 1), PILE_S).items[i];
+    const p = K.toss(t - tl, { from, to, n: FALL_N, apex: 0, spin: 0, rot0: from.rot, rot: to.rot });
+    if (p) itemDraw(g, id, p.x, p.y, PILE_S, { rot: p.rot, sx: p.sx, sy: p.sy });
+  });
 }
 function shotP(t, g) {   // P: the floor pile, the phone on top: rings; face down; the book opens. Hard cut.
   withCam(g, cams().P, () => {
@@ -560,8 +584,8 @@ function buildCues() {
   C.cue('merge.sink', M.sink, 'foley', 'the cloud sinks and breaks into puffs (the descending-cloud cue again, softer and shorter)');
   C.cue('merge.slide', M.slide, 'sync', 'Future Sam slides down into Sam');
   C.cue('merge.overlap', M.overlap, 'sync', 'two outlines, one place');
-  C.cue('merge.just', M.just, 'sync', 'just Sam');
-  REST.forEach((k, i) => C.cue(`merge.item${i + 1}`, q12(M.stack0 + i / 12), 'foley', `item ${i + 1} of ${REST.length} lands in his arms` + (i === REST.length - 1 ? ' (the last, on "you")' : '')));
+  C.cue('merge.just', M.just, 'sync', 'just Sam (the pile still on the last puffs above him)');
+  REST.forEach((k, i) => C.cue(`merge.item${i + 1}`, M.landT(i), 'foley', `item ${i + 1} of ${REST.length} falls off the last puffs into his arms (${ITEM[k].kind})` + (i === 0 ? '; his knees give (stack_catch_v2 IMPACT)' : '') + (i === REST.length - 1 ? ' (the last, on "you")' : '')));
   C.cue('phone.ring', B.ring, 'foley', 'the phone rings, face up on the pile (a plain ring, no brand tone)');
   C.cue('phone.ringOff', B.ringOff, 'foley', 'he turns it over: the ring stops');
   C.cue('phone.down', B.down, 'foley', 'face down on the pile (a soft tap)');
