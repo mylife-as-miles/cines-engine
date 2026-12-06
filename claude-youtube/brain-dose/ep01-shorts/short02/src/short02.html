@@ -559,6 +559,8 @@ function buildCues() {
   for (const s of SHOTS) if (s.t0 > 0 && s.cut !== false) C.cut(s.id, s.t0, s.what);
   C.cut('end', END - 1 / 24, 'the last frame: hard cut (no fade)');
   C.cue('amb.birds', 0, 'amb', 'soft birdsong in (the cloud scenes: A, A2, W1, W2, E); it can dip under the board and the close-ups');
+  // the opening sip: sip_loop runs from frame 0; its drawing 2 (the cup at his lip) is the first sip
+  C.cue('sip', S02.frameOfDrawing('sip_loop', 2) / 24, 'foley', 'Future Sam\'s opening sip: the cup touches his lip (sip_loop drawing 2), a quiet sip');
   C.cue('paper.land', B.paper, 'foley', 'the paperwork lands beside his cup (a soft paper slap)');
   C.cue('look.eye', B.eye, 'sync', 'Future Sam: the eye slides to camera');
   C.cue('look.head', B.head, 'sync', 'Future Sam: the head to camera on "it\'s you"; held 1.5 s (the only look to camera)');
