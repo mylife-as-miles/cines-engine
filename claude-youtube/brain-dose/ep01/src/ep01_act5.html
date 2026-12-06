@@ -376,6 +376,9 @@ function buildCues() {
   C.cue('lid.fall', B.fall, 'foley', 'the lid drops on its own (quiet, matter-of-fact)');
   C.cue('lid.snap', B.snap, 'foley', 'soft lid snap (rhymes with the 00:48 snap), lands as "counted" ends');
   C.cue('tuesday.look', B.look, 'sync', 'Sam looks at the box; a breath in; he decides');
+  { const h0 = q12(B.look + 20 / 24);   // the decide hold's two beats (decideMod), on 2s
+    C.cue('decide.breath', q12(h0 + DECIDE[0][0] / 12), 'sync', 'he decides: a small breath out, the shoulders settle (a soft exhale if anything)');
+    C.cue('decide.nod', q12(h0 + DECIDE[1][0] / 12), 'sync', 'he decides: a small nod to himself (no sound needed)'); }
   C.cue('tuesday.steps', q12(B.T4 + 8 / 24), 'foley', 'sock step 1 of 2 (the near foot)');
   C.cue('tuesday.step2', q12(B.T4 + 16 / 24), 'foley', 'sock step 2 of 2 (the far foot)');
   C.cue('lid.hand', B.reach, 'foley', 'his hand on the shut lid (a soft touch on cardboard)');
