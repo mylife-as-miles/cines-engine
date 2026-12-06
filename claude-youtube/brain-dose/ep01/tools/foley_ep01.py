@@ -4,6 +4,7 @@
     /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py cand [names]   -> audio/gen/cand_<name>__<variant>.wav
     /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py rank [names]   -> audio/gen/rank.json
     /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py final [names]  -> audio/sfx/<name>.flac, audio/sfx/plan.json
+    (the word 'episode' in place of names means every Ep01 sound: EP_LIB / EP_FINAL)
     /home/user/leonxlnx/earshot/.venv/bin/python tools/foley_ep01.py notes          -> audio/sfx/pluck_<note>.flac (section 6's spiral)
 
 Every candidate is an earshot design (`earshot sounds`: procedural, or learned from CC0 recordings; no network, no paid
@@ -470,6 +471,7 @@ EP_FINAL = {
     'dinner_room': ('dinner_room', 'rt3', 'the dinners\' small room (82 %, z +2.6)'),
     'cafe': ('cafe', 'busy2', 'the café (89 %, z +5.0): a quiet murmur, cups; nothing in it says France'),
     'street': ('street', 'street1', 'the street (89 %, z +3.2)'),
+    'glint': ('glint', 'glint1', 'the bottle\'s and the cushion\'s glint (100 %, z +3.9)'),
 }
 # the spiral's plucked notes (section 6), earshot's pizzicato note design at each pitch; not ranked
 NOTES = ['G3', 'C4', 'D4', 'Eb4', 'F4', 'G4', 'Ab4', 'Bb4', 'C5', 'D5']
@@ -592,5 +594,6 @@ def final(names):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]; names = sys.argv[2:] or (list(FINAL) if cmd == 'final' else list(LIB))
+    if names == ['episode']: names = list(EP_FINAL)
     if cmd == 'notes': notes()
     else: {'cand': cand, 'rank': rank, 'final': final}[cmd](names)

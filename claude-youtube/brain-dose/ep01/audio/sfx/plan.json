@@ -388,5 +388,1152 @@
   "dur_s": 0.2,
   "peak_s": 0.013,
   "bed": false
+ },
+ "cork_squeak": {
+  "file": "audio/sfx/cork_squeak.flac",
+  "variant": "cork_squeak/words2",
+  "made_by": {
+   "want": "a cork twisted in the neck of a wine bottle, a small rubbery squeak",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a cork twisted in the neck of a wine bottle, a small rubbery squeak",
+  "earshot": "100 %, z +3.5 against a mouse squeaking, a door creaking, a bird chirping, a rubber duck squeaked",
+  "why": "the cork squeaks on \"borrow\" (100 %, z +3.5)",
+  "dur_s": 0.592,
+  "peak_s": 0.284,
+  "bed": false
+ },
+ "cork_pop": {
+  "file": "audio/sfx/cork_pop.flac",
+  "variant": "cork_pop/bottle1",
+  "made_by": {
+   "sound": "cork/bottle",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a wine cork pulled out of a bottle, a soft hollow pop",
+  "earshot": "92 %, z +3.7 against a gunshot, a balloon popping, a champagne cork flying, a drum hit",
+  "why": "a wine cork out (92 %, z +3.7), not a champagne cork",
+  "dur_s": 0.679,
+  "peak_s": 0.338,
+  "bed": false
+ },
+ "pour": {
+  "file": "audio/sfx/pour.flac",
+  "variant": "pour/drink2",
+  "made_by": {
+   "sound": "drink/pour",
+   "seed": 2,
+   "dur": 1.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "red wine poured into a glass, a short gentle glug",
+  "earshot": "100 %, z +4.7 against a toilet flushing, rain falling, a tap running, a kettle boiling",
+  "why": "wine into a glass (100 %, z +4.7)",
+  "dur_s": 1.639,
+  "peak_s": 0.791,
+  "bed": false
+ },
+ "bottle_hop": {
+  "file": "audio/sfx/bottle_hop.flac",
+  "variant": "bottle_hop/set2",
+  "made_by": {
+   "sound": "glass/set",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a glass bottle hopping onto a wooden table, a small glassy knock",
+  "earshot": "98 %, z +3.5 against a door knock, a drum hit, a bell ringing, a coin dropped",
+  "why": "the bottle hops onto the side table (98 %, z +3.5)",
+  "dur_s": 0.326,
+  "peak_s": 0.012,
+  "bed": false
+ },
+ "bottle_hop_2": {
+  "file": "audio/sfx/bottle_hop_2.flac",
+  "variant": "bottle_hop/set1",
+  "made_by": {
+   "sound": "glass/set",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a glass bottle hopping onto a wooden table, a small glassy knock",
+  "earshot": "98 %, z +3.2 against a door knock, a drum hit, a bell ringing, a coin dropped",
+  "why": "the hop back: another take (98 %, z +3.2)",
+  "dur_s": 0.346,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "clink_1": {
+  "file": "audio/sfx/clink_1.flac",
+  "variant": "clink/clink2",
+  "made_by": {
+   "sound": "glass/clink",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "two wine glasses clinking in a toast, one bright short ring",
+  "earshot": "100 %, z +5.6 against a bell ringing, a coin dropped, keys jingling, a glass breaking",
+  "why": "the friend's toast toward us (100 %, z +5.6)",
+  "dur_s": 0.842,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "clink_2": {
+  "file": "audio/sfx/clink_2.flac",
+  "variant": "clink/clink1",
+  "made_by": {
+   "sound": "glass/clink",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "two wine glasses clinking in a toast, one bright short ring",
+  "earshot": "100 %, z +5.2 against a bell ringing, a coin dropped, keys jingling, a glass breaking",
+  "why": "the second toast: another take (100 %, z +5.2)",
+  "dur_s": 0.762,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "chair": {
+  "file": "audio/sfx/chair.flac",
+  "variant": "chair/panel3",
+  "made_by": {
+   "sound": "slide/panel",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a wooden chair pulled out from a dinner table, a short scrape on the floor",
+  "earshot": "100 %, z +3.4 against a door creaking, a car skidding, a cello note, a pig squealing",
+  "why": "the friend slides into the chair (100 %, z +3.4); the drawer design is a drawer",
+  "dur_s": 0.512,
+  "peak_s": 0.124,
+  "bed": false
+ },
+ "fork_tap": {
+  "file": "audio/sfx/fork_tap.flac",
+  "variant": "fork_tap/tick1",
+  "made_by": {
+   "sound": "tick/glass",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a fork tapping a dinner plate, a small ceramic tink",
+  "earshot": "97 %, z +3.5 against a bell ringing, a coin dropped, a glass breaking, a keyboard key",
+  "why": "a fork on a plate (97 %, z +3.5); the cutlery designs read as coins",
+  "dur_s": 0.694,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "pea": {
+  "file": "audio/sfx/pea.flac",
+  "variant": "pea/words2",
+  "made_by": {
+   "want": "a fork nudging a pea across a china plate, a tiny scrape",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a fork nudging a pea across a plate, a tiny scrape",
+  "earshot": "94 %, z +2.2 against a mouse squeaking, a door creaking, paper tearing, a record scratch",
+  "why": "the pea nudged across the plate (94 %, z +2.2)",
+  "dur_s": 0.386,
+  "peak_s": 0.01,
+  "bed": false
+ },
+ "cushion": {
+  "file": "audio/sfx/cushion.flac",
+  "variant": "cushion/sofa1",
+  "made_by": {
+   "sound": "sofa/sit",
+   "seed": 1,
+   "size": -0.5
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a velvet cushion plumping up, a soft muffled fabric puff",
+  "earshot": "99 %, z +3.3 against a gust of wind, a drum hit, a door closing, a balloon popping",
+  "why": "the velvet cushion plumps (99 %, z +3.3)",
+  "dur_s": 2.961,
+  "peak_s": 2.01,
+  "bed": false
+ },
+ "cushion_slide": {
+  "file": "audio/sfx/cushion_slide.flac",
+  "variant": "cushion_slide/words1",
+  "made_by": {
+   "want": "a velvet cushion sliding across a table, a soft fabric slide",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a velvet cushion sliding under a bottle, a soft fabric slide",
+  "earshot": "56 %, z +1.7 against wind blowing, a car passing, paper tearing, a whip crack",
+  "why": "the cushion slides under the bottle (56 %, z +1.7; the rest read as a whip or tearing): kept small",
+  "dur_s": 1.12,
+  "peak_s": 0.285,
+  "bed": false
+ },
+ "drill": {
+  "file": "audio/sfx/drill.flac",
+  "variant": "drill/drill1",
+  "made_by": {
+   "sound": "drill/electric",
+   "seed": 1,
+   "dur": 0.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small cordless drill rattling for a moment",
+  "earshot": "92 %, z +5.2 against a dentist drill, a motorbike, a bee buzzing, a lawn mower",
+  "why": "a cordless drill, short (92 %, z +5.2); its attack cuts E1 dead",
+  "dur_s": 2.425,
+  "peak_s": 0.148,
+  "bed": false
+ },
+ "hammer": {
+  "file": "audio/sfx/hammer.flac",
+  "variant": "hammer/nail2",
+  "made_by": {
+   "sound": "hammer/nail",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a hammer knocking on a wooden scaffold",
+  "earshot": "99 %, z +3.3 against a door knock, a gunshot, a drum hit, a clock ticking",
+  "why": "the hammer on the scaffold (99 %, z +3.3)",
+  "dur_s": 2.126,
+  "peak_s": 1.116,
+  "bed": false
+ },
+ "thunk": {
+  "file": "audio/sfx/thunk.flac",
+  "variant": "thunk/wood1",
+  "made_by": {
+   "sound": "land/wood",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a heavy stone block set down on a stone floor, a dull thunk",
+  "earshot": "68 %, z +3.6 against a door slamming, a drum hit, an explosion, a car crash",
+  "why": "the pediment set down (68 %, z +3.6; a third hear a drum)",
+  "dur_s": 0.59,
+  "peak_s": 0.029,
+  "bed": false
+ },
+ "flutter": {
+  "file": "audio/sfx/flutter.flac",
+  "variant": "flutter/card4",
+  "made_by": {
+   "sound": "paper/card",
+   "seed": 4
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a tiny paper invitation fluttering down onto a desk",
+  "earshot": "96 %, z +1.4 against a bird flapping its wings, wind blowing, a moth, paper tearing",
+  "why": "the tiny invitation flutters in (96 %, z +1.4)",
+  "dur_s": 0.385,
+  "peak_s": 0.136,
+  "bed": false
+ },
+ "stamp": {
+  "file": "audio/sfx/stamp.flac",
+  "variant": "stamp/press3",
+  "made_by": {
+   "sound": "stamp/press",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a rubber stamp pressed down hard on paper, a firm muffled thump",
+  "earshot": "43 %, z +3.6 against a door knock, a drum hit, a gunshot, a stapler",
+  "why": "NOT TODAY: a rubber stamp (z +3.6; every stamp also reads half as a drum hit, as a thump does)",
+  "dur_s": 0.375,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "stamp_2": {
+  "file": "audio/sfx/stamp_2.flac",
+  "variant": "stamp/press2",
+  "made_by": {
+   "sound": "stamp/press",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a rubber stamp pressed down hard on paper, a firm muffled thump",
+  "earshot": "44 %, z +3.1 against a door knock, a drum hit, a gunshot, a stapler",
+  "why": "the vouchers' stamps: another take (z +3.1)",
+  "dur_s": 0.325,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "trolley": {
+  "file": "audio/sfx/trolley.flac",
+  "variant": "trolley/chair1",
+  "made_by": {
+   "sound": "office_chair/roll",
+   "seed": 1,
+   "dur": 1.3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small cake trolley rolling across a stone floor, rattling little wheels",
+  "earshot": "100 %, z +4.4 against a skateboard, a train passing, a car driving past, a shopping cart crash",
+  "why": "the cake trolley's little wheels (100 %, z +4.4)",
+  "dur_s": 4.352,
+  "peak_s": 2.928,
+  "bed": false
+ },
+ "bump": {
+  "file": "audio/sfx/bump.flac",
+  "variant": "bump/rattle1",
+  "made_by": {
+   "sound": "chain/rattle",
+   "seed": 1,
+   "size": -0.8
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small trolley bumping to a stop, a light rattle and knock",
+  "earshot": "77 %, z +1.6 against a door knock, a car crash, a drum hit, a gunshot",
+  "why": "the trolley bumps to a stop (77 %, z +1.6)",
+  "dur_s": 1.331,
+  "peak_s": 0.209,
+  "bed": false
+ },
+ "dome_whoosh": {
+  "file": "audio/sfx/dome_whoosh.flac",
+  "variant": "dome_whoosh/swin3",
+  "made_by": {
+   "sound": "swoosh/in",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a glass dome lowered from above, a soft airy whoosh",
+  "earshot": "51 %, z +2.2 against wind blowing, a jet plane, a sword swing, a car passing",
+  "why": "the dome lowered (51 %, z +2.2; half read as a sword swing): kept low",
+  "dur_s": 0.316,
+  "peak_s": 0.085,
+  "bed": false
+ },
+ "dome": {
+  "file": "audio/sfx/dome.flac",
+  "variant": "dome/set3",
+  "made_by": {
+   "sound": "glass/set",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a glass cake dome set down over a plate, a delicate glass clink",
+  "earshot": "51 %, z +2.6 against a bell ringing, a glass breaking, a coin dropped, keys jingling",
+  "why": "the glass dome set down (51 %, z +2.6)",
+  "dur_s": 0.342,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "icing": {
+  "file": "audio/sfx/icing.flac",
+  "variant": "icing/mud1",
+  "made_by": {
+   "sound": "step/mud",
+   "seed": 1,
+   "size": -0.9
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "soft cake icing sagging, a tiny wet squelch",
+  "earshot": "0 %, z +1.6 against a fart, a footstep in mud, a splash, a kiss",
+  "why": "the icing sags: a small squelch (heard as a step in mud, z +1.6; no design read as icing): texture level",
+  "dur_s": 0.512,
+  "peak_s": 0.032,
+  "bed": false
+ },
+ "paper_slide": {
+  "file": "audio/sfx/paper_slide.flac",
+  "variant": "paper_slide/card5",
+  "made_by": {
+   "sound": "paper/card",
+   "seed": 5
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "paper cards sliding on a table, a short paper slide",
+  "earshot": "99 %, z +2.7 against a sword swing, paper tearing, a gust of wind, a drawer opening",
+  "why": "paper cards sliding (99 %, z +2.7)",
+  "dur_s": 0.404,
+  "peak_s": 0.149,
+  "bed": false
+ },
+ "bubble": {
+  "file": "audio/sfx/bubble.flac",
+  "variant": "bubble/bubble2",
+  "made_by": {
+   "sound": "pop/bubble",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a thought bubble popping into view, a soft round pop",
+  "earshot": "37 %, z +3.3 against a gunshot, a balloon bursting, a drum hit, a cork popping",
+  "why": "the thought bubble pops up (z +3.3; reads as a cork as much as a bubble)",
+  "dur_s": 0.318,
+  "peak_s": 0.009,
+  "bed": false
+ },
+ "bell_1": {
+  "file": "audio/sfx/bell_1.flac",
+  "variant": "bell/desk2",
+  "made_by": {
+   "sound": "bell/desk",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small bell on a caf\u00e9 counter, one bright ding",
+  "earshot": "100 %, z +4.4 against a phone ringing, a church bell, a glass breaking, a microwave beep",
+  "why": "the caf\u00e9 bell (100 %, z +4.4): one bright ding",
+  "dur_s": 2.358,
+  "peak_s": 0.023,
+  "bed": false
+ },
+ "bell_2": {
+  "file": "audio/sfx/bell_2.flac",
+  "variant": "bell/desk1",
+  "made_by": {
+   "sound": "bell/desk",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small bell on a caf\u00e9 counter, one bright ding",
+  "earshot": "100 %, z +4.0 against a phone ringing, a church bell, a glass breaking, a microwave beep",
+  "why": "the caf\u00e9 bell, another take (100 %, z +4.0)",
+  "dur_s": 2.447,
+  "peak_s": 0.009,
+  "bed": false
+ },
+ "bell_shop": {
+  "file": "audio/sfx/bell_shop.flac",
+  "variant": "bell/shop1",
+  "made_by": {
+   "sound": "bell/shop",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small bell on a caf\u00e9 counter, one bright ding",
+  "earshot": "100 %, z +3.9 against a phone ringing, a church bell, a glass breaking, a microwave beep",
+  "why": "the caf\u00e9 bell rung (100 %, z +3.9): it becomes the phone",
+  "dur_s": 1.665,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "cal_pop": {
+  "file": "audio/sfx/cal_pop.flac",
+  "variant": "cal_pop/words1",
+  "made_by": {
+   "want": "a small paper block popping onto a paper calendar, a small papery pop",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper block popping onto a calendar, a small papery pop",
+  "earshot": "98 %, z +2.0 against a gunshot, a balloon popping, a drum hit, a cork popping",
+  "why": "a block pops onto the calendar (98 %, z +2.0); also the panel's thought puffs",
+  "dur_s": 0.397,
+  "peak_s": 0.121,
+  "bed": false
+ },
+ "tick_1": {
+  "file": "audio/sfx/tick_1.flac",
+  "variant": "tick/soft1",
+  "made_by": {
+   "sound": "tick/soft",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small paper block ticking into place, a tiny dry tick",
+  "earshot": "100 %, z +3.3 against a clock ticking, a keyboard key, a drum hit, a door knock",
+  "why": "a paper block ticks into place (100 %, z +3.3)",
+  "dur_s": 0.042,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "tick_2": {
+  "file": "audio/sfx/tick_2.flac",
+  "variant": "tick/wood3",
+  "made_by": {
+   "sound": "tick/wood",
+   "seed": 3,
+   "size": -0.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small paper block ticking into place, a tiny dry tick",
+  "earshot": "100 %, z +3.2 against a clock ticking, a keyboard key, a drum hit, a door knock",
+  "why": "another tick, so runs alternate (100 %, z +3.2)",
+  "dur_s": 0.138,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "shudder": {
+  "file": "audio/sfx/shudder.flac",
+  "variant": "shudder/crumple1",
+  "made_by": {
+   "sound": "paper/crumple",
+   "seed": 1,
+   "size": -0.7
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper block shuddering, a quick papery rattle",
+  "earshot": "90 %, z +3.0 against a snake rattle, a drum roll, teeth chattering, a door knock",
+  "why": "the caf\u00e9 block shudders (90 %, z +3.0)",
+  "dur_s": 0.786,
+  "peak_s": 0.59,
+  "bed": false
+ },
+ "scrape": {
+  "file": "audio/sfx/scrape.flac",
+  "variant": "scrape/panel2",
+  "made_by": {
+   "sound": "slide/panel",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper block shoved along a floor, a short scrape",
+  "earshot": "98 %, z +3.8 against a car skidding, a door creaking, paper tearing, a sword swing",
+  "why": "the block shoved to the next Saturday (98 %, z +3.8)",
+  "dur_s": 0.527,
+  "peak_s": 0.097,
+  "bed": false
+ },
+ "tumble": {
+  "file": "audio/sfx/tumble.flac",
+  "variant": "tumble/words1",
+  "made_by": {
+   "want": "a small paper block tipping off an edge and dropping away, a little falling whoosh",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper block tipping off an edge and dropping, a little falling whoosh",
+  "earshot": "100 %, z +3.1 against a bomb falling, a gust of wind, a drum hit, a person falling",
+  "why": "the block tips off the end (100 %, z +3.1)",
+  "dur_s": 1.353,
+  "peak_s": 0.263,
+  "bed": false
+ },
+ "flip": {
+  "file": "audio/sfx/flip.flac",
+  "variant": "flip/turn1",
+  "made_by": {
+   "sound": "page/turn",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a big calendar page flipping over, a crisp paper flip",
+  "earshot": "97 %, z +3.8 against a sword swing, a gust of wind, a book slammed shut, paper tearing",
+  "why": "the chart flips like a calendar page (97 %, z +3.8)",
+  "dur_s": 0.95,
+  "peak_s": 0.401,
+  "bed": false
+ },
+ "whoosh_soft": {
+  "file": "audio/sfx/whoosh_soft.flac",
+  "variant": "whoosh_soft/soft3",
+  "made_by": {
+   "sound": "whoosh/soft",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a picture sliding away, a soft short whoosh",
+  "earshot": "90 %, z +3.2 against wind blowing, a jet plane, a sword swing, a car passing",
+  "why": "a picture slides away (90 %, z +3.2)",
+  "dur_s": 0.386,
+  "peak_s": 0.231,
+  "bed": false
+ },
+ "buzz": {
+  "file": "audio/sfx/buzz.flac",
+  "variant": "buzz/vib1",
+  "made_by": {
+   "sound": "phone/vibrate",
+   "seed": 1,
+   "dur": 0.4
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a phone vibrating on a table, a short buzz",
+  "earshot": "100 %, z +6.1 against a bee buzzing, an electric razor, a fly, a doorbell",
+  "why": "the phone buzzes (100 %, z +6.1)",
+  "dur_s": 1.104,
+  "peak_s": 0.205,
+  "bed": false
+ },
+ "laundry": {
+  "file": "audio/sfx/laundry.flac",
+  "variant": "laundry/sofa2",
+  "made_by": {
+   "sound": "sofa/sit",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a heap of laundry dropped on the floor, a soft fabric flump",
+  "earshot": "94 %, z +4.2 against a drum hit, a door closing, a body falling, a gust of wind",
+  "why": "the laundry heap lands (94 %, z +4.2)",
+  "dur_s": 3.55,
+  "peak_s": 2.411,
+  "bed": false
+ },
+ "groceries": {
+  "file": "audio/sfx/groceries.flac",
+  "variant": "groceries/crisp1",
+  "made_by": {
+   "sound": "crisp_packet/rustle",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "paper grocery bags set down, a crinkly paper crunch",
+  "earshot": "87 %, z +4.3 against a fire crackling, rain falling, paper tearing, footsteps in leaves",
+  "why": "the grocery bags (87 %, z +4.3)",
+  "dur_s": 3.89,
+  "peak_s": 2.392,
+  "bed": false
+ },
+ "slap_1": {
+  "file": "audio/sfx/slap_1.flac",
+  "variant": "slap/words1",
+  "made_by": {
+   "want": "an envelope slapped onto a pile of mail, a flat paper slap",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "an envelope slapped onto a pile of mail, a flat paper slap",
+  "earshot": "100 %, z +2.9 against a slap in the face, a gunshot, a door slamming, a drum hit",
+  "why": "an envelope slapped on the pile (100 %, z +2.9)",
+  "dur_s": 2.221,
+  "peak_s": 1.022,
+  "bed": false
+ },
+ "slap_2": {
+  "file": "audio/sfx/slap_2.flac",
+  "variant": "slap/card7",
+  "made_by": {
+   "sound": "paper/card",
+   "seed": 7
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "an envelope slapped onto a pile of mail, a flat paper slap",
+  "earshot": "99 %, z +2.3 against a slap in the face, a gunshot, a door slamming, a drum hit",
+  "why": "another envelope (99 %, z +2.3)",
+  "dur_s": 0.394,
+  "peak_s": 0.15,
+  "bed": false
+ },
+ "slap_3": {
+  "file": "audio/sfx/slap_3.flac",
+  "variant": "slap/place1",
+  "made_by": {
+   "sound": "book/place",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "an envelope slapped onto a pile of mail, a flat paper slap",
+  "earshot": "97 %, z +2.5 against a slap in the face, a gunshot, a door slamming, a drum hit",
+  "why": "another, duller (97 %, z +2.5); also the stack falling into his arms (every soft-thud design read as a punch)",
+  "dur_s": 0.319,
+  "peak_s": 0.061,
+  "bed": false
+ },
+ "plate_tick": {
+  "file": "audio/sfx/plate_tick.flac",
+  "variant": "plate_tick/set2",
+  "made_by": {
+   "sound": "plate/set",
+   "seed": 2,
+   "size": -0.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small plate set down, a light ceramic tick",
+  "earshot": "99 %, z +4.2 against a bell ringing, a glass breaking, a coin dropped, a keyboard key",
+  "why": "the empty plate (99 %, z +4.2)",
+  "dur_s": 0.559,
+  "peak_s": 0.17,
+  "bed": false
+ },
+ "pen": {
+  "file": "audio/sfx/pen.flac",
+  "variant": "pen/write2",
+  "made_by": {
+   "sound": "pencil/write",
+   "seed": 2,
+   "dur": 1.25
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a pen signing a card, a soft scratchy scribble",
+  "earshot": "100 %, z +5.5 against a mouse scratching, a saw cutting, a zipper, paper tearing",
+  "why": "Future Sam signs (100 %, z +5.5)",
+  "dur_s": 1.17,
+  "peak_s": 0.637,
+  "bed": false
+ },
+ "sip": {
+  "file": "audio/sfx/sip.flac",
+  "variant": "sip/words2",
+  "made_by": {
+   "want": "a small polite sip of hot tea from a china cup",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small sip of hot tea from a cup",
+  "earshot": "93 %, z +2.2 against a kiss, a straw slurping, a sneeze, water dripping",
+  "why": "a sip of tea (93 %, z +2.2)",
+  "dur_s": 0.28,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "pat": {
+  "file": "audio/sfx/pat.flac",
+  "variant": "pat/words1",
+  "made_by": {
+   "want": "a small paper card dropped into a lap, a soft pat",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small paper card dropped into a lap, a soft pat",
+  "earshot": "74 %, z +1.0 against a drum hit, a door knock, a slap, a heartbeat",
+  "why": "into his lap (74 %, z +1.0)",
+  "dur_s": 0.376,
+  "peak_s": 0.142,
+  "bed": false
+ },
+ "tea_pour": {
+  "file": "audio/sfx/tea_pour.flac",
+  "variant": "tea_pour/drink3",
+  "made_by": {
+   "sound": "drink/pour",
+   "seed": 3,
+   "dur": 1.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "tea poured from a teapot into a cup, a gentle trickle",
+  "earshot": "100 %, z +5.0 against a toilet flushing, rain falling, a tap running, a kettle boiling",
+  "why": "the tea pour (100 %, z +5.0)",
+  "dur_s": 2.985,
+  "peak_s": 1.643,
+  "bed": false
+ },
+ "teacup": {
+  "file": "audio/sfx/teacup.flac",
+  "variant": "teacup/words1",
+  "made_by": {
+   "want": "a china teacup set back on its saucer, one small clink",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a china teacup set back on its saucer, one small clink",
+  "earshot": "99 %, z +4.8 against a bell ringing, a glass breaking, a coin dropped, keys jingling",
+  "why": "ONE teacup clink (99 %, z +4.8)",
+  "dur_s": 0.291,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "swing_page": {
+  "file": "audio/sfx/swing_page.flac",
+  "variant": "swing_page/rise1",
+  "made_by": {
+   "sound": "rise/air",
+   "seed": 1,
+   "dur": 1.4
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a big page swinging at you, an accelerating papery whoosh",
+  "earshot": "100 %, z +2.6 against an aeroplane passing, thunder, a car passing, a gust of wind",
+  "why": "the NEXT MONTH page swings at the lens, accelerating (100 %, z +2.6)",
+  "dur_s": 1.378,
+  "peak_s": 1.241,
+  "bed": false
+ },
+ "deflate": {
+  "file": "audio/sfx/deflate.flac",
+  "variant": "deflate/puff3",
+  "made_by": {
+   "sound": "blow/puff",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a soft cloud sinking and breaking into puffs, a gentle airy deflating sigh",
+  "earshot": "36 %, z +1.4 against a balloon popping, a person sighing, wind blowing, a tyre hissing",
+  "why": "the cloud sinks into puffs (36 %, z +1.4; half read as a hissing tyre): texture level",
+  "dur_s": 0.556,
+  "peak_s": 0.194,
+  "bed": false
+ },
+ "lid_open": {
+  "file": "audio/sfx/lid_open.flac",
+  "variant": "lid_open/crisp2",
+  "made_by": {
+   "sound": "crisp_packet/rustle",
+   "seed": 2,
+   "size": -0.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a shoebox lid lifted off, cardboard and a tissue paper rustle",
+  "earshot": "0 %, z +2.7 against a door opening, paper tearing, a crisp packet, a fire crackling",
+  "why": "the tissue under the lid (z +2.7; reads as a crisp packet, which tissue paper is close to)",
+  "dur_s": 3.144,
+  "peak_s": 1.932,
+  "bed": false
+ },
+ "tissue": {
+  "file": "audio/sfx/tissue.flac",
+  "variant": "tissue/crumple3",
+  "made_by": {
+   "sound": "paper/crumple",
+   "seed": 3,
+   "size": -0.9
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "hands closing on shoes wrapped in tissue paper, a soft crinkle and leather",
+  "earshot": "5 %, z +1.8 against a fire crackling, rain falling, a crisp packet, paper tearing",
+  "why": "the hand on the wrapped pair (z +1.8; reads as a crisp packet): small",
+  "dur_s": 0.798,
+  "peak_s": 0.664,
+  "bed": false
+ },
+ "creak": {
+  "file": "audio/sfx/creak.flac",
+  "variant": "creak/sofa3",
+  "made_by": {
+   "sound": "sofa/sit",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a wooden bench creaking as someone sits, a short soft creak",
+  "earshot": "98 %, z +1.6 against a door creaking, a ship creaking, a cat meowing, a violin note",
+  "why": "the bench as he sits and stands (98 %, z +1.6)",
+  "dur_s": 3.532,
+  "peak_s": 2.394,
+  "bed": false
+ },
+ "lace_1": {
+  "file": "audio/sfx/lace_1.flac",
+  "variant": "lace/words2",
+  "made_by": {
+   "want": "a shoelace pulled through the eyelets of a leather shoe, a short zippy friction",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a shoelace pulled through eyelets, a short zippy friction",
+  "earshot": "100 %, z +3.4 against a zipper, a sword swing, a whip crack, a violin note",
+  "why": "a lace pulled through (100 %, z +3.4)",
+  "dur_s": 0.388,
+  "peak_s": 0.14,
+  "bed": false
+ },
+ "lace_2": {
+  "file": "audio/sfx/lace_2.flac",
+  "variant": "lace/words1",
+  "made_by": {
+   "want": "a shoelace pulled through the eyelets of a leather shoe, a short zippy friction",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a shoelace pulled through eyelets, a short zippy friction",
+  "earshot": "100 %, z +3.3 against a zipper, a sword swing, a whip crack, a violin note",
+  "why": "another pull (100 %, z +3.3)",
+  "dur_s": 0.349,
+  "peak_s": 0.111,
+  "bed": false
+ },
+ "bow": {
+  "file": "audio/sfx/bow.flac",
+  "variant": "bow/snap3",
+  "made_by": {
+   "sound": "clip/snap",
+   "seed": 3,
+   "size": -0.8
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a shoelace bow pulled tight, a quick soft tug of cord",
+  "earshot": "100 %, z +2.5 against a whip crack, a gunshot, a slap, a guitar string",
+  "why": "the bow pulled tight (100 %, z +2.5)",
+  "dur_s": 0.928,
+  "peak_s": 0.254,
+  "bed": false
+ },
+ "step_shoe": {
+  "file": "audio/sfx/step_shoe.flac",
+  "variant": "step_shoe/board3",
+  "made_by": {
+   "sound": "step/floorboard",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a footstep in leather shoes on a wooden floor",
+  "earshot": "83 %, z +2.2 against a door knock, a drum hit, a clock ticking, high heels",
+  "why": "a step in shoes on the bedroom floor (83 %, z +2.2)",
+  "dur_s": 0.716,
+  "peak_s": 0.103,
+  "bed": false
+ },
+ "street_step_1": {
+  "file": "audio/sfx/street_step_1.flac",
+  "variant": "street_step/concrete2",
+  "made_by": {
+   "sound": "step/concrete",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a footstep in leather shoes on a city pavement",
+  "earshot": "91 %, z +2.8 against a door knock, a drum hit, a clock ticking, high heels",
+  "why": "the yellow shoes on the pavement (91 %, z +2.8)",
+  "dur_s": 0.852,
+  "peak_s": 0.153,
+  "bed": false
+ },
+ "street_step_2": {
+  "file": "audio/sfx/street_step_2.flac",
+  "variant": "street_step/concrete3",
+  "made_by": {
+   "sound": "step/concrete",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a footstep in leather shoes on a city pavement",
+  "earshot": "23 %, z +3.2 against a door knock, a drum hit, a clock ticking, high heels",
+  "why": "the other foot (z +3.2)",
+  "dur_s": 0.419,
+  "peak_s": 0.017,
+  "bed": false
+ },
+ "scuff": {
+  "file": "audio/sfx/scuff.flac",
+  "variant": "scuff/words1",
+  "made_by": {
+   "want": "a shoe toe catching the lip of a paving stone, a tiny scuff",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a shoe toe catching the lip of a paving stone, a tiny scuff",
+  "earshot": "67 %, z +0.7 against a car skidding, a match struck, paper tearing, a sword swing",
+  "why": "the toe catches the paving lip (67 %, z +0.7)",
+  "dur_s": 0.426,
+  "peak_s": 0.007,
+  "bed": false
+ },
+ "hat": {
+  "file": "audio/sfx/hat.flac",
+  "variant": "hat/rustle6",
+  "made_by": {
+   "sound": "cloth/rustle",
+   "seed": 6,
+   "size": -0.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a guard straightening his peaked cap, a cloth rustle and a small click",
+  "earshot": "60 %, z +1.1 against a gunshot, a door knock, a whip crack, paper tearing",
+  "why": "the guard fixes his hat (60 %, z +1.1)",
+  "dur_s": 0.658,
+  "peak_s": 0.263,
+  "bed": false
+ },
+ "dinner_room": {
+  "file": "audio/sfx/dinner_room.flac",
+  "variant": "dinner_room/rt3",
+  "made_by": {
+   "sound": "room_tone/quiet",
+   "seed": 3,
+   "dur": 20,
+   "size": -0.3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "the quiet room tone of a small dining room in the evening",
+  "earshot": "82 %, z +2.6 against a large empty hall, wind blowing outdoors, an electrical hum, a crowd murmuring",
+  "why": "the dinners' small room (82 %, z +2.6)",
+  "dur_s": 20.0,
+  "peak_s": 12.602,
+  "bed": true
+ },
+ "cafe": {
+  "file": "audio/sfx/cafe.flac",
+  "variant": "cafe/busy2",
+  "made_by": {
+   "sound": "cafe/busy",
+   "seed": 2,
+   "dur": 20,
+   "energy": -0.5
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a quiet neighbourhood caf\u00e9: a soft murmur of a few people, cups and saucers, a coffee machine far off",
+  "earshot": "89 %, z +5.0 against a busy train station, a loud bar, rain falling, a crowd cheering",
+  "why": "the caf\u00e9 (89 %, z +5.0): a quiet murmur, cups; nothing in it says France",
+  "dur_s": 20.0,
+  "peak_s": 12.15,
+  "bed": true
+ },
+ "street": {
+  "file": "audio/sfx/street.flac",
+  "variant": "street/street1",
+  "made_by": {
+   "sound": "city/street",
+   "seed": 1,
+   "dur": 20
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a calm city street by day: distant traffic, a few footsteps, birds",
+  "earshot": "89 %, z +3.2 against a busy motorway, a crowd cheering, rain falling, wind blowing",
+  "why": "the street (89 %, z +3.2)",
+  "dur_s": 20.0,
+  "peak_s": 13.571,
+  "bed": true
+ },
+ "glint": {
+  "file": "audio/sfx/glint.flac",
+  "variant": "glint/glint1",
+  "made_by": {
+   "sound": "shine/glint",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a tiny bright sparkle, a glint of light on glass",
+  "earshot": "100 %, z +3.9 against a bell ringing, a glass breaking, a phone notification, keys jingling",
+  "why": "the bottle's and the cushion's glint (100 %, z +3.9)",
+  "dur_s": 1.104,
+  "peak_s": 0.024,
+  "bed": false
+ },
+ "pluck_G3": {
+  "file": "audio/sfx/pluck_G3.flac",
+  "variant": "note/pizzicato G3",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "G3",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.696,
+  "peak_s": 0.088,
+  "bed": false
+ },
+ "pluck_C4": {
+  "file": "audio/sfx/pluck_C4.flac",
+  "variant": "note/pizzicato C4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "C4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.845,
+  "peak_s": 0.109,
+  "bed": false
+ },
+ "pluck_D4": {
+  "file": "audio/sfx/pluck_D4.flac",
+  "variant": "note/pizzicato D4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "D4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.843,
+  "peak_s": 0.111,
+  "bed": false
+ },
+ "pluck_Eb4": {
+  "file": "audio/sfx/pluck_Eb4.flac",
+  "variant": "note/pizzicato Eb4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "Eb4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.383,
+  "peak_s": 0.055,
+  "bed": false
+ },
+ "pluck_F4": {
+  "file": "audio/sfx/pluck_F4.flac",
+  "variant": "note/pizzicato F4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "F4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.384,
+  "peak_s": 0.049,
+  "bed": false
+ },
+ "pluck_G4": {
+  "file": "audio/sfx/pluck_G4.flac",
+  "variant": "note/pizzicato G4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "G4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.886,
+  "peak_s": 0.083,
+  "bed": false
+ },
+ "pluck_Ab4": {
+  "file": "audio/sfx/pluck_Ab4.flac",
+  "variant": "note/pizzicato Ab4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "Ab4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.906,
+  "peak_s": 0.108,
+  "bed": false
+ },
+ "pluck_Bb4": {
+  "file": "audio/sfx/pluck_Bb4.flac",
+  "variant": "note/pizzicato Bb4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "Bb4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 0.849,
+  "peak_s": 0.117,
+  "bed": false
+ },
+ "pluck_C5": {
+  "file": "audio/sfx/pluck_C5.flac",
+  "variant": "note/pizzicato C5",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "C5",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 0.5,
+  "peak_s": 0.017,
+  "bed": false
+ },
+ "pluck_D5": {
+  "file": "audio/sfx/pluck_D5.flac",
+  "variant": "note/pizzicato D5",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "D5",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 0.443,
+  "peak_s": 0.015,
+  "bed": false
  }
 }

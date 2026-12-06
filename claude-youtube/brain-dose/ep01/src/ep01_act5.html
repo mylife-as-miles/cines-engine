@@ -158,11 +158,19 @@ function camPull(t) {
   return { x: sx - fx * z, y: sy - fy * z, scale: z };
 }
 function shotE2(t, g) { if (dr(t, B.pull) <= 0) { g.drawImage(galleryBuf(), 0, 0); return; } hall(g, t, camPull(t)); }
-// E3-E7: the exhibits, close (cuts on their words)
+// E3-E7: the exhibits, close (cuts on their words). Each drifts slowly (the script's repeat of the opening's slow museum
+// track): a short truck of DRIFT_PX across the shot, or a 5% push, stepped on 2s, the direction alternating shot to shot;
+// centred on the shot's middle, so the framing at mid-shot is the approved one. No new action. (E9 stays a dead hold.)
+const DRIFT = { E3: { dx: 1 }, E4: { dx: -1 }, E5: { dx: 1 }, E6: { dz: 1 }, E7: { dx: -1 } }, DRIFT_PX = 90, DRIFT_Z = 0.05;
+function drift(cam, t, id) {
+  const s = SH[id], t1 = SHOTS[SHOTS.indexOf(s) + 1].t0, u = clamp((fl12(t) - s.t0) / (t1 - s.t0), 0, 1), o = DRIFT[id];
+  if (o.dz) { const k = 1 + DRIFT_Z * o.dz * (u - 0.5); return { x: 960 - (960 - cam.x) * k, y: 540 - (540 - cam.y) * k, scale: cam.scale * k }; }
+  return { x: cam.x - o.dx * DRIFT_PX * (u - 0.5), y: cam.y, scale: cam.scale };   // dx +1: the camera trucks right
+}
 function exhibitCam(name, k, z, dy) { const e = hallAnchors().exhibits.filter(x => x.name === name)[k || 0]; return camOn(e.item.x, (e.item.y + e.plaque.y) / 2 + (dy || 0), z); }
-function shotE3(t, g) { hall(g, t, exhibitCam('notebook', 0, 3.2, 10)); }
-function shotE4(t, g) { hall(g, t, exhibitCam('ticket', 0, 4.0, 6)); }
-function shotE5(t, g) { hall(g, t, exhibitCam('conversation', 0, 6.2, 2)); }
+function shotE3(t, g) { hall(g, t, drift(exhibitCam('notebook', 0, 3.2, 10), t, 'E3')); }
+function shotE4(t, g) { hall(g, t, drift(exhibitCam('ticket', 0, 4.0, 6), t, 'E4')); }
+function shotE5(t, g) { hall(g, t, drift(exhibitCam('conversation', 0, 6.2, 2), t, 'E5')); }
 // the cases along the wall, side on (the hall's panels, line art in the place ink); plaques are World's (HALL_EX)
 const ROW = [
   { x: 470, plaque: { title: 'A Hobby', line: 'Supplies, still sealed' }, contents: (g, lw) => POPW.hobbySupplies(g, 0, 0, 0.9, { lw }) },
@@ -179,8 +187,8 @@ function caseRow(g, t, cam) {
     for (const r of ROW) POPW.vitrine(g, r.x, 935, 1.25, { h: 300, glass: 1, cushion: !r.contents, dent: false, contents: r.contents, plaque: r.plaque, lw: 2.75 });
   });
 }
-function shotE6(t, g) { caseRow(g, t, { x: 0, y: 0, scale: 1 }); }
-function shotE7(t, g) { caseRow(g, t, camOn(960, 690, 2.6)); }
+function shotE6(t, g) { caseRow(g, t, drift({ x: 0, y: 0, scale: 1 }, t, 'E6')); }
+function shotE7(t, g) { caseRow(g, t, drift(camOn(960, 690, 2.6), t, 'E7')); }
 
 // E8: the hall wide, a lateral track past the tiny guard: World's cam {x} (hall units), everything parallaxes by depth
 function guardHall(g, t, anchors, o) {

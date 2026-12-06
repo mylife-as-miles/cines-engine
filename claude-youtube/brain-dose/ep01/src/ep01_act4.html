@@ -57,11 +57,12 @@ const B = {
 };
 // derived beats (all on the 12 fps grid)
 B.pour0 = q12(w0(14, 'Hes doing remarkably'));   // the pour starts on "He's doing remarkably well" (drawing 1 held, pouring, to the freeze)
-B.freeze = q12(w0(14, 'considering'));         // C1b cut: pour drawing 2, the look to camera, deadpan, held under "considering he hasn't arrived yet"
-B.clink = q12(Math.max(B.freeze + 1.5, B.end14)); // pour drawing 3: back to the pour; one teacup clink as the line ends
+B.freeze = q12(w0(14, 'considering'));         // C1b cut: pour_v2 5 (the eye slides to camera), then 6 (deadpan) held under "considering he hasn't arrived yet"
+B.headBack = q12(B.freeze + 1.5);              // pour_v2 7: the head back (the look: 1.5 s)
+B.clink = q12(B.headBack + 18 / 24);           // pour_v2 11: CLINK on the saucer (7, 8 shortened, 9, 10 before it), in the silence before "Then"
 B.flip = q12(B.clink + 0.25);                   // C2: the page lifts and swings at the lens, faster and faster; its last drawing is the cut to D1 on "Then"
-B.catch = q12(B.version + 0.42);              // Future Sam catches the moving-day card
-B.sign0 = q12(B.noResp - 0.08), B.sign1 = q12(B.sign0 + 1.25);   // he signs (soft signing sounds)
+B.catch = q12(B.version + 0.42);              // Future Sam catches the moving-day card (catch_sign_v2 3)
+B.sign0 = q12(B.catch + 26 / 24), B.sign1 = q12(B.catch + 46 / 24);   // catch_sign_v2: 8 the pen on the line .. 16 the TAP (soft signing sounds)
 
 // ------------------------------------------------------------------ shots (cuts), in order
 const SHOTS = [
@@ -202,14 +203,34 @@ function calPage(g, x, y, k, o) {   // a calendar page at design size, scaled by
   const r = BDR.calendar(g, 0, 0, CAL.w, CAL.h, Object.assign({ first: CAL.first, days: CAL.days, ink: BT.forest }, o));
   g.restore(); return r;
 }
-const holdCard = signed => (g, o) => { const f = P(o.fist); POPW.movingCard(g, f.x + 6, f.y + 8, FS_S * 0.5, { when: 'nextMonth', signed, rot: 0.12 }); };
-// Future Sam's performance on the cloud (A3/A4: catch, sign, sip)
+// World's moving card in his hand: Characters' catch_sign_v2 hands us the card's frame (card {x, y, rot, s, sy}); signed 0-1
+let CARD_SEEN = null;   // the last held card's frame (the probe reads it for the catch)
+const holdCard = signed => (g, o) => {
+  if (o.card) { const c = o.card; CARD_SEEN = c; POPW.movingCard(g, c.x, c.y, c.s, { rot: c.rot, pose: { rot: 0, sy: c.sy }, when: 'nextMonth', signed }); return [c.x, c.y]; }
+  const f = P(o.fist); POPW.movingCard(g, f.x + 6, f.y + 8, FS_S * 0.5, { when: 'nextMonth', signed, rot: 0.12 });
+};
+// Future Sam's performance on the cloud (A3/A4): catch_sign_v2 (Characters, P2), then the sip.
+// Before the catch the drawings are ours (on 2s): 0 looks up as the card comes down, 1 the hand rises, 2 reaches up, palm
+// open, waiting; from the catch (drawing 3, its frame 20) the pose plays on its own exposures: the card to his knee, the
+// pen out, the scribble loop, the flourish, the TAP (frame 66 = B.sign1: the moving day lands on next month), the card
+// lowered into his lap (19 holds to the A4 cut).
+const CS_START = [0, 6, 10, 20, 24, 32, 38, 42, 46, 50, 52, 54, 56, 58, 60, 62, 66, 70, 78, 82];   // catch_sign_v2 drawing starts (frames)
+const csDrawing = t => { const F = Math.round(t * 24), c = Math.round(B.catch * 24);
+  if (F < c - 32) return -1; if (F < c - 16) return 0; if (F < c - 12) return 1; if (F < c) return 2;
+  const f = F - c + 20; let d = 0; for (let i = 0; i < CS_START.length; i++) if (f >= CS_START[i]) d = i; return d; };
+const signedAt = t => clamp((fl12(t) - (B.catch + 30 / 24)) / (16 / 24), 0, 1);   // the squiggle draws on over the scribble loop (9-14)
 function fsA3(t) {
-  if (t < B.catch) return { pose: 'cloud_sit', t: fl12(t) - SHOTS[2].t0, expr: 'serene' };
-  if (t < B.sign0) return { pose: 'sign', drawing: 0, holdF: holdCard(0), expr: 'happy' };
-  if (t < B.sign1 + 0.25) { const u = clamp((fl12(t) - B.sign0) / (B.sign1 - B.sign0), 0, 1); return { pose: 'sign', drawing: dr(t, B.sign0) % 2, holdF: holdCard(u), expr: 'happy' }; }
-  if (t < q12(B.meet - 0.08)) return { pose: 'cloud_sit', drawing: 0, expr: 'serene' };
-  return { pose: 'sip', t: fl12(t) - q12(B.meet), holdB: 'teapot' };
+  if (t >= q12(B.meet - 0.08)) return { pose: 'sip', t: fl12(t) - q12(B.meet), holdB: 'teapot' };
+  const d = csDrawing(t);
+  if (d < 0) return { pose: 'cloud_sit', t: fl12(t) - SHOTS[2].t0, expr: 'serene' };
+  return Object.assign({ pose: 'catch_sign_v2', drawing: d }, d >= 3 ? { holdF: holdCard(signedAt(t)) } : {});
+}
+// where the card sits in his hand at the catch (no cloud bob): the drift lands on it
+let CATCH_CARD = null;
+function catchCard() {
+  if (CATCH_CARD) return CATCH_CARD;
+  CARD_SEEN = null; EP.probe('futuresam', { seat: cloudAnchors().seat, scale: FS_S, facing: 1, pose: 'catch_sign_v2', drawing: 3, holdF: holdCard(0), follow: false });
+  return (CATCH_CARD = CARD_SEEN || { x: cloudAnchors().seat.x + 150, y: cloudAnchors().seat.y - 40, rot: 0, s: FS_S * 0.5 });
 }
 function cloudScene(g, t, o) {
   fill(g, SLATE);
@@ -219,6 +240,7 @@ function cloudScene(g, t, o) {
     const cb = C.calendar, k = cb.w / CAL.w;
     if (!o.noCal) calPage(g, cb.x, cb.y + cb.h - CAL.h * k, k, { fill: BT.lavenderPale, blocks: o.calBlocks || [] });
     const f = Object.assign({ seat: C.seat, scale: FS_S, facing: 1, follow: false }, o.fs);
+    if (f.aimF === 'saucer') f.aimF = C.saucer;   // pour_v2's set-down lands the cup on World's saucer
     const info = POPP.figure(g, 'futuresam', f);   // POPP answers in device px: map back into set px
     const inv = g.getTransform().inverse(), toSet = v => { const p = P(v); if (!p) return null; const q = inv.transformPoint(new DOMPoint(p.x, p.y)); return { x: q.x, y: q.y }; };
     if (o.after) o.after(g, C, info, toSet);
@@ -231,9 +253,11 @@ function calBox(C) { const cb = C.calendar, k = cb.w / CAL.w; return { x: cb.x, 
 // A3: the card drifts down into his hand
 function cardDrift(t, g, C) {
   const t0 = q12(B.inhabited + 0.6); if (t < t0 || t >= B.catch) return;
-  const u = clamp((fl12(t) - t0) / (B.catch - t0), 0, 1), d = dr(t, t0);
-  const x = lerp(1240, C.seat.x + 150, smooth(u)) + [0, 26, 0, -26][Math.floor(d / 3) % 4], y = lerp(-180, C.seat.y - 40, easeOut(u));
-  POPW.movingCard(g, x, y, FS_S * 0.5, { when: 'nextMonth', rot: [-0.14, -0.04, 0.1, -0.04][Math.floor(d / 3) % 4] });
+  const u = clamp((fl12(t) - t0) / (B.catch - t0), 0, 1), d = dr(t, t0), cc = catchCard(), C0 = cloudAnchors().seat;
+  const ex = cc.x + C.seat.x - C0.x, ey = cc.y + C.seat.y - C0.y, sway = 1 - smooth(clamp((u - 0.6) / 0.4, 0, 1));   // the sway dies as it reaches his palm
+  const x = lerp(1240, ex, smooth(u)) + [0, 26, 0, -26][Math.floor(d / 3) % 4] * sway, y = lerp(-180, ey, easeOut(u));
+  const rot = lerp(cc.rot, [-0.14, -0.04, 0.1, -0.04][Math.floor(d / 3) % 4], sway);
+  POPW.movingCard(g, x, y, lerp(cc.s, FS_S * 0.5, sway), { when: 'nextMonth', rot });
 }
 const CAM_A3 = { x: 0, y: 0, scale: 1 };
 function shotA3(t, g) {
@@ -368,31 +392,48 @@ function stackDraw(g, t, base, n0) {   // items landed by t, the newest dropping
   dropIn(g, t, tl, it.x, it.y, g2 => POPW.stackItem(g2, it.kind, 0, 0, STACK_S, { rot: it.rot }), { k: 0.7 });
   return { n, last: tl };
 }
+// Future Sam on the cloud in §14 (Characters, P3): accept_v2, a pleased nod re-triggered on each item's impact; then pour_v2
+// on our schedule: 0-2 the pot round and tipping, 3-4 pouring (a slow nod, 8 frames each), 5 the FREEZE on "considering"
+// (C1b: the eye slides to camera), 6 the deadpan hold, 7 the head back, 8 pouring as if nothing happened (shortened),
+// 9 the pot up, 10 the cup down, 11 the CLINK on the cloud's saucer, 12 settled.
+function pourDrawing(t) {
+  const F = Math.round(t * 24), p = F - Math.round(B.pour0 * 24), z = Math.round(B.freeze * 24), h = F - Math.round(B.headBack * 24);
+  if (F < z) return p < 4 ? 0 : p < 10 ? 1 : p < 14 ? 2 : 3 + (Math.floor((p - 14) / 8) % 2);
+  if (h < 0) return F - z < 4 ? 5 : 6;
+  return h < 4 ? 7 : h < 8 ? 8 : h < 14 ? 9 : h < 18 ? 10 : h < 24 ? 11 : 12;
+}
 function fsC1(t) {
   if (t < B.pour0) {
-    let last = -9; for (const [, tt] of ITEMS) if (t >= tt) last = tt;
-    const kn = dr(t, last), nod = kn >= 1 && kn < 3;   // a serene nod as each one lands
-    return { pose: 'sip', drawing: 0, holdB: 'teapot', mod: nod ? { head: { tilt: 4 } } : undefined, t: fl12(t) - SH.C1.t0 };
+    let last = null; for (const [, tt] of ITEMS) if (t >= q12(tt + 2 / 12)) last = q12(tt + 2 / 12);   // the impact drawing
+    return last == null ? { pose: 'accept_v2', drawing: 3 } : { pose: 'accept_v2', t: fl12(t) - last };
   }
-  // the pour: drawing 0, then 1 held (pouring) to the freeze with a slow nod; 2 the look (C1b); 3 back to the pour (the clink)
-  // (the cup and pot held out past the lap stack, so the pour reads over it)
-  const out = { aF: { h: [0.66, 0.36] }, aB: { h: [1.06, -0.02] } };
-  if (t < B.freeze) { const d = dr(t, B.pour0); return { pose: 'pour', drawing: d < 6 ? 0 : 1, mod: Object.assign({}, out, d >= 6 && Math.floor(d / 8) % 2 ? { head: { tilt: 3 } } : {}) }; }
-  return { pose: 'pour', drawing: t < B.clink ? 2 : 3, mod: out };
+  return { pose: 'pour_v2', drawing: pourDrawing(t), aimF: 'saucer' };
 }
 function camC1() { const C = cloudAnchors(), a = POPW.frameOn(C.seat.x + 150, C.seat.y - 90, 1.45); return { x: a.x, y: a.y, scale: 1.45 }; }
 let C1BC = null;
 function camC1b() {   // ~2.2x on Future Sam's head and teacup (the look to camera)
   if (C1BC) return C1BC;
-  const C = cloudAnchors(), r = EP.probe('futuresam', { seat: C.seat, scale: FS_S, facing: 1, pose: 'pour', drawing: 2, follow: false });
+  const C = cloudAnchors(), r = EP.probe('futuresam', { seat: C.seat, scale: FS_S, facing: 1, pose: 'pour_v2', drawing: 6, follow: false });
   const h = P(r.head), a = POPW.frameOn(h.x + 120, h.y + 100, 2.2);
   return (C1BC = { x: a.x, y: a.y, scale: 2.2 });
 }
+// the tea: a stream from the spout's tip to the cup's rim while pour_v2 pours (3-8; frozen with him in 5-7: Characters
+// keep spout and rim identical through those drawings, so it stays joined). Tea is the kit cup's #b07a4f, edged in his tea things' line (#5e4f8f).
+function teaStream(g, t, info, toSet) {
+  if (t < B.pour0) return; const d = pourDrawing(t); if (d < 3 || d > 8 || !info.spout || !info.cupRim) return;
+  const a = toSet(info.spout), b = toSet(info.cupRim); if (!a || !b) return;
+  const w = 5 * FS_S, cx = a.x + (b.x - a.x) * 0.15, cy = a.y + (b.y - a.y) * 0.55;
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#5e4f8f'; g.lineWidth = w + 2.4; g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo(cx, cy, b.x, b.y - 2); g.stroke();
+  g.strokeStyle = '#b07a4f'; g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo(cx, cy, b.x, b.y - 2); g.stroke();
+  g.restore();
+}
+const c1After = t => (g2, C, info, toSet) => { stackDraw(g2, t, lapAt(info, toSet)); teaStream(g2, t, info, toSet); };
 function shotC1b(t, g) {
-  cloudScene(g, t, { cam: camC1b(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: (g2, C, info, toSet) => stackDraw(g2, t, lapAt(info, toSet)) });
+  cloudScene(g, t, { cam: camC1b(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: c1After(t) });
 }
 function shotC1(t, g) {
-  cloudScene(g, t, { cam: camC1(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: (g2, C, info, toSet) => stackDraw(g2, t, lapAt(info, toSet)) });   // the pour pose carries the tea (no drawn stream)
+  cloudScene(g, t, { cam: camC1(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: c1After(t) });
 }
 
 // ------------------------------------------------------------------ C2: the NEXT MONTH page flips toward camera (hinged at its binding)
@@ -544,8 +585,8 @@ function buildCues() {
   C.cue('blocks.today', q12(B.appointments), 'foley', 'obligations land on TODAY, one every 2 drawings (paper ticks, ' + (TODAY_ORDER.length / 6).toFixed(2) + ' s)', { dur: +(TODAY_ORDER.length / 6).toFixed(3) });
   ITEMS.forEach(([k, tt]) => C.cue('lap.' + k, tt + 2 / 12, 'foley', 'into his lap: ' + k.replace('_', ' ') + ' (soft pat)'));
   C.cue('pour', B.pour0, 'foley', 'tea pouring');
-  C.cue('freeze', B.freeze, 'sync', 'Future Sam freezes mid-pour and looks into camera, deadpan, under "considering he hasn\'t arrived yet"; held ' + (B.clink - B.freeze).toFixed(2) + ' s', { dur: +(B.clink - B.freeze).toFixed(3) });
-  C.cue('clink', B.clink, 'foley', 'ONE teacup clink as he goes back to the pour');
+  C.cue('freeze', B.freeze, 'sync', 'Future Sam freezes mid-pour and looks into camera, deadpan, under "considering he hasn\'t arrived yet"; held ' + (B.headBack - B.freeze).toFixed(2) + ' s, then back to the pour', { dur: +(B.headBack - B.freeze).toFixed(3) });
+  C.cue('clink', B.clink, 'foley', 'ONE teacup clink: the cup set down on the saucer, in the silence before "Then"');
   C.cue('page.flip', B.flip + 2 / 12, 'foley', 'the NEXT MONTH page lifts and swings at the lens, accelerating; the whoosh peaks on the cut to TODAY', { dur: +(q12(B.s15) - B.flip - 2 / 12).toFixed(3) });
   C.cue('blocks.fill', q12(B.thisMonth - 0.17), 'foley', 'TODAY fills with chore blocks, two per drawing (rapid ticks)');
   C.cue('cloud.sink', M.sink, 'foley', 'the cloud sinks and breaks into puffs (soft deflating)');

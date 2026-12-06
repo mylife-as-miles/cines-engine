@@ -35,6 +35,7 @@
  *               scroll}), under(g, t, {scroll, more}) (on the background, under the stair; scrolls with it), more (false = stop at the last
  *               landing), moreEvery (3)}   spiral staircase: one landing per step; after cues.again it keeps climbing
  *   sample      {panel:{n, label}, field:{n, label, groups:[{n, label}]}, source, t, cues}  pictogram samples
+ *               cue hop (optional): the panel's people hop in a ripple, left to right (no cue: unchanged)
  *   bars        {title, bars:[{label, k, n}], caveat, source, t, cues}  equal axis 0-100%, percent = k / n
  *   scale       {title, unit, min, max, mid, midLabel, items:[{label, v}], caption, source, t, cues}
  *   (added for Ep01 full production; without them every builder draws exactly as before)
@@ -573,7 +574,11 @@
       if (t == null || on(t, c.panel)) {
         label(g, panel.label, 330, 236, { role: 'kicker', align: 'center', colour: T.plum });
         label(g, `n = ${panel.n}`, 330, 300, { role: 'value', align: 'center', colour: T.forest, size: 52 });
-        grid(panel.n, 10, 330 - 4.5 * 52, 410, 52, 62).forEach(([x, y]) => person(g, x, y, ph, { outline: true, line: T.forest, lw: 2.5 }));
+        grid(panel.n, 10, 330 - 4.5 * 52, 410, 52, 62).forEach(([x, y], i) => {
+          let dy = 0;   // hop (optional cue): a ripple across the panel, column by column, one drawing apart
+          if (t != null && c.hop != null && on(t, c.hop)) { const d = D(t) - D(c.hop) - (i % 10); if (d >= 0 && d < 3) dy = [-14, -8, 0][d]; }
+          person(g, x, y + dy, ph, { outline: true, line: T.forest, lw: 2.5 });
+        });
       }
       g.fillStyle = T.forest; g.globalAlpha = 0.35; g.fillRect(650, 190, 3, 800); g.globalAlpha = 1;
       if (t == null || on(t, c.field)) {

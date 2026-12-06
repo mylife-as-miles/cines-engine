@@ -37,7 +37,8 @@
         the plinth on "fragile"; the trolley rolls away; the glass dome comes down from above while he reaches up on
         tiptoe (he "tries": the plinth is his height); hat on "meaningful"; the icing sags under the glass
     2J  the wing sags into the salmon café (World museumToCafe, 18 drawings) as the guard walks off; a voucher (World)
-        comes to camera; it divides into two identical vouchers stamped 3 WEEKS / 2 MONTHS (Act 3 opens on this frame)
+        comes to camera, hops on "free cake" and wiggles on "French pastry café"; it divides into two identical
+        vouchers stamped 3 WEEKS / 2 MONTHS (Act 3 opens on this frame)
   Type never crosses a frame edge: BDR.setEdge(32) fades a word out before an edge reaches it (pushes, the match cut).
   Stand-ins (EP.standin) until the kit pieces land: the guard's place_v2 (Characters D; trolley_v2 too, his v1 trolley
   pose meanwhile). render_ep.js refuses a delivery part that drew one.
@@ -160,6 +161,8 @@ T.sag = q12(w0(8, 'isnt'));                          // the icing sags (6 steps 
 T.cafe = q12(w0(8, 'Imagine'));                      // the wing sags into the café (World museumToCafe, 18 drawings)
 T.cafeEnd = T.cafe + 18 / 12;
 T.vIn = q12(w0(8, 'hands'));                         // a voucher is handed to camera (6 drawings)
+T.vCake = q12(w0(8, 'free cake'));                   // the voucher hops ("free cake") ...
+T.vCafe = q12(w0(8, 'pastry'));                      // ... and wiggles ("French pastry café"): beats in the 6 s it is alone
 T.vSplit = q12(w0(8, 'One group'));                  // it divides into two identical vouchers (6 drawings)
 T.st3w = q12(w1(8, 'weeks'));                        // 3 WEEKS
 T.st2m = q12(w1(8, 'months'));                       // 2 MONTHS
@@ -520,21 +523,8 @@ function workers(g, t, cam) {
     POPP.figure(g, w.who, opts);
   });
 }
-// the tiny wedding invitation: flutters down onto the lectern (World museumWing invite: its card on its lectern, from the
-// landing on), and is stamped NOT TODAY. Before the landing the lectern stands empty: drawn here as World's wingLectern
-// draws it (its four pieces; museumWing has no lectern-without-card option yet), pixel for pixel.
-const INV_BT = Math.min(930 - 24, INV.top + 8 + 160 * 0.5 * 0.92);
-function emptyLectern(g, cam, pop) {
-  const k = cam.scale, lx = INV.x, fl = 930, bt = INV_BT;
-  g.save(); g.translate(cam.x, cam.y); g.scale(k, k);
-  if (pop) { g.translate(lx, fl); g.scale(pop[0], pop[1]); g.translate(-lx, -fl); }
-  g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 2.75; g.strokeStyle = POPW.col('white'); g.fillStyle = POPW.col('bottle');
-  for (const pts of [[[lx - 50, fl], [lx + 50, fl], [lx + 38, fl - 14], [lx - 38, fl - 14]], [[lx - 10, fl - 14], [lx + 10, fl - 14], [lx + 8, bt], [lx - 8, bt]],
-    [[lx - 70, bt], [lx + 70, bt], [lx + 60, bt - 40], [lx - 60, bt - 40]], [[lx - 74, bt - 8], [lx + 74, bt - 8], [lx + 74, bt + 3], [lx - 74, bt + 3]]]) {
-    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let j = 1; j < pts.length; j++) g.lineTo(pts[j][0], pts[j][1]); g.closePath(); g.fill(); g.stroke();
-  }
-  g.restore();
-}
+// the tiny wedding invitation: flutters down onto the lectern (World museumWing: invite 'empty' from stage 3, the
+// lectern alone; invite true from the landing on, its card on its lectern), and is stamped NOT TODAY.
 function invitation(g, t, cam) {   // the card in flight (before the landing) and the stamp (after it)
   const k = cam.scale;
   if (t >= T.invIn && t < T.invLand) {   // flutters down from the top left, rocking, onto the lectern
@@ -548,9 +538,9 @@ function shot2I(t, g) {
   const cam = t < T.pull7b ? camWing(t) : { x: 0, y: 0, scale: 1 };
   const st = stageAt(t), k = cam.scale;
   const ts = [0, T.s1, T.s2, T.s3][st], pd = dk(t, ts), pop = st > 0 && pd < 2 ? (pd ? 0.75 : 0.25) : null;   // World's 2-drawing pop
-  const inv = t >= T.invLand ? { invite: true, inviteX: INV.x, inviteTop: INV.top } : {};   // World's lectern + card, once it has landed
+  // World's lectern: empty from stage 3 (it pops with the stage), with its card once the card has landed
+  const inv = t >= T.invLand ? { invite: true, inviteX: INV.x, inviteTop: INV.top } : t >= T.s3 ? { invite: 'empty', inviteX: INV.x, inviteTop: INV.top } : {};
   const P = POPW.museumWing(g, Object.assign({ x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, stage: st, t: fl12(t), pop, drillT: null }, inv));
-  if (t >= T.s3 && t < T.invLand) emptyLectern(g, cam, pd < 2 && st === 3 ? (pd ? [0.96, 1.07] : [1.1, 0.72]) : null);   // pops in with stage 3
   // the build pops (2 drawings of dust at the new pieces; at stage 1 also where the drums come off the shoulders)
   for (const [ts, pts] of [[T.s1, [[606, 878], [1314, 878], [1560, 920], [WK[0].mark + 40, 470], [WK[1].mark - 40, 470]]], [T.s2, [[606, 330], [760, 330], [1160, 330], [1314, 330]]], [T.s3, [[960, 90], [520, 200], [1400, 200], [INV.x, 880]]]])
     if (t >= ts && dk(t, ts) < 4 && POPW.fx && POPW.fx.dust) for (const [px, py] of pts) POPW.fx.dust(g, cam.x + px * k, cam.y + py * k, 0.8 * k, t - ts, { colour: 'white', bg: 'bottle' });   // bg: its outline drawings fill with the wing's field (fx.dust's default is pink)
@@ -585,7 +575,8 @@ function shot2J(t, g) {
 const VOU2 = [{ x: 560, y: 540, s: 1.25, rot: -0.04 }, { x: 1360, y: 540, s: 1.25, rot: 0.03 }];
 function vouchers2J(t) {
   const a = ramp(t, T.vIn, 6, easeOut), sp = ramp(t, T.vSplit, 6);
-  const base = { x: lerp(960, 960, a), y: lerp(600, 520, a), s: lerp(0.3, 1.6, a), rot: lerp(-0.4, -0.03, a) };
+  const hop = t >= T.vCake && dk(t, T.vCake) < 4 ? [12, 26, 12, 0][dk(t, T.vCake)] : 0, wig = t >= T.vCafe && dk(t, T.vCafe) < 4 ? [0.05, -0.04, 0.02, 0][dk(t, T.vCafe)] : 0;
+  const base = { x: lerp(960, 960, a), y: lerp(600, 520, a) - hop, s: lerp(0.3, 1.6, a), rot: lerp(-0.4, -0.03, a) + wig };
   return t < T.vSplit ? [base] : VOU2.map(v => ({ x: lerp(base.x, v.x, sp), y: lerp(base.y, v.y, sp), s: lerp(base.s, v.s, sp), rot: lerp(base.rot, v.rot, sp) }));
 }
 
@@ -695,6 +686,8 @@ function buildCues() {
   C.cue('icing.sag', T.sag, 'foley', '"isn\'t a thing at all": the icing sags');
   C.cue('cafe.morph', T.cafe, 'music', '"Imagine": the wing sags into the salmon café; café ambience in');
   C.cue('voucher.in', T.vIn, 'foley', '"hands you": a voucher comes to camera');
+  C.cue('voucher.hop', T.vCake, 'foley', '"free cake": the voucher hops');
+  C.cue('voucher.wiggle', T.vCafe, 'foley', '"French pastry café": the voucher wiggles');
   C.cue('voucher.split', T.vSplit, 'foley', '"One group": two identical vouchers');
   C.cue('stamp.3w', T.st3w, 'foley', '3 WEEKS stamp');
   C.cue('stamp.2m', T.st2m, 'foley', '2 MONTHS stamp');

@@ -1706,6 +1706,45 @@
     X(TA, { lean: 8, head: { tilt: 14 }, aB: POT([.92, .04], 0, { st: .06 }), aF: { at: 'aim', kn: 'F', ko: SAUCER([0, -.5]), ao: CUPAO([0, -.5]), ra: 0 }, fr: 2 }),   // 10 the cup down (eased: near the end)
     X(TA, { lean: 10, head: { tilt: 16 }, aB: POT([.92, .04], 0, { st: .06 }), aF: { at: 'aim', kn: 'F', ko: SAUCER([0, 0]), ao: CUPAO([0, 0]), ra: 0 }, fr: 3 }),         // 11 CLINK: on the saucer
     X(TA, { lean: 6, head: { tilt: 6 }, aB: POT([.92, .04], 0, { st: .06 }), aF: { at: 'aim', kn: 'F', ko: SAUCER([0, 0]), ao: CUPAO([0, 0]), ra: 0 }, fr: 8, settle: 1 })] };   // 12 settled
+  // ---- Ep01 full production, §8 + §11: the guard and the cake (Look, D + F)
+  // trolley_v2: a scurry on 2s (4 drawings, one step every 2) behind World's cakeTrolley, both fists on its back upright
+  // (the aim points TRP: px at scale 1 from his mark, the near fist 134 up = 125 px at EP.S). One foot is always planted.
+  const TRP = [113, -134], TRPB = [113, -168];
+  const TGRIP = (ap, z, x2) => Object.assign({ at: 'aim', ap, ao: [-.30, 0], s: 'grip', b: -1, r: 0, z }, x2);
+  const TRB = { turn: .8, lean: 22, arch: .04, ptilt: 0, tilt: 0, head: { tilt: -10 }, expr: 'proud', aF: TGRIP(TRP, 'front'), aB: TGRIP(TRPB, 'back') };
+  V2.trolley_v2 = { loop: true, follow: true, stride: .6234, keys: [
+    X(TRB, { root: [.02, -.88], lF: lg(.31, -.01, -12), lB: lg(-.56, -.30, 72), fr: 1 }),                       // F contact
+    X(TRB, { root: [0, -.94], head: { tilt: -12, dy: -.01 }, lF: lg(-.31, -.02, 34), lB: lg(.06, -.34, 22), fr: 1 }),   // F pushes off, B passes
+    X(TRB, { root: [.02, -.88], lB: lg(.31, -.01, -12), lF: lg(-.56, -.30, 72), fr: 1 }),                       // B contact
+    X(TRB, { root: [0, -.94], head: { tilt: -12, dy: -.01 }, lB: lg(-.31, -.02, 34), lF: lg(.06, -.34, 22), fr: 1 })] };   // B pushes off
+  // trolley_stop_v2: on the stop drawing (Look's jolt: the trolley lurches 6 px on, then 3 back) he brakes, leaning back,
+  // heels in; rebounds; settles, fists still on the upright (they come off in place_v2 as the trolley rolls away)
+  const TRJ = (dx, x2) => ({ aF: TGRIP([TRP[0] + dx, TRP[1]], 'front', x2), aB: TGRIP([TRPB[0] + dx, TRPB[1]], 'back', x2) });
+  V2.trolley_stop_v2 = { loop: false, follow: true, hero: 0, keys: [
+    X(TRB, X(TRJ(6.45), { root: [-.06, -.93], lean: -4, bend: -3, head: { tilt: -16 }, expr: 'fussy', lF: lg(.26, 0, -18), lB: lg(-.30, 0, 4), fr: 1 })),   // brakes: heels in
+    X(TRB, X(TRJ(-3.2), { root: [.01, -.95], lean: 12, head: { tilt: -8 }, lF: lg(.20, 0, -4), lB: lg(-.26, 0, 4), fr: 1 })),                             // rebound
+    X(TRB, X(TRJ(0), { root: [-.01, -.955], lean: 4, bend: -2, head: { tilt: -18 }, lF: lg(.20, 0, 0), lB: lg(-.24, 0, 2), fr: 4, settle: 1 }))] };   // proud
+  // place_v2, "the try": the plinth top is above his kepi, so he steps in, goes up on tiptoe with both arms reaching up
+  // and on (both arms behind the head: the face stays clear) toward the dome coming down from out of frame, holds the
+  // strain (a 2-drawing tremble) while it lands on its own at frame 24, then drops back on his heels: a fussy tug of the
+  // blazer, proud. No prop. Frames: step/rise 0-7, up 8-15, hold 16-23, back on his heels 24-31, then held.
+  const PV = (x2) => X(GD, x2);
+  const PRC = (x, y, x2) => am(x, y, 'open', 1, -80, 'back', x2);
+  const PTT = (u) => ({ root: [.16, -.96 - .07 * u], tst: 1 + .1 * u, lB: lg(-.10, -.05 * u, 42 * u), lF: lg(.40, -.05 * u, 42 * u) });   // tiptoe 0..1
+  V2.place_v2 = { loop: false, follow: true, hero: 4, keys: [
+    PV({ root: [-.02, -.92], tst: .96, head: { tilt: -30 }, expr: 'fussy', aF: am(.22, .56, 'relax', 1, -30, 'back'), aB: am(.14, .60, 'relax', 1, -30, 'back'), fr: 2 }),   // 0 lets go of the trolley: eyes up, the gather
+    PV(X(PTT(0), { lean: -2, head: { tilt: -32 }, expr: 'fussy', aF: PRC(.34, .36), aB: PRC(.26, .40), fr: 2 })),                                     // 1 the step in
+    PV(X(PTT(.5), { lean: -6, head: { tilt: -36 }, expr: 'fussy', aF: PRC(.56, -.30), aB: PRC(.48, -.26), fr: 1 })),                                   // 2 rising, arms going up (out in front of the face)
+    PV(X(PTT(.85), { lean: -8, head: { tilt: -40 }, expr: 'strain', aF: PRC(.44, -.72, { st: .08 }), aB: PRC(.36, -.70, { st: .08 }), fr: 1 })),        // 3
+    PV(X(PTT(1), { lean: -9, head: { tilt: -42 }, expr: 'strain', aF: PRC(.50, -.84, { st: .16, splay: 1.3 }), aB: PRC(.42, -.84, { st: .16, splay: 1.3 }), fr: 2 })),   // 4 full stretch
+    PV(X(PTT(1), { lean: -10, head: { tilt: -43 }, expr: 'strainb', aF: PRC(.52, -.83, { st: .18, splay: 1.5 }), aB: PRC(.40, -.86, { st: .18, splay: 1.5 }), fr: 1 })),   // 5 the tremble
+    PV(X(PTT(1), { lean: -9, head: { tilt: -42 }, expr: 'strain', aF: PRC(.49, -.86, { st: .16, splay: 1.3 }), aB: PRC(.43, -.82, { st: .16, splay: 1.3 }), fr: 1 })),
+    PV(X(PTT(1), { lean: -10, head: { tilt: -43 }, expr: 'strainb', aF: PRC(.52, -.83, { st: .18, splay: 1.5 }), aB: PRC(.40, -.86, { st: .18, splay: 1.5 }), fr: 1 })),
+    PV(X(PTT(1), { lean: -9, head: { tilt: -42 }, expr: 'strain', aF: PRC(.49, -.86, { st: .16, splay: 1.3 }), aB: PRC(.43, -.82, { st: .16, splay: 1.3 }), fr: 1 })),   // 8 (the dome lands at 24)
+    PV(X(PTT(0), { root: [.14, -.92], sq: [1.04, .96], tst: .96, lean: -4, head: { tilt: -30 }, expr: 'o', aF: PRC(.40, .10), aB: PRC(.32, .14), fr: 1 })),   // 9 back on his heels
+    PV(X(PTT(0), { root: [.14, -.96], tst: 1.04, lean: -6, head: { tilt: -24 }, expr: 'fussy', aF: am(.16, .62, 'grip', 1, 30, 'front'), aB: am(.06, .64, 'grip', 1, 30, 'back'), fr: 1 })),   // 10 tugs the blazer
+    PV(X(PTT(0), { root: [.12, -.96], lean: -10, head: { tilt: -20 }, expr: 'proud', fr: 4 })),                                                     // 11 proud
+    PV(X(PTT(0), { root: [.12, -.96], lean: -9, bend: -3, head: { tilt: -21 }, expr: 'proud', fr: 8, settle: 1 }))] };                               // 12 held
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton

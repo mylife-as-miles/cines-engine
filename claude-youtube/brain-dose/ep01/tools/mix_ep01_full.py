@@ -20,7 +20,10 @@ voice, the true-peak master and the AAC loop. Added here:
   fade_in [from, to], fade_out [from, to], gain_db, and cut_at (an event, or "attack:NAME" for a cue's marked attack);
 - music `duck`: [event, before_s, after_s, depth_db, why] dips the music around a sound that must read (the bells);
 - music `hold`: [from, to, dB, why] keeps the under-voice level (no swell in the pause), or sets another;
-- effect cues may `repeat` ({n, every, sounds, step_db, alt_db, pan_step}) and `mark` their attack for a dead cut;
+- effect cues may `repeat` ({n, every, sounds, step_db, alt_db, pan_step}), `mark` their attack for a dead cut, and
+  `skip_s` a long run-up in the sound (the laundry's heap lands 2.4 s into its file);
+- the plan's `clock_checked` {act: why} turns a sheet's vo-length note into a checked note (a sheet synced to an older
+  vo.wav whose words in that act did not move); anything else stale is printed and reported as STALE CLOCK.
 - beds take fade_in_s / fade_out_s, lp, and cut_at like the music.
 """
 import json, os, re, subprocess, sys, unicodedata
@@ -221,6 +224,10 @@ def main():
     P = pilot_part(json.load(open(A('audio', 'mix_plan.json'))), C)
     N = int(round(acts['acts'][-1]['f1'] / FPS * SR))
     print(f"picture {acts['acts'][-1]['f1']} frames = {N / SR:.4f} s; vo.wav", round(sf.info(A('audio', 'vo', 'vo.wav')).duration, 4), 's', flush=True)
+    ok = {int(k): v for k, v in C.get('clock_checked', {}).items()}
+    checked = [f"{s} -- checked: {ok[int(s.split(':')[0].split()[1])]}" for s in stale if int(s.split(':')[0].split()[1]) in ok]
+    stale = [s for s in stale if int(s.split(':')[0].split()[1]) not in ok]
+    for s in checked: print('  clock note:', s, flush=True)
     for s in stale: print('  STALE CLOCK:', s, flush=True)
     # ---- voice
     vo_raw = load(A('audio', 'vo', 'vo.wav'), 1)[:, 0]
@@ -248,6 +255,8 @@ def main():
         fx = np.zeros((N, 2)); rows = []; placed = []
         for ci, c in enumerate(cues):
             x = snd(c['sound']).copy()
+            if c.get('skip_s'):                    # drop a long run-up (the sound's own lead-in before its event), 5 ms in
+                x = x[int(c['skip_s'] * SR):].copy(); f = int(0.005 * SR); x[:f] *= np.sin(np.linspace(0, np.pi / 2, f)) ** 2
             if c.get('rate'):
                 from fractions import Fraction
                 fr = Fraction(1 / c['rate']).limit_denominator(16); x = signal.resample_poly(x, fr.numerator, fr.denominator)
@@ -392,7 +401,7 @@ def main():
                              'voice_over_music_median_lu': round(float(np.median((vc - mc)[k0:k1][(sp & (mc > -70))[k0:k1]])), 1)
                              if (sp & (mc > -70))[k0:k1].any() else None}
     rep = {'about': 'tools/mix_ep01_full.py; plans audio/mix_plan.json (act 1) and audio/mix_plan_ep01.json; clock design/acts.json + cues_act1-5.json',
-           'fast_preview': fast, 'stale_clock': stale, 'sheets': sheets,
+           'fast_preview': fast, 'stale_clock': stale, 'clock_checked': checked, 'sheets': sheets,
            'duration_s': N / SR, 'samples': N, 'frames': acts['acts'][-1]['f1'], 'integrated_lufs': round(lufs(out), 2),
            'true_peak_dbtp': round(db(true_peaks(out).max()), 2), 'master_gain_db': round(float(gain_db), 2),
            'limiter_max_db': round(float(gr.max()), 2), 'limiter_over_1db_ms': int((gr > 1.0).sum() / SR * 1000), 'limiter_deepest': lim,

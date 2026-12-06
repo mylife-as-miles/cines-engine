@@ -105,6 +105,8 @@
  *   worn / wornShade / wornSole (the battered everyday pair). Sets are line art in the place ink, filled with the
  *   field so they occlude; exhibits and props are flat fills with thin black ink. Fonts: await POPW.loadEp01Fonts()
  *   (Lato 400/400i/700/800/900 + Marcellus from brain-dose/kit/fonts/, OFL; same families as BDR.fonts()).
+ *   fx.dust in these sets: always pass bg = the place's field. Its outline drawings (t >= 3/12) fill with bg, and
+ *   the base default 'pink' (kept for the earlier episodes) is salmon-like here, a café-only colour.
  *   POPW.sign(g, text, x, y, size, {font:'sans'|'plaque', weight (900), italic, colour, align, spacing, upper})
  *   POPW.EP01 = {SHOE_SPOT {x,y}, DRESSER_TOP, FLOOR, PLINTH_H, CUSHION_H, BOX_AT, MATCH_ZOOM 2.4, SAM_SCALE 0.93, SAM_SHOE 1.07}
  *     SAM_SCALE: the POPP scale for Sam and the guard in these sets (his feet then match the prop pair at s = 1);
@@ -302,6 +304,8 @@
  *     invite: true  the tiny wordless wedding card on a small lectern at x 1180 (inviteX) -> anchors.invite {x, y (the
  *               card's top centre: stamp it there), centre, w, h, lectern}.
  *     inviteTop  the card's top y (default 596.4): the lectern is shortened to suit (lowest card top: floor - 106).
+ *     invite: 'empty'  the lectern without its card (the beat before the card lands); at stage 3 it takes the pop
+ *               like the stage's other new pieces. anchors.invite is the same (where the card will sit).
  *   columnCarry {rot, fill, line} a column drum, 150 x 64, set line art, lying on a shoulder; origin = the shoulder
  *            contact -> {gripF, gripB, left, right, top}.
  *   drill {t} the wing's drill on its own (origin = ground point), the same rattle -> {bit, grip}.
@@ -3944,7 +3948,8 @@
     g.save(); g.translate(960, fl); const a = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, cushion: true, glass: o.glass == null ? 1 : o.glass, contents: exhibitContents('shoes', o), plaque: o.plaques === false ? null : PLAQUES.shoes }, lw2); g.restore();
     // §7: the tiny wordless wedding invitation, on a small lectern beside the case (invite: true)
     let invite = null;
-    if (o.invite) invite = wingLectern(g, o.inviteX || 1180, fl, F, lw, o.inviteTop);
+    // invite: 'empty' = the lectern alone (before the card lands; it pops in with stage 3's pop), the same anchors
+    if (o.invite) { const lx = o.inviteX || 1180, empty = o.invite === 'empty'; popped(empty && stage === 3, lx, fl, () => { invite = wingLectern(g, lx, fl, F, lw, o.inviteTop, !empty); }); }
     const anchors = { shoeSpot: { x: 960, y: fl + a.item.y }, drill, workers: stage === 1 || stage === 2 ? [{ x: 470, y: fl }, { x: 1440, y: fl }] : [], guard: { x: 1240, y: fl + 40 }, rope: { x: 790, y: 1002, w: 340 }, stage,
       pediment: { x: 960, y: pedTop }, columns: cols.map(cx => ({ x: cx, y: fl - 52 })) };
     if (invite) anchors.invite = invite;
@@ -3956,7 +3961,7 @@
     if (st >= 3 && o.rope !== false && cu < 1) { g.save(); if (cu) g.globalAlpha *= 1 - cu; g.translate(790, 1002); velvetRopeDraw(g, { span: 340 }, F.lw); g.restore(); }
   };
   // the lectern (set line art, place ink on the field) with the wedding card standing on its lip, leaning on the board
-  function wingLectern(g, lx, fl, F, lw, top) {
+  function wingLectern(g, lx, fl, F, lw, top, card) {
     const hh0 = CARD_SIZE.wedding[1] * 0.5 * 0.92, bt = top == null ? fl - 252 : Math.min(fl - 24, top + 8 + hh0);   // the board's front edge (inviteTop: the card's top, lectern shortened to suit)
     g.save(); g.strokeStyle = F.ink; g.lineWidth = lw;
     epPoly(g, [[lx - 50, fl], [lx + 50, fl], [lx + 38, fl - 14], [lx - 38, fl - 14]], F.bg);
@@ -3965,7 +3970,7 @@
     epPoly(g, [[lx - 74, bt - 8], [lx + 74, bt - 8], [lx + 74, bt + 3], [lx - 74, bt + 3]], F.bg);
     g.restore();
     const ks = 0.5, sq = 0.92, [cw, ch] = CARD_SIZE.wedding, hh = ch * ks * sq, cy = bt - 8 - hh / 2;
-    g.save(); g.translate(lx, cy); g.scale(ks, ks * sq); inviteCardDraw(g, { kind: 'wedding' }, lw / ks); g.restore();
+    if (card !== false) { g.save(); g.translate(lx, cy); g.scale(ks, ks * sq); inviteCardDraw(g, { kind: 'wedding' }, lw / ks); g.restore(); }
     return { x: lx, y: cy - hh / 2, centre: { x: lx, y: cy }, w: cw * ks, h: hh, lectern: { x: lx, y: bt - 40 } };
   }
 

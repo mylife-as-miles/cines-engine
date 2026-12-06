@@ -4,6 +4,8 @@
  *   worn / wornShade / wornSole (the battered everyday pair). Sets are line art in the place ink, filled with the
  *   field so they occlude; exhibits and props are flat fills with thin black ink. Fonts: await POPW.loadEp01Fonts()
  *   (Lato 400/400i/700/800/900 + Marcellus from brain-dose/kit/fonts/, OFL; same families as BDR.fonts()).
+ *   fx.dust in these sets: always pass bg = the place's field. Its outline drawings (t >= 3/12) fill with bg, and
+ *   the base default 'pink' (kept for the earlier episodes) is salmon-like here, a café-only colour.
  *   POPW.sign(g, text, x, y, size, {font:'sans'|'plaque', weight (900), italic, colour, align, spacing, upper})
  *   POPW.EP01 = {SHOE_SPOT {x,y}, DRESSER_TOP, FLOOR, PLINTH_H, CUSHION_H, BOX_AT, MATCH_ZOOM 2.4, SAM_SCALE 0.93, SAM_SHOE 1.07}
  *     SAM_SCALE: the POPP scale for Sam and the guard in these sets (his feet then match the prop pair at s = 1);
@@ -201,6 +203,8 @@
  *     invite: true  the tiny wordless wedding card on a small lectern at x 1180 (inviteX) -> anchors.invite {x, y (the
  *               card's top centre: stamp it there), centre, w, h, lectern}.
  *     inviteTop  the card's top y (default 596.4): the lectern is shortened to suit (lowest card top: floor - 106).
+ *     invite: 'empty'  the lectern without its card (the beat before the card lands); at stage 3 it takes the pop
+ *               like the stage's other new pieces. anchors.invite is the same (where the card will sit).
  *   columnCarry {rot, fill, line} a column drum, 150 x 64, set line art, lying on a shoulder; origin = the shoulder
  *            contact -> {gripF, gripB, left, right, top}.
  *   drill {t} the wing's drill on its own (origin = ground point), the same rattle -> {bit, grip}.

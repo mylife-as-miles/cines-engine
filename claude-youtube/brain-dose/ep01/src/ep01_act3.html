@@ -11,18 +11,22 @@
         group...": World's dessert fork hovers between them (a dip on "eat"), swings through the 1.8 s hold, drifts over
         2 MONTHS; the camera pushes toward it on "safer bet", the fork bobs on "chances", voucher and camera settle on
         "less pressure", the tines slide on "choose a day", two taps on "hungry"
-    3B  "A separate group of eighty students": the café slides up and away; BDR.sample: PREDICTION PANEL n = 80; on
-        "longer deadline" the panel's prediction as a thought bubble (a 2 MONTHS voucher: an illustration, not a result);
+    3B  "A separate group of eighty students": the café slides up and away; BDR.sample: PREDICTION PANEL n = 80; the
+        panel's people hop in a ripple on "made predictions"; on "longer deadline" the panel's prediction as a thought
+        bubble (a 2 MONTHS voucher: an illustration, not a result; it hops on "using the voucher");
         FIELD EXPERIMENT n = 64 dividing into two groups of 32, stamped 3 WEEKS / 2 MONTHS; source [3], Experiment 4
     3C  §10 (mid-silence after "other students"): push across to BDR.bars, ACTUAL REDEMPTION: 3 WEEKS 10 of 32 (31%),
         2 MONTHS 2 of 32 (6%), equal axis 0-100%, World's counter bell rings as each value lands; both held >= 4 s;
         the caveat; source [3], p. 940, Fig. 5. Beats on what is there: each category and value pops as it is said,
-        the 6% bar squashes on "less likely to get the cake", the source pulses on "Suzanne Shu", 3B's thought bubble
+        the 31% bar settles on "percent", the 6% bar squashes on "less likely to get the cake", ACTUAL REDEMPTION pops
+        on "a real field experiment", the source pulses on "Suzanne Shu" and "published", 3B's thought bubble
         comes back small and is set aside on "Not a prediction", ACTUAL REDEMPTION pops on "Actual", and on "the
         reversal is striking" a dashed level line from 31% across to the 6% bar, with a bracket on the gap
     3D  §11: the chart page flips up like a calendar page onto the month (wordless: no letters, no dates); the café
-        appointment pops onto a Saturday ("procrastination"), treats on Sundays ("enjoyable"), a hop ("pleasure"), work
-        blocks ("work"), the busy overflow ("busy"), a shudder ("later"); the source stays until "Sam"
+        appointment pops onto a Saturday ("procrastination"), treats on Sundays ("enjoyable"), a dip toward next week's
+        Saturday and back ("procrastinate"), a hop ("pleasure"), work blocks ("work"), the source pulses ("follow-up"),
+        the block's voucher hops ("their vouchers"), the busy overflow ("busy"), a shudder ("later"); the source stays
+        until "Sam"
     3E  "Sam moves his café visit": the Saturday column peels out and lays itself down as a floor of four tiles; Sam
         shoves the block on "Saturday", "Saturday", "until", "Saturdays"; past the last tile it tips off and drops; the
         voucher is left on the last Saturday and fades on "left"; the guard puts an empty plate under glass on the first
@@ -70,9 +74,11 @@ T.choose = q12(w0(9, 'choose'));                    // the tines slide along the
 T.tap = q12(w0(9, 'hungry'));                       // the fork taps it twice
 T.panelIn = q12(w0(9, 'A separate'));               // the café slides up and away; the sample graphic comes up (6 drawings)
 const C9 = { panel: q12(w0(9, 'eighty')) - T.panelIn, field: q12(w0(9, 'real vouchers')) - T.panelIn,
-  split: q12(w0(9, 'sixty-four')) - T.panelIn, labels: q12(w0(9, 'other students') + 0.2) - T.panelIn, source: q12(w0(9, 'eighty')) - T.panelIn };
+  split: q12(w0(9, 'sixty-four')) - T.panelIn, labels: q12(w0(9, 'other students') + 0.2) - T.panelIn, source: q12(w0(9, 'eighty')) - T.panelIn,
+  hop: q12(w0(9, 'predictions')) - T.panelIn };   // "made predictions": the panel's people hop in a ripple (BDR.sample cue hop)
 // §10 03:36
 T.think = q12(w0(9, 'longer deadline'));             // the panel's prediction as a thought bubble (2 MONTHS)
+T.thinkHop = q12(w0(9, 'using the voucher'));          // the voucher in the bubble hops
 T.bars = EP.even(Math.round(((w1(9, 'other students') + w0(10, 'Of')) / 2) * 24)) / 24;   // push across to the bars, mid-silence
 const C10 = { axis: 0, title: 2 / 12, source: 0, bar1: q12(w0(10, 'ten')) - T.bars, bar2: q12(w0(10, 'only two')) - T.bars,
   caveat: q12(w0(10, 'small experiment')) - T.bars };
@@ -81,8 +87,9 @@ T.ding1 = T.bars + C10.bar1 + 4 / 12; T.ding2 = T.bars + C10.bar2 + 4 / 12;   //
 const B10 = {
   cat: [[0, q12(w0(10, 'three weeks'))], [1, q12(w0(10, 'two months'))], [1, q12(w0(10, 'more time'))]],   // the category pops as it is named
   value: [[0, q12(w0(10, 'thirty-one'))], [1, q12(w0(10, 'six percent'))]],                             // the value pops as it is said
-  bar: [[1, q12(w0(10, 'less likely'))]],                                                                // "less likely to get the cake": the 6% bar
-  title: [q12(w0(10, 'Actual'))], source: [q12(w0(10, 'Suzanne'))],
+  bar: [[0, q12(w0(10, 'percent', 1))], [1, q12(w0(10, 'less likely'))]],   // the 31% bar settles on "percent"; "less likely to get the cake": the 6% bar
+  title: [q12(w0(10, 'real field')), q12(w0(10, 'Actual'))],                 // ACTUAL REDEMPTION on "a real field experiment" and on "Actual"
+  source: [q12(w0(10, 'Suzanne')), q12(w0(10, 'published'))],                // the source on the authors, again on "published in 2010"
 };
 T.notPred = q12(w0(10, 'Not a prediction'));        // the 3B thought bubble comes back, small, and is set aside
 T.aside = q12(w1(10, 'prediction'));
@@ -96,8 +103,11 @@ T.flip = EP.even(Math.round(((w1(10, 'striking') + w0(11, 'They')) / 2) * 24)) /
 T.flipEnd = T.flip + 6 / 12;
 T.cafeBlock = q12(w0(11, 'procrastination'));       // the café appointment pops onto the first Saturday
 T.joy = q12(w0(11, 'enjoyable'));                   // two more nice things on Sundays
+T.dally = q12(w0(11, 'procrastinate'));             // the café block dips toward next week's Saturday and springs back
 T.pleasure = q12(w0(11, 'pleasure'));               // the café block gives a little happy hop
 T.work = q12(w0(11, 'work'));                       // work blocks
+T.followUp = q12(w0(11, 'follow-up'));              // the source card pulses (the same paper's follow-up)
+T.unused = q12(w0(11, 'their vouchers'));           // the café block's voucher hops: still unused
 T.busy = q12(w0(11, 'busy'));                       // more: the month fills
 T.later = q12(w0(11, 'later'));                     // the café block shudders
 T.sam = q12(w0(11, 'Sam'));                         // the example begins: the source goes; the Saturday column peels out (10 drawings)
@@ -171,17 +181,18 @@ function sampleAt(g, t) {
   const d = dk(t, T.think), out = t >= T.panelIn + C9.field ? dk(t, T.panelIn + C9.field) + 1 : 0, sc = out ? [0.8, 0.4][out - 1] : 1;
   g.save(); g.fillStyle = BT.white; g.strokeStyle = BT.forest; g.lineWidth = 3;
   [[600, 560, 12], [650, 505, 18], [715, 445, 26]].forEach(([x, y, r], i) => { if (d >= i) { g.beginPath(); g.arc(x, y, r * sc, 0, Math.PI * 2); g.fill(); g.stroke(); } });
-  if (d >= 3) thought(g, 880, 330, (d === 3 ? 0.7 : d === 4 ? 1.06 : 1) * sc);
+  const vh = t >= T.thinkHop && dk(t, T.thinkHop) < 4 ? [10, 22, 10, 0][dk(t, T.thinkHop)] : 0;
+  if (d >= 3) thought(g, 880, 330, (d === 3 ? 0.7 : d === 4 ? 1.06 : 1) * sc, 3, vh);
   g.restore();
 }
 // the panel's prediction: a cloud bubble with a 2 MONTHS voucher in it (an illustration, not a result), centre cx, cy
-function thought(g, cx, cy, k, lw) {   // lw: its line in local px (3 = as in 3B, scaled with it)
+function thought(g, cx, cy, k, lw, vh) {   // lw: its line in local px (3 = as in 3B, scaled with it); vh: the voucher's hop
   g.save(); g.fillStyle = BT.white; g.strokeStyle = BT.forest; g.lineWidth = lw || 3;
   g.translate(cx, cy); g.scale(k, k);
   g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.moveTo(Math.cos(a) * 190 + 56, Math.sin(a) * 110); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, 0, Math.PI * 2); } g.fill();
   g.beginPath(); g.ellipse(0, 0, 215, 135, 0, 0, Math.PI * 2); g.fill();
   for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, a - 1.2, a + 1.2); g.stroke(); }
-  const v = POPW.voucher(g, 0, -6, 0.62, { rot: 0.04, lw: 2.5 });
+  const v = POPW.voucher(g, 0, -6 - (vh || 0), 0.62, { rot: 0.04, lw: 2.5 });
   BDR.stamp(g, '2 MONTHS', v.stamp.x + 4, v.stamp.y + 28, { size: 26, angle: 6, colour: BT.terracotta, seed: 4 });
   g.restore();
 }
@@ -233,12 +244,13 @@ function monthAt(g, t, o) {
     blocks: o.blocks === false ? [] : monthBlocks(t), shade: [{ col: SAT_COL, colour: BT.ochre, alpha: 0.22 }], fill: o.fill });
   return R;
 }
-function sourceStay(g, t) {   // [3] stays from the bars to the example (static: no re-entry)
-  if (t < T.sam) BDR.sourceCard(g, 96, 54, { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5' });
+function sourceStay(g, t) {   // [3] stays from the bars to the example (static: no re-entry); it pulses on "follow-up"
+  const d = dk(t, T.followUp), pulse = d >= 0 && d < 2 ? [1.05, 1.015][d] : 1;
+  if (t < T.sam) BDR.sourceCard(g, 96, 54, { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5', pulse });
 }
 function appointment(g, x, y, w, h, t, o) {   // World appointmentBlock (x, y here = its top left), the mini voucher standing on it
   o = o || {}; const a = POPW.appointmentBlock(g, x + w / 2, y + h, w, h, { lw: 2.5, skew: o.skew || 0 });
-  if (o.voucher != null) { const vs = 0.36 * (w / 230); POPW.voucher(g, a.top.x, a.top.y - 99 * vs, vs, { rot: -0.08, fade: o.voucher, lw: 2 }); }   // World voucher {fade}: washes grey and away at expiry
+  if (o.voucher != null) { const vs = 0.36 * (w / 230); POPW.voucher(g, a.top.x, a.top.y - 99 * vs - (o.vhop || 0), vs, { rot: -0.08, fade: o.voucher, lw: 2 }); }   // World voucher {fade}: washes grey and away at expiry
   return a;
 }
 function shot3D(t, g) {
@@ -248,8 +260,10 @@ function shot3D(t, g) {
   if (t >= T.cafeBlock) {   // the café appointment pops onto the first Saturday; shudders on "later"
     const c = R.cell(cafeBlockCell(t)), pop = [1.25, 0.92, 1][Math.min(2, dk(t, T.cafeBlock))], sh = t >= T.later && dk(t, T.later) < 6 ? (dk(t, T.later) % 2 ? 5 : -5) : 0;
     const hop = t >= T.pleasure && dk(t, T.pleasure) < 4 ? [10, 22, 10, 0][dk(t, T.pleasure)] : 0;
+    const dip = t >= T.dally && dk(t, T.dally) < 6 ? [8, 18, 22, 14, 4, 0][dk(t, T.dally)] : 0;      // "procrastinate": toward the next Saturday, and back
+    const vhop = t >= T.unused && dk(t, T.unused) < 4 ? [8, 18, 8, 0][dk(t, T.unused)] : 0;          // "their vouchers": the voucher hops
     const w = (R.cw - 16) * pop, h = R.chh * 0.62 * pop;
-    appointment(g, c.cx + R.cw / 2 - w / 2 + sh, c.cy + R.chh - h - 8 - hop, w, h, t, { voucher: 0 });
+    appointment(g, c.cx + R.cw / 2 - w / 2 + sh, c.cy + R.chh - h - 8 - hop + dip, w, h, t, { voucher: 0, vhop });
   }
   const u = clamp((fl12(t) - T.flip) / (T.flipEnd - T.flip), 0, 1);
   if (u < 1) {   // the bars page, hinged at the top: squashes up (cos) with a shade, then gone
@@ -385,7 +399,9 @@ function buildCues() {
   C.cue('fork.tap', T.tap + 2 / 12, 'foley', '"hungry": tink (and a second 4 drawings later)');
   C.cue('sample.in', T.panelIn, 'foley', 'the café slides up and away (ambience out); the sample graphic comes up');
   C.cue('sample.panel', T.panelIn + C9.panel, 'sync', '"eighty": PREDICTION PANEL n = 80; source [3], Experiment 4');
+  C.cue('sample.hop', T.panelIn + C9.hop, 'foley', '"made predictions": the panel\'s people hop in a ripple, left to right');
   C.cue('sample.think', T.think, 'foley', '"longer deadline": the panel thinks 2 MONTHS (puff, puff, puff, bubble)');
+  C.cue('sample.thinkhop', T.thinkHop, 'foley', '"using the voucher": the voucher in the thought bubble hops');
   C.cue('sample.field', T.panelIn + C9.field, 'sync', '"real vouchers": FIELD EXPERIMENT n = 64');
   C.cue('sample.split', T.panelIn + C9.split, 'sync', '"sixty-four": the 64 divide into 32 / 32');
   C.cue('sample.stamps', T.panelIn + C9.labels, 'foley', '3 WEEKS / 2 MONTHS stamps on the groups');
@@ -396,18 +412,24 @@ function buildCues() {
   C.cue('bell.2', T.ding2, 'foley', 'café bell: 6% lands');
   B10.cat.forEach(([i, c]) => C.cue('bars.cat' + (i + 1), T.bars + c, 'sync', (i ? '2 MONTHS' : '3 WEEKS') + ' pops as it is named'));
   B10.value.forEach(([i, c]) => C.cue('bars.value' + (i + 1), T.bars + c, 'sync', (i ? '6%' : '31%') + ' pops as it is said'));
-  C.cue('bars.less', T.bars + B10.bar[0][1], 'foley', '"less likely to get the cake": the 6% bar squashes down and back (a dull thunk)');
+  C.cue('bars.settle', T.bars + B10.bar[0][1], 'foley', '"percent": the 31% bar settles (a small squash)');
+  C.cue('bars.less', T.bars + B10.bar[1][1], 'foley', '"less likely to get the cake": the 6% bar squashes down and back (a dull thunk)');
+  C.cue('bars.real', T.bars + B10.title[0], 'sync', '"a real field experiment": ACTUAL REDEMPTION pops');
   C.cue('bars.source', T.bars + B10.source[0], 'sync', '"Suzanne Shu": the source card pulses');
+  C.cue('bars.source2', T.bars + B10.source[1], 'sync', '"published in 2010": the source card pulses again');
   C.cue('bars.notpred', T.notPred, 'foley', '"Not a prediction": the panel\'s thought bubble comes back, small ...');
   C.cue('bars.aside', T.aside, 'foley', '... and is set aside (it slides away and pops)');
-  C.cue('bars.title', T.bars + B10.title[0], 'sync', '"Actual voucher redemptions": ACTUAL REDEMPTION pops');
+  C.cue('bars.title', T.bars + B10.title[1], 'sync', '"Actual voucher redemptions": ACTUAL REDEMPTION pops');
   C.cue('bars.caveat', T.bars + C10.caveat, 'sync', 'Small study, not a universal rate');
   C.cue('bars.gap', T.gap, 'foley', '"the reversal is striking": a dashed level line from 31% across to the 6% bar, a bracket on the gap');
   C.cue('page.flip', T.flip, 'foley', 'the chart page flips up like a calendar page (6 drawings)');
   C.cue('cal.cafe', T.cafeBlock, 'foley', '"procrastination": the café appointment (and its voucher) pops onto a Saturday');
   C.cue('cal.joy', T.joy, 'foley', '"enjoyable experiences": two nice things pop onto Sundays');
+  C.cue('cal.dally', T.dally, 'foley', '"procrastinate": the café block dips toward next week\'s Saturday and springs back');
   C.cue('cal.pleasure', T.pleasure, 'foley', '"pleasure": the café block gives a little hop');
   C.cue('cal.work', T.work, 'foley', '"work": work blocks tick in');
+  C.cue('cal.followup', T.followUp, 'sync', '"In a follow-up": the source card pulses');
+  C.cue('cal.unused', T.unused, 'foley', '"their vouchers": the café block\'s voucher hops (still unused)');
   C.cue('cal.busy', T.busy, 'foley', '"busy": the month fills');
   C.cue('cal.later', T.later, 'foley', '"later": the café block shudders');
   C.cue('floor', T.sam, 'music', '"Sam": the source goes; the Saturday column lays itself down as a floor');
