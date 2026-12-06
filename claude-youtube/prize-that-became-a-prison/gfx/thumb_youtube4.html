@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Prize thumbnails v4</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* THE PRIZE THAT BECAME A PRISON · thumbnails, set 4 (6 December 2026): the CCN check (Paddy Galloway's filter, handbook
+   claude-youtube.md section 9) and the author's example thumbnail. One YouTube title for all three: "One Word at the Airport.
+   Now She's Serving Life". Three different hooks, as Test & Compare needs:
+     a  IS THIS YOURS?  airport fear: the inspection table, the tote's lining slit open on the red-stitched seam, gloved hands,
+                        her holiday snapshot (photo 03) as a worn print. The scene (no person) is a generated plate made
+                        only on the author's go; her photograph is her real one, never generated.
+     b  (no text)       career to cell: the flight attendant (photo 04) in warm light, torn along the lining's red-stitched
+                        seam into a cold cell wall crossed by the hard shadows of window bars.
+     c  "YOU WON."      the prize's irony: her laugh (photo 01) behind cell bars, cold and dark.
+   Rules kept: her face only from the family's photographs (graded, cropped, cut out, never altered or generated); red only
+   on the seam; no brands; no words in the bottom-right corner. Same sources as set 3 (out/thumbs/src, git-ignored).
+   node <skill>/scripts/canvas_render.js gfx/thumb_youtube4.html stills out/thumbs4 b:0 c:0, then 1280x720 JPG. */
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
+const SRC = {
+  d01: '../out/thumbs/src/dawn01_cut.png', d03: '../out/thumbs/src/dawn03_cut.png', d04: '../out/thumbs/src/dawn04_cut.png',
+  m7: '../out/thumbs/src/m7_cell.png', trace: '../out/thumbs/src/trace_end.png',
+  p03: '../archive/media/photos/03_dawn_outdoor_portrait_rfa.jpg', tote: '../out/thumbs/src/tote_cut.png', cell: '../frames/raw/void_stage/cell_close.png',
+};
+const I = {};
+function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+function layer() { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; }
+// draw an image so its source point (fx, fy) (fractions) lands at (x, y), k frame px per source px
+function place(ctx, im, fx, fy, x, y, k, filter) {
+  ctx.save(); if (filter) ctx.filter = filter; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(im, x - fx * im.width * k, y - fy * im.height * k, im.width * k, im.height * k); ctx.restore();
+}
+// a background plate covering the frame: source rect [x, y, w] (fractions, 16:9), graded and blurred
+function plate(ctx, im, [sx, sy, sw], filter) {
+  ctx.save(); ctx.filter = filter || 'none'; ctx.imageSmoothingQuality = 'high';
+  const w = im.width * sw, h = w * 9 / 16; ctx.drawImage(im, im.width * sx, im.height * sy, w, h, -20, -12, W + 40, H + 24); ctx.restore();
+}
+function glow(ctx, x, y, r, col, op) {
+  ctx.save(); ctx.globalCompositeOperation = op || 'screen';
+  const gr = ctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function shade(ctx, x0, y0, x1, y1, a0, a1, col) {
+  ctx.save(); const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+  gr.addColorStop(0, `rgba(${col || '0,0,0'},${a0})`); gr.addColorStop(1, `rgba(${col || '0,0,0'},${a1})`);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function rng(seed) { let s = seed; return () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }
+// a thick steel bar, scuffed, lit cold from above and the left; soft when it is near the lens
+function steelBar(ctx, x, w, blur) {
+  const [Q, q] = layer(), gr = q.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+  gr.addColorStop(0, '#060709'); gr.addColorStop(0.18, '#16181c'); gr.addColorStop(0.27, '#4a525d'); gr.addColorStop(0.34, '#1e2126');
+  gr.addColorStop(0.72, '#0e1013'); gr.addColorStop(1, '#040506');
+  q.fillStyle = gr; q.fillRect(x - w / 2, 0, w, H);
+  q.globalCompositeOperation = 'source-atop';
+  const top = q.createLinearGradient(0, 0, 0, H); top.addColorStop(0, 'rgba(170,190,215,0.32)'); top.addColorStop(0.55, 'rgba(170,190,215,0)');
+  q.fillStyle = top; q.fillRect(0, 0, W, H);
+  const r = rng(Math.round(x) * 7 + 3);                                   // scuffs
+  for (let k = 0; k < 160; k++) { q.fillStyle = r() < 0.45 ? 'rgba(160,170,182,0.16)' : 'rgba(0,0,0,0.32)';
+    q.fillRect(x - w / 2 + r() * w, r() * H, 1.2 + r() * 2.2, 5 + r() * 38); }
+  ctx.save(); if (blur) ctx.filter = `blur(${blur}px)`; ctx.drawImage(Q, 0, 0); ctx.restore();
+}
+// a plain painted concrete wall, lit in the middle and falling off to the edges, faintly mottled
+function wall(ctx, cx, cy, r, inner, outer, seed) {
+  const gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, inner); gr.addColorStop(1, outer);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  const n = rng(seed || 11); ctx.save(); ctx.filter = 'blur(46px)';
+  for (let k = 0; k < 46; k++) { ctx.fillStyle = n() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.055)';
+    ctx.beginPath(); ctx.arc(n() * W, n() * H, 50 + n() * 210, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+// a cut-out graded at its own size: the lipstick's red eased 20 % inside the mouth's box only (red is the seam's), and a
+// flash-hot forehead burned down 15 % in its own skin tone (a multiply, so it stays skin and does not go grey)
+function graded(im, lips, hot) {
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  if (lips) { const [amt, bx0, by0, bx1, by1] = lips, X0 = Math.round(bx0 * c.width), Y0 = Math.round(by0 * c.height);
+    const d = x.getImageData(X0, Y0, Math.round((bx1 - bx0) * c.width), Math.round((by1 - by0) * c.height)), p = d.data;
+    for (let i = 0; i < p.length; i += 4) { const r = p[i], gg = p[i + 1], b = p[i + 2];
+      if (r > 110 && r > 1.9 * gg && r > 1.6 * b) { const l = 0.2126 * r + 0.7152 * gg + 0.0722 * b;
+        p[i] = l + (r - l) * (1 - amt); p[i + 1] = l + (gg - l) * (1 - amt); p[i + 2] = l + (b - l) * (1 - amt); } }
+    x.putImageData(d, X0, Y0); }
+  for (const [fx, fy, fr, a] of (hot && Array.isArray(hot[0]) ? hot : hot ? [hot] : [])) { const cx = fx * c.width, cy = fy * c.height, r = fr * c.width;
+    x.globalCompositeOperation = 'multiply';   // toward her own skin's tone: a white hotspot becomes skin, not grey
+    const gr = x.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, `rgb(${Math.round(255 - 23 * a / 0.15)},${Math.round(255 - 62 * a / 0.15)},${Math.round(255 - 80 * a / 0.15)})`); gr.addColorStop(0.55, `rgb(${Math.round(255 - 12 * a / 0.15)},${Math.round(255 - 30 * a / 0.15)},${Math.round(255 - 40 * a / 0.15)})`); gr.addColorStop(1, '#fff');
+    x.fillStyle = gr; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-over'; }
+  return c;
+}
+function word(text, size, x, y, o = {}) {
+  g.save(); g.font = `${o.weight || 900} ${size}px Archivo`;
+  if ('letterSpacing' in g) g.letterSpacing = Math.round(-size * (o.spacing == null ? 0.03 : o.spacing)) + 'px';
+  const w0 = g.measureText(text).width;
+  if (o.maxw && w0 > o.maxw) { size = size * o.maxw / w0; g.font = `${o.weight || 900} ${size}px Archivo`; }
+  g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic';
+  g.shadowColor = o.shadow || 'rgba(0,0,0,0.7)'; g.shadowBlur = size * 0.1; g.shadowOffsetY = size * 0.025;
+  g.fillStyle = o.ink || '#f4f6f8'; g.fillText(text, x, y); g.restore();
+}
+function floor(v) {   // no black under v: the frame keeps its edge in YouTube's dark feed (#0f0f0f)
+  g.save(); g.globalCompositeOperation = 'lighten'; g.fillStyle = `rgb(${v},${v + 1},${v + 4})`; g.fillRect(0, 0, W, H); g.restore();
+}
+let NOISE = null;
+function grain(a) {   // a film grain over the whole frame, 2 px, seeded: the photos and the renders read as one picture
+  if (!NOISE) {
+    NOISE = document.createElement('canvas'); NOISE.width = W / 2; NOISE.height = H / 2;
+    const n = NOISE.getContext('2d'), d = n.createImageData(W / 2, H / 2); let s = 7;
+    for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = 128 + ((s >> 8) % 96) - 48;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    n.putImageData(d, 0, 0);
+  }
+  g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = a; g.imageSmoothingEnabled = false; g.drawImage(NOISE, 0, 0, W, H); g.restore();
+}
+const V = {};
+V.a = () => {   // YES.  her holiday snapshot, printed, beside the tote; its lining seam stitched red and slit (photo 03; the trace piece's last frame)
+  const pool = g.createRadialGradient(1360, 640, 0, 1360, 640, 1100); pool.addColorStop(0, '#3a4150'); pool.addColorStop(0.45, '#272c35'); pool.addColorStop(1, '#1a1c21');
+  g.fillStyle = pool; g.fillRect(0, 0, W, H);
+  const clean = document.createElement('canvas'); clean.width = I.tote.width; clean.height = I.tote.height;   // the render's own thin red line out
+  const cc = clean.getContext('2d'); cc.drawImage(I.tote, 0, 0); const cd = cc.getImageData(0, 300, clean.width, 120), px = cd.data;
+  for (let i = 0; i < px.length; i += 4) if (px[i] > 70 && px[i] > 1.8 * px[i + 1] && px[i] > 1.8 * px[i + 2]) { px[i] = 62; px[i + 1] = 47; px[i + 2] = 30; }
+  cc.putImageData(cd, 0, 300);
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 50; g.shadowOffsetY = 20;   // the tote, cut out, handles and all
+  g.filter = 'brightness(2.4) contrast(1.1) saturate(0.95)'; g.drawImage(clean, 882, 126, clean.width * 1.16, clean.height * 1.16); g.restore();
+  glow(g, 1450, 720, 360, 'rgba(150,105,55,0.22)');                     // a key on its dark right side
+  bagSeam(g, 1060, 1630, 539);
+  shade(g, 0, H, 0, H - 200, 0.7, 0, '8,8,10');
+  print(g, I.p03, [0.25, 0.0, 0.46, 0.82], 457, 560, 740, -4);
+  grain(0.12); floor(30);
+  word('YES.', 290, 1000, 262, { maxw: 720 });
+};
+function bagSeam(ctx, x0, x1, y) {   // the tote's lining seam as one stitched red line, opened in the middle on the dark inside
+  const sag = (x) => y + 10 * Math.sin(Math.PI * (x - x0) / (x1 - x0)), m = (x0 + x1) / 2, sw = 150;
+  ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = '#d9281b'; ctx.setLineDash([22, 11]); ctx.shadowColor = 'rgba(255,50,25,0.85)'; ctx.shadowBlur = 9;
+  ctx.beginPath(); for (let x = x0; x <= m - sw / 2; x += 6) x === x0 ? ctx.moveTo(x, sag(x)) : ctx.lineTo(x, sag(x));
+  ctx.moveTo(m + sw / 2, sag(m + sw / 2)); for (let x = m + sw / 2; x <= x1; x += 6) ctx.lineTo(x, sag(x)); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.moveTo(m - sw / 2, sag(m - sw / 2));   // the slit: the lining pulled open, dark inside
+  ctx.quadraticCurveTo(m, sag(m) + 46, m + sw / 2, sag(m + sw / 2)); ctx.quadraticCurveTo(m, sag(m) - 14, m - sw / 2, sag(m - sw / 2)); ctx.closePath();
+  ctx.fillStyle = '#060607'; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 8; ctx.fill(); ctx.restore();
+}
+function seamGlow(s, IW, IH) {   // the seam's red, thickened and glowing so it holds at 160 px (red only on the seam)
+  const d = s.getImageData(0, 0, IW, IH), m = document.createElement('canvas'); m.width = IW; m.height = IH;
+  const mc = m.getContext('2d'), md = mc.createImageData(IW, IH);
+  for (let i = 0; i < d.data.length; i += 4) { const r = d.data[i], gg = d.data[i + 1], b = d.data[i + 2];
+    if (r > 110 && r > 2.2 * gg && r > 2.2 * b) { md.data[i] = 255; md.data[i + 1] = 58; md.data[i + 2] = 36; md.data[i + 3] = 255; } }
+  mc.putImageData(md, 0, 0);
+  s.save(); s.shadowColor = 'rgba(255,60,30,0.95)'; s.shadowBlur = 10;
+  for (const dy of [-2, -1, 0, 1, 2]) s.drawImage(m, 0, dy);
+  s.shadowBlur = 22; s.globalAlpha = 0.55; s.drawImage(m, 0, 0);
+  s.shadowBlur = 0; s.globalAlpha = 1; s.globalCompositeOperation = 'lighter'; s.filter = 'brightness(0.55) saturate(0.35)'; s.drawImage(m, 0, 0); s.restore();
+}
+function print(ctx, im, [fx, fy, fw, fh], cx, cy, w, deg) {   // a photograph as a print: white border, paper, a soft shadow, tilted
+  const sw = im.width * fw, sh = im.height * fh, h = w * sh / sw, bd = w * 0.045;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(deg * Math.PI / 180);
+  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  ctx.fillStyle = '#efeae0'; ctx.fillRect(-w / 2 - bd, -h / 2 - bd, w + 2 * bd, h + 2 * bd); ctx.shadowColor = 'transparent';
+  ctx.filter = 'contrast(1.06) saturate(0.95) sepia(0.08)'; ctx.drawImage(im, im.width * fx, im.height * fy, sw, sh, -w / 2, -h / 2, w, h); ctx.filter = 'none';
+  const gl = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);   // the gloss
+  gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.4, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,0.10)');
+  ctx.fillStyle = gl; ctx.fillRect(-w / 2 - bd, -h / 2 - bd, w + 2 * bd, h + 2 * bd); ctx.restore();
+}
+V.b = () => {   // (no text)  the flight attendant, torn along the lining's red seam into a cold barred cell (photo 04 | a cell wall)
+  const wr = g.createLinearGradient(0, 0, 0, H); wr.addColorStop(0, '#3d424a'); wr.addColorStop(1, '#23272e');
+  g.fillStyle = wr; g.fillRect(0, 0, W, H);
+  g.filter = 'brightness(1.55) contrast(1.12) saturate(0.7)';             // the film's own cell (render M7): her statue on the bunk,
+  g.drawImage(I.m7, 735, 40, 887, 940, 900, 0, 1020, 1080); g.filter = 'none';   // the barred window and its cold shaft
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(120,150,190,0.5)'; g.fillRect(900, 0, 1020, H); g.restore();
+  shade(g, W, 0, 1640, 0, 0.45, 0);
+  const T = tear(990, 41);                                               // the torn edge, the same path for the clip and the seam
+  g.save(); g.beginPath(); g.moveTo(0, 0); T.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(0, H); g.closePath(); g.clip();
+  const gr = g.createRadialGradient(470, 700, 0, 470, 700, 900); gr.addColorStop(0, '#b4803f'); gr.addColorStop(1, '#4e321d');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  glow(g, 470, 380, 560, 'rgba(255,214,160,0.38)');
+  place(g, I.d04, 0.575, 0.02, 500, 10, 0.86, 'contrast(1.14) saturate(0.95) brightness(1.04) sepia(0.06)');
+  g.restore();
+  grain(0.13);
+  tornSeam(T);
+  floor(26);
+};
+function tear(X, seed) {   // a ragged vertical tear near x = X: small jagged steps on a slow wander
+  const r = rng(seed), pts = []; let x = X;
+  for (let y = -10; y <= H + 10; y += 7) { x += (r() - 0.5) * 16 + (X - x) * 0.06; pts.push([x + (r() - 0.5) * 14, y]); }
+  return pts;
+}
+function tornSeam(T) {   // along the tear: frayed fibres, a dark lip, one red running stitch (red only here)
+  g.save(); g.lineJoin = 'round';
+  g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 26; g.shadowOffsetX = 8; g.strokeStyle = 'rgba(12,12,14,0.9)'; g.lineWidth = 10;
+  g.beginPath(); T.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.restore();
+  g.save(); g.strokeStyle = 'rgba(236,228,212,0.85)'; g.lineWidth = 7; g.lineJoin = 'round';   // the torn paper's white core
+  g.beginPath(); T.forEach(([x, y], i) => i ? g.lineTo(x - 4, y) : g.moveTo(x - 4, y)); g.stroke(); g.restore();
+  const f = rng(9); g.save(); g.strokeStyle = 'rgba(235,222,200,0.6)'; g.lineWidth = 1.2;   // paper fibres on the torn edge
+  for (const [x, y] of T) if (f() < 0.8) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 4 + f() * 10, y + (f() - 0.5) * 8); g.stroke(); }
+  g.restore();
+  g.save(); g.strokeStyle = '#dc2a1c'; g.lineWidth = 10; g.lineCap = 'round'; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 4;
+  for (let i = 0; i < T.length - 3; i += 5) {                            // stitches across the tear, every ~45 px
+    const [x0, y0] = T[i], [x1, y1] = T[i + 2]; g.beginPath(); g.moveTo(x0 - 16, y0); g.lineTo(x1 + 16, y1); g.stroke(); }
+  g.restore();
+}
+function coldShaft(ctx, [x0, y0, x1, y1], [[p0x, p0y], [p1x, p1y]], n) {   // the window's cold daylight, falling, striped by its bars
+  const [B, b] = layer(), bg = b.createLinearGradient(0, y0, 0, p0y);
+  bg.addColorStop(0, 'rgba(205,218,235,0.42)'); bg.addColorStop(1, 'rgba(205,218,235,0.10)');
+  b.fillStyle = bg; b.beginPath(); b.moveTo(x0, y0); b.lineTo(x1, y1); b.lineTo(p1x, p1y); b.lineTo(p0x, p0y); b.closePath(); b.fill();
+  b.globalCompositeOperation = 'destination-out'; b.fillStyle = 'rgba(0,0,0,0.8)';
+  for (let k = 1; k <= n; k++) { const t = k / (n + 1), w = 0.022;
+    b.beginPath(); b.moveTo(x0 + (x1 - x0) * (t - w), y0); b.lineTo(x0 + (x1 - x0) * (t + w), y0);
+    b.lineTo(p0x + (p1x - p0x) * (t + w), p0y); b.lineTo(p0x + (p1x - p0x) * (t - w), p0y); b.closePath(); b.fill(); }
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(14px)'; ctx.drawImage(B, 0, 0); ctx.restore();
+}
+function barLight(ctx, quad, n, blur = 7, a0 = 0.62) {   // sunlight through a barred window, fallen on the wall: a slanted patch cut by bars' shadows
+  const [Q, q] = layer(); const lg = q.createLinearGradient(0, 610, 0, 1050); lg.addColorStop(0, `rgba(222,229,238,${a0})`); lg.addColorStop(1, `rgba(214,222,232,${a0 * 0.5})`); q.fillStyle = lg; q.beginPath(); quad.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.fill();
+  q.globalCompositeOperation = 'destination-out'; q.fillStyle = '#000';
+  const [[ax, ay], [bx], [cx, cy], [dx]] = quad;
+  for (let k = 1; k <= n; k++) { const t = k / (n + 1), w = 0.03;
+    const x0 = ax + (bx - ax) * (t - w), x1 = ax + (bx - ax) * (t + w), x2 = dx + (cx - dx) * (t + w), x3 = dx + (cx - dx) * (t - w);
+    q.beginPath(); q.moveTo(x0, ay); q.lineTo(x1, ay); q.lineTo(x2, cy); q.lineTo(x3, cy); q.closePath(); q.fill(); }
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = `blur(${blur}px)`; ctx.drawImage(Q, 0, 0); ctx.restore();
+}
+function seam(X, [o0, o1]) {   // the tote's lining as the divider: a woven navy strip, one red running stitch, parted on its dark inside
+  const bw = 60, f = rng(5);
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 20; g.fillStyle = '#1b2232'; g.fillRect(X - bw / 2, 0, bw, H); g.restore();
+  g.save(); for (let k = 0; k < 120; k++) { g.fillStyle = f() < 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.2)'; g.fillRect(X - bw / 2 + f() * bw, 0, 1, H); }
+  for (let y = 0; y < H; y += 4) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(X - bw / 2, y, bw, 1); } g.restore();
+  g.save(); g.beginPath(); g.moveTo(X, o0); g.bezierCurveTo(X - 22, o0 + 70, X - 22, o1 - 70, X, o1); g.bezierCurveTo(X + 22, o1 - 70, X + 22, o0 + 70, X, o0); g.closePath();
+  g.fillStyle = '#050608'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#2b3448'; g.stroke(); g.restore();
+  g.save(); g.lineWidth = 9; g.strokeStyle = '#dc2a1c'; g.setLineDash([24, 12]); g.lineCap = 'butt'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 3;
+  g.beginPath(); g.moveTo(X, -6); g.lineTo(X, o0 - 6); g.moveTo(X, o1 + 6); g.lineTo(X, H + 6); g.stroke();
+  g.setLineDash([]); g.lineWidth = 5; g.lineCap = 'round';                // the cut thread's loose ends
+  g.beginPath(); g.moveTo(X, o0 - 6); g.quadraticCurveTo(X + 20, o0 + 8, X + 14, o0 + 34); g.moveTo(X, o1 + 6); g.quadraticCurveTo(X - 20, o1 - 8, X - 14, o1 - 34); g.stroke();
+  g.restore();
+}
+function m7Window(ctx, [x0, y0, x1, y1], cold) {   // render M7's window, its upper row only (five bars, no crossbar), gold, out of focus
+  const [Q, q] = layer(), [sx, sy, sw, sh] = [1118, 96, 236, 112];
+  q.filter = cold ? 'brightness(1.36) saturate(0.5) contrast(1.6) blur(1.5px)' : 'brightness(1.9) sepia(0.9) saturate(2.6) hue-rotate(-12deg) contrast(1.7) blur(1.5px)';
+  q.drawImage(I.m7, sx, sy, sw, sh, x0, y0, x1 - x0, y1 - y0); q.filter = 'none';
+  q.globalCompositeOperation = 'destination-in'; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  q.save(); q.translate(cx, cy); q.scale(1, (y1 - y0) / (x1 - x0));
+  const m = q.createRadialGradient(0, 0, 0, 0, 0, (x1 - x0) * 0.62); m.addColorStop(0, '#000'); m.addColorStop(0.62, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  q.fillStyle = m; q.fillRect(-W, -W, 2 * W, 2 * W); q.restore();
+  glow(ctx, cx, cy, (x1 - x0) * 1.2, cold ? 'rgba(190,210,235,0.35)' : 'rgba(255,175,85,0.45)');
+  ctx.save(); ctx.globalCompositeOperation = 'lighten'; ctx.drawImage(Q, 0, 0); ctx.restore();
+}
+function cellWindow(ctx, [x0, y0, x1, y1], n, beam) {   // the cell's window, gold, five thick bars, and its beam falling onto her
+  const [B, b] = layer(), [[p0x, p0y], [p1x, p1y]] = beam;
+  const bg = b.createLinearGradient(x0, y0, (p0x + p1x) / 2, (p0y + p1y) / 2);
+  bg.addColorStop(0, 'rgba(255,196,110,0.42)'); bg.addColorStop(1, 'rgba(255,180,90,0.16)');
+  b.fillStyle = bg; b.beginPath(); b.moveTo(x0, y0); b.lineTo(x1, y0); b.lineTo(p1x, p1y); b.lineTo(p0x, p0y); b.lineTo(x0, y1); b.closePath(); b.fill();
+  b.globalCompositeOperation = 'destination-out'; b.fillStyle = 'rgba(0,0,0,0.85)';   // the bars' shadows run down the beam
+  for (let k = 1; k <= n; k++) { const t = k / (n + 1), w = 0.035;
+    const a0 = [x0 + (x1 - x0) * (t - w), y0 + (y1 - y0) * (1 - t)], a1 = [x0 + (x1 - x0) * (t + w), y0 + (y1 - y0) * (1 - t)];
+    const e0 = [p0x + (p1x - p0x) * (t - w), p0y + (p1y - p0y) * (t - w)], e1 = [p0x + (p1x - p0x) * (t + w), p0y + (p1y - p0y) * (t + w)];
+    b.beginPath(); b.moveTo(...a0); b.lineTo(...a1); b.lineTo(...e1); b.lineTo(...e0); b.closePath(); b.fill(); }
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(12px)'; ctx.drawImage(B, 0, 0); ctx.restore();
+  m7Window(ctx, [x0 - 40, y0 - 30, x1 + 40, y1 + 30]);
+}
+V.c = () => {   // "YOU WON."  her laugh in a cold cell: the window beside her head, its bars' light falling down-left (photo 01)
+  wall(g, 1500, 240, 1300, '#323c4a', '#1a1f26', 23);
+  const [Q, q] = layer(), wx0 = 1390, wx1 = 1890, wy = 300, n = 5;       // the window's light on the wall, striped by its bars
+  const lg = q.createLinearGradient(1640, wy, 300, H); lg.addColorStop(0, 'rgba(205,218,235,0.30)'); lg.addColorStop(1, 'rgba(205,218,235,0.14)');
+  q.fillStyle = lg; q.beginPath(); q.moveTo(wx0, wy); q.lineTo(wx1, wy); q.lineTo(700, H); q.lineTo(-260, H); q.closePath(); q.fill();
+  q.globalCompositeOperation = 'destination-out'; q.fillStyle = 'rgba(0,0,0,0.75)';
+  for (let k = 1; k <= n; k++) { const tt = k / (n + 1), w = 0.035;
+    q.beginPath(); q.moveTo(wx0 + (wx1 - wx0) * (tt - w), wy); q.lineTo(wx0 + (wx1 - wx0) * (tt + w), wy);
+    q.lineTo(-260 + 960 * (tt + w), H); q.lineTo(-260 + 960 * (tt - w), H); q.closePath(); q.fill(); }
+  g.save(); g.globalCompositeOperation = 'screen'; g.filter = 'blur(8px)'; g.drawImage(Q, 0, 0); g.restore();
+  m7Window(g, [wx0, 60, wx1, 298], true);
+  const [L, l] = layer();
+  place(l, graded(I.d01, [0.25, 0.15, 0.46, 0.44, 0.60], [[0.298, 0.318, 0.07, 0.15], [0.324, 0.607, 0.045, 0.12]]), 0.30, 0.44, 1260, 630, 1.66,
+        'contrast(1.06) saturate(0.72) brightness(0.92)');
+  l.save(); l.globalCompositeOperation = 'source-atop';                  // her shadow side cooled toward the wall's blue
+  const cool = l.createLinearGradient(1310, 0, 1560, 0); cool.addColorStop(0, 'rgba(60,82,115,0)'); cool.addColorStop(1, 'rgba(60,82,115,0.28)');
+  l.fillStyle = cool; l.fillRect(0, 0, W, H); l.restore();
+  g.drawImage(L, 0, 0);
+  shade(g, 0, H, 0, H - 300, 0.85, 0, '10,12,15');                       // the floor's dark: her coat runs out into it
+  steelBar(g, 960, 104, 4); steelBar(g, 1600, 104, 4); steelBar(g, 590, 96, 6);   // the cell's bars, in front of her, clear of her eyes
+  g.save(); g.fillStyle = 'rgba(10,13,18,0.16)'; g.fillRect(0, 0, W, H); g.restore();
+  grain(0.16); floor(28);
+  word('“YOU', 260, 52, 250, { spacing: 0.0 });
+  word('WON.”', 260, 52, 470, { spacing: 0.0 });
+};
+function beamOnHer(ctx, win, n, beam) {   // the beam drawn again over her, so its barred light lies across her neck and scarf
+  const [x0, y0, x1, y1] = win, [[p0x, p0y], [p1x, p1y]] = beam, [B, b] = layer();
+  b.fillStyle = 'rgba(255,186,100,0.30)'; b.beginPath(); b.moveTo(x1, y0); b.lineTo(p1x, p1y); b.lineTo(p0x, p0y); b.lineTo(x0, y1); b.closePath(); b.fill();
+  b.globalCompositeOperation = 'destination-out'; b.fillStyle = '#000';
+  for (let k = 1; k <= n; k++) { const t = k / (n + 1), w = 0.035;
+    const a0 = [x0 + (x1 - x0) * (t - w), y0 + (y1 - y0) * (1 - t)], a1 = [x0 + (x1 - x0) * (t + w), y0 + (y1 - y0) * (1 - t)];
+    const e0 = [p0x + (p1x - p0x) * (t - w), p0y + (p1y - p0y) * (t - w)], e1 = [p0x + (p1x - p0x) * (t + w), p0y + (p1y - p0y) * (t + w)];
+    b.beginPath(); b.moveTo(...a0); b.lineTo(...a1); b.lineTo(...e1); b.lineTo(...e0); b.closePath(); b.fill(); }
+  b.globalCompositeOperation = 'destination-in';                         // only where she is, below her chin
+  const m = b.createLinearGradient(0, 880, 0, 1000); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); b.fillStyle = m; b.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.filter = 'blur(8px)'; ctx.drawImage(B, 0, 0); ctx.restore();
+}
+window.draw = (mode) => { g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); V[mode](); };
+Promise.all([document.fonts.load('900 100px Archivo'),
+  ...Object.entries(SRC).map(([k, src]) => load(src).then(i => { I[k] = i; }))]).then(() => {
+  const m = new URLSearchParams(location.search).get('v'); if (m) window.draw(m);
+  window.READY = true;
+});
+</script></body></html>
