@@ -32,11 +32,13 @@
  *   lapStack(g, x, y, s, {items, n, seed, rot})  POPW.lapStack's pile (the same seeded scatter, call for call), able to
  *            take the new kinds. With only Ep01 kinds it draws exactly what POPW.lapStack draws. -> {top, items [{kind, x, y,
  *            rot}]} (each item's origin: draw the newest yourself with stackItem to drop it in).
- *   toss(t, {from, to, n, apex, spin, rot, lay}) -> {x, y, rot, lay, sx, sy, d, flying, landed}  where a tossed item is t s
- *            after it leaves the hands, on 2s: from {x, y} (the hands) to {x, y} (its place on the pile, e.g. a lapStack
- *            item's origin) in n drawings (default 10) along a parabola whose top is apex px (default 300) above the higher
- *            end; it turns spin turns (default .75) and arrives at the pile's rot. lay is 0 in the air and 1 from the landing
- *            drawing (n); the landing squashes (sx 1.08, sy .9), then 1.02/.98, then settles. Pass the pose on:
+ *   toss(t, {from, to, n, apex, spin, rot0, rot, lay}) -> {x, y, rot, lay, sx, sy, d, flying, landed}  where a tossed item
+ *            is t s after it leaves the hands, on 2s: from {x, y} (the hands) to {x, y} (its place on the pile, e.g. a
+ *            lapStack item's origin) in n drawings (default 10) along a parabola whose top is apex px (default 300) above
+ *            the higher end (apex 0 = a plain drop from the higher end, e.g. the paperwork from the top of frame). It turns
+ *            spin whole turns (default 1; clockwise when it travels right) from rot0 (in the hands, default 0) to rot (the
+ *            pile's). lay is 0 in the air and 1 from the landing drawing (n); the landing squashes (sx 1.08, sy .9), then
+ *            1.02/.98, then settles. Pass the pose on:
  *            stackItem(g, kind, p.x, p.y, s, {rot: p.rot, lay: p.lay, sx: p.sx, sy: p.sy}) (sx, sy about the origin).
  *            Before t 0 it returns null.
  *
