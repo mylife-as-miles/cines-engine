@@ -1,0 +1,365 @@
+{
+ "about": "Short 01, Stop Saving the Good Stuff for Later (1152 frames = 48.0 s). Read by tools/mix_shorts.py. Times are cue ids from short01/design/cues.json (Look), [id, offset s], or seconds. The music is the proposal sent to the coordinator (Ep01's score, no new request): E2, the wardrobe theme, from its second bar, cut dead on the cut to the crown jewels, where E1's museum minuet comes in on its first downbeat (the guard's own music since Ep01's opening). Delete the pieces for no bed.",
+ "classes": {
+  "hero": -4.0,
+  "story": -7.0,
+  "small": -12.0,
+  "texture": -19.0
+ },
+ "over_words_db": -5.0,
+ "hp_default": 80,
+ "voice": {
+  "hp": 70,
+  "comp_ratio": 3.0,
+  "comp_below_p95_db": 7.0,
+  "attack_s": 0.004,
+  "release_s": 0.12,
+  "plr_db": 10.0,
+  "deess": {
+   "f": 4500,
+   "pct": 80,
+   "ratio": 1.0,
+   "max_db": 10
+  },
+  "why": "Ep01's chain unchanged (same narrator, model and style annotations)"
+ },
+ "reverb": {},
+ "music": {
+  "under_voice_lu": 15.0,
+  "gap_swell_db": 3.0,
+  "ride": 0.3,
+  "dyn": {
+   "ratio": 2.0,
+   "below_p95": 6.0,
+   "att": 0.005,
+   "rel": 0.15,
+   "plr": 10.0
+  },
+  "hold": [],
+  "duck": [],
+  "pieces": [
+   {
+    "name": "wardrobe",
+    "take": "E2",
+    "src": [
+     3.2,
+     62.2
+    ],
+    "anchor_src": 31.49,
+    "snap": true,
+    "at": "s01.key.click",
+    "cut_at": "s01.cut.E",
+    "cut": "dead",
+    "why": "E2 from its bar 2 (its first window is flagged: skipped), a bar line on the lock's click (31.49 s in the take); so its bar lines also fall on case 1's clink (+0.05 s) and near the spiral's morph; cut dead (3 ms) on the cut to the jewels"
+   },
+   {
+    "name": "jewels",
+    "take": "E1",
+    "src": [
+     0.0,
+     8.0
+    ],
+    "anchor_src": 0.929,
+    "snap": true,
+    "at": "s01.cut.E",
+    "fade_in": [
+     "s01.cut.E",
+     [
+      "s01.cut.E",
+      0.006
+     ]
+    ],
+    "fade_out": [
+     [
+      "end",
+      -0.06
+     ],
+     "end"
+    ],
+    "why": "E1's first downbeat on the cut to the guard and the crown jewels: the museum minuet, three seconds, then the hard cut to black"
+   }
+  ]
+ },
+ "beds": [
+  {
+   "sound": "room",
+   "from": 0.0,
+   "to": "s01.cut.E",
+   "cut_at": "s01.cut.E",
+   "cut": "dead",
+   "rel_lu": -38.0,
+   "why": "the locked wardrobe room (Ep01's bedroom tone); it dies with the cut to the jewels"
+  },
+  {
+   "sound": "hush",
+   "from": "s01.cut.E",
+   "to": "end",
+   "cut_at": "end",
+   "cut": "dead",
+   "fade_in_s": 0.01,
+   "rel_lu": -30.0,
+   "why": "the crown jewels' hall (Ep01's museum hush) to the hard cut"
+  }
+ ],
+ "cues": [
+  {
+   "at": "s01.form.slam",
+   "sound": "slap_2",
+   "class": "story",
+   "align": "onset",
+   "why": "the guard slams the form down: a flat paper slap"
+  },
+  {
+   "at": "s01.form.slam",
+   "sound": "slam",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -3.0,
+   "why": "its weight (Ep01's slam under NOT TODAY): the stamp family, no words"
+  },
+  {
+   "at": "s01.sam.recoil",
+   "sound": "whip",
+   "class": "small",
+   "why": "Sam snaps his hand back"
+  },
+  {
+   "at": "s01.paper.unroll",
+   "sound": "unroll",
+   "class": "small",
+   "align": "start",
+   "why": "the form unrolls up out of the clip as he writes"
+  },
+  {
+   "at": [
+    "s01.paper.unroll",
+    2.9
+   ],
+   "sound": "unroll_2",
+   "class": "small",
+   "align": "start",
+   "until": "s01.paper.zip",
+   "why": "the unroll carries on through the window to the zip"
+  },
+  {
+   "at": "s01.guard.stamp",
+   "sound": "stamp",
+   "class": "story",
+   "why": "the guard stamps the form"
+  },
+  {
+   "at": "s01.paper.zip",
+   "sound": "zip",
+   "class": "story",
+   "why": "the whole paper whips out through the window"
+  },
+  {
+   "at": "s01.shoes.lift",
+   "sound": "tissue",
+   "class": "small",
+   "trim_db": -2.0,
+   "why": "the pair comes up out of the box (tissue)"
+  },
+  {
+   "at": "s01.shoes.putBack",
+   "sound": "tissue",
+   "class": "small",
+   "trim_db": -3.0,
+   "why": "back into the box"
+  },
+  {
+   "at": "s01.glass.clink1",
+   "sound": "case_down",
+   "class": "story",
+   "why": "glass case 1 lands over the box: the glass clink"
+  },
+  {
+   "at": "s01.sam.tap",
+   "sound": "glass_tap",
+   "class": "small",
+   "align": "onset",
+   "why": "his fingertips stop on the glass"
+  },
+  {
+   "at": "s01.glass.clink2",
+   "sound": "case_down",
+   "class": "story",
+   "rate": 0.93,
+   "why": "case 2, a size bigger (slower and lower)"
+  },
+  {
+   "at": "s01.glass.clink3",
+   "sound": "case_down",
+   "class": "story",
+   "rate": 0.87,
+   "trim_db": 1.0,
+   "why": "case 3, a size bigger again"
+  },
+  {
+   "at": "s01.card.deal1",
+   "sound": "card_1",
+   "class": "small",
+   "align": "onset",
+   "why": "the guard flicks ROYAL WEDDING off the deck"
+  },
+  {
+   "at": "s01.card.land1",
+   "sound": "pat",
+   "class": "small",
+   "align": "onset",
+   "why": "it lands, a soft card slap"
+  },
+  {
+   "at": "s01.card.deal2",
+   "sound": "card_2",
+   "class": "small",
+   "align": "onset",
+   "why": "INAUGURATION"
+  },
+  {
+   "at": "s01.card.land2",
+   "sound": "pat",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -1.0,
+   "why": "it lands"
+  },
+  {
+   "at": "s01.card.deal3",
+   "sound": "card_3",
+   "class": "small",
+   "align": "onset",
+   "why": "PLANETARY ALIGNMENT"
+  },
+  {
+   "at": "s01.card.land3",
+   "sound": "pat",
+   "class": "small",
+   "align": "onset",
+   "why": "it lands"
+  },
+  {
+   "at": "s01.pen.circle",
+   "sound": "pen",
+   "class": "small",
+   "align": "start",
+   "dur": 0.55,
+   "why": "Sam rings TUESDAY: one quick scribble"
+  },
+  {
+   "at": "s01.key.in",
+   "sound": "key",
+   "class": "small",
+   "align": "onset",
+   "dur": 0.15,
+   "trim_db": -4.0,
+   "why": "the key goes into the lock (the key sound's first scrape alone)"
+  },
+  {
+   "at": "s01.key.click",
+   "sound": "key",
+   "class": "story",
+   "why": "the reluctant key turn: its peak, the click, on the lock clicking open; its stiff turning fills the 0.35 s before (the sheet's turn1 and turn2)"
+  },
+  {
+   "at": "s01.glass.lift",
+   "sound": "glass_lift",
+   "class": "story",
+   "align": "onset",
+   "why": "the guard lifts the glass case off"
+  },
+  {
+   "at": "s01.shoes.lift2",
+   "sound": "tissue",
+   "class": "small",
+   "trim_db": -3.0,
+   "why": "Sam lifts the pair out"
+  },
+  {
+   "at": "s01.glass.down",
+   "sound": "dome",
+   "class": "small",
+   "trim_db": -2.0,
+   "why": "the case lowered back over the empty box, soft"
+  },
+  {
+   "at": "s01.shoes.floor",
+   "sound": "shoes_down",
+   "class": "small",
+   "align": "onset",
+   "why": "the pair set on the floor by the bench"
+  },
+  {
+   "at": [
+    "s01.lace.pull1",
+    -0.45
+   ],
+   "sound": "lace_1",
+   "class": "small",
+   "align": "onset",
+   "why": "the lace drawn through"
+  },
+  {
+   "at": "s01.lace.pull1",
+   "sound": "bow",
+   "class": "story",
+   "why": "shoelace pull: the first bow pulled tight"
+  },
+  {
+   "at": [
+    "s01.lace.pull2",
+    -0.45
+   ],
+   "sound": "lace_2",
+   "class": "small",
+   "align": "onset",
+   "why": "the other lace"
+  },
+  {
+   "at": "s01.lace.pull2",
+   "sound": "bow",
+   "class": "story",
+   "trim_db": -1.0,
+   "why": "the second bow"
+  },
+  {
+   "at": "s01.sam.stand",
+   "sound": "creak",
+   "class": "small",
+   "align": "onset",
+   "dur": 1.2,
+   "why": "Sam stands (bench creak)"
+  },
+  {
+   "at": "s01.step.00",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "why": "a step in the yellow shoes"
+  },
+  {
+   "at": "s01.step.06",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -1.0,
+   "why": "a step"
+  },
+  {
+   "at": "s01.step.12",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -3.0,
+   "why": "a step, out of frame"
+  },
+  {
+   "at": "s01.guard.hat",
+   "sound": "hat",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -2.0,
+   "why": "the guard fixes his hat beside the jewels"
+  }
+ ]
+}

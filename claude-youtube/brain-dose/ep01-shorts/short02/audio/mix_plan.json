@@ -1,0 +1,324 @@
+{
+ "about": "Short 02, The Illusion of Future You. Read by tools/mix_shorts.py. Times are cue ids from short02/design/cues.json (Look B), [id, offset s], or seconds. The music is the proposal (Ep01's score, no new request): R4, Future Sam's lounge music, exactly as Ep01 used it on the cloud (cloud A: 8.22-16 s, cloud C: from 30.93 s), only in its passing windows; the cold open and the board are dry; cut dead on the merge, then birdsong alone. Delete the pieces for no bed.",
+ "classes": {
+  "hero": -4.0,
+  "story": -7.0,
+  "small": -12.0,
+  "texture": -19.0
+ },
+ "over_words_db": -5.0,
+ "hp_default": 80,
+ "voice": {
+  "hp": 70,
+  "comp_ratio": 3.0,
+  "comp_below_p95_db": 7.0,
+  "attack_s": 0.004,
+  "release_s": 0.12,
+  "plr_db": 10.0,
+  "deess": {
+   "f": 4500,
+   "pct": 80,
+   "ratio": 1.0,
+   "max_db": 10
+  },
+  "why": "Ep01's chain unchanged (same narrator, model and style annotations)"
+ },
+ "reverb": {},
+ "music": {
+  "under_voice_lu": 15.0,
+  "gap_swell_db": 3.0,
+  "ride": 0.3,
+  "dyn": {
+   "ratio": 2.0,
+   "below_p95": 6.0,
+   "att": 0.005,
+   "rel": 0.15,
+   "plr": 10.0
+  },
+  "hold": [],
+  "duck": [
+   [
+    "s02.cup.clink",
+    0.1,
+    0.9,
+    10.0,
+    "the one CLINK: R4 dips 10 dB so it reads"
+   ]
+  ],
+  "pieces": [
+   {
+    "name": "cloud A",
+    "take": "R4",
+    "src": [
+     8.22,
+     16.5
+    ],
+    "anchor_src": 8.22,
+    "snap": true,
+    "at": "s02.cut.W1",
+    "fade_out": [
+     [
+      "s02.cut.BD",
+      -0.6
+     ],
+     [
+      "s02.cut.BD",
+      0.25
+     ]
+    ],
+    "why": "Ep01's cloud A: a beat on the cut to the wide as the tossing starts; out over the cut to the board (the research is dry)"
+   },
+   {
+    "name": "cloud C",
+    "take": "R4",
+    "src": [
+     30.93,
+     53.5
+    ],
+    "anchor_src": 30.93,
+    "snap": true,
+    "at": "s02.cut.W2",
+    "cut_at": "s02.merge.sink",
+    "cut": "dead",
+    "why": "Ep01's cloud C: on the cut to the wide as the cloud starts down, under the clink, the card and the calendar; cut dead (3 ms) as the cloud sinks into Sam: 21.6 s, inside R4's passing window (30-55 s)"
+   }
+  ]
+ },
+ "beds": [
+  {
+   "sound": "birds",
+   "from": 0.0,
+   "to": "s02.merge.sink",
+   "fade_out_s": 0.6,
+   "rel_lu": -36.0,
+   "why": "soft birdsong outside (the PDF), under the cloud scenes and everything else"
+  },
+  {
+   "sound": "birds",
+   "from": [
+    "s02.merge.sink",
+    -0.3
+   ],
+   "to": "end",
+   "fade_in_s": 0.6,
+   "cut_at": "end",
+   "cut": "dead",
+   "rel_lu": -31.0,
+   "why": "dry with birdsong after the music's dead cut: the merge, the phone and the book"
+  }
+ ],
+ "cues": [
+  {
+   "at": "s02.paper.land",
+   "sound": "slap_2",
+   "class": "story",
+   "align": "onset",
+   "trim_db": -2.0,
+   "why": "the paperwork lands beside his cup (a soft paper slap)"
+  },
+  {
+   "at": "s02.toss1.up",
+   "sound": "whoosh_soft",
+   "class": "small",
+   "trim_db": -3.0,
+   "why": "Sam tosses the gym bag up"
+  },
+  {
+   "at": "s02.toss1.land",
+   "sound": "laundry",
+   "class": "story",
+   "skip_s": 2.2,
+   "why": "the gym bag lands on the pile (a soft fabric thump)"
+  },
+  {
+   "at": "s02.toss2.up",
+   "sound": "whoosh_soft",
+   "class": "small",
+   "trim_db": -3.0,
+   "why": "the books go up"
+  },
+  {
+   "at": "s02.toss2.land",
+   "sound": "book_land",
+   "class": "story",
+   "why": "the books land on the pile"
+  },
+  {
+   "at": "s02.toss3.up",
+   "sound": "whoosh_soft",
+   "class": "small",
+   "trim_db": -4.0,
+   "why": "the tickets go up"
+  },
+  {
+   "at": "s02.toss3.land",
+   "sound": "flutter",
+   "class": "small",
+   "align": "onset",
+   "why": "the tickets land, light paper"
+  },
+  {
+   "at": "s02.board.cards",
+   "sound": "tick_1",
+   "class": "texture",
+   "align": "onset",
+   "repeat": {
+    "n": 30,
+    "every": 0.083333333,
+    "sounds": [
+     "tick_1",
+     "tick_2"
+    ],
+    "alt_db": -1.5
+   },
+   "why": "the commitments land on Sam's month, one a drawing for 2.5 s"
+  },
+  {
+   "at": "s02.cloud.descend",
+   "sound": "cloud_down",
+   "class": "small",
+   "align": "start",
+   "rate": 0.55,
+   "why": "the subtle descending-cloud cue: slowed to the 4 s sink"
+  },
+  {
+   "at": "s02.drop1.land",
+   "sound": "slap_3",
+   "class": "small",
+   "align": "onset",
+   "why": "more paperwork lands"
+  },
+  {
+   "at": "s02.drop2.land",
+   "sound": "book_land",
+   "class": "small",
+   "trim_db": -1.0,
+   "why": "two hardbacks, a soft thud"
+  },
+  {
+   "at": "s02.drop3.land",
+   "sound": "flutter",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -2.0,
+   "why": "tickets, light"
+  },
+  {
+   "at": "s02.drop4.land",
+   "sound": "slap_2",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -2.0,
+   "why": "paperwork"
+  },
+  {
+   "at": "s02.cup.clink",
+   "sound": "teacup",
+   "class": "story",
+   "align": "onset",
+   "why": "the teacup set down on its saucer: the one CLINK"
+  },
+  {
+   "at": "s02.card.release",
+   "sound": "flutter",
+   "class": "small",
+   "align": "start",
+   "rate": 0.8,
+   "why": "he lets the note card go: a paper flutter down"
+  },
+  {
+   "at": "s02.card.catch",
+   "sound": "pat",
+   "class": "small",
+   "align": "onset",
+   "why": "Sam catches it at his chest"
+  },
+  {
+   "at": "s02.cal.lift",
+   "sound": "paper_slide",
+   "class": "small",
+   "align": "onset",
+   "why": "the block lifts out of its square"
+  },
+  {
+   "at": "s02.cal.moved",
+   "sound": "cal_pop",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -2.0,
+   "why": "set a week later"
+  },
+  {
+   "at": "s02.cal.book",
+   "sound": "book_land",
+   "class": "small",
+   "trim_db": -3.0,
+   "why": "the book stood in the cleared square, a soft tap"
+  },
+  {
+   "at": "s02.merge.sink",
+   "sound": "cloud_down",
+   "class": "small",
+   "align": "start",
+   "trim_db": -3.0,
+   "why": "the descending-cloud cue again, softer and shorter"
+  },
+  {
+   "at": [
+    "s02.merge.sink",
+    0.5
+   ],
+   "sound": "deflate",
+   "class": "texture",
+   "align": "onset",
+   "why": "the cloud breaks into puffs"
+  },
+  {
+   "at": "s02.merge.item1",
+   "sound": "slap_3",
+   "class": "small",
+   "align": "onset",
+   "repeat": {
+    "n": 6,
+    "every": 0.083333333,
+    "sounds": [
+     "slap_3",
+     "pat",
+     "flutter",
+     "slap_3",
+     "flutter",
+     "slap_2"
+    ],
+    "alt_db": -1.0
+   },
+   "why": "the stack falls into his arms: paperwork, his knees give"
+  },
+  {
+   "at": "s02.phone.ring",
+   "sound": "phone_ring",
+   "class": "story",
+   "align": "start",
+   "until": "s02.phone.ringOff",
+   "repeat": {
+    "n": 2,
+    "every": 1.6
+   },
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone)"
+  },
+  {
+   "at": "s02.phone.down",
+   "sound": "pat",
+   "class": "small",
+   "align": "onset",
+   "why": "face down on the pile"
+  },
+  {
+   "at": "s02.book.open",
+   "sound": "book_open",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -2.0,
+   "why": "the quiet book opening"
+  }
+ ]
+}
