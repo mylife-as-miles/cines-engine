@@ -1,0 +1,180 @@
+{
+ "file": "audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 51.73,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "head_s": 0.5,
+ "tail_s": 2.2,
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine",
+ "lines": [
+  {
+   "id": "B01",
+   "text": "Sunday lunch. Everyone is here.",
+   "style": "calm, observational",
+   "beat": "Wide, side-on table on a flat field. Rosa, Mo, Lena, Pip and Dex all in full colour, Biscuit under the table. A still hold; Dex's phone glows under the table edge.",
+   "t0": 0.5,
+   "t1": 3.21,
+   "speech_t0": 0.52,
+   "speech_t1": 3.06,
+   "take": "audio/vo/takes/B01_t1.wav",
+   "alternates": [
+    "audio/vo/takes/B01_t2.wav",
+    "audio/vo/takes/B01_t3.wav"
+   ],
+   "why": "falls at the end (t3 lifts +2.7 st on \"here\", which reads as a question); pitch at the voice median",
+   "gain_db": -0.01,
+   "tightened": [
+    {
+     "at": 1.11,
+     "was_s": 0.69,
+     "now_s": 0.5
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "text": "Mostly.",
+   "style": "dry, a beat late",
+   "beat": "Dex's hand, holding the phone, drops to outline: the check.",
+   "t0": 4.16,
+   "t1": 5.24,
+   "speech_t0": 4.49,
+   "speech_t1": 5.1,
+   "take": "audio/vo/takes/B02_t1.wav",
+   "alternates": [
+    "audio/vo/takes/B02_t2.wav",
+    "audio/vo/takes/B02_t3.wav"
+   ],
+   "why": "best score in check.json",
+   "gain_db": -1.95
+  },
+  {
+   "id": "B03",
+   "text": "Researchers call it phubbing. Phone, plus snubbing. An ugly word for an ordinary thing.",
+   "style": "dry; say phubbing as FUB-ing",
+   "beat": "Dex's legs go to outline (the scroll), then everything but the mouth.",
+   "t0": 5.79,
+   "t1": 13.53,
+   "speech_t0": 5.8,
+   "speech_t1": 13.29,
+   "take": "audio/vo/takes/B03_t1.wav",
+   "alternates": [
+    "audio/vo/takes/B03_t2.wav",
+    "audio/vo/takes/B03_t3.wav"
+   ],
+   "why": "best score in check.json",
+   "gain_db": 1.68,
+   "pause_after": {
+    "t0": 13.53,
+    "t1": 14.73,
+    "s": 1.2,
+    "for": "mm-hmm: Lena asks Dex something (no words); Dex's mouth, the only part still in colour, makes a small mm-hmm shape (a tiny murmur effect at most, not the narrator)"
+   }
+  },
+  {
+   "id": "B04",
+   "text": "Studies suggest the people being phubbed feel it: a little less heard, a little less close.",
+   "style": "gentle, matter-of-fact",
+   "beat": "Lena, Mo and Pip glance at each other, then at outline Dex. Rosa keeps watching.",
+   "t0": 14.73,
+   "t1": 21.9,
+   "speech_t0": 14.75,
+   "speech_t1": 21.76,
+   "take": "audio/vo/takes/B04_t1.wav",
+   "alternates": [
+    "audio/vo/takes/B04_t2.wav",
+    "audio/vo/takes/B04_t3.wav"
+   ],
+   "why": "best score in check.json",
+   "gain_db": 1.44,
+   "tightened": [
+    {
+     "at": 3.36,
+     "was_s": 0.75,
+     "now_s": 0.5
+    }
+   ],
+   "pause_after": {
+    "t0": 21.9,
+    "t1": 23.5,
+    "s": 1.6,
+    "for": "potato theft: Mo's fork drifts across and lifts a roast potato off Dex's plate; Biscuit catches a second one under the table; deadpan hold"
+   }
+  },
+  {
+   "id": "B05",
+   "text": "In one experiment, people ate out with friends or family, phones on the table or put away.",
+   "style": "curious, unhurried",
+   "beat": "Slow push-in on the table; outline Dex still scrolling. Small sans source label, lower left: Dwyer, Kushlev & Dunn, 2018.",
+   "t0": 23.5,
+   "t1": 31.09,
+   "speech_t0": 23.52,
+   "speech_t1": 30.68,
+   "take": "audio/vo/takes/B05_t3.wav",
+   "alternates": [
+    "audio/vo/takes/B05_t1.wav",
+    "audio/vo/takes/B05_t2.wav"
+   ],
+   "why": "best score in check.json",
+   "gain_db": -2.04
+  },
+  {
+   "id": "B06",
+   "text": "With phones out, they felt more distracted, and enjoyed it a little less.",
+   "style": "dry, a small smile",
+   "beat": "Close on Dex's plate, one potato short. A held still, with a tiny secondary wiggle on Mo's fork.",
+   "t0": 31.64,
+   "t1": 37.7,
+   "speech_t0": 31.64,
+   "speech_t1": 37.56,
+   "take": "audio/vo/takes/B06_t3.wav",
+   "alternates": [
+    "audio/vo/takes/B06_t1.wav",
+    "audio/vo/takes/B06_t2.wav"
+   ],
+   "why": "best score in check.json",
+   "gain_db": 0.98
+  },
+  {
+   "id": "B07",
+   "text": "Then Grandma asks a question that mm-hmm can't answer.",
+   "style": "warmer, slowing",
+   "beat": "Rosa leans in with a '?' bubble. Dex looks up and drops the phone face down into the fruit bowl.",
+   "t0": 38.25,
+   "t1": 43.22,
+   "speech_t0": 38.27,
+   "speech_t1": 43.07,
+   "take": "audio/vo/takes/B07_t1.wav",
+   "alternates": [
+    "audio/vo/takes/B07_t2.wav",
+    "audio/vo/takes/B07_t3.wav"
+   ],
+   "why": "the only take whose \"mm-hmm\" reads as a closed-mouth murmur (earshot forced choice 61 %; t2 = throat clear 96 %, t3 = a word 70 %, Whisper hears \"Tom\")",
+   "gain_db": -0.62,
+   "pause_after": {
+    "t0": 43.22,
+    "t1": 44.62,
+    "s": 1.4,
+    "for": "the pop: colour snaps back into Dex in one squash-and-stretch drawing with a burst of white lines; the whole family turns their heads at once, on the beat"
+   }
+  },
+  {
+   "id": "B08",
+   "text": "Nobody needed Dex to be interesting. Only to be here.",
+   "style": "quiet, warm, no lift at the end",
+   "beat": "Rosa slides her dessert across. Dex, in full colour, smiles. Hold to the end, with room after the line.",
+   "t0": 44.62,
+   "t1": 49.53,
+   "speech_t0": 44.64,
+   "speech_t1": 49.39,
+   "take": "audio/vo/takes/B08_t1.wav",
+   "alternates": [
+    "audio/vo/takes/B08_t2.wav",
+    "audio/vo/takes/B08_t3.wav"
+   ],
+   "why": "slowest (2.09 w/s) and falls at the end as the script asks (t2 2.65 w/s, t3 lifts +8.8 st)",
+   "gain_db": 0.01
+  }
+ ]
+}

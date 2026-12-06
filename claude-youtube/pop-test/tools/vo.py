@@ -14,8 +14,11 @@ Every request is logged (no key, no audio) to audio/vo/takes/requests.jsonl.
 
 Script: design/brain_sample_script.json (lines with id/text/style/beat; pauses after a line, in seconds, for the gags).
 Gaps between the other lines are GAP below. All times in words.json / lines.json are in vo.wav time, in seconds.
+Word timings: Viterbi forced alignment of the script's own words on wav2vec2 character posteriors, ends extended
+through the voiced sound that follows. (Whisper's word stamps were 0.3-1 s off here and it drops "mm-hmm".)
+The earshot 'glitch' query is recorded in check.json but not scored: it tracks voice-ness, not glitches.
 """
-import base64, json, os, re, subprocess, sys, time, wave, difflib
+import base64, json, os, re, subprocess, sys, time, wave
 import urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
@@ -37,7 +40,13 @@ GAP = 0.55           # between lines where the script names no pause
 GAP_AFTER = {'B01': 0.95}   # "Mostly." is "a beat late"
 RANK_QUERY = 'a calm, warm male narrator speaking clearly and unhurried, close to the microphone'
 RANK_BAD = 'a glitchy, robotic or distorted synthetic voice'
-PICKS = {}           # manual overrides: {'B03': 2}
+CTC_MODEL = 'facebook/wav2vec2-base-960h'   # character CTC, for word timings (safetensors, cached locally)
+PICKS = {'B01': 1, 'B07': 1, 'B08': 1}      # overrides of the scored pick, with the reasons below
+PICK_WHY = {
+    'B01': 'falls at the end (t3 lifts +2.7 st on "here", which reads as a question); pitch at the voice median',
+    'B07': 'the only take whose "mm-hmm" reads as a closed-mouth murmur (earshot forced choice 61 %; t2 = throat clear 96 %, t3 = a word 70 %, Whisper hears "Tom")',
+    'B08': 'slowest (2.09 w/s) and falls at the end as the script asks (t2 2.65 w/s, t3 lifts +8.8 st)',
+}
 
 
 def load_script():
@@ -144,7 +153,7 @@ def speech_span(x, sr, rel=-40.0):
 
 
 def norm_words(s):
-    s = s.lower().replace('mm-hmm', 'mmhmm').replace('mm hmm', 'mmhmm').replace('mhm', 'mmhmm').replace('mm-hm', 'mmhmm')
+    s = re.sub(r"\bm+-?h+m+\b|\bmhm\b", 'mmhmm', s.lower())
     s = s.replace('&', ' and ')
     s = re.sub(r"[^a-z0-9' ]+", ' ', s)
     return [w.strip("'") for w in s.split() if w.strip("'")]
@@ -192,7 +201,7 @@ def asr(name='openai/whisper-large-v3-turbo'):
 
 def transcribe(x16, words=False):
     p = asr()
-    r = p({'raw': x16, 'sampling_rate': 16000}, return_timestamps='word' if words else False,
+    r = p({'raw': x16, 'sampling_rate': 16000}, return_timestamps='word' if words else len(x16) > 29 * 16000,
           generate_kwargs={'language': 'en', 'task': 'transcribe'})
     return r
 
@@ -264,9 +273,8 @@ def pick(rep):
         for n, t in enumerate(L['takes'], 1):
             s = -10.0 * t['word_errors']
             s += 1.0 * float(t.get('rank_z') or 0)
-            s -= 0.7 * float(t.get('glitch_z') or 0)
             if len(norm_words(L['text'])) > 3:
-                s -= 1.5 * abs(t['wps'] - 2.3)
+                s -= 1.5 * abs(t['wps'] - 2.1)
             if t.get('f0_median'):
                 s -= 0.04 * abs(t['f0_median'] - f0ref)
             if t['peak'] >= 0.999:
@@ -279,15 +287,129 @@ def pick(rep):
 
 
 # ---------------------------------------------------------------- assemble
+_CTC = {}
+
+
+def ctc_model():
+    if not _CTC:
+        import torch
+        from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+        _CTC['p'] = Wav2Vec2Processor.from_pretrained(CTC_MODEL)
+        _CTC['m'] = Wav2Vec2ForCTC.from_pretrained(CTC_MODEL).eval()
+    return _CTC['p'], _CTC['m']
+
+
+def ctc_spell(word):
+    w = word.upper().replace('-', '').replace('’', "'")
+    return ''.join(c for c in w if c.isalpha() or c == "'")
+
+
+def ctc_align(text, x16):
+    """Viterbi forced alignment of the script's words on wav2vec2 character posteriors (20 ms frames).
+    Returns [(word, t0, t1, score)] in seconds of x16; t0 is the first character's frame, t1 the frame after its last."""
+    import torch
+    proc, model = ctc_model()
+    with torch.no_grad():
+        inp = proc(x16, sampling_rate=16000, return_tensors='pt')
+        lp = torch.log_softmax(model(inp.input_values).logits[0], -1).numpy()
+    voc = proc.tokenizer.get_vocab(); blank = voc['<pad>']; sep = voc['|']
+    sw = text.split()
+    toks, owner = [], []
+    for k, w in enumerate(sw):
+        if k:
+            toks.append(sep); owner.append(-1)
+        for c in ctc_spell(w):
+            toks.append(voc.get(c, voc['<unk>'])); owner.append(k)
+    ext = [blank]; eo = [-1]
+    for tk, o in zip(toks, owner):
+        ext += [tk, blank]; eo += [o, -1]
+    ext = np.array(ext); S = len(ext); T = lp.shape[0]
+    allow2 = np.zeros(S, bool)
+    allow2[2:] = (ext[2:] != blank) & (ext[2:] != ext[:-2])
+    D = np.full((T, S), -np.inf); Bk = np.zeros((T, S), np.int8)
+    D[0, 0] = lp[0, ext[0]]; D[0, 1] = lp[0, ext[1]]
+    E = lp[:, ext]
+    for t in range(1, T):
+        a = D[t - 1]
+        b = np.concatenate([[-np.inf], a[:-1]])
+        c = np.concatenate([[-np.inf, -np.inf], a[:-2]]); c[~allow2] = -np.inf
+        st = np.stack([a, b, c]); k = np.argmax(st, 0)
+        D[t] = st[k, np.arange(S)] + E[t]; Bk[t] = k
+    s = S - 1 if D[T - 1, S - 1] >= D[T - 1, S - 2] else S - 2
+    path = np.zeros(T, int)
+    for t in range(T - 1, -1, -1):
+        path[t] = s; s -= int(Bk[t, s])
+    out = []
+    for k, w in enumerate(sw):
+        fr = [t for t in range(T) if eo[path[t]] == k]
+        if not fr:
+            out.append([w, None, None, None]); continue
+        out.append([w, fr[0] * 0.02, (fr[-1] + 1) * 0.02, float(np.mean([E[t, path[t]] for t in fr]))])
+    for k in range(len(out)):                       # a word the posteriors never reached: split its neighbours' gap
+        if out[k][1] is None:
+            lo = out[k - 1][2] if k else 0.0
+            hi = next((o[1] for o in out[k + 1:] if o[1] is not None), len(x16) / 16000)
+            out[k][1], out[k][2] = lo, max(lo + 0.03, hi)
+    return out
+
+
+def refine(words, seg, sr=SR):
+    """CTC character frames are spiky: a word's last letter fires early and the sound rings on. Extend each word's end
+    through the voiced region that follows (10 ms frames above loud level - 32 dB), never past the next word's start;
+    pull every onset back over the loud frames just before it (within 120 ms, never into the previous word)."""
+    e = env_db(seg, sr); ref = np.percentile(e, 95); on = e > ref - 32
+    dur = len(seg) / sr
+    W = [[w, a, b] for w, a, b, _ in words]
+    for k, (w, a, b) in enumerate(W):
+        nxt = W[k + 1][1] if k + 1 < len(W) else dur
+        f = int(b / 0.010)
+        while f < len(on) and on[f] and (f + 1) * 0.010 <= nxt:
+            f += 1
+        W[k][2] = max(b, min(nxt, f * 0.010))
+    loud = e > ref - 24                             # onsets: CTC fires on the vowel; pull t0 back over the consonant
+    for k in range(len(W)):
+        prev = W[k - 1][2] if k else 0.0
+        f = g = int(W[k][1] / 0.010)
+        while g > 0 and loud[g - 1] and (g - 1) * 0.010 >= prev and (f - g) < 12:
+            g -= 1
+        W[k][1] = g * 0.010
+        W[k][2] = max(W[k][2], W[k][1] + 0.06)
+        if k + 1 < len(W):
+            W[k][2] = min(W[k][2], max(W[k + 1][1], W[k][1] + 0.03))
+    return W
+
+
+def tighten(seg, sr=SR, longest=0.65, keep=0.50):
+    """shorten silences inside a take longer than `longest` s to `keep` s (cut in the middle of the silence)"""
+    e = env_db(seg, sr); ref = np.percentile(e, 95); quiet = e < ref - 45
+    cuts, f = [], 0
+    while f < len(quiet):
+        if quiet[f]:
+            g = f
+            while g < len(quiet) and quiet[g]:
+                g += 1
+            if f > 0 and g < len(quiet) and (g - f) * 0.010 > longest:
+                cuts.append((f * 0.010, g * 0.010))
+            f = g
+        else:
+            f += 1
+    out, pos, log = [], 0, []
+    for a, b in cuts:
+        mid = (a + b) / 2; drop = (b - a) - keep
+        c0, c1 = int((mid - drop / 2) * sr), int((mid + drop / 2) * sr)
+        out.append(seg[pos:c0]); pos = c1
+        log.append({'at': round(a, 3), 'was_s': round(b - a, 3), 'now_s': keep})
+    out.append(seg[pos:])
+    return np.concatenate(out), log
+
+
 def cmd_assemble():
-    import soxr
+    import soxr, soundfile as sf
     script = load_script()
     chk = json.load(open(os.path.join(VO, 'check.json')))
     pauses = {p['after']: p for p in script.get('pauses', [])}
-    pieces, lines, words = [], [], []
+    pieces, lines, words = [np.zeros(int(HEAD * SR), np.float32)], [], []
     t = HEAD
-    pieces.append(np.zeros(int(HEAD * SR), np.float32))
-    # level: each line's loud level (95th pct of 10 ms frames) matched to the median across picked lines
     picked = []
     for line in script['lines']:
         lid = line['id']
@@ -297,94 +419,50 @@ def cmd_assemble():
         a, b = speech_span(x, SR, rel=-42.0)
         a = max(0.0, a - 0.040); b = min(len(x) / SR, b + 0.120)
         seg = x[int(a * SR):int(b * SR)].copy()
-        fade = int(0.010 * SR)
-        seg[:fade] *= np.linspace(0, 1, fade); seg[-int(0.040 * SR):] *= np.linspace(1, 0, int(0.040 * SR))
-        picked.append((line, n, p, seg, a))
-    lv = [np.percentile(env_db(s, SR), 95) for *_, s, _ in picked]
+        seg, tight = tighten(seg)
+        fi, fo = int(0.010 * SR), int(0.040 * SR)
+        seg[:fi] *= np.linspace(0, 1, fi); seg[-fo:] *= np.linspace(1, 0, fo)
+        picked.append((line, n, p, seg, tight))
+    # level: each line's loud level (95th pct of 10 ms frames) pulled 70 % of the way to the median of the picked lines
+    lv = [np.percentile(env_db(q[3], SR), 95) for q in picked]
     ref = float(np.median(lv))
-    for (line, n, p, seg, a), l in zip(picked, lv):
+    for (line, n, p, seg, tight), l in zip(picked, lv):
         lid = line['id']
-        g = 10 ** ((ref - l) / 20 * 0.7)          # pull 70 % of the way: keeps the read's own shape
-        seg = seg * g
+        g = 10 ** ((ref - l) / 20 * 0.7)
+        seg = (seg * g).astype(np.float32)
         t0 = t
-        pieces.append(seg.astype(np.float32))
-        t += len(seg) / SR
-        # word timings: Whisper words on the trimmed segment, mapped onto the script's own spelling
+        pieces.append(seg); t += len(seg) / SR
         x16 = soxr.resample(seg, SR, 16000).astype(np.float32)
-        r = transcribe(np.concatenate([np.zeros(1600, np.float32), x16, np.zeros(8000, np.float32)]), words=True)
-        hw = [(c['text'].strip(), (c['timestamp'][0] or 0) - 0.1, (c['timestamp'][1] or c['timestamp'][0] or 0) - 0.1) for c in r['chunks']]
-        lw = map_words(line['text'], hw, len(seg) / SR, seg)
-        for w in lw:
-            words.append({'w': w['w'], 't0': round(t0 + w['t0'], 3), 't1': round(t0 + w['t1'], 3), 'line': lid})
-        lines.append({'id': lid, 'text': line['text'], 'style': line['style'], 'beat': line.get('beat'),
-                      't0': round(t0, 3), 't1': round(t, 3), 'take': os.path.relpath(p, ROOT), 'gain_db': round(20 * np.log10(g), 2),
-                      'heard': r['text'].strip()})
-        gap = pauses[lid]['s'] if lid in pauses else GAP_AFTER.get(lid, GAP)
-        if line is script['lines'][-1]:
-            gap = TAIL
+        al = ctc_align(line['text'], x16)
+        W = refine(al, seg)
+        for (w, a, b), (_, _, _, sc) in zip(W, al):
+            words.append({'w': w, 't0': round(t0 + a, 3), 't1': round(t0 + b, 3), 'line': lid})
+        L = {'id': lid, 'text': line['text'], 'style': line['style'], 'beat': line.get('beat'),
+             't0': round(t0, 3), 't1': round(t, 3), 'speech_t0': round(t0 + W[0][1], 3), 'speech_t1': round(t0 + W[-1][2], 3),
+             'take': os.path.relpath(p, ROOT), 'alternates': [os.path.relpath(os.path.join(TAKES, f'{lid}_t{k}.wav'), ROOT)
+                                                               for k in range(1, N_TAKES + 1) if k != n],
+             'why': PICK_WHY.get(lid, 'best score in check.json'), 'gain_db': round(float(20 * np.log10(g)), 2)}
+        if tight:
+            L['tightened'] = tight
+        gap = TAIL if line is script['lines'][-1] else pauses[lid]['s'] if lid in pauses else GAP_AFTER.get(lid, GAP)
         if lid in pauses:
-            lines[-1]['pause_after'] = {'t0': round(t, 3), 't1': round(t + gap, 3), 's': gap, 'for': pauses[lid]['for']}
-        pieces.append(np.zeros(int(round(gap * SR)), np.float32))
-        t += gap
-        print(lid, n, f'{t0:.3f}-{lines[-1]["t1"]:.3f}', ' '.join(w['w'] for w in lw), flush=True)
+            L['pause_after'] = {'t0': round(t, 3), 't1': round(t + gap, 3), 's': gap, 'for': pauses[lid]['for']}
+        lines.append(L)
+        pieces.append(np.zeros(int(round(gap * SR)), np.float32)); t += gap
+        print(lid, n, f'{t0:.3f}-{L["t1"]:.3f}', ' '.join(f'{w}@{a + t0:.2f}' for w, a, b in W), flush=True)
     y = np.concatenate(pieces)
-    pk = np.max(np.abs(y))
-    y *= 10 ** (-3.0 / 20) / pk                   # VO stem: peak at -3 dBFS; the mix sets its level
-    import soundfile as sf
+    y *= 10 ** (-3.0 / 20) / np.max(np.abs(y))    # VO stem peaks at -3 dBFS; the mix sets its level
     sf.write(os.path.join(VO, 'vo.wav'), y, SR, subtype='PCM_24')
     json.dump(words, open(os.path.join(VO, 'words.json'), 'w'), indent=0)
     json.dump({'file': 'audio/vo/vo.wav', 'sr': SR, 'duration': round(len(y) / SR, 3), 'voice': VOICE, 'model': MODEL,
-               'head_s': HEAD, 'tail_s': TAIL, 'lines': lines}, open(os.path.join(VO, 'lines.json'), 'w'), indent=1)
+               'head_s': HEAD, 'tail_s': TAIL, 'word_timing': f'CTC forced alignment ({CTC_MODEL}) + energy refine',
+               'lines': lines}, open(os.path.join(VO, 'lines.json'), 'w'), indent=1)
     print('vo.wav', round(len(y) / SR, 3), 's,', len(words), 'words')
-
-
-def map_words(text, hw, dur, seg):
-    """script words (their own spelling and punctuation) <- Whisper word times; unmatched script words are spread
-    between their matched neighbours. Then the first onset and the last offset are snapped to the energy envelope,
-    and every boundary between two words is nudged to the quietest 10 ms frame within 60 ms."""
-    sw = text.split()
-    sn = [(norm_words(w) or [''])[0] for w in sw]
-    hn = [(norm_words(w) or [''])[0] for w, _, _ in hw]
-    sm = difflib.SequenceMatcher(a=[s if s not in SOUNDALIKE else s for s in sn],
-                                 b=[next((k for k, v in SOUNDALIKE.items() if h in v), h) for h in hn], autojunk=False)
-    T = [None] * len(sw)
-    for blk in sm.get_matching_blocks():
-        for k in range(blk.size):
-            _, a, b = hw[blk.b + k]
-            T[blk.a + k] = [max(0.0, a), max(0.0, b)]
-    # fill gaps
-    i = 0
-    while i < len(sw):
-        if T[i] is None:
-            j = i
-            while j < len(sw) and T[j] is None:
-                j += 1
-            lo = T[i - 1][1] if i > 0 else 0.0
-            hi = T[j][0] if j < len(sw) else dur
-            step = (hi - lo) / (j - i)
-            for k in range(i, j):
-                T[k] = [lo + step * (k - i), lo + step * (k - i + 1)]
-            i = j
-        else:
-            i += 1
-    e = env_db(seg, SR)
-    ref = np.percentile(e, 95)
-    on = np.where(e > ref - 30)[0]
-    if len(on):
-        T[0][0] = on[0] * 0.010
-        T[-1][1] = min(dur, (on[-1] + 1) * 0.010)
-    for k in range(len(T) - 1):
-        bnd = (T[k][1] + T[k + 1][0]) / 2
-        lo, hi = int(max(0, bnd - 0.06) / 0.010), int(min(dur, bnd + 0.06) / 0.010)
-        if hi > lo and hi <= len(e):
-            q = (lo + int(np.argmin(e[lo:hi]))) * 0.010 + 0.005
-            if T[k][1] > T[k + 1][0] - 0.005:      # touching words share the quiet frame
-                T[k][1] = T[k + 1][0] = q
-            else:                                   # a real gap: keep it, but don't let a word cross the quiet frame
-                T[k][1] = min(T[k][1], max(q, T[k][0] + 0.03)); T[k + 1][0] = max(T[k + 1][0], min(q, T[k + 1][1] - 0.03))
-    for k in range(len(T)):
-        T[k][1] = max(T[k][1], T[k][0] + 0.03)
-    return [{'w': w, 't0': a, 't1': b} for w, (a, b) in zip(sw, T)]
+    # word check on the assembled file
+    r = transcribe(load(os.path.join(VO, 'vo.wav'), 16000))
+    ref_w = [w for l in script['lines'] for w in norm_words(l['text'])]
+    errs, ops = word_errors(ref_w, norm_words(r['text']))
+    print('whisper on vo.wav:', errs, ops, '|', r['text'].strip())
 
 
 if __name__ == '__main__':
