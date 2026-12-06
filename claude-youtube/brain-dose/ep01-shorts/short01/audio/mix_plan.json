@@ -266,9 +266,10 @@
    "sound": "creak",
    "class": "small",
    "align": "onset",
-   "dur": 0.6,
+   "dur": 0.5,
    "trim_db": -3.0,
-   "why": "the guard steps up onto the wooden footstool: a small creak (the bench creak, its first 0.6 s)"
+   "why": "the guard steps up onto the wooden footstool: a small creak (0.5 s of the bench creak, from 0.6 s in: its first 0.6 s is near silence)",
+   "skip_s": 0.6
   },
   {
    "at": "s01.glass.lift",
