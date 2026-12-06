@@ -77,3 +77,20 @@ Independent reads, bar 42/60 (a new reader each round):
   the author has the set (30 Nov 2026).
 
 **Winner:** to be filled in from YouTube's Test & Compare.
+
+## Set 4: the CCN package (not in git)
+
+After the CCN check of 6 December 2026 (handbook `claude-youtube.md` §9): one YouTube title for all three, "One Word at
+the Airport. Now She's Serving Life" (47 characters; backup "A Flight Attendant, a Free Trip, and a Life Sentence"), and
+three different hooks. Drawn by `gfx/thumb_youtube4.html`, sheet `gfx/thumb_sheet4.html` (`out/thumbs4/SHEET_thumbs4.jpg`);
+the photographs, the generated scene and every JPG stay in `out/` (git-ignored) until the family agrees to publicity use.
+
+| Variant | Hook | Picture |
+| --- | --- | --- |
+| A "IS THIS YOURS?" | airport fear, the moment before | a generated inspection scene (Higgsfield GPT Image 2.6, 16:9 2K high, about 4 credits, the author's go of 6 Dec; no person, no text: `out/thumbs/src/gen/a_scene_1.png`): a steel table under a fluorescent tube, blue-gloved hands with their sleeves pulling taped packets from the tote's slit, red-sewn lining; Dawn's holiday snapshot (photo 03) laid on the steel as a worn print |
+| B no text | career to cell | her flight-attendant photo (04) in warm light, torn along a red-stitched seam into the film's own cell render (M7: her statue on the bunk in the barred window's shaft) |
+| C "YOU WON." | the prize's irony | her laugh (photo 01) large between two cell bars, cold |
+
+The transcript check of Galloway's talk argues for A: the title already gives the outcome, so B and C (the cell) repeat it
+and show the after; A is the moment before ("click to unpause"). Lead the Test & Compare with A. A drawn barred-light
+patch in B read as a barcode and was replaced by the M7 render; C's face was enlarged until it read at 160 px.
