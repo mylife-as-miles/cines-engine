@@ -330,7 +330,8 @@ function f1Scroll(d) {
 function shotF1(t, g) {
   const d = dr(t, B.s19), caught = t >= B.toe;
   POPW.pavement(g, Object.assign({ scroll: f1Scroll(d), lip: F1LIP, lw: 2.75 * F1.z }, F1CAM));
-  POPP.figure(g, 'sam', Object.assign(f1Fig(d, caught ? 'scuffed' : 'yellow'), { scuff: caught ? 1 + (d % 2) : 0 }));
+  // v2.1: the scuff as World's opt-in smudge (grey-brown, on the front of the toe cap, clear of the stitch): reads at phone size
+  POPP.figure(g, 'sam', Object.assign(f1Fig(d, caught ? 'scuffed' : 'yellow'), { scuff: caught ? 'smudge' : 0 }));
 }
 const VAC_HOLD = 16 / 24;   // look_vacancy_v2 exposures 4, 6, 6, 24: drawing 3 (the held one) from local frame 16
 const F2FIX0 = 2 / 24;   // Characters' P7: hat_fix_v3 (from 5 deg, no pop) then look_vacancy_v2; its held drawing starts inside the first 2 s, the last 3 s hold
