@@ -50,8 +50,10 @@
    POPP.short03.partner(g, o)   default pose s03_partner_listen, facing -1; expr 'sleepy' = a shut blink, 'smile' | 'happy'
        | 'calm' = her smile, 'o'; recog n (no pose given) = s03_partner_recognise drawing n.
    POPP.short03.samConv(g, o)   default s03_sam_listen, facing 1 (flat / pupil / pupils / gaze as above).
-   POPP.short03.samSeat(g, o)   default s03_sam_sit_look, facing 1; no x, y, seat: Sets' seat (300, 1330), table top 1230.
-   POPP.short03.examiner(g, o)  default s03_exam_hold, facing -1; no x, y, seat: Sets' seat (800, 1330), table top 1230.
+   POPP.short03.samSeat(g, o)   default s03_sam_sit_look, facing 1; no x, y, seat: Sets' seat (300, 1330), table top 1230,
+       scale 1.3. Rest hands land on his own side (x about 430 / 400); opts.aimF / aimB move them (the tb gives way).
+   POPP.short03.examiner(g, o)  default s03_exam_hold, facing -1; no x, y, seat: Sets' seat (800, 1330), table top 1230,
+       scale 1.3. Rest hands on his own side (x about 680 / 690).
    POPP.short03.worker(g, o)    o.who 'clerk_a'..'clerk_d' or o.n 0-3; default s03_clerk_sort, scale .48.
    POPP.short03.samFlatEye(g, info, {pupil, pupils, blink, pose, drawing, mod}) -> {eyeL, eyeR, eyes}   flat eyes over a
        Sam already drawn (info from samConv / figure).
@@ -332,7 +334,7 @@
   const SB0 = { seat: 1, turn: .35, root: [-.06, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }) };
   const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y], fl: 1 }, x2));
   const ST0 = X(SB0, { lean: 10, tilt: 2, tuck: .4, head: { tilt: -14, dx: .05 }, expr: 'neutral',
-    aF: ON(-.08, -.03, 'relax', -6, 'front'), aB: ON(-.18, -.03, 'relax', -6, 'back') });   // rest hands on his own side of the table
+    aF: ON(-.23, -.03, 'relax', -6, 'front'), aB: ON(-.30, -.03, 'relax', -6, 'back') });   // rest hands on his own side of the table
   NEW.s03_sam_sit_look = { loop: true, follow: true, keys: [X(ST0, { fr: 6 }), X(ST0, { tst: 1.01, head: { tilt: -15 }, fr: 6 })] };
   NEW.s03_sam_glance_aside = { loop: false, follow: true, hero: 0, keys: [
     X(ST0, { fr: 2 }),
@@ -359,7 +361,7 @@
   const EP = (tag, td) => { const T = t => PAGE_AIMS[t]; const p = Array.isArray(tag) ? lerp2(T(tag[0]), T(tag[1]), tag[2]) : T(tag); return EAP(td ? add(p, td) : p); };
   const EH = (tag, td, s, x2) => Object.assign({ at: 'aim', ap: EP(tag, td), ao: [0, 0], hi: 'aim', tag, td: td || null, s: s || 'grip', b: -1, r: 0, z: 'front' }, x2);
   const EB = X(SB0, { turn: .4, lean: 2, arch: -.02, tilt: -2, tuck: .5, head: { tilt: -4, dx: .02 }, expr: 'deadpan',
-    aB: ON(-.18, -.03, 'relax', -6, 'back'), aF: ON(-.10, -.03, 'relax', -6, 'front') });   // rest hands on his own side
+    aB: ON(-.30, -.03, 'relax', -6, 'back'), aF: ON(-.28, -.03, 'relax', -6, 'front') });   // rest hands on his own side
   NEW.s03_exam_next = { loop: false, follow: true, hero: 2, keys: [
     X(EB, { head: { tilt: 4 }, aF: EH(['pile', 'stack', .7], [0, -70], 'open', { ra: 40, ao: [0, -.6], tb: null, fl: 0 }), fr: 2 }),   // 0 the hand back to the stack
     X(EB, { lean: -2, head: { tilt: 10 }, aF: EH('stack', [0, -10], 'grip', { ra: 80, ao: [0, -.25], tb: null, fl: 0 }), card: 1, fr: 2 }),   // 1 takes the top card
@@ -848,7 +850,7 @@
     // opts.aimF / aimB move a table-space (tb) hand too: the key's tb gives way to the page's aim
     for (const sd of ['F', 'B']) {
       const q = k['a' + sd];
-      if (o['aim' + sd] && q && q.tb && q.at !== 'aim') o.mod = merge(o.mod || {}, { ['a' + sd]: { at: 'aim', tb: null, fl: 0 } });
+      if (o['aim' + sd] && q && q.tb && q.at !== 'aim') o.mod = merge(o.mod || {}, { ['a' + sd]: { at: 'aim', tb: null } });
     }
     // held cards: keys mark card (F) / cardB (B); the page's holdF / holdB functions draw them, else the default card
     const cs = ch === CAST.examiner ? CARD_SIZE.examiner : CARD_SIZE.clerk;
@@ -934,9 +936,9 @@
     else if (o.expr === 'o') hx.mouth = 'o';
     o.hx = hx; delete o.expr;
   }, -1);
-  const seatDefault = (seat, table) => o => { if (o.seat == null && o.x == null && o.y == null) { o.seat = { x: seat[0], y: seat[1] }; if (o.table == null) o.table = { top: table }; } };
-  const samSeatHook = hook('sam', 's03_sam_sit_look', seatDefault(STG.samTable.seat, STG.samTable.table), 1);
-  const examinerHook = hook('examiner', 's03_exam_hold', seatDefault(STG.examiner.seat, STG.examiner.table), -1);
+  const seatDefault = (seat, table, scale) => o => { if (o.seat == null && o.x == null && o.y == null) { o.seat = { x: seat[0], y: seat[1] }; if (o.table == null) o.table = { top: table }; if (o.scale == null) o.scale = scale; } };
+  const samSeatHook = hook('sam', 's03_sam_sit_look', seatDefault(STG.samTable.seat, STG.samTable.table, STG.samTable.scale), 1);
+  const examinerHook = hook('examiner', 's03_exam_hold', seatDefault(STG.examiner.seat, STG.examiner.table, STG.examiner.scale), -1);
   const workerHook = hook(o => o.who || CLERKS[((o.n || 0) % 4 + 4) % 4], 's03_clerk_sort', o => { if (o.scale == null) o.scale = STG.clerk.scale; });
   // Sam's flat eyes over a Sam already drawn (info from samConv / figure); o: pupil, pupils, blink, pose, drawing, mod
   function samFlatEye(g, info, o) {

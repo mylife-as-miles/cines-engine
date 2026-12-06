@@ -414,7 +414,8 @@ B.samLift = q12(B.hoodUp - 8 / 24);                              // Sam's hands 
 B.handsIn = q12(B.samLift + 8 / 24), B.touch = q12(B.samLift + 16 / 24), B.pairUp = q12(B.samLift + fod('lift_v2', 4) / 24);
 B.hoodDown = B.pairUp + 8 / 24;                                  // the pair clear: he lowers the glass (STRAIN + 2 on)
 B.carry = Math.max(B.carry, q12(B.samLift + fod('lift_v2', 7) / 24));   // from the cradle
-B.carryN = Math.max(1, Math.round((SET_X - LIFT_X) / STRIDE));
+const CARRY = 'carry_pair_v2', CARRY_OK = has(CARRY), STRIDE_C = CARRY_OK ? POPP.stride('sam', CARRY, S) : STRIDE;   // Characters' carry: stroll legs, the pair cradled
+B.carryN = Math.max(1, Math.round((SET_X - LIFT_X) / STRIDE_C));
 B.carryEnd = B.carry + B.carryN / 12;
 B.pairDown = B.carryEnd + fod(SETD, 3) / 24;                     // set_down_v2 3: CONTACT, the pair on the floor
 B.sit = Math.max(B.sit, B.carryEnd + fod(SETD, 6) / 24);
@@ -435,6 +436,7 @@ function samD(t) {
     return Object.assign(base, { x: LIFT_X, facing: -1, pose: 'lift_v2', t: tl, inBox: t >= B.handsIn && t < B.pairUp + 8 / 24, pair: t >= B.pairUp });
   }
   if (t < B.carryEnd) { const d = dr(t, B.carry), u = clamp(d / B.carryN, 0, 1);
+    if (CARRY_OK) return Object.assign(base, { x: lerp(LIFT_X, SET_X, u), facing: 1, pose: CARRY, drawing: d % POPP._POSES[CARRY].keys.length, pair: true });
     return Object.assign(base, { x: lerp(LIFT_X, SET_X, u), facing: 1, pose: 'walk', drawing: d % 8, carry: true, mod: { aF: { h: [0.42, 0.3], s: 'grip' }, aB: { h: [0.34, 0.36], s: 'grip' } } }); }
   if (t < B.sit) { const p = poseOr(SETD, 'stand_v2'), tl = t - B.carryEnd, d = POPP.drawingAt(p, tl).drawing;
     return Object.assign(base, { x: SET_X, facing: SEAT_FACE, pose: p, t: tl, pair: d <= 3, pairFlip: SEAT_FACE < 0, floorPair: d > 3, standin: p !== SETD ? SETD : null }); }
@@ -566,7 +568,7 @@ function cues() {
   C.cue('guard.hat', B.hat, 'foley', 'the guard fixes his hat beside the jewels');
   C.onesOf('hat_fix_v2', B.hat, 'hat fix');
   C.cue('end', B.end - 1 / 24, 'cut', 'hard cut to black: the last frame');
-  const WANT_POSES = ['form_slam_v2', 'stamp_high_v2', 'write_v2', 'put_back_v2', 'exhausted_v2', 'deal_v2', 'circle_tuesday_v2', 'read_slip_v2', 'unlock_v2', 'lift_glass_step_v2', 'set_down_v2'];
+  const WANT_POSES = ['form_slam_v2', 'stamp_high_v2', 'write_v2', 'put_back_v2', 'exhausted_v2', 'deal_v2', 'circle_tuesday_v2', 'read_slip_v2', 'unlock_v2', 'lift_glass_step_v2', 'carry_pair_v2', 'set_down_v2'];
   const WANT_PROPS = ['form', 'windowOpen', 'glassHood', 'key', 'card', 'jewelsInCase', 'stool'];
   return C.export({ standins: WANT_POSES.filter(p => !has(p)).concat(WANT_PROPS.filter(n => !kit(n)).map(n => 'POPW.shorts.' + n)) });
 }

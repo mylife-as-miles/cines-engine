@@ -621,11 +621,18 @@
    "what": "the lock clicks open"
   },
   {
-   "id": "s01.glass.lift",
-   "t": 33,
-   "frame": 792,
+   "id": "s01.guard.stepUp",
+   "t": 32.833,
+   "frame": 788,
    "kind": "foley",
-   "what": "the guard lifts the glass case (on his toes, straining)"
+   "what": "the guard steps up onto his wooden footstool (a small creak)"
+  },
+  {
+   "id": "s01.glass.lift",
+   "t": 33.167,
+   "frame": 796,
+   "kind": "foley",
+   "what": "the guard lifts the glass case from his footstool, straining"
   },
   {
    "id": "s01.shoes.lift2",
@@ -640,6 +647,13 @@
    "frame": 826,
    "kind": "foley",
    "what": "he sets it back down over the empty box (soft)"
+  },
+  {
+   "id": "s01.guard.stepDown",
+   "t": 34.833,
+   "frame": 836,
+   "kind": "foley",
+   "what": "the guard steps down off the footstool, both feet on the floor"
   },
   {
    "id": "s01.shoes.floor",

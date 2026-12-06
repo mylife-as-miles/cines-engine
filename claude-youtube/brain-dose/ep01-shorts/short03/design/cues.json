@@ -25,15 +25,15 @@
   },
   {
    "shot": "FACE1",
-   "t": 8.167,
-   "frame": 196,
-   "what": "Sam's face close-up: the pupils slide, pop out and run"
+   "t": 8.333,
+   "frame": 200,
+   "what": "Sam's face close-up (flat eyes): the pupils slide, pop out and run"
   },
   {
    "shot": "WALL",
    "t": 9.417,
    "frame": 226,
-   "what": "the pupil-escape wall: the pupils duck behind a thin line-art wall under a looming eye"
+   "what": "the pupil wall: the pupils hide behind a thin line-art wall under a looming eye"
   },
   {
    "shot": "FACE2",
@@ -128,7 +128,7 @@
    "frame": 94,
    "kind": "text",
    "what": "\"17 x 19\" pops in (3 drawings) under the eyes",
-   "x": 505,
+   "x": 540,
    "anchor": "S3_2 seventeen"
   },
   {
@@ -136,7 +136,7 @@
    "t": 6.167,
    "frame": 148,
    "kind": "foley",
-   "what": "tiny blink (2 drawings): quiet room-tone tick",
+   "what": "tiny blink (3 drawings: half, shut, half): quiet room-tone tick",
    "x": 540,
    "anchor": "S3_2 end + 0.75 s"
   },
@@ -146,7 +146,7 @@
    "frame": 172,
    "kind": "foley",
    "what": "pull back: the eyes rush away (2 smear drawings on 1s), zoom lines",
-   "x": 770
+   "x": 540
   },
   {
    "id": "s03.cut.TWO1",
@@ -160,33 +160,33 @@
    "t": 7.583,
    "frame": 182,
    "kind": "foley",
-   "what": "the bubble empties: three dots slip out of it and fall (2 drawings apart)",
+   "what": "Sam jolts; his bubble empties: three dots slip out of it and fall (a drawing apart)",
    "x": 430,
    "anchor": "S3_3 Did"
   },
   {
    "id": "s03.two.drift",
-   "t": 8.083,
-   "frame": 194,
+   "t": 7.917,
+   "frame": 190,
    "kind": "sync",
-   "what": "the empty bubble drifts off to the left edge (5 drawings)",
-   "x": 200
+   "what": "the empty bubble drifts off to the upper left (4 drawings)",
+   "x": 150
   },
   {
    "id": "s03.cut.FACE1",
-   "t": 8.167,
-   "frame": 196,
+   "t": 8.333,
+   "frame": 200,
    "kind": "cut",
-   "what": "Sam's face close-up: the pupils slide, pop out and run"
+   "what": "Sam's face close-up (flat eyes): the pupils slide, pop out and run"
   },
   {
    "id": "s03.face.slide",
-   "t": 8.333,
-   "frame": 200,
+   "t": 8.5,
+   "frame": 204,
    "kind": "sync",
-   "what": "his pupils slide to the back corner",
-   "x": 380,
-   "anchor": "S3_3 try"
+   "what": "his pupils slide to the back corner of his eye",
+   "x": 560,
+   "anchor": "S3_3 try + 2 drawings"
   },
   {
    "id": "s03.face.escape",
@@ -194,7 +194,7 @@
    "frame": 210,
    "kind": "foley",
    "what": "PUPIL SLIP: the pupils pop out of his eye (1s) and hop off screen left",
-   "x": 380,
+   "x": 560,
    "anchor": "S3_3 escape"
   },
   {
@@ -202,22 +202,22 @@
    "t": 9.417,
    "frame": 226,
    "kind": "cut",
-   "what": "the pupil-escape wall: the pupils duck behind a thin line-art wall under a looming eye"
+   "what": "the pupil wall: the pupils hide behind a thin line-art wall under a looming eye"
   },
   {
    "id": "s03.wall.run",
    "t": 9.417,
    "frame": 226,
    "kind": "foley",
-   "what": "two pupils scurry in from the right (tiny feet)",
+   "what": "two pupils scurry in from the right (tiny feet) and vanish behind the wall",
    "x": 900
   },
   {
    "id": "s03.wall.duck",
    "t": 9.75,
    "frame": 234,
-   "kind": "foley",
-   "what": "they duck behind the thin wall",
+   "kind": "sync",
+   "what": "they are hidden behind the thin wall; the looming eye blinks",
    "x": 560,
    "anchor": "S3_4 Eye"
   },
@@ -251,8 +251,8 @@
    "t": 12.5,
    "frame": 300,
    "kind": "foley",
-   "what": "the pupils zip back into his eye (1s), a little ping",
-   "x": 380
+   "what": "the pupils zip back into his eye (1s): SNAP, then a blink",
+   "x": 560
   },
   {
    "id": "s03.cut.EXAM",
@@ -263,11 +263,11 @@
   },
   {
    "id": "s03.exam.card1",
-   "t": 14.083,
-   "frame": 338,
+   "t": 13.917,
+   "frame": 334,
    "kind": "foley",
-   "what": "card shuffle: the examiner raises card 1 (easy: one line, one ?)",
-   "x": 640,
+   "what": "card shuffle: the examiner raises card 1 (easy: two rules, one ?)",
+   "x": 620,
    "anchor": "S3_5 Across - 0.25"
   },
   {
@@ -300,26 +300,26 @@
    "t": 15.667,
    "frame": 376,
    "kind": "foley",
-   "what": "card 1 laid on the done pile",
+   "what": "card 1 laid on the done pile; the next card taken from the stack",
    "x": 560,
    "anchor": "S3_5 people"
   },
   {
    "id": "s03.exam.card2",
-   "t": 16.167,
-   "frame": 388,
+   "t": 16.083,
+   "frame": 386,
    "kind": "foley",
-   "what": "card shuffle: card 2 (harder: four lines)",
-   "x": 640
+   "what": "card 2 raised (harder: four rules, two ?)",
+   "x": 620
   },
   {
    "id": "s03.exam.glance2",
-   "t": 16.417,
-   "frame": 394,
+   "t": 16.833,
+   "frame": 404,
    "kind": "sync",
-   "what": "Sam's eyes flick aside for a moment",
+   "what": "Sam's eyes flick aside and back",
    "x": 330,
-   "anchor": "S3_5 away (1)"
+   "anchor": "S3_5 more"
   },
   {
    "id": "s03.exam.ans2",
@@ -335,18 +335,17 @@
    "t": 17.583,
    "frame": 422,
    "kind": "foley",
-   "what": "card 2 laid on the done pile",
+   "what": "card 2 to the done pile; the next taken",
    "x": 560,
    "anchor": "S3_5 as"
   },
   {
    "id": "s03.exam.card3",
-   "t": 17.833,
-   "frame": 428,
+   "t": 18,
+   "frame": 432,
    "kind": "foley",
-   "what": "card shuffle: card 3 (hardest: dense lines, five ?)",
-   "x": 640,
-   "anchor": "S3_5 questions"
+   "what": "card 3 raised (hardest: dense rules, five ?)",
+   "x": 620
   },
   {
    "id": "s03.exam.away3",
@@ -380,7 +379,7 @@
    "t": 22,
    "frame": 528,
    "kind": "sync",
-   "what": "and the answer comes (looking away)",
+   "what": "and the answer comes (still looking away)",
    "x": 330,
    "anchor": "S3_5 improved"
   },
@@ -389,9 +388,17 @@
    "t": 22.75,
    "frame": 546,
    "kind": "foley",
-   "what": "card 3 to the done pile; the examiner's small nod",
+   "what": "card 3 to the done pile",
    "x": 560,
    "anchor": "S3_5 performance"
+  },
+  {
+   "id": "s03.exam.nod",
+   "t": 23.583,
+   "frame": 566,
+   "kind": "sync",
+   "what": "the examiner's small neutral nod",
+   "x": 800
   },
   {
    "id": "s03.cut.CMP",
@@ -410,21 +417,21 @@
   },
   {
    "id": "s03.cmp.selA",
-   "t": 25.917,
-   "frame": 622,
+   "t": 26.75,
+   "frame": 642,
    "kind": "foley",
-   "what": "averted-gaze panel: the word is circled (quick)",
-   "x": 700,
-   "anchor": "S3_6 direct"
+   "what": "averted-gaze panel (bottom): the word is circled",
+   "x": 690,
+   "anchor": "S3_6 slowed"
   },
   {
    "id": "s03.cmp.selD",
-   "t": 27.667,
-   "frame": 664,
+   "t": 27.583,
+   "frame": 662,
    "kind": "foley",
-   "what": "direct-gaze panel: the word is circled (late)",
-   "x": 700,
-   "anchor": "S3_6 down"
+   "what": "direct-gaze panel (top): the same word circled a beat later",
+   "x": 740,
+   "anchor": "S3_6 people (end)"
   },
   {
    "id": "s03.cmp.push",
@@ -448,7 +455,7 @@
    "frame": 682,
    "kind": "foley",
    "what": "match cut: the office opens out of his head (iris, 5 drawings); filing-room tone",
-   "x": 560
+   "x": 540
   },
   {
    "id": "s03.office.tag",
@@ -463,8 +470,8 @@
    "t": 29,
    "frame": 696,
    "kind": "foley",
-   "what": "a worker pulls a drawer: the giant eye is in the way; he jolts back",
-   "x": 190,
+   "what": "a clerk pulling a drawer meets the giant eye; he stops short and leans back",
+   "x": 120,
    "anchor": "S3_6 finding"
   },
   {
@@ -472,9 +479,18 @@
    "t": 29.667,
    "frame": 712,
    "kind": "sync",
-   "what": "a worker stuck between two word cards; another flusters",
-   "x": 560,
+   "what": "another clerk is stuck between two word cards; a third stops short",
+   "x": 520,
    "anchor": "S3_6 choosing"
+  },
+  {
+   "id": "s03.office.diff",
+   "t": 31.667,
+   "frame": 760,
+   "kind": "foley",
+   "what": "the eyes loom a little closer: the cabinets rattle",
+   "x": 540,
+   "anchor": "S3_6 difficult"
   },
   {
    "id": "s03.office.avert",
@@ -490,7 +506,7 @@
    "t": 34.083,
    "frame": 818,
    "kind": "foley",
-   "what": "the eyes withdraw up out of the office (whoosh up, 4 drawings)",
+   "what": "the eyes withdraw up through the ceiling hatch (whoosh up, 4 drawings)",
    "x": 540,
    "anchor": "S3_7 away"
   },
@@ -499,8 +515,8 @@
    "t": 34.667,
    "frame": 832,
    "kind": "foley",
-   "what": "the board flips: GAZE AVERSION: looking away (a flap)",
-   "x": 510,
+   "what": "the board drops in on its cords: GAZE AVERSION: looking away (a soft swing)",
+   "x": 540,
    "anchor": "S3_7 gaze"
   },
   {
@@ -508,7 +524,7 @@
    "t": 36,
    "frame": 864,
    "kind": "foley",
-   "what": "workers calmly resume sorting: drawers, cards tray to tray (soft paper)",
+   "what": "the clerks calmly resume: drawers, a card found, cards into the tray (soft paper)",
    "x": 540,
    "anchor": "S3_7 It"
   },
@@ -533,8 +549,8 @@
    "t": 41,
    "frame": 984,
    "kind": "sync",
-   "what": "he reaches for his empty bubble at the left edge",
-   "x": 150,
+   "what": "he reaches up for his empty bubble at the upper left",
+   "x": 170,
    "anchor": "S3_8 answering"
   },
   {
@@ -542,8 +558,8 @@
    "t": 41.5,
    "frame": 996,
    "kind": "foley",
-   "what": "grabs the bubble (a soft squeak)",
-   "x": 150,
+   "what": "takes hold of the bubble (a soft squeak)",
+   "x": 170,
    "anchor": "S3_8 you"
   },
   {
@@ -551,8 +567,8 @@
    "t": 41.833,
    "frame": 1004,
    "kind": "sync",
-   "what": "pulls it back in (6 drawings)",
-   "x": 300,
+   "what": "pulls it in over his head and lets go (1s smear on the pull)",
+   "x": 330,
    "anchor": "S3_8 don't"
   },
   {
@@ -578,7 +594,7 @@
    "t": 47.333,
    "frame": 1136,
    "kind": "sync",
-   "what": "a tiny beat of recognition (the partner's nod, Sam's calm)",
+   "what": "a tiny beat of recognition (her small nod, his closed smile)",
    "x": 700
   },
   {
@@ -599,9 +615,9 @@
   "ecuOut": 7.333,
   "two": 7.333,
   "dots": 7.583,
-  "drift": 8.083,
-  "face": 8.167,
-  "slide": 8.333,
+  "drift": 7.917,
+  "face": 8.333,
+  "slide": 8.5,
   "escape": 8.75,
   "wall": 9.417,
   "duck": 9.75,
@@ -609,25 +625,26 @@
   "duck2": 11.667,
   "back": 12.333,
   "exam": 13.917,
+  "card1": 13.917,
   "src1": 14.25,
   "tagIR": 14.583,
-  "card1": 14.083,
   "ans1": 15,
   "file1": 15.667,
-  "card2": 16.167,
-  "glance2": 16.417,
+  "card2": 16.083,
+  "glance2": 16.833,
   "ans2": 17.167,
   "file2": 17.583,
-  "card3": 17.833,
+  "card3": 18,
   "away3": 18.5,
   "tryBack": 19.417,
   "away4": 21,
   "ans3": 22,
   "file3": 22.75,
+  "nod": 23.583,
   "cmp": 24,
   "src2": 24.333,
-  "selA": 25.917,
-  "selD": 27.667,
+  "selA": 26.75,
+  "selD": 27.583,
   "push": 28,
   "office": 28.417,
   "find": 29,
