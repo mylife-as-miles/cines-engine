@@ -18,8 +18,10 @@
 The episode's checks (a reduced set, on audio/ep01_full_mix.wav, its stems and mix_report_ep01.json): Whisper on the
 whole mix against every line of the script; the forced choice for the story and hero effects of acts 2-5 that have a
 description in EP_WHAT; the bells' clear space (the music stem's loudness through each bell against the second before
-it); the dead cuts (the music stem after the drill and after the freeze is digital silence until the next piece); and
-the timeline against the picture when the mp4 exists.
+it); the dead cuts (the music stem after the drill and after the freeze is digital silence until the next piece); and,
+when the mp4 exists, the delivered file itself: its frame count, its video stream's MD5 against Look's
+out/ep01_full_picture.mp4, its AAC's loudness and decoded true peak, the AAC's lag against the WAV at every story and
+hero effect, and earshot's timeline of the mp4 (its own audio and picture cuts) with every onset-aligned effect as a cue.
 """
 import json, os, sys
 import numpy as np
@@ -163,7 +165,11 @@ def episode():
         res['dead_cuts'][name] = {'from_s': t0, 'to_s': t1, 'music_stem_peak_dbfs': round(float(mx.db(np.abs(seg).max() + 1e-12)), 1)}
         print('dead cut', name, res['dead_cuts'][name], flush=True)
     if os.path.exists(video):
-        tl = api.timeline(mixf, video=video)
+        res['mp4'] = mp4_checks(video, rep, mixf)
+        # the timeline on the mp4 itself (its AAC and its picture cuts), with every onset-aligned effect as a cue
+        sheet = {'fps': 24, 'events': [{'f': c['frame'], 'kind': 'foley', 'id': f"{c['at'] if isinstance(c['at'], str) else c['at'][0]}:{c['sound']}"}
+                                       for c in rep['cues'] if c['align'] == 'onset']}
+        tl = api.timeline(video, cues=sheet)
         res['timeline'] = tl.get('summary') if isinstance(tl, dict) else str(tl)
         if isinstance(tl, dict):
             for k in ('sync', 'cuts'):
@@ -172,6 +178,42 @@ def episode():
     else:
         res['timeline'] = f'not run: {os.path.relpath(video, EP01)} does not exist yet'
     json.dump(res, open(A('audio', 'listen_report_ep01.json'), 'w'), indent=1, default=str)
+
+
+def mp4_checks(video, rep, mixf):
+    """the delivered file: its frames and lengths, its video stream against Look's picture (MD5), its AAC's loudness
+    and decoded true peak (4x oversampled), and the AAC's lag against the WAV master at the story and hero effects"""
+    import subprocess
+    import mix_ep01_full as mf
+    pic = A('out', 'ep01_full_picture.mp4')
+    probe = lambda f, s: json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', s, '-count_packets', '-show_entries',
+                                                    'stream=codec_name,nb_read_packets,duration,sample_rate,channels,bit_rate',
+                                                    '-of', 'json', f], capture_output=True, text=True, check=True).stdout)['streams'][0]
+    md5 = lambda f: subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-map', '0:v:0', '-c', 'copy', '-f', 'md5', '-'],
+                                   capture_output=True, text=True, check=True).stdout.strip()
+    v, a = probe(video, 'v:0'), probe(video, 'a:0')
+    m = {'file': os.path.relpath(video, EP01), 'video_frames': int(v['nb_read_packets']), 'video_s': float(v['duration']),
+         'audio': f"{a['codec_name']} {a['sample_rate']} Hz {a['channels']} ch {round(int(a.get('bit_rate', 0)) / 1000)} kb/s",
+         'audio_s': float(a['duration'])}
+    m['picture_frames'] = int(probe(pic, 'v:0')['nb_read_packets'])
+    m['video_md5'], m['picture_md5'] = md5(video), md5(pic); m['video_identical'] = m['video_md5'] == m['picture_md5']
+    y, w = mx.load(video), mx.load(mixf)
+    m['decoded_samples'], m['wav_samples'] = len(y), len(w)
+    m['integrated_lufs'] = round(mx.lufs(y), 2); m['true_peak_dbtp'] = round(float(mx.db(mf.true_peaks(y).max())), 2)
+    m['ffmpeg_ebur128'] = mx.ebur128(video)
+    lags = []
+    for c in rep['cues']:
+        if c['class'] not in ('story', 'hero'): continue
+        i0 = int((c['attack_s'] - 0.05) * mx.SR); n = int(0.25 * mx.SR)
+        if i0 < 480 or i0 + n + 480 > min(len(y), len(w)): continue
+        ref, seg = w[i0:i0 + n].mean(axis=1), y[i0 - 480:i0 + n + 480].mean(axis=1)
+        d = int(np.argmax(np.correlate(seg, ref, mode='valid'))) - 480
+        lags.append({'at': c['at'], 'sound': c['sound'], 't': c['attack_s'], 'lag_samples': d})
+    m['aac_lag_samples'] = {'events': len(lags), 'max_abs': max(abs(l['lag_samples']) for l in lags) if lags else None,
+                            'nonzero': [l for l in lags if l['lag_samples']]}
+    print('mp4:', {k: v for k, v in m.items() if k not in ('aac_lag_samples',)}, '| lag', {k: v for k, v in m['aac_lag_samples'].items() if k != 'nonzero'},
+          len(m['aac_lag_samples']['nonzero']), 'nonzero', flush=True)
+    return m
 
 
 if __name__ == '__main__':

@@ -349,8 +349,8 @@ every 2 drawings, as each sheet says. Every effect aligned on its attack has tha
 ### Mix (`mix_report_ep01.json`)
 
 - Loudness: −14.0 LUFS integrated (ffmpeg −14.0), LRA 4.2 LU.
-- By act: −14.24, −13.82, −14.14, −13.82 and −14.38 LUFS.
-- True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.06 dBTP** decoded and
+- By act: −14.24, −13.82, −14.14, −13.82 and −14.40 LUFS.
+- True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.07 dBTP** decoded and
   4x oversampled (ffmpeg −2.1). The first try passed.
 - Master limiter: at most 1.97 dB, at the pilot's proud click (46.33 s). It is over 1 dB for 129 ms in all.
 - The governor turns down one effect, the pilot's proud click (3.5 dB). No effect in acts 2-5 needed it, and none
@@ -358,13 +358,13 @@ every 2 drawings, as each sheet says. Every effect aligned on its attack has tha
 - The music sits a median 16.0 LU under the voice while he speaks (11.7-22.1 LU from the 10th to the 90th
   percentile); by act the medians run 15.0-16.7 LU.
 - Mono loudness −14.0; left–right correlation 0.993.
-- Effects in acts 2-5 stand a median 10 dB clear of the rest of the mix in their strongest third-octave band. 78 % are
-  clear (> 0 dB). The 11 % under −6 dB are under words. Most are texture: the tick runs, the first worker steps, the
-  far-off hall steps, the pea. Also under −6 dB: two paper stamps, two of the climbing plucks and the first sock step.
+- Effects in acts 2-5 stand a median 11 dB clear of the rest of the mix in their strongest third-octave band. 78 % are
+  clear (> 0 dB). The 11 % under −6 dB are mostly texture: the tick runs, the trolley and the pea under words, the
+  first worker steps and the far-off hall steps. Also under −6 dB: two paper stamps and two of the climbing plucks.
 - The bells are 34 and 49 dB clear at 10 kHz.
 - Files:
-  - `ep01_full_mix.flac`: the master, 70 MB, for git;
-  - `stems/ep01_full_{vo,music,fx,bed}.flac`: 14-44 MB each, and they sum to the mix;
+  - `ep01_full_mix.flac`: the master, 73 MB, for git;
+  - `stems/ep01_full_{vo,music,fx,bed}.flac`: 14-45 MB each, and they sum to the mix;
   - `ep01_full_mix.wav`: 134 MB, gitignored.
 
 ### Listening checks (`listen_report_ep01.json`)
