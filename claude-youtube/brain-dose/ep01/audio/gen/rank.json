@@ -1,0 +1,739 @@
+{
+ "hush": {
+  "want": "the hushed room tone of a large, empty marble museum gallery: still air and a faint, distant ventilation hum",
+  "alts": [
+   "an apartment room tone",
+   "wind blowing outdoors",
+   "an electrical hum",
+   "a crowd murmuring"
+  ],
+  "ranked": [
+   {
+    "variant": "words1",
+    "p": 0.982,
+    "z": 3.64,
+    "alts": {
+     "an apartment room tone": 0.013,
+     "wind blowing outdoors": 0.0,
+     "an electrical hum": 0.004,
+     "a crowd murmuring": 0.0
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.969,
+    "z": 3.56,
+    "alts": {
+     "an apartment room tone": 0.025,
+     "wind blowing outdoors": 0.0,
+     "an electrical hum": 0.005,
+     "a crowd murmuring": 0.0
+    }
+   },
+   {
+    "variant": "rt_big2",
+    "p": 0.956,
+    "z": 3.73,
+    "alts": {
+     "an apartment room tone": 0.041,
+     "wind blowing outdoors": 0.001,
+     "an electrical hum": 0.002,
+     "a crowd murmuring": 0.0
+    }
+   },
+   {
+    "variant": "rt_big",
+    "p": 0.953,
+    "z": 3.51,
+    "alts": {
+     "an apartment room tone": 0.038,
+     "wind blowing outdoors": 0.001,
+     "an electrical hum": 0.008,
+     "a crowd murmuring": 0.0
+    }
+   }
+  ]
+ },
+ "room": {
+  "want": "the quiet room tone of a small bedroom with the windows closed",
+  "alts": [
+   "a large empty hall",
+   "wind blowing outdoors",
+   "an electrical hum",
+   "a crowd murmuring"
+  ],
+  "ranked": [
+   {
+    "variant": "rt2",
+    "p": 0.952,
+    "z": 2.98,
+    "alts": {
+     "a large empty hall": 0.04,
+     "wind blowing outdoors": 0.001,
+     "an electrical hum": 0.008,
+     "a crowd murmuring": 0.0
+    }
+   },
+   {
+    "variant": "rt1",
+    "p": 0.947,
+    "z": 2.96,
+    "alts": {
+     "a large empty hall": 0.038,
+     "wind blowing outdoors": 0.001,
+     "an electrical hum": 0.013,
+     "a crowd murmuring": 0.0
+    }
+   }
+  ]
+ },
+ "heel": {
+  "want": "a small, hard heel click on a marble floor in a large hall",
+  "alts": [
+   "a door knock",
+   "a wooden tick",
+   "a gunshot",
+   "a drum hit"
+  ],
+  "ranked": [
+   {
+    "variant": "fs118984a",
+    "p": 0.974,
+    "z": 2.86,
+    "alts": {
+     "a door knock": 0.0,
+     "a wooden tick": 0.025,
+     "a gunshot": 0.002,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "fs118984c",
+    "p": 0.931,
+    "z": 3.29,
+    "alts": {
+     "a door knock": 0.0,
+     "a wooden tick": 0.067,
+     "a gunshot": 0.002,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "fs118984b",
+    "p": 0.926,
+    "z": 2.85,
+    "alts": {
+     "a door knock": 0.002,
+     "a wooden tick": 0.066,
+     "a gunshot": 0.005,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "fs118984d",
+    "p": 0.86,
+    "z": 3.04,
+    "alts": {
+     "a door knock": 0.001,
+     "a wooden tick": 0.139,
+     "a gunshot": 0.0,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "tile1",
+    "p": 0.887,
+    "z": 1.98,
+    "alts": {
+     "a door knock": 0.005,
+     "a wooden tick": 0.077,
+     "a gunshot": 0.003,
+     "a drum hit": 0.027
+    }
+   },
+   {
+    "variant": "heels2",
+    "p": 0.83,
+    "z": 2.46,
+    "alts": {
+     "a door knock": 0.009,
+     "a wooden tick": 0.151,
+     "a gunshot": 0.009,
+     "a drum hit": 0.002
+    }
+   },
+   {
+    "variant": "heels4",
+    "p": 0.705,
+    "z": 2.63,
+    "alts": {
+     "a door knock": 0.006,
+     "a wooden tick": 0.278,
+     "a gunshot": 0.01,
+     "a drum hit": 0.002
+    }
+   },
+   {
+    "variant": "heels5",
+    "p": 0.549,
+    "z": 2.04,
+    "alts": {
+     "a door knock": 0.002,
+     "a wooden tick": 0.435,
+     "a gunshot": 0.007,
+     "a drum hit": 0.007
+    }
+   },
+   {
+    "variant": "heels6",
+    "p": 0.314,
+    "z": 2.47,
+    "alts": {
+     "a door knock": 0.002,
+     "a wooden tick": 0.681,
+     "a gunshot": 0.003,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "heels1",
+    "p": 0.313,
+    "z": 2.06,
+    "alts": {
+     "a door knock": 0.001,
+     "a wooden tick": 0.679,
+     "a gunshot": 0.001,
+     "a drum hit": 0.006
+    }
+   },
+   {
+    "variant": "heels3",
+    "p": 0.113,
+    "z": 2.0,
+    "alts": {
+     "a door knock": 0.0,
+     "a wooden tick": 0.884,
+     "a gunshot": 0.001,
+     "a drum hit": 0.001
+    }
+   },
+   {
+    "variant": "stone1",
+    "p": 0.006,
+    "z": 1.24,
+    "alts": {
+     "a door knock": 0.004,
+     "a wooden tick": 0.447,
+     "a gunshot": 0.001,
+     "a drum hit": 0.542
+    }
+   },
+   {
+    "variant": "stone3",
+    "p": 0.002,
+    "z": 0.91,
+    "alts": {
+     "a door knock": 0.0,
+     "a wooden tick": 0.865,
+     "a gunshot": 0.003,
+     "a drum hit": 0.13
+    }
+   },
+   {
+    "variant": "stone2",
+    "p": 0.0,
+    "z": 0.74,
+    "alts": {
+     "a door knock": 0.0,
+     "a wooden tick": 0.05,
+     "a gunshot": 0.001,
+     "a drum hit": 0.949
+    }
+   }
+  ]
+ },
+ "switch": {
+  "want": "a light switch on a wall flipped off, one crisp plastic click",
+  "alts": [
+   "a gunshot",
+   "a camera shutter",
+   "a door knock",
+   "a keyboard key"
+  ],
+  "ranked": [
+   {
+    "variant": "lamp1",
+    "p": 0.999,
+    "z": 3.24,
+    "alts": {
+     "a gunshot": 0.0,
+     "a camera shutter": 0.001,
+     "a door knock": 0.0,
+     "a keyboard key": 0.0
+    }
+   },
+   {
+    "variant": "wall1",
+    "p": 0.999,
+    "z": 3.02,
+    "alts": {
+     "a gunshot": 0.0,
+     "a camera shutter": 0.001,
+     "a door knock": 0.0,
+     "a keyboard key": 0.0
+    }
+   },
+   {
+    "variant": "wall3",
+    "p": 1.0,
+    "z": 2.95,
+    "alts": {
+     "a gunshot": 0.0,
+     "a camera shutter": 0.0,
+     "a door knock": 0.0,
+     "a keyboard key": 0.0
+    }
+   },
+   {
+    "variant": "wall2",
+    "p": 0.991,
+    "z": 3.11,
+    "alts": {
+     "a gunshot": 0.0,
+     "a camera shutter": 0.009,
+     "a door knock": 0.0,
+     "a keyboard key": 0.0
+    }
+   },
+   {
+    "variant": "small1",
+    "p": 0.97,
+    "z": 3.31,
+    "alts": {
+     "a gunshot": 0.005,
+     "a camera shutter": 0.025,
+     "a door knock": 0.0,
+     "a keyboard key": 0.0
+    }
+   }
+  ]
+ },
+ "fold": {
+  "want": "a big sheet of stiff card folding flat: a papery whoosh and a soft cardboard thump",
+  "alts": [
+   "a door slamming",
+   "a gust of wind",
+   "paper being torn",
+   "a drum hit"
+  ],
+  "ranked": [
+   {
+    "variant": "page1_low",
+    "p": 1.0,
+    "z": 3.64,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gust of wind": 0.0,
+     "paper being torn": 0.0,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "page3_low",
+    "p": 0.999,
+    "z": 3.5,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gust of wind": 0.0,
+     "paper being torn": 0.001,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "page1",
+    "p": 0.996,
+    "z": 3.33,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gust of wind": 0.0,
+     "paper being torn": 0.004,
+     "a drum hit": 0.0
+    }
+   },
+   {
+    "variant": "bookclose2",
+    "p": 0.519,
+    "z": 2.76,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gust of wind": 0.0,
+     "paper being torn": 0.0,
+     "a drum hit": 0.481
+    }
+   },
+   {
+    "variant": "bookclose1",
+    "p": 0.519,
+    "z": 2.67,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gust of wind": 0.0,
+     "paper being torn": 0.0,
+     "a drum hit": 0.48
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.49,
+    "z": 2.69,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gust of wind": 0.0,
+     "paper being torn": 0.0,
+     "a drum hit": 0.51
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.315,
+    "z": 2.38,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gust of wind": 0.0,
+     "paper being torn": 0.0,
+     "a drum hit": 0.684
+    }
+   }
+  ]
+ },
+ "card": {
+  "want": "a stiff paper card sliding past, a soft papery whoosh",
+  "alts": [
+   "a sword swing",
+   "paper being torn",
+   "a gust of wind",
+   "a playing card slapped on a table"
+  ],
+  "ranked": [
+   {
+    "variant": "page4",
+    "p": 1.0,
+    "z": 4.61,
+    "alts": {
+     "a sword swing": 0.0,
+     "paper being torn": 0.0,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.0
+    }
+   },
+   {
+    "variant": "page3",
+    "p": 0.999,
+    "z": 4.56,
+    "alts": {
+     "a sword swing": 0.0,
+     "paper being torn": 0.001,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.0
+    }
+   },
+   {
+    "variant": "page1",
+    "p": 1.0,
+    "z": 4.08,
+    "alts": {
+     "a sword swing": 0.0,
+     "paper being torn": 0.0,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.0
+    }
+   },
+   {
+    "variant": "flick1",
+    "p": 0.996,
+    "z": 4.07,
+    "alts": {
+     "a sword swing": 0.0,
+     "paper being torn": 0.004,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.0
+    }
+   },
+   {
+    "variant": "flick2",
+    "p": 0.982,
+    "z": 4.24,
+    "alts": {
+     "a sword swing": 0.0,
+     "paper being torn": 0.018,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.0
+    }
+   },
+   {
+    "variant": "page2",
+    "p": 0.999,
+    "z": 3.75,
+    "alts": {
+     "a sword swing": 0.0,
+     "paper being torn": 0.0,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.001
+    }
+   },
+   {
+    "variant": "card1",
+    "p": 0.849,
+    "z": 2.31,
+    "alts": {
+     "a sword swing": 0.002,
+     "paper being torn": 0.0,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.148
+    }
+   },
+   {
+    "variant": "soft1",
+    "p": 0.06,
+    "z": 2.74,
+    "alts": {
+     "a sword swing": 0.94,
+     "paper being torn": 0.0,
+     "a gust of wind": 0.0,
+     "a playing card slapped on a table": 0.0
+    }
+   }
+  ]
+ },
+ "hook": {
+  "want": "a small brass hook clipped onto a metal ring, a light metal click",
+  "alts": [
+   "keys jingling",
+   "a coin dropped on a table",
+   "a door latch",
+   "a bell ringing"
+  ],
+  "ranked": [
+   {
+    "variant": "tick1",
+    "p": 0.993,
+    "z": 3.47,
+    "alts": {
+     "keys jingling": 0.0,
+     "a coin dropped on a table": 0.007,
+     "a door latch": 0.0,
+     "a bell ringing": 0.0
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.971,
+    "z": 2.9,
+    "alts": {
+     "keys jingling": 0.002,
+     "a coin dropped on a table": 0.0,
+     "a door latch": 0.027,
+     "a bell ringing": 0.0
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.964,
+    "z": 2.66,
+    "alts": {
+     "keys jingling": 0.001,
+     "a coin dropped on a table": 0.0,
+     "a door latch": 0.034,
+     "a bell ringing": 0.0
+    }
+   },
+   {
+    "variant": "clip1",
+    "p": 0.806,
+    "z": 2.41,
+    "alts": {
+     "keys jingling": 0.001,
+     "a coin dropped on a table": 0.001,
+     "a door latch": 0.192,
+     "a bell ringing": 0.0
+    }
+   },
+   {
+    "variant": "latch2",
+    "p": 0.34,
+    "z": 2.02,
+    "alts": {
+     "keys jingling": 0.0,
+     "a coin dropped on a table": 0.051,
+     "a door latch": 0.609,
+     "a bell ringing": 0.0
+    }
+   },
+   {
+    "variant": "latch1",
+    "p": 0.052,
+    "z": 1.88,
+    "alts": {
+     "keys jingling": 0.0,
+     "a coin dropped on a table": 0.03,
+     "a door latch": 0.918,
+     "a bell ringing": 0.0
+    }
+   }
+  ]
+ },
+ "box": {
+  "want": "a cardboard shoe box lid pressed shut, a soft papery snap",
+  "alts": [
+   "a door closing",
+   "a book slammed shut",
+   "a drum hit",
+   "a wooden drawer shut"
+  ],
+  "ranked": [
+   {
+    "variant": "fs443043a",
+    "p": 0.997,
+    "z": 4.7,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.0,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.003
+    }
+   },
+   {
+    "variant": "fs711721a",
+    "p": 0.942,
+    "z": 4.98,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.0,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.058
+    }
+   },
+   {
+    "variant": "fs495914c",
+    "p": 0.93,
+    "z": 4.44,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.0,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.069
+    }
+   },
+   {
+    "variant": "fs495914b",
+    "p": 0.933,
+    "z": 4.36,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.0,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.067
+    }
+   },
+   {
+    "variant": "fs711721b",
+    "p": 0.9,
+    "z": 4.56,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.0,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.099
+    }
+   },
+   {
+    "variant": "fs443043b",
+    "p": 0.869,
+    "z": 3.64,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.049,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.082
+    }
+   },
+   {
+    "variant": "fs495914a",
+    "p": 0.807,
+    "z": 4.43,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.0,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.192
+    }
+   },
+   {
+    "variant": "book1",
+    "p": 0.009,
+    "z": 2.09,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.187,
+     "a drum hit": 0.699,
+     "a wooden drawer shut": 0.105
+    }
+   },
+   {
+    "variant": "book2",
+    "p": 0.015,
+    "z": 1.91,
+    "alts": {
+     "a door closing": 0.0,
+     "a book slammed shut": 0.476,
+     "a drum hit": 0.458,
+     "a wooden drawer shut": 0.05
+    }
+   },
+   {
+    "variant": "cupboard1",
+    "p": 0.0,
+    "z": 1.06,
+    "alts": {
+     "a door closing": 0.013,
+     "a book slammed shut": 0.0,
+     "a drum hit": 0.001,
+     "a wooden drawer shut": 0.985
+    }
+   },
+   {
+    "variant": "words3",
+    "p": 0.005,
+    "z": 0.22,
+    "alts": {
+     "a door closing": 0.21,
+     "a book slammed shut": 0.03,
+     "a drum hit": 0.001,
+     "a wooden drawer shut": 0.754
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.001,
+    "z": 0.02,
+    "alts": {
+     "a door closing": 0.174,
+     "a book slammed shut": 0.006,
+     "a drum hit": 0.0,
+     "a wooden drawer shut": 0.819
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.001,
+    "z": -0.11,
+    "alts": {
+     "a door closing": 0.191,
+     "a book slammed shut": 0.003,
+     "a drum hit": 0.006,
+     "a wooden drawer shut": 0.799
+    }
+   }
+  ]
+ }
+}

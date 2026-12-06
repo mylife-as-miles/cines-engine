@@ -1,0 +1,174 @@
+{
+ "hush": {
+  "file": "audio/sfx/hush.flac",
+  "variant": "hush/words1",
+  "made_by": {
+   "want": "the hushed room tone of a large empty marble museum gallery, still air and a faint distant ventilation hum (loop)",
+   "dur": 20,
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "the hushed room tone of a large, empty marble museum gallery: still air and a faint, distant ventilation hum",
+  "earshot": "98 %, z +3.6 against an apartment room tone, wind blowing outdoors, an electrical hum, a crowd murmuring",
+  "why": "earshot's first choice (98 %): a big still room, no hum, no voices",
+  "dur_s": 20.0,
+  "peak_s": 11.588,
+  "bed": true
+ },
+ "room": {
+  "file": "audio/sfx/room.flac",
+  "variant": "room/rt1",
+  "made_by": {
+   "sound": "room_tone/quiet",
+   "dur": 20,
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "the quiet room tone of a small bedroom with the windows closed",
+  "earshot": "95 %, z +3.0 against a large empty hall, wind blowing outdoors, an electrical hum, a crowd murmuring",
+  "why": "the wardrobe's bedroom (95 %); quieter and smaller than the museum",
+  "dur_s": 20.0,
+  "peak_s": 4.699,
+  "bed": true
+ },
+ "heel_1": {
+  "file": "audio/sfx/heel_1.flac",
+  "variant": "heel/fs118984a",
+  "made_by": {
+   "cc0": 118984,
+   "a": 2.32,
+   "b": 2.62
+  },
+  "source": "Freesound 118984 (CC0; audio/sfx/sources.json), 2.32-2.62 s",
+  "want": "a small, hard heel click on a marble floor in a large hall",
+  "earshot": "97 %, z +2.9 against a door knock, a wooden tick, a gunshot, a drum hit",
+  "why": "a real step on marble (97 %); the designed heels read as a wooden tick 15-88 %",
+  "dur_s": 0.3,
+  "peak_s": 0.049,
+  "bed": false
+ },
+ "heel_2": {
+  "file": "audio/sfx/heel_2.flac",
+  "variant": "heel/fs118984b",
+  "made_by": {
+   "cc0": 118984,
+   "a": 4.43,
+   "b": 4.7
+  },
+  "source": "Freesound 118984 (CC0; audio/sfx/sources.json), 4.43-4.7 s",
+  "want": "a small, hard heel click on a marble floor in a large hall",
+  "earshot": "93 %, z +2.9 against a door knock, a wooden tick, a gunshot, a drum hit",
+  "why": "a second step from the same recording (93 %), so repeats differ",
+  "dur_s": 0.27,
+  "peak_s": 0.038,
+  "bed": false
+ },
+ "switch": {
+  "file": "audio/sfx/switch.flac",
+  "variant": "switch/wall1",
+  "made_by": {
+   "sound": "switch/wall",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a light switch on a wall flipped off, one crisp plastic click",
+  "earshot": "100 %, z +3.0 against a gunshot, a camera shutter, a door knock, a keyboard key",
+  "why": "a wall switch with its own two-part click-clack (100 %)",
+  "dur_s": 0.281,
+  "peak_s": 0.021,
+  "bed": false
+ },
+ "fold": {
+  "file": "audio/sfx/fold.flac",
+  "variant": "fold/page1_low",
+  "made_by": {
+   "sound": "paper/page",
+   "seed": 1,
+   "size": 0.6,
+   "st": -4
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a big sheet of stiff card folding flat: a papery whoosh and a soft cardboard thump",
+  "earshot": "100 %, z +3.6 against a door slamming, a gust of wind, paper being torn, a drum hit",
+  "why": "a big sheet of card: a page turn slowed 4 semitones (100 %, z +3.6); the thumps read as a drum hit",
+  "dur_s": 0.685,
+  "peak_s": 0.326,
+  "bed": false
+ },
+ "card_1": {
+  "file": "audio/sfx/card_1.flac",
+  "variant": "card/page3",
+  "made_by": {
+   "sound": "paper/page",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a stiff paper card sliding past, a soft papery whoosh",
+  "earshot": "100 %, z +4.6 against a sword swing, paper being torn, a gust of wind, a playing card slapped on a table",
+  "why": "a card passing (100 %, z +4.6)",
+  "dur_s": 0.468,
+  "peak_s": 0.133,
+  "bed": false
+ },
+ "card_2": {
+  "file": "audio/sfx/card_2.flac",
+  "variant": "card/page4",
+  "made_by": {
+   "sound": "paper/page",
+   "seed": 4
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a stiff paper card sliding past, a soft papery whoosh",
+  "earshot": "100 %, z +4.6 against a sword swing, paper being torn, a gust of wind, a playing card slapped on a table",
+  "why": "the second card, another take (100 %, z +4.6)",
+  "dur_s": 0.462,
+  "peak_s": 0.125,
+  "bed": false
+ },
+ "card_3": {
+  "file": "audio/sfx/card_3.flac",
+  "variant": "card/page1",
+  "made_by": {
+   "sound": "paper/page",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a stiff paper card sliding past, a soft papery whoosh",
+  "earshot": "100 %, z +4.1 against a sword swing, paper being torn, a gust of wind, a playing card slapped on a table",
+  "why": "the third card (100 %, z +4.1)",
+  "dur_s": 0.494,
+  "peak_s": 0.183,
+  "bed": false
+ },
+ "hook": {
+  "file": "audio/sfx/hook.flac",
+  "variant": "hook/tick1",
+  "made_by": {
+   "sound": "tick/metal",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small brass hook clipped onto a metal ring, a light metal click",
+  "earshot": "99 %, z +3.5 against keys jingling, a coin dropped on a table, a door latch, a bell ringing",
+  "why": "a small metal click (99 %); the latches read as a door latch",
+  "dur_s": 0.442,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "box": {
+  "file": "audio/sfx/box.flac",
+  "variant": "box/fs711721a",
+  "made_by": {
+   "cc0": 711721,
+   "a": 1.15,
+   "b": 2.19
+  },
+  "source": "Freesound 711721 (CC0; audio/sfx/sources.json), 1.15-2.19 s",
+  "want": "a cardboard shoe box lid pressed shut, a soft papery snap",
+  "earshot": "94 %, z +5.0 against a door closing, a book slammed shut, a drum hit, a wooden drawer shut",
+  "why": "a real box lid shut (94 %, z +5.0), one clean snap; every designed lid read as a drawer or a drum",
+  "dur_s": 1.028,
+  "peak_s": 0.1,
+  "bed": false
+ }
+}

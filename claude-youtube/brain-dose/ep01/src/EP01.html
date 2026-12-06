@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep01 Pilot Picture</title>
+<!--
+  Brain Dose Ep01: the picture page (Look). Modes:
+    pilot     00:00 to the box snap, cut to black, black to the end of audio/vo/vo.wav (the narration's length)
+    movetest  movement test v2 (rig v2)
+  Contract: canvas #c 1920x1080, window.draw(mode, t), window.READY. Deterministic: no Math.random, no clock.
+  Clock: drawings on 2s (floor(t*12)); inside a ones window, on 1s (floor(t*24)). 24 fps delivery.
+  Timing is driven by the narration: src/vo_timing.js is generated from audio/vo/words.json by `node src/sync.js vo`.
+  Every sync point is exported as window.CUES; `node src/sync.js cues` writes design/cues.json for Sound.
+  Render: node .claude/skills/cines-engine/scripts/canvas_render.js EP01.html seq pilot 0 <dur> out.mp4 --fps 24
+  Kits: POPW (World: places, props, fold), POPP rig v2 (Characters), BDR (Look). Nothing here edits a kit.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="vo_timing.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const FPS = 24, E = POPW.EP01, S = E.SAM_SCALE;
+POPW.setPalette('editorial');
+
+// ------------------------------------------------------------------ clock
+const fl12 = t => Math.floor(t * 12 + 1e-6) / 12, fl24 = t => Math.floor(t * 24 + 1e-6) / 24;
+const q12 = t => Math.round(t * 12) / 12, q24 = t => Math.round(t * 24) / 24;
+const fr = t => Math.round(t * FPS), r3 = t => Math.round(t * 1000) / 1000;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const pt = v => v ? (Array.isArray(v) ? { x: v[0], y: v[1] } : { x: v.x, y: v.y }) : null;
+
+// ------------------------------------------------------------------ the narration (src/vo_timing.js)
+const VO = window.VO;
+if (!VO) throw new Error('EP01: src/vo_timing.js missing (node src/sync.js vo)');
+const norm = s => String(s).toLowerCase().replace(/[^a-z]/g, '');
+function W(line, word, nth) {
+  let k = 0;
+  for (const w of VO.words) if (w.line === line && norm(w.w).startsWith(norm(word)) && ++k === (nth || 1)) return w;
+  throw new Error('EP01: no word "' + word + '" in ' + line);
+}
+const LINE = id => VO.lines.find(l => l.id === id);
+
+// ------------------------------------------------------------------ rig v2 (Characters) and the sets' marks
+const POSE = { reach: 'reach_v2', retreat: 'retreat_v2', shoeOn: 'shoe_on_v2', hesitate: 'hesitate_v2',
+  hatFix: 'hat_fix_v2', heelClicks: 'heel_clicks_v2', rope: 'rope_v2', promoted: 'promoted_v2' };
+for (const k in POSE) if (!POPP.poses.includes(POSE[k])) throw new Error('EP01: rig v2 pose missing: ' + POSE[k]);
+const EXPO = {}; for (const k in POSE) EXPO[POSE[k]] = POPP.exposure(POSE[k]);
+const frameOfDrawing = (pose, d) => EXPO[pose].slice(0, d).reduce((a, e) => a + e.frames, 0);   // 24 fps frames from the pose start
+const probeCtx = (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(4, 4) : Object.assign(document.createElement('canvas'), { width: 4, height: 4 })).getContext('2d');
+const probe = (who, o) => POPP.figure(probeCtx, who, o);
+const GSTRIDE = POPP.stride('guard', 'walk', S);                 // px per walk drawing at SAM_SCALE (feet planted)
+
+const WA = POPW.wardrobe(probeCtx, {}).anchors;                  // the wardrobe master's marks (frame px at scale 1)
+const MA = POPW.museum(probeCtx, {}).anchors;                    // the museum's
+const HOOK = { x: WA.rope.x + WA.rope.w - 6, y: WA.rope.y - 168 + 16 };   // the right post's hook (velvetRope postH 168)
+// rope_v2: the hook goes onto the post at the strain drawing; stand the guard so that hand is over the right post
+const STRAIN = 4, strainHand = pt(probe('guard', { x: WA.guard.x, y: WA.guard.y, scale: S, facing: -1, pose: POSE.rope, drawing: STRAIN }).handF);
+const GX = Math.round(WA.guard.x + (HOOK.x - strainHand.x));
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word
+const T = {};
+// P1: museum. The gallery track, the shoes, the wide; the guard fixes his hat, clicks his heels (insert), leaves
+T.trackEnd = fl12(W('M2', 'pair').t0);                        // cut on "a pair of yellow shoes"
+T.shoesEnd = q12(W('M2', 'shoes').t1 + 0.6);                  // the shoes close-up holds past the line
+T.hatFix = q12(W('M2', 'absolutely').t0 - 0.15);              // the guard straightens his hat as the track reaches him
+T.hc = q12(W('M3', 'rare').t1 - 6 / 24);                      // heel clicks: the first lands as "rare." ends
+T.hcOut = T.hc + 18 / 24;                                     // back to the wide after the second click lands
+T.exit = T.hcOut + 1 / 12;                                    // he marches off right, out before the click
+T.fold1 = q12(LINE('W1').t0);                                 // "And this is Sam's wardrobe": the fold lands
+T.click = T.fold1 - 1;                                        // the switch: FR 0 of the 12-drawing fold
+// P2: the wardrobe master
+T.reach = q12(W('W2', 'loved').t0 - frameOfDrawing(POSE.reach, 4) / 24);   // the extreme on "loved"
+T.reachDone = T.reach + EXPO[POSE.reach].reduce((a, e) => a + e.frames, 0) / 24;
+T.insH = q12(W('W2', 'it', 1).t1);                            // the oversized fingers, close
+T.retreat = q12(W('W2', 'refuse').t0);                        // the snap back on "refuse"
+T.insHOut = T.retreat + 4 / 24;                               // after the two smear drawings
+T.shoeOn = q12(W('W3', 'saving').t0);
+const BEAT = id => LINE(id).beat;                             // [question end, answer start]
+T.q = ['Q1', 'Q2', 'Q3'].map(id => ({ id, q0: LINE(id).t0, q1: BEAT(id)[0], a0: BEAT(id)[1], a1: LINE(id).t1 }));
+T.shrug = q12(T.q[0].a0);                                     // "Too casual."
+T.shrugEnd = q12(T.q[1].q0 - 0.1);                            // arms down before card 2 arrives
+T.plan = q12(T.q[1].a0);                                      // "Maybe ..."
+T.push = q12(W('Q2', 'somewhere').t0);                        // "... somewhere nicer." he pushes it along
+T.pushEnd = T.push + 18 / 24;
+T.recoil = q24(T.q[2].a0);                                    // "Absolutely not." on 1s
+T.rope = q12(W('W4', 'shoes').t0 - frameOfDrawing(POSE.rope, 5) / 24);     // the rope clicks onto the post on "shoes"
+T.ropeHook = T.rope + frameOfDrawing(POSE.rope, 5) / 24;
+T.clicks = T.rope - 16 / 24;                                  // heel clicks: posts, then the rope, pop in
+T.postsPop = T.clicks + frameOfDrawing(POSE.heelClicks, 2) / 24;
+T.ropePop = T.clicks + frameOfDrawing(POSE.heelClicks, 5) / 24;
+T.march = T.clicks - 40 / 12;                                 // 40 walk drawings (10 steps) in from the right
+T.marchX0 = GX + 40 * GSTRIDE;
+T.promoted = q12(W('W4', 'promoted').t0 + 0.15 - frameOfDrawing(POSE.promoted, 3) / 24);   // the proud click on "pro-MO-ted"
+T.proud = T.promoted + frameOfDrawing(POSE.promoted, 3) / 24;
+T.snap = q24(T.proud + 1.08);                                 // the box snap (impact drawing): the cut
+T.fall = T.snap - 5 / 24;                                     // POPW.boxSnap: 5 drawings down on 1s, then impact
+T.black = T.snap + 3 / 24;                                    // cut to black after the bounce
+T.end = Math.floor(VO.duration * FPS) / FPS;                  // black tail to the end of vo.wav
+
+// cards: World's pass (right to left, slowest over the gap between box and Sam), one per question
+// mid = where the pass is slowest (x); card 2 slows left of Sam's push hands (its right edge at his palms, clear of the shoes)
+const CARD_HALF = 1380;
+T.cards = [
+  { kind: 'birthday', enter: q12((T.q[0].q1 + T.q[0].a0) / 2 - 1.6), dur: 3.2, mid: 1180, y: WA.cards.y, seed: 1, exit: null },
+  { kind: 'friday', enter: q12(T.q[1].q0), dur: 0, mid: 990, y: WA.cards.y - 80, seed: 2, exit: { t: T.push, kind: 'push' } },
+  { kind: 'tuesday', enter: q12((T.q[2].q1 + T.q[2].a0) / 2 - 1.8), dur: 3.6, mid: 1180, y: WA.cards.y, seed: 3, exit: { t: T.recoil, kind: 'zip' } },
+];
+T.cards[1].dur = 2 * (T.push - T.cards[1].enter);         // enters on "Dinner", slowest when he pushes it along
+
+// shots (cuts)
+const SHOTS = [
+  { id: 'A', t0: 0, what: 'gallery track (museum, 1.35x, trucking right)' },
+  { id: 'B', t0: T.trackEnd, what: 'the yellow shoes, close (2.4x)' },
+  { id: 'C', t0: T.shoesEnd, what: 'museum wide' },
+  { id: 'D', t0: T.hc, what: "insert: the guard's heel clicks (4x)" },
+  { id: 'E', t0: T.hcOut, what: 'museum wide: the guard marches off' },
+  { id: 'F', t0: T.click, what: 'switch click, lights out, the fold (12 drawings)' },
+  { id: 'G', t0: T.fold1, what: "Sam's wardrobe, the locked master" },
+  { id: 'H', t0: T.insH, what: "insert: Sam's oversized fingers over the shoes (3x)" },
+  { id: 'I', t0: T.insHOut, what: 'wardrobe master' },
+  { id: 'K', t0: T.black, what: 'black (cut on the box snap)' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ the museum (P1)
+const TRACK = { z: 1.35, cy: 640, cx0: 470, cx1: 1290, ease: 2.0 };
+function trackCx(t) {   // a slow truck right, easing in from rest over the first 2 s, still moving at the cut (camera on 1s)
+  const T1 = T.trackEnd, e = TRACK.ease, v = (TRACK.cx1 - TRACK.cx0) / (T1 - e / 2);
+  const s = t < e ? v * t * t / (2 * e) : v * (t - e / 2);
+  return TRACK.cx0 + s;
+}
+function guardP1(t) {   // -> figure opts (minus x, y, scale) and dx in walk px at scale 1
+  if (t < T.hatFix) return { pose: 'guard_stand', t, facing: -1, dx: 0 };
+  if (t < T.hc) return { pose: POSE.hatFix, t: t - T.hatFix, facing: -1, dx: 0 };
+  if (t < T.exit) return { pose: POSE.heelClicks, t: t - T.hc, facing: -1, dx: 0 };
+  const n = Math.floor((t - T.exit) * 12 + 1e-6);
+  return { pose: 'walk', drawing: n % 8, t, facing: 1, dx: n * GSTRIDE };
+}
+function museumShot(t, cam, o) {
+  o = o || {};
+  const P = POPW.museum(g, Object.assign({ t: fl12(t), lw: 2.75 * cam.scale }, cam, o));
+  const a = P.anchors.guard, gs = guardP1(t);
+  if (!o.noGuard) POPP.figure(g, 'guard', Object.assign({}, gs, { x: a.x + gs.dx * cam.scale, y: a.y, scale: S * a.scale }));
+  P.front();
+  return P;
+}
+function shotA(t) { const cx = trackCx(t), z = TRACK.z; museumShot(t, { pan: cx - 960, x: 960 - 960 * z, y: 540 - TRACK.cy * z, scale: z }); }
+function shotB(t) {
+  const v = MA.vitrines.find(v => v.item === 'shoes'), cy = (v.y + v.plaque.y) / 2 - 10, f = POPW.frameOn(v.x, cy, 2.4);
+  museumShot(t, { x: f.x, y: f.y, scale: f.scale }, { noGuard: true });
+}
+function shotWide(t) { museumShot(t, { x: 0, y: 0, scale: 1 }); }
+function shotD(t) { const f = POPW.frameOn(MA.guard.x, 948, 5); museumShot(t, { x: f.x, y: f.y, scale: f.scale }); }   // 5x, cropped mid-chest: never through his face
+
+// ------------------------------------------------------------------ the fold (F): click, lights out, panels turn
+function shotF(t) {
+  const d = Math.floor((t - T.click) * 12 + 1e-6), u = clamp(d / 12, 0, 1);
+  POPW.foldPanels(g,
+    gA => { const P = POPW.museum(gA, { shoes: false, lights: false, dark: 1, t: fl12(t) }); P.front(); },
+    gB => wardrobeMaster(gB, T.fold1, { contents: 'empty' }), u, {});
+  POPW.shoes(g, E.SHOE_SPOT.x, E.SHOE_SPOT.y + 3, 1, { lw: 2.75, pose: 'display' });   // the pair never moves
+}
+
+// ------------------------------------------------------------------ Sam (P2)
+const am = (x, y, s, b, r, z, x2) => Object.assign({ h: [x, y], s: s || 'relax', b: b == null ? -1 : b, r: r || 0, z: z || 'front' }, x2);
+// "Absolutely not.": custom drawings on 1s over hesitate_v2's stance (skew/tst/bend: rig v2 fields)
+const RECOIL = [
+  { f: 1, mod: { skew: -12, tst: 1.1, lean: -12, bend: -8, root: [-.05, -.955], shrug: .8, head: { tilt: -4, dx: -.05 }, expr: 'o',
+    aF: am(.20, .30, 'open', 1, 150, 'front', { splay: 1.6 }), aB: am(.14, .36, 'open', 1, 140, 'back', { splay: 1.5 }) } },
+  { f: 1, mod: { skew: -5, tst: .95, lean: -9, bend: -5, root: [-.04, -.955], shrug: .55, head: { tilt: 4, dx: -.04 }, expr: 'deadpan',
+    aF: am(.50, .30, 'palm', -1, -76, 'front', { splay: 1.3 }), aB: am(.10, .44, 'relax', 1, 140, 'back') } },
+  { f: 2, mod: { skew: -2, lean: -7, bend: -3, root: [-.04, -.955], shrug: .35, head: { tilt: 8, dx: -.03 }, expr: 'deadpan',
+    aF: am(.60, .28, 'palm', -1, -80, 'front'), aB: am(-.06, .90, 'relax', -1, 4) } },
+];
+const RECOIL_HOLD = { lean: -5, bend: -2, root: [-.04, -.955], shrug: .3, head: { tilt: 10, dx: -.03 }, expr: 'deadpan', aF: am(.58, .30, 'palm', -1, -80, 'front'), aB: am(-.06, .90, 'relax', -1, 4) };
+const WATCH = { lean: 2, root: [-.02, -.955], shrug: .25, head: { tilt: 22, dx: .02 }, expr: 'deadpan', aF: am(.04, .93, 'relax', -1, 4), aB: am(-.08, .93, 'relax', -1, 4) };
+T.recoilLen = RECOIL.reduce((a, r) => a + r.f, 0) / 24;
+T.watch = q12(W('W4', 'apparently').t0);
+function samP2(t) {   // -> POPP.figure opts for Sam at the mark
+  const base = { facing: -1, shoes: 'battered' };
+  if (t < T.reach) return Object.assign(base, { pose: POSE.hesitate, t: t - T.fold1 });
+  if (t < T.retreat) {
+    if (t < T.reachDone) return Object.assign(base, { pose: POSE.reach, t: t - T.reach });
+    const n = Math.floor((t - T.reachDone) * 2 + 1e-6);        // the fingers hover: open / palm, every half second
+    return Object.assign(base, { pose: POSE.reach, drawing: n % 2 ? 5 : 6, t });
+  }
+  if (t < T.shoeOn) return Object.assign(base, { pose: POSE.retreat, t: t - T.retreat });
+  if (t < T.shrug) return Object.assign(base, { pose: POSE.shoeOn, t: t - T.shoeOn });
+  if (t < T.shrugEnd) return Object.assign(base, { pose: 'shrug', t: t - T.shrug, expr: 'meh' });
+  if (t < T.plan) return Object.assign(base, { pose: POSE.hesitate, t: t - T.shrugEnd });
+  if (t < T.push) return Object.assign(base, { pose: 'plan', t: t - T.plan });
+  if (t < T.pushEnd) return Object.assign(base, { pose: 'push', t: t - T.push });
+  if (t < T.recoil) return Object.assign(base, { pose: POSE.hesitate, t: t - T.pushEnd });
+  const f = Math.floor((t - T.recoil) * 24 + 1e-6);
+  let k = 0, i = 0; while (i < RECOIL.length && f >= k + RECOIL[i].f) { k += RECOIL[i].f; i++; }
+  if (i < RECOIL.length) return Object.assign(base, { pose: POSE.hesitate, drawing: 1, follow: false, mod: RECOIL[i].mod, t });
+  return Object.assign(base, { pose: POSE.hesitate, drawing: 1, follow: false, mod: t < T.watch ? RECOIL_HOLD : WATCH, t });
+}
+
+// ------------------------------------------------------------------ the guard (P2)
+function guardP2(t) {   // -> figure opts at frame px (scale 1), or null when he is not in the room yet
+  if (t < T.march) return null;
+  if (t < T.clicks) { const n = Math.floor((t - T.march) * 12 + 1e-6); return { pose: 'walk', drawing: n % 8, t, facing: -1, x: T.marchX0 - n * GSTRIDE, y: WA.guard.y, scale: S }; }
+  const o = { facing: -1, x: GX, y: WA.guard.y, scale: S };
+  if (t < T.rope) return Object.assign(o, { pose: POSE.heelClicks, t: t - T.clicks });
+  if (t < T.promoted) return Object.assign(o, { pose: POSE.rope, t: t - T.rope });
+  return Object.assign(o, { pose: POSE.promoted, t: t - T.promoted });
+}
+function ropeState(t) {
+  if (t < T.postsPop) return { rope: false };
+  if (t < T.ropePop) return { rope: 'posts', pop: t - T.postsPop };
+  if (t < T.ropeHook) return { rope: 'hooked', pop: t - T.ropePop };
+  return { rope: 'both' };
+}
+const POP = [[0.55, 1.28], [1.12, 0.9], [0.97, 1.04]];        // [sx, sy] on 1s: stretch up, squash, settle
+function popPosts(gg, t) {   // the posts arrive on his heel click (on 1s), drawn over the place's front
+  const f = Math.floor(t * 24 + 1e-6); if (f >= POP.length) return false;
+  const [sx, sy] = POP[f];
+  for (const side of ['left', 'right']) {
+    const px = side === 'left' ? WA.rope.x : WA.rope.x + WA.rope.w;
+    gg.save(); gg.translate(px, WA.rope.y); gg.scale(sx, sy);
+    POPW.velvetRope(gg, side === 'left' ? 0 : -WA.rope.w, 0, 1, { span: WA.rope.w, rope: 'post', from: side, lw: 2.75 });
+    gg.restore();
+  }
+  return true;
+}
+
+// ------------------------------------------------------------------ the invitation cards (pictograms only, no words)
+// birthday: World's POPW.inviteCard. friday / tuesday: drawn here at World's sizes and colours, but wordless (the
+// brief: the cards carry pictograms only; World's versions letter the week and TUESDAY).
+function rrect(gg, x, y, w, h, r) { gg.beginPath(); gg.moveTo(x + r, y); gg.arcTo(x + w, y, x + w, y + h, r); gg.arcTo(x + w, y + h, x, y + h, r); gg.arcTo(x, y + h, x, y, r); gg.arcTo(x, y, x + w, y, r); gg.closePath(); }
+function weekStrip(gg, cx, y, cell, mark, how, lw) {   // seven blank day cells; one ringed (friday) or filled (tuesday)
+  const C = POPW.C, x0 = cx - cell * 3.5;
+  for (let i = 0; i < 7; i++) {
+    gg.save(); gg.lineWidth = lw * 0.8; gg.strokeStyle = C.black;
+    rrect(gg, x0 + i * cell + 3, y, cell - 6, cell - 6, 4);
+    gg.fillStyle = i === mark && how === 'fill' ? C.bottle : C.white; gg.fill(); gg.globalAlpha = i === mark ? 1 : 0.6; gg.stroke(); gg.restore();
+  }
+  if (how === 'ring') { gg.save(); gg.strokeStyle = C.tomato; gg.lineWidth = 3.6; gg.beginPath(); gg.ellipse(x0 + (mark + 0.5) * cell, y + (cell - 6) / 2, cell * 0.62, cell * 0.66, -0.16, -0.4, Math.PI * 2 + 0.15); gg.stroke(); gg.restore(); }
+}
+function cardFriday(gg, lw) {
+  const C = POPW.C, w = 140, h = 120;
+  gg.fillStyle = C.cream; rrect(gg, -w, -h, 2 * w, 2 * h, 6); gg.fill(); gg.stroke();
+  gg.save(); rrect(gg, -w, -h, 2 * w, 2 * h, 6); gg.clip(); gg.fillStyle = C.bottle; gg.fillRect(-w, -h, 2 * w, 34); gg.restore();
+  gg.beginPath(); gg.moveTo(-w, -h + 34); gg.lineTo(w, -h + 34); gg.stroke(); rrect(gg, -w, -h, 2 * w, 2 * h, 6); gg.stroke();
+  const py = -h + 96;
+  gg.fillStyle = C.white; gg.beginPath(); gg.arc(0, py, 44, 0, Math.PI * 2); gg.fill(); gg.stroke();
+  gg.save(); gg.globalAlpha *= 0.5; gg.lineWidth = lw * 0.7; gg.beginPath(); gg.arc(0, py, 30, 0, Math.PI * 2); gg.stroke(); gg.restore();
+  gg.save(); gg.lineWidth = lw * 1.1;
+  gg.beginPath(); gg.moveTo(-70, py - 38); gg.lineTo(-70, py - 14); for (const dx of [-6, 6]) { gg.moveTo(-70 + dx, py - 38); gg.lineTo(-70 + dx, py - 18); } gg.moveTo(-76, py - 18); gg.quadraticCurveTo(-70, py - 8, -64, py - 18); gg.moveTo(-70, py - 12); gg.lineTo(-70, py + 40); gg.stroke();
+  gg.beginPath(); gg.moveTo(70, py + 40); gg.lineTo(70, py - 38); gg.quadraticCurveTo(79, py - 22, 74, py - 2); gg.lineTo(70, py - 2); gg.stroke();
+  gg.restore();
+  weekStrip(gg, 0, h - 58, 32, 4, 'ring', lw);
+}
+function cardTuesday(gg, lw) {
+  const C = POPW.C, w = 120, h = 135;
+  gg.fillStyle = C.white; rrect(gg, -w, -h, 2 * w, 2 * h, 4); gg.fill(); gg.stroke();
+  gg.save(); rrect(gg, -w, -h, 2 * w, 2 * h, 4); gg.clip(); gg.fillStyle = 'rgba(27,24,32,0.08)'; gg.fillRect(-w, -h, 2 * w, 30); gg.restore();
+  for (const x of [-56, 56]) { gg.beginPath(); gg.arc(x, -h + 15, 6.5, 0, Math.PI * 2); gg.fillStyle = C.sky; gg.fill(); gg.stroke(); }
+  gg.save(); gg.lineWidth = lw * 0.8; gg.setLineDash([5, 5]); gg.beginPath(); gg.moveTo(-w + 6, -h + 30); gg.lineTo(w - 6, -h + 30); gg.stroke(); gg.restore();
+  weekStrip(gg, 0, -h + 56, 30, 1, 'fill', lw);
+  gg.save(); gg.strokeStyle = C.sky; gg.globalAlpha *= 0.55; gg.lineWidth = lw * 0.8; for (let i = 0; i < 5; i++) { const y = -h + 120 + i * 30; gg.beginPath(); gg.moveTo(-w + 28, y); gg.lineTo(w - 28, y); gg.stroke(); } gg.restore();
+}
+function drawCard(gg, kind, p, s, extra) {
+  extra = extra || {};
+  if (kind === 'birthday' && !extra.stretch) return POPW.inviteCard(gg, p.x, p.y, s, { kind, pose: p, lw: 2.6 });
+  const lw = 2.6;
+  gg.save(); gg.translate(p.x, p.y); gg.rotate(p.rot || 0); gg.scale(s * (p.sx || 1) * (extra.stretch || 1), s * (p.sy || 1) / Math.sqrt(extra.stretch || 1));
+  if (p.skew) gg.transform(1, p.skew, 0, 1, 0, 0);
+  gg.strokeStyle = POPW.C.black; gg.lineWidth = lw; gg.lineJoin = 'round'; gg.lineCap = 'round';
+  if (kind === 'friday') cardFriday(gg, lw); else if (kind === 'tuesday') cardTuesday(gg, lw);
+  else { gg.restore(); POPW.inviteCard(gg, p.x, p.y, s, { kind, pose: Object.assign({}, p, { sx: (p.sx || 1) * extra.stretch, sy: (p.sy || 1) / Math.sqrt(extra.stretch) }), lw }); return; }
+  gg.restore();
+}
+const CARD_W = { birthday: 300, friday: 280, tuesday: 240 };
+const ZIP = [0, 40, 150, 380, 760, 1300, 2000];               // card 3's exit on 1s: px left of where it was
+const ZIP_STRETCH = [1, 1.12, 1.32, 1.5, 1.6, 1.6, 1.6];
+function cardAt(c, t) {   // -> {p, stretch, lines} or null when off screen / not yet
+  const pass = tt => POPW.cardPass(tt, { x0: c.mid + CARD_HALF, x1: c.mid - CARD_HALF, y: c.y, dur: c.dur, hold: 0.7, tilt: 8, seed: c.seed });
+  if (t < c.enter) return null;
+  if (!c.exit || t < c.exit.t) { const p = pass(t - c.enter); return p.u >= 1 ? null : { p }; }
+  const pe = pass(c.exit.t - c.enter);
+  if (c.exit.kind === 'push') {   // pushed along (on 2s): picks up speed leftwards, nose down
+    const d = fl12(t) - c.exit.t, p = Object.assign({}, pe, { x: pe.x - 160 * d - 1800 * d * d, y: pe.y + 30 * d, rot: pe.rot - 0.12 * Math.min(1, d * 3) });
+    return p.x < -260 ? null : { p };
+  }
+  const f = Math.floor((t - c.exit.t) * 24 + 1e-6); if (f >= ZIP.length) return null;   // zip (on 1s)
+  return { p: Object.assign({}, pe, { x: pe.x - ZIP[f], y: pe.y - f * 6, rot: pe.rot + 0.05 * Math.min(f, 3) }), stretch: ZIP_STRETCH[f], lines: f >= 1 && f <= 4 };
+}
+function drawCards(gg, t) {
+  for (const c of T.cards) {
+    const r = cardAt(c, t); if (!r) continue;
+    if (r.lines) {   // speed lines trailing the zip (to the right)
+      gg.save(); gg.strokeStyle = POPW.C.black; gg.lineWidth = 3; gg.lineCap = 'round';
+      const hw = CARD_W[c.kind] * 0.5 * (r.stretch || 1);
+      for (const [dy, a, b] of [[-60, 30, 220], [-10, 60, 330], [45, 20, 180]]) { gg.beginPath(); gg.moveTo(r.p.x + hw + a, r.p.y + dy); gg.lineTo(r.p.x + hw + b, r.p.y + dy); gg.stroke(); }
+      gg.restore();
+    }
+    drawCard(gg, c.kind, r.p, 1, { stretch: r.stretch });
+  }
+}
+
+// ------------------------------------------------------------------ the wardrobe master (G, I) and the fingers insert (H)
+function wardrobeMaster(gg, t, o) {
+  o = o || {};
+  const k = o.scale || 1, ox = o.x || 0, oy = o.y || 0, map = p => ({ x: ox + p.x * k, y: oy + p.y * k });
+  const gs = o.noGuard ? null : guardP2(t), rs = ropeState(t), popping = rs.rope === 'posts' && Math.floor(rs.pop * 24 + 1e-6) < POP.length;
+  const snap = t >= T.fall ? POPW.boxSnap(t - T.fall) : null;
+  let ropeEnd = null;
+  if (gs && rs.rope === 'hooked') ropeEnd = pt(probe('guard', Object.assign({}, gs, { x: ox + gs.x * k, y: oy + gs.y * k, scale: gs.scale * k })).handF);
+  const ropeNow = rs.rope === 'posts' && popping ? false : rs.rope;   // the posts pop on 1s; the rope is simply there on its click
+  const P = POPW.wardrobe(gg, { x: ox, y: oy, scale: k, lw: 2.75 * k, box: snap ? snap.lid : 'open', boxImpact: snap ? snap.impact : false,
+    contents: o.contents || 'shoes', rope: ropeNow, ropeEnd, t: fl12(t) });
+  if (!o.noCards) drawCards(gg, t);
+  const m = map(WA.mark), sam = samP2(t);
+  POPP.figure(gg, 'sam', Object.assign({}, sam, { x: m.x, y: m.y, scale: S * k }));
+  if (gs) POPP.figure(gg, 'guard', Object.assign({}, gs, { x: ox + gs.x * k, y: oy + gs.y * k, scale: gs.scale * k }));
+  P.front();
+  if (rs.rope === 'posts' && popping) popPosts(gg, rs.pop);
+  return P;
+}
+const INS_H = { x: 975, y: 570, z: 3 };
+function shotH(t) { const f = POPW.frameOn(INS_H.x, INS_H.y, INS_H.z); wardrobeMaster(g, t, { x: f.x, y: f.y, scale: f.scale, noCards: true, noGuard: true }); }
+
+// ------------------------------------------------------------------ the pilot
+function drawPilot(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080);
+  const s = shotAt(t).id;
+  if (s === 'A') shotA(t);
+  else if (s === 'B') shotB(t);
+  else if (s === 'C' || s === 'E') shotWide(t);
+  else if (s === 'D') shotD(t);
+  else if (s === 'F') shotF(t);
+  else if (s === 'G' || s === 'I') wardrobeMaster(g, t);
+  else if (s === 'H') shotH(t);
+  // K: black
+}
+
+// ------------------------------------------------------------------ movement test v2 (rig v2)
+// A  Sam in the sheet-04 wardrobe master, the real shoes in the box: hesitate, reach (stretch, shoulder leads,
+//    oversized fingers), the snap retreat on 1s, the battered pair goes on.
+// B  the guard in the museum: hat fix, the stamp raised clear of his face, the slam on 1s, sheet 07's tilted
+//    double-ruled NOT TODAY, two heel clicks.
+// C  Future Sam on his cloud: sip, pour, freeze, to camera and hold 1.5 s. Smear-free (sheet 03).
+// D  the calendar becomes the floor plan; the shoes' yellow is in the grid from the first drawing and carried
+//    across the snap into the plan's dot, with no gap.
+const MT = [{ id: 'A', t0: 0 }, { id: 'B', t0: 7.5 }, { id: 'C', t0: 11.75 }, { id: 'D', t0: 16.25 }];
+const MT_END = 20.25;
+const BT = BDR.T, TAU = Math.PI * 2, D12 = t => Math.floor(t * 12 + 1e-6);
+function mtSam(u) {
+  const b = { facing: -1, shoes: 'battered' };
+  if (u < 1) return Object.assign(b, { pose: POSE.hesitate, t: u });
+  if (u < 3) return Object.assign(b, { pose: POSE.reach, t: u - 1 });
+  if (u < 3.5) return Object.assign(b, { pose: POSE.reach, drawing: 5, t: u });
+  if (u < 5) return Object.assign(b, { pose: POSE.retreat, t: u - 3.5 });
+  return Object.assign(b, { pose: POSE.shoeOn, t: u - 5 });
+}
+function mtA(u) {
+  const P = POPW.wardrobe(g, { box: 'open', lw: 2.75, t: fl12(u) });
+  POPP.figure(g, 'sam', Object.assign(mtSam(u), { x: WA.mark.x, y: WA.mark.y, scale: S }));
+  P.front();
+}
+// B: the guard's stamp. v1 'stamp' keys, re-timed on 24 fps: raised 8 (held up and forward, clear of the face),
+// smear 1 (1s), slam 3 (1s), lift 16. Then rig v2 heel clicks.
+const MT_CAM = Object.assign(POPW.frameOn(975, 760, 1.8), { pan: 400 });   // the track's pan; the shoes' case and its whole plaque in frame left (never a cropped plaque word)
+const MT_GA = POPW.museum(probeCtx, MT_CAM).anchors.guard, MT_G = { x: MT_GA.x - 40, y: MT_GA.y, s: S * MT_GA.scale };
+const RAISE = { aF: { h: [.45, -.88], r: 0 }, lean: -14 };
+const STAMP_X = [[0, 8, RAISE], [1, 1], [2, 3], [3, 16]];
+const MT_HAT = 40 / 24, MT_STAMP = MT_HAT, MT_SLAM = MT_STAMP + 9 / 24, MT_CLICKS = MT_STAMP + 28 / 24 + 1 / 12;
+const slamAt = pt(probe('guard', { x: MT_G.x, y: MT_G.y, scale: MT_G.s, facing: 1, pose: 'stamp', drawing: 2 }).propF);
+function mtGuard(u) {
+  const o = { x: MT_G.x, y: MT_G.y, scale: MT_G.s, facing: 1 };
+  if (u < MT_STAMP) return Object.assign(o, { pose: POSE.hatFix, t: u });
+  if (u < MT_CLICKS) {
+    let f = Math.floor((u - MT_STAMP) * 24 + 1e-6), i = 0; while (i < STAMP_X.length - 1 && f >= STAMP_X[i][1]) { f -= STAMP_X[i][1]; i++; }
+    return Object.assign(o, { pose: 'stamp', drawing: STAMP_X[i][0], mod: STAMP_X[i][2], t: u });
+  }
+  return Object.assign(o, { pose: POSE.heelClicks, t: u - MT_CLICKS });
+}
+function lectern(cx, cy, floor) {   // a slanted reading desk in the museum's line art: the invitation rests on its top
+  g.save(); g.fillStyle = '#1C3626'; g.strokeStyle = POPW.C.white; g.lineWidth = 4; g.lineJoin = 'round';
+  g.fillRect(cx - 22, cy + 40, 44, floor - cy - 40); g.fillRect(cx - 90, floor - 14, 180, 14);
+  g.beginPath(); g.moveTo(cx - 150, cy - 66); g.lineTo(cx + 160, cy - 80); g.lineTo(cx + 168, cy + 66); g.lineTo(cx - 158, cy + 70); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(cx - 22, cy + 76); g.lineTo(cx - 22, floor - 14); g.moveTo(cx + 22, cy + 74); g.lineTo(cx + 22, floor - 14); g.stroke(); g.strokeRect(cx - 90, floor - 14, 180, 14); g.restore();
+}
+function mtB(u) {
+  const P = POPW.museum(g, Object.assign({ lw: 2.75 * 1.8, t: fl12(u) }, MT_CAM));
+  const cx = slamAt.x, cy = slamAt.y + 6;
+  lectern(cx, cy, MT_G.y + 8);
+  drawCard(g, 'friday', { x: cx + 6, y: cy, rot: -0.04 }, 0.9);   // a cream invitation (wordless) so the terracotta ink reads
+  if (u >= MT_SLAM) BDR.stamp(g, 'NOT TODAY', cx + 6, cy + 4, { size: 32, angle: -10, seed: 9, t: u - MT_SLAM });   // sheet 07's stamp
+  POPP.figure(g, 'guard', mtGuard(u));
+  P.front();
+}
+// C: Future Sam, smear-free: [pose, drawing, 12 fps drawings, opts]
+const FUT_X = [['sip', 0, 12, { holdB: 'teapot' }], ['pour', 0, 6], ['pour', 1, 8], ['pour', 2, 2, { look: 0 }], ['pour', 2, 18], ['pour', 3, 8]];
+function cloudSet(u) {
+  g.fillStyle = BT.slate; g.fillRect(0, 0, 1920, 1080);
+  const bob = [0, -2, -4, -2][Math.floor(D12(u) / 6) % 4];
+  g.save(); g.translate(0, bob);
+  g.fillStyle = BT.lavender; [[960, 760, 520], [640, 800, 300], [1290, 800, 320], [960, 860, 600]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, r, r * 0.42, 0, 0, TAU); g.fill(); });
+  g.fillStyle = BT.lavenderPale; g.beginPath(); g.ellipse(860, 700, 300, 70, 0, 0, TAU); g.fill();
+  g.restore(); return bob;
+}
+function mtC(u) {
+  const bob = cloudSet(u), d = D12(u); let a = 0, e = FUT_X[FUT_X.length - 1];
+  for (const x of FUT_X) { if (d < a + x[2]) { e = x; break; } a += x[2]; }
+  POPP.figure(g, 'futuresam', Object.assign({ seat: { x: 830, y: 742 + bob, floor: 1480 }, scale: 1.3, pose: e[0], drawing: e[1], t: u }, e[3] || {}));
+}
+// D: the calendar -> floor plan morph (on 2s): blocks drop in, the grid thickens into walls, rooms merge, the plan
+// snaps to forest. The shoe room's block is shoe yellow from its first drawing and shrinks into the plan's dot.
+const CX0 = 360, CX1 = 1560, CY0 = 140, GY0 = 254, CY1 = 940;
+const Xs = [...Array(8)].map((_, i) => CX0 + i * (CX1 - CX0) / 7), Ys = [...Array(6)].map((_, j) => GY0 + j * (CY1 - GY0) / 5);
+const Xt = [300, 470, 650, 880, 1080, 1250, 1430, 1620], Yt = [150, 330, 430, 640, 800, 960];
+const hsh = (a, b) => { let h = Math.imul(a * 73856093 ^ b * 19349663, 0x45d9f3b); h ^= h >>> 15; return (h >>> 0) % 100; };
+const BLOCKS = [[0, 0], [2, 0], [3, 0], [5, 0], [1, 1], [2, 1], [4, 1], [6, 1], [0, 2], [3, 2], [5, 2], [1, 3], [2, 3], [4, 3], [6, 3], [0, 4], [3, 4], [5, 4]];
+const BCOL = [BT.burnt, BT.terracotta, BT.slate], SHOE_ROOM = [3, 2];
+function mtD(u) {
+  const line = (w, c) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; };
+  const seg = (a, b, c, d) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
+  const nIn = Math.min(BLOCKS.length, D12(u) + 1), mk = D12(u) - 12, m = Math.max(0, Math.min(8, mk)), k = m / 8;
+  const kk = 1 - (1 - k) * (1 - k), plan = mk >= 4;
+  const X = i => Xs[i] + (Xt[i] - Xs[i]) * kk, Y = j => Ys[j] + (Yt[j] - Ys[j]) * kk;
+  g.fillStyle = plan ? BT.forest : BT.cream; g.fillRect(0, 0, 1920, 1080);
+  const ink = plan ? BT.white : BT.forest, top = CY0 + (Yt[0] - CY0) * kk;
+  if (!plan) { g.fillStyle = BT.white; g.fillRect(X(0), top, X(7) - X(0), Y(5) - top); }
+  line(2.5 + 9.5 * kk, ink); g.strokeRect(X(0), top, X(7) - X(0), Y(5) - top);
+  if (k < 0.5) {
+    g.save(); g.globalAlpha = 1 - k * 2; BDR.label(g, 'TODAY', X(0) + 26, top + 54, { role: 'calHead', colour: ink });
+    BDR.font(g, 'calDay'); g.fillStyle = ink; g.textAlign = 'center'; 'MTWTFSS'.split('').forEach((c, i) => g.fillText(c, (X(i) + X(i + 1)) / 2, top + 100)); g.restore();
+  }
+  let shoeAt = null;
+  BLOCKS.slice(0, nIn).forEach(([i, j], n) => {
+    const cx = (X(i) + X(i + 1)) / 2, cy = (Y(j) + Y(j + 1)) / 2, cw = X(i + 1) - X(i), ch = Y(j + 1) - Y(j);
+    const bw = (cw - 16) * (1 - k) + 40 * k, bh = (ch * 0.42) * (1 - k) + 40 * k, by = (Y(j + 1) - 8 - ch * 0.42) * (1 - k) + (cy - 20) * k;
+    const drop = mk < 0 && D12(u) === n ? -30 : 0, shoe = i === SHOE_ROOM[0] && j === SHOE_ROOM[1];
+    if (shoe) { shoeAt = { cx, y: by + drop, bw, bh, cy }; return; }
+    g.fillStyle = plan ? BT.white : BCOL[n % 3]; g.fillRect(cx - bw / 2, by + drop, bw, bh);
+  });
+  for (let j = 1; j < 5; j++) for (let i = 0; i < 7; i++) edge(X(i), Y(j), X(i + 1), Y(j), hsh(i, j + 10));
+  for (let i = 1; i < 7; i++) for (let j = 0; j < 5; j++) edge(X(i), Y(j), X(i), Y(j + 1), hsh(i + 20, j));
+  function edge(x1, y1, x2, y2, r) {
+    const gone = r < 38, door = !gone && r < 70, lw = 2.5 * (1 - kk) + 7 * kk;
+    g.save(); line(lw, ink); g.globalAlpha = plan ? 1 : 0.55 + 0.45 * k;
+    if (gone) { const s = 1 - kk, mx = (x1 + x2) / 2, my = (y1 + y2) / 2; if (s > 0.02) seg(mx + (x1 - mx) * s, my + (y1 - my) * s, mx + (x2 - mx) * s, my + (y2 - my) * s); }
+    else if (door) { const gap = 0.36 * kk; seg(x1, y1, x1 + (x2 - x1) * (0.5 - gap / 2), y1 + (y2 - y1) * (0.5 - gap / 2)); seg(x1 + (x2 - x1) * (0.5 + gap / 2), y1 + (y2 - y1) * (0.5 + gap / 2), x2, y2); }
+    else seg(x1, y1, x2, y2);
+    g.restore();
+  }
+  if (k < 0.3) { g.save(); BDR.font(g, 'calNum'); g.fillStyle = ink; g.textAlign = 'left'; g.globalAlpha = 1 - k / 0.3; for (let d = 1; d <= 30; d++) { const i = (d - 1) % 7, j = Math.floor((d - 1) / 7); if (j < 5) g.fillText(String(d), X(i) + 14, Y(j) + 32); } g.restore(); }
+  // the shoes' yellow: a block in the grid, rounding into the dot as the plan forms, the same yellow on every drawing
+  if (shoeAt) {
+    const kc = plan ? 1 : k, w = shoeAt.bw * (1 - kc) + 40 * kc, h = shoeAt.bh * (1 - kc) + 40 * kc, y = plan ? shoeAt.cy - 20 + 2 : shoeAt.y, r = Math.min(w, h) / 2 * kc + 2;
+    g.save(); g.fillStyle = BT.shoe; rrect(g, shoeAt.cx - w / 2, y, w, h, Math.max(2, r)); g.fill();
+    if (plan || k > 0) { g.strokeStyle = BT.ink; g.lineWidth = 3; g.stroke(); } g.restore();
+  }
+}
+function drawMovetest(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080);
+  let s = MT[0]; for (const x of MT) if (t >= x.t0 - 1e-6) s = x;
+  const u = Math.round((t - s.t0) * 24) / 24 + 1e-6;   // whole frames into the shot, so a key on frame n starts on frame n (not n + 1)
+  g.save();
+  if (s.id === 'A') mtA(u); else if (s.id === 'B') mtB(u); else if (s.id === 'C') mtC(u); else mtD(u);
+  g.restore();
+}
+
+// ------------------------------------------------------------------ cues for Sound (design/cues.json)
+function buildCues() {
+  const cues = [], ones = [];
+  const cue = (id, t, kind, what, x) => cues.push(Object.assign({ id, t: r3(t), frame: fr(t), kind, what }, x || {}));
+  const onesOf = (pose, t0, label) => {   // the 1s windows inside a rig v2 performance (runs of ones keys)
+    let f = 0, run = null;
+    for (const e of EXPO[pose]) {
+      if (e.ones) { if (run && run.f1 === f) run.f1 = f + e.frames; else { run = { f0: f, f1: f + e.frames }; window1s(label, t0 + run.f0 / 24, t0 + run.f1 / 24, run); } }
+      f += e.frames;
+    }
+  };
+  const window1s = (label, a, b, run) => ones.push({ label, a, b, run });
+  const at = (pose, t0, d) => t0 + frameOfDrawing(pose, d) / 24;
+  // P1
+  cue('track.start', 0, 'camera', 'museum hush; the gallery track starts from rest (camera on 1s)');
+  cue('guard.hatfix.grab', at(POSE.hatFix, T.hatFix, 1), 'foley', 'guard snaps a hand up to the kepi');
+  cue('guard.hatfix.tug1', at(POSE.hatFix, T.hatFix, 2), 'foley', 'kepi tug 1 (past straight)');
+  cue('guard.hatfix.tug2', at(POSE.hatFix, T.hatFix, 4), 'foley', 'kepi tug 2: straight');
+  onesOf(POSE.hatFix, T.hatFix, 'guard hat fix');
+  cue('cut.B', T.trackEnd, 'cut', 'the yellow shoes, close, on "pair of yellow shoes"');
+  cue('cut.C', T.shoesEnd, 'cut', 'museum wide');
+  cue('cut.D', T.hc, 'cut', "insert: the guard's feet");
+  for (const [d, n] of [[2, 1], [3, 1], [5, 2], [6, 2]]) cue('guard.heel.' + (d === 2 || d === 5 ? 'click' : 'land') + n, at(POSE.heelClicks, T.hc, d), 'foley',
+    d === 2 || d === 5 ? 'little heel click ' + n + ' (heels meet in the air)' : 'lands from click ' + n);
+  onesOf(POSE.heelClicks, T.hc, 'museum heel clicks');
+  cue('cut.E', T.hcOut, 'cut', 'museum wide: the guard marches off right');
+  for (let n = 0; ; n += 4) { const ts = T.exit + n / 12; if (ts >= T.click) break;
+    const x = MA.guard.x + n * GSTRIDE; cue('guard.step.p1.' + (n / 4 + 1), ts, 'foley', 'guard heel step (leaving right)' + (x - 60 > 1920 ? ', off screen' : ''), { onscreen: x - 60 <= 1920 }); }
+  cue('switch.click', T.click, 'foley', 'the light switch clicks: museum lights out (spots off, room dark) on this frame');
+  for (const [d, what] of [[1, 'fold starts: outer marble panels begin to turn'], [7, 'outer panels land (wardrobe face)'], [10, 'middle panels land'], [12, 'centre panel lands: the wardrobe, on "And"']])
+    cue('fold.' + d, T.click + d / 12, 'foley', what);
+  // P2
+  cue('sam.reach.start', T.reach, 'foley', 'Sam sinks back, then reaches (cloth)');
+  cue('sam.reach.extreme', at(POSE.reach, T.reach, 4), 'sync', 'reach extreme on "loved" (hand a finger short of the box)');
+  onesOf(POSE.reach, T.reach, 'Sam reach');
+  cue('cut.H', T.insH, 'cut', "insert: Sam's fingers over the shoes");
+  cue('sam.retreat.snap', T.retreat, 'foley', 'the snap back on "refuse" (two smear drawings on 1s)');
+  onesOf(POSE.retreat, T.retreat, 'Sam retreat');
+  cue('cut.I', T.insHOut, 'cut', 'wardrobe master');
+  cue('sam.shoe.sigh', T.shoeOn, 'foley', 'sigh, weight onto one foot');
+  cue('sam.shoe.tug', at(POSE.shoeOn, T.shoeOn, 2), 'foley', 'tug at the battered heel');
+  cue('sam.shoe.heelin', at(POSE.shoeOn, T.shoeOn, 4), 'foley', 'heel goes in (1s)');
+  cue('sam.shoe.stomp', at(POSE.shoeOn, T.shoeOn, 5), 'foley', 'stomp');
+  onesOf(POSE.shoeOn, T.shoeOn, 'Sam shoe on');
+  T.cards.forEach((c, i) => {
+    const n = i + 1, hw = CARD_W[c.kind] / 2; let tin = null, tout = null, tmid = null, best = 1e9;
+    for (let f = fr(c.enter); f < fr(c.enter + c.dur + 2); f++) { const t = f / 24, r = cardAt(c, t);
+      if (!r) { if (tin != null && tout == null) tout = t; continue; }
+      if (tin == null && r.p.x - hw * (r.stretch || 1) < 1920) tin = t;
+      if (tout == null && r.p.x + hw * (r.stretch || 1) < 0) tout = t;
+      if (!c.exit || t < c.exit.t) { const v = Math.abs(cardAt(c, t + 1 / 12) ? cardAt(c, t + 1 / 12).p.x - r.p.x : 1e9); if (v < best) { best = v; tmid = t; } } }
+    cue('card' + n + '.in', tin, 'foley', 'card ' + n + ' (' + c.kind + ') flutters in from the right');
+    cue('card' + n + '.slow', tmid, 'sync', 'card ' + n + ' at its slowest, beside Sam (' + T.q[i].id + ' question lands)');
+    if (c.exit && c.exit.kind === 'push') cue('card2.push', c.exit.t, 'foley', 'Sam pushes the card along ("somewhere nicer")');
+    if (c.exit && c.exit.kind === 'zip') { cue('card3.zip', c.exit.t, 'foley', 'the card zips off left on "Absolutely" (1s)'); window1s('card 3 zip + Sam recoil', c.exit.t, c.exit.t + ZIP.length / 24); }
+    cue('card' + n + '.out', tout, 'foley', 'card ' + n + ' leaves frame left');
+  });
+  cue('sam.shrug', T.shrug, 'sync', 'Sam shrugs: "Too casual."');
+  cue('sam.plan', T.plan, 'sync', 'finger to chin: "Maybe..."');
+  cue('sam.recoil', T.recoil, 'foley', 'Sam recoils, palm up: "Absolutely not." (1s)');
+  for (let n = 0; n < 40; n += 4) cue('guard.step.p2.' + (n / 4 + 1), T.march + n / 12, 'foley', 'guard heel step (marching in from the right)', { onscreen: T.marchX0 - n * GSTRIDE - 60 <= 1920 });
+  cue('guard.heel.click3', at(POSE.heelClicks, T.clicks, 2), 'foley', 'heel click: both rope posts pop up (1s)');
+  cue('posts.pop', T.postsPop, 'foley', 'brass posts land (stretch, squash, settle on 1s)');
+  window1s('posts pop', T.postsPop, T.postsPop + POP.length / 24);
+  cue('guard.heel.click4', at(POSE.heelClicks, T.clicks, 5), 'foley', 'heel click: the rope pops in, hooked on the left post, free end in his hand');
+  cue('rope.pop', T.ropePop, 'foley', 'velvet rope appears (hooked left)');
+  onesOf(POSE.heelClicks, T.clicks, 'wardrobe heel clicks');
+  cue('rope.stretch', at(POSE.rope, T.rope, 3), 'foley', 'the guard stretches on tiptoe (strain)');
+  cue('rope.hook', T.ropeHook, 'foley', 'rope clip snaps onto the right post, on "shoes"');
+  onesOf(POSE.rope, T.rope, 'rope hook');
+  cue('guard.proud.click', T.proud, 'foley', 'the proud heel click, on "pro-MO-ted"');
+  cue('guard.proud.land', at(POSE.promoted, T.promoted, 4), 'foley', 'lands (squash)');
+  onesOf(POSE.promoted, T.promoted, 'proud heel click');
+  cue('box.fall', T.fall, 'foley', 'the lid starts to fall (1s)');
+  cue('box.snap', T.snap, 'foley', 'THE BOX SNAP: lid lands (impact drawing); the cut');
+  window1s('box snap', T.fall, T.fall + 8 / 24);
+  cue('cut.black', T.black, 'cut', 'cut to black after the snap (lid bounce, shut)');
+  cue('end', T.end, 'end', 'end of picture = end of vo.wav (black tail)');
+  cues.sort((a, b) => a.t - b.t || a.id.localeCompare(b.id));
+  // ones windows: [start, end) in frames; a run's end follows its last ones key; overlapping windows merge
+  const W1 = ones.map(o => { const f0 = fr(o.a), f1 = o.run ? fr(o.a) + (o.run.f1 - o.run.f0) : fr(o.b); return { label: o.label, f0, f1 }; }).sort((a, b) => a.f0 - b.f0);
+  const merged = [];
+  for (const w of W1) { const L = merged[merged.length - 1]; if (L && w.f0 <= L.f1) { L.f1 = Math.max(L.f1, w.f1); if (!L.label.includes(w.label)) L.label += ' + ' + w.label; } else merged.push(Object.assign({}, w)); }
+  ones.length = 0; for (const w of merged) ones.push({ label: w.label, t0: r3(w.f0 / 24), t1: r3(w.f1 / 24), f0: w.f0, f1: w.f1 });
+  return {
+    episode: 'ep01', section: 'pilot 00:00 to the box snap', page: 'src/EP01.html (mode pilot)', fps: FPS,
+    duration: r3(T.end), frames: fr(T.end), vo: VO.source,
+    clock: 'drawings on 2s (floor(t*12)); inside a ones window on 1s (floor(t*24)); the gallery track moves on 1s (camera)',
+    note: 'frame = round(t*24) from the first frame of the picture = 0.000 s of vo.wav. kind foley = a sound to sync; sync = an action on a word; cut = picture edit.',
+    cuts: SHOTS.map(s => ({ shot: s.id, t: r3(s.t0), frame: fr(s.t0), what: s.what })),
+    ones, cues,
+  };
+}
+
+// ------------------------------------------------------------------ boot
+window.T = T; window.SHOTS = SHOTS; window.GX = GX;
+window.draw = function (mode, t) { if (mode === 'movetest') drawMovetest(fl24(+t || 0)); else drawPilot(fl24(+t || 0)); };
+window.MOVETEST_END = MT_END;
+(async () => {
+  try { await POPW.loadEp01Fonts(); } catch (e) { console.warn('Ep01 fonts', e); }
+  try { await BDR.fonts(); } catch (e) { console.warn('BDR fonts', e); }
+  await document.fonts.ready;
+  window.CUES = buildCues();
+  window.draw('pilot', 0);
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

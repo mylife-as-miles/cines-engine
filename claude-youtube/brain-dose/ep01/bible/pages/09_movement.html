@@ -258,12 +258,12 @@
     const cw = 452, chY = cy + 18, rigH = 230, rigW = 196;
     // hero drawing per character (the test's own keys), in a 196×230 cell on the shot's field colour
     const HERO = {
-      sam: (x, y) => POPP.figure(g, 'sam', { x: x + 44, y: y + rigH - 16, scale: 0.29, pose: 'reach_shoes', drawing: 2, shoes: 'battered' }),
+      sam: (x, y) => POPP.figure(g, 'sam', { x: x + 70, y: y + rigH - 16, scale: 0.29, pose: 'retreat', drawing: 1, shoes: 'battered' }),
       guard: (x, y) => POPP.figure(g, 'guard', { x: x + 74, y: y + rigH - 16, scale: 0.62, pose: 'stamp', drawing: 2 }),
       futuresam: (x, y) => { g.fillStyle = T.lavender; g.beginPath(); g.ellipse(x + 92, y + 196, 120, 46, 0, 0, TAU); g.fill(); g.fillStyle = T.lavenderPale; g.beginPath(); g.ellipse(x + 70, y + 168, 62, 13, 0, 0, TAU); g.fill();
         return POPP.figure(g, 'futuresam', { seat: { x: x + 58, y: y + 172, floor: y + rigH + 400 }, scale: 0.42, pose: 'pour', drawing: 2 }); },
     };
-    const HERO_CAP = { sam: 'reach_shoes, key 3', guard: 'stamp, key 3 (slam)', futuresam: 'pour, key 3 (to camera)' };
+    const HERO_CAP = { sam: 'retreat, key 2 (guilty)', guard: 'stamp, key 3 (slam)', futuresam: 'pour, key 3 (to camera)' };
     chars.forEach(([name, id, note, chart], i) => {
       const x = R.x + i * (cw + 22);
       g.fillStyle = [T.slate, T.forest, T.slate][i]; g.fillRect(x, chY, rigW, rigH);
@@ -355,8 +355,8 @@
 
     // -- the movement test
     { const ty = cy + 14 + rows.length * 29 + 250, tw4 = (TW - 3 * 14) / 4, th4 = tw4 * 9 / 16;
-      SHEET.tag(g, 'Movement test · ep01/out/movement_test.mp4 · 17.5 s, on 2s', TX, ty, { colour: S.forest, size: 18 });
-      [[2.6, 'A'], [7.7, 'B'], [12.2, 'C'], [16.4, 'D']].forEach(([t, n], i) => {
+      SHEET.tag(g, 'Movement test · study 17.5 s, on 2s · film v2: ep01/out/movement_test.mp4', TX, ty, { colour: S.forest, size: 18 });
+      [[3.5, 'A'], [7.7, 'B'], [12.2, 'C'], [16.4, 'D']].forEach(([t, n], i) => {
         const x = TX + i * (tw4 + 14), y = ty + 16; box({ x, y, w: tw4, h: th4 }, () => test(t));
         g.strokeStyle = S.rule; g.strokeRect(x + 0.5, y + 0.5, tw4 - 1, th4 - 1);
         txt(n + '  ' + t.toFixed(1) + ' s', x, y + th4 + 18, { size: 12, weight: 800, colour: S.plum });
