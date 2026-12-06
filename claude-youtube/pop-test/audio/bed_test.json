@@ -1,0 +1,185 @@
+{
+ "voice_lufs": -23.24,
+ "bed_under_voice_lu": 15.0,
+ "beds": {
+  "T1": {
+   "file": "audio/bed_test/T1_under_vo.flac",
+   "source": "audio/score/T1.mp3",
+   "from_s": 5.0,
+   "whisper_word_errors": 1,
+   "whisper_ops": [
+    "-mmhmm"
+   ],
+   "heard": "Sunday lunch. Everyone is here. Mostly. Researchers call it fubbing. Phone plus snubbing. An ugly word for an ordinary thing. Studies suggest the people being fubbed feel it. A little less heard. A little less close. In one experiment, people ate out with friends or family, phones on the table, or put away. With phones out, they felt more distracted and enjoyed it a little less. Then grandma asks a question that can't answer. Nobody needed Dex to be interesting, only to be here.",
+   "voice_over_bed_1_4k_db": {
+    "median": 17.4,
+    "p10": -0.3
+   },
+   "bed_attacks_1_4k_per_s": 4.43,
+   "bed_alone_calm_vs_energetic": 0.005,
+   "mix_windows_calm_narrator": [
+    {
+     "t": 0,
+     "p_calm": 0.997,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.003
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 10,
+     "p_calm": 0.914,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.086
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 20,
+     "p_calm": 0.979,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.021
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 30,
+     "p_calm": 0.975,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.025
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 40,
+     "p_calm": 0.977,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.023
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "mix_calm_narrator_mean": 0.968
+  },
+  "T2": {
+   "file": "audio/bed_test/T2_under_vo.flac",
+   "source": "audio/score/T2.mp3",
+   "from_s": 0.0,
+   "whisper_word_errors": 1,
+   "whisper_ops": [
+    "-mmhmm"
+   ],
+   "heard": "Sunday lunch. Everyone is here. Mostly. Researchers call it fubbing. Phone plus snubbing. An ugly word for an ordinary thing. Studies suggest the people being fubbed feel it. A little less heard. A little less close. In one experiment, people ate out with friends or family, phones on the table, or put away. With phones out, they felt more distracted, and enjoyed it a little less. Then Grandma asks a question that can't answer. Nobody needed Dex to be interesting, only to be here.",
+   "voice_over_bed_1_4k_db": {
+    "median": 33.4,
+    "p10": 15.3
+   },
+   "bed_attacks_1_4k_per_s": 2.2,
+   "bed_alone_calm_vs_energetic": 1.0,
+   "mix_windows_calm_narrator": [
+    {
+     "t": 0,
+     "p_calm": 1.0,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.0
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 10,
+     "p_calm": 0.999,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.001
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 20,
+     "p_calm": 1.0,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.0
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 30,
+     "p_calm": 0.999,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.001
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    },
+    {
+     "t": 40,
+     "p_calm": 1.0,
+     "alts": [
+      [
+       "a man talking over loud, busy,",
+       0.0
+      ],
+      [
+       "a man talking with no music",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "mix_calm_narrator_mean": 1.0
+  }
+ },
+ "verdict": "T1 fights the voice"
+}

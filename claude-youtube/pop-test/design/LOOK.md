@@ -1,4 +1,4 @@
-# Pop Test: look, style frames and the ident (round 2)
+# Pop Test: look, style frames, the ident (round 2) and the Brain Dose test (round 3)
 
 Owner: Look agent. One page, `src/SF_pop.html`, draws the three style frames and the 10 s ident from the two kits: `kit/pop_people.js` (`POPP`, cast v2) and `kit/pop_world.js` (`POPW`: the dining place, the table props, the lettering and fx). Everything is Canvas 2D, seeded, and stepped to 12 drawings a second. Round 1 (skater, lift, violet title) is gone.
 
@@ -125,3 +125,98 @@ Each title letter falls over the two drawings before it lands, squashes on the l
 - Characters' table poses (`sit_eat`, `sit_reach`, `sit_ask`, `sit_offer`, `sit_pop`, `look`) and kit fork hands are not used: the page's seated keys and World's fork already hit every mark, and swapping them in would risk moving events Sound is mixing to.
 - The page keeps test overrides (`lb`, `cl`, `tb`, `tc`, and the `lunch`/`title` modes); they do nothing unless set in the URL.
 - No sound mux yet: `audio/ident_mix.wav` does not exist.
+
+## Round 3: Brain Dose voice and palette test
+
+The ident and `window.TL` are locked, unchanged since round 2 (40 keys, the same as the version I reported). Round 3 adds three page modes on the same lunch: `brain`, `short` and `sfb1`/`sfb2`. It also adds a palette switch. All three modes use the same lunch code, which reads its clock from `TL` (switched per mode: `TD` ident, `TS` Short, `TB` brain) and its staging from `SETS` (`wide` or `duo`).
+
+### Outputs
+
+| File | What it is |
+|---|---|
+| `out/brain_sample_bright.mp4`, `out/brain_sample_editorial.mp4` | The narrated sample, 51.75 s (the length of `audio/vo/vo.wav`), 1920×1080, 24 fps, 1242 frames, on 2s, silent. Identical motion in both, checked frame by frame. |
+| `out/brain_short_bright.mp4`, `out/brain_short_editorial.mp4` | The Short: 12 s, 1080×1920, 288 frames, on 2s, silent. |
+| `frames/SF_brain_{bright,editorial}_1.png` | Wide, the mm-hmm gag: Lena's wordless "…", Dex in outline but for his mouth, "mm-hm". |
+| `frames/SF_brain_{bright,editorial}_2.png` | Two-shot, B07: Grandma's "?", Dex's outline mouth echoing the narrator's "mm-hmm", and Pip stopping mid-meal to watch. |
+
+### Render
+
+```
+node ../../.claude/skills/cines-engine/scripts/canvas_render.js src/SF_pop.html seq brain@bright 0 51.75 raw.mp4 --size 1920x1080
+node ../../.claude/skills/cines-engine/scripts/canvas_render.js src/SF_pop.html seq short@editorial 0 12 raw.mp4 --size 1080x1920
+# then the same delivery encode as the ident (H.264 High, CRF 16, yuv420p, BT.709, faststart, -an)
+node tools/shoot.js "src/SF_pop.html?m=sfb1&pal=editorial" frames/SF_brain_editorial_1.png 1920 1080 600
+```
+
+**Palette.** Set it with `?pal=bright|editorial` or a mode suffix (`draw('brain@editorial', t)`). The page calls `POPW.setPalette` and `POPP.setPalette`, falling back to its own copy of the shared map if they are missing. Then it re-reads its colours from `POPW.C`. Page-only colours: potato, crust and the phone glow. In editorial the phone keeps a cool cyan glow (`#CDEFFA` / `#86CFEA`), so the phone is the one live light in a muted room.
+
+### The brain sample
+
+The sample runs on the wide set and the absence device, timed to Sound's forced alignment. Timings come from `audio/vo/words.json` and `audio/vo/lines.json`. The resolved timing is embedded in the page between the `BRAIN_TIMING` markers, as `TB` (drawings), `BRAIN_LINES` and `BRAIN_SRC`. Every event sits on the 1/12 s grid.
+
+| Event | Anchor |
+|---|---|
+| hands to outline | "Mostly." + 0.22 s |
+| legs to outline | "phubbing" |
+| caption "phubbing / phone + snubbing" | "Phone," to "An" |
+| all but the mouth | "ordinary" |
+| Lena's "…", mouth mm-hm ×2, label | inside the mm-hmm window (13.53–14.73) |
+| Lena, Mo and Pip glance at each other | "phubbed" to "heard" |
+| the three glance at Dex | "heard" to the theft |
+| potato theft (10 drawings) and Biscuit's catch, then a deadpan hold | inside the theft window (21.90–23.50) |
+| slow push-in, k 1 → 1.24 | "In" to the end of B05 + 0.4 s |
+| source card "Dwyer, Kushlev & Dunn, 2018" | "experiment" to the end of B06 |
+| cut to Dex's plate (k 1.85), a held still; Mo's fork creeps back and trembles | B06; the fork from "distracted" |
+| cut to the two-shot (k 1.5) | B07 |
+| Rosa leans | "Grandma" |
+| "?" | "asks" |
+| Rosa squints, Pip stops eating | "question" |
+| Dex's mouth opens | "mm-hmm" |
+| Dex looks up | "can't" |
+| toss → bowl → squash → pop (cut wide) → head-turn | inside the pop window (43.22–44.62) |
+| Dex looks at camera, deadpan | "Dex" |
+| the dessert lands | "here." |
+| Dex smiles, then a still hold | to 51.75 |
+
+**Stillness.** In `TB.still` windows the idle loops freeze: B01, the deadpan after the theft, the B06 close-up, the end hold, and every pause of 0.6 s or more between words. Lena's chat, Mo's chat and Pip's bites also run 3× slower than in the ident. Only the phone's scroll, Biscuit's breathing and Mo's smug chewing keep moving.
+
+`window.TL_BRAIN` gives the same events in seconds, plus `lines` and the `gags` windows. `window.TL_BRAIN_X` gives the screen x, out of 1920, of each sound source through the camera at that moment.
+
+| Event | Seconds | | Event | Seconds |
+|---|---|---|---|---|
+| fadeHand | 4.75 | | cutTwoShot | 38.1667 |
+| fadeLegs | 7.0 | | lean | 39.0 |
+| fadeAllButMouth | 12.4167 | | question | 39.6667 |
+| lenaAsk | 13.5833 | | mmhmEcho | 42.0 |
+| mmhm1, mmhm2 | 13.9167, 14.0833 | | lookUp | 42.4167 |
+| glanceEach | 16.8333 | | phoneToss | 43.25 |
+| glanceDex | 19.25 | | bowlDrop | 43.5 |
+| forkReach | 22.0833 | | squash | 43.6667 |
+| fork | 22.25 | | pop, cutWide | 43.75 |
+| forkLift | 22.4167 | | headTurnSmear | 44.1667 |
+| crunch | 22.6667 | | headTurn | 44.25 |
+| dogSnap | 22.75 | | lookToCamera | 45.5 |
+| pushInStart, pushInEnd | 23.5, 31.0833 | | dessertPush | 48.8333 |
+| cutClose | 31.5833 | | dessertSlide | 49.0 |
+| forkWiggle | 34.1667 | | end | 51.75 |
+
+### The Short (9:16, 12 s)
+
+The Short is re-staged, not cropped. The `duo` set puts Dex (x 960) and Rosa (x 1200) side by side, with the fruit bowl small between them and Biscuit under Rosa. Mo is off-frame left: only his arm and fork reach in.
+
+A camera (`SHORT_CAM`, k 2.0 at 770, 130) frames that staging at 1080×1920. Because the camera scales the canvas, line widths scale with it (k 2 ≈ the 2.2× the kit suggests).
+
+POPP anchors come back in device px, so `userPts()` maps them back through the inverse transform. Labels outside the ident get a field-coloured halo.
+
+The beats:
+- 0–3 s: Dex already absent (hands, then legs, then all but the mouth); the uncle's arm takes the tax and Biscuit snaps the second potato.
+- 4–7 s: Grandma leans in with "and you, Dex?"; mm-hm; the phone goes into the bowl; the pop.
+- 8–12 s: the dessert slides; Dex looks at camera and, without looking, palms it away from the uncle's second fork. The fork stabs the cloth.
+
+`window.TL_SHORT` gives the Short's events in seconds; `window.TL_SHORT_X` gives screen x in px of 1080.
+
+### Palette verdict
+
+**Editorial is stronger with this narrator.** The slate field and ochre cloth recede, so the absence device carries the frame. Outline Dex, his tomato mouth and the cyan phone are the brightest things on screen. That matches the dry, unhurried read, and the deadpan holds feel intentional rather than paused.
+
+Bright still wins for the wordless ident and the Short's thumbnail punch. In editorial, Rosa's skin stays away from rose fields, and Pip's wellies sit under the table on slate, not on the ochre cloth.
