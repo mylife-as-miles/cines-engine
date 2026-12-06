@@ -61,7 +61,9 @@
              a tall one in mint, one in terracotta with long auburn hair, a small one in paper and plum.
    ---- Poses (24 fps; frames per drawing on 2s; 1s marked o) ----------------------------------------------------
    Partner (standing, waist-up; anchor 'waist'):
-     s03_partner_listen     12, 10, 2 (blink), 12 (loop)   attentive, eyes on Sam, a slow breath, one blink a loop.
+     s03_partner_listen     16, 20, 12 (loop)              attentive, eyes on Sam, a slow breath. Her blink is seeded from
+                                                           opts.t (half, shut, half every 43 drawings; opts.blink 0|1|2
+                                                           or hx.blink overrides, autoBlink false turns it off).
      s03_partner_wait       10, 6, 14, 6 (loop)            patient: a small head tilt and back.
      s03_partner_recognise  4, 4, 4, 16                    brows up, a small nod (chin dips, a soft smile), held.
    Sam, conversation (standing, facing +1, waist-up; anchor 'waist'; default mark: scale 2.0, waist (300, 1540)):
@@ -194,6 +196,13 @@
     top: { type: 'shirt', color: C.paper, sleeve: .45, roll: 1, ease: 8 },
     bottom: { type: 'wide', color: C.plum, w: [40, 36, 34], cuff: 1, belt: C.ink } });
   const CLERKS = ['clerk_a', 'clerk_b', 'clerk_c', 'clerk_d'];
+  // Short 03 carries no shoe yellow: refuse any cast colour that is #F8CC00 or within 40 of it per channel
+  (function guard(v, at) {
+    if (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) {
+      const n = parseInt(v.slice(1), 16), d = Math.max(Math.abs((n >> 16) - 0xF8), Math.abs(((n >> 8) & 255) - 0xCC), Math.abs((n & 255) - 0x00));
+      if (d <= 40) throw new Error('short03 people.js: ' + at + ' ' + v + ' is shoe yellow (#F8CC00 is reserved)');
+    } else if (v && typeof v === 'object') for (const k in v) guard(v[k], at + '.' + k);
+  })({ CAST, C }, 'cast');
   const castOf = who => typeof who === 'string' ? (CAST[who] || POPP.cast[who]) : who;
 
   // ================================================================== staging (the director's boards, 2026-12-06)
@@ -226,9 +235,8 @@
     aF: am(-.04, .95, 'relax', -1, 2, 'front'), aB: am(-.06, .95, 'relax', -1, 2, 'back'),
     hx: { look: [.62, .05], mouth: 'soft' } };
   NEW.s03_partner_listen = { loop: true, follow: true, hero: 0, keys: [
-    X(PB, { fr: 6 }),
-    X(PB, { tst: 1.012, shrug: .05, head: { tilt: 3 }, fr: 5 }),
-    X(PB, { tst: 1.012, shrug: .05, head: { tilt: 3 }, hx: { blink: 2 }, fr: 1 }),
+    X(PB, { fr: 8 }),
+    X(PB, { tst: 1.012, shrug: .05, head: { tilt: 3 }, fr: 10 }),
     X(PB, { head: { tilt: 5 }, fr: 6 })] };
   NEW.s03_partner_wait = { loop: true, follow: true, hero: 2, keys: [
     X(PB, { fr: 5 }),
@@ -836,6 +844,11 @@
         const F = frameProfile(info);
         const hx = Object.assign({}, k.hx || {}, o.hx || {});
         if (o.blink != null) hx.blink = o.blink;
+        else if (hx.blink == null && o.t != null && o.autoBlink !== false) {
+          // the seeded blink (POPP's rhythm: every 43 drawings, phase from the seed): half, shut, half on 2s
+          const ph = (((Math.floor(o.t * 12 + 1e-6) + (o.offset || 0) + ch.seed * 7) % 43) + 43) % 43;
+          if (ph < 3) hx.blink = ph === 1 ? 2 : 1;
+        }
         const hd = drawHead3q(g, ch, F, hx, o.lw);
         info.face = at(F, hd.face[0], hd.face[1]); info.mouth = at(F, hd.mouth[0], hd.mouth[1]);
         const eyes = hd.eyes.map(e => { const c = at(F, e.u, e.v), h1 = unit(F); return { x: c[0], y: c[1], r: e.r * h1, w: e.w * h1, h: e.h * h1, hidden: false }; }).sort((a, b) => a.x - b.x);
