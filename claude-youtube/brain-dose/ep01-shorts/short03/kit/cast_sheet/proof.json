@@ -1,0 +1,272 @@
+{
+ "date": "2026-12-06",
+ "page": "proof.html",
+ "note": "with=1 loads short03/kit/people.js after pop_world.js + pop_people.js and exercises every POPP.short03 call (every drawing of every s03 pose on both palettes, the hooks, giantEyes, pupilBug, card) before the tests",
+ "tests": [
+  {
+   "name": "all_poses_sam_bright_0",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_bright_1",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_bright_2",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_bright_3",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_bright_4",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_bright_5",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_editorial_0",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_editorial_1",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_editorial_2",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_editorial_3",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_editorial_4",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_editorial_5",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_dex",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_rosa",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_mo",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_lena",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_pip",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_bo",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_zuzu",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_biscuit",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_dele",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_femi",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_mira",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_sam",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_guard",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_futuresam",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_friend",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_worker_a",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_worker_b",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "options",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  }
+ ],
+ "state": {
+  "without": {
+   "same": true,
+   "hasShort03": false,
+   "poses": 105,
+   "drawings": 633,
+   "cast": 17,
+   "short03Poses": 0
+  },
+  "with": {
+   "same": true,
+   "hasShort03": true,
+   "poses": 105,
+   "drawings": 633,
+   "cast": 17,
+   "short03Poses": 28
+  }
+ },
+ "errors": {
+  "without": [],
+  "with": []
+ },
+ "totalDiffering": 0,
+ "pixelsCompared": 62208000,
+ "verdict": "PASS: 0 px"
+}

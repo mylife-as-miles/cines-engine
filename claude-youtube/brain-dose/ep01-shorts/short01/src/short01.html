@@ -179,10 +179,21 @@ function drawForm(g, t, win) {
   if (feed > 0 && !(zip >= 1)) { const top = Math.max(WIN.y0 - 40, CLIP.y - feed); S01.standin(g, 'form ribbon', CLIP.x - FORM.w * 0.45, top, FORM.w * 0.9, CLIP.y - top); }
   return null;
 }
+function boardEdge(g, gd, cam) {   // held.side 1: the board upright at his side, edge on to us, behind his body and his hand
+  const d = POPP.drawingAt(STAMP_POSE, gd.t).drawing, h = POPP.shorts && POPP.shorts.held(STAMP_POSE, d, 1);
+  if (!h || !h.side) return;
+  const q = P(probeFig('guard', gd, cam).pairHeld); if (!q) return;
+  const k = cam.scale, s = S * k, TOK = WS.TOK || {};
+  g.save(); g.translate(q.x, q.y); g.rotate(h.rot); g.lineWidth = 2.75 * k; g.strokeStyle = INK; g.lineJoin = 'round';
+  g.beginPath(); g.roundRect(-5 * s, -200 * s, 10 * s, 200 * s, 3 * s); g.fillStyle = TOK.forest || '#23432F'; g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(-7 * s, -212 * s, 14 * s, 26 * s, 4 * s); g.fillStyle = TOK.ochre || '#D8A84E'; g.fill(); g.stroke(); g.restore();
+}
 function boardInHand(d, k) {   // stamp_high_v2 10-11: World's board 'held' by its bottom edge (one stamped sheet left on it)
   const h = POPP.shorts && POPP.shorts.held(STAMP_POSE, d, 1);
-  return (gg, a) => { if (!a || !a.pair) return a && a.pair; const q = P(a.pair);
-    if (kit('form')) WS.form(gg, q.x, q.y, S * k, { pose: 'held', stamped: true, rot: h ? h.rot : 0, lw: 2.75 * k }); return a.pair; };
+  return (gg, a) => { if (!a || !a.pair) return a && a.pair; const q = P(a.pair), s = S * k;
+    if (h && h.side) return a.pair;   // at his side: drawn behind him (boardEdge, before the figure)
+    if (kit('form')) WS.form(gg, q.x, q.y, s, { pose: 'held', stamped: true, rot: h ? h.rot : 0, lw: 2.75 * k });
+    return a.pair; };
 }
 function windowOpen(g, t, layer) {   // the lower sash goes up as the paper starts to feed (4 drawings) and comes down after the zip
   const up = t < B.feed - 0.5 ? 0 : clamp((dr(t, B.feed - 0.5) + 1) / 4, 0, 1), down = t < B.winClose ? 0 : clamp((dr(t, B.winClose) + 1) / 4, 0, 1);
@@ -243,6 +254,7 @@ function shotA(t, g) {
   if (W.front && sam.inBox) W.front();
   // the cases: over the box and the hands (glass in front of the box); the morph takes them up into the stair
   withCam(g, cam, () => { if (t < B.morph) for (let i = 0; i < 3; i++) { const y = caseY(i, t); if (y != null) drawCase(g, i, y, t); } else morph(g, t); });
+  if (gd.pose === STAMP_POSE) boardEdge(g, gd, cam);
   figure(g, 'guard', gd, cam);
   sourceCard(g, t);
 }

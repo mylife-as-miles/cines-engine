@@ -24,7 +24,8 @@ F.GEN = os.path.join(SH, 'audio', 'gen'); F.SFX = os.path.join(SH, 'audio', 'sfx
 
 def L(*layers):
     """a candidate built in code from layers: each an earshot make (sound= or want=, seed, size, dur) or one of Ep01's
-    finished sounds (ep01='<name>'), placed at `at` seconds, `db` relative to its own peak, `rev`ersed if asked"""
+    finished sounds (ep01='<name>'), cut at `b` seconds (40 ms fade), placed at `at` seconds, `db` relative to its own peak,
+    `rev`ersed if asked"""
     return dict(layers=[dict(x) for x in layers])
 
 
@@ -33,11 +34,12 @@ def make_layers(p, layers):
     from earshot import api
     parts = []
     for i, l in enumerate(layers):
-        l = dict(l); at = l.pop('at', 0.0); db = l.pop('db', 0.0); rev = l.pop('rev', False)
+        l = dict(l); at = l.pop('at', 0.0); db = l.pop('db', 0.0); rev = l.pop('rev', False); b = l.pop('b', None)
         if 'ep01' in l:
             x = F.mono(os.path.join(EP01, 'audio', 'sfx', l['ep01'] + '.flac'))
         else:
             tmp = p[:-4] + f'.layer{i}.wav'; api.make(out=tmp, mono=True, **l); x = F.mono(tmp); os.remove(tmp)
+        if b: x = F.fade(x[:int(b * F.SR)], 0.0, 0.04)
         if rev: x = x[::-1]
         parts.append((int(at * F.SR), x * F.undb(db) / (np.abs(x).max() + 1e-12)))
     y = np.zeros(max(a + len(x) for a, x in parts))
@@ -89,7 +91,8 @@ LIB = {
                     ('glint_up', L(dict(ep01='dome', db=-4), dict(ep01='dome_whoosh', rev=True, at=0.03, db=-8))),
                     ('glint', L(dict(ep01='glint'))), ('air_glint', L(dict(ep01='dome_whoosh', rev=True), dict(ep01='glint', at=0.22, db=-6))),
                     ('in_glint', L(dict(sound='swoosh/in', seed=1, size=-0.4), dict(ep01='glint', at=0.32, db=-8))),
-                    ('breath1', S('rise/breath', 1, size=-0.6))], False),
+                    ('breath1', S('rise/breath', 1, size=-0.6)),
+                    ('tink_air', L(dict(ep01='dome', db=-4), dict(ep01='dome_whoosh', at=0.02, db=-6)))], False),
     'case_down': ("a glass case set down over a box on a wooden dresser, a small glass clink",
                   ['a bell ringing', 'a glass breaking', 'a coin dropped', 'keys jingling'],
                   [('set1', S('glass/set', 1, size=0.5)), ('set2', S('glass/set', 2, size=0.5)), ('set3', S('glass/set', 3, size=0.7)),
@@ -98,7 +101,9 @@ LIB = {
                    ('words2', W('a glass display case set down on its wooden base, a small glassy clink and a soft knock', 2)),
                    ('dome_air', L(dict(ep01='dome_whoosh', db=-10), dict(ep01='dome', at=0.24))),
                    ('ep_dome', L(dict(ep01='dome'))), ('ep_clink', L(dict(ep01='clink_2'))),
-                   ('knock_clink', L(dict(sound='glass/knock', seed=2, size=0.6), dict(ep01='clink_2', db=-8)))], False),
+                   ('knock_clink', L(dict(sound='glass/knock', seed=2, size=0.6), dict(ep01='clink_2', db=-8))),
+                   # glass/knock is a run of five knocks 0.29 s apart: the first alone
+                   ('knock2_one', L(dict(sound='glass/knock', seed=2, size=0.6, b=0.28)))], False),
     'glass_tap': ("a fingertip tapping once on a glass case, a tiny glassy tap",
                   ['a bell ringing', 'a coin dropped', 'a door knock', 'a keyboard key'],
                   [('tick1', S('tick/glass', 1)), ('tick2', S('tick/glass', 2)), ('tock1', S('tock/glass', 1, size=-0.4)),
@@ -204,10 +209,11 @@ FINAL = {
     'unroll': ('unroll', 'long2', 'the form unrolls out of the clip and through the window: 3.1 s (100 %, z +4.9)'),
     'unroll_2': ('unroll', 'long1', 'the unroll carried on to the zip, so the 4.9 s run never repeats itself (99 %, z +4.7)'),
     'key': ('key', 'key2', 'the reluctant key turn, the longer of the two best (100 %, z +4.3): the turn before the click'),
-    'glass_lift': ('glass_lift', 'glint_up', 'the case lifted: Ep01\'s dome clink 4 dB down under its air whoosh reversed (3 %, z +1.6: '
-                                             'alone it reads as glass breaking, 97 %; every glass tink did): kept small'),
-    'case_down': ('case_down', 'knock2', 'a glass case lands over the box (28 %, z +1.9; 69 % a coin dropped): the PDF\'s glass clink; '
-                                         'the mixer plays it a size bigger for cases 2 and 3 (rate)'),
+    'glass_lift': ('glass_lift', 'tink_air', 'the case lifted: Ep01\'s dome clink, 4 dB down, then its air whoosh (10 %, z +1.6: '
+                                             'alone it reads as glass breaking, 90 %; every glass tink did): kept small'),
+    'case_down': ('case_down', 'dome_air', 'a glass case descends and lands over the box: Ep01\'s dome whoosh, 10 dB down, into its clink '
+                                           '(15 %, z +2.2; 65 % a coin dropped): the PDF\'s glass clink; the mixer plays it a size bigger '
+                                           'for cases 2 and 3 (rate)'),
     'glass_tap': ('glass_tap', 'tick1', 'his fingertips stop on the glass (100 %, z +3.4)'),
     'whip': ('whip', 'cloth1', 'Sam snaps his hand back, a small cloth whip (96 %, z +2.7)'),
     'shoes_down': ('shoes_down', 'wood2', 'the pair set on the floor by the bench, two soft taps (65 %, z +2.8; 30 % a drum hit)'),

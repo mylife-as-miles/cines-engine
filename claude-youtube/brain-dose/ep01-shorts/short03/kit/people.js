@@ -145,11 +145,11 @@
   CAST.partner = {
     id: 's03_partner', name: 'The partner', role: 'Brain Dose Short 03', ep: 1, seed: 131, expr: 'neutral',
     head: 64, neck: 24, neckW: 24, torso: 180, leg: 322, arm: 286, ankle: 22, hipW: 24, shW: 46, hand: 70, shoe: 104,
-    body: { hip: 50, waist: 40, chest: 46, sh: 46, bust: 8 },
-    legW: { thigh: 46, knee: 30, calf: 33, ankle: 19 }, armW: { up: 28, el: 23, fo: 26, wr: 19 },
+    body: { hip: 50, waist: 40, chest: 46, sh: 44, bust: 8 },
+    legW: { thigh: 46, knee: 30, calf: 33, ankle: 19 }, armW: { up: 24, el: 21, fo: 23, wr: 18 },
     skin: '#a8673f', face: { nose: 'button', ear: 0, brow: 1, lash: 1, eyeY: -.52 },
     hair: { type: 'long', color: '#2a1915' },
-    top: { type: 'cardigan', color: C.burnt, inner: C.mint, sleeve: .94, ease: 7, hem: -.16, buttons: C.paper, pocket: 0 },
+    top: { type: 'cardigan', color: C.burnt, armShade: '#C4662F', inner: C.mint, sleeve: .94, ease: 7, hem: -.16, buttons: C.paper, pocket: 0 },
     bottom: { type: 'wide', color: '#3d3443', w: [68, 58, 54], crop: .92, cuff: 0 },
     socks: { color: '#3d3443', h: .1 },
     shoes: { type: 'lace', color: '#4a3f3a', sole: '#2e2724', shade: '#3a312d', lace: '#2e2724' },
@@ -203,7 +203,9 @@
     partner: { scale: 2.0, facing: -1, waist: [835, 1330] },       // head about x 790
     samTable: { scale: 1.3, facing: 1, seat: [300, 1330], table: 1230 },
     examiner: { scale: 1.3, facing: -1, seat: [800, 1330], table: 1230, show: [600, 760], stack: [900, 1228], pile: [560, 1228] },
-    bubble: { grab: [120, 560], place: [430, 480] },
+    // the hand's grip on the bubble, held from below (Sets' speechBubble gripAngle 90): the lost bubble (90, 560) rot -8 deg
+    // and its place (430, 480), 380 x 250 (Sets' conversation anchors)
+    bubble: { grab: [107, 684], place: [430, 605], gripAngle: 90 },
     clerk: { scale: .48, floor: 1180 }
   };
   // page targets for tagged hands (page px, camera at rest; Sets' anchors). opts.aims overrides any of them; clerk tags
@@ -219,9 +221,9 @@
   const NEW = {}, REL = {}, LOOPF = {};
 
   // ---- the partner (standing, facing -1 toward Sam; waist-up). hx = her head (look toward Sam: +x).
-  const PB = { turn: .45, root: [0, -.97], lean: 4, arch: .02, ptilt: 3, tilt: -2, tuck: .4, head: { tilt: 4, dx: .03 }, expr: 'neutral',
+  const PB = { turn: .4, root: [0, -.97], lean: 4, arch: .02, ptilt: 3, tilt: -2, tuck: .4, head: { tilt: 4, dx: .03 }, expr: 'neutral',
     lB: lg(-.14, 0, -2), lF: lg(.12, 0, 3),
-    aF: am(.04, .92, 'relax', -1, 4, 'front'), aB: am(-.05, .93, 'relax', -1, 2, 'back'),
+    aF: am(-.04, .95, 'relax', -1, 2, 'front'), aB: am(-.06, .95, 'relax', -1, 2, 'back'),
     hx: { look: [.62, .05], mouth: 'soft' } };
   NEW.s03_partner_listen = { loop: true, follow: true, hero: 0, keys: [
     X(PB, { fr: 6 }),
@@ -272,7 +274,7 @@
   const GRAB_AP = SAP(STG.bubble.grab), PLACE_AP = SAP(STG.bubble.place);
   const BH = (tag, p, s, x2) => Object.assign({ at: 'aim', ap: p, ao: [0, 0], hi: 'aim', tag, s: s || 'grip', b: 1, r: 0, z: 'back' }, x2);
   NEW.s03_sam_reach_bubble = { loop: false, follow: true, hero: 3, keys: [
-    RB({ lean: -2, aB: am(-.34, .12, 'open', 1, -120, 'back'), fr: 2 }),                                                     // 0 the hand rises
+    RB({ lean: -2, aB: am(-.24, -.30, 'open', 1, -150, 'back'), fr: 2 }),                                                     // 0 the hand rises
     RB({ lean: -4, tilt: -6, aB: BH('grab', GRAB_AP, 'open', { ra: -125, lead: .4, st: .12, splay: 1.3 }), fr: 2 }),           // 1 at the bubble, open
     RB({ lean: -4, tilt: -6, aB: BH('grab', GRAB_AP, 'grip', { ra: -125, lead: .4, st: .12 }), ones: 2 }),                     // 2 GRABS (1s)
     RB({ lean: 2, tilt: -2, head: { tilt: -12, flip: false, fx: 0 }, gaze: [.4, -.7],
@@ -280,7 +282,7 @@
         smear: 1 }), smear: [{ limb: 'aB', from: [-.55, -.75], type: 'brush', n: 3 }], ones: 2 }),                             // 3 the pull (1s)
     RB({ lean: 3, head: { tilt: -10, flip: false, fx: 0 }, gaze: [.3, -.8], aB: BH('place', PLACE_AP, 'grip', { ra: -90 }), fr: 2 }),   // 4 in, over the gap
     RB({ lean: 3, head: { tilt: -8, flip: false, fx: 0 }, gaze: [.3, -.7], aB: BH('place', PLACE_AP, 'open', { ra: -90, splay: 1.2 }), fr: 2 }),   // 5 lets go
-    RB({ lean: 2, head: { tilt: -2, flip: false, fx: 0 }, gaze: [.2, -.3], aB: am(.30, .30, 'relax', -1, -20, 'front'), fr: 3 }),   // 6 the hand comes down
+    RB({ lean: 2, head: { tilt: -2, flip: false, fx: 0 }, gaze: [.2, -.3], aB: am(-.16, .50, 'relax', -1, 14, 'back'), fr: 3 }),   // 6 the hand comes down
     RB({ lean: 3, head: { tilt: 4, flip: false, fx: 0 }, gaze: null, expr: 'neutral', aB: am(-.04, .9, 'relax', -1, 6, 'back'), fr: 4, settle: 1 })] };   // 7 held
   NEW.s03_sam_turn_back = { loop: false, follow: true, hero: 2, keys: [
     X(SC, { lean: -2, shrug: .06, head: { tilt: -20, flip: true, fx: .08 }, tilt: -3, expr: 'neutral', gaze: [.7, -.9], fr: 2 }),   // 0 = look_aside 2
@@ -542,9 +544,11 @@
     // per pose: body centre offset above the ground, squash [sx, sy], legs [[hip dx, foot dx, foot dy] x 2], hands
     let cy = -(legL + R * .9), sq = [1, 1], legs = [[-.35, -.5, 0], [.35, .5, 0]], hands = null, lean = 0;
     if (pose === 'hop') {
+      // 0 crouch, 1 take-off (stretched, toes down), 2 up (legs tucked under), 3 landing (squash)
+      const c1 = -(legL * .9 + R * 1.9), c2 = -(legL + R * 2.9);
       const H = [{ cy: -(legL * .55 + R * .8), sq: [1.18, .84], legs: [[-.4, -.8, 0], [.4, .8, 0]] },
-        { cy: -(legL + R * 1.8), sq: [.86, 1.18], legs: [[-.3, -.3, -legL * .3], [.3, .3, -legL * .3]] },
-        { cy: -(legL + R * 2.6), sq: [1, 1], legs: [[-.35, -.6, -legL * .7], [.35, .2, -legL * .55]] },
+        { cy: c1, sq: [.86, 1.18], legs: [[-.3, -.25, c1 + R * 1.0 + legL * .95], [.3, .3, c1 + R * 1.0 + legL * .95]] },
+        { cy: c2, sq: [1, 1], legs: [[-.35, -.7, c2 + R * .8 + legL * .55], [.35, .1, c2 + R * .8 + legL * .65]] },
         { cy: -(legL * .6 + R * .82), sq: [1.14, .88], legs: [[-.4, -.7, 0], [.4, .7, 0]] }][d];
       cy = H.cy; sq = H.sq; legs = H.legs;
     } else if (pose === 'run') {
@@ -554,8 +558,8 @@
       cy = -(legL * .3 + R * .7); sq = d ? [1.2, .82] : [1.14, .86]; legs = [[-.4, -.9, 0], [.4, .9, 0]];
     } else if (pose === 'peek') {
       // (x, y) = the wall's top edge: the disc rides with its centre a little below the edge, two stub hands on the lip
-      cy = [R * .35, R * .25, R * .35, R * .45][d]; legs = null;
-      hands = [[-.75 + (d === 2 ? .06 : 0), 0], [.75 - (d === 0 ? .06 : 0), 0]];
+      cy = [-R * .05, -R * .3, -R * .2, R * .1][d]; legs = null;   // up to the glint, a bob, about to duck
+      hands = [[-1.12 + (d === 2 ? .08 : 0), 0], [1.12 - (d === 0 ? .08 : 0), 0]];   // little mitts on the lip, clear of the disc
     } else if (pose === 'zip') {
       sq = [1.9, .62]; legs = null; cy = -(legL + R * .9);
     } else if (pose === 'stand') { cy = -(legL + R * .9) + (d ? 1.5 * s : 0); }
@@ -583,7 +587,8 @@
     if (hands) {
       hp = hands.map(([hx]) => [x + f * (cx + hx * R), y]);
       g.fillStyle = C.ink;
-      for (const [hx] of hands) { g.beginPath(); g.ellipse(cx + hx * R, -R * .08, R * .3, R * .22, 0, 0, TAU); g.fill(); }
+      for (const [hx] of hands) { g.beginPath(); g.ellipse(cx + hx * R, -R * .12, R * .3, R * .2, 0, 0, TAU); g.fill();
+        g.beginPath(); g.moveTo(cx + hx * R * .8, -R * .1); g.lineTo(cx + Math.sign(hx) * R * .85, cy); g.stroke(); }   // the stub arm to the disc
     }
     if (pose === 'run') { g.lineWidth = lw * .8; g.strokeStyle = C.line; for (const k of [-.3, .3]) { g.beginPath(); g.moveTo(cx - R * 1.6, cy + k * R); g.lineTo(cx - R * 2.6, cy + k * R); g.stroke(); } }
     g.restore();
@@ -824,6 +829,7 @@
       const hide = { absent: ['head', 'hair', 'face', 'mouth', 'hat'], absentColor: 'rgba(0,0,0,0)', look: 0 };
       const want = o.layer || 'all';
       const call = layer => POPP.figure(g, ch, Object.assign({}, o, hide, { layer }));
+      if (!['all', 'back', 'body', 'front', 'arms'].includes(want)) return Object.assign(call(want), { pose, release: false });   // e.g. 'table': no head
       if (want === 'all' || want === 'back') info = call('back');
       if (want === 'all' || want === 'body' || want === 'front') info = call('body');
       if (want !== 'back' && want !== 'arms') {

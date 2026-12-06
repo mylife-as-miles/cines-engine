@@ -12,8 +12,11 @@
  *     A name that already exists is never replaced (a console warning, and that pose is skipped).
  *   - POPP.poses and POPP.v2 are snapshots taken when pop_people.js loaded, so they do not list these poses: the Ep01
  *     sheets and proofs that enumerate them see exactly what they saw before. POPP.shorts.poses lists the new ones.
- *   - All poses are on 2s (the Shorts' rule), with eased spacing and no smears on Future Sam. Only Future Sam looks to
- *     camera (sip_look, once). Nobody here stamps (stamping belongs to the guard: stamp_v2).
+ *   - All poses are on 2s (the Shorts' rule; 1s only on the guard's slams and flicks), eased, with no smears on Future
+ *     Sam. Only Future Sam looks to camera (sip_look, once). Only the guard stamps (stamp_high_v2). Tuesday is no victory.
+ *   - Aims: every at-aim drawing of a hand aims at ONE point per pose (the offsets ride on ao), baked to the director's
+ *     marks, so opts.aimF / aimB (canvas px at the call) move the whole action with its target. On those drawings
+ *     info.handX is the aim point; where a held thing is, is info.pairHeld or info.propX.
  *
  * Held things (items, cards, books): the kit's own mechanism, as lift_v2's pair
  *   A drawing that holds something gives its centre two ways, both in page px and exact:
@@ -47,15 +50,45 @@
  *                 eyes up), follow, settle. 4 4 2 2 4 8 frames. info.pairHeld = the bag's centre on 0-3.
  *   toss_up_small the same swing with a pair of books held by their sides.
  *   toss_flick    a one-hand underarm flick (the tickets): 0 hold, 1 back, 2 RELEASE, 3 follow, 4 settle.
+ *   pick_low      the books off the heap on the floor (opts.aimF = their centre; baked (445, 1450) from (330, 1480)):
+ *                 0 bends, 1 CONTACT (pairHeld from here), 2 = toss_up_small 0. 4 4 4 frames.
+ *   pick_low_flick the tickets (aimF; baked (453, 1468)) in the near hand: the same, ending on toss_flick 0.
  *   card_catch_read 0:29-0:33. Looks up, both hands rise, the catch at chest height (drawing 3), brings it in, reads it.
- *                 The card (POPP.shorts.size.card, px at scale 1: 420 x 300 page px at .76) held by its sides, the hands
- *                 at most 165 px (scale 1) either side of its centre.
+ *                 Look B's note card (POPP.shorts.size.card, px at scale 1: 221 x 153 page px at .76) held by its side
+ *                 edges, the hands 145 px (scale 1) either side of its centre.
  *   calendar_clear 0:33-0:43. The calendar on his right: the near hand into the square (opts.aimF = the square's centre,
  *                 page px), pulls the block out, sets it aside low, takes the book from his far hand and places it in
- *                 the square (aimF again), a pat, a step back, a small breath. No victory.
+ *                 the square (aimF again), a pat, a step back, a small breath. No victory. The block goes one row down: 4
+ *                 puts it at the square + 73 page px (MOVE_TO), riding on aimF.
  *   phone_down_read 0:49-0:54. Beside the stack, the closed book in his far hand: watches the phone ringing on the
  *                 stack, the near hand to it (opts.aimF = the phone's centre, page px), turns it face down (held
  *                 flip 0 .5 1), the hand back, both hands bring the book up, open it, reading. No camera glance.
+ * ---- Short 01 (Look), the portrait wardrobe: floor 1480, Sam and the guard at .93; the guard's post x 300 facing +1
+ *   form_slam_v2  0:02. World's form by its bottom edge: flat at his chest, a dip, overhead on his toes, the smear, SLAM
+ *                 (drawing 5, frame 29) its bottom centre on (250, 1190) (aimF), lets go, one proud heel click.
+ *                 pairHeld = the board's centre on 0-6; held {deg, sy}. 12 drawings, 59 frames.
+ *   stamp_high_v2 8.42 s. stamp_v2's beats stamping up into the standing form (the mark (270, 1132): aimF), the stamp to
+ *                 his far hand, the take: CONTACT on the board's bottom edge (9, frame 20), down, upright at his side
+ *                 (11). pairHeld = the board's bottom centre on 9-11. 28 frames.
+ *   deal_v2       0:23.5. Three deals a second apart from the deck in his far hand (pairHeld, held.deck): RELEASE on 2, 8,
+ *                 14 (info.propF = the card's centre, held.deg its angle; arg.card 2:1 as World's card).
+ *   read_slip_v2  0:29.5. Reads the slip held at (420, 1250): two small eye moves, a pause, one small nod. 36 frames.
+ *   unlock_v2     0:31. The key from his belt into the lock (330.4, 1178) (aimF, 3-8), two quarter turns (6, 7: held.turn
+ *                 .25, .5) with an 8-frame pause, the click (8), back to his belt. pairHeld = the key's tip (1-3, 9-10).
+ *   lift_glass_v2 0:32.5. Both hands under the hood's base front (300 and 214 at y 1190: aimF / aimB), on his toes, the
+ *                 lift his reach allows (held.lift 44.6 page px), a strain loop (3-4), lowered, down on his heels.
+ * ---- Short 01, Sam
+ *   write_v2      0:03-0:08.5, x 470 facing -1. A 20-drawing writing loop (40 frames) along a line of the standing form
+ *                 (aimF its middle (250, 1135)), the far hand on its corner (320, 1010) (aimB). holdF 'pen'.
+ *   put_back_v2   0:11.4, x 460 facing -1. lift_v2 7 -> 3 backwards (the pair back on the shoe spot, CONTACT on 3), the
+ *                 fingers open, the hands out, ending on retreat_v2 4-5 (guilty). pairHeld on 0-3. 36 frames.
+ *   exhausted_v2  0:19.7, facing +1. Bent over, hands on his knees, a 4-drawing breath loop. exhausted_up_v2 after it:
+ *                 half straightens, looks up the stair, weary.
+ *   circle_tuesday_v2 0:28, x 520 facing -1. The TUESDAY slip in his far hand (pairHeld = its centre, held.deg), the pen
+ *                 rings the word (1-4), he bends and holds it to the guard at (420, 1250) (6-7), then pockets slip and
+ *                 pen (8: held.pocket) and stands, nothing held (9).
+ *   set_down_v2   34.67 s, x 770 facing -1. From the pair cradled at his chest he crouches and sets it at (664, 1480)
+ *                 (CONTACT on 3), lets go, stands for sit_lace (seat x 760). pairHeld on 0-3. 20 frames.
  */
 (function (W) {
   'use strict';
@@ -76,7 +109,8 @@
   const am = (x, y, s, b, r, z, x2) => Object.assign({ h: [x, y], s: s || 'relax', b: b == null ? -1 : b, r: r || 0, z: z || 'front' }, x2);
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
   // an existing pose's drawing as a base: a deep copy (the original is never touched), timing and cloth fields dropped
-  const KEY = (pose, d) => { const k = JSON.parse(JSON.stringify(POSES[pose].keys[d])); for (const f of ['fr', 'ones', 'settle', 'smear', 'fol']) delete k[f]; return k; };
+  // KEY: a drawing's key, copied without its timing (an Ep01 pose's, or one built here above)
+  const KEY = (pose, d) => { const k = JSON.parse(JSON.stringify((NEW[pose] || POSES[pose]).keys[d])); for (const f of ['fr', 'ones', 'settle', 'smear', 'fol']) delete k[f]; return k; };
 
   const NEW = {};
   const HELD = {};   // pose -> per-drawing {deg, ...} | null
@@ -157,6 +191,7 @@
   // c = the held item's centre (po = c - p)
   const GRAB = (p, c, s, z, x2) => { const ra = (x2 && x2.ra != null) ? x2.ra : 0, A = ra * Math.PI / 180;
     return Object.assign({ at: 'aim', ap: p, ao: [-Math.cos(A) * .30, -Math.sin(A) * .30], s: s || 'grip', b: -1, r: 0, ra, hi: 'aim', z: z || 'front' }, c ? { po: sub(c, p) } : {}, x2); };
+  const D2 = Math.PI / 180, dv = ra => [Math.cos(ra * D2), Math.sin(ra * D2)], mulv = (v, k) => [v[0] * k, v[1] * k];
   const RT = (v, deg) => { const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]; };
   // ---- toss_up: G = where the hands close (both on the bag's handles: hx 10, the bag hanging hang below; or on a pair of
   // books' sides: hx 70, hang 0), the item turned deg about G
@@ -187,11 +222,29 @@
     X(PSB, { lean: -3, head: { tilt: -34 }, fr: 4, settle: 1 })] };                                                                   // 4 settle
   REL.toss_flick = 2;
   HELD.toss_flick = [{ deg: -10 }, { deg: 60 }, { deg: -70 }, null, null];
+  // ---- pick_low / pick_low_flick (Look B): from the heap on the floor in front of him (mark (330, 1480) facing +1, .76:
+  // the books' centre (445, 1450), the tickets' (453, 1468): opts.aimF), he bends (0), grips (1, CONTACT: info.pairHeld =
+  // the item's centre) and rises into toss_up_small 0 / toss_flick 0 (2 = that drawing). 4, 4, 4 frames.
+  const PKB = [(445 - 330) / .76, (1450 - 1480) / .76], PKT = [(453 - 330) / .76, (1468 - 1480) / .76];
+  const PAT = (A, Q, ra, s, z, x2) => Object.assign({ at: 'aim', ap: A, ao: sub(mulv(sub(Q, A), 1 / HAND), mulv(dv(ra), .30)), s, b: -1, r: 0, ra, hi: 'palm', z }, x2);   // the palm on Q
+  const PKBEND = { root: [.06, -.80], lean: 26, bend: 8, head: { tilt: 28, dx: .05 }, expr: 'neutral', lB: lg(-.22, 0, 16, 1), lF: lg(.20, 0, 4) };
+  const PKLOW = { root: [.10, -.60], lean: 40, bend: 12, head: { tilt: 30, dx: .06 }, expr: 'neutral', lB: lg(-.26, 0, 30, 1), lF: lg(.20, 0, 8) };
+  NEW.pick_low = { loop: false, follow: true, hero: 1, keys: [
+    X(PSB, X(PKBEND, { aF: PAT(PKB, add(PKB, [56, -110]), 100, 'open', 'front'), aB: PAT(PKB, add(PKB, [-56, -100]), 80, 'open', 'back'), fr: 2 })),   // 0 bends
+    X(PSB, X(PKLOW, { aF: PAT(PKB, add(PKB, [52, 0]), 110, 'grip', 'front', { po: [-52, 0] }), aB: PAT(PKB, add(PKB, [-52, 0]), 70, 'grip', 'back'), fr: 2 })),   // 1 CONTACT: the books by their ends
+    X(KEY('toss_up_small', 0), { fr: 2 })] };                                                                                      // 2 = toss_up_small 0
+  NEW.pick_low_flick = { loop: false, follow: true, hero: 1, keys: [
+    X(PSB, X(PKBEND, { aF: PAT(PKT, add(PKT, [10, -110]), 90, 'open', 'front'), aB: am(.10, .80, 'relax', -1, 4, 'back'), fr: 2 })),   // 0 bends
+    X(PSB, X(PKLOW, { aF: PAT(PKT, add(PKT, [0, -14]), 85, 'grip', 'front', { po: [0, 14] }), aB: { kn: 'B', ko: [-.10, -.30], s: 'relax', hs: 'relax', b: 1, r: -10, z: 'back' }, fr: 2 })),   // 1 CONTACT: pinched
+    X(KEY('toss_flick', 0), { fr: 2 })] };                                                                                         // 2 = toss_flick 0
+  HELD.pick_low = [null, { deg: 0 }, { deg: 0 }];
+  HELD.pick_low_flick = [null, { deg: 0 }, { deg: -10 }];
 
-  // ---- card_catch_read: the card by its side edges (page px at .7254 -> scale 1)
-  const SH = { cardW: 420 / .76, cardH: 300 / .76 };
+  // ---- card_catch_read: the card by its side edges. Look B's note card: 221 x 153 page px at .76; the hands at +-145
+  // (+-110 page px), on its side edges
+  const SH = { cardW: 221 / .76, cardH: 153 / .76 };
   const CARD2 = (c, deg, s, x2) => {
-    const r = deg * Math.PI / 180, hx = Math.min(SH.cardW / 2 - 18, 165), ux = [Math.cos(r) * hx, Math.sin(r) * hx];
+    const r = deg * Math.PI / 180, hx = 145, ux = [Math.cos(r) * hx, Math.sin(r) * hx];
     return { aF: GRAB(add(c, ux), c, s, 'front', Object.assign({ ra: deg, ao: [-.20, 0] }, x2)), aB: GRAB(sub(c, ux), null, s, 'back', { ra: 180 + deg, ao: [.20, 0] }) };
   };
   NEW.card_catch_read = { loop: false, follow: true, hero: 3, keys: [
@@ -205,6 +258,7 @@
 
   // ---- calendar_clear: opts.aimF = the square's centre (page px); without it the square is at SQ
   const SQ = [237, -434];   // Look B: the square (700, 1150) from a mark at x 520 on floor 1480, at .76
+  const MV = 73 / .76;      // Look B: the block goes one row down (CLEAR (541, 1186) -> MOVE_TO (541, 1259)): +73 page px
   const CC = (x2) => X(PSB, X({ turn: .7, head: { tilt: 4, dx: .03 }, expr: 'neutral', lB: lg(-.14, 0, -2), lF: lg(.12, 0, 3) }, x2));
   const BOOKB = (h, x2) => am(h[0], h[1], 'grip', -1, 0, 'back', Object.assign({ ra: 90, hi: 'palm', po: [0, 40] }, x2));   // the book hangs in the far hand
   const SQH = (ao, s, x2) => Object.assign({ at: 'aim', ap: SQ, ao, s, b: -1, r: 0, ra: -10, hi: 'aim', z: 'front' }, x2);
@@ -213,8 +267,8 @@
     CC({ lean: 4, head: { tilt: 0 }, aF: SQH([-.30, .10], 'open'), aB: BOOKB([-.04, .93]), fr: 2 }),                                 // 1 the near hand in
     CC({ lean: 5, head: { tilt: 0 }, aF: SQH([-.30, .0], 'grip', { po: [0, 0] }), aB: BOOKB([-.04, .93]), fr: 2 }),                // 2 grips the block
     CC({ lean: 0, head: { tilt: 8 }, aF: am(.46, .30, 'grip', -1, 0, 'front', { ra: 0, hi: 'palm', po: [24, 0] }), aB: BOOKB([-.04, .93]), fr: 2 }),   // 3 pulls it out
-    CC({ root: [.02, -.92], lean: 22, bend: 6, head: { tilt: 20 }, aF: am(.60, .80, 'grip', -1, 0, 'front', { ra: 10, hi: 'palm', po: [24, 0] }), aB: BOOKB([-.10, .90]), fr: 2 }),   // 4 sets it aside, low
-    CC({ root: [.02, -.94], lean: 16, bend: 4, head: { tilt: 14 }, aF: am(.60, .74, 'open', -1, -10, 'front'), aB: BOOKB([-.10, .90]), fr: 2 }),   // 5 lets go
+    CC({ root: [.01, -.975], lean: 6, bend: 0, head: { tilt: 12 }, aF: SQH([-.30, MV / HAND], 'grip', { ra: 0, hi: 'palm', po: [0, 0] }), aB: BOOKB([-.10, .90]), fr: 2 }),   // 4 into the square a row down (MOVE_TO)
+    CC({ root: [.01, -.975], lean: 5, bend: 0, head: { tilt: 10 }, aF: SQH([-.38, (MV - 10) / HAND], 'open', { ra: -10, hi: 'palm' }), aB: BOOKB([-.10, .90]), fr: 2 }),   // 5 lets go
     CC({ lean: 2, head: { tilt: 10 }, aF: am(.20, .40, 'grip', -1, 0, 'front', { ra: 90, hi: 'palm', po: [0, 40] }), aB: am(.12, .44, 'relax', -1, 0, 'back'), fr: 2 }),   // 6 the book into the near hand
     CC({ lean: 3, head: { tilt: 2 }, aF: SQH([-.30, -.10], 'grip', { ra: 0, po: [30, 0] }), aB: am(-.04, .93, 'relax', -1, 3, 'back'), fr: 2 }),   // 7 up to the square
     CC({ lean: 5, head: { tilt: 0 }, aF: SQH([-.30, .0], 'grip', { ra: 0, po: [30, 0] }), aB: am(-.04, .93, 'relax', -1, 3, 'back'), fr: 3 }),     // 8 in: CONTACT
@@ -253,11 +307,9 @@
   // drawn at its mark. Every at-aim drawing of a hand aims at ONE point (its offsets ride on ao), so opts.aimF / aimB
   // move the whole action with the target when a page passes them; info.handX is then the aim point, and the held
   // things are info.pairHeld (po; = a holdX function's arg.pair) with POPP.shorts.held(pose, d, facing) for the angle.
-  const F01 = 1480, S01 = .93, D2 = Math.PI / 180;
+  const F01 = 1480, S01 = .93;
   const SP = (mx, f, Xp, Yp) => [(Xp - mx) * f / S01, (Yp - F01) / S01];   // a set point -> local px from a mark at mx facing f
   const GP = (Xp, Yp) => SP(300, 1, Xp, Yp);                                 // ... from the guard's post
-  const dv = ra => [Math.cos(ra * D2), Math.sin(ra * D2)];
-  const mulv = (v, k) => [v[0] * k, v[1] * k];
   // a hand aimed at A (local px) whose point k hand-lengths from the wrist along its angle ra sits on Q; hi 'palm' (k .30)
   // keeps info.handX on the real hand when Q is off the aim
   const ATK = H => (A, Q, ra, k, s, z, x2) => Object.assign({ at: 'aim', ap: A, ao: sub(mulv(sub(Q, A), 1 / H), mulv(dv(ra), k)), s: s || 'grip', b: -1, r: 0, ra, z: z || 'front' }, x2);
@@ -296,7 +348,9 @@
   // (270, 1132): the aim), then the take: the ribbon zips out (9.17 s), the stamp goes to his far hand, up on his toes,
   // the near hand takes the board by its bottom edge (CONTACT on 9, frame 20 = 9.25 s), down, the board upright at his
   // side. holdF 'stamp' (info.propF = its face) on 0-6, holdB 'stamp' from 7. info.pairHeld = the board's bottom centre
-  // on 9-11, held.deg its angle (0 = upright), held.side 1 from 11.
+  // on 9-11 (World's form origin, full size), held.deg its angle (0 = upright): 9-10 by its bottom edge (over his head
+  // as it comes down), 11 re-gripped by its near edge at his hip, the board upright beside him (its top level with his
+  // kepi), held.side 1.
   const STF = GP(270, 1132), BB = GP(250, 1190);
   const STA = (Q, ra, x2) => GAT(STF, Q, ra, 1.27, 'grip', 'back', x2);   // the stamp's face on Q
   const STH = (x2) => X(GD, X({ holdF: 'stamp', expr: 'fussy' }, x2));
@@ -314,8 +368,8 @@
     X(GD, X(GTT(.8), { holdB: 'stamp', lean: -6, head: { tilt: -34 }, expr: 'fussy', aB: am(-.10, .90, 'grip', -1, 0, 'back', { ra: 80 }), aF: TAKE(add(BB, [6, 20]), -10, 'open', { st: .1 }), fr: 1 })),   // 8 up for the board
     X(GD, X(GTT(1), { holdB: 'stamp', lean: -8, head: { tilt: -34 }, expr: 'fussy', aB: am(-.10, .90, 'grip', -1, 0, 'back', { ra: 80 }), aF: TAKE(BB, 0, 'grip', { st: .16 }), fr: 1 })),   // 9 CONTACT: the board's bottom edge (9.25 s)
     X(GD, X(GTT(.3), { holdB: 'stamp', lean: -2, head: { tilt: -16 }, expr: 'fussy', aB: am(-.10, .90, 'grip', -1, 0, 'back', { ra: 80 }), aF: TAKE([-14, -236], -6), fr: 1 })),   // 10 down: the board comes off
-    X(GD, { holdB: 'stamp', head: { tilt: -14 }, expr: 'proud', aB: am(-.10, .90, 'grip', -1, 0, 'back', { ra: 80 }), aF: TAKE([20, -118], -6), fr: 2, settle: 1 })] };   // 11 at his side (9.42 s)
-  HELD.stamp_high_v2 = [null, null, null, null, null, null, null, null, null, { deg: 0, side: 0 }, { deg: -6, side: 0 }, { deg: -6, side: 1 }];
+    X(GD, { holdB: 'stamp', head: { tilt: -14 }, expr: 'proud', aB: am(-.10, .90, 'grip', -1, 0, 'back', { ra: 80 }), aF: GPALM(STF, [24, -120], 0, 'grip', 'front', { po: [75, 50] }), fr: 2, settle: 1 })] };   // 11 at his side: by its near edge, upright beside him (9.42 s)
+  HELD.stamp_high_v2 = [null, null, null, null, null, null, null, null, null, { deg: 0, side: 0 }, { deg: -6, side: 0 }, { deg: 3, side: 1 }];
   REL.stamp_high_v2 = 3;   // the stamp drawing (frame 7)
 
   // ---- G3 deal_v2 (0:23.5): the deck (3) in his far hand at his chest (info.pairHeld = its centre, held.deck = cards in
@@ -415,8 +469,6 @@
   // and a guilty look down. info.pairHeld = the pair's ground point while he holds it (0-3), as lift_v2. 36 frames.
   const LIFT = d => KEY('lift_v2', d);
   const NOPO = k => { for (const a of ['aF', 'aB']) if (k[a]) delete k[a].po; return k; };
-  const SBK = (x2) => X(SAM1, X({ turn: .4, root: [-.10, -.975], lean: -3, shrug: .14, tuck: .6, head: { tilt: 20, dx: .02 }, expr: 'guilty', lB: lg(-.36, 0, -4), lF: lg(-.04, 0, 3),
-    aF: am(.02, .95, 'relax', -1, 4), aB: am(-.06, .95, 'relax', -1, 3, 'back') }, x2));
   NEW.put_back_v2 = { loop: false, follow: true, hero: 3, keys: [
     X(LIFT(7), { expr: 'calm', fr: 1 }),                                                                   // 0 = lift_v2 7
     X(LIFT(5), { expr: 'guilty', head: { tilt: 24 }, fr: 2 }),                                             // 1 toward the box
@@ -424,8 +476,8 @@
     X(LIFT(3), { expr: 'guilty', head: { tilt: 28 }, fr: 3 }),                                             // 3 CONTACT: on the shoe spot
     X(NOPO(LIFT(2)), { expr: 'guilty', head: { tilt: 27 }, aF: { s: 'open' }, aB: { s: 'open' }, fr: 2 }), // 4 the fingers open
     X(NOPO(LIFT(1)), { expr: 'guilty', head: { tilt: 24 }, fr: 1 }),                                       // 5 the hands come out
-    SBK({ fr: 2 }),                                                                                         // 6 a small step back
-    SBK({ root: [-.12, -.978], lean: -1, shrug: .18, tuck: .65, head: { tilt: 28, dx: .02 }, fr: 5, settle: 1 })] };   // 7 a guilty look down (held)
+    X(KEY('retreat_v2', 4), { fr: 2 }),                                                                    // 6 a small step back (= retreat_v2 4: Ep01's guilty stand)
+    X(KEY('retreat_v2', 5), { head: { tilt: 24, dx: -.04 }, fr: 5, settle: 1 })] };                       // 7 a guilty look down (held)
 
   // ---- S3 exhausted_v2 (0:19.7): on a landing, facing +1: bent over, hands on his knees, a 4-drawing breath loop on 2s
   // ('strain'). exhausted_up_v2 (after it): he half straightens (0) and looks up the stair, weary (1, held). No smears.
@@ -446,11 +498,12 @@
   // ---- S4 circle_tuesday_v2 (0:28): Sam at x 520 facing -1. World's TUESDAY slip (inviteCard 'tuesday' at s .55, 132 x
   // 148) in his far hand at his chest, face on, held by its bottom edge; the pen in his near hand (holdF 'pen': info.propF
   // = its tip) rings the word in 4 drawings (1-4); then he bends and holds the slip down to the guard: its centre on
-  // (420, 1250) (6-7, held 1.2 s). Calm. info.pairHeld = the slip's centre (= a holdB function's arg.pair), held.deg its
+  // (420, 1250) (6-7, held 1.2 s). Calm. 8-9 (Look: no pop into lift_v2): up, the slip into his back trouser pocket and
+  // the pen into his front one (8), hands at his sides, nothing held (9). info.pairHeld = the slip's centre (= a holdB function's arg.pair), held.deg its
   // angle (0 = upright). Aims baked; aimB (optional) = the slip's centre on 6-7, (420, 1250): the whole action moves with it.
   const CP = (Xp, Yp) => SP(520, -1, Xp, Yp), SLH = 148 / S01, SLD = CP(420, 1250);
   const SLIP = (c, deg, x2) => { const q = add(c, RT([0, SLH / 2 - 8], deg)); return SAT(SLD, q, deg - 90, .30, 'grip', 'front', Object.assign({ hi: 'palm', po: sub(c, q) }, x2)); };   // its bottom edge in his palm
-  const SC0 = [150, -560];
+  const SC0 = [150, -470];   // the slip's centre at his chest: chin to belly
   const RING = (th) => add(SC0, [Math.cos(th) * 52, Math.sin(th) * 24 - 10]);
   const CT = (x2) => X(SAM1, X({ turn: .4, tuck: .5, head: { tilt: 20, dx: .04 }, expr: 'calm', holdF: 'pen', aB: SLIP(SC0, 0) }, x2));
   const PB = (tip, ra) => PENA(SC0, tip, ra);
@@ -464,8 +517,12 @@
     CT({ aF: PB(RING(Math.PI * .5), -42), head: { tilt: 21 }, fr: 2 }),                                     // 4 bottom: round
     CT({ aF: PB(add(RING(Math.PI * .9), [0, -30]), -40), head: { tilt: 16 }, fr: 2 }),                      // 5 the pen off
     CBEND({ root: [.04, -.84], lean: 22, aB: SLIP(SLD, -4), fr: 2 }),                                           // 6 bends: the slip down to the guard
-    CBEND({ aB: SLIP(SLD, -2), fr: 14, settle: 1 })] };                                                         // 7 held there (1.2 s)
-  HELD.circle_tuesday_v2 = [0, 0, 0, 0, 0, 0, -4, -2].map(d => ({ deg: d }));
+    CBEND({ aB: SLIP(SLD, -2), fr: 14 }),                                                                   // 7 held there (1.2 s)
+    X(SAM1, { turn: .4, tuck: .55, root: [.01, -.97], lean: 4, head: { tilt: 14, dx: .03 }, expr: 'calm', holdF: 'pen',
+      aF: am(.12, .66, 'grip', -1, 0, 'front', { ra: 100 }), aB: am(-.30, .66, 'grip', -1, 0, 'back', { ra: 90, hi: 'palm', po: [0, 54] }), fr: 2 }),   // 8 the slip to his back pocket, the pen to his front one
+    X(SAM1, { turn: .4, tuck: .6, head: { tilt: 10, dx: .03 }, expr: 'calm', fr: 6, settle: 1 })] };       // 9 hands at his sides
+  HELD.circle_tuesday_v2 = [0, 0, 0, 0, 0, 0, -4, -2, 90].map(d => ({ deg: d })).concat([null]);
+  HELD.circle_tuesday_v2[8].pocket = 1;   // 8: going into the pocket (draw it behind him, or not at all)
 
   // ---- S5 set_down_v2 (34.67 s): after the carry, at x 770 now facing -1 (toward the box), the pair cradled at his chest
   // (as lift_v2 6): he crouches and sets it on the floor at (664, 1480), 106 px in front of him (CONTACT on 3), lets go
@@ -481,8 +538,8 @@
   NEW.set_down_v2 = { loop: false, follow: true, hero: 3, keys: [
     SDK(X(CRAD(658, 1116), { root: [0, -.982], lean: 3, tuck: .65, head: { tilt: 28, dx: .04 }, fr: 1 })),                                    // 0 cradled at his chest (= lift_v2 6, here)
     SDK(X(CRAD(662, 1260), { root: [0, -.84], lean: 22, bend: 8, head: { tilt: 26, dx: .05 }, lB: lg(-.22, 0, 12, 1), lF: lg(.10, 0, 2), fr: 1 })),   // 1 the crouch begins
-    SDK(X(CRAD(664, 1452), CROUCH, { fr: 2 })),                                                                                               // 2 low, nearly down
-    SDK(X(CRAD(664, 1480, { s: 'open' }, { s: 'open' }), CROUCH, { root: [-.04, -.59], fr: 2 })),                                             // 3 CONTACT: on the floor
+    SDK(X(CRAD(664, 1452), X(CROUCH, { fr: 2 }))),                                                                                               // 2 low, nearly down
+    SDK(X(CRAD(664, 1480, { s: 'open' }, { s: 'open' }), X(CROUCH, { root: [-.04, -.59], fr: 2 }))),                                             // 3 CONTACT: on the floor
     SDK({ root: [-.04, -.66], lean: 30, bend: 8, head: { tilt: 22, dx: .05 }, lB: lg(-.26, 0, 26, 1), lF: lg(.10, 0, 4), aF: am(.40, .70, 'open', -1, -20, 'front'), aB: am(.30, .72, 'open', -1, -20, 'back'), fr: 1 }),   // 4 lets go
     SDK({ root: [-.02, -.88], lean: 12, bend: 4, head: { tilt: 16, dx: .04 }, aF: am(.14, .88, 'relax', -1, 4), aB: am(.02, .90, 'relax', -1, 3, 'back'), fr: 1 }),   // 5 rising
     SDK({ root: [0, -.975], head: { tilt: 14, dx: .04 }, aF: am(.02, .95, 'relax', -1, 4), aB: am(-.06, .95, 'relax', -1, 3, 'back'), fr: 2, settle: 1 })] };   // 6 standing, ready to sit

@@ -52,8 +52,14 @@ WHAT = {   # for the forced choice: what each story or hero sound should be hear
     'teacup': 'a teacup set down on its saucer', 'phone_ring': 'a phone ringing', 'buzz': 'a phone vibrating',
     'book_open': 'a book being opened', 'book_land': 'a book landing on a pile', 'cloud_down': 'a soft descending whoosh',
     'thunk': 'a heavy wooden block landing', 'bounce': 'a cardboard box landing', 'laundry': 'a soft bag dropped on the floor',
-    'clock_tick': 'a clock ticking once', 'tick_1': 'a small tick', 'pupil_slip': 'a tiny cartoon slip',
-    'shuffle': 'a deck of cards shuffled', 'bubble_snap': 'a speech bubble popping into place', 'flip': 'a paper card flipping'}
+    'clock_tick': 'a clock ticking once', 'clock_tt': 'a clock ticking', 'tick_1': 'a small tick', 'pupil_slip': 'a tiny cartoon slip',
+    'shuffle': 'a deck of cards shuffled', 'bubble_snap': 'a speech bubble popping into place', 'flip': 'a paper card flipping',
+    'unroll_2': 'a long strip of paper unrolling across a floor', 'zip': 'a sheet of paper whipped away',
+    'glass_tap': 'a fingertip tapping on glass', 'whip': 'a sleeve snapped back', 'shoes_down': 'a pair of shoes set down on a floor',
+    'tissue': 'shoes lifted out of tissue paper', 'creak': 'a wooden bench creaking', 'step_shoe': 'a footstep in leather shoes',
+    'scurry': 'tiny feet scurrying', 'zip_in': 'a quick comic zip with a ping', 'drawer': 'a drawer pulled open',
+    'whoosh_soft': 'a soft short whoosh', 'cork_squeak': 'a small rubbery squeak', 'pen': 'a pen scribbling',
+    'card_1': 'a paper card flicked', 'pat': 'a paper card landing softly', 'sip': 'a sip of tea', 'birds': 'birdsong'}
 
 
 def paths(short, C=None):
@@ -120,6 +126,9 @@ def mix(short):
             x = snd(c['sound']).copy()
             if c.get('skip_s'):
                 x = x[int(c['skip_s'] * SR):].copy(); f = int(0.005 * SR); x[:f] *= np.sin(np.linspace(0, np.pi / 2, f)) ** 2
+            if c.get('rate'):                     # varispeed, as Ep01's: below 1 is slower and bigger
+                from fractions import Fraction
+                fr = Fraction(1 / c['rate']).limit_denominator(16); x = signal.resample_poly(x, fr.numerator, fr.denominator)
             if c.get('lp'): x = bx.lp(x, c['lp'])
             hpf = c.get('hp', C.get('hp_default'))
             if hpf: x = bx.hp(x, hpf)

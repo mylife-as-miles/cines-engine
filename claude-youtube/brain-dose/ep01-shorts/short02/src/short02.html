@@ -262,7 +262,7 @@ function pileBase(C) {
   if (!PILE_BASE) {
     const C0 = cloudAt(0), r = S02.probe('futuresam', { seat: C0.seat, scale: S, facing: 1, pose: 'accept_s2', drawing: 3, follow: false });
     const lap = pt(r.lap) || { x: pt(r.hip).x + 92 * S / 0.93, y: C0.seat.y - 26 * S / 0.93 };
-    PILE_BASE = { dx: lap.x - C0.seat.x + 6, dy: lap.y - C0.seat.y };
+    PILE_BASE = { dx: lap.x - C0.seat.x + 28, dy: lap.y - C0.seat.y };   // on his thigh toward the knee: clear of his face when he leans (note_drop), short of the saucer
   }
   return { x: C.seat.x + PILE_BASE.dx, y: C.seat.y + PILE_BASE.dy };
 }
@@ -297,8 +297,9 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
     let x = null; for (const s of TOSSES) if (t >= s.start - 1e-6) x = s;
     const pk = TOSSES.find(s => s.pick != null && t >= s.pick - 1e-6 && t < s.start - 1e-6);
     if (pk) {   // bends to the heap, grips, rises (the item held from the grip)
-      const d = segDrawing(pk.pickPose, [[pk.pick, 0]], t), it = heapItem(pk.id);
-      return Object.assign(base, { pose: pk.pickPose, drawing: d, aimF: { x: it.x, y: it.y - itemH(pk.id, PILE_S) / 2 }, held: t >= pk.grab - 1e-6 ? pk.id : null, heldRot: 0 });
+      const d = segDrawing(pk.pickPose, [[pk.pick, 0]], t), it = heapItem(pk.id), h = PS.held(pk.pickPose, d, 1);
+      // the grip drawing (1) still shows it lying as on the heap (lay 1); up in his hands (2) as the toss holds it (lay 0)
+      return Object.assign(base, { pose: pk.pickPose, drawing: d, aimF: { x: it.x, y: it.y - itemH(pk.id, PILE_S, 1) / 2 }, held: h ? pk.id : null, heldRot: h ? h.rot : 0, heldLay: d <= 1 ? 1 : 0 });
     }
     if (!x) return Object.assign(base, { pose: 'toss_up', drawing: 0, mod: { head: { tilt: -16 } }, held: 'bag' });
     const d = segDrawing(x.pose, [[x.start, 0]], t), h = PS.held(x.pose, d, 1);
@@ -313,12 +314,10 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
   // §6: at the calendar: pulls a block, sets it a week later, the book into the cleared square, a step back
   if (t < B.s7 - 0.1) {
     const d = segDrawing('calendar_clear', [[q12(B.s6), 0, 0], [B.reach, 1, 2], [B.lift, 3, 3], [q12(B.lift + 4 / 24), 4, 4], [B.moved, 5, 5], [B.book, 6, 6], [B.up, 7, 7], [B.placed, 8, 9], [B.stepBack, 10]], t);
-    // 4-5 re-aimed: the block goes a week later (one row down, at his waist), so he stays upright (the pose's 'aside, low'
-    // crouch is for a block set down below the page): a small lean, the hand into MOVE_TO's square, sets it, lets go
-    const h = PS.held('calendar_clear', d, 1), aim = d === 4 || d === 5 ? calCell(MOVE_TO) : calCell(CLEAR);
-    const mod = d === 4 ? { root: [0.01, -0.975], lean: 6, bend: 0, head: { tilt: 14 }, aF: { at: 'aim', ao: [-.30, 0], s: 'grip', b: -1, r: 0, ra: -10, hi: 'aim', z: 'front', po: [0, 0] } }
-      : d === 5 ? { root: [0.01, -0.975], lean: 5, bend: 0, head: { tilt: 12 }, aF: { at: 'aim', ao: [-.34, .12], s: 'open', b: -1, r: -10, ra: -10, hi: 'aim', z: 'front' } } : undefined;
-    return Object.assign(base, { pose: 'calendar_clear', drawing: d, aimF: aim, mod, held: h ? h.item : null, heldRot: h ? h.rot : 0 });
+    // aimF = the cleared square throughout: 4-5 set the block one row down (MOVE_TO = CLEAR + a week, 73 page px lower),
+    // upright, baked by Characters
+    const h = PS.held('calendar_clear', d, 1);
+    return Object.assign(base, { pose: 'calendar_clear', drawing: d, aimF: calCell(CLEAR), held: h ? h.item : null, heldRot: h ? h.rot : 0 });
   }
   return Object.assign(base, { pose: 'stand_v2', t: fl12(t) });
 }
@@ -347,13 +346,13 @@ function blockInHand(g, c) {   // the cleared square's block, centred on c (page
   g.fillStyle = cb.colour; g.beginPath(); g.roundRect(c.x - w / 2, c.y - h / 2, w, h, 6 * k); g.fill();
 }
 function samDraw(g, t, o) {   // Present Sam and what he holds (drawn at the hand's layer)
-  o = o || samAt(t); const fo = Object.assign({}, o); delete fo.held; delete fo.heldRot; delete fo.card;
+  o = o || samAt(t); const fo = Object.assign({}, o); delete fo.held; delete fo.heldRot; delete fo.heldLay; delete fo.card;
   if (o.held || o.card != null) fo.holdF = (gg, arg) => {
     const c = arg && pt(arg.pair); if (!c) return;
     if (o.card != null) K.noteCard(gg, c.x, c.y, CARD_S, { pose: { rot: o.card } });
     else if (o.held === 'block') blockInHand(gg, c);
     else if (o.held === 'book') bookAt(gg, c, BOOK_S, { rot: 0 });
-    else itemAt(gg, o.held, c, o.heldRot || 0, PILE_S, 0);
+    else itemAt(gg, o.held, c, o.heldRot || 0, PILE_S, o.heldLay || 0);
     return [c.x, c.y];
   };
   return POPP.figure(g, 'sam', fo);

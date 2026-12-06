@@ -10,9 +10,10 @@
   the declared windows. Deterministic: no Math.random, no clock.
   Timing: every beat hangs on a word of Sound's line ids (S3_1 .. S3_9) through S03.W; src/s03_timing.js is the word
   table (tools/retime.js: provisional PDF grid now, Sound's words.json later). Nothing narrated is hard-coded in seconds.
-  Kits: POPW / POPP / BDR read-only; short03/kit/world.js (Short 03 sets) and people.js (Short 03 cast) are used when they
-  have landed (KIT adapters below); until then the page draws its own stand-ins, recorded by S03.standin(name).
-  Render: tools/render_s03.js (see its header). Modes: 'short03' (the film), 'board' (?m=board: key drawings).
+  Kits (read-only): POPW / POPP / BDR, and Short 03's own: kit/world.js (POPW.short03: the four sets, the props, the
+  source cards and tags) and kit/people.js (POPP.short03: Sam's new business, the partner, the examiner, the clerks,
+  the giant eyes and the pupil creatures). The page only stages them: marks, cameras, timing.
+  Render: tools/render_s03.js (see its header). Modes: 'short03' (the film); window.BOARD = the key drawings.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -21,22 +22,23 @@
 <script src="../../../../pop-test/kit/pop_world.js"></script>
 <script src="../../../../pop-test/kit/pop_people.js"></script>
 <script src="../../../kit/bd_research.js"></script>
-<script src="../kit/world.js" onerror="window.__noWorld=1"></script>
-<script src="../kit/people.js" onerror="window.__noPeople=1"></script>
+<script src="../kit/world.js"></script>
+<script src="../kit/people.js"></script>
 <script src="s03_timing.js"></script>
 <script src="s03_common.js"></script>
 <script>
 'use strict';
-const { fl12, fl24, q12, c12, clamp, lerp, smooth, easeOut, easeIn, D12, W } = S03;
+const { q12, clamp, lerp, smooth, easeOut, easeIn, D12, W } = S03;
 POPW.setPalette('editorial');
+const KW = POPW.short03, KP = POPP.short03;
 
 // ===================================================================================== palette (editorial)
 const C = {
-  plum: '#7B5E8C', plumDeep: '#6A4F7A', slate: '#5F7FA0', slateDeep: '#536F8E', forest: '#23432F', forestDeep: '#1C3626',
-  ink: '#1B1820', cream: '#F3E6C8', line: '#F6EEDC', paper: '#FAF6EC', ochre: '#D8A84E', terracotta: '#C4553D',
-  moss: '#8A8A45', burnt: '#D9783F', soft: '#6B6470', irisBrown: '#4A3328',
+  plum: '#7B5E8C', plumDeep: '#6A4F7A', slate: '#5F7FA0', forest: '#23432F', forestDeep: '#1C3626',
+  ink: '#1B1820', cream: '#F3E6C8', line: '#F6EEDC', paper: '#FAF6EC',
 };
-const LW = 2.75;   // ink line at 1080p
+const LW = 2.75;   // ink line at 1080p (kits default to it; under a push the page passes LW / k)
+const HAIR = (POPP.cast.sam.hair && POPP.cast.sam.hair.color) || '#3B2A22';   // Sam's hair: the match-cut field
 
 // ===================================================================================== the timeline (every beat on a word)
 const Wd = (l, w, n) => W(l, w, n).t0, We = (l, w, n) => W(l, w, n).t1;
@@ -48,52 +50,53 @@ function buildT() {
   T.q17 = q12(Wd('S3_2', 'seventeen'));                 // "17 x 19" pops (whole), complete inside 3 drawings
   T.qEnd = We('S3_2', 'nineteen');
   T.blink = q12(T.qEnd + 0.75);                         // the tiny blink + room-tone tick
-  T.ecuOut = q12(T.qEnd + Math.min(HOLD, HOLD_MAX));    // pull back (2 smear drawings before the cut)
+  T.ecuOut = q12(T.qEnd + Math.min(HOLD, HOLD_MAX));    // pull back (2 smear drawings on 1s before the cut)
   T.two = T.ecuOut;
-  T.dots = q12(Math.max(T.two + 3 / 12, Wd('S3_3', 'Did')));   // the bubble's three dots slip out
-  T.drift = T.dots + 6 / 12;                            // the empty bubble drifts off to the left edge
-  T.face = q12(Wd('S3_3', 'just'));                     // cut: Sam's face close-up
-  T.slide = q12(Wd('S3_3', 'try'));                     // pupils slide to the back corner
-  T.escape = q12(Wd('S3_3', 'escape'));                 // pupils pop out (1s) and hop off left
-  T.wall = q12(We('S3_3', 'escape') + 0.25);            // cut: the wall composition; pupils run in from the right
-  T.duck = q12(Wd('S3_4', 'Eye'));                      // they reach the wall and duck
+  T.dots = q12(Math.max(T.two + 3 / 12, Wd('S3_3', 'Did')));   // Sam's jolt: the bubble's three dots slip out
+  T.drift = T.dots + 4 / 12;                            // the empty bubble drifts off to the upper left
+  T.face = q12(Math.max(T.drift + 4 / 12, Wd('S3_3', 'try')));   // cut: Sam's face close-up (flat eyes)
+  T.slide = T.face + 2 / 12;                            // the pupils slide to the back corner
+  T.escape = q12(Math.max(T.slide + 2 / 12, Wd('S3_3', 'escape')));   // they pop out (1s) and hop off left
+  T.wall = q12(We('S3_3', 'escape') + 0.25);            // cut: the wall; the pupils run in from the right
+  T.duck = q12(Wd('S3_4', 'Eye'));                      // they are behind the wall
   T.peek = q12(Wd('S3_4', 'thinking'));                 // they peek over the top
   T.duck2 = q12(Wd('S3_4', 'harder') + 0.1);            // the eye turns to them; they duck again
   T.back = q12(We('S3_4', 'harder') + 0.35);            // cut: face close-up, the pupils zip back in (1s)
-  T.exam = q12(Wd('S3_5', 'Across') - 0.25);            // cut: the examiner set
+  T.exam = q12(Wd('S3_5', 'Across') - 0.25);            // cut: the examiner set, card 1 already rising
+  T.card1 = T.exam;
   T.src1 = T.exam + 4 / 12; T.tagIR = T.exam + 8 / 12;
-  T.card1 = T.exam + 2 / 12;
-  T.ans1 = q12(Wd('S3_5', 'experiments'));
-  T.file1 = q12(Wd('S3_5', 'people'));
-  T.card2 = T.file1 + 6 / 12;
-  T.glance2 = q12(Wd('S3_5', 'away', 1));
-  T.ans2 = q12(Wd('S3_5', 'often'));
-  T.file2 = q12(Wd('S3_5', 'as'));
-  T.card3 = q12(Wd('S3_5', 'questions'));
-  T.away3 = q12(Wd('S3_5', 'harder'));
-  T.tryBack = q12(Wd('S3_5', 'In'));                    // he tries the card again: stuck
+  T.ans1 = q12(Wd('S3_5', 'experiments'));              // card 1 (easy): he answers looking at it
+  T.file1 = q12(Math.max(Wd('S3_5', 'people'), T.ans1 + 4 / 12));
+  T.card2 = T.file1 + 5 / 12;                           // file (3 drawings) + take the next (2), then present
+  T.glance2 = q12(Math.max(Wd('S3_5', 'more'), T.card2 + 4 / 12));   // card 2: a glance aside
+  T.ans2 = q12(Math.max(Wd('S3_5', 'often'), T.glance2 + 4 / 12));
+  T.file2 = q12(Math.max(Wd('S3_5', 'as'), T.ans2 + 3 / 12));
+  T.card3 = T.file2 + 5 / 12;
+  T.away3 = q12(Math.max(Wd('S3_5', 'harder'), T.card3 + 4 / 12));  // card 3 (hardest): he looks away
+  T.tryBack = q12(Wd('S3_5', 'In'));                    // tries the card again: stuck
   T.away4 = q12(Wd('S3_5', 'looking'));                 // looks away again
-  T.ans3 = q12(Wd('S3_5', 'improved'));                 // and the answer comes
-  T.file3 = q12(Wd('S3_5', 'performance'));
+  T.ans3 = q12(Wd('S3_5', 'improved'));                 // and the answer comes, still looking away
+  T.file3 = q12(Math.max(Wd('S3_5', 'performance'), T.ans3 + 6 / 12));
+  T.nod = T.file3 + 10 / 12;
   T.cmp = q12(Wd('S3_6', 'In') - 0.2);                  // cut: the gaze screen (direct above, averted below)
   T.src2 = T.cmp + 4 / 12;
-  T.selA = q12(Wd('S3_6', 'direct'));                   // averted panel: the word is chosen early
-  T.selD = q12(We('S3_6', 'people', 1) + 0.1);          // direct panel: chosen late (slowed down)
-  T.push = q12(Wd('S3_6', 'but'));                      // push into Sam's head
+  T.selA = q12(Wd('S3_6', 'slowed'));                   // averted panel: the word is circled
+  T.selD = q12(We('S3_6', 'people', 1));                // direct panel: the same, a beat or two later (gentle)
+  T.push = q12(Math.max(Wd('S3_6', 'but'), T.selD + 4 / 12));   // push into Sam's head
   T.office = T.push + 5 / 12;                           // match cut: the office opens out of his head (iris)
   T.find = q12(Wd('S3_6', 'finding'));
   T.choose = q12(Wd('S3_6', 'choosing'));
   T.diff = q12(Wd('S3_6', 'difficult'));
   T.avert = q12(Wd('S3_7', 'looking'));                 // the giant eyes look away
-  T.withdraw = q12(We('S3_7', 'away') + 0.05);          // and withdraw up out of the office
-  T.label = q12(Wd('S3_7', 'gaze'));                    // the board flips: GAZE AVERSION: looking away
-  T.resume = q12(Wd('S3_7', 'It'));                     // the workers calmly resume sorting
+  T.withdraw = q12(We('S3_7', 'away') + 0.05);          // and withdraw up through the hatch
+  T.label = q12(Math.max(Wd('S3_7', 'gaze'), T.withdraw + 5 / 12));   // the board drops in: GAZE AVERSION: looking away
+  T.resume = q12(Wd('S3_7', 'It'));                     // the clerks calmly resume
   T.conv = q12(Wd('S3_8', 'So') - 0.3);                 // cut: the conversation two-shot again
   T.aside = q12(Wd('S3_8', 'looks'));                   // Sam looks aside (up, away from the partner)
   T.reach = q12(Wd('S3_8', 'answering'));               // reaches for the empty bubble
-  T.grab = q12(Wd('S3_8', 'you'));
-  T.pullIn = q12(Wd('S3_8', "don't"));                  // brings it back
-  T.turnBack = q12(Wd('S3_8', 'nervous'));              // attention back to the partner
+  T.grab = q12(Math.max(Wd('S3_8', 'you'), T.reach + 3 / 12));
+  T.pullIn = q12(Math.max(Wd('S3_8', "don't"), T.grab + 2 / 12));   // brings it back over his head
+  T.turnBack = q12(Math.max(Wd('S3_8', 'nervous'), T.pullIn + 6 / 12));   // attention back to the partner
   T.snap = q12(We('S3_9', 'thinking') + 0.08);          // the bubble snaps into place: 323 (1s)
   T.recog = T.snap + 6 / 12;                            // a tiny beat of recognition
   T.end = Math.max(48.0, q12(T.snap + 1.17));           // hard cut
@@ -105,8 +108,8 @@ buildT();
 const SHOTS = [
   { id: 'ECU', t0: 0, what: 'conversation extreme close-up: the partner\'s two enormous flat eyes; "17 x 19"' },
   { id: 'TWO1', t0: T.two, what: 'conversation two-shot (pull back): Sam waist-up facing the partner; his bubble empties and drifts off' },
-  { id: 'FACE1', t0: T.face, what: 'Sam\'s face close-up: the pupils slide, pop out and run' },
-  { id: 'WALL', t0: T.wall, what: 'the pupil-escape wall: the pupils duck behind a thin line-art wall under a looming eye' },
+  { id: 'FACE1', t0: T.face, what: 'Sam\'s face close-up (flat eyes): the pupils slide, pop out and run' },
+  { id: 'WALL', t0: T.wall, what: 'the pupil wall: the pupils hide behind a thin line-art wall under a looming eye' },
   { id: 'FACE2', t0: T.back, what: 'Sam\'s face close-up: the pupils zip back in' },
   { id: 'EXAM', t0: T.exam, what: 'examiner set: harder and harder question cards; Sam glances, then looks away to answer' },
   { id: 'CMP', t0: T.cmp, what: 'the gaze screen: direct gaze above, averted below, both word tasks dense; push into Sam\'s head' },
@@ -127,391 +130,184 @@ const clk = S03.onesClock(ONES);
 // ===================================================================================== helpers
 function rng(seed) { let a = (seed | 0) ^ 0x9E3779B9; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const dr = (t, c) => D12(t) - D12(c);                              // drawings since cue c
+const f24 = (t, c) => Math.floor((t - c) * 24 + 1e-6);             // frames since cue c (inside a 1s window)
 const prog = (t, c, n) => { const k = dr(t, c); if (k < 0) return 0; if (k >= n) return 1; return (k + 1) / (n + 1); };   // stepped
 const eprog = (t, c, n, ease) => (ease || smooth)(prog(t, c, n));
 const on = (t, c) => D12(t) >= D12(c);
-const field = (g, col) => { g.fillStyle = col; g.fillRect(-4000, -4000, 9000, 9000); };
-function blinkAt(t, seed, every) {   // a seeded blink (2 drawings) every ~every s
-  const d = D12(t), per = Math.round((every || 3.4) * 12), ph = (seed * 37) % per;
-  return ((d + ph) % per) < 2;
-}
-function userPts(g, info) {   // POPP info comes back in device px; map it into the current user space
+const field = (g, col) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, 1080, 1920); g.restore(); };
+const P2 = p => p ? (Array.isArray(p) ? p : [p.x, p.y]) : null;
+function userPts(g, info) {   // kit info points come back in device px; map them into the current user space
   const m = g.getTransform(); if (m.isIdentity) return info;
   const inv = m.inverse(), o = Object.assign({}, info);
-  for (const k in info) { const v = info[k]; if (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number') { const q = inv.transformPoint(new DOMPoint(v[0], v[1])); o[k] = [q.x, q.y]; } }
+  const map = v => { const q = inv.transformPoint(new DOMPoint(v[0], v[1])); return [q.x, q.y]; };
+  for (const k in info) {
+    const v = info[k];
+    if (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number') o[k] = map(v);
+    else if (v && typeof v === 'object' && typeof v.x === 'number' && typeof v.y === 'number' && 'hidden' in v) {
+      const p = map([v.x, v.y]), s = 1 / Math.hypot(m.a, m.b); o[k] = Object.assign({}, v, { x: p[0], y: p[1], r: v.r * s, w: v.w * s, h: v.h * s });
+    }
+  }
   return o;
 }
-const fig = (g, who, o) => userPts(g, POPP.figure(g, who, o));
-
-// ===================================================================================== kit adapters
-// Short 03 sets (POPW.short03) and Short 03 cast (POPP.short03) are used when present; else the page's stand-ins (SI).
-const KW = () => (window.POPW && POPW.short03) || null;
-const KP = () => (window.POPP && POPP.short03) || null;
-
-// ===================================================================================== stand-ins (page-drawn until the kits land)
-const SI = {};
-// --- the giant flat eye: almond, cream white, brown iris, ink pupil, one highlight; look [-1..1, -1..1]; lid 0..1
-SI.eye = function (g, x, y, w, h, o) {
-  o = o || {}; const lw = o.lw || LW * Math.max(1, w / 180), look = o.look || [0, 0], lid = clamp(o.lid || 0, 0, 1), sq = o.squash || 1;
-  g.save(); g.translate(x, y); g.scale(1 / sq, sq);
-  const alm = () => { g.beginPath(); g.moveTo(-w / 2, 0); g.bezierCurveTo(-w * .28, -h * .68, w * .28, -h * .68, w / 2, 0); g.bezierCurveTo(w * .28, h * .68, -w * .28, h * .68, -w / 2, 0); g.closePath(); };
-  if (o.blink) {   // closed: a curved lash line
-    g.strokeStyle = C.ink; g.lineWidth = lw * 1.6; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(-w / 2, 0); g.quadraticCurveTo(0, h * .22, w / 2, 0); g.stroke();
-    g.restore(); return;
-  }
-  alm(); g.fillStyle = C.paper; g.fill();
-  g.save(); alm(); g.clip();
-  const ir = h * .44 * (o.iris || 1), ix = look[0] * w * .24, iy = look[1] * h * .16;
-  g.fillStyle = o.irisCol || C.irisBrown; g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.fill();
-  g.fillStyle = C.ink; g.beginPath(); g.arc(ix, iy, ir * (.5 + .12 * (o.dilate || 0)), 0, 7); g.fill();
-  g.fillStyle = C.paper; g.beginPath(); g.arc(ix - ir * .38, iy - ir * .38, ir * .17, 0, 7); g.fill();
-  if (lid > 0) {   // the upper lid comes down (a flat band in the lid colour)
-    g.fillStyle = o.lidCol || C.plumDeep; g.fillRect(-w, -h, w * 2, h * (.5 + lid * .95) - h * .5 + h * .0);
-    g.fillRect(-w, -h, w * 2, -h * .5 + h * lid * 1.05 + h);
-  }
-  g.restore();
-  alm(); g.strokeStyle = C.ink; g.lineWidth = lw; g.stroke();
-  // the lid crease
-  g.beginPath(); g.moveTo(-w * .42, -h * .30 - lid * h * .1); g.bezierCurveTo(-w * .2, -h * .62, w * .2, -h * .62, w * .42, -h * .30 - lid * h * .1);
-  g.lineWidth = lw * .8; g.stroke();
-  g.restore();
-};
-// the pair (ECU, office): n 2 at x +- gap/2
-SI.eyes = function (g, x, y, s, o) {
-  o = o || {}; const w = 400 * s, h = 250 * s, gap = (o.gap || 520) * s / (o.s0 || 1);
-  if (o.brows) {   // flat brows above
-    g.save(); g.strokeStyle = C.ink; g.lineCap = 'round'; g.lineWidth = 22 * s;
-    for (const sd of [-1, 1]) { const bx = x + sd * gap / 2, by = y - h * .95 - (o.browUp || 0) * h * .25; g.beginPath(); g.moveTo(bx - sd * w * .36, by + h * .1); g.quadraticCurveTo(bx, by - h * .12, bx + sd * w * .38, by + h * .04); g.stroke(); }
-    g.restore();
-  }
-  for (const sd of [-1, 1]) SI.eye(g, x + sd * gap / 2, y, w, h, Object.assign({}, o, { lw: (o.lw || 5) * Math.max(.6, s) }));
-  return { eyes: [{ x: x - gap / 2, y, w, h }, { x: x + gap / 2, y, w, h }] };
-};
-// --- speech bubble: centre x, y; w x h; tail to a point; rot; squash [sx, sy]
-SI.bubble = function (g, x, y, w, h, o) {
-  o = o || {}; const sq = o.squash || [1, 1], lw = o.lw || LW * 1.3;
-  g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(sq[0], sq[1]);
-  const r = Math.min(w, h) * .5;
-  const shape = () => {
-    g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r * .9);
-    if (o.tail) {
-      const inv = new DOMMatrix().translate(x, y).rotate((o.rot || 0) * 180 / Math.PI).scale(sq[0], sq[1]).inverse(), p = inv.transformPoint(new DOMPoint(o.tail[0], o.tail[1]));
-      const bx = clamp(p.x * .35, -w * .3, w * .3), by = h / 2 - 4;
-      g.moveTo(bx - w * .09, by); g.quadraticCurveTo(lerp(bx, p.x, .5), lerp(by, p.y, .4), p.x, p.y); g.quadraticCurveTo(lerp(bx, p.x, .55) + w * .05, lerp(by, p.y, .45), bx + w * .07, by);
-    }
+const fig = (g, who, o) => userPts(g, KP.figure(g, who, o));
+let OFF4 = null;
+const off = () => OFF4 || (OFF4 = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d'));
+const probeFig = (who, o) => KP.figure(off(), who, o);           // page px (identity transform)
+const probeBubble = (x, y, w, h, o) => KW.speechBubble(off(), x, y, w, h, o);
+// a performance track: [{t0, pose, play | d | seq, o, of(d, tl)}] -> opts for POPP.short03.figure at t
+//   play: the pose's own timing from t0 (KP.drawingAt); d: hold one drawing; seq: one drawing per 2s step, then hold
+function track(list) {
+  return t => {
+    let e = list[0]; for (const x of list) if (t >= x.t0 - 1e-6) e = x;
+    const tl = Math.max(0, t - e.t0);
+    const d = e.seq ? e.seq[clamp(dr(t, e.t0), 0, e.seq.length - 1)] : e.d != null ? e.d : KP.drawingAt(e.pose, tl).drawing;
+    return Object.assign({ pose: e.pose, drawing: d }, e.o || {}, e.of ? e.of(d, tl, t) : {});
   };
-  shape(); g.fillStyle = o.fill || C.paper; g.fill('nonzero');
-  g.strokeStyle = C.ink; g.lineWidth = lw; g.lineJoin = 'round';
-  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r * .9); g.stroke();
-  if (o.tail) {   // tail outline only (the join to the bubble stays open)
-    const inv = new DOMMatrix().translate(x, y).rotate((o.rot || 0) * 180 / Math.PI).scale(sq[0], sq[1]).inverse(), p = inv.transformPoint(new DOMPoint(o.tail[0], o.tail[1]));
-    const bx = clamp(p.x * .35, -w * .3, w * .3), by = h / 2 - 4;
-    g.fillStyle = o.fill || C.paper; g.beginPath(); g.moveTo(bx - w * .09, by - 6); g.quadraticCurveTo(lerp(bx, p.x, .5), lerp(by, p.y, .4), p.x, p.y); g.quadraticCurveTo(lerp(bx, p.x, .55) + w * .05, lerp(by, p.y, .45), bx + w * .07, by - 6); g.closePath(); g.fill();
-    g.beginPath(); g.moveTo(bx - w * .09, by); g.quadraticCurveTo(lerp(bx, p.x, .5), lerp(by, p.y, .4), p.x, p.y); g.quadraticCurveTo(lerp(bx, p.x, .55) + w * .05, lerp(by, p.y, .45), bx + w * .07, by); g.stroke();
-  }
-  g.restore();
-};
-// --- the escaping pupil: an ink disc with a highlight, two tiny line legs; pose 'stand'|'run'|'duck'|'peek'|'hop'
-SI.pupil = function (g, x, y, r, o) {
-  o = o || {}; const d = o.d || 0, pose = o.pose || 'stand', f = o.facing || -1;
-  g.save(); g.translate(x, y); g.strokeStyle = C.ink; g.lineCap = 'round'; g.lineWidth = Math.max(2, r * .16);
-  const legs = pose === 'run' ? (d % 2 ? [[-.5, .9], [.6, .7]] : [[.5, .9], [-.6, .7]]) : pose === 'hop' ? [[-.3, .6], [.3, .6]] : pose === 'duck' ? [[-.4, .45], [.4, .45]] : [[-.3, .95], [.3, .95]];
-  if (pose !== 'peek') for (const [lx, ly] of legs) { g.beginPath(); g.moveTo(lx * r * .4, r * .7); g.lineTo(lx * r * f * -1 * 1 + lx * r * .2, r + ly * r * .9); g.stroke(); }
-  g.fillStyle = C.ink; g.beginPath(); g.ellipse(0, 0, r * (pose === 'run' ? 1.06 : 1), r * (pose === 'run' ? .94 : 1), 0, 0, 7); g.fill();
-  g.fillStyle = C.paper; g.beginPath(); g.arc(-f * -r * .35 - r * .0, -r * .38, r * .24, 0, 7); g.fill();
-  if (pose === 'peek' || pose === 'duck') {   // two stub hands on the wall top
-    g.fillStyle = C.ink; for (const s of [-1, 1]) { g.beginPath(); g.arc(s * r * .95, r * .75, r * .22, 0, 7); g.fill(); }
-  }
-  g.restore();
-};
-// --- conversation background (plum): a tall window frame and a pendant lamp line, sparse
-SI.conversation = function (g, o) {
-  field(g, C.plum);
-  g.save(); g.strokeStyle = C.line; g.lineWidth = LW; g.lineCap = 'round';
-  // a tall window, far right, behind the partner (kept out of the bubble zone and the left strip)
-  g.globalAlpha = .9;
-  g.strokeRect(760, 180, 250, 520); g.beginPath(); g.moveTo(885, 180); g.lineTo(885, 700); g.moveTo(760, 440); g.lineTo(1010, 440); g.stroke();
-  // the pendant lamp, top centre-left
-  g.beginPath(); g.moveTo(640, 0); g.lineTo(640, 150); g.stroke();
-  g.beginPath(); g.moveTo(590, 196); g.quadraticCurveTo(640, 132, 690, 196); g.closePath(); g.fillStyle = C.plum; g.fill(); g.stroke();
-  // a low sideboard line behind them
-  g.beginPath(); g.moveTo(0, 1360); g.lineTo(1080, 1360); g.stroke();
-  g.restore();
-  S03.standin('conversation set');
-};
-// --- the wall composition
-SI.wall = function (g, o) {
-  field(g, C.plum);
-  g.save(); g.strokeStyle = C.line; g.lineWidth = LW; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.beginPath(); g.moveTo(-200, 1250); g.lineTo(1280, 1250); g.stroke();
-  const x0 = 300, x1 = 820, y0 = 1050, y1 = 1250, bh = 50, bw = 104;
-  g.fillStyle = C.plum; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.strokeRect(x0, y0, x1 - x0, y1 - y0);
-  g.lineWidth = LW * .8;
-  for (let r = 1; r < 4; r++) { g.beginPath(); g.moveTo(x0, y0 + r * bh); g.lineTo(x1, y0 + r * bh); g.stroke(); }
-  for (let r = 0; r < 4; r++) for (let x = x0 + (r % 2 ? bw / 2 : bw); x < x1 - 4; x += bw) { g.beginPath(); g.moveTo(x, y0 + r * bh); g.lineTo(x, y0 + (r + 1) * bh); g.stroke(); }
-  g.restore();
-  S03.standin('pupil wall set');
-  return { wallTop: 1050, wallX0: 300, wallX1: 820, horizonY: 1250 };
-};
-// --- examiner set (slate): table side-on (a desk with a modesty panel that hides the laps), two chairs
-const EX = { top: 1250, x0: 100, x1: 980 };
-SI.examiner = function (g, part) {
-  if (part !== 'front') {
-    field(g, C.slate);
-    g.save(); g.strokeStyle = C.line; g.lineWidth = LW; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(0, 1640); g.lineTo(1080, 1640); g.stroke();             // floor line behind the desk
-    for (const [x, f] of [[120, 1], [960, -1]]) { g.beginPath(); g.moveTo(x - f * 30, 1250); g.lineTo(x - f * 50, 960); g.lineTo(x - f * 4, 952); g.lineTo(x + f * 4, 1250); g.stroke(); }   // chair backs
-    g.restore();
-  } else {
-    g.save(); g.strokeStyle = C.line; g.lineWidth = LW; g.fillStyle = C.slate;
-    g.fillRect(EX.x0, EX.top, EX.x1 - EX.x0, 2000); g.strokeRect(EX.x0, EX.top, EX.x1 - EX.x0, 44);
-    g.beginPath(); g.moveTo(EX.x0 + 30, EX.top + 44); g.lineTo(EX.x0 + 30, 1960); g.moveTo(EX.x1 - 30, EX.top + 44); g.lineTo(EX.x1 - 30, 1960); g.stroke();
-    g.restore();
-  }
-  S03.standin('examiner set');
-};
-// --- question card (centre origin), level 0..4: ruled lines, marks and "?" only
-SI.card = function (g, x, y, s, level, o) {
-  o = o || {}; const w = 300 * s, h = 210 * s, R = rng(31 + level * 7);
-  g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(o.sx || 1, o.sy || 1);
-  g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = LW * Math.max(.8, s * .9);
-  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 10 * s); g.fill(); g.stroke();
-  const lines = [1, 2, 4, 6, 9][level], qs = [1, 1, 2, 3, 5][level], top = -h / 2 + 34 * s, bot = h / 2 - 26 * s;
-  g.lineWidth = Math.max(1.6, 2.4 * s); g.lineCap = 'round';
-  for (let i = 0; i < lines; i++) {
-    const yy = lines === 1 ? 0 : lerp(top, bot, i / (lines - 1)), x0 = -w / 2 + 26 * s, x1 = w / 2 - (60 + R() * 70) * s * (level > 2 ? .4 : 1);
-    g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy); g.stroke();
-    if (level >= 2) {   // marks along the line (density)
-      const n = level * 2 + 1; g.lineWidth = Math.max(1.4, 2 * s);
-      for (let k = 0; k < n; k++) { const mx = lerp(x0 + 8 * s, x1 - 8 * s, R()), my = yy - (5 + R() * 8) * s; g.beginPath(); g.moveTo(mx, my); g.lineTo(mx + (4 + R() * 10) * s, my - (R() * 6 - 3) * s); g.stroke(); }
-      g.lineWidth = Math.max(1.6, 2.4 * s);
-    }
-  }
-  if (level >= 3) {   // scribble loops
-    g.lineWidth = Math.max(1.2, 1.8 * s);
-    for (let k = 0; k < level - 1; k++) { const cx = lerp(-w * .3, w * .2, R()), cy = lerp(top, bot, R()); g.beginPath(); for (let a = 0; a < 14; a++) { const ang = a * .9, rr = (6 + a * .7) * s; g.lineTo(cx + Math.cos(ang) * rr * 1.6, cy + Math.sin(ang) * rr * .6); } g.stroke(); }
-  }
-  g.fillStyle = C.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let i = 0; i < qs; i++) {
-    const fs = (level >= 3 ? 34 : 46) * s; g.font = `900 ${fs}px Lato, sans-serif`;
-    const qx = qs === 1 ? w / 2 - 40 * s : lerp(w / 2 - 34 * s, -w / 2 + 40 * s, (i % 3) / 2.2) * (i < 3 ? 1 : .6), qy = qs === 1 ? 0 : lerp(-h / 2 + 30 * s, h / 2 - 30 * s, ((i * 7) % 5) / 4);
-    g.save(); g.translate(qx, qy); g.rotate((R() - .5) * .3); g.fillText('?', 0, 0); g.restore();
-  }
-  g.restore();
-  S03.standin('question cards');
-};
-SI.stack = function (g, x, y, n, s) {
-  s = s || 1; g.save(); g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = 2;
-  for (let i = 0; i < n; i++) { const dx = ((i * 37) % 9 - 4) * s; g.beginPath(); g.rect(x - 70 * s + dx, y - (i + 1) * 7 * s, 140 * s, 6 * s); g.fill(); g.stroke(); }
-  g.restore();
-};
-// --- the gaze screen (centre origin): direct gaze above, averted below
-SI.screen = function (g, x, y, s, o) {
-  o = o || {}; const w = 820 * s, h = 1000 * s, x0 = x - w / 2, y0 = y - h / 2;
-  g.save();
-  g.fillStyle = C.ink; g.beginPath(); g.roundRect(x0, y0, w, h, 26 * s); g.fill();
-  g.strokeStyle = C.line; g.lineWidth = LW;
-  g.fillStyle = C.slateDeep; g.fillRect(x - 60 * s, y0 + h, 120 * s, 120 * s); g.strokeRect(x - 60 * s, y0 + h, 120 * s, 120 * s);
-  const pad = 26 * s, ph = (h - pad * 3) / 2, res = {};
-  ['direct', 'averted'].forEach((k, i) => {
-    const py = y0 + pad + i * (ph + pad), px = x0 + pad, pw = w - pad * 2;
-    g.fillStyle = C.paper; g.beginPath(); g.roundRect(px, py, pw, ph, 12 * s); g.fill();
-    // the face: a flat head, hair cap, two flat eyes
-    const fx = px + pw * .24, fy = py + ph * .52, fr = ph * .36;
-    g.fillStyle = '#C98B62'; g.beginPath(); g.ellipse(fx, fy, fr * .82, fr, 0, 0, 7); g.fill();
-    g.fillStyle = '#3B2A22'; g.beginPath(); g.ellipse(fx, fy - fr * .62, fr * .86, fr * .46, 0, Math.PI, 0); g.fill();
-    g.fillRect(fx - fr * .86, fy - fr * .62, fr * 1.72, fr * .12);
-    const look = k === 'direct' ? [0, 0] : [-.95, .25], ew = fr * .62, eh = fr * .36;
-    for (const sd of [-1, 1]) SI.eye(g, fx + sd * fr * .38, fy + fr * .02, ew, eh, { look, lw: 2.2, lid: k === 'averted' ? .25 : 0, lidCol: '#C98B62', blink: o.blink && o.blink[k] });
-    g.strokeStyle = C.ink; g.lineWidth = 2.4; g.beginPath(); g.moveTo(fx - fr * .2, fy + fr * .55); g.quadraticCurveTo(fx, fy + fr * .6, fx + fr * .2, fy + fr * .55); g.stroke();
-    res[k + 'Eyes'] = { x: fx, y: fy, w: fr * 1.4 };
-    // the word task: a dense card with the chosen line looped
-    const cx = px + pw * .70, cy = py + ph * .5, cw = pw * .5, chh = ph * .74, R = rng(77 + i);
-    g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = 2.4; g.beginPath(); g.roundRect(cx - cw / 2, cy - chh / 2, cw, chh, 10); g.fill(); g.stroke();
-    const n = 8; g.lineWidth = 2.2; g.lineCap = 'round';
-    for (let j = 0; j < n; j++) { const yy = lerp(cy - chh / 2 + 26 * s, cy + chh / 2 - 26 * s, j / (n - 1)), xe = cx + cw / 2 - (20 + R() * 70) * s; g.beginPath(); g.moveTo(cx - cw / 2 + 20 * s, yy); g.lineTo(xe, yy); g.stroke(); }
-    g.fillStyle = C.ink; g.font = `900 ${40 * s}px Lato, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('?', cx + cw / 2 - 26 * s, cy - chh * .22); g.fillText('?', cx + cw / 2 - 40 * s, cy + chh * .26);
-    const sel = (o.select || {})[k] || 0;
-    if (sel > 0) {   // an ink loop round line 4, drawn on over 3 drawings
-      const yy = lerp(cy - chh / 2 + 26 * s, cy + chh / 2 - 26 * s, 4 / 7), rx = cw * .36, ry = 20 * s;
-      g.strokeStyle = C.terracotta; g.lineWidth = 5 * s; g.beginPath(); g.ellipse(cx - cw * .08, yy, rx, ry, -.04, -Math.PI * .9, -Math.PI * .9 + Math.PI * 2.1 * sel); g.stroke();
-    }
-    res[k + 'Card'] = { x: cx, y: cy };
-  });
-  g.restore();
-  S03.standin('gaze screen');
-  return res;
-};
-// --- the office (forest): filing cabinets, drawers, flip board, sorting table, trays
-SI.office = function (g, o) {
-  o = o || {}; field(g, C.forest);
-  g.save(); g.strokeStyle = C.line; g.lineWidth = LW; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.beginPath(); g.moveTo(0, 1180); g.lineTo(1080, 1180); g.stroke();                 // floor line
-  const xs = [80, 310, 540, 770], cw = 220, y0 = 640, dh = 135;
-  for (let c = 0; c < 4; c++) {
-    const x = xs[c];
-    g.fillStyle = C.forest; g.fillRect(x, y0, cw, 540); g.strokeRect(x, y0, cw, 540);
-    for (let d = 0; d < 4; d++) {
-      const yy = y0 + d * dh, open = (o.drawers && o.drawers[c * 4 + d]) || 0;
-      g.strokeRect(x + 10, yy + 10, cw - 20, dh - 18);
-      if (open > 0) {   // pulled out toward camera: a box below the front
-        const dy = open * 34; g.fillStyle = C.forest; g.fillRect(x + 4, yy + 4 + dy, cw - 8, dh - 10); g.strokeRect(x + 4, yy + 4 + dy, cw - 8, dh - 10);
-        g.fillStyle = C.cream; for (let k = 0; k < 5; k++) { g.fillRect(x + 30 + k * 34, yy + 4 + dy - 18 + (k % 2) * 4, 26, 22); }
-        g.strokeStyle = C.ink; g.lineWidth = 1.4; for (let k = 0; k < 5; k++) g.strokeRect(x + 30 + k * 34, yy + 4 + dy - 18 + (k % 2) * 4, 26, 22);
-        g.strokeStyle = C.line; g.lineWidth = LW;
-      }
-      const hy = yy + 10 + (open > 0 ? open * 34 - 6 : 0) + dh * .45;
-      g.fillStyle = C.ochre; g.beginPath(); g.roundRect(x + cw / 2 - 30, hy, 60, 12, 6); g.fill();
-      g.strokeRect(x + cw / 2 - 24, hy - 34, 48, 22);   // blank label slot
-    }
-  }
-  g.restore();
-  S03.standin('office set');
-};
-SI.officeFront = function (g, o) {
-  o = o || {};
-  g.save(); g.strokeStyle = C.line; g.lineWidth = LW; g.fillStyle = C.forest;
-  g.fillRect(140, 1380, 640, 40); g.strokeRect(140, 1380, 640, 40);
-  g.beginPath(); g.moveTo(170, 1420); g.lineTo(170, 1960); g.moveTo(750, 1420); g.lineTo(750, 1960); g.stroke();
-  for (const [x, n] of [[270, o.inTray || 0], [650, o.outTray || 0]]) {
-    g.strokeRect(x - 70, 1350, 140, 30);
-    g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = 1.6;
-    for (let i = 0; i < n; i++) { g.beginPath(); g.rect(x - 52 + (i % 2) * 6, 1372 - i * 6, 104, 5); g.fill(); g.stroke(); }
-    g.strokeStyle = C.line; g.lineWidth = LW; g.fillStyle = C.forest;
-  }
-  g.restore();
-};
-SI.wordCard = function (g, x, y, s, rot) {
-  g.save(); g.translate(x, y); g.rotate(rot || 0);
-  const w = 70 * s, h = 50 * s; g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = 2;
-  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 5 * s); g.fill(); g.stroke();
-  g.lineWidth = 1.8; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-w * .34, -h * .2 + i * h * .2); g.lineTo(w * (.3 - i * .12), -h * .2 + i * h * .2); g.stroke(); }
-  g.restore();
-};
-// the flip board over the cabinets: its blank back, then the label (u = flip progress 0..1)
-SI.board = function (g, x, y, w, h, u) {
-  g.save(); g.translate(x, y);
-  const k = Math.cos(Math.min(1, u) * Math.PI), show = u >= .5;
-  g.scale(1, Math.max(.06, Math.abs(k)));
-  g.fillStyle = show ? C.cream : C.forestDeep; g.strokeStyle = show ? C.ink : C.line; g.lineWidth = LW * 1.2;
-  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 12); g.fill(); g.stroke();
-  if (show) {
-    g.fillStyle = C.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.font = '900 66px Lato, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '3px'; g.fillText('GAZE AVERSION:', 0, -6);
-    g.font = '700 54px Lato, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '0px'; g.fillText('looking away', 0, 62);
-  }
-  g.restore();
-  S03.standin('office label board');
-};
+}
+const talk = (t, c) => (dr(t, c) % 2) ? 'neutral' : 'ask';        // a 2-drawing talk flap
+// Sam's escaped pupil with a thin paper rim, so it reads over his dark hair and beard in the face close-ups
+function bug(g, x, y, s, o) {
+  const q = KP.pupilBug(off(), x, y, s, o);   // the geometry (page px of this call)
+  g.save(); g.fillStyle = C.line; g.beginPath(); g.arc(q.x, q.y, q.r + (o.lw || LW) * 1.6, 0, 7); g.fill(); g.restore();
+  return KP.pupilBug(g, x, y, s, o);
+}
 
-// ===================================================================================== the cast (POPP) + stand-ins
-const SAM_S = 3.0, SAM_X = 290, SAM_Y = 2430, PART_X = 830, PART_Y = 2430;
-const PARTNER = POPP.variant('friend', { id: 'partner_si', top: { color: C.ochre }, seed: 211 });
-const EXAMINER = POPP.variant('friend', { id: 'examiner_si', seed: 223, skin: '#E2AD86', hair: { type: 'trim', color: '#CFC6B6' }, top: { type: 'jumper', color: C.terracotta }, face: { nose: 'long', beard: null } });
-function partner(g, t, o) {
-  const K = KP(); if (K && K.partner) return K.partner(g, Object.assign({ x: PART_X, y: PART_Y, scale: SAM_S, facing: -1, t }, o));
-  S03.standin('partner');
-  const bl = blinkAt(t, 5, 3.1);
-  return fig(g, PARTNER, Object.assign({ x: PART_X, y: PART_Y, scale: SAM_S, facing: -1, pose: 'stand_v2', drawing: 0, expr: bl ? 'sleepy' : (o && o.expr) || 'neutral' }, o && o.mod ? { mod: o.mod } : {}));
+// ===================================================================================== marks
+// conversation two-shot (TWO1, TWO2, the FACE close-ups): waist-up, a touch bigger than Cast's default marks
+const CONV = { scale: 2.8, sam: [262, 1470], partner: [872, 1470] };
+const samMark = o => Object.assign({ anchor: 'waist', x: CONV.sam[0], y: CONV.sam[1], scale: CONV.scale, facing: 1 }, o);
+const partMark = o => Object.assign({ anchor: 'waist', x: CONV.partner[0], y: CONV.partner[1], scale: CONV.scale, facing: -1 }, o);
+// Sam's bubble: home (where 323 lands), lost (upper left, fully in frame, tail toward his head), near (released, empty)
+const BUB = { x: 430, y: 480, w: 380, h: 250, rot: 0 };
+const LOST = { x: 150, y: 560, w: 250, h: 165, rot: -8 * Math.PI / 180 };
+const NEAR = { x: 412, y: 500, w: 350, h: 230, rot: 3 * Math.PI / 180 };
+const GRIP_A = 96;   // the hand takes the bubble by its bottom rim, so it is carried above his head
+let MK = null;       // probed once: heads, eyes, grips and the camera targets that hang on them
+function marks() {
+  if (MK) return MK;
+  const sam = probeFig('sam', samMark({ pose: 's03_sam_listen', drawing: 0 }));
+  const par = probeFig('partner', partMark({ pose: 's03_partner_listen', drawing: 0 }));
+  const face = probeFig('sam', samMark({ pose: 's03_sam_blank', drawing: 4, flat: true }));
+  const pe = [(par.eyeL.x + par.eyeR.x) / 2, (par.eyeL.y + par.eyeR.y) / 2];
+  const grab = P2(probeBubble(LOST.x, LOST.y, LOST.w, LOST.h, { rot: LOST.rot, gripAngle: GRIP_A }).grip);
+  const place = P2(probeBubble(NEAR.x, NEAR.y, NEAR.w, NEAR.h, { rot: NEAR.rot, gripAngle: GRIP_A }).grip);
+  const cmp = probeFig('sam', Object.assign({ anchor: 'waist', x: CMP_SAM.x, y: CMP_SAM.y, scale: CMP_SAM.scale, facing: 1, pose: 's03_sam_listen', drawing: 0 }));
+  MK = {
+    samHead: sam.head, samTop: sam.top, partnerEyes: pe,
+    eye: { x: face.eyeL.x, y: face.eyeL.y, w: face.eyeL.w, h: face.eyeL.h, r: face.eyeL.r }, eyeFar: { x: face.eyeR.x, y: face.eyeR.y },
+    grab, place, cmpHead: [cmp.head[0] + 22, cmp.head[1] + 125],
+  };
+  // the head-top point Sam's bubble tail aims at
+  MK.tailTo = [sam.head[0] + 70, sam.top - 34];
+  MK.lostTail = [LOST.x + 118, LOST.y + 132];
+  return MK;
 }
 
 // ===================================================================================== shots
-const W_ECU = 0;
+// ---- ECU: the partner's eyes; "17 x 19"
 function drawText1719(g, t) {
   if (!on(t, T.q17)) return;
   const k = dr(t, T.q17), sc = [1.25, .94, 1.0][Math.min(2, k)];
-  g.save(); g.translate(505, 1250); g.scale(sc, sc);
+  g.save(); g.translate(540, 1300); g.scale(sc, sc);
   g.font = '900 156px Lato, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; if ('letterSpacing' in g) g.letterSpacing = '2px';
   g.fillStyle = C.paper; g.globalAlpha = k === 0 ? .55 : 1;
   g.fillText('17 × 19', 0, 0);
   g.restore();
 }
 function shotECU(t, g) {
-  field(g, C.plum);
+  const set = KW.conversation(g, { framing: 'ecu', t });
+  const E = set.anchors.eyes, cx = (E.L.x + E.R.x) / 2, cy = E.L.y, gap = E.R.x - E.L.x, s = E.r * 2 / 400;
   // a slow lean in on 2s from "Stare" to the question, then held still
   const lean = 1 + .05 * eprog(t, T.stare, Math.round((T.q17 - T.stare) * 12));
-  const sm = t >= T.ecuOut - 2 / 12 ? Math.floor((t - (T.ecuOut - 2 / 12)) * 24 + 1e-6) : -1;   // pull-back smear (1s)
-  const dil = eprog(t, T.stare, 18), lid = on(t, T.dont) ? .16 : 0, bl = D12(t) >= D12(T.blink) && D12(t) < D12(T.blink) + 2;
+  const sm = t >= T.ecuOut - 2 / 12 ? f24(t, T.ecuOut - 2 / 12) : -1;   // pull-back smear (1s)
+  const dil = eprog(t, T.stare, 18), lid = on(t, T.dont) ? .16 : 0;
+  const kb = dr(t, T.blink), blink = kb === 0 ? 2 : kb === 1 ? 1 : 0;   // the tiny blink: shut, half, open
+  // where the partner's eyes land in TWO1's first frame (the pull back ends on them)
+  const to = TWO1_CAM0();
   g.save();
-  if (sm >= 0) {   // the eyes rush away toward the partner's face position in the two-shot
-    const u = [.45, .8, .9, .95][Math.min(3, sm)];
-    g.translate(lerp(540, 770, u), lerp(800, 700, u)); g.scale(lerp(1, .08, u), lerp(1, .08, u)); g.translate(-540, -800);
-    // speed lines from the frame edges inward
-    g.restore(); g.save();
-    g.strokeStyle = C.line; g.lineWidth = 4; g.globalAlpha = .7; const R = rng(9 + sm);
-    for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2 + R() * .2, r0 = 380 + R() * 200, r1 = r0 + 260 + R() * 200; g.beginPath(); g.moveTo(770 + Math.cos(a) * r0, 700 + Math.sin(a) * r0); g.lineTo(770 + Math.cos(a) * r1, 700 + Math.sin(a) * r1); g.stroke(); }
-    g.restore(); g.save();
-    g.translate(lerp(540, 770, u), lerp(800, 700, u)); g.scale(lerp(1, .08, u), lerp(1, .08, u)); g.translate(-540, -800);
-  } else { g.translate(540, 800); g.scale(lean, lean); g.translate(-540, -800); }
-  const K = KP();
-  if (K && K.giantEyes) K.giantEyes(g, 540, 800, 1.05, { n: 2, gap: 520, look: [0, 0], lid, blink: bl ? 1 : 0, dilate: dil, t });
-  else { S03.standin('giant eyes'); SI.eyes(g, 540, 800, 1.05, { gap: 520, s0: 1.05, look: [0, 0], lid, blink: bl, dilate: dil, brows: true, lidCol: C.plumDeep }); }
+  if (sm >= 0) {   // the eyes rush away toward the partner's face (2 smear drawings on 1s, then the cut)
+    const u = [.5, .82, .92, .96][Math.min(3, sm)], k = lerp(1, .07, u);
+    g.save(); g.strokeStyle = C.line; g.lineWidth = 4; g.globalAlpha = .7; g.lineCap = 'round'; const R = rng(9 + sm);
+    for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2 + R() * .2, r0 = 380 + R() * 200, r1 = r0 + 260 + R() * 200; g.beginPath(); g.moveTo(to[0] + Math.cos(a) * r0, to[1] + Math.sin(a) * r0); g.lineTo(to[0] + Math.cos(a) * r1, to[1] + Math.sin(a) * r1); g.stroke(); }
+    g.restore();
+    g.translate(lerp(cx, to[0], u), lerp(cy, to[1], u)); g.scale(k, k); g.translate(-cx, -cy);
+    KP.giantEyes(g, cx, cy, s, { n: 2, gap, look: [0, 0], lid, dilate: 1, brows: true, lw: LW / k });
+  } else {
+    g.translate(cx, cy); g.scale(lean, lean); g.translate(-cx, -cy);
+    KP.giantEyes(g, cx, cy, s, { n: 2, gap, look: [0, 0], lid, blink, dilate: dil, brows: true, lw: LW / lean });
+  }
   g.restore();
   if (sm < 0) drawText1719(g, t);
 }
 
-// the conversation two-shot (TWO1 + TWO2): camera pulls back from k 1.12 at the cut
-const BUB = { x: 470, y: 420, w: 390, h: 250 }, BUB_LOST = { x: 100, y: 1060, w: 240, h: 165, rot: -0.22 };
-function samConv(g, t, o) {
-  const K = KP(); if (K && K.samConv) return K.samConv(g, Object.assign({ x: SAM_X, y: SAM_Y, scale: SAM_S, facing: 1, t }, o));
-  return fig(g, 'sam', Object.assign({ x: SAM_X, y: SAM_Y, scale: SAM_S, facing: 1, pose: 'stand_v2', drawing: 0, shoes: 'battered', follow: false }, o));
+// ---- the conversation two-shot (TWO1 + TWO2)
+function TWO1_CAM0() { return [540, 900]; }   // camTWO1's first key puts the partner's eyes here
+function camTWO1(t) {
+  const pe = marks().partnerEyes;
+  return S03.camAt(t, [{ t: T.two, k: 1.16, px: pe[0], py: pe[1], fx: 540, fy: 900 }, { t: T.two + 6 / 12, k: 1, px: 540, py: 960, ease: 'out' }]);
 }
+const samTWO1 = track([
+  { t0: 0, pose: 's03_sam_listen', play: true },
+  { t0: T.dots - 2 / 12, pose: 's03_sam_blank', play: true },      // about to answer, the jolt lands on T.dots
+]);
+const samTWO2 = track([
+  { t0: T.conv, pose: 's03_sam_listen', play: true },
+  { t0: T.aside, pose: 's03_sam_look_aside', play: true },
+  { t0: T.reach, pose: 's03_sam_reach_bubble', seq: [0, 1] },     // the far hand up to the bubble, open
+  { t0: T.grab, pose: 's03_sam_reach_bubble', d: 2 },              // grabs it (holds)
+  { t0: T.pullIn, pose: 's03_sam_reach_bubble', seq: [3, 4, 4, 5, 6] },   // the pull, in over his head, lets go, hand down
+  { t0: T.turnBack, pose: 's03_sam_reach_bubble', d: 7 },          // attention back on the partner (no camera glance)
+  { t0: T.recog, pose: 's03_sam_recognise', play: true },
+]);
+const partTWO1 = track([{ t0: 0, pose: 's03_partner_listen', play: true }]);
+const partTWO2 = track([{ t0: T.conv, pose: 's03_partner_wait', play: true }, { t0: T.recog, pose: 's03_partner_recognise', play: true }]);
+
 function shotTWO(t, g, second) {
-  const t0 = second ? T.conv : T.two;
-  const cam = second ? S03.camAt(t, [{ t: t0, k: 1, px: 540, py: 960 }]) : S03.camAt(t, [{ t: t0, k: 1.16, px: 700, py: 860 }, { t: t0 + 6 / 12, k: 1, px: 540, py: 960, ease: 'out' }]);
+  const M = marks();
+  const cam = second ? S03.camAt(t, [{ t: T.conv, k: 1, px: 540, py: 960 }]) : camTWO1(t);
   g.save(); S03.applyCam(g, cam);
-  const K = KW(); if (K && K.conversation) K.conversation(g, { framing: 'two', t }); else SI.conversation(g);
-  const bl = blinkAt(t, 2, 3.7);
-  let samO = { expr: bl ? 'sleepy' : 'neutral' };
-  let bub = null;
+  const lw = LW / cam.k;
+  const set = KW.conversation(g, { framing: 'two', t, lw });
+  let so, po, bub;
   if (!second) {
-    // TWO1: his bubble with three dots; the dots slip out the bottom; the empty bubble drifts off left
-    const kd = dr(t, T.dots), kf = eprog(t, T.drift, 5, easeIn);
-    samO.expr = on(t, T.dots) ? 'blank' : 'neutral';
-    bub = { x: lerp(BUB.x, BUB_LOST.x, kf), y: lerp(BUB.y, BUB_LOST.y, kf), w: lerp(BUB.w, BUB_LOST.w, kf), h: lerp(BUB.h, BUB_LOST.h, kf), rot: lerp(0, BUB_LOST.rot, kf), dots: kd, tail: kf < .3 };
+    so = samTWO1(t); po = partTWO1(t);
+    // his bubble with three dots; on the jolt the dots slip out of the bottom; then it drifts off to the upper left
+    const kf = eprog(t, T.drift, 4, easeIn);
+    bub = { x: lerp(BUB.x, LOST.x, kf), y: lerp(BUB.y, LOST.y, kf), w: lerp(BUB.w, LOST.w, kf), h: lerp(BUB.h, LOST.h, kf), rot: lerp(0, LOST.rot, kf),
+      tail: kf < .5 ? M.tailTo : M.lostTail, dots: dr(t, T.dots) };
   } else {
-    // TWO2: looks aside (away from the partner, up-left), reaches, grabs, pulls the bubble in, turns back
-    const aside = on(t, T.aside) && !on(t, T.turnBack);
-    if (aside) samO = { expr: 'strainb', mod: { head: { flip: true, tilt: on(t, T.reach) ? 10 : -12 } } };
-    if (on(t, T.reach) && !on(t, T.turnBack + 4 / 12)) {
-      // the back arm reaches up-left to the bubble, then carries it in
-      const u = on(t, T.pullIn) ? eprog(t, T.pullIn, 6) : 0;
-      const reachU = eprog(t, T.reach, 3, easeOut);
-      const hx = lerp(lerp(230, BUB_LOST.x + 60, reachU), BUB.x - 170, u), hy = lerp(lerp(1250, BUB_LOST.y + 50, reachU), BUB.y + 120, u);
-      samO.mod = Object.assign({}, samO.mod || {}, { aB: { at: 'aim', s: on(t, T.grab) ? 'grip' : 'open', b: -1, z: 'back' } });
-      samO.aimB = [hx, hy];
-    }
-    if (on(t, T.turnBack)) samO.expr = bl ? 'sleepy' : 'neutral';
-    if (on(t, T.recog)) samO.expr = 'calm';
-    const u = on(t, T.pullIn) ? eprog(t, T.pullIn, 6) : 0;
-    bub = { x: lerp(BUB_LOST.x, BUB.x - 40, u), y: lerp(BUB_LOST.y, BUB.y + 30, u), w: lerp(BUB_LOST.w, BUB.w * .92, u), h: lerp(BUB_LOST.h, BUB.h * .92, u), rot: lerp(BUB_LOST.rot, .05, u), dots: 99, tail: false };
-    if (on(t, T.snap)) {   // snaps into place, on 1s: squash, stretch, settle; "323"
-      const k = Math.floor((t - T.snap) * 24 + 1e-6), sq = [[1.16, .86], [.94, 1.07], [1.02, .98], [1, 1]][Math.min(3, k)];
-      bub = { x: BUB.x, y: BUB.y, w: BUB.w, h: BUB.h, rot: 0, squash: sq, dots: 99, tail: true, text: '323', k };
-    }
+    so = samTWO2(t); po = partTWO2(t);
+    so.aims = { grab: M.grab, place: M.place, shoulder: [M.grab[0] + 60, M.grab[1] + 260] };
   }
-  const s = samConv(g, t, samO);
-  let pexpr = 'neutral', pmod = null;
-  if (second && on(t, T.recog)) { pexpr = 'smile'; pmod = { head: { tilt: dr(t, T.recog) < 2 ? 8 : 3 } }; }
-  partner(g, t, { expr: pexpr, mod: pmod, recog: second && on(t, T.recog) ? dr(t, T.recog) : -1 });
-  if (bub) drawBubble(g, bub, s);
+  const s = fig(g, 'sam', samMark(Object.assign({ lw }, so)));
+  fig(g, 'partner', partMark(Object.assign({ lw }, po)));
+  if (set.front) set.front(g);
+  if (second) {
+    // the bubble: lost until he grabs it; carried by its bottom rim in his hand; released near home; snaps home (323)
+    const d = so.pose === 's03_sam_reach_bubble' ? so.drawing : -1;
+    const carried = d >= 2 && d <= 4 && on(t, T.grab);
+    if (on(t, T.snap)) {
+      const k = f24(t, T.snap), sq = [[1.16, .86], [.94, 1.07], [1.02, .98], [1, 1]][Math.min(3, k)];
+      bub = Object.assign({}, BUB, { squash: sq, tail: M.tailTo, text: '323' });
+    } else if (carried) {
+      const u = d === 2 ? 0 : d === 3 ? .55 : 1;
+      bub = { w: lerp(LOST.w, NEAR.w, u), h: lerp(LOST.h, NEAR.h, u), rot: lerp(LOST.rot, NEAR.rot, u), hold: P2(s.handB), tail: u < .5 ? M.lostTail : M.tailTo };
+    } else if (on(t, T.pullIn) && d !== 2) bub = Object.assign({}, NEAR, { tail: M.tailTo });
+    else bub = Object.assign({}, LOST, { tail: M.lostTail });
+  }
+  drawBubble(g, bub, lw);
   g.restore();
 }
-function drawBubble(g, b, sam) {
-  const mouth = sam && sam.mouth ? sam.mouth : [360, 750];
-  const tail = b.tail ? [mouth[0] + 18, mouth[1] - 52] : null;
-  const K = KW();
-  if (K && K.speechBubble) K.speechBubble(g, b.x, b.y, b.w, b.h, { tail, rot: b.rot, squash: b.squash });
-  else { S03.standin('speech bubble'); SI.bubble(g, b.x, b.y, b.w, b.h, { tail, rot: b.rot, squash: b.squash }); }
-  g.save(); g.translate(b.x, b.y); g.rotate(b.rot || 0); if (b.squash) g.scale(b.squash[0], b.squash[1]);
-  if (b.dots < 99) {   // three dots; from the cue each slips down out of the bubble (2 drawings apart) and falls away
+function drawBubble(g, b, lw) {
+  const r = KW.speechBubble(g, b.x || 0, b.y || 0, b.w, b.h, { tail: b.tail, rot: b.rot, squash: b.squash, hold: b.hold, gripAngle: GRIP_A, lw });
+  const bx = r.box;
+  g.save(); g.translate(bx.cx, bx.cy); g.rotate(bx.rot || 0); if (b.squash) g.scale(b.squash[0], b.squash[1]);
+  if (b.dots != null) {   // three dots; from the jolt each slips down out of the bubble (a drawing apart) and falls away
     for (let i = 0; i < 3; i++) {
-      const k = b.dots - i * 2; let dy = 0, a = 1;
-      if (k >= 0) { dy = [18, 60, 150, 260, 380][Math.min(4, k)]; a = k >= 3 ? 0 : 1; }
-      if (a <= 0) continue;
-      g.fillStyle = C.ink; g.beginPath(); g.arc(-70 + i * 70, dy, 17, 0, 7); g.fill();
+      const k = b.dots - i; let dy = 0;
+      if (k >= 0) dy = [26, 90, 200, 330][Math.min(3, k)];
+      if (k >= 3) continue;
+      g.fillStyle = C.ink; g.beginPath(); g.arc(-62 + i * 62, dy, 15, 0, 7); g.fill();
     }
   }
   if (b.text) {
@@ -521,244 +317,241 @@ function drawBubble(g, b, sam) {
   g.restore();
 }
 
-// Sam's face close-up: flat eyes for the pupil gag (FACE1, FACE2)
-const FACE_CAM = { k: 2.3, px: 385, py: 740, fx: 600, fy: 860 };
-function samEye(g, s) {   // the eye position in the profile head (from face / head info)
-  const f = s.face, h = s.head;
-  return { x: f[0] - 2, y: f[1] - 9, w: 30, h: 22 };
-}
+// ---- Sam's face close-up (FACE1, FACE2): flat-eye mode, the pupils as creatures
+const FACE_K = 3.0;
+const faceCam = () => { const e = marks().eye; return { k: FACE_K, px: e.x, py: e.y, fx: 560, fy: 820 }; };
 function shotFACE(t, g, back) {
-  g.save(); S03.applyCam(g, FACE_CAM);
-  const K = KW(); if (K && K.conversation) K.conversation(g, { framing: 'two', t }); else SI.conversation(g);
-  const s = samConv(g, t, { expr: back ? (on(t, T.back + 6 / 12) ? 'neutral' : 'o') : 'blank' });
-  partner(g, t, {});
-  // flat-eye overlay (stand-in for Cast's flat-eye mode)
-  const e = samEye(g, s);
-  const KPp = KP();
-  if (!(KPp && KPp.samFlatEye)) S03.standin('Sam flat-eye mode');
-  let pup = null;   // pupil offset in eye units, or null when out
+  const M = marks(), e = M.eye, cam = faceCam(), lw = LW / cam.k, bs = e.r / 13 * 1.15;   // bug ~ his pupil, a touch bigger
+  g.save(); S03.applyCam(g, cam);
+  KW.conversation(g, { framing: 'two', t, lw });
   if (!back) {
-    const ks = dr(t, T.slide);
-    pup = ks < 0 ? [.2, 0] : [-.55, .1];
-    if (on(t, T.escape)) pup = null;
+    // the stare; the pupils slide to the back corner; on "escape" they pop out (1s) and hop off left
+    const out = on(t, T.escape);
+    const pupil = !on(t, T.slide) ? [.25, 0] : dr(t, T.slide) === 0 ? [-.3, .05] : [-.62, .1];
+    fig(g, 'sam', samMark({ pose: 's03_sam_blank', drawing: 4, flat: true, pupils: !out, pupil, lw }));
+    if (out) {
+      const ew = e.w;
+      const pop = [[0, 0], [-.3, -.55], [-.7, -.4], [-.95, .25]];
+      for (const [i, x0] of [[0, e.x], [1, M.eyeFar.x]]) {
+        const k24 = f24(t, T.escape) - i, k12 = dr(t, T.escape) - i;   // the far pupil follows a drawing behind (over the bridge)
+        if (k24 < 0) continue;
+        let p, pose, dd;
+        if (k24 < 4) { const q = pop[k24]; p = [x0 + q[0] * ew * (i ? 1.5 : 1), e.y + q[1] * ew * (i ? 1.6 : 1)]; pose = 'hop'; dd = k24; }
+        else { const n = k12 - 2; p = [e.x - ew * (1.2 + .75 * n) - (i ? ew * .7 : 0), e.y + ew * (.85 + .8 * n) - (n % 2) * ew * .12]; pose = 'run'; dd = n; }
+        bug(g, p[0], p[1], bs, { pose, drawing: dd, facing: -1, lw });
+      }
+      if (f24(t, T.escape) < 3) {   // pop lines at the eye
+        g.save(); g.strokeStyle = C.line; g.lineWidth = lw * 1.2; g.lineCap = 'round';
+        for (let j = 0; j < 3; j++) { const a = -2.3 + j * .55; g.beginPath(); g.moveTo(e.x + Math.cos(a) * ew * .7, e.y + Math.sin(a) * ew * .55); g.lineTo(e.x + Math.cos(a) * ew * 1.05, e.y + Math.sin(a) * ew * .85); g.stroke(); }
+        g.restore();
+      }
+    }
   } else {
-    const kz = Math.floor((t - (T.back + 2 / 12)) * 24 + 1e-6);
-    pup = kz < 0 ? null : kz < 2 ? [-.9, -.1] : [.15, 0];
-  }
-  const showEye = back ? !on(t, T.back + 10 / 12) : true;
-  if (showEye) {
-    g.save(); g.fillStyle = C.paper; g.strokeStyle = C.ink; g.lineWidth = 1.4;
-    g.beginPath(); g.ellipse(e.x, e.y, e.w / 2, e.h / 2, 0, 0, 7); g.fill(); g.stroke();
-    if (pup) { g.fillStyle = C.ink; g.beginPath(); g.arc(e.x + pup[0] * e.w * .32, e.y + pup[1] * e.h * .3, 6.2, 0, 7); g.fill(); }
-    g.restore();
-  }
-  // the escaping pupils (FACE1): pop out of the eye on 1s, hop off left
-  if (!back && on(t, T.escape)) {
-    const k24 = Math.floor((t - T.escape) * 24 + 1e-6), k12 = dr(t, T.escape);
-    const path = [[e.x - 8, e.y - 4], [e.x - 22, e.y - 18], [e.x - 40, e.y - 22], [e.x - 60, e.y - 8], [e.x - 85, e.y + 6], [e.x - 120, e.y - 10], [e.x - 160, e.y + 4], [e.x - 210, e.y - 6], [e.x - 270, e.y + 6], [e.x - 340, e.y]];
-    const i = k24 < 4 ? k24 : 3 + (k12 - 1);
-    const p = path[Math.min(path.length - 1, Math.max(0, i))];
-    SI.pupil(g, p[0], p[1], 7, { pose: i < 3 ? 'hop' : 'run', d: k12, facing: -1 });
-    SI.pupil(g, p[0] + 16, p[1] + 3, 6.4, { pose: i < 3 ? 'hop' : 'run', d: k12 + 1, facing: -1 });
-    if (k24 < 4) { g.strokeStyle = C.line; g.lineWidth = 1.6; for (let j = 0; j < 3; j++) { g.beginPath(); g.moveTo(e.x + 6, e.y - 10 + j * 8); g.lineTo(e.x + 18, e.y - 12 + j * 9); g.stroke(); } }
-    S03.standin('pupil creatures');
-  }
-  if (back) {   // the zip back in: from off left on 1s, with a smear trail
-    const kz = Math.floor((t - (T.back + 2 / 12)) * 24 + 1e-6);
-    if (kz < 0) { const k12 = dr(t, T.back); SI.pupil(g, e.x - 170 + k12 * 30, e.y + 2, 7, { pose: 'run', d: k12, facing: 1 }); }
-    else if (kz < 2) { g.strokeStyle = C.ink; g.lineWidth = 9; g.lineCap = 'round'; g.globalAlpha = .55; g.beginPath(); g.moveTo(e.x - 120, e.y); g.lineTo(e.x - 10, e.y); g.stroke(); g.globalAlpha = 1; }
-    if (kz >= 2 && kz < 6) { g.strokeStyle = C.line; g.lineWidth = 1.6; for (let j = 0; j < 4; j++) { const a = j * 1.6 + .3; g.beginPath(); g.moveTo(e.x + Math.cos(a) * 20, e.y + Math.sin(a) * 16); g.lineTo(e.x + Math.cos(a) * 30, e.y + Math.sin(a) * 24); g.stroke(); } }
+    // empty whites; the pupils run in from the left, zip in (1s), SNAP, blink, settle (s03_sam_pupils)
+    const kz = f24(t, T.back + 2 / 12);
+    let so;
+    if (kz < 0) so = { drawing: 0 };
+    else if (kz < 2) so = { drawing: 0 };
+    else if (t < T.back + 4 / 12 - 1e-6) so = { drawing: 1 };
+    else so = { drawing: [2, 3, 3, 3, 4][clamp(dr(t, T.back + 4 / 12), 0, 4)] };
+    fig(g, 'sam', samMark(Object.assign({ pose: 's03_sam_pupils', flat: true, lw }, so)));
+    const ew = e.w;
+    if (kz < 0) {
+      const k12 = dr(t, T.back);
+      for (const i of [0, 1]) bug(g, e.x - ew * (4.2 - k12 * 1.4) - i * ew * .9, e.y + ew * 1.4, bs, { pose: 'run', drawing: k12 + i, facing: 1, lw });
+    } else if (kz < 2) {
+      for (const i of [0, 1]) bug(g, e.x - ew * [1.3, .5][kz] - i * ew * .45, e.y + ew * [.5, .1][kz], bs, { pose: 'zip', dir: -.25, facing: 1, lw });
+    } else if (kz < 6) {   // the snap: little ping lines
+      g.save(); g.strokeStyle = C.line; g.lineWidth = lw * 1.2; g.lineCap = 'round';
+      for (let j = 0; j < 4; j++) { const a = j * 1.6 + .3; g.beginPath(); g.moveTo(e.x + Math.cos(a) * ew * .62, e.y + Math.sin(a) * ew * .5); g.lineTo(e.x + Math.cos(a) * ew * .9, e.y + Math.sin(a) * ew * .72); g.stroke(); }
+      g.restore();
+    }
   }
   g.restore();
 }
 
-// the wall composition
+// ---- the pupil wall
 function shotWALL(t, g) {
-  const K = KW(); const A = (K && K.pupilWall) ? K.pupilWall(g, { t }) : SI.wall(g);
-  // the looming eye above, turning toward the pupils when they peek
-  const look = on(t, T.duck2) ? [-.1, .75] : on(t, T.peek) ? [-.05, .55] : [.3, .2];
-  const bl = D12(t) === D12(T.duck) + 3;
-  const KP_ = KP(); if (KP_ && KP_.giantEyes) KP_.giantEyes(g, 540, 520, .9, { n: 1, look, blink: bl ? 1 : 0, t });
-  else { S03.standin('giant eyes'); SI.eye(g, 540, 520, 400 * .95, 250 * .95, { look, lw: 5, blink: bl, lidCol: C.plumDeep, lid: on(t, T.duck2) ? .1 : 0 }); }
-  // the pupils: run in from the right, duck behind the wall, peek, duck
-  const k = dr(t, T.wall), r = 26;
-  const runEnd = D12(T.duck) - D12(T.wall);
-  const top = A.wallTop;
-  const order = []; // [x, y, pose]
-  for (const [i, dx] of [[0, 0], [1, 66]]) {
-    let x, y, pose;
-    if (k < runEnd) { const u = (k + 1) / (runEnd + 1); x = lerp(1180 + dx, 520 + dx, easeOut(u)); y = 1250 - r * 2 - (k % 2) * 8; pose = 'run'; }
-    else if (on(t, T.peek) && !on(t, T.duck2)) { const kp = dr(t, T.peek); x = 520 + dx; y = top - r * [.2, .7, .8][Math.min(2, kp)] + (i ? 4 : 0); pose = 'peek'; }
-    else { x = 520 + dx; y = top + r * 1.6; pose = 'duck'; }
-    order.push([x, y, pose, i]);
+  const res = KW.pupilWall(g, { t }), A = res.anchors;
+  // the looming eye above (the partner's), turning toward the pupils when they peek
+  const look = on(t, T.duck2) ? [-.1, .75] : on(t, T.peek) ? [-.05, .55] : [.35, .2];
+  const kb = dr(t, T.duck) - 3, blink = kb === 0 ? 2 : kb === 1 ? 1 : 0;
+  KP.giantEyes(g, A.eye.x, A.eye.y, .95, { n: 1, look, lid: on(t, T.duck2) ? .12 : 0, blink, dilate: .4 });
+  // the pupils: run in from the right along the ground, behind the wall; peek over the top; duck again
+  const k = dr(t, T.wall), runN = Math.max(2, D12(T.duck) - D12(T.wall)), bs = 2.6;
+  for (const i of [0, 1]) {
+    if (on(t, T.peek) && !on(t, T.duck2)) {
+      const pk = A.peek[i];
+      KP.pupilBug(g, pk.x, pk.y, bs, { pose: 'peek', drawing: Math.min(3, dr(t, T.peek) + i), facing: -1 });
+    } else if (k < runN + 2) {
+      const u = Math.min(1, (k + 1) / (runN + 1)), x = lerp(1180 + i * 90, 640 + i * 90, easeOut(u));
+      KP.pupilBug(g, x, A.horizonY, bs, { pose: 'run', drawing: k + i, facing: -1 });
+    }
   }
-  // behind the wall: clip pupils below the wall top while they are at the wall
-  for (const [x, y, pose, i] of order) {
-    g.save();
-    if (pose !== 'run') { g.beginPath(); g.rect(0, 0, 1080, top); g.clip(); }
-    SI.pupil(g, x, y, r, { pose, d: k + i, facing: -1 });
-    g.restore();
-  }
-  S03.standin('pupil creatures');
+  res.front(g);
 }
 
-// the examiner set
-const SEAT_S = 2.0, EX_TH = 380, EX_FLOOR = 1250 + 380 * 2.0, SAM_SX = 210, EXM_X = 870;
-function examinerFig(g, t, o) {
-  const K = KP(); if (K && K.examiner) return K.examiner(g, Object.assign({ x: EXM_X, y: EX_FLOOR, scale: SEAT_S, facing: -1, t }, o));
-  S03.standin('examiner');
-  return fig(g, EXAMINER, Object.assign({ x: EXM_X, y: EX_FLOOR, scale: SEAT_S, facing: -1, pose: 'sit_table', seat: 330 * SEAT_S, table: { h: EX_TH * SEAT_S }, expr: blinkAt(t, 9, 3.3) ? 'sleepy' : 'neutral' }, o));
-}
-function samSeat(g, t, o) {
-  const K = KP(); if (K && K.samSeat) return K.samSeat(g, Object.assign({ x: SAM_SX, y: EX_FLOOR, scale: SEAT_S, facing: 1, t }, o));
-  return fig(g, 'sam', Object.assign({ x: SAM_SX, y: EX_FLOOR, scale: SEAT_S, facing: 1, pose: 'sit_table', seat: 330 * SEAT_S, table: { h: EX_TH * SEAT_S }, shoes: 'battered', follow: false }, o));
-}
-// which card is up (cur: 1-3 or null) and how many are on the done pile
-const CARDS = () => [{ n: 1, lvl: 1, up: T.card1, file: T.file1 }, { n: 2, lvl: 2, up: T.card2, file: T.file2 }, { n: 3, lvl: 4, up: T.card3, file: T.file3 }];
-function cardState(t) {
-  let cur = null, done = 0;
-  for (const c of CARDS()) { if (on(t, c.file + 4 / 12)) done++; else if (on(t, c.up) && !cur) cur = c; }
-  return { cur, done, left: 3 - done - (cur ? 1 : 0) };
-}
-const CARD_UP = { x: 560, y: 880 }, DONE = { x: 560, y: 1248 }, LEFT = { x: 890, y: 1248 };
+// ---- the examiner set: Cast's default marks (seats 300 / 800, scale 1.3), framed by a push
+const SEATS = { sam: { x: 300, y: 1330 }, ex: { x: 800, y: 1330 } };
+const EX_AIMS = { show: [620, 880], stack: [900, 1228], pile: [560, 1228] };
+const CARD_LV = [1, 2, 4];   // card 1 easy, card 2 harder, card 3 hardest ("?" and density only)
+const examTrack = track([
+  { t0: T.exam, pose: 's03_exam_present', seq: [1, 2, 3, 4] },
+  { t0: T.exam + 4 / 12, pose: 's03_exam_hold', play: true },
+  { t0: T.file1, pose: 's03_exam_file', seq: [0, 1, 2] },
+  { t0: T.file1 + 3 / 12, pose: 's03_exam_next', seq: [1, 2] },
+  { t0: T.card2, pose: 's03_exam_present', seq: [1, 2, 3, 4] },
+  { t0: T.card2 + 4 / 12, pose: 's03_exam_hold', play: true },
+  { t0: T.file2, pose: 's03_exam_file', seq: [0, 1, 2] },
+  { t0: T.file2 + 3 / 12, pose: 's03_exam_next', seq: [1, 2] },
+  { t0: T.card3, pose: 's03_exam_present', seq: [1, 2, 3, 4] },
+  { t0: T.card3 + 4 / 12, pose: 's03_exam_hold', play: true },
+  { t0: T.file3, pose: 's03_exam_file', play: true },
+  { t0: T.nod, pose: 's03_exam_nod', play: true },
+]);
+const samExam = track([
+  { t0: T.exam, pose: 's03_sam_sit_look', play: true },
+  { t0: T.ans1, pose: 's03_sam_answer', play: true },
+  { t0: T.ans1 + 4 / 12, pose: 's03_sam_sit_look', play: true },
+  { t0: T.glance2, pose: 's03_sam_glance_aside', seq: [1, 1, 2, 3] },
+  { t0: T.ans2, pose: 's03_sam_answer', play: true },
+  { t0: T.ans2 + 3 / 12, pose: 's03_sam_sit_look', play: true },
+  { t0: T.away3, pose: 's03_sam_look_away', play: true },
+  { t0: T.tryBack, pose: 's03_sam_sit_look', d: 0, of: (d, tl, t) => ({ expr: dr(t, T.tryBack) % 4 < 2 ? 'strain' : 'wince' }) },
+  { t0: T.away4, pose: 's03_sam_look_away', play: true },
+  { t0: T.ans3, pose: 's03_sam_look_away', d: 2, of: (d, tl, t) => ({ expr: dr(t, T.ans3) < 6 ? talk(t, T.ans3) : 'calm' }) },
+  { t0: T.file3 + 6 / 12, pose: 's03_sam_sit_look', play: true, o: { expr: 'calm' } },
+]);
+function cardNow(t) { return on(t, T.file2 + 2 / 12) ? 2 : on(t, T.file1 + 2 / 12) ? 1 : 0; }   // index of the card in hand
 function shotEXAM(t, g) {
-  const cam = S03.camAt(t, [{ t: T.card3, k: 1, px: 540, py: 960 }, { t: T.ans3, k: 1.1, px: 470, py: 1000, ease: 'smooth' }]);
+  const cam = S03.camAt(t, [{ t: T.away3, k: 1.3, px: 560, py: 1010, fy: 980 }, { t: T.ans3, k: 1.45, px: 480, py: 1000, fy: 980, ease: 'smooth' }]);
   g.save(); S03.applyCam(g, cam);
-  const K = KW(); if (K && K.examiner) K.examiner(g, { t, part: 'back' }); else SI.examiner(g, 'back');
-  const st = cardState(t);
-  // Sam: on the card; a glance aside on card 2; looks away on card 3, tries again (stuck), looks away, answers
-  let so = { expr: 'neutral' };
-  const talk = (c, n) => on(t, c) && dr(t, c) < n ? (dr(t, c) % 2 ? 'o' : 'mm') : null;
-  if (st.cur && st.cur.n === 2 && on(t, T.glance2) && dr(t, T.glance2) < 3) so = { expr: 'strainb' };
-  if (on(t, T.away3)) so = { expr: 'strainb', mod: { head: { flip: true, tilt: -12 } } };
-  if (on(t, T.tryBack) && !on(t, T.away4)) so = { expr: dr(t, T.tryBack) % 4 < 2 ? 'strain' : 'wince' };
-  if (on(t, T.away4)) so = { expr: 'strainb', mod: { head: { flip: true, tilt: -14 } } };
-  if (on(t, T.ans3)) so = { expr: talk(T.ans3, 6) || 'calm', mod: dr(t, T.ans3) < 6 ? { head: { flip: true, tilt: -10 } } : undefined };
-  const a1 = talk(T.ans1, 4), a2 = talk(T.ans2, 4);
-  if (a1 && !on(t, T.file1)) so.expr = a1;
-  if (a2 && !on(t, T.file2)) so.expr = a2;
-  if (blinkAt(t, 4, 3.9) && so.expr === 'neutral') so.expr = 'sleepy';
-  // the examiner raises the current card toward Sam (cheated to camera), files it, takes the next
-  let eo = {}, cardAt = null;
-  if (st.cur) {
-    const u = eprog(t, st.cur.up, 3, easeOut), f = on(t, st.cur.file) ? eprog(t, st.cur.file, 4) : 0;
-    const hx = lerp(lerp(LEFT.x, CARD_UP.x, u), DONE.x, f), hy = lerp(lerp(LEFT.y - 20, CARD_UP.y, u), DONE.y - 20, f);
-    eo = { mod: { aF: { at: 'aim', s: 'grip', b: 1 } }, aimF: [hx + 70, hy + 60] };
-    cardAt = { x: hx, y: hy, lvl: st.cur.lvl, rot: lerp(.03, 0, f), sy: lerp(1, .1, f) };
-    if (st.cur.n === 3 && on(t, T.file3) && dr(t, T.file3) < 4) eo.mod.head = { tilt: 12 };   // a small nod
-  }
-  const s1 = samSeat(g, t, so);
-  examinerFig(g, t, eo);
-  if (K && K.examiner) K.examiner(g, { t, part: 'front' }); else SI.examiner(g, 'front');
-  samSeat(g, t, Object.assign({}, so, { layer: 'table' }));
-  examinerFig(g, t, Object.assign({}, eo, { layer: 'table' }));
-  SI.stack(g, LEFT.x, LEFT.y, st.left, 1);
-  SI.stack(g, DONE.x, DONE.y, st.done, 1);
-  if (cardAt) { const KK = KW(); if (KK && KK.questionCard) KK.questionCard(g, cardAt.x, cardAt.y, 1, { level: cardAt.lvl, rot: cardAt.rot }); else SI.card(g, cardAt.x, cardAt.y, 1, cardAt.lvl, { rot: cardAt.rot, sy: cardAt.sy }); }
+  const lw = LW / cam.k;
+  const set = KW.examiner(g, { t, lw });
+  // forearms on the table nearer his own side, and the examiner's resting hand nearer his (no hands meeting mid-table)
+  const so = Object.assign({ seat: SEATS.sam, scale: 1.3, facing: 1, lw, aimF: [405, 1224], aimB: [376, 1224] }, samExam(t));
+  const lv = CARD_LV[cardNow(t)];
+  const eo = Object.assign({ seat: SEATS.ex, scale: 1.3, facing: -1, lw, aims: EX_AIMS, aimB: [692, 1224],
+    holdF: (gg, a) => { const c = a.card; KW.questionCard(gg, c.x, c.y, c.w / 300, { level: lv, rot: c.rot || 0, lw }); } }, examTrack(t));
+  fig(g, 'sam', so); fig(g, 'examiner', eo);
+  set.front(g);
+  fig(g, 'sam', Object.assign({ layer: 'table' }, so)); fig(g, 'examiner', Object.assign({ layer: 'table' }, eo));
+  // the piles: to do (right) and done (middle), seen edge-on on the table
+  const done = [T.file1, T.file2, T.file3].filter(c => on(t, c + 2 / 12)).length;
+  const taken = [T.file1, T.file2].filter(c => on(t, c + 3 / 12)).length;
+  KW.stack(g, EX_AIMS.stack[0], 1228, 1, { n: 4 - taken, lw });
+  KW.stack(g, EX_AIMS.pile[0], 1228, 1, { n: done, lw, seed: 5 });
   g.restore();
-  research(g, t, { src: 1, srcT: T.src1, tag: 'ILLUSTRATIVE RECONSTRUCTION', tagT: T.tagIR });
+  research(g, t, { src: 1, srcT: T.src1, tag: 'reconstruction', tagT: T.tagIR });
 }
 
-// the gaze screen compare, then the push into Sam's head
-const CMP_SAM = { x: 170, y: 3180, scale: 3.1 };
-let CMP_FACE = null;   // Sam's face in the compare shot (probed once): the push lands on it
+// ---- the gaze screen compare, then the push into Sam's head
+const CMP_SAM = { x: 170, y: 2120, scale: 3.1 };
+const SCREEN = { x: 600, y: 930, s: .78 };
 function shotCMP(t, g) {
-  if (!CMP_FACE) { const i = S03.probe('sam', Object.assign({ facing: 1, pose: 'stand_v2', drawing: 0, mod: { head: { tilt: -12 } } }, CMP_SAM)); CMP_FACE = { x: i.head[0] + 20, y: i.head[1] + 120 }; }
-  const cam = S03.camAt(t, [{ t: T.push, k: 1, px: 540, py: 960 }, { t: T.office, k: 2.6, px: CMP_FACE.x, py: CMP_FACE.y, ease: 'in' }]);
+  const M = marks();
+  const cam = S03.camAt(t, [{ t: T.push, k: 1, px: 540, py: 960 }, { t: T.office, k: 2.6, px: M.cmpHead[0], py: M.cmpHead[1], ease: 'in' }]);
   g.save(); S03.applyCam(g, cam);
+  const lw = LW / cam.k;
   field(g, C.slate);
   const sel = { averted: on(t, T.selA) ? prog(t, T.selA, 3) : 0, direct: on(t, T.selD) ? prog(t, T.selD, 3) : 0 };
-  const K = KW(); if (K && K.gazeScreen) K.gazeScreen(g, 590, 930, .78, { t, select: sel }); else SI.screen(g, 590, 910, .74, { select: sel, blink: { direct: blinkAt(t, 1, 2.9), averted: blinkAt(t, 7, 3.3) } });
-  // Sam in the foreground, lower left, head up toward the screen
-  fig(g, 'sam', Object.assign({ facing: 1, pose: 'stand_v2', drawing: 0, expr: blinkAt(t, 3, 3.6) ? 'sleepy' : 'notice', mod: { head: { tilt: -12 } }, follow: false }, CMP_SAM));
+  KW.gazeScreen(g, SCREEN.x, SCREEN.y, SCREEN.s, { t, select: sel, lw });
+  // Sam in the foreground, lower left, head up toward the screen (eyes on it; a blink every few seconds)
+  const bl = ((dr(t, T.cmp) + 7) % 40) < 1;
+  fig(g, 'sam', { anchor: 'waist', x: CMP_SAM.x, y: CMP_SAM.y, scale: CMP_SAM.scale, facing: 1, pose: 's03_sam_listen', drawing: 0, lw,
+    mod: { head: { tilt: -14 } }, expr: bl ? 'sleepy' : 'neutral', gaze: bl ? null : [.75, -.75] });
   g.restore();
-  research(g, t, { src: 2, srcT: T.src2, tag: 'ILLUSTRATIVE RECONSTRUCTION', tagT: -1 });
+  research(g, t, { src: 2, srcT: T.src2, tag: 'reconstruction', tagT: -1 });
 }
 
-// the office inside Sam's head
-const EYES_O = { x: 540, y: 880, s: 1.0, gap: 450 };
+// ---- the office inside Sam's head (a metaphor, never anatomy)
+// Framed 90 px lower than the set's own layout and the hatch nudged 50 px down, so the hatch clears source [2] + the
+// tag (frame y 420 vs the tag's 392) and the tray beat stays above the bottom chrome (hands and cards < y 1500).
+const OFF_SHIFT = 90, HATCH = { x0: 300, x1: 780, y0: 330, y1: 390 };
+const OFF_CAM = { k: 1, px: 540, py: 960 - OFF_SHIFT, fx: 540, fy: 960 };
+const EYES_O = { s: 1.0, gap: 460, dy: -40 };
+const CLERK_S = .48;
 function shotOFFICE(t, g) {
   // the iris: the office opens out of Sam's head for 5 drawings (the match on the head's circle)
   const ki = dr(t, T.office);
   if (ki < 5) {
-    field(g, '#3B2A22');   // his hair fills the frame at the end of the push
-    g.save(); const r = [120, 300, 560, 900, 1400][ki]; g.beginPath(); g.arc(540, 960, r, 0, 7); g.clip();
-    officeScene(t, g); g.restore();
-    g.save(); g.strokeStyle = C.line; g.lineWidth = LW * 1.4; g.beginPath(); g.arc(540, 960, [120, 300, 560, 900, 1400][ki], 0, 7); g.stroke(); g.restore();
+    field(g, HAIR);
+    const r = [120, 300, 560, 900, 1400][ki];
+    g.save(); g.beginPath(); g.arc(540, 960, r, 0, 7); g.clip(); officeScene(t, g); g.restore();
+    g.save(); g.strokeStyle = C.line; g.lineWidth = LW * 1.4; g.beginPath(); g.arc(540, 960, r, 0, 7); g.stroke(); g.restore();
   } else officeScene(t, g);
-  research(g, t, { src: 2, srcT: -1, tag: 'CONCEPTUAL METAPHOR', tagT: T.office + 5 / 12, tagKind: 'outline' });
+  research(g, t, { src: 2, srcT: -1, tag: 'metaphor', tagT: T.office + 5 / 12 });
 }
+const DR_A = 3, DR_C = 15;   // clerk A works cabinet 0's bottom drawer, clerk C cabinet 3's
+const clerkA = track([
+  { t0: T.office, pose: 's03_clerk_search', seq: [0, 0, 1] },
+  { t0: T.find, pose: 's03_clerk_blocked', play: true },
+  { t0: T.withdraw, pose: 's03_clerk_blocked', d: 2 },
+  { t0: T.resume, pose: 's03_clerk_search', play: true },
+]);
+const clerkB = track([
+  { t0: 0, pose: 's03_clerk_compare', play: true },
+  { t0: T.withdraw, pose: 's03_clerk_blocked', d: 2 },
+  { t0: T.resume, pose: 's03_clerk_select', play: true },
+]);
+const clerkC = track([
+  { t0: 0, pose: 's03_clerk_search', play: true },
+  { t0: T.choose, pose: 's03_clerk_blocked', play: true },
+  { t0: T.withdraw, pose: 's03_clerk_blocked', d: 2 },
+  { t0: T.resume + 2 / 12, pose: 's03_clerk_search', play: true },
+]);
+const clerkD = track([
+  { t0: 0, pose: 's03_clerk_sort', d: 2 },
+  { t0: T.choose + 2 / 12, pose: 's03_clerk_blocked', play: true },
+  { t0: T.withdraw, pose: 's03_clerk_blocked', d: 2 },
+  { t0: T.resume + 1 / 12, pose: 's03_clerk_sort', play: true },
+]);
+function drawerAim(A, i, u) { const d = A.drawers[i]; return P2(u > .8 && d.pick ? d.pick : d.handle); }
 function officeScene(t, g) {
-  const drawers = new Array(16).fill(0);
-  const calm = on(t, T.resume);
-  // searching: W1 pulls drawer 12 (bottom of cabinet 1) on "finding" (blocked earlier), calm sorting later
-  if (on(t, T.find)) drawers[3] = eprog(t, T.find, 3);
-  if (calm) { drawers[3] = (dr(t, T.resume) % 12) < 6 ? 1 : .4; drawers[11] = (dr(t, T.resume) % 16) < 8 ? .8 : 0; }
-  const K = KW(); if (K && K.office) K.office(g, { t, drawers }); else SI.office(g, { drawers });
-  // the flip board above the cabinets
-  SI.board(g, 510, 548, 820, 160, on(t, T.label) ? prog(t, T.label, 3) : 0);
-  // workers
-  workers(g, t);
-  SI.officeFront(g, { inTray: calm ? 4 - (dr(t, T.resume) >> 3) % 3 : 5, outTray: calm ? 1 + (dr(t, T.resume) >> 3) % 3 : 0 });
-  // the giant eyes block the cabinets; at "looking" they look away; at "away" they withdraw up and out
-  const wd = on(t, T.withdraw) ? dr(t, T.withdraw) : -1;
-  if (wd < 5) {
-    const look = on(t, T.avert) ? [-.95, .35] : on(t, T.choose) ? [.25, .5] : on(t, T.find) ? [-.3, .55] : [0, .1];
-    const lid = on(t, T.avert) ? .35 : 0, bl = D12(t) === D12(T.office) + 9;
-    const dy = wd < 0 ? 0 : [-60, -220, -520, -900, -1400][wd], sq = wd < 0 ? 1 : [1.08, .86, .8, .8, .8][wd];
-    g.save(); g.translate(0, dy);
-    const KP_ = KP();
-    if (KP_ && KP_.giantEyes) KP_.giantEyes(g, EYES_O.x, EYES_O.y, EYES_O.s, { n: 2, gap: EYES_O.gap, look, lid, blink: bl ? 1 : 0, squash: sq, t });
-    else { S03.standin('giant eyes'); SI.eyes(g, EYES_O.x, EYES_O.y, EYES_O.s, { gap: EYES_O.gap, s0: 1, look, lid, blink: bl, squash: sq, lidCol: C.forestDeep }); }
-    g.restore();
-    if (wd >= 0 && wd < 4) { g.save(); g.strokeStyle = C.line; g.lineWidth = 4; g.globalAlpha = .8; for (let i = 0; i < 7; i++) { const x = 220 + i * 105; g.beginPath(); g.moveTo(x, EYES_O.y + dy + 170); g.lineTo(x, EYES_O.y + dy + 320); g.stroke(); } g.restore(); }
+  field(g, C.forest);
+  g.save(); S03.applyCam(g, OFF_CAM);
+  const calm = on(t, T.resume), gone = on(t, T.withdraw);
+  // drawers: A pulls hers half out before the eyes stop him; C has one open; calm: both open, rummaging
+  const oa = calm ? (on(t, T.resume + 2 / 12) ? 1 : .55) : on(t, T.office + 2 / 12) ? .55 : 0, oc = 1;
+  const drawers = new Array(16).fill(0); drawers[DR_A] = oa; drawers[DR_C] = oc;
+  const rattle = !gone && on(t, T.diff) ? 2.5 : 0;
+  const tl = Math.max(0, t - T.resume - 1 / 12), CY = 22 / 24;   // the sort loop: a card up at frame 4, into the tray at 14
+  const sortK = calm ? Math.floor((tl + 8 / 24) / CY) : 0, takenK = calm ? Math.floor((tl + 18 / 24) / CY) : 0;
+  const res = KW.office(g, { t, drawers, rattle, inN: 4, outN: 1 + Math.min(3, sortK), hatch: HATCH });
+  const A = res.anchors, ws = A.workers;
+  // the clerks (floor marks from the set: at the cabinets, behind the table)
+  fig(g, 'clerk_a', Object.assign({ x: 112, y: ws[0].y, scale: CLERK_S, facing: 1, aims: { drawer: drawerAim(A, DR_A, oa) } }, clerkA(t)));
+  fig(g, 'clerk_b', Object.assign({ x: ws[1].x, y: ws[1].y, scale: CLERK_S, facing: -1 }, clerkB(t)));
+  fig(g, 'clerk_c', Object.assign({ x: 972, y: ws[2].y, scale: CLERK_S, facing: -1, aims: { drawer: drawerAim(A, DR_C, oc) } }, clerkC(t)));
+  // the sorter: a loose pile on the table into the out tray (both above the bottom chrome)
+  const pileX = 590;
+  fig(g, 'clerk_d', Object.assign({ x: 548, y: 1352, scale: CLERK_S, facing: 1, aims: { trayA: [pileX, 1362], trayB: P2(A.trays.out.drop) } }, clerkD(t)));
+  res.front(g);
+  KW.stack(g, pileX, 1380, .6, { n: Math.max(1, 5 - Math.min(4, takenK)), seed: 7 });
+  // the giant eyes block the cabinets; on "looking" they look away; after "away" they withdraw up through the hatch
+  const wd = gone ? dr(t, T.withdraw) : -1;
+  if (wd < 4) {
+    const look = on(t, T.avert) ? [-.95, .35] : on(t, T.diff) ? [.15, .65] : on(t, T.choose) ? [.6, .55] : on(t, T.find) ? [-.75, .6] : [0, .15];
+    const lid = on(t, T.avert) ? .35 : on(t, T.diff) ? .08 : 0;
+    const kb = dr(t, T.office) - 11, blink = kb === 0 ? 2 : kb === 1 ? 1 : 0;
+    const loom = on(t, T.diff) && !on(t, T.avert) ? 1.05 : 1;
+    const dy = wd < 0 ? 0 : [-70, -300, -620, -980][wd];
+    const sq = wd < 0 ? null : [[1.06, .9], [.62, 1.22], [.5, 1.32], [.5, 1.32]][wd];
+    const gap = wd < 0 ? EYES_O.gap * loom : [440, 300, 260, 260][wd];
+    KP.giantEyes(g, A.eyes.cx, A.eyes.cy + EYES_O.dy + dy, EYES_O.s * loom, { n: 2, gap, look, lid, blink, squash: sq || undefined, skin: C.forestDeep,
+      streak: wd >= 0 ? [0, -260] : null });
   }
-}
-function workers(g, t) {
-  const calm = on(t, T.resume), blocked = !on(t, T.withdraw);
-  const F = 1330, WS = .42;
-  const K = KP();
-  if (!(K && K.worker)) S03.standin('office workers');
-  const W1 = { x: 190, f: 1 }, W2 = { x: 560, f: -1 }, W3 = { x: 860, f: -1 };
-  // W1 at cabinet 1: reaches for drawer, the eye blocks; startled; later files calmly
-  {
-    let o = { pose: 'work_stand_v2', drawing: 0 };
-    if (blocked && on(t, T.find)) o = { pose: 'startled_v2', t: t - T.find };
-    if (calm) o = { pose: 'work_stand_v2', drawing: 0, mod: { aF: { at: 'aim', s: 'grip', b: 1 } }, aimF: [W1.x + 70, (dr(t, T.resume) % 12) < 6 ? 1100 : 1150] };
-    const inf = fig(g, 'worker_a', Object.assign({ x: W1.x, y: F, scale: WS, facing: W1.f }, o));
-    if (calm && (dr(t, T.resume) % 12) >= 6) SI.wordCard(g, inf.handF[0], inf.handF[1] - 10, 1, -.2);
-  }
-  // W2 in the middle: two cards, looks between them (stuck while blocked); selects calmly later
-  {
-    const k = dr(t, T.office);
-    let o = { pose: 'work_stand_v2', drawing: 0, mod: { aF: { at: 'aim', s: 'grip', b: 1 }, aB: { at: 'aim', s: 'grip', b: -1 }, head: { tilt: (k >> 2) % 2 ? 8 : -4 } }, aimF: [W2.x - 60, 1150], aimB: [W2.x + 40, 1160] };
-    if (blocked && on(t, T.diff)) o.mod.head = { tilt: -14 };
-    if (calm) o = { pose: 'work_stand_v2', drawing: 0, mod: { aF: { at: 'aim', s: 'grip', b: 1 }, head: { tilt: -6 } }, aimF: [W2.x - 50, 1090] };
-    const inf = fig(g, 'worker_b', Object.assign({ x: W2.x, y: F, scale: WS, facing: W2.f }, o));
-    SI.wordCard(g, inf.handF[0], inf.handF[1] - 12, 1, .1);
-    if (!calm && inf.handB) SI.wordCard(g, inf.handB[0], inf.handB[1] - 12, 1, -.1);
-  }
-  // W3 at the sorting table: flustered under the eyes; calm tray-to-tray loop later
-  {
-    const k = calm ? dr(t, T.resume) : 0, ph = (k >> 2) % 2;
-    let o = { pose: 'work_stand_v2', drawing: 0 };
-    if (blocked && on(t, T.choose)) o = { pose: 'startled_v2', t: t - T.choose };
-    if (calm) o = { pose: 'work_stand_v2', drawing: 0, mod: { aF: { at: 'aim', s: 'grip', b: 1 } }, aimF: [ph ? 660 : 760, 1340] };
-    const inf = fig(g, POPP.variant('worker_a', { id: 'worker_c_si', seed: 229, top: { color: C.burnt, armShade: '#C96E39' }, bottom: { color: C.burnt, lines: '#B5622F' }, acc: { cap: C.cream }, face: { tache: null } }), Object.assign({ x: W3.x, y: F, scale: WS * .96, facing: W3.f }, o));
-    if (calm && ph) SI.wordCard(g, inf.handF[0], inf.handF[1] - 10, 1, .15);
-  }
+  res.hatchFront(g);
+  if (on(t, T.label)) KW.gazeBoard(g, { t: t - T.label, x: 540, y: 505, cordY: HATCH.y1 });
+  g.restore();
 }
 
-// source cards and tags (BDR), top-left inside the text-safe box
-const SRC = {
-  1: { n: 1, authors: 'Glenberg, Schroeder & Robertson', year: 1998, journal: 'Memory & Cognition' },
-  2: { n: 2, authors: 'Kajimura & Nomura', year: 2016, journal: 'Cognition' },
-};
+// ---- source cards and tags (world kit: BDR's own look, the script's text exactly), top-left in the text-safe box
 function research(g, t, o) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   const st = o.srcT < 0 ? null : t - o.srcT;
-  if (st == null || st >= 0) BDR.sourceCard(g, 64, 258, Object.assign({}, SRC[o.src], st == null ? {} : { t: st }));
-  if (o.tag && (o.tagT < 0 || t >= o.tagT)) BDR.tag(g, o.tag, 64, 372, Object.assign({ kind: o.tagKind || 'solid', colour: C.cream, ink: o.tagKind === 'outline' ? C.cream : C.ink, size: 30 }, o.tagT < 0 ? {} : { t: t - o.tagT }));
+  if (st == null || st >= 0) KW.sourceCard(g, o.src, 60, 252, st == null ? {} : { t: st });
+  if (o.tag && (o.tagT < 0 || t >= o.tagT)) KW.tag(g, o.tag, 60, 372, o.tagT < 0 ? {} : { t: t - o.tagT });
   g.restore();
 }
 
@@ -786,52 +579,54 @@ function buildCues() {
   const cue = (id, t, kind, what, x, anchor) => C_.cue(id, t, kind, what, Object.assign({ x }, anchor ? { anchor } : {}));
   cue('ecu.stare', T.stare, 'sync', 'the eyes lean in a touch (slow push on 2s) and the pupils dilate', 540, 'S3_1 Stare');
   cue('ecu.lids', T.dont, 'sync', 'the lids lower a little: the stare hardens', 540, "S3_1 Don't");
-  cue('ecu.q', T.q17, 'text', '"17 x 19" pops in (3 drawings) under the eyes', 505, 'S3_2 seventeen');
+  cue('ecu.q', T.q17, 'text', '"17 x 19" pops in (3 drawings) under the eyes', 540, 'S3_2 seventeen');
   cue('ecu.blink', T.blink, 'foley', 'tiny blink (2 drawings): quiet room-tone tick', 540, 'S3_2 end + 0.75 s');
-  cue('ecu.pullback', T.ecuOut - 2 / 12, 'foley', 'pull back: the eyes rush away (2 smear drawings on 1s), zoom lines', 770);
-  cue('two.dots', T.dots, 'foley', 'the bubble empties: three dots slip out of it and fall (2 drawings apart)', 430, 'S3_3 Did');
-  cue('two.drift', T.drift, 'sync', 'the empty bubble drifts off to the left edge (5 drawings)', 200);
-  cue('face.slide', T.slide, 'sync', 'his pupils slide to the back corner', 380, 'S3_3 try');
-  cue('face.escape', T.escape, 'foley', 'PUPIL SLIP: the pupils pop out of his eye (1s) and hop off screen left', 380, 'S3_3 escape');
-  cue('wall.run', T.wall, 'foley', 'two pupils scurry in from the right (tiny feet)', 900);
-  cue('wall.duck', T.duck, 'foley', 'they duck behind the thin wall', 560, 'S3_4 Eye');
+  cue('ecu.pullback', T.ecuOut - 2 / 12, 'foley', 'pull back: the eyes rush away (2 smear drawings on 1s), zoom lines', 540);
+  cue('two.dots', T.dots, 'foley', 'Sam jolts; his bubble empties: three dots slip out of it and fall (a drawing apart)', 430, 'S3_3 Did');
+  cue('two.drift', T.drift, 'sync', 'the empty bubble drifts off to the upper left (4 drawings)', 150);
+  cue('face.slide', T.slide, 'sync', 'his pupils slide to the back corner of his eye', 560, 'S3_3 try + 2 drawings');
+  cue('face.escape', T.escape, 'foley', 'PUPIL SLIP: the pupils pop out of his eye (1s) and hop off screen left', 560, 'S3_3 escape');
+  cue('wall.run', T.wall, 'foley', 'two pupils scurry in from the right (tiny feet) and vanish behind the wall', 900);
+  cue('wall.duck', T.duck, 'sync', 'they are hidden behind the thin wall; the looming eye blinks', 560, 'S3_4 Eye');
   cue('wall.peek', T.peek, 'sync', 'they peek over the wall top', 560, 'S3_4 thinking');
   cue('wall.duck2', T.duck2, 'foley', 'the looming eye turns to them; they duck again', 560, 'S3_4 harder');
-  cue('face.zip', T.back + 2 / 12, 'foley', 'the pupils zip back into his eye (1s), a little ping', 380);
-  cue('exam.card1', T.card1, 'foley', 'card shuffle: the examiner raises card 1 (easy: one line, one ?)', 640, 'S3_5 Across - 0.25');
+  cue('face.zip', T.back + 2 / 12, 'foley', 'the pupils zip back into his eye (1s): SNAP, then a blink', 560);
+  cue('exam.card1', T.card1, 'foley', 'card shuffle: the examiner raises card 1 (easy: two rules, one ?)', 620, 'S3_5 Across - 0.25');
   cue('exam.src1', T.src1, 'text', 'source card [1] wipes on, top left', 300);
   cue('exam.tagIR', T.tagIR, 'text', 'ILLUSTRATIVE RECONSTRUCTION tag', 260);
   cue('exam.ans1', T.ans1, 'sync', 'Sam answers straight away, looking at the card', 330, 'S3_5 experiments');
-  cue('exam.file1', T.file1, 'foley', 'card 1 laid on the done pile', 560, 'S3_5 people');
-  cue('exam.card2', T.card2, 'foley', 'card shuffle: card 2 (harder: four lines)', 640);
-  cue('exam.glance2', T.glance2, 'sync', 'Sam\'s eyes flick aside for a moment', 330, 'S3_5 away (1)');
+  cue('exam.file1', T.file1, 'foley', 'card 1 laid on the done pile; the next card taken from the stack', 560, 'S3_5 people');
+  cue('exam.card2', T.card2, 'foley', 'card 2 raised (harder: four rules, two ?)', 620);
+  cue('exam.glance2', T.glance2, 'sync', 'Sam\'s eyes flick aside and back', 330, 'S3_5 more');
   cue('exam.ans2', T.ans2, 'sync', 'he answers', 330, 'S3_5 often');
-  cue('exam.file2', T.file2, 'foley', 'card 2 laid on the done pile', 560, 'S3_5 as');
-  cue('exam.card3', T.card3, 'foley', 'card shuffle: card 3 (hardest: dense lines, five ?)', 640, 'S3_5 questions');
+  cue('exam.file2', T.file2, 'foley', 'card 2 to the done pile; the next taken', 560, 'S3_5 as');
+  cue('exam.card3', T.card3, 'foley', 'card 3 raised (hardest: dense rules, five ?)', 620);
   cue('exam.away3', T.away3, 'sync', 'Sam turns his head away and up to think', 330, 'S3_5 harder');
   cue('exam.tryBack', T.tryBack, 'sync', 'he tries the card again: stuck', 330, 'S3_5 In');
   cue('exam.away4', T.away4, 'sync', 'looks away again', 330, 'S3_5 looking');
-  cue('exam.ans3', T.ans3, 'sync', 'and the answer comes (looking away)', 330, 'S3_5 improved');
-  cue('exam.file3', T.file3, 'foley', 'card 3 to the done pile; the examiner\'s small nod', 560, 'S3_5 performance');
+  cue('exam.ans3', T.ans3, 'sync', 'and the answer comes (still looking away)', 330, 'S3_5 improved');
+  cue('exam.file3', T.file3, 'foley', 'card 3 to the done pile', 560, 'S3_5 performance');
+  cue('exam.nod', T.nod, 'sync', 'the examiner\'s small neutral nod', 800);
   cue('cmp.src2', T.src2, 'text', 'source card [2] wipes on', 300);
-  cue('cmp.selA', T.selA, 'foley', 'averted-gaze panel: the word is circled (quick)', 700, 'S3_6 direct');
-  cue('cmp.selD', T.selD, 'foley', 'direct-gaze panel: the word is circled (late)', 700, 'S3_6 down');
+  cue('cmp.selA', T.selA, 'foley', 'averted-gaze panel (bottom): the word is circled', 690, 'S3_6 slowed');
+  cue('cmp.selD', T.selD, 'foley', 'direct-gaze panel (top): the same word circled a beat later', 740, 'S3_6 people (end)');
   cue('cmp.push', T.push, 'sync', 'push into Sam\'s head (eased in, 5 drawings)', 250, 'S3_6 but');
-  cue('office.in', T.office, 'foley', 'match cut: the office opens out of his head (iris, 5 drawings); filing-room tone', 560);
+  cue('office.in', T.office, 'foley', 'match cut: the office opens out of his head (iris, 5 drawings); filing-room tone', 540);
   cue('office.tag', T.office + 5 / 12, 'text', 'CONCEPTUAL METAPHOR tag', 260);
-  cue('office.find', T.find, 'foley', 'a worker pulls a drawer: the giant eye is in the way; he jolts back', 190, 'S3_6 finding');
-  cue('office.choose', T.choose, 'sync', 'a worker stuck between two word cards; another flusters', 560, 'S3_6 choosing');
+  cue('office.find', T.find, 'foley', 'a clerk pulling a drawer meets the giant eye; he stops short and leans back', 120, 'S3_6 finding');
+  cue('office.choose', T.choose, 'sync', 'another clerk is stuck between two word cards; a third stops short', 520, 'S3_6 choosing');
+  cue('office.diff', T.diff, 'foley', 'the eyes loom a little closer: the cabinets rattle', 540, 'S3_6 difficult');
   cue('office.avert', T.avert, 'sync', 'the giant eyes look away', 540, 'S3_7 looking');
-  cue('office.withdraw', T.withdraw, 'foley', 'the eyes withdraw up out of the office (whoosh up, 4 drawings)', 540, 'S3_7 away');
-  cue('office.label', T.label, 'foley', 'the board flips: GAZE AVERSION: looking away (a flap)', 510, 'S3_7 gaze');
-  cue('office.resume', T.resume, 'foley', 'workers calmly resume sorting: drawers, cards tray to tray (soft paper)', 540, 'S3_7 It');
+  cue('office.withdraw', T.withdraw, 'foley', 'the eyes withdraw up through the ceiling hatch (whoosh up, 4 drawings)', 540, 'S3_7 away');
+  cue('office.label', T.label, 'foley', 'the board drops in on its cords: GAZE AVERSION: looking away (a soft swing)', 540, 'S3_7 gaze');
+  cue('office.resume', T.resume, 'foley', 'the clerks calmly resume: drawers, a card found, cards into the tray (soft paper)', 540, 'S3_7 It');
   cue('two2.aside', T.aside, 'sync', 'Sam looks aside, up and away from the partner', 330, 'S3_8 looks');
-  cue('two2.reach', T.reach, 'sync', 'he reaches for his empty bubble at the left edge', 150, 'S3_8 answering');
-  cue('two2.grab', T.grab, 'foley', 'grabs the bubble (a soft squeak)', 150, 'S3_8 you');
-  cue('two2.pull', T.pullIn, 'sync', 'pulls it back in (6 drawings)', 300, "S3_8 don't");
+  cue('two2.reach', T.reach, 'sync', 'he reaches up for his empty bubble at the upper left', 170, 'S3_8 answering');
+  cue('two2.grab', T.grab, 'foley', 'takes hold of the bubble (a soft squeak)', 170, 'S3_8 you');
+  cue('two2.pull', T.pullIn, 'sync', 'pulls it in over his head and lets go (1s smear on the pull)', 330, "S3_8 don't");
   cue('two2.turnBack', T.turnBack, 'sync', 'attention back to the partner (no camera glance)', 330, 'S3_8 nervous');
   cue('end.snap', T.snap, 'foley', 'SPEECH-BUBBLE SNAP: the bubble snaps into place reading 323 (1s)', 430, 'S3_9 thinking (end)');
-  cue('end.recog', T.recog, 'sync', 'a tiny beat of recognition (the partner\'s nod, Sam\'s calm)', 700);
+  cue('end.recog', T.recog, 'sync', 'a tiny beat of recognition (her small nod, his closed smile)', 700);
   cue('end.cut', T.end, 'cut', 'hard cut: end of the Short (no bumper)', 540);
   return C_.export({ T: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), hold: { after_question: S03.r3(T.ecuOut - T.qEnd), max: HOLD_MAX } });
 }
@@ -839,14 +634,14 @@ function buildCues() {
 // ===================================================================================== the board (one key drawing per beat)
 const BOARD = [
   ['1', () => T.q17 + .6, '0-8 s ECU: the partner\'s eyes; 17 x 19'],
-  ['2a', () => T.dots + 3 / 12, '8 s two-shot: his bubble empties'],
-  ['2b', () => T.escape + 3 / 24, 'pupils escape'],
+  ['2a', () => T.dots + 2 / 12, '8 s two-shot: his bubble empties'],
+  ['2b', () => T.escape + 5 / 24, 'pupils escape'],
   ['2c', () => T.peek + 2 / 12, 'they hide behind the wall'],
   ['3', () => T.away3 + .5, '14-24 s examiner: looks away on the hard card'],
-  ['4a', () => T.selD + .3, '24 s direct vs averted gaze'],
+  ['4a', () => T.selD + .25, '24 s direct vs averted gaze'],
   ['4b', () => T.choose + .2, 'inside his head: eyes block the cabinets'],
-  ['5', () => T.resume + .6, '33-38 s eyes gone, workers sort; label'],
-  ['6', () => T.grab + .2, '38-45 s looks aside, retrieves the bubble'],
+  ['5', () => T.resume + .9, '33-38 s eyes gone, clerks sort; label'],
+  ['6', () => T.pullIn + 2 / 12, '38-45 s looks aside, retrieves the bubble'],
   ['7', () => T.snap + .6, '45-48 s 323'],
 ];
 window.T = T; window.SHOTS = SHOTS; window.BOARD = BOARD.map(([id, f, label]) => ({ id, t: Math.round(f() * 24) / 24, label }));

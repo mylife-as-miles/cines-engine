@@ -48,7 +48,7 @@
  },
  "glass_lift": {
   "file": "audio/sfx/glass_lift.flac",
-  "variant": "glass_lift/glint_up",
+  "variant": "glass_lift/tink_air",
   "made_by": {
    "layers": [
     {
@@ -57,34 +57,40 @@
     },
     {
      "ep01": "dome_whoosh",
-     "rev": true,
-     "at": 0.03,
-     "db": -8
+     "at": 0.02,
+     "db": -6
     }
    ]
   },
   "source": "earshot make (no network, no paid generation)",
   "want": "a glass case lifted off a wooden base, a faint glass tink and a soft lift of air",
-  "earshot": "3 %, z +1.6 against a bell ringing, a glass breaking, a door opening, a gust of wind",
-  "why": "the case lifted: Ep01's dome clink 4 dB down under its air whoosh reversed (3 %, z +1.6: alone it reads as glass breaking, 97 %; every glass tink did): kept small",
-  "dur_s": 0.346,
+  "earshot": "10 %, z +1.6 against a bell ringing, a glass breaking, a door opening, a gust of wind",
+  "why": "the case lifted: Ep01's dome clink, 4 dB down, then its air whoosh (10 %, z +1.6: alone it reads as glass breaking, 90 %; every glass tink did): kept small",
+  "dur_s": 0.332,
   "peak_s": 0.007,
   "bed": false
  },
  "case_down": {
   "file": "audio/sfx/case_down.flac",
-  "variant": "case_down/knock2",
+  "variant": "case_down/dome_air",
   "made_by": {
-   "sound": "glass/knock",
-   "seed": 2,
-   "size": 0.6
+   "layers": [
+    {
+     "ep01": "dome_whoosh",
+     "db": -10
+    },
+    {
+     "ep01": "dome",
+     "at": 0.24
+    }
+   ]
   },
   "source": "earshot make (no network, no paid generation)",
   "want": "a glass case set down over a box on a wooden dresser, a small glass clink",
-  "earshot": "28 %, z +1.9 against a bell ringing, a glass breaking, a coin dropped, keys jingling",
-  "why": "a glass case lands over the box (28 %, z +1.9; 69 % a coin dropped): the PDF's glass clink; the mixer plays it a size bigger for cases 2 and 3 (rate)",
-  "dur_s": 1.796,
-  "peak_s": 1.182,
+  "earshot": "15 %, z +2.2 against a bell ringing, a glass breaking, a coin dropped, keys jingling",
+  "why": "a glass case descends and lands over the box: Ep01's dome whoosh, 10 dB down, into its clink (15 %, z +2.2; 65 % a coin dropped): the PDF's glass clink; the mixer plays it a size bigger for cases 2 and 3 (rate)",
+  "dur_s": 0.551,
+  "peak_s": 0.226,
   "bed": false
  },
  "glass_tap": {

@@ -81,9 +81,9 @@ function conversation() {
   txt('Her gaze stays on Sam in every drawing (hx.look; never to camera). Flat almond eyes: paper white, brown iris, ink pupil, one highlight, an ink upper lid.', 630, 1150, 20, { w: 400, c: GREY });
   txt('Warm burnt-orange cardigan over mint, dark plum trousers, long dark hair: clear of Sam\'s navy and cream, no lavender, no salmon, no shoe yellow.', 630, 1178, 20, { w: 400, c: GREY });
   // Sam's conversation drawings
-  sec('Sam, conversation: listen, blank, look aside, turn back, recognise (key drawings; numbers = the drawing)', 1340);
-  const SW = { win: [340, 1070, 520], h: 470 };
-  row(1370, [
+  sec('Sam, conversation: listen, blank, look aside, turn back, recognise (key drawings; numbers = the drawing)', 1370);
+  const SW = { win: [340, 1070, 520], h: 450 };
+  row(1400, [
     ['listen 0', 'breath loop', g => sam(g, { pose: 's03_sam_listen', drawing: 0 })],
     ['blank 0', 'about to answer', g => sam(g, { pose: 's03_sam_blank', drawing: 0 })],
     ['blank 1 (1s)', 'the jolt', g => sam(g, { pose: 's03_sam_blank', drawing: 1 })],
@@ -95,19 +95,19 @@ function conversation() {
     ['recognise 1', 'brows up', g => sam(g, { pose: 's03_sam_recognise', drawing: 1 })],
     ['recognise 3', 'closed smile, chin dip', g => sam(g, { pose: 's03_sam_recognise', drawing: 3 })],
   ], Object.assign({ marks: MK }, SW));
-  sec('Sam, reach_bubble: the far hand goes up-left to the lost bubble, grabs it, pulls it in over the gap (aims.grab (120, 560) -> aims.place (430, 480))', 1940);
+  sec('Sam, reach_bubble: the far hand up-left to the lost bubble, grabs it from below, pulls it in over the gap (aims.grab (107, 684) -> aims.place (430, 605))', 1940);
   const RW = { win: [300, 820, 760], h: 560 };
   const reach = d => g => {
     W3.conversation(g, { framing: 'two', fill: false });
     const i = sam(g, { pose: 's03_sam_reach_bubble', drawing: d }), u = P3.userInfo(g, i);
     let b;
     if (d <= 1) b = bubble(g, 90, 560, { rot: -8 * Math.PI / 180 });
-    else if (d <= 4) b = bubble(g, 0, 0, { hold: u.handB, rot: (d === 2 ? -8 : d === 3 ? -3 : 0) * Math.PI / 180 });
+    else if (d <= 4) b = bubble(g, 0, 0, { hold: u.handB, gripAngle: 90, rot: (d === 2 ? -8 : d === 3 ? -3 : 0) * Math.PI / 180 });
     else b = bubble(g, 430, 480, {});
     return i;
   };
   row(1970, [0, 1, 2, 3, 4, 5, 6, 7].map(d => ['reach_bubble ' + d, ['the hand rises', 'at the bubble', 'grabs (1s)', 'the pull: smear (1s)', 'in, over the gap', 'lets go', 'the hand down', 'held'][d], reach(d)]), Object.assign({ marks: i => [[i.handB, '#ff7a59']] }, RW));
-  txt('The bubble is Sets\' speechBubble with hold: info.handB (its grip lands in his hand). The head is still turned away on 0-2 and comes round on 3.', 60, 2640, 20, { w: 400, c: GREY });
+  txt('The bubble is Sets\' speechBubble with hold: info.handB, gripAngle 90 (held from below; the grab and place aims are where that grip sits at Sets\' lost and home anchors). The head stays turned away on 0-2 and comes round on 3.', 60, 2640, 20, { w: 400, c: GREY });
   // gaze overlay close-ups
   sec('Sam\'s eyes in the conversation poses (close-ups at 2.5x): the dot moves with gaze; he never looks to camera', 2700);
   const FW = { win: [345, 870, 200], h: 260 };
@@ -171,16 +171,16 @@ function gag() {
   st.forEach(([l, o], i) => cell(60 + (i % 5) * 412, 1950 + Math.floor(i / 5) * 330, 394, 260, { win: [540, 820, 760], label: l }, g => P3.giantEyes(g, 540, 820, .55, Object.assign({ gap: 300 }, o))));
   txt('The ECU eyes, the sky eye, the office eyes and the partner\'s own eyes are one design (flatEye). Lines 2.75 px at s 1; the left eye of a pair is the mirror of the right.', 60, 2640, 20, { w: 400, c: GREY });
   sec('Sam\'s escape, as staged by the page (a sketch): flat-eye Sam, the pupils hop off; back at the wall shot', 2700);
-  cell(60, 2730, 1000, 520, { win: [380, 880, 520], label: 'FACE1: the pupils out (pupils false), two pupilBugs hopping off left at s .9 of the face camera', sub: 'the page moves them; pupilBug x, y = the ground point between the feet' }, g => {
+  cell(60, 2730, 1000, 520, { win: [380, 880, 520], label: 'FACE1: the pupils out (pupils false), two pupilBugs (s .55: the size of his pupil) hop off left', sub: 'the page moves them; pupilBug x, y = the ground point between the feet' }, g => {
     W3.conversation(g, { framing: 'two' });
     const i = sam(g, { pose: 's03_sam_pupils', drawing: 0 }), u = P3.userInfo(g, i); part(g, { pose: 's03_partner_listen', drawing: 0 });
-    P3.pupilBug(g, u.eyeL.x - 50, u.eyeL.y + 22, 1.0, { pose: 'hop', drawing: 2, facing: -1 }); P3.pupilBug(g, u.eyeL.x - 90, u.eyeL.y + 30, 1.0, { pose: 'hop', drawing: 0, facing: -1 });
+    P3.pupilBug(g, u.eyeL.x - 34, u.eyeL.y + 16, .55, { pose: 'hop', drawing: 2, facing: -1 }); P3.pupilBug(g, u.eyeL.x - 62, u.eyeL.y + 26, .55, { pose: 'hop', drawing: 0, facing: -1 });
     return i;
   });
   cell(1100, 2730, 1000, 520, { win: [380, 880, 520], label: 'FACE2: the snap back (zip, then pupil [0, 0])', sub: 'zip: dir = travel direction (radians)' }, g => {
     W3.conversation(g, { framing: 'two' });
     const i = sam(g, { pose: 's03_sam_pupils', drawing: 1 }), u = P3.userInfo(g, i); part(g, { pose: 's03_partner_listen', drawing: 0 });
-    P3.pupilBug(g, u.eyeL.x - 60, u.eyeL.y + 26, 1.0, { pose: 'zip', dir: 0, facing: 1 });
+    P3.pupilBug(g, u.eyeL.x - 34, u.eyeL.y + 16, .55, { pose: 'zip', dir: 0, facing: 1 });
     return i;
   });
 }
@@ -225,7 +225,7 @@ function examiner() {
 
 // ============================================================================ 4. the office
 function office() {
-  sheet(2160, 3500);
+  sheet(2160, 3700);
   head(4, 'The inner office: four clerks and the giant eyes', 'clerks about 230 px tall at scale .48 (floor y 1180 at the cabinets, 1350 behind the table) · cream line art on forest is Sets\'; word cards are Sets\' wordCard via holdF');
   const clerk = (who, p, d, o) => g => P3.figure(g, who, Object.assign({ x: 0, y: 0, scale: .48, facing: 1, pose: p, drawing: d, holdF: wCard, holdB: wCard }, o));
   sec('The office (1080 x 1920 at .4): blocked by the eyes, then calm', 290);
@@ -271,7 +271,7 @@ function office() {
       return it[2](g);
     }];
     row(y + 30, items.map(drawSet), Object.assign({ w: 380, marks: i => [[i.handF, '#ff7a59'], [i.handB, '#ff7a59'], [i.propF, '#ffffff'], [i.propB, '#ffffff']] }, CW));
-    y += 380;
+    y += 420;
   }
 }
 
