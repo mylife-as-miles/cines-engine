@@ -228,7 +228,7 @@ The brain sample is now the long-form cold open: **50.25 s**, timed to the re-as
 - Re-time: `python3 tools/brain_time.py`. It reads `audio/vo/words.json` (with Sound's line ids) and `lines.json`, writes `TB` between the page's `BRAIN_TIMING` markers and asserts that every gag sits inside its window.
 
 1. **The opening.** The dissolve (`fadeHand`, 3.5 s) starts on "Mostly." (3.45 s), on the first drawing inside the word.
-2. **B07, "Then Grandma asks a question Dex can't answer."** Dex's mm-hm is now his own murmur: his outline mouth opens twice, at 39.67 and 39.83 s. The "mm-hm" label stays up until 40.25 s, in the pause between "question" and "Dex", so it never overlaps the narrator. If a future read has no pause there (under 0.45 s), the script moves it to the head of the pop window instead.
+2. **B07, "Then Grandma asks a question Dex can't answer."** The moment is silent. After "question", Dex's outline mouth hangs open (39.67–40.17 s), with a tiny empty "…" bubble beside Grandma's "?". Nothing comes out, and it shuts before the narrator says "Dex". There is no label and no sound. The audible mm-hm is only in the first window, answering Lena. If a future read leaves no pause after "question" (under 0.45 s), the script puts the open mouth at the head of the pop window instead.
 3. **The study cutaway (22.5–37.17 s, B05–B06).** One overhead split screen built with World's `POPW.tableTop` and its top-down props, with `POPP.hand` for the hands:
    - Left panel, card "phones out": four phones glowing among the plates; the dish has gone cold, with no steam. The diners' forearms and hands are absent: field fill with a line. One scrolls from the start, one drifts to its phone, one puts its fork down for the phone, and one phone buzzes before its hand drifts over.
    - Right panel, card "phones away": a roll is lifted, passed across and taken home; a fork takes a potato from the steaming centre dish; the plates are emptier by "enjoyed".
@@ -241,7 +241,7 @@ The brain sample is now the long-form cold open: **50.25 s**, timed to the re-as
 | fadeLegs | 5.9167 | | studyPlatesEmptier | 35.1667 |
 | fadeAllButMouth | 11.4167 | | studyOut (cut to the two-shot) | 37.1667 |
 | lenaAsk / mmhm1 / mmhm2 | 12.5 / 12.8333 / 13.0 | | lean / question | 37.9167 / 38.5833 |
-| glanceEach / glanceDex | 15.75 / 18.1667 | | dexMurmur1 / dexMurmur2 | 39.6667 / 39.8333 |
+| glanceEach / glanceDex | 15.75 / 18.1667 | | dexMouthOpen / dexMouthShut (silent) | 39.6667 / 40.1667 |
 | forkReach / fork / forkLift | 21.0833 / 21.25 / 21.4167 | | lookUp | 41.0 |
 | crunch / dogSnap | 21.6667 / 21.75 | | phoneToss / bowlDrop / squash | 41.75 / 42.0 / 42.1667 |
 | studyIn | 22.5 | | pop (cut wide) | 42.25 |
@@ -253,6 +253,6 @@ The brain sample is now the long-form cold open: **50.25 s**, timed to the re-as
 `TL_BRAIN_X` gives the study's sources in frame px:
 - hand to phone 261, fork down 697, buzz 693 (left panel);
 - bread 1443, dish 1463, plates 1443 (right panel);
-- Dex's murmur 818 (the two-shot).
+- Dex's mouth 818 (the two-shot).
 
 Test mode: `?m=study&t=` draws the cutaway alone.

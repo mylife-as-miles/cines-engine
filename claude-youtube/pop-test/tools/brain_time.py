@@ -135,16 +135,15 @@ T['ask'] = D(W('B07', 'asks'))
 T['askText'] = '?'
 T['squint'] = D(W('B07', 'question'))
 T['lookUp'] = D(W('B07', "can't"))
-# Dex's own murmur after Grandma's question: in the pause after "question" if the read leaves one,
-# otherwise as the button after "answer.", at the head of the pop window
+# Dex can't answer: after Grandma's question his outline mouth opens, nothing comes out (a tiny empty "..." bubble),
+# and it shuts. Silent: in the pause after "question" if the read leaves one, else at the head of the pop window.
 qi = Wi('B07', 'question')
 gap = words[qi + 1]['t0'] - words[qi]['t1'] if qi is not None and qi + 1 < len(words) else 0
 pw0, pw1 = Din(GAG['B07'][0]), Dout(GAG['B07'][1])
 if qi is not None and gap >= .45:
-    m = Din(words[qi]['t1'] + .06); T['mmhmB'] = [m, m + 2]; T['mmhmBHold'] = max(2, Dout(words[qi + 1]['t0']) - (m + 2))
-    T['toss'] = pw0; T['murmur'] = 'gap after "question"'
+    m = Din(words[qi]['t1'] + .06); T['mouthB'] = [m, min(m + 6, Dout(words[qi + 1]['t0']))]; T['toss'] = pw0
 else:
-    T['mmhmB'] = [pw0, pw0 + 2]; T['mmhmBHold'] = 2; T['toss'] = pw0 + 4; T['murmur'] = 'head of the pop window'
+    T['mouthB'] = [pw0, pw0 + 4]; T['toss'] = pw0 + 4
 T['bowl'], T['squash'], T['pop'] = T['toss'] + 3, T['toss'] + 5, T['toss'] + 6
 T['turnSmear'], T['turn'] = T['pop'] + 5, T['pop'] + 6
 if T['turn'] >= pw1: T['turnSmear'], T['turn'] = T['pop'] + 4, T['pop'] + 5   # squeeze the turn into the window
@@ -165,7 +164,7 @@ assert Din(GAG['B03'][0]) <= T['lenaAsk'][0] and T['mmhm'][1] + T['mmhmHold'] <=
 assert Din(GAG['B04'][0]) <= T['windup'] and T['snap'] < Dout(GAG['B04'][1])
 assert pw0 <= T['toss'] and T['turn'] < pw1, (T['toss'], T['turn'], GAG['B07'])
 order = [T['drop'], T['fade1'], T['fade2'], T['fade3'], T['mmhm'][0], T['windup'], T['snap'], T['study'][0], T['st']['m1'], T['st']['b0'], T['st']['b1'],
-         T['st']['b2'], T['st']['s0'], T['st']['s1'], T['st']['buzz'], T['st']['eat'], T['study'][1], T['lean'], T['ask'], T['mmhmB'][0], T['toss'], T['pop'], T['turn'], T['look'], T['push'], T['end']]
+         T['st']['b2'], T['st']['s0'], T['st']['s1'], T['st']['buzz'], T['st']['eat'], T['study'][1], T['lean'], T['ask'], T['mouthB'][0], T['toss'], T['pop'], T['turn'], T['look'], T['push'], T['end']]
 assert order == sorted(order), order
 
 # ---------------------------------------------------------------- the camera (scene units; output 1920x1080)

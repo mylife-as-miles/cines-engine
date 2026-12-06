@@ -1,84 +1,95 @@
 {
  "page": "src/SF_pop.html",
  "brain": {
-  "fadeHand": 4.75,
-  "fadeLegs": 7,
-  "fadeAllButMouth": 12.4167,
-  "lenaAsk": 13.5833,
-  "mmhm1": 13.9167,
-  "mmhm2": 14.0833,
-  "glanceEach": 16.8333,
-  "glanceDex": 19.25,
-  "forkReach": 22.0833,
-  "fork": 22.25,
-  "forkLift": 22.4167,
-  "crunch": 22.6667,
-  "dogSnap": 22.75,
-  "pushInStart": 23.5,
-  "pushInEnd": 31.0833,
-  "cutClose": 31.5833,
-  "forkWiggle": 34.1667,
-  "cutTwoShot": 38.1667,
-  "lean": 39,
-  "question": 39.6667,
-  "mmhmEcho": 42,
-  "lookUp": 42.4167,
-  "phoneToss": 43.25,
-  "bowlDrop": 43.5,
-  "squash": 43.6667,
-  "pop": 43.75,
-  "cutWide": 43.75,
-  "headTurnSmear": 44.1667,
-  "headTurn": 44.25,
-  "lookToCamera": 45.5,
-  "dessertPush": 48.8333,
-  "dessertSlide": 49,
-  "end": 51.75,
+  "fadeHand": 3.5,
+  "fadeLegs": 5.9167,
+  "fadeAllButMouth": 11.4167,
+  "lenaAsk": 12.5,
+  "mmhm1": 12.8333,
+  "mmhm2": 13,
+  "glanceEach": 15.75,
+  "glanceDex": 18.1667,
+  "forkReach": 21.0833,
+  "fork": 21.25,
+  "forkLift": 21.4167,
+  "crunch": 21.6667,
+  "dogSnap": 21.75,
+  "studyIn": 22.5,
+  "studyHandToPhone": 23.5,
+  "studyBreadLift": 24.3333,
+  "studyBreadPass": 25.6667,
+  "studyBreadTaken": 26.25,
+  "studyForkDown": 27.1667,
+  "studyDishServe": 29.1667,
+  "studyDishHome": 29.6667,
+  "studyPhoneBuzz": 33.0833,
+  "studyPlatesEmptier": 35.1667,
+  "studyOut": 37.1667,
+  "lean": 37.9167,
+  "question": 38.5833,
+  "dexMouthOpen": 39.6667,
+  "dexMouthShut": 40.1667,
+  "lookUp": 41,
+  "phoneToss": 41.75,
+  "bowlDrop": 42,
+  "squash": 42.1667,
+  "pop": 42.25,
+  "headTurnSmear": 42.6667,
+  "headTurn": 42.75,
+  "lookToCamera": 44.0833,
+  "dessertPush": 47.4167,
+  "dessertSlide": 47.5833,
+  "end": 50.25,
+  "cuts": [
+   22.5,
+   37.1667,
+   42.25
+  ],
   "lines": {
    "B01": [
     0.52,
-    3.06
+    2.76
    ],
    "B02": [
-    4.49,
-    5.1
+    3.45,
+    4.06
    ],
    "B03": [
-    5.8,
-    13.29
+    4.76,
+    12.25
    ],
    "B04": [
-    14.75,
-    21.76
+    13.71,
+    20.72
    ],
    "B05": [
-    23.52,
-    30.68
+    22.481,
+    29.641
    ],
    "B06": [
-    31.64,
-    37.56
+    30.601,
+    36.521
    ],
    "B07": [
-    38.27,
-    43.07
+    37.211,
+    41.601
    ],
    "B08": [
-    44.64,
-    49.39
+    43.161,
+    47.911
    ],
    "gags": {
     "B03": [
-     13.53,
-     14.73
+     12.49,
+     13.69
     ],
     "B04": [
-     21.9,
-     23.5
+     20.861,
+     22.461
     ],
     "B07": [
-     43.22,
-     44.62
+     41.741,
+     43.141
     ]
    }
   },
@@ -90,8 +101,15 @@
   "lenaAsk": 330,
   "crunch": 650,
   "dogSnap": 968,
-  "forkWiggle": 775,
+  "studyHandToPhone": 261,
+  "studyBreadLift": 1443,
+  "studyBreadPass": 1443,
+  "studyForkDown": 697,
+  "studyDishServe": 1463,
+  "studyPhoneBuzz": 693,
+  "studyPlatesEmptier": 1443,
   "question": 1298,
+  "dexMouth": 818,
   "phoneToss": 818,
   "bowlDrop": 495,
   "pop": 1130,
@@ -106,147 +124,151 @@
  "TB": {
   "buzz": -20,
   "drop": -14,
-  "fade1": 57,
-  "fade2": 84,
+  "fade1": 42,
+  "fade2": 71,
   "phub": [
-   99,
-   130
+   87,
+   118
   ],
-  "fade3": 149,
+  "fade3": 137,
   "lenaAsk": [
-   163,
-   171
+   150,
+   158
   ],
   "mmhm": [
-   167,
-   169
+   154,
+   156
   ],
-  "mmhmHold": 7,
+  "mmhmHold": 8,
   "glanceEach": [
-   202,
-   231
+   189,
+   218
   ],
   "glanceDex": [
-   231,
-   263
+   218,
+   251
   ],
-  "windup": 264,
-  "reach": 265,
-  "spear": 267,
-  "lift": 269,
-  "spudApex": 270,
-  "back": 271,
-  "chomp": 272,
-  "snap": 273,
+  "windup": 252,
+  "reach": 253,
+  "spear": 255,
+  "lift": 257,
+  "spudApex": 258,
+  "back": 259,
+  "chomp": 260,
+  "snap": 261,
   "chewLen": 30,
+  "study": [
+   270,
+   446
+  ],
+  "st": {
+   "m1": 282,
+   "b0": 292,
+   "b1": 308,
+   "b2": 315,
+   "m3": 326,
+   "s0": 350,
+   "s1": 356,
+   "buzz": 397,
+   "eat": 422
+  },
   "src": [
-   287,
-   454
+   272,
+   442
   ],
-  "wiggle": [
-   410,
-   458
-  ],
-  "lean": 468,
-  "ask": 476,
+  "lean": 455,
+  "ask": 463,
   "askText": "?",
-  "squint": 482,
-  "mmhmB": [
-   504,
-   506
+  "squint": 467,
+  "lookUp": 492,
+  "mouthB": [
+   476,
+   482
   ],
-  "lookUp": 509,
-  "toss": 519,
-  "bowl": 522,
-  "squash": 524,
-  "pop": 525,
-  "turnSmear": 530,
-  "turn": 531,
-  "look": 546,
-  "dessert": 588,
-  "push": 586,
+  "toss": 501,
+  "bowl": 504,
+  "squash": 506,
+  "pop": 507,
+  "turnSmear": 512,
+  "turn": 513,
+  "look": 529,
+  "dessert": 571,
+  "push": 569,
   "endExpr": "smile",
-  "end": 621,
+  "end": 603,
+  "cutTwo": 446,
   "still": [
    [
     0,
+    42
+   ],
+   [
+    34,
+    41
+   ],
+   [
+    49,
     57
    ],
    [
-    18,
-    25
+    79,
+    86
    ],
    [
-    37,
-    53
+    106,
+    117
    ],
    [
-    62,
-    69
+    147,
+    164
    ],
    [
-    92,
-    99
+    204,
+    211
    ],
    [
-    118,
-    130
+    223,
+    233
    ],
    [
-    160,
-    177
-   ],
-   [
-    217,
-    223
-   ],
-   [
-    236,
-    246
+    249,
+    269
    ],
    [
     262,
-    282
+    269
    ],
    [
-    274,
-    282
+    282,
+    291
    ],
    [
-    294,
-    304
+    356,
+    367
    ],
    [
-    369,
-    379
+    404,
+    411
    ],
    [
-    379,
-    458
+    439,
+    446
    ],
    [
-    417,
-    424
+    476,
+    483
    ],
    [
-    451,
-    459
+    500,
+    517
    ],
    [
-    495,
-    504
+    552,
+    562
    ],
    [
-    517,
-    535
-   ],
-   [
-    569,
-    579
-   ],
-   [
-    594,
-    622
+    577,
+    604
    ]
   ],
   "cam": [
@@ -259,29 +281,7 @@
     ]
    },
    {
-    "d": 282,
-    "a": [
-     1,
-     960,
-     540
-    ],
-    "b": [
-     1.24,
-     1090,
-     600
-    ],
-    "to": 373
-   },
-   {
-    "d": 379,
-    "a": [
-     1.85,
-     1060,
-     610
-    ]
-   },
-   {
-    "d": 458,
+    "d": 446,
     "a": [
      1.5,
      1225,
@@ -289,7 +289,7 @@
     ]
    },
    {
-    "d": 525,
+    "d": 507,
     "a": [
      1,
      960,
