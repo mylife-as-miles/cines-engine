@@ -12,7 +12,7 @@ A source-filter voice, built the way a closed-mouth hum is made:
 - the "h" between the two hums is breathy nasal air: the voicing sags, the breath noise rises, the pitch dips;
 - a little room, because Dex is at the table and the narrator is not.
 
-Pitch: Dex sits at 190-230 Hz. The narrator's pitch in vo.wav runs 74-139 Hz (5th-95th percentile, 172 Hz at the 99th),
+Pitch: Dex sits at 194-260 Hz. The narrator's pitch in vo.wav runs 74-139 Hz (5th-95th percentile, 172 Hz at the 99th),
 so the murmur shares no pitch with him. The second hum starts 0.167 s after the first: one drawing apart, so the two
 syllables land on the Look agent's two mouth drawings (mmhm1, mmhm2).
 --lab synthesises a small grid of variants and lets earshot choose ("mm-hmm with the mouth closed" against a word,

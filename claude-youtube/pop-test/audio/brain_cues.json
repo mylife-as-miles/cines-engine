@@ -249,7 +249,8 @@
     "align": "start",
     "x": "studyBreadLift",
     "dur": 3.0,
-    "why": "study cutaway, the phones-away table (right): a real table, plates and cutlery, under the voice"
+    "why": "study cutaway, the phones-away table (right): a real table, plates and cutlery, under the voice",
+    "trim_db": 4
    },
    {
     "at": [
@@ -261,7 +262,7 @@
     "align": "start",
     "x": "studyDishServe",
     "dur": 3.0,
-    "trim_db": -2,
+    "trim_db": 2,
     "why": "the same table a moment later, so the right side keeps eating"
    },
    {
@@ -291,7 +292,7 @@
     "class": "story",
     "align": "start",
     "x": "studyPhoneBuzz",
-    "trim_db": -3,
+    "trim_db": 1,
     "why": "study cutaway, the phones-out table (left): a phone buzzes on \"distracted,\", under the voice"
    }
   ]

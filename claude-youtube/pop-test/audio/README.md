@@ -1,5 +1,88 @@
 # Sound: Pop Test
 
+## Round 4: the sample's fixes (the long-form cold open)
+
+Where this section differs from Round 3 below, this section is what's current. The Short and `short_mix.wav` are unchanged from Round 3.
+
+| File | What changed |
+|---|---|
+| `vo/vo.wav`, `words.json`, `lines.json` | Re-assembled: **50.251 s** (was 51.73), with the new B07 and a tighter opening. `lines.json` has an `opening` block with the gaps before and after |
+| `vo/takes/B07_t1..3.wav` | The new line, 3 takes. The round-3 takes are in `vo/takes/round3_B07/` |
+| `sfx/murmur.flac`, `sfx/murmur_check.json` | Dex's new mm-hm, synthesised by `tools/murmur.py`. `sfx/murmur_r3.flac` is the round-3 murmur, kept for the Short only |
+| `brain_mix.wav` | **50.250 s**, −14.0 LUFS (ffmpeg −14.0), −2.0 dBTP, LRA 3.9 LU, limiter 1.85 dB at most (the POP) |
+| `../out/brain_sample_{editorial,bright}.mp4` | Muxed onto the Look agent's 08:12 and 08:15 renders (1206 frames each). The video stream is copied, so its MD5 is unchanged by the mux. After the AAC encode the audio measures −14.0 LUFS and −1.8 dBTP |
+
+**Build:** `$EP tools/vo.py check B07` re-checks a single line and merges the result into `check.json`; `$EP tools/murmur.py` builds the murmur (add `--lab` for the variant search); `$EP tools/brain_mix.py --only sample` re-mixes the sample and leaves the Short's wav, stems and report entry alone.
+
+### The voice
+
+**B07** is take 2: "Then Grandma asks a question Dex can't answer."
+- Whisper hears it word-perfect, and earshot gives it the strongest narration match (z 3.35, against 2.25 and 3.33 for the other two).
+- It slows from 2.3 to 1.5 words a second, with a 0.65 s beat before "Dex".
+- Take 1 stalls for 0.5 s after "Then". Take 3 is choppy all the way through and lifts 2.4 semitones at the end.
+
+**The opening** keeps the 0.5 s head; only silence is cut, at zero crossings with 5 ms fades, and no word, breath or word decay is touched.
+
+| Gap | Round 3 | Round 4 | Change |
+|---|---|---|---|
+| "lunch." → "Everyone" | 0.71 s | 0.41 s | −42 % |
+| "here." → "Mostly." | 1.43 s | 0.69 s | −52 % |
+| "Mostly." starts at | 4.49 s | **3.45 s** | the opening is 23 % shorter |
+
+The silence had to lose more than the 25–30 % the review suggested, or "Mostly." would not have landed in its 3.2–3.5 s target. The beat before "Mostly." is still the longer of the two gaps. Every later pause is unchanged.
+
+**Gag windows:** mm-hm 12.49–13.69, potato 20.861–22.461, pop 41.741–43.141. Whisper on `vo.wav` is word-perfect.
+
+### Dex's mm-hm
+
+It is **synthesised and has nothing from the narrator**. It is built from glottal pulses through a closed-mouth nasal filter, with breath, a dip for the "h", a rising second hum, creak at the end and a little room. Its pitch is 194–260 Hz; the narrator's runs 74–139 Hz (5th–95th percentile) and never above 172 Hz.
+
+The second hum starts one drawing after the first, so the two syllables land on **mmhm1 12.833 and mmhm2 13.0**. It plays only there, 10 LU under the voice's level, in the gag pause. B07 has no murmur.
+
+**Earshot** (`sfx/murmur_check.json`; 40 variants were tried):
+- alone, it reads 88 % "mm-hmm" (9 % cartoon boop);
+- in the mix, 98 %.
+
+Clean, tonal or roomy variants read as a boop 75–99 % of the time. With the same settings, the reading varies from 57 % to 89 % with the noise seed; I picked the best seed, the way you would pick a take.
+
+### The bed and the cutaway
+
+**T2** is re-cut on the new events (`brain_cues.json`):
+- It plays from the top and fades from the cut back to the lunch (37.167) to Dex's silent mouth (39.667). "Dex can't answer." and the toss then sit in the room's quiet.
+- It re-enters on the POP: the attack is at 42.242. The final chord lands at **47.539**; "here." starts at 47.561 and the dessert lands at 47.583. It fades over 49.75–50.25.
+- Measured while the narrator speaks, the voice is over the music by 15.5 LU median.
+
+**The study cutaway** (22.5–37.167) is kept light and under the voice:
+- **Phones-away side (right):** a real table's cutlery, 20–22 LU under the voice, plus two small clinks: the fork into the shared dish at 29.25 and the potato coming home at 29.75. Both are on contact, one drawing after the key.
+- **Phones-out side (left):** a phone buzz on "distracted," at 33.083, 9 LU under the voice.
+
+The chair creak and the boop on Grandma's question are gone, so B07 is silent apart from the narrator.
+
+### Sync, frame by frame (`out/brain_sample_editorial.mp4`, by eye; sound times from the stems)
+
+| Event | Picture | Sound attack |
+|---|---|---|
+| Crunch | 518 the swing; **520** the potato at Mo's mouth (21.667) | 21.662 |
+| Phone buzz | 792 still; **794** the buzz lines appear (33.083) | 33.083 |
+| Dish serve / home | the fork in the dish at **702**; the potato on the plate at **714** | 29.249 / 29.750 |
+| POP | **1014**: burst, colour and the wide cut (42.25) | 42.244; the band's re-entry 42.242 |
+| Head-turn | 1024 the smear; 1026 turned | 42.698 |
+| Dessert on "here." | 1140 the push; **1142** it lands (47.583) | `slide` 47.575; "here." 47.561; final chord 47.539 |
+
+The cuts at 22.5, 37.167 and 42.25 are on frames 540, 892 and 1014.
+
+**In the mix** (`brain_listen.json`):
+- Whisper: word-perfect.
+- Earshot: the POP 100 %, the clinks 100 %, the yip 98 %, the bowl 97 %, the crunch 93 %, the head-turn 94 %, the murmur 98 %.
+- The cutaway's sounds sit under the voice:
+  - the buzz reads 34 % in a 0.6 s window, and 88 % as "a phone vibrating on a table" over 0.9 s;
+  - the cutlery reads 75–85 % over 3 s.
+
+### For a human ear
+1. **The murmur at 12.83.** Does it read as Dex, and as human rather than a boop?
+2. **The opening.** Does "Sunday lunch. / Everyone is here. / Mostly." still breathe at 0.41 s and 0.69 s?
+3. **The cutaway.** Is the buzz on "distracted," noticeable enough?
+
 ## Round 3: the Brain Dose sample and Short
 
 A calm narrator, a calm bed and dry cartoon foley. The voice is the Quiet Essayist (US). Under it sits a quiet, wry jazz bed: brushed kit, upright bass, felt piano and Rhodes. The bed thins out before Grandma's question, so the narrator's "mm-hmm" and Dex's look land in the room's own quiet. It comes back on the POP with the colour, and its final chord lands on "here.".

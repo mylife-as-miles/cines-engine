@@ -515,7 +515,7 @@
   "true_peak_dbtp": -2.0,
   "master_gain_db": 12.94,
   "limiter_max_db": 1.85,
-  "limiter_over_1db_ms": 760,
+  "limiter_over_1db_ms": 740,
   "limiter_deepest": [
    {
     "t": 42.246,
@@ -524,7 +524,7 @@
    },
    {
     "t": 3.482,
-    "db": 1.84,
+    "db": 1.83,
     "what": "vo"
    },
    {
@@ -534,11 +534,11 @@
    },
    {
     "t": 33.369,
-    "db": 1.51,
+    "db": 1.55,
     "what": "vo"
    },
    {
-    "t": 4.77,
+    "t": 4.772,
     "db": 1.37,
     "what": "vo"
    },
@@ -549,20 +549,20 @@
    },
    {
     "t": 32.325,
-    "db": 1.35,
+    "db": 1.34,
     "what": "vo"
    },
    {
     "t": 38.077,
-    "db": 1.34,
+    "db": 1.33,
     "what": "vo"
    }
   ],
   "stems_lufs": {
    "vo": -13.83,
-   "music": -28.87,
-   "fx": -23.46,
-   "bed": -53.56
+   "music": -28.88,
+   "fx": -23.53,
+   "bed": -53.57
   },
   "voice_over_music_lu_while_speaking": {
    "median": 15.5,
@@ -695,7 +695,7 @@
     "why": "the legs, 3 semitones lower",
     "fx_loud_db": -16.4,
     "fx_bright_db": -41.9,
-    "over_voice_or_music_db": -1.8,
+    "over_voice_or_music_db": -1.9,
     "attack_s": 5.8587
    },
    {
@@ -847,16 +847,16 @@
     "frame": 576,
     "start": 24.0333,
     "class": "texture",
-    "rel_db": -24.0,
+    "rel_db": -20.0,
     "on_word": true,
-    "gain_db": -38.4,
+    "gain_db": -34.4,
     "peak_capped": false,
     "x": "studyBreadLift",
     "governor_db": 0.0,
     "why": "study cutaway, the phones-away table (right): a real table, plates and cutlery, under the voice",
-    "fx_loud_db": -34.5,
-    "fx_bright_db": -42.1,
-    "over_voice_or_music_db": -24.4,
+    "fx_loud_db": -30.5,
+    "fx_bright_db": -38.1,
+    "over_voice_or_music_db": -20.4,
     "attack_s": 24.0483
    },
    {
@@ -869,16 +869,16 @@
     "frame": 671,
     "start": 27.9667,
     "class": "texture",
-    "rel_db": -26.0,
+    "rel_db": -22.0,
     "on_word": true,
-    "gain_db": -40.4,
+    "gain_db": -36.4,
     "peak_capped": false,
     "x": "studyDishServe",
     "governor_db": 0.0,
     "why": "the same table a moment later, so the right side keeps eating",
-    "fx_loud_db": -36.4,
-    "fx_bright_db": -44.0,
-    "over_voice_or_music_db": -23.0,
+    "fx_loud_db": -32.4,
+    "fx_bright_db": -40.1,
+    "over_voice_or_music_db": -19.0,
     "attack_s": 27.9817
    },
    {
@@ -932,16 +932,16 @@
     "frame": 794,
     "start": 33.0833,
     "class": "story",
-    "rel_db": -15.0,
+    "rel_db": -11.0,
     "on_word": true,
-    "gain_db": -31.9,
+    "gain_db": -27.9,
     "peak_capped": false,
     "x": "studyPhoneBuzz",
     "governor_db": 0.0,
     "why": "study cutaway, the phones-out table (left): a phone buzzes on \"distracted,\", under the voice",
-    "fx_loud_db": -26.2,
-    "fx_bright_db": -50.1,
-    "over_voice_or_music_db": -13.4,
+    "fx_loud_db": -22.2,
+    "fx_bright_db": -46.1,
+    "over_voice_or_music_db": -9.4,
     "attack_s": 33.0833
    },
    {
@@ -1016,10 +1016,10 @@
     "class": "pop",
     "rel_db": 2.0,
     "on_word": false,
-    "gain_db": -20.8,
+    "gain_db": -20.7,
     "peak_capped": false,
     "x": "pop",
-    "governor_db": 1.73,
+    "governor_db": 1.72,
     "why": "the brightest sound in the piece",
     "fx_loud_db": -11.7,
     "fx_bright_db": -16.8,

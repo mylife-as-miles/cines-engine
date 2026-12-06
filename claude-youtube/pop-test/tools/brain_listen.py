@@ -27,7 +27,7 @@ WHAT = {'cutlery': 'cutlery clinking on plates', 'fade_1': 'a soft downward whoo
         'clink_3': 'a fork hitting a plate', 'crunch': 'someone crunching food', 'yip': 'a small dog yapping',
         'chair': 'a wooden chair creaking', 'boop': 'a soft cartoon boop', 'bowl_drop': 'something dropped into a bowl with a soft thud',
         'suck': 'a quick inward suck of air', 'big_pop': 'a big cartoon pop', 'head_turn': 'a fast swish',
-        'slide': 'a plate slid across a table'}
+        'slide': 'a plate slid across a table', 'phone': 'a mobile phone vibrating on a table', 'murmur_r3': "a person murmuring 'mm-hmm' with the mouth closed"}
 
 
 def context(stems, t):
