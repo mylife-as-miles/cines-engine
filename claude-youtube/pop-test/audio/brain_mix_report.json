@@ -513,19 +513,19 @@
   "samples": 2412000,
   "integrated_lufs": -14.01,
   "true_peak_dbtp": -2.0,
-  "master_gain_db": 12.95,
-  "limiter_max_db": 2.11,
-  "limiter_over_1db_ms": 779,
+  "master_gain_db": 12.94,
+  "limiter_max_db": 1.85,
+  "limiter_over_1db_ms": 760,
   "limiter_deepest": [
-   {
-    "t": 3.477,
-    "db": 2.11,
-    "what": "vo"
-   },
    {
     "t": 42.246,
     "db": 1.85,
     "what": "fx"
+   },
+   {
+    "t": 3.482,
+    "db": 1.84,
+    "what": "vo"
    },
    {
     "t": 37.425,
@@ -538,8 +538,8 @@
     "what": "vo"
    },
    {
-    "t": 4.771,
-    "db": 1.38,
+    "t": 4.77,
+    "db": 1.37,
     "what": "vo"
    },
    {
@@ -561,7 +561,7 @@
   "stems_lufs": {
    "vo": -13.83,
    "music": -28.87,
-   "fx": -23.41,
+   "fx": -23.46,
    "bed": -53.56
   },
   "voice_over_music_lu_while_speaking": {
@@ -667,16 +667,16 @@
     "frame": 84,
     "start": 3.2105,
     "class": "hero",
-    "rel_db": -8.0,
+    "rel_db": -10.0,
     "on_word": true,
-    "gain_db": -22.1,
+    "gain_db": -24.1,
     "peak_capped": false,
     "x": "fadeHand",
     "governor_db": 0.0,
     "why": "Dex's hand drains to outline on 'Mostly.'",
-    "fx_loud_db": -19.4,
-    "fx_bright_db": -42.7,
-    "over_voice_or_music_db": -8.9,
+    "fx_loud_db": -21.3,
+    "fx_bright_db": -44.5,
+    "over_voice_or_music_db": -10.9,
     "attack_s": 3.451
    },
    {
@@ -883,10 +883,13 @@
    },
    {
     "sound": "clink_3",
-    "at": "studyDishServe",
-    "t": 29.1667,
-    "frame": 700,
-    "start": 29.166,
+    "at": [
+     "studyDishServe",
+     0.0833
+    ],
+    "t": 29.25,
+    "frame": 702,
+    "start": 29.2493,
     "class": "small",
     "rel_db": -17.0,
     "on_word": true,
@@ -894,30 +897,33 @@
     "peak_capped": false,
     "x": "studyDishServe",
     "governor_db": 0.0,
-    "why": "a fork into the shared dish (right)",
-    "fx_loud_db": -27.4,
-    "fx_bright_db": -32.5,
-    "over_voice_or_music_db": -14.4,
-    "attack_s": 29.1657
+    "why": "a fork into the shared dish (right): on contact, the drawing after the key (frame 702)",
+    "fx_loud_db": -27.8,
+    "fx_bright_db": -32.9,
+    "over_voice_or_music_db": -14.6,
+    "attack_s": 29.249
    },
    {
     "sound": "clink_1",
-    "at": "studyDishHome",
-    "t": 29.6667,
-    "frame": 712,
-    "start": 29.6666,
+    "at": [
+     "studyDishHome",
+     0.0833
+    ],
+    "t": 29.75,
+    "frame": 714,
+    "start": 29.7499,
     "class": "small",
-    "rel_db": -20.0,
-    "on_word": true,
-    "gain_db": -32.6,
+    "rel_db": -15.0,
+    "on_word": false,
+    "gain_db": -27.6,
     "peak_capped": false,
     "x": "studyDishServe",
     "governor_db": 0.0,
-    "why": "the potato comes home (right)",
-    "fx_loud_db": -30.4,
-    "fx_bright_db": -36.0,
-    "over_voice_or_music_db": -17.3,
-    "attack_s": 29.6667
+    "why": "the potato comes home (right): on the plate, the drawing after the key (frame 714)",
+    "fx_loud_db": -25.4,
+    "fx_bright_db": -30.9,
+    "over_voice_or_music_db": -11.2,
+    "attack_s": 29.75
    },
    {
     "sound": "phone",
