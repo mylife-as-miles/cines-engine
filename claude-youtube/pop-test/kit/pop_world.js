@@ -164,6 +164,9 @@
  *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
  *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
  *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
+ *        scuff:'smudge' (v2.1, opt-in): a grey-brown smudge on the front of the toe cap that reads at phone size
+ *        (wornShade, a wornSole core, two faint ink drags; one drawing, no boil). Side view only; other views draw the
+ *        ink scuff as scuff:true does. scuff:true is unchanged.
  *        s = 1: 124 px heel to toe (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top, scuff}
  *        laces (side view, §18): 'tied' (= the default bow, pixel for pixel) | 'loop' (one bunny ear, the other end
  *        loose) | 'loose' (undone: both ends down the side and out along the floor past the heel and the toe, aglets);
@@ -2060,6 +2063,7 @@
       bow: { loops: [[-1.5, -53.5, 5, 2.2, -0.25], [-7.5, -45.5, 6.2, 2.8, 1.05]], ends: ['M -4 -50 Q -10 -44 -13 -38', 'M -4 -50 Q -2 -43 -3.5 -37'] },
       hl: 'M 46 -21.5 Q 53 -19.5 57.5 -16',
       scuff: [55.5, -13.5, 0.55],
+      smudge: [57.2, -12.9, 5.6, 3.4, 0.12],
       a: { toe: [64, -9], heel: [-60, -9], ankle: [-33, -37], collar: [-36, -39], laces: [0, -46], top: [-4, -53] },
       worn: {
         sole: 'M -54 -2 Q -40 0 -20 0 L 50 0 Q 60 -0.5 62.5 -5.5 L 63.5 -9 L -60 -9 Q -60 -4.5 -54 -2 Z',
@@ -2136,6 +2140,21 @@
   }
   function epLace(g, d, c, lw) { g.save(); g.lineCap = 'round'; g.lineWidth = lw * 1.7; g.strokeStyle = C.black; g.stroke(pth(d)); g.lineWidth = lw * 0.75; g.strokeStyle = c; g.stroke(pth(d)); g.restore(); }
   // the scuff: a 2-drawing ink mark at 60%, about 10 px at s = 1 (Look's spec); frame alternates on twos with t
+  // Ep01 v2.1 (opt-in, o.scuff 'smudge'): a small grey-brown smudge on the front of the toe cap, clear of the toe-cap
+  // stitch and the highlight, in the battered pair's browns (wornShade, a wornSole core where it struck) with two short
+  // ink drag marks. One drawing (a mark on the shoe does not boil). Side view only; [x, y, rx, ry, rot] in shoe px.
+  // (Look B's patch, v2.1.)
+  const SMUDGE_B = [[-1, .1], [-.62, -.78], [.08, -.96], [.74, -.62], [1, .04], [.62, .72], [-.08, .92], [-.72, .6]];
+  function blobPath(pts, rx, ry, ox, oy) { const q = pts.map(p => [ox + p[0] * rx, oy + p[1] * ry]), n = q.length, m = i => [(q[i][0] + q[(i + 1) % n][0]) / 2, (q[i][1] + q[(i + 1) % n][1]) / 2]; const s = new Path2D(); const a = m(n - 1); s.moveTo(a[0], a[1]); for (let i = 0; i < n; i++) { const b = m(i); s.quadraticCurveTo(q[i][0], q[i][1], b[0], b[1]); } s.closePath(); return s; }
+  function smudgeMark(g, S, lw) {
+    const [x, y, rx, ry, rot] = S;
+    g.save(); g.translate(x, y); g.rotate(rot);
+    g.save(); g.globalAlpha *= 0.92; g.fillStyle = C.wornShade; g.fill(blobPath(SMUDGE_B, rx, ry, 0, 0)); g.restore();
+    g.save(); g.globalAlpha *= 0.95; g.fillStyle = C.wornSole; g.fill(blobPath(SMUDGE_B, rx * .55, ry * .6, rx * .28, ry * .05)); g.restore();
+    g.strokeStyle = C.black; g.globalAlpha *= 0.45; g.lineWidth = lw * 0.4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(rx * .55, -ry * .25); g.lineTo(-rx * .45, -ry * .4); g.moveTo(rx * .45, ry * .35); g.lineTo(-rx * .2, ry * .3); g.stroke();
+    g.restore();
+  }
   function scuffMark(g, x, y, rot, frame, lw) {
     g.save(); g.translate(x, y); g.rotate(rot || 0); g.strokeStyle = C.black; g.globalAlpha *= 0.6; g.lineWidth = lw * 0.62; g.lineCap = 'round';
     for (const d of SCUFF_D[frame & 1]) g.stroke(pth(d));
@@ -2168,7 +2187,8 @@
     for (const d of V.stitch || []) epStroke(g, d, { w: lw * 0.45, alpha: 0.55, dash: o.battered ? [2.2, 2.2, 0.8, 4] : [2.2, 2] });
     if (worn && worn.creases) for (const d of worn.creases) epStroke(g, d, { w: lw * 0.55, alpha: 0.75 });
     if (!o.battered && o.highlight !== false && V.hl) epStroke(g, V.hl, { colour: C.white, w: lw * 0.95, alpha: 0.9 });
-    if (o.scuff && V.scuff) { const fr = o.scuffFrame != null ? o.scuffFrame : Math.floor(F12(o.t || 0) / 2); scuffMark(g, V.scuff[0], V.scuff[1], V.scuff[2], fr, lw); }
+    if (o.scuff === 'smudge' && V.smudge) smudgeMark(g, V.smudge, lw);   // Ep01 v2.1 (opt-in): the scuff that reads at phone size
+    else if (o.scuff && V.scuff) { const fr = o.scuffFrame != null ? o.scuffFrame : Math.floor(F12(o.t || 0) / 2); scuffMark(g, V.scuff[0], V.scuff[1], V.scuff[2], fr, lw); }
     g.restore();
     if (V.edges) for (const d of V.edges) epStroke(g, d, { w: lw * 0.75 });
     if (V.eyelets) for (const e of V.eyelets) { g.beginPath(); g.arc(e[0], e[1], 1.3, 0, TAU); g.fillStyle = cl.shade; g.fill(); g.lineWidth = lw * 0.45; g.stroke(); g.lineWidth = lw; }

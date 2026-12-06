@@ -63,6 +63,9 @@
  *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
  *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
  *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
+ *        scuff:'smudge' (v2.1, opt-in): a grey-brown smudge on the front of the toe cap that reads at phone size
+ *        (wornShade, a wornSole core, two faint ink drags; one drawing, no boil). Side view only; other views draw the
+ *        ink scuff as scuff:true does. scuff:true is unchanged.
  *        s = 1: 124 px heel to toe (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top, scuff}
  *        laces (side view, §18): 'tied' (= the default bow, pixel for pixel) | 'loop' (one bunny ear, the other end
  *        loose) | 'loose' (undone: both ends down the side and out along the floor past the heel and the toe, aglets);
