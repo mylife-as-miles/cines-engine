@@ -1370,5 +1370,13 @@
   "integrated_lufs": -14.0,
   "lra_lu": 3.4,
   "true_peak_dbtp": -2.3
+ },
+ "mp4": {
+  "file": "out/ep01_pilot_0045.mp4",
+  "ffmpeg_ebur128": {
+   "integrated_lufs": -14.0,
+   "lra_lu": 3.4,
+   "true_peak_dbtp": -2.1
+  }
  }
 }
