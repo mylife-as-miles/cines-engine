@@ -1994,6 +1994,7 @@
   // holdF as a function gets arg.pair, or info.pairHeld, = its ground point for POPW.shoes(g, x, y, k, {pose: 'display'})
   // (k = the wardrobe's scale), drawn between his far hand and his near hand. info.handF / handB = the near / far shoe's
   // laces (on 3, exactly World's: (960, 560.9) / (978, 542.7)).
+  V2.lid_open_v2.lid = TG.lid;   // POPP._POSES.lid_open_v2.lid[drawing] = the lid value for POPW.wardrobe {box}
   V2.lift_v2 = { loop: false, follow: true, hero: 3, keys: [
     TGK({ root: [0, -.965], lean: 14, bend: 4, head: { tilt: 26, dx: .06 }, aF: TGA(1068, 632, [-.50, .02], { s: 'relax', ra: 6 }), aB: am(-.04, .94, 'relax', -1, 3, 'back'), fr: 4 }),   // 0 leans in a touch
     TGK(X(PAIR2(1012, 592, { s: 'open', ra: 26 }, { s: 'open', ra: 30 }), { root: [0, -.962], lean: 15, bend: 5, head: { tilt: 26, dx: .06 }, fr: 2 })),                     // 1 both hands go in
