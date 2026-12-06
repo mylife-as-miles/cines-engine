@@ -1,0 +1,20 @@
+# Ep01 pilot sound credits
+
+| What | Source | Licence / terms | Requests |
+|---|---|---|---|
+| Narration | Gemini TTS `gemini-3.8-flash-tts`, voice Quiet Essayist (US) `voice_6hu17124neiz` | Google generative AI terms | 33 (30 takes, plus 3 for M2 re-voiced); ledger `vo/takes/requests.jsonl` |
+| Music E1 (museum), E2 (wardrobe) | Lyria 3.5 (watermarked with SynthID) | Google generative AI terms | 2 of the pilot's 3; ledger `score/requests.json` |
+| Heels and steps (`sfx/heel_1`, `heel_2`) | Freesound 118984, "female-foot-run-walk-marble.wav", by ragamuffin (preview cut) | CC0 1.0 | none |
+| Box snap (`sfx/box`) | Freesound 711721, "SFXBox_EXT_Box Opens and Closes2_Group15_OWSFX", by MulisaNdou (preview cut) | CC0 1.0 | none |
+| Switch, fold, cards, hook, museum hush, bedroom tone | earshot `make` (local procedural designs; no network, no paid generation) | made here | none |
+
+Some downloads were auditioned and not used: Freesound 495914 (WilliamJMeyer), 443043 (AmberdeMeillon), 364740
+(newagesoup) and 452532 (derekdincer), all CC0. Each source is recorded in `sfx/sources.json` with its page, its
+licence as listed on the day and the SHA-256 of the preview.
+
+Local models (no network, nothing paid):
+- Whisper large-v3-turbo for the word checks;
+- wav2vec2-base-960h for word timing;
+- earshot for ranking and the listening checks.
+
+Mixing code is in `tools/` and reuses `pop-test/tools/` (build_mix, brain_mix, vo, lyria, score_check, fetch_cc0).

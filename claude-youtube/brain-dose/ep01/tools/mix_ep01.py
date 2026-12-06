@@ -41,8 +41,8 @@ def ev(spec, E):
     return float(E[name]) + float(off)
 
 
-def attack(x, thr_db=-20.0):
-    """the first 1 ms block within thr_db of the sound's loudest block"""
+def attack(x, thr_db=-12.0):
+    """the first 1 ms block within thr_db of the sound's loudest block: the main transient, not a scuff ahead of it"""
     h = SR // 1000; nb = max(1, len(x) // h)
     pk = 20 * np.log10(np.abs(x[:nb * h]).reshape(nb, h).max(axis=1) + 1e-9)
     return float(np.argmax(pk > pk.max() + thr_db) * h / SR)
@@ -146,8 +146,8 @@ def main():
     C = json.load(open(A('audio', 'mix_plan.json')))
     K = json.load(open(A('design', 'cues.json')))
     words = json.load(open(A('audio', 'vo', 'words.json')))
-    E = {c['id']: float(c['t']) for c in K['cues']}
-    for c in K['cuts']: E.setdefault('cut.' + c['shot'], float(c['t']))
+    E = {c['id']: (c['frame'] / FPS if 'frame' in c else float(c['t'])) for c in K['cues']}   # exact frame times (t is rounded to 1 ms)
+    for c in K['cuts']: E.setdefault('cut.' + c['shot'], c['frame'] / FPS)
     E['end'] = float(K['duration'])
     N = int(round(K['frames'] / FPS * SR))
     print(f"picture {K['frames']} frames = {N / SR:.4f} s; vo.wav", round(sf.info(A('audio', 'vo', 'vo.wav')).duration, 4), 's')
@@ -169,7 +169,7 @@ def main():
         if name not in sfx: sfx[name] = sf.read(A('audio', 'sfx', name + '.flac'), always_2d=True)[0].mean(axis=1)
         return sfx[name]
     irs = {k: reverb_ir(R, i + 3) for i, (k, R) in enumerate(C['reverb'].items())}
-    W = lambda c: max(0, int(np.floor(ev(c['at'], E) * FPS + 1e-6)))
+    W = lambda c: max(0, int(np.floor(ev(c['at'], E) * FPS + 1e-6)))     # the drawing on screen at the cue
     cues = sorted(C['cues'], key=lambda c: ev(c['at'], E))
     gov = {}
     for _pass in range(4):
@@ -270,8 +270,8 @@ def main():
         r['fx_loud_db'] = round(float(lc.max()), 1)
         ref = max(float(vc[w0:w1].max()), float(mc[w0:w1].max()))
         r['over_voice_or_music_db'] = round(float(lc.max() - ref), 1) if ref > -60 else None
-        r['attack_s'] = round(r['start'] + attack(ym.mean(axis=1)), 4)
-        r['attack_frame'] = int(np.floor(r['attack_s'] * FPS + 1e-6))
+        ta = r['start'] + attack(ym.mean(axis=1)); r['attack_s'] = round(ta, 4)
+        r['attack_frame'] = int(np.floor(ta * FPS + 0.01))           # 0.4 ms tolerance: placement is to the sample
         r['unmasked_db'], r['unmasked_band_hz'] = unmasked(ym, i0, out, k)
     mm = S['music'].mean(axis=1)
     band = {'E1 first attack': round(float(onset(mm, marks['museum']['anchor_at'], 0.05)), 4),
