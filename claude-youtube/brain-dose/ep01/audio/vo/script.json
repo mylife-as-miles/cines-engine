@@ -2,16 +2,66 @@
  "source": "script/Brain_Dose_Episode_01_Draft_02_Locked_Voiceover.txt, paragraphs 1 and 2, verbatim (the pilot, 00:00-00:45)",
  "voice": "Quiet Essayist (US), voice_6hu17124neiz, gemini-3.8-flash-tts; the direction goes in a speech_metadata style annotation, as in the brain sample, so it is never spoken",
  "lines": [
-  {"id": "M1", "para": "P1", "text": "This is a very unusual museum.", "style": "calm, observational"},
-  {"id": "M2", "para": "P1", "text": "Its collection includes a twelve-dollar bottle of wine, a notebook containing absolutely nothing, and a pair of yellow shoes.", "style": "calm, observational, unhurried"},
-  {"id": "M3", "para": "P1", "text": "None of these things is rare. None is particularly expensive.", "style": "dry, matter-of-fact"},
-  {"id": "W1", "para": "P2", "text": "And this is Sam's wardrobe.", "style": "calm, observational"},
-  {"id": "W2", "para": "P2", "text": "Somewhere in your house, there's probably something you bought because you loved it, and now refuse to use.", "style": "gentle, matter-of-fact"},
-  {"id": "W3", "para": "P2", "text": "Sam is saving these shoes for a special occasion.", "style": "dry, a small smile"},
-  {"id": "Q1", "para": "P2", "text": "A friend's birthday? Too casual.", "style": "deadpan: a light question, a beat, then a flat answer"},
-  {"id": "Q2", "para": "P2", "text": "Dinner on Friday? Maybe somewhere nicer.", "style": "deadpan: a light question, a beat, then a flat answer"},
-  {"id": "Q3", "para": "P2", "text": "An ordinary Tuesday? Absolutely not.", "style": "deadpan: a light question, a beat, then a flat answer"},
-  {"id": "W4", "para": "P2", "text": "Apparently, the shoes have been promoted.", "style": "dry, a small smile, no lift at the end"}
+  {
+   "id": "M1",
+   "para": "P1",
+   "text": "This is a very unusual museum.",
+   "style": "calm, observational"
+  },
+  {
+   "id": "M2",
+   "para": "P1",
+   "text": "Its collection includes a twelve-dollar bottle of wine, a notebook containing absolutely nothing, and a pair of yellow shoes.",
+   "style": "calm, observational, listing them evenly"
+  },
+  {
+   "id": "M3",
+   "para": "P1",
+   "text": "None of these things is rare. None is particularly expensive.",
+   "style": "dry, matter-of-fact"
+  },
+  {
+   "id": "W1",
+   "para": "P2",
+   "text": "And this is Sam's wardrobe.",
+   "style": "calm, observational"
+  },
+  {
+   "id": "W2",
+   "para": "P2",
+   "text": "Somewhere in your house, there's probably something you bought because you loved it, and now refuse to use.",
+   "style": "gentle, matter-of-fact"
+  },
+  {
+   "id": "W3",
+   "para": "P2",
+   "text": "Sam is saving these shoes for a special occasion.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "Q1",
+   "para": "P2",
+   "text": "A friend's birthday? Too casual.",
+   "style": "deadpan: a light question, a beat, then a flat answer"
+  },
+  {
+   "id": "Q2",
+   "para": "P2",
+   "text": "Dinner on Friday? Maybe somewhere nicer.",
+   "style": "deadpan: a light question, a beat, then a flat answer"
+  },
+  {
+   "id": "Q3",
+   "para": "P2",
+   "text": "An ordinary Tuesday? Absolutely not.",
+   "style": "deadpan: a light question, a beat, then a flat answer"
+  },
+  {
+   "id": "W4",
+   "para": "P2",
+   "text": "Apparently, the shoes have been promoted.",
+   "style": "dry, a small smile, no lift at the end"
+  }
  ],
  "pauses": []
 }

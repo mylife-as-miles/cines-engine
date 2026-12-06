@@ -1,0 +1,89 @@
+ *
+ * BRAIN DOSE EP01 (additions; every call above renders exactly as before)
+ *   Colours (same value in both palettes): shoe #F8CC00, shoeShade #E0B000 (Look, final: the yellow shoes ONLY),
+ *   worn / wornShade / wornSole (the battered everyday pair). Sets are line art in the place ink, filled with the
+ *   field so they occlude; exhibits and props are flat fills with thin black ink. Fonts: await POPW.loadEp01Fonts()
+ *   (Lato 400/400i/700/800/900 + Marcellus from brain-dose/kit/fonts/, OFL; same families as BDR.fonts()).
+ *   POPW.sign(g, text, x, y, size, {font:'sans'|'plaque', weight (900), italic, colour, align, spacing, upper})
+ *   POPW.EP01 = {SHOE_SPOT {x,y}, DRESSER_TOP, FLOOR, PLINTH_H, CUSHION_H, BOX_AT, MATCH_ZOOM 2.4, SAM_SCALE 0.93, SAM_SHOE 1.07}
+ *     SAM_SCALE: the POPP scale for Sam and the guard in these sets (his feet then match the prop pair at s = 1);
+ *     SAM_SHOE: prop s per unit of POPP scale (POPP Sam at scale S wears the prop at s = S * SAM_SHOE).
+ *     SHOE_SPOT is where the pair's ground point sits in the museum case, the wing and the box on the dresser (s = 1):
+ *     the 00:18 fold and the 06:47 match cut land the shoes on the same pixels. POPW.frameOn(px, py, zoom) ->
+ *     {x, y, scale} to pass to any place (centres that point at that zoom).
+ *   PLACES (opts as above; portrait:true re-stages museum and wardrobe for 9:16, a 1080×1920 frame):
+ *   museum       forest; five marble panels, three cases (bottle, the shoes on velvet, the notebook), plaques, ceiling
+ *                spots, switch plate. exhibits, shoes:false (empty cushion with a dent), glass (0-1), shoeGlass (0-1, the
+ *                shoes' case only: shoes:false + shoeGlass:0 = the empty velvet pedestal, 07:27), plaques,
+ *                plaqueText {shoes|bottle|notebook: {title, line}}, lights:false, rope (front layer; false | 0-1)
+ *                anchors: vitrines [{x, y (where the item stands), item, top, plaque}], shoeSpot {x,y,scale},
+ *                rope {x,y,w,scale}, guard {x,y,scale}, switch, panels [{x,y,w,h}]
+ *   museumWing   stage 0-3 (02:22): 0 the case alone; 1 setting-out lines, stylobate, column bases, scaffold, drill;
+ *                2 columns + architrave, two scaffolds; 3 pediment, frieze, cornice, rope. anchors: shoeSpot, drill,
+ *                workers [{x,y}], guard, rope, pediment, columns
+ *   museumHall   06:19 / 06:47: one-point vaulted hall; cases along the walls (notebook, mock ticket, THE CONVERSATION
+ *                seats, hobby supplies, then empty cases with plaques only); the shoes far away at the end.
+ *                exhibits:false, items [{name, X, Z, plaque}], shoes:false. anchors: exhibits [{name, x, y, scale,
+ *                item, plaque}], shoes {x,y,scale}, guard {x,y,scale} (draw him at that scale: dwarfed), vp
+ *   wardrobe     slate; the LOCKED master (00:18 and 07:05): wardrobe open (left), dresser with the shoe box (centre),
+ *                bench (right), window, switch. box:'open' (00:18, default) | 'closed' (07:05) | 0-1 (the lid: the
+ *                soft snap) | false; contents 'shoes' | 'empty'; battered (07:05: the pair kicked off by the bench;
+ *                at 00:18 Sam is wearing it); rope (00:30: the guard walks in and hooks it post to post in shot; it
+ *                stays to the cut; front layer; none at 07:05).
+ *                front() draws the box's front face (hands reach in behind it) and the rope.
+ *                anchors: mark (Sam's root for the 00:18 reach: POPP reach_shoes drawing 2, facing -1, SAM_SCALE;
+ *                his hand stops 55 px short of the box), guard (00:30: POPP 'rope' pose, facing -1, hand on the right
+ *                post), seat (he laces here: pass POPP seat {x: seat.x - 60, y, floor}), box {x,y,lidFront,gripL,gripR}, shoeSpot,
+ *                battered, rope, cards {x,y,w} (invitations pass along this line), switch, dresser, wardrobe, rail, window
+ *   bedroomToday the 06:47 match cut: the wardrobe set framed on SHOE_SPOT at EP01.MATCH_ZOOM (zoom), box open
+ *   POPW.foldPanels(g, drawA, drawB, u, {x, y, w, h, n:5, strips, stagger, persp, gap, edge}) the 00:18 fold:
+ *     the frame splits into n panels that turn on their centre hinges, outside-in, face = drawA(g2) (the museum),
+ *     back = drawB(g2) (the wardrobe), both drawing the whole w×h frame. u 0-1, step it at 12 fps. -> {panels}
+ *   POPW.floorPlan(g, x, y, w, h, {stage 0-3, k, first, days, blockColours, ink, paper, seed}) 06:04: Look's month
+ *     grid -> the museum plan (walls thicken, rooms merge, doors open, cases, the pedestal's spot of yellow)
+ *   POPW.standIn(g, x, y, h, {kind:'sam'|'guard'|'worker', hatTilt, facing, colour, label}) dashed staging marker
+ *     for animatics and extras (h = height in px). Sam and the guard themselves: POPP.figure at EP01.SAM_SCALE.
+ *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
+ *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
+ *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
+ *        s = 1: 124 px heel to toe (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top, scuff}
+ *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the near one, as POPP leg F), t}
+ *        'display' is THE pose: the museum case, the box, the 06:47 match cut. -> {left, right, scuff}
+ *   batteredShoes {pose:'kicked'}   shoeBox {lid 0 closed .. 1 open (hinged at the back), contents 'shoes'|'battered'|
+ *        'empty'|fn, tissue, part 'back'|'front'|'all', colour} no logo -> {inside (where the pair stands), lidFront,
+ *        gripL, gripR, top}
+ *   vitrine {h (plinth), w, cushion, dent, glass 0-1, contents(g, lw), plaque {title, line}, line, fill}
+ *        -> {top, item, glass, plaque}   plinth {h, w}   pedestal {h, w, cushion, dent (default: the empty dent), plaque}
+ *   velvetCushion {w, dent, alpha (01:10: "barely visible"), tassels}   velvetRope {span, posts, postH, sag, rope 0-1}
+ *   plaque {title, line, size (title px; 34 = Look's read size; sets use 34/2.4 so it reads at the 2.4 close-up)}
+ *   stamp {text:'NOT TODAY', size (56 = read size), angle (deg) | rot, t (slams 135/92/100%), seed}  (as BDR.stamp)
+ *   wineBottle {label, cork}  notebook (open, blank)  mockTicket (illustrative: no names, numbers or codes)
+ *   emptySeats (two chairs turned to each other)  hobbySupplies (blank canvas, unused paints, brushes, wool)
+ *   invitation {kind:'birthday'|'dinner'|'tuesday'|'wedding', stamp:true|{...}, t}  pictograms only, no words
+ *   PILOT (00:00-00:45), additions:
+ *   museum   pan: the gallery track (px; the camera trucks right by pan, e.g. 0 -> 160 over 17 s; set it every frame).
+ *            The line art runs 600 px past both frame edges, the floor lines keep their vanishing point, the rope and
+ *            the guard's mark move with parallax (x1.43, x1.36); all anchors come back in frame px for that pan.
+ *            dark 0-1: the room going dark, a flat multiply laid by front() (draw the guard before front()). The 00:17
+ *            click = {lights: false, dark: 1} from the click drawing on (spots out, switch down, room dark).
+ *            ropeFrom / ropeEnd and the rope states as the wardrobe.
+ *   wardrobe rope 'post' | 'posts' | 'hooked' | 'both' (= true / 1): the 00:30 build. First post down, both posts, the
+ *            rope on the first post with its free end at ropeEnd (page px {x, y} or POPP [x, y], e.g. the guard's
+ *            handF; none = hanging to the floor), hooked post to post. ropeFrom 'left' (default) | 'right'.
+ *            box also 'closing' | 'shut' (and 0 = shut: only false means no box); boxImpact: the snap accent (front).
+ *            A closing lid keeps the tissue and the pair under it.
+ *   POPW.boxSnap(t, {ones}) the soft snap at the cut; t = s since the lid starts to fall -> {lid, state, drawing,
+ *            impact, done}. On ones by default: 5 drawings down, impact, one small bounce, shut. Pass
+ *            {box: r.lid, boxImpact: r.impact}.
+ *   POPW.cardPass(t, {x0, x1, y, dur 2, hold 0.7, tilt 8, angle, arc 24, flutter 1, hz 2.2, seed, ones, flutterOnes})
+ *            where a card is t s after it enters: it slides x0 -> x1 (default -200 -> 2120), slowing mid-frame while
+ *            the line lands, nose up coming in and down going out, fluttering with its airspeed. On twos; ones: true
+ *            = all on 1s; flutterOnes: true = the flutter on 1s. -> {x, y, rot, sx, sy, skew, on, u}.
+ *            The wardrobe's anchors.cards {x, y, w} is the pass line.
+ *   inviteCard {kind: 'birthday' | 'friday' | 'tuesday', pose (a cardPass result)} origin = card centre, read size at
+ *            s = 1. Flat, no brands or names; the only word is TUESDAY in Lato Black (await POPW.loadEp01Fonts()).
+ *            birthday 300x210 tangerine, bunting and cake; friday 280x240 cream, plate and cutlery, the week with F
+ *            ringed; tuesday 240x270 a plain calendar slip, TUESDAY over empty lines.
+ *   lightSwitch {on (true), t (s since the click: 2 drawings of click accent on ones), accent, colour} the close-up
+ *            insert, a 120x190 plate at s = 1. -> {toggle (the pressed half: the fingertip), plate, top}
+ *   shoeBox  lid also 'open' | 'closing' | 'shut'; impact (the snap accent).

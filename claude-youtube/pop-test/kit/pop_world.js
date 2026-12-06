@@ -161,6 +161,33 @@
  *   wineBottle {label, cork}  notebook (open, blank)  mockTicket (illustrative: no names, numbers or codes)
  *   emptySeats (two chairs turned to each other)  hobbySupplies (blank canvas, unused paints, brushes, wool)
  *   invitation {kind:'birthday'|'dinner'|'tuesday'|'wedding', stamp:true|{...}, t}  pictograms only, no words
+ *   PILOT (00:00-00:45), additions:
+ *   museum   pan: the gallery track (px; the camera trucks right by pan, e.g. 0 -> 160 over 17 s; set it every frame).
+ *            The line art runs 600 px past both frame edges, the floor lines keep their vanishing point, the rope and
+ *            the guard's mark move with parallax (x1.43, x1.36); all anchors come back in frame px for that pan.
+ *            dark 0-1: the room going dark, a flat multiply laid by front() (draw the guard before front()). The 00:17
+ *            click = {lights: false, dark: 1} from the click drawing on (spots out, switch down, room dark).
+ *            ropeFrom / ropeEnd and the rope states as the wardrobe.
+ *   wardrobe rope 'post' | 'posts' | 'hooked' | 'both' (= true / 1): the 00:30 build. First post down, both posts, the
+ *            rope on the first post with its free end at ropeEnd (page px {x, y} or POPP [x, y], e.g. the guard's
+ *            handF; none = hanging to the floor), hooked post to post. ropeFrom 'left' (default) | 'right'.
+ *            box also 'closing' | 'shut' (and 0 = shut: only false means no box); boxImpact: the snap accent (front).
+ *            A closing lid keeps the tissue and the pair under it.
+ *   POPW.boxSnap(t, {ones}) the soft snap at the cut; t = s since the lid starts to fall -> {lid, state, drawing,
+ *            impact, done}. On ones by default: 5 drawings down, impact, one small bounce, shut. Pass
+ *            {box: r.lid, boxImpact: r.impact}.
+ *   POPW.cardPass(t, {x0, x1, y, dur 2, hold 0.7, tilt 8, angle, arc 24, flutter 1, hz 2.2, seed, ones, flutterOnes})
+ *            where a card is t s after it enters: it slides x0 -> x1 (default -200 -> 2120), slowing mid-frame while
+ *            the line lands, nose up coming in and down going out, fluttering with its airspeed. On twos; ones: true
+ *            = all on 1s; flutterOnes: true = the flutter on 1s. -> {x, y, rot, sx, sy, skew, on, u}.
+ *            The wardrobe's anchors.cards {x, y, w} is the pass line.
+ *   inviteCard {kind: 'birthday' | 'friday' | 'tuesday', pose (a cardPass result)} origin = card centre, read size at
+ *            s = 1. Flat, no brands or names; the only word is TUESDAY in Lato Black (await POPW.loadEp01Fonts()).
+ *            birthday 300x210 tangerine, bunting and cake; friday 280x240 cream, plate and cutlery, the week with F
+ *            ringed; tuesday 240x270 a plain calendar slip, TUESDAY over empty lines.
+ *   lightSwitch {on (true), t (s since the click: 2 drawings of click accent on ones), accent, colour} the close-up
+ *            insert, a 120x190 plate at s = 1. -> {toggle (the pressed half: the fingertip), plate, top}
+ *   shoeBox  lid also 'open' | 'closing' | 'shut'; impact (the snap accent).
  */
 (function (root) {
   'use strict';
@@ -2046,6 +2073,16 @@
     const lidBehind = th > 1.2;
     const backPart = () => {
       if (open && lidBehind) drawLid();
+      // closing (lid in front): the tissue and the pair stay under the lid; clip them to the box-and-lid wedge
+      const clipIn = open && !lidBehind;
+      if (clipIn) {
+        const pts = [bp(-L, 0, 0), bp(L, 0, 0), bp(L, 0, Dp), bp(-L, 0, Dp), LP(-L, ly0, lz0), LP(L, ly0, lz0), LP(L, ly0, lz1), LP(-L, ly0, lz1)].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const cr = (o2, a, b) => (a[0] - o2[0]) * (b[1] - o2[1]) - (a[1] - o2[1]) * (b[0] - o2[0]), lo = [], hi = [];
+        for (const p2 of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p2) <= 0) lo.pop(); lo.push(p2); }
+        for (const p2 of pts.slice().reverse()) { while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], p2) <= 0) hi.pop(); hi.push(p2); }
+        const hull = lo.slice(0, -1).concat(hi.slice(0, -1));
+        g.save(); g.beginPath(); hull.forEach((p2, i) => i ? g.lineTo(p2[0], p2[1]) : g.moveTo(p2[0], p2[1])); g.closePath(); g.clip();
+      }
       if (open) {
         epPoly(g, topQ, body, false);
         g.save(); g.beginPath(); topQ.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.clip();
@@ -2068,6 +2105,7 @@
         if (typeof o.contents === 'function') o.contents(g); else { g.translate(0, 3); ca = drawPair(g, { pose: 'display', battered: o.contents === 'battered', t: o.t, scuff: o.scuff, scuffFrame: o.scuffFrame }, lw / k); }   // the museum pose, 3 px into the tissue: the 06:47 cut lands on the same pixels
         g.restore();
       }
+      if (clipIn) g.restore();
       return ca;
     };
     const frontPart = () => {
@@ -2075,7 +2113,7 @@
       epPoly(g, front, body);
       if (!open) { epPoly(g, topQ, body); }
       else { g.save(); g.lineWidth = lw * 0.9; g.beginPath(); g.moveTo(...topQ[0]); g.lineTo(...topQ[1]); g.lineTo(...topQ[2]); g.stroke(); g.restore(); }
-      if (o.tissue !== false && open) { // one flap of tissue over the front rim
+      if (o.tissue !== false && open && u >= 0.2) { // one flap of tissue over the front rim (tucked in under a nearly shut lid)
         const a = bp(-L + 18, Hh, 0), b = bp(-L + 62, Hh, 0); g.save(); g.lineWidth = lw * 0.6; g.fillStyle = C.white;
         g.beginPath(); g.moveTo(a[0], a[1] - 5); g.quadraticCurveTo((a[0] + b[0]) / 2, a[1] - 9, b[0], b[1] - 4); g.quadraticCurveTo(b[0] - 4, b[1] + 8, (a[0] + b[0]) / 2 + 4, a[1] + 13); g.quadraticCurveTo(a[0] + 6, a[1] + 9, a[0], a[1] - 5); g.closePath(); g.fill(); g.stroke();
         g.globalAlpha *= 0.4; g.beginPath(); g.moveTo((a[0] + b[0]) / 2 - 6, a[1] - 3); g.quadraticCurveTo((a[0] + b[0]) / 2, a[1] + 4, (a[0] + b[0]) / 2 + 3, a[1] + 10); g.stroke(); g.restore();
@@ -2088,6 +2126,28 @@
     const lf = LP(0, ly1, lz0);
     return { inside: { x: BOX_IN.x, y: BOX_IN.y }, lidFront: { x: lf[0], y: lf[1] }, gripL: { x: -L, y: -Hh / 2 }, gripR: { x: L + Dp * 0.3 * 0.5, y: -Hh / 2 - Dp * 0.34 * 0.5 },
       top: { x: Dp * 0.15, y: -Hh - 2 - Dp * 0.17 }, base: { x: 0, y: 0 }, pair: ca };
+  }
+
+  // lid states for the soft snap at the 00:45 cut: 'open' 1, 'closing' (mid-fall), 'shut' / 'closed' 0, or a number
+  const BOX_LID = { open: 1, closing: 0.42, shut: 0, closed: 0 };
+  const boxLid = v => (typeof v === 'string' && v in BOX_LID) ? BOX_LID[v] : v;
+  // the soft snap: t = s since the lid starts to fall (before 0: open). On ones by default (a sudden move): it falls in
+  // 5 drawings, lands (impact: true, draw the snap accent), gives one small bounce and settles. ones:false = on twos.
+  const SNAP_LID = [1, 0.86, 0.62, 0.34, 0.1, 0, 0.035, 0];
+  function boxSnap(t, o) {
+    o = o || {}; const fps = o.ones === false ? 12 : 24, d = Math.floor((t || 0) * fps + 1e-6);
+    if (t < 0 || d < 0) return { lid: 1, state: 'open', drawing: -1, impact: false, done: false };
+    const lid = d < SNAP_LID.length ? SNAP_LID[d] : 0;
+    return { lid, state: lid >= 1 ? 'open' : lid > 0 ? 'closing' : 'shut', drawing: d, impact: d === 5, done: d >= SNAP_LID.length - 1 };
+  }
+  // the snap accent on the impact drawing: three short strokes off each top front corner (local box px, colour = set ink)
+  function boxImpact(g, colour, lw) {
+    const L = BOX.L / 2, Hh = BOX.Hh, c1 = bp(-L - 2, Hh + 2, -2), c2 = bp(L + 2, Hh + 2, BOX.Dp + 2);   // front-left and back-right top corners
+    g.save(); g.strokeStyle = col(colour, 'white'); g.lineWidth = lw * 1.1; g.lineCap = 'round';
+    for (const [p, sx] of [[c1, -1], [c2, 1]]) for (const a of [-0.45, -0.95, -1.45]) {
+      const ux = Math.cos(a) * sx, uy = Math.sin(a); g.beginPath(); g.moveTo(p[0] + ux * 12, p[1] + uy * 12); g.lineTo(p[0] + ux * 30, p[1] + uy * 30); g.stroke();
+    }
+    g.restore();
   }
 
   // ------------------------------------------------------------------ museum furniture (set line art) and exhibits
@@ -2171,13 +2231,18 @@
     if (o.plaque) { g.save(); g.translate(0, -h * 0.55); pq = plaqueDraw(g, Object.assign({ size: PLAQUE_SET }, o.plaque), lw); g.restore(); }
     return { top: { x: 0, y: -h }, item: { x: 0, y: item }, plaque: { x: 0, y: -h * 0.55 } };
   }
-  function velvetRopeDraw(g, o, lw) {   // two (or more) stanchions and the rope between; rope 0..1 draws it hooking on
+  // two (or more) stanchions and the rope between; rope 0..1 draws it hooking on. Build states (00:30, the guard
+  // installs it): rope 'post' (the first post is down) | 'posts' (both down, no rope) | 'hooked' (rope hooked on the
+  // first post; its free end at `end` {x, y} in local px, e.g. his hand, else hanging down the post to the floor) |
+  // 'both' (= 1: hooked post to post). from 'left' (default) | 'right': the post that goes down first, hooked first.
+  function velvetRopeDraw(g, o, lw) {
     const span = o.span || 340, n = Math.max(2, o.posts || 2), ph = o.postH || 168, sag = o.sag == null ? 30 : o.sag;
     const xs = []; for (let i = 0; i < n; i++) xs.push(i * span / (n - 1));
-    const amt = o.rope == null ? 1 : o.rope === true ? 1 : o.rope === false ? 0 : Math.max(0, Math.min(1, +o.rope));
+    const st = typeof o.rope === 'string' ? o.rope : null, first = o.from === 'right' ? n - 1 : 0;
+    const amt = st ? (st === 'both' ? 1 : 0) : o.rope == null ? 1 : o.rope === true ? 1 : o.rope === false ? 0 : Math.max(0, Math.min(1, +o.rope));
     const post = col(o.postColour, 'butter'), rope = col(o.colour, 'tomato'), ink = C.black;
     g.strokeStyle = ink; g.lineWidth = lw;
-    const posts = () => { for (const x of xs) {
+    const posts = () => { for (let i = 0; i < n; i++) { if (st === 'post' && i !== first) continue; const x = xs[i];
       g.fillStyle = post; g.beginPath(); g.ellipse(x, -5, 26, 7, 0, 0, TAU); g.fill(); g.stroke();
       epPoly(g, [[x - 5, -8], [x + 5, -8], [x + 5, -ph], [x - 5, -ph]], post);
       g.beginPath(); g.arc(x, -ph - 9, 10, 0, TAU); g.fillStyle = post; g.fill(); g.stroke();
@@ -2191,7 +2256,22 @@
       seg(amt); g.save(); g.globalAlpha *= 0.3; g.strokeStyle = C.white; g.lineWidth = 2; g.translate(0, -2); g.stroke(); g.restore();
       g.lineWidth = lw; g.strokeStyle = ink;
     }
-    return { posts: xs.map(x => ({ x, y: 0 })), tops: xs.map(x => ({ x, y: -ph - 9 })), mid: { x: span / 2, y: -ph + 16 + sag } };
+    let free = null;
+    if (st === 'hooked') {   // one end on the first post's hook, the other free: in his hand or hanging to the floor
+      const dir = first === 0 ? 1 : -1, hx = xs[first] + 6 * dir, hy = -ph + 16;
+      const e = o.end ? { x: o.end.x, y: Math.min(o.end.y, -8) } : { x: xs[first] + 30 * dir, y: -8 };
+      const d = Math.hypot(e.x - hx, e.y - hy), cx = o.end ? (hx + e.x) / 2 : hx + 14 * dir, cy = o.end ? Math.min(Math.max(hy, e.y) + Math.max(20, 0.28 * d), -10) : -ph * 0.3;
+      const path = () => { g.beginPath(); g.moveTo(hx, hy); g.quadraticCurveTo(cx, cy, e.x, e.y); };
+      g.lineCap = 'round'; path(); g.lineWidth = 13; g.strokeStyle = ink; g.stroke(); path(); g.lineWidth = 8.6; g.strokeStyle = rope; g.stroke();
+      path(); g.save(); g.globalAlpha *= 0.3; g.strokeStyle = C.white; g.lineWidth = 2; g.translate(0, -2); g.stroke(); g.restore();
+      g.lineWidth = lw; g.strokeStyle = ink; g.fillStyle = post;   // the brass snap clip on the free end
+      g.beginPath(); g.arc(e.x, e.y, 6.5, 0, TAU); g.fill(); g.stroke();
+      g.beginPath(); g.arc(e.x + 5 * dir, e.y - 5, 4.5, Math.PI * 0.9, Math.PI * 2.1); g.stroke();
+      free = { x: e.x, y: e.y };
+    }
+    const res = { posts: xs.map(x => ({ x, y: 0 })), tops: xs.map(x => ({ x, y: -ph - 9 })), mid: { x: span / 2, y: -ph + 16 + sag } };
+    if (free) res.free = free;
+    return res;
   }
   function wineBottleDraw(g, o, lw) {
     const b = col(o.colour, 'black');
@@ -2273,6 +2353,109 @@
     let st = null; if (o.stamp) { g.save(); g.translate(8, 2); st = stampDraw(g, Object.assign({ text: 'NOT TODAY', size: 13, angle: -8, t: o.t }, o.stamp === true ? {} : o.stamp), lw); g.restore(); }
     return { centre: { x: 0, y: 0 }, stamp: { x: 8, y: 2 } };
   }
+  // ------------------------------------------------------------------ PILOT (00:00-00:45) props
+  // the light switch for a close-up insert (00:17). origin = plate centre; s = 1 is a 120 × 190 px plate. on (default
+  // true): the rocker's top half is pressed in; on:false: the bottom half. t = s since the click: 2 drawings of click
+  // accent on ones (accent colour = the wall's line ink, default white). -> {toggle (the pressed half: the fingertip),
+  // plate, top}
+  function lightSwitchDraw(g, o, lw) {
+    const on = o.on !== false, plate = col(o.colour, 'white'), W2 = 60, H2 = 95, rw = 25, rh = 46;
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    g.fillStyle = plate; rr(g, -W2, -H2, 2 * W2, 2 * H2, 12); g.fill(); g.stroke();
+    g.save(); g.globalAlpha *= 0.3; g.lineWidth = lw * 0.6; rr(g, -W2 + 9, -H2 + 9, 2 * W2 - 18, 2 * H2 - 18, 7); g.stroke(); g.restore();
+    for (const y of [-H2 + 21, H2 - 21]) { g.beginPath(); g.arc(0, y, 6, 0, TAU); g.fillStyle = plate; g.fill(); g.stroke(); g.beginPath(); g.moveTo(-3.6, y); g.lineTo(3.6, y); g.stroke(); }
+    g.fillStyle = plate; rr(g, -rw - 7, -rh - 7, 2 * rw + 14, 2 * rh + 14, 7); g.fill(); g.stroke();
+    g.save(); rr(g, -rw - 7, -rh - 7, 2 * rw + 14, 2 * rh + 14, 7); shade(g, 0.1); g.restore();
+    rr(g, -rw, -rh, 2 * rw, 2 * rh, 5); g.fillStyle = plate; g.fill(); g.stroke();
+    g.save(); g.beginPath(); g.rect(-rw - 1, on ? -rh - 1 : 0, 2 * rw + 2, rh + 1); g.clip(); rr(g, -rw, -rh, 2 * rw, 2 * rh, 5); shade(g, 0.24); g.restore();
+    g.beginPath(); g.moveTo(-rw, 0); g.lineTo(rw, 0); g.stroke();
+    g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.9; g.lineWidth = lw * 1.2; const hy = on ? rh * 0.55 : -rh * 0.55; g.beginPath(); g.moveTo(-rw * 0.5, hy); g.lineTo(rw * 0.5, hy); g.stroke(); g.restore();
+    const py = on ? -rh * 0.5 : rh * 0.5;
+    if (o.t != null && o.t >= 0 && Math.floor(o.t * 24 + 1e-6) < 2) {   // click: short strokes off the pressed side
+      g.save(); g.strokeStyle = col(o.accent, 'white'); g.lineWidth = lw * 1.3; g.lineCap = 'round';
+      for (const sx of [-1, 1]) for (const a of [-0.5, 0, 0.5]) { const ux = Math.cos(a) * sx, uy = Math.sin(a) + (on ? -0.35 : 0.35); g.beginPath(); g.moveTo(sx * (W2 + 10) + ux * 2, py + uy * 8); g.lineTo(sx * (W2 + 30) + ux * 6, py + uy * 22); g.stroke(); }
+      g.restore();
+    }
+    return { toggle: { x: 0, y: py }, plate: { x: 0, y: 0 }, top: { x: 0, y: -H2 } };
+  }
+
+  // three invitation cards (00:18-00:45, one on each question). Flat, no brands, no names; the only word is TUESDAY
+  // (Lato Black). origin = card centre; s = 1 reads at 1080p. sx, sy, skew: the flutter (from cardPass).
+  //   birthday  tangerine greeting card: bunting, a two-tier cake, three candles, confetti   (300 × 210)
+  //   friday    cream dinner invitation: forest band, plate and cutlery, a week strip with F ringed   (280 × 240)
+  //   tuesday   a plain calendar slip: perforated top, TUESDAY, empty ruled lines   (240 × 270)
+  const CARD_SIZE = { birthday: [300, 210], friday: [280, 240], tuesday: [240, 270] };
+  function inviteCardDraw(g, o, lw) {
+    const kind = CARD_SIZE[o.kind] ? o.kind : 'birthday', [cw, ch] = CARD_SIZE[kind], w = cw / 2, h = ch / 2, ink = C.black;
+    g.save();
+    if (o.sx != null || o.sy != null) g.scale(o.sx == null ? 1 : o.sx, o.sy == null ? 1 : o.sy);
+    if (o.skew) g.transform(1, o.skew, 0, 1, 0, 0);
+    g.strokeStyle = ink; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    const r = rng(611 + (o.seed || 0) + kind.length);
+    if (kind === 'birthday') {
+      g.fillStyle = col(o.colour, 'tangerine'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
+      // bunting
+      const by = x => -h + 24 + 11 * (1 - (x / (w - 18)) ** 2);
+      g.beginPath(); for (let x = -w + 18; x <= w - 18; x += 4) { const y = by(x); x === -w + 18 ? g.moveTo(x, y) : g.lineTo(x, y); } g.lineWidth = lw * 0.8; g.stroke(); g.lineWidth = lw;
+      const pc = ['cream', 'bottle', 'white', 'sky'];
+      for (let i = 0; i < 7; i++) { const x = -w + 44 + i * (cw - 88) / 6, y = by(x); epPoly(g, [[x - 12, y], [x + 12, y], [x, y + 20]], col(pc[i % pc.length])); }
+      // cake: plate, two tiers with icing, candles and flames
+      g.lineWidth = lw; g.fillStyle = col('white'); g.beginPath(); g.ellipse(0, h - 30, 86, 8, 0, 0, TAU); g.fill(); g.stroke();
+      epPoly(g, [[-66, h - 32], [66, h - 32], [66, h - 76], [-66, h - 76]], col('cream'));
+      epPoly(g, [[-44, h - 76], [44, h - 76], [44, h - 106], [-44, h - 106]], col('white'));
+      const drip = (x0, x1, y) => { g.beginPath(); g.moveTo(x0, y); for (let x = x0; x < x1 - 1; x += 16) { g.quadraticCurveTo(x + 8, y + 13, Math.min(x + 16, x1), y); } g.stroke(); };
+      g.save(); g.lineWidth = lw * 0.8; drip(-66, 66, h - 64); drip(-44, 44, h - 94); g.restore();
+      for (const x of [-22, 0, 22]) { epPoly(g, [[x - 3.5, h - 106], [x + 3.5, h - 106], [x + 3.5, h - 126], [x - 3.5, h - 126]], col('sky')); epShape(g, `M ${x} ${h - 142} Q ${x + 6.5} ${h - 133} ${x} ${h - 129} Q ${x - 6.5} ${h - 133} ${x} ${h - 142} Z`, col('butter')); }
+      // confetti
+      const cc = ['cream', 'white', 'bottle', 'sky'];
+      for (let i = 0; i < 16; i++) { const x = -w + 16 + r() * (cw - 32), y = -h + 64 + r() * (ch - 100); if (Math.abs(x) < 100 && y > -h + 70) continue; g.save(); g.translate(x, y); g.rotate(r() * TAU); g.fillStyle = col(cc[i % cc.length]); g.fillRect(-5, -2, 10, 4); g.restore(); }
+    } else if (kind === 'friday') {
+      g.fillStyle = col(o.colour, 'cream'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
+      g.save(); rr(g, -w, -h, cw, ch, 6); g.clip(); g.fillStyle = col(o.band, 'bottle'); g.fillRect(-w, -h, cw, 34); g.restore();
+      g.beginPath(); g.moveTo(-w, -h + 34); g.lineTo(w, -h + 34); g.stroke(); rr(g, -w, -h, cw, ch, 6); g.stroke();
+      // plate, fork, knife
+      const py = -h + 92;
+      g.fillStyle = col('white'); g.beginPath(); g.arc(0, py, 44, 0, TAU); g.fill(); g.stroke();
+      g.save(); g.globalAlpha *= 0.5; g.lineWidth = lw * 0.7; g.beginPath(); g.arc(0, py, 30, 0, TAU); g.stroke(); g.restore();
+      g.lineWidth = lw * 1.1;
+      g.beginPath(); g.moveTo(-70, py - 38); g.lineTo(-70, py - 14); for (const dx of [-6, 6]) { g.moveTo(-70 + dx, py - 38); g.lineTo(-70 + dx, py - 18); } g.moveTo(-76, py - 18); g.quadraticCurveTo(-70, py - 8, -64, py - 18); g.moveTo(-70, py - 12); g.lineTo(-70, py + 40); g.stroke();
+      g.beginPath(); g.moveTo(70, py + 40); g.lineTo(70, py - 38); g.quadraticCurveTo(79, py - 22, 74, py - 2); g.lineTo(70, py - 2); g.stroke();
+      g.lineWidth = lw;
+      // the week: M T W T F S S, Friday ringed
+      const cw7 = 30, sx0 = -cw7 * 3.5, sy = h - 58;
+      g.save(); g.lineWidth = lw * 0.7; g.globalAlpha *= 0.55; for (let i = 0; i <= 7; i++) { g.beginPath(); g.moveTo(sx0 + i * cw7, sy); g.lineTo(sx0 + i * cw7, sy + 34); g.stroke(); } g.beginPath(); g.moveTo(sx0, sy); g.lineTo(-sx0, sy); g.moveTo(sx0, sy + 34); g.lineTo(-sx0, sy + 34); g.stroke(); g.restore();
+      'MTWTFSS'.split('').forEach((c, i) => sign(g, c, sx0 + (i + 0.5) * cw7, sy + 24, 18, { align: 'center', colour: 'bottle', spacing: 0 }));
+      g.save(); g.strokeStyle = col(o.ring, 'tomato'); g.lineWidth = 3.6; g.beginPath(); g.ellipse(sx0 + 4.5 * cw7, sy + 17, 16, 22, -0.16, -0.4, TAU + 0.15); g.stroke(); g.restore();
+    } else {
+      g.fillStyle = col(o.colour, 'white'); rr(g, -w, -h, cw, ch, 4); g.fill(); g.stroke();
+      g.save(); rr(g, -w, -h, cw, ch, 4); g.clip(); g.beginPath(); g.rect(-w, -h, cw, 30); shade(g, 0.08); g.restore();
+      for (const x of [-56, 56]) { g.beginPath(); g.arc(x, -h + 15, 6.5, 0, TAU); g.fillStyle = col(o.field, 'sky'); g.fill(); g.stroke(); }
+      g.save(); g.lineWidth = lw * 0.8; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(-w + 6, -h + 30); g.lineTo(w - 6, -h + 30); g.stroke(); g.restore();
+      sign(g, 'TUESDAY', 0, -h + 92, 34, { align: 'center', colour: 'bottle', spacing: 34 * 0.08 });
+      g.save(); g.strokeStyle = col('sky'); g.globalAlpha *= 0.55; g.lineWidth = lw * 0.8; for (let i = 0; i < 4; i++) { const y = -h + 136 + i * 30; g.beginPath(); g.moveTo(-w + 28, y); g.lineTo(w - 28, y); g.stroke(); } g.restore();
+    }
+    g.restore();
+    return { centre: { x: 0, y: 0 }, w: cw, h: ch };
+  }
+
+  // the pass-by hook: where a card is at t (s since it enters). It slides x0 -> x1 over dur, slowing through the middle
+  // (hold 0-0.95) while the line lands; it leans into the move (tilt, deg) and flutters with its airspeed (flutter 0-1,
+  // hz). On twos (12 fps) by default; ones: true puts the whole pass on 1s; flutterOnes: true only the flutter.
+  // -> {x, y, rot (rad), sx, sy, skew, on (inside 0..dur), u}. Draw: POPW.inviteCard(g, p.x, p.y, s, {kind, pose: p}).
+  function cardPass(t, o) {
+    o = o || {}; t = t || 0;
+    const fs = o.ones ? 24 : 12, ff = o.ones || o.flutterOnes ? 24 : fs;
+    const ts = Math.floor(t * fs + 1e-6) / fs, tf = Math.floor(t * ff + 1e-6) / ff;
+    const dur = o.dur || 2, x0 = o.x0 == null ? -200 : o.x0, x1 = o.x1 == null ? 2120 : o.x1, y0 = o.y == null ? 500 : o.y;
+    const hold = Math.max(0, Math.min(0.95, o.hold == null ? 0.7 : o.hold)), dir = x1 >= x0 ? 1 : -1;
+    const u = Math.max(0, Math.min(1, ts / dur)), v = 2 * u - 1;
+    const pos = (1 - hold) * v + hold * v * v * v, lean = hold ? v * v : 1;   // 0 mid-frame (slowest), 1 at the edges
+    const fl = (o.flutter == null ? 1 : +o.flutter) * (0.35 + 0.65 * lean), ph = TAU * (o.hz || 2.2) * tf + (o.seed || 0) * 1.7;
+    const deg = (o.angle || 0) + dir * (o.tilt == null ? 8 : o.tilt) * (hold ? v : 0) + fl * 4.5 * Math.sin(ph);   // nose up coming in, down going out
+    return { x: (x0 + x1) / 2 + (x1 - x0) / 2 * pos, y: y0 - (o.arc == null ? 24 : o.arc) * (1 - v * v) + fl * 7 * Math.sin(ph * 0.5 + 0.7),
+      rot: deg * Math.PI / 180, sx: 1 - fl * 0.16 * (0.5 + 0.5 * Math.sin(ph + 1.3)), sy: 1, skew: fl * 0.05 * Math.sin(ph + 2.1), on: t >= 0 && t <= dur, u };
+  }
+
   // rubber stamp, Look's construction (sheet 07, as BDR.stamp): terracotta double rule, Lato Black caps +8%, seeded
   // wear cut out of the ink; with t (s since it lands) it slams in over 3 drawings (135% faint, 92%, 100%) and holds.
   // size = cap px: 56 is the on-screen read size at 1080p. rot (rad) or angle (deg, keep within -10..+6).
@@ -2314,7 +2497,7 @@
     }),
     shoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: o.battered ? 'kicked' : 'display' }, o), lw)),
     batteredShoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: 'kicked' }, o, { battered: true }), lw)),
-    shoeBox: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawShoeBox(g, o, lw)),
+    shoeBox: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => { const a = drawShoeBox(g, typeof o.lid === 'string' ? Object.assign({}, o, { lid: boxLid(o.lid) }) : o, lw); if (o.impact) boxImpact(g, o.impactColour, lw); return a; }),
     vitrine: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => vitrineDraw(g, o, lw)),
     plinth: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => plinthDraw(g, o, lw)),
     pedestal: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => pedestalDraw(g, o, lw)),
@@ -2328,6 +2511,8 @@
     hobbySupplies: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => hobbyDraw(g, o, lw)),
     invitation: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => invitationDraw(g, o, lw)),
     stamp: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => stampDraw(g, o, lw)),
+    lightSwitch: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => lightSwitchDraw(g, o, lw)),
+    inviteCard: (g, x, y, s, o) => { const p = o && o.pose; return prop(g, x, y, s, p ? Object.assign({}, o, { rot: (o.rot || 0) + p.rot, sx: p.sx, sy: p.sy, skew: p.skew }) : o, (g, o, lw) => inviteCardDraw(g, o, lw)); },
   };
   Object.assign(PROPS, EP_PROPS);
 
@@ -2392,23 +2577,44 @@
     if (item === 'notebook') return (g, lw) => notebookDraw(g, { line: 'black', cradleFill: C.white }, lw);
     return null;
   }
+  // pan (the gallery track): the camera trucks right by `pan` px; the wall plane (panels, cases, spots, switch) moves
+  // by -pan, the floor lines keep their vanishing point on screen, and the rope and the guard's mark, nearer the lens,
+  // move by -pan × museumPar(y). The line art runs MUS_EXT px past both frame edges whenever pan is given.
+  const MUS_EXT = 600;
+  const museumPar = (L, y) => { const yv = (1.9 * L.floorY - L.PH) / 0.9; return (y - yv) / (L.floorY - yv); };
+  function museumPanels(L) {   // the layout's panels, plus two more each side for the track: [x0, x1, vein index]
+    const out = L.panels.map(([a, b], i) => [a, b, i]), n = L.panels.length, pitch = n > 1 ? L.panels[1][0] - L.panels[0][0] : 880;
+    for (let j = 1; j <= 2; j++) { const [a, b] = L.panels[0], [c, d] = L.panels[n - 1]; out.unshift([a - pitch * j, b - pitch * j, -j]); out.push([c + pitch * j, d + pitch * j, n - 1 + j]); }
+    return out;
+  }
+  function epShiftX(n, dx) {   // move every {x, y} point in an anchor tree by dx
+    if (n == null || typeof n !== 'object') return n;
+    if (Array.isArray(n)) return n.map(v => epShiftX(v, dx));
+    const out = Object.assign({}, n); if (typeof n.x === 'number' && typeof n.y === 'number') out.x = n.x + dx;
+    for (const k in out) if (out[k] && typeof out[k] === 'object') out[k] = epShiftX(n[k], dx);
+    return out;
+  }
   const museumBack = function (g, o, F, P) {
     const L = museumLayout(o), lw = F.lw, ink = F.ink, ex = L.ex;
+    const track = o.pan != null, pan = track ? (+o.pan || 0) : 0, X0 = track ? -MUS_EXT : 0, X1 = track ? L.PW + MUS_EXT : L.PW;
+    if (pan) g.translate(-pan, 0);
     const wallBot = L.floorY - 28 * ex;
     // cornice + frieze ticks
-    P.line(0, L.cornice, L.PW, L.cornice); P.line(0, L.cornice + 14, L.PW, L.cornice + 14);
-    g.save(); g.globalAlpha *= 0.6; for (let x = 12; x < L.PW; x += 30) P.line(x, L.cornice + 14, x, L.cornice + 26); g.restore();
+    P.line(X0, L.cornice, X1, L.cornice); P.line(X0, L.cornice + 14, X1, L.cornice + 14);
+    g.save(); g.globalAlpha *= 0.6; for (let x = 12 - (track ? 30 * Math.ceil(MUS_EXT / 30) : 0); x < X1; x += 30) P.line(x, L.cornice + 14, x, L.cornice + 26); g.restore();
     // marble panels: an inset line and seeded veining
-    L.panels.forEach(([x0, x1], i) => {
+    (track ? museumPanels(L) : L.panels.map(([a, b], i) => [a, b, i])).forEach(([x0, x1, i]) => {
       P.rect(x0, L.panelTop, x1 - x0, L.panelBot - L.panelTop);
       g.save(); g.globalAlpha *= 0.7; P.rrect(x0 + 20, L.panelTop + 20, x1 - x0 - 40, L.panelBot - L.panelTop - 40, 6); g.restore();
       g.save(); g.globalAlpha *= 0.3; g.lineWidth = lw * 0.6; veins(g, P, x0 + 26, L.panelTop + 26, x1 - 26, L.panelBot - 26, 300 + i * 17 + (o.seed || 0), 3); g.restore();
     });
     if (L.arch) { const a = L.arch; g.beginPath(); g.arc(a.cx, a.y + a.r, a.r, Math.PI, 0); g.stroke(); g.save(); g.globalAlpha *= 0.6; g.beginPath(); g.arc(a.cx, a.y + a.r, a.r - 20, Math.PI, 0); g.stroke(); g.restore(); }
     // skirting + floor
-    P.line(0, wallBot, L.PW, wallBot); P.line(0, L.floorY, L.PW, L.floorY);
+    P.line(X0, wallBot, X1, wallBot); P.line(X0, L.floorY, X1, L.floorY);
     g.save(); g.globalAlpha *= 0.55;
-    const vx = L.PW / 2; for (const fx0 of (o.portrait ? [180, 540, 900] : [192, 576, 960, 1344, 1728])) P.line(fx0, L.floorY, vx + (fx0 - vx) * 1.9, L.floorY + (L.PH - L.floorY));
+    const vx = L.PW / 2 + pan, fxs = o.portrait ? [180, 540, 900] : [192, 576, 960, 1344, 1728];
+    if (track) { const st = fxs[1] - fxs[0]; for (let j = 1; j <= 2; j++) { fxs.unshift(fxs[0] - st); fxs.push(fxs[fxs.length - 1] + st); } }
+    for (const fx0 of fxs) P.line(fx0, L.floorY, vx + (fx0 - vx) * 1.9, L.floorY + (L.PH - L.floorY));
     g.restore();
     // ceiling spots: soft cones onto each case
     const lights = o.lights !== false;
@@ -2432,12 +2638,30 @@
       vAnch.push({ x: v.x, y: L.floorY + a.item.y * ex, item: v.item, top: L.floorY + a.top.y * ex, plaque: { x: v.x, y: L.floorY + a.plaque.y * ex } });
     }
     const sv = vAnch.find(v => v.item === 'shoes');
-    return { floorY: L.floorY, anchors: { vitrines: vAnch, shoeSpot: sv ? { x: sv.x, y: sv.y, scale: ex } : null, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0, scale: ex }, guard: { x: L.guard.x, y: L.guard.y, scale: ex },
-      switch: { x: L.sw.x, y: L.sw.y }, panels: L.panels.map(([a, b]) => ({ x: a, y: L.panelTop, w: b - a, h: L.panelBot - L.panelTop })) }, L };
+    const anchors = { vitrines: vAnch, shoeSpot: sv ? { x: sv.x, y: sv.y, scale: ex } : null, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0, scale: ex }, guard: { x: L.guard.x, y: L.guard.y, scale: ex },
+      switch: { x: L.sw.x, y: L.sw.y }, panels: L.panels.map(([a, b]) => ({ x: a, y: L.panelTop, w: b - a, h: L.panelBot - L.panelTop })) };
+    if (pan) {   // anchors in frame px: wall plane by -pan, the rope and the guard's mark by their parallax
+      const near = { rope: epShiftX(anchors.rope, -pan * museumPar(L, L.rope.y)), guard: epShiftX(anchors.guard, -pan * museumPar(L, L.guard.y)) };
+      return { floorY: L.floorY, anchors: Object.assign(epShiftX(anchors, -pan), near), L, pan };
+    }
+    return { floorY: L.floorY, anchors, L };
   };
+  // the room going dark (00:17): a flat multiply over the frame, in front() so the rope and anyone drawn between
+  // back and front go dark with it. dark 0..1 (1 = lights out); with lights:false the spots are out and the switch is down.
+  const EP_DARK = '#5E6878';
+  function roomDark(g, amt, PW, PH) {
+    const a = Math.max(0, Math.min(1, +amt || 0)); if (!a) return;
+    g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = a; g.fillStyle = EP_DARK; g.fillRect(0, 0, PW, PH); g.restore();
+  }
+  // a page-px point (POPP info.handF) to the rope's local px (rope origin ox, oy in place px, scale e)
+  const ropeLocal = (o, p, ox, oy, e) => { if (!p) return null; const k = o.scale || 1, px = Array.isArray(p) ? p[0] : p.x, py = Array.isArray(p) ? p[1] : p.y; return { x: ((px - (o.x || 0)) / k - ox) / e, y: ((py - (o.y || 0)) / k - oy) / e }; };   // {x, y} or POPP [x, y]
   const museumFront = function (g, o, F, P, A) {
-    if (o.rope === false) return;
-    const L = A.L; g.save(); g.translate(L.rope.x0, L.rope.y); g.scale(L.ex, L.ex); velvetRopeDraw(g, { span: (L.rope.x1 - L.rope.x0) / L.ex, rope: o.rope === true || o.rope == null ? 1 : o.rope }, F.lw / L.ex); g.restore();
+    const L = A.L;
+    if (o.rope !== false) {
+      const ox = L.rope.x0 - (A.pan || 0) * museumPar(L, L.rope.y);
+      g.save(); g.translate(ox, L.rope.y); g.scale(L.ex, L.ex); velvetRopeDraw(g, { span: (L.rope.x1 - L.rope.x0) / L.ex, rope: o.rope === true || o.rope == null ? 1 : o.rope, from: o.ropeFrom, end: ropeLocal(o, o.ropeEnd, ox, L.rope.y, L.ex) }, F.lw / L.ex); g.restore();
+    }
+    if (o.dark) roomDark(g, o.dark, L.PW, L.PH);
   };
 
   // ------------------------------------------------------------------ MUSEUM WING (02:22): the neoclassical wing in 4 stages
@@ -2625,7 +2849,7 @@
     const boxAt = { x: (L.dresser.x0 + L.dresser.x1) / 2 + (EP01.BOX_AT.x - 960), y: L.dresser.top };
     const boxState = o.box == null ? 'open' : o.box;
     let boxA = null;
-    if (boxState) { g.save(); g.translate(boxAt.x, boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; boxA = drawShoeBox(g, { lid: boxState === 'open' ? 1 : boxState === 'closed' ? 0 : boxState, contents: o.contents == null ? 'shoes' : o.contents, part: 'back', t: o.t }, lw); g.restore(); }
+    if (boxState !== false) { g.save(); g.translate(boxAt.x, boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; boxA = drawShoeBox(g, { lid: boxLid(boxState), contents: o.contents == null ? 'shoes' : o.contents, part: 'back', t: o.t }, lw); g.restore(); }
     if (o.battered) { g.save(); g.translate(L.battered.x, L.battered.y); drawPair(g, { pose: 'kicked', battered: true }, lw); g.restore(); }   // 07:05: kicked off; at 00:18 they are on his feet
     const shoeSpot = { x: boxAt.x + BOX_IN.x, y: boxAt.y + BOX_IN.y };
     return { floorY: fl, L, boxAt, boxState, anchors: {
@@ -2636,8 +2860,8 @@
       wardrobe: { x: x0, y: top, w: x1 - x0, h: fl - top }, rail: { x: x0 + 16, y: railY, w: x1 - x0 - 32 }, window: { x: L.window.x0, y: L.window.y0, w: L.window.x1 - L.window.x0, h: L.window.y1 - L.window.y0 } } };
   };
   const wardrobeFront = function (g, o, F, P, A) {
-    if (A.boxState) { g.save(); g.translate(A.boxAt.x, A.boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; drawShoeBox(g, { lid: A.boxState === 'open' ? 1 : A.boxState === 'closed' ? 0 : A.boxState, part: 'front' }, F.lw); g.restore(); }
-    if (o.rope) { const L = A.L; g.save(); g.translate(L.rope.x0, L.rope.y); velvetRopeDraw(g, { span: L.rope.x1 - L.rope.x0, rope: o.rope === true ? 1 : o.rope }, F.lw); g.restore(); }
+    if (A.boxState !== false) { g.save(); g.translate(A.boxAt.x, A.boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; drawShoeBox(g, { lid: boxLid(A.boxState), part: 'front' }, F.lw); if (o.boxImpact) boxImpact(g, F.ink, F.lw); g.restore(); }
+    if (o.rope) { const L = A.L; g.save(); g.translate(L.rope.x0, L.rope.y); velvetRopeDraw(g, { span: L.rope.x1 - L.rope.x0, rope: o.rope === true ? 1 : o.rope, from: o.ropeFrom, end: ropeLocal(o, o.ropeEnd, L.rope.x0, L.rope.y, 1) }, F.lw); g.restore(); }
   };
 
   // ------------------------------------------------------------------ THE FOLD (00:18): panels turn on their centre hinges
@@ -2787,7 +3011,7 @@
     PROPS: Object.keys(PROPS).concat(['bubble']),
   }, places, PROPS);
   POPW.SCRIPT_FONT = `200px "${FONT.script}"`;
-  Object.assign(POPW, { sign, loadEp01Fonts, foldPanels, floorPlan, standIn, frameOn, EP01 });   // Brain Dose Ep01
+  Object.assign(POPW, { sign, loadEp01Fonts, foldPanels, floorPlan, standIn, frameOn, cardPass, boxSnap, EP01 });   // Brain Dose Ep01
   Object.defineProperty(POPW, 'palette', { get: () => paletteName, enumerable: true });
   // fonts start loading as soon as the kit loads; POPW.ready resolves true (or false if they could not load)
   POPW.ready = (typeof document !== 'undefined' && typeof FontFace !== 'undefined')

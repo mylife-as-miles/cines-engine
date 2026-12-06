@@ -779,6 +779,7 @@
       bottom: { type: 'wide', color: '#3d3f45', w: [62, 54, 50], cuff: 0, lines: '#25272b', spotless: 1 },
       socks: { color: '#cfc8bc', h: .16 },   // oatmeal: reads on the slate wardrobe and the forest museum
       shoes: SAM_SHOES.battered, shoeStates: SAM_SHOES,
+      cloth: { hem: 1, sleeve: 1, flap: 1 },   // v2 follow-through gains: vest hem + shirt tails, rolled sleeves, trouser flaps
       acc: {},
       over: { stand: { turn: .25, root: [.03, -.955], lean: 2, arch: -.06, ptilt: 5, tilt: -3, shrug: .15, head: { tilt: 5, dx: .04 },
         lB: { f: [-.22, 0], a: -4 }, lF: { f: [.18, 0], a: 8 }, aF: { h: [.06, .62], s: 'pocket', b: 1, r: 0 }, aB: { h: [-.10, .93], s: 'relax', b: -1, r: 4 } } }
@@ -801,6 +802,7 @@
       bottom: { type: 'wide', color: '#2a2f3a', w: [38, 32, 30], cuff: 0, stripe: '#d8a84e', lines: '#15181f' },
       gloves: '#f6eedc',
       shoes: { type: 'lace', color: INK, sole: INK, shade: '#3a3440', lace: '#4a4450', polish: 1 },
+      cloth: { hem: 1, tails: 1.6, sleeve: .6, flap: .8, hat: 1 },   // v2: coat tails and the kepi lag a drawing behind
       acc: {},
       over: { stand: { turn: .7, root: [0, -.96], lean: -9, arch: .06, ptilt: -4, tilt: -6, head: { tilt: -16, dx: -.02 }, expr: 'deadpan',
         lB: { f: [-.06, 0], a: -10 }, lF: { f: [.08, 0], a: 10 }, aB: { h: [-.24, .70], s: 'fist', b: 1, r: 0, z: 'back' }, aF: { h: [-.18, .72], s: 'fist', b: 1, r: 0, z: 'back' } } }
@@ -925,37 +927,164 @@
   };
   Object.assign(POSES, EP_POSES);
 
+  // ------------------------------------------------------------------ rig v2: the pilot's performances (00:00-00:45)
+  // Keys may use the v2 fields: tst (torso stretch), bend (spine curve, deg), skew (shear, deg), aX.lead / aX.up
+  // (a shoulder that leads / rises alone), aX.st (arm stretch), aX.hk / aX.splay / aX.fl (hand size, finger splay,
+  // finger length), smear {type: 'multi' | 'stretch' | 'brush'}. `ones: n` puts a drawing on 1s (n frames at 24 fps);
+  // `settle: 1` marks the hold. follow: true turns on the cloth follow-through (hem, tails, sleeves, flaps, kepi).
+  const V2 = {};
+  const V2_NAMES = [];
+  const aX = (base, x2) => Object.assign({}, base, x2);
+  // ---- Sam
+  const SAM0 = X(STAND, { turn: .4, root: [0, -.955], lean: 0, ptilt: 4, tilt: -2, head: { tilt: 8, dx: .03 }, expr: 'longing',
+    lB: lg(-.26, 0, -2), lF: lg(.20, 0, 4), aF: am(.06, .93, 'relax', -1, 4), aB: am(-.10, .93, 'relax', -1, 4) });
+  const RCH = { turn: .6, expr: 'longing', aB: am(-.40, .60, 'relax', 1, 44, 'back') };
+  V2.reach_v2 = { loop: false, follow: true, hero: 5, keys: [
+    X(SAM0, { fr: 4 }),                                                                                          // eyes on the shoes
+    X(SAM0, { root: [-.03, -.945], lean: -5, tst: .96, shrug: .15, head: { tilt: 10, dx: .02 }, lB: lg(-.30, 0, -6), lF: lg(.18, 0, 4),
+      aF: am(.02, .90, 'relax', -1, 10), fr: 3 }),                                                                // sinks back: anticipation
+    X(SAM0, { turn: .5, root: [.05, -.955], lean: 8, bend: 4, tst: 1.03, head: { tilt: 14, dx: .05 }, lB: lg(-.32, 0, 10), lF: lg(.26, 0, -2),
+      aF: am(.56, .44, 'open', -1, -12, 'front', { lead: .3, up: .15 }), aB: am(-.20, .84, 'relax', 1, 20), fr: 2 }),     // the shoulder goes first
+    X(SAM0, X(RCH, { root: [.10, -.96], lean: 15, bend: 9, tst: 1.09, head: { tilt: 18, dx: .07 }, lB: lg(-.40, -.03, 30), lF: lg(.32, 0, -6),
+      aF: am(.90, .20, 'open', -1, -8, 'front', { lead: .55, up: .3, st: .14, hk: 1.15, splay: 1.35, fl: 1.12 }), fr: 2 })),
+    X(SAM0, X(RCH, { root: [.13, -.97], lean: 19, bend: 13, tst: 1.14, head: { tilt: 20, dx: .08 }, lB: lg(-.46, -.07, 50), lF: lg(.34, 0, -6),
+      aF: am(1.0, .14, 'open', -1, -6, 'front', { lead: .7, up: .4, st: .22, hk: 1.3, splay: 1.7, fl: 1.25 }), aB: am(-.46, .54, 'open', 1, 52, 'back'), fr: 1 })),   // extreme
+    X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 19, dx: .08 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
+      aF: am(.97, .16, 'open', -1, -6, 'front', { lead: .62, up: .35, st: .18, hk: 1.25, splay: 1.5, fl: 1.2 }), fr: 6, settle: 1 })),   // a hand short: hold
+    X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 20, dx: .08 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
+      aF: am(.96, .17, 'palm', -1, -2, 'front', { lead: .6, up: .33, st: .17, hk: 1.22, splay: 1.25, fl: 1.12 }), fr: 6, settle: 1 }))] };   // the fingers hover
+  // the snap retreat, on 1s: two smear drawings (multiples, then a brush trail) carry the arm back along its arc to the
+  // hip; the body recoils past rest, overshoots forward, settles guilty. Pure recoil: nothing comes up to the chin.
+  V2.retreat_v2 = { loop: false, follow: true, after: 'reach_v2', hero: 2, keys: [
+    X(SAM0, { turn: .5, skew: -10, root: [.03, -.955], lean: -4, bend: -6, tst: .95, head: { tilt: 6, dx: -.04 }, expr: 'guilty', lB: lg(-.36, 0, -4), lF: lg(.24, -.03, 10),
+      aF: am(.30, .84, 'open', -1, 6, 'front', { splay: 1.3 }), aB: am(-.30, .80, 'relax', 1, 30, 'back'),
+      smear: [{ limb: 'aF', from: [.97, .16], via: [.80, .64], type: 'multi', n: 2 }], ones: 1 }),
+    X(SAM0, { turn: .45, skew: -5, root: [-.04, -.95], lean: -10, bend: -8, tst: .97, head: { tilt: 10, dx: -.05 }, expr: 'guilty', lB: lg(-.40, 0, -6), lF: lg(.12, -.02, 8),
+      aF: am(.06, .92, 'fist', 1, 14), aB: am(-.24, .84, 'relax', 1, 20, 'back'), smear: [{ limb: 'aF', from: [.84, .52], via: [.56, .90], type: 'brush', n: 7 }], ones: 1 }),
+    X(SAM0, { turn: .4, skew: -2, root: [-.07, -.95], lean: -12, bend: -8, shrug: .12, head: { tilt: 13, dx: -.06 }, expr: 'guilty', lB: lg(-.42, 0, -6), lF: lg(.04, 0, 4),
+      aF: am(-.04, .93, 'fist', 1, 10, 'front', { up: -.1 }), aB: am(-.18, .88, 'relax', -1, 10, 'back'), ones: 2 }),   // recoil, past rest
+    X(SAM0, { turn: .38, root: [-.05, -.955], lean: -2, bend: 2, shrug: .08, head: { tilt: 16, dx: -.03 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(.00, 0, 4),
+      aF: am(.04, .93, 'relax', -1, 6), aB: am(-.12, .92, 'relax', -1, 6), ones: 2 }),                                  // overshoot forward
+    X(SAM0, { turn: .35, root: [-.06, -.955], lean: -5, bend: -2, shrug: .12, head: { tilt: 15, dx: -.03 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4),
+      aF: am(.05, .93, 'relax', -1, 4), aB: am(-.10, .93, 'relax', -1, 4), fr: 2 }),
+    X(SAM0, { turn: .35, root: [-.06, -.955], lean: -4, bend: -2, shrug: .1, head: { tilt: 17, dx: -.04 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4),
+      aF: am(.05, .93, 'relax', -1, 6), aB: am(-.10, .93, 'relax', -1, 4), fr: 8, settle: 1 })] };
+  // the battered pair goes on: unhappy but resigned. A sigh, the weight shifts onto one foot, two tugs at the heel
+  // with a wobble between, a stomp, the weight drops back. (Shoes on feet: opts.shoes 'battered'.)
+  const SHO = { turn: .7, expr: 'meh', head: { tilt: 24 }, aB: am(-.36, .60, 'open', 1, 30, 'back') };
+  V2.shoe_on_v2 = { loop: false, follow: true, after: 'retreat_v2', hero: 2, keys: [
+    X(SAM0, { turn: .5, root: [0, -.95], lean: 4, shrug: -.25, head: { tilt: 26, dx: .04 }, expr: 'meh', lB: lg(-.22, 0, -2), lF: lg(.18, 0, 4),
+      aF: am(.04, .93, 'relax', -1, 4), aB: am(-.08, .93, 'relax', -1, 4), fr: 4 }),                                  // the sigh: shoulders drop
+    X(SAM0, X(SHO, { root: [.03, -.955], ptilt: 8, lean: 22, bend: 8, lF: lg(.04, 0, 0), lB: lg(.12, -.20, -10, 1, { k: [.28, -.46] }),
+      aF: { ft: 'B', fo: [-.30, -.24], s: 'open', b: 1, r: -60, z: 'front' }, fr: 3 })),                               // weight onto one foot
+    X(SAM0, X(SHO, { root: [.03, -.955], ptilt: 8, lean: 32, bend: 10, tst: .95, head: { tilt: 22 }, lF: lg(.04, 0, 0), lB: lg(.16, -.30, -8, 1, { k: [.30, -.56] }),
+      aF: { ft: 'B', fo: [-.34, -.12], s: 'grip', b: 1, r: -70, z: 'front' }, aB: am(-.50, .34, 'open', 1, 40, 'back'), fr: 2 })),   // tug
+    X(SAM0, X(SHO, { root: [-.01, -.955], ptilt: 4, lean: 27, bend: 6, skew: -3, head: { tilt: 18 }, lF: lg(.02, 0, -6), lB: lg(.12, -.27, -4, 1, { k: [.27, -.54] }),
+      aF: { ft: 'B', fo: [-.32, -.14], s: 'grip', b: 1, r: -70, z: 'front' }, aB: am(-.56, .12, 'open', 1, 60, 'back', { up: .3 }), fr: 2 })),   // wobble
+    X(SAM0, X(SHO, { root: [.03, -.95], ptilt: 8, lean: 34, bend: 10, tst: .93, head: { tilt: 22 }, lF: lg(.04, 0, 0), lB: lg(.16, -.28, -8, 1, { k: [.30, -.54] }),
+      aF: { ft: 'B', fo: [-.30, -.02], s: 'grip', b: 1, r: -80, z: 'front' }, aB: am(-.48, .38, 'open', 1, 40, 'back'), ones: 2 })),   // heel in
+    X(SAM0, { turn: .55, root: [.0, -.95], sq: [1.04, .96], lean: 10, bend: 2, shrug: -.1, head: { tilt: 22, dx: .03 }, expr: 'meh', lB: lg(-.18, 0, 0), lF: lg(.20, 0, 4),
+      aF: am(.10, .84, 'relax', -1, 10), aB: am(-.14, .88, 'relax', -1, 10), fr: 2 }),                                 // stomp
+    X(SAM0, { turn: .45, root: [-.02, -.955], ptilt: -5, tilt: 3, lean: 2, shrug: -.3, head: { tilt: 22, dx: .03 }, expr: 'meh', lB: lg(-.24, 0, -2), lF: lg(.20, -.01, 8),
+      aF: am(.06, .93, 'relax', -1, 6), aB: am(-.10, .93, 'relax', -1, 4), fr: 8, settle: 1 })] };                // resigned
+  // hesitation: weight shifts side to side, the shoulders uneven (a loop on 2s)
+  V2.hesitate_v2 = { loop: true, follow: true, keys: [
+    X(SAM0, { turn: .35, root: [-.02, -.955], ptilt: -6, tilt: 4, lean: -3, bend: -2, head: { tilt: 8, dx: .02 }, lB: lg(-.24, 0, -4), lF: lg(.20, -.01, 8),
+      aF: am(.10, .90, 'relax', -1, 6), aB: am(-.10, .92, 'relax', -1, 4, 'front', { up: .15 }), fr: 3 }),
+    X(SAM0, { turn: .38, root: [.01, -.95], ptilt: 0, tilt: 0, lean: 1, head: { tilt: 10, dx: .03 }, aF: am(.10, .90, 'relax', -1, 6), fr: 2 }),
+    X(SAM0, { turn: .42, root: [.04, -.955], ptilt: 7, tilt: -4, lean: 4, bend: 3, head: { tilt: 12, dx: .05 }, lB: lg(-.28, -.01, 8), lF: lg(.18, 0, -2),
+      aF: am(.12, .88, 'relax', -1, 6, 'front', { up: .15 }), fr: 3 }),
+    X(SAM0, { turn: .38, root: [.01, -.95], ptilt: 0, tilt: 0, lean: 1, head: { tilt: 10, dx: .03 }, fr: 2 })] };
+  // ---- the guard
+  const HATU = (r, up) => Object.assign(HAT(r), { up: up == null ? .4 : up });
+  V2.hat_fix_v2 = { loop: false, follow: true, hero: 6, keys: [
+    X(GD, { hatTilt: 9, expr: 'deadpan', fr: 4 }),                                                                 // crooked
+    X(GD, { hatTilt: 9, expr: 'fussy', head: { tilt: -10 }, aF: HATU(-10, .45), ones: 2 }),                       // snaps up
+    X(GD, { hatTilt: -5, expr: 'fussy', head: { tilt: -3 }, tst: 1.03, aF: HATU(-2, .5), ones: 2 }),               // tug 1, past straight
+    X(GD, { hatTilt: 3, expr: 'fussy', head: { tilt: -12 }, aF: HATU(4, .38), fr: 2 }),                            // it rocks back
+    X(GD, { hatTilt: -2, expr: 'fussy', head: { tilt: -5 }, tst: 1.02, aF: HATU(0, .48), ones: 2 }),                // tug 2
+    X(GD, { hatTilt: 0, expr: 'proud', head: { tilt: -17 }, aF: am(-.04, .70, 'fist', 1, 10, 'back'), fr: 2 }),   // lets go: the kepi lags
+    X(GD, { hatTilt: 0, expr: 'proud', bend: -4, head: { tilt: -20 }, fr: 8, settle: 1 })] };
+  V2.heel_clicks_v2 = { loop: false, follow: true, hero: 2, keys: [
+    X(GD, { expr: 'deadpan', fr: 2 }),
+    X(GD, { root: [0, -.92], tst: .93, expr: 'proud', ones: 2 }),                                                  // dip
+    X(GD, { root: [0, -.98], air: .07, tst: 1.05, head: { tilt: -18 }, lB: lg(0, -.08, -22, 1), lF: lg(.02, -.08, 22, 1), expr: 'proud', ones: 2 }),   // click
+    X(GD, { root: [0, -.93], tst: .94, sq: [1.04, .96], expr: 'proud', ones: 2 }),                                 // land
+    X(GD, { root: [0, -.93], tst: .95, expr: 'proud', ones: 2 }),
+    X(GD, { root: [0, -.98], air: .06, tst: 1.04, head: { tilt: -18 }, lB: lg(0, -.07, -20, 1), lF: lg(.02, -.07, 20, 1), expr: 'proud', ones: 2 }),
+    X(GD, { root: [0, -.93], tst: .95, sq: [1.03, .97], expr: 'proud', ones: 2 }),
+    X(GD, { expr: 'proud', head: { tilt: -18 }, fr: 8, settle: 1 })] };
+  // the velvet rope: the hook goes up onto a post that is a little too tall for him (the scene draws rope and post at
+  // info.handF); anticipation, a long stretch on tiptoe, a strain, the click, back on his heels, proud
+  V2.rope_v2 = { loop: false, follow: true, hero: 3, keys: [
+    X(GD, { expr: 'fussy', head: { tilt: -10 }, aF: am(.30, .40, 'grip', -1, -40, 'back'), fr: 4 }),
+    X(GD, { root: [-.02, -.93], tst: .94, lean: -12, head: { tilt: -6 }, expr: 'fussy', aF: am(.10, .46, 'grip', -1, -30, 'back'), fr: 2 }),
+    X(GD, { root: [.03, -.97], lean: 14, bend: 6, tst: 1.06, head: { tilt: -24 }, expr: 'fussy', lB: lg(-.12, -.03, 24),
+      aF: am(.80, -.12, 'grip', -1, -60, 'back', { lead: .45, up: .4, st: .1 }), ones: 2 }),
+    X(GD, { root: [.05, -1.0], lean: 20, bend: 12, tst: 1.16, head: { tilt: -30 }, expr: 'fussy', lB: lg(-.22, -.09, 40), lF: lg(.10, -.05, 40),
+      aF: am(.98, -.34, 'grip', -1, -70, 'back', { lead: .7, up: .55, st: .24 }), fr: 3 }),                     // the stretch
+    X(GD, { root: [.055, -1.005], lean: 21, bend: 13, tst: 1.17, head: { tilt: -32 }, expr: 'fussy', lB: lg(-.24, -.10, 44), lF: lg(.10, -.06, 44),
+      aF: am(1.0, -.36, 'grip', -1, -72, 'back', { lead: .72, up: .58, st: .25 }), fr: 2 }),                     // strain
+    X(GD, { root: [.03, -.95], lean: 4, tst: .95, head: { tilt: -16 }, expr: 'proud', lB: lg(-.08, 0, -4), lF: lg(.10, 0, 6),
+      aF: am(.62, -.10, 'open', -1, -60, 'back', { lead: .2 }), ones: 2 }),                                       // click: back on his heels
+    X(GD, { root: [-.03, -.96], lean: -10, head: { tilt: -20 }, expr: 'proud', fr: 3 }),
+    X(GD, { root: [-.03, -.96], lean: -9, bend: -4, head: { tilt: -21 }, expr: 'proud', fr: 8, settle: 1 })] };
+  // "promoted": a proud heel click, bigger: dip, launch with the chest out, the click at the top, land, overshoot, hold
+  V2.promoted_v2 = { loop: false, follow: true, hero: 3, keys: [
+    X(GD, { expr: 'deadpan', fr: 2 }),
+    X(GD, { root: [0, -.90], tst: .9, bend: 4, head: { tilt: -6 }, expr: 'proud', ones: 2 }),
+    X(GD, { root: [0, -.99], air: .10, tst: 1.12, bend: -7, head: { tilt: -20 }, lB: lg(0, -.10, -26, 1), lF: lg(.02, -.10, 26, 1), expr: 'proud', ones: 2 }),
+    X(GD, { root: [0, -.99], air: .16, tst: 1.08, bend: -8, head: { tilt: -20 }, lB: lg(.01, -.16, -32, 1), lF: lg(.02, -.16, 32, 1), expr: 'proud', ones: 2 }),
+    X(GD, { root: [0, -.92], sq: [1.08, .92], tst: .92, bend: -2, head: { tilt: -12 }, expr: 'proud', ones: 2 }),
+    X(GD, { tst: 1.05, bend: -6, head: { tilt: -20 }, expr: 'proud', fr: 1 }),
+    X(GD, { bend: -5, head: { tilt: -19 }, expr: 'proud', fr: 10, settle: 1 })] };
+  Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
+
   // ------------------------------------------------------------------ skeleton
   const FORK = { back: .35, len: 1.18, tip: 1.5 };            // fork geometry in hand sizes from the wrist
   function skeleton(ch, p, env) {
     env = env || {};
-    const L = ch.leg, A = ch.arm, T = ch.torso * (p.tsy || 1);
+    const L = ch.leg, A = ch.arm, S_A = A, T = ch.torso * (p.tsy || 1);
     const turn = p.turn == null ? .2 : p.turn;
     const rn = p.root || [0, -.97];
     const root = p.seat && env.seatH != null ? [rn[0] * L, -env.seatH - ch.legW.thigh * .5 + (rn[1] || 0) * L] : [rn[0] * L, rn[1] * L - ch.ankle];
     const lean = (p.lean || 0) * D2R;
     const up = [Math.sin(lean), -Math.cos(lean)], fw = [Math.cos(lean), Math.sin(lean)];
-    const chest = add(root, mul(up, T));
+    // v2 bend (deg): the spine CURVES (pelvis at lean, chest at lean + bend) instead of only rotating
+    const bend = p.bend ? p.bend * D2R : 0, lt = lean + bend;
+    const upT = bend ? [Math.sin(lt), -Math.cos(lt)] : up, fwT = bend ? [Math.cos(lt), Math.sin(lt)] : fw;
+    const chest = bend ? add(add(root, mul(up, T * .5)), mul(upT, T * .5)) : add(root, mul(up, T));
     const mid = add(lerp2(root, chest, .5), mul(fw, (p.arch || 0) * T));
-    const ctl = sub(mul(mid, 2), mul(add(root, chest), .5));
+    const ctl = bend ? add(add(root, mul(up, T * .5)), mul(fw, 2 * (p.arch || 0) * T)) : sub(mul(mid, 2), mul(add(root, chest), .5));
     const t0 = norm(sub(ctl, root)), t1 = norm(sub(chest, ctl));
     const spine = s => s < 0 ? add(root, mul(t0, s * T)) : s > 1 ? add(chest, mul(t1, (s - 1) * T)) : quad(root, ctl, chest, s);
     const stan = s => s <= 0 ? t0 : s >= 1 ? t1 : norm(sub(quad(root, ctl, chest, Math.min(1, s + .02)), quad(root, ctl, chest, Math.max(0, s - .02))));
     const sn = s => { const t = stan(s); return [-t[1], t[0]]; };
     const shr = (p.shrug || 0) * .17 * T;
-    const sa = rot(fw, (p.tilt || 0) * D2R), pa = rot(fw, (p.ptilt || 0) * D2R);
+    const sa = rot(fwT, (p.tilt || 0) * D2R), pa = rot(fw, (p.ptilt || 0) * D2R);
     const sk = ch.shW * (1 - .78 * turn), hk = ch.hipW * (1 - .7 * turn);
-    const shC = add(spine(.92), mul(up, shr));
-    const shB = sub(shC, mul(sa, sk)), shF = add(shC, mul(sa, sk * .92));
+    const shC = add(spine(.92), mul(upT, shr));
+    let shB = sub(shC, mul(sa, sk)), shF = add(shC, mul(sa, sk * .92));
+    // v2 shoulders: aX.up raises (+) or drops (-) that shoulder alone (in shrug units); aX.lead pushes it toward the
+    // hand (in shoulder half-widths), so the shoulder leads a reach. The torso draws a shoulder mass to follow it.
+    const shoulder = (shp, q) => {
+      if (!q || (!q.lead && !q.up)) return shp;
+      let s2 = shp;
+      if (q.up) s2 = add(s2, mul(upT, q.up * .17 * T));
+      if (q.lead && q.h) s2 = add(s2, mul(norm(q.h), q.lead * ch.shW));
+      return s2;
+    };
+    const shB0 = shB, shF0 = shF;
+    shB = shoulder(shB, p.aB); shF = shoulder(shF, p.aF);
     const hipB = sub(root, mul(pa, hk)), hipF = add(root, mul(pa, hk * .95));
     const hd = p.head || {};
-    const neckBase = add(spine(.98), mul(up, shr * .3));
+    const neckBase = add(spine(.98), mul(upT, shr * .3));
     const hT = (hd.tilt || 0) * D2R;
-    const nAng = lean + hT * .45;
+    const nAng = lt + hT * .45;
     const nDir = [Math.sin(nAng), -Math.cos(nAng)];
     const neckLen = ch.neck * (hd.nl == null ? 1 : hd.nl) * (1 - clamp(p.shrug || 0, 0, 1) * .5);
     const headBase = add(add(neckBase, mul(nDir, neckLen)), [(hd.dx || 0) * ch.head, (hd.dy || 0) * ch.head]);
-    const headAng = lean + hT;
+    const headAng = lt + hT;
     const hp = (x, y) => add(headBase, rot([x * ch.head, y * ch.head], headAng));   // a point on the (profile) head
     const leg = (q, hip) => {
       q = q || {}; const f = q.f || [0, 0];
@@ -975,6 +1104,8 @@
     const tbl = v => [env.tableX + v[0] * A * kD, -env.tableH + v[1] * A];
     const arm = (q, sh, side) => {
       q = q || {};
+      // v2 aX.st: the arm stretches (0.15-0.25 = a reach that grows 15-25%): bones and the hand target both lengthen
+      const A = q.st ? S_A * (1 + q.st) : S_A;
       const H = ch.hand, fk = q.s === 'fork' || q.s === 'forkP';
       const fa = (q.fa == null ? 70 : q.fa) * D2R, fdir = [Math.cos(fa), Math.sin(fa)];
       const reach = env['reach' + side];
@@ -996,8 +1127,10 @@
       return { sh, el, wr, q, fdir };
     };
     const LB = leg(p.lB, hipB), LF = leg(p.lF || { f: [.1, 0] }, hipF), LG = { B: LB, F: LF };
-    return { L, A, T, turn, lean, up, fw, root, chest, spine, sn, shB, shF, hipB, hipF, neckBase, headBase, headAng, hp,
+    const out = { L, A, T, turn, lean, up, fw, root, chest, spine, sn, shB, shF, hipB, hipF, neckBase, headBase, headAng, hp,
       lB: LB, lF: LF, aB: arm(p.aB, shB, 'B'), aF: arm(p.aF, shF, 'F'), p, env };
+    if (shB !== shB0 || shF !== shF0) out.sh0 = { B: shB0, F: shF0 };   // v2: where the shoulders sit before lead/up
+    return out;
   }
 
   // ------------------------------------------------------------------ width profiles
@@ -1078,6 +1211,15 @@
       for (let i = 0; i < G.sep; i++) { const y = (.12 - i * .085) * H; P.line(curve([[.60 * H, y - .01 * H], [.50 * H, y + .005 * H]]), .85); }
       const th = fingerChain([.14 * H, -.15 * H], G.t, r * 1.12, H);
       P.shape(th.caps, skinCol, 1);
+      g.restore(); return;
+    }
+    if (opt.splay || opt.fl) {
+      // v2: fingers extend (fl) and splay (splay) past the model, for a longing reach or a startled hand
+      const sp = opt.splay || 1, fl = opt.fl || 1;
+      G.f.forEach((segs, i) => { const fc = fingerChain([FB[i][0] * H * pk, FB[i][1] * H * (1 + (sp - 1) * .35)], segs.map(q => [q[0] * sp, q[1] * fl]), r, H); fingers.push(...fc.caps); });
+      const th2 = fingerChain([.1 * H, -.15 * H], G.t.map(q => [q[0] * (1 + (sp - 1) * .35), q[1] * (1 + (fl - 1) * .6)]), r * 1.1, H);
+      if (G.tu) P.shape([palm].concat(th2.caps, fingers), skinCol, 1);
+      else { P.shape([palm].concat(fingers), skinCol, 1); P.shape(th2.caps, skinCol, 1); }
       g.restore(); return;
     }
     G.f.forEach((segs, i) => { const fc = fingerChain([FB[i][0] * H * pk, FB[i][1] * H], segs, r, H); fingers.push(...fc.caps); });
@@ -1328,7 +1470,7 @@
         P.shape([circ(-.12 * h, -1.22 * h, .17 * h)], hat.pom || '#fff', .5);
         P.line(curve(H([[-.20, -1.24], [-.12, -1.18], [-.04, -1.25]])), .7);
         g.restore();
-      } else if (hat.type === 'kepi') drawKepi(P, g, hat, h, 'profile', hatTiltOf(S, o, hat));
+      } else if (hat.type === 'kepi') drawKepi(P, g, hat, h, 'profile', hatTiltOf(S, o, hat), undefined, hatLiftOf(S));
     }
     if (acc.cap) {
       P.set('hat');
@@ -1419,7 +1561,7 @@
         for (let i = 0; i < 7; i++) { const x = -.42 + i * .14; P.line(seg([x * fw * h, -.53 * h], [x * fw * h, -.67 * h]), .7); }
         P.shape([circ(0, -1.24 * h, .17 * h)], hat.pom || '#fff', .5);
         g.restore();
-      } else if (hat.type === 'kepi') drawKepi(P, g, hat, h, 'front', hatTiltOf(S, o, hat), fw);
+      } else if (hat.type === 'kepi') drawKepi(P, g, hat, h, 'front', hatTiltOf(S, o, hat), fw, hatLiftOf(S));
     }
     g.restore();
     if (smear) {
@@ -1495,10 +1637,10 @@
   }
   // ---- the guard's kepi: a tall tapered crown, ink band, small visor, an ochre braid and button.
   //      tilt (deg) turns it about the top of the head: 0 straight, ~6 slightly crooked.
-  function drawKepi(P, g, hat, h, view, tilt, fw) {
+  function drawKepi(P, g, hat, h, view, tilt, fw, lift) {
     fw = fw || 1;
     const H = pts => pts.map(q => [q[0] * fw * h, q[1] * h, q[2]]), band = hat.band || INK, braid = hat.braid || '#D8A84E';
-    g.save(); g.translate(0, -.80 * h); g.rotate((tilt || 0) * D2R); g.translate(0, .80 * h);
+    g.save(); if (lift) g.translate(0, -lift); g.translate(0, -.80 * h); g.rotate((tilt || 0) * D2R); g.translate(0, .80 * h);
     if (view === 'profile') {
       P.shape([blob(H([[-.47, -.72, 1], [-.43, -1.42], [-.36, -1.55], [.22, -1.49], [.31, -1.41], [.41, -.72, 1]]))], hat.color, 0);
       P.line(curve(H([[-.38, -1.50], [-.06, -1.50], [.26, -1.45]])), .8);
@@ -1520,7 +1662,8 @@
     }
     g.restore();
   }
-  function hatTiltOf(S, o, hat) { return o.hatTilt != null ? o.hatTilt : S.p.hatTilt != null ? S.p.hatTilt : (hat.tilt || 0); }
+  function hatTiltOf(S, o, hat) { const b = o.hatTilt != null ? o.hatTilt : S.p.hatTilt != null ? S.p.hatTilt : (hat.tilt || 0); return S.fol && S.fol.hat ? b + S.fol.hat : b; }
+  const hatLiftOf = S => (S.fol && S.fol.hatLift) || 0;   // v2: the kepi lags up off the head for a drawing
   // ---- the head from behind (opts.view 'back')
   function drawHeadBack(P, g, ch, S, expr, o) {
     const h = ch.head, f = ch.face || {}, hair = ch.hair || {}, hat = ch.hat, fw = f.fw || 1;
@@ -1537,7 +1680,7 @@
     if (hair.type === 'side') hairSide(P, h, 'back', hair.color || INK, fw);
     else if (hair.type === 'trim') hairTrim(P, h, 'back', hair.color || INK, fw);
     else if (hair.type && hair.type !== 'bald' && hair.type !== 'none') P.ink(blob(H([[-.44, -.28], [-.47, -.72], [-.30, -1.0], [0, -1.08], [.30, -1.0], [.47, -.72], [.44, -.28], [0, -.14]])), hair.color === '#ffffff' ? hair.color : undefined);
-    if (hat && hat.type === 'kepi') { P.set('hat'); drawKepi(P, g, hat, h, 'back', -hatTiltOf(S, o, hat), fw); }
+    if (hat && hat.type === 'kepi') { P.set('hat'); drawKepi(P, g, hat, h, 'back', -hatTiltOf(S, o, hat), fw, hatLiftOf(S)); }
     g.restore();
   }
   // ---- Ep01 shoes. type 'lace': a plain low lace-up, no logo. Fields: color ('shoe' = the reserved yellow),
@@ -1681,11 +1824,76 @@
     const s = new Set(); (Array.isArray(a) ? a : String(a).split(/[ ,]+/)).forEach(k => (AL[k] || [k]).forEach(x => s.add(x)));
     return s;
   }
+  // ---- v2 timing: an exposure sheet at 24 fps. A key with `ones: n` is a drawing on 1s, shown n frames (default 1);
+  //      every other key is on 2s and shows 2 x fr frames (fr = 12 fps drawings, as before).
+  function hasOnes(def) { if (def._ones == null) def._ones = def.keys.some(k => k.ones); return def._ones; }
+  function exposureOf(def) {
+    return def.keys.map((k, i) => ({ drawing: i, frames: k.ones ? (k.ones === true ? 1 : k.ones) : (k.fr || def.hold || 1) * 2, ones: !!k.ones, hold: !!k.settle }));
+  }
+  function drawingAt(def, t, offset) {
+    const ex = exposureOf(def), tot = ex.reduce((a, e) => a + e.frames, 0);
+    const f0 = Math.floor(t * 24 + 1e-6) + (offset || 0) * 2;
+    let f = def.loop === false ? clamp(f0, 0, tot - 1) : ((f0 % tot) + tot) % tot, i = 0;
+    while (i < ex.length - 1 && f >= ex[i].frames) { f -= ex[i].frames; i++; }
+    return { drawing: i, ones: ex[i].ones, frame: f, frames: ex[i].frames, done: def.loop === false && f0 >= tot - 1, total: tot };
+  }
+  // ---- v2 torso stretch: longer and thinner (k > 1) or shorter and wider (k < 1), volume roughly kept
+  function stretchCh(ch, k) {
+    const w = 1 / Math.sqrt(k), b = ch.body, nb = {};
+    for (const key in b) nb[key] = typeof b[key] === 'number' ? b[key] * w : b[key];
+    return Object.assign({}, ch, { body: nb, shW: ch.shW * w, hipW: ch.hipW * w });
+  }
+  // ---- v2 follow-through. On poses with `follow: true` (or opts.follow), a character with a `cloth` spec gets
+  //      overlapping action computed from the two drawings before this one in the pose: cloth lags behind the move
+  //      (-k1 x the last step), then overshoots one drawing after it stops (+k2 x the step before), then settles.
+  //      Hem / coat tails follow the pelvis, sleeves the wrists, trouser flaps the ankles, the kepi the head.
+  function followOf(def, pk, ch0, pn, o, p, S, env) {
+    const on = o.follow != null ? !!o.follow : !!def.follow;
+    if (!on || !ch0.cloth || !def.keys || def.keys.length < 2 || p.settle) return null;   // a settle drawing has come to rest
+    const n = def.keys.length, i = pk.i, cl = ch0.cloth;
+    // the drawing k before this one: wraps on a loop; before drawing 0 of a one-shot, the end of def.after (the
+    // pose that plays first, e.g. retreat_v2 after reach_v2), else drawing 0 itself
+    const back = k => {
+      const j = i - k;
+      if (def.loop !== false) return { d: def, j: ((j % n) + n) % n, pn };
+      if (j >= 0) return { d: def, j, pn };
+      const d2 = def.after && POSES[def.after];
+      return d2 ? { d: d2, j: Math.max(0, d2.keys.length + j), pn: def.after } : { d: def, j: 0, pn };
+    };
+    const res = r => { let q = ch0.over && ch0.over[r.pn] ? merge(r.d.keys[r.j], ch0.over[r.pn]) : r.d.keys[r.j]; if (o.mod) q = merge(q, o.mod); return q; };
+    const sk = q => { const c2 = q.tst ? stretchCh(ch0, q.tst) : ch0; return { S: skeleton(c2, q.tst ? Object.assign({}, q, { tsy: (q.tsy || 1) * q.tst }) : q, env), q }; };
+    const A = { S, q: p }, B = sk(res(back(1))), C = sk(res(back(2)));
+    const lift = (X, v) => [v[0], v[1] - (X.q.air || 0) * X.S.L];          // the jump height counts as motion
+    const k1 = .75, k2 = .5;
+    const lagOf = (get, gain, max) => {
+      const a = get(A), b = get(B), c = get(C);
+      const v1 = sub(a, b), v2 = sub(b, c);
+      let l = add(mul(v1, -k1 * gain), mul(v2, k2 * gain));
+      const m = len(l); if (m > max) l = mul(l, max / m);
+      return l;
+    };
+    const fol = {};
+    const hm = lagOf(X => lift(X, X.S.root), cl.hem || 1, S.T * .32);
+    fol.hem = [hm[0], clamp(hm[1], -S.T * .12, S.T * .12)];   // cloth swings far sideways, rides up or down only a little
+    fol.arms = { B: lagOf(X => lift(X, X.S.aB.el), cl.sleeve || 1, ch0.armW.up * .8), F: lagOf(X => lift(X, X.S.aF.el), cl.sleeve || 1, ch0.armW.up * .8) };
+    fol.legs = { B: lagOf(X => lift(X, X.S.lB.ank), cl.flap || 1, ch0.legW.ankle * 1.1), F: lagOf(X => lift(X, X.S.lF.ank), cl.flap || 1, ch0.legW.ankle * 1.1) };
+    if (cl.hat) {
+      // the hat trails the head's turn and drifts up off it when the head drops fast (lands back a drawing later)
+      const ang = X => X.S.headAng, a1 = ang(A) - ang(B), a2 = ang(B) - ang(C);
+      const hb = lagOf(X => lift(X, X.S.headBase), 1, ch0.head * .5);
+      fol.hat = clamp(((-a1 * .5 + a2 * .3) / D2R + hb[0] / ch0.head * 12) * cl.hat, -10, 10);
+      fol.hatLift = clamp(-hb[1] * cl.hat * .8, -ch0.head * .04, ch0.head * .22);
+    }
+    return fol;
+  }
   function pickKey(def, o) {
     const n = def.keys.length; let i;
     if (o.drawing != null) i = ((o.drawing % n) + n) % n;
     else if (o.phase != null) i = Math.floor((((o.phase % 1) + 1) % 1) * n) % n;
-    else if (o.t != null) {
+    else if (o.t != null && hasOnes(def)) {
+      // v2 ones-aware poses run on the 24 fps clock: a key on 1s shows for `ones` frames, the rest for 2 x fr
+      const r = drawingAt(def, o.t, o.offset); i = r.drawing;
+    } else if (o.t != null) {
       const fr = Math.floor(o.t * 12 + 1e-6) + (o.offset || 0);
       const durs = def.keys.map(k => k.fr || def.hold || 1), tot = durs.reduce((a, b) => a + b, 0);
       let f = def.loop === false ? Math.min(fr, tot - 1) : ((fr % tot) + tot) % tot; i = 0;
@@ -1717,6 +1925,9 @@
       const st = (o.shoes && ch.shoeStates && ch.shoeStates[o.shoes]) || ch.shoes;
       ch = Object.assign({}, ch, { shoes: Object.assign({}, st, o.scuff != null ? { scuff: o.scuff } : {}) });
     }
+    const ch0 = ch;
+    // v2 tst: torso stretch (>1) or squash (<1), volume kept: longer and thinner, or shorter and wider
+    if (p.tst) { ch = stretchCh(ch, p.tst); p = Object.assign({}, p, { tsy: (p.tsy || 1) * p.tst }); }
     const scale = o.scale == null ? 1 : o.scale;
     let facing = (o.facing || 1) < 0 ? -1 : 1, ox = o.x || 0, oy = o.y || 0;
     const fr = o.t != null ? Math.floor(o.t * 12 + 1e-6) + (o.offset || 0) : 0;
@@ -1753,10 +1964,14 @@
     g.scale(scale * facing, scale);
     if (p.air) g.translate(0, -p.air * ch.leg);
     if (p.sq) { const py = p.seat ? -env.seatH : 0; g.translate(0, py); g.scale(p.sq[0], p.sq[1]); g.translate(0, -py); }
+    // v2 skew (deg): the whole drawing shears about the feet, top toward + (facing) or - (a smear or a recoil)
+    if (p.skew) { const py = p.seat ? -env.seatH : 0; g.translate(0, py); g.transform(1, 0, -Math.tan(p.skew * D2R), 1, 0, 0); g.translate(0, -py); }
     const lw = (o.lw || 2.6 * Math.pow(scale, .6)) / scale;
     const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer, o.absentFill);
     if (ch.tint) P.tint = mkTint(ch.tint);
     const S = skeleton(ch, p, env);
+    const fol = followOf(def, pk, ch0, pn, o, p, S, env);
+    if (fol) S.fol = fol;
     if (view) S.view = view;
     const tclip = o.layer === 'table';
     if (tclip) { g.save(); g.beginPath(); g.rect(-1e4, env.tableH != null ? -env.tableBack : 1e4, 2e4, 2e4); g.clip(); }
@@ -1787,6 +2002,7 @@
       if (ch.hat) out.hatTop = tp(add(S.headBase, rot([0, -ch.head * 1.55], S.headAng)));
     }
     out.top = out.head[1];
+    if (S.fol) out.follow = S.fol;   // v2: the follow-through this drawing got (local px / deg)
     g.restore();
     return out;
   }
@@ -1877,7 +2093,8 @@
         if (crop) { P.set(part); P.shape([skin(nd[s], lwf, .45, 1, 'flat', 'round').path], ch.skin, 0); socks(s); }
         if (S.view !== 'front') shoe(s); // trousers fall over the shoe
         P.set(part);
-        const sk = skin(nd[s], tw, 0, crop || 1, 'round', 'flat', crop ? 0 : ch.ankle * .72);
+        const lgl = S.fol && S.fol.legs ? S.fol.legs[s] : null;   // v2: the trouser leg's hem flaps a drawing behind
+        const sk = skin(lgl ? lagNoodle(nd[s], lgl, .5, 1) : nd[s], tw, 0, crop || 1, 'round', 'flat', crop ? 0 : ch.ankle * .72);
         P.shape(isNear && pelvis ? [sk.path, pelvis] : [sk.path], bot.color, 0);
         const side = sideToward(sk, other), opp = side === 'L' ? 'R' : 'L';
         if (isNear) P.line(edge(sk, side, .16, .97, 0), 1, lc);
@@ -2078,14 +2295,20 @@
     } else if (top.type === 'vest') {
       // Sam: a knitted V-neck vest over a collared shirt; the shirt tails show below, the sleeves are rolled (arms)
       const e = top.ease || 18, bk = S.view === 'back', off = bk ? 0 : b.sh * .5 * S.turn, kB = 1 - .38 * S.turn, hw = b.hip + e;
+      const hl = hemLag(S, -.03, (ch.cloth || {}).hem), ht = hemLag(S, -.12, ((ch.cloth || {}).hem || 1) * 1.3);   // v2 follow-through
       const sRows = [[-.12, hw - 4, 1, belly * .9], [.3, b.waist + e - 2, 0, belly], [.8, b.chest + e - 2], [.95, b.sh + e * .4], [1.02, b.sh * .66], [1.05, ch.neckW * .62]];
+      if (ht) { sRows[0] = lagRow(sRows[0], ht, 1); sRows[1] = lagRow(sRows[1], ht, .3); }
       P.shape(blob(torsoPts(S, sRows, ch)), top.shirt, 0);
-      P.line(curve([atS(S, -.10, -(hw - 4) * .92 * kB), atS(S, -.125, off * .3), atS(S, -.10, (hw - 4) * .92 * kF + belly * .5)]), .9);
+      if (ht) P.line(curve([atS(S, -.10 + ht.s, -(hw - 4) * .92 * kB + ht.w), atS(S, -.125 + ht.s, off * .3 + ht.w), atS(S, -.10 + ht.s, (hw - 4) * .92 * kF + belly * .5 + ht.w)]), .9);
+      else P.line(curve([atS(S, -.10, -(hw - 4) * .92 * kB), atS(S, -.125, off * .3), atS(S, -.10, (hw - 4) * .92 * kF + belly * .5)]), .9);
       const lo = top.hem == null ? -.03 : top.hem;
       const rows = [[lo, hw, 1, belly * .9], [lo + .2, b.waist + e, 0, belly * 1.1], [.5, b.waist + e - 1, 0, belly], [.76, b.chest + e - 3], [.9, b.sh + e * .05], [.98, b.sh * .62], [1.01, ch.neckW * .64]];
+      if (hl) { rows[0] = lagRow(rows[0], hl, 1); rows[1] = lagRow(rows[1], hl, .35); }
       P.shape(blob(torsoPts(S, rows, ch)), top.color, 0);
-      P.line(curve([atS(S, lo + .07, -hw * kB), atS(S, lo + .055, off * .3), atS(S, lo + .07, hw * kF + belly * .6)]), .9);
-      for (let i = -2; i <= 2; i++) { const x = i * hw * .3 + off * .3; P.line(seg(atS(S, lo + .012, x), atS(S, lo + .055, x)), .7); }
+      const hs = hl ? hl.s : 0, hwo = hl ? hl.w : 0;
+      if (hl) P.line(curve([atS(S, lo + .07 + hs * .8, -hw * kB + hwo * .8), atS(S, lo + .055 + hs * .8, off * .3 + hwo * .8), atS(S, lo + .07 + hs * .8, hw * kF + belly * .6 + hwo * .8)]), .9);
+      else P.line(curve([atS(S, lo + .07, -hw * kB), atS(S, lo + .055, off * .3), atS(S, lo + .07, hw * kF + belly * .6)]), .9);
+      for (let i = -2; i <= 2; i++) { const x = i * hw * .3 + off * .3; if (hl) P.line(seg(atS(S, lo + .012 + hs, x + hwo), atS(S, lo + .055 + hs * .8, x + hwo * .8)), .7); else P.line(seg(atS(S, lo + .012, x), atS(S, lo + .055, x)), .7); }
       if (!bk) {
         const vb = .58, vx = off + belly * .4;
         const V = [atS(S, 1.02, -ch.neckW * .66), atS(S, 1.02, ch.neckW * .66 + off * .4), atS(S, vb, vx)];
@@ -2107,6 +2330,8 @@
       const e = top.ease || 10, bk = S.view === 'back', off = bk ? 0 : b.sh * .5 * S.turn, hw = b.hip + e;
       const lo = top.hem == null ? -.36 : top.hem;
       const rows = [[lo, hw + 8, 1, belly + 2], [lo + .22, hw + 2, 0, belly], [.40, b.waist + e, 0, bust * .45], [.74, b.chest + e, 0, bust], [.92, b.sh + e * .6], [1.0, b.sh * .74], [1.05, ch.neckW * .62]];
+      const tl = hemLag(S, lo, (ch.cloth || {}).tails);   // v2: the coat tails swing a drawing behind
+      if (tl) { rows[0] = lagRow(rows[0], tl, 1); rows[1] = lagRow(rows[1], tl, .3); }
       P.shape(blob(torsoPts(S, rows, ch)), top.color, 0);
       if (!bk) {
         const vb = .52, vx = off + bust * .55;
@@ -2117,14 +2342,14 @@
         P.ink([blob([atS(S, by, bx).concat(1), atS(S, by + .045, bx - bw).concat(1), atS(S, by - .045, bx - bw).concat(1)]), blob([atS(S, by, bx).concat(1), atS(S, by + .045, bx + bw).concat(1), atS(S, by - .045, bx + bw).concat(1)]), circ(...atS(S, by, bx), bw * .24)]);
         P.line(curve([V[0], atS(S, .86, -ch.neckW * 1.1 + off * .3), V[2]]), .9);
         P.line(curve([V[1], atS(S, .86, ch.neckW * 1.2 + off * .6), V[2]]), .9);
-        P.line(curve([V[2], atS(S, .1, vx + belly * .5), atS(S, lo + .03, vx + hw * .3)]), .9);
+        P.line(curve([V[2], atS(S, .1, vx + belly * .5), tl ? atS(S, lo + .03 + tl.s, vx + hw * .3 + tl.w) : atS(S, lo + .03, vx + hw * .3)]), .9);
         for (const sb of [.40, .22]) P.shape(circ(...atS(S, sb, vx + 5 + (sb > .3 ? bust * .15 : belly * .4)), Math.max(3, b.sh * .1)), top.buttons || '#D8A84E', .45);
         P.line(seg(atS(S, lo + .24, off + hw * .1), atS(S, lo + .24, off + hw * .5)), .9);
         // squared up, his hanging sleeves cover the chest sides: the badge drops beside the lapel point to stay in view
         const tk = clamp((S.turn - .25) / .45, 0, 1);
         if (top.badge) drawBadge(P, S, T, .54 + .16 * tk, off + ((b.chest + e) * kF + bust - off) * (.28 + .22 * tk), 1 - .42 * S.turn, top.badge);
       } else {
-        P.line(curve([atS(S, 1.0, 0), atS(S, .4, 0), atS(S, lo, 0)]), .8);
+        P.line(curve([atS(S, 1.0, 0), atS(S, .4, 0), tl ? atS(S, lo + tl.s, tl.w) : atS(S, lo, 0)]), .8);
         P.line(curve([atS(S, 1.0, -ch.neckW * .8), atS(S, .97, 0), atS(S, 1.0, ch.neckW * .8)]), .9);
       }
       if (top.radio) {
@@ -2148,6 +2373,29 @@
       P.hl(curve([atS(S, .55, -b.chest * .55), atS(S, .5, -b.chest * .5)]), 1.4);
       P.line(curve([atS(S, hem + .32, (b.hip + 10) * .22), atS(S, hem + .06, (b.hip + 22) * .3)]), .9);
       P.line(curve([atS(S, .76, -b.chest * .9), atS(S, .79, 0), atS(S, .76, b.chest * .9)]), .9);
+    }
+    if (S.sh0) drawShoulderMass(P, ch, S);
+  }
+  // ---- v2 follow-through helpers: the hem's lag at spine height s0, in spine terms (w across, s along), and a torso
+  //      row shifted by it, the trailing side flared
+  function hemLag(S, s0, gain) {
+    if (!S.fol || !S.fol.hem) return null;
+    const l = mul(S.fol.hem, gain || 1), n = S.sn(s0), tn = norm(sub(S.spine(s0 + .02), S.spine(s0)));
+    return { w: dot(l, n), s: dot(l, tn) / S.T };
+  }
+  function lagRow(r, hl, k) {
+    const d = hl.w * k, fl = Math.abs(d) * .45;
+    return [r[0] + hl.s * k, r[1], r[2], (r[3] || 0) + d + (d > 0 ? fl : 0), (r[4] || 0) - d + (d < 0 ? fl : 0)];
+  }
+  // ---- v2: a shoulder that leads (aX.lead / aX.up) drags the top's shoulder with it
+  function drawShoulderMass(P, ch, S) {
+    const top = ch.top || {}, col = top.type === 'vest' ? top.color : (top.color || ch.skin);
+    P.set('torso');
+    for (const k of ['B', 'F']) {
+      const a = S.sh0[k], b2 = S['sh' + k];
+      if (dist(a, b2) < 1) continue;
+      const r = (ch.armW.up + (top.sleeveEase || 0) + 6) * .5;
+      P.shape([capsule(a, b2, r * 1.05, r)], col, 0);
     }
   }
   // the guard's two security cues, in torso px around a spine point (s0 along the spine, w0 across it; kw squeezes
@@ -2263,29 +2511,40 @@
     P.armTop = false; return r;
   }
   function drawArm0(P, g, ch, S, k, smears, holding, back) {
-    const A = S[k], q = A.q || {}, side = k[1], top = ch.top || {};
+    const A = S[k], q = A.q || {}, side = k[1];
+    if (q.st) ch = Object.assign({}, ch, { armW: scaleW(ch.armW, 1 / Math.sqrt(1 + q.st)) });   // v2: a stretched arm thins
+    const top = ch.top || {};
     let shape = q.s || 'relax';
     const part = 'arm' + side;
     const sm = smears.find(z => z.limb === k);
+    // v2 smear drawings with a type: 'multi' (multiples of the arm along its path), 'stretch' (one rubber arm
+    // spanning where the hand was and where it is), 'brush' (a dry-brush trail). No type = the round-1 ribbon.
+    if (sm && sm.type === 'multi') drawArmMultiples(P, g, ch, S, k, sm, holding, back);
     // stretch on a smear drawing
     let wr = A.wr, el = A.el;
-    if (sm) {
+    if (sm && sm.type === 'stretch') {
+      const arc = smearArc(ch, S, k, sm);
+      el = quad(arc.from, arc.via, arc.now, .45);
+    } else if (sm) {
       const from = add(A.sh, mul(sm.from, S.A)), dir = sub(wr, from);
       wr = add(wr, mul(dir, .12)); el = add(el, mul(dir, .05));
     }
-    const nd = noodle(A.sh, el, wr, q.rr == null ? .85 : q.rr, q.c == null ? (q.b || -1) * .03 : q.c);
+    const nd = noodle(A.sh, el, wr, sm && sm.type === 'stretch' ? 1 : (q.rr == null ? .85 : q.rr), q.c == null ? (q.b || -1) * .03 : q.c);
+    const fl = S.fol && S.fol.arms ? S.fol.arms[side] : null;   // v2: the sleeve end trails the wrist for a drawing
     const end = nAt(nd, 1), ang = Math.atan2(end.t[1], end.t[0]) + (q.r || 0) * D2R;
     const t = top.type, sleeveCol = t === 'vest' ? top.shirt : top.color;
     const fa = !back;
     const full = ['puffer', 'hoodie', 'jumper', 'cardigan', 'track'].includes(t);
-    if (sm) { P.set(part, back, fa); if (!P.skip) drawLimbSmear(P, g, ch, S, k, sm, full ? sleeveCol : ch.skin, ch.hand * .7); }
+    if (sm && sm.type === 'brush') { P.set(part, back, fa); if (!P.skip) drawBrushTrail(P, ch, S, k, sm, full ? sleeveCol : ch.skin, ch.hand * .8); }
+    else if (sm && sm.type !== 'multi' && sm.type !== 'stretch') { P.set(part, back, fa); if (!P.skip) drawLimbSmear(P, g, ch, S, k, sm, full ? sleeveCol : ch.skin, ch.hand * .7); }
+    else if (sm && sm.type === 'stretch' && sm.lines !== false) { P.set(part, back, fa); if (!P.skip) smearLines(P, ch, S, k, sm); }
     // held things behind the hand (holding applies to the back hand)
     const isFree = holding && side === 'B' && shape !== 'phone';
     if (isFree && holding === 'tote') { P.set('prop', back, fa); drawToteHand(P, g, ch, wr); }
     if (isFree && holding === 'board') { P.set('prop', back, fa); drawBoard(P, g, add(wr, [ch.hand * .2, ch.leg * .3]), ch.leg * .9, (ch.acc || {}).board || PAL.lilac, '#fff', -78 * D2R, true); }
     if (isFree && (holding === 'fork' || holding === 'forkPotato')) shape = holding === 'fork' ? 'fork' : 'forkP';
     const fork = shape === 'fork' || shape === 'forkP';
-    const H = ch.hand * (sm ? 1.06 : 1);
+    const H = ch.hand * (sm ? 1.06 : 1) * (q.hk || 1);   // v2 aX.hk: hand size (oversized in a longing reach)
     let tipInfo = wr;
     const drawTheHand = () => {
       if (shape === 'pocket') {
@@ -2313,7 +2572,7 @@
       const held = o_hold[side];
       if (held) { P.set('prop', back, fa); P.extra['prop' + side] = drawHeld(P, g, ch, held, wr, ang, H, q, side); P.set('hand' + side, back, fa); }
       const hs = held ? (q.hs || 'grip') : fork ? 'grip' : (holding && side === 'B' && ['tote', 'board', 'cup'].includes(holding) ? 'grip' : (holding === 'phone' && side === 'B' ? 'phone' : shape));
-      drawHand(P, g, ch.gloves || ch.skin, H, wr, ang, hs, { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
+      drawHand(P, g, ch.gloves || ch.skin, H, wr, ang, hs, q.splay || q.fl ? { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt, splay: q.splay, fl: q.fl } : { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
       tipInfo = add(wr, mul(end.t, H * .6));
     };
     P.set(part, back, fa);
@@ -2348,9 +2607,10 @@
         const e = top.sleeveEase != null ? top.sleeveEase : (top.ease || 14), L = Math.min(top.sleeve || .3, ends), long = L > .8;
         const sw = long ? wkeys([[0, ch.armW.up + e * .8 + 6], [.5, ch.armW.el + e * .7], [L - .1, ch.armW.wr + e * .6], [L, ch.armW.wr + e * .5]])
           : wkeys([[0, ch.armW.up + e + 6], [L * .6, ch.armW.up + e], [L, ch.armW.up + e + 6]]);
-        const sl = skin(nd, sw, 0, L, 'round', 'flat');
+        const ndS = fl ? lagNoodle(nd, long ? mul(fl, .35) : fl, Math.max(.05, L - .35), L) : nd;
+        const sl = skin(ndS, sw, 0, L, 'round', 'flat');
         P.shape(sl.path, sleeveCol, 0);
-        if (top.roll) { const rb = skin(nd, u => sw(u) + 9, L - .09, L + .01, 'flat', 'flat'); P.shape(rb.path, sleeveCol, 0); P.line(across(rb, 0, 0), .9); P.line(across(rb, 1, 0), .9); }
+        if (top.roll) { const rb = skin(ndS, u => sw(u) + 9, L - .09, L + .01, 'flat', 'flat'); P.shape(rb.path, sleeveCol, 0); P.line(across(rb, 0, 0), .9); P.line(across(rb, 1, 0), .9); }
         else if (long && shape !== 'pocket') P.line(across(sl, (L - .07) / L, 0), .9);
         else if (!long) P.line(across(sl, .97, 0), .9);
         P.line(edge(sl, 'R', .55, long ? .7 : .9, 6), .8);
@@ -2394,6 +2654,68 @@
       P.line(curve([add(s.p, mul(n, w)), add(s.p, mul(s.t, -4)), add(s.p, mul(n, -w))]), 1); }
     const e = nAt(nd, .86), n = perp(e.t);
     P.line(curve([add(e.p, mul(n, w0 * .3)), add(e.p, mul(e.t, 6)), add(e.p, mul(n, -w0 * .3))]), 1);
+  }
+  // ---- v2 smear helpers
+  const scaleW = (o, k) => { const r = {}; for (const key in o) r[key] = typeof o[key] === 'number' ? o[key] * k : o[key]; return r; };
+  function smearArc(ch, S, k, sm) {
+    const isLeg = k[0] === 'l', now = isLeg ? S[k].ank : S[k].wr;
+    const toW = q => isLeg ? [q[0] * S.L, q[1] * S.L - ch.ankle] : add(S[k].sh, mul(q, S.A));
+    const from = toW(sm.from), root = isLeg ? S[k].hip : S[k].sh, m = lerp2(from, now, .5);
+    return { from, now, root, via: sm.via ? toW(sm.via) : add(m, mul(sub(m, root), .3)) };
+  }
+  // multiples: n copies of the whole arm (sleeve, hand, prop) strung along the path, drawn under the real one
+  function drawArmMultiples(P, g, ch, S, k, sm, holding, back) {
+    const arc = smearArc(ch, S, k, sm), A = S[k], q = Object.assign({}, A.q || {}, { st: 0 }), n = sm.n || 2;
+    const AL = S.A * (1 + ((A.q || {}).st || 0));
+    for (let j = 1; j <= n; j++) {
+      const t = j / (n + 1), wk = quad(arc.from, arc.via, arc.now, t);
+      const el = ik(A.sh, wk, AL * .5, AL * .5, q.b == null ? -1 : q.b);
+      const S2 = Object.assign({}, S, { [k]: Object.assign({}, A, { wr: wk, el, q }) });
+      drawArm0(P, g, ch, S2, k, [], holding, back);
+    }
+  }
+  // dry brush: broken parallel streaks in the limb's colour along the path, thick at the hand, plus two ink lines
+  function drawBrushTrail(P, ch, S, k, sm, col, width) {
+    const arc = smearArc(ch, S, k, sm), N = 18, pts = [];
+    for (let i = 0; i <= N; i++) pts.push(quad(arc.from, arc.via, arc.now, i / N));
+    const tan = i => norm(sub(pts[Math.min(N, i + 1)], pts[Math.max(0, i - 1)]));
+    const rnd = mulberry32(ch.seed * 31 + (k === 'aF' ? 7 : 3)), m = sm.n || 6;
+    for (let j = 0; j < m; j++) {
+      const off = (j / (m - 1) - .5) * width, a = rnd() * .3, b = .9 + rnd() * .1, Lp = [], Rp = [];
+      const w0 = width / m * (1.0 + rnd() * .5);
+      for (let i = Math.round(N * a); i <= Math.round(N * b); i++) {
+        const t = (i / N - a) / Math.max(.05, b - a), c = add(pts[i], mul(perp(tan(i)), off)), w = w0 * .5 * Math.pow(t, 1.3);
+        Lp.push(add(c, mul(perp(tan(i)), w))); Rp.push(add(c, mul(perp(tan(i)), -w)));
+      }
+      if (Lp.length > 2) P.shape(blob(Lp.concat(Rp.reverse())), col, 0);
+    }
+    for (const j of [-1, 1]) {
+      const q = [];
+      for (let i = Math.round(N * .18); i <= Math.round(N * .7); i++) q.push(add(pts[i], mul(perp(tan(i)), j * width * .62)));
+      if (q.length > 1) P.line(curve(q), .9);
+    }
+  }
+  function smearLines(P, ch, S, k, sm) {
+    const arc = smearArc(ch, S, k, sm), N = 14, pts = [];
+    for (let i = 0; i <= N; i++) pts.push(quad(arc.from, arc.via, arc.now, i / N));
+    const tan = i => norm(sub(pts[Math.min(N, i + 1)], pts[Math.max(0, i - 1)])), w = ch.hand * .5;
+    for (let j = -1; j <= 1; j++) {
+      const q = [];
+      for (let i = Math.round(N * (.08 + Math.abs(j) * .1)); i <= Math.round(N * (.5 - Math.abs(j) * .06)); i++) q.push(add(pts[i], mul(perp(tan(i)), j * w)));
+      if (q.length > 1) P.line(curve(q), .9);
+    }
+  }
+  // a noodle whose end (from u0, fully by u1) is pushed by lag: cloth trailing the limb
+  function lagNoodle(nd, lag, u0, u1) {
+    // only the part of the lag across the limb: cloth swings out sideways, it does not slide along the bone
+    const te = nd.tan[Math.min(nd.N - 1, Math.round(u1 * (nd.N - 1)))], ne = perp(te);
+    lag = mul(ne, dot(lag, ne));
+    const pts = nd.pts.map((p, i) => {
+      const u = i / (nd.N - 1), t = u <= u0 ? 0 : u >= u1 ? 1 : (u - u0) / (u1 - u0), w = t * t * (3 - 2 * t);
+      return add(p, mul(lag, w));
+    });
+    const tan = pts.map((p, i) => norm(sub(pts[Math.min(nd.N - 1, i + 1)], pts[Math.max(0, i - 1)])));
+    return Object.assign({}, nd, { pts, tan });
   }
   function drawLimbSmear(P, g, ch, S, k, sm, col, width) {
     // a tapered ribbon in the limb's colour from where the hand/foot was to where it is, plus speed lines
@@ -2596,5 +2918,10 @@
 
   W.POPP = { figure, hand, board, stride, drawings, variant, cast: CAST, ids: IDS, aliases: ALIASES, poses: Object.keys(POSES), dogPoses: Object.keys(DOGPOSES), PAL, HAND_SHAPES: Object.keys(GEST).concat(['fork', 'forkP']), FORK, _POSES: POSES,
     setPalette, mapColor: c => pc(c), editorialOf, get palette() { return PALETTE; },
-    ep01: EP_IDS.slice(), EP01, shoeYellow };
+    ep01: EP_IDS.slice(), EP01, shoeYellow,
+    // v2 (rig v2): ones-aware timing. exposure(pose) = [{drawing, frames (at 24 fps), ones, hold}];
+    // drawingAt(pose, t, offset) = {drawing, ones, frame, frames, done, total} for t seconds into the pose.
+    exposure: (pose) => POSES[pose] ? exposureOf(POSES[pose]) : [],
+    drawingAt: (pose, t, offset) => POSES[pose] ? drawingAt(POSES[pose], t, offset) : null,
+    v2: V2_NAMES.slice() };
 })(typeof window !== 'undefined' ? window : globalThis);

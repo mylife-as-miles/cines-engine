@@ -47,15 +47,27 @@ def norm_words(s):
 vo.norm_words = norm_words
 
 # ---------------------------------------------------------------- timing (seconds, in vo.wav)
-HEAD = 1.20            # museum hush and the first bars of the music before the first word
-TAIL = 2.00            # after "promoted.": the rope lands, then the shoe-box snap and the cut
-GAP = 0.55             # between sentences where nothing below says otherwise
-GAP_AFTER = {'M1': 0.55, 'M2': 0.60, 'W1': 0.65, 'W2': 0.70, 'W3': 0.60, 'Q1': 0.55, 'Q2': 0.55, 'Q3': 0.85}
-BEAT = {'Q1': 0.75, 'Q2': 0.75, 'Q3': 0.85, 'M3': 0.50}   # the silence between the two sentences of a pair take
+HEAD = 1.00            # museum hush and the first bars of the music before the first word
+TAIL = 1.60            # after "promoted.": the rope lands, then the shoe-box snap and the cut
+GAP = 0.50             # between sentences where nothing below says otherwise
+GAP_AFTER = {'M1': 0.50, 'M2': 0.55, 'W1': 0.55, 'W2': 0.60, 'W3': 0.55, 'Q1': 0.50, 'Q2': 0.50, 'Q3': 0.75}
+CAP = (0.30, 0.25)     # a silence inside a take longer than 0.30 s is cut to 0.25 s (the TTS hesitates mid-sentence)
+BEAT = {'Q1': 0.85, 'Q2': 0.85, 'Q3': 0.95, 'M3': 0.65}   # the silence between the two sentences of a pair take
+# (the takes' own beats ran 0.95-1.47 s between question and answer: set near the short end, the same in each pair,
+#  a little longer before 'Absolutely not.')
 LAND = {'W1': 18.0}    # "And this is Sam's wardrobe." on the fold at 00:18 (if P1 leaves room for the click)
 MIN_P1_P2 = 1.40       # at least this much between P1's last word and P2's first: the click at ~00:17, then the fold
-PICKS = {}             # overrides of the scored pick
-PICK_WHY = {}
+PICKS = {'Q2': 2, 'M2': 2}    # overrides of the scored pick, with the reasons below
+PICK_WHY = {
+    'M2': 're-voiced without "unhurried" (the first three took 10.9-11.9 s); the quickest (2.18 w/s), word-perfect, "twelve-dollar" clean',
+    'Q1': 'the question rises (+5.8 st) and the answer is flat; t2 runs them together ("birthday, too casual")',
+    'Q2': 'the only take whose answer falls (-1.4 st): t1 and t3 lift "nicer" into a second question (+6.9, +5.1 st)',
+    'Q3': 'the question lifts (+5.3 st) without t3\'s sing-song (+13.2 st); strongest earshot match of the two',
+    'M3': 'both sentences fall; strongest earshot match',
+    'W1': 'falls at the end (t2 lifts +7.6 st)',
+    'W4': 'no lift at the end (-0.8 st; t2 lifts +3.8 st); strongest earshot match',
+    'W2': 'pitch at the voice median (t3 sits at 112 Hz); strongest earshot match',
+}
 FADE = 0.005
 
 
@@ -106,6 +118,7 @@ def cmd_assemble():
         o = vo.onset(x)                           # past any click at the file's start
         a = max(a, vo.zc(x, int(max(0.0, o - 0.10) * SR)) / SR)
         seg = x[int(round(a * SR)):int(b * SR)].copy()
+        seg, tight = vo.tighten(seg, longest=CAP[0], keep=CAP[1])
         beat = None
         if lid in BEAT:                           # the pair's beat: from the end of sentence 1 to the start of sentence 2
             k = sentence_split(line['text'])
@@ -116,11 +129,11 @@ def cmd_assemble():
             beat = {'was_s': round(was, 3), 'now_s': BEAT[lid], 'changed_s': round(d, 3)}
         fi, fo = int(0.010 * SR), int(0.040 * SR)
         seg[:fi] *= np.linspace(0, 1, fi); seg[-fo:] *= np.linspace(1, 0, fo)
-        picked.append((line, n, p, seg, beat))
+        picked.append((line, n, p, seg, beat, tight))
     lv = [np.percentile(vo.env_db(q[3], SR), 95) for q in picked]   # each line 70 % of the way to the median level
     ref = float(np.median(lv))
     p1_end = None
-    for (line, n, p, seg, beat), l in zip(picked, lv):
+    for (line, n, p, seg, beat, tight), l in zip(picked, lv):
         lid = line['id']
         g = 10 ** ((ref - l) / 20 * 0.7)
         seg = (seg * g).astype(np.float32)
@@ -142,6 +155,8 @@ def cmd_assemble():
              'take': os.path.relpath(p, EP01),
              'alternates': [os.path.relpath(os.path.join(vo.TAKES, f'{lid}_t{k}.wav'), EP01) for k in range(1, vo.N_TAKES + 1) if k != n],
              'why': PICK_WHY.get(lid, 'best score in check.json'), 'gain_db': round(float(20 * np.log10(g)), 2)}
+        if tight:
+            L['tightened'] = tight
         if beat:
             k = sentence_split(line['text'])
             beat.update({'question_t1': round(t0 + W[k - 1][2], 3), 'answer_t0': round(t0 + W[k][1], 3)})
