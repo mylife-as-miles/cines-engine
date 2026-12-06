@@ -399,7 +399,7 @@ function buildCues() {
   C.cue('hatfix', B.ped + F2FIX0, 'foley', 'the guard adjusts his hat (cloth, a click of the peak)');
   const fixLen = EP.poseLen('hat_fix_v3') / 24;
   C.cue('vacancy.look', B.ped + F2FIX0 + fixLen, 'sync', 'the guard looks at the empty cushion; the proud chest goes out of him (no sound needed)');
-  C.cue('vacancy.hold', B.ped + F2FIX0 + fixLen + 16 / 24, 'sync', 'held, still, to the wordmark (the script\'s hold)');
+  C.cue('vacancy.hold', B.ped + F2FIX0 + fixLen + VAC_HOLD, 'sync', 'held, still, to the wordmark (the script\'s hold)');
   C.cue('wordmark', B.mark, 'music', 'the wordmark cuts in; one soft closing note');
   return C.export();
 }
