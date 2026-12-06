@@ -95,11 +95,52 @@
        at the belt, short antenna); unset = not drawn. They are what make him read "security", not "doorman".
    Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip),
        hatTop, view.
-   Poses: turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
+   Poses (v2 versions below): turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
        wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
        the legs dangle). New exprs: longing guilty polite hopeful calm serene deadpan proud fussy wistful notice.
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
+
+   ---- Rig v2: deformation, 1s and follow-through (added; every older call draws the same pixels) ----------
+   Poses (the Ep01 pilot, 00:00-00:45; POPP.v2 lists them):
+       Sam    reach_v2 (the shoulder leads, torso stretches, fingers splay oversized, stops a hand short)
+              > retreat_v2 (snap recoil on 1s: a multiples smear, a brush-trail smear, the arm back along its arc to
+              the hip, recoil past rest, overshoot, settle) > shoe_on_v2 (sigh, weight onto one foot, tug, wobble,
+              heel in, stomp, resigned). hesitate_v2: a weight-shift loop with uneven shoulders.
+       guard  hat_fix_v2 (crooked, snap up, two fussy tugs, the kepi lags as he lets go, proud), heel_clicks_v2
+              (two little clicks), rope_v2 (hook up onto a too-tall post: anticipation, a long stretch on tiptoe,
+              strain, click, back on his heels), promoted_v2 (the proud heel click: dip, launch, apex, land, hold).
+       The old `retreat` was fixed in place (same 3 drawings and counts): pure recoil, no hands at the chin.
+   Timing: you pick the drawing; the pose says how long each one wants.
+       drawing          integer, as before (the caller decides 2s or 1s).
+       POPP.exposure(pose)        -> [{drawing, frames (at 24 fps), ones, hold}] per drawing.
+       POPP.drawingAt(pose, t, offset) -> {drawing, ones, frame, frames, done, total}: the 24 fps clock. A key
+                        with `ones: n` shows for n frames (on 1s); any other key for 2 x fr frames (on 2s).
+                        One-shots stop on the last drawing (done), loops wrap. offset is in 12 fps frames.
+       opts.t           on a v2 pose (any pose with ones keys) plays through drawingAt; older poses keep floor(t*12).
+       On 1s (ones keys): the retreat smears, recoil and overshoot; the hat snap-up and both tugs; every heel-click
+       dip, click and land; the rope stretch start and the click; the promoted dip, launch, apex and land.
+       Everything else, the holds and the slow weight shifts stay on 2s. Inside a cue's `ones` window the pilot
+       uses floor(t*24) for every layer; outside it floor(t*12) (team notes, "Episode 01 pilot").
+   Key fields (in a pose key or opts.mod):
+       tst      torso stretch (1.14 = 14% longer and thinner; .92 = squashed and wider).
+       bend     spine curve in degrees: the pelvis keeps lean, the chest goes to lean + bend (a C or reverse C).
+       skew     shear in degrees about the feet (seat when seated): the body trails a fast move.
+       settle   1 = a rest drawing: no follow-through on it.
+     arm keys (aB / aF):
+       lead     the shoulder moves toward the hand, in shoulder half-widths (.3-.7 for a reach).
+       up       that shoulder alone rises (+) or drops (-), in shrug units (asymmetric shoulders).
+       st       arm stretch (.22 = 22% longer, thinner). hk  hand size (1.3 = 30% bigger).
+       splay    finger spread (1.7 = wide). fing  finger length (1.25).
+     smear: [{limb, from, via?, type?, n?}]  type 'multi' (n ghost arms along the arc), 'stretch' (one rubber arm
+              through the arc), 'brush' (n painted streaks + two ink lines); no type = the original ribbon.
+              from / via are hand targets in the same units as the arm key (the arc the hand came along).
+   Pose fields: follow: true (cloth follow-through on), after: 'pose' (the drawing before this pose's first is that
+       pose's last, so the cloth carries over a cut between poses), plus the usual loop / hero / keys.
+   Follow-through (overlapping action): with a cast `cloth` spec ({hem, tails, sleeve, flap, hat} gains; Sam and
+       the guard have one), each drawing lags the last two drawings: the vest hem / coat tails swing, the rolled
+       sleeves and trouser flaps trail sideways, the kepi tips and lifts a drawing behind the head.
+       opts.follow true | false forces it on or off for any pose. info.follow = {hem, arms, legs, hat, hatLift}.
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),

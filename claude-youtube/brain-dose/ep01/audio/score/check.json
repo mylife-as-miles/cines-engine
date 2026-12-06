@@ -1,0 +1,3658 @@
+{
+ "E1": {
+  "facts": {
+   "duration_s": 64.86,
+   "tempo_bpm": 76.0,
+   "beat_period_s": 0.7895,
+   "beats_s": [
+    0.929,
+    1.741,
+    2.554,
+    3.344,
+    4.133,
+    4.946,
+    5.735,
+    6.548,
+    7.338,
+    8.15,
+    8.94,
+    9.752,
+    10.542,
+    11.331,
+    12.121,
+    12.934,
+    13.746,
+    14.536,
+    15.348,
+    16.138,
+    16.951,
+    17.74,
+    18.553,
+    19.342,
+    20.132,
+    20.944,
+    21.734,
+    22.547,
+    23.336,
+    24.149,
+    24.938,
+    25.751,
+    26.54,
+    27.353,
+    28.143,
+    28.955,
+    29.745,
+    30.557,
+    31.347,
+    32.136,
+    32.949,
+    33.762,
+    34.551,
+    35.318,
+    36.153,
+    36.943,
+    37.756,
+    38.545,
+    39.335,
+    40.147,
+    40.96,
+    41.749,
+    42.539,
+    43.352,
+    44.141,
+    44.954,
+    45.743,
+    46.556,
+    47.345,
+    48.135,
+    48.948,
+    49.76,
+    50.55,
+    51.339,
+    52.152,
+    52.941,
+    53.754,
+    54.567,
+    55.356,
+    56.146,
+    56.959,
+    57.771,
+    58.561,
+    59.42,
+    60.279
+   ],
+   "downbeats_s": [
+    0.929,
+    4.133,
+    7.338,
+    10.542,
+    13.746,
+    16.951,
+    20.132,
+    23.336,
+    26.54,
+    29.745,
+    32.949,
+    36.153,
+    39.335,
+    42.539,
+    45.743,
+    48.948,
+    52.152,
+    55.356,
+    58.561
+   ],
+   "downbeat_phase_low_flux": [
+    45.46,
+    38.65,
+    39.56,
+    41.68
+   ],
+   "tuning_cents": 1.7,
+   "key": [
+    [
+     0.892,
+     "G major"
+    ],
+    [
+     0.728,
+     "E minor"
+    ],
+    [
+     0.624,
+     "C major"
+    ]
+   ],
+   "key_last_6s": [
+    [
+     0.638,
+     "G major"
+    ],
+    [
+     0.637,
+     "C major"
+    ],
+    [
+     0.519,
+     "C minor"
+    ]
+   ],
+   "hits": [
+    {
+     "t": 2.125,
+     "level_db": -11.2,
+     "drop_db": "6.6"
+    },
+    {
+     "t": 3.332,
+     "level_db": -6.6,
+     "drop_db": "10.2"
+    },
+    {
+     "t": 8.533,
+     "level_db": -7.2,
+     "drop_db": "11.2"
+    },
+    {
+     "t": 9.323,
+     "level_db": -11.3,
+     "drop_db": "7.1"
+    },
+    {
+     "t": 9.718,
+     "level_db": -7.7,
+     "drop_db": "7.8"
+    },
+    {
+     "t": 10.136,
+     "level_db": -11.2,
+     "drop_db": "9.8"
+    },
+    {
+     "t": 12.098,
+     "level_db": -10.2,
+     "drop_db": "6.9"
+    },
+    {
+     "t": 12.516,
+     "level_db": -7.3,
+     "drop_db": "10.9"
+    },
+    {
+     "t": 34.528,
+     "level_db": -12.6,
+     "drop_db": "15.3"
+    },
+    {
+     "t": 35.294,
+     "level_db": -8.3,
+     "drop_db": "16.6"
+    },
+    {
+     "t": 35.701,
+     "level_db": -8.1,
+     "drop_db": "10.4"
+    },
+    {
+     "t": 59.42,
+     "level_db": -10.2,
+     "drop_db": "9.1"
+    }
+   ],
+   "rms_db_250ms": [
+    -180.0,
+    -180.0,
+    -180.0,
+    -22.2,
+    -13.6,
+    -14.6,
+    -14.3,
+    -12.2,
+    -13.4,
+    -18.0,
+    -11.1,
+    -12.8,
+    -12.5,
+    -9.9,
+    -15.9,
+    -17.4,
+    -12.4,
+    -11.6,
+    -13.4,
+    -13.6,
+    -13.4,
+    -11.5,
+    -17.7,
+    -12.0,
+    -15.2,
+    -14.1,
+    -12.9,
+    -17.0,
+    -29.0,
+    -14.3,
+    -10.4,
+    -13.0,
+    -12.3,
+    -15.5,
+    -9.7,
+    -15.7,
+    -15.0,
+    -14.9,
+    -15.6,
+    -9.9,
+    -14.7,
+    -19.5,
+    -13.6,
+    -12.3,
+    -15.9,
+    -13.1,
+    -17.6,
+    -16.7,
+    -13.7,
+    -16.1,
+    -11.1,
+    -12.6,
+    -8.7,
+    -16.2,
+    -28.2,
+    -15.4,
+    -16.3,
+    -16.9,
+    -17.3,
+    -17.3,
+    -15.1,
+    -13.9,
+    -9.4,
+    -15.3,
+    -16.7,
+    -17.5,
+    -17.0,
+    -17.1,
+    -15.4,
+    -16.9,
+    -17.6,
+    -17.6,
+    -17.9,
+    -19.7,
+    -18.2,
+    -13.3,
+    -15.4,
+    -15.0,
+    -17.8,
+    -23.5,
+    -19.6,
+    -17.4,
+    -16.4,
+    -15.8,
+    -15.1,
+    -17.2,
+    -16.4,
+    -14.5,
+    -14.4,
+    -14.1,
+    -12.8,
+    -15.1,
+    -16.7,
+    -15.9,
+    -14.9,
+    -14.3,
+    -14.9,
+    -13.1,
+    -16.5,
+    -13.6,
+    -12.9,
+    -12.5,
+    -12.2,
+    -15.8,
+    -21.7,
+    -24.7,
+    -15.8,
+    -11.5,
+    -13.2,
+    -14.9,
+    -16.3,
+    -16.1,
+    -13.4,
+    -14.7,
+    -12.8,
+    -11.1,
+    -12.4,
+    -15.2,
+    -16.1,
+    -13.3,
+    -15.6,
+    -13.6,
+    -14.2,
+    -15.8,
+    -13.5,
+    -11.4,
+    -12.6,
+    -16.5,
+    -14.3,
+    -13.4,
+    -11.9,
+    -10.7,
+    -15.0,
+    -11.8,
+    -12.4,
+    -15.2,
+    -18.3,
+    -18.6,
+    -16.6,
+    -17.3,
+    -17.8,
+    -12.0,
+    -16.3,
+    -11.9,
+    -17.5,
+    -13.7,
+    -10.7,
+    -11.5,
+    -15.6,
+    -16.8,
+    -18.0,
+    -18.1,
+    -20.5,
+    -25.3,
+    -18.2,
+    -14.9,
+    -15.2,
+    -13.4,
+    -15.4,
+    -12.6,
+    -14.4,
+    -17.0,
+    -18.0,
+    -21.1,
+    -25.7,
+    -22.9,
+    -17.6,
+    -13.1,
+    -12.5,
+    -17.1,
+    -13.0,
+    -11.8,
+    -12.1,
+    -15.7,
+    -20.6,
+    -19.6,
+    -20.8,
+    -25.4,
+    -15.3,
+    -8.9,
+    -13.6,
+    -11.7,
+    -11.5,
+    -18.7,
+    -16.3,
+    -14.6,
+    -16.9,
+    -19.2,
+    -21.3,
+    -21.2,
+    -25.1,
+    -20.3,
+    -14.3,
+    -17.2,
+    -11.6,
+    -11.9,
+    -17.0,
+    -15.5,
+    -20.9,
+    -18.8,
+    -17.3,
+    -17.3,
+    -12.6,
+    -11.9,
+    -14.2,
+    -16.5,
+    -13.8,
+    -14.7,
+    -14.0,
+    -12.2,
+    -11.0,
+    -13.1,
+    -17.0,
+    -18.8,
+    -19.9,
+    -23.9,
+    -21.2,
+    -16.3,
+    -18.3,
+    -15.0,
+    -13.6,
+    -17.1,
+    -16.8,
+    -17.6,
+    -18.2,
+    -21.4,
+    -14.1,
+    -10.1,
+    -8.7,
+    -15.3,
+    -16.0,
+    -15.8,
+    -21.0,
+    -19.9,
+    -10.6,
+    -16.0,
+    -15.3,
+    -14.0,
+    -16.0,
+    -12.2,
+    -12.3,
+    -14.5,
+    -12.5,
+    -13.3,
+    -16.7,
+    -21.4,
+    -26.9,
+    -31.0,
+    -36.4,
+    -52.4,
+    -59.3,
+    -65.5,
+    -76.7,
+    -104.6,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0,
+    -180.0
+   ]
+  },
+  "describe": "64.86 s long recording, loudness range 4 LU. Music (AudioSet Music 0.79). Unvalidated hints - genre: classical string quartet (z +4.2), solo piano music (z +2.2); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), triumphant and heroic music (z +2.4). Sounds most like: a sustained glass harp tone (z +2.0), a quiet countryside morning (z +1.5), a finger squeaking on glass (z +1.5) [weak reading]. Other readings: a kettle whistling (everyday, z +1.4). AudioSet: Music 0.79, Violin, fiddle 0.79, Harpsichord 0.66. peak 0.3 dBFS, -10.7 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, side/mid -10 dB. Windows that read differently: 0:00.00-0:10.00 a quiet countryside morning (z +2.4; AudioSet Music 0.79); 0:54.86-1:04.86 a sustained glass harp tone (z +2.6; AudioSet Music 0.77).",
+  "audioset": [
+   {
+    "label": "Music",
+    "p": 0.794
+   },
+   {
+    "label": "Violin, fiddle",
+    "p": 0.785
+   },
+   {
+    "label": "Harpsichord",
+    "p": 0.657
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.52
+   },
+   {
+    "label": "Bowed string instrument",
+    "p": 0.322
+   }
+  ],
+  "vocal_windows": [],
+  "windows": [
+   {
+    "t": 0.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 4.23,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.866
+     ],
+     [
+      "Violin, fiddle",
+      0.568
+     ],
+     [
+      "Musical instrument",
+      0.312
+     ],
+     [
+      "Television",
+      0.209
+     ],
+     [
+      "Bowed string instrument",
+      0.098
+     ]
+    ],
+    "summary": "2.50 s sustained, tonal, pitch ~131 Hz (C3) (attack 256 ms). Music (AudioSet Music 0.87). Unvalidated hints - genre: classical string quartet (z +3.8); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), triumphant and heroic music (z +2.3). No sound-effect description stands out (closest: a quiet countryside morning z +1.9, a car horn honking z +1.4; tentative). AudioSet: Music 0.87, Violin, fiddle 0.57, Musical instrument 0.31. peak 0.0 dBFS, -9.6 LUFS, brightness 2.7 kHz, bandwidth 20.5 kHz, digital silence between sounds, side/mid -7 dB."
+   },
+   {
+    "t": 2.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.98,
+     "z": 3.97,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.014
+      ],
+      [
+       "a man humming over strings",
+       0.001
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.005
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Violin, fiddle",
+      0.736
+     ],
+     [
+      "Music",
+      0.66
+     ],
+     [
+      "Musical instrument",
+      0.591
+     ],
+     [
+      "Bowed string instrument",
+      0.201
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~131 Hz (C3) (attack 49 ms). Music (AudioSet Music 0.66). Unvalidated hints - genre: classical string quartet (z +3.5); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +2.7), sad and melancholic music (z +2.7). No sound-effect description stands out (closest: birds singing in the morning z +1.8, applause z +1.5; tentative). AudioSet: Violin, fiddle 0.74, Music 0.66, Musical instrument 0.59. peak 0.2 dBFS, -8.5 LUFS, brightness 2.4 kHz, bandwidth 20.5 kHz, noise floor -19 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 5.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.994,
+     "z": 4.11,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.006
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.686
+     ],
+     [
+      "Violin, fiddle",
+      0.634
+     ],
+     [
+      "Musical instrument",
+      0.405
+     ],
+     [
+      "Bowed string instrument",
+      0.165
+     ]
+    ],
+    "summary": "2.50 s busy, 3.6 onsets/s, tonal, pitch ~131 Hz (C3) (attack 0 ms). Music (AudioSet Music 0.69). Unvalidated hints - genre: classical string quartet (z +3.5); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +2.7), triumphant and heroic music (z +2.7). No sound-effect description stands out (closest: a balloon squeak z +1.5, a kettle whistling z +1.5; tentative). AudioSet: Music 0.69, Violin, fiddle 0.63, Musical instrument 0.41. peak -0.0 dBFS, -9.9 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, noise floor -26 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 7.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 4.23,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.002
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.809
+     ],
+     [
+      "Violin, fiddle",
+      0.618
+     ],
+     [
+      "Musical instrument",
+      0.5
+     ],
+     [
+      "Bowed string instrument",
+      0.137
+     ]
+    ],
+    "summary": "2.50 s busy, 3.6 onsets/s, tonal, pitch ~131 Hz (C3) (attack 59 ms). Music (AudioSet Music 0.81). Unvalidated hints - genre: classical string quartet (z +3.7); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +2.9), triumphant and heroic music (z +2.7). No sound-effect description stands out (closest: a balloon squeak z +1.5, a quiet countryside morning z +1.4; tentative). AudioSet: Music 0.81, Violin, fiddle 0.62, Musical instrument 0.50. peak 0.0 dBFS, -9.1 LUFS, brightness 2.1 kHz, bandwidth 20.5 kHz, noise floor -20 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 10.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.996,
+     "z": 4.69,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.003
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.697
+     ],
+     [
+      "Violin, fiddle",
+      0.668
+     ],
+     [
+      "Musical instrument",
+      0.474
+     ],
+     [
+      "Bowed string instrument",
+      0.203
+     ],
+     [
+      "Classical music",
+      0.085
+     ]
+    ],
+    "summary": "2.50 s busy, 2.4 onsets/s, tonal, pitch ~130 Hz (C3) (attack 194 ms). Music (AudioSet Music 0.70). Unvalidated hints - genre: classical string quartet (z +3.9); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +2.7), triumphant and heroic music (z +2.4). No sound-effect description stands out (closest: a balloon squeak z +1.6, birds singing in the morning z +1.6; tentative). AudioSet: Music 0.70, Violin, fiddle 0.67, Musical instrument 0.47. peak 0.1 dBFS, -10.7 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -24 dBFS, side/mid -8 dB."
+   },
+   {
+    "t": 12.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.968,
+     "z": 3.89,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.028
+      ],
+      [
+       "a man humming over strings",
+       0.001
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.003
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Violin, fiddle",
+      0.745
+     ],
+     [
+      "Music",
+      0.697
+     ],
+     [
+      "Musical instrument",
+      0.499
+     ],
+     [
+      "Bowed string instrument",
+      0.192
+     ],
+     [
+      "Classical music",
+      0.07
+     ]
+    ],
+    "summary": "2.50 s busy, 2.4 onsets/s, tonal, pitch ~99 Hz (G2) (attack 33 ms). Music (AudioSet Music 0.70). Unvalidated hints - genre: classical string quartet (z +3.5), uplifting orchestral film score (z +2.1); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), uplifting and hopeful music (z +2.2). No sound-effect description stands out (closest: a kettle whistling z +1.8, a sustained glass harp tone z +1.6; tentative). AudioSet: Violin, fiddle 0.74, Music 0.70, Musical instrument 0.50. peak 0.0 dBFS, -10.6 LUFS, brightness 2.2 kHz, bandwidth 16.3 kHz, noise floor -26 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 15.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.988,
+     "z": 3.6,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.004
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.008
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.631
+     ],
+     [
+      "Violin, fiddle",
+      0.55
+     ],
+     [
+      "Musical instrument",
+      0.372
+     ],
+     [
+      "Bowed string instrument",
+      0.102
+     ]
+    ],
+    "summary": "2.50 s busy, 2.8 onsets/s, tonal, pitch ~370 Hz (F#4) (attack 206 ms). Music (AudioSet Music 0.63). Unvalidated hints - genre: classical string quartet (z +3.2), cheerful ukulele music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.6). Sounds most like: a sustained glass harp tone (z +2.7), a balloon squeak (z +1.8), a finger squeaking on glass (z +1.7) [plausible reading]. AudioSet: Music 0.63, Violin, fiddle 0.55, Musical instrument 0.37. peak -0.9 dBFS, -11.1 LUFS, brightness 2.2 kHz, bandwidth 20.5 kHz, noise floor -19 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 17.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 4.46,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.601
+     ],
+     [
+      "Violin, fiddle",
+      0.525
+     ],
+     [
+      "Musical instrument",
+      0.445
+     ],
+     [
+      "Bowed string instrument",
+      0.105
+     ]
+    ],
+    "summary": "2.50 s busy, 3.6 onsets/s, tonal, pitch ~207 Hz (Ab3) (attack 218 ms). Music (AudioSet Music 0.60). Unvalidated hints - genre: classical string quartet (z +3.9), chiptune video game music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.6), triumphant and heroic music (z +2.6). Sounds most like: a sustained glass harp tone (z +2.0), a music box melody (z +1.3), a balloon squeak (z +1.3) [weak reading]. AudioSet: Music 0.60, Violin, fiddle 0.53, Musical instrument 0.45. peak -2.6 dBFS, -12.6 LUFS, brightness 2.7 kHz, bandwidth 20.5 kHz, noise floor -22 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 20.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.966,
+     "z": 3.53,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.017
+      ],
+      [
+       "a man humming over strings",
+       0.002
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.015
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.59
+     ],
+     [
+      "Violin, fiddle",
+      0.517
+     ],
+     [
+      "Musical instrument",
+      0.447
+     ],
+     [
+      "Bowed string instrument",
+      0.178
+     ]
+    ],
+    "summary": "2.50 s busy, 2.8 onsets/s, tonal, pitch ~124 Hz (B2) (attack 75 ms). Music (AudioSet Music 0.59). Unvalidated hints - genre: classical string quartet (z +3.1); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +2.8), sad and melancholic music (z +2.7). No sound-effect description stands out (closest: a finger squeaking on glass z +1.7, a sustained glass harp tone z +1.6; tentative). AudioSet: Music 0.59, Violin, fiddle 0.52, Musical instrument 0.45. peak -2.4 dBFS, -12.0 LUFS, brightness 2.4 kHz, bandwidth 20.5 kHz, noise floor -19 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 22.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 4.56,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.001
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Violin, fiddle",
+      0.608
+     ],
+     [
+      "Music",
+      0.602
+     ],
+     [
+      "Musical instrument",
+      0.458
+     ],
+     [
+      "Bowed string instrument",
+      0.17
+     ]
+    ],
+    "summary": "2.50 s busy, 3.6 onsets/s, tonal, pitch ~174 Hz (F3) (attack 240 ms). Music (AudioSet Music 0.60). Unvalidated hints - genre: classical string quartet (z +3.7); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.6), triumphant and heroic music (z +2.5). No sound-effect description stands out (closest: a sustained glass harp tone z +1.8, a balloon squeak z +1.5; tentative). AudioSet: Violin, fiddle 0.61, Music 0.60, Musical instrument 0.46. peak -0.8 dBFS, -11.1 LUFS, brightness 2.4 kHz, bandwidth 20.5 kHz, noise floor -18 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 25.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.95,
+     "z": 3.89,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.01
+      ],
+      [
+       "a man humming over strings",
+       0.001
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.038
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.758
+     ],
+     [
+      "Violin, fiddle",
+      0.681
+     ],
+     [
+      "Musical instrument",
+      0.505
+     ],
+     [
+      "Bowed string instrument",
+      0.18
+     ],
+     [
+      "Harpsichord",
+      0.119
+     ]
+    ],
+    "summary": "2.50 s busy, 3.6 onsets/s, tonal, pitch ~245 Hz (B3) (attack 137 ms). Music (AudioSet Music 0.76). Unvalidated hints - genre: classical string quartet (z +3.1), chiptune video game music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.8), uplifting and hopeful music (z +2.2). No sound-effect description stands out (closest: a kettle whistling z +1.7, a sustained glass harp tone z +1.6; tentative). AudioSet: Music 0.76, Violin, fiddle 0.68, Musical instrument 0.51. peak -0.4 dBFS, -10.4 LUFS, brightness 2.6 kHz, bandwidth 20.5 kHz, noise floor -23 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 27.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.924,
+     "z": 3.31,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.037
+      ],
+      [
+       "a man humming over strings",
+       0.003
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.036
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.67
+     ],
+     [
+      "Violin, fiddle",
+      0.543
+     ],
+     [
+      "Musical instrument",
+      0.51
+     ],
+     [
+      "Bowed string instrument",
+      0.155
+     ],
+     [
+      "Classical music",
+      0.051
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~101 Hz (G2) (attack 77 ms). Music (AudioSet Music 0.67). Unvalidated hints - genre: classical string quartet (z +3.0); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), celebratory and joyful music (z +2.7). No sound-effect description stands out (closest: a sustained glass harp tone z +1.8, a finger squeaking on glass z +1.8; tentative). AudioSet: Music 0.67, Violin, fiddle 0.54, Musical instrument 0.51. peak -0.3 dBFS, -10.2 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, noise floor -17 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 30.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.707,
+     "z": 3.05,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.001
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.098
+      ],
+      [
+       "a man humming over strings",
+       0.012
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.182
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Violin, fiddle",
+      0.766
+     ],
+     [
+      "Music",
+      0.65
+     ],
+     [
+      "Musical instrument",
+      0.615
+     ],
+     [
+      "Bowed string instrument",
+      0.191
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~292 Hz (D4) (attack 12 ms). Music (AudioSet Music 0.65). Unvalidated hints - genre: classical string quartet (z +2.7), solo piano music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.8), uplifting and hopeful music (z +2.3). Sounds most like: a kettle whistling (z +2.0), a sustained glass harp tone (z +2.0), a finger squeaking on glass (z +1.7) [weak reading]. Other readings: birds singing in the morning (ambience, z +1.5). AudioSet: Violin, fiddle 0.77, Music 0.65, Musical instrument 0.61. peak -0.3 dBFS, -9.9 LUFS, brightness 2.8 kHz, bandwidth 20.5 kHz, noise floor -18 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 32.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.951,
+     "z": 2.98,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.001
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.028
+      ],
+      [
+       "a man humming over strings",
+       0.007
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.013
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Violin, fiddle",
+      0.755
+     ],
+     [
+      "Music",
+      0.688
+     ],
+     [
+      "Musical instrument",
+      0.423
+     ],
+     [
+      "Bowed string instrument",
+      0.267
+     ],
+     [
+      "Pizzicato",
+      0.111
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~248 Hz (B3) (attack 260 ms). Music (AudioSet Music 0.69). Unvalidated hints - genre: classical string quartet (z +2.6), chiptune video game music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): celebratory and joyful music (z +2.8), uplifting and hopeful music (z +2.6). No sound-effect description stands out (closest: a balloon squeak z +1.5, a music box melody z +1.4; tentative). AudioSet: Violin, fiddle 0.76, Music 0.69, Musical instrument 0.42. peak -0.1 dBFS, -10.5 LUFS, brightness 2.2 kHz, bandwidth 20.5 kHz, noise floor -21 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 35.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.991,
+     "z": 3.98,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.007
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.683
+     ],
+     [
+      "Violin, fiddle",
+      0.654
+     ],
+     [
+      "Musical instrument",
+      0.525
+     ],
+     [
+      "Bowed string instrument",
+      0.225
+     ],
+     [
+      "String section",
+      0.052
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~131 Hz (C3) (attack 0 ms). Music (AudioSet Music 0.68). Unvalidated hints - genre: classical string quartet (z +3.1); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.8), uplifting and hopeful music (z +2.6). No sound-effect description stands out (closest: a sustained glass harp tone z +1.7, a music box melody z +1.4; tentative). AudioSet: Music 0.68, Violin, fiddle 0.65, Musical instrument 0.53. peak 0.3 dBFS, -9.6 LUFS, brightness 2.1 kHz, bandwidth 20.5 kHz, noise floor -22 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 37.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.992,
+     "z": 4.55,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.002
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.006
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.71
+     ],
+     [
+      "Violin, fiddle",
+      0.409
+     ],
+     [
+      "Musical instrument",
+      0.366
+     ],
+     [
+      "Harpsichord",
+      0.191
+     ],
+     [
+      "Bowed string instrument",
+      0.123
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~105 Hz (Ab2) (attack 31 ms). Music (AudioSet Music 0.71). Unvalidated hints - genre: classical string quartet (z +3.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.6), triumphant and heroic music (z +2.6). Sounds most like: a sustained glass harp tone (z +2.1), a finger squeaking on glass (z +1.6), a balloon squeak (z +1.5) [weak reading]. Other readings: a kettle whistling (everyday, z +1.3). AudioSet: Music 0.71, Violin, fiddle 0.41, Musical instrument 0.37. peak -0.7 dBFS, -12.4 LUFS, brightness 2.5 kHz, bandwidth 20.5 kHz, noise floor -23 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 40.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 4.62,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.001
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.654
+     ],
+     [
+      "Violin, fiddle",
+      0.407
+     ],
+     [
+      "Musical instrument",
+      0.254
+     ],
+     [
+      "Bowed string instrument",
+      0.123
+     ],
+     [
+      "Harpsichord",
+      0.118
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~131 Hz (C3) (attack 81 ms). Music (AudioSet Music 0.65). Unvalidated hints - genre: classical string quartet (z +3.9), solo piano music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.6). Sounds most like: a sustained glass harp tone (z +2.4), a balloon squeak (z +2.1), a finger squeaking on glass (z +1.9) [weak reading]. Other readings: a kettle whistling (everyday, z +1.5). AudioSet: Music 0.65, Violin, fiddle 0.41, Musical instrument 0.25. peak -1.7 dBFS, -13.1 LUFS, brightness 2.2 kHz, bandwidth 20.5 kHz, noise floor -25 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 42.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 4.8,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.002
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.74
+     ],
+     [
+      "Violin, fiddle",
+      0.62
+     ],
+     [
+      "Musical instrument",
+      0.444
+     ],
+     [
+      "Bowed string instrument",
+      0.314
+     ],
+     [
+      "Harpsichord",
+      0.133
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~147 Hz (D3) (attack 142 ms). Music (AudioSet Music 0.74). Unvalidated hints - genre: classical string quartet (z +3.8), chiptune video game music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.7), triumphant and heroic music (z +2.2). Sounds most like: a sustained glass harp tone (z +2.1), a finger squeaking on glass (z +1.3), a balloon squeak (z +1.3) [weak reading]. Other readings: a kettle whistling (everyday, z +1.3). AudioSet: Music 0.74, Violin, fiddle 0.62, Musical instrument 0.44. peak -0.2 dBFS, -11.6 LUFS, brightness 2.1 kHz, bandwidth 16.3 kHz, noise floor -22 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 45.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.939,
+     "z": 3.63,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.015
+      ],
+      [
+       "a man humming over strings",
+       0.003
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.042
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.712
+     ],
+     [
+      "Violin, fiddle",
+      0.548
+     ],
+     [
+      "Musical instrument",
+      0.492
+     ],
+     [
+      "Bowed string instrument",
+      0.124
+     ],
+     [
+      "Harpsichord",
+      0.071
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~195 Hz (G3) (attack 44 ms). Music (AudioSet Music 0.71). Unvalidated hints - genre: classical string quartet (z +3.1), chiptune video game music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.8), dark and tense music (z +2.2). No sound-effect description stands out (closest: a music box melody z +1.8, a sustained glass harp tone z +1.5; tentative). AudioSet: Music 0.71, Violin, fiddle 0.55, Musical instrument 0.49. peak -0.2 dBFS, -11.1 LUFS, brightness 2.6 kHz, bandwidth 20.5 kHz, noise floor -22 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 47.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.965,
+     "z": 3.67,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.019
+      ],
+      [
+       "a man humming over strings",
+       0.003
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.013
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.664
+     ],
+     [
+      "Violin, fiddle",
+      0.637
+     ],
+     [
+      "Musical instrument",
+      0.435
+     ],
+     [
+      "Bowed string instrument",
+      0.212
+     ],
+     [
+      "Harpsichord",
+      0.09
+     ]
+    ],
+    "summary": "2.50 s busy, 3.6 onsets/s, tonal, pitch ~196 Hz (G3) (attack 231 ms). Music (AudioSet Music 0.66). Unvalidated hints - genre: classical string quartet (z +3.4), chiptune video game music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +3.2), uplifting and hopeful music (z +2.4). Sounds most like: a music box melody (z +2.0), a finger squeaking on glass (z +1.7), a sustained glass harp tone (z +1.7) [weak reading]. Other readings: a kettle whistling (everyday, z +1.2). AudioSet: Music 0.66, Violin, fiddle 0.64, Musical instrument 0.43. peak -0.7 dBFS, -11.5 LUFS, brightness 2.7 kHz, bandwidth 20.5 kHz, noise floor -23 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 50.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.971,
+     "z": 4.0,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.006
+      ],
+      [
+       "a man humming over strings",
+       0.001
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.022
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Violin, fiddle",
+      0.682
+     ],
+     [
+      "Music",
+      0.63
+     ],
+     [
+      "Musical instrument",
+      0.537
+     ],
+     [
+      "Bowed string instrument",
+      0.199
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~247 Hz (B3) (attack 148 ms). Music (AudioSet Music 0.63). Unvalidated hints - genre: classical string quartet (z +3.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), celebratory and joyful music (z +2.7). Sounds most like: a sustained glass harp tone (z +2.3), a celesta note (z +1.6), a kettle whistling (z +1.5) [weak reading]. Other readings: a finger squeaking on glass (foley, z +1.3), a quiet countryside morning (ambience, z +1.3). AudioSet: Violin, fiddle 0.68, Music 0.63, Musical instrument 0.54. peak -0.1 dBFS, -10.5 LUFS, brightness 2.4 kHz, bandwidth 20.5 kHz, noise floor -18 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 52.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 4.88,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.728
+     ],
+     [
+      "Violin, fiddle",
+      0.416
+     ],
+     [
+      "Musical instrument",
+      0.348
+     ],
+     [
+      "Bowed string instrument",
+      0.165
+     ],
+     [
+      "Harpsichord",
+      0.105
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~156 Hz (Eb3) (attack 135 ms). Music (AudioSet Music 0.73). Unvalidated hints - genre: classical string quartet (z +4.3); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.6), triumphant and heroic music (z +2.5). Sounds most like: a sustained glass harp tone (z +2.0), a finger squeaking on glass (z +1.5), a rubber stretch (z +1.4) [weak reading]. Other readings: a kettle whistling (everyday, z +1.2). AudioSet: Music 0.73, Violin, fiddle 0.42, Musical instrument 0.35. peak -0.1 dBFS, -13.2 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, noise floor -24 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 55.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.975,
+     "z": 4.34,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.006
+      ],
+      [
+       "a man humming over strings",
+       0.001
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.019
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.737
+     ],
+     [
+      "Musical instrument",
+      0.53
+     ],
+     [
+      "Violin, fiddle",
+      0.466
+     ],
+     [
+      "Bowed string instrument",
+      0.247
+     ],
+     [
+      "Guitar",
+      0.121
+     ]
+    ],
+    "summary": "2.50 s busy, 2.8 onsets/s, tonal, pitch ~175 Hz (F3) (attack 195 ms). Music (AudioSet Music 0.74). Unvalidated hints - genre: classical string quartet (z +3.5); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), uplifting and hopeful music (z +2.3). Sounds most like: a sustained glass harp tone (z +2.0), a kettle whistling (z +1.8), a finger squeaking on glass (z +1.7) [weak reading]. Other readings: birds singing in the morning (ambience, z +1.4). AudioSet: Music 0.74, Musical instrument 0.53, Violin, fiddle 0.47. peak 0.1 dBFS, -10.2 LUFS, brightness 2.2 kHz, bandwidth 20.5 kHz, noise floor -21 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 57.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.926,
+     "z": 3.21,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.001
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.02
+      ],
+      [
+       "a man humming over strings",
+       0.036
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.017
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.567
+     ],
+     [
+      "Violin, fiddle",
+      0.541
+     ],
+     [
+      "Musical instrument",
+      0.517
+     ],
+     [
+      "Bowed string instrument",
+      0.223
+     ],
+     [
+      "String section",
+      0.067
+     ]
+    ],
+    "summary": "2.50 s busy, 4.4 onsets/s, tonal, pitch ~161 Hz (E3) (attack 246 ms). Music (AudioSet Music 0.57). Unvalidated hints - genre: classical string quartet (z +2.9); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +3.5), romantic music (z +2.9). Sounds most like: a sustained glass harp tone (z +2.0), a finger squeaking on glass (z +1.6), a music box melody (z +1.5) [weak reading]. Other readings: birds singing in the morning (ambience, z +1.1). AudioSet: Music 0.57, Violin, fiddle 0.54, Musical instrument 0.52. peak 0.0 dBFS, -11.6 LUFS, brightness 1.9 kHz, bandwidth 20.5 kHz, noise floor -22 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 60.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.998,
+     "z": 5.09,
+     "alts": [
+      [
+       "a choir singing over strings",
+       0.0
+      ],
+      [
+       "an opera singer with a string quartet",
+       0.001
+      ],
+      [
+       "a man humming over strings",
+       0.0
+      ],
+      [
+       "a woman singing over a harpsichord",
+       0.002
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.659
+     ],
+     [
+      "Musical instrument",
+      0.512
+     ],
+     [
+      "Violin, fiddle",
+      0.495
+     ],
+     [
+      "Bowed string instrument",
+      0.216
+     ],
+     [
+      "Piano",
+      0.108
+     ]
+    ],
+    "summary": "2.50 s busy, 2.4 onsets/s, tonal, pitch ~66 Hz (C2) (attack 0 ms, decays in 2.1 s). Music (AudioSet Music 0.66). Unvalidated hints - genre: classical string quartet (z +3.9), solo piano music (z +2.6); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.7). Sounds most like: a sustained glass harp tone (z +2.1), a balloon squeak (z +1.5), church bells (z +1.4) [weak reading]. Other readings: a kettle whistling (everyday, z +1.2). AudioSet: Music 0.66, Musical instrument 0.51, Violin, fiddle 0.49. peak -0.2 dBFS, -11.6 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -49 dBFS, side/mid -11 dB."
+   }
+  ],
+  "find_groove_4s": {
+   "summary": "Best moments for 'a stately, pompous Baroque minuet for string quartet and harpsichord' in E1.mp3 (read as either a one-shot or a continuous sound; searched all 64.9 s: 32 windows of ~4.0 s + 48 onset-based candidates (two stages: events inside the 6 best windows)): 1:00.00-1:04.00 (4.00 s window, z +4.8 strong); 0:10.00-0:14.00 (4.00 s window, z +4.4 strong); 0:50.00-0:54.00 (4.00 s window, z +4.4 strong); 0:34.00-0:38.00 (4.00 s window, z +4.2 strong); 0:44.00-0:48.00 (4.00 s window, z +4.2 strong). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are plain stretches: crossfade them; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-pop/claude-youtube/brain-dose/ep01/audio/score/E1.mp3",
+   "query": "a stately, pompous Baroque minuet for string quartet and harpsichord",
+   "query_kind": "either",
+   "query_kind_score": -0.131,
+   "duration": 64.862,
+   "n_candidates": 80,
+   "n_windows": 32,
+   "n_events": 48,
+   "segments": [
+    {
+     "start": 60.0,
+     "end": 64.0,
+     "duration": 4.0,
+     "score": 4.88,
+     "z": 4.88,
+     "cosine": 0.393,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -0.3,
+     "tail_db": -196.0,
+     "cut": ""
+    },
+    {
+     "start": 10.0,
+     "end": 14.0,
+     "duration": 4.0,
+     "score": 4.44,
+     "z": 4.44,
+     "cosine": 0.329,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": 0.1,
+     "head_db": -14.8,
+     "tail_db": -7.3,
+     "cut": ""
+    },
+    {
+     "start": 50.0,
+     "end": 54.0,
+     "duration": 4.0,
+     "score": 4.43,
+     "z": 4.43,
+     "cosine": 0.299,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.1,
+     "head_db": -12.1,
+     "tail_db": -19.8,
+     "cut": ""
+    },
+    {
+     "start": 34.0,
+     "end": 38.0,
+     "duration": 4.0,
+     "score": 4.28,
+     "z": 4.28,
+     "cosine": 0.354,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": 0.3,
+     "head_db": -8.8,
+     "tail_db": -12.0,
+     "cut": ""
+    },
+    {
+     "start": 44.0,
+     "end": 48.0,
+     "duration": 4.0,
+     "score": 4.26,
+     "z": 4.26,
+     "cosine": 0.313,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -15.3,
+     "tail_db": -11.0,
+     "cut": ""
+    }
+   ]
+  },
+  "find_ending_2s": {
+   "summary": "Best moments for 'a chamber ensemble ending on a final chord' in E1.mp3 (read as either a one-shot or a continuous sound; searched all 64.9 s: 40 windows of ~2.0 s + 48 onset-based candidates (two stages: events inside the 6 best windows)): 0:12.89-0:14.89 (2.00 s window, z +2.9 plausible); 0:17.73-0:19.73 (2.00 s window, z +2.9 plausible); 1:01.25-1:03.25 (2.00 s window, z +2.7 plausible). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are plain stretches: crossfade them; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-pop/claude-youtube/brain-dose/ep01/audio/score/E1.mp3",
+   "query": "a chamber ensemble ending on a final chord",
+   "query_kind": "either",
+   "query_kind_score": -0.228,
+   "duration": 64.862,
+   "n_candidates": 88,
+   "n_windows": 40,
+   "n_events": 48,
+   "segments": [
+    {
+     "start": 12.895,
+     "end": 14.895,
+     "duration": 2.0,
+     "score": 2.92,
+     "z": 2.92,
+     "cosine": 0.227,
+     "verdict": "plausible",
+     "kind": "window",
+     "peak_dbfs": -0.0,
+     "head_db": -13.7,
+     "tail_db": -13.1,
+     "cut": ""
+    },
+    {
+     "start": 17.73,
+     "end": 19.73,
+     "duration": 2.0,
+     "score": 2.91,
+     "z": 2.91,
+     "cosine": 0.255,
+     "verdict": "plausible",
+     "kind": "window",
+     "peak_dbfs": -2.6,
+     "head_db": -8.8,
+     "tail_db": -10.4,
+     "cut": ""
+    },
+    {
+     "start": 61.25,
+     "end": 63.25,
+     "duration": 2.0,
+     "score": 2.73,
+     "z": 2.73,
+     "cosine": 0.254,
+     "verdict": "plausible",
+     "kind": "window",
+     "peak_dbfs": -8.3,
+     "head_db": 0.0,
+     "tail_db": -74.3,
+     "cut": ""
+    }
+   ]
+  }
+ },
+ "E2": {
+  "facts": {
+   "duration_s": 62.2,
+   "tempo_bpm": 76.0,
+   "beat_period_s": 0.7895,
+   "beats_s": [
+    0.093,
+    0.813,
+    1.602,
+    2.415,
+    3.204,
+    3.971,
+    4.737,
+    5.573,
+    6.339,
+    7.129,
+    7.941,
+    8.731,
+    9.497,
+    10.286,
+    11.053,
+    11.819,
+    12.608,
+    13.398,
+    14.164,
+    14.977,
+    15.79,
+    16.602,
+    17.392,
+    18.135,
+    18.878,
+    19.667,
+    20.503,
+    21.316,
+    22.059,
+    22.848,
+    23.638,
+    24.427,
+    25.217,
+    25.983,
+    26.749,
+    27.562,
+    28.352,
+    29.164,
+    29.931,
+    30.697,
+    31.486,
+    32.276,
+    33.065,
+    33.831,
+    34.644,
+    35.434,
+    36.223,
+    37.036,
+    37.825,
+    38.592,
+    39.404,
+    40.194,
+    40.983,
+    41.796,
+    42.585,
+    43.352,
+    44.141,
+    44.907,
+    45.674,
+    46.463,
+    47.276,
+    48.089,
+    48.855,
+    49.644,
+    50.457,
+    51.223,
+    52.013,
+    52.802,
+    53.592,
+    54.381,
+    55.171
+   ],
+   "downbeats_s": [
+    0.093,
+    3.204,
+    6.339,
+    9.497,
+    12.608,
+    15.79,
+    18.878,
+    22.059,
+    25.217,
+    28.352,
+    31.486,
+    34.644,
+    37.825,
+    40.983,
+    44.141,
+    47.276,
+    50.457,
+    53.592
+   ],
+   "downbeat_phase_low_flux": [
+    233.22,
+    15.54,
+    205.95,
+    15.85
+   ],
+   "tuning_cents": -4.0,
+   "key": [
+    [
+     0.928,
+     "F major"
+    ],
+    [
+     0.708,
+     "D minor"
+    ],
+    [
+     0.67,
+     "C major"
+    ]
+   ],
+   "key_last_6s": [
+    [
+     0.744,
+     "F major"
+    ],
+    [
+     0.718,
+     "F minor"
+    ],
+    [
+     0.436,
+     "C major"
+    ]
+   ],
+   "hits": [
+    {
+     "t": 3.181,
+     "level_db": -9.8,
+     "drop_db": "8.0"
+    },
+    {
+     "t": 3.239,
+     "level_db": -10.0,
+     "drop_db": "8.8"
+    },
+    {
+     "t": 7.93,
+     "level_db": -7.7,
+     "drop_db": "12.5"
+    },
+    {
+     "t": 14.141,
+     "level_db": -13.7,
+     "drop_db": "8.8"
+    },
+    {
+     "t": 15.766,
+     "level_db": -10.6,
+     "drop_db": "7.5"
+    },
+    {
+     "t": 15.824,
+     "level_db": -10.1,
+     "drop_db": "9.7"
+    },
+    {
+     "t": 26.738,
+     "level_db": -6.0,
+     "drop_db": "13.4"
+    },
+    {
+     "t": 35.434,
+     "level_db": -10.6,
+     "drop_db": "8.5"
+    },
+    {
+     "t": 37.024,
+     "level_db": -7.7,
+     "drop_db": "6.1"
+    },
+    {
+     "t": 42.957,
+     "level_db": -6.8,
+     "drop_db": "7.3"
+    },
+    {
+     "t": 47.253,
+     "level_db": -5.1,
+     "drop_db": "9.4"
+    },
+    {
+     "t": 56.738,
+     "level_db": -7.8,
+     "drop_db": "10.5"
+    }
+   ],
+   "rms_db_250ms": [
+    -16.9,
+    -19.8,
+    -23.9,
+    -18.3,
+    -23.1,
+    -24.2,
+    -18.5,
+    -20.4,
+    -23.5,
+    -18.6,
+    -20.5,
+    -23.7,
+    -14.5,
+    -15.9,
+    -20.3,
+    -22.4,
+    -18.8,
+    -18.5,
+    -14.9,
+    -13.9,
+    -15.7,
+    -14.9,
+    -14.8,
+    -14.0,
+    -16.5,
+    -12.6,
+    -15.3,
+    -14.8,
+    -12.8,
+    -13.9,
+    -17.1,
+    -13.3,
+    -17.8,
+    -27.3,
+    -18.5,
+    -14.6,
+    -13.0,
+    -13.2,
+    -11.0,
+    -10.0,
+    -10.7,
+    -11.4,
+    -14.4,
+    -15.8,
+    -9.6,
+    -9.6,
+    -10.2,
+    -13.2,
+    -11.2,
+    -12.6,
+    -12.2,
+    -16.2,
+    -18.9,
+    -15.8,
+    -18.1,
+    -20.8,
+    -16.4,
+    -18.9,
+    -27.0,
+    -22.4,
+    -21.2,
+    -26.2,
+    -25.3,
+    -14.3,
+    -19.0,
+    -23.7,
+    -17.3,
+    -13.9,
+    -9.9,
+    -12.6,
+    -12.6,
+    -12.6,
+    -10.9,
+    -13.7,
+    -10.8,
+    -12.0,
+    -15.3,
+    -14.4,
+    -13.5,
+    -12.4,
+    -15.5,
+    -18.1,
+    -14.2,
+    -17.5,
+    -15.7,
+    -13.8,
+    -11.4,
+    -10.5,
+    -12.7,
+    -12.7,
+    -9.6,
+    -13.0,
+    -14.4,
+    -16.7,
+    -13.4,
+    -11.4,
+    -13.8,
+    -15.2,
+    -14.9,
+    -13.8,
+    -12.5,
+    -14.8,
+    -17.8,
+    -15.1,
+    -14.7,
+    -16.7,
+    -13.0,
+    -12.8,
+    -22.9,
+    -27.6,
+    -17.5,
+    -21.4,
+    -24.2,
+    -16.3,
+    -19.0,
+    -22.9,
+    -20.2,
+    -19.7,
+    -19.4,
+    -12.6,
+    -12.7,
+    -11.8,
+    -12.2,
+    -13.5,
+    -13.8,
+    -12.0,
+    -13.9,
+    -14.8,
+    -14.1,
+    -12.1,
+    -15.9,
+    -19.5,
+    -15.1,
+    -15.2,
+    -16.1,
+    -13.7,
+    -12.3,
+    -13.7,
+    -13.7,
+    -14.3,
+    -16.1,
+    -14.3,
+    -17.2,
+    -18.7,
+    -16.3,
+    -11.7,
+    -12.4,
+    -13.2,
+    -10.6,
+    -13.9,
+    -13.7,
+    -13.0,
+    -15.4,
+    -14.9,
+    -12.8,
+    -14.3,
+    -16.8,
+    -13.0,
+    -13.4,
+    -14.7,
+    -14.7,
+    -15.5,
+    -16.7,
+    -18.0,
+    -16.7,
+    -14.8,
+    -15.0,
+    -14.6,
+    -15.3,
+    -11.8,
+    -10.1,
+    -7.8,
+    -12.4,
+    -14.0,
+    -12.6,
+    -9.0,
+    -14.4,
+    -15.1,
+    -15.2,
+    -18.1,
+    -21.3,
+    -16.6,
+    -14.3,
+    -14.7,
+    -12.8,
+    -13.7,
+    -16.9,
+    -14.9,
+    -13.4,
+    -9.6,
+    -13.7,
+    -11.9,
+    -11.9,
+    -17.0,
+    -19.0,
+    -15.4,
+    -16.0,
+    -16.6,
+    -13.3,
+    -13.0,
+    -13.0,
+    -12.3,
+    -15.0,
+    -17.7,
+    -15.7,
+    -16.0,
+    -19.3,
+    -19.0,
+    -15.1,
+    -18.3,
+    -22.0,
+    -15.9,
+    -22.1,
+    -28.9,
+    -14.7,
+    -14.5,
+    -10.6,
+    -12.4,
+    -15.7,
+    -15.7,
+    -15.1,
+    -14.6,
+    -11.8,
+    -16.1,
+    -18.2,
+    -20.3,
+    -15.3,
+    -14.2,
+    -16.8,
+    -15.9,
+    -13.1,
+    -15.3,
+    -18.4,
+    -17.0,
+    -16.8,
+    -21.5,
+    -25.6,
+    -32.1,
+    -39.4,
+    -40.2,
+    -41.4,
+    -46.7,
+    -50.7,
+    -55.5,
+    -60.7,
+    -65.5,
+    -73.3,
+    -82.0,
+    -100.0
+   ]
+  },
+  "describe": "62.20 s long recording, loudness range 6 LU. Music (AudioSet Music 0.51). Unvalidated hints - genre: classical string quartet (z +3.9), jazz music (z +3.0); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.3). Sounds most like: a sustained glass harp tone (z +2.6), a celesta note (z +2.0), a kalimba note (z +2.0) [plausible reading]. Other readings: an airplane flying overhead (ambience, z +1.1), a pen click (foley, z +1.0). AudioSet: Cello 0.80, Double bass 0.76, Bowed string instrument 0.72. peak -0.1 dBFS, -11.9 LUFS, brightness 907 Hz, bandwidth 10.2 kHz, side/mid -11 dB. Windows that read differently: 0:00.00-0:10.00 a sustained glass harp tone (z +2.6; AudioSet Cello 0.80); 0:52.20-1:02.20 a kalimba note (z +2.4; AudioSet Cello 0.76).",
+  "audioset": [
+   {
+    "label": "Cello",
+    "p": 0.796
+   },
+   {
+    "label": "Double bass",
+    "p": 0.758
+   },
+   {
+    "label": "Bowed string instrument",
+    "p": 0.723
+   },
+   {
+    "label": "Music",
+    "p": 0.515
+   },
+   {
+    "label": "Pizzicato",
+    "p": 0.295
+   }
+  ],
+  "vocal_windows": [
+   0.0
+  ],
+  "windows": [
+   {
+    "t": 0.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.1,
+     "z": 2.44,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.009
+      ],
+      [
+       "a man humming over a piano",
+       0.013
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.878
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.456
+     ],
+     [
+      "Pizzicato",
+      0.33
+     ],
+     [
+      "Harp",
+      0.219
+     ],
+     [
+      "Bowed string instrument",
+      0.211
+     ],
+     [
+      "Double bass",
+      0.138
+     ]
+    ],
+    "summary": "2.50 s busy, 2.0 onsets/s, tonal, pitch ~87 Hz (F2) (attack 44 ms). Sounds most like: a sustained glass harp tone (z +2.7), a kalimba note (z +2.1), a music box melody (z +1.9) [plausible reading]. Other readings: a cow mooing (everyday, z +1.7), a finger squeaking on glass (foley, z +1.5). Unvalidated hint: pizzicato strings (z +3.1). AudioSet: Music 0.46, Pizzicato 0.33, Harp 0.22. peak -6.0 dBFS, -18.6 LUFS, brightness 370 Hz, bandwidth 5.1 kHz, noise floor -26 dBFS, side/mid -14 dB."
+   },
+   {
+    "t": 2.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.871,
+     "z": 4.09,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.103
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.026
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.532
+     ],
+     [
+      "Music",
+      0.447
+     ],
+     [
+      "Double bass",
+      0.409
+     ],
+     [
+      "Cello",
+      0.406
+     ],
+     [
+      "Pizzicato",
+      0.379
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~87 Hz (F2) (attack 22 ms). Sounds most like: a sustained glass harp tone (z +2.4), a kalimba note (z +2.2), a music box melody (z +2.0) [weak reading]. Other readings: a finger squeaking on glass (foley, z +1.3). Unvalidated hint: pizzicato strings (z +3.9). AudioSet: Bowed string instrument 0.53, Music 0.45, Double bass 0.41. peak -1.8 dBFS, -15.2 LUFS, brightness 559 Hz, bandwidth 5.1 kHz, noise floor -25 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 5.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 5.59,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.005
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Double bass",
+      0.633
+     ],
+     [
+      "Cello",
+      0.541
+     ],
+     [
+      "Bowed string instrument",
+      0.514
+     ],
+     [
+      "Music",
+      0.406
+     ],
+     [
+      "Musical instrument",
+      0.178
+     ]
+    ],
+    "summary": "2.50 s busy, 6.0 onsets/s, tonal, pitch ~88 Hz (F2) (attack 141 ms). Sounds most like: a sustained glass harp tone (z +2.7), a singing bowl (z +2.1), a celesta note (z +2.0) [plausible reading]. Other readings: an airplane flying overhead (ambience, z +1.5), a horse galloping (nature, z +1.3). Unvalidated hint: classical string quartet (z +4.3). AudioSet: Double bass 0.63, Cello 0.54, Bowed string instrument 0.51. peak -0.7 dBFS, -12.0 LUFS, brightness 863 Hz, bandwidth 8.1 kHz, noise floor -17 dBFS, side/mid -13 dB."
+   },
+   {
+    "t": 7.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.997,
+     "z": 5.95,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.002
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Cello",
+      0.524
+     ],
+     [
+      "Double bass",
+      0.501
+     ],
+     [
+      "Bowed string instrument",
+      0.419
+     ],
+     [
+      "Music",
+      0.364
+     ],
+     [
+      "Musical instrument",
+      0.136
+     ]
+    ],
+    "summary": "2.50 s busy, 2.4 onsets/s, tonal, pitch ~88 Hz (F2) (attack 11 ms). No sound-effect description stands out (closest: a sustained glass harp tone z +1.9, a celesta note z +1.9; tentative). Unvalidated hint: classical string quartet (z +4.3). AudioSet: Cello 0.52, Double bass 0.50, Bowed string instrument 0.42. peak -0.2 dBFS, -11.5 LUFS, brightness 878 Hz, bandwidth 6.5 kHz, noise floor -27 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 10.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.994,
+     "z": 5.34,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.006
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.57
+     ],
+     [
+      "Bowed string instrument",
+      0.474
+     ],
+     [
+      "Cello",
+      0.4
+     ],
+     [
+      "Double bass",
+      0.339
+     ],
+     [
+      "Musical instrument",
+      0.231
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s, tonal, pitch ~93 Hz (F#2) (attack 61 ms). Music (AudioSet Music 0.57). Unvalidated hints - genre: classical string quartet (z +3.8), jazz music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: a sustained glass harp tone (z +3.0), a singing bowl (z +2.1), a celesta note (z +1.9) [clear reading]. AudioSet: Music 0.57, Bowed string instrument 0.47, Cello 0.40. peak -0.2 dBFS, -9.0 LUFS, brightness 837 Hz, bandwidth 8.1 kHz, noise floor -16 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 12.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.818,
+     "z": 4.18,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.143
+      ],
+      [
+       "a man humming over a piano",
+       0.001
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.038
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.448
+     ],
+     [
+      "Bowed string instrument",
+      0.376
+     ],
+     [
+      "Cello",
+      0.342
+     ],
+     [
+      "Double bass",
+      0.302
+     ],
+     [
+      "Musical instrument",
+      0.118
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~66 Hz (C2) (attack 68 ms). Sounds most like: a sustained glass harp tone (z +2.4), a kalimba note (z +2.1), a celesta note (z +1.8) [weak reading]. Other readings: a cow mooing (everyday, z +1.3). Unvalidated hint: sad and melancholic music (z +3.1). AudioSet: Music 0.45, Bowed string instrument 0.38, Cello 0.34. peak -0.2 dBFS, -14.8 LUFS, brightness 1.1 kHz, bandwidth 12.9 kHz, noise floor -29 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 15.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.99,
+     "z": 4.64,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.007
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.003
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.573
+     ],
+     [
+      "Cello",
+      0.529
+     ],
+     [
+      "Music",
+      0.462
+     ],
+     [
+      "Double bass",
+      0.416
+     ],
+     [
+      "Musical instrument",
+      0.249
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~88 Hz (F2) (attack 32 ms). Sounds most like: a sustained glass harp tone (z +2.6), a celesta note (z +1.9), a music box melody (z +1.7) [plausible reading]. Other readings: a finger squeaking on glass (foley, z +1.1). Unvalidated hint: pizzicato strings (z +4.0). AudioSet: Bowed string instrument 0.57, Cello 0.53, Music 0.46. peak -1.7 dBFS, -13.3 LUFS, brightness 584 Hz, bandwidth 8.1 kHz, noise floor -26 dBFS, side/mid -14 dB."
+   },
+   {
+    "t": 17.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.991,
+     "z": 5.47,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.009
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Cello",
+      0.564
+     ],
+     [
+      "Music",
+      0.543
+     ],
+     [
+      "Bowed string instrument",
+      0.503
+     ],
+     [
+      "Double bass",
+      0.468
+     ],
+     [
+      "Musical instrument",
+      0.245
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~58 Hz (Bb1) (attack 124 ms). Music (AudioSet Music 0.54). Unvalidated hints - genre: classical string quartet (z +4.1), drum and bass music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.5). Sounds most like: a sustained glass harp tone (z +2.2), an airplane flying overhead (z +2.0), a singing bowl (z +2.0) [weak reading]. Other readings: a low rumble (impacts, z +1.5). AudioSet: Cello 0.56, Music 0.54, Bowed string instrument 0.50. peak -0.2 dBFS, -10.1 LUFS, brightness 898 Hz, bandwidth 6.5 kHz, noise floor -16 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 20.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 5.91,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.005
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Double bass",
+      0.461
+     ],
+     [
+      "Cello",
+      0.402
+     ],
+     [
+      "Music",
+      0.34
+     ],
+     [
+      "Bowed string instrument",
+      0.3
+     ],
+     [
+      "Musical instrument",
+      0.073
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~74 Hz (D2) (attack 5 ms). No sound-effect description stands out (closest: a singing bowl z +1.9, a celesta note z +1.7; tentative). Unvalidated hint: classical string quartet (z +3.9). AudioSet: Double bass 0.46, Cello 0.40, Music 0.34. peak -0.6 dBFS, -11.3 LUFS, brightness 845 Hz, bandwidth 6.5 kHz, noise floor -18 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 22.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.971,
+     "z": 5.33,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.029
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Cello",
+      0.526
+     ],
+     [
+      "Music",
+      0.454
+     ],
+     [
+      "Bowed string instrument",
+      0.433
+     ],
+     [
+      "Double bass",
+      0.408
+     ],
+     [
+      "Musical instrument",
+      0.181
+     ]
+    ],
+    "summary": "2.50 s busy, 5.2 onsets/s, tonal, pitch ~116 Hz (Bb2) (attack 60 ms). Sounds most like: a sustained glass harp tone (z +2.4), a singing bowl (z +2.4), a celesta note (z +2.1) [weak reading]. Other readings: a horse galloping (nature, z +1.7), an airplane flying overhead (ambience, z +1.4). Unvalidated hint: classical string quartet (z +3.4). AudioSet: Cello 0.53, Music 0.45, Bowed string instrument 0.43. peak -0.5 dBFS, -11.1 LUFS, brightness 933 Hz, bandwidth 6.5 kHz, noise floor -17 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 25.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.985,
+     "z": 5.23,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.014
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.001
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.461
+     ],
+     [
+      "Cello",
+      0.374
+     ],
+     [
+      "Double bass",
+      0.301
+     ],
+     [
+      "Bowed string instrument",
+      0.274
+     ],
+     [
+      "Musical instrument",
+      0.116
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~87 Hz (F2) (attack 50 ms). Sounds most like: a sustained glass harp tone (z +2.4), a singing bowl (z +1.9), a celesta note (z +1.9) [weak reading]. Other readings: an airplane flying overhead (ambience, z +1.1). Unvalidated hint: classical string quartet (z +3.5). AudioSet: Music 0.46, Cello 0.37, Double bass 0.30. peak -0.2 dBFS, -12.6 LUFS, brightness 908 Hz, bandwidth 6.5 kHz, noise floor -27 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 27.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.988,
+     "z": 4.72,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.012
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.537
+     ],
+     [
+      "Cello",
+      0.434
+     ],
+     [
+      "Music",
+      0.403
+     ],
+     [
+      "Double bass",
+      0.277
+     ],
+     [
+      "Musical instrument",
+      0.237
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s (attack 50 ms). Sounds most like: a sustained glass harp tone (z +2.3), a music box melody (z +1.8), a kalimba note (z +1.8) [weak reading]. Other readings: a finger squeaking on glass (foley, z +1.1). Unvalidated hint: pizzicato strings (z +3.9). AudioSet: Bowed string instrument 0.54, Cello 0.43, Music 0.40. peak -0.2 dBFS, -16.2 LUFS, brightness 744 Hz, bandwidth 8.1 kHz, noise floor -26 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 30.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.949,
+     "z": 4.19,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.048
+      ],
+      [
+       "a man humming over a piano",
+       0.001
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.002
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.458
+     ],
+     [
+      "Double bass",
+      0.437
+     ],
+     [
+      "Cello",
+      0.376
+     ],
+     [
+      "Bowed string instrument",
+      0.317
+     ],
+     [
+      "Musical instrument",
+      0.198
+     ]
+    ],
+    "summary": "2.50 s busy, 5.6 onsets/s, tonal, pitch ~171 Hz (F3) (attack 5 ms). Sounds most like: a sustained glass harp tone (z +2.2), a cow mooing (z +2.0), a singing bowl (z +1.8) [weak reading]. Other readings: an airplane flying overhead (ambience, z +1.4). Unvalidated hint: classical string quartet (z +3.3). AudioSet: Music 0.46, Double bass 0.44, Cello 0.38. peak -0.2 dBFS, -10.3 LUFS, brightness 1.2 kHz, bandwidth 12.9 kHz, noise floor -16 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 32.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.993,
+     "z": 4.01,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.005
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.002
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Double bass",
+      0.52
+     ],
+     [
+      "Music",
+      0.473
+     ],
+     [
+      "Cello",
+      0.432
+     ],
+     [
+      "Bowed string instrument",
+      0.387
+     ],
+     [
+      "Musical instrument",
+      0.137
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~74 Hz (D2) (attack 23 ms). Sounds most like: a sustained glass harp tone (z +2.4), a celesta note (z +1.8), a kalimba note (z +1.6) [weak reading]. Other readings: a cow mooing (everyday, z +1.6), scissors cutting (foley, z +1.2). Unvalidated hint: pizzicato strings (z +3.9). AudioSet: Double bass 0.52, Music 0.47, Cello 0.43. peak -1.8 dBFS, -12.2 LUFS, brightness 1.1 kHz, bandwidth 10.2 kHz, noise floor -19 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 35.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.997,
+     "z": 5.47,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.002
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.471
+     ],
+     [
+      "Bowed string instrument",
+      0.47
+     ],
+     [
+      "Cello",
+      0.383
+     ],
+     [
+      "Double bass",
+      0.302
+     ],
+     [
+      "Musical instrument",
+      0.22
+     ]
+    ],
+    "summary": "2.50 s busy, 8.8 onsets/s, tonal, pitch ~90 Hz (F#2) (attack 16 ms). Sounds most like: a sustained glass harp tone (z +2.9), a celesta note (z +2.1), a kalimba note (z +1.8) [plausible reading]. Other readings: an airplane flying overhead (ambience, z +1.2). Unvalidated hint: classical string quartet (z +3.7). AudioSet: Music 0.47, Bowed string instrument 0.47, Cello 0.38. peak -0.2 dBFS, -11.4 LUFS, brightness 1.0 kHz, bandwidth 8.1 kHz, noise floor -20 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 37.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.974,
+     "z": 5.01,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.025
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.001
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.645
+     ],
+     [
+      "Cello",
+      0.451
+     ],
+     [
+      "Bowed string instrument",
+      0.427
+     ],
+     [
+      "Double bass",
+      0.421
+     ],
+     [
+      "Musical instrument",
+      0.269
+     ]
+    ],
+    "summary": "2.50 s busy, 4.4 onsets/s, tonal, pitch ~99 Hz (G2) (attack 92 ms). Music (AudioSet Music 0.65). Unvalidated hints - genre: classical string quartet (z +3.4); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.4). Sounds most like: a sustained glass harp tone (z +2.6), a celesta note (z +2.5), a singing bowl (z +2.0) [plausible reading]. Other readings: a cow mooing (everyday, z +1.4), footsteps on wood (foley, z +1.3). AudioSet: Music 0.65, Cello 0.45, Bowed string instrument 0.43. peak -0.6 dBFS, -11.7 LUFS, brightness 1.0 kHz, bandwidth 8.1 kHz, noise floor -17 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 40.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.989,
+     "z": 5.02,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.011
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.001
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.521
+     ],
+     [
+      "Music",
+      0.489
+     ],
+     [
+      "Cello",
+      0.344
+     ],
+     [
+      "Musical instrument",
+      0.241
+     ],
+     [
+      "Double bass",
+      0.213
+     ]
+    ],
+    "summary": "2.50 s busy, 4.8 onsets/s, tonal, pitch ~99 Hz (G2) (attack 156 ms). Sounds most like: a kalimba note (z +2.3), a sustained glass harp tone (z +2.3), a celesta note (z +2.0) [weak reading]. Other readings: footsteps on gravel (foley, z +1.1). Unvalidated hint: classical string quartet (z +3.7). AudioSet: Bowed string instrument 0.52, Music 0.49, Cello 0.34. peak -1.6 dBFS, -12.9 LUFS, brightness 899 Hz, bandwidth 6.5 kHz, noise floor -19 dBFS, side/mid -11 dB."
+   },
+   {
+    "t": 42.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 4.64,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.005
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.58
+     ],
+     [
+      "Cello",
+      0.579
+     ],
+     [
+      "Music",
+      0.554
+     ],
+     [
+      "Double bass",
+      0.431
+     ],
+     [
+      "Musical instrument",
+      0.307
+     ]
+    ],
+    "summary": "2.50 s busy, 6.0 onsets/s, tonal, pitch ~107 Hz (A2) (attack 62 ms). Music (AudioSet Music 0.55). Unvalidated hints - genre: classical string quartet (z +4.0), drum and bass music (z +2.9); mood (wrong for ~1 in 5 tracks in a test): . No sound-effect description stands out (closest: a sustained glass harp tone z +1.7, a celesta note z +1.5; tentative). AudioSet: Bowed string instrument 0.58, Cello 0.58, Music 0.55. peak -0.2 dBFS, -9.2 LUFS, brightness 1.0 kHz, bandwidth 8.1 kHz, noise floor -18 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 45.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.993,
+     "z": 4.76,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.007
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.508
+     ],
+     [
+      "Cello",
+      0.439
+     ],
+     [
+      "Music",
+      0.437
+     ],
+     [
+      "Double bass",
+      0.295
+     ],
+     [
+      "Musical instrument",
+      0.231
+     ]
+    ],
+    "summary": "2.50 s busy, 6.0 onsets/s, tonal, pitch ~131 Hz (C3) (attack 160 ms). No sound-effect description stands out (closest: a sustained glass harp tone z +1.9, a music box melody z +1.6; tentative). Unvalidated hint: classical string quartet (z +4.0). AudioSet: Bowed string instrument 0.51, Cello 0.44, Music 0.44. peak -0.1 dBFS, -11.0 LUFS, brightness 1.3 kHz, bandwidth 12.9 kHz, noise floor -20 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 47.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.997,
+     "z": 5.6,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.003
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.448
+     ],
+     [
+      "Music",
+      0.446
+     ],
+     [
+      "Cello",
+      0.44
+     ],
+     [
+      "Double bass",
+      0.41
+     ],
+     [
+      "Musical instrument",
+      0.187
+     ]
+    ],
+    "summary": "2.50 s busy, 4.0 onsets/s, tonal, pitch ~111 Hz (A2) (attack 273 ms). Sounds most like: a sustained glass harp tone (z +2.2), a celesta note (z +1.9), a kalimba note (z +1.8) [weak reading]. Other readings: a cow mooing (everyday, z +1.2). Unvalidated hint: classical string quartet (z +4.0). AudioSet: Bowed string instrument 0.45, Music 0.45, Cello 0.44. peak -0.5 dBFS, -11.9 LUFS, brightness 994 Hz, bandwidth 8.1 kHz, noise floor -19 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 50.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.961,
+     "z": 3.94,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.032
+      ],
+      [
+       "a man humming over a piano",
+       0.003
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.005
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.427
+     ],
+     [
+      "Double bass",
+      0.413
+     ],
+     [
+      "Bowed string instrument",
+      0.386
+     ],
+     [
+      "Cello",
+      0.336
+     ],
+     [
+      "Musical instrument",
+      0.131
+     ]
+    ],
+    "summary": "2.50 s busy, 4.4 onsets/s, tonal, pitch ~147 Hz (D3) (attack 99 ms). Sounds most like: a sustained glass harp tone (z +3.1), a cow mooing (z +2.2), a celesta note (z +1.9) [clear reading]. Other readings: a finger squeaking on glass (foley, z +1.5), a phone vibration buzz (ui, z +1.5). Unvalidated hint: jazz music (z +3.5). AudioSet: Music 0.43, Double bass 0.41, Bowed string instrument 0.39. peak -1.6 dBFS, -12.9 LUFS, brightness 983 Hz, bandwidth 6.5 kHz, noise floor -20 dBFS, side/mid -9 dB."
+   },
+   {
+    "t": 52.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.997,
+     "z": 5.94,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.003
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.505
+     ],
+     [
+      "Cello",
+      0.46
+     ],
+     [
+      "Music",
+      0.423
+     ],
+     [
+      "Double bass",
+      0.384
+     ],
+     [
+      "Musical instrument",
+      0.198
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~99 Hz (G2) (attack 271 ms). Sounds most like: a sustained glass harp tone (z +2.1), a kalimba note (z +2.0), a singing bowl (z +1.9) [weak reading]. Other readings: a train passing (everyday, z +1.1). Unvalidated hint: classical string quartet (z +4.4). AudioSet: Bowed string instrument 0.51, Cello 0.46, Music 0.42. peak -0.2 dBFS, -12.3 LUFS, brightness 737 Hz, bandwidth 6.5 kHz, noise floor -27 dBFS, side/mid -10 dB."
+   },
+   {
+    "t": 55.0,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.999,
+     "z": 5.63,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.001
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.0
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Bowed string instrument",
+      0.536
+     ],
+     [
+      "Cello",
+      0.527
+     ],
+     [
+      "Double bass",
+      0.487
+     ],
+     [
+      "Music",
+      0.451
+     ],
+     [
+      "Musical instrument",
+      0.232
+     ]
+    ],
+    "summary": "2.50 s busy, 4.4 onsets/s, tonal, pitch ~108 Hz (A2) (attack 157 ms). Sounds most like: a sustained glass harp tone (z +3.0), a kalimba note (z +2.5), a celesta note (z +2.2) [clear reading]. Other readings: a cow mooing (everyday, z +1.6). Unvalidated hint: pizzicato strings (z +4.3). AudioSet: Bowed string instrument 0.54, Cello 0.53, Double bass 0.49. peak -0.2 dBFS, -12.8 LUFS, brightness 914 Hz, bandwidth 6.5 kHz, noise floor -21 dBFS, side/mid -12 dB."
+   },
+   {
+    "t": 57.5,
+    "vocal_label": 0.0,
+    "vocal_top": [],
+    "match": {
+     "p_instrumental": 0.995,
+     "z": 5.31,
+     "alts": [
+      [
+       "a woman singing over a cello and piano",
+       0.005
+      ],
+      [
+       "a man humming over a piano",
+       0.0
+      ],
+      [
+       "a choir singing softly",
+       0.0
+      ],
+      [
+       "a lullaby sung over a piano",
+       0.001
+      ]
+     ]
+    },
+    "top_labels": [
+     [
+      "Music",
+      0.64
+     ],
+     [
+      "Cello",
+      0.247
+     ],
+     [
+      "Bowed string instrument",
+      0.235
+     ],
+     [
+      "Double bass",
+      0.232
+     ],
+     [
+      "Pizzicato",
+      0.192
+     ]
+    ],
+    "summary": "2.50 s busy, 3.2 onsets/s, tonal, pitch ~87 Hz (F2) (attack 0 ms, decays in 2.1 s). Music (AudioSet Music 0.64). Unvalidated hints - genre: classical string quartet (z +3.1), cinematic orchestral music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.9), romantic music (z +2.6). Sounds most like: a sustained glass harp tone (z +2.5), a celesta note (z +2.4), a kalimba note (z +2.1) [plausible reading]. Other readings: a cinematic hit with a long tail (impacts, z +1.2). AudioSet: Music 0.64, Cello 0.25, Bowed string instrument 0.23. peak -2.7 dBFS, -15.5 LUFS, brightness 637 Hz, bandwidth 5.1 kHz, noise floor -40 dBFS, side/mid -13 dB."
+   }
+  ],
+  "find_groove_4s": {
+   "summary": "Best moments for 'a tender, warm cello melody over a soft piano' in E2.mp3 (read as either a one-shot or a continuous sound; searched all 62.2 s: 31 windows of ~4.0 s + 46 onset-based candidates (two stages: events inside the 6 best windows)): 0:18.00-0:22.00 (4.00 s window, z +4.8 strong); 0:52.00-0:56.00 (4.00 s window, z +4.7 strong); 0:22.00-0:26.00 (4.00 s window, z +4.4 strong); 0:40.00-0:44.00 (4.00 s window, z +4.3 strong); 0:28.00-0:32.00 (4.00 s window, z +4.3 strong). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are plain stretches: crossfade them; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-pop/claude-youtube/brain-dose/ep01/audio/score/E2.mp3",
+   "query": "a tender, warm cello melody over a soft piano",
+   "query_kind": "either",
+   "query_kind_score": -0.154,
+   "duration": 62.198,
+   "n_candidates": 77,
+   "n_windows": 31,
+   "n_events": 46,
+   "segments": [
+    {
+     "start": 18.0,
+     "end": 22.0,
+     "duration": 4.0,
+     "score": 4.85,
+     "z": 4.85,
+     "cosine": 0.372,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -8.9,
+     "tail_db": -6.7,
+     "cut": ""
+    },
+    {
+     "start": 52.0,
+     "end": 56.0,
+     "duration": 4.0,
+     "score": 4.76,
+     "z": 4.76,
+     "cosine": 0.358,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -6.6,
+     "tail_db": -13.6,
+     "cut": ""
+    },
+    {
+     "start": 22.0,
+     "end": 26.0,
+     "duration": 4.0,
+     "score": 4.43,
+     "z": 4.43,
+     "cosine": 0.346,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.5,
+     "head_db": -6.5,
+     "tail_db": -6.6,
+     "cut": ""
+    },
+    {
+     "start": 40.0,
+     "end": 44.0,
+     "duration": 4.0,
+     "score": 4.36,
+     "z": 4.36,
+     "cosine": 0.352,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -11.8,
+     "tail_db": -12.4,
+     "cut": ""
+    },
+    {
+     "start": 28.0,
+     "end": 32.0,
+     "duration": 4.0,
+     "score": 4.32,
+     "z": 4.32,
+     "cosine": 0.364,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -13.3,
+     "tail_db": -4.5,
+     "cut": ""
+    }
+   ]
+  },
+  "find_ending_2s": {
+   "summary": "Best moments for 'a cello and piano ending on a quiet final chord that rings out' in E2.mp3 (read as either a one-shot or a continuous sound; searched all 62.2 s: 40 windows of ~2.0 s + 46 onset-based candidates (two stages: events inside the 6 best windows)): 0:20.07-0:22.07 (2.00 s window, z +3.8 strong); 0:23.15-0:25.15 (2.00 s window, z +3.6 strong); 0:52.48-0:54.48 (2.00 s window, z +3.6 strong). start/end are sample trims in seconds (strokes / events start 5 ms before the attack; windows are plain stretches: crossfade them; a 'head cut' / 'tail cut' trim cuts into a sound).",
+   "path": "/home/user/cines-pop/claude-youtube/brain-dose/ep01/audio/score/E2.mp3",
+   "query": "a cello and piano ending on a quiet final chord that rings out",
+   "query_kind": "either",
+   "query_kind_score": -0.168,
+   "duration": 62.198,
+   "n_candidates": 86,
+   "n_windows": 40,
+   "n_events": 46,
+   "segments": [
+    {
+     "start": 20.066,
+     "end": 22.066,
+     "duration": 2.0,
+     "score": 3.88,
+     "z": 3.88,
+     "cosine": 0.272,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.6,
+     "head_db": -7.8,
+     "tail_db": -8.8,
+     "cut": ""
+    },
+    {
+     "start": 23.153,
+     "end": 25.153,
+     "duration": 2.0,
+     "score": 3.69,
+     "z": 3.69,
+     "cosine": 0.271,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.7,
+     "head_db": -9.1,
+     "tail_db": -9.8,
+     "cut": ""
+    },
+    {
+     "start": 52.48,
+     "end": 54.48,
+     "duration": 2.0,
+     "score": 3.69,
+     "z": 3.69,
+     "cosine": 0.215,
+     "verdict": "strong",
+     "kind": "window",
+     "peak_dbfs": -0.2,
+     "head_db": -13.5,
+     "tail_db": -4.8,
+     "cut": ""
+    }
+   ]
+  }
+ }
+}
