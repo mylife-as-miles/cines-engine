@@ -341,7 +341,10 @@ def main():
     if '--mux' in a:
         pic = A('out', 'ep01_pilot_0045_picture.mp4'); dst = A('out', 'ep01_pilot_0045.mp4'); tmp = dst[:-4] + '.mux_tmp.mp4'
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', pic, '-i', m4a, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',
-                        '-shortest', '-movflags', '+faststart', tmp], check=True)
+                        '-movflags', '+faststart', tmp], check=True)     # no -shortest: with stream copy it drops the last frames
+        vmd5 = [subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-map', '0:v:0', '-c', 'copy', '-f', 'md5', '-'], capture_output=True,
+                               text=True, check=True).stdout.strip() for f in (pic, tmp)]
+        assert vmd5[0] == vmd5[1], 'the muxed video stream differs from the picture'
         os.replace(tmp, dst); print('mux', os.path.relpath(dst, EP01), 'from', os.path.relpath(pic, EP01))
         e = ebur128(dst); rep['mp4'] = {'file': os.path.relpath(dst, EP01), 'ffmpeg_ebur128': e}
         print('   mp4', e); json.dump(rep, open(A('audio', 'mix_report.json'), 'w'), indent=1, default=float)
