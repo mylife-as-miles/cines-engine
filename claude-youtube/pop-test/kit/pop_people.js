@@ -290,7 +290,7 @@
     return SCR;
   }
   function Painter(g, lw, absent, acol, layer, afill) {
-    this.g = g; this.lw = lw; this.ab = absent; this.acol = acol || '#fff'; this.afill = afill || null;
+    this.g = g; this.lw = lw; this.ab = absent; this.acol = pc(acol || '#fff'); this.afill = afill ? pc(afill) : null;
     this.on = false; this.dirty = false; this.layer = layer || 'all'; this.skip = false; this.part = ''; this.armTop = false;
     // 'all but X': the solid parts are queued and painted after every outline, so outlines stay one clean union
     this.defer = !!(absent && absent.except); this.deferring = false; this.queue = []; this.extra = {};
@@ -324,6 +324,7 @@
   // filled shape(s), drawn as a union. ol = outline weight (0 = none).
   Painter.prototype.shape = function (paths, col, ol) {
     if (this.skip || !paths) return;
+    col = pc(col);
     if (this.deferring) return this._q('shape', arguments);
     if (!Array.isArray(paths)) paths = [paths];
     paths = paths.filter(Boolean);
@@ -343,6 +344,7 @@
   // an ink line (detail). w = weight multiplier.
   Painter.prototype.line = function (path, w, col) {
     if (this.skip || !path) return;
+    col = pc(col);
     if (this.deferring) return this._q('line', arguments);
     const x = this.on ? this.A() : this.g;
     x.strokeStyle = this.on ? this.acol : (col || INK); x.lineWidth = this.lw * (w || 1); x.lineCap = 'round'; x.lineJoin = 'round';
@@ -354,7 +356,7 @@
   Painter.prototype.hl = function (path, w, col) {
     if (this.skip || this.on || !path) return;
     if (this.deferring) return this._q('hl', arguments);
-    const g = this.g; g.strokeStyle = col || 'rgba(255,255,255,0.95)'; g.lineWidth = this.lw * (w || 1.2); g.lineCap = 'round'; g.stroke(path);
+    const g = this.g; g.strokeStyle = pc(col || 'rgba(255,255,255,0.95)'); g.lineWidth = this.lw * (w || 1.2); g.lineCap = 'round'; g.stroke(path);
   };
   // small solid dot (eyes, buttons)
   Painter.prototype.dot = function (x, y, r, col) {
@@ -362,7 +364,7 @@
     if (this.deferring) return this._q('dot', arguments);
     const p = circ(x, y, r);
     if (this.on) { const a = this.A(); a.fillStyle = this.acol; a.fill(p); return; }
-    this.g.fillStyle = col || INK; this.g.fill(p);
+    this.g.fillStyle = pc(col || INK); this.g.fill(p);
   };
   // fill that is simply skipped when absent (pattern prints)
   Painter.prototype.deco = function (fn) { if (this.skip || this.on) return; if (this.deferring) return this._q('deco', arguments); fn(this.g); };
@@ -483,6 +485,82 @@
   // round-1 ids, kept as aliases for this round only so older pages still draw
   const ALIASES = { dele: 'dex', femi: 'mo', mira: 'lena' };
   for (const a in ALIASES) CAST[a] = CAST[ALIASES[a]];
+
+  // ------------------------------------------------------------------ palettes: 'bright' (default) | 'editorial'
+  // The shared Round 3 map (bright -> editorial), plus this kit's own names. Any other colour maps through its
+  // nearest family (same hue shift, saturation ratio and lightness squeeze). Ink stays; natural skin stays.
+  const FAMILY = [
+    ['#ffe27a', '#d8a84e'], ['#ffe47a', '#d8a84e'], ['#ff9ac3', '#d9957f'], ['#ff99c2', '#d9957f'],
+    ['#9263d1', '#7b5e8c'], ['#9466cf', '#7b5e8c'], ['#f8862f', '#d9783f'], ['#ff7a36', '#d9783f'],
+    ['#f8483a', '#c4553d'], ['#ee3f2c', '#c4553d'], ['#717f1c', '#8a8a45'], ['#9ea33b', '#8a8a45'],
+    ['#14704a', '#23432f'], ['#22492f', '#23432f'], ['#7fd0ff', '#5f7fa0'], ['#6cc3f2', '#5f7fa0'],
+    ['#fff1d6', '#f3e6c8'], ['#fff3c9', '#f3e6c8'], ['#ffffff', '#f6eedc'], ['#c6a2f5', '#9c8ab0'],
+    ['#b08fea', '#9c8ab0'], ['#e6d6ff', '#dcd3e3'], ['#ffc9df', '#e8c2b4'], ['#ff7c62', '#d8775c'],
+    ['#ffb48a', '#e2a47f'], ['#9fe3c8', '#a9c9b5']];
+  const hex6 = c => { c = String(c).trim().toLowerCase(); if (/^#[0-9a-f]{3}$/.test(c)) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return /^#[0-9a-f]{6}$/.test(c) ? c : null; };
+  function toHSL(c) {
+    const n = parseInt(c.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    let h = 0, s = 0;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; }
+    return [h, s, l];
+  }
+  function fromHSL(h, s, l) {
+    h = ((h % 360) + 360) % 360; s = clamp(s, 0, 1); l = clamp(l, 0, 1);
+    const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+    const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return '#' + [r, g, b].map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('');
+  }
+  function editorialOf(c) {
+    const k = hex6(c); if (!k) return c;
+    const hit = FAMILY.find(f => f[0] === k); if (hit) return hit[1];
+    const [h, s, l] = toHSL(k);
+    if (s < .12) return l > .86 ? '#f6eedc' : k;                       // greys and ink stay, near-whites go warm
+    let best = null, bd = 1e9;
+    for (const f of FAMILY) {
+      const [fh, fs, fl] = toHSL(f[0]); if (fs < .12) continue;
+      const dh = Math.min(Math.abs(h - fh), 360 - Math.abs(h - fh)) / 180, d = dh * dh * 12 + (s - fs) * (s - fs) + (l - fl) * (l - fl);
+      if (d < bd) { bd = d; best = f; }
+    }
+    const [bh, bs, bl] = toHSL(best[0]), [eh, es, el] = toHSL(best[1]);
+    let dh = eh - bh; if (dh > 180) dh -= 360; if (dh < -180) dh += 360;
+    const nl = l <= bl ? l * el / bl : 1 - (1 - l) * (1 - el) / (1 - bl);
+    return fromHSL(h + dh, s * Math.min(.8, es / bs), nl);
+  }
+  const PAL_BRIGHT = Object.assign({}, PAL);
+  const CAST_BRIGHT = JSON.parse(JSON.stringify(IDS.reduce((o, id) => (o[id] = CAST[id], o), {})));
+  const STYLISED_SKIN = new Set(['#ff9cb6']);                         // Rosa's pink: goes dusty rose
+  const LITERALS = ['#fff', '#ffffff', '#5b1020'];                     // colours written into the drawing code
+  let PALETTE = 'bright', EDMAP = null;
+  function buildMap() {
+    const m = {}, add = c => { const k = hex6(c); if (k && k !== hex6(INK)) m[k] = editorialOf(k); };
+    Object.values(PAL_BRIGHT).forEach(add); LITERALS.forEach(add);
+    const walk = (v, key) => { if (typeof v === 'string') { if (key === 'skin' && !STYLISED_SKIN.has(hex6(v))) return; add(v); } else if (v && typeof v === 'object') for (const k in v) walk(v[k], k); };
+    walk(CAST_BRIGHT); return m;
+  }
+  // map a colour for the current palette (drawing code and literals pass through here; unknown colours unchanged)
+  function pc(c) {
+    if (!EDMAP || typeof c !== 'string') return c;
+    const k = hex6(c); if (k) return EDMAP[k] || c;
+    const m = /^rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*([\d.]+)\s*\)$/.exec(c);
+    return m ? `rgba(246,238,220,${m[1]})` : c;
+  }
+  function setPalette(name) {
+    const ed = name === 'editorial';
+    EDMAP = ed ? (buildMap()) : null; PALETTE = ed ? 'editorial' : 'bright';
+    for (const k in PAL_BRIGHT) PAL[k] = ed && k !== 'ink' ? editorialOf(PAL_BRIGHT[k]) : PAL_BRIGHT[k];
+    // rebuild every outfit, accessory and print from the bright originals
+    const walk = (src, dst, key) => {
+      for (const k in src) {
+        const v = src[k];
+        if (v && typeof v === 'object') { if (!dst[k] || typeof dst[k] !== 'object') dst[k] = Array.isArray(v) ? [] : {}; walk(v, dst[k], k); }
+        else if (typeof v === 'string' && hex6(v)) dst[k] = !ed || (k === 'skin' && !STYLISED_SKIN.has(hex6(v))) ? v : EDMAP[hex6(v)] || v;
+        else dst[k] = v;
+      }
+    };
+    for (const id of IDS) walk(CAST_BRIGHT[id], CAST[id]);
+    return PALETTE;
+  }
 
   // ------------------------------------------------------------------ poses
   // Units: root & feet in leg lengths (y up is negative, 0 = ankle at its standing height);
@@ -1926,5 +2004,6 @@
   function drawings(pose, who) { const ch = who ? (typeof who === 'string' ? CAST[who] : who) : null; const d = (ch && ch.dog ? DOGPOSES : POSES)[pose]; return d ? d.keys.length : 0; }
   function variant(id, changes) { return merge(CAST[id], changes); }
 
-  W.POPP = { figure, hand, board, stride, drawings, variant, cast: CAST, ids: IDS, aliases: ALIASES, poses: Object.keys(POSES), dogPoses: Object.keys(DOGPOSES), PAL, HAND_SHAPES: Object.keys(GEST).concat(['fork', 'forkP']), FORK, _POSES: POSES };
+  W.POPP = { figure, hand, board, stride, drawings, variant, cast: CAST, ids: IDS, aliases: ALIASES, poses: Object.keys(POSES), dogPoses: Object.keys(DOGPOSES), PAL, HAND_SHAPES: Object.keys(GEST).concat(['fork', 'forkP']), FORK, _POSES: POSES,
+    setPalette, mapColor: c => pc(c), editorialOf, get palette() { return PALETTE; } };
 })(typeof window !== 'undefined' ? window : globalThis);
