@@ -45,8 +45,8 @@
     // dimensions, measured off the model
     const sd = an[0], len = (sd.toe.x - sd.heel.x) / s;
     dim(sd.heel.x, sd.toe.x, gy + 26, `${Math.round(len)} px at s 1`);
-    g.save(); g.strokeStyle = T.plum; g.lineWidth = 1.5; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(sd.heel.x - 30, sd.top.y); g.lineTo(sd.top.x + 40, sd.top.y); g.stroke(); g.restore();
-    cap(`${Math.round((gy - sd.top.y) / s)} tall`, sd.heel.x - 30, sd.top.y - 8, { colour: T.plum, size: 13 });
+    g.save(); g.strokeStyle = T.plum; g.lineWidth = 1.5; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(sd.heel.x, sd.top.y); g.lineTo(sd.top.x + 40, sd.top.y); g.stroke(); g.restore();
+    cap(`${Math.round((gy - sd.top.y) / s)} tall`, sd.heel.x, sd.top.y - 8, { colour: T.plum, size: 13 });
     // construction notes
     SHEET.notes(g, fx, fy + fh + 40, fw, [
       'A plain low lace-up: rounded toe cap, stitched sole in shoe shade, five eyelets, ink laces, a short heel tab. Seams run parallel to the lacing; nothing reads as a mark.',
@@ -135,24 +135,24 @@
   {
     const fy = D.y + 50, fh = 300, lw2 = 420, x0 = D.x + 20;
     field(x0, fy, lw2, fh, C.sky, () => {
-      POPW.batteredShoes(g, x0 + 130, fy + 128, 1.35, { lw: 2 });
+      POPW.batteredShoes(g, x0 + 160, fy + 128, 1.25, { lw: 2 });
       POPW.shoeBox(g, x0 + 300, fy + 268, 0.95, { lid: 0, lw: 2 });
       POPW.shoes(g, x0 + 110, fy + 268, 1.0, { lw: 1.8 });
     });
     cap('Battered pair · the box, closed · the pair, s 1', x0, fy + fh + 26, { colour: T.plum, size: 14 });
     sub('Same model, everyday state: POPP Sam\'s colours (#7D6B5D, sole #4F443C), creased, laces loose. Box: cream card, no print.', x0, fy + fh + 48, lw2, { size: 15, lh: 19 });
 
-    const x1 = x0 + lw2 + 16, w1 = D.x + D.w - 20 - x1, ps = 1.5, gy = fy + fh - 50;
+    const x1 = x0 + lw2 + 16, w1 = D.x + D.w - 20 - x1, ps = 1.2, gy = fy + fh - 50;
     g.fillStyle = T.paper; g.fillRect(x1, fy, w1, fh);
     field(x1, fy + 70, w1, fh - 70, T.paper, () => {
-      const m = POPP.figure(g, 'sam', { x: x1 + 95, y: gy, scale: ps, pose: 'turnaround', drawing: 2, shoes: 'yellow' });
-      const a = POPW.shoe(g, x1 + w1 - 105, gy, ps * E.SAM_SHOE, { view: 'side', lw: 2.4 });
+      const m = POPP.figure(g, 'sam', { x: x1 + 80, y: gy, scale: ps, pose: 'turnaround', drawing: 2, shoes: 'yellow' });
+      const a = POPW.shoe(g, x1 + w1 - 92, gy, ps * E.SAM_SHOE, { view: 'side', lw: 2.4 });
       const L = a.toe.x - a.heel.x;
       dim(a.heel.x, a.toe.x, gy + 18, `${Math.round(L)} px`);
       dim(m.toeF[0] + 6 - L, m.toeF[0] + 6, gy + 18, `${Math.round(L)} px`);
       g.save(); g.strokeStyle = T.rule; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, gy); g.lineTo(x1 + w1, gy); g.stroke(); g.restore();
     });
-    cap('POPP Sam, scale 1.5 · the prop, s 1.6', x1, fy + fh + 26, { colour: T.plum, size: 14 });
+    cap('POPP Sam, scale 1.2 · the prop, s 1.28', x1, fy + fh + 26, { colour: T.plum, size: 14 });
     sub('Sam at POPP scale S wears the prop at s = S × 1.07 (EP01.SAM_SHOE). In the sets: SAM_SCALE 0.93, the pair at s 1.', x1, fy + fh + 48, w1, { size: 15, lh: 19 });
   }
 

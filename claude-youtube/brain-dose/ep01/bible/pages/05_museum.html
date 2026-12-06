@@ -153,7 +153,7 @@
 
   // ================================================================== F. the empty pedestal, 07:27
   const Fp = { x: Ep.x + Ep.w + 20, y: D.y, w: 460, h: D.h };
-  SHEET.panel(g, Fp.x, Fp.y, Fp.w, Fp.h, { label: 'Last shot · 07:27 · the empty pedestal' });
+  SHEET.panel(g, Fp.x, Fp.y, Fp.w, Fp.h, { label: 'Last shot · 07:27 · empty pedestal' });
   {
     const fw = Fp.w - 40, fy = Fp.y + 50, Z = 2, fr = POPW.frameOn(1010, 700, Z);
     frame16(Fp.x + 20, fy, fw, (k, X, Y) => {
@@ -182,7 +182,10 @@
     const gm = guard({ x: bx + 290, y: gy, scale: S * k, pose: 'guard_stand', facing: -1 });
     const line = (y, t, left) => {
       g.save(); g.strokeStyle = '#F6EEDC'; g.globalAlpha = 0.55; g.setLineDash([5, 5]); g.lineWidth = 1; g.beginPath(); g.moveTo(bx + 6, y); g.lineTo(bx + bw - 6, y); g.stroke(); g.restore();
-      g.save(); g.fillStyle = '#F6EEDC'; g.font = `700 11px ${SHEET.SANS}`; g.textAlign = left ? 'left' : 'right'; g.fillText(t, left ? bx + 6 : bx + bw - 6, y - 4); g.restore();
+      g.save(); g.font = `700 11px ${SHEET.SANS}`; g.textAlign = left ? 'left' : 'right';
+      const tw = g.measureText(t).width, tx = left ? bx + 6 : bx + bw - 6, x0 = left ? tx : tx - tw;
+      g.fillStyle = C.bottle; g.fillRect(x0 - 3, y - 17, tw + 6, 16);
+      g.fillStyle = '#F6EEDC'; g.fillText(t, tx, y - 5); g.restore();
     };
     line(sm.top, 'SAM 564');
     line(gm.hatTop ? gm.hatTop[1] : gm.top, 'GUARD 274');
