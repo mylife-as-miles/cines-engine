@@ -314,8 +314,8 @@ Section 18 and the lacing have no music.
 
 ### Foley and ambiences
 
-There are 372 placed sounds: 50 in act 1 (the pilot's) and 322 in acts 2-5. For the episode the library (`tools/foley_ep01.py`)
-adds 62 earshot effect designs, 3 ambiences and the spiral's 10 plucked notes. Each effect and ambience was ranked
+There are 454 placed sounds: 50 in act 1 (the pilot's) and 404 in acts 2-5. For the episode the library (`tools/foley_ep01.py`)
+adds 63 earshot effect designs, 3 ambiences and the spiral's 10 plucked notes. Each effect and ambience was ranked
 against wrong answers (`gen/rank.json`), and the picks are listed with their reasons in `sfx/plan.json`. Some sounds read as something else in the ranking and are kept small:
 - the stamps read as a drum;
 - the icing reads as mud;
@@ -342,16 +342,41 @@ Pilot sounds return in the episode:
 | street | −30 | 4 s; cut on the picture's cuts |
 | hush | −30 | the pedestal; out under the wordmark |
 
-Steps are on the contact drawings of each walk: every 4 drawings, 1/3 s. They cover the workers, the guard, the sock
-steps, the carry, the exit and the street; the scuff is on its own drawing. The ticks fall one per drawing, or one
+Steps are on the contact drawings of each walk: every 4 drawings, 1/3 s. They cover the workers, the guard, the
+attendant, Future Sam, the sock steps, the carry and the exit. The street stroll (P6) has its own heel strikes, one
+every 12 frames, with the late landing after the toe catch; the scuff is on the stub (10932). The ticks fall one per drawing, or one
 every 2 drawings, as each sheet says. Every effect aligned on its attack has that attack inside its cue frame.
 
 The cork pops align on the pop itself (`"align": "main"`: the attack of the sound's loudest 10 ms). The cork's twist,
 11 dB under the pop, plays in the 5 frames before the cue as anticipation. On its first attack the pop landed 5 frames
-late. Each pour starts 4 frames after its pop, on the frame the glasses fill. Of the other 288 cues aligned on their
-attack, 29 have their loudest 10 ms more than 2 frames after the first attack. All of these are double or triple hits
-(the pats, slaps and plate ticks) or the pilot's pops and zip. In each, the first hit is no more than 1 dB quieter
-than the loudest, and sometimes louder. That first hit is a full hit, so it stays on the cue.
+late. Each pour starts 4 frames after its pop, on the frame the glasses fill. Of the other 314 cues aligned on their
+attack, 31 have their loudest 10 ms more than 2 frames after the first attack. All of these are double or triple hits
+(the pats, slaps, plate ticks and two paper flutters) or the pilot's pops and zip. In each, the first hit is no more
+than 4 dB quieter than the loudest, and sometimes louder. That first hit is a full hit, so it stays on the cue.
+
+Fix round v2 added sounds for the new picture beats; the music is unchanged.
+
+**NOT TODAY, now in a 6x insert:**
+- a whoosh as the stamp comes down into frame;
+- the rubber stamp at hero level, drier;
+- the new `slam` (earshot's short boom) 3 dB under it. Alone the slam reads half as a drum hit, but with the stamp
+  the pair reads 100 % as a slammed stamp, with no drum.
+
+**The café attendant:**
+- his steps in;
+- one soft rub for each polish circle, 51 up to the flip. The guard's hat rustle, cut to a circle, reads 91 % as a
+  cloth polishing a bell; every new polish design read as paper tearing or a balloon.
+- a small pluck on each of his five hopeful glances. Each note comes from R2's chord at that glance, and the five
+  fall G, A♭, F, E♭, D.
+
+**Also:**
+- Future Sam's soft steps on the research board, the page tug and its spring-back;
+- nudges on the eight TODAY landings that shoulder a neighbour, and a paper slide as the blocks clear;
+- the guard's steps and hat in 2G, his two proud heel clicks and the voucher's eager flick;
+- the guard's glove before "please", and the hat fix v3 (a rustle on its 1s run, a click of the peak);
+- the P6 stroll's heel strikes and the scuff on the stub.
+
+Sam's small exhale as he decides is left silent: the narrator's "Nothing" starts 60 ms after it.
 
 ### Mix (`mix_report_ep01.json`)
 
