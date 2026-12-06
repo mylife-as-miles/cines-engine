@@ -87,6 +87,13 @@
    "what": "soft birdsong in (the cloud scenes: A, A2, W1, W2, E); it can dip under the board and the close-ups"
   },
   {
+   "id": "s02.sip",
+   "t": 0.667,
+   "frame": 16,
+   "kind": "foley",
+   "what": "Future Sam's opening sip: the cup touches his lip (sip_loop drawing 2), a quiet sip"
+  },
+  {
    "id": "s02.paper.land",
    "t": 1.583,
    "frame": 38,

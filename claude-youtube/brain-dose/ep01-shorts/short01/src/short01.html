@@ -552,9 +552,11 @@ function cues() {
   C.cue('key.turn1', B.turn1, 'foley', 'the reluctant key turn: the first stiff quarter');
   C.cue('key.turn2', B.turn2, 'foley', 'the second quarter');
   C.cue('key.click', B.click, 'foley', 'the lock clicks open');
-  C.cue('glass.lift', B.lift0 + fod(LIFTG, 2) / 24, 'foley', 'the guard lifts the glass case (on his toes, straining)');
+  if (STEP) C.cue('guard.stepUp', B.lift0 + fod(LIFTG, 1) / 24, 'foley', 'the guard steps up onto his wooden footstool (a small creak)');
+  C.cue('glass.lift', B.lift0 + fod(LIFTG, STRAIN - 1) / 24, 'foley', 'the guard lifts the glass case' + (STEP ? ' from his footstool' : ' on his toes') + ', straining');
   C.cue('glass.down', B.hoodDown + (fod(LIFTG, STRAIN + 3) - fod(LIFTG, STRAIN + 2)) / 24, 'foley', 'he sets it back down over the empty box (soft)');
   C.cue('shoes.lift2', B.pairUp, 'foley', 'Sam lifts the pair out');
+  if (STEP) C.cue('guard.stepDown', B.hoodDown + (fod(LIFTG, 10) - fod(LIFTG, STRAIN + 2)) / 24, 'foley', 'the guard steps down off the footstool, both feet on the floor');
   C.cue('shoes.floor', B.pairDown, 'foley', 'he sets the pair on the floor by the bench');
   C.cue('lace.pull1', B.lace + fod('lace_v2', 6) / 24, 'foley', 'shoelace pull: the first bow pulled tight');
   C.cue('lace.pull2', B.lace + fod('lace_v2', 16) / 24, 'foley', 'shoelace pull: the second bow');

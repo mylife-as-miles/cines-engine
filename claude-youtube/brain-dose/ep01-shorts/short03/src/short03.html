@@ -551,8 +551,10 @@ function officeScene(t, g) {
     const dy = wd < 0 ? 0 : [-70, -300, -620, -980][wd];
     const sq = wd < 0 ? null : [[1.06, .9], [.62, 1.22], [.5, 1.32], [.5, 1.32]][wd];
     const gap = wd < 0 ? EYES_O.gap * loom : [440, 300, 260, 260][wd];
+    g.save(); g.beginPath(); g.rect(-200, HATCH.y0, 1480, 3000); g.clip();   // they vanish up into the hatch shaft
     KP.giantEyes(g, A.eyes.cx, A.eyes.cy + EYES_O.dy + dy, EYES_O.s * loom, { n: 2, gap, look, lid, blink, squash: sq || undefined, skin: C.forestDeep,
       streak: wd >= 0 ? [0, -260] : null });
+    g.restore();
   }
   res.hatchFront(g);
   if (on(t, T.label)) KW.gazeBoard(g, { t: t - T.label, x: 540, y: 505, cordY: HATCH.y1 });
@@ -564,7 +566,9 @@ function research(g, t, o) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   const st = o.srcT < 0 ? null : t - o.srcT;
   if (st == null || st >= 0) KW.sourceCard(g, o.src, 60, 252, st == null ? {} : { t: st });
-  if (o.tag && (o.tagT < 0 || t >= o.tagT)) KW.tag(g, o.tag, 60, 372, o.tagT < 0 ? {} : { t: t - o.tagT });
+  // ILLUSTRATIVE RECONSTRUCTION solid cream (it sits over set lines in the examiner push); CONCEPTUAL METAPHOR outline
+  const look = o.tag === 'reconstruction' ? { kind: 'solid', ink: C.ink } : {};
+  if (o.tag && (o.tagT < 0 || t >= o.tagT)) KW.tag(g, o.tag, 60, 372, Object.assign(look, o.tagT < 0 ? {} : { t: t - o.tagT }));
   g.restore();
 }
 

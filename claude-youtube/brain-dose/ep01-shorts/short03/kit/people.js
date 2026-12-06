@@ -10,32 +10,52 @@
      - Adds poses named s03_* to POPP's pose table (POPP._POSES, the table POPP.figure reads); a name that already
        exists is never replaced. Puts everything else under POPP.short03. Changes no existing pose, cast spec, function
        or export; pop_people.js is untouched. POPP.poses / POPP.v2 / POPP.ids are snapshots taken when pop_people.js
-       loaded, so nothing that lists the Ep01 cast or poses sees these. Proof: short03_cast/zero.html (0 px).
+       loaded, so nothing that lists the Ep01 cast or poses sees these. Proof: kit/cast_sheet/proof.json (0 px: every
+       drawing of every pre-existing pose, every cast id, the option paths; run cast_sheet/shoot.js proof).
      - The new cast are specs in POPP.short03.cast (not in POPP.cast). Draw them, and Sam's new business, with
-       POPP.short03.figure (a wrapper over POPP.figure); plain POPP.figure(g, POPP.short03.cast.partner, ...) also works
-       but gives the partner the rig's fallback head instead of her own.
+       POPP.short03.figure or the hooks below (plain POPP.figure(g, POPP.short03.cast.partner, ...) also works but gives
+       the partner the rig's fallback head instead of her own).
      - Deterministic: everything is picked from opts.t (seconds, 12 drawings a second, on 2s) or opts.drawing; no
-       Math.random, no clock. No #F8CC00, no lavender, no salmon. Sam never looks to camera.
+       Math.random, no clock. No #F8CC00 (a cast colour within 40 of it refuses to load), no lavender, no salmon, no
+       #86CFEA. Sam never looks to camera; the partner's eyes stay on Sam.
+     - Sheets: kit/cast_sheet/short03_cast_1_conversation.png, _2_gag, _3_examiner, _4_office (sheet.html, shoot.js).
 
    Frame and units
-     1080 x 1920 page px, camera at rest. Lines 2.75 px (opts.lw; the clerks 2.2). Every info point comes back in
-     DEVICE px like POPP's (through the context's transform at the call); holdF functions get PAGE px (POPP's rule).
-     A page that pushes in with a g transform passes lw: 2.75 / k to keep 2.75 px on screen.
+     1080 x 1920 page px, camera at rest. Lines 2.75 px (opts.lw; the clerks 2.2). figure() returns info points in
+     DEVICE px like POPP (through g's transform at the call); the hooks return them in the CALL's coordinates (info.device
+     keeps device px). holdF functions get PAGE px (POPP's rule). A page that pushes in with a g transform passes
+     lw: 2.75 / k to keep 2.75 px on screen.
 
    ---- API (one line each) -------------------------------------------------------------------------------------
    POPP.short03.figure(g, who, o) -> info   who: 'partner' | 'examiner' | 'clerk_a'..'clerk_d' | 'sam' (or a spec).
-       o = POPP.figure's opts, plus:
+       o = POPP.figure's opts (x, y, scale, facing, pose, t | drawing, mod, aimF / aimB, holdF / holdB, layer, seat,
+       table, expr, lw), plus:
          anchor 'waist'   x, y = the waist (pelvis) point of the pose's drawing 0 instead of the feet (waist-up shots).
-         seat {x, y}      seated poses (POPP's own; pass no floor so the baked aims line up).
-         aims {tag: [x, y]}  page targets for tagged hands (Sam's reach_bubble: grab / place; clerks: drawer, trayA,
-                          trayB, card; examiner: stack, pile, show). Untagged keys use their baked defaults.
+         seat, table      seated poses: POPP's own (seat {x, y} = the seat top, or a height above y; table {top} | {h});
+                          hands on the table are POPP table-space hands, so they land on the top at any staging.
+         aims {tag: [x, y]}  page targets for tagged hands. Page tags default to Sets' anchors: grab (107, 684) and place
+                          (430, 605) = the bubble's grip held from below (speechBubble gripAngle 90) at its lost and home
+                          anchors; show (600, 760), stack (900, 1228), pile (560, 1228). Clerk tags drawer, trayA, trayB
+                          default to offsets from the clerk's own mark. opts.aimF / aimB always win.
          gaze [dx, dy]    Sam (dot eyes): moves his eye dot, -1..1; +x the way the head looks, +y down. Keys may carry it.
          flat true        Sam's FLAT-EYE MODE: small whites with ink pupils; pupil [dx, dy] (eye units, 1 = the white's
-                          edge; or {L, R}); pupils false = empty whites. info.eyeL / eyeR {x, y, r, w, h, hidden}.
+                          edge; or {L, R}); pupils false = empty whites; blink 1 | 2. info.eyeL / eyeR {x, y, r, w, h,
+                          hidden} (profile: the far eye is hidden behind the nose, where the second pupil comes from).
          hx {...}         the partner's head: look [dx, dy] (-1..1, +x toward the way she faces), lid 0-1, blink 0|1|2,
-                          brow (lift, head heights), mouth 'soft'|'smile'|'o'|'flat'. Keys carry it; opts win.
-       info adds: eyeL, eyeR (screen left / right; a hidden far eye has hidden: true), face, mouth, propF / propB (held
-       card centres), handF / handB, release (true on a toss's release drawing).
+                          brow (lift, head heights), mouth 'soft'|'smile'|'o'|'flat', turn 0-.9. Keys carry it; opts win.
+                          With opts.t she blinks on a seed (half, shut, half every 43 drawings); autoBlink false = off.
+       info adds: eyeL, eyeR (screen left / right), face, mouth, propF / propB (held card centres), handF / handB, release
+       (true on a release drawing).
+   Hooks (the names the director's page calls; POPP.figure's opts, role defaults, info in the call's coordinates):
+   POPP.short03.partner(g, o)   default pose s03_partner_listen, facing -1; expr 'sleepy' = a shut blink, 'smile' | 'happy'
+       | 'calm' = her smile, 'o'; recog n (no pose given) = s03_partner_recognise drawing n.
+   POPP.short03.samConv(g, o)   default s03_sam_listen, facing 1 (flat / pupil / pupils / gaze as above).
+   POPP.short03.samSeat(g, o)   default s03_sam_sit_look, facing 1; no x, y, seat: Sets' seat (300, 1330), table top 1230.
+   POPP.short03.examiner(g, o)  default s03_exam_hold, facing -1; no x, y, seat: Sets' seat (800, 1330), table top 1230.
+   POPP.short03.worker(g, o)    o.who 'clerk_a'..'clerk_d' or o.n 0-3; default s03_clerk_sort, scale .48.
+   POPP.short03.samFlatEye(g, info, {pupil, pupils, blink, pose, drawing, mod}) -> {eyeL, eyeR, eyes}   flat eyes over a
+       Sam already drawn (info from samConv / figure).
+   POPP.short03.userInfo(g, info) -> info   device px -> the coordinates of g's current transform (info.device kept).
    POPP.short03.drawingAt(pose, t) -> {drawing, done}   on 2s from t (seconds); a pose with loopFrom loops its tail.
    POPP.short03.giantEyes(g, x, y, s, {n, gap, look, lid, blink, dilate, squash, streak, iris, brows, skin, lw})
        -> {eyes: [{x, y, w, h, iris: [x, y], r}]}   flat almond eyes, 400 x 250 page px each at s 1 (page px, g's
@@ -44,13 +64,16 @@
        < 1 squashed and wider, > 1 stretched and narrower; volume kept) or [sx, sy] about each eye's centre,
        streak [dx, dy] (speed lines trailing a fast move, page px).
    POPP.short03.pupilBug(g, x, y, s, {pose, t, drawing, facing, dir, lw}) -> {x, y, r, top, hands}
-       Sam's escaped pupil as a creature: an ink disc 26 px across at s 1 with two line legs. (x, y) = the ground point
-       between its feet, except 'peek': (x, y) = the point on the wall's top edge it peeks over. Poses: 'hop' (4),
-       'run' (4), 'duck' (2), 'peek' (4), 'zip' (1: the snap-back smear; dir = the travel direction, radians), 'stand'.
+       Sam's escaped pupil as a creature: an ink disc 26 px across at s 1 with two line legs and a glint. (x, y) = the
+       ground point between its feet, except 'peek': (x, y) = the point on the wall's top edge it peeks over (draw it
+       before the wall's front layer). Poses: 'hop' (4), 'run' (4), 'duck' (2), 'peek' (4), 'zip' (1: the snap-back
+       smear; dir = the travel direction, radians), 'stand' (2). At the face camera s .55 = the size of his pupil.
    POPP.short03.eyeFrame(info, who, o) -> {O, U, V}   the head frame in device px (head heights) from an info.
    POPP.short03.card(g, x, y, s, {rot, text, lines})   the default held card (the page's own wordCard / questionCard
-       replace it through o.holdF / holdB functions: they get POPP's arg plus arg.card {x, y, rot, s, w, h}).
-   POPP.short03.cast, .poses, .staging (default marks), .release(pose), .loopFrom(pose), .colors.
+       replace it through o.holdF / holdB functions: they get POPP's arg plus arg.card {x, y, rot, s, w, h}; e.g.
+       questionCard(g, a.card.x, a.card.y, a.card.w / 300) or wordCard(g, a.card.x, a.card.y, a.card.w / 70)).
+   POPP.short03.flatEye(g, w, h, o)   the eye itself at g's origin. .cast, .clerks, .poses, .staging, .release(pose),
+       .loopFrom(pose), .colors, .version.
 
    ---- Cast ----------------------------------------------------------------------------------------------------
    partner   the conversation partner. Waist-up opposite Sam, facing -1. Warm and neutral: burnt-orange cardigan over
@@ -66,16 +89,17 @@
                                                            or hx.blink overrides, autoBlink false turns it off).
      s03_partner_wait       10, 6, 14, 6 (loop)            patient: a small head tilt and back.
      s03_partner_recognise  4, 4, 4, 16                    brows up, a small nod (chin dips, a soft smile), held.
-   Sam, conversation (standing, facing +1, waist-up; anchor 'waist'; default mark: scale 2.0, waist (300, 1540)):
+   Sam, conversation (standing, facing +1, waist-up; anchor 'waist'; default mark: scale 2.0, waist (290, 1320), head about y 770-940; the
+                          partner: waist (835, 1330), facing -1):
      s03_sam_listen         12, 12 (loop)                  a breath, hands low.
      s03_sam_blank          4, 2o, 2o, 4, 20               about to answer, the jolt (1s), overshoot (1s), the startled
                                                            stare, held (the bubble empties on 1).
-     s03_sam_pupils         4, 2o, 2o, 6, 4                flat-eye mode partner pose for the gag: the stare (hold 0),
+     s03_sam_pupils         4, 2o, 2o, 6, 4                the body for the flat-eye gag: the stare (hold 0, empty),
                                                            the snap back (jolt, 1s), a blink (1s), settle, held.
      s03_sam_look_aside     4, 4, 16                       the head turns away and UP to screen left (2 drawings), the
                                                            eyes up-left, thinking (held).
-     s03_sam_reach_bubble   4, 4, 2o, 2o, 4, 4, 6, 8       the far hand up-left to aims.grab (120, 560), grabs (1s),
-                                                           the pull (brush smear, 1s), in to aims.place (430, 480), lets
+     s03_sam_reach_bubble   4, 4, 2o, 2o, 4, 4, 6, 8       the far hand up-left to aims.grab (107, 684), grabs (1s),
+                                                           the pull (brush smear, 1s), in to aims.place (430, 605), lets
                                                            go, the hand down (held). info.handB = the hand's grip point.
      s03_sam_turn_back      4, 2, 12                       the head comes back to the partner (one in-between), held.
      s03_sam_recognise      4, 4, 4, 16                    a tiny beat: brows up, then a closed small smile + chin dip.
@@ -258,14 +282,14 @@
     X(SC, { fr: 6 }),
     X(SC, { tst: 1.01, shrug: .05, head: { tilt: 4 }, fr: 6 })] };
   NEW.s03_sam_blank = { loop: false, follow: true, hero: 3, keys: [
-    X(SC, { lean: 5, head: { tilt: 0, dx: .04 }, expr: 'ask', aF: am(.24, .46, 'palm', -1, -50, 'front'), fr: 2 }),          // 0 about to answer
+    X(SC, { lean: 5, head: { tilt: 0, dx: .04 }, expr: 'ask', aF: am(.16, .52, 'palm', -1, -50, 'front'), fr: 2 }),          // 0 about to answer
     X(SC, { lean: -2, tst: 1.04, shrug: .35, head: { tilt: -6, dx: .01 }, expr: 'notice',
-      aF: am(.20, .50, 'open', -1, -30, 'front', { splay: 1.4 }), ones: 2 }),                                                  // 1 the jolt (1s)
-    X(SC, { lean: 0, tst: 1.02, shrug: .28, head: { tilt: -3 }, expr: 'notice', aF: am(.21, .50, 'open', -1, -36, 'front', { splay: 1.2 }), ones: 2 }),   // 2 overshoot (1s)
-    X(SC, { lean: 1, tst: 1.0, shrug: .24, head: { tilt: -2 }, expr: 'blank', aF: am(.18, .56, 'relax', -1, -24, 'front'), fr: 2 }),   // 3 the stare
-    X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.17, .58, 'relax', -1, -22, 'front'), fr: 10, settle: 1 })] };   // 4 held
+      aF: am(.13, .56, 'open', -1, -30, 'front', { splay: 1.4 }), ones: 2 }),                                                  // 1 the jolt (1s)
+    X(SC, { lean: 0, tst: 1.02, shrug: .28, head: { tilt: -3 }, expr: 'notice', aF: am(.14, .56, 'open', -1, -36, 'front', { splay: 1.2 }), ones: 2 }),   // 2 overshoot (1s)
+    X(SC, { lean: 1, tst: 1.0, shrug: .24, head: { tilt: -2 }, expr: 'blank', aF: am(.07, .72, 'relax', -1, -12, 'front'), fr: 2 }),   // 3 the stare
+    X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.06, .74, 'relax', -1, -10, 'front'), fr: 10, settle: 1 })] };   // 4 held
   // the gag: flat-eye mode is the wrapper's (opts.flat); these keys only carry the body (and pupil defaults)
-  const SG = X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.17, .58, 'relax', -1, -22, 'front'), flat: 1 });
+  const SG = X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.06, .74, 'relax', -1, -10, 'front'), flat: 1 });
   NEW.s03_sam_pupils = { loop: false, follow: true, hero: 0, keys: [
     X(SG, { pupils: 0, fr: 2 }),                                                                                              // 0 the empty stare (hold it while they run)
     X(SG, { tst: .95, shrug: .4, head: { tilt: 4 }, pupil: [0, 0], ones: 2 }),                                                // 1 SNAP: they land (1s)
@@ -308,7 +332,7 @@
   const SB0 = { seat: 1, turn: .35, root: [-.06, 0], legs: 'FB', lF: lg(.40, 0, -6, 1), lB: lg(.47, 0, 4, 1, { r: .7 }) };
   const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y], fl: 1 }, x2));
   const ST0 = X(SB0, { lean: 10, tilt: 2, tuck: .4, head: { tilt: -14, dx: .05 }, expr: 'neutral',
-    aF: ON(.42, -.03, 'relax', -6, 'front'), aB: ON(.28, -.03, 'relax', -6, 'back') });
+    aF: ON(.30, -.03, 'relax', -6, 'front'), aB: ON(.18, -.03, 'relax', -6, 'back') });
   NEW.s03_sam_sit_look = { loop: true, follow: true, keys: [X(ST0, { fr: 6 }), X(ST0, { tst: 1.01, head: { tilt: -15 }, fr: 6 })] };
   NEW.s03_sam_glance_aside = { loop: false, follow: true, hero: 0, keys: [
     X(ST0, { fr: 2 }),
@@ -335,7 +359,7 @@
   const EP = (tag, td) => { const T = t => PAGE_AIMS[t]; const p = Array.isArray(tag) ? lerp2(T(tag[0]), T(tag[1]), tag[2]) : T(tag); return EAP(td ? add(p, td) : p); };
   const EH = (tag, td, s, x2) => Object.assign({ at: 'aim', ap: EP(tag, td), ao: [0, 0], hi: 'aim', tag, td: td || null, s: s || 'grip', b: -1, r: 0, z: 'front' }, x2);
   const EB = X(SB0, { turn: .4, lean: 2, arch: -.02, tilt: -2, tuck: .5, head: { tilt: -4, dx: .02 }, expr: 'deadpan',
-    aB: ON(.30, -.03, 'relax', -6, 'back'), aF: ON(.46, -.03, 'relax', -6, 'front') });
+    aB: ON(.18, -.03, 'relax', -6, 'back'), aF: ON(.30, -.03, 'relax', -6, 'front') });
   NEW.s03_exam_next = { loop: false, follow: true, hero: 2, keys: [
     X(EB, { head: { tilt: 4 }, aF: EH(['pile', 'stack', .7], [0, -70], 'open', { ra: 40, ao: [0, -.6], tb: null, fl: 0 }), fr: 2 }),   // 0 the hand back to the stack
     X(EB, { lean: -2, head: { tilt: 10 }, aF: EH('stack', [0, -10], 'grip', { ra: 80, ao: [0, -.25], tb: null, fl: 0 }), card: 1, fr: 2 }),   // 1 takes the top card
@@ -888,8 +912,9 @@
     for (const kk in info) out[kk] = kk === 'eyes' && Array.isArray(info.eyes) ? info.eyes.map(conv) : kk === 'frame' ? info.frame : conv(info[kk]);
     return out;
   }
-  const hook = (who, defPose, fix) => (g, o) => {
+  const hook = (who, defPose, fix, facing) => (g, o) => {
     o = Object.assign({}, o || {});
+    if (o.facing == null && facing) o.facing = facing;
     const posed = !!o.pose; if (!posed) o.pose = defPose;
     if (fix) fix(o, posed);
     return userInfo(g, figure(g, typeof who === 'function' ? who(o) : who, o));
@@ -903,10 +928,10 @@
     else if (o.expr === 'smile' || o.expr === 'happy' || o.expr === 'calm') hx.mouth = 'smile';
     else if (o.expr === 'o') hx.mouth = 'o';
     o.hx = hx; delete o.expr;
-  });
+  }, -1);
   const seatDefault = (seat, table) => o => { if (o.seat == null && o.x == null && o.y == null) { o.seat = { x: seat[0], y: seat[1] }; if (o.table == null) o.table = { top: table }; } };
-  const samSeatHook = hook('sam', 's03_sam_sit_look', seatDefault(STG.samTable.seat, STG.samTable.table));
-  const examinerHook = hook('examiner', 's03_exam_hold', seatDefault(STG.examiner.seat, STG.examiner.table));
+  const samSeatHook = hook('sam', 's03_sam_sit_look', seatDefault(STG.samTable.seat, STG.samTable.table), 1);
+  const examinerHook = hook('examiner', 's03_exam_hold', seatDefault(STG.examiner.seat, STG.examiner.table), -1);
   const workerHook = hook(o => o.who || CLERKS[((o.n || 0) % 4 + 4) % 4], 's03_clerk_sort', o => { if (o.scale == null) o.scale = STG.clerk.scale; });
   // Sam's flat eyes over a Sam already drawn (info from samConv / figure); o: pupil, pupils, blink, pose, drawing, mod
   function samFlatEye(g, info, o) {
@@ -918,12 +943,12 @@
 
   POPP.short03 = {
     figure, giantEyes, pupilBug, card, eyeFrame, drawingAt,
-    partner: partnerHook, samConv: hook('sam', 's03_sam_listen'), samSeat: samSeatHook, examiner: examinerHook, worker: workerHook,
+    partner: partnerHook, samConv: hook('sam', 's03_sam_listen', null, 1), samSeat: samSeatHook, examiner: examinerHook, worker: workerHook,
     samFlatEye, userInfo,
     flatEye,                        // (g, w, h, o): the eye itself, at the origin of g's transform
     cast: CAST, clerks: CLERKS.slice(), poses: names.slice(), staging: copy(STG), colors: Object.assign({}, C),
     release: pose => REL[pose] == null ? null : REL[pose],
     loopFrom: pose => LOOPF[pose] == null ? null : LOOPF[pose],
-    version: 'first pass 2026-12-06'
+    version: 'final 2026-12-06'
   };
 })(typeof window !== 'undefined' ? window : this);

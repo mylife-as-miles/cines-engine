@@ -76,7 +76,9 @@
  *   unlock_v2     0:31. The key from his belt into the lock (330.4, 1178) (aimF, 3-8), two quarter turns (6, 7: held.turn
  *                 .25, .5) with an 8-frame pause, the click (8), back to his belt. pairHeld = the key's tip (1-3, 9-10).
  *   lift_glass_v2 0:32.5. Both hands under the hood's base front (300 and 214 at y 1190: aimF / aimB), on his toes, the
- *                 lift his reach allows (held.lift 44.6 page px), a strain loop (3-4), lowered, down on his heels.
+ *                 lift his reach allows from the floor (held.lift 18 page px), a strain loop (3-4), lowered, down on his heels.
+ *   lift_glass_step_v2 / lift_glass_step95_v2  the same from World's footstool at x 300 (70 / 95 px: top 1410 / 1385): steps
+ *                 up (0-1), lifts the base 87 / 112 page px, strain loop on 4-5 (held.strain), lowers, steps down (9-10).
  * ---- Short 01, Sam
  *   write_v2      0:03-0:08.5, x 470 facing -1. A 20-drawing writing loop (40 frames) along a line of the standing form
  *                 (aimF its middle (250, 1135)), the far hand on its corner (320, 1010) (aimB). holdF 'pen'.
@@ -428,13 +430,13 @@
   HELD.unlock_v2 = [null, { deg: 90, turn: 0 }, { deg: -80, turn: 0 }, { deg: -80, turn: 0 }, { deg: -95, turn: 0 }, { deg: -95, turn: 0 }, { deg: -50, turn: .25 },
     { deg: -5, turn: .5 }, { deg: -5, turn: .5 }, { deg: -80, turn: 0 }, { deg: 90, turn: 0 }, null];
 
-  // ---- G6 lift_glass_v2 (0:32.5): both hands under the hood's base front edge (y 1190) at x 300 and x 214 (190 is out of
-  // his reach: see the note), on his toes; he lifts it as far as his arms go, 45 px (Look asked 100-120: see the note),
+  // ---- G6 lift_glass_v2 (0:32.5): both hands under the hood's base front edge (y 1190) at x 300 and x 240 (190 is out of
+  // his reach), on his toes; he lifts it as far as his arms go from the floor, 18 px (see lift_glass_step_v2 for more),
   // holds it with a 2-drawing strain loop (3-4: repeat for the take), lowers it, drops to his heels. Aims: aimF the near
   // grip, aimB the far one. info.handF / handB = the grips (the palms); held.lift = page px up from y 1190 at scale .93.
-  const HGF = GP(300, 1190), HGB = GP(214, 1190);
-  const HL = (dy, s, x2) => ({ aF: GPALM(HGF, add(HGF, [0, -dy]), -90, s || 'grip', 'back', Object.assign({ st: .16 }, x2)), aB: GPALM(HGB, add(HGB, [0, -dy]), -100, s || 'grip', 'back', Object.assign({ st: .16 }, x2)) });
-  const LIFTPX = [null, 0, 26, 48, 46, 20, 0, null, null];
+  const HGF = GP(300, 1190), HGB = GP(240, 1190);   // the far hand's nearest sure grip (190 and 214 are out of reach)
+  const HL = (dy, s, x2) => ({ aF: GPALM(HGF, add(HGF, [0, -dy]), -90, s || 'grip', 'back', Object.assign({ st: .22, up: .2 }, x2)), aB: GPALM(HGB, add(HGB, [0, -dy]), -100, s || 'grip', 'back', Object.assign({ st: .22, up: .2 }, x2)) });
+  const LIFTPX = [null, 0, 10, 19, 18, 8, 0, null, null];   // local px: all his far hand's reach gives from the floor (18 page px)
   NEW.lift_glass_v2 = { loop: false, follow: true, hero: 3, keys: [
     X(GD, { head: { tilt: -30 }, expr: 'fussy', aF: am(.22, .50, 'relax', 1, -30, 'back'), aB: am(.14, .54, 'relax', 1, -30, 'back'), fr: 2 }),   // 0 eyes up
     X(GD, X(GTT(.8), X(HL(0, 'open'), { lean: -6, head: { tilt: -34 }, expr: 'fussy', fr: 2 }))),                                  // 1 up: the hands under the edge
@@ -446,30 +448,33 @@
     X(GD, { root: [0, -.92], sq: [1.03, .97], tst: .96, head: { tilt: -26 }, expr: 'o', aF: am(.20, -.20, 'open', -1, -40, 'back'), aB: am(.10, -.10, 'open', -1, -40, 'back'), fr: 1 }),   // 7 drops to his heels
     X(GD, { head: { tilt: -20 }, expr: 'deadpan', fr: 6, settle: 1 })] };                                                         // 8 hands behind his back
   HELD.lift_glass_v2 = LIFTPX.map(v => v == null ? null : { lift: +(v * S01).toFixed(1) });
-  // ---- lift_glass_step_v2 (Look's re-stage): the same lift from World's footstool at his post (top y 1410, x 250-350:
-  // 70 px up). His mark stays on the floor (300, 1480), facing +1; it follows unlock_v2 11 (hands behind his back).
-  // 0-1 he steps up, 2 the hands under the base, 3 the lift, 4-5 the strain loop (held.strain = 1: loop that pair), the
-  // base up to about 1075 (held.lift 115 page px up from 1190), 6-7 lowered onto the dresser, 8 down on his heels, 9-10
-  // he steps down, 11 hands behind his back on the floor. Aims: aimF / aimB the grips, as lift_glass_v2.
-  const STL = 70 / S01 / 92;   // the stool's height in his legs (92 px at scale 1)
-  const ON = (u, x2) => X({ root: [0, -.96 - .07 * u - STL], tst: 1 + .1 * u, lB: lg(-.08, -STL - .05 * u, 42 * u), lF: lg(.10, -STL - .05 * u, 42 * u) }, x2 || {});
-  const LIFTS = [null, null, 0, 60, 124, 122, 50, 0, null, null, null, null];
-  NEW.lift_glass_step_v2 = { loop: false, follow: true, hero: 4, keys: [
-    X(GD, { root: [.02, -.96 - .45 * STL], lean: 8, bend: 3, head: { tilt: -14 }, expr: 'fussy', lB: lg(-.10, 0, 6), lF: lg(.12, -STL, -4, 1),
-      aF: am(.30, .50, 'open', -1, -30, 'front'), aB: am(-.20, .60, 'open', -1, -30, 'back'), fr: 2 }),                            // 0 the near foot up onto the stool
-    X(GD, X(ON(0), { lean: 2, head: { tilt: -26 }, expr: 'fussy', aF: am(.22, .50, 'relax', 1, -30, 'back'), aB: am(.14, .54, 'relax', 1, -30, 'back'), fr: 2 })),   // 1 up: eyes on the hood
-    X(GD, X(ON(.2), X(HL(0, 'open'), { lean: -4, head: { tilt: -30 }, expr: 'fussy', fr: 2 }))),                                    // 2 the hands under the base
-    X(GD, X(ON(.6), X(HL(LIFTS[3]), { lean: -6, head: { tilt: -36 }, expr: 'strain', fr: 2 }))),                                    // 3 the lift
-    X(GD, X(ON(1), X(HL(LIFTS[4], 'grip', { splay: 1.3 }), { lean: -9, tst: 1.12, head: { tilt: -40 }, expr: 'strain', fr: 1 }))), // 4 held up: strain (loop 4-5)
-    X(GD, X(ON(1), X(HL(LIFTS[5], 'grip', { splay: 1.5 }), { lean: -10, tst: 1.11, head: { tilt: -41 }, expr: 'strainb', fr: 1 }))),   // 5
-    X(GD, X(ON(.5), X(HL(LIFTS[6]), { lean: -7, head: { tilt: -34 }, expr: 'fussy', fr: 2 }))),                                     // 6 lowering it
-    X(GD, X(ON(.2), X(HL(LIFTS[7]), { lean: -5, head: { tilt: -30 }, expr: 'fussy', fr: 2 }))),                                     // 7 down on the dresser
-    X(GD, X(ON(0, { root: [0, -.92 - STL], tst: .96 }), { sq: [1.03, .97], head: { tilt: -24 }, expr: 'o', aF: am(.20, -.20, 'open', -1, -40, 'back'), aB: am(.10, -.10, 'open', -1, -40, 'back'), fr: 1 })),   // 8 lets go: down on his heels
-    X(GD, { root: [-.02, -.96 - .55 * STL], lean: -4, head: { tilt: -12 }, expr: 'deadpan', lB: lg(-.10, -STL, 4), lF: lg(.14, -.30, -10, 1),
-      aF: am(.30, .50, 'open', -1, -30, 'front'), aB: am(-.20, .60, 'open', -1, -30, 'back'), fr: 2 }),                            // 9 the near foot down
-    X(GD, { root: [0, -.94], sq: [1.02, .98], head: { tilt: -16 }, expr: 'deadpan', fr: 1 }),                                     // 10 both down, at his post
-    X(GD, { head: { tilt: -18 }, expr: 'deadpan', fr: 6, settle: 1 })] };                                                         // 11 hands behind his back
-  HELD.lift_glass_step_v2 = LIFTS.map((v, i) => v == null ? null : Object.assign({ lift: +(v * S01).toFixed(1) }, i === 4 || i === 5 ? { strain: 1 } : {}));
+  // ---- lift_glass_step_v2 (Look's re-stage): the same lift from World's footstool at his post (x 250-350), his mark
+  // still on the floor (300, 1480), facing +1, after unlock_v2 11 (hands behind his back). 0-1 he steps up, 2 the hands
+  // under the base, 3 the lift, 4-5 the strain loop (held.strain = 1: loop that pair), 6-7 lowered onto the dresser,
+  // 8 down on his heels, 9-10 he steps down, 11 hands behind his back on the floor. Aims: aimF / aimB the grips.
+  // On a 70 px stool (top y 1410) his reach lifts the base 87 page px (to y 1103); lift_glass_step95_v2 is the same on a
+  // 95 px stool (top y 1385): 112 px (to y 1078). held.lift = page px up from 1190.
+  const STEPUP = (stoolPx, L) => { const STL = stoolPx / S01 / 92;   // the stool's height in his legs (92 px at scale 1)
+    const ON = (u, x2) => X({ root: [0, -.96 - .07 * u - STL], tst: 1 + .1 * u, lB: lg(-.08, -STL - .05 * u, 42 * u), lF: lg(.10, -STL - .05 * u, 42 * u) }, x2 || {});
+    const pose = { loop: false, follow: true, hero: 4, keys: [
+      X(GD, { root: [.02, -.96 - .45 * STL], lean: 8, bend: 3, head: { tilt: -14 }, expr: 'fussy', lB: lg(-.10, 0, 6), lF: lg(.12, -STL, -4, 1),
+        aF: am(.30, .50, 'open', -1, -30, 'front'), aB: am(-.20, .60, 'open', -1, -30, 'back'), fr: 2 }),                            // 0 the near foot up onto the stool
+      X(GD, X(ON(0), { lean: 2, head: { tilt: -26 }, expr: 'fussy', aF: am(.22, .50, 'relax', 1, -30, 'back'), aB: am(.14, .54, 'relax', 1, -30, 'back'), fr: 2 })),   // 1 up: eyes on the hood
+      X(GD, X(ON(.2), X(HL(0, 'open'), { lean: -4, head: { tilt: -30 }, expr: 'fussy', fr: 2 }))),                                    // 2 the hands under the base
+      X(GD, X(ON(.6), X(HL(L[3]), { lean: -6, head: { tilt: -36 }, expr: 'strain', fr: 2 }))),                                        // 3 the lift
+      X(GD, X(ON(1), X(HL(L[4], 'grip', { splay: 1.3 }), { lean: -9, tst: 1.12, head: { tilt: -40 }, expr: 'strain', fr: 1 }))),     // 4 held up: strain (loop 4-5)
+      X(GD, X(ON(1), X(HL(L[5], 'grip', { splay: 1.5 }), { lean: -10, tst: 1.11, head: { tilt: -41 }, expr: 'strainb', fr: 1 }))),   // 5
+      X(GD, X(ON(.5), X(HL(L[6]), { lean: -7, head: { tilt: -34 }, expr: 'fussy', fr: 2 }))),                                         // 6 lowering it
+      X(GD, X(ON(.2), X(HL(L[7]), { lean: -5, head: { tilt: -30 }, expr: 'fussy', fr: 2 }))),                                         // 7 down on the dresser
+      X(GD, X(ON(0, { root: [0, -.92 - STL], tst: .96 }), { sq: [1.03, .97], head: { tilt: -24 }, expr: 'o', aF: am(.20, -.20, 'open', -1, -40, 'back'), aB: am(.10, -.10, 'open', -1, -40, 'back'), fr: 1 })),   // 8 lets go: down on his heels
+      X(GD, { root: [-.02, -.96 - .55 * STL], lean: -4, head: { tilt: -12 }, expr: 'deadpan', lB: lg(-.10, -STL, 4), lF: lg(.14, -.30, -10, 1),
+        aF: am(.30, .50, 'open', -1, -30, 'front'), aB: am(-.20, .60, 'open', -1, -30, 'back'), fr: 2 }),                            // 9 the near foot down
+      X(GD, { root: [0, -.94], sq: [1.02, .98], head: { tilt: -16 }, expr: 'deadpan', fr: 1 }),                                     // 10 both down, at his post
+      X(GD, { head: { tilt: -18 }, expr: 'deadpan', fr: 6, settle: 1 })] };                                                         // 11 hands behind his back
+    const held = L.map((v, i) => v == null ? null : Object.assign({ lift: +(v * S01).toFixed(1) }, i === 4 || i === 5 ? { strain: 1 } : {}));
+    return [pose, held]; };
+  [NEW.lift_glass_step_v2, HELD.lift_glass_step_v2] = STEPUP(70, [null, null, 0, 50, 94, 92, 42, 0, null, null, null, null]);
+  [NEW.lift_glass_step95_v2, HELD.lift_glass_step95_v2] = STEPUP(95, [null, null, 0, 60, 121, 119, 50, 0, null, null, null, null]);
 
   // ---- S1 write_v2 (0:03-0:08.5): Sam at x 470 facing -1 fills in the form standing on the dresser (its face x 175-325,
   // y 990-1190). The pen in his near hand (holdF 'pen': info.propF = its tip) writes along one line at y 1135, x 205 ->
