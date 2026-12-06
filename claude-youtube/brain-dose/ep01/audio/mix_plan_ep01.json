@@ -101,7 +101,7 @@
   {"at": "a2.bottle.glint", "sound": "glint", "class": "small", "trim_db": -2.0, "align": "onset", "why": "\"enjoy it\": the bottle glints (a music cue: a small shimmer)"},
   {"at": "a2.split1", "sound": "slide", "class": "texture", "why": "the table divides like a cell"},
   {"at": "a2.card.open1", "sound": "card_1", "class": "texture", "trim_db": 2.0, "why": "OPEN TONIGHT drops in"},
-  {"at": "a2.cork.pop1", "sound": "cork_pop", "class": "story", "align": "main", "pan": -0.12, "why": "left half: the cork comes out (the pop on the frame the cork appears; the twist plays before it)"},
+  {"at": "a2.cork.pop1", "sound": "cork_pop", "class": "story", "align": "main", "pan": -0.12, "trim_db": -1.5, "why": "left half: the cork comes out (the pop on the frame the cork appears; the twist plays before it); 1.5 dB down so the limiter leaves the word \"open\" under it alone"},
   {"at": ["a2.cork.pop1", 0.166666667], "sound": "pour", "class": "small", "align": "start", "dur": 1.1, "pan": -0.12, "why": "then the pour, from the frame the glasses fill (cue + 4)"},
   {"at": "a2.card.save1", "sound": "card_2", "class": "texture", "trim_db": 2.0, "why": "SAVE IT drops in"},
   {"at": "a2.side.table", "sound": "cal_pop", "class": "small", "align": "onset", "trim_db": -2.0, "pan": 0.12, "why": "SAVE IT: a little round side table pops in"},
