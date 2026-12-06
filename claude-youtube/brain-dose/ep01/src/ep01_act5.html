@@ -221,10 +221,18 @@ const lidAt = t => t < B.lid0 ? 0 : t >= B.lean ? 1 : LID[POPP.drawingAt('lid_op
 const goT = t => { t = fl12(t); return t < B.look ? 0 : t < B.T4 ? Math.min(t - B.look, 31 / 24) : 32 / 24 + (t - B.T4); };   // 3 held: he decides
 const liftT = t => { t = fl12(t); return t < B.handsIn ? 0 : t < B.touch ? 8 / 24 + (t - B.handsIn) : t < B.lift ? 16 / 24 : 22 / 24 + (t - B.lift); };   // 3 held
 const inBox = t => t >= B.handsIn && t < B.lift + 8 / 24;   // lift_v2 1-5: the hands in the box, so the box front goes over them
+// "he decides" (tuesday_go_v2 3, held to the first step): not a still (fix round v2). On 2s: a breath out, then a small
+// nod, each a few drawings, the hold between them under a second. Drawing 3's own keys: head tilt 16, dx .05.
+const DECIDE = [[8, 12, { shrug: -0.05, tst: 0.985, head: { tilt: 17, dx: 0.05 } }], [20, 24, { head: { tilt: 21, dx: 0.05 } }]];
+function decideMod(t) {
+  const h0 = q12(B.look + 20 / 24); if (t < h0 || t >= B.T4) return undefined;
+  const h = dr(t, h0); for (const [a, b, m] of DECIDE) if (h >= a && h < b) return m;
+  return undefined;
+}
 function samG(t) {   // -> figure opts (x, y, pose ...) in master set px
   const base = { y: 930, scale: S, follow: false };
   if (t < B.look) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'stand_v2', t: Math.max(0, fl12(t) - q12(SH.G1.t0)), shoes: 'socks', expr: 'calm' });   // the idle breath until "Tuesday" (= tuesday_go_v2 0)
-  if (t < B.lid0) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'tuesday_go_v2', t: goT(t), shoes: 'socks' });   // the travel is in the drawings
+  if (t < B.lid0) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'tuesday_go_v2', t: goT(t), shoes: 'socks', mod: decideMod(t) });   // the travel is in the drawings
   if (t < B.lean) return Object.assign(base, { x: LID_X, facing: -1, pose: 'lid_open_v2', t: fl12(t) - B.lid0, shoes: 'socks',
     mod: t >= B.peer ? { head: { tilt: 25, dx: 0.06 } } : undefined });
   if (t < B.carry) return Object.assign(base, { x: LID_X, facing: -1, pose: 'lift_v2', t: liftT(t), shoes: 'socks', inBox: inBox(t), pair: t >= B.lift });

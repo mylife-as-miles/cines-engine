@@ -389,9 +389,20 @@ than the loudest, and sometimes louder. That first hit is a full hit, so it stay
 - **Forced choices** for the other story effects:
   - 93-100 %: the clinks, the drill, the thunk, the café and shop bells, the teacup, the page flip, the shoebox, the lid
     snap and the scuff;
-  - 54-86 %: the cork pops and two of the stamps.
-  - 6-29 % under speech: the fold, the dome, the loom, the page whoosh and the 3 WEEKS stamp. These are 25-52 dB clear in
+  - 75-79 %: two of the stamps (the cork pops are below).
+  - 6-28 % under speech: the fold, the dome, the loom, the page whoosh and the 3 WEEKS stamp. These are 25-52 dB clear in
     their band, except the stamp. As the pilot found, this test cannot resolve a quiet sound under the narrator, so those
     numbers are not a verdict.
-- **The timeline against the picture** waits for `out/ep01_full.mp4`. Run `tools/listen_ep01.py --episode` again after
-  the mux.
+- **The cork pops** read 35 % and 75 % (z +2.0, +1.8). Each lands on its frame inside "open", 12-14 dB clear in its
+  band. The window now holds the twist, the pop and the pour.
+- **The delivered mp4** (`out/ep01_full.mp4`):
+  - 11154 frames, 464.75 s of video and 464.75 s of audio (AAC 48 kHz, 263 kb/s);
+  - its video stream is MD5-identical to `out/ep01_full_picture.mp4`;
+  - the decoded AAC measures −14.02 LUFS and −2.08 dBTP (4x oversampled); ffmpeg reads −14.0 LUFS and −2.1 dBTP;
+  - against the WAV, the AAC lags by 0 samples at all 36 story and hero effects.
+- **The timeline of the mp4** (earshot, on its own audio and picture cuts, with the 290 onset-aligned effects as cues):
+  - **Cues:** 78 % have an onset within a frame (48 % by chance) and 95 % within 100 ms; the median offset is 15 ms.
+    Four have no onset of their own in the mix, all quiet texture by design: two of the pilot's far-off guard steps
+    (0:41.8, 0:42.2), the last worker step (2:31.2) and the voucher hop (2:59.1).
+  - **Cuts:** of 197 picture cuts, 52 % have a sound onset within a frame (48 % by chance) and 87 % within 100 ms; the
+    median offset is 36 ms. Many of the episode's cuts fall in narration with no effect on them.

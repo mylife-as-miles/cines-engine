@@ -109,7 +109,8 @@
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
        the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
        place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
-       push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below). New exprs: longing guilty polite hopeful calm serene
+       push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below;
+       §19 the v2 fix round: Sam's look_up_v2, fixes to phone_v2 4 and wedged_v2 9-13). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -533,6 +534,20 @@
    New for any pose (old poses are unchanged): aX.hi 'aim' (info.handX = the aimed point itself: wrist - ao x H);
    aX.po (an offset, in the aim's local px, from that hand's info point to info.pairHeld and holdF's arg.pair);
    a holdF function's arg.pair; def.heroShoes, opts.shoeLaces / heroShoes / hem, key.laces, key.hem.
+
+   ---- Ep01 v2 fix round, §19 (frames on the locked 11154-frame clock; act spans unchanged) -------------------------
+   1 look_up_v2 (NEW; act 3F, Look): Sam's own look up at the giant month. The guard's look_up (hands behind the back)
+                   read as tied up on Sam. Play at the same x / scale / facing / shoes as before, t - T.month (6640):
+                   3, 2, 2, 3, 10, 3, 12 in fr (6, 4, 4, 6, 20, 6, 24 = 70 frames; loop false; the last drawing holds).
+                   0 = push_end_v2 3's stance (chin down, 'meh'), 1 the eyes go up, 2 the chin comes up, 3 all the way
+                   up, a touch past ('o'), 4 takes it in (held, 'notice'), 5 a breath in, 6 out, small under it ('blank',
+                   held). Both arms hang loose at his sides throughout (aF 'front', aB 'back', relax).
+   2 A2 phone and chores (act 4, Look B; no call change: the kit fix reaches the page as it stands).
+                   phone_v2 4: fol .3 (the follow-through from 2-3 dragged the near sleeve off the elbow: the clip at
+                   6895, 04:47.3). wedged_v2 9-13 (WH4): the phone hand held out, clear of his chest (aF PHN(.52, .34,
+                   -40), was PHN(.26, .12, -70)); the stomach hand a touch in (aB h [.20, .50], was [.25, .47]); 9's
+                   open hand h [.22, .48] (was [.27, .45]). Frames touched in act 4: phone_v2 4 (6880-6888, 6892-) and
+                   wedged_v2 9-13 (7039-7199). Every other pose and drawing: the same pixels.
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1630,7 +1645,7 @@
       aF: PHN(.42, .20, -52), aB: am(-.12, .84, 'open', 1, 20, 'back', { splay: 1.3 }), ones: 2 }),                  // BZZT
     PS({ root: [-.012, -.998], tst: 1.07, shrug: .44, lean: -6, skew: -4, head: { tilt: 2, dx: .01 }, expr: 'o',
       aF: PHN(.44, .15, -58), aB: am(-.14, .80, 'open', 1, 26, 'back', { splay: 1.4 }), ones: 2 }),                  // overshoot
-    PS({ root: [0, -.988], tst: 1.01, shrug: .18, head: { tilt: 16, dx: .04 }, expr: 'notice', aF: PHN(.38, .28, -42), fr: 2 }),   // settles
+    PS({ root: [0, -.988], tst: 1.01, shrug: .18, head: { tilt: 16, dx: .04 }, expr: 'notice', aF: PHN(.38, .28, -42), fol: .3, fr: 2 }),   // settles (v2 fix: fol .3, the sleeve no longer lags off the elbow)
     PS({ shrug: .1, head: { tilt: 22, dx: .05 }, expr: 'meh', aF: PHN(.36, .33, -36, { tt: .3 }), fr: 8, settle: 1 })] };   // reads it
   // wedged_v2: four hits, each an impact on 1s (2 frames), a settle on 2s and a hold; they pile up (H1 laundry on his
   // back: shoved forward, squashed; H2 groceries on his front: squeezed narrow and tall, elbows pinned, the phone up;
@@ -1640,7 +1655,7 @@
   const WG = (x2) => PS(X({ expr: 'strain', head: { tilt: 14, dx: .03 } }, x2));
   const PIN = am(.0, .70, 'fist', 1, 10, 'back');                                                                       // the far elbow pinned to his side
   const WH4 = { root: [-.006, -.968], tst: 1.03, sq: [.97, 1], bend: -6, lean: 1, shrug: .38, head: { tilt: 16, dx: .03, nl: .62 },
-    aF: PHN(.26, .12, -70), aB: am(.25, .47, 'relax', 1, -84, 'front') };
+    aF: PHN(.52, .34, -40), aB: am(.20, .50, 'relax', 1, -84, 'front') };   // v2 fix: the phone held out, clear of his chest (was PHN(.26, .12, -70), aB h [.25, .47])
   V2.wedged_v2 = { loop: false, follow: true, extents: true, hero: 12, keys: [
     WG({ root: [.05, -.962], lean: 11, bend: 7, tst: .92, sq: [1.04, .96], shrug: .22, skew: 5, head: { tilt: 12, dx: .07 }, expr: 'o',
       lB: lg(-.20, -.015, 12), lF: lg(.16, 0, -4), aF: PHN(.42, .38, -26), aB: am(-.22, .82, 'open', 1, 24, 'back', { splay: 1.3 }), ones: 2 }),   // H1: laundry
@@ -1661,7 +1676,7 @@
     WG({ root: [0, -.982], lean: 1, tst: 1.05, sq: [.97, 1], shrug: .48, head: { tilt: 13, dx: .03, nl: .48 },
       lB: lg(-.10, 0, 0), lF: lg(.08, 0, 0), aF: PHN(.26, .11, -71), aB: PIN, fr: 6, settle: 1 }),
     WG(X(WH4, { root: [-.012, -.962], bend: -8, tst: .98, shrug: .42, head: { tilt: 20 }, expr: 'o', lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2),
-      aB: am(.27, .45, 'open', 1, -76, 'front', { splay: 1.15 }), ones: 2 })),                                           // H4: the stomach
+      aB: am(.22, .48, 'open', 1, -76, 'front', { splay: 1.15 }), ones: 2 })),                                           // H4: the stomach (v2 fix: was h [.27, .45])
     WG(X(WH4, { root: [-.008, -.966], bend: -7, tst: 1.01, head: { tilt: 18 }, expr: 'guilty', lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2), fr: 2 })),
     WG(X(WH4, { lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2), expr: 'guilty', fr: 6, settle: 1 })),
     WG(X(WH4, { root: [-.006, -.966], tst: 1.04, lB: lg(-.11, 0, -2), lF: lg(.08, 0, 2), expr: 'strain', fr: 4 })),       // wedged: breath in, eyes forward
@@ -1989,6 +2004,23 @@
     PBK({ root: [1.40, -.90], lean: -10, skew: -3, head: { tilt: -10, dx: -.03 }, expr: 'o', lB: lg(1.30, 0, 4), lF: lg(1.66, -.02, -10), aF: am(.56, -.30, 'open', -1, -30, 'front'), aB: am(-.50, .40, 'open', 1, 20, 'back'), fr: 2, fol: .5 }),   // 1 catches himself, short of the edge: arms out
     PBK({ root: [1.47, -.96], lean: -3, head: { tilt: 8 }, expr: 'meh', lB: lg(1.34, 0, -2), lF: lg(1.62, 0, 3), aF: am(.10, .86, 'relax', -1, 4, 'front'), aB: am(-.06, .90, 'relax', -1, 2, 'back'), fr: 2 }),   // 2 straightens up, the arms come down
     PBK({ root: [1.48, -.975], lean: 0, turn: .3, tuck: .7, head: { tilt: 10, dx: .03 }, expr: 'meh', lB: lg(1.35, 0, -2), lF: lg(1.59, 0, 3), aF: am(-.02, .95, 'relax', -1, 2, 'front'), aB: am(-.05, .95, 'relax', -1, 2, 'back'), fr: 6, settle: 1 })] };   // 3 standing, looking at where it went
+  // look_up_v2 (Ep01 v2 fix, act 3F): Sam at his own mark (push_end_v2 3's stance there), the arms hanging loose, tips his
+  // chin up at the enormous month as it unfolds behind and above him. Not the guard's look_up (hands behind the back).
+  const LUK = (x2) => X(SAM1, X({ root: [0, -.975], turn: .3, tuck: .7, lB: lg(-.13, 0, -2), lF: lg(.11, 0, 3),
+    aF: am(-.02, .95, 'relax', -1, 2, 'front'), aB: am(-.05, .95, 'relax', -1, 2, 'back') }, x2));
+  V2.look_up_v2 = { loop: false, follow: true, hero: 4, keys: [
+    LUK({ head: { tilt: 10, dx: .03 }, expr: 'meh', fr: 3 }),                                                                     // 0 = push_end_v2 3
+    LUK({ head: { tilt: -4, dx: .02 }, shrug: .04, expr: 'notice', fr: 2 }),                                                       // 1 the eyes go up
+    LUK({ root: [-.005, -.978], lean: -2, head: { tilt: -20, dx: .01 }, shrug: .06, expr: 'notice',
+      aF: am(.0, .95, 'relax', -1, 0, 'front'), aB: am(-.07, .95, 'relax', -1, 4, 'back'), fr: 2 }),                              // 2 the chin comes up
+    LUK({ root: [-.01, -.982], lean: -5, head: { tilt: -36, dx: 0 }, shrug: .08, tst: 1.01, expr: 'o',
+      aF: am(.02, .95, 'relax', -1, -2, 'front'), aB: am(-.09, .94, 'relax', -1, 6, 'back'), fr: 3 }),                             // 3 all the way up (a touch past)
+    LUK({ root: [-.008, -.98], lean: -4, head: { tilt: -32, dx: .005 }, shrug: .05, expr: 'notice',
+      aF: am(.01, .95, 'relax', -1, -1, 'front'), aB: am(-.08, .95, 'relax', -1, 5, 'back'), fr: 10, settle: 1 }),                // 4 takes it in (held)
+    LUK({ root: [-.008, -.977], lean: -4, head: { tilt: -33, dx: .005 }, shrug: .09, tst: 1.012, expr: 'notice',
+      aF: am(.01, .95, 'relax', -1, -1, 'front'), aB: am(-.08, .95, 'relax', -1, 5, 'back'), fr: 3 }),                             // 5 a breath in
+    LUK({ root: [-.008, -.981], lean: -4, head: { tilt: -31, dx: .005 }, shrug: .03, expr: 'blank',
+      aF: am(.01, .95, 'relax', -1, -1, 'front'), aB: am(-.08, .95, 'relax', -1, 5, 'back'), fr: 12, settle: 1 })] };             // 6 out: small under it (held)
   // ---- Ep01 §18 (Look B, act 5 G1/G2): Tuesday. Calm, no guilt. Staged in World's wardrobe master at scale 1 (box
   // 'closed' on the dresser, the pair inside at SHOE_SPOT (960, 606.9)), Sam facing -1 at EP01.SAM_SCALE .93, in socks.
   // tuesday_go_v2 plays at WA.mark (1520, 930) and ends with his root on the lid mark TG.M (1170, 930); lid_open_v2 and

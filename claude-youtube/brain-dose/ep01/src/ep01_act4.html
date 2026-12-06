@@ -679,6 +679,10 @@ function buildCues() {
   C.cue('cal.block', B.sign1, 'foley', 'the moving day appears on next month (tiny pop)');
   C.cue('sip', B.meet, 'foley', 'a sip of tea');
   C.cue('src4.in', B.names, 'sync', 'source card [4] wipes in');
+  C.cue('fs.in', FT.in, 'foley', 'Future Sam walks in from the right to his page (soft steps, ' + FT.walkN + ' drawings)');
+  C.cue('page.tug', q12(FT.reach + 2 / 12), 'foley', 'he takes next month\'s edge and tugs it wider (a soft paper stretch)');
+  C.cue('page.spring', FT.let, 'foley', 'he lets go: the page springs back (a small paper flap)');
+  C.cue('fs.out', FT.out, 'foley', 'he walks out right (soft steps)');
   C.cue('brace', q12(B.framework), 'sync', 'a forest brace draws out under both calendars ("Their framework")');
   C.cue('caption.slack', q12(B.slack), 'sync', 'caption RESOURCE SLACK = PERCEIVED SPARE CAPACITY');
   C.cue('wash.spare', q12(B.theTime), 'sync', 'next month\'s empty days brighten row by row, the last on "spare"', { dur: +(q12(B.spareW) - q12(B.theTime)).toFixed(3) });
@@ -686,7 +690,7 @@ function buildCues() {
   C.cue('scale.time', B.more, 'sync', 'TIME slides from the midpoint to 8.2');
   C.cue('scale.money', B.both, 'sync', 'MONEY slides to 7.0');
   C.cue('scale.especially', q12(B.especially + 0.25), 'sync', 'underline swipes under TIME');
-  C.cue('blocks.today', q12(B.appointments), 'foley', 'obligations land on TODAY, one every 2 drawings (paper ticks, ' + (TODAY_ORDER.length / 6).toFixed(2) + ' s)', { dur: +(TODAY_ORDER.length / 6).toFixed(3) });
+  C.cue('blocks.today', q12(B.appointments), 'foley', 'obligations land on TODAY, one every 2 drawings, shouldering their neighbours aside (paper ticks and nudges, ' + (TODAY_ORDER.length / 6).toFixed(2) + ' s)', { dur: +(TODAY_ORDER.length / 6).toFixed(3) });
   ITEMS.forEach(([k, tt]) => C.cue('lap.' + k, tt + 2 / 12, 'foley', 'into his lap: ' + k.replace('_', ' ') + ' (soft pat)'));
   C.cue('pour', B.pour0, 'foley', 'tea pouring');
   C.cue('freeze', B.freeze, 'sync', 'Future Sam freezes mid-pour and looks into camera, deadpan, under "considering he hasn\'t arrived yet"; held ' + (B.headBack - B.freeze).toFixed(2) + ' s, then back to the pour', { dur: +(B.headBack - B.freeze).toFixed(3) });
