@@ -59,7 +59,7 @@ const MARK = { x: WP.mark.x, y: FLOOR };                            // Sam's 00:
 const WRITE_X = 470, LIFT_X = 460, BACK_X = 640, SHOW_X = 520;      // Sam's marks: at the form, the box, stepped back, showing
 // the bench: Sam sits FACING LEFT (toward the box and the guard), so the lacing stays clear of the right rail at 1.3x
 const SEAT = { x: WP.seat.x - 60, y: WP.seat.y, floor: FLOOR };    // (760, 1330): Look B's G1 seat, mirrored
-const SEAT_FACE = -1, SET_X = SEAT.x, UP_X = SEAT.x - 20;          // where he sets the pair down (set_down_v2 is built at the seat's x); where he stands up
+const SEAT_FACE = -1, SET_X = SEAT.x + 10, UP_X = SEAT.x - 20;     // where he sets the pair down (set_down_v2 is built at x 770); where he stands up
 const FLOOR_PAIR = { x: SEAT.x - 96, y: FLOOR };
 const STRIDE = POPP.stride('sam', 'walk', S), STROLL = POPP.stride('sam', 'stroll_v2', S);
 const FORM = { x: 250, y: DTOP, w: 150 * S, h: 200 * S, lean: 14 }; // World's board, standing on the dresser top in front of the box
@@ -396,7 +396,11 @@ function shotC(t, g) {
 
 // ------------------------------------------------------------------ D: the wardrobe again: Tuesday, the key, the pair to the bench
 // Characters' poses, timed to the script: the ring on 'choose'; the slip down; the nod on 'day'; the key's click on 'date'
-const CIRCLE = 'circle_tuesday_v2', READ = 'read_slip_v2', UNLOCK = 'unlock_v2', LIFTG = 'lift_glass_v2', SETD = 'set_down_v2';
+const CIRCLE = 'circle_tuesday_v2', READ = 'read_slip_v2', UNLOCK = 'unlock_v2', SETD = 'set_down_v2';
+const STEP = has('lift_glass_step_v2'), LIFTG = STEP ? 'lift_glass_step_v2' : 'lift_glass_v2';   // on the footstool (World's stool at x 300) when Characters' step pose is in
+const STOOL = { x: 300, y: FLOOR };
+const STRAIN = (() => { const n = (POPP._POSES[LIFTG] || { keys: [] }).keys.length;   // the strain loop's first drawing (held.strain), else lift_glass_v2's 3
+  for (let d = 0; d < n; d++) { const h = POPP.shorts && POPP.shorts.held(LIFTG, d, 1); if (h && h.strain) return d; } return 3; })();
 B.circle0 = q12(B.circle - fod(CIRCLE, 1) / 24);                 // drawing 1 (the pen starts round) on B.circle
 B.showDown = B.circle0 + fod(CIRCLE, 6) / 24;                    // drawing 6: he bends, the slip down to the guard
 B.read0 = Math.max(B.showDown, q12(B.nod - fod(READ, 4) / 24));  // read_slip_v2's nod (drawing 4) on B.nod
@@ -404,12 +408,11 @@ B.nodAt = B.read0 + fod(READ, 4) / 24;
 B.unlock0 = Math.max(B.read0 + fod(READ, 5) / 24, q12(B.glassLift - fod(UNLOCK, 8) / 24));   // the click (drawing 8) on 'date'
 B.keyIn = B.unlock0 + fod(UNLOCK, 4) / 24, B.turn1 = B.unlock0 + fod(UNLOCK, 6) / 24, B.turn2 = B.unlock0 + fod(UNLOCK, 7) / 24;
 B.click = B.unlock0 + fod(UNLOCK, 8) / 24, B.keyOut = B.unlock0 + fod(UNLOCK, 9) / 24;
-B.straight = B.unlock0;                                          // Sam straightens (circle 6, 5: the slip back at his chest) as the guard goes for the key
 B.lift0 = B.unlock0 + fod(UNLOCK, 11) / 24;                      // the key back on his belt: the glass
-B.hoodUp = B.lift0 + fod(LIFTG, 3) / 24;                         // lift_glass_v2 3: held up (the strain loop 3-4)
+B.hoodUp = B.lift0 + fod(LIFTG, STRAIN) / 24;                    // held up: the strain loop (STRAIN, STRAIN + 1)
 B.samLift = q12(B.hoodUp - 8 / 24);                              // Sam's hands reach the box as the glass is up
 B.handsIn = q12(B.samLift + 8 / 24), B.touch = q12(B.samLift + 16 / 24), B.pairUp = q12(B.samLift + fod('lift_v2', 4) / 24);
-B.hoodDown = B.pairUp + 8 / 24;                                  // the pair clear: he lowers the glass (lift_glass_v2 5-8)
+B.hoodDown = B.pairUp + 8 / 24;                                  // the pair clear: he lowers the glass (STRAIN + 2 on)
 B.carry = Math.max(B.carry, q12(B.samLift + fod('lift_v2', 7) / 24));   // from the cradle
 B.carryN = Math.max(1, Math.round((SET_X - LIFT_X) / STRIDE));
 B.carryEnd = B.carry + B.carryN / 12;
@@ -423,10 +426,9 @@ B.exitN = Math.ceil((1180 - UP_X) / STROLL);
 const ringOf = d => d < 1 ? 0 : d >= 5 ? 1 : [0.12, 0.38, 0.64, 0.88][d - 1];   // the pen ring, drawn with the pen (circle 1-4)
 function samD(t) {
   const base = { y: FLOOR, scale: S, shoes: 'socks' };
-  if (t < B.samLift) {   // the TUESDAY slip: circled, shown down to the guard; he straightens while the guard unlocks
-    const p = poseOr(CIRCLE, 'stand_v2'); let d;
-    if (t < B.straight) d = POPP.drawingAt(CIRCLE, Math.max(0, t - B.circle0)).drawing; else d = dr(t, B.straight) < 1 ? 6 : 5;
-    return Object.assign(base, { x: SHOW_X, facing: -1, pose: p, drawing: d, t: t - B.circle0, slipD: d, standin: p !== CIRCLE ? CIRCLE : null });
+  if (t < B.samLift) {   // the TUESDAY slip: circled, shown down to the guard; up, the slip to his back pocket (8), hands at his sides (9)
+    const p = poseOr(CIRCLE, 'stand_v2'), tl = Math.max(0, t - B.circle0), d = POPP.drawingAt(CIRCLE, tl).drawing;
+    return Object.assign(base, { x: SHOW_X, facing: -1, pose: p, t: tl, slipD: d <= 7 ? d : null, standin: p !== CIRCLE ? CIRCLE : null });
   }
   if (t < B.carry) {
     const tl = t - B.samLift;
@@ -447,14 +449,14 @@ function samD(t) {
 }
 function liftDrawing(t) {   // lift_glass_v2: up, the strain loop (3-4) until the pair is clear, then down and back on his heels
   if (t < B.hoodUp) return POPP.drawingAt(LIFTG, t - B.lift0).drawing;
-  if (t < B.hoodDown) return 3 + (dr(t, B.hoodUp) % 2);
-  return POPP.drawingAt(LIFTG, t - B.hoodDown + fod(LIFTG, 5) / 24).drawing;
+  if (t < B.hoodDown) return STRAIN + (dr(t, B.hoodUp) % 2);
+  return POPP.drawingAt(LIFTG, t - B.hoodDown + fod(LIFTG, STRAIN + 2) / 24).drawing;
 }
 function guardD(t) {
   const base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1 };
   if (t >= B.read0 && t < B.unlock0) { const p = poseOr(READ, 'guard_stand'); return Object.assign(base, { pose: p, t: t - B.read0, standin: p !== READ ? READ : null }); }
   if (t >= B.unlock0 && t < B.lift0) { const p = poseOr(UNLOCK, 'guard_stand'), tl = t - B.unlock0; return Object.assign(base, { pose: p, t: tl, unlockD: POPP.drawingAt(UNLOCK, tl).drawing, standin: p !== UNLOCK ? UNLOCK : null }); }
-  if (t >= B.lift0 && t < B.hoodDown + (plen(LIFTG) - fod(LIFTG, 5)) / 24) { const p = poseOr(LIFTG, 'guard_stand'), d = liftDrawing(t); return Object.assign(base, { pose: p, drawing: d, t: t - B.lift0, liftD: d, standin: p !== LIFTG ? LIFTG : null }); }
+  if (t >= B.lift0 && t < B.hoodDown + (plen(LIFTG) - fod(LIFTG, STRAIN + 2)) / 24) { const p = poseOr(LIFTG, 'guard_stand'), d = liftDrawing(t); return Object.assign(base, { pose: p, drawing: d, t: t - B.lift0, liftD: d, standin: p !== LIFTG ? LIFTG : null }); }
   return Object.assign(base, { pose: 'guard_stand', t, expr: 'deadpan' });
 }
 function hoodLiftY(gd) {   // the case's base: on the dresser, or in the guard's hands (lift_glass_v2's held lift, set px)
@@ -479,6 +481,7 @@ function shotD(t, g) {
   if (W.front && sam.inBox) W.front();
   withCam(g, cam, () => drawCase(g, 0, hoodLiftY(gd), t, { key: keyInLock(gd) }));
   if (gd.unlockD != null && !(gd.unlockD >= 4 && gd.unlockD <= 8)) gd.holdF = keyInHand(gd.unlockD, k);
+  if (STEP && kit('stool')) withCam(g, cam, () => WS.stool(g, STOOL.x, STOOL.y, 1, { lw: 2.75 }));   // behind his shins; under his feet once he is up
   figure(g, 'guard', gd, cam);
 }
 function keyInHand(d, k) {   // unlock_v2 1-3 and 9-10: World's key in his fingers (info.pairHeld = its tip; held.deg its angle)
@@ -487,7 +490,7 @@ function keyInHand(d, k) {   // unlock_v2 1-3 and 9-10: World's key in his finge
     WS.key(gg, tip.x - Math.cos(h.rot) * L, tip.y - Math.sin(h.rot) * L, s, { rot: h.rot, lw: 2.2 * k }); return a.pair; };
 }
 function slipInHand(t, d, k) {   // circle_tuesday_v2: World's TUESDAY slip at info.pairHeld (held.deg its angle), the pen ring round the word
-  const h = POPP.shorts && POPP.shorts.held(CIRCLE, d, -1), ring = t < B.straight ? ringOf(d) : 1;
+  const h = POPP.shorts && POPP.shorts.held(CIRCLE, d, -1), ring = ringOf(d);
   return (gg, a) => { if (!a || !a.pair) return a && a.pair; const c = P(a.pair), s = 0.55 * k;
     gg.save(); gg.translate(c.x, c.y); gg.rotate(h ? h.rot : 0);
     POPW.inviteCard(gg, 0, 0, s, { kind: 'tuesday', lw: 2.6 * k });
@@ -550,7 +553,7 @@ function cues() {
   C.cue('key.turn2', B.turn2, 'foley', 'the second quarter');
   C.cue('key.click', B.click, 'foley', 'the lock clicks open');
   C.cue('glass.lift', B.lift0 + fod(LIFTG, 2) / 24, 'foley', 'the guard lifts the glass case (on his toes, straining)');
-  C.cue('glass.down', B.hoodDown + (fod(LIFTG, 6) - fod(LIFTG, 5)) / 24, 'foley', 'he sets it back down over the empty box (soft)');
+  C.cue('glass.down', B.hoodDown + (fod(LIFTG, STRAIN + 3) - fod(LIFTG, STRAIN + 2)) / 24, 'foley', 'he sets it back down over the empty box (soft)');
   C.cue('shoes.lift2', B.pairUp, 'foley', 'Sam lifts the pair out');
   C.cue('shoes.floor', B.pairDown, 'foley', 'he sets the pair on the floor by the bench');
   C.cue('lace.pull1', B.lace + fod('lace_v2', 6) / 24, 'foley', 'shoelace pull: the first bow pulled tight');
@@ -561,8 +564,8 @@ function cues() {
   C.cue('guard.hat', B.hat, 'foley', 'the guard fixes his hat beside the jewels');
   C.onesOf('hat_fix_v2', B.hat, 'hat fix');
   C.cue('end', B.end - 1 / 24, 'cut', 'hard cut to black: the last frame');
-  const WANT_POSES = ['form_slam_v2', 'stamp_high_v2', 'write_v2', 'put_back_v2', 'exhausted_v2', 'deal_v2', 'circle_tuesday_v2', 'read_slip_v2', 'unlock_v2', 'lift_glass_v2', 'set_down_v2'];
-  const WANT_PROPS = ['form', 'windowOpen', 'glassHood', 'key', 'card', 'jewelsInCase'];
+  const WANT_POSES = ['form_slam_v2', 'stamp_high_v2', 'write_v2', 'put_back_v2', 'exhausted_v2', 'deal_v2', 'circle_tuesday_v2', 'read_slip_v2', 'unlock_v2', 'lift_glass_step_v2', 'set_down_v2'];
+  const WANT_PROPS = ['form', 'windowOpen', 'glassHood', 'key', 'card', 'jewelsInCase', 'stool'];
   return C.export({ standins: WANT_POSES.filter(p => !has(p)).concat(WANT_PROPS.filter(n => !kit(n)).map(n => 'POPW.shorts.' + n)) });
 }
 

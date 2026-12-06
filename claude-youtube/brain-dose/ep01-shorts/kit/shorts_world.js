@@ -52,6 +52,9 @@
  *   -> {top, base, lock (plate centre), keyhole, w, h}
  * W4 key(g, x, y, s, {rot})   the guard's key: small, brass, 32 long at s 1 (30 at .93). Origin = the bow's centre (the
  *   pinch); the bit points +x (rot turns it). -> {bow, tip, grip}
+ * stool(g, x, y, s, {lw (2.75), ink ('black')})   the guard's step stool, beat D: plain wood (warm browns), a top slab
+ *   100 wide with a top face a few px deep (y -73 to -67) and a 10 px front edge, two splayed legs, a stretcher.
+ *   Origin = bottom centre, on the floor. -> {top {x, y (70 above the floor: where his feet stand), w}, base, front}
  * W5 card(g, x, y, s, {kind, pose, rot})   the deal's cards, 600 x 300 at s 1, origin = centre; pose = a POPW.cardPass
  *   result (rot, sx, sy, skew), as inviteCard. Cream face, a scalloped border like 'wedding', one pictogram, one
  *   caption (the card's only words): Lato Black caps, 44 px at s 1 (shrunk only if it would not fit).
@@ -301,6 +304,18 @@
     return { bow: { x: 0, y: 0 }, grip: { x: 0, y: 0 }, tip: { x: 27, y: 0 } };
   }
 
+  // ------------------------------------------------------------------ the guard's step stool (beat D)
+  function stoolDraw(g, o, lw) {
+    const wood = '#A06E40', woodLt = '#C4915A', woodDk = '#7A5230', T0 = -73, T1 = -67, F1 = -57;   // top face -73..-67 (feet at -70), front edge to -57
+    g.strokeStyle = col(o.ink, 'black'); g.lineWidth = lw;
+    for (const sx of [-1, 1]) poly(g, [[sx * 28, F1], [sx * 40, F1], [sx * 50, 0], [sx * 36, 0]], wood);   // two splayed legs
+    rr(g, -36, -30, 72, 8, 2); g.fillStyle = woodDk; g.fill(); g.stroke();   // the stretcher
+    poly(g, [[-47, T0], [47, T0], [50, T1], [-50, T1]], woodLt);   // the top face, a few px deep
+    rr(g, -50, T1, 100, F1 - T1, 2); g.fillStyle = wood; g.fill(); g.stroke();   // the slab's front edge
+    faint(g, 0.35, () => { g.strokeStyle = woodDk; g.lineWidth = lw * 0.6; seg(g, -40, T1 + 4, -6, T1 + 4); seg(g, 8, T1 + 6, 38, T1 + 6); });   // grain
+    return { top: { x: 0, y: -70, w: 100 }, base: { x: 0, y: 0 }, front: { x: 0, y: T1 } };
+  }
+
   // ------------------------------------------------------------------ W5 the deal's cards
   const CARD = { w: 600, h: 300 };
   const CAPTION = { royal: ['ROYAL', 'WEDDING'], inauguration: ['INAUGURATION'], planets: ['PLANETARY', 'ALIGNMENT'] };
@@ -433,6 +448,7 @@
     glassHood: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => glassHoodDraw(g2, o2, lw)),
     vitrineGlass: (g, x, y, s, o) => prop(g, x, y, s, Object.assign({ lw: 2.75 }, o), (g2, o2, lw) => vitrineGlassDraw(g2, o2, lw)),
     key: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => keyDraw(g2, o2, lw)),
+    stool: (g, x, y, s, o) => prop(g, x, y, s, Object.assign({ lw: 2.75 }, o), (g2, o2, lw) => stoolDraw(g2, o2, lw)),
     card,
     crownJewels: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => jewelsDraw(g2, o2, lw)),
     jewelsInCase,
