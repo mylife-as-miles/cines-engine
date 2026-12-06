@@ -144,7 +144,7 @@
       // the card: paper, centred in the safe area (as the F3 end card), the wordmark and the line on it
       const card = { w: 1012, h: 344 }; card.x = (BW - card.w) / 2; card.y = (BH - card.h) / 2;
       g.fillStyle = T.paper; g.fillRect(card.x, card.y, card.w, card.h);
-      const S = 134, ls = 50, wm = measureWm(S, 'BRAIN DOSE'), lm = measureLine(ls);
+      const S = 134, ls = 56, wm = measureWm(S, 'BRAIN DOSE'), lm = measureLine(ls);
       const blockW = Math.max(wm.x1 - wm.x0, lm.x1 - lm.x0), x = BW / 2 - blockW / 2 - wm.x0;
       const gap = 40, blockH = (wm.y1 - wm.y0) + 0.47 * S + gap + (lm.y1 - lm.y0);   // cap top .. the line's descender
       const base = card.y + (card.h - blockH) / 2 - wm.y0;   // wm.y0 = -(cap ascent): the block centred on the card
@@ -157,7 +157,7 @@
     // ---------------------------------------------------------------- banner 2: paper editorial, the absence device
     function banner2(g) {
       g.fillStyle = T.paper; g.fillRect(0, 0, BW, BH);
-      const S = 156, ls = 56, wm = measureWm(S, 'BRAIN DOSE'), lm = measureLine(ls);
+      const S = 156, ls = 64, wm = measureWm(S, 'BRAIN DOSE'), lm = measureLine(ls);
       const capH = wm.y1 - wm.y0, blockH = capH + 0.47 * S + 44 + (lm.y1 - lm.y0);
       const blockW = Math.max(wm.x1 - wm.x0, lm.x1 - lm.x0), x = BW / 2 - blockW / 2 - wm.x0, top = BH / 2 - blockH / 2;
       const b = wmWord(g, 'banner2', 'BRAIN DOSE', x, top - wm.y0, S, { underline: true });
