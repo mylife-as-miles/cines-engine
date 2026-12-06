@@ -381,20 +381,26 @@ Sam's small exhale as he decides is left silent: the narrator's "Nothing" starts
 ### Mix (`mix_report_ep01.json`)
 
 - Loudness: −14.0 LUFS integrated (ffmpeg −14.0), LRA 4.2 LU.
-- By act: −14.24, −13.84, −14.14, −13.82 and −14.40 LUFS.
+- By act: −14.24, −13.84, −14.14, −13.82 and −14.34 LUFS.
 - True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.08 dBTP** decoded and
   4x oversampled (ffmpeg −2.1). The first try passed.
-- Master limiter: at most 1.97 dB, at the pilot's proud click (46.33 s). It is over 1 dB for 169 ms in all. The
-  next deepest is 1.61 dB, on the first cork pop, which now lands on the pop inside "open". That is under the
-  governor's 2 dB.
+- Master limiter: at most 1.97 dB, at the pilot's proud click (46.33 s). It is over 1 dB for 156 ms in all. The
+  next deepest are on the narrator alone: 1.49 dB (6:01.1) and 1.38 dB (2:41.9).
+- The first cork pop, which lands on the pop inside "open", is trimmed 1.5 dB. The limiter there went from 1.61 to
+  1.34 dB, so less, but not gone. The voice on "open" already peaks about at the ceiling before the limiter, and the
+  pop's transient adds on top of it. A low-pass would not help, since the crest stays about 12 dB. Clearing it would
+  take about 5-6 dB more trim, which would bury the pop, so it stays: under the governor's 2 dB, and no deeper than the
+  narrator's own peaks.
 - The governor turns down one effect, the pilot's proud click (3.5 dB). No effect in acts 2-5 needed it, and none
   hits its peak cap.
 - The music sits a median 16.0 LU under the voice while he speaks (11.7-22.1 LU from the 10th to the 90th
   percentile); by act the medians run 15.0-16.7 LU.
 - Mono loudness −14.0; left–right correlation 0.993.
-- Effects in acts 2-5 stand a median 11 dB clear of the rest of the mix in their strongest third-octave band. 78 % are
-  clear (> 0 dB). The 11 % under −6 dB are mostly texture: the tick runs, the trolley and the pea under words, the
-  first worker steps and the far-off hall steps. Also under −6 dB: two paper stamps and two of the climbing plucks.
+- Effects in acts 2-5 stand a median 10.9 dB clear of the rest of the mix in their strongest third-octave band. 77 %
+  are clear (> 0 dB). The 11 % under −6 dB are mostly texture: the tick runs and the nudges under the blocks, the
+  trolley and the pea under words, the first worker steps and the far-off hall heels. Also under −6 dB: two paper
+  stamps, two of the climbing plucks, two of the attendant's glance plucks, a push scrape and two of Future Sam's sock
+  steps.
 - The bells are 34 and 49 dB clear at 10 kHz.
 - Files:
   - `ep01_full_mix.flac`: the master, 73 MB, for git;
@@ -412,22 +418,32 @@ Sam's small exhale as he decides is left silent: the narrator's "Nothing" starts
 - **The dead cuts:** the music stem is digital silence from the drill's cut to the café (24.4 s) and from the cut to
   the deadpan close to the museum plan (12.8 s).
 - **Forced choices** for the other story effects:
-  - 93-100 %: the clinks, the drill, the thunk, the café and shop bells, the teacup, the page flip, the shoebox, the lid
-    snap and the scuff;
-  - 75-79 %: two of the stamps (the cork pops are below).
-  - 6-28 % under speech: the fold, the dome, the loom, the page whoosh and the 3 WEEKS stamp. These are 25-52 dB clear in
+  - 91-100 %: the clinks, the drill, the thunk, the café and shop bells, the teacup, the page flip, the shoebox, the lid
+    snap and the NOT TODAY slam;
+  - 66-79 %: the 2 MONTHS stamp (79 %), the NOT TODAY stamp (69 %) and the P6 scuff (66 %). The cork pops are below.
+  - 6-29 % under speech: the fold, the dome, the loom, the page whoosh and the 3 WEEKS stamp. These are 25-52 dB clear in
     their band, except the stamp. As the pilot found, this test cannot resolve a quiet sound under the narrator, so those
     numbers are not a verdict.
-- **The cork pops** read 35 % and 75 % (z +2.0, +1.8). Each lands on its frame inside "open", 12-14 dB clear in its
-  band. The window now holds the twist, the pop and the pour.
-- **The delivered mp4** (`out/ep01_full.mp4`):
+- **In context** (the v1 and v2 mixes, same windows, same alternatives):
+  - NOT TODAY as "a rubber stamp slammed down hard on paper": 32 % in v1 and 34 % in v2. In v2 "a door slamming"
+    takes 0.45 (0.17 in v1), so the two slams together get 79 % against 49 %, while the drum hit and the gunshot
+    fall from 51 % to 21 %. The slam reads as a slam, not a drum, though CLAP hears more door than stamp in it. As
+    "a rubber stamp thumped onto paper" it reads 57 % and 56 %, the top choice both times.
+  - The scuff, as "a shoe toe scuffing on the pavement" over footsteps on a quiet street, in its own window: 28 % in
+    v1, where a door knock took 0.51; 34 % in v2, where the knock falls to 0.34 (a near tie). The late landing at step
+    36 reads 79 % as a heavier footstep (z +2.8).
+- **The cork pops** read 32 % and 75 % (z +2.0, +1.8). Each lands on its frame inside "open", 12 dB clear in its band.
+  The window holds the twist, the pop and the pour.
+- **The delivered mp4** (`out/ep01_full.mp4`, the v2 picture):
   - 11154 frames, 464.75 s of video and 464.75 s of audio (AAC 48 kHz, 263 kb/s);
-  - its video stream is MD5-identical to `out/ep01_full_picture.mp4`;
+  - its video stream is MD5-identical to `out/ep01_full_picture.mp4` (57fecf4f8094cf90bd86f52ac3d52aa5);
   - the decoded AAC measures −14.02 LUFS and −2.08 dBTP (4x oversampled); ffmpeg reads −14.0 LUFS and −2.1 dBTP;
-  - against the WAV, the AAC lags by 0 samples at all 36 story and hero effects.
-- **The timeline of the mp4** (earshot, on its own audio and picture cuts, with the 290 onset-aligned effects as cues):
-  - **Cues:** 78 % have an onset within a frame (48 % by chance) and 95 % within 100 ms; the median offset is 15 ms.
+  - against the WAV, the AAC lags by 0 samples at all 37 story and hero effects.
+- **The timeline of the mp4** (earshot, on its own audio and picture cuts, with the 316 onset- and main-aligned effects
+  as cues):
+  - **Cues:** 77.5 % have an onset within a frame (48 % by chance) and 94 % within 100 ms; the median offset is 16 ms.
     Four have no onset of their own in the mix, all quiet texture by design: two of the pilot's far-off guard steps
     (0:41.8, 0:42.2), the last worker step (2:31.2) and the voucher hop (2:59.1).
-  - **Cuts:** of 197 picture cuts, 52 % have a sound onset within a frame (48 % by chance) and 87 % within 100 ms; the
-    median offset is 36 ms. Many of the episode's cuts fall in narration with no effect on them.
+  - **Cuts:** of 200 picture cuts, 51.5 % have a sound onset within a frame (48 % by chance) and 85.5 % within 100 ms;
+    the median offset is 37 ms. Many of the episode's cuts fall in narration with no effect on them. 18 have no sound
+    onset at all, among them the two insert cuts at 2:40.1 and 2:41.1.

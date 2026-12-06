@@ -20,12 +20,12 @@
    "frame": 1672,
    "attack_frame": 1666,
    "context": "a man talking calmly",
-   "unmasked_db": 13.5,
-   "p": 0.349,
-   "z": 1.97,
+   "unmasked_db": 12.1,
+   "p": 0.319,
+   "z": 2.0,
    "alts": {
-    "a man talking calmly alone": 0.074,
-    "a man talking calmly and a drum hit": 0.577
+    "a man talking calmly alone": 0.089,
+    "a man talking calmly and a drum hit": 0.593
    }
   },
   {
@@ -37,7 +37,7 @@
    "context": "quiet chamber music",
    "unmasked_db": 37.4,
    "p": 1.0,
-   "z": 3.01,
+   "z": 3.02,
    "alts": {
     "quiet chamber music alone": 0.0,
     "quiet chamber music and a drum hit": 0.0
@@ -67,7 +67,7 @@
    "context": "quiet chamber music",
    "unmasked_db": 34.0,
    "p": 1.0,
-   "z": 3.35,
+   "z": 3.36,
    "alts": {
     "quiet chamber music alone": 0.0,
     "quiet chamber music and a drum hit": 0.0
@@ -97,7 +97,7 @@
    "context": "quiet chamber music",
    "unmasked_db": 58.3,
    "p": 1.0,
-   "z": 2.82,
+   "z": 2.81,
    "alts": {
     "quiet chamber music alone": 0.0,
     "quiet chamber music and a drum hit": 0.0
@@ -112,7 +112,7 @@
    "context": "a man talking calmly",
    "unmasked_db": 36.0,
    "p": 0.984,
-   "z": 1.23,
+   "z": 1.24,
    "alts": {
     "a man talking calmly alone": 0.0,
     "a man talking calmly and a drum hit": 0.016
@@ -125,12 +125,27 @@
    "frame": 3831,
    "attack_frame": 3831,
    "context": "a quiet room",
-   "unmasked_db": 4.2,
-   "p": 0.754,
-   "z": 0.57,
+   "unmasked_db": -4.7,
+   "p": 0.692,
+   "z": 0.07,
    "alts": {
     "a quiet room alone": 0.001,
-    "a quiet room and a drum hit": 0.245
+    "a quiet room and a drum hit": 0.307
+   }
+  },
+  {
+   "sound": "slam",
+   "at": "a2.guard.stamp",
+   "t": 159.625,
+   "frame": 3831,
+   "attack_frame": 3831,
+   "context": "a quiet room",
+   "unmasked_db": 20.0,
+   "p": 0.907,
+   "z": 0.37,
+   "alts": {
+    "a quiet room alone": 0.001,
+    "a quiet room and a drum hit": 0.092
    }
   },
   {
@@ -142,7 +157,7 @@
    "context": "a man talking calmly",
    "unmasked_db": 41.6,
    "p": 0.123,
-   "z": 0.59,
+   "z": 0.61,
    "alts": {
     "a man talking calmly alone": 0.025,
     "a man talking calmly and a drum hit": 0.852
@@ -156,11 +171,11 @@
    "attack_frame": 4430,
    "context": "a man talking calmly",
    "unmasked_db": -13.7,
-   "p": 0.284,
-   "z": 1.92,
+   "p": 0.292,
+   "z": 1.91,
    "alts": {
-    "a man talking calmly alone": 0.076,
-    "a man talking calmly and a drum hit": 0.64
+    "a man talking calmly alone": 0.075,
+    "a man talking calmly and a drum hit": 0.633
    }
   },
   {
@@ -172,7 +187,7 @@
    "context": "a man talking calmly",
    "unmasked_db": 9.2,
    "p": 0.787,
-   "z": 0.58,
+   "z": 0.56,
    "alts": {
     "a man talking calmly alone": 0.003,
     "a man talking calmly and a drum hit": 0.211
@@ -186,7 +201,7 @@
    "attack_frame": 5330,
    "context": "a man talking calmly",
    "unmasked_db": 34.5,
-   "p": 0.996,
+   "p": 0.997,
    "z": 2.79,
    "alts": {
     "a man talking calmly alone": 0.002,
@@ -202,7 +217,7 @@
    "context": "a man talking calmly",
    "unmasked_db": 49.1,
    "p": 0.994,
-   "z": 2.37,
+   "z": 2.38,
    "alts": {
     "a man talking calmly alone": 0.0,
     "a man talking calmly and a drum hit": 0.006
@@ -217,7 +232,7 @@
    "context": "quiet chamber music",
    "unmasked_db": 37.9,
    "p": 1.0,
-   "z": 0.57,
+   "z": 0.56,
    "alts": {
     "quiet chamber music alone": 0.0,
     "quiet chamber music and a drum hit": 0.0
@@ -231,11 +246,11 @@
    "attack_frame": 6670,
    "context": "a man talking calmly",
    "unmasked_db": 27.5,
-   "p": 0.177,
+   "p": 0.172,
    "z": 0.25,
    "alts": {
-    "a man talking calmly alone": 0.356,
-    "a man talking calmly and a drum hit": 0.467
+    "a man talking calmly alone": 0.358,
+    "a man talking calmly and a drum hit": 0.47
    }
   },
   {
@@ -246,11 +261,11 @@
    "attack_frame": 6720,
    "context": "a man talking calmly",
    "unmasked_db": 23.2,
-   "p": 0.952,
-   "z": 2.01,
+   "p": 0.949,
+   "z": 2.02,
    "alts": {
     "a man talking calmly alone": 0.005,
-    "a man talking calmly and a drum hit": 0.043
+    "a man talking calmly and a drum hit": 0.046
    }
   },
   {
@@ -262,7 +277,7 @@
    "context": "a quiet room",
    "unmasked_db": 232.7,
    "p": 0.997,
-   "z": 1.15,
+   "z": 1.17,
    "alts": {
     "a quiet room alone": 0.0,
     "a quiet room and a drum hit": 0.003
@@ -277,10 +292,10 @@
    "context": "a man talking calmly",
    "unmasked_db": 52.2,
    "p": 0.056,
-   "z": 0.66,
+   "z": 0.68,
    "alts": {
-    "a man talking calmly alone": 0.719,
-    "a man talking calmly and a drum hit": 0.225
+    "a man talking calmly alone": 0.726,
+    "a man talking calmly and a drum hit": 0.218
    }
   },
   {
@@ -292,7 +307,7 @@
    "context": "a man talking calmly",
    "unmasked_db": 8.5,
    "p": 0.929,
-   "z": 2.32,
+   "z": 2.31,
    "alts": {
     "a man talking calmly alone": 0.018,
     "a man talking calmly and a drum hit": 0.053
@@ -316,16 +331,16 @@
   {
    "sound": "scuff",
    "at": "a5.scuff",
-   "t": 455.25,
-   "frame": 10926,
-   "attack_frame": 10926,
+   "t": 455.5,
+   "frame": 10932,
+   "attack_frame": 10932,
    "context": "a quiet room",
-   "unmasked_db": 19.6,
-   "p": 0.977,
-   "z": 0.66,
+   "unmasked_db": 25.5,
+   "p": 0.658,
+   "z": 0.02,
    "alts": {
-    "a quiet room alone": 0.0,
-    "a quiet room and a drum hit": 0.023
+    "a quiet room alone": 0.002,
+    "a quiet room and a drum hit": 0.34
    }
   }
  ],
@@ -366,8 +381,8 @@
   "audio": "aac 48000 Hz 2 ch 263 kb/s",
   "audio_s": 464.75,
   "picture_frames": 11154,
-  "video_md5": "MD5=e9a454eae5ee9176edb46e40adc7ac44",
-  "picture_md5": "MD5=e9a454eae5ee9176edb46e40adc7ac44",
+  "video_md5": "MD5=57fecf4f8094cf90bd86f52ac3d52aa5",
+  "picture_md5": "MD5=57fecf4f8094cf90bd86f52ac3d52aa5",
   "video_identical": true,
   "decoded_samples": 22308864,
   "wav_samples": 22308000,
@@ -379,12 +394,12 @@
    "true_peak_dbtp": -2.1
   },
   "aac_lag_samples": {
-   "events": 36,
+   "events": 37,
    "max_abs": 0,
    "nonzero": []
   }
  },
- "timeline": "ep01_full.mp4: 0:00.00-7:44.77 (464.8 s). Loudness -14.0 LUFS integrated, true peak -2.1 dBTP, LRA 4.2 LU; loudest 0:52.00-0:55.00 (-11.7 LUFS short-term). 74 stop-down(s)/gap(s): 0:18.40 0.3 s drop, 0:20.85 0.3 s drop, 0:43.60 0.5 s drop, 0:48.20 0.4 s drop, 1:42.00 0.6 s drop. Quiet lead-in 0.5 s (drop) and tail 1.8 s (drop). No steady beat grid (pulse clarity 0.02 < 0.15). 9 section(s): 0:00.00-0:48.95 inspirational corporate background music?, pizzicato strings; 0:48.95-2:27.35 inspirational corporate background music?, pizzicato strings | also: chink, clink (AST) | voice: voice-over narration; 2:27.35-3:38.90 house music?, vocal chop | also: plucked string instrument, guitar (AST) | voice: voice-over narration; 3:38.90-4:11.30 inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration; 4:11.30-4:40.80 inspirational corporate background music, vocal chop, confident and cool | voice: voice-over narration; 4:40.80-5:01.50 funk music?, vocal chop | voice: voice-over narration. 2900 events (6.2/s); 20 tagged (6 ui, 5 voice, 3 foley, 2 hit, 2 note, 1 key, 1 step; tags are hints). Strongest accents over a running bed: 7:19.06 +50 dB, 4:46.81 +49 dB, 6:19.37 +49 dB. Sync to 197 cuts: 52% have an onset within 1 frame (chance 48%), 87% within 100 ms, median |offset| 36 ms; 16% land on a strong accent (>= 19 dB over the bed) within 1 frame (chance 10%); 4 met by a whoosh / riser peak; 7 only by a level peak (soft whoosh / swell?); 15 without a hit: 0:12.92, 0:18.58, 4:40.75, 4:41.42, 4:46.67, 6:09.92. Sync to 290 cues: 78% have an onset within 1 frame (chance 48%), 95% within 100 ms, median |offset| 15 ms; 21% land on a strong accent (>= 19 dB over the bed) within 1 frame (chance 10%); 4 met by a whoosh / riser peak; 7 only by a level peak (soft whoosh / swell?); 4 without a hit: 0:41.83, 0:42.17, 2:31.17, 2:59.08.",
+ "timeline": "ep01_full.mp4: 0:00.00-7:44.77 (464.8 s). Loudness -14.0 LUFS integrated, true peak -2.1 dBTP, LRA 4.2 LU; loudest 0:52.00-0:55.00 (-11.7 LUFS short-term). 80 stop-down(s)/gap(s): 0:18.40 0.3 s drop, 0:20.85 0.3 s drop, 0:43.60 0.5 s drop, 0:48.20 0.4 s drop, 1:42.00 0.6 s drop. Quiet lead-in 0.5 s (drop) and tail 1.8 s (drop). No steady beat grid (pulse clarity 0.02 < 0.15). 9 section(s): 0:00.00-0:48.95 inspirational corporate background music?, pizzicato strings; 0:48.95-2:27.35 inspirational corporate background music?, pizzicato strings | also: chink, clink (AST) | voice: voice-over narration; 2:27.35-3:38.90 house music?, vocal chop | also: plucked string instrument, guitar (AST) | voice: voice-over narration; 3:38.90-4:11.30 inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration; 4:11.30-4:40.80 inspirational corporate background music, vocal chop, confident and cool | voice: voice-over narration; 4:40.80-5:01.50 funk music?, vocal chop | voice: voice-over narration. 2900 events (6.2/s); 20 tagged (6 voice, 5 ui, 3 foley, 3 note, 2 hit, 1 key; tags are hints). Strongest accents over a running bed: 7:19.06 +50 dB, 4:46.81 +49 dB, 6:19.37 +49 dB. Sync to 200 cuts: 52% have an onset within 1 frame (chance 48%), 86% within 100 ms, median |offset| 37 ms; 16% land on a strong accent (>= 19 dB over the bed) within 1 frame (chance 10%); 4 met by a whoosh / riser peak; 7 only by a level peak (soft whoosh / swell?); 18 without a hit: 0:12.92, 0:18.58, 2:40.08, 2:41.08, 4:40.75, 4:41.42. Sync to 316 cues: 78% have an onset within 1 frame (chance 48%), 94% within 100 ms, median |offset| 16 ms; 19% land on a strong accent (>= 19 dB over the bed) within 1 frame (chance 10%); 5 met by a whoosh / riser peak; 9 only by a level peak (soft whoosh / swell?); 4 without a hit: 0:41.83, 0:42.17, 2:31.17, 2:59.08.",
  "sync": {
   "cuts": {
    "items": [
@@ -401,7 +416,7 @@
      "offset_ms": 202.0,
      "status": "off",
      "event_t": 13.119,
-     "event_prominence_db": 27.8,
+     "event_prominence_db": 27.7,
      "accent_offset_ms": null
     },
     {
@@ -527,11 +542,11 @@
     },
     {
      "t": 33.083,
-     "offset_ms": 47.0,
-     "status": "near",
-     "event_t": 33.13,
-     "event_prominence_db": 20.0,
-     "accent_offset_ms": 47.0
+     "offset_ms": 18.0,
+     "status": "OK",
+     "event_t": 33.101,
+     "event_prominence_db": 20.4,
+     "accent_offset_ms": 18.0
     },
     {
      "t": 33.917,
@@ -551,10 +566,10 @@
     },
     {
      "t": 34.667,
-     "offset_ms": -14.0,
+     "offset_ms": -25.0,
      "status": "OK",
-     "event_t": 34.653,
-     "event_prominence_db": 2.2,
+     "event_t": 34.642,
+     "event_prominence_db": 1.9,
      "accent_offset_ms": null
     },
     {
@@ -578,7 +593,7 @@
      "offset_ms": 3.0,
      "status": "OK",
      "event_t": 36.67,
-     "event_prominence_db": 1.2,
+     "event_prominence_db": 1.1,
      "accent_offset_ms": null
     },
     {
@@ -626,7 +641,7 @@
      "offset_ms": -47.0,
      "status": "near",
      "event_t": 41.12,
-     "event_prominence_db": 19.5,
+     "event_prominence_db": 19.4,
      "accent_offset_ms": -47.0
     },
     {
@@ -660,22 +675,6 @@
      "event_t": 47.688,
      "event_prominence_db": 0.0,
      "accent_offset_ms": null
-    },
-    {
-     "t": 53.75,
-     "offset_ms": 58.0,
-     "status": "near",
-     "event_t": 53.808,
-     "event_prominence_db": 17.7,
-     "accent_offset_ms": null
-    },
-    {
-     "t": 54.0,
-     "offset_ms": -59.0,
-     "status": "near",
-     "event_t": 53.941,
-     "event_prominence_db": 20.1,
-     "accent_offset_ms": -59.0
     },
     {
      "t": 69.5,
@@ -786,7 +785,7 @@
      "offset_ms": 65.0,
      "status": "near",
      "event_t": 96.398,
-     "event_prominence_db": 1.5,
+     "event_prominence_db": 1.6,
      "accent_offset_ms": null
     },
     {
@@ -794,7 +793,7 @@
      "offset_ms": -31.0,
      "status": "OK",
      "event_t": 96.469,
-     "event_prominence_db": 0.3,
+     "event_prominence_db": 0.4,
      "accent_offset_ms": null
     },
     {
@@ -822,6 +821,14 @@
      "accent_offset_ms": null
     },
     {
+     "t": 127.5,
+     "offset_ms": -50.0,
+     "status": "near",
+     "event_t": 127.45,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
      "t": 130.833,
      "offset_ms": -15.0,
      "status": "OK",
@@ -842,7 +849,7 @@
      "offset_ms": -88.0,
      "status": "near",
      "event_t": 141.245,
-     "event_prominence_db": 60.8,
+     "event_prominence_db": 60.7,
      "event": "sub bass drop",
      "accent_offset_ms": -88.0
     },
@@ -877,7 +884,7 @@
      "offset_ms": -65.0,
      "status": "near",
      "event_t": 142.268,
-     "event_prominence_db": 6.5,
+     "event_prominence_db": 6.4,
      "accent_offset_ms": null
     },
     {
@@ -989,7 +996,7 @@
      "offset_ms": -15.0,
      "status": "OK",
      "event_t": 145.818,
-     "event_prominence_db": 22.3,
+     "event_prominence_db": 22.2,
      "accent_offset_ms": -15.0
     },
     {
@@ -997,7 +1004,7 @@
      "offset_ms": -38.0,
      "status": "OK",
      "event_t": 146.045,
-     "event_prominence_db": 2.1,
+     "event_prominence_db": 2.2,
      "accent_offset_ms": null
     },
     {
@@ -1025,14 +1032,6 @@
      "accent_offset_ms": -82.0
     },
     {
-     "t": 147.083,
-     "offset_ms": 59.0,
-     "status": "near",
-     "event_t": 147.142,
-     "event_prominence_db": 8.5,
-     "accent_offset_ms": null
-    },
-    {
      "t": 147.25,
      "offset_ms": -24.0,
      "status": "OK",
@@ -1046,6 +1045,7 @@
      "status": "OK",
      "event_t": 147.852,
      "event_prominence_db": 39.6,
+     "event": "chat message pop",
      "accent_offset_ms": 19.0
     },
     {
@@ -1122,10 +1122,10 @@
     },
     {
      "t": 157.417,
-     "offset_ms": -10.0,
+     "offset_ms": -18.0,
      "status": "OK",
-     "event_t": 157.407,
-     "event_prominence_db": 1.8,
+     "event_t": 157.399,
+     "event_prominence_db": 1.7,
      "accent_offset_ms": null
     },
     {
@@ -1133,7 +1133,51 @@
      "offset_ms": 29.0,
      "status": "OK",
      "event_t": 157.612,
-     "event_prominence_db": 8.9,
+     "event_prominence_db": 9.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 159.083,
+     "offset_ms": -24.0,
+     "status": "OK",
+     "event_t": 159.059,
+     "event_prominence_db": 23.5,
+     "accent_offset_ms": -24.0
+    },
+    {
+     "t": 159.333,
+     "offset_ms": 47.0,
+     "status": "near",
+     "event_t": 159.38,
+     "event_prominence_db": 11.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 159.583,
+     "offset_ms": 42.0,
+     "status": "near",
+     "event_t": 159.625,
+     "event_prominence_db": 20.7,
+     "accent_offset_ms": 42.0
+    },
+    {
+     "t": 159.917,
+     "offset_ms": -39.0,
+     "status": "OK",
+     "event_t": 159.878,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 160.083,
+     "offset_ms": null,
+     "status": "no sound",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 161.083,
+     "offset_ms": null,
+     "status": "no sound",
      "accent_offset_ms": null
     },
     {
@@ -1206,7 +1250,7 @@
      "offset_ms": -12.0,
      "status": "OK",
      "event_t": 198.238,
-     "event_prominence_db": 15.2,
+     "event_prominence_db": 15.3,
      "accent_offset_ms": null
     },
     {
@@ -1270,40 +1314,50 @@
      "offset_ms": -27.0,
      "status": "OK",
      "event_t": 216.556,
-     "event_prominence_db": 14.0,
+     "event_prominence_db": 13.9,
      "accent_offset_ms": null
     },
     {
-     "t": 218.333,
-     "offset_ms": -3.0,
-     "status": "OK",
+     "t": 218.417,
+     "offset_ms": -87.0,
+     "status": "near",
      "event_t": 218.33,
      "event_prominence_db": 11.0,
      "accent_offset_ms": null
     },
     {
-     "t": 218.5,
-     "offset_ms": 40.0,
-     "status": "OK",
+     "t": 218.583,
+     "offset_ms": -43.0,
+     "status": "near",
      "event_t": 218.54,
      "event_prominence_db": 11.5,
      "accent_offset_ms": null
     },
     {
-     "t": 218.667,
-     "offset_ms": -127.0,
+     "t": 251.583,
+     "offset_ms": 27.0,
+     "status": "OK",
+     "event_t": 251.61,
+     "event_prominence_db": 55.7,
+     "event": "spacebar press",
+     "accent_offset_ms": 27.0
+    },
+    {
+     "t": 251.75,
+     "offset_ms": -140.0,
      "status": "swell",
-     "event_t": 218.54,
-     "event_prominence_db": 11.5,
+     "event_t": 251.61,
+     "event_prominence_db": 55.7,
+     "event": "spacebar press",
      "accent_offset_ms": null
     },
     {
-     "t": 251.667,
-     "offset_ms": -18.0,
+     "t": 260.083,
+     "offset_ms": 0.0,
      "status": "OK",
-     "event_t": 251.649,
-     "event_prominence_db": 9.6,
-     "accent_offset_ms": -57.0
+     "event_t": 260.083,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
     },
     {
      "t": 269.5,
@@ -1347,9 +1401,9 @@
     },
     {
      "t": 272.0,
-     "offset_ms": -64.0,
+     "offset_ms": -74.0,
      "status": "near",
-     "event_t": 271.936,
+     "event_t": 271.926,
      "event_prominence_db": 17.0,
      "accent_offset_ms": null
     },
@@ -1556,7 +1610,7 @@
      "offset_ms": 166.0,
      "status": "off",
      "event_t": 370.499,
-     "event_prominence_db": 38.6,
+     "event_prominence_db": 38.5,
      "accent_offset_ms": null
     },
     {
@@ -1595,7 +1649,7 @@
      "offset_ms": -23.0,
      "status": "OK",
      "event_t": 374.56,
-     "event_prominence_db": 55.0,
+     "event_prominence_db": 54.9,
      "event": "breath",
      "accent_offset_ms": -23.0
     },
@@ -1620,7 +1674,7 @@
      "offset_ms": -5.0,
      "status": "OK",
      "event_t": 375.745,
-     "event_prominence_db": 4.8,
+     "event_prominence_db": 4.9,
      "accent_offset_ms": null
     },
     {
@@ -1657,20 +1711,11 @@
      "accent_offset_ms": -35.0
     },
     {
-     "t": 380.083,
-     "offset_ms": -15.0,
-     "status": "OK",
-     "event_t": 380.068,
-     "event_prominence_db": 44.7,
-     "event": "chat message pop",
-     "accent_offset_ms": -15.0
-    },
-    {
      "t": 381.5,
      "offset_ms": -19.0,
      "status": "OK",
      "event_t": 381.481,
-     "event_prominence_db": 3.0,
+     "event_prominence_db": 3.1,
      "accent_offset_ms": null
     },
     {
@@ -1706,7 +1751,7 @@
      "offset_ms": 28.0,
      "status": "OK",
      "event_t": 387.445,
-     "event_prominence_db": 1.4,
+     "event_prominence_db": 1.3,
      "accent_offset_ms": null
     },
     {
@@ -1722,7 +1767,7 @@
      "offset_ms": 10.0,
      "status": "OK",
      "event_t": 388.01,
-     "event_prominence_db": 3.5,
+     "event_prominence_db": 3.6,
      "accent_offset_ms": null
     },
     {
@@ -1767,11 +1812,11 @@
     },
     {
      "t": 403.333,
-     "offset_ms": 72.0,
+     "offset_ms": 73.0,
      "status": "near",
-     "event_t": 403.405,
+     "event_t": 403.406,
      "event_prominence_db": 23.1,
-     "accent_offset_ms": 72.0
+     "accent_offset_ms": 73.0
     },
     {
      "t": 407.083,
@@ -1794,7 +1839,7 @@
      "offset_ms": -76.0,
      "status": "near",
      "event_t": 421.257,
-     "event_prominence_db": 7.2,
+     "event_prominence_db": 7.1,
      "accent_offset_ms": null
     },
     {
@@ -1848,9 +1893,9 @@
     },
     {
      "t": 443.917,
-     "offset_ms": 32.0,
+     "offset_ms": 30.0,
      "status": "OK",
-     "event_t": 443.949,
+     "event_t": 443.947,
      "event_prominence_db": 15.9,
      "accent_offset_ms": null
     },
@@ -1859,7 +1904,7 @@
      "offset_ms": -15.0,
      "status": "OK",
      "event_t": 446.985,
-     "event_prominence_db": 33.1,
+     "event_prominence_db": 33.0,
      "accent_offset_ms": -15.0
     },
     {
@@ -1912,51 +1957,43 @@
     },
     {
      "t": 452.75,
-     "offset_ms": 14.0,
+     "offset_ms": 39.0,
      "status": "OK",
-     "event_t": 452.764,
-     "event_prominence_db": 25.1,
-     "accent_offset_ms": 14.0
+     "event_t": 452.789,
+     "event_prominence_db": 2.8,
+     "accent_offset_ms": null
     },
     {
      "t": 452.917,
-     "offset_ms": 17.0,
-     "status": "OK",
-     "event_t": 452.934,
-     "event_prominence_db": 0.0,
+     "offset_ms": 157.0,
+     "status": "off",
+     "event_t": 453.074,
+     "event_prominence_db": 6.1,
      "accent_offset_ms": null
     },
     {
-     "t": 453.167,
-     "offset_ms": -13.0,
+     "t": 453.083,
+     "offset_ms": -9.0,
      "status": "OK",
-     "event_t": 453.154,
-     "event_prominence_db": 23.2,
-     "accent_offset_ms": -13.0
-    },
-    {
-     "t": 456.333,
-     "offset_ms": 83.0,
-     "status": "near",
-     "event_t": 456.416,
-     "event_prominence_db": 21.9,
-     "accent_offset_ms": 83.0
+     "event_t": 453.074,
+     "event_prominence_db": 6.1,
+     "accent_offset_ms": 88.0
     },
     {
      "t": 456.583,
-     "offset_ms": -63.0,
+     "offset_ms": 94.0,
      "status": "near",
-     "event_t": 456.52,
-     "event_prominence_db": 22.9,
-     "accent_offset_ms": -63.0
+     "event_t": 456.677,
+     "event_prominence_db": 24.6,
+     "accent_offset_ms": 94.0
     },
     {
      "t": 456.75,
-     "offset_ms": 64.0,
+     "offset_ms": -73.0,
      "status": "near",
-     "event_t": 456.814,
-     "event_prominence_db": 9.1,
-     "accent_offset_ms": null
+     "event_t": 456.677,
+     "event_prominence_db": 24.6,
+     "accent_offset_ms": -73.0
     },
     {
      "t": 461.75,
@@ -1968,15 +2005,17 @@
     }
    ],
    "stats": {
-    "n": 197,
-    "hit_within_1_frame": 0.523,
-    "hit_within_100ms": 0.868,
-    "median_abs_offset_ms": 36.5,
+    "n": 200,
+    "hit_within_1_frame": 0.515,
+    "hit_within_100ms": 0.855,
+    "median_abs_offset_ms": 37.0,
     "answered_by_swell": 4,
     "answered_by_level_peak": 7,
     "no_sound": [
      12.917,
      18.583,
+     160.083,
+     161.083,
      280.75,
      281.417,
      286.667,
@@ -1989,15 +2028,16 @@
      394.0,
      397.75,
      428.625,
-     441.833
+     441.833,
+     452.917
     ],
     "frame_ms": 41.7,
     "chance_within_1_frame": 0.48,
-    "chance_within_100ms": 0.792,
-    "accent_min_db": 19.2,
-    "accent_within_1_frame": 0.157,
+    "chance_within_100ms": 0.795,
+    "accent_min_db": 19.1,
+    "accent_within_1_frame": 0.155,
     "accent_chance_within_1_frame": 0.1,
-    "accent_within_100ms": 0.284,
+    "accent_within_100ms": 0.275,
     "accent_chance_within_100ms": 0.205
    }
   },
@@ -2030,7 +2070,7 @@
      "offset_ms": -0.7,
      "status": "OK",
      "event_t": 14.916,
-     "event_prominence_db": 13.0,
+     "event_prominence_db": 12.9,
      "accent_offset_ms": null
     },
     {
@@ -2250,7 +2290,7 @@
      "offset_ms": 19.0,
      "status": "OK",
      "event_t": 40.519,
-     "event_prominence_db": 3.4,
+     "event_prominence_db": 3.3,
      "accent_offset_ms": null
     },
     {
@@ -2270,7 +2310,7 @@
      "offset_ms": -46.7,
      "status": "near",
      "event_t": 41.12,
-     "event_prominence_db": 19.5,
+     "event_prominence_db": 19.4,
      "accent_offset_ms": -46.7
     },
     {
@@ -2336,7 +2376,7 @@
      "offset_ms": -1.7,
      "status": "OK",
      "event_t": 43.165,
-     "event_prominence_db": 6.0,
+     "event_prominence_db": 5.9,
      "accent_offset_ms": null
     },
     {
@@ -2356,7 +2396,7 @@
      "offset_ms": -0.3,
      "status": "OK",
      "event_t": 44.083,
-     "event_prominence_db": 28.5,
+     "event_prominence_db": 28.4,
      "accent_offset_ms": -0.3
     },
     {
@@ -2366,7 +2406,7 @@
      "offset_ms": 0.7,
      "status": "OK",
      "event_t": 44.334,
-     "event_prominence_db": 14.5,
+     "event_prominence_db": 14.4,
      "accent_offset_ms": null
     },
     {
@@ -2416,7 +2456,7 @@
      "offset_ms": 0.0,
      "status": "OK",
      "event_t": 47.375,
-     "event_prominence_db": 16.3,
+     "event_prominence_db": 16.1,
      "accent_offset_ms": -51.0
     },
     {
@@ -2426,7 +2466,7 @@
      "offset_ms": -41.7,
      "status": "near",
      "event_t": 47.375,
-     "event_prominence_db": 16.3,
+     "event_prominence_db": 16.1,
      "accent_offset_ms": -92.7
     },
     {
@@ -2467,7 +2507,7 @@
      "offset_ms": 18.3,
      "status": "OK",
      "event_t": 69.685,
-     "event_prominence_db": 3.7,
+     "event_prominence_db": 4.1,
      "accent_offset_ms": null
     },
     {
@@ -2477,7 +2517,7 @@
      "offset_ms": -18.3,
      "status": "OK",
      "event_t": 71.065,
-     "event_prominence_db": 16.3,
+     "event_prominence_db": 16.2,
      "accent_offset_ms": null
     },
     {
@@ -2517,7 +2557,7 @@
      "offset_ms": -22.7,
      "status": "OK",
      "event_t": 81.394,
-     "event_prominence_db": 0.4,
+     "event_prominence_db": 0.5,
      "accent_offset_ms": null
     },
     {
@@ -2544,10 +2584,10 @@
      "t": 102.917,
      "kind": "foley",
      "id": "a2.cond.wave:tick_1",
-     "offset_ms": -0.7,
+     "offset_ms": 19.3,
      "status": "OK",
-     "event_t": 102.916,
-     "event_prominence_db": 1.3,
+     "event_t": 102.936,
+     "event_prominence_db": 1.4,
      "accent_offset_ms": null
     },
     {
@@ -2634,10 +2674,10 @@
      "t": 115.667,
      "kind": "foley",
      "id": "a2.cond.hop:tick_2",
-     "offset_ms": 5.3,
+     "offset_ms": 6.3,
      "status": "OK",
-     "event_t": 115.672,
-     "event_prominence_db": 14.3,
+     "event_t": 115.673,
+     "event_prominence_db": 14.4,
      "accent_offset_ms": null
     },
     {
@@ -2648,6 +2688,36 @@
      "status": "OK",
      "event_t": 115.739,
      "event_prominence_db": 4.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 118.333,
+     "kind": "foley",
+     "id": "a2.guard.in6:heel_1",
+     "offset_ms": -183.3,
+     "status": "swell",
+     "event_t": 118.15,
+     "event_prominence_db": 21.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 118.667,
+     "kind": "foley",
+     "id": "a2.guard.in6:heel_2",
+     "offset_ms": 11.3,
+     "status": "OK",
+     "event_t": 118.678,
+     "event_prominence_db": 4.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 119.0,
+     "kind": "foley",
+     "id": "a2.guard.in6:heel_1",
+     "offset_ms": 27.0,
+     "status": "OK",
+     "event_t": 119.027,
+     "event_prominence_db": 16.4,
      "accent_offset_ms": null
     },
     {
@@ -2677,7 +2747,7 @@
      "offset_ms": 20.0,
      "status": "peak",
      "event_t": 134.02,
-     "event_prominence_db": 33.1,
+     "event_prominence_db": 33.2,
      "accent_offset_ms": null
     },
     {
@@ -2687,7 +2757,7 @@
      "offset_ms": 116.7,
      "status": "swell",
      "event_t": 136.2,
-     "event_prominence_db": 51.1,
+     "event_prominence_db": 51.2,
      "accent_offset_ms": null
     },
     {
@@ -2718,7 +2788,7 @@
      "offset_ms": -88.3,
      "status": "near",
      "event_t": 141.245,
-     "event_prominence_db": 60.8,
+     "event_prominence_db": 60.7,
      "event": "sub bass drop",
      "accent_offset_ms": -88.3
     },
@@ -2761,7 +2831,7 @@
      "offset_ms": -65.3,
      "status": "near",
      "event_t": 142.268,
-     "event_prominence_db": 6.5,
+     "event_prominence_db": 6.4,
      "accent_offset_ms": null
     },
     {
@@ -2901,7 +2971,7 @@
      "offset_ms": -15.3,
      "status": "OK",
      "event_t": 145.818,
-     "event_prominence_db": 22.3,
+     "event_prominence_db": 22.2,
      "accent_offset_ms": -15.3
     },
     {
@@ -2911,7 +2981,7 @@
      "offset_ms": -38.3,
      "status": "OK",
      "event_t": 146.045,
-     "event_prominence_db": 2.1,
+     "event_prominence_db": 2.2,
      "accent_offset_ms": null
     },
     {
@@ -2971,7 +3041,7 @@
      "offset_ms": -0.3,
      "status": "OK",
      "event_t": 150.333,
-     "event_prominence_db": 10.2,
+     "event_prominence_db": 10.1,
      "accent_offset_ms": null
     },
     {
@@ -3076,10 +3146,10 @@
      "t": 157.417,
      "kind": "foley",
      "id": "a2.workers.off:scuff",
-     "offset_ms": -9.7,
+     "offset_ms": -17.7,
      "status": "OK",
-     "event_t": 157.407,
-     "event_prominence_db": 1.8,
+     "event_t": 157.399,
+     "event_prominence_db": 1.7,
      "accent_offset_ms": null
     },
     {
@@ -3089,7 +3159,7 @@
      "offset_ms": 28.7,
      "status": "OK",
      "event_t": 157.612,
-     "event_prominence_db": 8.9,
+     "event_prominence_db": 9.0,
      "accent_offset_ms": null
     },
     {
@@ -3099,7 +3169,7 @@
      "offset_ms": 20.0,
      "status": "OK",
      "event_t": 157.77,
-     "event_prominence_db": 2.7,
+     "event_prominence_db": 2.8,
      "accent_offset_ms": null
     },
     {
@@ -3109,7 +3179,7 @@
      "offset_ms": -77.7,
      "status": "near",
      "event_t": 157.839,
-     "event_prominence_db": 10.3,
+     "event_prominence_db": 10.2,
      "accent_offset_ms": null
     },
     {
@@ -3129,7 +3199,7 @@
      "offset_ms": 61.0,
      "status": "near",
      "event_t": 158.311,
-     "event_prominence_db": 8.7,
+     "event_prominence_db": 8.8,
      "accent_offset_ms": null
     },
     {
@@ -3166,21 +3236,31 @@
      "t": 159.625,
      "kind": "foley",
      "id": "a2.guard.stamp:stamp",
-     "offset_ms": -1.0,
+     "offset_ms": 0.0,
      "status": "OK",
-     "event_t": 159.624,
-     "event_prominence_db": 30.2,
-     "accent_offset_ms": -1.0
+     "event_t": 159.625,
+     "event_prominence_db": 20.7,
+     "accent_offset_ms": 0.0
+    },
+    {
+     "t": 159.625,
+     "kind": "foley",
+     "id": "a2.guard.stamp:slam",
+     "offset_ms": 0.0,
+     "status": "OK",
+     "event_t": 159.625,
+     "event_prominence_db": 20.7,
+     "accent_offset_ms": 0.0
     },
     {
      "t": 159.625,
      "kind": "foley",
      "id": "a2.guard.stamp:slap_2",
-     "offset_ms": -1.0,
+     "offset_ms": 0.0,
      "status": "OK",
-     "event_t": 159.624,
-     "event_prominence_db": 30.2,
-     "accent_offset_ms": -1.0
+     "event_t": 159.625,
+     "event_prominence_db": 20.7,
+     "accent_offset_ms": 0.0
     },
     {
      "t": 161.583,
@@ -3196,11 +3276,11 @@
      "t": 161.917,
      "kind": "foley",
      "id": "a2.guard.off:heel_2",
-     "offset_ms": 3.3,
+     "offset_ms": -6.7,
      "status": "OK",
-     "event_t": 161.92,
-     "event_prominence_db": 30.4,
-     "accent_offset_ms": 3.3
+     "event_t": 161.91,
+     "event_prominence_db": 30.5,
+     "accent_offset_ms": -6.7
     },
     {
      "t": 162.25,
@@ -3239,7 +3319,7 @@
      "offset_ms": -90.0,
      "status": "peak",
      "event_t": 163.16,
-     "event_prominence_db": 27.2,
+     "event_prominence_db": 27.1,
      "accent_offset_ms": null
     },
     {
@@ -3273,6 +3353,27 @@
      "accent_offset_ms": 0.7
     },
     {
+     "t": 171.917,
+     "kind": "foley",
+     "id": "a2.guard.heel1:heel_1",
+     "offset_ms": -0.7,
+     "status": "OK",
+     "event_t": 171.916,
+     "event_prominence_db": 28.8,
+     "accent_offset_ms": -0.7
+    },
+    {
+     "t": 172.167,
+     "kind": "foley",
+     "id": "a2.guard.heel2:heel_2",
+     "offset_ms": 23.3,
+     "status": "OK",
+     "event_t": 172.19,
+     "event_prominence_db": 38.2,
+     "event": "glockenspiel note",
+     "accent_offset_ms": 23.3
+    },
+    {
      "t": 179.083,
      "kind": "foley",
      "id": "a2.voucher.hop:slap_2",
@@ -3293,13 +3394,23 @@
      "accent_offset_ms": null
     },
     {
+     "t": 185.917,
+     "kind": "foley",
+     "id": "a2.voucher.eager:flutter",
+     "offset_ms": -6.7,
+     "status": "OK",
+     "event_t": 185.91,
+     "event_prominence_db": 29.1,
+     "accent_offset_ms": -6.7
+    },
+    {
      "t": 187.167,
      "kind": "foley",
      "id": "a2.stamp.2m:stamp",
-     "offset_ms": 1.3,
+     "offset_ms": 0.3,
      "status": "OK",
-     "event_t": 187.168,
-     "event_prominence_db": 14.1,
+     "event_t": 187.167,
+     "event_prominence_db": 14.3,
      "accent_offset_ms": null
     },
     {
@@ -3406,9 +3517,9 @@
      "t": 209.667,
      "kind": "foley",
      "id": "a3.sample.think:cal_pop",
-     "offset_ms": -33.7,
+     "offset_ms": -34.7,
      "status": "OK",
-     "event_t": 209.633,
+     "event_t": 209.632,
      "event_prominence_db": 5.2,
      "accent_offset_ms": null
     },
@@ -3459,7 +3570,7 @@
      "offset_ms": -0.3,
      "status": "OK",
      "event_t": 222.083,
-     "event_prominence_db": 3.7,
+     "event_prominence_db": 3.6,
      "accent_offset_ms": -53.3
     },
     {
@@ -3483,13 +3594,83 @@
      "accent_offset_ms": null
     },
     {
+     "t": 229.167,
+     "kind": "foley",
+     "id": "a3.attendant.in:heel_2",
+     "offset_ms": -4.7,
+     "status": "OK",
+     "event_t": 229.162,
+     "event_prominence_db": 0.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 229.5,
+     "kind": "foley",
+     "id": "a3.attendant.in:heel_1",
+     "offset_ms": 0.0,
+     "status": "OK",
+     "event_t": 229.5,
+     "event_prominence_db": 13.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 229.833,
+     "kind": "foley",
+     "id": "a3.attendant.in:heel_2",
+     "offset_ms": 0.7,
+     "status": "OK",
+     "event_t": 229.834,
+     "event_prominence_db": 16.6,
+     "accent_offset_ms": 91.7
+    },
+    {
+     "t": 230.167,
+     "kind": "foley",
+     "id": "a3.attendant.in:heel_1",
+     "offset_ms": -106.7,
+     "status": "peak",
+     "event_t": 230.06,
+     "event_prominence_db": 30.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 233.5,
+     "kind": "foley",
+     "id": "a3.attendant.glance1:pluck_G4",
+     "offset_ms": -55.0,
+     "status": "near",
+     "event_t": 233.445,
+     "event_prominence_db": 1.2,
+     "accent_offset_ms": null
+    },
+    {
      "t": 234.667,
      "kind": "foley",
      "id": "a3.bars.less:thunk",
      "offset_ms": 26.3,
      "status": "OK",
      "event_t": 234.693,
-     "event_prominence_db": 8.7,
+     "event_prominence_db": 8.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 237.25,
+     "kind": "foley",
+     "id": "a3.attendant.glance2:pluck_Ab4",
+     "offset_ms": -41.0,
+     "status": "OK",
+     "event_t": 237.209,
+     "event_prominence_db": 21.3,
+     "accent_offset_ms": -41.0
+    },
+    {
+     "t": 241.0,
+     "kind": "foley",
+     "id": "a3.attendant.glance3:pluck_F4",
+     "offset_ms": 16.0,
+     "status": "OK",
+     "event_t": 241.016,
+     "event_prominence_db": 4.6,
      "accent_offset_ms": null
     },
     {
@@ -3499,8 +3680,18 @@
      "offset_ms": 49.0,
      "status": "near",
      "event_t": 244.049,
-     "event_prominence_db": 21.3,
+     "event_prominence_db": 21.2,
      "accent_offset_ms": 49.0
+    },
+    {
+     "t": 244.75,
+     "kind": "foley",
+     "id": "a3.attendant.glance4:pluck_Eb4",
+     "offset_ms": -31.0,
+     "status": "OK",
+     "event_t": 244.719,
+     "event_prominence_db": 0.5,
+     "accent_offset_ms": null
     },
     {
      "t": 245.167,
@@ -3509,7 +3700,17 @@
      "offset_ms": -5.7,
      "status": "OK",
      "event_t": 245.161,
-     "event_prominence_db": 2.5,
+     "event_prominence_db": 2.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 248.5,
+     "kind": "foley",
+     "id": "a3.attendant.glance5:pluck_D4",
+     "offset_ms": 40.0,
+     "status": "OK",
+     "event_t": 248.54,
+     "event_prominence_db": 7.5,
      "accent_offset_ms": null
     },
     {
@@ -3706,9 +3907,9 @@
      "t": 272.0,
      "kind": "foley",
      "id": "a3.push.1:bell_1",
-     "offset_ms": -64.0,
+     "offset_ms": -74.0,
      "status": "near",
-     "event_t": 271.936,
+     "event_t": 271.926,
      "event_prominence_db": 17.0,
      "accent_offset_ms": null
     },
@@ -3779,7 +3980,7 @@
      "offset_ms": 26.7,
      "status": "OK",
      "event_t": 274.86,
-     "event_prominence_db": 5.7,
+     "event_prominence_db": 5.6,
      "accent_offset_ms": null
     },
     {
@@ -3836,10 +4037,10 @@
      "t": 284.583,
      "kind": "foley",
      "id": "a4.phone.pop:cal_pop",
-     "offset_ms": 71.7,
+     "offset_ms": 47.7,
      "status": "near",
-     "event_t": 284.655,
-     "event_prominence_db": 3.3,
+     "event_t": 284.631,
+     "event_prominence_db": 3.7,
      "accent_offset_ms": null
     },
     {
@@ -3850,7 +4051,7 @@
      "status": "near",
      "event_t": 291.203,
      "event_prominence_db": 19.1,
-     "accent_offset_ms": null
+     "accent_offset_ms": -47.0
     },
     {
      "t": 291.417,
@@ -3896,20 +4097,20 @@
      "t": 306.5,
      "kind": "foley",
      "id": "a4.cal.block:tick_1",
-     "offset_ms": 0.0,
+     "offset_ms": 1.0,
      "status": "OK",
-     "event_t": 306.5,
-     "event_prominence_db": 1.1,
+     "event_t": 306.501,
+     "event_prominence_db": 0.8,
      "accent_offset_ms": null
     },
     {
      "t": 306.5,
      "kind": "foley",
      "id": "a4.cal.block:cal_pop",
-     "offset_ms": 0.0,
+     "offset_ms": 1.0,
      "status": "OK",
-     "event_t": 306.5,
-     "event_prominence_db": 1.1,
+     "event_t": 306.501,
+     "event_prominence_db": 0.8,
      "accent_offset_ms": null
     },
     {
@@ -3921,6 +4122,66 @@
      "event_t": 307.261,
      "event_prominence_db": 23.3,
      "accent_offset_ms": 11.0
+    },
+    {
+     "t": 310.917,
+     "kind": "foley",
+     "id": "a4.fs.in:sock_1",
+     "offset_ms": 3.3,
+     "status": "peak",
+     "event_t": 310.92,
+     "event_prominence_db": 41.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 311.25,
+     "kind": "foley",
+     "id": "a4.fs.in:sock_2",
+     "offset_ms": 47.0,
+     "status": "near",
+     "event_t": 311.297,
+     "event_prominence_db": 3.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 315.167,
+     "kind": "foley",
+     "id": "a4.page.spring:flutter",
+     "offset_ms": 62.3,
+     "status": "near",
+     "event_t": 315.229,
+     "event_prominence_db": 6.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 316.167,
+     "kind": "foley",
+     "id": "a4.fs.out:sock_2",
+     "offset_ms": -0.7,
+     "status": "OK",
+     "event_t": 316.166,
+     "event_prominence_db": 8.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 316.5,
+     "kind": "foley",
+     "id": "a4.fs.out:sock_1",
+     "offset_ms": 1.0,
+     "status": "OK",
+     "event_t": 316.501,
+     "event_prominence_db": 12.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 316.833,
+     "kind": "foley",
+     "id": "a4.fs.out:sock_2",
+     "offset_ms": 18.7,
+     "status": "OK",
+     "event_t": 316.852,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": -93.3
     },
     {
      "t": 343.167,
@@ -3936,10 +4197,10 @@
      "t": 343.333,
      "kind": "foley",
      "id": "a4.blocks.today:tick_2",
-     "offset_ms": -6.3,
-     "status": "OK",
-     "event_t": 343.327,
-     "event_prominence_db": 0.0,
+     "offset_ms": -43.3,
+     "status": "near",
+     "event_t": 343.29,
+     "event_prominence_db": 7.4,
      "accent_offset_ms": null
     },
     {
@@ -4009,7 +4270,7 @@
      "offset_ms": 41.0,
      "status": "OK",
      "event_t": 344.541,
-     "event_prominence_db": 23.7,
+     "event_prominence_db": 23.8,
      "accent_offset_ms": 41.0
     },
     {
@@ -4029,17 +4290,37 @@
      "offset_ms": -7.3,
      "status": "OK",
      "event_t": 344.826,
-     "event_prominence_db": 8.7,
+     "event_prominence_db": 8.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 344.833,
+     "kind": "foley",
+     "id": "a4.blocks.today:scrape",
+     "offset_ms": -7.3,
+     "status": "OK",
+     "event_t": 344.826,
+     "event_prominence_db": 8.9,
      "accent_offset_ms": null
     },
     {
      "t": 345.0,
      "kind": "foley",
      "id": "a4.blocks.today:tick_2",
-     "offset_ms": 52.0,
-     "status": "near",
-     "event_t": 345.052,
-     "event_prominence_db": 8.1,
+     "offset_ms": 32.0,
+     "status": "OK",
+     "event_t": 345.032,
+     "event_prominence_db": 12.5,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 345.0,
+     "kind": "foley",
+     "id": "a4.blocks.today:slide",
+     "offset_ms": 32.0,
+     "status": "OK",
+     "event_t": 345.032,
+     "event_prominence_db": 12.5,
      "accent_offset_ms": null
     },
     {
@@ -4053,19 +4334,39 @@
      "accent_offset_ms": null
     },
     {
+     "t": 345.167,
+     "kind": "foley",
+     "id": "a4.blocks.today:scrape",
+     "offset_ms": 12.3,
+     "status": "OK",
+     "event_t": 345.179,
+     "event_prominence_db": 6.0,
+     "accent_offset_ms": null
+    },
+    {
      "t": 345.333,
      "kind": "foley",
      "id": "a4.blocks.today:tick_2",
      "offset_ms": 40.7,
      "status": "OK",
      "event_t": 345.374,
-     "event_prominence_db": 7.2,
+     "event_prominence_db": 7.0,
      "accent_offset_ms": null
     },
     {
      "t": 345.5,
      "kind": "foley",
      "id": "a4.blocks.today:tick_1",
+     "offset_ms": 29.0,
+     "status": "OK",
+     "event_t": 345.529,
+     "event_prominence_db": 0.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 345.5,
+     "kind": "foley",
+     "id": "a4.blocks.today:slide",
      "offset_ms": 29.0,
      "status": "OK",
      "event_t": 345.529,
@@ -4083,13 +4384,23 @@
      "accent_offset_ms": null
     },
     {
+     "t": 345.667,
+     "kind": "foley",
+     "id": "a4.blocks.today:scrape",
+     "offset_ms": 0.3,
+     "status": "OK",
+     "event_t": 345.667,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
      "t": 345.833,
      "kind": "foley",
      "id": "a4.blocks.today:tick_1",
      "offset_ms": -8.3,
      "status": "OK",
      "event_t": 345.825,
-     "event_prominence_db": 3.4,
+     "event_prominence_db": 3.5,
      "accent_offset_ms": null
     },
     {
@@ -4099,17 +4410,37 @@
      "offset_ms": 58.0,
      "status": "near",
      "event_t": 346.058,
-     "event_prominence_db": 3.6,
+     "event_prominence_db": 3.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 346.0,
+     "kind": "foley",
+     "id": "a4.blocks.today:scrape",
+     "offset_ms": 58.0,
+     "status": "near",
+     "event_t": 346.058,
+     "event_prominence_db": 3.7,
      "accent_offset_ms": null
     },
     {
      "t": 346.167,
      "kind": "foley",
      "id": "a4.blocks.today:tick_1",
-     "offset_ms": 8.3,
+     "offset_ms": 11.3,
      "status": "OK",
-     "event_t": 346.175,
-     "event_prominence_db": 5.2,
+     "event_t": 346.178,
+     "event_prominence_db": 5.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 346.167,
+     "kind": "foley",
+     "id": "a4.blocks.today:slide",
+     "offset_ms": 11.3,
+     "status": "OK",
+     "event_t": 346.178,
+     "event_prominence_db": 5.4,
      "accent_offset_ms": null
     },
     {
@@ -4119,17 +4450,27 @@
      "offset_ms": 0.7,
      "status": "OK",
      "event_t": 346.334,
-     "event_prominence_db": 7.7,
+     "event_prominence_db": 7.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 346.333,
+     "kind": "foley",
+     "id": "a4.blocks.today:scrape",
+     "offset_ms": 0.7,
+     "status": "OK",
+     "event_t": 346.334,
+     "event_prominence_db": 7.8,
      "accent_offset_ms": null
     },
     {
      "t": 351.25,
      "kind": "foley",
      "id": "a4.lap.moving:pat",
-     "offset_ms": 27.0,
+     "offset_ms": -30.0,
      "status": "OK",
-     "event_t": 351.277,
-     "event_prominence_db": 10.1,
+     "event_t": 351.22,
+     "event_prominence_db": 18.6,
      "accent_offset_ms": null
     },
     {
@@ -4199,7 +4540,7 @@
      "offset_ms": 50.7,
      "status": "near",
      "event_t": 362.384,
-     "event_prominence_db": 15.9,
+     "event_prominence_db": 16.1,
      "accent_offset_ms": null
     },
     {
@@ -4209,7 +4550,7 @@
      "offset_ms": 41.0,
      "status": "OK",
      "event_t": 365.041,
-     "event_prominence_db": 6.2,
+     "event_prominence_db": 6.1,
      "accent_offset_ms": null
     },
     {
@@ -4250,18 +4591,18 @@
      "offset_ms": 0.3,
      "status": "OK",
      "event_t": 372.667,
-     "event_prominence_db": 22.6,
+     "event_prominence_db": 22.7,
      "accent_offset_ms": 0.3
     },
     {
      "t": 372.75,
      "kind": "foley",
      "id": "a4.blocks.fill:tick_1",
-     "offset_ms": -7.0,
+     "offset_ms": -6.0,
      "status": "OK",
-     "event_t": 372.743,
+     "event_t": 372.744,
      "event_prominence_db": 30.8,
-     "accent_offset_ms": -7.0
+     "accent_offset_ms": -6.0
     },
     {
      "t": 372.833,
@@ -4300,7 +4641,7 @@
      "offset_ms": -2.3,
      "status": "OK",
      "event_t": 373.081,
-     "event_prominence_db": 3.1,
+     "event_prominence_db": 3.0,
      "accent_offset_ms": null
     },
     {
@@ -4310,7 +4651,7 @@
      "offset_ms": 19.3,
      "status": "OK",
      "event_t": 373.186,
-     "event_prominence_db": 8.4,
+     "event_prominence_db": 8.5,
      "accent_offset_ms": null
     },
     {
@@ -4320,7 +4661,7 @@
      "offset_ms": -28.0,
      "status": "OK",
      "event_t": 373.222,
-     "event_prominence_db": 2.8,
+     "event_prominence_db": 2.9,
      "accent_offset_ms": null
     },
     {
@@ -4420,7 +4761,7 @@
      "offset_ms": -0.3,
      "status": "OK",
      "event_t": 374.083,
-     "event_prominence_db": 47.1,
+     "event_prominence_db": 47.2,
      "event": "breath",
      "accent_offset_ms": -0.3
     },
@@ -4442,7 +4783,7 @@
      "offset_ms": -5.0,
      "status": "OK",
      "event_t": 375.745,
-     "event_prominence_db": 4.8,
+     "event_prominence_db": 4.9,
      "accent_offset_ms": null
     },
     {
@@ -4519,10 +4860,10 @@
      "t": 376.417,
      "kind": "foley",
      "id": "a4.stack.box:bounce",
-     "offset_ms": -17.7,
+     "offset_ms": 8.3,
      "status": "OK",
-     "event_t": 376.399,
-     "event_prominence_db": 13.2,
+     "event_t": 376.425,
+     "event_prominence_db": 7.5,
      "accent_offset_ms": null
     },
     {
@@ -4542,7 +4883,7 @@
      "offset_ms": 62.3,
      "status": "near",
      "event_t": 412.479,
-     "event_prominence_db": 25.1,
+     "event_prominence_db": 25.0,
      "accent_offset_ms": 62.3
     },
     {
@@ -4659,11 +5000,11 @@
      "t": 436.583,
      "kind": "foley",
      "id": "a5.lid.open:settle",
-     "offset_ms": 0.7,
+     "offset_ms": 12.7,
      "status": "OK",
-     "event_t": 436.584,
-     "event_prominence_db": 6.4,
-     "accent_offset_ms": 86.7
+     "event_t": 436.596,
+     "event_prominence_db": 6.3,
+     "accent_offset_ms": null
     },
     {
      "t": 445.583,
@@ -4672,7 +5013,7 @@
      "offset_ms": -8.3,
      "status": "OK",
      "event_t": 445.575,
-     "event_prominence_db": 29.4,
+     "event_prominence_db": 29.5,
      "accent_offset_ms": -8.3
     },
     {
@@ -4682,7 +5023,7 @@
      "offset_ms": -15.0,
      "status": "OK",
      "event_t": 446.985,
-     "event_prominence_db": 33.1,
+     "event_prominence_db": 33.0,
      "accent_offset_ms": -15.0
     },
     {
@@ -4776,143 +5117,103 @@
      "accent_offset_ms": -1.0
     },
     {
-     "t": 452.75,
+     "t": 453.167,
      "kind": "foley",
-     "id": "a5.street:street_step_1",
-     "offset_ms": 14.0,
+     "id": "a5.step.05:street_step_1",
+     "offset_ms": 4.3,
      "status": "OK",
-     "event_t": 452.764,
-     "event_prominence_db": 25.1,
-     "accent_offset_ms": 14.0
+     "event_t": 453.171,
+     "event_prominence_db": 27.5,
+     "accent_offset_ms": 4.3
     },
     {
-     "t": 453.083,
+     "t": 453.667,
      "kind": "foley",
-     "id": "a5.street:street_step_2",
-     "offset_ms": -0.3,
-     "status": "OK",
-     "event_t": 453.083,
-     "event_prominence_db": 22.1,
-     "accent_offset_ms": -0.3
-    },
-    {
-     "t": 453.417,
-     "kind": "foley",
-     "id": "a5.street:street_step_1",
-     "offset_ms": 14.3,
-     "status": "OK",
-     "event_t": 453.431,
-     "event_prominence_db": 21.9,
-     "accent_offset_ms": 14.3
-    },
-    {
-     "t": 453.75,
-     "kind": "foley",
-     "id": "a5.street:street_step_2",
-     "offset_ms": 0.0,
-     "status": "OK",
-     "event_t": 453.75,
-     "event_prominence_db": 22.2,
-     "accent_offset_ms": 0.0
-    },
-    {
-     "t": 454.083,
-     "kind": "foley",
-     "id": "a5.street:street_step_1",
-     "offset_ms": 13.7,
-     "status": "OK",
-     "event_t": 454.097,
-     "event_prominence_db": 21.1,
-     "accent_offset_ms": 13.7
-    },
-    {
-     "t": 454.417,
-     "kind": "foley",
-     "id": "a5.street:street_step_2",
+     "id": "a5.step.11:street_step_2",
      "offset_ms": -0.7,
      "status": "OK",
-     "event_t": 454.416,
-     "event_prominence_db": 21.6,
+     "event_t": 453.666,
+     "event_prominence_db": 24.8,
      "accent_offset_ms": -0.7
     },
     {
-     "t": 454.75,
+     "t": 454.167,
      "kind": "foley",
-     "id": "a5.street:street_step_1",
-     "offset_ms": 14.0,
+     "id": "a5.step.17:street_step_1",
+     "offset_ms": 13.3,
      "status": "OK",
-     "event_t": 454.764,
-     "event_prominence_db": 21.4,
-     "accent_offset_ms": 14.0
+     "event_t": 454.18,
+     "event_prominence_db": 27.6,
+     "accent_offset_ms": 13.3
     },
     {
-     "t": 455.083,
+     "t": 454.667,
      "kind": "foley",
-     "id": "a5.street:street_step_2",
-     "offset_ms": -0.3,
+     "id": "a5.step.23:street_step_2",
+     "offset_ms": -0.7,
      "status": "OK",
-     "event_t": 455.083,
-     "event_prominence_db": 22.2,
-     "accent_offset_ms": -0.3
+     "event_t": 454.666,
+     "event_prominence_db": 24.0,
+     "accent_offset_ms": -0.7
     },
     {
-     "t": 455.25,
+     "t": 455.167,
+     "kind": "foley",
+     "id": "a5.step.29:street_step_1",
+     "offset_ms": 14.3,
+     "status": "OK",
+     "event_t": 455.181,
+     "event_prominence_db": 27.6,
+     "accent_offset_ms": 14.3
+    },
+    {
+     "t": 455.5,
      "kind": "foley",
      "id": "a5.scuff:scuff",
-     "offset_ms": 0.0,
+     "offset_ms": -2.0,
      "status": "OK",
-     "event_t": 455.25,
-     "event_prominence_db": 27.2,
-     "accent_offset_ms": 0.0
-    },
-    {
-     "t": 455.417,
-     "kind": "foley",
-     "id": "a5.street:street_step_1",
-     "offset_ms": 16.3,
-     "status": "OK",
-     "event_t": 455.433,
-     "event_prominence_db": 9.8,
-     "accent_offset_ms": null
+     "event_t": 455.498,
+     "event_prominence_db": 26.9,
+     "accent_offset_ms": -2.0
     },
     {
      "t": 455.75,
      "kind": "foley",
-     "id": "a5.street:street_step_2",
+     "id": "a5.step.36:street_step_2",
      "offset_ms": 0.0,
      "status": "OK",
      "event_t": 455.75,
-     "event_prominence_db": 22.6,
-     "accent_offset_ms": 0.0
+     "event_prominence_db": 15.6,
+     "accent_offset_ms": null
     },
     {
-     "t": 456.083,
+     "t": 456.25,
      "kind": "foley",
-     "id": "a5.street:street_step_1",
-     "offset_ms": 14.7,
+     "id": "a5.step.42:street_step_1",
+     "offset_ms": 14.0,
      "status": "OK",
-     "event_t": 456.098,
-     "event_prominence_db": 21.9,
-     "accent_offset_ms": 14.7
+     "event_t": 456.264,
+     "event_prominence_db": 27.1,
+     "accent_offset_ms": 14.0
     },
     {
-     "t": 456.417,
+     "t": 457.333,
      "kind": "foley",
-     "id": "a5.street:street_step_2",
-     "offset_ms": -0.7,
+     "id": "a5.hatfix:tick_2",
+     "offset_ms": 0.7,
      "status": "OK",
-     "event_t": 456.416,
-     "event_prominence_db": 21.9,
-     "accent_offset_ms": -0.7
+     "event_t": 457.334,
+     "event_prominence_db": 7.0,
+     "accent_offset_ms": null
     }
    ],
    "stats": {
-    "n": 290,
-    "hit_within_1_frame": 0.779,
-    "hit_within_100ms": 0.948,
-    "median_abs_offset_ms": 15.3,
-    "answered_by_swell": 4,
-    "answered_by_level_peak": 7,
+    "n": 316,
+    "hit_within_1_frame": 0.775,
+    "hit_within_100ms": 0.943,
+    "median_abs_offset_ms": 16.0,
+    "answered_by_swell": 5,
+    "answered_by_level_peak": 9,
     "no_sound": [
      41.833,
      42.167,
@@ -4920,12 +5221,12 @@
      179.083
     ],
     "frame_ms": 41.7,
-    "chance_within_1_frame": 0.484,
-    "chance_within_100ms": 0.801,
-    "accent_min_db": 19.2,
-    "accent_within_1_frame": 0.207,
-    "accent_chance_within_1_frame": 0.099,
-    "accent_within_100ms": 0.272,
+    "chance_within_1_frame": 0.483,
+    "chance_within_100ms": 0.802,
+    "accent_min_db": 19.1,
+    "accent_within_1_frame": 0.19,
+    "accent_chance_within_1_frame": 0.098,
+    "accent_within_100ms": 0.256,
     "accent_chance_within_100ms": 0.207
    }
   }
@@ -4965,8 +5266,6 @@
   42.75,
   43.292,
   47.667,
-  53.75,
-  54.0,
   69.5,
   74.0,
   74.167,
@@ -4985,6 +5284,7 @@
   121.333,
   121.75,
   121.917,
+  127.5,
   130.833,
   131.0,
   141.333,
@@ -5010,7 +5310,6 @@
   146.333,
   146.583,
   146.833,
-  147.083,
   147.25,
   147.833,
   148.583,
@@ -5024,6 +5323,12 @@
   156.167,
   157.417,
   157.583,
+  159.083,
+  159.333,
+  159.583,
+  159.917,
+  160.083,
+  161.083,
   176.5,
   176.75,
   176.917,
@@ -5041,10 +5346,11 @@
   216.25,
   216.417,
   216.583,
-  218.333,
-  218.5,
-  218.667,
-  251.667,
+  218.417,
+  218.583,
+  251.583,
+  251.75,
+  260.083,
   269.5,
   269.667,
   269.833,
@@ -5089,7 +5395,6 @@
   376.083,
   376.25,
   377.167,
-  380.083,
   381.5,
   382.667,
   382.833,
@@ -5123,8 +5428,7 @@
   449.417,
   452.75,
   452.917,
-  453.167,
-  456.333,
+  453.083,
   456.583,
   456.75,
   461.75
