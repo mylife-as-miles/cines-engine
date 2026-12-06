@@ -131,7 +131,7 @@ const SHOTS = [
   { id: 'K', t0: T.black, what: 'black (0.5 s, the end)' },
 ];
 const CAM = {   // the wardrobe-half framings (POPW.frameOn: centre px, zoom), all inside the 1920x1080 set
-  M: POPW.frameOn(1290, 595, 1.55), J: POPW.frameOn(1310, 380, 1.6), J2: POPW.frameOn(1400, 380, 2.0),
+  M: POPW.frameOn(1290, 595, 1.55), J: POPW.frameOn(1310, 380, 1.6), J2: POPW.frameOn(1440, 380, 2.0),
 };
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
 
@@ -211,9 +211,20 @@ T.push = T.pushT0 + frameOfDrawing(R2.push, 4) / 24;            // ... the push 
 T.release = T.pushT0 + frameOfDrawing(R2.push, 5) / 24;         // ... his finger follows through past it: the table is away
 T.zip = T.recoil + frameOfDrawing(R2.recoil, 1) / 24;           // recoil_v2's snap back: the page zips off on the same frame
 T.watch = q12(W('W4', 'apparently').t0);
-// finger_push's hand target (drawings 2-5, shoulder height in the rig) raised so the table floats clear of the open lid
-const PUSH_KEYS = POPP._POSES[R2.push].keys, PUSH_UP = -0.26;
-const pushMod = d => (d >= 2 && d <= 5) ? { aF: { h: [PUSH_KEYS[d].aF.h[0] - 0.04, PUSH_KEYS[d].aF.h[1] + PUSH_UP], r: PUSH_KEYS[d].aF.r - 14 } } : null;
+// finger_push's fingertip (info.tipF) in drawings 2-5, aimed with mod aF.h (solved here) so the table floats clear of
+// the open lid: a touch at chin height, a short push, then it glides off up and away on its own
+const PUSH_KEYS = POPP._POSES[R2.push].keys;
+const PUSH_AIM = { 2: { x: 1420, y: 386 }, 3: { x: 1408, y: 391 }, 4: { x: 1392, y: 397 }, 5: { x: 1372, y: 402 } };
+const PUSH_H = {};
+for (const d in PUSH_AIM) {
+  let h = PUSH_KEYS[d].aF.h.slice();
+  for (let i = 0; i < 12; i++) {
+    const tip = pt(probe('sam', { x: SAM2.x, y: SAM2.y, scale: S, facing: -1, pose: R2.push, drawing: +d, mod: { aF: { h } }, follow: false, t: 0 }).tipF);
+    h = [h[0] + (tip.x - PUSH_AIM[d].x) / 280, h[1] + (PUSH_AIM[d].y - tip.y) / 280];
+  }
+  PUSH_H[d] = h.map(v => Math.round(v * 1000) / 1000);
+}
+const pushMod = d => PUSH_H[d] ? { aF: { h: PUSH_H[d] } } : null;
 // holds between the gags: stand_v2 drawing 0 (SAM1) with a look, [start, pose, drawing | null (play from start), mod]
 const HOLD = (t0, mod) => [t0, R2.stand, 0, mod];
 const PLAY = (t0, pose, modOf) => [t0, pose, null, modOf || null];
@@ -336,21 +347,15 @@ function drawCard(gg, kind, p, s, extra) {
 // within CLEAR px of the box or its open lid, and none crosses his head or torso (measured on every frame).
 const LID_TOP = 464, CLEAR = 30;
 const mkCanvas = () => (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(1920, 1080) : Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 })).getContext('2d', { willReadFrequently: true });
-// Sam's fingertip in finger_push drawing d: the leftmost inked pixel near his front hand (he faces screen left)
-const pushTip = d => {
-  const c = mkCanvas(), o = figOpts({ facing: -1, shoes: 'battered', pose: R2.push, drawing: d, mod: pushMod(d) || undefined, follow: false, t: 0 }, SAM2.x, SAM2.y, S);
-  const h = pt(POPP.figure(c, 'sam', o).handF), D = c.getImageData(0, 0, 1920, 1080).data;
-  let best = null;
-  for (let y = Math.round(h.y) - 40; y <= Math.round(h.y) + 40; y++) for (let x = 0; x < Math.round(h.x); x++) if (D[(y * 1920 + x) * 4 + 3] > 128) { if (!best || x < best.x) best = { x, y }; break; }
-  return best;
-};
+// Sam's fingertip (POPP info.tipF) in finger_push drawings 2-5, as aimed above
+const pushTip = d => pt(probe('sam', { x: SAM2.x, y: SAM2.y, scale: S, facing: -1, pose: R2.push, drawing: d, mod: pushMod(d) || undefined, follow: false, t: 0 }).tipF);
 const TIP = { 2: pushTip(2), 3: pushTip(3), 4: pushTip(4), 5: pushTip(5) };
 // the table: its front right corner (dinnerPop's onTop(140, 0) at the pop scale) under his fingertip in drawing 2
 const FRI_S = 0.75, FRI_CORNER = { x: 140, y: 120 };
 const OCC = [
-  { kind: 'birthday', s: 0.85, at: { x: 1040, y: 268 }, exit: 'fold', out: T.brush },
+  { kind: 'birthday', s: 0.85, at: { x: 1405, y: 318 }, exit: 'fold', out: T.brush },   // the cake at his squint (inspect: face to ~(1595, 412))
   { kind: 'friday', s: FRI_S, at: { x: TIP[2].x - FRI_CORNER.x * FRI_S + 2, y: TIP[2].y - FRI_CORNER.y * FRI_S + 2 }, exit: 'slide', out: T.release },
-  { kind: 'tuesday', s: 0.9, at: { x: 1180, y: 300 }, exit: 'zip', out: T.zip, loom: { x: 1380, y: 205, s: 1.7 } },
+  { kind: 'tuesday', s: 0.9, at: { x: 1180, y: 300 }, exit: 'zip', out: T.zip, loom: { x: 1360, y: 324, s: 1.6 } },
 ];
 OCC.forEach((o, i) => Object.assign(o, T.card[i]));
 const FOLD1S = [0.7, 0.42, 0.2, 0];                           // the party knocked flat by the flick (1s), then it flutters off

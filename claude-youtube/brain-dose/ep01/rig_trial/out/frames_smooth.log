@@ -1,0 +1,103 @@
+No LADSPA plugins were found!
+
+Check your LADSPA_PATH environment variable.
+synfig(20831) [13:16:34] info: rendering threads 4
+synfig(20831) [13:16:34] info: Loading lyr_std..
+synfig(20831) [13:16:34] info: Loading lyr_freetype..
+synfig(20831) [13:16:34] info: Loading mod_geometry..
+synfig(20831) [13:16:34] info: Loading mod_gradient..
+synfig(20831) [13:16:34] info: Loading mod_particle..
+synfig(20831) [13:16:34] info: Loading mod_example..
+synfig(20831) [13:16:34] info: Loading mod_gif..
+synfig(20831) [13:16:34] info: Loading mod_imagemagick..
+synfig(20831) [13:16:34] info: Loading mod_magickpp..
+synfig(20831) [13:16:34] info: Loading mod_mng..
+synfig(20831) [13:16:34] info: Loading mod_noise..
+synfig(20831) [13:16:34] info: Loading mod_filter..
+synfig(20831) [13:16:34] info: Loading mod_ffmpeg..
+synfig(20831) [13:16:34] info: Loading mod_bmp..
+synfig(20831) [13:16:34] info: Loading mod_dv..
+synfig(20831) [13:16:34] info: Loading mod_png..
+synfig(20831) [13:16:34] info: Loading mod_ppm..
+synfig(20831) [13:16:34] info: Loading mod_openexr..
+synfig(20831) [13:16:34] info: Loading mod_jpeg..
+synfig(20831) [13:16:34] info: Loading mod_libavcodec..
+synfig(20831) [13:16:34] info: Loading mod_yuv420p..
+synfig(20831) [13:16:34] info: Loading mod_svg..
+synfig(20831) [13:16:34] info: Loading file: sam_reach_smooth.sif
+synfig(20831) [13:16:36] info: 	w: 1920, h: 1080, a: 1, pxaspect: 1.000000, imaspect: 1.777778, span: 22.029072
+synfig(20831) [13:16:36] info: 	tl: [-9.600000,5.400000], br: [9.600000,-5.400000], focus: [0.000000,0.000000]
+synfig(20831) [13:16:36] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 2 of 72 (2%). Remaining time: 23s synfig(20831) [13:16:37] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 3 of 72 (4%). Remaining time: 43s synfig(20831) [13:16:38] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 4 of 72 (5%). Remaining time: 52s synfig(20831) [13:16:39] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 5 of 72 (6%). Remaining time: 56s synfig(20831) [13:16:40] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 6 of 72 (8%). Remaining time: 58s synfig(20831) [13:16:41] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 7 of 72 (9%). Remaining time: 1m 1s synfig(20831) [13:16:43] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 8 of 72 (11%). Remaining time: 1m 3s synfig(20831) [13:16:44] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 9 of 72 (12%). Remaining time: 1m 3s synfig(20831) [13:16:45] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 10 of 72 (13%). Remaining time: 1m 2s synfig(20831) [13:16:46] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 11 of 72 (15%). Remaining time: 1m 0s synfig(20831) [13:16:47] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 12 of 72 (16%). Remaining time: 1m 0s synfig(20831) [13:16:48] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 13 of 72 (18%). Remaining time: 59s   synfig(20831) [13:16:49] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 14 of 72 (19%). Remaining time: 58s synfig(20831) [13:16:50] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 15 of 72 (20%). Remaining time: 57s synfig(20831) [13:16:51] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 16 of 72 (22%). Remaining time: 56s synfig(20831) [13:16:52] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 17 of 72 (23%). Remaining time: 55s synfig(20831) [13:16:53] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 18 of 72 (25%). Remaining time: 54s synfig(20831) [13:16:54] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 19 of 72 (26%). Remaining time: 54s synfig(20831) [13:16:55] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 20 of 72 (27%). Remaining time: 53s synfig(20831) [13:16:57] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 21 of 72 (29%). Remaining time: 52s synfig(20831) [13:16:58] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 22 of 72 (30%). Remaining time: 51s synfig(20831) [13:16:59] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 23 of 72 (31%). Remaining time: 50s synfig(20831) [13:17:00] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 24 of 72 (33%). Remaining time: 49s synfig(20831) [13:17:01] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 25 of 72 (34%). Remaining time: 48s synfig(20831) [13:17:02] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 26 of 72 (36%). Remaining time: 47s synfig(20831) [13:17:03] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 27 of 72 (37%). Remaining time: 46s synfig(20831) [13:17:04] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 28 of 72 (38%). Remaining time: 45s synfig(20831) [13:17:05] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 29 of 72 (40%). Remaining time: 44s synfig(20831) [13:17:06] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 30 of 72 (41%). Remaining time: 43s synfig(20831) [13:17:07] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 31 of 72 (43%). Remaining time: 41s synfig(20831) [13:17:08] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 32 of 72 (44%). Remaining time: 40s synfig(20831) [13:17:09] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 33 of 72 (45%). Remaining time: 39s synfig(20831) [13:17:10] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 34 of 72 (47%). Remaining time: 38s synfig(20831) [13:17:11] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 35 of 72 (48%). Remaining time: 37s synfig(20831) [13:17:12] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 36 of 72 (50%). Remaining time: 36s synfig(20831) [13:17:13] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 37 of 72 (51%). Remaining time: 35s synfig(20831) [13:17:14] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 38 of 72 (52%). Remaining time: 34s synfig(20831) [13:17:14] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 39 of 72 (54%). Remaining time: 33s synfig(20831) [13:17:16] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 40 of 72 (55%). Remaining time: 32s synfig(20831) [13:17:17] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 41 of 72 (56%). Remaining time: 31s synfig(20831) [13:17:18] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 42 of 72 (58%). Remaining time: 30s synfig(20831) [13:17:19] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 43 of 72 (59%). Remaining time: 29s synfig(20831) [13:17:20] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 44 of 72 (61%). Remaining time: 28s synfig(20831) [13:17:21] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 45 of 72 (62%). Remaining time: 27s synfig(20831) [13:17:22] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 46 of 72 (63%). Remaining time: 26s synfig(20831) [13:17:23] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 47 of 72 (65%). Remaining time: 25s synfig(20831) [13:17:24] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 48 of 72 (66%). Remaining time: 24s synfig(20831) [13:17:25] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 49 of 72 (68%). Remaining time: 23s synfig(20831) [13:17:26] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 50 of 72 (69%). Remaining time: 22s synfig(20831) [13:17:28] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 51 of 72 (70%). Remaining time: 21s synfig(20831) [13:17:29] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 52 of 72 (72%). Remaining time: 20s synfig(20831) [13:17:30] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 53 of 72 (73%). Remaining time: 19s synfig(20831) [13:17:31] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 54 of 72 (75%). Remaining time: 18s synfig(20831) [13:17:32] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 55 of 72 (76%). Remaining time: 17s synfig(20831) [13:17:33] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 56 of 72 (77%). Remaining time: 16s synfig(20831) [13:17:34] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 57 of 72 (79%). Remaining time: 15s synfig(20831) [13:17:35] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 58 of 72 (80%). Remaining time: 14s synfig(20831) [13:17:36] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 59 of 72 (81%). Remaining time: 13s synfig(20831) [13:17:38] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 60 of 72 (83%). Remaining time: 12s synfig(20831) [13:17:39] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 61 of 72 (84%). Remaining time: 11s synfig(20831) [13:17:40] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 62 of 72 (86%). Remaining time: 10s synfig(20831) [13:17:41] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 63 of 72 (87%). Remaining time: 9s  synfig(20831) [13:17:42] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 64 of 72 (88%). Remaining time: 8s synfig(20831) [13:17:43] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 65 of 72 (90%). Remaining time: 7s synfig(20831) [13:17:44] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 66 of 72 (91%). Remaining time: 6s synfig(20831) [13:17:45] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 67 of 72 (93%). Remaining time: 5s synfig(20831) [13:17:46] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 68 of 72 (94%). Remaining time: 4s synfig(20831) [13:17:47] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 69 of 72 (95%). Remaining time: 3s synfig(20831) [13:17:48] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 70 of 72 (97%). Remaining time: 2s synfig(20831) [13:17:49] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: Frame 71 of 72 (98%). Remaining time: 1s synfig(20831) [13:17:50] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+sam_reach_smooth.sif ==> out/frames_smooth/f.png: DONE                                     
+synfig(20831) [13:17:52] info: Render split to 1 block 781 pixels tall, and a final block 299 pixels tall
+corrupted size vs. prev_size in fastbins
