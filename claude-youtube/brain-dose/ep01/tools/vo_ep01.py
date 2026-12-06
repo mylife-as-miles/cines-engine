@@ -57,7 +57,7 @@ BEAT = {'Q1': 0.85, 'Q2': 0.85, 'Q3': 0.95, 'M3': 0.65}   # the silence between 
 #  a little longer before 'Absolutely not.')
 LAND = {'W1': 18.0}    # "And this is Sam's wardrobe." on the fold at 00:18 (if P1 leaves room for the click)
 MIN_P1_P2 = 1.40       # at least this much between P1's last word and P2's first: the click at ~00:17, then the fold
-PICKS = {'Q2': 2, 'M2': 2}    # overrides of the scored pick, with the reasons below
+PICKS = {'Q2': 2, 'M2': 2, 'W3': 2}    # overrides of the scored pick, with the reasons below
 PICK_WHY = {
     'M2': 're-voiced without "unhurried" (the first three took 10.9-11.9 s); the quickest (2.18 w/s), word-perfect, "twelve-dollar" clean',
     'Q1': 'the question rises (+5.8 st) and the answer is flat; t2 runs them together ("birthday, too casual")',
@@ -66,6 +66,7 @@ PICK_WHY = {
     'M3': 'both sentences fall; strongest earshot match',
     'W1': 'falls at the end (t2 lifts +7.6 st)',
     'W4': 'no lift at the end (-0.8 st; t2 lifts +3.8 st); strongest earshot match',
+    'W3': 'the only fluent take: t1 breathes after "for a", t3 after "Sam is"; falls at the end (-0.6 st)',
     'W2': 'pitch at the voice median (t3 sits at 112 Hz); strongest earshot match',
 }
 FADE = 0.005

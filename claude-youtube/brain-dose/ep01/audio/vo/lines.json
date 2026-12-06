@@ -1,7 +1,7 @@
 {
  "file": "audio/vo/vo.wav",
  "sr": 48000,
- "duration": 50.486,
+ "duration": 49.546,
  "voice": "voice_6hu17124neiz",
  "model": "gemini-3.8-flash-tts",
  "head_s": 1.0,
@@ -23,21 +23,21 @@
   ],
   "P2": [
    18.759,
-   48.457
+   47.516
   ],
-  "duration": 50.486,
+  "duration": 49.546,
   "beats": {
    "Q1": [
-    35.798,
-    36.638
+    34.858,
+    35.698
    ],
    "Q2": [
-    38.748,
-    39.598
+    37.807,
+    38.657
    ],
    "Q3": [
-    43.277,
-    44.227
+    42.337,
+    43.287
    ]
   }
  },
@@ -166,26 +166,26 @@
    "text": "Sam is saving these shoes for a special occasion.",
    "style": "dry, a small smile",
    "t0": 29.919,
-   "t1": 34.268,
-   "speech_t0": 30.129,
-   "speech_t1": 33.999,
-   "take": "audio/vo/takes/W3_t3.wav",
+   "t1": 33.328,
+   "speech_t0": 29.929,
+   "speech_t1": 33.139,
+   "take": "audio/vo/takes/W3_t2.wav",
    "alternates": [
     "audio/vo/takes/W3_t1.wav",
-    "audio/vo/takes/W3_t2.wav"
+    "audio/vo/takes/W3_t3.wav"
    ],
-   "why": "best score in check.json",
-   "gain_db": 1.43
+   "why": "the only fluent take: t1 breathes after \"for a\", t3 after \"Sam is\"; falls at the end (-0.6 st)",
+   "gain_db": 0.51
   },
   {
    "id": "Q1",
    "para": "P2",
    "text": "A friend's birthday? Too casual.",
    "style": "deadpan: a light question, a beat, then a flat answer",
-   "t0": 34.818,
-   "t1": 37.468,
-   "speech_t0": 34.838,
-   "speech_t1": 37.318,
+   "t0": 33.878,
+   "t1": 36.527,
+   "speech_t0": 33.898,
+   "speech_t1": 36.378,
    "take": "audio/vo/takes/Q1_t3.wav",
    "alternates": [
     "audio/vo/takes/Q1_t1.wav",
@@ -204,8 +204,8 @@
     "was_s": 0.4,
     "now_s": 0.85,
     "changed_s": 0.45,
-    "question_t1": 35.798,
-    "answer_t0": 36.638
+    "question_t1": 34.858,
+    "answer_t0": 35.698
    }
   },
   {
@@ -213,10 +213,10 @@
    "para": "P2",
    "text": "Dinner on Friday? Maybe somewhere nicer.",
    "style": "deadpan: a light question, a beat, then a flat answer",
-   "t0": 37.968,
-   "t1": 41.307,
-   "speech_t0": 38.028,
-   "speech_t1": 41.148,
+   "t0": 37.027,
+   "t1": 40.367,
+   "speech_t0": 37.087,
+   "speech_t1": 40.207,
    "take": "audio/vo/takes/Q2_t2.wav",
    "alternates": [
     "audio/vo/takes/Q2_t1.wav",
@@ -235,8 +235,8 @@
     "was_s": 0.37,
     "now_s": 0.85,
     "changed_s": 0.48,
-    "question_t1": 38.748,
-    "answer_t0": 39.598
+    "question_t1": 37.807,
+    "answer_t0": 38.657
    }
   },
   {
@@ -244,10 +244,10 @@
    "para": "P2",
    "text": "An ordinary Tuesday? Absolutely not.",
    "style": "deadpan: a light question, a beat, then a flat answer",
-   "t0": 41.807,
-   "t1": 45.497,
-   "speech_t0": 41.847,
-   "speech_t1": 45.037,
+   "t0": 40.867,
+   "t1": 44.556,
+   "speech_t0": 40.907,
+   "speech_t1": 44.097,
    "take": "audio/vo/takes/Q3_t1.wav",
    "alternates": [
     "audio/vo/takes/Q3_t2.wav",
@@ -271,8 +271,8 @@
     "was_s": 0.6,
     "now_s": 0.95,
     "changed_s": 0.35,
-    "question_t1": 43.277,
-    "answer_t0": 44.227
+    "question_t1": 42.337,
+    "answer_t0": 43.287
    }
   },
   {
@@ -280,10 +280,10 @@
    "para": "P2",
    "text": "Apparently, the shoes have been promoted.",
    "style": "dry, a small smile, no lift at the end",
-   "t0": 46.247,
-   "t1": 48.886,
-   "speech_t0": 46.287,
-   "speech_t1": 48.457,
+   "t0": 45.306,
+   "t1": 47.946,
+   "speech_t0": 45.346,
+   "speech_t1": 47.516,
    "take": "audio/vo/takes/W4_t1.wav",
    "alternates": [
     "audio/vo/takes/W4_t2.wav",

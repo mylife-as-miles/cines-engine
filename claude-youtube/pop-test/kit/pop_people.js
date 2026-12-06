@@ -846,8 +846,11 @@
       X(STAND, { turn: .6, lean: 16, root: [.08, -.94], head: { tilt: 16, dx: .06 }, expr: 'longing', lB: lg(-.34, 0, 18), lF: lg(.32, 0, -6), aF: am(.84, .30, 'open', -1, -10), aB: am(-.30, .70, 'relax', 1, 30), fr: 4 }),
       X(STAND, { turn: .6, lean: 21, root: [.12, -.95], head: { tilt: 18, dx: .06 }, expr: 'longing', lB: lg(-.40, -.04, 40), lF: lg(.34, 0, -6), aF: am(.98, .22, 'point', -1, -6), aB: am(-.36, .62, 'open', 1, 40), fr: 8 })] },
     retreat: { loop: false, hold: 2, hero: 1, keys: [
-      X(STAND, { turn: .5, lean: -10, root: [-.04, -.95], expr: 'guilty', head: { tilt: 6, dx: -.04 }, lB: lg(-.34, 0, -6), lF: lg(.10, -.04, 20), aF: am(.14, .30, 'fist', 1, 160), aB: am(-.20, .80, 'open', 1, 40), smear: [{ limb: 'aF', from: [.98, .22] }], fr: 1 }),
-      X(STAND, { turn: .4, lean: -6, root: [-.10, -.95], shrug: .5, expr: 'guilty', head: { tilt: 12, dx: -.02 }, lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4), aF: am(.16, .34, 'relax', 1, 150), aB: am(.12, .40, 'relax', 1, 140), fr: 4 }),
+      // pure recoil (fixed in rig v2): the smear carries the arm back along its arc to the hip; nothing comes up to the chin
+      X(STAND, { turn: .5, skew: -8, lean: -8, root: [-.02, -.95], expr: 'guilty', head: { tilt: 6, dx: -.04 }, lB: lg(-.34, 0, -6), lF: lg(.16, -.03, 12),
+        aF: am(.26, .86, 'open', -1, 6, 'front', { splay: 1.25 }), aB: am(-.26, .82, 'relax', 1, 26, 'back'), smear: [{ limb: 'aF', from: [.98, .22], via: [.76, .66], type: 'multi', n: 2 }], fr: 1 }),
+      X(STAND, { turn: .4, lean: -9, bend: -6, root: [-.08, -.95], shrug: .12, expr: 'guilty', head: { tilt: 12, dx: -.05 }, lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4),
+        aF: am(.0, .93, 'fist', 1, 10, 'front', { up: -.08 }), aB: am(-.16, .90, 'relax', -1, 8, 'back'), fr: 4 }),
       X(STAND, { turn: .35, lean: -3, root: [-.10, -.955], shrug: .3, expr: 'guilty', head: { tilt: 16, dx: -.04 }, lB: lg(-.38, 0, -4), lF: lg(-.04, 0, 4), aF: am(.06, .62, 'pocket', 1), aB: am(-.10, .93, 'relax', -1, 4), fr: 8 })] },
     shoe_on: { loop: true, hold: 4, keys: [
       { turn: .7, root: [-.02, -.955], lean: 34, arch: .1, head: { tilt: 22 }, expr: 'meh', lF: lg(-.02, 0, 0), lB: lg(.16, -.30, -8, 1, { k: [.30, -.56] }),
@@ -929,7 +932,7 @@
 
   // ------------------------------------------------------------------ rig v2: the pilot's performances (00:00-00:45)
   // Keys may use the v2 fields: tst (torso stretch), bend (spine curve, deg), skew (shear, deg), aX.lead / aX.up
-  // (a shoulder that leads / rises alone), aX.st (arm stretch), aX.hk / aX.splay / aX.fl (hand size, finger splay,
+  // (a shoulder that leads / rises alone), aX.st (arm stretch), aX.hk / aX.splay / aX.fing (hand size, finger splay,
   // finger length), smear {type: 'multi' | 'stretch' | 'brush'}. `ones: n` puts a drawing on 1s (n frames at 24 fps);
   // `settle: 1` marks the hold. follow: true turns on the cloth follow-through (hem, tails, sleeves, flaps, kepi).
   const V2 = {};
@@ -946,13 +949,13 @@
     X(SAM0, { turn: .5, root: [.05, -.955], lean: 8, bend: 4, tst: 1.03, head: { tilt: 14, dx: .05 }, lB: lg(-.32, 0, 10), lF: lg(.26, 0, -2),
       aF: am(.56, .44, 'open', -1, -12, 'front', { lead: .3, up: .15 }), aB: am(-.20, .84, 'relax', 1, 20), fr: 2 }),     // the shoulder goes first
     X(SAM0, X(RCH, { root: [.10, -.96], lean: 15, bend: 9, tst: 1.09, head: { tilt: 18, dx: .07 }, lB: lg(-.40, -.03, 30), lF: lg(.32, 0, -6),
-      aF: am(.90, .20, 'open', -1, -8, 'front', { lead: .55, up: .3, st: .14, hk: 1.15, splay: 1.35, fl: 1.12 }), fr: 2 })),
+      aF: am(.90, .20, 'open', -1, -8, 'front', { lead: .55, up: .3, st: .14, hk: 1.15, splay: 1.35, fing: 1.12 }), fr: 2 })),
     X(SAM0, X(RCH, { root: [.13, -.97], lean: 19, bend: 13, tst: 1.14, head: { tilt: 20, dx: .08 }, lB: lg(-.46, -.07, 50), lF: lg(.34, 0, -6),
-      aF: am(1.0, .14, 'open', -1, -6, 'front', { lead: .7, up: .4, st: .22, hk: 1.3, splay: 1.7, fl: 1.25 }), aB: am(-.46, .54, 'open', 1, 52, 'back'), fr: 1 })),   // extreme
+      aF: am(1.0, .14, 'open', -1, -6, 'front', { lead: .7, up: .4, st: .22, hk: 1.3, splay: 1.7, fing: 1.25 }), aB: am(-.46, .54, 'open', 1, 52, 'back'), fr: 1 })),   // extreme
     X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 19, dx: .08 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
-      aF: am(.97, .16, 'open', -1, -6, 'front', { lead: .62, up: .35, st: .18, hk: 1.25, splay: 1.5, fl: 1.2 }), fr: 6, settle: 1 })),   // a hand short: hold
+      aF: am(.97, .16, 'open', -1, -6, 'front', { lead: .62, up: .35, st: .18, hk: 1.25, splay: 1.5, fing: 1.2 }), fr: 6, settle: 1 })),   // a hand short: hold
     X(SAM0, X(RCH, { root: [.12, -.965], lean: 17, bend: 11, tst: 1.11, head: { tilt: 20, dx: .08 }, lB: lg(-.44, -.06, 46), lF: lg(.34, 0, -6),
-      aF: am(.96, .17, 'palm', -1, -2, 'front', { lead: .6, up: .33, st: .17, hk: 1.22, splay: 1.25, fl: 1.12 }), fr: 6, settle: 1 }))] };   // the fingers hover
+      aF: am(.96, .17, 'palm', -1, -2, 'front', { lead: .6, up: .33, st: .17, hk: 1.22, splay: 1.25, fing: 1.12 }), fr: 6, settle: 1 }))] };   // the fingers hover
   // the snap retreat, on 1s: two smear drawings (multiples, then a brush trail) carry the arm back along its arc to the
   // hip; the body recoils past rest, overshoots forward, settles guilty. Pure recoil: nothing comes up to the chin.
   V2.retreat_v2 = { loop: false, follow: true, after: 'reach_v2', hero: 2, keys: [
@@ -1004,7 +1007,7 @@
     X(GD, { hatTilt: 3, expr: 'fussy', head: { tilt: -12 }, aF: HATU(4, .38), fr: 2 }),                            // it rocks back
     X(GD, { hatTilt: -2, expr: 'fussy', head: { tilt: -5 }, tst: 1.02, aF: HATU(0, .48), ones: 2 }),                // tug 2
     X(GD, { hatTilt: 0, expr: 'proud', head: { tilt: -17 }, aF: am(-.04, .70, 'fist', 1, 10, 'back'), fr: 2 }),   // lets go: the kepi lags
-    X(GD, { hatTilt: 0, expr: 'proud', bend: -4, head: { tilt: -20 }, fr: 8, settle: 1 })] };
+    X(GD, { hatTilt: 0, expr: 'proud', bend: -3, head: { tilt: -15 }, fr: 8, settle: 1 })] };
   V2.heel_clicks_v2 = { loop: false, follow: true, hero: 2, keys: [
     X(GD, { expr: 'deadpan', fr: 2 }),
     X(GD, { root: [0, -.92], tst: .93, expr: 'proud', ones: 2 }),                                                  // dip
@@ -1033,8 +1036,8 @@
   V2.promoted_v2 = { loop: false, follow: true, hero: 3, keys: [
     X(GD, { expr: 'deadpan', fr: 2 }),
     X(GD, { root: [0, -.90], tst: .9, bend: 4, head: { tilt: -6 }, expr: 'proud', ones: 2 }),
-    X(GD, { root: [0, -.99], air: .10, tst: 1.12, bend: -7, head: { tilt: -20 }, lB: lg(0, -.10, -26, 1), lF: lg(.02, -.10, 26, 1), expr: 'proud', ones: 2 }),
-    X(GD, { root: [0, -.99], air: .16, tst: 1.08, bend: -8, head: { tilt: -20 }, lB: lg(.01, -.16, -32, 1), lF: lg(.02, -.16, 32, 1), expr: 'proud', ones: 2 }),
+    X(GD, { root: [0, -.99], air: .10, tst: 1.12, bend: -6, head: { tilt: -15 }, lB: lg(0, -.10, -26, 1), lF: lg(.02, -.10, 26, 1), expr: 'proud', ones: 2 }),
+    X(GD, { root: [0, -.99], air: .16, tst: 1.08, bend: -6, head: { tilt: -14 }, lB: lg(.01, -.16, -32, 1), lF: lg(.02, -.16, 32, 1), expr: 'proud', ones: 2 }),
     X(GD, { root: [0, -.92], sq: [1.08, .92], tst: .92, bend: -2, head: { tilt: -12 }, expr: 'proud', ones: 2 }),
     X(GD, { tst: 1.05, bend: -6, head: { tilt: -20 }, expr: 'proud', fr: 1 }),
     X(GD, { bend: -5, head: { tilt: -19 }, expr: 'proud', fr: 10, settle: 1 })] };
@@ -1129,7 +1132,9 @@
     const LB = leg(p.lB, hipB), LF = leg(p.lF || { f: [.1, 0] }, hipF), LG = { B: LB, F: LF };
     const out = { L, A, T, turn, lean, up, fw, root, chest, spine, sn, shB, shF, hipB, hipF, neckBase, headBase, headAng, hp,
       lB: LB, lF: LF, aB: arm(p.aB, shB, 'B'), aF: arm(p.aF, shF, 'F'), p, env };
-    if (shB !== shB0 || shF !== shF0) out.sh0 = { B: shB0, F: shF0 };   // v2: where the shoulders sit before lead/up
+    // v2: where the shoulders sat before lead/up; a shoulder that only drops sinks into the torso and needs no mass
+    const massFrom = (s0, s1, q) => (q && (q.lead || q.up > 0)) ? s0 : s1;
+    if (shB !== shB0 || shF !== shF0) out.sh0 = { B: massFrom(shB0, shB, p.aB), F: massFrom(shF0, shF, p.aF) };
     return out;
   }
 
@@ -2572,7 +2577,7 @@
       const held = o_hold[side];
       if (held) { P.set('prop', back, fa); P.extra['prop' + side] = drawHeld(P, g, ch, held, wr, ang, H, q, side); P.set('hand' + side, back, fa); }
       const hs = held ? (q.hs || 'grip') : fork ? 'grip' : (holding && side === 'B' && ['tote', 'board', 'cup'].includes(holding) ? 'grip' : (holding === 'phone' && side === 'B' ? 'phone' : shape));
-      drawHand(P, g, ch.gloves || ch.skin, H, wr, ang, hs, q.splay || q.fl ? { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt, splay: q.splay, fl: q.fl } : { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
+      drawHand(P, g, ch.gloves || ch.skin, H, wr, ang, hs, q.splay || q.fing ? { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt, splay: q.splay, fl: q.fing } : { flip: q.flip != null ? q.flip : side === 'F', tt: q.tt });
       tipInfo = add(wr, mul(end.t, H * .6));
     };
     P.set(part, back, fa);
