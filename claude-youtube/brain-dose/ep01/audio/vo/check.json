@@ -8052,11 +8052,11 @@
      "rank_z": 5.13,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.8)",
-     "pre_score": 0.134,
+     "pre_score": -0.571,
      "heard": "A notebook for the ideas Sam was going to write down, a ticket for the trip he was going to take, a conversation he was going to have when things were less complicated.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 0.134
+     "pick_score": -0.571
     },
     {
      "file": "audio/vo/takes/P16_2_t2.wav",
@@ -8077,11 +8077,11 @@
      "rank_z": 4.15,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.0)",
-     "pre_score": -4.539,
+     "pre_score": -4.704,
      "heard": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.539
+     "pick_score": -4.704
     },
     {
      "file": "audio/vo/takes/P16_2_t3.wav",
@@ -8178,10 +8178,68 @@
      "word_errors": 0,
      "ops": [],
      "pick_score": -0.286
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t7.wav",
+     "speech_s": 15.05,
+     "lead_s": 0.0,
+     "trail_s": 0.56,
+     "wps": 2.19,
+     "f0_median": 82.9,
+     "f0_p90_p10": 1.58,
+     "peak": 0.903,
+     "rate_wps": 3.0,
+     "timbre_dist": 2.21,
+     "flags": [],
+     "style": "calm, observational, listing them evenly, at a slow, deliberate pace",
+     "rank_z": 5.46,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 3.442
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t8.wav",
+     "speech_s": 16.68,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 1.98,
+     "f0_median": 85.3,
+     "f0_p90_p10": 1.44,
+     "peak": 0.852,
+     "rate_wps": 3.05,
+     "timbre_dist": 1.93,
+     "flags": [],
+     "style": "calm, observational, listing them evenly, at a slow, deliberate pace",
+     "rank_z": 4.78,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": 2.888
+    },
+    {
+     "file": "audio/vo/takes/P16_2_t9.wav",
+     "speech_s": 16.34,
+     "lead_s": 0.0,
+     "trail_s": 0.47,
+     "wps": 2.02,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.31,
+     "peak": 0.816,
+     "rate_wps": 2.93,
+     "timbre_dist": 1.71,
+     "flags": [],
+     "style": "calm, observational, listing them evenly, at a slow, deliberate pace",
+     "rank_z": 5.51,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.0)",
+     "pre_score": 4.194,
+     "heard": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.194
     }
    ],
-   "pick": 5,
-   "retake": true
+   "pick": 9,
+   "retake": false
   },
   "P16_3": {
    "text": "Some exhibits don't even have objects in them. Just little signs explaining what was supposed to happen.",
@@ -8285,7 +8343,7 @@
      "rank_z": 4.29,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.1)",
-     "pre_score": -0.879
+     "pre_score": -1.149
     },
     {
      "file": "audio/vo/takes/P16_3_t6.wav",
@@ -8353,7 +8411,7 @@
      "rank_z": 5.3,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.4)",
-     "pre_score": 0.304
+     "pre_score": -0.056
     },
     {
      "file": "audio/vo/takes/P17_1_t3.wav",
@@ -8409,7 +8467,7 @@
      "rank_z": 4.97,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.4)",
-     "pre_score": -0.237
+     "pre_score": -1.047
     },
     {
      "file": "audio/vo/takes/P17_1_t6.wav",
@@ -8651,7 +8709,7 @@
      "rank_z": 3.53,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.5)",
-     "pre_score": -2.296
+     "pre_score": -2.311
     },
     {
      "file": "audio/vo/takes/P17_3_t6.wav",
@@ -8912,7 +8970,7 @@
      "rank_z": 4.57,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": -4.328
+     "pre_score": -4.418
     },
     {
      "file": "audio/vo/takes/P18_2_t6.wav",

@@ -350,7 +350,7 @@ SLOW, LOW = 'at a slow, deliberate pace', 'low and even'
 QUIET_Q = 'gentle, a quiet question to the listener'
 RESTYLE = {'P3_2': f'gentle, inviting, {SLOW}', 'P3_5': f'{QUIET_Q}, {LOW}, {PACE_CUE}', 'P4_4': f'{QUIET_Q}, {LOW}, {SLOW}',
            'P9_1': f'{QUIET_Q}, {LOW}, {SLOW}', 'P10_2': f'clear, matter-of-fact, {LOW}, {PACE_CUE}',
-           'P13_2': f'calm, matter-of-fact, {LOW}, {PACE_CUE}',
+           'P13_2': f'calm, matter-of-fact, {LOW}, {PACE_CUE}', 'P6_2': f'calm, matter-of-fact, {LOW}, {PACE_CUE}',
            # the museum's return, read as calmly as its opening (M1 was the pilot's slowest line)
            'P16_1': f'calm, observational, {SLOW}', 'P16_2': f'calm, observational, listing them evenly, {SLOW}'}
 RETAKES2 = (7, 8, 9)
@@ -561,6 +561,7 @@ def measure(t, nwords, R):
     if 'timbre_dist' not in t: t['timbre_dist'] = round(float(np.sqrt(np.mean((timbre(p) - np.array(R['timbre_db'])) ** 2))), 2)
     flags = []
     if t.get('f0_median') and abs(t['f0_median'] - R['f0_median']) > 10: flags.append(f"pitch {t['f0_median']} Hz")
+    if not t.get('f0_median'): flags.append('no pitch reading (pyin finds no voicing: creak or breath?)')
     if abs(t['rate_wps'] / R['rate_wps'] - 1) > 0.12: flags.append(f"pace {t['rate_wps']} w/s")
     if t['timbre_dist'] > R['timbre_dist_max'] + 1.0: flags.append(f"timbre {t['timbre_dist']} dB off")
     if t['peak'] >= 0.999: flags.append('clipped')

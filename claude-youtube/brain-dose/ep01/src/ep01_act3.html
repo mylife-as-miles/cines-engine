@@ -62,7 +62,9 @@ T.actual = q12(w0(10, 'Actual'));
 // §11 04:06
 T.flip = EP.even(Math.round(((w1(10, 'striking') + w0(11, 'They')) / 2) * 24)) / 24;   // the chart page flips up (6 drawings)
 T.flipEnd = T.flip + 6 / 12;
-T.cafeBlock = q12(w0(11, 'pleasure'));              // the café appointment on a Saturday
+T.cafeBlock = q12(w0(11, 'procrastination'));       // the café appointment pops onto the first Saturday
+T.joy = q12(w0(11, 'enjoyable'));                   // two more nice things on Sundays
+T.pleasure = q12(w0(11, 'pleasure'));               // the café block gives a little happy hop
 T.work = q12(w0(11, 'work'));                       // work blocks
 T.busy = q12(w0(11, 'busy'));                       // more: the month fills
 T.later = q12(w0(11, 'later'));                     // the café block shudders
@@ -133,12 +135,14 @@ function shot3C(t, g) {
 // ------------------------------------------------------------------ 3D: the month (wordless); 3E: the Saturday floor
 const CAL = { x: 360, y: 170, w: 1200, h: 800, first: 0, days: 30 };   // Monday first: Saturdays are column 5 (days 6, 13, 20, 27)
 const SATS = [6, 13, 20, 27];
-const WORK = [1, 2, 3, 4, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 29, 30];
-const BUSY = [7, 14, 21, 28, 5, 13, 20];
+const WORK = [1, 2, 3, 4, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 29, 30];   // Mon-Fri (Monday first)
+const JOY = [[7, 'plum'], [21, 'moss']];                 // nice things on Sundays (never a Saturday: those are the café's)
+const BUSY = [5, 14, 28, 1, 9, 17, 25];                 // then the busy overflow, Sundays included
 function monthBlocks(t) {
   const b = [];
+  JOY.forEach(([d, c], i) => b.push({ day: d, colour: BT[c], h: 0.5, t: T.joy + i * 2 / 12 }));
   WORK.forEach((d, i) => b.push({ day: d, colour: BT.slate, h: 0.36 + (i % 3) * 0.12, t: T.work + (i % 6) / 12 }));
-  BUSY.forEach((d, i) => b.push({ day: d, colour: i % 2 ? BT.forest : BT.moss, h: 0.3, t: T.busy + i / 12 }));
+  BUSY.forEach((d, i) => b.push({ day: d, colour: BT.forest, h: [0.3, 0.84, 0.84, 0.86, 0.9, 0.88, 0.92][i], t: T.busy + i / 12 }));
   return b;
 }
 const SAT_COL = 5;
@@ -163,8 +167,9 @@ function shot3D(t, g) {
   const R = monthAt(g, t);
   if (t >= T.cafeBlock) {   // the café appointment pops onto the first Saturday; shudders on "later"
     const c = R.cell(cafeBlockCell(t)), pop = [1.25, 0.92, 1][Math.min(2, dk(t, T.cafeBlock))], sh = t >= T.later && dk(t, T.later) < 6 ? (dk(t, T.later) % 2 ? 5 : -5) : 0;
+    const hop = t >= T.pleasure && dk(t, T.pleasure) < 4 ? [10, 22, 10, 0][dk(t, T.pleasure)] : 0;
     const w = (R.cw - 16) * pop, h = R.chh * 0.62 * pop;
-    appointment(g, c.cx + R.cw / 2 - w / 2 + sh, c.cy + R.chh - h - 8, w, h, t, {});
+    appointment(g, c.cx + R.cw / 2 - w / 2 + sh, c.cy + R.chh - h - 8 - hop, w, h, t, { voucher: 0 });
   }
   const u = clamp((fl12(t) - T.flip) / (T.flipEnd - T.flip), 0, 1);
   if (u < 1) {   // the bars page, hinged at the top: squashes up (cos) with a shade, then gone
@@ -285,7 +290,9 @@ function buildCues() {
   C.cue('bell.2', T.ding2, 'foley', 'café bell: 6% lands');
   C.cue('bars.caveat', T.bars + C10.caveat, 'sync', 'Small study, not a universal rate');
   C.cue('page.flip', T.flip, 'foley', 'the chart page flips up like a calendar page (6 drawings)');
-  C.cue('cal.cafe', T.cafeBlock, 'foley', '"pleasure": the café appointment pops onto a Saturday');
+  C.cue('cal.cafe', T.cafeBlock, 'foley', '"procrastination": the café appointment (and its voucher) pops onto a Saturday');
+  C.cue('cal.joy', T.joy, 'foley', '"enjoyable experiences": two nice things pop onto Sundays');
+  C.cue('cal.pleasure', T.pleasure, 'foley', '"pleasure": the café block gives a little hop');
   C.cue('cal.work', T.work, 'foley', '"work": work blocks tick in');
   C.cue('cal.busy', T.busy, 'foley', '"busy": the month fills');
   C.cue('cal.later', T.later, 'foley', '"later": the café block shudders');

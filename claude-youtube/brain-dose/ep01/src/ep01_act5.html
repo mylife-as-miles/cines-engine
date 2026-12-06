@@ -306,21 +306,31 @@ function shotG2(t, g) {
 // G3: the laces (a close on his feet at the bench)
 function shotG3(t, g) { const f = POPW.frameOn(SEAT.x + 170, 885, 3.0); wardrobeMaster(g, t, { x: f.x, y: f.y, scale: 3.0 }); }
 
-// ------------------------------------------------------------------ F1: the street (World's street is coming: a stand-in pavement until then)
-const F1 = { scale: S * 2.2, footY: 540, x: 560 };   // x: the caught toe lands where F2's cushion keeps the guard in frame
+// ------------------------------------------------------------------ F1: the street: World's pavement (§19), low on the walking line
+// Sam strolls in place (screen x F1.x), the pavement scrolls under him at his stride; the front toe meets the lifted slab
+// (the lip, World's anchors.lip: the raised edge on the walking line) on B.toe: the first scuff, a two-drawing hitch.
+const F1 = { scale: S * 2.2, footY: 540, x: 560, z: 2.2 };   // x: the caught toe lands where F2's cushion keeps the guard in frame
+const F1CAM = { x: 0, y: F1.footY - 930 * F1.z, scale: F1.z };   // the walking line (y 930) on screen y 540
+const F1ST = POPP.stride('sam', 'stroll', S);                     // place px per drawing
+const F1LIP = 2400;
+let F1OFF = null;
+function f1Scroll(d) {
+  if (F1OFF == null) {   // the scroll that puts the lip's raised edge under the front toe on B.toe
+    const dt = dr(B.toe, B.s19), c = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d');
+    const lip0 = POPW.pavement(c, Object.assign({ scroll: 0, lip: F1LIP }, F1CAM)).anchors.lip;
+    const toe = P(EP.probe('sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: dt % 8, shoes: 'yellow', follow: false }).toeF);
+    F1OFF = (lip0.x - toe.x) / F1.z - dt * F1ST;
+  }
+  return d * F1ST + F1OFF;
+}
 function shotF1(t, g) {
-  const d = dr(t, B.s19), st = POPP.stride('sam', 'stroll', F1.scale), scroll = d * st;
-  fill(g, BT.slate);
-  // stand-in pavement: kerb line, flags scrolling left, a paving lip where the toe catches
-  g.fillStyle = BT.cream; g.fillRect(0, F1.footY, 1920, 1080 - F1.footY);
-  g.strokeStyle = INK; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(0, F1.footY); g.lineTo(1920, F1.footY); g.stroke();
-  for (let x = -((scroll % 420) + 420); x < 2200; x += 420) { g.beginPath(); g.moveTo(x, F1.footY); g.lineTo(x - 160, 1080); g.stroke(); }
-  EP.standin(g, 'street (World ask 9)', 1700, 40, 180, 90);
+  const d = dr(t, B.s19);
+  POPW.pavement(g, Object.assign({ scroll: f1Scroll(d), lip: F1LIP, lw: 2.75 * F1.z }, F1CAM));
   const caught = t >= B.toe, hitch = caught && t < B.toe + 2 / 12;
   POPP.figure(g, 'sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: caught ? 'scuffed' : 'yellow',
     scuff: caught ? 1 + (d % 2) : 0, follow: false, mod: hitch ? { lF: { a: -14 } } : undefined });
 }
+const F2FIX0 = 2 / 24;   // the hat fix (1.58 s) and the look (2 drawings) finish inside the first 2 s; the last 3 s hold
 // F2: the empty velvet pedestal (07:27): POPW.museum {shoes: false, shoeGlass: 0}; the guard fixes his hat from 5 deg, looks at the vacancy, holds
 let F2C = null;
 function f2Cam() {   // the empty cushion where the scuffed toe was on F1's last frame (zoom 1.3: the guard in frame)
@@ -332,11 +342,12 @@ function f2Cam() {   // the empty cushion where the scuffed toe was on F1's last
 }
 function shotF2(t, g) {
   const cam = f2Cam(), M = POPW.museum(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: 2.75 * cam.scale, shoes: false, shoeGlass: 0, t: fl12(t) });
-  const ga = M.anchors.guard, u = t - B.ped, fix0 = 0.33, fixLen = EP.poseLen('hat_fix_v2') / 24;
+  const ga = M.anchors.guard, u = t - B.ped, fix0 = F2FIX0, fixLen = EP.poseLen('hat_fix_v2') / 24;
   let o;
   if (u < fix0) o = { pose: 'guard_stand', drawing: 0, hatTilt: 5 };
   else if (u < fix0 + fixLen) o = { pose: 'hat_fix_v2', t: u - fix0 };
-  else o = { pose: 'guard_stand', drawing: 0, hatTilt: 0, mod: { head: { tilt: -4 }, expr: 'wistful' } };   // looks at the vacancy, holds
+  else if (u < fix0 + fixLen + 2 / 12) o = { pose: 'guard_stand', drawing: 0, hatTilt: 0, mod: { head: { tilt: -1 }, expr: 'deadpan' } };   // the head turns
+  else o = { pose: 'guard_stand', drawing: 0, hatTilt: 0, mod: { head: { tilt: -4 }, expr: 'wistful' } };   // looks at the vacancy: done by 2 s, then held
   POPP.figure(g, 'guard', Object.assign({ x: ga.x, y: ga.y, scale: S * ga.scale, facing: -1, follow: false }, o));
   M.front();
 }
@@ -357,7 +368,7 @@ function buildCues() {
   for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
   C.window1s('gallery track (camera on 1s, as the 00:00 track)', A.t0, B.pull);
   C.window1s('lid snap (box snap on 1s)', B.fall, B.cutG);
-  C.onesOf('hat_fix_v2', B.ped + 0.33, 'guard hat fix');
+  C.onesOf('hat_fix_v2', B.ped + F2FIX0, 'guard hat fix');
   C.cue('track', A.t0, 'camera', 'the opening gallery track repeats (same speed)');
   C.cue('pull', B.pull, 'music', 'the pull out reveals the enormous echoing hall: music grows sparse, room reverb opens up');
   C.cue('ex.notebook', SH.E3.t0, 'sync', 'a blank notebook');
@@ -390,7 +401,7 @@ function buildCues() {
   C.cue('street', B.s19, 'foley', 'street ambience; footsteps in the yellow shoes (no voice-over)');
   C.cue('scuff', B.toe, 'foley', 'the toe catches the paving lip: a tiny scuff');
   C.cue('pedestal', B.ped, 'cut', 'match cut from the scuffed toe to the empty velvet pedestal: the museum hush');
-  C.cue('hatfix', B.ped + 0.33, 'foley', 'the guard adjusts his hat (cloth, a click of the peak)');
+  C.cue('hatfix', B.ped + F2FIX0, 'foley', 'the guard adjusts his hat (cloth, a click of the peak)');
   C.cue('vacancy.hold', B.ped + 2, 'sync', 'hold the empty pedestal (3 s)');
   C.cue('wordmark', B.mark, 'music', 'the wordmark cuts in; one soft closing note');
   return C.export();

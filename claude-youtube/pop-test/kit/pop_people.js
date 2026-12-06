@@ -1556,6 +1556,11 @@
       const reach = env['reach' + side];
       let wr;
       if (reach) wr = fk ? sub(reach, mul(fdir, H * FORK.tip)) : reach.slice();
+      else if (q.at === 'aim') {   // Ep01 §7+: opts.aimF / aimB (canvas) + ao (hand sizes), else h; never past the arm's reach
+        const am0 = env['aim' + side], ao = q.ao || [0, 0];
+        if (am0) { wr = add(am0, [ao[0] * H, ao[1] * H]); const v = sub(wr, sh), dv = len(v); if (dv > A * .995) wr = add(sh, mul(v, A * .995 / dv)); }
+        else { const h = q.h || [0, .95]; wr = add(sh, [h[0] * A, h[1] * A]); }
+      }
       else if (q.at === 'mouth') wr = fk ? sub(hp(.32, -.18), mul(fdir, H * FORK.tip * .96)) : add(hp(.34, -.10), [H * .1, H * .5]);
       else if (q.at === 'chin') { const ao = q.ao || [-.05, .6]; wr = add(hp(.16, .04), [ao[0] * H, ao[1] * H]); }
       else if (q.at === 'hat') { const ao = q.ao || [.05, .25]; wr = add(hp(.62, -.74), rot([ao[0] * H, ao[1] * H], headAng)); }   // fingers on the brim
@@ -2497,7 +2502,12 @@
     if (p.sq) { const py = p.seat ? -env.seatH : 0; g.translate(0, py); g.scale(p.sq[0], p.sq[1]); g.translate(0, -py); }
     // v2 skew (deg): the whole drawing shears about the feet, top toward + (facing) or - (a smear or a recoil)
     if (p.skew) { const py = p.seat ? -env.seatH : 0; g.translate(0, py); g.transform(1, 0, -Math.tan(p.skew * D2R), 1, 0, 0); g.translate(0, -py); }
-    const lw = (o.lw || 2.6 * Math.pow(scale, .6)) / scale;
+    if (o.aimF || o.aimB) {   // Ep01 §7+: aim points through this drawing's own air / sq / skew, so an aimed hand lands exactly
+      const Mi = M0.inverse().multiply(g.getTransform()).inverse(), loc = c => { const r = Mi.transformPoint(c.x != null ? new DOMPoint(c.x, c.y) : new DOMPoint(c[0], c[1])); return [r.x, r.y]; };
+      if (o.aimF) env.aimF = loc(o.aimF);
+      if (o.aimB) env.aimB = loc(o.aimB);
+    }
+    const lw =(o.lw || 2.6 * Math.pow(scale, .6)) / scale;
     const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer, o.absentFill);
     if (ch.tint) P.tint = mkTint(ch.tint);
     const S = skeleton(ch, p, env);

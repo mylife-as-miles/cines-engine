@@ -123,7 +123,8 @@
  *                2 columns + architrave, two scaffolds; 3 pediment, frieze, cornice, rope. anchors: shoeSpot, drill,
  *                workers [{x,y}], guard, rope, pediment, columns
  *   museumHall   06:19 / 06:47: one-point vaulted hall; cases along the walls (notebook, mock ticket, THE CONVERSATION
- *                seats, hobby supplies, then empty cases with plaques only); the shoes far away at the end.
+ *                seats, hobby supplies, then empty cases with plaques only); the shoes far away at the end. THE
+ *                CONVERSATION's line is the §16 narration's own wording: "For when things are less complicated".
  *                exhibits:false, items [{name, X, Z, plaque}], shoes:false. anchors: exhibits [{name, x, y, scale,
  *                item, plaque}], shoes {x,y,scale}, guard {x,y,scale} (draw him at that scale: dwarfed), vp
  *                cam {x}: the camera trucks sideways (hall units; ±700 is a good range): everything parallaxes by depth,
