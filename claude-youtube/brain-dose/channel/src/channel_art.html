@@ -1,0 +1,228 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Brain Dose channel art</title></head>
+<body style="margin:0;background:#2b2b2b">
+<!-- Brain Dose channel art, look board round 1 (profile picture A/B/C, banner 1 museum / 2 paper).
+     Kits are read-only here (POPW vitrine + plaque, POPP Sam stand_v2, BDR fonts / tokens / wordmark); the channel-only
+     pieces (the stacked wordmark, the monogram, the absent head, the gallery wall, the cards) are drawn in this page.
+     On-art words: BRAIN DOSE and the author's line only. Render: node render.js (writes ../out/). -->
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script>
+(async () => {
+  const T = BDR.T, OUT = {}, CHECK = {};
+  const LINE = 'Understand the mind you live in.';            // pop-test/design/BRAIN_DOSE_OS.md, Positioning
+  const YT_DARK = '#0F0F0F', YT_WHITE = '#FFFFFF';
+  const BW = 2560, BH = 1440;
+  const SAFE = { x: (BW - 1546) / 2, y: (BH - 423) / 2, w: 1546, h: 423 };   // YouTube's 1235 x 338 at 2048, scaled
+  const DESK = { x: 0, y: Math.round((BH - 423) / 2), w: BW, h: 423 };
+  const PHONE = { x: (BW - 1546) / 2, y: Math.round((BH - 423) / 2), w: 1546, h: 423 };
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const TAU = Math.PI * 2;
+  let texts = [];   // every word drawn on the art: {piece, s, x0, y0, x1, y1} (canvas px)
+
+  try {
+    await BDR.fonts(); if (POPW.loadEp01Fonts) await POPW.loadEp01Fonts(); await document.fonts.ready;
+    POPW.setPalette('editorial');
+
+    // ---------------------------------------------------------------- type helpers (bible page 07 construction)
+    // Lato Heavy 800, caps, +2% tracking; ochre underline 58% of the word width, .17 em thick, .3 em under the
+    // baseline, flush left (exactly as BDR.wordmark draws it).
+    function wmFont(g, size) { BDR.font(g, 'wordmark', size); }
+    function inkBox(g, s, x, y) { const m = g.measureText(s); return { x0: x - m.actualBoundingBoxLeft, x1: x + m.actualBoundingBoxRight, y0: y - m.actualBoundingBoxAscent, y1: y + m.actualBoundingBoxDescent, w: m.width }; }
+    function logText(piece, s, b) { texts.push({ piece, s, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }); }
+    // a word in the wordmark style with (optionally) its underline; left aligned at x, baseline y -> ink box
+    function wmWord(g, piece, s, x, y, size, o) {
+      o = o || {}; g.save(); wmFont(g, size); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      const b = inkBox(g, s, x, y); g.fillStyle = o.colour || T.forest; g.fillText(s, x, y); logText(piece, s, b);
+      let ul = null; if (o.underline) { ul = { x: x + size * 0.02, y: y + size * 0.3, w: b.w * 0.58, h: Math.max(2, size * 0.17) }; g.fillStyle = T.ochre; g.fillRect(ul.x, ul.y, ul.w, ul.h); }
+      g.letterSpacing = '0px'; g.restore(); return Object.assign(b, { ul });
+    }
+    function measureWm(size, s) { const g = mk(8, 8).getContext('2d'); wmFont(g, size); return inkBox(g, s, 0, 0); }
+    // the positioning line: Lato Bold 700, sentence case
+    function lineText(g, piece, x, y, size, colour, align) {
+      g.save(); g.font = `700 ${size}px Lato`; g.letterSpacing = (size * 0.01).toFixed(2) + 'px'; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+      const m = g.measureText(LINE), x0 = align === 'center' ? x - m.width / 2 : x, b = inkBox(g, LINE, x0, y);
+      g.textAlign = 'left'; g.fillStyle = colour; g.fillText(LINE, x0, y); logText(piece, LINE, b); g.letterSpacing = '0px'; g.restore(); return b;
+    }
+    function measureLine(size) { const g = mk(8, 8).getContext('2d'); g.font = `700 ${size}px Lato`; g.letterSpacing = (size * 0.01).toFixed(2) + 'px'; return inkBox(g, LINE, 0, 0); }
+
+    // ---------------------------------------------------------------- profile pictures (800 x 800, shown as a circle)
+    const P = 800, R = P / 2;
+    // scale a block (w x h about its centre) so all four corners sit inside a circle of radius rr
+    const fitK = (w, h, rr) => rr / Math.hypot(w / 2, h / 2);
+
+    function profileA(g) {   // A. wordmark stack: BRAIN over DOSE, ochre underline under DOSE, forest on paper
+      g.fillStyle = T.paper; g.fillRect(0, 0, P, P);
+      const s0 = 100, a = measureWm(s0, 'BRAIN'), d = measureWm(s0, 'DOSE'), lead = 1.0;   // line pitch 1.0 em
+      const capH = a.y1 - a.y0, w0 = Math.max(a.x1, d.x1) - Math.min(a.x0, d.x0), h0 = capH + lead * s0 + 0.47 * s0;   // cap top .. underline bottom
+      const S = s0 * fitK(w0, h0, R * 0.83), k = S / s0;
+      const W = w0 * k, Hh = h0 * k, x = R - W / 2 - Math.min(a.x0, d.x0) * k, top = R - Hh / 2, y1 = top + capH * k, y2 = y1 + lead * S;
+      wmWord(g, 'A', 'BRAIN', x, y1, S); wmWord(g, 'A', 'DOSE', x, y2, S, { underline: true });
+      return { S };
+    }
+    function profileC(g) {   // C. monogram BD, forest on paper, the ochre bar under it
+      g.fillStyle = T.paper; g.fillRect(0, 0, P, P);
+      const s0 = 100, b = measureWm(s0, 'BD'), capH = b.y1 - b.y0, w0 = b.x1 - b.x0, h0 = capH + 0.47 * s0;
+      const S = s0 * fitK(w0, h0, R * 0.80), k = S / s0, x = R - (w0 * k) / 2 - b.x0 * k, top = R - (h0 * k) / 2;
+      wmWord(g, 'C', 'BD', x, top + capH * k, S, { underline: true });
+      return { S };
+    }
+    function profileB(g) {   // B. the absent head: a profile in one cream line on forest; the mind is the one solid shape
+      g.fillStyle = T.forest; g.fillRect(0, 0, P, P);
+      g.save(); g.translate(400, 404); g.scale(1, 1);
+      // the mind: one solid ochre shape, where the thinking is (colour = here)
+      g.fillStyle = T.ochre; g.beginPath(); g.arc(-18, -86, 112, 0, TAU); g.fill();
+      // the head, facing right, one continuous single-weight line: nape, skull, brow, nose, lips, chin, throat
+      g.strokeStyle = T.white; g.lineWidth = 30; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(-138, 420);                                   // back of the neck (runs off the circle)
+      g.lineTo(-132, 214);
+      g.bezierCurveTo(-180, 170, -232, 92, -232, -40);       // the back of the skull
+      g.bezierCurveTo(-232, -212, -112, -300, 26, -300);     // the crown
+      g.bezierCurveTo(152, -300, 222, -214, 230, -110);      // the forehead
+      g.bezierCurveTo(232, -78, 236, -56, 246, -40);         // the brow
+      g.bezierCurveTo(268, -6, 298, 30, 300, 52);            // down the nose
+      g.bezierCurveTo(301, 66, 288, 74, 260, 74);            // the tip, under it
+      g.bezierCurveTo(258, 92, 268, 104, 266, 116);          // the upper lip
+      g.bezierCurveTo(262, 126, 250, 128, 248, 134);         // the mouth
+      g.bezierCurveTo(262, 142, 264, 160, 252, 172);         // the lower lip
+      g.bezierCurveTo(262, 196, 262, 226, 230, 240);         // the chin
+      g.bezierCurveTo(196, 254, 148, 252, 118, 250);         // under the jaw
+      g.bezierCurveTo(100, 300, 96, 360, 96, 420);           // the throat (runs off the circle)
+      g.stroke();
+      g.restore();
+      return {};
+    }
+
+    // circle-cropped preview of an 800 profile at d px on a page colour (stepwise downscale, as a browser would show it)
+    function downTo(src, d) {
+      let c = src; while (c.width / 2 >= d * 1.5) { const n = mk(Math.round(c.width / 2), Math.round(c.height / 2)); const q = n.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, n.width, n.height); c = n; }
+      const o = mk(d, d), q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, d, d); return o;
+    }
+    function circleOn(src, d, bg) {
+      const pad = Math.round(d * 0.35), c = mk(d + 2 * pad, d + 2 * pad), g = c.getContext('2d');
+      g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height);
+      const small = downTo(src, d); g.save(); g.beginPath(); g.arc(pad + d / 2, pad + d / 2, d / 2, 0, TAU); g.clip(); g.drawImage(small, pad, pad); g.restore();
+      return c;
+    }
+    function previews(src) {   // 98 and 40 px, on white and on YouTube dark: 2 x 2
+      const cells = [[98, YT_WHITE], [40, YT_WHITE], [98, YT_DARK], [40, YT_DARK]].map(([d, bg]) => circleOn(src, d, bg));
+      const cw = 166, ch = 166, c = mk(cw * 2, ch * 2), g = c.getContext('2d');
+      cells.forEach((p, i) => { const cx = (i % 2) * cw, cy = Math.floor(i / 2) * ch, bg = i < 2 ? YT_WHITE : YT_DARK; g.fillStyle = bg; g.fillRect(cx, cy, cw, ch); g.drawImage(p, cx + (cw - p.width) / 2, cy + (ch - p.height) / 2); });
+      return c;
+    }
+
+    // ---------------------------------------------------------------- banner 1: the museum gallery
+    function banner1(g) {
+      const F = T.forest, L = T.white, floor = 1004, lw = 3.4;
+      g.fillStyle = F; g.fillRect(0, 0, BW, BH);
+      g.strokeStyle = L; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
+      const ln = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+      // cornice and its dentils; the ceiling rail for the spots
+      ln(0, 176, BW, 176); ln(0, 196, BW, 196); ln(0, 236, BW, 236);
+      for (let x = 12; x < BW; x += 28) { g.strokeRect(x, 196, 14, 16); }
+      // the marble panels (the museum's five, continued across the width), veined
+      const pitch = 320, panelW = 272, pTop = 288, pBot = floor - 60;
+      for (let i = 0; i < 8; i++) {
+        const cx = 160 + i * pitch;
+        g.strokeRect(cx - panelW / 2, pTop, panelW, pBot - pTop); g.save(); g.globalAlpha = 0.6; g.strokeRect(cx - panelW / 2 + 18, pTop + 18, panelW - 36, pBot - pTop - 36); g.restore();
+        g.save(); g.globalAlpha = 0.32; g.lineWidth = lw * 0.6;   // veins: two seeded hairlines per panel
+        for (let v = 0; v < 2; v++) { const a = ((i * 37 + v * 53) % 100) / 100, x0 = cx - panelW / 2 + 40 + a * (panelW - 120);
+          g.beginPath(); g.moveTo(x0, pTop + 40 + v * 130); g.bezierCurveTo(x0 + 40, pTop + 200 + v * 90, x0 - 26, pTop + 330, x0 + 34 + v * 20, pBot - 60 - v * 120); g.stroke(); }
+        g.restore();
+      }
+      // skirting, floor, and the floor's lines running out toward us
+      ln(0, floor - 34, BW, floor - 34); ln(0, floor, BW, floor);
+      g.save(); g.globalAlpha = 0.55; for (let i = -6; i <= 6; i++) { const x = 1280 + i * 230; ln(x, floor, 1280 + (x - 1280) * 2.1, BH); } ln(0, floor + 120, BW, floor + 120); g.restore();
+      // the cases: empty, glass on, blank plaques (no words); a spot above each
+      const cases = [160, 480, 2080, 2400];
+      for (const cx of cases) {
+        POPW.vitrine(g, cx, floor, 0.86, { h: 299.1, w: 220, fill: 'bottle', glass: 1, lw: 3.4, plaque: { title: '', line: ' ', w: 132, size: 19 } });
+        g.strokeStyle = L; g.lineWidth = lw; g.strokeRect(cx - 16, 236, 32, 22); g.beginPath(); g.moveTo(cx - 24, 258); g.lineTo(cx + 24, 258); g.lineTo(cx + 14, 286); g.lineTo(cx - 14, 286); g.closePath(); g.stroke();
+      }
+      // the card: paper, centred in the safe area (as the F3 end card), the wordmark and the line on it
+      const card = { w: 1012, h: 344 }; card.x = (BW - card.w) / 2; card.y = (BH - card.h) / 2;
+      g.fillStyle = T.paper; g.fillRect(card.x, card.y, card.w, card.h);
+      const S = 134, ls = 50, wm = measureWm(S, 'BRAIN DOSE'), lm = measureLine(ls);
+      const blockW = Math.max(wm.x1 - wm.x0, lm.x1 - lm.x0), x = BW / 2 - blockW / 2 - wm.x0;
+      const gap = 40, blockH = (wm.y1 - wm.y0) + 0.47 * S + gap + (lm.y1 - lm.y0);   // cap top .. the line's descender
+      const base = card.y + (card.h - blockH) / 2 - wm.y0;   // wm.y0 = -(cap ascent): the block centred on the card
+      const b = wmWord(g, 'banner1', 'BRAIN DOSE', x, base, S, { underline: true });
+      const lineBase = b.ul.y + b.ul.h + gap - lm.y0;
+      lineText(g, 'banner1', x + (wm.x0 - lm.x0), lineBase, ls, T.forest);
+      return { card };
+    }
+
+    // ---------------------------------------------------------------- banner 2: paper editorial, the absence device
+    function banner2(g) {
+      g.fillStyle = T.paper; g.fillRect(0, 0, BW, BH);
+      const S = 156, ls = 56, wm = measureWm(S, 'BRAIN DOSE'), lm = measureLine(ls);
+      const capH = wm.y1 - wm.y0, blockH = capH + 0.47 * S + 44 + (lm.y1 - lm.y0);
+      const blockW = Math.max(wm.x1 - wm.x0, lm.x1 - lm.x0), x = BW / 2 - blockW / 2 - wm.x0, top = BH / 2 - blockH / 2;
+      const b = wmWord(g, 'banner2', 'BRAIN DOSE', x, top - wm.y0, S, { underline: true });
+      lineText(g, 'banner2', x + (wm.x0 - lm.x0), b.ul.y + b.ul.h + 44 - lm.y0, ls, T.forest);
+      // the floor: one forest rule, under the feet (below the safe area)
+      const floor = 1096; g.strokeStyle = T.forest; g.lineWidth = 4; g.beginPath(); g.moveTo(0, floor); g.lineTo(BW, floor); g.stroke();
+      // the absence device, outside the safe area: Sam in outline only (absent) on the left, in full colour (here)
+      // on the right, both facing the middle. POPP stand_v2, drawing 0, unchanged.
+      // scale = Ep01's SAM_SCALE: his head stays inside the desktop strip (top y 508)
+      const sc = POPW.EP01 ? POPW.EP01.SAM_SCALE : 0.93, fig = { pose: 'stand_v2', drawing: 0, scale: sc, y: floor, lw: 4.2 };
+      const a = POPP.figure(g, 'sam', Object.assign({}, fig, { x: 392, facing: 1, absent: true, absentColor: T.forest, absentFill: T.paper }));
+      const p = POPP.figure(g, 'sam', Object.assign({}, fig, { x: 2168, facing: -1 }));
+      const hy = h => h ? (h.y != null ? h.y : h[1]) : null; return { headTop: [hy(a.head), hy(p.head)], deskTop: DESK.y };
+    }
+
+    // ---------------------------------------------------------------- build everything
+    const pieces = [['A', 'profile_A_wordmark_stack', profileA], ['B', 'profile_B_absent_head', profileB], ['C', 'profile_C_monogram', profileC]];
+    const prof = {};
+    for (const [id, name, fn] of pieces) { const c = mk(P, P); CHECK['prof' + id] = fn(c.getContext('2d')); prof[id] = c; OUT[name + '_800.png'] = c.toDataURL('image/png'); const pv = previews(c); prof[id + 'pv'] = pv; OUT[name + '_previews.png'] = pv.toDataURL('image/png'); }
+    const ban = {};
+    for (const [id, name, fn] of [['1', 'banner_1_museum', banner1], ['2', 'banner_2_paper', banner2]]) {
+      const c = mk(BW, BH); texts = texts.filter(t => t.piece !== 'banner' + id); CHECK['ban' + id] = fn(c.getContext('2d')); ban[id] = c;
+      OUT[name + '_2560x1440.png'] = c.toDataURL('image/png');
+      const crop = (r) => { const o = mk(r.w, r.h); o.getContext('2d').drawImage(c, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h); return o; };
+      ban[id + 'd'] = crop(DESK); ban[id + 'p'] = crop(PHONE);
+      OUT[name + '_desktop_2560x423.png'] = ban[id + 'd'].toDataURL('image/png'); OUT[name + '_phone_1546x423.png'] = ban[id + 'p'].toDataURL('image/png');
+      // a check render: the safe area outlined (not a deliverable)
+      const k = mk(BW, BH), q = k.getContext('2d'); q.drawImage(c, 0, 0); q.strokeStyle = '#FF00FF'; q.lineWidth = 3; q.strokeRect(SAFE.x, SAFE.y, SAFE.w, SAFE.h); q.setLineDash([16, 10]); q.strokeStyle = '#00C8FF'; q.strokeRect(DESK.x + 2, DESK.y, DESK.w - 4, DESK.h);
+      OUT['check/' + name + '_safe.png'] = k.toDataURL('image/png');
+    }
+    // the words: every one whole inside the safe area?
+    CHECK.texts = texts.map(t => Object.assign({}, t, { inSafe: t.piece.startsWith('banner') ? (t.x0 >= SAFE.x && t.x1 <= SAFE.x + SAFE.w && t.y0 >= SAFE.y && t.y1 <= SAFE.y + SAFE.h) : (Math.hypot(Math.max(Math.abs(t.x0 - R), Math.abs(t.x1 - R)), Math.max(Math.abs(t.y0 - R), Math.abs(t.y1 - R))) <= R) }));
+
+    // ---------------------------------------------------------------- the board
+    {
+      const BWd = 2400, c = mk(BWd, 1940), g = c.getContext('2d');
+      g.fillStyle = '#EFEAE0'; g.fillRect(0, 0, BWd, c.height);
+      const lab = (s, x, y, size, col, w) => { g.save(); g.font = `${w || 900} ${size || 22}px Lato`; g.letterSpacing = ((size || 22) * 0.08) + 'px'; g.fillStyle = col || '#4A4550'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); g.restore(); };
+      lab('BRAIN DOSE · CHANNEL ART · LOOK BOARD, ROUND 1', 60, 78, 30, T.forest);
+      lab('PROFILE PICTURE 800 × 800 (SHOWN AS A CIRCLE: 98 PX ON THE CHANNEL PAGE, ~40 PX BY COMMENTS)   ·   BANNER 2560 × 1440 (SAFE AREA 1546 × 423)', 60, 116, 18, '#6B6470', 700);
+      const names = { A: 'A · WORDMARK STACK', B: 'B · THE ABSENT HEAD', C: 'C · MONOGRAM' };
+      ['A', 'B', 'C'].forEach((id, i) => {
+        const x0 = 60 + i * 780, y0 = 160;
+        lab(names[id], x0, y0 + 26, 22, T.forest);
+        g.save(); g.beginPath(); g.rect(x0, y0 + 44, 400, 400); g.clip(); g.drawImage(prof[id], x0, y0 + 44, 400, 400); g.restore();
+        g.save(); g.strokeStyle = 'rgba(27,24,32,.35)'; g.setLineDash([6, 6]); g.lineWidth = 1.5; g.beginPath(); g.arc(x0 + 200, y0 + 244, 200, 0, TAU); g.stroke(); g.restore();
+        const pv = prof[id + 'pv']; g.drawImage(pv, x0 + 420, y0 + 44);
+        lab('98 PX', x0 + 420 + 50, y0 + 44 + pv.height + 26, 15); lab('40 PX', x0 + 420 + 166 + 54, y0 + 44 + pv.height + 26, 15);
+      });
+      const bannerBlock = (id, name, x0, y0) => {
+        const w = 1110, s = w / BW;
+        lab(name, x0, y0 + 26, 22, T.forest);
+        lab('TV · FULL FRAME 2560 × 1440', x0, y0 + 62, 15); g.drawImage(ban[id], x0, y0 + 74, w, BH * s);
+        g.save(); g.strokeStyle = 'rgba(255,0,255,.55)'; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.strokeRect(x0 + SAFE.x * s, y0 + 74 + SAFE.y * s, SAFE.w * s, SAFE.h * s); g.restore();
+        let y = y0 + 74 + BH * s + 40; lab('DESKTOP · CENTRE STRIP 2560 × 423', x0, y, 15); g.drawImage(ban[id + 'd'], x0, y + 12, w, 423 * s);
+        y += 12 + 423 * s + 40; lab('PHONE · CENTRE STRIP 1546 × 423', x0, y, 15); g.drawImage(ban[id + 'p'], x0 + (w - 1546 * s) / 2, y + 12, 1546 * s, 423 * s);
+      };
+      bannerBlock('1', '1 · MUSEUM', 60, 640); bannerBlock('2', '2 · PAPER EDITORIAL', 1230, 640);
+      lab('Dashed magenta on the TV frames = the safe area (not part of the art). Words on the art: BRAIN DOSE and the line only.', 60, 1910, 16, '#6B6470', 700);
+      OUT['BOARD_channel_art.jpg'] = c.toDataURL('image/jpeg', 0.9);
+      // on screen, for a quick look
+      c.style.width = '1200px'; document.body.appendChild(c);
+    }
+  } catch (e) { CHECK.err = e.message + ' | ' + (e.stack || '').split('\n').slice(0, 3).join(' | '); }
+  window.OUT = OUT; window.CHECK = CHECK; window.FRAME_READY = true;
+})();
+</script>
+</body></html>

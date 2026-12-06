@@ -405,6 +405,18 @@ EP_LIB['glint'] = ("a tiny bright sparkle, a glint of light on glass",
                    ['a bell ringing', 'a glass breaking', 'a phone notification', 'keys jingling'],
                    [('glint1', S('shine/glint')), ('glint2', S('shine/glint', 2)), ('air1', S('shine/air'))], False)
 LIB['glint'] = EP_LIB['glint']
+# fix round v2: the café attendant's polish (act 3C) and the weight under NOT TODAY in its close insert (act 2)
+EP_LIB['polish'] = ("a gloved hand polishing a small brass bell, a soft cloth squeak",
+                    ['a door creaking', 'a bird chirping', 'a balloon squeaking', 'wind blowing'],
+                    [('rub1', S('hands/rub')), ('rub2', S('hands/rub', 2)), ('swipe3', S('swipe/cloth', 3, size=-0.6)),
+                     ('words1', W('a gloved hand polishing a small brass bell, a soft cloth squeak')),
+                     ('words2', W('a gloved hand polishing a small brass bell, a soft cloth squeak', 2))], False)
+EP_LIB['slam'] = ("a big rubber stamp slammed down hard on a wooden desk, a heavy comic thump",
+                  ['a door slamming', 'a gunshot', 'an explosion', 'a drum hit'],
+                  [('title1', S('slam/title')), ('title2', S('slam/title', 2)), ('impact1', S('impact/slam')),
+                   ('heavy1', S('land/heavy')), ('short1', S('boom/short')),
+                   ('words1', W('a big rubber stamp slammed down hard on a wooden desk, a heavy comic thump'))], False)
+LIB['polish'] = EP_LIB['polish']; LIB['slam'] = EP_LIB['slam']
 # the episode (sections 3-19): earshot's pick unless the reason says otherwise
 EP_FINAL = {
     'cork_squeak': ('cork_squeak', 'words2', 'the cork squeaks on "borrow" (100 %, z +3.5)'),

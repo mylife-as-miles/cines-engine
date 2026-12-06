@@ -4453,5 +4453,148 @@
     }
    }
   ]
+ },
+ "polish": {
+  "want": "a gloved hand polishing a small brass bell, a soft cloth squeak",
+  "alts": [
+   "a door creaking",
+   "a bird chirping",
+   "a balloon squeaking",
+   "wind blowing"
+  ],
+  "ranked": [
+   {
+    "variant": "rub1",
+    "p": 0.071,
+    "z": 0.69,
+    "alts": {
+     "a door creaking": 0.001,
+     "a bird chirping": 0.0,
+     "a balloon squeaking": 0.922,
+     "wind blowing": 0.005
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.074,
+    "z": 0.4,
+    "alts": {
+     "a door creaking": 0.002,
+     "a bird chirping": 0.0,
+     "a balloon squeaking": 0.22,
+     "wind blowing": 0.704
+    }
+   },
+   {
+    "variant": "rub2",
+    "p": 0.025,
+    "z": 0.7,
+    "alts": {
+     "a door creaking": 0.001,
+     "a bird chirping": 0.0,
+     "a balloon squeaking": 0.97,
+     "wind blowing": 0.003
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.001,
+    "z": 0.16,
+    "alts": {
+     "a door creaking": 0.04,
+     "a bird chirping": 0.0,
+     "a balloon squeaking": 0.929,
+     "wind blowing": 0.03
+    }
+   },
+   {
+    "variant": "swipe3",
+    "p": 0.003,
+    "z": -0.86,
+    "alts": {
+     "a door creaking": 0.006,
+     "a bird chirping": 0.012,
+     "a balloon squeaking": 0.584,
+     "wind blowing": 0.396
+    }
+   }
+  ]
+ },
+ "slam": {
+  "want": "a big rubber stamp slammed down hard on a wooden desk, a heavy comic thump",
+  "alts": [
+   "a door slamming",
+   "a gunshot",
+   "an explosion",
+   "a drum hit"
+  ],
+  "ranked": [
+   {
+    "variant": "short1",
+    "p": 0.376,
+    "z": 1.07,
+    "alts": {
+     "a door slamming": 0.013,
+     "a gunshot": 0.061,
+     "an explosion": 0.038,
+     "a drum hit": 0.512
+    }
+   },
+   {
+    "variant": "impact1",
+    "p": 0.335,
+    "z": 1.71,
+    "alts": {
+     "a door slamming": 0.016,
+     "a gunshot": 0.002,
+     "an explosion": 0.0,
+     "a drum hit": 0.647
+    }
+   },
+   {
+    "variant": "title1",
+    "p": 0.291,
+    "z": 2.35,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gunshot": 0.001,
+     "an explosion": 0.0,
+     "a drum hit": 0.708
+    }
+   },
+   {
+    "variant": "heavy1",
+    "p": 0.164,
+    "z": 3.88,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gunshot": 0.0,
+     "an explosion": 0.001,
+     "a drum hit": 0.835
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.096,
+    "z": 2.85,
+    "alts": {
+     "a door slamming": 0.0,
+     "a gunshot": 0.0,
+     "an explosion": 0.0,
+     "a drum hit": 0.904
+    }
+   },
+   {
+    "variant": "title2",
+    "p": 0.027,
+    "z": 0.86,
+    "alts": {
+     "a door slamming": 0.006,
+     "a gunshot": 0.002,
+     "an explosion": 0.009,
+     "a drum hit": 0.956
+    }
+   }
+  ]
  }
 }
