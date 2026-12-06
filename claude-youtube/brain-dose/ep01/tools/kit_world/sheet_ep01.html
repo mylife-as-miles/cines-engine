@@ -55,8 +55,8 @@
     POPW.floorPlan(g, 1600, 1595, 160, 108, { stage: 3, shoeScale: 1.6, ink: 'white', paper: 'bottle' });
   });
   // row 6: §9-11 (Look): the notification (u 0, .1, .25, .4, 1), bell -> phone (ring: false), the fork, the appointment + plate
-  cell(0, 1710, 480, 270, S, () => [0, 0.1, 0.25, 0.4, 1].forEach((u, i) => POPW.phone(g, 60 + i * 90, 1845, 1.75, { notif: { u }, t: 0 })));
-  cell(480, 1710, 480, 270, SAL, () => [0, 0.12, 0.3, 0.42, 0.56, 1].forEach((u, i) => POPW.bellToPhone(g, 530 + i * 76, 1900, 0.42, { u, ring: false, to: { x: 530 + i * 76, y: 1830, s: 1.15 } })));
+  cell(0, 1710, 480, 270, S, () => { [0, 0.1, 0.25].forEach((u, i) => POPW.phone(g, 52 + i * 92, 1845, 1.1, { notif: { u }, t: 0 })); POPW.phone(g, 378, 1852, 1.5, { notif: { u: 1 }, t: 0 }); });   // v2 flat glow
+  cell(480, 1710, 480, 270, SAL, () => [0, 0.15, 0.3, 0.45, 1].forEach((u, i) => POPW.bellToPhone(g, 535 + i * 92, 1900, 0.42, { u, ring: false, buzz: false, to: { x: 535 + i * 92, y: 1830, s: 1 } })));
   cell(960, 1710, 480, 270, CR, () => { POPW.voucher(g, 1120, 1880, 0.62, { rot: -0.04 }); POPW.forkHover(g, 1100, 1858, 0.8, { t: 0.3 }); [0, 0.25, 0.5, 0.75].forEach((tp, i) => POPW.forkHover(g, 1270 + i * 34, 1955, 0.5, { tap: tp })); });
   cell(1440, 1710, 480, 270, CR, () => { POPW.appointmentBlock(g, 1520, 1830, 120, 74, {}); const b = POPW.appointmentBlock(g, 1530, 1965, 140, 98, { lift: 0.5, skew: 0.08 }); POPW.voucher(g, b.top.x, b.top.y - 198 * 0.22 / 2, 0.22, {});
     g.fillStyle = POPW.C.bottle; g.fillRect(1640, 1710, 280, 270); POPW.plateUnderGlass(g, 1710, 1950, 0.42, { dome: 0.5, domeFrom: 200 }); POPW.plateUnderGlass(g, 1850, 1950, 0.42, { dome: 1 }); });

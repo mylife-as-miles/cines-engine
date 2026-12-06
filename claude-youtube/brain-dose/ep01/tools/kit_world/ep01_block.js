@@ -1506,27 +1506,42 @@
   // screen and notch exactly (48 x 96 at s = 1, screen 40 x 82, ink #1B1820), the screen dark slate #26323F. notif.u
   // 0-.5: a white card (33 x 21, the moving-box pictogram: a cream carton, burnt tape; two grey bars) slides down from
   // under the notch in 2 drawings and lands with a squash (the 3rd), then holds; the #86CFEA glow comes up round the card,
-  // the screen edge and the phone (halo: false drops the outer halo), breathing softly on t. notif.u 0 = the dark screen,
-  // no card. bloom: alpha of a wide soft glow behind it (Look B's glow(): centre 32 above the phone's, r 104; .42 at A1).
+  // the screen edge and the phone (halo: false drops the outer halo), breathing on t. notif.u 0 = the dark screen,
+  // no card. v2: the glow is flat by default (crisp rings + buzz lines, below); soft: true = the v1 soft glow, where
+  // bloom = alpha of a wide soft glow behind it (Look B's glow(): centre 32 above the phone's, r 104; .42 at A1).
   // -> {screen, notif {x, y, w, h, d}, pictogram, grip}
   const NOTIF_CARD = { y: -23.5, w: 33, h: 21, r: 5 }, NOTIF_D = [[-15, 0.97, 1.07, 0.45], [-4, 0.98, 1.04, 0.75], [1.4, 1.07, 0.86, 1], [0, 1, 1, 1]];
+  // the flat glow (v2 default): [pad, stroke width] round the body (local units, scale with the phone); width 0 = a flat
+  // band hugging the body. Buzz lines: the café bell's ring lines (two arcs a side, stepping out and fading), round the phone.
+  const NOTIF_RING = [[3.5, 0], [9, 2.2], [15, 1.5]], NOTIF_BUZZ = { cy: -22, r: 50, step: 7, gap: 12 };
+  const notifRingPath = pad => rrPath(-24 - pad, -48 - pad, 48 + 2 * pad, 96 + 2 * pad, 10 + pad);
   function notifPhoneDraw(g, o, lw) {
     const n = o.notif || {}, u = typeof n === 'object' ? +(n.u == null ? 1 : n.u) : 1, d = u <= 0 ? -1 : u < 1 / 6 ? 0 : u < 2 / 6 ? 1 : u < 0.5 ? 2 : 3;
-    const f = F12(o.t || 0), br = d === 3 ? [1, 0.93, 0.86, 0.93][Math.floor(f / 2) % 4] : 1, gl = Math.max(d < 0 ? 0 : NOTIF_D[d][3] * br, o._glow || 0);
-    if (o.bloom > 0) { const gr = g.createRadialGradient(0, -32, 0, 0, -32, 104); gr.addColorStop(0, hexA(NOTIF.glow, Math.min(1, o.bloom))); gr.addColorStop(1, hexA(NOTIF.glow, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, -32, 104, 0, TAU); g.fill(); }
+    const f = F12(o.t || 0), br = d === 3 ? [1, 0.93, 0.86, 0.93][Math.floor(f / 2) % 4] : 1, gl = Math.max(d < 0 ? 0 : NOTIF_D[d][3] * br, o._glow || 0), soft = !!o.soft;
+    if (soft && o.bloom > 0) { const gr = g.createRadialGradient(0, -32, 0, 0, -32, 104); gr.addColorStop(0, hexA(NOTIF.glow, Math.min(1, o.bloom))); gr.addColorStop(1, hexA(NOTIF.glow, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, -32, 104, 0, TAU); g.fill(); }
     const body = rrPath(-24, -48, 48, 96, 10), scr = rrPath(-20, -41, 40, 82, 6);
-    if (o.halo !== false) softGlow(g, rrPath(-27, -51, 54, 102, 13), 11, 0.9 * gl);   // the halo round the phone
+    if (o.halo !== false && soft) softGlow(g, rrPath(-27, -51, 54, 102, 13), 11, 0.9 * gl);   // the halo round the phone
+    const nRo = o.rings == null ? null : Math.max(0, Math.min(3, Math.floor(+o.rings || 0)));
+    if (o.halo !== false && !soft && (nRo == null ? gl > 0 : nRo > 0)) {   // flat: 1-3 crisp rings (one per card drawing; all three once it lands; rings: n sets it), breathing on 2s
+      const nR = nRo != null ? nRo : o._glow ? 3 : Math.min(3, d + 1), p = d === 3 || nRo != null ? [0, 1, 2, 1][Math.floor(f / 2) % 4] : 0;
+      g.save(); g.fillStyle = g.strokeStyle = NOTIF.glow;
+      for (let i = 0; i < nR; i++) { const [pad, w] = NOTIF_RING[i], path = notifRingPath(pad + p * 0.6 * i); if (w) { g.lineWidth = w; g.stroke(path); } else g.fill(path); }
+      g.restore();
+    }
     g.fillStyle = col(o.colour, 'black'); g.fill(body);
     g.save(); g.clip(scr); g.globalAlpha *= o._screen == null ? 1 : o._screen;
     g.fillStyle = NOTIF.screen; g.fillRect(-20, -41, 40, 82);
     if (o.tiles) { g.save(); g.globalAlpha *= 0.1; g.fillStyle = C.white; for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) g.fill(rrPath(-14 + i * 11, -2 + j * 11, 7, 7, 2)); g.restore(); }
-    if (gl > 0) { g.save(); g.globalAlpha *= 0.85 * gl; g.strokeStyle = NOTIF.glow; g.lineWidth = 3.2; if ('filter' in g) g.filter = `blur(${(2.2 * devScale(g)).toFixed(2)}px)`; g.stroke(scr); g.restore(); }   // the screen edge
+    if (gl > 0 && soft) { g.save(); g.globalAlpha *= 0.85 * gl; g.strokeStyle = NOTIF.glow; g.lineWidth = 3.2; if ('filter' in g) g.filter = `blur(${(2.2 * devScale(g)).toFixed(2)}px)`; g.stroke(scr); g.restore(); }   // the screen edge
+    if (gl > 0 && !soft) { g.save(); g.strokeStyle = NOTIF.glow; g.lineWidth = 2.4; g.stroke(scr); g.restore(); }   // flat: a crisp inner edge
     let card = null;
     if (d >= 0) {
       const [dy, sx, sy] = NOTIF_D[d], cy = NOTIF_CARD.y + dy, w = NOTIF_CARD.w, h = NOTIF_CARD.h;
       g.save(); g.translate(0, cy); g.scale(sx, sy);
-      g.save(); g.globalAlpha *= 0.55 * gl; g.fillStyle = NOTIF.glow; g.fill(rrPath(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, NOTIF_CARD.r + 1)); g.restore();
-      softGlow(g, rrPath(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, NOTIF_CARD.r + 2), 3, gl);
+      if (soft) {
+        g.save(); g.globalAlpha *= 0.55 * gl; g.fillStyle = NOTIF.glow; g.fill(rrPath(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, NOTIF_CARD.r + 1)); g.restore();
+        softGlow(g, rrPath(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, NOTIF_CARD.r + 2), 3, gl);
+      } else { g.fillStyle = NOTIF.glow; g.fill(rrPath(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, NOTIF_CARD.r + 1)); }   // flat: a crisp glow border
       const cp = rrPath(-w / 2, -h / 2, w, h, NOTIF_CARD.r); g.fillStyle = col('white'); g.fill(cp);
       g.save(); g.translate(-8.5, 0.6); boxPicto(g, 12.5, Math.max(lw * 0.55, 0.6)); g.restore();
       g.fillStyle = 'rgba(27,24,32,.22)'; g.fill(rrPath(1, -4.5, 12, 3, 1.5)); g.fill(rrPath(1, 1.5, 9, 3, 1.5));
@@ -1535,6 +1550,15 @@
     }
     g.restore();
     g.fillStyle = col(o.colour, 'black'); rr(g, -7, -41, 14, 5, 2.5); g.fill();
+    // flat: buzz lines. buzz (default) = while the card is in (from its landing), out over 3 steps on 2s then 3 still;
+    // buzz 0-1 = one buzz in 6 drawings, the café bell's ring timing (step it yourself); false = none
+    const bz = o.buzz; let bd = -1;
+    if (!soft) { if (typeof bz === 'number') bd = bz >= 0 && bz < 1 ? Math.min(5, Math.floor(bz * 6 + 1e-6)) : -1; else if (bz !== false && d >= 2) { const st = Math.floor(f / 2) % 6; bd = st < 3 ? st * 2 : -1; } }
+    if (bd >= 0) {
+      const B = NOTIF_BUZZ; g.save(); g.strokeStyle = col(o.lines, NOTIF.glow); g.lineWidth = Math.max(lw * 1.2, 1.1); g.lineCap = 'round'; g.globalAlpha *= 1 - bd / 7;
+      for (const c of [-0.62, -Math.PI + 0.62]) for (let i = 0; i < 2; i++) { const R = B.r + bd * B.step + i * B.gap; g.beginPath(); g.arc(0, B.cy, R, c - 0.2, c + 0.2); g.stroke(); }
+      g.restore();
+    }
     const out = { screen: { x: 0, y: 0, w: 40, h: 82 }, grip: { x: 0, y: 30 } };
     if (card) { out.notif = card; out.pictogram = { x: -8.5 * card.w / NOTIF_CARD.w, y: card.y }; }
     return out;
@@ -1568,18 +1592,19 @@
       if (e2 < 0.45) { g.save(); g.globalAlpha *= 1 - e2 / 0.45; rr(g, -62, -18, 124, 18, 7); g.fillStyle = col(o.base, 'black'); g.fill(); g.strokeStyle = C.black; g.lineWidth = lw; g.stroke(); g.restore(); }   // the base melts away
       g.save(); if (rot && e2 > 0) { g.translate(cx, cy); g.rotate(rot * e2); g.translate(-cx, -cy); }
       const shape = new Path2D(); pts.forEach((p, i) => i ? shape.lineTo(p[0], p[1]) : shape.moveTo(p[0], p[1])); shape.closePath();
-      softGlow(g, shape, 11 * k * e2, 0.9 * e2);
+      if (o.soft) softGlow(g, shape, 11 * k * e2, 0.9 * e2);
+      else if (e2 > 0) { g.save(); g.strokeStyle = NOTIF.glow; g.lineJoin = 'round'; g.lineWidth = 2 * NOTIF_RING[0][0] * kk * e2; g.stroke(shape); g.restore(); }   // flat: the band grows round it
       g.fillStyle = lerpHex(brass, NOTIF.body, e2); g.fill(shape); g.strokeStyle = C.black; g.lineWidth = lw * (1 - 0.6 * e2); g.stroke(shape);
       if (e1 < 1) { g.save(); g.globalAlpha *= 0.55 * (1 - e1); g.strokeStyle = C.white; g.lineWidth = lw * 1.4; g.beginPath(); g.ellipse(0, -18, 38, 36 * (1 - 0.6 * e1), 0, Math.PI * 1.17, Math.PI * 1.42); g.stroke(); g.restore(); }   // the brass glint goes
       if (e1 < 1) { const ty = -66 + 34 * e1; g.save(); g.globalAlpha *= 1 - e1; rr(g, -3.5, ty + 6, 7, 13 * (1 - e1) + 1, 2); g.fillStyle = brass; g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, ty + 5, 11, 4.5, 0, 0, TAU); g.fill(); g.stroke(); g.restore(); }   // the plunger presses in
       // the ring lines: drawn back in round the shape, black -> glow, thicker, then dissolved into the halo
-      g.save(); g.lineCap = 'round'; g.strokeStyle = lerpHex('#1B1820', NOTIF.glow, Math.min(1, eAll * 1.5)); g.lineWidth = lw * (1.2 + eAll * 1.4) * kk; g.globalAlpha *= Math.min(1, eAll * 4) * (1 - ez01((eAll - 0.7) / 0.3));
+      g.save(); g.lineCap = 'round'; g.strokeStyle = lerpHex('#1B1820', NOTIF.glow, Math.min(1, eAll * 1.5)); g.lineWidth = lw * (1.2 + eAll * 1.4) * kk; const ra = Math.min(1, eAll * 4) * (1 - ez01((eAll - 0.7) / 0.3)); g.globalAlpha *= o.soft ? ra : ra >= 0.5 ? 1 : 0;   // flat: on or off, no fading ghost
       for (const c of [-0.62, -Math.PI + 0.62]) for (let i = 0; i < 2; i++) { const pad = (26 - 12 * eAll + i * (13 - 5 * eAll)) * kk, sp = 0.3 + eAll * 0.45; g.beginPath(); g.ellipse(cx, cy, hw + pad, hh + pad, 0, c - sp, c + sp); g.stroke(); }
       g.restore(); g.restore();
       return { top: { x: cx, y: R5[1] }, centre: { x: cx, y: cy } };
     }
     g.save(); g.translate(P[0], P[1]); if (rot) g.rotate(rot); g.scale(k, k);
-    const a = notifPhoneDraw(g, { notif: { u: (u - T.p) / 0.6 }, t: o.t, colour: o.phoneColour, halo: o.halo, bloom: o.bloom, _glow: 1, _screen: u < T.p + 0.05 ? 0.55 : 1 }, lw / k);
+    const a = notifPhoneDraw(g, { notif: { u: (u - T.p) / 0.6 }, t: o.t, colour: o.phoneColour, halo: o.halo, bloom: o.bloom, soft: o.soft, buzz: o.buzz, lines: o.lines, rings: o.rings, _glow: 1, _screen: u < T.p + 0.05 ? 0.55 : 1 }, lw / k);
     g.restore();
     const cs = Math.cos(rot), sn = Math.sin(rot), m = p => p && Object.assign({}, p, { x: P[0] + (p.x * cs - p.y * sn) * k, y: P[1] + (p.x * sn + p.y * cs) * k, w: p.w != null ? p.w * k : undefined, h: p.h != null ? p.h * k : undefined });
     return { screen: m(a.screen), notif: m(a.notif), pictogram: m(a.pictogram), grip: m(a.grip), centre: { x: P[0], y: P[1] } };

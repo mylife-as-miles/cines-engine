@@ -243,15 +243,22 @@
  *   plateUnderGlass {dome 0 (held domeFrom up, default 320) .. 1 | false, domeFrom, crumbs, line, plinth} an empty plate
  *            (170 wide at s = 1) under the cake's dome (216 wide: s .7 = 150), origin = the surface it stands on (a
  *            floor tile). plinth: true stands it on the cake's plinth (origin = the floor). -> {top, plate, dome, domeKnob}
- *   phone {notif: {u}, t, bloom, halo, tiles} (wraps the base phone: without notif it draws exactly as before) the
- *            §11 notification in Look B's A1 design: the base body and notch, a #26323F screen; u 0-.5 a white card
- *            (moving-box pictogram: a cream carton, burnt tape; two grey bars) slides down from under the notch in 2
- *            drawings, lands with a squash, holds; the #86CFEA glow round the card, the screen edge and the phone
- *            (halo: false drops the outer one), breathing on t. bloom: alpha of Look B's wide glow (centre 32 above the
- *            phone's, r 104 at s = 1; .42 at A1). -> {screen, notif {x, y, w, h, d}, pictogram, grip}
- *   bellToPhone {u, to: {x, y, s, rot}, ring, t, bloom, halo} the café bell becomes the phone; origin = the bell's base
+ *   phone {notif: {u}, t, halo, rings, buzz, lines, tiles, soft, bloom} (wraps the base phone: without notif it draws
+ *            exactly as before) the §11 notification in Look B's A1 design: the base body and notch, a #26323F screen;
+ *            u 0-.5 a white card (moving-box pictogram: a cream carton, burnt tape; two grey bars) slides down from under
+ *            the notch in 2 drawings, lands with a squash, holds. The glow is FLAT (v2, the default), all crisp #86CFEA,
+ *            no gradient or blur: a border round the card, an inner edge on the screen, and rings round the phone (a band
+ *            hugging the body + two strokes at pad 9 and 15; one per card drawing, all three once it lands; they breathe
+ *            on 2s with t; rings: 0-3 sets the count, even with no card; halo: false drops them). buzz lines = the café
+ *            bell's ring lines (two arcs a side above the phone's shoulders): buzz (default) = while the card is in, out
+ *            over 3 steps on 2s then 3 still; buzz 0-1 = one buzz in 6 drawings (the bell's ring timing; step it);
+ *            buzz: false = none; lines = their colour (default the glow). bloom is ignored in the flat glow.
+ *            soft: true = the v1 soft glow, pixel for pixel (blurred halo and edges; bloom = alpha of the wide radial
+ *            glow, centre 32 above the phone's, r 104). -> {screen, notif {x, y, w, h, d}, pictogram, grip}
+ *   bellToPhone {u, to: {x, y, s, rot}, ring, t, halo, rings, buzz, lines, soft, bloom} the café bell becomes the phone; origin = the bell's base
  *            bottom. u 0 = counterBell(x, y, s), u 1 = phone(to.x, to.y, to.s, {notif: {u: 1}, rot: to.rot}), both call
  *            for call (to defaults to {x, y - 60 s, 1.25 s}). The bell rings (u < .2), the dome flattens onto its base,
  *            the slab rises, travels and grows into the phone's body (brass to ink) while the ring lines draw in round it
- *            and turn into the glow; the screen lights at .62, the card lands by .92. ring: false (it has rung already):
- *            flatten < .22, rise < .5, the card lands by .8. Step u yourself (8 drawings work).
+ *            and turn into the glow (flat: a crisp band grows round the body, the three rings at the phone); the screen
+ *            lights at .62, the card lands by .92. ring: false (it has rung already): flatten < .22, rise < .5, the card
+ *            lands by .8. Step u yourself (8 drawings work). The glow options pass through, so u 1 is the same phone call.

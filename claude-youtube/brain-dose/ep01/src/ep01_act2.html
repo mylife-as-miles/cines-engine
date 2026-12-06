@@ -68,8 +68,10 @@ const probeG = (() => { const c = typeof OffscreenCanvas !== 'undefined' ? new O
 // ------------------------------------------------------------------ the timeline: every beat hangs on a word
 const T = { start: A.t0, end: A.t1 };
 // §3 00:45 "Let's borrow something from the collection." ...
-T.borrow = q12(w0(3, 'borrow'));                     // the cork squeaks and wiggles
-T.tilt0 = q12(w0(3, 'Imagine') + 0.25);              // the tilt over the bottle onto the table ...
+T.borrow = q12(w0(3, 'borrow'));                     // the cork squeaks and wiggles (4 drawings)
+// v2: alive from the cut: the camera creeps up the neck at once; the tilt starts straight after the squeak and rides the
+// narration ("something from the collection. Imagine you have a twelve-dollar ...") onto the table
+T.tilt0 = T.borrow + 4 / 12;                         // the tilt over the bottle onto the table ...
 T.tilt1 = q12(w0(3, 'bottle'));                      // ... lands on "bottle"
 T.tagIn = T.tilt1 + 4 / 12;                          // IMAGINED SCENARIO (stays to the fold)
 T.friendIn = q12(w0(3, 'friend'));                   // the friend slides into the far chair
@@ -187,8 +189,11 @@ const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1
 const DIN = { x: 960, y: 450, s: 1.4 };                       // the full-frame dinner (the near chair clears the tag)
 const HALF = [{ x: 480, y: 620, s: 1.0 }, { x: 1440, y: 620, s: 1.0 }];   // the two halves of a choice
 const lwOf = s => 2.75 * s;
+// v2: the wine scenario is plum (bible p07: "plum #7B5E8C: the wine scenario (both dinners)"), lines #F6EEDC (World's
+// editorial white, its default place ink); slate stays Sam's home only. The cork morph's field follows the floor.
+const SCENARIO = { floor: BT.plum, ink: BT.white };
 function dinner(g, at, o, t) {   // World's overhead dinner (or the cork morph) at {x, y, s}; returns its anchors
-  const opts = Object.assign({ bleed: true, t: fl12(t), lw: lwOf(at.s) }, o);
+  const opts = Object.assign({ bleed: true, t: fl12(t), lw: lwOf(at.s) }, SCENARIO, o);
   return o.u != null ? POPW.corkToTable(g, at.x, at.y, at.s, opts) : POPW.dinnerTop(g, at.x, at.y, at.s, opts);
 }
 // the friend (Characters A: POPP.topdown) at the far seat. A performance is a list of [t0, pose, drawing (a hold) |
@@ -218,7 +223,10 @@ const fset = (list, t) => { const L = FRIEND[list]; let e = L[0]; for (const x o
   const lifted = e[1] === 'td_clink' && (e[2] != null ? e[2] >= 1 : POPP.drawingAt('td_clink', t - e[0]).drawing >= 1); return { forkF: false, glassL: !lifted }; };
 function imaginedTag(g, t) {   // IMAGINED SCENARIO, outline (= imagined), bottom centre, from T.tagIn to the fold
   if (t < T.tagIn || t >= T.fold) return;
-  g.fillStyle = BT.plum; g.beginPath(); g.roundRect(W / 2 - 230, 898, 460, 64, 32); g.fill();
+  // v2: on the plum floor the pill is plum deepened with ink (not lavender: that is Future Sam's), so the cream outline
+  // tag reads over the floorboards
+  g.save(); g.fillStyle = BT.plum; g.beginPath(); g.roundRect(W / 2 - 230, 898, 460, 64, 32); g.fill();
+  g.globalAlpha = 0.45; g.fillStyle = BT.ink; g.fill(); g.restore();
   BDR.tag(g, 'IMAGINED SCENARIO', W / 2, 930, { kind: 'outline', colour: BT.white, align: 'center', t: t - T.tagIn });
 }
 function seam(g, x) { g.fillStyle = BT.white; g.fillRect(x - 4, 0, 8, H); }
@@ -241,7 +249,12 @@ function shot2AB(t, g) {
   if (t < T.tilt1) u = t < T.tilt0 ? 0 : clamp((fl12(t) - T.tilt0) / (T.tilt1 - T.tilt0), 0, 1);
   // the squeak: the bottle (and its cork) wiggles for 4 drawings on "borrow"
   const wig = t >= T.borrow && dk(t, T.borrow) < 4 ? [0.012, -0.016, 0.01, -0.005][dk(t, T.borrow)] : 0;
-  g.save(); if (wig) { g.translate(DIN.x, DIN.y + 300); g.rotate(wig); g.translate(-DIN.x, -DIN.y - 300); }
+  // v2: the creep: from the cut the camera pushes slowly up the neck (to 5 %, on 2s, about the cork at the top of
+  // frame), then eases back out under the tilt's shrink, gone by the time the dinner opens (u .45): the landing is exact
+  const CR = 0.05, cr = t < T.tilt0 ? CR * clamp((fl12(t) - A.t0) / (T.tilt0 - A.t0), 0, 1)
+    : t < T.tilt1 ? CR * (1 - smooth(clamp((fl12(t) - T.tilt0) / (0.45 * (T.tilt1 - T.tilt0)), 0, 1))) : 0;
+  g.save(); if (cr) { g.translate(DIN.x, 0); g.scale(1 + cr, 1 + cr); g.translate(-DIN.x, 0); }
+  if (wig) { g.translate(DIN.x, DIN.y + 300); g.rotate(wig); g.translate(-DIN.x, -DIN.y - 300); }
   const seated = t >= T.friendIn;
   const an = dinner(g, DIN, u != null && u < 1 ? { u } : Object.assign({ variant: 'plain', bottle: 'corked' }, seated ? fset('main', t) : {}), t);
   g.restore();
