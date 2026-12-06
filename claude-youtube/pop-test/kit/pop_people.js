@@ -110,7 +110,7 @@
        the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
        place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
        push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below;
-       §19 the v2 fix round: Sam's look_up_v2, fixes to phone_v2 4 and wedged_v2 9-13). New exprs: longing guilty polite hopeful calm serene
+       §19 the v2 fix round: Sam's look_up_v2, fixes to phone_v2 4, wedged_v2 9-13, think_v2 6-20, shoe_on_v3 5). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -231,8 +231,9 @@
    recoil_v2: drawing 0 (the freeze) is 3 frames on 1s (was 2), so the 1s sum to 12 and the 2s drawings that
        follow keep the start's parity (Look can drop its one-frame hold). 30 frames.
    POPP.feetAt(pose, d) = {B, F, pair}: a drawing's per-foot shoe state and the floor pair ('BF' | 'B' | ''; B = the
-       far shoe, F = the near one) without drawing. For shoe_on_v3: d0-1 pair BF, d2-5 pair B (F on the foot from
-       d2, half on to d3), d6-9 pair '' (B half on at d6). A page drawing the pair itself hides the missing letters.
+       far shoe, F = the near one) without drawing. For shoe_on_v3: d0-1 pair BF, d2-4 pair B (F on the foot from
+       d2, half on to d3), d5-9 pair '' (B half on at d6; d5 was 'B' before the §19 v2 fix). A page drawing the pair
+       itself hides the missing letters.
    Changed v2 renders (hashed both facings, battered and socks): every socks drawing; think_v2 all; hesitate_v2 all;
        reach_v2 0-4; retreat_v2 3-5; shoe_on_v3 0-5 (socks) and shoe_on_v2 0-1 (follow-through after retreat_v2).
        Guard poses unchanged.
@@ -548,6 +549,16 @@
                    -40), was PHN(.26, .12, -70)); the stomach hand a touch in (aB h [.20, .50], was [.25, .47]); 9's
                    open hand h [.22, .48] (was [.27, .45]). Frames touched in act 4: phone_v2 4 (6880-6888, 6892-) and
                    wedged_v2 9-13 (7039-7199). Every other pose and drawing: the same pixels.
+   3 think_v2 front turn (act 1, EP01.html, Look; no call change). The cause was think_v2's own arms, not brushoff:
+                   with his head to camera the near (screen-left) arm's upper sleeve is repainted over the vest
+                   (front-facing sleeves, above) and its forearm went behind him, so 6-15 read as an empty sleeve stump;
+                   16 and 19-20 hung the near arm straight down across the vest. Now: BEHIND2.aF x .12 (was -.18; 6-14)
+                   and 15's aF x .10 (was -.20): the forearm shows, going round behind the hip. 16 aF x .16 (was .04),
+                   19 .22 (was .06), 20 .24 (was .03): the arm hangs beside the vest. 17-18 (the hem, the tug): aF h
+                   [.04, .62] / [.04, .64] (was [.16, .66] / [.16, .74]): the fist on the hem, not hanging out past it.
+                   Act 1 frames touched: 488-575 (21-22 change by follow-through only); 0-487 the same pixels.
+   4 shoe_on_v3 5 (the stomp, act 1 frames 748-749): pair '' (was 'B'). The newly shod foot stamped down in front of
+                   the waiting shoe; the floor pair now goes one drawing earlier (B is half on at 6, as before).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1530,7 +1541,8 @@
   const BEHIND = { aF: am(-.14, .84, 'fist', 1, 30, 'back'), aB: am(-.18, .82, 'fist', 1, 30, 'back') };   // hands clasped behind
   const ROCKUP = (k, x2) => X(k, X({ root: [k.root[0] + .01, -1.0], lB: { a: 16 }, lF: { a: 18 } }, x2 || {}));
   const ROCKBK = (k, x2) => X(k, X({ root: [k.root[0] - .01, -.976], lean: -3, lB: { a: -10 }, lF: { a: -12 } }, x2 || {}));
-  const BEHIND2 = { aF: am(-.18, .84, 'fist', 1, 30, 'back'), aB: am(.05, .82, 'fist', 1, 30, 'back') };   // clasped at the small of the back, out of sight
+  const BEHIND2 = { aF: am(.12, .84, 'fist', 1, 30, 'back'), aB: am(.05, .82, 'fist', 1, 30, 'back') };   // clasped at the small of the back (v2 fix: aF x .12, was -.18:
+  // the near forearm now shows going round behind the hip, not an empty sleeve stump over the vest)
   const INNO = X(TK, X(BEHIND2, { turn: .3, shrug: .2, expr: 'polite', head: { front: 1, tilt: -8 } }));
   const INNO2 = X(TK, X(BEHIND2, X(TKF2, { turn: .3, root: [-.005, -.985], shrug: .12, expr: 'polite', head: { front: 1, tilt: -4 } })));
   V2.think_v2 = { loop: false, follow: true, after: 'hesitate_v2', hero: 21, keys: [
@@ -1545,12 +1557,12 @@
     X(INNO, { shrug: .12, head: { tilt: -5, dx: .015 }, expr: 'calm', fr: 3 }),
     ROCKUP(INNO2, { fr: 2 }), X(INNO2, { fr: 2 }), ROCKBK(INNO2, { fr: 3 }), X(INNO2, { fr: 2 }),                // heel-to-toe
     ROCKUP(INNO2, { root: [.005, -1.004], lB: { f: [-.13, -.012] }, head: { tilt: -7 }, fr: 2 }), X(INNO2, { fr: 2 }),
-    ROCKBK(INNO2, { lean: -5, head: { tilt: -1 }, aF: am(-.20, .80, 'fist', 1, 30, 'back'), fr: 3 }),
-    X(INNO2, { shrug: .05, head: { tilt: 6, front: 1 }, expr: 'calm', aF: am(.04, .93, 'relax', -1, 4), aB: am(-.06, .93, 'relax', -1, 4, 'back'), fr: 4 }),   // hands back
-    X(INNO2, { shrug: .25, expr: 'polite', head: { tilt: 14, front: 1 }, aF: am(.16, .66, 'grip', 1, -30), aB: am(.04, .66, 'grip', 1, 30, 'back'), fr: 2 }),   // hands to the hem
-    X(INNO2, { root: [-.005, -.975], shrug: -.15, tst: .97, expr: 'polite', head: { tilt: 18, front: 1 }, aF: am(.16, .74, 'grip', 1, -24), aB: am(.04, .74, 'grip', 1, 26, 'back'), ones: 2 }),   // tug (1s)
-    X(INNO2, { tst: 1.01, shrug: .05, expr: 'polite', head: { tilt: 8, front: 1 }, aF: am(.06, .90, 'relax', -1, 6), aB: am(-.04, .92, 'relax', -1, 4, 'back'), fr: 2 }),
-    X(INNO2, { turn: .3, expr: 'guilty', shrug: .1, head: { front: 1, tilt: 6, dx: .01 }, aF: am(.03, .94, 'relax', -1, 4), aB: am(-.05, .94, 'relax', -1, 3, 'back'), fr: 3 }),   // sidelong
+    ROCKBK(INNO2, { lean: -5, head: { tilt: -1 }, aF: am(.10, .80, 'fist', 1, 30, 'back'), fr: 3 }),                // (v2 fix: aF x .10, was -.20)
+    X(INNO2, { shrug: .05, head: { tilt: 6, front: 1 }, expr: 'calm', aF: am(.16, .93, 'relax', -1, 4), aB: am(-.06, .93, 'relax', -1, 4, 'back'), fr: 4 }),   // hands back (v2 fix: aF x .16, was .04: it hangs beside the vest, not down across it)
+    X(INNO2, { shrug: .25, expr: 'polite', head: { tilt: 14, front: 1 }, aF: am(.04, .62, 'grip', 1, -30), aB: am(.04, .66, 'grip', 1, 30, 'back'), fr: 2 }),   // hands to the hem (v2 fix: aF h [.04, .62], was [.16, .66]: the fist on the hem)
+    X(INNO2, { root: [-.005, -.975], shrug: -.15, tst: .97, expr: 'polite', head: { tilt: 18, front: 1 }, aF: am(.04, .64, 'grip', 1, -24), aB: am(.04, .74, 'grip', 1, 26, 'back'), ones: 2 }),   // tug (1s) (v2 fix: aF h [.04, .64], was [.16, .74]: stays on the hem)
+    X(INNO2, { tst: 1.01, shrug: .05, expr: 'polite', head: { tilt: 8, front: 1 }, aF: am(.22, .90, 'relax', -1, 6), aB: am(-.04, .92, 'relax', -1, 4, 'back'), fr: 2 }),   // (v2 fix: aF x .22, was .06)
+    X(INNO2, { turn: .3, expr: 'guilty', shrug: .1, head: { front: 1, tilt: 6, dx: .01 }, aF: am(.24, .94, 'relax', -1, 4), aB: am(-.05, .94, 'relax', -1, 3, 'back'), fr: 3 }),   // sidelong (v2 fix: aF x .24, was .03)
     X(TK, X(TKF2, { turn: .38, expr: 'longing', head: { tilt: 10, dx: .04 }, aF: am(.04, .94, 'relax', -1, 4), fr: 3 })),                // the second look
     X(TK, X(TKF2, { turn: .4, root: [.025, -.98], lean: 7, bend: 3, expr: 'longing', head: { tilt: 12, dx: .05 }, aF: am(.08, .92, 'relax', -1, 4), fr: 3 })),   // leans ...
     X(TK, X(TKF2, { turn: .42, root: [.045, -.975], lean: 12, bend: 6, tst: 1.03, expr: 'longing', head: { tilt: 14, dx: .07 }, lB: { f: [-.13, -.01], a: 12 }, aF: am(.18, .84, 'relax', -1, -8), ones: 5 })),
@@ -1574,7 +1586,7 @@
     SOx({ root: [-.42, -.95], ptilt: 8, lean: 34, bend: 10, tst: .93, head: { tilt: 22 }, lB: lg(-.38, 0, 0), lF: lg(-.27, -.28, -8, 1, { k: [-.13, -.54] }),
       aF: { ft: 'F', fo: [-.30, -.02], s: 'grip', b: 1, r: -80, z: 'front' }, aB: am(-.46, .38, 'open', 1, 40, 'back'), feet: { B: 'socks', F: 'battered' }, pair: 'B', ones: 2 }),   // heel in
     SOx({ root: [-.50, -.95], sq: [1.04, .96], lean: 10, bend: 2, head: { tilt: 22, dx: .03 }, lB: lg(-.38, 0, 0), lF: lg(-.58, 0, 2),
-      aF: am(.10, .84, 'relax', -1, 10), aB: am(-.14, .88, 'relax', -1, 10, 'back'), feet: { B: 'socks', F: 'battered' }, pair: 'B', ones: 2 }),   // stomp
+      aF: am(.10, .84, 'relax', -1, 10), aB: am(-.14, .88, 'relax', -1, 10, 'back'), feet: { B: 'socks', F: 'battered' }, pair: '', ones: 2 }),   // stomp (v2 fix: pair '', was 'B': the shod foot no longer lands on the waiting shoe)
     SOx({ root: [-.66, -.955], lean: 4, head: { tilt: 26 }, lB: lg(-.809, -.03, 14), lF: lg(-.58, 0, 0),
       aF: am(.12, .86, 'relax', -1, 6), aB: am(-.20, .86, 'relax', -1, 6, 'back'), feet: { B: 'battered_half', F: 'battered' }, pair: '', fol: .5, fr: 2 }),   // the other toe in
     SOx({ root: [-.67, -.95], sq: [1.03, .97], lean: 6, head: { tilt: 24 }, lB: lg(-.78, -.015, -6), lF: lg(-.58, 0, 0),

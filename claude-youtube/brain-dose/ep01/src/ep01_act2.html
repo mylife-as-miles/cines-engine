@@ -174,6 +174,8 @@ T.vCafe = q12(w0(8, 'pastry'));                      // ... and wiggles ("French
 T.vSplit = q12(w0(8, 'One group'));                  // it divides into two identical vouchers (6 drawings)
 T.st3w = q12(w1(8, 'weeks'));                        // 3 WEEKS
 T.st2m = q12(w1(8, 'months'));                       // 2 MONTHS
+T.vFloat = T.vIn + 6 / 12;                            // v2: once it has arrived, the voucher floats (a 4 px bob on 2s) to the split
+T.vEager = q12((T.st3w + T.st2m) / 2);               // v2: between the stamps the right voucher gives a small eager hop
 
 // ------------------------------------------------------------------ shots
 const SHOTS = [
@@ -379,6 +381,18 @@ function zoom6(t) {
 function withZoom(g, Z, fn) { g.save(); g.translate(960 - Z.cx * Z.z, 540 - Z.cy * Z.z); g.scale(Z.z, Z.z); fn(); g.restore(); }
 const Z6 = { z: 2.1, cx: PB.x, cy: PB.y - 90 }, Z6E = { z: Z6.z * (1 + DRIFT.z), cx: Z6.cx, cy: Z6.cy };   // Z6E: 2G's last drawing
 const toScreen6 = (x, y) => ({ x: 960 + (x - Z6E.cx) * Z6E.z, y: 540 + (y - Z6E.cy) * Z6E.z });
+// v2 (retention): the long board's one character beat. As the caption lands, the guard (the keeper of saved things)
+// walks in at the bottom right, under everything, stops and fixes his kepi at it, proud; the push leaves him behind.
+const G6 = { x: 1790, y: 1105, s: 0.62, from: 2020 };
+G6.v = 560 / S * G6.s;   // 2I's walk speed, at this scale
+T.g6In = C5abs.caption + 8 / 12;
+T.g6Stop = T.g6In + Math.ceil((G6.from - G6.x) / G6.v * 12 - 1e-6) / 12;
+function guard6(g, t) {
+  if (t < T.g6In || t >= T.push6 + 12 / 12) return;
+  const d = fl12(t) - T.g6In;
+  const o = t < T.g6Stop ? { pose: 'walk', t: d, x: G6.from - d * G6.v } : { pose: 'hat_fix_v2', t: t - T.g6Stop, x: G6.x };
+  POPP.figure(g, 'guard', Object.assign({ y: G6.y, scale: G6.s, facing: -1 }, o));
+}
 function bottleOnCushion(g, x, y, k, t) {   // k = the cushion's slide (0 off left .. 1 under); x, y = the card floor point
   const cx = x - (1 - k) * 360, top = { x: cx + CU.top.cx, y: y + CU.top.cy };
   POPW.velvetCushion(g, cx, y + 8, CU_S, { view: 'threeQuarter', lw: 2.5 });
@@ -395,6 +409,7 @@ function shot2G(t, g) {
   const Z = zoom6(t);
   withZoom(g, Z, () => {
     conditionsAt(g, t);
+    guard6(g, t);
     if (t >= T.cushion6) {   // paint the card clean behind the bottle, then the cushion slides in and the bottle rides up on it
       g.fillStyle = BT.white; g.beginPath(); g.roundRect(PB.card.x + 2, PB.card.y + 2, PB.card.w - 4, PB.card.h - 4, 16); g.fill();
       g.save(); g.beginPath(); g.roundRect(PB.card.x, PB.card.y - 200, PB.card.w, PB.card.h + 200, 16); g.clip();
@@ -463,13 +478,15 @@ const INV = { x: 1180, top: 784 };
 const INV_A = (() => POPW.museumWing(probeG, { stage: 3, invite: true, inviteX: INV.x, inviteTop: INV.top }).anchors.invite)();
 const STAMP_PT = { x: INV_A.centre.x, y: INV_A.centre.y };     // stamp_v2 lands its face here (opts.aimF), 90 px in front, 109 up
 const STAMP_HIT = T.stamp7 + EP.frameOfDrawing('stamp_v2', 3) / 24;   // the SLAM drawing
+const STAMP_PROUD = T.stamp7 + EP.frameOfDrawing('stamp_v2', 6) / 24;   // the proud drawing (held to "There")
 function guardOpts(t) {   // -> POPP.figure opts for the guard in the wing (page px at scale 1)
   const base = { x: GUARD_AT.x, y: GUARD_AT.y, facing: -1 };
   if (t < T.s3) return Object.assign(base, { pose: 'guard_stand', t });
   if (t < T.usher) return Object.assign(base, { pose: 'look_up', t: t - T.s3 });
   if (t < T.wobble) return Object.assign(base, { pose: 'usher_v2', facing: 1, t: t - T.usher });          // the shoo, on the spot
   if (t < T.stamp7) return Object.assign(base, { pose: 'usher_wobble_v2', facing: 1, t: t - T.wobble });  // stops; the kepi wobbles; proud
-  if (t < T.walkOff) return Object.assign(base, { pose: 'stamp_v2', t: t - T.stamp7, aimF: STAMP_PT });
+  if (t < T.walkOff) return Object.assign(base, { pose: 'stamp_v2', t: t - T.stamp7, aimF: STAMP_PT },
+    t >= STAMP_PROUD ? { mod: { aF: { h: [-.06, .72], b: 1, r: 10 } } } : {});   // v2: proud, the stamp goes behind his back, clear of the card
   if (t < T.trolley) { const d = fl12(t) - T.walkOff; return Object.assign(base, { pose: 'walk', facing: 1, t: d, x: GUARD_AT.x + d * 560 }); }
   const b8 = Object.assign(base, { y: TROL.y });   // §8: in front of the display, on the trolley's line
   // Characters D: the scurry behind the trolley (feet planted at trolleyX + 245), the brake on the stop (his fists ride the
@@ -567,14 +584,17 @@ function workers(g, t, cam) {
 }
 // the tiny wedding invitation: flutters down onto the lectern (World museumWing: invite 'empty' from stage 3, the
 // lectern alone; invite true from the landing on, its card on its lectern), and is stamped NOT TODAY.
-function invitation(g, t, cam) {   // the card in flight (before the landing) and the stamp (after it)
+function invitation(g, t, cam, mark) {   // the card in flight (before the landing), or (mark) the stamp's ink after it
   const k = cam.scale;
+  if (mark) {   // v2: ink on the card, so it draws under the guard (his hand and the stamp cover it while it presses)
+    if (t >= STAMP_HIT && t < T.cafe) BDR.stamp(g, 'NOT TODAY', cam.x + STAMP_PT.x * k, cam.y + (STAMP_PT.y + 4) * k, { size: 13 * k, angle: -10, colour: BT.terracotta, seed: 9, t: t - STAMP_HIT });
+    return;
+  }
   if (t >= T.invIn && t < T.invLand) {   // flutters down from the top left, rocking, onto the lectern
     const u = ramp(t, T.invIn, 6, easeOut), x = lerp(INV_A.centre.x - 300, INV_A.centre.x, u), y = lerp(-80, INV_A.centre.y, u) - Math.sin(u * Math.PI) * 40;
     g.save(); g.translate(cam.x + x * k, cam.y + y * k); g.rotate((1 - u) * 0.6 * Math.cos(D12(t) * 1.7)); g.scale(1, 0.92);
     POPW.inviteCard(g, 0, 0, 0.5 * k, { kind: 'wedding', lw: 2.75 * k }); g.restore();   // = the card World stands on the lectern
   }
-  if (t >= STAMP_HIT && t < T.cafe) BDR.stamp(g, 'NOT TODAY', cam.x + STAMP_PT.x * k, cam.y + (STAMP_PT.y + 4) * k, { size: 13 * k, angle: -10, colour: BT.terracotta, seed: 9, t: t - STAMP_HIT });
 }
 // the insert's frame: the card left of centre, the lectern's lip and the stamp's face in the top half; its top edge
 // (768) is below his chin (about 747 at the slam) and the raised stamp (648) is out of frame, so it comes down into it
@@ -591,6 +611,7 @@ function shot2I(t, g) {
     if (t >= ts && dk(t, ts) < 4 && POPW.fx && POPW.fx.dust) for (const [px, py] of pts) POPW.fx.dust(g, cam.x + px * k, cam.y + py * k, 0.8 * k, t - ts, { colour: 'white', bg: 'bottle' });   // bg: its outline drawings fill with the wing's field (fx.dust's default is pink)
   workers(g, t, cam);
   cake8(g, t, cam);
+  invitation(g, t, cam, true);
   const go = guardOpts(t);
   POPP.figure(g, 'guard', Object.assign({}, go, { x: cam.x + go.x * k, y: cam.y + go.y * k, scale: S * k }, go.aimF ? { aimF: { x: cam.x + go.aimF.x * k, y: cam.y + go.aimF.y * k } } : {}));
   invitation(g, t, cam);
@@ -620,8 +641,12 @@ const VOU2 = [{ x: 560, y: 540, s: 1.25, rot: -0.04 }, { x: 1360, y: 540, s: 1.2
 function vouchers2J(t) {
   const a = ramp(t, T.vIn, 6, easeOut), sp = ramp(t, T.vSplit, 6);
   const hop = t >= T.vCake && dk(t, T.vCake) < 4 ? [12, 26, 12, 0][dk(t, T.vCake)] : 0, wig = t >= T.vCafe && dk(t, T.vCafe) < 4 ? [0.05, -0.04, 0.02, 0][dk(t, T.vCafe)] : 0;
-  const base = { x: lerp(960, 960, a), y: lerp(600, 520, a) - hop, s: lerp(0.3, 1.6, a), rot: lerp(-0.4, -0.03, a) + wig };
-  return t < T.vSplit ? [base] : VOU2.map(v => ({ x: lerp(base.x, v.x, sp), y: lerp(base.y, v.y, sp), s: lerp(base.s, v.s, sp), rot: lerp(base.rot, v.rot, sp) }));
+  const bob = t >= T.vFloat ? 4 * Math.sin((fl12(t) - T.vFloat) * Math.PI) : 0;   // a 2 s float (0 on its arrival)
+  const base = { x: lerp(960, 960, a), y: lerp(600, 520, a) - hop - bob, s: lerp(0.3, 1.6, a), rot: lerp(-0.4, -0.03, a) + wig };
+  if (t < T.vSplit) return [base];
+  const eager = t >= T.vEager && dk(t, T.vEager) < 4 ? dk(t, T.vEager) : -1;   // the right one: a small eager hop (it lands back on VOU2)
+  return VOU2.map((v, i) => ({ x: lerp(base.x, v.x, sp), y: lerp(base.y, v.y, sp) - (i && eager >= 0 ? [6, 14, 6, 0][eager] : 0), s: lerp(base.s, v.s, sp),
+    rot: lerp(base.rot, v.rot, sp) + (i && eager >= 0 ? [-0.02, 0.025, -0.01, 0][eager] : 0) }));
 }
 
 function drawAct(t, g) {
@@ -694,6 +719,8 @@ function buildCues() {
   C.cue('cond.restrike', C5abs.pulse[0], 'foley', '"deciding not to use": the X re-strikes');
   C.cue('bottle.glint6', T.sparkle6, 'music', '"saving it for later": the bottle on its cushion glints');
   C.cue('bottle.glint7', T.worthy, 'music', '"seem worthy of it": the bottle glints on its landing');
+  C.cue('guard.in6', T.g6In, 'foley', 'under the caption: the guard walks in at the bottom right (small footsteps) ...');
+  C.cue('guard.hat6', T.g6Stop, 'foley', '... stops and fixes his kepi at the caption, proud (the push leaves him behind)');
   C.cue('cam.push6', T.push6, 'camera', '"Across six studies": push into the PRIOR PASS bottle');
   C.cue('cushion.slide', T.cushion6, 'foley', '"more special": a velvet cushion slides under it, the bottle rides up');
   C.cue('spiral.swell', T.spiral, 'music', '"They call this": the cushion swells into the stair base');
@@ -737,6 +764,7 @@ function buildCues() {
   C.cue('voucher.wiggle', T.vCafe, 'foley', '"French pastry café": the voucher wiggles');
   C.cue('voucher.split', T.vSplit, 'foley', '"One group": two identical vouchers');
   C.cue('stamp.3w', T.st3w, 'foley', '3 WEEKS stamp');
+  C.cue('voucher.eager', T.vEager, 'foley', 'between the stamps: the right voucher gives a small eager hop (a paper flick)');
   C.cue('stamp.2m', T.st2m, 'foley', '2 MONTHS stamp');
   return C.export();
 }
