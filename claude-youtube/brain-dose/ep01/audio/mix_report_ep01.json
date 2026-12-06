@@ -47,16 +47,21 @@
  "true_peak_dbtp": -2.3,
  "master_gain_db": 11.37,
  "limiter_max_db": 1.97,
- "limiter_over_1db_ms": 129,
+ "limiter_over_1db_ms": 169,
  "limiter_deepest": [
   {
-   "t": 46.333,
+   "t": 46.336,
    "db": 1.97,
    "what": "vo"
   },
   {
-   "t": 361.112,
-   "db": 1.48,
+   "t": 69.677,
+   "db": 1.61,
+   "what": "vo"
+  },
+  {
+   "t": 361.11,
+   "db": 1.49,
    "what": "vo"
   },
   {
@@ -65,48 +70,43 @@
    "what": "vo"
   },
   {
-   "t": 124.942,
+   "t": 124.941,
    "db": 1.09,
    "what": "vo"
   },
   {
-   "t": 290.187,
+   "t": 87.922,
+   "db": 0.97,
+   "what": "vo"
+  },
+  {
+   "t": 290.188,
    "db": 0.88,
    "what": "vo"
   },
   {
-   "t": 82.561,
+   "t": 82.562,
    "db": 0.84,
    "what": "vo"
   },
   {
-   "t": 278.647,
+   "t": 278.645,
    "db": 0.82,
    "what": "vo"
   },
   {
-   "t": 376.427,
+   "t": 376.428,
    "db": 0.82,
    "what": "vo"
   },
   {
-   "t": 336.09,
+   "t": 336.091,
    "db": 0.8,
    "what": "vo"
   },
   {
-   "t": 337.699,
-   "db": 0.73,
-   "what": "vo"
-  },
-  {
-   "t": 351.279,
-   "db": 0.72,
-   "what": "vo"
-  },
-  {
-   "t": 342.489,
-   "db": 0.71,
+   "t": 337.701,
+   "db": 0.74,
    "what": "vo"
   }
  ],
@@ -123,13 +123,13 @@
    "voice_over_music_median_lu": 15.3
   },
   "2": {
-   "lufs": -13.82,
+   "lufs": -13.84,
    "music_lufs": -29.55,
    "voice_over_music_median_lu": 16.5
   },
   "3": {
    "lufs": -14.14,
-   "music_lufs": -30.03,
+   "music_lufs": -30.02,
    "voice_over_music_median_lu": 16.4
   },
   "4": {
@@ -522,6 +522,8 @@
    "over_voice_or_music_db": -5.0,
    "attack_s": 14.6667,
    "attack_frame": 352,
+   "main_s": 14.6667,
+   "main_frame": 352,
    "unmasked_db": 35.1,
    "unmasked_band_hz": 800
   },
@@ -548,6 +550,8 @@
    "over_voice_or_music_db": -8.3,
    "attack_s": 14.75,
    "attack_frame": 354,
+   "main_s": 14.75,
+   "main_frame": 354,
    "unmasked_db": 14.8,
    "unmasked_band_hz": 400
   },
@@ -574,6 +578,8 @@
    "over_voice_or_music_db": -3.3,
    "attack_s": 14.9167,
    "attack_frame": 358,
+   "main_s": 14.9167,
+   "main_frame": 358,
    "unmasked_db": 20.8,
    "unmasked_band_hz": 800
   },
@@ -600,6 +606,8 @@
    "over_voice_or_music_db": -8.5,
    "attack_s": 15.0,
    "attack_frame": 360,
+   "main_s": 15.0,
+   "main_frame": 360,
    "unmasked_db": 9.0,
    "unmasked_band_hz": 400
   },
@@ -626,6 +634,8 @@
    "over_voice_or_music_db": -20.0,
    "attack_s": 15.25,
    "attack_frame": 366,
+   "main_s": 15.25,
+   "main_frame": 366,
    "unmasked_db": 3.8,
    "unmasked_band_hz": 635
   },
@@ -652,6 +662,8 @@
    "over_voice_or_music_db": -21.0,
    "attack_s": 15.5833,
    "attack_frame": 374,
+   "main_s": 15.5833,
+   "main_frame": 374,
    "unmasked_db": 6.0,
    "unmasked_band_hz": 800
   },
@@ -678,6 +690,8 @@
    "over_voice_or_music_db": -17.9,
    "attack_s": 15.9167,
    "attack_frame": 382,
+   "main_s": 15.9167,
+   "main_frame": 382,
    "unmasked_db": 16.4,
    "unmasked_band_hz": 635
   },
@@ -704,6 +718,8 @@
    "over_voice_or_music_db": -19.1,
    "attack_s": 16.25,
    "attack_frame": 390,
+   "main_s": 16.25,
+   "main_frame": 390,
    "unmasked_db": 7.5,
    "unmasked_band_hz": 635
   },
@@ -726,10 +742,12 @@
    ],
    "governor_db": 0.0,
    "why": "",
-   "fx_loud_db": -32.5,
+   "fx_loud_db": -32.4,
    "over_voice_or_music_db": -19.0,
    "attack_s": 16.5833,
    "attack_frame": 398,
+   "main_s": 16.5833,
+   "main_frame": 398,
    "unmasked_db": -5.0,
    "unmasked_band_hz": 635
   },
@@ -756,6 +774,8 @@
    "over_voice_or_music_db": -20.0,
    "attack_s": 16.9167,
    "attack_frame": 406,
+   "main_s": 16.9167,
+   "main_frame": 406,
    "unmasked_db": -2.7,
    "unmasked_band_hz": 800
   },
@@ -782,6 +802,8 @@
    "over_voice_or_music_db": -19.7,
    "attack_s": 17.25,
    "attack_frame": 414,
+   "main_s": 17.25,
+   "main_frame": 414,
    "unmasked_db": 0.1,
    "unmasked_band_hz": 635
   },
@@ -808,6 +830,8 @@
    "over_voice_or_music_db": -17.5,
    "attack_s": 17.5833,
    "attack_frame": 422,
+   "main_s": 17.5833,
+   "main_frame": 422,
    "unmasked_db": 4.4,
    "unmasked_band_hz": 800
   },
@@ -831,6 +855,8 @@
    "over_voice_or_music_db": 13.5,
    "attack_s": 17.75,
    "attack_frame": 426,
+   "main_s": 17.75,
+   "main_frame": 426,
    "unmasked_db": 40.7,
    "unmasked_band_hz": 10159
   },
@@ -854,6 +880,8 @@
    "over_voice_or_music_db": 15.5,
    "attack_s": 17.9583,
    "attack_frame": 431,
+   "main_s": 18.0997,
+   "main_frame": 434,
    "unmasked_db": 61.5,
    "unmasked_band_hz": 5080
   },
@@ -877,6 +905,8 @@
    "over_voice_or_music_db": -16.2,
    "attack_s": 21.1667,
    "attack_frame": 508,
+   "main_s": 21.1667,
+   "main_frame": 508,
    "unmasked_db": 6.1,
    "unmasked_band_hz": 5080
   },
@@ -900,6 +930,8 @@
    "over_voice_or_music_db": -14.8,
    "attack_s": 30.3333,
    "attack_frame": 728,
+   "main_s": 30.3333,
+   "main_frame": 728,
    "unmasked_db": 18.0,
    "unmasked_band_hz": 5080
   },
@@ -926,6 +958,8 @@
    "over_voice_or_music_db": -15.8,
    "attack_s": 30.4583,
    "attack_frame": 731,
+   "main_s": 30.4583,
+   "main_frame": 731,
    "unmasked_db": -11.4,
    "unmasked_band_hz": 800
   },
@@ -949,6 +983,8 @@
    "over_voice_or_music_db": -14.8,
    "attack_s": 30.5833,
    "attack_frame": 734,
+   "main_s": 30.5839,
+   "main_frame": 734,
    "unmasked_db": 5.3,
    "unmasked_band_hz": 504
   },
@@ -972,6 +1008,8 @@
    "over_voice_or_music_db": -11.9,
    "attack_s": 31.1667,
    "attack_frame": 748,
+   "main_s": 31.1667,
+   "main_frame": 748,
    "unmasked_db": 5.9,
    "unmasked_band_hz": 800
   },
@@ -995,6 +1033,8 @@
    "over_voice_or_music_db": -12.6,
    "attack_s": 31.25,
    "attack_frame": 750,
+   "main_s": 31.2493,
+   "main_frame": 749,
    "unmasked_db": 24.1,
    "unmasked_band_hz": 8063
   },
@@ -1021,6 +1061,8 @@
    "over_voice_or_music_db": -13.6,
    "attack_s": 33.263,
    "attack_frame": 798,
+   "main_s": 33.3619,
+   "main_frame": 800,
    "unmasked_db": 26.0,
    "unmasked_band_hz": 5080
   },
@@ -1044,6 +1086,8 @@
    "over_voice_or_music_db": -2.4,
    "attack_s": 34.0833,
    "attack_frame": 818,
+   "main_s": 34.1905,
+   "main_frame": 820,
    "unmasked_db": 27.3,
    "unmasked_band_hz": 6400
   },
@@ -1067,6 +1111,8 @@
    "over_voice_or_music_db": -11.4,
    "attack_s": 34.0833,
    "attack_frame": 818,
+   "main_s": 34.0841,
+   "main_frame": 818,
    "unmasked_db": -1.4,
    "unmasked_band_hz": 10159
   },
@@ -1090,6 +1136,8 @@
    "over_voice_or_music_db": -13.7,
    "attack_s": 34.9167,
    "attack_frame": 838,
+   "main_s": 34.9379,
+   "main_frame": 838,
    "unmasked_db": 22.3,
    "unmasked_band_hz": 5080
   },
@@ -1116,6 +1164,8 @@
    "over_voice_or_music_db": -14.2,
    "attack_s": 36.4947,
    "attack_frame": 875,
+   "main_s": 36.5164,
+   "main_frame": 876,
    "unmasked_db": 22.6,
    "unmasked_band_hz": 8063
   },
@@ -1139,6 +1189,8 @@
    "over_voice_or_music_db": -2.3,
    "attack_s": 37.25,
    "attack_frame": 894,
+   "main_s": 37.3799,
+   "main_frame": 897,
    "unmasked_db": 14.0,
    "unmasked_band_hz": 3200
   },
@@ -1165,6 +1217,8 @@
    "over_voice_or_music_db": -7.7,
    "attack_s": 37.292,
    "attack_frame": 895,
+   "main_s": 37.2919,
+   "main_frame": 895,
    "unmasked_db": 12.0,
    "unmasked_band_hz": 800
   },
@@ -1191,6 +1245,8 @@
    "over_voice_or_music_db": -9.2,
    "attack_s": 39.2367,
    "attack_frame": 941,
+   "main_s": 39.2426,
+   "main_frame": 941,
    "unmasked_db": 5.2,
    "unmasked_band_hz": 635
   },
@@ -1217,6 +1273,8 @@
    "over_voice_or_music_db": -15.6,
    "attack_s": 40.2497,
    "attack_frame": 966,
+   "main_s": 40.2896,
+   "main_frame": 966,
    "unmasked_db": 31.1,
    "unmasked_band_hz": 8063
   },
@@ -1240,6 +1298,8 @@
    "over_voice_or_music_db": -25.1,
    "attack_s": 40.5,
    "attack_frame": 972,
+   "main_s": 40.5,
+   "main_frame": 972,
    "unmasked_db": -3.1,
    "unmasked_band_hz": 635
   },
@@ -1263,6 +1323,8 @@
    "over_voice_or_music_db": -4.5,
    "attack_s": 41.7013,
    "attack_frame": 1000,
+   "main_s": 42.4499,
+   "main_frame": 1018,
    "unmasked_db": 26.8,
    "unmasked_band_hz": 5080
   },
@@ -1286,6 +1348,8 @@
    "over_voice_or_music_db": -24.4,
    "attack_s": 40.8333,
    "attack_frame": 980,
+   "main_s": 40.8333,
+   "main_frame": 980,
    "unmasked_db": -10.1,
    "unmasked_band_hz": 800
   },
@@ -1309,6 +1373,8 @@
    "over_voice_or_music_db": -23.6,
    "attack_s": 41.1667,
    "attack_frame": 988,
+   "main_s": 41.1667,
+   "main_frame": 988,
    "unmasked_db": 6.6,
    "unmasked_band_hz": 800
   },
@@ -1332,6 +1398,8 @@
    "over_voice_or_music_db": -22.2,
    "attack_s": 41.5,
    "attack_frame": 996,
+   "main_s": 41.5,
+   "main_frame": 996,
    "unmasked_db": 1.3,
    "unmasked_band_hz": 635
   },
@@ -1355,6 +1423,8 @@
    "over_voice_or_music_db": -21.4,
    "attack_s": 41.8333,
    "attack_frame": 1004,
+   "main_s": 41.8333,
+   "main_frame": 1004,
    "unmasked_db": 4.6,
    "unmasked_band_hz": 635
   },
@@ -1378,6 +1448,8 @@
    "over_voice_or_music_db": -17.3,
    "attack_s": 42.1667,
    "attack_frame": 1012,
+   "main_s": 42.1667,
+   "main_frame": 1012,
    "unmasked_db": -6.6,
    "unmasked_band_hz": 635
   },
@@ -1401,6 +1473,8 @@
    "over_voice_or_music_db": -22.0,
    "attack_s": 42.5,
    "attack_frame": 1020,
+   "main_s": 42.5,
+   "main_frame": 1020,
    "unmasked_db": -11.2,
    "unmasked_band_hz": 800
   },
@@ -1427,6 +1501,8 @@
    "over_voice_or_music_db": -9.5,
    "attack_s": 42.625,
    "attack_frame": 1023,
+   "main_s": 42.7343,
+   "main_frame": 1025,
    "unmasked_db": 15.6,
    "unmasked_band_hz": 10159
   },
@@ -1450,6 +1526,8 @@
    "over_voice_or_music_db": -21.5,
    "attack_s": 42.8333,
    "attack_frame": 1028,
+   "main_s": 42.8333,
+   "main_frame": 1028,
    "unmasked_db": -8.4,
    "unmasked_band_hz": 635
   },
@@ -1473,6 +1551,8 @@
    "over_voice_or_music_db": -22.0,
    "attack_s": 43.1667,
    "attack_frame": 1036,
+   "main_s": 43.1667,
+   "main_frame": 1036,
    "unmasked_db": -7.3,
    "unmasked_band_hz": 504
   },
@@ -1496,6 +1576,8 @@
    "over_voice_or_music_db": -15.5,
    "attack_s": 43.5,
    "attack_frame": 1044,
+   "main_s": 43.5,
+   "main_frame": 1044,
    "unmasked_db": 17.8,
    "unmasked_band_hz": 1008
   },
@@ -1519,6 +1601,8 @@
    "over_voice_or_music_db": 8.7,
    "attack_s": 44.0833,
    "attack_frame": 1058,
+   "main_s": 44.0833,
+   "main_frame": 1058,
    "unmasked_db": 37.4,
    "unmasked_band_hz": 635
   },
@@ -1542,6 +1626,8 @@
    "over_voice_or_music_db": -3.3,
    "attack_s": 44.3333,
    "attack_frame": 1064,
+   "main_s": 44.3333,
+   "main_frame": 1064,
    "unmasked_db": 22.2,
    "unmasked_band_hz": 635
   },
@@ -1565,6 +1651,8 @@
    "over_voice_or_music_db": -9.3,
    "attack_s": 45.5,
    "attack_frame": 1092,
+   "main_s": 45.5,
+   "main_frame": 1092,
    "unmasked_db": 32.1,
    "unmasked_band_hz": 10159
   },
@@ -1588,6 +1676,8 @@
    "over_voice_or_music_db": -9.6,
    "attack_s": 46.3333,
    "attack_frame": 1112,
+   "main_s": 46.3333,
+   "main_frame": 1112,
    "unmasked_db": 22.5,
    "unmasked_band_hz": 635
   },
@@ -1611,6 +1701,8 @@
    "over_voice_or_music_db": -15.5,
    "attack_s": 46.3393,
    "attack_frame": 1112,
+   "main_s": 46.3387,
+   "main_frame": 1112,
    "unmasked_db": 27.1,
    "unmasked_band_hz": 5080
   },
@@ -1634,6 +1726,8 @@
    "over_voice_or_music_db": -14.8,
    "attack_s": 46.4167,
    "attack_frame": 1114,
+   "main_s": 46.4167,
+   "main_frame": 1114,
    "unmasked_db": -6.7,
    "unmasked_band_hz": 800
   },
@@ -1657,6 +1751,8 @@
    "over_voice_or_music_db": 12.7,
    "attack_s": 47.3161,
    "attack_frame": 1135,
+   "main_s": 47.3163,
+   "main_frame": 1135,
    "unmasked_db": 39.0,
    "unmasked_band_hz": 5080
   },
@@ -1680,6 +1776,8 @@
    "over_voice_or_music_db": 10.9,
    "attack_s": 47.375,
    "attack_frame": 1137,
+   "main_s": 47.375,
+   "main_frame": 1137,
    "unmasked_db": 9.1,
    "unmasked_band_hz": 10159
   },
@@ -1703,6 +1801,8 @@
    "over_voice_or_music_db": 5.6,
    "attack_s": 47.4167,
    "attack_frame": 1138,
+   "main_s": 47.4167,
+   "main_frame": 1138,
    "unmasked_db": 2.0,
    "unmasked_band_hz": 1270
   },
@@ -1729,6 +1829,8 @@
    "over_voice_or_music_db": -13.6,
    "attack_s": 49.3935,
    "attack_frame": 1185,
+   "main_s": 49.5773,
+   "main_frame": 1189,
    "unmasked_db": 7.3,
    "unmasked_band_hz": 8063
   },
@@ -1752,6 +1854,8 @@
    "over_voice_or_music_db": -14.8,
    "attack_s": 57.2439,
    "attack_frame": 1373,
+   "main_s": 57.2734,
+   "main_frame": 1374,
    "unmasked_db": 3.2,
    "unmasked_band_hz": 635
   },
@@ -1775,6 +1879,8 @@
    "over_voice_or_music_db": -16.8,
    "attack_s": 59.6667,
    "attack_frame": 1432,
+   "main_s": 59.6667,
+   "main_frame": 1432,
    "unmasked_db": 0.1,
    "unmasked_band_hz": 5080
   },
@@ -1798,6 +1904,8 @@
    "over_voice_or_music_db": -22.7,
    "attack_s": 61.0833,
    "attack_frame": 1466,
+   "main_s": 61.0833,
+   "main_frame": 1466,
    "unmasked_db": -17.6,
    "unmasked_band_hz": 2016
   },
@@ -1821,6 +1929,8 @@
    "over_voice_or_music_db": -19.6,
    "attack_s": 68.0,
    "attack_frame": 1632,
+   "main_s": 68.0,
+   "main_frame": 1632,
    "unmasked_db": 18.2,
    "unmasked_band_hz": 5080
   },
@@ -1844,6 +1954,8 @@
    "over_voice_or_music_db": -24.2,
    "attack_s": 69.1007,
    "attack_frame": 1658,
+   "main_s": 69.1066,
+   "main_frame": 1658,
    "unmasked_db": 3.4,
    "unmasked_band_hz": 5080
   },
@@ -1863,20 +1975,22 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "OPEN TONIGHT drops in",
-   "fx_loud_db": -32.9,
+   "fx_loud_db": -33.0,
    "over_voice_or_music_db": -22.2,
    "attack_s": 69.3801,
    "attack_frame": 1665,
-   "unmasked_db": 22.1,
-   "unmasked_band_hz": 5080
+   "main_s": 69.479,
+   "main_frame": 1667,
+   "unmasked_db": 13.6,
+   "unmasked_band_hz": 10159
   },
   {
    "sound": "cork_pop",
    "at": "a2.cork.pop1",
    "t": 69.6667,
    "frame": 1672,
-   "start": 69.5507,
-   "align": "onset",
+   "start": 69.3343,
+   "align": "main",
    "class": "story",
    "rel_db": -12.0,
    "on_word": true,
@@ -1885,39 +1999,43 @@
    "pan": -0.12,
    "verb": null,
    "governor_db": 0.0,
-   "why": "left half: the cork comes out",
-   "fx_loud_db": -22.9,
-   "over_voice_or_music_db": -11.6,
-   "attack_s": 69.6667,
-   "attack_frame": 1672,
-   "unmasked_db": 17.3,
+   "why": "left half: the cork comes out (the pop on the frame the cork appears; the twist plays before it)",
+   "fx_loud_db": -23.5,
+   "over_voice_or_music_db": -12.5,
+   "attack_s": 69.4503,
+   "attack_frame": 1666,
+   "main_s": 69.6666,
+   "main_frame": 1672,
+   "unmasked_db": 13.5,
    "unmasked_band_hz": 800
   },
   {
    "sound": "pour",
    "at": [
     "a2.cork.pop1",
-    0.42
+    0.166666667
    ],
-   "t": 70.0867,
-   "frame": 1682,
-   "start": 70.0867,
+   "t": 69.8333,
+   "frame": 1676,
+   "start": 69.8333,
    "align": "start",
    "class": "small",
-   "rel_db": -12.0,
-   "on_word": false,
-   "gain_db": -21.7,
+   "rel_db": -17.0,
+   "on_word": true,
+   "gain_db": -26.7,
    "peak_capped": false,
    "pan": -0.12,
    "verb": null,
    "governor_db": 0.0,
-   "why": "then the pour",
-   "fx_loud_db": -22.9,
-   "over_voice_or_music_db": -8.3,
-   "attack_s": 70.3147,
-   "attack_frame": 1687,
-   "unmasked_db": 30.1,
-   "unmasked_band_hz": 1008
+   "why": "then the pour, from the frame the glasses fill (cue + 4)",
+   "fx_loud_db": -27.9,
+   "over_voice_or_music_db": -13.5,
+   "attack_s": 70.0613,
+   "attack_frame": 1681,
+   "main_s": 70.6058,
+   "main_frame": 1694,
+   "unmasked_db": 12.7,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "card_2",
@@ -1939,7 +2057,9 @@
    "over_voice_or_music_db": -18.6,
    "attack_s": 71.0361,
    "attack_frame": 1704,
-   "unmasked_db": -0.9,
+   "main_s": 71.0324,
+   "main_frame": 1704,
+   "unmasked_db": -0.5,
    "unmasked_band_hz": 2016
   },
   {
@@ -1962,6 +2082,8 @@
    "over_voice_or_music_db": -15.6,
    "attack_s": 71.0833,
    "attack_frame": 1706,
+   "main_s": 71.1437,
+   "main_frame": 1707,
    "unmasked_db": 4.5,
    "unmasked_band_hz": 8063
   },
@@ -1985,6 +2107,8 @@
    "over_voice_or_music_db": -13.6,
    "attack_s": 71.25,
    "attack_frame": 1710,
+   "main_s": 71.25,
+   "main_frame": 1710,
    "unmasked_db": 7.9,
    "unmasked_band_hz": 1600
   },
@@ -2008,6 +2132,8 @@
    "over_voice_or_music_db": 8.2,
    "attack_s": 72.9167,
    "attack_frame": 1750,
+   "main_s": 72.9167,
+   "main_frame": 1750,
    "unmasked_db": 37.4,
    "unmasked_band_hz": 2540
   },
@@ -2031,6 +2157,8 @@
    "over_voice_or_music_db": -16.2,
    "attack_s": 73.7335,
    "attack_frame": 1769,
+   "main_s": 73.7734,
+   "main_frame": 1770,
    "unmasked_db": 13.4,
    "unmasked_band_hz": 5080
   },
@@ -2057,6 +2185,8 @@
    "over_voice_or_music_db": -17.2,
    "attack_s": 73.7967,
    "attack_frame": 1771,
+   "main_s": 73.8956,
+   "main_frame": 1773,
    "unmasked_db": 10.3,
    "unmasked_band_hz": 8063
   },
@@ -2080,6 +2210,8 @@
    "over_voice_or_music_db": -15.9,
    "attack_s": 76.4167,
    "attack_frame": 1834,
+   "main_s": 76.4167,
+   "main_frame": 1834,
    "unmasked_db": 2.8,
    "unmasked_band_hz": 5080
   },
@@ -2103,6 +2235,8 @@
    "over_voice_or_music_db": -16.5,
    "attack_s": 76.6128,
    "attack_frame": 1838,
+   "main_s": 76.6127,
+   "main_frame": 1838,
    "unmasked_db": 1.4,
    "unmasked_band_hz": 8063
   },
@@ -2126,6 +2260,8 @@
    "over_voice_or_music_db": -25.4,
    "attack_s": 81.4167,
    "attack_frame": 1954,
+   "main_s": 81.4167,
+   "main_frame": 1954,
    "unmasked_db": 7.8,
    "unmasked_band_hz": 10159
   },
@@ -2149,6 +2285,8 @@
    "over_voice_or_music_db": -26.1,
    "attack_s": 85.434,
    "attack_frame": 2050,
+   "main_s": 85.4399,
+   "main_frame": 2050,
    "unmasked_db": -12.8,
    "unmasked_band_hz": 504
   },
@@ -2169,19 +2307,21 @@
    "governor_db": 0.0,
    "why": "OPEN TONIGHT",
    "fx_loud_db": -33.1,
-   "over_voice_or_music_db": -22.0,
+   "over_voice_or_music_db": -21.6,
    "attack_s": 87.6301,
    "attack_frame": 2103,
-   "unmasked_db": 22.0,
-   "unmasked_band_hz": 5080
+   "main_s": 87.729,
+   "main_frame": 2105,
+   "unmasked_db": 12.0,
+   "unmasked_band_hz": 10159
   },
   {
    "sound": "cork_pop",
    "at": "a2.cork.pop2",
    "t": 87.9167,
    "frame": 2110,
-   "start": 87.8007,
-   "align": "onset",
+   "start": 87.5843,
+   "align": "main",
    "class": "story",
    "rel_db": -13.0,
    "on_word": true,
@@ -2190,39 +2330,43 @@
    "pan": -0.12,
    "verb": null,
    "governor_db": 0.0,
-   "why": "left half: cork out",
-   "fx_loud_db": -23.9,
-   "over_voice_or_music_db": -12.8,
-   "attack_s": 87.9177,
-   "attack_frame": 2110,
-   "unmasked_db": 19.9,
+   "why": "left half: cork out (the pop on the cue)",
+   "fx_loud_db": -24.7,
+   "over_voice_or_music_db": -13.2,
+   "attack_s": 87.7003,
+   "attack_frame": 2104,
+   "main_s": 87.9166,
+   "main_frame": 2110,
+   "unmasked_db": 12.0,
    "unmasked_band_hz": 800
   },
   {
    "sound": "pour",
    "at": [
     "a2.cork.pop2",
-    0.42
+    0.166666667
    ],
-   "t": 88.3367,
-   "frame": 2120,
-   "start": 88.3367,
+   "t": 88.0833,
+   "frame": 2114,
+   "start": 88.0833,
    "align": "start",
    "class": "small",
-   "rel_db": -17.0,
-   "on_word": true,
-   "gain_db": -26.7,
+   "rel_db": -12.0,
+   "on_word": false,
+   "gain_db": -21.7,
    "peak_capped": false,
    "pan": -0.12,
    "verb": null,
    "governor_db": 0.0,
-   "why": "pour",
-   "fx_loud_db": -28.0,
-   "over_voice_or_music_db": -10.4,
-   "attack_s": 88.5647,
-   "attack_frame": 2125,
-   "unmasked_db": 16.5,
-   "unmasked_band_hz": 5080
+   "why": "pour, from the frame the glasses fill (cue + 4)",
+   "fx_loud_db": -22.9,
+   "over_voice_or_music_db": -9.9,
+   "attack_s": 88.3113,
+   "attack_frame": 2119,
+   "main_s": 88.8558,
+   "main_frame": 2132,
+   "unmasked_db": 26.8,
+   "unmasked_band_hz": 6400
   },
   {
    "sound": "card_2",
@@ -2244,6 +2388,8 @@
    "over_voice_or_music_db": -19.4,
    "attack_s": 90.4527,
    "attack_frame": 2170,
+   "main_s": 90.449,
+   "main_frame": 2170,
    "unmasked_db": 4.6,
    "unmasked_band_hz": 8063
   },
@@ -2267,6 +2413,8 @@
    "over_voice_or_music_db": -16.9,
    "attack_s": 93.095,
    "attack_frame": 2234,
+   "main_s": 93.45,
+   "main_frame": 2242,
    "unmasked_db": -0.6,
    "unmasked_band_hz": 635
   },
@@ -2290,6 +2438,8 @@
    "over_voice_or_music_db": 7.7,
    "attack_s": 94.5,
    "attack_frame": 2268,
+   "main_s": 94.5,
+   "main_frame": 2268,
    "unmasked_db": 34.0,
    "unmasked_band_hz": 6400
   },
@@ -2313,6 +2463,8 @@
    "over_voice_or_music_db": -19.3,
    "attack_s": 95.3168,
    "attack_frame": 2287,
+   "main_s": 95.3567,
+   "main_frame": 2288,
    "unmasked_db": 7.8,
    "unmasked_band_hz": 8063
   },
@@ -2339,6 +2491,8 @@
    "over_voice_or_music_db": -20.2,
    "attack_s": 95.4527,
    "attack_frame": 2290,
+   "main_s": 95.449,
+   "main_frame": 2290,
    "unmasked_db": -2.2,
    "unmasked_band_hz": 10159
   },
@@ -2362,6 +2516,8 @@
    "over_voice_or_music_db": -12.5,
    "attack_s": 95.4652,
    "attack_frame": 2291,
+   "main_s": 95.6066,
+   "main_frame": 2294,
    "unmasked_db": 25.1,
    "unmasked_band_hz": 5080
   },
@@ -2385,6 +2541,8 @@
    "over_voice_or_music_db": -19.6,
    "attack_s": 97.6204,
    "attack_frame": 2342,
+   "main_s": 97.69,
+   "main_frame": 2344,
    "unmasked_db": 10.6,
    "unmasked_band_hz": 5080
   },
@@ -2411,6 +2569,8 @@
    "over_voice_or_music_db": -22.1,
    "attack_s": 102.9167,
    "attack_frame": 2470,
+   "main_s": 102.9167,
+   "main_frame": 2470,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -2437,6 +2597,8 @@
    "over_voice_or_music_db": -23.1,
    "attack_s": 103.0,
    "attack_frame": 2472,
+   "main_s": 103.0,
+   "main_frame": 2472,
    "unmasked_db": -10.6,
    "unmasked_band_hz": 1008
   },
@@ -2463,6 +2625,8 @@
    "over_voice_or_music_db": -22.1,
    "attack_s": 103.0833,
    "attack_frame": 2474,
+   "main_s": 103.0833,
+   "main_frame": 2474,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -2489,6 +2653,8 @@
    "over_voice_or_music_db": -22.1,
    "attack_s": 103.1667,
    "attack_frame": 2476,
+   "main_s": 103.1667,
+   "main_frame": 2476,
    "unmasked_db": 1.5,
    "unmasked_band_hz": 2016
   },
@@ -2515,6 +2681,8 @@
    "over_voice_or_music_db": -20.4,
    "attack_s": 103.25,
    "attack_frame": 2478,
+   "main_s": 103.25,
+   "main_frame": 2478,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -2538,6 +2706,8 @@
    "over_voice_or_music_db": -18.2,
    "attack_s": 105.4447,
    "attack_frame": 2530,
+   "main_s": 105.6086,
+   "main_frame": 2534,
    "unmasked_db": 11.4,
    "unmasked_band_hz": 8063
   },
@@ -2564,6 +2734,8 @@
    "over_voice_or_music_db": -19.1,
    "attack_s": 105.6947,
    "attack_frame": 2536,
+   "main_s": 105.8586,
+   "main_frame": 2540,
    "unmasked_db": 18.7,
    "unmasked_band_hz": 10159
   },
@@ -2587,6 +2759,8 @@
    "over_voice_or_music_db": -21.6,
    "attack_s": 112.8333,
    "attack_frame": 2708,
+   "main_s": 112.8333,
+   "main_frame": 2708,
    "unmasked_db": -16.6,
    "unmasked_band_hz": 10159
   },
@@ -2613,6 +2787,8 @@
    "over_voice_or_music_db": -21.6,
    "attack_s": 112.875,
    "attack_frame": 2709,
+   "main_s": 112.875,
+   "main_frame": 2709,
    "unmasked_db": -5.7,
    "unmasked_band_hz": 1600
   },
@@ -2639,6 +2815,8 @@
    "over_voice_or_music_db": -20.5,
    "attack_s": 115.5,
    "attack_frame": 2772,
+   "main_s": 115.5,
+   "main_frame": 2772,
    "unmasked_db": -9.5,
    "unmasked_band_hz": 1600
   },
@@ -2665,6 +2843,8 @@
    "over_voice_or_music_db": -21.5,
    "attack_s": 115.5833,
    "attack_frame": 2774,
+   "main_s": 115.5833,
+   "main_frame": 2774,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -2691,6 +2871,8 @@
    "over_voice_or_music_db": -20.7,
    "attack_s": 115.6667,
    "attack_frame": 2776,
+   "main_s": 115.6667,
+   "main_frame": 2776,
    "unmasked_db": 0.6,
    "unmasked_band_hz": 2016
   },
@@ -2717,6 +2899,8 @@
    "over_voice_or_music_db": -21.6,
    "attack_s": 115.75,
    "attack_frame": 2778,
+   "main_s": 115.75,
+   "main_frame": 2778,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -2740,6 +2924,8 @@
    "over_voice_or_music_db": -20.2,
    "attack_s": 124.528,
    "attack_frame": 2988,
+   "main_s": 124.6919,
+   "main_frame": 2992,
    "unmasked_db": 4.2,
    "unmasked_band_hz": 800
   },
@@ -2766,6 +2952,8 @@
    "over_voice_or_music_db": -22.3,
    "attack_s": 124.778,
    "attack_frame": 2994,
+   "main_s": 124.9419,
+   "main_frame": 2998,
    "unmasked_db": 26.1,
    "unmasked_band_hz": 10159
   },
@@ -2789,6 +2977,8 @@
    "over_voice_or_music_db": -17.2,
    "attack_s": 127.1038,
    "attack_frame": 3050,
+   "main_s": 127.191,
+   "main_frame": 3052,
    "unmasked_db": 16.4,
    "unmasked_band_hz": 10159
   },
@@ -2812,6 +3002,8 @@
    "over_voice_or_music_db": -22.2,
    "attack_s": 129.3333,
    "attack_frame": 3104,
+   "main_s": 129.3333,
+   "main_frame": 3104,
    "unmasked_db": 3.3,
    "unmasked_band_hz": 1600
   },
@@ -2835,6 +3027,8 @@
    "over_voice_or_music_db": -15.9,
    "attack_s": 130.3257,
    "attack_frame": 3127,
+   "main_s": 130.7733,
+   "main_frame": 3138,
    "unmasked_db": 30.0,
    "unmasked_band_hz": 10159
   },
@@ -2857,10 +3051,12 @@
    ],
    "governor_db": 0.0,
    "why": "plucked note: landing 1 (G, in R2's C minor)",
-   "fx_loud_db": -22.7,
+   "fx_loud_db": -22.6,
    "over_voice_or_music_db": -7.1,
    "attack_s": 133.3393,
    "attack_frame": 3200,
+   "main_s": 133.3395,
+   "main_frame": 3200,
    "unmasked_db": 240.4,
    "unmasked_band_hz": 400
   },
@@ -2887,6 +3083,8 @@
    "over_voice_or_music_db": -12.9,
    "attack_s": 134.004,
    "attack_frame": 3216,
+   "main_s": 134.0186,
+   "main_frame": 3216,
    "unmasked_db": 1.9,
    "unmasked_band_hz": 2540
   },
@@ -2913,6 +3111,8 @@
    "over_voice_or_music_db": -13.5,
    "attack_s": 136.0853,
    "attack_frame": 3266,
+   "main_s": 136.0853,
+   "main_frame": 3266,
    "unmasked_db": 22.3,
    "unmasked_band_hz": 635
   },
@@ -2936,6 +3136,8 @@
    "over_voice_or_music_db": -23.9,
    "attack_s": 137.75,
    "attack_frame": 3306,
+   "main_s": 137.75,
+   "main_frame": 3306,
    "unmasked_db": 30.0,
    "unmasked_band_hz": 1600
   },
@@ -2962,6 +3164,8 @@
    "over_voice_or_music_db": -10.5,
    "attack_s": 140.006,
    "attack_frame": 3360,
+   "main_s": 140.0218,
+   "main_frame": 3360,
    "unmasked_db": 28.0,
    "unmasked_band_hz": 400
   },
@@ -2991,6 +3195,8 @@
    "over_voice_or_music_db": -15.5,
    "attack_s": 141.3393,
    "attack_frame": 3392,
+   "main_s": 141.3519,
+   "main_frame": 3392,
    "unmasked_db": -7.6,
    "unmasked_band_hz": 504
   },
@@ -3020,6 +3226,8 @@
    "over_voice_or_music_db": -15.2,
    "attack_s": 141.5893,
    "attack_frame": 3398,
+   "main_s": 141.605,
+   "main_frame": 3398,
    "unmasked_db": 14.3,
    "unmasked_band_hz": 635
   },
@@ -3049,6 +3257,8 @@
    "over_voice_or_music_db": -15.5,
    "attack_s": 141.8353,
    "attack_frame": 3404,
+   "main_s": 141.8353,
+   "main_frame": 3404,
    "unmasked_db": 20.1,
    "unmasked_band_hz": 1600
   },
@@ -3078,6 +3288,8 @@
    "over_voice_or_music_db": -14.1,
    "attack_s": 142.0893,
    "attack_frame": 3410,
+   "main_s": 142.105,
+   "main_frame": 3410,
    "unmasked_db": -10.6,
    "unmasked_band_hz": 635
   },
@@ -3107,6 +3319,8 @@
    "over_voice_or_music_db": -14.4,
    "attack_s": 142.3353,
    "attack_frame": 3416,
+   "main_s": 142.3353,
+   "main_frame": 3416,
    "unmasked_db": 16.7,
    "unmasked_band_hz": 1600
   },
@@ -3136,6 +3350,8 @@
    "over_voice_or_music_db": -14.6,
    "attack_s": 142.5863,
    "attack_frame": 3422,
+   "main_s": 142.5863,
+   "main_frame": 3422,
    "unmasked_db": 17.4,
    "unmasked_band_hz": 400
   },
@@ -3165,6 +3381,8 @@
    "over_voice_or_music_db": -13.4,
    "attack_s": 142.8353,
    "attack_frame": 3428,
+   "main_s": 142.8353,
+   "main_frame": 3428,
    "unmasked_db": -4.7,
    "unmasked_band_hz": 635
   },
@@ -3194,6 +3412,8 @@
    "over_voice_or_music_db": -12.0,
    "attack_s": 143.0863,
    "attack_frame": 3434,
+   "main_s": 143.0863,
+   "main_frame": 3434,
    "unmasked_db": 20.0,
    "unmasked_band_hz": 400
   },
@@ -3223,6 +3443,8 @@
    "over_voice_or_music_db": -9.8,
    "attack_s": 143.3393,
    "attack_frame": 3440,
+   "main_s": 143.3551,
+   "main_frame": 3440,
    "unmasked_db": 26.2,
    "unmasked_band_hz": 400
   },
@@ -3252,6 +3474,8 @@
    "over_voice_or_music_db": -11.1,
    "attack_s": 143.5863,
    "attack_frame": 3446,
+   "main_s": 143.5863,
+   "main_frame": 3446,
    "unmasked_db": 1.4,
    "unmasked_band_hz": 400
   },
@@ -3281,6 +3505,8 @@
    "over_voice_or_music_db": -12.2,
    "attack_s": 143.8393,
    "attack_frame": 3452,
+   "main_s": 143.8551,
+   "main_frame": 3452,
    "unmasked_db": -3.5,
    "unmasked_band_hz": 800
   },
@@ -3310,6 +3536,8 @@
    "over_voice_or_music_db": -11.3,
    "attack_s": 144.0893,
    "attack_frame": 3458,
+   "main_s": 144.1323,
+   "main_frame": 3459,
    "unmasked_db": 10.4,
    "unmasked_band_hz": 400
   },
@@ -3339,6 +3567,8 @@
    "over_voice_or_music_db": -11.7,
    "attack_s": 144.3393,
    "attack_frame": 3464,
+   "main_s": 144.3551,
+   "main_frame": 3464,
    "unmasked_db": 12.6,
    "unmasked_band_hz": 400
   },
@@ -3368,6 +3598,8 @@
    "over_voice_or_music_db": -9.9,
    "attack_s": 144.5893,
    "attack_frame": 3470,
+   "main_s": 144.6323,
+   "main_frame": 3471,
    "unmasked_db": -4.9,
    "unmasked_band_hz": 400
   },
@@ -3397,6 +3629,8 @@
    "over_voice_or_music_db": -9.1,
    "attack_s": 144.8393,
    "attack_frame": 3476,
+   "main_s": 144.883,
+   "main_frame": 3477,
    "unmasked_db": 18.1,
    "unmasked_band_hz": 504
   },
@@ -3426,6 +3660,8 @@
    "over_voice_or_music_db": -8.5,
    "attack_s": 145.0893,
    "attack_frame": 3482,
+   "main_s": 145.1323,
+   "main_frame": 3483,
    "unmasked_db": 33.3,
    "unmasked_band_hz": 400
   },
@@ -3455,6 +3691,8 @@
    "over_voice_or_music_db": -5.4,
    "attack_s": 145.3393,
    "attack_frame": 3488,
+   "main_s": 145.383,
+   "main_frame": 3489,
    "unmasked_db": 29.5,
    "unmasked_band_hz": 504
   },
@@ -3484,6 +3722,8 @@
    "over_voice_or_music_db": -9.3,
    "attack_s": 145.5893,
    "attack_frame": 3494,
+   "main_s": 145.5893,
+   "main_frame": 3494,
    "unmasked_db": 26.4,
    "unmasked_band_hz": 635
   },
@@ -3513,6 +3753,8 @@
    "over_voice_or_music_db": -9.3,
    "attack_s": 145.8393,
    "attack_frame": 3500,
+   "main_s": 145.883,
+   "main_frame": 3501,
    "unmasked_db": 9.7,
    "unmasked_band_hz": 504
   },
@@ -3542,6 +3784,8 @@
    "over_voice_or_music_db": -10.3,
    "attack_s": 146.0893,
    "attack_frame": 3506,
+   "main_s": 146.0893,
+   "main_frame": 3506,
    "unmasked_db": 6.7,
    "unmasked_band_hz": 504
   },
@@ -3571,6 +3815,8 @@
    "over_voice_or_music_db": -10.0,
    "attack_s": 146.3393,
    "attack_frame": 3512,
+   "main_s": 146.3393,
+   "main_frame": 3512,
    "unmasked_db": 20.5,
    "unmasked_band_hz": 2540
   },
@@ -3600,6 +3846,8 @@
    "over_voice_or_music_db": -8.7,
    "attack_s": 146.5893,
    "attack_frame": 3518,
+   "main_s": 146.5893,
+   "main_frame": 3518,
    "unmasked_db": 30.4,
    "unmasked_band_hz": 504
   },
@@ -3629,6 +3877,8 @@
    "over_voice_or_music_db": -8.7,
    "attack_s": 146.8393,
    "attack_frame": 3524,
+   "main_s": 146.8393,
+   "main_frame": 3524,
    "unmasked_db": 10.8,
    "unmasked_band_hz": 635
   },
@@ -3658,6 +3908,8 @@
    "over_voice_or_music_db": -18.2,
    "attack_s": 150.0,
    "attack_frame": 3600,
+   "main_s": 149.9993,
+   "main_frame": 3599,
    "unmasked_db": 6.8,
    "unmasked_band_hz": 5080
   },
@@ -3687,6 +3939,8 @@
    "over_voice_or_music_db": -17.5,
    "attack_s": 150.1667,
    "attack_frame": 3604,
+   "main_s": 150.166,
+   "main_frame": 3603,
    "unmasked_db": -16.3,
    "unmasked_band_hz": 400
   },
@@ -3716,6 +3970,8 @@
    "over_voice_or_music_db": -16.5,
    "attack_s": 150.3333,
    "attack_frame": 3608,
+   "main_s": 150.3326,
+   "main_frame": 3607,
    "unmasked_db": -4.0,
    "unmasked_band_hz": 1270
   },
@@ -3745,6 +4001,8 @@
    "over_voice_or_music_db": -17.5,
    "attack_s": 150.5,
    "attack_frame": 3612,
+   "main_s": 150.4993,
+   "main_frame": 3611,
    "unmasked_db": -10.3,
    "unmasked_band_hz": 5080
   },
@@ -3774,6 +4032,8 @@
    "over_voice_or_music_db": -16.1,
    "attack_s": 150.6667,
    "attack_frame": 3616,
+   "main_s": 150.666,
+   "main_frame": 3615,
    "unmasked_db": -7.9,
    "unmasked_band_hz": 5080
   },
@@ -3803,6 +4063,8 @@
    "over_voice_or_music_db": -17.2,
    "attack_s": 150.8333,
    "attack_frame": 3620,
+   "main_s": 150.8326,
+   "main_frame": 3619,
    "unmasked_db": -7.7,
    "unmasked_band_hz": 5080
   },
@@ -3832,6 +4094,8 @@
    "over_voice_or_music_db": -13.8,
    "attack_s": 151.0,
    "attack_frame": 3624,
+   "main_s": 150.9993,
+   "main_frame": 3623,
    "unmasked_db": 4.8,
    "unmasked_band_hz": 400
   },
@@ -3861,6 +4125,8 @@
    "over_voice_or_music_db": -12.9,
    "attack_s": 151.1667,
    "attack_frame": 3628,
+   "main_s": 151.166,
+   "main_frame": 3627,
    "unmasked_db": -3.9,
    "unmasked_band_hz": 6400
   },
@@ -3887,6 +4153,8 @@
    "over_voice_or_music_db": -4.1,
    "attack_s": 151.2358,
    "attack_frame": 3629,
+   "main_s": 151.236,
+   "main_frame": 3629,
    "unmasked_db": 20.7,
    "unmasked_band_hz": 400
   },
@@ -3913,6 +4181,8 @@
    "over_voice_or_music_db": 10.9,
    "attack_s": 151.5,
    "attack_frame": 3636,
+   "main_s": 151.5608,
+   "main_frame": 3637,
    "unmasked_db": 58.3,
    "unmasked_band_hz": 10159
   },
@@ -3939,6 +4209,8 @@
    "over_voice_or_music_db": -9.1,
    "attack_s": 153.4931,
    "attack_frame": 3683,
+   "main_s": 153.5369,
+   "main_frame": 3684,
    "unmasked_db": 33.0,
    "unmasked_band_hz": 10159
   },
@@ -3965,6 +4237,8 @@
    "over_voice_or_music_db": 19.1,
    "attack_s": 154.0417,
    "attack_frame": 3697,
+   "main_s": 154.0417,
+   "main_frame": 3697,
    "unmasked_db": 21.3,
    "unmasked_band_hz": 2540
   },
@@ -3991,6 +4265,8 @@
    "over_voice_or_music_db": -4.9,
    "attack_s": 154.5417,
    "attack_frame": 3709,
+   "main_s": 154.5417,
+   "main_frame": 3709,
    "unmasked_db": 22.1,
    "unmasked_band_hz": 2540
   },
@@ -4017,6 +4293,8 @@
    "over_voice_or_music_db": -0.3,
    "attack_s": 155.8333,
    "attack_frame": 3740,
+   "main_s": 155.8333,
+   "main_frame": 3740,
    "unmasked_db": 36.0,
    "unmasked_band_hz": 400
   },
@@ -4046,6 +4324,8 @@
    "over_voice_or_music_db": 26.7,
    "attack_s": 156.0833,
    "attack_frame": 3746,
+   "main_s": 156.0833,
+   "main_frame": 3746,
    "unmasked_db": 55.0,
    "unmasked_band_hz": 10159
   },
@@ -4069,6 +4349,8 @@
    "over_voice_or_music_db": -18.7,
    "attack_s": 157.0519,
    "attack_frame": 3769,
+   "main_s": 157.0513,
+   "main_frame": 3769,
    "unmasked_db": 7.6,
    "unmasked_band_hz": 5080
   },
@@ -4095,6 +4377,8 @@
    "over_voice_or_music_db": -19.7,
    "attack_s": 157.3019,
    "attack_frame": 3775,
+   "main_s": 157.3013,
+   "main_frame": 3775,
    "unmasked_db": 29.6,
    "unmasked_band_hz": 5080
   },
@@ -4124,6 +4408,8 @@
    "over_voice_or_music_db": -18.7,
    "attack_s": 157.4167,
    "attack_frame": 3778,
+   "main_s": 157.4167,
+   "main_frame": 3778,
    "unmasked_db": 11.0,
    "unmasked_band_hz": 10159
   },
@@ -4153,6 +4439,8 @@
    "over_voice_or_music_db": -18.7,
    "attack_s": 157.5833,
    "attack_frame": 3782,
+   "main_s": 157.5833,
+   "main_frame": 3782,
    "unmasked_db": 3.6,
    "unmasked_band_hz": 8063
   },
@@ -4182,6 +4470,8 @@
    "over_voice_or_music_db": -19.1,
    "attack_s": 157.75,
    "attack_frame": 3786,
+   "main_s": 157.75,
+   "main_frame": 3786,
    "unmasked_db": 5.2,
    "unmasked_band_hz": 5080
   },
@@ -4211,6 +4501,8 @@
    "over_voice_or_music_db": -16.7,
    "attack_s": 157.9167,
    "attack_frame": 3790,
+   "main_s": 157.9167,
+   "main_frame": 3790,
    "unmasked_db": -1.0,
    "unmasked_band_hz": 635
   },
@@ -4240,6 +4532,8 @@
    "over_voice_or_music_db": -13.6,
    "attack_s": 158.0833,
    "attack_frame": 3794,
+   "main_s": 158.0833,
+   "main_frame": 3794,
    "unmasked_db": 4.4,
    "unmasked_band_hz": 1600
   },
@@ -4263,6 +4557,8 @@
    "over_voice_or_music_db": -6.3,
    "attack_s": 157.8776,
    "attack_frame": 3789,
+   "main_s": 158.0233,
+   "main_frame": 3792,
    "unmasked_db": 26.3,
    "unmasked_band_hz": 10159
   },
@@ -4292,6 +4588,8 @@
    "over_voice_or_music_db": -10.6,
    "attack_s": 158.25,
    "attack_frame": 3798,
+   "main_s": 158.25,
+   "main_frame": 3798,
    "unmasked_db": 3.9,
    "unmasked_band_hz": 1008
   },
@@ -4321,6 +4619,8 @@
    "over_voice_or_music_db": -9.9,
    "attack_s": 158.4167,
    "attack_frame": 3802,
+   "main_s": 158.4167,
+   "main_frame": 3802,
    "unmasked_db": 4.8,
    "unmasked_band_hz": 1008
   },
@@ -4344,6 +4644,8 @@
    "over_voice_or_music_db": 1.1,
    "attack_s": 158.2905,
    "attack_frame": 3798,
+   "main_s": 158.4066,
+   "main_frame": 3801,
    "unmasked_db": 20.7,
    "unmasked_band_hz": 3200
   },
@@ -4373,6 +4675,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 158.5833,
    "attack_frame": 3806,
+   "main_s": 158.5833,
+   "main_frame": 3806,
    "unmasked_db": 23.4,
    "unmasked_band_hz": 10159
   },
@@ -4396,6 +4700,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 158.9167,
    "attack_frame": 3814,
+   "main_s": 159.0584,
+   "main_frame": 3817,
    "unmasked_db": 31.1,
    "unmasked_band_hz": 5080
   },
@@ -4422,6 +4728,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 159.625,
    "attack_frame": 3831,
+   "main_s": 159.625,
+   "main_frame": 3831,
    "unmasked_db": 4.2,
    "unmasked_band_hz": 1600
   },
@@ -4445,6 +4753,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 159.625,
    "attack_frame": 3831,
+   "main_s": 159.7667,
+   "main_frame": 3834,
    "unmasked_db": 14.6,
    "unmasked_band_hz": 635
   },
@@ -4474,6 +4784,8 @@
    "over_voice_or_music_db": -18.1,
    "attack_s": 161.5833,
    "attack_frame": 3878,
+   "main_s": 161.5833,
+   "main_frame": 3878,
    "unmasked_db": 16.4,
    "unmasked_band_hz": 635
   },
@@ -4503,6 +4815,8 @@
    "over_voice_or_music_db": -20.6,
    "attack_s": 161.9167,
    "attack_frame": 3886,
+   "main_s": 161.9167,
+   "main_frame": 3886,
    "unmasked_db": -4.4,
    "unmasked_band_hz": 635
   },
@@ -4532,6 +4846,8 @@
    "over_voice_or_music_db": -19.4,
    "attack_s": 162.25,
    "attack_frame": 3894,
+   "main_s": 162.25,
+   "main_frame": 3894,
    "unmasked_db": -0.4,
    "unmasked_band_hz": 635
   },
@@ -4561,6 +4877,8 @@
    "over_voice_or_music_db": -21.2,
    "attack_s": 162.5833,
    "attack_frame": 3902,
+   "main_s": 162.5833,
+   "main_frame": 3902,
    "unmasked_db": 4.4,
    "unmasked_band_hz": 635
   },
@@ -4590,6 +4908,8 @@
    "over_voice_or_music_db": -23.4,
    "attack_s": 162.9167,
    "attack_frame": 3910,
+   "main_s": 162.9167,
+   "main_frame": 3910,
    "unmasked_db": 2.5,
    "unmasked_band_hz": 635
   },
@@ -4619,6 +4939,8 @@
    "over_voice_or_music_db": -24.6,
    "attack_s": 163.25,
    "attack_frame": 3918,
+   "main_s": 163.25,
+   "main_frame": 3918,
    "unmasked_db": -3.0,
    "unmasked_band_hz": 800
   },
@@ -4648,6 +4970,8 @@
    "over_voice_or_music_db": -13.1,
    "attack_s": 163.9073,
    "attack_frame": 3933,
+   "main_s": 164.0919,
+   "main_frame": 3938,
    "unmasked_db": 4.4,
    "unmasked_band_hz": 2016
   },
@@ -4671,6 +4995,8 @@
    "over_voice_or_music_db": -14.0,
    "attack_s": 165.0833,
    "attack_frame": 3962,
+   "main_s": 165.1165,
+   "main_frame": 3962,
    "unmasked_db": 1.4,
    "unmasked_band_hz": 10159
   },
@@ -4694,6 +5020,8 @@
    "over_voice_or_music_db": -14.1,
    "attack_s": 165.4167,
    "attack_frame": 3970,
+   "main_s": 165.5519,
+   "main_frame": 3973,
    "unmasked_db": 5.6,
    "unmasked_band_hz": 504
   },
@@ -4723,6 +5051,8 @@
    "over_voice_or_music_db": -22.5,
    "attack_s": 165.6573,
    "attack_frame": 3975,
+   "main_s": 165.8419,
+   "main_frame": 3980,
    "unmasked_db": -8.1,
    "unmasked_band_hz": 800
   },
@@ -4746,6 +5076,8 @@
    "over_voice_or_music_db": -22.6,
    "attack_s": 165.8853,
    "attack_frame": 3981,
+   "main_s": 165.8856,
+   "main_frame": 3981,
    "unmasked_db": 2.8,
    "unmasked_band_hz": 10159
   },
@@ -4772,6 +5104,8 @@
    "over_voice_or_music_db": -0.7,
    "attack_s": 166.5833,
    "attack_frame": 3998,
+   "main_s": 166.5833,
+   "main_frame": 3998,
    "unmasked_db": 41.6,
    "unmasked_band_hz": 1600
   },
@@ -4795,6 +5129,8 @@
    "over_voice_or_music_db": -20.2,
    "attack_s": 169.461,
    "attack_frame": 4067,
+   "main_s": 169.6067,
+   "main_frame": 4070,
    "unmasked_db": 19.9,
    "unmasked_band_hz": 10159
   },
@@ -4818,6 +5154,8 @@
    "over_voice_or_music_db": -18.7,
    "attack_s": 173.5543,
    "attack_frame": 4165,
+   "main_s": 173.5543,
+   "main_frame": 4165,
    "unmasked_db": 19.0,
    "unmasked_band_hz": 5080
   },
@@ -4841,6 +5179,8 @@
    "over_voice_or_music_db": -17.6,
    "attack_s": 176.86,
    "attack_frame": 4244,
+   "main_s": 176.993,
+   "main_frame": 4247,
    "unmasked_db": 9.8,
    "unmasked_band_hz": 10159
   },
@@ -4864,6 +5204,8 @@
    "over_voice_or_music_db": -18.6,
    "attack_s": 179.0833,
    "attack_frame": 4298,
+   "main_s": 179.225,
+   "main_frame": 4301,
    "unmasked_db": 3.5,
    "unmasked_band_hz": 635
   },
@@ -4887,6 +5229,8 @@
    "over_voice_or_music_db": -16.8,
    "attack_s": 181.6239,
    "attack_frame": 4358,
+   "main_s": 181.74,
+   "main_frame": 4361,
    "unmasked_db": 19.8,
    "unmasked_band_hz": 8063
   },
@@ -4910,6 +5254,8 @@
    "over_voice_or_music_db": -18.6,
    "attack_s": 183.1194,
    "attack_frame": 4394,
+   "main_s": 183.1157,
+   "main_frame": 4394,
    "unmasked_db": 25.9,
    "unmasked_band_hz": 3200
   },
@@ -4933,6 +5279,8 @@
    "over_voice_or_music_db": -8.0,
    "attack_s": 184.5833,
    "attack_frame": 4430,
+   "main_s": 184.5833,
+   "main_frame": 4430,
    "unmasked_db": -13.7,
    "unmasked_band_hz": 800
   },
@@ -4956,6 +5304,8 @@
    "over_voice_or_music_db": -5.9,
    "attack_s": 187.1667,
    "attack_frame": 4492,
+   "main_s": 187.1667,
+   "main_frame": 4492,
    "unmasked_db": 9.2,
    "unmasked_band_hz": 2016
   },
@@ -4979,6 +5329,8 @@
    "over_voice_or_music_db": -25.6,
    "attack_s": 188.1204,
    "attack_frame": 4514,
+   "main_s": 188.19,
+   "main_frame": 4516,
    "unmasked_db": 11.9,
    "unmasked_band_hz": 4032
   },
@@ -5002,6 +5354,8 @@
    "over_voice_or_music_db": -24.0,
    "attack_s": 191.1204,
    "attack_frame": 4586,
+   "main_s": 191.19,
+   "main_frame": 4588,
    "unmasked_db": 19.5,
    "unmasked_band_hz": 10159
   },
@@ -5025,6 +5379,8 @@
    "over_voice_or_music_db": -27.8,
    "attack_s": 196.7037,
    "attack_frame": 4720,
+   "main_s": 196.7733,
+   "main_frame": 4722,
    "unmasked_db": 2.7,
    "unmasked_band_hz": 10159
   },
@@ -5048,6 +5404,8 @@
    "over_voice_or_music_db": -20.1,
    "attack_s": 197.9434,
    "attack_frame": 4750,
+   "main_s": 198.0764,
+   "main_frame": 4753,
    "unmasked_db": 18.9,
    "unmasked_band_hz": 8063
   },
@@ -5071,6 +5429,8 @@
    "over_voice_or_music_db": -20.2,
    "attack_s": 199.86,
    "attack_frame": 4796,
+   "main_s": 199.993,
+   "main_frame": 4799,
    "unmasked_db": 23.8,
    "unmasked_band_hz": 5080
   },
@@ -5094,6 +5454,8 @@
    "over_voice_or_music_db": -16.9,
    "attack_s": 202.25,
    "attack_frame": 4854,
+   "main_s": 202.25,
+   "main_frame": 4854,
    "unmasked_db": 23.8,
    "unmasked_band_hz": 5080
   },
@@ -5120,6 +5482,8 @@
    "over_voice_or_music_db": -11.2,
    "attack_s": 202.5833,
    "attack_frame": 4862,
+   "main_s": 202.5833,
+   "main_frame": 4862,
    "unmasked_db": 32.0,
    "unmasked_band_hz": 2540
   },
@@ -5143,6 +5507,8 @@
    "over_voice_or_music_db": -15.4,
    "attack_s": 202.8317,
    "attack_frame": 4867,
+   "main_s": 202.941,
+   "main_frame": 4870,
    "unmasked_db": 28.1,
    "unmasked_band_hz": 2016
   },
@@ -5169,6 +5535,8 @@
    "over_voice_or_music_db": -22.0,
    "attack_s": 205.9167,
    "attack_frame": 4942,
+   "main_s": 205.9167,
+   "main_frame": 4942,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -5195,6 +5563,8 @@
    "over_voice_or_music_db": -23.0,
    "attack_s": 206.0,
    "attack_frame": 4944,
+   "main_s": 206.0,
+   "main_frame": 4944,
    "unmasked_db": -14.4,
    "unmasked_band_hz": 2540
   },
@@ -5221,6 +5591,8 @@
    "over_voice_or_music_db": -22.0,
    "attack_s": 206.0833,
    "attack_frame": 4946,
+   "main_s": 206.0833,
+   "main_frame": 4946,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -5247,6 +5619,8 @@
    "over_voice_or_music_db": -23.0,
    "attack_s": 206.1667,
    "attack_frame": 4948,
+   "main_s": 206.1667,
+   "main_frame": 4948,
    "unmasked_db": -4.5,
    "unmasked_band_hz": 1008
   },
@@ -5273,6 +5647,8 @@
    "over_voice_or_music_db": -20.6,
    "attack_s": 206.25,
    "attack_frame": 4950,
+   "main_s": 206.25,
+   "main_frame": 4950,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -5299,6 +5675,8 @@
    "over_voice_or_music_db": -21.6,
    "attack_s": 206.3333,
    "attack_frame": 4952,
+   "main_s": 206.3333,
+   "main_frame": 4952,
    "unmasked_db": -18.1,
    "unmasked_band_hz": 2016
   },
@@ -5325,6 +5703,8 @@
    "over_voice_or_music_db": -23.3,
    "attack_s": 209.5,
    "attack_frame": 5028,
+   "main_s": 209.5604,
+   "main_frame": 5029,
    "unmasked_db": 5.1,
    "unmasked_band_hz": 10159
   },
@@ -5351,6 +5731,8 @@
    "over_voice_or_music_db": -22.3,
    "attack_s": 209.5833,
    "attack_frame": 5030,
+   "main_s": 209.6437,
+   "main_frame": 5031,
    "unmasked_db": 5.1,
    "unmasked_band_hz": 6400
   },
@@ -5377,6 +5759,8 @@
    "over_voice_or_music_db": -21.3,
    "attack_s": 209.6667,
    "attack_frame": 5032,
+   "main_s": 209.7271,
+   "main_frame": 5033,
    "unmasked_db": 17.3,
    "unmasked_band_hz": 5080
   },
@@ -5403,6 +5787,8 @@
    "over_voice_or_music_db": -17.3,
    "attack_s": 209.75,
    "attack_frame": 5034,
+   "main_s": 209.75,
+   "main_frame": 5034,
    "unmasked_db": -0.7,
    "unmasked_band_hz": 635
   },
@@ -5423,9 +5809,11 @@
    "governor_db": 0.0,
    "why": "the voucher in the thought bubble hops",
    "fx_loud_db": -32.9,
-   "over_voice_or_music_db": -20.4,
+   "over_voice_or_music_db": -20.3,
    "attack_s": 212.25,
    "attack_frame": 5094,
+   "main_s": 212.3104,
+   "main_frame": 5095,
    "unmasked_db": 9.6,
    "unmasked_band_hz": 5080
   },
@@ -5449,6 +5837,8 @@
    "over_voice_or_music_db": -6.1,
    "attack_s": 217.3333,
    "attack_frame": 5216,
+   "main_s": 217.3333,
+   "main_frame": 5216,
    "unmasked_db": 0.4,
    "unmasked_band_hz": 1600
   },
@@ -5475,6 +5865,8 @@
    "over_voice_or_music_db": -6.1,
    "attack_s": 217.5,
    "attack_frame": 5220,
+   "main_s": 217.5,
+   "main_frame": 5220,
    "unmasked_db": -11.4,
    "unmasked_band_hz": 800
   },
@@ -5498,6 +5890,8 @@
    "over_voice_or_music_db": -1.5,
    "attack_s": 218.2037,
    "attack_frame": 5236,
+   "main_s": 218.2733,
+   "main_frame": 5238,
    "unmasked_db": 21.5,
    "unmasked_band_hz": 2016
   },
@@ -5521,6 +5915,8 @@
    "over_voice_or_music_db": -6.7,
    "attack_s": 222.0833,
    "attack_frame": 5330,
+   "main_s": 222.0833,
+   "main_frame": 5330,
    "unmasked_db": 34.5,
    "unmasked_band_hz": 10159
   },
@@ -5544,6 +5940,8 @@
    "over_voice_or_music_db": -19.3,
    "attack_s": 224.0833,
    "attack_frame": 5378,
+   "main_s": 224.2185,
+   "main_frame": 5381,
    "unmasked_db": 7.7,
    "unmasked_band_hz": 3200
   },
@@ -5567,6 +5965,8 @@
    "over_voice_or_music_db": -4.5,
    "attack_s": 228.4167,
    "attack_frame": 5482,
+   "main_s": 228.4167,
+   "main_frame": 5482,
    "unmasked_db": 49.1,
    "unmasked_band_hz": 10159
   },
@@ -5590,6 +5990,8 @@
    "over_voice_or_music_db": -16.4,
    "attack_s": 234.6667,
    "attack_frame": 5632,
+   "main_s": 234.6667,
+   "main_frame": 5632,
    "unmasked_db": 12.9,
    "unmasked_band_hz": 1600
   },
@@ -5613,6 +6015,8 @@
    "over_voice_or_music_db": -19.0,
    "attack_s": 244.0,
    "attack_frame": 5856,
+   "main_s": 244.0,
+   "main_frame": 5856,
    "unmasked_db": -0.1,
    "unmasked_band_hz": 635
   },
@@ -5636,6 +6040,8 @@
    "over_voice_or_music_db": -20.6,
    "attack_s": 244.6651,
    "attack_frame": 5871,
+   "main_s": 244.7744,
+   "main_frame": 5874,
    "unmasked_db": 26.9,
    "unmasked_band_hz": 5080
   },
@@ -5662,6 +6068,8 @@
    "over_voice_or_music_db": -21.3,
    "attack_s": 245.1667,
    "attack_frame": 5884,
+   "main_s": 245.2271,
+   "main_frame": 5885,
    "unmasked_db": 26.6,
    "unmasked_band_hz": 8063
   },
@@ -5685,6 +6093,8 @@
    "over_voice_or_music_db": -20.6,
    "attack_s": 249.4447,
    "attack_frame": 5986,
+   "main_s": 249.6086,
+   "main_frame": 5990,
    "unmasked_db": 2.3,
    "unmasked_band_hz": 800
   },
@@ -5708,6 +6118,8 @@
    "over_voice_or_music_db": -3.2,
    "attack_s": 251.296,
    "attack_frame": 6031,
+   "main_s": 251.5912,
+   "main_frame": 6038,
    "unmasked_db": 37.9,
    "unmasked_band_hz": 3200
   },
@@ -5731,6 +6143,8 @@
    "over_voice_or_music_db": -13.4,
    "attack_s": 253.5833,
    "attack_frame": 6086,
+   "main_s": 253.6437,
+   "main_frame": 6087,
    "unmasked_db": 28.5,
    "unmasked_band_hz": 8063
   },
@@ -5757,6 +6171,8 @@
    "over_voice_or_music_db": -17.2,
    "attack_s": 254.8333,
    "attack_frame": 6116,
+   "main_s": 254.8937,
+   "main_frame": 6117,
    "unmasked_db": 16.6,
    "unmasked_band_hz": 10159
   },
@@ -5783,6 +6199,8 @@
    "over_voice_or_music_db": -17.2,
    "attack_s": 255.0,
    "attack_frame": 6120,
+   "main_s": 255.0604,
+   "main_frame": 6121,
    "unmasked_db": 29.7,
    "unmasked_band_hz": 5080
   },
@@ -5806,6 +6224,8 @@
    "over_voice_or_music_db": -23.5,
    "attack_s": 257.7674,
    "attack_frame": 6186,
+   "main_s": 257.7733,
+   "main_frame": 6186,
    "unmasked_db": 13.4,
    "unmasked_band_hz": 635
   },
@@ -5832,6 +6252,8 @@
    "over_voice_or_music_db": -11.7,
    "attack_s": 259.0,
    "attack_frame": 6216,
+   "main_s": 259.0,
+   "main_frame": 6216,
    "unmasked_db": 0.1,
    "unmasked_band_hz": 2540
   },
@@ -5858,6 +6280,8 @@
    "over_voice_or_music_db": -18.4,
    "attack_s": 259.9167,
    "attack_frame": 6238,
+   "main_s": 259.9167,
+   "main_frame": 6238,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -5884,6 +6308,8 @@
    "over_voice_or_music_db": -19.4,
    "attack_s": 260.0,
    "attack_frame": 6240,
+   "main_s": 260.0,
+   "main_frame": 6240,
    "unmasked_db": -2.4,
    "unmasked_band_hz": 2016
   },
@@ -5910,6 +6336,8 @@
    "over_voice_or_music_db": -18.3,
    "attack_s": 260.0833,
    "attack_frame": 6242,
+   "main_s": 260.0833,
+   "main_frame": 6242,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -5936,6 +6364,8 @@
    "over_voice_or_music_db": -18.3,
    "attack_s": 260.1667,
    "attack_frame": 6244,
+   "main_s": 260.1667,
+   "main_frame": 6244,
    "unmasked_db": 1.6,
    "unmasked_band_hz": 1008
   },
@@ -5962,6 +6392,8 @@
    "over_voice_or_music_db": -11.3,
    "attack_s": 260.25,
    "attack_frame": 6246,
+   "main_s": 260.25,
+   "main_frame": 6246,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -5988,6 +6420,8 @@
    "over_voice_or_music_db": -16.0,
    "attack_s": 260.3333,
    "attack_frame": 6248,
+   "main_s": 260.3333,
+   "main_frame": 6248,
    "unmasked_db": 27.0,
    "unmasked_band_hz": 1008
   },
@@ -6011,6 +6445,8 @@
    "over_voice_or_music_db": -22.2,
    "attack_s": 263.5,
    "attack_frame": 6324,
+   "main_s": 263.6417,
+   "main_frame": 6327,
    "unmasked_db": 10.6,
    "unmasked_band_hz": 5080
   },
@@ -6037,6 +6473,8 @@
    "over_voice_or_music_db": -19.0,
    "attack_s": 266.0,
    "attack_frame": 6384,
+   "main_s": 266.0,
+   "main_frame": 6384,
    "unmasked_db": -3.4,
    "unmasked_band_hz": 1008
   },
@@ -6063,6 +6501,8 @@
    "over_voice_or_music_db": -20.0,
    "attack_s": 266.0833,
    "attack_frame": 6386,
+   "main_s": 266.0833,
+   "main_frame": 6386,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -6089,6 +6529,8 @@
    "over_voice_or_music_db": -19.0,
    "attack_s": 266.1667,
    "attack_frame": 6388,
+   "main_s": 266.1667,
+   "main_frame": 6388,
    "unmasked_db": -1.8,
    "unmasked_band_hz": 1008
   },
@@ -6115,6 +6557,8 @@
    "over_voice_or_music_db": -19.6,
    "attack_s": 266.25,
    "attack_frame": 6390,
+   "main_s": 266.25,
+   "main_frame": 6390,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -6141,6 +6585,8 @@
    "over_voice_or_music_db": -17.5,
    "attack_s": 266.3333,
    "attack_frame": 6392,
+   "main_s": 266.3333,
+   "main_frame": 6392,
    "unmasked_db": 5.0,
    "unmasked_band_hz": 1600
   },
@@ -6167,6 +6613,8 @@
    "over_voice_or_music_db": -17.8,
    "attack_s": 266.4167,
    "attack_frame": 6394,
+   "main_s": 266.4167,
+   "main_frame": 6394,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -6193,6 +6641,8 @@
    "over_voice_or_music_db": -10.9,
    "attack_s": 266.5,
    "attack_frame": 6396,
+   "main_s": 266.5,
+   "main_frame": 6396,
    "unmasked_db": -3.0,
    "unmasked_band_hz": 1008
   },
@@ -6216,6 +6666,8 @@
    "over_voice_or_music_db": -14.9,
    "attack_s": 267.8356,
    "attack_frame": 6428,
+   "main_s": 268.3777,
+   "main_frame": 6441,
    "unmasked_db": 13.9,
    "unmasked_band_hz": 5080
   },
@@ -6239,6 +6691,8 @@
    "over_voice_or_music_db": -19.3,
    "attack_s": 269.1319,
    "attack_frame": 6459,
+   "main_s": 269.2733,
+   "main_frame": 6462,
    "unmasked_db": 14.2,
    "unmasked_band_hz": 4032
   },
@@ -6262,6 +6716,8 @@
    "over_voice_or_music_db": -16.0,
    "attack_s": 271.8333,
    "attack_frame": 6524,
+   "main_s": 271.8335,
+   "main_frame": 6524,
    "unmasked_db": -0.7,
    "unmasked_band_hz": 800
   },
@@ -6288,6 +6744,8 @@
    "over_voice_or_music_db": -18.0,
    "attack_s": 272.0333,
    "attack_frame": 6528,
+   "main_s": 272.0333,
+   "main_frame": 6528,
    "unmasked_db": 28.8,
    "unmasked_band_hz": 6400
   },
@@ -6311,6 +6769,8 @@
    "over_voice_or_music_db": -15.9,
    "attack_s": 273.5,
    "attack_frame": 6564,
+   "main_s": 273.5002,
+   "main_frame": 6564,
    "unmasked_db": -3.7,
    "unmasked_band_hz": 3200
   },
@@ -6337,6 +6797,8 @@
    "over_voice_or_music_db": -16.9,
    "attack_s": 273.7,
    "attack_frame": 6568,
+   "main_s": 273.7,
+   "main_frame": 6568,
    "unmasked_db": 45.7,
    "unmasked_band_hz": 5080
   },
@@ -6363,6 +6825,8 @@
    "over_voice_or_music_db": -17.4,
    "attack_s": 274.1667,
    "attack_frame": 6580,
+   "main_s": 274.1667,
+   "main_frame": 6580,
    "unmasked_db": 40.1,
    "unmasked_band_hz": 800
   },
@@ -6386,6 +6850,8 @@
    "over_voice_or_music_db": -15.0,
    "attack_s": 274.3333,
    "attack_frame": 6584,
+   "main_s": 274.3335,
+   "main_frame": 6584,
    "unmasked_db": -1.1,
    "unmasked_band_hz": 800
   },
@@ -6412,6 +6878,8 @@
    "over_voice_or_music_db": -19.2,
    "attack_s": 274.5,
    "attack_frame": 6588,
+   "main_s": 274.5,
+   "main_frame": 6588,
    "unmasked_db": -2.3,
    "unmasked_band_hz": 4032
   },
@@ -6438,6 +6906,8 @@
    "over_voice_or_music_db": -17.4,
    "attack_s": 274.5333,
    "attack_frame": 6588,
+   "main_s": 274.5333,
+   "main_frame": 6588,
    "unmasked_db": 21.8,
    "unmasked_band_hz": 10159
   },
@@ -6464,6 +6934,8 @@
    "over_voice_or_music_db": -19.5,
    "attack_s": 274.8333,
    "attack_frame": 6596,
+   "main_s": 274.8333,
+   "main_frame": 6596,
    "unmasked_db": 2.5,
    "unmasked_band_hz": 8063
   },
@@ -6490,6 +6962,8 @@
    "over_voice_or_music_db": -19.5,
    "attack_s": 275.1667,
    "attack_frame": 6604,
+   "main_s": 275.1667,
+   "main_frame": 6604,
    "unmasked_db": 6.5,
    "unmasked_band_hz": 800
   },
@@ -6513,6 +6987,8 @@
    "over_voice_or_music_db": -16.6,
    "attack_s": 275.3333,
    "attack_frame": 6608,
+   "main_s": 275.3335,
+   "main_frame": 6608,
    "unmasked_db": -9.3,
    "unmasked_band_hz": 400
   },
@@ -6536,6 +7012,8 @@
    "over_voice_or_music_db": -15.6,
    "attack_s": 275.5,
    "attack_frame": 6612,
+   "main_s": 275.6336,
+   "main_frame": 6615,
    "unmasked_db": 2.4,
    "unmasked_band_hz": 4032
   },
@@ -6559,6 +7037,8 @@
    "over_voice_or_music_db": -15.6,
    "attack_s": 275.364,
    "attack_frame": 6608,
+   "main_s": 275.5264,
+   "main_frame": 6612,
    "unmasked_db": 21.2,
    "unmasked_band_hz": 5080
   },
@@ -6585,6 +7065,8 @@
    "over_voice_or_music_db": -22.6,
    "attack_s": 275.6934,
    "attack_frame": 6616,
+   "main_s": 275.8264,
+   "main_frame": 6619,
    "unmasked_db": -2.0,
    "unmasked_band_hz": 5080
   },
@@ -6608,6 +7090,8 @@
    "over_voice_or_music_db": -7.3,
    "attack_s": 276.1667,
    "attack_frame": 6628,
+   "main_s": 276.1667,
+   "main_frame": 6628,
    "unmasked_db": 24.5,
    "unmasked_band_hz": 1600
   },
@@ -6631,6 +7115,8 @@
    "over_voice_or_music_db": -10.4,
    "attack_s": 277.9253,
    "attack_frame": 6670,
+   "main_s": 278.8343,
+   "main_frame": 6692,
    "unmasked_db": 27.5,
    "unmasked_band_hz": 4032
   },
@@ -6654,6 +7140,8 @@
    "over_voice_or_music_db": -7.9,
    "attack_s": 280.0,
    "attack_frame": 6720,
+   "main_s": 280.0,
+   "main_frame": 6720,
    "unmasked_db": 23.2,
    "unmasked_band_hz": 10159
   },
@@ -6677,6 +7165,8 @@
    "over_voice_or_music_db": -15.1,
    "attack_s": 283.5163,
    "attack_frame": 6804,
+   "main_s": 283.5169,
+   "main_frame": 6804,
    "unmasked_db": 18.5,
    "unmasked_band_hz": 800
   },
@@ -6700,6 +7190,8 @@
    "over_voice_or_music_db": -15.0,
    "attack_s": 284.5833,
    "attack_frame": 6830,
+   "main_s": 284.6437,
+   "main_frame": 6831,
    "unmasked_db": 25.1,
    "unmasked_band_hz": 5080
   },
@@ -6723,6 +7215,8 @@
    "over_voice_or_music_db": -17.4,
    "attack_s": 288.4952,
    "attack_frame": 6923,
+   "main_s": 288.94,
+   "main_frame": 6934,
    "unmasked_db": 9.0,
    "unmasked_band_hz": 8063
   },
@@ -6746,6 +7240,8 @@
    "over_voice_or_music_db": -15.2,
    "attack_s": 289.7422,
    "attack_frame": 6953,
+   "main_s": 289.9599,
+   "main_frame": 6959,
    "unmasked_db": 25.8,
    "unmasked_band_hz": 8063
   },
@@ -6772,6 +7268,8 @@
    "over_voice_or_music_db": -19.0,
    "attack_s": 291.25,
    "attack_frame": 6990,
+   "main_s": 291.3917,
+   "main_frame": 6993,
    "unmasked_db": 12.6,
    "unmasked_band_hz": 4032
   },
@@ -6798,6 +7296,8 @@
    "over_voice_or_music_db": -20.0,
    "attack_s": 291.4167,
    "attack_frame": 6994,
+   "main_s": 291.4169,
+   "main_frame": 6994,
    "unmasked_db": 2.5,
    "unmasked_band_hz": 1270
   },
@@ -6824,6 +7324,8 @@
    "over_voice_or_music_db": -19.0,
    "attack_s": 291.5833,
    "attack_frame": 6998,
+   "main_s": 291.725,
+   "main_frame": 7001,
    "unmasked_db": 22.4,
    "unmasked_band_hz": 2540
   },
@@ -6847,6 +7349,8 @@
    "over_voice_or_music_db": -12.7,
    "attack_s": 293.6667,
    "attack_frame": 7048,
+   "main_s": 293.8003,
+   "main_frame": 7051,
    "unmasked_db": 38.2,
    "unmasked_band_hz": 4032
   },
@@ -6870,6 +7374,8 @@
    "over_voice_or_music_db": -10.2,
    "attack_s": 296.7127,
    "attack_frame": 7121,
+   "main_s": 297.0079,
+   "main_frame": 7128,
    "unmasked_db": 8.4,
    "unmasked_band_hz": 10159
   },
@@ -6893,6 +7399,8 @@
    "over_voice_or_music_db": -15.6,
    "attack_s": 300.287,
    "attack_frame": 7206,
+   "main_s": 300.3566,
+   "main_frame": 7208,
    "unmasked_db": 15.9,
    "unmasked_band_hz": 8063
   },
@@ -6916,6 +7424,8 @@
    "over_voice_or_music_db": -17.9,
    "attack_s": 304.5833,
    "attack_frame": 7310,
+   "main_s": 304.725,
+   "main_frame": 7313,
    "unmasked_db": 7.2,
    "unmasked_band_hz": 800
   },
@@ -6939,6 +7449,8 @@
    "over_voice_or_music_db": -12.1,
    "attack_s": 305.6947,
    "attack_frame": 7336,
+   "main_s": 306.2664,
+   "main_frame": 7350,
    "unmasked_db": 12.4,
    "unmasked_band_hz": 1008
   },
@@ -6962,6 +7474,8 @@
    "over_voice_or_music_db": -10.7,
    "attack_s": 306.5,
    "attack_frame": 7356,
+   "main_s": 306.5,
+   "main_frame": 7356,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -6985,6 +7499,8 @@
    "over_voice_or_music_db": -5.1,
    "attack_s": 306.5,
    "attack_frame": 7356,
+   "main_s": 306.5604,
+   "main_frame": 7357,
    "unmasked_db": 47.3,
    "unmasked_band_hz": 6400
   },
@@ -7008,6 +7524,8 @@
    "over_voice_or_music_db": -15.2,
    "attack_s": 307.25,
    "attack_frame": 7374,
+   "main_s": 307.25,
+   "main_frame": 7374,
    "unmasked_db": 3.6,
    "unmasked_band_hz": 10159
   },
@@ -7034,6 +7552,8 @@
    "over_voice_or_music_db": -22.6,
    "attack_s": 343.1667,
    "attack_frame": 8236,
+   "main_s": 343.1667,
+   "main_frame": 8236,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7060,6 +7580,8 @@
    "over_voice_or_music_db": -23.6,
    "attack_s": 343.3333,
    "attack_frame": 8240,
+   "main_s": 343.3333,
+   "main_frame": 8240,
    "unmasked_db": -6.8,
    "unmasked_band_hz": 1008
   },
@@ -7086,6 +7608,8 @@
    "over_voice_or_music_db": -20.2,
    "attack_s": 343.5,
    "attack_frame": 8244,
+   "main_s": 343.5,
+   "main_frame": 8244,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7112,6 +7636,8 @@
    "over_voice_or_music_db": -14.0,
    "attack_s": 343.6667,
    "attack_frame": 8248,
+   "main_s": 343.6667,
+   "main_frame": 8248,
    "unmasked_db": -5.1,
    "unmasked_band_hz": 1008
   },
@@ -7138,6 +7664,8 @@
    "over_voice_or_music_db": -11.5,
    "attack_s": 343.8333,
    "attack_frame": 8252,
+   "main_s": 343.8333,
+   "main_frame": 8252,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7164,6 +7692,8 @@
    "over_voice_or_music_db": -7.0,
    "attack_s": 344.0,
    "attack_frame": 8256,
+   "main_s": 344.0,
+   "main_frame": 8256,
    "unmasked_db": 9.2,
    "unmasked_band_hz": 1600
   },
@@ -7190,6 +7720,8 @@
    "over_voice_or_music_db": -11.5,
    "attack_s": 344.1667,
    "attack_frame": 8260,
+   "main_s": 344.1667,
+   "main_frame": 8260,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7216,6 +7748,8 @@
    "over_voice_or_music_db": -14.8,
    "attack_s": 344.3333,
    "attack_frame": 8264,
+   "main_s": 344.3333,
+   "main_frame": 8264,
    "unmasked_db": -3.1,
    "unmasked_band_hz": 1600
   },
@@ -7242,6 +7776,8 @@
    "over_voice_or_music_db": -19.4,
    "attack_s": 344.5,
    "attack_frame": 8268,
+   "main_s": 344.5,
+   "main_frame": 8268,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7268,6 +7804,8 @@
    "over_voice_or_music_db": -22.1,
    "attack_s": 344.6667,
    "attack_frame": 8272,
+   "main_s": 344.6667,
+   "main_frame": 8272,
    "unmasked_db": -2.6,
    "unmasked_band_hz": 1008
   },
@@ -7294,6 +7832,8 @@
    "over_voice_or_music_db": -21.2,
    "attack_s": 344.8333,
    "attack_frame": 8276,
+   "main_s": 344.8333,
+   "main_frame": 8276,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7320,6 +7860,8 @@
    "over_voice_or_music_db": -23.9,
    "attack_s": 345.0,
    "attack_frame": 8280,
+   "main_s": 345.0,
+   "main_frame": 8280,
    "unmasked_db": -19.6,
    "unmasked_band_hz": 1600
   },
@@ -7346,6 +7888,8 @@
    "over_voice_or_music_db": -23.4,
    "attack_s": 345.1667,
    "attack_frame": 8284,
+   "main_s": 345.1667,
+   "main_frame": 8284,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7372,6 +7916,8 @@
    "over_voice_or_music_db": -24.4,
    "attack_s": 345.3333,
    "attack_frame": 8288,
+   "main_s": 345.3333,
+   "main_frame": 8288,
    "unmasked_db": -11.1,
    "unmasked_band_hz": 1600
   },
@@ -7398,6 +7944,8 @@
    "over_voice_or_music_db": -23.4,
    "attack_s": 345.5,
    "attack_frame": 8292,
+   "main_s": 345.5,
+   "main_frame": 8292,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7424,6 +7972,8 @@
    "over_voice_or_music_db": -24.4,
    "attack_s": 345.6667,
    "attack_frame": 8296,
+   "main_s": 345.6667,
+   "main_frame": 8296,
    "unmasked_db": -12.1,
    "unmasked_band_hz": 1008
   },
@@ -7450,6 +8000,8 @@
    "over_voice_or_music_db": -22.7,
    "attack_s": 345.8333,
    "attack_frame": 8300,
+   "main_s": 345.8333,
+   "main_frame": 8300,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7476,6 +8028,8 @@
    "over_voice_or_music_db": -21.2,
    "attack_s": 346.0,
    "attack_frame": 8304,
+   "main_s": 346.0,
+   "main_frame": 8304,
    "unmasked_db": -26.1,
    "unmasked_band_hz": 2016
   },
@@ -7502,6 +8056,8 @@
    "over_voice_or_music_db": -18.8,
    "attack_s": 346.1667,
    "attack_frame": 8308,
+   "main_s": 346.1667,
+   "main_frame": 8308,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7528,6 +8084,8 @@
    "over_voice_or_music_db": -20.6,
    "attack_s": 346.3333,
    "attack_frame": 8312,
+   "main_s": 346.3333,
+   "main_frame": 8312,
    "unmasked_db": -16.1,
    "unmasked_band_hz": 1600
   },
@@ -7551,6 +8109,8 @@
    "over_voice_or_music_db": -16.1,
    "attack_s": 351.25,
    "attack_frame": 8430,
+   "main_s": 351.3852,
+   "main_frame": 8433,
    "unmasked_db": 16.8,
    "unmasked_band_hz": 5080
   },
@@ -7574,6 +8134,8 @@
    "over_voice_or_music_db": -17.7,
    "attack_s": 353.4167,
    "attack_frame": 8482,
+   "main_s": 353.5519,
+   "main_frame": 8485,
    "unmasked_db": -1.5,
    "unmasked_band_hz": 5080
   },
@@ -7597,6 +8159,8 @@
    "over_voice_or_music_db": -15.8,
    "attack_s": 354.8333,
    "attack_frame": 8516,
+   "main_s": 354.9685,
+   "main_frame": 8519,
    "unmasked_db": 15.3,
    "unmasked_band_hz": 2540
   },
@@ -7620,6 +8184,8 @@
    "over_voice_or_music_db": -19.1,
    "attack_s": 356.4167,
    "attack_frame": 8554,
+   "main_s": 356.5584,
+   "main_frame": 8557,
    "unmasked_db": 2.7,
    "unmasked_band_hz": 635
   },
@@ -7643,6 +8209,8 @@
    "over_voice_or_music_db": -19.6,
    "attack_s": 357.75,
    "attack_frame": 8586,
+   "main_s": 357.8917,
+   "main_frame": 8589,
    "unmasked_db": 12.3,
    "unmasked_band_hz": 5080
   },
@@ -7666,6 +8234,8 @@
    "over_voice_or_music_db": -17.9,
    "attack_s": 358.3333,
    "attack_frame": 8600,
+   "main_s": 358.475,
+   "main_frame": 8603,
    "unmasked_db": 21.1,
    "unmasked_band_hz": 5080
   },
@@ -7689,6 +8259,8 @@
    "over_voice_or_music_db": -13.9,
    "attack_s": 361.0833,
    "attack_frame": 8666,
+   "main_s": 361.2185,
+   "main_frame": 8669,
    "unmasked_db": 11.5,
    "unmasked_band_hz": 5080
   },
@@ -7712,6 +8284,8 @@
    "over_voice_or_music_db": -18.4,
    "attack_s": 362.3333,
    "attack_frame": 8696,
+   "main_s": 362.475,
+   "main_frame": 8699,
    "unmasked_db": 7.4,
    "unmasked_band_hz": 5080
   },
@@ -7735,6 +8309,8 @@
    "over_voice_or_music_db": -15.6,
    "attack_s": 365.0,
    "attack_frame": 8760,
+   "main_s": 365.0,
+   "main_frame": 8760,
    "unmasked_db": 13.5,
    "unmasked_band_hz": 8063
   },
@@ -7758,6 +8334,8 @@
    "over_voice_or_music_db": -18.6,
    "attack_s": 366.023,
    "attack_frame": 8784,
+   "main_s": 367.2901,
+   "main_frame": 8814,
    "unmasked_db": 13.5,
    "unmasked_band_hz": 8063
   },
@@ -7781,6 +8359,8 @@
    "over_voice_or_music_db": 20.0,
    "attack_s": 370.0833,
    "attack_frame": 8882,
+   "main_s": 370.0833,
+   "main_frame": 8882,
    "unmasked_db": 232.7,
    "unmasked_band_hz": 1600
   },
@@ -7804,6 +8384,8 @@
    "over_voice_or_music_db": -12.7,
    "attack_s": 370.6546,
    "attack_frame": 8895,
+   "main_s": 370.94,
+   "main_frame": 8902,
    "unmasked_db": 52.2,
    "unmasked_band_hz": 3200
   },
@@ -7830,6 +8412,8 @@
    "over_voice_or_music_db": -14.1,
    "attack_s": 372.5,
    "attack_frame": 8940,
+   "main_s": 372.5,
+   "main_frame": 8940,
    "unmasked_db": 7.6,
    "unmasked_band_hz": 1008
   },
@@ -7856,6 +8440,8 @@
    "over_voice_or_music_db": -15.2,
    "attack_s": 372.5833,
    "attack_frame": 8942,
+   "main_s": 372.5833,
+   "main_frame": 8942,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7882,6 +8468,8 @@
    "over_voice_or_music_db": -18.0,
    "attack_s": 372.6667,
    "attack_frame": 8944,
+   "main_s": 372.6667,
+   "main_frame": 8944,
    "unmasked_db": -5.2,
    "unmasked_band_hz": 1008
   },
@@ -7908,6 +8496,8 @@
    "over_voice_or_music_db": -19.8,
    "attack_s": 372.75,
    "attack_frame": 8946,
+   "main_s": 372.75,
+   "main_frame": 8946,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7934,6 +8524,8 @@
    "over_voice_or_music_db": -18.4,
    "attack_s": 372.8333,
    "attack_frame": 8948,
+   "main_s": 372.8333,
+   "main_frame": 8948,
    "unmasked_db": -10.5,
    "unmasked_band_hz": 1008
   },
@@ -7960,6 +8552,8 @@
    "over_voice_or_music_db": -19.9,
    "attack_s": 372.9167,
    "attack_frame": 8950,
+   "main_s": 372.9167,
+   "main_frame": 8950,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -7986,6 +8580,8 @@
    "over_voice_or_music_db": -18.4,
    "attack_s": 373.0,
    "attack_frame": 8952,
+   "main_s": 373.0,
+   "main_frame": 8952,
    "unmasked_db": -8.0,
    "unmasked_band_hz": 1600
   },
@@ -8012,6 +8608,8 @@
    "over_voice_or_music_db": -19.9,
    "attack_s": 373.0833,
    "attack_frame": 8954,
+   "main_s": 373.0833,
+   "main_frame": 8954,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -8038,6 +8636,8 @@
    "over_voice_or_music_db": -18.4,
    "attack_s": 373.1667,
    "attack_frame": 8956,
+   "main_s": 373.1667,
+   "main_frame": 8956,
    "unmasked_db": -12.5,
    "unmasked_band_hz": 2016
   },
@@ -8064,6 +8664,8 @@
    "over_voice_or_music_db": -19.9,
    "attack_s": 373.25,
    "attack_frame": 8958,
+   "main_s": 373.25,
+   "main_frame": 8958,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -8090,6 +8692,8 @@
    "over_voice_or_music_db": -18.4,
    "attack_s": 373.3333,
    "attack_frame": 8960,
+   "main_s": 373.3333,
+   "main_frame": 8960,
    "unmasked_db": -11.8,
    "unmasked_band_hz": 1600
   },
@@ -8116,6 +8720,8 @@
    "over_voice_or_music_db": -19.9,
    "attack_s": 373.4167,
    "attack_frame": 8962,
+   "main_s": 373.4167,
+   "main_frame": 8962,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -8142,6 +8748,8 @@
    "over_voice_or_music_db": -17.9,
    "attack_s": 373.5,
    "attack_frame": 8964,
+   "main_s": 373.5,
+   "main_frame": 8964,
    "unmasked_db": -10.8,
    "unmasked_band_hz": 1008
   },
@@ -8168,6 +8776,8 @@
    "over_voice_or_music_db": -18.8,
    "attack_s": 373.5833,
    "attack_frame": 8966,
+   "main_s": 373.5833,
+   "main_frame": 8966,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -8194,6 +8804,8 @@
    "over_voice_or_music_db": -12.0,
    "attack_s": 373.6667,
    "attack_frame": 8968,
+   "main_s": 373.6667,
+   "main_frame": 8968,
    "unmasked_db": 14.1,
    "unmasked_band_hz": 1008
   },
@@ -8220,6 +8832,8 @@
    "over_voice_or_music_db": -13.8,
    "attack_s": 373.75,
    "attack_frame": 8970,
+   "main_s": 373.75,
+   "main_frame": 8970,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -8246,6 +8860,8 @@
    "over_voice_or_music_db": -14.3,
    "attack_s": 373.8333,
    "attack_frame": 8972,
+   "main_s": 373.8333,
+   "main_frame": 8972,
    "unmasked_db": 26.4,
    "unmasked_band_hz": 1008
   },
@@ -8272,6 +8888,8 @@
    "over_voice_or_music_db": -17.1,
    "attack_s": 373.9167,
    "attack_frame": 8974,
+   "main_s": 373.9167,
+   "main_frame": 8974,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -8298,6 +8916,8 @@
    "over_voice_or_music_db": -17.5,
    "attack_s": 374.0,
    "attack_frame": 8976,
+   "main_s": 374.0,
+   "main_frame": 8976,
    "unmasked_db": 31.4,
    "unmasked_band_hz": 1008
   },
@@ -8324,6 +8944,8 @@
    "over_voice_or_music_db": -25.0,
    "attack_s": 374.0833,
    "attack_frame": 8978,
+   "main_s": 374.0833,
+   "main_frame": 8978,
    "unmasked_db": null,
    "unmasked_band_hz": null
   },
@@ -8350,6 +8972,8 @@
    "over_voice_or_music_db": -23.7,
    "attack_s": 374.1667,
    "attack_frame": 8980,
+   "main_s": 374.1667,
+   "main_frame": 8980,
    "unmasked_db": -15.5,
    "unmasked_band_hz": 1008
   },
@@ -8373,6 +8997,8 @@
    "over_voice_or_music_db": -18.7,
    "attack_s": 374.5477,
    "attack_frame": 8989,
+   "main_s": 374.5547,
+   "main_frame": 8989,
    "unmasked_db": 15.1,
    "unmasked_band_hz": 635
   },
@@ -8399,6 +9025,8 @@
    "over_voice_or_music_db": -16.2,
    "attack_s": 375.75,
    "attack_frame": 9018,
+   "main_s": 375.7502,
+   "main_frame": 9018,
    "unmasked_db": 11.8,
    "unmasked_band_hz": 8063
   },
@@ -8425,6 +9053,8 @@
    "over_voice_or_music_db": -18.2,
    "attack_s": 375.8333,
    "attack_frame": 9020,
+   "main_s": 375.9685,
+   "main_frame": 9023,
    "unmasked_db": 8.7,
    "unmasked_band_hz": 635
   },
@@ -8451,6 +9081,8 @@
    "over_voice_or_music_db": -16.2,
    "attack_s": 375.9167,
    "attack_frame": 9022,
+   "main_s": 375.9169,
+   "main_frame": 9022,
    "unmasked_db": 8.8,
    "unmasked_band_hz": 10159
   },
@@ -8477,6 +9109,8 @@
    "over_voice_or_music_db": -17.0,
    "attack_s": 376.0,
    "attack_frame": 9024,
+   "main_s": 376.1352,
+   "main_frame": 9027,
    "unmasked_db": 14.4,
    "unmasked_band_hz": 4032
   },
@@ -8503,6 +9137,8 @@
    "over_voice_or_music_db": -14.7,
    "attack_s": 376.0833,
    "attack_frame": 9026,
+   "main_s": 376.0836,
+   "main_frame": 9026,
    "unmasked_db": 14.1,
    "unmasked_band_hz": 10159
   },
@@ -8529,6 +9165,8 @@
    "over_voice_or_music_db": -15.9,
    "attack_s": 376.1667,
    "attack_frame": 9028,
+   "main_s": 376.3019,
+   "main_frame": 9031,
    "unmasked_db": 14.7,
    "unmasked_band_hz": 4032
   },
@@ -8555,6 +9193,8 @@
    "over_voice_or_music_db": -13.9,
    "attack_s": 376.25,
    "attack_frame": 9030,
+   "main_s": 376.2502,
+   "main_frame": 9030,
    "unmasked_db": 6.1,
    "unmasked_band_hz": 3200
   },
@@ -8581,6 +9221,8 @@
    "over_voice_or_music_db": -14.4,
    "attack_s": 376.3333,
    "attack_frame": 9032,
+   "main_s": 376.4685,
+   "main_frame": 9035,
    "unmasked_db": 6.4,
    "unmasked_band_hz": 5080
   },
@@ -8604,6 +9246,8 @@
    "over_voice_or_music_db": -7.9,
    "attack_s": 376.4167,
    "attack_frame": 9034,
+   "main_s": 376.4167,
+   "main_frame": 9034,
    "unmasked_db": 8.5,
    "unmasked_band_hz": 10159
   },
@@ -8633,6 +9277,8 @@
    "over_voice_or_music_db": -2.7,
    "attack_s": 411.8333,
    "attack_frame": 9884,
+   "main_s": 411.8333,
+   "main_frame": 9884,
    "unmasked_db": 21.5,
    "unmasked_band_hz": 635
   },
@@ -8662,6 +9308,8 @@
    "over_voice_or_music_db": -26.9,
    "attack_s": 412.4533,
    "attack_frame": 9898,
+   "main_s": 412.4533,
+   "main_frame": 9898,
    "unmasked_db": -13.5,
    "unmasked_band_hz": 635
   },
@@ -8691,6 +9339,8 @@
    "over_voice_or_music_db": -26.4,
    "attack_s": 413.0733,
    "attack_frame": 9913,
+   "main_s": 413.0733,
+   "main_frame": 9913,
    "unmasked_db": 0.9,
    "unmasked_band_hz": 635
   },
@@ -8720,6 +9370,8 @@
    "over_voice_or_music_db": -27.2,
    "attack_s": 413.6933,
    "attack_frame": 9928,
+   "main_s": 413.6933,
+   "main_frame": 9928,
    "unmasked_db": -12.6,
    "unmasked_band_hz": 800
   },
@@ -8749,6 +9401,8 @@
    "over_voice_or_music_db": -22.3,
    "attack_s": 414.3133,
    "attack_frame": 9943,
+   "main_s": 414.3133,
+   "main_frame": 9943,
    "unmasked_db": 6.5,
    "unmasked_band_hz": 800
   },
@@ -8778,6 +9432,8 @@
    "over_voice_or_music_db": -13.4,
    "attack_s": 414.9333,
    "attack_frame": 9958,
+   "main_s": 414.9333,
+   "main_frame": 9958,
    "unmasked_db": 10.0,
    "unmasked_band_hz": 400
   },
@@ -8807,6 +9463,8 @@
    "over_voice_or_music_db": -26.0,
    "attack_s": 415.5533,
    "attack_frame": 9973,
+   "main_s": 415.5533,
+   "main_frame": 9973,
    "unmasked_db": 1.0,
    "unmasked_band_hz": 800
   },
@@ -8836,6 +9494,8 @@
    "over_voice_or_music_db": -25.8,
    "attack_s": 416.1733,
    "attack_frame": 9988,
+   "main_s": 416.1733,
+   "main_frame": 9988,
    "unmasked_db": 1.3,
    "unmasked_band_hz": 400
   },
@@ -8865,6 +9525,8 @@
    "over_voice_or_music_db": -26.5,
    "attack_s": 416.7933,
    "attack_frame": 10003,
+   "main_s": 416.7933,
+   "main_frame": 10003,
    "unmasked_db": 17.0,
    "unmasked_band_hz": 800
   },
@@ -8894,6 +9556,8 @@
    "over_voice_or_music_db": -27.7,
    "attack_s": 417.4133,
    "attack_frame": 10017,
+   "main_s": 417.4133,
+   "main_frame": 10017,
    "unmasked_db": 0.1,
    "unmasked_band_hz": 635
   },
@@ -8917,6 +9581,8 @@
    "over_voice_or_music_db": -8.3,
    "attack_s": 428.2744,
    "attack_frame": 10278,
+   "main_s": 428.2746,
+   "main_frame": 10278,
    "unmasked_db": 21.7,
    "unmasked_band_hz": 5080
   },
@@ -8943,6 +9609,8 @@
    "over_voice_or_music_db": -10.3,
    "attack_s": 428.3272,
    "attack_frame": 10279,
+   "main_s": 428.3272,
+   "main_frame": 10279,
    "unmasked_db": 3.6,
    "unmasked_band_hz": 10159
   },
@@ -8969,6 +9637,8 @@
    "over_voice_or_music_db": -9.9,
    "attack_s": 428.3635,
    "attack_frame": 10280,
+   "main_s": 428.3635,
+   "main_frame": 10280,
    "unmasked_db": 5.8,
    "unmasked_band_hz": 1270
   },
@@ -8992,6 +9662,8 @@
    "over_voice_or_music_db": 18.7,
    "attack_s": 434.0,
    "attack_frame": 10416,
+   "main_s": 434.0,
+   "main_frame": 10416,
    "unmasked_db": 25.0,
    "unmasked_band_hz": 400
   },
@@ -9015,6 +9687,8 @@
    "over_voice_or_music_db": -8.5,
    "attack_s": 434.3333,
    "attack_frame": 10424,
+   "main_s": 434.3333,
+   "main_frame": 10424,
    "unmasked_db": 26.9,
    "unmasked_band_hz": 504
   },
@@ -9038,6 +9712,8 @@
    "over_voice_or_music_db": -24.5,
    "attack_s": 434.6667,
    "attack_frame": 10432,
+   "main_s": 434.8016,
+   "main_frame": 10435,
    "unmasked_db": 0.5,
    "unmasked_band_hz": 2540
   },
@@ -9061,6 +9737,8 @@
    "over_voice_or_music_db": -16.8,
    "attack_s": 436.5833,
    "attack_frame": 10478,
+   "main_s": 436.5833,
+   "main_frame": 10478,
    "unmasked_db": 9.5,
    "unmasked_band_hz": 3200
   },
@@ -9087,6 +9765,8 @@
    "over_voice_or_music_db": -23.7,
    "attack_s": 436.047,
    "attack_frame": 10465,
+   "main_s": 436.3069,
+   "main_frame": 10471,
    "unmasked_db": 22.0,
    "unmasked_band_hz": 8063
   },
@@ -9110,6 +9790,8 @@
    "over_voice_or_music_db": -20.6,
    "attack_s": 442.197,
    "attack_frame": 10612,
+   "main_s": 442.7733,
+   "main_frame": 10626,
    "unmasked_db": 3.1,
    "unmasked_band_hz": 10159
   },
@@ -9133,6 +9815,8 @@
    "over_voice_or_music_db": -21.5,
    "attack_s": 442.5304,
    "attack_frame": 10620,
+   "main_s": 443.1067,
+   "main_frame": 10634,
    "unmasked_db": -3.0,
    "unmasked_band_hz": 2016
   },
@@ -9159,6 +9843,8 @@
    "over_voice_or_music_db": -15.6,
    "attack_s": 443.1701,
    "attack_frame": 10636,
+   "main_s": 443.1707,
+   "main_frame": 10636,
    "unmasked_db": 7.2,
    "unmasked_band_hz": 1600
   },
@@ -9182,6 +9868,8 @@
    "over_voice_or_music_db": 21.2,
    "attack_s": 444.1407,
    "attack_frame": 10659,
+   "main_s": 444.2901,
+   "main_frame": 10662,
    "unmasked_db": 37.2,
    "unmasked_band_hz": 10159
   },
@@ -9205,6 +9893,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 445.5833,
    "attack_frame": 10694,
+   "main_s": 445.5833,
+   "main_frame": 10694,
    "unmasked_db": 6.9,
    "unmasked_band_hz": 504
   },
@@ -9228,6 +9918,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 445.5337,
    "attack_frame": 10692,
+   "main_s": 445.8567,
+   "main_frame": 10700,
    "unmasked_db": 31.9,
    "unmasked_band_hz": 504
   },
@@ -9251,6 +9943,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 446.3701,
    "attack_frame": 10712,
+   "main_s": 446.3707,
+   "main_frame": 10712,
    "unmasked_db": 22.6,
    "unmasked_band_hz": 1600
   },
@@ -9274,6 +9968,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 447.0,
    "attack_frame": 10728,
+   "main_s": 446.9993,
+   "main_frame": 10727,
    "unmasked_db": 43.5,
    "unmasked_band_hz": 4032
   },
@@ -9297,6 +9993,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 447.6667,
    "attack_frame": 10744,
+   "main_s": 447.6663,
+   "main_frame": 10744,
    "unmasked_db": 41.5,
    "unmasked_band_hz": 10159
   },
@@ -9320,6 +10018,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 447.8333,
    "attack_frame": 10748,
+   "main_s": 447.9685,
+   "main_frame": 10751,
    "unmasked_db": 34.7,
    "unmasked_band_hz": 2540
   },
@@ -9343,6 +10043,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 448.5833,
    "attack_frame": 10766,
+   "main_s": 448.584,
+   "main_frame": 10766,
    "unmasked_db": 44.5,
    "unmasked_band_hz": 1600
   },
@@ -9366,6 +10068,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 449.25,
    "attack_frame": 10782,
+   "main_s": 449.2496,
+   "main_frame": 10782,
    "unmasked_db": 44.8,
    "unmasked_band_hz": 3200
   },
@@ -9389,6 +10093,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 449.4167,
    "attack_frame": 10786,
+   "main_s": 449.5519,
+   "main_frame": 10789,
    "unmasked_db": 36.9,
    "unmasked_band_hz": 504
   },
@@ -9412,6 +10118,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 449.6667,
    "attack_frame": 10792,
+   "main_s": 449.6666,
+   "main_frame": 10792,
    "unmasked_db": 29.3,
    "unmasked_band_hz": 400
   },
@@ -9435,6 +10143,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 450.2837,
    "attack_frame": 10806,
+   "main_s": 450.6067,
+   "main_frame": 10814,
    "unmasked_db": 31.1,
    "unmasked_band_hz": 504
   },
@@ -9461,6 +10171,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 451.8333,
    "attack_frame": 10844,
+   "main_s": 451.8326,
+   "main_frame": 10843,
    "unmasked_db": 25.3,
    "unmasked_band_hz": 5080
   },
@@ -9487,6 +10199,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 452.1667,
    "attack_frame": 10852,
+   "main_s": 452.166,
+   "main_frame": 10851,
    "unmasked_db": 23.5,
    "unmasked_band_hz": 5080
   },
@@ -9513,6 +10227,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 452.5,
    "attack_frame": 10860,
+   "main_s": 452.4993,
+   "main_frame": 10859,
    "unmasked_db": 21.8,
    "unmasked_band_hz": 5080
   },
@@ -9539,6 +10255,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 452.75,
    "attack_frame": 10866,
+   "main_s": 452.7499,
+   "main_frame": 10866,
    "unmasked_db": 23.7,
    "unmasked_band_hz": 1600
   },
@@ -9565,6 +10283,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 453.0833,
    "attack_frame": 10874,
+   "main_s": 453.0833,
+   "main_frame": 10874,
    "unmasked_db": 17.1,
    "unmasked_band_hz": 800
   },
@@ -9591,6 +10311,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 453.4167,
    "attack_frame": 10882,
+   "main_s": 453.4166,
+   "main_frame": 10882,
    "unmasked_db": 25.4,
    "unmasked_band_hz": 635
   },
@@ -9617,6 +10339,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 453.75,
    "attack_frame": 10890,
+   "main_s": 453.75,
+   "main_frame": 10890,
    "unmasked_db": 14.6,
    "unmasked_band_hz": 400
   },
@@ -9643,6 +10367,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 454.0833,
    "attack_frame": 10898,
+   "main_s": 454.0832,
+   "main_frame": 10898,
    "unmasked_db": 29.4,
    "unmasked_band_hz": 635
   },
@@ -9669,6 +10395,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 454.4167,
    "attack_frame": 10906,
+   "main_s": 454.4167,
+   "main_frame": 10906,
    "unmasked_db": 15.1,
    "unmasked_band_hz": 400
   },
@@ -9695,6 +10423,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 454.75,
    "attack_frame": 10914,
+   "main_s": 454.7499,
+   "main_frame": 10914,
    "unmasked_db": 26.3,
    "unmasked_band_hz": 635
   },
@@ -9721,6 +10451,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 455.0833,
    "attack_frame": 10922,
+   "main_s": 455.0833,
+   "main_frame": 10922,
    "unmasked_db": 15.9,
    "unmasked_band_hz": 800
   },
@@ -9744,6 +10476,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 455.25,
    "attack_frame": 10926,
+   "main_s": 455.25,
+   "main_frame": 10926,
    "unmasked_db": 19.6,
    "unmasked_band_hz": 10159
   },
@@ -9770,6 +10504,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 455.4167,
    "attack_frame": 10930,
+   "main_s": 455.4166,
+   "main_frame": 10930,
    "unmasked_db": 27.7,
    "unmasked_band_hz": 635
   },
@@ -9796,6 +10532,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 455.75,
    "attack_frame": 10938,
+   "main_s": 455.75,
+   "main_frame": 10938,
    "unmasked_db": 16.7,
    "unmasked_band_hz": 400
   },
@@ -9822,6 +10560,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 456.0833,
    "attack_frame": 10946,
+   "main_s": 456.0832,
+   "main_frame": 10946,
    "unmasked_db": 27.1,
    "unmasked_band_hz": 635
   },
@@ -9848,6 +10588,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 456.4167,
    "attack_frame": 10954,
+   "main_s": 456.4167,
+   "main_frame": 10954,
    "unmasked_db": 17.3,
    "unmasked_band_hz": 400
   },
@@ -9871,6 +10613,8 @@
    "over_voice_or_music_db": null,
    "attack_s": 456.6276,
    "attack_frame": 10959,
+   "main_s": 456.7733,
+   "main_frame": 10962,
    "unmasked_db": 59.8,
    "unmasked_band_hz": 10159
   }
@@ -9881,7 +10625,7 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.07,
+    "aac_true_peak_dbtp": -2.08,
     "aac_ffmpeg_peak_dbtp": -2.1
    }
   ]

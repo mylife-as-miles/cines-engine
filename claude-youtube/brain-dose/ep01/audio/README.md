@@ -356,10 +356,12 @@ than the loudest, and sometimes louder. That first hit is a full hit, so it stay
 ### Mix (`mix_report_ep01.json`)
 
 - Loudness: −14.0 LUFS integrated (ffmpeg −14.0), LRA 4.2 LU.
-- By act: −14.24, −13.82, −14.14, −13.82 and −14.40 LUFS.
-- True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.07 dBTP** decoded and
+- By act: −14.24, −13.84, −14.14, −13.82 and −14.40 LUFS.
+- True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.08 dBTP** decoded and
   4x oversampled (ffmpeg −2.1). The first try passed.
-- Master limiter: at most 1.97 dB, at the pilot's proud click (46.33 s). It is over 1 dB for 129 ms in all.
+- Master limiter: at most 1.97 dB, at the pilot's proud click (46.33 s). It is over 1 dB for 169 ms in all. The
+  next deepest is 1.61 dB, on the first cork pop, which now lands on the pop inside "open". That is under the
+  governor's 2 dB.
 - The governor turns down one effect, the pilot's proud click (3.5 dB). No effect in acts 2-5 needed it, and none
   hits its peak cap.
 - The music sits a median 16.0 LU under the voice while he speaks (11.7-22.1 LU from the 10th to the 90th
