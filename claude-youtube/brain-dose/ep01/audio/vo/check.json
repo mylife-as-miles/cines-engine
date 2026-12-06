@@ -7837,11 +7837,11 @@
      "rank_z": 4.97,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.7)",
-     "pre_score": -5.007,
+     "pre_score": -5.277,
      "heard": "Welcome back to the museum. We've added a few new exhibits.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.007
+     "pick_score": -5.277
     },
     {
      "file": "audio/vo/takes/P16_1_t2.wav",
@@ -7862,11 +7862,11 @@
      "rank_z": 4.77,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.9)",
-     "pre_score": -5.365,
+     "pre_score": -5.455,
      "heard": "Welcome back to the museum. We've added a few new exhibits.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.365
+     "pick_score": -5.455
     },
     {
      "file": "audio/vo/takes/P16_1_t3.wav",
@@ -7963,10 +7963,72 @@
      "word_errors": 0,
      "ops": [],
      "pick_score": -0.844
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t7.wav",
+     "speech_s": 4.73,
+     "lead_s": 0.0,
+     "trail_s": 0.54,
+     "wps": 2.33,
+     "f0_median": 103.6,
+     "f0_p90_p10": 1.3,
+     "peak": 0.848,
+     "rate_wps": 2.69,
+     "timbre_dist": 3.18,
+     "flags": [
+      "pitch 103.6 Hz"
+     ],
+     "style": "calm, observational, at a slow, deliberate pace",
+     "rank_z": 4.65,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -0.756
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t8.wav",
+     "speech_s": 5.35,
+     "lead_s": 0.0,
+     "trail_s": 0.25,
+     "wps": 2.06,
+     "f0_median": 101.5,
+     "f0_p90_p10": 1.44,
+     "peak": 0.891,
+     "rate_wps": 2.49,
+     "timbre_dist": 3.07,
+     "flags": [],
+     "style": "calm, observational, at a slow, deliberate pace",
+     "rank_z": 4.2,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 1.722,
+     "heard": "Welcome back to the museum. We've added a few new exhibits.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.722
+    },
+    {
+     "file": "audio/vo/takes/P16_1_t9.wav",
+     "speech_s": 5.69,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 1.93,
+     "f0_median": 95.8,
+     "f0_p90_p10": 1.5,
+     "peak": 0.832,
+     "rate_wps": 2.36,
+     "timbre_dist": 2.69,
+     "flags": [
+      "pace 2.36 w/s"
+     ],
+     "style": "calm, observational, at a slow, deliberate pace",
+     "rank_z": 3.31,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": -2.034
     }
    ],
-   "pick": 6,
-   "retake": true
+   "pick": 8,
+   "retake": false
   },
   "P16_2": {
    "text": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
