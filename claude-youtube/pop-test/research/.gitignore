@@ -1,2 +1,4 @@
 thumbs/
+raw/
 *.raw.json
+__pycache__/

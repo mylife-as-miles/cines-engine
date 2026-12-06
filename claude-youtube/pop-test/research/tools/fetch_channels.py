@@ -72,7 +72,9 @@ def main():
             pause()
         first = False
         try:
-            info = flat_videos(ch["url"], args.n)
+            # a channel can ask for a deeper listing ("n" in channel_list.json),
+            # e.g. when most of its uploads show no public view count
+            info = flat_videos(ch["url"], max(args.n, ch.get("n", 0)))
         except Exception as e:  # noqa: BLE001
             print(f"FAIL  {ch['name']}: {e}", file=sys.stderr)
             continue
@@ -84,6 +86,8 @@ def main():
             if subs:
                 info["channel_follower_count"] = subs
                 info["_subs_source"] = f"channel page ({text})"
+            else:
+                info["_subs_source"] = "not shown on the public channel page (hidden)"
         path.write_text(json.dumps(info, ensure_ascii=False))
         n = len(info.get("entries") or [])
         print(f"OK    {ch['name']:<20} {n} videos, subs={info.get('channel_follower_count')}", flush=True)

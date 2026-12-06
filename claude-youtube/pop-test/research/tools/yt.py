@@ -7,6 +7,7 @@ research/.gitignore keeps out of git.
 """
 import json
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -21,6 +22,23 @@ YTDLP = os.environ.get("YTDLP", str(Path.home() / ".local/bin/yt-dlp"))
 # channels / videos in our loops.
 SLEEP_REQUESTS = 2.0
 SLEEP_BETWEEN = 5.0
+
+
+def is_video_id(key):
+    """True for an 11-character YouTube ID (which may start with _ or -).
+
+    notes.json keeps its own metadata under keys such as "_about", so code
+    must not treat "starts with _" as "not a video".
+    """
+    return bool(re.fullmatch(r"[A-Za-z0-9_-]{11}", key))
+
+
+def note_ids():
+    """Video IDs that have an entry in research/notes.json, in file order."""
+    path = RESEARCH / "notes.json"
+    if not path.exists():
+        return []
+    return [k for k in json.loads(path.read_text()) if is_video_id(k)]
 
 
 def channel_list():

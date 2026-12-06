@@ -13,7 +13,7 @@ import json
 
 from PIL import Image, ImageDraw, ImageFont
 
-from yt import RAW, RESEARCH, THUMBS
+from yt import RAW, RESEARCH, THUMBS, note_ids
 
 W, H, LABEL = 320, 180, 34
 
@@ -35,8 +35,7 @@ def main():
     args = ap.parse_args()
 
     rows = {r["video_id"]: r for r in json.loads((RESEARCH / "outliers.json").read_text())}
-    notes = RESEARCH / "notes.json"
-    ids = [k for k in json.loads(notes.read_text()) if not k.startswith("_")] if notes.exists() else []
+    ids = note_ids()
     if not ids:
         ids = [r["video_id"] for r in json.loads((RAW / "deep_candidates.raw.json").read_text())]
     ids = [v for v in ids if (THUMBS / f"{v}.jpg").exists()]

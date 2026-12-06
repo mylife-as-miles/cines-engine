@@ -31,7 +31,7 @@ import re
 import statistics
 from datetime import date, datetime, timezone
 
-from yt import RAW, RESEARCH, channel_list, slug
+from yt import RAW, RESEARCH, channel_list, is_video_id, slug
 
 NEWEST_YOUNG = 10
 YOUNG_DAYS = 60
@@ -87,6 +87,8 @@ def channel_rows(ch, info, details, notes):
     fetched = date.fromisoformat(info.get("_fetched", date.today().isoformat()))
     vids, dropped = [], {"no_views": 0, "short": 0}
     for e in info.get("entries") or []:
+        if len(vids) == 150:
+            break
         if e.get("view_count") is None:
             dropped["no_views"] += 1
             continue
@@ -97,7 +99,6 @@ def channel_rows(ch, info, details, notes):
             # approximate_date gives a timestamp parsed from "3 weeks ago"
             e["upload_date"] = datetime.fromtimestamp(e["timestamp"], timezone.utc).strftime("%Y%m%d")
         vids.append(e)
-    vids = vids[:150]
 
     for i, e in enumerate(vids):
         age = days_between(e.get("upload_date"), fetched)
@@ -150,7 +151,7 @@ def main():
 
     details = load_json(RAW / "details.raw.json", {})
     notes = {k: v for k, v in load_json(RESEARCH / "notes.json", {}).items()
-             if not k.startswith("_")}
+             if is_video_id(k)}
     all_rows, channels = [], []
     for ch in channel_list():
         path = RAW / f"{slug(ch['name'])}.raw.json"
@@ -175,6 +176,7 @@ def main():
             "category": ch["category"],
             "set": ch["set"],
             "why_added": ch.get("why"),
+            "sample_note": ch.get("n_why"),
             "subscribers": info.get("channel_follower_count"),
             "subscribers_source": info.get("_subs_source"),
             "videos_sampled": len(rows),
@@ -198,8 +200,9 @@ def main():
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
         w.writerows(all_rows)
+    # one video per line: compact, and a refresh diffs row by row
     (RESEARCH / "outliers.json").write_text(
-        json.dumps(all_rows, indent=1, ensure_ascii=False) + "\n")
+        "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in all_rows) + "\n]\n")
     (RESEARCH / "channels.json").write_text(
         json.dumps(channels, indent=1, ensure_ascii=False) + "\n")
 
