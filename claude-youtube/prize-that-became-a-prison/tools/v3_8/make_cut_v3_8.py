@@ -84,6 +84,11 @@ c0["shots"].insert(j, {"id": "00-29n", "at": "00.14", "clip": "IN-23", "sync": "
 for s in chs["01"]["shots"]:
     if s["id"] == "01-01":
         s["card"]["ya"] = 930
+# e. Chapter 01's card came in 6.5 LU over the title before it (momentary -8.8 against -15.5 LUFS), the review's fifth
+#    fault: the mixer lifts the score 8.5 dB under every chapter card, and under this one the score is the title's own
+#    cue (SC00d), still sounding when the title is 4.0 s. That cue is written to resolve through its own decay over the
+#    card, so this card gets no lift.
+cut["sound"]["v35"].setdefault("card_boost_extra", {})["01.h00"] = -cut["sound"]["v35"]["card_boost_db"]
 
 (ROOT / "design/edit/cut_v3_8.json").write_text(json.dumps(cut, indent=1, ensure_ascii=False) + "\n")
 print("cut_v3_8.json:", sum(len(c["shots"]) for c in cut["chapters"]), "shots; ch00 voice", [v["id"] for v in c0["voice"]])
