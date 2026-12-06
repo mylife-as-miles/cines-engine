@@ -573,7 +573,16 @@ function research(g, t, o) {
   if (st == null || st >= 0) KW.sourceCard(g, o.src, 60, 252, st == null ? {} : { t: st });
   // ILLUSTRATIVE RECONSTRUCTION solid cream (it sits over set lines in the examiner push); CONCEPTUAL METAPHOR outline
   const look = o.tag === 'reconstruction' ? { kind: 'solid', ink: C.ink } : {};
-  if (o.tag && (o.tagT < 0 || t >= o.tagT)) KW.tag(g, o.tag, 60, 372, Object.assign(look, o.tagT < 0 ? {} : { t: t - o.tagT }));
+  const tagO = Object.assign(look, o.tagT < 0 ? {} : { t: t - o.tagT });
+  // tagOff: a stepped wipe back into the left margin (2/3, 1/3, gone), the card's wipe-on in reverse
+  const vis = o.tagOff == null ? 1 : 1 - prog(t, o.tagOff, 2);
+  if (o.tag && vis > 0 && (o.tagT < 0 || t >= o.tagT)) {
+    if (vis < 1) {
+      const box = KW.tag(off(), o.tag, 60, 372, Object.assign({}, tagO));
+      g.beginPath(); g.rect(0, 0, box.x + (box.w + 8) * vis, 1920); g.clip();
+    }
+    KW.tag(g, o.tag, 60, 372, tagO);
+  }
   g.restore();
 }
 
@@ -632,6 +641,7 @@ function buildCues() {
   cue('cmp.src2', T.src2, 'text', 'source card [2] wipes on', 300);
   cue('cmp.selA', T.selA, 'foley', 'averted-gaze panel (bottom): the word is circled', 690, 'S3_6 slowed');
   cue('cmp.selD', T.selD, 'foley', 'direct-gaze panel (top): the same word circled a beat later', 740, 'S3_6 people (end)');
+  cue('cmp.tagOff', T.tagOff, 'text', 'ILLUSTRATIVE RECONSTRUCTION wipes off into the left margin (2 drawings); card [2] stays', 120);
   cue('cmp.push', T.push, 'sync', 'push into Sam\'s head (eased in, 5 drawings)', 250, 'S3_6 but');
   cue('office.in', T.office, 'foley', 'match cut: the office opens out of his head (iris, 5 drawings); filing-room tone', 540);
   cue('office.tag', T.office + 5 / 12, 'text', 'CONCEPTUAL METAPHOR tag', 260);
