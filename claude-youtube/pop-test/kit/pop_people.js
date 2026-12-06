@@ -111,7 +111,8 @@
        place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
        push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below;
        §19 the v2 fix round: Sam's look_up_v2, stroll_v2, toe_catch_v2, fixes to phone_v2 4, wedged_v2 9-13, think_v2
-       6-20, shoe_on_v3 5; the guard's polish_v2, polish_rub_v2, finger_rule_v2, hat_fix_v3, look_vacancy_v2; head.flip).
+       6-20, shoe_on_v3 5; the guard's polish_v2, polish_rub_v2, finger_rule_v2, hat_fix_v3, look_vacancy_v2; head.flip;
+       the v2.1 patch: think_v2 19, shoe_on_v3 2-5, the hero shoe's scuff 'smudge').
        New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
@@ -190,7 +191,8 @@
                     1s at 102), a sidelong look 108, the second look 114, the lean 120, catch 131 (1s), and from 136
                     reach_v2 drawing 0 exactly (SAMU since Ep01 full production).
        shoe_on_v3   10 drawings, 58 frames (after: 'retreat_v2'), socks to the battered pair at opts.pair: the
-                    sigh (0), backs up with his eyes on the box (8), toe in (14, F half on), the heel tug (20), heel
+                    sigh (0), backs up with his eyes on the box (8), toe in (14, F half on, drawn out of the pair:
+                    v2.1), the heel tug (20), heel
                     in (26, 1s), stomp (28, 1s), the far foot toe in (30), wiggled in (34, 1s), the weight drops
                     (36), resigned SAM1 at afterShoes (42, hold). Every key sets both feet and the pair.
        inspect      4 drawings, 24 frames: leans in to a pop-up at head height camera left, hands behind his back,
@@ -233,9 +235,9 @@
    recoil_v2: drawing 0 (the freeze) is 3 frames on 1s (was 2), so the 1s sum to 12 and the 2s drawings that
        follow keep the start's parity (Look can drop its one-frame hold). 30 frames.
    POPP.feetAt(pose, d) = {B, F, pair}: a drawing's per-foot shoe state and the floor pair ('BF' | 'B' | ''; B = the
-       far shoe, F = the near one) without drawing. For shoe_on_v3: d0-1 pair BF, d2-4 pair B (F on the foot from
-       d2, half on to d3), d5-9 pair '' (B half on at d6; d5 was 'B' before the §19 v2 fix). A page drawing the pair
-       itself hides the missing letters.
+       far shoe, F = the near one) without drawing. For shoe_on_v3: d0-1 pair BF, d2-5 pair B (F on the foot from
+       d2, half on to d3), d6-9 pair '' (B half on at d6). d5 was '' from the §19 v2 fix to v2.1, and 'B' before and
+       after. A page drawing the pair itself hides the missing letters.
    Changed v2 renders (hashed both facings, battered and socks): every socks drawing; think_v2 all; hesitate_v2 all;
        reach_v2 0-4; retreat_v2 3-5; shoe_on_v3 0-5 (socks) and shoe_on_v2 0-1 (follow-through after retreat_v2).
        Guard poses unchanged.
@@ -561,6 +563,7 @@
                    Act 1 frames touched: 488-575 (21-22 change by follow-through only); 0-487 the same pixels.
    4 shoe_on_v3 5 (the stomp, act 1 frames 748-749): pair '' (was 'B'). The newly shod foot stamped down in front of
                    the waiting shoe; the floor pair now goes one drawing earlier (B is half on at 6, as before).
+                   Undone by the v2.1 patch (item 2 there): that left one shoe on screen at 748-749.
    5 polish_v2 (NEW, the guard; act 3C, Look): the café's attendant polishes the 6% bell for customers who don't come.
                    16 drawings on 2s: 0-12 and 15 fr 1 (2 frames each), 13 fr 4 (8), 14 fr 3 (6) = 42 frames, loop. 0-3 one circle of the near glove on the dome (it goes round about (1397, 671),
                    radius ~9 px, at the mark below), three times (0-11), the far glove steadying it; 12 the head comes round
