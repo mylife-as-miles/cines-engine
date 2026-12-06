@@ -407,6 +407,13 @@ function buildCues() {
   C.cue('exit', B.exit, 'foley', 'steps out of frame right; room ambience');
   C.cue('street', B.s19, 'foley', 'street ambience; footsteps in the yellow shoes (no voice-over)');
   C.cue('scuff', B.toe, 'foley', 'the toe catches the paving lip: a tiny scuff');
+  // P6 heel strikes (stroll_v2 0 = leg F, 6 = leg B; toe_catch_v2 0, 6, 13 = leg F lands a drawing late, flatter, 19)
+  for (let d = 0; d < dr(B.ped, B.s19); d++) {
+    const p = f1Pose(d), strikes = p.pose === 'stroll_v2' ? [0, 6] : [0, 6, 13, 19];
+    if (!strikes.includes(p.drawing)) continue;
+    const late = p.pose === 'toe_catch_v2' && p.drawing === 13;
+    C.cue('step.' + String(d).padStart(2, '0'), q12(B.s19 + d / 12), 'foley', late ? 'heel strike after the catch: lands a drawing late, flatter (a slightly heavier step)' : 'heel strike (yellow shoes on paving)');
+  }
   C.cue('pedestal', B.ped, 'cut', 'match cut from the scuffed toe to the empty velvet pedestal: the museum hush');
   C.cue('hatfix', B.ped + F2FIX0, 'foley', 'the guard adjusts his hat (cloth, a click of the peak)');
   const fixLen = EP.poseLen('hat_fix_v3') / 24;
