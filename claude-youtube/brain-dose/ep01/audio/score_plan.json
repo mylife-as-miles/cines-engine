@@ -1,0 +1,19 @@
+{
+ "about": "Brain Dose Ep01 pilot (00:00-00:45): the museum's chamber music and the wardrobe's quieter continuation. Lyria 3.5 via tools/lyria_ep01.py (pop-test/tools/lyria.py with this folder's paths). The pilot may use 3 requests at most, from the episode's budget of about 8; audio/score/requests.json counts every request sent, kept or not.",
+ "budget_requests": 3,
+ "episode_budget_requests": 8,
+ "takes": [
+  {
+   "id": "E1",
+   "role": "museum",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental. Pretentious, self-important chamber music for the opening of a deadpan animated essay set in a very serious, hushed museum gallery: a string quartet with harpsichord continuo playing a stately Baroque-style minuet, far too grand for the ordinary objects on display. 76 BPM in 3/4, in D major. A measured harpsichord continuo; a poised first violin with small trills and turns; second violin and viola in neat parallel thirds; a cello on the bass line. Precise, ornamented and a little pompous, but quiet and even in level so a calm spoken narration sits clearly on top: no build, no crescendo, no drop, no percussion. It starts at once on the downbeat with the full ensemble, no fade-in, and keeps the same stately feel for about forty seconds. A dry, close chamber recording in a small hall. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "E2",
+   "role": "wardrobe",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental. A quieter, warmer continuation of a stately Baroque-style chamber minuet, for an intimate, gently comic scene at a man's bedroom wardrobe: the same key of D major and the same 76 BPM in 3/4, now pared down to a solo cello playing a tender, slightly wistful melody over a soft felt piano and light pizzicato violin. Low, even dynamics and lots of space, so a calm spoken narration sits clearly on top: no lead line in the voice's register, no build, no crescendo, no drop, no percussion. Warm, close, intimate production in a small room. It starts softly on the downbeat with no intro, keeps one gentle feel for about fifty seconds, and ends with a quiet final chord that rings out. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  }
+ ]
+}
