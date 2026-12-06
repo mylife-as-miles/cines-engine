@@ -255,6 +255,13 @@
    "why": "a worker pulls a drawer: the giant eye is in the way"
   },
   {
+   "at": "s03.office.diff",
+   "sound": "bump",
+   "class": "small",
+   "pan": 0.0,
+   "why": "the eyes loom a little closer: the cabinets rattle (Ep01's light rattle and knock)"
+  },
+  {
    "at": "s03.office.withdraw",
    "sound": "whoosh_soft",
    "class": "small",

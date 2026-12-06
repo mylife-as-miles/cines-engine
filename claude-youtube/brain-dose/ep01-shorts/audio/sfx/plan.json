@@ -1157,5 +1157,23 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short03: the third dot"
+ },
+ "bump": {
+  "file": "../ep01/audio/sfx/bump.flac",
+  "variant": "bump/rattle1",
+  "made_by": {
+   "sound": "chain/rattle",
+   "seed": 1,
+   "size": -0.8
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small trolley bumping to a stop, a light rattle and knock",
+  "earshot": "77 %, z +1.6 against a door knock, a car crash, a drum hit, a gunshot",
+  "why": "the trolley bumps to a stop (77 %, z +1.6)",
+  "dur_s": 1.331,
+  "peak_s": 0.209,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short03: the cabinets rattle as the eyes loom closer"
  }
 }

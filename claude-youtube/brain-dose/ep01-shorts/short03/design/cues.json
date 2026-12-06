@@ -434,6 +434,14 @@
    "anchor": "S3_6 people (end)"
   },
   {
+   "id": "s03.cmp.tagOff",
+   "t": 27.833,
+   "frame": 668,
+   "kind": "text",
+   "what": "ILLUSTRATIVE RECONSTRUCTION wipes off into the left margin (2 drawings); card [2] stays",
+   "x": 120
+  },
+  {
    "id": "s03.cmp.push",
    "t": 28,
    "frame": 672,
@@ -646,6 +654,7 @@
   "selA": 26.75,
   "selD": 27.583,
   "push": 28,
+  "tagOff": 27.833,
   "office": 28.417,
   "find": 29,
   "choose": 29.667,

@@ -253,7 +253,7 @@ REUSE = {
     'cal_pop': 'short02: the book placed in the square', 'deflate': 'short02: the cloud settles lower', 'buzz': 'short02: the phone buzzes',
     'whoosh_soft': 'short03: the eyes rush away; the pupils duck; the giant eyes withdraw',
     'tick_1': 'short03: a tiny tick', 'tick_2': 'short03: another tick', 'flip': 'short03: the board flips to GAZE AVERSION',
-    'cork_squeak': 'short03: Sam grabs his bubble (a soft squeak)',
+    'cork_squeak': 'short03: Sam grabs his bubble (a soft squeak)', 'bump': 'short03: the cabinets rattle as the eyes loom closer',
     'pluck_D5': 'short03: the first of the three dots falls (in R2\'s C minor)', 'pluck_C5': 'short03: the second dot',
     'pluck_Bb4': 'short03: the third dot',
 }
