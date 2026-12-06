@@ -41,7 +41,7 @@ GAP_AFTER = {'B01': 0.95}   # "Mostly." is "a beat late"
 RANK_QUERY = 'a calm, warm male narrator speaking clearly and unhurried, close to the microphone'
 RANK_BAD = 'a glitchy, robotic or distorted synthetic voice'
 CTC_MODEL = 'facebook/wav2vec2-base-960h'   # character CTC, for word timings (safetensors, cached locally)
-PICKS = {'B01': 1, 'B07': 1, 'B08': 1}      # overrides of the scored pick, with the reasons below
+PICKS = {'B01': 1, 'B08': 1}      # overrides of the scored pick, with the reasons below
 PICK_WHY = {
     'B01': 'falls at the end (t3 lifts +2.7 st on "here", which reads as a question); pitch at the voice median',
     'B07': 'the only take whose "mm-hmm" reads as a closed-mouth murmur (earshot forced choice 61 %; t2 = throat clear 96 %, t3 = a word 70 %, Whisper hears "Tom")',
@@ -217,10 +217,14 @@ def pitch_median(x, sr):
 # ---------------------------------------------------------------- check
 def cmd_check():
     script = load_script()
-    rep = {'rank_query': RANK_QUERY, 'bad_query': RANK_BAD, 'lines': {}}
+    only = set(sys.argv[2:])
+    cp = os.path.join(VO, 'check.json')
+    rep = json.load(open(cp)) if (only and os.path.exists(cp)) else {'rank_query': RANK_QUERY, 'bad_query': RANK_BAD, 'lines': {}}
     import librosa  # noqa: F401  (fail early if the venv is wrong)
     for line in script['lines']:
         lid = line['id']
+        if only and lid not in only:
+            continue
         paths = sorted(p for p in (os.path.join(TAKES, f'{lid}_t{n}.wav') for n in range(1, N_TAKES + 1)) if os.path.exists(p))
         ref = norm_words(line['text'])
         takes = []
@@ -243,6 +247,8 @@ def cmd_check():
     # earshot: one rank per line (forced choice among that line's takes), plus a glitch query
     ear = os.path.join(os.path.dirname(sys.executable), 'earshot')
     for lid, L in rep['lines'].items():
+        if only and lid not in only:
+            continue
         paths = [os.path.join(ROOT, t['file']) for t in L['takes']]
         for q, key in ((RANK_QUERY, 'rank'), (f'{RANK_BAD}', 'glitch')):
             out = subprocess.run([ear, 'rank', q, *paths, '--json'], capture_output=True, text=True)
@@ -260,15 +266,17 @@ def cmd_check():
                         t[f'{key}_like'] = it.get('sounds_most_like')
         print(lid, [(os.path.basename(t['file']), {k: v for k, v in t.items() if k.startswith(('rank_', 'glitch_'))}) for t in L['takes']], flush=True)
         json.dump(rep, open(os.path.join(VO, 'check.json'), 'w'), indent=1)
-    pick(rep)
+    pick(rep, only)
     json.dump(rep, open(os.path.join(VO, 'check.json'), 'w'), indent=1)
 
 
-def pick(rep):
+def pick(rep, only=()):
     """word-perfect first; then earshot preference; pace near 2.1 w/s and pitch near the voice's own median break ties"""
     allf0 = [t['f0_median'] for L in rep['lines'].values() for t in L['takes'] if t.get('f0_median')]
     f0ref = float(np.median(allf0)) if allf0 else 90.0
     for lid, L in rep['lines'].items():
+        if only and lid not in only:
+            continue
         best, bs = None, -1e9
         for n, t in enumerate(L['takes'], 1):
             s = -10.0 * t['word_errors']

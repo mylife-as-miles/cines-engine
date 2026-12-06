@@ -49,6 +49,23 @@
  *            POPP.figure(g, id, {x, y, scale, facing, pose:'sit'}) so the pelvis lands on the seat; dangle > 0
  *            means the feet hang above the floor (kids, Grandma), < 0 means legs too long for that seat.
  *   floorY is where feet stand. anchors are {x,y} points or {x,y,w,h} rects, already in output px.
+ *
+ * TABLE FROM ABOVE   const T = POPW.tableTop(g, opts)   (the overhead cutaway; works in output px in its box)
+ *   opts: x, y, w, h (the box, default the frame), scale (default h/1080), t, bg (default bottle), ink (white),
+ *         seats (count, default 4: long sides first, then ends; or [{side:'top'|'bottom'|'left'|'right', u:0-1}]),
+ *         cloth (true | colour; default bg-filled), clothStripe, laid (lay plates, cutlery, glasses, dish, bread),
+ *         phones ('up' | 'down', with laid), food ([per-seat plate food]), propScale (0.88), seed, lw, fill, clip
+ *   look: flat field, cloth hem + tabletop edge in line, chair backs peeking past the cloth.
+ *   -> {anchors: {table {x,y,w,h}, centre, dish, bread, extra, centreRot (rot for dishTop), s (prop scale),
+ *       seats: [{side, plate, edge (hand entry on the table edge), hem, dir {x,y} (into the table),
+ *                deg / rad (dir as an angle: deg is POPP.hand's angle), rot (pass to top props),
+ *                fork, knife, napkin, glass, phone, chair}]}, bg, ink}
+ *   Draw order: tableTop -> props (or laid:true) -> hands (POPP.hand at seat.edge, angle seat.deg).
+ *   Top-down props (origin = centre, 'up' = away from the diner, rot: seat.rot):
+ *   plateTop {food as plate} -> {centre, food[], potatoes[]}   glassTop {fill, drink}   forkTop   knifeTop {handle}
+ *   napkinTop {colour, stripe}   breadBasketTop {n}   dishTop {kind:'bird'|'potatoes', t (steam)} -> {potatoes, handles}
+ *   phoneTop {face:'up'|'down', glow (default true), screen:(g,w,h,t)=>{}, t}: face up = lit screen + soft glow
+ *     ring breathing at 12 fps; the glow stays cyan in both palettes (POPW.GLOW), brightest thing in frame.
  *   POPW.cloudTree(g, x, groundY, size, {ink, fill (the bg colour), solid, seed, lw})   one tree, for your own sets
  *
  * PROPS    POPW.<prop>(g, x, y, s = 1, opts) -> anchors in output px
@@ -105,6 +122,9 @@
       peach: '#E2A47F', mint: '#A9C9B5',
     }),
   };
+  // phone-screen glow stays cyan in both palettes (matches the Look page), so it is the brightest thing in frame
+  const GLOW = { bright: { glow: '#BFEFFF', glow2: '#7FD3F5' }, editorial: { glow: '#CDEFFA', glow2: '#86CFEA' } };
+  const hexA = (hex, a) => { const h = hex.replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, m => m + m) : h.slice(0, 6), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
   const BRIGHT_HEX = {}; for (const k in PALETTES.bright) BRIGHT_HEX[PALETTES.bright[k].toUpperCase()] = k;
   let paletteName = 'bright';
   function setPalette(name) {
@@ -276,6 +296,7 @@
   // ------------------------------------------------------------------ place framework
   const DEFAULTS = {
     dining: { bg: 'sky', ink: 'white', accent: 'butter' },
+    tableTop: { bg: 'bottle', ink: 'white', accent: 'butter' },
     train: { bg: 'mint', ink: 'violet', accent: 'violet', ink2: 'white' },
     street: { bg: 'pink', ink: 'white', accent: 'white' },
     park: { bg: 'olive', ink: 'white', accent: 'butter' },
@@ -896,6 +917,77 @@
     for (const c of L.near) nearChair(g, P, c, F);
   };
 
+  // ------------------------------------------------------------------ TABLE FROM ABOVE (overhead cutaway)
+  // Works in output px inside the box (x, y, w, h). Chairs first (backs peek out past the cloth), then the
+  // cloth (bg- or colour-filled, so it hides the chair seats) with the tabletop edge inside it.
+  function seatList(o, portrait) {
+    if (Array.isArray(o.seats)) return o.seats.map(v => typeof v === 'string' ? { side: v, u: 0.5 } : v);
+    const n = o.seats == null ? 4 : Math.max(1, o.seats | 0), long = portrait ? ['left', 'right'] : ['top', 'bottom'], ends = portrait ? ['top', 'bottom'] : ['left', 'right'];
+    const nEnd = n >= 6 ? 2 : n === 5 ? 1 : 0, nLong = n - nEnd, a = Math.ceil(nLong / 2), b = nLong - a, out = [];
+    const spread = (side, m) => { for (let i = 0; i < m; i++) out.push({ side, u: (i + 0.5) / m }); };
+    spread(long[0], a); spread(long[1], b); for (let i = 0; i < nEnd; i++) out.push({ side: ends[i], u: 0.5 });
+    return out;
+  }
+  function tableTop(g, opts) {
+    const o = Object.assign({}, opts || {}), d = DEFAULTS.tableTop;
+    const bx = o.x || 0, by = o.y || 0, bw = o.w || W, bh = o.h || H, k = o.scale || bh / H, t = o.t || 0;
+    const bgc = col(o.bg, d.bg), ink = col(o.ink, d.ink), lw = o.lw != null ? o.lw : Math.max(1.15, 2.75 * k);
+    const tw = o.tableW || bw - 2 * Math.max(0.17 * bw, 150 * k), th = o.tableH || bh - 2 * Math.max(0.13 * bh, 140 * k);
+    const tx = bx + (bw - tw) / 2, ty = by + (bh - th) / 2, portrait = th > tw, cx = tx + tw / 2, cy = ty + th / 2;
+    const drape = 24 * k, kp = k * (o.propScale || 0.88), R = 80 * kp;
+    g.save();
+    if (o.clip !== false) { g.beginPath(); g.rect(bx, by, bw, bh); g.clip(); }
+    if (o.fill !== false) { g.fillStyle = bgc; g.fillRect(bx, by, bw, bh); }
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = lw; g.strokeStyle = ink;
+    const P = mkPen(g, 303 + (o.seed || 0) * 7919, o.wobble);
+    const IN = { top: [0, 1], bottom: [0, -1], left: [1, 0], right: [-1, 0] };
+    const seats = seatList(o, portrait).map((st, i) => {
+      const inn = IN[st.side] || IN.bottom, rt = [-inn[1], inn[0]], u = st.u == null ? 0.5 : st.u;
+      const ex = st.side === 'left' ? tx : st.side === 'right' ? tx + tw : tx + tw * u, ey = st.side === 'top' ? ty : st.side === 'bottom' ? ty + th : ty + th * u;
+      const at = (a, b) => ({ x: ex + inn[0] * (108 * kp + b) + rt[0] * a, y: ey + inn[1] * (108 * kp + b) + rt[1] * a });   // diner frame: a = to the diner's right, b = further in
+      const rad = Math.atan2(inn[1], inn[0]);
+      return { i, side: st.side, x: at(0, 0).x, y: at(0, 0).y, plate: at(0, 0), edge: { x: ex, y: ey }, hem: { x: ex - inn[0] * drape, y: ey - inn[1] * drape }, dir: { x: inn[0], y: inn[1] }, rad, deg: rad * 180 / Math.PI, rot: rad + Math.PI / 2,
+        fork: at(-R - 26 * kp, 0), knife: at(R + 26 * kp, 0), napkin: at(-R - 26 * kp, 4 * kp), glass: at(56 * kp, R + 34 * kp), phone: at(R + 86 * kp, 4 * kp), chair: { x: ex - inn[0] * 70 * k, y: ey - inn[1] * 70 * k } };
+    });
+    // chairs, seen from above: seat mostly under the cloth, the back a curved bar beyond it
+    for (const st of seats) {
+      g.save(); g.translate(st.edge.x, st.edge.y); g.rotate(st.rot);
+      const cw = 156 * k;
+      P.rrect(-cw / 2, -10 * k, cw, 116 * k, 16 * k, bgc);
+      g.fillStyle = bgc; g.beginPath(); g.moveTo(-cw / 2 - 8 * k, 108 * k); g.quadraticCurveTo(0, 138 * k, cw / 2 + 8 * k, 108 * k); g.lineTo(cw / 2 + 6 * k, 130 * k); g.quadraticCurveTo(0, 160 * k, -cw / 2 - 6 * k, 130 * k); g.closePath(); g.fill(); g.stroke();
+      for (const sx of [-0.3, 0, 0.3]) P.line(sx * cw, 104 * k + Math.abs(sx) * -6 * k, sx * cw, 122 * k + (sx ? -4 * k : 4 * k) - Math.abs(sx) * 8 * k);
+      g.restore();
+    }
+    // cloth: hem a drape beyond the table edge, corner folds, then the tabletop edge inside it
+    const hx0 = tx - drape, hy0 = ty - drape, hx1 = tx + tw + drape, hy1 = ty + th + drape, cf = o.cloth ? col(o.cloth === true ? 'cream' : o.cloth) : bgc;
+    g.fillStyle = cf; rr(g, hx0, hy0, hx1 - hx0, hy1 - hy0, 10 * k); g.fill();
+    const wav = (x0, y0, x1, y1) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.round(L / (90 * k))); g.beginPath(); g.moveTo(x0, y0); for (let i = 1; i <= n; i++) { const u0 = (i - 0.5) / n, u1 = i / n, nx = -(y1 - y0) / L, ny = (x1 - x0) / L, b = (i % 2 ? 4 : -4) * k; g.quadraticCurveTo(x0 + (x1 - x0) * u0 + nx * b, y0 + (y1 - y0) * u0 + ny * b, x0 + (x1 - x0) * u1, y0 + (y1 - y0) * u1); } g.stroke(); };
+    wav(hx0 + 10 * k, hy0, hx1 - 10 * k, hy0); wav(hx1, hy0 + 10 * k, hx1, hy1 - 10 * k); wav(hx1 - 10 * k, hy1, hx0 + 10 * k, hy1); wav(hx0, hy1 - 10 * k, hx0, hy0 + 10 * k);
+    for (const [ax, ay, sx, sy] of [[hx0, hy0, 1, 1], [hx1, hy0, -1, 1], [hx1, hy1, -1, -1], [hx0, hy1, 1, -1]]) { g.beginPath(); g.moveTo(ax + sx * 10 * k, ay); g.quadraticCurveTo(ax, ay, ax, ay + sy * 10 * k); g.stroke(); P.line(ax + sx * 6 * k, ay + sy * 6 * k, ax + sx * (drape + 2 * k), ay + sy * (drape + 2 * k)); }
+    P.rrect(tx, ty, tw, th, 16 * k);
+    if (o.cloth && o.clothStripe !== false) { g.save(); g.strokeStyle = col(o.clothStripe, 'tomato'); g.lineWidth = lw * 1.4; rr(g, tx + 16 * k, ty + 16 * k, tw - 32 * k, th - 32 * k, 10 * k); g.stroke(); g.restore(); }
+    g.restore();
+    const centreRot = portrait ? Math.PI / 2 : 0, longV = portrait ? [0, 1] : [1, 0], longL = portrait ? th : tw;
+    const anchors = { table: { x: cx, y: cy, w: tw, h: th }, centre: { x: cx, y: cy }, dish: { x: cx, y: cy }, centreRot, s: kp,
+      bread: { x: cx + longV[0] * longL * 0.3, y: cy + longV[1] * longL * 0.3 }, extra: { x: cx - longV[0] * longL * 0.3, y: cy - longV[1] * longL * 0.3 }, seats };
+    // optional: lay the table (and put phones out, face up or down)
+    if (o.laid) {
+      const r = rng(77 + (o.seed || 0)), foods = [['potato', 'potato', 'greens'], ['potato', 'greens', 'potato', 'peas'], ['greens', 'potato', null, 'potato'], ['potato', 'potato', 'potato', 'greens']];
+      PROPS.dishTop(g, cx, cy, kp, { rot: centreRot, t: o.t });
+      PROPS.breadBasketTop(g, anchors.bread.x, anchors.bread.y, kp, { rot: centreRot + 0.3 });
+      for (const st of seats) {
+        const j = (r() - 0.5) * 0.12;
+        PROPS.napkinTop(g, st.napkin.x, st.napkin.y, kp, { rot: st.rot + j });
+        PROPS.forkTop(g, st.fork.x, st.fork.y, kp, { rot: st.rot + j * 0.5 });
+        PROPS.knifeTop(g, st.knife.x, st.knife.y, kp, { rot: st.rot - j * 0.5 });
+        PROPS.plateTop(g, st.plate.x, st.plate.y, kp, { rot: st.rot + r() * 6, food: (o.food && o.food[st.i]) || foods[st.i % foods.length] });
+        PROPS.glassTop(g, st.glass.x, st.glass.y, kp, { fill: 0.5 + r() * 0.3 });
+        if (o.phones === 'up' || o.phones === 'down') PROPS.phoneTop(g, st.phone.x, st.phone.y, kp, { rot: st.rot + (r() - 0.5) * 0.5, face: o.phones, t: t + st.i * 0.25, seed: st.i });
+      }
+    }
+    return { name: 'tableTop', anchors, bg: bgc, ink };
+  }
+
   const places = {
     dining: makePlace('dining', { back: diningBack, front: diningFront }),
     train: makePlace('train', { back: trainBack, front: trainFront }),
@@ -1276,6 +1368,110 @@
       if (o.spoon) { g.fillStyle = C.white; g.save(); g.translate(46, -24); g.rotate(-0.6); rr(g, -4, -34, 8, 40, 4); g.fill(); g.stroke(); g.restore(); }
       return { top: { x: -6, y: T - 22 }, plate: { x: 0, y: -10, w: 104 }, push: { x: -56, y: -10 } };
     }),
+
+    // ---- the table FROM ABOVE (origin = centre; 'up' = away from the diner; turn with rot = seat.rot)
+    plateTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      g.fillStyle = col(o.colour, 'white'); g.beginPath(); g.arc(0, 0, 80, 0, TAU); g.fill(); g.stroke();
+      g.save(); g.lineWidth = lw * 0.7; if (o.rim) g.strokeStyle = col(o.rim); g.beginPath(); g.arc(0, 0, 60, 0, TAU); g.stroke(); g.restore();
+      const items = foodList(o), slots = [[-22, 10], [16, 20], [12, -20], [-20, -22], [32, 0]], out = [], potatoes = [];
+      const order = items.map((k2, i) => [k2, i]).filter(q => q[0]).sort((a, b) => (a[0] === 'potato') - (b[0] === 'potato'));
+      for (const [k2, i] of order) {
+        const [fx2, fy] = slots[i % slots.length];
+        if (k2 === 'potato') { roastPotato(g, fx2, fy + 15, 18, 41 + i * 7); potatoes.push({ x: fx2, y: fy }); }
+        else if (k2 === 'greens') { blob(g, [[fx2 - 9, fy + 2, 10], [fx2 + 8, fy - 2, 11], [fx2, fy - 10, 10], [fx2 + 2, fy + 9, 9]], g.strokeStyle, lw, C.olive); }
+        else if (k2 === 'peas') for (let j = 0; j < 6; j++) { const a = j * 1.05, pr = j ? 9 : 0; dot(g, fx2 + Math.cos(a) * pr, fy + Math.sin(a) * pr, 5, C.olive); g.beginPath(); g.arc(fx2 + Math.cos(a) * pr, fy + Math.sin(a) * pr, 5, 0, TAU); g.stroke(); }
+        else if (k2 === 'carrot') for (let j = 0; j < 2; j++) { g.save(); g.translate(fx2 + j * 8, fy - j * 8); g.rotate(0.6 + j * 0.5); g.fillStyle = C.tangerine; rr(g, -16, -5, 32, 10, 5); g.fill(); g.stroke(); g.restore(); }
+        out.push({ x: fx2, y: fy, kind: k2, slot: i });
+      }
+      return { centre: { x: 0, y: 0 }, r: { x: 0, y: 0, r: 80 }, food: out, potatoes };
+    }),
+    glassTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      const lvl = o.fill == null ? 0.6 : o.fill;
+      if (lvl > 0) dot(g, 0, 0, 14 + 8 * lvl, col(o.drink, 'white'));
+      g.beginPath(); g.arc(0, 0, 26, 0, TAU); g.stroke();
+      g.save(); g.lineWidth = lw * 0.6; g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.stroke(); g.restore();
+      g.save(); g.strokeStyle = C.white; g.lineWidth = lw * 1.4; g.beginPath(); g.arc(0, 0, 21, Math.PI * 1.1, Math.PI * 1.45); g.stroke(); g.restore();
+      return { centre: { x: 0, y: 0 } };
+    }),
+    forkTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o) => {
+      const c = col(o.colour, 'white');
+      g.fillStyle = c; g.beginPath(); g.moveTo(-6, 72); g.quadraticCurveTo(0, 80, 6, 72); g.lineTo(5, -14); g.quadraticCurveTo(14, -24, 14, -40); g.lineTo(-14, -40); g.quadraticCurveTo(-14, -24, -5, -14); g.closePath(); g.fill(); g.stroke();
+      for (const tx2 of [-11, -3.7, 3.7, 11]) { g.fillStyle = c; rr(g, tx2 - 2.4, -76, 4.8, 40, 2.4); g.fill(); g.stroke(); }
+      return { grip: { x: 0, y: 40 }, tip: { x: 0, y: -76 } };
+    }),
+    knifeTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o) => {
+      g.fillStyle = col(o.colour, 'white'); g.beginPath(); g.moveTo(-7, 0); g.lineTo(-7, -66); g.quadraticCurveTo(-6, -82, 8, -84); g.lineTo(8, 0); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = col(o.handle, 'white'); rr(g, -8, -2, 17, 80, 8); g.fill(); g.stroke();
+      return { grip: { x: 0, y: 44 }, tip: { x: 0, y: -84 } };
+    }),
+    napkinTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      g.fillStyle = col(o.colour, 'tomato'); g.beginPath(); g.moveTo(-32, -58); g.lineTo(32, -58); g.lineTo(32, 58); g.lineTo(-32, 58); g.closePath(); g.fill(); g.stroke();
+      g.save(); g.lineWidth = lw * 0.8; seg(g, -32, -14, 32, -46); g.restore();
+      g.save(); g.strokeStyle = col(o.stripe, 'white'); g.lineWidth = lw * 1.2; seg(g, -24, 46, 24, 46); g.restore();
+      return { centre: { x: 0, y: 0 } };
+    }),
+    breadBasketTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      g.fillStyle = col(o.colour, 'tangerine'); g.beginPath(); g.ellipse(0, 0, 86, 62, 0, 0, TAU); g.fill(); g.stroke();
+      g.save(); g.lineWidth = lw * 0.7; g.beginPath(); g.ellipse(0, 0, 74, 50, 0, 0, TAU); g.stroke();
+      for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; seg(g, Math.cos(a) * 75, Math.sin(a) * 51, Math.cos(a) * 85, Math.sin(a) * 61); } g.restore();
+      g.fillStyle = col(o.cloth, 'cream'); g.beginPath(); g.moveTo(-60, -34); g.lineTo(10, -48); g.lineTo(-20, 30); g.closePath(); g.fill(); g.stroke();
+      const rolls = [[-26, 6, 0.3], [18, -10, -0.4], [28, 22, 0.9], [-4, 30, 1.6]].slice(0, o.n == null ? 4 : o.n);
+      for (const [rx, ry, a] of rolls) {
+        g.save(); g.translate(rx, ry); g.rotate(a);
+        g.fillStyle = C.tangerine; g.beginPath(); g.ellipse(0, 0, 24, 17, 0, 0, TAU); g.fill();
+        g.save(); g.beginPath(); g.ellipse(0, 0, 24, 17, 0, 0, TAU); g.clip(); g.fillStyle = C.butter; g.beginPath(); g.ellipse(4, 5, 22, 15, 0, 0, TAU); g.fill(); g.restore();
+        g.beginPath(); g.ellipse(0, 0, 24, 17, 0, 0, TAU); g.stroke(); seg(g, -10, -4, 10, 4);
+        g.restore();
+      }
+      return { centre: { x: 0, y: 0 }, rolls: rolls.map(q => ({ x: q[0], y: q[1] })) };
+    }),
+    dishTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      const dc = col(o.colour, 'tomato');
+      g.fillStyle = dc; for (const sx of [-1, 1]) { rr(g, sx > 0 ? 124 : -150, -18, 26, 36, 10); g.fill(); g.stroke(); }
+      g.beginPath(); g.ellipse(0, 0, 134, 88, 0, 0, TAU); g.fill(); g.stroke();
+      g.save(); g.lineWidth = lw * 0.7; g.beginPath(); g.ellipse(0, 0, 116, 72, 0, 0, TAU); g.stroke(); g.restore();
+      const pts = [[-84, -30], [-88, 26], [84, -34], [80, 34], [-40, 52], [40, -56]], potatoes = [];
+      if (o.kind === 'potatoes') { [[-50, -20], [0, -30], [50, -16], [-30, 24], [22, 22], [70, 26], [-76, 14]].forEach(([px2, py], i) => { roastPotato(g, px2, py + 16, 20, 71 + i * 3); potatoes.push({ x: px2, y: py }); }); }
+      else {
+        pts.forEach(([px2, py], i) => { if (i < 4) { roastPotato(g, px2, py + 14, 17, 61 + i * 5); potatoes.push({ x: px2, y: py }); } else blob(g, [[px2 - 8, py, 9], [px2 + 7, py - 3, 10], [px2, py + 8, 8]], g.strokeStyle, lw, C.olive); });
+        // a roast bird from above: body, wings, two drumsticks with paper frills
+        for (const sy of [-1, 1]) { g.save(); g.translate(46, sy * 18); g.rotate(sy * 0.32); g.fillStyle = C.peach; g.beginPath(); g.ellipse(14, 0, 26, 14, 0, 0, TAU); g.fill(); g.stroke(); g.fillStyle = C.white; rr(g, 36, -6, 16, 12, 4); g.fill(); g.stroke(); g.restore(); }
+        g.fillStyle = C.peach; g.beginPath(); g.ellipse(-8, 0, 62, 46, 0, 0, TAU); g.fill();
+        g.save(); g.beginPath(); g.ellipse(-8, 0, 62, 46, 0, 0, TAU); g.clip(); g.fillStyle = C.tangerine; g.beginPath(); g.ellipse(-26, -24, 60, 40, 0, 0, TAU); g.fill(); g.restore();
+        g.beginPath(); g.ellipse(-8, 0, 62, 46, 0, 0, TAU); g.stroke();
+        g.beginPath(); g.moveTo(-50, -30); g.quadraticCurveTo(-20, -16, 6, -36); g.moveTo(-50, 30); g.quadraticCurveTo(-20, 16, 6, 36); g.stroke();
+        g.save(); g.strokeStyle = C.white; g.lineWidth = lw * 1.3; g.beginPath(); g.arc(-22, -6, 22, Math.PI * 1.05, Math.PI * 1.4); g.stroke(); g.restore();
+      }
+      if (o.t != null && o.steam !== false) { // steam curls from above, drifting at 12 fps
+        const f = F12(o.t); g.save(); g.strokeStyle = C.white; g.lineWidth = lw * 1.2;
+        for (let i = 0; i < 3; i++) { const ph = (f + i * 2) % 6, a = i * 2.1 + ph * 0.18, rr2 = 20 + ph * 8; g.beginPath(); g.arc(-8 + Math.cos(a) * rr2, Math.sin(a) * rr2 * 0.7, 10 + ph, a, a + 2.2); g.stroke(); }
+        g.restore();
+      }
+      return { centre: { x: 0, y: 0 }, potatoes, handles: [{ x: -140, y: 0 }, { x: 140, y: 0 }] };
+    }),
+    phoneTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => {
+      const gl = GLOW[paletteName] || GLOW.bright, glow = col(o.glowColour, gl.glow), glow2 = col(o.glowColour2, gl.glow2), body = col(o.colour, 'black');
+      const up = o.face !== 'down', f = F12(o.t || 0);
+      if (up && o.glow !== false) { // soft glow ring, breathing in 12 fps steps
+        const k2 = [1, 1.04, 1.08, 1.06, 1.02, 0.98][f % 6], R0 = 150 * k2;
+        const gr = g.createRadialGradient(0, 0, 30, 0, 0, R0);
+        gr.addColorStop(0, hexA(glow, 0.62)); gr.addColorStop(0.45, hexA(glow, 0.3)); gr.addColorStop(1, hexA(glow, 0));
+        g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R0, 0, TAU); g.fill();
+      }
+      g.fillStyle = body; rr(g, -32, -64, 64, 128, 12); g.fill(); g.stroke();
+      if (up) {
+        g.save(); rr(g, -27, -58, 54, 116, 8); g.clip();
+        g.fillStyle = glow; g.fillRect(-27, -58, 54, 116);
+        if (o.screen) { g.translate(-27, -58); o.screen(g, 54, 116, o.t || 0); }
+        else { g.fillStyle = glow2; const off = (f * 7) % 24; for (let i = -1; i < 6; i++) rr(g, -19, -50 + i * 24 + off, i % 2 ? 38 : 28, 9, 4.5), g.fill(); }
+        g.restore();
+        g.fillStyle = body; rr(g, -8, -58, 16, 5, 2.5); g.fill();
+      } else {
+        g.fillStyle = body; rr(g, -24, -56, 26, 26, 8); g.fill(); g.save(); g.strokeStyle = C.white; g.lineWidth = lw * 0.8; rr(g, -24, -56, 26, 26, 8); g.stroke();
+        g.beginPath(); g.arc(-15, -47, 4, 0, TAU); g.stroke(); g.beginPath(); g.arc(-7, -39, 4, 0, TAU); g.stroke(); seg(g, 20, -40, 20, 30); g.restore();
+      }
+      return { centre: { x: 0, y: 0 }, top: { x: 0, y: -64 }, grip: { x: 0, y: 30 } };
+    }),
   };
   // ---- food helpers (prop space, black ink already set)
   function plateShape(g, x, y, r, fillC, rimC) {
@@ -1542,7 +1738,7 @@
     C, col, rng, F12, S12, FONT, loadFonts, bg, DEFAULTS, setPalette, PALETTES,
     PLACES: Object.keys(places),
     place(name, g, opts) { const k = /^bus ?stop$/i.test(name) ? 'busStop' : name; return places[k](g, opts); },
-    sitAt, title, label, handwrite, bubble, fx, cloudTree: (g, x, base, size, o) => cloudTree(g, x, base, size, Object.assign({ ink: C.white, lw: 2.75, fill: C.pink, seed: 1 }, o, { ink: col((o || {}).ink, 'white'), fill: col((o || {}).fill, 'pink') })),
+    sitAt, tableTop, GLOW, title, label, handwrite, bubble, fx, cloudTree: (g, x, base, size, o) => cloudTree(g, x, base, size, Object.assign({ ink: C.white, lw: 2.75, fill: C.pink, seed: 1 }, o, { ink: col((o || {}).ink, 'white'), fill: col((o || {}).fill, 'pink') })),
     PROPS: Object.keys(PROPS).concat(['bubble']),
   }, places, PROPS);
   POPW.SCRIPT_FONT = `200px "${FONT.script}"`;

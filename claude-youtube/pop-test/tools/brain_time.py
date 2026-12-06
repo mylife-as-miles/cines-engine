@@ -47,6 +47,12 @@ def load_words():
     W = json.load(open(WORDS))
     if isinstance(W, dict):
         W = W.get('words') or W.get('items') or next(v for v in W.values() if isinstance(v, list))
+    if all('line' in e for e in W):            # Sound's alignment carries line ids: use it as it is
+        out = [{'w': e['w'], 't0': float(e['t0']), 't1': float(e['t1']), 'line': e['line']} for e in W]
+        lines = {}
+        for e in out:
+            a = lines.setdefault(e['line'], [e['t0'], e['t1']]); a[1] = max(a[1], e['t1'])
+        return out, lines, 'audio/vo/words.json'
     script = [(lid, w) for lid in LINES for w in toks(TEXT[lid])]
     out, j = [], 0
     for lid, w in script:                       # greedy forward alignment with a small look-ahead
@@ -79,14 +85,18 @@ import math
 Din = lambda s: int(math.ceil(s * 12 - 1e-6))   # first drawing inside a window that opens at s
 Dout = lambda s: int(math.floor(s * 12 + 1e-6)) # first drawing at or after a window that closes at s is excluded
 
-def W(lid, word, n=1, edge='t0'):
-    """time of the n-th occurrence of `word` in line `lid`"""
+def Wi(lid, word, n=1):
     c = 0
-    for e in words:
+    for i, e in enumerate(words):
         if e['line'] == lid and norm(e['w']) == norm(word):
             c += 1
-            if c == n: return e[edge]
-    raise SystemExit(f'no word {word!r} in {lid}')
+            if c == n: return i
+    return None
+def W(lid, word, n=1, edge='t0'):
+    """time of the n-th occurrence of `word` in line `lid`"""
+    i = Wi(lid, word, n)
+    if i is None: raise SystemExit(f'no word {word!r} in {lid}')
+    return words[i][edge]
 
 D = lambda s: int(round(s * 12))           # seconds -> drawing
 end_ = lambda lid: LT[lid][1]
@@ -95,11 +105,11 @@ start = lambda lid: LT[lid][0]
 # ---------------------------------------------------------------- the beats
 T = {}
 T['buzz'], T['drop'] = -20, -14              # Dex already has the phone in his lap
-T['fade1'] = D(W('B02', 'mostly') + .22)     # "Mostly." -> the hands go
+T['fade1'] = Din(W('B02', 'mostly'))         # round 4: the dissolve starts ON "Mostly."
 T['fade2'] = D(W('B03', 'phubbing'))         # legs
 T['phub'] = [D(W('B03', 'phone')), D(W('B03', 'an'))]
 T['fade3'] = D(W('B03', 'ordinary'))         # all but the mouth
-g0, g1 = Din(GAG['B03'][0]), Dout(GAG['B03'][1])            # the mm-hmm window
+g0, g1 = Din(GAG['B03'][0]), Dout(GAG['B03'][1])            # the mm-hmm window (Lena asks)
 T['lenaAsk'] = [g0, g0 + 8]
 T['mmhm'] = [g0 + 4, g0 + 6]
 T['mmhmHold'] = max(2, g1 - (g0 + 6))
@@ -108,24 +118,44 @@ w0 = Din(GAG['B04'][0]) + 1                 # the potato theft, inside its windo
 T['glanceDex'] = [D(W('B04', 'heard')), w0 - 1]
 for k, v in dict(windup=0, reach=1, spear=3, lift=5, spudApex=6, back=7, chomp=8, snap=9).items(): T[k] = w0 + v
 T['chewLen'] = 30
-T['src'] = [D(W('B05', 'experiment')), D(end_('B06') + .3)]
-T['wiggle'] = [D(W('B06', 'distracted')), D(start('B07')) - 1]
+# the study: one overhead cutaway from "In one experiment" to the end of B06; small hand moves on words
+T['study'] = [Din(W('B05', 'in')), D(start('B07')) - 1]
+T['st'] = {'m1': D(W('B05', 'experiment,', edge='t1')),     # left: a hand drifts to its phone
+           'b0': D(W('B05', 'people')),                     # right: a roll lifted from the basket
+           'b1': D(W('B05', 'friends')),                    #        passed across
+           'b2': D(W('B05', 'family,')),                    #        taken home
+           'm3': D(W('B05', 'phones')),                     # left: a fork put down for the phone
+           's0': D(W('B05', 'put')),                        # right: a fork into the shared dish
+           's1': D(W('B05', 'away.', edge='t1')),           #        the potato comes home
+           'buzz': D(W('B06', 'distracted,')),              # left: a phone buzzes
+           'eat': D(W('B06', 'enjoyed'))}                   # right: the plates are emptier
+T['src'] = [T['study'][0] + 2, D(end_('B06') + .3)]
 T['lean'] = D(W('B07', 'grandma'))
 T['ask'] = D(W('B07', 'asks'))
 T['askText'] = '?'
 T['squint'] = D(W('B07', 'question'))
-T['mmhmB'] = [D(W('B07', 'mm-hmm')), D(W('B07', 'mm-hmm')) + 2]
 T['lookUp'] = D(W('B07', "can't"))
-T['toss'] = Din(GAG['B07'][0])             # the pop group sits inside the pop window
+# Dex's own murmur after Grandma's question: in the pause after "question" if the read leaves one,
+# otherwise as the button after "answer.", at the head of the pop window
+qi = Wi('B07', 'question')
+gap = words[qi + 1]['t0'] - words[qi]['t1'] if qi is not None and qi + 1 < len(words) else 0
+pw0, pw1 = Din(GAG['B07'][0]), Dout(GAG['B07'][1])
+if qi is not None and gap >= .45:
+    m = Din(words[qi]['t1'] + .06); T['mmhmB'] = [m, m + 2]; T['mmhmBHold'] = max(2, Dout(words[qi + 1]['t0']) - (m + 2))
+    T['toss'] = pw0; T['murmur'] = 'gap after "question"'
+else:
+    T['mmhmB'] = [pw0, pw0 + 2]; T['mmhmBHold'] = 2; T['toss'] = pw0 + 4; T['murmur'] = 'head of the pop window'
 T['bowl'], T['squash'], T['pop'] = T['toss'] + 3, T['toss'] + 5, T['toss'] + 6
 T['turnSmear'], T['turn'] = T['pop'] + 5, T['pop'] + 6
+if T['turn'] >= pw1: T['turnSmear'], T['turn'] = T['pop'] + 4, T['pop'] + 5   # squeeze the turn into the window
 T['look'] = D(W('B08', 'dex'))               # the narrator names him: Dex looks at us, deadpan
 T['dessert'] = D(W('B08', 'here.'))         # the dessert lands on "here."
 T['push'] = T['dessert'] - 2
 T['endExpr'] = 'smile'
 T['end'] = D(DUR) if DUR else D(end_('B08') + 2.4)
-# still windows: everything but the phone, Biscuit's breathing and Mo's chewing holds
-T['still'] = [[0, T['fade1']], [T['snap'] + 1, Dout(GAG['B04'][1])], [D(start('B06')) - 1, D(start('B07')) - 1], [T['dessert'] + 6, T['end'] + 1]]
+T['cutTwo'] = D(start('B07')) - 1
+# still windows: everything but the phones, Biscuit's breathing and Mo's chewing holds
+T['still'] = [[0, T['fade1']], [T['snap'] + 1, Dout(GAG['B04'][1])], [T['dessert'] + 6, T['end'] + 1]]
 # the voice's full-stop pauses (>= 0.6 s between words) are deadpan stillness too
 for a, b in zip(words, words[1:]):
     if b['t0'] - a['t1'] >= .6: T['still'].append([Din(a['t1']), Dout(b['t0'])])
@@ -133,25 +163,15 @@ T['still'].sort()
 # every gag inside its window
 assert Din(GAG['B03'][0]) <= T['lenaAsk'][0] and T['mmhm'][1] + T['mmhmHold'] <= Dout(GAG['B03'][1]) + 1
 assert Din(GAG['B04'][0]) <= T['windup'] and T['snap'] < Dout(GAG['B04'][1])
-assert Din(GAG['B07'][0]) <= T['toss'] and T['turn'] < Dout(GAG['B07'][1]), (T['toss'], T['turn'], GAG['B07'])
-for k in ('fade1', 'fade2', 'fade3', 'windup', 'lean', 'ask', 'toss', 'pop', 'turn', 'push'):
-    pass
-order = [T['drop'], T['fade1'], T['fade2'], T['fade3'], T['mmhm'][0], T['windup'], T['snap'], T['lean'], T['ask'], T['toss'], T['pop'], T['turn'], T['look'], T['push'], T['end']]
+assert pw0 <= T['toss'] and T['turn'] < pw1, (T['toss'], T['turn'], GAG['B07'])
+order = [T['drop'], T['fade1'], T['fade2'], T['fade3'], T['mmhm'][0], T['windup'], T['snap'], T['study'][0], T['st']['m1'], T['st']['b0'], T['st']['b1'],
+         T['st']['b2'], T['st']['s0'], T['st']['s1'], T['st']['buzz'], T['st']['eat'], T['study'][1], T['lean'], T['ask'], T['mmhmB'][0], T['toss'], T['pop'], T['turn'], T['look'], T['push'], T['end']]
 assert order == sorted(order), order
 
 # ---------------------------------------------------------------- the camera (scene units; output 1920x1080)
 WIDE = [1, 960, 540]
-PUSH = [1.24, 1090, 600]
-CLOSE = [1.85, 1060, 610]
 TWO = [1.5, 1225, 590]
-cam = [
-    {'d': 0, 'a': WIDE},
-    {'d': D(W('B05', 'in')), 'a': WIDE, 'b': PUSH, 'to': D(end_('B05') + .4)},   # slow push-in
-    {'d': D(start('B06')) - 1, 'a': CLOSE},                                          # cut: Dex's plate
-    {'d': D(start('B07')) - 1, 'a': TWO},                                            # cut: Rosa and Dex
-    {'d': T['pop'], 'a': WIDE},                                                      # cut wide on the pop
-]
-T['cam'] = cam
+T['cam'] = [{'d': 0, 'a': WIDE}, {'d': T['cutTwo'], 'a': TWO}, {'d': T['pop'], 'a': WIDE}]   # the study cutaway sits between the first two
 
 lines_d = {k: [round(v[0], 3), round(v[1], 3)] for k, v in LT.items()}
 lines_d['gags'] = {k: [round(a, 3), round(b, 3)] for k, (a, b) in GAG.items()}
@@ -165,4 +185,4 @@ s2, n = re.subn(r'// BRAIN_TIMING:.*?// /BRAIN_TIMING', lambda m: block, s, flag
 if n != 1: raise SystemExit('markers not found')
 open(PAGE, 'w').write(s2)
 print(SRC); print('end', T['end'] / 12, 's'); print(json.dumps(lines_d))
-print({k: (v if not isinstance(v, (int, float)) else round(v / 12, 2)) for k, v in T.items() if k not in ('cam', 'still')})
+print({k: (v if not isinstance(v, (int, float)) else round(v / 12, 2)) for k, v in T.items() if k not in ('cam', 'still', 'st')}); print('study moves', {k: round(v / 12, 2) for k, v in T['st'].items()})
