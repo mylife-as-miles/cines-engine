@@ -145,7 +145,8 @@
 
    ---- Pilot revision 2: the wardrobe half (added; older calls draw the same pixels except where listed) ------
    Sam's feet (Ep01 cast with shoeStates; POPP.shoeStates(id) lists them: battered yellow scuffed socks):
-       opts.shoes 'socks' / opts.feet 'socks'   oatmeal socks (#CFC8BC), no shoes: a soft foot, a sole shade, seams.
+       opts.shoes 'socks' / opts.feet 'socks'   oatmeal socks (#CFC8BC), no shoes (redrawn in Ep01 full production,
+                        below: no sole, a toe bump, the ribbed cuff under a lifted hem).
                         opts.feet as a string is the same as opts.shoes.
        per foot         opts.feet {B, F} or a key's feet {B, F}: any state, or '<state>_half' = toe in, heel out
                         (the shoe sits .12 shoe forward with its heel counter trodden flat, the sock heel standing
@@ -172,7 +173,7 @@
                     drawing 0 (after: 'hesitate_v2'), straightens (8), glance 18 (1s), the look, away 36 (1s),
                     the innocent hold with hands behind his back, heel-to-toe rocks 58-97, the vest tug 98 (tug on
                     1s at 102), a sidelong look 108, the second look 114, the lean 120, catch 131 (1s), and from 136
-                    reach_v2 drawing 0 exactly (SAM0).
+                    reach_v2 drawing 0 exactly (SAMU since Ep01 full production).
        shoe_on_v3   10 drawings, 58 frames (after: 'retreat_v2'), socks to the battered pair at opts.pair: the
                     sigh (0), backs up with his eyes on the box (8), toe in (14, F half on), the heel tug (20), heel
                     in (26, 1s), stomp (28, 1s), the far foot toe in (30), wiggled in (34, 1s), the weight drops
@@ -184,7 +185,7 @@
        finger_push  8 drawings, 38 frames: considers, the finger up, on the edge (10), it starts to go (14), push
                     (18, 1s), past it (20, 1s), back, smug (hold). info.tipF = the fingertip; the edge target is
                     aF h [.80, .02] (shoulder height, about 28 px lower per +.1 of h[1] at SAM_SCALE).
-       recoil_v2    8 drawings, 29 frames, on 1s to frame 11: a freeze, the snap back (brush smear), the extreme
+       recoil_v2    8 drawings, 30 frames, on 1s to frame 12 (was 29 / 11: see below): a freeze, the snap back (brush smear), the extreme
                     (fending hand, the other fist clutching the vest), a three-drawing shudder, disdain, the hand
                     stays up (hold). Head travels up to ~245 px behind opts.x at SAM_SCALE.
        salute_v2    the guard, 4 drawings, 26 frames (after: 'promoted_v2'): starts on promoted_v2's click (its
@@ -192,6 +193,36 @@
        promoted_v3  = promoted_v2 drawings 0-2 + salute_v2 (7 drawings, 34 frames; the click is drawing 3).
        rope_v2      re-aimed: from the guard's wardrobe mark (1256, 956), facing -1, SAM_SCALE, the strain drawing
                     (4) puts handF on the right post's hook (1114, 804) within 2 px; drawings 2-6 changed.
+
+   ---- Ep01 full production: the pilot's last fixes (Gemini's catches, Look's parity ask, the sock) ---------------
+   Every pose outside POPP.v2 draws the same pixels as pilot revision 2 (8232 renders hashed, all cast, 4 variants)
+   and the pop-test baseline frames are identical. Changes, all in Sam's pilot poses:
+   Front-facing sleeves (rig): a front-facing Sam (head.front >= .5, opts.look, or view 'front'; Sam and Future Sam,
+       the vest model) keeps both upper sleeves on the front layer at the vest's shoulder line. An arm marked z 'back'
+       that hangs (hand at or below the waist, no at / ft / tb / k target) gets its shoulder joint .03 arm out to the
+       vest's edge and its elbow at the side of the vest (.11 arm out when the hand is behind his back, .035 when it
+       hangs), a crisper elbow (rr .4), and its upper sleeve is repainted over the vest after the torso (shoulder to
+       just past the elbow, same widths as the arm). The forearm and hand stay behind. opts.frontSleeves false =
+       the old drawing. Changes only front-facing drawings with a hanging 'back' arm: in the kit, think_v2 5-20.
+   Stance (rig poses): SAMU = SAM0's look on SAM1's upright posture (root -.985, feet under the hips, tuck .7, the
+       far arm behind). hesitate_v2 (the fold's stance) is rebuilt on it: the same 4-drawing weight shift, 10 frames,
+       hip to hip over feet under the hips. think_v2 stands on SAM1's feet and root throughout (the rocks rise to
+       -1.0 and sink to -.976), its hands-behind drawings clasp at the small of the back (out of sight), and it ends
+       on SAMU. reach_v2 0-1 = SAMU (eyes on the shoes; a small sink back, tuck .55), 2 = the step into the reach
+       (feet .22/-.26, tuck .35, far arm behind); 3-6 unchanged (3-4 differ only by follow-through). retreat_v2 3-5:
+       sleeves tucked in (tuck .4-.6), the far arm behind, root up to -.958 (the feet stay: shoe_on_v3 starts there).
+   Socks: drawSock redrawn so it reads as fabric, not a pale sneaker: no sole edge; a foot shorter and lower than a
+       shoe with a soft toe bump and one toe crease; the ankle shows, with a ribbed cuff band (rib lines along the
+       shin, a cuff seam, the band 38% toward the shade #B4AC9F). On a socked foot the trouser hem rides .06 shoe
+       above the ankle point (it was .72 ankle below it) so the cuff is seen. Colour unchanged: #CFC8BC.
+   recoil_v2: drawing 0 (the freeze) is 3 frames on 1s (was 2), so the 1s sum to 12 and the 2s drawings that
+       follow keep the start's parity (Look can drop its one-frame hold). 30 frames.
+   POPP.feetAt(pose, d) = {B, F, pair}: a drawing's per-foot shoe state and the floor pair ('BF' | 'B' | ''; B = the
+       far shoe, F = the near one) without drawing. For shoe_on_v3: d0-1 pair BF, d2-5 pair B (F on the foot from
+       d2, half on to d3), d6-9 pair '' (B half on at d6). A page drawing the pair itself hides the missing letters.
+   Changed v2 renders (hashed both facings, battered and socks): every socks drawing; think_v2 all; hesitate_v2 all;
+       reach_v2 0-4; retreat_v2 3-5; shoe_on_v3 0-5 (socks) and shoe_on_v2 0-1 (follow-through after retreat_v2).
+       Guard poses unchanged.
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -3277,5 +3308,11 @@
     // rev 2: the shoe states a cast member can wear (opts.shoes / opts.feet), e.g. shoeStates('sam') -> [... 'socks']
     shoeStates: (id) => { const c = CAST[ALIASES[id] || id]; return c && c.shoeStates ? Object.keys(c.shoeStates) : []; },
     drawingAt: (pose, t, offset) => POSES[pose] ? drawingAt(POSES[pose], t, offset) : null,
+    // Ep01 full production: per-drawing shoe state without drawing anything. feetAt('shoe_on_v3', d) = {B, F, pair}:
+    // what each foot wears ('socks' | 'battered_half' | 'battered' ...; null = the cast default) and which of the waiting
+    // pair are still on the floor ('BF' | 'B' | ''; B = World's far shoe, F = the near one). A page that draws the pair
+    // itself (POPW wardrobe battered: 'resting') hides each floor shoe whose letter is missing from pair.
+    feetAt: (pose, d) => { const def = POSES[pose]; if (!def || !def.keys) return null; const k = def.keys[clamp(d | 0, 0, def.keys.length - 1)], f = k.feet || {};
+      return { B: f.B || null, F: f.F || null, pair: k.pair != null ? k.pair : null }; },
     v2: V2_NAMES.slice() };
 })(typeof window !== 'undefined' ? window : globalThis);

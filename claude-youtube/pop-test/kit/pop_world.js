@@ -2539,8 +2539,14 @@
       return { pen: { x: -60, y: h - 36 }, tab: { x: tx + 37, y: ty + 18 } };
     } else if (kind === 'favour') {   // §14: a favour asked: two clasped hands and a small heart
       g.fillStyle = col(o.colour, 'cream'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
-      const hand = (sx, c2) => { g.save(); g.scale(sx, 1); epShape(g, 'M -96 34 L -40 -2 Q -22 -14 -4 -8 L 16 2 Q 24 8 16 14 L -6 10 L -30 34 Z', col(c2)); g.save(); g.lineWidth = lw * 0.8; g.beginPath(); g.moveTo(-6, 10); g.quadraticCurveTo(4, 22, -10, 26); g.stroke(); g.restore(); g.restore(); };
-      g.save(); g.translate(0, 20); hand(1, 'sky'); hand(-1, 'white'); g.restore();
+      // a handshake from the side: two sleeves (sky, bottle), the far hand under, the near hand's fingers curling over it, the far thumb on top
+      g.save(); g.translate(0, 16); const skin = col(o.skin, 'blush');
+      for (const [sx, c2] of [[-1, 'sky'], [1, 'bottle']]) { g.save(); g.scale(sx, 1); epPoly(g, [[134, 18], [84, -4], [76, 42], [124, 64]], col(c2)); g.save(); g.lineWidth = lw * 0.8; seg(g, 92, 0, 86, 40); g.restore(); g.restore(); }
+      epShape(g, 'M -80 0 L -20 -8 Q 14 -12 26 0 L 26 12 L -78 40 Z', skin);
+      epShape(g, 'M 80 0 L 22 -10 Q -8 -14 -30 -4 Q -46 4 -40 14 Q -34 22 -24 18 Q -20 28 -10 25 Q -4 33 6 29 Q 12 35 22 29 L 78 40 Z', skin);
+      g.save(); g.lineWidth = lw * 0.8; seg(g, -24, 18, -20, 8); seg(g, -10, 25, -6, 14); seg(g, 6, 29, 8, 18); g.restore();
+      epShape(g, 'M -34 -3 Q -26 -22 -2 -20 Q 8 -17 1 -10 L -18 -3 Z', skin);
+      g.restore();
       g.save(); g.translate(0, -44); epShape(g, 'M 0 14 Q -26 -4 -14 -16 Q -4 -24 0 -12 Q 4 -24 14 -16 Q 26 -4 0 14 Z', col('tomato')); g.restore();
     } else if (kind === 'voucher') {   // a voucher, cream (salmon is café-only): a stub, a cake slice and a cup
       g.fillStyle = col(o.colour, 'cream'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
@@ -3104,8 +3110,16 @@
     for (let i = 0; i < n; i++) { const tt = i / (n - 1), r = h * (0.36 + 0.14 * Math.sin(tt * Math.PI)); circ.push([-w / 2 + r * 0.8 + tt * (w - r * 1.6), h * 0.5 - r * 0.7 + (i % 2) * h * 0.06, r]); }
     circ.push([-w * 0.22, h * 0.62, h * 0.38], [w * 0.2, h * 0.64, h * 0.38], [0, h * 0.7, h * 0.4]);
     const C2 = circ.map(([cx, cy, r]) => [cx * (1 + spread), y + cy + (cy - h * 0.5) * spread * 0.5, r * shr]);
-    const path = () => { g.beginPath(); C2.forEach(c => { g.moveTo(c[0] + c[2], c[1]); g.arc(c[0], c[1], c[2], 0, TAU); }); };
-    g.save(); g.globalAlpha *= al; path(); g.strokeStyle = col(o.line, LAV.deep); g.lineWidth = lw * 2.4; g.stroke(); path(); g.fillStyle = col(o.fill, LAV.pale); g.fill(); g.restore();
+    if (st >= 2) C2.slice().forEach(([cx, cy, r]) => C2.push([cx - r * 0.72, cy + r * 0.28, r * 0.62], [cx + r * 0.72, cy + r * 0.28, r * 0.62]));   // apart, each puff its own little cloud
+    const paint = q => { const path = () => { q.beginPath(); C2.forEach(c => { q.moveTo(c[0] + c[2], c[1]); q.arc(c[0], c[1], c[2], 0, TAU); }); }; path(); q.strokeStyle = col(o.line, LAV.deep); q.lineWidth = lw * 2.4; q.stroke(); path(); q.fillStyle = col(o.fill, LAV.pale); q.fill(); };
+    if (al >= 1) { g.save(); paint(g); g.restore(); }
+    else {   // fading puffs: painted whole offscreen, then laid down at al, so the outline under the fill never shows through
+      const m = g.getTransform(), sc = Math.max(1, Math.hypot(m.a, m.b)), pd = lw * 2 + 4;
+      const x0 = Math.min(...C2.map(c => c[0] - c[2])) - pd, x1 = Math.max(...C2.map(c => c[0] + c[2])) + pd, y0 = Math.min(...C2.map(c => c[1] - c[2])) - pd, y1 = Math.max(...C2.map(c => c[1] + c[2])) + pd;
+      const bw = Math.ceil((x1 - x0) * sc), bh = Math.ceil((y1 - y0) * sc), buf = epBuf(3, bw, bh), q = buf._g;
+      q.setTransform(sc, 0, 0, sc, -x0 * sc, -y0 * sc); paint(q);
+      g.save(); g.globalAlpha *= al; g.drawImage(buf, x0, y0, bw / sc, bh / sc); g.restore();
+    }
     const topAt = x => { let t2 = Infinity; for (const c of C2) if (Math.abs(x - c[0]) < c[2]) t2 = Math.min(t2, c[1] - Math.sqrt(c[2] * c[2] - (x - c[0]) ** 2)); return t2 === Infinity ? y + h * 0.5 : t2; };
     const sx = -150, kx = 300, sy = topAt(sx), ky = topAt(kx), ux = 40, uy = topAt(ux), out = {};
     if (st <= 1 && o.stand !== false) {   // the calendar's little stand: two splayed legs and a ledge, lavender deep
@@ -3149,8 +3163,8 @@
       return { w: 200, h: 80, top: { x: 0, y: -72 } };
     }
     if (kind === 'shoebox') {   // the closed box, its lid a few degrees ajar: a sliver of the yellow inside
-      const k = 200 / 192, a = drawShoeBox(g, { lid: 0.05, shoes: true }, lw);
-      void k; return { w: 200, h: 120, top: { x: 0, y: -110 }, box: a };
+      const k = 200 / 192; g.save(); g.translate(-12 * k, 0); g.scale(k, k); const a = drawShoeBox(g, { lid: o.lid == null ? 0.13 : o.lid, seed: o.seed }, lw / k); g.restore();
+      return { w: 200, h: 90, top: { x: 0, y: -84 }, box: a };
     }
     return stackCard(g, lw, 'birthday', {});
   }

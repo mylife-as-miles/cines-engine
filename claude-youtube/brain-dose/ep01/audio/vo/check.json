@@ -1134,7 +1134,19 @@
      "wps": 3.2,
      "f0_median": 104.5,
      "f0_p90_p10": 1.28,
-     "peak": 0.816
+     "peak": 0.816,
+     "rate_wps": 4.24,
+     "timbre_dist": 4.49,
+     "flags": [
+      "pitch 104.5 Hz",
+      "pace 4.24 w/s"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 4.22,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -7.772,
+     "pick_score": -7.772
     },
     {
      "file": "audio/vo/takes/P3_4_t2.wav",
@@ -1147,7 +1159,18 @@
      "wps": 2.92,
      "f0_median": 89.4,
      "f0_p90_p10": 1.62,
-     "peak": 0.834
+     "peak": 0.834,
+     "rate_wps": 3.51,
+     "timbre_dist": 2.76,
+     "flags": [
+      "pace 3.51 w/s"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 4.1,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -2.046,
+     "pick_score": -2.046
     },
     {
      "file": "audio/vo/takes/P3_4_t3.wav",
@@ -1160,9 +1183,82 @@
      "wps": 2.81,
      "f0_median": 100.9,
      "f0_p90_p10": 1.76,
-     "peak": 0.865
+     "peak": 0.865,
+     "rate_wps": 3.36,
+     "timbre_dist": 3.01,
+     "flags": [
+      "pace 3.36 w/s"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 4.4,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -1.788,
+     "pick_score": -1.788
+    },
+    {
+     "file": "audio/vo/takes/P3_4_t4.wav",
+     "speech_s": 4.47,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 2.68,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.56,
+     "peak": 0.869,
+     "rate_wps": 3.07,
+     "timbre_dist": 2.77,
+     "flags": [],
+     "style": "gentle, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 5.79,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.0)",
+     "pre_score": 3.515,
+     "heard": "Your friend is already there. You bought the bottle to enjoy it.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.515
+    },
+    {
+     "file": "audio/vo/takes/P3_4_t5.wav",
+     "speech_s": 4.19,
+     "lead_s": 0.0,
+     "trail_s": 0.27,
+     "wps": 2.86,
+     "f0_median": 99.2,
+     "f0_p90_p10": 1.49,
+     "peak": 0.822,
+     "rate_wps": 3.87,
+     "timbre_dist": 3.77,
+     "flags": [
+      "pace 3.87 w/s"
+     ],
+     "style": "gentle, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.63,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -3.983
+    },
+    {
+     "file": "audio/vo/takes/P3_4_t6.wav",
+     "speech_s": 5.24,
+     "lead_s": 0.0,
+     "trail_s": 0.28,
+     "wps": 2.29,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.79,
+     "peak": 0.839,
+     "rate_wps": 3.07,
+     "timbre_dist": 3.0,
+     "flags": [],
+     "style": "gentle, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 2.93,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.3)",
+     "pre_score": 0.672
     }
-   ]
+   ],
+   "pick": 4,
+   "retake": false
   },
   "P3_5": {
    "text": "Would you open it, or save it for something better?",
@@ -1179,7 +1275,19 @@
      "wps": 2.93,
      "f0_median": 112.0,
      "f0_p90_p10": 1.82,
-     "peak": 0.805
+     "peak": 0.805,
+     "rate_wps": 4.08,
+     "timbre_dist": 2.22,
+     "flags": [
+      "pitch 112.0 Hz",
+      "pace 4.08 w/s"
+     ],
+     "style": "gentle, a real question to the listener",
+     "rank_z": 4.41,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": -6.398,
+     "pick_score": -6.398
     },
     {
      "file": "audio/vo/takes/P3_5_t2.wav",
@@ -1192,7 +1300,19 @@
      "wps": 2.49,
      "f0_median": 119.3,
      "f0_p90_p10": 1.89,
-     "peak": 0.813
+     "peak": 0.813,
+     "rate_wps": 3.5,
+     "timbre_dist": 2.82,
+     "flags": [
+      "pitch 119.3 Hz",
+      "pace 3.5 w/s"
+     ],
+     "style": "gentle, a real question to the listener",
+     "rank_z": 4.32,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": -5.814,
+     "pick_score": -5.814
     },
     {
      "file": "audio/vo/takes/P3_5_t3.wav",
@@ -1205,9 +1325,98 @@
      "wps": 2.58,
      "f0_median": 115.6,
      "f0_p90_p10": 1.57,
-     "peak": 0.808
+     "peak": 0.808,
+     "rate_wps": 3.6,
+     "timbre_dist": 1.75,
+     "flags": [
+      "pitch 115.6 Hz",
+      "pace 3.6 w/s"
+     ],
+     "style": "gentle, a real question to the listener",
+     "rank_z": 4.09,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -5.58,
+     "pick_score": -5.58
+    },
+    {
+     "file": "audio/vo/takes/P3_5_t4.wav",
+     "speech_s": 4.15,
+     "lead_s": 0.0,
+     "trail_s": 0.35,
+     "wps": 2.41,
+     "f0_median": 112.6,
+     "f0_p90_p10": 2.12,
+     "peak": 0.825,
+     "rate_wps": 3.09,
+     "timbre_dist": 2.52,
+     "flags": [
+      "pitch 112.6 Hz",
+      "pace 3.09 w/s"
+     ],
+     "style": "gentle, a real question to the listener, at a relaxed, measured pace",
+     "rank_z": 4.09,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -4.732,
+     "heard": "Would you open it, or save it for something better?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.732
+    },
+    {
+     "file": "audio/vo/takes/P3_5_t5.wav",
+     "speech_s": 3.84,
+     "lead_s": 0.0,
+     "trail_s": 0.27,
+     "wps": 2.6,
+     "f0_median": 108.2,
+     "f0_p90_p10": 2.21,
+     "peak": 0.827,
+     "rate_wps": 3.79,
+     "timbre_dist": 2.99,
+     "flags": [
+      "pitch 108.2 Hz",
+      "pace 3.79 w/s"
+     ],
+     "style": "gentle, a real question to the listener, at a relaxed, measured pace",
+     "rank_z": 4.04,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -6.368,
+     "heard": "Would you open it, or save it for something better?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.368
+    },
+    {
+     "file": "audio/vo/takes/P3_5_t6.wav",
+     "speech_s": 4.08,
+     "lead_s": 0.0,
+     "trail_s": 0.29,
+     "wps": 2.45,
+     "f0_median": 118.6,
+     "f0_p90_p10": 1.85,
+     "peak": 0.803,
+     "rate_wps": 3.29,
+     "timbre_dist": 2.47,
+     "flags": [
+      "pitch 118.6 Hz",
+      "pace 3.29 w/s"
+     ],
+     "style": "gentle, a real question to the listener, at a relaxed, measured pace",
+     "rank_z": 4.45,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -5.023,
+     "heard": "Would you open it? Or save it for something better?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.023
     }
-   ]
+   ],
+   "pick": 4,
+   "retake": true
   },
   "P4_1": {
    "text": "Now imagine you saved it. Another dinner comes along.",
@@ -1224,7 +1433,18 @@
      "wps": 2.12,
      "f0_median": 105.4,
      "f0_p90_p10": 1.69,
-     "peak": 0.848
+     "peak": 0.848,
+     "rate_wps": 2.55,
+     "timbre_dist": 2.57,
+     "flags": [
+      "pitch 105.4 Hz"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 5.66,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.3)",
+     "pre_score": 0.407,
+     "pick_score": 0.407
     },
     {
      "file": "audio/vo/takes/P4_1_t2.wav",
@@ -1237,7 +1457,16 @@
      "wps": 2.24,
      "f0_median": 100.3,
      "f0_p90_p10": 1.58,
-     "peak": 0.73
+     "peak": 0.73,
+     "rate_wps": 2.86,
+     "timbre_dist": 1.95,
+     "flags": [],
+     "style": "gentle, inviting",
+     "rank_z": 4.1,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 2.557,
+     "pick_score": 2.557
     },
     {
      "file": "audio/vo/takes/P4_1_t3.wav",
@@ -1250,9 +1479,82 @@
      "wps": 2.51,
      "f0_median": 93.1,
      "f0_p90_p10": 1.38,
-     "peak": 0.819
+     "peak": 0.819,
+     "rate_wps": 3.18,
+     "timbre_dist": 1.99,
+     "flags": [
+      "pace 3.18 w/s"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 4.38,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -0.593,
+     "pick_score": -0.593
+    },
+    {
+     "file": "audio/vo/takes/P4_1_t4.wav",
+     "speech_s": 3.89,
+     "lead_s": 0.0,
+     "trail_s": 0.3,
+     "wps": 2.31,
+     "f0_median": 108.2,
+     "f0_p90_p10": 1.85,
+     "peak": 0.817,
+     "rate_wps": 3.03,
+     "timbre_dist": 2.59,
+     "flags": [
+      "pitch 108.2 Hz"
+     ],
+     "style": "gentle, inviting, at a relaxed, measured pace",
+     "rank_z": 4.68,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": -0.87
+    },
+    {
+     "file": "audio/vo/takes/P4_1_t5.wav",
+     "speech_s": 4.27,
+     "lead_s": 0.0,
+     "trail_s": 0.34,
+     "wps": 2.11,
+     "f0_median": 95.5,
+     "f0_p90_p10": 2.07,
+     "peak": 0.812,
+     "rate_wps": 2.95,
+     "timbre_dist": 2.85,
+     "flags": [],
+     "style": "gentle, inviting, at a relaxed, measured pace",
+     "rank_z": 4.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 2.353
+    },
+    {
+     "file": "audio/vo/takes/P4_1_t6.wav",
+     "speech_s": 4.11,
+     "lead_s": 0.0,
+     "trail_s": 0.24,
+     "wps": 2.19,
+     "f0_median": 101.5,
+     "f0_p90_p10": 2.05,
+     "peak": 0.802,
+     "rate_wps": 2.81,
+     "timbre_dist": 2.47,
+     "flags": [],
+     "style": "gentle, inviting, at a relaxed, measured pace",
+     "rank_z": 4.41,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 2.668,
+     "heard": "Now, imagine you saved it. Another dinner comes along,",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.668
     }
-   ]
+   ],
+   "pick": 6,
+   "retake": false
   },
   "P4_2": {
    "text": "The food's a little nicer. Same bottle.",
@@ -1269,7 +1571,19 @@
      "wps": 2.41,
      "f0_median": 81.0,
      "f0_p90_p10": 2.44,
-     "peak": 0.843
+     "peak": 0.843,
+     "rate_wps": 3.4,
+     "timbre_dist": 2.81,
+     "flags": [
+      "pitch 81.0 Hz",
+      "pace 3.4 w/s"
+     ],
+     "style": "calm, matter-of-fact",
+     "rank_z": 4.06,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -5.207,
+     "pick_score": -5.207
     },
     {
      "file": "audio/vo/takes/P4_2_t2.wav",
@@ -1282,7 +1596,18 @@
      "wps": 2.69,
      "f0_median": 94.2,
      "f0_p90_p10": 1.5,
-     "peak": 0.815
+     "peak": 0.815,
+     "rate_wps": 3.89,
+     "timbre_dist": 2.25,
+     "flags": [
+      "pace 3.89 w/s"
+     ],
+     "style": "calm, matter-of-fact",
+     "rank_z": 3.08,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -3.616,
+     "pick_score": -3.616
     },
     {
      "file": "audio/vo/takes/P4_2_t3.wav",
@@ -1295,9 +1620,380 @@
      "wps": 2.47,
      "f0_median": 104.5,
      "f0_p90_p10": 1.41,
-     "peak": 0.824
+     "peak": 0.824,
+     "rate_wps": 3.11,
+     "timbre_dist": 3.09,
+     "flags": [
+      "pitch 104.5 Hz",
+      "pace 3.11 w/s"
+     ],
+     "style": "calm, matter-of-fact",
+     "rank_z": 4.77,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": -4.056,
+     "pick_score": -4.056
+    },
+    {
+     "file": "audio/vo/takes/P4_2_t4.wav",
+     "speech_s": 3.46,
+     "lead_s": 0.0,
+     "trail_s": 0.39,
+     "wps": 2.02,
+     "f0_median": 100.6,
+     "f0_p90_p10": 1.62,
+     "peak": 0.841,
+     "rate_wps": 2.73,
+     "timbre_dist": 3.96,
+     "flags": [],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.84,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 2.476,
+     "heard": "The food's a little nicer. Same bottle.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.476
+    },
+    {
+     "file": "audio/vo/takes/P4_2_t5.wav",
+     "speech_s": 3.17,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.21,
+     "f0_median": 103.9,
+     "f0_p90_p10": 2.44,
+     "peak": 0.824,
+     "rate_wps": 3.12,
+     "timbre_dist": 2.75,
+     "flags": [
+      "pitch 103.9 Hz",
+      "pace 3.12 w/s"
+     ],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.98,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -4.674
+    },
+    {
+     "file": "audio/vo/takes/P4_2_t6.wav",
+     "speech_s": 3.29,
+     "lead_s": 0.0,
+     "trail_s": 0.38,
+     "wps": 2.13,
+     "f0_median": 106.9,
+     "f0_p90_p10": 1.77,
+     "peak": 0.885,
+     "rate_wps": 3.02,
+     "timbre_dist": 2.83,
+     "flags": [
+      "pitch 106.9 Hz"
+     ],
+     "style": "calm, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.15,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -1.446
     }
-   ]
+   ],
+   "pick": 4,
+   "retake": false
+  },
+  "P4_3": {
+   "text": "You remember turning it down last time.",
+   "style": "gentle, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P4_3_t1.wav",
+     "speech_s": 2.27,
+     "lead_s": 0.0,
+     "trail_s": 0.31,
+     "wps": 3.08,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.84,
+     "peak": 0.872,
+     "rate_wps": 3.47,
+     "timbre_dist": 2.26,
+     "flags": [
+      "pitch 103.3 Hz",
+      "pace 3.47 w/s"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 2.57,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.6)",
+     "pre_score": -6.579
+    },
+    {
+     "file": "audio/vo/takes/P4_3_t2.wav",
+     "speech_s": 2.01,
+     "lead_s": 0.0,
+     "trail_s": 0.33,
+     "wps": 3.48,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.45,
+     "peak": 0.767,
+     "rate_wps": 3.48,
+     "timbre_dist": 2.85,
+     "flags": [
+      "pace 3.48 w/s"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 3.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": -2.692
+    },
+    {
+     "file": "audio/vo/takes/P4_3_t3.wav",
+     "speech_s": 1.79,
+     "lead_s": 0.0,
+     "trail_s": 0.44,
+     "wps": 3.91,
+     "f0_median": 86.1,
+     "f0_p90_p10": 1.26,
+     "peak": 0.756,
+     "rate_wps": 3.91,
+     "timbre_dist": 2.38,
+     "flags": [
+      "pace 3.91 w/s"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 3.26,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -3.701
+    },
+    {
+     "file": "audio/vo/takes/P4_3_t4.wav",
+     "speech_s": 2.16,
+     "lead_s": 0.0,
+     "trail_s": 0.43,
+     "wps": 3.24,
+     "f0_median": 98.3,
+     "f0_p90_p10": 1.32,
+     "peak": 0.863,
+     "rate_wps": 3.24,
+     "timbre_dist": 2.5,
+     "flags": [
+      "pace 3.24 w/s"
+     ],
+     "style": "gentle, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.26,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": -2.307
+    },
+    {
+     "file": "audio/vo/takes/P4_3_t5.wav",
+     "speech_s": 2.47,
+     "lead_s": 0.0,
+     "trail_s": 0.45,
+     "wps": 2.83,
+     "f0_median": 103.9,
+     "f0_p90_p10": 1.41,
+     "peak": 0.854,
+     "rate_wps": 2.83,
+     "timbre_dist": 3.09,
+     "flags": [
+      "pitch 103.9 Hz"
+     ],
+     "style": "gentle, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 4.1,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -1.092
+    },
+    {
+     "file": "audio/vo/takes/P4_3_t6.wav",
+     "speech_s": 2.62,
+     "lead_s": 0.01,
+     "trail_s": 0.35,
+     "wps": 2.67,
+     "f0_median": 100.3,
+     "f0_p90_p10": 2.28,
+     "peak": 0.848,
+     "rate_wps": 2.67,
+     "timbre_dist": 3.18,
+     "flags": [],
+     "style": "gentle, matter-of-fact, at a relaxed, measured pace",
+     "rank_z": 3.21,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": 1.117,
+     "heard": "You remember turning it down last time.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.117
+    }
+   ],
+   "pick": 6,
+   "retake": false
+  },
+  "P4_4": {
+   "text": "Are you more inclined to open it this time, or does it feel like this evening needs to be a little more special?",
+   "style": "gentle, a real question to the listener",
+   "takes": [
+    {
+     "file": "audio/vo/takes/P4_4_t1.wav",
+     "speech_s": 6.25,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 3.68,
+     "f0_median": 107.5,
+     "f0_p90_p10": 1.62,
+     "peak": 0.836,
+     "rate_wps": 4.36,
+     "timbre_dist": 2.81,
+     "flags": [
+      "pitch 107.5 Hz",
+      "pace 4.36 w/s"
+     ],
+     "style": "gentle, a real question to the listener",
+     "rank_z": 4.78,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": -6.754,
+     "heard": "Are you more inclined to open it this time, or does it feel like this evening needs to be a little more special?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.754
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t2.wav",
+     "speech_s": 7.91,
+     "lead_s": 0.0,
+     "trail_s": 0.41,
+     "wps": 2.91,
+     "f0_median": 107.5,
+     "f0_p90_p10": 1.99,
+     "peak": 0.819,
+     "rate_wps": 3.99,
+     "timbre_dist": 2.67,
+     "flags": [
+      "pitch 107.5 Hz",
+      "pace 3.99 w/s"
+     ],
+     "style": "gentle, a real question to the listener",
+     "rank_z": 4.64,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -6.016,
+     "heard": "Are you more inclined to open at this time? Or does it feel like this evening needs to be a little more special?",
+     "word_errors": 1,
+     "ops": [
+      "it->at"
+     ],
+     "pick_score": -16.016
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t3.wav",
+     "speech_s": 7.77,
+     "lead_s": 0.0,
+     "trail_s": 0.46,
+     "wps": 2.96,
+     "f0_median": 100.9,
+     "f0_p90_p10": 1.99,
+     "peak": 0.832,
+     "rate_wps": 3.9,
+     "timbre_dist": 2.7,
+     "flags": [
+      "pace 3.9 w/s"
+     ],
+     "style": "gentle, a real question to the listener",
+     "rank_z": 5.06,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.8)",
+     "pre_score": -2.151,
+     "heard": "Are you more inclined to open it this time, or does it feel like this evening needs to be a little more special?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.151
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t4.wav",
+     "speech_s": 8.21,
+     "lead_s": 0.0,
+     "trail_s": 0.41,
+     "wps": 2.8,
+     "f0_median": 106.3,
+     "f0_p90_p10": 1.64,
+     "peak": 0.815,
+     "rate_wps": 3.17,
+     "timbre_dist": 2.54,
+     "flags": [
+      "pitch 106.3 Hz",
+      "pace 3.17 w/s"
+     ],
+     "style": "gentle, a real question to the listener, at a relaxed, measured pace",
+     "rank_z": 5.07,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.8)",
+     "pre_score": -3.684,
+     "heard": "Are you more inclined to open at this time, or does it feel like this evening needs to be a little more special?",
+     "word_errors": 1,
+     "ops": [
+      "it->at"
+     ],
+     "pick_score": -13.684
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t5.wav",
+     "speech_s": 8.33,
+     "lead_s": 0.0,
+     "trail_s": 0.32,
+     "wps": 2.76,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.64,
+     "peak": 1.0,
+     "rate_wps": 3.36,
+     "timbre_dist": 2.64,
+     "flags": [
+      "pace 3.36 w/s",
+      "clipped"
+     ],
+     "style": "gentle, a real question to the listener, at a relaxed, measured pace",
+     "rank_z": 4.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -4.107,
+     "heard": "Are you more inclined to open it this time? Or does it feel like this evening needs to be a little more special?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.107
+    },
+    {
+     "file": "audio/vo/takes/P4_4_t6.wav",
+     "speech_s": 7.64,
+     "lead_s": 0.0,
+     "trail_s": 0.37,
+     "wps": 3.01,
+     "f0_median": 125.0,
+     "f0_p90_p10": 2.14,
+     "peak": 0.808,
+     "rate_wps": 3.93,
+     "timbre_dist": 3.1,
+     "flags": [
+      "pitch 125.0 Hz",
+      "pace 3.93 w/s"
+     ],
+     "style": "gentle, a real question to the listener, at a relaxed, measured pace",
+     "rank_z": 4.84,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": -6.601,
+     "heard": "Are you more inclined to open at this time, or does it feel like this evening needs to be a little more special?",
+     "word_errors": 1,
+     "ops": [
+      "it->at"
+     ],
+     "pick_score": -16.601
+    }
+   ],
+   "pick": 3,
+   "retake": true
   }
  },
  "episode_ref": {
