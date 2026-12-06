@@ -1611,7 +1611,7 @@
     X(INNO2, { shrug: .05, head: { tilt: 6, front: 1 }, expr: 'calm', aF: am(.16, .93, 'relax', -1, 4), aB: am(-.06, .93, 'relax', -1, 4, 'back'), fr: 4 }),   // hands back (v2 fix: aF x .16, was .04: it hangs beside the vest, not down across it)
     X(INNO2, { shrug: .25, expr: 'polite', head: { tilt: 14, front: 1 }, aF: am(.04, .62, 'grip', 1, -30), aB: am(.04, .66, 'grip', 1, 30, 'back'), fr: 2 }),   // hands to the hem (v2 fix: aF h [.04, .62], was [.16, .66]: the fist on the hem)
     X(INNO2, { root: [-.005, -.975], shrug: -.15, tst: .97, expr: 'polite', head: { tilt: 18, front: 1 }, aF: am(.04, .64, 'grip', 1, -24), aB: am(.04, .74, 'grip', 1, 26, 'back'), ones: 2 }),   // tug (1s) (v2 fix: aF h [.04, .64], was [.16, .74]: stays on the hem)
-    X(INNO2, { tst: 1.01, shrug: .05, expr: 'polite', head: { tilt: 8, front: 1 }, aF: am(.22, .90, 'relax', -1, 6), aB: am(-.04, .92, 'relax', -1, 4, 'back'), fr: 2 }),   // (v2 fix: aF x .22, was .06)
+    X(INNO2, { tst: 1.01, shrug: .05, expr: 'polite', head: { tilt: 8, front: 1 }, aF: am(.22, .93, 'relax', -1, 5), aB: am(-.04, .92, 'relax', -1, 4, 'back'), fr: 2 }),   // (v2 fix: aF x .22, was .06; v2.1: h y .93 r 5, was .90 / 6: the elbow bent the rolled cuff into a round flare)
     X(INNO2, { turn: .3, expr: 'guilty', shrug: .1, head: { front: 1, tilt: 6, dx: .01 }, aF: am(.24, .94, 'relax', -1, 4), aB: am(-.05, .94, 'relax', -1, 3, 'back'), fr: 3 }),   // sidelong (v2 fix: aF x .24, was .03)
     X(TK, X(TKF2, { turn: .38, expr: 'longing', head: { tilt: 10, dx: .04 }, aF: am(.04, .94, 'relax', -1, 4), fr: 3 })),                // the second look
     X(TK, X(TKF2, { turn: .4, root: [.025, -.98], lean: 7, bend: 3, expr: 'longing', head: { tilt: 12, dx: .05 }, aF: am(.08, .92, 'relax', -1, 4), fr: 3 })),   // leans ...
@@ -1629,14 +1629,14 @@
       aF: am(.05, .95, 'relax', -1, 4), aB: am(-.10, .95, 'relax', -1, 4), feet: { B: 'socks', F: 'socks' }, pair: 'BF', fr: 4 }),          // the sigh
     SOx({ root: [-.24, -.955], lean: -6, bend: -3, head: { tilt: 10, dx: -.02 }, lB: lg(-.40, 0, -6), lF: lg(-.56, -.12, 28, 1, { k: [-.36, -.50] }),
       aF: am(.20, .86, 'relax', -1, -6), aB: am(-.30, .82, 'open', 1, 30, 'back'), feet: { B: 'socks', F: 'socks' }, pair: 'BF', fol: .35, fr: 3 }),   // backs up, eyes on the box
-    SOx({ root: [-.56, -.958], lean: 2, head: { tilt: 26, dx: .0 }, lB: lg(-.36, 0, -4), lF: lg(-.862, -.008, 3),
-      aF: am(.10, .88, 'relax', -1, 4), aB: am(-.16, .88, 'relax', -1, 4, 'back'), feet: { B: 'socks', F: 'battered_half' }, pair: 'B', fol: .35, fr: 3 }),   // toe in
-    SOx({ root: [-.42, -.955], ptilt: 8, lean: 30, bend: 10, tst: .95, head: { tilt: 22 }, lB: lg(-.38, 0, 0), lF: lg(-.28, -.30, -8, 1, { k: [-.14, -.56] }),
+    SOx({ root: [-.56, -.958], lean: 2, head: { tilt: 26, dx: .0 }, lB: lg(-.34, 0, -4), lF: lg(-.74, .03, 3),
+      aF: am(.10, .88, 'relax', -1, 4), aB: am(-.16, .88, 'relax', -1, 4, 'back'), feet: { B: 'socks', F: 'battered_half' }, pair: 'B', fol: .35, fr: 3 }),   // toe in (v2.1: and draws the near shoe out of the pair, forward and nearer: lF (-.74, .03), was (-.862, -.008); lB -.34, was -.36)
+    SOx({ root: [-.42, -.955], ptilt: 8, lean: 30, bend: 10, tst: .95, head: { tilt: 22 }, lB: lg(-.32, 0, 0), lF: lg(-.28, -.30, -8, 1, { k: [-.14, -.56] }),
       aF: { ft: 'F', fo: [-.34, -.12], s: 'grip', b: 1, r: -70, z: 'front' }, aB: am(-.50, .34, 'open', 1, 40, 'back'), feet: { B: 'socks', F: 'battered_half' }, pair: 'B', fr: 3 }),   // heel tug
-    SOx({ root: [-.42, -.95], ptilt: 8, lean: 34, bend: 10, tst: .93, head: { tilt: 22 }, lB: lg(-.38, 0, 0), lF: lg(-.27, -.28, -8, 1, { k: [-.13, -.54] }),
+    SOx({ root: [-.42, -.95], ptilt: 8, lean: 34, bend: 10, tst: .93, head: { tilt: 22 }, lB: lg(-.32, 0, 0), lF: lg(-.27, -.28, -8, 1, { k: [-.13, -.54] }),
       aF: { ft: 'F', fo: [-.30, -.02], s: 'grip', b: 1, r: -80, z: 'front' }, aB: am(-.46, .38, 'open', 1, 40, 'back'), feet: { B: 'socks', F: 'battered' }, pair: 'B', ones: 2 }),   // heel in
-    SOx({ root: [-.50, -.95], sq: [1.04, .96], lean: 10, bend: 2, head: { tilt: 22, dx: .03 }, lB: lg(-.38, 0, 0), lF: lg(-.58, 0, 2),
-      aF: am(.10, .84, 'relax', -1, 10), aB: am(-.14, .88, 'relax', -1, 10, 'back'), feet: { B: 'socks', F: 'battered' }, pair: '', ones: 2 }),   // stomp (v2 fix: pair '', was 'B': the shod foot no longer lands on the waiting shoe)
+    SOx({ root: [-.50, -.95], sq: [1.04, .96], lean: 10, bend: 2, head: { tilt: 22, dx: .03 }, lB: lg(-.32, 0, 0), lF: lg(-.58, 0, 2),
+      aF: am(.10, .84, 'relax', -1, 10), aB: am(-.14, .88, 'relax', -1, 10, 'back'), feet: { B: 'socks', F: 'battered' }, pair: 'B', ones: 2 }),   // stomp (v2.1: pair 'B' again, as before the v2 fix: the shod near foot lands in front of the waiting shoe, whose heel shows behind it)
     SOx({ root: [-.66, -.955], lean: 4, head: { tilt: 26 }, lB: lg(-.809, -.03, 14), lF: lg(-.58, 0, 0),
       aF: am(.12, .86, 'relax', -1, 6), aB: am(-.20, .86, 'relax', -1, 6, 'back'), feet: { B: 'battered_half', F: 'battered' }, pair: '', fol: .5, fr: 2 }),   // the other toe in
     SOx({ root: [-.67, -.95], sq: [1.03, .97], lean: 6, head: { tilt: 24 }, lB: lg(-.78, -.015, -6), lF: lg(-.58, 0, 0),
