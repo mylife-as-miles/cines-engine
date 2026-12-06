@@ -321,7 +321,7 @@ function drawBubble(g, b, lw) {
 const FACE_K = 3.0;
 const faceCam = () => { const e = marks().eye; return { k: FACE_K, px: e.x, py: e.y, fx: 560, fy: 820 }; };
 function shotFACE(t, g, back) {
-  const M = marks(), e = M.eye, cam = faceCam(), lw = LW / cam.k, bs = e.r / 13 * 1.15;   // bug ~ his pupil, a touch bigger
+  const M = marks(), e = M.eye, cam = faceCam(), lw = LW / cam.k, bs = e.r / 13;   // the creature ~ his pupil's size
   g.save(); S03.applyCam(g, cam);
   KW.conversation(g, { framing: 'two', t, lw });
   if (!back) {
@@ -422,17 +422,30 @@ const samExam = track([
   { t0: T.ans3, pose: 's03_sam_look_away', d: 2, of: (d, tl, t) => ({ expr: dr(t, T.ans3) < 6 ? talk(t, T.ans3) : 'calm' }) },
   { t0: T.file3 + 6 / 12, pose: 's03_sam_sit_look', play: true, o: { expr: 'calm' } },
 ]);
+// Table hands: Cast's seated keys put resting hands in table space (tb), which lands Sam's and the examiner's hands
+// together mid-table at these marks (reported to Cast). Until that is fixed, a resting (tb) hand is aimed at a page
+// point on its own side of the table instead; hands doing business (the card, a gesture) are left alone.
+function tableHands(o, aims) {
+  const def = POPP._POSES[o.pose], key = def && def.keys[o.drawing || 0];
+  if (!key) return o;
+  const mod = Object.assign({}, o.mod || {});
+  for (const sd of ['F', 'B']) {
+    const q = key['a' + sd];
+    if (q && q.tb && aims[sd] && !q.tag) { mod['a' + sd] = Object.assign({}, mod['a' + sd] || {}, { at: 'aim', tb: null }); o['aim' + sd] = aims[sd]; }
+  }
+  o.mod = mod; return o;
+}
 function cardNow(t) { return on(t, T.file2 + 2 / 12) ? 2 : on(t, T.file1 + 2 / 12) ? 1 : 0; }   // index of the card in hand
 function shotEXAM(t, g) {
   const cam = S03.camAt(t, [{ t: T.away3, k: 1.3, px: 560, py: 1010, fy: 980 }, { t: T.ans3, k: 1.45, px: 480, py: 1000, fy: 980, ease: 'smooth' }]);
   g.save(); S03.applyCam(g, cam);
   const lw = LW / cam.k;
   const set = KW.examiner(g, { t, lw });
-  // forearms on the table nearer his own side, and the examiner's resting hand nearer his (no hands meeting mid-table)
-  const so = Object.assign({ seat: SEATS.sam, scale: 1.3, facing: 1, lw, aimF: [405, 1224], aimB: [376, 1224] }, samExam(t));
+  // forearms on the table on his own side, and the examiner's resting hand on his (no hands meeting mid-table)
+  const so = tableHands(Object.assign({ seat: SEATS.sam, scale: 1.3, facing: 1, lw }, samExam(t)), { F: [432, 1222], B: [404, 1222] });
   const lv = CARD_LV[cardNow(t)];
-  const eo = Object.assign({ seat: SEATS.ex, scale: 1.3, facing: -1, lw, aims: EX_AIMS, aimB: [692, 1224],
-    holdF: (gg, a) => { const c = a.card; KW.questionCard(gg, c.x, c.y, c.w / 300, { level: lv, rot: c.rot || 0, lw }); } }, examTrack(t));
+  const eo = tableHands(Object.assign({ seat: SEATS.ex, scale: 1.3, facing: -1, lw, aims: EX_AIMS,
+    holdF: (gg, a) => { const c = a.card; KW.questionCard(gg, c.x, c.y, c.w / 300, { level: lv, rot: c.rot || 0, lw }); } }, examTrack(t)), { F: [668, 1222], B: [690, 1222] });
   fig(g, 'sam', so); fig(g, 'examiner', eo);
   set.front(g);
   fig(g, 'sam', Object.assign({ layer: 'table' }, so)); fig(g, 'examiner', Object.assign({ layer: 'table' }, eo));
