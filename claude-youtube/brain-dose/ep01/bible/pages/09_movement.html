@@ -17,8 +17,9 @@
   const cv = document.getElementById('c'), g = cv.getContext('2d');
   const T = BDR.T, W = 1920, H = 1080, TAU = Math.PI * 2;
   const D = t => Math.floor(t * 12 + 1e-6);
-  const RIGS_READY = false;   // flip when the coordinator releases the Characters rigs
+  const RIGS_READY = true;    // the Characters rigs (POPP Ep01 cast: sam, guard, futuresam) are released
   const HAS = id => RIGS_READY && !!(window.POPP && POPP.cast && POPP.cast[id]);
+  if (window.POPW && POPW.setPalette) POPW.setPalette('editorial');
 
   // ---------------------------------------------------------------- shared set pieces (1920×1080 design space)
   const line = (w, c) => { g.strokeStyle = c || T.white; g.lineWidth = w || 5; g.lineCap = 'round'; g.lineJoin = 'round'; };
@@ -32,16 +33,17 @@
     });
     g.restore();
   }
-  function wardrobeSet() {
+  function wardrobeSet(box) {
+    const [bx, by] = box || [1010, 470];   // the shoebox (shot A moves it to the lower shelf: the yellow pair is out on show)
     g.fillStyle = T.slate; g.fillRect(0, 0, W, H); line(5);
     g.strokeRect(520, 120, 880, 820); seg(960, 120, 960, 940); seg(520, 380, 960, 380); seg(560, 210, 920, 210);
     for (let i = 0; i < 7; i++) seg(600 + i * 48, 210, 600 + i * 48, 290);
     seg(960, 560, 1400, 560); seg(960, 760, 1400, 760); seg(0, 940, W, 940);
-    g.fillStyle = T.cream; g.fillRect(1010, 470, 220, 90); g.strokeStyle = T.white; g.strokeRect(1010, 470, 220, 90);
+    g.fillStyle = T.cream; g.fillRect(bx, by, 220, 90); g.strokeStyle = T.white; g.strokeRect(bx, by, 220, 90);
   }
   function museumSet(o) {
     o = o || {}; g.fillStyle = T.forest; g.fillRect(0, 0, W, H); line(4); seg(0, 880, W, 880);
-    for (let i = 0; i < 4; i++) { const x = 260 + i * 470; seg(x - 22, 120, x - 22, 880); seg(x + 22, 120, x + 22, 880); seg(x - 34, 120, x + 34, 120); seg(x - 34, 880, x + 34, 880); }
+    (o.cols || [260, 730, 1200, 1670]).forEach(x => { seg(x - 22, 120, x - 22, 880); seg(x + 22, 120, x + 22, 880); seg(x - 34, 120, x + 34, 120); seg(x - 34, 880, x + 34, 880); });
     if (o.rope !== false) { g.fillStyle = T.terracotta; g.fillRect(380, 760, 700, 9); g.fillStyle = T.ochre; [380, 1080].forEach(x => { g.fillRect(x - 6, 700, 12, 180); g.beginPath(); g.arc(x, 696, 14, 0, TAU); g.fill(); }); }
   }
   function cloudSet(t) {
@@ -111,34 +113,85 @@
     { name: 'C', t0: 9, t1: 13.5, what: 'Future Sam: sips, freezes, looks to camera, holds 1.5 s (cloud)' },
     { name: 'D', t0: 13.5, t1: 17.5, what: 'Match cut: the calendar grid becomes the museum floor plan' },
   ];
+  // Exposure sheets for the three character shots: [pose, key drawing, frames held (drawings at 12 fps), extra opts].
+  // The rig's own key timings (Characters' fr values) are kept; only the holds are stretched to the shot.
+  const EXPO = {
+    // A (60 drawings = 5 s): weight shifts (18), reach_shoes 6 + 4, stops a hand short (12), retreat smear 1 + 4, settle (15)
+    sam: [['stand', 0, 18, { sway: 1 }], ['reach_shoes', 0, 6], ['reach_shoes', 1, 4], ['reach_shoes', 2, 12],
+      ['retreat', 0, 1], ['retreat', 1, 4], ['retreat', 2, 15]],
+    // B (48 = 4 s): hat_fix 4 + 2 + 2 + 2 + 8, stamp 4 + 1 (smear) + 2 (slam) + 8, heel_click 2 + 1 + 2 (click) + 1 + 9
+    guard: [['hat_fix', 0, 4], ['hat_fix', 1, 2], ['hat_fix', 2, 2], ['hat_fix', 3, 2], ['hat_fix', 4, 8],
+      ['stamp', 0, 4], ['stamp', 1, 1], ['stamp', 2, 2, { slam: 1 }], ['stamp', 3, 8],
+      ['heel_click', 0, 2], ['heel_click', 1, 1], ['heel_click', 2, 2, { click: 1 }], ['heel_click', 3, 1], ['heel_click', 4, 9]],
+    // C (54 = 4.5 s): sip (12), pour: pot up 6, pour 8, head smear 1, to camera 18 (1.5 s), back to serene 9
+    futuresam: [['sip', 0, 12, { holdB: 'teapot' }], ['pour', 0, 6], ['pour', 1, 8], ['pour', 2, 1, { look: 'smear' }], ['pour', 2, 18], ['pour', 3, 9]],
+  };
+  function expose(list, d) {
+    let a = 0;
+    for (const e of list) { if (d < a + e[2]) return { pose: e[0], drawing: e[1], x: e[3] || {}, local: d - a, at: a }; a += e[2]; }
+    const e = list[list.length - 1]; return { pose: e[0], drawing: e[1], x: e[3] || {}, local: d - a + e[2], at: a - e[2] };
+  }
+  const startOf = (list, pose, drawing) => { let a = 0; for (const e of list) { if (e[0] === pose && e[1] === drawing) return a; a += e[2]; } return 0; };
+  const SLAM_D = startOf(EXPO.guard, 'stamp', 2);   // the stamp's slam drawing: the NOT TODAY impression lands on it
+
+  // staging (1920×1080)
+  const SAM = { x: 500, y: 940, s: 1 }, SHOES = [1180, 552];          // reach_shoes' last key stops the hand ~60 px short of the heel
+  const GRD = { x: 1000, y: 880, s: 1.9 };                             // a solo close shot: the guard framed larger
+  const GCOLS = [330, 760, 1660];                                      // shot B's columns, clear of the guard and the lectern
+  const FUT = { x: 830, y: 742, s: 1.3 };                              // seat on the cloud's front rim; legs dangle
+  let slamAt = null;
+  function slamPoint() {   // where the stamp's face lands on the slam drawing (rig info.propF), measured once off-screen
+    if (slamAt) return slamAt;
+    let p = [GRD.x + 0.14 * 260 * GRD.s, GRD.y - 0.45 * 260 * GRD.s];
+    try { const oc = new OffscreenCanvas(4, 4).getContext('2d'); const i = POPP.figure(oc, 'guard', { x: GRD.x, y: GRD.y, scale: GRD.s, pose: 'stamp', drawing: 2 }); if (i.propF) p = i.propF; } catch (e) {}
+    return (slamAt = p);
+  }
+
   function test(t) {
     const s = SHOTS.find(z => t >= z.t0 && t < z.t1) || SHOTS[SHOTS.length - 1], u = t - s.t0;
     g.save();
     if (s.name === 'A') {
-      wardrobeSet(); shoesKey(1150, 750, 0.95);
-      g.fillStyle = '#6E5A4A'; g.beginPath(); g.ellipse(700, 935, 70, 18, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(820, 935, 70, 18, 0, 0, TAU); g.fill();
-      if (HAS('sam')) samReach(u);
+      wardrobeSet([1050, 670]); shoesKey(SHOES[0], SHOES[1], 0.95);
+      if (HAS('sam')) samBeat(u);
     } else if (s.name === 'B') {
-      museumSet(); g.strokeStyle = T.white; g.lineWidth = 4; g.strokeRect(1330, 640, 200, 240);
-      invitation(1430, 620, 0.9, -0.04);
-      const st = u - 2.5; if (st >= 0) BDR.stamp(g, 'NOT TODAY', 1430, 622, { size: 34, angle: -8, seed: 9, t: st });
+      museumSet({ rope: false, cols: GCOLS });
+      const [sx, sy] = slamPoint(), cx = sx + 4, cy = sy + 8;
+      lectern(cx, cy, GRD.y); invitation(cx, cy, 0.86, -0.03);
+      const d = D(u); if (d >= SLAM_D) BDR.stamp(g, 'NOT TODAY', cx, cy + 2, { size: 22, angle: -8, seed: 9, t: (d - SLAM_D) / 12 });
       if (HAS('guard')) guardBeat(u);
     } else if (s.name === 'C') {
       const bob = cloudSet(u);
-      if (HAS('futuresam')) futureSip(u, bob);
+      if (HAS('futuresam')) futureBeat(u, bob);
     } else calendarToPlan(u);
     g.restore();
   }
-  // character beats: written against POPP.figure; they run only once the rigs load
-  function samReach(u) {
-    const d = D(u), keys = [[0, 0], [10, 0], [14, -0.1], [22, 0.92], [28, 0.92], [31, 0.15], [33, 0], [60, 0]];
-    let r = 0; for (let i = 0; i < keys.length - 1; i++) if (d >= keys[i][0] && d < keys[i + 1][0]) { const a = keys[i], b = keys[i + 1], f = (d - a[0]) / (b[0] - a[0]); r = a[1] + (b[1] - a[1]) * (b[1] > a[1] ? 1 - (1 - f) * (1 - f) : f * f); }
-    const sway = d < 10 ? [0, 6, 10, 6, 0, -6, -10, -6, 0, 0][d] : 0;
-    const tgt = [1150 - 360 * (1 - r) + sway, 700 + 80 * (1 - r)];
-    POPP.figure(g, 'sam', { x: 820 + sway, y: 940, scale: 1, pose: 'stand', facing: 1, reachF: tgt, expr: r > 0.8 ? 'o' : 'neutral', t: u });
+  function lectern(cx, cy, floor) {   // a slanted reading desk: the invitation rests on its top, face to camera
+    g.fillStyle = '#1C3626'; g.fillRect(cx - 22, cy + 40, 44, floor - cy - 40); g.fillRect(cx - 80, floor - 14, 160, 14);
+    g.beginPath(); g.moveTo(cx - 128, cy - 58); g.lineTo(cx + 128, cy - 70); g.lineTo(cx + 136, cy + 66); g.lineTo(cx - 136, cy + 70); g.closePath(); g.fill();
+    line(4); g.stroke(); seg(cx - 22, cy + 70, cx - 22, floor - 14); seg(cx + 22, cy + 70, cx + 22, floor - 14); g.strokeRect(cx - 80, floor - 14, 160, 14);
   }
-  function guardBeat(u) { POPP.figure(g, 'guard', { x: 1180, y: 880, scale: 1, pose: 'stand', facing: 1, t: u }); }
-  function futureSip(u, bob) { POPP.figure(g, 'futuresam', { x: 900, y: 720 + bob, scale: 0.9, pose: 'sit', holding: 'cup', look: u >= 2.4 ? 1 : 0, t: u }); }
+  // character beats: POPP.figure driven drawing by drawing from EXPO (t is passed too, for the rig's blink clock)
+  function samBeat(u) {
+    const d = D(u), e = expose(EXPO.sam, d), o = { x: SAM.x, y: SAM.y, scale: SAM.s, facing: 1, shoes: 'battered', pose: e.pose, drawing: e.drawing, t: u };
+    if (e.x.sway) {   // hesitant weight shift: pelvis drifts back and forth on 2s, slow (a 16-drawing cycle)
+      const w = Math.sin(d / 16 * TAU);
+      o.mod = { lean: 2 + 2.5 * w, root: [0.03 + 0.035 * w, -0.955], head: { tilt: 5 - 3 * w } };
+    }
+    POPP.figure(g, 'sam', o);
+  }
+  function guardBeat(u) {
+    const d = D(u), e = expose(EXPO.guard, d);
+    const info = POPP.figure(g, 'guard', { x: GRD.x, y: GRD.y, scale: GRD.s, facing: 1, pose: e.pose, drawing: e.drawing, t: u });
+    if (e.x.click && info) {   // the heel click: three white tick lines off the heels while they meet in the air
+      const h = [(info.footB[0] + info.footF[0]) / 2 - 10 * GRD.s, (info.footB[1] + info.footF[1]) / 2 + 4 * GRD.s];
+      line(4.5); [[-1, 0.2], [-0.72, -0.7], [-0.1, -1]].forEach(([dx, dy]) => seg(h[0] + dx * 22 * GRD.s / 1.9, h[1] + dy * 22 * GRD.s / 1.9, h[0] + dx * 44 * GRD.s / 1.9, h[1] + dy * 44 * GRD.s / 1.9));
+    }
+  }
+  function futureBeat(u, bob) {
+    const d = D(u), e = expose(EXPO.futuresam, d);
+    const o = Object.assign({ seat: { x: FUT.x, y: FUT.y + bob, floor: H + 400 }, scale: FUT.s, pose: e.pose, drawing: e.drawing, t: u }, e.x);
+    POPP.figure(g, 'futuresam', o);
+  }
 
   // ---------------------------------------------------------------- sheet
   async function sheet() {
@@ -170,7 +223,7 @@
         line(8, T.forest); seg(700, 700, 1000, 650); seg(760, 760, 1080, 705);
         ['KEY', 'SMEAR', 'KEY'].forEach((s, i) => BDR.label(g, s, [360, 960, 1560][i], 860, { role: 'cat', align: 'center', colour: T.plum, size: 48 }));
       }],
-      ['Squash and stretch', 'Contacts squash (92%), anticipations stretch (110%), then settle in one drawing. The stamp slams 135% → 92% → 100%; heel clicks rise 2 drawings and land in 1.', () => {
+      ['Squash and stretch', 'Contacts squash (92%), anticipations stretch (110%), then settle in one drawing. The stamp slams 135% → 92% → 100%; a heel click crouches 2, rises 1, clicks 2 in the air, lands in 1.', () => {
         g.fillStyle = T.forest; g.fillRect(0, 0, W, H);
         [[1.35, 0.35], [0.92, 1], [1, 1]].forEach(([s, a], i) => { g.globalAlpha = a; BDR.stamp(g, 'NOT TODAY', 380 + i * 580, 520, { size: 64 * s, angle: -6, seed: 9, colour: T.terracotta }); g.globalAlpha = 1; BDR.label(g, ['135%', '92%', '100%'][i], 380 + i * 580, 800, { role: 'value', align: 'center', colour: T.white, size: 72 }); });
       }],
@@ -195,21 +248,30 @@
     SHEET.tag(g, 'Per character · exposure charts, one cell = one drawing (1/12 s)', R.x, cy, { colour: S.forest, size: 18 });
     const KIND = { key: T.forest, ease: '#A8B59A', hold: '#CFC2DB', smear: T.terracotta, squash: T.ochre, snap: T.plum };
     const chars = [
-      ['Sam', 'sam', 'Hesitant. Weight shifts side to side (8–10 drawings, slow); the reach eases in over 8 and stops a hand short; a 6-drawing hold; the retreat is fast (3) and lands on his everyday pair. Slow in, fast out reads as doubt. He never touches the yellow pair until Tuesday.',
-        [['ease', 10, 'weight shift'], ['key', 2, 'antic.'], ['ease', 8, 'reach'], ['hold', 6, 'stops short'], ['smear', 1, ''], ['key', 2, 'retreat'], ['ease', 2, ''], ['hold', 10, 'settle']]],
-      ['Guard', 'guard', 'Tiny, quick, fussy, proud. Moves in 1–2 drawing snaps, then holds 8+. Hat: two tugs, hold. Stamp: lift 2, smear 1, slam (squash), settle, hold. Heel click: up 2, click 1 with three white tick lines. Deadpan; never speaks. Hat crooked from 06:47.',
-        [['snap', 2, 'tug'], ['hold', 2, ''], ['snap', 2, 'tug'], ['hold', 8, 'proud'], ['key', 2, 'lift'], ['smear', 1, ''], ['squash', 1, 'slam'], ['key', 1, ''], ['hold', 8, ''], ['key', 2, 'heels'], ['squash', 1, 'click'], ['hold', 6, '']]],
-      ['Future Sam', 'futuresam', 'Same model as Sam, never aged: lavender, spotless, unhurried. Still on 2s but every move eases; no smears, no squash. Cloud bobs 4 px over 24 drawings. His one snap: the head turns to camera in 2 drawings and holds 1.5 s (18). One teacup clink.',
-        [['ease', 6, 'cup up'], ['hold', 4, 'sip'], ['ease', 6, 'pour'], ['hold', 3, 'freeze'], ['snap', 2, 'look'], ['hold', 18, '1.5 s to camera'], ['ease', 4, '']]],
+      ['Sam', 'sam', 'Hesitant. Weight shifts side to side, slow (a 16-drawing sway); the reach leans in over 6 and stretches out in 4, stops a hand short and holds 12; the retreat is one smear drawing, guilty in 4, then he settles. Slow in, fast out reads as doubt. He never touches the yellow pair until Tuesday.',
+        [['ease', 18, 'weight shift'], ['key', 6, 'lean in'], ['key', 4, 'reach'], ['hold', 12, 'stops short'], ['smear', 1, ''], ['key', 4, 'retreat'], ['hold', 15, 'settle']]],
+      ['Guard', 'guard', 'Tiny, quick, fussy, proud. Moves in 1–2 drawing snaps, then holds 8+. Hat: crooked, three 2-drawing tugs, proud hold. Stamp: lift 4, smear 1, slam 2 (squash), hold 8. Heel click: crouch 2, up 1, click 2 with three white tick lines, land 1, hold. Deadpan; never speaks. Hat crooked from 06:47.',
+        [['key', 4, 'crooked'], ['snap', 2, 'tug'], ['snap', 2, ''], ['snap', 2, ''], ['hold', 8, 'proud'], ['key', 4, 'lift'], ['smear', 1, ''], ['squash', 2, 'slam'], ['hold', 8, ''], ['squash', 2, 'crouch'], ['snap', 1, ''], ['key', 2, 'click'], ['squash', 1, ''], ['hold', 9, '']]],
+      ['Future Sam', 'futuresam', 'Same model as Sam, never aged: lavender, spotless, unhurried. Still on 2s, and every body move eases: no smears, no squash. Cloud bobs 4 px over 24 drawings. His one snap: the head turns to camera through the one smear head drawing and holds 1.5 s (18). One teacup clink.',
+        [['hold', 12, 'sip'], ['ease', 6, 'pot up'], ['ease', 8, 'pour'], ['snap', 1, 'look'], ['hold', 18, '1.5 s to camera'], ['ease', 9, 'serene']]],
     ];
-    const cw = 452, chY = cy + 18, rigH = 230;
+    const cw = 452, chY = cy + 18, rigH = 230, rigW = 196;
+    // hero drawing per character (the test's own keys), in a 196×230 cell on the shot's field colour
+    const HERO = {
+      sam: (x, y) => POPP.figure(g, 'sam', { x: x + 44, y: y + rigH - 16, scale: 0.29, pose: 'reach_shoes', drawing: 2, shoes: 'battered' }),
+      guard: (x, y) => POPP.figure(g, 'guard', { x: x + 74, y: y + rigH - 16, scale: 0.62, pose: 'stamp', drawing: 2 }),
+      futuresam: (x, y) => { g.fillStyle = T.lavender; g.beginPath(); g.ellipse(x + 92, y + 196, 120, 46, 0, 0, TAU); g.fill(); g.fillStyle = T.lavenderPale; g.beginPath(); g.ellipse(x + 70, y + 168, 62, 13, 0, 0, TAU); g.fill();
+        return POPP.figure(g, 'futuresam', { seat: { x: x + 58, y: y + 172, floor: y + rigH + 400 }, scale: 0.42, pose: 'pour', drawing: 2 }); },
+    };
+    const HERO_CAP = { sam: 'reach_shoes, key 3', guard: 'stamp, key 3 (slam)', futuresam: 'pour, key 3 (to camera)' };
     chars.forEach(([name, id, note, chart], i) => {
       const x = R.x + i * (cw + 22);
-      g.fillStyle = [T.slate, T.forest, T.lavenderPale][i]; g.fillRect(x, chY, 150, rigH);
-      if (HAS(id)) { g.save(); g.beginPath(); g.rect(x, chY, 150, rigH); g.clip(); try { POPP.figure(g, id, { x: x + 75, y: chY + rigH - 14, scale: 0.28, pose: 'stand' }); } catch (e) { pending(x + 6, chY + 6, 138, rigH - 12, name); } g.restore(); }
-      else pending(x + 6, chY + 6, 138, rigH - 12, name);
-      txt(name, x + 166, chY + 20, { size: 18, weight: 800, colour: S.forest });
-      SHEET.text(g, note, x + 166, chY + 42, cw - 166, { size: 13, lh: 17 });
+      g.fillStyle = [T.slate, T.forest, T.slate][i]; g.fillRect(x, chY, rigW, rigH);
+      if (HAS(id)) { g.save(); g.beginPath(); g.rect(x, chY, rigW, rigH); g.clip(); try { HERO[id](x, chY); } catch (e) { pending(x + 6, chY + 6, rigW - 12, rigH - 12, name); }
+        g.restore(); txt(HERO_CAP[id], x + 8, chY + 18, { size: 11, weight: 700, colour: T.white }); }
+      else pending(x + 6, chY + 6, rigW - 12, rigH - 12, name);
+      txt(name, x + rigW + 16, chY + 20, { size: 18, weight: 800, colour: S.forest });
+      SHEET.text(g, note, x + rigW + 16, chY + 42, cw - rigW - 16, { size: 13, lh: 17 });
       // chart
       const cyy = chY + rigH + 16, total = chart.reduce((a, c) => a + c[1], 0), cell = Math.min(10, (cw - 4) / total);
       let xx = x;

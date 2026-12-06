@@ -27,8 +27,8 @@
  *
  * EXPERIMENT BUILDERS  BDR.<name>(g, box, opts)   box = {x, y, w, h} (default the 1920×1080 frame)
  *   choice      {left, right, tag, t, cues, bg, scene(g, side, t)}    two choices that sway, IMAGINED SCENARIO
- *   conditions  {left, right, kicker, caption, source, t, cues}       two conditions, the same later
- *               opportunity, no numbers
+ *   conditions  {left, right, kicker, caption, same, source, t, cues} two conditions; one bracket over both
+ *               later cards (SAME LATER OCCASION); no numbers
  *   loop        {steps[], term, source, t, cues, turns, token}        spiral staircase: one landing per step
  *   sample      {panel:{n, label}, field:{n, label, groups:[{n, label}]}, source, t, cues}  pictogram samples
  *   bars        {title, bars:[{label, k, n}], caveat, source, t, cues}  equal axis 0-100%, percent = k / n
@@ -312,7 +312,7 @@
       'IMAGINED SCENARIO tag (outline = imagined) lands under them.', 'HOLD at least 1.5 s with both choices up: cards sway in counter-phase, ±1.2°, on 2s; the dinner keeps moving.',
       'Out: cards are pulled up on their strings over 3 drawings. The same layout returns at 01:10 with the cushion; again hold 1.5 s.'],
     conditions: ['Split in, PRIOR PASS then NO PRIOR PASS headings.', 'Earlier occasion: a passed bottle (outline) on the left only; an empty slot on the right.',
-      'Later opportunity: the identical bottle drops into both halves at once (same later opportunity).', 'Caption HYPOTHETICAL CHOICES / LOWER INTENDED USE AFTER A PRIOR PASS. No numbers, no bars, ever.',
+      'Later opportunity: the identical bottle drops into both halves at once; then one bracket grows over both later cards, labelled SAME LATER OCCASION (never an "=", which would read as "same result").', 'Caption HYPOTHETICAL CHOICES / LOWER INTENDED USE AFTER A PRIOR PASS. No numbers, no bars, ever.',
       'Source card [1, 2] stays for the whole beat.'],
     loop: ['Staircase draws up from the cushion (the match from the dinner).', 'Term SPECIALNESS SPIRAL and source [1, 2] land.',
       'Token climbs one landing per plucked note; each landing card fills as the token arrives and stays.', 'After SAVE IT AGAIN the stair keeps going (it is a loop); match cut to the shoes.'],
@@ -401,7 +401,20 @@
         // a small group (no counts: this study gets no numbers)
         for (let p = 0; p < 7; p++) person(g, cx - 210 + p * 70, 810, 92, { fill: T.forest, outline: false });
       });
-      if (t == null || on(t, c.same)) { g.fillStyle = o.bg || T.cream; g.beginPath(); g.arc(W / 2, 516, 56, 0, TAU); g.fill(); g.strokeStyle = T.forest; g.lineWidth = 4; g.stroke(); g.fillStyle = T.forest; g.fillRect(W / 2 - 26, 502, 52, 8); g.fillRect(W / 2 - 26, 522, 52, 8); }
+      if (t == null || on(t, c.same)) {
+        // One bracket over BOTH later cards: both groups face the same later occasion. (Not an "=",
+        // which reads as "same result".) It grows out from its label over 3 drawings.
+        // Ends drop onto the centre of each later card; the label sits on the divider, joining the halves.
+        const k = t == null ? 1 : prog(t, c.same, 3), y = 292, xa = W * 0.25 + 170, xb = W * 0.75 + 170;
+        g.save(); g.strokeStyle = T.forest; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
+        g.beginPath(); g.moveTo(W / 2 - (W / 2 - xa) * k, y); g.lineTo(W / 2 + (xb - W / 2) * k, y);
+        if (k >= 1) { g.moveTo(xa, y); g.lineTo(xa, y + 34); g.moveTo(xb, y); g.lineTo(xb, y + 34); }
+        g.stroke();
+        font(g, 'kicker', o.sameSize || 26); const s = up('kicker', o.same || 'SAME LATER OCCASION'), w = tw(g, s);
+        g.fillStyle = o.bg || T.cream; g.fillRect(W / 2 - w / 2 - 22, y - 26, w + 44, 52);
+        g.fillStyle = T.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, W / 2, y + 9);
+        ls(g, 0); g.restore();
+      }
       if (t == null || on(t, c.caption)) {
         label(g, o.kicker || 'HYPOTHETICAL CHOICES', W / 2, 896, { role: 'kicker', align: 'center', colour: T.plum });
         label(g, o.caption || 'LOWER INTENDED USE AFTER A PRIOR PASS', W / 2, 944, { role: 'caption', align: 'center', colour: T.forest });

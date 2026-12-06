@@ -79,6 +79,26 @@
    POPP.variant(id, changes)      a deep-merged copy of a cast spec (recolour, re-dress).
    POPP.PAL, POPP.HAND_SHAPES, POPP.FORK (fork geometry in hand sizes from the wrist).
 
+   ---- Brain Dose Ep01 (added; nothing above changes) ------------------------------------
+   Cast POPP.ep01 = ['sam', 'guard', 'futuresam']. Drawn in editorial colours in both palettes (setPalette
+   leaves them alone). Same scale value = correct relative size (the guard is half Sam's height).
+   Extra opts:
+       view       'front' | 'back' on any pose (squares the body; front also turns the head to camera).
+       shoes      Sam: 'battered' (default) | 'yellow' | 'scuffed' (yellow + the toe scuff on leg F, his left when he
+                  walks screen right; last shot only).
+       scuff      0 | 1 | 2  the scuff's two drawings (ink at 60%), on any shoe state.
+       holdF/holdB  a prop in that hand: 'stamp' 'pen' 'card' 'plate' 'teacup' 'teapot', or a function
+                  (g, {wrist, fist, angle, H, side}) drawn in page px. Keys may set q.cupTilt, q.potTilt,
+                  q.spout (-1 = spout back toward the body).
+       hatTilt    the guard's kepi tilt in degrees (0 straight; 4-6 "slightly crooked"; 9 knocked).
+   Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip),
+       hatTop, view.
+   Poses: turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
+       wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
+       trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
+       the legs dangle). New exprs: longing guilty polite hopeful calm serene deadpan proud fussy wistful notice.
+   Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
+
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
    two-bone IK for arms (hand targets in arm-length units from the shoulder, or in table space:
@@ -743,8 +763,9 @@
     scuffed: { type: 'lace', color: 'shoe', shade: 'shoeShade', sole: 'shoeShade', lace: INK, scuff: 2 }
   };
   const EPCAST = {
-    // Sam: an ordinary man. Side-parted hair with a cowlick, a short beard, moss V-neck vest over a cream shirt with
-    // rolled sleeves, straight slate trousers, rust socks, big hands and feet. Three shoe states (opts.shoes).
+    // Sam: an ordinary man. Side-parted hair with a cowlick, a short beard, navy V-neck vest over a cream shirt with
+    // rolled sleeves, straight charcoal trousers, slate socks, big hands and feet. Three shoe states (opts.shoes).
+    // His clothes stay clear of yellow, ochre, lavender and salmon (Look), and dark below the knee so the shoes read.
     sam: {
       id: 'sam', name: 'Sam', role: 'Brain Dose Ep01', ep: 1, seed: 89, expr: 'neutral',
       head: 66, neck: 20, neckW: 28, torso: 188, leg: 318, arm: 288, ankle: 24, hipW: 25, shW: 54, hand: 72, shoe: 122,
@@ -752,15 +773,15 @@
       legW: { thigh: 46, knee: 31, calf: 34, ankle: 21 }, armW: { up: 29, el: 25, fo: 29, wr: 22 },
       skin: '#c98b62', headK: [1.02, 1.0, 1.04], face: { nose: 'sam', ear: 1, brow: 1, beard: '#5a4032', eyeY: -.55 },
       hair: { type: 'side', color: '#3b2a22' },
-      top: { type: 'vest', color: '#8a8a45', shirt: '#f3e6c8', sleeve: .6, roll: 1, ease: 18, sleeveEase: 3 },
-      bottom: { type: 'wide', color: '#4f6680', w: [62, 54, 50], cuff: 0, lines: '#2c3a4a', spotless: 1 },
-      socks: { color: '#3a424c', h: .16 },
+      top: { type: 'vest', color: '#2f4160', shirt: '#f3e6c8', sleeve: .6, roll: 1, ease: 18, sleeveEase: 3 },
+      bottom: { type: 'wide', color: '#3d3f45', w: [62, 54, 50], cuff: 0, lines: '#25272b', spotless: 1 },
+      socks: { color: '#5f7fa0', h: .16 },
       shoes: SAM_SHOES.battered, shoeStates: SAM_SHOES,
       acc: {},
       over: { stand: { turn: .25, root: [.03, -.955], lean: 2, arch: -.06, ptilt: 5, tilt: -3, shrug: .15, head: { tilt: 5, dx: .04 },
         lB: { f: [-.22, 0], a: -4 }, lF: { f: [.18, 0], a: 8 }, aF: { h: [.06, .62], s: 'pocket', b: 1, r: 0 }, aB: { h: [-.10, .93], s: 'relax', b: -1, r: 4 } } }
     },
-    // the museum guard: tiny (45% of Sam), big head, pigeon chest, chin up, deadpan. Tall kepi (hatTilt), forest
+    // the museum guard: tiny (half Sam's height at the same scale), big head, pigeon chest, chin up, deadpan. Tall kepi (hatTilt), forest
     // blazer with ochre buttons and cuff braid, bow tie, white gloves, slate trousers with an ochre stripe, polished shoes.
     guard: {
       id: 'guard', name: 'The guard', role: 'Brain Dose Ep01', ep: 1, seed: 97, expr: 'deadpan',
@@ -792,6 +813,7 @@
       lB: { f: [-.20, 0], a: -4 }, lF: { f: [.16, 0], a: 8 }, aF: { h: [.12, .90], s: 'open', b: 1, r: -14 }, aB: { h: [-.16, .89], s: 'open', b: -1, r: 14 } } }
   });
   EPCAST.futuresam.shoeStates = null;
+  EPCAST.futuresam.propCol = EP01.lavenderPale;
   const EP_IDS = ['sam', 'guard', 'futuresam'];
   for (const id of EP_IDS) CAST[id] = EPCAST[id];
 
@@ -875,9 +897,10 @@
     trolley: { loop: true, hold: 1, stride: .14, keys: POSES.walk.keys.map(k => X(k, { lean: 14, turn: .8, head: { tilt: -10 }, expr: 'proud',
       aF: am(.56, .46, 'grip', -1, -20, 'front'), aB: am(.58, .48, 'grip', -1, -20, 'back') })) },
     place: { loop: false, hold: 3, hero: 2, keys: [
-      X(GD, { holdF: 'plate', lean: -4, head: { tilt: 2 }, aF: am(.52, .16, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.44, .20, 'palm', 1, -80, 'back'), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'plate', lean: 6, head: { tilt: -2 }, root: [.02, -.99], lB: lg(-.08, -.03, 30), lF: lg(.08, -.03, 30), aF: am(.76, .02, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.68, .06, 'palm', 1, -80, 'back'), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'plate', lean: 10, head: { tilt: -6 }, root: [.02, -.98], lB: lg(-.08, -.02, 20), lF: lg(.08, -.02, 20), aF: am(.90, .00, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.82, .04, 'palm', 1, -80, 'back'), expr: 'proud', fr: 8 })] },
+      X(GD, { holdF: 'plate', lean: -4, head: { tilt: 10 }, aF: am(.56, .42, 'palm', 1, -80, 'front', { hs: 'palm' }), aB: am(.48, .46, 'palm', 1, -80, 'back'), expr: 'fussy', fr: 4 }),
+      // up on tiptoe: the glass is above his head, so both arms go up behind it and the face stays clear
+      X(GD, { holdF: 'plate', lean: -6, head: { tilt: -30 }, root: [.02, -1.0], lB: lg(-.06, -.05, 40), lF: lg(.08, -.05, 40), aF: am(.40, -.80, 'palm', 1, -80, 'back', { hs: 'palm' }), aB: am(.32, -.80, 'palm', 1, -80, 'back'), expr: 'fussy', fr: 4 }),
+      X(GD, { holdF: 'plate', lean: -4, head: { tilt: -26 }, root: [.02, -.99], lB: lg(-.06, -.03, 24), lF: lg(.08, -.03, 24), aF: am(.40, -.78, 'palm', 1, -80, 'back', { hs: 'palm' }), aB: am(.32, -.78, 'palm', 1, -80, 'back'), expr: 'proud', fr: 8 })] },
     look_up: { loop: true, hold: 10, keys: [
       X(GD, { hatTilt: 6, head: { tilt: -34 }, expr: 'wistful', aF: HAT(10) }),
       X(GD, { hatTilt: 6, head: { tilt: -30 }, expr: 'wistful' })] },
@@ -885,13 +908,13 @@
     cloud_sit: { loop: true, hold: 10, keys: [FS, X(FS, { lF: { sw: .02 }, lB: { sw: .02 }, head: { tilt: -6 } })] },
     sip: { loop: true, hold: 10, keys: [X(FS, { holdF: 'teacup', lean: -2, head: { tilt: -10 }, expr: 'serene', aF: am(.36, -.02, 'grip', -1, -80, 'front', { cupTilt: -14 }) })] },
     sign: { loop: true, hold: 3, keys: [
-      X(FS, { holdF: 'card', holdB: 'pen', lean: 10, head: { tilt: 24 }, expr: 'happy', aF: am(.26, .52, 'grip', 1, -30), aB: am(.42, .46, 'grip', -1, 60, 'front') }),
-      X(FS, { holdF: 'card', holdB: 'pen', lean: 10, head: { tilt: 24 }, expr: 'happy', aF: am(.26, .52, 'grip', 1, -30), aB: am(.48, .48, 'grip', -1, 70, 'front') })] },
+      X(FS, { holdF: 'card', holdB: 'pen', lean: 10, head: { tilt: 24 }, expr: 'happy', aF: am(.40, .30, 'grip', 1, -50), aB: am(.56, .30, 'grip', -1, 70, 'front') }),
+      X(FS, { holdF: 'card', holdB: 'pen', lean: 10, head: { tilt: 24 }, expr: 'happy', aF: am(.40, .30, 'grip', 1, -50), aB: am(.60, .34, 'grip', -1, 76, 'front') })] },
     pour: { loop: false, hold: 3, hero: 2, keys: [
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 0, head: { tilt: 6 }, expr: 'serene', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 8, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 6 }),
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 8 }, expr: 'serene', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 34, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 6 }),
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 0, front: 1 }, expr: 'deadpan', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 34, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 18 }),
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 8 }, expr: 'serene', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 34, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 6 })] }
+      X(FS, { holdF: 'teacup', holdB: 'teapot', lean: 0, head: { tilt: 10 }, expr: 'serene', aF: am(.40, .48, 'grip', -1, -80, 'front'), aB: am(.80, .06, 'grip', -1, -20, 'back', { potTilt: 8, spout: -1 }), fr: 6 }),
+      X(FS, { holdF: 'teacup', holdB: 'teapot', lean: 2, head: { tilt: 12 }, expr: 'serene', aF: am(.40, .48, 'grip', -1, -80, 'front'), aB: am(.80, .06, 'grip', -1, -20, 'back', { potTilt: 34, spout: -1 }), fr: 6 }),
+      X(FS, { holdF: 'teacup', holdB: 'teapot', lean: 2, head: { tilt: 0, front: 1 }, expr: 'deadpan', aF: am(.40, .48, 'grip', -1, -80, 'front'), aB: am(.80, .06, 'grip', -1, -20, 'back', { potTilt: 34, spout: -1 }), fr: 18 }),
+      X(FS, { holdF: 'teacup', holdB: 'teapot', lean: 2, head: { tilt: 12 }, expr: 'serene', aF: am(.40, .48, 'grip', -1, -80, 'front'), aB: am(.80, .06, 'grip', -1, -20, 'back', { potTilt: 34, spout: -1 }), fr: 6 })] }
   };
   Object.assign(POSES, EP_POSES);
 
@@ -1608,11 +1631,12 @@
       P.shape([ell(c[0], c[1], .95 * H, .2 * H, 0)], PROP_WHITE, 1); P.line(ell(c[0], c[1] - .02 * H, .62 * H, .12 * H, 0), .7);
       return c;
     }
+    const PW = ch.propCol || PROP_WHITE;   // Ep01: Future Sam's tea things are lavender pale
     if (kind === 'teacup') {
       const c = L(.66, 0), w = .62 * H, hh = .48 * H, s = d[0] >= 0 ? -1 : 1;
       g.save(); g.translate(c[0], c[1]); g.rotate((q.cupTilt || 0) * D2R);
-      P.line(ell(s * w * .56, -hh * .04, .15 * H, .16 * H, 0), 3.4); P.line(ell(s * w * .56, -hh * .04, .15 * H, .16 * H, 0), 1.4, PROP_WHITE);
-      P.shape([blob([[-w / 2, -hh / 2, 1], [w / 2, -hh / 2, 1], [w * .4, hh / 2, 1], [-w * .4, hh / 2, 1]])], PROP_WHITE, 1);
+      P.line(ell(s * w * .56, -hh * .04, .15 * H, .16 * H, 0), 3.4); P.line(ell(s * w * .56, -hh * .04, .15 * H, .16 * H, 0), 1.4, PW);
+      P.shape([blob([[-w / 2, -hh / 2, 1], [w / 2, -hh / 2, 1], [w * .4, hh / 2, 1], [-w * .4, hh / 2, 1]])], PW, 1);
       P.shape([ell(0, -hh / 2, w / 2, .07 * H, 0)], '#b07a4f', .6);
       g.restore();
       return add(c, rot([0, -hh / 2], (q.cupTilt || 0) * D2R));
@@ -1621,10 +1645,10 @@
       const sx = q.spout === -1 ? -1 : 1, tl = (q.potTilt || 0) * D2R, c = add(fc, rot([.86 * H * sx, 0], -tl * sx));
       g.save(); g.translate(fc[0], fc[1]); g.scale(sx, 1); g.rotate(tl); g.translate(.86 * H, 0);
       const hd = curve([[-.50 * H, -.26 * H], [-.86 * H, -.22 * H], [-.90 * H, .10 * H], [-.52 * H, .20 * H]]);
-      P.line(hd, 3.6); P.line(hd, 1.6, PROP_WHITE);
-      P.shape([blob([[.40 * H, -.05 * H], [.78 * H, -.30 * H], [.98 * H, -.48 * H, 1], [1.04 * H, -.40 * H], [.88 * H, -.16 * H], [.48 * H, .22 * H]])], PROP_WHITE, 1);
-      P.shape([ell(0, 0, .60 * H, .47 * H, 0)], PROP_WHITE, 1);
-      P.shape([blob([[-.30 * H, -.40 * H, 1], [.30 * H, -.40 * H, 1], [.22 * H, -.52 * H], [-.22 * H, -.52 * H]]), circ(0, -.60 * H, .09 * H)], PROP_WHITE, 1);
+      P.line(hd, 3.6); P.line(hd, 1.6, PW);
+      P.shape([blob([[.40 * H, -.05 * H], [.78 * H, -.30 * H], [.98 * H, -.48 * H, 1], [1.04 * H, -.40 * H], [.88 * H, -.16 * H], [.48 * H, .22 * H]])], PW, 1);
+      P.shape([ell(0, 0, .60 * H, .47 * H, 0)], PW, 1);
+      P.shape([blob([[-.30 * H, -.40 * H, 1], [.30 * H, -.40 * H, 1], [.22 * H, -.52 * H], [-.22 * H, -.52 * H]]), circ(0, -.60 * H, .09 * H)], PW, 1);
       P.line(curve([[-.56 * H, .08 * H], [0, .16 * H], [.56 * H, .08 * H]]), .7);
       g.restore();
       const tip = rot([(.86 + 1.02) * H, -.45 * H], tl);
@@ -1833,7 +1857,7 @@
       P.line(across(so, .02, 0), .9);
       if (ch.socks.stripe) P.line(across(so, .22, 0), 2.2, ch.socks.stripe);
     };
-    const shoe = s => { const Lg = S['l' + s]; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, ch, Lg.ank, Lg.a, {}); };
+    const shoe = s => { const Lg = S['l' + s]; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, s === 'B' && ch.shoes && ch.shoes.scuff ? Object.assign({}, ch, { shoes: Object.assign({}, ch.shoes, { scuff: 0 }) }) : ch, Lg.ank, Lg.a, {}); };   // Ep01: the scuff is on leg F's toe only
     for (const s of order) {
       const isNear = s === near, Lg = S['l' + s], part = 'leg' + s;
       const other = isNear ? farKnee : nearKnee;

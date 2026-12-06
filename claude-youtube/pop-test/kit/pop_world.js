@@ -99,6 +99,61 @@
  *   speedLines(g,x,y,w,h,t,{colour,n,dir}) burst(g,x,y,r,t,{colours,points,hold}) sweat(g,x,y,s,t,{side})
  *   sparkle(g,x,y,s,t,{colour,n}) hearts(g,x,y,s,t,{colour,n}) notes(g,x,y,s,t,{colour,n})
  *   dust(g,x,y,s,t,{colour, bg})   (bg = the background colour, for the outline-only late frames)
+ *
+ * BRAIN DOSE EP01 (additions; every call above renders exactly as before)
+ *   Colours (same value in both palettes): shoe #F8CC00, shoeShade #E0B000 (Look, final: the yellow shoes ONLY),
+ *   worn / wornShade / wornSole (the battered everyday pair). Sets are line art in the place ink, filled with the
+ *   field so they occlude; exhibits and props are flat fills with thin black ink. Fonts: await POPW.loadEp01Fonts()
+ *   (Lato 400/400i/700/800/900 + Marcellus from brain-dose/kit/fonts/, OFL; same families as BDR.fonts()).
+ *   POPW.sign(g, text, x, y, size, {font:'sans'|'plaque', weight (900), italic, colour, align, spacing, upper})
+ *   POPW.EP01 = {SHOE_SPOT {x,y}, DRESSER_TOP, FLOOR, PLINTH_H, CUSHION_H, BOX_AT, MATCH_ZOOM 2.4}
+ *     SHOE_SPOT is where the pair's ground point sits in the museum case, the wing and the box on the dresser (s = 1):
+ *     the 00:18 fold and the 06:47 match cut land the shoes on the same pixels. POPW.frameOn(px, py, zoom) ->
+ *     {x, y, scale} to pass to any place (centres that point at that zoom).
+ *   PLACES (opts as above; portrait:true re-stages museum and wardrobe for 9:16, a 1080×1920 frame):
+ *   museum       forest; five marble panels, three cases (bottle, the shoes on velvet, the notebook), plaques, ceiling
+ *                spots, switch plate. exhibits, shoes:false (empty cushion with a dent), glass (0-1), plaques,
+ *                plaqueText {shoes|bottle|notebook: {title, line}}, lights:false, rope (front layer; false | 0-1)
+ *                anchors: vitrines [{x, y (where the item stands), item, top, plaque}], shoeSpot {x,y,scale},
+ *                rope {x,y,w,scale}, guard {x,y,scale}, switch, panels [{x,y,w,h}]
+ *   museumWing   stage 0-3 (02:22): 0 the case alone; 1 setting-out lines, stylobate, column bases, scaffold, drill;
+ *                2 columns + architrave, two scaffolds; 3 pediment, frieze, cornice, rope. anchors: shoeSpot, drill,
+ *                workers [{x,y}], guard, rope, pediment, columns
+ *   museumHall   06:19 / 06:47: one-point vaulted hall; cases along the walls (notebook, mock ticket, THE CONVERSATION
+ *                seats, hobby supplies, then empty cases with plaques only); the shoes far away at the end.
+ *                exhibits:false, items [{name, X, Z, plaque}], shoes:false. anchors: exhibits [{name, x, y, scale,
+ *                item, plaque}], shoes {x,y,scale}, guard {x,y,scale} (draw him at that scale: dwarfed), vp
+ *   wardrobe     slate; the LOCKED master (00:18 and 07:05): wardrobe open (left), dresser with the shoe box (centre),
+ *                bench (right), window, switch. box:'open' (00:18, default) | 'closed' (07:05) | 0-1 (the lid: the
+ *                soft snap) | false; contents 'shoes' | 'empty'; battered:false; rope (00:30 gag, front layer).
+ *                front() draws the box's front face (hands reach in behind it) and the rope.
+ *                anchors: mark (Sam stands here), seat (he laces here), box {x,y,lidFront,gripL,gripR}, shoeSpot,
+ *                battered, rope, cards {x,y,w} (invitations pass along this line), switch, dresser, wardrobe, rail, window
+ *   bedroomToday the 06:47 match cut: the wardrobe set framed on SHOE_SPOT at EP01.MATCH_ZOOM (zoom), box open
+ *   POPW.foldPanels(g, drawA, drawB, u, {x, y, w, h, n:5, strips, stagger, persp, gap, edge}) the 00:18 fold:
+ *     the frame splits into n panels that turn on their centre hinges, outside-in, face = drawA(g2) (the museum),
+ *     back = drawB(g2) (the wardrobe), both drawing the whole w×h frame. u 0-1, step it at 12 fps. -> {panels}
+ *   POPW.floorPlan(g, x, y, w, h, {stage 0-3, k, first, days, blockColours, ink, paper, seed}) 06:04: Look's month
+ *     grid -> the museum plan (walls thicken, rooms merge, doors open, cases, the pedestal's spot of yellow)
+ *   POPW.standIn(g, x, y, h, {kind:'sam'|'guard'|'worker', hatTilt, facing, colour, label}) dashed staging marker
+ *     for animatics and sheets until POPP has Sam and the guard (h = height in px)
+ *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
+ *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
+ *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
+ *        s = 1: 124 px long, the on-feet size at POPP scale 1. -> {toe, heel, ankle, collar, laces, top}
+ *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the far one), t}
+ *        'display' is THE pose: the museum case, the box, the 06:47 match cut. -> {left, right, scuff}
+ *   batteredShoes {pose:'kicked'}   shoeBox {lid 0 closed .. 1 open (hinged at the back), contents 'shoes'|'battered'|
+ *        'empty'|fn, tissue, part 'back'|'front'|'all', colour} no logo -> {inside (where the pair stands), lidFront,
+ *        gripL, gripR, top}
+ *   vitrine {h (plinth), w, cushion, dent, glass 0-1, contents(g, lw), plaque {title, line}, line, fill}
+ *        -> {top, item, glass, plaque}   plinth {h, w}   pedestal {h, w, cushion, dent (default: the empty dent), plaque}
+ *   velvetCushion {w, dent, alpha (01:10: "barely visible"), tassels}   velvetRope {span, posts, postH, sag, rope 0-1}
+ *   plaque {title, line, size (title px; 34 = Look's read size; sets use 34/2.4 so it reads at the 2.4 close-up)}
+ *   stamp {text:'NOT TODAY', size (56 = read size), angle (deg) | rot, t (slams 135/92/100%), seed}  (as BDR.stamp)
+ *   wineBottle {label, cork}  notebook (open, blank)  mockTicket (illustrative: no names, numbers or codes)
+ *   emptySeats (two chairs turned to each other)  hobbySupplies (blank canvas, unused paints, brushes, wool)
+ *   invitation {kind:'birthday'|'dinner'|'tuesday'|'wedding', stamp:true|{...}, t}  pictograms only, no words
  */
 (function (root) {
   'use strict';
@@ -110,6 +165,7 @@
     olive: '#9EA33B', bottle: '#22492F', sky: '#6CC3F2', black: '#1B1820', white: '#FFFFFF',
     lilac: '#B08FEA', lilacPale: '#E6D6FF', blush: '#FFC9DF', cream: '#FFF3C9', coral: '#FF7C62',
     peach: '#FFB48A', mint: '#9FE3C8',
+    shoe: '#F8CC00', shoeShade: '#E0B000', worn: '#7C6F66', wornShade: '#5F544D', wornSole: '#CEC2AC',   // Ep01: the yellow shoes (Look, final), the battered pair
   };
   // Palettes (Round 3 shared map). setPalette() swaps the values inside C in place, so every draw (places,
   // props, titles, fx, defaults: all look colours up through C / col at draw time) follows the switch.
@@ -120,6 +176,7 @@
       olive: '#8A8A45', bottle: '#23432F', sky: '#5F7FA0', black: '#1B1820', white: '#F6EEDC',
       lilac: '#9C8AB0', lilacPale: '#DCD3E3', blush: '#E8C2B4', cream: '#F3E6C8', coral: '#D8775C',
       peach: '#E2A47F', mint: '#A9C9B5',
+      shoe: '#F8CC00', shoeShade: '#E0B000', worn: '#7C6F66', wornShade: '#5F544D', wornSole: '#CEC2AC',   // Ep01: the yellow shoes (Look, final), the battered pair
     }),
   };
   // phone-screen glow stays cyan in both palettes (matches the Look page), so it is the brightest thing in frame
@@ -326,18 +383,19 @@
       const o = Object.assign({}, opts || {}), d = DEFAULTS[name];
       const k = o.scale || 1, x = o.x || 0, y = o.y || 0;
       const lwOut = o.lw != null ? o.lw : Math.max(1.15, 2.75 * k);
+      const PW = o.portrait && def.portrait ? H : W, PH = o.portrait && def.portrait ? W : H;   // portrait: 9:16 re-staging (places that support it)
       const F = { k, x, y, lw: lwOut / k, bg: col(o.bg, d.bg), ink: col(o.ink, d.ink), accent: col(o.accent, d.accent), ink2: col(o.ink2, d.ink2 || d.ink), seed: (o.seed || 0) * 7919 };
       const enter = (gg) => {
         gg.save(); gg.translate(x, y); gg.scale(k, k);
-        if (o.clip !== false) { gg.beginPath(); gg.rect(0, 0, W, H); gg.clip(); }
+        if (o.clip !== false) { gg.beginPath(); gg.rect(0, 0, PW, PH); gg.clip(); }
         gg.lineCap = 'round'; gg.lineJoin = 'round'; gg.lineWidth = F.lw; gg.strokeStyle = F.ink;
       };
       let A;
       enter(g);
-      if (o.fill !== false) { g.fillStyle = F.bg; g.fillRect(0, 0, W, H); }
+      if (o.fill !== false) { g.fillStyle = F.bg; g.fillRect(0, 0, PW, PH); }
       A = def.back(g, o, F, mkPen(g, 101 + F.seed + name.length * 13, o.wobble));
       g.restore();
-      const xf = p => { const q = Object.assign({}, p); q.x = x + p.x * k; q.y = y + p.y * k; if (q.w != null) q.w *= k; if (q.h != null) q.h *= k; if (q.r != null) q.r *= k; if (q.floor != null) q.floor = y + p.floor * k; if (q.top != null) q.top = y + p.top * k; if (q.back != null) q.back = y + p.back * k; if (q.boost != null) q.boost *= k; return q; };
+      const xf = p => { const q = Object.assign({}, p); q.x = x + p.x * k; q.y = y + p.y * k; if (q.w != null) q.w *= k; if (q.h != null) q.h *= k; if (q.r != null) q.r *= k; if (q.floor != null) q.floor = y + p.floor * k; if (q.top != null) q.top = y + p.top * k; if (q.back != null) q.back = y + p.back * k; if (q.boost != null) q.boost *= k; if (q.scale != null) q.scale *= k; return q; };
       const res = { name, floorY: y + A.floorY * k, anchors: mapAnchors(A.anchors || {}, xf), bg: F.bg, ink: F.ink, hasFront: !!def.front };
       res.front = function (g2) {
         if (!def.front) return;
@@ -1734,6 +1792,955 @@
     },
   };
 
+  // ================================================================== BRAIN DOSE EP01 (additions only)
+  // The museum, the wardrobe and the yellow shoes. Sets are line art in the place ink (filled with the field so
+  // they occlude); exhibits and props are flat fills with a thin black ink line. C.shoe is on the yellow shoes only.
+  const EP_STACK = { plaque: '"Marcellus", Georgia, "Times New Roman", serif', sans: '"Lato", "Inter", "Helvetica Neue", Arial, sans-serif' };
+  const epFontBase = (function () {
+    try { const s = document.currentScript && document.currentScript.src; if (s) return new URL('../../brain-dose/kit/fonts/', s).href; } catch (e) { /* fall through */ }
+    return '../../brain-dose/kit/fonts/';
+  })();
+  let epFontsP = null;
+  // Lato 2.015 (400, 400 italic, 700, 800, 900) and Marcellus, the Ep01 on-screen faces (OFL, brain-dose/kit/fonts/)
+  function loadEp01Fonts(base) {
+    if (epFontsP && !base) return epFontsP;
+    const b = base || epFontBase;
+    const list = [['Lato', 'Lato-Regular.woff2', {}], ['Lato', 'Lato-Italic.woff2', { style: 'italic' }], ['Lato', 'Lato-Bold.woff2', { weight: '700' }],
+      ['Lato', 'Lato-Heavy.woff2', { weight: '800' }], ['Lato', 'Lato-Black.woff2', { weight: '900' }], ['Marcellus', 'Marcellus-Regular.ttf', {}]];
+    epFontsP = Promise.all(list.map(([fam, file, d]) => { const f = new FontFace(fam, `url("${b}${file}")`, d); document.fonts.add(f); return f.load(); })).then(() => true);
+    return epFontsP;
+  }
+  // Ep01 lettering: font 'sans' = Lato (labels and stamps: weight 900, tracked), 'plaque' = Marcellus (plaque titles)
+  function sign(g, text, x, y, size, o) {
+    o = o || {};
+    g.save();
+    const plaque = o.font === 'plaque', s = o.upper || plaque ? String(text).toUpperCase() : String(text);
+    g.font = `${o.italic ? 'italic ' : ''}${o.weight || (plaque ? 400 : 900)} ${size}px ${plaque ? EP_STACK.plaque : EP_STACK.sans}`;
+    g.fillStyle = col(o.colour, 'black'); g.textAlign = 'left'; g.textBaseline = o.baseline || 'alphabetic';
+    const sp = o.spacing == null ? (plaque ? size * 0.12 : 0) : o.spacing;
+    if ('letterSpacing' in g) g.letterSpacing = sp + 'px';
+    const w = g.measureText(s).width - ('letterSpacing' in g ? sp : 0);
+    const a = o.align || 'left', x0 = a === 'center' ? x - w / 2 : a === 'right' ? x - w : x;
+    g.fillText(s, x0, y); g.restore();
+    return { width: w };
+  }
+
+  const EP_PATH = {};
+  const pth = d => EP_PATH[d] || (EP_PATH[d] = new Path2D(d));
+  function epShape(g, d, fill, stroke) { const p = pth(d); if (fill) { g.fillStyle = fill; g.fill(p); } if (stroke !== false) g.stroke(p); }
+  function epStroke(g, d, o) { g.save(); if (o.colour) g.strokeStyle = o.colour; if (o.w) g.lineWidth = o.w; if (o.alpha != null) g.globalAlpha *= o.alpha; if (o.dash) g.setLineDash(o.dash); g.stroke(pth(d)); g.restore(); }
+  function epPoly(g, pts, fill, stroke) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke !== false) g.stroke(); }
+  const bz = (p, t) => { const u = 1 - t; return [u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6], u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7]]; };
+  const fx2 = v => Math.round(v * 100) / 100;
+  const M2 = (a, b) => `M ${fx2(a[0])} ${fx2(a[1])} L ${fx2(b[0])} ${fx2(b[1])}`;
+  function shade(g, a) { g.save(); g.globalAlpha *= a; g.fillStyle = C.black; g.fill(); g.restore(); }
+
+  // ------------------------------------------------------------------ the shoe (one shoe, local px: 124 long at s = 1)
+  // s = 1 is the on-feet size for an adult cast member at POPP scale 1 (POPP adult shoe ≈ 100-112 → ~120 px long).
+  // views: side (toe +x), threeQuarter (toe toward camera-right), front, top (toe +x, from above), sole (underside)
+  const SH_TQ_E1 = [-21, -48, -8, -42, 6, -36, 18, -31], SH_TQ_E2 = [-12, -56, -3, -50, 9, -43, 22, -37];
+  const SHOE_V = {
+    side: {
+      sole: 'M -57 0 L 50 0 Q 61 -0.5 63.5 -6 L 64 -9 L -60 -9 Q -61 -4 -57 0 Z',
+      up: 'M -60 -9 C -63 -22 -62 -34 -57 -42 Q -42 -41 -30 -35 Q -20 -33 -13 -37 L -9 -48 Q -4 -53 1 -49 C 10 -42 24 -31 40 -24 C 52 -20 62 -17 64 -9 Z',
+      lining: 'M -57 -42 Q -42 -41 -30 -35 Q -41 -37.2 -55.6 -38.4 Z',
+      seams: ['M -12 -38.5 C -2 -37 10 -31.5 22 -25.5 L 38 -18.5', 'M 41 -23.6 Q 43 -15 48.5 -9', 'M -46 -9 Q -42 -26 -52.5 -40.5'],
+      stitch: ['M 44.5 -22.6 Q 46.3 -15 51.5 -9', 'M -49.3 -9 Q -45.6 -26 -55.4 -39.8', 'M -57 -12 L 46 -12'],
+      laces: ['M 4 -42.6 L 8.5 -47.2', 'M 12.5 -36.3 L 17.2 -40.8', 'M 22.3 -29.8 L 26.6 -34'],
+      eyelets: [[4, -42.6], [12.5, -36.3], [22.3, -29.8]],
+      bow: { loops: [[-1.5, -53.5, 5, 2.2, -0.25], [-7.5, -45.5, 6.2, 2.8, 1.05]], ends: ['M -4 -50 Q -10 -44 -13 -38', 'M -4 -50 Q -2 -43 -3.5 -37'] },
+      hl: 'M 46 -21.5 Q 53 -19.5 57.5 -16',
+      scuff: [55.5, -13.5, 0.55],
+      a: { toe: [64, -9], heel: [-60, -9], ankle: [-33, -37], collar: [-36, -39], laces: [0, -46], top: [-4, -53] },
+      worn: {
+        sole: 'M -54 -2 Q -40 0 -20 0 L 50 0 Q 60 -0.5 62.5 -5.5 L 63.5 -9 L -60 -9 Q -60 -4.5 -54 -2 Z',
+        up: 'M -60 -9 C -62.5 -21 -61.5 -30 -58.5 -36.5 Q -50 -34 -40 -35.5 Q -27 -33 -13 -36 L -9 -46.5 Q -4 -51.5 1 -47.5 C 10 -41 24 -31 40 -24.5 C 52 -20.5 61 -17 63.5 -9 Z',
+        lining: 'M -58.5 -36.5 Q -50 -34 -40 -35.5 Q -27 -33 -14 -35.5 Q -30 -31.5 -42 -32.4 Q -52 -32 -57.6 -33.5 Z',
+        creases: ['M 20 -31 Q 25 -24 23.5 -17', 'M 28.5 -27.5 Q 33 -21.5 31.5 -15.5', 'M 12 -35 Q 16 -30 15 -25', 'M -56 -30 Q -51 -27 -50 -20'],
+        patches: [[54, -15, 5, 2.6, -0.3], [-56.5, -22, 2.4, 6.5, 0.1], [30, -13, 6, 1.8, 0]],
+        lace: 'M -3 -47 C 4 -37 -3 -21 7 -7 Q 11 -1.5 20 -1.6',
+      },
+    },
+    threeQuarter: {
+      sole: 'M -50 -13 Q -51 -8 -45 -7 L 28 -1 Q 50 1 57 -3 Q 62 -7 60 -12 L 59 -18 Q 57 -12 48 -8.5 L 28 -9 L -45 -15 Q -50.5 -15.5 -51 -20 Z',
+      up: 'M -51 -20 C -54 -32 -53 -42 -49 -50 Q -40 -55 -28 -52 L -22 -60 Q -16 -64 -11 -59 C -2 -50 14 -41 30 -33 C 44 -27 56 -24 59 -18 Q 57 -12 48 -8.5 L 28 -9 L -45 -15 Q -50.5 -15.5 -51 -20 Z',
+      lining: 'M -49 -50 Q -40 -55 -28 -52 L -21 -48 Q -25 -43.5 -33 -43 Q -44 -44.5 -49 -50 Z',
+      insole: 'M -45.5 -48.6 Q -38 -51.2 -29.5 -49.4',
+      tongue: 'M -25 -47 L -22.5 -59 Q -17 -64.5 -11.5 -59.5 L -13 -50.5 Z',
+      edges: ['M -21 -48 C -8 -42 6 -36 18 -31', 'M -12 -56 C -3 -50 9 -43 22 -37'],
+      seams: ['M -24 -43 C -11 -37 3 -31 16 -26.5 L 30 -21', 'M 29 -9.2 C 30 -20 36 -28 46 -28.6 C 52 -28.6 56 -26 58 -21.5', 'M -40 -16.5 Q -36 -32 -43 -47.5'],
+      stitch: ['M 32 -9.4 C 33 -19 38.5 -25.6 46.5 -26 C 51 -26 54.5 -24 56.5 -20.5', 'M -43 -17 Q -39.5 -32 -46 -47', 'M -47 -17.6 L 27 -11.6 L 46 -11.2'],
+      laces: [0.12, 0.38, 0.64, 0.9].map(t => M2(bz(SH_TQ_E1, t), bz(SH_TQ_E2, t))),
+      bow: { loops: [[-12, -59.5, 5, 2.2, -0.2], [-20, -51.5, 6.2, 2.8, 0.95]], ends: ['M -16 -55.5 Q -21 -49 -24 -42', 'M -16 -55.5 Q -12.5 -49 -13.5 -43'] },
+      hl: 'M 45 -25.5 Q 51.5 -24.5 55.5 -21',
+      scuff: [54.5, -14.5, 0.35],
+      a: { toe: [60, -12], heel: [-51, -20], ankle: [-36, -48], collar: [-36, -48], laces: [0, -46], top: [-16, -63] },
+      worn: {
+        sole: 'M -49 -14 Q -48 -9 -42 -8 L 28 -1 Q 50 1 57 -3 Q 62 -7 60 -12 L 59 -18 Q 57 -12 48 -8.5 L 28 -9 L -45 -15 Q -50.5 -15.5 -51 -20 Z',
+        up: 'M -51 -20 C -53.5 -30 -53 -38 -50 -45.5 Q -41 -49 -29 -47.5 L -22 -57.5 Q -16 -62 -11 -57 C -2 -49 14 -41 30 -33.5 C 44 -27.5 56 -24.5 59 -18 Q 57 -12 48 -8.5 L 28 -9 L -45 -15 Q -50.5 -15.5 -51 -20 Z',
+        lining: 'M -50 -45.5 Q -41 -49 -29 -47.5 L -21.5 -46 Q -26 -42 -34 -41.5 Q -45 -42 -50 -45.5 Z',
+        creases: ['M 22 -34 Q 27 -26 26 -17', 'M 31 -31 Q 35.5 -24 34.5 -16.5', 'M 14 -38 Q 18 -33 17.5 -27'],
+        patches: [[53, -16, 5, 2.6, -0.4], [-50, -26, 2.2, 5.5, 0.1], [36, -12, 6, 1.6, 0.05]],
+        lace: 'M -14 -55 C -8 -40 -16 -22 -6 -8 Q -2 -3 8 -3',
+      },
+    },
+    front: {
+      sole: 'M -25 -8 Q -27 0 -19 0 L 19 0 Q 27 0 25 -8 Q 0 -11.5 -25 -8 Z',
+      up: 'M -25 -8 C -28.5 -20 -25 -33 -19 -41 L -18.5 -47 Q -10 -52.5 -5.5 -51.5 Q 0 -57.5 5.5 -51.5 Q 10 -52.5 18.5 -47 L 19 -41 C 25 -33 28.5 -20 25 -8 Q 0 -11.5 -25 -8 Z',
+      lining: 'M -18.5 -47 Q 0 -54.5 18.5 -47 Q 0 -43.5 -18.5 -47 Z',
+      tongue: 'M -7 -45.5 Q -8 -55 0 -56.5 Q 8 -55 7 -45.5 Z',
+      edges: ['M -8.5 -45.5 C -8.5 -37 -7.5 -29 -5 -22', 'M 8.5 -45.5 C 8.5 -37 7.5 -29 5 -22'],
+      seams: ['M -23 -10.5 Q 0 -30 23 -10.5'],
+      stitch: ['M -20.5 -11.6 Q 0 -27.4 20.5 -11.6'],
+      laces: [-41, -35.5, -30, -25].map(y => { const u = (y + 45.5) / 23.5, x = 8.5 - u * 3.2; return M2([-x, y], [x, y - 0.6]); }),
+      bow: { loops: [[-6, -48.5, 5.5, 2.6, 0.25], [6, -48.5, 5.5, 2.6, -0.25]], ends: ['M 0 -46.5 Q -3 -40 -5 -35', 'M 0 -46.5 Q 2.5 -40 4 -36'] },
+      hl: 'M -15 -15 Q -10 -19.5 -4 -20.5',
+      scuff: [-13.5, -10.5, -0.2],
+      a: { toe: [0, -8], heel: [0, -47], ankle: [0, -48], collar: [0, -48], laces: [0, -40], top: [0, -56] },
+    },
+    top: {
+      sole: 'M -60 0 C -60 -12 -52 -16 -40 -16 C -16 -17 10 -23 34 -23 C 54 -23 66 -14 66 -2 C 66 12 56 20 38 22 C 14 24 -12 18 -40 17 C -52 17 -60 12 -60 0 Z',
+      up: 'M -57.5 0 C -57.5 -10.5 -50.5 -13.8 -40 -13.8 C -16 -14.8 10 -20.6 34 -20.6 C 52 -20.6 63.5 -12.8 63.5 -2 C 63.5 10.6 54.5 17.8 38 19.6 C 14 21.6 -12 15.8 -40 14.8 C -50.5 14.8 -57.5 10.5 -57.5 0 Z',
+      lining: 'M -54 0 C -54 -8 -48 -10.5 -38 -10.5 L -24 -10 C -18.5 -10 -16 -5.5 -16 0 C -16 5.5 -18.5 10 -24 10 L -38 10.5 C -48 10.5 -54 8 -54 0 Z',
+      insole: 'M -50.5 -3 C -50.5 -7 -46 -8 -40 -8',
+      tongue: 'M -22 -8.5 C -27 -8.5 -27 8.5 -22 8.5 L -13 8 L -13 -8 Z',
+      edges: ['M -14 -9.5 C 0 -10.5 14 -9.5 27 -6.5', 'M -14 9.5 C 0 10.5 14 9.5 27 6.5'],
+      seams: ['M 35 -20.4 C 28.5 -8 28.5 8 35 19.4', 'M -46 -13.9 C -50 -6 -50 6 -46 14.9'],
+      stitch: ['M 38.5 -20.3 C 32.3 -8 32.3 8 38.5 19.3', 'M -43 -14.2 C -46.6 -6 -46.6 6 -43 15.2'],
+      laces: (function () { const top = x => -(10 - (x + 14) / 41 * 3.4), out = []; for (const x of [-10, 0, 10]) { out.push(M2([x, top(x)], [x + 9, -top(x + 9)]), M2([x, -top(x)], [x + 9, top(x + 9)])); } return out; })(),
+      bow: { loops: [[-18, -11.5, 3, 6, 0.45], [-18, 11.5, 3, 6, -0.45]], ends: ['M -14 0 Q -6 -4 -2 -14', 'M -14 0 Q -7 5 -4 13'] },
+      hl: 'M 46 -15 Q 54 -12 57.5 -6',
+      scuff: [60, -4, 1.45],
+      a: { toe: [66, -2], heel: [-60, 0], ankle: [-36, 0], collar: [-36, 0], laces: [5, 0], top: [0, 0] },
+    },
+    sole: {
+      sole: 'M -60 0 C -60 -12 -52 -16 -40 -16 C -16 -17 10 -23 34 -23 C 54 -23 66 -14 66 -2 C 66 12 56 20 38 22 C 14 24 -12 18 -40 17 C -52 17 -60 12 -60 0 Z',
+      heelPad: 'M -55 0 C -55 -9.5 -49 -12.5 -40 -12.5 L -24 -12.5 L -24 12.5 L -40 12.5 C -49 12.5 -55 9.5 -55 0 Z',
+      forePad: 'M -4 -15 C 14 -18.5 34 -20 48 -18 C 58.5 -14.5 62.5 -8 62.5 -2 C 62.5 8 57 15 43 18 C 24 20.5 8 19 -4 16 Z',
+      a: { toe: [66, -2], heel: [-60, 0], ankle: [-36, 0], collar: [-36, 0], laces: [0, 0], top: [0, 0] },
+    },
+  };
+  const SCUFF_D = [['M -5 -1 Q -1 -3.2 4.5 -1.8', 'M -2.5 1.6 L 2 0.9'], ['M -5 -1.6 Q 0 -2.6 5 -1', 'M -1.6 1.4 L 2.6 1.7']];
+  function shoeCols(o) {
+    const b = !!o.battered;
+    return { up: col(o.colour, b ? 'worn' : 'shoe'), shade: col(o.shade, b ? 'wornShade' : 'shoeShade'), sole: col(o.sole, b ? 'wornSole' : 'shoeShade'), lace: col(o.lace, b ? 'wornSole' : 'shoe') };
+  }
+  function epLace(g, d, c, lw) { g.save(); g.lineCap = 'round'; g.lineWidth = lw * 1.7; g.strokeStyle = C.black; g.stroke(pth(d)); g.lineWidth = lw * 0.75; g.strokeStyle = c; g.stroke(pth(d)); g.restore(); }
+  // the scuff: a 2-drawing ink mark at 60%, about 10 px at s = 1 (Look's spec); frame alternates on twos with t
+  function scuffMark(g, x, y, rot, frame, lw) {
+    g.save(); g.translate(x, y); g.rotate(rot || 0); g.strokeStyle = C.black; g.globalAlpha *= 0.6; g.lineWidth = lw * 0.62; g.lineCap = 'round';
+    for (const d of SCUFF_D[frame & 1]) g.stroke(pth(d));
+    g.restore();
+  }
+  function drawShoe(g, view, o, lw) {
+    const V = SHOE_V[view] || SHOE_V.side, cl = shoeCols(o), worn = o.battered && V.worn ? V.worn : null;
+    g.lineWidth = lw; g.strokeStyle = C.black;
+    if (view === 'sole') {
+      epShape(g, V.sole, cl.sole);
+      g.save(); g.clip(pth(V.forePad)); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.5; for (let x = -2; x < 64; x += 6.5) { g.beginPath(); g.moveTo(x, -22); g.quadraticCurveTo(x + 3, 0, x, 22); g.stroke(); } g.restore();
+      g.save(); g.clip(pth(V.heelPad)); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.5; for (let x = -54; x < -24; x += 6.5) { g.beginPath(); g.moveTo(x, -14); g.lineTo(x, 14); g.stroke(); } g.restore();
+      epStroke(g, V.heelPad, { w: lw * 0.7, alpha: 0.7 }); epStroke(g, V.forePad, { w: lw * 0.7, alpha: 0.7 });
+      if (o.battered) { g.save(); g.globalAlpha *= 0.35; g.fillStyle = C.black; g.beginPath(); g.ellipse(-46, 3, 8, 7, 0, 0, TAU); g.ellipse(42, -6, 11, 6, 0.3, 0, TAU); g.fill(); g.restore(); }
+      return V.a;
+    }
+    // the foot: sock + trouser stub (side view only), drawn behind the shoe
+    if (o.foot && view === 'side') {
+      epShape(g, 'M -55 -38 C -54 -62 -51 -84 -49 -104 L -15 -104 C -16 -82 -17 -58 -11 -36 Q -32 -31 -55 -38 Z', col(o.sock, 'white'));
+    }
+    epShape(g, worn ? worn.sole : V.sole, cl.sole);
+    epShape(g, worn ? worn.up : V.up, cl.up);
+    const clipD = worn ? worn.up : V.up;
+    g.save(); g.clip(pth(clipD));
+    if (worn && worn.patches) { g.save(); g.globalAlpha *= 0.5; g.fillStyle = cl.sole; for (const p of worn.patches) { g.beginPath(); g.ellipse(p[0], p[1], p[2], p[3], p[4], 0, TAU); g.fill(); } g.restore(); }
+    const lin = worn && worn.lining ? worn.lining : V.lining;
+    if (lin && !(o.foot && view === 'side')) { epShape(g, lin, cl.shade); if (V.insole) epStroke(g, V.insole, { w: lw * 0.6, alpha: 0.4 }); }
+    if (V.tongue) epShape(g, V.tongue, cl.up);
+    for (const d of V.seams || []) epStroke(g, d, { w: lw * 0.75 });
+    for (const d of V.stitch || []) epStroke(g, d, { w: lw * 0.45, alpha: 0.55, dash: o.battered ? [2.2, 2.2, 0.8, 4] : [2.2, 2] });
+    if (worn && worn.creases) for (const d of worn.creases) epStroke(g, d, { w: lw * 0.55, alpha: 0.75 });
+    if (!o.battered && o.highlight !== false && V.hl) epStroke(g, V.hl, { colour: C.white, w: lw * 0.95, alpha: 0.9 });
+    if (o.scuff && V.scuff) { const fr = o.scuffFrame != null ? o.scuffFrame : Math.floor(F12(o.t || 0) / 2); scuffMark(g, V.scuff[0], V.scuff[1], V.scuff[2], fr, lw); }
+    g.restore();
+    if (V.edges) for (const d of V.edges) epStroke(g, d, { w: lw * 0.75 });
+    if (V.eyelets) for (const e of V.eyelets) { g.beginPath(); g.arc(e[0], e[1], 1.3, 0, TAU); g.fillStyle = cl.shade; g.fill(); g.lineWidth = lw * 0.45; g.stroke(); g.lineWidth = lw; }
+    for (const d of V.laces || []) epLace(g, d, cl.lace, lw);
+    if (V.bow && o.bow !== false) {
+      for (const L of V.bow.loops) { g.beginPath(); g.ellipse(L[0], L[1], L[2], L[3], L[4], 0, TAU); g.fillStyle = cl.lace; g.fill(); g.lineWidth = lw * 0.6; g.stroke(); }
+      if (worn && worn.lace) epLace(g, worn.lace, cl.lace, lw); else for (const d of V.bow.ends) epLace(g, d, cl.lace, lw);
+    }
+    if (o.foot && view === 'side') {
+      epShape(g, 'M -61 -128 L -57 -84 Q -32 -78 -7 -84 L -3 -128 Z', col(o.trouser, '#46505E'));
+      epStroke(g, 'M -56.6 -92 Q -32 -86.5 -7.4 -92', { w: lw * 0.55, alpha: 0.5 });
+    }
+    return V.a;
+  }
+  const ptA = (p, dx, dy, k, fy) => ({ x: dx + p[0] * k, y: dy + p[1] * k * (fy || 1) });
+  function shoeAnchors(a, dx, dy, k, fy) { const out = {}; for (const n in a) out[n] = ptA(a[n], dx, dy, k, fy); return out; }
+  // pair poses (origin = the near shoe's ground point); the LEFT shoe is the far one (the scuff goes on its toe)
+  const PAIR = {
+    display: { view: 'threeQuarter', far: [18, -20, 0.96] },
+    box: { view: 'threeQuarter', far: [15, -17, 0.96] },
+    side: { view: 'side', far: [-24, -12, 0.97] },
+    top: { view: 'top', far: [0, -27, 1, -1], near: [0, 27] },
+    sole: { view: 'sole', far: [0, -27, 1, -1], near: [0, 27] },
+    kicked: { view: 'side', far: [-34, -9, 0.96, 1, 0, true], nearRot: 0 },
+  };
+  function drawPair(g, o, lw) {
+    const P = PAIR[o.pose] || PAIR.display, f = P.far, nr = P.near || [0, 0];
+    g.save(); g.translate(f[0], f[1]); if (f[4]) g.rotate(f[4]); g.scale(f[5] ? -f[2] : f[2], f[2] * (f[3] || 1));
+    const aFar = drawShoe(g, P.view, Object.assign({}, o, { scuff: o.scuff, highlight: o.highlight }), lw / f[2]); g.restore();
+    g.save(); g.translate(nr[0], nr[1]); if (P.nearRot) g.rotate(P.nearRot);
+    const aNear = drawShoe(g, P.view, Object.assign({}, o, { scuff: false }), lw); g.restore();
+    return { left: shoeAnchors(aFar, f[0], f[1], f[2], f[3]), right: shoeAnchors(aNear, nr[0], nr[1], 1), scuff: (SHOE_V[P.view].scuff ? ptA(SHOE_V[P.view].scuff, f[0], f[1], f[2], f[3]) : null) };
+  }
+
+  // ------------------------------------------------------------------ the shoe box (no logo), oblique from front-right-above
+  const BOX = { L: 166, Hh: 50, Dp: 84, kx: 0.3, ky: 0.34, tissue: 20 };
+  const bp = (x, y, z) => [x + z * BOX.kx, -y - z * BOX.ky];
+  const BOX_IN = (function () { const p = bp(-6, BOX.tissue, BOX.Dp * 0.46); return { x: p[0], y: p[1] }; })();   // where the pair stands inside
+  function drawShoeBox(g, o, lw) {
+    const L = BOX.L / 2, Hh = BOX.Hh, Dp = BOX.Dp, part = o.part || 'all';
+    const body = col(o.colour, 'cream'), lidC = col(o.lidColour || o.colour, 'cream');
+    const u = o.lid == null ? 0 : o.lid === true ? 1 : o.lid === false ? 0 : Math.max(0, Math.min(1, +o.lid));
+    const th = u * 1.85, open = th > 0.02;
+    const r = rng(431 + (o.seed || 0));
+    g.lineWidth = lw; g.strokeStyle = C.black;
+    // lid: a solid box x ±(L+2), y Hh-10..Hh+2, z -2..Dp+2, hinged on its back top edge
+    const hy = Hh + 2, hz = Dp + 2, c = Math.cos(th), s = Math.sin(th);
+    const LP = (x, y, z) => { const dy = y - hy, dz = z - hz; return bp(x, hy + dy * c - dz * s, hz + dy * s + dz * c); };
+    const RN = (n) => [n[0], n[1] * c - n[2] * s, n[1] * s + n[2] * c];
+    const vis = n => (-0.3 * n[0] - 0.34 * n[1] + n[2]) < 0;
+    const lx0 = -L - 2, lx1 = L + 2, ly0 = Hh - 10, ly1 = Hh + 2, lz0 = -2, lz1 = Dp + 2;
+    const lidFaces = [
+      { n: [0, 1, 0], q: [[lx0, ly1, lz0], [lx1, ly1, lz0], [lx1, ly1, lz1], [lx0, ly1, lz1]], k: 'top' },
+      { n: [0, -1, 0], q: [[lx0, ly0, lz0], [lx1, ly0, lz0], [lx1, ly0, lz1], [lx0, ly0, lz1]], k: 'inside' },
+      { n: [0, 0, -1], q: [[lx0, ly0, lz0], [lx1, ly0, lz0], [lx1, ly1, lz0], [lx0, ly1, lz0]], k: 'rim' },
+      { n: [0, 0, 1], q: [[lx0, ly0, lz1], [lx1, ly0, lz1], [lx1, ly1, lz1], [lx0, ly1, lz1]], k: 'rim' },
+      { n: [1, 0, 0], q: [[lx1, ly0, lz0], [lx1, ly0, lz1], [lx1, ly1, lz1], [lx1, ly1, lz0]], k: 'rim' },
+    ];
+    const drawLid = () => {
+      for (const F of lidFaces) {
+        if (!vis(RN(F.n))) continue;
+        const q = F.q.map(p => LP(p[0], p[1], p[2]));
+        epPoly(g, q, lidC);
+        if (F.k === 'inside') {
+          g.save(); g.beginPath(); g.moveTo(q[0][0], q[0][1]); for (let i = 1; i < 4; i++) g.lineTo(q[i][0], q[i][1]); g.closePath(); shade(g, 0.13); g.restore();
+          const ins = [[lx0 + 3, ly0, lz0 + 3], [lx1 - 3, ly0, lz0 + 3], [lx1 - 3, ly0, lz1 - 3], [lx0 + 3, ly0, lz1 - 3]].map(p => LP(p[0], p[1] + 9, p[2]));
+          g.save(); g.lineWidth = lw * 0.6; g.globalAlpha *= 0.5; epPoly(g, ins, null); g.restore();
+        }
+        if (F.k === 'rim') { g.save(); g.beginPath(); g.moveTo(q[0][0], q[0][1]); for (let i = 1; i < 4; i++) g.lineTo(q[i][0], q[i][1]); g.closePath(); shade(g, F.n[0] ? 0.1 : 0.04); g.restore(); }
+      }
+    };
+    const front = [bp(-L, 0, 0), bp(L, 0, 0), bp(L, Hh, 0), bp(-L, Hh, 0)];
+    const right = [bp(L, 0, 0), bp(L, 0, Dp), bp(L, Hh, Dp), bp(L, Hh, 0)];
+    const topQ = [bp(-L, Hh, 0), bp(L, Hh, 0), bp(L, Hh, Dp), bp(-L, Hh, Dp)];
+    const lidBehind = th > 1.2;
+    const backPart = () => {
+      if (open && lidBehind) drawLid();
+      if (open) {
+        epPoly(g, topQ, body, false);
+        g.save(); g.beginPath(); topQ.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.clip();
+        epPoly(g, [bp(-L, 0, Dp), bp(L, 0, Dp), bp(L, Hh, Dp), bp(-L, Hh, Dp)], body, false); g.save(); epPoly(g, [bp(-L, 0, Dp), bp(L, 0, Dp), bp(L, Hh, Dp), bp(-L, Hh, Dp)], null, false); shade(g, 0.2); g.restore();
+        epPoly(g, [bp(-L, 0, 0), bp(-L, 0, Dp), bp(-L, Hh, Dp), bp(-L, Hh, 0)], body, false); g.save(); epPoly(g, [bp(-L, 0, 0), bp(-L, 0, Dp), bp(-L, Hh, Dp), bp(-L, Hh, 0)], null, false); shade(g, 0.12); g.restore();
+        epPoly(g, [bp(-L, 0, 0), bp(L, 0, 0), bp(L, 0, Dp), bp(-L, 0, Dp)], body, false); g.save(); epPoly(g, [bp(-L, 0, 0), bp(L, 0, 0), bp(L, 0, Dp), bp(-L, 0, Dp)], null, false); shade(g, 0.07); g.restore();
+        g.lineWidth = lw * 0.6; g.globalAlpha *= 0.6; g.beginPath(); g.moveTo(...bp(-L, 0, Dp)); g.lineTo(...bp(L, 0, Dp)); g.moveTo(...bp(-L, 0, Dp)); g.lineTo(...bp(-L, Hh, Dp)); g.stroke();
+        g.restore();
+        // tissue: a crumpled sheet filling the box, its peaks just over the rim
+        if (o.tissue !== false) {
+          const pts = []; const n = 14;
+          for (let i = 0; i < n; i++) { const a = i / n; let x, z; if (a < 0.25) { x = -L + 6 + a * 4 * (2 * L - 12); z = 8; } else if (a < 0.5) { x = L - 6; z = 8 + (a - 0.25) * 4 * (Dp - 16); } else if (a < 0.75) { x = L - 6 - (a - 0.5) * 4 * (2 * L - 12); z = Dp - 8; } else { x = -L + 6; z = Dp - 8 - (a - 0.75) * 4 * (Dp - 16); } pts.push(bp(x + (r() - 0.5) * 8, Hh - 6 + r() * 12, z)); }
+          g.save(); g.lineWidth = lw * 0.6; epPoly(g, pts, C.white); g.globalAlpha *= 0.4; for (let i = 0; i < 5; i++) { const p = pts[(i * 3) % n], q = bp((r() - 0.5) * L, Hh, Dp * (0.3 + r() * 0.4)); g.beginPath(); g.moveTo(p[0], p[1]); g.quadraticCurveTo((p[0] + q[0]) / 2 + 6, (p[1] + q[1]) / 2 - 4, q[0], q[1]); g.stroke(); } g.restore();
+        }
+      }
+      // contents: the pair stands on the tissue
+      let ca = null;
+      if (open && o.contents !== false && o.contents !== 'empty') {
+        g.save(); g.translate(BOX_IN.x, BOX_IN.y); const k = o.shoeScale || 1; g.scale(k, k);
+        if (typeof o.contents === 'function') o.contents(g); else { g.translate(0, 3); ca = drawPair(g, { pose: 'display', battered: o.contents === 'battered', t: o.t, scuff: o.scuff, scuffFrame: o.scuffFrame }, lw / k); }   // the museum pose, 3 px into the tissue: the 06:47 cut lands on the same pixels
+        g.restore();
+      }
+      return ca;
+    };
+    const frontPart = () => {
+      epPoly(g, right, body); g.save(); epPoly(g, right, null, false); shade(g, 0.12); g.restore();
+      epPoly(g, front, body);
+      if (!open) { epPoly(g, topQ, body); }
+      else { g.save(); g.lineWidth = lw * 0.9; g.beginPath(); g.moveTo(...topQ[0]); g.lineTo(...topQ[1]); g.lineTo(...topQ[2]); g.stroke(); g.restore(); }
+      if (o.tissue !== false && open) { // one flap of tissue over the front rim
+        const a = bp(-L + 18, Hh, 0), b = bp(-L + 62, Hh, 0); g.save(); g.lineWidth = lw * 0.6; g.fillStyle = C.white;
+        g.beginPath(); g.moveTo(a[0], a[1] - 5); g.quadraticCurveTo((a[0] + b[0]) / 2, a[1] - 9, b[0], b[1] - 4); g.quadraticCurveTo(b[0] - 4, b[1] + 8, (a[0] + b[0]) / 2 + 4, a[1] + 13); g.quadraticCurveTo(a[0] + 6, a[1] + 9, a[0], a[1] - 5); g.closePath(); g.fill(); g.stroke();
+        g.globalAlpha *= 0.4; g.beginPath(); g.moveTo((a[0] + b[0]) / 2 - 6, a[1] - 3); g.quadraticCurveTo((a[0] + b[0]) / 2, a[1] + 4, (a[0] + b[0]) / 2 + 3, a[1] + 10); g.stroke(); g.restore();
+      }
+      if (!open || !lidBehind) drawLid();
+    };
+    let ca = null;
+    if (part !== 'front') ca = backPart();
+    if (part !== 'back') frontPart();
+    const lf = LP(0, ly1, lz0);
+    return { inside: { x: BOX_IN.x, y: BOX_IN.y }, lidFront: { x: lf[0], y: lf[1] }, gripL: { x: -L, y: -Hh / 2 }, gripR: { x: L + Dp * 0.3 * 0.5, y: -Hh / 2 - Dp * 0.34 * 0.5 },
+      top: { x: Dp * 0.15, y: -Hh - 2 - Dp * 0.17 }, base: { x: 0, y: 0 }, pair: ca };
+  }
+
+  // ------------------------------------------------------------------ museum furniture (set line art) and exhibits
+  function setLine(g, o, lw) { g.strokeStyle = col(o.line, 'white'); g.lineWidth = lw; return o.fill === false ? null : (o.fill ? col(o.fill) : null); }
+  function velvetCushionDraw(g, o, lw) {
+    const w = (o.w || 190) / 2, h = o.h || 24, c = col(o.colour, 'tomato');
+    g.save(); if (o.alpha != null) g.globalAlpha *= o.alpha;
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    const d = `M ${-w} -4 Q ${-w - 6} ${-h * 0.5} ${-w + 4} ${-h + 2} Q ${-w * 0.5} ${-h - 7} 0 ${-h - 6} Q ${w * 0.5} ${-h - 7} ${w - 4} ${-h + 2} Q ${w + 6} ${-h * 0.5} ${w} -4 Q ${w * 0.5} 3 0 2 Q ${-w * 0.5} 3 ${-w} -4 Z`;
+    epShape(g, d, c);
+    g.save(); g.clip(pth(d)); g.globalAlpha *= 0.18; g.fillStyle = C.black; g.beginPath(); g.ellipse(0, 6, w * 1.05, h * 0.45, 0, 0, TAU); g.fill(); g.restore();
+    epStroke(g, `M ${-w * 0.7} ${-h + 1} Q 0 ${-h - 5} ${w * 0.7} ${-h + 1}`, { colour: C.white, w: lw * 1.2, alpha: 0.35 });
+    if (o.dent) { g.save(); g.globalAlpha *= 0.22; g.fillStyle = C.black; g.beginPath(); g.ellipse(-12, -h + 1, 46, 5, -0.05, 0, TAU); g.ellipse(14, -h - 5, 42, 4.2, -0.05, 0, TAU); g.fill(); g.restore(); }
+    else { g.fillStyle = C.black; g.beginPath(); g.arc(0, -h * 0.58, 2.2, 0, TAU); g.fill(); }
+    if (o.tassels !== false) for (const sx of [-1, 1]) { const x = sx * (w + 1), y = -h * 0.42; g.lineWidth = lw * 0.8; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + sx * 7, y + 6, x + sx * 6, y + 16); g.stroke(); epPoly(g, [[x + sx * 3, y + 15], [x + sx * 9, y + 15], [x + sx * 10, y + 26], [x + sx * 2, y + 26]], col(o.tassel, 'butter')); }
+    g.restore();
+    return { top: { x: 0, y: -h - 3 } };
+  }
+  // museum plaque, Look's construction (sheet 07, as BDR.plaque): ochre brass edge, cream face, four screws, Marcellus
+  // caps +10% (forest), Lato italic line (soft). size = title px: 34 is the on-screen read size at 1080p (line 22).
+  function plaqueDraw(g, o, lw) {
+    const ts = o.size || 34, e = ts / 34, title = String(o.title || '').toUpperCase(), line = o.line != null ? o.line : o.body;
+    const tf = `400 ${ts}px ${EP_STACK.plaque}`, lf = `italic 400 ${ts * 0.65}px ${EP_STACK.sans}`, hasLS = 'letterSpacing' in g;
+    g.save(); g.font = tf; if (hasLS) g.letterSpacing = (ts * 0.1) + 'px'; const w1 = g.measureText(title).width; g.font = lf; if (hasLS) g.letterSpacing = '0px'; const w2 = line ? g.measureText(line).width : 0; g.restore();
+    const w = o.w || Math.max(w1, w2) + ts * 1.6, h = line ? ts * 2.9 : ts * 1.9, x = -w / 2, y = -h / 2;
+    g.save();
+    g.fillStyle = col(o.edge, 'butter'); rr(g, x - 4 * e, y - 4 * e, w + 8 * e, h + 8 * e, 8 * e); g.fill();
+    g.fillStyle = col(o.colour, 'cream'); rr(g, x, y, w, h, 5 * e); g.fill();
+    g.fillStyle = col(o.edge, 'butter'); for (const [a, b] of [[x + 12 * e, y + 12 * e], [x + w - 12 * e, y + 12 * e], [x + 12 * e, y + h - 12 * e], [x + w - 12 * e, y + h - 12 * e]]) { g.beginPath(); g.arc(a, b, 3.5 * e, 0, TAU); g.fill(); }
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = col(o.ink, 'bottle'); g.font = tf; if (hasLS) g.letterSpacing = (ts * 0.1) + 'px'; g.fillText(title, ts * 0.05, y + ts * 1.32);
+    if (line) { g.font = lf; if (hasLS) g.letterSpacing = '0px'; g.fillStyle = o.lineInk || '#6B6470'; g.fillText(line, 0, y + ts * 2.3); }
+    g.restore();
+    return { centre: { x: 0, y: 0 }, w, h };
+  }
+  const PLAQUE_SET = 34 / 2.4;   // plaques in the sets are sized to read at 34 px in the close-ups (zoom 2.4, see EP01)
+  function plinthDraw(g, o, lw) {   // classical plinth: base, shaft, cap; top surface at y = -h
+    const h = o.h || 293, w = (o.w || 220) / 2, fill = setLine(g, o, lw);
+    const capH = 18, baseH = 24;
+    const pts = [[-w - 14, 0], [w + 14, 0], [w + 14, -baseH], [w, -baseH - 6], [w, -h + capH + 6], [w + 14, -h + capH], [w + 14, -h], [-w - 14, -h], [-w - 14, -h + capH], [-w, -h + capH + 6], [-w, -baseH - 6], [-w - 14, -baseH]];
+    epPoly(g, pts, fill);
+    g.beginPath(); g.moveTo(-w - 14, -baseH); g.lineTo(w + 14, -baseH); g.moveTo(-w, -baseH - 6); g.lineTo(w, -baseH - 6); g.moveTo(-w, -h + capH + 6); g.lineTo(w, -h + capH + 6); g.moveTo(-w - 14, -h + capH); g.lineTo(w + 14, -h + capH); g.stroke();
+    if (o.panel !== false) { g.save(); g.globalAlpha *= 0.55; g.lineWidth = lw * 0.7; rr(g, -w + 16, -h + capH + 22, 2 * w - 32, h - capH - baseH - 50, 4); g.stroke(); g.restore(); }
+    return { top: { x: 0, y: -h }, plaque: { x: 0, y: -h + capH + 6 + (h - capH - baseH - 12) * 0.34 } };
+  }
+  function glassCase(g, o, lw, top) {   // a glass case standing on `top`: frontal box, back edges seen through, glints
+    const w = (o.glassW || 236) / 2, h = o.glassH || 196, d = 14, a = o.glass === true || o.glass == null ? 1 : +o.glass;
+    if (a <= 0) return null;
+    g.save(); g.globalAlpha *= a; g.strokeStyle = col(o.line, 'white'); g.lineWidth = lw;
+    g.fillStyle = hexA(C.white, 0.07); g.fillRect(-w, top - h, 2 * w, h);
+    g.save(); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.6; g.strokeRect(-w + d, top - h - d * 0.6, 2 * w - 2 * d, h - d * 0.4);
+    for (const [x1, y1, x2, y2] of [[-w, top - h, -w + d, top - h - d * 0.6], [w, top - h, w - d, top - h - d * 0.6]]) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+    g.restore();
+    g.strokeRect(-w, top - h, 2 * w, h);
+    g.lineWidth = lw * 2.2; g.beginPath(); g.moveTo(-w - 4, top - h); g.lineTo(w + 4, top - h); g.stroke();
+    g.lineWidth = lw * 1.1; g.globalAlpha *= 0.55; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-w + 22, top - h * 0.32); g.lineTo(-w + 22 + h * 0.3, top - h + 24); g.moveTo(-w + 40, top - h * 0.5); g.lineTo(-w + 40 + h * 0.16, top - h + 30); g.stroke();
+    g.restore();
+    return { x: -w, y: top - h, w: 2 * w, h };
+  }
+  function vitrineDraw(g, o, lw) {
+    const pl = plinthDraw(g, o, lw); let top = pl.top.y, item = top;
+    if (o.cushion) item = top - EP01.CUSHION_H;
+    if (o.cushion) { g.save(); g.translate(0, top); velvetCushionDraw(g, { w: o.cushionW || 196, dent: o.dent, colour: o.cushionColour, tassels: o.tassels }, lw); g.restore(); }
+    let ca = null;
+    if (o.contents) { g.save(); g.translate(0, item); g.strokeStyle = C.black; ca = o.contents(g, lw) || null; g.restore(); }
+    const gl = glassCase(g, o, lw, top);
+    let pq = null;
+    if (o.plaque) { g.save(); g.translate(pl.plaque.x, pl.plaque.y); pq = plaqueDraw(g, Object.assign({ size: PLAQUE_SET }, o.plaque), lw); g.restore(); }
+    return { top: { x: 0, y: top }, item: { x: 0, y: item }, glass: gl, plaque: { x: pl.plaque.x, y: pl.plaque.y }, contents: ca };
+  }
+  function pedestalDraw(g, o, lw) {   // a round-shouldered pedestal for the last shot: the velvet cushion, empty
+    const h = o.h || 300, w = (o.w || 170) / 2, fill = setLine(g, o, lw);
+    epPoly(g, [[-w - 26, 0], [w + 26, 0], [w + 26, -16], [w + 12, -28], [w + 12, -40], [w, -48], [w, -h + 54], [w + 12, -h + 44], [w + 12, -h + 30], [w + 26, -h + 18], [w + 26, -h], [-w - 26, -h], [-w - 26, -h + 18], [-w - 12, -h + 30], [-w - 12, -h + 44], [-w, -h + 54], [-w, -48], [-w - 12, -40], [-w - 12, -28], [-w - 26, -16]], fill);
+    g.beginPath(); for (const y of [-16, -28, -40, -h + 30, -h + 44, -h + 18]) { const ww = y === -16 || y === -h + 18 ? w + 26 : w + 12; g.moveTo(-ww, y); g.lineTo(ww, y); } g.stroke();
+    g.save(); g.globalAlpha *= 0.5; g.lineWidth = lw * 0.7; for (const x of [-w * 0.45, 0, w * 0.45]) { g.beginPath(); g.moveTo(x, -h + 62); g.lineTo(x, -56); g.stroke(); } g.restore();
+    let item = -h;
+    if (o.cushion !== false) { g.save(); g.translate(0, -h); velvetCushionDraw(g, { w: o.cushionW || 196, dent: o.dent == null ? true : o.dent, colour: o.cushionColour }, lw); g.restore(); item = -h - 24; }
+    if (o.contents) { g.save(); g.translate(0, item); g.strokeStyle = C.black; o.contents(g, lw); g.restore(); }
+    let pq = null;
+    if (o.plaque) { g.save(); g.translate(0, -h * 0.55); pq = plaqueDraw(g, Object.assign({ size: PLAQUE_SET }, o.plaque), lw); g.restore(); }
+    return { top: { x: 0, y: -h }, item: { x: 0, y: item }, plaque: { x: 0, y: -h * 0.55 } };
+  }
+  function velvetRopeDraw(g, o, lw) {   // two (or more) stanchions and the rope between; rope 0..1 draws it hooking on
+    const span = o.span || 340, n = Math.max(2, o.posts || 2), ph = o.postH || 168, sag = o.sag == null ? 30 : o.sag;
+    const xs = []; for (let i = 0; i < n; i++) xs.push(i * span / (n - 1));
+    const amt = o.rope == null ? 1 : o.rope === true ? 1 : o.rope === false ? 0 : Math.max(0, Math.min(1, +o.rope));
+    const post = col(o.postColour, 'butter'), rope = col(o.colour, 'tomato'), ink = C.black;
+    g.strokeStyle = ink; g.lineWidth = lw;
+    const posts = () => { for (const x of xs) {
+      g.fillStyle = post; g.beginPath(); g.ellipse(x, -5, 26, 7, 0, 0, TAU); g.fill(); g.stroke();
+      epPoly(g, [[x - 5, -8], [x + 5, -8], [x + 5, -ph], [x - 5, -ph]], post);
+      g.beginPath(); g.arc(x, -ph - 9, 10, 0, TAU); g.fillStyle = post; g.fill(); g.stroke();
+      g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.55; g.lineWidth = lw * 0.8; g.beginPath(); g.moveTo(x - 2, -16); g.lineTo(x - 2, -ph + 6); g.stroke(); g.beginPath(); g.arc(x - 3, -ph - 12, 4, Math.PI, Math.PI * 1.6); g.stroke(); g.restore();
+    } };
+    posts();
+    if (amt > 0) for (let i = 0; i < n - 1; i++) {
+      const x0 = xs[i] + 6, x1 = xs[i + 1] - 6, y = -ph + 16, cx = (x0 + x1) / 2, cy = y + sag * 2;
+      const seg = (t1) => { g.beginPath(); g.moveTo(x0, y); const N = 24; for (let j = 1; j <= N; j++) { const t = j / N * t1, u = 1 - t; g.lineTo(u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y + 2 * u * t * cy + t * t * y); } };
+      g.lineCap = 'round'; seg(amt); g.lineWidth = 13; g.strokeStyle = ink; g.stroke(); seg(amt); g.lineWidth = 8.6; g.strokeStyle = rope; g.stroke();
+      seg(amt); g.save(); g.globalAlpha *= 0.3; g.strokeStyle = C.white; g.lineWidth = 2; g.translate(0, -2); g.stroke(); g.restore();
+      g.lineWidth = lw; g.strokeStyle = ink;
+    }
+    return { posts: xs.map(x => ({ x, y: 0 })), tops: xs.map(x => ({ x, y: -ph - 9 })), mid: { x: span / 2, y: -ph + 16 + sag } };
+  }
+  function wineBottleDraw(g, o, lw) {
+    const b = col(o.colour, 'black');
+    epShape(g, 'M -21 0 L -21 -106 C -21 -126 -8 -130 -7 -146 L -7 -178 L 7 -178 L 7 -146 C 8 -130 21 -126 21 -106 L 21 0 Z', b);
+    epShape(g, 'M -6 -190 L 6 -190 L 6 -176 L -6 -176 Z', col(o.cork, 'butter'));
+    if (o.label !== false) { epShape(g, 'M -18 -88 L 18 -88 L 18 -36 L -18 -36 Z', col(o.labelColour, 'white')); epStroke(g, 'M -12 -80 L 12 -80 M -12 -44 L 12 -44', { w: lw * 0.5, alpha: 0.4 }); }
+    epStroke(g, 'M -14 -10 L -14 -30 M -14 -94 L -14 -110 Q -14 -122 -6 -130', { colour: C.white, w: lw * 1.1, alpha: 0.55 });
+    return { top: { x: 0, y: -190 }, neck: { x: 0, y: -160 }, label: { x: 0, y: -62 } };
+  }
+  function notebookDraw(g, o, lw) {   // open on a small cradle, pages blank
+    const cover = col(o.colour, 'sky');
+    g.save(); const fill = setLine(g, { line: o.line || 'white', fill: o.cradleFill }, lw); epPoly(g, [[-46, 0], [46, 0], [34, -14], [-34, -14]], fill); g.restore();
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    epShape(g, 'M -82 -12 L -79 -116 Q -40 -125 0 -112 Q 40 -125 79 -116 L 82 -12 Q 40 -20 0 -9 Q -40 -20 -82 -12 Z', cover);
+    epShape(g, 'M -75 -17 L -73 -109 Q -37 -117 -2 -106 L -2 -14 Q -37 -24 -75 -17 Z', col(o.page, 'white'));
+    epShape(g, 'M 75 -17 L 73 -109 Q 37 -117 2 -106 L 2 -14 Q 37 -24 75 -17 Z', col(o.page, 'white'));
+    if (o.ruled !== false) { g.save(); g.strokeStyle = col(o.ruleColour, 'sky'); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.45; for (let i = 0; i < 6; i++) { const y = -94 + i * 13; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 66, y + 1); g.quadraticCurveTo(s * 34, y - 6, s * 8, y + 3); g.stroke(); } } g.restore(); }
+    epStroke(g, 'M 0 -9 L 0 -112', { w: lw * 0.8 });
+    epShape(g, 'M -2 -12 L 3 -12 L 4 12 L 0.5 7 L -3 12 Z', col(o.ribbon, 'tomato'));
+    return { top: { x: 0, y: -116 }, pages: { x: 0, y: -62 } };
+  }
+  function mockTicketDraw(g, o, lw) {   // illustrative only: no names, no numbers, no codes
+    const band = col(o.colour, 'sky'), paper = col(o.paper, 'white');
+    const d = 'M -84 -36 L 30 -36 A 7 7 0 0 0 44 -36 L 84 -36 L 84 36 L 44 36 A 7 7 0 0 0 30 36 L -84 36 Z';
+    epShape(g, d, paper);
+    g.save(); g.clip(pth(d)); g.fillStyle = band; g.fillRect(-84, -36, 34, 72); g.restore(); epStroke(g, d, {});
+    epStroke(g, 'M -50 -36 L -50 36', { w: lw * 0.7 });
+    g.save(); g.strokeStyle = C.white; g.fillStyle = C.white; g.lineWidth = lw * 0.8; g.beginPath(); g.arc(-62, -12, 6, 0, TAU); g.fill(); g.beginPath(); g.moveTo(-80, 14); g.lineTo(-70, 0); g.lineTo(-64, 7); g.lineTo(-58, -2); g.lineTo(-52, 14); g.stroke(); g.restore();
+    epStroke(g, 'M 37 -30 L 37 30', { w: lw * 0.6, dash: [3, 3] });
+    g.save(); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.6; for (const [x0, y0, x1] of [[-40, -16, 22], [-40, -2, 6], [-40, 12, 14], [48, -16, 76], [48, -2, 70]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.stroke(); } g.strokeRect(-40, 20, 18, 10); g.strokeRect(-18, 20, 18, 10); g.restore();
+    return { stub: { x: 60, y: 0 }, centre: { x: 0, y: 0 } };
+  }
+  function emptySeatsDraw(g, o, lw) {   // two empty chairs turned to each other, a small table between, nothing on it
+    const fill = col(o.colour, 'white'), rug = col(o.rug, 'sky');
+    g.save(); g.globalAlpha *= 0.45; g.fillStyle = rug; g.beginPath(); g.ellipse(0, -2, 168, 14, 0, 0, TAU); g.fill(); g.restore();
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    for (const s of [-1, 1]) {   // chair facing the middle: back on the outside
+      g.save(); g.translate(s * 96, 0); g.scale(-s, 1);
+      epPoly(g, [[-28, 0], [-23, 0], [-23, -84], [-28, -84]], fill); epPoly(g, [[22, 0], [27, 0], [27, -84], [22, -84]], fill);
+      epPoly(g, [[-34, -84], [34, -84], [34, -94], [-34, -94]], fill);
+      epPoly(g, [[-31, -94], [-25, -94], [-29, -186], [-35, -186]], fill);
+      epPoly(g, [[-35, -182], [-25, -180], [-26, -136], [-34, -138]], fill);
+      g.save(); g.lineWidth = lw * 0.7; g.beginPath(); g.moveTo(-23, -40); g.lineTo(22, -40); g.stroke(); g.restore();
+      g.restore();
+    }
+    epPoly(g, [[-3, 0], [3, 0], [3, -100], [-3, -100]], fill); epPoly(g, [[-20, 0], [20, 0], [12, -6], [-12, -6]], fill);
+    g.fillStyle = fill; g.beginPath(); g.ellipse(0, -102, 32, 6, 0, 0, TAU); g.fill(); g.stroke();
+    return { label: { x: 0, y: -226 }, seats: [{ x: -96, y: -94 }, { x: 96, y: -94 }], table: { x: 0, y: -102 } };
+  }
+  function hobbyDraw(g, o, lw) {   // unused hobby supplies: a blank canvas on a mini easel, a paint tin, brushes, wool
+    const ink = C.black; g.strokeStyle = ink; g.lineWidth = lw;
+    epShape(g, 'M -70 0 L -46 -150 M -10 0 L -34 -150 M -40 -150 L -40 -166', null);
+    epShape(g, 'M -88 -132 L 8 -132 L 8 -60 L -88 -60 Z', col(o.canvas, 'white'));
+    epShape(g, 'M -92 -60 L 12 -60 L 12 -54 L -92 -54 Z', col(o.wood, 'butter'));
+    epShape(g, 'M 6 0 L 92 0 L 92 -20 L 6 -20 Z', col(o.tin, 'black'));
+    const pans = ['tomato', 'sky', 'tangerine', 'bottle', 'cream', 'black'];
+    for (let i = 0; i < 6; i++) { const x = 12 + (i % 3) * 26, y = -18 + Math.floor(i / 3) * 9; epShape(g, `M ${x} ${y} L ${x + 20} ${y} L ${x + 20} ${y + 7} L ${x} ${y + 7} Z`, col(pans[i]), false); }
+    epShape(g, 'M 6 -20 L 92 -20 L 104 -58 L 18 -58 Z', col(o.tin, 'black'));
+    g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.5; g.lineWidth = lw * 0.8; g.beginPath(); g.moveTo(26, -50); g.lineTo(90, -50); g.stroke(); g.restore();
+    for (const [x, rot, c] of [[100, -0.5, 'tomato'], [112, -0.38, 'bottle']]) { g.save(); g.translate(x, -4); g.rotate(rot); epShape(g, 'M -2 0 L 2 0 L 2.6 -52 L -2.6 -52 Z', col(c)); epShape(g, 'M -2.8 -52 L 2.8 -52 L 2.4 -60 L -2.4 -60 Z', C.white); epShape(g, 'M -2.4 -60 Q -4 -68 0 -76 Q 4 -68 2.4 -60 Z', col('black')); g.restore(); }
+    g.fillStyle = col(o.wool, 'tomato'); g.beginPath(); g.arc(-58, -28, 26, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.beginPath(); g.arc(-58, -28, 26, 0, TAU); g.clip(); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.6; for (let i = -3; i <= 3; i++) { g.beginPath(); g.ellipse(-58 + i * 6, -28, 8, 26, 0.5, 0, TAU); g.stroke(); } g.restore();
+    for (const [a, l] of [[-1.05, 74], [-0.78, 70]]) { g.save(); g.translate(-58, -28); g.rotate(a); epShape(g, `M -2 ${-l / 2} L 2 ${-l / 2} L 2 ${l / 2} L 0 ${l / 2 + 6} L -2 ${l / 2} Z`, col('white')); g.beginPath(); g.arc(0, -l / 2 - 3, 4, 0, TAU); g.fillStyle = col('black'); g.fill(); g.restore(); }
+    return { canvas: { x: -40, y: -96 }, top: { x: 0, y: -166 } };
+  }
+  const INVITE = {
+    birthday: (g, lw, i) => { epShape(g, 'M -18 6 L 18 6 L 18 -8 L -18 -8 Z', col('white')); epStroke(g, 'M -18 -2 Q -12 -6 -6 -2 Q 0 2 6 -2 Q 12 -6 18 -2', { w: lw * 0.7 }); epShape(g, 'M -1.6 -8 L 1.6 -8 L 1.6 -18 L -1.6 -18 Z', col('sky')); epShape(g, 'M 0 -27 Q 4 -21 0 -19 Q -4 -21 0 -27 Z', col('tomato')); },
+    dinner: (g, lw) => { g.beginPath(); g.arc(0, -4, 12, 0, TAU); g.fillStyle = C.white; g.fill(); g.stroke(); epStroke(g, 'M -22 -16 L -22 8 M -25 -16 L -25 -8 Q -22 -4 -19 -8 L -19 -16 M 22 -16 Q 26 -6 22 -2 L 22 8', { w: lw * 0.8 }); },
+    tuesday: (g, lw) => { epShape(g, 'M -18 -16 L 18 -16 L 18 12 L -18 12 Z', col('white')); epShape(g, 'M -18 -16 L 18 -16 L 18 -9 L -18 -9 Z', col('sky')); g.save(); g.lineWidth = lw * 0.45; g.globalAlpha *= 0.6; for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(-18 + i * 9, -9); g.lineTo(-18 + i * 9, 12); g.stroke(); } g.beginPath(); g.moveTo(-18, 1.5); g.lineTo(18, 1.5); g.stroke(); g.restore(); epShape(g, 'M -9 -9 L 0 -9 L 0 1.5 L -9 1.5 Z', col('tomato')); },
+    wedding: (g, lw) => { g.lineWidth = lw * 1.3; g.beginPath(); g.arc(-6, -2, 9, 0, TAU); g.stroke(); g.beginPath(); g.arc(6, -2, 9, 0, TAU); g.stroke(); epStroke(g, 'M 0 -21 C -3 -26 -9 -23 -6 -18 L 0 -13 L 6 -18 C 9 -23 3 -26 0 -21 Z', { w: lw * 0.6 }); },
+  };
+  function invitationDraw(g, o, lw) {   // pictogram only, no words: kind birthday | dinner | tuesday | wedding
+    const kind = INVITE[o.kind] ? o.kind : 'birthday', band = col(o.colour, { birthday: 'tangerine', dinner: 'bottle', tuesday: 'sky', wedding: 'tomato' }[kind]);
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    epPoly(g, [[-60, -42], [60, -42], [60, 42], [-60, 42]], col(o.paper, 'white'));
+    g.fillStyle = band; g.fillRect(-60, -42, 120, 10); epPoly(g, [[-60, -42], [60, -42], [60, 42], [-60, 42]], null);
+    g.save(); g.translate(0, 8); INVITE[kind](g, lw); g.restore();
+    g.save(); g.globalAlpha *= 0.4; g.lineWidth = lw * 0.5; g.beginPath(); g.moveTo(-40, 34); g.lineTo(40, 34); g.stroke(); g.restore();
+    let st = null; if (o.stamp) { g.save(); g.translate(8, 2); st = stampDraw(g, Object.assign({ text: 'NOT TODAY', size: 13, angle: -8, t: o.t }, o.stamp === true ? {} : o.stamp), lw); g.restore(); }
+    return { centre: { x: 0, y: 0 }, stamp: { x: 8, y: 2 } };
+  }
+  // rubber stamp, Look's construction (sheet 07, as BDR.stamp): terracotta double rule, Lato Black caps +8%, seeded
+  // wear cut out of the ink; with t (s since it lands) it slams in over 3 drawings (135% faint, 92%, 100%) and holds.
+  // size = cap px: 56 is the on-screen read size at 1080p. rot (rad) or angle (deg, keep within -10..+6).
+  function stampDraw(g, o, lw) {
+    const text = String(o.text || 'NOT TODAY').toUpperCase(), s = o.size || 56, c = col(o.colour, 'tomato');
+    const ang = o.rot != null ? o.rot : (o.angle == null ? -6 : o.angle) * Math.PI / 180;
+    let sc = 1, a = 1; if (o.t != null) { const d = F12(o.t); if (o.t < 0 || d < 0) return null; sc = [1.35, 0.92, 1][Math.min(2, d)]; a = d === 0 ? 0.35 : 1; }
+    const fnt = k => `900 ${s * k}px ${EP_STACK.sans}`, hasLS = 'letterSpacing' in g;
+    g.save(); g.font = fnt(1); if (hasLS) g.letterSpacing = (0.08 * s) + 'px'; const w = g.measureText(text).width; g.restore();
+    const bw = w + s * 1.1, bh = s * 1.55;
+    g.save(); g.rotate(ang); g.scale(sc, sc); g.globalAlpha *= a;
+    const cw = Math.ceil(bw + 20), ch = Math.ceil(bh + 20);
+    const paint = (q, k) => {
+      q.strokeStyle = c; q.fillStyle = c; q.lineWidth = s * 0.075 * k;
+      rr(q, (-bw / 2) * k, (-bh / 2) * k, bw * k, bh * k, s * 0.18 * k); q.stroke();
+      q.lineWidth = s * 0.035 * k; rr(q, (-bw / 2 + s * 0.13) * k, (-bh / 2 + s * 0.13) * k, (bw - s * 0.26) * k, (bh - s * 0.26) * k, s * 0.1 * k); q.stroke();
+      q.font = fnt(k); if ('letterSpacing' in q) q.letterSpacing = (0.08 * s * k).toFixed(2) + 'px';
+      q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(text, s * 0.04 * k, s * 0.05 * k);
+    };
+    if (typeof OffscreenCanvas !== 'undefined') {
+      const off = new OffscreenCanvas(cw * 2, ch * 2), q = off.getContext('2d'); q.translate(cw, ch); paint(q, 2);
+      const r = rng(o.seed == null ? text.length * 7919 : o.seed); q.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 70; i++) { q.globalAlpha = 0.35 + r() * 0.6; q.beginPath(); q.arc((r() - 0.5) * bw * 2, (r() - 0.5) * bh * 2, 0.8 + r() * 3.2, 0, TAU); q.fill(); }
+      q.globalAlpha = 0.28; q.lineWidth = 5; q.lineCap = 'round';
+      for (let i = 0; i < 2; i++) { const yy = (r() - 0.5) * bh * 1.4; q.beginPath(); q.moveTo(-bw, yy); q.lineTo(bw, yy + (r() - 0.5) * 20); q.stroke(); }
+      g.drawImage(off, -cw / 2, -ch / 2, cw, ch);
+    } else paint(g, 1);
+    g.restore();
+    return { w: bw, h: bh };
+  }
+
+  // ------------------------------------------------------------------ props: registered like the others (s, rot, flip, lw)
+  const EP_PROPS = {
+    shoe: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawShoe(g, o.view || 'side', o, lw)),
+    shoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: o.battered ? 'kicked' : 'display' }, o), lw)),
+    batteredShoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: 'kicked' }, o, { battered: true }), lw)),
+    shoeBox: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawShoeBox(g, o, lw)),
+    vitrine: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => vitrineDraw(g, o, lw)),
+    plinth: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => plinthDraw(g, o, lw)),
+    pedestal: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => pedestalDraw(g, o, lw)),
+    velvetCushion: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => velvetCushionDraw(g, o, lw)),
+    velvetRope: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => velvetRopeDraw(g, o, lw)),
+    plaque: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => plaqueDraw(g, o, lw)),
+    wineBottle: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => wineBottleDraw(g, o, lw)),
+    notebook: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => notebookDraw(g, o, lw)),
+    mockTicket: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => mockTicketDraw(g, o, lw)),
+    emptySeats: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => emptySeatsDraw(g, o, lw)),
+    hobbySupplies: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => hobbyDraw(g, o, lw)),
+    invitation: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => invitationDraw(g, o, lw)),
+    stamp: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => stampDraw(g, o, lw)),
+  };
+  Object.assign(PROPS, EP_PROPS);
+
+  // ------------------------------------------------------------------ staging marker (until POPP has Sam and the guard)
+  // h = height in px; kind 'sam' | 'guard' (peaked cap; hatTilt in rad) | 'worker' (hard hat). Dashed, see-through.
+  function standIn(g, x, y, h, o) {
+    o = o || {}; const k = h / 100, c = col(o.colour, 'white'), kind = o.kind || 'sam', f = o.facing || 1;
+    g.save(); g.translate(x, y); g.scale(k * f, k);
+    g.strokeStyle = c; g.fillStyle = hexA(c, o.alpha == null ? 0.16 : o.alpha); g.lineWidth = (o.lw || 2) / k; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.dash !== false) g.setLineDash([5 / k, 4 / k]);
+    const guard = kind === 'guard', hr = guard ? 10.5 : 8, by = guard ? -78 : -83, ly = guard ? -36 : -45, bw = guard ? 17 : 13;
+    const shape = (fn) => { g.beginPath(); fn(); g.fill(); g.stroke(); };
+    shape(() => g.arc(0, by - hr - 2, hr, 0, TAU));
+    shape(() => g.roundRect(-bw, by, bw * 2, ly - by + 2, 6));
+    shape(() => { g.roundRect(-bw + 1, ly, bw - 2, -ly - 4, 3); g.roundRect(1, ly, bw - 2, -ly - 4, 3); });
+    shape(() => { g.ellipse(-bw * 0.45, -2, bw * 0.62, 3.2, 0, 0, TAU); g.ellipse(bw * 0.62, -2, bw * 0.66, 3.2, 0, 0, TAU); });
+    if (guard) { g.save(); g.translate(0, by - hr * 2 + 1); g.rotate(o.hatTilt || 0); g.setLineDash([]); g.fillStyle = c; g.beginPath(); g.roundRect(-hr * 0.95, -hr * 0.75, hr * 1.9, hr * 0.8, 2); g.fill(); g.beginPath(); g.ellipse(hr * 0.5 * 1, 0.5, hr * 1.05, 2.2, 0, 0, TAU); g.fill(); g.restore(); }
+    if (kind === 'worker') { g.save(); g.setLineDash([]); g.fillStyle = c; g.beginPath(); g.ellipse(0, by - hr * 2 + 2, hr * 1.2, hr * 0.8, 0, Math.PI, 0); g.fill(); g.restore(); }
+    g.restore();
+    if (o.label) { label(g, o.label, x, y + 18, Math.max(10, h * 0.05), { colour: c, align: 'center', weight: 700, spacing: 1, upper: true }); }
+    return { head: { x, y: y + (by - hr * 2) * k }, hand: { x: x + f * bw * k, y: y + (by + 30) * k } };
+  }
+
+  // ------------------------------------------------------------------ EP01 constants
+  // SHOE_SPOT: where the pair's ground point sits in every set that holds it, at s = 1 (museum cushion, the box in
+  // the wardrobe master, the wing). Match cuts frame on it with frameOn(SHOE_SPOT.x, SHOE_SPOT.y, zoom).
+  const EP01 = { DRESSER_TOP: 640, FLOOR: 930, CUSHION_H: 24, MATCH_ZOOM: 2.4 };
+  EP01.SHOE_SPOT = { x: 960, y: Math.round((EP01.DRESSER_TOP + BOX_IN.y) * 10) / 10 };
+  EP01.PLINTH_H = EP01.FLOOR - EP01.SHOE_SPOT.y - EP01.CUSHION_H;
+  EP01.BOX_AT = { x: EP01.SHOE_SPOT.x - BOX_IN.x, y: EP01.DRESSER_TOP };   // shoeBox origin on the dresser (s = 1)
+  function frameOn(px, py, zoom, cx, cy) { const z = zoom || 1; return { x: (cx == null ? 960 : cx) - px * z, y: (cy == null ? 540 : cy) - py * z, scale: z }; }
+
+  // marble veining: seeded wandering hairlines inside a rect
+  function veins(g, P, x0, y0, x1, y1, seed, n) {
+    const r = rng(seed);
+    for (let i = 0; i < n; i++) {
+      let x = x0 + (x1 - x0) * (0.1 + r() * 0.5), y = y0 + (y1 - y0) * r() * 0.35; const pts = [[x, y]];
+      const dx = (x1 - x0) * (0.08 + r() * 0.1) * (r() < 0.5 ? 1 : -0.4), steps = 5 + Math.floor(r() * 3);
+      for (let j = 0; j < steps; j++) { x += dx * (0.4 + r() * 0.8); y += (y1 - y0) * (0.07 + r() * 0.07); x = Math.max(x0 + 6, Math.min(x1 - 6, x)); if (y > y1 - 8) break; pts.push([x, y]); }
+      if (pts.length > 2) { P.curve(pts); if (r() < 0.6) { const b = pts[1 + Math.floor(r() * (pts.length - 2))]; P.curve([b, [b[0] + (r() - 0.5) * 60, b[1] + 30 + r() * 40], [b[0] + (r() - 0.5) * 90, b[1] + 70 + r() * 50]]); } }
+    }
+  }
+
+  // ------------------------------------------------------------------ MUSEUM: the opening gallery
+  const PLAQUES = {
+    shoes: { title: 'Yellow Shoes', line: 'Saved for a special occasion' },
+    bottle: { title: 'Wine, Twelve Dollars', line: 'Saved for a better evening' },
+    notebook: { title: 'A Notebook', line: 'Containing absolutely nothing' },
+  };
+  function museumLayout(o) {
+    if (o.portrait) return { PW: 1080, PH: 1920, floorY: 1480, ex: 1.32, cornice: 200, panelTop: 560, panelBot: 1440,
+      panels: [[170, 910]], vit: [{ x: 520, item: 'shoes' }], rope: { x0: 300, x1: 740, y: 1560 }, guard: { x: 800, y: 1520 }, sw: { x: 990, y: 1040 }, arch: { cx: 540, r: 370, y: 190 } };
+    return { PW: 1920, PH: 1080, floorY: 930, ex: 1, cornice: 92, panelTop: 148, panelBot: 884,
+      panels: [[24, 360], [408, 744], [792, 1128], [1176, 1512], [1560, 1896]], vit: [{ x: 576, item: 'bottle' }, { x: 960, item: 'shoes' }, { x: 1344, item: 'notebook' }],
+      rope: { x0: 790, x1: 1130, y: 1002 }, guard: { x: 1262, y: 990 }, sw: { x: 1836, y: 560 } };
+  }
+  function exhibitContents(item, o) {
+    if (item === 'shoes') return o.shoes === false ? null : (g, lw) => { g.translate(0, 3); return drawPair(g, { pose: 'display', t: o.t }, lw); };
+    if (item === 'bottle') return (g, lw) => { g.translate(0, -2); g.scale(0.84, 0.84); epPoly(g, [[-30, 0], [30, 0], [30, -6], [-30, -6]], C.white); g.translate(0, -6); return wineBottleDraw(g, {}, lw / 0.84); };
+    if (item === 'notebook') return (g, lw) => notebookDraw(g, { line: 'black', cradleFill: C.white }, lw);
+    return null;
+  }
+  const museumBack = function (g, o, F, P) {
+    const L = museumLayout(o), lw = F.lw, ink = F.ink, ex = L.ex;
+    const wallBot = L.floorY - 28 * ex;
+    // cornice + frieze ticks
+    P.line(0, L.cornice, L.PW, L.cornice); P.line(0, L.cornice + 14, L.PW, L.cornice + 14);
+    g.save(); g.globalAlpha *= 0.6; for (let x = 12; x < L.PW; x += 30) P.line(x, L.cornice + 14, x, L.cornice + 26); g.restore();
+    // marble panels: an inset line and seeded veining
+    L.panels.forEach(([x0, x1], i) => {
+      P.rect(x0, L.panelTop, x1 - x0, L.panelBot - L.panelTop);
+      g.save(); g.globalAlpha *= 0.7; P.rrect(x0 + 20, L.panelTop + 20, x1 - x0 - 40, L.panelBot - L.panelTop - 40, 6); g.restore();
+      g.save(); g.globalAlpha *= 0.3; g.lineWidth = lw * 0.6; veins(g, P, x0 + 26, L.panelTop + 26, x1 - 26, L.panelBot - 26, 300 + i * 17 + (o.seed || 0), 3); g.restore();
+    });
+    if (L.arch) { const a = L.arch; g.beginPath(); g.arc(a.cx, a.y + a.r, a.r, Math.PI, 0); g.stroke(); g.save(); g.globalAlpha *= 0.6; g.beginPath(); g.arc(a.cx, a.y + a.r, a.r - 20, Math.PI, 0); g.stroke(); g.restore(); }
+    // skirting + floor
+    P.line(0, wallBot, L.PW, wallBot); P.line(0, L.floorY, L.PW, L.floorY);
+    g.save(); g.globalAlpha *= 0.55;
+    const vx = L.PW / 2; for (const fx0 of (o.portrait ? [180, 540, 900] : [192, 576, 960, 1344, 1728])) P.line(fx0, L.floorY, vx + (fx0 - vx) * 1.9, L.floorY + (L.PH - L.floorY));
+    g.restore();
+    // ceiling spots: soft cones onto each case
+    const lights = o.lights !== false;
+    const vits = [];
+    for (const v of L.vit) {
+      const topY = L.floorY - (EP01.PLINTH_H) * ex;
+      if (lights) { g.save(); g.fillStyle = hexA(C.white, v.item === 'shoes' ? 0.075 : 0.05); g.beginPath(); g.moveTo(v.x - 22, L.cornice + 28); g.lineTo(v.x + 22, L.cornice + 28); g.lineTo(v.x + 170 * ex, topY); g.lineTo(v.x - 170 * ex, topY); g.closePath(); g.fill(); g.restore(); }
+      P.line(v.x - 18, L.cornice + 26, v.x + 18, L.cornice + 26);
+      vits.push(v);
+    }
+    // switch plate (00:17)
+    { const s = L.sw; g.save(); g.fillStyle = C.white; rr(g, s.x - 13, s.y - 20, 26, 40, 4); g.fill(); g.strokeStyle = C.black; g.lineWidth = lw * 0.6; rr(g, s.x - 4, s.y - (lights ? 12 : -2), 8, 10, 2); g.stroke(); g.restore(); }
+    // the exhibits
+    const vAnch = [];
+    for (const v of vits) {
+      const showing = o.exhibits !== false;
+      g.save(); g.translate(v.x, L.floorY); g.scale(ex, ex);
+      const a = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: F.bg, cushion: v.item === 'shoes', dent: v.item === 'shoes' && o.shoes === false,
+        glass: o.glass == null ? 1 : o.glass, contents: showing ? exhibitContents(v.item, o) : null, plaque: o.plaques === false ? null : (o.plaqueText && o.plaqueText[v.item]) || PLAQUES[v.item] }, lw / ex);
+      g.restore();
+      vAnch.push({ x: v.x, y: L.floorY + a.item.y * ex, item: v.item, top: L.floorY + a.top.y * ex, plaque: { x: v.x, y: L.floorY + a.plaque.y * ex } });
+    }
+    const sv = vAnch.find(v => v.item === 'shoes');
+    return { floorY: L.floorY, anchors: { vitrines: vAnch, shoeSpot: sv ? { x: sv.x, y: sv.y, scale: ex } : null, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0, scale: ex }, guard: { x: L.guard.x, y: L.guard.y, scale: ex },
+      switch: { x: L.sw.x, y: L.sw.y }, panels: L.panels.map(([a, b]) => ({ x: a, y: L.panelTop, w: b - a, h: L.panelBot - L.panelTop })) }, L };
+  };
+  const museumFront = function (g, o, F, P, A) {
+    if (o.rope === false) return;
+    const L = A.L; g.save(); g.translate(L.rope.x0, L.rope.y); g.scale(L.ex, L.ex); velvetRopeDraw(g, { span: (L.rope.x1 - L.rope.x0) / L.ex, rope: o.rope === true || o.rope == null ? 1 : o.rope }, F.lw / L.ex); g.restore();
+  };
+
+  // ------------------------------------------------------------------ MUSEUM WING (02:22): the neoclassical wing in 4 stages
+  const wingBack = function (g, o, F, P) {
+    const stage = Math.max(0, Math.min(3, Math.floor(o.stage == null ? 3 : o.stage))), lw = F.lw, fl = 930, bg = F.bg;
+    const cols = [606, 760, 1160, 1314], colTop = 330, archY = 300, entTop = 196, pedTop = 74, x0 = 520, x1 = 1400;
+    P.line(0, fl, 1920, fl); P.line(0, fl - 28, 1920, fl - 28);
+    g.save(); g.globalAlpha *= 0.5; for (const fx0 of [192, 576, 1344, 1728]) P.line(fx0, fl, 960 + (fx0 - 960) * 1.9, 1080); g.restore();
+    const dashed = (fn) => { g.save(); g.setLineDash([10, 9]); g.globalAlpha *= 0.65; fn(); g.restore(); };
+    // setting out (stage 1-2): dashed construction lines for what is still to come
+    if (stage >= 1 && stage < 3) dashed(() => {
+      if (stage < 3) { P.poly([[x0 - 20, entTop], [960, pedTop], [x1 + 20, entTop]]); P.rect(x0 - 20, entTop, x1 - x0 + 40, archY - entTop); }
+      if (stage < 2) for (const cx of cols) P.line(cx, fl - 30, cx, colTop);
+    });
+    // stylobate
+    if (stage >= 1) { P.rect(x0 - 40, fl - 28, x1 - x0 + 80, 28); P.rect(x0 - 20, fl - 52, x1 - x0 + 40, 24); }
+    const column = (cx, built) => {
+      g.fillStyle = bg;
+      const bw = 44, base = fl - 52;
+      P.poly([[cx - bw, base], [cx + bw, base], [cx + bw, base - 14], [cx + bw - 8, base - 22], [cx - bw + 8, base - 22], [cx - bw, base - 14]], true, bg);
+      if (!built) return;
+      P.poly([[cx - 32, base - 22], [cx + 32, base - 22], [cx + 28, colTop + 22], [cx - 28, colTop + 22]], true, bg);
+      g.save(); g.globalAlpha *= 0.55; for (const d of [-14, 0, 14]) P.line(cx + d, base - 30, cx + d * 0.88, colTop + 30); g.restore();
+      P.poly([[cx - 40, colTop + 22], [cx + 40, colTop + 22], [cx + 46, colTop + 6], [cx + 46, colTop], [cx - 46, colTop], [cx - 46, colTop + 6]], true, bg);
+      for (const s of [-1, 1]) { g.beginPath(); g.arc(cx + s * 38, colTop + 14, 9, 0, TAU); g.stroke(); }
+    };
+    if (stage >= 1) for (const cx of cols) column(cx, stage >= 2);
+    if (stage >= 2) { P.rect(x0 - 20, archY, x1 - x0 + 40, colTop - archY); }
+    if (stage >= 3) {
+      P.rect(x0 - 20, entTop + 20, x1 - x0 + 40, archY - entTop - 20); P.rect(x0 - 34, entTop, x1 - x0 + 68, 20);
+      g.save(); g.globalAlpha *= 0.6; for (let x = x0 - 4; x < x1 + 10; x += 26) P.line(x, entTop + 20, x, entTop + 30); g.restore();
+      P.poly([[x0 - 40, entTop], [960, pedTop], [x1 + 40, entTop]], true, bg); P.poly([[x0 + 10, entTop - 8], [960, pedTop + 26], [x1 - 10, entTop - 8]], true);
+      for (const [ax, ay] of [[x0 - 40, entTop], [960, pedTop], [x1 + 40, entTop]]) P.poly([[ax - 12, ay], [ax, ay - 22], [ax + 12, ay]], true, bg);
+    }
+    // scaffolds, tools (stages 1-2)
+    const scaffold = (sx, w) => { g.save(); g.globalAlpha *= 0.85; P.line(sx, fl, sx, 250); P.line(sx + w, fl, sx + w, 250); for (let y = fl - 120; y > 260; y -= 150) { P.line(sx - 10, y, sx + w + 10, y); P.line(sx, y + 150 > fl ? fl : y + 150, sx + w, y); } g.restore(); };
+    if (stage === 1) scaffold(430, 64);
+    if (stage === 2) { scaffold(430, 64); scaffold(1426, 64); }
+    let drill = null;
+    if (stage === 1 || stage === 2) {
+      const dx = stage === 1 ? 1560 : 1500, dy = fl - 2; drill = { x: dx, y: dy };
+      g.save(); g.translate(dx, dy); g.strokeStyle = C.black; g.lineWidth = lw;
+      epPoly(g, [[-40, -6], [10, -6], [10, -34], [-40, -34]], col('olive')); epPoly(g, [[-30, -6], [-14, -6], [-18, 22 - 22], [-30, 0]], col('black'));
+      epPoly(g, [[10, -26], [26, -26], [26, -14], [10, -14]], col('black')); g.beginPath(); g.moveTo(26, -20); g.lineTo(52, -20); g.stroke(); g.restore();
+      g.save(); g.translate(1700, fl); g.strokeStyle = C.black; g.lineWidth = lw; epPoly(g, [[-26, 0], [26, 0], [32, -52], [-32, -52]], col('olive')); g.beginPath(); g.ellipse(0, -52, 32, 6, 0, 0, TAU); g.fillStyle = col('olive'); g.fill(); g.stroke(); g.restore();
+    }
+    // the exhibit at the centre, untouched by all of it
+    const lw2 = lw;
+    g.save(); g.translate(960, fl); const a = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, cushion: true, glass: o.glass == null ? 1 : o.glass, contents: exhibitContents('shoes', o), plaque: o.plaques === false ? null : PLAQUES.shoes }, lw2); g.restore();
+    return { floorY: fl, anchors: { shoeSpot: { x: 960, y: fl + a.item.y }, drill, workers: stage === 1 || stage === 2 ? [{ x: 470, y: fl }, { x: 1440, y: fl }] : [], guard: { x: 1240, y: fl + 40 }, rope: { x: 790, y: 1002, w: 340 }, stage,
+      pediment: { x: 960, y: pedTop }, columns: cols.map(cx => ({ x: cx, y: fl - 52 })) } };
+  };
+  const wingFront = function (g, o, F) { const st = Math.floor(o.stage == null ? 3 : o.stage); if (st >= 3 && o.rope !== false) { g.save(); g.translate(790, 1002); velvetRopeDraw(g, { span: 340 }, F.lw); g.restore(); } };
+
+  // ------------------------------------------------------------------ MUSEUM HALL (06:19 / 06:47): enormous, mostly empty
+  const HALL = { f: 900, cx: 960, hz: 520, camH: 300, half: 1600, spring: 1800, zFar: 12000, bays: [2000, 3600, 5200, 6800, 8400, 10000] };
+  const hp = (X, Y, Z) => [HALL.cx + X * HALL.f / Z, HALL.hz - (Y - HALL.camH) * HALL.f / Z];
+  const HALL_EX = [
+    { name: 'notebook', X: -1040, Z: 1750, plaque: { title: 'A Notebook', line: 'For ideas, once things calm down' } },
+    { name: 'ticket', X: 1040, Z: 2500, plaque: { title: 'A Trip', line: 'Dates to be confirmed' } },
+    { name: 'conversation', X: -980, Z: 3500, plaque: { title: 'The Conversation', line: 'Two chairs, for a less busy week' } },
+    { name: 'hobby', X: 1000, Z: 4700, plaque: { title: 'A Hobby', line: 'Supplies, still sealed' } },
+    { name: 'empty', X: -1060, Z: 6200, plaque: { title: 'Someday', line: 'Details to follow' } },
+    { name: 'empty', X: 1060, Z: 7600, plaque: { title: 'Later', line: 'When there is time' } },
+    { name: 'empty', X: -1060, Z: 9000, plaque: { title: 'Next Year', line: 'Probably' } },
+  ];
+  const hallBack = function (g, o, F, P) {
+    const lw = F.lw, bg = F.bg, z0 = 380, zF = HALL.zFar, hf = HALL.half, sp = HALL.spring;
+    const L = (a, b) => P.line(a[0], a[1], b[0], b[1]);
+    const thin = (a, fn) => { g.save(); g.globalAlpha *= a; fn(); g.restore(); };
+    // floor joints, springing lines, crown
+    for (const s of [-1, 1]) { L(hp(s * hf, 0, z0), hp(s * hf, 0, zF)); L(hp(s * hf, sp, z0 * 1.6), hp(s * hf, sp, zF)); }
+    thin(0.45, () => { for (const X of [-900, -300, 300, 900]) L(hp(X, 0, z0), hp(X, 0, zF)); L(hp(0, sp + hf, 1800), hp(0, sp + hf, zF)); });
+    // the vault: transverse arches over each bay, pilasters under them
+    for (const Z of HALL.bays) {
+      for (const s of [-1, 1]) { const a = hp(s * hf, 0, Z), b = hp(s * hf, sp, Z); L(a, b); thin(0.55, () => { const c = hp(s * (hf - 60), 0, Z), d = hp(s * (hf - 60), sp, Z); L(c, d); }); }
+      g.beginPath(); for (let i = 0; i <= 48; i++) { const t = Math.PI * i / 48, p = hp(Math.cos(t) * hf, sp + Math.sin(t) * hf, Z); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
+      thin(0.4, () => { L(hp(-hf, 0, Z), hp(hf, 0, Z)); });
+    }
+    // the far wall and its doorway
+    { const fl = hp(-hf, 0, zF), fr = hp(hf, 0, zF), sl = hp(-hf, sp, zF);
+      g.fillStyle = bg; g.beginPath(); g.moveTo(fl[0], fl[1]); g.lineTo(sl[0], sl[1]); for (let i = 0; i <= 32; i++) { const t = Math.PI - Math.PI * i / 32, p = hp(Math.cos(t) * hf, sp + Math.sin(t) * hf, zF); g.lineTo(p[0], p[1]); } g.lineTo(fr[0], fr[1]); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); const d0 = hp(-520, 0, zF); g.moveTo(d0[0], d0[1]); const d1 = hp(-520, 1300, zF); g.lineTo(d1[0], d1[1]); for (let i = 0; i <= 24; i++) { const t = Math.PI - Math.PI * i / 24, p = hp(Math.cos(t) * 520, 1300 + Math.sin(t) * 520, zF); g.lineTo(p[0], p[1]); } const d2 = hp(520, 0, zF); g.lineTo(d2[0], d2[1]); g.stroke(); }
+    // exhibits along the walls: scaled by depth; most cases hold nothing
+    const sAt = Z => HALL.f / Z;
+    const ex = [];
+    const show = o.exhibits !== false;
+    for (const E of (o.items || HALL_EX)) {
+      const p = hp(E.X, 0, E.Z), k = sAt(E.Z);
+      thin(0.06, () => { g.fillStyle = C.white; g.beginPath(); g.ellipse(p[0], p[1], 210 * k, 26 * k, 0, 0, TAU); g.fill(); });
+      g.save(); g.translate(p[0], p[1]); g.scale(k, k);
+      let contents = null;
+      if (show) {
+        if (E.name === 'notebook') contents = (g2, l2) => notebookDraw(g2, { line: 'black', cradleFill: C.white }, l2);
+        if (E.name === 'ticket') contents = (g2, l2) => { g2.translate(0, -44); g2.rotate(-0.08); mockTicketDraw(g2, {}, l2); };
+        if (E.name === 'hobby') contents = (g2, l2) => hobbyDraw(g2, {}, l2);
+      }
+      let a;
+      if (E.name === 'conversation') {
+        g.strokeStyle = C.black; a = show ? emptySeatsDraw(g, {}, lw / k) : { label: { x: 0, y: -226 } };
+        g.save(); g.translate(0, a.label.y - 40); if (o.plaques !== false) plaqueDraw(g, Object.assign({ size: PLAQUE_SET }, E.plaque), lw / k); g.restore();
+        a = { item: { x: 0, y: -100 }, plaque: { x: 0, y: a.label.y - 40 } };
+      } else {
+        a = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, glass: E.name === 'empty' ? 0 : 1, contents, plaque: o.plaques === false ? null : E.plaque }, lw / k);
+      }
+      g.restore();
+      ex.push({ name: E.name, x: p[0], y: p[1], scale: k, item: { x: p[0] + a.item.x * k, y: p[1] + a.item.y * k }, plaque: { x: p[0] + a.plaque.x * k, y: p[1] + a.plaque.y * k } });
+    }
+    // the shoes, far away at the end of the hall: the one spot of yellow
+    const sp0 = hp(0, 0, 11300), ks = sAt(11300);
+    g.save(); g.translate(sp0[0], sp0[1]); g.scale(ks, ks);
+    const sa = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, cushion: true, contents: o.shoes === false ? null : exhibitContents('shoes', o), plaque: null }, lw / ks);
+    g.restore();
+    const gz = 3000, gp = hp(260, 0, gz);   // mid-aisle, alone on the floor: about 95 px tall at 1080p
+    return { floorY: hp(0, 0, z0)[1], anchors: { exhibits: ex, shoes: { x: sp0[0], y: sp0[1] + sa.item.y * ks, scale: ks }, guard: { x: gp[0], y: gp[1], scale: sAt(gz) },
+      vp: { x: HALL.cx, y: HALL.hz }, floorAt: [hp(0, 0, 900), hp(0, 0, 2000), hp(0, 0, 4000)].map(p => ({ x: p[0], y: p[1] })) } };
+  };
+
+  // ------------------------------------------------------------------ WARDROBE (00:18 and 07:05, the locked master)
+  function wardrobeLayout(o) {
+    if (o.portrait) return { PW: 1080, PH: 1920, floorY: 1480, ward: { x0: -150, x1: 300, top: 330 }, doorR: { free: 392 }, doorL: null,
+      dresser: { x0: 400, x1: 680, top: 1190 }, window: { x0: 560, x1: 940, y0: 330, y1: 760 }, sw: { x: 760, y: 1060 }, mark: { x: 830, y: 1480 },
+      bench: { x0: 740, x1: 1000, seat: 1290, stool: true }, battered: { x: 880, y: 1480 }, rope: { x0: 360, x1: 720, y: 1560 }, cards: { y: 980 }, keys: { x: 640, y: 1190 } };
+    return { PW: 1920, PH: 1080, floorY: 930, ward: { x0: 170, x1: 690, top: 150 }, doorL: { free: 62 }, doorR: { free: 800 },
+      dresser: { x0: 820, x1: 1100, top: EP01.DRESSER_TOP }, window: { x0: 1340, x1: 1660, y0: 170, y1: 520 }, sw: { x: 1836, y: 560 }, mark: { x: 1205, y: 930 },
+      bench: { x0: 1310, x1: 1690, seat: 780 }, battered: { x: 1520, y: 930 }, rope: { x0: 800, x1: 1120, y: 990 }, cards: { y: 500 }, keys: { x: 1062, y: EP01.DRESSER_TOP } };
+  }
+  function garment(g, P, x, y, len, kind, r) {
+    // hanger + a line-art garment: shirt, jacket, sweater, trousers
+    g.beginPath(); g.arc(x, y - 6, 6, Math.PI * 1.1, Math.PI * 2.05); g.stroke();
+    P.poly([[x - 34, y + 14], [x, y], [x + 34, y + 14]]);
+    const w = kind === 'jacket' ? 46 : kind === 'trousers' ? 30 : 40, sl = kind === 'trousers' ? 0 : len * 0.55;
+    if (kind === 'trousers') { P.poly([[x - w, y + 14], [x + w, y + 14], [x + w + 4, y + len], [x + 4, y + len], [x, y + 60], [x - 4, y + len], [x - w - 4, y + len]], true); return; }
+    P.poly([[x - 14, y + 8], [x - w, y + 18], [x - w - 10, y + 18 + sl], [x - w + 4, y + 22 + sl], [x - w + 6, y + 50], [x - w + 4, y + len], [x + w - 4, y + len], [x + w - 6, y + 50], [x + w - 4, y + 22 + sl], [x + w + 10, y + 18 + sl], [x + w, y + 18], [x + 14, y + 8]], true);
+    if (kind === 'shirt' || kind === 'jacket') P.line(x, y + 12, x, y + len);
+    if (kind === 'jacket') { P.line(x - 14, y + 8, x - 4, y + 60); P.line(x + 14, y + 8, x + 4, y + 60); }
+    if (kind === 'sweater') { g.save(); g.globalAlpha *= 0.6; P.line(x - w + 4, y + len - 14, x + w - 4, y + len - 14); g.restore(); }
+    void r;
+  }
+  const wardrobeBack = function (g, o, F, P) {
+    const L = wardrobeLayout(o), lw = F.lw, bg = F.bg, fl = L.floorY, W0 = L.ward;
+    const r = rng(733 + (o.seed || 0));
+    // room: skirting, floor
+    P.line(0, fl - 18, L.PW, fl - 18); P.line(0, fl, L.PW, fl);
+    // window: double frame, sash bars, one flat unremarkable cloud
+    { const w = L.window; P.rect(w.x0, w.y0, w.x1 - w.x0, w.y1 - w.y0); P.rect(w.x0 + 14, w.y0 + 14, w.x1 - w.x0 - 28, w.y1 - w.y0 - 28); P.line((w.x0 + w.x1) / 2, w.y0 + 14, (w.x0 + w.x1) / 2, w.y1 - 14); P.line(w.x0 + 14, (w.y0 + w.y1) / 2 + 20, w.x1 - 14, (w.y0 + w.y1) / 2 + 20); P.line(w.x0 - 16, w.y1 + 12, w.x1 + 16, w.y1 + 12);
+      g.save(); g.beginPath(); g.rect(w.x0 + 16, w.y0 + 16, w.x1 - w.x0 - 32, w.y1 - w.y0 - 32); g.clip(); blob(g, [[w.x0 + 110, w.y0 + 120, 34], [w.x0 + 150, w.y0 + 104, 42], [w.x0 + 196, w.y0 + 118, 32], [w.x0 + 140, w.y0 + 132, 30]], F.ink, lw, bg); g.restore(); }
+    // switch (00:17: the click)
+    { const s = L.sw; P.rrect(s.x - 13, s.y - 20, 26, 40, 4); P.rrect(s.x - 4, s.y - (o.lights === false ? -2 : 12), 8, 10, 2); }
+    // the wardrobe: carcass, rail, hat shelf, garments, plinth; doors swung open toward camera
+    const x0 = W0.x0, x1 = W0.x1, top = W0.top, base = fl - 30;
+    g.fillStyle = bg; P.rect(x0, top, x1 - x0, fl - top, bg);
+    P.rect(x0 + 16, top + 16, x1 - x0 - 32, base - top - 16);
+    P.line(x0, base, x1, base);
+    P.line(x0 + 16, top + 76, x1 - 16, top + 76);
+    g.save(); g.globalAlpha *= 0.85; for (let i = 0; i < 3; i++) { const sx = x0 + 40 + i * 70; if (sx + 60 > x1 - 20) break; P.rrect(sx, top + 76 - 22 - (i % 2) * 6, 60, 22 + (i % 2) * 6, 5); } g.restore();
+    const railY = top + 110; P.line(x0 + 16, railY, x1 - 16, railY);
+    const kinds = ['jacket', 'shirt', 'sweater', 'shirt', 'trousers', 'jacket', 'shirt'];
+    const gw = 74, n = Math.max(2, Math.floor((x1 - x0 - 60) / gw));
+    for (let i = 0; i < n; i++) { const gx = x0 + 52 + i * ((x1 - x0 - 104) / Math.max(1, n - 1)); if (gx < 0) continue; garment(g, P, gx, railY + 8, 300 + r() * 170, kinds[i % kinds.length], r); }
+    // doors, open, inner faces: an inset panel; a mirror on the right door
+    const door = (hx, fx, mirror) => {
+      const q = [[hx, top], [fx, top - 34], [fx, fl + 6], [hx, base + 4]];
+      P.poly(q, true, bg);
+      const ins = (u, v) => [hx + (fx - hx) * u, top + (base - top) * v + (-34 * (1 - v) + 6 * v) * u * (1 - 0) - 0];
+      const i0 = ins(0.18, 0.05), i1 = ins(0.82, 0.05), i2 = ins(0.82, 0.95), i3 = ins(0.18, 0.95);
+      g.save(); g.globalAlpha *= 0.75; P.poly([i0, i1, i2, i3], true); if (mirror) { g.globalAlpha *= 0.6; P.line(i0[0] + (i1[0] - i0[0]) * 0.2, i0[1] + 60, i0[0] + (i1[0] - i0[0]) * 0.7, i0[1] + 10); P.line(i0[0] + (i1[0] - i0[0]) * 0.25, i0[1] + 110, i0[0] + (i1[0] - i0[0]) * 0.8, i0[1] + 50); } g.restore();
+    };
+    if (L.doorL) door(x0, L.doorL.free, false);
+    if (L.doorR) door(x1, L.doorR.free, true);
+    // dresser (the shoes' plinth in this world)
+    { const d = L.dresser; const dt = d.top, db = fl - 20;
+      P.rect(d.x0 - 12, dt, d.x1 - d.x0 + 24, 14, bg); P.rect(d.x0, dt + 14, d.x1 - d.x0, db - dt - 14, bg);
+      const hh = (db - dt - 14) / 3; for (let i = 1; i < 3; i++) P.line(d.x0, dt + 14 + hh * i, d.x1, dt + 14 + hh * i);
+      for (let i = 0; i < 3; i++) for (const u of [0.3, 0.7]) P.circle(d.x0 + (d.x1 - d.x0) * u, dt + 14 + hh * (i + 0.5), 5);
+      P.line(d.x0 + 14, db, d.x0 + 14, fl); P.line(d.x1 - 14, db, d.x1 - 14, fl); }
+    // present-day dressing on the dresser: a key dish and a coiled charger cable (same in 00:18 and 07:05)
+    { const k = L.keys; g.save(); g.translate(k.x, k.y); P.poly([[-20, 0], [20, 0], [26, -10], [-26, -10]], true); P.circle(-6, -16, 6); P.circle(4, -18, 4); P.line(-2, -15, 8, -12); g.restore(); }
+    // bench (or stool in 9:16)
+    { const b = L.bench; P.rect(b.x0, b.seat, b.x1 - b.x0, 22, bg); for (const lx of [b.x0 + 24, b.x1 - 24]) P.line(lx, b.seat + 22, lx + (lx < (b.x0 + b.x1) / 2 ? -8 : 8), fl); if (!b.stool) for (const lx of [b.x0 + 60, b.x1 - 60]) P.line(lx, b.seat + 22, lx, fl - 12); P.line(b.x0 + 20, fl - 60, b.x1 - 20, fl - 60); }
+    // props: the box on the dresser (open at 00:18, closed at 07:05), the battered pair under the bench
+    const boxAt = { x: (L.dresser.x0 + L.dresser.x1) / 2 + (EP01.BOX_AT.x - 960), y: L.dresser.top };
+    const boxState = o.box == null ? 'open' : o.box;
+    let boxA = null;
+    if (boxState) { g.save(); g.translate(boxAt.x, boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; boxA = drawShoeBox(g, { lid: boxState === 'open' ? 1 : boxState === 'closed' ? 0 : boxState, contents: o.contents == null ? 'shoes' : o.contents, part: 'back', t: o.t }, lw); g.restore(); }
+    if (o.battered !== false) { g.save(); g.translate(L.battered.x, L.battered.y); drawPair(g, { pose: 'kicked', battered: true }, lw); g.restore(); }
+    const shoeSpot = { x: boxAt.x + BOX_IN.x, y: boxAt.y + BOX_IN.y };
+    return { floorY: fl, L, boxAt, boxState, anchors: {
+      mark: { x: L.mark.x, y: L.mark.y }, seat: { x: (L.bench.x0 + L.bench.x1) / 2, y: L.bench.seat, w: L.bench.x1 - L.bench.x0, h: fl - L.bench.seat },
+      box: { x: boxAt.x, y: boxAt.y, lidFront: boxA ? { x: boxAt.x + boxA.lidFront.x, y: boxAt.y + boxA.lidFront.y } : null, gripL: boxA ? { x: boxAt.x + boxA.gripL.x, y: boxAt.y + boxA.gripL.y } : null, gripR: boxA ? { x: boxAt.x + boxA.gripR.x, y: boxAt.y + boxA.gripR.y } : null },
+      shoeSpot, battered: { x: L.battered.x, y: L.battered.y }, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0 }, cards: { x: -140, y: L.cards.y, w: L.PW + 280 },
+      switch: { x: L.sw.x, y: L.sw.y }, dresser: { x: L.dresser.x0, y: L.dresser.top, w: L.dresser.x1 - L.dresser.x0, h: fl - L.dresser.top },
+      wardrobe: { x: x0, y: top, w: x1 - x0, h: fl - top }, rail: { x: x0 + 16, y: railY, w: x1 - x0 - 32 }, window: { x: L.window.x0, y: L.window.y0, w: L.window.x1 - L.window.x0, h: L.window.y1 - L.window.y0 } } };
+  };
+  const wardrobeFront = function (g, o, F, P, A) {
+    if (A.boxState) { g.save(); g.translate(A.boxAt.x, A.boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; drawShoeBox(g, { lid: A.boxState === 'open' ? 1 : A.boxState === 'closed' ? 0 : A.boxState, part: 'front' }, F.lw); g.restore(); }
+    if (o.rope) { const L = A.L; g.save(); g.translate(L.rope.x0, L.rope.y); velvetRopeDraw(g, { span: L.rope.x1 - L.rope.x0, rope: o.rope === true ? 1 : o.rope }, F.lw); g.restore(); }
+  };
+
+  // ------------------------------------------------------------------ THE FOLD (00:18): panels turn on their centre hinges
+  // drawA / drawB: (g) => {} draw the whole frame (output px, w × h) for the face (museum) and the back (wardrobe).
+  // u 0..1 (step it at 12 fps: S12(t) / duration). Panels turn outside-in, so the centre (the shoes) turns last.
+  const EP_BUF = [];
+  function epBuf(i, w, h) {
+    let c = EP_BUF[i];
+    if (!c || c.width !== w || c.height !== h) { c = (typeof OffscreenCanvas !== 'undefined') ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h }); c._g = c.getContext('2d'); EP_BUF[i] = c; }
+    c._g.setTransform(1, 0, 0, 1, 0, 0); c._g.clearRect(0, 0, w, h); return c;
+  }
+  function foldPanels(g, drawA, drawB, u, o) {
+    o = o || {};
+    const x = o.x || 0, y = o.y || 0, w = Math.round(o.w || W), h = Math.round(o.h || H), n = o.n || 5, strips = o.strips || 18;
+    const f = o.persp || w * 1.25, stag = o.stagger == null ? 0.45 : o.stagger, gap = col(o.gap, 'black'), edge = col(o.edge, 'white');
+    const A = epBuf(0, w, h), B = epBuf(1, w, h);
+    drawA(A._g); drawB(B._g);
+    const pw = w / n, mid = (n - 1) / 2, maxR = Math.ceil(mid), out = [];
+    g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip();
+    g.fillStyle = gap; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) {
+      const rank = maxR - Math.round(Math.abs(i - mid) - (n % 2 ? 0 : 0.5));   // outside first
+      const start = maxR ? (rank / maxR) * stag : 0, p = Math.max(0, Math.min(1, (u - start) / (1 - stag)));
+      const th = Math.PI * (0.5 - 0.5 * Math.cos(Math.PI * p)), c = Math.cos(th), s = Math.sin(th), face = c >= 0 ? A : B, ac = Math.abs(c);
+      const xc = (i + 0.5) * pw, sgn = i < mid ? 1 : -1;
+      out.push({ x: i * pw, w: pw, p, theta: th });
+      if (ac < 0.02) { g.fillStyle = edge; g.fillRect(xc - 2, h * 0.02, 4, h * 0.96); continue; }
+      for (let j = 0; j < strips; j++) {
+        const sx0 = i * pw + j * pw / strips, sx1 = sx0 + pw / strips, dm = (sx0 + sx1) / 2 - xc;
+        const z0 = -(sx0 - xc) * s * sgn * (c >= 0 ? 1 : -1), z1 = -(sx1 - xc) * s * sgn * (c >= 0 ? 1 : -1), zm = -dm * s * sgn * (c >= 0 ? 1 : -1);
+        const k0 = f / (f + z0), k1 = f / (f + z1), km = f / (f + zm);
+        const dx0 = xc + (sx0 - xc) * ac * k0, dx1 = xc + (sx1 - xc) * ac * k1;
+        const dh = h * km, dy = h / 2 - dh / 2;
+        g.drawImage(face, sx0, 0, sx1 - sx0, h, Math.min(dx0, dx1), dy, Math.abs(dx1 - dx0) + 0.6, dh);
+      }
+      if (th > 0.01 && th < Math.PI - 0.01) { // turning: shade it and line its edges
+        const e0 = xc - pw / 2 * ac * (f / (f + pw / 2 * s * sgn * (c >= 0 ? 1 : -1))), e1 = xc + pw / 2 * ac * (f / (f - pw / 2 * s * sgn * (c >= 0 ? 1 : -1)));
+        g.save(); g.globalAlpha = 0.28 * s; g.fillStyle = C.black; g.fillRect(Math.min(e0, e1), 0, Math.abs(e1 - e0), h); g.restore();
+        g.save(); g.strokeStyle = edge; g.lineWidth = Math.max(1.5, w / 960); for (const e of [e0, e1]) { g.beginPath(); g.moveTo(e, 0); g.lineTo(e, h); g.stroke(); } g.restore();
+      }
+    }
+    g.restore();
+    return { panels: out };
+  }
+
+  // ------------------------------------------------------------------ CALENDAR → FLOOR PLAN (06:04), in a box (output px)
+  // Stage 0 is Look's month grid (BDR.calendar: line paper, forest ink, single-letter weekdays Lato Black, dates Lato
+  // Bold, textless chore blocks); 1 blocks, dates and weekdays drain away and the wall lines thicken; 2 the other lines
+  // go, rooms merge, doors open; 3 the plan (cases, the pedestal with the one spot of shoe yellow, the rope, the way in).
+  // k = type scale (1 = Look's 1080p sizes; default from the box). first = weekday of day 1 (0 = Monday), days.
+  function floorPlan(g, x, y, w, h, o) {
+    o = o || {}; const st = Math.max(0, Math.min(3, Math.floor(o.stage || 0))), ink = col(o.ink, 'bottle'), paper = col(o.paper, 'white');
+    const k = o.k || Math.min(w / 1000, h / 760), first = o.first == null ? 2 : o.first, days = o.days || 30, cols = 7, rows = Math.ceil((first + days) / 7);
+    const headH = 74 * k, dayH = 40 * k, gx0 = x, gy0 = y + headH + dayH, cw = w / cols, ch = (h - headH - dayH) / rows;
+    const gx = i => gx0 + i * cw, gy = j => gy0 + j * ch, thin = 1.5 * k, wall = (st === 0 ? 1.5 : st === 1 ? 4 : 6) * k, r = rng(907 + (o.seed || 0));
+    g.save();
+    g.fillStyle = paper; rr(g, x, y, w, h, 10 * k); g.fill(); g.strokeStyle = ink; g.lineWidth = 2.5 * k; rr(g, x, y, w, h, 10 * k); g.stroke();
+    if (st < 2) { g.fillStyle = ink; for (let i = 0; i < 2; i++) { const rx = x + w * (0.3 + i * 0.4); rr(g, rx - 6 * k, y - 14 * k, 12 * k, 30 * k, 6 * k); g.fill(); } }
+    const cell = dd => { const i = first + dd - 1; return { cx: gx(i % 7), cy: gy(Math.floor(i / 7)) }; };
+    if (st === 0) {
+      const bc = (o.blockColours || ['tomato', 'sky', 'tangerine']).map(c2 => col(c2));
+      for (let dd = 1; dd <= days; dd++) { if (r() < 0.32) continue; const c = cell(dd), bh = (0.3 + r() * 0.28) * ch; g.fillStyle = bc[Math.floor(r() * bc.length)]; rr(g, c.cx + 8 * k, c.cy + ch - bh - 8 * k, cw - 16 * k, bh, 6 * k); g.fill(); }
+      g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.font = `900 ${24 * k}px ${EP_STACK.sans}`; if ('letterSpacing' in g) g.letterSpacing = (2.4 * k) + 'px';
+      'MTWTFSS'.split('').forEach((c2, i) => g.fillText(c2, x + cw * (i + 0.5), y + headH + 28 * k));
+      g.font = `700 ${24 * k}px ${EP_STACK.sans}`; if ('letterSpacing' in g) g.letterSpacing = '0px'; g.textAlign = 'left';
+      for (let dd = 1; dd <= days; dd++) { const c = cell(dd); g.fillText(String(dd), c.cx + 14 * k, c.cy + 32 * k); }
+    }
+    // the walls the plan keeps (grid line indices), its doors
+    const wallV = i => i === 0 || i === cols || i === 2 || i === 5;
+    const wallH = (i, j) => j === 0 || j === rows || (j === 3 && i < 2) || (j === 2 && i >= 5);
+    const doorV = (i, j) => (i === 2 && j === 2) || (i === 5 && (j === 1 || j === 3));
+    const doorH = (i, j) => (j === rows && i === 3) || (j === 3 && i === 0) || (j === 2 && i === 6);
+    g.lineCap = 'round'; g.strokeStyle = ink;
+    const segLine = (x1, y1, x2, y2, isWall, isDoor, vert) => {
+      if (st >= 2 && !isWall) return;
+      g.lineWidth = isWall ? wall : thin; g.globalAlpha = isWall && st >= 1 ? 1 : 0.5;
+      if (st >= 2 && isDoor) {
+        const m = vert ? (y1 + y2) / 2 : (x1 + x2) / 2, d = (vert ? ch : cw) * 0.24;
+        g.beginPath(); if (vert) { g.moveTo(x1, y1); g.lineTo(x1, m - d); g.moveTo(x1, m + d); g.lineTo(x1, y2); } else { g.moveTo(x1, y1); g.lineTo(m - d, y1); g.moveTo(m + d, y1); g.lineTo(x2, y1); } g.stroke();
+        g.lineWidth = thin; g.globalAlpha = 0.8; g.beginPath(); if (vert) { g.moveTo(x1, m - d); g.lineTo(x1 + 2 * d, m - d); g.arc(x1, m - d, 2 * d, 0, Math.PI / 2); } else { g.moveTo(m - d, y1); g.lineTo(m - d, y1 - 2 * d); g.arc(m - d, y1, 2 * d, -Math.PI / 2, 0); } g.stroke();
+        return;
+      }
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    };
+    for (let i = 0; i <= cols; i++) for (let j = 0; j < rows; j++) { if ((i === 0 || i === cols) && st === 0) continue; segLine(gx(i), gy(j), gx(i), gy(j + 1), st >= 1 && wallV(i), doorV(i, j), true); }
+    for (let j = 0; j <= rows; j++) for (let i = 0; i < cols; i++) { if (j === rows && st === 0) continue; segLine(gx(i), gy(j), gx(i + 1), gy(j), st >= 1 && wallH(i, j), doorH(i, j), false); }
+    g.globalAlpha = 1;
+    if (st === 3) {
+      const u = Math.min(cw, ch), P2 = (i, j) => [gx(i), gy(j)], sq = (i, j) => { const [px, py] = P2(i, j); g.lineWidth = thin * 1.3; g.strokeRect(px - u * 0.15, py - u * 0.15, u * 0.3, u * 0.3); };
+      const [cx, cy] = P2(3.5, 2.4); g.lineWidth = thin * 1.3; g.beginPath(); g.arc(cx, cy, u * 0.3, 0, TAU); g.stroke();
+      g.fillStyle = C.shoe; g.strokeStyle = C.black; for (const s2 of [-1, 1]) { g.beginPath(); g.ellipse(cx + s2 * u * 0.08, cy, u * 0.06, u * 0.15, 0, 0, TAU); g.fill(); g.lineWidth = thin * 0.8; g.stroke(); }
+      g.strokeStyle = ink;
+      g.save(); g.strokeStyle = col('tomato'); g.lineWidth = thin * 2; g.setLineDash([u * 0.08, u * 0.06]); g.beginPath(); g.moveTo(gx(3), gy(3.2)); g.lineTo(gx(4), gy(3.2)); g.stroke(); g.restore();
+      for (const [i, j] of [[2.45, 0.5], [4.55, 0.5], [2.45, 1.6], [4.55, 1.6], [2.45, 4.25], [4.55, 4.25], [0.5, 0.6], [1.5, 1.6], [0.5, 2.4], [1.4, 4.25], [5.7, 3.6], [6.4, 4.4]]) sq(i, j);
+      for (const s2 of [-1, 1]) { const [px, py] = P2(6 + s2 * 0.3, 1); g.strokeRect(px - u * 0.12, py - u * 0.12, u * 0.24, u * 0.24); }
+      const [ex0, ey0] = P2(3.5, rows); g.fillStyle = ink; g.beginPath(); g.moveTo(ex0, ey0 - ch * 0.08); g.lineTo(ex0 - u * 0.12, ey0 - ch * 0.3); g.lineTo(ex0 + u * 0.12, ey0 - ch * 0.3); g.closePath(); g.fill();
+    }
+    if ('letterSpacing' in g) g.letterSpacing = '0px';
+    g.restore();
+    return { shoes: { x: gx(3.5), y: gy(2.4) }, entrance: { x: gx(3.5), y: gy(rows) }, cell: { w: cw, h: ch }, grid: { x: gx0, y: gy0, w, h: rows * ch } };
+  }
+
+  // places: registered with the others (POPW.museum(g, opts) etc.); portrait:true re-stages museum and wardrobe for 9:16
+  Object.assign(DEFAULTS, {
+    museum: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumWing: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumHall: { bg: 'bottle', ink: 'white', accent: 'tomato' },
+    wardrobe: { bg: 'sky', ink: 'white', accent: 'cream' }, bedroomToday: { bg: 'sky', ink: 'white', accent: 'cream' },
+  });
+  const wardrobePlace = makePlace('wardrobe', { back: wardrobeBack, front: wardrobeFront, portrait: true });
+  Object.assign(places, {
+    museum: makePlace('museum', { back: museumBack, front: museumFront, portrait: true }),
+    museumWing: makePlace('museumWing', { back: wingBack, front: wingFront }),
+    museumHall: makePlace('museumHall', { back: hallBack }),
+    wardrobe: wardrobePlace,
+    // the 06:47 match cut: the wardrobe set framed close on SHOE_SPOT (same zoom as the museum hold), box open
+    bedroomToday: function (g, opts) {
+      const o = Object.assign({ box: 'open' }, opts || {}), z = o.zoom || EP01.MATCH_ZOOM, k = o.scale || 1, fr = frameOn(EP01.SHOE_SPOT.x, EP01.SHOE_SPOT.y, z);
+      const res = wardrobePlace(g, Object.assign({}, o, { x: (o.x || 0) + fr.x * k, y: (o.y || 0) + fr.y * k, scale: fr.scale * k, lw: o.lw != null ? o.lw : Math.max(1.15, 2.75 * k) * 1.25 }));
+      res.name = 'bedroomToday'; return res;
+    },
+  });
+
   const POPW = Object.assign({
     C, col, rng, F12, S12, FONT, loadFonts, bg, DEFAULTS, setPalette, PALETTES,
     PLACES: Object.keys(places),
@@ -1742,6 +2749,7 @@
     PROPS: Object.keys(PROPS).concat(['bubble']),
   }, places, PROPS);
   POPW.SCRIPT_FONT = `200px "${FONT.script}"`;
+  Object.assign(POPW, { sign, loadEp01Fonts, foldPanels, floorPlan, standIn, frameOn, EP01 });   // Brain Dose Ep01
   Object.defineProperty(POPW, 'palette', { get: () => paletteName, enumerable: true });
   // fonts start loading as soon as the kit loads; POPW.ready resolves true (or false if they could not load)
   POPW.ready = (typeof document !== 'undefined' && typeof FontFace !== 'undefined')
