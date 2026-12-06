@@ -110,8 +110,9 @@
        the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
        place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
        push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below;
-       §19 the v2 fix round: Sam's look_up_v2, fixes to phone_v2 4, wedged_v2 9-13, think_v2 6-20, shoe_on_v3 5; the
-       guard's polish_v2, polish_rub_v2, finger_rule_v2, hat_fix_v3, look_vacancy_v2; head.flip). New exprs: longing guilty polite hopeful calm serene
+       §19 the v2 fix round: Sam's look_up_v2, stroll_v2, toe_catch_v2, fixes to phone_v2 4, wedged_v2 9-13, think_v2
+       6-20, shoe_on_v3 5; the guard's polish_v2, polish_rub_v2, finger_rule_v2, hat_fix_v3, look_vacancy_v2; head.flip).
+       New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -589,6 +590,25 @@
                    cushion ('deadpan'), 1 it sinks in ('wistful'), 2 the proud chest goes out of him (lean 3, shoulders
                    down .1, the head a touch forward), 3 held: a lonely caretaker, still, dry-eyed. Its last drawing (3) is
                    reached 16 frames in; for a hold that must not move, pass drawing: 3 and no t (opts.t drives the blink).
+   7 P6, the street (act 5 F1, Look B; NEW poses, nothing old changes). Sam only (the sole points are his), facing +1.
+     stroll_v2     an easy Tuesday walk in the new shoes, in place: 12 drawings on 2s (fr 1 each: 24 frames, loop), 6 a step
+                   (a step every 12 frames). stride .11 leg: POPP.stride('sam', 'stroll_v2', EP.S) = 32.53 place px a
+                   drawing (the old stroll: .2, 8 drawings, a step every 8 frames). 0 leg F's heel strike (toe up), 1 down,
+                   2-4 flat (3 passing, 4 up), 5 the heel peels up, 6 on the toe (leg B's heel strike), 7 off the toe, 8-11
+                   the swing (9 passing: the toe .07 leg up); leg B is leg F six drawings on. With the ground moving one
+                   stride a drawing every planted foot stays planted: heel strike, flat and heel-up drawings pivot on the
+                   hero sole's heel corner and toe (the old walk's back toe sank below the ground line). The hands swing a
+                   drawing behind the legs, the near hand (aB) with leg F. info.toeF = the toe tip of leg F (the far leg,
+                   his left: the scuffed shoe) on every drawing; follow, scuff and shoes do not move it.
+     toe_catch_v2  the first scuff: 25 drawings on 2s (50 frames, loop false) at the same stride, from stroll_v2's drawing 0
+                   back into it. 0-9 = stroll_v2 0-9. 10 THE CATCH: leg F swings through low and its toe stubs the lip
+                   (put World's lip under drawing 10's info.toeF: it is 8 px up at scale 1, inside the 9-place-px raised
+                   edge). 11 the hitch: the toe held at the lip (exactly one stride back: it travels with the pavement),
+                   the heel kicked up, the knee going on, the hips pitched forward, the hands flicked open ('o'). 12 free,
+                   the foot up over the lip. 13 it lands a drawing late (a flat heel strike). 14 the other foot leaves.
+                   15-24 = stroll_v2 2-11, then stroll_v2 from 0 (the catch costs one drawing). For F1, with d = drawings
+                   since B.s19 and c0 = d(B.toe) - 10: d < c0: stroll_v2 drawing (d - c0) mod 12; c0 <= d < c0 + 25:
+                   toe_catch_v2 drawing d - c0; after: stroll_v2 drawing (d - c0 - 25) mod 12. Scroll d x stride all along.
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
