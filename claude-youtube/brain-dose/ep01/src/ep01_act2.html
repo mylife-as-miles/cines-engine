@@ -550,7 +550,7 @@ function shot2I(t, g) {
   if (t >= T.s3 && t < T.invLand) emptyLectern(g, cam, pd < 2 && st === 3 ? (pd ? [0.96, 1.07] : [1.1, 0.72]) : null);   // pops in with stage 3
   // the build pops (2 drawings of dust at the new pieces; at stage 1 also where the drums come off the shoulders)
   for (const [ts, pts] of [[T.s1, [[606, 878], [1314, 878], [1560, 920], [WK[0].mark + 40, 470], [WK[1].mark - 40, 470]]], [T.s2, [[606, 330], [760, 330], [1160, 330], [1314, 330]]], [T.s3, [[960, 90], [520, 200], [1400, 200], [INV.x, 880]]]])
-    if (t >= ts && dk(t, ts) < 4 && POPW.fx && POPW.fx.dust) for (const [px, py] of pts) POPW.fx.dust(g, cam.x + px * k, cam.y + py * k, 0.8 * k, t - ts, { colour: 'white' });
+    if (t >= ts && dk(t, ts) < 4 && POPW.fx && POPW.fx.dust) for (const [px, py] of pts) POPW.fx.dust(g, cam.x + px * k, cam.y + py * k, 0.8 * k, t - ts, { colour: 'white', bg: 'bottle' });   // bg: its outline drawings fill with the wing's field (fx.dust's default is pink)
   workers(g, t, cam);
   cake8(g, t, cam);
   const go = guardOpts(t);
