@@ -88,11 +88,14 @@
                   walks screen right; last shot only).
        scuff      0 | 1 | 2  the scuff's two drawings (ink at 60%), on any shoe state.
        holdF/holdB  a prop in that hand: 'stamp' 'pen' 'card' 'plate' 'teacup' 'teapot', 'phone' (lying on an open
-                    palm, drawn over the hand; Ep01 §12), 'hammer' (Ep01 §7), or a function
+                    palm, drawn over the hand; Ep01 §12), 'hammer' (Ep01 §7), 'wplate' / 'wdome' (World's
+                    plateUnderGlass plate / dome: nothing drawn, info.propF / propB = where the page draws them; Ep01
+                    §11, see below), or a function
                   (g, {wrist, fist, angle, H, side}) drawn in page px. Keys may set q.cupTilt, q.potTilt,
                   q.spout (-1 = spout back toward the body); a 'card' key may set q.cs / cv / cu / csy (Ep01 §12).
                   A function may return the prop's centre ([x, y] or {x, y}, page px): that becomes info.propF/B.
        hatTilt    the guard's kepi tilt in degrees (0 straight; 4-6 "slightly crooked"; 9 knocked).
+       plateS     World's plateUnderGlass s (page) for 'wplate' / 'wdome' (default .5 at EP.S x .78 = .689 x scale).
    Blazer fields (the guard's spec): top.badge (brass shield on his left breast) and top.radio (black two-way radio
        at the belt, short antenna); unset = not drawn. They are what make him read "security", not "doorman".
    Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip,
@@ -104,7 +107,8 @@
    Poses (v2 versions below): turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
        wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
-       the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below). New exprs: longing guilty polite hopeful calm serene
+       the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
+       place_v2, plate_walk_v2, place_plate_v2 below). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -298,8 +302,9 @@
    carry_v2        2 x 8 (a walk on 2s)      a column drum on the FAR shoulder, the far hand over it, the near arm
                    swinging. stride .15 leg (44 px worker_a, 49 px worker_b per drawing at .93). info.carry = World's
                    columnCarry origin (the top of the far shoulder; it bobs with the walk), carryScale its s (opts.carryK
-                   scales the drum against him), carryFlip true when facing -1. Draw POPW.columnCarry(g, carry.x,
-                   carry.y, carryScale, {flip: carryFlip}) BEFORE the figure.
+                   scales the drum against him), carryFlip true when facing -1. info.carry is an [x, y] array (page px,
+                   like every info point): draw POPW.columnCarry(g, carry[0], carry[1], carryScale, {flip: carryFlip})
+                   BEFORE the figure.
    drill_v2        6, 1o x 6, 12             kneels at a drill lying on the floor: the near hand on its grip, the far
                    hand pressing on its top; 1-6 the rattle on 1s (pass World's drillT = t - .25 s, so his drawing i
                    rattles with the drill's drawing i), 7 the hold. opts.aimF = the drill's grip, aimB = the top of its
@@ -347,8 +352,9 @@
                    its squiggle draws on) puts the tip there instead, the loop's small offsets kept.
                    The kit's card is 150 x 108 px at scale 1 = World's movingCard at s .5 x scale, white with a signing
                    line. For World's card pass holdF as a function: it also gets card {x, y, rot, s, sy, w, h}; draw
-                   POPW.movingCard(g, card.x, card.y, card.s, {rot: card.rot, pose: {rot: 0, sy: card.sy}, ...}) (sy
-                   .62 in 18, .3 in 19 = lying flat) and return [card.x, card.y] for info.propF.
+                   POPW.movingCard(g, card.x, card.y, card.s, {rot: card.rot, sy: card.sy, ...}) (sy .62 in 18, .3 in
+                   19 = lying flat; World's {pose: {rot: 0, sy}} form draws the same) and return [card.x, card.y] for
+                   info.propF.
    accept_v2       4, 6, 4, 20 (34 frames, 1.4 s; loop false)
                    0 the nod goes down, 1 the bottom (pleased), 2 back up, 3 rest (hold). Re-trigger it: t = the time
                    since the trigger (it holds 3 after); before the first trigger, drawing 3. The cup in his near hand
@@ -372,6 +378,45 @@
      A 'card' key with aX.cs (size: 1 = the round-1 card), cv (its centre across the hand), cu (along the hand from the
          fist, hand sizes; default: held by its near edge) and csy (< 1: lying flat) draws a card with a signing line.
      expr 'deadpanb': deadpan with the eye at the back corner (a three-quarter head looking at camera).
+
+   ---- Ep01 full production, §8 + §11: the guard and the cake (Look, D + F) -----------------------------------------
+   Built at Look's marks (design px at 1920 x 1080) and checked there. Exposures at 24 fps; frame numbers count from
+   the pose's start.
+   trolley_v2      2 x 4 (loop, on 2s)       a scurry behind World's cakeTrolley (flip: true, pushed screen left):
+                   2 drawings a step, one foot always down, the body leaning in, chin up, proud. stride .6234 leg =
+                   53.3 px a drawing at .93 = 640 px/s, so x = trolleyX + 245 (the upright at +140, his fists 105 px
+                   ahead) keeps his feet planted within 0.3 px. Both fists on the trolley's back upright: info.handF
+                   about 125 px up (847-850 at feet y 970) and within 1 px of the upright's x, info.handB 40 px
+                   above it and within 3 px, on every drawing. 0 F down, 1 F pushes off (B passes), 2 B down, 3 B pushes off.
+   trolley_stop_v2 2, 2, 8 (loop false)      from the stop drawing: 0 brakes (heels in, leaning back off the push), 1
+                   rebound, 2 settled, proud (held). The fists follow Look's jolt (the trolley 6 px on, then 3 back):
+                   info.handF is on the upright in each drawing at x = 1625 (6-12 px lower than in the scurry).
+   place_v2        4, 4, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 16 (32 frames to the proud drawing; loop false; no prop)
+                   "The try": the plinth top is above his kepi. 0 lets go of the trolley, eyes up (the gather), 1 the
+                   step in, 2 rising, the arms going up, 3 on his toes, 4 the full stretch on tiptoe, both arms up and
+                   on toward the plinth (behind the head: the face stays clear), 5-8 holding the strain (a 2-drawing
+                   tremble), 9 back on his heels (frame 24: the dome lands), 10 a fussy tug of the blazer, 11 proud
+                   (frame 28), 12 held. Facing -1 at (1625, 970), his fists reach x 1542-1579, y 669-683: still short
+                   of the dome (its edge x 1488, rim y 631). hat_fix_v2 follows from the held drawing.
+   plate_walk_v2   2 x 4 (loop, on 2s)       the walk-in to §11's first Saturday, the trolley_v2 scurry (stride .5566
+                   leg = 37.1 px a drawing at EP.S x .78: x -140 to 380 in 14 drawings = 28 frames) with the plate
+                   held out by its near rim (holdF 'wplate') and the dome hanging from its knob in the far hand, behind
+                   him and clear of the floor (holdB 'wdome').
+   place_plate_v2  2, 2, 4, 2, 2, 4, 4, 4, 2, 2, 8 (28 frames to the proud drawing; loop false)
+                   0 arrives (a dip), 1 steps in and bows, the plate going down, 2 the plate on its spot (frame 4), 3
+                   lets go and rises, the dome coming up behind, 4 the swing over (a brush smear), 5 the dome over the
+                   plate (frame 12, 19 px up), 6 lowering (7 px up), 7 the dome down (frame 20), 8 lets go, a step back,
+                   9 up, chest out, 10 proud (frame 28), held. Started at 6608: the plate lands 6612, the dome comes
+                   over at 6620 and lands 6628, proud at 6636 (start at 6604 to land the plate on 6608).
+                   info.propF (plate_walk_v2, drawings 0-2) = World's plateUnderGlass origin for the plate in his hand:
+                   draw POPW.plateUnderGlass(g, propF[0], propF[1], plateS, {dome: false}); in drawing 2 it is the
+                   plate's spot exactly ((507, 880) with the guard at (380, 880), facing +1, scale EP.S x .78); from 3
+                   on draw the plate at the spot. info.propB (walk, drawings 0-7) = the dome's rim centre: draw
+                   POPW.glassDome(g, propB[0], propB[1], plateS); in drawing 7 it is the spot exactly (= plateUnderGlass
+                   with dome 1); from 8 on draw it there. Draw both BEFORE the figure (his hands go over them). Built
+                   for plateS .5: at s .7 the dome is 153 px tall, 72% of him, and its knob 246 px up at domeFrom 140,
+                   above his kepi (214 px), so he could not hold it by the knob.
+   New for any pose (old poses are unchanged): holdF / holdB 'wplate' and 'wdome', opts.plateS (see Extra opts).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1709,21 +1754,23 @@
   // ---- Ep01 full production, §8 + §11: the guard and the cake (Look, D + F)
   // trolley_v2: a scurry on 2s (4 drawings, one step every 2) behind World's cakeTrolley, both fists on its back upright
   // (the aim points TRP: px at scale 1 from his mark, the near fist 134 up = 125 px at EP.S). One foot is always planted.
-  const TRP = [113, -134], TRPB = [113, -168];
-  const TGRIP = (ap, z, x2) => Object.assign({ at: 'aim', ap, ao: [-.30, 0], s: 'grip', b: -1, r: 0, z }, x2);
+  const TRP = [101.2, -127.6], TRPB = [101.2, -161.6];
+  const TGRIP = (ap, z, x2) => Object.assign({ at: 'aim', ap, ao: [-.30, 0], s: 'grip', b: -1, r: 0, ra: 0, z }, x2);
   const TRB = { turn: .8, lean: 22, arch: .04, ptilt: 0, tilt: 0, head: { tilt: -10 }, expr: 'proud', aF: TGRIP(TRP, 'front'), aB: TGRIP(TRPB, 'back') };
-  V2.trolley_v2 = { loop: true, follow: true, stride: .6234, keys: [
-    X(TRB, { root: [.02, -.88], lF: lg(.31, -.01, -12), lB: lg(-.56, -.30, 72), fr: 1 }),                       // F contact
-    X(TRB, { root: [0, -.94], head: { tilt: -12, dy: -.01 }, lF: lg(-.31, -.02, 34), lB: lg(.06, -.34, 22), fr: 1 }),   // F pushes off, B passes
-    X(TRB, { root: [.02, -.88], lB: lg(.31, -.01, -12), lF: lg(-.56, -.30, 72), fr: 1 }),                       // B contact
-    X(TRB, { root: [0, -.94], head: { tilt: -12, dy: -.01 }, lB: lg(-.31, -.02, 34), lF: lg(.06, -.34, 22), fr: 1 })] };   // B pushes off
+  // SCUR(st): the 4 legs of a scurry that travels st leg lengths a drawing (2 drawings a step, one foot always down)
+  const SCUR = (st) => { const c = st / 2;
+    return [{ root: [.02, -.88], lF: lg(c, -.01, -12), lB: lg(-.56, -.30, 72) },                                   // F contact
+      { root: [0, -.94], head: { dy: -.01 }, lF: lg(-c, -.02, 34), lB: lg(.06, -.34, 22) },                          // F pushes off, B passes
+      { root: [.02, -.88], lB: lg(c, -.01, -12), lF: lg(-.56, -.30, 72) },                                           // B contact
+      { root: [0, -.94], head: { dy: -.01 }, lB: lg(-c, -.02, 34), lF: lg(.06, -.34, 22) }]; };                      // B pushes off
+  V2.trolley_v2 = { loop: true, follow: true, stride: .6234, keys: SCUR(.6234).map((l, i) => X(X(TRB, l), { head: { tilt: i % 2 ? -12 : -10 }, fr: 1 })) };
   // trolley_stop_v2: on the stop drawing (Look's jolt: the trolley lurches 6 px on, then 3 back) he brakes, leaning back,
   // heels in; rebounds; settles, fists still on the upright (they come off in place_v2 as the trolley rolls away)
   const TRJ = (dx, x2) => ({ aF: TGRIP([TRP[0] + dx, TRP[1]], 'front', x2), aB: TGRIP([TRPB[0] + dx, TRPB[1]], 'back', x2) });
   V2.trolley_stop_v2 = { loop: false, follow: true, hero: 0, keys: [
-    X(TRB, X(TRJ(6.45), { root: [-.06, -.93], lean: -4, bend: -3, head: { tilt: -16 }, expr: 'fussy', lF: lg(.26, 0, -18), lB: lg(-.30, 0, 4), fr: 1 })),   // brakes: heels in
-    X(TRB, X(TRJ(-3.2), { root: [.01, -.95], lean: 12, head: { tilt: -8 }, lF: lg(.20, 0, -4), lB: lg(-.26, 0, 4), fr: 1 })),                             // rebound
-    X(TRB, X(TRJ(0), { root: [-.01, -.955], lean: 4, bend: -2, head: { tilt: -18 }, lF: lg(.20, 0, 0), lB: lg(-.24, 0, 2), fr: 4, settle: 1 }))] };   // proud
+    X(TRB, X(TRJ(6.45), { root: [.02, -.92], lean: 8, bend: -4, head: { tilt: -16 }, expr: 'fussy', lF: lg(.26, 0, -18), lB: lg(-.30, 0, 4), fr: 1 })),   // brakes: heels in
+    X(TRB, X(TRJ(-3.2), { root: [.04, -.94], lean: 18, head: { tilt: -8 }, lF: lg(.20, 0, -4), lB: lg(-.26, 0, 4), fr: 1 })),                             // rebound
+    X(TRB, X(TRJ(0), { root: [.04, -.95], lean: 12, bend: -3, head: { tilt: -18 }, lF: lg(.20, 0, 0), lB: lg(-.24, 0, 2), fr: 4, settle: 1 }))] };   // proud
   // place_v2, "the try": the plinth top is above his kepi, so he steps in, goes up on tiptoe with both arms reaching up
   // and on (both arms behind the head: the face stays clear) toward the dome coming down from out of frame, holds the
   // strain (a 2-drawing tremble) while it lands on its own at frame 24, then drops back on his heels: a fussy tug of the
@@ -1743,8 +1790,38 @@
     PV(X(PTT(1), { lean: -9, head: { tilt: -42 }, expr: 'strain', aF: PRC(.49, -.86, { st: .16, splay: 1.3 }), aB: PRC(.43, -.82, { st: .16, splay: 1.3 }), fr: 1 })),   // 8 (the dome lands at 24)
     PV(X(PTT(0), { root: [.14, -.92], sq: [1.04, .96], tst: .96, lean: -4, head: { tilt: -30 }, expr: 'o', aF: PRC(.40, .10), aB: PRC(.32, .14), fr: 1 })),   // 9 back on his heels
     PV(X(PTT(0), { root: [.14, -.96], tst: 1.04, lean: -6, head: { tilt: -24 }, expr: 'fussy', aF: am(.16, .62, 'grip', 1, 30, 'front'), aB: am(.06, .64, 'grip', 1, 30, 'back'), fr: 1 })),   // 10 tugs the blazer
-    PV(X(PTT(0), { root: [.12, -.96], lean: -10, head: { tilt: -20 }, expr: 'proud', fr: 4 })),                                                     // 11 proud
+    PV(X(PTT(0), { root: [.12, -.96], lean: -10, head: { tilt: -20 }, expr: 'proud', fr: 2 })),                                                     // 11 proud
     PV(X(PTT(0), { root: [.12, -.96], lean: -9, bend: -3, head: { tilt: -21 }, expr: 'proud', fr: 8, settle: 1 }))] };                               // 12 held
+  // §11, F: the empty plate under glass on the first Saturday. World's plateUnderGlass parts are drawn by the PAGE:
+  // holdF 'wplate' (the plate by its near rim, level) and holdB 'wdome' (the dome hanging from its knob) draw nothing and
+  // give info.propF = the plate's origin (plateUnderGlass(.., {dome: false}) there) and info.propB = the dome's rim centre
+  // (glassDome there), both at opts.plateS (World's s; default .5 at EP.S x .78, i.e. .689 x scale). Draw them BEFORE the
+  // figure. Built for Look's marks: the guard at x 380 facing +1, the plate's spot 127 px on (175 px at scale 1, TPS).
+  const TPS = [175, 0], WK0 = .5 / .7254;
+  const PGR = (dx, dy) => [TPS[0] - 85 * WK0 - .30 * 42 + dx, TPS[1] - 34 * WK0 + dy];             // the plate hand's wrist, the plate dx, dy off its spot
+  const DGR = (dy, ra) => { const d = [Math.cos(ra * D2R), Math.sin(ra * D2R)];                     // the dome hand's wrist, the dome dy above its spot
+    return [TPS[0] - d[0] * .30 * 42, TPS[1] - 211 * WK0 - .15 * 42 - d[1] * .30 * 42 + dy]; };
+  const PLH = (w, x2) => Object.assign({ at: 'aim', ap: w, ao: [0, 0], s: 'grip', b: 1, r: 0, z: 'front', ra: 0 }, x2);
+  const DMH = (w, ra, x2) => Object.assign({ at: 'aim', ap: w, ao: [0, 0], s: 'grip', b: -1, r: 0, z: 'back', ra }, x2);
+  const PCARRY = { holdF: 'wplate', holdB: 'wdome', turn: .8, ptilt: 0, tilt: 0, arch: .05,
+    aF: am(.42, .30, 'grip', 1, 0, 'front', { ra: 0 }), aB: am(-.64, -.50, 'grip', 1, 0, 'back', { ra: 90 }) };
+  // plate_walk_v2: the walk-in, a scurry on 2s (as trolley_v2) with the plate held out on and the dome dangling behind
+  V2.plate_walk_v2 = { loop: true, follow: true, stride: .5566, keys: SCUR(.5566).map((l, i) => X(X(PCARRY, l), { lean: 8, head: { tilt: i % 2 ? -14 : -12 }, expr: 'proud', fr: 1 })) };
+  const PB = (x2) => X(GD, X({ holdF: 'wplate', holdB: 'wdome' }, x2));
+  const SPL = { lB: lg(.04, 0, 4), lF: lg(.62, 0, -4) };   // the step in (both feet on, the front foot short of the dome)
+  V2.place_plate_v2 = { loop: false, follow: true, hero: 2, keys: [
+    PB({ root: [.04, -.93], lean: 8, head: { tilt: -6 }, expr: 'fussy', lB: lg(-.10, 0, -6), lF: lg(.14, 0, 6), aF: PCARRY.aF, aB: PCARRY.aB, fr: 1 }),                   // 0 arrives: a dip
+    PB(X(SPL, { root: [.26, -.86], lean: 32, bend: 6, head: { tilt: 8 }, expr: 'fussy', lB: lg(-.02, -.04, 20), aF: PLH(PGR(-14, -44)), aB: am(-.66, -.46, 'grip', 1, 0, 'back', { ra: 90 }), fr: 1 })),   // 1 steps in, bows: the plate going down
+    PB(X(SPL, { root: [.34, -.78], lean: 56, bend: 8, head: { tilt: 18 }, expr: 'fussy', aF: PLH(PGR(0, 0)), aB: am(-.70, -.40, 'grip', 1, 0, 'back', { ra: 90 }), fr: 2 })),   // 2 CONTACT: the plate on its spot
+    PB(X(SPL, { holdF: null, root: [.34, -.82], lean: 42, bend: 6, head: { tilt: 12 }, expr: 'fussy', aF: PLH(PGR(-16, -30), { s: 'relax', ra: -30 }), aB: am(-.58, -.70, 'grip', 1, 0, 'back', { ra: 90 }), fr: 1 })),   // 3 lets go, rising; the dome comes up behind
+    PB(X(SPL, { holdF: null, root: [.35, -.88], lean: 30, bend: 4, head: { tilt: 10 }, expr: 'fussy', aF: am(.26, .60, 'relax', 1, -20, 'front'), aB: DMH(DGR(-50, 66), 66, { st: .16 }),
+      smear: [{ limb: 'aB', from: [-.58, -.70], via: [.10, -1.0], type: 'brush', n: 4 }], fr: 1 })),                                                                // 4 the swing over (a brush smear)
+    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 24, bend: 4, head: { tilt: 14 }, expr: 'fussy', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(-26, 66), 66, { st: .16 }), fr: 2 })),   // 5 over the plate
+    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 25, bend: 4, head: { tilt: 16 }, expr: 'fussy', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(-10, 66), 66, { st: .16 }), fr: 2 })),   // 6 lowering
+    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 25, bend: 4, head: { tilt: 16 }, expr: 'proud', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(0, 66), 66, { st: .16 }), fr: 2 })),     // 7 CONTACT: the dome down
+    PB({ holdF: null, holdB: null, root: [.24, -.94], lean: 8, head: { tilt: -6 }, expr: 'proud', lB: lg(.04, 0, 0), lF: lg(.40, -.06, 10), aF: am(.20, .66, 'relax', 1, -10, 'front'), aB: am(.40, .16, 'open', 1, -40, 'back'), fr: 1 }),   // 8 lets go, a step back
+    PB({ holdF: null, holdB: null, root: [.14, -.96], lean: -6, tst: 1.04, head: { tilt: -18 }, expr: 'proud', lB: lg(.02, 0, -6), lF: lg(.28, 0, 6), fr: 1 }),            // 9 up, chest out
+    PB({ holdF: null, holdB: null, root: [.14, -.96], lean: -9, bend: -3, head: { tilt: -20 }, expr: 'proud', lB: lg(.02, 0, -6), lF: lg(.28, 0, 6), fr: 4, settle: 1 })] };   // 10 proud, held
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton
@@ -2566,6 +2643,10 @@
       if (r && (Array.isArray(r) || r.x != null)) { const v = M.inverse().transformPoint(new DOMPoint(Array.isArray(r) ? r[0] : r.x, Array.isArray(r) ? r[1] : r.y)); return [v.x, v.y]; }
       return cc ? cc.c : fc;
     }
+    if (kind === 'wplate' || kind === 'wdome') {   // Ep01 §11: World's plateUnderGlass parts, which the PAGE draws (nothing here): the
+      const k = o_wps;   // plate gripped by its near rim (level, reaching on), the dome hanging from its knob -> plateUnderGlass's origin
+      return kind === 'wplate' ? add(fc, [85 * k, 34 * k]) : add(fc, [0, .15 * H + 211 * k]);   // (dome: false) / glassDome's rim
+    }
     if (kind === 'stamp') {
       const wood = '#9a6b45';
       P.shape([capsule(L(-.08, 0), L(.62, 0), .14 * H, .10 * H), circ(...L(-.06, 0), .2 * H)], wood, .6);
@@ -2821,6 +2902,7 @@
     if (tclip) { g.save(); g.beginPath(); g.rect(-1e4, env.tableH != null ? -env.tableBack : 1e4, 2e4, 2e4); g.clip(); }
     o_fork = typeof o.fork === 'function' ? o.fork : o.fork !== false; o_M0 = M0;
     o_hold = { F: o.holdF !== undefined ? o.holdF : (p.holdF || null), B: o.holdB !== undefined ? o.holdB : (p.holdB || null) };
+    o_wps = o.plateS != null ? o.plateS / scale : .5 / .7254;
     if (o.extents || def.extents) P.rec = [];
     const info = drawPerson(P, g, ch, S, p, expr, Object.assign({}, o, { blink, fr }));
     P.end();
@@ -3398,6 +3480,7 @@
     P.shape(sl.path, top.type === 'vest' ? top.shirt : top.color, 0);
     P.line(edge(sl, sideToward(sl, S.root), .45, .95, 5), .8);   // the inner edge against the vest
   }
+  let o_wps = .5 / .7254;   // Ep01 §11: World's plateUnderGlass s in figure units (opts.plateS / scale)
   let o_fork = true, o_M0 = null, o_hold = { F: null, B: null };   // opts.fork (false: the hand grips, the page draws the fork, e.g. POPW.fork at info.forkGrip)
   function drawArm(P, g, ch, S, k, smears, holding, back) {
     const e = S.env || {};

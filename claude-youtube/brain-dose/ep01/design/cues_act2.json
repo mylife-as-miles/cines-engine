@@ -112,6 +112,7 @@
     {"id":"a2.spiral.landing1","t":133.333,"frame":3200,"kind":"music","what":"plucked note: the bottle hops to landing 1"},
     {"id":"a2.spiral.landing2","t":134,"frame":3216,"kind":"music","what":"plucked note: the bottle hops to landing 2"},
     {"id":"a2.spiral.landing3","t":136.083,"frame":3266,"kind":"music","what":"plucked note: the bottle hops to landing 3"},
+    {"id":"a2.bottle.glint7","t":137.75,"frame":3306,"kind":"music","what":"\"seem worthy of it\": the bottle glints on its landing"},
     {"id":"a2.spiral.landing4","t":140,"frame":3360,"kind":"music","what":"plucked note: the bottle hops to landing 4"},
     {"id":"a2.spiral.again","t":141.333,"frame":3392,"kind":"music","what":"\"One tiny decision\": the stair keeps climbing (a plucked note every 3 drawings)"},
     {"id":"a2.cam.push6b","t":146.833,"frame":3524,"kind":"camera","what":"the climb stops; push in on the bottle on its cushion (ease in) to the match cut"},
@@ -142,6 +143,8 @@
     {"id":"a2.cafe.morph","t":175.917,"frame":4222,"kind":"music","what":"\"Imagine\": the wing sags into the salmon café; café ambience in"},
     {"id":"a2.cut.2J","t":175.917,"frame":4222,"kind":"cut","what":"the wing sags into the café; the voucher; two vouchers 3 WEEKS / 2 MONTHS"},
     {"id":"a2.voucher.in","t":177,"frame":4248,"kind":"foley","what":"\"hands you\": a voucher comes to camera"},
+    {"id":"a2.voucher.hop","t":179.083,"frame":4298,"kind":"foley","what":"\"free cake\": the voucher hops"},
+    {"id":"a2.voucher.wiggle","t":181.75,"frame":4362,"kind":"foley","what":"\"French pastry café\": the voucher wiggles"},
     {"id":"a2.voucher.split","t":183.167,"frame":4396,"kind":"foley","what":"\"One group\": two identical vouchers"},
     {"id":"a2.stamp.3w","t":184.583,"frame":4430,"kind":"foley","what":"3 WEEKS stamp"},
     {"id":"a2.stamp.2m","t":187.167,"frame":4492,"kind":"foley","what":"2 MONTHS stamp"}

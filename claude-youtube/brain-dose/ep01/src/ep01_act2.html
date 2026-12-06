@@ -27,8 +27,8 @@
         caption ("were more inclined": 3.5 s whole before the push); §6: push in, the X re-strikes ("deciding not to
         use"), the cushion ("more special"), a glint ("saving it for later")
     2H  push into the PRIOR PASS bottle; a velvet cushion slides under it; the cushion swells into a spiral staircase
-        (BDR.loop: SAVE IT / FEELS MORE SPECIAL / FEWER OCCASIONS FEEL RIGHT / SAVE IT AGAIN, then it keeps climbing);
-        push in on the bottle on its cushion
+        (BDR.loop: SAVE IT / FEELS MORE SPECIAL / FEWER OCCASIONS FEEL RIGHT / SAVE IT AGAIN, then it keeps climbing;
+        the bottle glints on its landing on "worthy"); push in on the bottle on its cushion
     2I  MATCH CUT cushion to cushion: Sam's shoes in the museum wing; the two workers carry column drums in on the pull
         back; one gag per 1.5 s gap: stage 1 + worker A's drill, stage 2 + worker B's hammer, stage 3 (and the lectern)
         + both jump; "Not even the price": the guard shoos them off; the 3.6 s after it is the clean final gag: a tiny
@@ -124,6 +124,7 @@ const C5abs = {
 C5abs.arrowR = C5abs.earlierR + 2 / 12;
 const C5 = {}; for (const k in C5abs) C5[k] = Array.isArray(C5abs[k]) ? C5abs[k].map(x => x - T.fold) : C5abs[k] - T.fold;
 T.sparkle6 = q12(w0(6, 'saving it'));                // the bottle on its cushion glints: "when we're saving it for later"
+T.worthy = q12(w0(6, 'worthy'));                     // on the stair: the bottle glints again ("seem worthy of it")
 // §6 01:58 the specialness spiral
 T.push6 = q12(w0(6, 'Across'));                      // push into the PRIOR PASS bottle (12 drawings)
 T.cushion6 = q12(w0(6, 'more special'));             // a velvet cushion slides under it
@@ -394,12 +395,18 @@ function loopAt(g, t, extra) {
     } }, extra || {}));
 }
 function tokenAt(t) {   // where the token's cushion top is this frame (design px), from a probe draw
-  let p = null; loopAt(probeG, t, { token: (gg, x, y, tt, info) => { p = { x, y: y + info.scroll, s: TOK_S[Math.min(3, info.landing)] }; } }); return p;
+  let p = null; loopAt(probeG, t, { token: (gg, x, y, tt, info) => { p = { x, y: y + info.scroll, s: TOK_S[Math.min(3, info.landing)], bs: 0.5 + 0.05 * info.landing }; } }); return p;
 }
 const T6_FREEZE = T.push6b;
 function shot2H(t, g) {
   const tl = Math.min(t, T6_FREEZE);   // the climb stops for the push in
-  if (t < T6_FREEZE) { loopAt(g, tl); return; }
+  if (t < T6_FREEZE) {
+    loopAt(g, tl);
+    if (t >= T.worthy && dk(t, T.worthy) < 10 && POPW.fx && POPW.fx.sparkle) {   // "worthy of it": the bottle on its landing glints
+      const p = tokenAt(t); POPW.fx.sparkle(g, p.x + 8 * p.bs, p.y - 120 * p.bs, 0.9 * p.bs, t - T.worthy, { colour: 'white', n: 3, seed: 7 });
+    }
+    return;
+  }
   const p = tokenAt(tl), e = easeIn(clamp((fl12(t) - T6_FREEZE) / (T.cut7 - 1 / 12 - T6_FREEZE), 0, 1));
   // the token's cushion top travels in a straight line to where the shoes' cushion top will be, growing to the same size
   const Z = Math.pow(MATCH_Z / p.s, e), sx = lerp(p.x, WING_SPOT.x, e), sy = lerp(p.y, WING_SPOT.y, e);
@@ -649,6 +656,7 @@ function buildCues() {
   C.cue('cond.caption', C5abs.caption, 'sync', '"were more inclined": HYPOTHETICAL CHOICES / LOWER INTENDED USE AFTER A PRIOR PASS (3.5 s in full)');
   C.cue('cond.restrike', C5abs.pulse[0], 'foley', '"deciding not to use": the X re-strikes');
   C.cue('bottle.glint6', T.sparkle6, 'music', '"saving it for later": the bottle on its cushion glints');
+  C.cue('bottle.glint7', T.worthy, 'music', '"seem worthy of it": the bottle glints on its landing');
   C.cue('cam.push6', T.push6, 'camera', '"Across six studies": push into the PRIOR PASS bottle');
   C.cue('cushion.slide', T.cushion6, 'foley', '"more special": a velvet cushion slides under it, the bottle rides up');
   C.cue('spiral.swell', T.spiral, 'music', '"They call this": the cushion swells into the stair base');
