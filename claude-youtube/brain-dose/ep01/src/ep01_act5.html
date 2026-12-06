@@ -65,7 +65,7 @@ B.lean = q12(w0(18, 'to be'));                     // he leans in a touch closer
 B.insH = q12(B.yellow - 0.17);                 // G2: the hand closes on the pair on "still there"
 B.touch = q12(B.stillThere);
 B.lift = q12(Math.max(B.end18, B.touch + 0.75));   // the pair comes up as the sentence ends (main: the action starts under the line)
-B.carry = B.lift + 0.67, B.carryN = 8;         // 8 walk drawings to the bench
+B.carry = B.lift + 8 / 12, B.carryN = 8;         // 8 walk drawings to the bench
 B.sit = B.carry + B.carryN / 12;
 B.shoesOn = B.sit + 0.5;
 // the laces, both shoes: foot-relative hand keys on sit_lace (its arms aim at a foot: ft 'B' | 'F', fo offset), on 2s.
@@ -86,9 +86,9 @@ B.lace0 = q12(B.shoesOn + 0.25);
 B.laceEnd = B.lace0 + LACE_SEQ.total / 12;
 B.insL = B.lace0 + LACE_SEQ[0].n / 12;         // G3: cut in on the first pull (on the action)
 B.insLOut = B.laceEnd;                         // back to the wide on the pat
-B.stand = B.laceEnd + 0.33;
+B.stand = B.laceEnd + 4 / 12;
 B.exit = B.s19 - 1.5;                          // he is out of frame right just before §19 (no empty room)
-B.glance = Math.max(B.stand + 0.5, B.exit - 0.83);
+B.glance = Math.max(B.stand + 6 / 12, B.exit - 10 / 12);
 B.toe = B.s19 + 2.5;                           // the toe catches the paving lip: the first scuff
 
 // ------------------------------------------------------------------ shots (cuts), in order
@@ -214,7 +214,7 @@ const lidAt = t => t < B.lid0 ? 0 : clamp((dr(t, B.lid0) + 1) / B.lidN, 0, 1);
 const HAND_LID = [[0.98, 0.32], [0.97, 0.24], [0.95, 0.12], [0.93, 0.02], [0.9, -0.08], [0.88, -0.14], [0.86, -0.18]];
 function samG(t) {   // -> figure opts (x, y, pose ...) in master set px
   const base = { y: 930, scale: S, follow: false };
-  if (t < B.walkIn) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'stand_v2', t: t - SH.G1.t0, shoes: 'socks',
+  if (t < B.walkIn) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'stand_v2', t: fl12(t) - SH.G1.t0, shoes: 'socks',
     mod: t >= B.look ? { head: { tilt: 10 }, expr: 'calm' } : undefined });
   if (t < B.reach) {   // a few steps to the dresser
     const d = dr(t, B.walkIn), n = Math.ceil((WA.mark.x - REACH_X) / STRIDE), k = Math.min(d, n);
@@ -243,7 +243,7 @@ function samG(t) {   // -> figure opts (x, y, pose ...) in master set px
     o.laces = { held: k.held ? k.ft : null, taut: k.held === 2, tied: k.tied };
     return o;
   }
-  if (t < B.exit) return Object.assign(base, { x: SEAT.x + 20, facing: 1, pose: 'stand_v2', t: t - B.stand, shoes: 'yellow',
+  if (t < B.exit) return Object.assign(base, { x: SEAT.x + 20, facing: 1, pose: 'stand_v2', t: fl12(t) - B.stand, shoes: 'yellow',
     mod: t >= B.glance ? { head: { tilt: 24 }, expr: 'calm' } : { expr: 'calm' } });
   const d = dr(t, B.exit);
   return Object.assign(base, { x: SEAT.x + 20 + d * STRIDE, facing: 1, pose: 'stroll', drawing: d % 8, shoes: 'yellow' });

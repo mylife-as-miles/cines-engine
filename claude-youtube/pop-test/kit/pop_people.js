@@ -1592,6 +1592,41 @@
   // shuffle_off_v2: small guilty steps on 2s, head down, hands low
   V2.shuffle_off_v2 = { loop: true, follow: true, stride: .1, keys: POSES.walk.keys.map(k => { const q = STEP(k, .5, .45, .35);
     return X(q, { turn: .6, lean: 8, bend: 4, shrug: .3, head: { tilt: 18, dx: .03 }, expr: 'guilty', aF: { h: [q.aF.h[0] + .16, .88], z: 'front' }, aB: { h: [q.aB.h[0] - .06, .88], z: 'back' } }); }) };
+  // ---- Ep01 full production, §12: Future Sam signs on the cloud (Look B, P2). Seated (opts.seat {x, y, floor}), smear-
+  // free, all on 2s, every move eased (the in-betweens sit near the extremes). The card (holdF 'card', q.cs) is held by
+  // its near edge; the pen (holdB 'pen') comes across IN FRONT of the body. Card and pen are both placed from the near
+  // knee (aX.kn), so the pen's tip lands on the card's line whatever the seat height; opts.aimB moves the tip anywhere.
+  const FCS = 2.2;   // the card's size: 150 x 108 px at scale 1 = World's movingCard at s .5 x scale
+  const FD = a => [Math.cos(a * D2R), Math.sin(a * D2R)];
+  // a point on the card in a hand at angle ra (deg), from that wrist in hand sizes; cu, cv -1..1 across its width, height
+  const cardPt = (ra, cu, cv) => { const d = FD(ra), n = [-d[1], d[0]], u = .52 + .47 * FCS * (1 + cu), v = .34 * FCS * cv; return [d[0] * u + n[0] * v, d[1] * u + n[1] * v]; };
+  const penTip = ra => { const d = FD(ra); return [1.06 * d[0] + .02 * d[1], 1.06 * d[1] - .02 * d[0]]; };   // the kit pen's tip from the wrist
+  // CARDK: the card hand, the card's centre at the near knee + c (hand sizes), at angle ra. PENK: the pen hand, its tip on
+  // that card at (cu, cv) + e (hand sizes), the pen at angle ra (opts.aimB: the tip goes there, + e)
+  const CARDK = (c, ra, x2) => Object.assign({ kn: 'F', ko: sub(c, cardPt(ra, 0, 0)), ra, cs: FCS, s: 'grip', b: 1, r: 0, z: 'front' }, x2);
+  const PENK = (c, cra, cu, cv, e, ra, x2) => { const t = add(add(c, sub(cardPt(cra, cu, cv), cardPt(cra, 0, 0))), e || [0, 0]), w = penTip(ra).map(v => -v);
+    return Object.assign({ at: 'aim', kn: 'F', ko: add(t, w), ao: add(w, e || [0, 0]), ra, s: 'grip', b: 1, r: 0, z: 'front' }, x2); };
+  const KC = [-.25, -1.25], KRA = -10;   // the card on the knee: its centre, its angle
+  const SG = x2 => X(FS, X({ holdF: 'card', expr: 'happy', aF: CARDK(KC, KRA) }, x2));
+  const SCR = [[-.10, -.12], [.14, -.05], [-.02, .10]];   // the scribble loop's three tip offsets (hand sizes)
+  const SCRIB = (cu, i) => SG({ holdB: 'pen', lean: 7 + [0, 1, .5][i], head: { tilt: 18 + [0, 1, 2][i] }, aB: PENK(KC, KRA, cu, .6, SCR[i], 62 + [0, 4, -3][i]), fr: 1 });
+  V2.catch_sign_v2 = { loop: false, hero: 10, keys: [
+    X(FS, { head: { tilt: -22 }, expr: 'happy', aF: am(.44, .56, 'relax', 1, 30), fr: 3 }),                           // 0 looks up (the card drifting down)
+    X(FS, { lean: -6, head: { tilt: -26 }, expr: 'happy', aF: am(.54, .14, 'open', 1, -20), fr: 2 }),                   // 1 the hand rises (near the start: eased)
+    X(FS, { lean: -9, head: { tilt: -32 }, expr: 'happy', aF: am(.60, -.60, 'open', -1, -70), fr: 5 }),                 // 2 reaches up, palm open: waits
+    X(FS, { lean: -8, head: { tilt: -30 }, expr: 'happy', holdF: 'card', aF: am(.60, -.54, 'grip', -1, 0, 'front', { ra: -40, cs: FCS }), fr: 2 }),   // 3 the catch
+    X(FS, { lean: 2, head: { tilt: 8 }, expr: 'happy', holdF: 'card', aF: am(.52, .22, 'grip', 1, 0, 'front', { ra: -24, cs: FCS }), fr: 4 }),     // 4 brings it down, looks at it
+    SG({ lean: 6, head: { tilt: 16 }, fr: 3 }),                                                                         // 5 lays it on his knee
+    SG({ lean: 6, head: { tilt: 12 }, aB: am(.26, .30, 'relax', 1, -60, 'front'), fr: 2 }),                              // 6 the far hand to the vest
+    SG({ lean: 5, head: { tilt: 14 }, holdB: 'pen', aB: am(.44, .22, 'grip', 1, 0, 'front', { ra: -70 }), fr: 2 }),       // 7 the pen out, across
+    SG({ lean: 7, head: { tilt: 18 }, holdB: 'pen', aB: PENK(KC, KRA, -.40, .6, [0, -.25], 62), fr: 2 }),                 // 8 the pen set on the line
+    SCRIB(-.30, 0), SCRIB(-.30, 1), SCRIB(-.30, 2),                                                                     // 9-11 the scribble loop
+    SCRIB(.05, 0), SCRIB(.05, 1), SCRIB(.05, 2),                                                                        // 12-14 the loop, further along
+    SG({ lean: 4, head: { tilt: 10 }, holdB: 'pen', aB: PENK(KC, KRA, .70, .2, [.2, -.6], 40), fr: 2 }),                 // 15 the flourish (up and off the end)
+    SG({ lean: 7, head: { tilt: 18 }, holdB: 'pen', aB: PENK(KC, KRA, .72, .6, [0, 0], 66), fr: 2 }),                     // 16 the tap
+    SG({ lean: 2, head: { tilt: 6 }, expr: 'serene', holdB: 'pen', aB: PENK(KC, KRA, .72, .6, [.1, -.7], 56), fr: 4 }),    // 17 pen up: satisfied
+    X(FS, { lean: 0, head: { tilt: 4 }, expr: 'serene', holdF: 'card', holdB: 'pen', aF: CARDK([-.95, -1.10], 6, { hs: 'relax' }), aB: am(.36, .56, 'grip', 1, 0, 'front', { ra: 10 }), fr: 4 }),   // 18 sets it in his lap
+    X(FS, { head: { tilt: -6 }, expr: 'serene', holdF: 'card', holdB: 'pen', aF: CARDK([-.95, -1.10], 6, { hs: 'relax' }), aB: am(.34, .60, 'grip', 1, 0, 'front', { ra: 14 }), fr: 10, settle: 1 })] };   // 19 settled
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton
@@ -1662,6 +1697,8 @@
     const kD = env.depth || 1;   // < 1: the table runs toward camera, so reach and thighs foreshorten in x
     const tbl = v => [env.tableX + v[0] * A * kD, -env.tableH + v[1] * A];
     const carryAt = () => add(shB, [0, -ch.armW.up * .62]);   // Ep01: the far shoulder's top (the column's contact)
+    // Ep01 §12: aX.kn 'F' | 'B' = that knee + aX.ko (hand sizes; default [0, -.5], above it); never past the arm's reach
+    const kneeAt = (q, H, sh, A) => { const ko = q.ko || [0, -.5], w = add(LG[q.kn].knee, [ko[0] * H, ko[1] * H]), v = sub(w, sh), dv = len(v); return dv > A * .995 ? add(sh, mul(v, A * .995 / dv)) : w; };
     const arm = (q, sh, side) => {
       q = q || {};
       // v2 aX.st: the arm stretches (0.15-0.25 = a reach that grows 15-25%): bones and the hand target both lengthen
@@ -1675,6 +1712,7 @@
         const am0 = env['aim' + side], ao = q.ao || [0, 0];
         const ap = am0 || q.ap;   // (q.ap is already in env.aim via figure(); kept for skeleton() called on its own)
         if (ap) { wr = add(ap, [ao[0] * H, ao[1] * H]); const v = sub(wr, sh), dv = len(v); if (dv > A * .995) wr = add(sh, mul(v, A * .995 / dv)); }
+        else if (q.kn && LG) wr = kneeAt(q, H, sh, A);
         else { const h = q.h || [0, .95]; wr = add(sh, [h[0] * A, h[1] * A]); }
       }
       else if (q.at === 'mouth') wr = fk ? sub(hp(.32, -.18), mul(fdir, H * FORK.tip * .96)) : add(hp(.34, -.10), [H * .1, H * .5]);
@@ -1684,6 +1722,7 @@
         const ck = env.carryK || 1, c0 = carryAt(), co = q.co || (side === 'F' ? [70, -6] : [-48, -60]), wo = q.wo || (side === 'F' ? [-.32, .12] : [0, .32]);
         wr = add(c0, [co[0] * ck + wo[0] * H, co[1] * ck + wo[1] * H]); }
       else if (q.ft && LG) { const fo = q.fo || [0, -.5]; wr = add(LG[q.ft].ank, [fo[0] * H, fo[1] * H]); }                // at a shoe (lacing)
+      else if (q.kn && LG) wr = kneeAt(q, H, sh, A);   // Ep01 §12: at a knee (a card on the knee, a hand in the lap)
       else if (q.tb && hasT) wr = fk ? sub(tbl(q.tb), mul(fdir, H * FORK.tip)) : tbl(q.tb);   // a fork's tb is where its TIP goes
       else { const h = q.h || [0, .95]; wr = add(sh, [h[0] * A, h[1] * A]); }
       let el;
@@ -2391,12 +2430,20 @@
   function drawHeld(P, g, ch, kind, wr, ang, H, q, side) {
     const d = [Math.cos(ang), Math.sin(ang)], n = perp(d), fc = add(wr, mul(d, .30 * H));
     const L = (u, v, c) => { const r = add(fc, add(mul(d, u * H), mul(n, v * H))); return c ? [r[0], r[1], 1] : r; };
+    const cardFrame = () => { const w = .94 * q.cs, h = .68 * q.cs, u = .22 + w / 2, v = q.cv || 0; return { u, v, w: w * H, h: h * H, c: L(u, v) }; };
     if (typeof kind === 'function') {
       P.flush(); const M = o_M0.inverse().multiply(g.getTransform());
       const pt = v => { const r = M.transformPoint(new DOMPoint(v[0], v[1])); return [r.x, r.y]; };
-      const a = pt(fc), b = pt(add(fc, d));
-      g.save(); g.setTransform(o_M0); kind(g, { wrist: pt(wr), fist: a, angle: Math.atan2(b[1] - a[1], b[0] - a[0]), H: dist(a, pt(add(fc, mul(d, H)))), side }); g.restore();
-      return fc;
+      const a = pt(fc), b = pt(add(fc, d)), arg = { wrist: pt(wr), fist: a, angle: Math.atan2(b[1] - a[1], b[0] - a[0]), H: dist(a, pt(add(fc, mul(d, H)))), side };
+      // Ep01 §12: on a key with q.cs (a card held by its edge), the card's frame in page px, for World's movingCard
+      // (origin = its centre, 300 wide): card {x, y, rot, s, w, h}. The card's x axis runs away from the fist.
+      const cc = q.cs ? cardFrame() : null;
+      if (cc) { const c = pt(cc.c), ex = sub(pt(add(cc.c, d)), c), mir = M.a * M.d - M.b * M.c < 0, w = cc.w * dist(a, pt(add(fc, mul(d, H)))) / H;
+        arg.card = { x: c[0], y: c[1], rot: Math.atan2(mir ? -ex[1] : ex[1], mir ? -ex[0] : ex[0]), s: w / 300, w, h: w * cc.h / cc.w }; }
+      g.save(); g.setTransform(o_M0); const r = kind(g, arg); g.restore();
+      // the function may return the prop's centre (page px, [x, y] or {x, y}): that becomes info.propF / propB
+      if (r && (Array.isArray(r) || r.x != null)) { const v = M.inverse().transformPoint(new DOMPoint(Array.isArray(r) ? r[0] : r.x, Array.isArray(r) ? r[1] : r.y)); return [v.x, v.y]; }
+      return cc ? cc.c : fc;
     }
     if (kind === 'stamp') {
       const wood = '#9a6b45';
@@ -2416,6 +2463,13 @@
       P.shape([capsule(L(-.34, .02), L(.70, -.02), .06 * H, .045 * H)], INK, 0);
       P.line(seg(L(-.30, .06), L(-.05, .06)), 1.2, PROP_WHITE);
       return L(.76, -.02);
+    }
+    if (kind === 'card' && q.cs) {   // Ep01 §12: a bigger card held by its near edge (q.cs size, q.cv its centre across the hand)
+      const cc = cardFrame(), w = cc.w / 2 / H, h = cc.h / 2 / H, u = cc.u, v = cc.v, i = .07 * q.cs;
+      P.shape([blob([L(u - w, v - h, 1), L(u + w, v - h, 1), L(u + w, v + h, 1), L(u - w, v + h, 1)])], PROP_WHITE, .7);
+      P.line(blob([L(u - w + i, v - h + i, 1), L(u + w - i, v - h + i, 1), L(u + w - i, v + h - i, 1), L(u - w + i, v + h - i, 1)]), .6);
+      P.line(seg(L(u - w * .47, v + h * .6), L(u + w * .8, v + h * .6)), .9);   // the line to sign on (where World's card has it)
+      return cc.c;
     }
     if (kind === 'card') {
       const c = [L(.30, .10, 1), L(1.24, .10, 1), L(1.24, .78, 1), L(.30, .78, 1)];
@@ -2666,6 +2720,12 @@
     if (p.seat) { out.seat = tp([S.root[0], -env.seatH]); out.table = tp([env.tableX, -env.tableH]); }
     if (P.extra.propF) out.propF = tp(P.extra.propF);
     if (P.extra.propB) out.propB = tp(P.extra.propB);
+    for (const sd of ['F', 'B']) if (out['prop' + sd]) {   // Ep01 §14: the tea things by name (teapot: its spout tip; teacup: its rim's centre)
+      if (o_hold[sd] === 'teapot') out.spout = out['prop' + sd]; else if (o_hold[sd] === 'teacup') out.cupRim = out['prop' + sd]; }
+    if (p.seat) {   // Ep01 §12: the lap, the top of the near thigh's trouser line a little past its middle (a lap stack's base)
+      const Lg = S.lF, t = norm(sub(Lg.knee, Lg.hip)), hw = ((ch.bottom || {}).w ? ch.bottom.w[0] : ch.legW.thigh * 1.2) * .5;
+      out.lap = tp(add(lerp2(Lg.hip, Lg.knee, .55), [t[1] * hw, -t[0] * hw]));
+    }
     if (S.carry) { out.carry = tp(S.carry); out.carryScale = scale * (o.carryK || 1); out.carryFlip = facing < 0; }   // Ep01 §7
     if (V2_NAMES.includes(pn) || o.tips) for (const sd of ['F', 'B']) if (P.extra['tip' + sd]) out['tip' + sd] = tp(P.extra['tip' + sd]);   // v2: a pointing fingertip (finger_push)
     if (ch.ep) {   // Ep01 cast: toe tips (for World's shoe props and the scuff) and the hat top

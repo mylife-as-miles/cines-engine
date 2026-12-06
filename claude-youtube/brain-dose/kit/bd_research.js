@@ -129,6 +129,23 @@
   }
   // text width including letter spacing (canvas measureText already includes it in Chromium)
   function tw(g, s) { return g.measureText(s).width; }
+  // The edge guard (opt-in: BDR.setEdge(margin)). Never a partial word: a piece of type whose box (in device px,
+  // through the current transform) comes within `margin` 1080p px of the frame edge fades out, and it is gone before
+  // the edge reaches it. Off (0) by default: every page that does not turn it on draws exactly as before.
+  // BDR.textLog = [] records every guarded piece {s, x0, y0, x1, y1 (device px), a (its alpha)} for an edge sweep.
+  let EDGE = 0;
+  function edgeAlpha(g, x, y, w, h, s) {
+    if ((!EDGE && !api.textLog) || !g.getTransform || !g.canvas) return 1;
+    const m = g.getTransform(), cw = g.canvas.width, ch = g.canvas.height;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) {
+      const X = m.a * px + m.c * py + m.e, Y = m.b * px + m.d * py + m.f;
+      x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y);
+    }
+    const d = Math.min(x0, y0, cw - x1, ch - y1), a = EDGE ? clamp(d / (EDGE * cw / W), 0, 1) : 1;
+    if (api.textLog && cw >= 64) api.textLog.push({ s: String(s || ''), x0, y0, x1, y1, a: a * g.globalAlpha });
+    return a;
+  }
   function cues(name, o) { return Object.assign({}, CUES[name], (o && o.cues) || {}); }
 
   // ------------------------------------------------------------------ type pieces
@@ -145,9 +162,10 @@
   function label(g, text, x, y, o) {
     o = o || {}; const role = o.role || 'label';
     g.save(); const s = font(g, role, o.size); g.textBaseline = 'alphabetic'; g.textAlign = o.align || 'left';
-    g.fillStyle = o.colour || T.forest; const str = up(role, text); g.fillText(str, x, y);
-    const w = tw(g, str); ls(g, 0); g.restore();
-    const x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+    const str = up(role, text), w = tw(g, str), x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+    const ea = edgeAlpha(g, x0, y - s * 0.75, w, s, str);
+    if (ea > 0) { g.globalAlpha *= ea; g.fillStyle = o.colour || T.forest; g.fillText(str, x, y); }
+    ls(g, 0); g.restore();
     return { x: x0, y: y - s * 0.75, w, h: s };
   }
 
@@ -159,6 +177,8 @@
     const k = o.t == null ? 1 : prog(o.t, 0, 2), sc = o.t == null ? 1 : [0.9, 1.06, 1][Math.min(2, D(o.t))];
     if (k <= 0) { ls(g, 0); g.restore(); return { x: x0, y: y0, w: bw, h: bh }; }
     g.translate(x0 + bw / 2, y); g.scale(sc, sc); g.translate(-(x0 + bw / 2), -y);
+    const ea = edgeAlpha(g, x0, y0, bw, bh, str); if (ea <= 0) { ls(g, 0); g.restore(); return { x: x0, y: y0, w: bw, h: bh }; }
+    g.globalAlpha *= ea;
     if (kind === 'solid') { g.fillStyle = col; rr(g, x0, y0, bw, bh, bh / 2); g.fill(); g.fillStyle = o.ink || T.white; }
     else { g.strokeStyle = col; g.lineWidth = Math.max(2, s * 0.1); rr(g, x0 + 1.5, y0 + 1.5, bw - 3, bh - 3, bh / 2); g.stroke(); g.fillStyle = o.ink || col; }
     g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(str, x0 + padX, y + s * 0.04);
@@ -174,7 +194,9 @@
     const bw = w + s * 1.1, bh = s * 1.55;
     let sc = 1, a = 1;
     if (o.t != null) { const d = D(o.t); if (d < 0) { ls(g, 0); g.restore(); return null; } sc = [1.35, 0.92, 1][Math.min(2, d)]; a = d === 0 ? 0.35 : 1; }
-    g.translate(x, y); g.rotate(ang); g.scale(sc, sc); g.globalAlpha = a;
+    g.translate(x, y); g.rotate(ang); g.scale(sc, sc);
+    const ea = edgeAlpha(g, -bw / 2, -bh / 2, bw, bh, str); if (ea <= 0) { ls(g, 0); g.restore(); return { x: x - bw / 2, y: y - bh / 2, w: bw, h: bh }; }
+    g.globalAlpha = EDGE ? g.globalAlpha * a * ea : a;   // (guard off: as before, the slam's own alpha)
     // draw ink into an offscreen layer so the wear can knock it back
     const cw = Math.ceil(bw + 20), ch = Math.ceil(bh + 20), off = (typeof OffscreenCanvas !== 'undefined') ? new OffscreenCanvas(cw * 2, ch * 2) : null;
     const paint = (q, k) => {
@@ -205,6 +227,8 @@
     font(g, 'plaqueL', o.size ? o.size * 0.65 : null); const w2 = o.line ? tw(g, o.line) : 0;
     const w = o.w || Math.max(w1, w2) + ts * 1.6, h = o.line ? ts * 2.9 : ts * 1.9;
     if (o.t != null && D(o.t) < 0) { ls(g, 0); g.restore(); return null; }
+    const ea = edgeAlpha(g, x - 4, y - 4, w + 8, h + 8, title); if (ea <= 0) { ls(g, 0); g.restore(); return { x, y, w, h }; }
+    g.globalAlpha *= ea;
     g.fillStyle = o.edge || T.ochre; rr(g, x - 4, y - 4, w + 8, h + 8, 8); g.fill();
     g.fillStyle = o.fill || T.cream; rr(g, x, y, w, h, 5); g.fill();
     g.fillStyle = o.edge || T.ochre; [[x + 12, y + 12], [x + w - 12, y + 12], [x + 12, y + h - 12], [x + w - 12, y + h - 12]].forEach(([a, b]) => { g.beginPath(); g.arc(a, b, 3.5, 0, TAU); g.fill(); });
@@ -227,6 +251,9 @@
     const pad = 22, gap = 10, line1 = wN + 12 + wA + gap + wJ, w = Math.max(line1, wD) + pad * 2 + 8, h = o.detail ? 92 : 62;
     const x0 = o.align === 'right' ? x - w : x;
     const k = o.t == null ? 1 : prog(o.t, 0, 2);
+    const ea = edgeAlpha(g, x0, y, w, h, nStr + ' ' + a); if (ea <= 0) { ls(g, 0); g.restore(); return { x: x0, y, w, h }; }
+    g.globalAlpha *= ea;
+    if (o.pulse && o.pulse !== 1) { const p = o.pulse; g.translate(x0, y + h / 2); g.scale(p, p); g.translate(-x0, -(y + h / 2)); }   // a beat: grows from its left edge
     g.beginPath(); g.rect(x0 - 2, y - 2, (w + 4) * k, h + 4); g.clip();
     g.fillStyle = o.fill || T.white; rr(g, x0, y, w, h, 6); g.fill();
     g.fillStyle = o.bar || T.ochre; g.fillRect(x0, y, 8, h);
@@ -347,9 +374,12 @@
     if (t != null && !on(t, c0)) return;
     const d = t == null ? 99 : D(t) - D(c0);
     const sc = d === 0 ? 1.12 : d === 1 ? 0.96 : 1;
-    const sway = t == null ? 0 : (Math.floor(D(t) / 8) % 2 ? 1 : -1) * (phase ? -1 : 1) * 1.2 * Math.PI / 180;
+    // o.sway(t, phase) -> radians overrides the default counter-phase sway (e.g. a pendulum through a hold)
+    const sway = t == null ? 0 : o.sway ? o.sway(t, phase) : (Math.floor(D(t) / 8) % 2 ? 1 : -1) * (phase ? -1 : 1) * 1.2 * Math.PI / 180;
     g.save(); g.translate(cx, cy - 60); g.rotate(sway); g.scale(sc, sc); g.translate(0, 60);
     font(g, 'label'); const s = up('label', text), w = tw(g, s) + 76, h = 92;
+    const ea = edgeAlpha(g, -w / 2 + 38, -h / 2 + 24, w - 76, h - 48, s); if (ea <= 0) { ls(g, 0); g.restore(); return; }
+    g.globalAlpha *= ea;
     g.fillStyle = o.card || T.white; rr(g, -w / 2, -h / 2, w, h, 14); g.fill();
     g.fillStyle = o.cardInk || T.forest; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 3, 3);
     g.strokeStyle = o.string || T.white; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -h / 2); g.lineTo(0, -cy - 40); g.stroke();
@@ -377,34 +407,57 @@
     });
   }
 
+  // conditions: optional finer cues (each defaults to the old behaviour): cross (the X over the passed bottle; default
+  // earlier), arrow / arrowR (the earlier -> later arrow in each half; default earlier / earlierR), wave (the people hop
+  // in a ripple, one beat), hop (the left group hops: "the people who had imagined passing it up"), pulse ([cues]: the
+  // X re-strikes). With t, a heading pops in (2 drawings).
   function conditions(g, box, o) {
     o = o || {}; const c = cues('conditions', o), t = o.t;
+    const pop = cc => t == null || cc == null ? 1 : [1.12, 0.97, 1][Math.min(2, D(t) - D(cc))];
     within(g, box, () => {
       g.fillStyle = o.bg || T.cream; g.fillRect(0, 0, W, H);
       divider(g, t, c.split, T.forest, 840);
       const heads = [[o.left || 'PRIOR PASS', W * 0.25, c.left], [o.right || 'NO PRIOR PASS', W * 0.75, c.right]];
-      heads.forEach(([s, x, cc]) => { if (t == null || on(t, cc)) label(g, s, x, 170, { align: 'center', colour: T.forest }); });
+      heads.forEach(([s, x, cc]) => { if (t == null || on(t, cc)) { const k = o.popHeads ? pop(cc) : 1; g.save(); g.translate(x, 155); g.scale(k, k); g.translate(-x, -155); label(g, s, x, 170, { align: 'center', colour: T.forest }); g.restore(); } });
       [W * 0.25, W * 0.75].forEach((cx, i) => {
         // earlier occasion (left only) -> later opportunity (both, identical)
         const ex = cx - 230, lx = cx + 170, by = 640;
         g.strokeStyle = T.forest; g.lineWidth = 3; g.globalAlpha = 0.6;
         g.beginPath(); g.moveTo(ex - 120, by + 4); g.lineTo(ex + 120, by + 4); g.moveTo(lx - 130, by + 4); g.lineTo(lx + 130, by + 4); g.stroke(); g.globalAlpha = 1;
-        if (t == null || on(t, i === 0 ? c.earlier : (c.earlierR != null ? c.earlierR : c.earlier))) {
+        const ce = i === 0 ? c.earlier : (c.earlierR != null ? c.earlierR : c.earlier);
+        if (t == null || on(t, ce)) {
           if (i === 0) {
-            bottle(g, ex, by, 0.95, { outline: true, line: T.forest });
-            g.strokeStyle = T.terracotta; g.lineWidth = 7; g.lineCap = 'round';
-            g.beginPath(); g.moveTo(ex - 52, by - 200); g.lineTo(ex + 52, by - 40); g.moveTo(ex + 52, by - 200); g.lineTo(ex - 52, by - 40); g.stroke();
+            const k = o.popEarlier ? pop(ce) : 1; g.save(); g.translate(ex, by); g.scale(k, k); g.translate(-ex, -by);
+            bottle(g, ex, by, 0.95, { outline: true, line: T.forest }); g.restore();
+            const cc = c.cross != null ? c.cross : c.earlier;
+            if (t == null || on(t, cc)) {   // the X: one stroke, then the other (with t), and it re-strikes on each pulse
+              const n = t == null || c.cross == null ? 2 : Math.min(2, D(t) - D(cc) + 1);
+              let pk = 1; (c.pulse || []).forEach(pc => { if (t != null && on(t, pc) && D(t) - D(pc) < 2) pk = [1.18, 1.05][D(t) - D(pc)]; });
+              g.save(); g.translate(ex, by - 120); g.scale(pk, pk); g.translate(-ex, -(by - 120));
+              g.strokeStyle = T.terracotta; g.lineWidth = 7; g.lineCap = 'round';
+              g.beginPath(); g.moveTo(ex - 52, by - 200); g.lineTo(ex + 52, by - 40); if (n >= 2) { g.moveTo(ex + 52, by - 200); g.lineTo(ex - 52, by - 40); } g.stroke(); g.restore();
+            }
           } else { g.strokeStyle = T.forest; g.globalAlpha = 0.35; g.lineWidth = 3; rr(g, ex - 60, by - 230, 120, 230, 14); g.stroke(); g.globalAlpha = 1; }
-          g.fillStyle = T.forest; g.beginPath(); g.moveTo(cx - 36, by - 110); g.lineTo(cx - 66, by - 126); g.lineTo(cx - 66, by - 94); g.closePath(); g.fill();
-          g.fillRect(cx - 120, by - 114, 56, 8);
+        }
+        const ca = i === 0 ? (c.arrow != null ? c.arrow : c.earlier) : (c.arrowR != null ? c.arrowR : ce);
+        if (t == null || on(t, ca)) {   // the arrow, earlier -> later (with t it grows over 2 drawings)
+          const k = t == null || (c.arrow == null && c.arrowR == null) ? 1 : prog(t, ca, 2);
+          g.fillStyle = T.forest; g.save(); if (k < 1) { g.beginPath(); g.rect(cx - 122, by - 130, 90 * k, 40); g.clip(); }
+          g.beginPath(); g.moveTo(cx - 36, by - 110); g.lineTo(cx - 66, by - 126); g.lineTo(cx - 66, by - 94); g.closePath(); g.fill();
+          g.fillRect(cx - 120, by - 114, 56, 8); g.restore();
         }
         if (t == null || on(t, c.later)) {
           const k = t == null ? 1 : prog(t, c.later, 3);
           g.fillStyle = T.white; rr(g, lx - 120, by - 300 + (1 - k) * -40, 240, 300, 18); g.fill();
           bottle(g, lx, by - 18 + (1 - k) * -40, 1.05, { colour: T.forest });
         }
-        // a small group (no counts: this study gets no numbers)
-        for (let p = 0; p < 7; p++) person(g, cx - 210 + p * 70, 810, 92, { fill: T.forest, outline: false });
+        // a small group (no counts: this study gets no numbers); wave: a ripple hop; hop: the left group hops twice
+        for (let p = 0; p < 7; p++) {
+          let dy = 0;
+          if (t != null && c.wave != null && on(t, c.wave)) { const d = D(t) - D(c.wave) - Math.floor((i * 7 + p) / 2); if (d >= 0 && d < 3) dy = [-14, -8, 0][d]; }
+          if (t != null && i === 0 && c.hop != null && on(t, c.hop)) { const d = D(t) - D(c.hop) - (p % 2); if (d >= 0 && d < 6) dy = [-22, -10, 0, -16, -6, 0][d]; }
+          person(g, cx - 210 + p * 70, 810 + dy, 92, { fill: T.forest, outline: false });
+        }
       });
       if (t == null || on(t, c.same)) {
         // One bracket over BOTH later cards: both groups face the same later occasion. (Not an "=",
@@ -417,7 +470,8 @@
         g.stroke();
         font(g, 'kicker', o.sameSize || 26); const s = up('kicker', o.same || 'SAME LATER OCCASION'), w = tw(g, s);
         g.fillStyle = o.bg || T.cream; g.fillRect(W / 2 - w / 2 - 22, y - 26, w + 44, 52);
-        g.fillStyle = T.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, W / 2, y + 9);
+        const ea = edgeAlpha(g, W / 2 - w / 2, y - 12, w, 26, s); g.globalAlpha *= ea;
+        g.fillStyle = T.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; if (ea > 0) g.fillText(s, W / 2, y + 9);
         ls(g, 0); g.restore();
       }
       if (t == null || on(t, c.caption)) {
@@ -471,10 +525,11 @@
         const lx = right ? Math.max(p[0] + 60, cx + R + 80) : Math.min(p[0] - 60, cx - R - 80);
         g.strokeStyle = T.forest; g.lineWidth = 2; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(lx, p[1]); g.stroke();
         font(g, 'landing'); const str = up('landing', s), w = tw(g, str) + 40, h = 56, x0 = right ? lx : lx - w;
-        const hot = i < arrived;
+        const hot = i < arrived, ea = edgeAlpha(g, x0, p[1] - h / 2, w, h, str);
+        g.save(); g.globalAlpha *= ea;
         g.fillStyle = hot ? T.forest : T.white; rr(g, x0, p[1] - h / 2, w, h, 10); g.fill();
         g.strokeStyle = T.forest; g.lineWidth = 2.5; rr(g, x0, p[1] - h / 2, w, h, 10); g.stroke();
-        g.fillStyle = hot ? T.white : T.forest; g.globalAlpha = hot ? 1 : 0.45; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(str, x0 + 20, p[1] + 2); g.globalAlpha = 1; ls(g, 0);
+        g.fillStyle = hot ? T.white : T.forest; g.globalAlpha = (hot ? 1 : 0.45) * ea; g.textAlign = 'left'; g.textBaseline = 'middle'; if (ea > 0) g.fillText(str, x0 + 20, p[1] + 2); g.restore(); g.globalAlpha = 1; ls(g, 0);
       });
       if (more > 0) {   // climbing on past the last landing: the newest step, a small hop each time
         const it = items[shown - 1], mid = (it.a0 + it.a1) / 2, p = P(mid, (R + r) / 2 + 30, 0);
@@ -532,8 +587,15 @@
     });
   }
 
+  // a beat on something already up: 2 drawings of pop after each cue in the list (1 otherwise)
+  function beatK(t, list, ks) { let k = 1; if (t == null || !list) return k; ks = ks || [1.14, 0.96]; for (const cc of [].concat(list)) { const d = D(t) - D(cc); if (cc != null && d >= 0 && d < ks.length) k = ks[d]; } return k; }
+  function scaleAbout(g, x, y, kx, ky) { g.translate(x, y); g.scale(kx, ky == null ? kx : ky); g.translate(-x, -y); }
+  // bars: o.beats {cat: [[i, cue], ...], value: [[i, cue]], bar: [[i, cue]], title: [cue]} = 2-drawing pops on what is
+  // already there (no new data); cues.gap: a dashed level line from the first bar's top across to the second, and a
+  // bracket on the gap (no number on it). Without them it draws as before.
   function bars(g, box, o) {
-    o = o || {}; const c = cues('bars', o), t = o.t;
+    o = o || {}; const c = cues('bars', o), t = o.t, B = o.beats || {};
+    const beatsOf = (kind, i) => (B[kind] || []).filter(e => e[0] === i).map(e => e[1]);
     const data = o.bars || [{ label: '3 WEEKS', k: 10, n: 32 }, { label: '2 MONTHS', k: 2, n: 32 }];
     within(g, box, () => {
       g.fillStyle = o.bg || T.cream; g.fillRect(0, 0, W, H);
@@ -542,7 +604,7 @@
       // hairline grid + ticks, 0 to 100 %
       [0, 25, 50, 75, 100].forEach(v => {
         const y = pct(v); g.fillStyle = v === 0 ? T.forest : T.grid; g.fillRect(x0, y - (v === 0 ? 1.5 : 0.75), (x1 - x0) * ka, v === 0 ? 3 : 1.5);
-        if (ka >= 1) { font(g, 'tick'); g.fillStyle = T.soft; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(v + '%', x0 - 18, y); ls(g, 0); }
+        if (ka >= 1) { font(g, 'tick'); g.fillStyle = T.soft; g.textAlign = 'right'; g.textBaseline = 'middle'; const tw_ = tw(g, v + '%'), ea = edgeAlpha(g, x0 - 18 - tw_, y - 12, tw_, 24, v + '%'); if (ea > 0) { g.save(); g.globalAlpha *= ea; g.fillText(v + '%', x0 - 18, y); g.restore(); } ls(g, 0); }
       });
       const bw = 150, slots = data.length, step = (x1 - x0) / slots;
       data.forEach((b, i) => {
@@ -550,17 +612,29 @@
         const p = Math.round(100 * b.k / b.n), cx = x0 + step * (i + 0.5);
         if (t == null || on(t, cue)) {
           const k = t == null ? 1 : prog(t, cue, 4), top = pct(p * k), r = Math.min(10, (y0 - top) / 2);
+          const bk = beatK(t, beatsOf('bar', i), [0.86, 1.08]), bx = bk === 1 ? 1 : bk < 1 ? 1.08 : 0.97;
+          g.save(); if (bk !== 1) scaleAbout(g, cx, y0, bx, bk);
           g.fillStyle = o.barColour || T.forest;
           g.beginPath(); g.moveTo(cx - bw / 2, y0); g.lineTo(cx - bw / 2, top + r); g.quadraticCurveTo(cx - bw / 2, top, cx - bw / 2 + r, top);
           g.lineTo(cx + bw / 2 - r, top); g.quadraticCurveTo(cx + bw / 2, top, cx + bw / 2, top + r); g.lineTo(cx + bw / 2, y0); g.closePath(); g.fill();
-          if (k >= 1) label(g, p + '%', cx, top - 22, { role: 'value', align: 'center', colour: T.ink });
+          g.restore();
+          const vk = beatK(t, beatsOf('value', i)), vy = y0 - (y0 - top) * bk;
+          if (k >= 1) { g.save(); if (vk !== 1) scaleAbout(g, cx, vy - 46, vk); label(g, p + '%', cx, vy - 22, { role: 'value', align: 'center', colour: T.ink }); g.restore(); }
           label(g, `${b.k} of ${b.n}`, cx, y0 + 96, { role: 'count', align: 'center', colour: T.soft });
         }
-        label(g, b.label, cx, y0 + 54, { role: 'cat', align: 'center', colour: T.forest });
+        { const ck = beatK(t, beatsOf('cat', i)); g.save(); if (ck !== 1) scaleAbout(g, cx, y0 + 42, ck); label(g, b.label, cx, y0 + 54, { role: 'cat', align: 'center', colour: T.forest }); g.restore(); }
       });
-      if (t == null || on(t, c.title)) tag(g, o.title || 'ACTUAL REDEMPTION', 1050, 150, { kind: 'solid', colour: T.forest, align: 'center', t: t == null ? null : t - c.title });
+      if (c.gap != null && t != null && on(t, c.gap) && data.length >= 2) {   // the gap: level line from bar 1's top, a bracket at bar 2
+        const p0 = Math.round(100 * data[0].k / data[0].n), p1 = Math.round(100 * data[1].k / data[1].n), ya = pct(p0), yb = pct(p1);
+        const xa = x0 + step * 0.5 + bw / 2, xb = x0 + step * 1.5 + bw / 2 + 34, kL = prog(t, c.gap, 3), kB = prog(t, c.gap + 3 / 12, 2);
+        g.save(); g.strokeStyle = T.terracotta; g.lineWidth = 4; g.lineCap = 'round'; g.setLineDash([14, 12]);
+        g.beginPath(); g.moveTo(xa + 6, ya); g.lineTo(xa + 6 + (xb - xa - 6) * kL, ya); g.stroke(); g.setLineDash([]);
+        if (on(t, c.gap + 3 / 12)) { const ym = ya + (yb - ya) * kB; g.lineWidth = 5; g.beginPath(); g.moveTo(xb - 12, ya); g.lineTo(xb, ya); g.lineTo(xb, ym); if (kB >= 1) g.lineTo(xb - 12, yb); g.stroke(); }
+        g.restore();
+      }
+      if (t == null || on(t, c.title)) { const tk = beatK(t, B.title); g.save(); if (tk !== 1) scaleAbout(g, 1050, 150, tk); tag(g, o.title || 'ACTUAL REDEMPTION', 1050, 150, { kind: 'solid', colour: T.forest, align: 'center', t: t == null ? null : t - c.title }); g.restore(); }
       if (o.caveat !== false && (t == null || on(t, c.caveat))) label(g, o.caveat || 'Small study, not a universal rate', 1050, 944, { role: 'note', align: 'center', colour: T.ink });
-      if (o.source !== false) sourceCard(g, 96, 54, Object.assign({ n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5' }, o.source || {}, { t: t == null ? null : t - c.source }));
+      if (o.source !== false) sourceCard(g, 96, 54, Object.assign({ n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5' }, o.source || {}, { t: t == null ? null : t - c.source, pulse: beatK(t, B.source, [1.05, 1.015]) }));
     });
   }
 
@@ -600,9 +674,10 @@
     });
   }
 
-  root.BDR = {
+  const api = root.BDR = {
     W, H, T, TYPE, SANS, PLAQUE, fonts, font, D, prog, rng, within,
-    wordmark, label, tag, stamp, plaque, sourceCard, calendar, person, bottle, cushion,
+    wordmark, label, tag, stamp, plaque, sourceCard, calendar, person, bottle, cushion, edgeAlpha,
+    setEdge: m => { EDGE = +m || 0; }, textLog: null,
     choice, conditions, loop, sample, bars, scale, CUES, BUILD, checkHolds,
     pct: (k, n) => Math.round(100 * k / n),
   };

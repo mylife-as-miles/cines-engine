@@ -1,9 +1,9 @@
 {
   "episode": "ep01",
   "fps": 24,
-  "frames": 11160,
-  "duration": 465,
-  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 465.05 s)",
+  "frames": 11154,
+  "duration": 464.75,
+  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 464.75 s)",
   "provisional_sections": [],
   "rule": "frames [f0, f1) on the episode clock (t = 0 = first frame = 0.000 s of vo.wav). Act 1 ends on the lid snap cut (EP01.html T.black, frame 1144) and cuts straight into §3. A boundary between sections a and b sits mid-way through the silence between them on an even frame; the last act ends after §18 plus its silent lacing (gap) plus the 12 s of §19. Rules live in src/ep01_common.js (EP.ACTS); regenerate with node src/sync.js acts.",
   "acts": [
@@ -72,10 +72,10 @@
       "page": "src/ep01_act4.html",
       "mode": "act4",
       "f0": 6754,
-      "f1": 9202,
+      "f1": 9194,
       "t0": 281.417,
-      "t1": 383.417,
-      "frames": 2448,
+      "t1": 383.083,
+      "frames": 2440,
       "part": "out/parts/ep01_act4.mkv"
     },
     {
@@ -89,11 +89,11 @@
       "owner": "Look B",
       "page": "src/ep01_act5.html",
       "mode": "act5",
-      "f0": 9202,
-      "f1": 11160,
-      "t0": 383.417,
-      "t1": 465,
-      "frames": 1958,
+      "f0": 9194,
+      "f1": 11154,
+      "t0": 383.083,
+      "t1": 464.75,
+      "frames": 1960,
       "part": "out/parts/ep01_act5.mkv"
     }
   ]

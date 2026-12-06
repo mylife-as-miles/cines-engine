@@ -1,7 +1,7 @@
 {
  "file": "audio/vo/vo.wav",
  "sr": 48000,
- "duration": 465.05,
+ "duration": 464.75,
  "voice": "voice_6hu17124neiz",
  "model": "gemini-3.8-flash-tts",
  "head_s": 1.0,
@@ -25,7 +25,7 @@
    18.759,
    46.717
   ],
-  "duration": 465.05,
+  "duration": 464.75,
   "beats": {
    "Q1": [
     34.059,
@@ -89,20 +89,20 @@
    369.51
   ],
   "P15": [
-   371.31,
-   382.44
+   371.01,
+   382.14
   ],
   "P16": [
-   384.44,
-   411.56
+   384.14,
+   411.26
   ],
   "P17": [
-   412.76,
-   428.58
+   412.46,
+   428.28
   ],
   "P18": [
-   430.58,
-   444.05
+   430.28,
+   443.75
   ]
  },
  "lines": [
@@ -1775,11 +1775,11 @@
    "para": "P15",
    "text": "Then next month becomes this month.",
    "style": "calm, matter-of-fact",
-   "t0": 371.31,
-   "t1": 374.096,
-   "speech_t0": 371.31,
-   "speech_t1": 373.85,
-   "gap_before_s": 1.8,
+   "t0": 371.01,
+   "t1": 373.796,
+   "speech_t0": 371.01,
+   "speech_t1": 373.55,
+   "gap_before_s": 1.5,
    "take": "audio/vo/takes/P15_1_t2.wav",
    "alternates": [
     "audio/vo/takes/P15_1_t1.wav",
@@ -1787,17 +1787,17 @@
    ],
    "why": "best score in check.json (pick_ep)",
    "gain_db": 0.06,
-   "gap_why": "script hold: Future Sam freezes and looks to camera once, 1.5 s, the teacup clink; the page flips to today"
+   "gap_why": "script hold: Future Sam freezes and looks to camera once, 1.5 s of silence (the music stops on the cut to the closer framing), one teacup clink at its end; the page flips to today"
   },
   {
    "id": "P15_2",
    "para": "P15",
    "text": "The shoes feel more special than ever, and the day worthy of them is somehow still somewhere ahead.",
    "style": "calm, quiet, no lift at the end",
-   "t0": 374.44,
-   "t1": 382.631,
-   "speech_t0": 374.45,
-   "speech_t1": 382.44,
+   "t0": 374.14,
+   "t1": 382.331,
+   "speech_t0": 374.15,
+   "speech_t1": 382.14,
    "gap_before_s": 0.6,
    "take": "audio/vo/takes/P15_2_t1.wav",
    "alternates": [
@@ -1824,10 +1824,10 @@
    "para": "P16",
    "text": "Welcome back to the museum. We've added a few new exhibits.",
    "style": "calm, observational",
-   "t0": 384.33,
-   "t1": 389.55,
-   "speech_t0": 384.44,
-   "speech_t1": 389.08,
+   "t0": 384.03,
+   "t1": 389.25,
+   "speech_t0": 384.14,
+   "speech_t1": 388.78,
    "gap_before_s": 2.0,
    "take": "audio/vo/takes/P16_1_t8.wav",
    "alternates": [
@@ -1859,10 +1859,10 @@
    "para": "P16",
    "text": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
    "style": "calm, observational, listing them evenly",
-   "t0": 389.62,
-   "t1": 403.269,
-   "speech_t0": 389.68,
-   "speech_t1": 403.1,
+   "t0": 389.32,
+   "t1": 402.969,
+   "speech_t0": 389.38,
+   "speech_t1": 402.8,
    "gap_before_s": 0.6,
    "take": "audio/vo/takes/P16_2_t9.wav",
    "alternates": [
@@ -1929,10 +1929,10 @@
    "para": "P16",
    "text": "Some exhibits don't even have objects in them. Just little signs explaining what was supposed to happen.",
    "style": "calm, quiet",
-   "t0": 403.57,
-   "t1": 412.01,
-   "speech_t0": 403.7,
-   "speech_t1": 411.56,
+   "t0": 403.27,
+   "t1": 411.71,
+   "speech_t0": 403.4,
+   "speech_t1": 411.26,
    "gap_before_s": 0.6,
    "take": "audio/vo/takes/P16_3_t2.wav",
    "alternates": [
@@ -1962,10 +1962,10 @@
    "para": "P17",
    "text": "Welcome to the Museum of Someday. Admission is free.",
    "style": "calm, observational",
-   "t0": 412.73,
-   "t1": 416.707,
-   "speech_t0": 412.76,
-   "speech_t1": 416.54,
+   "t0": 412.43,
+   "t1": 416.407,
+   "speech_t0": 412.46,
+   "speech_t1": 416.24,
    "gap_before_s": 1.2,
    "take": "audio/vo/takes/P17_1_t1.wav",
    "alternates": [
@@ -1996,10 +1996,10 @@
    "para": "P17",
    "text": "The exhibits have one rule: please do not touch.",
    "style": "calm, dry",
-   "t0": 417.12,
-   "t1": 421.29,
-   "speech_t0": 417.14,
-   "speech_t1": 421.14,
+   "t0": 416.82,
+   "t1": 420.99,
+   "speech_t0": 416.84,
+   "speech_t1": 420.84,
    "gap_before_s": 0.6,
    "take": "audio/vo/takes/P17_2_t6.wav",
    "alternates": [
@@ -2022,10 +2022,10 @@
    "para": "P17",
    "text": "The shoes were never waiting for a better day on their own. Sam was deciding which days counted.",
    "style": "calm, quiet, plain, no lift at the end",
-   "t0": 421.64,
-   "t1": 428.821,
-   "speech_t0": 421.74,
-   "speech_t1": 428.58,
+   "t0": 421.34,
+   "t1": 428.521,
+   "speech_t0": 421.44,
+   "speech_t1": 428.28,
    "gap_before_s": 0.6,
    "take": "audio/vo/takes/P17_3_t6.wav",
    "alternates": [
@@ -2056,10 +2056,10 @@
    "para": "P18",
    "text": "It's Tuesday. Nothing is being celebrated. The weather is fairly unremarkable.",
    "style": "calm, plain, quiet",
-   "t0": 430.48,
-   "t1": 437.58,
-   "speech_t0": 430.58,
-   "speech_t1": 437.42,
+   "t0": 430.18,
+   "t1": 437.28,
+   "speech_t0": 430.28,
+   "speech_t1": 437.12,
    "gap_before_s": 2.0,
    "take": "audio/vo/takes/P18_1_t2.wav",
    "alternates": [
@@ -2111,10 +2111,10 @@
    "para": "P18",
    "text": "Sam has somewhere to be. The yellow shoes are still there.",
    "style": "calm, plain, quiet, no lift at the end",
-   "t0": 438.92,
-   "t1": 444.189,
-   "speech_t0": 438.92,
-   "speech_t1": 444.05,
+   "t0": 438.62,
+   "t1": 443.889,
+   "speech_t0": 438.62,
+   "speech_t1": 443.75,
    "gap_before_s": 1.5,
    "take": "audio/vo/takes/P18_2_t4.wav",
    "alternates": [
@@ -2283,8 +2283,8 @@
    {
     "after": "P14_3",
     "word": "yet.",
-    "gap_s": 1.8,
-    "why": "script hold: Future Sam freezes and looks to camera once, 1.5 s, the teacup clink; the page flips to today"
+    "gap_s": 1.5,
+    "why": "script hold: Future Sam freezes and looks to camera once, 1.5 s of silence (the music stops on the cut to the closer framing), one teacup clink at its end; the page flips to today"
    },
    {
     "after": "P15_2",
@@ -2363,7 +2363,18 @@
     "someday->day",
     "+thank",
     "+you"
-   ]
+   ],
+   "carried_over": {
+    "from_seconds": 465.05,
+    "from_md5_int32": "0c6dad89643d19fff19a990e0e56fc6b",
+    "why": "only the digital silence between lines changed (every non-zero sample identical and in the same order), so the full-file Whisper check on the previous vo.wav stands for this one"
+   },
+   "reading": {
+    "jacqueline->jaclyn": "a spelling of the same name: the line's own check (P5_1, take 5) heard \"Jacqueline\"",
+    "+some someday->day": "\"Someday\" written as two words; P17_1's own check and a timestamped pass over 405 s-end both heard \"Someday\"",
+    "+thank +you": "invented in the 21 s of digital silence after the last word: a timestamped pass over 405 s to the end hears \"Thank you.\" only with the silent tail in; cut 0.5 s after the last non-zero sample (443.89 s) it is gone",
+    "verdict": "no word missing, added or changed in the speech"
+   }
   }
  }
 }

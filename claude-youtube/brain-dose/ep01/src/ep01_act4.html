@@ -114,7 +114,7 @@ const A1 = { x: 960, y: 650, s: 5 };
 // the card leaves the screen: [scale, y, rot] per drawing from "move house", then holds with a slow bob
 const POP = [[0.53, 536, 0], [0.8, 420, -2], [1.22, 262, -5], [1.1, 246, -4], [1.15, 250, -4]];
 function cardPop(t) {
-  const d = dr(t, B.move); if (d < 0) return null;
+  const d = dr(t, q12(B.move)); if (d < 0) return null;
   const [s, y, r] = POP[Math.min(d, POP.length - 1)], bob = d >= POP.length ? [0, -3, -5, -3][Math.floor(d / 6) % 4] : 0;
   return { s, x: 960, y: y + bob, rot: r * Math.PI / 180, d };
 }
@@ -205,11 +205,11 @@ function calPage(g, x, y, k, o) {   // a calendar page at design size, scaled by
 const holdCard = signed => (g, o) => { const f = P(o.fist); POPW.movingCard(g, f.x + 6, f.y + 8, FS_S * 0.5, { when: 'nextMonth', signed, rot: 0.12 }); };
 // Future Sam's performance on the cloud (A3/A4: catch, sign, sip)
 function fsA3(t) {
-  if (t < B.catch) return { pose: 'cloud_sit', t: t - SHOTS[2].t0, expr: 'serene' };
+  if (t < B.catch) return { pose: 'cloud_sit', t: fl12(t) - SHOTS[2].t0, expr: 'serene' };
   if (t < B.sign0) return { pose: 'sign', drawing: 0, holdF: holdCard(0), expr: 'happy' };
   if (t < B.sign1 + 0.25) { const u = clamp((fl12(t) - B.sign0) / (B.sign1 - B.sign0), 0, 1); return { pose: 'sign', drawing: dr(t, B.sign0) % 2, holdF: holdCard(u), expr: 'happy' }; }
-  if (t < B.meet - 0.08) return { pose: 'cloud_sit', drawing: 0, expr: 'serene' };
-  return { pose: 'sip', t: t - B.meet, holdB: 'teapot' };
+  if (t < q12(B.meet - 0.08)) return { pose: 'cloud_sit', drawing: 0, expr: 'serene' };
+  return { pose: 'sip', t: fl12(t) - q12(B.meet), holdB: 'teapot' };
 }
 function cloudScene(g, t, o) {
   fill(g, SLATE);
@@ -331,7 +331,7 @@ function shotB1(t, g) {
 const SX = v => 560 + 1080 * (v - 1) / 9;   // BDR.scale's x for a rating
 function shotB2(t, g) {
   const t0 = SH.B2.t0, c = x => q12(x) - t0;
-  BDR.scale(g, null, { t: t - t0, cues: { caption: 0, axis: c(B.rated), mid: c(B.monthFrom), a: c(B.more), b: c(B.both), source: 0.17 } });
+  BDR.scale(g, null, { t: fl12(t) - t0, cues: { caption: 0, axis: c(B.rated), mid: c(B.monthFrom), a: c(B.more), b: c(B.both), source: 0.17 } });
   // the shading: "the general pattern" (both rows, one step apart)
   const dg = dr(t, q12(B.general));
   if (dg >= 0) { g.save(); g.fillStyle = BT.forest; g.globalAlpha = 0.09;
@@ -372,7 +372,7 @@ function fsC1(t) {
   if (t < B.pour0) {
     let last = -9; for (const [, tt] of ITEMS) if (t >= tt) last = tt;
     const nod = t - last < 3 / 12 && t - last >= 1 / 12;   // a serene nod as each one lands
-    return { pose: 'sip', drawing: 0, holdB: 'teapot', mod: nod ? { head: { tilt: 4 } } : undefined, t: t - SH.C1.t0 };
+    return { pose: 'sip', drawing: 0, holdB: 'teapot', mod: nod ? { head: { tilt: 4 } } : undefined, t: fl12(t) - SH.C1.t0 };
   }
   // the pour: drawing 0, then 1 held (pouring) to the freeze with a slow nod; 2 the look (C1b); 3 back to the pour (the clink)
   // (the cup and pot held out past the lap stack, so the pour reads over it)
