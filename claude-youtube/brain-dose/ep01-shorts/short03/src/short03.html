@@ -221,7 +221,7 @@ function shotECU(t, g) {
   const lean = 1 + .05 * eprog(t, T.stare, Math.round((T.q17 - T.stare) * 12));
   const sm = t >= T.ecuOut - 2 / 12 ? f24(t, T.ecuOut - 2 / 12) : -1;   // pull-back smear (1s)
   const dil = eprog(t, T.stare, 18), lid = on(t, T.dont) ? .16 : 0;
-  const kb = dr(t, T.blink), blink = kb === 0 ? 2 : kb === 1 ? 1 : 0;   // the tiny blink: shut, half, open
+  const blink = [1, 2, 1][dr(t, T.blink)] || 0;   // the tiny blink on 2s: half, shut, half
   // where the partner's eyes land in TWO1's first frame (the pull back ends on them)
   const to = TWO1_CAM0();
   g.save();
@@ -375,7 +375,7 @@ function shotWALL(t, g) {
   const res = KW.pupilWall(g, { t }), A = res.anchors;
   // the looming eye above (the partner's), turning toward the pupils when they peek
   const look = on(t, T.duck2) ? [-.1, .75] : on(t, T.peek) ? [-.05, .55] : [.35, .2];
-  const kb = dr(t, T.duck) - 3, blink = kb === 0 ? 2 : kb === 1 ? 1 : 0;
+  const blink = [1, 2, 1][dr(t, T.duck) - 3] || 0;
   KP.giantEyes(g, A.eye.x, A.eye.y, .95, { n: 1, look, lid: on(t, T.duck2) ? .12 : 0, blink, dilate: .4 });
   // the pupils: run in from the right along the ground, behind the wall; peek over the top; duck again
   const k = dr(t, T.wall), runN = Math.max(2, D12(T.duck) - D12(T.wall)), bs = 2.6;
@@ -533,7 +533,7 @@ function officeScene(t, g) {
   if (wd < 4) {
     const look = on(t, T.avert) ? [-.95, .35] : on(t, T.diff) ? [.15, .65] : on(t, T.choose) ? [.6, .55] : on(t, T.find) ? [-.75, .6] : [0, .15];
     const lid = on(t, T.avert) ? .35 : on(t, T.diff) ? .08 : 0;
-    const kb = dr(t, T.office) - 11, blink = kb === 0 ? 2 : kb === 1 ? 1 : 0;
+    const blink = [1, 2, 1][dr(t, T.office) - 11] || 0;
     const loom = on(t, T.diff) && !on(t, T.avert) ? 1.05 : 1;
     const dy = wd < 0 ? 0 : [-70, -300, -620, -980][wd];
     const sq = wd < 0 ? null : [[1.06, .9], [.62, 1.22], [.5, 1.32], [.5, 1.32]][wd];
@@ -580,7 +580,7 @@ function buildCues() {
   cue('ecu.stare', T.stare, 'sync', 'the eyes lean in a touch (slow push on 2s) and the pupils dilate', 540, 'S3_1 Stare');
   cue('ecu.lids', T.dont, 'sync', 'the lids lower a little: the stare hardens', 540, "S3_1 Don't");
   cue('ecu.q', T.q17, 'text', '"17 x 19" pops in (3 drawings) under the eyes', 540, 'S3_2 seventeen');
-  cue('ecu.blink', T.blink, 'foley', 'tiny blink (2 drawings): quiet room-tone tick', 540, 'S3_2 end + 0.75 s');
+  cue('ecu.blink', T.blink, 'foley', 'tiny blink (3 drawings: half, shut, half): quiet room-tone tick', 540, 'S3_2 end + 0.75 s');
   cue('ecu.pullback', T.ecuOut - 2 / 12, 'foley', 'pull back: the eyes rush away (2 smear drawings on 1s), zoom lines', 540);
   cue('two.dots', T.dots, 'foley', 'Sam jolts; his bubble empties: three dots slip out of it and fall (a drawing apart)', 430, 'S3_3 Did');
   cue('two.drift', T.drift, 'sync', 'the empty bubble drifts off to the upper left (4 drawings)', 150);

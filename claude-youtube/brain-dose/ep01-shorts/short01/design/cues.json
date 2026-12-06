@@ -325,6 +325,13 @@
    "f1": 212
   },
   {
+   "label": "retreat 2",
+   "t0": 14.917,
+   "t1": 15.167,
+   "f0": 358,
+   "f1": 364
+  },
+  {
    "label": "deal flick",
    "t0": 23.417,
    "t1": 23.5,
@@ -622,22 +629,22 @@
   },
   {
    "id": "s01.shoes.lift2",
-   "t": 33.75,
-   "frame": 810,
+   "t": 33.917,
+   "frame": 814,
    "kind": "foley",
    "what": "Sam lifts the pair out"
   },
   {
    "id": "s01.glass.down",
-   "t": 34.25,
-   "frame": 822,
+   "t": 34.417,
+   "frame": 826,
    "kind": "foley",
    "what": "he sets it back down over the empty box (soft)"
   },
   {
    "id": "s01.shoes.floor",
-   "t": 35.083,
-   "frame": 842,
+   "t": 35.333,
+   "frame": 848,
    "kind": "foley",
    "what": "he sets the pair on the floor by the bench"
   },
