@@ -123,8 +123,8 @@
     guard: [['hat_fix', 0, 4], ['hat_fix', 1, 2], ['hat_fix', 2, 2], ['hat_fix', 3, 2], ['hat_fix', 4, 8],
       ['stamp', 0, 4], ['stamp', 1, 1], ['stamp', 2, 2, { slam: 1 }], ['stamp', 3, 8],
       ['heel_click', 0, 2], ['heel_click', 1, 1], ['heel_click', 2, 2, { click: 1 }], ['heel_click', 3, 1], ['heel_click', 4, 9]],
-    // C (54 = 4.5 s): sip (12), pour: pot up 6, pour 8, head smear 1, to camera 18 (1.5 s), back to serene 9
-    futuresam: [['sip', 0, 12, { holdB: 'teapot' }], ['pour', 0, 6], ['pour', 1, 8], ['pour', 2, 1, { look: 'smear' }], ['pour', 2, 18], ['pour', 3, 9]],
+    // C (54 = 4.5 s): sip (12), pour: pot up 6, pour 8, freeze 2 (profile), to camera 18 (1.5 s, no smear), back to serene 8
+    futuresam: [['sip', 0, 12, { holdB: 'teapot' }], ['pour', 0, 6], ['pour', 1, 8], ['pour', 2, 2, { look: 0 }], ['pour', 2, 18], ['pour', 3, 8]],   // smear-free snap (sheet 03): freeze 2, front, hold 18
   };
   function expose(list, d) {
     let a = 0;
@@ -206,7 +206,7 @@
     SHEET.tag(g, 'Principles', R.x, R.y + 4, { colour: S.forest, size: 18 });
     const pw = (R.w - 4 * 24) / 5, py = R.y + 18, ph = 170;
     const P = [
-      ['On 2s', 'Every drawing is held for two frames of the 24 fps clock (12 drawings a second). Camera moves and research builds step on the same clock: d = floor(t × 12).', () => {
+      ['On 2s', 'Ordinary moves: each drawing is held for two frames of the 24 fps clock (12 a second), d = floor(t × 12). Sudden reactions go to 1s, floor(t × 24), inside a cue\'s ones window.', () => {
         for (let f = 0; f < 24; f++) { const x = 30 + f * 74, dd = Math.floor(f / 2); g.fillStyle = dd % 2 ? T.cream : T.white; g.fillRect(x, 300, 70, 300); g.strokeStyle = T.forest; g.lineWidth = 3; g.strokeRect(x, 300, 70, 300); if (f % 2 === 0) { g.fillStyle = T.forest; g.beginPath(); g.arc(x + 70, 450 - Math.sin(dd / 11 * Math.PI) * 120, 26, 0, TAU); g.fill(); } }
         BDR.label(g, '24 FRAMES = 12 DRAWINGS', 960, 760, { role: 'cat', align: 'center', colour: T.forest, size: 56 });
       }],
@@ -252,8 +252,8 @@
         [['ease', 18, 'weight shift'], ['key', 6, 'lean in'], ['key', 4, 'reach'], ['hold', 12, 'stops short'], ['smear', 1, ''], ['key', 4, 'retreat'], ['hold', 15, 'settle']]],
       ['Guard', 'guard', 'Tiny, quick, fussy, proud: 1–2 drawing snaps, holds of 8+. Hat: crooked, three 2-drawing tugs, hold. Stamp: lift 4, smear 1, slam 2 (squash), hold 8. Heel click: crouch 2, up 1, click 2 with three white ticks, land 1. Deadpan, silent; hat crooked from 06:47. In the museum and at the wardrobe 00:18–00:45 (roping off the shoes); absent at 07:05 and the bedroom match.',
         [['key', 4, 'crooked'], ['snap', 2, 'tug'], ['snap', 2, ''], ['snap', 2, ''], ['hold', 8, 'proud'], ['key', 4, 'lift'], ['smear', 1, ''], ['squash', 2, 'slam'], ['hold', 8, ''], ['squash', 2, 'crouch'], ['snap', 1, ''], ['key', 2, 'click'], ['squash', 1, ''], ['hold', 9, '']]],
-      ['Future Sam', 'futuresam', 'Same model as Sam, never aged: lavender, spotless, unhurried. Still on 2s, and every body move eases: no smears, no squash. Cloud bobs 4 px over 24 drawings. His one snap: the head turns to camera through the one smear head drawing and holds 1.5 s (18). One teacup clink.',
-        [['hold', 12, 'sip'], ['ease', 6, 'pot up'], ['ease', 8, 'pour'], ['snap', 1, 'look'], ['hold', 18, '1.5 s to camera'], ['ease', 9, 'serene']]],
+      ['Future Sam', 'futuresam', 'Same model as Sam, never aged: lavender, spotless, unhurried. Still on 2s, and every body move eases: no smears, no squash. Cloud bobs 4 px over 24 drawings. His one snap: the head turns to camera in 2 drawings, no smear, and holds 1.5 s (18). One teacup clink.',
+        [['hold', 12, 'sip'], ['ease', 6, 'pot up'], ['ease', 8, 'pour'], ['snap', 2, 'freeze'], ['hold', 18, 'snap: 1.5 s to camera'], ['ease', 8, 'serene']]],
     ];
     const cw = 452, chY = cy + 18, rigH = 230, rigW = 196;
     // hero drawing per character (the test's own keys), in a 196×230 cell on the shot's field colour
@@ -287,24 +287,26 @@
 
     // -- timing table (right)
     const TX = R.x + 3 * (cw + 22) + 12, TW = R.x + R.w - TX;
-    SHEET.tag(g, 'Holds and timing from the script', TX, cy, { colour: S.forest, size: 18 });
-    const rows = [
-      ['00:17', 'Light switch click', 'cut on the click'],
-      ['00:45', 'OPEN TONIGHT / SAVE IT', 'hold 1.5 s, cards sway'],
-      ['01:10', 'Nicer dinner, same bottle', 'hold 1.5 s, glass clinks'],
-      ['02:22', 'Four dry phrases', '1.5 s gaps; one gag per gap'],
-      ['03:06', 'Which group eats the cake?', 'hold 1.5–2 s, fork moves'],
-      ['03:36', 'Voucher bars', 'both visible ≥ 4 s'],
-      ['05:42', 'Future Sam to camera', 'freeze, look, hold 1.5 s, 1 clink'],
-      ['07:05', 'Tuesday: box, lift, sit, lace', 'unhurried; room tone carries'],
-      ['07:27', 'Walk in the yellow shoes', '4 s; scuff after he leaves'],
-      ['07:31', 'Empty velvet pedestal', '5 s shot, last 3 s held still'],
-      ['07:36', 'Small wordmark', '3 s, cut in, no animation'],
+    SHEET.tag(g, 'Timing serves the performance · the reviewers\' rule', TX, cy, { colour: S.forest, size: 18 });
+    const rules = [
+      ['Ordinary moves', 'on 2s: d = floor(t × 12)', 'Walks, reaches, the pour, the guard hooking the rope, research builds. Eased in and out; the hold at the end of a move is a drawing, not a stop.'],
+      ['Deadpan', 'long holds; one secondary mover', 'Future Sam to camera 1.5 s (05:42) · OPEN TONIGHT / SAVE IT 1.5 s (00:45, 01:10) · the cake question 1.5–2 s (03:06) · voucher bars ≥ 4 s (03:36) · empty pedestal, last 3 s still (07:31).'],
+      ['Sudden comedic reactions', 'on 1s or a smear: floor(t × 24) in a cue\'s ones window', 'Heel clicks, the stamp slam, Sam\'s snap back from the shoes, the light switch (00:17), the box snap (00:45), the gags in the four dry phrases (02:22).'],
+      ['Surreal transformations', 'custom drawings, not rig poses', 'Marble walls fold into the wardrobe (00:18) · the cushion grows the spiral stair (01:58) · the icing sags into the café counter (02:50) · bell → phone (04:30) · calendar → floor plan (06:15).'],
+      ['Camera', 'smooth or deliberately stepped, per shot', 'Smooth: the gallery track (00:00), the track past the guard (06:47). Stepped on 2s: the hall pull-out (06:19). Close-ups and overheads are cuts, never camera moves.'],
     ];
-    rows.forEach(([tc, m, h], i) => {
-      const yy = cy + 14 + i * 29; if (i % 2 === 0) { g.fillStyle = '#F4EEDF'; g.fillRect(TX, yy, TW, 29); }
-      txt(tc, TX + 8, yy + 20, { size: 13, weight: 800, colour: S.plum }); txt(m, TX + 64, yy + 20, { size: 13, weight: 600 }); txt(h, TX + TW - 8, yy + 20, { size: 13, align: 'right', colour: S.soft });
-    });
+    const nLines = (str, w, size, weight) => { g.save(); g.font = inter(size, weight); let n = 1, ln = ''; str.split(' ').forEach(wd => { const t2 = ln ? ln + ' ' + wd : wd; if (g.measureText(t2).width > w && ln) { n++; ln = wd; } else ln = t2; }); g.restore(); return n; };
+    { let yy = cy + 14; const LW2 = 236, RXc = TX + 250, RW = TW - 258;
+      rules.forEach(([k, when, ex], i) => {
+        const hL = 18 + nLines(when, LW2, 12.5, 700) * 15, hR = nLines(ex, RW, 13, 400) * 16, rh = Math.max(hL, hR) + 12;
+        if (i % 2 === 0) { g.fillStyle = '#F4EEDF'; g.fillRect(TX, yy, TW, rh); }
+        txt(k, TX + 8, yy + 19, { size: 14, weight: 800, colour: S.forest });
+        SHEET.text(g, when, TX + 8, yy + 37, LW2, { size: 12.5, weight: 700, colour: S.plum, lh: 15 });
+        SHEET.text(g, ex, RXc, yy + 19, RW, { size: 13, lh: 16 });
+        yy += rh;
+      });
+    }
+    const rows = { length: 11 };   // the column below keeps its place (the table's old 11 × 29 px)
 
     // -- match cuts and morphs
     const my = chY + rigH + 114;
@@ -344,7 +346,7 @@
     // -- camera rules
     SHEET.notes(g, TX, cy + 14 + rows.length * 29 + 34, TW, [
       'Locked off by default. The only moves are the script\'s: the slow gallery track (00:00, and past the guard at 06:47) and the pull-out that reveals the echoing hall (06:19).',
-      'Moves step on 2s with the drawings, eased in and out; no shake, no handheld, no zoom blur. A push-in is a scale move, not a lens change.',
+      'Each move is chosen per shot: smooth (24 fps, eased) or deliberately stepped on 2s with the drawings. No shake, no handheld, no zoom blur. A push-in is a scale move, not a lens change.',
       'Staging is flat: side-on rooms, top-down dinners. Only the staircase and the hall reveal use perspective.',
       'Research graphics build in place under a locked camera.',
       '07:05 repeats the 00:18 wardrobe framing exactly (same camera, same scale).',

@@ -28,7 +28,8 @@
   const within = (box, fn) => BDR.within(g, box, fn);
   const line = (w) => { g.strokeStyle = T.white; g.lineWidth = w || 5; g.lineCap = 'round'; g.lineJoin = 'round'; };
   const seg = (a, b, c, d) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
-  function shoes(x, y, s) {                 // colour-key shoes (World draws the real prop)
+  function shoes(x, y, s) {                 // the real prop (POPW.shoes, display pose); the old key shape only if World is missing
+    if (window.POPW && POPW.shoes) { POPW.shoes(g, x, y, s * 1.25, { pose: 'display' }); return; }
     g.save(); g.translate(x, y); g.scale(s, s);
     [[-60, 0], [40, 8]].forEach(([dx, dy]) => {
       g.fillStyle = T.shoe; g.beginPath(); g.moveTo(dx - 50, dy); g.lineTo(dx - 50, dy - 34); g.quadraticCurveTo(dx - 40, dy - 52, dx - 10, dy - 40); g.quadraticCurveTo(dx + 30, dy - 30, dx + 52, dy - 12); g.quadraticCurveTo(dx + 60, dy, dx + 50, dy); g.closePath(); g.fill();
@@ -111,7 +112,7 @@
   const panels = [
     ['00:00', 'Museum hush', [T.forest, T.white, T.shoe], () => {
       g.fillStyle = T.forest; g.fillRect(0, 0, W, H); line(4); seg(0, 860, W, 860); columns(160, 1760, 150, 860, 5);
-      [[560, 'b'], [960, 'n'], [1360, 's']].forEach(([x, k]) => { pedestal(x, 860, 220, 250); glass(x, 610, 200, 240);
+      [[560, 'b'], [960, 's'], [1360, 'n']].forEach(([x, k]) => { pedestal(x, 860, 220, 250); glass(x, 610, 200, 240);
         if (k === 'b') BDR.bottle(g, x, 600, 0.8, { colour: T.forest, line: T.white, label: T.white }); else if (k === 'n') { g.fillStyle = T.white; g.fillRect(x - 60, 520, 120, 80); } else shoes(x + 6, 598, 0.8); });
       g.fillStyle = T.terracotta; g.fillRect(440, 760, 1040, 10); tinyFigure(1640, 860, 110, T.terracotta, true);
     }],
