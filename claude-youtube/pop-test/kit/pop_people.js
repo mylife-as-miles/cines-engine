@@ -803,8 +803,13 @@
   const SAM_SHOES = {
     battered: { type: 'lace', color: '#7d6b5d', sole: '#4f443c', shade: '#5c4e44', lace: '#3a302a', worn: 1, scuffCol: '#a08f80' },
     yellow: { type: 'lace', color: 'shoe', shade: 'shoeShade', sole: 'shoeShade', lace: INK },
-    scuffed: { type: 'lace', color: 'shoe', shade: 'shoeShade', sole: 'shoeShade', lace: INK, scuff: 2 }
+    scuffed: { type: 'lace', color: 'shoe', shade: 'shoeShade', sole: 'shoeShade', lace: INK, scuff: 2 },
+    // pilot revision 2: he starts in his oatmeal socks; the battered pair waits under the bench (opts.pair)
+    socks: { type: 'sock', color: '#cfc8bc', shade: '#b4ac9f' }
   };
+  // where the waiting pair rests, in Sam's leg lengths from opts.x / opts.y (x forward, y down = toward camera): under
+  // the bench behind him, a little further from camera. shoe_on_v3 steps him back into it and ends at PAIR_AFTER.
+  const SAM_PAIR = { B: [-.58, -.04], F: [-.34, -.04] }, SAM_PAIR_AFTER = [-.45, -.04];
   const EPCAST = {
     // Sam: an ordinary man. Side-parted hair with a cowlick, a short beard, navy V-neck vest over a cream shirt with
     // rolled sleeves, straight charcoal trousers, oatmeal socks, big hands and feet. Three shoe states (opts.shoes).
@@ -1104,10 +1109,14 @@
     const spine = s => s < 0 ? add(root, mul(t0, s * T)) : s > 1 ? add(chest, mul(t1, (s - 1) * T)) : quad(root, ctl, chest, s);
     const stan = s => s <= 0 ? t0 : s >= 1 ? t1 : norm(sub(quad(root, ctl, chest, Math.min(1, s + .02)), quad(root, ctl, chest, Math.max(0, s - .02))));
     const sn = s => { const t = stan(s); return [-t[1], t[0]]; };
-    const shr = (p.shrug || 0) * .17 * T;
+    // shrug: the shoulders rise .17 T per unit up to .4, then only .12 as fast (the neck sinks instead). Above that
+    // the joints used to climb past the chin and the sleeves stood up in tall arches beside the head (rig v2 fix).
+    const shrA = p.shrug || 0, shr = (shrA > .4 ? .4 + (shrA - .4) * .12 : shrA) * .17 * T;
     const sa = rot(fwT, (p.tilt || 0) * D2R), pa = rot(fw, (p.ptilt || 0) * D2R);
-    const sk = ch.shW * (1 - .78 * turn), hk = ch.hipW * (1 - .7 * turn);
-    const shC = add(spine(.92), mul(upT, shr));
+    // v2 tuck (0-1): the shoulders settle into the top (joints in and a little down), so hanging arms sit against it
+    const tk = p.tuck || 0;
+    const sk = ch.shW * (1 - .78 * turn) * (1 - .24 * tk), hk = ch.hipW * (1 - .7 * turn);
+    const shC = add(spine(.92), mul(upT, shr - tk * .035 * T));
     let shB = sub(shC, mul(sa, sk)), shF = add(shC, mul(sa, sk * .92));
     // v2 shoulders: aX.up raises (+) or drops (-) that shoulder alone (in shrug units); aX.lead pushes it toward the
     // hand (in shoulder half-widths), so the shoulder leads a reach. The torso draws a shoulder mass to follow it.
@@ -1285,7 +1294,16 @@
     const sh = ch.shoes || { type: 'trainer', color: '#fff' }, Sz = ch.shoe * (sh.big ? 1.08 : 1), G = ch.ankle;
     g.save(); g.translate(ank[0], ank[1]); g.rotate(a || 0);
     const k = Sz;
-    if (sh.type === 'lace') drawLace(P, g, sh, k, G);
+    if (sh.type === 'sock') drawSock(P, g, sh, k, G);
+    else if (sh.type === 'lace' && sh.half) {
+      // v2 'half': the toe is in, the heel is not. The shoe sits .12 shoe forward with its heel counter trodden flat,
+      // and the sock heel stands on the counter and bulges out behind it (past the trouser hem, so it reads)
+      const sk = (ch.shoeStates && ch.shoeStates.socks) || { color: '#cfc8bc', shade: '#b4ac9f' }, cb = G - .155 * k;
+      g.save(); g.translate(.12 * k, 0); drawLace(P, g, Object.assign({}, sh, { crushed: 1 }), k, G); g.restore();
+      P.shape([blob([[.03 * k, cb + .005 * k, 1], [-.15 * k, cb + .012 * k], [-.27 * k, cb - .005 * k], [-.33 * k, cb - .07 * k], [-.30 * k, cb - .15 * k], [-.18 * k, cb - .20 * k], [.0, cb - .17 * k]])], sk.color, 1);
+      P.line(curve([[-.29 * k, cb - .01 * k], [-.18 * k, cb + .004 * k], [-.06 * k, cb + .002 * k]]), .8, sk.shade);
+      P.line(curve([[-.23 * k, cb - .15 * k], [-.18 * k, cb - .08 * k], [-.21 * k, cb - .02 * k]]), .7);
+    } else if (sh.type === 'lace') drawLace(P, g, sh, k, G);
     else if (sh.type === 'heel') {
       // foot (skin) + black pump + spike heel; G is the heel height
       const foot = blob([[-.10 * k, -.08 * k], [.10 * k, -.02 * k], [.46 * k, G - .14 * k], [.70 * k, G - .03 * k, 1], [.40 * k, G], [.0 * k, .30 * G], [-.12 * k, .1 * k]]);
@@ -1732,6 +1750,16 @@
   // ---- Ep01 shoes. type 'lace': a plain low lace-up, no logo. Fields: color ('shoe' = the reserved yellow),
   //      shade ('shoeShade'), sole, lace, worn (battered: creases, scuffs, a frayed lace), scuff (0|1|2: the
   //      2-drawing toe mark of the last shot), polish (the guard), untied (loose lace ends).
+  // v2: a foot in a sock (Sam's oatmeal socks, the pilot's start): no sole, a soft heel and toe, the sole a shade darker
+  function drawSock(P, g, sh, k, G) {
+    const col = sh.color || '#cfc8bc', shd = sh.shade || shade(col, -.14);
+    const foot = blob([[-.10 * k, -.05 * k], [-.17 * k, G - .17 * k], [-.21 * k, G - .07 * k], [-.15 * k, G, 1], [.42 * k, G, 1], [.60 * k, G - .02 * k],
+      [.65 * k, G - .08 * k], [.57 * k, G - .15 * k], [.40 * k, G - .19 * k], [.22 * k, G - .25 * k], [.09 * k, -.05 * k]]);
+    P.shape([foot], col, 1);
+    P.shape([blob([[-.18 * k, G - .05 * k], [.10 * k, G - .035 * k], [.46 * k, G - .035 * k], [.61 * k, G - .05 * k], [.58 * k, G - .012 * k], [.42 * k, G - .002 * k, 1], [-.14 * k, G - .002 * k, 1]])], shd, 0);
+    P.line(curve([[.50 * k, G - .17 * k], [.55 * k, G - .10 * k], [.55 * k, G - .04 * k]]), .7);   // toe seam
+    P.line(curve([[-.12 * k, G - .17 * k], [-.07 * k, G - .09 * k], [-.10 * k, G - .03 * k]]), .7);   // heel
+  }
   function laceCols(sh) {
     const Y = shoeYellow(), col = sh.color === 'shoe' ? Y.c : (sh.color || '#7d6b5d');
     const shd = sh.shade === 'shoeShade' ? Y.d : (sh.shade || shade(col, -.2));
@@ -1739,13 +1767,15 @@
   }
   function drawLace(P, g, sh, k, G) {
     const C = laceCols(sh), sT = .075 * k, gy = G - sT, cl = -.10 * k, sag = sh.worn ? .035 * k : 0;
-    const up = blob([[-.27 * k, gy + 1, 1], [-.30 * k, (gy + cl) * .5], [-.24 * k, cl + sag], [-.05 * k, cl + .05 * k], [.08 * k, cl + .02 * k], [.17 * k, cl + .07 * k],
+    const cb = sh.crushed ? gy - .08 * k : null;   // v2: the heel counter trodden flat (the half-on drawing)
+    const up = blob([[-.27 * k, gy + 1, 1], cb != null ? [-.29 * k, gy - .02 * k] : [-.30 * k, (gy + cl) * .5], cb != null ? [-.20 * k, cb] : [-.24 * k, cl + sag], [-.05 * k, cl + .05 * k], [.08 * k, cl + .02 * k], [.17 * k, cl + .07 * k],
       [.33 * k, gy - .20 * k], [.55 * k, gy - .18 * k], [.71 * k, gy - .10 * k], [.75 * k, gy + 1, 1]]);
     const sole = blob([[-.29 * k, gy, 1], [.68 * k, gy, 1], [.77 * k, gy - .02 * k], [.77 * k, G - .02 * k], [.70 * k, G, 1], [-.26 * k, G, 1], [-.29 * k, G - .03 * k]]);
     P.shape([up], C.col, 1);
     P.shape([sole], C.sole, 1);
     // lining inside the collar, toe cap and heel seams
-    P.shape([blob([[-.21 * k, cl + .015 * k + sag], [-.05 * k, cl + .055 * k], [.07 * k, cl + .035 * k], [-.04 * k, cl + .09 * k], [-.19 * k, cl + .06 * k + sag]])], C.shd, 0);
+    if (sh.crushed) P.line(curve([[-.26 * k, gy - .03 * k], [-.16 * k, gy - .085 * k], [-.04 * k, cl + .07 * k]]), .8);
+    else P.shape([blob([[-.21 * k, cl + .015 * k + sag], [-.05 * k, cl + .055 * k], [.07 * k, cl + .035 * k], [-.04 * k, cl + .09 * k], [-.19 * k, cl + .06 * k + sag]])], C.shd, 0);
     P.line(curve([[.47 * k, gy], [.51 * k, gy - .12 * k], [.63 * k, gy - .145 * k]]), .8);
     P.line(curve([[-.13 * k, gy], [-.12 * k, cl + .16 * k]]), .7);
     // laces: three crossings and a small bow (or loose ends)
@@ -1774,6 +1804,13 @@
   // a shoe seen from the front or from behind (opts.view), any type; sx = which side the foot is on
   function drawShoeEnd(P, g, ch, ank, sx, view) {
     const sh = ch.shoes || {}, k = ch.shoe, G = ch.ankle, lace = sh.type === 'lace';
+    if (sh.type === 'sock') {   // v2: a socked foot from the front or behind: a soft rounded toe or heel, no sole
+      g.save(); g.translate(ank[0] + sx * .03 * k, ank[1]);
+      const tt = view === 'front' ? Math.min(-.02 * k, G - .26 * k) : -.08 * k;
+      P.shape([blob([[-.15 * k, G, 1], [-.19 * k, G - .08 * k], [-.13 * k, tt + .04 * k], [0, tt], [.13 * k, tt + .04 * k], [.19 * k, G - .08 * k], [.15 * k, G, 1]])], sh.color || '#cfc8bc', 1);
+      P.shape([blob([[-.17 * k, G - .045 * k], [.17 * k, G - .045 * k], [.15 * k, G - .005 * k, 1], [-.15 * k, G - .005 * k, 1]])], sh.shade || shade(sh.color || '#cfc8bc', -.14), 0);
+      g.restore(); return;
+    }
     const C = lace ? laceCols(sh) : { col: sh.color || '#ffffff', shd: shade(sh.color || '#ffffff', -.2), sole: sh.sole || sh.color || '#ffffff', lace: INK };
     g.save(); g.translate(ank[0] + sx * .03 * k, ank[1]);
     const sT = .075 * k, gy = G - sT, tt = view === 'front' ? Math.min(-.02 * k, G - .30 * k) : -.09 * k;   // front: the toe box only
@@ -1967,6 +2004,7 @@
     // Ep01: opts.view 'front' | 'back' (or a pose key's view) squares the body to camera; opts.shoes picks a shoe state
     const view = o.view || p.view || null;
     if (view === 'front' || view === 'back') { p = merge(p, { turn: 0 }); o = Object.assign({}, o, { view }, view === 'front' && o.look == null ? { look: 1 } : {}); }
+    if (typeof o.feet === 'string' && !o.shoes) o = Object.assign({}, o, { shoes: o.feet });   // v2: feet:'socks' = shoes:'socks'
     if ((o.shoes && ch.shoeStates && ch.shoeStates[o.shoes]) || o.scuff != null) {
       const st = (o.shoes && ch.shoeStates && ch.shoeStates[o.shoes]) || ch.shoes;
       ch = Object.assign({}, ch, { shoes: Object.assign({}, st, o.scuff != null ? { scuff: o.scuff } : {}) });
@@ -2049,6 +2087,12 @@
     }
     out.top = out.head[1];
     if (S.fol) out.follow = S.fol;   // v2: the follow-through this drawing got (local px / deg)
+    if (ch.id === 'sam' && ch.ep && (o.pair || p.feet)) {   // v2: the waiting pair's marks (each shoe's ground point under the ankle) and where he stands after shoe_on_v3
+      const Lq = ch.leg;
+      out.pairMarks = { B: tp([SAM_PAIR.B[0] * Lq, SAM_PAIR.B[1] * Lq]), F: tp([SAM_PAIR.F[0] * Lq, SAM_PAIR.F[1] * Lq]) };
+      out.afterShoes = tp([SAM_PAIR_AFTER[0] * Lq, SAM_PAIR_AFTER[1] * Lq]);
+      if (S.pairShown != null) out.pair = S.pairShown;
+    }
     g.restore();
     return out;
   }
@@ -2060,6 +2104,22 @@
     const smears = o.smear === false ? [] : [].concat(p.smear || []);
     const holding = o.holding;
     if (p.burst && o.burst !== false) drawBurst(P, g, ch, S);
+    // v2 feet: per-foot shoe states from the key (p.feet) and opts.feet {B, F} ('socks' | 'battered' | 'yellow' |
+    // 'scuffed', or '<state>_half' = toe in, heel out); opts win. Then the waiting pair on the floor (opts.pair).
+    if (ch.shoeStates) {
+      const fk = Object.assign({}, p.feet || {}, o.feet && typeof o.feet === 'object' ? o.feet : {});
+      for (const s of ['B', 'F']) if (fk[s]) {
+        const nm = String(fk[s]), half = /_half$/.test(nm), st = ch.shoeStates[nm.replace(/_half$/, '')];
+        if (st) { S.feetCh = S.feetCh || {}; S.feetCh[s] = Object.assign({}, ch, { shoes: Object.assign({}, st, half ? { half: 1 } : {}) }); }
+      }
+      if (o.pair && ch.id === 'sam') {
+        const which = typeof o.pair === 'string' ? o.pair : (p.pair != null ? p.pair : 'BF'), L = ch.leg;
+        const bat = Object.assign({}, ch, { shoes: ch.shoeStates.battered });
+        P.set('prop');
+        for (const s of ['B', 'F']) if (which.includes(s)) drawShoe(P, g, bat, [SAM_PAIR[s][0] * L, SAM_PAIR[s][1] * L - ch.ankle], 0, {});
+        S.pairShown = which;
+      }
+    }
     // skateboard (legacy: no character owns a board)
     if (p.board && !o.noBoard) { P.set('prop'); drawBoard(P, g, [p.board.x * ch.leg, 0], ch.leg * .96, acc.board || PAL.lilac, acc.wheels || '#fff', 0); }
     if (p.seat && o.seat) { /* seats are drawn by the scene */ }
@@ -2102,7 +2162,7 @@
 
   // ------------------------------------------------------------------ legs + bottoms + shoes
   function drawLegs(P, g, ch, S, p, order, smears) {
-    const bot = ch.bottom || { type: 'bare' }, type = bot.type;
+    const bot = ch.bottom || { type: 'bare' }, type = bot.type, ch0 = ch;
     const lwf = legWF(ch);
     const wide = type === 'wide';
     const crop = wide ? (bot.crop || 0) : 0;
@@ -2129,7 +2189,7 @@
       P.line(across(so, .02, 0), .9);
       if (ch.socks.stripe) P.line(across(so, .22, 0), 2.2, ch.socks.stripe);
     };
-    const shoe = s => { const Lg = S['l' + s]; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, s === 'B' && ch.shoes && ch.shoes.scuff ? Object.assign({}, ch, { shoes: Object.assign({}, ch.shoes, { scuff: 0 }) }) : ch, Lg.ank, Lg.a, {}); };   // Ep01: the scuff is on leg F's toe only
+    const shoe = s => { const Lg = S['l' + s], ch = (S.feetCh && S.feetCh[s]) || ch0; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, s === 'B' && ch.shoes && ch.shoes.scuff ? Object.assign({}, ch, { shoes: Object.assign({}, ch.shoes, { scuff: 0 }) }) : ch, Lg.ank, Lg.a, {}); };   // Ep01: the scuff is on leg F's toe only; v2: per-foot states
     for (const s of order) {
       const isNear = s === near, Lg = S['l' + s], part = 'leg' + s;
       const other = isNear ? farKnee : nearKnee;
@@ -2651,8 +2711,11 @@
       if (ch.armW.bicep) P.line(curve([nAt(nd, .2).p, nAt(nd, .3).p].map((p2, i) => add(p2, mul(perp(nAt(nd, .25).t), ch.armW.up * .2 * (i ? 1 : .6))))), .8);
       if (['crop', 'tee', 'shirt', 'cardigan', 'track', 'boiler', 'vest', 'blazer'].includes(t)) {
         const e = top.sleeveEase != null ? top.sleeveEase : (top.ease || 14), L = Math.min(top.sleeve || .3, ends), long = L > .8;
-        const sw = long ? wkeys([[0, ch.armW.up + e * .8 + 6], [.5, ch.armW.el + e * .7], [L - .1, ch.armW.wr + e * .6], [L, ch.armW.wr + e * .5]])
-          : wkeys([[0, ch.armW.up + e + 6], [L * .6, ch.armW.up + e], [L, ch.armW.up + e + 6]]);
+        // a big shrug: the sleeve's shoulder cap slims so it tucks under the collar line instead of standing up
+        const kc = S.p && S.p.shrug > .4 ? 1 - .45 * clamp((S.p.shrug - .4) / .6, 0, 1) : 1;
+        const cap = w0 => kc < 1 ? Math.max(w0 * kc, ch.armW.up * 1.12 + 2) : w0;   // never narrower than the arm inside
+        const sw = long ? wkeys([[0, cap(ch.armW.up + e * .8 + 6)], [.5, ch.armW.el + e * .7], [L - .1, ch.armW.wr + e * .6], [L, ch.armW.wr + e * .5]])
+          : wkeys([[0, cap(ch.armW.up + e + 6)], [L * .6, ch.armW.up + e], [L, ch.armW.up + e + 6]]);
         const ndS = fl ? lagNoodle(nd, long ? mul(fl, .35) : fl, Math.max(.05, L - .35), L) : nd;
         const sl = skin(ndS, sw, 0, L, 'round', 'flat');
         P.shape(sl.path, sleeveCol, 0);

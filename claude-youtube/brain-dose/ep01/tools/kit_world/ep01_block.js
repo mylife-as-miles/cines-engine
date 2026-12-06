@@ -190,6 +190,7 @@
     top: { view: 'top', far: [0, -27, 1, -1], near: [0, 27] },
     sole: { view: 'sole', far: [0, -27, 1, -1], near: [0, 27] },
     kicked: { view: 'side', far: [-34, -9, 0.96, 1, 0, true], nearRot: 0 },
+    resting: { view: 'side', far: [16, -9, 0.96] },   // set down side by side, the far one a little ahead (00:18, by the bench)
   };
   function drawPair(g, o, lw) {
     const P = PAIR[o.pose] || PAIR.display, f = P.far, nr = P.near || [0, 0];
@@ -301,23 +302,39 @@
   }
 
   // lid states for the soft snap at the 00:45 cut: 'open' 1, 'closing' (mid-fall), 'shut' / 'closed' 0, or a number
-  const BOX_LID = { open: 1, closing: 0.42, shut: 0, closed: 0 };
+  const BOX_LID = { open: 1, closing: 0.42, shut: 0, closed: 0, impact: 0, bounce: 0.07, settle: 0.02 };
+  const BOX_HIT = { impact: 1, bounce: 0.5, settle: 0.25 };   // the accent each landing state carries by default
   const boxLid = v => (typeof v === 'string' && v in BOX_LID) ? BOX_LID[v] : v;
   // the soft snap: t = s since the lid starts to fall (before 0: open). On ones by default (a sudden move): it falls in
   // 5 drawings, lands (impact: true, draw the snap accent), gives one small bounce and settles. ones:false = on twos.
   const SNAP_LID = [1, 0.86, 0.62, 0.34, 0.1, 0, 0.035, 0];
+  // settle: true (rev 2, to hold the wardrobe past the impact): impact (accent 1) > bounce (0.5) > settle (dust 0.25) >
+  // shut, each a drawing on ones; impact is then a strength 0-1 (truthy on the impact drawing only, as before).
+  const SNAP_SETTLE = [[1], [0.86], [0.62], [0.34], [0.1], [0, 'impact'], [0.07, 'bounce'], [0.02, 'settle'], [0, 'shut']];
   function boxSnap(t, o) {
     o = o || {}; const fps = o.ones === false ? 12 : 24, d = Math.floor((t || 0) * fps + 1e-6);
     if (t < 0 || d < 0) return { lid: 1, state: 'open', drawing: -1, impact: false, done: false };
+    if (o.settle) {
+      const k = SNAP_SETTLE[Math.min(d, SNAP_SETTLE.length - 1)], st = k[1] || (k[0] >= 1 ? 'open' : k[0] > 0 ? 'closing' : 'shut');
+      return { lid: k[0], state: st, box: k[1] || k[0], drawing: d, impact: BOX_HIT[st] || 0, done: d >= SNAP_SETTLE.length - 1 };
+    }
     const lid = d < SNAP_LID.length ? SNAP_LID[d] : 0;
     return { lid, state: lid >= 1 ? 'open' : lid > 0 ? 'closing' : 'shut', drawing: d, impact: d === 5, done: d >= SNAP_LID.length - 1 };
   }
   // the snap accent on the impact drawing: three short strokes off each top front corner (local box px, colour = set ink)
-  function boxImpact(g, colour, lw) {
+  // amt: true / 1 the impact (three strokes off each corner); 0.5 the bounce (two shorter strokes, further out);
+  // 0.25 the settle (a small dust puff at each base corner)
+  function boxImpact(g, colour, lw, amt) {
     const L = BOX.L / 2, Hh = BOX.Hh, c1 = bp(-L - 2, Hh + 2, -2), c2 = bp(L + 2, Hh + 2, BOX.Dp + 2);   // front-left and back-right top corners
+    const a0 = amt == null || amt === true ? 1 : +amt; if (!(a0 > 0)) return;
     g.save(); g.strokeStyle = col(colour, 'white'); g.lineWidth = lw * 1.1; g.lineCap = 'round';
-    for (const [p, sx] of [[c1, -1], [c2, 1]]) for (const a of [-0.45, -0.95, -1.45]) {
+    if (a0 >= 0.75) for (const [p, sx] of [[c1, -1], [c2, 1]]) for (const a of [-0.45, -0.95, -1.45]) {
       const ux = Math.cos(a) * sx, uy = Math.sin(a); g.beginPath(); g.moveTo(p[0] + ux * 12, p[1] + uy * 12); g.lineTo(p[0] + ux * 30, p[1] + uy * 30); g.stroke();
+    } else if (a0 >= 0.4) for (const [p, sx] of [[c1, -1], [c2, 1]]) for (const a of [-0.7, -1.2]) {
+      const ux = Math.cos(a) * sx, uy = Math.sin(a); g.beginPath(); g.moveTo(p[0] + ux * 24, p[1] + uy * 24); g.lineTo(p[0] + ux * 36, p[1] + uy * 36); g.stroke();
+    } else {   // dust: three small line-art bumps hugging each base corner
+      g.lineWidth = lw * 0.9;
+      for (const [p, sx] of [[bp(-L, 0, 0), -1], [bp(L, 0, BOX.Dp), 1]]) { g.beginPath(); for (let i = 0; i < 3; i++) { const cx = p[0] + sx * (6 + i * 9), cy = p[1] - 4 - (i === 1 ? 3 : 0); g.moveTo(cx + 5, cy); g.arc(cx, cy, 5 - i, 0, Math.PI, true); } g.stroke(); }
     }
     g.restore();
   }
@@ -558,11 +575,19 @@
   //   tuesday   a plain calendar slip: perforated top, TUESDAY, empty ruled lines   (240 × 270)
   const CARD_SIZE = { birthday: [300, 210], friday: [280, 240], tuesday: [240, 270] };
   function inviteCardDraw(g, o, lw) {
-    const kind = CARD_SIZE[o.kind] ? o.kind : 'birthday', [cw, ch] = CARD_SIZE[kind], w = cw / 2, h = ch / 2, ink = C.black;
+    const kind = CARD_SIZE[o.kind] ? o.kind : 'birthday', [cw, ch] = CARD_SIZE[kind], ink = C.black;
     g.save();
     if (o.sx != null || o.sy != null) g.scale(o.sx == null ? 1 : o.sx, o.sy == null ? 1 : o.sy);
     if (o.skew) g.transform(1, o.skew, 0, 1, 0, 0);
     g.strokeStyle = ink; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    inviteFace(g, kind, o, lw);
+    g.restore();
+    return { centre: { x: 0, y: 0 }, w: cw, h: ch };
+  }
+  // the card's front face, origin = card centre. words: false = wordless (rev 2): friday keeps the week as seven
+  // empty cells with the fifth ringed; tuesday shows the week as seven squares with the second filled.
+  function inviteFace(g, kind, o, lw) {
+    const [cw, ch] = CARD_SIZE[kind], w = cw / 2, h = ch / 2;
     const r = rng(611 + (o.seed || 0) + kind.length);
     if (kind === 'birthday') {
       g.fillStyle = col(o.colour, 'tangerine'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
@@ -596,18 +621,17 @@
       // the week: M T W T F S S, Friday ringed
       const cw7 = 30, sx0 = -cw7 * 3.5, sy = h - 58;
       g.save(); g.lineWidth = lw * 0.7; g.globalAlpha *= 0.55; for (let i = 0; i <= 7; i++) { g.beginPath(); g.moveTo(sx0 + i * cw7, sy); g.lineTo(sx0 + i * cw7, sy + 34); g.stroke(); } g.beginPath(); g.moveTo(sx0, sy); g.lineTo(-sx0, sy); g.moveTo(sx0, sy + 34); g.lineTo(-sx0, sy + 34); g.stroke(); g.restore();
-      'MTWTFSS'.split('').forEach((c, i) => sign(g, c, sx0 + (i + 0.5) * cw7, sy + 24, 18, { align: 'center', colour: 'bottle', spacing: 0 }));
+      if (o.words !== false) 'MTWTFSS'.split('').forEach((c, i) => sign(g, c, sx0 + (i + 0.5) * cw7, sy + 24, 18, { align: 'center', colour: 'bottle', spacing: 0 }));
       g.save(); g.strokeStyle = col(o.ring, 'tomato'); g.lineWidth = 3.6; g.beginPath(); g.ellipse(sx0 + 4.5 * cw7, sy + 17, 16, 22, -0.16, -0.4, TAU + 0.15); g.stroke(); g.restore();
     } else {
       g.fillStyle = col(o.colour, 'white'); rr(g, -w, -h, cw, ch, 4); g.fill(); g.stroke();
       g.save(); rr(g, -w, -h, cw, ch, 4); g.clip(); g.beginPath(); g.rect(-w, -h, cw, 30); shade(g, 0.08); g.restore();
       for (const x of [-56, 56]) { g.beginPath(); g.arc(x, -h + 15, 6.5, 0, TAU); g.fillStyle = col(o.field, 'sky'); g.fill(); g.stroke(); }
       g.save(); g.lineWidth = lw * 0.8; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(-w + 6, -h + 30); g.lineTo(w - 6, -h + 30); g.stroke(); g.restore();
-      sign(g, 'TUESDAY', 0, -h + 92, 34, { align: 'center', colour: 'bottle', spacing: 34 * 0.08 });
+      if (o.words !== false) sign(g, 'TUESDAY', 0, -h + 92, 34, { align: 'center', colour: 'bottle', spacing: 34 * 0.08 });
+      else { const q = 24, gp = 5, x0 = -(7 * q + 6 * gp) / 2, y0 = -h + 56; for (let i = 0; i < 7; i++) { g.beginPath(); g.roundRect(x0 + i * (q + gp), y0, q, q, 3); g.fillStyle = i === 1 ? col(o.mark, 'tomato') : col(o.colour, 'white'); g.fill(); g.save(); g.lineWidth = lw * (i === 1 ? 1 : 0.7); g.stroke(); g.restore(); } }
       g.save(); g.strokeStyle = col('sky'); g.globalAlpha *= 0.55; g.lineWidth = lw * 0.8; for (let i = 0; i < 4; i++) { const y = -h + 136 + i * 30; g.beginPath(); g.moveTo(-w + 28, y); g.lineTo(w - 28, y); g.stroke(); } g.restore();
     }
-    g.restore();
-    return { centre: { x: 0, y: 0 }, w: cw, h: ch };
   }
 
   // the pass-by hook: where a card is at t (s since it enters). It slides x0 -> x1 over dur, slowing through the middle
@@ -626,6 +650,229 @@
     const deg = (o.angle || 0) + dir * (o.tilt == null ? 8 : o.tilt) * (hold ? v : 0) + fl * 4.5 * Math.sin(ph);   // nose up coming in, down going out
     return { x: (x0 + x1) / 2 + (x1 - x0) / 2 * pos, y: y0 - (o.arc == null ? 24 : o.arc) * (1 - v * v) + fl * 7 * Math.sin(ph * 0.5 + 0.7),
       rot: deg * Math.PI / 180, sx: 1 - fl * 0.16 * (0.5 + 0.5 * Math.sin(ph + 1.3)), sy: 1, skew: fl * 0.05 * Math.sin(ph + 2.1), on: t >= 0 && t <= dur, u };
+  }
+
+  // ------------------------------------------------------------------ POP-UP CARDS (pilot revision 2)
+  // Each card pops open into its occasion. Seen square-on and a little from above: depth runs up the screen by
+  // POP_K.ky and right by POP_K.kx per px. open 0 = the closed card exactly as inviteCard draws it (wordless face, same
+  // origin = card centre, same size at the same s), so a card can pass with cardPass and then pop where it stops.
+  // Opening on 2s (open .18 .38 .58: the panel swings), the pop on 1s (1.14 stretch, .95 squash, 1), folding flat on 2s.
+  // popOpen(t, {fold}) gives that sequence from a clock; every pop prop also takes {drawing} (an index into it) or {open}.
+  const POP_K = { kx: 0.1, ky: 0.36 };
+  const POP_SEQ = [[0, 2], [0.18, 2], [0.38, 2], [0.58, 2], [1.14, 1], [0.95, 1], [1, 1]];   // [open, frames at 24 fps]
+  const FOLD_SEQ = [[0.7, 2], [0.42, 2], [0.2, 2], [0, 2]];
+  const POP_AT = 8 / 24;   // the pop drawing starts here (s after the card starts to open)
+  function popOpen(t, o) {
+    o = o || {}; t = t || 0;
+    if (t < 0) return { open: 0, drawing: -1, ones: false, pop: -1, phase: 'closed', done: false };
+    const pop = t >= POP_AT ? t - POP_AT : -1;
+    if (o.fold != null && t >= o.fold) {
+      const ff = Math.floor((t - o.fold) * 24 + 1e-6); let acc = 0;
+      for (let i = 0; i < FOLD_SEQ.length; i++) { acc += FOLD_SEQ[i][1]; if (ff < acc) return { open: FOLD_SEQ[i][0], drawing: POP_SEQ.length + i, ones: false, pop, phase: 'fold', done: false }; }
+      return { open: 0, drawing: POP_SEQ.length + FOLD_SEQ.length - 1, ones: false, pop, phase: 'flat', done: true };
+    }
+    const f = Math.floor(t * 24 + 1e-6); let acc = 0;
+    for (let i = 0; i < POP_SEQ.length; i++) { acc += POP_SEQ[i][1]; if (f < acc || i === POP_SEQ.length - 1) return { open: POP_SEQ[i][0], drawing: i, ones: POP_SEQ[i][1] === 1, pop, phase: i < 4 ? 'opening' : i < 6 ? 'pop' : 'open', done: false }; }
+  }
+  const popAmount = o => o.drawing != null ? (POP_SEQ.concat(FOLD_SEQ)[Math.max(0, Math.min(POP_SEQ.length + FOLD_SEQ.length - 1, o.drawing | 0))][0]) : Math.max(0, +o.open || 0);
+  // the opening angle (2s) and the rise of the pop-up pieces (1s, > 1 = stretched on the pop drawing)
+  const popPhi = open => Math.PI / 2 * Math.max(0, Math.min(1, open / 0.6));
+  const popRise = open => Math.max(0, (open - 0.45) / 0.55);
+  // stand a flat cut-out at (x, y) on screen, rising: r = height scale (squash/stretch keeps its area)
+  function cutout(g, x, y, r, fn) {
+    if (r <= 0.02) return;
+    const sx = r > 1 ? 1 / Math.sqrt(r) : r < 1 && r > 0.85 ? 1 + (1 - r) * 0.6 : 1;
+    g.save(); g.translate(x, y); g.scale(sx, r); fn(); g.restore();
+  }
+
+  // a pop prop takes a cardPass pose like inviteCard (pose: p merges rot, sx, sy, skew; anchors ignore sx/sy/skew)
+  const popProp = fn => (g, x, y, s, o) => {
+    const p = o && o.pose;
+    return prop(g, x, y, s, p ? Object.assign({}, o, { rot: (o.rot || 0) + p.rot, sx: p.sx, sy: p.sy, skew: p.skew }) : o, (g, o, lw) => {
+      g.save(); if (o.sx != null || o.sy != null) g.scale(o.sx == null ? 1 : o.sx, o.sy == null ? 1 : o.sy); if (o.skew) g.transform(1, o.skew, 0, 1, 0, 0);
+      const a = fn(g, o, lw); g.restore(); return a;
+    });
+  };
+
+  // ---- birthday: the cover swings down into a floor; bunting, the cake and two party hats pop up; a confetti puff
+  // 300 × 210 at s = 1 (inviteCard birthday). Open, the party stands on the hinge line (the closed card's bottom
+  // edge, y = +105): bunting poles 150 tall, the floor runs 76 px down-screen from the hinge.
+  // pop = s since the pop drawing (popOpen().pop) drives the confetti; confetti: false for none.
+  function birthdayPopDraw(g, o, lw) {
+    const [W, H] = CARD_SIZE.birthday, hw = W / 2, hy = H / 2, open = popAmount(o), phi = popPhi(open), rise = popRise(open);
+    const s = Math.sin(phi), c = Math.cos(phi), d = c - POP_K.ky * s, ink = C.black, orange = col(o.colour, 'tangerine');
+    g.strokeStyle = ink; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    const onCover = (u, v) => [u - v * POP_K.kx * s, hy - v * c + v * POP_K.ky * s];   // a point v px from the hinge along the cover
+    const coverM = () => g.transform(1, 0, POP_K.kx * s, d, -hy * POP_K.kx * s, hy + hy * (POP_K.ky * s - c));
+    const back = () => {   // the back panel's inside: cream, a thin inner rule, a few printed dots
+      g.fillStyle = col('cream'); rr(g, -hw, -hy, W, H, 6); g.fill(); g.stroke();
+      g.save(); g.globalAlpha *= 0.35; g.lineWidth = lw * 0.6; rr(g, -hw + 10, -hy + 10, W - 20, H - 20, 4); g.stroke(); g.restore();
+      const r = rng(733); for (let i = 0; i < 9; i++) { g.fillStyle = col(['sky', 'tangerine', 'bottle'][i % 3]); g.beginPath(); g.arc(-hw + 24 + r() * (W - 48), -hy + 22 + r() * (H * 0.55), 3, 0, TAU); g.fill(); }
+    };
+    const coverInside = () => { g.save(); coverM(); g.fillStyle = col('cream'); rr(g, -hw, -hy, W, H, 6); g.fill(); g.stroke(); g.save(); g.globalAlpha *= 0.35; g.lineWidth = lw * 0.6; rr(g, -hw + 10, -hy + 10, W - 20, H - 20, 4); g.stroke(); g.restore(); g.restore(); };
+    const coverOutside = () => { g.save(); coverM(); inviteFace(g, 'birthday', Object.assign({}, o, { colour: o.colour }), lw); g.restore(); };
+    const out = { hinge: { x: 0, y: hy }, centre: { x: 0, y: 0 }, w: W, h: H };
+    if (d > 0) {   // cover still facing us: the back panel shows above it as it drops
+      if (phi > 0.01) back();
+      if (rise > 0) layers();
+      coverOutside();
+    } else { coverInside(); back(); layers(); }
+    function layers() {
+      // bunting: two poles and a sagging string, 38 px in front of the back panel
+      const [bx, by] = onCover(0, 38), ph = 150;
+      cutout(g, bx, by, rise, () => {
+        for (const x of [-hw + 22, hw - 22]) { epPoly(g, [[x - 3, 0], [x + 3, 0], [x + 3, -ph], [x - 3, -ph]], col('bottle')); g.beginPath(); g.arc(x, -ph - 4, 5, 0, TAU); g.fillStyle = col('white'); g.fill(); g.stroke(); }
+        const sy = x => -ph + 8 + 26 * (1 - (x / (hw - 22)) ** 2);
+        g.beginPath(); for (let x = -hw + 22; x <= hw - 22; x += 4) { x === -hw + 22 ? g.moveTo(x, sy(x)) : g.lineTo(x, sy(x)); } g.save(); g.lineWidth = lw * 0.8; g.stroke(); g.restore();
+        const pc = ['bottle', 'white', 'sky', 'tangerine'];
+        for (let i = 0; i < 8; i++) { const x = -hw + 44 + i * (W - 88) / 7, y = sy(x); epPoly(g, [[x - 11, y], [x + 11, y], [x, y + 20]], col(pc[i % pc.length])); }
+      });
+      // the cake: a stand, an orange tier and a white one, three candles
+      const [cx, cy] = onCover(0, 92);
+      cutout(g, cx, cy, rise, () => {
+        epPoly(g, [[-14, 0], [14, 0], [8, -10], [-8, -10]], col('white')); epPoly(g, [[-62, -10], [62, -10], [62, -16], [-62, -16]], col('white'));
+        epPoly(g, [[-52, -16], [52, -16], [52, -54], [-52, -54]], orange);
+        epPoly(g, [[-34, -54], [34, -54], [34, -80], [-34, -80]], col('white'));
+        const drip = (x0, x1, y, colr) => { g.beginPath(); g.moveTo(x0, y); for (let x = x0; x < x1 - 1; x += 13) g.quadraticCurveTo(x + 6.5, y + 10, Math.min(x + 13, x1), y); g.lineTo(x1, y - 4); g.lineTo(x0, y - 4); g.closePath(); g.fillStyle = colr; g.fill(); g.stroke(); };
+        drip(-52, 52, -50, col('white')); drip(-34, 34, -76, orange);
+        for (const x of [-18, 0, 18]) { epPoly(g, [[x - 3, -80], [x + 3, -80], [x + 3, -98], [x - 3, -98]], col('sky')); epShape(g, `M ${x} ${-113} Q ${x + 6} ${-105} ${x} ${-101} Q ${x - 6} ${-105} ${x} ${-113} Z`, col('butter')); }
+      });
+      out.cake = { x: cx, y: cy - 113 * Math.max(rise, 0) }; out.party = { x: cx, y: cy - 50 * Math.max(rise, 0) };
+      // party hats: two cones near the front edge
+      for (const [u, v, tilt, body, stripe] of [[-0.31 * W, 150, -0.14, 'bottle', 'white'], [0.3 * W, 160, 0.18, 'sky', 'white']]) {
+        const [hx, hyy] = onCover(u, v);
+        cutout(g, hx, hyy, rise, () => {
+          g.rotate(tilt); const cone = [[-20, 0], [20, 0], [0, -54]];
+          epPoly(g, cone, col(body));
+          g.save(); g.beginPath(); g.moveTo(-20, 0); g.lineTo(20, 0); g.lineTo(0, -54); g.closePath(); g.clip(); g.strokeStyle = col(stripe); g.lineWidth = 5; for (const y of [-12, -28, -44]) { g.beginPath(); g.moveTo(-24, y + 6); g.lineTo(24, y - 6); g.stroke(); } g.restore();
+          epPoly(g, cone, null); g.beginPath(); g.arc(0, -57, 6, 0, TAU); g.fillStyle = col('white'); g.fill(); g.stroke();
+        });
+      }
+    }
+    // the confetti puff: a ring of puffs on the pop's first two drawings, then the bits fly up and fall (on 1s for the
+    // pop's three drawings, then on 2s)
+    const pop = o.pop == null ? -1 : +o.pop;
+    if (o.confetti !== false && pop >= 0 && rise > 0) {
+      const tq = pop < 3 / 24 ? Math.floor(pop * 24 + 1e-6) / 24 : Math.floor(pop * 12 + 1e-6) / 12;
+      const [ox, oy0] = onCover(0, 38), oy = oy0 - 158 * Math.min(rise, 1);   // just above the bunting's middle
+      out.puff = { x: ox, y: oy };
+      if (tq < 2 / 24) { const k = tq * 24, rad = 30 + k * 26; g.save(); g.fillStyle = col(o.puff, 'white'); g.lineWidth = lw * 0.8; for (let i = 0; i < 7; i++) { const a = -Math.PI * (0.06 + 0.88 * i / 6); g.beginPath(); g.arc(ox + Math.cos(a) * rad, oy + Math.sin(a) * rad * 0.75, 12 - k * 4, 0, TAU); g.fill(); g.stroke(); } g.restore(); }
+      const r = rng(4242 + (o.seed || 0)), cc = ['bottle', 'sky', 'tangerine', 'tomato'];
+      for (let i = 0; i < 28; i++) {
+        const a = -Math.PI * (0.1 + 0.8 * r()), v = 260 + r() * 260, life = 0.8 + r() * 0.6, spin = (r() - 0.5) * 16, sz = 4 + r() * 4, kind = r() < 0.6;
+        if (tq > life) continue;
+        const x = ox + Math.cos(a) * v * tq, y = oy + Math.sin(a) * v * tq + 0.5 * 900 * tq * tq;
+        if (y > hy + 40) continue;
+        g.save(); g.translate(x, y); g.rotate(spin * tq + i); g.fillStyle = col(cc[i % cc.length]);
+        if (kind) g.fillRect(-sz, -sz * 0.4, sz * 2, sz * 0.8); else { g.beginPath(); g.arc(0, 0, sz * 0.55, 0, TAU); g.fill(); }
+        g.restore();
+      }
+    }
+    out.floor = { x: onCover(0, H)[0], y: onCover(0, H)[1] };
+    out.top = { x: 0, y: rise > 0 ? onCover(0, 38)[1] - 154 * rise : -hy };
+    return out;
+  }
+
+  // ---- friday: the card tips back into a tabletop (its face turns into the cloth: forest hem, two plates), then on
+  // the pop the candle stands up, the cloth drops over the front edge and the legs unfold. One piece: move x to slide
+  // it (Sam's fingertip on edgeL / edgeR); skid -1..1 trails the legs and the flame behind a slide.
+  // 280 × 240 at s = 1 (inviteCard friday, wordless). Open: tabletop 280 wide, 86 deep on screen, front edge on the
+  // hinge line (y = +120), legs 96 down from it.
+  function dinnerPopDraw(g, o, lw) {
+    const [W, H] = CARD_SIZE.friday, hw = W / 2, hy = H / 2, open = popAmount(o), phi = popPhi(open), rise = popRise(open);
+    const s = Math.sin(phi), c = Math.cos(phi), d = c + POP_K.ky * s, ink = C.black, skid = Math.max(-1, Math.min(1, +o.skid || 0));
+    g.strokeStyle = ink; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    const onTop = (u, v) => [u + v * POP_K.kx * s, hy - v * c - v * POP_K.ky * s];   // v px from the front edge, back along the top
+    const topM = () => g.transform(1, 0, -POP_K.kx * s, d, hy * POP_K.kx * s, hy - hy * d);
+    const legL = 96 * Math.min(rise, 1.15), legs = () => {   // the front pair (the back pair stays behind the drape)
+      if (legL <= 1) return;
+      for (const sx of [-1, 1]) {
+        const [lx, ly] = onTop(sx * (hw - 26), 0);
+        const fx = lx - skid * 22, fy = ly + legL;
+        g.beginPath(); g.moveTo(lx - 5, ly); g.lineTo(lx + 5, ly); g.lineTo(fx + 4, fy); g.lineTo(fx - 4, fy); g.closePath(); g.fillStyle = col('bottle'); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(fx, fy, 8, 3, 0, 0, TAU); g.fillStyle = col('bottle'); g.fill(); g.stroke();
+      }
+    };
+    const cloth = () => {   // the top face as a tablecloth (face coords: y -hy = the far edge)
+      g.fillStyle = col('cream'); rr(g, -hw, -hy, W, H, 6); g.fill(); g.stroke();
+      g.save(); rr(g, -hw, -hy, W, H, 6); g.clip(); g.fillStyle = col(o.band, 'bottle'); g.fillRect(-hw, -hy, W, 34); g.restore();
+      g.beginPath(); g.moveTo(-hw, -hy + 34); g.lineTo(hw, -hy + 34); g.stroke(); rr(g, -hw, -hy, W, H, 6); g.stroke();
+      for (const sx of [-1, 1]) {
+        const px = sx * 74, py = 22;
+        g.fillStyle = col('white'); g.beginPath(); g.arc(px, py, 46, 0, TAU); g.fill(); g.stroke();
+        g.save(); g.globalAlpha *= 0.5; g.lineWidth = lw * 0.7; g.beginPath(); g.arc(px, py, 31, 0, TAU); g.stroke(); g.restore();
+        g.save(); g.lineWidth = lw * 1.1; const fx = px + sx * 58; g.beginPath(); g.moveTo(fx, py - 34); g.lineTo(fx, py + 34); g.stroke(); g.restore();
+      }
+      g.save(); g.fillStyle = col('white'); g.beginPath(); g.arc(0, -12, 13, 0, TAU); g.fill(); g.stroke(); g.restore();
+    };
+    const out = { hinge: { x: 0, y: hy }, centre: { x: 0, y: 0 }, w: W, h: H };
+    if (phi < 0.01) inviteFace(g, 'friday', Object.assign({}, o, { words: false }), lw);
+    else {
+      // the top, then the front legs and the drape over the front edge
+      g.save(); topM(); if (phi < Math.PI / 4) inviteFace(g, 'friday', Object.assign({}, o, { words: false }), lw); else cloth(); g.restore();
+      if (rise > 0) {
+        legs();
+        const dh = 30 * Math.min(rise, 1.1), [x0, y0] = onTop(-hw, 0), [x1] = onTop(hw, 0);
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.lineTo(x1, y0 + dh);
+        for (let x = x1; x > x0 + 1; x -= 20) g.quadraticCurveTo(x - 10, y0 + dh + 7 * Math.min(rise, 1), Math.max(x - 20, x0), y0 + dh);
+        g.closePath(); g.fillStyle = col('cream'); g.fill(); g.stroke();
+        g.save(); g.strokeStyle = col(o.band, 'bottle'); g.lineWidth = lw * 1.6; g.beginPath(); g.moveTo(x0 + 3, y0 + dh - 5); g.lineTo(x1 - 3, y0 + dh - 5); g.stroke(); g.restore();
+        // the candle stands up on the pop, its flame trailing a slide
+        const [kx, ky] = onTop(0, H / 2 + 12);
+        cutout(g, kx, ky, rise, () => {
+          epPoly(g, [[-11, 0], [11, 0], [7, -6], [-7, -6]], col('white'));
+          epPoly(g, [[-5, -6], [5, -6], [5, -44], [-5, -44]], col('white'));
+          g.save(); g.translate(0, -46); g.rotate(skid * 0.5); epShape(g, 'M 0 -17 Q 7 -8 0 -1 Q -7 -8 0 -17 Z', col('butter')); g.restore();
+        });
+        out.candle = { x: kx, y: ky - 63 * rise };
+      }
+    }
+    const mid = onTop(0, H / 2), eL = onTop(-hw, H / 2), eR = onTop(hw, H / 2);
+    Object.assign(out, { top: { x: mid[0], y: mid[1] }, edgeL: { x: eL[0], y: eL[1] }, edgeR: { x: eR[0], y: eR[1] }, front: { x: 0, y: hy }, feet: { x: -skid * 22, y: hy + legL } });
+    return out;
+  }
+
+  // ---- tuesday: a plain calendar page: the wordless tuesday card (binding, the week as seven squares with the second
+  // filled, ruled lines). 240 × 270 at s = 1, origin = page centre, the same as inviteCard tuesday. Grow it with s
+  // (s 4-5 fills the frame); the line grows with it (lw default 2.5 · max(1, 0.6 s)) so it reads as coming closer.
+  // loom 0..1 (or open / drawing, the popOpen sequence): the top swells toward the lens and leans toward dir
+  // (1 = screen right, -1 = left): it towers over him. zip: 1 draws the zip-off smear drawing instead (one drawing,
+  // on 1s), stretched toward zipDir 'left' | 'right' | 'up' (zipLen 3.2 = page lengths).
+  const PAGE = CARD_SIZE.tuesday;
+  const tuesdayFace = (g, o, lw) => inviteFace(g, 'tuesday', Object.assign({}, o, { words: false }), lw);
+  function tuesdayPageDraw(g, o, lw) {
+    const [W, H] = PAGE, w = W / 2, h = H / 2, loom = Math.max(0, Math.min(1.2, o.loom != null ? +o.loom || 0 : o.open != null || o.drawing != null ? popAmount(o) : 0)), dir = o.dir === -1 || o.dir === 'left' ? -1 : 1;
+    g.strokeStyle = C.black; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.zip) {   // the smear: the page dragged into a long rounded streak, its tail split into strands, speed lines
+      const up = o.zipDir === 'up', sx = up ? 0 : (o.zipDir === 'left' ? -1 : 1), L = (o.zipLen || 3.2);
+      g.save(); if (up) g.rotate(-Math.PI / 2); else if (sx < 0) g.scale(-1, 1);
+      const A = up ? H : W, B = (up ? W : H) * 0.62, tail = -A / 2, lead = A / 2 + A * (L - 1);
+      g.fillStyle = col(o.colour, 'white');
+      g.beginPath(); g.moveTo(tail + A * 0.5, -B / 2); g.lineTo(lead - B * 0.5, -B / 2 + B * 0.06); g.quadraticCurveTo(lead, 0, lead - B * 0.5, B / 2 - B * 0.06); g.lineTo(tail + A * 0.5, B / 2);
+      for (let i = 0; i < 4; i++) { const y1 = B / 2 - (i + 0.5) * B / 4, y2 = B / 2 - (i + 1) * B / 4; g.lineTo(tail + A * (0.1 + 0.12 * ((i * 7) % 3)), (y1 + B / 2 - i * B / 4) / 2); g.lineTo(tail + A * 0.5, y2); }
+      g.closePath(); g.fill(); g.stroke();
+      g.save(); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.8; for (const yy of [-0.22, 0.05, 0.3]) { g.beginPath(); g.moveTo(tail + A * 0.7, yy * B); g.lineTo(lead - B * 0.7, yy * B); g.stroke(); } g.restore();
+      g.save(); g.fillStyle = col(o.mark, 'tomato'); g.fillRect(lead - B * 0.5 - A * 1.2, -B * 0.36, A * 1.05, B * 0.1); g.restore();   // the filled day, smeared
+      g.lineWidth = lw * 1.2; for (const [yy, l] of [[-0.62, 0.9], [0.66, 0.7], [-0.8, 0.45]]) { g.beginPath(); g.moveTo(tail - A * 0.1, yy * B); g.lineTo(tail - A * (0.1 + l), yy * B); g.stroke(); }
+      g.restore();
+      return { centre: { x: 0, y: 0 }, lead: up ? { x: 0, y: -(A / 2 + A * (L - 1)) } : { x: sx * (A / 2 + A * (L - 1)), y: 0 } };
+    }
+    if (!loom) { tuesdayFace(g, o, lw); return { centre: { x: 0, y: 0 }, top: { x: 0, y: -h }, bottom: { x: 0, y: h }, w: W, h: H }; }
+    // loom: draw the face offscreen at device scale, then row by row: the top rows wider and shifted toward dir
+    const m = g.getTransform(), sc = Math.max(1, Math.hypot(m.a, m.b)), pad = 6;
+    const bw = Math.ceil((W + pad * 2) * sc), bh = Math.ceil((H + pad * 2) * sc), buf = epBuf(2, bw, bh), q = buf._g;
+    q.setTransform(sc, 0, 0, sc, (w + pad) * sc, (h + pad) * sc); q.strokeStyle = C.black; q.lineWidth = lw; q.lineJoin = 'round'; q.lineCap = 'round';
+    tuesdayFace(q, o, lw);
+    // strips about 1.5 device px tall, each overlapping the next by ~1.2 device px so no background shows between them
+    const dsc = Math.max(1e-3, Math.hypot(m.a, m.b)), ov = 1.2 / dsc;
+    const rows = Math.max(24, Math.min(1600, Math.ceil((H + pad * 2) * dsc / 1.5))), grow = 0.55 * loom, lean = 40 * loom * dir;
+    for (let i = 0; i < rows; i++) {
+      const v0 = i / rows, v1 = (i + 1) / rows, yy0 = -h - pad + v0 * (H + pad * 2), yy1 = -h - pad + v1 * (H + pad * 2);
+      const u = 1 - (v0 + v1) / 2, k = 1 + grow * u, cx = lean * u, ww = (W + pad * 2) * k;
+      const ty0 = yy0 - grow * 0.22 * H * (1 - v0), ty1 = yy1 - grow * 0.22 * H * (1 - v1), last = i === rows - 1;
+      g.drawImage(buf, 0, v0 * bh, bw, (v1 - v0) * bh + (last ? 0 : ov * sc), cx - ww / 2, ty0, ww, ty1 - ty0 + (last ? 0 : ov));
+    }
+    return { centre: { x: 0, y: 0 }, top: { x: lean, y: -h - grow * 0.22 * H }, bottom: { x: 0, y: h }, w: W * (1 + grow), h: H * (1 + grow * 0.22) };
   }
 
   // rubber stamp, Look's construction (sheet 07, as BDR.stamp): terracotta double rule, Lato Black caps +8%, seeded
@@ -669,7 +916,7 @@
     }),
     shoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: o.battered ? 'kicked' : 'display' }, o), lw)),
     batteredShoes: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => drawPair(g, Object.assign({ pose: 'kicked' }, o, { battered: true }), lw)),
-    shoeBox: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => { const a = drawShoeBox(g, typeof o.lid === 'string' ? Object.assign({}, o, { lid: boxLid(o.lid) }) : o, lw); if (o.impact) boxImpact(g, o.impactColour, lw); return a; }),
+    shoeBox: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => { const a = drawShoeBox(g, typeof o.lid === 'string' ? Object.assign({}, o, { lid: boxLid(o.lid) }) : o, lw); const hit = o.impact != null ? o.impact : BOX_HIT[o.lid]; if (hit) boxImpact(g, o.impactColour, lw, hit); return a; }),
     vitrine: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => vitrineDraw(g, o, lw)),
     plinth: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => plinthDraw(g, o, lw)),
     pedestal: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => pedestalDraw(g, o, lw)),
@@ -685,6 +932,9 @@
     stamp: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => stampDraw(g, o, lw)),
     lightSwitch: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => lightSwitchDraw(g, o, lw)),
     inviteCard: (g, x, y, s, o) => { const p = o && o.pose; return prop(g, x, y, s, p ? Object.assign({}, o, { rot: (o.rot || 0) + p.rot, sx: p.sx, sy: p.sy, skew: p.skew }) : o, (g, o, lw) => inviteCardDraw(g, o, lw)); },
+    birthdayPop: popProp(birthdayPopDraw),
+    dinnerPop: popProp(dinnerPopDraw),
+    tuesdayPage: (g, x, y, s, o) => popProp(tuesdayPageDraw)(g, x, y, s, o && o.lw == null ? Object.assign({}, o, { lw: 2.5 * Math.max(1, 0.6 * (s || 1)) }) : o),
   };
   Object.assign(PROPS, EP_PROPS);
 
@@ -957,12 +1207,12 @@
     // 9:16 re-staged (not a crop): window over the dresser on the left, the wardrobe behind Sam on the right
     if (o.portrait) return { PW: 1080, PH: 1920, floorY: 1480, ward: { x0: 600, x1: 1120, top: 700 }, doorL: { free: 492 }, doorR: null,
       dresser: { x0: 110, x1: 390, top: 1190 }, window: { x0: 110, x1: 430, y0: 420, y1: 770 }, sw: { x: 62, y: 960 }, mark: { x: 812, y: 1480 },
-      bench: { x0: 640, x1: 1000, seat: 1330 }, battered: { x: 520, y: 1480 }, rope: { x0: 90, x1: 410, y: 1490 }, guard: { x: 547, y: 1490 }, cards: { y: 980 }, keys: { x: 352, y: 1190 } };
+      bench: { x0: 640, x1: 1000, seat: 1330 }, battered: { x: 520, y: 1480 }, rest: { x: 540, y: 1480 }, rope: { x0: 90, x1: 410, y: 1490 }, guard: { x: 547, y: 1490 }, cards: { y: 980 }, keys: { x: 352, y: 1190 } };
     // guard = where the guard stands to hook the rope on the right post at 00:30 (POPP pose 'rope', facing -1, SAM_SCALE)
     // mark = Sam's root for the 00:18 reach (POPP reach_shoes drawing 2, facing -1, EP01.SAM_SCALE): his hand stops 55 px short of the box
     return { PW: 1920, PH: 1080, floorY: 930, ward: { x0: 170, x1: 690, top: 150 }, doorL: { free: 62 }, doorR: { free: 800 },
       dresser: { x0: 820, x1: 1100, top: EP01.DRESSER_TOP }, window: { x0: 1340, x1: 1660, y0: 170, y1: 520 }, sw: { x: 1836, y: 560 }, mark: { x: 1520, y: 930 },
-      bench: { x0: 1310, x1: 1690, seat: 780 }, battered: { x: 1220, y: 930 }, rope: { x0: 800, x1: 1120, y: 956 }, guard: { x: 1256, y: 956 }, cards: { y: 500 }, keys: { x: 1062, y: EP01.DRESSER_TOP } };
+      bench: { x0: 1310, x1: 1690, seat: 780 }, battered: { x: 1220, y: 930 }, rest: { x: 1736, y: 930 }, rope: { x0: 800, x1: 1120, y: 956 }, guard: { x: 1256, y: 956 }, cards: { y: 500 }, keys: { x: 1062, y: EP01.DRESSER_TOP } };
   }
   function garment(g, P, x, y, len, kind, r) {
     // hanger + a line-art garment: shirt, jacket, sweater, trousers
@@ -1022,17 +1272,22 @@
     const boxState = o.box == null ? 'open' : o.box;
     let boxA = null;
     if (boxState !== false) { g.save(); g.translate(boxAt.x, boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; boxA = drawShoeBox(g, { lid: boxLid(boxState), contents: o.contents == null ? 'shoes' : o.contents, part: 'back', t: o.t }, lw); g.restore(); }
-    if (o.battered) { g.save(); g.translate(L.battered.x, L.battered.y); drawPair(g, { pose: 'kicked', battered: true }, lw); g.restore(); }   // 07:05: kicked off; at 00:18 they are on his feet
+    let rest = null;
+    if (o.battered === 'resting') {   // 00:18 (rev 2): Sam starts in socks; the pair rests by the bench, toes to screen left (his facing)
+      g.save(); g.translate(L.rest.x, L.rest.y); g.scale(-1, 1); const a = drawPair(g, { pose: 'resting', battered: true }, lw); g.restore();
+      const fl2 = p2 => ({ x: L.rest.x - p2.x, y: L.rest.y + p2.y }), sh = side => { const o2 = {}; for (const k in a[side]) o2[k] = fl2(a[side][k]); return o2; };
+      rest = { near: sh('left'), far: sh('right') };
+    } else if (o.battered) { g.save(); g.translate(L.battered.x, L.battered.y); drawPair(g, { pose: 'kicked', battered: true }, lw); g.restore(); }   // 07:05: kicked off
     const shoeSpot = { x: boxAt.x + BOX_IN.x, y: boxAt.y + BOX_IN.y };
     return { floorY: fl, L, boxAt, boxState, anchors: {
       mark: { x: L.mark.x, y: L.mark.y }, seat: { x: (L.bench.x0 + L.bench.x1) / 2, y: L.bench.seat, w: L.bench.x1 - L.bench.x0, h: fl - L.bench.seat },
       box: { x: boxAt.x, y: boxAt.y, lidFront: boxA ? { x: boxAt.x + boxA.lidFront.x, y: boxAt.y + boxA.lidFront.y } : null, gripL: boxA ? { x: boxAt.x + boxA.gripL.x, y: boxAt.y + boxA.gripL.y } : null, gripR: boxA ? { x: boxAt.x + boxA.gripR.x, y: boxAt.y + boxA.gripR.y } : null },
-      shoeSpot, battered: { x: L.battered.x, y: L.battered.y }, guard: { x: L.guard.x, y: L.guard.y }, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0 }, cards: { x: -140, y: L.cards.y, w: L.PW + 280 },
+      shoeSpot, battered: { x: L.battered.x, y: L.battered.y }, batteredRest: Object.assign({ x: L.rest.x, y: L.rest.y }, rest ? { near: rest.near, far: rest.far } : {}), guard: { x: L.guard.x, y: L.guard.y }, rope: { x: L.rope.x0, y: L.rope.y, w: L.rope.x1 - L.rope.x0 }, cards: { x: -140, y: L.cards.y, w: L.PW + 280 },
       switch: { x: L.sw.x, y: L.sw.y }, dresser: { x: L.dresser.x0, y: L.dresser.top, w: L.dresser.x1 - L.dresser.x0, h: fl - L.dresser.top },
       wardrobe: { x: x0, y: top, w: x1 - x0, h: fl - top }, rail: { x: x0 + 16, y: railY, w: x1 - x0 - 32 }, window: { x: L.window.x0, y: L.window.y0, w: L.window.x1 - L.window.x0, h: L.window.y1 - L.window.y0 } } };
   };
   const wardrobeFront = function (g, o, F, P, A) {
-    if (A.boxState !== false) { g.save(); g.translate(A.boxAt.x, A.boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; drawShoeBox(g, { lid: boxLid(A.boxState), part: 'front' }, F.lw); if (o.boxImpact) boxImpact(g, F.ink, F.lw); g.restore(); }
+    if (A.boxState !== false) { g.save(); g.translate(A.boxAt.x, A.boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; drawShoeBox(g, { lid: boxLid(A.boxState), part: 'front' }, F.lw); const hit = o.boxImpact != null ? o.boxImpact : BOX_HIT[A.boxState]; if (hit) boxImpact(g, F.ink, F.lw, hit); g.restore(); }
     if (o.rope) { const L = A.L; g.save(); g.translate(L.rope.x0, L.rope.y); velvetRopeDraw(g, { span: L.rope.x1 - L.rope.x0, rope: o.rope === true ? 1 : o.rope, from: o.ropeFrom, end: ropeLocal(o, o.ropeEnd, L.rope.x0, L.rope.y, 1) }, F.lw); g.restore(); }
   };
 

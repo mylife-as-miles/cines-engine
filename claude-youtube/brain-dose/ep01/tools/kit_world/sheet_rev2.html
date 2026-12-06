@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>World rev 2 sheet</title>
+<!-- World: contact sheet for pilot revision 2 (kit additions in POPW). Render:
+     node ../../../../pop-test/tools/shoot.js sheet_rev2.html sheet_rev2.png 1920 1440 600 -->
+<style>html,body{margin:0;background:#1B1820}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script>
+(async () => {
+  POPW.setPalette('editorial'); await POPW.loadEp01Fonts(); await document.fonts.ready;
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const BG = '#5F7FA0', PAPER = '#F6EEDC', INK = '#1B1820';
+  g.fillStyle = '#E9E2D2'; g.fillRect(0, 0, 1920, 1440);
+  const label = (t, x, y, o) => { o = o || {}; g.save(); g.fillStyle = o.c || INK; g.font = (o.w || 700) + ' ' + (o.s || 15) + 'px Lato, sans-serif'; g.textAlign = o.a || 'left'; g.fillText(t, x, y); g.restore(); };
+  const panel = (x, y, w, h, c) => { g.fillStyle = c || BG; g.fillRect(x, y, w, h); };
+  const clip = (x, y, w, h, f) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); f(); g.restore(); };
+  label('World · pilot revision 2 · POPW additions (wordless pop-ups, resting pair, lid settle)', 20, 34, { s: 22, w: 900 });
+  label('editorial palette · drawings shown in order · d = drawing index (popOpen) · 1s / 2s as timed', 1900, 34, { s: 15, w: 400, a: 'right' });
+
+  // the clock: open at t = 0, fold at 1.5 s; one sample per drawing
+  const FOLD = 1.5, samp = []; let seen = -1;
+  for (let f = 0; f < 60; f++) { const r = POPW.popOpen(f / 24, { fold: FOLD }); if (r.drawing !== seen) { samp.push(Object.assign({ f }, r)); seen = r.drawing; } }
+  const tag = r => 'd' + r.drawing + ' · ' + (r.ones ? '1s' : '2s') + ' · ' + r.open;
+  const rows = [
+    { k: 'birthdayPop', y: 54, h: 300, s: 0.46, cy: 190, note: 'birthdayPop · the cover drops into a floor; bunting, cake, two hats; puff + confetti on the pop' },
+    { k: 'dinnerPop', y: 362, h: 280, s: 0.46, cy: 470, note: 'dinnerPop · tips back into a tabletop; candle up, cloth drops, legs unfold · one piece (slide x)' },
+    { k: 'tuesdayPage', y: 650, h: 262, s: 0.4, cy: 790, note: 'tuesdayPage · loom on the same clock (0 → 1.14 → 1 → fold back) · dir 1 = toward Sam' },
+  ];
+  for (const R of rows) {
+    panel(10, R.y, 1900, R.h);
+    samp.forEach((r, i) => {
+      const x = 96 + i * 172;
+      clip(10 + i * 172, R.y, 172, R.h, () => { POPW[R.k](g, x, R.cy, R.s, { drawing: r.drawing, pop: r.pop }); });
+      label(tag(r), x - 78, R.y + 20, { c: PAPER, s: 13 });
+      if (i) { g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(10 + i * 172, R.y + 6, 1, R.h - 12); }
+    });
+    label(R.note, 20, R.y + R.h - 10, { c: PAPER, s: 14 });
+  }
+
+  // D1: the wardrobe with the battered pair resting by the bench, its mark and shoe anchors
+  const DY = 922, DH = 508;
+  panel(10, DY, 700, DH, '#2A3A4C');
+  clip(10, DY, 700, DH, () => {
+    const k = 0.62, ox = 10 - 791 * k, oy = DY + 20 - 300 * k;
+    const P = POPW.wardrobe(g, { x: ox, y: oy, scale: k, box: 'open', battered: 'resting' }); P.front();
+    const A = P.anchors.batteredRest;
+    g.strokeStyle = '#E8513A'; g.lineWidth = 2; g.beginPath(); g.moveTo(A.x - 16, A.y); g.lineTo(A.x + 16, A.y); g.moveTo(A.x, A.y - 16); g.lineTo(A.x, A.y + 16); g.stroke();
+    for (const side of ['near', 'far']) for (const n of ['toe', 'heel', 'collar']) { const p = A[side][n]; g.fillStyle = side === 'near' ? '#E8513A' : '#7FD3F5'; g.beginPath(); g.arc(p.x, p.y, 3.2, 0, 7); g.fill(); }
+    label('rest mark', A.x - 40, A.y + 34, { c: PAPER, s: 13 });
+  });
+  label("wardrobe {battered: 'resting'} · mark L.rest (1736, 930) · portrait (540, 1480)", 20, DY + DH - 30, { c: PAPER, s: 14 });
+  label('anchors.batteredRest.near (red) / .far (blue): toe, heel, collar …', 20, DY + DH - 12, { c: PAPER, s: 14 });
+
+  // D2: the lid after the snap, boxSnap(t, {settle: true}) drawings 3..8 (on 1s)
+  panel(720, DY, 560, DH, '#2A3A4C');
+  const fr = POPW.frameOn(POPW.EP01.SHOE_SPOT.x, POPW.EP01.SHOE_SPOT.y - 40, 3.2);
+  [3, 4, 5, 6, 7, 8].forEach((d, i) => {
+    const cw = 272, ch = 153, x = 726 + (i % 2) * (cw + 4), y = DY + 6 + Math.floor(i / 2) * (ch + 4), kk = cw / 1920;
+    const sn = POPW.boxSnap(d / 24, { settle: true });
+    clip(x, y, cw, ch, () => { const P = POPW.wardrobe(g, { x: x + fr.x * kk, y: y + fr.y * kk, scale: fr.scale * kk, box: sn.box, boxImpact: sn.impact }); P.front(); });
+    g.fillStyle = 'rgba(27,24,32,.72)'; g.fillRect(x, y, 150, 22); label('d' + d + ' ' + sn.state + ' · lid ' + sn.lid, x + 6, y + 16, { c: PAPER, s: 12 });
+  });
+  label("boxSnap(t, {settle: true}) → box: 'impact' | 'bounce' | 'settle' | 'shut'", 730, DY + DH - 12, { c: PAPER, s: 14 });
+
+  // D3: the dinner table pushed (onion skin), the zip smear, the wordless cards
+  panel(1290, DY, 620, DH);
+  clip(1290, DY, 620, 250, () => {
+    [[1360, 0, 0.35], [1480, 0.5, 0.6], [1620, 1, 1]].forEach(([x, sk, a]) => { g.globalAlpha = a; const d = POPW.dinnerPop(g, x + 60, DY + 110, 0.5, { open: 1, skid: sk }); g.globalAlpha = 1; if (a === 1) { g.fillStyle = '#E8513A'; g.beginPath(); g.arc(d.edgeL.x, d.edgeL.y, 4, 0, 7); g.fill(); } });
+    label('push → skid 0 · 0.5 · 1 · fingertip at edgeL', 1300, DY + 240, { c: PAPER, s: 13 });
+  });
+  clip(1290, DY + 250, 620, 258, () => {
+    POPW.tuesdayPage(g, 1640, DY + 330, 0.42, { zip: 1, zipDir: 'left' });
+    label('tuesdayPage zip (left)', 1300, DY + 268, { c: PAPER, s: 13 });
+    POPW.inviteCard(g, 1380, DY + 440, 0.42, { kind: 'birthday' });
+    POPW.inviteCard(g, 1530, DY + 440, 0.42, { kind: 'friday', words: false });
+    POPW.inviteCard(g, 1670, DY + 440, 0.42, { kind: 'tuesday', words: false });
+    POPW.tuesdayPage(g, 1815, DY + 430, 0.36, { loom: 1, dir: -1 });
+    label('inviteCard words: false · loom dir -1', 1300, DY + 500, { c: PAPER, s: 13 });
+  });
+  window.FRAME_READY = true;
+})();
+</script></body></html>

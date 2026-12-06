@@ -170,5 +170,223 @@
   "dur_s": 1.028,
   "peak_s": 0.1,
   "bed": false
+ },
+ "popup_1": {
+  "file": "audio/sfx/popup_1.flac",
+  "variant": "popup/page_fast",
+  "made_by": {
+   "sound": "paper/page",
+   "seed": 5,
+   "size": -0.6
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper pop-up card springing open, a quick papery snap and unfold",
+  "earshot": "100 %, z +2.8 against a gunshot, a door closing, a drum hit, a balloon popping",
+  "why": "the party card springs open (100 %, z +2.8)",
+  "dur_s": 0.434,
+  "peak_s": 0.246,
+  "bed": false
+ },
+ "popup_2": {
+  "file": "audio/sfx/popup_2.flac",
+  "variant": "popup/words2",
+  "made_by": {
+   "want": "a paper pop-up card springing open, a quick papery snap",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper pop-up card springing open, a quick papery snap and unfold",
+  "earshot": "100 %, z +2.6 against a gunshot, a door closing, a drum hit, a balloon popping",
+  "why": "the restaurant card springs open: another take (100 %, z +2.6)",
+  "dur_s": 0.384,
+  "peak_s": 0.143,
+  "bed": false
+ },
+ "popup_3": {
+  "file": "audio/sfx/popup_3.flac",
+  "variant": "popup/card1",
+  "made_by": {
+   "sound": "paper/card",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper pop-up card springing open, a quick papery snap and unfold",
+  "earshot": "99 %, z +2.6 against a gunshot, a door closing, a drum hit, a balloon popping",
+  "why": "the calendar card opens (99 %, z +2.6)",
+  "dur_s": 0.394,
+  "peak_s": 0.143,
+  "bed": false
+ },
+ "confetti": {
+  "file": "audio/sfx/confetti.flac",
+  "variant": "confetti/popper3",
+  "made_by": {
+   "sound": "party_popper/pop",
+   "seed": 3,
+   "size": -1.0,
+   "hard": -0.8
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a tiny confetti puff: a small soft pop and a sprinkle of paper",
+  "earshot": "100 %, z +3.3 against a gunshot, a balloon popping, a drum hit, a cork popping out of a bottle",
+  "why": "the smallest, softest popper (100 %, z +3.3); the worded designs read as a drum hit",
+  "dur_s": 0.463,
+  "peak_s": 0.077,
+  "bed": false
+ },
+ "cloth": {
+  "file": "audio/sfx/cloth.flac",
+  "variant": "cloth/swipe1",
+  "made_by": {
+   "sound": "swipe/cloth",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small tablecloth flapping open once",
+  "earshot": "92 %, z +3.1 against a flag in a strong wind, a bird flapping its wings, paper being torn, a whip crack",
+  "why": "the tablecloth flaps open (92 %, z +3.1)",
+  "dur_s": 0.717,
+  "peak_s": 0.153,
+  "bed": false
+ },
+ "slide": {
+  "file": "audio/sfx/slide.flac",
+  "variant": "slide/panel1",
+  "made_by": {
+   "sound": "slide/panel",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small wooden table pushed across a floor, a short smooth slide",
+  "earshot": "98 %, z +3.7 against a drawer opening, a door creaking, a car skidding, a gust of wind",
+  "why": "the table slid off by a fingertip (98 %, z +3.7); the glides read as wind",
+  "dur_s": 0.542,
+  "peak_s": 0.136,
+  "bed": false
+ },
+ "loom": {
+  "file": "audio/sfx/loom.flac",
+  "variant": "loom/words2",
+  "made_by": {
+   "want": "a big sheet of paper swelling toward the listener, a slow rising papery whoosh",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a big sheet of paper swelling toward you, a slow rising whoosh",
+  "earshot": "100 %, z +2.8 against an aeroplane passing, thunder, a car passing, a gust of wind",
+  "why": "the calendar page swelling toward him: a papery rising whoosh (100 %, z +2.8); the deep designs are too big for paper",
+  "dur_s": 2.457,
+  "peak_s": 2.312,
+  "bed": false
+ },
+ "zip": {
+  "file": "audio/sfx/zip.flac",
+  "variant": "zip/page1",
+  "made_by": {
+   "sound": "paper/page",
+   "seed": 6,
+   "size": -0.8
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a sheet of paper zipping away fast, a quick papery swish",
+  "earshot": "100 %, z +3.4 against a sword swing, a zipper pulled, an arrow flying, a whip crack",
+  "why": "the page zips off (100 %, z +3.4); every swish design read as a sword swing",
+  "dur_s": 0.411,
+  "peak_s": 0.177,
+  "bed": false
+ },
+ "sock_1": {
+  "file": "audio/sfx/sock_1.flac",
+  "variant": "sock/words2",
+  "made_by": {
+   "want": "a soft footstep in socks on a wooden floor, a muffled pad",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a soft footstep in socks on a wooden floor, a muffled pad",
+  "earshot": "88 %, z +3.0 against a door knock, a drum hit, a footstep in hard shoes, a heartbeat",
+  "why": "a sock step (88 %, z +3.0)",
+  "dur_s": 0.474,
+  "peak_s": 0.06,
+  "bed": false
+ },
+ "sock_2": {
+  "file": "audio/sfx/sock_2.flac",
+  "variant": "sock/board2",
+  "made_by": {
+   "sound": "step/floorboard",
+   "seed": 2,
+   "hard": -0.9,
+   "size": -0.5
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a soft footstep in socks on a wooden floor, a muffled pad",
+  "earshot": "84 %, z +2.6 against a door knock, a drum hit, a footstep in hard shoes, a heartbeat",
+  "why": "a second sock step, another design (84 %, z +2.6)",
+  "dur_s": 0.459,
+  "peak_s": 0.016,
+  "bed": false
+ },
+ "shoe_on": {
+  "file": "audio/sfx/shoe_on.flac",
+  "variant": "shoe_on/grab1",
+  "made_by": {
+   "sound": "leather/grab",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "an old leather shoe pulled on, a soft leather creak",
+  "earshot": "98 %, z +2.3 against a door creaking, a chair creaking, paper rustling, a zipper",
+  "why": "the battered shoe pulled on: soft leather (98 %, z +2.3)",
+  "dur_s": 0.366,
+  "peak_s": 0.11,
+  "bed": false
+ },
+ "salute": {
+  "file": "audio/sfx/salute.flac",
+  "variant": "salute/words1",
+  "made_by": {
+   "want": "a crisp military salute, a quick swish of a sleeve and a snap of a hand to a cap",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a crisp military salute: a quick swish and a snap of a hand to a cap",
+  "earshot": "48 %, z +2.4 against a gunshot, a whip crack, a door slamming, a slap in the face",
+  "why": "the salute: a sleeve swish and snap; the best of ten, read half as a whip crack (48 %, z +2.4), so it sits under the proud click",
+  "dur_s": 0.209,
+  "peak_s": 0.067,
+  "bed": false
+ },
+ "bounce": {
+  "file": "audio/sfx/bounce.flac",
+  "variant": "bounce/fs364740b",
+  "made_by": {
+   "cc0": 364740,
+   "a": 0.5,
+   "b": 0.75
+  },
+  "source": "Freesound 364740 (CC0; audio/sfx/sources.json), 0.5-0.75 s",
+  "want": "a cardboard box lid bouncing once, a light hollow tap",
+  "earshot": "88 %, z +2.5 against a door knock, a drum hit, a ball bouncing, a book dropped",
+  "why": "the lid bounces: a real cardboard tap (88 %, z +2.5), next to the real lid shut",
+  "dur_s": 0.25,
+  "peak_s": 0.013,
+  "bed": false
+ },
+ "settle": {
+  "file": "audio/sfx/settle.flac",
+  "variant": "settle/fs711721d",
+  "made_by": {
+   "cc0": 711721,
+   "a": 1.42,
+   "b": 1.62
+  },
+  "source": "Freesound 711721 (CC0; audio/sfx/sources.json), 1.42-1.62 s",
+  "want": "a cardboard lid settling into place, a tiny soft tick",
+  "earshot": "100 %, z +3.4 against a clock ticking, a door knock, a drum hit, a coin dropped",
+  "why": "the lid settles: from the same recording as the shut (100 %, z +3.4)",
+  "dur_s": 0.2,
+  "peak_s": 0.013,
+  "bed": false
  }
 }

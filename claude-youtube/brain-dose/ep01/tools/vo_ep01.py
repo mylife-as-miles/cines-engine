@@ -4,6 +4,9 @@
     python3 tools/vo_ep01.py speak [ids]       # 3 Gemini TTS takes per line -> audio/vo/takes/ (skips takes it has)
     $EP tools/vo_ep01.py check [ids]           # Whisper word check, pace, pitch, earshot rank -> audio/vo/check.json
     $EP tools/vo_ep01.py assemble              # picks -> audio/vo/vo.wav (48 kHz, 24-bit), words.json, lines.json
+    $EP tools/vo_ep01.py trim                  # pilot revision 2: shorten three P2 pauses (TRIM); the assembly is kept as
+                                               # vo_untrimmed.wav, words_untrimmed.json, lines_untrimmed.json (delete those
+                                               # three before trimming a new assembly)
 
 $EP is the earshot venv python (/home/user/leonxlnx/earshot/.venv/bin/python). Run from claude-youtube/brain-dose/ep01.
 
@@ -91,6 +94,67 @@ def set_gap(seg, a, b, want, sr=SR):
     left, right = seg[:c0].copy(), seg[c1:].copy()
     left[-nf:] *= np.linspace(1, 0, nf); right[:nf] *= np.linspace(0, 1, nf)
     return np.concatenate([left, right]), -(c1 - c0) / sr
+
+
+# Pilot revision 2: three P2 sentence pauses shortened after assembly (speech end to next speech start, in s).
+# assemble writes vo.wav and its words/lines; trim keeps those as *_untrimmed and writes the trimmed ones in their place.
+TRIM = {'W1': 0.50, 'W2': 0.55, 'W3': 0.45}     # after "wardrobe." (was 0.73), "use." (0.81), "occasion." (0.76)
+XF = 0.005                                     # crossfade at each cut
+
+
+def cmd_trim():
+    """cut each TRIM pause down inside the digital silence assemble put between the two takes (never into a take's
+    own head or tail), with a 5 ms equal-gain crossfade; shift every later word and line by the samples removed"""
+    import shutil, soundfile as sf
+    names = ('vo.wav', 'words.json', 'lines.json')
+    U = {n: os.path.join(VO, n.replace('.', '_untrimmed.')) for n in names}
+    if not os.path.exists(U['vo.wav']):
+        for n in names: shutil.copy2(os.path.join(VO, n), U[n])
+    y, sr = sf.read(U['vo.wav']); words = json.load(open(U['words.json'])); L = json.load(open(U['lines.json']))
+    assert sr == SR
+    lines = {l['id']: l for l in L['lines']}; order = [l['id'] for l in L['lines']]
+    cuts = []
+    for lid, want in TRIM.items():
+        a = lines[lid]; b = lines[order[order.index(lid) + 1]]
+        was = b['speech_t0'] - a['speech_t1']
+        n = int(round((was - want) * SR)); nx = int(XF * SR)
+        z0, z1 = int(round(a['t1'] * SR)), int(round(b['t0'] * SR))      # the zeros between the two takes
+        c0 = (z0 + z1 - n - nx) // 2; c1 = c0 + n
+        assert z0 <= c0 and c1 + nx <= z1, f'{lid}: the cut does not fit in the silence between the takes'
+        cuts.append({'after': lid, 'word': next(w['w'] for w in reversed(words) if w['line'] == lid), 'was_s': round(was, 3),
+                     'now_s': want, 'cut_s': round(n / SR, 5), 'at_untrimmed_s': round(c0 / SR, 4), 'c0': c0, 'c1': c1,
+                     'peak_in_cut_dbfs': round(float(20 * np.log10(np.abs(y[c0:c1 + nx]).max() + 1e-12)), 1)})
+    out, pos, shift = [], 0, []
+    for c in cuts:                                 # keep [pos, c0), crossfade c0..c0+nx with c1..c1+nx, carry on from c1+nx
+        nx = int(XF * SR); fo = np.cos(np.linspace(0, np.pi / 2, nx)) ** 2; fi = 1 - fo
+        out += [y[pos:c['c0']], y[c['c0']:c['c0'] + nx] * fo + y[c['c1']:c['c1'] + nx] * fi]
+        pos = c['c1'] + nx
+        shift.append((c['c0'] / SR, (c['c1'] - c['c0']) / SR))
+    out.append(y[pos:]); out = np.concatenate(out)
+    sh = lambda t: round(t - sum(d for at, d in shift if t > at), 3)
+    for w in words: w['t0'], w['t1'] = sh(w['t0']), sh(w['t1'])
+    for l in L['lines']:
+        for k in ('t0', 't1', 'speech_t0', 'speech_t1'): l[k] = sh(l[k])
+        if 'beat' in l:
+            for k in ('question_t1', 'answer_t0'): l['beat'][k] = sh(l['beat'][k])
+    S = L['summary']
+    S['P2'] = [sh(t) for t in S['P2']]; S['beats'] = {k: [sh(t) for t in v] for k, v in S['beats'].items()}
+    S['duration'] = L['duration'] = round(len(out) / SR, 3)
+    L['trim'] = {'about': 'Pilot revision 2: three P2 sentence pauses shortened in the silence between takes (tools/vo_ep01.py trim); '
+                          'the words, the question-to-answer beats, the 1.40 s gap before "And" and the gap before "Apparently" are unchanged. '
+                          'The untrimmed assembly is kept as vo_untrimmed.wav, words_untrimmed.json and lines_untrimmed.json.',
+                 'crossfade_s': XF, 'cuts': [{k: v for k, v in c.items() if k not in ('c0', 'c1')} for c in cuts],
+                 'removed_s': round(sum(d for _, d in shift), 4), 'duration_untrimmed_s': round(len(y) / SR, 3)}
+    sf.write(os.path.join(VO, 'vo.wav'), out, SR, subtype='PCM_24')
+    json.dump(words, open(os.path.join(VO, 'words.json'), 'w'), indent=0)
+    json.dump(L, open(os.path.join(VO, 'lines.json'), 'w'), indent=1)
+    for c in cuts: print('cut after', c['word'], c['was_s'], '->', c['now_s'], 's; removed', c['cut_s'], 's at', c['at_untrimmed_s'], '; peak in cut', c['peak_in_cut_dbfs'], 'dBFS')
+    print('vo.wav', round(len(out) / SR, 3), 's (was', round(len(y) / SR, 3), ')')
+    script = vo.load_script()
+    r = vo.transcribe(vo.load(os.path.join(VO, 'vo.wav'), 16000))
+    ref_w = [w for l in script['lines'] for w in norm_words(l['text'])]
+    errs, ops = vo.word_errors(ref_w, norm_words(r['text']))
+    print('whisper on vo.wav:', errs, ops, '|', r['text'].strip())
 
 
 def sentence_split(text):
@@ -190,4 +254,4 @@ def cmd_assemble():
 
 if __name__ == '__main__':
     os.makedirs(vo.TAKES, exist_ok=True)
-    {'speak': vo.cmd_speak, 'check': vo.cmd_check, 'assemble': cmd_assemble}[sys.argv[1]]()
+    {'speak': vo.cmd_speak, 'check': vo.cmd_check, 'assemble': cmd_assemble, 'trim': cmd_trim}[sys.argv[1]]()

@@ -25,7 +25,14 @@ A = lambda *p: os.path.join(EP01, *p)
 WHAT = {'heel_1': 'a single high-heel click on a marble floor', 'heel_2': 'a single high-heel click on a marble floor',
         'switch': 'a light switch clicking off', 'fold': 'a large sheet of card being folded with a soft whoosh',
         'card_1': 'a paper card fluttering past', 'card_2': 'a paper card fluttering past', 'card_3': 'a paper card fluttering past',
-        'hook': 'a small metal clip snapping onto a post', 'box': 'a cardboard shoe box lid snapping shut'}
+        'hook': 'a small metal clip snapping onto a post', 'box': 'a cardboard shoe box lid snapping shut',
+        # pilot revision 2
+        'popup_1': 'a paper pop-up card springing open', 'popup_2': 'a paper pop-up card springing open',
+        'popup_3': 'a paper pop-up card springing open', 'confetti': 'a tiny party popper puff of confetti',
+        'cloth': 'a small tablecloth flapping', 'slide': 'a small table sliding across a floor', 'loom': 'a slow rising whoosh',
+        'zip': 'a quick papery swish', 'sock_1': 'a soft footstep in socks', 'sock_2': 'a soft footstep in socks',
+        'shoe_on': 'an old leather shoe pulled on', 'salute': 'a crisp salute, a swish and a snap', 'bounce': 'a cardboard lid bouncing',
+        'settle': 'a tiny soft tick'}
 
 
 def context(stems, t):

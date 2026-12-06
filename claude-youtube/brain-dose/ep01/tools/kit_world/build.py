@@ -36,7 +36,7 @@ rep("if (q.boost != null) q.boost *= k; return q; };", "if (q.boost != null) q.b
 rep("  const POPW = Object.assign({\n", block + "\n  const POPW = Object.assign({\n")
 rep("  POPW.SCRIPT_FONT = `200px \"${FONT.script}\"`;\n",
     "  POPW.SCRIPT_FONT = `200px \"${FONT.script}\"`;\n"
-    "  Object.assign(POPW, { sign, loadEp01Fonts, foldPanels, floorPlan, standIn, frameOn, cardPass, boxSnap, EP01 });   // Brain Dose Ep01\n")
+    "  Object.assign(POPW, { sign, loadEp01Fonts, foldPanels, floorPlan, standIn, frameOn, cardPass, boxSnap, popOpen, EP01 });   // Brain Dose Ep01\n")
 rep(" */\n(function (root) {", doc + " */\n(function (root) {")
 open(KIT, 'w').write(src)
 print('built', KIT, len(src))

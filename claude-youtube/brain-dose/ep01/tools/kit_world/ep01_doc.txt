@@ -87,3 +87,36 @@
  *   lightSwitch {on (true), t (s since the click: 2 drawings of click accent on ones), accent, colour} the close-up
  *            insert, a 120x190 plate at s = 1. -> {toggle (the pressed half: the fingertip), plate, top}
  *   shoeBox  lid also 'open' | 'closing' | 'shut'; impact (the snap accent).
+ *
+ *   PILOT REVISION 2 (the wardrobe half), additions; every call above draws exactly as before:
+ *   inviteCard words: false = wordless (the pilot uses this): friday keeps the week as seven empty cells with the
+ *            fifth ringed (no MTWTFSS); tuesday shows the week as seven squares with the second filled (no TUESDAY).
+ *   POPW.popOpen(t, {fold}) the pop-up clock: t = s since the card starts to open -> {open, drawing (0-10), ones,
+ *            pop (s since the pop drawing, -1 before), phase 'opening' | 'pop' | 'open' | 'fold' | 'flat', done}.
+ *            Opening on 2s (open .18 .38 .58), the pop on 1s (1.14 stretch, .95 squash, 1) from t = 8/24, open from
+ *            t = 11/24; fold: s at which it folds flat again on 2s (.7 .42 .2 0). Pass {open, pop} or {drawing}.
+ *   birthdayPop {open | drawing, pop, confetti (true), colour, seed, pose} 300x210 card (= inviteCard birthday at
+ *            open 0, same origin = card centre). The cover swings down into a floor (76 px in front, below the
+ *            card's bottom edge); bunting (150 tall), a cake with three candles and two party hats pop up; on the pop
+ *            a puff ring and a seeded confetti burst above the bunting (1s for 3 drawings, then 2s, ~1.4 s life).
+ *            -> {hinge, centre, cake (the flames), party (the cake's middle), puff, floor, top}
+ *   dinnerPop {open | drawing, skid -1..1, band, pose} 280x240 card (= wordless inviteCard friday at open 0). The card
+ *            tips back into a tabletop (cream cloth, forest far hem, two plates with cutlery); on the pop the candle
+ *            stands up, the cloth drops 30 px over the front edge and the legs unfold (96 px). One piece: slide it by
+ *            its x; skid trails the feet and the flame behind the push (sign = the way it moves, e.g. skid 1 moving
+ *            right). -> {edgeL, edgeR (the side edges at mid depth: the fingertip), top, front, candle, feet, hinge}
+ *   tuesdayPage {loom 0-1 (or open / drawing), dir 1 | -1, zip, zipDir 'left' | 'right' | 'up', zipLen 3.2, mark,
+ *            lw} a plain calendar page, 240x270 (= wordless inviteCard tuesday at loom 0). Grow it with s (4-5 fills
+ *            the frame); its line grows too (lw 2.5 · max(1, 0.6 s)). loom swells the top toward the lens and leans it
+ *            toward dir (Sam). zip: 1 = the zip-off smear drawing (one drawing, on 1s): the page dragged into a
+ *            streak toward zipDir, the filled day smeared, the tail split into strands, speed lines behind.
+ *            -> {centre, top, bottom} (loom) | {centre, lead} (zip)
+ *            All three are wordless, pictogram-only; no shoe yellow, salmon or lavender.
+ *   wardrobe battered: 'resting' = the battered pair at rest by the bench end, toes to screen left (the socks
+ *            opening: Sam puts them on). The mark L.rest: landscape (1736, 930), portrait (540, 1480).
+ *            anchors.batteredRest {x, y, near, far}: near / far shoe {toe, heel, ankle, collar, laces, top} in page
+ *            px. battered: true (kicked aside) is unchanged.
+ *   box / shoeBox lid after the snap: 'impact' (shut + the full accent), 'bounce' (lid 0.07 up, half accent),
+ *            'settle' (0.02, dust bumps), then 'shut'. boxImpact / impact may be a strength 0-1 (true = 1, as before).
+ *            POPW.boxSnap(t, {settle: true}) gives the rev-2 sequence on 1s: 5 drawings down, impact, bounce, settle,
+ *            shut (state names as above; box: pass r.box). Without settle the sequence is the round-1 one.

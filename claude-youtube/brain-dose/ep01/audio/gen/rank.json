@@ -801,5 +801,863 @@
     }
    }
   ]
+ },
+ "popup": {
+  "want": "a paper pop-up card springing open, a quick papery snap and unfold",
+  "alts": [
+   "a gunshot",
+   "a door closing",
+   "a drum hit",
+   "a balloon popping"
+  ],
+  "ranked": [
+   {
+    "variant": "page_fast",
+    "p": 0.996,
+    "z": 2.83,
+    "alts": {
+     "a gunshot": 0.0,
+     "a door closing": 0.0,
+     "a drum hit": 0.0,
+     "a balloon popping": 0.003
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.995,
+    "z": 2.65,
+    "alts": {
+     "a gunshot": 0.0,
+     "a door closing": 0.0,
+     "a drum hit": 0.0,
+     "a balloon popping": 0.005
+    }
+   },
+   {
+    "variant": "card1",
+    "p": 0.994,
+    "z": 2.64,
+    "alts": {
+     "a gunshot": 0.0,
+     "a door closing": 0.0,
+     "a drum hit": 0.001,
+     "a balloon popping": 0.005
+    }
+   },
+   {
+    "variant": "card2",
+    "p": 0.951,
+    "z": 2.43,
+    "alts": {
+     "a gunshot": 0.001,
+     "a door closing": 0.0,
+     "a drum hit": 0.014,
+     "a balloon popping": 0.033
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.801,
+    "z": 2.08,
+    "alts": {
+     "a gunshot": 0.0,
+     "a door closing": 0.001,
+     "a drum hit": 0.007,
+     "a balloon popping": 0.191
+    }
+   },
+   {
+    "variant": "swipe1",
+    "p": 0.001,
+    "z": 0.45,
+    "alts": {
+     "a gunshot": 0.004,
+     "a door closing": 0.0,
+     "a drum hit": 0.981,
+     "a balloon popping": 0.015
+    }
+   }
+  ]
+ },
+ "confetti": {
+  "want": "a tiny confetti puff: a small soft pop and a sprinkle of paper",
+  "alts": [
+   "a gunshot",
+   "a balloon popping",
+   "a drum hit",
+   "a cork popping out of a bottle"
+  ],
+  "ranked": [
+   {
+    "variant": "popper3",
+    "p": 0.999,
+    "z": 3.33,
+    "alts": {
+     "a gunshot": 0.0,
+     "a balloon popping": 0.001,
+     "a drum hit": 0.0,
+     "a cork popping out of a bottle": 0.0
+    }
+   },
+   {
+    "variant": "popper1",
+    "p": 0.989,
+    "z": 2.77,
+    "alts": {
+     "a gunshot": 0.0,
+     "a balloon popping": 0.007,
+     "a drum hit": 0.0,
+     "a cork popping out of a bottle": 0.004
+    }
+   },
+   {
+    "variant": "popper2",
+    "p": 0.967,
+    "z": 2.76,
+    "alts": {
+     "a gunshot": 0.0,
+     "a balloon popping": 0.031,
+     "a drum hit": 0.0,
+     "a cork popping out of a bottle": 0.002
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.005,
+    "z": 1.3,
+    "alts": {
+     "a gunshot": 0.0,
+     "a balloon popping": 0.018,
+     "a drum hit": 0.789,
+     "a cork popping out of a bottle": 0.188
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.002,
+    "z": 1.21,
+    "alts": {
+     "a gunshot": 0.0,
+     "a balloon popping": 0.036,
+     "a drum hit": 0.642,
+     "a cork popping out of a bottle": 0.32
+    }
+   }
+  ]
+ },
+ "cloth": {
+  "want": "a small tablecloth flapping open once",
+  "alts": [
+   "a flag in a strong wind",
+   "a bird flapping its wings",
+   "paper being torn",
+   "a whip crack"
+  ],
+  "ranked": [
+   {
+    "variant": "swipe1",
+    "p": 0.916,
+    "z": 3.07,
+    "alts": {
+     "a flag in a strong wind": 0.016,
+     "a bird flapping its wings": 0.0,
+     "paper being torn": 0.0,
+     "a whip crack": 0.068
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.936,
+    "z": 2.41,
+    "alts": {
+     "a flag in a strong wind": 0.008,
+     "a bird flapping its wings": 0.0,
+     "paper being torn": 0.053,
+     "a whip crack": 0.003
+    }
+   },
+   {
+    "variant": "wcloth1",
+    "p": 0.805,
+    "z": 2.73,
+    "alts": {
+     "a flag in a strong wind": 0.085,
+     "a bird flapping its wings": 0.003,
+     "paper being torn": 0.0,
+     "a whip crack": 0.107
+    }
+   },
+   {
+    "variant": "swipe2",
+    "p": 0.591,
+    "z": 2.98,
+    "alts": {
+     "a flag in a strong wind": 0.262,
+     "a bird flapping its wings": 0.001,
+     "paper being torn": 0.0,
+     "a whip crack": 0.146
+    }
+   },
+   {
+    "variant": "wcloth2",
+    "p": 0.527,
+    "z": 2.48,
+    "alts": {
+     "a flag in a strong wind": 0.208,
+     "a bird flapping its wings": 0.003,
+     "paper being torn": 0.0,
+     "a whip crack": 0.262
+    }
+   }
+  ]
+ },
+ "slide": {
+  "want": "a small wooden table pushed across a floor, a short smooth slide",
+  "alts": [
+   "a drawer opening",
+   "a door creaking",
+   "a car skidding",
+   "a gust of wind"
+  ],
+  "ranked": [
+   {
+    "variant": "panel1",
+    "p": 0.978,
+    "z": 3.73,
+    "alts": {
+     "a drawer opening": 0.02,
+     "a door creaking": 0.0,
+     "a car skidding": 0.0,
+     "a gust of wind": 0.002
+    }
+   },
+   {
+    "variant": "panel2",
+    "p": 0.967,
+    "z": 3.66,
+    "alts": {
+     "a drawer opening": 0.032,
+     "a door creaking": 0.0,
+     "a car skidding": 0.0,
+     "a gust of wind": 0.001
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.702,
+    "z": 1.28,
+    "alts": {
+     "a drawer opening": 0.288,
+     "a door creaking": 0.008,
+     "a car skidding": 0.001,
+     "a gust of wind": 0.002
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.479,
+    "z": 1.46,
+    "alts": {
+     "a drawer opening": 0.518,
+     "a door creaking": 0.002,
+     "a car skidding": 0.0,
+     "a gust of wind": 0.0
+    }
+   },
+   {
+    "variant": "glide2",
+    "p": 0.067,
+    "z": 1.87,
+    "alts": {
+     "a drawer opening": 0.271,
+     "a door creaking": 0.0,
+     "a car skidding": 0.0,
+     "a gust of wind": 0.661
+    }
+   },
+   {
+    "variant": "glide1",
+    "p": 0.011,
+    "z": 1.33,
+    "alts": {
+     "a drawer opening": 0.318,
+     "a door creaking": 0.002,
+     "a car skidding": 0.004,
+     "a gust of wind": 0.665
+    }
+   }
+  ]
+ },
+ "loom": {
+  "want": "a big sheet of paper swelling toward you, a slow rising whoosh",
+  "alts": [
+   "an aeroplane passing",
+   "thunder",
+   "a car passing",
+   "a gust of wind"
+  ],
+  "ranked": [
+   {
+    "variant": "deep1",
+    "p": 1.0,
+    "z": 3.78,
+    "alts": {
+     "an aeroplane passing": 0.0,
+     "thunder": 0.0,
+     "a car passing": 0.0,
+     "a gust of wind": 0.0
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.998,
+    "z": 2.81,
+    "alts": {
+     "an aeroplane passing": 0.002,
+     "thunder": 0.0,
+     "a car passing": 0.0,
+     "a gust of wind": 0.0
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.999,
+    "z": 2.6,
+    "alts": {
+     "an aeroplane passing": 0.001,
+     "thunder": 0.0,
+     "a car passing": 0.0,
+     "a gust of wind": 0.0
+    }
+   },
+   {
+    "variant": "in1",
+    "p": 1.0,
+    "z": 2.42,
+    "alts": {
+     "an aeroplane passing": 0.0,
+     "thunder": 0.0,
+     "a car passing": 0.0,
+     "a gust of wind": 0.0
+    }
+   },
+   {
+    "variant": "long1",
+    "p": 1.0,
+    "z": 2.2,
+    "alts": {
+     "an aeroplane passing": 0.0,
+     "thunder": 0.0,
+     "a car passing": 0.0,
+     "a gust of wind": 0.0
+    }
+   },
+   {
+    "variant": "in2",
+    "p": 0.952,
+    "z": 0.08,
+    "alts": {
+     "an aeroplane passing": 0.027,
+     "thunder": 0.003,
+     "a car passing": 0.012,
+     "a gust of wind": 0.006
+    }
+   }
+  ]
+ },
+ "zip": {
+  "want": "a sheet of paper zipping away fast, a quick papery swish",
+  "alts": [
+   "a sword swing",
+   "a zipper pulled",
+   "an arrow flying",
+   "a whip crack"
+  ],
+  "ranked": [
+   {
+    "variant": "page1",
+    "p": 0.997,
+    "z": 3.39,
+    "alts": {
+     "a sword swing": 0.0,
+     "a zipper pulled": 0.0,
+     "an arrow flying": 0.002,
+     "a whip crack": 0.001
+    }
+   },
+   {
+    "variant": "airy1",
+    "p": 0.001,
+    "z": 2.27,
+    "alts": {
+     "a sword swing": 0.999,
+     "a zipper pulled": 0.0,
+     "an arrow flying": 0.0,
+     "a whip crack": 0.001
+    }
+   },
+   {
+    "variant": "swish2",
+    "p": 0.001,
+    "z": 1.91,
+    "alts": {
+     "a sword swing": 0.991,
+     "a zipper pulled": 0.0,
+     "an arrow flying": 0.001,
+     "a whip crack": 0.007
+    }
+   },
+   {
+    "variant": "swish1",
+    "p": 0.0,
+    "z": 1.51,
+    "alts": {
+     "a sword swing": 0.999,
+     "a zipper pulled": 0.0,
+     "an arrow flying": 0.0,
+     "a whip crack": 0.001
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.0,
+    "z": 1.45,
+    "alts": {
+     "a sword swing": 0.999,
+     "a zipper pulled": 0.0,
+     "an arrow flying": 0.0,
+     "a whip crack": 0.001
+    }
+   },
+   {
+    "variant": "fast1",
+    "p": 0.0,
+    "z": 1.19,
+    "alts": {
+     "a sword swing": 0.923,
+     "a zipper pulled": 0.0,
+     "an arrow flying": 0.0,
+     "a whip crack": 0.077
+    }
+   }
+  ]
+ },
+ "sock": {
+  "want": "a soft footstep in socks on a wooden floor, a muffled pad",
+  "alts": [
+   "a door knock",
+   "a drum hit",
+   "a footstep in hard shoes",
+   "a heartbeat"
+  ],
+  "ranked": [
+   {
+    "variant": "words2",
+    "p": 0.885,
+    "z": 2.97,
+    "alts": {
+     "a door knock": 0.0,
+     "a drum hit": 0.021,
+     "a footstep in hard shoes": 0.004,
+     "a heartbeat": 0.09
+    }
+   },
+   {
+    "variant": "board2",
+    "p": 0.845,
+    "z": 2.63,
+    "alts": {
+     "a door knock": 0.004,
+     "a drum hit": 0.008,
+     "a footstep in hard shoes": 0.142,
+     "a heartbeat": 0.001
+    }
+   },
+   {
+    "variant": "board1",
+    "p": 0.388,
+    "z": 2.64,
+    "alts": {
+     "a door knock": 0.006,
+     "a drum hit": 0.011,
+     "a footstep in hard shoes": 0.594,
+     "a heartbeat": 0.0
+    }
+   },
+   {
+    "variant": "wood1",
+    "p": 0.067,
+    "z": 2.37,
+    "alts": {
+     "a door knock": 0.01,
+     "a drum hit": 0.871,
+     "a footstep in hard shoes": 0.048,
+     "a heartbeat": 0.004
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.029,
+    "z": 1.87,
+    "alts": {
+     "a door knock": 0.684,
+     "a drum hit": 0.222,
+     "a footstep in hard shoes": 0.02,
+     "a heartbeat": 0.045
+    }
+   },
+   {
+    "variant": "soft1",
+    "p": 0.0,
+    "z": 1.34,
+    "alts": {
+     "a door knock": 0.0,
+     "a drum hit": 0.997,
+     "a footstep in hard shoes": 0.0,
+     "a heartbeat": 0.002
+    }
+   }
+  ]
+ },
+ "shoe_on": {
+  "want": "an old leather shoe pulled on, a soft leather creak",
+  "alts": [
+   "a door creaking",
+   "a chair creaking",
+   "paper rustling",
+   "a zipper"
+  ],
+  "ranked": [
+   {
+    "variant": "grab1",
+    "p": 0.979,
+    "z": 2.28,
+    "alts": {
+     "a door creaking": 0.0,
+     "a chair creaking": 0.001,
+     "paper rustling": 0.002,
+     "a zipper": 0.018
+    }
+   },
+   {
+    "variant": "grab2",
+    "p": 0.656,
+    "z": 1.98,
+    "alts": {
+     "a door creaking": 0.0,
+     "a chair creaking": 0.001,
+     "paper rustling": 0.084,
+     "a zipper": 0.259
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.139,
+    "z": 2.34,
+    "alts": {
+     "a door creaking": 0.11,
+     "a chair creaking": 0.539,
+     "paper rustling": 0.0,
+     "a zipper": 0.213
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.045,
+    "z": 1.65,
+    "alts": {
+     "a door creaking": 0.084,
+     "a chair creaking": 0.604,
+     "paper rustling": 0.0,
+     "a zipper": 0.268
+    }
+   },
+   {
+    "variant": "rustle1",
+    "p": 0.057,
+    "z": 1.23,
+    "alts": {
+     "a door creaking": 0.002,
+     "a chair creaking": 0.002,
+     "paper rustling": 0.936,
+     "a zipper": 0.002
+    }
+   }
+  ]
+ },
+ "salute": {
+  "want": "a crisp military salute: a quick swish and a snap of a hand to a cap",
+  "alts": [
+   "a gunshot",
+   "a whip crack",
+   "a door slamming",
+   "a slap in the face"
+  ],
+  "ranked": [
+   {
+    "variant": "flick1",
+    "p": 0.819,
+    "z": 0.5,
+    "alts": {
+     "a gunshot": 0.001,
+     "a whip crack": 0.167,
+     "a door slamming": 0.001,
+     "a slap in the face": 0.012
+    }
+   },
+   {
+    "variant": "words1",
+    "p": 0.48,
+    "z": 2.4,
+    "alts": {
+     "a gunshot": 0.0,
+     "a whip crack": 0.519,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.002
+    }
+   },
+   {
+    "variant": "wcloth3",
+    "p": 0.29,
+    "z": 1.02,
+    "alts": {
+     "a gunshot": 0.002,
+     "a whip crack": 0.707,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.001
+    }
+   },
+   {
+    "variant": "words3",
+    "p": 0.152,
+    "z": 2.37,
+    "alts": {
+     "a gunshot": 0.0,
+     "a whip crack": 0.834,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.015
+    }
+   },
+   {
+    "variant": "words2",
+    "p": 0.025,
+    "z": 1.86,
+    "alts": {
+     "a gunshot": 0.0,
+     "a whip crack": 0.97,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.004
+    }
+   },
+   {
+    "variant": "swish1",
+    "p": 0.015,
+    "z": 1.62,
+    "alts": {
+     "a gunshot": 0.0,
+     "a whip crack": 0.968,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.017
+    }
+   },
+   {
+    "variant": "slap1",
+    "p": 0.022,
+    "z": 1.1,
+    "alts": {
+     "a gunshot": 0.01,
+     "a whip crack": 0.775,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.192
+    }
+   },
+   {
+    "variant": "wcloth4",
+    "p": 0.032,
+    "z": 0.86,
+    "alts": {
+     "a gunshot": 0.0,
+     "a whip crack": 0.967,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.001
+    }
+   },
+   {
+    "variant": "rustle1",
+    "p": 0.026,
+    "z": 0.65,
+    "alts": {
+     "a gunshot": 0.0,
+     "a whip crack": 0.931,
+     "a door slamming": 0.005,
+     "a slap in the face": 0.037
+    }
+   },
+   {
+    "variant": "slap2",
+    "p": 0.001,
+    "z": 1.09,
+    "alts": {
+     "a gunshot": 0.0,
+     "a whip crack": 0.893,
+     "a door slamming": 0.0,
+     "a slap in the face": 0.106
+    }
+   }
+  ]
+ },
+ "bounce": {
+  "want": "a cardboard box lid bouncing once, a light hollow tap",
+  "alts": [
+   "a door knock",
+   "a drum hit",
+   "a ball bouncing",
+   "a book dropped"
+  ],
+  "ranked": [
+   {
+    "variant": "knock1",
+    "p": 0.942,
+    "z": 3.63,
+    "alts": {
+     "a door knock": 0.001,
+     "a drum hit": 0.056,
+     "a ball bouncing": 0.0,
+     "a book dropped": 0.001
+    }
+   },
+   {
+    "variant": "fs364740b",
+    "p": 0.876,
+    "z": 2.45,
+    "alts": {
+     "a door knock": 0.0,
+     "a drum hit": 0.01,
+     "a ball bouncing": 0.025,
+     "a book dropped": 0.089
+    }
+   },
+   {
+    "variant": "fs364740a",
+    "p": 0.841,
+    "z": 2.44,
+    "alts": {
+     "a door knock": 0.0,
+     "a drum hit": 0.048,
+     "a ball bouncing": 0.104,
+     "a book dropped": 0.007
+    }
+   },
+   {
+    "variant": "fs495914d",
+    "p": 0.729,
+    "z": 1.73,
+    "alts": {
+     "a door knock": 0.034,
+     "a drum hit": 0.08,
+     "a ball bouncing": 0.093,
+     "a book dropped": 0.063
+    }
+   },
+   {
+    "variant": "fs443043c",
+    "p": 0.505,
+    "z": 2.53,
+    "alts": {
+     "a door knock": 0.002,
+     "a drum hit": 0.433,
+     "a ball bouncing": 0.004,
+     "a book dropped": 0.055
+    }
+   },
+   {
+    "variant": "fs495914e",
+    "p": 0.161,
+    "z": 0.95,
+    "alts": {
+     "a door knock": 0.024,
+     "a drum hit": 0.114,
+     "a ball bouncing": 0.677,
+     "a book dropped": 0.024
+    }
+   },
+   {
+    "variant": "fs711721c",
+    "p": 0.026,
+    "z": 1.46,
+    "alts": {
+     "a door knock": 0.008,
+     "a drum hit": 0.303,
+     "a ball bouncing": 0.198,
+     "a book dropped": 0.465
+    }
+   }
+  ]
+ },
+ "settle": {
+  "want": "a cardboard lid settling into place, a tiny soft tick",
+  "alts": [
+   "a clock ticking",
+   "a door knock",
+   "a drum hit",
+   "a coin dropped"
+  ],
+  "ranked": [
+   {
+    "variant": "fs711721d",
+    "p": 0.999,
+    "z": 3.43,
+    "alts": {
+     "a clock ticking": 0.0,
+     "a door knock": 0.0,
+     "a drum hit": 0.0,
+     "a coin dropped": 0.0
+    }
+   },
+   {
+    "variant": "fs443043d",
+    "p": 0.977,
+    "z": 3.78,
+    "alts": {
+     "a clock ticking": 0.0,
+     "a door knock": 0.0,
+     "a drum hit": 0.021,
+     "a coin dropped": 0.002
+    }
+   },
+   {
+    "variant": "fs364740c",
+    "p": 0.812,
+    "z": 2.45,
+    "alts": {
+     "a clock ticking": 0.001,
+     "a door knock": 0.0,
+     "a drum hit": 0.0,
+     "a coin dropped": 0.186
+    }
+   },
+   {
+    "variant": "tick1",
+    "p": 0.12,
+    "z": 2.08,
+    "alts": {
+     "a clock ticking": 0.0,
+     "a door knock": 0.0,
+     "a drum hit": 0.524,
+     "a coin dropped": 0.356
+    }
+   },
+   {
+    "variant": "tick2",
+    "p": 0.057,
+    "z": 2.05,
+    "alts": {
+     "a clock ticking": 0.0,
+     "a door knock": 0.0,
+     "a drum hit": 0.205,
+     "a coin dropped": 0.737
+    }
+   }
+  ]
  }
 }

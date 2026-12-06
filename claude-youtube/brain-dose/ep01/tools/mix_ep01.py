@@ -33,6 +33,7 @@ from build_mix import SR, lufs, loud_curve, bright_curve, true_peaks, load, ebur
 A = lambda *p: os.path.join(EP01, *p)
 FPS = 24
 LIM_FX = 2.0
+AAC_MAX = -2.0         # the delivered mp4's true peak, measured on the AAC encode itself
 
 
 def ev(spec, E):
@@ -144,7 +145,7 @@ def place_music(P, takes, E, N):
 def main():
     a = sys.argv[1:]
     C = json.load(open(A('audio', 'mix_plan.json')))
-    K = json.load(open(A('design', 'cues.json')))
+    K = json.load(open(a[a.index('--cues') + 1] if '--cues' in a else A('design', 'cues.json')))   # --cues: a provisional clock, for tests
     words = json.load(open(A('audio', 'vo', 'words.json')))
     E = {c['id']: (c['frame'] / FPS if 'frame' in c else float(c['t'])) for c in K['cues']}   # exact frame times (t is rounded to 1 ms)
     for c in K['cuts']: E.setdefault('cut.' + c['shot'], c['frame'] / FPS)
@@ -257,6 +258,23 @@ def main():
             if d > LIM_FX and float(np.abs(y[max(0, k - i0 - 240):k - i0 + 240]).max()) * undb(gain_db) > 0.3 * undb(bx.CEIL):
                 gov[ci] = gov.get(ci, 0.0) + (d - LIM_FX + 0.2); worst = max(worst, d)
         if worst == 0.0: break
+    # ---- the delivery: the AAC encode overshoots the wav's true peak, so the ceiling comes down until the encode
+    # itself (decoded, 4x oversampled, and ffmpeg's meter) is at or under AAC_MAX
+    pre = voice2 + music + fx + bed; ceil = bx.CEIL; enc = []
+    p = A('audio', 'ep01_pilot_mix.wav'); m4a = A('out', 'ep01_pilot_audio.tmp.m4a'); os.makedirs(A('out'), exist_ok=True)
+    for _try in range(5):
+        bx.CEIL = ceil
+        out, gain_db, g = bx.master(pre)
+        sf.write(p, out, SR, subtype='PCM_24')
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', p, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', m4a], check=True)
+        dec = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', m4a, '-f', 'f32le', '-ac', '2', '-ar', '48000', '-'], capture_output=True, check=True).stdout
+        tp_dec = db(true_peaks(np.frombuffer(dec, np.float32).reshape(-1, 2).astype(np.float64)).max())
+        tp_ff = ebur128(m4a)['true_peak_dbtp']
+        enc.append({'wav_ceiling_dbtp': round(ceil, 2), 'aac_true_peak_dbtp': round(tp_dec, 2), 'aac_ffmpeg_peak_dbtp': tp_ff})
+        print('   AAC check', enc[-1], flush=True)
+        if max(tp_dec, tp_ff) <= AAC_MAX: break
+        ceil -= max(tp_dec, tp_ff) - AAC_MAX + 0.05
+    bx.CEIL = -2.0
     S = {k: v * undb(gain_db) * g[:, None] for k, v in (('vo', voice2), ('music', music), ('fx', fx), ('bed', bed))}
     # ---- measure
     vc = loud_curve(S['vo'], 0.4); mc = loud_curve(S['music'], 0.4)
@@ -298,7 +316,7 @@ def main():
            'mono_lufs': round(lufs(np.repeat(out.mean(axis=1, keepdims=True), 2, 1)), 2),
            'lr_correlation': round(float(np.corrcoef(out[:, 0], out[:, 1])[0, 1]), 3),
            'voice': V_info, 'music_dyn': m_dyn, 'music_edit': mlog, 'music_pieces': marks, 'beds': bedlog, 'band': band, 'cues': rows}
-    p = A('audio', 'ep01_pilot_mix.wav'); sf.write(p, out, SR, subtype='PCM_24')
+    rep['aac'] = {'encoder': 'ffmpeg aac 256k 48 kHz (the mp4 carries this encode, stream-copied)', 'max_dbtp': AAC_MAX, 'tries': enc}
     os.makedirs(A('audio', 'stems'), exist_ok=True)
     for k, v in S.items(): sf.write(A('audio', 'stems', f'ep01_{k}.flac'), v, SR, subtype='PCM_24')
     rep['file'] = os.path.relpath(p, EP01); rep['ffmpeg_ebur128'] = ebur128(p)
@@ -315,9 +333,12 @@ def main():
     json.dump(rep, open(A('audio', 'mix_report.json'), 'w'), indent=1, default=float)
     if '--mux' in a:
         pic = A('out', 'ep01_pilot_0045_picture.mp4'); dst = A('out', 'ep01_pilot_0045.mp4'); tmp = dst[:-4] + '.mux_tmp.mp4'
-        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', pic, '-i', p, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
-                        '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart', tmp], check=True)
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', pic, '-i', m4a, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',
+                        '-shortest', '-movflags', '+faststart', tmp], check=True)
         os.replace(tmp, dst); print('mux', os.path.relpath(dst, EP01), 'from', os.path.relpath(pic, EP01))
+        e = ebur128(dst); rep['mp4'] = {'file': os.path.relpath(dst, EP01), 'ffmpeg_ebur128': e}
+        print('   mp4', e); json.dump(rep, open(A('audio', 'mix_report.json'), 'w'), indent=1, default=float)
+    if os.path.exists(m4a): os.remove(m4a)
 
 
 if __name__ == '__main__':

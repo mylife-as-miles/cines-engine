@@ -12,7 +12,7 @@ rather than copying them.
 
 | Step | Command | Writes |
 |---|---|---|
-| Narration | `tools/vo_ep01.py speak`, then `check`, then `assemble` | `vo/takes/`, `vo/check.json`, `vo/vo.wav`, `words.json`, `lines.json` |
+| Narration | `tools/vo_ep01.py speak`, then `check`, `assemble`, `trim` | `vo/takes/`, `vo/check.json`, `vo/vo.wav`, `words.json`, `lines.json` (and the `*_untrimmed` copies) |
 | Music (paid; ledger) | `tools/lyria_ep01.py`, then `tools/score_check_ep01.py` | `score/E1.mp3`, `E2.mp3`, `requests.json`, `check.json` |
 | CC0 foley | `tools/fetch_cc0_ep01.py search/add/fetch_all` | `sfx/sources.json`, `gen/cc0_<id>.wav` |
 | Foley library | `tools/foley_ep01.py cand`, then `rank`, then `final` | `gen/cand_*.wav`, `gen/rank.json`, `sfx/*.flac`, `sfx/plan.json` |
@@ -41,6 +41,23 @@ Timing (`tools/vo_ep01.py assemble`):
 - W1 lands at 18.76, so P1 ends at 17.359 and the switch and fold sit in the gap.
 
 All edits fall in silence, at zero crossings with 5 ms fades.
+
+Pilot revision 2 (`tools/vo_ep01.py trim`) shortens three P2 sentence pauses so the restaged wardrobe moves faster.
+Speech end to next speech start:
+
+| After | Was | Now | Removed |
+|---|---|---|---|
+| "wardrobe." | 0.730 s | 0.50 s | 0.230 s |
+| "use." | 0.810 s | 0.55 s | 0.260 s |
+| "occasion." | 0.759 s | 0.45 s | 0.309 s |
+
+Every cut sits inside the digital silence that `assemble` put between two takes, with a 5 ms crossfade, so the trimmed
+`vo.wav` is the untrimmed one with only zero samples removed (checked sample for sample). It is now 48.747 s. Whisper
+still hears it with 0 errors.
+
+Unchanged: the words, their durations, the question-to-answer beats, the 1.40 s gap before "And" and the 1.25 s gap
+before "Apparently". The assembly is kept as `vo_untrimmed.wav`, `words_untrimmed.json` and `lines_untrimmed.json`,
+and `lines.json` records the cuts under `trim`.
 
 ## Music (Lyria 3.5: 2 of the pilot's 3 requests; the episode budget is about 8)
 
