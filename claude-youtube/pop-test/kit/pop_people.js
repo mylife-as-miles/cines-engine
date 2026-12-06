@@ -2583,7 +2583,7 @@
     const st = opt.hero === true ? 'tied' : opt.hero, o = { view: 'side', lw: P.lw, laces: st === 'held' ? 'tied' : st };
     if (st === 'held') o.bow = false;
     if (sh.worn) o.battered = true;
-    if (sh.scuff) { o.scuff = true; if (opt.t != null) o.t = opt.t; else o.scuffFrame = 0; }
+    if (sh.scuff) { o.scuff = sh.scuff === 'smudge' ? 'smudge' : true; if (opt.t != null) o.t = opt.t; else o.scuffFrame = 0; }   // v2.1: 'smudge' passes through to World
     return W.POPW.shoe(g, HERO.x * k, G, HERO.s * k / 122, o);
   }
 
