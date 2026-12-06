@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>06 The yellow shoes</title>
+<!-- Prop sheet: the yellow shoes. Turnaround, states, counterparts, scale against Sam's foot, the three rules.
+     Drawn by POPW (shoe, shoes, batteredShoes, shoeBox, museum, wardrobe) and POPP (Sam's feet).
+     Render (from ep01/bible/): node ../../../pop-test/tools/shoot.js pages/06_shoes.html sheets/06_shoes.png 2560 1440 600 -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script>
+(async function () {
+  const g = document.getElementById('c').getContext('2d');
+  await SHEET.ready();
+  try { await POPW.loadEp01Fonts(); await document.fonts.ready; } catch (e) { /* plaques fall back */ }
+  const T = SHEET.T, C = POPW.C, E = POPW.EP01, S = E.SAM_SCALE;
+  const R = SHEET.frame(g, { no: 6, kicker: 'Prop sheet', title: 'The yellow shoes', sub: 'a plain low lace-up, unworn · the recurring motif' });
+
+  // ------------------------------------------------------------------ helpers
+  function cap(t, x, y, o) { SHEET.tag(g, t, x, y, Object.assign({ colour: T.ink, size: 15 }, o)); }
+  function sub(t, x, y, w, o) { return SHEET.text(g, t, x, y, w, Object.assign({ size: 16, colour: T.soft, lh: 21 }, o)); }
+  function field(x, y, w, h, fill, fn) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = fill; g.fillRect(x, y, w, h); fn(); g.restore(); }
+  function dim(x0, x1, y, t, o) {        // a dimension line with end ticks and a label under it
+    o = o || {};
+    g.save(); g.strokeStyle = o.colour || T.plum; g.fillStyle = o.colour || T.plum; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.moveTo(x0, y - 7); g.lineTo(x0, y + 7); g.moveTo(x1, y - 7); g.lineTo(x1, y + 7); g.stroke();
+    g.font = `700 13px ${SHEET.SANS}`; g.textAlign = 'center'; g.textBaseline = 'top'; if ('letterSpacing' in g) g.letterSpacing = '1px';
+    g.fillText(t.toUpperCase(), (x0 + x1) / 2, y + 10); g.restore();
+  }
+  function ring(x, y, r) { g.save(); g.strokeStyle = T.plum; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.restore(); }
+  const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+  // ================================================================== A. turnaround
+  const A = { x: R.x, y: R.y, w: 1480, h: 560 };
+  SHEET.panel(g, A.x, A.y, A.w, A.h, { label: 'Turnaround · one model, drawn at s = 2.4' });
+  {
+    const fx = A.x + 20, fy = A.y + 50, fw = A.w - 40, fh = 390, s = 2.4, gy = fy + 262;
+    g.fillStyle = T.paper; g.fillRect(fx, fy, fw, fh);
+    const ws = [300, 300, 140, 300, 300], gap = (fw - ws.reduce((a, b) => a + b, 0)) / 6, cx = i => fx + gap * (i + 1) + ws.slice(0, i).reduce((a, b) => a + b, 0) + ws[i] / 2;
+    g.save(); g.strokeStyle = T.rule; g.lineWidth = 2; g.beginPath(); g.moveTo(fx + gap / 2, gy); g.lineTo(cx(2) + 100, gy); g.stroke(); g.restore();
+    const views = [['side', 'Side · toes screen right'], ['threeQuarter', 'Three-quarter · the hero view'], ['front', 'Front'], ['top', 'Top · ink laces'], ['sole', 'Sole · shoe shade']];
+    const an = views.map(([v], i) => POPW.shoe(g, cx(i), (v === 'top' || v === 'sole') ? gy - 70 : gy, s, { view: v, lw: 2.6 }));
+    views.forEach(([, t], i) => cap(t, cx(i), fy + fh - 22, { align: 'center', size: 14 }));
+    // dimensions, measured off the model
+    const sd = an[0], len = (sd.toe.x - sd.heel.x) / s;
+    dim(sd.heel.x, sd.toe.x, gy + 26, `${Math.round(len)} px at s 1`);
+    g.save(); g.strokeStyle = T.plum; g.lineWidth = 1.5; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(sd.heel.x - 30, sd.top.y); g.lineTo(sd.top.x + 40, sd.top.y); g.stroke(); g.restore();
+    cap(`${Math.round((gy - sd.top.y) / s)} tall`, sd.heel.x - 30, sd.top.y - 8, { colour: T.plum, size: 13 });
+    // construction notes
+    SHEET.notes(g, fx, fy + fh + 40, fw, [
+      'A plain low lace-up: rounded toe cap, stitched sole in shoe shade, five eyelets, ink laces, a short heel tab. Seams run parallel to the lacing; nothing reads as a mark.',
+      'POPW.shoe(g, x, y, s, {view}) · POPW.shoes(g, x, y, s, {pose: \'display\'}) is THE pose (case, box, match cut). Outline 2.75 px at 1080p; flat fills, one shade, no gradients.',
+    ], { size: 17 });
+  }
+
+  // ================================================================== B. the rules
+  const B = { x: A.x + A.w + 20, y: R.y, w: R.x + R.w - (A.x + A.w + 20), h: 560 };
+  SHEET.panel(g, B.x, B.y, B.w, B.h, { label: 'Rules' });
+  {
+    const lx = B.x + 22, lw = 400;
+    let y = B.y + 92;
+    const rules = [
+      ['Always the most saturated thing in frame.', 'Shoe yellow is the only full-chroma colour on the episode (chart). In any shot with the shoes, nothing else comes close.'],
+      ['Never a brand.', 'No logo, stripe, swoosh-like seam, tag or printed word, on the shoes or the box.'],
+      ['Nothing changes until the last shot.', '"Not the material. Not the stitching." Same model and pose in every scene. One toe scuff at 07:27, after Sam leaves.'],
+    ];
+    rules.forEach(([h, b], i) => {
+      g.save(); g.fillStyle = T.plum; g.font = `800 30px ${SHEET.SANS}`; g.fillText(String(i + 1), lx, y + 4); g.restore();
+      y = SHEET.text(g, h, lx + 34, y, lw - 34, { size: 24, weight: 800, colour: T.forest, lh: 30 });
+      y = SHEET.text(g, b, lx + 34, y + 4, lw - 34, { size: 17, colour: T.ink, lh: 23 }) + 30;
+    });
+    // swatches + chroma chart (right column)
+    const rx = B.x + 450, rw = B.x + B.w - rx - 22;
+    SHEET.swatch(g, rx, B.y + 56, C.shoe, 'Shoe', null, { w: 120, h: 64 });
+    SHEET.swatch(g, rx + 136, B.y + 56, C.shoeShade, 'Shoe shade', null, { w: 120, h: 64 });
+    SHEET.swatch(g, rx + 272, B.y + 56, '#1B1820', 'Ink · laces', null, { w: 120, h: 64 });
+    const pal = [
+      [C.shoe, 'Shoe'], [C.shoeShade, 'Shoe shade'], [C.tangerine, 'Burnt orange'], [C.butter, 'Ochre'], [C.tomato, 'Terracotta'],
+      ['#EC9A7F', 'Salmon', 'café only'], [C.olive, 'Moss'], [C.sky, 'Slate'], ['#B7A6E3', 'Lavender', 'Future Sam'],
+      [C.violet, 'Plum'], [C.cream, 'Cream'], [C.bottle, 'Forest'], [C.worn, 'Battered'],
+    ].map(([h, n, note]) => { const c = hexRGB(h); return { h, n, note, v: Math.max(...c) - Math.min(...c) }; }).sort((a, b) => b.v - a.v);
+    let cy = B.y + 226;
+    cap('Chroma · max − min of RGB, 0-255', rx, cy - 12, { colour: T.forest, size: 13 });
+    const nx = rx, bx0 = rx + 112, bmax = rw - 112 - 96;
+    g.save(); g.strokeStyle = T.rule; g.lineWidth = 1.5; g.beginPath(); g.moveTo(bx0, cy); g.lineTo(bx0, cy + pal.length * 21 + 2); g.stroke(); g.restore();
+    pal.forEach((p, i) => {
+      const y = cy + 4 + i * 21, w = Math.max(2, bmax * p.v / 255);
+      g.save();
+      g.fillStyle = T.ink; g.font = `${i < 2 ? 800 : 500} 14px ${SHEET.SANS}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(p.n, bx0 - 8, y + 7);
+      g.fillStyle = p.h; g.beginPath(); g.roundRect(bx0, y, w, 14, [0, 4, 4, 0]); g.fill();
+      if (p.v < 60) { g.strokeStyle = T.rule; g.lineWidth = 1; g.stroke(); }
+      g.fillStyle = T.ink; g.textAlign = 'left'; g.font = `700 13px ${SHEET.SANS}`; g.fillText(String(p.v), bx0 + w + 6, y + 7);
+      if (p.note) { g.fillStyle = T.soft; g.font = `500 12px ${SHEET.SANS}`; g.fillText(p.note, bx0 + w + 34, y + 7); }
+      g.restore();
+    });
+  }
+
+  // ================================================================== C. states
+  const Cp = { x: R.x, y: R.y + 580, w: 1480, h: R.h - 580 };
+  SHEET.panel(g, Cp.x, Cp.y, Cp.w, Cp.h, { label: 'States · the pair never changes, only where it sits' });
+  {
+    const cw = 276, gap = 12, fy = Cp.y + 50, fh = 300;
+    const cells = [
+      ['Pristine under glass', '00:00 · the museum case, lit from above.', C.bottle, (x, y, w, h) => {
+        const sc = 1.15; POPW.museum(g, { x: x + w / 2 - E.SHOE_SPOT.x * sc, y: y + h * 0.62 - E.SHOE_SPOT.y * sc, scale: sc, rope: false }); }],
+      ['In the box', '00:18 and 07:05 · on tissue, same pose.', C.sky, (x, y, w, h) => {
+        const sc = 1.15; POPW.wardrobe(g, { x: x + w / 2 - E.SHOE_SPOT.x * sc, y: y + h * 0.62 - E.SHOE_SPOT.y * sc, scale: sc, box: 'open' }).front(); }],
+      ['On the velvet cushion', '01:10 echo, 02:22, 06:47 · glass off.', C.bottle, (x, y, w, h) => {
+        const sc = 1.5; POPW.museum(g, { x: x + w / 2 - E.SHOE_SPOT.x * sc, y: y + h * 0.6 - E.SHOE_SPOT.y * sc, scale: sc, shoeGlass: 0, rope: false, lights: false }); }],
+      ['Laced on a foot', '07:05 · oatmeal sock, charcoal trousers.', C.sky, (x, y, w, h) => {
+        POPW.shoe(g, x + w / 2 + 8, y + h - 40, 1.9, { view: 'side', foot: true, lw: 2.4 }); }],
+      ['The first tiny toe scuff', '07:27 · his left toe, two drawings on twos.', C.cream, (x, y, w, h) => {
+        [0, 1].forEach(f => {
+          const yy = y + (f ? h * 0.5 : 0);
+          g.save(); g.beginPath(); g.rect(x, yy, w, h / 2); g.clip();
+          const a = POPW.shoe(g, x + 10, yy + h / 2 - 22, 3.4, { view: 'side', scuff: true, scuffFrame: f, lw: 2.6 });
+          ring(a.scuff.x, a.scuff.y, 34);
+          g.restore();
+          cap(`drawing ${f + 1}`, x + w - 12, yy + 24, { colour: T.plum, size: 12, align: 'right' });
+        });
+        g.save(); g.strokeStyle = T.rule; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y + h / 2); g.lineTo(x + w, y + h / 2); g.stroke(); g.restore(); }],
+    ];
+    cells.forEach(([t, d, fill, fn], i) => {
+      const x = Cp.x + 20 + i * (cw + gap);
+      field(x, fy, cw, fh, fill, () => fn(x, fy, cw, fh));
+      cap(t, x, fy + fh + 26, { colour: T.plum, size: 14 });
+      sub(d, x, fy + fh + 48, cw, { size: 15, lh: 19 });
+    });
+  }
+
+  // ================================================================== D. counterparts + scale against Sam's foot
+  const D = { x: Cp.x + Cp.w + 20, y: Cp.y, w: R.x + R.w - (Cp.x + Cp.w + 20), h: Cp.h };
+  SHEET.panel(g, D.x, D.y, D.w, D.h, { label: 'Counterparts · scale against Sam\'s foot' });
+  {
+    const fy = D.y + 50, fh = 300, lw2 = 420, x0 = D.x + 20;
+    field(x0, fy, lw2, fh, C.sky, () => {
+      POPW.batteredShoes(g, x0 + 130, fy + 128, 1.35, { lw: 2 });
+      POPW.shoeBox(g, x0 + 300, fy + 268, 0.95, { lid: 0, lw: 2 });
+      POPW.shoes(g, x0 + 110, fy + 268, 1.0, { lw: 1.8 });
+    });
+    cap('Battered pair · the box, closed · the pair, s 1', x0, fy + fh + 26, { colour: T.plum, size: 14 });
+    sub('Same model, everyday state: POPP Sam\'s colours (#7D6B5D, sole #4F443C), creased, laces loose. Box: cream card, no print.', x0, fy + fh + 48, lw2, { size: 15, lh: 19 });
+
+    const x1 = x0 + lw2 + 16, w1 = D.x + D.w - 20 - x1, ps = 1.5, gy = fy + fh - 50;
+    g.fillStyle = T.paper; g.fillRect(x1, fy, w1, fh);
+    field(x1, fy + 70, w1, fh - 70, T.paper, () => {
+      const m = POPP.figure(g, 'sam', { x: x1 + 95, y: gy, scale: ps, pose: 'turnaround', drawing: 2, shoes: 'yellow' });
+      const a = POPW.shoe(g, x1 + w1 - 105, gy, ps * E.SAM_SHOE, { view: 'side', lw: 2.4 });
+      const L = a.toe.x - a.heel.x;
+      dim(a.heel.x, a.toe.x, gy + 18, `${Math.round(L)} px`);
+      dim(m.toeF[0] + 6 - L, m.toeF[0] + 6, gy + 18, `${Math.round(L)} px`);
+      g.save(); g.strokeStyle = T.rule; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, gy); g.lineTo(x1 + w1, gy); g.stroke(); g.restore();
+    });
+    cap('POPP Sam, scale 1.5 · the prop, s 1.6', x1, fy + fh + 26, { colour: T.plum, size: 14 });
+    sub('Sam at POPP scale S wears the prop at s = S × 1.07 (EP01.SAM_SHOE). In the sets: SAM_SCALE 0.93, the pair at s 1.', x1, fy + fh + 48, w1, { size: 15, lh: 19 });
+  }
+
+  SHEET.done();
+})();
+</script>
+</body></html>

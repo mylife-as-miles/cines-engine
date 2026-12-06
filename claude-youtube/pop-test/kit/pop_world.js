@@ -147,7 +147,7 @@
  *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
  *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
  *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
- *        s = 1: 121 px long (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top, scuff}
+ *        s = 1: 124 px heel to toe (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top, scuff}
  *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the near one, as POPP leg F), t}
  *        'display' is THE pose: the museum case, the box, the 06:47 match cut. -> {left, right, scuff}
  *   batteredShoes {pose:'kicked'}   shoeBox {lid 0 closed .. 1 open (hinged at the back), contents 'shoes'|'battered'|
@@ -2355,7 +2355,7 @@
   // SHOE_SPOT: where the pair's ground point sits in every set that holds it, at s = 1 (museum cushion, the box in
   // the wardrobe master, the wing). Match cuts frame on it with frameOn(SHOE_SPOT.x, SHOE_SPOT.y, zoom).
   // SAM_SCALE: POPP scale for Sam (and the guard) in the 1080p sets, where his feet match the prop pair at s = 1
-  // (POPP Sam at scale 1 wears ~130 px shoes; the prop is 121 px at s = 1). SAM_SHOE = prop s per unit of POPP scale.
+  // (POPP Sam's shoe at scale 1 is ~130 px of yellow; the prop's is 121, 124 heel to toe). SAM_SHOE = prop s per POPP scale.
   const EP01 = { DRESSER_TOP: 640, FLOOR: 930, CUSHION_H: 24, MATCH_ZOOM: 2.4, SAM_SCALE: 0.93, SAM_SHOE: 1.07 };
   EP01.SHOE_SPOT = { x: 960, y: Math.round((EP01.DRESSER_TOP + BOX_IN.y) * 10) / 10 };
   EP01.PLINTH_H = EP01.FLOOR - EP01.SHOE_SPOT.y - EP01.CUSHION_H;

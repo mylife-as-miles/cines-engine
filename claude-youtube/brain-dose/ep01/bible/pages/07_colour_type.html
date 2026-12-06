@@ -91,7 +91,7 @@
     [S.paper, 'paper #FAF6EC', 'End card only'],
     [T.white, 'line #F6EEDC', 'Line art on dark fields; cards, plaques'],
     [T.ink, 'ink #1B1820', 'Character line; chart values'],
-    [T.terracotta, 'terracotta #C4553D', 'Velvet; stamp ink; the "passed" cross'],
+    [T.terracotta, 'terracotta #C4553D', 'Guard uniform; velvet; stamp ink; passed cross'],
     [T.ochre, 'ochre #D8A84E', 'Underline; brass; corks. Never on footwear'],
     [T.burnt, 'burnt #D9783F', 'Chore blocks on TODAY; the cake'],
     [T.moss, 'moss #8A8A45', "Workers' kit, plants. Never by the shoes"],
@@ -113,9 +113,12 @@
       g.fillStyle = T.forest; g.fillRect(0, 0, W, H); line(4); seg(0, 860, W, 860); columns(160, 1760, 150, 860, 5);
       [[560, 'b'], [960, 'n'], [1360, 's']].forEach(([x, k]) => { pedestal(x, 860, 220, 250); glass(x, 610, 200, 240);
         if (k === 'b') BDR.bottle(g, x, 600, 0.8, { colour: T.forest, line: T.white, label: T.white }); else if (k === 'n') { g.fillStyle = T.white; g.fillRect(x - 60, 520, 120, 80); } else shoes(x + 6, 598, 0.8); });
-      g.fillStyle = T.terracotta; g.fillRect(440, 760, 1040, 10); tinyFigure(1640, 860, 110, T.ink, true);
+      g.fillStyle = T.terracotta; g.fillRect(440, 760, 1040, 10); tinyFigure(1640, 860, 110, T.terracotta, true);
     }],
-    ['00:18', 'Wardrobe', [T.slate, T.white, T.shoe], wardrobe],
+    ['00:18', 'Wardrobe', [T.slate, T.terracotta, T.shoe], () => {   // the guard ropes off the shoes (00:18–00:45)
+      wardrobe(); g.fillStyle = T.ochre; [1030, 1270].forEach(x => { g.fillRect(x - 6, 690, 12, 70); g.beginPath(); g.arc(x, 688, 12, 0, Math.PI * 2); g.fill(); });
+      g.strokeStyle = T.terracotta; g.lineWidth = 9; g.beginPath(); g.moveTo(1030, 696); g.quadraticCurveTo(1150, 740, 1270, 696); g.stroke(); tinyFigure(1560, 940, 230, T.terracotta, true);
+    }],
     ['00:45', 'Overhead dinner', [T.plum, T.cream, T.white], () => {
       POPW.tableTop(g, { x: 0, y: 0, w: W, h: H, bg: T.plum, ink: T.white, laid: true, seats: 4, seed: 4, cloth: T.cream });
       g.fillStyle = T.white; g.fillRect(W / 2 - 5, 0, 10, H);
@@ -158,11 +161,11 @@
       const vx = 960, vy = 420; for (let i = 0; i <= 12; i++) seg(vx + (i - 6) * 30, vy + 250, (i - 6) * 330 + vx, H); seg(0, vy + 250, W, vy + 250);
       for (let i = 0; i < 9; i++) { const x = 140 + i * 205; seg(x, 120, x, vy + 250); }
       [[520, 640], [960, 640], [1400, 640]].forEach(([x, y]) => { g.strokeRect(x - 40, y - 60, 80, 60); g.fillStyle = T.ochre; g.fillRect(x - 30, y + 10, 60, 16); });
-      tinyFigure(960, 1000, 60, T.ink, true);
+      tinyFigure(960, 1000, 60, T.terracotta, true);
     }],
     ['07:05', 'Tuesday', [T.slate, T.white, T.shoe], () => { wardrobe(); g.fillStyle = T.slate; g.fillRect(1100, 680, 200, 78); line(5); seg(960, 760, 1400, 760); shoes(760, 920, 1.1); }],
     ['07:31', 'Pedestal + end card', [T.forest, T.terracotta, S.paper], () => {
-      g.fillStyle = T.forest; g.fillRect(0, 0, 1000, H); pedestal(500, 880, 260, 300); g.fillStyle = T.terracotta; g.beginPath(); g.ellipse(500, 570, 150, 30, 0, 0, Math.PI * 2); g.fill(); tinyFigure(780, 880, 120, T.ink, true);
+      g.fillStyle = T.forest; g.fillRect(0, 0, 1000, H); pedestal(500, 880, 260, 300); g.fillStyle = T.terracotta; g.beginPath(); g.ellipse(500, 570, 150, 30, 0, 0, Math.PI * 2); g.fill(); tinyFigure(780, 880, 120, T.terracotta, true);
       g.fillStyle = S.paper; g.fillRect(1000, 0, 920, H); BDR.wordmark(g, 1460, 560, 72, { align: 'center' });
     }],
   ];
