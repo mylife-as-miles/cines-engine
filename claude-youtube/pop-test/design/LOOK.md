@@ -220,3 +220,39 @@ The beats:
 **Editorial is stronger with this narrator.** The slate field and ochre cloth recede, so the absence device carries the frame. Outline Dex, his tomato mouth and the cyan phone are the brightest things on screen. That matches the dry, unhurried read, and the deadpan holds feel intentional rather than paused.
 
 Bright still wins for the wordless ident and the Short's thumbnail punch. In editorial, Rosa's skin stays away from rose fields, and Pip's wellies sit under the table on slate, not on the ochre cloth.
+
+## Round 4: cold-open fixes (supersedes the Round 3 brain timing)
+
+The brain sample is now the long-form cold open: **50.25 s**, timed to the re-assembled `audio/vo/vo.wav`. **Editorial is primary.**
+- Outputs: `out/brain_sample_editorial.mp4` and `out/brain_sample_bright.mp4`, 1920×1080, 1206 frames, on 2s, silent.
+- Re-time: `python3 tools/brain_time.py`. It reads `audio/vo/words.json` (with Sound's line ids) and `lines.json`, writes `TB` between the page's `BRAIN_TIMING` markers and asserts that every gag sits inside its window.
+
+1. **The opening.** The dissolve (`fadeHand`, 3.5 s) starts on "Mostly." (3.45 s), on the first drawing inside the word.
+2. **B07, "Then Grandma asks a question Dex can't answer."** Dex's mm-hm is now his own murmur: his outline mouth opens twice, at 39.67 and 39.83 s. The "mm-hm" label stays up until 40.25 s, in the pause between "question" and "Dex", so it never overlaps the narrator. If a future read has no pause there (under 0.45 s), the script moves it to the head of the pop window instead.
+3. **The study cutaway (22.5–37.17 s, B05–B06).** One overhead split screen built with World's `POPW.tableTop` and its top-down props, with `POPP.hand` for the hands:
+   - Left panel, card "phones out": four phones glowing among the plates; the dish has gone cold, with no steam. The diners' forearms and hands are absent: field fill with a line. One scrolls from the start, one drifts to its phone, one puts its fork down for the phone, and one phone buzzes before its hand drifts over.
+   - Right panel, card "phones away": a roll is lifted, passed across and taken home; a fork takes a potato from the steaming centre dish; the plates are emptier by "enjoyed".
+   - Every move lands on a word, with one in-between drawing; idle loops freeze in the voice's pauses. The source card stays lower left. It cuts back to the lunch two-shot for B07.
+   - The old B05 push-in, the B06 close-up and Mo's fork wiggle are gone.
+
+| Event | s | | Event | s |
+|---|---|---|---|---|
+| fadeHand | 3.5 | | studyPhoneBuzz | 33.0833 |
+| fadeLegs | 5.9167 | | studyPlatesEmptier | 35.1667 |
+| fadeAllButMouth | 11.4167 | | studyOut (cut to the two-shot) | 37.1667 |
+| lenaAsk / mmhm1 / mmhm2 | 12.5 / 12.8333 / 13.0 | | lean / question | 37.9167 / 38.5833 |
+| glanceEach / glanceDex | 15.75 / 18.1667 | | dexMurmur1 / dexMurmur2 | 39.6667 / 39.8333 |
+| forkReach / fork / forkLift | 21.0833 / 21.25 / 21.4167 | | lookUp | 41.0 |
+| crunch / dogSnap | 21.6667 / 21.75 | | phoneToss / bowlDrop / squash | 41.75 / 42.0 / 42.1667 |
+| studyIn | 22.5 | | pop (cut wide) | 42.25 |
+| studyHandToPhone | 23.5 | | headTurnSmear / headTurn | 42.6667 / 42.75 |
+| studyBreadLift / Pass / Taken | 24.3333 / 25.6667 / 26.25 | | lookToCamera | 44.0833 |
+| studyForkDown | 27.1667 | | dessertPush / dessertSlide | 47.4167 / 47.5833 |
+| studyDishServe / DishHome | 29.1667 / 29.6667 | | end | 50.25 |
+
+`TL_BRAIN_X` gives the study's sources in frame px:
+- hand to phone 261, fork down 697, buzz 693 (left panel);
+- bread 1443, dish 1463, plates 1443 (right panel);
+- Dex's murmur 818 (the two-shot).
+
+Test mode: `?m=study&t=` draws the cutaway alone.
