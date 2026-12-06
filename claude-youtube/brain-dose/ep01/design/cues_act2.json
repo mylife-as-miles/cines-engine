@@ -31,6 +31,8 @@
     {"shot":"2G","t":95.667,"frame":2296,"what":"the halves fold over into PRIOR PASS / NO PRIOR PASS ([1, 2])"},
     {"shot":"2H","t":130.833,"frame":3140,"what":"the cushion swells into the specialness spiral; push in on the bottle on its cushion"},
     {"shot":"2I","t":147.833,"frame":3548,"what":"MATCH CUT cushion to cushion: the shoes in the museum wing; the build, the stamp, the cake"},
+    {"shot":"2I.ins","t":159.083,"frame":3818,"what":"insert (6x): the stamp comes down out of frame onto the invitation: NOT TODAY"},
+    {"shot":"2I.wide","t":161.083,"frame":3866,"what":"back to the wing: the guard, proud, then off right on \"There\""},
     {"shot":"2J","t":175.917,"frame":4222,"what":"the wing sags into the café; the voucher; two vouchers 3 WEEKS / 2 MONTHS"}
   ],
   "ones": [
@@ -44,12 +46,13 @@
     {"label":"guard shoo","t0":157.5,"t1":157.583,"f0":3780,"f1":3782},
     {"label":"guard shoo","t0":157.75,"t1":157.833,"f0":3786,"f1":3788},
     {"label":"guard shoo + kepi wobble","t0":158,"t1":158.25,"f0":3792,"f1":3798},
-    {"label":"stamp","t0":159.583,"t1":159.667,"f0":3830,"f1":3832}
+    {"label":"stamp","t0":159.583,"t1":159.667,"f0":3830,"f1":3832},
+    {"label":"heel clicks","t0":171.833,"t1":172.333,"f0":4124,"f1":4136}
   ],
   "cues": [
     {"id":"a2.cut.2A","t":47.667,"frame":1144,"kind":"cut","what":"CUT from the lid snap: the museum bottle cork in silhouette; tilt over it onto the dinner table"},
     {"id":"a2.cork.squeak","t":49.583,"frame":1190,"kind":"foley","what":"\"borrow\": the cork squeaks, the bottle wiggles (4 drawings)"},
-    {"id":"a2.cam.tilt","t":52.167,"frame":1252,"kind":"camera","what":"the camera tilts over the bottle onto the table (lands on \"bottle\")"},
+    {"id":"a2.cam.tilt","t":49.917,"frame":1198,"kind":"camera","what":"the camera tilts over the bottle onto the table (lands on \"bottle\")"},
     {"id":"a2.cut.2B","t":54.75,"frame":1314,"kind":"cut","what":"the plain dinner from above; the friend arrives"},
     {"id":"a2.table.land","t":54.75,"frame":1314,"kind":"sync","what":"\"bottle\": the overhead dinner is complete"},
     {"id":"a2.tag.imagined","t":55.083,"frame":1322,"kind":"sync","what":"IMAGINED SCENARIO tag (stays through §4)"},
@@ -102,6 +105,8 @@
     {"id":"a2.cond.same","t":113.667,"frame":2728,"kind":"sync","what":"\"another opportunity\": SAME LATER OCCASION across both groups"},
     {"id":"a2.cond.hop","t":115.5,"frame":2772,"kind":"foley","what":"\"the people who had imagined\": the PRIOR PASS group hops"},
     {"id":"a2.cond.caption","t":117.667,"frame":2824,"kind":"sync","what":"\"were more inclined\": HYPOTHETICAL CHOICES / LOWER INTENDED USE AFTER A PRIOR PASS (3.5 s in full)"},
+    {"id":"a2.guard.in6","t":118.333,"frame":2840,"kind":"foley","what":"under the caption: the guard walks in at the bottom right (small footsteps) ..."},
+    {"id":"a2.guard.hat6","t":119.083,"frame":2858,"kind":"foley","what":"... stops and fixes his kepi at the caption, proud (the push leaves him behind)"},
     {"id":"a2.cam.push6","t":121.083,"frame":2906,"kind":"camera","what":"\"Across six studies\": push into the PRIOR PASS bottle"},
     {"id":"a2.cond.restrike","t":124.5,"frame":2988,"kind":"foley","what":"\"deciding not to use\": the X re-strikes"},
     {"id":"a2.cushion.slide","t":127.25,"frame":3054,"kind":"foley","what":"\"more special\": a velvet cushion slides under it, the bottle rides up"},
@@ -130,7 +135,9 @@
     {"id":"a2.guard.wobble","t":158.083,"frame":3794,"kind":"foley","what":"after \"price.\": the guard stops, his kepi wobbles; proud"},
     {"id":"a2.invite.in","t":158.417,"frame":3802,"kind":"foley","what":"a tiny wedding invitation flutters down ..."},
     {"id":"a2.invite.land","t":158.917,"frame":3814,"kind":"foley","what":"... onto the lectern (a paper tick)"},
+    {"id":"a2.cut.2I.ins","t":159.083,"frame":3818,"kind":"cut","what":"insert (6x): the stamp comes down out of frame onto the invitation: NOT TODAY"},
     {"id":"a2.guard.stamp","t":159.625,"frame":3831,"kind":"foley","what":"NOT TODAY: the stamp slams (the clean final gag; held, proud, to \"There\")"},
+    {"id":"a2.cut.2I.wide","t":161.083,"frame":3866,"kind":"cut","what":"back to the wing: the guard, proud, then off right on \"There\""},
     {"id":"a2.guard.off","t":161.583,"frame":3878,"kind":"foley","what":"\"There are\": the guard walks off right"},
     {"id":"a2.trolley.in","t":163.833,"frame":3932,"kind":"foley","what":"the cake trolley rolls in from the right (wheels)"},
     {"id":"a2.trolley.stop","t":165.083,"frame":3962,"kind":"foley","what":"the trolley bumps to a stop under the plinth"},
@@ -139,6 +146,8 @@
     {"id":"a2.dome.in","t":165.917,"frame":3982,"kind":"foley","what":"the glass dome lowers from above (the guard on tiptoe)"},
     {"id":"a2.dome.down","t":166.583,"frame":3998,"kind":"foley","what":"the dome lands over the cake (glass)"},
     {"id":"a2.guard.proud","t":169.667,"frame":4072,"kind":"sync","what":"\"meaningful\": he adjusts his hat"},
+    {"id":"a2.guard.heel1","t":171.917,"frame":4126,"kind":"foley","what":"after the hat: a little proud heel click (1 of 2, as in the pilot), then he waits"},
+    {"id":"a2.guard.heel2","t":172.167,"frame":4132,"kind":"foley","what":"after the hat: a little proud heel click (2 of 2, as in the pilot), then he waits"},
     {"id":"a2.icing.sag","t":173.583,"frame":4166,"kind":"foley","what":"\"isn't a thing at all\": the icing sags"},
     {"id":"a2.cafe.morph","t":175.917,"frame":4222,"kind":"music","what":"\"Imagine\": the wing sags into the salmon café; café ambience in"},
     {"id":"a2.cut.2J","t":175.917,"frame":4222,"kind":"cut","what":"the wing sags into the café; the voucher; two vouchers 3 WEEKS / 2 MONTHS"},
@@ -147,6 +156,7 @@
     {"id":"a2.voucher.wiggle","t":181.75,"frame":4362,"kind":"foley","what":"\"French pastry café\": the voucher wiggles"},
     {"id":"a2.voucher.split","t":183.167,"frame":4396,"kind":"foley","what":"\"One group\": two identical vouchers"},
     {"id":"a2.stamp.3w","t":184.583,"frame":4430,"kind":"foley","what":"3 WEEKS stamp"},
+    {"id":"a2.voucher.eager","t":185.917,"frame":4462,"kind":"foley","what":"between the stamps: the right voucher gives a small eager hop (a paper flick)"},
     {"id":"a2.stamp.2m","t":187.167,"frame":4492,"kind":"foley","what":"2 MONTHS stamp"}
   ]
 }

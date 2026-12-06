@@ -445,18 +445,25 @@ function tokenAt(t) {   // where the token's cushion top is this frame (design p
   let p = null; loopAt(probeG, t, { token: (gg, x, y, tt, info) => { p = { x, y: y + info.scroll, s: TOK_S[Math.min(3, info.landing)], bs: 0.5 + 0.05 * info.landing }; } }); return p;
 }
 const T6_FREEZE = T.push6b;
+// v2 (retention): the spiral board drifts 3% from the swell to the push, about a point at its right edge (the labels
+// there stay put; the title and the source keep well inside the left edge); the push starts from where it got to
+const SPIRAL_P = { x: 1900, y: 540 }, spiralZ = t => 1 + DRIFT.z * driftE(t, T.spiral, T6_FREEZE);
 function shot2H(t, g) {
-  const tl = Math.min(t, T6_FREEZE);   // the climb stops for the push in
+  const tl = Math.min(t, T6_FREEZE), dz = spiralZ(tl);   // the climb stops for the push in
   if (t < T6_FREEZE) {
+    g.save(); g.translate(SPIRAL_P.x * (1 - dz), SPIRAL_P.y * (1 - dz)); g.scale(dz, dz);
     loopAt(g, tl);
     if (t >= T.worthy && dk(t, T.worthy) < 10 && POPW.fx && POPW.fx.sparkle) {   // "worthy of it": the bottle on its landing glints
       const p = tokenAt(t); POPW.fx.sparkle(g, p.x + 8 * p.bs, p.y - 120 * p.bs, 0.9 * p.bs, t - T.worthy, { colour: 'white', n: 3, seed: 7 });
     }
+    g.restore();
     return;
   }
   const p = tokenAt(tl), e = easeIn(clamp((fl12(t) - T6_FREEZE) / (T.cut7 - 1 / 12 - T6_FREEZE), 0, 1));
   // the token's cushion top travels in a straight line to where the shoes' cushion top will be, growing to the same size
-  const Z = Math.pow(MATCH_Z / p.s, e), sx = lerp(p.x, WING_SPOT.x, e), sy = lerp(p.y, WING_SPOT.y, e);
+  // (from the drifted board: at e 0 this is exactly the drift; at e 1 exactly as before, so the match cut is unchanged)
+  const d0 = { x: SPIRAL_P.x + (p.x - SPIRAL_P.x) * dz, y: SPIRAL_P.y + (p.y - SPIRAL_P.y) * dz };
+  const Z = dz * Math.pow(MATCH_Z / (p.s * dz), e), sx = lerp(d0.x, WING_SPOT.x, e), sy = lerp(d0.y, WING_SPOT.y, e);
   g.save(); g.translate(sx - p.x * Z, sy - p.y * Z); g.scale(Z, Z); loopAt(g, tl); g.restore();
 }
 

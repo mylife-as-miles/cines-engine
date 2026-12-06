@@ -182,10 +182,13 @@ function shotE6(t, g) { caseRow(g, t, drift({ x: 0, y: 0, scale: 1 }, t, 'E6'));
 function shotE7(t, g) { caseRow(g, t, drift(camOn(960, 690, 2.6), t, 'E7')); }
 
 // E8: the hall wide, a lateral track past the tiny guard: World's cam {x} (hall units), everything parallaxes by depth
+// Characters' P7 finger_rule_v2: the hand comes round from behind his back, the forefinger goes up (eased), held, eased
+// back down; its drawing 3 (the finger up, frame 8) lands on "please"
+const RULE0 = q12(q12(B.noTouch) - 8 / 24), RULE_LEN = EP.poseLen('finger_rule_v2') / 24;
 function guardHall(g, t, anchors, o) {
-  const ga = anchors.guard, touch = t >= q12(B.noTouch) && t < q12(B.noTouch) + 1.5;
-  const mod = touch ? { aF: { h: [0.3, -0.62], s: 'point', b: 1, r: -95, z: 'front' }, expr: 'deadpan' } : undefined;
-  POPP.figure(g, 'guard', Object.assign({ x: ga.x, y: ga.y, scale: EP.S * ga.scale, facing: -1, pose: 'guard_stand', t, hatTilt: 5, mod, follow: false }, o || {}));
+  const ga = anchors.guard, rule = t >= RULE0 && t < RULE0 + RULE_LEN;
+  POPP.figure(g, 'guard', Object.assign({ x: ga.x, y: ga.y, scale: EP.S * ga.scale, facing: -1, pose: rule ? 'finger_rule_v2' : 'guard_stand',
+    t: rule ? fl12(t) - RULE0 : t, hatTilt: 5, follow: false }, o || {}));
 }
 const E8 = { z: 1.25, x0: -520, x1: 420 };   // the truck, left to right, eased on 2s; the frame centred on the guard's depth
 function truckE8(t) { const u = clamp((fl12(t) - SH.E8.t0) / (SH.E9.t0 - SH.E8.t0), 0, 1); return lerp(E8.x0, E8.x1, smooth(u)); }
@@ -318,7 +321,7 @@ function shotF1(t, g) {
   POPP.figure(g, 'sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: caught ? 'scuffed' : 'yellow', shoeLaces: 'tied',
     scuff: caught ? 1 + (d % 2) : 0, follow: false, mod: hitch ? { lF: { a: -14 } } : undefined });
 }
-const F2FIX0 = 2 / 24;   // the hat fix (1.58 s) and the look (2 drawings) finish inside the first 2 s; the last 3 s hold
+const F2FIX0 = 2 / 24;   // Characters' P7: hat_fix_v3 (from 5 deg, no pop) then look_vacancy_v2; its held drawing starts inside the first 2 s, the last 3 s hold
 // F2: the empty velvet pedestal (07:27): POPW.museum {shoes: false, shoeGlass: 0}; the guard fixes his hat from 5 deg, looks at the vacancy, holds
 let F2C = null;
 function f2Cam() {   // the empty cushion where the scuffed toe was on F1's last frame (zoom 1.05: the guard whole, in frame)
@@ -330,12 +333,11 @@ function f2Cam() {   // the empty cushion where the scuffed toe was on F1's last
 }
 function shotF2(t, g) {
   const cam = f2Cam(), M = POPW.museum(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: 2.75 * cam.scale, shoes: false, shoeGlass: 0, t: fl12(t) });
-  const ga = M.anchors.guard, u = t - B.ped, fix0 = F2FIX0, fixLen = EP.poseLen('hat_fix_v2') / 24;
+  const ga = M.anchors.guard, u = t - B.ped, fix0 = F2FIX0, fixLen = EP.poseLen('hat_fix_v3') / 24;
   let o;
   if (u < fix0) o = { pose: 'guard_stand', drawing: 0, hatTilt: 5 };
-  else if (u < fix0 + fixLen) o = { pose: 'hat_fix_v2', t: u - fix0 };
-  else if (u < fix0 + fixLen + 2 / 12) o = { pose: 'guard_stand', drawing: 0, hatTilt: 0, mod: { head: { tilt: -1 }, expr: 'deadpan' } };   // the head turns
-  else o = { pose: 'guard_stand', drawing: 0, hatTilt: 0, mod: { head: { tilt: -4 }, expr: 'wistful' } };   // looks at the vacancy: done by 2 s, then held
+  else if (u < fix0 + fixLen) o = { pose: 'hat_fix_v3', t: u - fix0 };
+  else o = { pose: 'look_vacancy_v2', t: u - fix0 - fixLen };   // looks at the empty cushion, the chest goes out of him, held still
   POPP.figure(g, 'guard', Object.assign({ x: ga.x, y: ga.y, scale: S * ga.scale, facing: -1, follow: false }, o));
   M.front();
 }
@@ -356,7 +358,7 @@ function buildCues() {
   for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
   C.window1s('gallery track (camera on 1s, as the 00:00 track)', A.t0, B.pull);
   C.window1s('lid snap (box snap on 1s)', B.fall, B.cutG);
-  C.onesOf('hat_fix_v2', B.ped + F2FIX0, 'guard hat fix');
+  C.onesOf('hat_fix_v3', B.ped + F2FIX0, 'guard hat fix');
   C.cue('track', A.t0, 'camera', 'the opening gallery track repeats (same speed)');
   C.cue('pull', B.pull, 'music', 'the pull out reveals the enormous echoing hall: music grows sparse, room reverb opens up');
   C.cue('ex.notebook', SH.E3.t0, 'sync', 'a blank notebook');
@@ -365,7 +367,8 @@ function buildCues() {
   C.cue('ex.empty', SH.E6.t0, 'sync', 'the hobby supplies, then cases with nothing in them');
   C.cue('ex.sign', SH.E7.t0, 'sync', 'an empty case: just its little sign');
   C.cue('guard.track', SH.E8.t0, 'camera', 'track past the tiny guard (hat 5 deg); footsteps echo far off; no sad score');
-  C.cue('guard.finger', q12(B.noTouch), 'sync', 'the guard raises one finger on "please do not touch"');
+  C.cue('guard.hand', RULE0, 'foley', 'the guard\'s gloved hand comes round from behind his back (a glove rustle, far off)');
+  C.cue('guard.finger', q12(B.noTouch), 'sync', 'the forefinger up on "please do not touch" (eased in), held ' + (32 / 24).toFixed(2) + ' s, eased down');
   C.cue('shoes.hold', SH.E9.t0, 'sync', 'hold on the pristine shoes');
   C.cue('match.bedroom', SH.E10.t0, 'cut', 'match cut museum > bedroom (same pixels): room tone replaces the hall');
   C.cue('lid.fall', B.fall, 'foley', 'the lid drops on its own (quiet, matter-of-fact)');
@@ -392,7 +395,9 @@ function buildCues() {
   C.cue('scuff', B.toe, 'foley', 'the toe catches the paving lip: a tiny scuff');
   C.cue('pedestal', B.ped, 'cut', 'match cut from the scuffed toe to the empty velvet pedestal: the museum hush');
   C.cue('hatfix', B.ped + F2FIX0, 'foley', 'the guard adjusts his hat (cloth, a click of the peak)');
-  C.cue('vacancy.hold', B.ped + 2, 'sync', 'hold the empty pedestal (3 s)');
+  const fixLen = EP.poseLen('hat_fix_v3') / 24;
+  C.cue('vacancy.look', B.ped + F2FIX0 + fixLen, 'sync', 'the guard looks at the empty cushion; the proud chest goes out of him (no sound needed)');
+  C.cue('vacancy.hold', B.ped + F2FIX0 + fixLen + 16 / 24, 'sync', 'held, still, to the wordmark (the script\'s hold)');
   C.cue('wordmark', B.mark, 'music', 'the wordmark cuts in; one soft closing note');
   return C.export();
 }

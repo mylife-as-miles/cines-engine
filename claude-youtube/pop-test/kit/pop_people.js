@@ -111,7 +111,7 @@
        place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
        push_block_v2, push_end_v2; §18: Sam's tuesday_go_v2, lid_open_v2, lift_v2, lace_v2 and hero shoes below;
        §19 the v2 fix round: Sam's look_up_v2, fixes to phone_v2 4, wedged_v2 9-13, think_v2 6-20, shoe_on_v3 5; the
-       guard's polish_v2, polish_rub_v2; head.flip). New exprs: longing guilty polite hopeful calm serene
+       guard's polish_v2, polish_rub_v2, finger_rule_v2, hat_fix_v3, look_vacancy_v2; head.flip). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -575,6 +575,20 @@
                    NEW for any pose: head.flip true = the profile head mirrored about the neck, a look back over the near
                    shoulder (head.tilt keeps its sense, + = chin down; head.fx shifts it along the new look, head heights).
                    Old keys have no flip: the same pixels.
+   6 P7, the guard's ending (act 5, Look B; NEW poses, nothing old changes). All facing -1, built on GD (guard_stand 0).
+     finger_rule_v2  E8, "please do not touch": 2, 1, 1, 1, 16, 1, 1, 1, 4 in fr (4, 2, 2, 2, 32, 2, 2, 2, 8 = 56 frames;
+                   loop false). 0 = guard_stand 0; 1 the near hand comes round from behind his back; 2 up, most of the way
+                   (the slow-in); 3 THE RULE: forefinger up, out in front of his face (local frame 8: start the pose 8
+                   frames before the word, 10054 for 10062); 4 held (32 frames: the finger is up 34 frames, 1.42 s);
+                   5-6 eased down; 7 behind his back; 8 = guard_stand 0 (held). The hat stays at opts.hatTilt (5).
+     hat_fix_v3    F2: hat_fix_v2 from the kepi at 5 deg: 2, 1o, 1o, 2, 1o, 2, 4 in fr (4, 2o, 2o, 4, 2o, 4, 8 = 26 frames;
+                   1s on 1, 2, 4). 0 = guard_stand 0 at hatTilt 5 (no pop from the cut), 1 the hand snaps up, 2 tug past
+                   straight (-3), 3 it rocks back (1.5), 4 tug 2 (-1), 5 lets go (0, 'proud'), 6 straight (held). Do not pass
+                   opts.hatTilt (it overrides the keys). follow true shows the kepi lag as he lets go.
+     look_vacancy_v2  after hat_fix_v3: 2, 3, 3, 12 in fr (4, 6, 6, 24 = 40; loop false). 0 his eyes go to the empty
+                   cushion ('deadpan'), 1 it sinks in ('wistful'), 2 the proud chest goes out of him (lean 3, shoulders
+                   down .1, the head a touch forward), 3 held: a lonely caretaker, still, dry-eyed. Its last drawing (3) is
+                   reached 16 frames in; for a hold that must not move, pass drawing: 3 and no t (opts.t drives the blink).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1726,6 +1740,36 @@
     X(GD, { hatTilt: -2, expr: 'fussy', head: { tilt: -5 }, tst: 1.02, aF: HATU(0, .48), ones: 2 }),                // tug 2
     X(GD, { hatTilt: 0, expr: 'proud', head: { tilt: -17 }, aF: am(-.04, .70, 'fist', 1, 10, 'back'), fr: 2 }),   // lets go: the kepi lags
     X(GD, { hatTilt: 0, expr: 'proud', bend: -3, head: { tilt: -15 }, fr: 8, settle: 1 })] };
+  // Ep01 §19 (P7, act 5, Look B): hat_fix_v3 = hat_fix_v2 from the kepi at 5 deg (E8 / F2's guard_stand hatTilt 5:
+  // drawing 0 is that, so the cut-in has no pop), smaller tugs, a shorter settle; look_vacancy_v2 follows it: the
+  // caretaker looks at the empty pedestal, the proud chest goes out of him, and he holds, still.
+  V2.hat_fix_v3 = { loop: false, follow: true, hero: 5, keys: [
+    X(GD, { hatTilt: 5, fr: 2 }),                                                                                  // = guard_stand 0 at hatTilt 5
+    X(GD, { hatTilt: 5, expr: 'fussy', head: { tilt: -10 }, aF: HATU(-10, .45), ones: 2 }),                       // the hand snaps up
+    X(GD, { hatTilt: -3, expr: 'fussy', head: { tilt: -4 }, tst: 1.02, aF: HATU(-3, .5), ones: 2 }),               // tug 1, a touch past straight
+    X(GD, { hatTilt: 1.5, expr: 'fussy', head: { tilt: -12 }, aF: HATU(3, .4), fr: 2 }),                           // it rocks back
+    X(GD, { hatTilt: -1, expr: 'fussy', head: { tilt: -6 }, tst: 1.01, aF: HATU(0, .48), ones: 2 }),                // tug 2
+    X(GD, { hatTilt: 0, expr: 'proud', head: { tilt: -16 }, aF: am(-.04, .70, 'fist', 1, 10, 'back'), fr: 2 }),    // lets go
+    X(GD, { hatTilt: 0, expr: 'proud', bend: -3, head: { tilt: -15 }, fr: 4, settle: 1 })] };                      // straight
+  const LV = (x2) => X(GD, X({ hatTilt: 0 }, x2));
+  V2.look_vacancy_v2 = { loop: false, follow: true, after: 'hat_fix_v3', hero: 3, keys: [
+    LV({ bend: -3, head: { tilt: -9 }, expr: 'deadpan', fr: 2 }),                                                   // his eyes go to the empty cushion
+    LV({ root: [0, -.958], lean: -5, arch: .03, bend: -1, head: { tilt: -7 }, expr: 'wistful', fr: 3 }),            // it sinks in
+    LV({ root: [0, -.951], lean: 3, arch: -.02, bend: 2, ptilt: -2, shrug: -.10, head: { tilt: -2, dx: .03 }, expr: 'wistful', fr: 3 }),   // the chest goes out of him
+    LV({ root: [0, -.953], lean: 2, arch: -.02, bend: 2, ptilt: -2, shrug: -.09, head: { tilt: -4, dx: .03 }, expr: 'wistful', fr: 12, settle: 1 })] };   // held, still
+  // finger_rule_v2 (E8, "please do not touch"): the near hand comes round from behind his back and the forefinger goes
+  // up beside his head, eased in (slow into the landing, drawing 3), held, eased back down to his stand.
+  const FRP = (x, y, r, s) => am(x, y, s || 'point', -1, r, 'front');
+  V2.finger_rule_v2 = { loop: false, follow: true, hero: 3, keys: [
+    X(GD, { fr: 2 }),                                                                                              // = guard_stand 0
+    X(GD, { head: { tilt: -15 }, aF: FRP(.06, .50, -20, 'relax'), fr: 1 }),                                       // the hand comes round
+    X(GD, { head: { tilt: -14 }, tst: 1.01, aF: FRP(.50, -.08, -10), fr: 1 }),                                     // up (most of the way)
+    X(GD, { head: { tilt: -16 }, tst: 1.02, expr: 'deadpan', aF: FRP(.62, -.40, 4), fr: 1 }),                   // THE RULE: the finger up
+    X(GD, { head: { tilt: -15 }, tst: 1.015, expr: 'deadpan', aF: FRP(.61, -.37, 2), fr: 16, settle: 1 }),     // held
+    X(GD, { head: { tilt: -15 }, tst: 1.01, aF: FRP(.56, -.20, -6), fr: 1 }),                                     // it eases down
+    X(GD, { head: { tilt: -15 }, aF: FRP(.30, .30, -40, 'relax'), fr: 1 }),
+    X(GD, { aF: am(-.08, .66, 'fist', 1, 4, 'back'), fr: 1 }),                                                      // behind his back again
+    X(GD, { fr: 4, settle: 1 })] };                                                                                // = guard_stand 0
   V2.heel_clicks_v2 = { loop: false, follow: true, hero: 2, keys: [
     X(GD, { expr: 'deadpan', fr: 2 }),
     X(GD, { root: [0, -.92], tst: .93, expr: 'proud', ones: 2 }),                                                  // dip

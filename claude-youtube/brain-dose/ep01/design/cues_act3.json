@@ -25,7 +25,7 @@
       "y": 650,
       "s": 5
     },
-    "note": "POPW.phone(g, 960, 650, 5, {notif: {u: 1}, rot: 0, t: fl12(t), bloom: .42}) from this time to Act 3's last frame: Act 4 A1 cuts in on the same call"
+    "note": "POPW.phone(g, 960, 650, 5, {notif: {u: 1}, rot: 0, t: fl12(t)}) from this time to Act 3's last frame: Act 4 A1 cuts in on the same call"
   },
   "cuts": [
     {"shot":"3A","t":187.667,"frame":4504,"what":"the two vouchers in the café; the fork hovers (the prediction, held)"},
@@ -68,16 +68,23 @@
     {"id":"a3.bars.cat2","t":227.25,"frame":5454,"kind":"sync","what":"2 MONTHS pops as it is named"},
     {"id":"a3.bars.bar2","t":228.083,"frame":5474,"kind":"sync","what":"\"only two used it\": the 2 MONTHS bar grows"},
     {"id":"a3.bell.2","t":228.417,"frame":5482,"kind":"foley","what":"café bell: 6% lands"},
+    {"id":"a3.attendant.in","t":229.167,"frame":5500,"kind":"foley","what":"after the bell: the guard walks in from the right as the café's attendant (small footsteps) ..."},
+    {"id":"a3.attendant.polish","t":230.417,"frame":5530,"kind":"foley","what":"... \"six percent\": he stands by the 6% bell and polishes it (a soft cloth squeak, looping) to the flip"},
     {"id":"a3.bars.value2","t":230.417,"frame":5530,"kind":"sync","what":"6% pops as it is said"},
     {"id":"a3.bars.cat2","t":233,"frame":5592,"kind":"sync","what":"2 MONTHS pops as it is named"},
+    {"id":"a3.attendant.glance1","t":233.5,"frame":5604,"kind":"music","what":"the attendant glances off right, hopeful: no one (a tiny wistful note, optional)"},
     {"id":"a3.bars.less","t":234.667,"frame":5632,"kind":"foley","what":"\"less likely to get the cake\": the 6% bar squashes down and back (a dull thunk)"},
+    {"id":"a3.attendant.glance2","t":237.25,"frame":5694,"kind":"music","what":"the attendant glances off right, hopeful: no one (a tiny wistful note, optional)"},
     {"id":"a3.bars.real","t":237.75,"frame":5706,"kind":"sync","what":"\"a real field experiment\": ACTUAL REDEMPTION pops"},
     {"id":"a3.bars.source","t":239.583,"frame":5750,"kind":"sync","what":"\"Suzanne Shu\": the source card pulses"},
+    {"id":"a3.attendant.glance3","t":241,"frame":5784,"kind":"music","what":"the attendant glances off right, hopeful: no one (a tiny wistful note, optional)"},
     {"id":"a3.bars.source2","t":242.25,"frame":5814,"kind":"sync","what":"\"published in 2010\": the source card pulses again"},
     {"id":"a3.bars.notpred","t":244,"frame":5856,"kind":"foley","what":"\"Not a prediction\": the panel's thought bubble comes back, small ..."},
+    {"id":"a3.attendant.glance4","t":244.75,"frame":5874,"kind":"music","what":"the attendant glances off right, hopeful: no one (a tiny wistful note, optional)"},
     {"id":"a3.bars.aside","t":244.833,"frame":5876,"kind":"foley","what":"... and is set aside (it slides away and pops)"},
     {"id":"a3.bars.title","t":245.333,"frame":5888,"kind":"sync","what":"\"Actual voucher redemptions\": ACTUAL REDEMPTION pops"},
     {"id":"a3.bars.caveat","t":247.75,"frame":5946,"kind":"sync","what":"Small study, not a universal rate"},
+    {"id":"a3.attendant.glance5","t":248.5,"frame":5964,"kind":"music","what":"the attendant glances off right, hopeful: no one (a tiny wistful note, optional)"},
     {"id":"a3.bars.gap","t":249.417,"frame":5986,"kind":"foley","what":"\"the reversal is striking\": a dashed level line from 31% across to the 6% bar, a bracket on the gap"},
     {"id":"a3.cut.3D","t":251.25,"frame":6030,"kind":"cut","what":"the chart flips up like a calendar page onto the month; blocks fill it; the café block on a Saturday"},
     {"id":"a3.page.flip","t":251.25,"frame":6030,"kind":"foley","what":"the chart page flips up like a calendar page (6 drawings)"},

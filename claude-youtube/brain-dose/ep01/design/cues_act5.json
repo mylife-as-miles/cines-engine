@@ -42,8 +42,8 @@
   "ones": [
     {"label":"gallery track (camera on 1s, as the 00:00 track)","t0":383.083,"t1":387.083,"f0":9194,"f1":9290},
     {"label":"lid snap (box snap on 1s)","t0":428.083,"t1":428.625,"f0":10274,"f1":10287},
-    {"label":"guard hat fix","t0":457.167,"t1":457.333,"f0":10972,"f1":10976},
-    {"label":"guard hat fix","t0":457.5,"t1":457.583,"f0":10980,"f1":10982}
+    {"label":"guard hat fix","t0":457,"t1":457.167,"f0":10968,"f1":10972},
+    {"label":"guard hat fix","t0":457.333,"t1":457.417,"f0":10976,"f1":10978}
   ],
   "cues": [
     {"id":"a5.cut.E1","t":383.083,"frame":9194,"kind":"cut","what":"the opening gallery track again (museum, 1.35x, trucking right)"},
@@ -62,7 +62,8 @@
     {"id":"a5.ex.sign","t":407.083,"frame":9770,"kind":"sync","what":"an empty case: just its little sign"},
     {"id":"a5.cut.E8","t":411.833,"frame":9884,"kind":"cut","what":"the hall: track past the tiny guard, dwarfed; hat 5 deg crooked"},
     {"id":"a5.guard.track","t":411.833,"frame":9884,"kind":"camera","what":"track past the tiny guard (hat 5 deg); footsteps echo far off; no sad score"},
-    {"id":"a5.guard.finger","t":419.25,"frame":10062,"kind":"sync","what":"the guard raises one finger on \"please do not touch\""},
+    {"id":"a5.guard.hand","t":418.917,"frame":10054,"kind":"foley","what":"the guard's gloved hand comes round from behind his back (a glove rustle, far off)"},
+    {"id":"a5.guard.finger","t":419.25,"frame":10062,"kind":"sync","what":"the forefinger up on \"please do not touch\" (eased in), held 1.33 s, eased down"},
     {"id":"a5.cut.E9","t":421.333,"frame":10112,"kind":"cut","what":"hold on the pristine yellow shoes (2.4x on SHOE_SPOT)"},
     {"id":"a5.shoes.hold","t":421.333,"frame":10112,"kind":"sync","what":"hold on the pristine shoes"},
     {"id":"a5.cut.E10","t":425.583,"frame":10214,"kind":"cut","what":"match cut: the bedroom today, same pixels, box open; the lid drops shut"},
@@ -102,7 +103,8 @@
     {"id":"a5.cut.F2","t":456.75,"frame":10962,"kind":"cut","what":"match cut: the empty velvet pedestal; the guard fixes his hat, looks at the vacancy, holds"},
     {"id":"a5.pedestal","t":456.75,"frame":10962,"kind":"cut","what":"match cut from the scuffed toe to the empty velvet pedestal: the museum hush"},
     {"id":"a5.hatfix","t":456.833,"frame":10964,"kind":"foley","what":"the guard adjusts his hat (cloth, a click of the peak)"},
-    {"id":"a5.vacancy.hold","t":458.75,"frame":11010,"kind":"sync","what":"hold the empty pedestal (3 s)"},
+    {"id":"a5.vacancy.look","t":457.917,"frame":10990,"kind":"sync","what":"the guard looks at the empty cushion; the proud chest goes out of him (no sound needed)"},
+    {"id":"a5.vacancy.hold","t":458.583,"frame":11006,"kind":"sync","what":"held, still, to the wordmark (the script's hold)"},
     {"id":"a5.cut.F3","t":461.75,"frame":11082,"kind":"cut","what":"the Brain Dose wordmark on paper (cut in, no animation)"},
     {"id":"a5.wordmark","t":461.75,"frame":11082,"kind":"music","what":"the wordmark cuts in; one soft closing note"}
   ]

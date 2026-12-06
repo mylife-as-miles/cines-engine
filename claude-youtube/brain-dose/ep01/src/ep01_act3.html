@@ -221,15 +221,16 @@ function chartAt(g, t, o) {
 }
 // 3C, v2: the one character beat on the long chart. After the second bell, the guard comes in as the café's attendant
 // and stands by the 6% bell, polishing it for customers who don't come (Characters polish_v2; look_up until it lands)
-const ATT = { x: 1505, y: 770, s: S * 0.62, from: 2010 };
+const ATT = { x: 1492, y: 770, s: S * 0.75, from: 2010 };   // Characters' staging: the bell at his chest, head bowed over it
+const POLISH = { rub: 48 / 24, cycle: 90 / 24 };   // polish_rub_v2 (circles) for 2 s, then one polish_v2 (3 circles and the hopeful glance): a glance every 3.75 s
 ATT.v = 560 / S * ATT.s;
 T.attIn = q12(w0(10, 'six percent')) - Math.ceil((ATT.from - ATT.x) / ATT.v * 12 - 1e-6) / 12;
 T.attAt = q12(w0(10, 'six percent'));
 function attendant(g, t) {
   if (t < T.attIn) return;
-  const d = fl12(t) - T.attIn, polish = POPP.poses.includes('polish_v2');
+  const d = fl12(t) - T.attIn, p = ((t - T.attAt) % POLISH.cycle + POLISH.cycle) % POLISH.cycle;
   const o = t < T.attAt ? { pose: 'walk', t: d, x: ATT.from - d * ATT.v }
-    : polish ? { pose: 'polish_v2', t: t - T.attAt, x: ATT.x } : { pose: 'look_up', t: t - T.attAt, x: ATT.x };
+    : p < POLISH.rub ? { pose: 'polish_rub_v2', t: p, x: ATT.x } : { pose: 'polish_v2', t: p - POLISH.rub, x: ATT.x };
   POPP.figure(g, 'guard', Object.assign({ y: ATT.y, scale: ATT.s, facing: -1 }, o));
 }
 function barsAt(g, t) {
@@ -475,6 +476,8 @@ function buildCues() {
   C.cue('bell.2', T.ding2, 'foley', 'café bell: 6% lands');
   C.cue('attendant.in', T.attIn, 'foley', 'after the bell: the guard walks in from the right as the café\'s attendant (small footsteps) ...');
   C.cue('attendant.polish', T.attAt, 'foley', '... "six percent": he stands by the 6% bell and polishes it (a soft cloth squeak, looping) to the flip');
+  for (let tg = T.attAt + POLISH.rub + EP.frameOfDrawing('polish_v2', 13) / 24, i = 1; tg < T.flip; tg += POLISH.cycle, i++)
+    C.cue('attendant.glance' + i, tg, 'music', 'the attendant glances off right, hopeful: no one (a tiny wistful note, optional)');
   B10.cat.forEach(([i, c]) => C.cue('bars.cat' + (i + 1), T.bars + c, 'sync', (i ? '2 MONTHS' : '3 WEEKS') + ' pops as it is named'));
   B10.value.forEach(([i, c]) => C.cue('bars.value' + (i + 1), T.bars + c, 'sync', (i ? '6%' : '31%') + ' pops as it is said'));
   C.cue('bars.settle', T.bars + B10.bar[0][1], 'foley', '"percent": the 31% bar settles (a small squash)');
