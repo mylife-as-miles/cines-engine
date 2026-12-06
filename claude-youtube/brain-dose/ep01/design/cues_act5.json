@@ -72,6 +72,8 @@
     {"id":"a5.lid.snap","t":428.292,"frame":10279,"kind":"foley","what":"soft lid snap (rhymes with the 00:48 snap), lands as \"counted\" ends"},
     {"id":"a5.cut.G1","t":428.625,"frame":10287,"kind":"cut","what":"the 00:18 wardrobe master (box shut, no guard): he looks at the box, two steps, opens it, leans in"},
     {"id":"a5.tuesday.look","t":430.5,"frame":10332,"kind":"sync","what":"Sam looks at the box; a breath in; he decides"},
+    {"id":"a5.decide.breath","t":432,"frame":10368,"kind":"sync","what":"he decides: a small breath out, the shoulders settle (a soft exhale if anything)"},
+    {"id":"a5.decide.nod","t":433,"frame":10392,"kind":"sync","what":"he decides: a small nod to himself (no sound needed)"},
     {"id":"a5.tuesday.steps","t":434,"frame":10416,"kind":"foley","what":"sock step 1 of 2 (the near foot)"},
     {"id":"a5.tuesday.step2","t":434.333,"frame":10424,"kind":"foley","what":"sock step 2 of 2 (the far foot)"},
     {"id":"a5.lid.hand","t":434.667,"frame":10432,"kind":"foley","what":"his hand on the shut lid (a soft touch on cardboard)"},
