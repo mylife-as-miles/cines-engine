@@ -218,7 +218,10 @@ function drawCase(g, k, base, t, o) {
 }
 function sourceCard(g, t) {
   if (t < B.source || t >= B.sourceOut) return;
-  BDR.sourceCard(g, 72, 268, { authors: 'Rifkin & Berger', year: 2021, journal: 'Journal of the Association for Consumer Research', t: t - B.source });
+  // at .97 from x 66 so the whole plate (893 px wide at 1) sits inside the text-safe box (x 60-950): 66-932
+  g.save(); g.translate(66, 268); g.scale(0.97, 0.97);
+  BDR.sourceCard(g, 0, 0, { authors: 'Rifkin & Berger', year: 2021, journal: 'Journal of the Association for Consumer Research', t: t - B.source });
+  g.restore();
 }
 
 // ------------------------------------------------------------------ shot A: the wardrobe

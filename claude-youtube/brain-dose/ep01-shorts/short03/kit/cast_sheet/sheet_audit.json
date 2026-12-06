@@ -1,0 +1,25 @@
+{
+ "note": "shoe yellow #F8CC00 on the cast sheets: exact count and pixels within 40 per channel (both must be 0)",
+ "sheets": {
+  "short03_cast_1_conversation.png": {
+   "pixels": 7192800,
+   "exactF8CC00": 0,
+   "within40": 0
+  },
+  "short03_cast_2_gag.png": {
+   "pixels": 7171200,
+   "exactF8CC00": 0,
+   "within40": 0
+  },
+  "short03_cast_3_examiner.png": {
+   "pixels": 5832000,
+   "exactF8CC00": 0,
+   "within40": 0
+  },
+  "short03_cast_4_office.png": {
+   "pixels": 7992000,
+   "exactF8CC00": 0,
+   "within40": 0
+  }
+ }
+}
