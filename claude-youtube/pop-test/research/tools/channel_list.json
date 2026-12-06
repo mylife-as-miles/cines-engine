@@ -1,0 +1,32 @@
+{
+  "_about": "Channels in the Brain Dose outlier database. 'url' is what yt-dlp fetches (a handle, or a channel ID where the handle was uncertain); the resolved @handle is recorded by verify_channels.py. 'set' is 'plan' for the BRAIN_DOSE_OS.md set, 'lane' for channels added because they sit close to Brain Dose's lane. 'deep' weights deep-note selection: 'lane' = psychology, philosophy and essay channels; 'adjacent' = science and animation; 'packaging' = MrBeast and Mark Rober.",
+  "channels": [
+    {"name": "Psych2Go", "url": "https://www.youtube.com/@Psych2go", "category": "Psychology", "set": "plan", "deep": "lane"},
+    {"name": "The School of Life", "url": "https://www.youtube.com/@theschooloflifetv", "category": "Psychology", "set": "plan", "deep": "lane"},
+    {"name": "Pursuit of Wonder", "url": "https://www.youtube.com/@PursuitofWonder", "category": "Philosophy", "set": "plan", "deep": "lane"},
+    {"name": "Einzelgänger", "url": "https://www.youtube.com/channel/UCybBViio_TH_uiFFDJuz5tg", "category": "Philosophy", "set": "plan", "deep": "lane"},
+    {"name": "Veritasium", "url": "https://www.youtube.com/@veritasium", "category": "Science", "set": "plan", "deep": "adjacent"},
+    {"name": "Vsauce", "url": "https://www.youtube.com/@Vsauce", "category": "Science", "set": "plan", "deep": "adjacent"},
+    {"name": "Kurzgesagt", "url": "https://www.youtube.com/@kurzgesagt", "category": "Animation", "set": "plan", "deep": "adjacent"},
+    {"name": "Aperture", "url": "https://www.youtube.com/@ApertureThinking", "category": "Video essays", "set": "plan", "deep": "lane"},
+    {"name": "Horses", "url": "https://www.youtube.com/channel/UCrx2zrPjhGRi9TwszZiLwEg", "category": "Video essays", "set": "plan", "deep": "lane"},
+    {"name": "exurb1a", "url": "https://www.youtube.com/@exurb1a", "category": "Experimental", "set": "plan", "deep": "lane"},
+    {"name": "LEMMiNO", "url": "https://www.youtube.com/@LEMMiNO", "category": "Experimental", "set": "plan", "deep": "adjacent"},
+    {"name": "MrBeast", "url": "https://www.youtube.com/@MrBeast", "category": "Packaging", "set": "plan", "deep": "packaging"},
+    {"name": "Mark Rober", "url": "https://www.youtube.com/@MarkRober", "category": "Packaging", "set": "plan", "deep": "packaging"},
+    {"name": "Sprouts", "url": "https://www.youtube.com/channel/UC-RKpEc4eE9PwJaupN91xYQ", "category": "Psychology (animated)", "set": "lane", "deep": "lane",
+     "why": "Flat 2D animated explainers of psychology and learning, the nearest format to Brain Dose's drawn, narrated episodes."},
+    {"name": "Academy of Ideas", "url": "https://www.youtube.com/@academyofideas", "category": "Psychology and philosophy", "set": "lane", "deep": "lane",
+     "why": "Narrated essays on depth psychology (Jung, Nietzsche, anxiety, the self) that show how far inner-life topics can travel with minimal visuals."},
+    {"name": "Big Think", "url": "https://www.youtube.com/@bigthink", "category": "Ideas (expert-led)", "set": "lane", "deep": "lane",
+     "why": "Expert-led psychology and behaviour pieces packaged for broad audiences; a good test of which brain topics have a high ceiling."},
+    {"name": "TED-Ed", "url": "https://www.youtube.com/@TEDEd", "category": "Animation (lessons)", "set": "lane", "deep": "lane",
+     "why": "Animated, narrated lessons with a large psychology strand; credibility-first like Brain Dose. Deep notes use only its psychology titles."},
+    {"name": "What I've Learned", "url": "https://www.youtube.com/@WhatIveLearned", "category": "Evidence essays", "set": "lane", "deep": "lane",
+     "why": "Evidence-led essays that challenge common beliefs about the body and mind, citing studies on screen, close to Brain Dose's sourcing rule."},
+    {"name": "Like Stories of Old", "url": "https://www.youtube.com/@LikeStoriesofOld", "category": "Video essays", "set": "lane", "deep": "lane",
+     "why": "Film essays about meaning, loneliness and identity, the emotional-paradox territory of Brain Dose's launch lane."},
+    {"name": "Brainy Dose", "url": "https://www.youtube.com/@BrainyDose", "category": "Psychology (listicles)", "set": "lane", "deep": "lane",
+     "why": "A psychology and self-improvement channel whose name is one letter from Brain Dose: a direct lane competitor and a naming-collision risk to weigh."}
+  ]
+}
