@@ -46,7 +46,7 @@
     g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
     if (text) {
       g.fillStyle = o.textColour || S.soft; g.font = INTER(o.size || 15, 700); if ('letterSpacing' in g) g.letterSpacing = '1px';
-      g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(String(text).toUpperCase(), o.tx == null ? x0 : o.tx, y - 6);
+      g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(String(text).toUpperCase(), o.tx == null ? x0 : o.tx, o.below ? y + 18 : y - 6);
       if ('letterSpacing' in g) g.letterSpacing = '0px';
     }
     g.restore();
@@ -173,9 +173,10 @@
     g.save(); g.translate(x, y); g.rotate((ang || 0) * Math.PI / 180);
     rr(g, -w / 2, -h / 2, w, h, 3); g.fillStyle = o.fill || C.white; g.fill(); inkStroke(g, o.lw || 2);
     g.strokeStyle = o.ink || S.ink; g.lineWidth = Math.max(1.5, w * 0.03);
-    if (icon === 'rings') { const r = h * 0.16; [-r * 0.6, r * 0.6].forEach(d => { g.beginPath(); g.arc(d, -h * 0.05, r, 0, TAU); g.stroke(); }); }
+    const iy = (o.iconY == null ? -0.05 : o.iconY) * h;
+    if (icon === 'rings') { const r = h * 0.16; [-r * 0.6, r * 0.6].forEach(d => { g.beginPath(); g.arc(d, iy, r, 0, TAU); g.stroke(); }); }
     if (icon === 'box') { const b = h * 0.3; g.strokeRect(-b / 2, -h * 0.18, b, b * 0.8); g.beginPath(); g.moveTo(-b / 2, -h * 0.18); g.lineTo(0, -h * 0.32); g.lineTo(b / 2, -h * 0.18); g.stroke(); }
-    if (icon) { g.globalAlpha = 0.5; g.lineWidth = Math.max(1, w * 0.02); [0.26, 0.36].forEach(t => { g.beginPath(); g.moveTo(-w * 0.28, h * t); g.lineTo(w * 0.28, h * t); g.stroke(); }); }
+    if (icon && !o.noLines) { g.globalAlpha = 0.5; g.lineWidth = Math.max(1, w * 0.02); [0.26, 0.36].forEach(t => { g.beginPath(); g.moveTo(-w * 0.28, h * t); g.lineTo(w * 0.28, h * t); g.stroke(); }); }
     g.restore();
   }
   function plate(g, x, y, s) { g.save(); g.beginPath(); g.ellipse(x, y, 60 * s, 13 * s, 0, 0, TAU); g.fillStyle = C.white; g.fill(); inkStroke(g, 2.5); g.beginPath(); g.ellipse(x, y - 1, 38 * s, 7 * s, 0, 0, TAU); g.lineWidth = 1.5; g.stroke(); g.restore(); }

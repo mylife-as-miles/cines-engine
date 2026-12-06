@@ -781,8 +781,9 @@
       over: { stand: { turn: .25, root: [.03, -.955], lean: 2, arch: -.06, ptilt: 5, tilt: -3, shrug: .15, head: { tilt: 5, dx: .04 },
         lB: { f: [-.22, 0], a: -4 }, lF: { f: [.18, 0], a: 8 }, aF: { h: [.06, .62], s: 'pocket', b: 1, r: 0 }, aB: { h: [-.10, .93], s: 'relax', b: -1, r: 4 } } }
     },
-    // the museum guard: tiny (half Sam's height at the same scale), big head, pigeon chest, chin up, deadpan. Tall kepi (hatTilt), forest
-    // blazer with ochre buttons and cuff braid, bow tie, white gloves, slate trousers with an ochre stripe, polished shoes.
+    // the museum guard: tiny (half Sam's height at the same scale), big head, pigeon chest, chin up, deadpan. Tall kepi
+    // (hatTilt), terracotta blazer and kepi (velvet red: it reads on the forest museum field, where forest would vanish) with
+    // ochre buttons and cuff braid, bow tie, white gloves, ink-navy trousers with an ochre stripe, polished shoes.
     guard: {
       id: 'guard', name: 'The guard', role: 'Brain Dose Ep01', ep: 1, seed: 97, expr: 'deadpan',
       head: 70, neck: 5, neckW: 26, torso: 92, leg: 92, arm: 100, ankle: 12, hipW: 16, shW: 32, hand: 42, shoe: 52,
@@ -790,9 +791,9 @@
       legW: { thigh: 24, knee: 18, calf: 19, ankle: 12 }, armW: { up: 19, el: 15, fo: 16, wr: 13 },
       skin: '#e3a882', headK: [1.06, .98], face: { nose: 'beak', ear: 1, brow: 2, tache: 'pencil' },
       hair: { type: 'trim', color: '#cfc6b6' },
-      hat: { type: 'kepi', color: '#23432f', band: INK, braid: '#d8a84e', tilt: 0 },
-      top: { type: 'blazer', color: '#23432f', shirt: '#f6eedc', buttons: '#d8a84e', cuff: '#d8a84e', sleeve: 1, ease: 10, sleeveEase: 6 },
-      bottom: { type: 'wide', color: '#3a4656', w: [38, 32, 30], cuff: 0, stripe: '#d8a84e', lines: '#232c38' },
+      hat: { type: 'kepi', color: '#c4553d', band: INK, braid: '#d8a84e', tilt: 0 },
+      top: { type: 'blazer', color: '#c4553d', shirt: '#f6eedc', buttons: '#d8a84e', cuff: '#d8a84e', sleeve: 1, ease: 10, sleeveEase: 6 },
+      bottom: { type: 'wide', color: '#2a2f3a', w: [38, 32, 30], cuff: 0, stripe: '#d8a84e', lines: '#15181f' },
       gloves: '#f6eedc',
       shoes: { type: 'lace', color: INK, sole: INK, shade: '#3a3440', lace: '#4a4450', polish: 1 },
       acc: {},
@@ -1440,7 +1441,10 @@
   function mkTint(t) {
     const cache = {};
     return {
-      fill: c => { const k = hex6(c); if (!k) return c; return cache[k] || (cache[k] = mixHex(k, t.fill, t.k)); },
+      // dark colours (hair, beard) drift toward a dark lavender instead of lightening, so the tint never reads as grey hair
+      fill: c => { const k = hex6(c); if (!k) return c; if (cache[k]) return cache[k];
+        const n = parseInt(k.slice(1), 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+        return (cache[k] = mixHex(k, lum < 0.3 ? (t.dark || t.face || t.fill) : t.fill, t.k)); },
       line: part => (part === 'face' || part === 'mouth') ? (t.face || t.line) : t.line
     };
   }
@@ -1627,7 +1631,7 @@
       return L(.77, .44);
     }
     if (kind === 'plate') {
-      const c = add(wr, [d[0] * .45 * H, -.16 * H]);
+      const c = d[1] < -.6 ? add(wr, [d[0] * H, d[1] * H - .12 * H]) : add(wr, [d[0] * .45 * H, -.16 * H]);   // hands up: balanced on the fingertips
       P.shape([ell(c[0], c[1], .95 * H, .2 * H, 0)], PROP_WHITE, 1); P.line(ell(c[0], c[1] - .02 * H, .62 * H, .12 * H, 0), .7);
       return c;
     }

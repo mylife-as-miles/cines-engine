@@ -1,6 +1,6 @@
 {
  "meta": {
-  "about": "Brain Dose: 100 ideas and the six-question cut (2026-12-06). Ideas only: no scripts, no animation. Multipliers come from research/outliers.json by video_id. 95 real ideas; H06-H10 are reserved until the channel has data.",
+  "about": "Brain Dose: 100 ideas and the six-question cut, the pipeline for episodes 2 onward (2026-12-06). Ideas only: no scripts, no animation. Multipliers are looked up from research/outliers.json by video_id. 95 ideas are in the contest; H06 is Episode 01 (locked, not in the contest); H07-H10 are reserved until the channel has data.",
   "questions": [
    "Can Core, Casual and New viewers all enjoy it?",
    "Is the premise clear in one second?",
@@ -15,20 +15,71 @@
    "original": 20,
    "brain_dose_history": 10
   },
-  "q4_policy": "Yes if (a) a ranked outlier >= 3x shares the topic or core question; or (b) it shares a packaging pattern whose outlier rate is >= 28% (patterns 1, 2, 4, 9, 10, 11) and the idea is a clear case of it; or (c) exceptional novelty. Young, unranked sources and counter-signals do not count.",
-  "q1_policy": "No for heavy or sensitive subjects Casual and New viewers avoid, condition explainers, and Psych-101 classics where we add no new finding for Core.",
-  "score": "weighted = 2*demand + 2*ceiling + clarity + novelty + science + cost(S2/M1/L0) - 1 if a Brainy Dose overlap",
-  "final_rule": "Top scores, with at most two per launch sub-topic and two experiment slots (80/20)."
+  "q4_policy": "Yes if (a) a ranked outlier >= 3x shares the topic or core question; or (b) the idea is a clear case of a packaging pattern whose outlier rate is >= 28% (FINDINGS patterns 1, 2, 4, 9, 10, 11); or (c) exceptional novelty. Young, unranked sources and counter-signals do not count.",
+  "q1_policy": "No for heavy or sensitive subjects that Casual and New viewers avoid, condition explainers, and Psych-101 classics where we add no new finding for Core.",
+  "signature_fit": "The Episode 01 handoff's three devices: museum-style frame (0/1), participatory \"what would you do?\" choice (0-2; 2 = the viewer can take the study's own choice, task or arms), visual counterpoint (0/1).",
+  "score": "weighted = 2*demand + 2*ceiling + clarity + novelty + science + cost (S2/M1/L0) + signature_fit (0-4), minus 1 for a Brainy Dose title overlap, minus 1 for adjacency to Episode 01. Ties go to the stronger viewer-choice moment, then the lower cost.",
+  "final_rule": "Walk the ranking: two experiment slots, eight launch slots, at most two per launch sub-topic (80/20).",
+  "evidence_standard": "Episode 01's: a primary paper per claim, exact sample sizes, hypothetical and real results kept apart, no invented effect sizes. Checked for the final 10 on public pages only, never signed in.",
+  "stats": {
+   "ideas_total": 100,
+   "in_contest": 95,
+   "locked": 1,
+   "reserved": 4,
+   "survived_all_six": 35,
+   "no_answers_per_question": {
+    "q1": 12,
+    "q2": 4,
+    "q3": 13,
+    "q4": 28,
+    "q5": 3,
+    "q6": 9
+   },
+   "first_failure_per_question": {
+    "q1": 12,
+    "q2": 4,
+    "q3": 12,
+    "q4": 24,
+    "q5": 2,
+    "q6": 6
+   },
+   "failed_only_this_question": {
+    "q1": 9,
+    "q2": 2,
+    "q3": 9,
+    "q4": 23,
+    "q5": 2,
+    "q6": 6
+   },
+   "survivors_by_bucket": {
+    "neighbouring_niche": 13,
+    "psychology_outlier": 14,
+    "original": 6,
+    "brain_dose_history": 2
+   },
+   "final_by_bucket": {
+    "neighbouring_niche": 5,
+    "psychology_outlier": 5
+   },
+   "final_by_lane": {
+    "experiment: body": 1,
+    "launch: emotional paradox": 2,
+    "launch: identity": 2,
+    "experiment: technology": 1,
+    "launch: overthinking": 2,
+    "launch: memory": 2
+   }
+  }
  },
  "ideas": [
   {
    "id": "P01",
    "bucket": "psychology_outlier",
    "lane": "launch: emotional paradox",
-   "working_title": "Why You Feel Nothing When You Should Feel Something",
-   "thumbnail": "One figure drained to white outline at a birthday table where everyone else is in full colour, cake candles lit; line: \"NOT SAD. JUST... OFF.\"",
-   "premise_1s": "Some days a feeling should arrive and nothing comes.",
-   "open_question": "Why does feeling go quiet exactly when life gets loud, and what brings it back?",
+   "working_title": "Why Naming a Feeling Makes It Quieter",
+   "thumbnail": "A figure holding a small term card up to a huge, loud colour field looming over them, the field already half its size where the card touches it; line: \"YOU'D BET THE OPPOSITE.\"",
+   "premise_1s": "Putting a feeling into words turns it down.",
+   "open_question": "Why does naming a feeling calm it, and why do we keep expecting the opposite?",
    "evidence": [
     {
      "video_id": "2KAri3P0YE4",
@@ -48,7 +99,7 @@
     }
    ],
    "patterns": [
-    4,
+    3,
     7,
     13
    ],
@@ -56,20 +107,20 @@
     "level": "very broad"
    },
    "metaphor": {
-    "picture": "Colour drains with each unnamed feeling and returns, part by part, as each one is named on a term card",
-    "source": "METAPHORS.md emotional exhaustion (built) + POPW.label",
+    "picture": "A feeling drawn as a loud colour field around one person that drops a step in saturation and size each time a term card lands (words label, they don't repeat)",
+    "source": "METAPHORS.md colour rules (built) + POPW.label",
     "kit_cost": "built"
    },
    "science": {
     "rating": "mixed",
     "sources_to_check": [
-     "Torre & Lieberman (2018) Emotion Review: affect labelling as implicit regulation",
-     "Lieberman et al. (2007) Psychological Science: labelling and amygdala response",
-     "Kashdan, Barrett & McKnight (2015) Current Directions: emotional granularity"
+     "Lieberman et al. (2007) Psychological Science: affect labelling and the amygdala (fMRI, n = 30)",
+     "Lieberman, Inagaki, Tabibnia & Crockett (2011) Emotion: four studies of self-reported distress and predictions (44, 46, 25 and 22 undergraduates)",
+     "Torre & Lieberman (2018) Emotion Review: affect labelling as implicit emotion regulation"
     ],
-    "replication_and_doubts": "Affect labelling effects are real but modest and mostly lab-based; a 2024 position paper calls the findings inconsistent. Numbness has many causes; never imply a diagnosis."
+    "replication_and_doubts": "Lab evidence uses pictures and faces, not real-life feelings. Labelling also dampened pleasure from positive pictures (2011, Study 4), so it turns feelings down rather than fixing them. The fMRI study has 30 people. An earlier draft of this idea promised that naming feelings brings colour back to a numb person; the research says the opposite, so that payoff was dropped."
    },
-   "avoid_check": "Name the experience, not a disorder. A care line for persistent numbness. No \"this video found you\".",
+   "avoid_check": "A finding about everyone, not a disorder; no \"if you feel numb, this is why\".",
    "cost": "S",
    "brainy_dose_overlap": {
     "level": "adjacent",
@@ -84,35 +135,45 @@
     "q1": {
      "question": "Can Core, Casual and New viewers all enjoy it?",
      "answer": "yes",
-     "why": "A flat day is universal; Core gets granularity research, New gets recognition."
+     "why": "Everyone has had a feeling with no name; Core gets the prediction twist."
     },
     "q2": {
      "question": "Is the premise clear in one second?",
      "answer": "yes",
-     "why": "One grey person in a bright room reads instantly."
+     "why": "A small card shrinking a huge feeling reads instantly."
     },
     "q3": {
      "question": "Is there a compelling unanswered question?",
      "answer": "yes",
-     "why": "Why the quiet, and what turns it back up, is open and personal."
+     "why": "Why words calm feelings, and why we predict the reverse, is open."
     },
     "q4": {
      "question": "Is there evidence of demand, or exceptional novelty?",
      "answer": "yes",
-     "why": "12.04x for the same felt absence, 4.18x for its cousin."
+     "why": "12.04x for not knowing what you feel, 4.18x for its cousin."
     },
     "q5": {
      "question": "Can it carry a powerful title and thumbnail?",
      "answer": "yes",
-     "why": "The absence image is our strongest frame; the line adds tone, not the title."
+     "why": "Strong image; the line adds the prediction twist."
     },
     "q6": {
      "question": "Can we deliver a scientifically credible, visually strong payoff?",
      "answer": "yes",
-     "why": "Labelling research gives a hedged, visual payoff: colour returning as words land."
+     "why": "Two primary papers with exact samples, and a predict-then-reveal moment the viewer can take part in."
     },
     "survives": true,
     "failed": []
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: one feeling as a loud colour field that quiets when a term card lands. Choice: predict whether naming a feeling will make it better or worse, then the real result (Lieberman et al. 2011: people predicted worse). Counterpoint: the character dreads saying it; saying it shrinks it."
+   },
+   "ep01_overlap": {
+    "level": "none"
    },
    "score": {
     "demand": 3,
@@ -121,11 +182,59 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 19
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 23
    },
-   "rank": 5,
-   "final_10": true
+   "rank": 3,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "Why Naming a Feeling Makes It Quieter",
+     "Putting a Feeling Into Words Turns It Down",
+     "Say What You Feel, and It Shrinks",
+     "Why Words Calm Feelings (Even When You Expect the Opposite)"
+    ],
+    "logline": "Choosing a word for a feeling turns it down, in brain scans and in what people report, yet people keep predicting the opposite even after they have felt it work.",
+    "hook_10s": "Look at this face. Angry, or afraid? You just did something that, in a brain scanner, went with a quieter amygdala. Asked in advance, people said doing it would make them feel worse.",
+    "viewer_moment": "Predict, then reveal: \"Will naming what you feel make it better or worse?\" The viewer's guess is imagined; the predictors' answers and the experiencers' ratings are real data from separate groups.",
+    "claims": [
+     {
+      "claim": "Choosing an emotion word for a face reduced amygdala response compared with other ways of processing it, and raised activity in right ventrolateral prefrontal cortex.",
+      "source": "Lieberman, Eisenberger, Crockett, Tom, Pfeifer & Way (2007) Psychological Science 18(5):421-428",
+      "sample": "30 right-handed adults (18 women), aged 18-36; fMRI",
+      "kind": "real result (lab experiment)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17576282/"
+     },
+     {
+      "claim": "Labelling lowered self-reported distress compared with watching; people predicted it would raise distress, even right after experiencing the opposite; labelling also lowered pleasure from positive pictures.",
+      "source": "Lieberman, Inagaki, Tabibnia & Crockett (2011) Emotion 11(3):468-480",
+      "sample": "four studies: 44, 46, 25 and 22 UCLA undergraduates; in Study 2, a separate group of 15 predicted without doing the task and 23 predicted after doing it",
+      "kind": "real result (lab experiment) + real predictions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3444304/"
+     },
+     {
+      "claim": "Affect labelling works as an implicit form of emotion regulation.",
+      "source": "Torre & Lieberman (2018) Emotion Review 10(2):116-124",
+      "sample": "review",
+      "kind": "review",
+      "url": ""
+     }
+    ],
+    "doubts": [
+     "Lab stimuli (pictures and faces), not real-life feelings.",
+     "Labelling dampens good feelings too, so it is a volume knob, not a fix.",
+     "Whether the predictor groups are counted inside the 44 and 46 (Studies 1 and 2) was not confirmed.",
+     "The authors of the main papers are the same group; fMRI sample of 30."
+    ],
+    "audience": {
+     "core": "The prediction error is the twist: people are wrong about their own volume knob.",
+     "casual": "Everyone has had a feeling with no name.",
+     "new": "The face test in the first ten seconds is a game anyone can play."
+    },
+    "why_won": "A 12.04x demand signal and a predict-then-reveal moment built from real prediction data, the same structure as Episode 01's voucher study. Reframed during the check: the earlier \"naming brings colour back to a numb person\" payoff contradicted the research."
+   }
   },
   {
    "id": "P02",
@@ -206,6 +315,16 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2,
+    "note": "Hypothetical only; counterpoint from the outline double coaching."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -300,6 +419,16 @@
      1,
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2,
+    "note": "The old room over the new; no choice moment."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -387,6 +516,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Frame: one bedroom across a night. Choice is hypothetical (rate a worry now, then at 3 a.m.); no study task to share. Counterpoint: tiny person, huge shadow."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -394,11 +533,14 @@
     "novelty": 2,
     "science": 1,
     "cost": 1,
-    "overlap": 0,
-    "weighted": 18
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 21
    },
-   "rank": 13,
-   "final_10": true
+   "rank": 16,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and overthinking already has two higher-ranked ideas."
   },
   {
    "id": "P05",
@@ -478,6 +620,16 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 3,
+    "note": "One bench; choose a seat next to a stranger, then the cross-country distances."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -566,6 +718,15 @@
     "failed": [
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -655,6 +816,15 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -735,6 +905,15 @@
      3,
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -824,6 +1003,15 @@
      1,
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -876,12 +1064,11 @@
    "science": {
     "rating": "contested",
     "sources_to_check": [
-     "Kruger & Dunning (1999) JPSP",
-     "Nuhfer et al. (2016) Numeracy: random-number simulations",
-     "Gignac & Zajenkowski (2020) Intelligence: DK as statistical artefact",
-     "Jansen, Rafferty & Griffiths (2021) Nature Human Behaviour"
+     "Kruger & Dunning (1999) JPSP 77(6):1121-1134: four studies of 65, 45, 84 and 140 Cornell undergraduates",
+     "Gignac & Zajenkowski (2020) Intelligence 80:101449: 929 community participants, Raven's matrices",
+     "Dunkel, Nedelec & van der Linden (2023) Intelligence 96:101717: 13,977 people (Add Health)"
     ],
-    "replication_and_doubts": "Whether the effect is mostly regression to the mean plus a better-than-average bias is debated; Dunning has replied. Say both."
+    "replication_and_doubts": "Kruger & Dunning: bottom-quartile scorers averaged the 12th percentile but placed themselves at the 62nd. Gignac & Zajenkowski found an essentially linear link (no DK beyond artefact); Dunkel et al. found a significant but minimal effect in a representative sample. The popular confidence \"hill\" is not among the paper's four figures. A random-numbers demo must be labelled SIMULATION."
    },
    "avoid_check": "No \"stupid people\" framing; it is about everyone's self-estimates.",
    "cost": "S",
@@ -928,6 +1115,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: one line of people holding self-rating signs. Choice: rate your own percentile before the reveal; any random-number demo is labelled SIMULATION. Counterpoint: the famous hill drawn over data with no hill."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -935,11 +1132,58 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 19
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 23
    },
-   "rank": 6,
-   "final_10": false
+   "rank": 4,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "The Dunning-Kruger Graph Everyone Shares Isn't in the Paper",
+     "Is the Dunning-Kruger Effect Real?",
+     "Do Beginners Really Think They're Experts?",
+     "The Most Shared Graph in Psychology Isn't From the Study"
+    ],
+    "logline": "The famous confidence curve isn't in the 1999 paper; the real finding is that the least skilled rated themselves above average, and researchers still argue how much of that is statistics.",
+    "hook_10s": "You've seen this graph. Confidence shoots up a little hill, crashes, then climbs slowly. It's shared as the Dunning-Kruger effect. It isn't in Dunning and Kruger's paper.",
+    "viewer_moment": "Rate yourself: what percentile are you at spotting grammar mistakes? Then the real quartile chart, then a random-numbers demo labelled SIMULATION, never as data.",
+    "claims": [
+     {
+      "claim": "Bottom-quartile scorers on humour, grammar and logic tests averaged the 12th percentile but placed themselves at the 62nd; training improved their self-assessment.",
+      "source": "Kruger & Dunning (1999) JPSP 77(6):1121-1134",
+      "sample": "four studies of 65, 45, 84 and 140 Cornell undergraduates",
+      "kind": "real result (lab studies)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10626367/"
+     },
+     {
+      "claim": "In a community sample, self-assessed and measured intelligence were linked in an essentially linear way: no Dunning-Kruger effect beyond statistical artefact.",
+      "source": "Gignac & Zajenkowski (2020) Intelligence 80:101449",
+      "sample": "929 community participants (Raven's Advanced Progressive Matrices)",
+      "kind": "real result (correlational)",
+      "url": "https://doi.org/10.1016/j.intell.2020.101449"
+     },
+     {
+      "claim": "In a representative sample with better methods, a statistically significant effect appeared, but its size was minimal.",
+      "source": "Dunkel, Nedelec & van der Linden (2023) Intelligence 96:101717",
+      "sample": "13,977 people (Add Health)",
+      "kind": "real result (correlational)",
+      "url": "https://ideas.repec.org/a/eee/intell/v96y2023ics0160289622000988.html"
+     }
+    ],
+    "doubts": [
+     "Contested: the episode must present both sides, and end on the open question.",
+     "The \"hill\" claim rests on the paper's four figures (perceived vs actual by quartile); show them.",
+     "Undergraduate samples in 1999; intelligence, not skill, in the 2020 and 2023 replications."
+    ],
+    "audience": {
+     "core": "Regression to the mean and the replication fight are fresh for people who know the meme.",
+     "casual": "Everyone has met the overconfident beginner.",
+     "new": "Rating yourself first makes it personal without contempt."
+    },
+    "why_won": "Three outliers on three channels (7.52x, 5.10x, 3.91x), a self-rating moment, a reversal of a famous image, and exact samples on both sides of the debate. Its science is \"contested\", which the brief turns into the story."
+   }
   },
   {
    "id": "P11",
@@ -1025,6 +1269,17 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2,
+    "note": "The sliding desk; hypothetical choice (which task first?)."
+   },
+   "ep01_overlap": {
+    "level": "adjacent",
+    "why": "Episode 01 already names \"procrastination of enjoyable experiences\"; this is the unpleasant-task side of the same word."
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -1032,11 +1287,14 @@
     "novelty": 1,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": -1,
+    "signature_fit": 2,
+    "weighted": 18
    },
-   "rank": 21,
-   "final_10": false
+   "rank": 29,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and emotional paradox already has two higher-ranked ideas."
   },
   {
    "id": "P12",
@@ -1125,6 +1383,16 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 3,
+    "note": "Two stalls; pick a jar."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1212,6 +1480,16 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Read the same reading and rate how well it fits you (the Forer task)."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1298,6 +1576,16 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Rate how much a stranger liked you."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1383,6 +1671,15 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 0,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1427,11 +1724,10 @@
    "science": {
     "rating": "mixed",
     "sources_to_check": [
-     "Gross & John (2003) JPSP: suppression vs reappraisal",
-     "Butler et al. (2003) Emotion: social consequences of expressive suppression",
-     "Richards & Gross (2000) JPSP: suppression and memory"
+     "Butler, Egloff, Wilhelm, Smith, Erickson & Gross (2003) Emotion 3(1):48-67: two studies of unacquainted pairs of women discussing an upsetting film",
+     "Gross & John (2003) JPSP: suppression vs reappraisal (correlational)"
     ],
-    "replication_and_doubts": "Butler et al. used pairs of unacquainted women discussing an upsetting film; the health claims around \"bottling up\" are mostly correlational and we leave them out."
+    "replication_and_doubts": "Study 1: suppression disrupted communication and raised the partner's blood-pressure response; Study 2: raised blood pressure in both and reduced rapport. Exact sample sizes are NOT confirmed: the full text is not on a public page (the Basel repository copy is staff-only). Women only, strangers, one lab. Health claims about \"bottling up\" are correlational and left out; the memory claim (Richards & Gross 2000) is unverified and left out."
    },
    "avoid_check": "Quoted lived sentence, not a diagnosis; no \"the body remembers\" claim.",
    "cost": "S",
@@ -1478,6 +1774,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: one dinner table. Choice: your friend is upset by the same film; do you hide what you feel, let it show, or look at it differently? Those are the study's three arms, so the reveal maps onto real data. Counterpoint: a smile while swallowing the bubble, the partner's pulse line rising."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -1485,11 +1791,44 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 20
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 24
    },
-   "rank": 3,
-   "final_10": true
+   "rank": 2,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "\"I'm Fine\": What Hiding a Feeling Costs Both of You",
+     "When You Hide a Feeling, the Other Person Feels It",
+     "Why Keeping a Straight Face Stresses the Person Opposite",
+     "The Hidden Cost of Saying \"I'm Fine\""
+    ],
+    "logline": "Hiding what you feel looks polite, but in two lab studies the people talking with a \"suppressor\" had bigger blood-pressure responses, so who is \"I'm fine\" really protecting?",
+    "hook_10s": "You've had a terrible week. Someone across the table asks how you are. You say: I'm fine. In a lab study, the person who seemed to pay for that \"fine\" wasn't only the one who said it.",
+    "viewer_moment": "Your friend is upset by the same film: do you hide what you feel, let it show, or think about it differently? Those are the study's three arms (participants were assigned, not choosing), so the reveal maps onto real data.",
+    "claims": [
+     {
+      "claim": "Suppression disrupted communication and magnified blood-pressure responses in the suppressor's partner (Study 1); it raised blood pressure in both and reduced rapport (Study 2).",
+      "source": "Butler, Egloff, Wilhelm, Smith, Erickson & Gross (2003) Emotion 3(1):48-67",
+      "sample": "NOT CONFIRMED: two studies of unacquainted pairs of women; the full text is not on a public page",
+      "kind": "real result (lab experiment)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12899316/"
+     }
+    ],
+    "doubts": [
+     "Sample sizes not confirmed: this brief does not yet meet the Episode 01 standard. Someone with library access must read the Method sections before greenlight.",
+     "Strangers, women only, one lab; the stimulus was an upsetting film.",
+     "Leave out health claims about \"bottling up\" (correlational) and the memory claim (unverified)."
+    ],
+    "audience": {
+     "core": "The partner's physiology is the twist most people haven't heard.",
+     "casual": "Everyone has said \"I'm fine\".",
+     "new": "A quoted sentence plus a swallowed speech bubble."
+    },
+    "why_won": "9.50x and 7.22x demand, an experiment whose three arms become the viewer's choice, and a built-to-cheap metaphor. Its open risk is the unconfirmed sample size."
+   }
   },
   {
    "id": "P17",
@@ -1569,6 +1908,15 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1662,6 +2010,16 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 2,
+    "note": "Judge a face in a flash."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1747,6 +2105,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1826,6 +2193,15 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1907,6 +2283,15 @@
     "failed": [
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -1995,6 +2380,15 @@
      2,
      5
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 0,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -2075,6 +2469,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2,
+    "note": "Classroom garden; hypothetical choice."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 2,
@@ -2082,11 +2486,14 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 16
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 2,
+    "weighted": 18
    },
-   "rank": 28,
-   "final_10": false
+   "rank": 30,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and identity already has two higher-ranked ideas."
   },
   {
    "id": "P24",
@@ -2130,10 +2537,11 @@
    "science": {
     "rating": "solid",
     "sources_to_check": [
-     "Plomin & Daniels (1987) Behavioral and Brain Sciences: why are children in the same family so different",
-     "Turkheimer & Waldron (2000) Psychological Bulletin: measured non-shared environment explains little"
+     "Tellegen, Lykken, Bouchard, Wilcox, Segal & Rich (1988) JPSP 54(6):1031-1039: 217 identical and 114 fraternal pairs reared together, 44 and 27 reared apart",
+     "Plomin & Daniels (1987) Behavioral and Brain Sciences 10:1-16: review",
+     "Turkheimer & Waldron (2000) Psychological Bulletin 126(1):78-108: quantitative review"
     ],
-    "replication_and_doubts": "The \"non-shared environment\" is real as a variance component but specific causes are hard to find (the \"gloomy prospect\"). Avoid any parent-blaming."
+    "replication_and_doubts": "Tellegen et al.: the shared family environment was minor, negligible for all but 2 of 14 personality scales. Turkheimer & Waldron: once genes are controlled, siblings often look no more alike than strangers, yet measured differences in treatment explain little of it (the \"gloomy prospect\"). Twin and adoption designs carry their own assumptions. Avoid any parent-blaming."
    },
    "avoid_check": "No typology to place yourself in, no parent blaming.",
    "cost": "M",
@@ -2174,6 +2582,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Frame: one house split into two colour fields. Choice: guess how alike siblings are once genes are accounted for, then the result (a guess, not a study task). Counterpoint: same doorway, opposite children."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -2181,11 +2599,51 @@
     "novelty": 2,
     "science": 2,
     "cost": 1,
-    "overlap": 0,
-    "weighted": 19
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 22
    },
-   "rank": 7,
-   "final_10": true
+   "rank": 10,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "Same Parents, Same House, Completely Different People",
+     "Why Siblings Raised Together Turn Out So Different",
+     "Growing Up in the Same House Doesn't Make You Alike",
+     "Your Sibling Grew Up in a Different Family"
+    ],
+    "logline": "Twin and adoption studies found that sharing a home makes siblings surprisingly little alike in personality, and decades later nobody has found most of what does make them different.",
+    "hook_10s": "Same parents. Same house. Same rules. Same dinners. You'd expect that to make two children alike. Once you account for genes, siblings often look no more alike than two strangers.",
+    "viewer_moment": "Guess how much a shared home makes siblings alike, then the twin-study result. A guess, not a study task.",
+    "claims": [
+     {
+      "claim": "Shared family environment was a minor influence on personality, negligible for all but 2 of 14 scales.",
+      "source": "Tellegen, Lykken, Bouchard, Wilcox, Segal & Rich (1988) JPSP 54(6):1031-1039",
+      "sample": "217 identical and 114 fraternal twin pairs reared together; 44 identical and 27 fraternal pairs reared apart",
+      "kind": "real result (twin study)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3397862/"
+     },
+     {
+      "claim": "With genetic similarity controlled, siblings often appear no more alike than random people; measured differences in their environments explain little of it.",
+      "source": "Turkheimer & Waldron (2000) Psychological Bulletin 126(1):78-108",
+      "sample": "quantitative review (number of studies not checked)",
+      "kind": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10668351/"
+     }
+    ],
+    "doubts": [
+     "Twin and adoption designs carry assumptions (equal environments, range of homes).",
+     "The honest ending is \"we don't know most of the causes\"; resist inventing them.",
+     "No parent-blaming."
+    ],
+    "audience": {
+     "core": "Non-shared environment and the \"gloomy prospect\" are rarely explained well.",
+     "casual": "Anyone with a sibling, and every parent.",
+     "new": "Two children in one doorway, opposite poses."
+    },
+    "why_won": "17.26x and 5.76x demand, solid primary data with exact samples, and a split-house frame. Its viewer moment is only a guess."
+   }
   },
   {
    "id": "P25",
@@ -2272,6 +2730,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2,
+    "note": "Two sofas and two dials. Choice is a hypothetical \"no reply for three hours\" scene; the self-report dials would turn into a quiz that reads as diagnosis."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -2279,11 +2747,14 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 19
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 2,
+    "weighted": 21
    },
-   "rank": 8,
-   "final_10": true
+   "rank": 15,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and identity already has two higher-ranked ideas."
   },
   {
    "id": "P26",
@@ -2380,6 +2851,15 @@
     "failed": [
      5
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -2460,6 +2940,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "The mouse city; hypothetical choice; a mouse in a suit as counterpoint."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -2467,11 +2957,14 @@
     "novelty": 1,
     "science": 2,
     "cost": 1,
-    "overlap": 0,
-    "weighted": 18
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 21
    },
-   "rank": 14,
-   "final_10": false
+   "rank": 17,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "P28",
@@ -2557,6 +3050,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -2645,6 +3147,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Family photo wall; recall your earliest memory (overlaps P30)."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -2652,17 +3164,20 @@
     "novelty": 1,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 16
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 19
    },
-   "rank": 29,
-   "final_10": false
+   "rank": 26,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and memory already has two higher-ranked ideas."
   },
   {
    "id": "P30",
    "bucket": "psychology_outlier",
    "lane": "launch: memory",
-   "working_title": "Your First Memory Probably Never Happened",
+   "working_title": "Your First Memory Might Never Have Happened",
    "thumbnail": "Three framed childhood snapshots on a wall, two in normal colour and one where the toddler is drawn as outline only, pasted in; line: \"ONE OF THESE YOU BUILT LATER.\"",
    "premise_1s": "Many people's earliest memory comes from an age when memories don't form.",
    "open_question": "If your first memory is from age one, where did it come from?",
@@ -2708,11 +3223,10 @@
    "science": {
     "rating": "solid",
     "sources_to_check": [
-     "Akhtar, Justice, Morrison & Conway (2018) Psychological Science: fictional first memories",
-     "Bauer (2015) Psychological Review",
-     "Scoboria et al. (2017) Memory: mega-analysis of memory implantation"
+     "Akhtar, Justice, Morrison & Conway (2018) Psychological Science 29(10):1612-1619: 6,641 respondents",
+     "Bauer (2015) Psychological Review: infantile amnesia"
     ],
-    "replication_and_doubts": "Akhtar et al. is a large web survey: about 40% dated a first memory to age 2 or younger, which the authors argue is improbable. Memories were not verified; the journal abstract and repository give different sample sizes (6,313 vs 6,641)."
+    "replication_and_doubts": "A survey, not an experiment: 2,487 first memories (nearly 40%) were dated to age 2 or younger and 893 to age 1 or younger; mean age 3.2. Ages are self-reported and no memory was checked; \"fictional\" is the authors' inference from the age. Not every early memory is false, so the title says \"might\"."
    },
    "avoid_check": "A finding about everyone; no \"your parents lied\" framing.",
    "cost": "S",
@@ -2753,6 +3267,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: a wall of framed childhood snapshots, revisited like a gallery. Choice: recall your first memory and how old you were, the survey's own question, then the result. Counterpoint: the toddler drawn in outline, pasted in."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -2760,11 +3284,44 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 18
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 22
    },
-   "rank": 15,
-   "final_10": true
+   "rank": 8,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "Your First Memory Might Never Have Happened",
+     "How Old Were You in Your First Memory?",
+     "The First Memory You Built Later",
+     "Why 4 in 10 First Memories Come From Too Early"
+    ],
+    "logline": "In a survey of 6,641 people, nearly 4 in 10 dated their first memory to age two or younger, an age researchers argue is too early, so where do those memories come from?",
+    "hook_10s": "Think of your earliest memory. How old were you? Hold that number. In a survey of more than six thousand people, nearly four in ten said two or younger.",
+    "viewer_moment": "Recall your first memory and your age in it: the survey's own question. The viewer's answer is theirs; the 6,641 answers are the data.",
+    "claims": [
+     {
+      "claim": "2,487 first memories (nearly 40%) were dated to age 2 or younger and 893 to age 1 or younger; mean age at encoding 3.2 years. The authors argue the very early ones are probably fictional.",
+      "source": "Akhtar, Justice, Morrison & Conway (2018) Psychological Science 29(10):1612-1619",
+      "sample": "6,641 respondents (survey)",
+      "kind": "survey (self-report)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30016599/"
+     }
+    ],
+    "doubts": [
+     "Ages are self-reported; no memory was checked.",
+     "\"Fictional\" is the authors' inference from the age, not a test of each memory.",
+     "Not every early memory is false; the title says \"might\"."
+    ],
+    "audience": {
+     "core": "Infantile amnesia meets reconstruction from photos and family stories.",
+     "casual": "Everyone has a first memory.",
+     "new": "The question in the hook involves them in one second."
+    },
+    "why_won": "11.38x and 9.19x demand for babies' minds, a gallery frame that is our absence device, and a viewer moment that is the study's own question."
+   }
   },
   {
    "id": "P31",
@@ -2859,6 +3416,15 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -2947,6 +3513,15 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -3035,6 +3610,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "The puzzle-box lab; watch the demonstration and choose how you would open the box; the chimp skips the step."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -3042,11 +3627,14 @@
     "novelty": 2,
     "science": 2,
     "cost": 1,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 21
    },
-   "rank": 22,
-   "final_10": false
+   "rank": 13,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "P34",
@@ -3134,6 +3722,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "One table, one marshmallow; would you wait, and would you wait if the adult broke a promise earlier? The adult half in outline."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -3141,11 +3739,14 @@
     "novelty": 1,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 21
    },
-   "rank": 23,
-   "final_10": false
+   "rank": 12,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and identity already has two higher-ranked ideas."
   },
   {
    "id": "P35",
@@ -3230,6 +3831,16 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 2,
+    "note": "Rate faces."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -3325,6 +3936,16 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 3,
+    "note": "Push or pull."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -3419,6 +4040,15 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -3512,6 +4142,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "The dinner table nodding at one dish; how much do you like it, and how much do the others? (the paired questions of the norm studies). Polite nods, grimacing bubbles."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -3519,11 +4159,14 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": -1,
-    "weighted": 16
+    "brainy_dose_overlap": -1,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 20
    },
-   "rank": 30,
-   "final_10": false
+   "rank": 21,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "P39",
@@ -3610,6 +4253,15 @@
     "failed": [
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -3706,6 +4358,16 @@
     "failed": [
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Hold a silence live."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -3802,6 +4464,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Bedroom; trying to stay awake is a hypothetical choice."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 2,
@@ -3809,11 +4481,14 @@
     "novelty": 1,
     "science": 1,
     "cost": 1,
-    "overlap": 0,
-    "weighted": 15
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 18
    },
    "rank": 31,
-   "final_10": false
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and overthinking already has two higher-ranked ideas."
   },
   {
    "id": "N02",
@@ -3890,11 +4565,11 @@
    "science": {
     "rating": "mixed",
     "sources_to_check": [
-     "Wegner, Schneider, Carter & White (1987) JPSP: the white bear",
-     "Abramowitz, Tolin & Street (2001) Clinical Psychology Review: meta-analysis",
-     "Wang, Hagger & Chatzisarantis (2020) Perspectives on Psychological Science: ironic effects meta-analysis"
+     "Wegner, Schneider, Carter & White (1987) JPSP 53(1):5-13: Experiment 1, 34 Trinity University undergraduates (14 men, 20 women)",
+     "Abramowitz, Tolin & Street (2001) Clinical Psychology Review 21(5):683-703: meta-analysis",
+     "Wang, Hagger & Chatzisarantis (2020) Perspectives on Psychological Science: meta-analysis of 31 studies"
     ],
-    "replication_and_doubts": "Meta-analyses find a small-to-moderate rebound after suppression, not reliable in every study, and largely no effect during suppression."
+    "replication_and_doubts": "Experiment 1: even while told not to, students signalled the bear more than once a minute, and thought of it more in a later period than students who had not suppressed first. Meta-analyses: a small-to-moderate rebound after suppression; the effect during suppression appears mainly under extra mental load. Experiment 2's distractor (a red car) sample size is not confirmed (scan unreadable)."
    },
    "avoid_check": "Takes the effort-backfires pattern; uses evidence, not a sage.",
    "cost": "S",
@@ -3945,6 +4620,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: the white bear as a returning character. Choice: try not to think of a white bear for a few seconds, the study's own instruction (a demo, not data). Counterpoint: the bear shoved out of frame comes back larger."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -3952,11 +4637,57 @@
     "novelty": 1,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 18
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 22
    },
-   "rank": 10,
-   "final_10": true
+   "rank": 6,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "Why Trying Not to Think About Something Makes It Louder",
+     "Try Not to Think of a White Bear",
+     "Pushing a Thought Away Brings It Back",
+     "The White Bear Experiment"
+    ],
+    "logline": "Telling yourself not to think of something brings it back later, a small but repeatable effect, so what is the mind doing when it keeps checking that you aren't thinking it?",
+    "hook_10s": "For the next five seconds, don't think about a white bear. ... In 1987, students were given that instruction and a bell to ring whenever the bear came back. It came back more than once a minute.",
+    "viewer_moment": "The study's own instruction, done live: try not to think of a white bear. A demo, not data; the numbers come from the 1987 students.",
+    "claims": [
+     {
+      "claim": "Students told not to think of a white bear still signalled it more than once a minute, and thought of it more in a later period than students who hadn't suppressed first.",
+      "source": "Wegner, Schneider, Carter & White (1987) JPSP 53(1):5-13, Experiment 1",
+      "sample": "34 Trinity University undergraduates (14 men, 20 women)",
+      "kind": "real result (lab experiment)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3612492/"
+     },
+     {
+      "claim": "Across controlled studies, a small-to-moderate rebound after suppression.",
+      "source": "Abramowitz, Tolin & Street (2001) Clinical Psychology Review 21(5):683-703",
+      "sample": "meta-analysis (number of studies not checked)",
+      "kind": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11434226/"
+     },
+     {
+      "claim": "Rebound appears regardless of mental load; the boost during suppression appears mainly under extra load.",
+      "source": "Wang, Hagger & Chatzisarantis (2020) Perspectives on Psychological Science 15(3):778-793",
+      "sample": "meta-analysis of 31 studies",
+      "kind": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32286932/"
+     }
+    ],
+    "doubts": [
+     "The effect is small; never promise it explains intrusive thoughts or OCD.",
+     "The \"what works instead\" section (a planned distractor) rests on Experiment 2, whose sample size was unreadable in the scan."
+    ],
+    "audience": {
+     "core": "The meta-analyses refine the famous story (rebound yes, immediate boost mostly under load).",
+     "casual": "Everyone has failed to stop thinking about something at night.",
+     "new": "The live test is the hook."
+    },
+    "why_won": "The most repeated outlier pattern in the database (effort that backfires, 11.74x down to 3.04x), a live participatory test, and a returning character as the frame."
+   }
   },
   {
    "id": "N03",
@@ -4060,6 +4791,15 @@
     "failed": [
      2
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4167,6 +4907,15 @@
     "failed": [
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4252,6 +5001,16 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 3,
+    "note": "Guess how many strangers would say yes."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4339,6 +5098,15 @@
     "failed": [
      2
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4424,6 +5192,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4516,6 +5293,15 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4602,6 +5388,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Blackout street; hypothetical."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -4609,11 +5405,14 @@
     "novelty": 2,
     "science": 2,
     "cost": 0,
-    "overlap": 0,
-    "weighted": 16
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 19
    },
-   "rank": 24,
-   "final_10": false
+   "rank": 27,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "N10",
@@ -4693,6 +5492,15 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 0,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4773,6 +5581,15 @@
      2,
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 0,
+    "total": 0
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -4868,6 +5685,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Night filing office; an overnight memory test can't be shared in one sitting."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -4875,11 +5702,14 @@
     "novelty": 2,
     "science": 2,
     "cost": 1,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 20
    },
-   "rank": 17,
-   "final_10": false
+   "rank": 24,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and memory already has two higher-ranked ideas."
   },
   {
    "id": "N13",
@@ -4975,6 +5805,15 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -5027,11 +5866,11 @@
    "science": {
     "rating": "solid",
     "sources_to_check": [
-     "Parker, Cahill & McGaugh (2006) Neurocase: a case of unusual autobiographical remembering",
-     "LePort et al. (2012) Neurobiology of Learning and Memory: HSAM",
-     "Patihis et al. (2013) PNAS: false memories in HSAM individuals"
+     "Patihis, Frenda, LePort, Petersen, Nichols, Stark, McGaugh & Loftus (2013) PNAS 110(52):20947-20952: 20 HSAM participants, 38 age- and sex-matched controls",
+     "Parker, Cahill & McGaugh (2006) Neurocase: the first case",
+     "LePort et al. (2012) Neurobiology of Learning and Memory: HSAM"
     ],
-    "replication_and_doubts": "Patihis et al.: 20 HSAM participants and 38 controls; equally susceptible on word lists, and the abstract reports more false memory on the misinformation slideshow (sources describe the gap differently)."
+    "replication_and_doubts": "Both groups falsely recognised unpresented lure words on associative lists; on the misinformation slideshow HSAM participants showed higher overall false memory (the press release says \"equally\"); both were equally likely to report non-existent crash footage. Small groups (20 vs 38)."
    },
    "avoid_check": "Fine.",
    "cost": "S",
@@ -5072,6 +5911,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: a room papered with calendar pages, the archive of one life. Choice: hear a short word list, then say whether a word was on it, the kind of test the HSAM group took (a demo, not data). Counterpoint: total confidence, a finger on a date drawn in outline."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -5079,11 +5928,44 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 18
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 22
    },
-   "rank": 11,
-   "final_10": true
+   "rank": 7,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "The People Who Remember Every Day of Their Lives",
+     "Even Near-Perfect Memory Gets Things Wrong",
+     "They Remember Every Day. They Still Get Fooled.",
+     "What Is Memory For, If It Can't Be Trusted?"
+    ],
+    "logline": "A few people recall almost every day of their lives, yet in standard tests they were not protected from false memories, so if even near-perfect memory rebuilds the past, what is memory for?",
+    "hook_10s": "Name any date from the last twenty years. A handful of people can tell you the weekday and what they did. Researchers asked: could they be fooled? Listen: bed, rest, tired, dream...",
+    "viewer_moment": "A short associative word list, then \"was this word on it?\", the same kind of test the HSAM group took. A demo, not data.",
+    "claims": [
+     {
+      "claim": "HSAM participants and controls both falsely recognised unpresented lure words; on a misinformation slideshow HSAM participants showed higher overall false memory; both equally reported non-existent crash footage.",
+      "source": "Patihis, Frenda, LePort, Petersen, Nichols, Stark, McGaugh & Loftus (2013) PNAS 110(52):20947-20952",
+      "sample": "20 HSAM participants, 38 age- and sex-matched controls",
+      "kind": "real result (lab tests)",
+      "url": "https://doi.org/10.1073/pnas.1314373110"
+     }
+    ],
+    "doubts": [
+     "Small groups (20 vs 38).",
+     "The abstract says HSAM showed higher overall misinformation errors; the press release says \"equally\". Quote the paper.",
+     "Keep HSAM a wonder, not a diagnosis."
+    ],
+    "audience": {
+     "core": "Reconstructive memory, shown with the strongest possible test case.",
+     "casual": "Wonder at a rare ability.",
+     "new": "The word test in the hook is a game."
+    },
+    "why_won": "The \"man who\" pattern (12.08x, 6.11x) and the 6.71x odd-one-out thumbnail, an archive-like frame, and a live word test."
+   }
   },
   {
    "id": "N15",
@@ -5164,6 +6046,16 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Which photo is fake."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -5256,6 +6148,15 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -5343,6 +6244,16 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Spot the swap."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -5433,6 +6344,16 @@
     "failed": [
      3
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 3,
+    "note": "Pick a cup."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -5511,6 +6432,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 2,
+    "note": "Try it now."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 1,
     "ceiling": 3,
@@ -5518,11 +6449,14 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 16
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 2,
+    "weighted": 18
    },
-   "rank": 25,
-   "final_10": false
+   "rank": 28,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "N20",
@@ -5602,6 +6536,15 @@
     "failed": [
      5
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 0,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -5703,6 +6646,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Party threads; hypothetical."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -5710,18 +6663,21 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": -1,
-    "weighted": 18
+    "brainy_dose_overlap": -1,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 21
    },
-   "rank": 12,
-   "final_10": false
+   "rank": 14,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and emotional paradox already has two higher-ranked ideas."
   },
   {
    "id": "N22",
    "bucket": "neighbouring_niche",
    "lane": "experiment: technology",
    "working_title": "Is Your Attention Span Really Shrinking?",
-   "thumbnail": "A goldfish in a bowl watching a human scroll, the goldfish looking unimpressed; line: \"THE 8 SECONDS WAS MADE UP.\"",
+   "thumbnail": "A goldfish in a bowl watching a human scroll, the goldfish looking unimpressed; line: \"THE 8 SECONDS HAS NO SOURCE.\"",
    "premise_1s": "The famous goldfish statistic has no real source, but attention on screens has changed.",
    "open_question": "What is actually happening to our attention?",
    "evidence": [
@@ -5750,11 +6706,12 @@
    "science": {
     "rating": "solid",
     "sources_to_check": [
-     "BBC (2017) tracing the goldfish statistic",
-     "Microsoft Canada (2015) Consumer Insights report",
-     "Mark (2023) Attention Span"
+     "Maybin (2017) BBC: tracing the goldfish statistic to Microsoft Canada (2015, a survey of 2,000 people plus EEG of 112) and from there to Statistic Brain, which gave no source",
+     "Gonzalez & Mark (2004) CHI: 14 information workers observed for about 26 hours each",
+     "Mark, Iqbal, Czerwinski, Johns & Sano (2016) CHI: 40 information workers logged for two work weeks",
+     "Mark (2023) Attention Span (book): 47-second average across her 2016-2020 studies"
     ],
-    "replication_and_doubts": "The 8-second figure traces to an unsourced website; Mark's screen-switching data (about 2.5 minutes in 2004 to about 47 seconds in 2016-2020) measure switching, not capacity."
+    "replication_and_doubts": "2004: about three minutes on a task and somewhat more than two minutes on any tool or document before switching. 2016: median online screen focus 40 seconds. Different people, offices and measures, so the trend is suggestive, and both measure switching, not the capacity to pay attention. The 47-second average is Mark's summary across studies; cite the underlying papers on screen. No evidence goldfish have short attention spans."
    },
    "avoid_check": "Myth-busting without contempt.",
    "cost": "S",
@@ -5795,6 +6752,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Frame: the goldfish bowl as the deadpan witness. Choice: guess how long people stay on one screen before switching, then the logged figure (a guess, not a study task). Counterpoint: the fish watches the human."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -5802,11 +6769,58 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 20
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 23
    },
-   "rank": 1,
-   "final_10": true
+   "rank": 5,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "Is Your Attention Span Really Shrinking?",
+     "The 8-Second Attention Span Has No Source",
+     "Nobody Measured the Goldfish",
+     "What's Actually Happening to Your Attention"
+    ],
+    "logline": "The famous goldfish statistic has no traceable source, yet one researcher's logs of real office screens show far shorter stretches on one screen than in 2004, so what is actually changing: the mind, or the screen?",
+    "hook_10s": "You've heard that people now have a shorter attention span than a goldfish. Eight seconds. Major newspapers printed it. When a journalist traced it, the trail ended at a website that never answered where it came from.",
+    "viewer_moment": "Guess how long people stay on one screen before switching, then the logged figures (a guess, not a study task).",
+    "claims": [
+     {
+      "claim": "The 8-second figure appears in a 2015 Microsoft Canada report, cited to Statistic Brain, which gave no source; the goldfish comparison is unsupported.",
+      "source": "Maybin (2017) BBC News, \"Busting the attention span myth\", 10 March 2017",
+      "sample": "Microsoft Canada surveyed 2,000 Canadians and recorded brain activity in 112 people; the 8-second figure came from neither",
+      "kind": "journalism (source trace)",
+      "url": "https://www.bbc.co.uk/news/health-38896790"
+     },
+     {
+      "claim": "Information workers averaged about three minutes on a task, and somewhat more than two minutes on any tool or document, before switching.",
+      "source": "Gonzalez & Mark (2004) CHI",
+      "sample": "14 information workers in one company, about 26 hours of observation each",
+      "kind": "real result (field observation)",
+      "url": "https://www.ics.uci.edu/~gmark/CHI2004.pdf"
+     },
+     {
+      "claim": "Median online screen focus was 40 seconds.",
+      "source": "Mark, Iqbal, Czerwinski, Johns & Sano (2016) CHI",
+      "sample": "40 information workers, logged for two work weeks",
+      "kind": "real result (field logging)",
+      "url": "https://www.microsoft.com/en-us/research/?p=238240"
+     }
+    ],
+    "doubts": [
+     "2004 and 2016 used different people, offices and methods: the \"decline\" is suggestive, not a measured trend.",
+     "Both measure switching between screens, not the ability to pay attention.",
+     "Mark's 47-second figure is her summary across 2016-2020 studies (book and UC interview); cite the underlying papers on screen, not the summary."
+    ],
+    "audience": {
+     "core": "Capacity vs switching is a real distinction the myth hides.",
+     "casual": "Everyone feels distracted.",
+     "new": "A goldfish watching a human scroll is a one-second picture."
+    },
+    "why_won": "Direct demand (11.64x), a myth-bust with a traceable paper trail, and the cheapest strong image. Its viewer moment is only a guess, which is why it ranks below the ideas with a real choice."
+   }
   },
   {
    "id": "N23",
@@ -5884,6 +6898,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 3
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -5920,11 +6943,11 @@
    "science": {
     "rating": "mixed",
     "sources_to_check": [
-     "Wilson et al. (2014) Science: just think",
-     "Buttrick et al. (2019) Emotion: cross-cultural replication",
-     "Westgate & Wilson (2018) Psychological Review: boredom"
+     "Wilson, Reinhard, Westgate, Gilbert, Ellerbeck, Hahn, Brown & Shaked (2014) Science 345(6192):75-77: 11 studies; shock study (Study 10): 18 men and 24 women",
+     "Buttrick et al. (2019) JPSP 117(5):e71-e83: 2,557 participants, 12 sites, 11 countries",
+     "Fox, Thompson, Andrews-Hanna & Christoff (2014) Frontiers in Psychology: commentary"
     ],
-    "replication_and_doubts": "The shock-choosing result varied across samples; the \"thinking is hard\" finding replicated better."
+    "replication_and_doubts": "Study 10 counted only people who had said they would pay to avoid the shock: 12 of 18 men and 6 of 24 women gave themselves at least one during 15 minutes (one man who pressed 190 times was set aside). That is one study; the 2019 replication tested enjoyment of thinking vs doing (doing won in every country), not shocks. Fox et al. argue most people still preferred thinking."
    },
    "avoid_check": "Fine.",
    "cost": "S",
@@ -5965,6 +6988,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: one bare room, one button. Choice: fifteen minutes alone, or the button? The study's own choice, then what real participants did. Counterpoint: stillness while a finger hovers."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -5972,11 +7005,58 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 21
    },
-   "rank": 18,
-   "final_10": false
+   "rank": 11,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "Why People Chose Electric Shocks Over Their Own Thoughts",
+     "Fifteen Minutes Alone, or the Button?",
+     "Why Is It So Hard to Just Sit and Think?",
+     "The Experiment Where Thinking Lost to a Shock"
+    ],
+    "logline": "Many people who had said they would pay to avoid a mild shock gave themselves one rather than sit 15 minutes with their thoughts, so why is our own mind such hard company?",
+    "hook_10s": "Here's the offer. Fifteen minutes alone in a plain room. No phone. Just your thoughts. Or press a button and give yourself a mild electric shock. These people had said they'd pay to avoid it.",
+    "viewer_moment": "The study's own choice: fifteen minutes alone, or the button? Then what the real participants did, split by sex, as reported.",
+    "claims": [
+     {
+      "claim": "Across 11 studies people typically did not enjoy 6-15 minutes alone with their thoughts; in the shock study, 12 of 18 men and 6 of 24 women who had said they would pay to avoid the shock gave themselves at least one.",
+      "source": "Wilson, Reinhard, Westgate, Gilbert, Ellerbeck, Hahn, Brown & Shaked (2014) Science 345(6192):75-77",
+      "sample": "Study 10: 18 men and 24 women (one man who pressed 190 times set aside)",
+      "kind": "real result (lab experiment)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4330241/"
+     },
+     {
+      "claim": "Participants assigned to do something enjoyed it more than those assigned to think for pleasure, in every country.",
+      "source": "Buttrick et al. (2019) JPSP 117(5):e71-e83",
+      "sample": "2,557 participants, 12 sites, 11 countries",
+      "kind": "real result (replication)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30035566/"
+     },
+     {
+      "claim": "Read the other way, most participants did not shock themselves, so most preferred just thinking.",
+      "source": "Fox, Thompson, Andrews-Hanna & Christoff (2014) Frontiers in Psychology",
+      "sample": "commentary on the 2014 data",
+      "kind": "commentary",
+      "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2014.01427"
+     }
+    ],
+    "doubts": [
+     "The shock result is one study of 42 people; the replication tested enjoyment, not shocks.",
+     "Say \"many\", not \"most\": 18 of 42 pressed.",
+     "Give Fox et al.'s reading too."
+    ],
+    "audience": {
+     "core": "Replication and the critique give a balanced investigation.",
+     "casual": "The urge to reach for the phone.",
+     "new": "A red button and a choice."
+    },
+    "why_won": "The strange-experiment pattern (37% outlier rate) and 3.35x for boredom, the purest \"what would you do?\" in the list, and a one-room frame. It took the second overthinking slot over P04 (3 a.m. worries) on the tie-break: P04's study (18 people) offers no shared choice."
+   }
   },
   {
    "id": "N25",
@@ -6072,6 +7152,17 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Handshake with your future self; how much will you change, and how much did you change? (the survey's two questions)."
+   },
+   "ep01_overlap": {
+    "level": "adjacent",
+    "why": "Episode 01's \"Future Sam\" is already a misjudged future self (resource slack); this is a different finding about the same character."
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -6079,11 +7170,14 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": -1,
+    "signature_fit": 4,
+    "weighted": 20
    },
-   "rank": 19,
-   "final_10": false
+   "rank": 18,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and identity already has two higher-ranked ideas."
   },
   {
    "id": "N26",
@@ -6163,6 +7257,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Pharmacy counter; would you take it?"
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -6170,18 +7274,21 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 19
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 22
    },
-   "rank": 4,
-   "final_10": false
+   "rank": 9,
+   "final_10": false,
+   "not_final_because": "Both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "N27",
    "bucket": "neighbouring_niche",
    "lane": "experiment: body",
    "working_title": "Why Swearing Makes Pain Hurt Less",
-   "thumbnail": "A figure with one hand in a bucket of ice water, a speech bubble full of scribbled black symbols, grinning; line: \"SCIENCE SAYS GO AHEAD.\"",
+   "thumbnail": "A figure with one hand in a bucket of ice water, a speech bubble full of scribbled black symbols, grinning; line: \"MADE-UP SWEAR WORDS DIDN'T WORK.\"",
    "premise_1s": "People who swore kept their hand in ice water longer.",
    "open_question": "Why would a bad word help with pain?",
    "evidence": [
@@ -6210,11 +7317,11 @@
    "science": {
     "rating": "solid",
     "sources_to_check": [
-     "Stephens, Atkins & Kingston (2009) NeuroReport",
-     "Stephens & Umland (2011) J. Pain",
-     "Stephens & Robertson (2020) Frontiers in Psychology: invented swear words"
+     "Stephens, Atkins & Kingston (2009) NeuroReport 20(12):1056-1060: 67 undergraduates (38 men, 29 women), within-subjects",
+     "Stephens & Robertson (2020) Frontiers in Psychology 11:723: 92 participants, four words",
+     "Stephens & Umland (2011) J. Pain: daily swearing frequency (sample size not checked)"
     ],
-    "replication_and_doubts": "Replicated by the same group; the 2020 study found about a third more tolerance than with a neutral word, no effect for invented words, and no clear mechanism. Effect smaller for people who swear a lot."
+    "replication_and_doubts": "2009: swearing lengthened time in ice water and lowered rated pain against a neutral word, except in men prone to catastrophising. 2020: \"fuck\" gave a 32% higher pain threshold and 33% higher tolerance than a neutral word; the invented words \"fouch\" and \"twizpipe\" did nothing; no mechanism found. 2011: smaller benefit for frequent swearers. All from one lab group."
    },
    "avoid_check": "Funny, true, not crude on screen (scribble bubble).",
    "cost": "S",
@@ -6255,6 +7362,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "Frame: one ice-water bucket, re-staged for each word. Choice: pick the word you would repeat (a swear word, a neutral word, or an invented one like \"fouch\" or \"twizpipe\"), the conditions of the 2020 study; the pick is imagined, the results are real. Counterpoint: dry narration over a scribble bubble."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 3,
     "ceiling": 3,
@@ -6262,11 +7379,58 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 20
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 24
    },
-   "rank": 2,
-   "final_10": true
+   "rank": 1,
+   "final_10": true,
+   "final": {
+    "title_options": [
+     "Why Swearing Makes Pain Hurt Less",
+     "Swearing Works as a Painkiller. Made-Up Swear Words Don't.",
+     "Why a Bad Word Helps With Pain",
+     "The Ice-Water Experiment That Made Swearing Respectable"
+    ],
+    "logline": "People held a hand in ice water longer while repeating a swear word than a neutral one, and invented swear words did nothing, so what is a real swear word doing to pain?",
+    "hook_10s": "Two words. One you'd say if you hit your thumb with a hammer. One you'd use to describe a table. People held a hand in ice water, repeating one of them. One word kept them there longer.",
+    "viewer_moment": "Pick the word you would repeat: a swear word, a neutral word, or an invented one (\"fouch\", \"twizpipe\"). These were the 2020 study's four conditions. Label the pick IMAGINED; the results are real.",
+    "claims": [
+     {
+      "claim": "Repeating a swear word, rather than a neutral word, lengthened time in ice water, raised heart rate and lowered rated pain; not in men prone to catastrophising.",
+      "source": "Stephens, Atkins & Kingston (2009) NeuroReport 20(12):1056-1060",
+      "sample": "67 undergraduates (38 men, 29 women), within-subjects; 5-minute limit",
+      "kind": "real result (lab experiment)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19590391/"
+     },
+     {
+      "claim": "\"Fuck\" gave a 32% higher pain threshold and 33% higher pain tolerance than a neutral word; \"fouch\" and \"twizpipe\" were rated more emotional and funnier but changed neither; no mediating mechanism was found.",
+      "source": "Stephens & Robertson (2020) Frontiers in Psychology 11:723",
+      "sample": "92 participants, repeated measures, four words",
+      "kind": "real result (lab experiment)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7204505/"
+     },
+     {
+      "claim": "People who swear more in daily life got less benefit.",
+      "source": "Stephens & Umland (2011) J. Pain",
+      "sample": "not checked: confirm before scripting",
+      "kind": "real result (lab experiment)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22078790/"
+     }
+    ],
+    "doubts": [
+     "All three studies come from one lab group.",
+     "The mechanism is unknown (the 2020 study ruled out distraction, not much else).",
+     "The 2009 benefit was absent in men prone to catastrophising; never present it as universal."
+    ],
+    "audience": {
+     "core": "The mechanism hunt (emotion, distraction, habituation) and the invented-word control are new to most psychology fans.",
+     "casual": "Everyone has sworn at a stubbed toe; it is funny and true.",
+     "new": "The title is the premise, and an ice bucket with a scribbled speech bubble reads in a second."
+    },
+    "why_won": "Direct demand (7.01x), replicated experiments with exact samples, the cheapest metaphor in the list, and the cleanest \"what would you do?\" moment, because the viewer can pick one of the study's own four words."
+   }
   },
   {
    "id": "N28",
@@ -6345,6 +7509,15 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -6352,11 +7525,14 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 20
    },
-   "rank": 20,
-   "final_10": false
+   "rank": 23,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and emotional paradox already has two higher-ranked ideas."
   },
   {
    "id": "N29",
@@ -6435,6 +7611,16 @@
     "failed": [
      1
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Estimate the speed: hit or smashed."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -6514,6 +7700,15 @@
     "failed": [
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -6592,6 +7787,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -6661,6 +7865,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -6731,6 +7944,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -6807,6 +8029,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -6879,6 +8110,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "A holiday as a film strip; 60 s of cold water, or 90 s with a slightly warmer last 30: which would you repeat? (the cold-water study's choice)."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 1,
     "ceiling": 3,
@@ -6886,11 +8127,14 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 16
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 20
    },
-   "rank": 26,
-   "final_10": false
+   "rank": 19,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and memory already has two higher-ranked ideas."
   },
   {
    "id": "O06",
@@ -6959,6 +8203,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7029,6 +8282,15 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 1,
     "ceiling": 3,
@@ -7036,11 +8298,14 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 15
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 2,
+    "weighted": 17
    },
-   "rank": 32,
-   "final_10": false
+   "rank": 33,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "O08",
@@ -7110,6 +8375,15 @@
      3,
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 1
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7180,6 +8454,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 4,
+    "note": "The mirror; pick the photo of yourself you prefer, true or flipped (Mita et al.)."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 1,
     "ceiling": 3,
@@ -7187,11 +8471,14 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 16
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 4,
+    "weighted": 20
    },
-   "rank": 27,
-   "final_10": false
+   "rank": 20,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and identity already has two higher-ranked ideas."
   },
   {
    "id": "O10",
@@ -7262,6 +8549,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7331,6 +8627,15 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 1,
     "ceiling": 3,
@@ -7338,11 +8643,14 @@
     "novelty": 1,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 15
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 2,
+    "weighted": 17
    },
-   "rank": 33,
-   "final_10": false
+   "rank": 34,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and overthinking already has two higher-ranked ideas."
   },
   {
    "id": "O12",
@@ -7417,6 +8725,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7487,6 +8804,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7560,6 +8886,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7636,6 +8971,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7713,6 +9057,15 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 1,
     "ceiling": 3,
@@ -7720,11 +9073,14 @@
     "novelty": 1,
     "science": 1,
     "cost": 1,
-    "overlap": 0,
-    "weighted": 13
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 16
    },
    "rank": 35,
-   "final_10": false
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and identity already has two higher-ranked ideas."
   },
   {
    "id": "O17",
@@ -7794,6 +9150,15 @@
      1,
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -7865,6 +9230,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 2,
+    "visual_counterpoint": 0,
+    "total": 3,
+    "note": "You yawn on cue."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 1,
     "ceiling": 3,
@@ -7872,11 +9247,14 @@
     "novelty": 1,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 14
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 17
    },
-   "rank": 34,
-   "final_10": false
+   "rank": 32,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and both experiment slots went to higher-ranked ideas."
   },
   {
    "id": "O19",
@@ -7945,6 +9323,16 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 0,
+    "viewer_choice": 2,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Guess your own screen time."
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -8016,6 +9404,15 @@
      3,
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 0,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -8088,6 +9485,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -8169,6 +9575,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 1,
+    "visual_counterpoint": 1,
+    "total": 3,
+    "note": "Kitchen with outline copies; hypothetical choice."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -8176,11 +9592,14 @@
     "novelty": 2,
     "science": 1,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 17
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 3,
+    "weighted": 20
    },
-   "rank": 16,
-   "final_10": false
+   "rank": 22,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and overthinking already has two higher-ranked ideas."
   },
   {
    "id": "H03",
@@ -8251,6 +9670,15 @@
     "failed": [
      4
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -8329,6 +9757,15 @@
      4,
      6
     ]
+   },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2
+   },
+   "ep01_overlap": {
+    "level": "none"
    }
   },
   {
@@ -8418,6 +9855,16 @@
     "survives": true,
     "failed": []
    },
+   "signature_fit": {
+    "museum_frame": 1,
+    "viewer_choice": 0,
+    "visual_counterpoint": 1,
+    "total": 2,
+    "note": "Office; no choice moment."
+   },
+   "ep01_overlap": {
+    "level": "none"
+   },
    "score": {
     "demand": 2,
     "ceiling": 3,
@@ -8425,41 +9872,52 @@
     "novelty": 2,
     "science": 2,
     "cost": 2,
-    "overlap": 0,
-    "weighted": 18
+    "brainy_dose_overlap": 0,
+    "ep01_adjacent": 0,
+    "signature_fit": 2,
+    "weighted": 20
    },
-   "rank": 9,
-   "final_10": false
+   "rank": 25,
+   "final_10": false,
+   "not_final_because": "Ranked below the ten, and emotional paradox already has two higher-ranked ideas."
   },
   {
    "id": "H06",
    "bucket": "brain_dose_history",
-   "status": "reserved until the channel's data exists",
-   "note": "No channel data yet; this slot is filled from our own analytics after launch, not padded now."
+   "status": "locked: Brain Dose Episode 01 (not in the contest)",
+   "working_title": "Why You Keep Saving the Good Stuff for Later",
+   "frame": "the Museum of Someday",
+   "script": "claude-youtube/brain-dose/ep01/script/ (Draft 02, locked 06 Dec 2026)",
+   "covers": [
+    "the specialness spiral (Rifkin & Berger 2021, JACR, six studies)",
+    "procrastination of enjoyable experiences (Shu & Gneezy 2010, J. Marketing Research; voucher field experiment, 64 students, prediction sample 80)",
+    "resource slack, \"Future Sam\" (Zauberman & Lynch 2005, JEP: General; seven experiments)"
+   ],
+   "note": "Counted as Brain Dose's own history. The 100 are the pipeline for episodes 2 onward. No slot is spent on a near-duplicate; P11 (procrastination as mood repair) and N25 (the end-of-history illusion, another misjudged future self) are adjacent and carry a -1, and should not run as episode 2."
   },
   {
    "id": "H07",
    "bucket": "brain_dose_history",
    "status": "reserved until the channel's data exists",
-   "note": "No channel data yet; this slot is filled from our own analytics after launch, not padded now."
+   "note": "No channel analytics yet. This slot is filled from Episode 01's and later episodes' own data (retention dips, comments, returning viewers), not padded now."
   },
   {
    "id": "H08",
    "bucket": "brain_dose_history",
    "status": "reserved until the channel's data exists",
-   "note": "No channel data yet; this slot is filled from our own analytics after launch, not padded now."
+   "note": "No channel analytics yet. This slot is filled from Episode 01's and later episodes' own data (retention dips, comments, returning viewers), not padded now."
   },
   {
    "id": "H09",
    "bucket": "brain_dose_history",
    "status": "reserved until the channel's data exists",
-   "note": "No channel data yet; this slot is filled from our own analytics after launch, not padded now."
+   "note": "No channel analytics yet. This slot is filled from Episode 01's and later episodes' own data (retention dips, comments, returning viewers), not padded now."
   },
   {
    "id": "H10",
    "bucket": "brain_dose_history",
    "status": "reserved until the channel's data exists",
-   "note": "No channel data yet; this slot is filled from our own analytics after launch, not padded now."
+   "note": "No channel analytics yet. This slot is filled from Episode 01's and later episodes' own data (retention dips, comments, returning viewers), not padded now."
   }
  ]
 }

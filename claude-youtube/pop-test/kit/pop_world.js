@@ -106,7 +106,9 @@
  *   field so they occlude; exhibits and props are flat fills with thin black ink. Fonts: await POPW.loadEp01Fonts()
  *   (Lato 400/400i/700/800/900 + Marcellus from brain-dose/kit/fonts/, OFL; same families as BDR.fonts()).
  *   POPW.sign(g, text, x, y, size, {font:'sans'|'plaque', weight (900), italic, colour, align, spacing, upper})
- *   POPW.EP01 = {SHOE_SPOT {x,y}, DRESSER_TOP, FLOOR, PLINTH_H, CUSHION_H, BOX_AT, MATCH_ZOOM 2.4}
+ *   POPW.EP01 = {SHOE_SPOT {x,y}, DRESSER_TOP, FLOOR, PLINTH_H, CUSHION_H, BOX_AT, MATCH_ZOOM 2.4, SAM_SCALE 0.93, SAM_SHOE 1.07}
+ *     SAM_SCALE: the POPP scale for Sam and the guard in these sets (his feet then match the prop pair at s = 1);
+ *     SAM_SHOE: prop s per unit of POPP scale (POPP Sam at scale S wears the prop at s = S * SAM_SHOE).
  *     SHOE_SPOT is where the pair's ground point sits in the museum case, the wing and the box on the dresser (s = 1):
  *     the 00:18 fold and the 06:47 match cut land the shoes on the same pixels. POPW.frameOn(px, py, zoom) ->
  *     {x, y, scale} to pass to any place (centres that point at that zoom).
@@ -125,9 +127,11 @@
  *                item, plaque}], shoes {x,y,scale}, guard {x,y,scale} (draw him at that scale: dwarfed), vp
  *   wardrobe     slate; the LOCKED master (00:18 and 07:05): wardrobe open (left), dresser with the shoe box (centre),
  *                bench (right), window, switch. box:'open' (00:18, default) | 'closed' (07:05) | 0-1 (the lid: the
- *                soft snap) | false; contents 'shoes' | 'empty'; battered:false; rope (00:30 gag, front layer).
+ *                soft snap) | false; contents 'shoes' | 'empty'; battered (07:05: the pair kicked off by the bench;
+ *                at 00:18 Sam is wearing it); rope (00:30 gag, front layer).
  *                front() draws the box's front face (hands reach in behind it) and the rope.
- *                anchors: mark (Sam stands here), seat (he laces here), box {x,y,lidFront,gripL,gripR}, shoeSpot,
+ *                anchors: mark (Sam's root for the 00:18 reach: POPP reach_shoes drawing 2, facing -1, SAM_SCALE;
+ *                his hand stops 55 px short of the box), seat (he laces here: pass POPP seat {x: seat.x - 60, y, floor}), box {x,y,lidFront,gripL,gripR}, shoeSpot,
  *                battered, rope, cards {x,y,w} (invitations pass along this line), switch, dresser, wardrobe, rail, window
  *   bedroomToday the 06:47 match cut: the wardrobe set framed on SHOE_SPOT at EP01.MATCH_ZOOM (zoom), box open
  *   POPW.foldPanels(g, drawA, drawB, u, {x, y, w, h, n:5, strips, stagger, persp, gap, edge}) the 00:18 fold:
@@ -136,11 +140,11 @@
  *   POPW.floorPlan(g, x, y, w, h, {stage 0-3, k, first, days, blockColours, ink, paper, seed}) 06:04: Look's month
  *     grid -> the museum plan (walls thicken, rooms merge, doors open, cases, the pedestal's spot of yellow)
  *   POPW.standIn(g, x, y, h, {kind:'sam'|'guard'|'worker', hatTilt, facing, colour, label}) dashed staging marker
- *     for animatics and sheets until POPP has Sam and the guard (h = height in px)
+ *     for animatics and extras (h = height in px). Sam and the guard themselves: POPP.figure at EP01.SAM_SCALE.
  *   PROPS (POPW.<name>(g, x, y, s, opts); origin = ground point unless noted):
  *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
  *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
- *        s = 1: 124 px long, the on-feet size at POPP scale 1. -> {toe, heel, ankle, collar, laces, top}
+ *        s = 1: 121 px long (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top}
  *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the far one), t}
  *        'display' is THE pose: the museum case, the box, the 06:47 match cut. -> {left, right, scuff}
  *   batteredShoes {pose:'kicked'}   shoeBox {lid 0 closed .. 1 open (hinged at the back), contents 'shoes'|'battered'|
@@ -165,7 +169,7 @@
     olive: '#9EA33B', bottle: '#22492F', sky: '#6CC3F2', black: '#1B1820', white: '#FFFFFF',
     lilac: '#B08FEA', lilacPale: '#E6D6FF', blush: '#FFC9DF', cream: '#FFF3C9', coral: '#FF7C62',
     peach: '#FFB48A', mint: '#9FE3C8',
-    shoe: '#F8CC00', shoeShade: '#E0B000', worn: '#7C6F66', wornShade: '#5F544D', wornSole: '#CEC2AC',   // Ep01: the yellow shoes (Look, final), the battered pair
+    shoe: '#F8CC00', shoeShade: '#E0B000', worn: '#7D6B5D', wornShade: '#5C4E44', wornSole: '#4F443C',   // Ep01: the yellow shoes (Look, final), the battered pair (= POPP Sam's)
   };
   // Palettes (Round 3 shared map). setPalette() swaps the values inside C in place, so every draw (places,
   // props, titles, fx, defaults: all look colours up through C / col at draw time) follows the switch.
@@ -176,7 +180,7 @@
       olive: '#8A8A45', bottle: '#23432F', sky: '#5F7FA0', black: '#1B1820', white: '#F6EEDC',
       lilac: '#9C8AB0', lilacPale: '#DCD3E3', blush: '#E8C2B4', cream: '#F3E6C8', coral: '#D8775C',
       peach: '#E2A47F', mint: '#A9C9B5',
-      shoe: '#F8CC00', shoeShade: '#E0B000', worn: '#7C6F66', wornShade: '#5F544D', wornSole: '#CEC2AC',   // Ep01: the yellow shoes (Look, final), the battered pair
+      shoe: '#F8CC00', shoeShade: '#E0B000', worn: '#7D6B5D', wornShade: '#5C4E44', wornSole: '#4F443C',   // Ep01: the yellow shoes (Look, final), the battered pair (= POPP Sam's)
     }),
   };
   // phone-screen glow stays cyan in both palettes (matches the Look page), so it is the brightest thing in frame
@@ -2340,7 +2344,9 @@
   // ------------------------------------------------------------------ EP01 constants
   // SHOE_SPOT: where the pair's ground point sits in every set that holds it, at s = 1 (museum cushion, the box in
   // the wardrobe master, the wing). Match cuts frame on it with frameOn(SHOE_SPOT.x, SHOE_SPOT.y, zoom).
-  const EP01 = { DRESSER_TOP: 640, FLOOR: 930, CUSHION_H: 24, MATCH_ZOOM: 2.4 };
+  // SAM_SCALE: POPP scale for Sam (and the guard) in the 1080p sets, where his feet match the prop pair at s = 1
+  // (POPP Sam at scale 1 wears ~130 px shoes; the prop is 121 px at s = 1). SAM_SHOE = prop s per unit of POPP scale.
+  const EP01 = { DRESSER_TOP: 640, FLOOR: 930, CUSHION_H: 24, MATCH_ZOOM: 2.4, SAM_SCALE: 0.93, SAM_SHOE: 1.07 };
   EP01.SHOE_SPOT = { x: 960, y: Math.round((EP01.DRESSER_TOP + BOX_IN.y) * 10) / 10 };
   EP01.PLINTH_H = EP01.FLOOR - EP01.SHOE_SPOT.y - EP01.CUSHION_H;
   EP01.BOX_AT = { x: EP01.SHOE_SPOT.x - BOX_IN.x, y: EP01.DRESSER_TOP };   // shoeBox origin on the dresser (s = 1)
@@ -2365,7 +2371,7 @@
   };
   function museumLayout(o) {
     if (o.portrait) return { PW: 1080, PH: 1920, floorY: 1480, ex: 1.32, cornice: 200, panelTop: 560, panelBot: 1440,
-      panels: [[170, 910]], vit: [{ x: 520, item: 'shoes' }], rope: { x0: 300, x1: 740, y: 1560 }, guard: { x: 800, y: 1520 }, sw: { x: 990, y: 1040 }, arch: { cx: 540, r: 370, y: 190 } };
+      panels: [[170, 910]], vit: [{ x: 520, item: 'shoes' }], rope: { x0: 300, x1: 740, y: 1560 }, guard: { x: 800, y: 1520 }, sw: { x: 62, y: 960 }, arch: { cx: 540, r: 370, y: 190 } };
     return { PW: 1920, PH: 1080, floorY: 930, ex: 1, cornice: 92, panelTop: 148, panelBot: 884,
       panels: [[24, 360], [408, 744], [792, 1128], [1176, 1512], [1560, 1896]], vit: [{ x: 576, item: 'bottle' }, { x: 960, item: 'shoes' }, { x: 1344, item: 'notebook' }],
       rope: { x0: 790, x1: 1130, y: 1002 }, guard: { x: 1262, y: 990 }, sw: { x: 1836, y: 560 } };
@@ -2542,12 +2548,14 @@
 
   // ------------------------------------------------------------------ WARDROBE (00:18 and 07:05, the locked master)
   function wardrobeLayout(o) {
-    if (o.portrait) return { PW: 1080, PH: 1920, floorY: 1480, ward: { x0: -150, x1: 300, top: 330 }, doorR: { free: 392 }, doorL: null,
-      dresser: { x0: 400, x1: 680, top: 1190 }, window: { x0: 560, x1: 940, y0: 330, y1: 760 }, sw: { x: 760, y: 1060 }, mark: { x: 830, y: 1480 },
-      bench: { x0: 740, x1: 1000, seat: 1290, stool: true }, battered: { x: 880, y: 1480 }, rope: { x0: 360, x1: 720, y: 1560 }, cards: { y: 980 }, keys: { x: 640, y: 1190 } };
+    // 9:16 re-staged (not a crop): window over the dresser on the left, the wardrobe behind Sam on the right
+    if (o.portrait) return { PW: 1080, PH: 1920, floorY: 1480, ward: { x0: 600, x1: 1120, top: 700 }, doorL: { free: 492 }, doorR: null,
+      dresser: { x0: 110, x1: 390, top: 1190 }, window: { x0: 110, x1: 430, y0: 420, y1: 770 }, sw: { x: 62, y: 960 }, mark: { x: 812, y: 1480 },
+      bench: { x0: 640, x1: 1000, seat: 1330 }, battered: { x: 520, y: 1480 }, rope: { x0: 90, x1: 410, y: 1560 }, cards: { y: 980 }, keys: { x: 352, y: 1190 } };
+    // mark = Sam's root for the 00:18 reach (POPP reach_shoes drawing 2, facing -1, EP01.SAM_SCALE): his hand stops 55 px short of the box
     return { PW: 1920, PH: 1080, floorY: 930, ward: { x0: 170, x1: 690, top: 150 }, doorL: { free: 62 }, doorR: { free: 800 },
-      dresser: { x0: 820, x1: 1100, top: EP01.DRESSER_TOP }, window: { x0: 1340, x1: 1660, y0: 170, y1: 520 }, sw: { x: 1836, y: 560 }, mark: { x: 1205, y: 930 },
-      bench: { x0: 1310, x1: 1690, seat: 780 }, battered: { x: 1520, y: 930 }, rope: { x0: 800, x1: 1120, y: 990 }, cards: { y: 500 }, keys: { x: 1062, y: EP01.DRESSER_TOP } };
+      dresser: { x0: 820, x1: 1100, top: EP01.DRESSER_TOP }, window: { x0: 1340, x1: 1660, y0: 170, y1: 520 }, sw: { x: 1836, y: 560 }, mark: { x: 1520, y: 930 },
+      bench: { x0: 1310, x1: 1690, seat: 780 }, battered: { x: 1220, y: 930 }, rope: { x0: 800, x1: 1120, y: 990 }, cards: { y: 500 }, keys: { x: 1062, y: EP01.DRESSER_TOP } };
   }
   function garment(g, P, x, y, len, kind, r) {
     // hanger + a line-art garment: shirt, jacket, sweater, trousers
@@ -2607,7 +2615,7 @@
     const boxState = o.box == null ? 'open' : o.box;
     let boxA = null;
     if (boxState) { g.save(); g.translate(boxAt.x, boxAt.y); g.lineCap = 'round'; g.lineJoin = 'round'; boxA = drawShoeBox(g, { lid: boxState === 'open' ? 1 : boxState === 'closed' ? 0 : boxState, contents: o.contents == null ? 'shoes' : o.contents, part: 'back', t: o.t }, lw); g.restore(); }
-    if (o.battered !== false) { g.save(); g.translate(L.battered.x, L.battered.y); drawPair(g, { pose: 'kicked', battered: true }, lw); g.restore(); }
+    if (o.battered) { g.save(); g.translate(L.battered.x, L.battered.y); drawPair(g, { pose: 'kicked', battered: true }, lw); g.restore(); }   // 07:05: kicked off; at 00:18 they are on his feet
     const shoeSpot = { x: boxAt.x + BOX_IN.x, y: boxAt.y + BOX_IN.y };
     return { floorY: fl, L, boxAt, boxState, anchors: {
       mark: { x: L.mark.x, y: L.mark.y }, seat: { x: (L.bench.x0 + L.bench.x1) / 2, y: L.bench.seat, w: L.bench.x1 - L.bench.x0, h: fl - L.bench.seat },
@@ -2632,7 +2640,7 @@
   }
   function foldPanels(g, drawA, drawB, u, o) {
     o = o || {};
-    const x = o.x || 0, y = o.y || 0, w = Math.round(o.w || W), h = Math.round(o.h || H), n = o.n || 5, strips = o.strips || 18;
+    const x = o.x || 0, y = o.y || 0, w = Math.round(o.w || W), h = Math.round(o.h || H), n = o.n || 5;
     const f = o.persp || w * 1.25, stag = o.stagger == null ? 0.45 : o.stagger, gap = col(o.gap, 'black'), edge = col(o.edge, 'white');
     const A = epBuf(0, w, h), B = epBuf(1, w, h);
     drawA(A._g); drawB(B._g);
@@ -2646,6 +2654,7 @@
       const xc = (i + 0.5) * pw, sgn = i < mid ? 1 : -1;
       out.push({ x: i * pw, w: pw, p, theta: th });
       if (ac < 0.02) { g.fillStyle = edge; g.fillRect(xc - 2, h * 0.02, 4, h * 0.96); continue; }
+      const strips = o.strips || Math.max(24, Math.ceil(pw * ac / 2));   // ~2 px columns: smooth edges and lines
       for (let j = 0; j < strips; j++) {
         const sx0 = i * pw + j * pw / strips, sx1 = sx0 + pw / strips, dm = (sx0 + sx1) / 2 - xc;
         const z0 = -(sx0 - xc) * s * sgn * (c >= 0 ? 1 : -1), z1 = -(sx1 - xc) * s * sgn * (c >= 0 ? 1 : -1), zm = -dm * s * sgn * (c >= 0 ? 1 : -1);

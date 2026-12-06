@@ -14,29 +14,28 @@
   await SHEET.ready(); try { await BDR.fonts(); } catch (e) { /* frame fonts still work */ }
   const S = SHEET.T, C = CH.C, Y = CH.yellow();
   const R = SHEET.frame(g, { no: 1, kicker: 'Character reference', title: 'Sam', sub: 'an ordinary man who keeps saving the good stuff; hesitant, then calm' });
-  const P = (x, y, w, h, label) => SHEET.panel(g, x, y, w, h, { label, fill: S.cream });
+  const BG = '#E1E6EA';   // a light slate panel (Sam's home colour): his cream shirt has no outline, so it needs a ground that isn't cream
+  const P = (x, y, w, h, label) => SHEET.panel(g, x, y, w, h, { label, fill: BG });
   const fig = (o) => POPP.figure(g, 'sam', o);
 
   // ================================================================== A. turnaround, one scale, with the guard
   const A = { x: R.x, y: R.y, w: 1120, h: 430 };
   P(A.x, A.y, A.w, A.h, 'Turnaround · one scale');
   {
-    const s = 0.55, gy = A.y + A.h - 54, xs = [A.x + 330, A.x + 505, A.x + 675, A.x + 845], xg = A.x + 1020;
+    const s = 0.48, gy = A.y + A.h - 52, xs = [A.x + 340, A.x + 510, A.x + 675, A.x + 840], xg = A.x + 1015;
     const m = CH.measure('sam', { pose: 'turnaround', drawing: 0, scale: s, y: gy });
     const mg = CH.measure('guard', { pose: 'guard_stand', scale: s, y: gy });
     const top = m.top - 6 * s, chin = m.mouth[1] + 26 * s, belt = m.hip[1], knee = gy - (24 + 159) * s;
-    const lines = [[top, 'top'], [chin, 'chin'], [belt, 'belt'], [knee, 'knee'], [gy, 'ground']];
-    lines.forEach(([y, t]) => CH.hline(g, A.x + 22, A.x + A.w - 22, y, t));
-    CH.hline(g, xg - 90, A.x + A.w - 22, mg.hatTop[1], 'kepi', { colour: S.forest, textColour: S.forest, tx: xg - 90 });
+    [[top, 'top'], [chin, 'chin'], [belt, 'belt'], [knee, 'knee'], [gy, 'ground']].forEach(([y, t]) => CH.hline(g, A.x + 22, A.x + A.w - 22, y, t));
+    CH.hline(g, xg - 70, A.x + A.w - 22, mg.hatTop[1], 'kepi', { colour: S.forest, textColour: S.forest, tx: xg - 70 });
     ['Front', 'Three-quarter', 'Profile', 'Back'].forEach((t, i) => {
       fig({ x: xs[i], y: gy, scale: s, pose: 'turnaround', drawing: i });
-      SHEET.tag(g, t, xs[i], gy + 34, { colour: S.ink, size: 15, align: 'center' });
+      SHEET.tag(g, t, xs[i], gy + 32, { colour: S.ink, size: 15, align: 'center' });
     });
     POPP.figure(g, 'guard', { x: xg, y: gy, scale: s, pose: 'guard_stand', facing: -1 });
-    SHEET.tag(g, 'Guard · same scale', xg, gy + 34, { colour: S.forest, size: 15, align: 'center' });
+    SHEET.tag(g, 'Guard · same scale', xg, gy + 32, { colour: S.forest, size: 15, align: 'center' });
     const H = gy - top, hd = chin - top;
-    CH.cap(g, [`${(H / hd).toFixed(1)} heads tall (top of hair to chin = 1 head)`], A.x + 22, A.y + 64, { align: 'left', size: 15, weight: 600, colour: S.soft });
-    CH.cap(g, ['Same scale value = true relative size: the guard\'s kepi stops just under Sam\'s belt.'], A.x + A.w - 22, A.y + 64, { align: 'right', size: 15, weight: 600, colour: S.forest });
+    CH.cap(g, [`${(H / hd).toFixed(1)} heads tall · same scale value = true relative size`], A.x + A.w - 22, A.y + 36, { align: 'right', size: 15, weight: 600, colour: S.soft });
   }
 
   // ================================================================== B. colour callouts
@@ -51,16 +50,16 @@
       ['#f3e6c8', 'Shirt · sleeves rolled', '#F3E6C8 cream', [m.chest[0] + 40 * s, m.chest[1] - 10 * s]],
       ['#2f4160', 'V-neck vest · knit', '#2F4160 navy', [m.chest[0] - 6 * s, m.chest[1] + 40 * s]],
       ['#3d3f45', 'Trousers · wide, plain', '#3D3F45 charcoal', [m.hip[0] + 6 * s, m.hip[1] + 120 * s]],
-      ['#5f7fa0', 'Socks', '#5F7FA0 slate', [m.footF[0] + 4 * s, m.footF[1] - 12 * s]],
+      ['#cfc8bc', 'Socks', '#CFC8BC oatmeal', [m.footF[0] + 4 * s, m.footF[1] - 12 * s]],
       [['#7d6b5d', '#4f443c'], 'Everyday shoes · battered', '#7D6B5D · sole #4F443C', null],
       [[Y.c, Y.d], 'The yellow shoes', `${Y.c} · shade ${Y.d}`, [m.toeF[0] - 20 * s, m.toeF[1] - 14 * s]],
     ];
     rows.forEach(([hex, n, v, pt], i) => {
-      const y = B.y + 58 + i * 44;
+      const y = B.y + 52 + i * 40;
       CH.chip(g, cx, y, hex, n, v, { s: 34, size: 16 });
       if (pt) SHEET.arrow(g, cx - 8, y + 17, pt[0], pt[1], { colour: S.plum, lw: 1.5 });
     });
-    CH.cap(g, ['No yellow, ochre, lavender or salmon on his clothes.', 'Dark below the knee, so either pair of shoes reads first.'], B.x + 22, B.y + B.h - 22 - 18, { align: 'left', size: 14, weight: 700, colour: S.plum, sub: S.soft });
+    CH.cap(g, ['No yellow, ochre, lavender or salmon on his clothes.', 'Dark below the knee, so either pair of shoes reads first.'], B.x + 22, B.y + B.h - 34, { align: 'left', size: 14, weight: 700, colour: S.plum, sub: S.soft });
   }
 
   // ================================================================== C. expressions
@@ -85,37 +84,42 @@
   }
 
   // ================================================================== D. script poses
-  const D = { x: R.x, y: A.y + A.h + 20, w: 1960, h: 386 };
+  const D = { x: R.x, y: A.y + A.h + 20, w: 1960, h: 372 };
   P(D.x, D.y, D.w, D.h, 'Script poses');
   {
-    const s = 0.44, gy = D.y + D.h - 70, slot = (D.w - 40) / 7;
-    const X = i => D.x + 20 + slot * (i + 0.5);
-    for (let i = 0; i < 7; i++) CH.floor(g, X(i) - slot / 2 + 14, X(i) + slot / 2 - 14, gy);
-    // 1. reach for the new shoes: box on the shelf, a hand short
-    { const x = X(0) - 40; g.save(); g.fillStyle = C.white; g.fillRect(x + 120, gy - 168, 104, 10); g.restore(); CH.shoeBox(g, x + 168, gy - 168, 0.4, { open: true });
-      fig({ x, y: gy, scale: s, pose: 'reach_shoes', drawing: 2 }); }
-    // 2. retreat
-    { const x = X(1) - 30; g.save(); g.fillStyle = C.white; g.fillRect(x + 110, gy - 168, 104, 10); g.restore(); CH.shoeBox(g, x + 158, gy - 168, 0.4, { open: true });
-      fig({ x, y: gy, scale: s, pose: 'retreat', drawing: 1 }); }
+    const s = 0.42, gy = D.y + D.h - 68, widths = [380, 250, 210, 320, 280, 250, 230], cx = [];
+    widths.reduce((acc, w) => { cx.push(acc + w / 2); return acc + w; }, D.x + 20);
+    const X = i => cx[i], slot = 0;
+    const M = o => CH.measure('sam', Object.assign({ scale: s, y: gy }, o));
+    const shelf = (x0, x1, y) => { g.save(); g.fillStyle = S.ink; g.fillRect(x0, y, x1 - x0, 5); g.restore(); };
+    for (let i = 0; i < 7; i++) CH.floor(g, X(i) - widths[i] / 2 + 14, X(i) + widths[i] / 2 - 14, gy);
+    // 1. reach for the new shoes: the box on the shelf, a hand short
+    const r0 = { x: X(0) - 100, pose: 'reach_shoes', drawing: 2 }, mr = M(r0), shY = mr.handF[1] + 14;
+    { const bx = mr.handF[0] + 72 * s + 42; shelf(bx - 58, bx + 58, shY); CH.shoeBox(g, bx, shY, 0.36, { open: true }); fig(Object.assign({ y: gy, scale: s }, r0)); }
+    // 2. retreat: same shelf, he pulls back from it
+    { const x = X(1) - 40, bx = x + 128; shelf(bx - 58, bx + 58, shY); CH.shoeBox(g, bx, shY, 0.36, { open: true }); fig({ x, y: gy, scale: s, pose: 'retreat', drawing: 1 }); }
     // 3. on with the battered pair
     fig({ x: X(2), y: gy, scale: s, pose: 'shoe_on', drawing: 0, shoes: 'battered' });
-    // 4. push the appointment from square to square
-    { const x = X(3) - 70, cal = CH.calendar(g, x + 70, gy - 250, 150, 170, { k: 0.3, blocks: [{ day: 12, colour: C.terracotta, h: 0.5 }], first: 2 });
-      fig({ x, y: gy, scale: s, pose: 'push', drawing: 1 }); }
-    // 5. wedged between chores
-    { const x = X(4); CH.basket(g, x - 92, gy, 0.5); CH.bag(g, x + 92, gy, 0.55); CH.laptop(g, x + 70, gy - 210, 0.42, -18);
+    // 4. push the appointment from square to square: palms on the block, its last square dashed
+    { const o = { x: X(3) - 80, pose: 'push', drawing: 1 }, m = M(o), cw = 24, cx0 = m.handF[0] - cw * 1.6, cy0 = m.handF[1] - 66;
+      CH.calendar(g, cx0, cy0, cw * 7, 172, { k: 0.26, first: 3 });
+      const by = m.handF[1] - 10;
+      g.save(); g.setLineDash([5, 4]); g.strokeStyle = C.terracotta; g.lineWidth = 2; CH.rr(g, m.handF[0] - cw * 1.0 + 3, by, cw - 6, 22, 4); g.stroke(); g.restore();
+      g.save(); g.fillStyle = C.terracotta; CH.rr(g, m.handF[0] + 3, by, cw - 6, 22, 4); g.fill(); g.restore();
+      fig(Object.assign({ y: gy, scale: s }, o)); }
+    // 5. wedged between chores: laundry, groceries, emails
+    { const x = X(4); CH.basket(g, x - 78, gy, 0.48); CH.laptop(g, x - 84, gy - 50, 0.34, 8); CH.bag(g, x + 74, gy, 0.55);
       fig({ x, y: gy, scale: s, pose: 'wedged', drawing: 0 }); }
     // 6. sit and lace the yellow pair
     { const x = X(5) - 20, seat = CH.bench(g, x - 30, gy, 120, 74);
       fig({ scale: s, pose: 'sit_lace', drawing: 1, shoes: 'yellow', seat: { x: x - 20, y: seat, floor: gy } }); }
-    // 7. walk out in the yellow pair; the scuff arrives
-    { const x = X(6) - 10, m = fig({ x, y: gy, scale: s, pose: 'stroll', drawing: 2, shoes: 'scuffed' });
-      CH.ring(g, m.toeB[0] - 4, m.toeB[1] - 4, 13, { lw: 2.5 }); CH.ring(g, m.toeF[0] - 4, m.toeF[1] - 4, 13, { lw: 2.5, colour: 'rgba(0,0,0,0)' }); }
+    // 7. walk out in the yellow pair; the scuff (leg F's toe) is ringed
+    { const m = fig({ x: X(6) - 10, y: gy, scale: s, pose: 'stroll', drawing: 4, shoes: 'scuffed' }); CH.ring(g, m.toeF[0] - 6, m.toeF[1] - 8, 12, { lw: 2.5 }); }
     const caps = [
       ['Reach · 00:18', 'longing; stops a hand short'], ['Retreat', 'fast, 3 drawings; guilty'], ['The battered pair', 'goes on without looking'],
-      ['Push · 04:06', 'appointment, square to square'], ['Wedged · 04:36', 'between chores'], ['Sit and lace · 07:05', 'yellow pair; unhurried'], ['Walk out · 07:27', 'calm; the scuff (ringed)'],
+      ['Push · 04:06', 'the block, square to square'], ['Wedged · 04:36', 'between chores'], ['Sit and lace · 07:05', 'yellow pair; unhurried'], ['Walk out · 07:27', 'calm; the scuff (ringed)'],
     ];
-    caps.forEach((c, i) => CH.cap(g, c, X(i), gy + 32, { size: 16 }));
+    caps.forEach((c, i) => CH.cap(g, c, X(i), gy + 38, { size: 16 }));
   }
 
   // ================================================================== E. shoes on feet
@@ -123,7 +127,7 @@
   P(Ex.x, Ex.y, Ex.w, Ex.h, 'Shoes on feet · three states');
   {
     const states = [['battered', 'Battered · everyday'], ['yellow', 'Yellow · from Tuesday'], ['scuffed', 'Yellow + scuff · last shot']];
-    const cw = 226, chh = 112, s = 1.0;
+    const cw = 226, chh = 118, s = 1.0;
     states.forEach(([st, t], i) => {
       const x = Ex.x + 22 + i * (cw + 10), y = Ex.y + 50;
       const m = CH.measure('sam', { pose: 'turnaround', drawing: 2, scale: s, shoes: st, scuff: st === 'scuffed' ? 2 : undefined });
@@ -148,16 +152,17 @@
   const Gd = { x: F.x + F.w + 20, y: Ex.y, w: D.x + D.w - (F.x + F.w + 20), h: Ex.h };
   P(Gd.x, Gd.y, Gd.w, Gd.h, 'Do · don\'t');
   {
-    const s = 0.22, gy = Gd.y + Gd.h - 40, n = 5, slot = (Gd.w - 40) / n;
-    const X = i => Gd.x + 20 + slot * (i + 0.5);
-    fig({ x: X(0), y: gy, scale: s, pose: 'stroll', drawing: 2, shoes: 'yellow' });
+    const s = 0.18, gy = Gd.y + Gd.h - 62, n = 5, slot = (Gd.w - 40) / n;
+    const X = i => Gd.x + 20 + slot * (i + 0.5) - 14;
+    fig({ x: X(0), y: gy, scale: s, pose: 'stroll', drawing: 4, shoes: 'yellow' });
     fig({ x: X(1), y: gy, scale: s, pose: 'stand' });
     fig({ x: X(2), y: gy, scale: s, pose: 'stand', expr: 'grin', mod: { aF: { h: [.16, -.62], s: 'fist', b: 1, r: 170 }, aB: { h: [-.30, -.50], s: 'fist', b: -1, r: -170 }, head: { tilt: -14 } } });
     fig({ x: X(3), y: gy, scale: s, pose: 'turnaround', drawing: 0, expr: 'grin', mod: { aF: { h: [.72, -.30], s: 'open', b: -1, r: -60 }, aB: { h: [-.72, -.30], s: 'open', b: 1, r: 60 } } });
     POPP.figure(g, POPP.variant('sam', { top: { color: S.ochre, shirt: '#ffe27a' } }), { x: X(4), y: gy, scale: s, pose: 'stand', shoes: 'yellow' });
-    [[0, 1, 'Calm, small steps'], [1, 1, 'Hesitates in the hands'], [2, 0, 'No victory pose'], [3, 0, 'No stock spread arms'], [4, 0, 'No yellow / ochre top']].forEach(([i, ok, t]) => {
-      if (ok) CH.tick(g, X(i) + 46, Gd.y + 64, 12); else CH.cross(g, X(i) + 46, Gd.y + 64, 11, { lw: 5 });
-      CH.cap(g, [t], X(i), Gd.y + 58, { size: 14, weight: 700, colour: ok ? S.forest : C.terracotta });
+    [[0, 1, ['Calm,', 'small steps']], [1, 1, ['Hesitates', 'in the hands']], [2, 0, ['No victory', 'pose']], [3, 0, ['No stock', 'spread arms']], [4, 0, ['No yellow or', 'ochre clothes']]].forEach(([i, ok, t]) => {
+      const mx = X(i) + 58, my = gy - 70;
+      if (ok) CH.tick(g, mx, my, 12); else CH.cross(g, mx, my, 11, { lw: 5 });
+      CH.cap(g, t, X(i) + 14, gy + 24, { size: 14, lh: 17, weight: 700, colour: ok ? S.forest : C.terracotta, sub: ok ? S.forest : C.terracotta });
     });
   }
 

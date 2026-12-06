@@ -1,0 +1,188 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>02 The guard</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="../chars.js"></script>
+<script>
+(async function () {
+  const g = document.getElementById('c').getContext('2d');
+  await SHEET.ready(); try { await BDR.fonts(); } catch (e) { /* frame fonts still work */ }
+  const S = SHEET.T, C = CH.C;
+  const R = SHEET.frame(g, { no: 2, kicker: 'Character reference', title: 'The guard', sub: 'tiny, fussy, proud and deadpan; museum only; never speaks' });
+  const BG = '#E3E7DF';   // a pale sage panel (the museum is forest): his white gloves and shirt front need a ground that isn't cream
+  const P = (x, y, w, h, label) => SHEET.panel(g, x, y, w, h, { label, fill: BG });
+  const fig = (o) => POPP.figure(g, 'guard', o);
+  const M = (o) => CH.measure('guard', o);
+
+  // ================================================================== A. turnaround
+  const A = { x: R.x, y: R.y, w: 760, h: 430 };
+  P(A.x, A.y, A.w, A.h, 'Turnaround');
+  {
+    const s = 1.0, gy = A.y + A.h - 52, xs = [A.x + 270, A.x + 400, A.x + 530, A.x + 660];
+    const m = M({ pose: 'turnaround', drawing: 2, scale: s, y: gy });
+    [[m.hatTop[1], 'kepi'], [m.mouth[1] + 22 * s, 'chin'], [m.hip[1], 'belt'], [gy, 'ground']].forEach(([y, t]) => CH.hline(g, A.x + 22, A.x + A.w - 22, y, t));
+    ['Front', 'Three-quarter', 'Profile', 'Back'].forEach((t, i) => {
+      fig({ x: xs[i], y: gy, scale: s, pose: 'turnaround', drawing: i, expr: 'deadpan' });
+      SHEET.tag(g, t, xs[i], gy + 32, { colour: S.ink, size: 15, align: 'center' });
+    });
+    CH.cap(g, ['Half Sam\'s height at the same scale · head about a quarter of him'], A.x + A.w - 22, A.y + 36, { align: 'right', size: 15, weight: 600, colour: S.soft });
+  }
+
+  // ================================================================== B. scale chart
+  const B = { x: A.x + A.w + 20, y: R.y, w: 880, h: 430 };
+  P(B.x, B.y, B.w, B.h, 'Scale');
+  {
+    const s = 0.5, gy = B.y + B.h - 64;
+    const ms = CH.measure('sam', { pose: 'stand', scale: s, y: gy }), mg = M({ pose: 'guard_stand', scale: s, y: gy });
+    const pedH = 330 * s, glassH = 230 * s;
+    // a column running out of frame: the gallery
+    CH.clip(g, B.x, B.y + 48, B.w, B.h - 48, () => {
+      const cx = B.x + B.w - 92; g.fillStyle = C.white; g.strokeStyle = S.ink; g.lineWidth = 2.5;
+      g.fillRect(cx - 44, B.y - 200, 88, gy - 30 - (B.y - 200)); g.strokeRect(cx - 44, B.y - 200, 88, gy - 30 - (B.y - 200));
+      g.fillRect(cx - 60, gy - 30, 120, 30); g.strokeRect(cx - 60, gy - 30, 120, 30);
+      for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(cx + i * 16, B.y - 200); g.lineTo(cx + i * 16, gy - 30); g.globalAlpha = 0.35; g.stroke(); g.globalAlpha = 1; }
+    }, null, 0);
+    const px = B.x + 250, top = CH.pedestal(g, px, gy, 112, pedH);
+    CH.shoes(g, px + 8, top - 2, 0.42);
+    CH.vitrine(g, px, top + 2, 116, glassH);
+    fig({ x: B.x + 420, y: gy, scale: s, pose: 'look_up', drawing: 1, facing: -1 });
+    POPP.figure(g, 'sam', { x: B.x + 600, y: gy, scale: s, pose: 'stand', facing: -1 });
+    CH.hline(g, B.x + 22, B.x + B.w - 180, ms.top, 'Sam');
+    CH.hline(g, B.x + 22, B.x + B.w - 180, top, 'pedestal top', { colour: C.terracotta, textColour: C.terracotta });
+    CH.hline(g, B.x + 22, B.x + B.w - 180, mg.hatTop[1], 'guard\'s kepi', { colour: S.forest, textColour: S.forest, below: true });
+    CH.floor(g, B.x + 22, B.x + B.w - 22, gy);
+    [['Pedestal + case', px], ['Guard', B.x + 420], ['Sam', B.x + 600]].forEach(([t, x]) => SHEET.tag(g, t, x, gy + 32, { colour: S.ink, size: 14, align: 'center' }));
+    CH.cap(g, ['for scale; never in the museum'], B.x + 600, gy + 48, { size: 13, weight: 400, colour: S.soft });
+    CH.cap(g, ['The tiny scale is the joke: every case is taller than he is, and the hall dwarfs him.'], B.x + B.w - 22, B.y + 36, { align: 'right', size: 15, weight: 600, colour: S.soft });
+  }
+
+  // ================================================================== C. hat states
+  const Cx = { x: B.x + B.w + 20, y: R.y, w: R.x + R.w - (B.x + B.w + 20), h: 430 };
+  P(Cx.x, Cx.y, Cx.w, Cx.h, 'Hat states');
+  {
+    const st = [
+      ['Straight', 'until 06:47 · deadpan', { pose: 'guard_stand', hatTilt: 0 }],
+      ['Being straightened', 'two tugs, then hold · fussy', { pose: 'hat_fix', drawing: 2 }],
+      ['Slightly crooked', 'from 06:47 · 5° · wistful', { pose: 'guard_stand', hatTilt: 5, expr: 'wistful' }],
+    ];
+    const cw = (Cx.w - 44 - 20) / 3, chh = 290;
+    st.forEach(([t, sub, o], i) => {
+      const x = Cx.x + 22 + i * (cw + 10), y = Cx.y + 52;
+      CH.clip(g, x, y, cw, chh, () => CH.head(g, 'guard', x + cw / 2 - 6, y + chh / 2 + 34, 1.75, o), S.paper);
+      CH.cap(g, [t], x + cw / 2, y + chh + 26, { size: 16 });
+      CH.cap(g, [sub], x + cw / 2, y + chh + 46, { size: 14, weight: 400, colour: S.soft });
+    });
+  }
+
+  // ================================================================== D. gag poses
+  const D = { x: R.x, y: A.y + A.h + 20, w: 1960, h: 372 };
+  P(D.x, D.y, D.w, D.h, 'Gag poses · in script order');
+  {
+    const s = 0.78, gy = D.y + D.h - 68, widths = [230, 300, 280, 310, 330, 230, 240], cx = [];
+    widths.reduce((acc, w) => { cx.push(acc + w / 2); return acc + w; }, D.x + 20);
+    const X = i => cx[i];
+    for (let i = 0; i < 7; i++) CH.floor(g, X(i) - widths[i] / 2 + 14, X(i) + widths[i] / 2 - 14, gy);
+    const samH = 606 * s;
+    // 1. straightens his hat
+    fig({ x: X(0), y: gy, scale: s, pose: 'hat_fix', drawing: 2 });
+    // 2. installs a velvet rope: the hook end to the post, a stretch
+    { const o = { x: X(1) - 70, y: gy, scale: s, pose: 'rope', drawing: 0 }, m = M(o);
+      const p1 = CH.post(g, X(1) + 100, gy, samH * 0.36), p0 = CH.post(g, X(1) - 140, gy, samH * 0.36);
+      CH.rope(g, p0, [m.handF[0] + 4, m.handF[1] + 2], 40); fig(o);
+      g.save(); g.strokeStyle = S.ochre; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.arc(m.handF[0] + 16, m.handF[1] - 2, 7, Math.PI * 0.9, Math.PI * 2.4); g.stroke(); g.restore(); }
+    // 3. ushers the workers away (one smear drawing)
+    fig({ x: X(2) - 40, y: gy, scale: s, pose: 'usher', drawing: 1 });
+    // 4. NOT TODAY on a tiny wedding invitation
+    { const o = { x: X(3) - 70, y: gy, scale: s, pose: 'stamp', drawing: 2 }, m = M(o);
+      const tx = m.propF[0] + 6, ty = m.propF[1] + 3;
+      g.save(); g.fillStyle = C.white; g.strokeStyle = S.ink; g.lineWidth = 2.5; CH.rr(g, tx - 44, ty, 88, 12, 2); g.fill(); g.stroke();
+      g.fillStyle = S.ink; g.fillRect(tx - 4, ty + 12, 8, gy - ty - 12); g.fillRect(tx - 30, gy - 6, 60, 6); g.restore();
+      g.save(); g.fillStyle = C.white; g.beginPath(); g.moveTo(tx - 22, ty); g.lineTo(tx + 26, ty); g.lineTo(tx + 18, ty - 5); g.lineTo(tx - 28, ty - 5); g.closePath(); g.fill(); g.restore();
+      fig(o);
+      const ix = X(3) + 96, iy = D.y + 108;
+      CH.card(g, ix, iy, 150, 100, 4, 'rings', { iconY: -0.22, noLines: true });
+      BDR.stamp(g, 'NOT TODAY', ix + 4, iy + 22, { size: 20, angle: -8, colour: C.terracotta, seed: 11 });
+      SHEET.arrow(g, ix - 40, iy + 54, tx + 10, ty - 10, { colour: S.soft, lw: 1.5 }); }
+    // 5. wheels in a fresh cake
+    { const o = { x: X(4) - 100, y: gy, scale: s, pose: 'trolley', drawing: 1 }, m = M(o);
+      const tx = m.handF[0] + 104, top = CH.trolley(g, tx, gy, 0.9);
+      g.save(); g.strokeStyle = S.ink; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(tx - 82, top + 4); g.lineTo(m.handF[0] + 4, m.handF[1] + 2); g.stroke(); g.restore();
+      CH.cake(g, tx + 6, top, 0.62); fig(o); }
+    // 6. an empty plate under glass: up on tiptoe
+    { const o = { x: X(5) - 40, y: gy, scale: s, pose: 'place', drawing: 1 }, m = M(o);
+      const px = m.propF[0] + 64, top = CH.pedestal(g, px, gy, 70, gy - m.propF[1] - 14);
+      fig(o); }
+    // 7. adjusts his hat, looks at the vacancy
+    { const px = X(6) + 64; CH.pedestal(g, px, gy, 76, samH * 0.55); fig({ x: X(6) - 40, y: gy, scale: s, pose: 'look_up', drawing: 0 }); }
+    const caps = [
+      ['Straightens his hat', '00:00 · little heel clicks'], ['Installs a velvet rope', '00:18 · a stretch to the post'], ['Ushers workers away', '02:22 · one smear, then hold'],
+      ['NOT TODAY', '02:22 · a tiny wedding invitation'], ['Wheels in a fresh cake', '02:36 · then tries the glass'], ['An empty plate', '04:06 · under glass, on tiptoe'], ['Looks at the vacancy', '07:27 · adjusts hat; hold'],
+    ];
+    caps.forEach((c, i) => CH.cap(g, c, X(i), gy + 38, { size: 16 }));
+  }
+
+  // ================================================================== E. heel click
+  const E = { x: R.x, y: D.y + D.h + 20, w: 760, h: R.y + R.h - (D.y + D.h + 20) };
+  P(E.x, E.y, E.w, E.h, 'The heel click · 5 drawings');
+  {
+    const s = 0.36, gy = E.y + E.h - 46, slot = (E.w - 40) / 5;
+    const labels = ['dip · 2', 'up · 1', 'click · 2', 'land · 1', 'hold · 8+'];
+    for (let i = 0; i < 5; i++) {
+      const x = E.x + 20 + slot * (i + 0.5) - 6, m = fig({ x, y: gy, scale: s, pose: 'heel_click', drawing: i });
+      if (i === 2) { g.save(); g.strokeStyle = S.ink; g.lineWidth = 2.5; g.lineCap = 'round'; const hx = (m.footB[0] + m.footF[0]) / 2 - 6, hy = m.footF[1] - 8;
+        [[-1, -0.6], [-1.15, 0], [-1, 0.6]].forEach(([a, b]) => { g.beginPath(); g.moveTo(hx + a * 14, hy + b * 14); g.lineTo(hx + a * 26, hy + b * 24); g.stroke(); }); g.restore(); }
+      CH.floor(g, x - slot / 2 + 14, x + slot / 2 - 14, gy);
+      CH.cap(g, [labels[i]], x, gy + 28, { size: 14, weight: 700 });
+    }
+  }
+
+  // ================================================================== F. colour
+  const F = { x: E.x + E.w + 20, y: E.y, w: 560, h: E.h };
+  P(F.x, F.y, F.w, F.h, 'Colour');
+  {
+    const rows = [
+      ['#c4553d', 'Blazer · kepi crown', '#C4553D terracotta'], ['#d8a84e', 'Braid · buttons · stripe', '#D8A84E ochre'],
+      ['#16121a', 'Kepi band · shoes', 'ink, polished'], ['#f6eedc', 'Gloves · shirt front', '#F6EEDC'],
+      ['#2a2f3a', 'Trousers', '#2A2F3A ink navy'], ['#e3a882', 'Skin', '#E3A882'],
+      ['#cfc6b6', 'Hair', '#CFC6B6 · tache ink'], [null, null, null],
+    ];
+    rows.forEach(([h, n, v], i) => { if (!h) return; const col = i % 2, row = Math.floor(i / 2); CH.chip(g, F.x + 22 + col * 268, F.y + 52 + row * 39, h, n, v, { s: 30, size: 15 }); });
+  }
+
+  // ================================================================== G. behaviour
+  const Gb = { x: F.x + F.w + 20, y: E.y, w: D.x + D.w - (F.x + F.w + 20), h: E.h };
+  P(Gb.x, Gb.y, Gb.w, Gb.h, 'Behaviour');
+  SHEET.notes(g, Gb.x + 22, Gb.y + 70, Gb.w - 44, [
+    'Quick and fussy: snaps in 1–2 drawings, then holds 8 or more.',
+    'Deadpan and proud: chin up, chest out. Never speaks.',
+    'A little heel click closes each job. Works on tiptoe.',
+    'Museum only: never in the wardrobe or bedroom shots.',
+    'Terracotta uniform: forest would vanish on the hall.',
+  ], { size: 16 });
+
+  // ================================================================== H. 9:16 re-staging
+  const Hh = { x: D.x + D.w + 20, y: D.y, w: R.x + R.w - (D.x + D.w + 20), h: R.y + R.h - D.y };
+  P(Hh.x, Hh.y, Hh.w, Hh.h, '9:16 · re-staged');
+  {
+    const th = Hh.h - 108, tw = th * 9 / 16, tx = Hh.x + (Hh.w - tw) / 2, ty = Hh.y + 52;
+    CH.thumb(g, tx, ty, th, q => {
+      // 07:27, stacked: the empty velvet pedestal towers; the guard at the foot of it, looking up
+      q.fillStyle = S.forest; q.fillRect(0, 0, 1080, 1920);
+      q.strokeStyle = C.white; q.lineWidth = 7; q.lineCap = 'round';
+      [[90, 0, 90, 1480], [210, 0, 210, 1480], [870, 0, 870, 1480], [990, 0, 990, 1480], [0, 1480, 1080, 1480]].forEach(l => { q.beginPath(); q.moveTo(l[0], l[1]); q.lineTo(l[2], l[3]); q.stroke(); });
+      const s = 1.5, top = CH.pedestal(q, 640, 1480, 300, 330 * s * 1.25, { fill: C.white });
+      q.save(); q.strokeStyle = C.white; q.globalAlpha = 0.9; q.lineWidth = 6; q.strokeRect(640 - 190, top - 400, 380, 400); q.restore();
+      POPP.figure(q, 'guard', { x: 330, y: 1480, scale: s, pose: 'look_up', drawing: 0 });
+    }, { bg: S.forest });
+    CH.cap(g, ['07:27 the vacancy, stacked vertically:', 'pedestal fills the height; not a crop'], Hh.x + Hh.w / 2, ty + th + 26, { size: 14 });
+  }
+
+  SHEET.done();
+})();
+</script>
+</body></html>
