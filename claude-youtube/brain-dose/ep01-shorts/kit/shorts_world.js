@@ -21,7 +21,8 @@
  *   pose 'held' (upright) | 'standing' (its bottom edge on a surface, leaning back by lean deg: default 14).
  *   feed: px (page px) of paper fed up out of the clip along `ribbon`, the page-px path [[x, y], ...] it follows from
  *   the clip (the first point is snapped to the clip; past the last point it carries on straight). The ribbon keeps
- *   the paper's width (130 s); its rows scroll with feed; the free end curls over (40 s px).
+ *   the paper's width (130 s); its rows scroll with feed; the free end curls over slightly (its last 100 s px turn 40 deg).
+ *   The clip is drawn again over the ribbon's root, so the paper comes out from under it.
  *   through {x, y, w, h}: the window's glass rect (windowOpen(...).glass). Past the sill (above the rect's bottom) the
  *   ribbon is outside: drawn only inside that rect, so it shows through the opening and the panes and is gone above
  *   the head. Draw windowOpen 'front' after the form, so the raised sash sits over it.
@@ -33,12 +34,18 @@
  *   -> {clip, face {x, y, w, h} (the sheet on the board), bottom, gripL, gripR, ribbonEnd}
  * W2 windowOpen(g, layer, {open 0-1, x, y, scale, window, bg, ink, lw})   the portrait wardrobe's window (110-430 x
  *   420-770 at scale 1) with its lower sash raised by open (open 1 = fully up; open 0 draws nothing, so the window is
- *   the wardrobe's own; the sash's inner bead, tint and glare fade in by open .25). layer 'back' (draw right after
+ *   the wardrobe's own; the sash's inner bead, tint and glare fade in by open .25). The raised sash veils what is
+ *   behind it with the field at 30%, so the ribbon reads as outside, behind two panes. layer 'back' (draw right after
  *   POPW.wardrobe: clears the lower sash where it was) | 'front' (after the ribbon: the raised sash and frame bars).
  *   -> {opening {x, y, w, h}, glass {x, y, w, h} (pass to form as `through`), sash {x, y, w, h}}
+ *   clearDish(g, {x, y, scale, bg})   paints out the wardrobe's key dish (x 326-378 on the dresser top, half behind the
+ *   box) with the field. Call it after POPW.wardrobe({portrait: true}) and BEFORE its front() (which redraws the box).
+ *   Optional: for the hood shots, where every hood's base would land on the dish (or C, x 104-384, takes it inside).
  * W3 glassHood(g, x, y, s, {w, h, glass, lock, key, impact, line, t})   a bottomless glass case: base frame, top frame,
  *   corner posts, the vitrine's back edges and two glare strokes, the museum's glass tint. Origin = bottom centre.
  *   Look's sizes: A 230 x 220 (lock: true), B 255 x 275, C 280 x 330 (default w 230, h 220). line = set ink (white).
+ *   At x 244 on the portrait dresser (top slab x 98-402): A 129-359, B 116-372, C 104-384, all on the slab; the open
+ *   box with its front() spans 160-352 and its lid tops out at y 1016, so A (top 970) clears it by 7 px right, 46 up.
  *   lock: a small brass plate and keyhole at the front, bottom right (w/2 - 29, -12). key 0-1: the key is in the lock,
  *   turned by key x 90 deg (its bow seen end-on). impact 0-1: the landing glint (the clink) in 2 drawings
  *   (< .5 big: star glints at the top corners, ticks at the base; < 1 small); outside that, none.
@@ -54,8 +61,10 @@
  * W6 crownJewels(g, x, y, s, {cushion})   crown, sceptre and orb: muted ochre, brass, terracotta; gems terracotta,
  *   cream, forest. Origin = the cushion's top centre (= a vitrine's item point); cushion: true also draws POPW's
  *   velvet cushion under it. Fits the shoes' vitrine (196 cushion, 196 glass high).
- *   jewelsInCase(g, museumResult, {lw})   for POPW.museum({portrait: true, shoes: false, shoeGlass: 0, ...}): puts the
- *   jewels on the shoes' cushion and lays that case's glass back over them (vitrineGlass). -> {jewels, glass}
+ *   jewelsInCase(g, museumResult, {lw})   for POPW.museum({portrait: true, shoes: false, shoeGlass: 0, plaques: false}):
+ *   puts the jewels on the shoes' cushion and lays that case's glass back over them (vitrineGlass). -> {jewels, glass}
+ *   plaques: false matters: that case's plaque otherwise reads YELLOW SHOES under the jewels.
+ *   Jewels 'crown cap' is deep terracotta #8F3B2B (TOK.terracottaDeep) so it parts from the terracotta cushion.
  *   vitrineGlass(g, x, top, s, {glassW, glassH, glass, line, lw})   the vitrine's glass exactly as POPW draws it (origin
  *   = the plinth top centre), for re-laying it over new contents. lw = the place's line width (default 2.75).
  */
@@ -109,6 +118,11 @@
     g.lineWidth = lw * 1.5 / k; rr(g, -34, -16, 68, 32, 6); g.stroke(); g.lineWidth = lw * 0.7 / k; rr(g, -28, -10, 56, 20, 3); g.stroke();
     g.lineWidth = lw * 1.6 / k; g.globalAlpha *= 0.85; seg(g, -18, 0, 18, 0); g.restore();
   }
+  function formClip(g, lw) {   // the clip: a brass plate and its lever (board-local, already leaned)
+    rr(g, -30, -208, 60, 24, 5); g.fillStyle = TOK.ochre; g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(-18, -208); g.quadraticCurveTo(0, -222, 18, -208); g.fillStyle = TOK.brass; g.fill(); g.stroke();
+    faint(g, 0.6, () => { g.lineWidth = lw * 0.7; seg(g, -22, -191, 22, -191); });
+  }
   function formBoard(g, o, lw) {
     const lean = o.pose === 'standing' ? (o.lean == null ? 14 : +o.lean) : 0, sy = Math.cos(lean * DEG);
     g.save(); g.scale(1, sy);
@@ -123,10 +137,7 @@
       if (o.stamped) { let k = 1, a = 1; if (typeof o.stamped === 'number' && o.stamped < 1) { const d = Math.max(0, Math.floor(o.stamped * 3 - 1e-6)); k = [1.35, 0.92, 1][d]; a = d === 0 ? 0.35 : 1; } faint(g, a, () => stampMark(g, 22, PAPER.top + PAPER.h - 46, k * 0.9, lw)); }
       g.restore();
     }
-    // the clip: a brass plate and its lever
-    rr(g, -30, -208, 60, 24, 5); g.fillStyle = TOK.ochre; g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(-18, -208); g.quadraticCurveTo(0, -222, 18, -208); g.fillStyle = TOK.brass; g.fill(); g.stroke();
-    faint(g, 0.6, () => { g.lineWidth = lw * 0.7; seg(g, -22, -191, 22, -191); });
+    formClip(g, lw);
     g.restore();
     return { clip: { x: 0, y: (PAPER.top - 2) * sy }, face: { x: -PAPER.w / 2, y: PAPER.top * sy, w: PAPER.w, h: PAPER.h * sy }, bottom: { x: 0, y: 0 }, gripL: { x: -75, y: -100 * sy }, gripR: { x: 75, y: -100 * sy } };
   }
@@ -146,7 +157,7 @@
     const n = Math.max(1, Math.ceil(len / step));
     for (let i = 0; i <= n; i++) {
       const a = from + len * i / n, r = len - len * i / n;   // r = distance back from the free end
-      let ang = angAt(a); if (curl > 0 && r < curl) { const u = 1 - r / curl; ang += 2.6 * u * u; }
+      let ang = angAt(a); if (curl > 0 && r < curl) { const u = 1 - r / curl; ang += 0.7 * u * u; }
       if (i) { x += Math.cos(ang) * len / n; y += Math.sin(ang) * len / n; }
       out.push([x, y, ang]);
     }
@@ -174,7 +185,7 @@
       if (pts.length < 2) pts.push([c.x, c.y - 1]);
       const pathLen = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
       const shift = zd === 1 ? 0.22 * pathLen : zd === 2 ? 0.7 * pathLen : 0;   // the tail: off the clip, then in the opening
-      const { line } = ribbonLine(pts, shift, feed, 6 * s, zd ? 0 : 40 * s);
+      const { line } = ribbonLine(pts, shift, feed, 6 * s, zd ? 0 : Math.min(100 * s, feed));
       const hw = PAPER.w / 2 * s * (zd ? 0.88 : 1), pitch = 15 * s, lwp = (o.lw || 2.5);
       // rows are counted from the free end, so they ride up with feed: row k0 at the free end side
       const lead = 26 * s, rowsFrom = { a0: (feed - lead) % pitch, k0: Math.floor((feed - lead) / pitch) };
@@ -190,6 +201,7 @@
         g.save(); g.beginPath(); g.rect(th.x, th.y, th.w, th.h); g.clip(); paint(); g.restore();   // outside, seen through
       } else paint();
       g.restore();
+      prop(g, x, y, s, o, (g2, o2, lw) => { const lean = o2.pose === 'standing' ? (o2.lean == null ? 14 : +o2.lean) : 0; g2.scale(1, Math.cos(lean * DEG)); formClip(g2, lw); });   // the clip holds the ribbon's root
       res.ribbonEnd = { x: line[line.length - 1][0], y: line[line.length - 1][1] };
     }
     return res;
@@ -207,7 +219,7 @@
       g.fillStyle = bg; g.fillRect(xi0 + 1.5, mid - lw * 1.2, xi1 - xi0 - 3, yi1 - mid + lw * 1.2 - 1.5);
     } else {
       const sy0 = mid - dy, sy1 = yi1 - dy;
-      g.save(); g.fillStyle = hexA(C.white, 0.06 * fa); g.fillRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.restore();
+      g.save(); g.globalAlpha *= 0.3 * fa; g.fillStyle = bg; g.fillRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.restore(); g.save(); g.fillStyle = hexA(C.white, 0.06 * fa); g.fillRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.restore();
       g.strokeRect(xi0, sy0, xi1 - xi0, sy1 - sy0); faint(g, fa, () => g.strokeRect(xi0 + 8, sy0 + 8, xi1 - xi0 - 16, sy1 - sy0 - 16));
       seg(g, (xi0 + xi1) / 2, sy0, (xi0 + xi1) / 2, sy1);
       g.save(); g.lineWidth = lw * (1 + fa); seg(g, xi0, sy1, xi1, sy1); g.restore();   // the sash's bottom rail, now up
@@ -219,6 +231,13 @@
     const P = (x, y) => ({ x: ox + x * k, y: oy + y * k });
     const op = P(xi0, yi1 - dy), gl = P(xi0, yi0), sa = P(xi0, mid - dy);
     return { opening: { x: op.x, y: op.y, w: (xi1 - xi0) * k, h: dy * k }, glass: { x: gl.x, y: gl.y, w: (xi1 - xi0) * k, h: (yi1 - yi0) * k }, sash: { x: sa.x, y: sa.y, w: (xi1 - xi0) * k, h: (yi1 - mid) * k } };
+  }
+
+  // the portrait wardrobe's key dish (x 326-378 on the dresser top, behind the box's right corner) painted out with the
+  // field, for the glass-hood shots: every hood's right edge (A 359, B 372, C 384 at x 244) lands on it
+  function clearDish(g, o) {
+    o = o || {}; const k = o.scale || 1, ox = o.x || 0, oy = o.y || 0;
+    g.save(); g.translate(ox, oy); g.scale(k, k); g.fillStyle = col(o.bg, 'sky'); g.fillRect(318, 1158, 68, 30.4); g.restore();
   }
 
   // ------------------------------------------------------------------ W3 the glass hood, W6's vitrine glass
@@ -410,7 +429,7 @@
 
   POPW.shorts = {
     TOK, WIN, CARD,
-    form, windowOpen,
+    form, windowOpen, clearDish,
     glassHood: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => glassHoodDraw(g2, o2, lw)),
     vitrineGlass: (g, x, y, s, o) => prop(g, x, y, s, Object.assign({ lw: 2.75 }, o), (g2, o2, lw) => vitrineGlassDraw(g2, o2, lw)),
     key: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => keyDraw(g2, o2, lw)),

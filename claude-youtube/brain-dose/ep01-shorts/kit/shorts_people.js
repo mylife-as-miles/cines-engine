@@ -246,6 +246,219 @@
     { deg: 90, open: 0, flip: .5 }, { deg: 90, open: 0, flip: 1 }, { deg: 90, open: 0, flip: 1 }, { deg: 0, open: 0, flip: 1 }, { deg: -4, open: .5, flip: 1 },
     { deg: -4, open: 1, flip: 1 }, { deg: -4, open: 1, flip: 1 }];
 
+  // ================================================================== Short 01 (Look): the portrait wardrobe
+  // Built on Look's marks (1080 x 1920, floor 1480, both at EP01.SAM_SCALE .93): the dresser x 110-390, top 1190; the box
+  // anchor (244, 1190); the guard's post x 300 facing +1; Sam's lid mark x 460 (= Ep01's 1170 - 710: lift_v2's aims hold
+  // there as they are). Aims are baked from those set points (px at scale 1 from the mark, +x = the way he faces), so a
+  // pose lands on the set when it is drawn at its mark; move the mark and the aims move with it.
+  const F01 = 1480, S01 = .93;
+  const SP = (mx, f, Xp, Yp) => [(Xp - mx) * f / S01, (Yp - F01) / S01];   // a set point -> local px from a mark at mx facing f
+  const GP = (Xp, Yp) => SP(300, 1, Xp, Yp);                                 // ... from the guard's post
+  const GD = KEY('guard_stand', 0);
+  const GH = 42;                                                             // the guard's hand (px at scale 1)
+  // the guard up on his toes (u 0-1), as place_v2's PTT but at his own post
+  const GTT = (u) => ({ root: [0, -.96 - .07 * u], tst: 1 + .1 * u, lB: lg(-.08, -.05 * u, 42 * u), lF: lg(.10, -.05 * u, 42 * u) });
+  const GAIM = (p, ra, s, z, x2) => { const A = ra * Math.PI / 180; return Object.assign({ at: 'aim', ap: p, ao: [-Math.cos(A) * .30, -Math.sin(A) * .30], s: s || 'grip', b: -1, r: 0, ra, hi: 'aim', z: z || 'back' }, x2); };
+
+  // ---- G1 form_slam_v2 (0:02): World's clipboard form (150 x 200 at scale 1) by its bottom edge, both hands together at
+  // its middle (the guard's arms are too short to hold it by its sides above his head). Flat at his chest (sy .3), a dip,
+  // up on his toes with it tilted back over his head, the smear, SLAM on 1s: its bottom edge on the dresser top at
+  // (250, 1190) (GP), upright; he lets go (it stays standing, leaning on the box), back on his heels, one proud heel click.
+  // info.pairHeld = the form's centre while he holds it (0-6); POPP.shorts.held -> {deg, sy (1 = upright, face on)}.
+  const FB = GP(250, 1190);                                                 // where the bottom edge's middle lands
+  const FORM = (g, deg, sy, s, x2) => { const c = add(g, RT([0, -100 * sy], deg));
+    return { aF: GAIM(add(g, RT([5, 0], deg)), null, s, 'back', Object.assign({ ra: deg - 90, po: sub(c, add(g, RT([5, 0], deg))) }, x2)), aB: GAIM(add(g, RT([-5, 0], deg)), null, s, 'back', Object.assign({ ra: deg - 90 }, x2)) }; };
+  NEW.form_slam_v2 = { loop: false, follow: true, hero: 5, keys: [
+    X(GD, X(FORM([34, -150], 0, .3), { lean: 0, head: { tilt: -10 }, expr: 'fussy', fr: 4 })),                                    // 0 the form flat at his chest
+    X(GD, X(FORM([30, -128], 0, .3), { root: [0, -.92], tst: .95, lean: 6, head: { tilt: -4 }, expr: 'fussy', fr: 3 })),          // 1 a dip
+    X(GD, X(GTT(.7), X(FORM([-28, -318], -40, .8), { lean: -8, head: { tilt: -30 }, expr: 'fussy', fr: 2 }))),                      // 2 up, the form going over
+    X(GD, X(GTT(1), X(FORM([-44, -336], -62, .9, 'grip', { st: .16 }), { lean: -12, bend: -4, head: { tilt: -34 }, expr: 'strain', fr: 4 }))),   // 3 held back over his head (on his toes)
+    X(GD, X(GTT(1), X(FORM([-50, -326], -22, 1, 'grip', { st: .16 }), { lean: -4, head: { tilt: -28 }, expr: 'fussy',
+      smear: [{ limb: 'aF', from: [-.10, -1.0], via: [-.30, -1.05], type: 'brush', n: 4, col: 'sleeve' }], ones: 2 }))),           // 4 the smear
+    X(GD, X(GTT(.9), X(FORM(FB, 0, 1, 'grip', { st: .16 }), { sq: [1.03, .97], lean: 0, head: { tilt: -26 }, expr: 'deadpan', ones: 2 }))),   // 5 SLAM (1s)
+    X(GD, X(GTT(.9), X(FORM(FB, 0, 1, 'grip', { st: .16 }), { lean: 0, head: { tilt: -26 }, expr: 'deadpan', ones: 2 }))),        // 6 pressed
+    X(GD, { root: [0, -.95], lean: -6, head: { tilt: -22 }, expr: 'proud', aF: am(.20, -.30, 'open', -1, -40, 'back'), aB: am(.10, -.20, 'open', -1, -40, 'back'), fr: 2 }),   // 7 lets go: back on his heels
+    X(GD, { root: [0, -.92], tst: .93, expr: 'proud', ones: 2 }),                                                                  // 8 dip
+    X(GD, { root: [0, -.98], air: .07, tst: 1.05, head: { tilt: -18 }, lB: lg(0, -.08, -22, 1), lF: lg(.02, -.08, 22, 1), expr: 'proud', ones: 2 }),   // 9 click
+    X(GD, { root: [0, -.93], tst: .94, sq: [1.04, .96], expr: 'proud', ones: 2 }),                                                 // 10 land
+    X(GD, { expr: 'proud', head: { tilt: -18 }, fr: 8, settle: 1 })] };                                                           // 11 proud
+  HELD.form_slam_v2 = [{ deg: 0, sy: .3 }, { deg: 0, sy: .3 }, { deg: -40, sy: .8 }, { deg: -62, sy: .9 }, { deg: -22, sy: 1 }, { deg: 0, sy: 1 }, { deg: 0, sy: 1 }, null, null, null, null, null];
+  REL.form_slam_v2 = 7;
+
+  // ---- G2 stamp_high_v2 (0:08.5): stamp_v2's beats, stamping UP into the standing form: the stamp's face on (250, 1120)
+  // (GP), the stamp pointing up and back (his reach ends about there). holdF 'stamp': info.propF = the stamp's face.
+  const STF = GP(250, 1120), STRA = -112;
+  const STAIM = (e, ra, x2) => { const A = (ra == null ? STRA : ra) * Math.PI / 180; return Object.assign({ at: 'aim', ap: add(STF, e || [0, 0]), ao: [-Math.cos(A) * 1.27, -Math.sin(A) * 1.27], s: 'grip', b: -1, r: 0, ra: ra == null ? STRA : ra, z: 'back' }, x2); };
+  const STH = (x2) => X(GD, X({ holdF: 'stamp', expr: 'fussy' }, x2));
+  NEW.stamp_high_v2 = { loop: false, follow: true, hero: 3, keys: [
+    STH({ head: { tilt: -30 }, aF: am(.34, .46, 'grip', -1, 40, 'back'), fr: 3 }),                                                // 0 eyes the form (up)
+    STH(X(GTT(0), { root: [0, -.92], tst: .95, lean: 8, head: { tilt: -28 }, aF: am(.10, .40, 'grip', -1, 0, 'back', { ra: -100 }), fr: 3 })),   // 1 the wind-up: down, the stamp at his chest
+    STH(X(GTT(.8), { lean: -4, head: { tilt: -32 }, expr: 'deadpan', aF: STAIM([10, 40], -105, { st: .1 }),
+      smear: [{ limb: 'aF', from: [.10, .40], via: [.0, -.40], type: 'brush', n: 5, col: 'sleeve' }], ones: 1 })),                   // 2 the smear
+    STH(X(GTT(1), { sq: [.97, 1.03], lean: -6, head: { tilt: -34 }, expr: 'deadpan', aF: STAIM([0, 0], STRA, { st: .2 }), ones: 1 })),   // 3 STAMP (1s)
+    STH(X(GTT(1), { lean: -6, head: { tilt: -33 }, expr: 'deadpan', aF: STAIM([0, 0], STRA, { st: .2 }), fr: 3 })),                // 4 pressed
+    STH(X(GTT(.4), { lean: -2, head: { tilt: -26 }, expr: 'proud', aF: STAIM([14, 30], -100, { st: .1 }), fr: 2 })),                // 5 lift
+    STH({ lean: -6, head: { tilt: -20 }, expr: 'proud', aF: am(.40, .40, 'grip', -1, 40, 'back'), fr: 8, settle: 1 })] };       // 6 proud
+
+  // ---- G3 deal_v2 (0:23.5): the deck (3) in his far hand at his chest; three deals a second apart: the near hand thumbs
+  // one off (the card by its edge: holdF 'card', cs DCS), THE FLICK on 1s (a smear, then the RELEASE: arm up and on, the
+  // card at the fingertips: info.propF its centre, held.deg its angle), the follow-through, back to the deck, a proud hold.
+  // info.pairHeld = the deck's centre (far hand); held.deck = cards left in it.
+  const DCS = 2.4;
+  const DECK = (x2) => am(.34, .34, 'grip', -1, 0, 'front', Object.assign({ ra: -20, hi: 'palm', po: [8, -4] }, x2));
+  const DK = (x2) => X(GD, X({ turn: .55, lean: -4, head: { tilt: -8 }, expr: 'proud', aB: DECK() }, x2));
+  const DEAL = (last) => [
+    DK({ holdF: 'card', head: { tilt: 0 }, expr: 'fussy', aF: am(.40, .30, 'grip', -1, 0, 'front', { ra: -30, cs: DCS }), fr: 1 }),                                   // thumbs one off
+    DK({ holdF: 'card', lean: 2, head: { tilt: -10 }, expr: 'deadpan', aF: am(.70, -.10, 'grip', -1, 0, 'front', { ra: -40, cs: DCS }),
+      smear: [{ limb: 'aF', from: [.40, .30], via: [.62, .12], type: 'brush', n: 4, col: 'sleeve' }], ones: 1 }),                                                  // THE FLICK (smear)
+    DK({ holdF: 'card', lean: 4, head: { tilt: -16 }, expr: 'deadpan', aF: am(.82, -.46, 'open', -1, 0, 'front', { ra: -55, cs: DCS, splay: 1.2 }), ones: 1 }),       // RELEASE
+    DK({ lean: 2, head: { tilt: -20 }, expr: 'proud', aF: am(.70, -.56, 'open', -1, -30, 'front'), fr: 2 }),                                                         // follow-through (eyes after it)
+    DK({ head: { tilt: -12 }, expr: 'proud', aF: am(.36, .34, 'relax', -1, -20, 'front'), fr: 2 }),                                                                  // back to the deck
+    DK({ head: { tilt: -14 }, expr: 'proud', aF: am(.34, .36, 'relax', -1, -20, 'front'), fr: last ? 8 : 6, settle: last ? 1 : undefined })];                       // proud hold
+  NEW.deal_v2 = { loop: false, follow: true, hero: 2, keys: [].concat(DEAL(), DEAL(), DEAL(true)) };
+  NEW.deal_v2.keys.forEach(k => { if (k.settle === undefined) delete k.settle; });
+  REL.deal_v2 = [2, 8, 14];
+  HELD.deal_v2 = [0, 1, 2].map(n => [{ deck: 3 - n, card: -30 }, { deck: 2 - n, card: -40 }, { deck: 2 - n, card: -55 }, { deck: 2 - n }, { deck: 2 - n }, { deck: 2 - n }])
+    .reduce((a, b) => a.concat(b), []).map(e => Object.assign({ deg: e.card != null ? e.card : 0 }, e));
+
+  // ---- G4 read_slip_v2 (0:29.5): the slip held at his eye level 120 px in front ((420, 1250)): he reads it (two small eye
+  // moves), a pause, one small reluctant nod. Serious. 36 frames. Hands behind his back.
+  NEW.read_slip_v2 = { loop: false, follow: true, hero: 3, keys: [
+    X(GD, { head: { tilt: -6 }, expr: 'notice', fr: 2 }),                                                     // 0 looks at it
+    X(GD, { head: { tilt: -4, dx: .02 }, expr: 'deadpan', fr: 3 }),                                           // 1 reads
+    X(GD, { head: { tilt: -3, dx: .05 }, expr: 'deadpan', fr: 3 }),                                           // 2 ... on along it
+    X(GD, { head: { tilt: -5, dx: .03 }, expr: 'deadpan', fr: 5 }),                                           // 3 the pause
+    X(GD, { head: { tilt: 7, dx: .03 }, shrug: .05, expr: 'deadpan', fr: 2 }),                                // 4 the nod (reluctant: small)
+    X(GD, { head: { tilt: -8, dx: .02 }, expr: 'deadpan', fr: 3, settle: 1 })] };                            // 5 back up
+
+  // ---- G5 unlock_v2 (0:31): the key from his belt, up on his toes, into the lock plate at (330, 1178) (GP), the reluctant
+  // turn: two quarter turns with an 8-frame pause between (drawings 6 and 7: Sound's cues), the click, the key back to his
+  // belt. info.pairHeld = the key's tip; held -> {deg: the key's angle (90 = pointing down), turn 0 .25 .5 (of a full turn)}.
+  const LK0 = GP(330, 1178);
+  const KEYH = (p, ra, tipOff, s, x2) => Object.assign({ at: 'aim', ap: p, ao: [-Math.cos(ra * Math.PI / 180) * .30, -Math.sin(ra * Math.PI / 180) * .30], s: s || 'grip', b: -1, r: 0, ra, hi: 'aim', z: 'front', po: tipOff }, x2);
+  const KT = (u, ra, x2) => KEYH(add(LK0, RT([-22, 0], ra)), ra, RT([22, 0], ra), 'grip', Object.assign({ st: u > .5 ? .12 : 0 }, x2));   // the fingers on the key's bow, its tip in the lock
+  NEW.unlock_v2 = { loop: false, follow: true, hero: 6, keys: [
+    X(GD, { head: { tilt: -24 }, expr: 'deadpan', fr: 2 }),                                                                         // 0 looks at the lock
+    X(GD, { head: { tilt: -10 }, expr: 'deadpan', aF: am(.10, .80, 'grip', -1, 0, 'front', { ra: 90, hi: 'palm', po: [0, 20] }), fr: 2 }),   // 1 the hand to his belt
+    X(GD, { head: { tilt: -16 }, expr: 'deadpan', aF: am(.26, .40, 'grip', -1, 0, 'front', { ra: -80, hi: 'palm', po: [0, -26] }), fr: 2 }),   // 2 the key out
+    X(GD, X(GTT(.7), { lean: -4, head: { tilt: -30 }, expr: 'fussy', aF: KT(.7, -80, { ap: add(LK0, [-4, 30]), po: [4, -30] }), fr: 2 })),     // 3 up on his toes, reaching
+    X(GD, X(GTT(1), { lean: -6, head: { tilt: -32 }, expr: 'fussy', aF: KT(1, -90), fr: 3 })),                                    // 4 in: CONTACT
+    X(GD, X(GTT(1), { lean: -6, head: { tilt: -28 }, shrug: .08, expr: 'wistful', aF: KT(1, -90), fr: 3 })),                      // 5 a reluctant beat
+    X(GD, X(GTT(1), { lean: -6, head: { tilt: -30 }, expr: 'deadpan', aF: KT(1, -90, { ra: -90, s: 'grip', tt: 1 }), fr: 4 })),   // 6 the first quarter turn (cue) ... the pause
+    X(GD, X(GTT(1), { lean: -6, head: { tilt: -31 }, expr: 'deadpan', aF: KT(1, -90, { tt: 1, flip: true }), fr: 2 })),           // 7 the second (cue)
+    X(GD, X(GTT(.6), { sq: [1.02, .98], lean: -4, head: { tilt: -24 }, expr: 'notice', aF: KT(.6, -90, { flip: true }), fr: 2 })),   // 8 the click
+    X(GD, { head: { tilt: -18 }, expr: 'deadpan', aF: am(.26, .40, 'grip', -1, 0, 'front', { ra: -80, hi: 'palm', po: [0, -26] }), fr: 2 }),   // 9 the key out, back on his heels
+    X(GD, { head: { tilt: -10 }, expr: 'deadpan', aF: am(.10, .80, 'grip', -1, 0, 'front', { ra: 90, hi: 'palm', po: [0, 20] }), fr: 2 }),   // 10 to his belt
+    X(GD, { head: { tilt: -16 }, expr: 'deadpan', fr: 6, settle: 1 })] };                                                         // 11 hands behind his back
+  HELD.unlock_v2 = [null, { deg: 90, turn: 0 }, { deg: -80, turn: 0 }, { deg: -80, turn: 0 }, { deg: -90, turn: 0 }, { deg: -90, turn: 0 }, { deg: -90, turn: .25 },
+    { deg: -90, turn: .5 }, { deg: -90, turn: .5 }, { deg: -80, turn: 0 }, { deg: 90, turn: 0 }, null];
+
+  // ---- G6 lift_glass_v2 (0:32.5): both hands under the hood's base front edge (as near x 190 and 300 at y 1190 as his
+  // arms reach), on his toes, he lifts it as far as he can reach (see the reach note), holds it with a 2-drawing strain
+  // loop (drawings 3-4: loop them for Sam's take), lowers it back down and drops to his heels. info.handF / handB = the grips.
+  const HGF = GP(300, 1190), HGB = GP(214, 1190);
+  const HL = (dy, s, x2) => ({ aF: GAIM(add(HGF, [0, dy]), -90, s || 'palm', 'back', Object.assign({ st: .16 }, x2)), aB: GAIM(add(HGB, [0, dy]), -120, s || 'palm', 'back', Object.assign({ st: .16 }, x2)) });
+  NEW.lift_glass_v2 = { loop: false, follow: true, hero: 3, keys: [
+    X(GD, { head: { tilt: -30 }, expr: 'fussy', aF: am(.22, .50, 'relax', 1, -30, 'back'), aB: am(.14, .54, 'relax', 1, -30, 'back'), fr: 2 }),   // 0 eyes up: the gather
+    X(GD, X(GTT(.8), X(HL(0, 'open'), { lean: -6, head: { tilt: -34 }, expr: 'fussy', fr: 2 }))),                                  // 1 up: the hands under the edge
+    X(GD, X(GTT(1), X(HL(-26), { lean: -8, head: { tilt: -38 }, expr: 'strain', fr: 2 }))),                                         // 2 the lift
+    X(GD, X(GTT(1), X(HL(-48, 'palm', { splay: 1.3 }), { lean: -9, tst: 1.12, head: { tilt: -40 }, expr: 'strain', fr: 1 }))),     // 3 held up: strain (loop 3-4)
+    X(GD, X(GTT(1), X(HL(-46, 'palm', { splay: 1.5 }), { lean: -10, tst: 1.11, head: { tilt: -41 }, expr: 'strainb', fr: 1 }))),   // 4
+    X(GD, X(GTT(1), X(HL(-20), { lean: -8, head: { tilt: -36 }, expr: 'fussy', fr: 2 }))),                                          // 5 lowering it
+    X(GD, X(GTT(.9), X(HL(0), { lean: -6, head: { tilt: -32 }, expr: 'fussy', fr: 2 }))),                                           // 6 down on the box
+    X(GD, { root: [0, -.92], sq: [1.03, .97], tst: .96, head: { tilt: -26 }, expr: 'o', aF: am(.20, -.20, 'open', -1, -40, 'back'), aB: am(.10, -.10, 'open', -1, -40, 'back'), fr: 1 }),   // 7 drops to his heels
+    X(GD, { head: { tilt: -20 }, expr: 'deadpan', fr: 6, settle: 1 })] };                                                         // 8 hands behind his back
+  HELD.lift_glass_v2 = [null, { lift: 0 }, { lift: 26 * S01 }, { lift: 48 * S01 }, { lift: 46 * S01 }, { lift: 20 * S01 }, { lift: 0 }, null, null];
+
+  // ---- S1 write_v2 (0:03-0:08.5): Sam at x 470 facing -1 fills in the form standing on the dresser. The pen in his near
+  // hand (holdF 'pen': info.propF = its tip) writes along a line in the form's lower half, x 205 -> 295 at y 1135 (on 2s, a
+  // 3-drawing scribble 6 times along it), then lifts and goes back for the next line (the paper unrolls: the line stays at
+  // that height). The far hand steadies the form's top right corner (320, 1010). A loop of 20 drawings (1.75 s).
+  const WM = 470, WP = (Xp, Yp) => SP(WM, -1, Xp, Yp);
+  const PENTIP = ra => { const A = ra * Math.PI / 180, d = [Math.cos(A), Math.sin(A)]; return [1.06 * d[0] + .02 * d[1], 1.06 * d[1] - .02 * d[0]]; };
+  const PEN = (tip, ra, x2) => { const w = PENTIP(ra).map(v => -v); return Object.assign({ at: 'aim', ap: tip, ao: w, s: 'grip', b: -1, r: 0, ra, z: 'front' }, x2); };
+  const WB = (x2) => X(SAM1, X({ turn: .45, tuck: .5, root: [.02, -.975], lean: 12, bend: 4, head: { tilt: 22, dx: .05 }, expr: 'neutral', holdF: 'pen',
+    lB: lg(-.16, 0, -2), lF: lg(.14, 0, 3), aB: { at: 'aim', ap: WP(320, 1010), ao: [-.30, .10], s: 'open', b: -1, r: 0, ra: -20, hi: 'aim', z: 'back' } }, x2));
+  const WSC = [[-.10, -.10], [.14, -.04], [-.02, .10]];
+  NEW.write_v2 = { loop: true, follow: true, keys: [].concat(
+    [...Array(18).keys()].map(i => { const u = Math.floor(i / 3) / 5, j = i % 3, tip = add(WP(205 + 90 * u, 1135), WSC[j].map(v => v * 12));
+      return WB({ head: { tilt: 22 + [0, 1, .5][j], dx: .05 - .02 * u }, aF: PEN(tip, -128 + [0, 4, -3][j]), fr: 1 }); }),
+    [WB({ head: { tilt: 20, dx: .02 }, aF: PEN(add(WP(300, 1135), [0, -24]), -120), fr: 2 }),                                   // the pen up at the end of the line
+     WB({ head: { tilt: 21, dx: .05 }, aF: PEN(add(WP(205, 1135), [0, -14]), -126), fr: 1 })]) };                                // back to its start
+  HELD.write_v2 = null;
+
+  // ---- S2 put_back_v2 (0:11.4): from lift_v2 7 (cradled) at the lid mark (portrait x 460), the pair back into the box:
+  // lift_v2 6 -> 4 -> CONTACT (= lift_v2 3, the pair on the shoe spot), the fingers open, the hands out, a small step
+  // back and a guilty look down. info.pairHeld = the pair's ground point while he holds it (0-3), as lift_v2.
+  const LIFT = d => KEY('lift_v2', d);
+  const NOPO = k => { for (const a of ['aF', 'aB']) if (k[a]) delete k[a].po; return k; };
+  NEW.put_back_v2 = { loop: false, follow: true, hero: 3, keys: [
+    X(LIFT(7), { expr: 'calm', fr: 1 }),                                                                                           // 0 = lift_v2 7
+    X(LIFT(5), { expr: 'guilty', head: { tilt: 24 }, fr: 2 }),                                                                     // 1 toward the box
+    X(LIFT(4), { expr: 'guilty', head: { tilt: 26 }, fr: 2 }),                                                                     // 2 over it
+    X(LIFT(3), { expr: 'guilty', head: { tilt: 28 }, fr: 3 }),                                                                     // 3 CONTACT: on the shoe spot
+    X(NOPO(LIFT(2)), { expr: 'guilty', head: { tilt: 27 }, aF: { s: 'open' }, aB: { s: 'open' }, fr: 2 }),                       // 4 the fingers open
+    X(NOPO(LIFT(1)), { expr: 'guilty', head: { tilt: 24 }, fr: 1 }),                                                               // 5 the hands come out
+    X(SAM1, { turn: .4, root: [-.10, -.975], lean: -3, shrug: .14, tuck: .6, head: { tilt: 20, dx: .02 }, expr: 'guilty', lB: lg(-.36, 0, -4), lF: lg(-.04, 0, 3),
+      aF: am(.02, .95, 'relax', -1, 4), aB: am(-.06, .95, 'relax', -1, 3, 'back'), fr: 2 }),                                       // 6 a small step back
+    X(SAM1, { turn: .38, root: [-.12, -.978], lean: -1, shrug: .18, tuck: .65, head: { tilt: 28, dx: .02 }, expr: 'guilty', lB: lg(-.36, 0, -4), lF: lg(-.04, 0, 3),
+      aF: am(.02, .95, 'relax', -1, 4), aB: am(-.06, .95, 'relax', -1, 3, 'back'), fr: 4, settle: 1 })] };                       // 7 a guilty look down (held)
+
+  // ---- S3 exhausted_v2 (0:19.7): on a landing, facing +1: bent over, hands on his knees, a 4-drawing breath loop on 2s
+  // (strain). exhausted_up_v2 (after it): he half straightens (0) and looks up the stair, weary (1, held).
+  const EX = (x2) => X(SAM1, X({ turn: .45, tuck: .3, root: [-.02, -.86], lean: 44, bend: 10, head: { tilt: -6, dx: .06, nl: .8 }, expr: 'strain',
+    lB: lg(-.20, 0, -2), lF: lg(.16, 0, 2), aF: { kn: 'F', ko: [-.10, -.30], s: 'relax', hs: 'relax', b: 1, r: -10, z: 'front' }, aB: { kn: 'B', ko: [-.10, -.30], s: 'relax', hs: 'relax', b: 1, r: -10, z: 'back' } }, x2));
+  NEW.exhausted_v2 = { loop: true, follow: true, keys: [
+    EX({ shrug: .05, tst: .97, fr: 1 }),                                                                                           // out
+    EX({ shrug: .22, tst: 1.02, root: [-.02, -.865], expr: 'strainb', fr: 1 }),                                                     // in: the shoulders heave up
+    EX({ shrug: .30, tst: 1.04, root: [-.02, -.868], head: { tilt: -9 }, expr: 'strainb', fr: 1 }),                                // in
+    EX({ shrug: .12, tst: .99, fr: 1 })] };                                                                                        // out
+  NEW.exhausted_up_v2 = { loop: false, follow: true, after: 'exhausted_v2', hero: 1, keys: [
+    X(SAM1, { turn: .4, tuck: .4, root: [-.01, -.93], lean: 22, bend: 6, shrug: .2, head: { tilt: -12, dx: .05 }, expr: 'meh', lB: lg(-.20, 0, -2), lF: lg(.16, 0, 2),
+      aF: { kn: 'F', ko: [.05, -.80], s: 'relax', hs: 'relax', b: 1, r: -10, z: 'front' }, aB: am(.10, .80, 'relax', -1, 4, 'back'), fr: 2 }),   // 0 half straightens, a hand still on his knee
+    X(SAM1, { turn: .4, tuck: .45, root: [-.01, -.945], lean: 14, bend: 4, shrug: .26, head: { tilt: -30, dx: .03 }, expr: 'meh', lB: lg(-.20, 0, -2), lF: lg(.16, 0, 2),
+      aF: am(.20, .80, 'relax', -1, 4, 'front'), aB: am(.06, .86, 'relax', -1, 4, 'back'), fr: 10, settle: 1 })] };             // 1 looks up the stair: weary (held)
+
+  // ---- S4 circle_tuesday_v2 (0:28): Sam at x 520 facing -1. World's TUESDAY slip (POPW.inviteCard 'tuesday' at s .55:
+  // 132 x 148 px) in his far hand at his chest, face on (held by its bottom edge); the pen in his near hand (holdF 'pen':
+  // info.propF = its tip) rings the word in 4 drawings; then he bends and holds the slip down to the guard at (420, 1250),
+  // held 1.2 s. Calm, not a victory. info.pairHeld = the slip's centre (held.deg its angle; 0 = upright).
+  const CM = 520, CP = (Xp, Yp) => SP(CM, -1, Xp, Yp);
+  const SLIPH = 148 / S01;   // the slip's height at scale 1
+  const SLIP = (c, deg, x2) => { const g0 = add(c, RT([0, SLIPH / 2 - 6], deg)); return GRAB(g0, c, 'grip', 'front', Object.assign({ ra: deg - 90 + 180 * 0 - 0, ao: [.02, .30] }, x2)); };
+  const SC0 = [150, -560];   // the slip's centre at his chest (local)
+  const RING = (th) => add(SC0, [Math.cos(th) * 52, Math.sin(th) * 24 - 10]);
+  const CT = (x2) => X(SAM1, X({ turn: .4, tuck: .5, head: { tilt: 20, dx: .04 }, expr: 'calm', holdF: 'pen', aB: SLIP(SC0, 0) }, x2));
+  NEW.circle_tuesday_v2 = { loop: false, follow: true, hero: 7, keys: [
+    CT({ aF: am(.30, .50, 'grip', -1, 0, 'front', { ra: -120 }), fr: 2 }),                                                                   // 0 the slip up, the pen ready
+    CT({ aF: PEN(RING(Math.PI), -125), fr: 2 }),                                                                                              // 1 the ring: left
+    CT({ aF: PEN(RING(Math.PI * 1.5), -120), head: { tilt: 19 }, fr: 2 }),                                                                    // 2 top
+    CT({ aF: PEN(RING(0), -115), head: { tilt: 20 }, fr: 2 }),                                                                                // 3 right
+    CT({ aF: PEN(RING(Math.PI * .5), -122), head: { tilt: 21 }, fr: 2 }),                                                                     // 4 bottom: round
+    CT({ aF: PEN(add(RING(Math.PI * .9), [0, -30]), -120), head: { tilt: 16 }, fr: 2 }),                                                      // 5 the pen off
+    X(SAM1, { turn: .45, tuck: .4, root: [.04, -.94], lean: 20, bend: 8, head: { tilt: 26, dx: .05 }, expr: 'calm', holdF: 'pen', lB: lg(-.16, 0, -2), lF: lg(.20, 0, 3),
+      aF: am(.10, .70, 'grip', -1, 0, 'front', { ra: -100 }), aB: SLIP(CP(420, 1250), -4), fr: 2 }),                                       // 6 bends: the slip down to the guard
+    X(SAM1, { turn: .45, tuck: .4, root: [.04, -.935], lean: 21, bend: 8, head: { tilt: 28, dx: .05 }, expr: 'calm', holdF: 'pen', lB: lg(-.16, 0, -2), lF: lg(.20, 0, 3),
+      aF: am(.10, .72, 'grip', -1, 0, 'front', { ra: -100 }), aB: SLIP(CP(420, 1250), -2), fr: 14, settle: 1 })] };                       // 7 held there (1.2 s)
+  HELD.circle_tuesday_v2 = [0, 0, 0, 0, 0, 0, -4, -2].map(d => ({ deg: d }));
+
+  // ---- S5 set_down_v2 (0:35): after the carry to the bench, facing +1 at x 700 (the seat's x), the pair cradled at his
+  // chest: he crouches and sets it on the floor at (796, 1480) (= SEAT.x + 96), lets go, and stands, ready for sit_lace on
+  // the seat {x 700, y 1330, floor 1480}. 24 frames. info.pairHeld = the pair's ground point while he holds it (0-3).
+  const SDM = 700, SDP = (Xp, Yp) => SP(SDM, 1, Xp, Yp), G5 = SDP(796, 1480);
+  const CRAD = (g, x2F, x2B) => { const nF = add(g, [2 / S01, 6 / S01]), nB = add(g, [34 / S01, -14 / S01]);   // hands under the soles (World's display pair, unmirrored: facing +1)
+    return { aF: Object.assign({ at: 'aim', ap: nF, ao: [-.34, .04], s: 'relax', b: -1, r: 0, ra: -8, flip: false, hi: 'aim', po: sub(g, nF), z: 'front' }, x2F),
+      aB: Object.assign({ at: 'aim', ap: nB, ao: [-.34, .04], s: 'relax', b: -1, r: 0, ra: -8, flip: true, hi: 'aim', z: 'back' }, x2B) }; };
+  const SDK = (x2) => X(SAM1, X({ turn: .4, tuck: .5, expr: 'calm', lB: lg(-.16, 0, -2), lF: lg(.14, 0, 3) }, x2));
+  NEW.set_down_v2 = { loop: false, follow: true, hero: 3, keys: [
+    SDK(X(CRAD([100, -470]), { head: { tilt: 22, dx: .04 }, fr: 2 })),                                                                    // 0 cradled at his chest
+    SDK(X(CRAD([115, -300]), { root: [0, -.86], lean: 24, bend: 8, head: { tilt: 24, dx: .05 }, lB: lg(-.22, 0, -4), lF: lg(.10, 0, 2), fr: 2 })),   // 1 the crouch begins
+    SDK(X(CRAD(add(G5, [0, -30])), { root: [-.04, -.62], lean: 34, bend: 10, head: { tilt: 26, dx: .05 }, lB: lg(-.26, 0, 30, 1), lF: lg(.10, 0, 4), fr: 2 })),   // 2 low, nearly down
+    SDK(X(CRAD(G5, { s: 'open' }, { s: 'open' }), { root: [-.04, -.60], lean: 35, bend: 10, head: { tilt: 27, dx: .05 }, lB: lg(-.26, 0, 30, 1), lF: lg(.10, 0, 4), fr: 2 })),   // 3 CONTACT: on the floor
+    SDK({ root: [-.04, -.66], lean: 30, bend: 8, head: { tilt: 22, dx: .05 }, lB: lg(-.26, 0, 26, 1), lF: lg(.10, 0, 4), aF: am(.40, .70, 'open', -1, -20, 'front'), aB: am(.30, .72, 'open', -1, -20, 'back'), fr: 1 }),   // 4 lets go
+    SDK({ root: [-.02, -.88], lean: 12, bend: 4, head: { tilt: 16, dx: .04 }, aF: am(.14, .88, 'relax', -1, 4), aB: am(.02, .90, 'relax', -1, 3, 'back'), fr: 1 }),   // 5 rising
+    SDK({ root: [0, -.975], head: { tilt: 14, dx: .04 }, aF: am(.02, .95, 'relax', -1, 4), aB: am(-.06, .95, 'relax', -1, 3, 'back'), fr: 4, settle: 1 })] };   // 6 standing, ready to sit
+
   // ================================================================== register (never replacing an existing pose)
   const names = [];
   for (const n of Object.keys(NEW)) {

@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+// Short 03's render tool (9:16, 1080x1920, 24 fps). Adapted from ep01/src/render_ep.js. Run from anywhere.
+// Every command that opens Chromium runs under the team lock:
+//   /tmp/claude-0/-home-user/8a62f68b-8b0e-5610-a72d-0c00b1ecdab5/scratchpad/chromium_turn.sh node tools/render_s03.js ...
+//
+//   node tools/render_s03.js render                 frames [0, N) -> out/short03_part.mkv (lossless RGB H.264, exactly N
+//                                                   frames, t = frame / 24); N = window.CUES.frames. Prints the stand-ins
+//                                                   the page drew (a delivery with stand-ins is marked provisional)
+//   node tools/render_s03.js render --from F --to F a preview span -> out/preview/short03_F_F'.mkv
+//   node tools/render_s03.js picture                out/short03_part.mkv -> out/short03_picture.mp4 (silent delivery encode:
+//                                                   H.264 High, yuv420p, bt709 matrix + tags, CRF 16, faststart)
+//   node tools/render_s03.js cues                   window.CUES -> design/cues.json
+//   node tools/render_s03.js stills F [F ...]       exact frames -> out/stills/f<F>.png
+//   node tools/render_s03.js board [out.jpg]        the board: window.BOARD key drawings -> out/board/*.png + a contact sheet
+//   node tools/render_s03.js on2s video [--offset F] odd-frame changes outside the 1s windows and cuts (design/cues.json)
+//   node tools/render_s03.js sheet video out.jpg [--cols 6] "F|shot|label" ...   contact sheet of exact frames
+// Delivery: Sound muxes the mix onto out/short03_picture.mp4.
+const fs = require('fs'), path = require('path'), { spawn, spawnSync } = require('child_process');
+const DIR = path.resolve(__dirname, '..'), OUT = path.join(DIR, 'out'), FPS = 24, WD = 1080, HT = 1920;
+const PAGE = 'src/short03.html', MODE = 'short03';
+const argv = process.argv.slice(2), opt = {};
+for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) { const k = argv[i].slice(2), v = argv[i + 1]; if (v == null || v.startsWith('--')) { opt[k] = true; argv.splice(i, 1); } else { opt[k] = v; argv.splice(i, 2); } i--; }
+const [cmd, ...rest] = argv;
+const DELIVERY = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',
+  '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart'];
+const OPTIONAL = /short03\/kit\/(people|world)\.js|ERR_FILE_NOT_FOUND|Failed to load resource/;
+
+async function withPage(fn) {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+  const p = await b.newPage({ viewport: { width: WD, height: HT } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !OPTIONAL.test(m.text())) errs.push(m.text()); });
+  try {
+    await p.goto('file://' + path.join(DIR, PAGE));
+    await p.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
+    return await fn(p);
+  } finally { await b.close(); if (errs.length) { console.log('page errors:', errs.slice(0, 5)); process.exitCode = 1; } }
+}
+const png = async (p, f) => Buffer.from((await p.evaluate(([m, f]) => { window.draw(m, f / 24); return document.getElementById('c').toDataURL('image/png'); }, [MODE, f])).split(',')[1], 'base64');
+function frames(file) {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', file], { encoding: 'utf8' });
+  return parseInt(r.stdout, 10);
+}
+
+async function render() {
+  const t = Date.now();
+  await withPage(async p => {
+    const N = await p.evaluate(() => window.CUES.frames);
+    const f0 = opt.from != null ? +opt.from : 0, f1 = opt.to != null ? Math.min(N, +opt.to) : N, preview = opt.from != null || opt.to != null;
+    if (f1 <= f0) throw new Error(`span [${f0}, ${f1}) empty`);
+    const out = preview ? path.join(OUT, 'preview', `short03_${f0}_${f1}.mkv`) : path.join(OUT, 'short03_part.mkv');
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    const tmp = out + '.tmp.mkv';
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png', '-r', String(FPS), '-i', '-', '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'veryfast', '-pix_fmt', 'bgr24', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let f = f0; f < f1; f++) {
+      const buf = await png(p, f);
+      if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+      if ((f - f0) % 240 === 0) console.log(`short03: frame ${f} (${f - f0}/${f1 - f0})`);
+    }
+    ff.stdin.end(); const code = await new Promise(r => ff.on('close', r));
+    if (code) throw new Error('ffmpeg exited ' + code);
+    const used = await p.evaluate(() => window.S03.standinsUsed());
+    const n2 = frames(tmp);
+    if (n2 !== f1 - f0) throw new Error(`${n2} frames written, expected ${f1 - f0}`);
+    fs.renameSync(tmp, out);
+    if (used.length) { fs.writeFileSync(out.replace(/\.mkv$/, '.standins.txt'), used.join('\n') + '\n'); console.log(`stand-ins drawn (provisional picture): ${used.join(', ')}`); }
+    else fs.rmSync(out.replace(/\.mkv$/, '.standins.txt'), { force: true });
+    console.log(`short03: [${f0}, ${f1}) ${n2} frames -> ${path.relative(DIR, out)} (${Math.round((Date.now() - t) / 1000)} s)`);
+  });
+}
+
+function picture() {
+  const src = path.join(OUT, 'short03_part.mkv');
+  if (!fs.existsSync(src)) throw new Error(path.relative(DIR, src) + ' missing (render it)');
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, 'design', 'cues.json'), 'utf8')), n0 = frames(src);
+  if (n0 !== C.frames) throw new Error(`part has ${n0} frames, cues.json says ${C.frames} (re-render it, or re-run cues)`);
+  const out = path.join(OUT, 'short03_picture.mp4');
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', src, ...DELIVERY, out], { stdio: 'inherit' });
+  if (r.status) throw new Error('ffmpeg failed');
+  const n = frames(out);
+  console.log(`${path.relative(DIR, out)}: ${n} frames = ${(n / FPS).toFixed(3)} s`);
+}
+
+async function cues() {
+  const C = await withPage(p => p.evaluate(() => window.CUES));
+  fs.mkdirSync(path.join(DIR, 'design'), { recursive: true });
+  fs.writeFileSync(path.join(DIR, 'design', 'cues.json'), JSON.stringify(C, null, 1) + '\n');
+  console.log(`design/cues.json: ${C.cues.length} cues, ${C.cuts.length} cuts, ${C.ones.length} 1s windows, ${C.frames} frames (${C.duration} s), vo: ${C.vo}`);
+}
+
+async function stills(fs_) {
+  const dir = path.join(OUT, 'stills'); fs.mkdirSync(dir, { recursive: true });
+  await withPage(async p => { for (const f of fs_.map(Number)) fs.writeFileSync(path.join(dir, `f${f}.png`), await png(p, f)); });
+  console.log(fs_.length, 'stills ->', path.relative(DIR, dir));
+}
+
+async function board(outJpg) {
+  const dir = path.join(OUT, 'board'); fs.mkdirSync(dir, { recursive: true });
+  const rows = await withPage(async p => {
+    const B = await p.evaluate(() => window.BOARD);
+    for (const b of B) { const f = Math.round(b.t * 24); b.f = f; fs.writeFileSync(path.join(dir, `b${b.id}.png`), await png(p, f)); }
+    return B;
+  });
+  const out = outJpg || path.join(OUT, 'short03_board.jpg');
+  contact(rows.map(r => ({ file: path.join(dir, `b${r.id}.png`), head: `${r.id}  ${(r.f / 24).toFixed(2)} s  f${r.f}`, label: r.label })), out, +(opt.cols || 5));
+}
+
+// contact sheet from PNGs (9:16 thumbnails, labels under each)
+function contact(items, out, cols) {
+  const py = `
+import sys, json
+from PIL import Image, ImageDraw, ImageFont
+out, cols, rows = sys.argv[1], int(sys.argv[2]), json.loads(sys.argv[3])
+TW, TH, LH, PAD = 324, 576, 46, 8
+R = (len(rows) + cols - 1) // cols
+sh = Image.new('RGB', (cols * (TW + PAD) + PAD, R * (TH + LH + PAD) + PAD), (24, 24, 28))
+try:
+    f1 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15); f2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 12)
+except Exception:
+    f1 = f2 = ImageFont.load_default()
+dr = ImageDraw.Draw(sh)
+for i, r in enumerate(rows):
+    im = Image.open(r['file']).convert('RGB').resize((TW, TH), Image.LANCZOS)
+    x, y = PAD + (i % cols) * (TW + PAD), PAD + (i // cols) * (TH + LH + PAD)
+    sh.paste(im, (x, y))
+    dr.text((x + 4, y + TH + 4), r['head'], font=f1, fill=(240, 220, 120))
+    dr.text((x + 4, y + TH + 24), r['label'][:52], font=f2, fill=(230, 230, 230))
+sh.save(out, quality=88)
+print(out, sh.size)
+`;
+  const r = spawnSync('python3', ['-c', py, out, String(cols), JSON.stringify(items)], { stdio: 'inherit' });
+  if (r.status) throw new Error('sheet failed');
+}
+
+function sheet(video, out, items) {
+  const cols = +(opt.cols || 6), off = +(opt.offset || 0), dir = path.join(OUT, 'stills', '.sheet'); fs.mkdirSync(dir, { recursive: true });
+  const rows = items.map(s => { const [f, shot, label] = s.split('|'); return { f: +f, shot: shot || '', label: label || '' }; });
+  for (const r of rows) spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', video, '-vf', `select=eq(n\\,${r.f - off})`, '-frames:v', '1', path.join(dir, `f${r.f}.png`)], { stdio: 'inherit' });
+  contact(rows.map(r => ({ file: path.join(dir, `f${r.f}.png`), head: `${r.shot}  ${(r.f / 24).toFixed(2)} s  f${r.f}`, label: r.label })), out, cols);
+}
+
+function on2s(video) {
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, 'design', 'cues.json'), 'utf8')), off = +(opt.offset || 0), Wd = 135, Hd = 240;
+  const raw = spawnSync('ffmpeg', ['-loglevel', 'error', '-i', video, '-vf', `scale=${Wd}:${Hd}:flags=area`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], { maxBuffer: 2 ** 33 }).stdout;
+  const n = raw.length / (Wd * Hd), ones = (C.ones || []).map(o => [o.f0, o.f1]);
+  const cuts = new Set((C.cuts || []).map(c => c.frame)), bad = [];
+  for (let i = 1; i < n; i++) {
+    const f = i + off; if (f % 2 === 0 || cuts.has(f) || ones.some(([a, b]) => f >= a && f <= b)) continue;
+    let s = 0; const A = (i - 1) * Wd * Hd, B = i * Wd * Hd;
+    for (let k = 0; k < Wd * Hd; k++) s += Math.abs(raw[B + k] - raw[A + k]);
+    const m = s / (Wd * Hd); if (m > 0.05) bad.push([f, +(f / 24).toFixed(3), +m.toFixed(3)]);
+  }
+  console.log(n + ' frames; ' + bad.length + ' odd-frame changes outside 1s windows and cuts');
+  bad.slice(0, 60).forEach(b => console.log(b.join('  ')));
+}
+
+(async () => {
+  if (cmd === 'render') await render();
+  else if (cmd === 'picture') picture();
+  else if (cmd === 'cues') await cues();
+  else if (cmd === 'stills') await stills(rest);
+  else if (cmd === 'board') await board(rest[0]);
+  else if (cmd === 'sheet') sheet(rest[0], rest[1], rest.slice(2));
+  else if (cmd === 'on2s') on2s(rest[0]);
+  else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 19).join('\n')); process.exitCode = 1; }
+})().catch(e => { console.error(e.message); process.exit(1); });

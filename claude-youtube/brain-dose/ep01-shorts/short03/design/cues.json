@@ -1,0 +1,655 @@
+{
+ "short": "short03",
+ "title": "Why Eye Contact Makes Your Mind Go Blank",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "frames": 1152,
+ "duration": 48,
+ "vo": "provisional: the PDF timecodes (locked revision, 06 Dec 2026), words spread inside each row; re-time with --words",
+ "provisional": true,
+ "clock": "Short clock: t = 0 is the first frame = 0.000 s of short03 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
+ "note": "frame = round(t*24). kind: cut = picture edit; foley = a sound to sync; sync = an action on a word; text = on-screen text in; music = a hit point. x = screen x of the source (0-1080) for panning. anchor = the word it hangs on.",
+ "cuts": [
+  {
+   "shot": "ECU",
+   "t": 0,
+   "frame": 0,
+   "what": "conversation extreme close-up: the partner's two enormous flat eyes; \"17 x 19\""
+  },
+  {
+   "shot": "TWO1",
+   "t": 7.333,
+   "frame": 176,
+   "what": "conversation two-shot (pull back): Sam waist-up facing the partner; his bubble empties and drifts off"
+  },
+  {
+   "shot": "FACE1",
+   "t": 8.167,
+   "frame": 196,
+   "what": "Sam's face close-up: the pupils slide, pop out and run"
+  },
+  {
+   "shot": "WALL",
+   "t": 9.417,
+   "frame": 226,
+   "what": "the pupil-escape wall: the pupils duck behind a thin line-art wall under a looming eye"
+  },
+  {
+   "shot": "FACE2",
+   "t": 12.333,
+   "frame": 296,
+   "what": "Sam's face close-up: the pupils zip back in"
+  },
+  {
+   "shot": "EXAM",
+   "t": 13.917,
+   "frame": 334,
+   "what": "examiner set: harder and harder question cards; Sam glances, then looks away to answer"
+  },
+  {
+   "shot": "CMP",
+   "t": 24,
+   "frame": 576,
+   "what": "the gaze screen: direct gaze above, averted below, both word tasks dense; push into Sam's head"
+  },
+  {
+   "shot": "OFFICE",
+   "t": 28.417,
+   "frame": 682,
+   "what": "inside Sam's head: the office; giant eyes block the cabinets, then look away and withdraw"
+  },
+  {
+   "shot": "TWO2",
+   "t": 38,
+   "frame": 912,
+   "what": "conversation two-shot: Sam looks aside, retrieves the empty bubble, turns back; 323"
+  }
+ ],
+ "ones": [
+  {
+   "label": "pull-back smear",
+   "t0": 7.167,
+   "t1": 7.333,
+   "f0": 172,
+   "f1": 176
+  },
+  {
+   "label": "pupils pop out",
+   "t0": 8.75,
+   "t1": 8.917,
+   "f0": 210,
+   "f1": 214
+  },
+  {
+   "label": "pupils zip back in",
+   "t0": 12.5,
+   "t1": 12.667,
+   "f0": 300,
+   "f1": 304
+  },
+  {
+   "label": "bubble snap 323",
+   "t0": 46.833,
+   "t1": 47,
+   "f0": 1124,
+   "f1": 1128
+  }
+ ],
+ "cues": [
+  {
+   "id": "s03.cut.ECU",
+   "t": 0,
+   "frame": 0,
+   "kind": "cut",
+   "what": "conversation extreme close-up: the partner's two enormous flat eyes; \"17 x 19\""
+  },
+  {
+   "id": "s03.ecu.stare",
+   "t": 0.417,
+   "frame": 10,
+   "kind": "sync",
+   "what": "the eyes lean in a touch (slow push on 2s) and the pupils dilate",
+   "x": 540,
+   "anchor": "S3_1 Stare"
+  },
+  {
+   "id": "s03.ecu.lids",
+   "t": 2.25,
+   "frame": 54,
+   "kind": "sync",
+   "what": "the lids lower a little: the stare hardens",
+   "x": 540,
+   "anchor": "S3_1 Don't"
+  },
+  {
+   "id": "s03.ecu.q",
+   "t": 3.917,
+   "frame": 94,
+   "kind": "text",
+   "what": "\"17 x 19\" pops in (3 drawings) under the eyes",
+   "x": 505,
+   "anchor": "S3_2 seventeen"
+  },
+  {
+   "id": "s03.ecu.blink",
+   "t": 6.167,
+   "frame": 148,
+   "kind": "foley",
+   "what": "tiny blink (2 drawings): quiet room-tone tick",
+   "x": 540,
+   "anchor": "S3_2 end + 0.75 s"
+  },
+  {
+   "id": "s03.ecu.pullback",
+   "t": 7.167,
+   "frame": 172,
+   "kind": "foley",
+   "what": "pull back: the eyes rush away (2 smear drawings on 1s), zoom lines",
+   "x": 770
+  },
+  {
+   "id": "s03.cut.TWO1",
+   "t": 7.333,
+   "frame": 176,
+   "kind": "cut",
+   "what": "conversation two-shot (pull back): Sam waist-up facing the partner; his bubble empties and drifts off"
+  },
+  {
+   "id": "s03.two.dots",
+   "t": 7.583,
+   "frame": 182,
+   "kind": "foley",
+   "what": "the bubble empties: three dots slip out of it and fall (2 drawings apart)",
+   "x": 430,
+   "anchor": "S3_3 Did"
+  },
+  {
+   "id": "s03.two.drift",
+   "t": 8.083,
+   "frame": 194,
+   "kind": "sync",
+   "what": "the empty bubble drifts off to the left edge (5 drawings)",
+   "x": 200
+  },
+  {
+   "id": "s03.cut.FACE1",
+   "t": 8.167,
+   "frame": 196,
+   "kind": "cut",
+   "what": "Sam's face close-up: the pupils slide, pop out and run"
+  },
+  {
+   "id": "s03.face.slide",
+   "t": 8.333,
+   "frame": 200,
+   "kind": "sync",
+   "what": "his pupils slide to the back corner",
+   "x": 380,
+   "anchor": "S3_3 try"
+  },
+  {
+   "id": "s03.face.escape",
+   "t": 8.75,
+   "frame": 210,
+   "kind": "foley",
+   "what": "PUPIL SLIP: the pupils pop out of his eye (1s) and hop off screen left",
+   "x": 380,
+   "anchor": "S3_3 escape"
+  },
+  {
+   "id": "s03.cut.WALL",
+   "t": 9.417,
+   "frame": 226,
+   "kind": "cut",
+   "what": "the pupil-escape wall: the pupils duck behind a thin line-art wall under a looming eye"
+  },
+  {
+   "id": "s03.wall.run",
+   "t": 9.417,
+   "frame": 226,
+   "kind": "foley",
+   "what": "two pupils scurry in from the right (tiny feet)",
+   "x": 900
+  },
+  {
+   "id": "s03.wall.duck",
+   "t": 9.75,
+   "frame": 234,
+   "kind": "foley",
+   "what": "they duck behind the thin wall",
+   "x": 560,
+   "anchor": "S3_4 Eye"
+  },
+  {
+   "id": "s03.wall.peek",
+   "t": 11.167,
+   "frame": 268,
+   "kind": "sync",
+   "what": "they peek over the wall top",
+   "x": 560,
+   "anchor": "S3_4 thinking"
+  },
+  {
+   "id": "s03.wall.duck2",
+   "t": 11.667,
+   "frame": 280,
+   "kind": "foley",
+   "what": "the looming eye turns to them; they duck again",
+   "x": 560,
+   "anchor": "S3_4 harder"
+  },
+  {
+   "id": "s03.cut.FACE2",
+   "t": 12.333,
+   "frame": 296,
+   "kind": "cut",
+   "what": "Sam's face close-up: the pupils zip back in"
+  },
+  {
+   "id": "s03.face.zip",
+   "t": 12.5,
+   "frame": 300,
+   "kind": "foley",
+   "what": "the pupils zip back into his eye (1s), a little ping",
+   "x": 380
+  },
+  {
+   "id": "s03.cut.EXAM",
+   "t": 13.917,
+   "frame": 334,
+   "kind": "cut",
+   "what": "examiner set: harder and harder question cards; Sam glances, then looks away to answer"
+  },
+  {
+   "id": "s03.exam.card1",
+   "t": 14.083,
+   "frame": 338,
+   "kind": "foley",
+   "what": "card shuffle: the examiner raises card 1 (easy: one line, one ?)",
+   "x": 640,
+   "anchor": "S3_5 Across - 0.25"
+  },
+  {
+   "id": "s03.exam.src1",
+   "t": 14.25,
+   "frame": 342,
+   "kind": "text",
+   "what": "source card [1] wipes on, top left",
+   "x": 300
+  },
+  {
+   "id": "s03.exam.tagIR",
+   "t": 14.583,
+   "frame": 350,
+   "kind": "text",
+   "what": "ILLUSTRATIVE RECONSTRUCTION tag",
+   "x": 260
+  },
+  {
+   "id": "s03.exam.ans1",
+   "t": 15,
+   "frame": 360,
+   "kind": "sync",
+   "what": "Sam answers straight away, looking at the card",
+   "x": 330,
+   "anchor": "S3_5 experiments"
+  },
+  {
+   "id": "s03.exam.file1",
+   "t": 15.667,
+   "frame": 376,
+   "kind": "foley",
+   "what": "card 1 laid on the done pile",
+   "x": 560,
+   "anchor": "S3_5 people"
+  },
+  {
+   "id": "s03.exam.card2",
+   "t": 16.167,
+   "frame": 388,
+   "kind": "foley",
+   "what": "card shuffle: card 2 (harder: four lines)",
+   "x": 640
+  },
+  {
+   "id": "s03.exam.glance2",
+   "t": 16.417,
+   "frame": 394,
+   "kind": "sync",
+   "what": "Sam's eyes flick aside for a moment",
+   "x": 330,
+   "anchor": "S3_5 away (1)"
+  },
+  {
+   "id": "s03.exam.ans2",
+   "t": 17.167,
+   "frame": 412,
+   "kind": "sync",
+   "what": "he answers",
+   "x": 330,
+   "anchor": "S3_5 often"
+  },
+  {
+   "id": "s03.exam.file2",
+   "t": 17.583,
+   "frame": 422,
+   "kind": "foley",
+   "what": "card 2 laid on the done pile",
+   "x": 560,
+   "anchor": "S3_5 as"
+  },
+  {
+   "id": "s03.exam.card3",
+   "t": 17.833,
+   "frame": 428,
+   "kind": "foley",
+   "what": "card shuffle: card 3 (hardest: dense lines, five ?)",
+   "x": 640,
+   "anchor": "S3_5 questions"
+  },
+  {
+   "id": "s03.exam.away3",
+   "t": 18.5,
+   "frame": 444,
+   "kind": "sync",
+   "what": "Sam turns his head away and up to think",
+   "x": 330,
+   "anchor": "S3_5 harder"
+  },
+  {
+   "id": "s03.exam.tryBack",
+   "t": 19.417,
+   "frame": 466,
+   "kind": "sync",
+   "what": "he tries the card again: stuck",
+   "x": 330,
+   "anchor": "S3_5 In"
+  },
+  {
+   "id": "s03.exam.away4",
+   "t": 21,
+   "frame": 504,
+   "kind": "sync",
+   "what": "looks away again",
+   "x": 330,
+   "anchor": "S3_5 looking"
+  },
+  {
+   "id": "s03.exam.ans3",
+   "t": 22,
+   "frame": 528,
+   "kind": "sync",
+   "what": "and the answer comes (looking away)",
+   "x": 330,
+   "anchor": "S3_5 improved"
+  },
+  {
+   "id": "s03.exam.file3",
+   "t": 22.75,
+   "frame": 546,
+   "kind": "foley",
+   "what": "card 3 to the done pile; the examiner's small nod",
+   "x": 560,
+   "anchor": "S3_5 performance"
+  },
+  {
+   "id": "s03.cut.CMP",
+   "t": 24,
+   "frame": 576,
+   "kind": "cut",
+   "what": "the gaze screen: direct gaze above, averted below, both word tasks dense; push into Sam's head"
+  },
+  {
+   "id": "s03.cmp.src2",
+   "t": 24.333,
+   "frame": 584,
+   "kind": "text",
+   "what": "source card [2] wipes on",
+   "x": 300
+  },
+  {
+   "id": "s03.cmp.selA",
+   "t": 25.917,
+   "frame": 622,
+   "kind": "foley",
+   "what": "averted-gaze panel: the word is circled (quick)",
+   "x": 700,
+   "anchor": "S3_6 direct"
+  },
+  {
+   "id": "s03.cmp.selD",
+   "t": 27.667,
+   "frame": 664,
+   "kind": "foley",
+   "what": "direct-gaze panel: the word is circled (late)",
+   "x": 700,
+   "anchor": "S3_6 down"
+  },
+  {
+   "id": "s03.cmp.push",
+   "t": 28,
+   "frame": 672,
+   "kind": "sync",
+   "what": "push into Sam's head (eased in, 5 drawings)",
+   "x": 250,
+   "anchor": "S3_6 but"
+  },
+  {
+   "id": "s03.cut.OFFICE",
+   "t": 28.417,
+   "frame": 682,
+   "kind": "cut",
+   "what": "inside Sam's head: the office; giant eyes block the cabinets, then look away and withdraw"
+  },
+  {
+   "id": "s03.office.in",
+   "t": 28.417,
+   "frame": 682,
+   "kind": "foley",
+   "what": "match cut: the office opens out of his head (iris, 5 drawings); filing-room tone",
+   "x": 560
+  },
+  {
+   "id": "s03.office.tag",
+   "t": 28.833,
+   "frame": 692,
+   "kind": "text",
+   "what": "CONCEPTUAL METAPHOR tag",
+   "x": 260
+  },
+  {
+   "id": "s03.office.find",
+   "t": 29,
+   "frame": 696,
+   "kind": "foley",
+   "what": "a worker pulls a drawer: the giant eye is in the way; he jolts back",
+   "x": 190,
+   "anchor": "S3_6 finding"
+  },
+  {
+   "id": "s03.office.choose",
+   "t": 29.667,
+   "frame": 712,
+   "kind": "sync",
+   "what": "a worker stuck between two word cards; another flusters",
+   "x": 560,
+   "anchor": "S3_6 choosing"
+  },
+  {
+   "id": "s03.office.avert",
+   "t": 33.333,
+   "frame": 800,
+   "kind": "sync",
+   "what": "the giant eyes look away",
+   "x": 540,
+   "anchor": "S3_7 looking"
+  },
+  {
+   "id": "s03.office.withdraw",
+   "t": 34.083,
+   "frame": 818,
+   "kind": "foley",
+   "what": "the eyes withdraw up out of the office (whoosh up, 4 drawings)",
+   "x": 540,
+   "anchor": "S3_7 away"
+  },
+  {
+   "id": "s03.office.label",
+   "t": 34.667,
+   "frame": 832,
+   "kind": "foley",
+   "what": "the board flips: GAZE AVERSION: looking away (a flap)",
+   "x": 510,
+   "anchor": "S3_7 gaze"
+  },
+  {
+   "id": "s03.office.resume",
+   "t": 36,
+   "frame": 864,
+   "kind": "foley",
+   "what": "workers calmly resume sorting: drawers, cards tray to tray (soft paper)",
+   "x": 540,
+   "anchor": "S3_7 It"
+  },
+  {
+   "id": "s03.cut.TWO2",
+   "t": 38,
+   "frame": 912,
+   "kind": "cut",
+   "what": "conversation two-shot: Sam looks aside, retrieves the empty bubble, turns back; 323"
+  },
+  {
+   "id": "s03.two2.aside",
+   "t": 40,
+   "frame": 960,
+   "kind": "sync",
+   "what": "Sam looks aside, up and away from the partner",
+   "x": 330,
+   "anchor": "S3_8 looks"
+  },
+  {
+   "id": "s03.two2.reach",
+   "t": 41,
+   "frame": 984,
+   "kind": "sync",
+   "what": "he reaches for his empty bubble at the left edge",
+   "x": 150,
+   "anchor": "S3_8 answering"
+  },
+  {
+   "id": "s03.two2.grab",
+   "t": 41.5,
+   "frame": 996,
+   "kind": "foley",
+   "what": "grabs the bubble (a soft squeak)",
+   "x": 150,
+   "anchor": "S3_8 you"
+  },
+  {
+   "id": "s03.two2.pull",
+   "t": 41.833,
+   "frame": 1004,
+   "kind": "sync",
+   "what": "pulls it back in (6 drawings)",
+   "x": 300,
+   "anchor": "S3_8 don't"
+  },
+  {
+   "id": "s03.two2.turnBack",
+   "t": 43,
+   "frame": 1032,
+   "kind": "sync",
+   "what": "attention back to the partner (no camera glance)",
+   "x": 330,
+   "anchor": "S3_8 nervous"
+  },
+  {
+   "id": "s03.end.snap",
+   "t": 46.833,
+   "frame": 1124,
+   "kind": "foley",
+   "what": "SPEECH-BUBBLE SNAP: the bubble snaps into place reading 323 (1s)",
+   "x": 430,
+   "anchor": "S3_9 thinking (end)"
+  },
+  {
+   "id": "s03.end.recog",
+   "t": 47.333,
+   "frame": 1136,
+   "kind": "sync",
+   "what": "a tiny beat of recognition (the partner's nod, Sam's calm)",
+   "x": 700
+  },
+  {
+   "id": "s03.end.cut",
+   "t": 48,
+   "frame": 1152,
+   "kind": "cut",
+   "what": "hard cut: end of the Short (no bumper)",
+   "x": 540
+  }
+ ],
+ "T": {
+  "stare": 0.417,
+  "dont": 2.25,
+  "q17": 3.917,
+  "qEnd": 5.401,
+  "blink": 6.167,
+  "ecuOut": 7.333,
+  "two": 7.333,
+  "dots": 7.583,
+  "drift": 8.083,
+  "face": 8.167,
+  "slide": 8.333,
+  "escape": 8.75,
+  "wall": 9.417,
+  "duck": 9.75,
+  "peek": 11.167,
+  "duck2": 11.667,
+  "back": 12.333,
+  "exam": 13.917,
+  "src1": 14.25,
+  "tagIR": 14.583,
+  "card1": 14.083,
+  "ans1": 15,
+  "file1": 15.667,
+  "card2": 16.167,
+  "glance2": 16.417,
+  "ans2": 17.167,
+  "file2": 17.583,
+  "card3": 17.833,
+  "away3": 18.5,
+  "tryBack": 19.417,
+  "away4": 21,
+  "ans3": 22,
+  "file3": 22.75,
+  "cmp": 24,
+  "src2": 24.333,
+  "selA": 25.917,
+  "selD": 27.667,
+  "push": 28,
+  "office": 28.417,
+  "find": 29,
+  "choose": 29.667,
+  "diff": 31.667,
+  "avert": 33.333,
+  "withdraw": 34.083,
+  "label": 34.667,
+  "resume": 36,
+  "conv": 38,
+  "aside": 40,
+  "reach": 41,
+  "grab": 41.5,
+  "pullIn": 41.833,
+  "turnBack": 43,
+  "snap": 46.833,
+  "recog": 47.333,
+  "end": 48,
+  "frames": 1152
+ },
+ "hold": {
+  "after_question": 1.932,
+  "max": 2
+ }
+}

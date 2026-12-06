@@ -434,9 +434,9 @@ Sam's small exhale as he decides is left silent: the narrator's "Nothing" starts
     36 reads 79 % as a heavier footstep (z +2.8).
 - **The cork pops** read 32 % and 75 % (z +2.0, +1.8). Each lands on its frame inside "open", 12 dB clear in its band.
   The window holds the twist, the pop and the pour.
-- **The delivered mp4** (`out/ep01_full.mp4`, the v2 picture):
+- **The delivered mp4** (`out/ep01_full.mp4`, the v2.1 picture; its audio is sample-identical to v2's, AAC stream included):
   - 11154 frames, 464.75 s of video and 464.75 s of audio (AAC 48 kHz, 263 kb/s);
-  - its video stream is MD5-identical to `out/ep01_full_picture.mp4` (57fecf4f8094cf90bd86f52ac3d52aa5);
+  - its video stream is MD5-identical to `out/ep01_full_picture.mp4` (546da73b4c05c8eaeb93fb5b6f0b4b95);
   - the decoded AAC measures −14.02 LUFS and −2.08 dBTP (4x oversampled); ffmpeg reads −14.0 LUFS and −2.1 dBTP;
   - against the WAV, the AAC lags by 0 samples at all 37 story and hero effects.
 - **The timeline of the mp4** (earshot, on its own audio and picture cuts, with the 316 onset- and main-aligned effects

@@ -11,10 +11,10 @@
   at his wall calendar: next month above, today below (bible sheet 03, 9:16 re-staged). Text only inside x 60-950, y 240-1500.
   Shots: A wide (sip, paperwork) > A2 Future Sam medium (the one look to camera) > W1 wide (the tosses) > BD the board
   (two calendars, the source card) > W2 wide (the pile grows, the cloud descends: RESOURCE SLACK; the clink; the note card
-  falls) > C Sam reads the card > E Sam at his calendar (a block moved, a book in its place; the pile lighter) > M wide (the
-  merge) > P Sam, the phone face-down, the book open; hard cut.
-  Kits (read-only): POPW (World), POPP (Characters), BDR (Look); Short 02's poses (ep01-shorts/kit/shorts_people.js, Characters)
-  and props (short02/kit/world.js, POPW.short02) load when they exist; until then S02.standin marks what stands in for them.
+  falls) > C Sam reads the card > E Sam at his calendar (a block moved a week on, a book in its place; the pile lighter) > M
+  wide (the merge) > P Sam: the phone face-down, the book open; hard cut.
+  Kits (read-only): POPW (World), POPP (Characters), BDR (Look); Short 02's poses (ep01-shorts/kit/shorts_people.js,
+  Characters: POPP.shorts) and props (short02/kit/world.js: POPW.short02). S02.standin marks anything still standing in.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block}</style>
 </head>
@@ -23,8 +23,8 @@
 <script src="../../../../pop-test/kit/pop_world.js"></script>
 <script src="../../../../pop-test/kit/pop_people.js"></script>
 <script src="../../../kit/bd_research.js"></script>
-<script src="../../kit/shorts_people.js" onerror="void 0"></script>
-<script src="../kit/world.js" onerror="void 0"></script>
+<script src="../../kit/shorts_people.js"></script>
+<script src="../kit/world.js"></script>
 <script src="s02_timing.js"></script>
 <script src="s02_common.js"></script>
 <script>
@@ -32,71 +32,97 @@
 const { fl12, q12, clamp, lerp, smooth, easeOut, easeIn, dr, pt, say } = S02;
 POPW.setPalette('editorial');
 const BT = BDR.T, SLATE = BT.slate, LINE = '#F6EEDC', INK = BT.ink, PAPER = BT.paper, TAU = Math.PI * 2;
+const K = POPW.short02, PS = POPP.shorts;         // the Short 02 props kit, Characters' Short poses
 const FLOOR = 1480, S = 0.76;                     // both Sams: one man, one month apart (same scale)
-const CLOUD = { x: 560, y: 660, s: 0.8 };         // POPW.cloud: next month, above
+const CLOUD = { x: 560, y: 660, s: 0.8 };         // POPW.cloud: next month, above (seat at (440, 585))
 const SAMX = 330;                                 // Present Sam's mark (facing +1), today, below
 const CAL = { w: 720, h: 624, first: 2, days: 30 };   // BDR.calendar design size (as act 4)
-const WALL = { x: 440, y: 955, k: 0.65 };         // Sam's wall calendar: 468 x 406 at 0.65
-const PILE_S = 0.40;                              // the lap pile (bigger than act 4's .42 at FS_S 1.04: the pile is the subject)
+const WALL = { x: 430, y: 950, k: 0.72 };         // Sam's wall calendar: 518 x 449 (cells 74 x 73)
+const PILE_S = 0.40;                              // the pile's items (the props sheet's play size)
+const BOOK_S = 0.38;                              // Sam's one book (fits a wall-calendar cell)
+const CARD_S = 0.85;                              // the note card: 221 x 153 (reads at 45 px in the C close-up)
+const PHONE_S = 1.2;
 const END = 54;                                   // the hard cut (the PDF's 54 s target): 1296 frames
-const S2 = () => window.POPW && POPW.short02;     // the Short 02 props kit, when it exists
 const W0 = (id, p, k) => say(id, p, k).t0, W1 = (id, p, k) => say(id, p, k).t1;
 
 // ------------------------------------------------------------------ the timeline: every beat hangs on a phrase
 const B = {
   paper: q12(W0('S2_1', 'exploiting')),                 // the paperwork lands beside his cup
-  eye: q12(W0('S2_1', 'unfortunately') + 0.25),         // the look: the eye slides to camera (2 drawings)
-  head: q12(W0('S2_1', "it's you")),                    // ... the head to camera: held 18 drawings (1.5 s)
-  s2: say('S2_2').t0, settle: q12(W0('S2_2', 'settle down')),
-  s3: say('S2_3').t0, names: q12(W0('S2_3', 'researchers')), spare: q12(W0('S2_3', 'more spare time')), spareEnd: q12(W1('S2_3', 'more spare time')),
-  today: q12(W0('S2_3', 'today')), end3: say('S2_3').t1,
+  eye: q12(W0('S2_1', 'unfortunately') + 0.25),         // the look: the eye slides to camera
+  head: q12(W0('S2_1', "it's you")),                    // ... the head to camera: held 36 frames (1.5 s)
+  s2: say('S2_2').t0,
+  s3: say('S2_3').t0, names: q12(W0('S2_3', 'researchers')), spare: q12(W0('S2_3', 'more spare time')), today: q12(W0('S2_3', 'today')),
   s4: say('S2_4').t0, explained: q12(W0('S2_4', 'explained')), something: q12(W0('S2_4', 'something called')), slack: q12(W0('S2_4', 'resource slack')),
-  but: q12(W0('S2_4', 'But')), problem: q12(W0('S2_4', 'problem')), end4: say('S2_4').t1,
-  s5: say('S2_5').t0, before: q12(W0('S2_5', 'Before')), release: q12(W0('S2_5', 'something')), question: q12(W0('S2_5', 'question')),
-  what: q12(W0('S2_5', 'what will')), end5: say('S2_5').t1,
+  but: q12(W0('S2_4', 'But')), problem: q12(W0('S2_4', 'problem')),
+  s5: say('S2_5').t0, before: q12(W0('S2_5', 'Before')), release: q12(W0('S2_5', 'something')), question: q12(W0('S2_5', 'question')), what: q12(W0('S2_5', 'what will')),
   s6: say('S2_6').t0, room: q12(W0('S2_6', 'make room')), move: q12(W0('S2_6', 'Move another')), commitment: q12(W0('S2_6', 'commitment')),
-  smaller: q12(W0('S2_6', 'start smaller')), place: q12(W0('S2_6', 'realistic place')), calendar: q12(W0('S2_6', 'calendar')), end6: say('S2_6').t1,
+  smaller: q12(W0('S2_6', 'start smaller')), giveIt: q12(W0('S2_6', 'give it')), place: q12(W0('S2_6', 'realistic place')), calendar: q12(W0('S2_6', 'calendar')),
   s7: say('S2_7').t0, tomorrow: q12(W0('S2_7', 'tomorrow')), inhabited: q12(W0('S2_7', 'inhabited')), organized: q12(W0('S2_7', 'organized')),
-  exhausted: q12(W0('S2_7', 'less exhausted')), version: q12(W0('S2_7', 'version')), you7: q12(W0('S2_7', 'you')), end7: say('S2_7').t1,
-  s8: say('S2_8').t0, just: q12(W0('S2_8', 'just you')), another: q12(W0('S2_8', 'another')), worth: q12(W0('S2_8', 'worth')), problems: q12(W0('S2_8', 'problems')),
-  end8: say('S2_8').t1,
+  exhausted: q12(W0('S2_7', 'less exhausted')), you7: q12(W0('S2_7', 'you')),
+  s8: say('S2_8').t0, worth: q12(W0('S2_8', 'worth')), problems: q12(W0('S2_8', 'problems')),
 };
-B.back = q12(B.head + 1.5);                               // the head back (the look: 18 drawings)
-// the tosses: released on their words, 10 drawings in the air, landing on the pile beside his cup
+// §1 the look (sip_look: 0 a sip, 1 the cup down a little, 2 the eye, 3 the head held 1.5 s, 4 the head back)
+B.look0 = q12(B.eye - 14 / 24);
+B.back = q12(B.head + 1.5);
+B.lookEnd = q12(B.back + 4 / 24);                        // sip_look 4 is the last of it: accept_s2's rest from here
+// §2 the tosses: released on their words (toss_up / toss_up_small at frame 10, toss_flick at frame 8), 10 drawings in the air
 const TOSS_AIR = 10;
-B.toss = [['gymbag', q12(W0('S2_2', 'work out'))], ['books', q12(W0('S2_2', 'book'))], ['tickets', q12(W0('S2_2', 'trip'))]];
-// the pile grows again under "resource slack" (dropping in from above the frame), the cloud descends under it
-B.drops = [['invite_birthday', B.explained], ['project', B.something], ['voucher', B.slack], ['invite_dinner', B.but]];
-B.descend0 = q12(B.s4 + 0.25); B.descend1 = q12(B.problem - 0.08);
-B.clink = q12(B.problem + 0.33);                          // the cup set down on the saucer: the one clink
-B.cardOut = B.before;                                     // the note card out of his vest
-B.cardGo = B.release;                                     // ... let go over the cloud's edge
-B.catch = B.question;                                     // ... Sam catches it at his chest
-// §6: the calendar
-B.reach = q12(B.room + 0.25);                            // the hand to the square (day CLEAR)
-B.lift = B.move;                                          // the block lifts out ...
-B.moved = q12(B.commitment + 0.25);                       // ... and is set on day MOVE_TO (a week later)
-B.book = B.smaller;                                       // one book (start smaller) comes up in his hand
-B.placed = q12(B.place + 0.17);                           // ... and lands in the cleared square
-B.lighter = q12(B.placed + 2 / 12);                       // the books leave Future Sam's pile; the cloud rises a step
-// §7: the merge (sheet 03's six drawings), spread on the line
+// the script's items only (the coordinator): paperwork, the gym bag (terracotta), hardbacks, tickets. id = the item
+const ITEM = {
+  paper1: { kind: 'paperwork', o: { n: 5 } }, bag: { kind: 'gymbag', o: {} }, books: { kind: 'hardbacks', o: { n: 3 } }, tix: { kind: 'tickets', o: {} },
+  paper2: { kind: 'paperwork', o: { n: 3 } }, books2: { kind: 'hardbacks', o: { n: 2 } }, tix2: { kind: 'tickets', o: {} }, paper3: { kind: 'paperwork', o: { n: 4 } },
+};
+const BOOK_IDS = ['books', 'books2'];             // they leave Future Sam's pile when Sam gives one book a place now
+const TOSSES = [
+  { id: 'bag', pose: 'toss_up', rel: q12(W0('S2_2', 'work out')) },
+  { id: 'books', pose: 'toss_up_small', rel: q12(W0('S2_2', 'book')) },
+  { id: 'tix', pose: 'toss_flick', rel: q12(W0('S2_2', 'trip')) },
+];
+TOSSES.forEach(x => { x.start = q12(x.rel - S02.frameOfDrawing(x.pose, PS.release(x.pose)) / 24); x.land = q12(x.rel + TOSS_AIR / 12); });
+// what lands on the pile, in order: the paperwork and §4's four from above the frame (a plain drop, 6 drawings), the tosses
+const SKY_N = 6;
+const ARRIVALS = [{ id: 'paper1', land: B.paper, from: 'sky' }]
+  .concat(TOSSES.map(x => ({ id: x.id, land: x.land, from: 'toss', toss: x })))
+  .concat([['paper2', B.explained], ['books2', B.something], ['tix2', B.slack], ['paper3', B.but]].map(([id, land]) => ({ id, land, from: 'sky' })));
+ARRIVALS.forEach(a => a.start = a.from === 'sky' ? q12(a.land - SKY_N / 12) : a.toss.rel);
+// §4 the cloud descends under it (eased, on 2s); the cup goes down (cup_down: CLINK on its drawing 2, frame 8)
+B.descend0 = q12(B.s4 + 0.25); B.descend1 = q12(B.problem);
+B.cup0 = B.but; B.clink = q12(B.cup0 + 8 / 24);
+// §5 note_drop after cup_down (26 frames): 0-6 on its exposures (3 = the card out), 6 held, 7 RELEASE on "something",
+// 8-9 he watches it down (held to the catch), 10-13 back to the cup
+B.drop0 = q12(B.cup0 + 26 / 24); B.cardOut = q12(B.drop0 + S02.frameOfDrawing('note_drop', 3) / 24);
+B.cardGo = B.release; B.catch = B.question;
+// §6 the calendar (calendar_clear: 0 looks, 1 in, 2 grips, 3 out, 4 down a week, 5 lets go, 6 the book to the near hand,
+// 7 up, 8 CONTACT, 9 a pat, 10 a step back, 11-12 a breath)
+B.reach = q12(B.room + 0.25);
+B.lift = B.move;
+B.moved = q12(B.commitment + 0.25);
+B.book = B.smaller;
+B.up = B.giveIt;
+B.placed = q12(B.place + 0.17);
+B.lighter = q12(B.placed + 4 / 12);                       // the books leave Future Sam's pile; the cloud rises a step
+B.stepBack = B.calendar;
+// §7 the merge (sheet 03's six drawings), spread on the line
 const M = {};
-M.sink = B.tomorrow;                                      // 2 the cloud sinks (6 drawings), he gets up with the pile
-M.slide = B.inhabited;                                    // 3 he slides into place (8 drawings: a longer way down than act 4)
+M.sink = B.tomorrow;                                      // 2 the cloud sinks (6 drawings), he gets up with what is left
+M.slide = B.inhabited;                                    // 3 he slides down into place
 M.overlap = q12(B.organized + 0.17);                      // 4 two outlines, one place
 M.just = B.exhausted;                                     // 5 just Sam
-M.stack0 = q12(B.you7 - 6 / 12);                          // 6 under the stack: one item a drawing, the last on "you"
-// §8
-B.ring = q12(B.s8 + 0.08);                                // the phone rings (face up, glowing)
-B.turn = q12(B.worth - 0.17);                             // the hand turns it face down (3 drawings)
-B.down = q12(B.turn + 4 / 12);                            // face down: the ring stops
-B.open = q12(B.problems + 0.17);                          // the book opens (3 drawings), reading
-// shots
+const REST = ['paper1', 'bag', 'tix', 'paper2', 'tix2', 'paper3'];
+M.stack0 = q12(B.you7 - (REST.length - 1) / 12);          // 6 under the stack: one item a drawing, the last on "you"
+// §8 phone_down_read: 0-1 watches it ring, 2 the hand over it, 3 takes it, 4 on edge (the ring stops), 5 face down,
+// 6 the hand back, 7 the book up, 8 it opens, 9-10 reading, held to the hard cut
+B.ring = q12(B.s8 + 0.08);
+B.turn = q12(B.worth - 0.25);                            // phone_down_read 2
+B.ringOff = q12(B.turn + S02.frameOfDrawing('phone_down_read', 4) / 24 - S02.frameOfDrawing('phone_down_read', 2) / 24);
+B.down = q12(B.turn + 8 / 24 + 2 / 24);
+B.open = q12(B.problems + 0.17);                         // phone_down_read 8
+
 const SHOTS = [
-  { id: 'A', t0: 0, what: 'wide: Future Sam sips on his cloud (next month, above); Present Sam below; the paperwork lands beside the cup' },
+  { id: 'A', t0: 0, what: 'wide: Future Sam sips on his cloud (next month, above); Present Sam below with his gym bag; the paperwork lands beside the cup' },
   { id: 'A2', t0: q12(W0('S2_1', 'And') - 0.08), what: 'Future Sam medium: the eye, then the head to camera on "it\'s you" (his one look), held' },
   { id: 'W1', t0: q12(B.s2 - 0.1), what: 'wide: Sam tosses up the gym bag, the books, the tickets; they land round the teacup; Future Sam nods' },
-  { id: 'BD', t0: q12(B.s3 - 0.1), what: 'board: Future Sam\'s almost empty page above, Sam\'s crowded page below; the source card' },
+  { id: 'BD', t0: q12(B.s3 - 0.1), what: 'board: Future Sam\'s almost empty month above, Sam\'s crowded month below; the source card' },
   { id: 'W2', t0: q12(B.s4 - 0.1), what: 'wide: the pile grows, the cloud slowly descends; RESOURCE SLACK; the clink; the note card falls' },
   { id: 'C', t0: q12(B.what - 0.25), what: 'Sam medium: the card in his hands, WHAT WILL BE DIFFERENT THEN?' },
   { id: 'E', t0: q12(B.s6 - 0.1), what: 'Sam at his calendar: a block moved a week on, one book in the cleared square; Future Sam\'s pile lighter' },
@@ -109,111 +135,40 @@ const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1
 // ------------------------------------------------------------------ helpers
 function fill(g, c) { g.fillStyle = c; g.fillRect(0, 0, 1080, 1920); }
 function withCam(g, cam, fn) { g.save(); g.translate(cam.x, cam.y); g.scale(cam.scale, cam.scale); try { fn(); } finally { g.restore(); } }
-const camOn = (px, py, z, sx, sy) => ({ x: (sx == null ? 540 : sx) - px * z, y: (sy == null ? 960 : sy) - py * z, scale: z });
+const camOn = (px, py, z, sx, sy) => ({ x: sx - px * z, y: sy - py * z, scale: z });
 const CAM1 = { x: 0, y: 0, scale: 1 };
 function toSetOf(g) { const inv = g.getTransform().inverse(); return v => { const p = pt(v); if (!p) return null; const q = inv.transformPoint(new DOMPoint(p.x, p.y)); return { x: q.x, y: q.y }; }; }
-// a drop-in (act 4): 2 drawings falling (stretched), a squash, a settle, on 2s. Props only (never Future Sam).
-const DROP = [[-380, 0.92, 1.12], [-110, 0.95, 1.07], [0, 1.08, 0.9], [0, 1.02, 0.98]];
-function dropIn(g, t, t0, x, y, draw, k) {
-  const d = dr(t, t0); if (d < 0) return false;
-  const [dy, sx, sy] = d < DROP.length ? DROP[d] : [0, 1, 1];
-  g.save(); g.translate(x, y + dy * (k || 1)); g.scale(sx, sy); draw(g); g.restore(); return true;
-}
-function figureBox(info) {   // a rough box round a drawn figure (for the stand-in mark), page px
-  const xs = [], ys = [];
-  for (const k of ['head', 'handF', 'handB', 'footF', 'footB', 'hip', 'top', 'chest']) { const p = pt(info[k]); if (p) { xs.push(p.x); ys.push(p.y); } }
-  const x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + 30, y0 = Math.min(...ys) - 40, y1 = Math.max(...ys) + 10;
-  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-}
-function poseStandin(g, name, info) { const b = figureBox(info); S02.standin(g, 'pose:' + name, b.x, b.y, b.w, b.h); }
-
-// ------------------------------------------------------------------ props: the Short 02 kit, or stand-ins drawn here
-const EP01_KINDS = new Set(['moving', 'favour', 'project', 'invite_birthday', 'invite_dinner', 'invite_wedding', 'books', 'voucher', 'shoebox']);
-function itemDraw(g, kind, x, y, s, o) {   // one pile item, origin = its bottom centre -> {w, h, top}
-  o = o || {};
-  const K = S2();
-  if (K && K.stackItem && (EP01_KINDS.has(kind) || (K.KINDS ? K.KINDS.includes(kind) : true))) { try { return K.stackItem(g, kind, x, y, s, o); } catch (e) { /* fall through to a stand-in */ } }
-  if (EP01_KINDS.has(kind)) return POPW.stackItem(g, kind, x, y, s, o);
-  // stand-ins (flat, wordless): a duffel, two fanned tickets, a sheaf of ruled paper
-  g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s); g.lineWidth = 2.75 / s * Math.max(0.6, s); g.strokeStyle = INK; g.lineJoin = 'round';
-  let r;
-  if (kind === 'gymbag') {
-    g.fillStyle = BT.plum; g.beginPath(); g.roundRect(-115, -110, 230, 110, 48); g.fill(); g.stroke();
-    g.fillStyle = '#5E4A6E'; g.beginPath(); g.roundRect(-115, -110, 46, 110, [48, 0, 0, 48]); g.fill(); g.stroke(); g.beginPath(); g.roundRect(69, -110, 46, 110, [0, 48, 48, 0]); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(-50, -104); g.quadraticCurveTo(0, -170, 50, -104); g.lineWidth *= 2.2; g.stroke();
-    r = { w: 230, h: 110, top: { x: 0, y: -104 } };
-  } else if (kind === 'tickets') {
-    for (const [dx, a, c] of [[-14, -0.12, BT.cream], [14, 0.1, BT.blush]]) { g.save(); g.translate(dx, -20); g.rotate(a); g.fillStyle = c; g.beginPath(); g.roundRect(-90, -22, 180, 44, 6); g.fill(); g.stroke(); g.setLineDash([5, 5]); g.beginPath(); g.moveTo(40, -20); g.lineTo(40, 20); g.stroke(); g.setLineDash([]); g.restore(); }
-    r = { w: 200, h: 44, top: { x: 0, y: -40 } };
-  } else if (kind === 'paperwork') {
-    for (let i = 0; i < 4; i++) { const yy = -8 - i * 9, dx = [0, 7, -6, 4][i]; g.fillStyle = BT.white; g.beginPath(); g.moveTo(-96 + dx, yy + 8); g.lineTo(96 + dx, yy + 8); g.lineTo(84 + dx, yy - 16); g.lineTo(-84 + dx, yy - 16); g.closePath(); g.fill(); g.stroke(); }
-    g.save(); g.globalAlpha = 0.45; g.lineWidth *= 0.6; for (let j = 0; j < 3; j++) { g.beginPath(); g.moveTo(-60, -43 - j * 6 + 4); g.lineTo(60, -43 - j * 6 + 4); g.stroke(); } g.restore();
-    r = { w: 192, h: 52, top: { x: 0, y: -50 } };
-  } else { g.fillStyle = BT.rose; g.fillRect(-100, -60, 200, 60); r = { w: 200, h: 60, top: { x: 0, y: -60 } }; }
-  g.restore();
-  if (g.canvas && g.canvas.width > 8) S02.standin(g, 'prop:' + kind, x - 120 * s, y + (r.top.y - 30) * s, 240 * s, (-r.top.y + 40) * s);
-  return { w: r.w * s, h: r.h * s, top: { x: x + r.top.x * s, y: y + r.top.y * s } };
-}
+const lerpP = (a, b, u) => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u) });
+const rotV = (v, r) => ({ x: v.x * Math.cos(r) - v.y * Math.sin(r), y: v.x * Math.sin(r) + v.y * Math.cos(r) });
 const PROBE = () => S02.ctx4();
-// the pile: per-kind scatter (so taking one out leaves the others as they were)
-const SCAT = { paperwork: [0, -0.02], gymbag: [5, 0.04], books: [-4, -0.03], tickets: [6, 0.06], invite_birthday: [-6, -0.04], project: [3, 0.02],
-  voucher: [-3, -0.05], invite_dinner: [5, 0.03] };
-function pileLayout(base, kinds, s) {
-  let x = base.x, y = base.y; const out = [];
-  for (const kind of kinds) { const [dx, rot] = SCAT[kind] || [0, 0], it = itemDraw(PROBE(), kind, x + dx * s * 2, y, s, { rot }); out.push({ kind, x: x + dx * s * 2, y, rot, top: it.top }); x = base.x; y = it.top.y; }
+// a pose played in segments: [[t0, d0, dHold]]: from t0 the pose plays from drawing d0 on its own exposures, holding at
+// dHold (default its last drawing), until the next segment
+function segDrawing(pose, list, t) {
+  let s = list[0]; for (const x of list) if (t >= x[0] - 1e-6) s = x;
+  const X = S02.expo(pose), F = Math.floor((t - s[0]) * 24 + 1e-6), stop = s[2] == null ? X.length - 1 : s[2];
+  let d = s[1], f = 0; while (d < stop && F >= f + X[d].frames) { f += X[d].frames; d++; }
+  return d;
+}
+const lastAtOrBefore = (list, t) => { let r = null; for (const x of list) if (t >= x - 1e-6) r = x; return r; };
+
+// ------------------------------------------------------------------ props (POPW.short02 for the new kinds, POPW for Ep01's)
+function itemDraw(g, id, x, y, s, o) { const it = ITEM[id]; return K.stackItem(g, it.kind, x, y, s, Object.assign({}, it.o, o || {})); }   // origin = bottom centre -> {w, h, top}
+// the pile: per-kind scatter, so taking one out leaves the others as they lay (what was above it drops onto what was below)
+const SCAT = { paper1: [0, -0.02], bag: [5, 0.04], books: [-4, -0.03], tix: [6, 0.06], paper2: [-6, 0.04], books2: [3, -0.02], tix2: [-3, -0.05], paper3: [5, 0.03] };
+function pileLayout(base, ids, s) {
+  let y = base.y; const out = [];
+  for (const id of ids) { const [dx, rot] = SCAT[id] || [0, 0], x = base.x + dx * s * 2, it = itemDraw(PROBE(), id, x, y, s, { rot }); out.push({ id, x, y, rot }); y = it.top.y; }
   return { items: out, top: { x: base.x, y } };
 }
-function pileDraw(g, layout, skip) { layout.items.forEach((it, i) => { if (!skip || !skip(it, i)) itemDraw(g, it.kind, it.x, it.y, PILE_S, { rot: it.rot }); }); }
-
-// the single book (Sam's): closed (in a hand / upright in a square) or open. Stand-in until POPW.short02.book.
-function bookDraw(g, x, y, s, o) {
-  o = o || {}; const K = S2();
-  if (K && K.book) return K.book(g, x, y, s, o);
-  g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s); g.strokeStyle = INK; g.lineWidth = 2.75 / Math.max(0.4, s) * 0.6; g.lineJoin = 'round';
-  const op = clamp(o.open || 0, 0, 1);
-  if (op < 0.5) {   // closed, front cover to us, origin = the bottom of the spine (its left edge)
-    g.fillStyle = BT.forest; g.beginPath(); g.roundRect(0, -160, 120, 160, 5); g.fill(); g.stroke();
-    g.fillStyle = BT.cream; g.fillRect(112, -154, 6, 148);
-    g.strokeStyle = BT.ochre; g.lineWidth *= 1.2; g.beginPath(); g.moveTo(16, -150); g.lineTo(16, -10); g.stroke();
-  } else {          // open, the two pages spread
-    g.fillStyle = BT.forest; g.beginPath(); g.roundRect(-126, -164, 252, 168, 6); g.fill(); g.stroke();
-    g.fillStyle = BT.white; g.beginPath(); g.moveTo(0, -150); g.quadraticCurveTo(-60, -166, -118, -156); g.lineTo(-118, -4); g.quadraticCurveTo(-60, -14, 0, 2); g.quadraticCurveTo(60, -14, 118, -4); g.lineTo(118, -156); g.quadraticCurveTo(60, -166, 0, -150); g.closePath(); g.fill(); g.stroke();
-    g.save(); g.globalAlpha = 0.35; for (let j = 0; j < 7; j++) for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 16, -128 + j * 17); g.lineTo(sx * 100, -132 + j * 17); g.stroke(); } g.restore();
-  }
-  g.restore();
-  if (g.canvas && g.canvas.width > 8) S02.standin(g, 'prop:book', x - (op < 0.5 ? 0 : 126) * s - 6, y - 170 * s, (op < 0.5 ? 126 : 252) * s + 12, 176 * s);
-  return { spine: { x, y } };
+// an item held in a hand, centred on c (info.pairHeld) at rot: its origin (bottom centre) is half its height below
+function itemAt(g, kind, c, rot, s, lay) {
+  const r = itemDraw(PROBE(), kind, 0, 0, s, { rot: 0, lay }), o = rotV({ x: 0, y: r.h / 2 }, rot);
+  return itemDraw(g, kind, c.x + o.x, c.y + o.y, s, { rot, lay });
 }
-// the phone lying on the pile top. Stand-in: World's notification phone, laid on its back (a flat slab, the glow only
-// round its notification) until POPW.short02.phoneFlat.
-function phoneFlatDraw(g, x, y, s, o) {
-  o = o || {}; const K = S2();
-  if (K && K.phoneFlat) return K.phoneFlat(g, x, y, s, o);
-  g.save(); g.translate(x, y); g.scale(s, s); g.lineWidth = 2.75; g.strokeStyle = INK;
-  const turn = clamp(o.turn || 0, 0, 1), sy = Math.abs(Math.cos(turn * Math.PI)), up = turn < 0.5;
-  g.translate(0, -8); g.scale(1, Math.max(0.12, sy));
-  g.fillStyle = up ? '#26323F' : INK; g.beginPath(); g.roundRect(-48, -14, 96, 28, 7); g.fill(); g.stroke();
-  if (up && o.notif) { g.strokeStyle = BT.glow2; g.lineWidth = 4; g.beginPath(); g.roundRect(-36, -9, 50, 18, 4); g.stroke();
-    if (o.rings) { g.lineWidth = 3; g.beginPath(); g.roundRect(-58, -22, 116, 44, 12); g.stroke(); } }
-  g.restore();
-  if (o.notif && up && o.buzz) { g.save(); g.strokeStyle = BT.glow2; g.lineWidth = 3 * s; g.lineCap = 'round'; const b = o.buzz;
-    for (const sx of [-1, 1]) for (let i = 0; i < 2; i++) { g.beginPath(); g.arc(x + sx * (62 + i * 12) * s, y - 14 * s, (10 + i * 8) * s, sx > 0 ? -0.9 : Math.PI - 0.5 + 0.0, sx > 0 ? 0.5 : Math.PI + 0.9); g.stroke(); } g.restore(); void b; }
-  if (g.canvas && g.canvas.width > 8) S02.standin(g, 'prop:phoneFlat', x - 70 * s, y - 50 * s, 140 * s, 60 * s);
-  return { grip: { x: x + 40 * s, y: y - 10 * s } };
-}
-// the lavender note card (Future Sam's): WHAT WILL BE DIFFERENT THEN? Stand-in until POPW.short02.noteCard.
-const NOTE = ['WHAT WILL BE', 'DIFFERENT', 'THEN?'];
-function noteCardDraw(g, x, y, s, o) {
-  o = o || {}; const K = S2();
-  if (K && K.noteCard) return K.noteCard(g, x, y, s, o);
-  g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s * (o.sx || 1), s * (o.sy || 1));
-  g.fillStyle = BT.lavenderPale; g.strokeStyle = '#5E4F8F'; g.lineWidth = 3; g.beginPath(); g.roundRect(-130, -90, 260, 180, 10); g.fill(); g.stroke();
-  BDR.font(g, 'label', 30); g.fillStyle = BT.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  NOTE.forEach((l, i) => g.fillText(l, 3, -26 + i * 40));
-  if ('letterSpacing' in g) g.letterSpacing = '0px';
-  g.restore();
-  if (g.canvas && g.canvas.width > 8) S02.standin(g, 'prop:noteCard', x - 140 * s, y - 100 * s, 280 * s, 200 * s);
-  return { centre: { x, y }, w: 260 * s, h: 180 * s };
+function bookAt(g, c, s, o) {   // the book centred on c (closed: 124 x 170 at s 1, origin = the spine's bottom)
+  o = o || {}; const open = o.open || 0, w = (open >= 0.5 ? -124 : 0) + 124 / 2 * (open >= 0.5 ? 0 : 1), r = o.rot || 0;
+  const off = rotV({ x: open >= 0.5 ? 0 : -62 * s, y: 85 * s * (o.view === 'threeQuarter' ? 0.72 : 1) }, r); void w;
+  return K.book(g, c.x + off.x, c.y + off.y, s, Object.assign({}, o, { rot: r }));
 }
 
 // ------------------------------------------------------------------ calendars (BDR.calendar, wordless: no title, letters or numbers)
@@ -222,16 +177,17 @@ function calPage(g, x, y, k, o) {
   const r = BDR.calendar(g, 0, 0, CAL.w, CAL.h, Object.assign({ first: CAL.first, days: CAL.days, ink: BT.forest, weekdays: false, numbers: false }, o));
   g.restore(); return r;
 }
-const cellOf = day => { const i = CAL.first + day - 1, cw = CAL.w / 7, chh = (CAL.h - 114) / 5; return { x: (i % 7) * cw, y: 114 + Math.floor(i / 7) * chh, w: cw, h: chh }; };
+const CHH = (CAL.h - 114) / 5, CW = CAL.w / 7;
+const cellOf = day => { const i = CAL.first + day - 1; return { x: (i % 7) * CW, y: 114 + Math.floor(i / 7) * CHH, w: CW, h: CHH }; };
 // Sam's month, crowded (act 4's TODAY blocks + D1's extra: every day taken); Future Sam's, almost empty (two blocks)
 const TODAY_BLOCKS = [[3, 'burnt', .42], [4, 'slate', .3], [5, 'terracotta', .5], [6, 'burnt', .36], [9, 'slate', .46], [10, 'terracotta', .34],
   [11, 'burnt', .55], [12, 'slate', .4], [13, 'terracotta', .3], [16, 'burnt', .44], [17, 'terracotta', .5], [18, 'slate', .32], [19, 'burnt', .4],
   [20, 'terracotta', .46], [23, 'slate', .38], [24, 'burnt', .5], [25, 'terracotta', .36], [26, 'slate', .44], [27, 'burnt', .3], [30, 'terracotta', .4],
-  [1, 'slate', .4], [2, 'burnt', .5], [7, 'terracotta', .44], [8, 'burnt', .34], [14, 'burnt', .5], [15, 'slate', .42], [21, 'terracotta', .34],
+  [1, 'slate', .4], [2, 'burnt', .5], [7, 'terracotta', .44], [8, 'burnt', .34], [14, 'burnt', .46], [15, 'slate', .42], [21, 'terracotta', .34],
   [22, 'slate', .48], [28, 'burnt', .38], [29, 'slate', .44]].map(([day, c, h]) => ({ day, colour: BT[c], h }));
 const TODAY_ORDER = [2, 9, 15, 5, 12, 0, 18, 7, 13, 3, 16, 10, 1, 19, 6, 14, 8, 17, 4, 11, 24, 20, 27, 22, 29, 21, 25, 23, 28, 26];
 const NEXT_BLOCKS = [{ day: 14, colour: BT.lavender, h: 0.42 }, { day: 23, colour: BT.lavender, h: 0.3 }];
-const CLEAR = 14, MOVE_TO = 21;                   // the cleared square (a burnt .5) and where its block goes (a week later, onto a .34)
+const CLEAR = 14, MOVE_TO = 21;                   // the cleared square (in his reach) and where its block goes: a week later, onto a .34
 const JOSTLE = [5, 3, -1];
 function todayJostled(d) {   // act 4's B3: each lands squashed for a drawing and shoulders its landed neighbours aside
   const n = d < 0 ? 0 : Math.min(TODAY_ORDER.length, d + 1), out = [];
@@ -245,261 +201,234 @@ function todayJostled(d) {   // act 4's B3: each lands squashed for a drawing an
   }
   return out;
 }
-function drawBlocks(g, blocks) {   // in page design px (inside calPage's transform)
-  const cw = CAL.w / 7, chh = (CAL.h - 114) / 5;
+function drawBlocks(g, blocks) {   // in page design px (inside calPage's transform); lift = px above the cell's floor
   for (const b of blocks) {
-    const c = cellOf(b.day), bh = b.h * chh * (b.land ? 0.86 : 1), sw = b.land ? 8 : 0;
-    g.fillStyle = b.colour; g.beginPath(); g.roundRect(c.x + 8 - sw / 2 + (b.dx || 0), c.y + chh - bh - 8 - (b.lift || 0), cw - 16 + sw, bh, 6); g.fill();
+    const c = cellOf(b.day), bh = b.h * CHH * (b.land ? 0.86 : 1), sw = b.land ? 8 : 0;
+    g.fillStyle = b.colour; g.beginPath(); g.roundRect(c.x + 8 - sw / 2 + (b.dx || 0), c.y + CHH - bh - 8 - (b.lift || 0), CW - 16 + sw, bh, 6); g.fill();
   }
 }
+function calCell(day, fy) { const c = cellOf(day), k = WALL.k; return { x: WALL.x + (c.x + c.w / 2) * k, y: WALL.y + (c.y + c.h * (fy == null ? 0.55 : fy)) * k }; }
 
-// ------------------------------------------------------------------ Future Sam on the cloud
-const cloudDy = t => {   // the cloud's descent under the pile (§4, eased, on 2s) and the step back up when the books go (§6)
+// ------------------------------------------------------------------ the cloud and Future Sam
+const cloudDy = t => {   // the descent under the pile (§4, eased, on 2s) and the step back up when the books go (§6)
   let dy = 0; const D = 130, R = 46;
   if (t >= B.descend0) { const n = Math.round((B.descend1 - B.descend0) * 12), d = Math.min(n, dr(t, B.descend0)); dy += D * smooth(d / n); }
   if (t >= B.lighter) { const d = dr(t, B.lighter); dy -= R * [0.45, 0.8, 0.95, 1][Math.min(3, d)]; }
   return dy;
 };
-let CLOUD0 = null;
 const cloudAt = dy => POPW.cloud(PROBE(), CLOUD.x, CLOUD.y + dy, CLOUD.s, { t: 0 });
-function lastAtOrBefore(list, t) { let r = null; for (const x of list) if (t >= x - 1e-6) r = x; return r; }
-// the look (Characters' pour_v2 5-6 head and eyes, on accept_v2's rest: the cup out, the pot resting behind him)
-const LOOK5 = { head: { tilt: 8 }, expr: 'deadpanb' }, LOOK6 = { head: { tilt: 0, front: 1 }, expr: 'deadpan' };
-function fsAt(t, C) {   // -> figure opts for Future Sam (seated on C.seat)
-  const base = { seat: C.seat, scale: S, facing: 1, follow: false };
-  // §1-2: sip, then (from the paperwork) accept_v2, re-triggered on each landing; the look in between
-  if (t < B.paper + 2 / 12) return Object.assign(base, { pose: 'sip', t: fl12(t), holdB: 'teapot' });
-  if (t >= B.eye && t < B.back + 2 / 12) {
-    const m = t < B.head ? LOOK5 : t < B.back ? LOOK6 : LOOK5;
-    return Object.assign(base, { pose: 'accept_v2', drawing: 3, mod: m });
-  }
-  if (t < B.s4) {
-    const lands = [B.paper + 2 / 12].concat(B.toss.map(([, r]) => r + TOSS_AIR / 12 + 2 / 12)).filter(x => !(x > B.eye && x < B.back));
-    const last = lastAtOrBefore(lands, t);
-    return Object.assign(base, { pose: 'accept_v2', t: last == null ? 9 : fl12(t) - last });
-  }
-  // §4: sips while it all lands and the cloud goes down; on "problem" the cup goes down on the saucer (CLINK)
-  if (t < B.problem) return Object.assign(base, { pose: 'sip', t: fl12(t), holdB: 'teapot' });
-  if (t < B.cardOut) {   // stand-in: accept_v2's rest with pour_v2's set-down arm (10, 11 CLINK, 12)
-    const P = POPP._POSES.pour_v2.keys, k = t < B.clink ? 10 : t < B.clink + 4 / 12 ? 11 : 12;
-    return Object.assign(base, { pose: 'accept_v2', drawing: 3, mod: { aF: P[k].aF }, aimF: C.saucer, standin: 'cup_down' });
-  }
-  // §5: the note card: out, held over the edge, let go, watched down. Stand-in: catch_sign_v2's reach (2) and look (4)
+function fsAt(t) {   // -> {pose, drawing | t, cupOnSaucer, card}
+  const lands = ARRIVALS.filter(a => a.land < B.s3).map(a => q12(a.land + 2 / 12)).filter(x => x < B.look0 || x >= B.lookEnd);
+  if (t < B.paper + 2 / 12) return { pose: 'sip_loop', t: fl12(t) };
+  if (t >= B.look0 && t < B.lookEnd) return { pose: 'sip_look', drawing: segDrawing('sip_look', [[B.look0, 0, 2], [B.eye, 2, 2], [B.head, 3, 3], [B.back, 4, 4]], t) };
+  if (t < B.s3) { const last = lastAtOrBefore(lands, t); return { pose: 'accept_s2', t: last == null ? 9 : fl12(t) - last }; }
+  // §4: sips while it all lands and the cloud goes down; on "But" the cup goes down on the saucer (CLINK); the note card
+  if (t < B.cup0) return { pose: 'sip_loop', t: fl12(t) - q12(B.s4) };
+  if (t < B.drop0) { const d = segDrawing('cup_down', [[B.cup0, 0]], t); return { pose: 'cup_down', drawing: d, cupOnSaucer: d >= 3 }; }
   if (t < B.s6 - 0.1) {
-    if (t < B.cardGo + 2 / 12) return Object.assign(base, { pose: 'catch_sign_v2', drawing: t < B.cardOut + 4 / 12 ? 1 : 2, standin: 'note_drop', holdNote: t < B.cardGo });
-    return Object.assign(base, { pose: 'cloud_sit', t: fl12(t) - B.cardGo, expr: 'serene', head: 1, mod: { head: { tilt: 22 } }, standin: 'note_drop' });
+    const d = segDrawing('note_drop', [[B.drop0, 0, 6], [B.cardGo, 7, 9], [B.catch, 10]], t);
+    return { pose: 'note_drop', drawing: d, cupOnSaucer: d <= 10, card: d >= 3 && d <= 7 };
   }
-  // §6: sips, nods once when the books leave his pile
-  if (t < B.lighter) return Object.assign(base, { pose: 'sip', t: fl12(t), holdB: 'teapot' });
-  return Object.assign(base, { pose: 'accept_v2', t: fl12(t) - B.lighter });
+  // §6: sips; a small nod when the books leave his pile
+  if (t < B.lighter) return { pose: 'sip_loop', t: fl12(t) - q12(B.s6) };
+  return { pose: 'accept_s2', t: fl12(t) - B.lighter };
 }
-// the pile on the cloud: kinds landed by t (the books gone from B.lighter); the newest dropping in
-function pileKinds(t) {
-  const out = [];
-  if (t >= B.paper) out.push(['paperwork', B.paper]);
-  for (const [k, r] of B.toss) { const l = q12(r + TOSS_AIR / 12); if (t >= l && !(k === 'books' && t >= B.lighter)) out.push([k, l]); }
-  for (const [k, l] of B.drops) if (t >= l) out.push([k, l]);
-  return out;
-}
-let PILE_BASE = null;   // the pile's base relative to the seat (from info.lap on accept_v2 3)
+// the pile on the cloud: what has landed by t (the books gone from B.lighter)
+const pileKinds = t => ARRIVALS.filter(a => t >= a.land - 1e-6 && !(BOOK_IDS.includes(a.id) && t >= B.lighter));
+let PILE_BASE = null;   // the pile's base relative to the seat (info.lap on accept_s2 3, as act 4)
 function pileBase(C) {
   if (!PILE_BASE) {
-    const C0 = cloudAt(0), r = S02.probe('futuresam', { seat: C0.seat, scale: S, facing: 1, pose: 'accept_v2', drawing: 3, follow: false });
+    const C0 = cloudAt(0), r = S02.probe('futuresam', { seat: C0.seat, scale: S, facing: 1, pose: 'accept_s2', drawing: 3, follow: false });
     const lap = pt(r.lap) || { x: pt(r.hip).x + 92 * S / 0.93, y: C0.seat.y - 26 * S / 0.93 };
     PILE_BASE = { dx: lap.x - C0.seat.x + 6, dy: lap.y - C0.seat.y };
   }
   return { x: C.seat.x + PILE_BASE.dx, y: C.seat.y + PILE_BASE.dy };
 }
-function cloudGroup(g, t, o) {   // the cloud, its calendar, Future Sam, his pile -> {C, info, pile}
-  o = o || {};
-  const dy = cloudDy(t), C = POPW.cloud(g, CLOUD.x, CLOUD.y + dy, CLOUD.s, { t: fl12(t), sink: o.sink || 0, stand: o.stand, saucer: o.saucer });
-  if (!o.noCal && C.calendar && (o.sink || 0) < 0.5) { const cb = C.calendar, k = cb.w / CAL.w; const p = calPage(g, cb.x, cb.y + cb.h - CAL.h * k, k, { fill: BT.lavenderPale, blocks: NEXT_BLOCKS }); void p; }
-  const base = pileBase(C), kinds = pileKinds(t), lay = pileLayout(base, kinds.map(k => k[0]), PILE_S);
-  const res = { C, base, lay };
-  if (o.fs === false) return res;
-  const f = fsAt(t, C), sname = f.standin, holdNote = f.holdNote; delete f.standin; delete f.holdNote;
-  if (f.mod && f.mod.head && f.head) delete f.head;
-  // the pile behind his near arm? No: act 4 draws it after him (it sits in his lap, beside the cup)
-  const info = POPP.figure(g, 'futuresam', f), toSet = toSetOf(g);
-  res.info = info; res.toSet = toSet;
-  if (sname) poseStandin(g, sname, info);
-  // the pile, the newest item dropping in (paperwork / the §4 drops) or just landed from a toss (it lands squashed)
-  const newest = kinds.length ? kinds[kinds.length - 1] : null;
-  lay.items.forEach((it, i) => {
-    const [kind, l] = kinds[i];
-    if (i === lay.items.length - 1 && newest && dr(t, l) < DROP.length) {
-      const fromToss = B.toss.some(([k]) => k === kind);
-      dropIn(g, fromToss ? Math.max(t, l + 2 / 12) : t, l, it.x, it.y, g2 => itemDraw(g2, kind, 0, 0, PILE_S, { rot: it.rot }), 0.5);
-    } else itemDraw(g, kind, it.x, it.y, PILE_S, { rot: it.rot });
-  });
-  if (holdNote) { const h = toSet(info.handF); noteCardDraw(g, h.x + 30, h.y - 40, 0.62, { rot: -0.08 }); }
-  return res;
+// where an arrival lands: its origin in the pile as it stands at its landing (the cloud where it is then)
+function landOrigin(a) {
+  const C = cloudAt(cloudDy(a.land)), lay = pileLayout(pileBase(C), pileKinds(a.land).map(x => x.id), PILE_S);
+  return lay.items.find(it => it.id === a.id);
 }
+function cloudGroup(g, t, o) {   // the cloud, its calendar, Future Sam, his pile, the arrivals -> {C, info, toSet, base}
+  o = o || {};
+  const dy = cloudDy(t), C = POPW.cloud(g, CLOUD.x, CLOUD.y + dy, CLOUD.s, { t: fl12(t) });
+  if (C.calendar) { const cb = C.calendar, k = cb.w / CAL.w; calPage(g, cb.x, cb.y + cb.h - CAL.h * k, k, { fill: BT.lavenderPale, blocks: NEXT_BLOCKS }); }
+  const base = pileBase(C), kinds = pileKinds(t), lay = pileLayout(base, kinds.map(k => k.id), PILE_S);
+  const f = fsAt(t), fo = Object.assign({ seat: C.seat, scale: S, facing: 1, follow: false, aimF: C.saucer }, f);
+  delete fo.cupOnSaucer; delete fo.card;
+  if (f.card) fo.holdF = (gg, arg) => { const c = arg && arg.card; if (!c) return; NOTE_SEEN = c; const p = hangCard(c); K.noteCard(gg, p.x, p.y, CARD_S, { pose: { rot: c.rot } }); return [p.x, p.y]; };
+  if (f.cupOnSaucer) PS.cupOnSaucer(g, fo);
+  const info = POPP.figure(g, 'futuresam', fo), toSet = toSetOf(g);
+  // the pile (drawn after him: it sits in his lap beside the cup); an item still landing is drawn by arrivals()
+  lay.items.forEach((it, i) => { const a = kinds[i]; if (dr(t, a.land) >= 3) itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot }); });
+  return { C, info, toSet, base, lay };
+}
+// note_drop's card: the kit's card frame (150 x 108 at scale 1, held by its top edge) -> our card (221 x 153), same top edge
+let NOTE_SEEN = null;
+function hangCard(c) { const myH = 180 * CARD_S, d = rotV({ x: 0, y: (myH - c.h) / 2 }, c.rot); return { x: c.x + d.x, y: c.y + d.y }; }
 
 // ------------------------------------------------------------------ Present Sam
-const am = (x, y, s, b, r, z, x2) => Object.assign({ h: [x, y], s: s || 'relax', b: b == null ? -1 : b, r: r || 0, z: z || 'front' }, x2 || {});
-// the toss (stand-in for Characters' toss_up): 0 low (the item in both hands), 1 dip, 2 swing, 3 release (arms up), 4 follow, 5 settle
-const TOSS_D = [[0, { lean: 4, head: { tilt: 14 }, aF: am(.30, .52, 'grip'), aB: am(.16, .54, 'grip') }],
-  [4, { lean: 10, head: { tilt: 18 }, aF: am(.28, .64, 'grip'), aB: am(.14, .66, 'grip') }],
-  [8, { lean: 0, head: { tilt: -10 }, aF: am(.42, .18, 'grip'), aB: am(.30, .20, 'grip') }],
-  [10, { lean: -6, head: { tilt: -34 }, aF: am(.36, -.42, 'open'), aB: am(.24, -.40, 'open') }],
-  [12, { lean: -4, head: { tilt: -30 }, aF: am(.30, -.26, 'open'), aB: am(.18, -.24, 'open') }],
-  [16, { lean: 0, head: { tilt: -24 }, aF: am(.16, .30), aB: am(.06, .32) }]];
-const TOSS_REL = 10;   // frames from the toss's start to the release (drawing 3)
-function samAt(t) {   // -> {o: figure opts, standin, hold: {kind, d} | null}
+function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
   const base = { x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow' };
-  // §1-2: the tosses
-  for (const [kind, rel] of B.toss) {
-    const t0 = q12(rel - TOSS_REL / 24), f = Math.round((t - t0) * 24);
-    if (f >= 0 && f < 28) { let k = TOSS_D[0]; for (const x of TOSS_D) if (f >= x[0]) k = x; return { o: Object.assign(base, { pose: 'stand_v2', drawing: 0, mod: k[1] }), standin: 'toss_up', hold: f < TOSS_REL ? kind : null }; }
+  // §1-2: the gym bag in his hands from the start (toss_up 0, looking up at the cloud), the three tosses; after each, watching
+  if (t < B.s3) {
+    let x = null; for (const s of TOSSES) if (t >= s.start - 1e-6) x = s;
+    if (!x) return Object.assign(base, { pose: 'toss_up', drawing: 0, mod: { head: { tilt: -16 } }, held: 'bag' });
+    const d = segDrawing(x.pose, [[x.start, 0]], t), h = PS.held(x.pose, d, 1);
+    return Object.assign(base, { pose: x.pose, drawing: d, held: h ? x.id : null, heldRot: h ? h.rot : 0 });
   }
-  if (t < B.s4) return { o: Object.assign(base, { pose: 'stand_v2', t: fl12(t), mod: t > B.toss[0][1] ? { head: { tilt: -22 } } : { head: { tilt: 6 } } }) };
-  // §4: he looks up at the cloud coming down; §5 the card: up, the hands up, caught at the chest, read
-  if (t < B.cardGo + 6 / 12) return { o: Object.assign(base, { pose: 'look_up_v2', t: fl12(t) - B.s4 }) };
+  // §4: he looks up at the cloud coming down; §5 the card: hands up, caught at the chest, read
+  if (t < B.cardGo) return Object.assign(base, { pose: 'look_up_v2', t: fl12(t) - q12(B.s4) });
   if (t < B.s6 - 0.1) {
-    const reach = t < B.catch, m = reach ? { head: { tilt: -30 }, aF: am(.40, -.10, 'open'), aB: am(.28, -.08, 'open') }
-      : { head: { tilt: 14 }, expr: 'meh', aF: am(.40, .20, 'grip'), aB: am(.26, .22, 'grip') };
-    return { o: Object.assign(base, { pose: 'stand_v2', drawing: 0, mod: m }), standin: 'card_catch_read', card: !reach };
+    const d = segDrawing('card_catch_read', [[B.cardGo, 0, 2], [B.catch, 3]], t), h = PS.held('card_catch_read', d, 1);
+    return Object.assign(base, { pose: 'card_catch_read', drawing: d, card: h ? h.rot : null });
   }
-  // §6: at the calendar (stand-in for calendar_clear): the near hand to the square, the block out and down a week, the
-  // book up from the far hand into the square, a step back
+  // §6: at the calendar: pulls a block, sets it a week later, the book into the cleared square, a step back
   if (t < B.s7 - 0.1) {
-    const sq = calCell(CLEAR), to = calCell(MOVE_TO);
-    let aim = null, m = { head: { tilt: 8 } }, book = null;
-    if (t >= B.reach && t < B.moved + 4 / 12) aim = t < B.lift ? sq : t < B.moved ? lerpP(sq, to, smooth((fl12(t) - B.lift) / (B.moved - B.lift))) : to;
-    if (t >= B.book && t < B.placed + 2 / 12) aim = t < B.placed ? lerpP({ x: SAMX + 120, y: 1250 }, sq, smooth((fl12(t) - B.book) / (B.placed - B.book))) : sq;
-    if (t >= B.book && t < B.placed) book = 'hand';
-    if (aim) m = Object.assign(m, { aF: { at: 'aim', ao: [0, 0], s: 'grip', ra: 0 } });
-    return { o: Object.assign(base, { pose: 'stand_v2', t: fl12(t), mod: m, aimF: aim }), standin: aim ? 'calendar_clear' : null, book };
+    const d = segDrawing('calendar_clear', [[q12(B.s6), 0, 0], [B.reach, 1, 2], [B.lift, 3, 3], [q12(B.lift + 4 / 24), 4, 4], [B.moved, 5, 5], [B.book, 6, 6], [B.up, 7, 7], [B.placed, 8, 9], [B.stepBack, 10]], t);
+    const h = PS.held('calendar_clear', d, 1), aim = d === 4 ? calCell(MOVE_TO) : calCell(CLEAR);
+    const mod = d === 4 ? { aF: { at: 'aim', ao: [-.30, 0], s: 'grip', b: -1, r: 0, ra: -10, hi: 'aim', z: 'front', po: [0, 0] } } : undefined;
+    return Object.assign(base, { pose: 'calendar_clear', drawing: d, aimF: aim, mod, held: h ? h.item : null, heldRot: h ? h.rot : 0 });
   }
-  return { o: Object.assign(base, { pose: 'stand_v2', t: fl12(t) }) };
+  return Object.assign(base, { pose: 'stand_v2', t: fl12(t) });
 }
-const lerpP = (a, b, u) => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u) });
-function calCell(day) { const c = cellOf(day), k = WALL.k; return { x: WALL.x + (c.x + c.w / 2) * k, y: WALL.y + (c.y + c.h * 0.6) * k }; }
 
 // ------------------------------------------------------------------ the set (portrait): the slate room, the wall calendar
 function room(g) {
   fill(g, SLATE);
-  g.save(); g.fillStyle = INK; g.globalAlpha = 0.10; g.fillRect(0, FLOOR, 1080, 1920 - FLOOR); g.restore();
+  g.save(); g.fillStyle = INK; g.globalAlpha = 0.10; g.fillRect(-200, FLOOR, 1480, 900); g.restore();
   g.strokeStyle = LINE; g.lineWidth = 2.75; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(-10, FLOOR); g.lineTo(1090, FLOOR); g.stroke();
-  g.beginPath(); g.moveTo(-10, FLOOR - 18); g.lineTo(1090, FLOOR - 18); g.stroke();
+  g.beginPath(); g.moveTo(-200, FLOOR); g.lineTo(1280, FLOOR); g.stroke();
+  g.beginPath(); g.moveTo(-200, FLOOR - 18); g.lineTo(1280, FLOOR - 18); g.stroke();
 }
 function wallCalendar(g, t) {
-  // the nail and the page; Sam's month: every day taken; from B.lift day CLEAR's block moves (on 2s) to sit on MOVE_TO's
-  g.save(); g.fillStyle = LINE; g.beginPath(); g.arc(WALL.x + CAL.w * WALL.k / 2, WALL.y - 22, 5, 0, TAU); g.fill(); g.restore();
-  const moving = t >= B.lift, done = t >= B.moved;
-  const blocks = TODAY_BLOCKS.filter(b => !(moving && b.day === CLEAR));
-  calPage(g, WALL.x, WALL.y, WALL.k, { fill: BT.white, blocks });
-  g.save(); g.translate(WALL.x, WALL.y); g.scale(WALL.k, WALL.k);
-  const cb = TODAY_BLOCKS.find(b => b.day === CLEAR), tb = TODAY_BLOCKS.find(b => b.day === MOVE_TO), chh = (CAL.h - 114) / 5;
-  if (done) drawBlocks(g, [Object.assign({}, cb, { day: MOVE_TO, lift: tb.h * chh + 4 })]);
-  if (t >= B.placed) { const c = cellOf(CLEAR); g.restore(); const p = calCell(CLEAR); bookDraw(g, p.x - 26, WALL.y + (c.y + c.h - 6) * WALL.k, 0.34, {}); return; }
-  g.restore();
+  // the nail and the page: Sam's month, every day taken. From B.lift day CLEAR's block is in his hand; from B.moved it
+  // sits on MOVE_TO's (a week later); from B.placed the book stands in the cleared square.
+  g.save(); g.fillStyle = LINE; g.beginPath(); g.arc(WALL.x + CAL.w * WALL.k / 2, WALL.y - 20, 5, 0, TAU); g.fill(); g.restore();
+  const out = t >= B.lift;
+  calPage(g, WALL.x, WALL.y, WALL.k, { fill: BT.white, blocks: TODAY_BLOCKS.filter(b => !(out && b.day === CLEAR)) });
+  if (t >= B.moved) {
+    const cb = TODAY_BLOCKS.find(b => b.day === CLEAR), tb = TODAY_BLOCKS.find(b => b.day === MOVE_TO);
+    g.save(); g.translate(WALL.x, WALL.y); g.scale(WALL.k, WALL.k); drawBlocks(g, [Object.assign({}, cb, { day: MOVE_TO, lift: tb.h * CHH + 4, h: Math.min(cb.h, 0.9 - tb.h) })]); g.restore();
+  }
+  if (t >= B.placed) { const c = cellOf(CLEAR), k = WALL.k; K.book(g, WALL.x + (c.x + c.w / 2) * k - 62 * BOOK_S, WALL.y + (c.y + c.h - 6) * k, BOOK_S, {}); }
 }
-function movingBlock(g, t) {   // the block in his hand between the squares (drawn over him)
-  if (t < B.lift || t >= B.moved) return;
-  const cb = TODAY_BLOCKS.find(b => b.day === CLEAR), u = smooth((fl12(t) - B.lift) / (B.moved - B.lift)), a = calCell(CLEAR), b = calCell(MOVE_TO), k = WALL.k;
-  const p = lerpP(a, b, u), cw = CAL.w / 7 * k, bh = cb.h * (CAL.h - 114) / 5 * k;
-  g.fillStyle = cb.colour; g.beginPath(); g.roundRect(p.x - cw / 2 + 8 * k, p.y - bh / 2, cw - 16 * k, bh, 6 * k); g.fill();
+function blockInHand(g, c) {   // the cleared square's block, centred on c (page px)
+  const cb = TODAY_BLOCKS.find(b => b.day === CLEAR), k = WALL.k, w = (CW - 16) * k, h = cb.h * CHH * k;
+  g.fillStyle = cb.colour; g.beginPath(); g.roundRect(c.x - w / 2, c.y - h / 2, w, h, 6 * k); g.fill();
+}
+function samDraw(g, t, o) {   // Present Sam and what he holds (drawn at the hand's layer)
+  o = o || samAt(t); const fo = Object.assign({}, o); delete fo.held; delete fo.heldRot; delete fo.card;
+  if (o.held || o.card != null) fo.holdF = (gg, arg) => {
+    const c = arg && pt(arg.pair); if (!c) return;
+    if (o.card != null) K.noteCard(gg, c.x, c.y, CARD_S, { pose: { rot: o.card } });
+    else if (o.held === 'block') blockInHand(gg, c);
+    else if (o.held === 'book') bookAt(gg, c, BOOK_S, { rot: 0 });
+    else itemAt(gg, o.held, c, o.heldRot || 0, PILE_S, 0);
+    return [c.x, c.y];
+  };
+  return POPP.figure(g, 'sam', fo);
 }
 
 // ------------------------------------------------------------------ the master (wide) and its cameras
-function master(g, t, cam, o) {
-  o = o || {};
-  room(g);
+function master(g, t, cam) {
   let res;
   withCam(g, cam, () => {
     room(g);
     wallCalendar(g, t);
-    res = cloudGroup(g, t, o.cloud || {});
-    const sm = samAt(t), so = sm.o; let sinfo = null;
-    if (!o.noSam) {
-      sinfo = POPP.figure(g, 'sam', so); res.sinfo = sinfo;
-      const toSet = toSetOf(g);
-      if (sm.standin) poseStandin(g, sm.standin, sinfo);
-      if (sm.hold) { const h = toSet(sinfo.handF), hb = toSet(sinfo.handB); itemDraw(g, sm.hold, (h.x + hb.x) / 2, Math.max(h.y, hb.y) + 18, PILE_S, { rot: 0.05 }); }
-      if (sm.card) { const h = toSet(sinfo.handF), hb = toSet(sinfo.handB); noteCardDraw(g, (h.x + hb.x) / 2 + 6, Math.min(h.y, hb.y) - 50, 0.62, { rot: 0.03 }); }
-      if (sm.book === 'hand') { const h = toSet(sinfo.handF); bookDraw(g, h.x - 18, h.y + 30, 0.34, { rot: 0 }); }
-      movingBlock(g, t);
-    }
-    tossFlights(g, t, res);
-    noteFall(g, t, res);
+    res = cloudGroup(g, t);
+    res.sinfo = samDraw(g, t);
+    arrivals(g, t, res);
+    noteFall(g, t);
   });
   return res;
 }
-// the tossed items in the air: from his hands at the release to the pile top as it stands at the landing (on 2s)
-let REL = null;
-function releasePoint() {
-  if (REL) return REL;
-  const r = S02.probe('sam', { x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, pose: 'stand_v2', drawing: 0, mod: TOSS_D[3][1] });
-  const a = pt(r.handF), b = pt(r.handB);
-  return (REL = { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - 10 });
+// what is landing on the pile: the paperwork and §4's from above the frame, the tosses from his hands (POPW.short02.toss)
+let REL = {};
+function releaseFrom(x) {   // the tossed item's origin as it leaves his hands (its centre on the release drawing, laid as held)
+  if (REL[x.id]) return REL[x.id];
+  const d = PS.release(x.pose), r = S02.probe('sam', { x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, pose: x.pose, drawing: d });
+  const h = PS.held(x.pose, d, 1) || { rot: 0 }, c = pt(r.pairHeld), it = itemDraw(PROBE(), x.id, 0, 0, PILE_S, { lay: 0 }), o = rotV({ x: 0, y: it.h / 2 }, h.rot);
+  return (REL[x.id] = { x: c.x + o.x, y: c.y + o.y, rot: h.rot });
 }
-function tossFlights(g, t, res) {
-  for (const [kind, rel] of B.toss) {
-    const d = dr(t, rel); if (d < 0 || d >= TOSS_AIR) continue;
-    const land = q12(rel + TOSS_AIR / 12), kinds = pileKinds(land).map(k => k[0]);
-    const lay = pileLayout(res.base, kinds.slice(0, kinds.indexOf(kind)), PILE_S), to = { x: lay.top.x, y: lay.top.y };
-    const from = releasePoint(), u = (d + 1) / TOSS_AIR, apex = Math.min(from.y, to.y) - 150;
-    const x = lerp(from.x, to.x, u), y = (1 - u) * (1 - u) * from.y + 2 * u * (1 - u) * (apex * 2 - (from.y + to.y) / 2) + u * u * to.y;
-    itemDraw(g, kind, x, y, PILE_S, { rot: (kind === 'tickets' ? 1.4 : 0.6) * Math.sin(u * Math.PI) * (kind === 'books' ? -1 : 1) });
+function arrivals(g, t, res) {
+  for (const a of ARRIVALS) {
+    if (t < a.start - 1e-6 || dr(t, a.land) >= 3) continue;
+    const to = landOrigin(a), dyNow = cloudDy(t) - cloudDy(a.land), tgt = { x: to.x, y: to.y + dyNow };
+    let p;
+    if (a.from === 'sky') p = K.toss(t - a.start, { from: { x: tgt.x, y: tgt.y - 760 }, to: tgt, n: SKY_N, apex: 0, spin: 0, rot0: to.rot, rot: to.rot });
+    else { const f = releaseFrom(a.toss); p = K.toss(t - a.start, { from: f, to: tgt, n: TOSS_AIR, apex: 160, spin: a.id === 'books' ? 0 : 1, rot0: f.rot, rot: to.rot }); }
+    if (!p) continue;
+    itemDraw(g, a.id, p.x, p.y, PILE_S, { rot: p.rot, lay: p.lay, sx: p.sx, sy: p.sy });
   }
+  void res;
 }
-// the note card falling: from his hand over the cloud's edge to Sam's chest, a calm leaf on 2s (stand-in path)
-function noteFall(g, t, res) {
-  if (t < B.cardGo || t >= B.catch) return;
-  const n = Math.round((B.catch - B.cardGo) * 12), d = dr(t, B.cardGo), u = clamp(d / n, 0, 1);
-  const from = res.info ? res.toSet(res.info.handF) : { x: 620, y: 600 }, to = { x: SAMX + 95, y: 1170 };
-  const sway = [0, 1, 0, -1][Math.floor(d / 3) % 4] * (1 - smooth((u - 0.7) / 0.3));
-  noteCardDraw(g, lerp(from.x + 30, to.x, smooth(u)) + 34 * sway, lerp(from.y - 40, to.y, easeIn(u) * 0.4 + u * 0.6), 0.62, { rot: 0.14 * sway });
+// the note card falling: from where it left his fingers to Sam's catch (POPW.short02.noteDrop, on 2s)
+let CATCH = null, LETGO = null;
+function catchPoint() {
+  if (CATCH) return CATCH;
+  const r = S02.probe('sam', { x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, pose: 'card_catch_read', drawing: 3 });
+  return (CATCH = pt(r.pairHeld));
+}
+function letGoPoint() {
+  if (LETGO) return LETGO;
+  const C = cloudAt(cloudDy(B.cardGo)); NOTE_SEEN = null;
+  S02.probe('futuresam', { seat: C.seat, scale: S, facing: 1, follow: false, pose: 'note_drop', drawing: 7, aimF: C.saucer,
+    holdF: (gg, arg) => { if (arg && arg.card) NOTE_SEEN = arg.card; } });
+  const c = NOTE_SEEN; return (LETGO = c ? hangCard(c) : { x: C.seat.x + 200, y: C.seat.y });
+}
+function noteFall(g, t) {
+  if (t < B.cardGo + 2 / 24 || t >= B.catch) return;
+  const p = K.noteDrop(t - (B.cardGo + 2 / 24), { from: letGoPoint(), to: catchPoint(), dur: B.catch - B.cardGo - 2 / 12 });
+  if (p) K.noteCard(g, p.x, p.y, CARD_S, { pose: p });
 }
 
 // ------------------------------------------------------------------ the board (§3): two calendars on cream, the source card
 const BD = { k: 0.8, x: 505 - 288, yN: 432, yT: 994 };    // pages 576 x 499 at k .8, centred on the safe area
 const SRC = { authors: 'Zauberman & Lynch (2005)', journal: 'Journal of Experimental Psychology: General' };
-function sourceCard2(g, x, y, t) {   // Ep01's source-card format without the [n] tag: two lines (bold names, regular journal); wipes on in 2 drawings
-  const d = t == null ? 9 : dr(t, 0); if (d < 0) return null;
+function sourceCard2(g, x, y, t) {   // Ep01's source card without the [n] tag: two lines (bold names, regular journal); wipes on in 2 drawings
+  const d = dr(t, 0); if (d < 0) return null;
   g.save();
   BDR.font(g, 'source'); const wA = g.measureText(SRC.authors).width; BDR.font(g, 'sourceJ'); const wJ = g.measureText(SRC.journal).width;
   const pad = 22, w = Math.max(wA, wJ) + pad * 2 + 8, h = 96, k = d === 0 ? 0.55 : 1;
   g.beginPath(); g.rect(x - 2, y - 2, (w + 4) * k, h + 4); g.clip();
   g.fillStyle = BT.white; g.beginPath(); g.roundRect(x, y, w, h, 6); g.fill();
   g.fillStyle = BT.ochre; g.fillRect(x, y, 8, h);
-  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  if (k >= 1) {
-    BDR.font(g, 'source'); g.fillStyle = BT.ink; g.fillText(SRC.authors, x + 8 + pad, y + 40);
-    BDR.font(g, 'sourceJ'); g.fillText(SRC.journal, x + 8 + pad, y + 76);
-  } else { BDR.font(g, 'source'); g.fillStyle = BT.ink; if (x + 8 + pad + wA < x + w * k) g.fillText(SRC.authors, x + 8 + pad, y + 40); }
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = BT.ink;
+  BDR.font(g, 'source'); if (k >= 1 || x + 8 + pad + wA < x + w * k) g.fillText(SRC.authors, x + 8 + pad, y + 40);   // never a partial word
+  if (k >= 1) { BDR.font(g, 'sourceJ'); g.fillText(SRC.journal, x + 8 + pad, y + 76); }
   if ('letterSpacing' in g) g.letterSpacing = '0px';
   g.restore();
   return { x, y, w, h };
 }
-function spareWash(g, t) {   // "more spare time": next month's empty days brighten, a row a drawing (in page design px)
+function spareWash(g, t) {   // "more spare time": next month's empty days brighten, a row a drawing (page design px)
   const d = dr(t, B.spare); if (d < 0) return;
-  const rows = Math.min(5, d + 1), cw = CAL.w / 7, chh = (CAL.h - 114) / 5;
+  const rows = Math.min(5, d + 1);
   g.save(); g.fillStyle = BT.white; g.globalAlpha = 0.62;
   for (let day = 1; day <= CAL.days; day++) {
     if (NEXT_BLOCKS.some(b => b.day === day)) continue;
     const i = CAL.first + day - 1, r = Math.floor(i / 7); if (r >= rows) continue;
-    g.beginPath(); g.roundRect((i % 7) * cw + 5, 114 + r * chh + 6, cw - 10, chh - 12, 5); g.fill();
+    g.beginPath(); g.roundRect((i % 7) * CW + 5, 114 + r * CHH + 6, CW - 10, CHH - 12, 5); g.fill();
   }
   g.restore();
+}
+function todayRing(g, t) {   // "than we have today": a terracotta ring round today's square on Sam's month, 2 drawings
+  const d = dr(t, B.today); if (d < 0) return;
+  const c = cellOf(5); g.strokeStyle = BT.terracotta; g.lineWidth = 5; g.setLineDash(d === 0 ? [80, 400] : []);
+  g.beginPath(); g.roundRect(c.x + 3, c.y + 3, c.w - 6, c.h - 6, 8); g.stroke(); g.setLineDash([]);
 }
 function shotBD(t, g) {
   fill(g, BT.cream);
   const s = SH.BD, t1 = SH.W2.t0, z = lerp(1, 1.025, clamp((fl12(t) - s.t0) / (t1 - s.t0), 0, 1));   // the board breathes
   withCam(g, { x: 505 - 505 * z, y: 960 - 960 * z, scale: z }, () => {
-    // next month (his): almost empty
     calPage(g, BD.x, BD.yN, BD.k, { fill: BT.lavenderPale, blocks: NEXT_BLOCKS });
     g.save(); g.translate(BD.x, BD.yN); g.scale(BD.k, BD.k); spareWash(g, t); g.restore();
-    // today (Sam's): the commitments land one a drawing, jostling, until every day is taken
     calPage(g, BD.x, BD.yT, BD.k, { fill: BT.white, blocks: [] });
-    g.save(); g.translate(BD.x, BD.yT); g.scale(BD.k, BD.k); drawBlocks(g, todayJostled(dr(t, q12(s.t0 + 2 / 12)))); g.restore();
-    // who is whose: Future Sam sits on his page's top edge, sipping; Sam stands at his, looking at it
-    const fsSeat = { x: BD.x + 470, y: BD.yN - 4, floor: BD.yN + 140 };
-    POPP.figure(g, 'futuresam', { seat: fsSeat, scale: 0.34, facing: -1, pose: 'sip', t: fl12(t), holdB: 'teapot', follow: false });
-    POPP.figure(g, 'sam', { x: BD.x - 70, y: BD.yT + 499, scale: 0.34, facing: 1, pose: 'stand_v2', t: fl12(t), follow: false, shoes: 'yellow', mod: { head: { tilt: 4 }, expr: 'meh' } });
+    g.save(); g.translate(BD.x, BD.yT); g.scale(BD.k, BD.k); drawBlocks(g, todayJostled(dr(t, q12(s.t0 + 2 / 12)))); todayRing(g, t); g.restore();
+    // whose is whose: Future Sam sits on his page's top edge, sipping; Sam stands at his, looking at it
+    const fsSeat = { x: BD.x + 470, y: BD.yN - 2, floor: BD.yN + 160 };
+    POPP.figure(g, 'futuresam', { seat: fsSeat, scale: 0.34, facing: -1, pose: 'sip_loop', t: fl12(t), follow: false });
+    POPP.figure(g, 'sam', { x: BD.x - 62, y: BD.yT + 499, scale: 0.34, facing: 1, pose: 'stand_v2', t: fl12(t), follow: false, shoes: 'yellow', mod: { head: { tilt: 4 }, expr: 'meh' } });
   });
   sourceCard2(g, 74, 262, t - B.names);
 }
@@ -508,72 +437,64 @@ function shotBD(t, g) {
 let CAMS = null;
 function cams() {
   if (CAMS) return CAMS;
-  const C0 = cloudAt(0), r = S02.probe('futuresam', { seat: C0.seat, scale: S, facing: 1, pose: 'accept_v2', drawing: 3, mod: LOOK6, follow: false });
-  const h = pt(r.head);
+  const C0 = cloudAt(0), r = S02.probe('futuresam', { seat: C0.seat, scale: S, facing: 1, pose: 'sip_look', drawing: 3, follow: false });
+  const h = pt(r.head), cc = catchPoint();
   return (CAMS = {
-    A: CAM1,
-    A2: camOn(h.x + 40, h.y + 150, 1.9, 540, 860),                 // Future Sam medium: head and cup
-    C: camOn(SAMX + 70, 1150, 1.9, 520, 1000),                       // Sam and the card
-    E: camOn(560, 1010, 1.12, 540, 980),                              // Sam, his calendar, the pile above
-    P: camOn(470, 1240, 1.6, 520, 1040),                              // Sam, the pile on the floor, the phone
+    A2: camOn(h.x + 30, h.y + 170, 1.9, 505, 880),           // Future Sam medium: head and cup
+    C: camOn(cc.x, cc.y - 70, 1.9, 505, 1020),                // Sam and the card in his hands
+    E: camOn(600, 1010, 1.1, 540, 1000),                      // Sam, his calendar, the pile above
+    P: camOn(480, 1250, 1.55, 520, 1080),                     // Sam, the pile on the floor, the phone
   });
 }
-function label(g, t) {   // RESOURCE SLACK: a caps label in the top of the safe area, on its words; off as the card comes out
+function label(g, t) {   // RESOURCE SLACK: caps label (sheet 07: Lato Black 44) in the top of the safe area; off as the card comes out
   if (t < B.slack || t >= B.cardOut) return;
   BDR.label(g, 'RESOURCE SLACK', 505, 330, { role: 'label', align: 'center', colour: PAPER });
 }
-function shotMerge(t, g) {   // M: the merge, re-staged vertically (sheet 03's six drawings) — first pass: stand-in staging
+function shotMerge(t, g) {   // M: sheet 03's merge, re-staged vertically: the cloud sinks under him, he slides down into Sam
   room(g);
   wallCalendar(g, t);
-  const sinkD = dr(t, M.sink), sink = sinkD < 0 ? 0 : [0.33, 0.33, 0.67, 0.67, 1, 1][Math.min(sinkD, 5)] || 1;
-  const rest = ['paperwork', 'gymbag', 'tickets', 'invite_birthday', 'project', 'voucher', 'invite_dinner'];
-  const toSet = toSetOf(g);
-  const armsBase = (info, k) => { const hF = toSet(info.handF), hB = toSet(info.handB); return { x: (hF.x + hB.x) / 2 + 10 * k, y: Math.max(hF.y, hB.y) + 10 * k }; };
+  const toSet = toSetOf(g), sinkD = dr(t, M.sink), sink = sinkD < 0 ? 0 : [0.33, 0.33, 0.67, 0.67, 1, 1][Math.min(sinkD, 5)] || 1;
+  const armsBase = info => { const hF = toSet(info.handF), hB = toSet(info.handB); return { x: (hF.x + hB.x) / 2 + 8, y: Math.max(hF.y, hB.y) + 8 }; };
   const od = dr(t, M.overlap), kd = dr(t, M.stack0), carry = kd >= 0;
-  const samO = carry ? { pose: 'stack_catch_v2', t: fl12(t) - M.stack0 } : t >= M.overlap ? { pose: 'stack_catch_v2', drawing: 0 } : { pose: 'stand_v2', t: fl12(t), mod: { head: { tilt: -24 } } };
+  const samO = carry ? { pose: 'stack_catch_v2', t: fl12(t) - M.stack0 } : t >= M.overlap ? { pose: 'stack_catch_v2', drawing: 0 } : { pose: 'calendar_clear', drawing: 12 };
   const sinfo = POPP.figure(g, 'sam', Object.assign({ x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow' }, samO));
   if (t < M.just) {
-    const C = POPW.cloud(g, CLOUD.x, CLOUD.y + cloudDy(t), CLOUD.s, { t: fl12(t), sink, stand: false, saucer: false });
-    const sd = dr(t, M.slide);
-    let fi;
-    if (sd < 0) {
-      const f = Math.round((t - M.sink) * 24), d = f < 4 ? 0 : f < 8 ? 1 : 2;
+    const C = POPW.cloud(g, CLOUD.x, CLOUD.y + cloudDy(t), CLOUD.s, { t: fl12(t), sink, stand: sink < 0.5, saucer: false });
+    const sd = dr(t, M.slide); let fi;
+    if (t < M.sink) fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'accept_s2', drawing: 3, follow: false });
+    else if (sd < 0) {
+      const f = Math.round((t - M.sink) * 24), d = f < 4 ? 0 : f < 8 ? 1 : 2;   // he rises as the cloud sinks
       fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: d, expr: 'serene', follow: false });
     } else if (od < 0) {
       const n = Math.max(4, Math.round((M.overlap - M.slide) * 12)), u = easeIn(clamp((sd + 1) / n, 0, 1));
-      const x = lerp(C.seat.x, SAMX, u), y = lerp(C.seat.y, FLOOR, u);
-      fi = POPP.figure(g, 'futuresam', { x, y, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', follow: false });
-    } else {
-      fi = POPP.figure(g, 'futuresam', { x: SAMX, y: FLOOR, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', absent: true, absentColor: BT.lavenderDeep, follow: false });
+      fi = POPP.figure(g, 'futuresam', { x: lerp(C.seat.x, SAMX, u), y: lerp(C.seat.y, FLOOR, u), scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', follow: false });
+    } else fi = POPP.figure(g, 'futuresam', { x: SAMX, y: FLOOR, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', absent: true, absentColor: BT.lavenderDeep, follow: false });
+    if (!carry) {   // what is left of his pile: in his lap, then in his arms
+      const b = t < M.sink ? pileBase(C) : armsBase(fi);
+      pileLayout(b, REST, PILE_S).items.forEach(it => itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot }));
     }
-    const b = armsBase(fi, 0.7); if (!carry) { let y = b.y; for (const k of rest.slice(0, 4)) y = itemDraw(g, k, b.x, y, PILE_S * 0.9, {}).top.y; }
   }
-  if (carry) {
-    const base = armsBase(sinfo, 1), n = clamp(kd + 1, 0, rest.length);
-    let y = base.y; rest.slice(0, n).forEach((k, i) => {
-      const [dx, rot] = SCAT[k] || [0, 0];
-      if (i === n - 1) { const yy = y; dropIn(g, t, M.stack0 + i / 12, base.x + dx, yy, g2 => itemDraw(g2, k, 0, 0, PILE_S * 1.1, { rot }), 0.5); y = itemDraw(PROBE(), k, base.x, y, PILE_S * 1.1, { rot }).top.y; }
-      else y = itemDraw(g, k, base.x + dx, y, PILE_S * 1.1, { rot }).top.y;
+  if (carry) {   // it falls into Sam's arms, one item a drawing (the last on "you")
+    const base = armsBase(sinfo), n = clamp(kd + 1, 0, REST.length), lay = pileLayout(base, REST.slice(0, n), PILE_S);
+    lay.items.forEach((it, i) => {
+      if (i === n - 1 && dr(t, M.stack0 + i / 12) < 3) { const p = K.toss(t - (M.stack0 + i / 12) + 6 / 12, { from: { x: it.x, y: it.y - 300 }, to: it, n: 6, apex: 0, spin: 0, rot0: it.rot, rot: it.rot }); itemDraw(g, it.id, p.x, p.y, PILE_S, { rot: p.rot, sx: p.sx, sy: p.sy }); }
+      else itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot });
     });
   }
 }
 function shotP(t, g) {   // P: the floor pile, the phone on top: rings; face down; the book opens. Hard cut.
   withCam(g, cams().P, () => {
     room(g);
-    const rest = ['paperwork', 'gymbag', 'tickets', 'invite_birthday', 'project', 'voucher', 'invite_dinner'];
-    const lay = pileLayout({ x: 560, y: FLOOR }, rest, PILE_S * 1.1);
-    lay.items.forEach(it => itemDraw(g, it.kind, it.x, it.y, PILE_S * 1.1, { rot: it.rot }));
-    const turn = t < B.turn ? 0 : clamp((dr(t, B.turn) + 1) / 4, 0, 1), ringing = t >= B.ring && t < B.down;
-    phoneFlatDraw(g, lay.top.x + 4, lay.top.y, 1.1, { notif: ringing ? { u: 1 } : null, rings: ringing ? 2 : 0, buzz: ringing ? (dr(t, B.ring) % 6) / 6 : 0, turn, t: fl12(t) });
-    const open = t < B.open ? 0 : clamp((dr(t, B.open) + 1) / 3, 0, 1);
-    const m = t < B.turn - 4 / 12 ? { head: { tilt: 18 }, expr: 'meh', aB: am(.22, .30, 'grip') }
-      : t < B.down + 2 / 12 ? { head: { tilt: 20 }, expr: 'meh', aF: { at: 'aim', ao: [0, 0], s: 'open', ra: 0 }, aB: am(.22, .30, 'grip') }
-      : { head: { tilt: 26 }, expr: 'calm', aF: am(.40, .20, 'grip'), aB: am(.30, .22, 'grip') };
-    const info = POPP.figure(g, 'sam', { x: SAMX + 40, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow', pose: 'stand_v2', drawing: 0, mod: m, aimF: { x: lay.top.x + 30, y: lay.top.y - 8 } });
-    poseStandin(g, 'phone_down_read', info);
-    const toSet = toSetOf(g), hF = toSet(info.handF), hB = toSet(info.handB);
-    if (t >= B.down + 2 / 12) bookDraw(g, (hF.x + hB.x) / 2 + (open >= 0.5 ? 0 : -60), Math.min(hF.y, hB.y) + 40, 0.42, { open });
-    else bookDraw(g, hB.x - 20, hB.y + 50, 0.34, {});
+    const lay = pileLayout({ x: 600, y: FLOOR }, REST, PILE_S);
+    lay.items.forEach(it => itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot }));
+    const d = segDrawing('phone_down_read', [[q12(SH.P.t0), 0, 1], [B.turn, 2, 7], [B.open, 8]], t), h = PS.held('phone_down_read', d, 1) || { open: 0, flip: 0, rot: 0 };
+    const ring = t >= B.ring && d < 4, ph = { x: lay.top.x + 4, y: lay.top.y };
+    const pr = K.phoneFlat(PROBE(), ph.x, ph.y, PHONE_S, {});
+    const pf = K.phoneFlat(g, ph.x, ph.y, PHONE_S, { face: 'up', turn: h.flip, notif: ring ? { u: clamp((dr(t, B.ring) + 1) / 6, 0, 1) } : null, t: fl12(t) - B.ring });
+    void pf;
+    const fo = { x: SAMX + 40, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow', pose: 'phone_down_read', drawing: d, aimF: pt(pr.centre) || ph };
+    fo.holdF = (gg, arg) => { const c = arg && pt(arg.pair); if (!c) return; bookAt(gg, c, BOOK_S, { rot: h.rot || 0, open: h.open, view: h.open > 0 ? 'threeQuarter' : 'side' }); return [c.x, c.y]; };
+    POPP.figure(g, 'sam', fo);
   });
 }
 function drawShort(t, g) {
@@ -592,45 +513,46 @@ function buildCues() {
   const N = Math.round(END * 24), C = S02.cueSheet({ frames: N, timing: S02_TIMING.source });
   for (const s of SHOTS) if (s.t0 > 0) C.cut(s.id, s.t0, s.what);
   C.cut('end', END - 1 / 24, 'the last frame: hard cut (no fade)');
-  C.cue('amb.birds', 0, 'amb', 'soft birdsong in (the cloud scenes: A, W1, W2, E); under the board and the close-ups it can dip');
-  C.cue('paper.land', q12(B.paper + 2 / 12), 'foley', 'the paperwork lands beside his cup (paper, soft)');
-  C.cue('look.eye', B.eye, 'sync', 'Future Sam: the eye slides to camera (no sound needed)');
-  C.cue('look.head', B.head, 'sync', 'Future Sam: the head to camera on "it\'s you"; held 1.5 s');
-  B.toss.forEach(([k, r], i) => {
-    C.cue(`toss${i + 1}.up`, r, 'foley', `Sam tosses the ${k === 'gymbag' ? 'gym bag' : k} up (a soft whoosh)`);
-    C.cue(`toss${i + 1}.land`, q12(r + TOSS_AIR / 12 + 2 / 12), 'foley', `the ${k === 'gymbag' ? 'gym bag' : k} lands on the pile by the teacup (${k === 'gymbag' ? 'a soft fabric thump' : k === 'books' ? 'books, a muffled thud' : 'paper, light'})`);
+  C.cue('amb.birds', 0, 'amb', 'soft birdsong in (the cloud scenes: A, A2, W1, W2, E); it can dip under the board and the close-ups');
+  C.cue('paper.land', B.paper, 'foley', 'the paperwork lands beside his cup (a soft paper slap)');
+  C.cue('look.eye', B.eye, 'sync', 'Future Sam: the eye slides to camera');
+  C.cue('look.head', B.head, 'sync', 'Future Sam: the head to camera on "it\'s you"; held 1.5 s (the only look to camera)');
+  TOSSES.forEach((x, i) => {
+    const nm = { bag: 'gym bag', books: 'books', tix: 'tickets' }[x.id];
+    C.cue(`toss${i + 1}.up`, x.rel, 'foley', `Sam tosses the ${nm} up (a soft whoosh)`);
+    C.cue(`toss${i + 1}.land`, x.land, 'foley', `the ${nm} land${x.id === 'bag' ? 's' : ''} on the pile by the teacup (${x.id === 'bag' ? 'a soft fabric thump' : x.id === 'books' ? 'books, a muffled thud' : 'paper, light'})`);
   });
-  C.cue('board.cards', q12(SH.BD.t0 + 2 / 12), 'foley', 'the commitments land on Sam\'s month, one a drawing, 2.5 s (soft paper ticks, optional)');
+  C.cue('board.cards', q12(SH.BD.t0 + 2 / 12), 'foley', 'the commitments land on Sam\'s month, one a drawing for 2.5 s (soft paper ticks, optional)');
   C.cue('board.source', B.names, 'sync', 'the source card wipes on (Zauberman & Lynch (2005), Journal of Experimental Psychology: General)');
   C.cue('board.spare', B.spare, 'sync', 'next month\'s empty days brighten, row by row');
-  B.drops.forEach(([k, l], i) => C.cue(`drop${i + 1}.land`, q12(l + 2 / 12), 'foley', `another item lands on the pile (${k.replace('invite_', '').replace('_', ' ')}: paper or card)`));
+  C.cue('board.today', B.today, 'sync', 'a ring round today on Sam\'s month');
+  ARRIVALS.filter(a => a.land > B.s4).forEach((a, i) => C.cue(`drop${i + 1}.land`, a.land, 'foley', `more lands on the pile: ${{ paperwork: 'paperwork (paper)', hardbacks: 'two hardbacks (a soft thud)', tickets: 'tickets (paper, light)' }[ITEM[a.id].kind]}`));
   C.cue('cloud.descend', B.descend0, 'foley', 'the subtle descending-cloud cue: the cloud sinks slowly under the pile (to ' + S02.r3(B.descend1) + ' s)');
-  C.cue('label.slack', B.slack, 'sync', 'RESOURCE SLACK on');
+  C.cue('label.slack', B.slack, 'sync', 'RESOURCE SLACK on (off at ' + S02.r3(B.cardOut) + ' s)');
   C.cue('cup.clink', B.clink, 'foley', 'the teacup set down on its saucer: the one CLINK');
-  C.cue('card.out', B.cardOut, 'sync', 'the lavender note card out (no stamping)');
-  C.cue('card.release', B.cardGo, 'foley', 'he lets it go: a paper flutter down (1.6 s)');
+  C.cue('card.out', B.cardOut, 'sync', 'the lavender note card out of his vest (no stamping)');
+  C.cue('card.release', B.cardGo, 'foley', 'he lets it go: a paper flutter down (' + S02.r3(B.catch - B.cardGo) + ' s)');
   C.cue('card.catch', B.catch, 'foley', 'Sam catches it at his chest (paper)');
-  C.cue('cal.reach', B.reach, 'sync', 'Sam\'s hand to the square');
-  C.cue('cal.lift', B.lift, 'foley', 'the block lifts out (a light card slide)');
+  C.cue('cal.lift', B.lift, 'foley', 'the block lifts out of its square (a light card slide)');
   C.cue('cal.moved', B.moved, 'foley', 'the block set a week later (a soft tap)');
   C.cue('cal.book', B.placed, 'foley', 'the book stood in the cleared square (a soft book tap)');
-  C.cue('pile.lighter', B.lighter, 'foley', 'the books leave Future Sam\'s pile; the cloud rises a step (a soft lift, optional)');
+  C.cue('pile.lighter', B.lighter, 'foley', 'the hardbacks leave Future Sam\'s pile; the cloud rises a step (a soft lift, optional)');
   C.cue('merge.sink', M.sink, 'foley', 'the cloud sinks and breaks into puffs (the descending-cloud cue again, softer and shorter)');
   C.cue('merge.slide', M.slide, 'sync', 'Future Sam slides down into Sam');
   C.cue('merge.overlap', M.overlap, 'sync', 'two outlines, one place');
   C.cue('merge.just', M.just, 'sync', 'just Sam');
-  for (let i = 0; i < 7; i++) C.cue(`merge.item${i + 1}`, q12(M.stack0 + i / 12 + 2 / 12), 'foley', `item ${i + 1} of 7 lands in his arms` + (i === 6 ? ' (the last, on "you")' : ''));
+  REST.forEach((k, i) => C.cue(`merge.item${i + 1}`, q12(M.stack0 + i / 12), 'foley', `item ${i + 1} of ${REST.length} lands in his arms` + (i === REST.length - 1 ? ' (the last, on "you")' : '')));
   C.cue('phone.ring', B.ring, 'foley', 'the phone rings, face up on the pile (a plain ring, no brand tone)');
-  C.cue('phone.down', B.down, 'foley', 'turned face down: the ring stops (a soft tap)');
+  C.cue('phone.ringOff', B.ringOff, 'foley', 'he turns it over: the ring stops');
+  C.cue('phone.down', B.down, 'foley', 'face down on the pile (a soft tap)');
   C.cue('book.open', B.open, 'foley', 'the quiet book opening');
   C.window1s('stack_catch_v2 1-2', M.stack0 + 4 / 24, M.stack0 + 8 / 24);
   return C.export({ shots: SHOTS.map(s => ({ id: s.id, t0: S02.r3(s.t0), frame: S02.fr(s.t0), what: s.what })) });
 }
 
-S02.boot({
-  modes: { short02: (t, g) => drawShort(t, g) },
-  cues: buildCues,
-});
+try {
+  S02.boot({ modes: { short02: (t, g) => drawShort(t, g) }, cues: buildCues });
+} catch (e) { window.BOOT_ERROR = e.message; throw e; }
 </script>
 </body>
 </html>

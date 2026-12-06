@@ -2,8 +2,8 @@
 <html><head><meta charset="utf-8"><title>Short 01 props</title></head>
 <body style="margin:0;background:#ddd">
 <!-- World's prop sheet for Ep01 Short 01 (POPW.shorts, kit/shorts_world.js). Render (one Chromium at a time):
-     chromium_turn.sh node shoot_long.js <abs path>/sheet_short01.html sheet_short01.png 2200 3120 -->
-<canvas id="c" width="2200" height="3120"></canvas>
+     chromium_turn.sh node shoot_long.js <abs path>/sheet_short01.html sheet_short01.png 2200 3180 -->
+<canvas id="c" width="2200" height="3180"></canvas>
 <script src="../../../../pop-test/kit/pop_world.js"></script>
 <script src="../shorts_world.js"></script>
 <script>
@@ -19,7 +19,7 @@
     // ---- row 1: six portrait panels
     const RIB = [[250, 990], [250, 400]], PS = 0.325, PW = 1080 * PS, PH = 1920 * PS;
     const panel = (px, py, k, rect, label, f) => { const [rx, ry, rw, rh] = rect; g.save(); g.translate(px, py); g.scale(k, k); g.translate(-rx, -ry); g.beginPath(); g.rect(rx, ry, rw, rh); g.clip(); f(); g.restore(); g.save(); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(px + 0.5, py + 0.5, rw * k, rh * k); g.restore(); if (label) label.split('|').forEach((l, i) => T(l, px, py + rh * k + 26 + i * 24, 19, i ? 400 : 700)); };
-    const scene = (o) => { POPW.wardrobe(g, { portrait: true, box: 'open' }); const glass = S.windowOpen(g, 'back', { open: o.open }).glass;
+    const scene = (o) => { const wr = POPW.wardrobe(g, { portrait: true, box: 'open' }); wr.front(g); const glass = S.windowOpen(g, 'back', { open: o.open }).glass;
       if (o.form !== false) S.form(g, 250, 1190, 0.93, Object.assign({ pose: 'standing', lean: 14, ribbon: RIB, through: glass }, o.form));
       S.windowOpen(g, 'front', { open: o.open }); if (o.after) o.after(); };
     const FULL = [0, 0, 1080, 1920], X0 = 24, GAP = 12;
@@ -29,13 +29,13 @@
     panel(PX(2), Y1, PS, FULL, '3  open 1, feed 900|rows scroll with feed; out the window', () => scene({ open: 1, form: { feed: 900 } }));
     panel(PX(3), Y1, PS, FULL, '4  zip .2 (drawing 1 of 3)|tail off the clip, speed lines', () => scene({ open: 1, form: { feed: 900, zip: 0.2 } }));
     panel(PX(4), Y1, PS, FULL, '5  zip .5 (drawing 2)|tail in the opening; zip 1 = gone', () => scene({ open: 1, form: { feed: 900, zip: 0.5 } }));
-    panel(PX(5), Y1, PS, FULL, '6  glassHood A, B, C nested at x 250|over the open box, A locked, key .5', () => { POPW.wardrobe(g, { portrait: true, box: 'open' });
-      S.glassHood(g, 250, 1190, 1, { w: 280, h: 330 }); S.glassHood(g, 250, 1190, 1, { w: 255, h: 275 }); S.glassHood(g, 250, 1190, 1, { w: 230, h: 220, lock: true, key: 0.5 }); });
+    panel(PX(5), Y1, PS, FULL, '6  hoods A, B, C nested at x 244|clearDish first; A locked, key .5', () => { const wr = POPW.wardrobe(g, { portrait: true, box: 'open' }); S.clearDish(g); wr.front(g);
+      S.glassHood(g, 244, 1190, 1, { w: 280, h: 330 }); S.glassHood(g, 244, 1190, 1, { w: 255, h: 275 }); S.glassHood(g, 244, 1190, 1, { w: 230, h: 220, lock: true, key: 0.5 }); });
     // ---- row 2: window close-up at scale 1, the forms, hoods, key
     const Y2 = Y1 + PH + 80;
     panel(24, Y2, 1, [60, 380, 440, 840], 'close-up at scale 1: open 1, feed 600|windowOpen back / form (through) / front', () => scene({ open: 1, form: { feed: 600 } }));
     const BX = 500, BW = 2176 - BX; g.fillStyle = C.sky; g.fillRect(BX, Y2, BW, 840);
-    T('W1 form: held at s 2, stamped / standing lean 14 at s 1.4, stamped .2 (slam drawing 1)', BX + 20, Y2 + 34, 21, 700, C.white);
+    T('W1 form: held s 2 stamped / standing s 1.4 stamped .2', BX + 20, Y2 + 34, 21, 700, C.white);
     S.form(g, BX + 190, Y2 + 470, 2, { pose: 'held', stamped: true });
     S.form(g, BX + 430, Y2 + 470, 1.4, { pose: 'standing', stamped: 0.2 });
     T('W3 glassHood at s 1: A 230 x 220 (lock), B 255 x 275 (key in, turned .5), C 280 x 330', BX + 640, Y2 + 34, 21, 700, C.white);
@@ -50,7 +50,7 @@
     T('W4 key: s 5 / s .93 (30 px)', BX + 1440, Y2 + 560, 21, 700, C.white);
     S.key(g, BX + 1490, Y2 + 690, 5, {}); S.key(g, BX + 1580, Y2 + 780, 0.93, {}); S.key(g, BX + 1660, Y2 + 780, 0.93, { rot: -0.7 });
     // ---- row 3: cards
-    const Y3 = Y2 + 900;
+    const Y3 = Y2 + 960;
     T('W5 card, 600 x 300 at s 1 (here s .6): royal, inauguration, planets, back; then cardPass-style poses; right: royal at s 1 (caption 44 px)', 40, Y3, 21, 700);
     ['royal', 'inauguration', 'planets', 'back'].forEach((k, i) => S.card(g, 230 + i * 380, Y3 + 130, 0.6, { kind: k }));
     S.card(g, 230, Y3 + 340, 0.6, { kind: 'inauguration', rot: -0.08 });
@@ -62,8 +62,8 @@
     g.fillStyle = C.bottle; g.fillRect(24, Y4, 900, 560);
     T('W6 crownJewels at s 2.2, its own cushion (cushion: true)', 44, Y4 + 34, 21, 700, C.white);
     S.crownJewels(g, 470, Y4 + 400, 2.2, { cushion: true });
-    const museumJ = () => { const m = POPW.museum(g, { portrait: true, shoes: false, shoeGlass: 0, plaqueText: { shoes: { title: '', line: '' } } }); S.jewelsInCase(g, m); return m; };
-    let mus; panel(944, Y4, 0.29, FULL, 'jewelsInCase in POPW.museum portrait|(shoes:false, shoeGlass:0, blank plaque)', () => { mus = museumJ(); });
+    const museumJ = () => { const m = POPW.museum(g, { portrait: true, shoes: false, shoeGlass: 0, plaques: false }); S.jewelsInCase(g, m); return m; };
+    let mus; panel(944, Y4, 0.29, FULL, 'jewelsInCase in POPW.museum portrait|(shoes:false, shoeGlass:0, plaques:false)', () => { mus = museumJ(); });
     panel(1290, Y4, 1, [330, 780, 380, 560], 'the case at scale 1 (crop)', () => museumJ());
     panel(1690, Y4, 1, [330, 780, 380, 560], 'for reference: the same case with the shoes', () => POPW.museum(g, { portrait: true }));
     window.ANCH = { form: S.form(document.createElement('canvas').getContext('2d'), 250, 1190, 0.93, { pose: 'standing' }), win: S.windowOpen(document.createElement('canvas').getContext('2d'), 'back', { open: 1 }), mus: mus.anchors.vitrines.find(v => v.item === 'shoes'),

@@ -1,0 +1,653 @@
+{
+ "short": "ep01-short01",
+ "title": "Stop Saving the Good Stuff for Later",
+ "page": "src/short01.html",
+ "mode": "short01",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "f0": 0,
+ "f1": 1152,
+ "frames": 1152,
+ "t1": 48,
+ "timing": {
+  "provisional": true,
+  "source": "PDF timecodes (Short 01, locked revision 06 Dec 2026); narration not recorded yet",
+  "beats": {
+   "reach": [
+    0.75,
+    "L1",
+    "permission",
+    0
+   ],
+   "slam": [
+    2.25,
+    "L1",
+    "already",
+    0
+   ],
+   "walkIn": [
+    3.25,
+    "L1",
+    "own",
+    0.1
+   ],
+   "write": [
+    3.92,
+    "L1",
+    "Every",
+    0
+   ],
+   "feed": [
+    4.25,
+    "L1",
+    "time",
+    0
+   ],
+   "stamp": [
+    8.42,
+    "L1",
+    "exact",
+    0
+   ],
+   "zip": [
+    9.17,
+    "L1",
+    "paperwork",
+    0.2
+   ],
+   "lift": [
+    9.58,
+    "L1",
+    "paperwork",
+    0.6
+   ],
+   "source": [
+    10.25,
+    "L2",
+    "Researchers",
+    0
+   ],
+   "putBack": [
+    11.42,
+    "L2",
+    "Berger",
+    0
+   ],
+   "case1": [
+    12.92,
+    "L2",
+    "found",
+    0.2
+   ],
+   "reach2": [
+    13.5,
+    "L2",
+    "saving",
+    0
+   ],
+   "case2": [
+    15.33,
+    "L2",
+    "feel",
+    0
+   ],
+   "reach3": [
+    16,
+    "L2",
+    "more",
+    0
+   ],
+   "case3": [
+    17.67,
+    "L2",
+    "harder",
+    0
+   ],
+   "sourceOut": [
+    18.75,
+    "L2",
+    "use",
+    0.4
+   ],
+   "morph": [
+    19,
+    "L3",
+    "Its",
+    0
+   ],
+   "spiral": [
+    19.67,
+    "L3",
+    "called",
+    0
+   ],
+   "term": [
+    20,
+    "L3",
+    "specialness",
+    0
+   ],
+   "lookUp": [
+    21.58,
+    "L3",
+    "interrupt",
+    0
+   ],
+   "deal": [
+    23,
+    "L4",
+    "Pick",
+    0
+   ],
+   "deal1": [
+    23.5,
+    "L4",
+    "something",
+    0
+   ],
+   "deal2": [
+    24.83,
+    "L4",
+    "exact",
+    0
+   ],
+   "deal3": [
+    25.83,
+    "L4",
+    "occasion",
+    0
+   ],
+   "wide": [
+    28,
+    "L5",
+    "If",
+    0
+   ],
+   "circle": [
+    28.42,
+    "L5",
+    "choose",
+    0
+   ],
+   "show": [
+    29.17,
+    "L5",
+    "ordinary",
+    0
+   ],
+   "nod": [
+    30.33,
+    "L5",
+    "day",
+    0.2
+   ],
+   "unlock": [
+    30.75,
+    "L5",
+    "Give",
+    0
+   ],
+   "glassLift": [
+    32.17,
+    "L5",
+    "date",
+    0
+   ],
+   "samLift": [
+    32.25,
+    "L5",
+    "date",
+    0.1
+   ],
+   "glassDown": [
+    33.83,
+    "L5",
+    "easy",
+    0
+   ],
+   "carry": [
+    34.25,
+    "L5",
+    "use",
+    0
+   ],
+   "setDown": [
+    34.67,
+    "L5",
+    "use",
+    0.4
+   ],
+   "sit": [
+    35.5,
+    "L6",
+    "You",
+    -0.5
+   ],
+   "shoesOn": [
+    36,
+    "L6",
+    "You",
+    0
+   ],
+   "lace": [
+    36.75,
+    "L6",
+    "appreciating",
+    0
+   ],
+   "stand": [
+    41.75,
+    "L6",
+    "special",
+    0.2
+   ],
+   "exit": [
+    43.25,
+    "L6",
+    "enough",
+    0.3
+   ],
+   "jewels": [
+    45,
+    "L7",
+    "Not",
+    -0.3
+   ],
+   "hat": [
+    45.75,
+    "L7",
+    "crown",
+    0
+   ],
+   "end": [
+    48,
+    "L7",
+    "jewels",
+    1.2
+   ]
+  }
+ },
+ "clock": "Short clock: t = 0 is the first frame (= 0.000 s of the Short's narration once recorded); drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
+ "note": "frames = round(t*24). kind foley = a sound to sync; sync = an action on a word; cut = picture edit. Every time comes from the timing table (beats), so the whole sheet re-times with the narration.",
+ "cuts": [
+  {
+   "shot": "A",
+   "t": 0,
+   "frame": 0,
+   "what": "the wardrobe: the reach, the form, the paper out of the window, the cases"
+  },
+  {
+   "shot": "B",
+   "t": 19.667,
+   "frame": 472,
+   "what": "the specialness spiral: Sam winded on a landing"
+  },
+  {
+   "shot": "C",
+   "t": 23,
+   "frame": 552,
+   "what": "the guard deals three cards (1.6x)"
+  },
+  {
+   "shot": "D",
+   "t": 28,
+   "frame": 672,
+   "what": "the wardrobe: Tuesday circled, the case unlocked, the pair to the bench, laced, gone"
+  },
+  {
+   "shot": "E",
+   "t": 45,
+   "frame": 1080,
+   "what": "the guard beside the crown jewels"
+  }
+ ],
+ "ones": [
+  {
+   "label": "retreat",
+   "t0": 2.333,
+   "t1": 2.583,
+   "f0": 56,
+   "f1": 62
+  },
+  {
+   "label": "lace pulls",
+   "t0": 37.75,
+   "t1": 37.917,
+   "f0": 906,
+   "f1": 910
+  },
+  {
+   "label": "lace pulls",
+   "t0": 39.333,
+   "t1": 39.5,
+   "f0": 944,
+   "f1": 948
+  },
+  {
+   "label": "hat fix",
+   "t0": 46.083,
+   "t1": 46.25,
+   "f0": 1106,
+   "f1": 1110
+  },
+  {
+   "label": "hat fix",
+   "t0": 46.417,
+   "t1": 46.5,
+   "f0": 1114,
+   "f1": 1116
+  }
+ ],
+ "cues": [
+  {
+   "id": "s01.cut.A",
+   "t": 0,
+   "frame": 0,
+   "kind": "cut",
+   "what": "the wardrobe: the reach, the form, the paper out of the window, the cases"
+  },
+  {
+   "id": "s01.sam.reach",
+   "t": 0.75,
+   "frame": 18,
+   "kind": "sync",
+   "what": "Sam reaches for the yellow pair; his hand stops short"
+  },
+  {
+   "id": "s01.form.slam",
+   "t": 2.25,
+   "frame": 54,
+   "kind": "foley",
+   "what": "the guard slams the form down on the dresser: a flat paper slap, hard (the stamp family; no words)"
+  },
+  {
+   "id": "s01.sam.recoil",
+   "t": 2.333,
+   "frame": 56,
+   "kind": "foley",
+   "what": "Sam snaps his hand back (a small cloth whip)"
+  },
+  {
+   "id": "s01.paper.unroll",
+   "t": 4.25,
+   "frame": 102,
+   "kind": "foley",
+   "what": "the form starts to unroll up out of the clip as he writes (a soft paper unroll, continuous to the zip)"
+  },
+  {
+   "id": "s01.paper.window",
+   "t": 5.738,
+   "frame": 138,
+   "kind": "foley",
+   "what": "the paper reaches the open window and goes out through it"
+  },
+  {
+   "id": "s01.guard.stamp",
+   "t": 8.917,
+   "frame": 214,
+   "kind": "foley",
+   "what": "the guard stamps the form (rubber stamp, a wordless mark)"
+  },
+  {
+   "id": "s01.paper.zip",
+   "t": 9.167,
+   "frame": 220,
+   "kind": "foley",
+   "what": "the whole paper whips out through the window (a fast paper zip)"
+  },
+  {
+   "id": "s01.source.in",
+   "t": 10.25,
+   "frame": 246,
+   "kind": "sync",
+   "what": "source card: Rifkin & Berger (2021), Journal of the Association for Consumer Research"
+  },
+  {
+   "id": "s01.shoes.lift",
+   "t": 10.5,
+   "frame": 252,
+   "kind": "foley",
+   "what": "the pair comes up out of the box (tissue rustle)"
+  },
+  {
+   "id": "s01.shoes.putBack",
+   "t": 11.917,
+   "frame": 286,
+   "kind": "foley",
+   "what": "the pair goes back into the box (tissue)"
+  },
+  {
+   "id": "s01.glass.clink1",
+   "t": 12.917,
+   "frame": 310,
+   "kind": "foley",
+   "what": "glass case 1 lands over the box (glass clink)"
+  },
+  {
+   "id": "s01.sam.tap",
+   "t": 14.5,
+   "frame": 348,
+   "kind": "foley",
+   "what": "his fingertips stop on the glass (a tiny tap)"
+  },
+  {
+   "id": "s01.glass.clink2",
+   "t": 15.333,
+   "frame": 368,
+   "kind": "foley",
+   "what": "glass case 2 lands over the box (glass clink, a size bigger)"
+  },
+  {
+   "id": "s01.glass.clink3",
+   "t": 17.667,
+   "frame": 424,
+   "kind": "foley",
+   "what": "glass case 3 lands over the box (glass clink, a size bigger)"
+  },
+  {
+   "id": "s01.spiral.morph",
+   "t": 19,
+   "frame": 456,
+   "kind": "sync",
+   "what": "the cases stretch up into a spiral stair (8 drawings)"
+  },
+  {
+   "id": "s01.cut.B",
+   "t": 19.667,
+   "frame": 472,
+   "kind": "cut",
+   "what": "the specialness spiral: Sam winded on a landing"
+  },
+  {
+   "id": "s01.spiral.term",
+   "t": 20,
+   "frame": 480,
+   "kind": "sync",
+   "what": "THE SPECIALNESS SPIRAL appears"
+  },
+  {
+   "id": "s01.sam.lookUp",
+   "t": 21.583,
+   "frame": 518,
+   "kind": "sync",
+   "what": "Sam, winded, looks up the stair"
+  },
+  {
+   "id": "s01.cut.C",
+   "t": 23,
+   "frame": 552,
+   "kind": "cut",
+   "what": "the guard deals three cards (1.6x)"
+  },
+  {
+   "id": "s01.card.deal1",
+   "t": 23.5,
+   "frame": 564,
+   "kind": "foley",
+   "what": "the guard flicks card 1 (ROYAL WEDDING) off the deck"
+  },
+  {
+   "id": "s01.card.land1",
+   "t": 24,
+   "frame": 576,
+   "kind": "foley",
+   "what": "ROYAL WEDDING lands (card slap, soft)"
+  },
+  {
+   "id": "s01.card.deal2",
+   "t": 24.833,
+   "frame": 596,
+   "kind": "foley",
+   "what": "the guard flicks card 2 (INAUGURATION) off the deck"
+  },
+  {
+   "id": "s01.card.land2",
+   "t": 25.333,
+   "frame": 608,
+   "kind": "foley",
+   "what": "INAUGURATION lands (card slap, soft)"
+  },
+  {
+   "id": "s01.card.deal3",
+   "t": 25.833,
+   "frame": 620,
+   "kind": "foley",
+   "what": "the guard flicks card 3 (PLANETARY ALIGNMENT) off the deck"
+  },
+  {
+   "id": "s01.card.land3",
+   "t": 26.333,
+   "frame": 632,
+   "kind": "foley",
+   "what": "PLANETARY ALIGNMENT lands (card slap, soft)"
+  },
+  {
+   "id": "s01.cut.D",
+   "t": 28,
+   "frame": 672,
+   "kind": "cut",
+   "what": "the wardrobe: Tuesday circled, the case unlocked, the pair to the bench, laced, gone"
+  },
+  {
+   "id": "s01.pen.circle",
+   "t": 28.417,
+   "frame": 682,
+   "kind": "foley",
+   "what": "Sam rings TUESDAY with a pen (one quick scribble)"
+  },
+  {
+   "id": "s01.slip.show",
+   "t": 29.167,
+   "frame": 700,
+   "kind": "sync",
+   "what": "Sam shows the guard the slip; the guard reads it"
+  },
+  {
+   "id": "s01.guard.nod",
+   "t": 30.333,
+   "frame": 728,
+   "kind": "sync",
+   "what": "one small reluctant nod"
+  },
+  {
+   "id": "s01.key.turn",
+   "t": 31.75,
+   "frame": 762,
+   "kind": "foley",
+   "what": "the reluctant key turn: the key goes in at -0.5 s, two stiff part-turns (-0.42, -0.25 s), then the click here"
+  },
+  {
+   "id": "s01.glass.lift",
+   "t": 32.167,
+   "frame": 772,
+   "kind": "foley",
+   "what": "the guard lifts the glass case off the box (glass lift)"
+  },
+  {
+   "id": "s01.shoes.lift2",
+   "t": 33.167,
+   "frame": 796,
+   "kind": "foley",
+   "what": "Sam lifts the pair out"
+  },
+  {
+   "id": "s01.glass.down",
+   "t": 33.833,
+   "frame": 812,
+   "kind": "foley",
+   "what": "he lowers it back over the empty box (soft)"
+  },
+  {
+   "id": "s01.shoes.floor",
+   "t": 35.067,
+   "frame": 842,
+   "kind": "foley",
+   "what": "he sets the pair on the floor by the bench"
+  },
+  {
+   "id": "s01.lace.pull1",
+   "t": 37.75,
+   "frame": 906,
+   "kind": "foley",
+   "what": "shoelace pull: the first bow pulled tight"
+  },
+  {
+   "id": "s01.lace.pull2",
+   "t": 39.333,
+   "frame": 944,
+   "kind": "foley",
+   "what": "shoelace pull: the second bow"
+  },
+  {
+   "id": "s01.sam.stand",
+   "t": 41.75,
+   "frame": 1002,
+   "kind": "foley",
+   "what": "Sam stands (bench creak)"
+  },
+  {
+   "id": "s01.step.00",
+   "t": 43.25,
+   "frame": 1038,
+   "kind": "foley",
+   "what": "a step in the yellow shoes"
+  },
+  {
+   "id": "s01.step.06",
+   "t": 43.75,
+   "frame": 1050,
+   "kind": "foley",
+   "what": "a step in the yellow shoes"
+  },
+  {
+   "id": "s01.step.12",
+   "t": 44.25,
+   "frame": 1062,
+   "kind": "foley",
+   "what": "a step in the yellow shoes"
+  },
+  {
+   "id": "s01.cut.E",
+   "t": 45,
+   "frame": 1080,
+   "kind": "cut",
+   "what": "the guard beside the crown jewels"
+  },
+  {
+   "id": "s01.guard.hat",
+   "t": 45.75,
+   "frame": 1098,
+   "kind": "foley",
+   "what": "the guard fixes his hat beside the jewels"
+  },
+  {
+   "id": "s01.end",
+   "t": 47.958,
+   "frame": 1151,
+   "kind": "cut",
+   "what": "hard cut to black: the last frame"
+  }
+ ],
+ "standins": []
+}
