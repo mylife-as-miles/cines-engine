@@ -6,64 +6,64 @@
   "samples": 2484000,
   "integrated_lufs": -14.01,
   "true_peak_dbtp": -2.0,
-  "master_gain_db": 12.97,
-  "limiter_max_db": 1.86,
-  "limiter_over_1db_ms": 739,
+  "master_gain_db": 13.05,
+  "limiter_max_db": 1.85,
+  "limiter_over_1db_ms": 994,
   "limiter_deepest": [
    {
-    "t": 43.746,
-    "db": 1.86,
+    "t": 43.745,
+    "db": 1.85,
     "what": "fx"
    },
    {
     "t": 32.021,
-    "db": 1.57,
+    "db": 1.68,
     "what": "vo"
    },
    {
-    "t": 45.059,
-    "db": 1.56,
+    "t": 6.031,
+    "db": 1.65,
     "what": "vo"
    },
    {
-    "t": 6.032,
-    "db": 1.55,
+    "t": 45.058,
+    "db": 1.52,
     "what": "vo"
    },
    {
-    "t": 6.205,
-    "db": 1.36,
+    "t": 6.206,
+    "db": 1.46,
     "what": "vo"
    },
    {
-    "t": 44.721,
-    "db": 1.36,
+    "t": 7.139,
+    "db": 1.44,
     "what": "vo"
    },
    {
     "t": 45.386,
-    "db": 1.35,
+    "db": 1.43,
     "what": "vo"
    },
    {
-    "t": 13.072,
-    "db": 1.35,
+    "t": 39.208,
+    "db": 1.4,
     "what": "vo"
    }
   ],
   "stems_lufs": {
-   "vo": -13.83,
-   "music": -28.66,
-   "fx": -23.35,
-   "bed": -53.57
+   "vo": -13.79,
+   "music": -28.75,
+   "fx": -23.19,
+   "bed": -53.51
   },
   "voice_over_music_lu_while_speaking": {
    "median": 15.6,
    "p10": 11.5,
-   "p90": 19.0
+   "p90": 19.1
   },
   "brightest_100ms_at_s": 9.343,
-  "brightest_db": -17.1,
+  "brightest_db": -17.0,
   "pop_bright_db": -18.3,
   "pop_at_s": 43.75,
   "pop_is_brightest_moment": false,
@@ -83,7 +83,7 @@
   },
   "music_dyn": {
    "comp_max_gr_db": 5.2,
-   "limiter_max_db": 3.78
+   "limiter_max_db": 4.78
   },
   "music_edit": [
    "  0.000- 41.938  the bed, from the top: T2 0.062-42.000, anchor T2 0.082 on 0.02 = 0.020, fade 38.75-41.45",
@@ -148,8 +148,8 @@
     "x": 960,
     "governor_db": 0.0,
     "why": "the table, under 'Sunday lunch.'",
-    "fx_loud_db": -34.5,
-    "fx_bright_db": -42.1,
+    "fx_loud_db": -34.4,
+    "fx_bright_db": -42.0,
     "over_voice_or_music_db": -23.9,
     "attack_s": 0.015
    },
@@ -179,16 +179,16 @@
     "frame": 168,
     "start": 6.6563,
     "class": "hero",
-    "rel_db": -7.0,
+    "rel_db": -6.0,
     "on_word": true,
-    "gain_db": -21.2,
+    "gain_db": -20.2,
     "peak_capped": false,
     "x": "fadeHand",
     "governor_db": 0.0,
     "why": "the legs, 3 semitones lower",
-    "fx_loud_db": -17.4,
-    "fx_bright_db": -42.9,
-    "over_voice_or_music_db": -2.6,
+    "fx_loud_db": -16.3,
+    "fx_bright_db": -41.8,
+    "over_voice_or_music_db": -1.6,
     "attack_s": 6.942
    },
    {
@@ -205,7 +205,7 @@
     "x": "fadeHand",
     "governor_db": 0.0,
     "why": "everything but the mouth, 6 semitones lower",
-    "fx_loud_db": -19.4,
+    "fx_loud_db": -19.3,
     "fx_bright_db": -47.8,
     "over_voice_or_music_db": -7.8,
     "attack_s": 12.3737
@@ -217,23 +217,23 @@
     "frame": 334,
     "start": 13.9167,
     "class": "murmur",
-    "rel_db": -12.0,
+    "rel_db": -9.0,
     "on_word": false,
-    "gain_db": -19.3,
+    "gain_db": -16.3,
     "peak_capped": false,
     "x": "mmhm",
     "governor_db": 0.0,
     "why": "Dex's own tiny mm-hm (not the narrator): two closed-mouth hums on the two mouth drawings",
-    "fx_loud_db": -22.4,
-    "fx_bright_db": -60.2,
-    "over_voice_or_music_db": 5.6,
+    "fx_loud_db": -19.3,
+    "fx_bright_db": -57.1,
+    "over_voice_or_music_db": 9.6,
     "attack_s": 13.9157
    },
    {
     "sound": "whoosh",
     "at": "forkReach",
     "t": 22.0833,
-    "frame": 529,
+    "frame": 530,
     "start": 22.0422,
     "class": "small",
     "rel_db": -12.0,
@@ -246,8 +246,8 @@
     ],
     "governor_db": 0.0,
     "why": "Mo's fork drifts across",
-    "fx_loud_db": -22.4,
-    "fx_bright_db": -54.5,
+    "fx_loud_db": -22.3,
+    "fx_bright_db": -54.4,
     "over_voice_or_music_db": -5.1,
     "attack_s": 22.0663
    },
@@ -265,9 +265,9 @@
     "x": "forkWiggle",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -17.4,
+    "fx_loud_db": -17.3,
     "fx_bright_db": -22.9,
-    "over_voice_or_music_db": 10.2,
+    "over_voice_or_music_db": 11.9,
     "attack_s": 22.25
    },
    {
@@ -284,9 +284,9 @@
     "x": "forkWiggle",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -19.4,
-    "fx_bright_db": -27.4,
-    "over_voice_or_music_db": 8.2,
+    "fx_loud_db": -19.3,
+    "fx_bright_db": -27.3,
+    "over_voice_or_music_db": 9.9,
     "attack_s": 22.3737
    },
    {
@@ -305,7 +305,7 @@
     "why": "",
     "fx_loud_db": -19.1,
     "fx_bright_db": -27.5,
-    "over_voice_or_music_db": 7.7,
+    "over_voice_or_music_db": 9.7,
     "attack_s": 22.6617
    },
    {
@@ -325,9 +325,9 @@
     "x": "dogSnap",
     "governor_db": 0.0,
     "why": "the attack lands in the drawing before the snap, not two",
-    "fx_loud_db": -19.6,
-    "fx_bright_db": -41.1,
-    "over_voice_or_music_db": 7.3,
+    "fx_loud_db": -19.5,
+    "fx_bright_db": -41.0,
+    "over_voice_or_music_db": 9.3,
     "attack_s": 22.738
    },
    {
@@ -344,9 +344,9 @@
     "x": "question",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -27.5,
+    "fx_loud_db": -27.4,
     "fx_bright_db": -40.2,
-    "over_voice_or_music_db": -17.4,
+    "over_voice_or_music_db": -17.3,
     "attack_s": 38.994
    },
    {
@@ -385,9 +385,9 @@
     ],
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -17.4,
-    "fx_bright_db": -43.8,
-    "over_voice_or_music_db": -2.8,
+    "fx_loud_db": -17.3,
+    "fx_bright_db": -43.7,
+    "over_voice_or_music_db": -2.7,
     "attack_s": 43.233
    },
    {
@@ -404,8 +404,8 @@
     "x": "bowlDrop",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -17.4,
-    "fx_bright_db": -26.9,
+    "fx_loud_db": -17.3,
+    "fx_bright_db": -26.8,
     "over_voice_or_music_db": 8.4,
     "attack_s": 43.483
    },
@@ -426,9 +426,9 @@
     "x": "pop",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -17.4,
-    "fx_bright_db": -42.5,
-    "over_voice_or_music_db": 9.9,
+    "fx_loud_db": -17.3,
+    "fx_bright_db": -42.4,
+    "over_voice_or_music_db": 11.8,
     "attack_s": 43.571
    },
    {
@@ -440,14 +440,14 @@
     "class": "pop",
     "rel_db": 2.0,
     "on_word": false,
-    "gain_db": -20.8,
+    "gain_db": -20.9,
     "peak_capped": false,
     "x": "pop",
-    "governor_db": 1.77,
+    "governor_db": 1.82,
     "why": "the brightest sound in the piece",
     "fx_loud_db": -11.8,
-    "fx_bright_db": -16.9,
-    "over_voice_or_music_db": 15.5,
+    "fx_bright_db": -16.8,
+    "over_voice_or_music_db": 17.4,
     "attack_s": 43.744
    },
    {
@@ -467,9 +467,9 @@
     "x": "headTurn",
     "governor_db": 0.0,
     "why": "the family turns at once",
-    "fx_loud_db": -14.4,
-    "fx_bright_db": -20.9,
-    "over_voice_or_music_db": -4.2,
+    "fx_loud_db": -14.3,
+    "fx_bright_db": -20.8,
+    "over_voice_or_music_db": -4.1,
     "attack_s": 44.1977
    },
    {
@@ -479,7 +479,7 @@
      0.083
     ],
     "t": 48.9163,
-    "frame": 1173,
+    "frame": 1174,
     "start": 48.8752,
     "class": "small",
     "rel_db": -20.0,
@@ -489,8 +489,8 @@
     "x": "dessertSlide",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -30.4,
-    "fx_bright_db": -65.2,
+    "fx_loud_db": -30.3,
+    "fx_bright_db": -65.1,
     "over_voice_or_music_db": -19.4,
     "attack_s": 48.9063
    },
@@ -508,9 +508,9 @@
     "x": "dessertSlide",
     "governor_db": 0.0,
     "why": "the dessert lands on 'here.'",
-    "fx_loud_db": -22.4,
+    "fx_loud_db": -22.3,
     "fx_bright_db": -36.5,
-    "over_voice_or_music_db": -10.0,
+    "over_voice_or_music_db": -9.9,
     "attack_s": 48.992
    }
   ],
@@ -531,58 +531,58 @@
  "short": {
   "duration_s": 12.0,
   "samples": 576000,
-  "integrated_lufs": -14.02,
+  "integrated_lufs": -14.01,
   "true_peak_dbtp": -2.0,
-  "master_gain_db": 15.32,
-  "limiter_max_db": 2.7,
-  "limiter_over_1db_ms": 275,
+  "master_gain_db": 15.3,
+  "limiter_max_db": 2.11,
+  "limiter_over_1db_ms": 255,
   "limiter_deepest": [
    {
-    "t": 0.022,
-    "db": 2.7,
-    "what": "music"
-   },
-   {
     "t": 8.192,
-    "db": 2.09,
+    "db": 2.11,
     "what": "music"
    },
    {
-    "t": 6.996,
+    "t": 0.022,
+    "db": 1.9,
+    "what": "music"
+   },
+   {
+    "t": 6.994,
     "db": 1.84,
     "what": "fx"
    },
    {
-    "t": 2.499,
+    "t": 2.497,
     "db": 1.82,
     "what": "fx"
    },
    {
     "t": 2.933,
-    "db": 1.06,
-    "what": "music"
-   },
-   {
-    "t": 0.102,
-    "db": 0.92,
+    "db": 1.15,
     "what": "music"
    },
    {
     "t": 8.272,
-    "db": 0.76,
+    "db": 0.75,
     "what": "music"
    },
    {
-    "t": 7.076,
-    "db": 0.66,
+    "t": 7.074,
+    "db": 0.67,
     "what": "fx"
+   },
+   {
+    "t": 0.102,
+    "db": 0.66,
+    "what": "music"
    }
   ],
   "stems_lufs": {
    "vo": -70.0,
-   "music": -14.4,
-   "fx": -20.91,
-   "bed": -51.12
+   "music": -14.38,
+   "fx": -20.73,
+   "bed": -51.14
   },
   "voice_over_music_lu_while_speaking": null,
   "brightest_100ms_at_s": 7.045,
@@ -592,7 +592,7 @@
   "pop_is_brightest_moment": true,
   "pop_is_brightest_effect": true,
   "mono_lufs": -14.24,
-  "lr_correlation": 0.92,
+  "lr_correlation": 0.917,
   "voice": {
    "none": "no narration: the gags, the murmur and the bed carry it",
    "deess_max_db": 10.0,
@@ -605,7 +605,7 @@
   },
   "music_dyn": {
    "comp_max_gr_db": 6.4,
-   "limiter_max_db": 4.26
+   "limiter_max_db": 5.26
   },
   "music_edit": [
    "  0.000-  5.938  the bed, from the top: T2 0.062-6.000, anchor T2 0.082 on 0.02 = 0.020, fade 3.6-4.8",
@@ -658,8 +658,8 @@
     "governor_db": 0.0,
     "why": "",
     "fx_loud_db": -12.1,
-    "fx_bright_db": -37.5,
-    "over_voice_or_music_db": 2.7,
+    "fx_bright_db": -37.6,
+    "over_voice_or_music_db": 2.6,
     "attack_s": 0.942
    },
    {
@@ -680,15 +680,15 @@
     "governor_db": 0.0,
     "why": "",
     "fx_loud_db": -20.1,
-    "fx_bright_db": -52.1,
-    "over_voice_or_music_db": -3.2,
+    "fx_bright_db": -52.2,
+    "over_voice_or_music_db": -3.4,
     "attack_s": 1.8997
    },
    {
     "sound": "clink_1",
     "at": "fork",
     "t": 2.0833,
-    "frame": 49,
+    "frame": 50,
     "start": 2.0832,
     "class": "story",
     "rel_db": -7.0,
@@ -700,7 +700,7 @@
     "why": "",
     "fx_loud_db": -15.1,
     "fx_bright_db": -20.6,
-    "over_voice_or_music_db": 3.8,
+    "over_voice_or_music_db": 3.6,
     "attack_s": 2.0833
    },
    {
@@ -719,7 +719,7 @@
     "why": "",
     "fx_loud_db": -17.1,
     "fx_bright_db": -25.0,
-    "over_voice_or_music_db": -1.9,
+    "over_voice_or_music_db": -1.5,
     "attack_s": 2.243
    },
    {
@@ -734,30 +734,30 @@
     "gain_db": -16.8,
     "peak_capped": false,
     "x": "moArm",
-    "governor_db": 3.58,
+    "governor_db": 3.56,
     "why": "",
     "fx_loud_db": -20.3,
     "fx_bright_db": -28.7,
-    "over_voice_or_music_db": -9.7,
+    "over_voice_or_music_db": -9.6,
     "attack_s": 2.495
    },
    {
     "sound": "yip",
     "at": "dogSnap",
     "t": 2.5833,
-    "frame": 61,
+    "frame": 62,
     "start": 2.4749,
     "class": "story",
     "rel_db": -9.0,
     "on_word": false,
-    "gain_db": -24.7,
+    "gain_db": -24.6,
     "peak_capped": false,
     "x": "biscuit",
-    "governor_db": 0.3,
+    "governor_db": 0.29,
     "why": "",
     "fx_loud_db": -18.1,
     "fx_bright_db": -39.6,
-    "over_voice_or_music_db": -7.8,
+    "over_voice_or_music_db": -7.6,
     "attack_s": 2.5413
    },
    {
@@ -774,9 +774,9 @@
     "x": "dex",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -12.6,
-    "fx_bright_db": -41.1,
-    "over_voice_or_music_db": -2.3,
+    "fx_loud_db": -12.7,
+    "fx_bright_db": -41.2,
+    "over_voice_or_music_db": -2.2,
     "attack_s": 2.949
    },
    {
@@ -793,16 +793,16 @@
     "x": "rosa",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -20.2,
+    "fx_loud_db": -20.1,
     "fx_bright_db": -32.9,
-    "over_voice_or_music_db": -7.8,
+    "over_voice_or_music_db": -7.6,
     "attack_s": 3.994
    },
    {
     "sound": "boop",
     "at": "question",
     "t": 4.0833,
-    "frame": 97,
+    "frame": 98,
     "start": 4.075,
     "class": "small",
     "rel_db": -12.0,
@@ -812,9 +812,9 @@
     "x": "rosa",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -20.2,
-    "fx_bright_db": -78.6,
-    "over_voice_or_music_db": -7.8,
+    "fx_loud_db": -20.1,
+    "fx_bright_db": -78.5,
+    "over_voice_or_music_db": -7.7,
     "attack_s": 4.0373
    },
    {
@@ -832,8 +832,8 @@
     "governor_db": 0.0,
     "why": "Dex's own mm-hm on his mouth",
     "fx_loud_db": -20.1,
-    "fx_bright_db": -57.8,
-    "over_voice_or_music_db": 23.7,
+    "fx_bright_db": -57.9,
+    "over_voice_or_music_db": 23.5,
     "attack_s": 4.999
    },
    {
@@ -854,7 +854,7 @@
     "governor_db": 0.0,
     "why": "",
     "fx_loud_db": -15.1,
-    "fx_bright_db": -41.4,
+    "fx_bright_db": -41.5,
     "over_voice_or_music_db": null,
     "attack_s": 6.483
    },
@@ -873,8 +873,8 @@
     "governor_db": 0.0,
     "why": "",
     "fx_loud_db": -15.1,
-    "fx_bright_db": -24.5,
-    "over_voice_or_music_db": 4.2,
+    "fx_bright_db": -24.6,
+    "over_voice_or_music_db": 4.4,
     "attack_s": 6.733
    },
    {
@@ -895,8 +895,8 @@
     "governor_db": 0.0,
     "why": "",
     "fx_loud_db": -15.1,
-    "fx_bright_db": -40.1,
-    "over_voice_or_music_db": 0.3,
+    "fx_bright_db": -40.2,
+    "over_voice_or_music_db": 0.2,
     "attack_s": 6.821
    },
    {
@@ -911,11 +911,11 @@
     "gain_db": -23.8,
     "peak_capped": false,
     "x": "dex",
-    "governor_db": 4.76,
+    "governor_db": 4.77,
     "why": "",
     "fx_loud_db": -12.4,
     "fx_bright_db": -17.5,
-    "over_voice_or_music_db": 2.5,
+    "over_voice_or_music_db": 2.2,
     "attack_s": 6.994
    },
    {
@@ -925,7 +925,7 @@
      0.083
     ],
     "t": 8.083,
-    "frame": 193,
+    "frame": 194,
     "start": 8.0419,
     "class": "story",
     "rel_db": -10.0,
@@ -940,7 +940,7 @@
     "why": "",
     "fx_loud_db": -18.1,
     "fx_bright_db": -52.9,
-    "over_voice_or_music_db": -7.1,
+    "over_voice_or_music_db": -6.8,
     "attack_s": 8.073
    },
    {
@@ -957,16 +957,16 @@
     "x": "dex",
     "governor_db": 0.0,
     "why": "",
-    "fx_loud_db": -14.5,
+    "fx_loud_db": -14.6,
     "fx_bright_db": -28.9,
-    "over_voice_or_music_db": -3.6,
+    "over_voice_or_music_db": -3.3,
     "attack_s": 8.1587
    },
    {
     "sound": "whoosh",
     "at": "fork2In",
     "t": 9.8333,
-    "frame": 235,
+    "frame": 236,
     "start": 9.7922,
     "class": "story",
     "rel_db": -9.0,
@@ -981,7 +981,7 @@
     "why": "Mo's second fork comes in",
     "fx_loud_db": -17.1,
     "fx_bright_db": -51.9,
-    "over_voice_or_music_db": -3.2,
+    "over_voice_or_music_db": -2.8,
     "attack_s": 9.8163
    },
    {
@@ -1000,14 +1000,14 @@
     "why": "Dex slides the dessert out from under it, without looking",
     "fx_loud_db": -15.4,
     "fx_bright_db": -29.5,
-    "over_voice_or_music_db": -1.4,
+    "over_voice_or_music_db": -1.6,
     "attack_s": 10.492
    },
    {
     "sound": "clink_3",
     "at": "forkStab",
     "t": 10.5833,
-    "frame": 253,
+    "frame": 254,
     "start": 10.5826,
     "class": "story",
     "rel_db": -5.0,
@@ -1017,43 +1017,21 @@
     "x": "dex",
     "governor_db": 0.0,
     "why": "the fork hits the empty plate",
-    "fx_loud_db": -13.1,
+    "fx_loud_db": -13.2,
     "fx_bright_db": -18.3,
-    "over_voice_or_music_db": 0.6,
+    "over_voice_or_music_db": 0.4,
     "attack_s": 10.5823
-   },
-   {
-    "sound": "whoosh",
-    "at": "fork2Out",
-    "t": 11.0833,
-    "frame": 265,
-    "start": 11.0422,
-    "class": "story",
-    "rel_db": -10.0,
-    "on_word": false,
-    "gain_db": -22.4,
-    "peak_capped": false,
-    "x": [
-     "dex",
-     "moArm"
-    ],
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -18.1,
-    "fx_bright_db": -52.9,
-    "over_voice_or_music_db": -4.3,
-    "attack_s": 11.0663
    }
   ],
   "band": {
    "the bed, from the top (anchor)": 0.02,
    "re-entry on the POP (anchor)": 6.994,
-   "final chord": 9.687
+   "final chord": 9.641
   },
   "file": "audio/short_mix.wav",
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
-   "lra_lu": 6.5,
+   "lra_lu": 6.4,
    "true_peak_dbtp": -2.0
   }
  }

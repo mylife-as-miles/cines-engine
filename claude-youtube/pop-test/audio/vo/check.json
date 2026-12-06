@@ -69,7 +69,9 @@
    ],
    "rank_summary": "Ranked 3 files for 'a calm, warm male narrator speaking clearly and unhurried, close to the microphone'. Best: B01_t3.wav (z +3.5, strong), B01_t1.wav (z +3.0, strong), B01_t2.wav (z +2.6, plausible). 2 strong, 1 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong.",
    "glitch_summary": "Ranked 3 files for 'a glitchy, robotic or distorted synthetic voice'. Best: B01_t3.wav (z +5.6, strong), B01_t2.wav (z +5.5, strong), B01_t1.wav (z +4.6, strong). 3 strong, 0 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong.",
-   "pick": 3
+   "pick": 1,
+   "scored_pick": 3,
+   "pick_why": "falls at the end (t3 lifts +2.7 st on \"here\", which reads as a question); pitch at the voice median"
   },
   "B02": {
    "text": "Mostly.",
@@ -489,7 +491,9 @@
    ],
    "rank_summary": "Ranked 3 files for 'a calm, warm male narrator speaking clearly and unhurried, close to the microphone'. Best: B07_t3.wav (z +3.8, strong), B07_t2.wav (z +3.4, strong), B07_t1.wav (z +2.8, plausible). 2 strong, 1 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong.",
    "glitch_summary": "Ranked 3 files for 'a glitchy, robotic or distorted synthetic voice'. Best: B07_t2.wav (z +5.3, strong), B07_t3.wav (z +5.1, strong), B07_t1.wav (z +5.0, strong). 3 strong, 0 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong.",
-   "pick": 3
+   "pick": 1,
+   "scored_pick": 3,
+   "pick_why": "the only take whose \"mm-hmm\" reads as a closed-mouth murmur (earshot forced choice 61 %; t2 = throat clear 96 %, t3 = a word 70 %, Whisper hears \"Tom\")"
   },
   "B08": {
    "text": "Nobody needed Dex to be interesting. Only to be here.",
@@ -558,7 +562,9 @@
    ],
    "rank_summary": "Ranked 3 files for 'a calm, warm male narrator speaking clearly and unhurried, close to the microphone'. Best: B08_t2.wav (z +3.8, strong), B08_t3.wav (z +3.3, strong), B08_t1.wav (z +2.9, plausible). 2 strong, 1 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong.",
    "glitch_summary": "Ranked 3 files for 'a glitchy, robotic or distorted synthetic voice'. Best: B08_t3.wav (z +3.9, strong), B08_t1.wav (z +3.6, strong), B08_t2.wav (z +3.0, strong). 3 strong, 0 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong.",
-   "pick": 2
+   "pick": 1,
+   "scored_pick": 2,
+   "pick_why": "slowest (2.09 w/s) and falls at the end as the script asks (t2 2.65 w/s, t3 lifts +8.8 st)"
   }
  }
 }

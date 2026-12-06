@@ -28,7 +28,7 @@
   "take": "T2",
   "under_voice_lu": 15.0,
   "gap_swell_db": 4.0,
-  "gag_db": -1.0,
+  "gag_db": -3.0,
   "no_voice_lu": 3.0,
   "ride": 0.5,
   "why": "T2 over T1: the bed test (audio/bed_test.json) hears T1 as 0.5 % calm and leaves the voice 16 dB less room in 1-4 kHz; the Short has no narration, so its bed sits no_voice_lu under the narrator's level and the effects read against it",
@@ -110,7 +110,7 @@
     "class": "hero",
     "x": "fadeHand",
     "why": "the legs, 3 semitones lower",
-    "trim_db": 2
+    "trim_db": 3
    },
    {
     "at": "fadeAllButMouth",
@@ -126,7 +126,8 @@
     "align": "start",
     "x": "mmhm",
     "lp": 2500,
-    "why": "Dex's own tiny mm-hm (not the narrator): two closed-mouth hums on the two mouth drawings"
+    "why": "Dex's own tiny mm-hm (not the narrator): two closed-mouth hums on the two mouth drawings",
+    "trim_db": 3
    },
    {
     "at": "forkReach",
@@ -446,17 +447,6 @@
     "x": "dex",
     "why": "the fork hits the empty plate",
     "trim_db": 2
-   },
-   {
-    "at": "fork2Out",
-    "sound": "whoosh",
-    "class": "story",
-    "x": [
-     "dex",
-     "moArm"
-    ],
-    "lp": 5000,
-    "trim_db": -3
    }
   ],
   "vo_option": {

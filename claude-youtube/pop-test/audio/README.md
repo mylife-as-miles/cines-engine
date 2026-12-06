@@ -1,4 +1,161 @@
-# Sound: Pop Test ident
+# Sound: Pop Test
+
+## Round 3: the Brain Dose sample and Short
+
+A calm narrator, a calm bed and dry cartoon foley. The voice is the Quiet Essayist (US). Under it sits a quiet, wry jazz bed: brushed kit, upright bass, felt piano and Rhodes. The bed thins out before Grandma's question, so the narrator's "mm-hmm" and Dex's look land in the room's own quiet. It comes back on the POP with the colour, and its final chord lands on "here.".
+
+| File | What it is |
+|---|---|
+| `brain_mix.wav` | **The sample's soundtrack.** 51.750 s, 48 kHz stereo, 24-bit, −14.0 LUFS, −2.0 dBTP. One mix serves both palettes |
+| `short_mix.wav` | **The Short's soundtrack.** 12.000 s, same spec. It has no narration (see below) |
+| `../out/brain_sample_{bright,editorial}.mp4` | Muxed in place with `brain_mix.wav`. The video stream is copied (same MD5 before and after); the audio is AAC 256k at 48 kHz, −14.0 LUFS and −1.9 dBFS after the encode. Offset against the WAV: 0 samples |
+| `../out/brain_short_{bright,editorial}.mp4` | Muxed with `short_mix.wav`. The Look agent is re-rendering these; the coordinator re-muxes the WAV onto the new files |
+| `vo/vo.wav`, `vo/words.json`, `vo/lines.json` | The assembled read, 51.73 s, with word and line timings in vo.wav seconds (`[{w, t0, t1, line}]`; lines with take, alternates, why and the gag windows) |
+| `vo/takes/` | All 24 takes (3 per line, 24 kHz mono, as Gemini returned them) and `requests.jsonl`, one row per request |
+| `vo/check.json` | Every take: what Whisper heard, word errors, pace, pitch, earshot rank and the pick with its reason |
+| `bed_test.json`, `bed_test/` | T1 and T2 each laid flat under the read 15 LU down, with the measurements |
+| `brain_cues.json` | The plan: voice chain, music pieces and levels, every effect for the sample and the Short |
+| `brain_beats.json` | The clocks, read from the page: `TL_BRAIN`/`TL_BRAIN_X` (checked = `TB`/12) and `TL_SHORT`/`TL_SHORT_X` |
+| `brain_mix_report.json`, `brain_listen.json` | The numbers: loudness, limiter, every cue's time, frame, level and attack, the music edit; then Whisper and earshot on the result |
+| `stems/brain_*.flac`, `stems/short_*.flac` | vo, music, fx and bed after the master; they sum to the mix |
+| `score/T2.mp3` | The bed: the second Lyria request |
+| `sfx/murmur.flac` | Dex's own mm-hm |
+
+### Build
+
+```
+EP=/home/user/leonxlnx/earshot/.venv/bin/python
+python3 tools/vo.py speak          # 3 Gemini TTS takes a line -> vo/takes/ (skips takes it has)
+$EP tools/vo.py check              # Whisper + earshot + pace and pitch -> vo/check.json
+$EP tools/vo.py assemble           # picks -> vo/vo.wav, words.json, lines.json (+ Whisper on vo.wav)
+python3 tools/lyria.py --only T2; $EP tools/score_check.py T2
+$EP tools/bed_test.py              # T1 vs T2 under the voice -> bed_test.json
+python3 tools/brain_beats.py       # the clocks from the page (Chromium) -> brain_beats.json
+$EP tools/brain_mix.py --mux       # both mixes, stems, report; mux onto the four videos
+$EP tools/brain_listen.py          # Whisper and earshot on the result -> brain_listen.json
+```
+
+To re-sync after a re-time, run the last three. Every cue and every music anchor is a page event name.
+
+### The voice
+
+**Requests.** 24 requests to `gemini-3.8-flash-tts`, voice `voice_6hu17124neiz`. The line goes in `text`, and its direction goes in a `speech_metadata` style, so the style is never spoken.
+
+**Checks per take:**
+- Whisper large-v3-turbo, run locally, for the words;
+- pace, as words per second of speech;
+- median pitch and the pitch at the end of the line (pyin);
+- earshot rank for "a calm, warm male narrator".
+
+**Results:**
+- Every take is word-perfect, except that Whisper drops "mm-hmm" in all three B07 takes. That is a habit of Whisper's.
+- "phubbing" is heard as "fubbing" in every take, so FUB-ing landed and no respelling was needed.
+
+**Picks:**
+- **B01 t1:** it falls at the end. t3 rises on "here" and reads as a question.
+- **B05 t3:** 97 Hz. t1 and t2 sit at 119 and 132 Hz, off the voice.
+- **B07 t1:** its "mm-hmm" is the only one that reads as a closed-mouth murmur (earshot 61 %). t2 reads as a throat clear and t3 as a word ("Tom").
+- **B08 t1:** the slowest take, falling at the end, as scripted.
+- **The rest:** the best score.
+
+**Assembly:**
+- 0.5 s head, then 0.95 s before "Mostly." (a beat late) and 0.55 s between the other lines.
+- The script's pauses: 1.2, 1.6 and 1.4 s.
+- A 2.2 s tail.
+- Two internal silences longer than 0.65 s are trimmed to 0.5 s. The read keeps its own full-stop pauses, which the coordinator kept as deadpan stillness.
+
+**Word timings.** Viterbi forced alignment of the script's own words on wav2vec2 character posteriors (`facebook/wav2vec2-base-960h`, run locally). Each word's end runs through the voiced sound after it, and each onset moves back over its consonant. 99 % of the loud speech frames fall inside a word span. Whisper's own word timestamps were 0.3–1 s off.
+
+**Chain in the mix:**
+- high-pass at 70 Hz;
+- a 3:1 compressor on 1 ms peaks, 8 dB at most;
+- a de-esser above 4.5 kHz, up to 10 dB on the s's;
+- a true-peak limiter that sets the peak-to-loudness ratio to 12 dB.
+
+With that chain, the master limiter only touches the voice by 1.7 dB at most.
+
+### The bed: T1 fights the voice, so T2
+
+T1 and T2 were each laid flat under the read, 15 LU down:
+
+| | T1 (the funk sting) | T2 (the new calm bed) |
+|---|---|---|
+| The bed alone, calm vs energetic (earshot) | **0.5 %** calm | **100 %** calm |
+| Voice over bed in 1–4 kHz while he speaks, median / 10th percentile | 17.4 / **−0.3 dB** | 33.4 / **15.3 dB** |
+| The bed's attacks in 1–4 kHz | 4.4 a second | 2.2 a second |
+| Whisper on the test mix | word-perfect (bar "mm-hmm") | word-perfect (bar "mm-hmm") |
+
+So I spent the second Lyria request on T2. Its prompt is in `score_plan.json`. What came back:
+- 66.6 s, 89.1 BPM, C major (F was asked for);
+- no voice: every 2.5 s window has its voice labels at 0.00, and instrumental wins at 97–100 % (79 % in the first 2.5 s, which read as vibes);
+- a final chord at 60.08 s that rings to 64 s.
+
+### The edit and the levels
+
+**The sample:**
+- **T2 0.06–42.0** plays from the top. It fades over 38.75–41.45, from Rosa's lean to before the narrator's mm-hmm.
+- **Re-entry on the POP.** It comes back on the T2 downbeat at 54.79, whose attack lands at 43.742, 8 ms before the POP. T2's final chord then lands at **49.039**, while "here." starts at 49.04 and the dessert lands at 49.0. It rings under the hold and fades over 51.25–51.75.
+
+**The Short:**
+- T2 plays from the top and fades over 3.6–4.8.
+- It re-enters on the POP at 6.994, and its final chord lands at 9.64, just after Dex looks to camera. It fades over 11.5–12.0.
+
+**Levels:**
+- **Music** sits 15 LU under the voice while he speaks. It rises 4 dB in pauses (attack 0.45 s ahead of the word, release 1.1 s) and drops 3 dB in the gag pauses. It is ridden by half of its own 3 s loudness. Measured while he speaks, the voice is over the music by 15.6 LU median (10th–90th percentile: 11.5–19.1).
+- **Effects:** each effect's loudest 100 ms is set against the narrator's loudness:
+  - pop +2;
+  - hero −4;
+  - story −7;
+  - murmur −9/−12;
+  - small −12;
+  - texture −19;
+  - −5 more when it lands on a word.
+- **Limiter governor:** an effect that drives the master limiter past 2 dB gives way. It took 1.8 dB from the POP in the sample, and 4.8 dB (the POP) and 3.6 dB (the crunch) in the Short.
+
+**Dex's mm-hm** (13.92 in the sample, 5.0 in the Short) is the narrator's own murmur from B07 t1. It is 1.5× quicker and 3 semitones up with the formants moved, then low-passed. It reads 99 % "mm-hmm" alone and 82 % in the mix (86 % in the Short), where synthesised hums read as a cartoon boop. It is a callback, since the narrator later quotes it. Swap it if it reads as the narrator.
+
+| Measure | Sample | Short |
+|---|---|---|
+| Loudness, true peak | −14.0 LUFS, −2.0 dBTP (ffmpeg agrees) | −14.0 LUFS, −2.0 dBTP |
+| Limiter | 1.85 dB at most (the POP); voice peaks 1.7 dB | 2.1 dB at most (a piano attack) |
+| LRA, mono, L/R correlation | 4.1 LU, −14.0, 0.997 | 6.4 LU, −14.2, 0.92 |
+| Stems | vo −13.8, music −28.8, fx −23.2, room −53.5 | music −14.4, fx −20.7, room −51.1 |
+
+**Brightness.** The POP is the loudest and brightest effect in both mixes, and the brightest moment of the Short. In the sample, three of the narrator's s's ("snubbing", "Sunday", "Studies") measure up to 1.3 dB brighter above 4 kHz than the POP, even after 10 dB of de-essing.
+
+### Sync, frame by frame (24 fps; drawing d is on frames 2d and 2d+1)
+
+I checked the frames of `out/brain_sample_bright.mp4` and `out/brain_short_bright.mp4` by eye. The sound times come from the stems, which are sample-aligned with the mux.
+
+| Gag | Picture | Sound |
+|---|---|---|
+| Crunch (sample) | frames 542–543 Mo lifts the potato; **544** the chomp (22.667) | `crunch` attack 22.662 (5 ms early). The yip attack is at 22.738, and the dog leaps at frame 546 |
+| POP (sample) | 1048–1049 the squash in outline; **1050** burst, colour, cut wide (43.75) | `big_pop` attack 43.744; the band's re-entry attack 43.742 |
+| Head-turn (sample) | **1060–1061** the smear lines; 1062 turned (44.25) | the swish's attack at 44.198, peak 44.209 |
+| Dessert on "here." (sample) | 1172–1175 Rosa slides it; **1176** it lands (49.0) | `slide` peak 49.0 (attack 48.992); "here." at 49.04; final chord 49.039 |
+| Short | the chomp at 60; the POP at **168**; the dessert at **196**; the fork stab at **254** | crunch 2.495; pop 6.994; slide 8.159; clink 10.582 |
+
+**In the mix (earshot forced choice, `brain_listen.json`):**
+- **The sample:**
+  - the POP 100 %, the clinks 99–100 %, the yip 99 %, the bowl 98 %;
+  - the crunch 92 %, the head-turn 92 %, Dex's mm-hm 82 %;
+  - the fades 62 / 33 / 71 % under the words.
+- **The Short:** the POP 97 %, the mm-hm 86 %, the fork stab 83 %.
+- **Whisper on `brain_mix.wav`:** word-perfect apart from "mm-hmm", which it always drops.
+- **The picture's cuts** (earshot's timeline):
+  - the toss lands at −30 ms and the POP at −6 ms;
+  - the close and two-shot cuts fall on the narrator's words (+84 and +253 ms);
+  - one change at 21.92 has no sound of its own: the glances ending, 0.15 s before the fork's whoosh.
+
+### For a human ear
+
+1. **The voice chain** (compressor up to 8 dB, de-esser up to 10 dB). Is it natural, with no lisp?
+2. **Dex's mm-hm** at 13.92. Does it read as Dex, or as the narrator?
+3. **The stop-down** at 38.75–43.75 and the re-entry on the POP. Do they feel deliberate?
+4. **The dessert.** The slide is kept low under "here." and the final chord (earshot finds it in the mix only 15 % of the time). Should it come up?
+5. **The Short without narration.** I tried B07 there, but it talks over the theft and the fades.
+
+## Round 2: the ident
 
 The ident sounds flat, bright and cheeky: a Sunday lunch, a vanishing, a POP, a title. A funky, very-now Lyria sting carries it: tight drums, slap bass, clavinet, Rhodes and horn stabs. Its stop-time hits land on the POP and the head-turn, and its own button lands on Mo's "!". Cartoon foley sits on the page's own 12 fps clock: cutlery, a buzzing phone, three soft downward swishes as Dex drains to outline, the fork tax, the dog, the bowl, the POP, five heads whipping round, the dessert, ten letter pops and the shadow thud.
 
@@ -17,7 +174,7 @@ The ident sounds flat, bright and cheeky: a Sunday lunch, a vanishing, a POP, a 
 | `sfx/choice.json`, `sfx/check_candidates.json`, `sfx/sources.json` | Why each sound is the one it is (229 candidate builds ranked), and the CC0 recordings with checksums |
 | `CREDITS.md` | Every source and licence |
 
-## Build
+### Build
 
 ```
 EP=/home/user/leonxlnx/earshot/.venv/bin/python
@@ -38,7 +195,7 @@ $EP tools/listen_mix.py --video out/pop_ident_test_sound.mp4   # spec + earshot 
 - `ident_beats.py` checks that every `TL` second is a `TL_D` drawing / 12.
 - `build_mix.py` refuses a stale clock.
 
-## The music
+### The music
 
 **One Lyria 3.5 request** (about USD 0.08). The second was **not spent**: T1 carries the cut.
 
@@ -71,7 +228,7 @@ Every one is inside a frame (41.7 ms).
 
 A human ear should still confirm the stop hits carry no "hey".
 
-## The foley
+### The foley
 
 Real CC0 recordings were preferred wherever one passed earshot. Otherwise the sound is earshot's: learned from CC0 recordings, or coded. `CREDITS.md` has every source.
 - **The check.** Each sound gets a forced choice against what it could be mistaken for (`sfx/check.json`).
@@ -100,7 +257,7 @@ Real CC0 recordings were preferred wherever one passed earshot. Otherwise the so
 
 Accepted fails stay in the library as spares: `fork_scrape`, which reads as ice cubes. The in-mix scores are forced choices against the music alone. As on past films, short foley under a busy band is hard for earshot, and the ear decides.
 
-## The mix (`mix_report.json`)
+### The mix (`mix_report.json`)
 
 | Measure | Value |
 |---|---|
@@ -127,7 +284,7 @@ Accepted fails stay in the library as spares: `fork_scrape`, which reads as ice 
   - The brightest 100 ms of the whole mix above 4 kHz is at 5.045 s, 3.1 dB over the brightest the music gets anywhere (`brightness`).
   - The loudest 100 ms of the mix is the groove's return at 6.04.
 
-## Sync, frame by frame
+### Sync, frame by frame
 
 The render is 24 fps on 2s. Drawing d is on frames 2d and 2d+1. I checked frames 118–121, 128–133, 156–161 and 196–201 of `out/pop_ident_test_sound.mp4` by eye, and measured the sounds in the stems, which are sample-aligned with the muxed audio (cross-correlation offset 0).
 
@@ -140,7 +297,7 @@ The render is 24 fps on 2s. Drawing d is on frames 2d and 2d+1. I checked frames
 
 earshot's timeline finds six cuts in the picture (2.0, 5.0, 6.5, 6.833, 8.667 and 8.833). Every one has an onset within 100 ms. The POP is at −6 ms and the hard cut at 6.5 is at 0 ms.
 
-## For a human ear
+### For a human ear
 
 1. **The stop-time, 4.0–5.5 s.** Four band hits with rests, as Lyria played them. Does any hit carry a "hey"? earshot reads every lone band stab, the clean button included, as "a man shouting hey", so it cannot settle this.
 2. **The joins** at 3.475 (the lunch groove into the pickup fill) and at 7.952 (into the ending bar), and the 0.82 % stretch. Are they seamless?

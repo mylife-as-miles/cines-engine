@@ -267,7 +267,7 @@ def mix_one(kind, C, B, words, lines, take, sfx, vo_raw, vo_proc, V_info):
           else:
               y = pan(x * undb(g_db), xpan(xof(xs, X)))
           fx[i0:i0 + len(y)] += y; placed.append((i0, y)); pci.append(ci)
-          rows.append({'sound': c['sound'], 'at': c['at'], 't': round(t, 4), 'frame': int(np.floor(t * FPS + 1e-6)), 'start': round(t0, 4),
+          rows.append({'sound': c['sound'], 'at': c['at'], 't': round(t, 4), 'frame': int(np.floor(t * FPS + 0.01)), 'start': round(t0, 4),
                        'class': c['class'], 'rel_db': rel, 'on_word': on_word, 'gain_db': round(float(g_db), 1), 'peak_capped': bool(capped),
                        'x': xs, 'governor_db': round(gov.get(ci, 0.0), 2), 'why': c.get('why', '')})
       out, gain_db, g = master(voice2 + music + fx + bed)

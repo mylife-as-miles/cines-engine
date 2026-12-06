@@ -12,11 +12,11 @@
    "t": 0.0,
    "frame": 0,
    "context": "soft jazz piano and bass",
-   "p": 0.777,
-   "z": 0.55,
+   "p": 0.797,
+   "z": 0.6,
    "alts": {
-    "soft jazz piano and bass alone": 0.147,
-    "soft jazz piano and bass and a drum hit": 0.076
+    "soft jazz piano and bass alone": 0.134,
+    "soft jazz piano and bass and a drum hit": 0.069
    }
   },
   {
@@ -24,11 +24,11 @@
    "t": 4.75,
    "frame": 114,
    "context": "a man talking calmly",
-   "p": 0.588,
-   "z": 3.23,
+   "p": 0.616,
+   "z": 3.21,
    "alts": {
-    "a man talking calmly alone": 0.095,
-    "a man talking calmly and a drum hit": 0.316
+    "a man talking calmly alone": 0.089,
+    "a man talking calmly and a drum hit": 0.295
    }
   },
   {
@@ -36,11 +36,11 @@
    "t": 7.0,
    "frame": 168,
    "context": "a man talking calmly",
-   "p": 0.304,
-   "z": 2.14,
+   "p": 0.33,
+   "z": 2.17,
    "alts": {
-    "a man talking calmly alone": 0.009,
-    "a man talking calmly and a drum hit": 0.687
+    "a man talking calmly alone": 0.008,
+    "a man talking calmly and a drum hit": 0.662
    }
   },
   {
@@ -48,10 +48,10 @@
    "t": 12.4167,
    "frame": 298,
    "context": "a man talking calmly",
-   "p": 0.706,
-   "z": 2.6,
+   "p": 0.71,
+   "z": 2.59,
    "alts": {
-    "a man talking calmly alone": 0.156,
+    "a man talking calmly alone": 0.151,
     "a man talking calmly and a drum hit": 0.139
    }
   },
@@ -60,23 +60,23 @@
    "t": 13.9167,
    "frame": 334,
    "context": "soft jazz piano and bass",
-   "p": 0.089,
-   "z": 1.85,
+   "p": 0.824,
+   "z": 2.96,
    "alts": {
-    "soft jazz piano and bass alone": 0.491,
-    "soft jazz piano and bass and a drum hit": 0.42
+    "soft jazz piano and bass alone": 0.144,
+    "soft jazz piano and bass and a drum hit": 0.032
    }
   },
   {
    "sound": "whoosh",
    "t": 22.0833,
-   "frame": 529,
+   "frame": 530,
    "context": "soft jazz piano and bass",
-   "p": 0.613,
-   "z": 0.82,
+   "p": 0.655,
+   "z": 0.78,
    "alts": {
-    "soft jazz piano and bass alone": 0.116,
-    "soft jazz piano and bass and a drum hit": 0.272
+    "soft jazz piano and bass alone": 0.106,
+    "soft jazz piano and bass and a drum hit": 0.239
    }
   },
   {
@@ -84,11 +84,11 @@
    "t": 22.25,
    "frame": 534,
    "context": "soft jazz piano and bass",
-   "p": 0.994,
-   "z": 1.3,
+   "p": 0.993,
+   "z": 1.16,
    "alts": {
     "soft jazz piano and bass alone": 0.001,
-    "soft jazz piano and bass and a drum hit": 0.005
+    "soft jazz piano and bass and a drum hit": 0.006
    }
   },
   {
@@ -97,10 +97,10 @@
    "frame": 538,
    "context": "soft jazz piano and bass",
    "p": 0.997,
-   "z": 1.66,
+   "z": 1.3,
    "alts": {
     "soft jazz piano and bass alone": 0.0,
-    "soft jazz piano and bass and a drum hit": 0.003
+    "soft jazz piano and bass and a drum hit": 0.002
    }
   },
   {
@@ -108,11 +108,11 @@
    "t": 22.6667,
    "frame": 544,
    "context": "soft jazz piano and bass",
-   "p": 0.908,
-   "z": 1.41,
+   "p": 0.921,
+   "z": 1.33,
    "alts": {
-    "soft jazz piano and bass alone": 0.027,
-    "soft jazz piano and bass and a drum hit": 0.065
+    "soft jazz piano and bass alone": 0.018,
+    "soft jazz piano and bass and a drum hit": 0.061
    }
   },
   {
@@ -120,11 +120,11 @@
    "t": 22.78,
    "frame": 546,
    "context": "soft jazz piano and bass",
-   "p": 0.992,
-   "z": 1.35,
+   "p": 0.988,
+   "z": 1.23,
    "alts": {
     "soft jazz piano and bass alone": 0.001,
-    "soft jazz piano and bass and a drum hit": 0.008
+    "soft jazz piano and bass and a drum hit": 0.011
    }
   },
   {
@@ -132,11 +132,11 @@
    "t": 39.0,
    "frame": 936,
    "context": "a man talking calmly",
-   "p": 0.332,
-   "z": 1.05,
+   "p": 0.357,
+   "z": 1.06,
    "alts": {
-    "a man talking calmly alone": 0.05,
-    "a man talking calmly and a drum hit": 0.618
+    "a man talking calmly alone": 0.053,
+    "a man talking calmly and a drum hit": 0.59
    }
   },
   {
@@ -157,7 +157,7 @@
    "frame": 1038,
    "context": "a man talking calmly",
    "p": 0.955,
-   "z": 0.73,
+   "z": 0.72,
    "alts": {
     "a man talking calmly alone": 0.0,
     "a man talking calmly and a drum hit": 0.045
@@ -168,8 +168,8 @@
    "t": 43.5,
    "frame": 1044,
    "context": "soft jazz piano and bass",
-   "p": 0.974,
-   "z": -0.11,
+   "p": 0.975,
+   "z": -0.01,
    "alts": {
     "soft jazz piano and bass alone": 0.006,
     "soft jazz piano and bass and a drum hit": 0.019
@@ -180,11 +180,11 @@
    "t": 43.738,
    "frame": 1049,
    "context": "soft jazz piano and bass",
-   "p": 0.71,
-   "z": -0.31,
+   "p": 0.69,
+   "z": -0.33,
    "alts": {
-    "soft jazz piano and bass alone": 0.084,
-    "soft jazz piano and bass and a drum hit": 0.206
+    "soft jazz piano and bass alone": 0.085,
+    "soft jazz piano and bass and a drum hit": 0.224
    }
   },
   {
@@ -193,7 +193,7 @@
    "frame": 1050,
    "context": "soft jazz piano and bass",
    "p": 0.999,
-   "z": 1.66,
+   "z": 1.76,
    "alts": {
     "soft jazz piano and bass alone": 0.001,
     "soft jazz piano and bass and a drum hit": 0.001
@@ -205,7 +205,7 @@
    "frame": 1061,
    "context": "soft jazz piano and bass",
    "p": 0.923,
-   "z": 0.18,
+   "z": 0.13,
    "alts": {
     "soft jazz piano and bass alone": 0.049,
     "soft jazz piano and bass and a drum hit": 0.028
@@ -214,13 +214,13 @@
   {
    "sound": "whoosh",
    "t": 48.9163,
-   "frame": 1173,
+   "frame": 1174,
    "context": "a man talking calmly",
-   "p": 0.26,
-   "z": 2.55,
+   "p": 0.275,
+   "z": 2.36,
    "alts": {
-    "a man talking calmly alone": 0.176,
-    "a man talking calmly and a drum hit": 0.564
+    "a man talking calmly alone": 0.173,
+    "a man talking calmly and a drum hit": 0.552
    }
   },
   {
@@ -228,11 +228,11 @@
    "t": 49.0,
    "frame": 1176,
    "context": "a man talking calmly",
-   "p": 0.08,
-   "z": 2.77,
+   "p": 0.153,
+   "z": 2.57,
    "alts": {
-    "a man talking calmly alone": 0.219,
-    "a man talking calmly and a drum hit": 0.701
+    "a man talking calmly alone": 0.296,
+    "a man talking calmly and a drum hit": 0.551
    }
   }
  ],
@@ -243,7 +243,7 @@
    "frame": 24,
    "context": "soft jazz piano and bass",
    "p": 0.96,
-   "z": 1.04,
+   "z": 1.05,
    "alts": {
     "soft jazz piano and bass alone": 0.025,
     "soft jazz piano and bass and a drum hit": 0.015
@@ -254,20 +254,20 @@
    "t": 1.9167,
    "frame": 46,
    "context": "soft jazz piano and bass",
-   "p": 0.504,
-   "z": 0.68,
+   "p": 0.554,
+   "z": 0.56,
    "alts": {
-    "soft jazz piano and bass alone": 0.305,
-    "soft jazz piano and bass and a drum hit": 0.191
+    "soft jazz piano and bass alone": 0.236,
+    "soft jazz piano and bass and a drum hit": 0.21
    }
   },
   {
    "sound": "clink_1",
    "t": 2.0833,
-   "frame": 49,
+   "frame": 50,
    "context": "soft jazz piano and bass",
    "p": 0.998,
-   "z": 1.64,
+   "z": 1.61,
    "alts": {
     "soft jazz piano and bass alone": 0.001,
     "soft jazz piano and bass and a drum hit": 0.001
@@ -278,10 +278,10 @@
    "t": 2.25,
    "frame": 54,
    "context": "soft jazz piano and bass",
-   "p": 0.98,
-   "z": 1.52,
+   "p": 0.982,
+   "z": 1.45,
    "alts": {
-    "soft jazz piano and bass alone": 0.011,
+    "soft jazz piano and bass alone": 0.008,
     "soft jazz piano and bass and a drum hit": 0.01
    }
   },
@@ -290,23 +290,23 @@
    "t": 2.5,
    "frame": 60,
    "context": "soft jazz piano and bass",
-   "p": 0.811,
+   "p": 0.859,
    "z": 1.68,
    "alts": {
-    "soft jazz piano and bass alone": 0.076,
-    "soft jazz piano and bass and a drum hit": 0.112
+    "soft jazz piano and bass alone": 0.057,
+    "soft jazz piano and bass and a drum hit": 0.084
    }
   },
   {
    "sound": "yip",
    "t": 2.5833,
-   "frame": 61,
+   "frame": 62,
    "context": "soft jazz piano and bass",
-   "p": 0.882,
-   "z": 1.15,
+   "p": 0.881,
+   "z": 0.97,
    "alts": {
-    "soft jazz piano and bass alone": 0.041,
-    "soft jazz piano and bass and a drum hit": 0.077
+    "soft jazz piano and bass alone": 0.048,
+    "soft jazz piano and bass and a drum hit": 0.071
    }
   },
   {
@@ -314,11 +314,11 @@
    "t": 3.0,
    "frame": 72,
    "context": "soft jazz piano and bass",
-   "p": 0.717,
-   "z": 1.44,
+   "p": 0.813,
+   "z": 1.37,
    "alts": {
-    "soft jazz piano and bass alone": 0.242,
-    "soft jazz piano and bass and a drum hit": 0.041
+    "soft jazz piano and bass alone": 0.16,
+    "soft jazz piano and bass and a drum hit": 0.027
    }
   },
   {
@@ -326,23 +326,23 @@
    "t": 4.0,
    "frame": 96,
    "context": "soft jazz piano and bass",
-   "p": 0.884,
-   "z": 2.24,
+   "p": 0.963,
+   "z": 2.07,
    "alts": {
-    "soft jazz piano and bass alone": 0.097,
-    "soft jazz piano and bass and a drum hit": 0.018
+    "soft jazz piano and bass alone": 0.029,
+    "soft jazz piano and bass and a drum hit": 0.007
    }
   },
   {
    "sound": "boop",
    "t": 4.0833,
-   "frame": 97,
+   "frame": 98,
    "context": "soft jazz piano and bass",
-   "p": 0.95,
-   "z": 1.55,
+   "p": 0.963,
+   "z": 1.32,
    "alts": {
-    "soft jazz piano and bass alone": 0.026,
-    "soft jazz piano and bass and a drum hit": 0.024
+    "soft jazz piano and bass alone": 0.016,
+    "soft jazz piano and bass and a drum hit": 0.021
    }
   },
   {
@@ -350,11 +350,11 @@
    "t": 5.0,
    "frame": 120,
    "context": "soft jazz piano and bass",
-   "p": 0.528,
-   "z": 1.51,
+   "p": 0.865,
+   "z": 1.49,
    "alts": {
-    "soft jazz piano and bass alone": 0.418,
-    "soft jazz piano and bass and a drum hit": 0.054
+    "soft jazz piano and bass alone": 0.125,
+    "soft jazz piano and bass and a drum hit": 0.011
    }
   },
   {
@@ -362,11 +362,11 @@
    "t": 6.5,
    "frame": 156,
    "context": "a quiet room",
-   "p": 0.449,
-   "z": -0.8,
+   "p": 0.459,
+   "z": -0.82,
    "alts": {
     "a quiet room alone": 0.005,
-    "a quiet room and a drum hit": 0.546
+    "a quiet room and a drum hit": 0.536
    }
   },
   {
@@ -374,11 +374,11 @@
    "t": 6.75,
    "frame": 162,
    "context": "soft jazz piano and bass",
-   "p": 0.925,
-   "z": -0.15,
+   "p": 0.938,
+   "z": -0.21,
    "alts": {
-    "soft jazz piano and bass alone": 0.022,
-    "soft jazz piano and bass and a drum hit": 0.053
+    "soft jazz piano and bass alone": 0.015,
+    "soft jazz piano and bass and a drum hit": 0.047
    }
   },
   {
@@ -386,11 +386,11 @@
    "t": 6.988,
    "frame": 167,
    "context": "soft jazz piano and bass",
-   "p": 0.668,
-   "z": -0.09,
+   "p": 0.66,
+   "z": -0.22,
    "alts": {
-    "soft jazz piano and bass alone": 0.159,
-    "soft jazz piano and bass and a drum hit": 0.172
+    "soft jazz piano and bass alone": 0.125,
+    "soft jazz piano and bass and a drum hit": 0.215
    }
   },
   {
@@ -398,23 +398,23 @@
    "t": 7.0,
    "frame": 168,
    "context": "soft jazz piano and bass",
-   "p": 0.977,
-   "z": 1.76,
+   "p": 0.973,
+   "z": 1.71,
    "alts": {
-    "soft jazz piano and bass alone": 0.015,
-    "soft jazz piano and bass and a drum hit": 0.008
+    "soft jazz piano and bass alone": 0.016,
+    "soft jazz piano and bass and a drum hit": 0.011
    }
   },
   {
    "sound": "whoosh",
    "t": 8.083,
-   "frame": 193,
+   "frame": 194,
    "context": "soft jazz piano and bass",
-   "p": 0.071,
-   "z": 1.26,
+   "p": 0.081,
+   "z": 1.23,
    "alts": {
-    "soft jazz piano and bass alone": 0.596,
-    "soft jazz piano and bass and a drum hit": 0.333
+    "soft jazz piano and bass alone": 0.629,
+    "soft jazz piano and bass and a drum hit": 0.29
    }
   },
   {
@@ -422,23 +422,23 @@
    "t": 8.1667,
    "frame": 196,
    "context": "soft jazz piano and bass",
-   "p": 0.15,
-   "z": 2.44,
+   "p": 0.42,
+   "z": 2.56,
    "alts": {
-    "soft jazz piano and bass alone": 0.735,
-    "soft jazz piano and bass and a drum hit": 0.114
+    "soft jazz piano and bass alone": 0.454,
+    "soft jazz piano and bass and a drum hit": 0.126
    }
   },
   {
    "sound": "whoosh",
    "t": 9.8333,
-   "frame": 235,
+   "frame": 236,
    "context": "soft jazz piano and bass",
-   "p": 0.151,
-   "z": 2.15,
+   "p": 0.454,
+   "z": 1.75,
    "alts": {
-    "soft jazz piano and bass alone": 0.714,
-    "soft jazz piano and bass and a drum hit": 0.135
+    "soft jazz piano and bass alone": 0.374,
+    "soft jazz piano and bass and a drum hit": 0.172
    }
   },
   {
@@ -446,49 +446,37 @@
    "t": 10.5,
    "frame": 252,
    "context": "soft jazz piano and bass",
-   "p": 0.406,
-   "z": 2.65,
+   "p": 0.575,
+   "z": 2.48,
    "alts": {
-    "soft jazz piano and bass alone": 0.348,
-    "soft jazz piano and bass and a drum hit": 0.246
+    "soft jazz piano and bass alone": 0.265,
+    "soft jazz piano and bass and a drum hit": 0.16
    }
   },
   {
    "sound": "clink_3",
    "t": 10.5833,
-   "frame": 253,
+   "frame": 254,
    "context": "soft jazz piano and bass",
-   "p": 0.641,
-   "z": 2.11,
+   "p": 0.831,
+   "z": 2.37,
    "alts": {
-    "soft jazz piano and bass alone": 0.319,
-    "soft jazz piano and bass and a drum hit": 0.039
-   }
-  },
-  {
-   "sound": "whoosh",
-   "t": 11.0833,
-   "frame": 265,
-   "context": "soft jazz piano and bass",
-   "p": 0.014,
-   "z": 1.53,
-   "alts": {
-    "soft jazz piano and bass alone": 0.975,
-    "soft jazz piano and bass and a drum hit": 0.01
+    "soft jazz piano and bass alone": 0.14,
+    "soft jazz piano and bass and a drum hit": 0.03
    }
   }
  ],
  "murmur_alone": {
-  "p": 0.005,
-  "z": 1.69,
+  "p": 0.986,
+  "z": 4.69,
   "alts": {
    "a man saying a word": 0.001,
    "a man humming a note": 0.0,
-   "a soft cartoon boop": 0.993,
-   "a man coughing": 0.0
+   "a soft cartoon boop": 0.004,
+   "a man coughing": 0.009
   }
  },
- "timeline": "brain_mix.wav: 0:00.00-0:51.75 (51.8 s). Loudness -14.0 LUFS integrated, true peak -2.0 dBTP, LRA 4.1 LU; loudest 0:23.50-0:26.50 (-12.4 LUFS short-term). 2 stop-down(s)/gap(s): 0:01.55 0.6 s drop, 0:41.20 0.8 s drop. Quiet lead-in 0.5 s (drop) and tail 0.3 s (drop). No steady beat grid (pulse clarity 0.05 < 0.15). 4 section(s): 0:00.00-0:05.80 inspirational corporate background music?, vocal chop; 0:05.80-0:13.45 inspirational corporate background music?, vocal chop | voice: voice-over narration; 0:13.45-0:43.50 inspirational corporate background music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 0:43.50-0:51.75 inspirational corporate background music?, vocal chop | also: chink, clink (AST) | voice: voice-over narration. 314 events (6.1/s); 20 tagged (8 voice, 4 ui, 2 step, 2 note, 2 whoosh, 1 foley, 1 key; tags are hints). Strongest accents over a running bed: 0:00.52 +46 dB (chat message pop), 0:42.07 +44 dB (short vocal sound), 0:40.37 +37 dB (lego bricks clicking). Sync to 6 cuts: 50% have an onset within 1 frame (chance 46%), 67% within 100 ms, median |offset| 57 ms; 17% land on a strong accent (>= 19 dB over the bed) within 1 frame (chance 13%); 1 met by a whoosh / riser peak; 1 without a hit: 0:21.92.",
+ "timeline": "brain_mix.wav: 0:00.00-0:51.75 (51.8 s). Loudness -14.0 LUFS integrated, true peak -2.0 dBTP, LRA 4.0 LU; loudest 0:23.50-0:26.50 (-12.4 LUFS short-term). 2 stop-down(s)/gap(s): 0:01.60 0.5 s drop, 0:41.20 0.8 s drop. Quiet lead-in 0.5 s (drop) and tail 0.3 s (drop). No steady beat grid (pulse clarity 0.05 < 0.15). 4 section(s): 0:00.00-0:05.80 inspirational corporate background music?, vocal chop; 0:05.80-0:14.75 inspirational corporate background music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 0:14.75-0:43.50 inspirational corporate background music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 0:43.50-0:51.75 inspirational corporate background music?, vocal chop | also: chink, clink (AST) | voice: voice-over narration. 311 events (6.0/s); 20 tagged (7 voice, 4 ui, 2 note, 2 whoosh, 1 riser, 1 hit, 1 step, 1 foley, 1 key; tags are hints). Strongest accents over a running bed: 0:00.52 +46 dB (chat message pop), 0:42.07 +44 dB (short vocal sound), 0:40.37 +37 dB (lego bricks clicking). Sync to 6 cuts: 50% have an onset within 1 frame (chance 45%), 67% within 100 ms, median |offset| 57 ms; 17% land on a strong accent (>= 19 dB over the bed) within 1 frame (chance 13%); 1 met by a whoosh / riser peak; 1 without a hit: 0:21.92.",
  "sync": {
   "cuts": {
    "items": [
@@ -497,7 +485,7 @@
      "offset_ms": 147.0,
      "status": "off",
      "event_t": 22.064,
-     "event_prominence_db": 14.3,
+     "event_prominence_db": 13.9,
      "accent_offset_ms": null
     },
     {
@@ -505,7 +493,7 @@
      "offset_ms": 84.0,
      "status": "near",
      "event_t": 31.667,
-     "event_prominence_db": 20.5,
+     "event_prominence_db": 20.4,
      "event": "footsteps on grass",
      "accent_offset_ms": 84.0
     },
@@ -522,7 +510,7 @@
      "offset_ms": 253.0,
      "status": "swell",
      "event_t": 38.42,
-     "event_prominence_db": 41.1,
+     "event_prominence_db": 41.0,
      "event": "short vocal sound",
      "accent_offset_ms": null
     },
@@ -542,7 +530,7 @@
      "event_t": 43.744,
      "event_prominence_db": 15.0,
      "event": "spacebar press",
-     "accent_offset_ms": -83.0
+     "accent_offset_ms": null
     }
    ],
    "stats": {
@@ -556,13 +544,13 @@
      21.917
     ],
     "frame_ms": 41.7,
-    "chance_within_1_frame": 0.46,
-    "chance_within_100ms": 0.761,
-    "accent_min_db": 19.0,
+    "chance_within_1_frame": 0.454,
+    "chance_within_100ms": 0.756,
+    "accent_min_db": 18.8,
     "accent_within_1_frame": 0.167,
-    "accent_chance_within_1_frame": 0.131,
-    "accent_within_100ms": 0.5,
-    "accent_chance_within_100ms": 0.287
+    "accent_chance_within_1_frame": 0.127,
+    "accent_within_100ms": 0.333,
+    "accent_chance_within_100ms": 0.279
    }
   }
  },
