@@ -34,14 +34,15 @@ const LINE = '#F6EEDC';   // the home's line art (World's slate sets draw white 
 const w0 = (n, p, k) => say(n, p, k).t0, w1 = (n, p, k) => say(n, p, k).t1;
 const B = {
   // §12
-  move: w0(12, 'move house'), remember: w0(12, 'You immediately'), laundry: w0(12, 'laundry'), groceries: w0(12, 'groceries'),
+  asks: w0(12, 'asks you'), move: w0(12, 'move house'), remember: w0(12, 'You immediately'), laundry: w0(12, 'laundry'), groceries: w0(12, 'groceries'),
   emails: w0(12, 'emails'), eaten: w0(12, 'havent eaten'), ask: w0(12, 'Then they ask'), nextMonth: w0(12, 'next month instead'),
   suddenly: w0(12, 'Suddenly'), generous: w0(12, 'generous'), inhabited: w0(12, 'Next month is apparently'),
   version: w0(12, 'a version of you'), noResp: w0(12, 'no responsibilities'), meet: w0(12, 'Meet Future Sam'), end12: sec(12).t1,
   // §13
   s13: sec(13).t0, names: w0(13, 'Gal Zauberman'), slack: w0(13, 'resource slack'), thinkOf: w0(13, 'Think of it'), spare: w0(13, 'you can spare'), oneExp: w0(13, 'In one experiment'),
   expectation: w0(13, 'this kind of expectation'), seven: w0(13, 'seven experiments'), theTime: w0(13, 'the time or money'),
-  spareTime: w0(13, 'spare time and'), spareMoney: w0(13, 'spare money'),
+  spareTime: w0(13, 'spare time and'), spareMoney: w0(13, 'spare money'), framework: w0(13, 'Their framework'),
+  spareW: say(13, 'you can spare').words[2].t0, somethingElse: w0(13, 'something else'),
   rated: w0(13, 'students rated'), monthFrom: w0(13, 'a month from now'), more: w0(13, 'more of both'),
   both: say(13, 'more of both').words[2].t0, especially: w0(13, 'especially time'), general: w0(13, 'general pattern'),
   today: w0(13, 'Today you can see'), appointments: w0(13, 'appointments'), inconv: w0(13, 'inconveniences'), end13: sec(13).t1,
@@ -134,11 +135,13 @@ function cardPop(t) {
   const [s, y, r] = POP[Math.min(d, POP.length - 1)], bob = d >= POP.length ? [0, -3, -5, -3][Math.floor(d / 6) % 4] : 0;
   return { s, x: 960, y: y + bob, rot: r * Math.PI / 180, d };
 }
+// "a friend asks": the phone buzzes, 4 drawings on 2s, then lies still for the card
+const BUZZ = [[-7, -1.5], [7, 1.5], [-5, -1], [3, 0.5]];
 function shotA1(t, g) {
   fill(g, SLATE);
-  const c = cardPop(t);
+  const c = cardPop(t), bd = dr(t, q12(B.asks)), bz = bd >= 0 && bd < BUZZ.length ? BUZZ[bd] : [0, 0];
   glow(g, A1.x, A1.y - 160, 520, c && c.d >= 2 ? 0.28 : 0.42);
-  phoneIn(g, A1.x, A1.y, A1.s, 0, !c || c.d < 1);
+  phoneIn(g, A1.x + bz[0], A1.y, A1.s, bz[1] * Math.PI / 180, !c || c.d < 1);
   if (c) POPW.movingCard(g, c.x, c.y, c.s, { when: 'today', rot: c.rot });
 }
 
@@ -295,7 +298,9 @@ const CAPW = () => CAPR || (CAPR = (() => { const c = probeCtx(), full = BDR.lab
 // "the time or money you believe you can spare": next month's empty days brighten, a row per half second (on 2s)
 function spareWash(g, t) {
   const d = dr(t, q12(B.theTime)); if (d < 0) return;
-  const rows = Math.min(5, Math.floor(d / 6) + 1), cw = CAL.w / 7, rh = (CAL.h - 114) / 5;
+  const span = Math.max(4, Math.round((q12(B.spareW) - q12(B.theTime)) * 12));   // the last row lands on "spare"
+  let rows = 0; for (let i = 0; i < 5; i++) if (d >= Math.round(i * span / 4)) rows = i + 1;
+  const cw = CAL.w / 7, rh = (CAL.h - 114) / 5;
   g.save(); g.translate(BOARD.R.x, BOARD.R.y); g.fillStyle = BT.white; g.globalAlpha = 0.62;
   for (let day = 1; day <= CAL.days; day++) {
     if (day === NM_BLOCK.day) continue;
@@ -315,6 +320,19 @@ function arrowOn(g, t) {   // TODAY -> NEXT MONTH, plum, drawn on in 3 drawings
   if (k >= 1) { g.beginPath(); g.moveTo(b.x - 24, b.y - 14); g.lineTo(b.x, b.y); g.lineTo(b.x - 8, b.y - 27); g.stroke(); }
   g.restore();
 }
+function frameBrace(g, t) {   // "Their framework": a forest brace under both pages, drawn out from the middle in 3 drawings
+  const d = dr(t, q12(B.framework)); if (d < 0) return;
+  const k = Math.min(1, (d + 1) / 3), y = 868, x0 = BOARD.L.x, x1 = BOARD.R.x + CAL.w, mx = (x0 + x1) / 2, hw = (x1 - x0) / 2 * k;
+  g.save(); g.strokeStyle = BT.forest; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+  if (k >= 1) { g.moveTo(x0, y - 22); g.lineTo(x0, y); g.lineTo(x1, y); g.lineTo(x1, y - 22); } else { g.moveTo(mx - hw, y); g.lineTo(mx + hw, y); }
+  g.moveTo(mx, y); g.lineTo(mx, y + 14); g.stroke(); g.restore();
+}
+function elseRing(g, t) {   // "something else": the one thing already in next month gets a terracotta outline, 2 drawings
+  const d = dr(t, q12(B.somethingElse)); if (d < 0) return;
+  const cw = CAL.w / 7, chh = (CAL.h - 114) / 5, i = CAL.first + NM_BLOCK.day - 1, bh = NM_BLOCK.h * chh;
+  const x = BOARD.R.x + (i % 7) * cw + 2, y = BOARD.R.y + 114 + Math.floor(i / 7) * chh + chh - bh - 14, w = cw - 4, h = bh + 12, L = 2 * (w + h);
+  g.save(); g.strokeStyle = BT.terracotta; g.lineWidth = 4; g.setLineDash(d === 0 ? [L * 0.55, L] : []); g.beginPath(); g.roundRect(x, y, w, h, 9); g.stroke(); g.restore();
+}
 function citeLine(g, t) {   // under the source card, terracotta, 2 drawings
   const d = dr(t, q12(B.seven)); if (d < 0) return;
   const r = BDR.sourceCard(probeCtx(), 96, 54, SRC4); if (!r) return;
@@ -323,7 +341,7 @@ function citeLine(g, t) {   // under the source card, terracotta, 2 drawings
 function shotB1(t, g) {
   const cap = t >= q12(B.thinkOf) ? true : t >= q12(B.slack - 0.1) ? CAPW().part : false;
   board(g, t, { src: t >= B.names ? t - B.names : null, caption: cap, noToday: t < q12(B.s13) });
-  arrowOn(g, t); citeLine(g, t); spareWash(g, t);
+  arrowOn(g, t); citeLine(g, t); frameBrace(g, t); spareWash(g, t); elseRing(g, t);
 }
 // B2's build, a beat on each word (no hold over ~3 s): the rows on "rated"; a pointer under TIME on "spare time", under
 // MONEY on "spare money"; the 5.5 line on "a month from now"; TIME to 8.2 on "more"; MONEY to 7.0 on "both"; the gap
@@ -347,7 +365,7 @@ function shotB2(t, g) {
 }
 function shotB3(t, g) {
   const d = dr(t, q12(B.appointments));
-  board(g, t, { today: todayBlocks(d + 1), src: 99, caption: false });
+  board(g, t, { today: todayBlocks(d < 0 ? 0 : Math.floor(d / 2) + 1), src: 99, caption: false });
 }
 
 // ------------------------------------------------------------------ C1: the cloud medium, the lap stack, the pour
