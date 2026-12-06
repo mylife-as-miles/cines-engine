@@ -1,3 +1,6 @@
 */out/
 .pdf_build.html
 */audio/gen/*.wav
+# episode-length WAV masters exceed GitHub's 100 MB limit: commit FLAC, keep WAV local
+*/audio/*mix*.wav
+!*/audio/ep01_pilot_mix.wav
