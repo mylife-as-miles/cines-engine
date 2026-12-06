@@ -107,8 +107,9 @@ function dropIn(g, t, t0, x, y, draw, o) {
 }
 
 // ------------------------------------------------------------------ the phone: World's shared notification phone (the same call as act 3's last shot)
-// notif u 1 = the card in place (u 0 = the dark screen, no card); bloom = the wide #86CFEA glow (.42 at A1); the halo breathes on t
-const phoneIn = (g, x, y, s, rot, notif, t, bloom) => POPW.phone(g, x, y, s, { notif: { u: notif ? 1 : 0 }, rot: rot || 0, t: fl12(t), bloom });
+// notif u 1 = the card in place (u 0 = the dark screen, no card). World's flat notification (fix round v2): crisp #86CFEA
+// rings and buzz lines, no gradient, breathing on t on 2s; with the card gone, `rings` keeps a quieter glow (2, then 1)
+const phoneIn = (g, x, y, s, rot, notif, t, rings) => POPW.phone(g, x, y, s, Object.assign({ notif: { u: notif ? 1 : 0 }, rot: rot || 0, t: fl12(t) }, notif ? {} : { rings }));
 
 // ------------------------------------------------------------------ A1: the phone close
 const A1 = { x: 960, y: 650, s: 5 };
@@ -124,7 +125,7 @@ const BUZZ = [[-7, -1.5], [7, 1.5], [-5, -1], [3, 0.5]];
 function shotA1(t, g) {
   fill(g, SLATE);
   const c = cardPop(t), bd = dr(t, q12(B.asks)), bz = bd >= 0 && bd < BUZZ.length ? BUZZ[bd] : [0, 0];
-  phoneIn(g, A1.x + bz[0], A1.y, A1.s, bz[1] * Math.PI / 180, !c || c.d < 1, t, c && c.d >= 2 ? 0.28 : 0.42);
+  phoneIn(g, A1.x + bz[0], A1.y, A1.s, bz[1] * Math.PI / 180, !c || c.d < 1, t, c && c.d >= 2 ? 1 : 2);
   if (c) POPW.movingCard(g, c.x, c.y, c.s, { when: 'today', rot: c.rot });
 }
 

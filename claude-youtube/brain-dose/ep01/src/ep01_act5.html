@@ -199,11 +199,17 @@ const MATCH = camOn(E01.SHOE_SPOT.x, E01.SHOE_SPOT.y, E01.MATCH_ZOOM);
 const BLANK = { bottle: { title: '', line: '' }, notebook: { title: '', line: '' } };
 function shotE9(t, g) { const M = POPW.museum(g, { x: MATCH.x, y: MATCH.y, scale: MATCH.scale, lw: 2.75 * 1.25, plaqueText: BLANK, t: fl12(t) }); M.front(); }
 // E10: the bedroom today, box open; the lid drops shut on its own, quiet, matter-of-fact (a soft snap), as "...counted." ends
+// (fix round v2) after the match frame a slow stepped push toward the open box, 2.5% on 2s, so the room is not a still
+const E10Z = 0.025;
 function shotE10(t, g) {
   const snap = t >= B.fall ? POPW.boxSnap(t - B.fall, { settle: true }) : null;
+  const u = clamp((fl12(t) - q12(SH.E10.t0)) / (SH.G1.t0 - SH.E10.t0), 0, 1), z = 1 + E10Z * u, c = { x: MATCH_C.x, y: MATCH_C.y };
+  g.save(); g.translate(c.x - c.x * z, c.y - c.y * z); g.scale(z, z);
   const R = POPW.bedroomToday(g, { box: snap ? snap.box : 'open', boxImpact: snap ? snap.impact : false, contents: 'shoes', battered: 'resting', t: fl12(t) });
   if (R.front) R.front();
+  g.restore();
 }
+const MATCH_C = { x: 960, y: 560 };   // the push's still point: the frame centre, a touch low (the box on its dresser)
 
 // ------------------------------------------------------------------ G: the 07:05 wardrobe master (= the 00:18 composition; box shut; no guard)
 const S = EP.S, WA = EP.WA, SEAT = { x: WA.seat.x - 120, y: WA.seat.y, floor: 930 };   // the laced foot clears the resting battered pair
@@ -217,6 +223,7 @@ const liftT = t => { t = fl12(t); return t < B.handsIn ? 0 : t < B.touch ? 8 / 2
 const inBox = t => t >= B.handsIn && t < B.lift + 8 / 24;   // lift_v2 1-5: the hands in the box, so the box front goes over them
 function samG(t) {   // -> figure opts (x, y, pose ...) in master set px
   const base = { y: 930, scale: S, follow: false };
+  if (t < B.look) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'stand_v2', t: Math.max(0, fl12(t) - q12(SH.G1.t0)), shoes: 'socks', expr: 'calm' });   // the idle breath until "Tuesday" (= tuesday_go_v2 0)
   if (t < B.lid0) return Object.assign(base, { x: WA.mark.x, facing: -1, pose: 'tuesday_go_v2', t: goT(t), shoes: 'socks' });   // the travel is in the drawings
   if (t < B.lean) return Object.assign(base, { x: LID_X, facing: -1, pose: 'lid_open_v2', t: fl12(t) - B.lid0, shoes: 'socks',
     mod: t >= B.peer ? { head: { tilt: 25, dx: 0.06 } } : undefined });
