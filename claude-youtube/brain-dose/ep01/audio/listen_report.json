@@ -3,7 +3,7 @@
   "word_errors": 0,
   "words": 90,
   "ops": [],
-  "heard": "This is a very unusual museum. Its collection includes a $12 bottle of wine, a notebook containing absolutely nothing, and a pair of yellow shoes. None of these things is rare. None is particularly expensive. And this is Sam's wardrobe. Somewhere in your house, there's probably something you bought because you loved it and now refuse to use. Sam is saving these shoes for a special occasion. A friend's birthday? Too casual. Dinner on Friday? Maybe somewhere nicer. An ordinary Tuesday? Absolutely not. Apparently, the shoes have been promoted."
+  "heard": "This is a very unusual museum. Its collection includes a $12 bottle of wine, a notebook containing absolutely nothing, and a pair of yellow shoes. None of these things is rare. None is particularly expensive. And this is Sam's wardrobe. Somewhere in your house, there's probably something you bought because you loved it and now refuse to use. Sam is saving these shoes for a special occasion. A friend's birthday? Too casual. Dinner on Friday? Maybe somewhere nicer. An ordinary Tuesday? Absolutely not. Apparently the shoes have been promoted."
  },
  "effects": [
   {
@@ -13,11 +13,11 @@
    "frame": 352,
    "attack_frame": 352,
    "context": "a man talking calmly",
-   "p": 0.667,
-   "z": 0.99,
+   "p": 0.649,
+   "z": 0.96,
    "alts": {
     "a man talking calmly alone": 0.002,
-    "a man talking calmly and a drum hit": 0.332
+    "a man talking calmly and a drum hit": 0.349
    }
   },
   {
@@ -27,11 +27,11 @@
    "frame": 354,
    "attack_frame": 354,
    "context": "a man talking calmly",
-   "p": 0.649,
+   "p": 0.631,
    "z": 0.98,
    "alts": {
     "a man talking calmly alone": 0.002,
-    "a man talking calmly and a drum hit": 0.349
+    "a man talking calmly and a drum hit": 0.367
    }
   },
   {
@@ -41,11 +41,11 @@
    "frame": 358,
    "attack_frame": 358,
    "context": "a man talking calmly",
-   "p": 0.833,
-   "z": 1.03,
+   "p": 0.812,
+   "z": 1.02,
    "alts": {
-    "a man talking calmly alone": 0.021,
-    "a man talking calmly and a drum hit": 0.146
+    "a man talking calmly alone": 0.022,
+    "a man talking calmly and a drum hit": 0.166
    }
   },
   {
@@ -55,11 +55,11 @@
    "frame": 360,
    "attack_frame": 360,
    "context": "a man talking calmly",
-   "p": 0.331,
-   "z": 1.7,
+   "p": 0.315,
+   "z": 1.67,
    "alts": {
-    "a man talking calmly alone": 0.029,
-    "a man talking calmly and a drum hit": 0.64
+    "a man talking calmly alone": 0.028,
+    "a man talking calmly and a drum hit": 0.657
    }
   },
   {
@@ -84,164 +84,380 @@
    "attack_frame": 431,
    "context": "quiet chamber music",
    "p": 1.0,
-   "z": 0.14,
+   "z": 0.13,
    "alts": {
     "quiet chamber music alone": 0.0,
     "quiet chamber music and a drum hit": 0.0
+   }
+  },
+  {
+   "sound": "sock_1",
+   "at": "sam.rock",
+   "t": 21.1667,
+   "frame": 508,
+   "attack_frame": 508,
+   "context": "a man talking calmly",
+   "p": 0.211,
+   "z": 2.67,
+   "alts": {
+    "a man talking calmly alone": 0.059,
+    "a man talking calmly and a drum hit": 0.73
+   }
+  },
+  {
+   "sound": "sock_2",
+   "at": "sam.shoe.back",
+   "t": 30.3333,
+   "frame": 728,
+   "attack_frame": 728,
+   "context": "a man talking calmly",
+   "p": 0.219,
+   "z": 1.46,
+   "alts": {
+    "a man talking calmly alone": 0.203,
+    "a man talking calmly and a drum hit": 0.578
+   }
+  },
+  {
+   "sound": "sock_1",
+   "at": [
+    "sam.shoe.back",
+    0.125
+   ],
+   "t": 30.4583,
+   "frame": 731,
+   "attack_frame": 731,
+   "context": "a man talking calmly",
+   "p": 0.408,
+   "z": 2.29,
+   "alts": {
+    "a man talking calmly alone": 0.167,
+    "a man talking calmly and a drum hit": 0.424
+   }
+  },
+  {
+   "sound": "shoe_on",
+   "at": "sam.shoe.toein1",
+   "t": 30.5833,
+   "frame": 734,
+   "attack_frame": 734,
+   "context": "a man talking calmly",
+   "p": 0.54,
+   "z": 1.59,
+   "alts": {
+    "a man talking calmly alone": 0.291,
+    "a man talking calmly and a drum hit": 0.169
    }
   },
   {
    "sound": "heel_2",
    "at": "sam.shoe.stomp",
-   "t": 31.5,
-   "frame": 756,
-   "attack_frame": 756,
+   "t": 31.1667,
+   "frame": 748,
+   "attack_frame": 748,
    "context": "a man talking calmly",
-   "p": 0.287,
-   "z": 2.77,
+   "p": 0.274,
+   "z": 1.19,
    "alts": {
-    "a man talking calmly alone": 0.18,
-    "a man talking calmly and a drum hit": 0.533
+    "a man talking calmly alone": 0.082,
+    "a man talking calmly and a drum hit": 0.643
+   }
+  },
+  {
+   "sound": "shoe_on",
+   "at": "sam.shoe.toein2",
+   "t": 31.25,
+   "frame": 750,
+   "attack_frame": 750,
+   "context": "a man talking calmly",
+   "p": 0.881,
+   "z": 2.41,
+   "alts": {
+    "a man talking calmly alone": 0.014,
+    "a man talking calmly and a drum hit": 0.105
    }
   },
   {
    "sound": "card_1",
-   "at": "card1.in",
-   "t": 34.0,
-   "frame": 816,
-   "attack_frame": 816,
+   "at": "card.birthday.in",
+   "t": 33.25,
+   "frame": 798,
+   "attack_frame": 798,
    "context": "a man talking calmly",
-   "p": 0.147,
-   "z": 1.83,
+   "p": 0.094,
+   "z": 1.36,
    "alts": {
-    "a man talking calmly alone": 0.104,
-    "a man talking calmly and a drum hit": 0.749
+    "a man talking calmly alone": 0.054,
+    "a man talking calmly and a drum hit": 0.852
    }
   },
   {
-   "sound": "card_2",
-   "at": "card2.in",
-   "t": 37.4167,
-   "frame": 898,
-   "attack_frame": 899,
+   "sound": "popup_1",
+   "at": "card.birthday.pop",
+   "t": 34.0833,
+   "frame": 818,
+   "attack_frame": 818,
    "context": "a man talking calmly",
-   "p": 0.117,
-   "z": 1.74,
+   "p": 0.579,
+   "z": 0.12,
    "alts": {
-    "a man talking calmly alone": 0.071,
-    "a man talking calmly and a drum hit": 0.812
+    "a man talking calmly alone": 0.057,
+    "a man talking calmly and a drum hit": 0.364
+   }
+  },
+  {
+   "sound": "confetti",
+   "at": "card.birthday.pop",
+   "t": 34.0833,
+   "frame": 818,
+   "attack_frame": 818,
+   "context": "a man talking calmly",
+   "p": 0.995,
+   "z": 1.18,
+   "alts": {
+    "a man talking calmly alone": 0.0,
+    "a man talking calmly and a drum hit": 0.004
    }
   },
   {
    "sound": "card_3",
-   "at": "card3.in",
-   "t": 41.3333,
-   "frame": 992,
-   "attack_frame": 994,
+   "at": "party.fold",
+   "t": 34.9167,
+   "frame": 838,
+   "attack_frame": 838,
    "context": "a man talking calmly",
-   "p": 0.298,
-   "z": 2.12,
+   "p": 0.051,
+   "z": 1.53,
    "alts": {
-    "a man talking calmly alone": 0.056,
-    "a man talking calmly and a drum hit": 0.646
+    "a man talking calmly alone": 0.177,
+    "a man talking calmly and a drum hit": 0.772
    }
   },
   {
    "sound": "card_2",
-   "at": "card3.zip",
-   "t": 43.2917,
-   "frame": 1039,
-   "attack_frame": 1040,
+   "at": "card.friday.in",
+   "t": 36.4167,
+   "frame": 874,
+   "attack_frame": 875,
+   "context": "a man talking calmly",
+   "p": 0.305,
+   "z": 1.45,
+   "alts": {
+    "a man talking calmly alone": 0.191,
+    "a man talking calmly and a drum hit": 0.504
+   }
+  },
+  {
+   "sound": "popup_2",
+   "at": "card.friday.pop",
+   "t": 37.25,
+   "frame": 894,
+   "attack_frame": 894,
+   "context": "a man talking calmly",
+   "p": 0.48,
+   "z": 0.88,
+   "alts": {
+    "a man talking calmly alone": 0.001,
+    "a man talking calmly and a drum hit": 0.519
+   }
+  },
+  {
+   "sound": "cloth",
+   "at": [
+    "card.friday.pop",
+    0.042
+   ],
+   "t": 37.292,
+   "frame": 895,
+   "attack_frame": 895,
+   "context": "quiet chamber music",
+   "p": 0.489,
+   "z": -0.02,
+   "alts": {
+    "quiet chamber music alone": 0.058,
+    "quiet chamber music and a drum hit": 0.453
+   }
+  },
+  {
+   "sound": "slide",
+   "at": "table.slide",
+   "t": 39.1667,
+   "frame": 940,
+   "attack_frame": 941,
+   "context": "a man talking calmly",
+   "p": 0.112,
+   "z": 3.04,
+   "alts": {
+    "a man talking calmly alone": 0.082,
+    "a man talking calmly and a drum hit": 0.806
+   }
+  },
+  {
+   "sound": "card_3",
+   "at": "card.tuesday.in",
+   "t": 40.1667,
+   "frame": 964,
+   "attack_frame": 966,
    "context": "a man talking calmly",
    "p": 0.079,
-   "z": 0.68,
+   "z": -0.09,
    "alts": {
-    "a man talking calmly alone": 0.172,
-    "a man talking calmly and a drum hit": 0.749
+    "a man talking calmly alone": 0.177,
+    "a man talking calmly and a drum hit": 0.744
+   }
+  },
+  {
+   "sound": "loom",
+   "at": "card.tuesday.loom",
+   "t": 40.5833,
+   "frame": 974,
+   "attack_frame": 1000,
+   "context": "a man talking calmly",
+   "p": 0.203,
+   "z": 2.53,
+   "alts": {
+    "a man talking calmly alone": 0.038,
+    "a man talking calmly and a drum hit": 0.758
+   }
+  },
+  {
+   "sound": "zip",
+   "at": "tuesday.zip",
+   "t": 42.5833,
+   "frame": 1022,
+   "attack_frame": 1022,
+   "context": "a man talking calmly",
+   "p": 0.22,
+   "z": 1.16,
+   "alts": {
+    "a man talking calmly alone": 0.077,
+    "a man talking calmly and a drum hit": 0.703
    }
   },
   {
    "sound": "heel_1",
    "at": "guard.heel.click3",
-   "t": 44.8333,
-   "frame": 1076,
-   "attack_frame": 1076,
+   "t": 44.0833,
+   "frame": 1058,
+   "attack_frame": 1058,
    "context": "quiet chamber music",
-   "p": 1.0,
-   "z": 0.98,
+   "p": 0.999,
+   "z": 2.0,
    "alts": {
     "quiet chamber music alone": 0.0,
-    "quiet chamber music and a drum hit": 0.0
+    "quiet chamber music and a drum hit": 0.001
    }
   },
   {
    "sound": "heel_2",
    "at": "guard.heel.click4",
-   "t": 45.0833,
-   "frame": 1082,
-   "attack_frame": 1082,
+   "t": 44.3333,
+   "frame": 1064,
+   "attack_frame": 1064,
    "context": "a man talking calmly",
-   "p": 0.636,
-   "z": 2.57,
+   "p": 0.264,
+   "z": 2.85,
    "alts": {
-    "a man talking calmly alone": 0.009,
-    "a man talking calmly and a drum hit": 0.355
+    "a man talking calmly alone": 0.012,
+    "a man talking calmly and a drum hit": 0.724
    }
   },
   {
    "sound": "hook",
    "at": "rope.hook",
-   "t": 46.25,
-   "frame": 1110,
-   "attack_frame": 1110,
+   "t": 45.5,
+   "frame": 1092,
+   "attack_frame": 1092,
    "context": "a man talking calmly",
-   "p": 0.338,
-   "z": 2.26,
+   "p": 0.493,
+   "z": 2.28,
    "alts": {
-    "a man talking calmly alone": 0.034,
-    "a man talking calmly and a drum hit": 0.628
+    "a man talking calmly alone": 0.014,
+    "a man talking calmly and a drum hit": 0.493
    }
   },
   {
    "sound": "heel_1",
    "at": "guard.proud.click",
-   "t": 47.1667,
-   "frame": 1132,
-   "attack_frame": 1132,
+   "t": 46.3333,
+   "frame": 1112,
+   "attack_frame": 1112,
    "context": "a man talking calmly",
-   "p": 0.112,
-   "z": 2.4,
+   "p": 0.127,
+   "z": 2.09,
    "alts": {
-    "a man talking calmly alone": 0.046,
-    "a man talking calmly and a drum hit": 0.842
+    "a man talking calmly alone": 0.056,
+    "a man talking calmly and a drum hit": 0.817
+   }
+  },
+  {
+   "sound": "salute",
+   "at": "guard.salute",
+   "t": 46.3333,
+   "frame": 1112,
+   "attack_frame": 1112,
+   "context": "a man talking calmly",
+   "p": 0.229,
+   "z": 2.44,
+   "alts": {
+    "a man talking calmly alone": 0.04,
+    "a man talking calmly and a drum hit": 0.731
    }
   },
   {
    "sound": "heel_2",
    "at": "guard.proud.land",
-   "t": 47.25,
-   "frame": 1134,
-   "attack_frame": 1134,
+   "t": 46.4167,
+   "frame": 1114,
+   "attack_frame": 1114,
    "context": "a man talking calmly",
-   "p": 0.071,
-   "z": 2.19,
+   "p": 0.032,
+   "z": 1.76,
    "alts": {
-    "a man talking calmly alone": 0.045,
-    "a man talking calmly and a drum hit": 0.884
+    "a man talking calmly alone": 0.036,
+    "a man talking calmly and a drum hit": 0.932
    }
   },
   {
    "sound": "box",
    "at": "box.snap",
-   "t": 48.25,
-   "frame": 1158,
-   "attack_frame": 1157,
+   "t": 47.3333,
+   "frame": 1136,
+   "attack_frame": 1135,
    "context": "quiet chamber music",
    "p": 1.0,
-   "z": 1.36,
+   "z": 1.65,
    "alts": {
     "quiet chamber music alone": 0.0,
     "quiet chamber music and a drum hit": 0.0
+   }
+  },
+  {
+   "sound": "bounce",
+   "at": "box.bounce",
+   "t": 47.375,
+   "frame": 1137,
+   "attack_frame": 1137,
+   "context": "quiet chamber music",
+   "p": 0.984,
+   "z": 1.46,
+   "alts": {
+    "quiet chamber music alone": 0.001,
+    "quiet chamber music and a drum hit": 0.014
+   }
+  },
+  {
+   "sound": "settle",
+   "at": "box.settle",
+   "t": 47.4167,
+   "frame": 1138,
+   "attack_frame": 1138,
+   "context": "quiet chamber music",
+   "p": 0.956,
+   "z": 0.53,
+   "alts": {
+    "quiet chamber music alone": 0.012,
+    "quiet chamber music and a drum hit": 0.033
    }
   }
  ],
@@ -252,33 +468,33 @@
     17.5833
    ],
    "context": "a man talking calmly",
-   "p": 0.021,
-   "z": 1.88,
+   "p": 0.02,
+   "z": 1.89,
    "alts": {
-    "a man talking calmly alone": 0.051,
-    "a man talking calmly and a clock ticking": 0.928
+    "a man talking calmly alone": 0.049,
+    "a man talking calmly and a clock ticking": 0.931
    }
   },
   "wardrobe": {
    "span": [
-    41.25,
-    44.25
+    40.5,
+    43.5
    ],
    "context": "quiet chamber music",
    "p": 0.355,
-   "z": 2.0,
+   "z": 1.37,
    "alts": {
-    "quiet chamber music alone": 0.009,
-    "quiet chamber music and a clock ticking": 0.635
+    "quiet chamber music alone": 0.033,
+    "quiet chamber music and a clock ticking": 0.611
    }
   }
  },
  "switch": {
   "music_before_p": 1.0,
-  "music_stem_peak_after_dbfs": -234.0,
+  "music_stem_peak_after_dbfs": -20.8,
   "bed_stem_peak_until_fold_dbfs": -234.0
  },
- "timeline": "ep01_pilot_mix.wav: 0:00.00-0:49.54 (49.5 s). Loudness -14.0 LUFS integrated, true peak -2.0 dBTP, LRA 3.6 LU; loudest 0:21.50-0:24.50 (-12.7 LUFS short-term). 3 stop-down(s)/gap(s): 0:18.40 0.3 s drop, 0:20.85 0.5 s drop, 0:44.50 0.3 s drop. Quiet lead-in 0.5 s (drop) and tail 0.5 s (drop). No steady beat grid (pulse clarity 0.06 < 0.15). 5 section(s): 0:00.00-0:04.50 inspirational corporate background music, pizzicato strings, confident and cool | voice: voice-over narration; 0:04.50-0:18.25 inspirational corporate background music, pizzicato strings, confident and cool | also: violin, fiddle (AST) | voice: voice-over narration; 0:18.25-0:21.45 acoustic guitar music?, acoustic guitar; 0:21.45-0:43.30 also: cello, bowed string instrument, double bass (AST) | voice: voice-over narration; 0:43.30-0:49.54 inspirational corporate background music?, pizzicato strings | also: bowed string instrument, cello (AST) | voice: voice-over narration. 305 events (6.2/s); 20 tagged (8 voice, 3 ui, 3 note, 3 foley, 1 hit, 1 key, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:19.54 +43 dB, 0:18.76 +42 dB, 0:21.70 +33 dB. Sync to 19 cuts: 68% have an onset within 1 frame (chance 47%), 84% within 100 ms, median |offset| 35 ms; 16% land on a strong accent (>= 19 dB over the bed) within 1 frame (chance 11%); 3 without a hit: 0:12.92, 0:18.58, 0:40.33.",
+ "timeline": "ep01_pilot_mix.wav: 0:00.00-0:48.17 (48.2 s). Loudness -14.0 LUFS integrated, true peak -2.3 dBTP, LRA 3.3 LU; loudest 0:01.00-0:04.00 (-12.7 LUFS short-term). 3 stop-down(s)/gap(s): 0:18.40 0.3 s drop, 0:20.80 0.3 s drop, 0:43.60 0.5 s drop. Quiet lead-in 0.5 s (drop) and tail 0.3 s (drop). No steady beat grid (pulse clarity 0.05 < 0.15). 4 section(s): 0:00.00-0:04.50 inspirational corporate background music, pizzicato strings, confident and cool | voice: voice-over narration; 0:04.50-0:18.25 inspirational corporate background music, pizzicato strings, confident and cool | also: violin, fiddle (AST) | voice: voice-over narration; 0:18.25-0:43.55 also: bowed string instrument, cello, double bass (AST) | voice: voice-over narration; 0:43.55-0:48.17 inspirational corporate background music?, glockenspiel | also: cello, bowed string instrument (AST) | voice: voice-over narration. 310 events (6.4/s); 20 tagged (11 voice, 4 note, 2 ui, 2 foley, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:18.76 +42 dB, 0:25.14 +33 dB (speech (AST 0.55)), 0:14.15 +32 dB. Sync to 35 cuts: 71% have an onset within 1 frame (chance 48%), 94% within 100 ms, median |offset| 23 ms; 17% land on a strong accent (>= 20 dB over the bed) within 1 frame (chance 11%); 2 without a hit: 0:12.92, 0:18.58.",
  "sync": {
   "cuts": {
    "items": [
@@ -287,7 +503,7 @@
      "offset_ms": 35.0,
      "status": "OK",
      "event_t": 11.285,
-     "event_prominence_db": 16.5,
+     "event_prominence_db": 16.0,
      "event": "spoken word",
      "accent_offset_ms": null
     },
@@ -296,7 +512,7 @@
      "offset_ms": 202.0,
      "status": "off",
      "event_t": 13.119,
-     "event_prominence_db": 28.9,
+     "event_prominence_db": 28.4,
      "accent_offset_ms": null
     },
     {
@@ -304,7 +520,7 @@
      "offset_ms": 33.0,
      "status": "OK",
      "event_t": 14.45,
-     "event_prominence_db": 1.0,
+     "event_prominence_db": 1.3,
      "accent_offset_ms": -67.0
     },
     {
@@ -312,7 +528,7 @@
      "offset_ms": 0.0,
      "status": "OK",
      "event_t": 14.75,
-     "event_prominence_db": 7.5,
+     "event_prominence_db": 7.3,
      "accent_offset_ms": null
     },
     {
@@ -320,7 +536,7 @@
      "offset_ms": 1.0,
      "status": "OK",
      "event_t": 15.001,
-     "event_prominence_db": 8.4,
+     "event_prominence_db": 8.5,
      "accent_offset_ms": null
     },
     {
@@ -328,7 +544,7 @@
      "offset_ms": 35.0,
      "status": "OK",
      "event_t": 15.202,
-     "event_prominence_db": 5.2,
+     "event_prominence_db": 5.6,
      "accent_offset_ms": null
     },
     {
@@ -337,7 +553,7 @@
      "status": "OK",
      "event_t": 17.748,
      "event_prominence_db": 20.6,
-     "event": "punchy impact hit",
+     "event": "whip pan whoosh transition",
      "accent_offset_ms": -2.0
     },
     {
@@ -354,7 +570,6 @@
      "status": "near",
      "event_t": 18.386,
      "event_prominence_db": 0.0,
-     "event": "laptop key click",
      "accent_offset_ms": null
     },
     {
@@ -366,102 +581,234 @@
      "accent_offset_ms": null
     },
     {
-     "t": 26.083,
-     "offset_ms": 9.0,
+     "t": 21.208,
+     "offset_ms": 7.0,
      "status": "OK",
-     "event_t": 26.092,
-     "event_prominence_db": 0.0,
-     "accent_offset_ms": null
+     "event_t": 21.215,
+     "event_prominence_db": 25.4,
+     "event": "spoken word",
+     "accent_offset_ms": 7.0
     },
     {
-     "t": 28.167,
-     "offset_ms": 41.0,
-     "status": "OK",
-     "event_t": 28.208,
-     "event_prominence_db": 27.6,
-     "event": "bubble pop",
-     "accent_offset_ms": 41.0
-    },
-    {
-     "t": 28.333,
-     "offset_ms": 26.0,
-     "status": "OK",
-     "event_t": 28.359,
-     "event_prominence_db": 20.6,
-     "event": "bubble pop",
-     "accent_offset_ms": 26.0
-    },
-    {
-     "t": 39.833,
-     "offset_ms": 72.0,
-     "status": "near",
-     "event_t": 39.905,
-     "event_prominence_db": 0.8,
-     "accent_offset_ms": null
-    },
-    {
-     "t": 40.083,
-     "offset_ms": 16.0,
-     "status": "OK",
-     "event_t": 40.099,
-     "event_prominence_db": 4.2,
-     "event": "short vocal sound",
-     "accent_offset_ms": null
-    },
-    {
-     "t": 40.333,
-     "offset_ms": null,
-     "status": "no sound",
-     "accent_offset_ms": null
-    },
-    {
-     "t": 41.583,
+     "t": 23.75,
      "offset_ms": 49.0,
      "status": "near",
-     "event_t": 41.632,
-     "event_prominence_db": 2.9,
+     "event_t": 23.799,
+     "event_prominence_db": 11.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 24.0,
+     "offset_ms": 21.0,
+     "status": "OK",
+     "event_t": 24.021,
+     "event_prominence_db": 10.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 24.208,
+     "offset_ms": -55.0,
+     "status": "near",
+     "event_t": 24.153,
+     "event_prominence_db": 1.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 24.417,
+     "offset_ms": -2.0,
+     "status": "OK",
+     "event_t": 24.415,
+     "event_prominence_db": 4.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 24.917,
+     "offset_ms": 18.0,
+     "status": "OK",
+     "event_t": 24.935,
+     "event_prominence_db": 17.5,
+     "event": "bubble pop",
+     "accent_offset_ms": -58.0
+    },
+    {
+     "t": 25.167,
+     "offset_ms": -27.0,
+     "status": "OK",
+     "event_t": 25.14,
+     "event_prominence_db": 32.9,
+     "event": "speech (AST 0.55)",
+     "accent_offset_ms": -27.0
+    },
+    {
+     "t": 25.333,
+     "offset_ms": -17.0,
+     "status": "OK",
+     "event_t": 25.316,
+     "event_prominence_db": 10.5,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 28.083,
+     "offset_ms": 46.0,
+     "status": "near",
+     "event_t": 28.129,
+     "event_prominence_db": 18.0,
      "event": "spoken word",
      "accent_offset_ms": null
     },
     {
-     "t": 43.458,
-     "offset_ms": 26.0,
+     "t": 33.083,
+     "offset_ms": 17.0,
      "status": "OK",
-     "event_t": 43.484,
-     "event_prominence_db": 10.0,
-     "event": "short vocal sound",
+     "event_t": 33.1,
+     "event_prominence_db": 20.9,
+     "event": "spoken word",
+     "accent_offset_ms": 17.0
+    },
+    {
+     "t": 34.083,
+     "offset_ms": -5.0,
+     "status": "OK",
+     "event_t": 34.078,
+     "event_prominence_db": 0.0,
      "accent_offset_ms": null
     },
     {
-     "t": 48.375,
-     "offset_ms": 38.0,
+     "t": 34.667,
+     "offset_ms": -14.0,
      "status": "OK",
-     "event_t": 48.413,
-     "event_prominence_db": 0.4,
+     "event_t": 34.653,
+     "event_prominence_db": 2.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 35.0,
+     "offset_ms": -12.0,
+     "status": "OK",
+     "event_t": 34.988,
+     "event_prominence_db": 21.8,
+     "event": "spoken word",
+     "accent_offset_ms": -12.0
+    },
+    {
+     "t": 36.5,
+     "offset_ms": -9.0,
+     "status": "OK",
+     "event_t": 36.491,
+     "event_prominence_db": 3.5,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 36.667,
+     "offset_ms": 3.0,
+     "status": "OK",
+     "event_t": 36.67,
+     "event_prominence_db": 1.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 39.083,
+     "offset_ms": 23.0,
+     "status": "OK",
+     "event_t": 39.106,
+     "event_prominence_db": 1.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 39.25,
+     "offset_ms": 50.0,
+     "status": "near",
+     "event_t": 39.3,
+     "event_prominence_db": 5.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 39.417,
+     "offset_ms": -61.0,
+     "status": "near",
+     "event_t": 39.356,
+     "event_prominence_db": 1.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 40.125,
+     "offset_ms": -10.0,
+     "status": "OK",
+     "event_t": 40.115,
+     "event_prominence_db": 25.6,
+     "event": "spoken word",
+     "accent_offset_ms": -10.0
+    },
+    {
+     "t": 40.333,
+     "offset_ms": -25.0,
+     "status": "OK",
+     "event_t": 40.308,
+     "event_prominence_db": 3.2,
+     "accent_offset_ms": -93.0
+    },
+    {
+     "t": 41.167,
+     "offset_ms": -47.0,
+     "status": "near",
+     "event_t": 41.12,
+     "event_prominence_db": 20.1,
+     "event": "orchestral stab",
+     "accent_offset_ms": -47.0
+    },
+    {
+     "t": 42.583,
+     "offset_ms": -14.0,
+     "status": "OK",
+     "event_t": 42.569,
+     "event_prominence_db": 8.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 42.708,
+     "offset_ms": -23.0,
+     "status": "OK",
+     "event_t": 42.685,
+     "event_prominence_db": 5.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 43.292,
+     "offset_ms": -44.0,
+     "status": "near",
+     "event_t": 43.248,
+     "event_prominence_db": 0.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 47.667,
+     "offset_ms": 20.0,
+     "status": "OK",
+     "event_t": 47.687,
+     "event_prominence_db": 0.0,
      "event": "plucked string note",
      "accent_offset_ms": null
     }
    ],
    "stats": {
-    "n": 19,
-    "hit_within_1_frame": 0.684,
-    "hit_within_100ms": 0.842,
-    "median_abs_offset_ms": 35.0,
+    "n": 35,
+    "hit_within_1_frame": 0.714,
+    "hit_within_100ms": 0.943,
+    "median_abs_offset_ms": 23.0,
     "answered_by_swell": 0,
     "answered_by_level_peak": 0,
     "no_sound": [
      12.917,
-     18.583,
-     40.333
+     18.583
     ],
     "frame_ms": 41.7,
-    "chance_within_1_frame": 0.469,
-    "chance_within_100ms": 0.762,
-    "accent_min_db": 19.0,
-    "accent_within_1_frame": 0.158,
-    "accent_chance_within_1_frame": 0.107,
-    "accent_within_100ms": 0.263,
-    "accent_chance_within_100ms": 0.235
+    "chance_within_1_frame": 0.483,
+    "chance_within_100ms": 0.767,
+    "accent_min_db": 19.5,
+    "accent_within_1_frame": 0.171,
+    "accent_chance_within_1_frame": 0.106,
+    "accent_within_100ms": 0.314,
+    "accent_chance_within_100ms": 0.229
    }
   }
  },
@@ -476,14 +823,30 @@
   18.167,
   18.333,
   18.583,
-  26.083,
-  28.167,
-  28.333,
-  39.833,
-  40.083,
+  21.208,
+  23.75,
+  24.0,
+  24.208,
+  24.417,
+  24.917,
+  25.167,
+  25.333,
+  28.083,
+  33.083,
+  34.083,
+  34.667,
+  35.0,
+  36.5,
+  36.667,
+  39.083,
+  39.25,
+  39.417,
+  40.125,
   40.333,
-  41.583,
-  43.458,
-  48.375
+  41.167,
+  42.583,
+  42.708,
+  43.292,
+  47.667
  ]
 }
