@@ -95,9 +95,9 @@ cut["sound"]["v35"].setdefault("card_boost_extra", {})["01.h00"] = -cut["sound"]
 #    words in the narrator's voice) or were by design (06-02 lets "the death penalty" land on Dawn's face as voice).
 V = {v["id"]: v for ch in cut["chapters"] for v in ch["voice"]}
 S = {s["id"]: s for ch in cut["chapters"] for s in ch["shots"]}
-# His freeze on his own full stop: "question," ends at 202.04 s; at 202.30 he is looking down with his mouth closed. At
-# 202.52 he had lifted his head and opened his mouth on the next sentence, silent, and froze so for 1.2 s.
-S["00-29n"]["freeze"] = "00.14$"
+# His freeze on his own full stop: "question," ends at 202.04 s; he turns his head left and his lips close at 202.37-202.42
+# (decode frames 80-81), then open at 202.45 for his next sentence. The freeze was at 202.52, lips apart on that word.
+S["00-29n"]["freeze"] = "00.14$+0.08"
 # The card's dark column over NTD's darker footage made this shot read a stop under the commission feed either side of it
 S["00-29n"]["card"]["column"] = 0.6
 # "the" was set from 200.60 s, where the transcript starts it in his pause; it is heard from 201.08 s
