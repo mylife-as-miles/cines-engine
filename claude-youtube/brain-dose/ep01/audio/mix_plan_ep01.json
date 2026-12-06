@@ -288,6 +288,8 @@
 
   {"at": "a5.guard.track", "sound": "heel_1", "class": "texture", "align": "onset", "trim_db": -2.0, "lp": 2500, "verb": ["hall", 0], "pan": 0.2,
    "repeat": {"n": 10, "every": 0.62, "sounds": ["heel_1", "heel_2"], "alt_db": -1.0, "pan_step": -0.04}, "why": "footsteps echo far off in the hall"},
+  {"at": "a5.guard.hand", "sound": "cloth", "class": "texture", "align": "start", "lp": 3000, "verb": ["hall", 0], "pan": 0.2, "word": false,
+   "why": "the gloved hand comes round from behind his back: a far-off glove swipe, in the gap between \"rule:\" and \"please\""},
   {"at": "a5.lid.snap", "sound": "box", "class": "story", "trim_db": -3.0, "why": "the lid drops shut on its own: the pilot's snap, quiet and matter-of-fact"},
   {"at": ["a5.lid.snap", 0.041666667], "sound": "bounce", "class": "small", "why": "it bounces once"},
   {"at": ["a5.lid.snap", 0.083333333], "sound": "settle", "class": "small", "why": "and settles"},
@@ -316,6 +318,7 @@
   {"at": "a5.street", "sound": "street_step_1", "class": "small", "align": "onset", "word": false,
    "repeat": {"n": 12, "every": 0.333333333, "sounds": ["street_step_1", "street_step_2"], "alt_db": -1.0}, "why": "the yellow shoes on the pavement (each contact of the stroll)"},
   {"at": "a5.scuff", "sound": "scuff", "class": "story", "align": "onset", "why": "the toe catches the paving lip: a tiny scuff"},
-  {"at": "a5.hatfix", "sound": "hat", "class": "small", "why": "the guard adjusts his hat"}
+  {"at": ["a5.hatfix", 0.166666667], "sound": "hat", "class": "small", "align": "start", "skip_s": 0.04, "dur": 0.34, "why": "the guard adjusts his hat (hat_fix_v3: no pop at 10964; the cloth on the 1s run 10968-10971)"},
+  {"at": ["a5.hatfix", 0.5], "sound": "tick_2", "class": "small", "align": "onset", "trim_db": -3.0, "why": "a click of the peak (the 1s pair 10976-10977)"}
  ]
 }
