@@ -168,7 +168,9 @@
    "fx_loud_db": -18.6,
    "over_voice_or_music_db": -4.3,
    "attack_s": 14.667,
-   "attack_frame": 352
+   "attack_frame": 352,
+   "unmasked_db": 32.6,
+   "unmasked_band_hz": 800
   },
   {
    "sound": "heel_2",
@@ -192,7 +194,9 @@
    "fx_loud_db": -22.8,
    "over_voice_or_music_db": -8.2,
    "attack_s": 14.75,
-   "attack_frame": 354
+   "attack_frame": 354,
+   "unmasked_db": 10.3,
+   "unmasked_band_hz": 400
   },
   {
    "sound": "heel_1",
@@ -216,7 +220,9 @@
    "fx_loud_db": -18.8,
    "over_voice_or_music_db": -3.8,
    "attack_s": 14.917,
-   "attack_frame": 358
+   "attack_frame": 358,
+   "unmasked_db": 24.3,
+   "unmasked_band_hz": 800
   },
   {
    "sound": "heel_2",
@@ -240,7 +246,9 @@
    "fx_loud_db": -22.8,
    "over_voice_or_music_db": -8.7,
    "attack_s": 15.0,
-   "attack_frame": 360
+   "attack_frame": 360,
+   "unmasked_db": 5.4,
+   "unmasked_band_hz": 400
   },
   {
    "sound": "heel_2",
@@ -264,7 +272,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -19.9,
    "attack_s": 15.25,
-   "attack_frame": 366
+   "attack_frame": 366,
+   "unmasked_db": 3.0,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_1",
@@ -288,7 +298,9 @@
    "fx_loud_db": -32.8,
    "over_voice_or_music_db": -20.9,
    "attack_s": 15.583,
-   "attack_frame": 373
+   "attack_frame": 373,
+   "unmasked_db": 10.8,
+   "unmasked_band_hz": 800
   },
   {
    "sound": "heel_2",
@@ -312,7 +324,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -17.7,
    "attack_s": 15.917,
-   "attack_frame": 382
+   "attack_frame": 382,
+   "unmasked_db": 15.3,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_1",
@@ -336,7 +350,9 @@
    "fx_loud_db": -32.8,
    "over_voice_or_music_db": -19.3,
    "attack_s": 16.25,
-   "attack_frame": 390
+   "attack_frame": 390,
+   "unmasked_db": 16.8,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_2",
@@ -360,7 +376,9 @@
    "fx_loud_db": -32.4,
    "over_voice_or_music_db": -18.9,
    "attack_s": 16.583,
-   "attack_frame": 397
+   "attack_frame": 397,
+   "unmasked_db": -4.7,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_1",
@@ -384,7 +402,9 @@
    "fx_loud_db": -33.7,
    "over_voice_or_music_db": -20.3,
    "attack_s": 16.917,
-   "attack_frame": 406
+   "attack_frame": 406,
+   "unmasked_db": -8.2,
+   "unmasked_band_hz": 800
   },
   {
    "sound": "heel_2",
@@ -408,7 +428,9 @@
    "fx_loud_db": -34.8,
    "over_voice_or_music_db": -19.6,
    "attack_s": 17.25,
-   "attack_frame": 414
+   "attack_frame": 414,
+   "unmasked_db": -0.0,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_1",
@@ -432,7 +454,9 @@
    "fx_loud_db": -36.3,
    "over_voice_or_music_db": -17.5,
    "attack_s": 17.552,
-   "attack_frame": 421
+   "attack_frame": 421,
+   "unmasked_db": 4.9,
+   "unmasked_band_hz": 800
   },
   {
    "sound": "switch",
@@ -453,7 +477,9 @@
    "fx_loud_db": -14.8,
    "over_voice_or_music_db": 14.3,
    "attack_s": 17.75,
-   "attack_frame": 426
+   "attack_frame": 426,
+   "unmasked_db": 58.3,
+   "unmasked_band_hz": 10159
   },
   {
    "sound": "fold",
@@ -474,7 +500,9 @@
    "fx_loud_db": -17.8,
    "over_voice_or_music_db": 16.0,
    "attack_s": 17.914,
-   "attack_frame": 429
+   "attack_frame": 429,
+   "unmasked_db": 61.5,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "heel_2",
@@ -495,7 +523,9 @@
    "fx_loud_db": -25.8,
    "over_voice_or_music_db": -13.5,
    "attack_s": 31.5,
-   "attack_frame": 756
+   "attack_frame": 756,
+   "unmasked_db": 6.7,
+   "unmasked_band_hz": 400
   },
   {
    "sound": "card_1",
@@ -519,7 +549,9 @@
    "fx_loud_db": -25.8,
    "over_voice_or_music_db": -13.6,
    "attack_s": 34.013,
-   "attack_frame": 816
+   "attack_frame": 816,
+   "unmasked_db": 25.5,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "card_2",
@@ -543,7 +575,9 @@
    "fx_loud_db": -25.9,
    "over_voice_or_music_db": -14.5,
    "attack_s": 37.451,
-   "attack_frame": 898
+   "attack_frame": 898,
+   "unmasked_db": 24.2,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "heel_1",
@@ -564,7 +598,9 @@
    "fx_loud_db": -36.0,
    "over_voice_or_music_db": -25.8,
    "attack_s": 41.25,
-   "attack_frame": 990
+   "attack_frame": 990,
+   "unmasked_db": -7.5,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "card_3",
@@ -588,7 +624,9 @@
    "fx_loud_db": -25.9,
    "over_voice_or_music_db": -15.7,
    "attack_s": 41.39,
-   "attack_frame": 993
+   "attack_frame": 993,
+   "unmasked_db": 23.7,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "heel_2",
@@ -609,7 +647,9 @@
    "fx_loud_db": -32.9,
    "over_voice_or_music_db": -22.7,
    "attack_s": 41.583,
-   "attack_frame": 997
+   "attack_frame": 997,
+   "unmasked_db": -9.8,
+   "unmasked_band_hz": 800
   },
   {
    "sound": "heel_1",
@@ -630,7 +670,9 @@
    "fx_loud_db": -33.0,
    "over_voice_or_music_db": -21.4,
    "attack_s": 41.917,
-   "attack_frame": 1006
+   "attack_frame": 1006,
+   "unmasked_db": 9.4,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_2",
@@ -651,7 +693,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -19.4,
    "attack_s": 42.25,
-   "attack_frame": 1014
+   "attack_frame": 1014,
+   "unmasked_db": -3.0,
+   "unmasked_band_hz": 400
   },
   {
    "sound": "heel_1",
@@ -672,7 +716,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -18.2,
    "attack_s": 42.583,
-   "attack_frame": 1021
+   "attack_frame": 1021,
+   "unmasked_db": 15.0,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_2",
@@ -693,7 +739,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -12.9,
    "attack_s": 42.917,
-   "attack_frame": 1030
+   "attack_frame": 1030,
+   "unmasked_db": 5.5,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "heel_1",
@@ -714,7 +762,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -18.4,
    "attack_s": 43.25,
-   "attack_frame": 1038
+   "attack_frame": 1038,
+   "unmasked_db": 6.3,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "card_2",
@@ -738,7 +788,9 @@
    "fx_loud_db": -26.8,
    "over_voice_or_music_db": -13.4,
    "attack_s": 43.313,
-   "attack_frame": 1039
+   "attack_frame": 1039,
+   "unmasked_db": 21.0,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "heel_2",
@@ -759,7 +811,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -18.4,
    "attack_s": 43.583,
-   "attack_frame": 1045
+   "attack_frame": 1045,
+   "unmasked_db": -3.5,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_1",
@@ -780,7 +834,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -18.3,
    "attack_s": 43.917,
-   "attack_frame": 1054
+   "attack_frame": 1054,
+   "unmasked_db": -4.2,
+   "unmasked_band_hz": 504
   },
   {
    "sound": "heel_2",
@@ -801,7 +857,9 @@
    "fx_loud_db": -31.8,
    "over_voice_or_music_db": -15.7,
    "attack_s": 44.25,
-   "attack_frame": 1062
+   "attack_frame": 1062,
+   "unmasked_db": 13.1,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "heel_1",
@@ -822,7 +880,9 @@
    "fx_loud_db": -18.6,
    "over_voice_or_music_db": 11.4,
    "attack_s": 44.833,
-   "attack_frame": 1075
+   "attack_frame": 1075,
+   "unmasked_db": 40.0,
+   "unmasked_band_hz": 1270
   },
   {
    "sound": "heel_2",
@@ -843,7 +903,9 @@
    "fx_loud_db": -17.8,
    "over_voice_or_music_db": -0.8,
    "attack_s": 45.083,
-   "attack_frame": 1081
+   "attack_frame": 1081,
+   "unmasked_db": 23.1,
+   "unmasked_band_hz": 400
   },
   {
    "sound": "hook",
@@ -864,7 +926,9 @@
    "fx_loud_db": -20.8,
    "over_voice_or_music_db": -9.3,
    "attack_s": 46.25,
-   "attack_frame": 1110
+   "attack_frame": 1110,
+   "unmasked_db": 25.2,
+   "unmasked_band_hz": 10159
   },
   {
    "sound": "heel_1",
@@ -885,7 +949,9 @@
    "fx_loud_db": -18.9,
    "over_voice_or_music_db": -5.6,
    "attack_s": 47.167,
-   "attack_frame": 1132
+   "attack_frame": 1132,
+   "unmasked_db": 6.5,
+   "unmasked_band_hz": 800
   },
   {
    "sound": "heel_2",
@@ -906,7 +972,9 @@
    "fx_loud_db": -28.0,
    "over_voice_or_music_db": -14.7,
    "attack_s": 47.25,
-   "attack_frame": 1134
+   "attack_frame": 1134,
+   "unmasked_db": -2.5,
+   "unmasked_band_hz": 635
   },
   {
    "sound": "box",
@@ -927,7 +995,9 @@
    "fx_loud_db": -15.9,
    "over_voice_or_music_db": 13.5,
    "attack_s": 48.1908,
-   "attack_frame": 1156
+   "attack_frame": 1156,
+   "unmasked_db": 38.0,
+   "unmasked_band_hz": 5080
   }
  ],
  "file": "audio/ep01_pilot_mix.wav",
