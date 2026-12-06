@@ -373,7 +373,7 @@ function lunchScene(g,f){
   // Dex, mouth only: the one part of him still in colour
   if(P.dex.mouthOnly){const a=P.dex.info,open=d===TL.mmhm[0]||d===TL.mmhm[1]||(!!TL.mmhmB&&(d===TL.mmhmB[0]||d===TL.mmhmB[1]));
     const mx=a.face[0]+16,my=a.face[1]+28;g.beginPath();if(open)g.ellipse(mx,my,15,12,0,0,7);else g.ellipse(mx,my,18,6,0,0,7);g.fillStyle=COL.tomato;g.fill();wline(g,COL.black,LW);g.stroke();
-    if(d>=TL.mmhm[0]&&d<Math.min(TL.toss,TL.mmhmHold?TL.mmhm[1]+TL.mmhmHold:1e9)){if(SET.name==='wide'&&!TL.still)label(g,'mm-hm',mx-96,my+12,36,COL.white,'right');else if(SET.name==='wide')haloLabel(g,'mm-hm',mx-122,my+12,36,'right');else haloLabel(g,'mm-hm',mx-20,my+96,34,'center');}}
+    if(d>=TL.mmhm[0]&&d<Math.min(TL.toss,TL.mmhmHold?TL.mmhm[1]+TL.mmhmHold:1e9)){if(SET.name==='wide'&&!TL.still)label(g,'mm-hm',mx-96,my+12,36,COL.white,'right');else if(SET.name==='wide')haloLabel(g,'mm-hm',mx-122,my+12,36,'right');else haloLabel(g,'mm-hm',mx-130,my-70,34,'right');}}
   // the phone's arc into the bowl
   if(d>=TL.toss&&d<TL.bowl){const tr=[[SEATS.dex.x,T-150],[lerp(SEATS.dex.x,Y.bowl[0],.5),T-340],[Y.bowl[0]+50,T-250]][d-TL.toss];phoneAt(g,tr[0],tr[1],.62,(d-TL.toss)*2.1,d);
     POPW.fx.speedLines(g,tr[0]+40,tr[1]-40,120,80,0,{colour:'white',n:3,seed:80+d});}

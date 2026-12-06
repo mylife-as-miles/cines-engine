@@ -1,0 +1,75 @@
+{
+ "about": "Brain Dose sample (16:9, 51.75 s) and Short (9:16, 12 s): the narrator, the calm bed (Lyria T2), the foley on the gags and a room floor. Read by tools/brain_mix.py. Times are event names from audio/brain_beats.json (TL_BRAIN for the sample, TL_SHORT for the Short), [name, offset in s] or seconds. Levels are against the narrator: a class is the effect's loudest 100 ms (K-weighted) against the voice's integrated loudness; an effect whose loudest moment falls on a word drops by over_words_db more.",
+ "classes": {"pop": 2.0, "hero": -4.0, "story": -7.0, "murmur": -12.0, "small": -12.0, "texture": -19.0},
+ "over_words_db": -5.0,
+ "hp_default": 80,
+ "voice": {"hp": 70, "comp_ratio": 3.0, "comp_below_p95_db": 7.0, "attack_s": 0.004, "release_s": 0.12, "plr_db": 12.0},
+ "music": {"take": "T2", "under_voice_lu": 15.0, "gap_swell_db": 4.0, "gag_db": -1.0, "no_voice_lu": 6.0, "ride": 0.5,
+           "why": "T2 over T1: the bed test (audio/bed_test.json) hears T1 as 0.5 % calm and leaves the voice 16 dB less room in 1-4 kHz"},
+ "bed": {"sound": "air", "rel_lu": -40.0},
+ "sample": {
+  "duration": 51.75, "events": "brain", "x": "brain_x", "width": 1920,
+  "vo": {"file": "audio/vo/vo.wav", "at": 0.0},
+  "music_pieces": [
+   {"name": "the bed, from the top", "src": [0.0, 42.0], "anchor_src": 0.082, "at": 0.02, "snap": false, "fade_out": [38.75, 41.45],
+    "why": "under B01-B07; it thins out from Rosa's lean and is gone before the narrator's mm-hmm, so the mm-hmm, Dex's look and the toss sit in the room's own quiet"},
+   {"name": "re-entry on the POP", "src": [54.70, 66.6], "anchor_src": 54.776, "at": "pop", "snap": true, "fade_out": [51.25, 51.75],
+    "why": "the band comes back with the colour, on a downbeat on the POP; two bars later T2's final chord lands on 'here.' and the dessert, and rings out under the end hold"}
+  ],
+  "duck_words": "all",
+  "cues": [
+   {"at": 0.0, "sound": "cutlery", "class": "texture", "align": "start", "x": 960, "dur": 3.0, "why": "the table, under 'Sunday lunch.'"},
+   {"at": "fadeHand", "sound": "fade_1", "class": "hero", "x": "fadeHand", "why": "Dex's hand drains to outline on 'Mostly.'"},
+   {"at": "fadeLegs", "sound": "fade_2", "class": "hero", "x": "fadeHand", "why": "the legs, 3 semitones lower"},
+   {"at": "fadeAllButMouth", "sound": "fade_3", "class": "hero", "x": "fadeHand", "why": "everything but the mouth, 6 semitones lower"},
+   {"at": "mmhm1", "sound": "murmur", "class": "murmur", "align": "start", "x": "mmhm", "lp": 2500, "why": "Dex's own tiny mm-hm (not the narrator): two closed-mouth hums on the two mouth drawings"},
+   {"at": "forkReach", "sound": "whoosh", "class": "small", "x": ["crunch", "forkWiggle"], "lp": 6000, "why": "Mo's fork drifts across"},
+   {"at": "fork", "sound": "clink_1", "class": "story", "x": "forkWiggle"},
+   {"at": "forkLift", "sound": "clink_2", "class": "story", "x": "forkWiggle", "trim_db": -2},
+   {"at": "crunch", "sound": "crunch", "class": "story", "x": "crunch", "dur": 0.55},
+   {"at": "dogSnap", "sound": "yip", "class": "story", "x": "dogSnap", "trim_db": -2},
+   {"at": "lean", "sound": "chair", "class": "small", "x": "question"},
+   {"at": "question", "sound": "boop", "class": "small", "x": "question", "why": "the '?' bubble"},
+   {"at": "phoneToss", "sound": "whoosh", "class": "story", "x": ["phoneToss", "bowlDrop"]},
+   {"at": "bowlDrop", "sound": "bowl_drop", "class": "story", "x": "bowlDrop"},
+   {"at": ["pop", -0.012], "sound": "suck", "class": "story", "align": "end", "x": "pop"},
+   {"at": "pop", "sound": "big_pop", "class": "pop", "x": "pop", "shelf": [3000, 8.0], "peak_over": 1.0, "why": "the brightest sound in the piece"},
+   {"at": ["headTurnSmear", 0.042], "sound": "head_turn", "class": "hero", "x": "headTurn", "why": "the family turns at once"},
+   {"at": ["dessertPush", 0.083], "sound": "whoosh", "class": "small", "x": "dessertSlide", "lp": 5000, "trim_db": -3},
+   {"at": "dessertSlide", "sound": "slide", "class": "small", "x": "dessertSlide", "why": "the dessert lands on 'here.'"}
+  ]
+ },
+ "short": {
+  "duration": 12.0, "events": "short", "x": "short_x", "width": 1080,
+  "vo": {"file": "audio/vo/vo.wav", "line": "B07", "word": "mm-hmm", "word_at": "mmhm1",
+         "why": "the narrator's B07, placed so his mm-hmm is Dex's mouth (TL_SHORT mmhm1), as the sample's echo; nothing after the POP: the gags carry it"},
+  "music_pieces": [
+   {"name": "the bed, from the top", "src": [0.0, 6.0], "anchor_src": 0.082, "at": 0.02, "snap": false, "fade_out": [3.6, 4.8],
+    "why": "out before Dex's mm-hmm: the question, the mm-hmm and the toss in the quiet"},
+   {"name": "re-entry on the POP", "src": [57.30, 66.6], "anchor_src": 57.446, "at": "pop", "snap": true, "fade_out": [11.5, 12.0],
+    "why": "back on the POP, on a downbeat; the final chord lands just after Dex looks to camera and rings under the fork gag"}
+  ],
+  "duck_words": "vo",
+  "cues": [
+   {"at": "fadeLegs", "sound": "fade_2", "class": "hero", "x": "dex"},
+   {"at": "forkReach", "sound": "whoosh", "class": "small", "x": ["moArm", "dex"], "lp": 6000},
+   {"at": "fork", "sound": "clink_1", "class": "story", "x": "dex"},
+   {"at": "forkLift", "sound": "clink_2", "class": "story", "x": "dex", "trim_db": -2},
+   {"at": "crunch", "sound": "crunch", "class": "story", "x": "moArm", "dur": 0.55},
+   {"at": "dogSnap", "sound": "yip", "class": "story", "x": "biscuit", "trim_db": -2},
+   {"at": "fadeAllButMouth", "sound": "fade_3", "class": "hero", "x": "dex"},
+   {"at": "lean", "sound": "chair", "class": "small", "x": "rosa"},
+   {"at": "question", "sound": "boop", "class": "small", "x": "rosa"},
+   {"at": "phoneToss", "sound": "whoosh", "class": "story", "x": ["dex", "bowl"]},
+   {"at": "bowlDrop", "sound": "bowl_drop", "class": "story", "x": "bowl"},
+   {"at": ["pop", -0.012], "sound": "suck", "class": "story", "align": "end", "x": "dex"},
+   {"at": "pop", "sound": "big_pop", "class": "pop", "x": "dex", "shelf": [3000, 8.0], "peak_over": 1.0},
+   {"at": ["dessertPush", 0.083], "sound": "whoosh", "class": "small", "x": ["rosa", "dex"], "lp": 5000, "trim_db": -3},
+   {"at": "dessertSlide", "sound": "slide", "class": "story", "x": "dex"},
+   {"at": "fork2In", "sound": "whoosh", "class": "small", "x": ["moArm", "dex"], "lp": 5000, "trim_db": -3, "why": "Mo's second fork comes in"},
+   {"at": "dessertPull", "sound": "slide", "class": "small", "x": "dex", "dur": 0.35, "why": "Dex slides the dessert out from under it, without looking"},
+   {"at": "forkStab", "sound": "clink_3", "class": "story", "x": "dex", "why": "the fork hits the empty plate"},
+   {"at": "fork2Out", "sound": "whoosh", "class": "small", "x": ["dex", "moArm"], "lp": 5000, "trim_db": -4}
+  ]
+ }
+}
