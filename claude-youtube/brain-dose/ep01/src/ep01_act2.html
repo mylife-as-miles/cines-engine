@@ -485,6 +485,7 @@ const INV = { x: 1180, top: 784 };
 const INV_A = (() => POPW.museumWing(probeG, { stage: 3, invite: true, inviteX: INV.x, inviteTop: INV.top }).anchors.invite)();
 const STAMP_PT = { x: INV_A.centre.x, y: INV_A.centre.y };     // stamp_v2 lands its face here (opts.aimF), 90 px in front, 109 up
 const STAMP_HIT = T.stamp7 + EP.frameOfDrawing('stamp_v2', 3) / 24;   // the SLAM drawing
+const STAMP_INK = STAMP_HIT + 1 / 24;
 const STAMP_PROUD = T.stamp7 + EP.frameOfDrawing('stamp_v2', 6) / 24;   // the proud drawing (held to "There")
 function guardOpts(t) {   // -> POPP.figure opts for the guard in the wing (page px at scale 1)
   const base = { x: GUARD_AT.x, y: GUARD_AT.y, facing: -1 };
@@ -594,7 +595,8 @@ function workers(g, t, cam) {
 function invitation(g, t, cam, mark) {   // the card in flight (before the landing), or (mark) the stamp's ink after it
   const k = cam.scale;
   if (mark) {   // v2: ink on the card, so it draws under the guard (his hand and the stamp cover it while it presses)
-    if (t >= STAMP_HIT && t < T.cafe) BDR.stamp(g, 'NOT TODAY', cam.x + STAMP_PT.x * k, cam.y + (STAMP_PT.y + 4) * k, { size: 13 * k, angle: -10, colour: BT.terracotta, seed: 9, t: t - STAMP_HIT });
+    // the ink comes up a frame after the slam (the SLAM drawing is on 1s, on an odd frame): its 3-drawing settle stays on 2s
+    if (t >= STAMP_INK && t < T.cafe) BDR.stamp(g, 'NOT TODAY', cam.x + STAMP_PT.x * k, cam.y + (STAMP_PT.y + 4) * k, { size: 13 * k, angle: -10, colour: BT.terracotta, seed: 9, t: t - STAMP_INK });
     return;
   }
   if (t >= T.invIn && t < T.invLand) {   // flutters down from the top left, rocking, onto the lectern
