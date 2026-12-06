@@ -754,7 +754,7 @@
       hair: { type: 'side', color: '#3b2a22' },
       top: { type: 'vest', color: '#8a8a45', shirt: '#f3e6c8', sleeve: .6, roll: 1, ease: 18, sleeveEase: 3 },
       bottom: { type: 'wide', color: '#4f6680', w: [62, 54, 50], cuff: 0, lines: '#2c3a4a', spotless: 1 },
-      socks: { color: '#a9573f', h: .16 },
+      socks: { color: '#3a424c', h: .16 },
       shoes: SAM_SHOES.battered, shoeStates: SAM_SHOES,
       acc: {},
       over: { stand: { turn: .25, root: [.03, -.955], lean: 2, arch: -.06, ptilt: 5, tilt: -3, shrug: .15, head: { tilt: 5, dx: .04 },
@@ -799,7 +799,7 @@
   const NEUT = { root: [0, -.97], lean: 0, ptilt: 0, tilt: 0, head: { tilt: 0 }, expr: 'neutral' };
   const GD = { turn: .7, root: [0, -.96], lean: -8, arch: .06, ptilt: -4, tilt: -6, head: { tilt: -14 }, expr: 'deadpan',
     lB: lg(-.06, 0, -10), lF: lg(.08, 0, 10), aB: am(-.24, .70, 'fist', 1, 0, 'back'), aF: am(-.18, .72, 'fist', 1, 0, 'back') };
-  const HAT = (r, ao) => ({ at: 'hat', s: 'grip', b: -1, r: r || 0, z: 'front', ao });
+  const HAT = (r, ao) => ({ at: 'hat', s: 'grip', b: 1, r: r || 0, z: 'front', ao });
   const FS = X(SB, { seat: 1, turn: .4, lean: -5, tilt: -3, head: { tilt: -8 }, expr: 'serene',
     lF: { f: [.5, 0], a: -14, b: 1, sw: .07 }, lB: { f: [.5, 0], a: -8, b: 1, sw: -.02 },
     aF: am(.42, .62, 'relax', 1, 40), aB: am(-.34, .78, 'open', 1, 70, 'back') });
@@ -830,9 +830,9 @@
       X(STAND, { turn: .9, lean: 18, root: [.10, -.92], ptilt: 0, tilt: 0, head: { tilt: 0 }, expr: 'hopeful', lB: lg(-.32, 0, 20), lF: lg(.38, -.03, -10), aF: am(.98, .02, 'palm', -1, -86), aB: am(.76, .12, 'palm', -1, -82, 'back') }),
       X(STAND, { turn: .9, lean: 14, root: [.14, -.93], ptilt: 0, tilt: 0, head: { tilt: 4 }, expr: 'polite', lB: lg(-.20, 0, 6), lF: lg(.40, 0, 0), aF: am(.96, .06, 'palm', -1, -84), aB: am(.70, .16, 'palm', -1, -80, 'back') })] },
     wedged: { loop: true, hold: 5, keys: [
-      { turn: .08, root: [0, -.95], lean: 0, shrug: .45, head: { tilt: 8, nl: .5, dx: -.03 }, expr: 'guilty', lB: lg(-.04, 0, 4), lF: lg(.04, 0, -4),
+      { turn: .08, root: [0, -.95], lean: 0, shrug: .2, head: { tilt: 8, nl: .5, dx: -.03 }, expr: 'guilty', lB: lg(-.04, 0, 4), lF: lg(.04, 0, -4),
         aB: am(.02, .93, 'open', 1, -6), aF: am(-.02, .93, 'open', -1, 6) },
-      { turn: .08, root: [.01, -.95], lean: 2, shrug: .55, head: { tilt: 12, nl: .4, dx: .03 }, expr: 'guilty', lB: lg(-.04, 0, 4), lF: lg(.04, 0, -4),
+      { turn: .08, root: [.01, -.95], lean: 2, shrug: .25, head: { tilt: 12, nl: .4, dx: .03 }, expr: 'guilty', lB: lg(-.04, 0, 4), lF: lg(.04, 0, -4),
         aB: am(.02, .92, 'open', 1, -8), aF: am(-.02, .92, 'open', -1, 8) }] },
     // the Tuesday: sit and lace the yellow pair (seated; pass opts.seat), then the calm walk out
     sit_lace: { loop: true, hold: 4, keys: [
@@ -868,16 +868,16 @@
       X(GD, { lean: 2, lB: lg(.18, -.03, -6), lF: lg(-.18, 0, 0), aF: am(.80, -.04, 'palm', -1, -40), expr: 'deadpan' }),
       X(GD, { lean: 4, lB: lg(.10, 0, 0), lF: lg(-.10, -.04, 14), aF: am(.50, .26, 'palm', -1, -70), smear: [{ limb: 'aF', from: [.80, -.04] }], expr: 'deadpan' })] },
     stamp: { loop: false, hold: 2, hero: 3, keys: [
-      X(GD, { holdF: 'stamp', lean: -12, aF: am(.30, -.62, 'grip', -1, 170), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'stamp', lean: 10, aF: am(.66, .40, 'grip', -1, 20), smear: [{ limb: 'aF', from: [.30, -.62] }], expr: 'deadpan', fr: 1 }),
-      X(GD, { holdF: 'stamp', lean: 12, sq: [1.04, .96], root: [0, -.94], aF: am(.66, .48, 'grip', -1, 16), expr: 'proud', fr: 2 }),
-      X(GD, { holdF: 'stamp', lean: 4, aF: am(.56, .24, 'grip', -1, 30), expr: 'proud', fr: 8 })] },
+      X(GD, { holdF: 'stamp', lean: -12, aF: am(.36, -.66, 'grip', 1, 200), expr: 'fussy', fr: 4 }),
+      X(GD, { holdF: 'stamp', lean: 10, aF: am(.70, .30, 'grip', -1, 60), smear: [{ limb: 'aF', from: [.36, -.66] }], expr: 'deadpan', fr: 1 }),
+      X(GD, { holdF: 'stamp', lean: 12, sq: [1.04, .96], root: [0, -.94], aF: am(.72, .36, 'grip', -1, 66), expr: 'proud', fr: 2 }),
+      X(GD, { holdF: 'stamp', lean: 4, aF: am(.62, .14, 'grip', -1, 70), expr: 'proud', fr: 8 })] },
     trolley: { loop: true, hold: 1, stride: .14, keys: POSES.walk.keys.map(k => X(k, { lean: 14, turn: .8, head: { tilt: -10 }, expr: 'proud',
       aF: am(.56, .46, 'grip', -1, -20, 'front'), aB: am(.58, .48, 'grip', -1, -20, 'back') })) },
     place: { loop: false, hold: 3, hero: 2, keys: [
-      X(GD, { holdF: 'plate', lean: 2, aF: am(.48, -.20, 'palm', -1, -60, 'front', { hs: 'palm' }), aB: am(.42, -.14, 'palm', -1, -60, 'back'), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'plate', lean: 6, root: [.02, -1.0], lB: lg(-.06, -.05, 40), lF: lg(.08, -.05, 40), aF: am(.64, -.34, 'palm', -1, -50, 'front', { hs: 'palm' }), aB: am(.58, -.28, 'palm', -1, -50, 'back'), expr: 'fussy', fr: 4 }),
-      X(GD, { holdF: 'plate', lean: 8, root: [.02, -1.0], lB: lg(-.06, -.05, 40), lF: lg(.08, -.05, 40), aF: am(.70, -.10, 'palm', -1, -40, 'front', { hs: 'palm' }), aB: am(.64, -.04, 'palm', -1, -40, 'back'), expr: 'proud', fr: 8 })] },
+      X(GD, { holdF: 'plate', lean: -4, head: { tilt: -22 }, aF: am(.40, -.66, 'palm', 1, -70, 'front', { hs: 'palm' }), aB: am(.30, -.62, 'palm', 1, -70, 'back'), expr: 'fussy', fr: 4 }),
+      X(GD, { holdF: 'plate', lean: 4, head: { tilt: -24 }, root: [.02, -1.0], lB: lg(-.06, -.05, 40), lF: lg(.08, -.05, 40), aF: am(.62, -.70, 'palm', 1, -60, 'front', { hs: 'palm' }), aB: am(.52, -.66, 'palm', 1, -60, 'back'), expr: 'fussy', fr: 4 }),
+      X(GD, { holdF: 'plate', lean: 8, head: { tilt: -20 }, root: [.02, -1.0], lB: lg(-.06, -.05, 40), lF: lg(.08, -.05, 40), aF: am(.80, -.52, 'palm', 1, -50, 'front', { hs: 'palm' }), aB: am(.70, -.48, 'palm', 1, -50, 'back'), expr: 'proud', fr: 8 })] },
     look_up: { loop: true, hold: 10, keys: [
       X(GD, { hatTilt: 6, head: { tilt: -34 }, expr: 'wistful', aF: HAT(10) }),
       X(GD, { hatTilt: 6, head: { tilt: -30 }, expr: 'wistful' })] },
@@ -885,13 +885,13 @@
     cloud_sit: { loop: true, hold: 10, keys: [FS, X(FS, { lF: { sw: .02 }, lB: { sw: .02 }, head: { tilt: -6 } })] },
     sip: { loop: true, hold: 10, keys: [X(FS, { holdF: 'teacup', lean: -2, head: { tilt: -10 }, expr: 'serene', aF: am(.36, -.02, 'grip', -1, -80, 'front', { cupTilt: -14 }) })] },
     sign: { loop: true, hold: 3, keys: [
-      X(FS, { holdB: 'card', holdF: 'pen', lean: 10, head: { tilt: 22 }, expr: 'happy', aB: am(.40, .46, 'grip', 1, -10, 'back'), aF: am(.54, .40, 'grip', -1, 40) }),
-      X(FS, { holdB: 'card', holdF: 'pen', lean: 10, head: { tilt: 22 }, expr: 'happy', aB: am(.40, .46, 'grip', 1, -10, 'back'), aF: am(.60, .42, 'grip', -1, 50) })] },
+      X(FS, { holdF: 'card', holdB: 'pen', lean: 10, head: { tilt: 24 }, expr: 'happy', aF: am(.26, .52, 'grip', 1, -30), aB: am(.42, .46, 'grip', -1, 60, 'front') }),
+      X(FS, { holdF: 'card', holdB: 'pen', lean: 10, head: { tilt: 24 }, expr: 'happy', aF: am(.26, .52, 'grip', 1, -30), aB: am(.48, .48, 'grip', -1, 70, 'front') })] },
     pour: { loop: false, hold: 3, hero: 2, keys: [
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 0, head: { tilt: 6 }, expr: 'serene', aF: am(.50, .22, 'grip', -1, -10, 'front', { potTilt: 10 }), aB: am(.52, .40, 'grip', -1, -30, 'back'), fr: 6 }),
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 8 }, expr: 'serene', aF: am(.50, .20, 'grip', -1, -10, 'front', { potTilt: 38 }), aB: am(.52, .40, 'grip', -1, -30, 'back'), fr: 6 }),
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 0, front: 1 }, expr: 'deadpan', aF: am(.50, .20, 'grip', -1, -10, 'front', { potTilt: 38 }), aB: am(.52, .40, 'grip', -1, -30, 'back'), fr: 18 }),
-      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 8 }, expr: 'serene', aF: am(.50, .20, 'grip', -1, -10, 'front', { potTilt: 38 }), aB: am(.52, .40, 'grip', -1, -30, 'back'), fr: 6 })] }
+      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 0, head: { tilt: 6 }, expr: 'serene', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 8, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 6 }),
+      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 8 }, expr: 'serene', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 34, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 6 }),
+      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 0, front: 1 }, expr: 'deadpan', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 34, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 18 }),
+      X(FS, { holdF: 'teapot', holdB: 'teacup', lean: 2, head: { tilt: 8 }, expr: 'serene', aF: am(.74, .02, 'grip', -1, -20, 'front', { potTilt: 34, spout: -1 }), aB: am(.36, .40, 'grip', 1, -40, 'back'), fr: 6 })] }
   };
   Object.assign(POSES, EP_POSES);
 
@@ -1618,8 +1618,8 @@
       return add(c, rot([0, -hh / 2], (q.cupTilt || 0) * D2R));
     }
     if (kind === 'teapot') {
-      const tl = (q.potTilt || 0) * D2R, c = add(fc, rot([.86 * H, 0], tl));
-      g.save(); g.translate(c[0], c[1]); g.rotate(tl);
+      const sx = q.spout === -1 ? -1 : 1, tl = (q.potTilt || 0) * D2R, c = add(fc, rot([.86 * H * sx, 0], -tl * sx));
+      g.save(); g.translate(fc[0], fc[1]); g.scale(sx, 1); g.rotate(tl); g.translate(.86 * H, 0);
       const hd = curve([[-.50 * H, -.26 * H], [-.86 * H, -.22 * H], [-.90 * H, .10 * H], [-.52 * H, .20 * H]]);
       P.line(hd, 3.6); P.line(hd, 1.6, PROP_WHITE);
       P.shape([blob([[.40 * H, -.05 * H], [.78 * H, -.30 * H], [.98 * H, -.48 * H, 1], [1.04 * H, -.40 * H], [.88 * H, -.16 * H], [.48 * H, .22 * H]])], PROP_WHITE, 1);
@@ -1627,7 +1627,8 @@
       P.shape([blob([[-.30 * H, -.40 * H, 1], [.30 * H, -.40 * H, 1], [.22 * H, -.52 * H], [-.22 * H, -.52 * H]]), circ(0, -.60 * H, .09 * H)], PROP_WHITE, 1);
       P.line(curve([[-.56 * H, .08 * H], [0, .16 * H], [.56 * H, .08 * H]]), .7);
       g.restore();
-      return add(c, rot([1.02 * H, -.45 * H], tl));
+      const tip = rot([(.86 + 1.02) * H, -.45 * H], tl);
+      return add(fc, [tip[0] * sx, tip[1]]);
     }
     return fc;
   }
