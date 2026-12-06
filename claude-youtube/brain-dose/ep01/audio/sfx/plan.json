@@ -1535,5 +1535,20 @@
   "dur_s": 0.443,
   "peak_s": 0.015,
   "bed": false
+ },
+ "slam": {
+  "file": "audio/sfx/slam.flac",
+  "variant": "slam/short1",
+  "made_by": {
+   "sound": "boom/short",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a big rubber stamp slammed down hard on a wooden desk, a heavy comic thump",
+  "earshot": "38 %, z +1.1 against a door slamming, a gunshot, an explosion, a drum hit",
+  "why": "the weight under NOT TODAY: alone it reads 38 % (half a drum hit), but 3 dB under the rubber stamp the pair reads 100 % as a slammed stamp (z +3.8), no drum; the stamp alone 99 %",
+  "dur_s": 0.287,
+  "peak_s": 0.148,
+  "bed": false
  }
 }

@@ -484,6 +484,10 @@ EP_FINAL = {
     'cafe': ('cafe', 'busy2', 'the café (89 %, z +5.0): a quiet murmur, cups; nothing in it says France'),
     'street': ('street', 'street1', 'the street (89 %, z +3.2)'),
     'glint': ('glint', 'glint1', 'the bottle\'s and the cushion\'s glint (100 %, z +3.9)'),
+    # fix round v2. polish: no take is used (each reads as paper tearing or a balloon); the mixer slices the guard's hat
+    # rustle to one circle, which reads 91 % (z +1.3) as a cloth polishing a brass bell
+    'slam': ('slam', 'short1', 'the weight under NOT TODAY: alone it reads 38 % (half a drum hit), but 3 dB under the rubber stamp '
+                               'the pair reads 100 % as a slammed stamp (z +3.8), no drum; the stamp alone 99 %'),
 }
 # the spiral's plucked notes (section 6), earshot's pizzicato note design at each pitch; not ranked
 NOTES = ['G3', 'C4', 'D4', 'Eb4', 'F4', 'G4', 'Ab4', 'Bb4', 'C5', 'D5']
