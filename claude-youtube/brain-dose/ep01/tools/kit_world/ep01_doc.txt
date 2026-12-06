@@ -120,3 +120,26 @@
  *            'settle' (0.02, dust bumps), then 'shut'. boxImpact / impact may be a strength 0-1 (true = 1, as before).
  *            POPW.boxSnap(t, {settle: true}) gives the rev-2 sequence on 1s: 5 drawings down, impact, bounce, settle,
  *            shut (state names as above; box: pass r.box). Without settle the sequence is the round-1 one.
+ *
+ *   EPISODE 01 (full production), additions; every call above draws exactly as before:
+ *   §3-4 the overhead dinner
+ *   dinnerTop {variant 'plain' | 'nicer', bottle 'corked' | 'open' | 'aside' | false, cushion 0-1, pour, t, floor, ink,
+ *            napkin, runner, rug, seed} origin = the table centre; at s = 1 the scene fills a 960 x 720 box (the
+ *            floor bleeds to its edge, everything else stays inside; it clips itself to the box). Table 580 x 330, the
+ *            friend's chair on the far side (top, empty), yours near (bottom). nicer: a scalloped cloth, a forest
+ *            runner, napkins, rimmed plates, a candle and a daisy; the bottle is the same and in the same place.
+ *            corked: centre right (196, -22); open: cork out lying beside it, both glasses poured (pour 0.55);
+ *            aside: on a side table in the top-right corner (372, -262). cushion 0.2 = a sliver of velvet round the
+ *            bottle base, 1 = clearly under it (124 wide). t: on 2s, candle flicker, steam off both plates, a napkin
+ *            corner lifting. -> {bottle, cork, glassL, glassR, friendSeat {x, y, s, rot, chairW}, youSeat, cushion,
+ *            plates [far, near], candle, flower, table}
+ *   corkToTable {u, t, floor, field, fill} same box and origin. u 0 = the museum wine bottle side-on in silhouette,
+ *            neck and cork filling the upper half; the camera tilts over it (done by u .7) as it shrinks onto its
+ *            place; from u .45 the dinner opens round it in a widening circle. u >= 1 = dinnerTop({variant: 'plain',
+ *            bottle: 'corked', cushion: 0}) pixel for pixel.
+ *   bottleTurn {u 0 side .. 1 top, silhouette, fill, colour, corkColour, cork 'in' | 'out'} the wine bottle as a
+ *            solid (wineBottle's profile and size), origin = base centre. cork {end} a loose cork, 30 x 13.
+ *            candleTop {t, lit}, flowerTop, cushionTop {w 150, alpha, tassels}: from above.
+ *   velvetCushion view: 'threeQuarter' = the cushion from ~25 deg above (same width; origin = the front of the base).
+ *   POPW.cushionShape(s, {w, h}) its outline at scale s: {top, base: {cx, cy, rx, ry}, front [[x, y]], outline
+ *            [[x, y]], tassels, colours {velvet, shade, shadeAlpha, sheen, sheenAlpha, tassel, ink}} for tweening.

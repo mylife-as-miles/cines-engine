@@ -573,16 +573,16 @@
   //   birthday  tangerine greeting card: bunting, a two-tier cake, three candles, confetti   (300 × 210)
   //   friday    cream dinner invitation: forest band, plate and cutlery, a week strip with F ringed   (280 × 240)
   //   tuesday   a plain calendar slip: perforated top, TUESDAY, empty ruled lines   (240 × 270)
-  const CARD_SIZE = { birthday: [300, 210], friday: [280, 240], tuesday: [240, 270] };
+  const CARD_SIZE = { birthday: [300, 210], friday: [280, 240], tuesday: [240, 270], wedding: [220, 160], moving: [300, 210], favour: [300, 200], voucher: [300, 165] };
   function inviteCardDraw(g, o, lw) {
     const kind = CARD_SIZE[o.kind] ? o.kind : 'birthday', [cw, ch] = CARD_SIZE[kind], ink = C.black;
     g.save();
     if (o.sx != null || o.sy != null) g.scale(o.sx == null ? 1 : o.sx, o.sy == null ? 1 : o.sy);
     if (o.skew) g.transform(1, o.skew, 0, 1, 0, 0);
     g.strokeStyle = ink; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
-    inviteFace(g, kind, o, lw);
+    const extra = inviteFace(g, kind, o, lw);
     g.restore();
-    return { centre: { x: 0, y: 0 }, w: cw, h: ch };
+    return Object.assign({ centre: { x: 0, y: 0 }, w: cw, h: ch }, extra);
   }
   // the card's front face, origin = card centre. words: false = wordless (rev 2): friday keeps the week as seven
   // empty cells with the fifth ringed; tuesday shows the week as seven squares with the second filled.
@@ -623,6 +623,51 @@
       g.save(); g.lineWidth = lw * 0.7; g.globalAlpha *= 0.55; for (let i = 0; i <= 7; i++) { g.beginPath(); g.moveTo(sx0 + i * cw7, sy); g.lineTo(sx0 + i * cw7, sy + 34); g.stroke(); } g.beginPath(); g.moveTo(sx0, sy); g.lineTo(-sx0, sy); g.moveTo(sx0, sy + 34); g.lineTo(-sx0, sy + 34); g.stroke(); g.restore();
       if (o.words !== false) 'MTWTFSS'.split('').forEach((c, i) => sign(g, c, sx0 + (i + 0.5) * cw7, sy + 24, 18, { align: 'center', colour: 'bottle', spacing: 0 }));
       g.save(); g.strokeStyle = col(o.ring, 'tomato'); g.lineWidth = 3.6; g.beginPath(); g.ellipse(sx0 + 4.5 * cw7, sy + 17, 16, 22, -0.16, -0.4, TAU + 0.15); g.stroke(); g.restore();
+    } else if (kind === 'wedding') {   // episode §7: tiny, wordless: two linked rings, a bow, a scalloped border
+      g.fillStyle = col(o.colour, 'cream'); rr(g, -w, -h, cw, ch, 5); g.fill(); g.stroke();
+      g.save(); g.lineWidth = lw * 0.7; g.globalAlpha *= 0.6; g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, ex = Math.cos(a) * (w - 14), ey = Math.sin(a) * (h - 14), rb = 1 + 0.03 * Math.cos(a * 16); i ? g.lineTo(ex * rb, ey * rb) : g.moveTo(ex * rb, ey * rb); } g.closePath(); g.stroke(); g.restore();
+      g.save(); g.strokeStyle = C.black; g.lineWidth = lw * 3.2; for (const dx of [-16, 16]) { g.beginPath(); g.arc(dx, -10, 26, 0, TAU); g.stroke(); } g.strokeStyle = col(o.ring, 'butter'); g.lineWidth = lw * 1.6; for (const dx of [-16, 16]) { g.beginPath(); g.arc(dx, -10, 26, 0, TAU); g.stroke(); } g.restore();
+      g.save(); g.translate(0, 38); for (const sx of [-1, 1]) epShape(g, `M 0 0 Q ${sx * 22} -14 ${sx * 26} 0 Q ${sx * 22} 12 0 0 Z`, col(o.bow, 'sky')); g.fillStyle = col(o.bow, 'sky'); g.beginPath(); g.arc(0, 0, 5, 0, TAU); g.fill(); g.stroke(); g.restore();
+    } else if (kind === 'moving') {   // §12: wordless moving day: a taped box (this way up), a date tab, a signature line
+      const next = o.when === 'nextMonth', tx = w - 96, ty = -h - 30;
+      rr(g, tx, ty, 74, 46, 6); g.fillStyle = next ? LAV.pale : col('white'); g.fill(); g.stroke();   // the date tab, behind the card
+      if (next) { g.save(); g.strokeStyle = LAV.deep; g.lineWidth = lw * 0.7; for (let c2 = 0; c2 <= 5; c2++) seg(g, tx + 9 + c2 * 11.2, ty + 7, tx + 9 + c2 * 11.2, ty + 29); for (let r2 = 0; r2 <= 3; r2++) seg(g, tx + 9, ty + 7 + r2 * 7.3, tx + 65, ty + 7 + r2 * 7.3); g.restore(); }
+      else { g.save(); g.beginPath(); g.rect(tx + 4, ty + 4, 66, 26); g.clip(); g.fillStyle = col('butter'); g.beginPath(); g.arc(tx + 46, ty + 27, 10, 0, TAU); g.fill(); g.stroke(); g.restore(); g.save(); g.lineWidth = lw * 0.8; seg(g, tx + 8, ty + 27, tx + 66, ty + 27); g.restore(); }
+      g.fillStyle = col(o.colour, 'white'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
+      // the box: front, side and top, cream; burnt tape over the top and down the front; an up-arrow pair on the front
+      const bx0 = -78, bx1 = 34, by0 = -48, by1 = 46, dx2 = 34, dy2 = -22, box = col(o.box, 'cream'), tape = col(o.tape, 'tangerine');
+      epPoly(g, [[bx1, by1], [bx1 + dx2, by1 + dy2], [bx1 + dx2, by0 + dy2], [bx1, by0]], box); g.save(); g.globalAlpha *= 0.14; epPoly(g, [[bx1, by1], [bx1 + dx2, by1 + dy2], [bx1 + dx2, by0 + dy2], [bx1, by0]], C.black, false); g.restore();
+      epPoly(g, [[bx0, by0], [bx1, by0], [bx1 + dx2, by0 + dy2], [bx0 + dx2, by0 + dy2]], box);
+      epPoly(g, [[bx0, by1], [bx1, by1], [bx1, by0], [bx0, by0]], box);
+      const mx = (bx0 + bx1) / 2; epPoly(g, [[mx - 9, by0], [mx + 9, by0], [mx + 9 + dx2, by0 + dy2], [mx - 9 + dx2, by0 + dy2]], tape); epPoly(g, [[mx - 9, by0], [mx + 9, by0], [mx + 9, by0 + 30], [mx - 9, by0 + 30]], tape);
+      g.save(); g.lineWidth = lw * 1.1; for (const ax of [-62, -50]) { g.beginPath(); g.moveTo(ax, by1 - 10); g.lineTo(ax, by1 - 36); g.moveTo(ax - 5, by1 - 30); g.lineTo(ax, by1 - 36); g.lineTo(ax + 5, by1 - 30); g.stroke(); } seg(g, -67, by1 - 6, -45, by1 - 6); g.restore();
+      // sign here
+      g.save(); g.lineWidth = lw * 0.9; seg(g, -70, h - 24, w - 30, h - 24); g.restore();
+      epPoly(g, [[-104, h - 28], [-92, h - 34], [-80, h - 28], [-92, h - 16]], col('sky'));
+      const sg = Math.max(0, Math.min(1, +o.signed || 0));
+      if (sg > 0) {   // the signature: a seeded loop-and-flourish squiggle, drawn on to sg
+        const rs = rng(4711 + (o.seed || 0)), pts = []; let x = -60;
+        for (let i = 0; i < 28; i++) { x += 6 + rs() * 2.4; pts.push([x, h - 36 + Math.sin(i * 1.25) * (8 + rs() * 7) - (i % 7 === 0 ? 9 : 0)]); }
+        const m = Math.max(2, Math.round(sg * pts.length)); g.save(); g.lineWidth = lw * 1.1; g.strokeStyle = col(o.ink, 'black'); g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < m; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i]; g.quadraticCurveTo(ax, ay, (ax + bx) / 2, (ay + by) / 2); } g.stroke(); g.restore();
+        const e = pts[m - 1]; return { pen: { x: e[0], y: e[1] }, tab: { x: tx + 37, y: ty + 18 } };
+      }
+      return { pen: { x: -60, y: h - 36 }, tab: { x: tx + 37, y: ty + 18 } };
+    } else if (kind === 'favour') {   // §14: a favour asked: two clasped hands and a small heart
+      g.fillStyle = col(o.colour, 'cream'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
+      const hand = (sx, c2) => { g.save(); g.scale(sx, 1); epShape(g, 'M -96 34 L -40 -2 Q -22 -14 -4 -8 L 16 2 Q 24 8 16 14 L -6 10 L -30 34 Z', col(c2)); g.save(); g.lineWidth = lw * 0.8; g.beginPath(); g.moveTo(-6, 10); g.quadraticCurveTo(4, 22, -10, 26); g.stroke(); g.restore(); g.restore(); };
+      g.save(); g.translate(0, 20); hand(1, 'sky'); hand(-1, 'white'); g.restore();
+      g.save(); g.translate(0, -44); epShape(g, 'M 0 14 Q -26 -4 -14 -16 Q -4 -24 0 -12 Q 4 -24 14 -16 Q 26 -4 0 14 Z', col('tomato')); g.restore();
+    } else if (kind === 'voucher') {   // a voucher, cream (salmon is café-only): a stub, a cake slice and a cup
+      g.fillStyle = col(o.colour, 'cream'); rr(g, -w, -h, cw, ch, 6); g.fill(); g.stroke();
+      g.save(); g.lineWidth = lw * 0.8; g.setLineDash([6, 6]); seg(g, -w + 74, -h + 8, -w + 74, h - 8); g.restore();
+      for (const sy of [-1, 1]) { g.save(); g.fillStyle = C.black; g.globalAlpha *= 0.12; g.beginPath(); g.arc(-w + 74, sy * h, 9, 0, TAU); g.fill(); g.restore(); }
+      g.save(); g.translate(-w + 37, 0); g.strokeStyle = C.black; g.lineWidth = lw * 0.9; for (const dy of [-30, 0, 30]) { g.beginPath(); g.arc(0, dy, 7, 0, TAU); g.stroke(); } g.restore();
+      epPoly(g, [[-20, 34], [52, 34], [52, -4], [-20, 22]], col('white')); epPoly(g, [[-20, 22], [52, -4], [52, -16], [-20, 12]], col('cream'));
+      g.save(); g.strokeStyle = col('tomato'); g.lineWidth = lw * 1.6; g.beginPath(); g.moveTo(-14, 16); g.lineTo(48, -8); g.stroke(); g.restore();
+      g.fillStyle = col('tomato'); g.beginPath(); g.arc(40, -22, 7, 0, TAU); g.fill(); g.stroke();
+      epShape(g, 'M 76 -6 L 116 -6 L 112 30 Q 96 38 80 30 Z', col('sky')); g.beginPath(); g.ellipse(120, 8, 8, 10, 0, -1.5, 1.5); g.stroke();
+      g.save(); g.lineWidth = lw * 0.9; g.globalAlpha *= 0.6; for (const sx of [88, 102]) { g.beginPath(); g.moveTo(sx, -12); g.bezierCurveTo(sx + 6, -20, sx - 6, -26, sx, -34); g.stroke(); } g.restore();
     } else {
       g.fillStyle = col(o.colour, 'white'); rr(g, -w, -h, cw, ch, 4); g.fill(); g.stroke();
       g.save(); rr(g, -w, -h, cw, ch, 4); g.clip(); g.beginPath(); g.rect(-w, -h, cw, 30); shade(g, 0.08); g.restore();
@@ -875,6 +920,365 @@
     return { centre: { x: 0, y: 0 }, top: { x: lean, y: -h - grow * 0.22 * H }, bottom: { x: 0, y: h }, w: W * (1 + grow), h: H * (1 + grow * 0.22) };
   }
 
+  // ------------------------------------------------------------------ EPISODE: §3-4 THE OVERHEAD DINNER
+  // The wine bottle as a solid of revolution (wineBottle's profile: body r 21 to 106, shoulder to r 7 at 146, neck to
+  // 178, cork r 6 to 190; s = 1 is wineBottle's size). u 0 = seen from the side, 1 = from straight above; the camera
+  // tilts over it, so the side silhouette foreshortens into the top view. Origin = the base centre (at u 1 the whole
+  // bottle sits on it). silhouette: true = one flat fill (the cork-and-bottle silhouette), else ink-lined colours.
+  const BOT_R = z => z <= 106 ? 21 : z <= 146 ? 21 - 14 * (t => t * t * (3 - 2 * t))((z - 106) / 40) : 7;
+  function bottleTurnDraw(g, o, lw) {
+    const u = Math.max(0, Math.min(1, +o.u || 0)), th = u * Math.PI / 2, cs = Math.cos(th), sn = Math.sin(th);
+    const corkIn = o.cork !== 'out' && o.cork !== false, top = corkIn ? 190 : 178, sil = !!o.silhouette;
+    const body = col(o.colour, 'black'), cork = col(o.corkColour, 'butter'), ink = C.black;
+    // one solid: an ellipse per slice plus the trapezoid between each pair of slices (so the side view is closed too)
+    const band = (z0, z1, rf, grow) => {
+      g.beginPath(); const st = 1.5;
+      for (let z = z0; z <= z1 + 0.01; z += st) { const r = rf(z) + grow; g.moveTo(r, -z * cs); g.ellipse(0, -z * cs, r, Math.max(0.01, r * sn + grow), 0, 0, TAU); }
+      for (let z = z0; z < z1 - 0.01; z += st) { const z2 = Math.min(z1, z + st), r1 = rf(z) + grow, r2 = rf(z2) + grow, e = grow * cs;
+        g.moveTo(-r1, -z * cs + e); g.lineTo(-r2, -z2 * cs - (z2 >= z1 ? e : 0)); g.lineTo(r2, -z2 * cs - (z2 >= z1 ? e : 0)); g.lineTo(r1, -z * cs + e); g.closePath(); }
+    };
+    if (!sil) { band(0, top, z => z > 176 && corkIn ? 6 : BOT_R(z), lw / 2); g.fillStyle = ink; g.fill(); }
+    band(0, corkIn ? 178 : 178, BOT_R, 0); g.fillStyle = sil ? col(o.fill, 'black') : body; g.fill();
+    if (corkIn) { band(176, 190, () => 6, 0); g.fillStyle = sil ? col(o.fill, 'black') : cork; g.fill(); }
+    if (!sil && sn > 0.5) {   // from above: the shoulder catches the light, the neck ring, the cork end (or the open neck)
+      const a = Math.min(1, (sn - 0.5) / 0.4), yt = -top * cs;
+      g.save(); g.globalAlpha *= a;
+      g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.55; g.lineWidth = lw * 1.2; g.beginPath(); g.ellipse(0, -126 * cs, 14, 14 * sn, 0, Math.PI * 1.05, Math.PI * 1.55); g.stroke(); g.restore();
+      g.beginPath(); g.ellipse(0, -178 * cs, 7, 7 * sn, 0, 0, TAU); g.stroke();
+      if (corkIn) { g.fillStyle = cork; g.beginPath(); g.ellipse(0, yt, 6, 6 * sn, 0, 0, TAU); g.fill(); g.stroke(); g.save(); g.globalAlpha *= 0.35; g.fillStyle = ink; for (const [dx, dy] of [[-2, -1.5], [2, 1], [0.5, 2.6]]) { g.beginPath(); g.arc(dx, yt + dy * sn, 0.8, 0, TAU); g.fill(); } g.restore(); }
+      else { g.fillStyle = ink; g.beginPath(); g.ellipse(0, yt, 4.5, 4.5 * sn, 0, 0, TAU); g.fill(); }
+      g.restore();
+    }
+    return { base: { x: 0, y: 0 }, top: { x: 0, y: -top * cs }, neck: { x: 0, y: -160 * cs }, centre: { x: 0, y: -95 * cs } };
+  }
+  // the cork on its own: side view (pulled, lying) or end-on; length 30, r 6 at s = 1. lie: on the table from above.
+  function corkDraw(g, o, lw) {
+    g.fillStyle = col(o.colour, 'butter');
+    if (o.end) { g.beginPath(); g.arc(0, 0, 6.5, 0, TAU); g.fill(); g.stroke(); return { centre: { x: 0, y: 0 } }; }
+    rr(g, -15, -6.5, 30, 13, 3); g.fill(); g.stroke();
+    g.save(); g.globalAlpha *= 0.4; g.fillStyle = C.black; for (const [dx, dy] of [[-8, -2], [-2, 2], [5, -1.5], [10, 2.5]]) { g.beginPath(); g.arc(dx, dy, 0.9, 0, TAU); g.fill(); } g.restore();
+    g.save(); g.globalAlpha *= 0.5; g.lineWidth = lw * 0.7; seg(g, 9, -6.5, 9, 6.5); g.restore();   // the wine-stained end
+    return { centre: { x: 0, y: 0 }, end: { x: 15, y: 0 } };
+  }
+  // a candle from above: holder, wax, the flame end-on with a glow ring that breathes on 2s (t)
+  function candleTopDraw(g, o, lw) {
+    const f = Math.floor((o.t || 0) * 12 + 1e-6), fl = o.lit === false ? 0 : 1, br = [0, 1, 0.5, 1.4][f % 4];
+    if (fl) { g.save(); g.globalAlpha *= 0.32; g.fillStyle = col(o.glow, 'cream'); g.beginPath(); g.arc(0, 0, 46 + br * 3, 0, TAU); g.fill(); g.globalAlpha *= 0.7; g.beginPath(); g.arc(0, 0, 30 + br * 2, 0, TAU); g.fill(); g.restore(); }
+    g.fillStyle = col(o.holder, 'butter'); g.beginPath(); g.arc(0, 0, 21, 0, TAU); g.fill(); g.stroke();
+    g.fillStyle = col(o.colour, 'white'); g.beginPath(); g.arc(0, 0, 12, 0, TAU); g.fill(); g.stroke();
+    if (fl) { g.save(); g.translate(1, -1); g.rotate((f % 3 - 1) * 0.25); epShape(g, 'M 0 -7 Q 5 0 0 5 Q -5 0 0 -7 Z', col(o.flame, 'butter')); g.restore(); }
+    else { g.fillStyle = C.black; g.beginPath(); g.arc(0, 0, 1.6, 0, TAU); g.fill(); }
+    return { centre: { x: 0, y: 0 } };
+  }
+  // a bud vase from above with one daisy and two leaves
+  function flowerTopDraw(g, o, lw) {
+    for (const [a, l] of [[2.3, 44], [-0.5, 38]]) { g.save(); g.rotate(a); epShape(g, `M 0 0 Q ${l * 0.5} -12 ${l} 0 Q ${l * 0.5} 12 0 0 Z`, col(o.leaf, 'olive')); g.restore(); }
+    g.fillStyle = col(o.vase, 'sky'); g.beginPath(); g.arc(0, 0, 15, 0, TAU); g.fill(); g.stroke();
+    const n = 9; for (let i = 0; i < n; i++) { g.save(); g.rotate(i / n * TAU + 0.2); epShape(g, 'M 0 -7 Q 6 -17 0 -27 Q -6 -17 0 -7 Z', col(o.petal, 'white')); g.restore(); }
+    g.fillStyle = col(o.centre, 'butter'); g.beginPath(); g.arc(0, 0, 8, 0, TAU); g.fill(); g.stroke();
+    return { centre: { x: 0, y: 0 } };
+  }
+  // the velvet cushion from above (150 square, puffed sides, a button dimple, corner tassels); alpha for "barely there"
+  function cushionTopDraw(g, o, lw) {
+    const w = (o.w || 150) / 2, p = w * 0.12, c = col(o.colour, 'tomato');
+    g.save(); if (o.alpha != null) g.globalAlpha *= o.alpha;
+    const d = `M ${-w} ${-w} Q 0 ${-w - p} ${w} ${-w} Q ${w + p} 0 ${w} ${w} Q 0 ${w + p} ${-w} ${w} Q ${-w - p} 0 ${-w} ${-w} Z`;
+    if (o.tassels !== false) for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.fillStyle = col(o.tassel, 'butter'); g.beginPath(); g.ellipse(sx * (w + 7), sy * (w + 7), 9, 5, sx * sy * Math.PI / 4, 0, TAU); g.fill(); g.stroke(); }
+    epShape(g, d, c);
+    g.save(); g.clip(pth(d)); g.globalAlpha *= 0.16; g.fillStyle = C.black; g.beginPath(); g.arc(w * 0.35, w * 0.35, w * 1.1, 0, TAU); g.fill(); g.restore();
+    g.save(); g.globalAlpha *= 0.3; g.lineWidth = lw * 0.7; for (const [x1, y1] of [[-w, -w], [w, -w], [w, w], [-w, w]]) seg(g, x1 * 0.18, y1 * 0.18, x1 * 0.8, y1 * 0.8); g.restore();
+    g.fillStyle = c; g.beginPath(); g.arc(0, 0, 6, 0, TAU); g.fill(); g.stroke();
+    g.restore();
+    return { centre: { x: 0, y: 0 }, w: w * 2 };
+  }
+  // ---- The overhead dinner for two (Look's spec). POPW.dinnerTop(g, x, y, s, o): origin = the table centre; at s = 1 the
+  // scene fills a 960 × 720 box around it (the floor bleeds to the box edge; nothing else leaves it). The friend sits
+  // on the far side (top; the chair is left empty for Characters' top-down friend), you on the near side (bottom).
+  // variant 'plain' | 'nicer' (a better cloth, a runner, a candle and a flower; the bottle identical, same place).
+  // bottle 'corked' (centre right) | 'open' (cork out, lying beside it; both glasses poured) | 'aside' (corked, on a
+  // side table in the top-right corner) | false (none). cushion 0-1: the velvet cushion under the bottle (0.2 a sliver
+  // round the base, 1 clearly under it). t: background life on 2s (candle, steam off the food, a napkin corner).
+  // floor (colour name, default 'sky'), seed. -> anchors bottle, cork, glassL, glassR, friendSeat {x, y, s, rot},
+  // youSeat, cushion, plates [far, near], candle, flower, table {x, y, w, h}.
+  const DT = { W: 960, H: 720, tw: 580, th: 330, ps: 0.8, cs: 0.72, bs: 0.95, bottle: [196, -22], aside: [372, -262], glassL: [-134, -14], glassR: [134, 14],
+    plateF: [0, -92], plateN: [0, 92], candle: [-200, 18], flower: [0, 0], corkOut: [236, 34] };
+  function dinnerTopDraw(g, o, lw) {
+    const nicer = o.variant === 'nicer', bot = o.bottle == null ? 'corked' : o.bottle, t = o.t || 0, f = Math.floor(t * 12 + 1e-6), r = rng(97 + (o.seed || 0));
+    const hw = DT.W / 2, hh = DT.H / 2, tw = DT.tw / 2, th = DT.th / 2, ink = C.black, place = col(o.ink, 'white');
+    const sub = (name, x, y, s2, oo) => PROPS[name](g, x, y, s2, Object.assign({ lw }, oo));
+    g.save(); g.beginPath(); g.rect(-hw, -hh, DT.W, DT.H); g.clip();
+    // the floor: boards seen from above, place-ink lines
+    g.fillStyle = col(o.floor, 'sky'); g.fillRect(-hw, -hh, DT.W, DT.H);
+    g.save(); g.strokeStyle = place; g.globalAlpha *= 0.28; g.lineWidth = lw * 0.8;
+    for (let x = -hw + 64; x < hw; x += 96) { seg(g, x, -hh, x, hh); const yj = -hh + ((x * 7 + 300) % 410); seg(g, x, yj, x + 96, yj); }
+    g.restore();
+    // a rug (nicer only) and the chairs (backs beyond the table edge)
+    if (o.rug) { g.save(); g.fillStyle = col(o.rug, 'olive'); g.strokeStyle = place; g.lineWidth = lw; rr(g, -tw - 70, -th - 120, DT.tw + 140, DT.th + 240, 10); g.fill(); g.stroke(); g.globalAlpha *= 0.5; rr(g, -tw - 56, -th - 106, DT.tw + 112, DT.th + 212, 6); g.stroke(); g.restore(); }
+    const chair = (cy, dir) => {   // dir -1 = far side (back above), 1 = near side (back below)
+      g.save(); g.translate(0, cy); g.strokeStyle = place; g.lineWidth = lw; g.fillStyle = col(o.floor, 'sky');
+      rr(g, -78, dir < 0 ? -96 : -20, 156, 116, 16); g.fill(); g.stroke();
+      const yb = dir < 0 ? -96 : 96; g.beginPath(); g.moveTo(-84, yb); g.quadraticCurveTo(0, yb + dir * 30, 84, yb); g.lineTo(82, yb + dir * 20); g.quadraticCurveTo(0, yb + dir * 50, -82, yb + dir * 20); g.closePath(); g.fill(); g.stroke();
+      g.restore();
+    };
+    chair(-th, -1); chair(th, 1);
+    // the table: plain = a bare top with a little grain; nicer = a cloth with a scalloped drape and a hem stripe
+    g.strokeStyle = ink; g.lineWidth = lw;
+    if (nicer) {
+      const d = 18; g.fillStyle = col(o.cloth, 'white'); g.beginPath();
+      const sc = (x0, y0, x1, y1, n) => { for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n, mx = x0 + (x1 - x0) * (a + b) / 2, my = y0 + (y1 - y0) * (a + b) / 2, nx = (y1 - y0) / Math.hypot(x1 - x0, y1 - y0), ny = -(x1 - x0) / Math.hypot(x1 - x0, y1 - y0); g.quadraticCurveTo(mx + nx * 9, my + ny * 9, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b); } };
+      g.moveTo(-tw - d, -th - d); sc(-tw - d, -th - d, tw + d, -th - d, 12); sc(tw + d, -th - d, tw + d, th + d, 7); sc(tw + d, th + d, -tw - d, th + d, 12); sc(-tw - d, th + d, -tw - d, -th - d, 7); g.closePath(); g.fill(); g.stroke();
+      g.save(); g.globalAlpha *= 0.5; g.lineWidth = lw * 0.8; rr(g, -tw, -th, DT.tw, DT.th, 8); g.stroke(); g.restore();
+      if (o.runner !== false) { g.fillStyle = col(o.runner, 'bottle'); g.fillRect(-tw - d, -52, DT.tw + 2 * d, 104); g.beginPath(); g.moveTo(-tw - d, -52); g.lineTo(tw + d, -52); g.moveTo(-tw - d, 52); g.lineTo(tw + d, 52); g.stroke(); g.save(); g.strokeStyle = col('cream'); g.lineWidth = lw * 0.8; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(-tw - d, -42); g.lineTo(tw + d, -42); g.moveTo(-tw - d, 42); g.lineTo(tw + d, 42); g.stroke(); g.restore(); }
+    } else {
+      g.fillStyle = col(o.top, 'cream'); rr(g, -tw, -th, DT.tw, DT.th, 12); g.fill(); g.stroke();
+      g.save(); g.globalAlpha *= 0.22; g.lineWidth = lw * 0.7; for (const [y0, x0, x1] of [[-th + 70, -tw + 40, -40], [-24, 60, tw - 30], [th - 60, -tw + 120, 120]]) { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, y0 - 6, x1, y0); g.stroke(); } g.restore();
+    }
+    // the two settings (the far one turned round); napkins on the nicer table; steam off the food on 2s
+    const out = { table: { x: 0, y: 0, w: DT.tw, h: DT.th } }, plates = [];
+    for (const [pp, rot, sgn] of [[DT.plateF, Math.PI, -1], [DT.plateN, 0, 1]]) {
+      const [px, py] = pp, k = DT.ps;
+      if (nicer) {   // the napkin under the fork, its free corner lifting now and then
+        const nx = px - sgn * 100, lift = [0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 1, 0][(f + (sgn > 0 ? 0 : 5)) % 12];
+        sub('napkinTop', nx, py, DT.cs, { rot, colour: o.napkin || 'sky', stripe: 'cream' });
+        if (lift) { g.save(); g.translate(nx + sgn * 23, py + sgn * 42); g.rotate(rot); epPoly(g, [[0, 0], [-12 - 6 * lift, 0], [0, -10 - 7 * lift]], col(o.napkin, 'sky')); g.restore(); }
+      }
+      sub('forkTop', px - sgn * 100, py, DT.cs, { rot });
+      sub('knifeTop', px + sgn * 100, py, DT.cs, { rot });
+      plates.push(sub('plateTop', px, py, k, { rot: rot + r() * 0.6, rim: nicer ? 'sky' : null, food: nicer ? ['greens', 'potato', 'potato'] : ['potato', 'greens'] }));
+      if (o.steam !== false) {   // two wisps rising off the plate, drifting, on 2s
+        g.save(); g.strokeStyle = C.white; g.lineWidth = lw * 1.1; g.globalAlpha *= 0.5;
+        for (let i = 0; i < 2; i++) { const ph = (f + i * 3 + (sgn > 0 ? 0 : 2)) % 6, a = 1 - ph / 6, x0 = px + (i ? 18 : -14), y0 = py - 6 - ph * 5; g.globalAlpha = 0.5 * a; g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(x0 + 10, y0 - 8, x0 - 10, y0 - 16, x0 + 2, y0 - 26); g.stroke(); }
+        g.restore();
+      }
+    }
+    out.plates = [{ x: DT.plateF[0], y: DT.plateF[1] }, { x: DT.plateN[0], y: DT.plateN[1] }];
+    const pour = bot === 'open' ? (o.pour == null ? 0.55 : o.pour) : (o.pour || 0);
+    out.glassL = sub('glassTop', DT.glassL[0], DT.glassL[1], DT.ps, { fill: pour, drink: col(o.wine, 'violet') }).centre;
+    out.glassR = sub('glassTop', DT.glassR[0], DT.glassR[1], DT.ps, { fill: pour, drink: col(o.wine, 'violet') }).centre;
+    if (nicer) { out.candle = sub('candleTop', DT.candle[0], DT.candle[1], DT.ps, { t }).centre; out.flower = sub('flowerTop', DT.flower[0], DT.flower[1], 1, { rot: 0.4 }).centre; }
+    // the bottle (and the cushion under it)
+    const [bx, by] = bot === 'aside' ? DT.aside : DT.bottle;
+    if (bot === 'aside') { g.save(); g.fillStyle = col(o.top, 'cream'); g.strokeStyle = ink; g.lineWidth = lw; g.beginPath(); g.arc(bx, by, 58, 0, TAU); g.fill(); g.stroke(); g.restore(); }
+    const cu = Math.max(0, Math.min(1, +o.cushion || 0));
+    if (cu > 0) { const w = 46 + 78 * Math.pow(cu, 1.5); out.cushion = sub('cushionTop', bx, by, DT.bs, { w, tassels: cu > 0.45 }).centre; }
+    else out.cushion = { x: bx, y: by };
+    if (bot !== false) sub('bottleTurn', bx, by, DT.bs, { u: 1, cork: bot === 'open' ? 'out' : 'in' });
+    out.bottle = { x: bx, y: by };
+    out.cork = bot === 'open' ? { x: DT.corkOut[0], y: DT.corkOut[1] } : { x: bx, y: by };
+    if (bot === 'open') sub('cork', DT.corkOut[0], DT.corkOut[1], DT.bs, { rot: -0.55 });
+    out.friendSeat = { x: 0, y: -th - 40, rot: Math.PI, chairW: 156 };
+    out.youSeat = { x: 0, y: th + 40, rot: 0, chairW: 156 };
+    g.restore();
+    return out;
+  }
+  const seatScale = (a, s, o) => { for (const k of ['friendSeat', 'youSeat']) if (a[k]) { a[k].s = s || 1; a[k].rot += (o && o.rot) || 0; a[k].chairW *= s || 1; } return a; };
+  // The cork-and-bottle silhouette becoming the overhead dinner, same box and origin as dinnerTop. u 0: the museum's
+  // wine bottle side-on in silhouette, so close that the neck and cork fill the upper half of the box; the camera
+  // tilts over it (done by u .7) while it shrinks onto its place in the dinner; from u .45 the dinner opens out round
+  // it as a widening circle. u >= 1 is exactly dinnerTop({variant: 'plain', bottle: 'corked', cushion: 0}).
+  // field (behind the silhouette; default the floor colour), fill (the silhouette; default ink).
+  function corkToTableDraw(g, o, lw) {
+    const u = Math.max(0, +o.u || 0), base = { variant: 'plain', bottle: 'corked', cushion: 0, t: o.t, seed: o.seed, floor: o.floor };
+    if (u >= 1) return dinnerTopDraw(g, base, lw);
+    const hw = DT.W / 2, hh = DT.H / 2, ez = x => x * x * (3 - 2 * x);
+    g.save(); g.beginPath(); g.rect(-hw, -hh, DT.W, DT.H); g.clip();
+    g.fillStyle = col(o.field, o.floor || 'sky'); g.fillRect(-hw, -hh, DT.W, DT.H);
+    const a = ez(Math.min(1, u / 0.7)), B0 = 4.7, b = B0 * Math.pow(DT.bs / B0, a);
+    const x0 = 0, y0 = 565, [x1, y1] = DT.bottle, bx = x0 + (x1 - x0) * a, by = y0 + (y1 - y0) * a;
+    let out = {};
+    if (u > 0.45) {   // the dinner opens out round the bottle
+      const R = ez((u - 0.45) / 0.55) * Math.hypot(hw + x1, hh + Math.abs(y1)) * 1.02;
+      g.save(); g.beginPath(); g.arc(x1, y1, Math.max(0.01, R), 0, TAU); g.clip(); out = dinnerTopDraw(g, Object.assign({}, base, { bottle: a >= 1 ? 'corked' : false }), lw); g.restore();
+      g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.6; g.lineWidth = lw * 1.4; g.beginPath(); g.arc(x1, y1, Math.max(0.01, R), 0, TAU); g.stroke(); g.restore();
+    }
+    if (a < 1) {
+      const sil = Math.max(0, Math.min(1, (a - 0.55) / 0.35));   // silhouette until 55 % of the tilt, then the colours come in
+      PROPS.bottleTurn(g, bx, by, b, { u: a, silhouette: true, fill: o.fill, lw: lw * b / b });
+      if (sil > 0) { g.save(); g.globalAlpha *= sil; PROPS.bottleTurn(g, bx, by, b, { u: a, cork: 'in', lw }); g.restore(); }
+    }
+    g.restore();
+    return Object.assign(out, { bottle: { x: bx, y: by }, s: b });
+  }
+
+  // §6: the velvet cushion in a 3/4 view (~25° above) for Look's cushion-to-staircase morph (BDR.loop).
+  // POPW.cushionShape(s, {w}) -> the outline in local px at scale s, origin = the front of the base (the point of the
+  // base ellipse nearest the camera): top {cx, cy, rx, ry} (the top-face ellipse), base {cx, cy, rx, ry}, front
+  // [[x, y]...] (the front face: the top ellipse's near arc, then the base's near arc back), outline [[x, y]...] (the
+  // whole silhouette), tassels [[x, y], [x, y]], colours {velvet, shade, sheen, tassel, ink} (resolved in the current
+  // palette). velvetCushion {view: 'threeQuarter'} draws exactly that shape (w 190 at s = 1).
+  function cushionShape(s, o) {
+    o = o || {}; s = s || 1; const rx = (o.w || 190) / 2 * s, ry = rx * Math.sin(25 * Math.PI / 180) * 0.86, hf = (o.h || 24) * Math.cos(25 * Math.PI / 180) * s;
+    const top = { cx: 0, cy: -ry - hf, rx: rx * 1.02, ry: ry * 1.04 }, base = { cx: 0, cy: -ry, rx, ry }, n = 18;
+    const arc = (e, a0, a1) => { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push([e.cx + Math.cos(a) * e.rx, e.cy + Math.sin(a) * e.ry]); } return p; };
+    const front = arc(top, Math.PI, 0).concat(arc(base, 0, Math.PI));
+    const outline = arc(top, Math.PI, 2 * Math.PI).concat(arc(base, 0, Math.PI)).map(p => [Math.round(p[0] * 100) / 100, Math.round(p[1] * 100) / 100]);
+    return { top, base, front: front.map(p => [Math.round(p[0] * 100) / 100, Math.round(p[1] * 100) / 100]), outline, tassels: [[-rx * 1.02, top.cy + hf * 0.5], [rx * 1.02, top.cy + hf * 0.5]],
+      colours: { velvet: col(o.colour, 'tomato'), shade: C.black + '', shadeAlpha: 0.22, sheen: C.white, sheenAlpha: 0.35, tassel: col(o.tassel, 'butter'), ink: C.black } };
+  }
+  function velvetCushion34(g, o, lw) {
+    const S = cushionShape(1, o), c = S.colours, poly = pts => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
+    g.save(); if (o.alpha != null) g.globalAlpha *= o.alpha; g.strokeStyle = c.ink; g.lineWidth = lw;
+    poly(S.outline); g.fillStyle = c.velvet; g.fill();
+    g.save(); poly(S.front); g.clip(); g.globalAlpha *= c.shadeAlpha; g.fillStyle = c.shade; g.fillRect(-S.base.rx - 10, S.top.cy - 10, S.base.rx * 2 + 20, -S.top.cy + 20); g.restore();
+    g.beginPath(); g.ellipse(S.top.cx, S.top.cy, S.top.rx, S.top.ry, 0, Math.PI, 0); g.stroke();   // the near edge of the top face
+    poly(S.outline); g.stroke();
+    g.save(); g.strokeStyle = c.sheen; g.globalAlpha *= c.sheenAlpha; g.lineWidth = lw * 1.2; g.beginPath(); g.ellipse(S.top.cx, S.top.cy, S.top.rx * 0.72, S.top.ry * 0.62, 0, Math.PI * 1.1, Math.PI * 1.75); g.stroke(); g.restore();
+    g.save(); g.globalAlpha *= 0.25; g.fillStyle = c.shade; g.beginPath(); g.ellipse(S.top.cx, S.top.cy, 9, 4, 0, 0, TAU); g.fill(); g.restore();
+    for (const [tx, ty] of S.tassels) {   // as the side view: a cord from the corner, a little flared tassel
+      const sx = Math.sign(tx), bx = tx + sx * 10, by = S.base.cy + S.base.ry * 0.2 + 18;
+      g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + sx * 12, ty + 6, bx, by); g.stroke();
+      epPoly(g, [[bx - 4, by], [bx + 4, by], [bx + 5.5, by + 16], [bx - 5.5, by + 16]], c.tassel);
+    }
+    g.restore();
+    return { top: { x: S.top.cx, y: S.top.cy }, base: { x: 0, y: 0 }, w: S.base.rx * 2 };
+  }
+
+  // ------------------------------------------------------------------ EPISODE: §12-14 PRESENT SAM'S CHORES, FUTURE SAM'S CLOUD
+  // (Look B's spec) Sizes are 1080p px at s = 1 beside POPP Sam at SAM_SCALE (~610 px tall). Chores are side-on,
+  // oversized so they wedge him; origin = the ground point; each returns {top, left, right} (contact edges).
+  // Look's reserved lavender (Future Sam / next month only): his cloud, his things, the NEXT MONTH tab.
+  const LAV = { lavender: '#B7A6E3', pale: '#E4DCF6', deep: '#8F7CC2' };
+  const HEAP_C = ['white', 'olive', 'violet', 'bottle', 'cream', 'tomato', 'blush'];
+  // laundryHeap: a woven basket (300 wide, 170 tall) and a heap of clothes to ~380, a sleeve and a sock over the rim
+  function laundryHeapDraw(g, o, lw) {
+    const hw = 150, h = 170, top = o.h || 380, r = rng(311 + (o.seed || 0)), c = col(o.colour, 'cream');
+    // the heap as a mound: rows of soft folds, wide at the rim, narrowing to a peak (drawn back row first)
+    const rows = [[4, 0, 1], [4, 1, 0.9], [3, 2, 0.75], [2, 3, 0.55], [1, 4, 0.4]], blobs = [], H2 = top - h - 20; let ci = 0;
+    for (const [m, ri, wf] of rows) for (let j = 0; j < m; j++) { const x = (m === 1 ? 0 : (j / (m - 1) - 0.5) * 2 * (hw - 50) * wf) + (r() - 0.5) * 20, y = -h + 6 - ri * H2 / 4.6 - r() * 10; blobs.push([x, y, (70 - ri * 6) * (0.85 + r() * 0.3), 30 + r() * 8, (r() - 0.5) * 0.5, HEAP_C[ci++ % HEAP_C.length]]); }
+    epShape(g, `M ${hw - 70} ${-h - 4} Q ${hw + 20} ${-h + 4} ${hw + 26} ${-h + 120} L ${hw + 2} ${-h + 126} Q ${hw - 6} ${-h + 40} ${hw - 96} ${-h + 18} Z`, col('bottle'));   // a trouser leg over the side
+    for (const [x, y, rx, ry, a, k] of blobs) { g.fillStyle = col(k); g.beginPath(); g.ellipse(x, y, rx, ry, a, Math.PI * 0.95, Math.PI * 2.05); g.closePath(); g.fill(); g.stroke(); g.save(); g.globalAlpha *= 0.4; g.lineWidth = lw * 0.7; g.beginPath(); g.moveTo(x - rx * 0.55, y - ry * 0.45); g.quadraticCurveTo(x - rx * 0.1, y - ry * 0.05, x + rx * 0.4, y - ry * 0.55); g.stroke(); g.restore(); }
+    epShape(g, `M ${-hw + 30} ${-h - 8} Q ${-hw - 30} ${-h + 20} ${-hw - 22} ${-h + 96} L ${-hw + 2} ${-h + 100} Q ${-hw - 6} ${-h + 40} ${-hw + 54} ${-h - 2} Z`, col('violet'));   // a sleeve
+    epPoly(g, [[-hw, -h], [hw, -h], [hw - 18, 0], [-hw + 18, 0]], c);
+    g.save(); g.beginPath(); g.moveTo(-hw, -h); g.lineTo(hw, -h); g.lineTo(hw - 18, 0); g.lineTo(-hw + 18, 0); g.closePath(); g.clip();
+    g.globalAlpha *= 0.42; g.lineWidth = lw * 0.8; for (let y = -h + 26; y < 0; y += 26) seg(g, -hw, y, hw, y); for (let x = -hw + 24; x < hw; x += 26) seg(g, x, -h, x * 0.9, 0); g.restore();
+    rr(g, -hw - 6, -h - 10, 2 * hw + 12, 18, 9); g.fillStyle = c; g.fill(); g.stroke();
+    for (const sx of [-1, 1]) { g.save(); g.lineWidth = lw * 1.8; g.beginPath(); g.ellipse(sx * (hw - 44), -h + 34, 20, 10, 0, 0, TAU); g.stroke(); g.restore(); }
+    epShape(g, `M ${hw - 56} ${-h - 8} Q ${hw - 48} ${-h + 40} ${hw - 30} ${-h + 62} Q ${hw - 8} ${-h + 70} ${hw - 6} ${-h + 54} Q ${hw - 20} ${-h + 40} ${hw - 30} ${-h - 6} Z`, col('white'));   // a sock
+    const pk = blobs[blobs.length - 1]; return { base: { x: 0, y: 0 }, top: { x: pk[0], y: pk[1] - pk[3] }, left: { x: -hw - 24, y: -h + 60 }, right: { x: hw + 26, y: -h + 60 }, rim: { x: 0, y: -h - 10 } };
+  }
+  // groceryBags: two paper bags (the back one taller), a leek, a round loaf and a bunch of celery poking out
+  function groceryBagsDraw(g, o, lw) {
+    const c = col(o.colour, 'cream'), bag = (x, w, h) => {
+      const zz = [[x - w / 2, 0], [x + w / 2, 0], [x + w / 2, -h]]; for (let i = 1; i < 12; i++) zz.push([x + w / 2 - i * w / 12, -h - (i % 2 ? 7 : 0)]); zz.push([x - w / 2, -h]);
+      epPoly(g, zz, c);
+      g.save(); g.globalAlpha *= 0.4; g.lineWidth = lw * 0.8; seg(g, x - w / 2 + 16, -h + 20, x - w / 2 + 16, -8); seg(g, x + w / 2 - 16, -h + 20, x + w / 2 - 16, -8); g.restore();
+      g.save(); g.beginPath(); g.rect(x - w / 2, -h, w, 20); g.fillStyle = C.black; g.globalAlpha *= 0.1; g.fill(); g.restore(); seg(g, x - w / 2, -h + 20, x + w / 2, -h + 20);
+    };
+    // back bag: the leek and the celery
+    epPoly(g, [[24, -214], [42, -214], [60, -330], [46, -336]], col('white'));
+    g.save(); g.translate(53, -333); for (const a of [-0.55, -0.05, 0.4]) { g.save(); g.rotate(a); epShape(g, 'M -6 0 Q -9 -50 0 -78 Q 9 -50 6 0 Z', col('olive')); g.restore(); } g.restore();
+    for (const [x, a] of [[78, 0.12], [92, 0.3], [66, -0.05]]) { g.save(); g.translate(x, -214); g.rotate(a); epPoly(g, [[-5, 0], [5, 0], [4, -70], [-4, -70]], col('olive')); g.translate(0, -70); for (const b of [-0.6, 0, 0.6]) { g.save(); g.rotate(b); epShape(g, 'M -7 0 Q -10 -16 0 -26 Q 10 -16 7 0 Z', col('bottle')); g.restore(); } g.restore(); }
+    bag(52, 140, 224);
+    // front bag: the loaf
+    g.fillStyle = col('butter'); g.beginPath(); g.ellipse(-56, -184, 52, 36, -0.12, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.lineWidth = lw * 0.9; for (const dx of [-26, -8, 10]) { g.beginPath(); g.moveTo(-56 + dx - 6, -206); g.quadraticCurveTo(-56 + dx, -196, -56 + dx + 8, -192); g.stroke(); } g.restore();
+    bag(-48, 144, 190);
+    return { base: { x: 0, y: 0 }, top: { x: 53, y: -336 }, left: { x: -120, y: -120 }, right: { x: 122, y: -150 } };
+  }
+  // emailStack: n envelopes lying flat (1-30; 14 px each, the top one shows its face), lean (deg) tips the stack over
+  function emailStackDraw(g, o, lw) {
+    const n = Math.max(1, Math.min(30, Math.round(o.n == null ? 12 : o.n))), lean = (o.lean || 0) * Math.PI / 180, r = rng(701 + (o.seed || 0)), th = 14, ew = 180;
+    let px = 0, py = 0, a = 0, last = null;
+    for (let i = 0; i < n; i++) {
+      const dx = (r() - 0.5) * 22, da = (r() - 0.5) * 0.05, fc = col(['white', 'cream', 'blush', 'white'][i % 4]), stamp = r() < 0.35;
+      a = lean * (0.25 + 0.75 * (i + 1) / n);
+      g.save(); g.translate(px + dx * Math.cos(a), py); g.rotate(a + da);
+      if (i < n - 1) { rr(g, -ew / 2, -th, ew, th - 1, 3); g.fillStyle = fc; g.fill(); g.stroke(); g.save(); g.globalAlpha *= 0.35; g.lineWidth = lw * 0.7; seg(g, -ew / 2 + 10, -th / 2, -ew / 2 + 40, -th / 2); g.restore(); if (stamp) { g.fillStyle = col('tomato'); g.fillRect(ew / 2 - 16, -th + 3, 9, th - 7); } }
+      else {   // the top one: its face, foreshortened, flap V, a stamp
+        epPoly(g, [[-ew / 2, 0], [ew / 2, 0], [ew / 2 - 10, -40], [-ew / 2 + 10, -40]], fc);
+        g.beginPath(); g.moveTo(-ew / 2 + 10, -40); g.lineTo(0, -14); g.lineTo(ew / 2 - 10, -40); g.stroke();
+        g.fillStyle = col('tomato'); g.fillRect(ew / 2 - 38, -34, 18, 12); g.strokeRect(ew / 2 - 38, -34, 18, 12);
+      }
+      g.restore();
+      last = { x: px, y: py, a };
+      px += Math.sin(a) * th; py -= Math.cos(a) * th;
+    }
+    const tx = last.x + Math.sin(last.a) * 40, ty = last.y - Math.cos(last.a) * 40;
+    return { base: { x: 0, y: 0 }, top: { x: tx, y: ty }, left: { x: Math.min(0, px) - ew / 2, y: py / 2 }, right: { x: Math.max(0, px) + ew / 2, y: py / 2 }, h: -py + 40 };
+  }
+  // emptyPlate: a plate seen a little from above with a fork across it (170 wide); view 'edge' = the thin edge-on ellipse
+  function emptyPlateDraw(g, o, lw) {
+    const rx = 85, c = col(o.colour, 'white');
+    if (o.view === 'edge') { g.fillStyle = c; g.beginPath(); g.ellipse(0, -6, rx, 6, 0, 0, TAU); g.fill(); g.stroke(); g.save(); g.globalAlpha *= 0.3; g.lineWidth = lw * 0.8; seg(g, -rx + 12, -3, rx - 12, -3); g.restore(); return { base: { x: 0, y: 0 }, top: { x: 0, y: -12 }, left: { x: -rx, y: -6 }, right: { x: rx, y: -6 } }; }
+    const ry = 30; g.fillStyle = c; g.beginPath(); g.ellipse(0, -ry - 4, rx, ry, 0, 0, Math.PI); g.lineTo(-rx, -ry - 4); g.fill();
+    g.beginPath(); g.ellipse(0, -ry, rx * 0.86, 4, 0, 0, Math.PI); g.stroke();
+    g.beginPath(); g.ellipse(0, -ry - 4, rx, ry, 0, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.lineWidth = lw * 0.7; g.globalAlpha *= 0.55; g.beginPath(); g.ellipse(0, -ry - 4, rx * 0.62, ry * 0.6, 0, 0, TAU); g.stroke(); g.restore();
+    g.save(); g.translate(8, -ry - 6); g.rotate(-0.22); g.fillStyle = col('white'); rr(g, -70, -3, 96, 6, 3); g.fill(); g.stroke(); for (const dy of [-6, -2, 2, 6]) { g.beginPath(); g.moveTo(26, dy * 0.6); g.lineTo(56, dy); g.stroke(); } g.restore();
+    for (const [x, y] of [[-30, -26], [22, -42], [36, -24]]) { g.fillStyle = col('butter'); g.beginPath(); g.arc(x, y, 2.2, 0, TAU); g.fill(); }   // crumbs
+    return { base: { x: 0, y: 0 }, top: { x: 0, y: -2 * ry - 4 }, left: { x: -rx, y: -ry - 4 }, right: { x: rx, y: -ry - 4 } };
+  }
+  // the lavender cloud (the bible's construction), origin = the middle of its top line; 1000 x 300 at s = 1, spotless.
+  // t: bobs 4 px over 24 drawings (on 2s). sink 0-1 (§15): it sinks and thins into separate puffs over 4 stepped
+  // drawings (sink .25 .5 .75 1), lavender only. -> {seat {x, y, floor}, calendar {x, y, w, h} (the stand's top: draw
+  // BDR.calendar there), saucer, top, left, right, bob}. stand: false / saucer: false leave those out.
+  const CLOUD_SINK = [[0, 1, 0, 1], [36, 0.86, 0.07, 1], [92, 0.68, 0.17, 1], [160, 0.48, 0.3, 0.85], [250, 0.28, 0.46, 0.6]];
+  function lavenderCloudDraw(g, o, lw) {
+    const w = o.w || 1000, h = o.h || 300, d = Math.floor((o.t || 0) * 12 + 1e-6) % 24, bob = 2 * (1 - Math.cos(TAU * d / 24));
+    const st = Math.max(0, Math.min(4, Math.ceil((+o.sink || 0) * 4 - 1e-6))), [drop, shr, spread, al] = CLOUD_SINK[st];
+    const y = bob + drop, n = 7, circ = [];
+    for (let i = 0; i < n; i++) { const tt = i / (n - 1), r = h * (0.36 + 0.14 * Math.sin(tt * Math.PI)); circ.push([-w / 2 + r * 0.8 + tt * (w - r * 1.6), h * 0.5 - r * 0.7 + (i % 2) * h * 0.06, r]); }
+    circ.push([-w * 0.22, h * 0.62, h * 0.38], [w * 0.2, h * 0.64, h * 0.38], [0, h * 0.7, h * 0.4]);
+    const C2 = circ.map(([cx, cy, r]) => [cx * (1 + spread), y + cy + (cy - h * 0.5) * spread * 0.5, r * shr]);
+    const path = () => { g.beginPath(); C2.forEach(c => { g.moveTo(c[0] + c[2], c[1]); g.arc(c[0], c[1], c[2], 0, TAU); }); };
+    g.save(); g.globalAlpha *= al; path(); g.strokeStyle = col(o.line, LAV.deep); g.lineWidth = lw * 2.4; g.stroke(); path(); g.fillStyle = col(o.fill, LAV.pale); g.fill(); g.restore();
+    const topAt = x => { let t2 = Infinity; for (const c of C2) if (Math.abs(x - c[0]) < c[2]) t2 = Math.min(t2, c[1] - Math.sqrt(c[2] * c[2] - (x - c[0]) ** 2)); return t2 === Infinity ? y + h * 0.5 : t2; };
+    const sx = -150, kx = 300, sy = topAt(sx), ky = topAt(kx), ux = 40, uy = topAt(ux), out = {};
+    if (st <= 1 && o.stand !== false) {   // the calendar's little stand: two splayed legs and a ledge, lavender deep
+      g.save(); g.globalAlpha *= al; g.strokeStyle = col(o.line, LAV.deep); g.lineWidth = lw * 1.6;
+      seg(g, kx - 110, ky + 4, kx - 60, ky - 40); seg(g, kx + 110, ky + 4, kx + 60, ky - 40);
+      g.fillStyle = col(o.line, LAV.deep); rr(g, kx - 160, ky - 52, 320, 14, 5); g.fill(); g.restore();
+    }
+    if (st <= 1 && o.saucer !== false) { g.fillStyle = col('white'); g.beginPath(); g.ellipse(ux, uy - 4, 34, 8, 0, 0, TAU); g.fill(); g.stroke(); g.save(); g.strokeStyle = col(LAV.lavender); g.lineWidth = lw * 1.4; g.beginPath(); g.ellipse(ux, uy - 5, 24, 5, 0, 0, TAU); g.stroke(); g.restore(); }
+    Object.assign(out, { seat: { x: sx, y: sy, floorDy: h * 1.25 }, calendar: { x: kx - 150, y: ky - 52 - 260, w: 300, h: 260 }, saucer: { x: ux, y: uy - 8 }, top: { x: 0, y: topAt(0) }, left: { x: C2[0][0] - C2[0][2], y: C2[0][1] }, right: { x: C2[6][0] + C2[6][2], y: C2[6][1] }, bob: { x: 0, y: bob } });
+    return out;
+  }
+  // the stack in Future Sam's lap, one item at a time (each ~200 wide, origin = its bottom centre, cards seen from
+  // ~37° above so their faces read). POPW.stackItem(g, kind, x, y, s, {rot, when, signed}) -> {w, h, top} (top = where
+  // the next item's origin goes). POPW.lapStack(g, x, y, s, {items: [kinds], n, seed}) piles them with a little
+  // seeded scatter -> {top, items: [{kind, x, y, rot}]}.
+  const STACK_SQ = 0.6;
+  function stackCard(g, lw, kind, oo) {   // a card face, 200 wide, foreshortened, with its edge
+    const [cw, ch] = CARD_SIZE[kind], k = 200 / cw, hh = ch * k * STACK_SQ;
+    g.save(); g.translate(0, -3 - hh / 2); g.scale(k, k * STACK_SQ); g.strokeStyle = C.black; g.lineWidth = lw / k;
+    const ex = inviteFace(g, kind, Object.assign({ words: false }, oo), lw / k); g.restore();
+    g.save(); g.fillStyle = C.black; g.globalAlpha *= 0.25; g.fillRect(-100, -3, 200, 3); g.restore();
+    return { w: 200, h: hh + 3, top: { x: 0, y: -3 - hh * 0.55 }, ex };
+  }
+  function stackItemDraw(g, kind, o, lw) {
+    g.strokeStyle = C.black; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (kind === 'moving') return stackCard(g, lw, 'moving', { signed: o.signed == null ? 1 : o.signed, when: o.when || 'nextMonth' });
+    if (kind === 'invite_birthday') return stackCard(g, lw, 'birthday', {});
+    if (kind === 'invite_dinner') return stackCard(g, lw, 'friday', {});
+    if (kind === 'invite_wedding') return stackCard(g, lw, 'wedding', {});
+    if (kind === 'favour' || kind === 'voucher') return stackCard(g, lw, kind, {});
+    if (kind === 'books') {   // three hardbacks, blank spines toward us
+      let y = 0; [[196, 'bottle'], [184, 'violet'], [200, 'sky']].forEach(([bw, c], i) => { const dx = [0, 6, -4][i]; rr(g, dx - bw / 2, y - 28, bw, 28, 4); g.fillStyle = col(c); g.fill(); g.stroke(); g.save(); g.strokeStyle = col('cream'); g.lineWidth = lw * 1.2; g.globalAlpha *= 0.7; seg(g, dx - bw / 2 + 18, y - 22, dx - bw / 2 + 18, y - 6); seg(g, dx + bw / 2 - 18, y - 22, dx + bw / 2 - 18, y - 6); g.restore(); y -= 28; });
+      return { w: 200, h: 84, top: { x: 0, y: -84 } };
+    }
+    if (kind === 'project') {   // a flat-pack box with an assembly pictogram, a hammer on top
+      epPoly(g, [[-100, 0], [100, 0], [100, -46], [-100, -46]], col('butter'));
+      epPoly(g, [[-100, -46], [100, -46], [86, -68], [-86, -68]], col('butter')); g.save(); g.globalAlpha *= 0.15; epPoly(g, [[-100, -46], [100, -46], [86, -68], [-86, -68]], C.black, false); g.restore();
+      g.save(); g.lineWidth = lw * 0.9; g.strokeRect(-70, -38, 40, 30); seg(g, -70, -23, -30, -23); g.setLineDash([4, 4]); g.beginPath(); g.moveTo(-20, -23); g.lineTo(14, -23); g.stroke(); g.setLineDash([]); g.beginPath(); g.moveTo(8, -28); g.lineTo(16, -23); g.lineTo(8, -18); g.stroke(); g.restore();
+      g.save(); g.lineWidth = lw * 1.4; g.beginPath(); g.moveTo(30, -12); g.lineTo(52, -34); g.lineTo(58, -30); g.stroke(); g.restore();   // an allen key
+      g.save(); g.translate(0, -62); g.rotate(-0.08); rr(g, -60, -6, 110, 12, 5); g.fillStyle = col('cream'); g.fill(); g.stroke(); rr(g, 46, -16, 22, 32, 4); g.fillStyle = col('black'); g.fill(); g.stroke(); g.restore();
+      return { w: 200, h: 80, top: { x: 0, y: -72 } };
+    }
+    if (kind === 'shoebox') {   // the closed box, its lid a few degrees ajar: a sliver of the yellow inside
+      const k = 200 / 192, a = drawShoeBox(g, { lid: 0.05, shoes: true }, lw);
+      void k; return { w: 200, h: 120, top: { x: 0, y: -110 }, box: a };
+    }
+    return stackCard(g, lw, 'birthday', {});
+  }
+
+  function stackItem(g, kind, x, y, s, o) { o = o || {}; return prop(g, x, y, s, o, (g, o2, lw) => stackItemDraw(g, kind, o2, lw)); }
+  function lapStack(g, x, y, s, o) {
+    o = o || {}; s = s || 1; const items = o.items || ['moving', 'invite_birthday', 'favour', 'books', 'invite_dinner', 'project', 'voucher', 'invite_wedding', 'shoebox'];
+    const n = Math.min(items.length, o.n == null ? items.length : Math.max(0, Math.floor(o.n))), r = rng(919 + (o.seed || 0)), out = [];
+    let cx = x, cy = y;
+    for (let i = 0; i < n; i++) { const rot = (r() - 0.5) * 0.12 + (o.rot || 0), dx = (r() - 0.5) * 22 * s, it = stackItem(g, items[i], cx + dx, cy, s, { rot }); out.push({ kind: items[i], x: cx + dx, y: cy, rot }); cx = it.top.x; cy = it.top.y; }
+    return { top: { x: cx, y: cy }, items: out };
+  }
   // rubber stamp, Look's construction (sheet 07, as BDR.stamp): terracotta double rule, Lato Black caps +8%, seeded
   // wear cut out of the ink; with t (s since it lands) it slams in over 3 drawings (135% faint, 92%, 100%) and holds.
   // size = cap px: 56 is the on-screen read size at 1080p. rot (rad) or angle (deg, keep within -10..+6).
@@ -920,7 +1324,7 @@
     vitrine: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => vitrineDraw(g, o, lw)),
     plinth: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => plinthDraw(g, o, lw)),
     pedestal: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => pedestalDraw(g, o, lw)),
-    velvetCushion: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => velvetCushionDraw(g, o, lw)),
+    velvetCushion: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => o.view === 'threeQuarter' ? velvetCushion34(g, o, lw) : velvetCushionDraw(g, o, lw)),
     velvetRope: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => velvetRopeDraw(g, o, lw)),
     plaque: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => plaqueDraw(g, o, lw)),
     wineBottle: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => wineBottleDraw(g, o, lw)),
@@ -934,6 +1338,19 @@
     inviteCard: (g, x, y, s, o) => { const p = o && o.pose; return prop(g, x, y, s, p ? Object.assign({}, o, { rot: (o.rot || 0) + p.rot, sx: p.sx, sy: p.sy, skew: p.skew }) : o, (g, o, lw) => inviteCardDraw(g, o, lw)); },
     birthdayPop: popProp(birthdayPopDraw),
     dinnerPop: popProp(dinnerPopDraw),
+    bottleTurn: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => bottleTurnDraw(g, o, lw)),
+    cork: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => corkDraw(g, o, lw)),
+    candleTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => candleTopDraw(g, o, lw)),
+    flowerTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => flowerTopDraw(g, o, lw)),
+    cushionTop: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => cushionTopDraw(g, o, lw)),
+    dinnerTop: (g, x, y, s, o) => seatScale(prop(g, x, y, s, o, (g, o, lw) => dinnerTopDraw(g, o, lw)), s, o),
+    corkToTable: (g, x, y, s, o) => seatScale(prop(g, x, y, s, o, (g, o, lw) => corkToTableDraw(g, o, lw)), s, o),
+    laundryHeap: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => laundryHeapDraw(g, o, lw)),
+    groceryBags: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => groceryBagsDraw(g, o, lw)),
+    emailStack: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => emailStackDraw(g, o, lw)),
+    emptyPlate: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => emptyPlateDraw(g, o, lw)),
+    movingCard: (g, x, y, s, o) => { const p = o && o.pose; return prop(g, x, y, s, Object.assign({}, p ? Object.assign({}, o, { rot: (o.rot || 0) + p.rot, sx: p.sx, sy: p.sy, skew: p.skew }) : o, { kind: 'moving' }), (g, o, lw) => inviteCardDraw(g, o, lw)); },
+    cloud: (g, x, y, s, o) => { const a = prop(g, x, y, s, o, (g, o, lw) => lavenderCloudDraw(g, o, lw)); a.seat.floor = a.seat.y + a.seat.floorDy * (s || 1); delete a.seat.floorDy; return a; },
     tuesdayPage: (g, x, y, s, o) => popProp(tuesdayPageDraw)(g, x, y, s, o && o.lw == null ? Object.assign({}, o, { lw: 2.5 * Math.max(1, 0.6 * (s || 1)) }) : o),
   };
   Object.assign(PROPS, EP_PROPS);
@@ -1396,7 +1813,7 @@
   // places: registered with the others (POPW.museum(g, opts) etc.); portrait:true re-stages museum and wardrobe for 9:16
   Object.assign(DEFAULTS, {
     museum: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumWing: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumHall: { bg: 'bottle', ink: 'white', accent: 'tomato' },
-    wardrobe: { bg: 'sky', ink: 'white', accent: 'cream' }, bedroomToday: { bg: 'sky', ink: 'white', accent: 'cream' },
+    wardrobe: { bg: 'sky', ink: 'white', accent: 'cream' }, home: { bg: 'sky', ink: 'white', accent: 'cream' }, bedroomToday: { bg: 'sky', ink: 'white', accent: 'cream' },
   });
   // makePlace maps an anchor point to page px but not the points nested inside it (a case's item and plaque, the
   // box's grips); the Ep01 places map those too, so every anchor they return is in page px.
@@ -1416,11 +1833,26 @@
       return res;
     };
   }
+  // §12 home: slate, line art only in the lower-left third (Look B: the chores fill the rest). Floor y 930, skirting
+  // y 912, a doorway x 80-300, a coat hook; the lines fade out by x ~760. -> anchors door, hook, floor.
+  const homeBack = function (g, o, F, P) {
+    const fl = 930, sk = 912, d0 = 80, d1 = 300, top = 236, fade = (x0, x1, y) => { const n = 6; for (let i = 0; i < n; i++) { g.save(); g.globalAlpha *= 1 - i / n; P.line(x0 + (x1 - x0) * i / n, y, x0 + (x1 - x0) * (i + 1) / n, y); g.restore(); } };
+    P.line(0, fl, 640, fl); fade(640, 780, fl);
+    P.line(0, sk, d0 - 16, sk); P.line(d1 + 16, sk, 600, sk); fade(600, 740, sk);
+    P.line(d0 - 16, fl, d0 - 16, top - 16); P.line(d0 - 16, top - 16, d1 + 16, top - 16); P.line(d1 + 16, top - 16, d1 + 16, fl);   // architrave
+    P.line(d0, fl, d0, top); P.line(d0, top, d1, top); P.line(d1, top, d1, fl);   // the opening
+    g.save(); g.globalAlpha *= 0.5; P.line(d0 + 10, fl - 6, d1 - 10, fl - 6); g.restore();   // threshold
+    const hx = 400, hy = 520; P.rect(hx - 40, hy - 8, 80, 16);   // the coat hook: a little rail, two hooks, a scarf
+    for (const dx of [-20, 20]) { g.beginPath(); g.moveTo(hx + dx, hy + 8); g.quadraticCurveTo(hx + dx, hy + 30, hx + dx + 12, hy + 26); g.stroke(); }
+    P.poly([[hx - 26, hy + 24], [hx - 14, hy + 24], [hx - 8, hy + 170], [hx - 22, hy + 176], [hx - 30, hy + 120]], true);
+    return { floorY: fl, anchors: { door: { x: (d0 + d1) / 2, y: fl }, doorTop: { x: (d0 + d1) / 2, y: top }, hook: { x: hx + 20, y: hy + 26 }, floor: { x: 960, y: fl } } };
+  };
   const wardrobePlace = epPlace('wardrobe', { back: wardrobeBack, front: wardrobeFront, portrait: true });
   Object.assign(places, {
     museum: epPlace('museum', { back: museumBack, front: museumFront, portrait: true }),
     museumWing: epPlace('museumWing', { back: wingBack, front: wingFront }),
     museumHall: epPlace('museumHall', { back: hallBack }),
+    home: epPlace('home', { back: homeBack }),
     wardrobe: wardrobePlace,
     // the 06:47 match cut: the wardrobe set framed close on SHOE_SPOT (same zoom as the museum hold), box open
     bedroomToday: function (g, opts) {

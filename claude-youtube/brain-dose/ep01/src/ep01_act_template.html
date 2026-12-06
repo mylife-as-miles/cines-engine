@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep01 Act Template</title>
+<!--
+  Brain Dose Ep01 act page TEMPLATE (Look). Copy to src/ep01_act<N>.html, set ACT_N, replace the demo.
+  Contract: canvas #c 1920x1080; window.draw('act<N>', t) with t on the EPISODE clock (t = 0 = the episode's first
+  frame = 0.000 s of vo.wav); window.CUES (EP.cueSheet export); window.READY. Deterministic: no Math.random, no clock.
+  Span: the page draws its act's frames [f0, f1) from design/acts.json (EP.act(N)); the episode is a frame-exact concat.
+  Clock: drawings on 2s (floor(t*12)); on 1s only inside a declared 1s window (cueSheet.window1s / onesOf).
+  Timing: every beat hangs on a word: EP.say(section, 'phrase').t0. Real narration replaces the provisional words
+          (node src/sync.js) and the beats follow. Never hard-code seconds for a narrated beat.
+  Kits: POPW (World), POPP (Characters) and BDR (Look) are read-only from here; ask the owner. A missing piece is
+        EP.standin(g, name, x, y, w, h) until it lands: render_ep.js refuses a delivery part that drew one.
+  Render: node src/render_ep.js render act<N>                     -> out/parts/ep01_act<N>.mkv
+          node src/render_ep.js render act<N> --from F --to F     -> a preview span
+          node src/render_ep.js stills act<N> F F ...             -> exact-frame PNGs for review
+          node src/sync.js cues act<N>                            -> design/cues_act<N>.json for Sound
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="vo_timing.js"></script>
+<script src="ep01_common.js"></script>
+<script>
+'use strict';
+const ACT_N = 4;   // <- set this (the copy's act number)
+const A = EP.act(ACT_N), { fl12, fl24, q12, q24, c12, clamp, say } = EP;
+POPW.setPalette('editorial');
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word
+const T = { start: A.t0, end: A.t1 };
+const S1 = A.sections[0];                                  // the act's first section
+T.firstWord = say(S1, EP.sec(S1).words[0].w).t0;          // demo: replace with real beats, e.g. say(12, 'Meet Future Sam').t0
+T.move = q12(T.firstWord + 1.0);
+
+// ------------------------------------------------------------------ shots (cuts), in order; the first starts at the act's t0
+const SHOTS = [
+  { id: 'D1', t0: A.t0, what: 'demo: the wardrobe master, a slow push in on 2s' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+const CAM_D1 = [{ t: T.move, px: 960, py: 540, z: 1 }, { t: T.move + 2, px: 1300, py: 600, z: 1.4, ease: 'smooth' }];
+
+// a performance: holds and plays on Characters' poses (EP.perform plays the 1s runs with the parity slip)
+const SAM = EP.perform([EP.HOLD(A.t0, 'stand_v2', 0)], { facing: -1, shoes: 'battered' });
+
+// ------------------------------------------------------------------ drawing
+function shotD1(t, g) {
+  const cam = EP.camAt(t, CAM_D1);
+  const P = POPW.wardrobe(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: 2.75 * cam.scale, box: 'open', t: fl12(t) });
+  POPP.figure(g, 'sam', Object.assign(SAM(t), { x: cam.x + EP.WA.mark.x * cam.scale, y: cam.y + EP.WA.mark.y * cam.scale, scale: EP.S * cam.scale }));
+  P.front();
+  // EP.standin(g, 'demo piece', 200, 200, 300, 200);   // a kit piece that has not landed yet
+}
+function drawAct(t, g) {
+  const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;   // outside this act: black
+  const s = shotAt(t).id;
+  if (s === 'D1') shotD1(t, g);
+}
+
+// ------------------------------------------------------------------ cues for Sound (design/cues_act<N>.json)
+function buildCues() {
+  const C = EP.cueSheet({ act: ACT_N });
+  for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
+  C.cue('cam.push', T.move, 'camera', 'demo: slow push in toward Sam (on 2s)');
+  return C.export();
+}
+
+window.T = T; window.SHOTS = SHOTS;
+EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues });
+</script>
+</body>
+</html>

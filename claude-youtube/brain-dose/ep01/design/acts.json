@@ -1,0 +1,117 @@
+{
+  "episode": "ep01",
+  "fps": 24,
+  "frames": 10642,
+  "duration": 443.417,
+  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 48.747 s)",
+  "provisional_sections": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "rule": "frames [f0, f1) on the episode clock (t = 0 = first frame = 0.000 s of vo.wav). Act 1 ends on the lid snap cut (EP01.html T.black, frame 1144) and cuts straight into §3. A boundary between sections a and b sits mid-way through the silence between them on an even frame; the last act ends after §18 plus its silent lacing (gap) plus the 12 s of §19. Rules live in src/ep01_common.js (EP.ACTS); regenerate with node src/sync.js acts.",
+  "acts": [
+    {
+      "act": 1,
+      "sections": [
+        1,
+        2
+      ],
+      "owner": "Look",
+      "page": "src/EP01.html",
+      "mode": "pilot",
+      "f0": 0,
+      "f1": 1144,
+      "t0": 0,
+      "t1": 47.667,
+      "frames": 1144,
+      "part": "out/parts/ep01_act1.mkv"
+    },
+    {
+      "act": 2,
+      "sections": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "owner": "Look",
+      "page": "src/ep01_act2.html",
+      "mode": "act2",
+      "f0": 1144,
+      "f1": 4380,
+      "t0": 47.667,
+      "t1": 182.5,
+      "frames": 3236,
+      "part": "out/parts/ep01_act2.mkv"
+    },
+    {
+      "act": 3,
+      "sections": [
+        9,
+        10,
+        11
+      ],
+      "owner": "Look",
+      "page": "src/ep01_act3.html",
+      "mode": "act3",
+      "f0": 4380,
+      "f1": 6570,
+      "t0": 182.5,
+      "t1": 273.75,
+      "frames": 2190,
+      "part": "out/parts/ep01_act3.mkv"
+    },
+    {
+      "act": 4,
+      "sections": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "owner": "Look B",
+      "page": "src/ep01_act4.html",
+      "mode": "act4",
+      "f0": 6570,
+      "f1": 8894,
+      "t0": 273.75,
+      "t1": 370.583,
+      "frames": 2324,
+      "part": "out/parts/ep01_act4.mkv"
+    },
+    {
+      "act": 5,
+      "sections": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "owner": "Look B",
+      "page": "src/ep01_act5.html",
+      "mode": "act5",
+      "f0": 8894,
+      "f1": 10642,
+      "t0": 370.583,
+      "t1": 443.417,
+      "frames": 1748,
+      "part": "out/parts/ep01_act5.mkv"
+    }
+  ]
+}

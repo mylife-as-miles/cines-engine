@@ -1,0 +1,331 @@
+{
+ "file": "audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 48.747,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "head_s": 1.0,
+ "tail_s": 1.6,
+ "land": {
+  "W1": 18.0
+ },
+ "beat_s": {
+  "Q1": 0.85,
+  "Q2": 0.85,
+  "Q3": 0.95,
+  "M3": 0.65
+ },
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine",
+ "summary": {
+  "P1": [
+   1.0,
+   17.359
+  ],
+  "P2": [
+   18.759,
+   46.717
+  ],
+  "duration": 48.747,
+  "beats": {
+   "Q1": [
+    34.059,
+    34.899
+   ],
+   "Q2": [
+    37.008,
+    37.858
+   ],
+   "Q3": [
+    41.538,
+    42.488
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "M1",
+   "para": "P1",
+   "text": "This is a very unusual museum.",
+   "style": "calm, observational",
+   "t0": 1.0,
+   "t1": 4.03,
+   "speech_t0": 1.0,
+   "speech_t1": 3.89,
+   "take": "audio/vo/takes/M1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/M1_t1.wav",
+    "audio/vo/takes/M1_t2.wav"
+   ],
+   "why": "best score in check.json",
+   "gain_db": 0.22
+  },
+  {
+   "id": "M2",
+   "para": "P1",
+   "text": "Its collection includes a twelve-dollar bottle of wine, a notebook containing absolutely nothing, and a pair of yellow shoes.",
+   "style": "calm, observational, listing them evenly",
+   "t0": 4.53,
+   "t1": 12.529,
+   "speech_t0": 4.53,
+   "speech_t1": 12.33,
+   "take": "audio/vo/takes/M2_t2.wav",
+   "alternates": [
+    "audio/vo/takes/M2_t1.wav",
+    "audio/vo/takes/M2_t3.wav"
+   ],
+   "why": "re-voiced without \"unhurried\" (the first three took 10.9-11.9 s); the quickest (2.18 w/s), word-perfect, \"twelve-dollar\" clean",
+   "gain_db": -0.11,
+   "tightened": [
+    {
+     "at": 3.41,
+     "was_s": 0.89,
+     "now_s": 0.25
+    },
+    {
+     "at": 6.84,
+     "was_s": 0.89,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "para": "P1",
+   "text": "None of these things is rare. None is particularly expensive.",
+   "style": "dry, matter-of-fact",
+   "t0": 13.079,
+   "t1": 17.54,
+   "speech_t0": 13.119,
+   "speech_t1": 17.359,
+   "take": "audio/vo/takes/M3_t1.wav",
+   "alternates": [
+    "audio/vo/takes/M3_t2.wav",
+    "audio/vo/takes/M3_t3.wav"
+   ],
+   "why": "both sentences fall; strongest earshot match",
+   "gain_db": -0.51,
+   "tightened": [
+    {
+     "at": 1.85,
+     "was_s": 0.31,
+     "now_s": 0.25
+    }
+   ],
+   "beat": {
+    "was_s": 0.64,
+    "now_s": 0.65,
+    "changed_s": 0.01,
+    "question_t1": 14.639,
+    "answer_t0": 15.289
+   }
+  },
+  {
+   "id": "W1",
+   "para": "P2",
+   "text": "And this is Sam's wardrobe.",
+   "style": "calm, observational",
+   "t0": 18.739,
+   "t1": 20.859,
+   "speech_t0": 18.759,
+   "speech_t1": 20.709,
+   "take": "audio/vo/takes/W1_t1.wav",
+   "alternates": [
+    "audio/vo/takes/W1_t2.wav",
+    "audio/vo/takes/W1_t3.wav"
+   ],
+   "why": "falls at the end (t2 lifts +7.6 st)",
+   "gain_db": 0.87,
+   "tightened": [
+    {
+     "at": 0.51,
+     "was_s": 0.39,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "para": "P2",
+   "text": "Somewhere in your house, there's probably something you bought because you loved it, and now refuse to use.",
+   "style": "gentle, matter-of-fact",
+   "t0": 21.179,
+   "t1": 29.089,
+   "speech_t0": 21.209,
+   "speech_t1": 28.889,
+   "take": "audio/vo/takes/W2_t2.wav",
+   "alternates": [
+    "audio/vo/takes/W2_t1.wav",
+    "audio/vo/takes/W2_t3.wav"
+   ],
+   "why": "pitch at the voice median (t3 sits at 112 Hz); strongest earshot match",
+   "gain_db": -0.74
+  },
+  {
+   "id": "W3",
+   "para": "P2",
+   "text": "Sam is saving these shoes for a special occasion.",
+   "style": "dry, a small smile",
+   "t0": 29.429,
+   "t1": 32.838,
+   "speech_t0": 29.439,
+   "speech_t1": 32.649,
+   "take": "audio/vo/takes/W3_t2.wav",
+   "alternates": [
+    "audio/vo/takes/W3_t1.wav",
+    "audio/vo/takes/W3_t3.wav"
+   ],
+   "why": "the only fluent take: t1 breathes after \"for a\", t3 after \"Sam is\"; falls at the end (-0.6 st)",
+   "gain_db": 0.51
+  },
+  {
+   "id": "Q1",
+   "para": "P2",
+   "text": "A friend's birthday? Too casual.",
+   "style": "deadpan: a light question, a beat, then a flat answer",
+   "t0": 33.079,
+   "t1": 35.728,
+   "speech_t0": 33.099,
+   "speech_t1": 35.579,
+   "take": "audio/vo/takes/Q1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/Q1_t1.wav",
+    "audio/vo/takes/Q1_t2.wav"
+   ],
+   "why": "the question rises (+5.8 st) and the answer is flat; t2 runs them together (\"birthday, too casual\")",
+   "gain_db": 0.7,
+   "tightened": [
+    {
+     "at": 1.05,
+     "was_s": 0.81,
+     "now_s": 0.251
+    }
+   ],
+   "beat": {
+    "was_s": 0.4,
+    "now_s": 0.85,
+    "changed_s": 0.45,
+    "question_t1": 34.059,
+    "answer_t0": 34.899
+   }
+  },
+  {
+   "id": "Q2",
+   "para": "P2",
+   "text": "Dinner on Friday? Maybe somewhere nicer.",
+   "style": "deadpan: a light question, a beat, then a flat answer",
+   "t0": 36.228,
+   "t1": 39.568,
+   "speech_t0": 36.288,
+   "speech_t1": 39.408,
+   "take": "audio/vo/takes/Q2_t2.wav",
+   "alternates": [
+    "audio/vo/takes/Q2_t1.wav",
+    "audio/vo/takes/Q2_t3.wav"
+   ],
+   "why": "the only take whose answer falls (-1.4 st): t1 and t3 lift \"nicer\" into a second question (+6.9, +5.1 st)",
+   "gain_db": 0.11,
+   "tightened": [
+    {
+     "at": 0.88,
+     "was_s": 0.91,
+     "now_s": 0.25
+    }
+   ],
+   "beat": {
+    "was_s": 0.37,
+    "now_s": 0.85,
+    "changed_s": 0.48,
+    "question_t1": 37.008,
+    "answer_t0": 37.858
+   }
+  },
+  {
+   "id": "Q3",
+   "para": "P2",
+   "text": "An ordinary Tuesday? Absolutely not.",
+   "style": "deadpan: a light question, a beat, then a flat answer",
+   "t0": 40.068,
+   "t1": 43.757,
+   "speech_t0": 40.108,
+   "speech_t1": 43.298,
+   "take": "audio/vo/takes/Q3_t1.wav",
+   "alternates": [
+    "audio/vo/takes/Q3_t2.wav",
+    "audio/vo/takes/Q3_t3.wav"
+   ],
+   "why": "the question lifts (+5.3 st) without t3's sing-song (+13.2 st); strongest earshot match of the two",
+   "gain_db": -0.15,
+   "tightened": [
+    {
+     "at": 1.56,
+     "was_s": 0.5,
+     "now_s": 0.25
+    },
+    {
+     "at": 2.07,
+     "was_s": 0.47,
+     "now_s": 0.25
+    }
+   ],
+   "beat": {
+    "was_s": 0.6,
+    "now_s": 0.95,
+    "changed_s": 0.35,
+    "question_t1": 41.538,
+    "answer_t0": 42.488
+   }
+  },
+  {
+   "id": "W4",
+   "para": "P2",
+   "text": "Apparently, the shoes have been promoted.",
+   "style": "dry, a small smile, no lift at the end",
+   "t0": 44.507,
+   "t1": 47.147,
+   "speech_t0": 44.547,
+   "speech_t1": 46.717,
+   "take": "audio/vo/takes/W4_t1.wav",
+   "alternates": [
+    "audio/vo/takes/W4_t2.wav",
+    "audio/vo/takes/W4_t3.wav"
+   ],
+   "why": "no lift at the end (-0.8 st; t2 lifts +3.8 st); strongest earshot match",
+   "gain_db": -0.82
+  }
+ ],
+ "trim": {
+  "about": "Pilot revision 2: three P2 sentence pauses shortened in the silence between takes (tools/vo_ep01.py trim); the words, the question-to-answer beats, the 1.40 s gap before \"And\" and the gap before \"Apparently\" are unchanged. The untrimmed assembly is kept as vo_untrimmed.wav, words_untrimmed.json and lines_untrimmed.json.",
+  "crossfade_s": 0.005,
+  "cuts": [
+   {
+    "after": "W1",
+    "word": "wardrobe.",
+    "was_s": 0.73,
+    "now_s": 0.5,
+    "cut_s": 0.23,
+    "at_untrimmed_s": 21.0165,
+    "peak_in_cut_dbfs": -240.0
+   },
+   {
+    "after": "W2",
+    "word": "use.",
+    "was_s": 0.81,
+    "now_s": 0.55,
+    "cut_s": 0.26,
+    "at_untrimmed_s": 29.4865,
+    "peak_in_cut_dbfs": -240.0
+   },
+   {
+    "after": "W3",
+    "word": "occasion.",
+    "was_s": 0.759,
+    "now_s": 0.45,
+    "cut_s": 0.309,
+    "at_untrimmed_s": 33.446,
+    "peak_in_cut_dbfs": -240.0
+   }
+  ],
+  "removed_s": 0.799,
+  "duration_untrimmed_s": 49.546
+ }
+}

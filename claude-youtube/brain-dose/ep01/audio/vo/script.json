@@ -1,5 +1,5 @@
 {
- "source": "script/Brain_Dose_Episode_01_Draft_02_Locked_Voiceover.txt, paragraphs 1 and 2, verbatim (the pilot, 00:00-00:45)",
+ "source": "script/Brain_Dose_Episode_01_Draft_02_Locked_Voiceover.txt, all 18 paragraphs, verbatim. P1-P2 are the pilot (00:00-00:45, assembled by `assemble` and `trim`, frozen); P3-P18 are the rest of the episode, one paragraph per script section (P3 = section 3, 00:45 ... P18 = section 18, 07:05), cut at sentences; assembled by `episode`",
  "voice": "Quiet Essayist (US), voice_6hu17124neiz, gemini-3.8-flash-tts; the direction goes in a speech_metadata style annotation, as in the brain sample, so it is never spoken",
  "lines": [
   {
@@ -61,6 +61,354 @@
    "para": "P2",
    "text": "Apparently, the shoes have been promoted.",
    "style": "dry, a small smile, no lift at the end"
+  },
+  {
+   "id": "P3_1",
+   "para": "P3",
+   "text": "Let's borrow something from the collection.",
+   "style": "calm, observational, a small smile"
+  },
+  {
+   "id": "P3_2",
+   "para": "P3",
+   "text": "Imagine you have a twelve-dollar bottle of wine. Tonight, a friend comes over for dinner.",
+   "style": "gentle, inviting"
+  },
+  {
+   "id": "P3_3",
+   "para": "P3",
+   "text": "There's food on the table, nothing particularly remarkable about the evening.",
+   "style": "calm, observational"
+  },
+  {
+   "id": "P3_4",
+   "para": "P3",
+   "text": "Your friend is already there. You bought the bottle to enjoy it.",
+   "style": "gentle, matter-of-fact"
+  },
+  {
+   "id": "P3_5",
+   "para": "P3",
+   "text": "Would you open it, or save it for something better?",
+   "style": "gentle, a real question to the listener"
+  },
+  {
+   "id": "P4_1",
+   "para": "P4",
+   "text": "Now imagine you saved it. Another dinner comes along.",
+   "style": "gentle, inviting"
+  },
+  {
+   "id": "P4_2",
+   "para": "P4",
+   "text": "The food's a little nicer. Same bottle.",
+   "style": "calm, matter-of-fact"
+  },
+  {
+   "id": "P4_3",
+   "para": "P4",
+   "text": "You remember turning it down last time.",
+   "style": "gentle, matter-of-fact"
+  },
+  {
+   "id": "P4_4",
+   "para": "P4",
+   "text": "Are you more inclined to open it this time, or does it feel like this evening needs to be a little more special?",
+   "style": "gentle, a real question to the listener"
+  },
+  {
+   "id": "P5_1",
+   "para": "P5",
+   "text": "That little scenario is inspired by an experiment from consumer researchers Jacqueline Rifkin and Jonah Berger.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P5_2",
+   "para": "P5",
+   "text": "In their actual study, one group imagined deciding not to open the wine on a previous occasion.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P5_3",
+   "para": "P5",
+   "text": "The comparison group wasn't given that earlier decision.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P5_4",
+   "para": "P5",
+   "text": "When presented with another opportunity, the people who had imagined passing it up were more inclined to pass it up again.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P6_1",
+   "para": "P6",
+   "text": "Across six studies, the researchers found that deciding not to use something can make it feel more special, particularly when we're saving it for later.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P6_2",
+   "para": "P6",
+   "text": "They call this the specialness spiral.",
+   "style": "clear, matter-of-fact, naming it"
+  },
+  {
+   "id": "P6_3",
+   "para": "P6",
+   "text": "The more special it feels, the fewer occasions seem worthy of it. So we save it again.",
+   "style": "calm, matter-of-fact"
+  },
+  {
+   "id": "P6_4",
+   "para": "P6",
+   "text": "One tiny decision becomes the reason for the next. And the spiral continues.",
+   "style": "calm, matter-of-fact, no lift at the end"
+  },
+  {
+   "id": "P7_1",
+   "para": "P7",
+   "text": "Nothing about Sam's shoes has changed. Not the material. Not the stitching. Not even the price.",
+   "style": "dry, deadpan, four flat statements"
+  },
+  {
+   "id": "P8_1",
+   "para": "P8",
+   "text": "There are perfectly good reasons to save something: maybe it's fragile, expensive to replace, or genuinely meaningful.",
+   "style": "gentle, matter-of-fact"
+  },
+  {
+   "id": "P8_2",
+   "para": "P8",
+   "text": "But what if the thing you're saving isn't a thing at all?",
+   "style": "gentle, curious"
+  },
+  {
+   "id": "P8_3",
+   "para": "P8",
+   "text": "Imagine someone hands you a voucher for free cake and a drink at a French pastry café.",
+   "style": "gentle, inviting"
+  },
+  {
+   "id": "P8_4",
+   "para": "P8",
+   "text": "One group gets three weeks to use it. Another gets two months.",
+   "style": "calm, matter-of-fact"
+  },
+  {
+   "id": "P9_1",
+   "para": "P9",
+   "text": "Which group do you think will actually eat the cake?",
+   "style": "gentle, a real question to the listener"
+  },
+  {
+   "id": "P9_2",
+   "para": "P9",
+   "text": "Two months sounds like the safer bet. More chances to go, less pressure. You can even choose a day when you're particularly hungry.",
+   "style": "calm, reasonable, a small smile"
+  },
+  {
+   "id": "P9_3",
+   "para": "P9",
+   "text": "A separate group of eighty students made predictions about this very choice. They thought the longer deadline gave them a better chance of using the voucher.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P9_4",
+   "para": "P9",
+   "text": "Then the researchers gave real vouchers to sixty-four other students.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P10_1",
+   "para": "P10",
+   "text": "Of the thirty-two people with three weeks, ten used it. About thirty-one percent.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P10_2",
+   "para": "P10",
+   "text": "Of the thirty-two people with two months, only two used it. About six percent.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P10_3",
+   "para": "P10",
+   "text": "The group with more time was less likely to get the cake.",
+   "style": "calm, matter-of-fact"
+  },
+  {
+   "id": "P10_4",
+   "para": "P10",
+   "text": "This was a real field experiment by Suzanne Shu and Ayelet Gneezy, published in 2010.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P10_5",
+   "para": "P10",
+   "text": "Not a prediction. Actual voucher redemptions. It's a small experiment, but the reversal is striking.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P11_1",
+   "para": "P11",
+   "text": "They call the broader pattern procrastination of enjoyable experiences. Apparently, we can procrastinate on pleasure as well as work.",
+   "style": "clear, matter-of-fact, then dry"
+  },
+  {
+   "id": "P11_2",
+   "para": "P11",
+   "text": "In a follow-up, people who hadn't redeemed their vouchers tended to report being busy and thinking they could still go later.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P11_3",
+   "para": "P11",
+   "text": "Sam moves his café visit from Saturday to the next Saturday, until there aren't any Saturdays left.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "P11_4",
+   "para": "P11",
+   "text": "Where, exactly, does Sam think he's getting all this extra time?",
+   "style": "dry, a light question"
+  },
+  {
+   "id": "P12_1",
+   "para": "P12",
+   "text": "Imagine a friend asks you to help them move house this afternoon.",
+   "style": "gentle, inviting"
+  },
+  {
+   "id": "P12_2",
+   "para": "P12",
+   "text": "You immediately remember the laundry, the groceries, the emails, and the fact that you haven't eaten.",
+   "style": "calm, listing them evenly"
+  },
+  {
+   "id": "P12_3",
+   "para": "P12",
+   "text": "Then they ask if you can do it next month instead. Suddenly, you're a very generous person.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "P12_4",
+   "para": "P12",
+   "text": "Next month is apparently inhabited by a version of you with no responsibilities. Meet Future Sam.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "P13_1",
+   "para": "P13",
+   "text": "Psychologists Gal Zauberman and John Lynch studied this kind of expectation in a series of seven experiments.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P13_2",
+   "para": "P13",
+   "text": "Their framework is called resource slack.",
+   "style": "clear, matter-of-fact, naming it"
+  },
+  {
+   "id": "P13_3",
+   "para": "P13",
+   "text": "Think of it as the time or money you believe you can spare without neglecting something else.",
+   "style": "calm, explaining"
+  },
+  {
+   "id": "P13_4",
+   "para": "P13",
+   "text": "In one experiment, students rated how much spare time and spare money they expected to have a month from now.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P13_5",
+   "para": "P13",
+   "text": "They expected more of both—but especially time. That was the general pattern across their research.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "P13_6",
+   "para": "P13",
+   "text": "Today, you can see the appointments. Next month's inconveniences haven't introduced themselves yet.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "P14_1",
+   "para": "P14",
+   "text": "So Future Sam accepts the moving day. He accepts another favour, a weekend project, and three completely unrelated invitations.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "P14_2",
+   "para": "P14",
+   "text": "He's also going to read those books, use that voucher, and finally wear the shoes.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "P14_3",
+   "para": "P14",
+   "text": "He's doing remarkably well, considering he hasn't arrived yet.",
+   "style": "dry, deadpan, no lift at the end"
+  },
+  {
+   "id": "P15_1",
+   "para": "P15",
+   "text": "Then next month becomes this month.",
+   "style": "calm, matter-of-fact"
+  },
+  {
+   "id": "P15_2",
+   "para": "P15",
+   "text": "The shoes feel more special than ever, and the day worthy of them is somehow still somewhere ahead.",
+   "style": "calm, quiet, no lift at the end"
+  },
+  {
+   "id": "P16_1",
+   "para": "P16",
+   "text": "Welcome back to the museum. We've added a few new exhibits.",
+   "style": "calm, observational"
+  },
+  {
+   "id": "P16_2",
+   "para": "P16",
+   "text": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+   "style": "calm, observational, listing them evenly"
+  },
+  {
+   "id": "P16_3",
+   "para": "P16",
+   "text": "Some exhibits don't even have objects in them. Just little signs explaining what was supposed to happen.",
+   "style": "calm, quiet"
+  },
+  {
+   "id": "P17_1",
+   "para": "P17",
+   "text": "Welcome to the Museum of Someday. Admission is free.",
+   "style": "calm, observational"
+  },
+  {
+   "id": "P17_2",
+   "para": "P17",
+   "text": "The exhibits have one rule: please do not touch.",
+   "style": "calm, dry"
+  },
+  {
+   "id": "P17_3",
+   "para": "P17",
+   "text": "The shoes were never waiting for a better day on their own. Sam was deciding which days counted.",
+   "style": "calm, quiet, plain, no lift at the end"
+  },
+  {
+   "id": "P18_1",
+   "para": "P18",
+   "text": "It's Tuesday. Nothing is being celebrated. The weather is fairly unremarkable.",
+   "style": "calm, plain, quiet"
+  },
+  {
+   "id": "P18_2",
+   "para": "P18",
+   "text": "Sam has somewhere to be. The yellow shoes are still there.",
+   "style": "calm, plain, quiet, no lift at the end"
   }
  ],
  "pauses": []

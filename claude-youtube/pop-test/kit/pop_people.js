@@ -1041,13 +1041,21 @@
   // ---- Sam
   const SAM0 = X(STAND, { turn: .4, root: [0, -.955], lean: 0, ptilt: 4, tilt: -2, head: { tilt: 8, dx: .03 }, expr: 'longing',
     lB: lg(-.26, 0, -2), lF: lg(.20, 0, 4), aF: am(.06, .93, 'relax', -1, 4), aB: am(-.10, .93, 'relax', -1, 4) });
+  // SAM1, the straighter idle: knees straight (root -.985, feet under the hips), the shoulders tucked into the vest
+  // (tuck .7), both hands hanging against it, the far arm behind the body.
+  const SAM1 = X(STAND, { turn: .3, root: [0, -.985], lean: 0, ptilt: 2, tilt: -1, tuck: .7, head: { tilt: 6, dx: .03 }, expr: 'neutral',
+    lB: lg(-.13, 0, -2), lF: lg(.11, 0, 3), aF: am(-.02, .95, 'relax', -1, 2), aB: am(-.05, .95, 'relax', -1, 2, 'back') });
   const RCH = { turn: .6, expr: 'longing', aB: am(-.40, .60, 'relax', 1, 44, 'back') };
+  // Ep01 full production: SAMU, SAM0 on stand_v2's upright posture (SAM1: root -.985, feet under the hips, tuck .7, the
+  // far arm behind). The fold's stance (hesitate_v2), think_v2 and reach_v2's opening drawings stand on it.
+  const SAMU = X(SAM1, { turn: .4, ptilt: 4, tilt: -2, head: { tilt: 8, dx: .03 }, expr: 'longing',
+    aF: am(.0, .95, 'relax', -1, 3), aB: am(-.05, .95, 'relax', -1, 2, 'back') });
   V2.reach_v2 = { loop: false, follow: true, hero: 5, keys: [
-    X(SAM0, { fr: 4 }),                                                                                          // eyes on the shoes
-    X(SAM0, { root: [-.03, -.945], lean: -5, tst: .96, shrug: .15, head: { tilt: 10, dx: .02 }, lB: lg(-.30, 0, -6), lF: lg(.18, 0, 4),
-      aF: am(.02, .90, 'relax', -1, 10), fr: 3 }),                                                                // sinks back: anticipation
-    X(SAM0, { turn: .5, root: [.05, -.955], lean: 8, bend: 4, tst: 1.03, head: { tilt: 14, dx: .05 }, lB: lg(-.32, 0, 10), lF: lg(.26, 0, -2),
-      aF: am(.56, .44, 'open', -1, -12, 'front', { lead: .3, up: .15 }), aB: am(-.20, .84, 'relax', 1, 20), fr: 2 }),     // the shoulder goes first
+    X(SAMU, { fr: 4 }),                                                                                          // eyes on the shoes
+    X(SAMU, { root: [-.02, -.976], lean: -4, tst: .97, shrug: .08, tuck: .55, head: { tilt: 10, dx: .02 }, lB: lg(-.15, 0, -5), lF: lg(.11, 0, 4),
+      aF: am(.0, .93, 'relax', -1, 8), fr: 3 }),                                                                  // sinks back: anticipation
+    X(SAM0, { turn: .5, root: [.05, -.962], lean: 8, bend: 4, tst: 1.03, tuck: .35, head: { tilt: 14, dx: .05 }, lB: lg(-.26, 0, 10), lF: lg(.22, 0, -2),
+      aF: am(.56, .44, 'open', -1, -12, 'front', { lead: .3, up: .15 }), aB: am(-.20, .84, 'relax', 1, 20, 'back'), fr: 2 }),     // the shoulder goes first
     X(SAM0, X(RCH, { root: [.10, -.96], lean: 15, bend: 9, tst: 1.09, head: { tilt: 11, dx: .08 }, lB: lg(-.40, -.03, 30), lF: lg(.32, 0, -6),
       aF: am(.90, .20, 'open', -1, -8, 'front', { lead: .55, up: .14, st: .14, hk: 1.15, splay: 1.35, fing: 1.12 }), fr: 2 })),
     X(SAM0, X(RCH, { root: [.13, -.97], lean: 19, bend: 13, tst: 1.14, head: { tilt: 8, dx: .10 }, lB: lg(-.46, -.07, 50), lF: lg(.34, 0, -6),
@@ -1066,12 +1074,12 @@
       aF: am(.06, .92, 'fist', 1, 14), aB: am(-.24, .84, 'relax', 1, 20, 'back'), smear: [{ limb: 'aF', from: [.84, .52], via: [.56, .90], type: 'brush', n: 7 }], ones: 1 }),
     X(SAM0, { turn: .4, skew: -2, root: [-.07, -.95], lean: -12, bend: -8, shrug: .12, head: { tilt: 13, dx: -.06 }, expr: 'guilty', lB: lg(-.42, 0, -6), lF: lg(.04, 0, 4),
       aF: am(-.04, .93, 'fist', 1, 10, 'front', { up: -.1 }), aB: am(-.18, .88, 'relax', -1, 10, 'back'), ones: 2 }),   // recoil, past rest
-    X(SAM0, { turn: .38, root: [-.05, -.955], lean: -2, bend: 2, shrug: .08, head: { tilt: 16, dx: -.03 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(.00, 0, 4),
-      aF: am(.04, .93, 'relax', -1, 6), aB: am(-.12, .92, 'relax', -1, 6), ones: 2 }),                                  // overshoot forward
-    X(SAM0, { turn: .35, root: [-.06, -.955], lean: -5, bend: -2, shrug: .12, head: { tilt: 15, dx: -.03 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4),
-      aF: am(.05, .93, 'relax', -1, 4), aB: am(-.10, .93, 'relax', -1, 4), fr: 2 }),
-    X(SAM0, { turn: .35, root: [-.06, -.955], lean: -4, bend: -2, shrug: .1, head: { tilt: 17, dx: -.04 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4),
-      aF: am(.05, .93, 'relax', -1, 6), aB: am(-.10, .93, 'relax', -1, 4), fr: 8, settle: 1 })] };
+    X(SAM0, { turn: .38, root: [-.05, -.957], lean: -2, bend: 2, shrug: .08, tuck: .4, head: { tilt: 16, dx: -.03 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(.00, 0, 4),
+      aF: am(.02, .94, 'relax', -1, 6), aB: am(-.08, .93, 'relax', -1, 6, 'back'), ones: 2 }),                          // overshoot forward
+    X(SAM0, { turn: .35, root: [-.06, -.958], lean: -5, bend: -2, shrug: .12, tuck: .6, head: { tilt: 15, dx: -.03 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4),
+      aF: am(.02, .95, 'relax', -1, 4), aB: am(-.06, .95, 'relax', -1, 3, 'back'), fr: 2 }),
+    X(SAM0, { turn: .35, root: [-.06, -.958], lean: -4, bend: -2, shrug: .1, tuck: .6, head: { tilt: 17, dx: -.04 }, expr: 'guilty', lB: lg(-.40, 0, -4), lF: lg(-.02, 0, 4),
+      aF: am(.02, .95, 'relax', -1, 5), aB: am(-.06, .95, 'relax', -1, 3, 'back'), fr: 8, settle: 1 })] };
   // the battered pair goes on: unhappy but resigned. A sigh, the weight shifts onto one foot, two tugs at the heel
   // with a wobble between, a stomp, the weight drops back. (Shoes on feet: opts.shoes 'battered'.)
   const SHO = { turn: .7, expr: 'meh', head: { tilt: 24 }, aB: am(-.36, .60, 'open', 1, 30, 'back') };
@@ -1091,55 +1099,54 @@
     X(SAM0, { turn: .45, root: [-.02, -.955], ptilt: -5, tilt: 3, lean: 2, shrug: -.3, head: { tilt: 22, dx: .03 }, expr: 'meh', lB: lg(-.24, 0, -2), lF: lg(.20, -.01, 8),
       aF: am(.06, .93, 'relax', -1, 6), aB: am(-.10, .93, 'relax', -1, 4), fr: 8, settle: 1 })] };                // resigned
   // hesitation: weight shifts side to side, the shoulders uneven (a loop on 2s)
+  // (Ep01 full production: on SAMU, stand_v2's upright posture: the weight rocks from hip to hip over feet under the hips)
   V2.hesitate_v2 = { loop: true, follow: true, keys: [
-    X(SAM0, { turn: .35, root: [-.02, -.955], ptilt: -6, tilt: 4, lean: -3, bend: -2, head: { tilt: 8, dx: .02 }, lB: lg(-.24, 0, -4), lF: lg(.20, -.01, 8),
-      aF: am(.10, .90, 'relax', -1, 6), aB: am(-.10, .92, 'relax', -1, 4, 'front', { up: .15 }), fr: 3 }),
-    X(SAM0, { turn: .38, root: [.01, -.95], ptilt: 0, tilt: 0, lean: 1, head: { tilt: 10, dx: .03 }, aF: am(.10, .90, 'relax', -1, 6), fr: 2 }),
-    X(SAM0, { turn: .42, root: [.04, -.955], ptilt: 7, tilt: -4, lean: 4, bend: 3, head: { tilt: 12, dx: .05 }, lB: lg(-.28, -.01, 8), lF: lg(.18, 0, -2),
-      aF: am(.12, .88, 'relax', -1, 6, 'front', { up: .15 }), fr: 3 }),
-    X(SAM0, { turn: .38, root: [.01, -.95], ptilt: 0, tilt: 0, lean: 1, head: { tilt: 10, dx: .03 }, fr: 2 })] };
+    X(SAMU, { turn: .35, root: [-.018, -.981], ptilt: -6, tilt: 4, lean: -2, bend: -1, head: { tilt: 8, dx: .02 }, lB: lg(-.14, 0, -3), lF: lg(.11, -.012, 7),
+      aF: am(.02, .95, 'relax', -1, 5), aB: am(-.05, .95, 'relax', -1, 3, 'back', { up: .15 }), fr: 3 }),
+    X(SAMU, { turn: .38, root: [.004, -.985], ptilt: 0, tilt: 0, lean: 1, head: { tilt: 10, dx: .03 }, aF: am(.02, .95, 'relax', -1, 4), fr: 2 }),
+    X(SAMU, { turn: .42, root: [.024, -.981], ptilt: 7, tilt: -4, lean: 3, bend: 2, head: { tilt: 12, dx: .05 }, lB: lg(-.15, -.012, 8), lF: lg(.11, 0, -1),
+      aF: am(.04, .94, 'relax', -1, 5, 'front', { up: .15 }), fr: 3 }),
+    X(SAMU, { turn: .38, root: [.004, -.985], ptilt: 0, tilt: 0, lean: 1, head: { tilt: 10, dx: .03 }, fr: 2 })] };
 
   // ---- pilot revision 2: Sam thinks with his body, the card gags, the pair goes on (local +x = toward the box)
-  // SAM1, the straighter idle: knees straight (root -.985, feet under the hips), the shoulders tucked into the vest
-  // (tuck .7), both hands hanging against it, the far arm behind the body.
-  const SAM1 = X(STAND, { turn: .3, root: [0, -.985], lean: 0, ptilt: 2, tilt: -1, tuck: .7, head: { tilt: 6, dx: .03 }, expr: 'neutral',
-    lB: lg(-.13, 0, -2), lF: lg(.11, 0, 3), aF: am(-.02, .95, 'relax', -1, 2), aB: am(-.05, .95, 'relax', -1, 2, 'back') });
   V2.stand_v2 = { loop: true, keys: [X(SAM1, { fr: 12 }), X(SAM1, { root: [0, -.988], tst: 1.012, head: { tilt: 5, dx: .03 }, fr: 12 })] };
   // think_v2: 140 frames from the fold landing (00:18.75) to reach_v2 (00:24.58), in socks. Beats, in frames from
   // its start: glance 18 (1s), the look held, away 36 (1s) as if he hadn't, an innocent hold with his hands behind
   // his back, heel-to-toe rocks 58-97, the vest tug 98 (1s), a sidelong second look 108, the lean 120, the catch
   // 131 (1s), and reach_v2's drawing 0 (SAM0) from 136. Drawing 0 is hesitate_v2's drawing 0 (as the fold left him).
-  const TKF = { lB: lg(-.24, 0, -3), lF: lg(.20, -.01, 6) }, TKF2 = { lB: lg(-.26, 0, -2), lF: lg(.20, 0, 4) };   // hesitate's feet; SAM0's
-  const TK = X(SAM1, X(TKF, { turn: .35, root: [-.01, -.966] }));                                   // knees straight on the wider feet
+  // Ep01 full production: every drawing on SAM1's feet (under the hips) and its upright root; TKF/TKF2 are SAM1's feet now
+  const TKF = { lB: lg(-.13, 0, -2), lF: lg(.11, 0, 3) }, TKF2 = TKF;
+  const TK = X(SAM1, X(TKF, { turn: .35, root: [-.005, -.985] }));
   const BEHIND = { aF: am(-.14, .84, 'fist', 1, 30, 'back'), aB: am(-.18, .82, 'fist', 1, 30, 'back') };   // hands clasped behind
-  const ROCKUP = (k, x2) => X(k, X({ root: [k.root[0] + .01, -.99], lB: { a: 18 }, lF: { a: 22 } }, x2 || {}));
-  const ROCKBK = (k, x2) => X(k, X({ root: [k.root[0] - .01, -.958], lean: -3, lB: { a: -12 }, lF: { a: -14 } }, x2 || {}));
-  const INNO = X(TK, X(BEHIND, { turn: .3, shrug: .2, expr: 'polite', head: { front: 1, tilt: -8 } }));
-  const INNO2 = X(TK, X(BEHIND, X(TKF2, { turn: .3, root: [-.01, -.966], shrug: .12, expr: 'polite', head: { front: 1, tilt: -4 } })));
+  const ROCKUP = (k, x2) => X(k, X({ root: [k.root[0] + .01, -1.0], lB: { a: 16 }, lF: { a: 18 } }, x2 || {}));
+  const ROCKBK = (k, x2) => X(k, X({ root: [k.root[0] - .01, -.976], lean: -3, lB: { a: -10 }, lF: { a: -12 } }, x2 || {}));
+  const BEHIND2 = { aF: am(-.18, .84, 'fist', 1, 30, 'back'), aB: am(.05, .82, 'fist', 1, 30, 'back') };   // clasped at the small of the back, out of sight
+  const INNO = X(TK, X(BEHIND2, { turn: .3, shrug: .2, expr: 'polite', head: { front: 1, tilt: -8 } }));
+  const INNO2 = X(TK, X(BEHIND2, X(TKF2, { turn: .3, root: [-.005, -.985], shrug: .12, expr: 'polite', head: { front: 1, tilt: -4 } })));
   V2.think_v2 = { loop: false, follow: true, after: 'hesitate_v2', hero: 21, keys: [
     X(V2.hesitate_v2.keys[0], { fr: 4 }),                                                                         // as the fold left him
     X(TK, { head: { tilt: 4, dx: .02 }, aF: am(.0, .95, 'relax', -1, 3), fr: 5 }),                               // straightens up
     X(TK, { expr: 'notice', head: { tilt: 7, dx: .02 }, aF: am(.0, .95, 'relax', -1, 3), ones: 2 }),             // a glance at the box
     X(TK, { expr: 'longing', lean: 2, shrug: .05, head: { tilt: 10, dx: .04 }, aF: am(.02, .95, 'relax', -1, 3), fr: 5 }),   // the look
     X(TK, { expr: 'longing', lean: 4, bend: 2, shrug: .06, head: { tilt: 11, dx: .055 }, aF: am(.05, .94, 'relax', -1, 4), fr: 3 }),   // ... drifts in
-    X(TK, { turn: .2, skew: 4, shrug: .15, expr: 'o', head: { front: .5, tilt: -10, dx: -.02 }, aF: am(-.08, .88, 'fist', 1, 20, 'back'), aB: am(-.12, .86, 'fist', 1, 20, 'back'), ones: 2 }),   // away (1s)
+    X(TK, { turn: .2, skew: 4, shrug: .15, expr: 'o', head: { front: .5, tilt: -10, dx: -.02 }, aF: am(-.12, .88, 'fist', 1, 20, 'back'), aB: am(.0, .86, 'fist', 1, 20, 'back'), ones: 2 }),   // away (1s)
     X(INNO, { shrug: .28, head: { tilt: -11 }, ones: 2 }),                                                        // overshoot: as if he hadn't
     X(INNO, { fr: 6 }),
     X(INNO, { shrug: .12, head: { tilt: -5, dx: .015 }, expr: 'calm', fr: 3 }),
     ROCKUP(INNO2, { fr: 2 }), X(INNO2, { fr: 2 }), ROCKBK(INNO2, { fr: 3 }), X(INNO2, { fr: 2 }),                // heel-to-toe
-    ROCKUP(INNO2, { root: [0, -.995], lB: { f: [-.26, -.012] }, head: { tilt: -7 }, fr: 2 }), X(INNO2, { fr: 2 }),
+    ROCKUP(INNO2, { root: [.005, -1.004], lB: { f: [-.13, -.012] }, head: { tilt: -7 }, fr: 2 }), X(INNO2, { fr: 2 }),
     ROCKBK(INNO2, { lean: -5, head: { tilt: -1 }, aF: am(-.20, .80, 'fist', 1, 30, 'back'), fr: 3 }),
     X(INNO2, { shrug: .05, head: { tilt: 6, front: 1 }, expr: 'calm', aF: am(.04, .93, 'relax', -1, 4), aB: am(-.06, .93, 'relax', -1, 4, 'back'), fr: 4 }),   // hands back
     X(INNO2, { shrug: .25, expr: 'polite', head: { tilt: 14, front: 1 }, aF: am(.16, .66, 'grip', 1, -30), aB: am(.04, .66, 'grip', 1, 30, 'back'), fr: 2 }),   // hands to the hem
-    X(INNO2, { root: [-.01, -.958], shrug: -.15, tst: .97, expr: 'polite', head: { tilt: 18, front: 1 }, aF: am(.16, .74, 'grip', 1, -24), aB: am(.04, .74, 'grip', 1, 26, 'back'), ones: 2 }),   // tug (1s)
+    X(INNO2, { root: [-.005, -.975], shrug: -.15, tst: .97, expr: 'polite', head: { tilt: 18, front: 1 }, aF: am(.16, .74, 'grip', 1, -24), aB: am(.04, .74, 'grip', 1, 26, 'back'), ones: 2 }),   // tug (1s)
     X(INNO2, { tst: 1.01, shrug: .05, expr: 'polite', head: { tilt: 8, front: 1 }, aF: am(.06, .90, 'relax', -1, 6), aB: am(-.04, .92, 'relax', -1, 4, 'back'), fr: 2 }),
     X(INNO2, { turn: .3, expr: 'guilty', shrug: .1, head: { front: 1, tilt: 6, dx: .01 }, aF: am(.03, .94, 'relax', -1, 4), aB: am(-.05, .94, 'relax', -1, 3, 'back'), fr: 3 }),   // sidelong
     X(TK, X(TKF2, { turn: .38, expr: 'longing', head: { tilt: 10, dx: .04 }, aF: am(.04, .94, 'relax', -1, 4), fr: 3 })),                // the second look
-    X(TK, X(TKF2, { turn: .4, root: [.03, -.958], lean: 7, bend: 3, expr: 'longing', head: { tilt: 12, dx: .05 }, aF: am(.08, .92, 'relax', -1, 4), fr: 3 })),   // leans ...
-    X(TK, X(TKF2, { turn: .42, root: [.05, -.958], lean: 12, bend: 6, tst: 1.03, expr: 'longing', head: { tilt: 14, dx: .07 }, lB: { a: 8 }, aF: am(.18, .84, 'relax', -1, -8), ones: 5 })),
-    X(TK, X(TKF2, { turn: .4, root: [-.03, -.958], lean: -9, bend: -5, skew: -6, shrug: .35, expr: 'o', head: { tilt: -2, dx: -.04 }, aF: am(.0, .93, 'fist', 1, 8), aB: am(-.10, .90, 'relax', -1, 4, 'back'), ones: 2 })),   // catches himself (1s)
-    X(TK, X(TKF2, { turn: .4, root: [-.02, -.958], lean: -4, bend: -2, shrug: .28, expr: 'guilty', head: { tilt: 6, dx: -.02 }, aF: am(.04, .93, 'relax', -1, 4), aB: am(-.08, .93, 'relax', -1, 4, 'back'), ones: 3 })),
-    X(SAM0, { fr: 2 })] };                                                                                        // = reach_v2 drawing 0
+    X(TK, X(TKF2, { turn: .4, root: [.025, -.98], lean: 7, bend: 3, expr: 'longing', head: { tilt: 12, dx: .05 }, aF: am(.08, .92, 'relax', -1, 4), fr: 3 })),   // leans ...
+    X(TK, X(TKF2, { turn: .42, root: [.045, -.975], lean: 12, bend: 6, tst: 1.03, expr: 'longing', head: { tilt: 14, dx: .07 }, lB: { f: [-.13, -.01], a: 12 }, aF: am(.18, .84, 'relax', -1, -8), ones: 5 })),
+    X(TK, X(TKF2, { turn: .4, root: [-.025, -.978], lean: -9, bend: -5, skew: -6, shrug: .35, expr: 'o', head: { tilt: -2, dx: -.04 }, lF: { f: [.11, -.01], a: -8 }, aF: am(.0, .93, 'fist', 1, 8), aB: am(-.06, .92, 'relax', -1, 4, 'back'), ones: 2 })),   // catches himself (1s)
+    X(TK, X(TKF2, { turn: .4, root: [-.015, -.982], lean: -4, bend: -2, shrug: .28, expr: 'guilty', head: { tilt: 6, dx: -.02 }, aF: am(.03, .94, 'relax', -1, 4), aB: am(-.05, .94, 'relax', -1, 4, 'back'), ones: 3 })),
+    X(SAMU, { fr: 2 })] };                                                                                        // = reach_v2 drawing 0
   // shoe_on_v3: the battered pair goes on from the socks. The pair rests at World's L.rest (POPW wardrobe battered:
   // 'resting'): SAM_PAIR, just behind him. He sighs, backs into it with his eyes still on the box, toe in, heel tug,
   // stomp, works the other foot in, and drops into SAM1 at SAM_PAIR_AFTER (root .65 L behind where he began).
@@ -1199,7 +1206,7 @@
   // drawings, then held disdain. From Look's RECOIL drawings; the hand stays up through the hold.
   const RC = (x2) => X(SAM1, X({ turn: .35, expr: 'disgust' }, x2));
   V2.recoil_v2 = { loop: false, follow: true, hero: 2, keys: [
-    RC({ root: [0, -.975], tst: .97, shrug: .2, expr: 'notice', head: { tilt: -8, dx: .0 }, ones: 2 }),          // it looms: a freeze
+    RC({ root: [0, -.975], tst: .97, shrug: .2, expr: 'notice', head: { tilt: -8, dx: .0 }, ones: 3 }),          // it looms: a freeze (3 frames: the 1s sum to 12, parity-safe)
     RC({ root: [-.05, -.968], skew: -14, tst: 1.1, lean: -12, bend: -8, shrug: .55, head: { tilt: -6, dx: -.05 }, expr: 'o',
       aF: am(.34, .30, 'palm', -1, -60, 'front', { splay: 1.6 }), aB: am(.20, .46, 'open', 1, 150, 'front', { splay: 1.4 }),
       smear: [{ limb: 'aF', from: [-.02, .95], via: [.20, .70], type: 'brush', n: 5 }], ones: 1 }),                                // the snap back
@@ -1337,6 +1344,7 @@
       return { hip, knee, ank, a: (q.a || 0) * D2R, q };
     };
     const hasT = env.tableH != null;
+    const fslArm = q => !!(env.fsl && q && q.z === 'back' && !q.at && !q.ft && !q.tb && !q.k && !q.tk && !q.fl && !env['reach' + (q === p.aF ? 'F' : 'B')] && (q.h || [0, .95])[1] >= .55);
     const kD = env.depth || 1;   // < 1: the table runs toward camera, so reach and thighs foreshorten in x
     const tbl = v => [env.tableX + v[0] * A * kD, -env.tableH + v[1] * A];
     const arm = (q, sh, side) => {
@@ -1361,11 +1369,19 @@
         const e = [wr[0] - A * .46 * kD, -env.tableH - A * .03];
         el = dist(sh, e) < A * .6 ? e : ik(sh, wr, A * .5, A * .5, q.b == null ? 1 : q.b);
       } else el = ik(sh, wr, A * .5, A * .5, q.b == null ? -1 : q.b);
+      if (fslArm(q)) {   // a front-facing Sam's hanging arm behind the body: the elbow at the side of the vest, never inside it
+        const out = side === 'F' ? 1 : -1;
+        sh = add(sh, mul(sa, out * .03 * A));   // the shoulder joint out to the vest's edge (a front view has square shoulders)
+        const ex = sh[0] + out * ((wr[0] - sh[0]) * out < -.05 * A ? .11 : .035) * A;   // hands behind: elbows out
+        el = [out > 0 ? Math.max(el[0], ex) : Math.min(el[0], ex), Math.max(sh[1] + .40 * A, Math.min(el[1], sh[1] + .50 * A))];
+        if (q.rr == null) q = Object.assign({}, q, { rr: .4 });   // a crisper elbow, so the bend reads at the vest's edge
+      }
       return { sh, el, wr, q, fdir };
     };
     const LB = leg(p.lB, hipB), LF = leg(p.lF || { f: [.1, 0] }, hipF), LG = { B: LB, F: LF };
     const out = { L, A, T, turn, lean, up, fw, root, chest, spine, sn, shB, shF, hipB, hipF, neckBase, headBase, headAng, hp,
       lB: LB, lF: LF, aB: arm(p.aB, shB, 'B'), aF: arm(p.aF, shF, 'F'), p, env };
+    if (env.fsl) out.fsl = { B: fslArm(p.aB), F: fslArm(p.aF) };
     // v2: where the shoulders sat before lead/up; a shoulder that only drops sinks into the torso and needs no mass
     const massFrom = (s0, s1, q) => (q && (q.lead || q.up > 0)) ? s0 : s1;
     if (shB !== shB0 || shF !== shF0) out.sh0 = { B: massFrom(shB0, shB, p.aB), F: massFrom(shF0, shF, p.aF) };
@@ -1480,7 +1496,7 @@
     const sh = ch.shoes || { type: 'trainer', color: '#fff' }, Sz = ch.shoe * (sh.big ? 1.08 : 1), G = ch.ankle;
     g.save(); g.translate(ank[0], ank[1]); g.rotate(a || 0);
     const k = Sz;
-    if (sh.type === 'sock') drawSock(P, g, sh, k, G);
+    if (sh.type === 'sock') drawSock(P, g, sh, k, G, opt && opt.shin ? rot(opt.shin, -(a || 0)) : null, opt && opt.wa);
     else if (sh.type === 'lace' && sh.half) {
       // v2 'half': the toe is in, the heel is not. The shoe sits .12 shoe forward with its heel counter trodden flat,
       // and the sock heel stands on the counter and bulges out behind it (past the trouser hem, so it reads)
@@ -1940,14 +1956,25 @@
   //      shade ('shoeShade'), sole, lace, worn (battered: creases, scuffs, a frayed lace), scuff (0|1|2: the
   //      2-drawing toe mark of the last shot), polish (the guard), untied (loose lace ends).
   // v2: a foot in a sock (Sam's oatmeal socks, the pilot's start): no sole, a soft heel and toe, the sole a shade darker
-  function drawSock(P, g, sh, k, G) {
+  // Ep01 full production: the sock reads as fabric by its shape, not as a pale sneaker. No sole edge; a foot shorter and
+  // lower than a shoe with a soft toe bump; the ankle shows (drawLegs lifts the trouser hem .06 shoe above the ankle
+  // point on a socked foot) with a ribbed cuff band: rib lines along the shin and a cuff seam. sock.shin = the shin
+  // direction (foot-local, unit, ankle to knee), wa = the half-width of the ankle.
+  function drawSock(P, g, sh, k, G, shin, wa) {
     const col = sh.color || '#cfc8bc', shd = sh.shade || shade(col, -.14);
-    const foot = blob([[-.10 * k, -.05 * k], [-.17 * k, G - .17 * k], [-.21 * k, G - .07 * k], [-.15 * k, G, 1], [.42 * k, G, 1], [.60 * k, G - .02 * k],
-      [.65 * k, G - .08 * k], [.57 * k, G - .15 * k], [.40 * k, G - .19 * k], [.22 * k, G - .25 * k], [.09 * k, -.05 * k]]);
+    const u = shin || [0, -1], n = [-u[1], u[0]], w = wa || .09 * k;   // n points to the toe for an upright shin
+    const at = (s, t) => [u[0] * s * k + n[0] * t * w, u[1] * s * k + n[1] * t * w];
+    const foot = blob([at(.40, 1), at(.02, 1.04), [.22 * k, G - .165 * k], [.40 * k, G - .115 * k], [.52 * k, G - .125 * k], [.615 * k, G - .065 * k],
+      [.58 * k, G - .005 * k], [.40 * k, G], [.14 * k, G - .014 * k], [-.10 * k, G], [-.16 * k, G - .03 * k], [-.175 * k, G - .10 * k], at(-.03, -1.05), at(.40, -1)]);
     P.shape([foot], col, 1);
-    P.shape([blob([[-.18 * k, G - .05 * k], [.10 * k, G - .035 * k], [.46 * k, G - .035 * k], [.61 * k, G - .05 * k], [.58 * k, G - .012 * k], [.42 * k, G - .002 * k, 1], [-.14 * k, G - .002 * k, 1]])], shd, 0);
-    P.line(curve([[.50 * k, G - .17 * k], [.55 * k, G - .10 * k], [.55 * k, G - .04 * k]]), .7);   // toe seam
-    P.line(curve([[-.12 * k, G - .17 * k], [-.07 * k, G - .09 * k], [-.10 * k, G - .03 * k]]), .7);   // heel
+    // the ribbed cuff: from under the hem down to just above the heel; the seam bows a little toward the foot
+    const c0 = .10, c1 = -.065;
+    P.deco(gg => { gg.save(); gg.clip(foot); gg.fillStyle = pc(shd); gg.globalAlpha = .38;
+      gg.fill(curve([at(c1 - .02, -1.3), at(c1 - .035, 0), at(c1 - .02, 1.3), at(c0, 1.3), at(c0, -1.3), at(c1 - .02, -1.3)])); gg.restore(); });
+    P.line(curve([at(c1 - .02, -1.0), at(c1 - .035, 0), at(c1 - .02, 1.0)]), .75);
+    for (const t of [-.62, -.2, .22, .64]) P.line(seg(at(c0, t), at(c1 + .005, t)), .55, shd);
+    // the toe bump: one soft crease where the toes start
+    P.line(curve([[.465 * k, G - .118 * k], [.485 * k, G - .085 * k], [.49 * k, G - .05 * k]]), .6, shd);
   }
   function laceCols(sh) {
     const Y = shoeYellow(), col = sh.color === 'shoe' ? Y.c : (sh.color || '#7d6b5d');
@@ -2228,6 +2255,12 @@
       // depth: x foreshortening of thighs and table reach. A POPW far-side table (it has .back) runs toward camera.
       env.depth = tb.depth != null ? tb.depth : o.depth != null ? o.depth : tb.back != null ? .5 : 1;
     }
+    // Ep01 full production: a front-facing Sam (front head, the smear head or view 'front') keeps both upper sleeves on the
+    // front layer at the vest's shoulder line. env.fsl: a hanging arm marked z 'back' (hand at or below the waist, no
+    // at/ft/tb/k target) hangs its upper arm at the side of the vest, the elbow at the edge, and drawPerson repaints that
+    // upper sleeve over the vest; the forearm and hand stay behind. opts.frontSleeves false = the pilot revision 2 drawing.
+    const hv0 = o.view === 'back' ? 0 : o.look != null ? (o.look === 'smear' ? .5 : (+o.look || 0)) : ((p.head || {}).front || 0);
+    if (ch.ep && (ch.top || {}).type === 'vest' && o.frontSleeves !== false && (hv0 >= .5 || view === 'front')) env.fsl = 1;
     const toLocal = c => [(c[0] - ox) / (scale * facing), (c[1] - oy) / scale];
     const M0 = g.getTransform();
     if (o.reachF) env.reachF = toLocal(o.reachF);
@@ -2324,6 +2357,8 @@
     // torso
     drawTorso(P, g, ch, S, p);
     if (acc.tote && !holding) drawToteWorn(P, g, ch, S);
+    // a front-facing Sam: the upper sleeves of the arms behind him, repainted over the vest at its shoulder line
+    if (S.fsl) for (const k of armOrder) if (S.fsl[k[1]] && (p[k] || {}).z === 'back') drawUpperSleeve(P, g, ch, S, k);
     // neck + head
     drawNeckHead(P, g, ch, S, expr, o);
     if (top.type === 'puffer' && top.collar) drawPufferCollar(P, g, ch, S);
@@ -2379,7 +2414,9 @@
       P.line(across(so, .02, 0), .9);
       if (ch.socks.stripe) P.line(across(so, .22, 0), 2.2, ch.socks.stripe);
     };
-    const shoe = s => { const Lg = S['l' + s], ch = (S.feetCh && S.feetCh[s]) || ch0; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, s === 'B' && ch.shoes && ch.shoes.scuff ? Object.assign({}, ch, { shoes: Object.assign({}, ch.shoes, { scuff: 0 }) }) : ch, Lg.ank, Lg.a, {}); };   // Ep01: the scuff is on leg F's toe only; v2: per-foot states
+    const shoe = s => { const Lg = S['l' + s], ch = (S.feetCh && S.feetCh[s]) || ch0; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, s === 'B' && ch.shoes && ch.shoes.scuff ? Object.assign({}, ch, { shoes: Object.assign({}, ch.shoes, { scuff: 0 }) }) : ch, Lg.ank, Lg.a, sockFoot(s) ? { shin: mul(nAt(nd[s], 1).t, -1), wa: ch.legW.ankle * .56 } : {}); };   // Ep01: the scuff is on leg F's toe only; v2: per-foot states
+    // a socked foot: the trouser hem rides .06 shoe above the ankle point so the sock's ribbed cuff shows (Ep01 full production)
+    function sockFoot(s) { const c = (S.feetCh && S.feetCh[s]) || ch0; return !!(c.shoes && c.shoes.type === 'sock'); }
     for (const s of order) {
       const isNear = s === near, Lg = S['l' + s], part = 'leg' + s;
       const other = isNear ? farKnee : nearKnee;
@@ -2390,7 +2427,7 @@
         if (S.view !== 'front') shoe(s); // trousers fall over the shoe
         P.set(part);
         const lgl = S.fol && S.fol.legs ? S.fol.legs[s] : null;   // v2: the trouser leg's hem flaps a drawing behind
-        const sk = skin(lgl ? lagNoodle(nd[s], lgl, .5, 1) : nd[s], tw, 0, crop || 1, 'round', 'flat', crop ? 0 : ch.ankle * .72);
+        const sk = skin(lgl ? lagNoodle(nd[s], lgl, .5, 1) : nd[s], tw, 0, crop || 1, 'round', 'flat', crop ? 0 : sockFoot(s) && !S.view ? -.06 * ch.shoe : ch.ankle * .72);
         P.shape(isNear && pelvis ? [sk.path, pelvis] : [sk.path], bot.color, 0);
         const side = sideToward(sk, other), opp = side === 'L' ? 'R' : 'L';
         if (isNear) P.line(edge(sk, side, .16, .97, 0), 1, lc);
@@ -2799,6 +2836,21 @@
 
   // ------------------------------------------------------------------ arms, sleeves, hands, props
   // an arm whose wrist is on or above the tabletop belongs to the 'table' layer (redrawn over the table's slab)
+  // Ep01 full production: the upper sleeve of an arm behind a front-facing Sam, on the front layer (shoulder to just past
+  // the elbow), so his torso never reads armless. Same sleeve widths as drawArm0; the forearm and hand stay behind.
+  function drawUpperSleeve(P, g, ch, S, k) {
+    const A = S[k], q = A.q || {}, side = k[1], top = ch.top || {};
+    const nd = noodle(A.sh, A.el, A.wr, q.rr == null ? .85 : q.rr, q.c == null ? (q.b || -1) * .03 : q.c);
+    let ue = .5, best = 1e9;
+    for (let i = 0; i <= 40; i++) { const u = .2 + i * .015, d = dist(nAt(nd, u).p, A.el); if (d < best) { best = d; ue = u; } }
+    const e = top.sleeveEase != null ? top.sleeveEase : (top.ease || 14), L = Math.min(top.sleeve || .3, 1), long = L > .8, u1 = Math.min(L, ue + .04);
+    const sw = long ? wkeys([[0, ch.armW.up + e * .8 + 6], [.5, ch.armW.el + e * .7], [1, ch.armW.wr + e * .6]])
+      : wkeys([[0, ch.armW.up + e + 6], [L * .6, ch.armW.up + e], [L, ch.armW.up + e + 6]]);
+    P.set('arm' + side, false, true);
+    const sl = skin(nd, sw, 0, u1, 'round', 'round');
+    P.shape(sl.path, top.type === 'vest' ? top.shirt : top.color, 0);
+    P.line(edge(sl, sideToward(sl, S.root), .45, .95, 5), .8);   // the inner edge against the vest
+  }
   let o_fork = true, o_M0 = null, o_hold = { F: null, B: null };   // opts.fork (false: the hand grips, the page draws the fork, e.g. POPW.fork at info.forkGrip)
   function drawArm(P, g, ch, S, k, smears, holding, back) {
     const e = S.env || {};
