@@ -155,11 +155,16 @@ T.wobble = T.usher + 24 / 24;                        // the 3.6 s: he stops, pro
 T.invIn = T.wobble + 4 / 12;                         // ... a tiny wedding invitation flutters down onto the lectern (6 drawings) ...
 T.invLand = T.invIn + 6 / 12;
 T.stamp7 = T.invLand + 2 / 12;                       // ... he stamps it NOT TODAY (stamp_v2) and holds, proud, to "There"
+// v2: the NOT TODAY insert, in the pilot's grammar (a hard cut to a close re-framing of the live scene, its lines scaled
+// with it, cropped below his chin: never through his face; a hard cut back): from the wind-up, 2 s, back to the wide
+T.insIn = T.stamp7;
+T.insOut = T.stamp7 + 48 / 24;
 // §8 02:36 the cake, then the café
 T.walkOff = q12(w0(8, 'There'));                     // he walks off right ...
 T.trolley = q12(w0(8, 'save something'));            // ... and wheels a cake trolley in
 T.place = q12(w0(8, 'fragile'));                     // he lets go of the trolley and goes up on tiptoe; the dome comes down
 T.proud = q12(w0(8, 'meaningful'));
+T.heels = T.proud + 48 / 24;                         // v2: the hat set, a proud little double heel click (the pilot's), then he waits
 T.sag = q12(w0(8, 'isnt'));                          // the icing sags (6 steps on 2s)
 T.cafe = q12(w0(8, 'Imagine'));                      // the wing sags into the café (World museumToCafe, 18 drawings)
 T.cafeEnd = T.cafe + 18 / 12;
@@ -181,6 +186,8 @@ const SHOTS = [
   { id: '2G', t0: T.fold, what: 'the halves fold over into PRIOR PASS / NO PRIOR PASS ([1, 2])' },
   { id: '2H', t0: T.spiral, what: 'the cushion swells into the specialness spiral; push in on the bottle on its cushion' },
   { id: '2I', t0: T.cut7, what: 'MATCH CUT cushion to cushion: the shoes in the museum wing; the build, the stamp, the cake' },
+  { id: '2I.ins', t0: T.insIn, what: 'insert (6x): the stamp comes down out of frame onto the invitation: NOT TODAY' },
+  { id: '2I.wide', t0: T.insOut, what: 'back to the wing: the guard, proud, then off right on "There"' },
   { id: '2J', t0: T.cafe, what: 'the wing sags into the café; the voucher; two vouchers 3 WEEKS / 2 MONTHS' },
 ];
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
@@ -357,9 +364,21 @@ function sourceAt(g, t) { if (t < T.spiral) BDR.sourceCard(g, 96, 54, { n: '1, 2
 // the PRIOR PASS bottle (the left later card: BDR.conditions draws it at (650, 622), s 1.05) and the cushion that slides under it
 const PB = { x: 650, y: 622, s: 1.05, card: { x: 530, y: 340, w: 240, h: 300 } };
 const CU_S = 0.78, CU = POPW.cushionShape(CU_S);                 // velvetCushion 3/4 at s 0.78 (148 wide)
-function zoom6(t) { const e = ramp(t, T.push6, 12); return { z: lerp(1, Z6.z, e), cx: lerp(960, Z6.cx, e), cy: lerp(540, Z6.cy, e) }; }
+// v2 (retention): the board is never quite still. A slow drift on 2s: 3% over the build, about the screen point DRIFT.p
+// (so the titles keep clear of the source card), handed to the push; then 3% more on the PRIOR PASS card up to the
+// spiral. 2H's swell starts from where it ends (Z6E). No text moves out past the edge guard; nothing new is drawn.
+const DRIFT = { z: 0.03, p: { x: 960, y: 360 } };
+const driftE = (t, a, b) => clamp((fl12(t) - a) / (b - a), 0, 1);
+function board6(t) { const z = 1 + DRIFT.z * driftE(t, T.foldEnd, T.push6); return { z, cx: DRIFT.p.x + (960 - DRIFT.p.x) / z, cy: DRIFT.p.y + (540 - DRIFT.p.y) / z }; }
+function zoom6(t) {
+  if (t < T.push6) return board6(t);
+  const e = ramp(t, T.push6, 12), B = board6(T.push6);
+  if (e < 1) return { z: lerp(B.z, Z6.z, e), cx: lerp(B.cx, Z6.cx, e), cy: lerp(B.cy, Z6.cy, e) };
+  return { z: Z6.z * (1 + DRIFT.z * driftE(t, T.push6 + 12 / 12, T.spiral - 1 / 12)), cx: Z6.cx, cy: Z6.cy };
+}
 function withZoom(g, Z, fn) { g.save(); g.translate(960 - Z.cx * Z.z, 540 - Z.cy * Z.z); g.scale(Z.z, Z.z); fn(); g.restore(); }
-const Z6 = { z: 2.1, cx: PB.x, cy: PB.y - 90 }, toScreen6 = (x, y) => ({ x: 960 + (x - Z6.cx) * Z6.z, y: 540 + (y - Z6.cy) * Z6.z });
+const Z6 = { z: 2.1, cx: PB.x, cy: PB.y - 90 }, Z6E = { z: Z6.z * (1 + DRIFT.z), cx: Z6.cx, cy: Z6.cy };   // Z6E: 2G's last drawing
+const toScreen6 = (x, y) => ({ x: 960 + (x - Z6E.cx) * Z6E.z, y: 540 + (y - Z6E.cy) * Z6E.z });
 function bottleOnCushion(g, x, y, k, t) {   // k = the cushion's slide (0 off left .. 1 under); x, y = the card floor point
   const cx = x - (1 - k) * 360, top = { x: cx + CU.top.cx, y: y + CU.top.cy };
   POPW.velvetCushion(g, cx, y + 8, CU_S, { view: 'threeQuarter', lw: 2.5 });
@@ -398,12 +417,12 @@ function loopAt(g, t, extra) {
   return BDR.loop(g, null, Object.assign({ t: t - T.spiral, cues: C6, kicker: false, token, moreEvery: 3,
     under(gg, tt) {
       // from where 2G left it (zoomed 2.1 on the PRIOR PASS card) to the stair's base, 6 drawings
-      const sw = ramp(t, T.spiral, 6, easeOut), s = lerp(CU_S * Z6.z, BASE_S, sw), o0 = toScreen6(PB.x, PB.y + 18 + 8);
+      const sw = ramp(t, T.spiral, 6, easeOut), s = lerp(CU_S * Z6E.z, BASE_S, sw), o0 = toScreen6(PB.x, PB.y + 18 + 8);
       const x = lerp(o0.x, BASE.x, sw), y = lerp(o0.y, BASE.y - CU.top.cy / CU_S * s, sw);   // its front-of-base point
       POPW.velvetCushion(gg, x, y, s, { view: 'threeQuarter', lw: 2.5 * Math.max(1, s / 1.4) });
       if (tt < C6.steps[0]) {   // the bottle rides on it, then steps aside for the stair; it hops to the first landing
-        const ty = y + CU.top.cy / CU_S * s - 2 * sw + 6 * (1 - sw) * Z6.z, bx = x - (t >= T.stair ? 210 * ramp(t, T.stair, 4) : 0);
-        BDR.bottle(gg, bx, ty, lerp(PB.s * Z6.z, 0.6, sw), { colour: BT.forest });
+        const ty = y + CU.top.cy / CU_S * s - 2 * sw + 6 * (1 - sw) * Z6E.z, bx = x - (t >= T.stair ? 210 * ramp(t, T.stair, 4) : 0);
+        BDR.bottle(gg, bx, ty, lerp(PB.s * Z6E.z, 0.6, sw), { colour: BT.forest });
       }
     } }, extra || {}));
 }
@@ -458,7 +477,8 @@ function guardOpts(t) {   // -> POPP.figure opts for the guard in the wing (page
   if (t < T.stopT) return Object.assign(b8, { pose: 'trolley_v2', t: t - T.trolley, x: trolleyX(t) + GUARD_DX });
   if (t < T.place) return Object.assign(b8, { pose: 'trolley_stop_v2', t: t - T.stopT, x: GUARD8 });
   if (t < T.proud) return Object.assign(b8, { pose: 'place_v2', t: t - T.place, x: GUARD8 });
-  if (t < T.sag) return Object.assign(b8, { pose: 'hat_fix_v2', t: t - T.proud, x: GUARD8 });
+  if (t < T.heels) return Object.assign(b8, { pose: 'hat_fix_v2', t: t - T.proud, x: GUARD8 });
+  if (t < T.sag) return Object.assign(b8, { pose: 'heel_clicks_v2', t: t - T.heels, x: GUARD8 });
   if (t < T.cafe) return Object.assign(b8, { pose: 'look_up', t: t - T.sag, x: GUARD8, expr: 'deadpan' });
   const d = fl12(t) - T.cafe; return Object.assign(b8, { pose: 'walk', facing: 1, t: d, x: GUARD8 + d * 560 });   // off right as the café comes
 }
@@ -556,8 +576,11 @@ function invitation(g, t, cam) {   // the card in flight (before the landing) an
   }
   if (t >= STAMP_HIT && t < T.cafe) BDR.stamp(g, 'NOT TODAY', cam.x + STAMP_PT.x * k, cam.y + (STAMP_PT.y + 4) * k, { size: 13 * k, angle: -10, colour: BT.terracotta, seed: 9, t: t - STAMP_HIT });
 }
+// the insert's frame: the card left of centre, the lectern's lip and the stamp's face in the top half; its top edge
+// (768) is below his chin (about 747 at the slam) and the raised stamp (648) is out of frame, so it comes down into it
+const INS7 = POPW.frameOn(1196, 858, 6);
 function shot2I(t, g) {
-  const cam = t < T.pull7b ? camWing(t) : { x: 0, y: 0, scale: 1 };
+  const cam = t >= T.insIn && t < T.insOut ? INS7 : t < T.pull7b ? camWing(t) : { x: 0, y: 0, scale: 1 };
   const st = stageAt(t), k = cam.scale;
   const ts = [0, T.s1, T.s2, T.s3][st], pd = dk(t, ts), pop = st > 0 && pd < 2 ? (pd ? 0.75 : 0.25) : null;   // World's 2-drawing pop
   // World's lectern: empty from stage 3 (it pops with the stage), with its card once the card has landed
@@ -612,7 +635,7 @@ function drawAct(t, g) {
   else if (s === '2F') drawChoice(t, g, 2);
   else if (s === '2G') shot2G(t, g);
   else if (s === '2H') shot2H(t, g);
-  else if (s === '2I') shot2I(t, g);
+  else if (s.startsWith('2I')) shot2I(t, g);
   else if (s === '2J') shot2J(t, g);
 }
 
@@ -705,6 +728,8 @@ function buildCues() {
   C.cue('dome.in', T.domeIn, 'foley', 'the glass dome lowers from above (the guard on tiptoe)');
   C.cue('dome.down', T.domeDown, 'foley', 'the dome lands over the cake (glass)');
   C.cue('guard.proud', T.proud, 'sync', '"meaningful": he adjusts his hat');
+  [2, 5].forEach((d, i) => C.cue('guard.heel' + (i + 1), C.at('heel_clicks_v2', T.heels, d), 'foley', 'after the hat: a little proud heel click (' + (i + 1) + ' of 2, as in the pilot), then he waits'));
+  C.onesOf('heel_clicks_v2', T.heels, 'heel clicks');
   C.cue('icing.sag', T.sag, 'foley', '"isn\'t a thing at all": the icing sags');
   C.cue('cafe.morph', T.cafe, 'music', '"Imagine": the wing sags into the salmon café; café ambience in');
   C.cue('voucher.in', T.vIn, 'foley', '"hands you": a voucher comes to camera');
