@@ -1,0 +1,363 @@
+{
+ "about": "tools/listen_ep01.py --episode on audio/ep01_full_mix.wav",
+ "whisper": {
+  "word_errors": 5,
+  "words": 936,
+  "ops": [
+   "shu->shue",
+   "+some",
+   "someday->day",
+   "+thank",
+   "+you"
+  ],
+  "heard": "This is a very unusual museum. Its collection includes a $12 bottle of wine, a notebook containing absolutely nothing, and a pair of yellow shoes. None of these things is rare. None is particularly expensive. And this is Sam's wardrobe. Somewhere in your house, there's probably something you bought because you loved it and now refuse to use. Sam is saving these shoes for a special occasion. A friend's birthday? Too casual. Dinner on Friday? Maybe somewhere nicer. An ordinary Tuesday? Absolutely not. Apparently, the shoes have been promoted. Let's borrow something from the collection. Imagine you have a $12 bottle of wine. Tonight, a friend comes over for dinner. There's food on the table. Nothing particularly remarkable about the evening. Your friend is already there. You bought the bottle to enjoy it. Would you open it or save it for something better? Now, imagine you saved it. Another dinner comes along. The food's a little nicer. Same bottle. You remember turning it down last time. Are you more inclined to open it this time, or does it feel like this evening needs to be a little more special? That little scenario is inspired by an experiment from consumer researchers Jacqueline Rifkin and Jonah Berger. In their actual study, one group imagined deciding not to open the wine on a previous occasion. The comparison group wasn't given that earlier decision. When presented with another opportunity, the people who had imagined passing it up were more inclined to pass it up again. Across six studies, the researchers found that deciding not to use something can make it feel more special, particularly when we're saving it for later. They call this the specialness spiral. The more special it feels, the fewer occasions seem worthy of it. So we save it again. One tiny decision becomes the reason for the next, and the spiral continues. Nothing about Sam's shoes has changed. Not the material, not the stitching, not even the price. There are perfectly good reasons to save something. Maybe it's fragile, expensive to replace, or genuinely meaningful. But what if the thing you're saving isn't a thing at all? Imagine someone hands you a voucher for free cake and a drink at a French pastry cafe. One group gets three weeks to use it. Another gets two months. Which group do you think will actually eat the cake? Two months sounds like the safer bet. More chances to go, less pressure. You can even choose a day when you're particularly hungry. A separate group of 80 students made predictions about this very choice. They thought the longer deadline gave them a better chance of using the voucher. Then the researchers gave real vouchers to 64 other students. Of the 32 people with three weeks, 10 used it, about 31%. Of the 32 people with two months, only two used it, about 6%. The group with more time was less likely to get the cake. This was a real field experiment by Suzanne Shue and Ayelet Gnisi, published in 2010. Not a prediction. Actual voucher redemptions. It's a small experiment, but the reversal is striking. They call the broader pattern procrastination of enjoyable experiences. Apparently, we can procrastinate on pleasure as well as work. In a follow-up, people who hadn't redeemed their vouchers tended to report being busy and thinking they could still go later. Sam moves his cafe visit from Saturday to the next Saturday until there aren't any Saturdays left. Where exactly does Sam think he's getting all this extra time? Imagine a friend asks you to help them move house this afternoon. You immediately remember the laundry, the groceries, the emails, and the fact that you haven't eaten. Then they ask if you can do it next month instead. Suddenly, you're a very generous person. Next month is apparently inhabited by a version of you with no responsibilities. Meet future Sam. Psychologists Gal Zauberman and John Lynch studied this kind of expectation in a series of seven experiments. Their framework is called resource slack. Think of it as the time or money you believe you can spare without neglecting something else. In one experiment, students rated how much spare time and spare money they expected to have a month from now. They expected more of both, but especially time. That was the general pattern across their research. Today, you can see the appointments. Next month's inconveniences haven't introduced themselves yet. So future Sam accepts the moving day. He accepts another favor, a weekend project, and three completely unrelated invitations. He's also going to read those books, use that voucher, and finally wear the shoes. He's doing remarkably well, considering he hasn't arrived yet. Then next month becomes this month. The shoes feel more special than ever, and the day worthy of them is somehow still somewhere ahead. Welcome back to the museum. We've added a few new exhibits. A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated. Some exhibits don't even have objects in them. Just little signs explaining what was supposed to happen. Welcome to the museum of some day. Admission is free. The exhibits have one rule. Please do not touch. The shoes were never waiting for a better day on their own. Sam was deciding which days counted. It's Tuesday. Nothing is being celebrated. The weather is fairly unremarkable. Sam has somewhere to be. The yellow shoes are still there. Thank you."
+ },
+ "effects": [
+  {
+   "sound": "cork_pop",
+   "at": "a2.cork.pop1",
+   "t": 69.6667,
+   "frame": 1672,
+   "attack_frame": 1672,
+   "context": "a man talking calmly",
+   "unmasked_db": 17.3,
+   "p": 0.536,
+   "z": 2.08,
+   "alts": {
+    "a man talking calmly alone": 0.022,
+    "a man talking calmly and a drum hit": 0.442
+   }
+  },
+  {
+   "sound": "clink_1",
+   "at": "a2.clink.1",
+   "t": 72.9167,
+   "frame": 1750,
+   "attack_frame": 1750,
+   "context": "quiet chamber music",
+   "unmasked_db": 37.4,
+   "p": 1.0,
+   "z": 3.02,
+   "alts": {
+    "quiet chamber music alone": 0.0,
+    "quiet chamber music and a drum hit": 0.0
+   }
+  },
+  {
+   "sound": "cork_pop",
+   "at": "a2.cork.pop2",
+   "t": 87.9167,
+   "frame": 2110,
+   "attack_frame": 2110,
+   "context": "a man talking calmly",
+   "unmasked_db": 19.9,
+   "p": 0.861,
+   "z": 1.69,
+   "alts": {
+    "a man talking calmly alone": 0.005,
+    "a man talking calmly and a drum hit": 0.134
+   }
+  },
+  {
+   "sound": "clink_2",
+   "at": "a2.clink.2",
+   "t": 94.5,
+   "frame": 2268,
+   "attack_frame": 2268,
+   "context": "quiet chamber music",
+   "unmasked_db": 34.0,
+   "p": 1.0,
+   "z": 3.35,
+   "alts": {
+    "quiet chamber music alone": 0.0,
+    "quiet chamber music and a drum hit": 0.0
+   }
+  },
+  {
+   "sound": "fold",
+   "at": "a2.fold",
+   "t": 95.6667,
+   "frame": 2296,
+   "attack_frame": 2291,
+   "context": "a man talking calmly",
+   "unmasked_db": 25.1,
+   "p": 0.094,
+   "z": 0.78,
+   "alts": {
+    "a man talking calmly alone": 0.018,
+    "a man talking calmly and a drum hit": 0.888
+   }
+  },
+  {
+   "sound": "drill",
+   "at": "a2.wing.drill",
+   "t": 151.5,
+   "frame": 3636,
+   "attack_frame": 3636,
+   "context": "quiet chamber music",
+   "unmasked_db": 58.3,
+   "p": 1.0,
+   "z": 2.81,
+   "alts": {
+    "quiet chamber music alone": 0.0,
+    "quiet chamber music and a drum hit": 0.0
+   }
+  },
+  {
+   "sound": "thunk",
+   "at": "a2.wing.stage3",
+   "t": 155.8333,
+   "frame": 3740,
+   "attack_frame": 3740,
+   "context": "a man talking calmly",
+   "unmasked_db": 36.0,
+   "p": 0.984,
+   "z": 1.23,
+   "alts": {
+    "a man talking calmly alone": 0.0,
+    "a man talking calmly and a drum hit": 0.016
+   }
+  },
+  {
+   "sound": "stamp",
+   "at": "a2.guard.stamp",
+   "t": 159.625,
+   "frame": 3831,
+   "attack_frame": 3831,
+   "context": "a quiet room",
+   "unmasked_db": 4.2,
+   "p": 0.754,
+   "z": 0.58,
+   "alts": {
+    "a quiet room alone": 0.001,
+    "a quiet room and a drum hit": 0.245
+   }
+  },
+  {
+   "sound": "dome",
+   "at": "a2.dome.down",
+   "t": 166.5833,
+   "frame": 3998,
+   "attack_frame": 3998,
+   "context": "a man talking calmly",
+   "unmasked_db": 41.6,
+   "p": 0.119,
+   "z": 0.59,
+   "alts": {
+    "a man talking calmly alone": 0.025,
+    "a man talking calmly and a drum hit": 0.856
+   }
+  },
+  {
+   "sound": "stamp_2",
+   "at": "a2.stamp.3w",
+   "t": 184.5833,
+   "frame": 4430,
+   "attack_frame": 4430,
+   "context": "a man talking calmly",
+   "unmasked_db": -13.7,
+   "p": 0.292,
+   "z": 1.92,
+   "alts": {
+    "a man talking calmly alone": 0.075,
+    "a man talking calmly and a drum hit": 0.633
+   }
+  },
+  {
+   "sound": "stamp",
+   "at": "a2.stamp.2m",
+   "t": 187.1667,
+   "frame": 4492,
+   "attack_frame": 4492,
+   "context": "a man talking calmly",
+   "unmasked_db": 9.2,
+   "p": 0.78,
+   "z": 0.58,
+   "alts": {
+    "a man talking calmly alone": 0.003,
+    "a man talking calmly and a drum hit": 0.217
+   }
+  },
+  {
+   "sound": "bell_1",
+   "at": "a3.bell.1",
+   "t": 222.0833,
+   "frame": 5330,
+   "attack_frame": 5330,
+   "context": "a man talking calmly",
+   "unmasked_db": 34.5,
+   "p": 0.997,
+   "z": 2.8,
+   "alts": {
+    "a man talking calmly alone": 0.002,
+    "a man talking calmly and a drum hit": 0.002
+   }
+  },
+  {
+   "sound": "bell_2",
+   "at": "a3.bell.2",
+   "t": 228.4167,
+   "frame": 5482,
+   "attack_frame": 5482,
+   "context": "a man talking calmly",
+   "unmasked_db": 49.1,
+   "p": 0.994,
+   "z": 2.37,
+   "alts": {
+    "a man talking calmly alone": 0.0,
+    "a man talking calmly and a drum hit": 0.006
+   }
+  },
+  {
+   "sound": "flip",
+   "at": "a3.page.flip",
+   "t": 251.25,
+   "frame": 6030,
+   "attack_frame": 6031,
+   "context": "quiet chamber music",
+   "unmasked_db": 37.9,
+   "p": 1.0,
+   "z": 0.56,
+   "alts": {
+    "quiet chamber music alone": 0.0,
+    "quiet chamber music and a drum hit": 0.0
+   }
+  },
+  {
+   "sound": "loom",
+   "at": "a3.month.unfold",
+   "t": 276.5833,
+   "frame": 6638,
+   "attack_frame": 6670,
+   "context": "a man talking calmly",
+   "unmasked_db": 27.5,
+   "p": 0.175,
+   "z": 0.25,
+   "alts": {
+    "a man talking calmly alone": 0.365,
+    "a man talking calmly and a drum hit": 0.46
+   }
+  },
+  {
+   "sound": "bell_shop",
+   "at": "a3.bell.ring",
+   "t": 280.0,
+   "frame": 6720,
+   "attack_frame": 6720,
+   "context": "a man talking calmly",
+   "unmasked_db": 23.2,
+   "p": 0.949,
+   "z": 2.01,
+   "alts": {
+    "a man talking calmly alone": 0.005,
+    "a man talking calmly and a drum hit": 0.046
+   }
+  },
+  {
+   "sound": "teacup",
+   "at": "a4.clink",
+   "t": 370.0833,
+   "frame": 8882,
+   "attack_frame": 8882,
+   "context": "a quiet room",
+   "unmasked_db": 232.7,
+   "p": 0.997,
+   "z": 1.15,
+   "alts": {
+    "a quiet room alone": 0.0,
+    "a quiet room and a drum hit": 0.003
+   }
+  },
+  {
+   "sound": "swing_page",
+   "at": "a4.cut.D1",
+   "t": 371.0,
+   "frame": 8904,
+   "attack_frame": 8895,
+   "context": "a man talking calmly",
+   "unmasked_db": 52.2,
+   "p": 0.056,
+   "z": 0.65,
+   "alts": {
+    "a man talking calmly alone": 0.719,
+    "a man talking calmly and a drum hit": 0.225
+   }
+  },
+  {
+   "sound": "bounce",
+   "at": "a4.stack.box",
+   "t": 376.4167,
+   "frame": 9034,
+   "attack_frame": 9034,
+   "context": "a man talking calmly",
+   "unmasked_db": 8.5,
+   "p": 0.929,
+   "z": 2.32,
+   "alts": {
+    "a man talking calmly alone": 0.018,
+    "a man talking calmly and a drum hit": 0.053
+   }
+  },
+  {
+   "sound": "box",
+   "at": "a5.lid.snap",
+   "t": 428.2917,
+   "frame": 10279,
+   "attack_frame": 10278,
+   "context": "a man talking calmly",
+   "unmasked_db": 21.7,
+   "p": 0.949,
+   "z": 0.59,
+   "alts": {
+    "a man talking calmly alone": 0.003,
+    "a man talking calmly and a drum hit": 0.048
+   }
+  },
+  {
+   "sound": "scuff",
+   "at": "a5.scuff",
+   "t": 455.25,
+   "frame": 10926,
+   "attack_frame": 10926,
+   "context": "a quiet room",
+   "unmasked_db": 19.6,
+   "p": 0.976,
+   "z": 0.66,
+   "alts": {
+    "a quiet room alone": 0.0,
+    "a quiet room and a drum hit": 0.024
+   }
+  }
+ ],
+ "bells": [
+  {
+   "at": "a3.bell.1",
+   "t": 222.0833,
+   "music_before_lufs": -27.8,
+   "music_through_bell_lufs": -38.9,
+   "music_dip_db": 11.2,
+   "bell_unmasked_db": 34.5
+  },
+  {
+   "at": "a3.bell.2",
+   "t": 228.4167,
+   "music_before_lufs": -27.3,
+   "music_through_bell_lufs": -37.4,
+   "music_dip_db": 10.1,
+   "bell_unmasked_db": 49.1
+  }
+ ],
+ "dead_cuts": {
+  "wing": {
+   "from_s": 151.506,
+   "to_s": 175.917,
+   "music_stem_peak_dbfs": -234.0
+  },
+  "cloud C": {
+   "from_s": 367.837,
+   "to_s": 380.612,
+   "music_stem_peak_dbfs": -234.0
+  }
+ },
+ "timeline": "not run: out/ep01_full.mp4 does not exist yet"
+}

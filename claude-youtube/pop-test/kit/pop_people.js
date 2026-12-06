@@ -1935,6 +1935,103 @@
     PBK({ root: [1.40, -.90], lean: -10, skew: -3, head: { tilt: -10, dx: -.03 }, expr: 'o', lB: lg(1.30, 0, 4), lF: lg(1.66, -.02, -10), aF: am(.56, -.30, 'open', -1, -30, 'front'), aB: am(-.50, .40, 'open', 1, 20, 'back'), fr: 2, fol: .5 }),   // 1 catches himself, short of the edge: arms out
     PBK({ root: [1.47, -.96], lean: -3, head: { tilt: 8 }, expr: 'meh', lB: lg(1.34, 0, -2), lF: lg(1.62, 0, 3), aF: am(.10, .86, 'relax', -1, 4, 'front'), aB: am(-.06, .90, 'relax', -1, 2, 'back'), fr: 2 }),   // 2 straightens up, the arms come down
     PBK({ root: [1.48, -.975], lean: 0, turn: .3, tuck: .7, head: { tilt: 10, dx: .03 }, expr: 'meh', lB: lg(1.35, 0, -2), lF: lg(1.59, 0, 3), aF: am(-.02, .95, 'relax', -1, 2, 'front'), aB: am(-.05, .95, 'relax', -1, 2, 'back'), fr: 6, settle: 1 })] };   // 3 standing, looking at where it went
+  // ---- Ep01 §18 (Look B, act 5 G1/G2): Tuesday. Calm, no guilt. Staged in World's wardrobe master at scale 1 (box
+  // 'closed' on the dresser, the pair inside at SHOE_SPOT (960, 606.9)), Sam facing -1 at EP01.SAM_SCALE .93, in socks.
+  // tuesday_go_v2 plays at WA.mark (1520, 930) and ends with his root on the lid mark TG.M (1170, 930); lid_open_v2 and
+  // lift_v2 play AT the lid mark. Aims are set px from the mark they play at (TGP), so the hands land on World's points:
+  // the closed lid's front (953.8, 588.7), the lid front as the lid opens (POPW.shoeBox lid .45: (962.4, 513.8), 1:
+  // (987.5, 465.9)), the pair's laces in the box (near shoe (960, 560.9), far shoe (978, 542.7) = SHOE_SPOT + World's
+  // display-pair laces (0, -46) / (18, -64.2) at s 1). opts.aimF / aimB still override any of them.
+  const TG = { M0: 1520, M: 1170, S: .93, L: 318 * .93 };
+  TG.T = (TG.M0 - TG.M) / TG.L;                                            // the walk's travel in legs (1.1835)
+  const TGP = (m, X, Y) => [(m - X) / TG.S, (Y - 930) / TG.S];             // a set point -> ap from mark m (facing -1)
+  const TGA = (X, Y, ao, x2) => Object.assign({ at: 'aim', ap: TGP(TG.M, X, Y), ao, s: 'grip', b: -1, r: 0, ra: 0, hi: 'aim', z: 'front' }, x2);   // from the lid mark
+  const TGK = (x2) => X(SAM1, X({ turn: .36, tuck: .55, expr: 'calm', lF: lg(-.30, 0, -4), lB: lg(.26, 0, 6) }, x2));   // the stance at the lid mark
+  const TGH = (dx) => ({ aF: am(-.04 + dx, .94, 'relax', -1, 4), aB: am(-.06 - dx, .94, 'relax', -1, 3, 'back') });   // arms hanging, a small swing
+  const TGF = (x, y, a) => lg(TG.T + x, y || 0, a || 0);                    // a foot relative to the lid mark (in tuesday_go_v2's frame)
+  // the held pair: the front hand on the near shoe's laces; info.pairHeld = the pair's ground point (POPW.shoes 'display',
+  // at s = the wardrobe's scale: the box draws it at s 1) = handF + (0, 46) set px; the back hand on the far shoe's laces
+  const PRL = [0, 46 / TG.S], PRB = [-18 / TG.S, -64.2 / TG.S];            // local offsets: near laces -> ground; ground -> far laces
+  const PAIR2 = (gx, gy, x2F, x2B) => {   // both hands on a pair whose ground point is at set px (gx, gy)
+    const g0 = TGP(TG.M, gx, gy), nF = [g0[0], g0[1] - PRL[1]], nB = add(g0, PRB);
+    return { aF: Object.assign({ at: 'aim', ap: nF, ao: [-.30, -.42], s: 'grip', b: -1, r: 0, ra: 52, hi: 'aim', po: PRL, z: 'front' }, x2F),
+      aB: Object.assign({ at: 'aim', ap: nB, ao: [-.34, -.40], s: 'grip', b: -1, r: 0, ra: 56, hi: 'aim', z: 'back' }, x2B) };
+  };
+  // ... or cradled at his chest: the palms up under the soles (the near hand under the near shoe's sole, the far one
+  // under the far shoe), info.handF = just under the near sole
+  const PAIRC = (gx, gy, x2F, x2B) => {
+    const nF = TGP(TG.M, gx + 2, gy + 6), nB = TGP(TG.M, gx + 34, gy - 14);
+    return { aF: Object.assign({ at: 'aim', ap: nF, ao: [-.34, .04], s: 'relax', b: -1, r: 0, ra: -8, flip: false, hi: 'aim', po: sub(TGP(TG.M, gx, gy), nF), z: 'front' }, x2F),
+      aB: Object.assign({ at: 'aim', ap: nB, ao: [-.34, .04], s: 'relax', b: -1, r: 0, ra: -8, flip: true, hi: 'aim', z: 'back' }, x2B) };
+  };
+  V2.tuesday_go_v2 = { loop: false, follow: true, hero: 10, travel: TG.T, keys: [
+    X(SAM1, { expr: 'calm', fr: 4 }),                                                                                                   // 0 (= stand_v2 0, calm)
+    X(SAM1, { head: { tilt: 12, dx: .04 }, expr: 'calm', fr: 2 }),                                                                      // 1 the eyes go to the box
+    X(SAM1, { head: { tilt: 17, dx: .05 }, shrug: .06, tst: 1.01, expr: 'calm', fr: 4 }),                                                // 2 on it: a breath in
+    X(SAM1, { head: { tilt: 16, dx: .05 }, expr: 'calm', fr: 6, settle: 1 }),                                                            // 3 held: he decides
+    X(SAM1, X(TGH(-.12), { root: [.06, -.975], lean: 3, head: { tilt: 14, dx: .04 }, expr: 'calm', lB: lg(-.13, 0, -2), lF: lg(.26, -.07, -12), fr: 2 })),   // 4 the near foot lifts
+    X(SAM1, X(TGH(-.24), { root: [.30, -.955], lean: 5, head: { tilt: 13, dx: .04 }, expr: 'calm', lB: lg(-.13, -.02, 14), lF: lg(.66, -.06, -8), fr: 2 })),  // 5 step 1, in the air
+    X(SAM1, X(TGH(-.30), { root: [.46, -.94], lean: 4, head: { tilt: 14, dx: .04 }, expr: 'calm', lB: lg(-.10, -.04, 26), lF: TGF(-.30, 0, -8), fr: 2 })),    // 6 step 1 lands
+    X(SAM1, X(TGH(.12), { root: [.80, -.985], lean: 6, head: { tilt: 15, dx: .04 }, expr: 'calm', lF: TGF(-.30), lB: lg(.78, -.10, -6), fr: 2 })),            // 7 passing
+    X(SAM1, { root: [1.06, -.95], lean: 8, head: { tilt: 18, dx: .05 }, expr: 'calm', lF: TGF(-.30, -.02, 16), lB: TGF(.26, 0, -6),
+      aF: am(.40, .52, 'relax', -1, -16), aB: am(-.18, .90, 'relax', -1, 8, 'back'), fr: 2 }),                                          // 8 step 2 lands; the hand comes up
+    X(SAM1, { root: [TG.T - .01, -.965], lean: 11, bend: 3, turn: .36, tuck: .55, head: { tilt: 20, dx: .05 }, expr: 'calm', lF: TGF(-.30, 0, -4), lB: TGF(.26, 0, 6),
+      aF: { at: 'aim', ap: TGP(TG.M0, 962, 568), ao: [-.62, .14], s: 'relax', b: -1, r: 0, ra: -8, hi: 'aim', z: 'front' }, aB: am(-.06, .94, 'relax', -1, 3, 'back'), fr: 2 }),   // 9 arrives
+    X(SAM1, { root: [TG.T, -.97], lean: 10, bend: 4, turn: .36, tuck: .55, head: { tilt: 21, dx: .05 }, expr: 'calm', lF: TGF(-.30, 0, -4), lB: TGF(.26, 0, 6),
+      aF: { at: 'aim', ap: TGP(TG.M0, 953.8, 590), ao: [-.62, .10], s: 'grip', b: -1, r: 0, ra: -10, hi: 'aim', z: 'front' }, aB: am(-.06, .94, 'relax', -1, 3, 'back'), fr: 8, settle: 1 })] };   // 10 the hand on the lid
+  // lid_open_v2, at the lid mark: the fingers under the lid's front, it lifts back. Drive World's lid from the drawing:
+  // lid 0, .45, 1, 1, 1 (TG.lid); info.handF = the lid front on 0-2
+  TG.lid = [0, .45, 1, 1, 1];
+  V2.lid_open_v2 = { loop: false, follow: true, hero: 2, keys: [
+    TGK({ root: [0, -.968], lean: 10, bend: 4, shrug: .04, head: { tilt: 21, dx: .05 }, aF: TGA(953.8, 591, [-.62, .12], { ra: -12 }), aB: am(-.06, .94, 'relax', -1, 3, 'back'), fr: 2 }),       // 0 fingers under the lip
+    TGK({ root: [0, -.975], lean: 8, bend: 3, head: { tilt: 12, dx: .05 }, aF: TGA(962.4, 513.8, [-.50, .34], { ra: -38 }), aB: am(-.04, .94, 'relax', -1, 4, 'back'), fr: 2 }),                  // 1 lifting (lid .45)
+    TGK({ root: [0, -.98], lean: 7, bend: 2, tst: 1.02, head: { tilt: 8, dx: .05 }, aF: TGA(987.5, 465.9, [-.22, .58], { s: 'relax', ra: -72 }), aB: am(-.04, .94, 'relax', -1, 4, 'back'), fr: 2 }),   // 2 pushed back (lid 1)
+    TGK({ root: [0, -.975], lean: 8, bend: 3, head: { tilt: 18, dx: .05 }, aF: TGA(1046, 596, [-.55, .16], { s: 'relax', ra: 10 }), aB: am(-.05, .94, 'relax', -1, 3, 'back'), fr: 2 }),   // 3 lets go
+    TGK({ root: [0, -.972], lean: 9, bend: 3, head: { tilt: 23, dx: .05 }, aF: TGA(1072, 632, [-.50, .02], { s: 'relax', ra: 6 }), aB: am(-.05, .94, 'relax', -1, 3, 'back'), fr: 8, settle: 1 })] };   // 4 a hand on the dresser top; looks in
+  // lift_v2, at the lid mark (lid 1): he leans in, both hands go in, a held CONTACT (6 frames: the first touch, the
+  // 00:26 hand-short resolved), the pair comes up to his chest and he looks at it. Small and private, no grin. Drawings
+  // 0-3 the pair is World's (in the box, contents 'shoes'); from 4 the page draws it in his hands (contents 'empty'):
+  // holdF as a function gets arg.pair, or info.pairHeld, = its ground point for POPW.shoes(g, x, y, k, {pose: 'display'})
+  // (k = the wardrobe's scale), drawn between his far hand and his near hand. info.handF / handB = the near / far shoe's
+  // laces (on 3, exactly World's: (960, 560.9) / (978, 542.7)).
+  V2.lift_v2 = { loop: false, follow: true, hero: 3, keys: [
+    TGK({ root: [0, -.965], lean: 14, bend: 4, head: { tilt: 26, dx: .06 }, aF: TGA(1068, 632, [-.50, .02], { s: 'relax', ra: 6 }), aB: am(-.04, .94, 'relax', -1, 3, 'back'), fr: 4 }),   // 0 leans in a touch
+    TGK(X(PAIR2(1012, 592, { s: 'open', ra: 26 }, { s: 'open', ra: 30 }), { root: [0, -.962], lean: 15, bend: 5, head: { tilt: 26, dx: .06 }, fr: 2 })),                     // 1 both hands go in
+    TGK(X(PAIR2(960, 586, { s: 'open', ra: 40 }, { s: 'open', ra: 44 }), { root: [0, -.96], lean: 16, bend: 5, head: { tilt: 27, dx: .06 }, fr: 2 })),                     // 2 hovering, just over the pair
+    TGK(X(PAIR2(960, 606.9), { root: [0, -.958], lean: 16, bend: 5, sq: [1.01, .99], head: { tilt: 28, dx: .06 }, fr: 3 })),                                              // 3 CONTACT (6 frames)
+    TGK(X(PAIR2(972, 560, { ra: 40 }, { ra: 44 }), { root: [0, -.97], lean: 11, bend: 3, head: { tilt: 26, dx: .06 }, fr: 2 })),                                           // 4 up out of the box
+    TGK(X(PAIR2(1030, 550, { ra: 24 }, { ra: 28 }), { root: [0, -.978], lean: 5, bend: 1, head: { tilt: 24, dx: .05 }, fr: 2 })),                                          // 5 toward him
+    TGK(X(PAIRC(1058, 566), { root: [0, -.982], lean: 3, tuck: .65, head: { tilt: 28, dx: .04 }, fr: 4 })),                                                               // 6 at his chest, cradled
+    TGK(X(PAIRC(1059, 564), { root: [0, -.984], lean: 3, tuck: .7, shrug: -.03, head: { tilt: 31, dx: .04 }, fr: 12, settle: 1 }))] };                                     // 7 he looks at it (held)
+  // lace_v2 (§18, G1b/G3): seated on the bench (opts.seat, facing +1, shoes 'yellow'), he laces the far foot's shoe (B),
+  // then the near one (F): reach, pinch the ends, pull them snug, cross, the loop, through, THE BOW PULL (on 1s), a pat;
+  // over to the other shoe; the same; a hand on each. Hero shoes on (World's POPW.shoe), the hem lifted (HERO.hem); each
+  // drawing carries its laces {B, F} (opts.shoeLaces overrides). 'held' = the ends (or, in the bow pull, the loops) in
+  // his hands: the page draws them from info.shoeB / shoeF .knot to info.handF / handB (both at the palms here), a sag
+  // while pinched, straight when pulled (lace_v2.taut lists those drawings). Hands: foot-relative (ft / fo) at the
+  // hero shoe's knot (LKN, hand sizes from the ankle point).
+  const LKN = [.308, -.41];
+  const LK = X(SB, { turn: .45, lean: 36, arch: .14, head: { tilt: 28, dx: .04 }, expr: 'calm', lF: lg(.12, 0, 0, 1), lB: lg(.52, 0, -4, 1, { r: .7 }) });
+  const LH = (ft, d, s, r, z) => ({ ft, fo: [LKN[0] + d[0], LKN[1] + d[1]], s, b: 1, r, z, hi: 'palm' });
+  const LCY = (ft, other, tied) => {   // one shoe: 9 drawings
+    const L = st => ft === 'B' ? { B: st, F: other } : { B: other, F: st }, tl = ft === 'F' ? -2 : 0;
+    return [
+      X(LK, { lean: 34, head: { tilt: 26 + tl }, laces: L('loose'), aF: LH(ft, [.16, -.40], 'open', -40, 'front'), aB: LH(ft, [-.18, -.42], 'open', -20, 'back'), fr: 2 }),      // reach
+      X(LK, { lean: 37, head: { tilt: 29 + tl }, laces: L('held'), aF: LH(ft, [.08, -.10], 'grip', -30, 'front'), aB: LH(ft, [-.10, -.12], 'grip', -20, 'back'), fr: 2 }),     // pinch the ends
+      X(LK, { lean: 33, head: { tilt: 26 + tl }, shrug: .06, laces: L('held'), aF: LH(ft, [.30, -.52], 'fist', -50, 'front'), aB: LH(ft, [-.26, -.50], 'fist', -10, 'back'), fr: 2 }),   // pull them snug
+      X(LK, { lean: 37, head: { tilt: 30 + tl }, laces: L('held'), aF: LH(ft, [.06, -.24], 'grip', -40, 'front'), aB: LH(ft, [-.02, -.30], 'grip', -20, 'back'), fr: 2 }),     // cross, the first knot
+      X(LK, { lean: 37, head: { tilt: 30 + tl }, laces: L('loop'), aF: LH(ft, [.14, -.30], 'grip', -50, 'front'), aB: LH(ft, [-.12, -.18], 'grip', -10, 'back'), fr: 2 }),      // the loop
+      X(LK, { lean: 38, head: { tilt: 31 + tl }, laces: L('loop'), aF: LH(ft, [.12, -.28], 'grip', -50, 'front'), aB: LH(ft, [.02, -.16], 'grip', -30, 'back'), fr: 2 }),       // through
+      X(LK, { lean: 35, head: { tilt: 28 + tl }, sq: [1.01, .99], laces: L('held'), aF: LH(ft, [.36, -.44], 'fist', -60, 'front'), aB: LH(ft, [-.28, -.40], 'fist', 0, 'back'), ones: 2 }),    // THE BOW PULL (1s)
+      X(LK, { lean: 33, head: { tilt: 26 + tl }, shrug: .05, laces: L('held'), aF: LH(ft, [.50, -.60], 'fist', -70, 'front'), aB: LH(ft, [-.38, -.56], 'fist', 6, 'back'), ones: 2 }),   // pulled tight (1s): the loops still in his fists
+      X(LK, { lean: 35, head: { tilt: 27 + tl }, laces: L('tied'), aF: LH(ft, [.16, -.08], 'relax', -20, 'front'), aB: LH(ft, [-.12, -.06], 'relax', -10, 'back'), fr: 3 })];   // a pat
+  };
+  V2.lace_v2 = { loop: false, follow: true, heroShoes: true, hero: 6, keys: [].concat(
+    LCY('B', 'loose'),
+    [X(LK, { lean: 32, head: { tilt: 24 }, laces: { B: 'tied', F: 'loose' }, aF: LH('F', [.30, -.70], 'open', -40, 'front'), aB: LH('F', [-.10, -.72], 'open', -20, 'back'), fr: 2 })],   // over to the other shoe
+    LCY('F', 'tied'),
+    [X(LK, { lean: 24, arch: .1, head: { tilt: 24 }, laces: { B: 'tied', F: 'tied' }, aF: { kn: 'F', ko: [.1, -.35], s: 'relax', b: 1, r: -10, z: 'front' }, aB: { kn: 'B', ko: [0, -.35], s: 'relax', b: 1, r: -10, z: 'back' }, fr: 8, settle: 1 })]) };   // hands on his knees: done, a look at them
+  V2.lace_v2.taut = [2, 6, 7, 12, 16, 17];   // the 'held' drawings where the ends are pulled straight (the rest sag): snug, and the bow pull
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton
@@ -2168,6 +2265,10 @@
     const sh = ch.shoes || { type: 'trainer', color: '#fff' }, Sz = ch.shoe * (sh.big ? 1.08 : 1), G = ch.ankle;
     g.save(); g.translate(ank[0], ank[1]); g.rotate(a || 0);
     const k = Sz;
+    if (opt && opt.hero && sh.type === 'lace' && !sh.half && (sh.color === 'shoe' || sh.worn) && W.POPW && W.POPW.shoe) {   // Ep01 §18: the hero shoe
+      const r = P.skip || P.on || P.deferring || P.tint ? null : drawHeroShoe(P, g, sh, k, G, opt);
+      if (r !== null) { g.restore(); const out = {}; for (const n in r) out[n] = add(ank, rot([r[n].x, r[n].y], a || 0)); return out; }
+    }
     if (sh.type === 'sock') drawSock(P, g, sh, k, G, opt && opt.shin ? rot(opt.shin, -(a || 0)) : null, opt && opt.wa);
     else if (sh.type === 'lace' && sh.half) {
       // v2 'half': the toe is in, the heel is not. The shoe sits .12 shoe forward with its heel counter trodden flat,
@@ -2235,6 +2336,20 @@
       if (chunky) P.line(curve([[-.26 * k, G - .08 * k], [.3 * k, G - .085 * k], [.74 * k, G - .08 * k]]), .9);
     }
     g.restore();
+  }
+
+  // Ep01 §18 hero shoes: World's POPW.shoe side view on the foot (opts.shoeLaces / heroShoes), the same pair as World's
+  // display pair (E9), at World's size (POPP Sam at scale S wears s = S x EP01.SAM_SHOE = 1.07 per unit of scale), its
+  // ground on POPP's ground line, heel and toe centred on POPP's own shoe. Lace states: 'tied' (the bow) | 'loop' (one
+  // bunny ear, the other end loose) | 'loose' (both ends down the sides and on the floor) | 'held' (no ends: the page
+  // draws them from info.shoeX.knot to the hands). Yellow, scuffed (leg F) and battered all go through it.
+  const HERO = { s: 1.07, x: .2175, hem: .34 };   // s per (ch.shoe / 122); the shoe's ground point x (shoe units); the seated hem lift
+  function drawHeroShoe(P, g, sh, k, G, opt) {
+    const st = opt.hero === true ? 'tied' : opt.hero, o = { view: 'side', lw: P.lw, laces: st === 'held' ? 'tied' : st };
+    if (st === 'held') o.bow = false;
+    if (sh.worn) o.battered = true;
+    if (sh.scuff) { o.scuff = true; if (opt.t != null) o.t = opt.t; else o.scuffFrame = 0; }
+    return W.POPW.shoe(g, HERO.x * k, G, HERO.s * k / 122, o);
   }
 
   // ------------------------------------------------------------------ head (local: base of skull at origin, +x face, units of head height)
@@ -2737,6 +2852,14 @@
   //      Returns the prop's working point: the stamp's face, the cup's rim, the spout's tip, the pen's tip,
   //      the card's or plate's centre. A function draws your own prop: (g, {wrist, fist, angle, H, side}) in page px.
   const PROP_WHITE = '#F6EEDC';
+  // info.handF / handB: by default .6 hand along the forearm from the wrist; aX.hi 'palm' (Ep01 §11) = the drawn palm's
+  // centre; aX.hi 'aim' (Ep01 §18) = the aimed point itself (wrist - ao x H: exact while the arm reaches it, and it moves
+  // with the wrist when the reach clamps it)
+  function handInfoPt(q, wr, ang, endT, H) {
+    if (q.hi === 'palm') return add(wr, rot([.30 * H, 0], ang));
+    if (q.hi === 'aim') { const ao = q.ao || [0, 0]; return sub(wr, [ao[0] * H, ao[1] * H]); }
+    return endT ? add(wr, mul(endT, H * .6)) : add(wr, rot([.6 * H, 0], ang));
+  }
   function drawHeld(P, g, ch, kind, wr, ang, H, q, side) {
     const d = [Math.cos(ang), Math.sin(ang)], n = perp(d), fc = add(wr, mul(d, .30 * H));
     const L = (u, v, c) => { const r = add(fc, add(mul(d, u * H), mul(n, v * H))); return c ? [r[0], r[1], 1] : r; };
@@ -2749,6 +2872,7 @@
       // (origin = its centre, 300 wide): card {x, y, rot, s, sy, w, h} (sy < 1: lying flat; World's pose {sy}). The card's x
       // axis runs away from the fist.
       const cc = q.cs ? cardFrame() : null;
+      if (q.po && (q.hi === 'aim' || q.hi === 'palm')) arg.pair = pt(add(handInfoPt(q, wr, ang, null, H), q.po));   // Ep01 §18: the held pair's ground point
       if (cc) { const c = pt(cc.c), ex = sub(pt(add(cc.c, d)), c), mir = M.a * M.d - M.b * M.c < 0, w = cc.w * dist(a, pt(add(fc, mul(d, H)))) / H;
         arg.card = { x: c[0], y: c[1], rot: Math.atan2(mir ? -ex[1] : ex[1], mir ? -ex[0] : ex[0]), s: w / 300, sy: q.csy || 1, w, h: w * cc.h / cc.w }; }
       g.save(); g.setTransform(o_M0); const r = kind(g, arg); g.restore();
@@ -3021,6 +3145,15 @@
     const P = new Painter(g, lw, parseAbsent(o.absent), o.absentColor, o.layer, o.absentFill);
     if (ch.tint) P.tint = mkTint(ch.tint);
     const S = skeleton(ch, p, env);
+    // Ep01 §18: hero shoes (opts.shoeLaces {B, F} | a state for both | heroShoes true; a pose's def.heroShoes with its
+    // keys' laces {B, F}) and the trouser hem (opts.hem | a key's hem, shoe lengths above the ankle point, a number or
+    // {B, F}; seated with hero shoes it defaults to HERO.hem)
+    if (ch.ep && ch.shoeStates && (o.shoeLaces != null || o.heroShoes || def.heroShoes) && o.heroShoes !== false) {
+      const sl = o.shoeLaces != null ? o.shoeLaces : p.laces || 'tied', one = v => v === true || v == null ? 'tied' : v;
+      S.hero = isObj(sl) ? { B: one(sl.B), F: one(sl.F) } : { B: one(sl), F: one(sl) }; S.heroT = o.t;
+    }
+    { const hm = o.hem != null ? o.hem : p.hem != null ? p.hem : S.hero && p.seat ? HERO.hem : null;
+      if (hm != null && hm !== false) S.hem = isObj(hm) ? hm : { B: hm, F: hm }; }
     const fol = followOf(def, pk, ch0, pn, o, p, S, env);
     if (fol) S.fol = fol;
     if (view) S.view = view;
@@ -3055,6 +3188,8 @@
       const Lg = S.lF, t = norm(sub(Lg.knee, Lg.hip)), hw = ((ch.bottom || {}).w ? ch.bottom.w[0] : ch.legW.thigh * 1.2) * .5;
       out.lap = tp(add(lerp2(Lg.hip, Lg.knee, .55), [t[1] * hw, -t[0] * hw]));
     }
+    for (const sd of ['F', 'B']) { const q = p['a' + sd]; if (q && q.po && info['hand' + sd]) { out.pairHeld = tp(add(info['hand' + sd], q.po)); break; } }   // Ep01 §18 (lift_v2)
+    if (S.hero) for (const sd of ['B', 'F']) if (S.hero['a' + sd]) { const a = S.hero['a' + sd], r = {}; for (const n in a) r[n] = tp(a[n]); out['shoe' + sd] = r; }   // Ep01 §18: hero shoes' anchors
     if (S.carry) { out.carry = tp(S.carry); out.carryScale = scale * (o.carryK || 1); out.carryFlip = facing < 0; }   // Ep01 §7
     if (V2_NAMES.includes(pn) || o.tips) for (const sd of ['F', 'B']) if (P.extra['tip' + sd]) out['tip' + sd] = tp(P.extra['tip' + sd]);   // v2: a pointing fingertip (finger_push)
     if (ch.ep) {   // Ep01 cast: toe tips (for World's shoe props and the scuff) and the hat top
@@ -3169,7 +3304,18 @@
       P.line(across(so, .02, 0), .9);
       if (ch.socks.stripe) P.line(across(so, .22, 0), 2.2, ch.socks.stripe);
     };
-    const shoe = s => { const Lg = S['l' + s], ch = (S.feetCh && S.feetCh[s]) || ch0; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else drawShoe(P, g, s === 'B' && ch.shoes && ch.shoes.scuff ? Object.assign({}, ch, { shoes: Object.assign({}, ch.shoes, { scuff: 0 }) }) : ch, Lg.ank, Lg.a, sockFoot(s) ? { shin: mul(nAt(nd[s], 1).t, -1), wa: ch.legW.ankle * .56 } : {}); };   // Ep01: the scuff is on leg F's toe only; v2: per-foot states
+    const shoe = s => { const Lg = S['l' + s], ch = (S.feetCh && S.feetCh[s]) || ch0; P.set('shoe' + s); if (S.view) drawShoeEnd(P, g, ch, Lg.ank, Lg.ank[0] < S.root[0] ? -1 : 1, S.view); else if ((ch.shoes || {}).type === 'welly') drawWelly(P, g, ch, nd[s], Lg); else { const hr = drawShoe(P, g, s === 'B' && ch.shoes && ch.shoes.scuff ? Object.assign({}, ch, { shoes: Object.assign({}, ch.shoes, { scuff: 0 }) }) : ch, Lg.ank, Lg.a, Object.assign(sockFoot(s) ? { shin: mul(nAt(nd[s], 1).t, -1), wa: ch.legW.ankle * .56 } : {}, S.hero && S.hero[s] ? { hero: S.hero[s], t: S.heroT } : {})); if (hr) S.hero['a' + s] = hr; } };   // Ep01: the scuff is on leg F's toe only; v2: per-foot states
+    // Ep01 §18: a hem lifted over a shoe (opts.hem, in shoe lengths above the ankle point) shows the sock between it and
+    // the shoe's collar: a tube centred on the hero shoe's collar at the bottom and on the shin at the top, a few ribs
+    function hemSock(s) {
+      const Lg = S['l' + s], k = ch0.shoe, sk0 = (ch0.shoeStates && ch0.shoeStates.socks) || { color: (ch0.socks || {}).color || '#cfc8bc' };
+      const col = sk0.color, shd = sk0.shade || shade(col, -.14), u = norm(sub(Lg.knee, Lg.ank)), fx = rot([1, 0], Lg.a || 0);
+      let px = [-u[1], u[0]]; if (dot(px, fx) < 0) px = mul(px, -1);
+      const b0 = add(Lg.ank, rot([-.072 * k, -.10 * k], Lg.a || 0)), t0 = add(add(Lg.ank, mul(u, (S.hem[s] + .06) * k)), mul(px, -.02 * k));
+      const hb = .19 * k, ht = .17 * k, P4 = [add(b0, mul(fx, -hb)), add(t0, mul(px, -ht)), add(t0, mul(px, ht)), add(b0, mul(fx, hb))];
+      P.set('leg' + s); P.shape([poly(P4, true)], col, 1);
+      for (const t of [-.5, 0, .5]) P.line(seg(add(lerp2(P4[0], P4[3], .5 + t * .5), mul(u, .04 * k)), lerp2(P4[1], P4[2], .5 + t * .5)), .55, shd);
+    }
     // a socked foot: the trouser hem rides .06 shoe above the ankle point so the sock's ribbed cuff shows (Ep01 full production)
     function sockFoot(s) { const c = (S.feetCh && S.feetCh[s]) || ch0; return !!(c.shoes && c.shoes.type === 'sock'); }
     for (const s of order) {
@@ -3179,10 +3325,11 @@
       if (sm && !P.skip) drawLimbSmear(P, g, ch, S, 'l' + s, sm, wide ? bot.color : legCol, wide ? bot.w[2] * .8 : ch.legW.ankle * 2.2);
       if (wide) {
         if (crop) { P.set(part); P.shape([skin(nd[s], lwf, .45, 1, 'flat', 'round').path], ch.skin, 0); socks(s); }
+        if (S.hem && S.hem[s] != null && !S.view && !crop && !sockFoot(s)) hemSock(s);   // Ep01 §18: the sock under a lifted hem
         if (S.view !== 'front') shoe(s); // trousers fall over the shoe
         P.set(part);
         const lgl = S.fol && S.fol.legs ? S.fol.legs[s] : null;   // v2: the trouser leg's hem flaps a drawing behind
-        const sk = skin(lgl ? lagNoodle(nd[s], lgl, .5, 1) : nd[s], tw, 0, crop || 1, 'round', 'flat', crop ? 0 : sockFoot(s) && !S.view ? -.06 * ch.shoe : ch.ankle * .72);
+        const sk = skin(lgl ? lagNoodle(nd[s], lgl, .5, 1) : nd[s], tw, 0, crop || 1, 'round', 'flat', crop ? 0 : S.hem && S.hem[s] != null && !S.view ? -S.hem[s] * ch.shoe : sockFoot(s) && !S.view ? -.06 * ch.shoe : ch.ankle * .72);
         P.shape(isNear && pelvis ? [sk.path, pelvis] : [sk.path], bot.color, 0);
         const side = sideToward(sk, other), opp = side === 'L' ? 'R' : 'L';
         if (isNear) P.line(edge(sk, side, .16, .97, 0), 1, lc);
@@ -3680,7 +3827,7 @@
       if (held === 'phone') { P.set('prop', back, fa); P.extra['prop' + side] = drawHeld(P, g, ch, held, wr, ang, H, q, side); P.set('hand' + side, back, fa); }   // Ep01: on top of the palm
       if (hs === 'phone' && q.glint) P.extra['prop' + side] = add(wr, rot([.42 * H, ((q.flip != null ? q.flip : side === 'F') ? .02 : -.02) * H], ang));   // Ep01: the screen centre
       if (hs === 'point') P.extra['tip' + side] = add(wr, rot([.98 * H, ((q.flip != null ? q.flip : side === 'F') ? .145 : -.145) * H], ang));   // v2: the index fingertip
-      tipInfo = q.hi === 'palm' ? add(wr, rot([.30 * H, 0], ang)) : add(wr, mul(end.t, H * .6));   // Ep01 §11: aX.hi 'palm' = info at the drawn palm's centre
+      tipInfo = handInfoPt(q, wr, ang, end.t, H);   // Ep01 §11: aX.hi 'palm' = info at the drawn palm's centre; §18: 'aim' = at the aim point
     };
     P.set(part, back, fa);
     const awf = armWF(ch);

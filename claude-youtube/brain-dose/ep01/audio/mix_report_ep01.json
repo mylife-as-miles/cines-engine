@@ -50,52 +50,52 @@
  "limiter_over_1db_ms": 129,
  "limiter_deepest": [
   {
-   "t": 46.333,
+   "t": 46.334,
    "db": 1.97,
    "what": "vo"
   },
   {
-   "t": 361.112,
+   "t": 361.111,
    "db": 1.48,
    "what": "vo"
   },
   {
-   "t": 161.919,
+   "t": 161.92,
    "db": 1.38,
    "what": "vo"
   },
   {
-   "t": 124.942,
+   "t": 124.943,
    "db": 1.09,
    "what": "vo"
   },
   {
-   "t": 290.188,
+   "t": 290.187,
    "db": 0.88,
    "what": "vo"
   },
   {
-   "t": 82.561,
+   "t": 82.563,
    "db": 0.84,
    "what": "vo"
   },
   {
-   "t": 278.646,
+   "t": 278.647,
    "db": 0.82,
    "what": "vo"
   },
   {
-   "t": 376.425,
+   "t": 376.426,
    "db": 0.82,
    "what": "vo"
   },
   {
-   "t": 336.088,
+   "t": 336.09,
    "db": 0.79,
    "what": "vo"
   },
   {
-   "t": 337.7,
+   "t": 337.699,
    "db": 0.73,
    "what": "vo"
   },
@@ -105,7 +105,7 @@
    "what": "vo"
   },
   {
-   "t": 342.491,
+   "t": 342.489,
    "db": 0.71,
    "what": "vo"
   }
@@ -2915,6 +2915,29 @@
    "attack_frame": 3266,
    "unmasked_db": 22.3,
    "unmasked_band_hz": 635
+  },
+  {
+   "sound": "glint",
+   "at": "a2.bottle.glint7",
+   "t": 137.75,
+   "frame": 3306,
+   "start": 137.747,
+   "align": "onset",
+   "class": "texture",
+   "rel_db": -25.0,
+   "on_word": true,
+   "gain_db": -44.4,
+   "peak_capped": false,
+   "pan": 0.0,
+   "verb": null,
+   "governor_db": 0.0,
+   "why": "\"seem worthy of it\": the bottle glints on its landing",
+   "fx_loud_db": -35.9,
+   "over_voice_or_music_db": -23.9,
+   "attack_s": 137.75,
+   "attack_frame": 3306,
+   "unmasked_db": 30.0,
+   "unmasked_band_hz": 1600
   },
   {
    "sound": "pluck_G4",
@@ -9879,7 +9902,7 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.14,
+    "aac_true_peak_dbtp": -2.06,
     "aac_ffmpeg_peak_dbtp": -2.1
    }
   ]

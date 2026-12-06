@@ -139,6 +139,7 @@
   {"at": "a2.spiral.landing1", "sound": "pluck_G3", "class": "small", "align": "onset", "word": false, "delay_s": 0.006, "verb": ["plucks", -10], "why": "plucked note: landing 1 (G, in R2's C minor)"},
   {"at": "a2.spiral.landing2", "sound": "pluck_C4", "class": "small", "align": "onset", "word": false, "delay_s": 0.006, "verb": ["plucks", -10], "why": "landing 2 (C)"},
   {"at": "a2.spiral.landing3", "sound": "pluck_Eb4", "class": "small", "align": "onset", "word": false, "delay_s": 0.006, "verb": ["plucks", -10], "why": "landing 3 (E flat)"},
+  {"at": "a2.bottle.glint7", "sound": "glint", "class": "texture", "align": "onset", "trim_db": -1.0, "why": "\"seem worthy of it\": the bottle glints on its landing"},
   {"at": "a2.spiral.landing4", "sound": "pluck_G4", "class": "small", "align": "onset", "word": false, "delay_s": 0.006, "verb": ["plucks", -10], "why": "landing 4 (G): the C minor chord, one note a landing"},
   {"at": "a2.spiral.again", "sound": "pluck_C4", "class": "small", "align": "onset", "word": false, "delay_s": 0.006, "trim_db": -2.0, "verb": ["plucks", -10],
    "repeat": {"n": 23, "every": 0.25, "step_db": 0.08,

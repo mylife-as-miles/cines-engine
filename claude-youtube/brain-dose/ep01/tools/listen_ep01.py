@@ -158,7 +158,7 @@ def episode():
             print('bell', res['bells'][-1], flush=True)
     pieces = rep['music_pieces']; res['dead_cuts'] = {}
     for name, nxt in (('wing', 'cafe'), ('cloud C', 'gallery distant')):
-        t0, t1 = pieces[name]['timeline'][1], pieces[nxt]['timeline'][0]
+        t0, t1 = pieces[name]['timeline'][1] + 0.001, pieces[nxt]['timeline'][0]   # after the cut's own 3 ms ramp
         seg = mus[int(t0 * SR):int(t1 * SR)]
         res['dead_cuts'][name] = {'from_s': t0, 'to_s': t1, 'music_stem_peak_dbfs': round(float(mx.db(np.abs(seg).max() + 1e-12)), 1)}
         print('dead cut', name, res['dead_cuts'][name], flush=True)

@@ -314,7 +314,7 @@ Section 18 and the lacing have no music.
 
 ### Foley and ambiences
 
-There are 371 placed sounds: 50 in act 1 (the pilot's) and 321 in acts 2-5. For the episode the library (`tools/foley_ep01.py`)
+There are 372 placed sounds: 50 in act 1 (the pilot's) and 322 in acts 2-5. For the episode the library (`tools/foley_ep01.py`)
 adds 62 earshot effect designs, 3 ambiences and the spiral's 10 plucked notes. Each effect and ambience was ranked
 against wrong answers (`gen/rank.json`), and the picks are listed with their reasons in `sfx/plan.json`. Some sounds read as something else in the ranking and are kept small:
 - the stamps read as a drum;
@@ -350,7 +350,7 @@ every 2 drawings, as each sheet says. Every effect aligned on its attack has tha
 
 - Loudness: −14.0 LUFS integrated (ffmpeg −14.0), LRA 4.2 LU.
 - By act: −14.24, −13.82, −14.14, −13.82 and −14.38 LUFS.
-- True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.14 dBTP** decoded and
+- True peak: the WAV is −2.3 dBTP. The AAC encode, which the mp4 carries stream-copied, is **−2.06 dBTP** decoded and
   4x oversampled (ffmpeg −2.1). The first try passed.
 - Master limiter: at most 1.97 dB, at the pilot's proud click (46.33 s). It is over 1 dB for 129 ms in all.
 - The governor turns down one effect, the pilot's proud click (3.5 dB). No effect in acts 2-5 needed it, and none
@@ -366,3 +366,23 @@ every 2 drawings, as each sheet says. Every effect aligned on its attack has tha
   - `ep01_full_mix.flac`: the master, 70 MB, for git;
   - `stems/ep01_full_{vo,music,fx,bed}.flac`: 14-44 MB each, and they sum to the mix;
   - `ep01_full_mix.wav`: 134 MB, gitignored.
+
+### Listening checks (`listen_report_ep01.json`)
+
+- **Whisper** on the whole mix finds 5 differences in 936 words, and none is a real error:
+  - "Shue" for Shu;
+  - "some day" for Someday (counted as two differences);
+  - "Thank you" (two), invented after the last word, where there is no narration (as on the bare narration).
+- **The bells** read 100 % and 99 % in earshot's forced choice against the narrator alone or with a drum hit. Through
+  each ring R2 is 11.2 and 10.1 dB lower than in the second before.
+- **The dead cuts:** the music stem is digital silence from the drill's cut to the café (24.4 s) and from the cut to
+  the deadpan close to the museum plan (12.8 s).
+- **Forced choices** for the other story effects:
+  - 93-100 %: the clinks, the drill, the thunk, the café and shop bells, the teacup, the page flip, the shoebox, the lid
+    snap and the scuff;
+  - 54-86 %: the cork pops and two of the stamps.
+  - 6-29 % under speech: the fold, the dome, the loom, the page whoosh and the 3 WEEKS stamp. These are 25-52 dB clear in
+    their band, except the stamp. As the pilot found, this test cannot resolve a quiet sound under the narrator, so those
+    numbers are not a verdict.
+- **The timeline against the picture** waits for `out/ep01_full.mp4`. Run `tools/listen_ep01.py --episode` again after
+  the mux.
