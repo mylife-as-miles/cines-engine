@@ -1,0 +1,44 @@
+{
+ "file": "audio/sfx/murmur.flac",
+ "made_by": "tools/murmur.py (source-filter synthesis; no recording, no narrator)",
+ "settings": {
+  "f0": 200.0,
+  "rise": 1.3,
+  "oq": 0.62,
+  "tilt": 1800.0,
+  "jitter": 0.012,
+  "shimmer": 0.06,
+  "breath": 0.25,
+  "h_breath": 0.8,
+  "h_floor": 0.03,
+  "nasal_scale": 1.06,
+  "room": 0.15,
+  "dur": 0.42,
+  "seed": 11,
+  "n1_bw": 90.0,
+  "creak": 0.8
+ },
+ "second_hum_onset_s": 0.1667,
+ "duration_s": 0.72,
+ "f0_hz_min_median_max": [
+  193.8,
+  201.8,
+  248.5
+ ],
+ "narrator_f0_hz_p5_p95_p99": [
+  73.8,
+  139.4,
+  172.1
+ ],
+ "earshot": {
+  "query": "a person murmuring 'mm-hmm' with the mouth closed",
+  "p": 0.884,
+  "z": 3.96,
+  "alts": {
+   "a man saying a word": 0.0,
+   "a man humming a note": 0.004,
+   "a soft cartoon boop": 0.093,
+   "a man coughing": 0.018
+  }
+ }
+}

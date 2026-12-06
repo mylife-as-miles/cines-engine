@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Mix the Brain Dose sample (16:9, 51.75 s) and its Short (9:16, 12 s): narrator, calm bed, foley, room floor.
+"""Mix the Brain Dose sample (16:9, 50.25 s since round 4) and its Short (9:16, 12 s): narrator, calm bed, foley, room floor.
 
   python3 tools/brain_beats.py                                  # the clocks, from src/SF_pop.html -> audio/brain_beats.json
-  /home/user/leonxlnx/earshot/.venv/bin/python tools/brain_mix.py [--mux]
-      -> audio/brain_mix.wav (51.750 s) and audio/short_mix.wav (12.000 s), 48 kHz stereo 24-bit, -14 LUFS, -2.0 dBTP;
+  /home/user/leonxlnx/earshot/.venv/bin/python tools/brain_mix.py [--only sample|short] [--mux]
+      -> audio/brain_mix.wav (50.250 s) and audio/short_mix.wav (12.000 s), 48 kHz stereo 24-bit, -14 LUFS, -2.0 dBTP;
          audio/stems/brain_{vo,music,fx,bed}.flac and short_{...}.flac (after the master: they sum to the mix);
          audio/brain_mix_report.json; with --mux, the sample mix onto out/brain_sample_bright.mp4 and
-         out/brain_sample_editorial.mp4 (in place: video stream copied, AAC 256k) and the Short's onto out/brain_short_*.mp4
+         out/brain_sample_editorial.mp4 (in place: video stream copied, AAC 256k) and the Short's onto out/brain_short_*.mp4;
+      --only builds one of the two and leaves the other's wav, stems and report entry as they are (round 4: the
+      sample only; the Short keeps its round-3 mix, with the round-3 murmur kept as audio/sfx/murmur_r3.flac)
 
 Reads audio/brain_cues.json (the plan), audio/brain_beats.json, audio/vo/{vo.wav,words.json,lines.json},
 audio/score_plan.json (T2) and audio/sfx/plan.json. Shares the meter, the true-peak limiter, onset() and pan with
@@ -56,14 +58,9 @@ def lp(x, f, order=2): return signal.sosfiltfilt(signal.butter(order, f, 'lowpas
 
 
 def murmur(M):
-    """Dex's own closed-mouth 'mm-hm': the narrator's murmur from an alternate-free take (B07 t1, the one that reads as
-    mm-hmm), 1.5x quicker and 3 semitones up with the formants moved (rubberband), low-passed: a younger, smaller,
-    mumbled mm-hm under the table. Synthesised hums read as a cartoon boop (earshot 87-99 %); this reads 95 % mm-hmm."""
-    d = tempfile.mkdtemp(prefix='murmur_'); o = os.path.join(d, 'm.wav')
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(M['src'][0]), '-to', str(M['src'][1]), '-i', A(M['from']),
-                    '-af', f"aresample={SR},rubberband=pitch={2 ** (M['pitch_st'] / 12):.6f}:tempo={M['tempo']},lowpass=f={M['lp']},"
-                           "afade=t=in:d=0.01,areverse,afade=t=in:d=0.04,areverse", '-ac', '1', o], check=True)
-    y = sf.read(o)[0]
+    """Dex's own closed-mouth 'mm-hm' (round 4): synthesised by tools/murmur.py (source-filter, 190-260 Hz, a pitch the
+    narrator never reaches), nothing taken from the narrator; read here from the file it writes"""
+    y = sf.read(A(M['file']), always_2d=True)[0].mean(axis=1)
     return y / np.abs(y).max() * 0.5
 
 
@@ -156,12 +153,12 @@ def music_edit(take, pieces, E, N):
         if len(seg) < i1 - i0: seg = np.vstack([seg, np.zeros((i1 - i0 - len(seg), 2))])
         fi = int(0.006 * SR); seg[:fi] *= np.sqrt(ramp(fi))
         if p.get('fade_out'):
-            f0, f1 = p['fade_out']; k0, k1 = int(f0 * SR) - i0, int(f1 * SR) - i0
+            f0, f1 = (ev(v, E) for v in p['fade_out']); k0, k1 = int(f0 * SR) - i0, int(f1 * SR) - i0
             if 0 <= k0 < len(seg):
                 k1 = min(k1, len(seg)); seg[k0:k1] *= ramp(k1 - k0, False); seg[k1:] = 0
         out[i0:i1] += seg
         log.append(f"{t0:7.3f}-{t1:7.3f}  {p['name']}: T2 {t0 - off:.3f}-{t1 - off:.3f}, anchor T2 {anc:.3f} on {p['at']} = {at:.3f}"
-                   + (f", fade {p['fade_out'][0]}-{p['fade_out'][1]}" if p.get('fade_out') else ''))
+                   + (f", fade {ev(p['fade_out'][0], E):.3f}-{ev(p['fade_out'][1], E):.3f} ({p['fade_out']})" if p.get('fade_out') else ''))
         marks.append({'piece': p['name'], 'timeline': [round(t0, 3), round(t1, 3)], 'T2': [round(t0 - off, 3), round(t1 - off, 3)],
                       'anchor_T2': round(float(anc), 4), 'anchor_at': round(at, 4), 'offset': round(off, 4)})
     return out, log, marks
@@ -238,7 +235,8 @@ def mix_one(kind, C, B, words, lines, take, sfx, vo_raw, vo_proc, V_info):
     for _pass in range(4):
       fx = np.zeros((N, 2)); rows = []; placed = []; pci = []
       for ci, c in enumerate(sorted(P['cues'], key=lambda c: ev(c['at'], E))):
-          x = MURMUR if c['sound'] == 'murmur' else sf.read(A(sfx[c['sound']]['file']), always_2d=True)[0].mean(axis=1)
+          src = A(sfx[c['sound']]['file']) if c['sound'] in sfx else A('audio', 'sfx', c['sound'] + '.flac')
+          x = MURMUR if c['sound'] == 'murmur' else sf.read(src, always_2d=True)[0].mean(axis=1)
           if c.get('lp'): x = lp(x, c['lp'])
           if c.get('shelf'): x = x + (undb(c['shelf'][1]) - 1) * hp(x, c['shelf'][0])
           hpf = c.get('hp', C.get('hp_default'))
@@ -348,16 +346,20 @@ def main():
     sfx = json.load(open(A('audio', 'sfx', 'plan.json')))
     take = load(A('audio', 'score', C['music']['take'] + '.mp3'))
     MURMUR = murmur(C['murmur'])
-    sf.write(A('audio', 'sfx', 'murmur.flac'), MURMUR, SR, subtype='PCM_24')
+    kinds = [k for k in ('sample', 'short') if '--only' not in a or a[a.index('--only') + 1] == k]
     vo_raw = load(A('audio', 'vo', 'vo.wav'), 1)[:, 0]
     vo_proc, V_info = voice_chain(vo_raw, C['voice'])
     st = np.stack([vo_proc, vo_proc], 1)
     V_info.update({'lufs_after_chain': round(lufs(st), 2), 'plr_after_chain_db': round(db(true_peaks(st).max()) - lufs(st), 1)})
+    old = json.load(open(A('audio', 'brain_mix_report.json'))) if os.path.exists(A('audio', 'brain_mix_report.json')) else {}
     report = {'about': 'tools/brain_mix.py; plan audio/brain_cues.json; clocks audio/brain_beats.json (' + B['page'] + ')',
               'bed_choice': C['music']['why']}
+    for k in ('sample', 'short'):                         # --only: the other mix and its report stay as they were
+        if k not in kinds and k in old: report[k] = old[k]
     os.makedirs(A('audio', 'stems'), exist_ok=True)
     outs = {}
     for kind, name in (('sample', 'brain_mix'), ('short', 'short_mix')):
+        if kind not in kinds: continue
         out, S, rep, wl = mix_one(kind, C, B, words, lines, take, sfx, vo_raw, vo_proc, V_info)
         p = A('audio', name + '.wav'); sf.write(p, out, SR, subtype='PCM_24')
         pre = 'brain' if kind == 'sample' else 'short'
@@ -377,9 +379,9 @@ def main():
     json.dump(report, open(A('audio', 'brain_mix_report.json'), 'w'), indent=1, default=float)
     if '--mux' in a:
         for v in ('out/brain_sample_bright.mp4', 'out/brain_sample_editorial.mp4'):
-            mux(A(v), outs['sample']); print('mux', v)
+            if 'sample' in outs: mux(A(v), outs['sample']); print('mux', v)
         for v in ('out/brain_short_bright.mp4', 'out/brain_short_editorial.mp4'):
-            if os.path.exists(A(v)): mux(A(v), outs['short']); print('mux', v)
+            if 'short' in outs and os.path.exists(A(v)): mux(A(v), outs['short']); print('mux', v)
 
 
 if __name__ == '__main__':

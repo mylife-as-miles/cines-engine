@@ -1,533 +1,6 @@
 {
  "about": "tools/brain_mix.py; plan audio/brain_cues.json; clocks audio/brain_beats.json (src/SF_pop.html)",
  "bed_choice": "T2 over T1: the bed test (audio/bed_test.json) hears T1 as 0.5 % calm and leaves the voice 16 dB less room in 1-4 kHz; the Short has no narration, so its bed sits no_voice_lu under the narrator's level and the effects read against it",
- "sample": {
-  "duration_s": 51.75,
-  "samples": 2484000,
-  "integrated_lufs": -14.01,
-  "true_peak_dbtp": -2.0,
-  "master_gain_db": 13.05,
-  "limiter_max_db": 1.85,
-  "limiter_over_1db_ms": 994,
-  "limiter_deepest": [
-   {
-    "t": 43.745,
-    "db": 1.85,
-    "what": "fx"
-   },
-   {
-    "t": 32.021,
-    "db": 1.68,
-    "what": "vo"
-   },
-   {
-    "t": 6.031,
-    "db": 1.65,
-    "what": "vo"
-   },
-   {
-    "t": 45.058,
-    "db": 1.52,
-    "what": "vo"
-   },
-   {
-    "t": 6.206,
-    "db": 1.46,
-    "what": "vo"
-   },
-   {
-    "t": 7.139,
-    "db": 1.44,
-    "what": "vo"
-   },
-   {
-    "t": 45.386,
-    "db": 1.43,
-    "what": "vo"
-   },
-   {
-    "t": 39.208,
-    "db": 1.4,
-    "what": "vo"
-   }
-  ],
-  "stems_lufs": {
-   "vo": -13.79,
-   "music": -28.75,
-   "fx": -23.19,
-   "bed": -53.51
-  },
-  "voice_over_music_lu_while_speaking": {
-   "median": 15.6,
-   "p10": 11.5,
-   "p90": 19.1
-  },
-  "brightest_100ms_at_s": 9.343,
-  "brightest_db": -17.0,
-  "pop_bright_db": -18.3,
-  "pop_at_s": 43.75,
-  "pop_is_brightest_moment": false,
-  "pop_is_brightest_effect": true,
-  "mono_lufs": -14.02,
-  "lr_correlation": 0.997,
-  "voice": {
-   "file": "audio/vo/vo.wav",
-   "at": 0.0,
-   "deess_max_db": 10.0,
-   "deess_ms_over_3db": 4977,
-   "comp_threshold_dbfs": -18.3,
-   "comp_max_gr_db": 8.2,
-   "limiter_max_db": 7.69,
-   "lufs_after_chain": -26.39,
-   "plr_after_chain_db": 12.1
-  },
-  "music_dyn": {
-   "comp_max_gr_db": 5.2,
-   "limiter_max_db": 4.78
-  },
-  "music_edit": [
-   "  0.000- 41.938  the bed, from the top: T2 0.062-42.000, anchor T2 0.082 on 0.02 = 0.020, fade 38.75-41.45",
-   " 43.742- 51.750  re-entry on the POP: T2 54.785-62.793, anchor T2 54.793 on pop = 43.750, fade 51.25-51.75"
-  ],
-  "music_pieces": [
-   {
-    "piece": "the bed, from the top",
-    "timeline": [
-     0.0,
-     41.938
-    ],
-    "T2": [
-     0.062,
-     42.0
-    ],
-    "anchor_T2": 0.082,
-    "anchor_at": 0.02,
-    "offset": -0.062
-   },
-   {
-    "piece": "re-entry on the POP",
-    "timeline": [
-     43.742,
-     51.75
-    ],
-    "T2": [
-     54.785,
-     62.793
-    ],
-    "anchor_T2": 54.793,
-    "anchor_at": 43.75,
-    "offset": -11.043
-   }
-  ],
-  "gag_windows": [
-   [
-    13.53,
-    14.73
-   ],
-   [
-    21.9,
-    23.5
-   ],
-   [
-    43.22,
-    44.62
-   ]
-  ],
-  "cues": [
-   {
-    "sound": "cutlery",
-    "at": 0.0,
-    "t": 0.0,
-    "frame": 0,
-    "start": 0.0,
-    "class": "texture",
-    "rel_db": -24.0,
-    "on_word": true,
-    "gain_db": -38.4,
-    "peak_capped": false,
-    "x": 960,
-    "governor_db": 0.0,
-    "why": "the table, under 'Sunday lunch.'",
-    "fx_loud_db": -34.4,
-    "fx_bright_db": -42.0,
-    "over_voice_or_music_db": -23.9,
-    "attack_s": 0.015
-   },
-   {
-    "sound": "fade_1",
-    "at": "fadeHand",
-    "t": 4.75,
-    "frame": 114,
-    "start": 4.4605,
-    "class": "hero",
-    "rel_db": -8.0,
-    "on_word": true,
-    "gain_db": -22.2,
-    "peak_capped": false,
-    "x": "fadeHand",
-    "governor_db": 0.0,
-    "why": "Dex's hand drains to outline on 'Mostly.'",
-    "fx_loud_db": -18.6,
-    "fx_bright_db": -41.7,
-    "over_voice_or_music_db": -8.4,
-    "attack_s": 4.701
-   },
-   {
-    "sound": "fade_2",
-    "at": "fadeLegs",
-    "t": 7.0,
-    "frame": 168,
-    "start": 6.6563,
-    "class": "hero",
-    "rel_db": -6.0,
-    "on_word": true,
-    "gain_db": -20.2,
-    "peak_capped": false,
-    "x": "fadeHand",
-    "governor_db": 0.0,
-    "why": "the legs, 3 semitones lower",
-    "fx_loud_db": -16.3,
-    "fx_bright_db": -41.8,
-    "over_voice_or_music_db": -1.6,
-    "attack_s": 6.942
-   },
-   {
-    "sound": "fade_3",
-    "at": "fadeAllButMouth",
-    "t": 12.4167,
-    "frame": 298,
-    "start": 12.0058,
-    "class": "hero",
-    "rel_db": -9.0,
-    "on_word": true,
-    "gain_db": -23.0,
-    "peak_capped": false,
-    "x": "fadeHand",
-    "governor_db": 0.0,
-    "why": "everything but the mouth, 6 semitones lower",
-    "fx_loud_db": -19.3,
-    "fx_bright_db": -47.8,
-    "over_voice_or_music_db": -7.8,
-    "attack_s": 12.3737
-   },
-   {
-    "sound": "murmur",
-    "at": "mmhm1",
-    "t": 13.9167,
-    "frame": 334,
-    "start": 13.9167,
-    "class": "murmur",
-    "rel_db": -9.0,
-    "on_word": false,
-    "gain_db": -16.3,
-    "peak_capped": false,
-    "x": "mmhm",
-    "governor_db": 0.0,
-    "why": "Dex's own tiny mm-hm (not the narrator): two closed-mouth hums on the two mouth drawings",
-    "fx_loud_db": -19.3,
-    "fx_bright_db": -57.1,
-    "over_voice_or_music_db": 9.6,
-    "attack_s": 13.9157
-   },
-   {
-    "sound": "whoosh",
-    "at": "forkReach",
-    "t": 22.0833,
-    "frame": 530,
-    "start": 22.0422,
-    "class": "small",
-    "rel_db": -12.0,
-    "on_word": false,
-    "gain_db": -24.4,
-    "peak_capped": false,
-    "x": [
-     "crunch",
-     "forkWiggle"
-    ],
-    "governor_db": 0.0,
-    "why": "Mo's fork drifts across",
-    "fx_loud_db": -22.3,
-    "fx_bright_db": -54.4,
-    "over_voice_or_music_db": -5.1,
-    "attack_s": 22.0663
-   },
-   {
-    "sound": "clink_1",
-    "at": "fork",
-    "t": 22.25,
-    "frame": 534,
-    "start": 22.2499,
-    "class": "story",
-    "rel_db": -7.0,
-    "on_word": false,
-    "gain_db": -19.7,
-    "peak_capped": false,
-    "x": "forkWiggle",
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -17.3,
-    "fx_bright_db": -22.9,
-    "over_voice_or_music_db": 11.9,
-    "attack_s": 22.25
-   },
-   {
-    "sound": "clink_2",
-    "at": "forkLift",
-    "t": 22.4167,
-    "frame": 538,
-    "start": 22.4084,
-    "class": "story",
-    "rel_db": -9.0,
-    "on_word": false,
-    "gain_db": -24.8,
-    "peak_capped": false,
-    "x": "forkWiggle",
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -19.3,
-    "fx_bright_db": -27.3,
-    "over_voice_or_music_db": 9.9,
-    "attack_s": 22.3737
-   },
-   {
-    "sound": "crunch",
-    "at": "crunch",
-    "t": 22.6667,
-    "frame": 544,
-    "start": 22.1837,
-    "class": "story",
-    "rel_db": -7.0,
-    "on_word": false,
-    "gain_db": -14.3,
-    "peak_capped": true,
-    "x": "crunch",
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -19.1,
-    "fx_bright_db": -27.5,
-    "over_voice_or_music_db": 9.7,
-    "attack_s": 22.6617
-   },
-   {
-    "sound": "yip",
-    "at": [
-     "dogSnap",
-     0.03
-    ],
-    "t": 22.78,
-    "frame": 546,
-    "start": 22.6716,
-    "class": "story",
-    "rel_db": -9.0,
-    "on_word": false,
-    "gain_db": -24.4,
-    "peak_capped": false,
-    "x": "dogSnap",
-    "governor_db": 0.0,
-    "why": "the attack lands in the drawing before the snap, not two",
-    "fx_loud_db": -19.5,
-    "fx_bright_db": -41.0,
-    "over_voice_or_music_db": 9.3,
-    "attack_s": 22.738
-   },
-   {
-    "sound": "chair",
-    "at": "lean",
-    "t": 39.0,
-    "frame": 936,
-    "start": 38.7943,
-    "class": "small",
-    "rel_db": -17.0,
-    "on_word": true,
-    "gain_db": -28.6,
-    "peak_capped": false,
-    "x": "question",
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -27.4,
-    "fx_bright_db": -40.2,
-    "over_voice_or_music_db": -17.3,
-    "attack_s": 38.994
-   },
-   {
-    "sound": "boop",
-    "at": "question",
-    "t": 39.6667,
-    "frame": 952,
-    "start": 39.6584,
-    "class": "story",
-    "rel_db": -14.0,
-    "on_word": true,
-    "gain_db": -32.5,
-    "peak_capped": false,
-    "x": "question",
-    "governor_db": 0.0,
-    "why": "the '?' bubble",
-    "fx_loud_db": -24.9,
-    "fx_bright_db": -83.3,
-    "over_voice_or_music_db": -14.6,
-    "attack_s": 39.6587
-   },
-   {
-    "sound": "whoosh",
-    "at": "phoneToss",
-    "t": 43.25,
-    "frame": 1038,
-    "start": 43.2089,
-    "class": "story",
-    "rel_db": -7.0,
-    "on_word": false,
-    "gain_db": -19.4,
-    "peak_capped": false,
-    "x": [
-     "phoneToss",
-     "bowlDrop"
-    ],
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -17.3,
-    "fx_bright_db": -43.7,
-    "over_voice_or_music_db": -2.7,
-    "attack_s": 43.233
-   },
-   {
-    "sound": "bowl_drop",
-    "at": "bowlDrop",
-    "t": 43.5,
-    "frame": 1044,
-    "start": 43.4831,
-    "class": "story",
-    "rel_db": -7.0,
-    "on_word": false,
-    "gain_db": -20.0,
-    "peak_capped": false,
-    "x": "bowlDrop",
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -17.3,
-    "fx_bright_db": -26.8,
-    "over_voice_or_music_db": 8.4,
-    "attack_s": 43.483
-   },
-   {
-    "sound": "suck",
-    "at": [
-     "pop",
-     -0.012
-    ],
-    "t": 43.738,
-    "frame": 1049,
-    "start": 43.2421,
-    "class": "story",
-    "rel_db": -7.0,
-    "on_word": false,
-    "gain_db": -21.5,
-    "peak_capped": false,
-    "x": "pop",
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -17.3,
-    "fx_bright_db": -42.4,
-    "over_voice_or_music_db": 11.8,
-    "attack_s": 43.571
-   },
-   {
-    "sound": "big_pop",
-    "at": "pop",
-    "t": 43.75,
-    "frame": 1050,
-    "start": 43.7376,
-    "class": "pop",
-    "rel_db": 2.0,
-    "on_word": false,
-    "gain_db": -20.9,
-    "peak_capped": false,
-    "x": "pop",
-    "governor_db": 1.82,
-    "why": "the brightest sound in the piece",
-    "fx_loud_db": -11.8,
-    "fx_bright_db": -16.8,
-    "over_voice_or_music_db": 17.4,
-    "attack_s": 43.744
-   },
-   {
-    "sound": "head_turn",
-    "at": [
-     "headTurnSmear",
-     0.042
-    ],
-    "t": 44.2087,
-    "frame": 1061,
-    "start": 44.1535,
-    "class": "hero",
-    "rel_db": -4.0,
-    "on_word": false,
-    "gain_db": -17.2,
-    "peak_capped": false,
-    "x": "headTurn",
-    "governor_db": 0.0,
-    "why": "the family turns at once",
-    "fx_loud_db": -14.3,
-    "fx_bright_db": -20.8,
-    "over_voice_or_music_db": -4.1,
-    "attack_s": 44.1977
-   },
-   {
-    "sound": "whoosh",
-    "at": [
-     "dessertPush",
-     0.083
-    ],
-    "t": 48.9163,
-    "frame": 1174,
-    "start": 48.8752,
-    "class": "small",
-    "rel_db": -20.0,
-    "on_word": true,
-    "gain_db": -32.4,
-    "peak_capped": false,
-    "x": "dessertSlide",
-    "governor_db": 0.0,
-    "why": "",
-    "fx_loud_db": -30.3,
-    "fx_bright_db": -65.1,
-    "over_voice_or_music_db": -19.4,
-    "attack_s": 48.9063
-   },
-   {
-    "sound": "slide",
-    "at": "dessertSlide",
-    "t": 49.0,
-    "frame": 1176,
-    "start": 48.7995,
-    "class": "story",
-    "rel_db": -12.0,
-    "on_word": true,
-    "gain_db": -25.2,
-    "peak_capped": false,
-    "x": "dessertSlide",
-    "governor_db": 0.0,
-    "why": "the dessert lands on 'here.'",
-    "fx_loud_db": -22.3,
-    "fx_bright_db": -36.5,
-    "over_voice_or_music_db": -9.9,
-    "attack_s": 48.992
-   }
-  ],
-  "band": {
-   "the bed, from the top (anchor)": 0.02,
-   "re-entry on the POP (anchor)": 43.742,
-   "final chord": 49.039,
-   "\"here.\" onset": 49.04,
-   "dessertSlide": 49.0
-  },
-  "file": "audio/brain_mix.wav",
-  "ffmpeg_ebur128": {
-   "integrated_lufs": -14.0,
-   "lra_lu": 4.1,
-   "true_peak_dbtp": -2.0
-  }
- },
  "short": {
   "duration_s": 12.0,
   "samples": 576000,
@@ -1032,6 +505,596 @@
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
    "lra_lu": 6.4,
+   "true_peak_dbtp": -2.0
+  }
+ },
+ "sample": {
+  "duration_s": 50.25,
+  "samples": 2412000,
+  "integrated_lufs": -14.01,
+  "true_peak_dbtp": -2.0,
+  "master_gain_db": 12.95,
+  "limiter_max_db": 2.11,
+  "limiter_over_1db_ms": 779,
+  "limiter_deepest": [
+   {
+    "t": 3.477,
+    "db": 2.11,
+    "what": "vo"
+   },
+   {
+    "t": 42.246,
+    "db": 1.85,
+    "what": "fx"
+   },
+   {
+    "t": 37.425,
+    "db": 1.77,
+    "what": "vo"
+   },
+   {
+    "t": 33.369,
+    "db": 1.51,
+    "what": "vo"
+   },
+   {
+    "t": 4.771,
+    "db": 1.38,
+    "what": "vo"
+   },
+   {
+    "t": 17.836,
+    "db": 1.37,
+    "what": "vo"
+   },
+   {
+    "t": 32.325,
+    "db": 1.35,
+    "what": "vo"
+   },
+   {
+    "t": 38.077,
+    "db": 1.34,
+    "what": "vo"
+   }
+  ],
+  "stems_lufs": {
+   "vo": -13.83,
+   "music": -28.87,
+   "fx": -23.41,
+   "bed": -53.56
+  },
+  "voice_over_music_lu_while_speaking": {
+   "median": 15.5,
+   "p10": 11.4,
+   "p90": 20.1
+  },
+  "brightest_100ms_at_s": 8.303,
+  "brightest_db": -17.2,
+  "pop_bright_db": -18.2,
+  "pop_at_s": 42.25,
+  "pop_is_brightest_moment": false,
+  "pop_is_brightest_effect": true,
+  "mono_lufs": -14.02,
+  "lr_correlation": 0.997,
+  "voice": {
+   "file": "audio/vo/vo.wav",
+   "at": 0.0,
+   "deess_max_db": 10.0,
+   "deess_ms_over_3db": 5027,
+   "comp_threshold_dbfs": -18.3,
+   "comp_max_gr_db": 8.2,
+   "limiter_max_db": 7.65,
+   "lufs_after_chain": -26.35,
+   "plr_after_chain_db": 12.0
+  },
+  "music_dyn": {
+   "comp_max_gr_db": 5.3,
+   "limiter_max_db": 4.86
+  },
+  "music_edit": [
+   "  0.000- 41.938  the bed, from the top: T2 0.062-42.000, anchor T2 0.082 on 0.02 = 0.020, fade 37.167-39.667 (['studyOut', 'dexMouthOpen'])",
+   " 42.242- 50.250  re-entry on the POP: T2 54.785-62.793, anchor T2 54.793 on pop = 42.250, fade 49.750-50.250 ([['end', -0.5], 'end'])"
+  ],
+  "music_pieces": [
+   {
+    "piece": "the bed, from the top",
+    "timeline": [
+     0.0,
+     41.938
+    ],
+    "T2": [
+     0.062,
+     42.0
+    ],
+    "anchor_T2": 0.082,
+    "anchor_at": 0.02,
+    "offset": -0.062
+   },
+   {
+    "piece": "re-entry on the POP",
+    "timeline": [
+     42.242,
+     50.25
+    ],
+    "T2": [
+     54.785,
+     62.793
+    ],
+    "anchor_T2": 54.793,
+    "anchor_at": 42.25,
+    "offset": -12.543
+   }
+  ],
+  "gag_windows": [
+   [
+    12.49,
+    13.69
+   ],
+   [
+    20.861,
+    22.461
+   ],
+   [
+    41.741,
+    43.141
+   ]
+  ],
+  "cues": [
+   {
+    "sound": "cutlery",
+    "at": 0.0,
+    "t": 0.0,
+    "frame": 0,
+    "start": 0.0,
+    "class": "texture",
+    "rel_db": -24.0,
+    "on_word": true,
+    "gain_db": -38.4,
+    "peak_capped": false,
+    "x": 960,
+    "governor_db": 0.0,
+    "why": "the table, under 'Sunday lunch.'",
+    "fx_loud_db": -34.5,
+    "fx_bright_db": -42.1,
+    "over_voice_or_music_db": -21.5,
+    "attack_s": 0.015
+   },
+   {
+    "sound": "fade_1",
+    "at": "fadeHand",
+    "t": 3.5,
+    "frame": 84,
+    "start": 3.2105,
+    "class": "hero",
+    "rel_db": -8.0,
+    "on_word": true,
+    "gain_db": -22.1,
+    "peak_capped": false,
+    "x": "fadeHand",
+    "governor_db": 0.0,
+    "why": "Dex's hand drains to outline on 'Mostly.'",
+    "fx_loud_db": -19.4,
+    "fx_bright_db": -42.7,
+    "over_voice_or_music_db": -8.9,
+    "attack_s": 3.451
+   },
+   {
+    "sound": "fade_2",
+    "at": "fadeLegs",
+    "t": 5.9167,
+    "frame": 142,
+    "start": 5.573,
+    "class": "hero",
+    "rel_db": -6.0,
+    "on_word": true,
+    "gain_db": -20.1,
+    "peak_capped": false,
+    "x": "fadeHand",
+    "governor_db": 0.0,
+    "why": "the legs, 3 semitones lower",
+    "fx_loud_db": -16.4,
+    "fx_bright_db": -41.9,
+    "over_voice_or_music_db": -1.8,
+    "attack_s": 5.8587
+   },
+   {
+    "sound": "fade_3",
+    "at": "fadeAllButMouth",
+    "t": 11.4167,
+    "frame": 274,
+    "start": 11.0058,
+    "class": "hero",
+    "rel_db": -9.0,
+    "on_word": true,
+    "gain_db": -22.9,
+    "peak_capped": false,
+    "x": "fadeHand",
+    "governor_db": 0.0,
+    "why": "everything but the mouth, 6 semitones lower",
+    "fx_loud_db": -19.4,
+    "fx_bright_db": -47.8,
+    "over_voice_or_music_db": -7.9,
+    "attack_s": 11.3737
+   },
+   {
+    "sound": "murmur",
+    "at": "mmhm1",
+    "t": 12.8333,
+    "frame": 308,
+    "start": 12.8333,
+    "class": "murmur",
+    "rel_db": -10.0,
+    "on_word": false,
+    "gain_db": -22.5,
+    "peak_capped": false,
+    "x": "mmhm",
+    "governor_db": 0.0,
+    "why": "Dex's own mm-hm (synthesised, not the narrator): the first hum on mmhm1, the second one drawing later on mmhm2; quiet, in the gag pause only",
+    "fx_loud_db": -20.4,
+    "fx_bright_db": -74.0,
+    "over_voice_or_music_db": 8.1,
+    "attack_s": 12.8323
+   },
+   {
+    "sound": "whoosh",
+    "at": "forkReach",
+    "t": 21.0833,
+    "frame": 506,
+    "start": 21.0422,
+    "class": "small",
+    "rel_db": -12.0,
+    "on_word": false,
+    "gain_db": -24.4,
+    "peak_capped": false,
+    "x": [
+     "crunch",
+     775
+    ],
+    "governor_db": 0.0,
+    "why": "Mo's fork drifts across",
+    "fx_loud_db": -22.4,
+    "fx_bright_db": -54.5,
+    "over_voice_or_music_db": -5.0,
+    "attack_s": 21.0663
+   },
+   {
+    "sound": "clink_1",
+    "at": "fork",
+    "t": 21.25,
+    "frame": 510,
+    "start": 21.2499,
+    "class": "story",
+    "rel_db": -7.0,
+    "on_word": false,
+    "gain_db": -19.6,
+    "peak_capped": false,
+    "x": 775,
+    "governor_db": 0.0,
+    "why": "",
+    "fx_loud_db": -17.4,
+    "fx_bright_db": -22.9,
+    "over_voice_or_music_db": 12.1,
+    "attack_s": 21.25
+   },
+   {
+    "sound": "clink_2",
+    "at": "forkLift",
+    "t": 21.4167,
+    "frame": 514,
+    "start": 21.4084,
+    "class": "story",
+    "rel_db": -9.0,
+    "on_word": false,
+    "gain_db": -24.8,
+    "peak_capped": false,
+    "x": 775,
+    "governor_db": 0.0,
+    "why": "",
+    "fx_loud_db": -19.4,
+    "fx_bright_db": -27.4,
+    "over_voice_or_music_db": 11.1,
+    "attack_s": 21.3737
+   },
+   {
+    "sound": "crunch",
+    "at": "crunch",
+    "t": 21.6667,
+    "frame": 520,
+    "start": 21.1837,
+    "class": "story",
+    "rel_db": -7.0,
+    "on_word": false,
+    "gain_db": -14.3,
+    "peak_capped": true,
+    "x": "crunch",
+    "governor_db": 0.0,
+    "why": "",
+    "fx_loud_db": -19.0,
+    "fx_bright_db": -27.4,
+    "over_voice_or_music_db": 11.5,
+    "attack_s": 21.6617
+   },
+   {
+    "sound": "yip",
+    "at": [
+     "dogSnap",
+     0.03
+    ],
+    "t": 21.78,
+    "frame": 522,
+    "start": 21.6716,
+    "class": "story",
+    "rel_db": -9.0,
+    "on_word": false,
+    "gain_db": -24.3,
+    "peak_capped": false,
+    "x": "dogSnap",
+    "governor_db": 0.0,
+    "why": "the attack lands in the drawing before the snap, not two",
+    "fx_loud_db": -19.5,
+    "fx_bright_db": -41.0,
+    "over_voice_or_music_db": 10.9,
+    "attack_s": 21.738
+   },
+   {
+    "sound": "cutlery",
+    "at": [
+     "studyBreadLift",
+     -0.3
+    ],
+    "t": 24.0333,
+    "frame": 576,
+    "start": 24.0333,
+    "class": "texture",
+    "rel_db": -24.0,
+    "on_word": true,
+    "gain_db": -38.4,
+    "peak_capped": false,
+    "x": "studyBreadLift",
+    "governor_db": 0.0,
+    "why": "study cutaway, the phones-away table (right): a real table, plates and cutlery, under the voice",
+    "fx_loud_db": -34.5,
+    "fx_bright_db": -42.1,
+    "over_voice_or_music_db": -24.4,
+    "attack_s": 24.0483
+   },
+   {
+    "sound": "cutlery",
+    "at": [
+     "studyDishServe",
+     -1.2
+    ],
+    "t": 27.9667,
+    "frame": 671,
+    "start": 27.9667,
+    "class": "texture",
+    "rel_db": -26.0,
+    "on_word": true,
+    "gain_db": -40.4,
+    "peak_capped": false,
+    "x": "studyDishServe",
+    "governor_db": 0.0,
+    "why": "the same table a moment later, so the right side keeps eating",
+    "fx_loud_db": -36.4,
+    "fx_bright_db": -44.0,
+    "over_voice_or_music_db": -23.0,
+    "attack_s": 27.9817
+   },
+   {
+    "sound": "clink_3",
+    "at": "studyDishServe",
+    "t": 29.1667,
+    "frame": 700,
+    "start": 29.166,
+    "class": "small",
+    "rel_db": -17.0,
+    "on_word": true,
+    "gain_db": -30.9,
+    "peak_capped": false,
+    "x": "studyDishServe",
+    "governor_db": 0.0,
+    "why": "a fork into the shared dish (right)",
+    "fx_loud_db": -27.4,
+    "fx_bright_db": -32.5,
+    "over_voice_or_music_db": -14.4,
+    "attack_s": 29.1657
+   },
+   {
+    "sound": "clink_1",
+    "at": "studyDishHome",
+    "t": 29.6667,
+    "frame": 712,
+    "start": 29.6666,
+    "class": "small",
+    "rel_db": -20.0,
+    "on_word": true,
+    "gain_db": -32.6,
+    "peak_capped": false,
+    "x": "studyDishServe",
+    "governor_db": 0.0,
+    "why": "the potato comes home (right)",
+    "fx_loud_db": -30.4,
+    "fx_bright_db": -36.0,
+    "over_voice_or_music_db": -17.3,
+    "attack_s": 29.6667
+   },
+   {
+    "sound": "phone",
+    "at": "studyPhoneBuzz",
+    "t": 33.0833,
+    "frame": 794,
+    "start": 33.0833,
+    "class": "story",
+    "rel_db": -15.0,
+    "on_word": true,
+    "gain_db": -31.9,
+    "peak_capped": false,
+    "x": "studyPhoneBuzz",
+    "governor_db": 0.0,
+    "why": "study cutaway, the phones-out table (left): a phone buzzes on \"distracted,\", under the voice",
+    "fx_loud_db": -26.2,
+    "fx_bright_db": -50.1,
+    "over_voice_or_music_db": -13.4,
+    "attack_s": 33.0833
+   },
+   {
+    "sound": "whoosh",
+    "at": "phoneToss",
+    "t": 41.75,
+    "frame": 1002,
+    "start": 41.7089,
+    "class": "story",
+    "rel_db": -7.0,
+    "on_word": false,
+    "gain_db": -19.4,
+    "peak_capped": false,
+    "x": [
+     "phoneToss",
+     "bowlDrop"
+    ],
+    "governor_db": 0.0,
+    "why": "",
+    "fx_loud_db": -17.4,
+    "fx_bright_db": -43.8,
+    "over_voice_or_music_db": 1.2,
+    "attack_s": 41.733
+   },
+   {
+    "sound": "bowl_drop",
+    "at": "bowlDrop",
+    "t": 42.0,
+    "frame": 1008,
+    "start": 41.9831,
+    "class": "story",
+    "rel_db": -7.0,
+    "on_word": false,
+    "gain_db": -20.0,
+    "peak_capped": false,
+    "x": "bowlDrop",
+    "governor_db": 0.0,
+    "why": "",
+    "fx_loud_db": -17.4,
+    "fx_bright_db": -26.9,
+    "over_voice_or_music_db": 13.6,
+    "attack_s": 41.983
+   },
+   {
+    "sound": "suck",
+    "at": [
+     "pop",
+     -0.012
+    ],
+    "t": 42.238,
+    "frame": 1013,
+    "start": 41.7421,
+    "class": "story",
+    "rel_db": -7.0,
+    "on_word": false,
+    "gain_db": -21.5,
+    "peak_capped": false,
+    "x": "pop",
+    "governor_db": 0.0,
+    "why": "",
+    "fx_loud_db": -17.4,
+    "fx_bright_db": -42.5,
+    "over_voice_or_music_db": 11.8,
+    "attack_s": 42.071
+   },
+   {
+    "sound": "big_pop",
+    "at": "pop",
+    "t": 42.25,
+    "frame": 1014,
+    "start": 42.2376,
+    "class": "pop",
+    "rel_db": 2.0,
+    "on_word": false,
+    "gain_db": -20.8,
+    "peak_capped": false,
+    "x": "pop",
+    "governor_db": 1.73,
+    "why": "the brightest sound in the piece",
+    "fx_loud_db": -11.7,
+    "fx_bright_db": -16.8,
+    "over_voice_or_music_db": 17.5,
+    "attack_s": 42.244
+   },
+   {
+    "sound": "head_turn",
+    "at": [
+     "headTurnSmear",
+     0.042
+    ],
+    "t": 42.7087,
+    "frame": 1025,
+    "start": 42.6535,
+    "class": "hero",
+    "rel_db": -4.0,
+    "on_word": false,
+    "gain_db": -17.1,
+    "peak_capped": false,
+    "x": "headTurn",
+    "governor_db": 0.0,
+    "why": "the family turns at once",
+    "fx_loud_db": -14.4,
+    "fx_bright_db": -20.9,
+    "over_voice_or_music_db": -4.1,
+    "attack_s": 42.6977
+   },
+   {
+    "sound": "whoosh",
+    "at": [
+     "dessertPush",
+     0.083
+    ],
+    "t": 47.4997,
+    "frame": 1140,
+    "start": 47.4586,
+    "class": "small",
+    "rel_db": -20.0,
+    "on_word": true,
+    "gain_db": -32.4,
+    "peak_capped": false,
+    "x": "dessertSlide",
+    "governor_db": 0.0,
+    "why": "",
+    "fx_loud_db": -30.5,
+    "fx_bright_db": -65.4,
+    "over_voice_or_music_db": -19.0,
+    "attack_s": 47.4897
+   },
+   {
+    "sound": "slide",
+    "at": "dessertSlide",
+    "t": 47.5833,
+    "frame": 1142,
+    "start": 47.3828,
+    "class": "story",
+    "rel_db": -12.0,
+    "on_word": true,
+    "gain_db": -25.1,
+    "peak_capped": false,
+    "x": "dessertSlide",
+    "governor_db": 0.0,
+    "why": "the dessert lands on 'here.'",
+    "fx_loud_db": -22.4,
+    "fx_bright_db": -36.6,
+    "over_voice_or_music_db": -8.1,
+    "attack_s": 47.5753
+   }
+  ],
+  "band": {
+   "the bed, from the top (anchor)": 0.02,
+   "re-entry on the POP (anchor)": 42.242,
+   "final chord": 47.539,
+   "\"here.\" onset": 47.561,
+   "dessertSlide": 47.5833
+  },
+  "file": "audio/brain_mix.wav",
+  "ffmpeg_ebur128": {
+   "integrated_lufs": -14.0,
+   "lra_lu": 3.9,
    "true_peak_dbtp": -2.0
   }
  }

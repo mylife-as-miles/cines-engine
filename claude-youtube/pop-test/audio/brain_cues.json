@@ -45,7 +45,7 @@
   "rel_lu": -40.0
  },
  "sample": {
-  "duration": 51.75,
+  "duration": 50.25,
   "events": "brain",
   "x": "brain_x",
   "width": 1920,
@@ -64,10 +64,10 @@
     "at": 0.02,
     "snap": false,
     "fade_out": [
-     38.75,
-     41.45
+     "studyOut",
+     "dexMouthOpen"
     ],
-    "why": "under B01-B07; it thins out from Rosa's lean and is gone before the narrator's mm-hmm, so the mm-hmm, Dex's look and the toss sit in the room's own quiet"
+    "why": "under B01-B06 and the study cutaway; it thins out from the cut back to the lunch and is gone as Dex's mouth opens on nothing, so 'Dex can't answer.' and the toss sit in the room's own quiet"
    },
    {
     "name": "re-entry on the POP",
@@ -79,8 +79,11 @@
     "at": "pop",
     "snap": true,
     "fade_out": [
-     51.25,
-     51.75
+     [
+      "end",
+      -0.5
+     ],
+     "end"
     ],
     "why": "the band comes back with the colour, on a downbeat on the POP; two bars later T2's final chord lands on 'here.' and the dessert, and rings out under the end hold"
    }
@@ -125,9 +128,8 @@
     "class": "murmur",
     "align": "start",
     "x": "mmhm",
-    "lp": 2500,
-    "why": "Dex's own tiny mm-hm (not the narrator): two closed-mouth hums on the two mouth drawings",
-    "trim_db": 3
+    "why": "Dex's own mm-hm (synthesised, not the narrator): the first hum on mmhm1, the second one drawing later on mmhm2; quiet, in the gag pause only",
+    "trim_db": 2
    },
    {
     "at": "forkReach",
@@ -135,7 +137,7 @@
     "class": "small",
     "x": [
      "crunch",
-     "forkWiggle"
+     775
     ],
     "lp": 6000,
     "why": "Mo's fork drifts across"
@@ -144,13 +146,13 @@
     "at": "fork",
     "sound": "clink_1",
     "class": "story",
-    "x": "forkWiggle"
+    "x": 775
    },
    {
     "at": "forkLift",
     "sound": "clink_2",
     "class": "story",
-    "x": "forkWiggle",
+    "x": 775,
     "trim_db": -2
    },
    {
@@ -170,20 +172,6 @@
     "x": "dogSnap",
     "trim_db": -2,
     "why": "the attack lands in the drawing before the snap, not two"
-   },
-   {
-    "at": "lean",
-    "sound": "chair",
-    "class": "small",
-    "x": "question"
-   },
-   {
-    "at": "question",
-    "sound": "boop",
-    "class": "story",
-    "x": "question",
-    "why": "the '?' bubble",
-    "trim_db": -2
    },
    {
     "at": "phoneToss",
@@ -250,6 +238,55 @@
     "x": "dessertSlide",
     "why": "the dessert lands on 'here.'",
     "trim_db": 0
+   },
+   {
+    "at": [
+     "studyBreadLift",
+     -0.3
+    ],
+    "sound": "cutlery",
+    "class": "texture",
+    "align": "start",
+    "x": "studyBreadLift",
+    "dur": 3.0,
+    "why": "study cutaway, the phones-away table (right): a real table, plates and cutlery, under the voice"
+   },
+   {
+    "at": [
+     "studyDishServe",
+     -1.2
+    ],
+    "sound": "cutlery",
+    "class": "texture",
+    "align": "start",
+    "x": "studyDishServe",
+    "dur": 3.0,
+    "trim_db": -2,
+    "why": "the same table a moment later, so the right side keeps eating"
+   },
+   {
+    "at": "studyDishServe",
+    "sound": "clink_3",
+    "class": "small",
+    "x": "studyDishServe",
+    "why": "a fork into the shared dish (right)"
+   },
+   {
+    "at": "studyDishHome",
+    "sound": "clink_1",
+    "class": "small",
+    "x": "studyDishServe",
+    "trim_db": -3,
+    "why": "the potato comes home (right)"
+   },
+   {
+    "at": "studyPhoneBuzz",
+    "sound": "phone",
+    "class": "story",
+    "align": "start",
+    "x": "studyPhoneBuzz",
+    "trim_db": -3,
+    "why": "study cutaway, the phones-out table (left): a phone buzzes on \"distracted,\", under the voice"
    }
   ]
  },
@@ -356,12 +393,12 @@
    },
    {
     "at": "mmhm1",
-    "sound": "murmur",
+    "sound": "murmur_r3",
     "class": "murmur",
     "align": "start",
     "x": "dex",
     "lp": 2500,
-    "why": "Dex's own mm-hm on his mouth"
+    "why": "Dex's own mm-hm on his mouth (round 3 murmur, kept: the Short is unchanged in round 4)"
    },
    {
     "at": "phoneToss",
@@ -466,14 +503,8 @@
   ]
  },
  "murmur": {
-  "from": "audio/vo/takes/B07_t1.wav",
-  "src": [
-   3.66,
-   4.26
-  ],
-  "pitch_st": 3,
-  "tempo": 1.5,
-  "lp": 3200,
-  "why": "Dex's own mm-hm on his two mouth drawings: the narrator's murmur (the one he says at 42.0 s), quicker and 3 semitones up with the formants moved, low-passed; earshot 95 % 'mm-hmm' (a synthesised hum read 87-99 % 'cartoon boop'). A callback: the narrator later quotes it."
+  "file": "audio/sfx/murmur.flac",
+  "made_by": "tools/murmur.py",
+  "why": "Dex's own closed-mouth mm-hm (round 4): synthesised (a glottal source through a closed-mouth nasal filter, breath, a dip for the 'h', creak at the end), 190-260 Hz where the narrator never goes (his 99th percentile is 172 Hz); the second hum starts one drawing after the first, on mmhm1 and mmhm2. Earshot alone: see audio/sfx/murmur_check.json. The Short keeps its round-3 murmur (audio/sfx/murmur_r3.flac, from the narrator) until told otherwise."
  }
 }
