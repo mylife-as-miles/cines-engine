@@ -47,7 +47,7 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | 00-13 | 0:19.25 | 1.50 s | text | graphics `yes` from 0.00 s (YES lands at 0 s; the second YES on a tighter frame at 3.0 s) |  | 00.T1 “She was asked if the luggage belonged to her, to which she r…” |
 | 00-18 | 0:20.75 | 2.38 s | 3d | `evidence_table` `seam`, push in at 5.5 %/s |  | 00.06 “Methamphetamine, authorities say.” |
 | 00-19 | 0:23.12 | 2.33 s | 3d | `void_stage` `dawn`, tilt up at 5.5 %/s, framed 1.20x |  | 00.07 “Her family says she had no idea.” |
-| 00-26 | 0:25.45 | 3.42 s | 3d | GPU render `M7` from 3.00 s, crop 1920.0 px wide |  | 00.12 “Today, she is serving life.” / 00.13 “Twelve years on, he told a congressional commission this.” |
+| 00-26 | 0:25.45 | 3.42 s | 3d | GPU render `M7` from 2.40 s, crop 1920.0 px wide |  | 00.12 “Today, she is serving life.” / 00.13 “Twelve years on, he told a congressional commission this.” |
 | 00-28 | 0:28.87 | 2.21 s | 3d | `hearing_room` `witness`, push in at 5.5 %/s, framed 1.18x |  | 00.13 “Twelve years on, he told a congressional commission this.” |
 | 00-29 | 0:31.08 | 4.79 s | real | REAL IN-1 (CECC 2026 official feed) from 0.00 s (freezes), crop 760 px wide, grade archive | card 00.R1 | 00.R1 “I see a woman whose physical and mental condition has deteri…” |
 | 00-29n | 0:35.87 | 4.79 s | real | REAL IN-23 (NTD's replay of the 2026 hearing) from 199.00 s (freezes), crop 1220 px wide, grade archive | card 00.14 | 00.14 “She keeps asking me the same question.” |
@@ -58,7 +58,7 @@ Mix (out/audio/mix_v3.wav, measured with ffmpeg ebur128): integrated -14.1 LUFS,
 | Shot | Starts | Length | Kind | Picture (source) | Type and cards | Voice it covers |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01-00 | 0:44.66 | 3.50 s | 3d | GPU render `3-01-00` from 0.25 s, crop 1920.0 px wide | `chapter` (n=01&title=It+all+started&layout=c&out=2.40) | (no voice) |
-| 01-01 | 0:48.16 | 7.29 s | 3d | `hearing_room` `wide`, push in at 2 %/s | `place` (a=SEPTEMBER+18,+2024&pos=tc&y=0.2&shade=1); card 01.T1 | 01.T1 “It all started when my sister was tricked into believing she…” |
+| 01-01 | 0:48.16 | 7.29 s | 3d | `hearing_room` `wide`, push in at 2 %/s | `place` (a=SEPTEMBER+18,+2024&pos=tc&y=0.18&shade=1); card 01.T1 | 01.T1 “It all started when my sister was tricked into believing she…” |
 | 01-03 | 0:55.45 | 2.38 s | 3d | `chicago_night` `window`, truck left at 5.5 %/s, framed 1.21x |  | 01.01 “Before China, there was Chicago.” |
 | 01-05 | 0:57.83 | 2.58 s | real | REAL photo `06_dawn_family_holiday.jpg`, push 1.40->1.12 |  | 01.02 “Dawn was a daughter and a sister. A former flight attendant.…” |
 | 01-06 | 1:00.41 | 2.62 s | real | REAL photo `04_dawn_flight_attendant_uniform.jpg`, push 1.00->1.06 |  | 01.02 “Dawn was a daughter and a sister. A former flight attendant.…” |

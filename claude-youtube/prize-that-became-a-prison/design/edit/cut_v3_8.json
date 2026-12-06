@@ -519,7 +519,8 @@
      "card": {
       "keys": [
        "deteriorated."
-      ]
+      ],
+      "through": true
      },
      "after": 0.0
     },
@@ -539,7 +540,11 @@
      "card": {
       "keys": [
        "the same question."
-      ]
+      ],
+      "word_at": {
+       "the": 201.08
+      },
+      "through": true
      },
      "was": "narrator: His written statement says she keeps asking him the same question."
     },
@@ -639,7 +644,9 @@
      "at": "00.T1",
      "plate": "inspection_room/wide_pre",
      "move": "crane_down",
-     "card": true,
+     "card": {
+      "ya": 250
+     },
      "speed": 5.5,
      "pace": "fast",
      "gain": 1.16,
@@ -650,7 +657,10 @@
      "at": "00.T1@0.3",
      "plate": "inspection_room/tag",
      "move": "drift",
-     "card": true,
+     "card": {
+      "maxw": 600,
+      "upto": "responded"
+     },
      "speed": 5.5,
      "pace": "fast",
      "gain": 0.812,
@@ -690,7 +700,7 @@
      "id": "00-26",
      "at": "00.12",
      "clip": "R-M7",
-     "src": 3.0,
+     "src": 2.4,
      "crop": [
       0.0,
       0.0,
@@ -750,9 +760,10 @@
       12,
       1140
      ],
-     "freeze": "00.14$+0.22",
+     "freeze": "00.14$",
      "card": {
-      "maxw": 520
+      "maxw": 520,
+      "column": 0.6
      },
      "row": "his own voice in sync (NTD's camera), frozen on his full stop"
     },
@@ -964,8 +975,9 @@
      "type": [
       {
        "mode": "place",
-       "hash": "a=SEPTEMBER+18,+2024&pos=tc&y=0.2&shade=1",
-       "t0": 0.15
+       "hash": "a=SEPTEMBER+18,+2024&pos=tc&y=0.18&shade=1",
+       "t0": 0.15,
+       "over": true
       }
      ],
      "plate": "hearing_room/wide",
@@ -4682,7 +4694,7 @@
      "id": "08-16b",
      "at": "08.R3",
      "card": {
-      "maxw": 900
+      "maxw": 640
      },
      "note": "Tim's promise begins while Reuters shows family photographs (one of them photo 05): his voice plays over the empty chair until Reuters cuts to him.",
      "clip": "R-M4",

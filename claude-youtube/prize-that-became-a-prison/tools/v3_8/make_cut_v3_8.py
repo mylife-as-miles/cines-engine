@@ -90,5 +90,36 @@ for s in chs["01"]["shots"]:
 #    card, so this card gets no lift.
 cut["sound"]["v35"].setdefault("card_boost_extra", {})["01.h00"] = -cut["sound"]["v35"]["card_boost_db"]
 
+# f. A second fresh review of this open (6 December 2026), the faults it found that were checked against the frames and
+#    that editing can fix. Its other notes are the author's (the dates, the tan bag, figures in the renders, Tim's 2024
+#    words in the narrator's voice) or were by design (06-02 lets "the death penalty" land on Dawn's face as voice).
+V = {v["id"]: v for ch in cut["chapters"] for v in ch["voice"]}
+S = {s["id"]: s for ch in cut["chapters"] for s in ch["shots"]}
+# His freeze on his own full stop: "question," ends at 202.04 s; at 202.30 he is looking down with his mouth closed. At
+# 202.52 he had lifted his head and opened his mouth on the next sentence, silent, and froze so for 1.2 s.
+S["00-29n"]["freeze"] = "00.14$"
+# The card's dark column over NTD's darker footage made this shot read a stop under the commission feed either side of it
+S["00-29n"]["card"]["column"] = 0.6
+# "the" was set from 200.60 s, where the transcript starts it in his pause; it is heard from 201.08 s
+V["00.14"]["card"]["word_at"] = {"the": 201.08}
+# "deteriorated." faded while he was still saying it and left his freeze bare for a second: the card stays through it
+V["00.R1"]["card"]["through"] = True
+# and so does his line on NTD's camera, through the pause on his freeze to the title (it faded on "question,")
+V["00.14"]["card"]["through"] = True
+# The quote crossed Dawn's back on the wide (0:15.5); it stands on the dark wall above her head (her head at y 345)
+S["00-11"]["card"] = {"ya": 250}
+# On the tag (0:16.8) "her," and "responded" ran onto the tag's light face (x 790): a narrower column; and the quote
+# stops on "responded", so 'yes.' is first seen as YES, on the word (it flashed for six frames before)
+S["00-11b"]["card"] = {"maxw": 600, "upto": "responded"}
+# The prison cell (M7, 5.83 s rendered) ran out 0.58 s before its cut and froze; it starts earlier in the move
+S["00-26"]["src"] = 2.4
+# SEPTEMBER 18, 2024 sat under the quote's dark column, its first letters near black: it goes over the card, a little higher
+for ty in S["01-01"]["type"]:
+    if ty["mode"] == "place":
+        ty["over"] = True
+        ty["hash"] = ty["hash"].replace("&y=0.2&", "&y=0.18&")
+# Tim's promise (11:02): "January" touched the empty chair's top rail (x 810)
+S["08-16b"]["card"]["maxw"] = 640
+
 (ROOT / "design/edit/cut_v3_8.json").write_text(json.dumps(cut, indent=1, ensure_ascii=False) + "\n")
 print("cut_v3_8.json:", sum(len(c["shots"]) for c in cut["chapters"]), "shots; ch00 voice", [v["id"] for v in c0["voice"]])

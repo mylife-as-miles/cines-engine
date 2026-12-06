@@ -593,6 +593,8 @@ def type_layers(s, segs, t0, dur, warnings):
         if "sync" in ty:                 # the moment's own time sy["t"] lands on an anchor
             tin = max(ty["sync"].get("min_tin", 0.0), ty["sync"]["t"] - (anchor_time(ty["sync"]["at"], segs) - t0))
         d["t0"], d["tin"] = off, round(tin, 3)
+        if ty.get("over"):                # v3.8: drawn over the shot's cards, so a card's dark column never dims it
+            d["over"] = True
         if ty["mode"] == "chapter":       # the title's letters leave before the cut, so the shot carries on clean
             out = min(ty.get("out_max", 5.0), max(2.4, dur - off - 0.9))
             d["hash"] = (d.get("hash", "") + f"&out={out:.2f}").lstrip("&")
@@ -743,9 +745,16 @@ def card_plan(v, opts):
         words = [list(w) for w in v["words_t"]]
     else:
         words = spread_words(v["say"], v["speech"])
-    if "t24" in v and c.get("q", "both") != "none" and words:   # v3.7: his words read by the narrator are set as a quote
-        q = c.get("q", "both")                                   # ("open"/"close" where a sentence runs on to the next line)
-        words = [list(w) for w in words]
+    for wd, at in c.get("word_at", {}).items():   # v3.8: a word the transcript starts inside the pause before it, set to
+        i = next(i for i, w in enumerate(words) if norm(w[0]) == norm(wd))   # where it is heard (source seconds)
+        words[i] = [words[i][0], round(at - v.get("in", 0.0), 3)]
+    q = c.get("q", "both")
+    if c.get("upto"):                             # v3.8: the card stops on this word; what follows is the next shot's
+        stop = next(i for i, w in enumerate(words) if norm(w[0]) == norm(c["upto"]))   # (00-11b: 'yes.' is YES's own)
+        words = words[:stop + 1]
+        q = {"both": "open", "close": "none"}.get(q, q)
+    if "t24" in v and q != "none" and words:     # v3.7: his words read by the narrator are set as a quote
+        words = [list(w) for w in words]         # ("open"/"close" where a sentence runs on to the next line)
         if q in ("both", "open"):
             words[0][0] = "“" + words[0][0]
         if q in ("both", "close"):
@@ -759,9 +768,10 @@ def card_plan(v, opts):
     plan = {"lines": lines, "segEnd": seg_end, "x": c.get("x", 140), "ya": c.get("ya", 700), "maxw": c.get("maxw", 980),
             "column": c.get("column", True), "scale": c.get("scale", 1.0)}
     # v3.8: a page of six lines (card_layout's cap + 1) stands 27 px taller than the five-line pages the reviews passed
-    # (their tops at y 112) and reached y 85; the card is anchored lower by the difference, so no page rises above y 112
+    # (their tops at y 112) and reached y 85; the card is anchored lower by the difference, so no page rises above y 112.
+    # A card placed by hand (ya given) keeps its place: a short shot may show only its first lines (00-11)
     top = card_top(lines, plan["ya"], plan["scale"])
-    if top < 111.5:
+    if top < 111.5 and "ya" not in c:
         plan["ya"] = round(plan["ya"] + 112 - top)
     if "real" in v and c.get("wave", True):
         plan["env"] = clip_env(v["real"], v["in"], v["out"])
@@ -784,7 +794,8 @@ def card_layers(s, segs, t0, dur, warnings):
         if "card" not in v or not ("real" in v or "t24" in v) or (only and v["id"] != only):
             continue
         a0, a1 = v["start"], v["end"]
-        if v["card"].get("hold") and k + 1 < len(order) and "hold" in order[k + 1]:
+        # a card that holds his last words (hold), or simply stays up (through), runs through the pause after the line
+        if (v["card"].get("hold") or v["card"].get("through")) and k + 1 < len(order) and "hold" in order[k + 1]:
             a1 = order[k + 1]["end"]
         lo, hi = max(a0, t0), min(a1, t0 + dur)
         if hi - lo < 0.05:
@@ -1361,8 +1372,9 @@ def plate_frames(path, n, z0, z1, cx, cy, parallax=None, image=None, centre1=Non
 
 def overlay_movs(src, work, n):
     """Render a shot's overlays (story type, quote-page type, testimony cards) as alpha layers: [(mov, tin, t0)]."""
-    layers = []
+    layers, over = [], []
     for i, ty in enumerate(src.get("type", [])):
+        dst = over if ty.get("over") else layers   # v3.8: type marked `over` goes on after the cards
         secs = n / FPS - ty["t0"] + ty["tin"] + 0.1
         mov = work / f"type{i}.mov"
         if ty.get("page") == "quote":           # gfx/quote.html, rendered from tin, with its plan
@@ -1370,20 +1382,20 @@ def overlay_movs(src, work, n):
             plan.write_text(json.dumps(ty["plan"]))
             run(["node", CANVAS, "gfx/quote.html", "seq", ty["mode"], f"{ty['tin']:.4f}", f"{ty['tin'] + secs:.4f}", mov,
                  "--plan", plan, "--fps", str(FPS)], env=node_env())
-            layers.append((mov, 0.0, ty["t0"]))
+            dst.append((mov, 0.0, ty["t0"]))
             continue
         c = ["node", "gfx/type_render.js", "seq", ty["mode"], f"{secs:.3f}", mov, "--look", ty.get("look", "B"), "--fps", str(FPS)]
         if ty.get("hash"):
             c += ["--hash", ty["hash"]]
         run(c, env=node_env())
-        layers.append((mov, ty["tin"], ty["t0"]))
+        dst.append((mov, ty["tin"], ty["t0"]))
     for j, cd in enumerate(src.get("cards", [])):
         plan, mov = work / f"card{j}.json", work / f"card{j}.mov"
         plan.write_text(json.dumps(cd["plan"]))
         run(["node", CANVAS, "gfx/quote.html", "seq", "card", f"{cd['a']:.4f}", f"{cd['a'] + cd['secs'] + 0.05:.4f}", mov,
              "--plan", plan, "--fps", str(FPS)], env=node_env())
         layers.append((mov, 0.0, cd["t0"], cd.get("fade"), cd["secs"]))
-    return layers
+    return layers + over
 
 
 def overlay_chain(layers, fc, last, ins):

@@ -475,7 +475,7 @@
         1000000000.0
        ],
        "x": 140,
-       "ya": 700,
+       "ya": 250,
        "maxw": 980,
        "column": true,
        "scale": 1.0
@@ -604,17 +604,6 @@
            3.04
           ]
          ]
-        },
-        {
-         "seg": 0,
-         "key": 1,
-         "rec": 0,
-         "words": [
-          [
-           "'yes.'”",
-           3.54
-          ]
-         ]
         }
        ],
        "segEnd": [
@@ -622,7 +611,7 @@
        ],
        "x": 140,
        "ya": 700,
-       "maxw": 980,
+       "maxw": 600,
        "column": true,
        "scale": 1.0
       },
@@ -771,7 +760,7 @@
     "kind": "clip",
     "clip": "R-M7",
     "file": "out/gpu_pkg2_results/mp4/M7.mp4",
-    "src_in": 3.0,
+    "src_in": 2.4,
     "frames": 82,
     "crop": [
      0.0,
@@ -1136,11 +1125,7 @@
       },
       "a": 0.0,
       "t0": 0.0,
-      "secs": 3.78,
-      "fade": [
-       0.0,
-       0.3
-      ]
+      "secs": 4.775
      }
     ]
    },
@@ -1179,7 +1164,7 @@
      1140
     ],
     "grade": "archive",
-    "freeze_frame": 85,
+    "freeze_frame": 79,
     "type": [],
     "cards": [
      {
@@ -1216,7 +1201,7 @@
          "words": [
           [
            "the",
-           1.44
+           2.08
           ],
           [
            "same",
@@ -1242,7 +1227,7 @@
        "x": 140,
        "ya": 700,
        "maxw": 520,
-       "column": true,
+       "column": 0.6,
        "scale": 1.0,
        "env": [
         -51.5,
@@ -1407,11 +1392,7 @@
       },
       "a": 0.0,
       "t0": 0.0,
-      "secs": 3.3,
-      "fade": [
-       0.0,
-       0.3
-      ]
+      "secs": 4.786
      }
     ]
    },
@@ -1526,9 +1507,10 @@
      {
       "mode": "place",
       "look": "B",
-      "hash": "a=SEPTEMBER+18,+2024&pos=tc&y=0.2&shade=1",
+      "hash": "a=SEPTEMBER+18,+2024&pos=tc&y=0.18&shade=1",
       "t0": 0.15,
-      "tin": 0.0
+      "tin": 0.0,
+      "over": true
      }
     ],
     "cards": [
@@ -19536,7 +19518,7 @@
        ],
        "x": 140,
        "ya": 727,
-       "maxw": 900,
+       "maxw": 640,
        "column": true,
        "scale": 1.0,
        "env": [
