@@ -7,7 +7,7 @@
    "request": 1,
    "id": "E1",
    "role": "museum",
-   "use": "pilot",
+   "use": "the pilot (the museum, cut dead on the light switch); in the episode again on the wing in section 7 (cut dead on the drill), and as the quieter opening theme from the museum plan (section 15) into the gallery and the hall (section 16)",
    "model": "lyria-3.5",
    "sent_at": "2026-12-06T11:43:35",
    "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
@@ -23,13 +23,75 @@
     "voice_windows_s": [],
     "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
    },
-   "status": "kept"
+   "status": "kept",
+   "mix": [
+    {
+     "piece": "museum",
+     "take_span_s": [
+      0.468,
+      18.223
+     ],
+     "timeline_s": [
+      0.0,
+      17.755
+     ],
+     "at": "0:00.00-0:17.75"
+    },
+    {
+     "piece": "wing",
+     "take_span_s": [
+      0.0,
+      3.893
+     ],
+     "timeline_s": [
+      147.612,
+      151.505
+     ],
+     "at": "2:27.61-2:31.50"
+    },
+    {
+     "piece": "gallery distant",
+     "take_span_s": [
+      0.0,
+      2.521
+     ],
+     "timeline_s": [
+      380.612,
+      383.133
+     ],
+     "at": "6:20.61-6:23.13"
+    },
+    {
+     "piece": "gallery",
+     "take_span_s": [
+      2.0,
+      6.521
+     ],
+     "timeline_s": [
+      382.612,
+      387.133
+     ],
+     "at": "6:22.61-6:27.13"
+    },
+    {
+     "piece": "gallery hall",
+     "take_span_s": [
+      5.5,
+      10.971
+     ],
+     "timeline_s": [
+      386.112,
+      391.583
+     ],
+     "at": "6:26.11-6:31.58"
+    }
+   ]
   },
   {
    "request": 2,
    "id": "E2",
    "role": "wardrobe",
-   "use": "pilot",
+   "use": "the pilot (the wardrobe; its final chord on the box snap); in the episode its final chord again, alone, as the one soft closing note on the wordmark",
    "model": "lyria-3.5",
    "sent_at": "2026-12-06T11:44:00",
    "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
@@ -47,7 +109,45 @@
     ],
     "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
    },
-   "status": "kept"
+   "status": "kept",
+   "mix": [
+    {
+     "piece": "wardrobe A",
+     "take_span_s": [
+      0.0,
+      12.563
+     ],
+     "timeline_s": [
+      18.877,
+      31.44
+     ],
+     "at": "0:18.88-0:31.44"
+    },
+    {
+     "piece": "wardrobe B",
+     "take_span_s": [
+      40.944,
+      58.116
+     ],
+     "timeline_s": [
+      31.494,
+      48.667
+     ],
+     "at": "0:31.49-0:48.67"
+    },
+    {
+     "piece": "closing note",
+     "take_span_s": [
+      56.783,
+      59.783
+     ],
+     "timeline_s": [
+      461.75,
+      464.75
+     ],
+     "at": "7:41.75-7:44.75"
+    }
+   ]
   },
   {
    "request": 3,
@@ -69,13 +169,39 @@
     "voice_windows_s": [],
     "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
    },
-   "status": "kept"
+   "status": "kept",
+   "mix": [
+    {
+     "piece": "dinner A",
+     "take_span_s": [
+      0.0,
+      29.782
+     ],
+     "timeline_s": [
+      47.56,
+      77.342
+     ],
+     "at": "0:47.56-1:17.34"
+    },
+    {
+     "piece": "dinner B",
+     "take_span_s": [
+      37.59,
+      62.189
+     ],
+     "timeline_s": [
+      77.368,
+      101.967
+     ],
+     "at": "1:17.37-1:41.97"
+    }
+   ]
   },
   {
    "request": 4,
    "id": "R2",
    "role": "inquiry",
-   "use": "sections 5-6 (the study, the specialness spiral with a plucked note on each landing); reused under section 10 (the results) and section 13 (resource slack)",
+   "use": "the research: sections 5-6 (the study, up to the specialness spiral; the plucked notes on the landings are effects in its key), section 9-10 (the sample and the bars, ducked for both cafe bells) and section 13 (resource slack)",
    "model": "lyria-3.5",
    "sent_at": "2026-12-06T15:43:12",
    "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
@@ -101,13 +227,51 @@
     ],
     "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
    },
-   "status": "kept"
+   "status": "kept",
+   "mix": [
+    {
+     "piece": "inquiry 5",
+     "take_span_s": [
+      0.0,
+      32.269
+     ],
+     "timeline_s": [
+      100.764,
+      133.033
+     ],
+     "at": "1:40.76-2:13.03"
+    },
+    {
+     "piece": "inquiry 10",
+     "take_span_s": [
+      0.0,
+      44.476
+     ],
+     "timeline_s": [
+      206.724,
+      251.2
+     ],
+     "at": "3:26.72-4:11.20"
+    },
+    {
+     "piece": "inquiry 13",
+     "take_span_s": [
+      2.39,
+      41.614
+     ],
+     "timeline_s": [
+      308.859,
+      348.083
+     ],
+     "at": "5:08.86-5:48.08"
+    }
+   ]
   },
   {
    "request": 5,
    "id": "R3",
    "role": "cafe",
-   "use": "from the museum-to-caf\u00e9 morph (2:55.9) through section 9 in the caf\u00e9, low inside the caf\u00e9 ambience as if from the caf\u00e9's own small speakers; back under section 11's calendar (4:11-4:36)",
+   "use": "the cafe from the museum-to-cafe morph through section 9, low and filtered as the cafe's own music; then full range under section 11's calendar, out as the Saturday column becomes a floor",
    "model": "lyria-3.5",
    "sent_at": "2026-12-06T15:43:32",
    "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
@@ -125,13 +289,39 @@
     ],
     "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
    },
-   "status": "kept"
+   "status": "kept",
+   "mix": [
+    {
+     "piece": "cafe",
+     "take_span_s": [
+      0.0,
+      27.483
+     ],
+     "timeline_s": [
+      175.917,
+      203.4
+     ],
+     "at": "2:55.92-3:23.40"
+    },
+    {
+     "piece": "calendar",
+     "take_span_s": [
+      32.14,
+      50.587
+     ],
+     "timeline_s": [
+      251.286,
+      269.733
+     ],
+     "at": "4:11.29-4:29.73"
+    }
+   ]
   },
   {
    "request": 6,
    "id": "R4",
    "role": "cloud",
-   "use": "Future Sam on his lavender cloud: section 12 from the cloud (4:54.8) and section 14, stopped dead on the cut to the deadpan look to camera",
+   "use": "Future Sam on his lavender cloud: section 12 from the cut to the cloud to the match to the calendars, and section 14, cut dead on the cut to the deadpan look to camera",
    "model": "lyria-3.5",
    "sent_at": "2026-12-06T15:44:03",
    "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
@@ -153,13 +343,39 @@
     ],
     "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
    },
-   "status": "kept"
+   "status": "kept",
+   "mix": [
+    {
+     "piece": "cloud A",
+     "take_span_s": [
+      8.22,
+      15.632
+     ],
+     "timeline_s": [
+      301.422,
+      308.833
+     ],
+     "at": "5:01.42-5:08.83"
+    },
+    {
+     "piece": "cloud C",
+     "take_span_s": [
+      30.93,
+      50.696
+     ],
+     "timeline_s": [
+      348.07,
+      367.836
+     ],
+     "at": "5:48.07-6:07.84"
+    }
+   ]
   },
   {
    "request": 7,
    "id": "R5",
    "role": "hall",
-   "use": "sections 16-17: the museum returns; E1 in the hall thins into this sparse minuet; it ends on its open chord on the hold after \"counted.\"",
+   "use": "sections 16-17 in the hall, after E1 thins away: bars 1-4 spliced to bar 17 (the splice drops both flagged windows); the open final chord lands on the hold on the pristine shoes and is gone by the match cut to the bedroom",
    "model": "lyria-3.5",
    "sent_at": "2026-12-06T15:44:21",
    "service": "Google Lyria 3.5 (Gemini API), watermarked with SynthID",
@@ -178,7 +394,34 @@
     ],
     "rule": "a 2.5 s window passes when the voice labels stay under 0.15 and the instrumental description wins the forced choice (tools/score_check_ep01.py)"
    },
-   "status": "kept"
+   "status": "kept",
+   "mix": [
+    {
+     "piece": "hall A",
+     "take_span_s": [
+      0.0,
+      12.282
+     ],
+     "timeline_s": [
+      392.32,
+      404.602
+     ],
+     "at": "6:32.32-6:44.60"
+    },
+    {
+     "piece": "hall B",
+     "take_span_s": [
+      41.35,
+      61.0
+     ],
+     "timeline_s": [
+      404.595,
+      424.245
+     ],
+     "at": "6:44.60-7:04.25"
+    }
+   ]
   }
- ]
+ ],
+ "mix": "each request's \"mix\" lists the spans of the take heard in the episode mix (audio/mix_report_ep01.json, music_pieces): take seconds and episode seconds (before fades and reverb tails)"
 }

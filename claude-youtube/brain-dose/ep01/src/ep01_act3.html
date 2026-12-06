@@ -33,8 +33,8 @@
     3F  "Where, exactly...": an enormous blank future month (lavender pale) unfolds behind; the café bell rings ("extra")
         and becomes the phone notification (#86CFEA), landing on Look B's Act 4 A1 framing (960, 650, s 5): a match cut
   Type never crosses a frame edge: BDR.setEdge(32) fades a word out before an edge reaches it (the slides).
-  Stand-ins (EP.standin) until the kit pieces land: Characters E push_block_v2 (his v1 push meanwhile) and F
-  place_plate_v2 (the guard's v1 place meanwhile). World's §9-11 pieces are in (forkHover, appointmentBlock,
+  Stand-in (EP.standin) until the kit piece lands: Characters E push_block_v2 (his v1 push meanwhile). The guard's
+  F poses are in (plate_walk_v2, place_plate_v2). World's §9-11 pieces are in (forkHover, appointmentBlock,
   plateUnderGlass, bellToPhone, the notification phone).
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
@@ -281,9 +281,27 @@ const BLOCK = { w: 230, h: 160 };
 const BELL = { x: 84, y: FLOOR.y, s: 0.9 };                // the café bell at the start of the floor (it becomes the phone)
 const SHOVE = T.shove;                                     // the shove drawing of each push
 T.fall = SHOVE[3] + 3 / 12;                               // the fourth shove puts it past the last Saturday: it tips and drops
-const PLATE = { x: 507, y: FLOOR.y, s: 0.7 };
-T.domePlate = T.plate + 6 / 12;                           // the dome comes down over the empty plate
-T.plateWalk = T.plate - 14 / 12;                          // the guard walks in from the left to the first Saturday
+// the guard and the empty plate under glass (Characters F: plate_walk_v2, place_plate_v2; World plateUnderGlass, glassDome).
+// s .5: he holds the dome by its knob at arm's length (at .7 it would be 72% of his height). The glass line is slate so the
+// dome reads on the cream background and the white tiles.
+const PLATE = { x: 507, y: FLOOR.y, s: 0.5, line: BT.slate };
+T.plateWalk = T.plate - 14 / 12;                          // the guard scurries in from the left to the first Saturday (14 drawings)
+const PW = { x0: -140, x1: 380, stride: POPP.stride('guard', 'plate_walk_v2', S * 0.78) };   // 37.1 px a drawing: -140 -> 380 in 14
+function plateGuard(g, t) {   // from the walk-in on: the plate and the dome where his hands have them (drawn first), then him
+  if (t < T.plateWalk) return;
+  const walking = t < T.plate, P = a => Array.isArray(a) ? a : a ? [a.x, a.y] : null;
+  const opts = { x: walking ? Math.min(PW.x1, PW.x0 + dk(t, T.plateWalk) * PW.stride) : PW.x1, y: FLOOR.y, scale: S * 0.78, facing: 1,
+    pose: walking ? 'plate_walk_v2' : 'place_plate_v2', t: walking ? t - T.plateWalk : t - T.plate, plateS: PLATE.s };
+  const info = POPP.figure(probeG, 'guard', opts), d = walking ? -1 : info.drawing;
+  const pu = (x, y, dome) => POPW.plateUnderGlass(g, x, y, PLATE.s, { dome, line: PLATE.line, lw: 2.75 });
+  if (d >= 8) pu(PLATE.x, PLATE.y, 1);                                     // the dome down over the plate (from drawing 8)
+  else {
+    const pf = d >= 3 ? [PLATE.x, PLATE.y] : P(info.propF), pb = P(info.propB);   // the plate on its spot from drawing 3
+    if (pf) pu(pf[0], pf[1], false);
+    if (pb) POPW.glassDome(g, pb[0], pb[1], PLATE.s, { line: PLATE.line, lw: 2.75 });
+  }
+  POPP.figure(g, 'guard', opts);
+}
 function blockX(t) {   // the café block's left edge: one tile per shove, 3 drawings on 2s
   let x = tileAt(0).x + (FLOOR.w - BLOCK.w) / 2;
   SHOVE.forEach(sh => { if (t >= sh) x += ramp(t, sh, 3, easeOut) * (FLOOR.w + FLOOR.gap); });
@@ -314,14 +332,8 @@ function floorScene(g, t, o) {
     appointment(g, x, y, w, h, t, { voucher: 0 });
     return;
   }
-  // the guard brings an empty plate to the first Saturday and puts it under glass (World plateUnderGlass at the tile's
-  // (507, 880), s .7: the dome held at his reach (domeFrom 140), then down over 6 drawings; Characters F place_plate_v2)
-  if (t >= T.plate) POPW.plateUnderGlass(g, PLATE.x, PLATE.y, PLATE.s, { dome: ramp(t, T.domePlate, 6, easeIn), domeFrom: 140, lw: 2.75 });
-  if (t >= T.plateWalk) {
-    const gx = 380, walking = t < T.plate, x = walking ? lerp(-140, gx, (fl12(t) - T.plateWalk) / (T.plate - T.plateWalk)) : gx;
-    POPP.figure(g, 'guard', { x, y: FLOOR.y, scale: S * 0.78, facing: 1, pose: walking ? 'walk' : 'place', t: walking ? fl12(t) - T.plateWalk : t - T.plate });
-    if (!walking) EP.standin(g, 'guard place_plate_v2 (Characters F)', gx - 75, FLOOR.y - 235, 150, 235);
-  }
+  // the guard brings an empty plate to the first Saturday and puts it under glass (the tile's (507, 880))
+  plateGuard(g, t);
   // the café block: shoved Saturday to Saturday; the fourth shove puts it past the last one: it tips over the edge and drops
   const bx = blockX(t), over = bx + BLOCK.w - FLOOR_END, fd = t >= T.fall ? dk(t, T.fall) : -1;
   if (fd < 8) {
@@ -435,9 +447,9 @@ function buildCues() {
   C.cue('floor', T.sam, 'music', '"Sam": the source goes; the Saturday column lays itself down as a floor');
   SHOVE.forEach((p, i) => { C.cue('push.' + (i + 1), p, 'foley', 'Sam shoves the café block to the next Saturday; the bell dings'); });
   C.cue('block.fall', T.fall, 'foley', 'past the last Saturday: the block tips off the end and drops out of frame; the voucher slides off');
-  C.cue('guard.in', T.plateWalk, 'foley', 'the guard walks in from the left with an empty plate');
-  C.cue('guard.plate', T.plate, 'foley', 'he sets an empty plate on the first Saturday ...');
-  C.cue('plate.dome', T.domePlate + 5 / 12, 'foley', '... and the glass dome comes down over it (glass)');
+  C.cue('guard.in', T.plateWalk, 'foley', 'the guard scurries in from the left with an empty plate and its glass dome');
+  C.cue('guard.plate', T.plate + 4 / 24, 'foley', 'he sets the empty plate on the first Saturday ...');
+  C.cue('plate.dome', T.plate + 20 / 24, 'foley', '... and lowers the glass dome over it (glass)');
   C.cue('voucher.fade', T.fade, 'sync', '"left": the voucher, left on the last Saturday, fades at expiry');
   C.cue('month.unfold', T.month, 'music', '"Where, exactly": the enormous blank future month unfolds');
   C.cue('bell.ring', T.ring, 'foley', '"extra time": the café bell rings ...');

@@ -1781,7 +1781,7 @@
   V2.place_v2 = { loop: false, follow: true, hero: 4, keys: [
     PV({ root: [-.02, -.92], tst: .96, head: { tilt: -30 }, expr: 'fussy', aF: am(.22, .56, 'relax', 1, -30, 'back'), aB: am(.14, .60, 'relax', 1, -30, 'back'), fr: 2 }),   // 0 lets go of the trolley: eyes up, the gather
     PV(X(PTT(0), { lean: -2, head: { tilt: -32 }, expr: 'fussy', aF: PRC(.34, .36), aB: PRC(.26, .40), fr: 2 })),                                     // 1 the step in
-    PV(X(PTT(.5), { lean: -6, head: { tilt: -36 }, expr: 'fussy', aF: PRC(.56, -.30), aB: PRC(.48, -.26), fr: 1 })),                                   // 2 rising, arms going up (out in front of the face)
+    PV(X(PTT(.5), { lean: -6, head: { tilt: -36 }, expr: 'fussy', aF: PRC(.64, -.06), aB: PRC(.56, -.02), fr: 1 })),                                   // 2 rising, the arms swing up in front (below the face)
     PV(X(PTT(.85), { lean: -8, head: { tilt: -40 }, expr: 'strain', aF: PRC(.44, -.72, { st: .08 }), aB: PRC(.36, -.70, { st: .08 }), fr: 1 })),        // 3
     PV(X(PTT(1), { lean: -9, head: { tilt: -42 }, expr: 'strain', aF: PRC(.50, -.84, { st: .16, splay: 1.3 }), aB: PRC(.42, -.84, { st: .16, splay: 1.3 }), fr: 2 })),   // 4 full stretch
     PV(X(PTT(1), { lean: -10, head: { tilt: -43 }, expr: 'strainb', aF: PRC(.52, -.83, { st: .18, splay: 1.5 }), aB: PRC(.40, -.86, { st: .18, splay: 1.5 }), fr: 1 })),   // 5 the tremble
@@ -1814,14 +1814,34 @@
     PB(X(SPL, { root: [.26, -.86], lean: 32, bend: 6, head: { tilt: 8 }, expr: 'fussy', lB: lg(-.02, -.04, 20), aF: PLH(PGR(-14, -44)), aB: am(-.66, -.46, 'grip', 1, 0, 'back', { ra: 90 }), fr: 1 })),   // 1 steps in, bows: the plate going down
     PB(X(SPL, { root: [.34, -.78], lean: 56, bend: 8, head: { tilt: 18 }, expr: 'fussy', aF: PLH(PGR(0, 0)), aB: am(-.70, -.40, 'grip', 1, 0, 'back', { ra: 90 }), fr: 2 })),   // 2 CONTACT: the plate on its spot
     PB(X(SPL, { holdF: null, root: [.34, -.82], lean: 42, bend: 6, head: { tilt: 12 }, expr: 'fussy', aF: PLH(PGR(-16, -30), { s: 'relax', ra: -30 }), aB: am(-.58, -.70, 'grip', 1, 0, 'back', { ra: 90 }), fr: 1 })),   // 3 lets go, rising; the dome comes up behind
-    PB(X(SPL, { holdF: null, root: [.35, -.88], lean: 30, bend: 4, head: { tilt: 10 }, expr: 'fussy', aF: am(.26, .60, 'relax', 1, -20, 'front'), aB: DMH(DGR(-50, 66), 66, { st: .16 }),
+    PB(X(SPL, { holdF: null, root: [.35, -.88], lean: 28, bend: 3, head: { tilt: 0, dx: -.03 }, expr: 'fussy', aF: am(.26, .60, 'relax', 1, -20, 'front'), aB: DMH(DGR(-50, 66), 66, { st: .16 }),
       smear: [{ limb: 'aB', from: [-.58, -.70], via: [.10, -1.0], type: 'brush', n: 4 }], fr: 1 })),                                                                // 4 the swing over (a brush smear)
-    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 24, bend: 4, head: { tilt: 14 }, expr: 'fussy', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(-26, 66), 66, { st: .16 }), fr: 2 })),   // 5 over the plate
-    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 25, bend: 4, head: { tilt: 16 }, expr: 'fussy', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(-10, 66), 66, { st: .16 }), fr: 2 })),   // 6 lowering
-    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 25, bend: 4, head: { tilt: 16 }, expr: 'proud', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(0, 66), 66, { st: .16 }), fr: 2 })),     // 7 CONTACT: the dome down
+    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 22, bend: 2, head: { tilt: -4, dx: -.03 }, expr: 'fussy', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(-26, 66), 66, { st: .16 }), fr: 2 })),   // 5 over the plate
+    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 23, bend: 2, head: { tilt: -2, dx: -.03 }, expr: 'fussy', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(-10, 66), 66, { st: .16 }), fr: 2 })),   // 6 lowering
+    PB(X(SPL, { holdF: null, root: [.36, -.90], lean: 23, bend: 2, head: { tilt: -8, dx: -.03 }, expr: 'proud', aF: am(.24, .62, 'relax', 1, -20, 'front'), aB: DMH(DGR(0, 66), 66, { st: .16 }), fr: 2 })),     // 7 CONTACT: the dome down
     PB({ holdF: null, holdB: null, root: [.24, -.94], lean: 8, head: { tilt: -6 }, expr: 'proud', lB: lg(.04, 0, 0), lF: lg(.40, -.06, 10), aF: am(.20, .66, 'relax', 1, -10, 'front'), aB: am(.40, .16, 'open', 1, -40, 'back'), fr: 1 }),   // 8 lets go, a step back
     PB({ holdF: null, holdB: null, root: [.14, -.96], lean: -6, tst: 1.04, head: { tilt: -18 }, expr: 'proud', lB: lg(.02, 0, -6), lF: lg(.28, 0, 6), fr: 1 }),            // 9 up, chest out
     PB({ holdF: null, holdB: null, root: [.14, -.96], lean: -9, bend: -3, head: { tilt: -20 }, expr: 'proud', lB: lg(.02, 0, -6), lF: lg(.28, 0, 6), fr: 4, settle: 1 })] };   // 10 proud, held
+  // ---- Ep01 full production, §15: the merge (Look B, P4). stack_catch_v2: Sam, facing +1, takes the falling stack in
+  // both arms (forearms under it: info.handF / handB at its bottom corners, ~120 px apart at .93 = lapStack s .6).
+  // the hands palm up under it (ra -10, the hand flipped from its default side: the fingers curl up round the bottom edge)
+  const SCK = (x2) => X(SAM1, X({ turn: .34, tuck: .5, aF: am(.60, .40, 'relax', -1, -76, 'front', { ra: -10, flip: false }), aB: am(.22, .44, 'relax', -1, -76, 'back', { ra: -10, flip: true }) }, x2));
+  const SC0 = { root: [0, -.975], lean: -4, aF: { h: [.32, .44] }, aB: { h: [.10, .40] } };   // stack_catch_v2 0 = cloud_stand_v2 2 but the head
+  V2.stack_catch_v2 = { loop: false, follow: true, hero: 1, keys: [
+    SCK(X(SC0, { head: { tilt: -18, dx: .02 }, expr: 'notice', fr: 2 })),                       // 0 arms out as if holding it already, looking up
+    SCK({ root: [0, -.90], sq: [1.06, .93], tst: .95, lean: 6, shrug: .4, head: { tilt: 16, nl: .5 }, expr: 'strain', lB: lg(-.16, 0, -2), lF: lg(.14, 0, 3), aF: { h: [0.36, 0.54] }, aB: { h: [0.14, 0.50] }, ones: 2 }),   // 1 IMPACT (1s)
+    SCK({ root: [0, -.86], sq: [1.04, .95], tst: .94, lean: 8, shrug: .45, head: { tilt: 20, nl: .55 }, expr: 'strainb', lB: lg(-.18, 0, -2), lF: lg(.16, 0, 3), aF: { h: [0.36, 0.60] }, aB: { h: [0.14, 0.56] }, ones: 2 }),   // 2 the knees buckle
+    SCK({ root: [-.04, -.94], lean: -10, skew: -3, shrug: .3, head: { tilt: 2, dx: -.03 }, expr: 'o', lB: lg(-.20, 0, -4), lF: lg(.12, 0, 2), aF: { h: [0.30, 0.38] }, aB: { h: [0.08, 0.32] }, fr: 2 }),   // 3 teeters back
+    SCK({ root: [.04, -.94], lean: 10, skew: 3, shrug: .3, head: { tilt: 12, dx: .02 }, expr: 'o', lB: lg(-.14, -.03, 16), lF: lg(.22, 0, -2), aF: { h: [0.42, 0.50] }, aB: { h: [0.20, 0.44] }, fr: 2 }),   // 4 teeters forward
+    SCK({ root: [-.01, -.955], lean: -5, skew: -1, shrug: .25, head: { tilt: 4, dx: -.02 }, expr: 'meh', lB: lg(-.16, 0, -2), lF: lg(.16, 0, 3), aF: { h: [0.34, 0.42] }, aB: { h: [0.12, 0.36] }, fr: 2 }),   // 5 a smaller one back
+    SCK({ root: [0, -.96], lean: -6, shrug: .22, head: { tilt: 6, dx: -.06 }, expr: 'meh', lB: lg(-.16, 0, -2), lF: lg(.16, 0, 3), aF: { h: [0.36, 0.44] }, aB: { h: [0.14, 0.38] }, fr: 12, settle: 1 })] };   // 6 settled, buried
+  // cloud_stand_v2: Future Sam gets up on his cloud with the lap stack in both arms (forearms under it: handF / handB at
+  // its bottom corners, ~84 px apart at .93 = lapStack s .42). Pass opts.seat (the cloud's seat): drawing 0 sits on it,
+  // 1-2 stand ON it (def.seatStand: the feet at the seat point). Drawing 2 = stack_catch_v2's drawing 0 but the head.
+  V2.cloud_stand_v2 = { loop: false, seatStand: true, hero: 2, keys: [
+    X(FS, { lean: 0, head: { tilt: 4 }, expr: 'serene', aF: { kn: 'F', ko: [-.45, -.40], s: 'relax', b: -1, r: -76, z: 'front' }, aB: { kn: 'F', ko: [-1.70, -.40], s: 'relax', b: -1, r: -76, z: 'back' }, fr: 2 }),   // 0 gathers the stack
+    SCK({ root: [-.04, -.74], lean: 22, bend: 6, head: { tilt: 8 }, expr: 'serene', lB: lg(-.24, 0, 6), lF: lg(.20, 0, -4), aF: { h: [.24, .52] }, aB: { h: [.06, .48] }, fr: 2 }),   // 1 rising, a crouch on the cloud
+    SCK(X(SC0, { head: { tilt: -2, dx: .02 }, expr: 'serene', fr: 8, settle: 1 }))] };   // 2 standing, holding it
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton
@@ -2863,6 +2883,10 @@
       env.tableX = tb.dx != null ? tb.dx / scale : (tb.back != null ? ch.leg * .04 : ch.leg * .3);
       // depth: x foreshortening of thighs and table reach. A POPW far-side table (it has .back) runs toward camera.
       env.depth = tb.depth != null ? tb.depth : o.depth != null ? o.depth : tb.back != null ? .5 : 1;
+    } else if (def.seatStand && isObj(o.seat) && o.x == null && o.y == null) {
+      // Ep01 §15: a pose that gets up from a seat (cloud_stand): its standing keys stand ON the seat-top anchor
+      if (o.facing == null && o.seat.facing) facing = o.seat.facing < 0 ? -1 : 1;
+      ox = o.seat.x + .06 * ch.leg * scale * facing; oy = o.seat.y;
     }
     // Ep01 full production: a front-facing Sam (front head, the smear head or view 'front') keeps both upper sleeves on the
     // front layer at the vest's shoulder line. env.fsl: a hanging arm marked z 'back' (hand at or below the waist, no

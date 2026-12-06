@@ -40,8 +40,8 @@
         comes to camera, hops on "free cake" and wiggles on "French pastry café"; it divides into two identical
         vouchers stamped 3 WEEKS / 2 MONTHS (Act 3 opens on this frame)
   Type never crosses a frame edge: BDR.setEdge(32) fades a word out before an edge reaches it (pushes, the match cut).
-  Stand-ins (EP.standin) until the kit pieces land: the guard's place_v2 (Characters D; trolley_v2 too, his v1 trolley
-  pose meanwhile). render_ep.js refuses a delivery part that drew one.
+  No stand-ins: Characters D is in (the guard's trolley_v2, trolley_stop_v2, place_v2, hat_fix_v2). render_ep.js refuses
+  a delivery part that draws an EP.standin.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -156,7 +156,7 @@ T.stamp7 = T.invLand + 2 / 12;                       // ... he stamps it NOT TOD
 // §8 02:36 the cake, then the café
 T.walkOff = q12(w0(8, 'There'));                     // he walks off right ...
 T.trolley = q12(w0(8, 'save something'));            // ... and wheels a cake trolley in
-T.place = q12(w0(8, 'fragile'));                     // the dome goes over the cake
+T.place = q12(w0(8, 'fragile'));                     // he lets go of the trolley and goes up on tiptoe; the dome comes down
 T.proud = q12(w0(8, 'meaningful'));
 T.sag = q12(w0(8, 'isnt'));                          // the icing sags (6 steps on 2s)
 T.cafe = q12(w0(8, 'Imagine'));                      // the wing sags into the café (World museumToCafe, 18 drawings)
@@ -440,10 +440,12 @@ function guardOpts(t) {   // -> POPP.figure opts for the guard in the wing (page
   if (t < T.walkOff) return Object.assign(base, { pose: 'stamp_v2', t: t - T.stamp7, aimF: STAMP_PT });
   if (t < T.trolley) { const d = fl12(t) - T.walkOff; return Object.assign(base, { pose: 'walk', facing: 1, t: d, x: GUARD_AT.x + d * 560 }); }
   const b8 = Object.assign(base, { y: TROL.y });   // §8: in front of the display, on the trolley's line
-  if (t < T.stopT) return Object.assign(b8, { pose: 'trolley', t: fl12(t) - T.trolley, x: trolleyX(t) + GUARD_DX });
-  if (t < T.place) return Object.assign(b8, { pose: 'guard_stand', t: t - T.stopT, x: GUARD8 });
-  if (t < T.proud) return Object.assign(b8, { pose: 'place', t: t - T.place, x: GUARD8 });   // Characters D place_v2: on tiptoe, reaching for the dome
-  if (t < T.sag) return Object.assign(b8, { pose: 'hat_fix', t: t - T.proud, x: GUARD8 });
+  // Characters D: the scurry behind the trolley (feet planted at trolleyX + 245), the brake on the stop (his fists ride the
+  // jolt), then "the try" on tiptoe as the dome comes down, short of it (place_v2), and the hat (hat_fix_v2)
+  if (t < T.stopT) return Object.assign(b8, { pose: 'trolley_v2', t: t - T.trolley, x: trolleyX(t) + GUARD_DX });
+  if (t < T.place) return Object.assign(b8, { pose: 'trolley_stop_v2', t: t - T.stopT, x: GUARD8 });
+  if (t < T.proud) return Object.assign(b8, { pose: 'place_v2', t: t - T.place, x: GUARD8 });
+  if (t < T.sag) return Object.assign(b8, { pose: 'hat_fix_v2', t: t - T.proud, x: GUARD8 });
   if (t < T.cafe) return Object.assign(b8, { pose: 'look_up', t: t - T.sag, x: GUARD8, expr: 'deadpan' });
   const d = fl12(t) - T.cafe; return Object.assign(b8, { pose: 'walk', facing: 1, t: d, x: GUARD8 + d * 560 });   // off right as the café comes
 }
@@ -458,8 +460,8 @@ const GUARD8 = PL.x + GUARD_DX;
 T.stopT = T.trolley + Math.ceil((TROL.from - PL.x) / TROL.v * 12 - 1e-6) / 12;   // the trolley arrives (on a drawing)
 T.cakeHop = T.stopT;                                        // the cake hops up onto the plinth (4 drawings + squash)
 T.rollAway = T.cakeHop + 6 / 12;                              // the empty trolley rolls off left
-T.domeIn = T.place + EP.frameOfDrawing('place', 1) / 24;  // the dome comes down from above (8 drawings)
-T.domeDown = T.domeIn + 8 / 12;
+T.domeIn = T.place + 8 / 24;                              // the dome comes down from above (8 drawings) while he is up on tiptoe
+T.domeDown = T.place + 24 / 24;                           // ... and lands as he drops back on his heels (place_v2 frame 24)
 function trolleyX(t) {
   if (t < T.rollAway) return Math.max(PL.x, TROL.from - (fl12(t) - T.trolley) * TROL.v);
   return PL.x - (fl12(t) - T.rollAway) * TROL.away;
@@ -555,7 +557,6 @@ function shot2I(t, g) {
   cake8(g, t, cam);
   const go = guardOpts(t);
   POPP.figure(g, 'guard', Object.assign({}, go, { x: cam.x + go.x * k, y: cam.y + go.y * k, scale: S * k }, go.aimF ? { aimF: { x: cam.x + go.aimF.x * k, y: cam.y + go.aimF.y * k } } : {}));
-  if (go.pose === 'place') EP.standin(g, 'guard place_v2 (Characters D)', cam.x + (go.x - 80) * k, cam.y + (go.y - 360) * k, 160 * k, 360 * k);
   invitation(g, t, cam);
   P.front && P.front();
 }

@@ -1,6 +1,6 @@
 {
  "about": "tools/mix_ep01_full.py; plans audio/mix_plan.json (act 1) and audio/mix_plan_ep01.json; clock design/acts.json + cues_act1-5.json",
- "fast_preview": true,
+ "fast_preview": false,
  "stale_clock": [],
  "clock_checked": [],
  "sheets": [
@@ -45,28 +45,23 @@
  "frames": 11154,
  "integrated_lufs": -14.0,
  "true_peak_dbtp": -2.3,
- "master_gain_db": 11.37,
- "limiter_max_db": 3.93,
- "limiter_over_1db_ms": 173,
+ "master_gain_db": 11.36,
+ "limiter_max_db": 1.97,
+ "limiter_over_1db_ms": 126,
  "limiter_deepest": [
   {
-   "t": 46.333,
-   "db": 3.93,
-   "what": "fx"
+   "t": 46.336,
+   "db": 1.97,
+   "what": "vo"
   },
   {
-   "t": 361.11,
+   "t": 361.111,
    "db": 1.48,
    "what": "vo"
   },
   {
-   "t": 161.92,
+   "t": 161.917,
    "db": 1.33,
-   "what": "vo"
-  },
-  {
-   "t": 46.413,
-   "db": 1.31,
    "what": "vo"
   },
   {
@@ -80,12 +75,12 @@
    "what": "vo"
   },
   {
-   "t": 82.563,
+   "t": 82.564,
    "db": 0.83,
    "what": "vo"
   },
   {
-   "t": 278.646,
+   "t": 278.645,
    "db": 0.82,
    "what": "vo"
   },
@@ -95,7 +90,7 @@
    "what": "vo"
   },
   {
-   "t": 337.7,
+   "t": 337.701,
    "db": 0.73,
    "what": "vo"
   },
@@ -105,8 +100,13 @@
    "what": "vo"
   },
   {
-   "t": 342.492,
+   "t": 342.491,
    "db": 0.71,
+   "what": "vo"
+  },
+  {
+   "t": 357.766,
+   "db": 0.7,
    "what": "vo"
   }
  ],
@@ -118,7 +118,7 @@
  },
  "by_act": {
   "1": {
-   "lufs": -14.26,
+   "lufs": -14.25,
    "music_lufs": -28.92,
    "voice_over_music_median_lu": 15.3
   },
@@ -1578,17 +1578,17 @@
    "class": "hero",
    "rel_db": -7.0,
    "on_word": true,
-   "gain_db": -13.1,
-   "peak_capped": true,
+   "gain_db": -16.3,
+   "peak_capped": false,
    "pan": 0.1,
    "verb": null,
-   "governor_db": 0.0,
+   "governor_db": 3.53,
    "why": "the proud heel click on \"pro-MO-ted\"; inside the word, so its peak may reach the voice's It lands on the voice's loudest syllable, so the limiter governor takes it down about 4 dB; the salute's high snap (5 kHz, clear of the voice) carries the accent with it.",
-   "fx_loud_db": -22.0,
-   "over_voice_or_music_db": -7.8,
+   "fx_loud_db": -23.4,
+   "over_voice_or_music_db": -9.6,
    "attack_s": 46.3333,
    "attack_frame": 1112,
-   "unmasked_db": 25.0,
+   "unmasked_db": 22.5,
    "unmasked_band_hz": 635
   },
   {
@@ -1607,11 +1607,11 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "the salute to the box, on the click: a sleeve swish and glove snap, under the click",
-   "fx_loud_db": -30.6,
-   "over_voice_or_music_db": -16.4,
-   "attack_s": 46.3293,
-   "attack_frame": 1111,
-   "unmasked_db": 24.7,
+   "fx_loud_db": -29.3,
+   "over_voice_or_music_db": -15.5,
+   "attack_s": 46.3393,
+   "attack_frame": 1112,
+   "unmasked_db": 27.1,
    "unmasked_band_hz": 5080
   },
   {
@@ -1630,11 +1630,11 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "lands, the salute held",
-   "fx_loud_db": -29.1,
-   "over_voice_or_music_db": -14.9,
+   "fx_loud_db": -28.6,
+   "over_voice_or_music_db": -14.8,
    "attack_s": 46.4167,
    "attack_frame": 1114,
-   "unmasked_db": -6.9,
+   "unmasked_db": -6.7,
    "unmasked_band_hz": 800
   },
   {
@@ -9876,7 +9876,13 @@
  "aac": {
   "encoder": "ffmpeg aac 256k 48 kHz (the mp4 carries this encode, stream-copied)",
   "max_dbtp": -2.0,
-  "tries": []
+  "tries": [
+   {
+    "wav_ceiling_dbtp": -2.3,
+    "aac_true_peak_dbtp": -2.07,
+    "aac_ffmpeg_peak_dbtp": -2.1
+   }
+  ]
  },
  "file": "audio/ep01_full_mix.wav",
  "ffmpeg_ebur128": {
