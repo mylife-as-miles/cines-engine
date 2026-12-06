@@ -43,7 +43,8 @@
  *   conditions  cues cross, arrow, arrowR, wave, hop, pulse [..]; popHeads, popEarlier: one visible build per clause
  *   bars        beats {cat: [[i, cue]], value: [[i, cue]], bar: [[i, cue]], title: [cue], source: [cue]} (2-drawing
  *               pops on what is already there) and cues.gap (a dashed level line from bar 1's top to bar 2, a bracket)
- *   sourceCard  pulse: a scale for a beat (1 = none)
+ *   sourceCard  pulse: a scale for a beat (1 = none). While it wipes on (t, 2 drawings) the card wipes but its words
+ *               appear whole, each once the wipe has passed it: never a partial word (done: unchanged)
  *   BDR.setEdge(margin) the edge guard: any BDR type whose box comes within margin px of the frame edge (through
  *               the current transform) fades out, gone before the edge reaches it: never a partial word. Off by default.
  *               BDR.textLog = [] records every guarded piece in device px (an edge sweep reads it).
@@ -268,11 +269,19 @@
     g.fillStyle = o.fill || T.white; rr(g, x0, y, w, h, 6); g.fill();
     g.fillStyle = o.bar || T.ochre; g.fillRect(x0, y, 8, h);
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    // never a partial word: while the card wipes on (k < 1) a word shows only once the wipe has passed its right end
+    // (the [n] tag is one unit); at k = 1 every string draws whole, exactly as before
+    const edge = x0 - 2 + (w + 4) * k - 2;
+    const put = (s, px, py, unit) => {
+      if (k >= 1) { g.fillText(s, px, py); return; }
+      if (unit) { if (px + tw(g, s) <= edge) g.fillText(s, px, py); return; }
+      let i = 0; s.split(' ').forEach(wd => { const wx = px + tw(g, s.slice(0, i)); if (wd && wx + tw(g, wd) <= edge) g.fillText(wd, wx, py); i += wd.length + 1; });
+    };
     let cx = x0 + 8 + pad; const by = y + 41;
-    font(g, 'source'); g.fillStyle = T.plum; g.fillText(nStr, cx, by); cx += wN + 12;
-    g.fillStyle = o.ink || T.ink; g.fillText(a, cx, by); cx += wA + gap;
-    font(g, 'sourceJ'); g.fillText(j, cx, by);
-    if (o.detail) { font(g, 'detail'); g.fillStyle = T.soft; g.fillText(o.detail, x0 + 8 + pad, y + 74); }
+    font(g, 'source'); g.fillStyle = T.plum; put(nStr, cx, by, true); cx += wN + 12;
+    g.fillStyle = o.ink || T.ink; put(a, cx, by); cx += wA + gap;
+    font(g, 'sourceJ'); put(j, cx, by);
+    if (o.detail) { font(g, 'detail'); g.fillStyle = T.soft; put(o.detail, x0 + 8 + pad, y + 74); }
     ls(g, 0); g.restore();
     return { x: x0, y, w, h };
   }

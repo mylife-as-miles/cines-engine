@@ -108,7 +108,7 @@
        wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
        the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
-       place_v2, plate_walk_v2, place_plate_v2 below). New exprs: longing guilty polite hopeful calm serene
+       place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2 below). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -417,6 +417,37 @@
                    for plateS .5: at s .7 the dome is 153 px tall, 72% of him, and its knob 246 px up at domeFrom 140,
                    above his kepi (214 px), so he could not hold it by the knob.
    New for any pose (old poses are unchanged): holdF / holdB 'wplate' and 'wdome', opts.plateS (see Extra opts).
+
+   ---- Ep01 full production, §15: the merge (Look B, P4) ----------------------------------------------------------
+   Built at Look B's act 4 D2 marks (floor y 930, Sam at (780, 930) facing +1, POPW.cloud(1300, 600, .8), both at EP.S
+   .93) and checked there. Exposures at 24 fps, frame numbers from the pose's start. Both hold the stack with the
+   forearms under it, palms up (the hand flipped from its default side, ra -10): draw World's lapStack at act 4's base
+   ((handF.x + handB.x) / 2 + 10, max(handF.y, handB.y) + 10) AFTER the figure, so it covers the near arm.
+   cloud_stand_v2  4, 4, 16 (24 frames; loop false; def.seatStand)
+                   Future Sam (facing -1 on the cloud) gets up with the lap stack in both arms. 0 gathers it (seated,
+                   the hands either side of act 4's lap stack at (seat.x - 80, seat.y - 4), s .42), 1 rises in a crouch,
+                   the face kept clear of the stack, 2 stands holding it against his chest (held). Pass opts.seat
+                   (the cloud's seat): 0 sits on it and 1-2 stand ON it, the feet at the seat point (seat.x + .06 leg x
+                   scale x facing, seat.y), so he rides the cloud as it sinks; pass x, y instead to stand anywhere (on
+                   the floor for the slide). On the unsunk cloud (seat (1180, 525)) drawing 2's head top is y -39, off
+                   the frame; at sink 1 (seat (1180, 808)) it is 244. His hands: 0 (1011, 511) / (1094, 511), 1
+                   (954, 300) / (1061, 270), 2 (1018, 171) / (1139, 175) at seat (1180, 525); add the seat's dy for a
+                   sunk cloud. The base moves 1062 > 1018 > 1089 in x: a small arc forward as he rises.
+   stack_catch_v2  4, 2 (1s), 2 (1s), 4, 4, 4, 24 (44 frames; loop false)
+                   Sam takes the falling stack. 0 arms out as if holding it already, looking up, 1 IMPACT (squash, on
+                   1s), 2 the knees buckle (1s), 3 teeters back, 4 forward (the back heel up), 5 a smaller one back, 6
+                   settled, buried (held): the stack (lapStack s .6, 9 items, seed 5) tops out at y 312, his head at
+                   370, his face peeking at its left side. For act 4's one-item-a-drawing fall, start it 4 frames
+                   before M.stack0 and hold drawing 0 before that (from M.overlap): 1 lands with the first item, 2 the
+                   second, 3 the third, 4 the fifth, 5 the seventh, and 6 with the shoebox on M.box (16 frames after
+                   M.stack0). Hands at (780, 930): 120-131 px apart (the s .6 stack is 120 wide) on every drawing:
+                   0 (925, 576) / (803, 580), 1 (974, 656) / (843, 645), 2 (975, 684) / (846, 671), 3 (869, 556) /
+                   (749, 561), 4 (1020, 606) / (900, 582), 5 (917, 567) / (796, 564), 6 (929, 573) / (808, 569).
+   The overlap ("two outlines, one place"): cloud_stand_v2 2 and stack_catch_v2 0 are the same body (the same keys
+   but the head: Future Sam level and serene, Sam looking up), so drawn at the same mark and facing (e.g. (780, 930),
+   +1; absent: true, absentColor for the outline) they coincide; stand_v2 0 for both still works too.
+   New for any pose (old poses are unchanged): def.seatStand (a pose whose standing drawings stand ON opts.seat when
+   no x, y is given; the sitting ones still sit on it).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1823,7 +1854,7 @@
     PB({ holdF: null, holdB: null, root: [.14, -.96], lean: -6, tst: 1.04, head: { tilt: -18 }, expr: 'proud', lB: lg(.02, 0, -6), lF: lg(.28, 0, 6), fr: 1 }),            // 9 up, chest out
     PB({ holdF: null, holdB: null, root: [.14, -.96], lean: -9, bend: -3, head: { tilt: -20 }, expr: 'proud', lB: lg(.02, 0, -6), lF: lg(.28, 0, 6), fr: 4, settle: 1 })] };   // 10 proud, held
   // ---- Ep01 full production, §15: the merge (Look B, P4). stack_catch_v2: Sam, facing +1, takes the falling stack in
-  // both arms (forearms under it: info.handF / handB at its bottom corners, ~120 px apart at .93 = lapStack s .6).
+  // both arms (forearms under it: info.handF / handB at its bottom corners, 120-131 px apart at .93 = lapStack s .6).
   // the hands palm up under it (ra -10, the hand flipped from its default side: the fingers curl up round the bottom edge)
   const SCK = (x2) => X(SAM1, X({ turn: .34, tuck: .5, aF: am(.60, .40, 'relax', -1, -76, 'front', { ra: -10, flip: false }), aB: am(.22, .44, 'relax', -1, -76, 'back', { ra: -10, flip: true }) }, x2));
   const SC0 = { root: [0, -.975], lean: -4, aF: { h: [.32, .44] }, aB: { h: [.10, .40] } };   // stack_catch_v2 0 = cloud_stand_v2 2 but the head
@@ -1836,12 +1867,35 @@
     SCK({ root: [-.01, -.955], lean: -5, skew: -1, shrug: .25, head: { tilt: 4, dx: -.02 }, expr: 'meh', lB: lg(-.16, 0, -2), lF: lg(.16, 0, 3), aF: { h: [0.34, 0.42] }, aB: { h: [0.12, 0.36] }, fr: 2 }),   // 5 a smaller one back
     SCK({ root: [0, -.96], lean: -6, shrug: .22, head: { tilt: 6, dx: -.06 }, expr: 'meh', lB: lg(-.16, 0, -2), lF: lg(.16, 0, 3), aF: { h: [0.36, 0.44] }, aB: { h: [0.14, 0.38] }, fr: 12, settle: 1 })] };   // 6 settled, buried
   // cloud_stand_v2: Future Sam gets up on his cloud with the lap stack in both arms (forearms under it: handF / handB at
-  // its bottom corners, ~84 px apart at .93 = lapStack s .42). Pass opts.seat (the cloud's seat): drawing 0 sits on it,
+  // its bottom, 83-121 px apart at .93 under lapStack s .42, 84 wide). Pass opts.seat (the cloud's seat): drawing 0 sits on it,
   // 1-2 stand ON it (def.seatStand: the feet at the seat point). Drawing 2 = stack_catch_v2's drawing 0 but the head.
   V2.cloud_stand_v2 = { loop: false, seatStand: true, hero: 2, keys: [
     X(FS, { lean: 0, head: { tilt: 4 }, expr: 'serene', aF: { kn: 'F', ko: [-.45, -.40], s: 'relax', b: -1, r: -76, z: 'front' }, aB: { kn: 'F', ko: [-1.70, -.40], s: 'relax', b: -1, r: -76, z: 'back' }, fr: 2 }),   // 0 gathers the stack
-    SCK({ root: [-.04, -.74], lean: 22, bend: 6, head: { tilt: 8 }, expr: 'serene', lB: lg(-.24, 0, 6), lF: lg(.20, 0, -4), aF: { h: [.24, .52] }, aB: { h: [.06, .48] }, fr: 2 }),   // 1 rising, a crouch on the cloud
+    SCK({ root: [-.02, -.75], lean: 16, bend: 6, head: { tilt: -4, dx: -.05 }, expr: 'serene', lB: lg(-.24, 0, 6), lF: lg(.20, 0, -4), aF: { h: [.36, .56] }, aB: { h: [.18, .52] }, fr: 2 }),   // 1 rising, a crouch on the cloud
     SCK(X(SC0, { head: { tilt: -2, dx: .02 }, expr: 'serene', fr: 8, settle: 1 }))] };   // 2 standing, holding it
+  // ---- Ep01 full production, §11 3E: Sam shoves the café block Saturday to Saturday (Look, E). Facing +1, EP.S x .78.
+  // Each push carries him one tile (PBT = 355 px at .7254 = 489.4 at scale 1) INSIDE the drawings: keep the mark fixed for
+  // a push (mark = the block's left face before it - PBR x scale) and move it on by 355 for the next. Palms flat on the
+  // block's left face (aimed: ap = the palm's centre at scale 1 from the mark, info at the palm: hi 'palm'), PBY up; the
+  // face is PBS on in the shove drawing (act 3's 3-drawing easeOut: 197 of the 355 px on the first), past his hands in the
+  // follow-through, and back under them from the arrival.
+  const PBR = 340, PBT = 355 / .7254, PBS = 197.2 / .7254, PBL = PBT / 318, PBYF = -138, PBYB = -144;
+  const PBP = (x, y, z, x2) => Object.assign({ at: 'aim', ap: [x, y], ao: [-.18, .30], s: 'palm', b: -1, r: 0, ra: -84, hi: 'palm', z }, x2);
+  const PB2 = (x, x2) => ({ aF: PBP(x, PBYF, 'front', Object.assign({ flip: false }, x2)), aB: PBP(x, PBYB, 'back', Object.assign({ flip: true }, x2)) });   // the thumbs back, off the face
+  const PBK = (x2) => X(SAM1, X({ turn: .5, tuck: .3, ptilt: 0, tilt: 0 }, x2));
+  const PBH = (dx, x2) => PBK(X({ root: [.10 + dx, -.66], lean: 62, bend: 4, head: { tilt: 4, dx: .04 }, expr: 'strain',
+    lB: lg(-.32 + dx, 0, 12), lF: lg(.26 + dx, 0, -4) }, X(PB2(PBR + dx * 318), x2)));   // hands on the face, the stance (dx: leg units on)
+  V2.push_block_v2 = { loop: false, follow: true, hero: 2, tired: { lean: 4, head: 6, drop: .015, shrug: .06 }, travel: PBL, keys: [
+    PBH(0, { fr: 1 }),                                                                                                  // 0 ready: hands on the face
+    PBK({ root: [.02, -.60], lean: 64, bend: 6, sq: [1.02, .98], head: { tilt: 8, dx: .04 }, expr: 'strain', lB: lg(-.32, 0, 16), lF: lg(.26, 0, -6), ...PB2(PBR), fr: 2 }),   // 1 SET: sinks back and down, elbows in
+    PBK({ root: [.75, -.62], lean: 70, tst: 1.04, head: { tilt: 0, dx: .05 }, expr: 'strainb', lB: lg(.08, -.12, 50), lF: lg(.98, -.06, -14), ...PB2(PBR + PBS, { st: .08 }), ones: 2, fol: .3 }),   // 2 SHOVE (1s)
+    PBK({ root: [1.0, -.76], lean: 48, head: { tilt: -2 }, expr: 'o', lB: lg(.55, -.14, 30), lF: lg(1.05, 0, 0), aF: am(.82, .40, 'palm', -1, -40, 'front'), aB: am(.72, .46, 'palm', -1, -40, 'back'), ones: 2, fol: .3 }),   // 3 follow-through: the block leaves his hands
+    PBK({ root: [1.25, -.82], lean: 36, head: { tilt: 2 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.05, -.02, 24), aF: am(.70, .52, 'palm', -1, -50, 'front'), aB: am(.58, .60, 'palm', -1, -50, 'back'), fr: 2, fol: .3 }),   // 4 a step after it
+    PBK({ root: [1.48, -.78], lean: 46, head: { tilt: 4 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.58, -.10, -10), aF: am(.84, .52, 'palm', -1, -66, 'front'), aB: am(.74, .58, 'palm', -1, -66, 'back'), fr: 2, fol: .3 }),   // 5 the second step, reaching
+    PBH(PBL, { root: [PBL + .12, -.64], lean: 64, sq: [1.02, .98], fr: 1 }),                                          // 6 ARRIVE: the hands land on the face
+    PBH(PBL, { head: { tilt: 10 }, expr: 'meh', fr: 4 }),                                                               // 7 hold (= 0, one tile on)
+    PBH(PBL, { shrug: .12, head: { tilt: 14 }, expr: 'meh', fr: 2 }),                                                    // 8 a breath
+    PBH(PBL, { head: { tilt: 10 }, expr: 'meh', fr: 8, settle: 1 })] };                                                // 9 hold
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton
@@ -3578,7 +3632,7 @@
       if (held === 'phone') { P.set('prop', back, fa); P.extra['prop' + side] = drawHeld(P, g, ch, held, wr, ang, H, q, side); P.set('hand' + side, back, fa); }   // Ep01: on top of the palm
       if (hs === 'phone' && q.glint) P.extra['prop' + side] = add(wr, rot([.42 * H, ((q.flip != null ? q.flip : side === 'F') ? .02 : -.02) * H], ang));   // Ep01: the screen centre
       if (hs === 'point') P.extra['tip' + side] = add(wr, rot([.98 * H, ((q.flip != null ? q.flip : side === 'F') ? .145 : -.145) * H], ang));   // v2: the index fingertip
-      tipInfo = add(wr, mul(end.t, H * .6));
+      tipInfo = q.hi === 'palm' ? add(wr, rot([.30 * H, 0], ang)) : add(wr, mul(end.t, H * .6));   // Ep01 §11: aX.hi 'palm' = info at the drawn palm's centre
     };
     P.set(part, back, fa);
     const awf = armWF(ch);

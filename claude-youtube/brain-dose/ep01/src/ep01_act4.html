@@ -489,28 +489,39 @@ function sceneD2(t, g) {
   POPW.home(g, {});
   const sinkD = dr(t, M.sink), sink = sinkD < 0 ? 0 : [0.33, 0.33, 0.67, 0.67, 1, 1][Math.min(sinkD, 5)] || 1;
   const sd = dr(t, M.slide), od = dr(t, M.overlap), kd = dr(t, M.stack0);
-  // Sam: wedged, then arms out to take the stack
+  const inv = g.getTransform().inverse(), toSet = v => { const q = inv.transformPoint(new DOMPoint(P(v).x, P(v).y)); return { x: q.x, y: q.y }; };
+  const armsBase = (info, k, facing) => { const hF = toSet(info.handF), hB = toSet(info.handB); return { x: (hF.x + hB.x) / 2 + 10 * k * facing, y: Math.max(hF.y, hB.y) + 10 * k }; };
+  // Sam (Characters' stack_catch_v2, P4): wedged; arms out, looking up, from the overlap (0); from M.stack0 the pose on its
+  // own exposures, so its impact drawings land with the items' impacts (1 the 1st, 2 the 2nd, 3 the 3rd, 4 the 5th, 5 the
+  // 7th, 6 the shoebox: settled, buried)
   const carry = kd >= 0;
-  const samO = carry
-    ? { pose: 'lift_pair', drawing: 0, expr: kd >= 9 ? 'longing' : 'meh', mod: { aF: { h: [0.5, 0.38] }, aB: { h: [0.44, 0.42] }, head: { tilt: kd >= 9 ? -16 : 6 } } }
+  const samO = carry ? { pose: 'stack_catch_v2', t: fl12(t) - M.stack0 }
+    : t >= M.overlap ? { pose: 'stack_catch_v2', drawing: 0 }
     : { pose: 'wedged', drawing: dr(t, SH.D2.t0) % 12 < 6 ? 0 : 1 };
   const sinfo = POPP.figure(g, 'sam', Object.assign({ x: D2.samX, y: FLOOR, scale: EP.S, facing: 1, shoes: 'battered', follow: false }, samO));
-  // the cloud (sinking) and Future Sam: seated, then standing and sliding in, then two outlines, then gone
+  // the cloud (sinking) and Future Sam (Characters' cloud_stand_v2, P4) with his lap stack in his arms: 0 gathers it
+  // (seated), 1 rises, 2 stands ON the sinking cloud; he slides in (2, on the floor), then two outlines in one place (2,
+  // facing +1, absent: the same body as Sam's stack_catch_v2 0), then gone. His stack is drawn after him (it covers the arm).
   if (od < 4) {
     const C = POPW.cloud(g, D2.cloudX, D2.cloudY, 0.8, { t: fl12(t), sink, stand: false, saucer: false });
     if (sd < 0) {
-      POPP.figure(g, 'futuresam', { seat: C.seat, scale: EP.S, facing: -1, pose: 'cloud_sit', drawing: 0, expr: 'serene', follow: false });
-      POPW.lapStack(g, C.seat.x - 80, C.seat.y - 4, 0.42, { seed: 2 });
+      const f = Math.round((t - M.sink) * 24), d = f < 4 ? 0 : f < 8 ? 1 : 2;   // he rises as the cloud sinks (.67: 1, 1: 2), so his head stays in frame
+      const fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: EP.S, facing: -1, pose: 'cloud_stand_v2', drawing: d, expr: 'serene', follow: false });
+      const b = d === 0 ? { x: C.seat.x - 80, y: C.seat.y - 4 } : armsBase(fi, 0.7, -1);
+      POPW.lapStack(g, b.x, b.y, 0.42, { seed: 2 });
     } else if (od < 0) {
-      const u = clamp((sd + 1) / 4, 0, 1), x = lerp(D2.cloudX - 60, D2.samX, easeIn(u));
-      POPP.figure(g, 'futuresam', { x, y: FLOOR, scale: EP.S, facing: -1, pose: 'stand_v2', drawing: 0, expr: 'serene', follow: false });
+      const u = easeIn(clamp((sd + 1) / 4, 0, 1)), x = lerp(C.seat.x, D2.samX, u), y = lerp(C.seat.y, FLOOR, u);
+      const fi = POPP.figure(g, 'futuresam', { x, y, scale: EP.S, facing: -1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', follow: false });
+      const b = armsBase(fi, 0.7, -1); POPW.lapStack(g, b.x, b.y, 0.42, { seed: 2 });
+    } else if (!carry) {
+      const fi = POPP.figure(g, 'futuresam', { x: D2.samX, y: FLOOR, scale: EP.S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', absent: true, absentColor: BT.lavenderDeep, follow: false });
+      const b = armsBase(fi, 0.7, 1); POPW.lapStack(g, b.x, b.y, 0.42, { seed: 2 });
     } else {
-      POPP.figure(g, 'futuresam', { x: D2.samX, y: FLOOR, scale: EP.S, facing: 1, pose: 'stand_v2', drawing: 0, absent: true, absentColor: BT.lavenderDeep, follow: false });
+      POPP.figure(g, 'futuresam', { x: D2.samX, y: FLOOR, scale: EP.S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', absent: true, absentColor: BT.lavenderDeep, follow: false });
     }
   }
   if (carry) {   // the stack falls into his arms, one item per drawing (the shoebox last, on top)
-    const inv = g.getTransform().inverse(), toSet = v => { const q = inv.transformPoint(new DOMPoint(P(v).x, P(v).y)); return { x: q.x, y: q.y }; };
-    const hF = toSet(sinfo.handF), hB = toSet(sinfo.handB), base = { x: (hF.x + hB.x) / 2 + 10, y: Math.max(hF.y, hB.y) + 10 };
+    const base = armsBase(sinfo, 1, 1);
     const n = clamp(kd + 1, 0, 9), all = POPW.lapStack(probeCtx(), base.x, base.y, D2.stackS, { n: Math.max(1, n), seed: 5 }).items;
     if (n > 1) POPW.lapStack(g, base.x, base.y, D2.stackS, { n: n - 1, seed: 5 });
     const it = all[n - 1];
@@ -592,8 +603,8 @@ function buildCues() {
   C.cue('cloud.sink', M.sink, 'foley', 'the cloud sinks and breaks into puffs (soft deflating)');
   C.cue('merge.slide', M.slide, 'sync', 'Future Sam slides into Sam');
   C.cue('merge.overlap', M.overlap, 'sync', 'two outlines, one place');
-  C.cue('stack.fall', M.stack0, 'foley', 'the stack falls into Sam\'s arms, one item per drawing (thuds)');
-  C.cue('stack.box', M.box, 'foley', 'the shoe box lands on top (a lighter tap)');
+  C.cue('stack.fall', M.stack0 + 4 / 24, 'foley', 'the stack falls into Sam\'s arms: an impact every drawing from here (thuds; he buckles and teeters)');
+  C.cue('stack.box', M.box + 4 / 24, 'foley', 'the shoe box lands on top (a lighter tap): he settles, buried');
   C.cue('plan.1', q12(B.somehow), 'sync', 'calendar: blocks, dates and weekdays drain away');
   C.cue('plan.2', q12(B.still), 'sync', 'the walls merge, doors open');
   C.cue('plan.3', q12(B.ahead), 'music', 'the museum plan; music drops into a quieter version of the opening theme');
