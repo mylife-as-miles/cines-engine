@@ -80,14 +80,16 @@ const TOSSES = [
 ];
 TOSSES.forEach(x => { x.start = q12(x.rel - S02.frameOfDrawing(x.pose, PS.release(x.pose)) / 24); x.land = q12(x.rel + TOSS_AIR / 12); });
 // the books and the tickets wait in a little heap on the floor in front of him (tickets under, books on top) until he
-// picks each up: Characters' pick_low (0 bends, 1 grips at opts.aimF = the item's centre, 2 rises into the toss's
-// drawing 0) when the kit has it; until then the item goes from the heap to his hands on the toss's first drawing
-const HEAP = { x: SAMX + 118, y: FLOOR }, HEAP_IDS = ['tix', 'books'], PICK = 'pick_low';
-const hasPick = () => S02.hasPose(PICK);
+// picks each up: Characters' pick_low / pick_low_flick (0 bends, 1 grips at opts.aimF = the item's centre, 2 rises into
+// toss_up_small's / toss_flick's drawing 0) when the kit has them; until then the item goes from the heap to his hands on
+// the toss's first drawing
+const HEAP = { x: SAMX + 118, y: FLOOR }, HEAP_IDS = ['tix', 'books'], PICKS = { books: 'pick_low', tix: 'pick_low_flick' };
+const hasPick = () => Object.values(PICKS).some(S02.hasPose);
 TOSSES.forEach(x => {
   if (x.id === 'bag') return;
-  x.pick = hasPick() ? q12(x.start - S02.poseLen(PICK) / 24) : null;
-  x.grab = hasPick() ? q12(x.pick + S02.frameOfDrawing(PICK, 1) / 24) : x.start;   // it leaves the heap
+  const P = PICKS[x.id]; x.pickPose = S02.hasPose(P) ? P : null;
+  x.pick = x.pickPose ? q12(x.start - S02.poseLen(P) / 24) : null;
+  x.grab = x.pickPose ? q12(x.pick + S02.frameOfDrawing(P, 1) / 24) : x.start;   // it leaves the heap
 });
 const heapIds = t => HEAP_IDS.filter(id => { const x = TOSSES.find(y => y.id === id); return t < x.grab - 1e-6; });
 const heapItem = id => pileLayout(HEAP, HEAP_IDS.slice(0, HEAP_IDS.indexOf(id) + 1), PILE_S).items.find(it => it.id === id);
@@ -295,8 +297,8 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
     let x = null; for (const s of TOSSES) if (t >= s.start - 1e-6) x = s;
     const pk = TOSSES.find(s => s.pick != null && t >= s.pick - 1e-6 && t < s.start - 1e-6);
     if (pk) {   // bends to the heap, grips, rises (the item held from the grip)
-      const d = segDrawing(PICK, [[pk.pick, 0]], t), it = heapItem(pk.id);
-      return Object.assign(base, { pose: PICK, drawing: d, aimF: { x: it.x, y: it.y - itemH(pk.id, PILE_S) / 2 }, held: t >= pk.grab - 1e-6 ? pk.id : null, heldRot: 0 });
+      const d = segDrawing(pk.pickPose, [[pk.pick, 0]], t), it = heapItem(pk.id);
+      return Object.assign(base, { pose: pk.pickPose, drawing: d, aimF: { x: it.x, y: it.y - itemH(pk.id, PILE_S) / 2 }, held: t >= pk.grab - 1e-6 ? pk.id : null, heldRot: 0 });
     }
     if (!x) return Object.assign(base, { pose: 'toss_up', drawing: 0, mod: { head: { tilt: -16 } }, held: 'bag' });
     const d = segDrawing(x.pose, [[x.start, 0]], t), h = PS.held(x.pose, d, 1);
