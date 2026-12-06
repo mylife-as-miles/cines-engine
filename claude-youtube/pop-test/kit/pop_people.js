@@ -108,7 +108,8 @@
        wedged, sit_lace, lift_pair, plan, stroll (Sam); guard_stand, hat_fix, heel_click, rope, usher, stamp,
        trolley, place, look_up (guard); cloud_sit, sip, sign, pour (Future Sam; pass seat {x, y, floor} so
        the legs dangle; v2: catch_sign_v2, accept_v2, pour_v2 below; the guard's v2 trolley_v2, trolley_stop_v2,
-       place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2 below). New exprs: longing guilty polite hopeful calm serene
+       place_v2, plate_walk_v2, place_plate_v2 below; §15: Future Sam's cloud_stand_v2, Sam's stack_catch_v2; §11 3E: Sam's
+       push_block_v2, push_end_v2 below). New exprs: longing guilty polite hopeful calm serene
        deadpan proud fussy wistful notice (deadpanb, strain, strainb, wince: see the Ep01 full production sections).
    Shoe yellow is read at draw time from POPW.C.shoe / shoeShade when present, else POPP.EP01 (#F8CC00 / #E0B000).
 
@@ -437,10 +438,9 @@
                    Sam takes the falling stack. 0 arms out as if holding it already, looking up, 1 IMPACT (squash, on
                    1s), 2 the knees buckle (1s), 3 teeters back, 4 forward (the back heel up), 5 a smaller one back, 6
                    settled, buried (held): the stack (lapStack s .6, 9 items, seed 5) tops out at y 312, his head at
-                   370, his face peeking at its left side. For act 4's one-item-a-drawing fall, start it 4 frames
-                   before M.stack0 and hold drawing 0 before that (from M.overlap): 1 lands with the first item, 2 the
-                   second, 3 the third, 4 the fifth, 5 the seventh, and 6 with the shoebox on M.box (16 frames after
-                   M.stack0). Hands at (780, 930): 120-131 px apart (the s .6 stack is 120 wide) on every drawing:
+                   370, his face peeking at its left side. Act 4 (one item a drawing, each landing 4 frames after it
+                   starts to drop) starts it on M.stack0 and holds drawing 0 before that (from M.overlap): 1 lands with
+                   the first item's impact, 2 the second, 3 the third, 4 the fifth, 5 the seventh, 6 with the shoebox. Hands at (780, 930): 120-131 px apart (the s .6 stack is 120 wide) on every drawing:
                    0 (925, 576) / (803, 580), 1 (974, 656) / (843, 645), 2 (975, 684) / (846, 671), 3 (869, 556) /
                    (749, 561), 4 (1020, 606) / (900, 582), 5 (917, 567) / (796, 564), 6 (929, 573) / (808, 569).
    The overlap ("two outlines, one place"): cloud_stand_v2 2 and stack_catch_v2 0 are the same body (the same keys
@@ -448,6 +448,37 @@
    +1; absent: true, absentColor for the outline) they coincide; stand_v2 0 for both still works too.
    New for any pose (old poses are unchanged): def.seatStand (a pose whose standing drawings stand ON opts.seat when
    no x, y is given; the sitting ones still sit on it).
+
+   ---- Ep01 full production, §11 3E: Sam shoves the café block (Look, E) -------------------------------------------
+   Built at act 3's marks (floor y 880, Sam facing +1 at EP.S x .78 = .7254, World's appointmentBlock 230 x 160 moved by
+   act 3's blockX: 355 px a push over 3 drawings on 2s, easeOut, so 197.2 px on the shove drawing, 315.6 on the next).
+   push_block_v2   2, 4, 2 (1s), 2 (1s), 4, 4, 2, 8, 4, 16 (48 frames; loop false; opts.tired)
+                   One push, one tile. 0 ready: a deep crouch, palms flat on the block's left face, 1 SET: sinks back
+                   and down, 2 the SHOVE (on 1s; 6 frames in: start each push at its shove - 6 frames): a lunge, the
+                   palms still on the face 197.2 px on, 3 the block leaves his hands (1s), 4-5 two steps after it, the
+                   hands coming in just short of it, 6 ARRIVES (12 frames after the shove): the palms back on the face,
+                   one tile on, 7 hold, 8 a breath, 9 hold. Drawing 7 is drawing 0 one tile on, so on a 20-frame beat
+                   the next push (at the next mark) starts exactly on it; a longer gap holds 7-9.
+                   The travel is in the drawings: keep the mark fixed through a push and move it on 355 px for the next
+                   (def.travel = 1.5389 leg = 355 px at .7254). mark = the block's left face before the push - 246.6 px
+                   (PBR 340 x .7254): act 3's 145.9, 500.9, 855.9, 1210.9. The root (info.hip) x from the mark: 23.1,
+                   4.7, 173.0, 230.7, 288.3, 341.4, 390.3, 378.1, 378.1, 378.1 px.
+                   The palms are aimed (ap, scale 1 from the mark) and their info is the drawn palm's centre (aX.hi
+                   'palm'): info.handF / handB 100 / 104.4 px up at x = mark + 238.9 in 0-1 (the face at + 246.6),
+                   + 436.1 in 2 (the face 197.2 on), + 593.9 in 6-9 (355 on). In 3-5 the hands are off it: handF
+                   (538.9, 173.5), (554.7, 180.0), (552.2, 123.4) px from the mark (x on, y up); the face is at 562.2,
+                   601.6 and 601.6 then, so 5 is 49 px short of it.
+                   opts.tired (0 for the first push, then 1, 2, 3; def.tired): each unit leans him 3 deg further,
+                   drops the head 5 deg and the hips .01 leg and adds .05 shrug, so his head is 17 px lower a push;
+                   the palms stay where they are.
+   push_end_v2     4, 4, 4, 12 (24 frames; loop false)
+                   The last push, after push_block_v2 0-3 at the same mark (from that shove + 4 frames): the block
+                   has gone over the end, so 0 he brakes, 1 catches himself short of the edge, arms out, 2 straightens
+                   up, 3 stands (held), the root at mark + 341.4 px (1552.3 at act 3's mark 1210.9, the front toe at
+                   1642, 98 px short of the floor's end). The pose after it (e.g. look_up) takes over at x 1552.
+                   At mark 0 (145.9) his back shoe spans x 47-133: act 3's bell (x 84, s .9: 28-140) is under it.
+   New for any pose (old poses are unchanged): aX.hi 'palm' (info.handX at the drawn palm's centre, wrist + .3 hand
+   along the hand, instead of .6 hand along the forearm); def.tired + opts.tired (see push_block_v2).
 
    ---- How it is built ------------------------------------------------------------------
    Skeleton: pelvis root + spine (lean, arch, tilts, turn 0 = 3/4 front .. 1 = profile),
@@ -1885,17 +1916,25 @@
   const PBK = (x2) => X(SAM1, X({ turn: .5, tuck: .3, ptilt: 0, tilt: 0 }, x2));
   const PBH = (dx, x2) => PBK(X({ root: [.10 + dx, -.66], lean: 62, bend: 4, head: { tilt: 4, dx: .04 }, expr: 'strain',
     lB: lg(-.32 + dx, 0, 12), lF: lg(.26 + dx, 0, -4) }, X(PB2(PBR + dx * 318), x2)));   // hands on the face, the stance (dx: leg units on)
-  V2.push_block_v2 = { loop: false, follow: true, hero: 2, tired: { lean: 4, head: 6, drop: .015, shrug: .06 }, travel: PBL, keys: [
+  V2.push_block_v2 = { loop: false, follow: true, hero: 2, tired: { lean: 3, head: 5, drop: .01, shrug: .05 }, travel: PBL, keys: [
     PBH(0, { fr: 1 }),                                                                                                  // 0 ready: hands on the face
     PBK({ root: [.02, -.60], lean: 64, bend: 6, sq: [1.02, .98], head: { tilt: 8, dx: .04 }, expr: 'strain', lB: lg(-.32, 0, 16), lF: lg(.26, 0, -6), ...PB2(PBR), fr: 2 }),   // 1 SET: sinks back and down, elbows in
     PBK({ root: [.75, -.62], lean: 70, tst: 1.04, head: { tilt: 0, dx: .05 }, expr: 'strainb', lB: lg(.08, -.12, 50), lF: lg(.98, -.06, -14), ...PB2(PBR + PBS, { st: .08 }), ones: 2, fol: .3 }),   // 2 SHOVE (1s)
     PBK({ root: [1.0, -.76], lean: 48, head: { tilt: -2 }, expr: 'o', lB: lg(.55, -.14, 30), lF: lg(1.05, 0, 0), aF: am(.82, .40, 'palm', -1, -40, 'front'), aB: am(.72, .46, 'palm', -1, -40, 'back'), ones: 2, fol: .3 }),   // 3 follow-through: the block leaves his hands
     PBK({ root: [1.25, -.82], lean: 36, head: { tilt: 2 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.05, -.02, 24), aF: am(.70, .52, 'palm', -1, -50, 'front'), aB: am(.58, .60, 'palm', -1, -50, 'back'), fr: 2, fol: .3 }),   // 4 a step after it
-    PBK({ root: [1.48, -.78], lean: 46, head: { tilt: 4 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.58, -.10, -10), aF: am(.80, .66, 'palm', -1, -70, 'front'), aB: am(.70, .72, 'palm', -1, -70, 'back'), fr: 2, fol: .3 }),   // 5 the second step, reaching
+    PBK({ root: [1.48, -.78], lean: 46, head: { tilt: 4 }, expr: 'meh', lB: lg(PBL - .32, 0, 6), lF: lg(1.58, -.10, -10), ...PB2(PBR + PBT - 64, { ap: [PBR + PBT - 64, -172], ra: -66 }), fr: 2, fol: .3 }),   // 5 the second step, the hands coming in, just short
     PBH(PBL, { root: [PBL + .12, -.64], lean: 64, sq: [1.02, .98], fr: 1 }),                                          // 6 ARRIVE: the hands land on the face
     PBH(PBL, { head: { tilt: 10 }, expr: 'meh', fr: 4 }),                                                               // 7 hold (= 0, one tile on)
     PBH(PBL, { shrug: .12, head: { tilt: 14 }, expr: 'meh', fr: 2 }),                                                    // 8 a breath
     PBH(PBL, { head: { tilt: 10 }, expr: 'meh', fr: 8, settle: 1 })] };                                                // 9 hold
+  // push_end_v2: the last push. Play it after push_block_v2's drawing 3 (from the shove + 4 frames), at the same mark: the
+  // block has gone over the end, so he brakes, catches himself short of the edge and straightens up, standing (root 1.48
+  // leg on: x = mark + 1.48 x 318 x scale, where the next pose, e.g. look_up, takes over at its own mark).
+  V2.push_end_v2 = { loop: false, follow: true, hero: 3, keys: [
+    PBK({ root: [1.16, -.84], lean: 22, head: { tilt: -4 }, expr: 'o', lB: lg(1.30, -.06, 10), lF: lg(1.05, 0, 18), aF: am(.74, .30, 'open', -1, -40, 'front'), aB: am(.50, .62, 'open', -1, -40, 'back'), fr: 2, fol: .3 }),   // 0 brakes: a step after it
+    PBK({ root: [1.40, -.90], lean: -10, skew: -3, head: { tilt: -10, dx: -.03 }, expr: 'o', lB: lg(1.30, 0, 4), lF: lg(1.66, -.02, -10), aF: am(.56, -.30, 'open', -1, -30, 'front'), aB: am(-.50, .40, 'open', 1, 20, 'back'), fr: 2, fol: .5 }),   // 1 catches himself, short of the edge: arms out
+    PBK({ root: [1.47, -.96], lean: -3, head: { tilt: 8 }, expr: 'meh', lB: lg(1.34, 0, -2), lF: lg(1.62, 0, 3), aF: am(.10, .86, 'relax', -1, 4, 'front'), aB: am(-.06, .90, 'relax', -1, 2, 'back'), fr: 2 }),   // 2 straightens up, the arms come down
+    PBK({ root: [1.48, -.975], lean: 0, turn: .3, tuck: .7, head: { tilt: 10, dx: .03 }, expr: 'meh', lB: lg(1.35, 0, -2), lF: lg(1.59, 0, 3), aF: am(-.02, .95, 'relax', -1, 2, 'front'), aB: am(-.05, .95, 'relax', -1, 2, 'back'), fr: 6, settle: 1 })] };   // 3 standing, looking at where it went
   Object.assign(POSES, V2); V2_NAMES.push(...Object.keys(V2));
 
   // ------------------------------------------------------------------ skeleton

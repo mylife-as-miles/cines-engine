@@ -1,4 +1,9 @@
-# Ep01 pilot sound (00:00 to the cut after the box snap)
+# Ep01 sound
+
+The pilot (00:00 to the cut after the box snap) is described first; it is act 1 of the episode. The whole episode
+(acts 1-5, 464.75 s) is in "The whole episode: music, foley and mix" at the end, and its narration under "The whole
+episode (sections 3-18)".
+
 
 The pilot runs 48.167 s (1156 frames at 24 fps). The picture cuts to black on frame 1144 (47.667 s), just after the box
 snap, and holds black for 0.5 s. Nothing is time-stretched. The narration (`vo/vo.wav`, 48.747 s after the revision-2
@@ -16,11 +21,12 @@ rather than copying them.
 |---|---|---|
 | Narration, pilot | `tools/vo_ep01.py speak`, then `check`, `assemble`, `trim` (all refuse once `vo_pilot.wav` exists) | `vo/takes/`, `vo/check.json`, `vo/vo.wav`, `words.json`, `lines.json` (and the `*_untrimmed` copies) |
 | Narration, episode | `tools/vo_ep01.py speak`, `retake`, `retake2`, then `check_ep`, then `episode` (`episode keep-whisper` when only silences changed) | `vo/takes/P*`, `vo/check.json`, `vo/vo.wav`, `words.json`, `lines.json` (the pilot kept as `*_pilot.*`) |
-| Music (paid; ledger) | `tools/lyria_ep01.py`, then `tools/score_check_ep01.py` | `score/E1.mp3`, `E2.mp3`, `requests.json`, `check.json` |
+| Music (paid; ledger) | `tools/lyria_ep01.py`, then `tools/score_check_ep01.py` | `score/E1.mp3`, `E2.mp3`, `R1-R5.mp3`, `requests.json`, `check.json`; the log is `score/sources.json` |
 | CC0 foley | `tools/fetch_cc0_ep01.py search/add/fetch_all` | `sfx/sources.json`, `gen/cc0_<id>.wav` |
-| Foley library | `tools/foley_ep01.py cand`, then `rank`, then `final` | `gen/cand_*.wav`, `gen/rank.json`, `sfx/*.flac`, `sfx/plan.json` |
-| Mix | `tools/mix_ep01.py --mux` | `ep01_pilot_mix.wav`, `stems/ep01_*.flac`, `mix_report.json`, the mp4 |
-| Listening checks | `tools/listen_ep01.py` | `listen_report.json` |
+| Foley library | `tools/foley_ep01.py cand`, then `rank`, then `final` (`final episode` for acts 2-5), and `notes` for the spiral's plucks | `gen/cand_*.wav`, `gen/rank.json`, `sfx/*.flac`, `sfx/plan.json` |
+| Mix, pilot | `tools/mix_ep01.py --mux` | `ep01_pilot_mix.wav`, `stems/ep01_*.flac`, `mix_report.json`, the mp4 |
+| Mix, episode | `tools/mix_ep01_full.py [--mux]` (plan: `mix_plan_ep01.json`) | `ep01_full_mix.wav` (gitignored), `ep01_full_mix.flac`, `stems/ep01_full_*.flac`, `mix_report_ep01.json`; with `--mux`, `out/ep01_full.mp4` |
+| Listening checks | `tools/listen_ep01.py` (`--episode` for the whole mix) | `listen_report.json`, `listen_report_ep01.json` |
 
 The `gen/*.wav` files are gitignored. `cand` rebuilds them; `earshot make` is seeded, and the CC0 cuts come from the
 previews listed in `sources.json`.

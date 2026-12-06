@@ -33,8 +33,8 @@
     3F  "Where, exactly...": an enormous blank future month (lavender pale) unfolds behind; the café bell rings ("extra")
         and becomes the phone notification (#86CFEA), landing on Look B's Act 4 A1 framing (960, 650, s 5): a match cut
   Type never crosses a frame edge: BDR.setEdge(32) fades a word out before an edge reaches it (the slides).
-  Stand-in (EP.standin) until the kit piece lands: Characters E push_block_v2 (his v1 push meanwhile). The guard's
-  F poses are in (plate_walk_v2, place_plate_v2). World's §9-11 pieces are in (forkHover, appointmentBlock,
+  No stand-ins: Characters E is in (push_block_v2 x 4 from fixed marks, tired 0-3; push_end_v2 after the fourth
+  shove; 3F's look_up takes over where it leaves him). The guard's F poses are in (plate_walk_v2, place_plate_v2). World's §9-11 pieces are in (forkHover, appointmentBlock,
   plateUnderGlass, bellToPhone, the notification phone).
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
@@ -113,7 +113,8 @@ T.later = q12(w0(11, 'later'));                     // the café block shudders
 T.sam = q12(w0(11, 'Sam'));                         // the example begins: the source goes; the Saturday column peels out (10 drawings)
 T.floor = T.sam + 10 / 12;
 T.shove = [q12(w0(11, 'Saturday', 1)), q12(w0(11, 'Saturday', 2)), q12(w0(11, 'until')), q12(w0(11, 'Saturdays'))];   // the shove lands on the words
-T.push = T.shove.map(x => x - EP.frameOfDrawing('push', 1) / 24);   // each push starts so its shove drawing hits the word
+T.push = T.shove.map(x => x - EP.frameOfDrawing('push_block_v2', 2) / 24);   // each push starts so its shove drawing (2) hits the word
+T.pushEnd = T.shove[3] + EP.frameOfDrawing('push_block_v2', 4) / 24 - EP.frameOfDrawing('push_block_v2', 2) / 24;   // the last: push_end_v2 from the shove + 4 frames
 T.fade = q12(w0(11, 'left'));                       // the voucher fades at expiry
 T.plate = q12(w0(11, 'left') - 0.4);                // the guard places an empty plate under glass
 T.month = q12(w0(11, 'Where'));                     // the enormous blank future month unfolds (8 + 8 drawings)
@@ -278,7 +279,8 @@ const FLOOR = { y: 880, x0: 340, w: 335, gap: 20, h: 46 };
 const tileAt = i => ({ x: FLOOR.x0 + i * (FLOOR.w + FLOOR.gap), y: FLOOR.y, w: FLOOR.w, h: FLOOR.h });
 const FLOOR_END = tileAt(3).x + FLOOR.w;                  // 1740: past it there are no Saturdays
 const BLOCK = { w: 230, h: 160 };
-const BELL = { x: 84, y: FLOOR.y, s: 0.9 };                // the café bell at the start of the floor (it becomes the phone)
+const BELL = { x: 84, y: FLOOR.y + 110, s: 0.9 };          // the café bell, downstage at the start of the floor (it becomes the phone):
+                                                            // in front of the floor line so Sam's first-push stance (x 30-560) clears it
 const SHOVE = T.shove;                                     // the shove drawing of each push
 T.fall = SHOVE[3] + 3 / 12;                               // the fourth shove puts it past the last Saturday: it tips and drops
 // the guard and the empty plate under glass (Characters F: plate_walk_v2, place_plate_v2; World plateUnderGlass, glassDome).
@@ -302,8 +304,14 @@ function plateGuard(g, t) {   // from the walk-in on: the plate and the dome whe
   }
   POPP.figure(g, 'guard', opts);
 }
+// Sam's push mark (Characters E): the block's left face before push i, less PBR (340) x his scale; his palms land on the
+// face and the pose carries him one tile (355 px) inside its drawings. push_end_v2 leaves him standing 1.48 legs
+// (318 px each at scale 1) on from the last mark: SAM_END, where 3F's look_up takes over
+const SAM_S = S * 0.78, BLOCK_X0 = tileAt(0).x + (FLOOR.w - BLOCK.w) / 2;
+const pushMark = i => BLOCK_X0 + i * (FLOOR.w + FLOOR.gap) - 340 * SAM_S;
+const SAM_END = pushMark(3) + 1.48 * 318 * SAM_S;
 function blockX(t) {   // the café block's left edge: one tile per shove, 3 drawings on 2s
-  let x = tileAt(0).x + (FLOOR.w - BLOCK.w) / 2;
+  let x = BLOCK_X0;
   SHOVE.forEach(sh => { if (t >= sh) x += ramp(t, sh, 3, easeOut) * (FLOOR.w + FLOOR.gap); });
   return x;
 }
@@ -347,12 +355,15 @@ function floorScene(g, t, o) {
     const sl = Math.min(1, (fd + 1) / 2), fade = t >= T.fade ? clamp((dk(t, T.fade) + 1) / 8, 0, 1) : 0;
     if (fade < 1) POPW.voucher(g, lerp(bx + BLOCK.w / 2, FLOOR_END - 150, sl), lerp(FLOOR.y - BLOCK.h - 30, FLOOR.y - 26, sl), 0.36, { rot: lerp(-0.08, 0.04, sl), fade, lw: 2 });
   }
-  // Sam (Characters E push_block_v2; his v1 'push' meanwhile): behind the block, his hands on its left face
+  // Sam (Characters E): he comes in braced, hands on the block's left face (push_block_v2 drawing 0, held), then each
+  // push from a fixed mark (pushMark), its shove drawing on the word; a little more tired each push (tired 0-3). The
+  // fourth puts the block over the end: push_end_v2 from the shove + 4 frames: he brakes short of the edge and stands
   if (o.sam !== false) {
-    let e = null; T.push.forEach(tp => { if (t >= tp) e = tp; });
-    const samX = Math.min(bx, FLOOR_END - BLOCK.w + 40) - 120, opts = e == null ? { pose: 'stand_v2', drawing: 0, follow: false, t } : { pose: 'push', t: t - e };
-    POPP.figure(g, 'sam', Object.assign({ x: samX, y: FLOOR.y, scale: S * 0.78, facing: 1, shoes: 'battered' }, opts));
-    if (e != null) EP.standin(g, 'Sam push_block_v2 (Characters E)', samX - 90, FLOOR.y - 400, 180, 400);
+    let i = -1; T.push.forEach((tp, j) => { if (t >= tp) i = j; });
+    const opts = i < 0 ? { x: pushMark(0), pose: 'push_block_v2', drawing: 0, t }
+      : i === 3 && t >= T.pushEnd ? { x: pushMark(3), pose: 'push_end_v2', t: t - T.pushEnd }
+      : { x: pushMark(i), pose: 'push_block_v2', t: t - T.push[i], tired: i };
+    POPP.figure(g, 'sam', Object.assign({ y: FLOOR.y, scale: SAM_S, facing: 1, shoes: 'battered' }, opts));
   }
   if (o.bell !== false) bell(g, t);
 }
@@ -376,7 +387,7 @@ function shot3F(t, g) {
   g.restore();
   floorScene(g, t, { sam: false, bell: false });
   // Sam at the end of the floor, small in front of it, looking up
-  POPP.figure(g, 'sam', { x: FLOOR_END - BLOCK.w + 40 - 120, y: FLOOR.y, scale: S * 0.78, facing: 1, shoes: 'battered', pose: 'look_up', t: t - T.month });
+  POPP.figure(g, 'sam', { x: SAM_END, y: FLOOR.y, scale: SAM_S, facing: 1, shoes: 'battered', pose: 'look_up', t: t - T.month });
   // "extra time?": the bell rings (6 drawings), then becomes the phone and comes up to Act 4's framing (8 drawings)
   // World bellToPhone (ring: false, it has rung): u = i/8, one drawing each; at u 1 it is exactly Look B's A1 phone call
   if (t < T.phone) { bell(g, t, t >= T.ring ? dk(t, T.ring) / 6 + 1 / 12 : null); return; }
