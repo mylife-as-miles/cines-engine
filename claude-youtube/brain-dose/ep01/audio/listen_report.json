@@ -491,8 +491,9 @@
  },
  "switch": {
   "music_before_p": 1.0,
-  "music_stem_peak_after_dbfs": -20.8,
-  "bed_stem_peak_until_fold_dbfs": -234.0
+  "music_stem_peak_after_dbfs": -234.0,
+  "bed_stem_peak_until_fold_dbfs": -234.0,
+  "music_silent_until_s": 18.877
  },
  "timeline": "ep01_pilot_mix.wav: 0:00.00-0:48.17 (48.2 s). Loudness -14.0 LUFS integrated, true peak -2.3 dBTP, LRA 3.3 LU; loudest 0:01.00-0:04.00 (-12.7 LUFS short-term). 3 stop-down(s)/gap(s): 0:18.40 0.3 s drop, 0:20.80 0.3 s drop, 0:43.60 0.5 s drop. Quiet lead-in 0.5 s (drop) and tail 0.3 s (drop). No steady beat grid (pulse clarity 0.05 < 0.15). 4 section(s): 0:00.00-0:04.50 inspirational corporate background music, pizzicato strings, confident and cool | voice: voice-over narration; 0:04.50-0:18.25 inspirational corporate background music, pizzicato strings, confident and cool | also: violin, fiddle (AST) | voice: voice-over narration; 0:18.25-0:43.55 also: bowed string instrument, cello, double bass (AST) | voice: voice-over narration; 0:43.55-0:48.17 inspirational corporate background music?, glockenspiel | also: cello, bowed string instrument (AST) | voice: voice-over narration. 310 events (6.4/s); 20 tagged (11 voice, 4 note, 2 ui, 2 foley, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:18.76 +42 dB, 0:25.14 +33 dB (speech (AST 0.55)), 0:14.15 +32 dB. Sync to 35 cuts: 71% have an onset within 1 frame (chance 48%), 94% within 100 ms, median |offset| 23 ms; 17% land on a strong accent (>= 20 dB over the bed) within 1 frame (chance 11%); 2 without a hit: 0:12.92, 0:18.58.",
  "sync": {

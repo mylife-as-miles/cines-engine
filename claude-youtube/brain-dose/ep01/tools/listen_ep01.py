@@ -87,8 +87,9 @@ def main():
     sw = rep['band']['switch attack']
     pre = api.match(mixf, 'pompous baroque chamber music with strings and harpsichord', alts=['silence', 'a quiet empty room'], start=sw - 2.0, end=sw - 0.05)
     i = int((sw + 0.006) * mx.SR)                          # after it: read from the stems (the fold starts 83 ms on)
-    res['switch'] = {'music_before_p': round(pre['p_vs_alts'], 3),
-                     'music_stem_peak_after_dbfs': round(float(mx.db(np.abs(stems['music'][i:int((sw + 2.0) * mx.SR)]).max() + 1e-12)), 1),
+    e2 = rep['band'].get('E2 entry', sw + 2.0)             # up to E2's entry (revision 2: 1.13 s after the switch)
+    res['switch'] = {'music_before_p': round(pre['p_vs_alts'], 3), 'music_silent_until_s': round(e2, 3),
+                     'music_stem_peak_after_dbfs': round(float(mx.db(np.abs(stems['music'][i:int(e2 * mx.SR)]).max() + 1e-12)), 1),
                      'bed_stem_peak_until_fold_dbfs': rep['band']['bed peak between the switch and the fold (dBFS)']}
     print('switch:', res['switch'], flush=True)
     try:

@@ -1,8 +1,10 @@
-# Ep01 pilot sound (00:00 to the box snap)
+# Ep01 pilot sound (00:00 to the cut after the box snap)
 
-The pilot runs 49.542 s (1189 frames at 24 fps), the length of the narration. Nothing is time-stretched. The picture is
-`out/ep01_pilot_0045_picture.mp4` (Look) and the clock is `design/cues.json` (Look, locked to `vo/words.json`). The
-deliverable is `out/ep01_pilot_0045.mp4`: the picture's video stream copied, this mix as AAC 256k.
+The pilot runs 48.167 s (1156 frames at 24 fps). The picture cuts to black on frame 1144 (47.667 s), just after the box
+snap, and holds black for 0.5 s. Nothing is time-stretched. The narration (`vo/vo.wav`, 48.747 s after the revision-2
+trim) ends at 46.717 s, and the silence after it is cut at the picture's end. The picture is
+`out/ep01_pilot_0045_picture.mp4` (Look's final revision-2 render) and the clock is `design/cues.json` (Look, locked to
+`vo/words.json`). The deliverable is `out/ep01_pilot_0045.mp4`: the picture's video stream copied, this mix as AAC 256k.
 
 ## Rebuild
 
@@ -61,79 +63,116 @@ and `lines.json` records the cuts under `trim`.
 
 ## Music (Lyria 3.5: 2 of the pilot's 3 requests; the episode budget is about 8)
 
-**E1 (museum)** is a Baroque minuet for string quartet and harpsichord, 76 BPM.
+Revision 2 made no new request: E1 is unchanged, and E2 is re-edited to the new clock.
+
+**E1 (museum)** is a Baroque minuet for string quartet and harpsichord, 76 BPM. It is unchanged.
 - Its first downbeat is at 0.42 s, so the museum hush is heard alone first.
 - It is cut dead (3 ms) 2 ms after the light switch's attack at 17.750 s, mid-bar and mid-phrase. This is the gag.
-- From the switch to the fold, the music and bed stems are digital silence.
+- From the switch until E2 enters, the music stem is digital silence. The bed stem is silent until the fold.
 
 **E2 (wardrobe)** is cello, felt piano and pizzicato.
 - It is edited to nine of its eighteen bars: bars 1–4, then bars 14–18 and the final chord.
-- The splice is the closest pair by chroma: 0.84 at the splice, and 0.78 for the bar before. It falls on a downbeat attack at 32.41 s, under "special".
-- The final chord lands with the box snap at 48.250, and the entry follows from that: 19.79 s, on "Sam's wardrobe".
-- The chord rings into the black and fades out from the cut (48.375) to the end.
+- The splice is the closest pair by chroma: 0.84 at the splice, and 0.78 for the bar before. It falls on a downbeat attack at 31.49 s, in the breath before "a special".
+- The final chord's attack lands with the box snap at 47.333 s (frame 1136), and the entry follows from that: 18.877 s, just after the fold lands (18.750) and on "And", the paragraph's first word.
+- The chord rings into the black and fades out from the cut (47.667) to the end (48.167).
 
-**Levels.** The music sits 15 LU under the voice while he speaks (median 15.8 LU in the mix) and 3 dB up in pauses.
-From the proud click on, it holds the under-voice level, so it does not swell into the last chord. E2 is 1 dB quieter
-again.
+**Levels.** The music sits 16 LU under the voice while he speaks (median 16.0 LU in the mix; 12.1–19.0 LU from the
+10th to the 90th percentile) and 3 dB up in pauses. From the proud click on, it holds the under-voice level, so it
+does not swell into the last chord. E2 is 1 dB quieter again.
 
 E1 reads as G major and E2 as F major. The dead cut and the dark gap separate them, so neither take is pitch-shifted.
 
 ## Foley (`sfx/plan.json`; placed by `mix_plan.json`)
 
-The foley is dry and selective. It follows the brief's list: museum hush, the guard's heels and steps, the switch, the
-fold, three cards and card 3's zip, Sam's stomp, two heel clicks for the posts and the rope, the rope hook, the proud
-click and the box snap.
+The foley is dry and selective. Each sound is placed on the frame number of its cue in `cues.json`.
 
-These are left silent: the hat fix, Sam's reach and retreat, his sigh, the cards leaving, and card 2's push.
+| Scene | Sounds |
+|---|---|
+| Museum (unchanged) | the hush, the guard's heels and steps, the switch, the fold |
+| Sam | a sock step as he rocks; two as he steps back to the battered pair; a leather pull on each toe-in; the stomp |
+| Party card | card in, the pop-up, a small confetti puff, the fold away |
+| Restaurant card | card in, the pop-up, the tablecloth flap one drawing later, the table sliding off |
+| Calendar | card in, the looming whoosh, the zip-off |
+| Guard | nine off-screen steps under the calendar, then one on screen; two heel clicks for the posts and the rope; the rope hook; the proud click with the salute snap; the landing |
+| Box | the lid's snap, its bounce, its settle |
+
+These are left silent: the hat fix, Sam's glances, reach and retreat, his sigh and shoe wiggle, the recoil, the cards
+opening and leaving, the table touch and push, and the box's fall.
 
 The guard's heels and steps (in the brief, "little heel clicks") are two takes from a real marble recording (Freesound
 118984, CC0), used in turn so that repeats differ:
 - Each is placed on its main transient (the first ms within 12 dB of its peak), which falls at the start of its drawing's frame.
 - In the museum they get a synthetic 1.6 s marble-hall tail. In the wardrobe they are dry.
-- The steps keep an even level under the words.
+- The off-screen steps are 5–5.5 dB down, panned right and low-passed at 4 kHz; the on-screen one is 2 dB down.
+- Sam's stomp is a heel take low-passed at 900 Hz.
 - A brighter high-heels recording (Freesound 452532) was tried and read as "a wooden tick", so it is not used.
 
-The other sounds:
-- **switch:** an earshot design (`switch/wall`), a two-part click.
-- **fold:** a page turn slowed 4 semitones.
-- **cards:** three page/card takes; the zip is card 2's take at 1.6x.
+The other sounds are earshot designs, each ranked against wrong answers (`gen/rank.json`), except the box's three:
+- **switch:** `switch/wall`, a two-part click. **fold:** a page turn slowed 4 semitones.
+- **cards:** three page/card takes. The party card folds away on card 3's take at 1.3x.
+- **pop-ups:** two paper takes, one for each card that springs open. A third (`popup_3`) is in the library but not placed. **confetti:** the smallest party-popper design; the worded ones read as a drum hit.
+- **tablecloth:** a cloth swipe. **table:** a short panel slide. It starts on frame 940, where the table leaves Sam's hand, and is silent by frame 950 (`table.out`).
+- **loom:** a papery rising whoosh at 1.206x, stopped dead on the zip. The deep designs are too big for paper.
+- **zip:** a fast page. Every swish design read as a sword swing.
+- **socks:** two soft-step designs. **shoe:** a soft leather grab, 1.15x on the second toe-in.
+- **salute:** the best of ten, still heard half as a whip crack, so it sits under the proud click.
 - **hook:** a small metal tick.
-- **box:** a real box lid (Freesound 711721, CC0) whose snap peaks on the impact drawing (frame 1158).
+- **box:** a real box lid (Freesound 711721, CC0); its transient starts 17 ms before the impact drawing (frame 1136) and peaks on it. The bounce is a real cardboard tap (Freesound 364740, CC0). The settle is cut from the same recording as the snap.
 - **beds:** earshot room tones. The museum's (−30 LU against the voice) dies with the music; the bedroom's (−38 LU) rises under the fold and stops at the cut to black.
 
 ## Mix (`tools/mix_ep01.py`; numbers in `mix_report.json`)
 
-- Loudness: −14.01 LUFS integrated (ffmpeg −14.0), −2.0 dBTP, LRA 3.6 LU.
-- Master limiter: at most 1.68 dB, on the proud click; 43 ms over 1 dB. Elsewhere it stays under 0.9 dB.
-- Mono loudness −14.02; left–right correlation 0.993.
-- Voice chain: the brain sample's, unchanged.
+- Loudness: −14.01 LUFS integrated (ffmpeg −14.0), LRA 3.4 LU.
+- True peak: the WAV is −2.3 dBTP. **The mp4 is −2.1 dBTP** (ffmpeg; −2.09 decoded and oversampled 4x).
+  - The AAC encoder adds 0.15–0.3 dB of true peak, by no fixed amount. So the WAV is mastered to −2.3; the tool encodes, decodes and measures it. If either reading is over −2.0, it lowers the ceiling 0.1 dB and tries again (`aac` in the report).
+  - The first try passed. The mp4 carries that exact encode, stream-copied.
+- Master limiter: at most 1.99 dB, on "promoted" with the proud click (46.33 s); 55 ms over 1 dB. Elsewhere it stays under 0.8 dB.
+- Mono loudness −14.03; left–right correlation 0.993.
+- Voice chain: the brain sample's, with its peak-to-loudness target lowered from 11 to 10 dB. With the old target, the lower ceiling held the limiter over 1 dB for 750 ms.
+- The proud click lands on the narrator's loudest syllable, so the effects governor takes it down 3.8 dB. The salute's 5 kHz snap carries the accent.
 - Sync, measured in the mix. Cue times are taken from the frame numbers in `design/cues.json`, which are exact; its rounded times are not used.
-  - The attacks of the heels, steps, switch, hook and stomp are inside their cue frames.
-  - The fold and the cards start on their cue frames and swell after.
+  - The attacks of the heels, steps, switch, socks, shoe, stomp, pop-ups, confetti, tablecloth, zip, hook, salute, bounce and settle are inside their cue frames.
+  - The fold, the cards, the loom and the table slide start on their cue frames and swell after.
   - The lights go out on frame 426, and the switch attack is at 17.750 s.
-  - The box snap peaks at 48.250 (frame 1158); the picture cuts to black on frame 1161.
-- The mp4's video stream is MD5-identical to the 12:08 picture. The decoded AAC lines up with the WAV at the switch and the snap, with 0 ms lag.
+  - The box snap and E2's final chord meet at 47.333 (frame 1136); the picture cuts to black on frame 1144.
+  - The parity fixes in the final picture (frames 934, 940, 1031 and 1037) move nothing. The table's small lift on 934 and the recoil holds have no sound.
+- The mp4 has 1156 frames, and its video stream is MD5-identical to the final picture. `-shortest` is not used: with a stream copy it dropped the last 3 frames. The decoded AAC lines up with the WAV at the switch and the snap, with 0 samples of lag.
 
 ## Listening checks (`listen_report.json`)
 
 - **Whisper** on the mix: 0 errors in 90 words.
 - **Forced choices** (earshot):
-  - 100 % for the switch, the fold, the posts' heel click and the box snap.
-  - 33–83 % for the museum insert's clicks and landings.
-- **The music:** 100 % "Baroque chamber music" before the switch; the stem is silent after it.
+  - 100 % for the switch, the fold, the posts' heel click, the confetti and the box snap; 98 % for the bounce and 96 % for the settle.
+  - 32–81 % for the museum insert's clicks and landings.
+- **The music:** 100 % "Baroque chamber music" before the switch; the stem is digital silence from the switch to E2's entry.
+- **Timeline** against the picture: of the 35 cuts earshot finds, 71 % have a sound onset within a frame (48 % by chance) and 94 % within 100 ms. The median offset is 23 ms.
 
-The small sounds under the narration (cards, hook, stomp, proud click, steps) score 2–36 % in earshot's three-way choice.
-
-An A/B against the same mix without effects scores about the same, so this test cannot resolve quiet sounds under
-speech; those numbers are not a verdict. Instead, `mix_report.json` gives each effect's margin over the rest of the
-mix in its strongest third-octave band:
+The other small sounds under the narration score 3–88 % in earshot's three-way choice. An A/B against the same mix without
+effects scores about the same, so this test cannot resolve quiet sounds under speech; those numbers are not a verdict.
+Instead, `mix_report.json` gives each effect's margin over the rest of the mix in its strongest third-octave band:
 
 | Sound | Margin | Band |
 |---|---|---|
-| cards | 21–26 dB | 5 kHz |
-| hook | 25 dB | 10 kHz |
-| proud click | 15 dB | 800 Hz |
-| stomp | 7 dB | 400 Hz |
-| museum insert clicks | 21–36 dB | 635–800 Hz |
+| cards | 22–31 dB | 5–8 kHz |
+| pop-ups | 14–27 dB | 3.2–6.4 kHz |
+| loom | 27 dB | 5 kHz |
+| salute | 27 dB | 5 kHz |
+| hook | 32 dB | 10 kHz |
+| proud click | 22.5 dB | 635 Hz |
+| tablecloth | 12 dB | 800 Hz |
+| zip | 10 dB | 2 kHz |
+| bounce | 9 dB | 10 kHz |
+| shoe pulled on | 5–24 dB | 500 Hz–8 kHz |
+| sock steps | 6 and 18 dB | 5 kHz |
+| stomp, table slide | 5–6 dB | 635–800 Hz |
+| museum insert clicks | 9–35 dB | 400–800 Hz |
 
-Over the pizzicato and the harpsichord, earshot's timeline hears the evenly spaced steps as "a clock ticking".
+Three sounds sit under others and are felt more than heard:
+- the third sock step (−11 dB);
+- the confetti (−1 dB, under the pop-up, though earshot hears it at 100 %);
+- the guard's landing (−7 dB, two frames after the proud click and salute).
+
+The settle is 2 dB clear.
+
+earshot hears the evenly spaced steps as "a clock ticking", over the narrator in the museum and over the pizzicato in
+the wardrobe.
