@@ -79,6 +79,11 @@ c0["shots"].insert(j, {"id": "00-29n", "at": "00.14", "clip": "IN-23", "sync": "
                        "crop1": [260, 12, 1140], "freeze": "00.14$+0.22", "card": {"maxw": 520},
                        "row": "his own voice in sync (NTD's camera), frozen on his full stop"})
 # (the quote that dropped "had won a" at 0:54 was the card builder's, film-wide: tools/assemble.py card_layout)
+# d. With "had won a" back, Tim's 2024 quote stands on one page of six lines, and its top line ran into SEPTEMBER 18,
+#    2024 (top centre, baseline y 216) from 0:54. Anchored at y 930 its top stays about 45 px under the date's baseline.
+for s in chs["01"]["shots"]:
+    if s["id"] == "01-01":
+        s["card"]["ya"] = 930
 
 (ROOT / "design/edit/cut_v3_8.json").write_text(json.dumps(cut, indent=1, ensure_ascii=False) + "\n")
 print("cut_v3_8.json:", sum(len(c["shots"]) for c in cut["chapters"]), "shots; ch00 voice", [v["id"] for v in c0["voice"]])

@@ -723,6 +723,18 @@ def card_layout(words, keys, rec_at=None, run_chars=24, key_chars=11, rec_chars=
     return lines, seg_end + [1e9]
 
 
+def card_top(lines, ya, k=1.0):
+    """The highest point (y, px) any page of a card reaches: gfx/quote.html stacks a page's lines up from ya by gapOf,
+    and the top line's capitals stand about 0.72 of its size above its baseline."""
+    size = lambda L: (44 if L["rec"] else 128 if L["key"] else 64) * k
+    gap = lambda p, c: .95 * size(c) + .24 * size(p) + (4 if c["key"] or p["key"] else 12)
+    top = ya
+    for seg in {L["seg"] for L in lines}:
+        ls = [L for L in lines if L["seg"] == seg]
+        top = min(top, ya - sum(gap(ls[i - 1], ls[i]) for i in range(1, len(ls))) - 0.72 * size(ls[0]))
+    return top
+
+
 def card_plan(v, opts):
     c = {**v.get("card", {}), **opts}
     if "real" in v:
@@ -746,6 +758,11 @@ def card_plan(v, opts):
     lines, seg_end = card_layout(words, c.get("keys", []), rec_at, max_lines=c.get("max_lines", 5))
     plan = {"lines": lines, "segEnd": seg_end, "x": c.get("x", 140), "ya": c.get("ya", 700), "maxw": c.get("maxw", 980),
             "column": c.get("column", True), "scale": c.get("scale", 1.0)}
+    # v3.8: a page of six lines (card_layout's cap + 1) stands 27 px taller than the five-line pages the reviews passed
+    # (their tops at y 112) and reached y 85; the card is anchored lower by the difference, so no page rises above y 112
+    top = card_top(lines, plan["ya"], plan["scale"])
+    if top < 111.5:
+        plan["ya"] = round(plan["ya"] + 112 - top)
     if "real" in v and c.get("wave", True):
         plan["env"] = clip_env(v["real"], v["in"], v["out"])
     if c.get("hold"):
