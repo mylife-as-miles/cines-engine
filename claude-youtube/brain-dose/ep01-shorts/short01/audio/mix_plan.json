@@ -262,6 +262,15 @@
    "why": "the reluctant key turn: its peak, the click, on the lock clicking open; its stiff turning fills the 0.35 s before (the sheet's turn1 and turn2)"
   },
   {
+   "at": "s01.guard.stepUp",
+   "sound": "creak",
+   "class": "small",
+   "align": "onset",
+   "dur": 0.6,
+   "trim_db": -3.0,
+   "why": "the guard steps up onto the wooden footstool: a small creak (the bench creak, its first 0.6 s)"
+  },
+  {
    "at": "s01.glass.lift",
    "sound": "glass_lift",
    "class": "story",
@@ -281,6 +290,19 @@
    "class": "small",
    "trim_db": -2.0,
    "why": "the case lowered back over the empty box, soft"
+  },
+  {
+   "at": "s01.guard.stepDown",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -2.0,
+   "repeat": {
+    "n": 2,
+    "every": 0.125,
+    "alt_db": -1.5
+   },
+   "why": "he steps down off the stool: both feet on the floor"
   },
   {
    "at": "s01.shoes.floor",
