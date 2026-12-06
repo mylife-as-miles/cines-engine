@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short 02 props sheet</title>
+<!--
+  Short 02 props: the prop sheet for Look B. Draws every POPW.short02 prop in its states on Look B's slate field, at
+  working size and at the size it plays at, beside a 9:16 mock of the set (cloud 560, 660 at .8; both Sams at .76; floor
+  1480). Render: node shoot.js sheet.html sheet.png (one Chromium at a time).
+-->
+<style>html,body{margin:0;background:#222}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="2700" height="1760"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../world.js"></script>
+<script>
+'use strict';
+(async function () {
+  window.ERRORS = [];
+  POPW.setPalette('editorial'); if (POPP.setPalette) POPP.setPalette('editorial');
+  await POPW.ready; await POPW.loadEp01Fonts(); try { await BDR.fonts(); } catch (e) {}
+  const cv = document.getElementById('c'), g = cv.getContext('2d'), S2 = POPW.short02, T = BDR.T;
+  const SLATE = T.slate, PAPER = '#FAF6EC', INK = '#1B1820', FOREST = '#23432F';
+  g.fillStyle = PAPER; g.fillRect(0, 0, cv.width, cv.height);
+  const txt = (s, x, y, o) => { o = o || {}; g.save(); g.font = `${o.weight || 700} ${o.size || 22}px Lato, Arial`; g.fillStyle = o.colour || INK; g.textAlign = o.align || 'left'; if ('letterSpacing' in g) g.letterSpacing = (o.track || 0) + 'px'; g.fillText(s, x, y); g.restore(); };
+  const panel = (x, y, w, h, title) => { g.fillStyle = SLATE; g.beginPath(); g.roundRect(x, y, w, h, 12); g.fill(); txt(title.toUpperCase(), x + 18, y + 34, { size: 20, weight: 900, colour: PAPER, track: 2 }); };
+  const cap = (s, x, y) => txt(s, x, y, { size: 17, weight: 700, colour: PAPER, align: 'center' });
+  const dot = (p, c) => { if (!p) return; g.save(); g.fillStyle = c || '#FAF6EC'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(p.x, p.y, 5, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); };
+  const floorLine = (x0, x1, y) => { g.save(); g.strokeStyle = PAPER; g.globalAlpha = 0.35; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.restore(); };
+
+  // header
+  txt('BRAIN DOSE · EP01 SHORT 02 · THE ILLUSION OF FUTURE YOU', 40, 52, { size: 22, weight: 900, colour: FOREST, track: 2 });
+  txt('Props · POPW.short02 (short02/kit/world.js) · first sheet for Look B · editorial palette, slate field, line 2.5 px', 40, 84, { size: 20, weight: 700, colour: '#6B6470' });
+
+  // ===================================================== A. the new stack kinds at s 1
+  const A = { x: 40, y: 110, w: 1880, h: 420 };
+  panel(A.x, A.y, A.w, A.h, 'A · new stack kinds at s 1 (they play at s .40) · origin = bottom centre (dot), top = next item (ring)');
+  {
+    const gy = A.y + 330, show = (kind, x, o, label) => { floorLine(x - 130, x + 130, gy); const r = S2.stackItem(g, kind, x, gy, 1, o); dot({ x, y: gy }); g.save(); g.strokeStyle = PAPER; g.lineWidth = 2; g.beginPath(); g.arc(r.top.x, r.top.y, 7, 0, 7); g.stroke(); g.restore(); cap(label, x, gy + 50); return r; };
+    show('gymbag', A.x + 160, {}, "gymbag · terracotta · lay 1");
+    show('gymbag', A.x + 440, { colour: 'plum' }, "gymbag · plum · lay 1");
+    show('gymbag', A.x + 720, { lay: 0, rot: -0.25 }, "gymbag · lay 0 (air), rot -.25");
+    show('tickets', A.x + 980, {}, "tickets · lay 1");
+    show('tickets', A.x + 1210, { lay: 0, rot: 0.3 }, "tickets · lay 0, rot .3");
+    show('paperwork', A.x + 1450, {}, "paperwork · lay 1, n 5");
+    show('paperwork', A.x + 1700, { lay: 0, n: 3, rot: -0.35 }, "paperwork · lay 0, n 3");
+  }
+
+  // ===================================================== B. the pile at play size + the toss
+  const B = { x: 40, y: 550, w: 930, h: 560 };
+  panel(B.x, B.y, B.w, B.h, 'B · the pile at s .40 (play size) · the toss, 10 drawings on 2s');
+  {
+    const items = ['paperwork', 'books', 'gymbag', 'tickets', 'invite_birthday', 'project', 'paperwork', 'gymbag'];
+    const base = { x: B.x + 700, y: B.y + 500 };
+    floorLine(base.x - 120, base.x + 120, base.y);
+    const all = S2.lapStack(document.createElement('canvas').getContext('2d'), base.x, base.y, 0.4, { items, seed: 2 }).items;
+    const it = all[all.length - 1], from = { x: B.x + 140, y: B.y + 470 }, to = { x: it.x, y: it.y };
+    for (let d = 0; d < 10; d++) {   // the flight, every drawing ghosted
+      const p = S2.toss(d / 12, { from, to, n: 10, apex: 130, rot: it.rot });
+      g.save(); g.globalAlpha = 0.4; S2.stackItem(g, it.kind, p.x, p.y, 0.4, { rot: p.rot, lay: p.lay, colour: 'plum' }); g.restore();
+      txt(String(d), p.x, p.y + 22, { size: 14, colour: PAPER, align: 'center' });
+    }
+    S2.lapStack(g, base.x, base.y, 0.4, { items, n: items.length - 1, seed: 2 });
+    const pl = S2.toss(10 / 12, { from, to, n: 10, apex: 130, rot: it.rot });
+    S2.stackItem(g, it.kind, pl.x, pl.y, 0.4, { rot: pl.rot, lay: pl.lay, sx: pl.sx, sy: pl.sy, colour: 'plum' });
+    dot(from, '#D8A84E'); cap('hands', from.x, from.y + 34);
+    cap('pile (bottom up): paperwork, books, gymbag, tickets, birthday, project, paperwork; a plum gymbag tossed in', B.x + B.w / 2, B.y + B.h - 46);
+    cap('toss(t, {from, to, n: 10, apex 130, rot}): one turn on the way, lands on 10 with a squash (lay 0 -> 1)', B.x + B.w / 2, B.y + B.h - 20);
+    // play-size singles: air poses
+    const y2 = B.y + 150;
+    [['gymbag', 0, -0.3], ['tickets', 0, 0.4], ['paperwork', 0, -0.2], ['gymbag', 1, 0], ['tickets', 1, 0], ['paperwork', 1, 0]].forEach(([k, lay, r], i) => { const x = B.x + 90 + i * 130; S2.stackItem(g, k, x, y2, 0.4, { lay, rot: r }); cap(k + ' · lay ' + lay, x, y2 + 38); });
+  }
+
+  // ===================================================== C. the book
+  const Cb = { x: 990, y: 550, w: 930, h: 560 };
+  panel(Cb.x, Cb.y, Cb.w, Cb.h, 'C · book {open} on 2s · side and threeQuarter (s .6) · in a square at s .32');
+  {
+    const gy = Cb.y + 210, s = 0.6, X = [70, 210, 340, 520, 760];
+    [0, 0.25, 0.5, 0.75, 1].forEach((u, i) => { const x = Cb.x + X[i]; const r = S2.book(g, x, gy, s, { open: u }); dot(r.spine); cap('open ' + u, r.centre.x, gy + 34); });
+    const y2 = Cb.y + 440, X2 = [190, 420, 690];
+    [0, 0.5, 1].forEach((u, i) => { const x = Cb.x + X2[i]; const r = S2.book(g, x, y2, s, { open: u, view: 'threeQuarter' }); dot(r.gripL, '#D8A84E'); dot(r.gripR, '#D8A84E'); cap('threeQuarter ' + u, r.centre.x, y2 + 34); });
+    // in a calendar square (Look B: ~67 x 59 cells)
+    const cx = Cb.x + 70, cy = Cb.y + 410, cw = 67, ch = 59;
+    g.save(); g.fillStyle = T.white; g.fillRect(cx - cw / 2, cy - ch, cw, ch); g.strokeStyle = FOREST; g.lineWidth = 1.5; g.globalAlpha = 0.5; g.strokeRect(cx - cw / 2, cy - ch, cw, ch); g.restore();
+    S2.book(g, cx - 22, cy - 3, 0.32, {});
+    cap('s .32 in a 67 x 59 cell', cx, cy + 30);
+    cap('grips: ochre dots', Cb.x + 70, Cb.y + 520);
+  }
+
+  // ===================================================== D. the phone lying down
+  const D = { x: 40, y: 1130, w: 1880, h: 300 };
+  panel(D.x, D.y, D.w, D.h, 'D · phoneFlat at s 1.6 (plays at 1.2) · the call: notif.u, rings, buzz · the turn (away) · grip (ochre)');
+  {
+    const gy = D.y + 190, s = 1.6;
+    const ph = (x, o, label) => { floorLine(x - 95, x + 95, gy); const r = S2.phoneFlat(g, x, gy, s, o); dot(r.grip, '#D8A84E'); cap(label, x, gy + 62); return r; };
+    ph(D.x + 120, { face: 'up' }, 'face up, dark');
+    ph(D.x + 330, { notif: { u: 0.25 }, t: 0, buzz: false }, 'u .25: card sliding in');
+    ph(D.x + 540, { notif: { u: 0.55 }, t: 0, buzz: false }, 'u .55: lands (squash)');
+    ph(D.x + 750, { notif: { u: 1 }, t: 0 }, 'u 1: buzz drawing 0');
+    ph(D.x + 960, { notif: { u: 1 }, t: 4 / 12 }, 'buzz drawing 2, rings out');
+    ph(D.x + 1170, { notif: { u: 1 }, t: 8 / 12 }, 'still drawings (3 of 6)');
+    ph(D.x + 1380, { notif: { u: 1 }, turn: 1 / 3, t: 0 }, 'turn .33');
+    ph(D.x + 1570, { notif: { u: 1 }, turn: 0.5, t: 0 }, 'turn .5 (on its edge)');
+    ph(D.x + 1760, { face: 'down' }, 'turn 1 = face down');
+  }
+
+  // ===================================================== E. the note card
+  const E = { x: 40, y: 1450, w: 1880, h: 290 };
+  panel(E.x, E.y, E.w, E.h, 'E · noteCard (260 x 180 at s 1, Lato Black forest, 3 lines auto-fit) · noteDrop, 1.6 s on 2s');
+  {
+    const r = S2.noteCard(g, E.x + 200, E.y + 160, 1, {}); cap('s 1 · ' + r.w + ' x ' + r.h, E.x + 200, E.y + 275);
+    S2.noteCard(g, E.x + 470, E.y + 160, 0.8, {}); cap('s .8', E.x + 470, E.y + 275);
+    const from = { x: E.x + 700, y: E.y + 70 }, to = { x: E.x + 1760, y: E.y + 170 };
+    // the drop laid out sideways: x spread over time so each drawing reads; the pose is noteDrop's
+    for (let d = 0; d <= 20; d += 2) {
+      const p = S2.noteDrop(d / 12, { from: { x: 0, y: 0 }, to: { x: 0, y: 100 } }), x = lerpX(d);
+      S2.noteCard(g, x + p.x * 0.6, E.y + 100 + p.y * 0.6, 0.36, { pose: p });
+      txt(String(d), x, E.y + 272, { size: 15, colour: PAPER, align: 'center' });
+    }
+    function lerpX(d) { return from.x + (to.x - from.x) * d / 20; }
+    txt('drawings 0-20 (every other shown, sway x .6): it tips toward each turn and arrives face-on on drawing 19', from.x, E.y + 250, { size: 15, colour: PAPER });
+  }
+
+  // ===================================================== F. the 9:16 mock
+  const F = { x: 1950, y: 110, k: 0.6 }, FW = 1080 * F.k, FH = 1920 * F.k;
+  txt('F · 9:16 MOCK (Look B\'s marks, provisional)', F.x, F.y + 24, { size: 20, weight: 900, colour: FOREST, track: 2 });
+  g.save(); g.translate(F.x, F.y + 40); g.beginPath(); g.rect(0, 0, FW, FH); g.clip(); g.scale(F.k, F.k);
+  {
+    g.fillStyle = SLATE; g.fillRect(0, 0, 1080, 1920);
+    g.strokeStyle = '#F6EEDC'; g.lineWidth = 2.75; g.beginPath(); g.moveTo(0, 1480); g.lineTo(1080, 1480); g.stroke();
+    const Cl = POPW.cloud(g, 560, 660, 0.8, { t: 0 });
+    const fi = POPP.figure(g, 'futuresam', { seat: Cl.seat, scale: 0.76, facing: 1, pose: 'accept_v2', drawing: 3, follow: false });
+    const inv = g.getTransform().inverse(), P = v => { const q = Array.isArray(v) ? { x: v[0], y: v[1] } : v; const r = inv.transformPoint(new DOMPoint(q.x, q.y)); return { x: r.x, y: r.y }; };
+    const lap = { x: P(fi.hip).x + 92 * 0.76 / 0.93, y: Cl.seat.y - 26 * 0.76 / 0.93 };   // act 4's lapAt, at .76
+    const pile = S2.lapStack(g, lap.x, lap.y, 0.4, { items: ['paperwork', 'books', 'gymbag', 'tickets', 'paperwork'], seed: 2 });
+    // Present Sam, his wall calendar, the floor stack with the phone
+    BDR.calendar(g, 470, 960, 470, 410, { fill: T.white, weekdays: false, numbers: false, first: 2, days: 30, blocks: [3, 4, 5, 6, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 23, 24, 25, 26, 27].map((d, i) => ({ day: d, colour: [T.burnt, T.slate, T.terracotta][i % 3], h: 0.3 + (i * 37 % 5) / 10 })) });
+    POPP.figure(g, 'sam', { x: 330, y: 1480, scale: 0.76, facing: 1, pose: 'stand_v2', drawing: 0, shoes: 'battered', follow: false });
+    const fl = S2.lapStack(g, 560, 1480, 0.55, { items: ['books', 'paperwork'], seed: 4 });
+    S2.phoneFlat(g, fl.top.x, fl.top.y + 4, 1.2, { notif: { u: 1 }, t: 0 });
+    // the note card mid-fall
+    const p = S2.noteDrop(8 / 12, {});
+    S2.noteCard(g, p.x, p.y, 0.8, { pose: p });
+    window.INFO = { lap, pileTop: pile.top, floorStackTop: fl.top, cloud: { seat: Cl.seat, saucer: Cl.saucer } };
+  }
+  g.restore();
+  txt('cloud 560,660 s .8 · Future Sam .76 accept_v2 · lap stack s .40', F.x, F.y + 40 + FH + 30, { size: 17, colour: '#6B6470' });
+  txt('Sam x 330 .76 · floor 1480 · BDR calendar 470-940 x 960-1370', F.x, F.y + 40 + FH + 54, { size: 17, colour: '#6B6470' });
+  txt('floor stack s .55 at x 560 · phoneFlat s 1.2 on top · note card drawing 8', F.x, F.y + 40 + FH + 78, { size: 17, colour: '#6B6470' });
+  window.READY = true;
+})().catch(e => { console.error(e && e.stack || e); window.READY = true; });
+</script>
+</body>
+</html>

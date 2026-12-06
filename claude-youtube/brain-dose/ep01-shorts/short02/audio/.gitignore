@@ -1,0 +1,3 @@
+# the mix WAV is a local render (the FLAC master and stems are in git); the AAC is a temporary encode
+*_mix.wav
+*.tmp.m4a

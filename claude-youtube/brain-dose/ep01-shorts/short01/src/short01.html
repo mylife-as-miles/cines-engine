@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short 01</title>
+<!--
+  Brain Dose Ep01, companion SHORT 01: "Stop Saving the Good Stuff for Later" (9:16, 1080x1920, 24 fps, 48 s target).
+  Owner: the Short 01 director (Look). Contract: canvas #c 1080x1920; window.draw('short01', t); window.CUES; window.READY.
+  Clock: t = 0 is the first frame. Every beat is a named time from src/s01_timing.js (PROVISIONAL: the PDF's timecodes).
+  Staging: re-staged for 9:16 in World's portrait wardrobe (POPW.wardrobe({portrait: true})), never a centre crop. Text
+  only inside x 60-950, y 240-1500; nothing to read in the right rail (x > 950, y > 1000).
+  Shots: A the wardrobe (the reach, the form slammed down, filled in, the paper out through the window, the stamp; the
+         pair lifted and put back; three glass cases; they stretch into a stair) > B the specialness spiral (Sam winded on
+         a landing; THE SPECIALNESS SPIRAL) > C the guard deals three cards (1.6x) > D the wardrobe again (Tuesday
+         circled and shown; the guard unlocks and lifts the case; Sam carries the pair to the bench, sits, laces, goes)
+         > E the guard beside the crown jewels (museum, forest) > hard cut.
+  Kits (read-only): POPW + POPP (pop-test/kit), shorts_world.js / shorts_people.js (ep01-shorts/kit, when present), BDR.
+  Missing kit pieces draw as stand-ins (S01.standin) and are recorded: tools/render_short.js refuses a delivery render.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/shorts_world.js" onerror="window.NO_SHORTS_WORLD = true"></script>
+<script src="../../kit/shorts_people.js" onerror="window.NO_SHORTS_PEOPLE = true"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="s01_timing.js"></script>
+<script src="s01_common.js"></script>
+<script>
+'use strict';
+const { fl12, fl24, q12, q24, clamp, lerp, smooth, easeOut, easeIn, pt } = S01;
+POPW.setPalette('editorial');
+const BT = BDR.T, INK = BT.ink, TAU = Math.PI * 2, E = POPW.EP01, S = E.SAM_SCALE, FPS = 24;
+const TM = window.S01_TIMING, N = TM.frames, B = {};
+for (const k in TM.beats) B[k] = q12(TM.beats[k][0]);
+const dr = (t, t0) => Math.floor((t - t0) * 12 + 1e-6);   // drawings (on 2s) since t0
+const P = v => !v ? null : Array.isArray(v) ? { x: v[0], y: v[1] } : v;
+const fill = (g, c) => { g.fillStyle = c; g.fillRect(0, 0, 1080, 1920); };
+function withCam(g, cam, fn) { g.save(); g.translate(cam.x, cam.y); g.scale(cam.scale, cam.scale); const r = fn(); g.restore(); return r; }
+const has = p => POPP.poses.includes(p);
+const kit = n => typeof POPW[n] === 'function';
+const expo = S01.expo, fod = S01.frameOfDrawing, plen = S01.poseLen;
+// a pose that is not delivered yet: the nearest existing pose, recorded as a stand-in (never in a delivery render)
+const STAND_POSE = new Set();
+function poseOr(want, fallback) { if (has(want)) return want; STAND_POSE.add(want); return fallback; }
+function tagStandin(g, name, x, y) { S01.standin(g, name, x - 18, y - 18, 36, 36); }
+
+// ------------------------------------------------------------------ the set (World's portrait wardrobe, 1080x1920)
+const WP = POPW.wardrobe(S01.ctx4(), { portrait: true }).anchors;
+const FLOOR = 1480, DTOP = 1190, BOX = { x: WP.box.x, y: DTOP };      // (244.4, 1190)
+const GUARD = { x: 300, y: 1490 };                                  // his post: on the floor in front of the dresser, facing Sam
+const MARK = { x: WP.mark.x, y: FLOOR };                            // Sam's 00:18 reach mark (812)
+const WRITE_X = 470, LIFT_X = 460, BACK_X = 640, SHOW_X = 540;      // Sam's marks: at the form, the box, stepped back, showing
+const SEAT = { x: WP.seat.x - 120, y: WP.seat.y, floor: FLOOR };   // (700, 1330): Look B's G1 seat, portrait
+const FLOOR_PAIR = { x: SEAT.x + 96, y: FLOOR };
+const STRIDE = POPP.stride('sam', 'walk', S), STROLL = POPP.stride('sam', 'stroll_v2', S);
+const FORM = { x: 250, y: DTOP, w: 150 * S, h: 200 * S, lean: 6 };  // standing on the dresser top, leaning on the box front
+const CLIP = { x: FORM.x, y: DTOP - FORM.h - 4 };
+const WIN = { x0: 110, x1: 430, y0: 420, y1: 770 };
+const CASES = [{ w: 230, h: 220, lock: true }, { w: 255, h: 275 }, { w: 280, h: 330 }];
+const LOCK = { x: BOX.x + 230 / 2 - 30, y: DTOP - 12 };
+// the cases land at B.case1..3 (the clink); each drops in over 5 drawings from above the frame
+const CASE_T = [B.case1, B.case2, B.case3], DROP = 5;
+
+// ------------------------------------------------------------------ shots
+const SHOTS = [
+  { id: 'A', t0: 0, what: 'the wardrobe: the reach, the form, the paper out of the window, the cases' },
+  { id: 'B', t0: B.spiral, what: 'the specialness spiral: Sam winded on a landing' },
+  { id: 'C', t0: B.deal, what: 'the guard deals three cards (1.6x)' },
+  { id: 'D', t0: B.wide, what: 'the wardrobe: Tuesday circled, the case unlocked, the pair to the bench, laced, gone' },
+  { id: 'E', t0: B.jewels, what: 'the guard beside the crown jewels' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ Sam (shot A)
+const REACH_FIT = { 3: .62, 4: .565, 5: .66, 6: .685 };   // act 1's stop-short fit (the same geometry: mark 568 px right of the box)
+const REACH_BASE = { 3: [.90, .20, .55, .14], 4: [1.0, .14, .7, .22], 5: [.97, .16, .62, .18], 6: [.96, .17, .6, .17] };
+const reachMod = (d, k) => { const f = REACH_FIT[d]; if (!f) return undefined; const ff = f * (k || 1); const [hx, hy, ld, st] = REACH_BASE[d]; return { aF: { h: [hx * ff, hy + (1 - ff) * .3], lead: ld * ff, st: st * ff } }; };
+const RETREAT_MOD = { 0: { smear: [{ limb: 'aF', from: [.97 * .66, .16 + .34 * .3], via: [.62, .62], type: 'multi', n: 2 }] } };
+const REACH_LEN = plen('reach_v2'), RETREAT_LEN = plen('retreat_v2'), LIFT_LEN = plen('lift_v2');
+B.recoil = q12(B.slam + 1 / 12);
+B.walkEnd = B.walkIn + Math.round((MARK.x - WRITE_X) / STRIDE) / 12;
+B.liftPair = B.lift + fod('lift_v2', 4) / 24;                  // the pair comes up out of the box
+B.cradle = B.lift + fod('lift_v2', 7) / 24;
+B.backStep = q12(B.putBack + 1.0);                             // after the put-back: two steps back
+B.reach2Stop = B.reach2 + fod('reach_v2', 5) / 24, B.retreat2 = q12(B.reach2Stop + 0.42);
+B.retreat3 = q12(B.reach3 + fod('reach_v2', 3) / 24 + 0.17);
+function samA(t) {
+  const base = { y: FLOOR, scale: S, facing: -1, shoes: 'socks' };
+  if (t < B.reach) return Object.assign(base, { x: MARK.x, pose: 'stand_v2', t, expr: 'longing' });
+  if (t < B.recoil) {
+    const tl = t - B.reach, d = POPP.drawingAt('reach_v2', tl).drawing;
+    if (tl < REACH_LEN / 24) return Object.assign(base, { x: MARK.x, pose: 'reach_v2', drawing: d, mod: reachMod(d), t });
+    const n = Math.floor((tl - REACH_LEN / 24) * 2 + 1e-6), dd = n % 2 ? 5 : 6;
+    return Object.assign(base, { x: MARK.x, pose: 'reach_v2', drawing: dd, mod: reachMod(dd), t });
+  }
+  if (t < B.walkIn) {
+    const tl = t - B.recoil;
+    if (tl < RETREAT_LEN / 24) { const d = POPP.drawingAt('retreat_v2', tl).drawing; return Object.assign(base, { x: MARK.x, pose: 'retreat_v2', drawing: d, mod: RETREAT_MOD[d], t }); }
+    return Object.assign(base, { x: MARK.x, pose: 'stand_v2', t: t - B.recoil, expr: 'guilty' });
+  }
+  if (t < B.walkEnd) { const d = dr(t, B.walkIn); return Object.assign(base, { x: MARK.x - d * STRIDE, pose: 'walk', drawing: d % 8 }); }
+  if (t < B.lift) {
+    const p = poseOr('write_v2', 'stand_v2');
+    return Object.assign(base, { x: WRITE_X, pose: p, t: t - B.write, holdF: 'pen', standin: p !== 'write_v2' ? 'write_v2' : null });
+  }
+  if (t < B.putBack) return Object.assign(base, { x: LIFT_X, pose: 'lift_v2', t: t - B.lift, inBox: t >= B.lift + fod('lift_v2', 1) / 24 && t < B.liftPair + 8 / 24, pair: t >= B.liftPair });
+  if (t < B.backStep) {   // put_back_v2; until it lands: lift_v2 backwards from the cradle to the contact and out (a stand-in)
+    if (has('put_back_v2')) { const tl = t - B.putBack, d = POPP.drawingAt('put_back_v2', tl).drawing; return Object.assign(base, { x: LIFT_X, pose: 'put_back_v2', t: tl, inBox: d >= 1 && d <= 3, pair: d < 2 }); }
+    const seq = [7, 6, 5, 4, 3, 3, 2, 1, 0, 0, 0, 0], d = seq[Math.min(seq.length - 1, dr(t, B.putBack))];
+    return Object.assign(base, { x: LIFT_X, pose: 'lift_v2', drawing: d, inBox: d >= 1 && d <= 5, pair: d >= 4, standin: 'put_back_v2', expr: 'guilty' });
+  }
+  const nBack = Math.round((BACK_X - LIFT_X) / STRIDE);
+  if (t < B.backStep + nBack / 12) { const d = dr(t, B.backStep); return Object.assign(base, { x: LIFT_X + d * STRIDE, pose: 'walk', drawing: (8 - d % 8) % 8, expr: 'guilty' }); }   // two small steps back, still facing the box
+  if (t < B.reach2) return Object.assign(base, { x: BACK_X, pose: 'stand_v2', t: t - B.backStep, expr: 'longing' });
+  if (t < B.retreat2) {
+    const tl = t - B.reach2, d = Math.min(5, POPP.drawingAt('reach_v2', tl).drawing);
+    return Object.assign(base, { x: BACK_X, pose: 'reach_v2', drawing: d, mod: reachMod(d, 0.62), t });
+  }
+  if (t < B.reach3) { const tl = t - B.retreat2; if (tl < RETREAT_LEN / 24) return Object.assign(base, { x: BACK_X, pose: 'retreat_v2', drawing: POPP.drawingAt('retreat_v2', tl).drawing, t }); return Object.assign(base, { x: BACK_X, pose: 'stand_v2', t: tl, expr: 'guilty' }); }
+  if (t < B.retreat3) { const tl = t - B.reach3, d = Math.min(3, POPP.drawingAt('reach_v2', tl).drawing); return Object.assign(base, { x: BACK_X, pose: 'reach_v2', drawing: d, mod: reachMod(d, 0.5), t }); }
+  return Object.assign(base, { x: BACK_X, pose: 'stand_v2', t: t - B.retreat3, expr: 'wistful' });
+}
+
+// ------------------------------------------------------------------ the guard (shot A)
+const SLAM_POSE = 'form_slam_v2', STAMP_POSE = 'stamp_high_v2';
+const SLAM_AT = has(SLAM_POSE) ? (POPP._POSES[SLAM_POSE].slam != null ? POPP._POSES[SLAM_POSE].slam : 3) : 3;
+B.slam0 = q12(B.slam - (has(SLAM_POSE) ? fod(SLAM_POSE, SLAM_AT) : fod('stamp_v2', 3)) / 24);   // the pose starts so its SLAM lands on B.slam
+B.stamp0 = B.stamp, B.stampHit = B.stamp + (has(STAMP_POSE) ? fod(STAMP_POSE, 3) : fod('stamp_v2', 3)) / 24;
+function guardA(t) {
+  const base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1 };
+  if (t >= B.slam0 && t < B.slam0 + 2.2) { const p = poseOr(SLAM_POSE, 'stamp_v2'); return Object.assign(base, { pose: p, t: t - B.slam0, facing: -1, aimF: [FORM.x, FORM.y - 60], standin: p !== SLAM_POSE ? SLAM_POSE : null }); }
+  if (t >= B.stamp0 && t < B.stamp0 + 2.0) { const p = poseOr(STAMP_POSE, 'stamp_v2'); return Object.assign(base, { pose: p, t: t - B.stamp0, facing: -1, holdF: 'stamp', standin: p !== STAMP_POSE ? STAMP_POSE : null }); }
+  return Object.assign(base, { pose: 'guard_stand', t, expr: t < B.slam0 ? 'proud' : 'deadpan' });
+}
+
+// ------------------------------------------------------------------ props (World's when delivered, else stand-ins)
+function drawForm(g, t, k) {
+  // the form: held by the guard before the slam (stand-in: at his hands), standing on the dresser from the slam
+  if (t < B.slam || t >= B.lift) return;
+  const zipU = t < B.zip ? 0 : clamp(dr(t, B.zip) / 3, 0, 1);
+  const feed = t < B.feed ? 0 : (dr(t, B.feed) * 14);           // px of paper out of the clip, on 2s
+  if (kit('form')) {
+    POPW.form(g, FORM.x, FORM.y, S, { pose: 'standing', lean: FORM.lean, feed, ribbon: [[CLIP.x, CLIP.y], [CLIP.x, WIN.y1], [CLIP.x, WIN.y0 - 40]], zip: zipU, stamped: t >= B.stampHit, t: fl12(t), lw: 2.75 });
+    return;
+  }
+  S01.standin(g, 'form', FORM.x - FORM.w / 2, FORM.y - FORM.h, FORM.w, FORM.h);
+  if (feed > 0 && zipU < 1) { const top = Math.max(WIN.y0 - 40, CLIP.y - feed); S01.standin(g, 'form ribbon', CLIP.x - FORM.w * 0.45, top, FORM.w * 0.9, CLIP.y - top); }
+  if (t >= B.stampHit) stampMark(g, FORM.x - 4, FORM.y - FORM.h * 0.38, t - B.stampHit);
+}
+function stampMark(g, x, y, tt) {   // a wordless stamp mark (terracotta double rule, seeded wear), slams 135/92/100 on 1s
+  const d = Math.floor(tt * 24 + 1e-6), sc = d < 1 ? 1.35 : d < 2 ? 0.92 : 1;
+  g.save(); g.translate(x, y); g.rotate(-0.12); g.scale(sc, sc);
+  g.strokeStyle = BT.terracotta || '#C4553D'; g.globalAlpha = 0.9; g.lineWidth = 4; g.strokeRect(-46, -22, 92, 44); g.lineWidth = 2; g.strokeRect(-38, -15, 76, 30);
+  g.restore();
+}
+function windowOpen(g, t, layer) {
+  const u = t < B.feed - 0.5 || t >= B.lift ? 0 : clamp(dr(t, B.feed - 0.5) / 4, 0, 1);
+  if (u <= 0) return;
+  if (kit('wardrobeWindow')) { POPW.wardrobeWindow(g, { portrait: true, open: u, layer, lw: 2.75 }); return; }
+  if (layer === 'front') S01.standin(g, 'open window', WIN.x0 + 16, (WIN.y0 + WIN.y1) / 2 + 20, WIN.x1 - WIN.x0 - 32, 8);
+}
+function caseY(k, t) {   // the base y of case k (1190 when landed); before it drops: null
+  const t1 = CASE_T[k]; if (t1 == null) return null;
+  const t0 = t1 - DROP / 12; if (t < t0) return null;
+  if (t >= t1) return DTOP;
+  const u = (dr(t, t0) + 1) / DROP, top = -CASES[k].h - 40;     // eased in: it falls
+  return lerp(top + CASES[k].h, DTOP, u * u);
+}
+function drawCase(g, k, base, t, o) {
+  o = o || {}; const c = CASES[k], land = CASE_T[k], impact = t >= land && t < land + 2 / 12;
+  if (kit('glassHood')) { POPW.glassHood(g, BOX.x, base, 1, { w: c.w, h: c.h, glass: 1, lock: !!c.lock, key: o.key || 0, impact, t: fl12(t), lw: 2.75 }); return; }
+  g.save(); g.globalAlpha = 0.55; S01.standin(g, 'glass case', BOX.x - c.w / 2, base - c.h, c.w, c.h); g.restore();
+}
+function sourceCard(g, t) {
+  if (t < B.source || t >= B.sourceOut) return;
+  BDR.sourceCard(g, 72, 268, { authors: 'Rifkin & Berger', year: 2021, journal: 'Journal of the Association for Consumer Research', t: t - B.source });
+}
+
+// ------------------------------------------------------------------ shot A: the wardrobe
+function wardrobeSet(g, t, cam, o) {
+  const k = cam.scale;
+  return POPW.wardrobe(g, Object.assign({ portrait: true, x: cam.x, y: cam.y, scale: k, lw: 2.75 * k, box: 'open', contents: 'shoes', battered: false, rope: false, t: fl12(t) }, o || {}));
+}
+function figure(g, who, o, cam) {
+  const k = cam.scale, fo = Object.assign({}, o, { x: cam.x + o.x * k, y: cam.y + o.y * k, scale: o.scale * k });
+  for (const n of ['standin', 'inBox', 'pair', 'carry', 'floorPair', 'laces']) delete fo[n];
+  if (o.seat) { fo.seat = { x: cam.x + o.seat.x * k, y: cam.y + o.seat.y * k, floor: cam.y + o.seat.floor * k }; fo.y = fo.seat.floor; delete fo.x; }
+  if (o.aimF) fo.aimF = [cam.x + o.aimF[0] * k, cam.y + o.aimF[1] * k];
+  if (o.pair) fo.holdF = (gg, a) => { if (a.pair) POPW.shoes(gg, a.pair[0], a.pair[1], k, { pose: 'display', lw: 2.75 * k }); return a.pair; };
+  const info = POPP.figure(g, who, fo);
+  if (o.standin) tagStandin(g, o.standin, P(info.head).x, P(info.head).y - 30);
+  return info;
+}
+function shotA(t, g) {
+  const cam = { x: 0, y: 0, scale: 1 };
+  const lifted = t >= B.liftPair && t < B.putBack + fod('lift_v2', 4) / 24;
+  const W = wardrobeSet(g, t, cam, { contents: lifted ? 'empty' : 'shoes' });
+  windowOpen(g, t, 'back');
+  drawForm(g, t, 1);
+  windowOpen(g, t, 'front');
+  const sam = samA(t), gd = guardA(t);
+  if (W.front && !sam.inBox) W.front();
+  figure(g, 'sam', sam, cam);
+  if (W.front && sam.inBox) W.front();
+  // the cases: over the box and the hands (glass in front of the box); the morph takes them up into the stair
+  if (t < B.morph) for (let i = 0; i < 3; i++) { const y = caseY(i, t); if (y != null) drawCase(g, i, y, t); }
+  else morph(g, t);
+  figure(g, 'guard', gd, cam);
+  sourceCard(g, t);
+}
+// the cases stretch up into a spiral stair over 8 drawings (custom drawings, on 2s), then the cut to B
+function morph(g, t) {
+  const d = Math.min(7, dr(t, B.morph)), u = (d + 1) / 8;
+  const top = lerp(DTOP - 330, -40, easeIn(Math.min(1, u * 1.6)));
+  g.save(); g.strokeStyle = BT.white; g.lineWidth = 3; g.lineJoin = 'round';
+  for (let i = 0; i < 3; i++) {   // the three cases, taller and pinched at the top, turning
+    const c = CASES[i], w0 = c.w, h = (DTOP - top) * (0.7 + 0.15 * i), w1 = w0 * lerp(1, 0.35, u), tw = Math.sin(u * Math.PI * (1 + i * 0.5)) * 40 * u;
+    g.globalAlpha = 1 - u * 0.6;
+    g.beginPath(); g.moveTo(BOX.x - w0 / 2, DTOP); g.lineTo(BOX.x - w1 / 2 + tw, DTOP - h); g.lineTo(BOX.x + w1 / 2 + tw, DTOP - h); g.lineTo(BOX.x + w0 / 2, DTOP); g.stroke();
+  }
+  g.globalAlpha = 1;
+  if (d >= 3) spiralSteps(g, BOX.x, DTOP - 20, 150, 26, top, (d - 2) / 5, BT.white, null);
+  g.restore();
+}
+
+// ------------------------------------------------------------------ the spiral stair (9:16; after BDR.loop's design)
+function spiralSteps(g, cx, baseY, R, r, topY, grow, ink, fillC, o) {
+  o = o || {}; const per = 16, rise = o.rise || 26, ry = o.ry || 0.3, th = o.th || 18;
+  const total = Math.ceil((baseY - topY) / rise) + 2, shown = Math.max(1, Math.round(total * clamp(grow, 0, 1)));
+  const Pp = (a, rad) => [cx + Math.cos(a) * rad, baseY - (a + Math.PI / 2) / (TAU / per) * rise + Math.sin(a) * rad * ry];
+  const items = []; for (let k = 0; k < shown; k++) { const a0 = k * TAU / per - Math.PI / 2, a1 = a0 + TAU / per, land = o.landEvery && k % o.landEvery === (o.landAt != null ? o.landAt : o.landEvery - 1); items.push({ k, a0, a1: land ? a0 + TAU / per * 1.8 : a1, land, depth: Math.sin(a0 + TAU / per / 2) }); }
+  const step = it => {
+    const p1 = Pp(it.a0, r), p2 = Pp(it.a0, R), p3 = Pp(it.a1, R), p4 = Pp(it.a1, r);
+    g.lineWidth = o.lw || 3; g.strokeStyle = ink; g.lineJoin = 'round';
+    if (it.depth > -0.2) { g.beginPath(); g.moveTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]); g.lineTo(p3[0], p3[1] + th); g.lineTo(p2[0], p2[1] + th); g.closePath(); if (fillC) { g.fillStyle = o.riser || fillC; g.fill(); } g.stroke(); }
+    g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); for (let s = 1; s <= 6; s++) { const q = Pp(it.a0 + (it.a1 - it.a0) * s / 6, R); g.lineTo(q[0], q[1]); } g.lineTo(p4[0], p4[1]); g.closePath();
+    if (fillC) { g.fillStyle = it.land ? (o.landFill || fillC) : fillC; g.fill(); } g.stroke();
+  };
+  items.filter(i => i.depth < 0).forEach(step);
+  const colTop = Pp(-Math.PI / 2 + shown * TAU / per, 0)[1] - 30;
+  g.lineWidth = o.lw || 3; g.strokeStyle = ink; if (fillC) { g.fillStyle = o.col || fillC; g.fillRect(cx - r * 0.7, colTop, r * 1.4, baseY - colTop + 10); } g.strokeRect(cx - r * 0.7, colTop, r * 1.4, baseY - colTop + 10);
+  items.filter(i => i.depth >= 0).forEach(step);
+  return { at: (k, rad) => { const it = items[k]; if (!it) return null; const p = Pp((it.a0 + it.a1) / 2, rad == null ? (R + r) / 2 : rad); return { x: p[0], y: p[1] }; }, items };
+}
+// B: the stair fills the frame on cream (the evidence register), turning slowly upward; Sam winded on a front landing
+const SP = { cx: 540, R: 400, r: 60, rise: 34, ry: 0.32, land: 1300, standY: 1000 };
+function spiralLanding(st, drift) {   // the front landing nearest SP.standY, right of the column: Sam's feet on its tread
+  let best = null;
+  for (const it of st.items) { if (!it.land || it.depth < 0) continue; const a = st.at(it.k, SP.R * 0.6); if (!a || a.x < SP.cx + SP.r) continue;
+    const y = a.y + drift; if (!best || Math.abs(y - SP.standY) < Math.abs(best.y - SP.standY)) best = { x: a.x, y }; }
+  return best || { x: SP.cx + 200, y: SP.land + drift };
+}
+function shotB(t, g) {
+  fill(g, BT.cream);
+  const drift = dr(t, B.spiral) * 1.5;                         // the stair keeps going: it sinks 1.5 px a drawing (slow, on 2s)
+  g.save(); g.translate(0, drift);
+  const base = SP.land + 6 * SP.rise + 40;                      // so the landing at step 8*... sits at SP.land
+  const st = spiralSteps(g, SP.cx, base + 600, SP.R, SP.r, -200 - drift, 1, BT.forest, BT.white, { rise: SP.rise, ry: SP.ry, landEvery: 16, landAt: 5, landFill: BT.white, riser: BT.grid || '#E4DCC8', col: BT.white });
+  g.restore();
+  // the stair climbs on up into haze behind the term (the label reads on clean cream; the stair never ends)
+  { const hz = g.createLinearGradient(0, 180, 0, 620); hz.addColorStop(0, BT.cream); hz.addColorStop(0.55, BT.cream + 'E0'); hz.addColorStop(1, BT.cream + '00');
+    g.fillStyle = hz; g.fillRect(0, 0, 1080, 620); g.fillStyle = BT.cream; g.fillRect(0, 0, 1080, 180); }
+  const L = spiralLanding(st, drift);
+  const p = poseOr('exhausted_v2', 'stand_v2'), tl = t - B.spiral;
+  const o = { x: L.x, y: L.y, scale: S * 0.9, facing: -1, pose: p, t: tl, shoes: 'socks', expr: t >= B.lookUp ? 'wistful' : 'strain',
+    mod: p === 'stand_v2' ? { lean: 14, head: { tilt: t >= B.lookUp ? -12 : 18 } } : undefined, standin: p !== 'exhausted_v2' ? 'exhausted_v2' : null };
+  figure(g, 'sam', o, { x: 0, y: 0, scale: 1 });
+  if (t >= B.term - 2 / 12) BDR.label(g, 'THE', 90, 330, { role: 'kicker', colour: BT.plum });
+  if (t >= B.term) BDR.label(g, 'SPECIALNESS SPIRAL', 90, 396, { role: 'label', colour: BT.forest, size: 56 });
+  void st;
+}
+
+// ------------------------------------------------------------------ C: the guard deals three cards (the wardrobe at 1.6x)
+const CAM_C = (() => { const z = 1.6, cx = 470, cy = 1180; return { x: 540 - cx * z, y: 960 - cy * z, scale: z }; })();
+const CARDS = [
+  { kind: 'royal', text: 'ROYAL WEDDING', at: { x: 600, y: 420 }, rot: -0.05, t: B.deal1 },
+  { kind: 'inauguration', text: 'INAUGURATION', at: { x: 620, y: 660 }, rot: 0.035, t: B.deal2 },
+  { kind: 'planets', text: 'PLANETARY ALIGNMENT', at: { x: 600, y: 900 }, rot: -0.02, t: B.deal3 },
+];
+const CARD = { w: 600, h: 300, s: 0.82, fly: 6 };
+const DEAL_POSE = 'deal_v2', DEAL_REL = 3;                    // the release drawing of each deal (Characters: info.propF)
+function guardC(t) {
+  const p = poseOr(DEAL_POSE, 'guard_stand'), base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1, pose: p, expr: 'proud', standin: p !== DEAL_POSE ? DEAL_POSE : null };
+  return Object.assign(base, { t: t - B.deal });
+}
+function cardAt(c, t, from) {   // flies from the guard's hand to its spot over CARD.fly drawings, flipping face-up halfway
+  const d = dr(t, c.t); if (d < 0) return null;
+  const u = Math.min(1, (d + 1) / CARD.fly), e = easeOut(u), x = lerp(from.x, c.at.x, e), y = lerp(from.y, c.at.y, e) - Math.sin(u * Math.PI) * 120;
+  const sx = u < 1 ? Math.abs(Math.cos(u * Math.PI)) : 1, face = u >= 0.5;
+  return { x, y, rot: lerp(-0.6, c.rot, e), sx: Math.max(0.08, sx), s: lerp(0.3, CARD.s, e), face, landed: u >= 1 };
+}
+function drawCard(g, c, st) {
+  g.save(); g.translate(st.x, st.y); g.rotate(st.rot); g.scale(st.sx * st.s, st.s);
+  if (st.face && kit('inviteCard') && (POPW.inviteKinds ? POPW.inviteKinds.includes(c.kind) : false)) POPW.inviteCard(g, 0, 0, 1, { kind: c.kind, lw: 2.6 });
+  else if (!st.face && POPW.inviteKinds && POPW.inviteKinds.includes('back')) POPW.inviteCard(g, 0, 0, 1, { kind: 'back', lw: 2.6 });
+  else {   // stand-in card: cream, a border, the caption (the script's own words) in Lato Black 44 px, an empty pictogram box
+    S01.standin(g, 'card ' + c.kind, -CARD.w / 2, -CARD.h / 2, CARD.w, CARD.h * 0.55);
+    if (st.face) { g.fillStyle = BT.cream; g.fillRect(-CARD.w / 2, CARD.h * 0.05, CARD.w, CARD.h * 0.45); g.strokeStyle = INK; g.lineWidth = 2.6; g.strokeRect(-CARD.w / 2, -CARD.h / 2, CARD.w, CARD.h);
+      g.fillStyle = BT.forest; g.font = '900 44px Lato'; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '2px'; g.fillText(c.text, 0, CARD.h * 0.27); }
+  }
+  g.restore();
+}
+function shotC(t, g) {
+  const cam = CAM_C;
+  const W = wardrobeSet(g, t, cam, {});
+  if (W.front) W.front();
+  withCam(g, cam, () => drawCase(g, 0, DTOP, t, {}));
+  const gd = guardC(t);
+  const info = figure(g, 'guard', gd, cam);
+  const hand = P(info.propF) || P(info.handF);
+  for (const c of CARDS) { const st = cardAt(c, t, hand); if (st) drawCard(g, c, st); }
+}
+
+// ------------------------------------------------------------------ D: the wardrobe again: Tuesday, the key, the pair to the bench
+B.circleEnd = q12(B.circle + 8 / 12);
+B.handsIn = q12(B.samLift + 8 / 24), B.touch = q12(B.samLift + 16 / 24), B.pairUp = q12(B.samLift + fod('lift_v2', 4) / 24);
+B.carryN = Math.max(1, Math.round((SEAT.x - 10 - LIFT_X) / STRIDE));
+B.carryEnd = B.carry + B.carryN / 12;
+B.laceEnd = q12(B.lace + plen('lace_v2') / 24);
+B.glance = q12(B.stand + 6 / 12);
+B.exitN = Math.ceil((1180 - (SEAT.x + 20)) / STROLL);
+function samD(t) {
+  const base = { y: FLOOR, scale: S, shoes: 'socks' };
+  if (t < B.samLift) {   // the TUESDAY slip: circled, shown down to the guard
+    const p = poseOr('circle_tuesday_v2', 'stand_v2');
+    return Object.assign(base, { x: SHOW_X, facing: -1, pose: p, t: t - B.wide, expr: 'calm', slip: true, standin: p !== 'circle_tuesday_v2' ? 'circle_tuesday_v2' : null });
+  }
+  if (t < B.carry) {
+    const tl = t - B.samLift;
+    return Object.assign(base, { x: LIFT_X, facing: -1, pose: 'lift_v2', t: tl, inBox: t >= B.handsIn && t < B.pairUp + 8 / 24, pair: t >= B.pairUp });
+  }
+  if (t < B.carryEnd) { const d = dr(t, B.carry), u = clamp(d / B.carryN, 0, 1);
+    return Object.assign(base, { x: lerp(LIFT_X, SEAT.x - 10, u), facing: 1, pose: 'walk', drawing: d % 8, carry: true, mod: { aF: { h: [0.42, 0.3], s: 'grip' }, aB: { h: [0.34, 0.36], s: 'grip' } } }); }
+  if (t < B.sit) { const p = poseOr('set_down_v2', 'stand_v2'); return Object.assign(base, { x: SEAT.x - 10, facing: 1, pose: p, t: t - B.carryEnd, floorPair: true, standin: p !== 'set_down_v2' ? 'set_down_v2' : null }); }
+  if (t < B.stand) {
+    if (t >= B.lace) return Object.assign(base, { seat: SEAT, facing: 1, pose: 'lace_v2', t: fl12(t) - B.lace, shoes: 'yellow', laces: true });
+    const on = t >= B.shoesOn;
+    return Object.assign(base, { seat: SEAT, facing: 1, pose: 'sit_lace', t: fl12(t) - B.sit, shoes: on ? 'yellow' : 'socks', floorPair: !on, shoeLaces: on ? 'loose' : undefined });
+  }
+  if (t < B.exit) return Object.assign(base, { x: SEAT.x + 20, facing: 1, pose: 'stand_v2', t: fl12(t) - B.stand, shoes: 'yellow', shoeLaces: 'tied', mod: t >= B.glance ? { head: { tilt: 24 }, expr: 'calm' } : { expr: 'calm' } });
+  const d = dr(t, B.exit);
+  return Object.assign(base, { x: SEAT.x + 20 + d * STROLL, facing: 1, pose: 'stroll_v2', drawing: d % 12, shoes: 'yellow', shoeLaces: 'tied', expr: 'calm' });
+}
+function guardD(t) {
+  const base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1 };
+  if (t >= B.show + 4 / 12 && t < B.unlock) { const p = poseOr('read_slip_v2', 'guard_stand'); return Object.assign(base, { pose: p, t: t - (B.show + 4 / 12), expr: 'deadpan', standin: p !== 'read_slip_v2' ? 'read_slip_v2' : null }); }
+  if (t >= B.unlock && t < B.glassLift) { const p = poseOr('unlock_v2', 'place_v2'); return Object.assign(base, { pose: p, t: t - B.unlock, facing: -1, standin: p !== 'unlock_v2' ? 'unlock_v2' : null }); }
+  if (t >= B.glassLift && t < B.glassDown + 0.75) {
+    if (has('lift_glass_v2')) return Object.assign(base, { pose: 'lift_glass_v2', t: t - B.glassLift, facing: -1 });
+    return Object.assign(base, { pose: 'place_v2', drawing: t < B.glassDown ? 4 + (dr(t, B.glassLift) % 2) : 9, facing: -1, follow: false, standin: 'lift_glass_v2' });
+  }
+  return Object.assign(base, { pose: 'guard_stand', t, expr: 'deadpan' });
+}
+function hoodLiftY(t) {   // the case's base while the guard lifts it (stand-in: from the clock; then from his hands)
+  if (t < B.glassLift || t >= B.glassDown + 4 / 12) return DTOP;
+  if (t < B.glassDown) return DTOP - 110 * easeOut(Math.min(1, (dr(t, B.glassLift) + 1) / 3));
+  return DTOP - 110 * (1 - Math.min(1, (dr(t, B.glassDown) + 1) / 4));
+}
+function shotD(t, g) {
+  const cam = { x: 0, y: 0, scale: 1 }, sam = samD(t), gd = guardD(t);
+  const lifted = t >= B.pairUp;
+  const W = wardrobeSet(g, t, cam, { contents: lifted ? 'empty' : 'shoes' });
+  if (sam.floorPair) POPW.shoes(g, FLOOR_PAIR.x, FLOOR_PAIR.y, S * E.SAM_SHOE, { pose: 'display', lw: 2.75 });
+  if (W.front && !sam.inBox) W.front();
+  const si = figure(g, 'sam', sam, cam);
+  if (sam.laces) heldLaces(g, si, fl12(t) - B.lace, 1);
+  if (sam.carry) { const hF = P(si.handF), hB = P(si.handB); POPW.shoes(g, (hF.x + hB.x) / 2, Math.max(hF.y, hB.y) + 24, 1, { pose: 'display', lw: 2.75 }); }
+  if (W.front && sam.inBox) W.front();
+  if (sam.slip) drawSlip(g, t, si);
+  drawCase(g, 0, hoodLiftY(t), t, { key: t >= B.unlock + 1.0 ? 1 : 0 });
+  figure(g, 'guard', gd, cam);
+}
+function drawSlip(g, t, info) {   // the TUESDAY slip in his far hand (World's inviteCard 'tuesday', with its word); the pen ring
+  const at = P(info.propB) || { x: P(info.handB).x, y: P(info.handB).y - 40 };
+  const s = 0.55, ring = clamp((dr(t, B.circle) + 1) / 4, 0, 1) * (t >= B.circle ? 1 : 0);
+  POPW.inviteCard(g, at.x, at.y, s, { kind: 'tuesday', lw: 2.6 });
+  if (ring > 0) { g.save(); g.strokeStyle = BT.terracotta || '#C4553D'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.ellipse(at.x, at.y - 270 * s * 0.18, 240 * s * 0.42, 270 * s * 0.13, -0.08, -1.2, -1.2 + TAU * 1.08 * ring); g.stroke(); g.restore(); }
+}
+const LACE_V2 = POPP._POSES.lace_v2, LACE_LW = 2.75;
+function heldLaces(g, info, tt, k) {   // Look B's: the two ends from the shoe's knot to each palm, in ink; a sag while pinched
+  const d = POPP.drawingAt('lace_v2', tt).drawing, key = LACE_V2.keys[d], taut = LACE_V2.taut.includes(d);
+  if (!key || !key.laces) return;
+  g.save(); g.strokeStyle = INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = LACE_LW * k;
+  for (const ft of ['B', 'F']) {
+    if (key.laces[ft] !== 'held') continue;
+    const sh = info['shoe' + ft], kn = sh && P(sh.knot); if (!kn) continue;
+    for (const hk of ['handF', 'handB']) { const h = P(info[hk]); if (!h) continue;
+      const len = Math.hypot(h.x - kn.x, h.y - kn.y), my = (kn.y + h.y) / 2 + (taut ? 0 : 0.25 * len);
+      g.beginPath(); g.moveTo(kn.x, kn.y); g.quadraticCurveTo((kn.x + h.x) / 2, my, h.x, h.y); g.stroke(); }
+  }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ E: the guard beside the crown jewels (the museum, forest)
+function shotE(t, g) {
+  const jewels = kit('crownJewels');
+  const M = POPW.museum(g, { portrait: true, x: 0, y: 0, scale: 1, lw: 2.75, shoes: false, shoeGlass: 1, plaques: false, lights: true, t: fl12(t),
+    contents: jewels ? { shoes: (gg, lw) => POPW.crownJewels(gg, 0, 0, 1, { lw }) } : undefined });
+  const A = M.anchors, v = A.vitrines.find(x => x.item === 'shoes') || A.vitrines[0];
+  if (!jewels) S01.standin(g, 'crown jewels', v.x - 120, v.y - 150, 240, 150);
+  const hat = t >= B.hat;
+  figure(g, 'guard', { x: v.x + 250, y: A.guard.y, scale: S * 1.32, facing: -1, pose: hat ? 'hat_fix_v2' : 'guard_stand', t: hat ? t - B.hat : t, expr: 'proud' }, { x: 0, y: 0, scale: 1 });
+  if (M.front) M.front();
+}
+
+// ------------------------------------------------------------------ cues (design/cues.json: Sound's sync points)
+function cues() {
+  const C = S01.cueSheet({ frames: N, timing: { provisional: TM.provisional, source: TM.source, beats: TM.beats } });
+  SHOTS.forEach(s => C.cut(s.id, s.t0, s.what));
+  C.cue('sam.reach', B.reach, 'sync', 'Sam reaches for the yellow pair; his hand stops short');
+  C.cue('form.slam', B.slam, 'foley', 'the guard slams the form down on the dresser: a flat paper slap, hard (the stamp family; no words)');
+  C.onesOf('retreat_v2', B.recoil, 'retreat'); C.cue('sam.recoil', B.recoil, 'foley', 'Sam snaps his hand back (a small cloth whip)');
+  C.cue('paper.unroll', B.feed, 'foley', 'the form starts to unroll up out of the clip as he writes (a soft paper unroll, continuous to the zip)');
+  C.cue('paper.window', B.feed + (CLIP.y - WIN.y1) / 14 / 12, 'foley', 'the paper reaches the open window and goes out through it');
+  C.cue('guard.stamp', B.stampHit, 'foley', 'the guard stamps the form (rubber stamp, a wordless mark)');
+  C.cue('paper.zip', B.zip, 'foley', 'the whole paper whips out through the window (a fast paper zip)');
+  C.cue('shoes.lift', B.liftPair, 'foley', 'the pair comes up out of the box (tissue rustle)');
+  C.cue('source.in', B.source, 'sync', 'source card: Rifkin & Berger (2021), Journal of the Association for Consumer Research');
+  C.cue('shoes.putBack', B.putBack + 6 / 12, 'foley', 'the pair goes back into the box (tissue)');
+  CASE_T.forEach((c, i) => C.cue('glass.clink' + (i + 1), c, 'foley', 'glass case ' + (i + 1) + ' lands over the box (glass clink' + (i ? ', a size bigger' : '') + ')'));
+  C.cue('sam.tap', B.reach2Stop, 'foley', 'his fingertips stop on the glass (a tiny tap)');
+  C.cue('spiral.morph', B.morph, 'sync', 'the cases stretch up into a spiral stair (8 drawings)');
+  C.cue('spiral.term', B.term, 'sync', 'THE SPECIALNESS SPIRAL appears');
+  C.cue('sam.lookUp', B.lookUp, 'sync', 'Sam, winded, looks up the stair');
+  CARDS.forEach((c, i) => { C.cue('card.deal' + (i + 1), c.t, 'foley', 'the guard flicks card ' + (i + 1) + ' (' + c.text + ') off the deck'); C.cue('card.land' + (i + 1), c.t + CARD.fly / 12, 'foley', c.text + ' lands (card slap, soft)'); });
+  C.cue('pen.circle', B.circle, 'foley', 'Sam rings TUESDAY with a pen (one quick scribble)');
+  C.cue('slip.show', B.show, 'sync', 'Sam shows the guard the slip; the guard reads it');
+  C.cue('guard.nod', B.nod, 'sync', 'one small reluctant nod');
+  C.cue('key.turn', B.unlock + 1.0, 'foley', 'the reluctant key turn (two stiff quarter turns, then the click)');
+  C.cue('glass.lift', B.glassLift, 'foley', 'the guard lifts the glass case off the box (glass lift)');
+  C.cue('glass.down', B.glassDown, 'foley', 'he lowers it back over the empty box (soft)');
+  C.cue('shoes.lift2', B.pairUp, 'foley', 'Sam lifts the pair out');
+  C.cue('shoes.floor', B.carryEnd + 0.4, 'foley', 'he sets the pair on the floor by the bench');
+  C.cue('lace.pull1', B.lace + fod('lace_v2', 6) / 24, 'foley', 'shoelace pull: the first bow pulled tight');
+  C.cue('lace.pull2', B.lace + fod('lace_v2', 16) / 24, 'foley', 'shoelace pull: the second bow');
+  C.onesOf('lace_v2', B.lace, 'lace pulls');
+  C.cue('sam.stand', B.stand, 'foley', 'Sam stands (bench creak)');
+  for (let d = 0; d < B.exitN; d += 6) C.cue('step.' + String(d).padStart(2, '0'), B.exit + d / 12, 'foley', 'a step in the yellow shoes');
+  C.cue('guard.hat', B.hat, 'foley', 'the guard fixes his hat beside the jewels');
+  C.onesOf('hat_fix_v2', B.hat, 'hat fix');
+  C.cue('end', B.end - 1 / 24, 'cut', 'hard cut to black: the last frame');
+  return C.export({ standins: [...STAND_POSE] });
+}
+
+const g = S01.boot({
+  modes: { short01(t, g) { const s = shotAt(t); ({ A: shotA, B: shotB, C: shotC, D: shotD, E: shotE })[s.id](t, g); } },
+  cues,
+});
+</script>
+</body>
+</html>

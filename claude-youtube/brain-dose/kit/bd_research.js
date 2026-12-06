@@ -256,8 +256,8 @@
     o = o || {};
     if (o.t != null && D(o.t) < 0) return null;
     g.save();
-    const nStr = `[${o.n}]`, a = `${o.authors} (${o.year}),`, j = o.journal || '';
-    font(g, 'source'); const wN = tw(g, nStr), wA = tw(g, a); font(g, 'sourceJ'); const wJ = tw(g, j);
+    const nStr = o.n != null ? `[${o.n}]` : '', a = `${o.authors} (${o.year}),`, j = o.journal || '';   // n null: no [n] tag (the Shorts)
+    font(g, 'source'); const wN = nStr ? tw(g, nStr) : -12, wA = tw(g, a); font(g, 'sourceJ'); const wJ = tw(g, j);
     font(g, 'detail'); const wD = o.detail ? tw(g, o.detail) : 0;
     const pad = 22, gap = 10, line1 = wN + 12 + wA + gap + wJ, w = Math.max(line1, wD) + pad * 2 + 8, h = o.detail ? 92 : 62;
     const x0 = o.align === 'right' ? x - w : x;
@@ -278,7 +278,7 @@
       let i = 0; s.split(' ').forEach(wd => { const wx = px + tw(g, s.slice(0, i)); if (wd && wx + tw(g, wd) <= edge) g.fillText(wd, wx, py); i += wd.length + 1; });
     };
     let cx = x0 + 8 + pad; const by = y + 41;
-    font(g, 'source'); g.fillStyle = T.plum; put(nStr, cx, by, true); cx += wN + 12;
+    font(g, 'source'); g.fillStyle = T.plum; if (nStr) put(nStr, cx, by, true); cx += wN + 12;
     g.fillStyle = o.ink || T.ink; put(a, cx, by); cx += wA + gap;
     font(g, 'sourceJ'); put(j, cx, by);
     if (o.detail) { font(g, 'detail'); g.fillStyle = T.soft; put(o.detail, x0 + 8 + pad, y + 74); }

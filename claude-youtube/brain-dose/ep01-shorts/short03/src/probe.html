@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>S03 probe</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="s03_timing.js"></script>
+<script src="s03_common.js"></script>
+<script>
+'use strict';
+POPW.setPalette('editorial');
+window.PROBE = (code) => { const c = document.getElementById('c'), g = c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.fillStyle='#7B5E8C'; g.fillRect(0,0,1080,1920); const r = (new Function('g','POPP','POPW','S03', code))(g, POPP, POPW, S03); return r; };
+S03.boot({ modes: { probe(t, g) {} } });
+</script></body></html>

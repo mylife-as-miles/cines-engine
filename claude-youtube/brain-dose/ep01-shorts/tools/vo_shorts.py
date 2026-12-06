@@ -24,10 +24,10 @@ through the voiced sound), the same cuts (zero crossings, 5 ms fades, silence on
   pace') is dropped: its takes read 2.73 words a second of voiced time, the first-round takes without it 3.04, and the
   Shorts need about 3.0. The rest comes from the edit: 0.40 s between lines (Ep01 0.60), 0.55 s between script rows
   (Ep01 1.10 between sections), sentence breaks inside a take held at 0.30-0.45 s (Ep01 0.50-0.75);
-- the check compares each take with the voice the audience heard in Ep01 (Ep01's 75 picked takes: pitch, timbre) and
+- the check compares each take with the voice the audience heard in Ep01 (Ep01's 68 picked takes: pitch, timbre) and
   holds the explanatory lines to 2.75-3.25 words a second of voiced time;
 - the questions use Ep01's settled question style from the start ('a quiet question to the listener, low and even'),
-  and the two lines that name a term use 'low and even' (Ep01's naming lines read 103-175 Hz until they had it);
+  and the lines that name a term use 'low and even' (Ep01's naming lines read 103-175 Hz until they had it);
 - the retake round is capped, and its style follows the flag: a fast take gets Ep01's 'at a relaxed, measured pace',
   a high one 'low and even', a misread or a slow one the same style again;
 - the Shorts are levelled together (each line 70 % of the way to the picks' median loud level, as Ep01's pilot was)
@@ -186,7 +186,7 @@ def take_styles():
 
 
 def ep01_ref():
-    """the voice the audience heard: Ep01's 75 picked takes. Pitch from Ep01's check.json; voiced rate and timbre measured
+    """the voice the audience heard: Ep01's 68 picked takes, one a line. Pitch from Ep01's check.json; voiced rate and timbre measured
     here on the same files"""
     cp = os.path.join(VO, 'check.json')
     if os.path.exists(cp):
@@ -204,7 +204,7 @@ def ep01_ref():
             rate.append(E.artic_rate(p, len(norm_words(l['text']))))
         tb.append(E.timbre(p))
     mean = np.mean(tb, 0); dist = [float(np.sqrt(np.mean((v - mean) ** 2))) for v in tb]
-    return {'about': "Ep01's picked takes (all 75 lines): the voice the Shorts must match", 'takes': len(L),
+    return {'about': "Ep01's picked takes (all 68 lines): the voice the Shorts must match", 'takes': len(L),
             'f0_median': round(float(np.median(f0)), 1), 'f0_p10_p90': [round(float(np.percentile(f0, q)), 1) for q in (10, 90)],
             'rate_wps': round(float(np.median(rate)), 2), 'rate_p10_p90': [round(float(np.percentile(rate, q)), 2) for q in (10, 90)],
             'timbre_db': [round(float(v), 2) for v in mean], 'timbre_dist_p90': round(float(np.percentile(dist, 90)), 2)}
@@ -342,7 +342,7 @@ def wpm(ws):
 
 def cmd_assemble():
     import hashlib, soundfile as sf
-    want = [a for a in sys.argv[2:] if a in SHORTS] or list(SHORTS)
+    want = [s for s in ([a for a in sys.argv[2:] if a in SHORTS] or SHORTS) if lines(s)]
     chk = json.load(open(os.path.join(VO, 'check.json')))
     picked = {}
     for line in lines():                                      # every Short, so the levelling is shared

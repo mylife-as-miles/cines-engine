@@ -1,247 +1,418 @@
 /*!
- * shorts_world.js — POPW.shorts: World's props for the Brain Dose Ep01 companion Shorts (9:16, 1080 x 1920).
+ * shorts_world.js — POPW.shorts: World's props for Brain Dose Ep01 Short 01, "the specialness spiral" (9:16, 1080 x 1920).
+ * Director: Look. Short 02's props live in short02/kit/world.js (another agent).
  *
  * LOAD after pop_world.js (Ep01 v2.1):
  *   <script src="../../../pop-test/kit/pop_world.js"></script>
  *   <script src="../kit/shorts_world.js"></script>
- *   POPW.setPalette('editorial'); await POPW.loadEp01Fonts();   // Lato for the card texts
- * ADDS ONE KEY to POPW, POPW.shorts. Nothing in POPW is replaced, wrapped or patched, so every Ep01 call draws exactly
- * as before (proof: world_sheet/proof: the Ep01 act frames with and without this file, 0 px).
+ *   POPW.setPalette('editorial'); await POPW.loadEp01Fonts();   // Lato Black for the card captions
+ * It ADDS ONE KEY to POPW, POPW.shorts. Nothing in POPW is replaced, wrapped or patched, so every Ep01 call draws
+ * exactly as before (proof: world_sheet/proof_acts.js hashes Ep01 act frames before and after loading it: 0 differ).
  *
- * CONVENTIONS (as POPW props): POPW.shorts.<prop>(g, x, y, s = 1, opts) -> anchors in output px.
- *   opts: rot (rad), flip, lw (output px, default 2.5), t (s). s = 1 suits a cast member ~700 px tall (Sam at
- *   EP01.SAM_SCALE .93 ~ 650). Deterministic: no Math.random, no clock; motion steps on 2s (12 drawings a second).
- *   Colours: the editorial palette (POPW.C, read at draw time) + forest #23432F, ochre #D8A84E, paper #FAF6EC.
- *   Full-chroma shoe yellow is never used here; lavender only where Future Sam's world needs it; #86CFEA only on the
- *   phone notification. Everything is wordless except a card text the script names (passed in or built in below).
+ * CONVENTIONS, as POPW props: POPW.shorts.<prop>(g, x, y, s = 1, opts) -> anchors in output px. opts: rot (rad),
+ *   flip, lw (output px, default 2.5), t (s). Deterministic (no Math.random, no clock); motion on 2s (12 drawings a s).
+ *   Colour: the editorial palette (POPW.C, read at draw time): forest #23432F, ochre #D8A84E, paper #FAF6EC,
+ *   terracotta, moss (olive), slate (sky), cream, ink. No shoe yellow, lavender, salmon or glow anywhere here.
+ *   Wordless except the three card captions (Lato Black).
  *
- * SHORT 02 (Look B)
- *   stackItem(g, kind, x, y, s, {rot, view, ...})  POPW.stackItem plus three new kinds (old kinds are passed straight
- *            to POPW.stackItem, untouched). Origin = bottom centre, ~200 wide; -> {w, h, top} (top = where the next
- *            item's origin goes). view: 'stack' (default: lying on the pile, seen from ~37 deg above, like the Ep01
- *            kinds) | 'air' (the toss: face-on, for flying with rot).
- *     'gymbag'    a duffel, 240 x 100 body (+ handles), plum (colour), cream webbing, zip and pull; no logo.
- *                 stack: handles flopped on top; air: handles up (-> handle).
- *     'tickets'   two of POPW.mockTicket fanned (sky and terracotta bands; no words, numbers or codes).
- *     'paperwork' a loose sheaf of five sheets, ruled lines only.
- *   lapStack(g, x, y, s, {items, n, seed, rot})  POPW.lapStack's pile (same seeded scatter, call for call), able to take
- *            the new kinds. With only Ep01 kinds it draws exactly what POPW.lapStack draws. -> {top, items}
- *   book {open 0-1, view 'side' | 'threeQuarter', colour}  one plain hardback, no title. Origin = the spine's bottom.
- *            side: standing, front cover to camera, 124 x 170 at s 1 (s .725 = 90 wide in a calendar square); open
- *            swings the cover (with the first half of the pages) toward camera about the spine, to a flat spread
- *            248 wide at open 1, ruled pages. threeQuarter: the same book tipped back as if held to read (open 1 =
- *            the spread in his hands). Step open yourself (on 2s; .25 .5 .75 1 reads). -> {spine, centre, top,
- *            leftEdge, rightEdge (the hands), w, h}
- *   phoneFlat {face 'up' | 'down', turn 0-1, notif {u}, rings, buzz, shake, dir, t}  the phone lying down, seen side-on
- *            and a little (24 deg) from above: 96 long at s 1 (s 1.56 = 150 px). Origin = the middle of the face it
- *            lies on (the contact). dir 1 = its top end to the right (default), -1 left.
- *            face up: the screen #26323F; notif.u 0-.5 a white card (two grey bars, no app) slides in from the top
- *            end in 2 drawings, lands with a squash (.5-.6), holds; the #86CFEA flat glow: a crisp border round the
- *            card and rings round the phone (rings 0-3, default 3 once the card is in; they breathe on 2s); buzz = the
- *            café bell's ring lines, two arcs at each end (default while the card is in: out over 3 drawings on 2s,
- *            then 3 still; false = none; a number 0-1 = one burst in 6 drawings, step it). shake: true jitters it on
- *            the buzz drawings. face down: the dark back, no glow. turn 0-1 rolls it over about its long axis (to the
- *            other face): .33 tipped, .5 edge-on, .67, 1 (about 3 drawings). -> {centre, top, card, ends}
- *   cloud: move POPW.cloud's y yourself for the slow descent (its anchors follow the call); POPW.cloud {sink} for
- *            the merge, as act 4. No new state needed.
+ * W1 form(g, x, y, s, {pose, lean, feed, ribbon, through, zip, left, stamped, t})   the clipboard and its endless form.
+ *   Board 150 x 200 at s 1 (forest board, brass clip), paper #FAF6EC 130 x 168: two title bars, ruled rows with
+ *   checkboxes, two comb rows, a signature line. Origin = the board's bottom centre.
+ *   pose 'held' (upright) | 'standing' (its bottom edge on a surface, leaning back by lean deg: default 14).
+ *   feed: px (page px) of paper fed up out of the clip along `ribbon`, the page-px path [[x, y], ...] it follows from
+ *   the clip (the first point is snapped to the clip; past the last point it carries on straight). The ribbon keeps
+ *   the paper's width (130 s); its rows scroll with feed; the free end curls over (40 s px).
+ *   through {x, y, w, h}: the window's glass rect (windowOpen(...).glass). Past the sill (above the rect's bottom) the
+ *   ribbon is outside: drawn only inside that rect, so it shows through the opening and the panes and is gone above
+ *   the head. Draw windowOpen 'front' after the form, so the raised sash sits over it.
+ *   zip 0-1: the end, 3 drawings (.33 .67 1): the whole ribbon whips up the path and out (speed lines on the first
+ *   two), then it is gone; left 'sheet' (default: one sheet stays on the board) | 'empty'.
+ *   stamped: a wordless terracotta double-rule mark on the sheet: true = down; a number 0-1 = the slam over 3 drawings
+ *   (135%, 92%, 100%, as BDR.stamp), 1 = down.
+ *   -> {clip, face {x, y, w, h} (the sheet on the board), bottom, gripL, gripR, ribbonEnd}
+ * W2 windowOpen(g, layer, {open 0-1, x, y, scale, window, bg, ink, lw})   the portrait wardrobe's window (110-430 x
+ *   420-770 at scale 1) with its lower sash raised by open (open 1 = fully up). layer 'back' (draw right after
+ *   POPW.wardrobe: clears the lower sash where it was) | 'front' (after the ribbon: the raised sash and frame bars).
+ *   -> {opening {x, y, w, h}, glass {x, y, w, h} (pass to form as `through`), sash {x, y, w, h}}
+ * W3 glassHood(g, x, y, s, {w, h, glass, lock, key, impact, line, t})   a bottomless glass case: base frame, top frame,
+ *   corner posts, the vitrine's back edges and two glare strokes, the museum's glass tint. Origin = bottom centre.
+ *   Look's sizes: A 230 x 220 (lock: true), B 255 x 275, C 280 x 330 (default w 230, h 220). line = set ink (white).
+ *   lock: a small brass plate and keyhole at the front, bottom right (w/2 - 29, -12). key 0-1: the key is in the lock,
+ *   turned by key x 90 deg (its bow seen end-on). impact 0-1: the landing glint (the clink) in 2 drawings
+ *   (< .5 big: star glints at the top corners, ticks at the base; < 1 small); outside that, none.
+ *   -> {top, base, lock (plate centre), keyhole, w, h}
+ * W4 key(g, x, y, s, {rot})   the guard's key: small, brass, 32 long at s 1 (30 at .93). Origin = the bow's centre (the
+ *   pinch); the bit points +x (rot turns it). -> {bow, tip, grip}
+ * W5 card(g, x, y, s, {kind, pose, rot})   the deal's cards, 600 x 300 at s 1, origin = centre; pose = a POPW.cardPass
+ *   result (rot, sx, sy, skew), as inviteCard. Cream face, a scalloped border like 'wedding', one pictogram, one
+ *   caption (the card's only words): Lato Black caps, 44 px at s 1 (shrunk only if it would not fit).
+ *   kind 'royal' ROYAL / WEDDING: a crown over two linked rings. 'inauguration' INAUGURATION: a lectern under bunting.
+ *   'planets' PLANETARY / ALIGNMENT: four planets on one straight line, one ringed. 'back': the plain patterned back.
+ *   -> {centre, w, h, caption {x, y, w, h}}
+ * W6 crownJewels(g, x, y, s, {cushion})   crown, sceptre and orb: muted ochre, brass, terracotta; gems terracotta,
+ *   cream, forest. Origin = the cushion's top centre (= a vitrine's item point); cushion: true also draws POPW's
+ *   velvet cushion under it. Fits the shoes' vitrine (196 cushion, 196 glass high).
+ *   jewelsInCase(g, museumResult, {lw})   for POPW.museum({portrait: true, shoes: false, shoeGlass: 0, ...}): puts the
+ *   jewels on the shoes' cushion and lays that case's glass back over them (vitrineGlass). -> {jewels, glass}
+ *   vitrineGlass(g, x, top, s, {glassW, glassH, glass, line, lw})   the vitrine's glass exactly as POPW draws it (origin
+ *   = the plinth top centre), for re-laying it over new contents. lw = the place's line width (default 2.75).
  */
 (function (root) {
   'use strict';
   const POPW = root.POPW;
   if (!POPW) throw new Error('shorts_world.js: load pop_world.js first');
   if (POPW.shorts) return;
-  const C = POPW.C, col = POPW.col, TAU = Math.PI * 2;
+  const C = POPW.C, col = POPW.col, TAU = Math.PI * 2, DEG = Math.PI / 180;
   const D2 = t => Math.floor((t || 0) * 12 + 1e-6);   // drawing index, on 2s at 24 fps
   const cl01 = v => Math.max(0, Math.min(1, +v || 0));
-  const TOK = { forest: '#23432F', ochre: '#D8A84E', paper: '#FAF6EC', terracotta: '#C4553D', glow: '#86CFEA', screen: '#26323F',
-    plum: '#7B5E8C', plumShade: '#5E4870', brass: '#B8873A', brassDeep: '#8A6530', page: '#FAF6EC', rule: '#8C8578' };
-  const LAV = { lavender: '#B7A6E3', pale: '#E4DCF6', deep: '#8F7CC2' };
+  const TOK = { forest: '#23432F', ochre: '#D8A84E', paper: '#FAF6EC', terracotta: '#C4553D', brass: '#B8873A', brassDeep: '#8A6530', rule: '#8C8578' };
 
-  // ------------------------------------------------------------------ helpers (local copies of POPW's own conventions)
+  // ------------------------------------------------------------------ helpers (local copies of POPW's conventions)
   function mapA(a, f) {
     if (a == null) return a;
     if (Array.isArray(a)) return a.map(v => mapA(v, f));
     if (typeof a === 'object') { if (typeof a.x === 'number' && typeof a.y === 'number') return f(a); const o = {}; for (const k in a) o[k] = mapA(a[k], f); return o; }
     return a;
   }
+  const matOf = (x, y, s, o) => new DOMMatrix().translate(x, y).rotate((o.rot || 0) / DEG).scale(o.flip ? -s : s, s);
   function prop(g, x, y, s, o, fn) {
     o = o || {}; s = s || 1;
     g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.scale(o.flip ? -s : s, s);
     g.lineCap = 'round'; g.lineJoin = 'round'; const lw = (o.lw || 2.5) / s; g.lineWidth = lw; g.strokeStyle = col(o.ink, 'black');
     const a = fn(g, o, lw) || {};
     g.restore();
-    const m = new DOMMatrix().translate(x, y).rotate((o.rot || 0) * 180 / Math.PI).scale(o.flip ? -s : s, s);
+    const m = matOf(x, y, s, o);
     return mapA(a, p => { const q = m.transformPoint(new DOMPoint(p.x, p.y)); const r = Object.assign({}, p, { x: q.x, y: q.y }); if (p.w != null) r.w = p.w * s; if (p.h != null) r.h = p.h * s; return r; });
   }
   const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   const seg = (g, x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   function poly(g, pts, fill, stroke) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke !== false) g.stroke(); }
   const faint = (g, a, fn) => { g.save(); g.globalAlpha *= a; fn(); g.restore(); };
+  const circ = (g, x, y, r, fill, stroke) => { g.beginPath(); g.arc(x, y, r, 0, TAU); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke !== false) g.stroke(); };
+  const hexA = (hex, a) => { const h = hex.replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, m => m + m) : h.slice(0, 6), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 
-  // ------------------------------------------------------------------ SHORT 02: new stack kinds
-  // the duffel: lying along x, seen from a little above. stack: handles flopped onto the top; air: handles up.
-  function gymBagDraw(g, o, lw) {
-    const body = col(o.colour, TOK.plum), shade = o.shade ? col(o.shade) : TOK.plumShade, strap = col(o.strap, 'cream'), up = o.view === 'air';
-    const top = -100, hy = up ? -150 : -112;
-    const handle = (dx, a) => faint(g, a, () => { g.save(); g.lineWidth = lw * 1; g.strokeStyle = C.black; g.fillStyle = strap;
-      g.beginPath(); g.moveTo(-46 + dx, top + 6); g.bezierCurveTo(-44 + dx, hy, 44 + dx, hy, 46 + dx, top + 6); g.lineTo(36 + dx, top + 6); g.bezierCurveTo(34 + dx, hy + 12, -34 + dx, hy + 12, -36 + dx, top + 6); g.closePath(); g.fill(); g.stroke(); g.restore(); });
-    handle(8, 1);   // the far handle, behind the body
-    rr(g, -116, top, 232, -top, 44); g.fillStyle = body; g.fill(); g.stroke();
-    faint(g, 0.55, () => { g.save(); rr(g, -116, top, 232, -top, 44); g.clip(); g.fillStyle = shade; g.fillRect(-120, -30, 240, 34); g.restore(); });   // the underside in shade
-    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 100, top / 2, 16, -top / 2 - 4, 0, 0, TAU); g.fillStyle = shade; g.fill(); g.stroke(); }   // the round ends
-    for (const sx of [-1, 1]) { g.save(); g.fillStyle = strap; g.beginPath(); g.rect(sx * 46 - 6, top + 2, 12, -top - 4); g.fill(); g.stroke(); g.restore(); }   // webbing round the body
-    g.save(); g.lineWidth = lw * 0.8; g.beginPath(); g.moveTo(-82, top + 14); g.quadraticCurveTo(0, top + 4, 82, top + 14); g.stroke();
-    g.setLineDash([3, 4]); g.globalAlpha *= 0.6; g.beginPath(); g.moveTo(-80, top + 19); g.quadraticCurveTo(0, top + 9, 80, top + 19); g.stroke(); g.restore();   // the zip
-    g.save(); g.translate(62, top + 13); g.rotate(0.25); rr(g, -4, 0, 8, 18, 3); g.fillStyle = strap; g.fill(); g.stroke(); g.restore();   // the pull
-    handle(0, 1);   // the near handle
-    return { w: 240, h: -top, top: { x: 0, y: top + 2 }, handle: { x: 0, y: hy + 8 } };
-  }
-  // two mock tickets fanned; stack = lying (squashed .6 like the Ep01 cards), air = face-on
-  function ticketsDraw(g, o, lw) {
-    const k = o.view === 'air' ? 1 : 0.6, hh = 92 * k;
-    g.save(); g.translate(0, -3 - hh / 2); g.scale(1.08, k); const l = lw / 1.08;
-    POPW.mockTicket(g, -8, -6, 1, { rot: -0.1, lw: l, colour: o.colour || 'sky' });
-    POPW.mockTicket(g, 10, 6, 1, { rot: 0.07, lw: l, colour: o.colour2 || 'tomato' });
+  // ------------------------------------------------------------------ W1 the form
+  const PAPER = { w: 130, h: 168, top: -186 };   // the sheet on the board, board-local (origin = the board's bottom centre)
+  // one row of the form, drawn across a strip of half-width hw at local y = 0 (rows read top to bottom); k = row index
+  function formRow(g, k, hw, lw) {
+    const kind = k % 9 === 0 ? 'title' : k % 9 === 5 ? 'comb' : 'line';
+    g.save(); g.lineWidth = lw * 0.75;
+    if (kind === 'title') { g.save(); g.lineWidth = lw * 2.2; seg(g, -hw + 12, -6, -hw + 12 + hw * 0.8, -6); g.lineWidth = lw * 1.1; g.globalAlpha *= 0.7; seg(g, -hw + 12, 3, -hw + 12 + hw * 0.5, 3); g.restore(); }
+    else if (kind === 'comb') { const n = 7, cw = (2 * hw - 30) / n; g.save(); g.globalAlpha *= 0.75; g.strokeRect(-hw + 12, -8, cw * n, 11); for (let i = 1; i < n; i++) seg(g, -hw + 12 + cw * i, -8, -hw + 12 + cw * i, 3); g.restore(); }
+    else { g.save(); g.globalAlpha *= 0.85; g.strokeRect(-hw + 11, -7, 8, 8); g.restore(); faint(g, 0.42, () => { g.strokeStyle = TOK.rule; seg(g, -hw + 26, 2, hw - 11, 2); }); }
     g.restore();
-    if (k < 1) faint(g, 0.25, () => { g.fillStyle = C.black; g.fillRect(-96, -3, 192, 3); });
-    return { w: 200, h: hh + 3, top: { x: 0, y: -3 - hh * 0.55 } };
   }
-  // a loose sheaf: five sheets, each a little off, ruled lines only on the top one
-  const SHEAF = [[-6, 4, -0.05], [7, 1, 0.04], [-3, -2, 0.02], [5, -4, -0.03], [0, -6, 0.01]];
-  function paperworkDraw(g, o, lw) {
-    const air = o.view === 'air', W = air ? 150 : 196, H = air ? 200 : 132, k = air ? 1 : 0.6, paper = col(o.paper, TOK.page);
-    const n = Math.max(1, Math.min(5, o.n == null ? 5 : o.n)), lift = air ? 0 : 2.2;
-    g.save(); g.translate(0, -4 - H * k / 2);
-    for (let i = 0; i < n; i++) {
-      const [dx, dy, r] = SHEAF[i]; g.save(); g.translate(dx, dy * k - i * lift); g.scale(1, k); g.rotate(r);
-      g.lineWidth = lw * (air ? 1 : 0.9); rr(g, -W / 2, -H / 2, W, H, 3); g.fillStyle = paper; g.fill(); g.stroke();
-      if (i === n - 1) faint(g, 0.42, () => { g.strokeStyle = TOK.rule; g.lineWidth = lw * 0.75; for (let yy = -H / 2 + 22; yy < H / 2 - 12; yy += air ? 15 : 13) seg(g, -W / 2 + 16, yy, W / 2 - 16, yy); seg(g, -W / 2 + 28, -H / 2 + 8, -W / 2 + 28, H / 2 - 8); });
+  function stampMark(g, x, y, k, lw) {   // the wordless terracotta double-rule mark
+    g.save(); g.translate(x, y); g.rotate(-8 * DEG); g.scale(k, k); g.strokeStyle = C.tomato;
+    g.lineWidth = lw * 1.5 / k; rr(g, -34, -16, 68, 32, 6); g.stroke(); g.lineWidth = lw * 0.7 / k; rr(g, -28, -10, 56, 20, 3); g.stroke();
+    g.lineWidth = lw * 1.6 / k; g.globalAlpha *= 0.85; seg(g, -18, 0, 18, 0); g.restore();
+  }
+  function formBoard(g, o, lw) {
+    const lean = o.pose === 'standing' ? (o.lean == null ? 14 : +o.lean) : 0, sy = Math.cos(lean * DEG);
+    g.save(); g.scale(1, sy);
+    if (lean) faint(g, 0.3, () => { g.fillStyle = C.black; g.beginPath(); g.ellipse(0, 2, 80, 4, 0, 0, TAU); g.fill(); });
+    rr(g, -75, -200, 150, 200, 8); g.fillStyle = col(o.board, TOK.forest); g.fill(); g.stroke();
+    const sheet = o.zip != null && cl01(o.zip) >= 1 && o.left === 'empty' ? false : true;
+    if (sheet) {
+      rr(g, -PAPER.w / 2, PAPER.top, PAPER.w, PAPER.h, 2); g.fillStyle = TOK.paper; g.fill(); g.stroke();
+      g.save(); g.beginPath(); g.rect(-PAPER.w / 2, PAPER.top, PAPER.w, PAPER.h); g.clip();
+      for (let k = 0, y = PAPER.top + 30; y < PAPER.top + PAPER.h - 30; k++, y += 15) { g.save(); g.translate(0, y); formRow(g, k, PAPER.w / 2, lw); g.restore(); }
+      g.save(); g.lineWidth = lw * 0.9; seg(g, -6, PAPER.top + PAPER.h - 14, PAPER.w / 2 - 10, PAPER.top + PAPER.h - 14); g.lineWidth = lw * 0.7; seg(g, -12, PAPER.top + PAPER.h - 20, -6, PAPER.top + PAPER.h - 14); g.restore();   // the signature line
+      if (o.stamped) { let k = 1, a = 1; if (typeof o.stamped === 'number' && o.stamped < 1) { const d = Math.max(0, Math.floor(o.stamped * 3 - 1e-6)); k = [1.35, 0.92, 1][d]; a = d === 0 ? 0.35 : 1; } faint(g, a, () => stampMark(g, 22, PAPER.top + PAPER.h - 46, k * 0.9, lw)); }
       g.restore();
     }
+    // the clip: a brass plate and its lever
+    rr(g, -30, -208, 60, 24, 5); g.fillStyle = TOK.ochre; g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(-18, -208); g.quadraticCurveTo(0, -222, 18, -208); g.fillStyle = TOK.brass; g.fill(); g.stroke();
+    faint(g, 0.6, () => { g.lineWidth = lw * 0.7; seg(g, -22, -191, 22, -191); });
     g.restore();
-    const hTot = H * k + 4 + n * lift;
-    return { w: W, h: hTot, top: { x: 0, y: -hTot + (air ? 0 : H * k * 0.45) } };
+    return { clip: { x: 0, y: (PAPER.top - 2) * sy }, face: { x: -PAPER.w / 2, y: PAPER.top * sy, w: PAPER.w, h: PAPER.h * sy }, bottom: { x: 0, y: 0 }, gripL: { x: -75, y: -100 * sy }, gripR: { x: 75, y: -100 * sy } };
   }
-  const NEW_KINDS = { gymbag: gymBagDraw, tickets: ticketsDraw, paperwork: paperworkDraw };
-  function stackItem(g, kind, x, y, s, o) {
-    o = o || {};
-    if (!NEW_KINDS[kind]) return POPW.stackItem(g, kind, x, y, s, o);
-    return prop(g, x, y, s, o, (g, o2, lw) => { g.strokeStyle = C.black; return NEW_KINDS[kind](g, o2, lw); });
+  // the fed ribbon, in page px: centre line integrated from the path's tangents, a curl at the free end
+  function ribbonLine(pts, from, len, step, curl) {
+    const segs = []; let tot = 0;
+    for (let i = 1; i < pts.length; i++) { const dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], l = Math.hypot(dx, dy); if (l > 1e-6) { segs.push({ a: tot, l, ang: Math.atan2(dy, dx) }); tot += l; } }
+    if (!segs.length) segs.push({ a: 0, l: 1, ang: -Math.PI / 2 });
+    const angAt = a => { for (const sg of segs) if (a < sg.a + sg.l) return sg.ang; return segs[segs.length - 1].ang; };
+    const out = []; let x = pts[0][0], y = pts[0][1];
+    const pos = a => { // position of arc a on the (extended) path
+      let px = pts[0][0], py = pts[0][1], acc = 0;
+      for (const sg of segs) { const take = Math.min(sg.l, Math.max(0, a - acc)); px += Math.cos(sg.ang) * take; py += Math.sin(sg.ang) * take; acc += sg.l; if (a <= acc) return [px, py]; }
+      const last = segs[segs.length - 1]; return [px + Math.cos(last.ang) * (a - acc), py + Math.sin(last.ang) * (a - acc)];
+    };
+    [x, y] = pos(from);
+    const n = Math.max(1, Math.ceil(len / step));
+    for (let i = 0; i <= n; i++) {
+      const a = from + len * i / n, r = len - len * i / n;   // r = distance back from the free end
+      let ang = angAt(a); if (curl > 0 && r < curl) { const u = 1 - r / curl; ang += 2.6 * u * u; }
+      if (i) { x += Math.cos(ang) * len / n; y += Math.sin(ang) * len / n; }
+      out.push([x, y, ang]);
+    }
+    return { line: out, total: tot };
   }
-  // POPW.lapStack's pile, call for call (the same seeded scatter), with the new kinds allowed
-  const LAP_DEFAULT = ['moving', 'invite_birthday', 'favour', 'books', 'invite_dinner', 'project', 'voucher', 'invite_wedding', 'shoebox'];
-  function lapStack(g, x, y, s, o) {
-    o = o || {}; s = s || 1; const items = o.items || LAP_DEFAULT;
-    const n = Math.min(items.length, o.n == null ? items.length : Math.max(0, Math.floor(o.n))), r = POPW.rng(919 + (o.seed || 0)), out = [];
-    let cx = x, cy = y;
-    for (let i = 0; i < n; i++) { const rot = (r() - 0.5) * 0.12 + (o.rot || 0), dx = (r() - 0.5) * 22 * s, it = stackItem(g, items[i], cx + dx, cy, s, { rot }); out.push({ kind: items[i], x: cx + dx, y: cy, rot }); cx = it.top.x; cy = it.top.y; }
-    return { top: { x: cx, y: cy }, items: out };
+  function drawRibbon(g, line, hw, lw, rowsFrom, pitch, k) {
+    const L = line.map(([x, y, a]) => [x - Math.sin(a) * hw, y + Math.cos(a) * hw]), R = line.map(([x, y, a]) => [x + Math.sin(a) * hw, y - Math.cos(a) * hw]);
+    g.beginPath(); L.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); for (let i = R.length - 1; i >= 0; i--) g.lineTo(R[i][0], R[i][1]); g.closePath();
+    g.fillStyle = TOK.paper; g.fill(); g.lineWidth = lw; g.strokeStyle = C.black; g.stroke();
+    // rows: fixed on the paper, so they scroll with the feed; row j sits rowsFrom + j * pitch along the line
+    const step = line.length > 1 ? Math.hypot(line[1][0] - line[0][0], line[1][1] - line[0][1]) : 1, total = step * (line.length - 1);
+    for (let j = 0; ; j++) {
+      const a = rowsFrom.a0 + j * pitch; if (a > total - 6) break; if (a < 6) continue;
+      const i = Math.min(line.length - 1, Math.round(a / step)), [x, y, ang] = line[i];
+      g.save(); g.translate(x, y); g.rotate(ang + Math.PI / 2); g.scale(k, k); formRow(g, rowsFrom.k0 - j, hw / k, lw / k); g.restore();
+    }
+  }
+  function form(g, x, y, s, o) {
+    o = o || {}; s = s || 1;
+    const res = prop(g, x, y, s, o, (g2, o2, lw) => formBoard(g2, o2, lw));
+    const feed = Math.max(0, +o.feed || 0), zip = o.zip == null ? 0 : cl01(o.zip), zd = zip > 0 ? Math.min(3, Math.floor(zip * 3 - 1e-6) + 1) : 0;
+    if (feed > 0 && zd < 3) {
+      const c = res.clip, pts = (o.ribbon && o.ribbon.length ? o.ribbon.map(p => [p[0], p[1]]) : [[c.x, c.y], [c.x, c.y - 1]]);
+      if (Math.hypot(pts[0][0] - c.x, pts[0][1] - c.y) < 40 * s) pts[0] = [c.x, c.y]; else pts.unshift([c.x, c.y]);
+      if (pts.length < 2) pts.push([c.x, c.y - 1]);
+      const pathLen = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+      const shift = zd === 1 ? 0.45 * pathLen : zd === 2 ? pathLen + feed * 0.6 : 0;
+      const { line } = ribbonLine(pts, shift, feed, 6 * s, zd ? 0 : 40 * s);
+      const hw = PAPER.w / 2 * s * (zd ? 0.88 : 1), pitch = 15 * s, lwp = (o.lw || 2.5);
+      // rows are counted from the free end, so they ride up with feed: row k0 at the free end side
+      const lead = 26 * s, rowsFrom = { a0: (feed - lead) % pitch, k0: Math.floor((feed - lead) / pitch) };
+      const paint = () => {
+        drawRibbon(g, line, hw, lwp, rowsFrom, pitch, s);
+        if (zd === 1 || zd === 2) faint(g, 0.6, () => { g.strokeStyle = C.black; g.lineWidth = lwp; const tail = line[0], ang = tail[2]; for (const d of [-0.7, 0, 0.7]) { const ox = -Math.sin(ang) * hw * d, oy = Math.cos(ang) * hw * d; seg(g, tail[0] + ox - Math.cos(ang) * 30 * s, tail[1] + oy - Math.sin(ang) * 30 * s, tail[0] + ox - Math.cos(ang) * (110 + 40 * Math.abs(d)) * s, tail[1] + oy - Math.sin(ang) * (110 + 40 * Math.abs(d)) * s); } });
+      };
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      const th = o.through;
+      if (th) {
+        const sill = th.y + th.h;
+        g.save(); g.beginPath(); g.rect(-1e5, sill, 2e5, 2e5); g.clip(); paint(); g.restore();   // in the room
+        g.save(); g.beginPath(); g.rect(th.x, th.y, th.w, th.h); g.clip(); paint(); g.restore();   // outside, seen through
+      } else paint();
+      g.restore();
+      res.ribbonEnd = { x: line[line.length - 1][0], y: line[line.length - 1][1] };
+    }
+    return res;
   }
 
-  // ------------------------------------------------------------------ SHORT 02: the book
-  function pageRules(g, x0, x1, y0, y1, lw) { faint(g, 0.38, () => { g.strokeStyle = TOK.rule; g.lineWidth = lw * 0.7; for (let y = y0; y < y1; y += 13) seg(g, x0, y, x1, y); }); }
-  function bookDraw(g, o, lw) {
-    const W = 124, H = 170, cover = col(o.colour, 'bottle'), inside = col(o.inside, 'cream'), paper = col(o.paper, TOK.page), u = cl01(o.open), phi = u * Math.PI;
-    if (o.view === 'threeQuarter') g.transform(0.94, 0, -0.32, 0.7, 0, 0);   // tipped back, as held to read
-    g.strokeStyle = C.black; g.lineWidth = lw;
-    // the right half: the back board's edge, then its pages (seen once the cover lifts)
-    rr(g, 0, -H, W, H, 4); g.fillStyle = cover; g.fill(); g.stroke();
-    if (u > 0) { rr(g, 2, -H + 5, W - 7, H - 10, 2); g.fillStyle = paper; g.fill(); g.stroke(); pageRules(g, 16, W - 18, -H + 26, -18, lw); }
-    else { faint(g, 0.9, () => { g.fillStyle = paper; g.beginPath(); g.rect(W - 1, -H + 6, 5, H - 12); g.fill(); g.stroke(); }); }   // a sliver of page edge
-    // the moving half: the cover (and the first half of the pages) about the spine. Free edge at W cos(phi); the near
-    // edge grows a little as it swings toward camera.
-    const xe = W * Math.cos(phi), p = Math.sin(phi) * 12, out = Math.cos(phi) >= 0;
-    if (u < 1 || true) {
-      const pts = [[0, -H], [xe, -H - p], [xe, p], [0, 0]];
-      if (out) { poly(g, pts, cover); faint(g, 0.5, () => { g.fillStyle = C.black; g.globalAlpha *= 0.35; poly(g, [[0, -H], [Math.min(xe, 14), -H - p * 14 / W], [Math.min(xe, 14), p * 14 / W], [0, 0]], C.black, false); }); }   // the spine's hinge band
-      else {
-        poly(g, pts, cover);   // the board's rim round the page
-        const ins = 0.94, pq = [[-2, -H + 5], [xe * ins, -H - p + 5], [xe * ins, p - 5], [-2, -5]];
-        poly(g, pq, u >= 0.99 ? paper : inside);
-        if (u >= 0.75) pageRules(g, xe * ins + 16, -16, -H - p + 26, p - 18, lw);
+  // ------------------------------------------------------------------ W2 the window, lower sash raised
+  const WIN = { x0: 110, x1: 430, y0: 420, y1: 770 };   // POPW.wardrobe({portrait: true}) at scale 1
+  function windowOpen(g, layer, o) {
+    o = o || {}; const k = o.scale || 1, ox = o.x || 0, oy = o.y || 0, w = o.window || WIN, open = cl01(o.open == null ? 1 : o.open);
+    const xi0 = w.x0 + 14, xi1 = w.x1 - 14, yi0 = w.y0 + 14, yi1 = w.y1 - 14, mid = (w.y0 + w.y1) / 2 + 20, dy = open * (mid - yi0);
+    const lw = (o.lw != null ? o.lw : Math.max(1.15, 2.75 * k)) / k, bg = col(o.bg, 'sky'), ink = col(o.ink, 'white');
+    g.save(); g.translate(ox, oy); g.scale(k, k); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = ink; g.lineWidth = lw;
+    if (layer === 'back') {   // clear the lower sash where it stood (its rail and lower mullion); the view through is the field
+      g.fillStyle = bg; g.fillRect(xi0 + 1.5, mid - lw * 1.2, xi1 - xi0 - 3, yi1 - mid + lw * 1.2 - 1.5);
+    } else {
+      const sy0 = mid - dy, sy1 = yi1 - dy;
+      g.save(); g.fillStyle = hexA(C.white, 0.06); g.fillRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.restore();
+      g.strokeRect(xi0, sy0, xi1 - xi0, sy1 - sy0); g.strokeRect(xi0 + 8, sy0 + 8, xi1 - xi0 - 16, sy1 - sy0 - 16);
+      seg(g, (xi0 + xi1) / 2, sy0 + 8, (xi0 + xi1) / 2, sy1 - 8);
+      g.save(); g.lineWidth = lw * 2; seg(g, xi0, sy1, xi1, sy1); g.restore();   // the sash's bottom rail, now up
+      faint(g, 0.55, () => { g.lineWidth = lw * 1.1; seg(g, xi0 + 20, sy1 - 18, xi0 + 20 + 40, sy0 + 22); });   // a glare stroke
+      // the frame's head and jambs, over anything passing behind them
+      seg(g, xi0, yi0, xi1, yi0); seg(g, xi0, yi0, xi0, yi1); seg(g, xi1, yi0, xi1, yi1);
+    }
+    g.restore();
+    const P = (x, y) => ({ x: ox + x * k, y: oy + y * k });
+    const op = P(xi0, yi1 - dy), gl = P(xi0, yi0), sa = P(xi0, mid - dy);
+    return { opening: { x: op.x, y: op.y, w: (xi1 - xi0) * k, h: dy * k }, glass: { x: gl.x, y: gl.y, w: (xi1 - xi0) * k, h: (yi1 - yi0) * k }, sash: { x: sa.x, y: sa.y, w: (xi1 - xi0) * k, h: (yi1 - mid) * k } };
+  }
+
+  // ------------------------------------------------------------------ W3 the glass hood, W6's vitrine glass
+  function glassHoodDraw(g, o, lw) {
+    const w = (o.w || 230) / 2, h = o.h || 220, d = 14, a = o.glass === true || o.glass == null ? 1 : +o.glass, line = col(o.line, 'white');
+    const out = { top: { x: 0, y: -h }, base: { x: 0, y: 0 }, w: 2 * w, h };
+    if (a > 0) {
+      g.save(); g.globalAlpha *= a; g.strokeStyle = line; g.lineWidth = lw;
+      g.fillStyle = hexA(C.white, 0.07); g.fillRect(-w, -h, 2 * w, h);
+      g.save(); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.6; g.strokeRect(-w + d, -h - d * 0.6, 2 * w - 2 * d, h - d * 0.4);
+      for (const [x1, y1, x2, y2] of [[-w, -h, -w + d, -h - d * 0.6], [w, -h, w - d, -h - d * 0.6]]) seg(g, x1, y1, x2, y2);
+      g.restore();
+      g.strokeRect(-w, -h, 2 * w, h);
+      g.save(); g.lineWidth = lw * 1.6; seg(g, -w, -h, -w, 0); seg(g, w, -h, w, 0); g.restore();   // corner posts
+      g.save(); g.lineWidth = lw * 2.2; seg(g, -w - 4, -h, w + 4, -h); g.restore();   // top frame
+      g.save(); g.lineWidth = lw * 2.2; seg(g, -w - 3, 0, w + 3, 0); g.lineWidth = lw; seg(g, -w, -9, w, -9); g.restore();   // base frame
+      g.save(); g.lineWidth = lw * 1.1; g.globalAlpha *= 0.55; g.beginPath(); g.moveTo(-w + 22, -h * 0.32); g.lineTo(-w + 22 + h * 0.3, -h + 24); g.moveTo(-w + 40, -h * 0.5); g.lineTo(-w + 40 + h * 0.16, -h + 30); g.stroke(); g.restore();
+      g.restore();
+    }
+    if (o.lock) {
+      const lx = w - 29, ly = -12; g.save(); g.strokeStyle = C.black; g.lineWidth = lw * 0.8;
+      rr(g, lx - 10, ly - 13, 20, 24, 3); g.fillStyle = TOK.ochre; g.fill(); g.stroke();
+      if (o.key == null) { circ(g, lx, ly - 3, 2.6, C.black, false); poly(g, [[lx - 1.6, ly - 2], [lx + 1.6, ly - 2], [lx + 2.4, ly + 5], [lx - 2.4, ly + 5]], C.black, false); }
+      else {   // the key in the lock, its bow end-on: a short brass bar that turns from upright to flat
+        const r = cl01(o.key) * Math.PI / 2; g.save(); g.translate(lx, ly); g.rotate(r); rr(g, -2.6, -11, 5.2, 18, 2.4); g.fillStyle = TOK.brass; g.fill(); g.stroke(); circ(g, 0, -6, 1.3, C.black, false); g.restore();
       }
+      g.restore(); out.lock = { x: lx, y: ly }; out.keyhole = { x: lx, y: ly - 2 };
     }
-    faint(g, 0.3, () => { g.lineWidth = lw * 1.4; seg(g, 0, -H + 4, 0, -4); });   // the gutter
-    const left = Math.min(0, xe);
-    return { spine: { x: 0, y: 0 }, centre: { x: (left + W) / 2, y: -H / 2 }, top: { x: (left + W) / 2, y: -H }, leftEdge: { x: left, y: -H / 2 }, rightEdge: { x: W, y: -H / 2 }, w: W - left, h: H };
-  }
-
-  // ------------------------------------------------------------------ SHORT 02: the phone lying down
-  const PH = { L: 96, W: 48, D: 7, e: 24 * Math.PI / 180, r: 10 };
-  const NOTIF_RING = [[3.5, 0], [9, 2.2], [15, 1.5]];
-  function phoneFlatDraw(g, o, lw) {
-    const { L, W, D, e } = PH, dir = o.dir === -1 ? -1 : 1, t = o.t || 0, d = D2(t);
-    const total = (o.face === 'down' ? 1 : 0) + cl01(o.turn), a = Math.PI * total;
-    const ce = Math.cos(e), se = Math.sin(e), cy = -(D / 2) * ce;   // the cross-section's centre above the contact
-    const P = (yw, zd) => { const Y = yw * Math.cos(a) - zd * Math.sin(a), Z = yw * Math.sin(a) + zd * Math.cos(a); return cy - Z * ce - Y * se; };
-    const cam = [-ce, se], vis = n => n[0] * cam[0] + n[1] * cam[1] > 1e-6;
-    const rotN = (ny, nz) => [ny * Math.cos(a) - nz * Math.sin(a), ny * Math.sin(a) + nz * Math.cos(a)];
-    // the four long faces: screen (z+), back (z-), near edge (y-), far edge (y+)
-    const faces = [
-      { k: 'screen', n: rotN(0, 1), y: [P(-W / 2, D / 2), P(W / 2, D / 2)] }, { k: 'back', n: rotN(0, -1), y: [P(-W / 2, -D / 2), P(W / 2, -D / 2)] },
-      { k: 'edge', n: rotN(-1, 0), y: [P(-W / 2, -D / 2), P(-W / 2, D / 2)] }, { k: 'edge', n: rotN(1, 0), y: [P(W / 2, -D / 2), P(W / 2, D / 2)] }];
-    const shake = o.shake && buzzOn(o, d) >= 0 ? [1.2, -1.2, 0.8][buzzOn(o, d)] || 0 : 0;
-    g.save(); g.translate(shake, 0);
-    let screenBand = null;
-    // the glow rings first (behind), round the face-up silhouette
-    const cardU = o.notif ? cl01(o.notif.u) : 0, cardIn = cardU > 0;
-    const sv = faces[0], showScreen = vis(sv.n);
-    if (showScreen) { const y0 = Math.min(...sv.y), y1 = Math.max(...sv.y); screenBand = [y0, y1]; }
-    const nR = o.rings != null ? Math.max(0, Math.min(3, Math.round(o.rings))) : (cardIn && cardU >= 0.5 ? 3 : cardIn ? 1 : 0);
-    if (showScreen && nR > 0 && o.halo !== false) {
-      const pulse = [0, 1, 2, 1][Math.floor(d / 2) % 4], [y0, y1] = screenBand, k = (y1 - y0) / W;
-      g.save(); g.strokeStyle = TOK.glow;
-      for (let i = 0; i < nR; i++) { const [pad, w2] = NOTIF_RING[i], pp = pad + pulse * (i ? 1 : 0.4); g.lineWidth = i ? Math.max(w2 * lw / 2.5, 0.8) : 2 * pad * k + 1; rr(g, -L / 2 - pp, y0 - pp * Math.max(k, 0.35), L + 2 * pp, y1 - y0 + 2 * pp * Math.max(k, 0.35), [{ x: PH.r + pp, y: Math.max(2, (PH.r + pp) * k) }]); g.stroke(); }
+    if (o.impact != null && o.impact !== false && +o.impact < 1) {   // the clink: 2 drawings of glint
+      const big = +o.impact < 0.5, r = big ? 16 : 8; g.save(); g.strokeStyle = line; g.lineWidth = lw * (big ? 1.4 : 1);
+      for (const sx of [-1, 1]) { const cx = sx * (w - 6), cy = -h + 2; for (const [dx, dy] of [[1, 0], [0, 1]]) seg(g, cx - dx * r, cy - dy * r, cx + dx * r, cy + dy * r); if (big) for (const [dx, dy] of [[0.7, 0.7], [0.7, -0.7]]) seg(g, cx - dx * r * 0.45, cy - dy * r * 0.45, cx + dx * r * 0.45, cy + dy * r * 0.45); }
+      if (big) for (const sx of [-1, 1]) for (const a of [-0.5, 0.1]) { const bx = sx * (w + 8); seg(g, bx, -4 + a * 10, bx + sx * 14, -8 + a * 22); }
       g.restore();
     }
-    for (const f of faces) {
-      if (!vis(f.n)) continue;
-      const y0 = Math.min(...f.y), y1 = Math.max(...f.y), h = y1 - y0; if (h < 0.3) continue;
-      const k = h / (f.k === 'edge' ? D : W), ry = Math.max(0.5, Math.min(h / 2, PH.r * k));
-      rr(g, -L / 2, y0, L, h, [{ x: Math.min(PH.r, L / 2), y: ry }]);
-      g.fillStyle = f.k === 'edge' ? '#3A3540' : C.black; g.fill(); g.lineWidth = lw * 0.8; g.strokeStyle = C.black; g.stroke();
-      if (f.k === 'screen') {
-        const ix = 4, iy = 3 * k; rr(g, -L / 2 + ix, y0 + iy, L - 2 * ix, h - 2 * iy, [{ x: 6, y: Math.max(0.5, Math.min((h - 2 * iy) / 2, 6 * k)) }]); g.fillStyle = TOK.screen; g.fill();
-        const nx = dir * (L / 2 - 6); g.fillStyle = C.black; rr(g, nx - 2.5, y0 + h / 2 - 7 * k, 5, 14 * k, 2.5 * Math.min(1, k)); g.fill();   // the notch at the top end
-        if (cardIn && h > 3) {
-          const stage = cardU < 0.25 ? 0 : cardU < 0.5 ? 1 : cardU < 0.6 ? 2 : 3, cl = 18, cw = W - 12, sq = stage === 2 ? [0.9, 1.06] : [1, 1];
-          const off = [0.62, 0.28, 0, 0][stage] * (cl + 6), cxm = dir * (L / 2 - 10 - cl / 2) + dir * off;
-          g.save(); rr(g, -L / 2 + ix, y0 + iy, L - 2 * ix, h - 2 * iy, 4); g.clip();
-          const cwP = cw * k * sq[1], clP = cl * sq[0], yc = y0 + h / 2;
-          rr(g, cxm - clP / 2, yc - cwP / 2, clP, cwP, [{ x: 3, y: Math.max(0.5, 3 * k) }]); g.fillStyle = C.white; g.fill();
-          g.strokeStyle = TOK.glow; g.lineWidth = Math.max(1.1, 2.4 * lw / 2.5); g.stroke();
-          g.fillStyle = '#9A958C'; for (const [fx, fw] of [[-4, 0.7], [3, 0.45]]) { const bx = cxm + dir * fx; rr(g, bx - 1.6, yc - cwP * fw / 2, 3.2, cwP * fw, 1.4); g.fill(); }   // two grey bars, no app
-          g.restore();
-          screenBand.card = { x: cxm, y: yc, w: clP, h: cwP };
-        }
-      }
-      if (f.k === 'back' && h > 4) { const bx = dir * (L / 2 - 16); g.fillStyle = '#34303A'; rr(g, bx - 9, y0 + h / 2 - 10 * k, 18, 20 * k, [{ x: 4, y: Math.max(0.5, 4 * k) }]); g.fill(); }   // the camera bump, plain
-    }
-    // the buzz: the café bell's ring lines, two arcs at each end
-    const bd = buzzOn(o, d);
-    if (showScreen && bd >= 0 && bd < 3) {
-      const cyF = screenBand ? (screenBand[0] + screenBand[1]) / 2 : cy;
-      g.save(); g.strokeStyle = o.lines ? col(o.lines) : TOK.glow; g.lineWidth = Math.max(lw * 1.2, 1.1); g.globalAlpha *= 1 - bd / 5;
-      for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { const R = L / 2 + 8 + bd * 5 + i * 9; g.beginPath(); g.ellipse(0, cyF, R, R * 0.55, 0, sd > 0 ? -0.42 : Math.PI - 0.42, sd > 0 ? 0.42 : Math.PI + 0.42); g.stroke(); }
-      g.restore();
-    }
-    g.restore();
-    const out = { centre: { x: 0, y: cy }, top: { x: 0, y: Math.min(...faces.map(f => Math.min(...f.y))) }, ends: [{ x: -L / 2, y: cy }, { x: L / 2, y: cy }] };
-    if (screenBand && screenBand.card) out.card = screenBand.card;
     return out;
   }
-  // which buzz drawing this is (0-5), or -1 for none: default = while the card is in, out over 3 drawings then 3 still
-  function buzzOn(o, d) {
-    if (o.buzz === false) return -1;
-    if (typeof o.buzz === 'number') { const k = Math.floor(cl01(o.buzz) * 6 - 1e-6); return o.buzz > 0 && k < 6 ? Math.max(0, k) : -1; }
-    if (!(o.notif && cl01(o.notif.u) >= 0.25) && o.buzz !== true) return -1;
-    return Math.floor(d / 2) % 6;
+  // POPW's vitrine glass (glassCase) call for call; origin = the plinth top centre
+  function vitrineGlassDraw(g, o, lw) {
+    const w = (o.glassW || 236) / 2, h = o.glassH || 196, d = 14, a = o.glass === true || o.glass == null ? 1 : +o.glass, top = 0;
+    if (a <= 0) return null;
+    g.save(); g.globalAlpha *= a; g.strokeStyle = col(o.line, 'white'); g.lineWidth = lw;
+    g.fillStyle = hexA(C.white, 0.07); g.fillRect(-w, top - h, 2 * w, h);
+    g.save(); g.globalAlpha *= 0.45; g.lineWidth = lw * 0.6; g.strokeRect(-w + d, top - h - d * 0.6, 2 * w - 2 * d, h - d * 0.4);
+    for (const [x1, y1, x2, y2] of [[-w, top - h, -w + d, top - h - d * 0.6], [w, top - h, w - d, top - h - d * 0.6]]) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+    g.restore();
+    g.strokeRect(-w, top - h, 2 * w, h);
+    g.lineWidth = lw * 2.2; g.beginPath(); g.moveTo(-w - 4, top - h); g.lineTo(w + 4, top - h); g.stroke();
+    g.lineWidth = lw * 1.1; g.globalAlpha *= 0.55; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-w + 22, top - h * 0.32); g.lineTo(-w + 22 + h * 0.3, top - h + 24); g.moveTo(-w + 40, top - h * 0.5); g.lineTo(-w + 40 + h * 0.16, top - h + 30); g.stroke();
+    g.restore();
+    return { top: { x: 0, y: top - h }, base: { x: 0, y: 0 }, w: 2 * w, h };
+  }
+
+  // ------------------------------------------------------------------ W4 the key
+  function keyDraw(g, o, lw) {
+    g.save(); g.strokeStyle = C.black; g.lineWidth = lw * 0.8;
+    poly(g, [[5, -1.9], [27, -1.9], [27, 3.6], [24, 3.6], [24, 1.9], [21, 1.9], [21, 4.2], [18, 4.2], [18, 1.9], [5, 1.9]], TOK.ochre);   // shaft and bit
+    g.beginPath(); g.arc(0, 0, 7, 0, TAU); g.arc(0, 0, 2.6, 0, TAU, true); g.fillStyle = TOK.ochre; g.fill('evenodd'); g.stroke(); circ(g, 0, 0, 2.6, null);
+    faint(g, 0.5, () => { g.strokeStyle = TOK.brassDeep; g.lineWidth = lw * 0.6; g.beginPath(); g.arc(0, 0, 4.8, 0.3, 1.6); g.stroke(); });
+    g.restore();
+    return { bow: { x: 0, y: 0 }, grip: { x: 0, y: 0 }, tip: { x: 27, y: 0 } };
+  }
+
+  // ------------------------------------------------------------------ W5 the deal's cards
+  const CARD = { w: 600, h: 300 };
+  const CAPTION = { royal: ['ROYAL', 'WEDDING'], inauguration: ['INAUGURATION'], planets: ['PLANETARY', 'ALIGNMENT'] };
+  function scallopBorder(g, hw, hh, inset, lw) {   // a scalloped line round a rounded rect, like 'wedding'
+    const x0 = -hw + inset, y0 = -hh + inset, W = 2 * (hw - inset), H = 2 * (hh - inset), r = 18, n = 400, P = [];
+    const per = 2 * (W + H) - 8 * r + TAU * r;
+    const at = u => {   // point and outward normal at perimeter fraction u (clockwise from the top-left corner's end)
+      let d = u * per; const sides = [[W - 2 * r, 'top'], [Math.PI / 2 * r, 'c1'], [H - 2 * r, 'right'], [Math.PI / 2 * r, 'c2'], [W - 2 * r, 'bottom'], [Math.PI / 2 * r, 'c3'], [H - 2 * r, 'left'], [Math.PI / 2 * r, 'c0']];
+      for (const [l, k] of sides) { if (d <= l) {
+        if (k === 'top') return [x0 + r + d, y0, 0, -1]; if (k === 'right') return [x0 + W, y0 + r + d, 1, 0]; if (k === 'bottom') return [x0 + W - r - d, y0 + H, 0, 1]; if (k === 'left') return [x0, y0 + H - r - d, -1, 0];
+        const c = { c1: [x0 + W - r, y0 + r, -Math.PI / 2], c2: [x0 + W - r, y0 + H - r, 0], c3: [x0 + r, y0 + H - r, Math.PI / 2], c0: [x0 + r, y0 + r, Math.PI] }[k], a = c[2] + d / r;
+        return [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r, Math.cos(a), Math.sin(a)]; } d -= l; }
+      return [x0 + r, y0, 0, -1];
+    };
+    const bumps = Math.round(per / 26);
+    for (let i = 0; i <= n; i++) { const u = i / n, [x, y, nx, ny] = at(u), b = 2.2 * Math.cos(u * bumps * TAU); P.push([x + nx * b, y + ny * b]); }
+    faint(g, 0.6, () => { g.lineWidth = lw * 0.7; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke(); });
+  }
+  function crownPicto(g, cx, cy, k, lw) {   // a pictogram crown: band, terracotta cap, ochre arches, a cross on top
+    g.save(); g.translate(cx, cy); g.scale(k, k); g.lineWidth = lw / k; g.strokeStyle = C.black;
+    g.beginPath(); g.moveTo(-38, -14); g.bezierCurveTo(-40, -50, 40, -50, 38, -14); g.closePath(); g.fillStyle = C.tomato; g.fill(); g.stroke();   // the cap
+    for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 40, -10); g.bezierCurveTo(sx * 42, -50, sx * 8, -60, 0, -56); g.lineWidth = lw * 2.6 / k; g.strokeStyle = C.black; g.stroke(); g.lineWidth = lw * 1.4 / k; g.strokeStyle = TOK.ochre; g.stroke(); }
+    g.strokeStyle = C.black; g.lineWidth = lw / k;
+    rr(g, -44, -16, 88, 22, 4); g.fillStyle = TOK.ochre; g.fill(); g.stroke();
+    faint(g, 0.6, () => { g.fillStyle = TOK.brass; g.fillRect(-43, -1, 86, 6); });
+    [[-28, C.tomato], [0, TOK.forest], [28, C.tomato]].forEach(([x, c]) => circ(g, x, -5, 4.2, c));
+    for (const x of [-15, 15]) circ(g, x, -5, 2.4, C.cream);
+    circ(g, 0, -62, 7, TOK.ochre); g.lineWidth = lw * 2.4 / k; seg(g, 0, -69, 0, -84); seg(g, -6, -78, 6, -78); g.lineWidth = lw * 1.2 / k; g.strokeStyle = TOK.ochre; seg(g, 0, -70, 0, -83); seg(g, -5, -78, 5, -78);
+    g.restore();
+  }
+  function cardFace(g, kind, o, lw) {
+    const hw = CARD.w / 2, hh = CARD.h / 2;
+    if (kind === 'back') {
+      rr(g, -hw, -hh, CARD.w, CARD.h, 12); g.fillStyle = TOK.forest; g.fill(); g.stroke();
+      g.save(); rr(g, -hw + 22, -hh + 22, CARD.w - 44, CARD.h - 44, 8); g.clip(); g.strokeStyle = TOK.ochre; g.lineWidth = lw * 0.9; g.globalAlpha *= 0.75;
+      for (let i = -20; i <= 20; i++) { seg(g, i * 34 - 200, -hh, i * 34 + 100, hh); seg(g, i * 34 + 100, -hh, i * 34 - 200, hh); } g.restore();
+      g.save(); g.strokeStyle = C.cream; g.lineWidth = lw * 1.2; rr(g, -hw + 22, -hh + 22, CARD.w - 44, CARD.h - 44, 8); g.stroke(); g.lineWidth = lw * 0.7; rr(g, -hw + 30, -hh + 30, CARD.w - 60, CARD.h - 60, 6); g.stroke(); g.restore();
+      return { caption: null };
+    }
+    rr(g, -hw, -hh, CARD.w, CARD.h, 12); g.fillStyle = col(o.colour, 'cream'); g.fill(); g.stroke();
+    scallopBorder(g, hw, hh, 16, lw);
+    // the pictogram, left; the caption, right
+    const px = -hw + 150, py = 6;
+    if (kind === 'royal') {
+      crownPicto(g, px, py - 32, 1.05, lw);
+      g.save(); for (const [stroke, w2] of [[C.black, 3.2], [TOK.ochre, 1.6]]) { g.strokeStyle = stroke; g.lineWidth = lw * w2; for (const dx of [-20, 20]) { g.beginPath(); g.arc(px + dx, py + 50, 30, 0, TAU); g.stroke(); } } g.restore();
+    } else if (kind === 'inauguration') {
+      // bunting: a sagging string of plain pennants (no flags, seals or emblems)
+      const bx0 = px - 100, bx1 = px + 100, by = x => py - 92 + 16 * (1 - ((x - px) / 100) ** 2);
+      g.save(); g.lineWidth = lw * 0.8; g.beginPath(); for (let x = bx0; x <= bx1; x += 4) { x === bx0 ? g.moveTo(x, by(x)) : g.lineTo(x, by(x)); } g.stroke(); g.restore();
+      const pc = [C.tomato, TOK.ochre, TOK.forest, C.white, C.tomato, TOK.ochre, TOK.forest];
+      pc.forEach((c, i) => { const x = bx0 + 14 + i * 28.6, y = by(x); poly(g, [[x - 11, y], [x + 11, y + 1], [x, y + 24]], c); });
+      // the lectern: a slanted top on a tapered stand, a plain front panel, a microphone on a short stalk
+      poly(g, [[px - 52, py - 14], [px + 52, py - 14], [px + 42, py + 2], [px - 42, py + 2]], TOK.ochre);
+      poly(g, [[px - 36, py + 2], [px + 36, py + 2], [px + 30, py + 104], [px - 30, py + 104]], TOK.forest);
+      rr(g, px - 46, py + 104, 92, 10, 3); g.fillStyle = TOK.forest; g.fill(); g.stroke();
+      faint(g, 0.55, () => { g.strokeStyle = C.cream; g.lineWidth = lw * 0.9; rr(g, px - 20, py + 22, 40, 60, 4); g.stroke(); });
+      g.save(); g.lineWidth = lw * 1.6; g.beginPath(); g.moveTo(px + 18, py - 14); g.quadraticCurveTo(px + 26, py - 40, px + 12, py - 52); g.stroke(); g.restore();
+      g.save(); g.translate(px + 10, py - 56); g.rotate(-0.5); rr(g, -6, -11, 12, 20, 6); g.fillStyle = C.black; g.fill(); g.restore();
+    } else if (kind === 'planets') {
+      g.save(); g.lineWidth = lw * 0.9; g.globalAlpha *= 0.8; seg(g, px - 118, py, px + 118, py); g.restore();
+      faint(g, 0.45, () => { for (const [sx, sy2] of [[-110, -80], [-40, -96], [60, -86], [104, -40], [-96, 70], [20, 92], [96, 76]]) circ(g, px + sx, py + sy2, 2.2, C.black, false); });
+      const P = [[-88, 22, C.tomato], [-30, 30, C.olive], [36, 20, C.sky], [92, 26, TOK.forest]];
+      P.forEach(([dx, r, c], i) => {
+        const x = px + dx;
+        if (i === 2) { g.save(); g.lineWidth = lw * 2.4; g.strokeStyle = C.black; g.beginPath(); g.ellipse(x, py, r * 1.9, r * 0.5, -0.22, Math.PI, TAU); g.stroke(); g.lineWidth = lw * 1.1; g.strokeStyle = TOK.ochre; g.stroke(); g.restore(); }
+        circ(g, x, py, r, c);
+        faint(g, 0.25, () => { g.fillStyle = C.white; g.beginPath(); g.arc(x - r * 0.3, py - r * 0.3, r * 0.42, 0, TAU); g.fill(); });
+        if (i === 2) { g.save(); g.lineWidth = lw * 2.4; g.strokeStyle = C.black; g.beginPath(); g.ellipse(x, py, r * 1.9, r * 0.5, -0.22, 0, Math.PI); g.stroke(); g.lineWidth = lw * 1.1; g.strokeStyle = TOK.ochre; g.stroke(); g.restore(); }
+      });
+    }
+    // the caption: Lato Black caps, 44 px at s 1 (shrunk only to fit), centred in the right part
+    const lines = CAPTION[kind] || [], cx = -hw + 300 + 135, maxW = 300;
+    g.save(); g.fillStyle = C.black; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let size = 44; const setF = () => { g.font = `900 ${size}px "Lato", Arial, sans-serif`; if ('letterSpacing' in g) g.letterSpacing = (size * 0.03).toFixed(2) + 'px'; };
+    setF(); const widest = Math.max(...lines.map(l => g.measureText(l).width)); if (widest > maxW) { size = Math.floor(44 * maxW / widest); setF(); }
+    const lh = size * 1.12, y0 = -(lines.length - 1) * lh / 2;
+    lines.forEach((l, i) => g.fillText(l, cx, y0 + i * lh + size * 0.04));
+    if ('letterSpacing' in g) g.letterSpacing = '0px';
+    g.restore();
+    return { caption: { x: cx - maxW / 2, y: y0 - size * 0.6, w: maxW, h: lh * lines.length, size } };
+  }
+  function card(g, x, y, s, o) {
+    o = o || {}; const p = o.pose, kind = ['royal', 'inauguration', 'planets', 'back'].includes(o.kind) ? o.kind : 'royal';
+    const o2 = p ? Object.assign({}, o, { rot: (o.rot || 0) + (p.rot || 0) }) : o;
+    return prop(g, x, y, s, o2, (g2, o3, lw) => {
+      g2.save(); if (p && (p.sx != null || p.sy != null)) g2.scale(p.sx == null ? 1 : p.sx, p.sy == null ? 1 : p.sy); if (p && p.skew) g2.transform(1, p.skew, 0, 1, 0, 0);
+      g2.strokeStyle = C.black; g2.lineWidth = lw;
+      const ex = cardFace(g2, kind, o3, lw); g2.restore();
+      return Object.assign({ centre: { x: 0, y: 0 }, w: CARD.w, h: CARD.h }, ex.caption ? { caption: ex.caption } : {});
+    });
+  }
+
+  // ------------------------------------------------------------------ W6 the crown jewels
+  function jewelsDraw(g, o, lw) {
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    if (o.cushion) { const ch = (POPW.EP01 && POPW.EP01.CUSHION_H) || 24; POPW.velvetCushion(g, 0, ch, 1, { lw }); }
+    // the orb, left
+    const ox = -58, oy = -32, orr = 28;
+    circ(g, ox, oy, orr, TOK.ochre);
+    g.save(); g.beginPath(); g.arc(ox, oy, orr, 0, TAU); g.clip(); g.fillStyle = TOK.brass; g.globalAlpha *= 0.55; g.beginPath(); g.arc(ox + 10, oy + 12, orr, 0, TAU); g.fill(); g.restore();
+    g.save(); g.lineWidth = lw * 2.6; seg(g, ox - orr + 2, oy + 2, ox + orr - 2, oy + 2); g.lineWidth = lw * 1.2; g.strokeStyle = TOK.brass; seg(g, ox - orr + 3, oy + 2, ox + orr - 3, oy + 2); g.restore();
+    g.save(); g.lineWidth = lw * 2.6; g.beginPath(); g.arc(ox, oy + 2, orr - 2, Math.PI, TAU); g.stroke(); g.restore();
+    circ(g, ox, oy + 2, 4.2, C.tomato); circ(g, ox - 16, oy + 2, 2.4, C.cream); circ(g, ox + 16, oy + 2, 2.4, C.cream);
+    g.save(); g.lineWidth = lw * 3; seg(g, ox, oy - orr, ox, oy - orr - 22); seg(g, ox - 8, oy - orr - 14, ox + 8, oy - orr - 14); g.lineWidth = lw * 1.5; g.strokeStyle = TOK.ochre; seg(g, ox, oy - orr - 1, ox, oy - orr - 21); seg(g, ox - 7, oy - orr - 14, ox + 7, oy - orr - 14); g.restore();
+    faint(g, 0.3, () => { g.fillStyle = C.white; g.beginPath(); g.arc(ox - 9, oy - 10, 7, 0, TAU); g.fill(); });
+    // the crown, right of centre
+    crownPicto(g, 30, -2, 1.0, lw);
+    // the sceptre, lying across the front of the cushion
+    g.save(); g.translate(-94, -6); g.rotate(-0.07);
+    rr(g, 0, -4, 168, 8, 4); g.fillStyle = TOK.brass; g.fill(); g.stroke();
+    for (const bx of [30, 100]) { rr(g, bx, -6, 10, 12, 2); g.fillStyle = TOK.ochre; g.fill(); g.stroke(); }
+    circ(g, -2, 0, 6, TOK.ochre);
+    poly(g, [[166, -9], [180, 0], [166, 9]], TOK.ochre); circ(g, 186, 0, 9, TOK.ochre); circ(g, 186, 0, 3.6, C.tomato);
+    g.lineWidth = lw * 2.4; seg(g, 195, 0, 208, 0); seg(g, 202, -6, 202, 6); g.lineWidth = lw * 1.2; g.strokeStyle = TOK.ochre; seg(g, 196, 0, 207, 0); seg(g, 202, -5, 202, 5);
+    g.restore();
+    return { top: { x: 30, y: -86 }, crown: { x: 30, y: -40 }, orb: { x: ox, y: oy }, sceptre: { x: -6, y: -12 } };
+  }
+  function jewelsInCase(g, res, o) {
+    o = o || {}; const a = res && res.anchors, v = a && a.vitrines && a.vitrines.find(q => q.item === 'shoes'); if (!v) return null;
+    const ex = (a.shoeSpot && a.shoeSpot.scale) || 1, lw = o.lw != null ? o.lw : 2.75;
+    const jewels = prop(g, v.x, v.y, ex, { lw }, (g2, o2, l) => jewelsDraw(g2, {}, l));
+    const glass = prop(g, v.x, v.top, ex, { lw }, (g2, o2, l) => vitrineGlassDraw(g2, o, l));
+    return { jewels, glass };
   }
 
   POPW.shorts = {
-    TOK, LAV,
-    stackItem, lapStack, KINDS: Object.keys(NEW_KINDS),
-    book: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o2, lw) => bookDraw(g, o2, lw)),
-    phoneFlat: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o2, lw) => phoneFlatDraw(g, o2, lw)),
+    TOK, WIN, CARD,
+    form, windowOpen,
+    glassHood: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => glassHoodDraw(g2, o2, lw)),
+    vitrineGlass: (g, x, y, s, o) => prop(g, x, y, s, Object.assign({ lw: 2.75 }, o), (g2, o2, lw) => vitrineGlassDraw(g2, o2, lw)),
+    key: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => keyDraw(g2, o2, lw)),
+    card,
+    crownJewels: (g, x, y, s, o) => prop(g, x, y, s, o, (g2, o2, lw) => jewelsDraw(g2, o2, lw)),
+    jewelsInCase,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
