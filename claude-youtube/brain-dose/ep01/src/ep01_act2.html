@@ -678,7 +678,7 @@ function buildCues() {
   const C = EP.cueSheet({ act: ACT_N });
   for (const s of SHOTS) C.cut(s.id, s.t0, s.what);
   C.cue('cork.squeak', T.borrow, 'foley', '"borrow": the cork squeaks, the bottle wiggles (4 drawings)');
-  C.cue('cam.tilt', T.tilt0, 'camera', 'the camera tilts over the bottle onto the table (lands on "bottle")');
+  C.cue('cam.tilt', T.tilt0, 'camera', 'v2: right after the cork wiggle on "borrow" the camera tilts over the bottle and rides the narration onto the table (lands on "bottle"); a slow creep in from the cut before it');
   C.cue('table.land', T.tilt1, 'sync', '"bottle": the overhead dinner is complete');
   C.cue('tag.imagined', T.tagIn, 'sync', 'IMAGINED SCENARIO tag (stays through §4)');
   C.cue('friend.in', T.friendIn, 'foley', '"a friend": the friend slides into the far chair (chair scrape)');
@@ -754,7 +754,7 @@ function buildCues() {
   C.onesOf('usher_wobble_v2', T.wobble, 'kepi wobble');
   C.cue('invite.in', T.invIn, 'foley', 'a tiny wedding invitation flutters down ...');
   C.cue('invite.land', T.invLand, 'foley', '... onto the lectern (a paper tick)');
-  C.cue('guard.stamp', STAMP_HIT, 'foley', 'NOT TODAY: the stamp slams (the clean final gag; held, proud, to "There")');
+  C.cue('guard.stamp', STAMP_HIT, 'foley', 'NOT TODAY: the stamp slams, in the close insert (6x, 3818-3866: the wind-up leaves frame, the slam comes down into it; give it weight), then proud, stamp behind his back, to "There"');
   C.onesOf('stamp_v2', T.stamp7, 'stamp');
   C.cue('guard.off', T.walkOff, 'foley', '"There are": the guard walks off right');
   C.cue('trolley.in', T.trolley, 'foley', 'the cake trolley rolls in from the right (wheels)');
