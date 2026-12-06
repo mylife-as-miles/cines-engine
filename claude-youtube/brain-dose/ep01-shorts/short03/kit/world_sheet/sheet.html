@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Short 03 sets</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2840" height="2700"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../world.js"></script>
+<script>
+'use strict';
+// Short 03 set sheet: the four setups at 9:16 (stand-ins dashed, Cast draws the real cast) + the props.
+// ?guides=1 overlays the sheet-07 safe areas on the set panels.
+const Q = new URLSearchParams(location.search), GUIDES = Q.get('guides') === '1';
+const S3 = POPW.short03, T = S3.TOK, FW = 1080, FH = 1920;
+const cv = document.getElementById('c'), G = cv.getContext('2d');
+function frame(fn) { const c = document.createElement('canvas'); c.width = FW; c.height = FH; const g = c.getContext('2d'); fn(g); if (GUIDES) S3.guides(g, { alpha: 0.9 }); return c; }
+function txt(s, x, y, size, o) { o = o || {}; G.save(); G.font = `${o.w || 700} ${size}px Lato, sans-serif`; G.fillStyle = o.c || '#23432F'; G.textAlign = o.a || 'left'; if ('letterSpacing' in G) G.letterSpacing = (o.sp || 0) + 'px'; G.fillText(s, x, y); G.restore(); }
+function stand(g, x, y, h, f, label, c) { POPW.standIn(g, x, y, h, { kind: 'sam', facing: f, colour: c || '#F3E6C8', alpha: 0.12, lw: 3 }); if (label) { g.save(); g.font = '700 30px Lato'; g.fillStyle = c || '#F3E6C8'; g.textAlign = 'center'; g.fillText(label, x, y - h * 0.45); g.restore(); } }
+function dashCircle(g, x, y, r, c) { g.save(); g.strokeStyle = c || '#F3E6C8'; g.lineWidth = 4; g.setLineDash([16, 12]); g.beginPath(); g.ellipse(x, y, r, r * 0.58, 0, 0, Math.PI * 2); g.stroke(); g.restore(); }
+function dots(g, b) { g.save(); g.fillStyle = T.ink; for (const k of [-1, 0, 1]) { g.beginPath(); g.arc(b.cx + k * 56, b.cy, 15, 0, 7); g.fill(); } g.restore(); }
+function note(g, s, x, y) { g.save(); g.font = '700 26px Lato'; g.fillStyle = '#F3E6C8'; g.globalAlpha = 0.85; g.fillText(s, x, y); g.restore(); }
+
+async function main() {
+  await Promise.all([POPW.ready, BDR.fonts()]);
+  POPW.setPalette('editorial');
+  G.fillStyle = '#FAF6EC'; G.fillRect(0, 0, cv.width, cv.height);
+  BDR.wordmark(G, 60, 92, 52);
+  txt('SHORT 03 / SETS', cv.width - 60, 92, 30, { w: 900, a: 'right', sp: 3 });
+  txt('Why Eye Contact Makes Your Mind Go Blank', 60, 168, 56, { w: 900 });
+  txt('four sets at 9:16 (1080 x 1920, shown at 0.4) · cream line art 2.75 px on flat fields · stand-ins dashed (Cast draws the cast) · POPW.short03, short03/kit/world.js' + (GUIDES ? ' · safe areas: sheet 07' : ''), 60, 214, 26, { w: 400, c: '#6B6470' });
+
+  const panels = [];
+  // 1a. conversation, ECU (0-7.5 s)
+  panels.push(['1 · CONVERSATION · ECU', 'plain plum; text above 500 / below 1160', frame(g => {
+    const r = S3.conversation(g, { framing: 'ecu' }), e = r.anchors.eyes;
+    dashCircle(g, e.L.x, e.L.y, e.r); dashCircle(g, e.R.x, e.R.y, e.r);
+    note(g, 'eyes L (275, 820)  R (805, 820)  r 230', 220, 1080);
+  })]);
+  // 1b. conversation, two-shot
+  panels.push(['1 · CONVERSATION · TWO-SHOT', 'lamp, window, rail; bubble zones clear', frame(g => {
+    const r = S3.conversation(g, { framing: 'two' }), A = r.anchors;
+    stand(g, 330, 2025, 1167, 1, 'SAM', '#F3E6C8'); stand(g, 750, 2025, 1167, -1, 'PARTNER', '#F3E6C8');
+    r.front();
+    const lost = S3.speechBubble(g, A.bubbleLost.x, A.bubbleLost.y, 380, 250, { rot: A.bubbleLost.rot, tail: [190, 760] });
+    g.save(); g.globalAlpha = 0.35; g.fillStyle = T.plum; g.fillRect(0, 0, 1080, 1920); g.restore();
+    const b = S3.speechBubble(g, A.bubble.x, A.bubble.y, A.bubble.w, A.bubble.h, { tail: [392, 830] }); dots(g, b.box);
+    g.save(); g.fillStyle = '#C4553D'; g.beginPath(); g.arc(b.grip.x, b.grip.y, 10, 0, 7); g.fill(); g.restore();
+  })]);
+  // 2. pupil wall
+  panels.push(['2 · PUPIL ESCAPE', 'horizon 1250; wall x 300-820, y 1050-1250', frame(g => {
+    const r = S3.pupilWall(g, {}), A = r.anchors;
+    dashCircle(g, A.eye.x, A.eye.y, 300);
+    g.save(); g.fillStyle = T.ink; for (const p of A.peek) { g.beginPath(); g.arc(p.x, p.y + 4, 30, 0, 7); g.fill(); } g.restore();
+    r.front();
+    note(g, 'giant eye (Cast) at (540, 520)', 330, 900);
+    note(g, 'pupils duck behind: hideY 1050', 340, 1330);
+  })]);
+  // 3. examiner
+  panels.push(['3 · EXAMINER', 'slate; table 1230; seats 300 / 800 at 1330', frame(g => {
+    const r = S3.examiner(g, {}), A = r.anchors;
+    stand(g, 300, 1700, 720, 1, 'SAM', '#F3E6C8'); stand(g, 800, 1700, 720, -1, 'EXAMINER', '#F3E6C8');
+    r.front();
+    S3.stack(g, A.piles.todo.x, A.piles.todo.y, 0.6, { n: 5 }); S3.stack(g, A.piles.done.x, A.piles.done.y, 0.6, { n: 2, seed: 4 });
+    S3.questionCard(g, 600, 990, 0.9, { level: 3, rot: -0.06 });
+    S3.sourceCard(g, 1, A.source.x, A.source.y); S3.tag(g, 'reconstruction', A.tag.x, A.tag.y);
+  })]);
+  // 4a. office, the eyes loom (27-33 s): drawers open, rattle; source [2] + tag at the alt spot under the ceiling
+  panels.push(['4 · INSIDE SAM\'S HEAD · LOOM', 'forest; cabinets + hatch + table; source at the alt spot', frame(g => {
+    const dr = new Array(16).fill(0); dr[1] = 1; dr[6] = 0.5; dr[11] = 1; dr[12] = 0.3;
+    const r = S3.office(g, { drawers: dr, inN: 5, outN: 0, rattle: 2, t: 1 }), A = r.anchors;
+    for (const w of A.workers) POPW.standIn(g, w.x, w.y, 300, { kind: 'worker', colour: '#F3E6C8', alpha: 0.12, lw: 3 });
+    r.front(); r.hatchFront();
+    dashCircle(g, A.eyes.cx - 250, A.eyes.cy, 230); dashCircle(g, A.eyes.cx + 250, A.eyes.cy, 230);
+    S3.sourceCard(g, 2, A.sourceAlt.x, A.sourceAlt.y); S3.tag(g, 'metaphor', A.tagAlt.x, A.tagAlt.y);
+    note(g, 'eyes zone (Cast): the cabinet bank', 300, 1160);
+  })]);
+  // 4b. office, the eyes withdraw into the hatch (34.4 s): the board swings in
+  panels.push(['4 · INSIDE SAM\'S HEAD · BOARD', 'eyes behind the hatch lip; GAZE AVERSION board', frame(g => {
+    const r = S3.office(g, { inN: 2, outN: 4 }), A = r.anchors;
+    for (const w of A.workers) POPW.standIn(g, w.x, w.y, 300, { kind: 'worker', colour: '#F3E6C8', alpha: 0.12, lw: 3 });
+    r.front();
+    dashCircle(g, 420, 330, 150); dashCircle(g, 660, 330, 150);
+    r.hatchFront();
+    S3.gazeBoard(g, {});
+    S3.wordCard(g, A.trays.out.drop.x + 30, A.trays.out.drop.y - 70, 1, { rot: 0.2 });
+  })]);
+
+  const k = 0.4, pw = FW * k, ph = FH * k, gap = 20, x0 = 60, y0 = 300;
+  panels.forEach(([t1, t2, c], i) => {
+    const x = x0 + i * (pw + gap);
+    txt(t1, x, y0 - 30, 22, { w: 900, c: '#7B5E8C', sp: 1.2 });
+    G.drawImage(c, x, y0, pw, ph);
+    txt(t2, x, y0 + ph + 30, 18, { w: 400, c: '#6B6470' });
+  });
+
+  // ---------------------------------------------------------------- props
+  const py = y0 + ph + 100;
+  txt('PROPS', 60, py, 30, { w: 900, c: '#7B5E8C', sp: 2 });
+  const box = (x, y, w, h, c) => { G.fillStyle = c; G.beginPath(); G.roundRect(x, y, w, h, 10); G.fill(); };
+  // the gaze screen CU, as a 9:16 frame
+  const gs = frame(g => {
+    g.fillStyle = T.slate; g.fillRect(0, 0, FW, FH);
+    const a = S3.gazeScreen(g, 560, 860, 1, { select: { direct: 1, averted: 0.5 } });
+    g.save(); g.strokeStyle = '#C4553D'; g.lineWidth = 3; for (const e of [a.topEyes, a.bottomEyes]) { g.strokeRect(e.x - e.w / 2, e.y - 24, e.w, 48); } g.restore();
+  });
+  const gy = py + 30; G.drawImage(gs, 60, gy, pw, ph);
+  txt('gazeScreen · top DIRECT, bottom AVERTED', 60, gy + ph + 34, 21, { w: 700, c: '#6B6470' });
+  txt('select: loop round the chosen word (3 drawings)', 60, gy + ph + 62, 21, { w: 400, c: '#6B6470' });
+
+  // question cards 0-4 + stacks
+  let bx = 60 + pw + 40; const bw = cv.width - bx - 60;
+  box(bx, gy, bw, 300, T.slate);
+  for (let l = 0; l <= 4; l++) { const cx = bx + 150 + l * 330; S3.questionCard(G, cx, gy + 140, 0.9, { level: l }); txt('level ' + l, cx, gy + 270, 22, { w: 700, a: 'center', c: '#F3E6C8' }); }
+  S3.stack(G, bx + bw - 190, gy + 150, 0.55, { n: 6 }); S3.stack(G, bx + bw - 190, gy + 250, 0.55, { n: 2, seed: 4 });
+  txt('stack n 6 / 2', bx + bw - 190, gy + 280, 22, { w: 700, a: 'center', c: '#F3E6C8' });
+  txt('questionCard (300 x 210) · density alone · "?" only · stack (edge-on)', bx, gy + 334, 21, { w: 400, c: '#6B6470' });
+
+  // speech bubble states (plum)
+  const sy2 = gy + 370; box(bx, sy2, bw, 330, T.plum);
+  const sb = [
+    ['centre', { tail: [bx + 170, sy2 + 300] }, 0],
+    ['squash 1.12 / .9', { tail: [bx + 500, sy2 + 300], squash: [1.12, 0.9] }, 1],
+    ['squash .96 / 1.04', { tail: [bx + 830, sy2 + 300], squash: [0.96, 1.04] }, 1],
+    ['lost: rot -8 deg', { rot: -8 * Math.PI / 180, tail: [bx + 1200, sy2 + 260] }, 0],
+  ];
+  sb.forEach(([label, o, num], i) => {
+    const cx = bx + 200 + i * 345, b = S3.speechBubble(G, cx, sy2 + 140, 300, 197, o);
+    if (num) { G.save(); G.font = '900 82px Lato'; G.fillStyle = T.ink; G.textAlign = 'center'; G.textBaseline = 'middle'; G.fillText('323', b.box.cx, b.box.cy + 4); G.restore(); }
+    G.save(); G.strokeStyle = '#C4553D'; G.setLineDash([6, 5]); G.lineWidth = 2; G.strokeRect(b.box.x, b.box.y, b.box.w, b.box.h); G.restore();
+    G.save(); G.fillStyle = '#C4553D'; G.beginPath(); G.arc(b.grip.x, b.grip.y, 8, 0, 7); G.fill(); G.restore();
+    txt(label, cx, sy2 + 318, 21, { w: 700, a: 'center', c: '#F3E6C8' });
+  });
+  const held = S3.speechBubble(G, 0, 0, 300, 197, { hold: [bx + bw - 120, sy2 + 230], rot: 0.1, tail: [bx + bw - 260, sy2 + 300] });
+  G.save(); G.strokeStyle = '#F3E6C8'; G.lineWidth = 3; G.beginPath(); G.arc(bx + bw - 120, sy2 + 230, 16, 0, 7); G.stroke(); G.restore();
+  txt('hold: grip on the hand', bx + bw - 240, sy2 + 318, 21, { w: 700, a: 'center', c: '#F3E6C8' });
+  txt('speechBubble(g, x, y, w, h, {tail, rot, squash, hold}) · paper fill · dashed = the text box it returns · dot = grip', bx, sy2 + 364, 21, { w: 400, c: '#6B6470' });
+
+  // office props (forest)
+  const oy = sy2 + 400; box(bx, oy, bw, 420, T.forest);
+  [[0, 0, 0, 0], [0, 0.5, 0, 0], [0, 1, 0, 0]].forEach((op, i) => { S3.cabinet(G, bx + 120 + i * 210, oy + 390, 0.62, { open: op }); });
+  txt('cabinet · drawer 0, .5, 1', bx + 330, oy + 412, 20, { w: 700, a: 'center', c: '#F3E6C8' });
+  S3.tray(G, bx + 760, oy + 250, 1, { n: 5, colour: 'terracotta' }); S3.tray(G, bx + 960, oy + 250, 1, { n: 1, colour: 'slate' });
+  txt('tray in / out', bx + 860, oy + 290, 20, { w: 700, a: 'center', c: '#F3E6C8' });
+  S3.wordCard(G, bx + 740, oy + 100, 1.4, { lines: 3 }); S3.wordCard(G, bx + 870, oy + 100, 1.4, { lines: 2, rot: 0.12 });
+  S3.wordCard(G, bx + 990, oy + 100, 1.4, { lines: 3, rot: -0.1 });
+  txt('wordCard 70 x 50 (shown 1.4x)', bx + 870, oy + 170, 20, { w: 700, a: 'center', c: '#F3E6C8' });
+  [null, 0, 1 / 12, 2 / 12].forEach((t, i) => {
+    G.save(); G.translate(bx + 1170 + (i % 2) * 330, oy + 30 + Math.floor(i / 2) * 200); G.scale(0.36, 0.36); G.translate(-510, -340);
+    G.strokeStyle = '#F6EEDC'; G.lineWidth = 2.75 / 0.36; G.beginPath(); G.moveTo(-20, 340); G.lineTo(1100, 340); G.stroke();
+    S3.gazeBoard(G, { t, lw: 2.75 / 0.36 }); G.restore();
+    txt(t == null ? 'board at rest' : 'swing drawing ' + Math.round(t * 12), bx + 1170 + (i % 2) * 330, oy + 170 + Math.floor(i / 2) * 200, 19, { w: 700, a: 'center', c: '#F3E6C8' });
+  });
+  txt('the GAZE AVERSION board: hung from the hatch lip · 3-drawing swing-in from its cue', bx, oy + 454, 21, { w: 400, c: '#6B6470' });
+
+  // source cards + tags (on slate and forest)
+  const ty = oy + 490; box(bx, ty, bw, 190, T.slate);
+  S3.sourceCard(G, 1, bx + 30, ty + 24); S3.tag(G, 'reconstruction', bx + 30, ty + 140);
+  S3.sourceCard(G, 2, bx + 950, ty + 24); S3.tag(G, 'metaphor', bx + 950, ty + 140);
+  txt('sourceCard(1 | 2) and tag(reconstruction | metaphor): BDR\'s own look, the script\'s text exactly', bx, ty + 224, 21, { w: 400, c: '#6B6470' });
+  window.FRAME_READY = true;
+}
+main().catch(e => { console.error(e && e.stack || e); window.FRAME_READY = true; });
+</script></body></html>

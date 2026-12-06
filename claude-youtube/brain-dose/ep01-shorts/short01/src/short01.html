@@ -91,7 +91,9 @@ B.recoil = q12(B.slam + 1 / 12);
 B.walkEnd = B.walkIn + Math.round((MARK.x - WRITE_X) / STRIDE) / 12;
 B.liftPair = B.lift + fod('lift_v2', 4) / 24;                  // the pair comes up out of the box
 B.cradle = B.lift + fod('lift_v2', 7) / 24;
-B.backStep = q12(B.putBack + 1.0);                             // after the put-back: two steps back
+B.pairIn = B.putBack + (has('put_back_v2') ? fod('put_back_v2', 4) : fod('lift_v2', 4)) / 24;   // the pair back in the box (the fingers open)
+const WRITE_PENUP = 18;                                        // write_v2's 'the pen up at the end of the line'
+B.backStep = q12(B.putBack + plen('put_back_v2') / 24);       // after put_back_v2 (its own small step back and guilty look): the steps back
 B.reach2Stop = B.reach2 + fod('reach_v2', 5) / 24, B.retreat2 = q12(B.reach2Stop + 0.42);
 B.retreat3 = q12(B.reach3 + fod('reach_v2', 3) / 24 + 0.17);
 function samA(t) {
@@ -109,13 +111,14 @@ function samA(t) {
     return Object.assign(base, { x: MARK.x, pose: 'stand_v2', t: t - B.recoil, expr: 'guilty' });
   }
   if (t < B.walkEnd) { const d = dr(t, B.walkIn); return Object.assign(base, { x: MARK.x - d * STRIDE, pose: 'walk', drawing: d % 8 }); }
-  if (t < B.lift) {
-    const p = poseOr('write_v2', 'stand_v2');
-    return Object.assign(base, { x: WRITE_X, pose: p, t: t - B.write, holdF: 'pen', standin: p !== 'write_v2' ? 'write_v2' : null });
+  if (t < B.lift) {   // write_v2 (Characters: a 20-drawing loop along one line; the paper unrolls past it); at the stamp: the pen up, held
+    const p = poseOr('write_v2', 'stand_v2'), o = { x: WRITE_X, pose: p, t: Math.max(0, t - B.write), standin: p !== 'write_v2' ? 'write_v2' : null };
+    if (p === 'write_v2' && t >= B.stampHit) o.drawing = WRITE_PENUP;
+    return Object.assign(base, o);
   }
   if (t < B.putBack) return Object.assign(base, { x: LIFT_X, pose: 'lift_v2', t: t - B.lift, inBox: t >= B.lift + fod('lift_v2', 1) / 24 && t < B.liftPair + 8 / 24, pair: t >= B.liftPair });
   if (t < B.backStep) {   // put_back_v2; until it lands: lift_v2 backwards from the cradle to the contact and out (a stand-in)
-    if (has('put_back_v2')) { const tl = t - B.putBack, d = POPP.drawingAt('put_back_v2', tl).drawing; return Object.assign(base, { x: LIFT_X, pose: 'put_back_v2', t: tl, inBox: d >= 1 && d <= 3, pair: d < 2 }); }
+    if (has('put_back_v2')) { const tl = t - B.putBack, d = POPP.drawingAt('put_back_v2', tl).drawing; return Object.assign(base, { x: LIFT_X, pose: 'put_back_v2', t: tl, inBox: d >= 1 && d <= 5, pair: d <= 3 }); }
     const seq = [7, 6, 5, 4, 3, 3, 2, 1, 0, 0, 0, 0], d = seq[Math.min(seq.length - 1, dr(t, B.putBack))];
     return Object.assign(base, { x: LIFT_X, pose: 'lift_v2', drawing: d, inBox: d >= 1 && d <= 5, pair: d >= 4, standin: 'put_back_v2', expr: 'guilty' });
   }
@@ -133,25 +136,37 @@ function samA(t) {
 
 // ------------------------------------------------------------------ the guard (shot A)
 const SLAM_POSE = 'form_slam_v2', STAMP_POSE = 'stamp_high_v2';
-const SLAM_AT = has(SLAM_POSE) ? (POPP._POSES[SLAM_POSE].slam != null ? POPP._POSES[SLAM_POSE].slam : 3) : 3;
-B.slam0 = q12(B.slam - (has(SLAM_POSE) ? fod(SLAM_POSE, SLAM_AT) : fod('stamp_v2', 3)) / 24);   // the pose starts so its SLAM lands on B.slam
-B.stamp0 = B.stamp, B.stampHit = q12(B.stamp + (has(STAMP_POSE) ? fod(STAMP_POSE, 3) : fod('stamp_v2', 3)) / 24);
-B.formTake = q12(B.zip + 4 / 12);                              // after the zip the guard takes his board back (under his arm)
+const SLAM_AT = 5, STAMP_AT = 3;                               // Characters: form_slam_v2 5 = SLAM, stamp_high_v2 3 = STAMP (both on 1s)
+const FORM_REL = (POPP.shorts && POPP.shorts.release(SLAM_POSE)) || 7;   // the drawing on which he lets go: the form stands on its own
+B.slam0 = q12(B.slam - fod(SLAM_POSE, SLAM_AT) / 24);         // the pose starts so its SLAM lands on B.slam
+B.formDown = B.slam0 + fod(SLAM_POSE, FORM_REL) / 24, B.slamEnd = B.slam0 + plen(SLAM_POSE) / 24;
+B.stamp0 = B.stamp, B.stampHit = B.stamp + fod(STAMP_POSE, STAMP_AT) / 24;   // frame-exact (the STAMP drawing is on 1s)
+B.formTake = q12(B.stamp0 + fod(STAMP_POSE, 6) / 24 + 4 / 24);  // then he takes his board back (at his side; until Characters' take drawings)
 B.winClose = q12(B.zip + 6 / 12);                              // and the sash comes down
 function guardA(t) {
   const base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1 };
-  if (t >= B.slam0 && t < B.slam0 + 2.2) { const p = poseOr(SLAM_POSE, 'stamp_v2'); return Object.assign(base, { pose: p, t: t - B.slam0, facing: -1, aimF: [FORM.x, FORM.y - 60], standin: p !== SLAM_POSE ? SLAM_POSE : null }); }
-  if (t >= B.stamp0 && t < B.formTake) { const p = poseOr(STAMP_POSE, 'stamp_v2'); return Object.assign(base, { pose: p, t: t - B.stamp0, facing: -1, holdF: 'stamp', standin: p !== STAMP_POSE ? STAMP_POSE : null }); }
+  if (t >= B.slam0 && t < B.slamEnd) { const tl = t - B.slam0; return Object.assign(base, { pose: poseOr(SLAM_POSE, 'guard_stand'), t: tl, holdF: formInHands(tl, CAM_W.scale) }); }
+  if (t >= B.stamp0 && t < B.formTake) return Object.assign(base, { pose: poseOr(STAMP_POSE, 'guard_stand'), t: t - B.stamp0 });
   return Object.assign(base, { pose: 'guard_stand', t, expr: t < B.slam0 ? 'proud' : 'deadpan' });
+}
+
+// the form in his hands through the slam (form_slam_v2 0-6): World's board 'held' at info.pairHeld, at the pose's angle and
+// foreshortening (POPP.shorts.held: deg, sy; sy .3 = flat at his chest)
+function formInHands(tl, k) {
+  const d = POPP.drawingAt(SLAM_POSE, tl).drawing, h = POPP.shorts && POPP.shorts.held(SLAM_POSE, d, 1);
+  return (gg, a) => { if (!a || !a.pair || !h) return a && a.pair; const c = P(a.pair), s = S * k;
+    gg.save(); gg.translate(c.x, c.y); gg.rotate(h.rot); gg.scale(1, h.sy == null ? 1 : h.sy);
+    if (kit('form')) WS.form(gg, 0, 100 * s, s, { pose: 'held', lw: 2.75 * k }); else S01.standin(gg, 'form', -70 * s, -100 * s, 140 * s, 200 * s);
+    gg.restore(); return a.pair; };
 }
 
 // ------------------------------------------------------------------ props (World's when delivered, else stand-ins)
 function drawForm(g, t, win) {
   // the form: World's clipboard, standing on the dresser in front of the box from the slam until the guard takes it back
-  if (t < B.slam || t >= B.formTake) return null;
+  if (t < B.formDown || t >= B.formTake) return null;
   const zip = t < B.zip ? null : clamp((dr(t, B.zip) + 1) / 3, 0, 1);   // .33 .67 1: the whole ribbon whips out
   const feed = t < B.feed ? 0 : dr(t, B.feed) * 14;                      // px of paper out of the clip, on 2s
-  const stamped = t < B.stampHit ? false : clamp((dr(t, B.stampHit) + 1) / 3, 0, 1);   // 135 / 92 / 100 %, on 2s
+  const stamped = t < B.stampHit - 1e-6 ? false : clamp((Math.floor((t - B.stampHit) * 24 + 1e-6) + 1) / 3, 0, 1);   // 135 / 92 / 100 %, on 1s with the STAMP
   if (kit('form')) return WS.form(g, FORM.x, FORM.y, S, { pose: 'standing', lean: FORM.lean, feed, ribbon: RIBBON, through: win ? win.glass : undefined, zip, stamped, t: fl12(t), lw: 2.75 });
   S01.standin(g, 'form', FORM.x - FORM.w / 2, FORM.y - FORM.h, FORM.w, FORM.h);
   if (feed > 0 && !(zip >= 1)) { const top = Math.max(WIN.y0 - 40, CLIP.y - feed); S01.standin(g, 'form ribbon', CLIP.x - FORM.w * 0.45, top, FORM.w * 0.9, CLIP.y - top); }
@@ -197,21 +212,25 @@ function wardrobeSet(g, t, cam, o) {
   if (kit('clearDish')) WS.clearDish(g, { x: cam.x, y: cam.y, scale: k });   // the key dish would sit under every glass hood: gone for the whole Short
   return W;
 }
-function figure(g, who, o, cam) {
+function figOpts(o, cam) {
   const k = cam.scale, fo = Object.assign({}, o, { x: cam.x + o.x * k, y: cam.y + o.y * k, scale: o.scale * k });
   for (const n of ['standin', 'inBox', 'pair', 'carry', 'floorPair', 'laces']) delete fo[n];
   if (o.seat) { fo.seat = { x: cam.x + o.seat.x * k, y: cam.y + o.seat.y * k, floor: cam.y + o.seat.floor * k }; fo.y = fo.seat.floor; delete fo.x; }
   if (o.aimF) fo.aimF = [cam.x + o.aimF[0] * k, cam.y + o.aimF[1] * k];
   if (o.pair) fo.holdF = (gg, a) => { if (a.pair) POPW.shoes(gg, a.pair[0], a.pair[1], k, { pose: 'display', lw: 2.75 * k }); return a.pair; };
-  const info = POPP.figure(g, who, fo);
+  return fo;
+}
+function figure(g, who, o, cam) {
+  const info = POPP.figure(g, who, figOpts(o, cam));
   if (o.standin) tagStandin(g, o.standin, P(info.head).x, P(info.head).y - 30);
   return info;
 }
+const probeFig = (who, o, cam) => POPP.figure(S01.ctx4(), who, figOpts(o, cam));   // the same figure, drawn nowhere: its anchors
 function shotA(t, g) {
   const cam = CAM_W;
-  const lifted = t >= B.liftPair && t < B.putBack + fod('lift_v2', 4) / 24;
+  const lifted = t >= B.liftPair && t < B.pairIn;
   const W = wardrobeSet(g, t, cam, { contents: lifted ? 'empty' : 'shoes' });
-  const sam = samA(t), gd = guardA(t), formUp = t >= B.slam && t < B.formTake;
+  const sam = samA(t), gd = guardA(t), formUp = t >= B.slam0 && t < B.formTake;
   if (W.front && formUp) W.front();                               // World: the box front first, the form stands in front of it
   withCam(g, cam, () => { const win = windowOpen(g, t, 'back'); drawForm(g, t, win); windowOpen(g, t, 'front'); });
   if (W.front && !sam.inBox && !formUp) W.front();
@@ -276,9 +295,10 @@ function shotB(t, g) {
   { const hz = g.createLinearGradient(0, 180, 0, 620); hz.addColorStop(0, BT.cream); hz.addColorStop(0.55, BT.cream + 'E0'); hz.addColorStop(1, BT.cream + '00');
     g.fillStyle = hz; g.fillRect(0, 0, 1080, 620); g.fillStyle = BT.cream; g.fillRect(0, 0, 1080, 180); }
   const L = spiralLanding(st, drift);
-  const p = poseOr('exhausted_v2', 'stand_v2'), tl = t - B.spiral;
-  const o = { x: L.x, y: L.y, scale: S * 0.9, facing: -1, pose: p, t: tl, shoes: 'socks', expr: t >= B.lookUp ? 'wistful' : 'strain',
-    mod: p === 'stand_v2' ? { lean: 14, head: { tilt: t >= B.lookUp ? -12 : 18 } } : undefined, standin: p !== 'exhausted_v2' ? 'exhausted_v2' : null };
+  // Characters: exhausted_v2 (hands on knees, a 4-drawing breath loop), then exhausted_up_v2 at lookUp (half up, looks up the stair)
+  const up = t >= B.lookUp, p = up ? poseOr('exhausted_up_v2', 'stand_v2') : poseOr('exhausted_v2', 'stand_v2');
+  const o = { x: L.x, y: L.y, scale: S * 0.9, facing: -1, pose: p, t: up ? t - B.lookUp : t - B.spiral, shoes: 'socks',
+    standin: p === 'stand_v2' ? 'exhausted_v2' : null };
   figure(g, 'sam', o, { x: 0, y: 0, scale: 1 });
   if (t >= B.term - 2 / 12) BDR.label(g, 'THE', 90, 330, { role: 'kicker', colour: BT.plum });
   if (t >= B.term) BDR.label(g, 'SPECIALNESS SPIRAL', 90, 396, { role: 'label', colour: BT.forest, size: 56 });
@@ -293,16 +313,48 @@ const CARDS = [
   { kind: 'planets', text: 'PLANETARY ALIGNMENT', at: { x: 640, y: 860 }, rot: -0.02, t: B.deal3 },
 ];
 const CARD = { w: 600, h: 300, s: 0.82, fly: 6 };
-const DEAL_POSE = 'deal_v2', DEAL_REL = 3;                    // the release drawing of each deal (Characters: info.propF)
-function guardC(t) {
-  const p = poseOr(DEAL_POSE, 'guard_stand'), base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1, pose: p, expr: 'proud', standin: p !== DEAL_POSE ? DEAL_POSE : null };
-  return Object.assign(base, { t: t - B.deal });
+// Characters' deal_v2: three 6-drawing deals (thumb one off, THE FLICK and the RELEASE on 1s, follow-through, back to the
+// deck, a proud hold). Each deal plays from its own start so its follow-through (drawing 3: the card in the air) lands on
+// the card's beat; between deals he holds the proud drawing. The card leaves from the RELEASE drawing's info.propF.
+const DEAL_POSE = 'deal_v2', DEAL_REL = (POPP.shorts && POPP.shorts.release(DEAL_POSE)) || [2, 8, 14];
+const DEAL_FR = i => fod(DEAL_POSE, 6 * i + 3) - fod(DEAL_POSE, 6 * i);   // frames from a deal's start to its launch (4)
+CARDS.forEach((c, i) => { c.seg0 = c.t - DEAL_FR(i) / 24; });
+function dealAt(t) {   // {d: the pose drawing, i: the deal (-1 before the first)}
+  let i = -1; CARDS.forEach((c, j) => { if (t >= c.seg0 - 1e-6) i = j; });
+  if (i < 0) return { d: 5, i };
+  const f = Math.floor((t - CARDS[i].seg0) * 24 + 1e-6), ex = S01.expo(DEAL_POSE); let acc = 0;
+  for (let d = 6 * i; d < 6 * i + 6; d++) { if (f < acc + ex[d].frames) return { d, i }; acc += ex[d].frames; }
+  return { d: 6 * i + 5, i };
 }
-function cardAt(c, t, from) {   // flies from the guard's hand to its spot over CARD.fly drawings, flipping face-up halfway
+let CARD_W = null;   // the in-hand card's page width (the rig's card frame on drawing 0), for the deck and the launch: probed once
+function cardW() {
+  if (CARD_W != null) return CARD_W;
+  let w = 0; probeFig('guard', { x: GUARD.x, y: GUARD.y, scale: S, facing: 1, pose: DEAL_POSE, drawing: 0, t: 0, holdF: (gg, a) => { if (a && a.card) w = a.card.w; return a && a.pair; } }, CAM_C);
+  return (CARD_W = w || 90 * CAM_C.scale);
+}
+function guardC(t) {
+  const p = poseOr(DEAL_POSE, 'guard_stand'), base = { x: GUARD.x, y: GUARD.y, scale: S, facing: 1, pose: p, t: t - B.deal, standin: p !== DEAL_POSE ? DEAL_POSE : null };
+  if (p !== DEAL_POSE) return base;
+  const { d, i } = dealAt(t), inHand = i >= 0 && d % 6 <= 2, deckN = i < 0 ? 3 : 2 - i, k = CAM_C.scale;
+  return Object.assign(base, { drawing: d,
+    holdF: (gg, a) => { const c = a && a.card; if (!c || !inHand) return a && a.pair;
+      if (kit('card')) WS.card(gg, c.x, c.y, c.w / 600, { kind: 'back', rot: c.rot, pose: { sy: c.sy }, lw: 2.2 * k }); return a.pair; },
+    holdB: (gg, a) => { if (!a || !a.pair || deckN <= 0) return a && a.pair; const q = P(a.pair), w = cardW();
+      for (let n = deckN - 1; n >= 0; n--) if (kit('card')) WS.card(gg, q.x - n * 2 * k, q.y - n * 3 * k, w / 600, { kind: 'back', rot: -0.35, lw: 2.2 * k });
+      return a.pair; } });
+}
+const LAUNCH = [];   // per card: where it leaves the hand (the RELEASE drawing's propF), its size and angle there
+function launchOf(i) {
+  if (LAUNCH[i]) return LAUNCH[i];
+  const rel = Array.isArray(DEAL_REL) ? DEAL_REL[i] : 6 * i + 2, info = probeFig('guard', { x: GUARD.x, y: GUARD.y, scale: S, facing: 1, pose: DEAL_POSE, drawing: rel, t: 0 }, CAM_C);
+  const h = POPP.shorts && POPP.shorts.held(DEAL_POSE, rel, 1), p = P(info.propF) || P(info.handF);
+  return (LAUNCH[i] = { x: p.x, y: p.y, rot: h ? h.rot : -0.6, s: cardW() / 600 });
+}
+function cardAt(c, t, from) {   // flies from the release point to its spot over CARD.fly drawings, flipping face-up halfway
   const d = dr(t, c.t); if (d < 0) return null;
   const u = Math.min(1, (d + 1) / CARD.fly), e = easeOut(u), x = lerp(from.x, c.at.x, e), y = lerp(from.y, c.at.y, e) - Math.sin(u * Math.PI) * 120;
   const sx = u < 1 ? Math.abs(Math.cos(u * Math.PI)) : 1, face = u >= 0.5;
-  return { x, y, rot: lerp(-0.6, c.rot, e), sx: Math.max(0.08, sx), s: lerp(0.3, CARD.s, e), face, landed: u >= 1 };
+  return { x, y, rot: lerp(from.rot, c.rot, e), sx: Math.max(0.08, sx), s: lerp(from.s, CARD.s, e), face, landed: u >= 1 };
 }
 function drawCard(g, c, st) {
   if (kit('card')) { WS.card(g, st.x, st.y, st.s, { kind: st.face ? c.kind : 'back', rot: st.rot, pose: { sx: st.sx }, lw: 2.6 }); return; }
@@ -322,9 +374,8 @@ function shotC(t, g) {
   if (W.front) W.front();
   withCam(g, cam, () => drawCase(g, 0, DTOP, t, {}));
   const gd = guardC(t);
-  const info = figure(g, 'guard', gd, cam);
-  const hand = P(info.propF) || P(info.handF);
-  for (const c of CARDS) { const st = cardAt(c, t, hand); if (st) drawCard(g, c, st); }
+  figure(g, 'guard', gd, cam);
+  CARDS.forEach((c, i) => { const st = cardAt(c, t, launchOf(i)); if (st) drawCard(g, c, st); });
 }
 
 // ------------------------------------------------------------------ D: the wardrobe again: Tuesday, the key, the pair to the bench
@@ -427,6 +478,7 @@ function cues() {
   SHOTS.forEach(s => C.cut(s.id, s.t0, s.what));
   C.cue('sam.reach', B.reach, 'sync', 'Sam reaches for the yellow pair; his hand stops short');
   C.cue('form.slam', B.slam, 'foley', 'the guard slams the form down on the dresser: a flat paper slap, hard (the stamp family; no words)');
+  C.onesOf(SLAM_POSE, B.slam0, 'form slam'); C.onesOf(STAMP_POSE, B.stamp0, 'stamp'); C.window1s('stamp mark', B.stampHit, B.stampHit + 3 / 24);
   C.onesOf('retreat_v2', B.recoil, 'retreat'); C.cue('sam.recoil', B.recoil, 'foley', 'Sam snaps his hand back (a small cloth whip)');
   C.cue('paper.unroll', B.feed, 'foley', 'the form starts to unroll up out of the clip as he writes (a soft paper unroll, continuous to the zip)');
   C.cue('paper.window', B.feed + (CLIP.y - WIN.y1) / 14 / 12, 'foley', 'the paper reaches the open window and goes out through it');
@@ -440,7 +492,7 @@ function cues() {
   C.cue('spiral.morph', B.morph, 'sync', 'the cases stretch up into a spiral stair (8 drawings)');
   C.cue('spiral.term', B.term, 'sync', 'THE SPECIALNESS SPIRAL appears');
   C.cue('sam.lookUp', B.lookUp, 'sync', 'Sam, winded, looks up the stair');
-  CARDS.forEach((c, i) => { C.cue('card.deal' + (i + 1), c.t, 'foley', 'the guard flicks card ' + (i + 1) + ' (' + c.text + ') off the deck'); C.cue('card.land' + (i + 1), c.t + CARD.fly / 12, 'foley', c.text + ' lands (card slap, soft)'); });
+  CARDS.forEach((c, i) => { C.cue('card.deal' + (i + 1), c.seg0 + (DEAL_FR(i) - 1) / 24, 'foley', 'the guard flicks card ' + (i + 1) + ' (' + c.text + ') off the deck: the RELEASE (on 1s)'); C.cue('card.land' + (i + 1), c.t + (CARD.fly - 1) / 12, 'foley', c.text + ' lands (card slap, soft)'); C.window1s('deal flick', c.seg0 + fod(DEAL_POSE, 6 * i + 1) / 24 - fod(DEAL_POSE, 6 * i) / 24, c.seg0 + DEAL_FR(i) / 24); });
   C.cue('pen.circle', B.circle, 'foley', 'Sam rings TUESDAY with a pen (one quick scribble)');
   C.cue('slip.show', B.show, 'sync', 'Sam shows the guard the slip; the guard reads it');
   C.cue('guard.nod', B.nod, 'sync', 'one small reluctant nod');

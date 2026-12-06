@@ -34,10 +34,10 @@ POPW.setPalette('editorial');
 const BT = BDR.T, SLATE = BT.slate, LINE = '#F6EEDC', INK = BT.ink, PAPER = BT.paper, TAU = Math.PI * 2;
 const K = POPW.short02, PS = POPP.shorts;         // the Short 02 props kit, Characters' Short poses
 const FLOOR = 1480, S = 0.76;                     // both Sams: one man, one month apart (same scale)
-const CLOUD = { x: 560, y: 660, s: 0.8 };         // POPW.cloud: next month, above (seat at (440, 585))
+const CLOUD = { x: 560, y: 590, s: 0.8 };         // POPW.cloud: next month, above (seat at (440, 515))
 const SAMX = 330;                                 // Present Sam's mark (facing +1), today, below
 const CAL = { w: 720, h: 624, first: 2, days: 30 };   // BDR.calendar design size (as act 4)
-const WALL = { x: 430, y: 950, k: 0.72 };         // Sam's wall calendar: 518 x 449 (cells 74 x 73)
+const WALL = { x: 430, y: 990, k: 0.72 };         // Sam's wall calendar: 518 x 449 (cells 74 x 73); clear of the cloud at its lowest
 const PILE_S = 0.40;                              // the pile's items (the props sheet's play size)
 const BOOK_S = 0.38;                              // Sam's one book (fits a wall-calendar cell)
 const CARD_S = 0.85;                              // the note card: 221 x 153 (reads at 45 px in the C close-up)
@@ -79,6 +79,18 @@ const TOSSES = [
   { id: 'tix', pose: 'toss_flick', rel: q12(W0('S2_2', 'trip')) },
 ];
 TOSSES.forEach(x => { x.start = q12(x.rel - S02.frameOfDrawing(x.pose, PS.release(x.pose)) / 24); x.land = q12(x.rel + TOSS_AIR / 12); });
+// the books and the tickets wait in a little heap on the floor in front of him (tickets under, books on top) until he
+// picks each up: Characters' pick_low (0 bends, 1 grips at opts.aimF = the item's centre, 2 rises into the toss's
+// drawing 0) when the kit has it; until then the item goes from the heap to his hands on the toss's first drawing
+const HEAP = { x: SAMX + 118, y: FLOOR }, HEAP_IDS = ['tix', 'books'], PICK = 'pick_low';
+const hasPick = () => S02.hasPose(PICK);
+TOSSES.forEach(x => {
+  if (x.id === 'bag') return;
+  x.pick = hasPick() ? q12(x.start - S02.poseLen(PICK) / 24) : null;
+  x.grab = hasPick() ? q12(x.pick + S02.frameOfDrawing(PICK, 1) / 24) : x.start;   // it leaves the heap
+});
+const heapIds = t => HEAP_IDS.filter(id => { const x = TOSSES.find(y => y.id === id); return t < x.grab - 1e-6; });
+const heapItem = id => pileLayout(HEAP, HEAP_IDS.slice(0, HEAP_IDS.indexOf(id) + 1), PILE_S).items.find(it => it.id === id);
 // what lands on the pile, in order: the paperwork and §4's four from above the frame (a plain drop, 6 drawings), the tosses
 const SKY_N = 6;
 const ARRIVALS = [{ id: 'paper1', land: B.paper, from: 'sky' }]
@@ -126,7 +138,8 @@ const SHOTS = [
   { id: 'W2', t0: q12(B.s4 - 0.1), what: 'wide: the pile grows, the cloud slowly descends; RESOURCE SLACK; the clink; the note card falls' },
   { id: 'C', t0: q12(B.what - 0.25), what: 'Sam medium: the card in his hands, WHAT WILL BE DIFFERENT THEN?' },
   { id: 'E', t0: q12(B.s6 - 0.1), what: 'Sam at his calendar: a block moved a week on, one book in the cleared square; Future Sam\'s pile lighter' },
-  { id: 'M', t0: q12(B.s7 - 0.1), what: 'wide: the merge: the cloud sinks, Future Sam slides into Sam, the rest of the pile falls into his arms' },
+  { id: 'E2', t0: q12(B.placed + 2 / 12), what: 'wide: the hardbacks leave Future Sam\'s pile, the cloud rises a step (the same wide runs on into the merge)' },
+  { id: 'M', t0: q12(B.s7 - 0.1), cut: false, what: 'the merge, in the same wide (no cut): the cloud sinks, Future Sam slides into Sam, the rest of the pile falls into his arms' },
   { id: 'P', t0: q12(B.s8 - 0.1), what: 'Sam medium: the phone rings on the pile; face down; the book opens. Hard cut' },
 ];
 const SH = {}; SHOTS.forEach(s => SH[s.id] = s);
@@ -187,7 +200,7 @@ const TODAY_BLOCKS = [[3, 'burnt', .42], [4, 'slate', .3], [5, 'terracotta', .5]
   [22, 'slate', .48], [28, 'burnt', .38], [29, 'slate', .44]].map(([day, c, h]) => ({ day, colour: BT[c], h }));
 const TODAY_ORDER = [2, 9, 15, 5, 12, 0, 18, 7, 13, 3, 16, 10, 1, 19, 6, 14, 8, 17, 4, 11, 24, 20, 27, 22, 29, 21, 25, 23, 28, 26];
 const NEXT_BLOCKS = [{ day: 14, colour: BT.lavender, h: 0.42 }, { day: 23, colour: BT.lavender, h: 0.3 }];
-const CLEAR = 14, MOVE_TO = 21;                   // the cleared square (in his reach) and where its block goes: a week later, onto a .34
+const CLEAR = 7, MOVE_TO = 14;                    // the cleared square (row 2, at his chest) and where its block goes: a week later (row 3, at his waist)
 const JOSTLE = [5, 3, -1];
 function todayJostled(d) {   // act 4's B3: each lands squashed for a drawing and shoulders its landed neighbours aside
   const n = d < 0 ? 0 : Math.min(TODAY_ORDER.length, d + 1), out = [];
@@ -211,7 +224,7 @@ function calCell(day, fy) { const c = cellOf(day), k = WALL.k; return { x: WALL.
 
 // ------------------------------------------------------------------ the cloud and Future Sam
 const cloudDy = t => {   // the descent under the pile (§4, eased, on 2s) and the step back up when the books go (§6)
-  let dy = 0; const D = 130, R = 46;
+  let dy = 0; const D = 110, R = 40;
   if (t >= B.descend0) { const n = Math.round((B.descend1 - B.descend0) * 12), d = Math.min(n, dr(t, B.descend0)); dy += D * smooth(d / n); }
   if (t >= B.lighter) { const d = dr(t, B.lighter); dy -= R * [0.45, 0.8, 0.95, 1][Math.min(3, d)]; }
   return dy;
@@ -273,6 +286,11 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
   // §1-2: the gym bag in his hands from the start (toss_up 0, looking up at the cloud), the three tosses; after each, watching
   if (t < B.s3) {
     let x = null; for (const s of TOSSES) if (t >= s.start - 1e-6) x = s;
+    const pk = TOSSES.find(s => s.pick != null && t >= s.pick - 1e-6 && t < s.start - 1e-6);
+    if (pk) {   // bends to the heap, grips, rises (the item held from the grip)
+      const d = segDrawing(PICK, [[pk.pick, 0]], t), it = heapItem(pk.id), probe = itemDraw(PROBE(), pk.id, 0, 0, PILE_S, {});
+      return Object.assign(base, { pose: PICK, drawing: d, aimF: { x: it.x, y: it.y - probe.h / 2 }, held: t >= pk.grab - 1e-6 ? pk.id : null, heldRot: 0 });
+    }
     if (!x) return Object.assign(base, { pose: 'toss_up', drawing: 0, mod: { head: { tilt: -16 } }, held: 'bag' });
     const d = segDrawing(x.pose, [[x.start, 0]], t), h = PS.held(x.pose, d, 1);
     return Object.assign(base, { pose: x.pose, drawing: d, held: h ? x.id : null, heldRot: h ? h.rot : 0 });
@@ -302,9 +320,8 @@ function room(g) {
   g.beginPath(); g.moveTo(-200, FLOOR - 18); g.lineTo(1280, FLOOR - 18); g.stroke();
 }
 function wallCalendar(g, t) {
-  // the nail and the page: Sam's month, every day taken. From B.lift day CLEAR's block is in his hand; from B.moved it
+  // the page (hung by its own rings): Sam's month, every day taken. From B.lift day CLEAR's block is in his hand; from B.moved it
   // sits on MOVE_TO's (a week later); from B.placed the book stands in the cleared square.
-  g.save(); g.fillStyle = LINE; g.beginPath(); g.arc(WALL.x + CAL.w * WALL.k / 2, WALL.y - 20, 5, 0, TAU); g.fill(); g.restore();
   const out = t >= B.lift;
   calPage(g, WALL.x, WALL.y, WALL.k, { fill: BT.white, blocks: TODAY_BLOCKS.filter(b => !(out && b.day === CLEAR)) });
   if (t >= B.moved) {
@@ -337,6 +354,7 @@ function master(g, t, cam) {
     room(g);
     wallCalendar(g, t);
     res = cloudGroup(g, t);
+    if (t < SH.BD.t0) { const ids = heapIds(t); pileLayout(HEAP, ids, PILE_S).items.forEach(it => itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot })); }
     res.sinfo = samDraw(g, t);
     arrivals(g, t, res);
     noteFall(g, t);
@@ -440,10 +458,10 @@ function cams() {
   const C0 = cloudAt(0), r = S02.probe('futuresam', { seat: C0.seat, scale: S, facing: 1, pose: 'sip_look', drawing: 3, follow: false });
   const h = pt(r.head), cc = catchPoint();
   return (CAMS = {
-    A2: camOn(h.x + 30, h.y + 170, 1.9, 505, 880),           // Future Sam medium: head and cup
+    A2: camOn(h.x + 30, h.y + 130, 2.0, 505, 860),           // Future Sam medium: head and cup, the head on the upper third
     C: camOn(cc.x, cc.y - 70, 1.9, 505, 1020),                // Sam and the card in his hands
-    E: camOn(600, 1010, 1.1, 540, 1000),                      // Sam, his calendar, the pile above
-    P: camOn(480, 1250, 1.55, 520, 1080),                     // Sam, the pile on the floor, the phone
+    E: camOn(600, 1200, 1.45, 540, 1010),                     // Sam and his calendar; the cloud's underside above
+    P: camOn(480, 1240, 2.0, 520, 1000),                      // Sam medium, the pile on the floor, the phone
   });
 }
 function label(g, t) {   // RESOURCE SLACK: caps label (sheet 07: Lato Black 44) in the top of the safe area; off as the card comes out
@@ -459,9 +477,10 @@ function shotMerge(t, g) {   // M: sheet 03's merge, re-staged vertically: the c
   const samO = carry ? { pose: 'stack_catch_v2', t: fl12(t) - M.stack0 } : t >= M.overlap ? { pose: 'stack_catch_v2', drawing: 0 } : { pose: 'calendar_clear', drawing: 12 };
   const sinfo = POPP.figure(g, 'sam', Object.assign({ x: SAMX, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'yellow' }, samO));
   if (t < M.just) {
-    const C = POPW.cloud(g, CLOUD.x, CLOUD.y + cloudDy(t), CLOUD.s, { t: fl12(t), sink, stand: sink < 0.5, saucer: false });
+    const C = POPW.cloud(g, CLOUD.x, CLOUD.y + cloudDy(t), CLOUD.s, { t: fl12(t), sink, stand: sink === 0, saucer: sink === 0 });
+    if (sink === 0 && C.calendar) { const cb = C.calendar, k = cb.w / CAL.w; calPage(g, cb.x, cb.y + cb.h - CAL.h * k, k, { fill: BT.lavenderPale, blocks: NEXT_BLOCKS }); }
     const sd = dr(t, M.slide); let fi;
-    if (t < M.sink) fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'accept_s2', drawing: 3, follow: false });
+    if (t < M.sink) fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'accept_s2', t: fl12(t) - B.lighter, aimF: C.saucer, follow: false });
     else if (sd < 0) {
       const f = Math.round((t - M.sink) * 24), d = f < 4 ? 0 : f < 8 ? 1 : 2;   // he rises as the cloud sinks
       fi = POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: d, expr: 'serene', follow: false });
@@ -504,6 +523,7 @@ function drawShort(t, g) {
   if (s.id === 'BD') { shotBD(t, g); return; }
   if (s.id === 'C') { master(g, t, cams().C); return; }
   if (s.id === 'E') { master(g, t, cams().E); return; }
+  if (s.id === 'E2') { master(g, t, CAM1); return; }
   if (s.id === 'M') { shotMerge(t, g); return; }
   if (s.id === 'P') { shotP(t, g); return; }
 }
@@ -511,7 +531,7 @@ function drawShort(t, g) {
 // ------------------------------------------------------------------ cues for Sound (design/cues.json)
 function buildCues() {
   const N = Math.round(END * 24), C = S02.cueSheet({ frames: N, timing: S02_TIMING.source });
-  for (const s of SHOTS) if (s.t0 > 0) C.cut(s.id, s.t0, s.what);
+  for (const s of SHOTS) if (s.t0 > 0 && s.cut !== false) C.cut(s.id, s.t0, s.what);
   C.cut('end', END - 1 / 24, 'the last frame: hard cut (no fade)');
   C.cue('amb.birds', 0, 'amb', 'soft birdsong in (the cloud scenes: A, A2, W1, W2, E); it can dip under the board and the close-ups');
   C.cue('paper.land', B.paper, 'foley', 'the paperwork lands beside his cup (a soft paper slap)');
@@ -547,7 +567,7 @@ function buildCues() {
   C.cue('phone.down', B.down, 'foley', 'face down on the pile (a soft tap)');
   C.cue('book.open', B.open, 'foley', 'the quiet book opening');
   C.window1s('stack_catch_v2 1-2', M.stack0 + 4 / 24, M.stack0 + 8 / 24);
-  return C.export({ shots: SHOTS.map(s => ({ id: s.id, t0: S02.r3(s.t0), frame: S02.fr(s.t0), what: s.what })) });
+  return C.export({ shots: SHOTS.map(s => ({ id: s.id, t0: S02.r3(s.t0), frame: S02.fr(s.t0), cut: s.cut !== false, what: s.what })) });
 }
 
 try {

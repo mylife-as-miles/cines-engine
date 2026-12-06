@@ -148,7 +148,7 @@
     legW: { thigh: 46, knee: 30, calf: 33, ankle: 19 }, armW: { up: 28, el: 23, fo: 26, wr: 19 },
     skin: '#a8673f', face: { nose: 'button', ear: 0, brow: 1, lash: 1, eyeY: -.52 },
     hair: { type: 'long', color: '#2a1915' },
-    top: { type: 'cardigan', color: C.burnt, inner: C.mint, sleeve: .94, ease: 14, hem: -.16, buttons: C.paper, pocket: 0 },
+    top: { type: 'cardigan', color: C.burnt, inner: C.mint, sleeve: .94, ease: 7, hem: -.16, buttons: C.paper, pocket: 0 },
     bottom: { type: 'wide', color: '#3d3443', w: [68, 58, 54], crop: .92, cuff: 0 },
     socks: { color: '#3d3443', h: .1 },
     shoes: { type: 'lace', color: '#4a3f3a', sole: '#2e2724', shade: '#3a312d', lace: '#2e2724' },
@@ -198,13 +198,16 @@
   // ================================================================== staging (the director's boards, 2026-12-06)
   // Aims are baked as POPP's ap (px at scale 1 from the mark, +x = facing) for these marks; opts.aims / aimF override.
   const STG = {
-    samConv: { scale: 2.0, facing: 1, waist: [300, 1540] },
-    partner: { scale: 2.0, facing: -1, waist: [790, 1560] },
+    samConv: { scale: 2.0, facing: 1, waist: [290, 1320] },        // head about x 330, y 770-940 (the director's board)
+    partner: { scale: 2.0, facing: -1, waist: [835, 1330] },       // head about x 790
     samTable: { scale: 1.3, facing: 1, seat: [300, 1330], table: 1230 },
     examiner: { scale: 1.3, facing: -1, seat: [800, 1330], table: 1230, show: [600, 760], stack: [900, 1228], pile: [560, 1228] },
     bubble: { grab: [120, 560], place: [430, 480] },
-    clerk: { scale: .48, floor: 1380 }
+    clerk: { scale: .48, floor: 1180 }
   };
+  // page targets for tagged hands (page px, camera at rest; Sets' anchors). opts.aims overrides any of them; clerk tags
+  // (drawer, trayA, trayB) have no page default and fall back to their baked offsets from the clerk's own mark.
+  const PAGE_AIMS = { grab: STG.bubble.grab, place: STG.bubble.place, show: STG.examiner.show, stack: STG.examiner.stack, pile: STG.examiner.pile };
   // the mark (POPP's opts.x, y) for a seat anchor without floor, as POPP.figure computes it
   const seatMark = (ch, seat, scale, facing) => [seat[0] + .06 * ch.leg * scale * facing, seat[1] + (ch.leg * .48 + ch.ankle - ch.legW.thigh * .5) * scale];
   // the mark for a waist anchor: the standing root is [rn0 * L, rn1 * L - ankle] from the mark
@@ -217,7 +220,7 @@
   // ---- the partner (standing, facing -1 toward Sam; waist-up). hx = her head (look toward Sam: +x).
   const PB = { turn: .45, root: [0, -.97], lean: 4, arch: .02, ptilt: 3, tilt: -2, tuck: .4, head: { tilt: 4, dx: .03 }, expr: 'neutral',
     lB: lg(-.14, 0, -2), lF: lg(.12, 0, 3),
-    aF: am(.20, .70, 'relax', 1, 40, 'front'), aB: am(.12, .74, 'relax', 1, 30, 'back'),
+    aF: am(.04, .92, 'relax', -1, 4, 'front'), aB: am(-.05, .93, 'relax', -1, 2, 'back'),
     hx: { look: [.62, .05], mouth: 'soft' } };
   NEW.s03_partner_listen = { loop: true, follow: true, hero: 0, keys: [
     X(PB, { fr: 6 }),
@@ -237,22 +240,21 @@
 
   // ---- Sam, conversation (standing, facing +1, waist-up)
   const SAM1 = KEY('stand_v2', 0);
-  const SC = X(SAM1, { turn: .4, root: [0, -.982], lean: 3, tuck: .6, ptilt: 3, tilt: -1, head: { tilt: 5, dx: .03 }, expr: 'neutral',
-    aF: am(.10, .86, 'relax', 1, 30, 'front'), aB: am(-.04, .9, 'relax', -1, 6, 'back') });
+  const SC = X(SAM1, { turn: .4, root: [0, -.982], lean: 3, tuck: .6, ptilt: 3, tilt: -1, head: { tilt: 5, dx: .03 }, expr: 'neutral' });
   const SCM = waistMark(POPP.cast.sam, STG.samConv.waist, SC.root, STG.samConv.scale, 1);
   const SAP = p => apOf(SCM, STG.samConv.scale, 1, p);
   NEW.s03_sam_listen = { loop: true, follow: true, keys: [
     X(SC, { fr: 6 }),
     X(SC, { tst: 1.01, shrug: .05, head: { tilt: 4 }, fr: 6 })] };
   NEW.s03_sam_blank = { loop: false, follow: true, hero: 3, keys: [
-    X(SC, { lean: 5, head: { tilt: 0, dx: .04 }, expr: 'ask', aF: am(.36, .42, 'palm', -1, -50, 'front'), fr: 2 }),          // 0 about to answer
+    X(SC, { lean: 5, head: { tilt: 0, dx: .04 }, expr: 'ask', aF: am(.24, .46, 'palm', -1, -50, 'front'), fr: 2 }),          // 0 about to answer
     X(SC, { lean: -2, tst: 1.04, shrug: .35, head: { tilt: -6, dx: .01 }, expr: 'notice',
-      aF: am(.30, .50, 'open', -1, -30, 'front', { splay: 1.4 }), ones: 2 }),                                                  // 1 the jolt (1s)
-    X(SC, { lean: 0, tst: 1.02, shrug: .28, head: { tilt: -3 }, expr: 'notice', aF: am(.32, .48, 'open', -1, -36, 'front', { splay: 1.2 }), ones: 2 }),   // 2 overshoot (1s)
-    X(SC, { lean: 1, tst: 1.0, shrug: .24, head: { tilt: -2 }, expr: 'blank', aF: am(.30, .52, 'relax', -1, -30, 'front'), fr: 2 }),   // 3 the stare
-    X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.30, .53, 'relax', -1, -28, 'front'), fr: 10, settle: 1 })] };   // 4 held
+      aF: am(.20, .50, 'open', -1, -30, 'front', { splay: 1.4 }), ones: 2 }),                                                  // 1 the jolt (1s)
+    X(SC, { lean: 0, tst: 1.02, shrug: .28, head: { tilt: -3 }, expr: 'notice', aF: am(.21, .50, 'open', -1, -36, 'front', { splay: 1.2 }), ones: 2 }),   // 2 overshoot (1s)
+    X(SC, { lean: 1, tst: 1.0, shrug: .24, head: { tilt: -2 }, expr: 'blank', aF: am(.18, .56, 'relax', -1, -24, 'front'), fr: 2 }),   // 3 the stare
+    X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.17, .58, 'relax', -1, -22, 'front'), fr: 10, settle: 1 })] };   // 4 held
   // the gag: flat-eye mode is the wrapper's (opts.flat); these keys only carry the body (and pupil defaults)
-  const SG = X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.30, .53, 'relax', -1, -28, 'front'), flat: 1 });
+  const SG = X(SC, { lean: 1, shrug: .22, head: { tilt: -2 }, expr: 'blank', aF: am(.17, .58, 'relax', -1, -22, 'front'), flat: 1 });
   NEW.s03_sam_pupils = { loop: false, follow: true, hero: 0, keys: [
     X(SG, { pupils: 0, fr: 2 }),                                                                                              // 0 the empty stare (hold it while they run)
     X(SG, { tst: .95, shrug: .4, head: { tilt: 4 }, pupil: [0, 0], ones: 2 }),                                                // 1 SNAP: they land (1s)
@@ -270,7 +272,7 @@
   const GRAB_AP = SAP(STG.bubble.grab), PLACE_AP = SAP(STG.bubble.place);
   const BH = (tag, p, s, x2) => Object.assign({ at: 'aim', ap: p, ao: [0, 0], hi: 'aim', tag, s: s || 'grip', b: 1, r: 0, z: 'back' }, x2);
   NEW.s03_sam_reach_bubble = { loop: false, follow: true, hero: 3, keys: [
-    RB({ lean: -2, aB: BH(['grab', 'shoulder', .45], lerp2(GRAB_AP, [-40, -470], .55), 'open', { ra: -110 }), fr: 2 }),       // 0 the hand rises
+    RB({ lean: -2, aB: am(-.34, .12, 'open', 1, -120, 'back'), fr: 2 }),                                                     // 0 the hand rises
     RB({ lean: -4, tilt: -6, aB: BH('grab', GRAB_AP, 'open', { ra: -125, lead: .4, st: .12, splay: 1.3 }), fr: 2 }),           // 1 at the bubble, open
     RB({ lean: -4, tilt: -6, aB: BH('grab', GRAB_AP, 'grip', { ra: -125, lead: .4, st: .12 }), ones: 2 }),                     // 2 GRABS (1s)
     RB({ lean: 2, tilt: -2, head: { tilt: -12, flip: false, fx: 0 }, gaze: [.4, -.7],

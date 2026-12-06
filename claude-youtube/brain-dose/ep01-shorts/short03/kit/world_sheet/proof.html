@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Short 03 sets: 0 px proof</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script>
+'use strict';
+// The 0 px proof. ?with=0: POPW + BDR only. ?with=1: the same, plus short03/kit/world.js loaded after them, and every
+// POPW.short03 call exercised (all four sets, every prop, the type helpers) on a scratch canvas BEFORE the tests run.
+// Each test draws existing POPW / BDR calls; the driver compares the RGBA of every test between the two pages.
+const WITH = new URLSearchParams(location.search).get('with') === '1';
+function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+const TESTS = [
+  ['wardrobe_portrait_editorial', 1080, 1920, g => { POPW.setPalette('editorial'); const P = POPW.wardrobe(g, { portrait: true, box: 'open', contents: 'shoes', t: 1.25 }); P.front(); }],
+  ['museum_portrait_editorial', 1080, 1920, g => { POPW.setPalette('editorial'); const P = POPW.museum(g, { portrait: true, t: 0.5 }); P.front(); }],
+  ['museum_landscape_pan', 1920, 1080, g => { POPW.setPalette('editorial'); const P = POPW.museum(g, { pan: 80, t: 2 }); P.front(); }],
+  ['dining_bright_props', 1920, 1080, g => {
+    POPW.setPalette('bright'); const P = POPW.dining(g, { cloth: true, t: 0.75 }); P.front(); const A = P.anchors;
+    POPW.plate(g, A.plates[0].x, A.plates[0].y, 1, { food: ['potato', 'potato', 'greens'] }); POPW.fruitBowl(g, A.centre.x, A.centre.y, 1, { phone: true });
+    POPW.fork(g, 600, 600, 1, { potato: true, rot: 0.4 }); POPW.bubble(g, 960, 200, 380, 130, { text: 'and you, Dex?' });
+    POPW.title(g, 'small chaos', 960, 950, 120, { t: 3 }); POPW.label(g, 'label', 60, 1040, 32);
+  }],
+  ['office_kitchen_editorial', 1920, 1080, g => { POPW.setPalette('editorial'); const P = POPW.office(g, { t: 3 }); P.front(); const K = POPW.kitchen(g, { x: 960, scale: 0.5 }); K.front(); }],
+  ['tableTop_laid', 1920, 1080, g => { POPW.setPalette('editorial'); POPW.tableTop(g, { laid: true, phones: 'up', t: 1 }); }],
+  ['ep01_props', 1920, 1080, g => {
+    POPW.setPalette('editorial'); POPW.bg(g, '#5F7FA0');
+    POPW.shoeBox(g, 300, 500, 1, { lid: 0.6, contents: 'shoes' }); POPW.shoes(g, 700, 500, 1, { pose: 'display' });
+    POPW.inviteCard(g, 1100, 300, 1, { kind: 'birthday' }); POPW.phone(g, 1500, 400, 1.2, { notif: { u: 1 }, t: 1 });
+    POPW.cloud(g, 960, 760, 0.8, { t: 1 }); POPW.lapStack(g, 300, 1040, 0.8, {}); POPW.stamp(g, 1500, 900, 1, { text: 'NOT TODAY', t: 1 });
+    POPW.fx.burst(g, 1700, 200, 100, 0.2, {});
+  }],
+  ['bdr_type_and_builders', 1920, 1080, g => {
+    POPW.setPalette('editorial'); POPW.bg(g, '#F3E6C8');
+    BDR.sourceCard(g, 60, 60, { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'Experiment 4' });
+    BDR.tag(g, 'IMAGINED SCENARIO', 60, 220, { kind: 'outline' }); BDR.stamp(g, 'NOT TODAY', 600, 220, { t: 1 }); BDR.label(g, 'open tonight', 60, 320, {});
+    BDR.bars(g, { x: 960, y: 0, w: 960, h: 540 }, { title: 'T', bars: [{ label: 'A', k: 10, n: 32 }, { label: 'B', k: 2, n: 32 }], t: 9 });
+    BDR.calendar(g, 60, 420, 600, 520, { title: 'NEXT MONTH', blocks: [{ day: 3, colour: '#D8A84E' }] });
+  }],
+];
+async function main() {
+  if (WITH) await load('../world.js');
+  await Promise.all([POPW.ready, POPW.loadEp01Fonts(), BDR.fonts()]);
+  const keys = Object.keys(POPW).filter(k => k !== 'short03').sort();
+  const before = JSON.stringify({ C: POPW.C, palette: POPW.palette, keys });
+  if (WITH) {   // exercise every Short 03 call first: nothing it does may leak into the tests
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d'), S = POPW.short03;
+    for (const fr of ['ecu', 'two']) { const r = S.conversation(g, { framing: fr, t: 2 }); r.front(); }
+    let r = S.pupilWall(g, { t: 1 }); r.front();
+    r = S.examiner(g, { t: 1 }); r.front();
+    r = S.office(g, { t: 1, drawers: [1, 0.5, 0, 0, 0, 1], rattle: 3, inN: 6, outN: 2 }); r.front(); r.hatchFront();
+    S.speechBubble(g, 430, 480, 380, 250, { tail: [390, 1000], squash: [1.12, 0.9] }); S.speechBubble(g, 0, 0, 380, 250, { hold: [300, 900], rot: -0.14 });
+    for (let l = 0; l <= 4; l++) S.questionCard(g, 540, 900, 1, { level: l, turn: l / 5 });
+    S.stack(g, 900, 1228, 1, { n: 6 }); S.gazeScreen(g, 560, 860, 1, { t: 1, select: { direct: 1, averted: 0.4 } });
+    S.wordCard(g, 300, 300, 1, {}); S.tray(g, 300, 600, 1, { n: 4 }); S.cup(g, 400, 600, 1, { steam: true, t: 1 }); S.cabinet(g, 540, 1500, 1, { open: [0, 1] });
+    S.gazeBoard(g, { t: 1 / 12 }); S.sourceCard(g, 1, 60, 252); S.sourceCard(g, 2, 60, 252, { t: 0.1 }); S.tag(g, 'reconstruction', 60, 372); S.tag(g, 'metaphor', 60, 372, { t: 0.1 }); S.guides(g);
+  }
+  const after = JSON.stringify({ C: POPW.C, palette: POPW.palette, keys: Object.keys(POPW).filter(k => k !== 'short03').sort() });
+  window.STATE = { before, after, same: before === after, hasShort03: !!POPW.short03, keys: keys.length };
+  window.TESTS = TESTS.map(t => t[0]);
+  window.READY = true;
+}
+// draw one test on a fresh canvas -> base64 RGBA
+window.run = function (i) {
+  const [name, w, h, fn] = TESTS[i], c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  fn(g);
+  const d = g.getImageData(0, 0, w, h).data; let s = ''; const CH = 0x8000;
+  for (let k = 0; k < d.length; k += CH) s += String.fromCharCode.apply(null, d.subarray(k, k + CH));
+  return { name, w, h, rgba: btoa(s), png: c.toDataURL('image/png') };
+};
+main().catch(e => { console.error(e && e.stack || e); window.READY = true; });
+</script></body></html>

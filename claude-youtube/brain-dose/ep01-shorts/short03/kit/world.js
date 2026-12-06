@@ -388,7 +388,7 @@
   function officeBack(g, o, F, P) {
     const Hc = Object.assign({}, OFF.hatch, o.hatch || {}), C = OFF.cab;
     // the ceiling line with the hatch's dark shaft
-    P.line(-20, OFF.ceiling, Hc.x0, OFF.ceiling); P.line(Hc.x1, OFF.ceiling, FW + 20, OFF.ceiling);
+    P.line(-20, Hc.y1, Hc.x0, Hc.y1); P.line(Hc.x1, Hc.y1, FW + 20, Hc.y1);
     P.rect(Hc.x0, Hc.y0, Hc.x1 - Hc.x0, Hc.y1 - Hc.y0, F.deep);
     // the floor and three seams toward the front
     P.line(-20, OFF.floor, FW + 20, OFF.floor);
@@ -402,14 +402,15 @@
     }
     const T = OFF.table;
     return {
-      ys: { floorY: OFF.floor, ceilingY: OFF.ceiling },
+      ys: { floorY: OFF.floor, ceilingY: Hc.y1 },
       anchors: {
         cabinets, drawers, eyes: { x: C.x0, y: C.top, w: C.x1 - C.x0, h: C.base - C.top, cx: (C.x0 + C.x1) / 2, cy: (C.top + C.base) / 2 },
         table: { x: T.x0, y: T.top, w: T.x1 - T.x0 },
         trays: { in: { x: OFF.trays.in, y: T.top, drop: { x: OFF.trays.in, y: T.top - 58 } }, out: { x: OFF.trays.out, y: T.top, drop: { x: OFF.trays.out, y: T.top - 58 } } },
         hatch: { x: Hc.x0, y: Hc.y0, w: Hc.x1 - Hc.x0, h: Hc.y1 - Hc.y0 }, board: Object.assign({}, OFF.board),
         workers: [{ x: 190, y: 1200 }, { x: 520, y: 1196 }, { x: 860, y: 1200 }, { x: 330, y: 1350 }, { x: 600, y: 1350 }],
-        source: { x: 60, y: 252 }, tag: { x: 60, y: 372 },
+        source: { x: 60, y: 252 }, tag: { x: 60, y: 372 },   // the director's zone (crosses the hatch at x 300-700)
+        sourceAlt: { x: 60, y: 366 }, tagAlt: { x: 60, y: 470 },   // just under the ceiling line, clear of the hatch
       },
     };
   }
@@ -423,9 +424,9 @@
   }
   function officeHatchFront(g, o, F, P) {   // everything above the ceiling line except the shaft, then the lip again
     const Hc = Object.assign({}, OFF.hatch, o.hatch || {});
-    g.save(); g.beginPath(); g.rect(-20, -20, FW + 40, OFF.ceiling + 20); g.rect(Hc.x0, Hc.y0, Hc.x1 - Hc.x0, OFF.ceiling - Hc.y0);
+    g.save(); g.beginPath(); g.rect(-20, -20, FW + 40, Hc.y1 + 20); g.rect(Hc.x0, Hc.y0, Hc.x1 - Hc.x0, Hc.y1 - Hc.y0);
     g.fillStyle = F.bg; g.fill('evenodd'); g.restore();
-    P.line(-20, OFF.ceiling, Hc.x0, OFF.ceiling); P.line(Hc.x1, OFF.ceiling, FW + 20, OFF.ceiling);
+    P.line(-20, Hc.y1, Hc.x0, Hc.y1); P.line(Hc.x1, Hc.y1, FW + 20, Hc.y1);
     P.line(Hc.x0, Hc.y0, Hc.x1, Hc.y0); P.line(Hc.x0, Hc.y0, Hc.x0, Hc.y1); P.line(Hc.x1, Hc.y0, Hc.x1, Hc.y1);
   }
 
@@ -472,10 +473,10 @@
     { q: [[-84, -6, 96]], rules: [[-22, -28, 112], [-22, 22, 84]] },
     { q: [[-98, -32, 70], [104, 62, 44]], rules: [[-52, -58, 118], [-52, -30, 96], [-52, -2, 118], [-118, 34, 70]], boxes: [[-110, 70, 16], [-84, 70, 16]], dots: [[-40, 70], [-24, 70], [-8, 70]] },
     { q: [[-104, -50, 54], [108, -2, 40], [36, 68, 38]], rules: [[-66, -70, 120], [-66, -46, 84], [-66, -22, 120], [-118, 2, 80], [-118, 26, 120], [-118, 50, 6]],
-      boxes: [[-110, 72, 15], [-88, 72, 15], [-66, 72, 15]], dots: [[-30, 72], [-16, 72], [-2, 72], [-46, 50], [-30, 50]], brackets: [[124, 26, 52, -1]] },
+      boxes: [[-110, 72, 15], [-88, 72, 15], [-66, 72, 15]], dots: [[-30, 72], [-16, 72], [-2, 72], [28, 50], [42, 50]], brackets: [[124, 26, 52, -1]] },
     { q: [[-110, -58, 40], [114, -46, 32], [-20, 2, 30], [110, 36, 32], [-4, 72, 30]],
       rules: [[-80, -74, 120], [-80, -57, 92], [-80, -40, 124], [-124, -23, 64], [-124, -6, 98], [-124, 11, 124], [-124, 28, 58], [-124, 45, 90], [-124, 62, -30]],
-      boxes: [[-116, 76, 12], [-98, 76, 12], [-80, 76, 12], [70, 62, 12], [86, 62, 12]], dots: [[-56, 76], [-44, 76], [-32, 76], [30, 76], [42, 76], [54, 76], [74, 76], [86, 76]],
+      boxes: [[-116, 78, 12], [-98, 78, 12], [-80, 78, 12], [80, 78, 12], [96, 78, 12]], dots: [[-56, 78], [-44, 78], [-32, 78], [26, 78], [38, 78], [50, 78], [12, 62], [24, 62]],
       brackets: [[-132, -40, 40, 1], [128, 2, 46, -1]], scribble: [[-40, -57, 70], [10, 28, 64], [-60, 45, 50]] },
   ];
   function questionCardDraw(g, o, lw) {
@@ -484,7 +485,13 @@
     rr(g, -W / 2, -H / 2, W, H, 14); g.fillStyle = col(o.colour, 'cream'); g.fill(); g.lineWidth = lw / kx > lw * 4 ? lw * 4 : lw; g.stroke();
     if (kx > 0.25) {
       g.lineWidth = lw * 0.72; g.strokeStyle = TOK.ink;
-      for (const [a, yy, b] of lev.rules || []) seg(g, a, yy, b, yy);
+      // rules break where a "?" sits on them, so the glyphs never cross a line
+      const cuts = (lev.q || []).map(([qx, qy, qs]) => [qx - qs * 0.38, qx + qs * 0.38, qy - qs * 0.52, qy + qs * 0.52]);
+      for (const [a, yy, b] of lev.rules || []) {
+        let parts = [[Math.min(a, b), Math.max(a, b)]];
+        for (const [c0, c1, y0, y1] of cuts) if (yy > y0 && yy < y1) parts = parts.flatMap(([p0, p1]) => (c1 <= p0 || c0 >= p1) ? [[p0, p1]] : [[p0, c0], [c1, p1]].filter(([u, v]) => v - u > 4));
+        for (const [p0, p1] of parts) seg(g, p0, yy, p1, yy);
+      }
       for (const [bx, by, s] of lev.boxes || []) { g.beginPath(); g.rect(bx - s / 2, by - s / 2, s, s); g.stroke(); }
       g.fillStyle = TOK.ink; for (const [dx, dy] of lev.dots || []) { g.beginPath(); g.arc(dx, dy, 3.4, 0, TAU); g.fill(); }
       for (const [bx, by, bh, dir] of lev.brackets || []) { g.beginPath(); g.moveTo(bx - dir * 6, by - bh / 2); g.lineTo(bx, by - bh / 2); g.lineTo(bx, by + bh / 2); g.lineTo(bx - dir * 6, by + bh / 2); g.stroke(); }
@@ -500,12 +507,14 @@
   }
 
   // ---- the piles on the table: cards flat, seen edge-on
-  function stackDraw(g, o, lw) {
-    const n = Math.max(0, Math.min(6, Math.round(o.n == null ? 3 : o.n))), r = POPW.rng(77 + (o.seed || 0)), th = 5, W = 300;
-    for (let i = 0; i < n; i++) {
-      const dx = i ? (r() - 0.5) * 14 : 0, y0 = -(i + 1) * th;
-      g.beginPath(); g.rect(-W / 2 + dx, y0, W, th); g.fillStyle = TOK.cream; g.fill(); g.lineWidth = lw * 0.85; g.stroke();
-    }
+  function stackDraw(g, o, lw) {   // one cream block per card (a slight seeded offset each), a single ink edge round each
+    const n = Math.max(0, Math.min(6, Math.round(o.n == null ? 3 : o.n))), r = POPW.rng(77 + (o.seed || 0)), th = 6, W = 300;
+    const dxs = []; for (let i = 0; i < n; i++) dxs.push(i ? (r() - 0.5) * 16 : 0);
+    g.lineWidth = lw * 0.7;
+    for (let i = 0; i < n; i++) { const y0 = -(i + 1) * th; g.beginPath(); g.roundRect(-W / 2 + dxs[i], y0, W, th, 2); g.fillStyle = TOK.cream; g.fill(); }
+    for (let i = 0; i < n; i++) { const y0 = -(i + 1) * th; g.beginPath(); g.roundRect(-W / 2 + dxs[i], y0, W, th, 2); g.stroke(); }
+    // re-fill the cards' faces inside their edges so the cream reads at phone size
+    g.fillStyle = TOK.cream; for (let i = 0; i < n; i++) { const y0 = -(i + 1) * th; g.fillRect(-W / 2 + dxs[i] + lw * 0.6, y0 + lw * 0.45, W - lw * 1.2, th - lw * 0.9); }
     return { top: { x: 0, y: -n * th }, n };
   }
 
@@ -524,7 +533,7 @@
     // eyes: flat white, ink pupils
     const ey = cy - 6, px = -aside * 14, py = aside * 3;
     for (const s of [-1, 1]) {
-      g.fillStyle = TOK.paper; g.beginPath(); g.ellipse(cx + s * 38, ey, 26, 17, 0, 0, TAU); g.fill(); g.stroke();
+      g.fillStyle = TOK.paper; g.beginPath(); g.ellipse(cx + s * 38, ey, 26, 17, 0, 0, TAU); g.fill(); g.lineWidth = lw * 0.8; g.stroke(); g.lineWidth = lw;
       g.fillStyle = TOK.ink; g.beginPath(); g.arc(cx + s * 38 + px, ey + py, 10.5, 0, TAU); g.fill();
       g.lineWidth = lw * 1.1; seg(g, cx + s * 38 - 18, ey - 32 - (aside ? s * 2 : 0), cx + s * 38 + 18, ey - 34); g.lineWidth = lw;
     }
@@ -534,23 +543,27 @@
     return { x: cx, y: ey, w: 128 };
   }
   // the dense word task: 7 rules, 3 "?" (the same card on both panels: both tasks are demanding)
-  const GS_RULES = [[-150, -128, 150], [-150, -92, 96], [-104, -56, 150], [-150, -20, 120], [-150, 16, 150], [-150, 52, 70], [-150, 88, 136], [-150, 124, 40]];
+  // each row: [x0, y, word lengths...]: wordless "words" are rule segments with gaps (no letters)
+  const GS_ROWS = [[-150, -126, 92, 64, 110], [-150, -90, 58, 120, 40], [-104, -54, 74, 52, 96], [-150, -18, 128, 70, 62],
+    [-150, 18, 44, 96, 86, 30], [-150, 54, 104, 58], [-150, 90, 66, 88, 50], [-150, 126, 40, 70]];
+  const GS_PICK = { direct: [3, 1], averted: [4, 1] };   // [row, word] circled
+  const GS_Q = [[-130, -54, 44], [118, 54, 40], [58, 126, 40]];
+  function gsWords(row) { const [x0, y, ...ls] = row, out = []; let x = x0; for (const L of ls) { out.push([x, y, x + L]); x += L + 14; } return out; }
   function gsCard(g, cx, cy, lw, sel, which) {
     const W = 388, H = 318;
     g.save(); g.strokeStyle = TOK.ink;
     rr(g, cx - W / 2, cy - H / 2, W, H, 14); g.fillStyle = TOK.cream; g.fill(); g.lineWidth = lw; g.stroke();
-    g.lineWidth = lw * 0.8; for (const [a, yy, b] of GS_RULES) seg(g, cx + a, cy + yy, cx + b, cy + yy);
-    qmark(g, cx - 130, cy - 56, 44); qmark(g, cx + 112, cy + 52, 40); qmark(g, cx + 76, cy + 124, 40);
-    // the chosen word: an ink loop round one rule, in 3 drawings
-    const ri = which === 'averted' ? 4 : 2, [a, yy, b] = GS_RULES[ri], lx = cx + (a + b) / 2, ly = cy + yy, rx = (b - a) / 2 + 22, ry = 21, u = cl01(sel);
-    let loop = null;
+    g.lineWidth = lw * 0.85; for (const row of GS_ROWS) for (const [a, yy, b] of gsWords(row)) seg(g, cx + a, cy + yy, cx + b, cy + yy);
+    for (const [qx, qy, qs] of GS_Q) qmark(g, cx + qx, cy + qy, qs);
+    // the chosen word: an ink loop round one word, in 3 drawings
+    const [ri, wi] = GS_PICK[which === 'averted' ? 'averted' : 'direct'], [a, yy, b] = gsWords(GS_ROWS[ri])[wi];
+    const lx = cx + (a + b) / 2, ly = cy + yy, rx = (b - a) / 2 + 16, ry = 19, u = cl01(sel);
     if (u > 0) {
-      const steps = Math.min(3, Math.ceil(u * 3 - 1e-9)), frac = [0, 0.42, 0.78, 1.1][steps], a0 = Math.PI * 0.92;
-      g.lineWidth = lw * 1.35; g.beginPath(); g.ellipse(lx, ly - 1, rx, ry, -2 * DEG, a0, a0 + TAU * frac); g.stroke();
-      loop = { x: lx, y: ly };
+      const steps = Math.min(3, Math.ceil(u * 3 - 1e-9)), frac = [0, 0.4, 0.76, 1.12][steps], a0 = Math.PI * 0.9;
+      g.lineWidth = lw * 1.3; g.beginPath(); g.ellipse(lx, ly - 1, rx, ry, -4 * DEG, a0, a0 + TAU * frac); g.stroke();
     }
     g.restore();
-    return { rect: { x: cx - W / 2, y: cy - H / 2, w: W, h: H }, loop: loop || { x: lx, y: ly } };
+    return { rect: { x: cx - W / 2, y: cy - H / 2, w: W, h: H }, loop: { x: lx, y: ly, w: (rx + 2) * 2 } };
   }
   function gazeScreenDraw(g, o, lw) {
     const G = GS, x0 = -G.bw / 2, y0 = G.top, sel = o.select || {};
@@ -632,7 +645,8 @@
     g.font = `700 ${s2}px ${SANS}`; if ('letterSpacing' in g) g.letterSpacing = '0px';
     const w2 = g.measureText(l2).width;
     const W = Math.min(840, Math.max(w1, w2) + 104), H = 182, top = cy - H / 2;
-    const cords = o.cords || [cx - W / 2 + 54, cx + W / 2 - 54];
+    // the cords hang from inside the hatch (its lip), hooked to eyelets on the board's top edge
+    const cords = o.cords || [Math.max(cx - W / 2 + 34, OFF.hatch.x0 + 36), Math.min(cx + W / 2 - 34, OFF.hatch.x1 - 36)];
     const pv = { x: cx, y: cordY }, m = new DOMMatrix().translate(pv.x, pv.y).rotate(sw[0]).translate(-pv.x, -pv.y + sw[1]);
     const P = (px, py) => { const q = m.transformPoint(new DOMPoint(px, py)); return [q.x, q.y]; };
     // the cords: from the hatch lip to the board's eyelets (they stay hooked at the top while the board swings)

@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-06",
+ "page": "proof.html",
+ "note": "with=1 loads short03/kit/world.js after pop_world.js + bd_research.js and exercises every POPW.short03 call before the tests",
+ "tests": [
+  {
+   "name": "wardrobe_portrait_editorial",
+   "size": "1080x1920",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "museum_portrait_editorial",
+   "size": "1080x1920",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "museum_landscape_pan",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "dining_bright_props",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "office_kitchen_editorial",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "tableTop_laid",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "ep01_props",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "bdr_type_and_builders",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "painted": 2073600,
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  }
+ ],
+ "state": {
+  "without": {
+   "before": "{\"C\":{\"butter\":\"#FFE47A\",\"pink\":\"#FF99C2\",\"violet\":\"#9466CF\",\"tangerine\":\"#FF7A36\",\"tomato\":\"#EE3F2C\",\"olive\":\"#9EA33B\",\"bottle\":\"#22492F\",\"sky\":\"#6CC3F2\",\"black\":\"#1B1820\",\"white\":\"#FFFFFF\",\"lilac\":\"#B08FEA\",\"lilacPale\":\"#E6D6FF\",\"blush\":\"#FFC9DF\",\"cream\":\"#FFF3C9\",\"coral\":\"#FF7C62\",\"peach\":\"#FFB48A\",\"mint\":\"#9FE3C8\",\"shoe\":\"#F8CC00\",\"shoeShade\":\"#E0B000\",\"worn\":\"#7D6B5D\",\"wornShade\":\"#5C4E44\",\"wornSole\":\"#4F443C\"},\"palette\":\"bright\",\"keys\":[\"C\",\"DEFAULTS\",\"EP01\",\"F12\",\"FONT\",\"GLOW\",\"PALETTES\",\"PLACES\",\"PROPS\",\"S12\",\"SCRIPT_FONT\",\"appointmentBlock\",\"balloons\",\"bar\",\"batteredShoes\",\"bedroom\",\"bedroomToday\",\"bellToPhone\",\"bg\",\"bicycle\",\"birthdayPop\",\"bottleTurn\",\"boxSnap\",\"breadBasketTop\",\"bubble\",\"burger\",\"busStop\",\"cafe\",\"cake\",\"cakeDisplay\",\"cakeTrolley\",\"candleTop\",\"cardPass\",\"chair\",\"cloud\",\"cloudTree\",\"coffee\",\"col\",\"columnCarry\",\"cork\",\"corkToTable\",\"counterBell\",\"cushionShape\",\"cushionTop\",\"dessert\",\"dining\",\"dinnerPop\",\"dinnerTop\",\"dishTop\",\"drill\",\"emailStack\",\"emptyPlate\",\"emptySeats\",\"floorPlan\",\"flowerTop\",\"foldPanels\",\"fork\",\"forkHover\",\"forkTop\",\"frameOn\",\"fruitBowl\",\"fx\",\"glass\",\"glassDome\",\"glassTop\",\"groceryBags\",\"guitar\",\"handwrite\",\"hobbySupplies\",\"home\",\"horizon\",\"invitation\",\"inviteCard\",\"jug\",\"kitchen\",\"knifeTop\",\"label\",\"lapStack\",\"laptop\",\"laundryHeap\",\"lightSwitch\",\"loadEp01Fonts\",\"loadFonts\",\"mockTicket\",\"movingCard\",\"museum\",\"museumHall\",\"museumToCafe\",\"museumWing\",\"napkinTop\",\"noodles\",\"notebook\",\"office\",\"palette\",\"park\",\"pastry\",\"pavement\",\"pedestal\",\"phone\",\"phoneTop\",\"place\",\"plant\",\"plaque\",\"plate\",\"plateTop\",\"plateUnderGlass\",\"plinth\",\"popOpen\",\"potato\",\"potatoBowl\",\"ready\",\"rng\",\"roastDish\",\"scooter\",\"setPalette\",\"shoe\",\"shoeBox\",\"shoes\",\"sign\",\"sitAt\",\"skateboard\",\"skyline\",\"slicePlate\",\"sofa\",\"stackItem\",\"stamp\",\"standIn\",\"street\",\"sunglasses\",\"tableTop\",\"title\",\"tote\",\"train\",\"tuesdayPage\",\"tv\",\"velvetCushion\",\"velvetRope\",\"vitrine\",\"voucher\",\"wardrobe\",\"wineBottle\"]}",
+   "after": "{\"C\":{\"butter\":\"#FFE47A\",\"pink\":\"#FF99C2\",\"violet\":\"#9466CF\",\"tangerine\":\"#FF7A36\",\"tomato\":\"#EE3F2C\",\"olive\":\"#9EA33B\",\"bottle\":\"#22492F\",\"sky\":\"#6CC3F2\",\"black\":\"#1B1820\",\"white\":\"#FFFFFF\",\"lilac\":\"#B08FEA\",\"lilacPale\":\"#E6D6FF\",\"blush\":\"#FFC9DF\",\"cream\":\"#FFF3C9\",\"coral\":\"#FF7C62\",\"peach\":\"#FFB48A\",\"mint\":\"#9FE3C8\",\"shoe\":\"#F8CC00\",\"shoeShade\":\"#E0B000\",\"worn\":\"#7D6B5D\",\"wornShade\":\"#5C4E44\",\"wornSole\":\"#4F443C\"},\"palette\":\"bright\",\"keys\":[\"C\",\"DEFAULTS\",\"EP01\",\"F12\",\"FONT\",\"GLOW\",\"PALETTES\",\"PLACES\",\"PROPS\",\"S12\",\"SCRIPT_FONT\",\"appointmentBlock\",\"balloons\",\"bar\",\"batteredShoes\",\"bedroom\",\"bedroomToday\",\"bellToPhone\",\"bg\",\"bicycle\",\"birthdayPop\",\"bottleTurn\",\"boxSnap\",\"breadBasketTop\",\"bubble\",\"burger\",\"busStop\",\"cafe\",\"cake\",\"cakeDisplay\",\"cakeTrolley\",\"candleTop\",\"cardPass\",\"chair\",\"cloud\",\"cloudTree\",\"coffee\",\"col\",\"columnCarry\",\"cork\",\"corkToTable\",\"counterBell\",\"cushionShape\",\"cushionTop\",\"dessert\",\"dining\",\"dinnerPop\",\"dinnerTop\",\"dishTop\",\"drill\",\"emailStack\",\"emptyPlate\",\"emptySeats\",\"floorPlan\",\"flowerTop\",\"foldPanels\",\"fork\",\"forkHover\",\"forkTop\",\"frameOn\",\"fruitBowl\",\"fx\",\"glass\",\"glassDome\",\"glassTop\",\"groceryBags\",\"guitar\",\"handwrite\",\"hobbySupplies\",\"home\",\"horizon\",\"invitation\",\"inviteCard\",\"jug\",\"kitchen\",\"knifeTop\",\"label\",\"lapStack\",\"laptop\",\"laundryHeap\",\"lightSwitch\",\"loadEp01Fonts\",\"loadFonts\",\"mockTicket\",\"movingCard\",\"museum\",\"museumHall\",\"museumToCafe\",\"museumWing\",\"napkinTop\",\"noodles\",\"notebook\",\"office\",\"palette\",\"park\",\"pastry\",\"pavement\",\"pedestal\",\"phone\",\"phoneTop\",\"place\",\"plant\",\"plaque\",\"plate\",\"plateTop\",\"plateUnderGlass\",\"plinth\",\"popOpen\",\"potato\",\"potatoBowl\",\"ready\",\"rng\",\"roastDish\",\"scooter\",\"setPalette\",\"shoe\",\"shoeBox\",\"shoes\",\"sign\",\"sitAt\",\"skateboard\",\"skyline\",\"slicePlate\",\"sofa\",\"stackItem\",\"stamp\",\"standIn\",\"street\",\"sunglasses\",\"tableTop\",\"title\",\"tote\",\"train\",\"tuesdayPage\",\"tv\",\"velvetCushion\",\"velvetRope\",\"vitrine\",\"voucher\",\"wardrobe\",\"wineBottle\"]}",
+   "same": true,
+   "hasShort03": false,
+   "keys": 141
+  },
+  "with": {
+   "before": "{\"C\":{\"butter\":\"#FFE47A\",\"pink\":\"#FF99C2\",\"violet\":\"#9466CF\",\"tangerine\":\"#FF7A36\",\"tomato\":\"#EE3F2C\",\"olive\":\"#9EA33B\",\"bottle\":\"#22492F\",\"sky\":\"#6CC3F2\",\"black\":\"#1B1820\",\"white\":\"#FFFFFF\",\"lilac\":\"#B08FEA\",\"lilacPale\":\"#E6D6FF\",\"blush\":\"#FFC9DF\",\"cream\":\"#FFF3C9\",\"coral\":\"#FF7C62\",\"peach\":\"#FFB48A\",\"mint\":\"#9FE3C8\",\"shoe\":\"#F8CC00\",\"shoeShade\":\"#E0B000\",\"worn\":\"#7D6B5D\",\"wornShade\":\"#5C4E44\",\"wornSole\":\"#4F443C\"},\"palette\":\"bright\",\"keys\":[\"C\",\"DEFAULTS\",\"EP01\",\"F12\",\"FONT\",\"GLOW\",\"PALETTES\",\"PLACES\",\"PROPS\",\"S12\",\"SCRIPT_FONT\",\"appointmentBlock\",\"balloons\",\"bar\",\"batteredShoes\",\"bedroom\",\"bedroomToday\",\"bellToPhone\",\"bg\",\"bicycle\",\"birthdayPop\",\"bottleTurn\",\"boxSnap\",\"breadBasketTop\",\"bubble\",\"burger\",\"busStop\",\"cafe\",\"cake\",\"cakeDisplay\",\"cakeTrolley\",\"candleTop\",\"cardPass\",\"chair\",\"cloud\",\"cloudTree\",\"coffee\",\"col\",\"columnCarry\",\"cork\",\"corkToTable\",\"counterBell\",\"cushionShape\",\"cushionTop\",\"dessert\",\"dining\",\"dinnerPop\",\"dinnerTop\",\"dishTop\",\"drill\",\"emailStack\",\"emptyPlate\",\"emptySeats\",\"floorPlan\",\"flowerTop\",\"foldPanels\",\"fork\",\"forkHover\",\"forkTop\",\"frameOn\",\"fruitBowl\",\"fx\",\"glass\",\"glassDome\",\"glassTop\",\"groceryBags\",\"guitar\",\"handwrite\",\"hobbySupplies\",\"home\",\"horizon\",\"invitation\",\"inviteCard\",\"jug\",\"kitchen\",\"knifeTop\",\"label\",\"lapStack\",\"laptop\",\"laundryHeap\",\"lightSwitch\",\"loadEp01Fonts\",\"loadFonts\",\"mockTicket\",\"movingCard\",\"museum\",\"museumHall\",\"museumToCafe\",\"museumWing\",\"napkinTop\",\"noodles\",\"notebook\",\"office\",\"palette\",\"park\",\"pastry\",\"pavement\",\"pedestal\",\"phone\",\"phoneTop\",\"place\",\"plant\",\"plaque\",\"plate\",\"plateTop\",\"plateUnderGlass\",\"plinth\",\"popOpen\",\"potato\",\"potatoBowl\",\"ready\",\"rng\",\"roastDish\",\"scooter\",\"setPalette\",\"shoe\",\"shoeBox\",\"shoes\",\"sign\",\"sitAt\",\"skateboard\",\"skyline\",\"slicePlate\",\"sofa\",\"stackItem\",\"stamp\",\"standIn\",\"street\",\"sunglasses\",\"tableTop\",\"title\",\"tote\",\"train\",\"tuesdayPage\",\"tv\",\"velvetCushion\",\"velvetRope\",\"vitrine\",\"voucher\",\"wardrobe\",\"wineBottle\"]}",
+   "after": "{\"C\":{\"butter\":\"#FFE47A\",\"pink\":\"#FF99C2\",\"violet\":\"#9466CF\",\"tangerine\":\"#FF7A36\",\"tomato\":\"#EE3F2C\",\"olive\":\"#9EA33B\",\"bottle\":\"#22492F\",\"sky\":\"#6CC3F2\",\"black\":\"#1B1820\",\"white\":\"#FFFFFF\",\"lilac\":\"#B08FEA\",\"lilacPale\":\"#E6D6FF\",\"blush\":\"#FFC9DF\",\"cream\":\"#FFF3C9\",\"coral\":\"#FF7C62\",\"peach\":\"#FFB48A\",\"mint\":\"#9FE3C8\",\"shoe\":\"#F8CC00\",\"shoeShade\":\"#E0B000\",\"worn\":\"#7D6B5D\",\"wornShade\":\"#5C4E44\",\"wornSole\":\"#4F443C\"},\"palette\":\"bright\",\"keys\":[\"C\",\"DEFAULTS\",\"EP01\",\"F12\",\"FONT\",\"GLOW\",\"PALETTES\",\"PLACES\",\"PROPS\",\"S12\",\"SCRIPT_FONT\",\"appointmentBlock\",\"balloons\",\"bar\",\"batteredShoes\",\"bedroom\",\"bedroomToday\",\"bellToPhone\",\"bg\",\"bicycle\",\"birthdayPop\",\"bottleTurn\",\"boxSnap\",\"breadBasketTop\",\"bubble\",\"burger\",\"busStop\",\"cafe\",\"cake\",\"cakeDisplay\",\"cakeTrolley\",\"candleTop\",\"cardPass\",\"chair\",\"cloud\",\"cloudTree\",\"coffee\",\"col\",\"columnCarry\",\"cork\",\"corkToTable\",\"counterBell\",\"cushionShape\",\"cushionTop\",\"dessert\",\"dining\",\"dinnerPop\",\"dinnerTop\",\"dishTop\",\"drill\",\"emailStack\",\"emptyPlate\",\"emptySeats\",\"floorPlan\",\"flowerTop\",\"foldPanels\",\"fork\",\"forkHover\",\"forkTop\",\"frameOn\",\"fruitBowl\",\"fx\",\"glass\",\"glassDome\",\"glassTop\",\"groceryBags\",\"guitar\",\"handwrite\",\"hobbySupplies\",\"home\",\"horizon\",\"invitation\",\"inviteCard\",\"jug\",\"kitchen\",\"knifeTop\",\"label\",\"lapStack\",\"laptop\",\"laundryHeap\",\"lightSwitch\",\"loadEp01Fonts\",\"loadFonts\",\"mockTicket\",\"movingCard\",\"museum\",\"museumHall\",\"museumToCafe\",\"museumWing\",\"napkinTop\",\"noodles\",\"notebook\",\"office\",\"palette\",\"park\",\"pastry\",\"pavement\",\"pedestal\",\"phone\",\"phoneTop\",\"place\",\"plant\",\"plaque\",\"plate\",\"plateTop\",\"plateUnderGlass\",\"plinth\",\"popOpen\",\"potato\",\"potatoBowl\",\"ready\",\"rng\",\"roastDish\",\"scooter\",\"setPalette\",\"shoe\",\"shoeBox\",\"shoes\",\"sign\",\"sitAt\",\"skateboard\",\"skyline\",\"slicePlate\",\"sofa\",\"stackItem\",\"stamp\",\"standIn\",\"street\",\"sunglasses\",\"tableTop\",\"title\",\"tote\",\"train\",\"tuesdayPage\",\"tv\",\"velvetCushion\",\"velvetRope\",\"vitrine\",\"voucher\",\"wardrobe\",\"wineBottle\"]}",
+   "same": true,
+   "hasShort03": true,
+   "keys": 141
+  }
+ },
+ "errors": {
+  "without": [],
+  "with": []
+ },
+ "totalDiffering": 0,
+ "verdict": "PASS: 0 px"
+}
