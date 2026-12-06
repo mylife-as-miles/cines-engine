@@ -1,0 +1,313 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>09 Movement</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script>
+/* Sheet 09 (the movement guide) and the movement test.
+ * Sheet:  node ../../../pop-test/tools/shoot.js pages/09_movement.html sheets/09_movement.png 2560 1440 600
+ * Test:   window.draw('test', t) draws the 1920×1080 test at t seconds (17.5 s, on 2s), for canvas_render.js:
+ *         node .../canvas_render.js pages/09_movement.html seq test 0 17.5 out.mp4 --size 1920x1080 --fps 24
+ */
+(function () {
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const T = BDR.T, W = 1920, H = 1080, TAU = Math.PI * 2;
+  const D = t => Math.floor(t * 12 + 1e-6);
+  const RIGS_READY = false;   // flip when the coordinator releases the Characters rigs
+  const HAS = id => RIGS_READY && !!(window.POPP && POPP.cast && POPP.cast[id]);
+
+  // ---------------------------------------------------------------- shared set pieces (1920×1080 design space)
+  const line = (w, c) => { g.strokeStyle = c || T.white; g.lineWidth = w || 5; g.lineCap = 'round'; g.lineJoin = 'round'; };
+  const seg = (a, b, c, d) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
+  function shoesKey(x, y, s, scuff) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    [[-60, 0], [40, 8]].forEach(([dx, dy], i) => {
+      g.fillStyle = T.shoe; g.beginPath(); g.moveTo(dx - 50, dy); g.lineTo(dx - 50, dy - 34); g.quadraticCurveTo(dx - 40, dy - 52, dx - 10, dy - 40); g.quadraticCurveTo(dx + 30, dy - 30, dx + 52, dy - 12); g.quadraticCurveTo(dx + 60, dy, dx + 50, dy); g.closePath(); g.fill();
+      g.fillStyle = T.shoeShade; g.fillRect(dx - 50, dy - 6, 102, 6); g.strokeStyle = T.ink; g.lineWidth = 3; g.stroke();
+      if (scuff && i === 0) { g.fillStyle = 'rgba(27,24,32,0.6)'; g.fillRect(dx + 38, dy - 14, 9, 4); }
+    });
+    g.restore();
+  }
+  function wardrobeSet() {
+    g.fillStyle = T.slate; g.fillRect(0, 0, W, H); line(5);
+    g.strokeRect(520, 120, 880, 820); seg(960, 120, 960, 940); seg(520, 380, 960, 380); seg(560, 210, 920, 210);
+    for (let i = 0; i < 7; i++) seg(600 + i * 48, 210, 600 + i * 48, 290);
+    seg(960, 560, 1400, 560); seg(960, 760, 1400, 760); seg(0, 940, W, 940);
+    g.fillStyle = T.cream; g.fillRect(1010, 470, 220, 90); g.strokeStyle = T.white; g.strokeRect(1010, 470, 220, 90);
+  }
+  function museumSet(o) {
+    o = o || {}; g.fillStyle = T.forest; g.fillRect(0, 0, W, H); line(4); seg(0, 880, W, 880);
+    for (let i = 0; i < 4; i++) { const x = 260 + i * 470; seg(x - 22, 120, x - 22, 880); seg(x + 22, 120, x + 22, 880); seg(x - 34, 120, x + 34, 120); seg(x - 34, 880, x + 34, 880); }
+    if (o.rope !== false) { g.fillStyle = T.terracotta; g.fillRect(380, 760, 700, 9); g.fillStyle = T.ochre; [380, 1080].forEach(x => { g.fillRect(x - 6, 700, 12, 180); g.beginPath(); g.arc(x, 696, 14, 0, TAU); g.fill(); }); }
+  }
+  function cloudSet(t) {
+    g.fillStyle = T.slate; g.fillRect(0, 0, W, H);
+    const bob = [0, -2, -4, -2][Math.floor(D(t) / 6) % 4];
+    g.save(); g.translate(0, bob);
+    g.fillStyle = T.lavender; [[960, 760, 520], [640, 800, 300], [1290, 800, 320], [960, 860, 600]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, r, r * 0.42, 0, 0, TAU); g.fill(); });
+    g.fillStyle = T.lavenderPale; g.beginPath(); g.ellipse(860, 700, 300, 70, 0, 0, TAU); g.fill();
+    g.restore(); return bob;
+  }
+  function invitation(x, y, s, a) { g.save(); g.translate(x, y); g.rotate(a || 0); g.scale(s, s); g.fillStyle = T.white; g.fillRect(-110, -70, 220, 140); g.strokeStyle = T.ochre; g.lineWidth = 4; g.strokeRect(-98, -58, 196, 116); g.fillStyle = T.ochre; g.beginPath(); g.moveTo(-30, -20); g.lineTo(0, 6); g.lineTo(30, -20); g.lineWidth = 3; g.stroke(); g.restore(); }
+  function pending(x, y, w, h, who) {   // drawn only on the sheet while a rig is missing; never in the test
+    g.save(); g.strokeStyle = SHEET.T.plum; g.setLineDash([8, 8]); g.lineWidth = 2; g.strokeRect(x, y, w, h); g.setLineDash([]);
+    g.fillStyle = SHEET.T.plum; g.font = '700 16px Inter, Arial'; g.textAlign = 'center'; g.fillText(who + ' rig: pending', x + w / 2, y + h / 2); g.restore();
+  }
+
+  // ---------------------------------------------------------------- the calendar -> floor plan morph
+  const CX0 = 360, CX1 = 1560, CY0 = 140, CY1 = 940, GY0 = 254;
+  const Xs = [...Array(8)].map((_, i) => CX0 + i * (CX1 - CX0) / 7), Ys = [...Array(6)].map((_, j) => GY0 + j * (CY1 - GY0) / 5);
+  const Xt = [300, 470, 650, 880, 1080, 1250, 1430, 1620], Yt = [150, 330, 430, 640, 800, 960];
+  const hsh = (a, b) => { let h = Math.imul(a * 73856093 ^ b * 19349663, 0x45d9f3b); h ^= h >>> 15; return (h >>> 0) % 100; };
+  const BLOCKS = [[0, 0], [2, 0], [3, 0], [5, 0], [1, 1], [2, 1], [4, 1], [6, 1], [0, 2], [3, 2], [5, 2], [1, 3], [2, 3], [4, 3], [6, 3], [0, 4], [3, 4], [5, 4]];
+  const BCOL = [T.burnt, T.terracotta, T.slate];
+  const SHOE_ROOM = [3, 2];
+  function calendarToPlan(u) {          // u = seconds into the shot
+    const nIn = Math.min(BLOCKS.length, D(u) + 1), mk = D(u) - 12, m = Math.max(0, Math.min(8, mk)), k = m / 8;
+    const kk = 1 - (1 - k) * (1 - k), plan = mk >= 4;
+    const X = i => Xs[i] + (Xt[i] - Xs[i]) * kk, Y = j => Ys[j] + (Yt[j] - Ys[j]) * kk;
+    g.fillStyle = plan ? T.forest : T.cream; g.fillRect(0, 0, W, H);
+    const ink = plan ? T.white : T.forest;
+    // card / outer wall
+    const top = CY0 + (Yt[0] - CY0) * kk;
+    if (!plan) { g.fillStyle = T.white; g.fillRect(X(0), top, X(7) - X(0), Y(5) - top); }
+    line(2.5 + 9.5 * kk, ink); g.strokeRect(X(0), top, X(7) - X(0), Y(5) - top);
+    if (k < 0.5) {   // header: title + weekday letters fade on the first drawings of the morph
+      g.globalAlpha = 1 - k * 2; BDR.label(g, 'TODAY', X(0) + 26, top + 54, { role: 'calHead', colour: ink });
+      BDR.font(g, 'calDay'); g.fillStyle = ink; g.textAlign = 'center'; 'MTWTFSS'.split('').forEach((c, i) => g.fillText(c, (X(i) + X(i + 1)) / 2, top + 100)); g.letterSpacing = '0px'; g.globalAlpha = 1;
+    }
+    // blocks -> exhibits
+    BLOCKS.slice(0, nIn).forEach(([i, j], n) => {
+      const cx = (X(i) + X(i + 1)) / 2, cy = (Y(j) + Y(j + 1)) / 2, cw = X(i + 1) - X(i), ch = Y(j + 1) - Y(j);
+      const bw = (cw - 16) * (1 - k) + 40 * k, bh = (ch * 0.42) * (1 - k) + 40 * k, by = (Y(j + 1) - 8 - ch * 0.42) * (1 - k) + (cy - 20) * k;
+      const drop = mk < 0 && D(u) === n ? -30 : 0;
+      g.fillStyle = plan ? T.white : BCOL[n % 3]; g.fillRect(cx - bw / 2, by + drop, bw, bh);
+    });
+    // walls: each grid edge stays, opens a doorway, or retracts (rooms merge)
+    for (let j = 1; j < 5; j++) for (let i = 0; i < 7; i++) edge(X(i), Y(j), X(i + 1), Y(j), hsh(i, j + 10));
+    for (let i = 1; i < 7; i++) for (let j = 0; j < 5; j++) edge(X(i), Y(j), X(i), Y(j + 1), hsh(i + 20, j));
+    function edge(x1, y1, x2, y2, r) {
+      const gone = r < 38, door = !gone && r < 70;
+      const lw = 2.5 * (1 - kk) + 7 * kk; line(lw, ink); g.globalAlpha = plan ? 1 : 0.55 + 0.45 * k;
+      if (gone) { const s = 1 - kk, mx = (x1 + x2) / 2, my = (y1 + y2) / 2; if (s > 0.02) seg(mx + (x1 - mx) * s, my + (y1 - my) * s, mx + (x2 - mx) * s, my + (y2 - my) * s); }
+      else if (door) { const gap = 0.36 * kk; seg(x1, y1, x1 + (x2 - x1) * (0.5 - gap / 2), y1 + (y2 - y1) * (0.5 - gap / 2)); seg(x1 + (x2 - x1) * (0.5 + gap / 2), y1 + (y2 - y1) * (0.5 + gap / 2), x2, y2); }
+      else seg(x1, y1, x2, y2);
+      g.globalAlpha = 1;
+    }
+    // dates fade out
+    if (k < 0.3) { BDR.font(g, 'calNum'); g.fillStyle = ink; g.textAlign = 'left'; g.globalAlpha = 1 - k / 0.3; for (let d = 1; d <= 30; d++) { const i = (d - 1) % 7, j = Math.floor((d - 1) / 7); if (j < 5) g.fillText(String(d), X(i) + 14, Y(j) + 32); } g.globalAlpha = 1; g.letterSpacing = '0px'; }
+    // the shoes, still somewhere ahead: the one yellow dot in the plan (pops in 2 drawings after the morph)
+    if (mk >= 10) { const [i, j] = SHOE_ROOM, cx = (X(i) + X(i + 1)) / 2, cy = (Y(j) + Y(j + 1)) / 2 + 2, r = mk === 10 ? 26 : 20; g.fillStyle = T.shoe; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill(); g.strokeStyle = T.ink; g.lineWidth = 3; g.stroke(); }
+  }
+
+  // ---------------------------------------------------------------- the test (1920×1080)
+  const SHOTS = [
+    { name: 'A', t0: 0, t1: 5, what: "Sam: weight shifts, reach, stop short, retreat (wardrobe)" },
+    { name: 'B', t0: 5, t1: 9, what: 'Guard: straightens his hat, stamps NOT TODAY (museum)' },
+    { name: 'C', t0: 9, t1: 13.5, what: 'Future Sam: sips, freezes, looks to camera, holds 1.5 s (cloud)' },
+    { name: 'D', t0: 13.5, t1: 17.5, what: 'Match cut: the calendar grid becomes the museum floor plan' },
+  ];
+  function test(t) {
+    const s = SHOTS.find(z => t >= z.t0 && t < z.t1) || SHOTS[SHOTS.length - 1], u = t - s.t0;
+    g.save();
+    if (s.name === 'A') {
+      wardrobeSet(); shoesKey(1150, 750, 0.95);
+      g.fillStyle = '#6E5A4A'; g.beginPath(); g.ellipse(700, 935, 70, 18, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(820, 935, 70, 18, 0, 0, TAU); g.fill();
+      if (HAS('sam')) samReach(u);
+    } else if (s.name === 'B') {
+      museumSet(); g.strokeStyle = T.white; g.lineWidth = 4; g.strokeRect(1330, 640, 200, 240);
+      invitation(1430, 620, 0.9, -0.04);
+      const st = u - 2.5; if (st >= 0) BDR.stamp(g, 'NOT TODAY', 1430, 622, { size: 34, angle: -8, seed: 9, t: st });
+      if (HAS('guard')) guardBeat(u);
+    } else if (s.name === 'C') {
+      const bob = cloudSet(u);
+      if (HAS('futuresam')) futureSip(u, bob);
+    } else calendarToPlan(u);
+    g.restore();
+  }
+  // character beats: written against POPP.figure; they run only once the rigs load
+  function samReach(u) {
+    const d = D(u), keys = [[0, 0], [10, 0], [14, -0.1], [22, 0.92], [28, 0.92], [31, 0.15], [33, 0], [60, 0]];
+    let r = 0; for (let i = 0; i < keys.length - 1; i++) if (d >= keys[i][0] && d < keys[i + 1][0]) { const a = keys[i], b = keys[i + 1], f = (d - a[0]) / (b[0] - a[0]); r = a[1] + (b[1] - a[1]) * (b[1] > a[1] ? 1 - (1 - f) * (1 - f) : f * f); }
+    const sway = d < 10 ? [0, 6, 10, 6, 0, -6, -10, -6, 0, 0][d] : 0;
+    const tgt = [1150 - 360 * (1 - r) + sway, 700 + 80 * (1 - r)];
+    POPP.figure(g, 'sam', { x: 820 + sway, y: 940, scale: 1, pose: 'stand', facing: 1, reachF: tgt, expr: r > 0.8 ? 'o' : 'neutral', t: u });
+  }
+  function guardBeat(u) { POPP.figure(g, 'guard', { x: 1180, y: 880, scale: 1, pose: 'stand', facing: 1, t: u }); }
+  function futureSip(u, bob) { POPP.figure(g, 'futuresam', { x: 900, y: 720 + bob, scale: 0.9, pose: 'sit', holding: 'cup', look: u >= 2.4 ? 1 : 0, t: u }); }
+
+  // ---------------------------------------------------------------- sheet
+  async function sheet() {
+    await SHEET.ready(); await BDR.fonts();
+    const S = SHEET.T;
+    const R = SHEET.frame(g, { no: 9, kicker: 'Animation movement guide', title: 'Movement', sub: 'on 2s, deadpan holds, selective movement, match cuts' });
+    const inter = (s, w) => `${w || 400} ${s}px Inter, Arial, sans-serif`;
+    const txt = (s, x, y, o) => { o = o || {}; g.save(); g.font = inter(o.size || 15, o.weight); g.fillStyle = o.colour || S.ink; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); g.restore(); };
+    const box = (b, fn) => BDR.within(g, b, fn);
+
+    // -- principles
+    SHEET.tag(g, 'Principles', R.x, R.y + 4, { colour: S.forest, size: 18 });
+    const pw = (R.w - 4 * 24) / 5, py = R.y + 18, ph = 170;
+    const P = [
+      ['On 2s', 'Every drawing is held for two frames of the 24 fps clock (12 drawings a second). Camera moves and research builds step on the same clock: d = floor(t × 12).', () => {
+        for (let f = 0; f < 24; f++) { const x = 30 + f * 74, dd = Math.floor(f / 2); g.fillStyle = dd % 2 ? T.cream : T.white; g.fillRect(x, 300, 70, 300); g.strokeStyle = T.forest; g.lineWidth = 3; g.strokeRect(x, 300, 70, 300); if (f % 2 === 0) { g.fillStyle = T.forest; g.beginPath(); g.arc(x + 70, 450 - Math.sin(dd / 11 * Math.PI) * 120, 26, 0, TAU); g.fill(); } }
+        BDR.label(g, '24 FRAMES = 12 DRAWINGS', 960, 760, { role: 'cat', align: 'center', colour: T.forest, size: 56 });
+      }],
+      ['Holds', 'Deadpan holds are frozen drawings. In a hold only one secondary thing may move (steam, a cloud bob, a sway); never a boil on a held face. The script\'s holds are in the table.', () => {
+        g.fillStyle = T.forest; g.fillRect(0, 0, W, H); museumSet({ rope: false }); g.fillStyle = 'rgba(35,67,47,0.6)'; g.fillRect(0, 0, W, H);
+        g.fillStyle = T.terracotta; g.fillRect(300, 860, 1320, 40); g.fillStyle = T.white; g.fillRect(300, 860, 1320 * 0.75, 40);
+        BDR.label(g, 'HOLD 1.5 S = 18 DRAWINGS', 960, 800, { role: 'cat', align: 'center', colour: T.white, size: 60 });
+      }],
+      ['Smears', 'A move longer than 120 px inside two drawings gets one smear drawing: the shape stretched along the path plus two short speed lines. Characters only, never research graphics.', () => {
+        g.fillStyle = T.cream; g.fillRect(0, 0, W, H);
+        g.fillStyle = T.forest; g.beginPath(); g.arc(360, 600, 90, 0, TAU); g.fill();
+        g.globalAlpha = 0.9; g.beginPath(); g.ellipse(960, 560, 330, 60, -0.18, 0, TAU); g.fill(); g.globalAlpha = 1;
+        g.beginPath(); g.arc(1560, 460, 90, 0, TAU); g.fill();
+        line(8, T.forest); seg(700, 700, 1000, 650); seg(760, 760, 1080, 705);
+        ['KEY', 'SMEAR', 'KEY'].forEach((s, i) => BDR.label(g, s, [360, 960, 1560][i], 860, { role: 'cat', align: 'center', colour: T.plum, size: 48 }));
+      }],
+      ['Squash and stretch', 'Contacts squash (92%), anticipations stretch (110%), then settle in one drawing. The stamp slams 135% → 92% → 100%; heel clicks rise 2 drawings and land in 1.', () => {
+        g.fillStyle = T.forest; g.fillRect(0, 0, W, H);
+        [[1.35, 0.35], [0.92, 1], [1, 1]].forEach(([s, a], i) => { g.globalAlpha = a; BDR.stamp(g, 'NOT TODAY', 380 + i * 580, 520, { size: 64 * s, angle: -6, seed: 9, colour: T.terracotta }); g.globalAlpha = 1; BDR.label(g, ['135%', '92%', '100%'][i], 380 + i * 580, 800, { role: 'value', align: 'center', colour: T.white, size: 72 }); });
+      }],
+      ['Selective movement', 'One mover at a time. While the guard fusses, the museum is frozen; while a bar grows, nothing else in the frame moves. Movement, like colour, means "look here".', () => {
+        g.fillStyle = T.slate; g.fillRect(0, 0, W, H); line(4);
+        for (let i = 0; i < 5; i++) { g.globalAlpha = i === 2 ? 1 : 0.35; g.strokeRect(220 + i * 300, 360, 180, 360); }
+        g.globalAlpha = 1; g.fillStyle = T.shoe; g.beginPath(); g.arc(1010, 300, 40, 0, TAU); g.fill(); line(6); seg(940, 250, 900, 210); seg(1080, 250, 1120, 210); seg(1010, 230, 1010, 180);
+        BDR.label(g, 'ONE MOVER', 960, 860, { role: 'cat', align: 'center', colour: T.white, size: 60 });
+      }],
+    ];
+    P.forEach(([name, note, fn], i) => {
+      const x = R.x + i * (pw + 24), b = { x, y: py, w: pw, h: pw * 9 / 16 > ph ? ph : pw * 9 / 16 };
+      b.w = b.h * 16 / 9; b.x = x;
+      box(b, fn); g.strokeStyle = S.rule; g.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
+      const tx = x + b.w + 14, tw = pw - b.w - 14;
+      txt(name, tx, py + 18, { size: 17, weight: 800, colour: S.forest });
+      SHEET.text(g, note, tx, py + 40, tw, { size: 13, lh: 17 });
+    });
+
+    // -- per character: timing charts (drawings at 12 fps) + rig thumbnails when the rigs land
+    const cy = py + ph + 34;
+    SHEET.tag(g, 'Per character · exposure charts, one cell = one drawing (1/12 s)', R.x, cy, { colour: S.forest, size: 18 });
+    const KIND = { key: T.forest, ease: '#A8B59A', hold: '#CFC2DB', smear: T.terracotta, squash: T.ochre, snap: T.plum };
+    const chars = [
+      ['Sam', 'sam', 'Hesitant. Weight shifts side to side (8–10 drawings, slow); the reach eases in over 8 and stops a hand short; a 6-drawing hold; the retreat is fast (3) and lands on his everyday pair. Slow in, fast out reads as doubt. He never touches the yellow pair until Tuesday.',
+        [['ease', 10, 'weight shift'], ['key', 2, 'antic.'], ['ease', 8, 'reach'], ['hold', 6, 'stops short'], ['smear', 1, ''], ['key', 2, 'retreat'], ['ease', 2, ''], ['hold', 10, 'settle']]],
+      ['Guard', 'guard', 'Tiny, quick, fussy, proud. Moves in 1–2 drawing snaps, then holds 8+. Hat: two tugs, hold. Stamp: lift 2, smear 1, slam (squash), settle, hold. Heel click: up 2, click 1 with three white tick lines. Deadpan; never speaks. Hat crooked from 06:47.',
+        [['snap', 2, 'tug'], ['hold', 2, ''], ['snap', 2, 'tug'], ['hold', 8, 'proud'], ['key', 2, 'lift'], ['smear', 1, ''], ['squash', 1, 'slam'], ['key', 1, ''], ['hold', 8, ''], ['key', 2, 'heels'], ['squash', 1, 'click'], ['hold', 6, '']]],
+      ['Future Sam', 'futuresam', 'Same model as Sam, never aged: lavender, spotless, unhurried. Still on 2s but every move eases; no smears, no squash. Cloud bobs 4 px over 24 drawings. His one snap: the head turns to camera in 2 drawings and holds 1.5 s (18). One teacup clink.',
+        [['ease', 6, 'cup up'], ['hold', 4, 'sip'], ['ease', 6, 'pour'], ['hold', 3, 'freeze'], ['snap', 2, 'look'], ['hold', 18, '1.5 s to camera'], ['ease', 4, '']]],
+    ];
+    const cw = 452, chY = cy + 18, rigH = 230;
+    chars.forEach(([name, id, note, chart], i) => {
+      const x = R.x + i * (cw + 22);
+      g.fillStyle = [T.slate, T.forest, T.lavenderPale][i]; g.fillRect(x, chY, 150, rigH);
+      if (HAS(id)) { g.save(); g.beginPath(); g.rect(x, chY, 150, rigH); g.clip(); try { POPP.figure(g, id, { x: x + 75, y: chY + rigH - 14, scale: 0.28, pose: 'stand' }); } catch (e) { pending(x + 6, chY + 6, 138, rigH - 12, name); } g.restore(); }
+      else pending(x + 6, chY + 6, 138, rigH - 12, name);
+      txt(name, x + 166, chY + 20, { size: 18, weight: 800, colour: S.forest });
+      SHEET.text(g, note, x + 166, chY + 42, cw - 166, { size: 13, lh: 17 });
+      // chart
+      const cyy = chY + rigH + 16, total = chart.reduce((a, c) => a + c[1], 0), cell = Math.min(10, (cw - 4) / total);
+      let xx = x;
+      let li = 0;
+      chart.forEach(([k, n, lab]) => {
+        for (let q = 0; q < n; q++) { g.fillStyle = KIND[k]; g.fillRect(xx + q * cell, cyy, cell - 1.5, 26); }
+        if (lab) { const ly = cyy + 42 + (li % 2) * 14; g.fillStyle = S.rule; g.fillRect(xx, cyy + 28, 1, ly - cyy - 38); txt(lab, xx + 2, ly, { size: 11, weight: 600, colour: S.soft }); li++; }
+        xx += n * cell;
+      });
+      txt(total + ' drawings = ' + (total / 12).toFixed(2) + ' s', x + cw, cyy - 6, { size: 12, weight: 700, colour: S.plum, align: 'right' });
+    });
+    { const ly = chY + rigH + 88; let lx = R.x; Object.entries(KIND).forEach(([k, c]) => { g.fillStyle = c; g.fillRect(lx, ly - 12, 14, 14); txt(k, lx + 20, ly, { size: 12, weight: 600 }); lx += 90; }); }
+
+    // -- timing table (right)
+    const TX = R.x + 3 * (cw + 22) + 12, TW = R.x + R.w - TX;
+    SHEET.tag(g, 'Holds and timing from the script', TX, cy, { colour: S.forest, size: 18 });
+    const rows = [
+      ['00:17', 'Light switch click', 'cut on the click'],
+      ['00:45', 'OPEN TONIGHT / SAVE IT', 'hold 1.5 s, cards sway'],
+      ['01:10', 'Nicer dinner, same bottle', 'hold 1.5 s, glass clinks'],
+      ['02:22', 'Four dry phrases', '1.5 s gaps; one gag per gap'],
+      ['03:06', 'Which group eats the cake?', 'hold 1.5–2 s, fork moves'],
+      ['03:36', 'Voucher bars', 'both visible ≥ 4 s'],
+      ['05:42', 'Future Sam to camera', 'freeze, look, hold 1.5 s, 1 clink'],
+      ['07:05', 'Tuesday: box, lift, sit, lace', 'unhurried; room tone carries'],
+      ['07:27', 'Walk in the yellow shoes', '4 s; scuff after he leaves'],
+      ['07:31', 'Empty velvet pedestal', '5 s shot, last 3 s held still'],
+      ['07:36', 'Small wordmark', '3 s, cut in, no animation'],
+    ];
+    rows.forEach(([tc, m, h], i) => {
+      const yy = cy + 14 + i * 29; if (i % 2 === 0) { g.fillStyle = '#F4EEDF'; g.fillRect(TX, yy, TW, 29); }
+      txt(tc, TX + 8, yy + 20, { size: 13, weight: 800, colour: S.plum }); txt(m, TX + 64, yy + 20, { size: 13, weight: 600 }); txt(h, TX + TW - 8, yy + 20, { size: 13, align: 'right', colour: S.soft });
+    });
+
+    // -- match cuts and morphs
+    const my = chY + rigH + 114;
+    SHEET.tag(g, 'Match cuts and morphs · keep the matched shape\'s screen position and size (±2%); cut on the sound', R.x, my, { colour: S.forest, size: 18 });
+    const MW = TX - R.x - 24, ew = (MW - 40) / 3, fw = (ew - 24) / 2, fh = fw * 9 / 16, eh = fh + 92;
+    const thumbs = {
+      bottleA: () => { g.fillStyle = T.plum; g.fillRect(0, 0, W, H); g.fillStyle = T.forest; g.beginPath(); g.arc(960, 540, 260, 0, TAU); g.fill(); g.fillStyle = T.white; g.beginPath(); g.arc(960, 540, 110, 0, TAU); g.fill(); g.fillStyle = T.ochre; g.beginPath(); g.arc(960, 540, 84, 0, TAU); g.fill(); },
+      bottleB: () => { POPW.tableTop(g, { x: 0, y: 0, w: W, h: H, bg: T.plum, ink: T.white, laid: true, seats: 4, seed: 4, cloth: T.cream }); },
+      cushionA: () => { g.fillStyle = T.plum; g.fillRect(0, 0, W, H); BDR.cushion(g, 960, 820, 3.2); BDR.bottle(g, 960, 820, 2.4, { colour: T.forest }); },
+      cushionB: () => BDR.loop(g, null, { source: false, t: 0.5 }),
+      displayA: () => { museumSet({ rope: false }); line(5); g.strokeRect(660, 360, 600, 300); g.strokeRect(700, 660, 520, 220); g.fillStyle = T.cream; g.beginPath(); g.moveTo(800, 640); g.lineTo(820, 520); g.lineTo(1100, 520); g.lineTo(1130, 640); g.closePath(); g.fill(); g.fillStyle = T.white; g.beginPath(); g.ellipse(960, 520, 150, 40, 0, 0, TAU); g.fill(); },
+      displayB: () => { g.fillStyle = T.salmon; g.fillRect(0, 0, W, H); g.fillStyle = T.salmonDeep; g.fillRect(0, 660, W, 420); line(5); g.strokeRect(660, 360, 600, 300); seg(0, 660, W, 660); g.fillStyle = T.cream; g.fillRect(820, 560, 280, 80); g.fillStyle = T.burnt; g.fillRect(820, 560, 280, 24); },
+      bellA: () => { g.fillStyle = T.salmon; g.fillRect(0, 0, W, H); g.fillStyle = T.salmonDeep; g.fillRect(0, 700, W, 380); g.fillStyle = T.ochre; g.beginPath(); g.arc(960, 640, 190, Math.PI, 0); g.fill(); g.fillRect(740, 640, 440, 40); g.beginPath(); g.arc(960, 430, 28, 0, TAU); g.fill(); line(8); seg(700, 380, 640, 320); seg(1220, 380, 1280, 320); },
+      bellB: () => { g.fillStyle = T.slate; g.fillRect(0, 0, W, H); g.fillStyle = T.ink; g.beginPath(); g.roundRect(770, 250, 380, 700, 50); g.fill(); g.fillStyle = T.glow; g.beginPath(); g.roundRect(800, 300, 320, 600, 30); g.fill(); g.fillStyle = T.white; g.beginPath(); g.roundRect(820, 460, 280, 90, 20); g.fill(); line(8); seg(700, 380, 640, 320); seg(1220, 380, 1280, 320); },
+      calA: () => calendarToPlan(0.95),
+      calB: () => calendarToPlan(2.4),
+      pedA: () => { museumSet({ rope: false }); line(5); g.strokeRect(830, 700, 260, 180); seg(810, 700, 1110, 700); shoesKey(966, 692, 1.2); },
+      pedB: () => { wardrobeSet(); g.fillStyle = T.slate; g.fillRect(960, 562, 438, 196); line(5); seg(810, 700, 1110, 700); shoesKey(966, 692, 1.2); },
+    };
+    const cuts = [
+      ['00:45', 'Bottle → overhead dinner', 'bottleA', 'bottleB', 'Push in on the cork from above until it is a circle; cut to the overhead table so the centre dish sits on the same circle. Cork squeak bridges the cut.'],
+      ['01:58', 'Cushion → spiral staircase', 'cushionA', 'cushionB', "The velvet cushion's ellipse becomes the first landing; the stair grows up from it over 8 drawings, one plucked note per landing."],
+      ['02:50', 'Display → café counter', 'displayA', 'displayB', 'After the icing sags, the vitrine keeps its rectangle while the plinth widens into the counter; the field snaps forest → salmon on the 4th drawing.'],
+      ['04:30', 'Café bell → phone', 'bellA', 'bellB', "The bell's ring lines stay put and become the phone's buzz lines; the ding and the notification share a pitch. Cut, salmon → slate."],
+      ['06:15', 'Calendar → floor plan', 'calA', 'calB', 'Grid lines morph into walls over 8 drawings: some retract (rooms merge), some open doorways; chore blocks shrink to exhibits; the field snaps cream → forest. The shoes stay as one yellow dot.'],
+      ['07:05 / 07:31', 'Pedestal ↔ bedroom', 'pedA', 'pedB', 'Pristine shoes on the pedestal cut to the same pose in the bedroom (pedestal top = shelf line). At the end, the walking shoes cut back to the empty velvet pedestal, held 3 s.'],
+    ];
+    cuts.forEach(([tc, name, a, b, how], i) => {
+      const col = i % 3, row = Math.floor(i / 3), x = R.x + col * (ew + 20), y = my + 16 + row * (eh + 10);
+      box({ x, y, w: fw, h: fh }, thumbs[a]); box({ x: x + fw + 24, y, w: fw, h: fh }, thumbs[b]);
+      g.strokeStyle = S.rule; g.strokeRect(x + 0.5, y + 0.5, fw - 1, fh - 1); g.strokeRect(x + fw + 24.5, y + 0.5, fw - 1, fh - 1);
+      g.fillStyle = S.plum; g.beginPath(); g.moveTo(x + fw + 6, y + fh / 2 - 7); g.lineTo(x + fw + 18, y + fh / 2); g.lineTo(x + fw + 6, y + fh / 2 + 7); g.fill();
+      txt(tc, x, y + fh + 20, { size: 12, weight: 800, colour: S.plum }); txt(name, x + (tc.length > 6 ? 98 : 50), y + fh + 20, { size: 14, weight: 800 });
+      SHEET.text(g, how, x, y + fh + 38, ew, { size: 12.5, lh: 15.5 });
+    });
+
+    // -- camera rules
+    SHEET.notes(g, TX, cy + 14 + rows.length * 29 + 34, TW, [
+      'Locked off by default. The only moves are the script\'s: the slow gallery track (00:00, and past the guard at 06:47) and the pull-out that reveals the echoing hall (06:19).',
+      'Moves step on 2s with the drawings, eased in and out; no shake, no handheld, no zoom blur. A push-in is a scale move, not a lens change.',
+      'Staging is flat: side-on rooms, top-down dinners. Only the staircase and the hall reveal use perspective.',
+      'Research graphics build in place under a locked camera.',
+      '07:05 repeats the 00:18 wardrobe framing exactly (same camera, same scale).',
+      '9:16: re-stage the subject into the central third; never centre-crop the 16:9 frame.',
+    ], { head: 'Camera rules', size: 13 });
+
+    // -- the movement test
+    { const ty = cy + 14 + rows.length * 29 + 250, tw4 = (TW - 3 * 14) / 4, th4 = tw4 * 9 / 16;
+      SHEET.tag(g, 'Movement test · ep01/out/movement_test.mp4 · 17.5 s, on 2s', TX, ty, { colour: S.forest, size: 18 });
+      [[2.6, 'A'], [7.7, 'B'], [12.2, 'C'], [16.4, 'D']].forEach(([t, n], i) => {
+        const x = TX + i * (tw4 + 14), y = ty + 16; box({ x, y, w: tw4, h: th4 }, () => test(t));
+        g.strokeStyle = S.rule; g.strokeRect(x + 0.5, y + 0.5, tw4 - 1, th4 - 1);
+        txt(n + '  ' + t.toFixed(1) + ' s', x, y + th4 + 18, { size: 12, weight: 800, colour: S.plum });
+      });
+      SHEET.notes(g, TX, ty + 16 + th4 + 44, TW, SHOTS.map(z => `${z.name} ${z.t0.toFixed(1)}–${z.t1.toFixed(1)} s: ${z.what}`), { size: 12.5 });
+    }
+    SHEET.done();
+  }
+
+  window.draw = function (mode, t) {
+    if (mode === 'test') { if (cv.width !== W) { cv.width = W; cv.height = H; } g.setTransform(1, 0, 0, 1, 0, 0); test(t); }
+  };
+  window.SHOTS = SHOTS;
+  (async () => { await BDR.fonts(); if (window.POPW && POPW.ready) { try { await POPW.ready; } catch (e) {} } window.READY = true; })();
+  sheet();
+})();
+</script>
+</body></html>

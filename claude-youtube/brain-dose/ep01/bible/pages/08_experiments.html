@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>08 Experiment templates</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script>
+(async function () {
+  const g = document.getElementById('c').getContext('2d');
+  await SHEET.ready(); await BDR.fonts();
+  const T = BDR.T, S = SHEET.T;
+  const R = SHEET.frame(g, { no: 8, kicker: 'Scientific experiment templates', title: 'Experiment templates', sub: 'BDR builders in brain-dose/kit/bd_research.js, filled with the Episode 01 data' });
+  const inter = (s, w) => `${w || 400} ${s}px Inter, Arial, sans-serif`;
+  function txt(s, x, y, o) { o = o || {}; g.save(); g.font = inter(o.size || 16, o.weight); g.fillStyle = o.colour || S.ink; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); g.restore(); }
+  function mono(s, x, y, o) { o = o || {}; g.save(); g.font = `${o.weight || 500} ${o.size || 14}px "DejaVu Sans Mono", Menlo, monospace`; g.fillStyle = o.colour || S.plum; g.fillText(s, x, y); g.restore(); }
+
+  // top-down bottle for the overhead dinner (a chart icon, not World's prop)
+  function bottleTop(x, y, open) {
+    g.fillStyle = T.forest; g.beginPath(); g.arc(x, y, 46, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = T.ink; g.lineWidth = 3; g.stroke();
+    g.fillStyle = T.white; g.beginPath(); g.arc(x, y, 18, 0, Math.PI * 2); g.fill();
+    if (!open) { g.fillStyle = T.ochre; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.fill(); }
+    else { g.fillStyle = T.ochre; g.save(); g.translate(x + 78, y + 40); g.rotate(0.6); g.fillRect(-12, -24, 24, 48); g.restore(); }
+  }
+  const dinner = (g2, side) => {
+    if (side !== 'left') return;
+    POPW.tableTop(g, { x: 0, y: 0, w: 1920, h: 1080, bg: T.plum, ink: T.white, laid: true, seats: 4, seed: 4, cloth: T.cream });
+    bottleTop(700, 560, true); bottleTop(1220, 560, false);
+  };
+
+  // ---------------------------------------------------------------- the six builders
+  const tw = 576, th = 324, gx = 24, capH = 104;
+  const cells = [
+    ['choice', 'Choice', "BDR.choice(g, box, {left, right, tag, scene, cushion, t, cues})",
+      'OPEN TONIGHT / SAVE IT over the overhead dinner. Cards hang and sway in counter-phase on 2s; the outline tag says IMAGINED SCENARIO. Hold 1.5 s with both up.',
+      b => BDR.choice(g, b, { scene: dinner })],
+    ['conditions', 'Conditions', "BDR.conditions(g, box, {left, right, kicker, caption, source, t, cues})",
+      'PRIOR PASS / NO PRIOR PASS. Only the left half had an earlier, passed occasion; both meet the identical later bottle. Caption only: no numbers, no bars.',
+      b => BDR.conditions(g, b, {})],
+    ['loop', 'Loop', "BDR.loop(g, box, {steps[], term, kicker, source, turns, token, t, cues})",
+      'Any process loop as a spiral staircase: one landing per step, filled as the token arrives, and the stair keeps rising past the last one.',
+      b => BDR.loop(g, b, {})],
+    ['sample', 'Sample', "BDR.sample(g, box, {panel:{n, label}, field:{n, label, groups[]}, source, t, cues})",
+      'Prediction panel n = 80 in outline (they only predicted) against the field experiment n = 64, filled, split into two groups of 32. Every person drawn.',
+      b => BDR.sample(g, b, {})],
+    ['bars', 'Bars', "BDR.bars(g, box, {title, bars:[{label, k, n}], caveat, source, t, cues})",
+      'One axis, 0 to 100%. Percent = round(100·k/n): 10 of 32 = 31%, 2 of 32 = 6%. One colour (one measure), value at the tip, count under the label, caveat.',
+      b => BDR.bars(g, b, {})],
+    ['scale', 'Scale', "BDR.scale(g, box, {title, unit, min, max, mid, midLabel, items[], caption, source, t, cues})",
+      'Ratings on a 1–10 scale from the 5.5 midpoint (no difference): time 8.2, money 7.0. Labelled as mean ratings, never hours or dollars.',
+      b => BDR.scale(g, b, {})],
+  ];
+  cells.forEach(([key, name, api, note, fn], i) => {
+    const col = i % 3, row = Math.floor(i / 3), x = R.x + col * (tw + gx), y = R.y + 6 + row * (th + capH + 14);
+    fn({ x, y, w: tw, h: th });
+    g.strokeStyle = S.rule; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, tw - 1, th - 1);
+    txt(name, x, y + th + 24, { size: 19, weight: 800, colour: S.forest });
+    g.save(); g.beginPath(); g.rect(x, y + th + 28, tw, 22); g.clip(); mono(api, x, y + th + 44, { size: 12 }); g.restore();
+    SHEET.text(g, note, x, y + th + 66, tw, { size: 14, lh: 18 });
+  });
+
+  // ---------------------------------------------------------------- bars build strip (the 4 s hold)
+  {
+    const y0 = R.y + 6 + 2 * (th + capH + 14) + 10, x0 = R.x, SW = 3 * tw + 2 * gx, fw = 114, fh = 64;
+    const C = BDR.CUES.bars, end = 7.6, hb = C.bar2 + 0.5;
+    SHEET.tag(g, 'Build order · bars (default cues, BDR.CUES.bars)', x0, y0, { colour: S.forest, size: 17 });
+    txt('both results visible ' + (end - hb).toFixed(1) + ' s (script: at least 4 s) · BDR.checkHolds(\'bars\', cues, ' + end + ') → ' + JSON.stringify(BDR.checkHolds('bars', null, end)), x0 + 560, y0, { size: 14, weight: 700, colour: T.terracotta });
+    const frames = [[0.35, 'axis + tag'], [0.75, '3 WEEKS grows'], [1.0, '31% on the bell'], [2.55, '2 MONTHS grows'], [2.8, '6% on the bell'], [4.6, 'caveat joins'], [7.4, 'hold ends, cut']];
+    const tlY = y0 + 128, tx = t => x0 + 10 + t / end * (SW - 20);
+    g.fillStyle = S.rule; g.fillRect(tx(0), tlY, tx(end) - tx(0), 2);
+    g.fillStyle = T.terracotta; g.fillRect(tx(hb), tlY - 2, tx(end) - tx(hb), 6);
+    for (let k = 0; k <= 7; k++) { g.fillStyle = S.soft; g.fillRect(tx(k) - 1, tlY - 6, 2, 14); txt(k + ' s', tx(k), tlY + 22, { size: 12, align: 'center', colour: S.soft }); }
+    const lefts = []; frames.forEach(([t], i) => { let l = Math.max(x0, tx(t) - fw / 2); if (i) l = Math.max(l, lefts[i - 1] + fw + 10); lefts.push(Math.min(l, x0 + SW - fw)); });
+    frames.forEach(([t, lab], i) => {
+      const fx = lefts[i], fy = y0 + 16;
+      BDR.bars(g, { x: fx, y: fy, w: fw, h: fh }, { t });
+      g.strokeStyle = S.rule; g.lineWidth = 1; g.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
+      txt(lab, fx, fy + fh + 15, { size: 13, weight: 700 }); txt(t.toFixed(2) + ' s', fx, fy + fh + 29, { size: 11, colour: S.soft });
+      g.strokeStyle = S.plum; g.lineWidth = 1.2; g.beginPath(); g.moveTo(tx(t), fy + fh + 34); g.lineTo(tx(t), tlY); g.stroke();
+      g.fillStyle = S.plum; g.beginPath(); g.arc(tx(t), tlY + 1, 4.5, 0, Math.PI * 2); g.fill();
+    });
+  }
+
+  // ---------------------------------------------------------------- right column
+  const CX = R.x + 3 * tw + 2 * gx + 32, CW = R.x + R.w - CX;
+  g.fillStyle = S.rule; g.fillRect(CX - 16, R.y, 2, R.h);
+  SHEET.tag(g, 'Source card', CX, R.y + 14, { colour: S.forest, size: 18 });
+  g.fillStyle = T.cream; g.fillRect(CX, R.y + 30, CW, 168);
+  g.save(); g.translate(CX + 14, R.y + 44); g.scale(0.64, 0.64);
+  BDR.sourceCard(g, 0, 0, { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'p. 940, Fig. 5' });
+  BDR.sourceCard(g, 0, 112, { n: '1, 2', authors: 'Rifkin & Berger', year: 2021, journal: 'JACR' });
+  g.restore();
+  mono('BDR.sourceCard(g, x, y, {n, authors, year, journal, detail, t})', CX, R.y + 222, { size: 12 });
+  SHEET.text(g, 'Top-left at the title-safe corner (96, 54). Wipes in over 2 drawings, holds, leaves with its example. [1, 2] = Rifkin & Berger with the Penn Today interview; [3] = Shu & Gneezy; [4] = Zauberman & Lynch.', CX, R.y + 246, CW, { size: 14, lh: 19 });
+
+  let y = R.y + 340;
+  SHEET.tag(g, 'Holds the script asks for', CX, y, { colour: S.forest, size: 18 }); y += 14;
+  [['00:45', 'OPEN TONIGHT / SAVE IT', '1.5 s, both up'], ['01:10', 'Nicer dinner, same choice', '1.5 s, glass clinks'], ['01:30', 'PRIOR PASS / NO PRIOR PASS', 'source on throughout'],
+   ['01:58', 'Spiral landings', 'one per plucked note'], ['03:06', 'Which group will eat the cake?', '1.5–2 s, fork + café'], ['03:36', 'Voucher bars', 'both ≥ 4 s'],
+   ['04:06', 'Citation', 'until the example begins'], ['05:06', 'TIME / MONEY ratings', 'hold to the line end']].forEach(([tc, m, h], i) => {
+    const yy = y + 8 + i * 30; if (i % 2 === 0) { g.fillStyle = '#F4EEDF'; g.fillRect(CX, yy, CW, 30); }
+    txt(tc, CX + 8, yy + 21, { size: 13, weight: 800, colour: S.plum }); txt(m, CX + 62, yy + 21, { size: 13, weight: 600 }); txt(h, CX + CW - 8, yy + 21, { size: 13, align: 'right', colour: S.soft });
+  });
+  y += 8 + 8 * 30 + 36;
+  SHEET.notes(g, CX, y, CW, [
+    'Every number comes from page 6 of the locked script: n = 80; n = 64 as 32 + 32; 10 of 32; 2 of 32; 8.2, 7.0, midpoint 5.5; Experiment 1, n = 76.',
+    'Percentages are computed (BDR.pct), never typed: 31% and 6%.',
+    'Rifkin & Berger get no data: no percentages, no bars, no arrows of size.',
+    'Outline = imagined or predicted (IMAGINED SCENARIO, the n = 80 panel). Solid = measured (ACTUAL REDEMPTION, the 64).',
+    'One axis; one colour per measure; text in ink, never in the bar colour. Ratings stay ratings.',
+    'Retime to the voice with cues; BDR.checkHolds names any hold the cues would break.',
+  ], { head: 'Data rules', size: 14 });
+  SHEET.done();
+})();
+</script>
+</body></html>
