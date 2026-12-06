@@ -265,6 +265,7 @@ const partTWO2 = track([{ t0: T.conv, pose: 's03_partner_wait', play: true }, { 
 function shotTWO(t, g, second) {
   const M = marks();
   const cam = second ? S03.camAt(t, [{ t: T.conv, k: 1, px: 540, py: 960 }]) : camTWO1(t);
+  field(g, C.plum);   // the set's field covers the frame at rest; a push off-centre needs the margin
   g.save(); S03.applyCam(g, cam);
   const lw = LW / cam.k;
   const set = KW.conversation(g, { framing: 'two', t, lw });
@@ -322,6 +323,7 @@ const FACE_K = 3.0;
 const faceCam = () => { const e = marks().eye; return { k: FACE_K, px: e.x, py: e.y, fx: 560, fy: 820 }; };
 function shotFACE(t, g, back) {
   const M = marks(), e = M.eye, cam = faceCam(), lw = LW / cam.k, bs = e.r / 13;   // the creature ~ his pupil's size
+  field(g, C.plum);
   g.save(); S03.applyCam(g, cam);
   KW.conversation(g, { framing: 'two', t, lw });
   if (!back) {
@@ -438,6 +440,7 @@ function tableHands(o, aims) {
 function cardNow(t) { return on(t, T.file2 + 2 / 12) ? 2 : on(t, T.file1 + 2 / 12) ? 1 : 0; }   // index of the card in hand
 function shotEXAM(t, g) {
   const cam = S03.camAt(t, [{ t: T.away3, k: 1.3, px: 560, py: 1010, fy: 980 }, { t: T.ans3, k: 1.45, px: 480, py: 1000, fy: 980, ease: 'smooth' }]);
+  field(g, C.slate);
   g.save(); S03.applyCam(g, cam);
   const lw = LW / cam.k;
   const set = KW.examiner(g, { t, lw });
